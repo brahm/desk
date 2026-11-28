@@ -518,8 +518,9 @@ These sit on the `style:graphic-properties` of the graphic style of a
 is kept: a `draw:frame` with a `draw:plugin` whose `xlink:href` is the
 file in the package (`Models/`) and whose `draw:mime-type` is that of
 the format, `model/vnd.usdz+zip` for USDZ and `model/gltf-binary`
-for glTF, which is kept as one GLB with its buffers and pictures; the `draw:param`s `Yaw` and
-`Pitch` say how far it is turned, in degrees, and the `svg:desc` of the
+for glTF, which is kept as one GLB with its buffers and pictures; the `draw:param`s `Yaw`,
+`Pitch` and `Roll` say how far it is turned, in degrees, the roll about
+the axis toward the viewer after the other two (absent is 0), and the `svg:desc` of the
 frame is its description. A `draw:image` after the plugin is a PNG of
 the model as it is turned, which other programs show and print. The
 animation of a model is in its file; playing it changes nothing in the

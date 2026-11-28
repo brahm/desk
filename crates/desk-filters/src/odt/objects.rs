@@ -997,7 +997,9 @@ fn kind(
                         .filter(|v| v.is_finite())
                         .map_or(0, |v| (v * 100.0).round().clamp(-1e6, 1e6) as i32)
                 };
-                model = model.turned(param("Yaw"), param("Pitch"));
+                model = model
+                    .turned(param("Yaw"), param("Pitch"))
+                    .rolled(param("Roll"));
                 model.description = description.as_deref().map(Arc::from);
                 return Ok(Some(ObjectKind::Model(model)));
             }
@@ -2808,6 +2810,7 @@ impl Exporter<'_> {
                     params: vec![
                         ("Yaw".to_owned(), degrees(model.yaw)),
                         ("Pitch".to_owned(), degrees(model.pitch)),
+                        ("Roll".to_owned(), degrees(model.roll)),
                     ],
                     // A picture of it as it is turned, for other programs.
                     poster: crate::picture::model_poster(model, w as f32, h as f32)

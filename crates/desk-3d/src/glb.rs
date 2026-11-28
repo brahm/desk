@@ -367,6 +367,7 @@ mod tests {
                 View {
                     yaw: 30.0,
                     pitch: 60.0,
+                    roll: 0.0,
                 },
             ] {
                 assert_eq!(

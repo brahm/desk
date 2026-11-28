@@ -53,6 +53,7 @@ fuzz_target!(|data: &[u8]| {
         View {
             yaw: 30.0,
             pitch: 20.0,
+            roll: 15.0,
         },
         32,
         24,

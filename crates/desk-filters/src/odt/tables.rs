@@ -668,6 +668,8 @@ pub(crate) fn import_chart(
         .and_then(|d| serde_json::from_str::<Chart>(d).ok())
         .filter(|c| c.data.is_consistent())
     {
+        let mut chart = chart;
+        chart.upgrade();
         return Some(chart);
     }
     let source = odf_chart?;

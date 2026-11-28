@@ -2295,11 +2295,43 @@ fn scatter(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
     let pad = largest.min(w / 4.0).min(h / 4.0);
     let px = |v: f64| x0 + pad + rx.fraction(v) * (w - 2.0 * pad);
     let py = |v: f64| y0 + h - pad - ry.fraction(v) * (h - 2.0 * pad);
-    for t in ry.ticks() {
+    let axis_color = Color::rgb(0x77, 0x76, 0x7b);
+    // Minor gridlines halve the steps, dashed, as in the other charts.
+    let minor = |r: &Range,
+                 at: &dyn Fn(f64) -> ((f32, f32), (f32, f32))|
+     -> Vec<((f32, f32), (f32, f32))> {
+        if r.log {
+            return Vec::new();
+        }
+        r.ticks()
+            .windows(2)
+            .map(|t| at((t[0] + t[1]) / 2.0))
+            .collect()
+    };
+    let mut dashed = Vec::new();
+    if chart.value_axis.minor_gridlines {
+        dashed.extend(minor(&ry, &|v| ((x0, py(v)), (x0 + w, py(v)))));
+    }
+    if chart.x_axis.minor_gridlines {
+        dashed.extend(minor(&rx, &|v| ((px(v), y0), (px(v), y0 + h))));
+    }
+    for (a, b) in dashed {
+        cx.shape(
+            vec![PathOp::Move(a.0, a.1), PathOp::Line(b.0, b.1)],
+            None,
+            Some((0.5, grid, vec![2.0, 2.0])),
+            1.0,
+            false,
+        );
+    }
+    for (i, t) in ry.ticks().into_iter().enumerate() {
         if chart.value_axis.gridlines {
             cx.line((x0, py(t)), (x0 + w, py(t)), 0.5, grid);
         }
-        if chart.value_axis.labels {
+        if chart.value_axis.ticks {
+            cx.line((x0 - 3.0, py(t)), (x0, py(t)), 0.5, axis_color);
+        }
+        if chart.value_axis.labels && (i > 0 || chart.value_axis.min_label) {
             let text = axis_text(cx, &chart.value_axis, t);
             cx.text_in(
                 ChartPart::ValueAxis,
@@ -2313,11 +2345,14 @@ fn scatter(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
             );
         }
     }
-    for t in rx.ticks() {
+    for (i, t) in rx.ticks().into_iter().enumerate() {
         if chart.x_axis.gridlines {
             cx.line((px(t), y0), (px(t), y0 + h), 0.5, grid);
         }
-        if chart.x_axis.labels {
+        if chart.x_axis.ticks {
+            cx.line((px(t), y0 + h), (px(t), y0 + h + 3.0), 0.5, axis_color);
+        }
+        if chart.x_axis.labels && (i > 0 || chart.x_axis.min_label) {
             let text = axis_text(cx, &chart.x_axis, t);
             cx.text_in(
                 ChartPart::CategoryAxis,
@@ -2331,9 +2366,14 @@ fn scatter(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
             );
         }
     }
-    let axis_color = Color::rgb(0x77, 0x76, 0x7b);
-    cx.line((x0, y0 + h), (x0 + w, y0 + h), 0.75, axis_color);
-    cx.line((x0, y0), (x0, y0 + h), 0.75, axis_color);
+    // The lines of the axes, each as its Axis Line says: Pages 15.4
+    // draws that of x and not that of y until they are changed.
+    if chart.x_axis.line {
+        cx.line((x0, y0 + h), (x0 + w, y0 + h), 0.75, axis_color);
+    }
+    if chart.value_axis.line {
+        cx.line((x0, y0), (x0, y0 + h), 0.75, axis_color);
+    }
     let radii = bubble_radii(chart, &points, &every, largest);
     for (p, pts) in points.iter().enumerate() {
         // A plotted series takes the look of its series of y values, as
@@ -3603,6 +3643,63 @@ mod tests {
         let t = texts(&d);
         assert!(t.contains(&"Região 2".to_string()));
         assert!(t.contains(&"Região 3".to_string()));
+    }
+
+    #[test]
+    fn w143_the_axes_of_a_scatter_take_their_own_settings() {
+        // The plain lines of a colour, as (from, to).
+        let lines = |d: &Drawing, color: Color, dashed: bool| -> Vec<((f32, f32), (f32, f32))> {
+            d.marks
+                .iter()
+                .filter_map(|m| match m {
+                    Mark::Shape {
+                        path,
+                        fill: None,
+                        stroke: Some((_, c, dashes)),
+                        ..
+                    } if *c == color && dashes.is_empty() != dashed => match path.as_slice() {
+                        [PathOp::Move(x0, y0), PathOp::Line(x1, y1)] => {
+                            Some(((*x0, *y0), (*x1, *y1)))
+                        }
+                        _ => None,
+                    },
+                    _ => None,
+                })
+                .collect()
+        };
+        let axis = Color::rgb(0x77, 0x76, 0x7b);
+        let grid = Color::rgb(0xd0, 0xd0, 0xd0);
+        let mut chart = Chart::new(ChartKind::Scatter);
+        let d = draw(&chart, 400.0, 300.0, &rough_width, ',', '.');
+        // As Pages 15.4 starts: the line of x and not that of y, no tick
+        // marks, the least values written.
+        let shown = lines(&d, axis, false);
+        assert_eq!(shown.len(), 1, "{shown:?}");
+        assert_eq!(shown[0].0.1, shown[0].1.1);
+        assert!(texts(&d).contains(&"0".to_owned()));
+        assert!(lines(&d, grid, true).is_empty());
+
+        chart.x_axis.line = false;
+        chart.value_axis.line = true;
+        chart.x_axis.ticks = true;
+        chart.value_axis.min_label = false;
+        chart.x_axis.min_label = false;
+        chart.x_axis.minor_gridlines = true;
+        chart.x_axis.number.prefix = "R$".into();
+        let d = draw(&chart, 400.0, 300.0, &rough_width, ',', '.');
+        let shown = lines(&d, axis, false);
+        // The line of y stands; the ticks of x hang under the plot.
+        let (standing, short): (Vec<_>, Vec<_>) =
+            shown.iter().partition(|(a, b)| (b.1 - a.1).abs() > 10.0);
+        assert_eq!(standing.len(), 1, "{shown:?}");
+        assert!(short.len() >= 2 && short.iter().all(|(a, b)| a.0 == b.0 && b.1 - a.1 == 3.0));
+        // Minor gridlines between the steps of x, dashed and standing.
+        let minor = lines(&d, grid, true);
+        assert!(!minor.is_empty());
+        assert!(minor.iter().all(|(a, b)| a.0 == b.0));
+        let t = texts(&d);
+        assert!(!t.contains(&"0".to_owned()), "{t:?}");
+        assert!(t.iter().any(|s| s.starts_with("R$")), "{t:?}");
     }
 
     #[test]

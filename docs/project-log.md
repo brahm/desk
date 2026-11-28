@@ -3593,6 +3593,34 @@ paragraph, and objects on a second page.
 - `desk:chart` keeps the text of each part. The ODF chart that other
   programs read has no text of its own, as before.
 
+### 28 November: the validation on the Mac and its fixes (step 13 of W4, #283)
+
+- On the owner's Mac, Pages 15.4 was compared with the rows of W4 still
+  to check. The notes and the `.pages` saved there stay outside the
+  repository (D-011).
+- What it showed came in this pull request. The Value Axis group of the
+  Axis tab chooses Value (Y) or Value (X) of a scatter or bubble chart,
+  or Value (Y1) or (Y2) of a 2-axis chart; before, the axis of x of a
+  scatter could not be set at all. Each axis takes Axis Line, Show
+  Minimum Value, Minor Gridlines, Tick Marks, Prefix and Suffix, and a
+  scatter draws them; as in 15.4, it draws the line of x and not that
+  of y until changed. The category axis takes its line and tick marks.
+- The 3D Scene takes Rotation X and Y, the angles the chart is seen
+  from, which Desk drew but no control set. A 3D object rolls about the
+  axis toward the viewer, as Z-Axis of the 3D Object tab of 15.4; ODF
+  keeps it in a `Roll` parameter.
+- An interactive chart offers no error bars, as in 15.4. The alignment
+  guides are yellow until changed, as Settings > Rulers shows them.
+- Checked and already the same: the Chart Data window (W142) has Share
+  X Values alone besides the data, and an interactive scatter or bubble
+  shows one point per series. Auto Crop asks for Apple Creator Studio,
+  so it stays out with the other AI features (D-004).
+- Moved to W5: Text Wrap Automatic (B-085), the cylinders of Bar Shape
+  (B-086), minor steps and Label Angle of the axes (B-087), the 3D
+  objects of `.pages` files of 15.4, which come with the reader of those
+  files (B-088), and replacing the file of a picture, movie or 3D object
+  (B-089).
+
 ## Decisions, with their reasons and consequences
 
 Ids `D-nnn` and `R-nnn` are those of [decisions.md](decisions.md).
