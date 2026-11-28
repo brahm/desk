@@ -1409,6 +1409,22 @@ impl Edit {
             matches!(anchor, crate::Anchor::Page(_) | crate::Anchor::Paragraph(_))
         };
         let old = self.doc.objects().get(object.id).cloned();
+        // A table holds each object of its cells once, of those in the
+        // lines of text; one no longer held goes after it (W106).
+        let mut cell_objects_gone = Vec::new();
+        if let crate::ObjectKind::Table(table) = &mut object.kind {
+            self.keep_cell_objects(object.id, table);
+            if let Some(crate::ObjectKind::Table(before)) = old.as_ref().map(|o| &o.kind) {
+                let now: std::collections::HashSet<_> =
+                    table.cell_objects().into_iter().map(|(_, id)| id).collect();
+                cell_objects_gone = before
+                    .cell_objects()
+                    .into_iter()
+                    .filter(|(_, id)| !now.contains(id))
+                    .map(|(_, id)| crate::NodeId::from_nonzero(id))
+                    .collect();
+            }
+        }
         // The size of a table follows its rows, columns and cells, which
         // are not moved: only where it is (REV-05).
         let table = matches!(object.kind, crate::ObjectKind::Table(_));
@@ -1463,7 +1479,54 @@ impl Edit {
             self.apply(Op::ReplaceObject { object })?;
             self.drop_unused(&gone)?;
         }
-        Ok(())
+        self.remove_unmarked_objects(&cell_objects_gone)
+    }
+
+    /// Leaves in the cells of a table only the objects that the document
+    /// has in the lines of text and that no other table or cell holds,
+    /// each once (W106): a cell pasted from elsewhere names objects of
+    /// another document.
+    fn keep_cell_objects(&self, table_id: crate::NodeId, table: &mut std::sync::Arc<crate::Table>) {
+        if table.cell_objects().is_empty() {
+            return;
+        }
+        let elsewhere: std::collections::HashSet<crate::NodeId> = self
+            .doc
+            .cell_object_marks()
+            .into_iter()
+            .filter(|(_, (t, _))| *t != table_id)
+            .map(|(id, _)| id)
+            .collect();
+        let mut seen = std::collections::HashSet::new();
+        let keep = |id: std::num::NonZeroU64, seen: &mut std::collections::HashSet<_>| {
+            let id = crate::NodeId::from_nonzero(id);
+            !elsewhere.contains(&id)
+                && self
+                    .doc
+                    .objects()
+                    .get(id)
+                    .is_some_and(|o| o.anchor == crate::Anchor::InText)
+                && seen.insert(id)
+        };
+        let cells = table.cell_objects();
+        let kept: Vec<_> = cells
+            .iter()
+            .filter(|(_, id)| keep(*id, &mut seen))
+            .copied()
+            .collect();
+        if kept.len() == cells.len() {
+            return;
+        }
+        let table = std::sync::Arc::make_mut(table);
+        for ((r, c), _) in &cells {
+            table.cell_mut(*r, *c).objects = std::sync::Arc::from([]);
+        }
+        for ((r, c), id) in kept {
+            let cell = table.cell_mut(r, c);
+            let mut ids = cell.objects.to_vec();
+            ids.push(id);
+            cell.objects = ids.into();
+        }
     }
 
     /// Tracks the cells of a table that an edit changes: what each

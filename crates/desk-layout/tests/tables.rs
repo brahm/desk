@@ -158,3 +158,61 @@ fn tab_23_merged_cells_down_are_lines_of_one_paragraph() {
     let layout = lay_out(&table);
     assert_eq!(cell(&layout, 1, 0).lines.len(), 2);
 }
+
+#[test]
+fn w106_objects_in_a_cell_go_under_its_text_no_wider_than_it() {
+    use desk_model::{Anchor, Frame, Object, ObjectKind, Shape};
+    let mut document = Document::new_word_processing();
+    let mut wide = Object::new(
+        document.new_id(),
+        ObjectKind::Shape(Shape::Rectangle),
+        Frame::from_pt(0.0, 0.0, 300.0, 150.0),
+    );
+    wide.anchor = Anchor::InText;
+    let mut small = Object::new(
+        document.new_id(),
+        ObjectKind::Shape(Shape::Ellipse),
+        Frame::from_pt(0.0, 0.0, 20.0, 10.0),
+    );
+    small.anchor = Anchor::InText;
+    let (wide_id, small_id) = (wide.id, small.id);
+    for object in [wide, small] {
+        let index = document.objects().len();
+        document
+            .apply(desk_model::Op::InsertObject { index, object })
+            .unwrap();
+    }
+    let mut table = Table::new(2, 2);
+    table.type_text(1, 1, "Texto", &Locale::pt_br());
+    let plain = lay_out_table(
+        &document,
+        &table,
+        &mut TextSystem::new(),
+        &Locale::pt_br(),
+        0.0,
+    );
+    table.cell_mut(1, 1).objects = [wide_id.nonzero(), small_id.nonzero()].into();
+    let layout = lay_out_table(
+        &document,
+        &table,
+        &mut TextSystem::new(),
+        &Locale::pt_br(),
+        0.0,
+    );
+    let laid = cell(&layout, 1, 1);
+    let ids: Vec<_> = laid.objects.iter().map(|(id, _)| *id).collect();
+    assert_eq!(ids, [wide_id, small_id]);
+    let (_, (x, y, w, h)) = laid.objects[0];
+    let (left, right) = (layout.cols[1], layout.cols[2]);
+    // The wide one takes the width of the cell, keeping its shape.
+    assert!(x >= left && x + w <= right + 0.01, "{x} {w} {left} {right}");
+    assert!((w / h - 2.0).abs() < 0.01, "{w} {h}");
+    // Under the text, the small one under it, and the row grows to hold
+    // them both.
+    let text_bottom = laid.lines.iter().map(|l| l.origin.1).fold(0.0f32, f32::max);
+    assert!(y > text_bottom, "{y} {text_bottom}");
+    assert!(laid.objects[1].1.1 >= y + h);
+    let grown = layout.rows[2] - layout.rows[1];
+    let before = plain.rows[2] - plain.rows[1];
+    assert!(grown >= before + h + 10.0, "{grown} {before}");
+}

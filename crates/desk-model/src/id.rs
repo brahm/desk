@@ -29,6 +29,17 @@ impl NodeId {
     pub const fn get(self) -> u64 {
         self.0.get()
     }
+
+    /// The identifier of a number kept by a library that knows no
+    /// identifiers, as a cell keeps the objects in its lines (W106).
+    pub const fn from_nonzero(value: NonZeroU64) -> Self {
+        Self(value)
+    }
+
+    /// The number, for such a library to keep.
+    pub const fn nonzero(self) -> NonZeroU64 {
+        self.0
+    }
 }
 
 impl fmt::Display for NodeId {

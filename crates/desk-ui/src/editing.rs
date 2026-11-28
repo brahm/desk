@@ -1062,6 +1062,10 @@ impl TextEditor {
     fn paste_keeping_style(&self, keep: bool) {
         // Into selected cells, from the focused one (IOP-19).
         if self.selected_cells().is_some() {
+            // Pictures, shapes and equations go in the focused cell (W106).
+            if self.paste_objects_in_cell() {
+                return;
+            }
             let weak = self.downgrade();
             let clipboard = self.view.area().clipboard();
             gtk::glib::spawn_future_local(async move {

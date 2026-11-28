@@ -10,7 +10,7 @@
 //! data, and Desk keeps all of it in `desk:chart`.
 
 use desk_chart::{Chart, ChartData, ChartKind};
-use desk_model::{CharAttrs, Document};
+use desk_model::{CharAttrs, Document, NodeId};
 use desk_odf as odf;
 use desk_table::{
     Area, Border, CellFill, CellText, Color, Content, Format, HAlign, LineStyle, Locale, Num,
@@ -202,6 +202,36 @@ pub(crate) trait TableStyles {
     fn table_style(&mut self, family: odf::Family, properties: odf::Properties) -> String;
 }
 
+/// The paragraphs of a cell with the places of the objects in it, each
+/// in a paragraph of its own after the text, where the objects are
+/// written as characters (W106).
+fn with_objects(
+    mut paragraphs: Vec<odf::Paragraph>,
+    objects: &[std::num::NonZeroU64],
+) -> Vec<odf::Paragraph> {
+    for &id in objects {
+        let mut placeholder = odf::DrawObject::new(odf::DrawKind::Group(Vec::new()));
+        placeholder.name = Some(super::objects::inline_placeholder(NodeId::from_nonzero(id)));
+        paragraphs.push(odf::Paragraph {
+            spans: vec![odf::Span {
+                field: Some(odf::Field::Object(Box::new(placeholder))),
+                ..odf::Span::default()
+            }],
+            ..odf::Paragraph::default()
+        });
+    }
+    paragraphs
+}
+
+/// Whether a paragraph holds objects and nothing else.
+pub(super) fn holds_objects_only(paragraph: &odf::Paragraph) -> bool {
+    !paragraph.spans.is_empty()
+        && paragraph
+            .spans
+            .iter()
+            .all(|s| matches!(s.field, Some(odf::Field::Object(_))) && s.text.trim().is_empty())
+}
+
 /// A table of the model as ODF.
 pub(crate) fn export_table(
     table: &Table,
@@ -212,12 +242,18 @@ pub(crate) fn export_table(
     let values = table.values(today());
     // The comments of the cells are their annotations; the identifiers
     // the cells keep are those of this document only.
-    let kept = if table.comments().is_empty() {
+    // So are those of the objects in the cells, which are written in the
+    // paragraphs of the cells (W106).
+    let cell_objects = table.cell_objects();
+    let kept = if table.comments().is_empty() && cell_objects.is_empty() {
         None
     } else {
         let mut kept = table.clone();
         for ((r, c), _) in table.comments() {
             kept.cell_mut(r, c).comment = None;
+        }
+        for ((r, c), _) in &cell_objects {
+            kept.cell_mut(*r, *c).objects = Default::default();
         }
         Some(kept)
     };
@@ -288,7 +324,7 @@ pub(crate) fn export_table(
             let mut out_cell = odf::TableCell {
                 columns_spanned: span.cols,
                 rows_spanned: span.rows,
-                paragraphs: text_paragraphs(&shown.text),
+                paragraphs: with_objects(text_paragraphs(&shown.text), &cell.objects),
                 annotations: super::comments::cell_annotations(document, cell.comment),
                 ..odf::TableCell::default()
             };
@@ -459,7 +495,15 @@ pub(crate) fn import_table(source: &odf::TextDocument, odf_table: &odf::Table) -
                     cols: cell.columns_spanned.min(cols - c),
                 });
             }
-            let text = cell.text();
+            // A paragraph that holds objects only is their place, which
+            // the objects in the cells take (W106).
+            let text = cell
+                .paragraphs
+                .iter()
+                .filter(|p| !holds_objects_only(p))
+                .map(odf::Paragraph::text)
+                .collect::<Vec<_>>()
+                .join("\n");
             let number = || {
                 cell.value
                     .as_deref()

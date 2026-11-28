@@ -1013,6 +1013,20 @@ impl<T: CellText> Table<T> {
         self.cells = cells;
     }
 
+    /// The objects in the lines of the cells, by cell, row by row, each
+    /// cell's in its order (W106).
+    pub fn cell_objects(&self) -> Vec<((u32, u32), std::num::NonZeroU64)> {
+        let mut out = Vec::new();
+        for r in 0..self.rows() {
+            for c in 0..self.cols() {
+                for id in self.cell(r, c).objects.iter() {
+                    out.push(((r, c), *id));
+                }
+            }
+        }
+        out
+    }
+
     /// The comments, by cell, row by row.
     pub fn comments(&self) -> Vec<((u32, u32), std::num::NonZeroU64)> {
         let mut out = Vec::new();

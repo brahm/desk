@@ -1242,6 +1242,25 @@ fn lay_out_text_within(
         ObjectKind::Table(table) => {
             let locale = crate::document_locale(document);
             let laid = crate::lay_out_table(document, table, system, &locale, crate::today());
+            // The objects in the lines of its cells, on the page where
+            // the cells put them (W106).
+            placed.inline = Vec::new();
+            if depth < NESTED_TEXT_DEPTH {
+                for cell in &laid.cells {
+                    for (id, (x, y, w, h)) in &cell.objects {
+                        let Some(object) = document.objects().get(*id) else {
+                            continue;
+                        };
+                        let mut inner = PlacedObject::new(object, None, 0.0);
+                        inner.x = placed.x + x;
+                        inner.y = placed.y + y;
+                        inner.width = *w;
+                        inner.height = *h;
+                        lay_out_text_within(document, &mut inner, system, depth + 1);
+                        placed.inline.push(inner);
+                    }
+                }
+            }
             placed.table = Some(Arc::new(laid));
             return;
         }

@@ -142,6 +142,8 @@ impl<T: CellText> Table<T> {
             // (REV-05).
             for (r, c) in landed.cells() {
                 self.cell_mut(r, c).tracked = None;
+                // Nor has it the objects of that cell (W106).
+                self.cell_mut(r, c).objects = Default::default();
             }
         }
         if !copying {

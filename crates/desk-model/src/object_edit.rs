@@ -272,6 +272,8 @@ impl Edit {
                 self.document().story_object_marks().get(&object.id)
             {
                 self.remove_story_mark(story, mark)?;
+            } else {
+                self.remove_cell_mark(object.id)?;
             }
             self.remove_object(object.id)?;
             self.remove_unmarked_objects(&inner)?;
@@ -612,6 +614,7 @@ impl Edit {
                 line.end = end;
             }
             self.copy_text_objects(&mut copy, given, &mut vec![source.id])?;
+            self.copy_cell_objects(&mut copy, source, given)?;
             ids.push(copy.id);
             self.add_object(copy)?;
         }
@@ -671,6 +674,41 @@ impl Edit {
         }
         if let Some(text) = copy.text_box_mut() {
             text.paragraphs = paragraphs.into();
+        }
+        Ok(())
+    }
+
+    /// Gives the cells of a copy of a table copies of the objects in the
+    /// lines of the cells of the table it copies, added to the document:
+    /// those of `given` (W106). One not given is left out.
+    fn copy_cell_objects(
+        &mut self,
+        copy: &mut Object,
+        source: &Object,
+        given: &[Object],
+    ) -> Result<(), ModelError> {
+        let (ObjectKind::Table(from), ObjectKind::Table(to)) = (&source.kind, &mut copy.kind)
+        else {
+            return Ok(());
+        };
+        let cells = from.cell_objects();
+        if cells.is_empty() {
+            return Ok(());
+        }
+        let to = std::sync::Arc::make_mut(to);
+        for ((r, c), id) in cells {
+            let Some(source) = given.iter().find(|o| o.id == NodeId::from_nonzero(id)) else {
+                continue;
+            };
+            let mut inner = self.renumbered_object(source)?;
+            inner.anchor = Anchor::InText;
+            inner.template_object = None;
+            self.copy_text_objects(&mut inner, given, &mut vec![source.id])?;
+            let cell = to.cell_mut(r, c);
+            let mut ids = cell.objects.to_vec();
+            ids.push(inner.id.nonzero());
+            cell.objects = ids.into();
+            self.add_object(inner)?;
         }
         Ok(())
     }

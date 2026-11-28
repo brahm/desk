@@ -1075,6 +1075,7 @@ fn kind(
         odf::DrawKind::Table(table) => {
             let mut built = super::tables::import_table(source, table);
             super::comments::import_cell_comments(document, &mut built, table)?;
+            import_cell_objects(source, document, &mut built, table, paragraph, depth)?;
             ObjectKind::Table(Arc::new(built))
         }
         odf::DrawKind::Object { href, desk, latex } => {
@@ -1954,6 +1955,73 @@ fn import_text_objects(
         }
         runs.extend(built.slice(from..built.len())?);
         *built = Paragraph::from_runs(built.id(), built.style(), built.attrs().clone(), runs)?;
+    }
+    Ok(())
+}
+
+/// Adds the objects in the paragraphs of the cells of a table, as
+/// characters, and puts them in their cells, in their order (W106).
+/// Identifiers that a table kept from another document are left aside.
+fn import_cell_objects(
+    source: &odf::TextDocument,
+    document: &mut Document,
+    table: &mut desk_table::Table<String>,
+    odf_table: &odf::Table,
+    paragraph: &mut dyn FnMut(&mut Document, &odf::Paragraph) -> Result<Paragraph, FilterError>,
+    depth: usize,
+) -> Result<(), FilterError> {
+    for ((r, c), _) in table.cell_objects() {
+        table.cell_mut(r, c).objects = Default::default();
+    }
+    if depth >= NESTED_TEXT_DEPTH {
+        return Ok(());
+    }
+    let setup = *document.page_setup();
+    for (r, row) in odf_table.rows.iter().enumerate() {
+        for (c, cell) in row.cells.iter().enumerate() {
+            let (r, c) = (r as u32, c as u32);
+            if cell.covered || r >= table.rows() || c >= table.cols() {
+                continue;
+            }
+            let mut held = Vec::new();
+            for object in cell
+                .paragraphs
+                .iter()
+                .flat_map(|p| &p.spans)
+                .filter_map(|s| match &s.field {
+                    Some(odf::Field::Object(o)) => Some(&**o),
+                    _ => None,
+                })
+            {
+                // An empty group is the place of an object that was not
+                // written, as in a page template.
+                if matches!(&object.kind, odf::DrawKind::Group(members) if members.is_empty()) {
+                    continue;
+                }
+                let Some(mut built) =
+                    import_one(source, document, object, None, &setup, paragraph, depth + 1)?
+                else {
+                    continue;
+                };
+                built.id = document.new_id();
+                built.anchor = Anchor::InText;
+                built.frame.x = Length::ZERO;
+                built.frame.y = Length::ZERO;
+                built.rotation = 0;
+                built.wrap = Wrap::Both;
+                let id = built.id;
+                let index = document.objects().len();
+                document.apply(Op::InsertObject {
+                    index,
+                    object: built,
+                })?;
+                held.push(id.nonzero());
+            }
+            if !held.is_empty() {
+                let at = table.span(r, c);
+                table.cell_mut(at.row, at.col).objects = held.into();
+            }
+        }
     }
     Ok(())
 }
@@ -3478,6 +3546,11 @@ impl Nested {
         self.fill_paragraphs(exporter, &mut drawn.text);
         match &mut drawn.kind {
             odf::DrawKind::TextBox { paragraphs, .. } => self.fill_paragraphs(exporter, paragraphs),
+            odf::DrawKind::Table(table) => {
+                for cell in table.rows.iter_mut().flat_map(|r| r.cells.iter_mut()) {
+                    self.fill_paragraphs(exporter, &mut cell.paragraphs);
+                }
+            }
             odf::DrawKind::Group(members) => {
                 for member in members {
                     self.fill(exporter, member);
@@ -3857,6 +3930,11 @@ pub(super) fn import_master_objects(
         import_objects(&part, document, paragraph)?;
         let added: Vec<Object> = document.objects().iter().skip(before).cloned().collect();
         for mut object in added {
+            // The objects in texts and cells of those of the part stay in
+            // their lines (W106).
+            if object.anchor == Anchor::InText {
+                continue;
+            }
             let pages = match object.anchor {
                 Anchor::Master(_, pages) => pages,
                 _ => desk_model::MarginPages::Default,

@@ -239,6 +239,7 @@ impl<T: CellText> Table<T> {
                 let (fr, fc) = src[from_index];
                 let mut cell = from.clone();
                 cell.comment = None;
+                cell.objects = Default::default();
                 // A cell filled is in no tracked change of the one it
                 // comes from (REV-05).
                 cell.tracked = None;
@@ -344,6 +345,11 @@ impl<T: CellText> Table<T> {
             (1, _) => Content::Text(row_texts.remove(0)),
             _ => Content::Text(T::join(&row_texts, false)),
         };
+        // The objects in the cells go into the merged one, in order (W106).
+        let objects: Vec<_> = whole
+            .cells()
+            .flat_map(|(r, c)| self.cell(r, c).objects.iter().copied().collect::<Vec<_>>())
+            .collect();
         for (r, c) in whole.cells().collect::<Vec<_>>() {
             if (r, c) != (whole.row, whole.col) {
                 let cleared = self.cell(r, c).cleared();
@@ -354,6 +360,7 @@ impl<T: CellText> Table<T> {
             }
         }
         self.cell_mut(whole.row, whole.col).content = content;
+        self.cell_mut(whole.row, whole.col).objects = objects.into();
         let merges = self.merges_mut();
         merges.retain(|m| !m.overlaps(&whole));
         merges.push(whole);
@@ -489,7 +496,10 @@ impl<T: CellText> Table<T> {
                     ..Cell::default()
                 };
             } else {
-                self.cell_mut(r, c).content = Content::Empty;
+                let cell = self.cell_mut(r, c);
+                cell.content = Content::Empty;
+                // The objects in its lines are of what it holds (W106).
+                cell.objects = Default::default();
             }
         }
     }
@@ -780,6 +790,18 @@ mod tests {
         t.split(0, 2, Split::Columns).unwrap();
         assert_eq!(t.span(0, 0), Area::between((0, 0), (0, 1)));
         assert_eq!(t.span(1, 2), Area::between((1, 2), (1, 3)));
+    }
+
+    #[test]
+    fn w106_merged_cells_keep_the_objects_of_all_of_them() {
+        let mut t = table(&[&["a", "b"], &["c", "d"]]);
+        let id = |n| std::num::NonZeroU64::new(n).unwrap();
+        t.cell_mut(0, 0).objects = [id(1)].into();
+        t.cell_mut(0, 1).objects = [id(2), id(3)].into();
+        t.merge(Area::between((0, 0), (0, 1)), &Locale::en_us())
+            .unwrap();
+        assert_eq!(&*t.cell(0, 0).objects, [id(1), id(2), id(3)]);
+        assert!(t.cell(0, 1).objects.is_empty());
     }
 
     #[test]

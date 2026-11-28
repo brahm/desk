@@ -549,7 +549,10 @@ document.
   no text marks, one for each cell, and `others`, true when authors other
   than that of the change changed it after; other programs show the
   cell as it is now, as if the change were accepted, and leave the
-  region out.
+  region out. The pictures, shapes and equations in a cell (W106) are
+  not in the JSON: each is a `draw:frame` anchored `as-char`, in a
+  `text:p` of its own after the text of the `table:table-cell`, as ODF
+  1.3 holds them, and Desk reads them from there into the cell.
 - **Versioning:** as for `desk:chart`.
 
 ### Text: paragraphs and characters (`style:text-properties`)

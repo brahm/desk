@@ -5948,3 +5948,146 @@ fn w117_a_group_changed_by_another_program_stays_a_group() {
     let object = read.objects().iter().next().unwrap();
     assert!(matches!(object.kind, desk_model::ObjectKind::Group(_)));
 }
+
+#[test]
+fn w106_objects_in_the_cells_of_a_table_round_trip() {
+    use desk_model::{Anchor, Editor, Frame, Object, ObjectKind, Shape};
+    let mut editor = Editor::new(Document::new_word_processing());
+    let (table, squares) = editor
+        .edit("Table", |edit| {
+            let mut cells = desk_model::Table::new(2, 2);
+            cells.set_content(0, 1, desk_table::Content::Text("Texto".to_owned()));
+            let mut table = Object::new(
+                edit.new_id(),
+                ObjectKind::Table(std::sync::Arc::new(cells)),
+                Frame::from_pt(50.0, 60.0, 200.0, 120.0),
+            );
+            table.anchor = Anchor::Page(0);
+            let table_id = table.id;
+            edit.add_object(table)?;
+            let mut squares = Vec::new();
+            for (shape, size) in [(Shape::Rectangle, 30.0), (Shape::Ellipse, 20.0)] {
+                let mut square = Object::new(
+                    edit.new_id(),
+                    ObjectKind::Shape(shape),
+                    Frame::from_pt(0.0, 0.0, size, size),
+                );
+                square.anchor = Anchor::Page(0);
+                let id = square.id;
+                edit.add_object(square)?;
+                edit.put_object_in_cell(id, table_id, (0, 1))?;
+                squares.push(id);
+            }
+            Ok((table_id, squares))
+        })
+        .unwrap();
+    assert_eq!(editor.document().cell_object_marks().len(), squares.len());
+    let bytes = write_odt(editor.document()).unwrap();
+    keep("w106-objects-in-cells.odt", &bytes);
+    let content = part_of(&bytes, "content.xml");
+    // Other programs see the objects as characters in the cell.
+    let cell = content
+        .split("<table:table-cell")
+        .find(|c| c.contains(">Texto<"))
+        .unwrap();
+    assert_eq!(
+        cell.matches("text:anchor-type=\"as-char\"").count(),
+        2,
+        "{cell}"
+    );
+    let again = read_odt(&bytes).unwrap();
+    let marks = again.cell_object_marks();
+    assert_eq!(marks.len(), 2, "{marks:?}");
+    let holder = again
+        .objects()
+        .iter()
+        .find(|o| matches!(o.kind, ObjectKind::Table(_)))
+        .unwrap();
+    let ObjectKind::Table(cells) = &holder.kind else {
+        unreachable!()
+    };
+    // In their order, after the text, which keeps no line for them.
+    let widths: Vec<f64> = cells
+        .cell(0, 1)
+        .objects
+        .iter()
+        .map(|&id| {
+            let object = again
+                .objects()
+                .get(desk_model::NodeId::from_nonzero(id))
+                .unwrap();
+            assert_eq!(object.anchor, Anchor::InText);
+            object.frame.width.to_pt()
+        })
+        .collect();
+    assert_eq!(widths, [30.0, 20.0]);
+    assert_eq!(
+        cells.cell(0, 1).content,
+        desk_table::Content::Text("Texto".to_owned())
+    );
+    let floating = again
+        .objects()
+        .iter()
+        .filter(|o| o.anchor != Anchor::InText)
+        .count();
+    assert_eq!(floating, 1);
+    assert!(editor.document().objects().get(table).is_some());
+
+    // From another program, without the table of Desk.
+    let start = content.find(" desk:table=\"").unwrap();
+    let open = start + " desk:table=\"".len();
+    let end = open + content[open..].find('"').unwrap() + 1;
+    let foreign = format!("{}{}", &content[..start], &content[end..]);
+    let other = read_odt(&with_part(&bytes, "content.xml", &foreign)).unwrap();
+    let marks = other.cell_object_marks();
+    assert_eq!(marks.len(), 2, "{marks:?}");
+    let ObjectKind::Table(cells) = &other
+        .objects()
+        .iter()
+        .find(|o| matches!(o.kind, ObjectKind::Table(_)))
+        .unwrap()
+        .kind
+    else {
+        unreachable!()
+    };
+    assert_eq!(
+        cells.cell(0, 1).content,
+        desk_table::Content::Text("Texto".to_owned())
+    );
+}
+
+#[test]
+fn w106_objects_in_the_cells_of_a_table_of_the_master_stay_in_them() {
+    use desk_model::{Anchor, Editor, Frame, Object, ObjectKind, Shape};
+    let mut editor = Editor::new(Document::new_word_processing());
+    editor
+        .edit("Table", |edit| {
+            let mut table = Object::new(
+                edit.new_id(),
+                ObjectKind::Table(std::sync::Arc::new(desk_model::Table::new(2, 2))),
+                Frame::from_pt(72.0, 700.0, 144.0, 40.0),
+            );
+            table.anchor = Anchor::Master(None, desk_model::MarginPages::Default);
+            let table_id = table.id;
+            edit.add_object(table)?;
+            let mut square = Object::new(
+                edit.new_id(),
+                ObjectKind::Shape(Shape::Rectangle),
+                Frame::from_pt(0.0, 0.0, 20.0, 20.0),
+            );
+            square.anchor = Anchor::Page(0);
+            let id = square.id;
+            edit.add_object(square)?;
+            edit.put_object_in_cell(id, table_id, (1, 1))
+        })
+        .unwrap();
+    assert_eq!(editor.document().cell_object_marks().len(), 1);
+    let again = read_odt(&write_odt(editor.document()).unwrap()).unwrap();
+    let marks = again.cell_object_marks();
+    assert_eq!(marks.len(), 1, "{marks:?}");
+    for id in marks.keys() {
+        assert_eq!(again.objects().get(*id).unwrap().anchor, Anchor::InText);
+    }
+    let (_, (table, _)) = marks.iter().next().unwrap();
+    assert!(again.objects().get(*table).unwrap().anchor.is_master());
+}
