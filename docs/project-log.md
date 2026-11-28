@@ -3593,7 +3593,7 @@ paragraph, and objects on a second page.
 - `desk:chart` keeps the text of each part. The ODF chart that other
   programs read has no text of its own, as before.
 
-### 28 November: the validation on the Mac and its fixes (step 13 of W4, #PR)
+### 28 November: the validation on the Mac and its fixes (step 13 of W4, #283)
 
 - On the owner's Mac, Pages 15.4 was compared with the rows of W4 still
   to check. The notes and the `.pages` saved there stay outside the
