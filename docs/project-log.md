@@ -3572,6 +3572,25 @@ paragraph, and objects on a second page.
 - `desk:chart` keeps the interactive chart. The ODF chart that other
   programs draw is a static chart with every data set.
 
+### 28 November: the text of each part of a chart (step 12 of W4, #282)
+
+- The Chart tab has a Chart Font group, which the Chart tab of Pages
+  15.4 also has. It sets the font, bold, italic, color and size of the
+  text of the whole chart, or of one part alone: the title, the legend,
+  the value axis, the category axis, or the value labels and trendline
+  of one series. This closes B-013, the rest of GRF-08, which had waited
+  since B1. Before this PR a chart had one text, set only by its chart
+  style; Writer had no control for it.
+- A change to the whole chart goes to every part, and each part keeps
+  the rest of its own text, as Pages formats every title and label at
+  once. Use Chart Font gives a part the text of the chart again. The
+  title and the legend grow with the size of their text.
+- Not done: a chart style sets only the text of the whole chart, so a
+  part with text of its own keeps it when a style is applied. Pages 15.4
+  shows nothing more about this, so no row moves.
+- `desk:chart` keeps the text of each part. The ODF chart that other
+  programs read has no text of its own, as before.
+
 ## Decisions, with their reasons and consequences
 
 Ids `D-nnn` and `R-nnn` are those of [decisions.md](decisions.md).

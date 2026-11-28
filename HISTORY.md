@@ -8,6 +8,8 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since 0.7.0 (unreleased)
 
+* Added: Chart Font formats the text of a whole chart, or of its title,
+  legend, axes or the labels of one series alone (#282).
 * Added: interactive column, bar, scatter and bubble charts, which step
   through their data sets with a slider and buttons (#281).
 * Added: reference lines in charts, at the average, median, minimum,
