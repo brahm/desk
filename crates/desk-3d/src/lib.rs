@@ -13,9 +13,9 @@
 //! (`usda`) or the binary one (`usdc`), the pictures of its textures and
 //! the samples in time that move its prims; and glTF 2.0, as text (`.gltf`) or binary (`.glb`), with the animation
 //! of its nodes. A model of a format that a document does not keep,
-//! Wavefront OBJ with its MTL materials, FBX with its animation or PRC,
-//! the 3D of PDF documents, as its tessellations draw it, is turned into
-//! a GLB by [`import`]. A reader takes the meshes of the model with their
+//! Wavefront OBJ with its MTL materials, FBX with its animation, PRC,
+//! the 3D of PDF documents, as its tessellations draw it, or U3D, the
+//! other 3D of PDF documents, is turned into a GLB by [`import`]. A reader takes the meshes of the model with their
 //! places, the colors and textures of their materials, and leaves the
 //! rest: lights, cameras and skeletons.
 //!
@@ -38,6 +38,7 @@ mod obj;
 mod prc;
 mod raster;
 mod texture;
+mod u3d;
 mod usd;
 mod usdz;
 
@@ -174,11 +175,14 @@ pub enum Import {
     /// PRC, the 3D of PDF documents made by CAD programs, as its
     /// tessellations draw it.
     Prc,
+    /// U3D, the Universal 3D of ECMA-363 that PDF documents and Microsoft
+    /// Office hold, with its meshes at their full detail.
+    U3d,
 }
 
 impl Import {
     /// All of them, as file dialogs list them.
-    pub const ALL: [Self; 3] = [Self::Obj, Self::Fbx, Self::Prc];
+    pub const ALL: [Self; 4] = [Self::Obj, Self::Fbx, Self::Prc, Self::U3d];
 
     /// The format of the bytes of a file, from its start.
     pub fn sniff(bytes: &[u8]) -> Option<Self> {
@@ -186,6 +190,8 @@ impl Import {
             Some(Self::Fbx)
         } else if prc::is_prc(bytes) {
             Some(Self::Prc)
+        } else if u3d::is_u3d(bytes) {
+            Some(Self::U3d)
         } else if obj::is_obj(bytes) {
             Some(Self::Obj)
         } else {
@@ -199,6 +205,7 @@ impl Import {
             Self::Obj => "model/obj",
             Self::Fbx => "application/vnd.autodesk.fbx",
             Self::Prc => "model/prc",
+            Self::U3d => "model/u3d",
         }
     }
 
@@ -208,6 +215,7 @@ impl Import {
             Self::Obj => "obj",
             Self::Fbx => "fbx",
             Self::Prc => "prc",
+            Self::U3d => "u3d",
         }
     }
 }
@@ -237,6 +245,13 @@ pub fn import(bytes: &[u8], files: &mut dyn FnMut(&str) -> Option<Vec<u8>>) -> R
         }
         (None, Some(Import::Prc)) => {
             let scene = prc::read(bytes)?;
+            if scene.triangle_count() == 0 {
+                return Err(Error::Empty);
+            }
+            glb::write(&scene, &[])
+        }
+        (None, Some(Import::U3d)) => {
+            let scene = u3d::read(bytes)?;
             if scene.triangle_count() == 0 {
                 return Err(Error::Empty);
             }
