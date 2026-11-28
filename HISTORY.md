@@ -8,6 +8,8 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since 0.7.0 (unreleased)
 
+* Added: 3D objects from U3D, the other 3D of PDF documents, with the
+  colors and textures of their meshes (#285).
 * Added: a picture, shape or equation pasted with a table cell selected
   goes in the cell, under its text, and ODF keeps it there (#284).
 * Added: the Axis tab sets the x axis of scatter and bubble charts and
