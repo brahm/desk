@@ -3565,7 +3565,8 @@ paragraph, and objects on a second page.
 - Not done here: whether a data set of an interactive scatter or bubble
   is also a category was not seen on the Mac. It goes to the validation
   of step 13 of W4. Dragging the knob of the slider is not done either:
-  a press on the slider jumps to the nearest data set.
+  a press on the slider jumps to the nearest data set; the drag moved
+  to W5 (B-084).
 - `desk:chart` keeps the interactive chart. The ODF chart that other
   programs draw is a static chart with every data set.
 
