@@ -12,9 +12,9 @@ use std::rc::Rc;
 
 use adw::prelude::*;
 use desk_model::chart::{
-    Chart, ChartKind, Collection, DataSetName, ErrorAmount, ErrorBars, ErrorDirection,
-    LabelPosition, Lighting, ReferenceKind, ReferenceLine, Scale, SeriesFill, Symbol, TrendKind,
-    Trendline,
+    Chart, ChartKind, ChartPart, ChartText, Collection, DataSetName, ErrorAmount, ErrorBars,
+    ErrorDirection, LabelPosition, Lighting, ReferenceKind, ReferenceLine, Scale, SeriesFill,
+    Symbol, TrendKind, Trendline,
 };
 use desk_model::table::Num;
 
@@ -22,7 +22,7 @@ use crate::compact;
 use crate::editing::TextEditor;
 use crate::formatting::EditorOf;
 use crate::i18n::{n_, tr};
-use crate::table_pane::{from_gdk, to_gdk};
+use crate::table_pane::{from_gdk, to_gdk, toggle};
 
 /// The kinds of the menu, in the order of [`ChartKind::ALL`].
 pub(crate) const KINDS: [&str; 14] = [
@@ -40,6 +40,16 @@ pub(crate) const KINDS: [&str; 14] = [
     n_("Radar"),
     n_("Mixed"),
     n_("2-Axis"),
+];
+
+/// The parts of Chart Font before the series, in the order of
+/// [`ChartGroups::text_part`] (B-013).
+const TEXT_PARTS: [&str; 5] = [
+    n_("Whole Chart"),
+    n_("Title"),
+    n_("Legend"),
+    n_("Value Axis"),
+    n_("Category Axis"),
 ];
 
 const COLLECTIONS: [&str; 5] = [
@@ -158,6 +168,16 @@ pub struct ChartGroups {
     editor: EditorOf,
     chart: compact::Group,
     scene: compact::Group,
+    /// Chart Font of the Chart tab: the text of the whole chart or of one
+    /// of its parts (GRF-08, B-013).
+    font_group: compact::Group,
+    text_part: compact::ComboRow,
+    font: gtk::FontDialogButton,
+    text_bold: gtk::ToggleButton,
+    text_italic: gtk::ToggleButton,
+    text_color: gtk::ColorDialogButton,
+    text_size: compact::SpinRow,
+    text_reset: gtk::Button,
     /// Interactive Chart of the Chart tab (W141).
     interactive: compact::Group,
     interactive_on: compact::SwitchRow,
@@ -298,6 +318,41 @@ impl ChartGroups {
         scene.add(&depth);
         scene.add(&lighting);
         scene.add(&bevel);
+
+        // Chart Font (GRF-08): the font, style, color and size of the
+        // text of the whole chart, or of its title, legend, axes or the
+        // labels of one series apart (B-013).
+        let text_part = compact::ComboRow::builder()
+            .title(tr("Text Of"))
+            .model(&gtk::StringList::new(&[]))
+            .build();
+        let font = gtk::FontDialogButton::builder()
+            .dialog(&gtk::FontDialog::new())
+            .level(gtk::FontLevel::Family)
+            .valign(gtk::Align::Center)
+            .build();
+        let text_bold = toggle("format-text-bold-symbolic", n_("Bold"));
+        let text_italic = toggle("format-text-italic-symbolic", n_("Italic"));
+        let text_color = gtk::ColorDialogButton::builder()
+            .dialog(&gtk::ColorDialog::new())
+            .valign(gtk::Align::Center)
+            .build();
+        let font_row = compact::ActionRow::builder().title(tr("Font")).build();
+        font_row.add_suffix(&font);
+        font_row.add_suffix(&text_bold);
+        font_row.add_suffix(&text_italic);
+        font_row.add_suffix(&text_color);
+        let text_size = spin(n_("Size"), 1.0, 400.0, 1.0);
+        text_size.set_subtitle(&tr("Points"));
+        let text_reset = gtk::Button::builder()
+            .label(tr("Use Chart Font"))
+            .margin_top(6)
+            .build();
+        let font_group = compact::Group::builder().title(tr("Chart Font")).build();
+        font_group.add(&text_part);
+        font_group.add(&font_row);
+        font_group.add(&text_size);
+        font_group.add_widget(&text_reset);
 
         // Interactive Chart of Pages 15.4 (W141): the controls, where the
         // name of the data set shows, and the data set shown, which the
@@ -483,6 +538,14 @@ impl ChartGroups {
             editor: editor.clone(),
             chart,
             scene,
+            font_group,
+            text_part,
+            font,
+            text_bold,
+            text_italic,
+            text_color,
+            text_size,
+            text_reset,
             interactive,
             interactive_on,
             controls,
@@ -548,16 +611,18 @@ impl ChartGroups {
         });
         this.connect(&editor);
         this.connect_references(&editor, &add_reference);
+        this.connect_text(&editor);
         this
     }
 
-    /// The groups: Chart Styles, Chart, 3D Scene and Interactive Chart
+    /// The groups: Chart Styles, Chart, Chart Font, 3D Scene and Interactive Chart
     /// for the Chart tab, the axes and their reference lines for the Axis
     /// tab and Series for the Series tab.
-    pub fn groups(&self) -> [&compact::Group; 8] {
+    pub fn groups(&self) -> [&compact::Group; 9] {
         [
             &self.styles,
             &self.chart,
+            &self.font_group,
             &self.scene,
             &self.interactive,
             &self.value_axis,
@@ -674,6 +739,118 @@ impl ChartGroups {
                 this.show(&editor);
             }
         });
+    }
+
+    /// The part whose text Chart Font shows (B-013): the whole chart,
+    /// its title, legend and axes, then each series.
+    fn text_part(&self) -> ChartPart {
+        match self.text_part.selected() {
+            1 => ChartPart::Title,
+            2 => ChartPart::Legend,
+            3 => ChartPart::ValueAxis,
+            4 => ChartPart::CategoryAxis,
+            n if n != gtk::INVALID_LIST_POSITION && n >= TEXT_PARTS.len() as u32 => {
+                ChartPart::Series(n as usize - TEXT_PARTS.len())
+            }
+            _ => ChartPart::Chart,
+        }
+    }
+
+    /// Chart Font: each control changes the text of the part chosen, and
+    /// Use Chart Font gives it that of the chart again (B-013).
+    fn connect_text(self: &Rc<Self>, editor: &EditorOf) {
+        type Change = fn(&ChartGroups, &mut ChartText);
+        let make = |this: &Rc<Self>, f: Change| {
+            let weak = Rc::downgrade(this);
+            let editor = editor.clone();
+            move || {
+                let Some(this) = weak.upgrade() else { return };
+                if this.updating.get() {
+                    return;
+                }
+                if let Some(editor) = editor() {
+                    let part = this.text_part();
+                    editor.change_chart("Chart Font", |chart| {
+                        chart.change_text(part, |t| f(&this, t));
+                    });
+                    this.show(&editor);
+                }
+            }
+        };
+        let f = make(self, |this, t| {
+            if let Some(family) = this.font.font_desc().and_then(|d| d.family()) {
+                t.font = family.to_string();
+            }
+        });
+        self.font.connect_font_desc_notify(move |_| f());
+        let f = make(self, |this, t| t.bold = this.text_bold.is_active());
+        self.text_bold.connect_toggled(move |_| f());
+        let f = make(self, |this, t| t.italic = this.text_italic.is_active());
+        self.text_italic.connect_toggled(move |_| f());
+        let f = make(self, |this, t| t.color = from_gdk(&this.text_color.rgba()));
+        self.text_color.connect_rgba_notify(move |_| f());
+        let f = make(self, |this, t| {
+            t.size = (this.text_size.value() * 1000.0)
+                .round()
+                .clamp(1.0, 400_000.0) as u32;
+        });
+        self.text_size.connect_value_notify(move |_| f());
+        let weak = Rc::downgrade(self);
+        let editor_of = editor.clone();
+        self.text_reset.connect_clicked(move |_| {
+            let Some(this) = weak.upgrade() else { return };
+            if let Some(editor) = editor_of() {
+                let part = this.text_part();
+                editor.change_chart("Chart Font", |chart| chart.clear_text(part));
+                this.show(&editor);
+            }
+        });
+        let weak = Rc::downgrade(self);
+        let editor = editor.clone();
+        self.text_part.connect_selected_notify(move |_| {
+            let Some(this) = weak.upgrade() else { return };
+            if this.updating.get() {
+                return;
+            }
+            if let Some(editor) = editor() {
+                this.show(&editor);
+            }
+        });
+    }
+
+    /// Chart Font: the parts, and the text of the one chosen.
+    fn show_text(&self, chart: &Chart) {
+        let at = self.text_part.selected();
+        let mut names: Vec<String> = TEXT_PARTS.iter().map(|n| tr(n)).collect();
+        names.extend((0..chart.series_count()).map(|s| chart.series_name(s).to_owned()));
+        let names: Vec<&str> = names.iter().map(String::as_str).collect();
+        self.text_part
+            .set_model(Some(&gtk::StringList::new(&names)));
+        let at = if at == gtk::INVALID_LIST_POSITION || at as usize >= names.len() {
+            0
+        } else {
+            at
+        };
+        self.text_part.set_selected(at);
+        let part = self.text_part();
+        let text = chart.text_of(part);
+        let family = self.font.font_desc().and_then(|d| d.family());
+        if family.as_deref() != Some(text.font.as_str()) {
+            self.font
+                .set_font_desc(&gtk::pango::FontDescription::from_string(&text.font));
+        }
+        if self.text_bold.is_active() != text.bold {
+            self.text_bold.set_active(text.bold);
+        }
+        if self.text_italic.is_active() != text.italic {
+            self.text_italic.set_active(text.italic);
+        }
+        self.text_color.set_rgba(&to_gdk(text.color));
+        let size = f64::from(text.size) / 1000.0;
+        if (self.text_size.value() - size).abs() > 1e-9 {
+            self.text_size.set_value(size);
+        }
+        self.text_reset.set_visible(chart.has_own_text(part));
     }
 
     /// Interactive Chart: shown for the kinds that can be, in 2D (W141).
@@ -1057,6 +1234,7 @@ impl ChartGroups {
         });
         set_switch(&self.bevel, chart.scene.bevel);
         self.show_interactive(&chart);
+        self.show_text(&chart);
         self.value_axis.set_visible(!pie);
         self.category_axis.set_visible(!pie);
         let selected = editor.selected_objects();

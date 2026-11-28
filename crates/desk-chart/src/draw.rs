@@ -9,8 +9,9 @@ use std::f32::consts::PI;
 use desk_table::{Color, Num};
 
 use crate::model::{
-    Chart, ChartKind, DataSetName, ErrorDirection, LabelPosition, Lighting, NumberStyle, Scale,
-    SeriesFill, SeriesKind, SeriesStyle, Symbol, Texture, TrendKind, ValueAxis, darker, lighter,
+    Chart, ChartKind, ChartPart, DataSetName, ErrorDirection, LabelPosition, Lighting, NumberStyle,
+    Scale, SeriesFill, SeriesKind, SeriesStyle, Symbol, Texture, TrendKind, ValueAxis, darker,
+    lighter,
 };
 use crate::stats;
 
@@ -510,7 +511,26 @@ impl Ctx<'_> {
         angle: f32,
         bold: bool,
     ) {
-        let t = &self.chart.text;
+        self.text_in(ChartPart::Chart, x, y, text, size, align, angle, bold);
+    }
+
+    /// A line of text of a part of the chart, in the text of that part
+    /// (B-013): its size grows with that of the part as against the
+    /// chart's.
+    #[allow(clippy::too_many_arguments)]
+    fn text_in(
+        &mut self,
+        part: ChartPart,
+        x: f32,
+        y: f32,
+        text: impl Into<String>,
+        size: f32,
+        align: Align,
+        angle: f32,
+        bold: bool,
+    ) {
+        let size = self.scaled(part, size);
+        let t = self.chart.text_of(part);
         self.out.marks.push(Mark::Text {
             x,
             y,
@@ -556,8 +576,17 @@ impl Ctx<'_> {
         style.write(v, self.decimal, self.group)
     }
 
-    fn width(&self, text: &str, size: f32) -> f32 {
-        (self.measure)(text, size)
+    /// How wide text of a part is, in the size of that part (B-013).
+    fn width_in(&self, part: ChartPart, text: &str, size: f32) -> f32 {
+        (self.measure)(text, self.scaled(part, size))
+    }
+
+    /// A size of the text of the chart in that of a part.
+    fn scaled(&self, part: ChartPart, size: f32) -> f32 {
+        let base = self.chart.text.size.max(1) as f32;
+        let own = self.chart.text_of(part).size as f32;
+        let scaled = size * own / base;
+        if scaled.is_finite() { scaled } else { size }
     }
 }
 
@@ -604,9 +633,19 @@ pub fn draw(
     }
     if let Some(title) = &chart.title {
         let s = size * 1.4;
-        top += s;
-        cx.text(width / 2.0, top, title.clone(), s, Align::Middle, 0.0, true);
-        top += s * 0.6;
+        let tall = cx.scaled(ChartPart::Title, s);
+        top += tall;
+        cx.text_in(
+            ChartPart::Title,
+            width / 2.0,
+            top,
+            title.clone(),
+            s,
+            Align::Middle,
+            0.0,
+            true,
+        );
+        top += tall * 0.6;
     }
     if chart.legend && chart.series_count() > 0 {
         top = legend(&mut cx, left, right, top + 2.0);
@@ -819,8 +858,11 @@ fn data_set_controls(
 fn legend(cx: &mut Ctx<'_>, left: f32, right: f32, top: f32) -> f32 {
     let chart = cx.chart;
     let size = cx.size;
-    let swatch = size * 0.8;
-    let gap = size;
+    // The swatches and the lines are as big as the text of the legend
+    // (B-013).
+    let tall = cx.scaled(ChartPart::Legend, size);
+    let swatch = tall * 0.8;
+    let gap = tall;
     // A scatter or a bubble chart names each plotted series after its y
     // values, and shows its look; other kinds, each series (W142).
     let names: Vec<(usize, usize, String)> = if chart.kind.has_x_values() {
@@ -838,7 +880,7 @@ fn legend(cx: &mut Ctx<'_>, left: f32, right: f32, top: f32) -> f32 {
     let entries: Vec<(usize, usize, String, f32)> = names
         .into_iter()
         .map(|(s, look, n)| {
-            let w = swatch + 4.0 + cx.width(&n, size);
+            let w = swatch + 4.0 + cx.width_in(ChartPart::Legend, &n, size);
             (s, look, n, w)
         })
         .collect();
@@ -860,7 +902,7 @@ fn legend(cx: &mut Ctx<'_>, left: f32, right: f32, top: f32) -> f32 {
         let total: f32 =
             line.iter().map(|e| e.3).sum::<f32>() + gap * line.len().saturating_sub(1) as f32;
         let mut x = (left + right - total) / 2.0;
-        y += size * 1.2;
+        y += tall * 1.2;
         for (s, look, name, w) in line {
             let style = chart.style(*look);
             let sy = y - swatch;
@@ -876,7 +918,8 @@ fn legend(cx: &mut Ctx<'_>, left: f32, right: f32, top: f32) -> f32 {
                 category: None,
                 rect: (x, sy, *w, swatch),
             });
-            cx.text(
+            cx.text_in(
+                ChartPart::Legend,
                 x + swatch + 4.0,
                 y,
                 name.clone(),
@@ -888,7 +931,7 @@ fn legend(cx: &mut Ctx<'_>, left: f32, right: f32, top: f32) -> f32 {
             x += w + gap;
         }
     }
-    y + size * 0.4
+    y + tall * 0.4
 }
 
 /// The values of each series in each category, stacked or as they are;
@@ -1111,7 +1154,7 @@ fn axis_label_width(cx: &Ctx<'_>, axis: &ValueAxis, range: &Range) -> f32 {
     range
         .ticks()
         .iter()
-        .map(|v| cx.width(&axis_text(cx, axis, *v), cx.size))
+        .map(|v| cx.width_in(ChartPart::ValueAxis, &axis_text(cx, axis, *v), cx.size))
         .fold(0.0, f32::max)
         + 4.0
 }
@@ -1162,7 +1205,8 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
     if let Some(t) = &chart.value_axis.title {
         if horizontal {
             h -= line_h;
-            cx.text(
+            cx.text_in(
+                ChartPart::ValueAxis,
                 x0 + w / 2.0,
                 y0 + h + line_h - 2.0,
                 t.clone(),
@@ -1172,7 +1216,8 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
                 false,
             );
         } else {
-            cx.text(
+            cx.text_in(
+                ChartPart::ValueAxis,
                 x0 + size,
                 y0 + h / 2.0,
                 t.clone(),
@@ -1187,7 +1232,8 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
     }
     if let Some(t) = &chart.category_axis.title {
         if horizontal {
-            cx.text(
+            cx.text_in(
+                ChartPart::CategoryAxis,
                 x0 + size,
                 y0 + h / 2.0,
                 t.clone(),
@@ -1200,7 +1246,8 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
             w -= line_h;
         } else {
             h -= line_h;
-            cx.text(
+            cx.text_in(
+                ChartPart::CategoryAxis,
                 x0 + w / 2.0,
                 y0 + h + line_h - 2.0,
                 t.clone(),
@@ -1215,7 +1262,8 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
         let lw = axis_label_width(cx, &chart.value_axis2, r2);
         w -= lw;
         if let Some(t) = &chart.value_axis2.title {
-            cx.text(
+            cx.text_in(
+                ChartPart::ValueAxis,
                 x0 + w + lw - 2.0,
                 y0 + h / 2.0,
                 t.clone(),
@@ -1231,7 +1279,7 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
     let cat_label_w = if chart.category_axis.labels {
         cat_labels
             .iter()
-            .map(|t| cx.width(t, size))
+            .map(|t| cx.width_in(ChartPart::CategoryAxis, t, size))
             .fold(0.0, f32::max)
             + 6.0
     } else {
@@ -1326,7 +1374,8 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
             if axis.labels && (i > 0 || axis.min_label) {
                 let text = axis_text(cx, axis, *t);
                 if horizontal {
-                    cx.text(
+                    cx.text_in(
+                        ChartPart::ValueAxis,
                         p,
                         y0 + h + size * 1.1,
                         text,
@@ -1336,7 +1385,8 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
                         false,
                     );
                 } else if ri == 0 {
-                    cx.text(
+                    cx.text_in(
+                        ChartPart::ValueAxis,
                         x0 - 4.0,
                         p + size * 0.35,
                         text,
@@ -1346,7 +1396,8 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
                         false,
                     );
                 } else {
-                    cx.text(
+                    cx.text_in(
+                        ChartPart::ValueAxis,
                         x0 + w + d.0 + 4.0,
                         p + size * 0.35,
                         text,
@@ -1426,7 +1477,8 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
         if ca.labels && shown {
             let p = cat_center(c);
             if horizontal {
-                cx.text(
+                cx.text_in(
+                    ChartPart::CategoryAxis,
                     x0 - 4.0,
                     p + size * 0.35,
                     cat_labels[c].clone(),
@@ -1436,7 +1488,8 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
                     false,
                 );
             } else {
-                cx.text(
+                cx.text_in(
+                    ChartPart::CategoryAxis,
                     p,
                     y0 + h + size * 1.1,
                     cat_labels[c].clone(),
@@ -1473,7 +1526,7 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
             .copied()
             .find(|s| values[*s][c].is_some_and(|v| (v < 0.0) == negative && v != 0.0))
     };
-    let mut labels: Vec<(f32, f32, String, Align)> = Vec::new();
+    let mut labels: Vec<(f32, f32, String, Align, usize)> = Vec::new();
     let draw_order: Vec<usize> = (0..ns).collect();
     // Areas first, then columns, then lines, so lines stay visible.
     for pass in [SeriesKind::Area, SeriesKind::Column, SeriesKind::Line] {
@@ -1573,7 +1626,7 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
                                 horizontal,
                                 size,
                             );
-                            labels.push((lx, ly, text, al));
+                            labels.push((lx, ly, text, al, s));
                         }
                     }
                 }
@@ -1725,6 +1778,7 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
                                     xy[i].1 - 5.0,
                                     cx.number(&style.labels.number, *v),
                                     Align::Middle,
+                                    s,
                                 ));
                             }
                         }
@@ -1735,19 +1789,27 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
                     {
                         let xs: Vec<f64> = pts.iter().map(|(c, _)| *c as f64 + 1.0).collect();
                         let ys: Vec<f64> = pts.iter().map(|(_, v)| *v).collect();
-                        trendline(cx, trend, &style, &xs, &ys, &|x: f64, y: f64| {
-                            let c = x - 1.0;
-                            let p = if horizontal {
-                                y0 + cat_w * (c as f32 + 0.5)
-                            } else {
-                                x0 + cat_w * (c as f32 + 0.5)
-                            };
-                            if horizontal {
-                                (pos(r, y), p)
-                            } else {
-                                (p, pos(r, y))
-                            }
-                        });
+                        trendline(
+                            cx,
+                            ChartPart::Series(s),
+                            trend,
+                            &style,
+                            &xs,
+                            &ys,
+                            &|x: f64, y: f64| {
+                                let c = x - 1.0;
+                                let p = if horizontal {
+                                    y0 + cat_w * (c as f32 + 0.5)
+                                } else {
+                                    x0 + cat_w * (c as f32 + 0.5)
+                                };
+                                if horizontal {
+                                    (pos(r, y), p)
+                                } else {
+                                    (p, pos(r, y))
+                                }
+                            },
+                        );
                     }
                 }
             }
@@ -1760,19 +1822,27 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
                     .collect();
                 let xs: Vec<f64> = pts.iter().map(|(c, _)| *c as f64 + 1.0).collect();
                 let ys: Vec<f64> = pts.iter().map(|(_, v)| *v).collect();
-                trendline(cx, trend, &style, &xs, &ys, &|x: f64, y: f64| {
-                    let c = x - 1.0;
-                    let p = if horizontal {
-                        y0 + cat_w * (c as f32 + 0.5)
-                    } else {
-                        x0 + cat_w * (c as f32 + 0.5)
-                    };
-                    if horizontal {
-                        (pos(r, y), p)
-                    } else {
-                        (p, pos(r, y))
-                    }
-                });
+                trendline(
+                    cx,
+                    ChartPart::Series(s),
+                    trend,
+                    &style,
+                    &xs,
+                    &ys,
+                    &|x: f64, y: f64| {
+                        let c = x - 1.0;
+                        let p = if horizontal {
+                            y0 + cat_w * (c as f32 + 0.5)
+                        } else {
+                            x0 + cat_w * (c as f32 + 0.5)
+                        };
+                        if horizontal {
+                            (pos(r, y), p)
+                        } else {
+                            (p, pos(r, y))
+                        }
+                    },
+                );
             }
         }
     }
@@ -1793,8 +1863,17 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
             }
         });
     }
-    for (x, y, text, align) in labels {
-        cx.text(x, y, text, size * 0.9, align, 0.0, false);
+    for (x, y, text, align, s) in labels {
+        cx.text_in(
+            ChartPart::Series(s),
+            x,
+            y,
+            text,
+            size * 0.9,
+            align,
+            0.0,
+            false,
+        );
     }
 }
 
@@ -1891,12 +1970,21 @@ fn reference_lines(
         let caption = caption.join(": ");
         let (x, y, align) = if (a.1 - b.1).abs() < f32::EPSILON {
             (b.0, b.1 - 3.0, Align::End)
-        } else if b.0 + 3.0 + cx.width(&caption, size * 0.9) > right {
+        } else if b.0 + 3.0 + cx.width_in(ChartPart::ValueAxis, &caption, size * 0.9) > right {
             (b.0 - 3.0, b.1 + size, Align::End)
         } else {
             (b.0 + 3.0, b.1 + size, Align::Start)
         };
-        cx.text(x, y, caption, size * 0.9, align, 0.0, false);
+        cx.text_in(
+            ChartPart::ValueAxis,
+            x,
+            y,
+            caption,
+            size * 0.9,
+            align,
+            0.0,
+            false,
+        );
     }
 }
 
@@ -1987,6 +2075,7 @@ fn error_bar(
 
 fn trendline(
     cx: &mut Ctx<'_>,
+    part: ChartPart,
     trend: &crate::model::Trendline,
     style: &SeriesStyle,
     xs: &[f64],
@@ -2030,7 +2119,16 @@ fn trendline(
         if let Some(last) = pts.last() {
             let mut y = last.1 - cx.size * 0.5;
             for line in caption {
-                cx.text(last.0, y, line, cx.size * 0.85, Align::End, 0.0, false);
+                cx.text_in(
+                    part,
+                    last.0,
+                    y,
+                    line,
+                    cx.size * 0.85,
+                    Align::End,
+                    0.0,
+                    false,
+                );
                 y -= cx.size;
             }
         }
@@ -2157,7 +2255,8 @@ fn scatter(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
     h -= size * 1.3;
     if let Some(t) = &chart.x_axis.title {
         h -= size * 1.3;
-        cx.text(
+        cx.text_in(
+            ChartPart::CategoryAxis,
             x0 + w / 2.0,
             y0 + h + size * 2.5,
             t.clone(),
@@ -2168,7 +2267,8 @@ fn scatter(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
         );
     }
     if let Some(t) = &chart.value_axis.title {
-        cx.text(
+        cx.text_in(
+            ChartPart::ValueAxis,
             area.0 + size,
             y0 + h / 2.0,
             t.clone(),
@@ -2201,7 +2301,8 @@ fn scatter(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
         }
         if chart.value_axis.labels {
             let text = axis_text(cx, &chart.value_axis, t);
-            cx.text(
+            cx.text_in(
+                ChartPart::ValueAxis,
                 x0 - 4.0,
                 py(t) + size * 0.35,
                 text,
@@ -2218,7 +2319,8 @@ fn scatter(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
         }
         if chart.x_axis.labels {
             let text = axis_text(cx, &chart.x_axis, t);
-            cx.text(
+            cx.text_in(
+                ChartPart::CategoryAxis,
                 px(t),
                 y0 + h + size * 1.1,
                 text,
@@ -2320,7 +2422,16 @@ fn scatter(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
                     None => (pts[i].1, y - 5.0),
                 };
                 let text = cx.number(&style.labels.number, value);
-                cx.text(x, ly, text, size * 0.9, Align::Middle, 0.0, false);
+                cx.text_in(
+                    ChartPart::Series(plotted[p].y),
+                    x,
+                    ly,
+                    text,
+                    size * 0.9,
+                    Align::Middle,
+                    0.0,
+                    false,
+                );
             }
         }
         if let Some(trend) = &style.trend
@@ -2332,7 +2443,15 @@ fn scatter(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
             order.sort_by(|a, b| xs[*a].total_cmp(&xs[*b]));
             let xs: Vec<f64> = order.iter().map(|i| xs[*i]).collect();
             let ys: Vec<f64> = order.iter().map(|i| ys[*i]).collect();
-            trendline(cx, trend, &style, &xs, &ys, &|x, y| (px(x), py(y)));
+            trendline(
+                cx,
+                ChartPart::Series(plotted[p].y),
+                trend,
+                &style,
+                &xs,
+                &ys,
+                &|x, y| (px(x), py(y)),
+            );
         }
     }
     // The reference lines of both axes, over the points (W144), of the
@@ -2368,7 +2487,7 @@ fn radar(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
     let range = value_range(&chart.value_axis, lo, hi, true);
     let (x0, y0, w, h) = area;
     let label_w = (0..nc)
-        .map(|c| cx.width(chart.category_name(c), size))
+        .map(|c| cx.width_in(ChartPart::CategoryAxis, chart.category_name(c), size))
         .fold(0.0, f32::max);
     let r = (w / 2.0 - label_w - 6.0).min(h / 2.0 - size * 1.6);
     if r <= 4.0 {
@@ -2397,7 +2516,8 @@ fn radar(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
         if axis.labels && (i > 0 || axis.min_label) {
             let (lx, ly) = at(0, f);
             let text = axis_text(cx, axis, *t);
-            cx.text(
+            cx.text_in(
+                ChartPart::ValueAxis,
                 lx + 3.0,
                 ly + size * 0.35,
                 text,
@@ -2423,7 +2543,8 @@ fn radar(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
             } else {
                 Align::Middle
             };
-            cx.text(
+            cx.text_in(
+                ChartPart::CategoryAxis,
                 lx + 4.0 * a.cos(),
                 ly + 4.0 * a.sin() + size * (0.35 + 0.5 * a.sin()),
                 chart.category_name(c).to_owned(),
@@ -2490,7 +2611,16 @@ fn radar(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
             });
             if style.labels.show {
                 let text = cx.number(&style.labels.number, v);
-                cx.text(*x, *y - 5.0, text, size * 0.9, Align::Middle, 0.0, false);
+                cx.text_in(
+                    ChartPart::Series(s),
+                    *x,
+                    *y - 5.0,
+                    text,
+                    size * 0.9,
+                    Align::Middle,
+                    0.0,
+                    false,
+                );
             }
         }
     }
@@ -2669,7 +2799,16 @@ fn pie(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
         let n = lines.len() as f32;
         for (i, line) in lines.into_iter().enumerate() {
             let y = ly + size * 0.35 + (i as f32 - (n - 1.0) / 2.0) * size * 1.1;
-            cx.text(lx, y, line, size, Align::Middle, 0.0, false);
+            cx.text_in(
+                ChartPart::Series(s),
+                lx,
+                y,
+                line,
+                size,
+                Align::Middle,
+                0.0,
+                false,
+            );
         }
     }
 }
@@ -3218,6 +3357,52 @@ mod tests {
         let mut chart = Chart::new(ChartKind::Column);
         chart.interactive = Some(Interactive::default());
         assert_eq!(value_axis_values(&chart), [17.0, 55.0]);
+    }
+
+    #[test]
+    fn b013_each_part_of_a_chart_is_drawn_in_its_text() {
+        let mut chart = Chart::new(ChartKind::Column);
+        chart.title = Some("Vendas".into());
+        chart.series[0].labels.show = true;
+        chart.change_text(ChartPart::Title, |t| {
+            t.font = "Cantarell".into();
+            t.size = 20_000;
+        });
+        chart.change_text(ChartPart::Legend, |t| t.italic = true);
+        chart.change_text(ChartPart::CategoryAxis, |t| {
+            t.color = Color::rgb(0xff, 0, 0)
+        });
+        chart.change_text(ChartPart::Series(0), |t| t.bold = true);
+        let d = draw(&chart, 300.0, 200.0, &rough_width, ',', '.');
+        let mark = |name: &str| {
+            d.marks
+                .iter()
+                .find_map(|m| match m {
+                    Mark::Text {
+                        text,
+                        font,
+                        size,
+                        color,
+                        bold,
+                        italic,
+                        ..
+                    } if text == name => Some((font.clone(), *size, *color, *bold, *italic)),
+                    _ => None,
+                })
+                .unwrap_or_else(|| panic!("{name}"))
+        };
+        let base = chart.text.clone();
+        // The title, at 1.4 times its own size.
+        let title = mark("Vendas");
+        assert_eq!(title.0, "Cantarell");
+        assert!((title.1 - 28.0).abs() < 0.01);
+        assert!(mark("Região 1").4);
+        assert_eq!(mark("2008").2, Color::rgb(0xff, 0, 0));
+        // The value labels of the first series, bold; the value axis in
+        // the text of the chart.
+        assert!(mark("26").3);
+        let axis = mark("100");
+        assert_eq!((axis.0, axis.2, axis.3), (base.font, base.color, false));
     }
 
     #[test]

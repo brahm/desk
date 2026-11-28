@@ -445,6 +445,7 @@ impl Inspector {
         let [
             chart_styles,
             chart_group,
+            chart_font,
             scene,
             interactive,
             value_axis,
@@ -458,7 +459,7 @@ impl Inspector {
                 Tab::new(
                     "chart",
                     n_("Chart"),
-                    &[chart_styles, chart_group, interactive, scene],
+                    &[chart_styles, chart_group, chart_font, interactive, scene],
                 ),
                 Tab::new("axis", n_("Axis"), &[value_axis, references, category_axis]),
                 Tab::new("series", n_("Series"), &[series]),

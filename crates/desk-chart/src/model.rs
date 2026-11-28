@@ -570,6 +570,11 @@ pub struct ValueLabels {
     pub position: LabelPosition,
     /// How they are written.
     pub number: NumberStyle,
+    /// Their text, formatted apart from the rest of the chart (B-013);
+    /// none for that of the chart. New in W4: files written before take
+    /// none.
+    #[serde(default)]
+    pub text: Option<ChartText>,
 }
 
 /// Which way error bars go (GRF-13).
@@ -1072,6 +1077,42 @@ pub struct Chart {
     /// that shows them all.
     #[serde(default)]
     pub interactive: Option<Interactive>,
+    /// The text of the title, the legend and the axes, each formatted
+    /// apart from the rest of the chart (B-013).
+    #[serde(default)]
+    pub part_text: PartText,
+}
+
+/// A part of a chart whose text can be formatted apart from the rest
+/// (GRF-08, B-013).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub enum ChartPart {
+    /// The whole chart, and any text of no part of its own.
+    Chart,
+    /// The title.
+    Title,
+    /// The legend.
+    Legend,
+    /// The value axes: their labels, titles and reference lines.
+    ValueAxis,
+    /// The category axis, or the x axis of a scatter chart.
+    CategoryAxis,
+    /// The value labels and the trendline of a series.
+    Series(usize),
+}
+
+/// The text of the parts of a chart formatted apart from the rest
+/// (B-013); none for a part in the text of the chart.
+#[derive(Clone, Debug, Default, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize)]
+pub struct PartText {
+    /// The title.
+    pub title: Option<ChartText>,
+    /// The legend.
+    pub legend: Option<ChartText>,
+    /// The value axes.
+    pub value_axis: Option<ChartText>,
+    /// The category axis.
+    pub category_axis: Option<ChartText>,
 }
 
 /// How an interactive chart steps through its data sets (W141), as
@@ -1163,6 +1204,87 @@ impl Chart {
             bubble: BubbleOptions::default(),
             radar_circular: false,
             interactive: None,
+            part_text: PartText::default(),
+        }
+    }
+
+    /// The text of a part: its own, or that of the chart (B-013).
+    pub fn text_of(&self, part: ChartPart) -> &ChartText {
+        let own = match part {
+            ChartPart::Chart => None,
+            ChartPart::Title => self.part_text.title.as_ref(),
+            ChartPart::Legend => self.part_text.legend.as_ref(),
+            ChartPart::ValueAxis => self.part_text.value_axis.as_ref(),
+            ChartPart::CategoryAxis => self.part_text.category_axis.as_ref(),
+            ChartPart::Series(s) => self.series.get(s).and_then(|st| st.labels.text.as_ref()),
+        };
+        own.unwrap_or(&self.text)
+    }
+
+    /// The text of a part, formatted apart from the rest of the chart, to
+    /// change it; the whole chart's for [`ChartPart::Chart`]. A part that
+    /// had none of its own takes a copy of that of the chart.
+    pub fn text_of_mut(&mut self, part: ChartPart) -> &mut ChartText {
+        let base = self.text.clone();
+        let own = match part {
+            ChartPart::Chart => return &mut self.text,
+            ChartPart::Title => &mut self.part_text.title,
+            ChartPart::Legend => &mut self.part_text.legend,
+            ChartPart::ValueAxis => &mut self.part_text.value_axis,
+            ChartPart::CategoryAxis => &mut self.part_text.category_axis,
+            ChartPart::Series(s) => {
+                while self.series.len() <= s {
+                    let next = SeriesStyle::nth(self.series.len());
+                    self.series.push(next);
+                }
+                &mut self.series[s].labels.text
+            }
+        };
+        own.get_or_insert(base)
+    }
+
+    /// Whether a part has text of its own (B-013).
+    pub fn has_own_text(&self, part: ChartPart) -> bool {
+        !matches!(part, ChartPart::Chart) && !std::ptr::eq(self.text_of(part), &self.text)
+    }
+
+    /// Changes the text of a part (B-013). Of the whole chart, the change
+    /// goes to every part, as formatting the whole chart in Pages formats
+    /// every title and label at once (GRF-08).
+    pub fn change_text(&mut self, part: ChartPart, change: impl Fn(&mut ChartText)) {
+        change(self.text_of_mut(part));
+        if part != ChartPart::Chart {
+            return;
+        }
+        let parts = [
+            &mut self.part_text.title,
+            &mut self.part_text.legend,
+            &mut self.part_text.value_axis,
+            &mut self.part_text.category_axis,
+        ];
+        for text in parts.into_iter().flatten() {
+            change(text);
+        }
+        for style in &mut self.series {
+            if let Some(text) = style.labels.text.as_mut() {
+                change(text);
+            }
+        }
+    }
+
+    /// Gives a part the text of the chart again (B-013).
+    pub fn clear_text(&mut self, part: ChartPart) {
+        match part {
+            ChartPart::Chart => {}
+            ChartPart::Title => self.part_text.title = None,
+            ChartPart::Legend => self.part_text.legend = None,
+            ChartPart::ValueAxis => self.part_text.value_axis = None,
+            ChartPart::CategoryAxis => self.part_text.category_axis = None,
+            ChartPart::Series(s) => {
+                if let Some(style) = self.series.get_mut(s) {
+                    style.labels.text = None;
+                }
+            }
         }
     }
 
@@ -1460,6 +1582,52 @@ mod tests {
             .remove("reference_lines");
         let back: Chart = serde_json::from_value(old).unwrap();
         assert!(back.value_axis.reference_lines.is_empty());
+    }
+
+    #[test]
+    fn b013_a_part_of_a_chart_keeps_text_of_its_own() {
+        let mut chart = Chart::new(ChartKind::Column);
+        assert!(!chart.has_own_text(ChartPart::Legend));
+        chart.change_text(ChartPart::Legend, |t| t.size = 14_000);
+        chart.change_text(ChartPart::Series(1), |t| t.bold = true);
+        assert_eq!(chart.text_of(ChartPart::Legend).size, 14_000);
+        assert_eq!(chart.text_of(ChartPart::Legend).font, chart.text.font);
+        assert!(chart.text_of(ChartPart::Series(1)).bold);
+        assert!(!chart.text_of(ChartPart::Series(0)).bold);
+        assert_eq!(chart.text.size, 10_000);
+        assert!(chart.has_own_text(ChartPart::Legend));
+        // The whole chart changes every part, and leaves the rest of
+        // each as it was.
+        chart.change_text(ChartPart::Chart, |t| t.font = "Cantarell".into());
+        for part in [
+            ChartPart::Chart,
+            ChartPart::Title,
+            ChartPart::Legend,
+            ChartPart::Series(1),
+        ] {
+            assert_eq!(chart.text_of(part).font, "Cantarell");
+        }
+        assert_eq!(chart.text_of(ChartPart::Legend).size, 14_000);
+        // A series past the looks it had gets one.
+        chart.change_text(ChartPart::Series(5), |t| t.italic = true);
+        assert!(chart.text_of(ChartPart::Series(5)).italic);
+        // Kept as JSON; older charts have none.
+        let json = serde_json::to_value(&chart).unwrap();
+        let back: Chart = serde_json::from_value(json.clone()).unwrap();
+        assert_eq!(back, chart);
+        let mut old = json;
+        old.as_object_mut().unwrap().remove("part_text");
+        for style in old["series"].as_array_mut().unwrap() {
+            style["labels"].as_object_mut().unwrap().remove("text");
+        }
+        let back: Chart = serde_json::from_value(old).unwrap();
+        assert_eq!(back.part_text, PartText::default());
+        assert!(!back.has_own_text(ChartPart::Series(1)));
+        // Use Chart Font.
+        chart.clear_text(ChartPart::Legend);
+        chart.clear_text(ChartPart::Series(1));
+        assert!(!chart.has_own_text(ChartPart::Legend));
+        assert!(!chart.text_of(ChartPart::Series(1)).bold);
     }
 
     #[test]

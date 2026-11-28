@@ -17,9 +17,9 @@ pub use draw::{
     value_axis_values,
 };
 pub use model::{
-    CategoryAxis, Chart, ChartData, ChartKind, ChartText, Collection, DataLink, DataSetName,
-    ErrorAmount, ErrorBars, ErrorDirection, Interactive, LabelPosition, Lighting, NumberStyle,
-    PieOptions, ReferenceKind, ReferenceLine, Scale, Scene, SeriesFill, SeriesKind, SeriesStyle,
-    Symbol, Texture, TrendKind, Trendline, ValueAxis, ValueLabels, darker, lighter,
+    CategoryAxis, Chart, ChartData, ChartKind, ChartPart, ChartText, Collection, DataLink,
+    DataSetName, ErrorAmount, ErrorBars, ErrorDirection, Interactive, LabelPosition, Lighting,
+    NumberStyle, PieOptions, ReferenceKind, ReferenceLine, Scale, Scene, SeriesFill, SeriesKind,
+    SeriesStyle, Symbol, Texture, TrendKind, Trendline, ValueAxis, ValueLabels, darker, lighter,
 };
 pub use stats::{Fit, error_lengths, fit, moving_average};
