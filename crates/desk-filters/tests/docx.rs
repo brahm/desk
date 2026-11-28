@@ -243,7 +243,7 @@ fn exp_06_fields_headers_and_sections_go_to_word() {
         .map(|(_, x)| x.as_str())
         .unwrap();
     assert!(
-        footer.contains("<w:fldSimple w:instr=\" PAGE \">"),
+        footer.contains("<w:instrText xml:space=\"preserve\"> PAGE </w:instrText>"),
         "{footer}"
     );
     assert!(footer.contains("Page "), "{footer}");
@@ -330,7 +330,7 @@ fn exp_06_an_object_word_cannot_hold_goes_as_its_picture() {
         &document,
         &DocxExtras {
             picture: &picture,
-            page_starts: &[],
+            ..DocxExtras::default()
         },
     )
     .unwrap();
@@ -358,4 +358,35 @@ fn exp_06_a_new_document_is_a_word_document() {
     let types = part(&parts, "[Content_Types].xml");
     assert!(types.contains("wordprocessingml.document.main+xml"));
     assert!(part(&parts, "word/document.xml").contains("<w:body><w:p>"));
+}
+
+#[test]
+fn exp_06_fields_in_changes_and_bookmark_names_follow_word() {
+    let content = format!(
+        r##"{HEAD}<text:tracked-changes>
+<text:changed-region text:id="i"><text:insertion><office:change-info><dc:creator>Ana</dc:creator><dc:date>2026-11-24T13:00:00</dc:date></office:change-info></text:insertion></text:changed-region>
+</text:tracked-changes>
+<text:p>Page <text:change-start text:change-id="i"/>at <text:page-number text:select-page="current">1</text:page-number><text:change-end text:change-id="i"/>.</text:p>
+<text:p><text:bookmark-start text:name="Chapter one"/>Start<text:bookmark-end text:name="Chapter one"/> and <text:a xlink:href="#Chapter one">back</text:a>.</text:p>{TAIL}"##
+    );
+    let document = read_odt(&odt(&content)).unwrap();
+    let parts = written(&document, "w172-names.docx");
+    let body = part(&parts, "word/document.xml");
+    // A field in a tracked insertion is made of runs, which w:ins holds.
+    assert!(!body.contains("fldSimple"), "{body}");
+    let begin = body.find("<w:fldChar w:fldCharType=\"begin\"/>").unwrap();
+    let end = body.find("<w:fldChar w:fldCharType=\"end\"/>").unwrap();
+    let opened = body[..begin].rfind("<w:ins ").unwrap();
+    assert!(body[opened..begin].find("</w:ins>").is_none(), "{body}");
+    assert!(body[begin..end].contains("> PAGE </w:instrText>"), "{body}");
+    assert!(body[begin..end].find("</w:ins>").is_none(), "{body}");
+    // A name with a space is one Word takes, the same in the link.
+    assert!(
+        body.contains("<w:bookmarkStart w:id=\"1\" w:name=\"Chapter_one\"/>"),
+        "{body}"
+    );
+    assert!(
+        body.contains("<w:hyperlink w:anchor=\"Chapter_one\">"),
+        "{body}"
+    );
 }

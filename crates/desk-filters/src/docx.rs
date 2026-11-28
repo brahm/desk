@@ -36,6 +36,10 @@ pub struct DocxExtras<'a> {
     /// The paragraph of the body at the top of each page, which the
     /// objects fixed on that page are anchored to.
     pub page_starts: &'a [NodeId],
+    /// The number of the page each paragraph of the body starts on, as
+    /// it is written there, which the page references of a table of
+    /// contents show, since Word does not update fields as it opens.
+    pub page_numbers: &'a HashMap<NodeId, String>,
 }
 
 impl Default for DocxExtras<'_> {
@@ -43,9 +47,13 @@ impl Default for DocxExtras<'_> {
         Self {
             picture: &|_| None,
             page_starts: &[],
+            page_numbers: &EMPTY_NUMBERS,
         }
     }
 }
+
+static EMPTY_NUMBERS: std::sync::LazyLock<HashMap<NodeId, String>> =
+    std::sync::LazyLock::new(HashMap::new);
 
 /// Writes a document as a `.docx` file.
 pub fn write_docx(document: &Document, extras: &DocxExtras) -> Result<Vec<u8>, FilterError> {
@@ -378,7 +386,7 @@ impl Line {
         match link.as_deref() {
             Some(url) if !url.is_empty() => {
                 let target = match url.strip_prefix('#') {
-                    Some(name) => w::LinkTarget::Bookmark(name.to_owned()),
+                    Some(name) => w::LinkTarget::Bookmark(exporter.bookmark_name(name)),
                     None => w::LinkTarget::External(url.to_owned()),
                 };
                 self.top.push(w::Inline::Hyperlink { target, content });
@@ -393,7 +401,7 @@ impl Line {
 #[derive(Default)]
 struct Open {
     comments: Vec<NodeId>,
-    bookmark: Option<(std::sync::Arc<str>, u32)>,
+    bookmark: Option<(std::sync::Arc<str>, Option<u32>)>,
 }
 
 struct Exporter<'a> {
@@ -405,8 +413,9 @@ struct Exporter<'a> {
     list_nums: HashMap<StyleId, u32>,
     /// The definition of each list style.
     list_abstract: HashMap<StyleId, usize>,
-    /// The definitions of the items with levels of their own.
-    overrides: HashMap<ListLevel, u32>,
+    /// The lists of the items with levels of their own, by list style,
+    /// level and the level they have.
+    overrides: HashMap<(StyleId, usize, ListLevel), u32>,
     next_revision: u32,
     /// The comments, by their identifiers in the model: their own
     /// identifier and those of their replies.
@@ -417,6 +426,10 @@ struct Exporter<'a> {
     /// The bookmarks of the paragraphs that the page numbers of a table of
     /// contents refer to.
     page_marks: HashMap<NodeId, String>,
+    /// The names of bookmarks in Word, by their names in Desk.
+    bookmark_names: HashMap<String, String>,
+    /// The names of bookmarks in Word that have started.
+    bookmarks_started: HashSet<String>,
     /// The objects anchored to each paragraph, by its identifier.
     anchored: HashMap<NodeId, Vec<NodeId>>,
     /// The comments on each object.
@@ -613,6 +626,10 @@ impl<'a> Exporter<'a> {
                     }));
                     return;
                 }
+                // Word holds note references only in the body.
+                if story != Story::Body {
+                    return;
+                }
                 let Some(id) = self.note_id(*note) else {
                     return;
                 };
@@ -631,7 +648,13 @@ impl<'a> Exporter<'a> {
                 if let Some(mark) = self.page_marks.get(paragraph).cloned() {
                     line.push(w::Inline::Field {
                         instruction: format!("PAGEREF {mark} \\h"),
-                        shown: shown(String::new()),
+                        shown: shown(
+                            self.extras
+                                .page_numbers
+                                .get(paragraph)
+                                .cloned()
+                                .unwrap_or_else(|| "1".to_owned()),
+                        ),
                     });
                 }
             }
@@ -663,6 +686,32 @@ impl<'a> Exporter<'a> {
                 }
             }
         }
+    }
+
+    /// The name of a bookmark in Word, which takes letters, digits and
+    /// underscores, starts with a letter, has at most 40 characters and
+    /// is unique: the same for the same name in Desk, for the links to it.
+    fn bookmark_name(&mut self, name: &str) -> String {
+        if let Some(word) = self.bookmark_names.get(name) {
+            return word.clone();
+        }
+        let mut base: String = name
+            .chars()
+            .map(|c| if c.is_alphanumeric() { c } else { '_' })
+            .collect();
+        if !base.chars().next().is_some_and(char::is_alphabetic) {
+            base.insert(0, 'B');
+        }
+        let base: String = base.chars().take(40).collect();
+        let mut word = base.clone();
+        let mut n = 1;
+        while self.bookmark_names.values().any(|w| *w == word) {
+            n += 1;
+            let suffix = format!("_{n}");
+            word = base.chars().take(40 - suffix.len()).collect::<String>() + &suffix;
+        }
+        self.bookmark_names.insert(name.to_owned(), word.clone());
+        word
     }
 
     /// The identifier of a note in Word, from 1 in the order of their
@@ -711,7 +760,7 @@ impl<'a> Exporter<'a> {
     /// Ends what is still open at the end of a text, in its last paragraph.
     fn close_open(&mut self, open: &mut Open, blocks: &mut Vec<w::Block>) {
         let mut tail = Vec::new();
-        if let Some((_, id)) = open.bookmark.take() {
+        if let Some((_, Some(id))) = open.bookmark.take() {
             tail.push(w::Inline::BookmarkEnd { id });
         }
         for comment in std::mem::take(&mut open.comments) {
@@ -814,16 +863,23 @@ impl<'a> Exporter<'a> {
             let bookmark = resolved.bookmark.clone();
             if open.bookmark.as_ref().map(|(n, _)| n) != bookmark.as_ref() {
                 line.close_link(self);
-                if let Some((_, id)) = open.bookmark.take() {
+                if let Some((_, Some(id))) = open.bookmark.take() {
                     line.push(w::Inline::BookmarkEnd { id });
                 }
                 if let Some(name) = bookmark {
-                    self.next_bookmark += 1;
-                    line.push(w::Inline::BookmarkStart {
-                        id: self.next_bookmark,
-                        name: name.to_string(),
-                    });
-                    open.bookmark = Some((name, self.next_bookmark));
+                    // A bookmark whose text is broken by another ends
+                    // there: Word holds one start for each name.
+                    let word = self.bookmark_name(&name);
+                    if self.bookmarks_started.insert(word.clone()) {
+                        self.next_bookmark += 1;
+                        line.push(w::Inline::BookmarkStart {
+                            id: self.next_bookmark,
+                            name: word,
+                        });
+                        open.bookmark = Some((name, Some(self.next_bookmark)));
+                    } else {
+                        open.bookmark = Some((name, None));
+                    }
                 }
             }
             for c in &comments {
@@ -978,36 +1034,44 @@ impl<'a> Exporter<'a> {
         if !definition.label.is_some() {
             return;
         }
+        let abstract_index = match self.list_abstract.get(&style) {
+            Some(index) => *index,
+            None => {
+                self.out
+                    .abstract_nums
+                    .push(abstract_num(Some(&list.name), &list.levels[..]));
+                let index = self.out.abstract_nums.len() - 1;
+                self.list_abstract.insert(style, index);
+                index
+            }
+        };
         let num = if let Some(own) = format.list_override.as_deref() {
-            // An item with a level of its own is a list of its own.
-            if let Some(num) = self.overrides.get(own) {
+            // An item with a level of its own keeps the definition of its
+            // list, with that level changed, so that it counts with the
+            // other items, as Word counts the instances of one list.
+            let key = (style, level, own.clone());
+            if let Some(num) = self.overrides.get(&key) {
                 *num
             } else {
                 let mut levels: Vec<ListLevel> = list.levels.iter().cloned().collect();
                 if let Some(at) = levels.get_mut(level) {
                     *at = own.clone();
                 }
-                self.out.abstract_nums.push(abstract_num(None, &levels));
+                let changed = abstract_num(None, &levels)
+                    .levels
+                    .into_iter()
+                    .nth(level)
+                    .map(|l| (level as u8, l));
                 self.out.nums.push(w::Num {
-                    abstract_num: self.out.abstract_nums.len() - 1,
+                    abstract_num: abstract_index,
                     restarts: Vec::new(),
+                    levels: changed.into_iter().collect(),
                 });
                 let num = self.out.nums.len() as u32;
-                self.overrides.insert(own.clone(), num);
+                self.overrides.insert(key, num);
                 num
             }
         } else {
-            let abstract_index = match self.list_abstract.get(&style) {
-                Some(index) => *index,
-                None => {
-                    self.out
-                        .abstract_nums
-                        .push(abstract_num(Some(&list.name), &list.levels[..]));
-                    let index = self.out.abstract_nums.len() - 1;
-                    self.list_abstract.insert(style, index);
-                    index
-                }
-            };
             match (
                 self.list_nums.get(&style),
                 paragraph.attrs().list_start.flatten(),
@@ -1018,6 +1082,7 @@ impl<'a> Exporter<'a> {
                     self.out.nums.push(w::Num {
                         abstract_num: abstract_index,
                         restarts: start.map(|s| vec![(level as u8, s)]).unwrap_or_default(),
+                        levels: Vec::new(),
                     });
                     let num = self.out.nums.len() as u32;
                     self.list_nums.insert(style, num);
@@ -1379,10 +1444,17 @@ fn section(exporter: &mut Exporter, at: &SectionStartAt, first: bool) -> w::Sect
         } else {
             w::SectionStart::Continuous
         },
-        title_page: at.section.first_page_different,
+        // A layout in the same section goes on with its numbering and
+        // its first page, which Word would start again in a section of
+        // its own.
+        title_page: (first || at.new_section) && at.section.first_page_different,
         headers: Vec::new(),
         footers: Vec::new(),
-        first_number: at.section.first_number,
+        first_number: if first || at.new_section {
+            at.section.first_number
+        } else {
+            None
+        },
         number_format: num_format(at.section.number_format),
     };
     // A layout in the same section keeps the headers of the section, as
@@ -1404,9 +1476,16 @@ fn section(exporter: &mut Exporter, at: &SectionStartAt, first: bool) -> w::Sect
     if at.section.first_page_different {
         kinds.push((MarginPages::First, w::HeaderKind::First));
     }
-    if at.section.left_right_different {
-        kinds.push((MarginPages::Left, w::HeaderKind::Even));
-        exporter.out.settings.even_and_odd_headers = true;
+    // Different left and right pages is a setting of the whole document
+    // in Word: when one section has them, the others name their one
+    // header for the even pages too.
+    if exporter.out.settings.even_and_odd_headers {
+        let pages = if at.section.left_right_different {
+            MarginPages::Left
+        } else {
+            MarginPages::Default
+        };
+        kinds.push((pages, w::HeaderKind::Even));
     }
     for (pages, kind) in kinds {
         let objects: Vec<NodeId> = masters
@@ -1414,7 +1493,10 @@ fn section(exporter: &mut Exporter, at: &SectionStartAt, first: bool) -> w::Sect
             .filter(|(p, _)| *p == pages)
             .map(|(_, id)| *id)
             .collect();
-        if setup.headers || !objects.is_empty() {
+        // Every section names all its headers and footers, empty when
+        // they are off, since Word shows those of the section before for
+        // one it does not name.
+        {
             let place = MarginPlace::new(MarginKind::Header, pages);
             let mut blocks = if setup.headers {
                 margin(exporter, &fields, place, width)
@@ -1440,9 +1522,13 @@ fn section(exporter: &mut Exporter, at: &SectionStartAt, first: bool) -> w::Sect
             exporter.out.headers.push(blocks);
             out.headers.push((kind, exporter.out.headers.len() - 1));
         }
-        if setup.footers {
+        {
             let place = MarginPlace::new(MarginKind::Footer, pages);
-            let blocks = margin(exporter, &fields, place, width);
+            let blocks = if setup.footers {
+                margin(exporter, &fields, place, width)
+            } else {
+                Vec::new()
+            };
             exporter.out.footers.push(blocks);
             out.footers.push((kind, exporter.out.footers.len() - 1));
         }
@@ -1467,6 +1553,8 @@ fn export(document: &Document, extras: &DocxExtras) -> w::WordDocument {
         note_ids: HashMap::new(),
         next_bookmark: 0,
         page_marks: HashMap::new(),
+        bookmark_names: HashMap::new(),
+        bookmarks_started: HashSet::new(),
         anchored: HashMap::new(),
         object_comments: HashMap::new(),
         cell_comments: HashMap::new(),
@@ -1624,6 +1712,13 @@ fn export(document: &Document, extras: &DocxExtras) -> w::WordDocument {
         layout: setup.layout,
         new_section: true,
     };
+    exporter.out.settings.even_and_odd_headers = setup.section.left_right_different
+        || document.body().iter().any(|p| {
+            matches!(
+                p.attrs().start.as_ref().and_then(|s| s.as_deref()),
+                Some(Start::Section(s, _)) if s.left_right_different
+            )
+        });
     let mut current = section(&mut exporter, &at, true);
     let mut open = Open::default();
     let mut blocks: Vec<w::Block> = Vec::new();

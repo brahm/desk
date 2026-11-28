@@ -683,12 +683,15 @@ pub enum LevelSuffix {
 
 /// A list that paragraphs name: a definition, with the levels that start
 /// at another number.
-#[derive(Clone, Debug, Default, PartialEq, Eq)]
+#[derive(Clone, Debug, Default, PartialEq)]
 pub struct Num {
     /// The definition, by its place in [`WordDocument::abstract_nums`].
     pub abstract_num: usize,
     /// The levels whose numbers start again, at a number.
     pub restarts: Vec<(u8, u32)>,
+    /// The levels that look otherwise than in the definition, which
+    /// still count with the rest of the list.
+    pub levels: Vec<(u8, Level)>,
 }
 
 /// A section: its pages and their headers and footers.

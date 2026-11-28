@@ -51,6 +51,7 @@ fn word(document: &Document, pictures: &ExportPictures) -> Result<Vec<u8>, Strin
         &desk_filters::DocxExtras {
             picture: pictures.picture,
             page_starts: pictures.page_starts,
+            page_numbers: pictures.page_numbers,
         },
     )
     .map_err(|e| e.to_string())

@@ -572,11 +572,39 @@ fn inlines(x: &mut Xml, content: &[Inline], deleted: bool, part: &mut Part) {
                 x.empty("w:commentRangeEnd", &[("w:id", &id.to_string())]);
             }
             Inline::Field { instruction, shown } => {
-                x.open("w:fldSimple", &[("w:instr", &format!(" {instruction} "))]);
+                // Written as a complex field, runs of w:fldChar and
+                // w:instrText, which unlike w:fldSimple may stand inside
+                // a tracked insertion or deletion.
+                let props = shown.first().map(|r| &r.props);
+                let mark = |x: &mut Xml, kind: &str| {
+                    x.open("w:r", &[]);
+                    if let Some(p) = props {
+                        run_props(x, p, None, None);
+                    }
+                    x.empty("w:fldChar", &[("w:fldCharType", kind)]);
+                    x.close("w:r");
+                };
+                mark(x, "begin");
+                x.open("w:r", &[]);
+                if let Some(p) = props {
+                    run_props(x, p, None, None);
+                }
+                let name = if deleted {
+                    "w:delInstrText"
+                } else {
+                    "w:instrText"
+                };
+                x.element(
+                    name,
+                    &[("xml:space", "preserve")],
+                    &format!(" {instruction} "),
+                );
+                x.close("w:r");
+                mark(x, "separate");
                 for r in shown {
                     run(x, r, deleted, part);
                 }
-                x.close("w:fldSimple");
+                mark(x, "end");
             }
         }
     }
@@ -901,6 +929,34 @@ fn styles_xml(d: &WordDocument) -> String {
     x.finish()
 }
 
+/// A level of a list.
+fn level(x: &mut Xml, index: usize, l: &Level) {
+    x.open("w:lvl", &[("w:ilvl", &index.to_string())]);
+    x.val("w:start", &l.start.to_string());
+    x.val("w:numFmt", num_format(l.format));
+    x.val(
+        "w:suff",
+        match l.suffix {
+            LevelSuffix::Tab => "tab",
+            LevelSuffix::Space => "space",
+            LevelSuffix::Nothing => "nothing",
+        },
+    );
+    x.val("w:lvlText", &l.text);
+    x.val("w:lvlJc", "left");
+    x.open("w:pPr", &[]);
+    x.empty(
+        "w:ind",
+        &[
+            ("w:left", &l.left.to_string()),
+            ("w:hanging", &l.hanging.to_string()),
+        ],
+    );
+    x.close("w:pPr");
+    run_props(x, &l.run, None, None);
+    x.close("w:lvl");
+}
+
 fn numbering_xml(d: &WordDocument) -> String {
     let mut x = Xml::new();
     x.open("w:numbering", &[("xmlns:w", W)]);
@@ -910,31 +966,8 @@ fn numbering_xml(d: &WordDocument) -> String {
         if let Some(name) = &list.name {
             x.val("w:name", name);
         }
-        for (level, l) in list.levels.iter().enumerate() {
-            x.open("w:lvl", &[("w:ilvl", &level.to_string())]);
-            x.val("w:start", &l.start.to_string());
-            x.val("w:numFmt", num_format(l.format));
-            x.val(
-                "w:suff",
-                match l.suffix {
-                    LevelSuffix::Tab => "tab",
-                    LevelSuffix::Space => "space",
-                    LevelSuffix::Nothing => "nothing",
-                },
-            );
-            x.val("w:lvlText", &l.text);
-            x.val("w:lvlJc", "left");
-            x.open("w:pPr", &[]);
-            x.empty(
-                "w:ind",
-                &[
-                    ("w:left", &l.left.to_string()),
-                    ("w:hanging", &l.hanging.to_string()),
-                ],
-            );
-            x.close("w:pPr");
-            run_props(&mut x, &l.run, None, None);
-            x.close("w:lvl");
+        for (index, l) in list.levels.iter().enumerate() {
+            level(&mut x, index, l);
         }
         x.close("w:abstractNum");
     }
@@ -944,6 +977,11 @@ fn numbering_xml(d: &WordDocument) -> String {
         for (level, start) in &num.restarts {
             x.open("w:lvlOverride", &[("w:ilvl", &level.to_string())]);
             x.val("w:startOverride", &start.to_string());
+            x.close("w:lvlOverride");
+        }
+        for (index, l) in &num.levels {
+            x.open("w:lvlOverride", &[("w:ilvl", &index.to_string())]);
+            level(&mut x, usize::from(*index), l);
             x.close("w:lvlOverride");
         }
         x.close("w:num");

@@ -215,6 +215,7 @@ fn sample() -> WordDocument {
         nums: vec![Num {
             abstract_num: 0,
             restarts: vec![(0, 3)],
+            levels: Vec::new(),
         }],
         headers: vec![vec![paragraph(vec![Inline::Run(Run {
             content: vec![RunContent::Drawing(picture)],
@@ -328,7 +329,7 @@ fn w172_the_body_holds_text_changes_and_marks() {
         "<wp:inline",
         "<wp:anchor",
         "<wp:wrapSquare wrapText=\"bothSides\"/>",
-        "<w:fldSimple w:instr=\" PAGE \">",
+        "<w:instrText xml:space=\"preserve\"> PAGE </w:instrText>",
         "<w:tblHeader/>",
         "<w:shd w:val=\"clear\" w:color=\"auto\" w:fill=\"FF0000\"/>",
         "<w:numPr><w:ilvl w:val=\"0\"/><w:numId w:val=\"1\"/></w:numPr>",

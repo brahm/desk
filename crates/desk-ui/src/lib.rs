@@ -179,6 +179,9 @@ pub struct ExportPictures<'a> {
     pub picture: &'a dyn Fn(desk_model::NodeId) -> Option<Vec<u8>>,
     /// The paragraph of the body at the top of each page.
     pub page_starts: &'a [desk_model::NodeId],
+    /// The number of the page each paragraph of the body starts on, as
+    /// it is written there.
+    pub page_numbers: &'a std::collections::HashMap<desk_model::NodeId, String>,
 }
 
 /// Objects and styled text on the clipboard between the apps of Desk

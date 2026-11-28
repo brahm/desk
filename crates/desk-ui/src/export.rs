@@ -297,11 +297,49 @@ pub fn docx_bytes(editor: &TextEditor, write: crate::WordFn) -> Result<Vec<u8>, 
     let mut starts = Vec::with_capacity(layout.pages.len());
     let mut last = body.first().copied();
     for page in &layout.pages {
-        if let Some(first) = page.lines.iter().map(|l| l.paragraph).min() {
+        // A paragraph that starts on the page, rather than one that goes
+        // on from the page before: Word puts an object anchored to a
+        // paragraph on the page where the paragraph starts.
+        let starting = page
+            .lines
+            .iter()
+            .filter(|l| l.line.range.start == 0)
+            .map(|l| l.paragraph)
+            .min();
+        if let Some(first) = starting.or_else(|| page.lines.iter().map(|l| l.paragraph).min()) {
             last = body.get(first).copied().or(last);
         }
         if let Some(last) = last {
             starts.push(last);
+        }
+    }
+    // The number of the page each paragraph starts on, as its section
+    // writes it, which the page references of a table of contents show.
+    let mut format = document.page_setup().section.number_format;
+    let formats: Vec<desk_model::NumberFormat> = document
+        .body()
+        .iter()
+        .enumerate()
+        .map(|(i, paragraph)| {
+            if i > 0
+                && let Some(Some(start)) = &paragraph.attrs().start
+                && let desk_model::Start::Section(section, _) = &**start
+            {
+                format = section.number_format;
+            }
+            format
+        })
+        .collect();
+    let mut page_numbers = std::collections::HashMap::new();
+    for page in &layout.pages {
+        for line in &page.lines {
+            if let (Some(id), Some(format)) =
+                (body.get(line.paragraph), formats.get(line.paragraph))
+            {
+                page_numbers
+                    .entry(*id)
+                    .or_insert_with(|| format.write(page.number));
+            }
         }
     }
     let painter = RefCell::new(desk_render::Painter::new().ok());
@@ -316,6 +354,7 @@ pub fn docx_bytes(editor: &TextEditor, write: crate::WordFn) -> Result<Vec<u8>, 
         &crate::ExportPictures {
             picture: &picture,
             page_starts: &starts,
+            page_numbers: &page_numbers,
         },
     )
 }
