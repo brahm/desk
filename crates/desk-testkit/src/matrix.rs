@@ -244,10 +244,11 @@ mod tests {
                 Some(Phase::Old(p)) => assert!(*p <= 11, "{}", row.id),
                 Some(Phase::Roadmap(id)) => {
                     // The features of Pages 15, and the rows of review (W2),
-                    // of structure and of mail merge (W3) and of objects and
-                    // charts (W4) written again from Pages 15.4.
+                    // of structure and of mail merge (W3), of objects and
+                    // charts (W4) and of files and print (W5) written again
+                    // from Pages 15.4.
                     assert!(
-                        ["PXV", "REV", "EST", "MAL", "OBJ", "GRF"]
+                        ["PXV", "REV", "EST", "MAL", "OBJ", "GRF", "EXP", "DOC"]
                             .iter()
                             .any(|p| row.id.starts_with(p)),
                         "{}",

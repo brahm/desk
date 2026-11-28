@@ -1484,3 +1484,65 @@ fn w111_a_gallery_shows_the_picture_shown_fitted_in_its_frame() {
     // A gallery with no pictures yet is a light gray frame.
     assert_eq!(pixel(140, 40), (0xe8, 0xe8, 0xe8));
 }
+
+#[test]
+fn exp_05_image_quality_draws_pictures_with_fewer_pixels() {
+    use desk_model::Picture;
+    // A picture of noise, which compresses badly, 600 pixels square.
+    let png = {
+        let mut surface = cairo::ImageSurface::create(cairo::Format::Rgb24, 600, 600).unwrap();
+        {
+            let mut data = surface.data().unwrap();
+            let mut seed = 7u32;
+            for byte in data.iter_mut() {
+                seed = seed.wrapping_mul(1_103_515_245).wrapping_add(12345);
+                *byte = (seed >> 16) as u8;
+            }
+        }
+        let mut png = Vec::new();
+        surface.write_to_png(&mut png).unwrap();
+        png
+    };
+    let picture = Picture::from_png(png).unwrap();
+    let page = DisplayList {
+        width: 200.0,
+        height: 200.0,
+        items: vec![Item::Image {
+            picture,
+            x: 50.0,
+            y: 50.0,
+            width: 100.0,
+            height: 100.0,
+        }],
+    };
+    let pdf = |resolution: Option<f64>| {
+        let mut painter = Painter::new().unwrap();
+        painter.set_image_resolution(resolution);
+        painter
+            .pdf_bytes(std::slice::from_ref(&page), &Metadata::default())
+            .unwrap()
+    };
+    let best = pdf(None);
+    // 72 dots an inch, Good: a hundred pixels across in place of 600.
+    let good = pdf(Some(1.0));
+    assert!(
+        good.len() * 10 < best.len(),
+        "{} {}",
+        good.len(),
+        best.len()
+    );
+    let images = poppler("pdfimages", &["-list"], &good);
+    assert!(images.contains(" 100   100 "), "{images}");
+    // The same picture on three pages, as a logo in a header, is made
+    // smaller once and embedded once.
+    let pages = vec![page.clone(), page.clone(), page];
+    let mut painter = Painter::new().unwrap();
+    painter.set_image_resolution(Some(1.0));
+    let three = painter.pdf_bytes(&pages, &Metadata::default()).unwrap();
+    assert!(
+        three.len() < good.len() * 2,
+        "{} {}",
+        three.len(),
+        good.len()
+    );
+}

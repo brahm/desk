@@ -38,6 +38,7 @@ mod drop_cap_styles;
 mod editing;
 mod effects;
 mod equation_editor;
+mod export;
 mod eyedropper;
 mod fields;
 mod fill_rows;
@@ -472,6 +473,7 @@ pub fn run(info: AppInfo, opener: Option<&'static Opener>) -> gtk::glib::ExitCod
             app.set_accels_for_action("app.new-document", &["<Control>n", "<Control>t"]);
             app.set_accels_for_action("win.save", &["<Control>s"]);
             app.set_accels_for_action("win.save-as", &["<Control><Shift>s"]);
+            app.set_accels_for_action("win.print", &["<Control>p"]);
             app.set_accels_for_action("win.duplicate", &["<Control><Shift>d"]);
             app.set_accels_for_action("win.properties", &["<Alt>Return"]);
         }

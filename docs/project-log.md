@@ -3723,6 +3723,22 @@ paragraph, and objects on a second page.
   preference for new documents, checked in the validation at the end.
 - Nothing was moved to another phase.
 
+### 28 November: export PDF from the window and print (step 3 of W5)
+
+- Writer has File > Export To > PDF…, with the Image Quality and
+  Include Comments of Pages 15.4, and Print… (Ctrl+P), the print dialog
+  of GNOME with a tab for Print comments and Print page backgrounds.
+- *How:* both draw the same sheets, made in `desk-render` from the
+  pages of the layout: the backgrounds left out when asked, the marks
+  of tracked changes in the colours of their authors (B-077, done), and
+  with comments, each page made smaller beside a column of its
+  comments, numbered, with author, date and replies. A column too long
+  goes on to sheets of its own. Good and Better limit pictures to 72
+  and 150 dots an inch.
+- *Still to come for the PDF (W173):* the password in step 6, and the
+  links and outline of the PDF later in W5.
+- Nothing was moved to another phase.
+
 ## Decisions, with their reasons and consequences
 
 Ids `D-nnn` and `R-nnn` are those of [decisions.md](decisions.md).

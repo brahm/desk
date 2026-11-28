@@ -53,6 +53,7 @@ mod outline;
 mod page_templates;
 mod pen;
 mod points;
+mod printing;
 mod screen;
 mod sections;
 mod slides;
