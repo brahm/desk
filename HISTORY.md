@@ -13,6 +13,10 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
   Word, PDF and EPUB from the window, printing, a password to open,
   locking, and the templates of Pages 15.4 (#287).
 * Changed: Writer files (W5) is the phase in progress (#287).
+* Added: Export To > PDF… in Desk Writer, with Image Quality and
+  Include Comments, and Print… (Ctrl+P) with comments and page
+  backgrounds; both carry the comments beside the pages and the marks
+  of tracked changes (#288).
 * Added: what Pages 15.4 does when it exports, prints, takes a password
   or saves a template, seen on the Mac for the plan of W5 (#287).
 
