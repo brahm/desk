@@ -260,9 +260,10 @@ pub struct Preferences {
 /// Pages, #2E88EB.
 pub const INVISIBLES_COLOR: Rgba = Rgba::rgb(46, 136, 235);
 
-/// The color of the alignment guides until it is changed: the blue of
-/// Pages.
-pub const GUIDE_COLOR: Rgba = Rgba::rgb(0, 0, 255);
+/// The color of the alignment guides until it is changed: the yellow of
+/// Alignment Guides in the Rulers settings of Pages 15.4, as seen on the
+/// owner's Mac on 28 November 2026 (W124); Pages '09 drew them blue.
+pub const GUIDE_COLOR: Rgba = Rgba::rgb(232, 203, 72);
 
 impl Default for Preferences {
     fn default() -> Self {

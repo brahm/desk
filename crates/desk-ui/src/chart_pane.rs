@@ -14,7 +14,7 @@ use adw::prelude::*;
 use desk_model::chart::{
     Chart, ChartKind, ChartPart, ChartText, Collection, DataSetName, ErrorAmount, ErrorBars,
     ErrorDirection, LabelPosition, Lighting, ReferenceKind, ReferenceLine, Scale, SeriesFill,
-    Symbol, TrendKind, Trendline,
+    Symbol, TrendKind, Trendline, ValueAxis,
 };
 use desk_model::table::Num;
 
@@ -187,7 +187,19 @@ pub struct ChartGroups {
     data_set_name: compact::ComboRow,
     data_set: compact::ComboRow,
     value_axis: compact::Group,
+    /// Which value axis the Value Axis group shows, as Value (Y) and
+    /// Value (X) of a scatter chart in the Axis tab of Pages 15.4 (W143).
+    axis_which: compact::ComboRow,
+    axis_at: Cell<u32>,
+    axis_line: compact::SwitchRow,
+    min_label: compact::SwitchRow,
+    minor_gridlines: compact::SwitchRow,
+    ticks: compact::SwitchRow,
+    prefix: compact::EntryRow,
+    suffix: compact::EntryRow,
     category_axis: compact::Group,
+    category_line: compact::SwitchRow,
+    category_ticks: compact::SwitchRow,
     references: compact::Group,
     series: compact::Group,
     kind: compact::ComboRow,
@@ -207,6 +219,9 @@ pub struct ChartGroups {
     by_diameter: compact::SwitchRow,
     negative_bubbles: compact::SwitchRow,
     depth: compact::SpinRow,
+    /// Rotation X and Y of the 3D Scene of Pages 15.4 (W146).
+    rotation_x: compact::SpinRow,
+    rotation_y: compact::SpinRow,
     lighting: compact::ComboRow,
     bevel: compact::SwitchRow,
     min_on: compact::SwitchRow,
@@ -245,6 +260,42 @@ pub struct ChartGroups {
     errors: compact::ComboRow,
     error_value: compact::SpinRow,
     updating: Cell<bool>,
+}
+
+/// The value axis that Axis of the Value Axis group chooses.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum AxisChoice {
+    /// The value axis, of y.
+    Y,
+    /// The axis of x of a scatter or a bubble chart.
+    X,
+    /// The second value axis of a 2-axis chart.
+    Y2,
+}
+
+/// The names of the value axes of a chart, as the Axis tab of Pages 15.4
+/// names them; one alone for a chart of one value axis.
+fn axis_names(chart: &Chart) -> &'static [&'static str] {
+    const XY: &[&str] = &[n_("Value (Y)"), n_("Value (X)")];
+    const TWO: &[&str] = &[n_("Value (Y1)"), n_("Value (Y2)")];
+    const ONE: &[&str] = &[n_("Value (Y)")];
+    if chart.kind.has_x_values() {
+        XY
+    } else if chart.kind == ChartKind::TwoAxis {
+        TWO
+    } else {
+        ONE
+    }
+}
+
+/// The value axis of a chart at a place of [`axis_names`]; the first
+/// beyond them.
+fn axis_choice(chart: &Chart, at: u32) -> AxisChoice {
+    match at {
+        1 if chart.kind.has_x_values() => AxisChoice::X,
+        1 if chart.kind == ChartKind::TwoAxis => AxisChoice::Y2,
+        _ => AxisChoice::Y,
+    }
 }
 
 impl ChartGroups {
@@ -316,8 +367,16 @@ impl ChartGroups {
         depth.set_subtitle(&tr("Percent"));
         let lighting = combo(n_("Lighting"), &[n_("Soft"), n_("Strong"), n_("Flat")]);
         let bevel = switch(n_("Bevel Edges"));
+        // The angles the chart is seen from, as Rotation X and Y of Pages
+        // 15.4, within those that Desk draws.
+        let rotation_x = spin(n_("Rotation X"), 0.0, 45.0, 1.0);
+        rotation_x.set_subtitle(&tr("Degrees, seen from above"));
+        let rotation_y = spin(n_("Rotation Y"), -45.0, 45.0, 1.0);
+        rotation_y.set_subtitle(&tr("Degrees, seen from the side"));
         let scene = compact::Group::builder().title(tr("3D Scene")).build();
         scene.add(&depth);
+        scene.add(&rotation_x);
+        scene.add(&rotation_y);
         scene.add(&lighting);
         scene.add(&bevel);
 
@@ -392,7 +451,20 @@ impl ChartGroups {
         let decimals = spin(n_("Decimals"), -1.0, 10.0, 1.0);
         decimals.set_subtitle(&tr("-1 for automatic"));
         let axis_title = compact::EntryRow::builder().title(tr("Axis Title")).build();
+        let axis_which = compact::ComboRow::builder()
+            .title(tr("Axis"))
+            .model(&gtk::StringList::new(&[]))
+            .build();
+        let axis_line = switch(n_("Axis Line"));
+        let min_label = switch(n_("Show Minimum Value"));
+        let minor_gridlines = switch(n_("Minor Gridlines"));
+        let ticks = switch(n_("Tick Marks"));
+        let prefix = compact::EntryRow::builder().title(tr("Prefix")).build();
+        let suffix = compact::EntryRow::builder().title(tr("Suffix")).build();
         let value_axis = compact::Group::builder().title(tr("Value Axis")).build();
+        value_axis.add(&axis_which);
+        value_axis.add(&axis_title);
+        value_axis.add(&axis_line);
         for row in [&min_on, &max_on] {
             value_axis.add(row);
         }
@@ -400,17 +472,25 @@ impl ChartGroups {
         value_axis.add(&max);
         value_axis.add(&steps);
         value_axis.add(&scale);
-        value_axis.add(&gridlines);
         value_axis.add(&value_labels);
         value_axis.add(&decimals);
-        value_axis.add(&axis_title);
+        value_axis.add(&prefix);
+        value_axis.add(&suffix);
+        value_axis.add(&min_label);
+        value_axis.add(&gridlines);
+        value_axis.add(&minor_gridlines);
+        value_axis.add(&ticks);
         let category_labels = switch(n_("Category Labels"));
         let category_gridlines = switch(n_("Gridlines"));
         let category_title = compact::EntryRow::builder().title(tr("Axis Title")).build();
+        let category_line = switch(n_("Axis Line"));
+        let category_ticks = switch(n_("Tick Marks"));
         let category_axis = compact::Group::builder().title(tr("Category Axis")).build();
+        category_axis.add(&category_title);
+        category_axis.add(&category_line);
         category_axis.add(&category_labels);
         category_axis.add(&category_gridlines);
-        category_axis.add(&category_title);
+        category_axis.add(&category_ticks);
 
         // Reference Lines of the Axis tab of Pages 15.4 (W144): a line
         // chosen from those of the value axis, with Add and Remove.
@@ -555,7 +635,17 @@ impl ChartGroups {
             data_set_name,
             data_set,
             value_axis,
+            axis_which,
+            axis_at: Cell::new(0),
+            axis_line,
+            min_label,
+            minor_gridlines,
+            ticks,
+            prefix,
+            suffix,
             category_axis,
+            category_line,
+            category_ticks,
             references,
             series,
             kind,
@@ -575,6 +665,8 @@ impl ChartGroups {
             by_diameter,
             negative_bubbles,
             depth,
+            rotation_x,
+            rotation_y,
             lighting,
             bevel,
             min_on,
@@ -923,6 +1015,17 @@ impl ChartGroups {
     }
 
     /// The series the Series group shows.
+    /// The value axis that the Value Axis group shows of a chart: the
+    /// second one of a scatter, a bubble or a 2-axis chart when Axis
+    /// chooses it, else the first (W143).
+    fn axis_of<'a>(&self, chart: &'a mut Chart) -> &'a mut ValueAxis {
+        match axis_choice(chart, self.axis_at.get()) {
+            AxisChoice::X => &mut chart.x_axis,
+            AxisChoice::Y2 => &mut chart.value_axis2,
+            AxisChoice::Y => &mut chart.value_axis,
+        }
+    }
+
     fn series_index(&self) -> usize {
         let i = self.which.selected();
         if i == gtk::INVALID_LIST_POSITION {
@@ -989,7 +1092,7 @@ impl ChartGroups {
                 };
             }),
             (&self.scale, "Scale", |this, c| {
-                c.value_axis.scale = match this.scale.selected() {
+                this.axis_of(c).scale = match this.scale.selected() {
                     1 => Scale::Logarithmic,
                     2 => Scale::Percent,
                     _ => Scale::Linear,
@@ -1021,7 +1124,7 @@ impl ChartGroups {
             let f = make(self, name, f);
             row.connect_selected_notify(move |_| f());
         }
-        let switches: [(&compact::SwitchRow, &'static str, Change); 20] = [
+        let switches: [(&compact::SwitchRow, &'static str, Change); 26] = [
             (&self.interactive_on, "Interactive Chart", |this, c| {
                 c.interactive = this
                     .interactive_on
@@ -1062,22 +1165,40 @@ impl ChartGroups {
                 c.scene.bevel = this.bevel.is_active()
             }),
             (&self.min_on, "Axis Scale", |this, c| {
-                c.value_axis.min = this.min_on.is_active().then(|| Num(this.min.value()));
+                this.axis_of(c).min = this.min_on.is_active().then(|| Num(this.min.value()));
             }),
             (&self.max_on, "Axis Scale", |this, c| {
-                c.value_axis.max = this.max_on.is_active().then(|| Num(this.max.value()));
+                this.axis_of(c).max = this.max_on.is_active().then(|| Num(this.max.value()));
             }),
             (&self.gridlines, "Gridlines", |this, c| {
-                c.value_axis.gridlines = this.gridlines.is_active();
+                this.axis_of(c).gridlines = this.gridlines.is_active();
             }),
             (&self.value_labels, "Axis Labels", |this, c| {
-                c.value_axis.labels = this.value_labels.is_active();
+                this.axis_of(c).labels = this.value_labels.is_active();
             }),
             (&self.category_labels, "Axis Labels", |this, c| {
                 c.category_axis.labels = this.category_labels.is_active();
             }),
             (&self.category_gridlines, "Gridlines", |this, c| {
                 c.category_axis.gridlines = this.category_gridlines.is_active();
+            }),
+            (&self.axis_line, "Axis Line", |this, c| {
+                this.axis_of(c).line = this.axis_line.is_active();
+            }),
+            (&self.min_label, "Axis Labels", |this, c| {
+                this.axis_of(c).min_label = this.min_label.is_active();
+            }),
+            (&self.minor_gridlines, "Gridlines", |this, c| {
+                this.axis_of(c).minor_gridlines = this.minor_gridlines.is_active();
+            }),
+            (&self.ticks, "Tick Marks", |this, c| {
+                this.axis_of(c).ticks = this.ticks.is_active();
+            }),
+            (&self.category_line, "Axis Line", |this, c| {
+                c.category_axis.line = this.category_line.is_active();
+            }),
+            (&self.category_ticks, "Tick Marks", |this, c| {
+                c.category_axis.ticks = this.category_ticks.is_active();
             }),
             (&self.labels, "Value Labels", |this, c| {
                 let s = this.series_index();
@@ -1090,7 +1211,7 @@ impl ChartGroups {
             let f = make(self, name, f);
             row.connect_active_notify(move |_| f());
         }
-        let spins: [(&compact::SpinRow, &'static str, Change); 11] = [
+        let spins: [(&compact::SpinRow, &'static str, Change); 13] = [
             (&self.inner_radius, "Inner Radius", |this, c| {
                 c.inner_radius = this.inner_radius.value() as u8;
             }),
@@ -1106,23 +1227,29 @@ impl ChartGroups {
             (&self.depth, "Depth", |this, c| {
                 c.scene.depth = this.depth.value() as u16
             }),
+            (&self.rotation_x, "Rotation", |this, c| {
+                c.scene.pitch = this.rotation_x.value().round().clamp(0.0, 45.0) as i8;
+            }),
+            (&self.rotation_y, "Rotation", |this, c| {
+                c.scene.yaw = this.rotation_y.value().round().clamp(-45.0, 45.0) as i8;
+            }),
             (&self.min, "Axis Scale", |this, c| {
                 if this.min_on.is_active() {
-                    c.value_axis.min = Some(Num(this.min.value()));
+                    this.axis_of(c).min = Some(Num(this.min.value()));
                 }
             }),
             (&self.max, "Axis Scale", |this, c| {
                 if this.max_on.is_active() {
-                    c.value_axis.max = Some(Num(this.max.value()));
+                    this.axis_of(c).max = Some(Num(this.max.value()));
                 }
             }),
             (&self.steps, "Axis Scale", |this, c| {
                 let n = this.steps.value() as u8;
-                c.value_axis.steps = (n > 0).then_some(n);
+                this.axis_of(c).steps = (n > 0).then_some(n);
             }),
             (&self.decimals, "Number Format", |this, c| {
                 let d = this.decimals.value();
-                c.value_axis.number.decimals = (d >= 0.0).then_some(d as u8);
+                this.axis_of(c).number.decimals = (d >= 0.0).then_some(d as u8);
             }),
             (&self.order, "Trendline", set_trend),
             (&self.error_value, "Error Bars", set_errors),
@@ -1131,18 +1258,24 @@ impl ChartGroups {
             let f = make(self, name, f);
             row.connect_value_notify(move |_| f());
         }
-        let entries: [(&compact::EntryRow, &'static str, Change); 3] = [
+        let entries: [(&compact::EntryRow, &'static str, Change); 5] = [
             (&self.title, "Title", |this, c| {
                 let t = this.title.text().to_string();
                 c.title = (!t.is_empty()).then_some(t);
             }),
             (&self.axis_title, "Axis Title", |this, c| {
                 let t = this.axis_title.text().to_string();
-                c.value_axis.title = (!t.is_empty()).then_some(t);
+                this.axis_of(c).title = (!t.is_empty()).then_some(t);
             }),
             (&self.category_title, "Axis Title", |this, c| {
                 let t = this.category_title.text().to_string();
                 c.category_axis.title = (!t.is_empty()).then_some(t);
+            }),
+            (&self.prefix, "Number Format", |this, c| {
+                this.axis_of(c).number.prefix = this.prefix.text().to_string();
+            }),
+            (&self.suffix, "Number Format", |this, c| {
+                this.axis_of(c).number.suffix = this.suffix.text().to_string();
             }),
         ];
         for (row, name, f) in entries {
@@ -1155,6 +1288,21 @@ impl ChartGroups {
                 series_style(c, s).fill = SeriesFill::Color(from_gdk(&this.color.rgba()));
             });
             self.color.connect_rgba_notify(move |_| f());
+        }
+        // Another value axis shows its settings.
+        {
+            let weak = Rc::downgrade(self);
+            let editor = editor.clone();
+            self.axis_which.connect_selected_notify(move |row| {
+                let Some(this) = weak.upgrade() else { return };
+                if this.updating.get() || row.selected() == gtk::INVALID_LIST_POSITION {
+                    return;
+                }
+                this.axis_at.set(row.selected());
+                if let Some(editor) = editor() {
+                    this.show(&editor);
+                }
+            });
         }
         // Another series shows its settings.
         let weak = Rc::downgrade(self);
@@ -1260,6 +1408,8 @@ impl ChartGroups {
             .set_visible(chart.kind == ChartKind::Radar);
         set_switch(&self.radar_circular, chart.radar_circular);
         set_spin(&self.depth, f64::from(chart.scene.depth));
+        set_spin(&self.rotation_x, f64::from(chart.scene.pitch));
+        set_spin(&self.rotation_y, f64::from(chart.scene.yaw));
         self.lighting.set_selected(match chart.scene.lighting {
             Lighting::Soft => 0,
             Lighting::Strong => 1,
@@ -1269,14 +1419,40 @@ impl ChartGroups {
         self.show_interactive(&chart);
         self.show_text(&chart);
         self.value_axis.set_visible(!pie);
-        self.category_axis.set_visible(!pie);
         let selected = editor.selected_objects();
         if *self.reference_of.borrow() != selected {
             self.reference.set(0);
+            self.axis_at.set(0);
             *self.reference_of.borrow_mut() = selected;
         }
         self.show_references(&chart);
-        let axis = &chart.value_axis;
+        // The value axis chosen, of those the chart has (W143).
+        let names: Vec<String> = axis_names(&chart).iter().map(|n| tr(n)).collect();
+        let names: Vec<&str> = names.iter().map(String::as_str).collect();
+        if self.axis_at.get() as usize >= names.len() {
+            self.axis_at.set(0);
+        }
+        self.axis_which
+            .set_model(Some(&gtk::StringList::new(&names)));
+        self.axis_which.set_selected(self.axis_at.get());
+        self.axis_which.set_visible(names.len() > 1);
+        let choice = axis_choice(&chart, self.axis_at.get());
+        let axis = match choice {
+            AxisChoice::X => &chart.x_axis,
+            AxisChoice::Y2 => &chart.value_axis2,
+            AxisChoice::Y => &chart.value_axis,
+        };
+        // Percentages and a log scale are of the values of y.
+        self.scale.set_visible(choice != AxisChoice::X);
+        // The references of W144 are on the value axis of y.
+        self.references
+            .set_visible(self.references.is_visible() && choice == AxisChoice::Y);
+        set_switch(&self.axis_line, axis.line);
+        set_switch(&self.min_label, axis.min_label);
+        set_switch(&self.minor_gridlines, axis.minor_gridlines);
+        set_switch(&self.ticks, axis.ticks);
+        set_entry(&self.prefix, &axis.number.prefix);
+        set_entry(&self.suffix, &axis.number.suffix);
         set_switch(&self.min_on, axis.min.is_some());
         set_switch(&self.max_on, axis.max.is_some());
         if let Some(min) = axis.min {
@@ -1298,6 +1474,12 @@ impl ChartGroups {
         set_spin(&self.decimals, axis.number.decimals.map_or(-1.0, f64::from));
         set_entry(&self.axis_title, axis.title.as_deref().unwrap_or_default());
         let category = &chart.category_axis;
+        // A scatter or a bubble chart has no categories along x, but a
+        // value axis, chosen above.
+        self.category_axis
+            .set_visible(!pie && !chart.kind.has_x_values());
+        set_switch(&self.category_line, category.line);
+        set_switch(&self.category_ticks, category.ticks);
         set_switch(&self.category_labels, category.labels);
         set_switch(&self.category_gridlines, category.gridlines);
         set_entry(
@@ -1373,7 +1555,9 @@ impl ChartGroups {
             &self.r_squared,
             style.trend.as_ref().is_some_and(|t| t.show_r_squared),
         );
-        let errors = chart.kind.has_error_bars();
+        // Pages 15.4 offers no error bars on an interactive chart, which
+        // shows one value of a series at a time.
+        let errors = chart.kind.has_error_bars() && chart.shown_data_set().is_none();
         self.errors.set_visible(errors);
         let (error, value) = error_index(style.errors.as_ref());
         self.errors.set_selected(error);
@@ -1523,5 +1707,20 @@ mod tests {
             assert_eq!(reference_index(reference_kind(i, 7.0)), i);
         }
         assert_eq!(reference_kind(4, 7.0), ReferenceKind::Custom(Num(7.0)));
+    }
+
+    #[test]
+    fn w143_axis_chooses_among_the_value_axes_of_the_chart() {
+        let scatter = Chart::new(ChartKind::Bubble);
+        assert_eq!(axis_names(&scatter), ["Value (Y)", "Value (X)"]);
+        assert_eq!(axis_choice(&scatter, 0), AxisChoice::Y);
+        assert_eq!(axis_choice(&scatter, 1), AxisChoice::X);
+        let two = Chart::new(ChartKind::TwoAxis);
+        assert_eq!(axis_names(&two), ["Value (Y1)", "Value (Y2)"]);
+        assert_eq!(axis_choice(&two, 1), AxisChoice::Y2);
+        // One value axis: whatever was chosen on another chart is its own.
+        let column = Chart::new(ChartKind::Column);
+        assert_eq!(axis_names(&column).len(), 1);
+        assert_eq!(axis_choice(&column, 1), AxisChoice::Y);
     }
 }

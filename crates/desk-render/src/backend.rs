@@ -83,7 +83,7 @@ type SharedScene = std::sync::Arc<desk_3d::Scene>;
 #[derive(Clone)]
 struct ModelKey {
     data: std::sync::Arc<[u8]>,
-    turn: (i32, i32),
+    turn: (i32, i32, i32),
     /// The moment of its animation, in milliseconds, while it plays.
     moment: Option<u32>,
     size: (u32, u32),
@@ -146,7 +146,7 @@ impl Painter {
     ) -> Option<cairo::ImageSurface> {
         let key = ModelKey {
             data: model.shared_data(),
-            turn: (model.yaw, model.pitch),
+            turn: (model.yaw, model.pitch, model.roll),
             moment: model.moment,
             size: (width, height),
         };

@@ -90,6 +90,7 @@ fn w116_a_texture_on_a_z_up_quad() {
         View {
             yaw: 0.0,
             pitch: 90.0,
+            roll: 0.0,
         },
         64,
         64,
@@ -142,6 +143,7 @@ fn w116_compressed_arrays_quaternions_and_samples_in_time() {
     let view = desk_3d::View {
         yaw: 45.0,
         pitch: 0.0,
+        roll: 0.0,
     };
     let start = desk_3d::render_at(&scene, view, 0.0, 48, 48).unwrap();
     let end = desk_3d::render_at(&scene, view, animation.duration(), 48, 48).unwrap();

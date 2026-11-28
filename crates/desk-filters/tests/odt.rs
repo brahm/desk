@@ -2900,7 +2900,8 @@ fn w116_3d_objects_keep_their_file_turn_and_description_with_a_picture_for_other
     );
     let mut model = desk_model::Model3d::from_bytes(std::fs::read(path).unwrap())
         .unwrap()
-        .turned(3050, -1225);
+        .turned(3050, -1225)
+        .rolled(-4000);
     model.description = Some("A red cube".into());
     let mut editor = desk_model::Editor::new(Document::new_word_processing());
     editor
@@ -2934,6 +2935,7 @@ fn w116_3d_objects_keep_their_file_turn_and_description_with_a_picture_for_other
     );
     assert!(content.contains(r#"draw:name="Yaw" draw:value="30.5""#));
     assert!(content.contains(r#"draw:name="Pitch" draw:value="-12.25""#));
+    assert!(content.contains(r#"draw:name="Roll" draw:value="-40""#));
     let poster = content.split("<draw:image xlink:href=\"").nth(1).unwrap();
     let poster = &poster[..poster.find('"').unwrap()];
     let mut png = Vec::new();

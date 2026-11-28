@@ -22,6 +22,10 @@ pub struct View {
     /// The turn about the horizontal axis, in degrees; a positive one
     /// brings the top of the model to the front.
     pub pitch: f32,
+    /// The turn about the axis toward the viewer, in degrees, after the
+    /// other two; a positive one brings the top of the model to the left,
+    /// as Z-Axis of the 3D Object tab of Pages 15.4 turns it.
+    pub roll: f32,
 }
 
 /// The longest side of a picture that [`render`] draws.
@@ -160,19 +164,26 @@ impl Camera {
     }
 }
 
-/// The matrix of the turn of a view: yaw, then pitch.
+/// The matrix of the turn of a view: yaw, then pitch, then roll.
 fn turn(view: View) -> [[f32; 3]; 3] {
     let (sy, cy) = view.yaw.to_radians().sin_cos();
     let (sp, cp) = view.pitch.to_radians().sin_cos();
+    let (sr, cr) = view.roll.to_radians().sin_cos();
     // Yaw about Y takes +X toward the viewer; pitch about X takes +Y
-    // toward the viewer.
+    // toward the viewer; roll about Z takes +Y to -X, to the left.
     let yaw = [[cy, 0.0, -sy], [0.0, 1.0, 0.0], [sy, 0.0, cy]];
     let pitch = [[1.0, 0.0, 0.0], [0.0, cp, -sp], [0.0, sp, cp]];
-    pitch.map(|row| {
+    let roll = [[cr, -sr, 0.0], [sr, cr, 0.0], [0.0, 0.0, 1.0]];
+    product(&roll, &product(&pitch, &yaw))
+}
+
+/// The product `a` times `b` of two turns: `b`, then `a`.
+fn product(a: &[[f32; 3]; 3], b: &[[f32; 3]; 3]) -> [[f32; 3]; 3] {
+    a.map(|row| {
         let mut out = [0.0; 3];
-        for (p, yaw_row) in row.iter().zip(&yaw) {
-            for (o, y) in out.iter_mut().zip(yaw_row) {
-                *o += p * y;
+        for (x, b_row) in row.iter().zip(b) {
+            for (o, y) in out.iter_mut().zip(b_row) {
+                *o += x * y;
             }
         }
         out
@@ -386,6 +397,34 @@ mod tests {
     }
 
     #[test]
+    fn w116_a_roll_turns_the_top_to_the_left_after_the_yaw_and_pitch() {
+        let near = |a: [f32; 3], b: [f32; 3]| a.iter().zip(b).all(|(x, y)| (x - y).abs() < 1e-5);
+        let roll = View {
+            roll: 90.0,
+            ..View::default()
+        };
+        assert!(near(apply(&turn(roll), [0.0, 1.0, 0.0]), [-1.0, 0.0, 0.0]));
+        // The roll comes last: the yaw has already brought +X to the
+        // viewer, so the roll leaves it there.
+        let both = View {
+            yaw: 90.0,
+            roll: 90.0,
+            ..View::default()
+        };
+        let toward = apply(&turn(both), [1.0, 0.0, 0.0]);
+        assert!(near(
+            toward,
+            apply(
+                &turn(View {
+                    yaw: 90.0,
+                    ..View::default()
+                }),
+                [1.0, 0.0, 0.0]
+            )
+        ));
+    }
+
+    #[test]
     fn w116_the_nearest_triangle_shows_and_the_rest_is_clear() {
         let scene = Scene {
             meshes: vec![
@@ -407,7 +446,7 @@ mod tests {
             &scene,
             View {
                 yaw: 180.0,
-                pitch: 0.0,
+                ..View::default()
             },
             40,
             40,

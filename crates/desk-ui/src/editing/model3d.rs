@@ -111,13 +111,13 @@ impl TextEditor {
             .flatten()
     }
 
-    /// Turns the selected 3D model to a yaw and a pitch, in hundredths of
-    /// a degree.
-    pub fn turn_selected_model(&self, name: &str, yaw: i32, pitch: i32) {
+    /// Turns the selected 3D model to a yaw, a pitch and a roll, in
+    /// hundredths of a degree.
+    pub fn turn_selected_model(&self, name: &str, yaw: i32, pitch: i32, roll: i32) {
         let Some((_, model)) = self.selected_model() else {
             return;
         };
-        let turned = model.turned(yaw, pitch);
+        let turned = model.turned(yaw, pitch).rolled(roll);
         if turned == model {
             return;
         }
@@ -130,7 +130,7 @@ impl TextEditor {
 
     /// Shows the selected 3D model from the front again.
     pub fn reset_model_rotation(&self) {
-        self.turn_selected_model("Reset Rotation", 0, 0);
+        self.turn_selected_model("Reset Rotation", 0, 0, 0);
     }
 
     /// How long the animation of the selected 3D model lasts, in
@@ -329,7 +329,12 @@ impl TextEditor {
             return;
         };
         if turn.turned != turn.model {
-            self.turn_selected_model("Rotate 3D Object", turn.turned.yaw, turn.turned.pitch);
+            self.turn_selected_model(
+                "Rotate 3D Object",
+                turn.turned.yaw,
+                turn.turned.pitch,
+                turn.turned.roll,
+            );
         }
     }
 }
@@ -400,6 +405,27 @@ mod tests {
             assert_eq!(editor.selected_model().map(|(_, m)| m.yaw), Some(0));
             editor.redo();
             assert_eq!(editor.selected_model().map(|(_, m)| m.yaw), Some(-4500));
+            // Z-Axis rolls it, and a drag of the handle keeps the roll;
+            // Reset Rotation takes it back too.
+            editor.turn_selected_model("Rotate 3D Object", -4500, -1000, 3000);
+            assert_eq!(
+                editor
+                    .selected_model()
+                    .map(|(_, m)| (m.yaw, m.pitch, m.roll)),
+                Some((-4500, -1000, 3000))
+            );
+            assert!(editor.press_model_handle(page, hx, hy));
+            let (x, y) = at(40.0, 0.0);
+            assert!(editor.drag_model(x, y));
+            editor.end_model_drag();
+            assert_eq!(editor.selected_model().map(|(_, m)| m.roll), Some(3000));
+            editor.reset_model_rotation();
+            assert_eq!(
+                editor
+                    .selected_model()
+                    .map(|(_, m)| (m.yaw, m.pitch, m.roll)),
+                Some((0, 0, 0))
+            );
         });
     }
 

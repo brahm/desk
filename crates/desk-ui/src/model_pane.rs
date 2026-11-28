@@ -23,6 +23,7 @@ pub struct ModelGroup {
     group: compact::Group,
     yaw: compact::SpinRow,
     pitch: compact::SpinRow,
+    roll: compact::SpinRow,
     animation: compact::ActionRow,
     play: gtk::Button,
     /// The file last shown, and whether its model moves, so that it is
@@ -47,6 +48,12 @@ impl ModelGroup {
         pitch.set_subtitle(&tr("Degrees about the horizontal axis"));
         pitch.set_digits(1);
         group.add(&pitch);
+        // Z-Axis of the 3D Object tab of Pages 15.4.
+        let roll = compact::SpinRow::with_range(-180.0, 180.0, 5.0);
+        roll.set_title(&tr("Roll"));
+        roll.set_subtitle(&tr("Degrees about the axis toward you"));
+        roll.set_digits(1);
+        group.add(&roll);
         let reset = gtk::Button::builder()
             .label(tr("_Reset"))
             .use_underline(true)
@@ -82,6 +89,7 @@ impl ModelGroup {
             group,
             yaw,
             pitch,
+            roll,
             animation,
             play,
             moves: RefCell::new(None),
@@ -89,7 +97,7 @@ impl ModelGroup {
             editor,
             updating: Cell::new(false),
         });
-        for row in [&this.yaw, &this.pitch] {
+        for row in [&this.yaw, &this.pitch, &this.roll] {
             let weak = Rc::downgrade(&this);
             row.connect_value_notify(move |_| {
                 if let Some(this) = weak.upgrade() {
@@ -138,7 +146,12 @@ impl ModelGroup {
         }
         let centi = |row: &compact::SpinRow| (row.value() * 100.0).round() as i32;
         if let Some(editor) = (self.editor)() {
-            editor.turn_selected_model("Rotate 3D Object", centi(&self.yaw), centi(&self.pitch));
+            editor.turn_selected_model(
+                "Rotate 3D Object",
+                centi(&self.yaw),
+                centi(&self.pitch),
+                centi(&self.roll),
+            );
         }
     }
 
@@ -155,6 +168,7 @@ impl ModelGroup {
         self.updating.set(true);
         self.yaw.set_value(f64::from(model.yaw) / 100.0);
         self.pitch.set_value(f64::from(model.pitch) / 100.0);
+        self.roll.set_value(f64::from(model.roll) / 100.0);
         let moves = {
             let mut known = self.moves.borrow_mut();
             match &*known {

@@ -158,7 +158,7 @@ pub fn model_poster(model: &desk_model::Model3d, width: f32, height: f32) -> Opt
     /// The pictures made, by the hash and length of the file, the turn
     /// and the size, newest last.
     #[allow(clippy::type_complexity)]
-    static MADE: Mutex<Vec<((usize, usize, i32, i32, u32, u32), Option<Picture>)>> =
+    static MADE: Mutex<Vec<((usize, usize, i32, i32, i32, u32, u32), Option<Picture>)>> =
         Mutex::new(Vec::new());
     let scale = (f64::from(FALLBACK_MAX_SIDE) / f64::from(width.max(height).max(1.0))).min(2.0);
     let w = (f64::from(width) * scale)
@@ -174,6 +174,7 @@ pub fn model_poster(model: &desk_model::Model3d, width: f32, height: f32) -> Opt
         model.data().len(),
         model.yaw,
         model.pitch,
+        model.roll,
         w,
         h,
     );

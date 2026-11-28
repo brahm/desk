@@ -1186,8 +1186,11 @@ impl Chart {
                 gridlines: false,
                 ..ValueAxis::default()
             },
+            // Pages 15.4 draws the line of the x axis of a scatter chart
+            // and not that of its y axis.
             x_axis: ValueAxis {
                 gridlines: false,
+                line: true,
                 ..ValueAxis::default()
             },
             category_axis: CategoryAxis::default(),

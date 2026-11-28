@@ -40,6 +40,11 @@ pub struct Model3d {
     /// within [`MAX_PITCH`] each way; a positive one brings its top
     /// forward.
     pub pitch: i32,
+    /// The turn about the axis toward the viewer, after the other two, in
+    /// hundredths of a degree from -18000 up to 18000; a positive one
+    /// brings the top of the model to the left, as Z-Axis of the 3D
+    /// Object tab of Pages 15.4.
+    pub roll: i32,
     /// What it shows, for those who cannot see it, as the Description of
     /// the Object tab of Pages 15.4; none when it has none.
     pub description: Option<Arc<str>>,
@@ -48,6 +53,12 @@ pub struct Model3d {
     /// it is never saved, and two models that differ only in it are the
     /// same.
     pub moment: Option<u32>,
+}
+
+/// An angle in hundredths of a degree brought within a turn, from -18000
+/// up to 18000.
+fn within_turn(angle: i32) -> i32 {
+    (angle.rem_euclid(36000) + 18000) % 36000 - 18000
 }
 
 impl Model3d {
@@ -61,6 +72,7 @@ impl Model3d {
             format,
             yaw: 0,
             pitch: 0,
+            roll: 0,
             description: None,
             moment: None,
         })
@@ -87,11 +99,21 @@ impl Model3d {
     }
 
     /// The model turned to a yaw and a pitch, in hundredths of a degree:
-    /// the yaw brought within a turn, the pitch within [`MAX_PITCH`].
+    /// the yaw brought within a turn, the pitch within [`MAX_PITCH`]. The
+    /// roll stays.
     pub fn turned(&self, yaw: i32, pitch: i32) -> Self {
         Self {
-            yaw: (yaw.rem_euclid(36000) + 18000) % 36000 - 18000,
+            yaw: within_turn(yaw),
             pitch: pitch.clamp(-MAX_PITCH, MAX_PITCH),
+            ..self.clone()
+        }
+    }
+
+    /// The model rolled to an angle about the axis toward the viewer, in
+    /// hundredths of a degree, brought within a turn.
+    pub fn rolled(&self, roll: i32) -> Self {
+        Self {
+            roll: within_turn(roll),
             ..self.clone()
         }
     }
@@ -115,6 +137,7 @@ impl Model3d {
         desk_3d::View {
             yaw: self.yaw as f32 / 100.0,
             pitch: self.pitch as f32 / 100.0,
+            roll: self.roll as f32 / 100.0,
         }
     }
 }
@@ -136,6 +159,7 @@ impl std::fmt::Debug for Model3d {
             .field("bytes", &self.data.len())
             .field("yaw", &self.yaw)
             .field("pitch", &self.pitch)
+            .field("roll", &self.roll)
             .field("description", &self.description)
             .field("moment", &self.moment)
             .finish()
@@ -148,6 +172,7 @@ impl PartialEq for Model3d {
             && self.format == other.format
             && self.yaw == other.yaw
             && self.pitch == other.pitch
+            && self.roll == other.roll
             && self.description == other.description
     }
 }
@@ -160,6 +185,7 @@ impl Hash for Model3d {
         self.format.hash(state);
         self.yaw.hash(state);
         self.pitch.hash(state);
+        self.roll.hash(state);
     }
 }
 
@@ -185,5 +211,14 @@ mod tests {
         assert!(turned.same_file(&model));
         assert_ne!(turned, model);
         assert_eq!(turned.view().yaw, -90.0);
+        // The roll keeps through a turn, and a turn through a roll.
+        let rolled = turned.rolled(-27000);
+        assert_eq!(
+            (rolled.yaw, rolled.pitch, rolled.roll),
+            (-9000, MAX_PITCH, 9000)
+        );
+        assert_eq!(rolled.turned(0, 0).roll, 9000);
+        assert_eq!(rolled.view().roll, 90.0);
+        assert_ne!(rolled, turned);
     }
 }
