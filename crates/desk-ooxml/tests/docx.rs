@@ -1,0 +1,383 @@
+// SPDX-FileCopyrightText: 2026 Desk contributors
+// SPDX-License-Identifier: MPL-2.0
+
+//! The packages that the writer makes: their parts, each well formed, and
+//! what they hold.
+
+use std::io::{Cursor, Read};
+
+use desk_ooxml::*;
+
+/// The parts of a package, by name.
+fn parts(bytes: &[u8]) -> Vec<(String, String)> {
+    let mut zip = zip::ZipArchive::new(Cursor::new(bytes)).unwrap();
+    let mut out = Vec::new();
+    for i in 0..zip.len() {
+        let mut file = zip.by_index(i).unwrap();
+        let mut data = Vec::new();
+        file.read_to_end(&mut data).unwrap();
+        let name = file.name().unwrap().to_string();
+        out.push((name, String::from_utf8_lossy(&data).into_owned()));
+    }
+    out
+}
+
+fn part<'a>(parts: &'a [(String, String)], name: &str) -> &'a str {
+    &parts
+        .iter()
+        .find(|(n, _)| n == name)
+        .unwrap_or_else(|| panic!("no {name}"))
+        .1
+}
+
+/// Reads an XML part to its end, which fails when it is not well formed.
+fn well_formed(name: &str, xml: &str) {
+    let mut reader = quick_xml::Reader::from_str(xml);
+    let mut depth = 0i32;
+    loop {
+        match reader.read_event() {
+            Ok(quick_xml::events::Event::Start(_)) => depth += 1,
+            Ok(quick_xml::events::Event::End(_)) => depth -= 1,
+            Ok(quick_xml::events::Event::Eof) => break,
+            Ok(_) => {}
+            Err(error) => panic!("{name}: {error}"),
+        }
+    }
+    assert_eq!(depth, 0, "{name}");
+}
+
+fn text(props: RunProps, text: &str) -> Inline {
+    Inline::Run(Run::text(props, text))
+}
+
+fn paragraph(content: Vec<Inline>) -> Block {
+    Block::Paragraph(Paragraph {
+        content,
+        ..Paragraph::default()
+    })
+}
+
+fn sample() -> WordDocument {
+    let change = Revision {
+        id: 7,
+        author: "Ana".into(),
+        date: Some("2026-11-28T21:06:00".into()),
+    };
+    let bold = RunProps {
+        bold: Some(true),
+        size: Some(28),
+        color: Some(Rgb(0x12, 0x34, 0x56)),
+        font: Some("Liberation Serif".into()),
+        ..RunProps::default()
+    };
+    let picture = Drawing {
+        media: 0,
+        size: (12_700 * 72, 12_700 * 36),
+        name: "Picture 1".into(),
+        description: "A dot".into(),
+        placement: Placement::Inline,
+    };
+    let floating = Drawing {
+        placement: Placement::Anchored {
+            from: AnchorFrom::Page,
+            offset: (12_700 * 100, 12_700 * 200),
+            wrap: WrapKind::Square,
+            behind: false,
+            order: 2,
+            distance: 12_700 * 6,
+        },
+        ..picture.clone()
+    };
+    WordDocument {
+        body: vec![
+            Block::Paragraph(Paragraph {
+                props: ParaProps {
+                    style: Some("Heading1".into()),
+                    alignment: Some(Justification::Center),
+                    ..ParaProps::default()
+                },
+                content: vec![
+                    Inline::BookmarkStart {
+                        id: 1,
+                        name: "top".into(),
+                    },
+                    text(bold, "Title & <more>"),
+                    Inline::BookmarkEnd { id: 1 },
+                ],
+                ..Paragraph::default()
+            }),
+            paragraph(vec![
+                Inline::CommentStart(1),
+                text(RunProps::default(), "Commented"),
+                Inline::CommentEnd(1),
+                Inline::Run(Run {
+                    content: vec![RunContent::CommentReference(1)],
+                    ..Run::default()
+                }),
+                Inline::Hyperlink {
+                    target: LinkTarget::External("https://example.org/?a=1&b=2".into()),
+                    content: vec![text(RunProps::default(), "a link")],
+                },
+                Inline::Hyperlink {
+                    target: LinkTarget::Bookmark("top".into()),
+                    content: vec![text(RunProps::default(), "back")],
+                },
+                Inline::Inserted {
+                    change: change.clone(),
+                    content: vec![text(RunProps::default(), "added")],
+                },
+                Inline::Deleted {
+                    change: Revision {
+                        id: 8,
+                        ..change.clone()
+                    },
+                    content: vec![text(RunProps::default(), "gone")],
+                },
+                Inline::Run(Run {
+                    content: vec![
+                        RunContent::Tab,
+                        RunContent::Break(BreakKind::Line),
+                        RunContent::FootnoteReference(1),
+                        RunContent::Drawing(picture.clone()),
+                        RunContent::Drawing(floating),
+                    ],
+                    ..Run::default()
+                }),
+                Inline::Field {
+                    instruction: "PAGE".into(),
+                    shown: vec![Run::text(RunProps::default(), "1")],
+                },
+            ]),
+            Block::Table(Table {
+                grid: vec![1440, 1440],
+                rows: vec![Row {
+                    height: Some(400),
+                    header: true,
+                    cells: vec![
+                        Cell {
+                            width: 1440,
+                            span: 1,
+                            content: vec![paragraph(vec![text(RunProps::default(), "A1")])],
+                            ..Cell::default()
+                        },
+                        Cell {
+                            width: 1440,
+                            span: 1,
+                            shading: Some(Rgb(255, 0, 0)),
+                            ..Cell::default()
+                        },
+                    ],
+                }],
+                ..Table::default()
+            }),
+            Block::Paragraph(Paragraph {
+                props: ParaProps {
+                    numbering: Some((1, 0)),
+                    ..ParaProps::default()
+                },
+                content: vec![text(RunProps::default(), "item")],
+                section: Some(Section::default()),
+                ..Paragraph::default()
+            }),
+        ],
+        section: Section {
+            landscape: true,
+            page: (15_840, 12_240),
+            headers: vec![(HeaderKind::Default, 0)],
+            footers: vec![(HeaderKind::Default, 0)],
+            ..Section::default()
+        },
+        styles: vec![Style {
+            id: "Heading1".into(),
+            name: "heading 1".into(),
+            kind: StyleKind::Paragraph,
+            based_on: None,
+            next: None,
+            default: false,
+            paragraph: ParaProps::default(),
+            run: RunProps {
+                bold: Some(true),
+                ..RunProps::default()
+            },
+        }],
+        abstract_nums: vec![AbstractNum {
+            name: Some("Bullet".into()),
+            levels: vec![Level {
+                start: 1,
+                format: NumFormat::Bullet,
+                text: "•".into(),
+                suffix: LevelSuffix::Tab,
+                left: 720,
+                hanging: 360,
+                run: RunProps::default(),
+            }],
+        }],
+        nums: vec![Num {
+            abstract_num: 0,
+            restarts: vec![(0, 3)],
+            levels: Vec::new(),
+        }],
+        headers: vec![vec![paragraph(vec![Inline::Run(Run {
+            content: vec![RunContent::Drawing(picture)],
+            ..Run::default()
+        })])]],
+        footers: vec![vec![paragraph(vec![Inline::Field {
+            instruction: "PAGE".into(),
+            shown: vec![Run::text(RunProps::default(), "1")],
+        }])]],
+        footnotes: vec![Note {
+            id: 1,
+            content: vec![paragraph(vec![
+                Inline::Run(Run {
+                    content: vec![RunContent::NoteNumber],
+                    ..Run::default()
+                }),
+                text(RunProps::default(), " A note"),
+            ])],
+        }],
+        comments: vec![
+            Comment {
+                id: 1,
+                author: "Ana".into(),
+                initials: "A".into(),
+                date: Some("not a date".into()),
+                content: vec![Paragraph {
+                    content: vec![text(RunProps::default(), "Check")],
+                    ..Paragraph::default()
+                }],
+                parent: None,
+            },
+            Comment {
+                id: 2,
+                author: "Bia".into(),
+                initials: "B".into(),
+                date: Some("2026-11-28T21:06:00Z".into()),
+                content: vec![Paragraph {
+                    content: vec![text(RunProps::default(), "Done")],
+                    ..Paragraph::default()
+                }],
+                parent: Some(1),
+            },
+        ],
+        media: vec![Media {
+            extension: "png",
+            content_type: "image/png",
+            data: b"\x89PNG".to_vec(),
+        }],
+        properties: CoreProperties {
+            title: "A test".into(),
+            creator: "Ana".into(),
+            ..CoreProperties::default()
+        },
+        ..WordDocument::default()
+    }
+}
+
+#[test]
+fn w172_every_part_is_well_formed_and_named() {
+    let bytes = write_docx(&sample()).unwrap();
+    let parts = parts(&bytes);
+    assert_eq!(parts[0].0, "[Content_Types].xml");
+    for (name, xml) in &parts {
+        if name.ends_with(".xml") || name.ends_with(".rels") {
+            well_formed(name, xml);
+        }
+    }
+    let types = part(&parts, "[Content_Types].xml");
+    for name in [
+        "/word/document.xml",
+        "/word/styles.xml",
+        "/word/numbering.xml",
+        "/word/footnotes.xml",
+        "/word/endnotes.xml",
+        "/word/comments.xml",
+        "/word/commentsExtended.xml",
+        "/word/header1.xml",
+        "/word/footer1.xml",
+        "/docProps/core.xml",
+    ] {
+        assert!(types.contains(&format!("PartName=\"{name}\"")), "{name}");
+    }
+    assert!(types.contains("Extension=\"png\""));
+    let rels = part(&parts, "word/_rels/document.xml.rels");
+    assert!(rels.contains("Target=\"https://example.org/?a=1&amp;b=2\" TargetMode=\"External\""));
+    assert!(rels.contains("Target=\"media/image1.png\""));
+    assert!(rels.contains("Target=\"header1.xml\""));
+    // A header with a picture has relationships of its own.
+    assert!(part(&parts, "word/_rels/header1.xml.rels").contains("media/image1.png"));
+    assert!(parts.iter().any(|(n, _)| n == "word/media/image1.png"));
+}
+
+#[test]
+fn w172_the_body_holds_text_changes_and_marks() {
+    let parts = parts(&write_docx(&sample()).unwrap());
+    let body = part(&parts, "word/document.xml");
+    for expected in [
+        "<w:t xml:space=\"preserve\">Title &amp; &lt;more&gt;</w:t>",
+        "<w:rFonts w:ascii=\"Liberation Serif\"",
+        "<w:b/><w:bCs/>",
+        "<w:color w:val=\"123456\"/>",
+        "<w:sz w:val=\"28\"/>",
+        "<w:jc w:val=\"center\"/>",
+        "<w:bookmarkStart w:id=\"1\" w:name=\"top\"/>",
+        "<w:commentRangeStart w:id=\"1\"/>",
+        "<w:commentReference w:id=\"1\"/>",
+        "<w:hyperlink w:anchor=\"top\">",
+        "<w:ins w:id=\"7\" w:author=\"Ana\" w:date=\"2026-11-28T21:06:00\">",
+        "<w:delText xml:space=\"preserve\">gone</w:delText>",
+        "<w:footnoteReference w:id=\"1\"/>",
+        "<wp:inline",
+        "<wp:anchor",
+        "<wp:wrapSquare wrapText=\"bothSides\"/>",
+        "<w:instrText xml:space=\"preserve\"> PAGE </w:instrText>",
+        "<w:tblHeader/>",
+        "<w:shd w:val=\"clear\" w:color=\"auto\" w:fill=\"FF0000\"/>",
+        "<w:numPr><w:ilvl w:val=\"0\"/><w:numId w:val=\"1\"/></w:numPr>",
+        "<w:pgSz w:w=\"15840\" w:h=\"12240\" w:orient=\"landscape\"/>",
+        "<w:headerReference w:type=\"default\"",
+    ] {
+        assert!(body.contains(expected), "{expected}\n{body}");
+    }
+    // A cell with no text still has a paragraph.
+    assert!(body.contains("</w:tcPr><w:p/></w:tc>"), "{body}");
+    // The section of a paragraph is in its properties.
+    assert!(
+        body.contains("<w:sectPr><w:type w:val=\"nextPage\"/>"),
+        "{body}"
+    );
+    // Drawings have identifiers of their own across the parts.
+    let ids: Vec<_> = body.match_indices("<wp:docPr id=\"").collect();
+    assert_eq!(ids.len(), 2);
+}
+
+#[test]
+fn w172_comments_reply_and_dates_are_checked() {
+    let parts = parts(&write_docx(&sample()).unwrap());
+    let comments = part(&parts, "word/comments.xml");
+    // A date that is not one of xsd:dateTime is left out, as Word refuses it.
+    assert!(comments.contains("<w:comment w:id=\"1\" w:author=\"Ana\" w:initials=\"A\">"));
+    assert!(comments.contains("w:date=\"2026-11-28T21:06:00Z\""));
+    assert!(comments.contains("<w:p w14:paraId=\"00000001\">"));
+    let extended = part(&parts, "word/commentsExtended.xml");
+    assert!(extended.contains("w15:paraId=\"00000002\" w15:paraIdParent=\"00000001\""));
+    let notes = part(&parts, "word/footnotes.xml");
+    assert!(notes.contains("w:type=\"separator\" w:id=\"-1\""));
+    assert!(notes.contains("<w:footnote w:id=\"1\"><w:p><w:r><w:footnoteRef/></w:r>"));
+    let numbering = part(&parts, "word/numbering.xml");
+    assert!(numbering.contains("<w:lvlText w:val=\"•\"/>"));
+    assert!(numbering.contains("<w:startOverride w:val=\"3\"/>"));
+    let settings = part(&parts, "word/settings.xml");
+    assert!(settings.contains("<w:footnote w:id=\"-1\"/>"));
+    assert!(settings.contains("w:val=\"15\""));
+    let core = part(&parts, "docProps/core.xml");
+    assert!(core.contains("<dc:title>A test</dc:title>"));
+}
+
+#[test]
+fn a_document_with_nothing_is_still_a_package() {
+    let parts = parts(&write_docx(&WordDocument::default()).unwrap());
+    let body = part(&parts, "word/document.xml");
+    assert!(body.contains("<w:body><w:sectPr>"), "{body}");
+    assert!(!parts.iter().any(|(n, _)| n == "word/comments.xml"));
+    assert!(!parts.iter().any(|(n, _)| n == "word/numbering.xml"));
+}

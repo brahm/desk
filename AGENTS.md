@@ -14,7 +14,7 @@ purpose and point to the full pages.
    unless the task says so.
 3. **Layers** ([docs/architecture.md](docs/architecture.md)): GTK only in
    `desk-ui` and the apps; the MPL crates (`desk-odf`, `desk-iwork`,
-   `desk-formula`) depend on no other Desk crate; formats meet the model
+   `desk-formula`, `desk-3d`, `desk-ooxml`) depend on no other Desk crate; formats meet the model
    only in `desk-filters`; every change to a document is an operation of
    `desk-model` with an inverse.
 4. **Interface.** Desk is for users of GNOME first (D-022): where the

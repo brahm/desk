@@ -163,6 +163,25 @@ pub struct Opener {
     /// How it puts objects on the clipboard for the other apps of Desk,
     /// and reads theirs (IOP-27, IOP-28).
     pub objects: Option<ObjectsFormat>,
+    /// Writes a document as a Word document, for File > Export To > Word
+    /// (W172); none when the app does not export to Word.
+    pub word: Option<WordFn>,
+}
+
+/// Writes a document as a Word document, with pictures of what Word
+/// cannot hold.
+pub type WordFn = fn(&Document, &ExportPictures) -> Result<Vec<u8>, String>;
+
+/// What an export takes from the window beside the document: pictures of
+/// objects as they look, and where its pages start.
+pub struct ExportPictures<'a> {
+    /// A PNG of an object as it shows, by its identifier.
+    pub picture: &'a dyn Fn(desk_model::NodeId) -> Option<Vec<u8>>,
+    /// The paragraph of the body at the top of each page.
+    pub page_starts: &'a [desk_model::NodeId],
+    /// The number of the page each paragraph of the body starts on, as
+    /// it is written there.
+    pub page_numbers: &'a std::collections::HashMap<desk_model::NodeId, String>,
 }
 
 /// Objects and styled text on the clipboard between the apps of Desk

@@ -6,7 +6,8 @@ resolver = "3"
 version = "0.1.0"
 edition = "2024"
 rust-version = "1.98"
-# The format libraries (desk-odf, desk-iwork and desk-formula) set
+# The format libraries (desk-odf, desk-iwork, desk-formula, desk-3d and
+# desk-ooxml) set
 # MPL-2.0 in their own manifests.
 license = "GPL-3.0-or-later"
 repository = "https://github.com/brahm/desk"
@@ -87,6 +88,7 @@ desk-layout = { path = "crates/desk-layout" }
 desk-model = { path = "crates/desk-model" }
 desk-3d = { path = "crates/desk-3d" }
 desk-odf = { path = "crates/desk-odf" }
+desk-ooxml = { path = "crates/desk-ooxml" }
 desk-render = { path = "crates/desk-render" }
 desk-table = { path = "crates/desk-table" }
 desk-text = { path = "crates/desk-text" }

@@ -3739,6 +3739,20 @@ paragraph, and objects on a second page.
   links and outline of the PDF later in W5.
 - Nothing was moved to another phase.
 
+### 28 November: export Word documents (step 4 of W5)
+
+- Writer has File > Export To > Word…, which writes a `.docx`.
+- *How:* a new MPL-2.0 crate, `desk-ooxml`, writes WordprocessingML as
+  Word does, from a model of its own with no Desk types; `desk-filters`
+  fills it from the document. Styles, lists, links, bookmarks, notes,
+  comments with replies, tracked changes, fields, sections with headers
+  and footers, tables and pictures go over as Word's own. Shapes, text
+  boxes and charts go as pictures Desk draws. The files were opened in
+  LibreOffice in the container, which kept all of it; Pages 15.4 opens
+  them in the validation at the end.
+- *Still to come in step 4:* opening `.docx` (W170).
+- Nothing was moved to another phase.
+
 ## Decisions, with their reasons and consequences
 
 Ids `D-nnn` and `R-nnn` are those of [decisions.md](decisions.md).

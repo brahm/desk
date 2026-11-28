@@ -12,7 +12,7 @@ use std::path::Path;
 
 use desk_ui::gtk::glib;
 use desk_ui::i18n::{n_, tr};
-use desk_ui::{AppInfo, Document, Fragment, Object, ObjectsFormat, Opened, Opener};
+use desk_ui::{AppInfo, Document, ExportPictures, Fragment, Object, ObjectsFormat, Opened, Opener};
 
 const APP: AppInfo = AppInfo {
     id: "br.com.brahm.Desk.Writer",
@@ -41,7 +41,21 @@ const OPENER: Opener = Opener {
         write_foreign_text: copy_foreign_text,
         named_styles: true,
     }),
+    word: Some(word),
 };
+
+/// Writes a document as a Word document (W172).
+fn word(document: &Document, pictures: &ExportPictures) -> Result<Vec<u8>, String> {
+    desk_filters::write_docx(
+        document,
+        &desk_filters::DocxExtras {
+            picture: pictures.picture,
+            page_starts: pictures.page_starts,
+            page_numbers: pictures.page_numbers,
+        },
+    )
+    .map_err(|e| e.to_string())
+}
 
 /// Puts objects on the clipboard for the other apps of Desk.
 fn copy_objects(document: &Document, objects: &[Object]) -> Result<Vec<u8>, String> {

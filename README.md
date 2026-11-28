@@ -89,8 +89,8 @@ its reason is in [docs/decisions.md](docs/decisions.md).
   GTK 4 and Libadwaita, and the CI enforces it (`ci/check-deps.sh`). That
   is how `desk-convert` turns documents into PDF from the command line, and
   how other projects can reuse the engine.
-- **File format libraries anyone can use.** `desk-odf`, `desk-iwork` and
-  `desk-formula` depend on no other Desk crate and are licensed under
+- **File format libraries anyone can use.** `desk-odf`, `desk-iwork`,
+  `desk-ooxml`, `desk-3d` and `desk-formula` depend on no other Desk crate and are licensed under
   MPL-2.0, so that other programs can read and write the same files. The
   apps are GPL-3.0-or-later.
 - **One document model, one way to change it.** The three apps share
@@ -123,7 +123,7 @@ its reason is in [docs/decisions.md](docs/decisions.md).
 Desk Writer came first, because the text engine is the hardest part and
 the other two apps depend on it. It has its text engine, document
 structure, writing tools, objects, tables and charts
-(<!-- parity -->262 of the 342 rows of its parity matrix have tests, 88 of them against what Pages itself laid out, all of them alike<!-- /parity -->):
+(<!-- parity -->263 of the 342 rows of its parity matrix have tests, 88 of them against what Pages itself laid out, all of them alike<!-- /parity -->):
 it opens ODT and Pages '09 documents and saves ODT, edits and formats text
 with styles and a screen reader, checks spelling and grammar, lays out
 sections, headers, footers, notes and tables of contents as Pages does,
@@ -244,6 +244,7 @@ The code is one Cargo workspace, with one crate per directory in
 | `desk-contacts` | Contacts for merge fields |
 | `desk-odf` | OpenDocument package reader and writer, with the Desk extensions |
 | `desk-iwork` | Reader for iWork '09 documents |
+| `desk-ooxml` | Writer of Word documents (Office Open XML) |
 | `desk-filters` | Import and export filters |
 | `desk-convert` | Command-line converter that runs without GTK |
 | `desk-testkit` | Reference corpus, visual comparison and parity reports for the tests |
@@ -337,8 +338,8 @@ Desk uses two licenses:
 - The applications are licensed under the GNU General Public License,
   version 3 or (at your option) any later version (GPL-3.0-or-later).
   See [LICENSE](LICENSE).
-- The file format libraries (`desk-odf`, `desk-iwork` and
-  `desk-formula`) are licensed under the Mozilla Public License 2.0
+- The file format libraries (`desk-odf`, `desk-iwork`, `desk-ooxml`,
+  `desk-3d` and `desk-formula`) are licensed under the Mozilla Public License 2.0
   (MPL-2.0), so that other programs can reuse them to read and write
   the same formats.
 

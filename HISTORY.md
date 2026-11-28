@@ -17,6 +17,9 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
   Include Comments, and Print… (Ctrl+P) with comments and page
   backgrounds; both carry the comments beside the pages and the marks
   of tracked changes (#288).
+* Added: Export To > Word… in Desk Writer, which writes a .docx with
+  styles, lists, notes, comments, tracked changes, fields, sections,
+  tables and pictures, from a new format library, desk-ooxml (#289).
 * Added: what Pages 15.4 does when it exports, prints, takes a password
   or saves a template, seen on the Mac for the plan of W5 (#287).
 

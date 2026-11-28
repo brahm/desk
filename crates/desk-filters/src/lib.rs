@@ -12,6 +12,7 @@
 //! and reads the text of Pages documents, in the [`pages`] module.
 
 pub mod clip;
+pub mod docx;
 pub mod html;
 pub mod log;
 pub mod odt;
@@ -19,6 +20,7 @@ pub mod pages;
 pub mod picture;
 mod sections;
 
+pub use docx::{DocxExtras, write_docx};
 pub use log::ImportLog;
 pub use odt::{FilterError, read_odt, read_odt_logged, write_odt, write_odt_with_thumbnail};
 pub use pages::{read_pages, read_pages_at, read_pages_at_logged, read_pages_logged};

@@ -1,7 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Desk contributors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Export to PDF and print, from the window (W031, W034, W173).
+//! Export to PDF and Word and print, from the window (W031, W034, W172,
+//! W173).
 //!
 //! Pages 15.4 exports from one dialog, File > Export To, with a tab for
 //! each format; the PDF tab takes the Image Quality, Include comments and
@@ -172,32 +173,80 @@ pub fn ask_pdf(
             comments: comments.is_active(),
         };
         let chosen = chosen.clone();
-        ask_pdf_file(&window_for_save, folder.as_deref(), &stem, move |path| {
-            chosen(options, path);
-        });
+        ask_file(
+            &window_for_save,
+            PDF,
+            folder.as_deref(),
+            &stem,
+            move |path| {
+                chosen(options, path);
+            },
+        );
     });
     dialog.present(Some(window));
 }
 
-/// The Save dialog of a PDF, through the file chooser portal in Flatpak.
-fn ask_pdf_file(
+/// A format that a document is exported to: what the Save dialog names
+/// and filters.
+#[derive(Clone, Copy)]
+pub struct FileKind {
+    /// The extension of its files, without the dot.
+    pub extension: &'static str,
+    /// Its media type.
+    pub media_type: &'static str,
+}
+
+/// PDF.
+pub const PDF: FileKind = FileKind {
+    extension: "pdf",
+    media_type: "application/pdf",
+};
+
+/// Word (W172).
+pub const WORD: FileKind = FileKind {
+    extension: "docx",
+    media_type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+};
+
+impl FileKind {
+    /// The name of its files in the filter of the Save dialog.
+    fn filter_name(self) -> String {
+        match self.extension {
+            "pdf" => tr("PDF document"),
+            _ => tr("Word document"),
+        }
+    }
+
+    /// The title of the Save dialog.
+    fn title(self) -> String {
+        match self.extension {
+            "pdf" => tr("Export to PDF"),
+            _ => tr("Export to Word"),
+        }
+    }
+}
+
+/// The Save dialog of an export, through the file chooser portal in
+/// Flatpak.
+pub fn ask_file(
     window: &gtk::Window,
+    kind: FileKind,
     folder: Option<&Path>,
     stem: &str,
     chosen: impl FnOnce(PathBuf) + 'static,
 ) {
     let filter = gtk::FileFilter::new();
-    filter.set_name(Some(&tr("PDF document")));
-    filter.add_suffix("pdf");
-    filter.add_mime_type("application/pdf");
+    filter.set_name(Some(&kind.filter_name()));
+    filter.add_suffix(kind.extension);
+    filter.add_mime_type(kind.media_type);
     let filters = gio::ListStore::new::<gtk::FileFilter>();
     filters.append(&filter);
     let dialog = gtk::FileDialog::builder()
-        .title(tr("Export to PDF"))
+        .title(kind.title())
         .modal(true)
         .filters(&filters)
         .default_filter(&filter)
-        .initial_name(format!("{stem}.pdf"))
+        .initial_name(format!("{stem}.{}", kind.extension))
         .build();
     if let Some(folder) = folder {
         dialog.set_initial_folder(Some(&gio::File::for_path(folder)));
@@ -210,7 +259,7 @@ fn ask_pdf_file(
             let Some(path) = result.ok().and_then(|file| file.path()) else {
                 return;
             };
-            let (path, renamed) = with_pdf_extension(path);
+            let (path, renamed) = with_extension(path, kind.extension);
             // The dialog asked before replacing the name typed, not the one
             // with the extension added.
             if renamed && path.exists() {
@@ -222,18 +271,135 @@ fn ask_pdf_file(
     );
 }
 
-/// The path ending in `.pdf`, with the extension added when it has
+/// The path ending in `.extension`, with the extension added when it has
 /// another or none, and whether it was added.
-fn with_pdf_extension(path: PathBuf) -> (PathBuf, bool) {
+fn with_extension(path: PathBuf, extension: &str) -> (PathBuf, bool) {
     if path
         .extension()
-        .is_some_and(|e| e.eq_ignore_ascii_case("pdf"))
+        .is_some_and(|e| e.eq_ignore_ascii_case(extension))
     {
         return (path, false);
     }
     let mut name = path.clone().into_os_string();
-    name.push(".pdf");
+    name.push(".");
+    name.push(extension);
     (PathBuf::from(name), true)
+}
+
+/// The document as a Word document (W172), written by `write`: objects
+/// that Word cannot hold go as pictures of how they look, drawn here.
+pub fn docx_bytes(editor: &TextEditor, write: crate::WordFn) -> Result<Vec<u8>, String> {
+    let layout = editor.printed_layout();
+    let document = editor.document();
+    let body: Vec<desk_model::NodeId> = document.body().iter().map(|p| p.id()).collect();
+    // The paragraph at the top of each page, which the objects fixed on
+    // the page are anchored to in Word.
+    let mut starts = Vec::with_capacity(layout.pages.len());
+    let mut last = body.first().copied();
+    for page in &layout.pages {
+        // A paragraph that starts on the page, rather than one that goes
+        // on from the page before: Word puts an object anchored to a
+        // paragraph on the page where the paragraph starts.
+        let starting = page
+            .lines
+            .iter()
+            .filter(|l| l.line.range.start == 0)
+            .map(|l| l.paragraph)
+            .min();
+        if let Some(first) = starting.or_else(|| page.lines.iter().map(|l| l.paragraph).min()) {
+            last = body.get(first).copied().or(last);
+        }
+        if let Some(last) = last {
+            starts.push(last);
+        }
+    }
+    // The number of the page each paragraph starts on, as its section
+    // writes it, which the page references of a table of contents show.
+    let mut format = document.page_setup().section.number_format;
+    let formats: Vec<desk_model::NumberFormat> = document
+        .body()
+        .iter()
+        .enumerate()
+        .map(|(i, paragraph)| {
+            if i > 0
+                && let Some(Some(start)) = &paragraph.attrs().start
+                && let desk_model::Start::Section(section, _) = &**start
+            {
+                format = section.number_format;
+            }
+            format
+        })
+        .collect();
+    let mut page_numbers = std::collections::HashMap::new();
+    for page in &layout.pages {
+        for line in &page.lines {
+            if let (Some(id), Some(format)) =
+                (body.get(line.paragraph), formats.get(line.paragraph))
+            {
+                page_numbers
+                    .entry(*id)
+                    .or_insert_with(|| format.write(page.number));
+            }
+        }
+    }
+    let painter = RefCell::new(desk_render::Painter::new().ok());
+    let picture = |id: desk_model::NodeId| -> Option<Vec<u8>> {
+        let placed = placed_object(&layout, id)?;
+        let list = desk_render::DisplayList::of_object(placed);
+        let mut painter = painter.borrow_mut();
+        object_png(painter.as_mut()?, &list)
+    };
+    write(
+        &document,
+        &crate::ExportPictures {
+            picture: &picture,
+            page_starts: &starts,
+            page_numbers: &page_numbers,
+        },
+    )
+}
+
+/// An object as it is placed on the pages, in a group too.
+fn placed_object(
+    layout: &desk_layout::DocumentLayout,
+    id: desk_model::NodeId,
+) -> Option<&desk_layout::PlacedObject> {
+    fn find(
+        placed: &desk_layout::PlacedObject,
+        id: desk_model::NodeId,
+    ) -> Option<&desk_layout::PlacedObject> {
+        if placed.object.id == id {
+            return Some(placed);
+        }
+        placed.children.iter().find_map(|c| find(c, id))
+    }
+    layout
+        .pages
+        .iter()
+        .find_map(|page| page.objects.iter().find_map(|o| find(o, id)))
+}
+
+/// The picture of an object, at twice the pixels of its points, as large
+/// as 4096 pixels on its longer side, for the pictures that a Word
+/// document shows in place of what it cannot hold.
+fn object_png(
+    painter: &mut desk_render::Painter,
+    list: &desk_render::DisplayList,
+) -> Option<Vec<u8>> {
+    let longest = f64::from(list.width.max(list.height)).max(1.0);
+    let scale = (4096.0 / longest).min(2.0);
+    let width = (f64::from(list.width) * scale).ceil().max(1.0) as i32;
+    let height = (f64::from(list.height) * scale).ceil().max(1.0) as i32;
+    let surface =
+        gtk::cairo::ImageSurface::create(gtk::cairo::Format::ARgb32, width, height).ok()?;
+    {
+        let cr = gtk::cairo::Context::new(&surface).ok()?;
+        cr.scale(scale, scale);
+        painter.paint(&cr, list).ok()?;
+    }
+    let mut png = Vec::new();
+    surface.write_to_png(&mut png).ok()?;
+    Some(png)
 }
 
 /// Asks before a file that is already there is replaced.
@@ -461,7 +627,7 @@ mod tests {
 
     #[test]
     fn a_pdf_is_named_with_its_extension() {
-        let named = |p: &str| with_pdf_extension(PathBuf::from(p));
+        let named = |p: &str| with_extension(PathBuf::from(p), "pdf");
         assert_eq!(named("/a/notes"), (PathBuf::from("/a/notes.pdf"), true));
         assert_eq!(
             named("/a/report.v2"),
@@ -470,6 +636,59 @@ mod tests {
         assert_eq!(
             named("/a/report.PDF"),
             (PathBuf::from("/a/report.PDF"), false)
+        );
+    }
+
+    #[test]
+    fn w172_word_gets_pictures_of_objects_and_where_pages_start() {
+        use desk_model::{Frame, Object, ObjectKind, Shape};
+        thread_local! {
+            static SEEN: RefCell<(usize, Option<Vec<u8>>)> = const { RefCell::new((0, None)) };
+        }
+        fn write(
+            document: &desk_model::Document,
+            pictures: &crate::ExportPictures,
+        ) -> Result<Vec<u8>, String> {
+            let shape = document.objects().iter().next().unwrap().id;
+            SEEN.with(|s| {
+                *s.borrow_mut() = (pictures.page_starts.len(), (pictures.picture)(shape))
+            });
+            Ok(b"docx".to_vec())
+        }
+        crate::with_gtk(|| {
+            let mut document = Document::new_word_processing();
+            document
+                .transact("Shape", |edit| {
+                    let start = edit.document().start();
+                    edit.insert_text(start, "Text")?;
+                    let object = Object::new(
+                        edit.new_id(),
+                        ObjectKind::Shape(Shape::Rectangle),
+                        Frame::from_pt(100.0, 200.0, 50.0, 25.0),
+                    );
+                    edit.add_object(object)
+                })
+                .unwrap();
+            let editor = TextEditor::new(&crate::view::DocumentView::new(), document);
+            assert_eq!(docx_bytes(&editor, write).unwrap(), b"docx");
+            let (pages, png) = SEEN.with(|s| s.borrow().clone());
+            assert_eq!(pages, 1);
+            // A PNG at twice the points of the shape.
+            let png = png.unwrap();
+            assert!(png.starts_with(b"\x89PNG"));
+            let surface =
+                gtk::cairo::ImageSurface::create_from_png(&mut std::io::Cursor::new(&png)).unwrap();
+            assert_eq!((surface.width(), surface.height()), (100, 50));
+        });
+    }
+
+    #[test]
+    fn an_export_is_named_with_its_extension() {
+        let named = |p: &str| with_extension(PathBuf::from(p), "docx");
+        assert_eq!(named("/a/notes"), (PathBuf::from("/a/notes.docx"), true));
+        assert_eq!(
+            named("/a/notes.DOCX"),
+            (PathBuf::from("/a/notes.DOCX"), false)
         );
     }
 }

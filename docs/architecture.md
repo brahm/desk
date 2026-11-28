@@ -66,7 +66,7 @@ flowchart TB
 Today. One Cargo workspace; an arrow means "depends on". The CI enforces
 two rules (`ci/check-deps.sh`): only `desk-ui` and the three apps use GTK,
 and the MPL-2.0 libraries (`desk-odf`, `desk-iwork`, `desk-formula`,
-`desk-3d`) use no other Desk crate, so that other programs can reuse them.
+`desk-3d`, `desk-ooxml`) use no other Desk crate, so that other programs can reuse them.
 
 ```mermaid
 flowchart TB
@@ -96,6 +96,7 @@ flowchart TB
         iwork[desk-iwork · MPL]
         formula[desk-formula · MPL]
         three[desk-3d · MPL<br>3D models, drawn on the CPU]
+        ooxml[desk-ooxml · MPL<br>Word documents]
     end
     writer & tables & slides --> ui & filters
     contacts --> model & odf
@@ -110,7 +111,7 @@ flowchart TB
     render --> three
     chart --> table --> formula
     anim --> model
-    filters --> model & odf & iwork & anim & chart & table & formula & three
+    filters --> model & odf & ooxml & iwork & anim & chart & table & formula & three
 ```
 
 | Layer | Rule |
@@ -126,7 +127,7 @@ What the target adds, each in the phase named in [roadmap.md](roadmap.md):
 | Addition | Where it goes |
 | --- | --- |
 | Readers of current iWork files | A new MPL crate beside `desk-iwork`, under the rules of D-011 |
-| Readers and writers of `.docx`, `.xlsx`, `.pptx` | A new MPL crate for OOXML packages, and filters in `desk-filters` |
+| Readers and writers of `.docx`, `.xlsx`, `.pptx` | `desk-ooxml`, an MPL crate for OOXML packages, which writes `.docx` since W5, and filters in `desk-filters` |
 | ODS and ODP | `desk-odf` and `desk-filters`, with the sheet and slide containers of the model |
 | Automatic saving and versions | `desk-model` snapshots, a store in `desk-filters`, the interface in `desk-ui`; replaces `recovery.rs` |
 | Document tabs, the M+ window | `desk-ui`; replaces `format_bar.rs`, `bottom_bar.rs` and the sheet list of the sidebar |
