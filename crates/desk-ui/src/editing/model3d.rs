@@ -300,6 +300,10 @@ impl TextEditor {
         // In pixels, so that the model turns as fast at any zoom.
         let dx = x - ox - f64::from(turn.start.0) * scale;
         let dy = y - oy - f64::from(turn.start.1) * scale;
+        // The roll turns the picture last, so the drag is turned back by
+        // it, to the axes that the yaw and the pitch turn about.
+        let (s, c) = (f64::from(turn.model.roll) / 100.0).to_radians().sin_cos();
+        let (dx, dy) = (c * dx - s * dy, s * dx + c * dy);
         // Dragged right, the front goes right and the left side comes forward.
         let yaw = f64::from(turn.model.yaw) - dx * TURN_PER_PIXEL;
         let pitch = f64::from(turn.model.pitch) + dy * TURN_PER_PIXEL;
@@ -419,6 +423,19 @@ mod tests {
             assert!(editor.drag_model(x, y));
             editor.end_model_drag();
             assert_eq!(editor.selected_model().map(|(_, m)| m.roll), Some(3000));
+            // Rolled a quarter turn, a drag to the right turns the model
+            // about the axis that stands on the screen: its pitch.
+            editor.turn_selected_model("Rotate 3D Object", 0, 0, 9000);
+            assert!(editor.press_model_handle(page, hx, hy));
+            let (x, y) = at(40.0, 0.0);
+            assert!(editor.drag_model(x, y));
+            editor.end_model_drag();
+            let (yaw, pitch, _) = editor
+                .selected_model()
+                .map(|(_, m)| (m.yaw, m.pitch, m.roll))
+                .unwrap();
+            assert_eq!(yaw, 0);
+            assert!(pitch > 0, "{pitch}");
             editor.reset_model_rotation();
             assert_eq!(
                 editor

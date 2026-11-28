@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Desk\n"
 "Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
-"POT-Creation-Date: 2026-11-28 16:02+0000\n"
+"POT-Creation-Date: 2026-11-28 16:11+0000\n"
 "PO-Revision-Date: 2026-11-02 00:54+0000\n"
 "Last-Translator: Desk contributors\n"
 "Language-Team: Brazilian Portuguese\n"
@@ -145,7 +145,7 @@ msgstr "Direita"
 msgid "Inside"
 msgstr "Interno"
 
-#: crates/desk-ui/src/auto_numbers.rs:61 crates/desk-ui/src/chart_pane.rs:545
+#: crates/desk-ui/src/auto_numbers.rs:61 crates/desk-ui/src/chart_pane.rs:547
 msgid "Outside"
 msgstr "Externo"
 
@@ -386,7 +386,7 @@ msgstr "Séries em linhas"
 msgid "Series in Columns"
 msgstr "Séries em colunas"
 
-#: crates/desk-ui/src/chart_data.rs:216 crates/desk-ui/src/chart_pane.rs:332
+#: crates/desk-ui/src/chart_data.rs:216 crates/desk-ui/src/chart_pane.rs:334
 msgid "Share X Values"
 msgstr "Compartilhar Valores X"
 
@@ -404,7 +404,7 @@ msgstr "Coluna"
 msgid "Done"
 msgstr "Concluído"
 
-#: crates/desk-ui/src/chart_data.rs:259 crates/desk-ui/src/chart_pane.rs:344
+#: crates/desk-ui/src/chart_data.rs:259 crates/desk-ui/src/chart_pane.rs:346
 msgid "Chart Data"
 msgstr "Dados do gráfico"
 
@@ -469,21 +469,21 @@ msgstr "2 eixos"
 msgid "Whole Chart"
 msgstr "Gráfico inteiro"
 
-#: crates/desk-ui/src/chart_pane.rs:49 crates/desk-ui/src/chart_pane.rs:319
-#: crates/desk-ui/src/chart_pane.rs:1155 crates/desk-ui/src/graphic_pane.rs:157
+#: crates/desk-ui/src/chart_pane.rs:49 crates/desk-ui/src/chart_pane.rs:321
+#: crates/desk-ui/src/chart_pane.rs:1158 crates/desk-ui/src/graphic_pane.rs:157
 #: crates/desk-ui/src/table_pane.rs:248
 msgid "Title"
 msgstr "Título"
 
-#: crates/desk-ui/src/chart_pane.rs:50 crates/desk-ui/src/chart_pane.rs:321
+#: crates/desk-ui/src/chart_pane.rs:50 crates/desk-ui/src/chart_pane.rs:323
 msgid "Legend"
 msgstr "Legenda"
 
-#: crates/desk-ui/src/chart_pane.rs:51 crates/desk-ui/src/chart_pane.rs:464
+#: crates/desk-ui/src/chart_pane.rs:51 crates/desk-ui/src/chart_pane.rs:466
 msgid "Value Axis"
 msgstr "Eixo de valores"
 
-#: crates/desk-ui/src/chart_pane.rs:52 crates/desk-ui/src/chart_pane.rs:488
+#: crates/desk-ui/src/chart_pane.rs:52 crates/desk-ui/src/chart_pane.rs:490
 msgid "Category Axis"
 msgstr "Eixo de categorias"
 
@@ -512,7 +512,7 @@ msgid "Textures"
 msgstr "Texturas"
 
 #: crates/desk-ui/src/chart_pane.rs:64 crates/desk-ui/src/chart_pane.rs:107
-#: crates/desk-ui/src/chart_pane.rs:426 crates/desk-ui/src/chart_pane.rs:554
+#: crates/desk-ui/src/chart_pane.rs:428 crates/desk-ui/src/chart_pane.rs:556
 #: crates/desk-ui/src/color_popover.rs:160 crates/desk-ui/src/effects.rs:55
 #: crates/desk-ui/src/effects.rs:123 crates/desk-ui/src/fonts.rs:187
 #: crates/desk-ui/src/format_pane.rs:39 crates/desk-ui/src/format_pane.rs:111
@@ -531,12 +531,12 @@ msgstr "Texturas"
 msgid "None"
 msgstr "Nenhum"
 
-#: crates/desk-ui/src/chart_pane.rs:65 crates/desk-ui/src/chart_pane.rs:447
+#: crates/desk-ui/src/chart_pane.rs:65 crates/desk-ui/src/chart_pane.rs:449
 #: crates/desk-ui/src/fill_rows.rs:174
 msgid "Linear"
 msgstr "Linear"
 
-#: crates/desk-ui/src/chart_pane.rs:66 crates/desk-ui/src/chart_pane.rs:447
+#: crates/desk-ui/src/chart_pane.rs:66 crates/desk-ui/src/chart_pane.rs:449
 msgid "Logarithmic"
 msgstr "Logarítmica"
 
@@ -556,7 +556,7 @@ msgstr "Exponencial"
 msgid "Moving Average"
 msgstr "Média móvel"
 
-#: crates/desk-ui/src/chart_pane.rs:76 crates/desk-ui/src/chart_pane.rs:753
+#: crates/desk-ui/src/chart_pane.rs:76 crates/desk-ui/src/chart_pane.rs:756
 msgid "Average"
 msgstr "Média"
 
@@ -564,11 +564,11 @@ msgstr "Média"
 msgid "Median"
 msgstr "Mediana"
 
-#: crates/desk-ui/src/chart_pane.rs:78 crates/desk-ui/src/chart_pane.rs:440
+#: crates/desk-ui/src/chart_pane.rs:78 crates/desk-ui/src/chart_pane.rs:442
 msgid "Minimum"
 msgstr "Mínimo"
 
-#: crates/desk-ui/src/chart_pane.rs:79 crates/desk-ui/src/chart_pane.rs:442
+#: crates/desk-ui/src/chart_pane.rs:79 crates/desk-ui/src/chart_pane.rs:444
 msgid "Maximum"
 msgstr "Máximo"
 
@@ -580,7 +580,7 @@ msgstr "Personalizado"
 msgid "Fixed Value"
 msgstr "Valor fixo"
 
-#: crates/desk-ui/src/chart_pane.rs:109 crates/desk-ui/src/chart_pane.rs:447
+#: crates/desk-ui/src/chart_pane.rs:109 crates/desk-ui/src/chart_pane.rs:449
 #: crates/desk-ui/src/table_pane.rs:30
 msgid "Percentage"
 msgstr "Porcentagem"
@@ -593,45 +593,45 @@ msgstr "Desvio padrão"
 msgid "Standard Error"
 msgstr "Erro padrão"
 
-#: crates/desk-ui/src/chart_pane.rs:279
+#: crates/desk-ui/src/chart_pane.rs:281
 msgid "Value (X)"
 msgstr "Valor (X)"
 
-#: crates/desk-ui/src/chart_pane.rs:279 crates/desk-ui/src/chart_pane.rs:281
+#: crates/desk-ui/src/chart_pane.rs:281 crates/desk-ui/src/chart_pane.rs:283
 msgid "Value (Y)"
 msgstr "Valor (Y)"
 
-#: crates/desk-ui/src/chart_pane.rs:280
+#: crates/desk-ui/src/chart_pane.rs:282
 msgid "Value (Y1)"
 msgstr "Valor (Y1)"
 
-#: crates/desk-ui/src/chart_pane.rs:280
+#: crates/desk-ui/src/chart_pane.rs:282
 msgid "Value (Y2)"
 msgstr "Valor (Y2)"
 
-#: crates/desk-ui/src/chart_pane.rs:317
+#: crates/desk-ui/src/chart_pane.rs:319
 msgid "Chart Type"
 msgstr "Tipo de gráfico"
 
-#: crates/desk-ui/src/chart_pane.rs:318 crates/desk-ui/src/window/tables.rs:194
+#: crates/desk-ui/src/chart_pane.rs:320 crates/desk-ui/src/window/tables.rs:194
 msgid "3D"
 msgstr "3D"
 
-#: crates/desk-ui/src/chart_pane.rs:320
+#: crates/desk-ui/src/chart_pane.rs:322
 msgid "Title Text"
 msgstr "Texto do título"
 
-#: crates/desk-ui/src/chart_pane.rs:322
+#: crates/desk-ui/src/chart_pane.rs:324
 msgid "Chart Colors"
 msgstr "Cores do gráfico"
 
-#: crates/desk-ui/src/chart_pane.rs:323
+#: crates/desk-ui/src/chart_pane.rs:325
 msgid "Gap Between Bars"
 msgstr "Espaço entre barras"
 
-#: crates/desk-ui/src/chart_pane.rs:324 crates/desk-ui/src/chart_pane.rs:328
-#: crates/desk-ui/src/chart_pane.rs:330 crates/desk-ui/src/chart_pane.rs:335
-#: crates/desk-ui/src/chart_pane.rs:367 crates/desk-ui/src/compact.rs:46
+#: crates/desk-ui/src/chart_pane.rs:326 crates/desk-ui/src/chart_pane.rs:330
+#: crates/desk-ui/src/chart_pane.rs:332 crates/desk-ui/src/chart_pane.rs:337
+#: crates/desk-ui/src/chart_pane.rs:369 crates/desk-ui/src/compact.rs:46
 #: crates/desk-ui/src/custom_format.rs:59
 #: crates/desk-ui/src/drop_cap_pane.rs:80 crates/desk-ui/src/effects.rs:269
 #: crates/desk-ui/src/effects.rs:343 crates/desk-ui/src/fill_rows.rs:238
@@ -644,43 +644,43 @@ msgstr "Espaço entre barras"
 msgid "Percent"
 msgstr "Porcentagem"
 
-#: crates/desk-ui/src/chart_pane.rs:325
+#: crates/desk-ui/src/chart_pane.rs:327
 msgid "Values as Percentages"
 msgstr "Valores em porcentagem"
 
-#: crates/desk-ui/src/chart_pane.rs:327 crates/desk-ui/src/shape_pane.rs:119
+#: crates/desk-ui/src/chart_pane.rs:329 crates/desk-ui/src/shape_pane.rs:119
 msgid "Inner Radius"
 msgstr "Raio interno"
 
-#: crates/desk-ui/src/chart_pane.rs:329
+#: crates/desk-ui/src/chart_pane.rs:331
 msgid "Rounded Corners"
 msgstr "Cantos Arredondados"
 
-#: crates/desk-ui/src/chart_pane.rs:331
+#: crates/desk-ui/src/chart_pane.rs:333
 msgid "Outside Corners Only"
 msgstr "Só Cantos Externos"
 
-#: crates/desk-ui/src/chart_pane.rs:333
+#: crates/desk-ui/src/chart_pane.rs:335
 msgid "Circular Grid"
 msgstr "Grade Circular"
 
-#: crates/desk-ui/src/chart_pane.rs:334
+#: crates/desk-ui/src/chart_pane.rs:336
 msgid "Bubble Size"
 msgstr "Tamanho das Bolhas"
 
-#: crates/desk-ui/src/chart_pane.rs:336
+#: crates/desk-ui/src/chart_pane.rs:338
 msgid "Size by Diameter"
 msgstr "Tamanho pelo Diâmetro"
 
-#: crates/desk-ui/src/chart_pane.rs:337
+#: crates/desk-ui/src/chart_pane.rs:339
 msgid "Show Negative Bubbles"
 msgstr "Mostrar Bolhas Negativas"
 
-#: crates/desk-ui/src/chart_pane.rs:339
+#: crates/desk-ui/src/chart_pane.rs:341
 msgid "Edit Data"
 msgstr "Editar dados"
 
-#: crates/desk-ui/src/chart_pane.rs:348
+#: crates/desk-ui/src/chart_pane.rs:350
 #: crates/desk-ui/src/editing/tables.rs:702
 #: crates/desk-ui/src/formatting.rs:461 crates/desk-ui/src/inspector.rs:80
 #: crates/desk-ui/src/tables/header.rs:54
@@ -690,74 +690,74 @@ msgstr "Editar dados"
 msgid "Chart"
 msgstr "Gráfico"
 
-#: crates/desk-ui/src/chart_pane.rs:366
+#: crates/desk-ui/src/chart_pane.rs:368
 msgid "Depth"
 msgstr "Profundidade"
 
-#: crates/desk-ui/src/chart_pane.rs:368
+#: crates/desk-ui/src/chart_pane.rs:370
 msgid "Flat"
 msgstr "Plana"
 
-#: crates/desk-ui/src/chart_pane.rs:368
+#: crates/desk-ui/src/chart_pane.rs:370
 msgid "Lighting"
 msgstr "Iluminação"
 
-#: crates/desk-ui/src/chart_pane.rs:368
+#: crates/desk-ui/src/chart_pane.rs:370
 msgid "Soft"
 msgstr "Suave"
 
-#: crates/desk-ui/src/chart_pane.rs:368
+#: crates/desk-ui/src/chart_pane.rs:370
 msgid "Strong"
 msgstr "Forte"
 
-#: crates/desk-ui/src/chart_pane.rs:369
+#: crates/desk-ui/src/chart_pane.rs:371
 msgid "Bevel Edges"
 msgstr "Bordas chanfradas"
 
-#: crates/desk-ui/src/chart_pane.rs:372
+#: crates/desk-ui/src/chart_pane.rs:374
 msgid "Rotation X"
 msgstr "Rotação X"
 
-#: crates/desk-ui/src/chart_pane.rs:373
+#: crates/desk-ui/src/chart_pane.rs:375
 msgid "Degrees, seen from above"
 msgstr "Graus, visto de cima"
 
-#: crates/desk-ui/src/chart_pane.rs:374
+#: crates/desk-ui/src/chart_pane.rs:376
 msgid "Rotation Y"
 msgstr "Rotação Y"
 
-#: crates/desk-ui/src/chart_pane.rs:375
+#: crates/desk-ui/src/chart_pane.rs:377
 msgid "Degrees, seen from the side"
 msgstr "Graus, visto de lado"
 
-#: crates/desk-ui/src/chart_pane.rs:376
+#: crates/desk-ui/src/chart_pane.rs:378
 msgid "3D Scene"
 msgstr "Cena 3D"
 
-#: crates/desk-ui/src/chart_pane.rs:387
+#: crates/desk-ui/src/chart_pane.rs:389
 msgid "Text Of"
 msgstr "Texto de"
 
-#: crates/desk-ui/src/chart_pane.rs:395 crates/desk-ui/src/fonts.rs:176
+#: crates/desk-ui/src/chart_pane.rs:397 crates/desk-ui/src/fonts.rs:176
 #: crates/desk-ui/src/object_text_pane.rs:44 crates/desk-ui/src/shortcuts.rs:91
 #: crates/desk-ui/src/table_pane.rs:351 crates/desk-ui/src/tables/bars.rs:127
 msgid "Bold"
 msgstr "Negrito"
 
-#: crates/desk-ui/src/chart_pane.rs:396 crates/desk-ui/src/fonts.rs:171
+#: crates/desk-ui/src/chart_pane.rs:398 crates/desk-ui/src/fonts.rs:171
 #: crates/desk-ui/src/object_text_pane.rs:45 crates/desk-ui/src/shortcuts.rs:92
 #: crates/desk-ui/src/table_pane.rs:352 crates/desk-ui/src/tables/bars.rs:128
 msgid "Italic"
 msgstr "Itálico"
 
-#: crates/desk-ui/src/chart_pane.rs:401
+#: crates/desk-ui/src/chart_pane.rs:403
 #: crates/desk-ui/src/object_text_pane.rs:96
 #: crates/desk-ui/src/preferences.rs:997 crates/desk-ui/src/table_pane.rs:356
 #: crates/desk-ui/src/tables/bars.rs:116 crates/desk-ui/src/tables/bars.rs:137
 msgid "Font"
 msgstr "Fonte"
 
-#: crates/desk-ui/src/chart_pane.rs:406 crates/desk-ui/src/fonts.rs:302
+#: crates/desk-ui/src/chart_pane.rs:408 crates/desk-ui/src/fonts.rs:302
 #: crates/desk-ui/src/fonts.rs:343 crates/desk-ui/src/lists_pane.rs:259
 #: crates/desk-ui/src/object_text_pane.rs:118
 #: crates/desk-ui/src/properties.rs:50 crates/desk-ui/src/table_pane.rs:361
@@ -765,7 +765,7 @@ msgstr "Fonte"
 msgid "Size"
 msgstr "Tamanho"
 
-#: crates/desk-ui/src/chart_pane.rs:407 crates/desk-ui/src/compact.rs:42
+#: crates/desk-ui/src/chart_pane.rs:409 crates/desk-ui/src/compact.rs:42
 #: crates/desk-ui/src/drop_cap_pane.rs:67
 #: crates/desk-ui/src/drop_cap_pane.rs:72 crates/desk-ui/src/effects.rs:280
 #: crates/desk-ui/src/effects.rs:314 crates/desk-ui/src/effects.rs:341
@@ -780,137 +780,137 @@ msgstr "Tamanho"
 msgid "Points"
 msgstr "Pontos"
 
-#: crates/desk-ui/src/chart_pane.rs:409
+#: crates/desk-ui/src/chart_pane.rs:411
 msgid "Use Chart Font"
 msgstr "Usar a fonte do gráfico"
 
-#: crates/desk-ui/src/chart_pane.rs:412 crates/desk-ui/src/undo_names.rs:27
+#: crates/desk-ui/src/chart_pane.rs:414 crates/desk-ui/src/undo_names.rs:27
 msgid "Chart Font"
 msgstr "Fonte do gráfico"
 
-#: crates/desk-ui/src/chart_pane.rs:421 crates/desk-ui/src/chart_pane.rs:432
+#: crates/desk-ui/src/chart_pane.rs:423 crates/desk-ui/src/chart_pane.rs:434
 #: crates/desk-ui/src/undo_names.rs:33
 msgid "Interactive Chart"
 msgstr "Gráfico interativo"
 
-#: crates/desk-ui/src/chart_pane.rs:423
+#: crates/desk-ui/src/chart_pane.rs:425
 msgid "Controls"
 msgstr "Controles"
 
-#: crates/desk-ui/src/chart_pane.rs:424
+#: crates/desk-ui/src/chart_pane.rs:426
 msgid "Buttons Only"
 msgstr "Apenas botões"
 
-#: crates/desk-ui/src/chart_pane.rs:424
+#: crates/desk-ui/src/chart_pane.rs:426
 msgid "Slider and Buttons"
 msgstr "Controle deslizante e botões"
 
-#: crates/desk-ui/src/chart_pane.rs:426
+#: crates/desk-ui/src/chart_pane.rs:428
 msgid "Above"
 msgstr "Acima"
 
-#: crates/desk-ui/src/chart_pane.rs:426
+#: crates/desk-ui/src/chart_pane.rs:428
 msgid "Below"
 msgstr "Abaixo"
 
-#: crates/desk-ui/src/chart_pane.rs:426
+#: crates/desk-ui/src/chart_pane.rs:428
 msgid "Data Set Name"
 msgstr "Nome do conjunto de dados"
 
-#: crates/desk-ui/src/chart_pane.rs:428 crates/desk-ui/src/undo_names.rs:32
+#: crates/desk-ui/src/chart_pane.rs:430 crates/desk-ui/src/undo_names.rs:32
 msgid "Data Set"
 msgstr "Conjunto de dados"
 
-#: crates/desk-ui/src/chart_pane.rs:439
+#: crates/desk-ui/src/chart_pane.rs:441
 msgid "Fixed Minimum"
 msgstr "Mínimo fixo"
 
-#: crates/desk-ui/src/chart_pane.rs:441
+#: crates/desk-ui/src/chart_pane.rs:443
 msgid "Fixed Maximum"
 msgstr "Máximo fixo"
 
-#: crates/desk-ui/src/chart_pane.rs:443
+#: crates/desk-ui/src/chart_pane.rs:445
 msgid "Steps"
 msgstr "Divisões"
 
-#: crates/desk-ui/src/chart_pane.rs:444
+#: crates/desk-ui/src/chart_pane.rs:446
 msgid "0 for automatic"
 msgstr "0 para automático"
 
-#: crates/desk-ui/src/chart_pane.rs:446 crates/desk-ui/src/custom_format.rs:51
+#: crates/desk-ui/src/chart_pane.rs:448 crates/desk-ui/src/custom_format.rs:51
 msgid "Scale"
 msgstr "Escala"
 
-#: crates/desk-ui/src/chart_pane.rs:449 crates/desk-ui/src/chart_pane.rs:484
+#: crates/desk-ui/src/chart_pane.rs:451 crates/desk-ui/src/chart_pane.rs:486
 msgid "Gridlines"
 msgstr "Linhas de grade"
 
-#: crates/desk-ui/src/chart_pane.rs:450 crates/desk-ui/src/chart_pane.rs:541
+#: crates/desk-ui/src/chart_pane.rs:452 crates/desk-ui/src/chart_pane.rs:543
 msgid "Value Labels"
 msgstr "Rótulos dos valores"
 
-#: crates/desk-ui/src/chart_pane.rs:451 crates/desk-ui/src/table_pane.rs:310
+#: crates/desk-ui/src/chart_pane.rs:453 crates/desk-ui/src/table_pane.rs:310
 #: crates/desk-ui/src/tables/bars.rs:64
 msgid "Decimals"
 msgstr "Casas decimais"
 
-#: crates/desk-ui/src/chart_pane.rs:452
+#: crates/desk-ui/src/chart_pane.rs:454
 msgid "-1 for automatic"
 msgstr "-1 para automático"
 
-#: crates/desk-ui/src/chart_pane.rs:453 crates/desk-ui/src/chart_pane.rs:485
+#: crates/desk-ui/src/chart_pane.rs:455 crates/desk-ui/src/chart_pane.rs:487
 msgid "Axis Title"
 msgstr "Título do eixo"
 
-#: crates/desk-ui/src/chart_pane.rs:455 crates/desk-ui/src/formatting.rs:464
+#: crates/desk-ui/src/chart_pane.rs:457 crates/desk-ui/src/formatting.rs:464
 msgid "Axis"
 msgstr "Eixo"
 
-#: crates/desk-ui/src/chart_pane.rs:458 crates/desk-ui/src/chart_pane.rs:486
+#: crates/desk-ui/src/chart_pane.rs:460 crates/desk-ui/src/chart_pane.rs:488
 msgid "Axis Line"
 msgstr "Linha do eixo"
 
-#: crates/desk-ui/src/chart_pane.rs:459
+#: crates/desk-ui/src/chart_pane.rs:461
 msgid "Show Minimum Value"
 msgstr "Mostrar valor mínimo"
 
-#: crates/desk-ui/src/chart_pane.rs:460
+#: crates/desk-ui/src/chart_pane.rs:462
 msgid "Minor Gridlines"
 msgstr "Linhas de grade secundárias"
 
-#: crates/desk-ui/src/chart_pane.rs:461 crates/desk-ui/src/chart_pane.rs:487
+#: crates/desk-ui/src/chart_pane.rs:463 crates/desk-ui/src/chart_pane.rs:489
 msgid "Tick Marks"
 msgstr "Marcas de escala"
 
-#: crates/desk-ui/src/chart_pane.rs:462
+#: crates/desk-ui/src/chart_pane.rs:464
 msgid "Prefix"
 msgstr "Prefixo"
 
-#: crates/desk-ui/src/chart_pane.rs:463
+#: crates/desk-ui/src/chart_pane.rs:465
 msgid "Suffix"
 msgstr "Sufixo"
 
-#: crates/desk-ui/src/chart_pane.rs:483
+#: crates/desk-ui/src/chart_pane.rs:485
 msgid "Category Labels"
 msgstr "Rótulos das categorias"
 
-#: crates/desk-ui/src/chart_pane.rs:498 crates/desk-ui/src/undo_names.rs:34
+#: crates/desk-ui/src/chart_pane.rs:500 crates/desk-ui/src/undo_names.rs:34
 msgid "Reference Line"
 msgstr "Linha de referência"
 
-#: crates/desk-ui/src/chart_pane.rs:509
+#: crates/desk-ui/src/chart_pane.rs:511
 msgid "Remove Reference Line"
 msgstr "Remover linha de referência"
 
-#: crates/desk-ui/src/chart_pane.rs:511 crates/desk-ui/src/custom_format.rs:114
+#: crates/desk-ui/src/chart_pane.rs:513 crates/desk-ui/src/custom_format.rs:114
 msgid "Type"
 msgstr "Tipo"
 
-#: crates/desk-ui/src/chart_pane.rs:512 crates/desk-ui/src/table_pane.rs:341
+#: crates/desk-ui/src/chart_pane.rs:514 crates/desk-ui/src/table_pane.rs:341
 msgid "Value"
 msgstr "Valor"
 
-#: crates/desk-ui/src/chart_pane.rs:514 crates/desk-ui/src/custom_format.rs:110
+#: crates/desk-ui/src/chart_pane.rs:516 crates/desk-ui/src/custom_format.rs:110
 #: crates/desk-ui/src/properties.rs:47 crates/desk-ui/src/styles_drawer.rs:606
 #: crates/desk-ui/src/styles_drawer.rs:684 crates/desk-ui/src/table_pane.rs:245
 #: crates/desk-ui/src/tables/inspector.rs:161
@@ -922,118 +922,118 @@ msgstr "Valor"
 msgid "Name"
 msgstr "Nome"
 
-#: crates/desk-ui/src/chart_pane.rs:515
+#: crates/desk-ui/src/chart_pane.rs:517
 msgid "Show Name"
 msgstr "Mostrar nome"
 
-#: crates/desk-ui/src/chart_pane.rs:516
+#: crates/desk-ui/src/chart_pane.rs:518
 msgid "Show Value"
 msgstr "Mostrar valor"
 
-#: crates/desk-ui/src/chart_pane.rs:518
+#: crates/desk-ui/src/chart_pane.rs:520
 msgid "Add Reference Line"
 msgstr "Adicionar linha de referência"
 
-#: crates/desk-ui/src/chart_pane.rs:522
+#: crates/desk-ui/src/chart_pane.rs:524
 msgid "Reference Lines"
 msgstr "Linhas de referência"
 
-#: crates/desk-ui/src/chart_pane.rs:533 crates/desk-ui/src/chart_pane.rs:568
+#: crates/desk-ui/src/chart_pane.rs:535 crates/desk-ui/src/chart_pane.rs:570
 #: crates/desk-ui/src/formatting.rs:465
 msgid "Series"
 msgstr "Séries"
 
-#: crates/desk-ui/src/chart_pane.rs:543
+#: crates/desk-ui/src/chart_pane.rs:545
 msgid "Label Position"
 msgstr "Posição dos rótulos"
 
-#: crates/desk-ui/src/chart_pane.rs:546
+#: crates/desk-ui/src/chart_pane.rs:548
 msgid "Inside End"
 msgstr "Dentro, na ponta"
 
-#: crates/desk-ui/src/chart_pane.rs:547 crates/desk-ui/src/objects_pane.rs:296
+#: crates/desk-ui/src/chart_pane.rs:549 crates/desk-ui/src/objects_pane.rs:296
 #: crates/desk-ui/src/table_pane.rs:375
 msgid "Middle"
 msgstr "Meio"
 
-#: crates/desk-ui/src/chart_pane.rs:548
+#: crates/desk-ui/src/chart_pane.rs:550
 msgid "Inside Base"
 msgstr "Dentro, na base"
 
-#: crates/desk-ui/src/chart_pane.rs:552
+#: crates/desk-ui/src/chart_pane.rs:554
 msgid "Data Symbol"
 msgstr "Símbolo dos dados"
 
-#: crates/desk-ui/src/chart_pane.rs:555 crates/desk-ui/src/graphic_pane.rs:92
+#: crates/desk-ui/src/chart_pane.rs:557 crates/desk-ui/src/graphic_pane.rs:92
 msgid "Circle"
 msgstr "Círculo"
 
-#: crates/desk-ui/src/chart_pane.rs:556 crates/desk-ui/src/picture_pane.rs:95
+#: crates/desk-ui/src/chart_pane.rs:558 crates/desk-ui/src/picture_pane.rs:95
 msgid "Triangle"
 msgstr "Triângulo"
 
-#: crates/desk-ui/src/chart_pane.rs:557 crates/desk-ui/src/graphic_pane.rs:93
+#: crates/desk-ui/src/chart_pane.rs:559 crates/desk-ui/src/graphic_pane.rs:93
 msgid "Square"
 msgstr "Quadrado"
 
-#: crates/desk-ui/src/chart_pane.rs:558 crates/desk-ui/src/picture_pane.rs:97
+#: crates/desk-ui/src/chart_pane.rs:560 crates/desk-ui/src/picture_pane.rs:97
 msgid "Diamond"
 msgstr "Losango"
 
-#: crates/desk-ui/src/chart_pane.rs:561
+#: crates/desk-ui/src/chart_pane.rs:563
 msgid "Trendline"
 msgstr "Linha de tendência"
 
-#: crates/desk-ui/src/chart_pane.rs:562
+#: crates/desk-ui/src/chart_pane.rs:564
 msgid "Order or Period"
 msgstr "Ordem ou período"
 
-#: crates/desk-ui/src/chart_pane.rs:563
+#: crates/desk-ui/src/chart_pane.rs:565
 msgid "Show Equation"
 msgstr "Mostrar equação"
 
-#: crates/desk-ui/src/chart_pane.rs:564
+#: crates/desk-ui/src/chart_pane.rs:566
 msgid "Show R²"
 msgstr "Mostrar R²"
 
-#: crates/desk-ui/src/chart_pane.rs:565
+#: crates/desk-ui/src/chart_pane.rs:567
 msgid "Error Bars"
 msgstr "Barras de erro"
 
-#: crates/desk-ui/src/chart_pane.rs:566
+#: crates/desk-ui/src/chart_pane.rs:568
 msgid "Amount"
 msgstr "Quantidade"
 
-#: crates/desk-ui/src/chart_pane.rs:591 crates/desk-ui/src/table_pane.rs:394
+#: crates/desk-ui/src/chart_pane.rs:593 crates/desk-ui/src/table_pane.rs:394
 msgid "Copy Style"
 msgstr "Copiar estilo"
 
-#: crates/desk-ui/src/chart_pane.rs:592 crates/desk-ui/src/table_pane.rs:395
+#: crates/desk-ui/src/chart_pane.rs:594 crates/desk-ui/src/table_pane.rs:395
 #: crates/desk-ui/src/undo_names.rs:135
 msgid "Paste Style"
 msgstr "Colar estilo"
 
-#: crates/desk-ui/src/chart_pane.rs:593 crates/desk-ui/src/table_pane.rs:396
+#: crates/desk-ui/src/chart_pane.rs:595 crates/desk-ui/src/table_pane.rs:396
 msgid "Create Style"
 msgstr "Criar estilo"
 
-#: crates/desk-ui/src/chart_pane.rs:594
+#: crates/desk-ui/src/chart_pane.rs:596
 msgid "Copy Chart Style"
 msgstr "Copiar estilo de gráfico"
 
-#: crates/desk-ui/src/chart_pane.rs:595 crates/desk-ui/src/undo_names.rs:51
+#: crates/desk-ui/src/chart_pane.rs:597 crates/desk-ui/src/undo_names.rs:51
 msgid "Paste Chart Style"
 msgstr "Colar estilo de gráfico"
 
-#: crates/desk-ui/src/chart_pane.rs:596 crates/desk-ui/src/undo_names.rs:29
+#: crates/desk-ui/src/chart_pane.rs:598 crates/desk-ui/src/undo_names.rs:29
 msgid "Create Chart Style"
 msgstr "Criar estilo de gráfico"
 
-#: crates/desk-ui/src/chart_pane.rs:600 crates/desk-ui/src/chart_styles.rs:100
+#: crates/desk-ui/src/chart_pane.rs:602 crates/desk-ui/src/chart_styles.rs:100
 msgid "Chart Styles"
 msgstr "Estilos de gráfico"
 
-#: crates/desk-ui/src/chart_pane.rs:1585
+#: crates/desk-ui/src/chart_pane.rs:1598
 msgid "Line {number}"
 msgstr "Linha {number}"
 

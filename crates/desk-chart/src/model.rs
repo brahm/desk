@@ -1081,6 +1081,11 @@ pub struct Chart {
     /// apart from the rest of the chart (B-013).
     #[serde(default)]
     pub part_text: PartText,
+    /// Whether the lines of the axes of a scatter or a bubble chart show
+    /// as their Axis Line says (W143). A chart written before drew both
+    /// lines whatever they said, and [`Chart::upgrade`] keeps it so.
+    #[serde(default)]
+    pub own_axis_lines: bool,
 }
 
 /// A part of a chart whose text can be formatted apart from the rest
@@ -1163,6 +1168,19 @@ pub struct PointSeries {
 }
 
 impl Chart {
+    /// Brings a chart read from a file written before W4 step 13 up to
+    /// date: a scatter or a bubble chart drew the lines of both of its
+    /// axes, so they are turned on.
+    pub fn upgrade(&mut self) {
+        if !self.own_axis_lines {
+            if self.kind.has_x_values() {
+                self.x_axis.line = true;
+                self.value_axis.line = true;
+            }
+            self.own_axis_lines = true;
+        }
+    }
+
     /// A new chart of a kind, with the data of iWork (GRF-03).
     pub fn new(kind: ChartKind) -> Self {
         let mut data = ChartData::sample();
@@ -1204,6 +1222,7 @@ impl Chart {
             corner_radius: 0,
             outside_corners_only: false,
             share_x: false,
+            own_axis_lines: true,
             bubble: BubbleOptions::default(),
             radar_circular: false,
             interactive: None,
@@ -1639,6 +1658,27 @@ mod tests {
             .remove("reference_lines");
         let back: Chart = serde_json::from_value(old).unwrap();
         assert!(back.value_axis.reference_lines.is_empty());
+    }
+
+    #[test]
+    fn w143_a_scatter_written_before_keeps_the_lines_of_its_axes() {
+        let chart = Chart::new(ChartKind::Scatter);
+        assert!(chart.own_axis_lines && chart.x_axis.line && !chart.value_axis.line);
+        let mut old = serde_json::to_value(&chart).unwrap();
+        old.as_object_mut().unwrap().remove("own_axis_lines");
+        old["x_axis"]["line"] = false.into();
+        let mut back: Chart = serde_json::from_value(old.clone()).unwrap();
+        back.upgrade();
+        assert!(back.own_axis_lines && back.x_axis.line && back.value_axis.line);
+        // A column chart drew its lines as they said already.
+        old["kind"] = serde_json::to_value(ChartKind::Column).unwrap();
+        let mut column: Chart = serde_json::from_value(old).unwrap();
+        column.upgrade();
+        assert!(!column.value_axis.line);
+        // Upgraded once, a line turned off stays off.
+        back.value_axis.line = false;
+        back.upgrade();
+        assert!(!back.value_axis.line);
     }
 
     #[test]

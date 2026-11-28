@@ -191,6 +191,8 @@ pub struct ChartGroups {
     /// Value (X) of a scatter chart in the Axis tab of Pages 15.4 (W143).
     axis_which: compact::ComboRow,
     axis_at: Cell<u32>,
+    /// The chart and the names of its value axes that `axis_at` is of.
+    axes_of: std::cell::RefCell<Option<(Vec<desk_model::NodeId>, &'static [&'static str])>>,
     axis_line: compact::SwitchRow,
     min_label: compact::SwitchRow,
     minor_gridlines: compact::SwitchRow,
@@ -637,6 +639,7 @@ impl ChartGroups {
             value_axis,
             axis_which,
             axis_at: Cell::new(0),
+            axes_of: std::cell::RefCell::new(None),
             axis_line,
             min_label,
             minor_gridlines,
@@ -1014,7 +1017,6 @@ impl ChartGroups {
             .get_mut(self.reference.get())
     }
 
-    /// The series the Series group shows.
     /// The value axis that the Value Axis group shows of a chart: the
     /// second one of a scatter, a bubble or a 2-axis chart when Axis
     /// chooses it, else the first (W143).
@@ -1026,6 +1028,7 @@ impl ChartGroups {
         }
     }
 
+    /// The series the Series group shows.
     fn series_index(&self) -> usize {
         let i = self.which.selected();
         if i == gtk::INVALID_LIST_POSITION {
@@ -1227,10 +1230,10 @@ impl ChartGroups {
             (&self.depth, "Depth", |this, c| {
                 c.scene.depth = this.depth.value() as u16
             }),
-            (&self.rotation_x, "Rotation", |this, c| {
+            (&self.rotation_x, "Rotate", |this, c| {
                 c.scene.pitch = this.rotation_x.value().round().clamp(0.0, 45.0) as i8;
             }),
-            (&self.rotation_y, "Rotation", |this, c| {
+            (&self.rotation_y, "Rotate", |this, c| {
                 c.scene.yaw = this.rotation_y.value().round().clamp(-45.0, 45.0) as i8;
             }),
             (&self.min, "Axis Scale", |this, c| {
@@ -1422,8 +1425,14 @@ impl ChartGroups {
         let selected = editor.selected_objects();
         if *self.reference_of.borrow() != selected {
             self.reference.set(0);
-            self.axis_at.set(0);
             *self.reference_of.borrow_mut() = selected;
+        }
+        // Another chart, or a kind whose second axis is another, shows
+        // its first value axis.
+        let axes_of = (self.reference_of.borrow().clone(), axis_names(&chart));
+        if *self.axes_of.borrow() != Some(axes_of.clone()) {
+            self.axis_at.set(0);
+            *self.axes_of.borrow_mut() = Some(axes_of);
         }
         self.show_references(&chart);
         // The value axis chosen, of those the chart has (W143).
@@ -1444,6 +1453,10 @@ impl ChartGroups {
         };
         // Percentages and a log scale are of the values of y.
         self.scale.set_visible(choice != AxisChoice::X);
+        // The gridlines across the plot are those of the first axis.
+        for row in [&self.gridlines, &self.minor_gridlines] {
+            row.set_visible(choice != AxisChoice::Y2);
+        }
         // The references of W144 are on the value axis of y.
         self.references
             .set_visible(self.references.is_visible() && choice == AxisChoice::Y);
