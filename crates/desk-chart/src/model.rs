@@ -1272,6 +1272,57 @@ impl Chart {
         }
     }
 
+    /// Sets the size of the text of a part, in thousandths of a point
+    /// (B-013). Of the whole chart, the parts with text of their own grow
+    /// or shrink as much, and keep how much bigger or smaller they are.
+    pub fn set_text_size(&mut self, part: ChartPart, size: u32) {
+        let size = size.max(1);
+        if part != ChartPart::Chart {
+            self.text_of_mut(part).size = size;
+            return;
+        }
+        let old = f64::from(self.text.size.max(1));
+        let ratio = f64::from(size) / old;
+        self.text.size = size;
+        let scale = |t: &mut ChartText| {
+            t.size = (f64::from(t.size) * ratio).round().clamp(1.0, 4_000_000.0) as u32;
+        };
+        let parts = [
+            &mut self.part_text.title,
+            &mut self.part_text.legend,
+            &mut self.part_text.value_axis,
+            &mut self.part_text.category_axis,
+        ];
+        for text in parts.into_iter().flatten() {
+            scale(text);
+        }
+        for style in &mut self.series {
+            if let Some(text) = style.labels.text.as_mut() {
+                scale(text);
+            }
+        }
+    }
+
+    /// Whether the title is bold: by default it is, as Pages draws it;
+    /// with text of its own, as that text says (B-013).
+    pub fn title_bold(&self) -> bool {
+        self.part_text.title.as_ref().is_none_or(|t| t.bold)
+    }
+
+    /// Whether any part has text of its own (B-013).
+    pub fn has_part_text(&self) -> bool {
+        self.part_text != PartText::default() || self.series.iter().any(|s| s.labels.text.is_some())
+    }
+
+    /// Gives every part the text of the chart again, as a chart style
+    /// does (B-013).
+    pub fn clear_part_text(&mut self) {
+        self.part_text = PartText::default();
+        for style in &mut self.series {
+            style.labels.text = None;
+        }
+    }
+
     /// Gives a part the text of the chart again (B-013).
     pub fn clear_text(&mut self, part: ChartPart) {
         match part {
@@ -1449,7 +1500,10 @@ impl Chart {
         }
         for (i, s) in self.series.iter_mut().enumerate() {
             let fresh = SeriesStyle::nth(i);
+            // The text of the series stays its own (B-013).
+            let text = s.labels.text.take();
             s.labels = fresh.labels;
+            s.labels.text = text;
             s.stroke = fresh.stroke;
             s.shadow = fresh.shadow;
             s.symbol = fresh.symbol;
@@ -1623,6 +1677,21 @@ mod tests {
         let back: Chart = serde_json::from_value(old).unwrap();
         assert_eq!(back.part_text, PartText::default());
         assert!(!back.has_own_text(ChartPart::Series(1)));
+        // Review of #282: the size of the whole chart scales the parts of
+        // their own; a new type keeps the text of each series; a title is
+        // bold until its own text says not.
+        chart.set_text_size(ChartPart::Chart, 20_000);
+        assert_eq!(chart.text.size, 20_000);
+        assert_eq!(chart.text_of(ChartPart::Legend).size, 28_000);
+        chart.set_text_size(ChartPart::Legend, 9_000);
+        assert_eq!(chart.text_of(ChartPart::Legend).size, 9_000);
+        assert_eq!(chart.text.size, 20_000);
+        chart.set_kind(ChartKind::Line);
+        assert!(chart.text_of(ChartPart::Series(1)).bold);
+        assert!(chart.title_bold());
+        chart.change_text(ChartPart::Title, |t| t.bold = false);
+        assert!(!chart.title_bold());
+        assert!(chart.has_part_text());
         // Use Chart Font.
         chart.clear_text(ChartPart::Legend);
         chart.clear_text(ChartPart::Series(1));

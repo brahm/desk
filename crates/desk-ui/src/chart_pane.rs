@@ -178,6 +178,8 @@ pub struct ChartGroups {
     text_color: gtk::ColorDialogButton,
     text_size: compact::SpinRow,
     text_reset: gtk::Button,
+    /// The parts that Text Of lists, in its order.
+    text_parts: std::cell::RefCell<Vec<ChartPart>>,
     /// Interactive Chart of the Chart tab (W141).
     interactive: compact::Group,
     interactive_on: compact::SwitchRow,
@@ -546,6 +548,7 @@ impl ChartGroups {
             text_color,
             text_size,
             text_reset,
+            text_parts: std::cell::RefCell::new(vec![ChartPart::Chart]),
             interactive,
             interactive_on,
             controls,
@@ -741,19 +744,14 @@ impl ChartGroups {
         });
     }
 
-    /// The part whose text Chart Font shows (B-013): the whole chart,
-    /// its title, legend and axes, then each series.
+    /// The part whose text Chart Font shows (B-013).
     fn text_part(&self) -> ChartPart {
-        match self.text_part.selected() {
-            1 => ChartPart::Title,
-            2 => ChartPart::Legend,
-            3 => ChartPart::ValueAxis,
-            4 => ChartPart::CategoryAxis,
-            n if n != gtk::INVALID_LIST_POSITION && n >= TEXT_PARTS.len() as u32 => {
-                ChartPart::Series(n as usize - TEXT_PARTS.len())
-            }
-            _ => ChartPart::Chart,
-        }
+        let at = self.text_part.selected();
+        self.text_parts
+            .borrow()
+            .get(at as usize)
+            .copied()
+            .unwrap_or(ChartPart::Chart)
     }
 
     /// Chart Font: each control changes the text of the part chosen, and
@@ -789,12 +787,21 @@ impl ChartGroups {
         self.text_italic.connect_toggled(move |_| f());
         let f = make(self, |this, t| t.color = from_gdk(&this.text_color.rgba()));
         self.text_color.connect_rgba_notify(move |_| f());
-        let f = make(self, |this, t| {
-            t.size = (this.text_size.value() * 1000.0)
-                .round()
-                .clamp(1.0, 400_000.0) as u32;
+        // The size of the whole chart scales the parts of their own.
+        let weak = Rc::downgrade(self);
+        let editor_of = editor.clone();
+        self.text_size.connect_value_notify(move |row| {
+            let Some(this) = weak.upgrade() else { return };
+            if this.updating.get() {
+                return;
+            }
+            if let Some(editor) = editor_of() {
+                let part = this.text_part();
+                let size = (row.value() * 1000.0).round().clamp(1.0, 400_000.0) as u32;
+                editor.change_chart("Chart Font", |chart| chart.set_text_size(part, size));
+                this.show(&editor);
+            }
         });
-        self.text_size.connect_value_notify(move |_| f());
         let weak = Rc::downgrade(self);
         let editor_of = editor.clone();
         self.text_reset.connect_clicked(move |_| {
@@ -818,29 +825,55 @@ impl ChartGroups {
         });
     }
 
-    /// Chart Font: the parts, and the text of the one chosen.
+    /// Chart Font: the parts, and the text of the one chosen. A chart
+    /// with no axes lists none; a scatter or a bubble chart lists the
+    /// series it plots, by their y values, as its legend does.
     fn show_text(&self, chart: &Chart) {
-        let at = self.text_part.selected();
-        let mut names: Vec<String> = TEXT_PARTS.iter().map(|n| tr(n)).collect();
-        names.extend((0..chart.series_count()).map(|s| chart.series_name(s).to_owned()));
-        let names: Vec<&str> = names.iter().map(String::as_str).collect();
+        let mut parts = vec![(ChartPart::Chart, tr(TEXT_PARTS[0]))];
+        let named = [
+            ChartPart::Title,
+            ChartPart::Legend,
+            ChartPart::ValueAxis,
+            ChartPart::CategoryAxis,
+        ];
+        for (part, name) in named.into_iter().zip(&TEXT_PARTS[1..]) {
+            let axis = matches!(part, ChartPart::ValueAxis | ChartPart::CategoryAxis);
+            if !(axis && chart.kind.is_round()) {
+                parts.push((part, tr(name)));
+            }
+        }
+        if chart.kind.has_x_values() {
+            for ps in chart.point_series() {
+                parts.push((ChartPart::Series(ps.y), chart.series_name(ps.y).to_owned()));
+            }
+        } else {
+            for s in 0..chart.series_count() {
+                parts.push((ChartPart::Series(s), chart.series_name(s).to_owned()));
+            }
+        }
+        let was = self.text_part();
+        let names: Vec<&str> = parts.iter().map(|(_, n)| n.as_str()).collect();
         self.text_part
             .set_model(Some(&gtk::StringList::new(&names)));
-        let at = if at == gtk::INVALID_LIST_POSITION || at as usize >= names.len() {
-            0
-        } else {
-            at
-        };
-        self.text_part.set_selected(at);
+        let at = parts.iter().position(|(p, _)| *p == was).unwrap_or(0);
+        *self.text_parts.borrow_mut() = parts.into_iter().map(|(p, _)| p).collect();
+        self.text_part.set_selected(at as u32);
         let part = self.text_part();
         let text = chart.text_of(part);
         let family = self.font.font_desc().and_then(|d| d.family());
         if family.as_deref() != Some(text.font.as_str()) {
-            self.font
-                .set_font_desc(&gtk::pango::FontDescription::from_string(&text.font));
+            let mut desc = gtk::pango::FontDescription::new();
+            desc.set_family(&text.font);
+            self.font.set_font_desc(&desc);
         }
-        if self.text_bold.is_active() != text.bold {
-            self.text_bold.set_active(text.bold);
+        // A title is bold until its own text says otherwise.
+        let bold = if part == ChartPart::Title {
+            chart.title_bold()
+        } else {
+            text.bold
+        };
+        if self.text_bold.is_active() != bold {
+            self.text_bold.set_active(bold);
         }
         if self.text_italic.is_active() != text.italic {
             self.text_italic.set_active(text.italic);

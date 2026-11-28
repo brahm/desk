@@ -97,12 +97,15 @@ impl ChartStyle {
             chart.series[n].fill = self.fill(n);
         }
         chart.text = self.text.clone();
+        // A style sets the text of every part (B-013).
+        chart.clear_part_text();
     }
 
     /// Whether a chart has this look, which the Chart tab shows as chosen.
     pub fn fits(&self, chart: &Chart) -> bool {
         let look = Self::of(chart);
         look.text == self.text
+            && !chart.has_part_text()
             && look
                 .fills
                 .iter()
@@ -254,5 +257,19 @@ mod tests {
         // Undo brings the style back.
         editor.undo().unwrap();
         assert_eq!(editor.document().chart_styles().len(), 7);
+    }
+
+    #[test]
+    fn b013_a_chart_style_sets_the_text_of_every_part() {
+        let mut chart = Chart::new(ChartKind::Column);
+        let style = ChartStyle::library()[0].clone();
+        assert!(style.fits(&chart));
+        chart.change_text(desk_chart::ChartPart::Title, |t| {
+            t.font = "Cantarell".into()
+        });
+        assert!(!style.fits(&chart));
+        style.apply_to(&mut chart);
+        assert!(!chart.has_part_text());
+        assert!(style.fits(&chart));
     }
 }

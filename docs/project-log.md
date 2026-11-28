@@ -3585,9 +3585,11 @@ paragraph, and objects on a second page.
   the rest of its own text, as Pages formats every title and label at
   once. Use Chart Font gives a part the text of the chart again. The
   title and the legend grow with the size of their text.
-- Not done: a chart style sets only the text of the whole chart, so a
-  part with text of its own keeps it when a style is applied. Pages 15.4
-  shows nothing more about this, so no row moves.
+- A chart style sets the text of every part, as it set the one text of
+  the chart before. A new size for the whole chart scales the parts of
+  their own, so a bigger legend stays bigger. The axes leave room for
+  labels and titles as big as their text. Nothing of B-013 was left
+  undone.
 - `desk:chart` keeps the text of each part. The ODF chart that other
   programs read has no text of its own, as before.
 
