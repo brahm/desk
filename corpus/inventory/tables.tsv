@@ -116,7 +116,7 @@ T112	3.7 Formulas and functions	Find and replace inside formulas	Only '09	'09, i
 T113	3.7 Formulas and functions	Print the formula list	Only '09	'09, in the form of the 15	D-002	In	Missing	-	T2	Print the formula list
 T114	3.7 Formulas and functions	Use the editor as a calculator	Equal	Equal in both	-	In	Missing	-	T2	Formula editor as a calculator
 T115	3.7 Formulas and functions	Function help	Different	15.4	D-001	In	Engine ready	-	T2	Function help in the browser, without the internet
-T116	3.8 Charts	Types	Different	15.4	D-001	In	Engine ready	-	T4	Eleven types in the engine and in Writer; donut, radar, bubble, interactive and pivot are missing
+T116	3.8 Charts	Types	Different	15.4	D-001	In	Engine ready	-	T4	Eleven types in the engine and in Writer; donut, radar, bubble and interactive in Writer (W4); pivot is missing
 T117	3.8 Charts	Insert and choose data	Different	15.4	D-001	In	Missing	-	T4	Chart from the cells of the table (phase 6)
 T118	3.8 Charts	Hidden data	Equal	Equal in both	-	In	Missing	-	T4	Hidden data (phase 6)
 T119	3.8 Charts	Many points (downsampling)	Only 15	15.4	D-001	In	Missing	-	T4	Sampling of many points

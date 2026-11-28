@@ -104,6 +104,15 @@ impl ChartKind {
         )
     }
 
+    /// Whether the kind comes as an interactive chart, in 2D (W141): as
+    /// Insert > Chart of Pages 15.4 offers it.
+    pub fn can_be_interactive(self) -> bool {
+        matches!(
+            self,
+            Self::Column | Self::Bar | Self::Scatter | Self::Bubble
+        )
+    }
+
     /// Whether the categories go down and the values across.
     pub fn is_horizontal(self) -> bool {
         matches!(self, Self::Bar | Self::StackedBar)
@@ -1058,6 +1067,40 @@ pub struct Chart {
     /// polygons (W141).
     #[serde(default)]
     pub radar_circular: bool,
+    /// For a column, bar, scatter or bubble chart in 2D: the interactive
+    /// chart, which shows one data set at a time (W141). None for a chart
+    /// that shows them all.
+    #[serde(default)]
+    pub interactive: Option<Interactive>,
+}
+
+/// How an interactive chart steps through its data sets (W141), as
+/// Interactive Chart in the Chart tab of Pages 15.4 sets it.
+#[derive(
+    Clone, Copy, Debug, Default, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize,
+)]
+pub struct Interactive {
+    /// Whether a slider shows between the buttons, rather than the
+    /// buttons alone.
+    pub buttons_only: bool,
+    /// Where the name of the data set shows.
+    pub name: DataSetName,
+    /// The data set shown, from 0; past the last, the last.
+    pub shown: u32,
+}
+
+/// Where an interactive chart shows the name of its data set (W141).
+#[derive(
+    Clone, Copy, Debug, Default, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize,
+)]
+pub enum DataSetName {
+    /// Under the slider.
+    #[default]
+    Below,
+    /// Over the slider.
+    Above,
+    /// Nowhere.
+    None,
 }
 
 /// The hole of a new donut, as Pages draws it.
@@ -1119,7 +1162,39 @@ impl Chart {
             share_x: false,
             bubble: BubbleOptions::default(),
             radar_circular: false,
+            interactive: None,
         }
+    }
+
+    /// The data set an interactive chart shows (W141); none for a chart
+    /// that is not interactive, of a kind that cannot be, or in 3D, which
+    /// shows them all.
+    pub fn shown_data_set(&self) -> Option<usize> {
+        let interactive = self.interactive?;
+        if !self.kind.can_be_interactive() || self.three_d {
+            return None;
+        }
+        let last = self.category_count().checked_sub(1)?;
+        Some((interactive.shown as usize).min(last))
+    }
+
+    /// The chart of one data set: its data with that category alone
+    /// (W141).
+    pub fn data_set(&self, c: usize) -> Self {
+        let mut one = self.clone();
+        one.interactive = None;
+        one.link = None;
+        let data = &mut one.data;
+        if self.series_in_rows {
+            data.cols = data.cols.get(c).cloned().into_iter().collect();
+            for row in &mut data.values {
+                *row = row.get(c).copied().into_iter().collect();
+            }
+        } else {
+            data.rows = data.rows.get(c).cloned().into_iter().collect();
+            data.values = data.values.get(c).cloned().into_iter().collect();
+        }
+        one
     }
 
     /// The series that a scatter or a bubble chart plots, from the series
@@ -1385,5 +1460,60 @@ mod tests {
             .remove("reference_lines");
         let back: Chart = serde_json::from_value(old).unwrap();
         assert!(back.value_axis.reference_lines.is_empty());
+    }
+
+    #[test]
+    fn w141_an_interactive_chart_is_kept_and_its_data_sets_are_its_categories() {
+        let mut chart = Chart::new(ChartKind::Bar);
+        chart.interactive = Some(Interactive {
+            buttons_only: true,
+            name: DataSetName::Above,
+            shown: 2,
+        });
+        let json = serde_json::to_value(&chart).unwrap();
+        let back: Chart = serde_json::from_value(json.clone()).unwrap();
+        assert_eq!(back, chart);
+        let mut old = json;
+        old.as_object_mut().unwrap().remove("interactive");
+        let back: Chart = serde_json::from_value(old).unwrap();
+        assert_eq!(back.interactive, None);
+        assert_eq!(back.shown_data_set(), None);
+
+        // Series in rows: a data set is a column, 2009.
+        assert_eq!(chart.shown_data_set(), Some(2));
+        let one = chart.data_set(2);
+        assert_eq!(one.data.cols, ["2009"]);
+        assert_eq!(one.data.values, [[Some(Num(53.0))], [Some(Num(70.0))]]);
+        assert!(one.interactive.is_none() && one.data.is_consistent());
+        // Series in columns: a row.
+        chart.series_in_rows = false;
+        let one = chart.data_set(1);
+        assert_eq!(one.data.rows, ["Região 2"]);
+        assert_eq!(one.data.cols.len(), 4);
+        assert!(one.data.is_consistent());
+        // Past the last, the last; of no data, none.
+        chart.interactive = Some(Interactive {
+            shown: 7,
+            ..Interactive::default()
+        });
+        assert_eq!(chart.shown_data_set(), Some(1));
+        chart.data.rows.clear();
+        chart.data.normalize();
+        assert_eq!(chart.shown_data_set(), None);
+        assert!(chart.data_set(0).data.is_consistent());
+        // Only columns, bars, scatter and bubbles, in 2D.
+        let kinds: Vec<ChartKind> = ChartKind::ALL
+            .into_iter()
+            .filter(|k| k.can_be_interactive())
+            .collect();
+        assert_eq!(
+            kinds,
+            [
+                ChartKind::Column,
+                ChartKind::Bar,
+                ChartKind::Scatter,
+                ChartKind::Bubble
+            ]
+        );
     }
 }

@@ -335,3 +335,21 @@ fn w141_other_programs_read_donuts_radars_and_bubbles() {
     assert_eq!(odf_chart.series.len(), 2);
     assert_eq!(odf_chart.series[0].x_values, odf_chart.series[1].x_values);
 }
+
+#[test]
+fn w141_an_interactive_chart_survives_odt_and_others_read_all_its_data_sets() {
+    let mut chart = Chart::new(ChartKind::Bar);
+    chart.interactive = Some(desk_model::chart::Interactive {
+        buttons_only: true,
+        name: desk_model::chart::DataSetName::Above,
+        shown: 2,
+    });
+    let before = chart_document(chart);
+    let after = read_odt(&write_odt(&before).unwrap()).unwrap();
+    assert_eq!(chart_of(&after), chart_of(&before));
+    // Other programs draw a static chart with every data set.
+    let (odf_chart, chart) = as_others_read(&before);
+    assert_eq!(odf_chart.class, "bar");
+    assert_eq!(chart.interactive, None);
+    assert_eq!(chart.category_count(), 4);
+}

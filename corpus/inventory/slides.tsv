@@ -130,7 +130,7 @@ S126	3.10 Tables	Formulas and functions 🌐 (in 15)	Different	15.4	D-001	In	Eng
 S127	3.10 Tables	Conditional highlighting, sort, fill	Equal	Equal in both	-	In	Engine ready	the window changes (D-008)	S5	Conditional, sort and fill of Writer
 S128	3.10 Tables	Table title, lock table, bidi direction	Only 15	15.4	D-001	In	Missing	the window changes (D-008)	S5	Table title, lock and bidi
 S129	3.11 Charts	Types	Different	15.4	D-001	In	Engine ready	the window changes (D-008)	S5	Eleven types of Writer; donut, radar and bubble are missing
-S130	3.11 Charts	Interactive chart	Only 15	15.4	D-001	In	Missing	the window changes (D-008)	S5	Interactive chart
+S130	3.11 Charts	Interactive chart	Only 15	15.4	D-001	In	Engine ready	the window changes (D-008)	S5	The interactive chart of Writer
 S131	3.11 Charts	Data	Different	15.4	D-001	In	Engine ready	the window changes (D-008)	S5	Data editor of Writer
 S132	3.11 Charts	Axes, labels, legends, error bars, trendline	Different	15.4	D-001	In	Engine ready	the window changes (D-008)	S5	Axes, error bars, trendline and reference lines of Writer
 S133	3.11 Charts	Chart styles	Only 15	15.4	D-001	In	Missing	the window changes (D-008)	S5	Chart styles
