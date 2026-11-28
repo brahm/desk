@@ -239,6 +239,7 @@ impl<T: CellText> Table<T> {
                 let (fr, fc) = src[from_index];
                 let mut cell = from.clone();
                 cell.comment = None;
+                cell.objects = Default::default();
                 // A cell filled is in no tracked change of the one it
                 // comes from (REV-05).
                 cell.tracked = None;
@@ -489,7 +490,10 @@ impl<T: CellText> Table<T> {
                     ..Cell::default()
                 };
             } else {
-                self.cell_mut(r, c).content = Content::Empty;
+                let cell = self.cell_mut(r, c);
+                cell.content = Content::Empty;
+                // The objects in its lines are of what it holds (W106).
+                cell.objects = Default::default();
             }
         }
     }

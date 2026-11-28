@@ -227,6 +227,18 @@ pub struct Cell<T> {
     /// none when it is in no change.
     #[serde(default = "untracked", skip_serializing_if = "Option::is_none")]
     pub tracked: Option<Arc<Tracked<T>>>,
+    /// The objects in the lines of the cell after its content, as
+    /// pictures, shapes and equations pasted into a cell of Pages 15.4,
+    /// by the identifiers under which the app keeps them (W106). A cell
+    /// copied or filled from another takes none of them, as it takes no
+    /// comment: the app copies the objects it holds.
+    #[serde(default = "no_objects", skip_serializing_if = "<[_]>::is_empty")]
+    pub objects: Arc<[std::num::NonZeroU64]>,
+}
+
+/// No objects, for a cell written without any.
+fn no_objects() -> Arc<[std::num::NonZeroU64]> {
+    Arc::from([])
 }
 
 /// No tracked change, for a cell written without one.
@@ -266,6 +278,7 @@ impl<T> Default for Cell<T> {
             rules: Arc::from([]),
             comment: None,
             tracked: None,
+            objects: Arc::from([]),
         }
     }
 }
@@ -292,6 +305,7 @@ impl<T> Cell<T> {
             rules: self.rules.clone(),
             comment: self.comment,
             tracked: None,
+            objects: Arc::from([]),
         }
     }
 }

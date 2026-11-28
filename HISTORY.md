@@ -8,6 +8,8 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since 0.7.0 (unreleased)
 
+* Added: a picture, shape or equation pasted with a table cell selected
+  goes in the cell, under its text, and ODF keeps it there (#284).
 * Added: the Axis tab sets the x axis of scatter and bubble charts and
   the second axis of 2-axis charts, with axis lines, tick marks, minor
   gridlines, prefixes and suffixes; 3D charts take Rotation X and Y,

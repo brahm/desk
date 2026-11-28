@@ -193,6 +193,97 @@ impl TextEditor {
         true
     }
 
+    /// Pastes copied objects that go in a line of text, the picture, the
+    /// shape and the equation, into the focused cell of the selected
+    /// table, after its text (W106). False when the clipboard holds no
+    /// such objects, and the cells take its text.
+    pub(super) fn paste_objects_in_cell(&self) -> bool {
+        let clipboard = self.view.area().clipboard();
+        if clipboard.is_local() {
+            let Some(copied) = COPIED_OBJECTS.with(|c| c.borrow().clone()) else {
+                return false;
+            };
+            if !in_cell(&copied) {
+                return false;
+            }
+            self.paste_in_cell(&copied);
+            return true;
+        }
+        let Some(format) = crate::objects_format() else {
+            return false;
+        };
+        if !clipboard.formats().contain_mime_type(format.media_type) {
+            return false;
+        }
+        let weak = self.downgrade();
+        gtk::glib::spawn_future_local(async move {
+            let read = async {
+                let bytes = super::clipboard_bytes(&clipboard, format.media_type).await?;
+                (format.read)(&bytes)
+            };
+            let document = match read.await {
+                Ok(document) => document,
+                Err(error) => {
+                    gtk::glib::g_warning!("desk", "cannot paste the objects: {error}");
+                    return;
+                }
+            };
+            let Some(this) = weak.upgrade() else { return };
+            let copied = CopiedObjects::of(0, document);
+            if in_cell(&copied) {
+                this.paste_in_cell(&copied);
+                return;
+            }
+            // The cells take the text, as before there were objects.
+            if let Some(text) = super::clipboard_text(&clipboard).await {
+                this.paste_in_cells(&text);
+            }
+        });
+        true
+    }
+
+    /// Adds copies of objects to the focused cell of the selected table,
+    /// after those it holds, and makes the frame of the table as big as
+    /// the table with them (W106).
+    fn paste_in_cell(&self, copied: &CopiedObjects) {
+        let Some(cells) = self.selected_cells() else {
+            return;
+        };
+        let mut objects: Vec<Object> = copied
+            .objects
+            .iter()
+            .map(|o| Object {
+                anchor: Anchor::Page(0),
+                ..o.clone()
+            })
+            .collect();
+        objects.extend(copied.nested.iter().cloned());
+        let table = cells.id;
+        let at = cells.focus;
+        self.arrange_objects("Paste", |edit, _| {
+            let objects = edit.adopt_object_styles(&copied.document, &objects)?;
+            let ids = edit.add_copies(&objects)?;
+            for &id in ids.iter().take(copied.objects.len()) {
+                edit.put_object_in_cell(id, table, at)?;
+            }
+            let Some(mut object) = edit.document().objects().get(table).cloned() else {
+                return Ok(None);
+            };
+            let ObjectKind::Table(cells) = &object.kind else {
+                return Ok(None);
+            };
+            let (w, h) = crate::with_text_system(|system| {
+                desk_layout::table_size(edit.document(), cells, system)
+            });
+            object.frame.width = Length::from_pt(f64::from(w));
+            object.frame.height = Length::from_pt(f64::from(h));
+            edit.replace_object(object)?;
+            Ok(None)
+        });
+        self.show_cells();
+        self.selection_changed();
+    }
+
     /// Pastes the objects that another app of Desk put on the clipboard,
     /// when it holds some (IOP-27, IOP-28).
     fn paste_objects_of_other_apps(&self, clipboard: &gdk::Clipboard) -> bool {
@@ -538,6 +629,12 @@ impl TextEditor {
 /// Whether an object goes in the lines of the text of a text box or a
 /// shape when it is pasted there: a picture, a shape or an equation, as
 /// Pages 15.4 nests them (W106).
+/// Whether copied objects go in a cell: some, and each one that goes in
+/// a line of text (W106).
+fn in_cell(copied: &CopiedObjects) -> bool {
+    !copied.objects.is_empty() && copied.objects.iter().all(nests_in_text)
+}
+
 fn nests_in_text(object: &Object) -> bool {
     matches!(
         object.kind,
@@ -602,6 +699,66 @@ mod tests {
             // One after the other, at the cursor.
             let text = &document.story_paragraphs(Story::TextBox(boxed))[0];
             assert_eq!(text.text().chars().count(), 2);
+        });
+    }
+
+    #[test]
+    fn w106_objects_pasted_with_a_cell_selected_go_in_the_cell() {
+        crate::with_gtk(|| {
+            let mut editor = Editor::new(Document::new_word_processing());
+            let table = editor
+                .edit("Table", |edit| {
+                    let mut table = Object::new(
+                        edit.new_id(),
+                        ObjectKind::Table(Arc::new(desk_model::Table::new(2, 2))),
+                        Frame::from_pt(100.0, 100.0, 144.0, 40.0),
+                    );
+                    table.anchor = Anchor::Page(0);
+                    let id = table.id;
+                    edit.add_object(table)?;
+                    Ok(id)
+                })
+                .unwrap();
+            let view = crate::view::DocumentView::new();
+            let text = TextEditor::new(&view, editor.document().clone());
+            {
+                let mut state = text.state.borrow_mut();
+                state.objects = vec![table];
+                state.cells = Some(super::super::tables::CellSelection {
+                    id: table,
+                    anchor: (1, 1),
+                    focus: (1, 1),
+                });
+            }
+            let square = Object::new(
+                desk_model::NodeId::new(9_999).unwrap(),
+                ObjectKind::Shape(Shape::Rectangle),
+                Frame::from_pt(10.0, 10.0, 30.0, 30.0),
+            );
+            let copied = CopiedObjects {
+                page: 0,
+                objects: vec![square],
+                nested: Vec::new(),
+                document: editor.document().clone(),
+            };
+            assert!(super::in_cell(&copied));
+            text.paste_in_cell(&copied);
+            let document = text.document();
+            let marks = document.cell_object_marks();
+            assert_eq!(marks.len(), 1, "{marks:?}");
+            let (id, (holder, at)) = marks.iter().next().unwrap();
+            assert_eq!((*holder, *at), (table, (1, 1)));
+            assert_eq!(document.objects().get(*id).unwrap().anchor, Anchor::InText);
+            // The frame of the table grows to hold the square.
+            let frame = document.objects().get(table).unwrap().frame;
+            assert!(frame.height.to_pt() >= 20.0 + 30.0, "{frame:?}");
+            // A table does not go in a cell.
+            let mut other = copied.clone();
+            other.objects[0].kind = ObjectKind::Table(Arc::new(desk_model::Table::new(1, 1)));
+            assert!(!super::in_cell(&other));
+            // Undone in one step.
+            text.undo();
+            assert!(text.document().cell_object_marks().is_empty());
         });
     }
 }

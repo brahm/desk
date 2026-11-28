@@ -37,6 +37,51 @@ pub struct CellLayout {
     pub overflow: bool,
     /// Whether it has a comment (TAB-27).
     pub comment: bool,
+    /// The objects in its lines after its text, each on a line of its
+    /// own, no wider than the cell, as Pages 15.4 shows a picture pasted
+    /// into a cell (W106): the object and its box from the top left
+    /// corner of the frame.
+    pub objects: Vec<(desk_model::NodeId, (f32, f32, f32, f32))>,
+}
+
+/// The room between the text of a cell and the objects after it, and
+/// between those objects, in points (W106).
+const CELL_OBJECT_GAP: f32 = 2.0;
+
+/// The sizes of the objects in the lines of a cell, made no wider than
+/// `width` and keeping their proportions (W106): those the document has
+/// in the lines of text.
+fn cell_objects(
+    document: &Document,
+    cell: &desk_model::table::Cell<String>,
+    width: f32,
+) -> Vec<(desk_model::NodeId, f32, f32)> {
+    cell.objects
+        .iter()
+        .filter_map(|id| {
+            let id = desk_model::NodeId::from_nonzero(*id);
+            let object = document.objects().get(id)?;
+            if object.anchor != desk_model::Anchor::InText {
+                return None;
+            }
+            let (w, h) = (
+                object.frame.width.to_pt() as f32,
+                object.frame.height.to_pt() as f32,
+            );
+            let scale = if w > width && w > 0.0 { width / w } else { 1.0 };
+            Some((id, (w * scale).max(1.0), (h * scale).max(1.0)))
+        })
+        .collect()
+}
+
+/// How tall the objects of a cell are, with the room before and between
+/// them.
+fn objects_height(objects: &[(desk_model::NodeId, f32, f32)], after_text: bool) -> f32 {
+    if objects.is_empty() {
+        return 0.0;
+    }
+    let gaps = objects.len() as f32 - if after_text { 0.0 } else { 1.0 };
+    objects.iter().map(|o| o.2).sum::<f32>() + gaps * CELL_OBJECT_GAP
 }
 
 /// A table laid out: the edges of its columns and rows and its cells.
@@ -302,6 +347,7 @@ pub fn lay_out_table(
         fill: Option<Rgba>,
         comment: bool,
         symbol: Vec<PlacedLine>,
+        objects: Vec<(desk_model::NodeId, f32, f32)>,
     }
     let mut prepared = Vec::new();
     for r in 0..table.rows() {
@@ -364,10 +410,12 @@ pub fn lay_out_table(
                     Region::Footer => table.style.footer_fill.map(rgba),
                     Region::Body => table.style.body_fill.map(rgba),
                 });
+            let objects = cell_objects(document, cell, inner);
             prepared.push(Prepared {
                 row: r,
                 col: c,
                 rows: span.rows,
+                objects,
                 lines,
                 width,
                 align: match alignment {
@@ -390,13 +438,15 @@ pub fn lay_out_table(
     let mut heights: Vec<f32> = (0..table.rows())
         .map(|r| table.height(r) as f32 / 1000.0)
         .collect();
+    let content_height =
+        |p: &Prepared| lines_height(&p.lines) + objects_height(&p.objects, !p.lines.is_empty());
     for p in prepared.iter().filter(|p| p.rows == 1) {
-        let need = lines_height(&p.lines) + 2.0 * pad;
+        let need = content_height(p) + 2.0 * pad;
         let h = &mut heights[p.row as usize];
         *h = h.max(need);
     }
     for p in prepared.iter().filter(|p| p.rows > 1) {
-        let need = lines_height(&p.lines) + 2.0 * pad;
+        let need = content_height(p) + 2.0 * pad;
         let span: f32 = heights[p.row as usize..(p.row + p.rows) as usize]
             .iter()
             .sum();
@@ -423,7 +473,8 @@ pub fn lay_out_table(
         let y = rows[span.row as usize];
         let h = rows[span.row_end() as usize] - y;
         let inner_w = (p.width - 2.0 * pad).max(1.0);
-        let text_h = lines_height(&p.lines);
+        let lines_h = lines_height(&p.lines);
+        let text_h = lines_h + objects_height(&p.objects, !p.lines.is_empty());
         let dy = match p.valign {
             VAlign::Top => pad,
             VAlign::Middle => (h - text_h) / 2.0,
@@ -455,6 +506,22 @@ pub fn lay_out_table(
         let _ = p.numeric;
         let symbol_h = lines_height(&p.symbol);
         shift(&mut p.symbol, x + pad, y + (h - symbol_h).max(0.0) / 2.0);
+        // The objects under the text, each on its own line, set across
+        // as the text is.
+        let mut objects = Vec::with_capacity(p.objects.len());
+        let mut oy = y + dy + lines_h;
+        for (i, (id, w, oh)) in p.objects.iter().enumerate() {
+            if i > 0 || !p.lines.is_empty() {
+                oy += CELL_OBJECT_GAP;
+            }
+            let dx = match p.align {
+                HAlign::Center => (inner_w - w) / 2.0,
+                HAlign::Right => inner_w - w,
+                _ => 0.0,
+            };
+            objects.push((*id, (x + pad + dx.max(0.0), oy, *w, *oh)));
+            oy += oh;
+        }
         let mut lines = p.lines;
         lines.extend(p.symbol);
         cells.push(CellLayout {
@@ -465,6 +532,7 @@ pub fn lay_out_table(
             lines,
             overflow,
             comment: p.comment,
+            objects,
         });
     }
     TableLayout {

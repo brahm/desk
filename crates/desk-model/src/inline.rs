@@ -109,8 +109,35 @@ pub fn objects_in_texts<'a>(objects: impl IntoIterator<Item = &'a Object>) -> Ve
         if let crate::ObjectKind::Group(members) = &object.kind {
             out.extend(objects_in_texts(members.iter()));
         }
+        // And those in the lines of the cells of a table.
+        if let crate::ObjectKind::Table(table) = &object.kind {
+            out.extend(
+                table
+                    .cell_objects()
+                    .into_iter()
+                    .map(|(_, id)| NodeId::from_nonzero(id)),
+            );
+        }
     }
     out
+}
+
+impl Document {
+    /// Where the objects in the lines of the cells of tables are: by
+    /// object, the table and the row and column of its cell (W106).
+    pub fn cell_object_marks(&self) -> HashMap<NodeId, (NodeId, (u32, u32))> {
+        let mut marks = HashMap::new();
+        for object in self.objects().iter() {
+            if let crate::ObjectKind::Table(table) = &object.kind {
+                for (cell, id) in table.cell_objects() {
+                    marks
+                        .entry(NodeId::from_nonzero(id))
+                        .or_insert((object.id, cell));
+                }
+            }
+        }
+        marks
+    }
 }
 
 impl Document {
@@ -197,6 +224,81 @@ impl Edit {
         };
         self.set_character_attrs(at, after, &attrs)?;
         Ok(after)
+    }
+
+    /// Moves a floating object into the lines of a cell of a table, after
+    /// what the cell holds and the objects already there, as Pages 15.4
+    /// takes a picture, a shape or an equation pasted into a cell (W106).
+    /// A locked object, or a cell that is not there, leaves it where it
+    /// is.
+    pub fn put_object_in_cell(
+        &mut self,
+        id: NodeId,
+        table: NodeId,
+        (row, col): (u32, u32),
+    ) -> Result<(), ModelError> {
+        let object = self
+            .document()
+            .objects()
+            .get(id)
+            .cloned()
+            .ok_or(ModelError::UnknownObject(id))?;
+        let mut holder = self
+            .document()
+            .objects()
+            .get(table)
+            .cloned()
+            .ok_or(ModelError::UnknownObject(table))?;
+        let crate::ObjectKind::Table(cells) = &mut holder.kind else {
+            return Ok(());
+        };
+        if object.locked || id == table || row >= cells.rows() || col >= cells.cols() {
+            return Ok(());
+        }
+        // Into the cell that covers it, when it is merged.
+        let (row, col) = cells
+            .merge_at(row, col)
+            .map_or((row, col), |area| (area.row, area.col));
+        if self.document().object_mark(id).is_some()
+            || self.document().story_object_marks().contains_key(&id)
+            || self.document().cell_object_marks().contains_key(&id)
+        {
+            return Ok(());
+        }
+        let mut placed = object;
+        placed.anchor = Anchor::InText;
+        placed.rotation = 0;
+        placed.moved = None;
+        self.replace_object(placed)?;
+        let cells = std::sync::Arc::make_mut(cells);
+        let cell = cells.cell_mut(row, col);
+        let mut ids = cell.objects.to_vec();
+        ids.push(id.nonzero());
+        cell.objects = ids.into();
+        self.replace_object(holder)
+    }
+
+    /// Takes an object out of the cell of a table that holds it in its
+    /// lines (W106).
+    pub(crate) fn remove_cell_mark(&mut self, id: NodeId) -> Result<(), ModelError> {
+        let Some(&(table, (row, col))) = self.document().cell_object_marks().get(&id) else {
+            return Ok(());
+        };
+        let Some(mut holder) = self.document().objects().get(table).cloned() else {
+            return Ok(());
+        };
+        if let crate::ObjectKind::Table(cells) = &mut holder.kind {
+            let cell = std::sync::Arc::make_mut(cells).cell_mut(row, col);
+            let ids: Vec<_> = cell
+                .objects
+                .iter()
+                .copied()
+                .filter(|o| *o != id.nonzero())
+                .collect();
+            cell.objects = ids.into();
+            self.apply(crate::op::Op::ReplaceObject { object: holder })?;
+        }
+        Ok(())
     }
 
     /// Moves a floating object into the line of the text, at a position of
@@ -297,6 +399,16 @@ impl Edit {
                 table.cell_mut(r, c).comment = None;
             }
         }
+        // Nor the objects of its cells, which a copy of them takes the
+        // place of where the copy is made (W106).
+        if let crate::ObjectKind::Table(table) = &mut copy.kind
+            && !table.cell_objects().is_empty()
+        {
+            let table = std::sync::Arc::make_mut(table);
+            for ((r, c), _) in table.cell_objects() {
+                table.cell_mut(r, c).objects = std::sync::Arc::from([]);
+            }
+        }
         let renumber = |edit: &mut Self, text: &mut crate::TextBox| -> Result<(), ModelError> {
             let paragraphs = text
                 .paragraphs
@@ -386,9 +498,14 @@ impl Edit {
         while !next.is_empty() {
             let marks = self.document().object_marks();
             let stories = self.document().story_object_marks();
+            let cells = self.document().cell_object_marks();
             let mut inner = Vec::new();
             for id in next {
-                if !seen.insert(id) || marks.contains_key(&id) || stories.contains_key(&id) {
+                if !seen.insert(id)
+                    || marks.contains_key(&id)
+                    || stories.contains_key(&id)
+                    || cells.contains_key(&id)
+                {
                     continue;
                 }
                 let Some(object) = self.document().objects().get(id) else {
@@ -418,6 +535,124 @@ mod tests {
             ObjectKind::Shape(Shape::Rectangle),
             Frame::from_pt(0.0, 0.0, 30.0, 20.0),
         )
+    }
+
+    /// The objects in the lines of the cell of a table.
+    fn in_cell(editor: &Editor, table: NodeId, cell: (u32, u32)) -> Vec<NodeId> {
+        match &editor.document().objects().get(table).unwrap().kind {
+            ObjectKind::Table(t) => t
+                .cell(cell.0, cell.1)
+                .objects
+                .iter()
+                .map(|id| NodeId::from_nonzero(*id))
+                .collect(),
+            _ => panic!("not a table"),
+        }
+    }
+
+    #[test]
+    fn w106_objects_go_in_the_cells_of_a_table_and_out_with_them() {
+        let mut editor = Editor::new(Document::new_word_processing());
+        let (table, inner) = editor
+            .edit("Table", |edit| {
+                let mut table = Object::new(
+                    edit.new_id(),
+                    ObjectKind::Table(std::sync::Arc::new(crate::Table::new(2, 2))),
+                    Frame::from_pt(10.0, 10.0, 200.0, 100.0),
+                );
+                table.anchor = Anchor::Page(0);
+                let table_id = table.id;
+                edit.add_object(table)?;
+                let mut picture = shape(edit.new_id());
+                picture.anchor = Anchor::Page(0);
+                let inner = picture.id;
+                edit.add_object(picture)?;
+                edit.put_object_in_cell(inner, table_id, (1, 0))?;
+                Ok((table_id, inner))
+            })
+            .unwrap();
+        let document = editor.document();
+        assert_eq!(
+            document.objects().get(inner).unwrap().anchor,
+            Anchor::InText
+        );
+        assert_eq!(in_cell(&editor, table, (1, 0)), [inner]);
+        assert_eq!(
+            editor.document().cell_object_marks().get(&inner),
+            Some(&(table, (1, 0)))
+        );
+        // Put in twice, it is there once.
+        editor
+            .edit("Again", |edit| {
+                edit.put_object_in_cell(inner, table, (0, 0))
+            })
+            .unwrap();
+        assert!(in_cell(&editor, table, (0, 0)).is_empty());
+
+        // A copy of the table has a copy of the object in its cell.
+        let copies = editor
+            .edit("Duplicate", |edit| {
+                edit.duplicate_objects(&[table], Length::ZERO, Length::ZERO)
+            })
+            .unwrap();
+        let copied = in_cell(&editor, copies[0], (1, 0));
+        assert_eq!(copied.len(), 1);
+        assert_ne!(copied[0], inner);
+        assert_eq!(
+            editor.document().objects().get(copied[0]).unwrap().anchor,
+            Anchor::InText
+        );
+        // Deleting the copy deletes its object, and only it.
+        editor
+            .edit("Delete", |edit| edit.delete_objects(&copies))
+            .unwrap();
+        assert!(editor.document().objects().get(copied[0]).is_none());
+        assert!(editor.document().objects().get(inner).is_some());
+
+        // Deleting the object takes it out of its cell.
+        let before = editor.document().clone();
+        editor
+            .edit("Delete", |edit| edit.delete_objects(&[inner]))
+            .unwrap();
+        assert!(in_cell(&editor, table, (1, 0)).is_empty());
+        editor.undo().unwrap();
+        assert_eq!(editor.document(), &before);
+
+        // Clearing the cell, or deleting its row, deletes it.
+        let cleared = |editor: &mut Editor, change: &dyn Fn(&mut crate::Table)| {
+            editor
+                .edit("Clear", |edit| {
+                    let mut object = edit.document().objects().get(table).unwrap().clone();
+                    if let ObjectKind::Table(t) = &mut object.kind {
+                        change(std::sync::Arc::make_mut(t));
+                    }
+                    edit.replace_object(object)
+                })
+                .unwrap();
+        };
+        cleared(&mut editor, &|t| {
+            t.clear(crate::table::Area::cell(1, 0), false)
+        });
+        assert!(editor.document().objects().get(inner).is_none());
+        editor.undo().unwrap();
+        assert!(editor.document().objects().get(inner).is_some());
+        cleared(&mut editor, &|t| {
+            let _ = t.delete_rows(1, 1);
+        });
+        assert!(editor.document().objects().get(inner).is_none());
+        editor.undo().unwrap();
+        // A cell pasted from elsewhere names objects this document does
+        // not have, which it leaves out.
+        cleared(&mut editor, &|t| {
+            t.cell_mut(0, 1).objects =
+                std::sync::Arc::from([std::num::NonZeroU64::new(999_999).unwrap()]);
+        });
+        assert!(in_cell(&editor, table, (0, 1)).is_empty());
+        // Deleting the table deletes the objects of its cells.
+        editor
+            .edit("Delete", |edit| edit.delete_objects(&[table]))
+            .unwrap();
+        assert!(editor.document().objects().get(inner).is_none());
     }
 
     #[test]

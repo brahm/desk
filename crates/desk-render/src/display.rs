@@ -1007,6 +1007,8 @@ fn object_body_item(placed: &PlacedObject) -> Item {
             if let Some(laid) = &placed.table {
                 list.items.extend(table_items(table, laid, x, y));
             }
+            // And the objects in the lines of its cells (W106).
+            list.items.extend(placed.inline.iter().map(object_item));
         }
         ObjectKind::Chart(_) => {
             if fill.is_some() || stroke.is_some() {

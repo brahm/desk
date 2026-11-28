@@ -3621,6 +3621,25 @@ paragraph, and objects on a second page.
   files (B-088), and replacing the file of a picture, movie or 3D object
   (B-089).
 
+### 28 November: objects in table cells (step 13 of W4, #284)
+
+- The rest of W106, which the owner left as its own step on 27
+  November. With a cell of a table selected, Paste puts a copied
+  picture, shape or equation in the cell, as Pages 15.4 does with one
+  pasted there; a table, a chart or a text box still pastes on the page.
+- The cell keeps its objects in order after its text. Each one is drawn
+  under the text on a line of its own, no wider than the cell and
+  keeping its shape, aligned as the text of the cell is, and the row
+  grows to hold them.
+- An object is in one cell only. Clearing the cell or deleting the
+  table deletes it, a copy of the table takes copies of its objects,
+  and cells moved take theirs along; cells filled or copied from another
+  take none. Undo takes the paste back in one step.
+- In ODF each object is a `draw:frame` anchored `as-char` in a paragraph
+  of its own in the cell, which other programs show; Desk reads those
+  of any program into the cell (docs/odf-extensions.md).
+- Nothing was moved to another phase.
+
 ## Decisions, with their reasons and consequences
 
 Ids `D-nnn` and `R-nnn` are those of [decisions.md](decisions.md).
