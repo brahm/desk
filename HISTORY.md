@@ -8,6 +8,12 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since 0.7.0 (unreleased)
 
+* Added: The plan of phase W5 of Desk Writer, its files: opening Word
+  and current Pages documents and LibreOffice ODT in full, exporting
+  Word, PDF and EPUB from the window, printing, a password to open,
+  locking, and the templates of Pages 15.4 (#PR).
+* Changed: Writer files (W5) is the phase in progress (#PR).
+
 * Added: 3D objects from U3D, the other 3D of PDF documents, with the
   colors and textures of their meshes (#285).
 * Added: a picture, shape or equation pasted with a table cell selected

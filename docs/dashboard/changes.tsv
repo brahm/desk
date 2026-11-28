@@ -256,3 +256,5 @@ date	kind	id	from	to
 2026-11-28	backlog	B-089	new	open
 2026-11-28	feature	W106	partial	done
 2026-11-28	backlog	B-090	new	open
+2026-11-28	phase	W4	in-progress	done
+2026-11-28	phase	W5	not-started	in-progress
