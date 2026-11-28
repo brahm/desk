@@ -3663,6 +3663,24 @@ paragraph, and objects on a second page.
   lines, the files it names, TIFF pictures, the texture layers after the
   first and animation.
 
+### 28 November: W4 closed, W5 next
+
+- Phase W4 ended with its 20 rows and B-013 done: objects inside text
+  boxes, shapes and table cells, captions and titles, SVG and HEIC
+  pictures with Enhance, the image gallery, combining shapes and the
+  library of 15.4, saved fills, drawings, sound and video, the donut,
+  radar and bubble charts, interactive charts, reference lines, the text
+  of each part of a chart, and 3D objects from USDZ, glTF, OBJ, FBX, PRC
+  and U3D. It was checked on the Mac against Pages 15.4 on 28 November.
+- It took two days, 27 and 28 November, against the four estimated.
+- *Moved on:* the titles and captions of master pages (B-081), the
+  skins and cameras of FBX (B-082), the exact geometry of PRC (B-083),
+  dragging the slider of an interactive chart (B-084), Text Wrap
+  Automatic (B-085), cylinder bars (B-086), minor steps and Label Angle
+  of axes (B-087), the 3D objects of `.pages` files (B-088), replacing
+  the file of an object (B-089) and the rest of U3D (B-090), all to W5.
+- *Next:* W5, Writer files, when the owner asks for it.
+
 ## Decisions, with their reasons and consequences
 
 Ids `D-nnn` and `R-nnn` are those of [decisions.md](decisions.md).
