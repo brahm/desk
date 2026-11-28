@@ -254,6 +254,8 @@ impl TextEditor {
             .iter()
             .map(|o| Object {
                 anchor: Anchor::Page(0),
+                // A locked object would stay on the page.
+                locked: false,
                 ..o.clone()
             })
             .collect();
@@ -730,11 +732,13 @@ mod tests {
                     focus: (1, 1),
                 });
             }
-            let square = Object::new(
+            let mut square = Object::new(
                 desk_model::NodeId::new(9_999).unwrap(),
                 ObjectKind::Shape(Shape::Rectangle),
                 Frame::from_pt(10.0, 10.0, 30.0, 30.0),
             );
+            // A locked one goes in too, and nothing stays on the page.
+            square.locked = true;
             let copied = CopiedObjects {
                 page: 0,
                 objects: vec![square],
@@ -749,6 +753,7 @@ mod tests {
             let (id, (holder, at)) = marks.iter().next().unwrap();
             assert_eq!((*holder, *at), (table, (1, 1)));
             assert_eq!(document.objects().get(*id).unwrap().anchor, Anchor::InText);
+            assert_eq!(document.objects().len(), 2);
             // The frame of the table grows to hold the square.
             let frame = document.objects().get(table).unwrap().frame;
             assert!(frame.height.to_pt() >= 20.0 + 30.0, "{frame:?}");

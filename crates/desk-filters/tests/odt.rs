@@ -6055,3 +6055,39 @@ fn w106_objects_in_the_cells_of_a_table_round_trip() {
         desk_table::Content::Text("Texto".to_owned())
     );
 }
+
+#[test]
+fn w106_objects_in_the_cells_of_a_table_of_the_master_stay_in_them() {
+    use desk_model::{Anchor, Editor, Frame, Object, ObjectKind, Shape};
+    let mut editor = Editor::new(Document::new_word_processing());
+    editor
+        .edit("Table", |edit| {
+            let mut table = Object::new(
+                edit.new_id(),
+                ObjectKind::Table(std::sync::Arc::new(desk_model::Table::new(2, 2))),
+                Frame::from_pt(72.0, 700.0, 144.0, 40.0),
+            );
+            table.anchor = Anchor::Master(None, desk_model::MarginPages::Default);
+            let table_id = table.id;
+            edit.add_object(table)?;
+            let mut square = Object::new(
+                edit.new_id(),
+                ObjectKind::Shape(Shape::Rectangle),
+                Frame::from_pt(0.0, 0.0, 20.0, 20.0),
+            );
+            square.anchor = Anchor::Page(0);
+            let id = square.id;
+            edit.add_object(square)?;
+            edit.put_object_in_cell(id, table_id, (1, 1))
+        })
+        .unwrap();
+    assert_eq!(editor.document().cell_object_marks().len(), 1);
+    let again = read_odt(&write_odt(editor.document()).unwrap()).unwrap();
+    let marks = again.cell_object_marks();
+    assert_eq!(marks.len(), 1, "{marks:?}");
+    for id in marks.keys() {
+        assert_eq!(again.objects().get(*id).unwrap().anchor, Anchor::InText);
+    }
+    let (_, (table, _)) = marks.iter().next().unwrap();
+    assert!(again.objects().get(*table).unwrap().anchor.is_master());
+}

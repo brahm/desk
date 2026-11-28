@@ -1993,6 +1993,11 @@ fn import_cell_objects(
                     _ => None,
                 })
             {
+                // An empty group is the place of an object that was not
+                // written, as in a page template.
+                if matches!(&object.kind, odf::DrawKind::Group(members) if members.is_empty()) {
+                    continue;
+                }
                 let Some(mut built) =
                     import_one(source, document, object, None, &setup, paragraph, depth + 1)?
                 else {
@@ -3925,6 +3930,11 @@ pub(super) fn import_master_objects(
         import_objects(&part, document, paragraph)?;
         let added: Vec<Object> = document.objects().iter().skip(before).cloned().collect();
         for mut object in added {
+            // The objects in texts and cells of those of the part stay in
+            // their lines (W106).
+            if object.anchor == Anchor::InText {
+                continue;
+            }
             let pages = match object.anchor {
                 Anchor::Master(_, pages) => pages,
                 _ => desk_model::MarginPages::Default,

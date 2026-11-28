@@ -3634,7 +3634,8 @@ paragraph, and objects on a second page.
 - An object is in one cell only. Clearing the cell or deleting the
   table deletes it, a copy of the table takes copies of its objects,
   and cells moved take theirs along; cells filled or copied from another
-  take none. Undo takes the paste back in one step.
+  take none; merged cells keep the objects of all of them. Undo takes
+  the paste back in one step.
 - In ODF each object is a `draw:frame` anchored `as-char` in a paragraph
   of its own in the cell, which other programs show; Desk reads those
   of any program into the cell (docs/odf-extensions.md).
