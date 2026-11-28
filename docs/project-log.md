@@ -3681,6 +3681,48 @@ paragraph, and objects on a second page.
   the file of an object (B-089) and the rest of U3D (B-090), all to W5.
 - *Next:* W5, Writer files, when the owner asks for it.
 
+### 28 November: phase W5 starts, with its plan
+
+- The owner asked for the next phase. Before it started, W4 was
+  checked closed on the dashboard, with objects in table cells (#284)
+  and the reader of U3D (#285) merged.
+- The first pull request of W5 is its plan,
+  [docs/phases/W5.md](phases/W5.md): 19 rows of documents, templates and
+  files, and 18 backlog items moved to it from RV, W2, W3 and W4, with
+  the parity rows of each, what is missing and the order of 12 steps.
+  The roadmap counted 21 rows and is corrected to 19.
+- *What reading the rows showed:* four readers and writers are new code,
+  the current `.pages` (D-011), `.docx` both ways and EPUB; printing,
+  exporting PDF from the window and the comments of B-077 share one path
+  through the pages of the layout; the password is the encryption of
+  ODF, which LibreOffice reads, so it needs no extension; the rest of
+  the backlog of W4 is small work on objects and charts.
+- *Not in the phase:* creating 3D objects in Desk, which the owner asked
+  about and did not add.
+- *How the Mac is used:* one session at the start and one at the end,
+  as in W4.
+
+### 28 November: what Pages 15.4 does with files (step 2 of W5)
+
+- On the owner's Mac, Pages 15.4 was looked at in the background for
+  the rows of W5: the chooser of templates, the File menu, the dialog
+  of Export To, Set Password, Reduce File Size, Save as Template,
+  Convert to Page Layout and Print. The notes are in the plan,
+  [docs/phases/W5.md](phases/W5.md).
+- *What it showed:* the export is one dialog with a tab per format;
+  Desk keeps PDF, Word and EPUB (D-019) and adds ODF. PDF takes an image
+  quality, comments, a password and tagging; Word only a password; EPUB
+  a title, author, cover, layout, category, language, table of contents
+  and fonts. Print adds comments and page backgrounds. The envelopes are
+  six templates under Stationery.
+- *Left out, by earlier decisions:* the export to Pages '09, which 15.4
+  still has and says it will drop (D-019); Touch ID for the password
+  and the smart annotations of the Apple Pencil (D-005); the premium
+  templates (D-004).
+- *Not reached in the background:* the pop-up menus, Lock and the
+  preference for new documents, checked in the validation at the end.
+- Nothing was moved to another phase.
+
 ## Decisions, with their reasons and consequences
 
 Ids `D-nnn` and `R-nnn` are those of [decisions.md](decisions.md).
@@ -4135,6 +4177,7 @@ paused W2 for RV, a review of all the code (D-027); RV ended the same
 day after six batches, and W2 resumed. W2 ended on 26 November, and
 the owner started W3, Writer structure and templates, the same day.
 W3 ended on 27 November, and W4, Writer objects and charts of 15,
+started the same day. W4 ended on 28 November, and W5, Writer files,
 started the same day. The three
 apps can advance side by side: six phases of Writer, five of Tables, five
 of Slides, and a last phase across the apps before version 1.0.
