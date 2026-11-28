@@ -972,6 +972,25 @@ impl TextEditor {
             .collect()
     }
 
+    /// Where every comment is on the pages, for print and PDF: the text
+    /// under it, as [`Self::comment_marks`] gives it, and the object or
+    /// the cell of a table that it is on.
+    pub(super) fn printed_comment_marks(&self) -> Vec<(NodeId, SpanRect)> {
+        let mut marks = self.comment_marks();
+        let state = self.state.borrow();
+        let document = Self::main_document(&state);
+        let layout = Self::main_layout(&state);
+        marks.extend(placed(document).iter().filter_map(|p| {
+            let object = p.object?;
+            let rect = match p.cell {
+                Some(cell) => cell_rect(layout, object, cell),
+                None => object_rect(layout, object),
+            }?;
+            Some((p.id, rect))
+        }));
+        marks
+    }
+
     /// The colours of the authors of comments, by identifier, for the
     /// author of this computer named `local` (W150): a function that
     /// gives the colour of a comment.

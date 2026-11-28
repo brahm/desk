@@ -202,14 +202,66 @@ fn ask_pdf_file(
     if let Some(folder) = folder {
         dialog.set_initial_folder(Some(&gio::File::for_path(folder)));
     }
-    dialog.save(Some(window), gio::Cancellable::NONE, move |result| {
-        if let Some(mut path) = result.ok().and_then(|file| file.path()) {
-            if path.extension().is_none() {
-                path.set_extension("pdf");
+    let window = window.clone();
+    dialog.save(
+        Some(&window.clone()),
+        gio::Cancellable::NONE,
+        move |result| {
+            let Some(path) = result.ok().and_then(|file| file.path()) else {
+                return;
+            };
+            let (path, renamed) = with_pdf_extension(path);
+            // The dialog asked before replacing the name typed, not the one
+            // with the extension added.
+            if renamed && path.exists() {
+                confirm_replace(&window, path, chosen);
+            } else {
+                chosen(path);
             }
-            chosen(path);
+        },
+    );
+}
+
+/// The path ending in `.pdf`, with the extension added when it has
+/// another or none, and whether it was added.
+fn with_pdf_extension(path: PathBuf) -> (PathBuf, bool) {
+    if path
+        .extension()
+        .is_some_and(|e| e.eq_ignore_ascii_case("pdf"))
+    {
+        return (path, false);
+    }
+    let mut name = path.clone().into_os_string();
+    name.push(".pdf");
+    (PathBuf::from(name), true)
+}
+
+/// Asks before a file that is already there is replaced.
+fn confirm_replace(window: &gtk::Window, path: PathBuf, chosen: impl FnOnce(PathBuf) + 'static) {
+    let name = path
+        .file_name()
+        .map(|n| n.to_string_lossy().into_owned())
+        .unwrap_or_default();
+    let dialog = adw::AlertDialog::new(
+        Some(&tr("Replace {name}?").replace("{name}", &name)),
+        Some(&tr(
+            "A file with this name already exists. Replacing it overwrites its contents.",
+        )),
+    );
+    dialog.add_response("cancel", &tr("_Cancel"));
+    dialog.add_response("replace", &tr("_Replace"));
+    dialog.set_response_appearance("replace", adw::ResponseAppearance::Destructive);
+    dialog.set_default_response(Some("cancel"));
+    dialog.set_close_response("cancel");
+    let chosen = RefCell::new(Some(chosen));
+    dialog.connect_response(None, move |_, response| {
+        if response == "replace"
+            && let Some(chosen) = chosen.borrow_mut().take()
+        {
+            chosen(path.clone());
         }
     });
+    dialog.present(Some(window));
 }
 
 /// Prints the document with the print dialog of GNOME: the paper of the
@@ -290,6 +342,9 @@ pub fn print(
         let sheets_of = sheets_of.clone();
         let options = options.clone();
         operation.connect_begin_print(move |operation, _| {
+            // With the comments, a page whose column goes on is followed
+            // by sheets of its own, which the range of the dialog counts
+            // as pages too.
             let made = sheets(&editor, options.get());
             operation.set_n_pages(i32::try_from(made.len()).unwrap_or(i32::MAX).max(1));
             *sheets_of.borrow_mut() = made;
@@ -314,6 +369,12 @@ pub fn print(
                 .min(context.height() / f64::from(sheet.height.max(1.0)));
             cr.save().ok();
             if (fit - 1.0).abs() > 0.001 {
+                // In the middle of the paper, with the space left over
+                // shared on both sides.
+                cr.translate(
+                    (context.width() - f64::from(sheet.width) * fit) / 2.0,
+                    (context.height() - f64::from(sheet.height) * fit) / 2.0,
+                );
                 cr.scale(fit, fit);
             }
             let _ = painter.paint(&cr, sheet);
@@ -396,5 +457,19 @@ mod tests {
         assert!(heading.starts_with("Ana, "));
         assert!(heading.contains("2026") && heading.contains("20:33"));
         assert_eq!(super::heading("", None), "Unknown author");
+    }
+
+    #[test]
+    fn a_pdf_is_named_with_its_extension() {
+        let named = |p: &str| with_pdf_extension(PathBuf::from(p));
+        assert_eq!(named("/a/notes"), (PathBuf::from("/a/notes.pdf"), true));
+        assert_eq!(
+            named("/a/report.v2"),
+            (PathBuf::from("/a/report.v2.pdf"), true)
+        );
+        assert_eq!(
+            named("/a/report.PDF"),
+            (PathBuf::from("/a/report.PDF"), false)
+        );
     }
 }

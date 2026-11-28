@@ -53,7 +53,7 @@ impl TextEditor {
             })
             .collect();
         let color = self.comment_colors(local);
-        let placed = self.comment_marks();
+        let placed = self.printed_comment_marks();
         let document = self.document();
         let comments = self
             .comments_in_order()
@@ -128,6 +128,41 @@ mod tests {
             assert_eq!(page, 0);
             assert!(x1 > x0);
             assert!(printed.marks.is_empty() && printed.bars.is_empty());
+        });
+    }
+
+    #[test]
+    fn exp_04_a_comment_on_an_object_prints_over_it() {
+        use desk_model::{Frame, Object, ObjectKind, Shape};
+        crate::with_gtk(|| {
+            let mut document = Document::new_word_processing();
+            let shape = document
+                .transact("Shape", |edit| {
+                    let start = edit.document().start();
+                    edit.insert_text(start, "one")?;
+                    let object = Object::new(
+                        edit.new_id(),
+                        ObjectKind::Shape(Shape::Rectangle),
+                        Frame::from_pt(200.0, 300.0, 100.0, 50.0),
+                    );
+                    let id = object.id;
+                    edit.add_object(object)?;
+                    Ok(id)
+                })
+                .unwrap()
+                .0;
+            let editor = TextEditor::new(&crate::view::DocumentView::new(), document);
+            editor
+                .add_comment_on(
+                    super::super::CommentTarget::Object(shape),
+                    "Ana",
+                    "On the shape",
+                )
+                .unwrap();
+            let printed = editor.printed("Ana", |author, _| author.to_owned());
+            assert_eq!(printed.comments.len(), 1);
+            let (page, rect) = printed.comments[0].rects[0];
+            assert_eq!((page, rect), (0, (200.0, 300.0, 300.0, 350.0)));
         });
     }
 }

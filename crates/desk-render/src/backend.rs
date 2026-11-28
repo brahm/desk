@@ -76,6 +76,10 @@ pub struct Painter {
     /// The most pixels a point that pictures are drawn with, none for as
     /// many as they have: the Image Quality of a PDF (EXP-05, W173).
     image_resolution: Option<f64>,
+    /// The pictures made smaller for the image resolution, by the picture
+    /// they come from, held so that it stays the same, and their pixels:
+    /// a picture drawn many times is embedded once.
+    reduced: Vec<((cairo::ImageSurface, i32, i32), cairo::ImageSurface)>,
 }
 
 /// A scene of a 3D model, read once and shared.
@@ -116,6 +120,7 @@ impl Painter {
             scenes: Vec::new(),
             models: Vec::new(),
             image_resolution: None,
+            reduced: Vec::new(),
         })
     }
 
@@ -125,6 +130,7 @@ impl Painter {
     /// makes the PDF smaller. Vector pictures stay as they are.
     pub fn set_image_resolution(&mut self, pixels: Option<f64>) {
         self.image_resolution = pixels.filter(|p| *p > 0.0);
+        self.reduced.clear();
     }
 
     /// The scene of a 3D model, read once.
@@ -247,6 +253,7 @@ impl Painter {
             cr.set_source_rgba(0.0, 0.0, 0.0, 0.0);
             return Ok(());
         };
+        let surface = self.limited(cr, surface, (rect.2, rect.3));
         let (x, y, w, h) = rect;
         let pattern = cairo::SurfacePattern::create(&surface);
         let (sw, sh) = (
@@ -765,7 +772,7 @@ impl Painter {
     /// image resolution allows on the page there: the same picture when it
     /// has no more, or when no resolution is set.
     fn limited(
-        &self,
+        &mut self,
         cr: &Context,
         surface: cairo::ImageSurface,
         size: (f32, f32),
@@ -787,6 +794,20 @@ impl Painter {
             (width as i32).min(surface.width()),
             (height as i32).min(surface.height()),
         );
+        let same = |(kept, kw, kh): &(cairo::ImageSurface, i32, i32)| {
+            kept.to_raw_none() == surface.to_raw_none() && (*kw, *kh) == (w, h)
+        };
+        if let Some(at) = self.reduced.iter().position(|(key, _)| same(key)) {
+            return used(&mut self.reduced, at);
+        }
+        // A JPEG is embedded as its file, which the smaller pixels, kept
+        // without loss, would not beat unless they are much fewer.
+        if let Some(file) = surface.mime_data("image/jpeg") {
+            let raw = (w as usize) * (h as usize) * 3;
+            if file.len() <= raw / 2 {
+                return surface;
+            }
+        }
         let Ok(smaller) = cairo::ImageSurface::create(surface.format(), w, h) else {
             return surface;
         };
@@ -802,6 +823,8 @@ impl Painter {
         if drawn.is_err() {
             return surface;
         }
+        evict(&mut self.reduced, 64, surface_bytes(&smaller));
+        self.reduced.push(((surface, w, h), smaller.clone()));
         smaller
     }
 

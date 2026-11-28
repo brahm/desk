@@ -1533,4 +1533,11 @@ fn exp_05_image_quality_draws_pictures_with_fewer_pixels() {
     );
     let images = poppler("pdfimages", &["-list"], &good);
     assert!(images.contains(" 100   100 "), "{images}");
+    // The same picture on three pages, as a logo in a header, is made
+    // smaller once and embedded once.
+    let pages = vec![page.clone(), page.clone(), page];
+    let mut painter = Painter::new().unwrap();
+    painter.set_image_resolution(Some(1.0));
+    let three = painter.pdf_bytes(&pages, &Metadata::default()).unwrap();
+    assert!(three.len() < good.len() * 2, "{} {}", three.len(), good.len());
 }
