@@ -13,6 +13,8 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
   Word, PDF and EPUB from the window, printing, a password to open,
   locking, and the templates of Pages 15.4 (#287).
 * Changed: Writer files (W5) is the phase in progress (#287).
+* Added: what Pages 15.4 does when it exports, prints, takes a password
+  or saves a template, seen on the Mac for the plan of W5 (#287).
 
 * Added: 3D objects from U3D, the other 3D of PDF documents, with the
   colors and textures of their meshes (#285).

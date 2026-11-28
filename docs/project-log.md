@@ -3702,6 +3702,27 @@ paragraph, and objects on a second page.
 - *How the Mac is used:* one session at the start and one at the end,
   as in W4.
 
+### 28 November: what Pages 15.4 does with files (step 2 of W5)
+
+- On the owner's Mac, Pages 15.4 was looked at in the background for
+  the rows of W5: the chooser of templates, the File menu, the dialog
+  of Export To, Set Password, Reduce File Size, Save as Template,
+  Convert to Page Layout and Print. The notes are in the plan,
+  [docs/phases/W5.md](phases/W5.md).
+- *What it showed:* the export is one dialog with a tab per format;
+  Desk keeps PDF, Word and EPUB (D-019) and adds ODF. PDF takes an image
+  quality, comments, a password and tagging; Word only a password; EPUB
+  a title, author, cover, layout, category, language, table of contents
+  and fonts. Print adds comments and page backgrounds. The envelopes are
+  six templates under Stationery.
+- *Left out, by earlier decisions:* the export to Pages '09, which 15.4
+  still has and says it will drop (D-019); Touch ID for the password
+  and the smart annotations of the Apple Pencil (D-005); the premium
+  templates (D-004).
+- *Not reached in the background:* the pop-up menus, Lock and the
+  preference for new documents, checked in the validation at the end.
+- Nothing was moved to another phase.
+
 ## Decisions, with their reasons and consequences
 
 Ids `D-nnn` and `R-nnn` are those of [decisions.md](decisions.md).
