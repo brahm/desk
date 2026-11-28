@@ -144,7 +144,7 @@ fn color_button() -> gtk::ColorDialogButton {
         .build()
 }
 
-fn toggle(icon: &str, tip: &str) -> gtk::ToggleButton {
+pub(crate) fn toggle(icon: &str, tip: &str) -> gtk::ToggleButton {
     let b = gtk::ToggleButton::builder()
         .icon_name(icon)
         .tooltip_text(tr(tip))

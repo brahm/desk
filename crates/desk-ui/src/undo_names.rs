@@ -24,6 +24,7 @@ const NAMES: &[&str] = &[
     n_("Columns"),
     n_("Convert Quotes"),
     n_("Create New Thread"),
+    n_("Chart Font"),
     n_("Chart Style"),
     n_("Create Chart Style"),
     n_("Create Table Style"),
