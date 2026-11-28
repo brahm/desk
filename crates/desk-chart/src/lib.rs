@@ -13,12 +13,13 @@ mod model;
 mod stats;
 
 pub use draw::{
-    Align, Drawing, Hit, Mark, Measure, Paint, PathOp, draw, rough_width, value_axis_values,
+    Align, Controls, Drawing, Hit, Mark, Measure, Paint, PathOp, draw, rough_width,
+    value_axis_values,
 };
 pub use model::{
-    CategoryAxis, Chart, ChartData, ChartKind, ChartText, Collection, DataLink, ErrorAmount,
-    ErrorBars, ErrorDirection, LabelPosition, Lighting, NumberStyle, PieOptions, ReferenceKind,
-    ReferenceLine, Scale, Scene, SeriesFill, SeriesKind, SeriesStyle, Symbol, Texture, TrendKind,
-    Trendline, ValueAxis, ValueLabels, darker, lighter,
+    CategoryAxis, Chart, ChartData, ChartKind, ChartText, Collection, DataLink, DataSetName,
+    ErrorAmount, ErrorBars, ErrorDirection, Interactive, LabelPosition, Lighting, NumberStyle,
+    PieOptions, ReferenceKind, ReferenceLine, Scale, Scene, SeriesFill, SeriesKind, SeriesStyle,
+    Symbol, Texture, TrendKind, Trendline, ValueAxis, ValueLabels, darker, lighter,
 };
 pub use stats::{Fit, error_lengths, fit, moving_average};

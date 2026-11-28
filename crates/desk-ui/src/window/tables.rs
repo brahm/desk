@@ -107,6 +107,10 @@ impl DocumentWindow {
                 return;
             };
             if let Some(editor) = weak.upgrade().and_then(|this| this.editor()) {
+                if let Some(name) = value.strip_suffix("-interactive") {
+                    editor.insert_interactive_chart(chart_kind(name).0);
+                    return;
+                }
                 let (kind, three_d) = chart_kind(&value);
                 editor.insert_chart(kind);
                 if three_d {
@@ -172,8 +176,23 @@ pub(crate) fn chart_menu() -> gio::Menu {
             );
         }
     }
+    // The interactive charts of Pages 15.4 (W141).
+    let interactive = gio::Menu::new();
+    for (name, label) in [
+        ("column", tr("Column")),
+        ("bar", tr("Bar")),
+        ("scatter", tr("Scatter")),
+        ("bubble", tr("Bubble")),
+    ] {
+        debug_assert!(chart_kind(name).0.can_be_interactive());
+        interactive.append(
+            Some(&label),
+            Some(&format!("win.insert-chart-kind('{name}-interactive')")),
+        );
+    }
     menu.append_section(Some(&tr("2D")), &two);
     menu.append_section(Some(&tr("3D")), &three);
+    menu.append_section(Some(&tr("Interactive")), &interactive);
     menu
 }
 

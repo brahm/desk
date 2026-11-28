@@ -260,6 +260,18 @@ impl TextEditor {
         if let Some(style) = style.and_then(|s| self.document().chart_styles().get(s).cloned()) {
             style.apply_to(&mut chart);
         }
+        self.insert_new_chart(chart);
+    }
+
+    /// Puts a new interactive chart of a kind, as Insert > Chart >
+    /// Interactive does (W141): it shows its first data set.
+    pub fn insert_interactive_chart(&self, kind: ChartKind) {
+        let mut chart = Chart::new(kind);
+        chart.interactive = Some(desk_model::chart::Interactive::default());
+        self.insert_new_chart(chart);
+    }
+
+    fn insert_new_chart(&self, mut chart: Chart) {
         // The names of the sample data, in the language of the app.
         for (i, row) in chart.data.rows.iter_mut().enumerate() {
             *row = format!("{} {}", crate::i18n::tr("Region"), i + 1);
@@ -437,6 +449,16 @@ impl TextEditor {
             object.kind = ObjectKind::Chart(changed);
             edit.replace_object(object)?;
             Ok(None)
+        });
+    }
+
+    /// Shows a data set of the selected interactive chart (W141), as its
+    /// slider, its buttons or the Inspector choose it.
+    pub fn show_data_set(&self, shown: usize) {
+        self.change_chart("Data Set", |chart| {
+            if let Some(interactive) = chart.interactive.as_mut() {
+                interactive.shown = u32::try_from(shown).unwrap_or(u32::MAX);
+            }
         });
     }
 
@@ -721,13 +743,27 @@ impl TextEditor {
                 .table
                 .as_ref()
                 .and_then(|t| t.cell_at(x - placed.x, y - placed.y));
+            // The data set that a press on the slider or the buttons of
+            // an interactive chart shows (W141).
+            let data_set = placed
+                .chart
+                .as_ref()
+                .and_then(|c| c.drawing.controls)
+                .and_then(|c| c.press(x - placed.x, y - placed.y));
             (
                 selected,
                 cell,
-                matches!(placed.object.kind, ObjectKind::Chart(_)),
+                matches!(placed.object.kind, ObjectKind::Chart(_)).then_some(data_set),
             )
         };
-        if chart {
+        if let Some(data_set) = chart {
+            // A single press without Shift; others select and edit as
+            // on any chart.
+            if let Some(shown) = data_set.filter(|_| presses == 1 && !shift) {
+                self.select_objects(vec![id]);
+                self.show_data_set(shown);
+                return true;
+            }
             if presses > 1 {
                 self.select_objects(vec![id]);
                 self.edit_chart_data();
@@ -1251,5 +1287,66 @@ mod tests {
         );
         preferences.smart_quotes = false;
         assert_eq!(correct_in_cell("a", '\'', &preferences), None);
+    }
+
+    #[test]
+    fn w141_the_slider_of_an_interactive_chart_steps_through_its_data_sets() {
+        crate::with_gtk(|| {
+            let editor = TextEditor::new(
+                &crate::view::DocumentView::new(),
+                desk_model::Document::new_word_processing(),
+            );
+            editor.insert_interactive_chart(ChartKind::Column);
+            let id = editor.selected_objects()[0];
+            let shown = |editor: &TextEditor| {
+                editor
+                    .selected_chart()
+                    .and_then(|c| c.interactive)
+                    .map(|i| i.shown)
+            };
+            assert_eq!(shown(&editor), Some(0));
+            let at =
+                |editor: &TextEditor,
+                 button: fn(&desk_model::chart::Controls) -> (f32, f32, f32, f32)| {
+                    let state = editor.state.borrow();
+                    let (page, placed) = find(&state.layout, id).unwrap();
+                    let controls = placed.chart.as_ref().unwrap().drawing.controls.unwrap();
+                    let r = button(&controls);
+                    (page, placed.x + r.0 + r.2 / 2.0, placed.y + r.1 + r.3 / 2.0)
+                };
+            // The button after shows 2008, and undo takes it back.
+            let (page, x, y) = at(&editor, |c| c.next);
+            assert!(editor.press_table(id, page, x, y, 1, false));
+            assert_eq!(shown(&editor), Some(1));
+            // The end of the slider shows the last year.
+            let (page, x, y) = at(&editor, |c| c.slider.unwrap());
+            let slider = {
+                let state = editor.state.borrow();
+                let (_, placed) = find(&state.layout, id).unwrap();
+                placed
+                    .chart
+                    .as_ref()
+                    .unwrap()
+                    .drawing
+                    .controls
+                    .unwrap()
+                    .slider
+                    .unwrap()
+            };
+            assert!(editor.press_table(id, page, x + slider.2 / 2.0, y, 1, false));
+            assert_eq!(shown(&editor), Some(3));
+            editor.undo();
+            assert_eq!(shown(&editor), Some(1));
+            // A press elsewhere on the chart does not step.
+            editor.select_objects(vec![id]);
+            let (page, x, y) = at(&editor, |c| c.previous);
+            assert!(!editor.press_table(id, page, x, y - 80.0, 1, false));
+            assert_eq!(shown(&editor), Some(1));
+            // Review of #281: with Shift, or twice, a press selects and
+            // edits as on any chart.
+            let (page, x, y) = at(&editor, |c| c.next);
+            assert!(!editor.press_table(id, page, x, y, 1, true));
+            assert_eq!(shown(&editor), Some(1));
+        });
     }
 }

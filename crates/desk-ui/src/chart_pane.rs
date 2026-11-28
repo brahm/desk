@@ -12,8 +12,9 @@ use std::rc::Rc;
 
 use adw::prelude::*;
 use desk_model::chart::{
-    Chart, ChartKind, Collection, ErrorAmount, ErrorBars, ErrorDirection, LabelPosition, Lighting,
-    ReferenceKind, ReferenceLine, Scale, SeriesFill, Symbol, TrendKind, Trendline,
+    Chart, ChartKind, Collection, DataSetName, ErrorAmount, ErrorBars, ErrorDirection,
+    LabelPosition, Lighting, ReferenceKind, ReferenceLine, Scale, SeriesFill, Symbol, TrendKind,
+    Trendline,
 };
 use desk_model::table::Num;
 
@@ -157,6 +158,12 @@ pub struct ChartGroups {
     editor: EditorOf,
     chart: compact::Group,
     scene: compact::Group,
+    /// Interactive Chart of the Chart tab (W141).
+    interactive: compact::Group,
+    interactive_on: compact::SwitchRow,
+    controls: compact::ComboRow,
+    data_set_name: compact::ComboRow,
+    data_set: compact::ComboRow,
     value_axis: compact::Group,
     category_axis: compact::Group,
     references: compact::Group,
@@ -291,6 +298,27 @@ impl ChartGroups {
         scene.add(&depth);
         scene.add(&lighting);
         scene.add(&bevel);
+
+        // Interactive Chart of Pages 15.4 (W141): the controls, where the
+        // name of the data set shows, and the data set shown, which the
+        // slider on the page also chooses.
+        let interactive_on = switch(n_("Interactive Chart"));
+        let controls = combo(
+            n_("Controls"),
+            &[n_("Slider and Buttons"), n_("Buttons Only")],
+        );
+        let data_set_name = combo(n_("Data Set Name"), &[n_("Below"), n_("Above"), n_("None")]);
+        let data_set = compact::ComboRow::builder()
+            .title(tr("Data Set"))
+            .model(&gtk::StringList::new(&[]))
+            .build();
+        let interactive = compact::Group::builder()
+            .title(tr("Interactive Chart"))
+            .build();
+        interactive.add(&interactive_on);
+        interactive.add(&controls);
+        interactive.add(&data_set_name);
+        interactive.add(&data_set);
 
         let min_on = switch(n_("Fixed Minimum"));
         let min = spin(n_("Minimum"), -1e12, 1e12, 1.0);
@@ -455,6 +483,11 @@ impl ChartGroups {
             editor: editor.clone(),
             chart,
             scene,
+            interactive,
+            interactive_on,
+            controls,
+            data_set_name,
+            data_set,
             value_axis,
             category_axis,
             references,
@@ -518,14 +551,15 @@ impl ChartGroups {
         this
     }
 
-    /// The groups: Chart Styles, Chart and 3D Scene for the Chart tab,
-    /// the axes and their reference lines for the Axis tab and Series
-    /// for the Series tab.
-    pub fn groups(&self) -> [&compact::Group; 7] {
+    /// The groups: Chart Styles, Chart, 3D Scene and Interactive Chart
+    /// for the Chart tab, the axes and their reference lines for the Axis
+    /// tab and Series for the Series tab.
+    pub fn groups(&self) -> [&compact::Group; 8] {
         [
             &self.styles,
             &self.chart,
             &self.scene,
+            &self.interactive,
             &self.value_axis,
             &self.references,
             &self.category_axis,
@@ -642,6 +676,34 @@ impl ChartGroups {
         });
     }
 
+    /// Interactive Chart: shown for the kinds that can be, in 2D (W141).
+    fn show_interactive(&self, chart: &Chart) {
+        self.interactive
+            .set_visible(chart.kind.can_be_interactive() && !chart.three_d);
+        let on = chart.interactive.is_some();
+        if self.interactive_on.is_active() != on {
+            self.interactive_on.set_active(on);
+        }
+        for row in [&self.controls, &self.data_set_name, &self.data_set] {
+            row.set_visible(on);
+        }
+        let interactive = chart.interactive.unwrap_or_default();
+        self.controls
+            .set_selected(u32::from(interactive.buttons_only));
+        self.data_set_name.set_selected(match interactive.name {
+            DataSetName::Below => 0,
+            DataSetName::Above => 1,
+            DataSetName::None => 2,
+        });
+        let names: Vec<&str> = (0..chart.category_count())
+            .map(|c| chart.category_name(c))
+            .collect();
+        self.data_set.set_model(Some(&gtk::StringList::new(&names)));
+        if let Some(shown) = chart.shown_data_set() {
+            self.data_set.set_selected(shown as u32);
+        }
+    }
+
     /// The reference line the group shows, in a chart being changed.
     fn reference_line<'a>(&self, chart: &'a mut Chart) -> Option<&'a mut ReferenceLine> {
         chart
@@ -676,7 +738,29 @@ impl ChartGroups {
                 }
             }
         };
-        let combos: [(&compact::ComboRow, &'static str, Change); 8] = [
+        let combos: [(&compact::ComboRow, &'static str, Change); 11] = [
+            (&self.controls, "Interactive Chart", |this, c| {
+                if let Some(i) = c.interactive.as_mut() {
+                    i.buttons_only = this.controls.selected() == 1;
+                }
+            }),
+            (&self.data_set_name, "Interactive Chart", |this, c| {
+                if let Some(i) = c.interactive.as_mut() {
+                    i.name = match this.data_set_name.selected() {
+                        1 => DataSetName::Above,
+                        2 => DataSetName::None,
+                        _ => DataSetName::Below,
+                    };
+                }
+            }),
+            (&self.data_set, "Data Set", |this, c| {
+                let at = this.data_set.selected();
+                if let Some(i) = c.interactive.as_mut()
+                    && at != gtk::INVALID_LIST_POSITION
+                {
+                    i.shown = at;
+                }
+            }),
             (&self.kind, "Chart Type", |this, c| {
                 if let Some(kind) = ChartKind::ALL.get(this.kind.selected() as usize) {
                     c.set_kind(*kind);
@@ -727,7 +811,13 @@ impl ChartGroups {
             let f = make(self, name, f);
             row.connect_selected_notify(move |_| f());
         }
-        let switches: [(&compact::SwitchRow, &'static str, Change); 19] = [
+        let switches: [(&compact::SwitchRow, &'static str, Change); 20] = [
+            (&self.interactive_on, "Interactive Chart", |this, c| {
+                c.interactive = this
+                    .interactive_on
+                    .is_active()
+                    .then(|| c.interactive.unwrap_or_default());
+            }),
             (&self.outside_corners, "Rounded Corners", |this, c| {
                 c.outside_corners_only = this.outside_corners.is_active();
             }),
@@ -966,6 +1056,7 @@ impl ChartGroups {
             Lighting::Flat => 2,
         });
         set_switch(&self.bevel, chart.scene.bevel);
+        self.show_interactive(&chart);
         self.value_axis.set_visible(!pie);
         self.category_axis.set_visible(!pie);
         let selected = editor.selected_objects();
@@ -1045,7 +1136,9 @@ impl ChartGroups {
             Symbol::Square => 3,
             Symbol::Diamond => 4,
         });
-        let trends = chart.kind.has_trendlines();
+        // An interactive chart shows one value of a series at a time,
+        // which no trendline fits (W141).
+        let trends = chart.kind.has_trendlines() && chart.shown_data_set().is_none();
         self.trend.set_visible(trends);
         self.trend.set_selected(trend_index(style.trend.as_ref()));
         let order = match style.trend.as_ref().map(|t| t.kind) {

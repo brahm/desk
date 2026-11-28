@@ -350,7 +350,8 @@ These sit on the `style:graphic-properties` of the graphic style of a
 
 - **Feature:** everything Desk keeps of a chart: its type, data, series,
   axes with their reference lines (W144), labels and styles (the GRF
-  rows).
+  rows), and the controls and the data set shown of an interactive chart
+  (W141).
 - **On:** the `draw:object` of a frame that holds a chart.
 - **Value:** the chart of `desk-model` (`desk_model::Chart`) as JSON,
   written with `serde_json`. Desk reads it back first; when it is absent
@@ -358,7 +359,7 @@ These sit on the `style:graphic-properties` of the graphic style of a
 - **Fallback:** the chart object of the package (`Object N/content.xml`,
   ODF chart), written with the same data, which other programs draw;
   types that ODF charts have no equivalent for are drawn as their nearest
-  type.
+  type, and an interactive chart as a static one with all its data sets.
 - **Versioning:** a field added to the model is read as its default from
   an older file. A field removed or changed in meaning gets a new
   attribute name (rule 6).

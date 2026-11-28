@@ -84,6 +84,7 @@ backlog	B-080	open
 backlog	B-081	open
 backlog	B-082	open
 backlog	B-083	open
+backlog	B-084	open
 feature	S001	done
 feature	S002	done
 feature	S003	done
@@ -213,7 +214,7 @@ feature	S126	base
 feature	S127	base
 feature	S128	missing
 feature	S129	base
-feature	S130	missing
+feature	S130	base
 feature	S131	base
 feature	S132	base
 feature	S133	missing
@@ -616,10 +617,10 @@ feature	W137	done
 feature	W138	done
 feature	W139	missing
 feature	W140	done
-feature	W141	partial
+feature	W141	review
 feature	W142	partial
 feature	W143	review
-feature	W144	partial
+feature	W144	review
 feature	W145	done
 feature	W146	review
 feature	W147	done

@@ -6,11 +6,11 @@
 
 use std::f32::consts::PI;
 
-use desk_table::Color;
+use desk_table::{Color, Num};
 
 use crate::model::{
-    Chart, ChartKind, ErrorDirection, LabelPosition, Lighting, NumberStyle, Scale, SeriesFill,
-    SeriesKind, SeriesStyle, Symbol, Texture, TrendKind, ValueAxis, darker, lighter,
+    Chart, ChartKind, DataSetName, ErrorDirection, LabelPosition, Lighting, NumberStyle, Scale,
+    SeriesFill, SeriesKind, SeriesStyle, Symbol, Texture, TrendKind, ValueAxis, darker, lighter,
 };
 use crate::stats;
 
@@ -110,6 +110,53 @@ pub struct Drawing {
     pub marks: Vec<Mark>,
     /// The parts that a click selects.
     pub hits: Vec<Hit>,
+    /// The slider and the buttons of an interactive chart (W141).
+    pub controls: Option<Controls>,
+}
+
+/// The slider and the buttons under an interactive chart (W141), as
+/// boxes in points from the top left corner of its frame: x, y, width
+/// and height.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Controls {
+    /// The button of the data set before.
+    pub previous: (f32, f32, f32, f32),
+    /// The button of the data set after.
+    pub next: (f32, f32, f32, f32),
+    /// The slider; none with the buttons alone.
+    pub slider: Option<(f32, f32, f32, f32)>,
+    /// How many data sets there are.
+    pub count: usize,
+    /// The one shown.
+    pub shown: usize,
+}
+
+impl Controls {
+    /// The data set that a press at a point shows: the one before or
+    /// after by a button, or the nearest on the slider. None when the
+    /// press misses the controls.
+    pub fn press(&self, x: f32, y: f32) -> Option<usize> {
+        let inside =
+            |r: (f32, f32, f32, f32)| x >= r.0 && x <= r.0 + r.2 && y >= r.1 && y <= r.1 + r.3;
+        let last = self.count.checked_sub(1)?;
+        if inside(self.previous) {
+            return Some(self.shown.saturating_sub(1));
+        }
+        if inside(self.next) {
+            return Some((self.shown + 1).min(last));
+        }
+        // The knob stands out of the ends of the slider by its radius.
+        let slider = self.slider.filter(|r| {
+            let k = r.3 * 0.35;
+            inside((r.0 - k, r.1, r.2 + 2.0 * k, r.3))
+        })?;
+        let part = if slider.2 > 0.0 {
+            ((x - slider.0) / slider.2).clamp(0.0, 1.0)
+        } else {
+            0.0
+        };
+        Some(((part * last as f32).round() as usize).min(last))
+    }
 }
 
 /// How wide text is, by its text and size in points.
@@ -440,6 +487,10 @@ fn any_value_range(axis: &ValueAxis, lo: f64, hi: f64, zero: bool) -> Range {
 
 struct Ctx<'a> {
     chart: &'a Chart,
+    /// The chart with all its data sets, whose values the axes of an
+    /// interactive chart span, so that they stay as it steps (W141); the
+    /// chart itself otherwise.
+    full: &'a Chart,
     measure: Measure<'a>,
     size: f32,
     decimal: char,
@@ -521,8 +572,23 @@ pub fn draw(
     group: char,
 ) -> Drawing {
     let size = chart.text.size as f32 / 1000.0;
+    // An interactive chart draws the data set it shows (W141).
+    let shown = chart.shown_data_set();
+    let one = shown.map(|c| {
+        let mut one = chart.data_set(c);
+        data_set_errors(&mut one, chart, c);
+        // Its name shows big under the plot rather than on the axis.
+        if chart
+            .interactive
+            .is_some_and(|i| i.name != DataSetName::None)
+        {
+            one.category_axis.labels = false;
+        }
+        one
+    });
     let mut cx = Ctx {
-        chart,
+        chart: one.as_ref().unwrap_or(chart),
+        full: chart,
         measure,
         size,
         decimal,
@@ -531,7 +597,11 @@ pub fn draw(
     };
     let pad = 6.0;
     let mut top = pad;
-    let (left, right, bottom) = (pad, width - pad, height - pad);
+    let (left, right) = (pad, width - pad);
+    let mut bottom = height - pad;
+    if let (Some(c), Some(interactive)) = (shown, chart.interactive) {
+        bottom = data_set_controls(&mut cx, interactive, c, (left, right, bottom));
+    }
     if let Some(title) = &chart.title {
         let s = size * 1.4;
         top += s;
@@ -545,13 +615,205 @@ pub fn draw(
     if area.2 <= 10.0 || area.3 <= 10.0 {
         return cx.out;
     }
-    match chart.kind {
+    match cx.chart.kind {
         ChartKind::Pie | ChartKind::Donut => pie(&mut cx, area),
         ChartKind::Scatter | ChartKind::Bubble => scatter(&mut cx, area),
         ChartKind::Radar => radar(&mut cx, area),
         _ => cartesian(&mut cx, area),
     }
+    // The category of a part is that of the whole chart.
+    if let Some(c) = shown {
+        for hit in &mut cx.out.hits {
+            if hit.category.is_some() {
+                hit.category = Some(c);
+            }
+        }
+    }
     cx.out
+}
+
+/// The error bars of a data set of an interactive chart, as long as
+/// those of the whole chart at it (W141): of a standard deviation of all
+/// the data sets, of their custom amount at it. Trendlines, of a single
+/// value, are left out.
+fn data_set_errors(one: &mut Chart, full: &Chart, c: usize) {
+    use crate::model::ErrorAmount;
+    let fixed = |amount: &ErrorAmount, values: &[f64], i: usize| {
+        let (p, m) = stats::error_lengths(amount, values)
+            .get(i)
+            .copied()
+            .unwrap_or((0.0, 0.0));
+        ErrorAmount::Custom(vec![(Num(p), Num(m))].into())
+    };
+    for style in &mut one.series {
+        style.trend = None;
+    }
+    if full.kind.has_x_values() {
+        let points = chart_points(full);
+        for (p, ps) in full.point_series().iter().enumerate() {
+            let style = full.style(ps.y);
+            let (Some(errors), Some(pts)) = (&style.errors, points.get(p)) else {
+                continue;
+            };
+            let Some(i) = pts.iter().position(|q| q.3 == c) else {
+                continue;
+            };
+            let along: Vec<f64> = pts
+                .iter()
+                .map(|q| if errors.along_x { q.0 } else { q.1 })
+                .collect();
+            let amount = fixed(&errors.amount, &along, i);
+            if let Some(e) = series_style_mut(one, ps.y).errors.as_mut() {
+                e.amount = amount;
+            }
+        }
+        return;
+    }
+    for s in 0..full.series_count() {
+        let style = full.style(s);
+        let Some(errors) = &style.errors else {
+            continue;
+        };
+        let values: Vec<f64> = (0..full.category_count())
+            .map(|k| full.value(s, k).unwrap_or(0.0))
+            .collect();
+        let amount = fixed(&errors.amount, &values, c);
+        if let Some(e) = series_style_mut(one, s).errors.as_mut() {
+            e.amount = amount;
+        }
+    }
+}
+
+/// The look of a series of a chart being changed, made if the chart had
+/// none for it.
+fn series_style_mut(chart: &mut Chart, s: usize) -> &mut SeriesStyle {
+    while chart.series.len() <= s {
+        let next = chart.style(chart.series.len());
+        chart.series.push(next);
+    }
+    &mut chart.series[s]
+}
+
+/// The slider and the buttons of an interactive chart along the bottom
+/// of its frame, with the name of the data set below or above them
+/// (W141), as Pages 15.4 draws them; where the rest of the chart ends.
+fn data_set_controls(
+    cx: &mut Ctx<'_>,
+    interactive: crate::model::Interactive,
+    shown: usize,
+    (left, right, bottom): (f32, f32, f32),
+) -> f32 {
+    let size = cx.size;
+    let count = cx.full.category_count();
+    let name_size = size * 1.6;
+    let row = size * 2.0;
+    let name = cx.full.category_name(shown).to_owned();
+    let (name_y, row_y, end) = match interactive.name {
+        DataSetName::Below => (
+            bottom,
+            bottom - name_size * 1.3 - row,
+            row + name_size * 1.3,
+        ),
+        DataSetName::Above => (
+            bottom - row - name_size * 0.3,
+            bottom - row,
+            row + name_size * 1.3,
+        ),
+        DataSetName::None => (bottom, bottom - row, row),
+    };
+    if interactive.name != DataSetName::None {
+        cx.text(
+            (left + right) / 2.0,
+            name_y - name_size * 0.25,
+            name,
+            name_size,
+            Align::Middle,
+            0.0,
+            true,
+        );
+    }
+    let mid = (left + right) / 2.0;
+    let cy = row_y + row / 2.0;
+    let r = size * 0.75;
+    let gray = Color::rgb(0x77, 0x76, 0x7b);
+    let light = Color::rgb(0xd0, 0xd0, 0xd0);
+    let accent = Color::rgb(0x35, 0x84, 0xe4);
+    let white = Color::rgb(0xff, 0xff, 0xff);
+    let slider_w = if interactive.buttons_only {
+        0.0
+    } else {
+        ((right - left) * 0.6 - 4.0 * r).clamp(0.0, 240.0)
+    };
+    let gap = r * 0.8;
+    let half = slider_w / 2.0 + if slider_w > 0.0 { gap } else { gap / 2.0 };
+    let previous = (mid - half - 2.0 * r, cy - r, 2.0 * r, 2.0 * r);
+    let next = (mid + half, cy - r, 2.0 * r, 2.0 * r);
+    let last = count.saturating_sub(1);
+    for (b, ahead, on) in [(previous, false, shown > 0), (next, true, shown < last)] {
+        let (bx, by) = (b.0 + r, b.1 + r);
+        cx.shape(
+            circle(bx, by, r),
+            Some(Paint::Color(white)),
+            Some((0.75, light, Vec::new())),
+            1.0,
+            false,
+        );
+        let k = r * 0.35;
+        let d = if ahead { k } else { -k };
+        cx.shape(
+            vec![
+                PathOp::Move(bx - d * 0.6, by - k),
+                PathOp::Line(bx + d * 0.6, by),
+                PathOp::Line(bx - d * 0.6, by + k),
+            ],
+            None,
+            Some((1.25, if on { gray } else { light }, Vec::new())),
+            1.0,
+            false,
+        );
+    }
+    let slider = (slider_w > 0.0).then(|| {
+        let x0 = mid - slider_w / 2.0;
+        let track = size * 0.25;
+        cx.shape(
+            rounded_rect(x0, cy - track / 2.0, slider_w, track, [track / 2.0; 4]),
+            Some(Paint::Color(light)),
+            None,
+            1.0,
+            false,
+        );
+        let part = if last > 0 {
+            shown as f32 / last as f32
+        } else {
+            0.0
+        };
+        let kx = x0 + part * slider_w;
+        if kx > x0 {
+            cx.shape(
+                rounded_rect(x0, cy - track / 2.0, kx - x0, track, [track / 2.0; 4]),
+                Some(Paint::Color(accent)),
+                None,
+                1.0,
+                false,
+            );
+        }
+        cx.shape(
+            circle(kx, cy, r * 0.7),
+            Some(Paint::Color(white)),
+            Some((0.75, gray, Vec::new())),
+            1.0,
+            true,
+        );
+        (x0, cy - r, slider_w, 2.0 * r)
+    });
+    cx.out.controls = Some(Controls {
+        previous,
+        next,
+        slider,
+        count,
+        shown,
+    });
+    bottom - end - size * 0.4
 }
 
 fn legend(cx: &mut Ctx<'_>, left: f32, right: f32, top: f32) -> f32 {
@@ -885,10 +1147,12 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
         }
     };
     let zero = !matches!(chart.kind, ChartKind::Line) || chart.value_axis.min.is_none();
-    let (lo, hi) = axis_extent(chart, &values, |s| !on_y2(s));
+    // The axes span the values of every data set (W141).
+    let all = series_values(cx.full);
+    let (lo, hi) = axis_extent(cx.full, &all, |s| !on_y2(s));
     let r1 = value_range(&chart.value_axis, lo, hi, zero);
     let r2 = two_axes.then(|| {
-        let (lo, hi) = axis_extent(chart, &values, on_y2);
+        let (lo, hi) = axis_extent(cx.full, &all, on_y2);
         value_range(&chart.value_axis2, lo, hi, true)
     });
     // Room for the labels and titles of the axes.
@@ -1567,8 +1831,12 @@ fn shown_values(
 
 /// The values the value axis of a chart shows, which its reference lines
 /// are of (W144); the Inspector takes one of them as the value of a line
-/// made custom.
+/// made custom. Those of an interactive chart are of the data set it
+/// shows (W141).
 pub fn value_axis_values(chart: &Chart) -> Vec<f64> {
+    if let Some(c) = chart.shown_data_set() {
+        return value_axis_values(&chart.data_set(c));
+    }
     if chart.kind.has_x_values() {
         return chart_points(chart).iter().flatten().map(|p| p.1).collect();
     }
@@ -1812,8 +2080,13 @@ fn chart_points(chart: &Chart) -> Vec<Vec<Point>> {
 /// diameter, the largest at `largest` (W141). A bubble of a negative size
 /// gets the radius of its magnitude; [`chart_points`] leaves it out when
 /// negatives are hidden.
-fn bubble_radii(chart: &Chart, points: &[Vec<Point>], largest: f32) -> Vec<Vec<Option<f32>>> {
-    let top = points
+fn bubble_radii(
+    chart: &Chart,
+    points: &[Vec<Point>],
+    every: &[Vec<Point>],
+    largest: f32,
+) -> Vec<Vec<Option<f32>>> {
+    let top = every
         .iter()
         .flatten()
         .filter_map(|p| p.2)
@@ -1863,7 +2136,9 @@ fn scatter(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
     let bubble = chart.kind == ChartKind::Bubble;
     let plotted = chart.point_series();
     let points = chart_points(chart);
-    let all: Vec<&Point> = points.iter().flatten().collect();
+    // The axes and the sizes of bubbles are of every data set (W141).
+    let every = chart_points(cx.full);
+    let all: Vec<&Point> = every.iter().flatten().collect();
     let (xlo, xhi) = all.iter().fold((f64::INFINITY, f64::NEG_INFINITY), |a, p| {
         (a.0.min(p.0), a.1.max(p.0))
     });
@@ -1957,7 +2232,7 @@ fn scatter(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
     let axis_color = Color::rgb(0x77, 0x76, 0x7b);
     cx.line((x0, y0 + h), (x0 + w, y0 + h), 0.75, axis_color);
     cx.line((x0, y0), (x0, y0 + h), 0.75, axis_color);
-    let radii = bubble_radii(chart, &points, largest);
+    let radii = bubble_radii(chart, &points, &every, largest);
     for (p, pts) in points.iter().enumerate() {
         // A plotted series takes the look of its series of y values, as
         // the inspector and ODT do.
@@ -2060,12 +2335,13 @@ fn scatter(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
             trendline(cx, trend, &style, &xs, &ys, &|x, y| (px(x), py(y)));
         }
     }
-    // The reference lines of both axes, over the points (W144).
-    let ys: Vec<f64> = all.iter().map(|p| p.1).collect();
+    // The reference lines of both axes, over the points (W144), of the
+    // data set shown.
+    let ys: Vec<f64> = points.iter().flatten().map(|p| p.1).collect();
     reference_lines(cx, &chart.value_axis, &ry, &ys, x0 + w, &|v| {
         ((x0, py(v)), (x0 + w, py(v)))
     });
-    let xs: Vec<f64> = all.iter().map(|p| p.0).collect();
+    let xs: Vec<f64> = points.iter().flatten().map(|p| p.0).collect();
     reference_lines(cx, &chart.x_axis, &rx, &xs, x0 + w, &|v| {
         ((px(v), y0 + h), (px(v), y0))
     });
@@ -2764,6 +3040,184 @@ mod tests {
             _ => None,
         });
         assert_eq!(align, Some(Align::End));
+    }
+
+    #[test]
+    fn w141_an_interactive_chart_shows_one_data_set_on_axes_of_all() {
+        use crate::model::{DataSetName, Interactive};
+        let mut chart = Chart::new(ChartKind::Column);
+        chart.interactive = Some(Interactive {
+            shown: 1,
+            ..Interactive::default()
+        });
+        let d = draw(&chart, 300.0, 200.0, &rough_width, ',', '.');
+        // One bar for each region, of 2008: the name of the data set
+        // below, and no other year.
+        assert_eq!(d.hits.iter().filter(|h| h.category == Some(1)).count(), 2);
+        assert!(d.hits.iter().all(|h| h.category.is_none_or(|c| c == 1)));
+        let t = texts(&d);
+        assert_eq!(t.iter().filter(|s| *s == "2008").count(), 1, "{t:?}");
+        assert!(!t.contains(&"2007".to_owned()), "{t:?}");
+        // The axis spans every year, up to 96, so it ends at 100.
+        assert!(t.contains(&"100".to_owned()), "{t:?}");
+        // The controls: the slider at the second of four, the buttons on
+        // its sides.
+        let controls = d.controls.expect("controls");
+        assert_eq!((controls.count, controls.shown), (4, 1));
+        let slider = controls.slider.expect("slider");
+        assert!(controls.previous.0 < slider.0 && controls.next.0 > slider.0 + slider.2);
+        let (px, py) = (
+            controls.previous.0 + 1.0,
+            controls.previous.1 + controls.previous.3 / 2.0,
+        );
+        assert_eq!(controls.press(px, py), Some(0));
+        let (nx, ny) = (
+            controls.next.0 + 1.0,
+            controls.next.1 + controls.next.3 / 2.0,
+        );
+        assert_eq!(controls.press(nx, ny), Some(2));
+        let mid = slider.1 + slider.3 / 2.0;
+        assert_eq!(controls.press(slider.0 + slider.2, mid), Some(3));
+        assert_eq!(controls.press(slider.0, mid), Some(0));
+        assert_eq!(controls.press(1.0, 1.0), None);
+        // A chart that is not interactive has none.
+        let plain = draw(
+            &Chart::new(ChartKind::Column),
+            300.0,
+            200.0,
+            &rough_width,
+            ',',
+            '.',
+        );
+        assert!(plain.controls.is_none());
+
+        // Buttons only, no name: the year is on the axis again.
+        chart.interactive = Some(Interactive {
+            buttons_only: true,
+            name: DataSetName::None,
+            shown: 9,
+        });
+        let d = draw(&chart, 300.0, 200.0, &rough_width, ',', '.');
+        let controls = d.controls.expect("controls");
+        assert_eq!((controls.slider, controls.shown), (None, 3));
+        assert!(texts(&d).contains(&"2010".to_owned()));
+        let (nx, ny) = (controls.next.0 + 1.0, controls.next.1 + 1.0);
+        assert_eq!(controls.press(nx, ny), Some(3));
+
+        // 3D, and kinds that are not interactive, show all.
+        chart.three_d = true;
+        assert!(
+            draw(&chart, 300.0, 200.0, &rough_width, ',', '.')
+                .controls
+                .is_none()
+        );
+        let mut line = Chart::new(ChartKind::Line);
+        line.interactive = Some(Interactive::default());
+        assert!(
+            draw(&line, 300.0, 200.0, &rough_width, ',', '.')
+                .controls
+                .is_none()
+        );
+        // No data, no controls.
+        let mut empty = Chart::new(ChartKind::Column);
+        empty.interactive = Some(Interactive::default());
+        empty.data.cols.clear();
+        empty.data.normalize();
+        assert!(
+            draw(&empty, 300.0, 200.0, &rough_width, ',', '.')
+                .controls
+                .is_none()
+        );
+
+        // A bubble chart: one bubble a year, as big as among all years.
+        let mut bubble = Chart::new(ChartKind::Bubble);
+        bubble.interactive = Some(Interactive::default());
+        let d = draw(&bubble, 300.0, 200.0, &rough_width, ',', '.');
+        let hits: Vec<_> = d.hits.iter().filter(|h| h.category.is_some()).collect();
+        assert_eq!(hits.len(), 1);
+        assert_eq!(hits[0].category, Some(0));
+        // The bubble of 2009, the largest of all, against that of 2007.
+        bubble.interactive = Some(Interactive {
+            shown: 2,
+            ..Interactive::default()
+        });
+        let d = draw(&bubble, 300.0, 200.0, &rough_width, ',', '.');
+        let largest = d.hits.iter().find(|h| h.category.is_some()).unwrap();
+        let ratio = hits[0].rect.2 / largest.rect.2;
+        assert!((ratio - (30.0f32 / 45.0).sqrt()).abs() < 0.01, "{ratio}");
+        // Review of #281: the knob at the last data set takes a press
+        // past the end of the slider.
+        let mut chart = Chart::new(ChartKind::Column);
+        chart.interactive = Some(Interactive {
+            shown: 3,
+            ..Interactive::default()
+        });
+        let controls = draw(&chart, 300.0, 200.0, &rough_width, ',', '.')
+            .controls
+            .unwrap();
+        let slider = controls.slider.unwrap();
+        let edge = slider.0 + slider.2 + slider.3 * 0.3;
+        assert_eq!(controls.press(edge, slider.1 + slider.3 / 2.0), Some(3));
+        assert!(edge < controls.next.0);
+        // Error bars are those of all the data sets at the one shown;
+        // trendlines are left out.
+        let custom = ErrorAmount::Custom(
+            (1..=4)
+                .map(|i| (Num(f64::from(i)), Num(f64::from(i))))
+                .collect(),
+        );
+        chart.series[0].errors = Some(ErrorBars {
+            direction: ErrorDirection::Both,
+            amount: custom,
+            along_x: false,
+        });
+        chart.series[1].errors = Some(ErrorBars {
+            direction: ErrorDirection::Both,
+            amount: ErrorAmount::StandardDeviation(Num(1.0)),
+            along_x: false,
+        });
+        chart.series[1].trend = Some(Trendline {
+            kind: TrendKind::Linear,
+            show_equation: false,
+            show_r_squared: false,
+            label: String::new(),
+            color: None,
+        });
+        let mut one = chart.data_set(2);
+        data_set_errors(&mut one, &chart, 2);
+        let amount = |one: &Chart, s: usize| one.series[s].errors.as_ref().unwrap().amount.clone();
+        assert_eq!(
+            amount(&one, 0),
+            ErrorAmount::Custom(vec![(Num(3.0), Num(3.0))].into())
+        );
+        let sd = stats::error_lengths(
+            &ErrorAmount::StandardDeviation(Num(1.0)),
+            &[55.0, 43.0, 70.0, 58.0],
+        )[0];
+        assert!(sd.0 > 1.0);
+        assert_eq!(
+            amount(&one, 1),
+            ErrorAmount::Custom(vec![(Num(sd.0), Num(sd.1))].into())
+        );
+        assert!(one.series[1].trend.is_none());
+        // Of a scatter, the error bars of its point at the data set.
+        let mut scatter = Chart::new(ChartKind::Scatter);
+        scatter.interactive = Some(Interactive::default());
+        scatter.series[1].errors = Some(ErrorBars {
+            direction: ErrorDirection::Both,
+            amount: ErrorAmount::Custom((1..=4).map(|i| (Num(f64::from(i)), Num(0.0))).collect()),
+            along_x: false,
+        });
+        let mut one = scatter.data_set(1);
+        data_set_errors(&mut one, &scatter, 1);
+        assert_eq!(
+            amount(&one, 1),
+            ErrorAmount::Custom(vec![(Num(2.0), Num(0.0))].into())
+        );
+        // The reference lines of a data set are of its values.
+        let mut chart = Chart::new(ChartKind::Column);
+        chart.interactive = Some(Interactive::default());
+        assert_eq!(value_axis_values(&chart), [17.0, 55.0]);
     }
 
     #[test]

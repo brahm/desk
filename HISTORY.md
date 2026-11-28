@@ -8,6 +8,8 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since 0.7.0 (unreleased)
 
+* Added: interactive column, bar, scatter and bubble charts, which step
+  through their data sets with a slider and buttons (#281).
 * Added: reference lines in charts, at the average, median, minimum,
   maximum or a value, with their name and value (#280).
 * Added: 3D objects from PRC, the 3D of PDF documents, by their
