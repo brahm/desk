@@ -205,7 +205,7 @@ impl<'a> Bits<'a> {
             code = code << 1 | self.bit_at(from + i);
         }
         let range = self.high + 1 - self.low;
-        if code < self.low {
+        if code < self.low || code > self.high {
             return Err(malformed("a U3D block whose code is out of its range"));
         }
         let (value, below, freq, total) = match count {

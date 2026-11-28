@@ -18,6 +18,7 @@ mod bits;
 mod clod;
 
 use std::collections::HashMap;
+use std::collections::hash_map::Entry;
 
 use bits::Bits;
 use clod::Clod;
@@ -102,10 +103,11 @@ struct Node {
     shading: Option<Shaders>,
 }
 
-/// A shader: its material and the texture of its first layer.
+/// A shader: its material, and the texture of its first channel with
+/// the layer of texture coordinates it takes.
 struct Shader {
     material: String,
-    texture: Option<String>,
+    texture: Option<(String, usize)>,
 }
 
 /// The pictures of a texture: how each is compressed, and its bytes.
@@ -216,7 +218,8 @@ impl File {
                 b.u32()?; // the channels of alpha
                 let material = b.string()?;
                 let texture = if channels & 0xFF != 0 {
-                    Some(b.string()?).filter(|t| !t.is_empty())
+                    let layer = (channels & 0xFF).trailing_zeros() as usize;
+                    Some((b.string()?, layer)).filter(|(t, _)| !t.is_empty())
                 } else {
                     None
                 };
@@ -360,7 +363,11 @@ fn node(b: &mut Bits<'_>, kind: u32) -> Result<Node> {
 /// The scene being made.
 struct Builder<'a> {
     file: &'a File,
+    /// The first node of each name.
+    nodes: HashMap<&'a str, &'a Node>,
     textures: HashMap<String, Option<usize>>,
+    /// The normals of each mesh, made once for all its places.
+    normals: HashMap<usize, Vec<[[f32; 3]; 3]>>,
     scene: Scene,
     corners: usize,
     visits: usize,
@@ -373,7 +380,7 @@ impl Builder<'_> {
         if depth > limits::DEPTH || self.visits > limits::PRIMS {
             return Err(Error::TooLarge);
         }
-        let Some((_, node)) = self.file.nodes.iter().find(|(n, _)| n == name) else {
+        let Some(&node) = self.nodes.get(name) else {
             out.push(IDENTITY);
             return Ok(());
         };
@@ -419,35 +426,44 @@ impl Builder<'_> {
         t
     }
 
-    fn material(&mut self, shaders: Option<&Shaders>, shading: u32) -> Material {
+    /// The material of a shading, and the layer of texture coordinates
+    /// its texture takes.
+    fn material(&mut self, shaders: Option<&Shaders>, shading: u32) -> (Material, usize) {
         let shader = shaders
             .and_then(|s| s.get(shading as usize).or_else(|| s.last()))
             .and_then(|list| list.first())
             .and_then(|name| self.file.shaders.get(name));
         let Some(shader) = shader else {
-            return Material::default();
+            return (Material::default(), 0);
         };
         let mut material = Material::default();
         if let Some(&color) = self.file.materials.get(&shader.material) {
             material.color = color;
             material.translucent = color[3] < 1.0;
         }
-        material.texture = shader.texture.clone().and_then(|t| self.texture(&t));
-        material
+        let layer = shader.texture.as_ref().map_or(0, |(_, l)| *l);
+        material.texture = shader.texture.as_ref().and_then(|(t, _)| self.texture(t));
+        (material, layer)
     }
 
     /// The meshes of a model at a place: one for each shading of its
     /// faces.
     fn draw(&mut self, i: usize, shaders: Option<&Shaders>, m: &Matrix) -> Result<()> {
-        let Some((clod, own)) = self.file.clods.get(i) else {
+        let file = self.file;
+        let Some((clod, own)) = file.clods.get(i) else {
             return Ok(());
         };
         let shaders = shaders.or(own.as_ref());
         let m = mul(m, &STAGE);
         let inverse = invert(&m);
-        let normals = normals(clod);
+        let normals = self
+            .normals
+            .entry(i)
+            .or_insert_with(|| normals(clod))
+            .clone();
         let mut meshes: HashMap<u32, Mesh> = HashMap::new();
         let mut order = Vec::new();
+        let mut layers: HashMap<u32, usize> = HashMap::new();
         for (fi, face) in clod.faces.iter().enumerate() {
             let Some(shading) = clod.declaration.shadings.get(face.shading as usize) else {
                 continue;
@@ -460,17 +476,28 @@ impl Builder<'_> {
                     None => ok = false,
                 }
             }
-            if !ok || corners.iter().flatten().any(|v| !v.is_finite()) {
-                continue;
-            }
+            // Counted before it is left out, as a face that cannot be
+            // drawn costs the time of one that can.
             self.corners += 3;
             if self.corners > limits::CORNERS {
                 return Err(Error::TooLarge);
             }
-            let mesh = meshes.entry(face.shading).or_insert_with(|| {
+            if !ok || corners.iter().flatten().any(|v| !v.is_finite()) {
+                continue;
+            }
+            if let Entry::Vacant(slot) = meshes.entry(face.shading) {
                 order.push(face.shading);
-                Mesh::default()
-            });
+                let (material, layer) = self.material(shaders, face.shading);
+                layers.insert(face.shading, layer);
+                slot.insert(Mesh {
+                    material,
+                    ..Mesh::default()
+                });
+            }
+            let Some(mesh) = meshes.get_mut(&face.shading) else {
+                continue;
+            };
+            let layer = layers.get(&face.shading).copied().unwrap_or(0);
             let base = mesh.positions.len() as u32;
             mesh.positions.extend(corners);
             if let (Some(n), Some(inverse)) = (normals.get(fi), inverse.as_ref()) {
@@ -484,8 +511,8 @@ impl Builder<'_> {
                 });
                 mesh.colors.extend(colors);
             }
-            if shading.layers > 0
-                && let Some(t) = clod.tex_faces.first().and_then(|t| t.get(fi))
+            if (layer as u32) < shading.layers
+                && let Some(t) = clod.tex_faces.get(layer).and_then(|t| t.get(fi))
             {
                 mesh.uvs.extend(t.map(|c| {
                     clod.tex
@@ -509,7 +536,6 @@ impl Builder<'_> {
             if mesh.uvs.len() != count {
                 mesh.uvs.clear();
             }
-            mesh.material = self.material(shaders, shading);
             if mesh.material.texture.is_none() {
                 mesh.uvs.clear();
             }
@@ -607,9 +633,15 @@ pub(crate) fn read(bytes: &[u8]) -> Result<Scene> {
     for block in blocks.iter().skip(1) {
         file.block(block, None)?;
     }
+    let mut nodes = HashMap::new();
+    for (name, node) in &file.nodes {
+        nodes.entry(name.as_str()).or_insert(node);
+    }
     let mut builder = Builder {
         file: &file,
+        nodes,
         textures: HashMap::new(),
+        normals: HashMap::new(),
         scene: Scene::default(),
         corners: 0,
         visits: 0,

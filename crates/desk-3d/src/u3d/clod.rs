@@ -250,7 +250,8 @@ impl Clod {
     fn adjoin(&mut self, p: u32, face: u32) -> Result<()> {
         let p = p as usize;
         if p >= self.adjacency.len() {
-            if p > self.declaration.positions as usize {
+            // The position being added is the last one there may be.
+            if p > self.positions.len() {
                 return Err(malformed("a U3D face past the positions of its mesh"));
             }
             self.adjacency.resize_with(p + 1, Set::default);
@@ -422,6 +423,10 @@ impl Clod {
         if self.stopped {
             return Ok(());
         }
+        // Each progression predicts the corners of its first faces from
+        // none before, as the encoder of reference writes them.
+        self.prev_diffuse = [0; 3];
+        self.prev_tex = [0; 3];
         let start = b.u32()?;
         let end = b.u32()?;
         if start as usize != self.positions.len() || end > self.declaration.positions {
@@ -526,6 +531,9 @@ impl Clod {
 
     fn resolution(&mut self, b: &mut Bits<'_>, r: u32) -> Result<()> {
         let split = b.cu32(STATIC + r)?;
+        if r > 0 && split >= r {
+            return Err(malformed("a U3D split of a position yet to come"));
+        }
         let split_faces = self.faces_at(split);
         let mut third_set = self.positions_of(&split_faces)?;
         let mut work = 0;
@@ -727,7 +735,19 @@ impl Clod {
             }
         }
 
-        // The faces at each position, then the new position.
+        // The new position, read first: what comes between takes no
+        // bits, and a mesh cut short there keeps its faces as they were.
+        let signs = b.cu8(20)?;
+        let mags = [b.cu32(21)?, b.cu32(22)?, b.cu32(23)?];
+        let predicted = if r > 0 {
+            *self
+                .positions
+                .get(split as usize)
+                .ok_or_else(|| malformed("a U3D split of a position yet to come"))?
+        } else {
+            [0.0; 3]
+        };
+        // The faces at each position.
         for f in move_faces.descending() {
             self.unjoin(split, f)?;
             self.adjoin(r, f)?;
@@ -740,16 +760,6 @@ impl Clod {
         }
         let around = self.faces_at(r);
         let normal_positions = self.positions_of(&around)?;
-        let signs = b.cu8(20)?;
-        let mags = [b.cu32(21)?, b.cu32(22)?, b.cu32(23)?];
-        let predicted = if r > 0 {
-            *self
-                .positions
-                .get(split as usize)
-                .ok_or_else(|| malformed("a U3D split of a position yet to come"))?
-        } else {
-            [0.0; 3]
-        };
         let p = differ(signs, mags, self.declaration.quant_position, predicted);
         self.positions.push(p);
         for u in updates {
@@ -820,6 +830,40 @@ mod tests {
         assert!(s.nth(3).is_err());
         s.remove(9, &mut work);
         assert_eq!(s.nth(0).unwrap(), 5);
+    }
+
+    #[test]
+    fn a_split_of_a_position_yet_to_come_takes_no_memory() {
+        // A mesh that may hold many positions, whose second resolution
+        // splits one far past the first, in plain values.
+        let mut clod = Clod::new(Declaration {
+            exclude_normals: true,
+            faces: 10,
+            positions: 12_000_000,
+            shadings: vec![Shading::default()],
+            ..Declaration::default()
+        });
+        fn u32s(data: &mut Vec<u8>, v: &[u32]) {
+            data.extend(v.iter().flat_map(|v| v.to_le_bytes()));
+        }
+        let mut data = Vec::new();
+        u32s(&mut data, &[0, 2]); // from resolution 0 to 2
+        // Resolution 0: its split, no colors, no faces, its position.
+        u32s(&mut data, &[0]);
+        data.extend([0u8; 6]);
+        u32s(&mut data, &[0]);
+        data.push(0);
+        u32s(&mut data, &[0, 0, 0]);
+        // Resolution 1 splits position 12 000 000 with a face.
+        u32s(&mut data, &[12_000_000]);
+        data.extend([0u8; 6]);
+        u32s(&mut data, &[1, 0]);
+        data.extend([1, 2]);
+        u32s(&mut data, &[0]);
+        let mut b = Bits::new(&data, true, 1000);
+        assert!(clod.progressive(&mut b).is_err());
+        assert_eq!(clod.positions.len(), 1);
+        assert!(clod.adjacency.len() <= 2);
     }
 
     #[test]
