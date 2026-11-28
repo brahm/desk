@@ -757,7 +757,9 @@ impl TextEditor {
             )
         };
         if let Some(data_set) = chart {
-            if let Some(shown) = data_set {
+            // A single press without Shift; others select and edit as
+            // on any chart.
+            if let Some(shown) = data_set.filter(|_| presses == 1 && !shift) {
                 self.select_objects(vec![id]);
                 self.show_data_set(shown);
                 return true;
@@ -1339,6 +1341,11 @@ mod tests {
             editor.select_objects(vec![id]);
             let (page, x, y) = at(&editor, |c| c.previous);
             assert!(!editor.press_table(id, page, x, y - 80.0, 1, false));
+            assert_eq!(shown(&editor), Some(1));
+            // Review of #281: with Shift, or twice, a press selects and
+            // edits as on any chart.
+            let (page, x, y) = at(&editor, |c| c.next);
+            assert!(!editor.press_table(id, page, x, y, 1, true));
             assert_eq!(shown(&editor), Some(1));
         });
     }

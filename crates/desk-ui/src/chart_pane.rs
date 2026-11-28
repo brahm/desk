@@ -1136,7 +1136,9 @@ impl ChartGroups {
             Symbol::Square => 3,
             Symbol::Diamond => 4,
         });
-        let trends = chart.kind.has_trendlines();
+        // An interactive chart shows one value of a series at a time,
+        // which no trendline fits (W141).
+        let trends = chart.kind.has_trendlines() && chart.shown_data_set().is_none();
         self.trend.set_visible(trends);
         self.trend.set_selected(trend_index(style.trend.as_ref()));
         let order = match style.trend.as_ref().map(|t| t.kind) {

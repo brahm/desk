@@ -6,7 +6,7 @@
 
 use std::f32::consts::PI;
 
-use desk_table::Color;
+use desk_table::{Color, Num};
 
 use crate::model::{
     Chart, ChartKind, DataSetName, ErrorDirection, LabelPosition, Lighting, NumberStyle, Scale,
@@ -145,7 +145,11 @@ impl Controls {
         if inside(self.next) {
             return Some((self.shown + 1).min(last));
         }
-        let slider = self.slider.filter(|r| inside(*r))?;
+        // The knob stands out of the ends of the slider by its radius.
+        let slider = self.slider.filter(|r| {
+            let k = r.3 * 0.35;
+            inside((r.0 - k, r.1, r.2 + 2.0 * k, r.3))
+        })?;
         let part = if slider.2 > 0.0 {
             ((x - slider.0) / slider.2).clamp(0.0, 1.0)
         } else {
@@ -572,6 +576,7 @@ pub fn draw(
     let shown = chart.shown_data_set();
     let one = shown.map(|c| {
         let mut one = chart.data_set(c);
+        data_set_errors(&mut one, chart, c);
         // Its name shows big under the plot rather than on the axis.
         if chart
             .interactive
@@ -625,6 +630,68 @@ pub fn draw(
         }
     }
     cx.out
+}
+
+/// The error bars of a data set of an interactive chart, as long as
+/// those of the whole chart at it (W141): of a standard deviation of all
+/// the data sets, of their custom amount at it. Trendlines, of a single
+/// value, are left out.
+fn data_set_errors(one: &mut Chart, full: &Chart, c: usize) {
+    use crate::model::ErrorAmount;
+    let fixed = |amount: &ErrorAmount, values: &[f64], i: usize| {
+        let (p, m) = stats::error_lengths(amount, values)
+            .get(i)
+            .copied()
+            .unwrap_or((0.0, 0.0));
+        ErrorAmount::Custom(vec![(Num(p), Num(m))].into())
+    };
+    for style in &mut one.series {
+        style.trend = None;
+    }
+    if full.kind.has_x_values() {
+        let points = chart_points(full);
+        for (p, ps) in full.point_series().iter().enumerate() {
+            let style = full.style(ps.y);
+            let (Some(errors), Some(pts)) = (&style.errors, points.get(p)) else {
+                continue;
+            };
+            let Some(i) = pts.iter().position(|q| q.3 == c) else {
+                continue;
+            };
+            let along: Vec<f64> = pts
+                .iter()
+                .map(|q| if errors.along_x { q.0 } else { q.1 })
+                .collect();
+            let amount = fixed(&errors.amount, &along, i);
+            if let Some(e) = series_style_mut(one, ps.y).errors.as_mut() {
+                e.amount = amount;
+            }
+        }
+        return;
+    }
+    for s in 0..full.series_count() {
+        let style = full.style(s);
+        let Some(errors) = &style.errors else {
+            continue;
+        };
+        let values: Vec<f64> = (0..full.category_count())
+            .map(|k| full.value(s, k).unwrap_or(0.0))
+            .collect();
+        let amount = fixed(&errors.amount, &values, c);
+        if let Some(e) = series_style_mut(one, s).errors.as_mut() {
+            e.amount = amount;
+        }
+    }
+}
+
+/// The look of a series of a chart being changed, made if the chart had
+/// none for it.
+fn series_style_mut(chart: &mut Chart, s: usize) -> &mut SeriesStyle {
+    while chart.series.len() <= s {
+        let next = chart.style(chart.series.len());
+        chart.series.push(next);
+    }
+    &mut chart.series[s]
 }
 
 /// The slider and the buttons of an interactive chart along the bottom
@@ -3078,6 +3145,75 @@ mod tests {
         let largest = d.hits.iter().find(|h| h.category.is_some()).unwrap();
         let ratio = hits[0].rect.2 / largest.rect.2;
         assert!((ratio - (30.0f32 / 45.0).sqrt()).abs() < 0.01, "{ratio}");
+        // Review of #281: the knob at the last data set takes a press
+        // past the end of the slider.
+        let mut chart = Chart::new(ChartKind::Column);
+        chart.interactive = Some(Interactive {
+            shown: 3,
+            ..Interactive::default()
+        });
+        let controls = draw(&chart, 300.0, 200.0, &rough_width, ',', '.')
+            .controls
+            .unwrap();
+        let slider = controls.slider.unwrap();
+        let edge = slider.0 + slider.2 + slider.3 * 0.3;
+        assert_eq!(controls.press(edge, slider.1 + slider.3 / 2.0), Some(3));
+        assert!(edge < controls.next.0);
+        // Error bars are those of all the data sets at the one shown;
+        // trendlines are left out.
+        let custom = ErrorAmount::Custom(
+            (1..=4)
+                .map(|i| (Num(f64::from(i)), Num(f64::from(i))))
+                .collect(),
+        );
+        chart.series[0].errors = Some(ErrorBars {
+            direction: ErrorDirection::Both,
+            amount: custom,
+            along_x: false,
+        });
+        chart.series[1].errors = Some(ErrorBars {
+            direction: ErrorDirection::Both,
+            amount: ErrorAmount::StandardDeviation(Num(1.0)),
+            along_x: false,
+        });
+        chart.series[1].trend = Some(Trendline {
+            kind: TrendKind::Linear,
+            show_equation: false,
+            show_r_squared: false,
+            label: String::new(),
+            color: None,
+        });
+        let mut one = chart.data_set(2);
+        data_set_errors(&mut one, &chart, 2);
+        let amount = |one: &Chart, s: usize| one.series[s].errors.as_ref().unwrap().amount.clone();
+        assert_eq!(
+            amount(&one, 0),
+            ErrorAmount::Custom(vec![(Num(3.0), Num(3.0))].into())
+        );
+        let sd = stats::error_lengths(
+            &ErrorAmount::StandardDeviation(Num(1.0)),
+            &[55.0, 43.0, 70.0, 58.0],
+        )[0];
+        assert!(sd.0 > 1.0);
+        assert_eq!(
+            amount(&one, 1),
+            ErrorAmount::Custom(vec![(Num(sd.0), Num(sd.1))].into())
+        );
+        assert!(one.series[1].trend.is_none());
+        // Of a scatter, the error bars of its point at the data set.
+        let mut scatter = Chart::new(ChartKind::Scatter);
+        scatter.interactive = Some(Interactive::default());
+        scatter.series[1].errors = Some(ErrorBars {
+            direction: ErrorDirection::Both,
+            amount: ErrorAmount::Custom((1..=4).map(|i| (Num(f64::from(i)), Num(0.0))).collect()),
+            along_x: false,
+        });
+        let mut one = scatter.data_set(1);
+        data_set_errors(&mut one, &scatter, 1);
+        assert_eq!(
+            amount(&one, 1),
+            ErrorAmount::Custom(vec![(Num(2.0), Num(0.0))].into())
+        );
         // The reference lines of a data set are of its values.
         let mut chart = Chart::new(ChartKind::Column);
         chart.interactive = Some(Interactive::default());

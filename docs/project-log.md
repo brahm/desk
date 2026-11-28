@@ -3561,7 +3561,9 @@ paragraph, and objects on a second page.
   another data set, as a change that can be undone. The Chart tab has an
   Interactive Chart group with the switch, Controls, Data Set Name and
   Data Set; Data Set also reaches every data set from the keyboard.
-  Reference lines are of the data set shown.
+  Reference lines are of the data set shown; error bars are as long as
+  those of all the data sets at it; trendlines, of one value, are not
+  drawn, and the Series tab does not offer them.
 - Not done here: whether a data set of an interactive scatter or bubble
   is also a category was not seen on the Mac. It goes to the validation
   of step 13 of W4. Dragging the knob of the slider is not done either:
