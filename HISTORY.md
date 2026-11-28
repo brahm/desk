@@ -11,7 +11,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 * Added: the Axis tab sets the x axis of scatter and bubble charts and
   the second axis of 2-axis charts, with axis lines, tick marks, minor
   gridlines, prefixes and suffixes; 3D charts take Rotation X and Y,
-  and 3D objects roll about a third axis (#PR).
+  and 3D objects roll about a third axis (#283).
 * Added: Chart Font formats the text of a whole chart, or of its title,
   legend, axes or the labels of one series alone (#282).
 * Added: interactive column, bar, scatter and bubble charts, which step
