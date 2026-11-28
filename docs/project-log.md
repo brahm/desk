@@ -3641,6 +3641,28 @@ paragraph, and objects on a second page.
   of any program into the cell (docs/odf-extensions.md).
 - Nothing was moved to another phase.
 
+### 28 November: U3D, the other 3D of PDF (step 11 of W4, #285)
+
+- The last reader of D-033. A U3D (ECMA-363), from a PDF or from
+  Microsoft Office, is turned into a GLB when it is inserted, as OBJ, FBX
+  and PRC are; the owner chose to write it in W4 rather than move it.
+- Its blocks are read through the arithmetic decoder of the standard,
+  and its meshes of continuous level of detail are rebuilt at their full
+  detail: the base mesh in plain numbers and the progression that splits
+  one position at a time, with the colors of the corners and the first
+  layer of texture coordinates. Each model is drawn once in each of its
+  parents, in the colors and textures of the shaders that its shading
+  modifier names. The normals are made from the faces.
+- The decoder of reference of the standard, Intel's sample software
+  under Apache 2.0, was read in the session only to follow the algorithm;
+  nothing of it is in the repository. The test files are made by
+  `tests/data/u3d/make_u3d.py`: one by the standard in plain values, and
+  three by the U3D export of MeshLab through PyMeshLab, each compared
+  triangle by triangle with the OBJ it came from.
+- Moved to W5 (B-090): the normals that the file gives, its points and
+  lines, the files it names, TIFF pictures, the texture layers after the
+  first and animation.
+
 ## Decisions, with their reasons and consequences
 
 Ids `D-nnn` and `R-nnn` are those of [decisions.md](decisions.md).
