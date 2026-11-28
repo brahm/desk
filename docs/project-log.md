@@ -3546,6 +3546,29 @@ paragraph, and objects on a second page.
   an older file has none. The ODF chart that other programs draw has no
   reference lines.
 
+### 28 November: interactive charts (step 12 of W4, #281)
+
+- Insert > Chart has an Interactive section with Column, Bar, Scatter
+  and Bubble, as Pages 15.4 has. An interactive chart shows one data set
+  at a time. A data set is a category of the data, a row of years or of
+  months: that is what the session on the Mac saw ("the rows: April,
+  May…, each a set of bars"), and the pie already takes its first data
+  set the same way. The axes span every data set, and bubbles keep the
+  scale of all of them, so that the chart does not jump as it steps.
+- Under the chart there are a slider between two buttons, or the
+  buttons alone, and the name of the data set in large type, below or
+  above them, or no name. A press on a button or on the slider shows
+  another data set, as a change that can be undone. The Chart tab has an
+  Interactive Chart group with the switch, Controls, Data Set Name and
+  Data Set; Data Set also reaches every data set from the keyboard.
+  Reference lines are of the data set shown.
+- Not done here: whether a data set of an interactive scatter or bubble
+  is also a category was not seen on the Mac. It goes to the validation
+  of step 13 of W4. Dragging the knob of the slider is not done either:
+  a press on the slider jumps to the nearest data set.
+- `desk:chart` keeps the interactive chart. The ODF chart that other
+  programs draw is a static chart with every data set.
+
 ## Decisions, with their reasons and consequences
 
 Ids `D-nnn` and `R-nnn` are those of [decisions.md](decisions.md).
