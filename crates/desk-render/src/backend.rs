@@ -73,6 +73,9 @@ pub struct Painter {
     scenes: Vec<(std::sync::Arc<[u8]>, Option<SharedScene>)>,
     /// The 3D models drawn so far, by the file, the turn and the pixels.
     models: Vec<(ModelKey, cairo::ImageSurface)>,
+    /// The most pixels a point that pictures are drawn with, none for as
+    /// many as they have: the Image Quality of a PDF (EXP-05, W173).
+    image_resolution: Option<f64>,
 }
 
 /// A scene of a 3D model, read once and shared.
@@ -112,7 +115,16 @@ impl Painter {
             svgs: Vec::new(),
             scenes: Vec::new(),
             models: Vec::new(),
+            image_resolution: None,
         })
+    }
+
+    /// Draws pictures with at most `pixels` a point of the page, or with
+    /// all of theirs when none, as the Image Quality of the PDF export
+    /// chooses (EXP-05): a picture with more is made smaller first, which
+    /// makes the PDF smaller. Vector pictures stay as they are.
+    pub fn set_image_resolution(&mut self, pixels: Option<f64>) {
+        self.image_resolution = pixels.filter(|p| *p > 0.0);
     }
 
     /// The scene of a 3D model, read once.
@@ -435,6 +447,7 @@ impl Painter {
                     let Some(surface) = self.picture(picture) else {
                         continue;
                     };
+                    let surface = self.limited(cr, surface, (*width, *height));
                     cr.save()?;
                     cr.translate(f64::from(*x), f64::from(*y));
                     cr.scale(
@@ -590,6 +603,7 @@ impl Painter {
                     else {
                         continue;
                     };
+                    let surface = self.limited(cr, surface, (rect.2, rect.3));
                     paint_surface(cr, &surface, *rect)?;
                 }
                 Item::ClippedTo { path, items } => {
@@ -745,6 +759,50 @@ impl Painter {
         cr.mask_surface(&mask, 0.0, 0.0)?;
         cr.restore()?;
         Ok(())
+    }
+
+    /// A picture drawn into `size` points, with no more pixels than the
+    /// image resolution allows on the page there: the same picture when it
+    /// has no more, or when no resolution is set.
+    fn limited(
+        &self,
+        cr: &Context,
+        surface: cairo::ImageSurface,
+        size: (f32, f32),
+    ) -> cairo::ImageSurface {
+        let Some(pixels) = self.image_resolution else {
+            return surface;
+        };
+        // The size on the page, through the scale of the groups around.
+        let along = |dx: f64, dy: f64| {
+            cr.user_to_device_distance(dx, dy)
+                .map_or(dx.abs() + dy.abs(), |(a, b)| a.hypot(b))
+        };
+        let width = (along(f64::from(size.0), 0.0) * pixels).ceil().max(1.0);
+        let height = (along(0.0, f64::from(size.1)) * pixels).ceil().max(1.0);
+        if width >= f64::from(surface.width()) && height >= f64::from(surface.height()) {
+            return surface;
+        }
+        let (w, h) = (
+            (width as i32).min(surface.width()),
+            (height as i32).min(surface.height()),
+        );
+        let Ok(smaller) = cairo::ImageSurface::create(surface.format(), w, h) else {
+            return surface;
+        };
+        let drawn = Context::new(&smaller).and_then(|small| {
+            small.scale(
+                f64::from(w) / f64::from(surface.width().max(1)),
+                f64::from(h) / f64::from(surface.height().max(1)),
+            );
+            small.set_source_surface(&surface, 0.0, 0.0)?;
+            small.source().set_filter(cairo::Filter::Best);
+            small.paint()
+        });
+        if drawn.is_err() {
+            return surface;
+        }
+        smaller
     }
 
     /// Writes pages as a PDF file, with the document information.

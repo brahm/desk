@@ -31,10 +31,10 @@ W027	3.2 Documents, templates and files	Lock document	Different	15.4	D-001	In	Mi
 W028	3.2 Documents, templates and files	Document information (author, title, keywords, comments)	Only '09	'09, in the form of the 15	D-002	In	Done	-	done	Document information in the Inspector (DOC-19)
 W029	3.2 Documents, templates and files	Reduce file size	Different	15.4	D-001	In	Partial	-	W5	Reduce images and media like the '09 (OBJ-05, OBJ-20); the video options of the 15 (H.264/HEVC, quality) are missing
 W030	3.2 Documents, templates and files	Open formats	Different	15.4, plus what the '09 did	D-001, D-003	In	Partial	the target changed	W5	Opens ODT and Pages '09 (DOC-03, DOC-22); Word, RTF, plain text and AppleWorks belong to phase 10
-W031	3.2 Documents, templates and files	Export	Different	15.4	D-001	In	Partial	D-019	W5	D-019: only ODF, Microsoft Office, PDF and EPUB. Only PDF from the command line (desk-convert); exporting PDF, Word, RTF, plain text and images from the window belongs to phase 10
+W031	3.2 Documents, templates and files	Export	Different	15.4	D-001	In	Partial	D-019	W5	D-019: only ODF, Microsoft Office, PDF and EPUB. Export To > PDF from the window since W5 step 3; Word and EPUB come later in W5
 W032	3.2 Documents, templates and files	ePub	Different	15.4	D-001	In	Missing	-	W5	Reflowable and fixed EPUB (phase 10)
 W033	3.2 Documents, templates and files	Publish to Apple Books 🌐	Only 15	15.4	D-001	Out: AI, online or paid (D-004)	Out of scope	-	-	Publish to Apple Books (online)
-W034	3.2 Documents, templates and files	Print	Different	15.4	D-001	In	Missing	-	W5	Print with range, comments and backgrounds (EXP-03, phase 10)
+W034	3.2 Documents, templates and files	Print	Different	15.4	D-001	In	Done	-	W5	File > Print with the print dialog of GNOME, on the paper of the document, with Print comments and Print page backgrounds in a tab of its own (EXP-03, EXP-04; W5 step 3)
 W035	3.2 Documents, templates and files	Envelopes	Equal	Equal in both	-	In	Missing	-	W5	Envelope templates (phase 9)
 W036	3.2 Documents, templates and files	Send 🌐 (in both)	Different	15.4	D-001	Out: AI, online or paid (D-004)	Out of scope	-	-	Send by Mail/Messages/AirDrop (online)
 W037	3.2 Documents, templates and files	Recent files	Equal	Equal in both	-	In	Done	-	done	Open Recent through the GTK RecentManager
@@ -173,5 +173,5 @@ W169	File compatibility (D-010, D-019)	Open current iWork files	-	Project decisi
 W170	File compatibility (D-010, D-019)	Open current Microsoft Office files	-	Project decision	D-010	In	Missing	-	W5	-
 W171	File compatibility (D-010, D-019)	Save ODF with the Desk extensions	-	Project decision	D-009	In	Done	-	done	-
 W172	File compatibility (D-010, D-019)	Export to Microsoft Office	-	Project decision	D-019	In	Missing	-	W5	-
-W173	File compatibility (D-010, D-019)	Export PDF	-	Project decision	D-019	In	Partial	-	W5	-
+W173	File compatibility (D-010, D-019)	Export PDF	-	Project decision	D-019	In	Partial	-	W5	Export To > PDF with Image Quality and Include comments (W5 step 3); the password, and the links and outline of the PDF, come later in W5
 W174	File compatibility (D-010, D-019)	Export EPUB	-	Project decision	D-019	In	Missing	-	W5	-

@@ -251,7 +251,7 @@ thread_local! {
 }
 
 /// The actions that need a document.
-const DOCUMENT_ACTIONS: [&str; 98] = [
+const DOCUMENT_ACTIONS: [&str; 100] = [
     "outline",
     "screen-view",
     "text-size",
@@ -274,6 +274,8 @@ const DOCUMENT_ACTIONS: [&str; 98] = [
     "save-as",
     "save-copy",
     "save-final",
+    "export-pdf",
+    "print",
     "duplicate",
     "fullscreen",
     "select-all",
@@ -1917,6 +1919,68 @@ impl DocumentWindow {
         });
     }
 
+    /// Asks how and where to export the document as a PDF, and writes it
+    /// there (W031, W173, EXP-05).
+    fn export_pdf(self: &Rc<Self>) {
+        let Some(editor) = self.editor() else { return };
+        let has_comments = !editor.document().comments().is_empty();
+        let folder = self
+            .path
+            .borrow()
+            .as_deref()
+            .and_then(Path::parent)
+            .map(Path::to_owned);
+        let stem = self.stem();
+        let weak = Rc::downgrade(self);
+        crate::export::ask_pdf(
+            self.window().upcast_ref(),
+            has_comments,
+            folder.as_deref(),
+            &stem,
+            move |options, path| {
+                let Some(this) = weak.upgrade() else { return };
+                let Some(editor) = this.editor() else { return };
+                let written = crate::export::pdf_bytes(&editor, options)
+                    .and_then(|bytes| std::fs::write(&path, bytes).map_err(|e| e.to_string()));
+                match written {
+                    Ok(()) => this.toasts.add_toast(adw::Toast::new(
+                        &tr("Exported {name}").replace("{name}", &display_name(&path)),
+                    )),
+                    Err(error) => this.alert(
+                        &tr("Cannot export {name}").replace("{name}", &display_name(&path)),
+                        &error,
+                    ),
+                }
+            },
+        );
+    }
+
+    /// Prints the document with the print dialog of GNOME (W034,
+    /// EXP-03).
+    fn print(self: &Rc<Self>) {
+        let Some(editor) = self.editor() else { return };
+        let weak = Rc::downgrade(self);
+        let name = self.name.borrow().clone();
+        crate::export::print(self.window().upcast_ref(), &editor, &name, move |error| {
+            if let Some(this) = weak.upgrade() {
+                this.alert(&tr("Cannot print the document"), &error);
+            }
+        });
+    }
+
+    /// The name of the document without its extension, for the files
+    /// made from it.
+    fn stem(&self) -> String {
+        self.path
+            .borrow()
+            .as_deref()
+            .and_then(Path::file_stem)
+            .map_or_else(
+                || self.name.borrow().clone(),
+                |s| s.to_string_lossy().into_owned(),
+            )
+    }
+
     /// Writes the recovery draft of the document, when it has changes
     /// that are not saved nor in the draft yet.
     fn keep_draft(&self) {
@@ -2945,7 +3009,7 @@ impl DocumentWindow {
     }
 
     fn add_actions(self: &Rc<Self>) {
-        let simple: [(&str, WindowAction); 14] = [
+        let simple: [(&str, WindowAction); 16] = [
             ("warnings", |this| this.show_warnings()),
             // Edit in the table of contents of the sidebar: the styles it
             // lists are in the Document tab of the Inspector (W011).
@@ -2959,6 +3023,8 @@ impl DocumentWindow {
             ("save-as", |this| this.save_as(|_| {})),
             ("save-copy", Self::save_copy),
             ("save-final", Self::save_final),
+            ("export-pdf", Self::export_pdf),
+            ("print", Self::print),
             ("duplicate", |this| this.duplicate()),
             ("revert", Self::revert),
             ("properties", |this| {

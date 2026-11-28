@@ -195,6 +195,10 @@ pub(super) fn main_menu(info: AppInfo, opens: bool, view: &gio::Menu) -> gio::Me
         let save = gio::Menu::new();
         save.append(Some(&tr("Save _As…")), Some("win.save-as"));
         save.append(Some(&tr("_Browse Versions…")), Some("win.versions"));
+        let export = gio::Menu::new();
+        export.append(Some(&tr("_PDF…")), Some("win.export-pdf"));
+        save.append_submenu(Some(&tr("_Export To")), &export);
+        save.append(Some(&tr("_Print…")), Some("win.print"));
         save.append(
             Some(&tr("_Language and Region…")),
             Some("win.language-region"),

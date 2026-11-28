@@ -28,6 +28,7 @@ mod backend;
 mod brush;
 mod contour;
 mod display;
+mod print;
 
 /// The Cairo bindings, for painting on a context of one's own.
 pub use cairo;
@@ -41,3 +42,4 @@ pub use contour::{object_contour, object_contours, trace_contour};
 pub use display::{
     DisplayList, Item, Paint, PathOp, PathStroke, PlacedGlyph, drawing_items, shape_path,
 };
+pub use print::{MarkKind, PrintOptions, Printed, PrintedBar, PrintedComment, PrintedMark, sheets};
