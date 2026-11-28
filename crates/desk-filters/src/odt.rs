@@ -35,7 +35,7 @@ use crate::sections;
 mod changes;
 mod comments;
 pub(crate) mod objects;
-mod tables;
+pub(crate) mod tables;
 
 /// The ODF name of the default paragraph style.
 const DEFAULT_STYLE: &str = "Standard";
@@ -55,6 +55,8 @@ pub enum FilterError {
     Odf(odf::OdfError),
     /// The iWork document could not be read.
     Iwork(desk_iwork::IworkError),
+    /// The Word document could not be written.
+    Ooxml(desk_ooxml::OoxmlError),
     /// The document could not be built.
     Model(ModelError),
 }
@@ -64,6 +66,7 @@ impl fmt::Display for FilterError {
         match self {
             Self::Odf(error) => error.fmt(f),
             Self::Iwork(error) => error.fmt(f),
+            Self::Ooxml(error) => error.fmt(f),
             Self::Model(error) => write!(f, "the document could not be built: {error:?}"),
         }
     }
@@ -80,6 +83,12 @@ impl From<odf::OdfError> for FilterError {
 impl From<desk_iwork::IworkError> for FilterError {
     fn from(error: desk_iwork::IworkError) -> Self {
         Self::Iwork(error)
+    }
+}
+
+impl From<desk_ooxml::OoxmlError> for FilterError {
+    fn from(error: desk_ooxml::OoxmlError) -> Self {
+        Self::Ooxml(error)
     }
 }
 

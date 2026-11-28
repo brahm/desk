@@ -1,0 +1,361 @@
+// SPDX-FileCopyrightText: 2026 Desk contributors
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+//! W172 and EXP-06: documents of Desk written as Word documents, with
+//! their styles, lists, notes, comments, changes, fields, tables and
+//! pictures.
+
+use std::io::{Cursor, Read, Write};
+
+use desk_filters::{DocxExtras, read_odt, write_docx};
+use desk_model::{Document, Frame, Object, ObjectKind, Picture, Position};
+
+fn odt(content: &str) -> Vec<u8> {
+    let mut bytes = Vec::new();
+    {
+        let mut zip = zip::ZipWriter::new(Cursor::new(&mut bytes));
+        let stored = zip::write::SimpleFileOptions::default()
+            .compression_method(zip::CompressionMethod::Stored);
+        zip.start_file("mimetype", stored).unwrap();
+        zip.write_all(b"application/vnd.oasis.opendocument.text")
+            .unwrap();
+        zip.start_file("content.xml", stored).unwrap();
+        zip.write_all(content.as_bytes()).unwrap();
+        zip.finish().unwrap();
+    }
+    bytes
+}
+
+const HEAD: &str = r##"<?xml version="1.0" encoding="UTF-8"?>
+<office:document-content xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" xmlns:fo="urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:draw="urn:oasis:names:tc:opendocument:xmlns:drawing:1.0" xmlns:svg="urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0" xmlns:table="urn:oasis:names:tc:opendocument:xmlns:table:1.0" xmlns:xlink="http://www.w3.org/1999/xlink" office:version="1.3">
+<office:automatic-styles>
+<style:style style:name="B" style:family="text"><style:text-properties fo:font-weight="bold" fo:color="#c00000"/></style:style>
+<style:style style:name="C" style:family="paragraph"><style:paragraph-properties fo:text-align="center"/></style:style>
+<text:list-style style:name="L1">
+<text:list-level-style-number text:level="1" style:num-suffix="." style:num-format="1">
+<style:list-level-properties text:list-level-position-and-space-mode="label-alignment">
+<style:list-level-label-alignment text:label-followed-by="listtab" fo:text-indent="-0.25in" fo:margin-left="0.5in"/>
+</style:list-level-properties>
+</text:list-level-style-number>
+</text:list-style>
+</office:automatic-styles>
+<office:body><office:text>"##;
+const TAIL: &str = "</office:text></office:body></office:document-content>";
+
+/// The parts of a package, by name.
+fn parts(bytes: &[u8]) -> Vec<(String, String)> {
+    let mut zip = zip::ZipArchive::new(Cursor::new(bytes)).unwrap();
+    let mut out = Vec::new();
+    for i in 0..zip.len() {
+        let mut file = zip.by_index(i).unwrap();
+        let mut data = Vec::new();
+        file.read_to_end(&mut data).unwrap();
+        let name = file.name().unwrap().to_string();
+        out.push((name, String::from_utf8_lossy(&data).into_owned()));
+    }
+    out
+}
+
+fn part<'a>(parts: &'a [(String, String)], name: &str) -> &'a str {
+    &parts
+        .iter()
+        .find(|(n, _)| n == name)
+        .unwrap_or_else(|| panic!("no {name}"))
+        .1
+}
+
+/// Reads every XML part to its end, which fails when one is not well
+/// formed.
+fn well_formed(parts: &[(String, String)]) {
+    for (name, xml) in parts {
+        if !(name.ends_with(".xml") || name.ends_with(".rels")) {
+            continue;
+        }
+        let mut reader = quick_xml::Reader::from_str(xml);
+        loop {
+            match reader.read_event() {
+                Ok(quick_xml::events::Event::Eof) => break,
+                Ok(_) => {}
+                Err(error) => panic!("{name}: {error}"),
+            }
+        }
+    }
+}
+
+/// Keeps a written file when `DESK_DOCX_OUT` names a directory, to open
+/// it in Word or LibreOffice.
+fn keep(name: &str, bytes: &[u8]) {
+    if let Some(dir) = std::env::var_os("DESK_DOCX_OUT") {
+        std::fs::write(std::path::Path::new(&dir).join(name), bytes).unwrap();
+    }
+}
+
+fn written(document: &Document, name: &str) -> Vec<(String, String)> {
+    let bytes = write_docx(document, &DocxExtras::default()).unwrap();
+    keep(name, &bytes);
+    let parts = parts(&bytes);
+    well_formed(&parts);
+    parts
+}
+
+#[test]
+fn exp_06_text_styles_and_lists_go_to_word() {
+    let content = format!(
+        r#"{HEAD}<text:p text:style-name="C">A <text:span text:style-name="B">bold</text:span> title<text:tab/>tab<text:line-break/>line</text:p>
+<text:list text:style-name="L1"><text:list-item><text:p>one</text:p></text:list-item><text:list-item><text:p>two</text:p></text:list-item></text:list>
+<text:p>See <text:a xlink:href="https://example.org/a?b&amp;c">the site</text:a> and <text:bookmark-start text:name="here"/>here<text:bookmark-end text:name="here"/>.</text:p>{TAIL}"#
+    );
+    let document = read_odt(&odt(&content)).unwrap();
+    let parts = written(&document, "w172-text.docx");
+    let body = part(&parts, "word/document.xml");
+    for expected in [
+        "<w:jc w:val=\"center\"/>",
+        "<w:b/><w:bCs/><w:color w:val=\"C00000\"/>",
+        "<w:t xml:space=\"preserve\">bold</w:t>",
+        "<w:tab/>",
+        "<w:br/>",
+        "<w:numPr><w:ilvl w:val=\"0\"/><w:numId w:val=\"1\"/></w:numPr>",
+        "<w:bookmarkStart w:id=\"1\" w:name=\"here\"/>",
+        "<w:t xml:space=\"preserve\">here</w:t></w:r><w:bookmarkEnd w:id=\"1\"/>",
+    ] {
+        assert!(body.contains(expected), "{expected}\n{body}");
+    }
+    // The link, with its address among the relationships.
+    assert!(body.contains("<w:hyperlink r:id=\"rId1\"><w:r>"), "{body}");
+    let rels = part(&parts, "word/_rels/document.xml.rels");
+    assert!(rels.contains("Target=\"https://example.org/a?b&amp;c\" TargetMode=\"External\""));
+    // Both items in one list, numbered 1. and 2.
+    assert_eq!(body.matches("<w:numId w:val=\"1\"/>").count(), 2);
+    let numbering = part(&parts, "word/numbering.xml");
+    assert!(
+        numbering.contains("<w:numFmt w:val=\"decimal\"/>"),
+        "{numbering}"
+    );
+    assert!(
+        numbering.contains("<w:lvlText w:val=\"%1.\"/>"),
+        "{numbering}"
+    );
+    // The styles, with Desk's defaults, which Word's are not.
+    let styles = part(&parts, "word/styles.xml");
+    assert!(
+        styles.contains("<w:rFonts w:ascii=\"Helvetica\""),
+        "{styles}"
+    );
+    assert!(
+        styles.contains("w:default=\"1\" w:styleId=\"Normal\"")
+            || styles.contains("w:styleId=\"Normal\" w:default=\"1\""),
+        "{styles}"
+    );
+}
+
+#[test]
+fn exp_06_notes_comments_and_changes_go_to_word() {
+    let content = format!(
+        r#"{HEAD}<text:tracked-changes>
+<text:changed-region text:id="i"><text:insertion><office:change-info><dc:creator>Ana</dc:creator><dc:date>2026-11-24T13:00:00</dc:date></office:change-info></text:insertion></text:changed-region>
+<text:changed-region text:id="d"><text:deletion><office:change-info><dc:creator>Bo</dc:creator><dc:date>2026-11-24T13:05:00</dc:date></office:change-info><text:p>old</text:p></text:deletion></text:changed-region>
+</text:tracked-changes>
+<text:p>Body<text:note text:id="ftn1" text:note-class="footnote"><text:note-citation>1</text:note-citation><text:note-body><text:p>The note</text:p></text:note-body></text:note> and <text:change-start text:change-id="i"/>new<text:change-end text:change-id="i"/> <text:change text:change-id="d"/>text.</text:p>
+<text:p>Hello <office:annotation office:name="c0"><dc:creator>Ana Lima</dc:creator><dc:date>2026-11-22T09:14:00</dc:date><text:p>Look</text:p></office:annotation>world<office:annotation-end office:name="c0"/>.</text:p>{TAIL}"#
+    );
+    let mut document = read_odt(&odt(&content)).unwrap();
+    // A reply to the comment.
+    let comment = document.comments().iter().next().unwrap().clone();
+    document
+        .transact("Reply", |edit| {
+            edit.set_comment(
+                comment.id,
+                Some(desk_model::Comment {
+                    replies: vec![desk_model::Reply {
+                        author: "Bo".into(),
+                        date: Some("2026-11-22T10:00:00".into()),
+                        text: "Done".into(),
+                    }]
+                    .into(),
+                    ..comment.clone()
+                }),
+            )
+        })
+        .unwrap();
+    let parts = written(&document, "w172-review.docx");
+    let body = part(&parts, "word/document.xml");
+    for expected in [
+        "<w:footnoteReference w:id=\"1\"/>",
+        "w:author=\"Ana\" w:date=\"2026-11-24T13:00:00\"><w:r><w:t xml:space=\"preserve\">new</w:t>",
+        "w:author=\"Bo\" w:date=\"2026-11-24T13:05:00\"><w:r><w:delText xml:space=\"preserve\">old</w:delText>",
+        "<w:commentRangeStart w:id=\"1\"/><w:commentRangeStart w:id=\"2\"/>",
+        "<w:commentRangeEnd w:id=\"1\"/><w:r><w:commentReference w:id=\"1\"/></w:r>",
+    ] {
+        assert!(body.contains(expected), "{expected}\n{body}");
+    }
+    let notes = part(&parts, "word/footnotes.xml");
+    assert!(notes.contains("<w:footnoteRef/>"), "{notes}");
+    assert!(notes.contains("The note"), "{notes}");
+    let comments = part(&parts, "word/comments.xml");
+    assert!(
+        comments.contains("w:author=\"Ana Lima\" w:initials=\"AL\" w:date=\"2026-11-22T09:14:00\""),
+        "{comments}"
+    );
+    assert!(comments.contains("Done"), "{comments}");
+    let extended = part(&parts, "word/commentsExtended.xml");
+    assert!(
+        extended.contains("w15:paraIdParent=\"00000001\""),
+        "{extended}"
+    );
+}
+
+#[test]
+fn exp_06_fields_headers_and_sections_go_to_word() {
+    use desk_model::{CharAttrs, Field, MarginKind, MarginPages, MarginPlace, Paragraph, Run};
+    let mut document = Document::new_word_processing();
+    document
+        .transact("Footer", |edit| {
+            let start = edit.document().start();
+            edit.insert_text(start, "Text")?;
+            let style = edit.document().styles().default_paragraph();
+            let id = edit.new_id();
+            let page = Run::with_attrs(
+                &desk_model::FIELD_CHARACTER.to_string(),
+                None,
+                CharAttrs {
+                    field: Some(Some(Field::PAGE_NUMBER)),
+                    ..CharAttrs::default()
+                },
+            );
+            let paragraph =
+                Paragraph::from_runs(id, style, Default::default(), [Run::new("Page "), page])?;
+            edit.set_header_footer(
+                MarginPlace::new(MarginKind::Footer, MarginPages::Default),
+                vec![paragraph],
+            )
+        })
+        .unwrap();
+    let parts = written(&document, "w172-fields.docx");
+    let body = part(&parts, "word/document.xml");
+    assert!(
+        body.contains("<w:footerReference w:type=\"default\""),
+        "{body}"
+    );
+    assert!(body.contains("<w:pgSz w:w=\""), "{body}");
+    let footer = parts
+        .iter()
+        .find(|(n, _)| n.starts_with("word/footer"))
+        .map(|(_, x)| x.as_str())
+        .unwrap();
+    assert!(
+        footer.contains("<w:fldSimple w:instr=\" PAGE \">"),
+        "{footer}"
+    );
+    assert!(footer.contains("Page "), "{footer}");
+}
+
+#[test]
+fn exp_06_tables_and_pictures_go_to_word() {
+    let content = format!(
+        r#"{HEAD}<text:p>Before</text:p>
+<table:table table:name="T"><table:table-column table:number-columns-repeated="2"/><table:table-row><table:table-cell table:number-columns-spanned="2"><text:p>Both</text:p></table:table-cell><table:covered-table-cell/></table:table-row><table:table-row><table:table-cell><text:p>A</text:p></table:table-cell><table:table-cell><text:p>B</text:p></table:table-cell></table:table-row></table:table>
+<text:p>After</text:p>{TAIL}"#
+    );
+    let mut document = read_odt(&odt(&content)).unwrap();
+    // A PNG picture in the line of the text.
+    let png = {
+        let mut out = Vec::new();
+        let mut encoder = png::Encoder::new(&mut out, 2, 2);
+        encoder.set_color(png::ColorType::Rgb);
+        encoder.set_depth(png::BitDepth::Eight);
+        encoder
+            .write_header()
+            .unwrap()
+            .write_image_data(&[255; 12])
+            .unwrap();
+        out
+    };
+    document
+        .transact("Picture", |edit| {
+            let start = edit.document().start();
+            let object = Object::new(
+                edit.new_id(),
+                ObjectKind::Image(Picture::from_png(png.clone()).unwrap()),
+                Frame::from_pt(0.0, 0.0, 72.0, 36.0),
+            );
+            edit.insert_object_in_text(Position::new(start.paragraph, 6), object)
+                .map(|_| ())
+        })
+        .unwrap();
+    let parts = written(&document, "w172-objects.docx");
+    let body = part(&parts, "word/document.xml");
+    assert!(body.contains("<w:tbl>"), "{body}");
+    assert!(body.contains("<w:gridSpan w:val=\"2\"/>"), "{body}");
+    assert!(body.contains(">Both<"), "{body}");
+    // The table between the paragraphs around it.
+    let (before, after) = (
+        body.find(">Before<").unwrap(),
+        body.find(">After<").unwrap(),
+    );
+    let table = body.find("<w:tbl>").unwrap();
+    assert!(before < table && table < after);
+    assert!(body.contains("<wp:inline"), "{body}");
+    assert!(
+        body.contains("<wp:extent cx=\"914400\" cy=\"457200\"/>"),
+        "{body}"
+    );
+    assert!(parts.iter().any(|(n, _)| n == "word/media/image1.png"));
+}
+
+#[test]
+fn exp_06_an_object_word_cannot_hold_goes_as_its_picture() {
+    use desk_model::Shape;
+    let mut document = Document::new_word_processing();
+    let id = document
+        .transact("Shape", |edit| {
+            let start = edit.document().start();
+            edit.insert_text(start, "Text")?;
+            let object = Object::new(
+                edit.new_id(),
+                ObjectKind::Shape(Shape::Rectangle),
+                Frame::from_pt(100.0, 200.0, 50.0, 50.0),
+            );
+            let id = object.id;
+            edit.add_object(object)?;
+            Ok(id)
+        })
+        .unwrap()
+        .0;
+    let asked = std::cell::Cell::new(None);
+    let picture = |object| {
+        asked.set(Some(object));
+        Some(b"\x89PNG drawn".to_vec())
+    };
+    let bytes = write_docx(
+        &document,
+        &DocxExtras {
+            picture: &picture,
+            page_starts: &[],
+        },
+    )
+    .unwrap();
+    assert_eq!(asked.get(), Some(id));
+    let parts = parts(&bytes);
+    let body = part(&parts, "word/document.xml");
+    // Fixed on the first page, where it was, the text around it.
+    assert!(
+        body.contains("<wp:positionH relativeFrom=\"page\"><wp:posOffset>1270000</wp:posOffset>"),
+        "{body}"
+    );
+    assert!(
+        body.contains("<wp:wrapSquare wrapText=\"bothSides\"/>"),
+        "{body}"
+    );
+    assert_eq!(part(&parts, "word/media/image1.png"), "\u{fffd}PNG drawn");
+    // Without a picture, it is left out.
+    let parts = written(&document, "w172-shape.docx");
+    assert!(!part(&parts, "word/document.xml").contains("<w:drawing>"));
+}
+
+#[test]
+fn exp_06_a_new_document_is_a_word_document() {
+    let parts = written(&Document::new_word_processing(), "w172-empty.docx");
+    let types = part(&parts, "[Content_Types].xml");
+    assert!(types.contains("wordprocessingml.document.main+xml"));
+    assert!(part(&parts, "word/document.xml").contains("<w:body><w:p>"));
+}

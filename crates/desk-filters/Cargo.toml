@@ -21,12 +21,14 @@ desk-iwork.workspace = true
 desk-3d.workspace = true
 desk-model.workspace = true
 desk-odf.workspace = true
+desk-ooxml.workspace = true
 desk-table.workspace = true
 png.workspace = true
 serde_json.workspace = true
 tiff.workspace = true
 
 [dev-dependencies]
+quick-xml.workspace = true
 zip.workspace = true
 
 [lints]

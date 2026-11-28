@@ -251,7 +251,7 @@ thread_local! {
 }
 
 /// The actions that need a document.
-const DOCUMENT_ACTIONS: [&str; 100] = [
+const DOCUMENT_ACTIONS: [&str; 101] = [
     "outline",
     "screen-view",
     "text-size",
@@ -275,6 +275,7 @@ const DOCUMENT_ACTIONS: [&str; 100] = [
     "save-copy",
     "save-final",
     "export-pdf",
+    "export-word",
     "print",
     "duplicate",
     "fullscreen",
@@ -1570,6 +1571,11 @@ impl DocumentWindow {
                 self.enable(action, has_document);
             }
         }
+        // Only an app that writes Word documents exports to Word.
+        self.enable(
+            "export-word",
+            has_document && self.opener.is_some_and(|o| o.word.is_some()),
+        );
         // Paste Style is off until a style is copied, as in Pages.
         let copied = COPIED_STYLE.with(|c| c.borrow().is_some());
         self.enable("paste-style", has_document && copied);
@@ -1941,6 +1947,42 @@ impl DocumentWindow {
                 let Some(this) = weak.upgrade() else { return };
                 let Some(editor) = this.editor() else { return };
                 let written = crate::export::pdf_bytes(&editor, options)
+                    .and_then(|bytes| std::fs::write(&path, bytes).map_err(|e| e.to_string()));
+                match written {
+                    Ok(()) => this.toasts.add_toast(adw::Toast::new(
+                        &tr("Exported {name}").replace("{name}", &display_name(&path)),
+                    )),
+                    Err(error) => this.alert(
+                        &tr("Cannot export {name}").replace("{name}", &display_name(&path)),
+                        &error,
+                    ),
+                }
+            },
+        );
+    }
+
+    /// Exports the document as a Word document (W172, EXP-06).
+    fn export_word(self: &Rc<Self>) {
+        let Some(write) = self.opener.and_then(|o| o.word) else {
+            return;
+        };
+        let folder = self
+            .path
+            .borrow()
+            .as_deref()
+            .and_then(Path::parent)
+            .map(Path::to_owned);
+        let stem = self.stem();
+        let weak = Rc::downgrade(self);
+        crate::export::ask_file(
+            self.window().upcast_ref(),
+            crate::export::WORD,
+            folder.as_deref(),
+            &stem,
+            move |path| {
+                let Some(this) = weak.upgrade() else { return };
+                let Some(editor) = this.editor() else { return };
+                let written = crate::export::docx_bytes(&editor, write)
                     .and_then(|bytes| std::fs::write(&path, bytes).map_err(|e| e.to_string()));
                 match written {
                     Ok(()) => this.toasts.add_toast(adw::Toast::new(
@@ -3009,7 +3051,7 @@ impl DocumentWindow {
     }
 
     fn add_actions(self: &Rc<Self>) {
-        let simple: [(&str, WindowAction); 16] = [
+        let simple: [(&str, WindowAction); 17] = [
             ("warnings", |this| this.show_warnings()),
             // Edit in the table of contents of the sidebar: the styles it
             // lists are in the Document tab of the Inspector (W011).
@@ -3024,6 +3066,7 @@ impl DocumentWindow {
             ("save-copy", Self::save_copy),
             ("save-final", Self::save_final),
             ("export-pdf", Self::export_pdf),
+            ("export-word", Self::export_word),
             ("print", Self::print),
             ("duplicate", |this| this.duplicate()),
             ("revert", Self::revert),

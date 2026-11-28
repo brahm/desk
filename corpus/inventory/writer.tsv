@@ -172,6 +172,6 @@ W168	File compatibility (D-010, D-019)	Open iWork '09 files	-	Project decision	D
 W169	File compatibility (D-010, D-019)	Open current iWork files	-	Project decision	D-010, D-011	In	Missing	-	W5	-
 W170	File compatibility (D-010, D-019)	Open current Microsoft Office files	-	Project decision	D-010	In	Missing	-	W5	-
 W171	File compatibility (D-010, D-019)	Save ODF with the Desk extensions	-	Project decision	D-009	In	Done	-	done	-
-W172	File compatibility (D-010, D-019)	Export to Microsoft Office	-	Project decision	D-019	In	Missing	-	W5	-
+W172	File compatibility (D-010, D-019)	Export to Microsoft Office	-	Project decision	D-019	In	Partial	-	W5	File > Export To > Word writes .docx through desk-ooxml (EXP-06; W5 step 4), with shapes, text boxes and charts as pictures; the password comes with W026 in step 6
 W173	File compatibility (D-010, D-019)	Export PDF	-	Project decision	D-019	In	Partial	-	W5	Export To > PDF with Image Quality and Include comments (W5 step 3); the password, and the links and outline of the PDF, come later in W5
 W174	File compatibility (D-010, D-019)	Export EPUB	-	Project decision	D-019	In	Missing	-	W5	-
