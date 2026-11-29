@@ -210,6 +210,69 @@ pub(crate) const SHORTCUTS: &str = "DeskStyleShortcuts";
 /// The name of the settings that Desk keeps the settings of the text in.
 pub(crate) const TEXT_SETTINGS: &str = "DeskTextSettings";
 
+/// The options of layout of `ooo:configuration-settings`, with the values
+/// that LibreOffice 24.2 saves in a new text document (DOC-17).
+const LIBREOFFICE_LAYOUT: [(&str, bool); 58] = [
+    ("AddParaTableSpacing", true),
+    ("AddParaTableSpacingAtStart", true),
+    ("AddParaSpacingToTableCells", true),
+    ("AddParaLineSpacingToTableCells", true),
+    ("AddExternalLeading", true),
+    ("AddFrameOffsets", false),
+    ("AddVerticalFrameOffsets", false),
+    ("UseFormerLineSpacing", false),
+    ("UseFormerObjectPositioning", false),
+    ("UseFormerTextWrapping", false),
+    ("ConsiderTextWrapOnObjPos", false),
+    ("IgnoreFirstLineIndentInNumbering", false),
+    ("DoNotJustifyLinesWithManualBreak", false),
+    ("DoNotResetParaAttrsForNumFont", false),
+    ("IgnoreTabsAndBlanksForLineCalculation", false),
+    ("ClipAsCharacterAnchoredWriterFlyFrames", false),
+    ("UnxForceZeroExtLeading", false),
+    ("UseOldPrinterMetrics", false),
+    ("UseOldNumbering", false),
+    ("TabsRelativeToIndent", true),
+    ("TabAtLeftIndentForParagraphsInList", false),
+    ("TabOverMargin", false),
+    ("TabOverflow", true),
+    ("TabOverSpacing", false),
+    ("DoNotCaptureDrawObjsOnPage", false),
+    ("TableRowKeep", false),
+    ("CollapseEmptyCellPara", true),
+    ("MathBaselineAlignment", false),
+    ("OutlineLevelYieldsNumbering", false),
+    ("InvertBorderSpacing", false),
+    ("ProtectForm", false),
+    ("MsWordCompTrailingBlanks", false),
+    ("MsWordCompMinLineHeightByFly", false),
+    ("PropLineSpacingShrinksFirstLine", true),
+    ("SubtractFlysAnchoredAtFlys", false),
+    ("EmptyDbFieldHidesPara", true),
+    ("AlignTabStopPosition", true),
+    ("ApplyParagraphMarkFormatToNumbering", false),
+    ("ContinuousEndnotes", false),
+    ("HeaderSpacingBelowLastPara", false),
+    ("ClippedPictures", false),
+    ("BackgroundParaOverDrawings", false),
+    ("SurroundTextWrapSmall", false),
+    ("FrameAutowidthWithMorePara", false),
+    ("FootnoteInColumnToPageEnd", false),
+    ("GutterAtTop", false),
+    ("DropCapPunctuation", true),
+    ("UseVariableWidthNBSP", false),
+    ("NoGapAfterNoteNumber", false),
+    ("JustifyLinesWithShrinking", false),
+    ("ApplyTextAttrToEmptyLineAtEndOfParagraph", true),
+    ("AutoFirstLineIndentDisregardLineSpace", true),
+    ("HyphenateURLs", false),
+    ("NoNumberingShowFollowBy", false),
+    ("UnbreakableNumberings", false),
+    ("DisableOffPagePositioning", false),
+    ("TreatSingleColumnBreakAsPageBreak", false),
+    ("SmallCapsPercentage66", false),
+];
+
 fn config_item(w: &mut Writer, name: &str, kind: &str, value: &str) {
     w.start("config:config-item")
         .attr("config:name", name)
@@ -275,9 +338,28 @@ fn write_settings(document: &TextDocument) -> Option<String> {
     }
     if locked {
         // As LibreOffice writes it, which opens the document read-only.
+        // A set of these settings that leaves out one of its options of
+        // layout makes LibreOffice take the value of its old versions, so
+        // they are all written with the values of LibreOffice 24.2 for a
+        // new document, which it takes when there is no set.
         w.start("config:config-item-set")
             .attr("config:name", "ooo:configuration-settings");
         config_item(&mut w, "LoadReadonly", "boolean", "true");
+        config_item(
+            &mut w,
+            "PrinterIndependentLayout",
+            "string",
+            "high-resolution",
+        );
+        config_item(&mut w, "CharacterCompressionType", "short", "0");
+        for (name, value) in LIBREOFFICE_LAYOUT {
+            config_item(
+                &mut w,
+                name,
+                "boolean",
+                if value { "true" } else { "false" },
+            );
+        }
         w.end();
     }
     if has_text {

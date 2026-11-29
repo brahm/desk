@@ -205,12 +205,18 @@ pub struct DocumentWindow {
     /// The password to open the document, with its hint, when it has one
     /// (W026, DOC-08).
     protection: RefCell<Option<Protection>>,
+    /// Whether the window asks for the password of a document it opens,
+    /// and so is not empty for another (W026).
+    asking: Cell<bool>,
     /// The banner that says the document is locked, with Unlock (W027).
     lock_banner: adw::Banner,
 }
 
 /// Reads a document, with a password when one is given (W026).
 type Attempt<T> = Rc<dyn Fn(Option<&str>) -> Result<T, OpenError>>;
+
+/// What runs once a document opened in a window.
+type Then = Box<dyn FnOnce(&Rc<DocumentWindow>)>;
 
 /// What runs once a document opened, with its password when it has one.
 type Opened<T> = Box<dyn FnOnce(&Rc<DocumentWindow>, T, Option<Protection>)>;
@@ -819,6 +825,7 @@ impl DocumentWindow {
             lossy_pending: Cell::new(false),
             save_over: RefCell::new(None),
             protection: RefCell::new(None),
+            asking: Cell::new(false),
             lock_banner,
             slides,
         });
@@ -1027,7 +1034,7 @@ impl DocumentWindow {
 
     /// Whether the window shows no document.
     pub fn is_empty(&self) -> bool {
-        self.editor.borrow().is_none()
+        self.editor.borrow().is_none() && !self.asking.get()
     }
 
     /// An open window that shows no document, if any.
@@ -1180,6 +1187,12 @@ impl DocumentWindow {
     /// has one, or says why it cannot. The password the window has is
     /// tried first, as when the document opens again on Revert.
     pub fn load(self: &Rc<Self>, opener: &'static Opener, path: &Path) {
+        self.load_then(opener, path, Box::new(|_| {}));
+    }
+
+    /// Opens a document in this window as [`Self::load`] does, then runs
+    /// `then`, once the password is given when it has one.
+    fn load_then(self: &Rc<Self>, opener: &'static Opener, path: &Path, then: Then) {
         let owned = path.to_owned();
         let tried = self.protection.borrow().clone();
         self.open_asking(
@@ -1211,6 +1224,7 @@ impl DocumentWindow {
                     *this.warnings.borrow_mut() = shown.warnings;
                     this.enable_warnings();
                     remember_recent(&path);
+                    then(this);
                 }
             }),
         );
@@ -1276,13 +1290,17 @@ impl DocumentWindow {
         let weak = Rc::downgrade(self);
         let shown = name.clone();
         let shown_hint = hint.clone();
+        // An empty window that asks is not taken for another document.
+        self.asking.set(true);
         crate::password::ask(
             &self.window(),
             &shown,
             shown_hint.as_deref(),
             wrong,
             move |password| {
-                if let Some(this) = weak.upgrade() {
+                let Some(this) = weak.upgrade() else { return };
+                this.asking.set(false);
+                if let Some(password) = password {
                     this.open_with(name, attempt, password, hint, true, done);
                 }
             },
@@ -2635,8 +2653,21 @@ impl DocumentWindow {
                     return;
                 };
                 let window = Self::new(&app, self.info, Some(opener));
-                window.load(opener, &path);
-                window
+                window.show();
+                // The bookmark is found once the document opens, after
+                // its password when it has one.
+                window.load_then(
+                    opener,
+                    &path,
+                    Box::new(move |window| {
+                        if !bookmark.is_empty()
+                            && let Some(editor) = window.editor()
+                        {
+                            editor.go_to_bookmark(&bookmark);
+                        }
+                    }),
+                );
+                return;
             }
         };
         window.show();
@@ -2851,8 +2882,11 @@ impl DocumentWindow {
             match opened {
                 Some(version) => self.put_in_place(opener, &path, &version),
                 None if !self.opened_kept.get() => {
-                    self.load(opener, &path);
-                    self.drop_draft_if_read_again();
+                    self.load_then(
+                        opener,
+                        &path,
+                        Box::new(|this| this.drop_draft_if_read_again()),
+                    );
                 }
                 // A version took the place of the file, and the file as
                 // it was opened is gone from its versions.
@@ -2908,6 +2942,32 @@ impl DocumentWindow {
         path: &Path,
         version: &crate::versions::Version,
     ) {
+        // The version opens before it takes the place of the file, with
+        // its password when it has one, which the window then keeps
+        // (W026).
+        let source = version.path.clone();
+        let known = self.protection.borrow().clone();
+        let path = path.to_owned();
+        let version_path = version.path.clone();
+        self.open_asking(
+            display_name(&path),
+            Rc::new(move |password| crate::open_document(opener, &source, password)),
+            known,
+            Box::new(move |this, _, protection| {
+                this.put_version_in_place(opener, &path, &version_path, protection);
+            }),
+        );
+    }
+
+    /// Puts the bytes of a version, which opened with `protection`, in the
+    /// place of the file, and opens it again.
+    fn put_version_in_place(
+        self: &Rc<Self>,
+        opener: &'static Opener,
+        path: &Path,
+        version: &Path,
+        protection: Option<Protection>,
+    ) {
         let store = crate::versions::Store::for_document(path);
         if path.exists() {
             let kind = if self.opened_kept.get() {
@@ -2926,23 +2986,23 @@ impl DocumentWindow {
         // The bytes of the version take the place of the file, not the
         // version as Desk reads and writes it again, which may leave out
         // what Desk does not read (review RV, batch 5).
-        // A version with a password is read once the file opens again
-        // (W026).
-        if let Err(OpenError::Failed(message)) = crate::open_document(opener, &version.path, None) {
-            self.alert(&tr("Cannot Restore the Version"), &message);
-            return;
-        }
-        match std::fs::read(&version.path).and_then(|bytes| crate::write_replacing(path, &bytes)) {
+        match std::fs::read(version).and_then(|bytes| crate::write_replacing(path, &bytes)) {
             Ok(()) => {
                 // Bytes Desk did not write: whether to save over what it
                 // does not read of them is asked again (D-031).
                 self.save_over.borrow_mut().take();
+                *self.protection.borrow_mut() = protection;
                 let opened = self.opened_kept.get();
-                self.load(opener, path);
-                self.drop_draft_if_read_again();
-                // The version as opened is kept already.
-                self.opened_kept.set(opened);
-                self.refresh();
+                self.load_then(
+                    opener,
+                    path,
+                    Box::new(move |this| {
+                        this.drop_draft_if_read_again();
+                        // The version as opened is kept already.
+                        this.opened_kept.set(opened);
+                        this.refresh();
+                    }),
+                );
             }
             Err(error) => self.alert(&tr("Cannot Restore the Version"), &error.to_string()),
         }

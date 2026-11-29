@@ -1809,9 +1809,34 @@ impl TextEditor {
     /// document is saved under another name (EST-27).
     pub fn refresh_fields(&self) {
         let file = self.file_name();
-        self.format_edit("Update Fields", move |edit| {
-            edit.refresh_fields(&file, None)
+        // The fields of a locked document follow its file too: the lock
+        // is against the edits of people (W027).
+        self.unlocked_while(|| {
+            self.format_edit("Update Fields", move |edit| {
+                edit.refresh_fields(&file, None)
+            });
         });
+    }
+
+    /// Runs `f` with the document unlocked, if it is locked, and locks it
+    /// again after, for what Desk changes by itself (W027).
+    fn unlocked_while(&self, f: impl FnOnce()) {
+        let locked = self.is_locked();
+        let set = |locked: bool| {
+            let mut guard = self.state.borrow_mut();
+            let state = &mut *guard;
+            state.editor.set_locked(locked);
+            if let Some(mode) = state.story.as_mut() {
+                mode.main.set_locked(locked);
+            }
+        };
+        if locked {
+            set(false);
+        }
+        f();
+        if locked {
+            set(true);
+        }
     }
 
     /// Puts a field at the cursor, or in place of the selection (EST-27).
@@ -3988,6 +4013,9 @@ impl TextEditor {
         name: &str,
         change: impl FnOnce(&mut desk_model::Edit) -> Result<(), ModelError>,
     ) {
+        if self.refuse_if_locked() {
+            return;
+        }
         if let Err(error) = self.format_edit_quiet(name, change) {
             glib::g_warning!("desk", "cannot format: {error}");
         }
@@ -4283,8 +4311,6 @@ impl TextEditor {
                     | gdk::Key::Return
                     | gdk::Key::KP_Enter
                     | gdk::Key::ISO_Enter
-                    | gdk::Key::Tab
-                    | gdk::Key::ISO_Left_Tab
             ) && this.refuse_if_locked()
             {
                 return glib::Propagation::Stop;

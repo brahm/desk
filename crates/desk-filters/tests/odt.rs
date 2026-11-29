@@ -6110,6 +6110,14 @@ fn doc_17_a_locked_document_stays_locked_in_its_file() {
         settings.contains("config:name=\"LoadReadonly\""),
         "{settings}"
     );
+    // With the options of layout that LibreOffice would otherwise take
+    // from its old versions, as tabs measured from the margin.
+    assert!(
+        settings.contains(
+            "<config:config-item config:name=\"TabsRelativeToIndent\" config:type=\"boolean\">true<"
+        ),
+        "{settings}"
+    );
     assert!(desk_filters::read_odt(&bytes).unwrap().is_locked());
     document.set_locked(false);
     let bytes = desk_filters::write_odt(&document).unwrap();

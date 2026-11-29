@@ -40,13 +40,13 @@ fn password_row(title: &str) -> adw::PasswordEntryRow {
 
 /// Asks for the password of the document `name`, with its hint, and
 /// saying the one given was wrong when `wrong`; then calls `given` with
-/// the password, unless the dialog is cancelled.
+/// the password, or with none when the dialog is cancelled.
 pub(crate) fn ask(
     window: &impl IsA<gtk::Widget>,
     name: &str,
     hint: Option<&str>,
     wrong: bool,
-    given: impl FnOnce(String) + 'static,
+    given: impl FnOnce(Option<String>) + 'static,
 ) {
     let body = if wrong {
         tr("The password is incorrect. Try again.")
@@ -84,11 +84,8 @@ pub(crate) fn ask(
     let given = Cell::new(Some(given));
     let typed = password.clone();
     dialog.connect_response(None, move |_, response| {
-        if response != "open" {
-            return;
-        }
         if let Some(given) = given.take() {
-            given(typed.text().to_string());
+            given((response == "open").then(|| typed.text().to_string()));
         }
     });
     dialog.present(Some(window));

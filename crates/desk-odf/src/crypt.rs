@@ -62,6 +62,14 @@ const MAX_ROUNDS: u32 = 10_000_000;
 /// The largest package encrypted whole that is read, inflated.
 const MAX_PACKAGE: u64 = 1 << 30;
 
+/// The most rounds of PBKDF2 that all the streams of a package may ask
+/// for together, so that many streams cannot do what one may not.
+const MAX_TOTAL_ROUNDS: u64 = 20_000_000;
+
+/// The most bytes that the streams of a package encrypted stream by
+/// stream may take, read and in the clear, all together.
+const MAX_CLEAR: u64 = 512 << 20;
+
 /// The most memory, in kibibytes, that Argon2id may be asked for.
 const MAX_ARGON2_MEMORY: u32 = 1 << 20;
 
@@ -333,6 +341,21 @@ pub fn decrypt_package(bytes: &[u8], password: &str) -> Result<Vec<u8>, OdfError
             entries.push(encrypted(entry, data)?);
         }
     }
+    // The work of the keys of all the streams together is bounded.
+    let rounds: u64 = entries
+        .iter()
+        .map(|e| match e.kdf {
+            Kdf::Pbkdf2 { rounds } => u64::from(rounds),
+            Kdf::Argon2 { .. } => 0,
+        })
+        .sum();
+    let argon2 = entries
+        .iter()
+        .filter(|e| matches!(e.kdf, Kdf::Argon2 { .. }))
+        .count();
+    if rounds > MAX_TOTAL_ROUNDS || argon2 > 1 {
+        return Err(OdfError::TooLarge("the work of the keys of the streams"));
+    }
     let mut archive = ZipArchive::new(Cursor::new(bytes))?;
     let read = |archive: &mut ZipArchive<Cursor<&[u8]>>, path: &str, limit: u64| {
         let file = archive.by_name(path)?;
@@ -375,6 +398,8 @@ pub fn decrypt_package(bytes: &[u8], password: &str) -> Result<Vec<u8>, OdfError
     let stored = SimpleFileOptions::default().compression_method(CompressionMethod::Stored);
     let deflated = SimpleFileOptions::default().compression_method(CompressionMethod::Deflated);
     let media_type = mimetype(&mut archive);
+    // What is left of the bytes all the streams may take.
+    let mut budget = MAX_CLEAR;
     zip.start_file("mimetype", stored)?;
     zip.write_all(media_type.as_bytes())?;
     for name in names {
@@ -386,7 +411,8 @@ pub fn decrypt_package(bytes: &[u8], password: &str) -> Result<Vec<u8>, OdfError
             zip.write_all(clear_manifest(&root).as_bytes())?;
             continue;
         }
-        let data = read(&mut archive, &name, MAX_STREAM)?;
+        let data = read(&mut archive, &name, budget)?;
+        budget = budget.saturating_sub(data.len() as u64);
         let plain = match entries.iter().find(|e| e.path == name) {
             Some(entry) if entry.gcm => {
                 return Err(OdfError::UnknownEncryption(
@@ -398,8 +424,11 @@ pub fn decrypt_package(bytes: &[u8], password: &str) -> Result<Vec<u8>, OdfError
                 let plain = decrypt_cbc(entry, &key, &data)?;
                 // Streams are deflated before they are encrypted, but for
                 // those already compressed, which are kept as they were.
-                match inflate(&plain, MAX_STREAM, &name) {
-                    Ok(inflated) => inflated,
+                match inflate(&plain, budget, &name) {
+                    Ok(inflated) => {
+                        budget = budget.saturating_sub(inflated.len() as u64);
+                        inflated
+                    }
                     Err(OdfError::TooLarge(what)) => return Err(OdfError::TooLarge(what)),
                     Err(_) => plain,
                 }

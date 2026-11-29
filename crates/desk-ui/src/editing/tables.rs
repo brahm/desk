@@ -924,6 +924,10 @@ impl TextEditor {
         let Some(cells) = self.selected_cells() else {
             return;
         };
+        // The cells of a locked document are not edited (W027).
+        if self.refuse_if_locked() {
+            return;
+        }
         let Some((table, _)) = self.table_selection() else {
             return;
         };
