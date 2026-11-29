@@ -1852,6 +1852,18 @@ pub fn encrypt_pdf(pdf: &[u8], password: &str) -> Result<Vec<u8>, RenderError> {
     use lopdf::{EncryptionState, EncryptionVersion, Permissions};
     let error = |e: lopdf::Error| RenderError::Encrypt(e.to_string());
     let mut document = lopdf::Document::load_mem(pdf).map_err(error)?;
+    // AES-256 (revision 6) is of PDF 2.0, and of the extension level 8 of
+    // Adobe to PDF 1.7, which the catalog names for readers of 1.7.
+    document.version = "1.7".into();
+    let mut adbe = lopdf::Dictionary::new();
+    adbe.set("BaseVersion", lopdf::Object::Name(b"1.7".to_vec()));
+    adbe.set("ExtensionLevel", 8);
+    let mut extensions = lopdf::Dictionary::new();
+    extensions.set("ADBE", adbe);
+    document
+        .catalog_mut()
+        .map_err(error)?
+        .set("Extensions", extensions);
     let mut key = [0u8; 32];
     getrandom::fill(&mut key).map_err(|e| RenderError::Encrypt(e.to_string()))?;
     let filter: std::sync::Arc<dyn CryptFilter> = std::sync::Arc::new(Aes256CryptFilter);

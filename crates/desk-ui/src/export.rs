@@ -170,7 +170,9 @@ pub fn ask_pdf(
     let stem = stem.to_owned();
     let chosen = Rc::new(chosen);
     dialog.connect_response(None, move |_, response| {
-        if response != "export" {
+        // A password asked for but not typed twice never becomes an
+        // export without one.
+        if response != "export" || !password.valid() {
             return;
         }
         let password = password.password();
@@ -528,7 +530,9 @@ pub fn ask_word(
     let stem = stem.to_owned();
     let chosen = Rc::new(chosen);
     dialog.connect_response(None, move |_, response| {
-        if response != "export" {
+        // A password asked for but not typed twice never becomes an
+        // export without one.
+        if response != "export" || !password.valid() {
             return;
         }
         let password = password.password();

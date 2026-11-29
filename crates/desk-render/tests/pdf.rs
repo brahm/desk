@@ -1561,9 +1561,16 @@ fn exp_08_a_pdf_takes_a_password_to_open() {
         .unwrap();
     assert!(pdf.starts_with(b"%PDF-"));
     // The text is not in the clear, and opens with the password only.
-    let dir = std::env::temp_dir().join(format!("desk-render-{}-exp08", std::process::id()));
-    std::fs::create_dir_all(&dir).unwrap();
-    let path = dir.join("secret.pdf");
+    struct Scratch(std::path::PathBuf);
+    impl Drop for Scratch {
+        fn drop(&mut self) {
+            let _ = std::fs::remove_dir_all(&self.0);
+        }
+    }
+    let dir =
+        Scratch(std::env::temp_dir().join(format!("desk-render-{}-exp08", std::process::id())));
+    std::fs::create_dir_all(&dir.0).unwrap();
+    let path = dir.0.join("secret.pdf");
     std::fs::write(&path, &pdf).unwrap();
     let run = |password: Option<&str>| {
         let mut command = Command::new("pdftotext");
@@ -1586,5 +1593,5 @@ fn exp_08_a_pdf_takes_a_password_to_open() {
     assert!(info.contains("Encrypted:       yes"), "{info}");
     assert!(info.contains("AES-256"), "{info}");
     assert!(info.contains("Title:           Relatório"), "{info}");
-    std::fs::remove_dir_all(&dir).unwrap();
+    assert!(pdf.starts_with(b"%PDF-1.7"));
 }

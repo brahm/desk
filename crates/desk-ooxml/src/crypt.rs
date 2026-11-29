@@ -90,6 +90,8 @@ fn password_hash(password: &str, salt: &[u8]) -> [u8; 64] {
 
 /// A string of UTF-16 with its length in bytes before it, padded to four
 /// bytes (UNICODE-LP-P4 of [MS-OFFCRYPTO] 2.1.2).
+/// The texts are the few names of the data spaces, far shorter than a
+/// `u32`.
 fn unicode_lp_p4(out: &mut Vec<u8>, text: &str) {
     let bytes: Vec<u8> = text.encode_utf16().flat_map(u16::to_le_bytes).collect();
     out.extend_from_slice(&u32::try_from(bytes.len()).unwrap_or(0).to_le_bytes());
@@ -172,7 +174,9 @@ pub fn encrypt_docx(package: &[u8], password: &str) -> Result<Vec<u8>, OoxmlErro
 
     // The package, segment by segment, after its length.
     let mut encrypted = Vec::with_capacity(package.len() + 24);
-    encrypted.extend_from_slice(&u64::try_from(package.len()).unwrap_or(0).to_le_bytes());
+    let size = u64::try_from(package.len())
+        .map_err(|_| OoxmlError::Malformed("the package is too large".into()))?;
+    encrypted.extend_from_slice(&size.to_le_bytes());
     for (i, segment) in package.chunks(SEGMENT).enumerate() {
         let index = u32::try_from(i)
             .map_err(|_| OoxmlError::Malformed("the package is too large".into()))?;
