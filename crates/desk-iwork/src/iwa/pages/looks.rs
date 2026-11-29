@@ -45,8 +45,9 @@ fn float(message: Message<'_>, number: u32) -> Option<f64> {
         .filter(|v| v.is_finite())
 }
 
-/// A line (`TSD.StrokeArchive`): its color (1), width (2) and pattern
-/// (6: of type 1, 0 dashed or 2 none, with its lengths, 4).
+/// A line (`TSD.StrokeArchive`): its color (1), width (2, 1 point when
+/// it says none, as in Pages '09) and pattern (6: of type 1, 0 dashed or
+/// 2 none, with how many lengths it has, 3, and the lengths, 4).
 fn stroke(message: Message<'_>) -> Value {
     let pattern = match message.message(6) {
         Some(p) => match p.uint(1) {
@@ -54,6 +55,8 @@ fn stroke(message: Message<'_>) -> Value {
             Some(0) => StrokePattern::Dashes(
                 p.floats(4)
                     .into_iter()
+                    // As many as the pattern says it has.
+                    .take(p.uint(3).map_or(16, |n| n.min(16) as usize))
                     .map(f64::from)
                     .filter(|v| v.is_finite() && *v >= 0.0)
                     .take(16)
@@ -64,7 +67,7 @@ fn stroke(message: Message<'_>) -> Value {
         None => StrokePattern::Solid,
     };
     Value::Stroke(Stroke {
-        width: float(message, 2).unwrap_or(0.0).max(0.0),
+        width: float(message, 2).unwrap_or(1.0).max(0.0),
         color: message.message(1).and_then(color).unwrap_or(BLACK),
         pattern,
     })
