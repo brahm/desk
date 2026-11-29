@@ -705,6 +705,8 @@ pub struct TextProperties {
     /// `desk:text-fill-page`: whether the gradient runs across the whole
     /// page rather than the text that has it (W052).
     pub fill_page: Option<bool>,
+    /// `text:display="none"`: the text is hidden.
+    pub hidden: bool,
 }
 
 /// `fo:text-shadow`.
@@ -1089,6 +1091,9 @@ pub struct ListMember {
     /// `text:continue-numbering` of its outermost `text:list`: whether
     /// the numbers go on from the list before it with the same style.
     pub continues: bool,
+    /// Whether it is in a `text:list-header`: in the list, without a
+    /// label, and not counted.
+    pub header: bool,
 }
 
 impl Paragraph {

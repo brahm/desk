@@ -484,6 +484,7 @@ impl Edit {
         style.paragraph = format.into();
         // Where a list starts again belongs to the paragraph.
         style.paragraph.list_start = None;
+        style.paragraph.list_header = None;
         style.character = character.into();
         self.put(style)?;
         if apply {

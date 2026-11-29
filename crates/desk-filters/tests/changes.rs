@@ -1234,6 +1234,87 @@ fn b_068_a_paragraph_joined_by_a_deletion_keeps_its_structure_in_odt() {
     assert_eq!(structure(&read), before);
 }
 
+/// B-076: a section that starts at a paragraph a deletion joins to the one
+/// before keeps in ODT the headers and footers of its own master page.
+#[test]
+fn b_076_a_joined_section_keeps_its_headers_and_footers_in_odt() {
+    use desk_model::{
+        MarginKind, MarginPages, MarginPlace, Op, ParaAttrs, Paragraph, Position, Section, Start,
+    };
+    use std::sync::Arc;
+    let mut document = Document::new_word_processing();
+    document
+        .transact("Text", |edit| {
+            let start = edit.document().start();
+            let mut at = edit.insert_text(start, "Intro")?;
+            for text in ["Chapter", "After"] {
+                at = edit.split_paragraph(at)?;
+                at = edit.insert_text(at, text)?;
+            }
+            let ids: Vec<_> = edit.document().body().iter().map(|p| p.id()).collect();
+            let section = Start::Section(
+                Section {
+                    own_margins: true,
+                    ..Section::default()
+                },
+                desk_model::Layout::default(),
+            );
+            edit.set_paragraph_attrs(
+                Position::new(ids[1], 0),
+                Position::new(ids[1], 0),
+                &ParaAttrs {
+                    start: Some(Some(Arc::new(section))),
+                    ..ParaAttrs::default()
+                },
+            )?;
+            // The break before "Chapter", deleted.
+            let gone = edit.add_change(ChangeKind::Deletion, "Bo", None)?;
+            edit.mark_break_change(ids[0], Some(gone))?;
+            Ok(())
+        })
+        .unwrap();
+    let chapter = document.body().get(1).unwrap().id();
+    let style = document.styles().default_paragraph();
+    let header = Paragraph::from_runs(
+        document.new_id(),
+        style,
+        ParaAttrs::default(),
+        vec![desk_model::Run::new("Chapter header")],
+    )
+    .unwrap();
+    document
+        .apply(Op::SetHeaderFooter {
+            section: Some(chapter),
+            place: MarginPlace::new(MarginKind::Header, MarginPages::Default),
+            paragraphs: vec![header],
+        })
+        .unwrap();
+    let shown = |document: &Document| {
+        let chapter = document
+            .body()
+            .iter()
+            .find(|p| p.text() == "Chapter")
+            .expect("the paragraph is kept");
+        let own = matches!(
+            chapter.attrs().start.clone().flatten().as_deref(),
+            Some(Start::Section(section, _)) if section.own_margins
+        );
+        let header: String = document
+            .section_headers_footers(Some(chapter.id()))
+            .get(MarginPlace::new(MarginKind::Header, MarginPages::Default))
+            .iter()
+            .map(Paragraph::text)
+            .collect();
+        (own, header)
+    };
+    assert_eq!(shown(&document), (true, "Chapter header".to_owned()));
+    let bytes = write_odt(&document).unwrap();
+    keep("b-076-section-joined.odt", &bytes);
+    let (read, log) = read_odt_logged(&bytes).unwrap();
+    assert!(log.is_empty(), "{:?}", log.entries());
+    assert_eq!(shown(&read), (true, "Chapter header".to_owned()));
+}
+
 /// B-068: an item that a deletion joins to the paragraph before keeps the
 /// style that overrides its list.
 #[test]

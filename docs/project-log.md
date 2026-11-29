@@ -3910,6 +3910,22 @@ paragraph, and objects on a second page.
   to stay selected.
 - Nothing was moved to another phase.
 
+### 29 November: LibreOffice ODT in full (step 9 of W5)
+
+- The four rows that the readers of ODT left are done. A list header
+  (`text:list-header`) stays in its list as an item with no label that
+  takes no number (B-052). Notes keep their lists (B-075). A section
+  that starts at a paragraph taken by a tracked deletion keeps the
+  headers and footers of its master page (B-076). The objects of master
+  pages, page templates and groups keep their titles and captions, and
+  one turned off keeps its text (B-081).
+- *How:* the header is a mark of the paragraph, as where a list starts
+  again is; Word, which has no header of a list, gets the indent alone.
+  The text of a title or caption turned off is hidden in the frame of
+  `desk:captions` (`title-off`, `caption-off`), with
+  `text:display="none"`, so that other programs do not show it.
+- Nothing was moved to another phase.
+
 ## Decisions, with their reasons and consequences
 
 Ids `D-nnn` and `R-nnn` are those of [decisions.md](decisions.md).

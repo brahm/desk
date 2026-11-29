@@ -355,13 +355,25 @@ impl Numbering {
         let id = format.list_style?;
         let style = styles.list(id)?;
         let level = usize::from(format.list_level).min(LIST_LEVELS - 1);
-        let definition = format
+        let mut definition = format
             .list_override
             .as_deref()
             .unwrap_or(&style.levels[level])
             .clone();
         if !definition.label.is_some() {
             return None;
+        }
+        // A header has no label and takes no number: its text starts
+        // where the text of the items starts (B-052).
+        if format.list_header {
+            definition.label = ListLabel::None;
+            return Some(ListItem {
+                style: id,
+                level: level as u8,
+                number: None,
+                label: String::new(),
+                definition,
+            });
         }
         let counters = self.counters.entry(id).or_default();
         let number = format.list_start.unwrap_or(match &counters[level] {
@@ -611,6 +623,8 @@ impl Edit {
                 .list_style;
             self.set_list_attrs(id, |attrs| {
                 attrs.list_style = (inherited != style).then_some(style);
+                // Made an item, or taken out, it is no header (B-052).
+                attrs.list_header = None;
                 if style.is_none() {
                     attrs.list_level = None;
                     attrs.list_start = None;

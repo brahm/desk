@@ -435,8 +435,11 @@ These sit on the `style:graphic-properties` of the graphic style of a
   `title-below` keeps the position of a title turned off. A value that
   does not match the paragraphs, a paragraph of the object with other
   than one object, or a title or a caption with an object or a note,
-  makes the frame an ordinary text box. A title or a
-  caption that is turned off is not written.
+  makes the frame an ordinary text box. A title or a caption that is
+  turned off keeps its text, after the others, as `title-off=N` or
+  `caption-off=N`: its paragraphs have a style whose text is hidden
+  (`text:display="none"`). The objects of master pages and page
+  templates, and those of groups, are written in the same frame.
 - **Fallback:** the frame, with the title, the object and the caption in
   its text, as a caption made in LibreOffice shows.
 

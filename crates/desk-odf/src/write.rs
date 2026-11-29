@@ -778,7 +778,11 @@ fn write_body(w: &mut Writer, body: &[Paragraph], toc_levels: &[TocLevel], names
         let depth = usize::from(member.level) + 1;
         close_to(w, &mut open, depth);
         let start_item = |w: &mut Writer, item: Option<&ListMember>| {
-            w.start("text:list-item");
+            w.start(if item.is_some_and(|m| m.header) {
+                "text:list-header"
+            } else {
+                "text:list-item"
+            });
             if let Some(start) = item.and_then(|m| m.start) {
                 w.attr("text:start-value", &start.to_string());
             }
@@ -1129,6 +1133,9 @@ fn text_attrs(w: &mut Writer, t: &TextProperties) {
     }
     if let Some(hyphenate) = t.hyphenate {
         w.attr("fo:hyphenate", if hyphenate { "true" } else { "false" });
+    }
+    if t.hidden {
+        w.attr("text:display", "none");
     }
     if let Some(hyphenate) = t.desk_hyphenate {
         w.attr("desk:hyphenate", if hyphenate { "true" } else { "false" });
@@ -1632,9 +1639,8 @@ fn write_field(w: &mut Writer, field: &Field, shown: &str) {
             }
             w.end();
             w.start("text:note-body");
-            for paragraph in &note.body {
-                write_paragraph(w, paragraph);
-            }
+            // With the lists its paragraphs are items of (B-075).
+            write_body(w, &note.body, &[], &mut Names::default());
             w.end().end();
             return;
         }

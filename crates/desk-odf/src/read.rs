@@ -436,6 +436,7 @@ impl Reader {
             shadow: e.attr(FO, "text-shadow").and_then(text_shadow),
             background: e.attr(FO, "background-color").and_then(background),
             hyphenate: e.attr(FO, "hyphenate").map(|v| v == "true"),
+            hidden: e.attr(TEXT, "display") == Some("none"),
             desk_hyphenate: e.attr(DESK, "hyphenate").map(|v| v == "true"),
             shadow_opacity: e
                 .attr(DESK, "shadow-opacity")
@@ -1291,16 +1292,18 @@ fn collect_paragraphs(
         let first = out.len();
         if name.is(TEXT, "p") || name.is(TEXT, "h") {
             let mut paragraph = paragraph(child);
-            if let Some(list) = list.filter(|l| !l.header)
+            if let Some(list) = list
                 && let Some(style) = &list.style
             {
+                // A header takes no number.
                 paragraph.list = Some(ListMember {
                     style: style.clone(),
                     level: list.level,
-                    start: list.start,
+                    start: list.start.filter(|_| !list.header),
                     style_override: list.style_override.clone(),
                     first: list.first.replace(false),
                     continues: list.continues,
+                    header: list.header,
                 });
             }
             out.push(paragraph);
@@ -1441,12 +1444,10 @@ impl SpanBuilder {
     fn note(&mut self, style: Option<&str>, e: &Element) {
         let citation = e.child(TEXT, "note-citation");
         let mut body = Vec::new();
+        // Its paragraphs, with the lists they are items of (B-075); the
+        // objects of its paragraphs are in their spans.
         if let Some(b) = e.child(TEXT, "note-body") {
-            for child in b.elements() {
-                if child.name.is(TEXT, "p") || child.name.is(TEXT, "h") {
-                    body.push(paragraph(child));
-                }
-            }
+            collect_paragraphs(b, None, None, &mut body, &mut Vec::new());
         }
         let note = Note {
             id: e.attr(TEXT, "id").map(str::to_owned),

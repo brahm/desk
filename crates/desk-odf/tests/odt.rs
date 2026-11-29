@@ -65,6 +65,7 @@ fn item(level: u8, start: Option<u32>, first: bool, continues: bool) -> Paragrap
             style_override: None,
             first,
             continues,
+            header: false,
         }),
         section: None,
         spans: vec![span(None, &format!("item at level {level}"))],
