@@ -860,7 +860,14 @@ fn w169_objects_have_the_look_of_their_styles() {
                 11,
                 &Writer::new()
                     .message(1, &Writer::new().message(1, &rgb(1.0, 0.0, 0.0)))
-                    .float(3, 0.5),
+                    .float(3, 0.5)
+                    // An open arrow at its head.
+                    .message(
+                        6,
+                        &Writer::new()
+                            .message(1, &Writer::new())
+                            .string(5, "Open Arrow"),
+                    ),
             ),
     );
     let bytes = write_archive(&[
@@ -907,5 +914,180 @@ fn w169_objects_have_the_look_of_their_styles() {
     let stroke = shape.style.stroke.unwrap();
     assert_eq!(stroke.width, Length::from_pt(2.0));
     assert_eq!(stroke.color.b, 255);
+    assert_eq!(stroke.end, desk_model::LineEnd::OpenArrow);
+    assert_eq!(stroke.start, desk_model::LineEnd::None);
     assert_eq!(shape.style.shadow.unwrap().offset, Length::from_pt(5.0));
+}
+
+#[test]
+fn w169_tables_have_the_look_of_their_styles() {
+    use desk_iwork::iwa::pages::{object, table};
+    use desk_model::ObjectKind;
+    use desk_model::table::{CellFill, Color, VAlign};
+    let rgb = |r: f32, g: f32, b: f32| Writer::new().float(3, r).float(4, g).float(5, b);
+    let fill = |r, g, b| Writer::new().message(1, &rgb(r, g, b));
+    // A table of three rows and two columns with a header row. Its body
+    // is green, its header row blue and bold, its rows alternate yellow,
+    // the last cell is red with its text in the middle, and a thick
+    // line runs above the second row.
+    let record = |flags: u32, payload: &[u8]| {
+        let mut bytes = vec![5, 0, 0, 0, 0, 0, 0, 0];
+        bytes.extend(flags.to_le_bytes());
+        bytes.extend(payload);
+        bytes
+    };
+    // The first cell of the last row names a style that only puts its
+    // text at the bottom, and keeps the fill of the body.
+    let mut cells = record(0x20, &2u32.to_le_bytes());
+    cells.extend(record(0x20, &1u32.to_le_bytes()));
+    let tile = Writer::new().message(
+        5,
+        &Writer::new()
+            .uint(1, 2)
+            .bytes(6, &cells)
+            .bytes(7, &[0, 0, 16, 0]),
+    );
+    let grid = Writer::new()
+        .message(
+            3,
+            &Writer::new().message(1, &Writer::new().uint(1, 0).reference(2, 220)),
+        )
+        .reference(5, 240);
+    let model = Writer::new()
+        .uint(6, 3)
+        .uint(7, 2)
+        .uint(9, 1)
+        .reference(3, 280)
+        .message(4, &grid)
+        .reference(18, 260)
+        .reference(19, 261)
+        .reference(25, 270)
+        .reference(49, 290);
+    let cell_style = |props: Writer| Writer::new().message(11, &props);
+    let bytes = write_archive(&[
+        (
+            1,
+            kind::DOCUMENT,
+            Writer::new().reference(4, 10).reference(3, 30),
+        ),
+        (10, kind::TEXT, Writer::new().string(3, "Body")),
+        (
+            30,
+            kind::PAGE_GROUP,
+            Writer::new().message(
+                1,
+                &Writer::new()
+                    .uint(1, 0)
+                    .message(4, &Writer::new().reference(1, 200)),
+            ),
+        ),
+        (
+            200,
+            object::TABLE,
+            Writer::new()
+                .message(1, &placement(72.0, 72.0, 200.0, 60.0))
+                .reference(2, 210),
+        ),
+        (210, table::MODEL, model),
+        (220, table::TILE, tile),
+        (
+            240,
+            table::LIST,
+            Writer::new()
+                .uint(1, 4)
+                .message(3, &Writer::new().uint(1, 1).reference(4, 262))
+                .message(3, &Writer::new().uint(1, 2).reference(4, 263)),
+        ),
+        (263, table::CELL_STYLE, cell_style(Writer::new().uint(8, 2))),
+        (
+            260,
+            table::CELL_STYLE,
+            cell_style(Writer::new().message(1, &fill(0.0, 1.0, 0.0))),
+        ),
+        (
+            261,
+            table::CELL_STYLE,
+            cell_style(Writer::new().message(1, &fill(0.0, 0.0, 1.0))),
+        ),
+        (
+            262,
+            table::CELL_STYLE,
+            cell_style(Writer::new().message(1, &fill(1.0, 0.0, 0.0)).uint(8, 1)),
+        ),
+        (
+            270,
+            kind::PARAGRAPH_STYLE,
+            Writer::new().message(11, &Writer::new().bool(1, true)),
+        ),
+        (
+            280,
+            table::TABLE_STYLE,
+            Writer::new().message(
+                11,
+                &Writer::new().bool(1, true).message(2, &fill(1.0, 1.0, 0.0)),
+            ),
+        ),
+        (
+            290,
+            table::GRID_LINES,
+            Writer::new()
+                .message(6, &Writer::new().reference(1, 291))
+                // No line left of the second column, and a line right of
+                // the first.
+                .message(4, &Writer::new().reference(1, 292))
+                .message(5, &Writer::new().reference(1, 293)),
+        ),
+        (
+            292,
+            table::GRID_LINE,
+            Writer::new().uint(1, 1).message(
+                2,
+                &Writer::new()
+                    .uint(1, 0)
+                    .uint(2, 3)
+                    .message(3, &Writer::new().float(2, 0.0)),
+            ),
+        ),
+        (
+            293,
+            table::GRID_LINE,
+            Writer::new().uint(1, 0).message(
+                2,
+                &Writer::new()
+                    .uint(1, 0)
+                    .uint(2, 3)
+                    .message(3, &Writer::new().float(2, 2.0)),
+            ),
+        ),
+        (
+            291,
+            table::GRID_LINE,
+            Writer::new().uint(1, 1).message(
+                2,
+                &Writer::new()
+                    .uint(1, 0)
+                    .uint(2, 2)
+                    .message(3, &Writer::new().float(2, 3.0)),
+            ),
+        ),
+    ]);
+    let document = read_pages(&flat_file(&[("Index/Document.iwa", bytes)])).unwrap();
+    let objects = document.objects();
+    let ObjectKind::Table(table) = &objects.iter().next().unwrap().kind else {
+        panic!("{objects:?}")
+    };
+    assert_eq!(table.style.body_fill, Some(Color::rgb(0, 255, 0)));
+    assert_eq!(table.style.header_row_fill, Some(Color::rgb(0, 0, 255)));
+    assert_eq!(table.style.alternating, Some(Color::rgb(255, 255, 0)));
+    assert!(table.cell(0, 0).style.text.bold);
+    assert!(!table.cell(1, 0).style.text.bold);
+    let last = &table.cell(2, 1).style;
+    assert_eq!(last.fill, Some(CellFill::Color(Color::rgb(255, 0, 0))));
+    assert_eq!(last.v_align, VAlign::Middle);
+    assert_eq!(table.h_border(1, 1).map(|b| b.width), Some(3000));
+    assert_eq!(table.h_border(2, 0), None);
+    assert_eq!(table.v_border(0, 1).map(|b| b.width), Some(2000));
+    let first = &table.cell(2, 0).style;
+    assert_eq!(first.fill, None);
+    assert_eq!(first.v_align, VAlign::Bottom);
 }

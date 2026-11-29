@@ -7,7 +7,8 @@
 //!
 //! A graphic style has its name and parent (field 1 → 1: the name, 2,
 //! and the parent, 3) and its properties (1 → 11): the fill (1), the
-//! line (2), the opacity (3) and the shadow (4). The style of a picture
+//! line (2), the opacity (3), the shadow (4) and the ends of a line (6
+//! its head and 7 its tail). The style of a picture
 //! has its name and parent in field 1 and its properties in 11: the line
 //! (1), the opacity (2) and the shadow (3). A style without a property
 //! takes it from its parent. The field numbers are those that the import
@@ -48,7 +49,7 @@ fn float(message: Message<'_>, number: u32) -> Option<f64> {
 /// A line (`TSD.StrokeArchive`): its color (1), width (2, 1 point when
 /// it says none, as in Pages '09) and pattern (6: of type 1, 0 dashed or
 /// 2 none, with how many lengths it has, 3, and the lengths, 4).
-fn stroke(message: Message<'_>) -> Value {
+pub(super) fn stroke(message: Message<'_>) -> Value {
     let pattern = match message.message(6) {
         Some(p) => match p.uint(1) {
             Some(2) => StrokePattern::Empty,
@@ -73,6 +74,14 @@ fn stroke(message: Message<'_>) -> Value {
     })
 }
 
+/// What an end of a line ends in (`TSD.LineEndArchive`): its name (5),
+/// as `Filled Arrow`, when it has a path (1); none without a path.
+fn line_end(message: Message<'_>) -> Option<Value> {
+    message.message(1)?;
+    let name = message.string(5).filter(|n| !n.is_empty());
+    Some(Value::LineEnd(name.unwrap_or("filled arrow").to_owned()))
+}
+
 /// A shadow (`TSD.ShadowArchive`): its color (1), angle (2), distance
 /// (3), blur (4), opacity (5) and whether it shows (6).
 fn shadow(message: Message<'_>) -> Option<ObjectShadow> {
@@ -92,7 +101,7 @@ fn shadow(message: Message<'_>) -> Option<ObjectShadow> {
 impl Reader<'_> {
     /// A fill (`TSD.FillArchive`): a color (1), a gradient (2) or a
     /// picture (3); none when it holds none of them.
-    fn fill(&self, message: Message<'_>) -> Value {
+    pub(super) fn fill(&self, message: Message<'_>) -> Value {
         if let Some(color) = message.message(1).and_then(color) {
             return Value::Color(color);
         }
@@ -169,6 +178,14 @@ impl Reader<'_> {
                 }
                 if let Some(opacity) = float(props, opacity) {
                     properties.push(("opacity".to_owned(), Value::Number(opacity.clamp(0.0, 1.0))));
+                }
+                if kind == style::GRAPHIC {
+                    for (number, name) in [(6, "headLineEnd"), (7, "tailLineEnd")] {
+                        if let Some(end) = props.message(number) {
+                            let value = line_end(end).unwrap_or(Value::Null);
+                            properties.push((name.to_owned(), value));
+                        }
+                    }
                 }
                 if shadows.is_none()
                     && let Some(shade) = props.message(shade)

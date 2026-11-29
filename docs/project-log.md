@@ -3963,8 +3963,17 @@ paragraph, and objects on a second page.
   Polish order: operators, functions by their numbers, numbers, texts,
   truth values and references, relative to the cell or absolute. A
   formula that has a token the reader does not know keeps the value
-  that Pages showed and is named in the Warnings window.
-- Nothing was moved to another phase.
+  that Pages showed and is named in the Warnings window. The review
+  added parentheses by precedence, left out formulas that name another
+  table, and kept the value of a formula whose function the engine of
+  Desk does not have.
+- The seventh reads the look of tables: the cell styles and paragraph
+  styles of the cells and of the parts of the table, the alternating
+  rows and the gridlines; and the ends of lines of graphic styles.
+- Moved to W6 (B-092): merged cells, the wrapping of cells and the
+  sides of cell styles. The import filter of LibreOffice does not read
+  them, so D-011 gives no field numbers for them; the gridlines already
+  draw the lines that Pages shows.
 
 ## Decisions, with their reasons and consequences
 
