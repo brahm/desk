@@ -1541,7 +1541,7 @@ impl DocumentWindow {
         if let Some(fonts) = self.fonts.visible() {
             fonts.show(&format.character, &format.paragraph);
         }
-        let setup = *editor.document().page_setup();
+        let setup = editor.page_setup();
         self.ruler.show(setup, format.layout, &format.paragraph);
         self.vertical_ruler
             .show(setup, format.layout, &format.paragraph);
@@ -1832,6 +1832,19 @@ impl DocumentWindow {
                 .set_title(&tr("Edit Page Template: {name}").replace("{name}", &name));
         }
         self.templates_banner.set_revealed(visiting);
+        // A page of the templates is a template: none is added or taken
+        // away there.
+        if visiting {
+            for action in [
+                "delete-page",
+                "insert-page-break",
+                "insert-layout-break",
+                "insert-section-break",
+                "captured-pages",
+            ] {
+                self.enable(action, false);
+            }
+        }
         self.enable("text-size", has_document && screen);
         // Screen View has no pages to go to, and shows no page count, as
         // in Pages 15.4 (PXV-01).

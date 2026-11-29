@@ -29,6 +29,11 @@ pub(super) struct TemplatePages {
 }
 
 impl TemplatePages {
+    /// Locks the document itself, or unlocks it (W027).
+    pub(super) fn set_locked(&mut self, locked: bool) {
+        self.main.set_locked(locked);
+    }
+
     /// The document with the templates as the pages of the copy have
     /// them.
     pub(super) fn document_with(&self, pages: &Document) -> Document {
