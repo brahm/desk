@@ -71,6 +71,10 @@ fn warning(element: &str) -> Warning {
         "headers" => Content::Headers,
         "footers" => Content::Footers,
         "drawables" => Content::FloatingObjects,
+        "footnote" => Content::Footnotes,
+        // An archive of a document of the current Pages that could not be
+        // read (W169).
+        "archive" => Content::UnreadObjects,
         "attachment" | "attachment-ref" => Content::InlineObjects,
         "annotation" | "annotation-field" => Content::Comments,
         "page-number" | "page-count" | "date-time" | "filename" | "merge-field" => Content::Fields,

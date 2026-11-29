@@ -3926,6 +3926,21 @@ paragraph, and objects on a second page.
   `text:display="none"`, so that other programs do not show it.
 - Nothing was moved to another phase.
 
+### 29 November: the documents of the current Pages (step 10 of W5)
+
+- File > Open reads the `.pages` of the current Pages (W169), the first
+  part of step 10: the text of the body with its paragraph and character
+  styles, links, footnotes, the numbers of pages and the paper and
+  margins. Lists, sections, headers and footers, objects, tables and the
+  3D objects follow in the next pull requests of the step.
+- *How:* the archives of `Index` are Snappy blocks of objects written
+  as Protocol Buffers; the reader knows no schema, only the field
+  numbers that the import filter of LibreOffice reads (libetonyek, MPL
+  2.0), as D-011 allows. It is a module of `desk-iwork`, not the new
+  crate that the architecture planned, because it makes the same tree as
+  the reader of Pages '09 and so shares the import of Desk.
+- Nothing was moved to another phase.
+
 ## Decisions, with their reasons and consequences
 
 Ids `D-nnn` and `R-nnn` are those of [decisions.md](decisions.md).

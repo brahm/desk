@@ -1,6 +1,6 @@
 [package]
 name = "desk-iwork"
-description = "Reader for Apple iWork '09 and '08 documents"
+description = "Reader for Apple iWork '09 and '08 documents and for those of the current Pages"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
