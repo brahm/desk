@@ -27,6 +27,8 @@ pub enum RenderError {
     Font(freetype::Error),
     /// The PDF could not be written.
     Io(std::io::Error),
+    /// The PDF could not be encrypted.
+    Encrypt(String),
 }
 
 impl fmt::Display for RenderError {
@@ -35,6 +37,7 @@ impl fmt::Display for RenderError {
             Self::Cairo(error) => write!(f, "Cairo failed: {error}"),
             Self::Font(error) => write!(f, "a font could not be opened: {error}"),
             Self::Io(error) => write!(f, "the file could not be written: {error}"),
+            Self::Encrypt(error) => write!(f, "the PDF could not be encrypted: {error}"),
         }
     }
 }
@@ -861,6 +864,21 @@ impl Painter {
         Ok(*stream
             .downcast::<Vec<u8>>()
             .expect("the stream is the vector given above"))
+    }
+
+    /// The PDF of display lists, with a password to open it when one is
+    /// given (W173, EXP-08).
+    pub fn pdf_bytes_with_password(
+        &mut self,
+        pages: &[DisplayList],
+        metadata: &Metadata,
+        password: Option<&str>,
+    ) -> Result<Vec<u8>, RenderError> {
+        let pdf = self.pdf_bytes(pages, metadata)?;
+        match password {
+            Some(password) => encrypt_pdf(&pdf, password),
+            None => Ok(pdf),
+        }
     }
 
     /// A page as an SVG image, its size in points, for the pages of a
@@ -1824,6 +1842,49 @@ fn jpeg_surface(data: std::sync::Arc<[u8]>) -> Option<cairo::ImageSurface> {
     // Cairo writes the JPEG itself into a PDF, rather than its pixels.
     let _ = surface.set_mime_data("image/jpeg", data);
     Some(surface)
+}
+
+/// Encrypts a PDF with a password to open it (W173, EXP-08): AES-256 as
+/// PDF 2.0 has it (V5, R6), which current readers open. The
+/// same password owns it, with every permission, as Pages does.
+pub fn encrypt_pdf(pdf: &[u8], password: &str) -> Result<Vec<u8>, RenderError> {
+    use lopdf::encryption::crypt_filters::{Aes256CryptFilter, CryptFilter};
+    use lopdf::{EncryptionState, EncryptionVersion, Permissions};
+    let error = |e: lopdf::Error| RenderError::Encrypt(e.to_string());
+    let mut document = lopdf::Document::load_mem(pdf).map_err(error)?;
+    // AES-256 (revision 6) is of PDF 2.0, and of the extension level 8 of
+    // Adobe to PDF 1.7, which the catalog names for readers of 1.7.
+    document.version = "1.7".into();
+    let mut adbe = lopdf::Dictionary::new();
+    adbe.set("BaseVersion", lopdf::Object::Name(b"1.7".to_vec()));
+    adbe.set("ExtensionLevel", 8);
+    let mut extensions = lopdf::Dictionary::new();
+    extensions.set("ADBE", adbe);
+    document
+        .catalog_mut()
+        .map_err(error)?
+        .set("Extensions", extensions);
+    let mut key = [0u8; 32];
+    getrandom::fill(&mut key).map_err(|e| RenderError::Encrypt(e.to_string()))?;
+    let filter: std::sync::Arc<dyn CryptFilter> = std::sync::Arc::new(Aes256CryptFilter);
+    let version = EncryptionVersion::V5 {
+        encrypt_metadata: true,
+        crypt_filters: std::collections::BTreeMap::from([(b"StdCF".to_vec(), filter)]),
+        file_encryption_key: &key,
+        stream_filter: b"StdCF".to_vec(),
+        string_filter: b"StdCF".to_vec(),
+        owner_password: password,
+        user_password: password,
+        permissions: Permissions::all(),
+    };
+    let state =
+        EncryptionState::try_from(version).map_err(|e| RenderError::Encrypt(e.to_string()))?;
+    document.encrypt(&state).map_err(error)?;
+    let mut out = Vec::new();
+    document
+        .save_to(&mut out)
+        .map_err(|e| RenderError::Encrypt(e.to_string()))?;
+    Ok(out)
 }
 
 #[cfg(test)]

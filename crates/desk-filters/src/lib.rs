@@ -26,6 +26,8 @@ mod sections;
 pub use desk_odf::{
     OdfError, PASSWORD_HINT, decrypt_package, encrypt_package, is_encrypted, password_hint,
 };
+/// The password to open of a Word document (W172, EXP-08).
+pub use desk_ooxml::encrypt_docx;
 pub use docx::{DocxExtras, write_docx};
 pub use docx_read::{read_docx, read_docx_logged};
 pub use epub::{EpubCover, EpubExtras, EpubLayout, EpubOptions, write_epub};

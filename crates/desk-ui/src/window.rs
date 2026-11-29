@@ -2120,10 +2120,10 @@ impl DocumentWindow {
             has_comments,
             folder.as_deref(),
             &stem,
-            move |options, path| {
+            move |options, password, path| {
                 let Some(this) = weak.upgrade() else { return };
                 let Some(editor) = this.editor() else { return };
-                let written = crate::export::pdf_bytes(&editor, options)
+                let written = crate::export::pdf_bytes(&editor, options, password.as_deref())
                     .and_then(|bytes| std::fs::write(&path, bytes).map_err(|e| e.to_string()));
                 match written {
                     Ok(()) => this.toasts.add_toast(adw::Toast::new(
@@ -2151,15 +2151,14 @@ impl DocumentWindow {
             .map(Path::to_owned);
         let stem = self.stem();
         let weak = Rc::downgrade(self);
-        crate::export::ask_file(
+        crate::export::ask_word(
             self.window().upcast_ref(),
-            crate::export::WORD,
             folder.as_deref(),
             &stem,
-            move |path| {
+            move |password, path| {
                 let Some(this) = weak.upgrade() else { return };
                 let Some(editor) = this.editor() else { return };
-                let written = crate::export::docx_bytes(&editor, write)
+                let written = crate::export::docx_bytes(&editor, write, password.as_deref())
                     .and_then(|bytes| std::fs::write(&path, bytes).map_err(|e| e.to_string()));
                 match written {
                     Ok(()) => this.toasts.add_toast(adw::Toast::new(

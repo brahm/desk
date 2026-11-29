@@ -90,9 +90,14 @@ fn epub(
     .map_err(|e| e.to_string())
 }
 
-/// Writes a document as a Word document (W172).
-fn word(document: &Document, pictures: &ExportPictures) -> Result<Vec<u8>, String> {
-    desk_filters::write_docx(
+/// Writes a document as a Word document (W172), with a password to open
+/// it when one is given (EXP-08).
+fn word(
+    document: &Document,
+    pictures: &ExportPictures,
+    password: Option<&str>,
+) -> Result<Vec<u8>, String> {
+    let package = desk_filters::write_docx(
         document,
         &desk_filters::DocxExtras {
             picture: pictures.picture,
@@ -100,7 +105,11 @@ fn word(document: &Document, pictures: &ExportPictures) -> Result<Vec<u8>, Strin
             page_numbers: pictures.page_numbers,
         },
     )
-    .map_err(|e| e.to_string())
+    .map_err(|e| e.to_string())?;
+    match password {
+        Some(password) => desk_filters::encrypt_docx(&package, password).map_err(|e| e.to_string()),
+        None => Ok(package),
+    }
 }
 
 /// Puts objects on the clipboard for the other apps of Desk.
@@ -301,6 +310,22 @@ mod tests {
         let opened = super::open(&path, Some("pão")).unwrap();
         assert_eq!(opened.document.body().get(0).unwrap().text(), "Segredo");
         std::fs::remove_dir_all(&dir).unwrap();
+    }
+
+    #[test]
+    fn exp_08_a_word_export_takes_a_password() {
+        let document = desk_ui::Document::new_word_processing();
+        let pages = std::collections::HashMap::new();
+        let pictures = desk_ui::ExportPictures {
+            picture: &|_| None,
+            page_starts: &[],
+            page_numbers: &pages,
+        };
+        let plain = super::word(&document, &pictures, None).unwrap();
+        assert!(plain.starts_with(b"PK"));
+        // With a password, a compound file of the agile encryption.
+        let protected = super::word(&document, &pictures, Some("pão")).unwrap();
+        assert!(protected.starts_with(&[0xd0, 0xcf, 0x11, 0xe0, 0xa1, 0xb1, 0x1a, 0xe1]));
     }
 
     #[test]

@@ -1546,3 +1546,52 @@ fn exp_05_image_quality_draws_pictures_with_fewer_pixels() {
         good.len()
     );
 }
+
+#[test]
+fn exp_08_a_pdf_takes_a_password_to_open() {
+    let layout = layout(&[("Segredo do relatório", sans())], PageSetup::a4());
+    let pages = DisplayList::pages(&layout);
+    let metadata = Metadata {
+        title: "Relatório".into(),
+        ..Metadata::default()
+    };
+    let pdf = Painter::new()
+        .unwrap()
+        .pdf_bytes_with_password(&pages, &metadata, Some("pão"))
+        .unwrap();
+    assert!(pdf.starts_with(b"%PDF-"));
+    // The text is not in the clear, and opens with the password only.
+    struct Scratch(std::path::PathBuf);
+    impl Drop for Scratch {
+        fn drop(&mut self) {
+            let _ = std::fs::remove_dir_all(&self.0);
+        }
+    }
+    let dir =
+        Scratch(std::env::temp_dir().join(format!("desk-render-{}-exp08", std::process::id())));
+    std::fs::create_dir_all(&dir.0).unwrap();
+    let path = dir.0.join("secret.pdf");
+    std::fs::write(&path, &pdf).unwrap();
+    let run = |password: Option<&str>| {
+        let mut command = Command::new("pdftotext");
+        if let Some(password) = password {
+            command.args(["-upw", password]);
+        }
+        command.arg(&path).arg("-").output().unwrap()
+    };
+    assert!(!run(None).status.success());
+    assert!(!run(Some("pao")).status.success());
+    let opened = run(Some("pão"));
+    assert!(opened.status.success());
+    assert!(String::from_utf8_lossy(&opened.stdout).contains("Segredo do relatório"));
+    let info = Command::new("pdfinfo")
+        .args(["-upw", "pão"])
+        .arg(&path)
+        .output()
+        .unwrap();
+    let info = String::from_utf8_lossy(&info.stdout).into_owned();
+    assert!(info.contains("Encrypted:       yes"), "{info}");
+    assert!(info.contains("AES-256"), "{info}");
+    assert!(info.contains("Title:           Relatório"), "{info}");
+    assert!(pdf.starts_with(b"%PDF-1.7"));
+}

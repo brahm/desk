@@ -266,8 +266,8 @@ pub struct EpubPictures<'a> {
 }
 
 /// Writes a document as a Word document, with pictures of what Word
-/// cannot hold.
-pub type WordFn = fn(&Document, &ExportPictures) -> Result<Vec<u8>, String>;
+/// cannot hold, and a password to open it when one is given (EXP-08).
+pub type WordFn = fn(&Document, &ExportPictures, Option<&str>) -> Result<Vec<u8>, String>;
 
 /// What an export takes from the window beside the document: pictures of
 /// objects as they look, and where its pages start.

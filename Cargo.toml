@@ -72,6 +72,12 @@ sha1 = "0.11.0"
 sha2 = "0.11.2"
 base64 = "0.23.1"
 getrandom = "0.4.3"
+# The password to open of the exports (W172, W173, EXP-08): the agile
+# encryption of ECMA-376 in a compound file, for Word, and AES-256 of PDF
+# 2.0, written over the PDF of Cairo.
+hmac = "0.13.0"
+cfb = "0.16.0"
+lopdf = { version = "0.47.0", default-features = false }
 # The pictures of image bullets, which the model keeps as PNG; Pages saves
 # them as TIFF.
 png = "0.18.1"

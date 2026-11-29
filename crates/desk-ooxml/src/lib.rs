@@ -37,6 +37,7 @@
 #![deny(clippy::indexing_slicing, clippy::unwrap_used)]
 #![cfg_attr(test, allow(clippy::indexing_slicing, clippy::unwrap_used))]
 
+mod crypt;
 mod error;
 mod read;
 mod tree;
@@ -44,6 +45,7 @@ mod wml;
 mod write;
 mod xml;
 
+pub use crypt::encrypt_docx;
 pub use error::OoxmlError;
 pub use read::{MAX_PART, arguments, read_docx};
 pub use wml::*;

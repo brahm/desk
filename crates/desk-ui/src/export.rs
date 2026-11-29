@@ -104,8 +104,13 @@ fn heading(author: &str, date: Option<&str>) -> String {
     }
 }
 
-/// The PDF of a document, as bytes.
-pub fn pdf_bytes(editor: &TextEditor, options: PdfOptions) -> Result<Vec<u8>, String> {
+/// The PDF of a document, as bytes, with a password to open it when one
+/// is given (W173, EXP-08).
+pub fn pdf_bytes(
+    editor: &TextEditor,
+    options: PdfOptions,
+    password: Option<&str>,
+) -> Result<Vec<u8>, String> {
     let sheets = sheets(
         editor,
         desk_render::PrintOptions {
@@ -116,18 +121,19 @@ pub fn pdf_bytes(editor: &TextEditor, options: PdfOptions) -> Result<Vec<u8>, St
     let mut painter = desk_render::Painter::new().map_err(|e| e.to_string())?;
     painter.set_image_resolution(options.quality.pixels_per_point());
     painter
-        .pdf_bytes(&sheets, editor.document().metadata())
+        .pdf_bytes_with_password(&sheets, editor.document().metadata(), password)
         .map_err(|e| e.to_string())
 }
 
-/// Asks how to export a PDF, then where, and calls `chosen` with both.
-/// The comments are offered only when the document has some.
+/// Asks how to export a PDF, then where, and calls `chosen` with both,
+/// and the password to open it when one is asked for (EXP-08). The
+/// comments are offered only when the document has some.
 pub fn ask_pdf(
     window: &gtk::Window,
     has_comments: bool,
     folder: Option<&Path>,
     stem: &str,
-    chosen: impl Fn(PdfOptions, PathBuf) + 'static,
+    chosen: impl Fn(PdfOptions, Option<String>, PathBuf) + 'static,
 ) {
     let dialog = adw::AlertDialog::new(Some(&tr("Export to PDF")), None);
     let list = gtk::ListBox::builder()
@@ -151,20 +157,25 @@ pub fn ask_pdf(
         .sensitive(has_comments)
         .build();
     list.append(&comments);
+    let password = crate::password::ExportPassword::new(&list);
     dialog.set_extra_child(Some(&list));
     dialog.add_response("cancel", &tr("_Cancel"));
     dialog.add_response("export", &tr("_Export…"));
     dialog.set_response_appearance("export", adw::ResponseAppearance::Suggested);
     dialog.set_default_response(Some("export"));
     dialog.set_close_response("cancel");
+    password.enable_when_valid(&dialog, "export");
     let window_for_save = window.clone();
     let folder = folder.map(Path::to_owned);
     let stem = stem.to_owned();
     let chosen = Rc::new(chosen);
     dialog.connect_response(None, move |_, response| {
-        if response != "export" {
+        // A password asked for but not typed twice never becomes an
+        // export without one.
+        if response != "export" || !password.valid() {
             return;
         }
+        let password = password.password();
         let options = PdfOptions {
             quality: ImageQuality::ALL
                 .get(quality.selected() as usize)
@@ -179,7 +190,7 @@ pub fn ask_pdf(
             folder.as_deref(),
             &stem,
             move |path| {
-                chosen(options, path);
+                chosen(options, password.clone(), path);
             },
         );
     });
@@ -482,8 +493,61 @@ fn with_extension(path: PathBuf, extension: &str) -> (PathBuf, bool) {
 
 /// The document as a Word document (W172), written by `write`: objects
 /// that Word cannot hold go as pictures of how they look, drawn here.
-pub fn docx_bytes(editor: &TextEditor, write: crate::WordFn) -> Result<Vec<u8>, String> {
-    with_pictures(editor, |document, pictures, _| write(document, pictures))
+pub fn docx_bytes(
+    editor: &TextEditor,
+    write: crate::WordFn,
+    password: Option<&str>,
+) -> Result<Vec<u8>, String> {
+    with_pictures(editor, |document, pictures, _| {
+        write(document, pictures, password)
+    })
+}
+
+/// Asks whether a Word document takes a password to open, as the Word tab
+/// of Export To of Pages 15.4 does (EXP-08), then where to save, and
+/// calls `chosen` with both.
+pub fn ask_word(
+    window: &gtk::Window,
+    folder: Option<&Path>,
+    stem: &str,
+    chosen: impl Fn(Option<String>, PathBuf) + 'static,
+) {
+    let dialog = adw::AlertDialog::new(Some(&tr("Export to Word")), None);
+    let list = gtk::ListBox::builder()
+        .selection_mode(gtk::SelectionMode::None)
+        .css_classes(["boxed-list"])
+        .build();
+    let password = crate::password::ExportPassword::new(&list);
+    dialog.set_extra_child(Some(&list));
+    dialog.add_response("cancel", &tr("_Cancel"));
+    dialog.add_response("export", &tr("_Export…"));
+    dialog.set_response_appearance("export", adw::ResponseAppearance::Suggested);
+    dialog.set_default_response(Some("export"));
+    dialog.set_close_response("cancel");
+    password.enable_when_valid(&dialog, "export");
+    let window_for_save = window.clone();
+    let folder = folder.map(Path::to_owned);
+    let stem = stem.to_owned();
+    let chosen = Rc::new(chosen);
+    dialog.connect_response(None, move |_, response| {
+        // A password asked for but not typed twice never becomes an
+        // export without one.
+        if response != "export" || !password.valid() {
+            return;
+        }
+        let password = password.password();
+        let chosen = chosen.clone();
+        ask_file(
+            &window_for_save,
+            WORD,
+            folder.as_deref(),
+            &stem,
+            move |path| {
+                chosen(password.clone(), path);
+            },
+        );
+    });
+    dialog.present(Some(window));
 }
 
 /// The document as an EPUB book (W032, W174), written by `write`: what a
@@ -878,7 +942,7 @@ mod tests {
             editor
                 .add_comment((Spot::new(0, 0), Spot::new(0, 5)), "Ana", "Check this")
                 .unwrap();
-            let without = text_of(&pdf_bytes(&editor, PdfOptions::default()).unwrap());
+            let without = text_of(&pdf_bytes(&editor, PdfOptions::default(), None).unwrap());
             assert!(without.contains("Hello world"));
             assert!(!without.contains("Check this"));
             let with = text_of(
@@ -888,6 +952,7 @@ mod tests {
                         comments: true,
                         ..PdfOptions::default()
                     },
+                    None,
                 )
                 .unwrap(),
             );
@@ -988,6 +1053,7 @@ mod tests {
         fn write(
             document: &desk_model::Document,
             pictures: &crate::ExportPictures,
+            _password: Option<&str>,
         ) -> Result<Vec<u8>, String> {
             let shape = document.objects().iter().next().unwrap().id;
             SEEN.with(|s| {
@@ -1010,7 +1076,7 @@ mod tests {
                 })
                 .unwrap();
             let editor = TextEditor::new(&crate::view::DocumentView::new(), document);
-            assert_eq!(docx_bytes(&editor, write).unwrap(), b"docx");
+            assert_eq!(docx_bytes(&editor, write, None).unwrap(), b"docx");
             let (pages, png) = SEEN.with(|s| s.borrow().clone());
             assert_eq!(pages, 1);
             // A PNG at twice the points of the shape.

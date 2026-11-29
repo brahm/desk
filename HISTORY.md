@@ -32,6 +32,9 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
   encrypts (#295).
 * Added: Lock Document in Desk Writer, which keeps a document from
   edits until Unlock and is kept in the file (#295).
+* Added: Require Password to Open in Export To > PDF and Word of Desk
+  Writer, AES-256 for the PDF and the encryption of Word for the
+  document (#296).
 * Added: what Pages 15.4 does when it exports, prints, takes a password
   or saves a template, seen on the Mac for the plan of W5 (#287).
 
