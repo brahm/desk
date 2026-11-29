@@ -1102,13 +1102,15 @@ fn w169_3d_objects_are_read_with_their_file() {
         env!("CARGO_MANIFEST_DIR")
     ))
     .unwrap();
-    let metadata = Writer::new().message(
-        4,
-        &Writer::new()
-            .uint(1, 77)
-            .string(3, "cube.usdz")
-            .string(4, "cube-77.usdz"),
-    );
+    let metadata = Writer::new()
+        .message(
+            4,
+            &Writer::new()
+                .uint(1, 77)
+                .string(3, "cube.usdz")
+                .string(4, "cube-77.usdz"),
+        )
+        .message(4, &Writer::new().uint(1, 7).string(3, "other.usdz"));
     let bytes = write_archive(&[
         (
             1,
@@ -1124,9 +1126,20 @@ fn w169_3d_objects_are_read_with_their_file() {
                 1,
                 &Writer::new()
                     .uint(1, 0)
-                    .message(4, &Writer::new().reference(1, 50)),
+                    .message(4, &Writer::new().reference(1, 50))
+                    .message(4, &Writer::new().reference(1, 51)),
             ),
         ),
+        // An object that names another object of the same number as a
+        // file is not a 3D object.
+        (
+            51,
+            9_998,
+            Writer::new()
+                .message(1, &placement(0.0, 0.0, 10.0, 10.0))
+                .message(3, &Writer::new().reference(1, 7)),
+        ),
+        (7, kind::TEXT, Writer::new().string(3, "Seven")),
         (
             50,
             9_999,
@@ -1137,10 +1150,12 @@ fn w169_3d_objects_are_read_with_their_file() {
     ]);
     let document = read_pages(&flat_file(&[
         ("Index/Document.iwa", bytes),
+        ("Data/other.usdz", usdz.clone()),
         ("Data/cube-77.usdz", usdz),
     ]))
     .unwrap();
     let objects = document.objects();
+    assert_eq!(objects.iter().count(), 1);
     let object = objects.iter().next().unwrap();
     assert!(
         matches!(object.kind, ObjectKind::Model(_)),

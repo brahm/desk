@@ -847,7 +847,7 @@ pub(super) fn import_objects(
         };
         let Some(mut object) = builder.object(drawable, anchor, (0.0, 0.0))? else {
             // The reader counts the objects it does not read; these are a
-            // picture or a movie whose file cannot be read.
+            // picture, a movie or a 3D object whose file cannot be read.
             if matches!(
                 drawable.kind,
                 DrawableKind::Image { .. }

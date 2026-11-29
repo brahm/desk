@@ -374,6 +374,9 @@ impl Reader<'_> {
                     None => DrawableKind::Other("tabular-info".into()),
                 },
             ),
+            // A group too deep, and the kinds that are not objects of
+            // their own, are left out.
+            object::GROUP | object::MASK | object::ATTACHMENT => return None,
             // An object of a kind the reader does not know that keeps a
             // USDZ file is a 3D object, placed as every object is.
             _ => {
@@ -395,13 +398,13 @@ impl Reader<'_> {
 
 impl Reader<'_> {
     /// The path of the USDZ file that an object keeps: a reference to a
-    /// file of the package (a message whose field 1 is its identifier),
-    /// in the fields of the object or in their messages, a few levels
-    /// down.
+    /// file of the package (a message whose field 1 is its identifier,
+    /// and not that of an object), in the fields of the object or in
+    /// their messages, a few levels down, the nearest first.
     fn usdz(&self, message: Message<'_>) -> Option<String> {
-        let mut stack = vec![(message, 0)];
+        let mut queue = std::collections::VecDeque::from([(message, 0)]);
         let mut visited = 0;
-        while let Some((message, depth)) = stack.pop() {
+        while let Some((message, depth)) = queue.pop_front() {
             for (_, wire) in message.fields() {
                 visited += 1;
                 if visited > MAX_FIELDS {
@@ -411,13 +414,14 @@ impl Reader<'_> {
                 let inner = Message::new(bytes);
                 if let Some(path) = inner
                     .uint(1)
+                    .filter(|id| self.archive.get(*id).is_none())
                     .and_then(|id| self.files.get(&id))
                     .filter(|p| p.to_ascii_lowercase().ends_with(".usdz"))
                 {
                     return Some(path.clone());
                 }
                 if depth < MAX_FIELD_DEPTH {
-                    stack.push((inner, depth + 1));
+                    queue.push_back((inner, depth + 1));
                 }
             }
         }
