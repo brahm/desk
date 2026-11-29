@@ -25,7 +25,10 @@ use crate::iwa::proto::Message;
 use crate::pages::{
     COLUMN_BREAK, FIELD, Field, LINE_BREAK, PAGE_BREAK, PagesDocument, Paragraph, Run,
 };
-use crate::sf::{Color, Family, LineSpacingMode, Properties, Style, Stylesheet, Tab, Value};
+use crate::sf::{
+    Color, Family, LineSpacingMode, ListLabel, ListLabelGeometry, ListStyle, Properties, Style,
+    Stylesheet, Tab, Value,
+};
 
 /// The types of the objects that the reader knows.
 pub mod kind {
@@ -43,12 +46,20 @@ pub mod kind {
     pub const CHARACTER_STYLE: u32 = 2021;
     /// A paragraph style.
     pub const PARAGRAPH_STYLE: u32 = 2022;
+    /// A list style.
+    pub const LIST_STYLE: u32 = 2023;
+    /// The columns of a part of the body.
+    pub const SECTION_STYLE: u32 = 2024;
     /// A link.
     pub const LINK: u32 = 2032;
     /// The number of the page, or the number of pages.
     pub const PAGE_FIELD: u32 = 2043;
     /// The objects placed on the pages.
     pub const PAGE_GROUP: u32 = 10010;
+    /// A page master: the headers and footers of a section.
+    pub const PAGE_MASTER: u32 = 10011;
+    /// The headers and footers of a page master.
+    pub const HEADERS_AND_FOOTERS: u32 = 10143;
 }
 
 /// How deep texts are read inside texts: a note in the body, and no
@@ -103,6 +114,10 @@ pub fn read(archive: &Archive) -> Result<PagesDocument, IworkError> {
         notes: Vec::new(),
         depth: 0,
         skipped: Vec::new(),
+        listed: Vec::new(),
+        sections: Vec::new(),
+        headers: Vec::new(),
+        footers: Vec::new(),
     };
     if let Some(body) = root.reference(4) {
         document.body = reader.text(body);
@@ -123,6 +138,12 @@ pub fn read(archive: &Archive) -> Result<PagesDocument, IworkError> {
         reader.skip("archive");
     }
     document.notes = reader.notes;
+    document.stylesheet.styles.extend(reader.listed);
+    document.stylesheet.styles.extend(reader.sections);
+    document.has_headers = !reader.headers.is_empty();
+    document.has_footers = !reader.footers.is_empty();
+    document.headers = reader.headers;
+    document.footers = reader.footers;
     document.skipped = reader.skipped;
     Ok(document)
 }
@@ -133,6 +154,7 @@ fn stylesheet(archive: &Archive) -> Stylesheet {
     for (kind, family) in [
         (kind::PARAGRAPH_STYLE, Family::Paragraph),
         (kind::CHARACTER_STYLE, Family::Character),
+        (kind::SECTION_STYLE, Family::Layout),
     ] {
         for id in archive.of_kind(kind) {
             let Some(message) = archive.get_of(id, kind) else {
@@ -140,7 +162,11 @@ fn stylesheet(archive: &Archive) -> Stylesheet {
             };
             let info = message.message(1).unwrap_or_default();
             let mut properties = Vec::new();
-            if let Some(character) = message.message(11) {
+            if family == Family::Layout {
+                if let Some(columns) = message.message(11).and_then(|m| m.message(7)) {
+                    properties.extend(columns_property(columns));
+                }
+            } else if let Some(character) = message.message(11) {
                 character_properties(character, &mut properties);
             }
             if family == Family::Paragraph
@@ -158,10 +184,137 @@ fn stylesheet(archive: &Archive) -> Stylesheet {
             });
         }
     }
+    let list_styles = archive
+        .of_kind(kind::LIST_STYLE)
+        .into_iter()
+        .filter_map(|id| Some(list_style(id, archive.get_of(id, kind::LIST_STYLE)?)))
+        .collect();
     Stylesheet {
         styles,
-        list_styles: Vec::new(),
+        list_styles,
     }
+}
+
+/// The bullet of a level whose bullet is a picture the reader cannot
+/// find.
+const BULLET: &str = "\u{2022}";
+
+/// A list style: field 1 its name and parent, and for each level its
+/// kind of label (11: none, picture, bullet or number), the indent of
+/// its text (12) and of its label (13), the size of its label (14), the
+/// format of its number (15), its bullet (16) and whether its number
+/// shows those of the levels above (25).
+fn list_style(id: u64, m: Message<'_>) -> ListStyle {
+    let info = m.message(1).unwrap_or_default();
+    let kinds = m.uints(11);
+    let formats = m.uints(15);
+    let bullets = m.strings(16);
+    let tiered = m.uints(25);
+    let labels = (!kinds.is_empty()).then(|| {
+        kinds
+            .iter()
+            .enumerate()
+            .map(|(level, kind)| match kind {
+                1 => ListLabel::Image(None),
+                2 => ListLabel::Text {
+                    kind: "bullet".into(),
+                    format: bullets
+                        .get(level)
+                        .filter(|b| !b.is_empty())
+                        .cloned()
+                        .unwrap_or_else(|| BULLET.into()),
+                    first: 1,
+                },
+                3 => {
+                    let format = formats.get(level).copied().unwrap_or_default();
+                    let kind = match format / 3 {
+                        1 => "upper-roman",
+                        2 => "lower-roman",
+                        3 => "upper-alpha",
+                        4 => "lower-alpha",
+                        _ => "decimal",
+                    };
+                    let label = match format % 3 {
+                        1 => "(%L)",
+                        2 => "%L)",
+                        _ => "%L.",
+                    };
+                    let above = if tiered.get(level).is_some_and(|t| *t != 0) {
+                        "%P"
+                    } else {
+                        ""
+                    };
+                    ListLabel::Text {
+                        kind: kind.into(),
+                        format: format!("{above}{label}"),
+                        first: 1,
+                    }
+                }
+                _ => ListLabel::None,
+            })
+            .collect()
+    });
+    let lengths = |n| {
+        let values: Vec<f64> = m.floats(n).into_iter().map(f64::from).collect();
+        (!values.is_empty()).then_some(values)
+    };
+    let geometries: Vec<ListLabelGeometry> = m
+        .messages(14)
+        .map(|g| ListLabelGeometry {
+            scale: g.float(1).map_or(1.0, f64::from),
+            offset: g.float(2).map_or(0.0, f64::from),
+            scale_with_text: g.bool(3).unwrap_or(true),
+        })
+        .collect();
+    ListStyle {
+        id: Some(style_ident(id)),
+        ident: Some(style_ident(id)),
+        name: info.string(2).map(str::to_owned),
+        parent: info.reference(3).map(style_ident),
+        labels,
+        geometries: (!geometries.is_empty()).then_some(geometries),
+        text_indents: lengths(12),
+        label_indents: lengths(13),
+    }
+}
+
+/// The columns of a section style: as many of the same width (field 1:
+/// their number, 1, and the space between them, 2), or each its own
+/// (field 2: the width of the first, 1, and for each next one, 2, the
+/// space before it, 1, and its width, 2), as parts of the width of the
+/// text.
+fn columns_property(m: Message<'_>) -> Option<(String, Value)> {
+    let part = |v: Option<f32>| f64::from(v.unwrap_or_default()).clamp(0.0, 1.0);
+    if let Some(equal) = m.message(1) {
+        let count = equal.uint(1).unwrap_or(1).clamp(1, 10) as usize;
+        let spacing = part(equal.float(2));
+        let width = ((1.0 - (count - 1) as f64 * spacing) / count as f64).max(0.0);
+        let columns = (0..count)
+            .map(|i| (width, if i + 1 < count { spacing } else { 0.0 }))
+            .collect();
+        return Some((
+            "columns".into(),
+            Value::Columns {
+                equal: true,
+                columns,
+            },
+        ));
+    }
+    let own = m.message(2)?;
+    let mut columns = vec![(part(own.float(1)), 0.0)];
+    for next in own.messages(2).take(9) {
+        if let Some(last) = columns.last_mut() {
+            last.1 = part(next.float(1));
+        }
+        columns.push((part(next.float(2)), 0.0));
+    }
+    Some((
+        "columns".into(),
+        Value::Columns {
+            equal: false,
+            columns,
+        },
+    ))
 }
 
 /// A color (`TSP.Color`): its red, green, blue and opacity in fields 3
@@ -303,6 +456,15 @@ struct Reader<'a> {
     /// What was left out, by the names that the reader of Pages '09
     /// gives it, and how many times.
     skipped: Vec<(String, usize)>,
+    /// The styles of paragraphs in a list: each paragraph style with the
+    /// list style it is in, which the text gives apart.
+    listed: Vec<Style>,
+    /// The sections, as section styles, by their page masters.
+    sections: Vec<Style>,
+    /// The headers and footers, named as Pages '09 names those of a
+    /// section, after the identifier of its style.
+    headers: Vec<(String, Vec<Paragraph>)>,
+    footers: Vec<(String, Vec<Paragraph>)>,
 }
 
 /// What the runs of a text are in.
@@ -313,6 +475,121 @@ struct Attrs {
 }
 
 impl Reader<'_> {
+    /// Puts a paragraph in the list of this style, through a style of
+    /// its own whose parent is its paragraph style, as Pages '09 keeps
+    /// the list style of a paragraph.
+    fn in_list(&mut self, paragraph: &mut Paragraph, list: Option<u64>) {
+        let Some(list) = list else { return };
+        let Some(message) = self.archive.get_of(list, kind::LIST_STYLE) else {
+            return;
+        };
+        let parent = paragraph.style.clone();
+        let ident = format!("{}+list-{list}", parent.as_deref().unwrap_or("none"));
+        if !self
+            .listed
+            .iter()
+            .any(|s| s.ident.as_deref() == Some(&ident))
+        {
+            let kinds = message.uints(11);
+            let info = message.message(1).unwrap_or_default();
+            self.listed.push(Style {
+                family: Family::Paragraph,
+                id: Some(ident.clone()),
+                ident: Some(ident.clone()),
+                name: None,
+                parent,
+                properties: Properties(vec![(
+                    "listStyle".into(),
+                    Value::ListStyle {
+                        name: info.string(2).map(str::to_owned),
+                        labels: kinds.iter().any(|k| *k != 0),
+                        images: kinds.contains(&1),
+                        id: Some(style_ident(list)),
+                        ident: Some(style_ident(list)),
+                    },
+                )]),
+            });
+        }
+        paragraph.style = Some(ident);
+    }
+
+    /// The section of a page master (type 10011), made the first time:
+    /// whether it keeps the headers and footers of the section before
+    /// (field 17), and its headers and footers (objects of type 10143 in
+    /// fields 23 to 25, each with the texts of its headers in field 1 and
+    /// of its footers in field 2), as the import filter of LibreOffice
+    /// reads them: those of first pages, of left pages and of all pages.
+    /// The identifier of its style, or none when it is no page master.
+    ///
+    /// Each section that starts at a page master has a style of its own,
+    /// even when another section has the same page master, so that each
+    /// has its headers and footers.
+    fn section(&mut self, id: u64) -> Option<String> {
+        let master = self.archive.get_of(id, kind::PAGE_MASTER)?;
+        let uses = self
+            .sections
+            .iter()
+            .filter(|s| {
+                s.ident.as_deref().is_some_and(|i| {
+                    i == style_ident(id) || i.starts_with(&format!("{}.", style_ident(id)))
+                })
+            })
+            .count();
+        let ident = match uses {
+            0 => style_ident(id),
+            n => format!("{}.{n}", style_ident(id)),
+        };
+        // Without the field, a section keeps the headers and footers of
+        // the one before, as a new section of Pages does.
+        let previous = master.bool(17).unwrap_or(true);
+        let mut properties = vec![(
+            "inheritPreviousHF".to_owned(),
+            Value::Number(f64::from(u8::from(previous))),
+        )];
+        let mut first = false;
+        let mut left = false;
+        for (number, pages) in [(23, "first"), (24, "even"), (25, "odd")] {
+            let Some(parts) = master
+                .reference(number)
+                .and_then(|hf| self.archive.get_of(hf, kind::HEADERS_AND_FOOTERS))
+            else {
+                continue;
+            };
+            // Headers of their own for first or left pages, even empty
+            // ones, as a title page without a header.
+            first |= pages == "first";
+            left |= pages == "even";
+            for (field, kind) in [(1, "header"), (2, "footer")] {
+                let texts: Vec<u64> = parts.messages(field).filter_map(|t| t.uint(1)).collect();
+                let paragraphs: Vec<Paragraph> =
+                    texts.into_iter().flat_map(|t| self.text(t)).collect();
+                if paragraphs.iter().all(|p| p.runs.is_empty()) {
+                    continue;
+                }
+                let name = format!("{ident}-{pages}-page-{kind}");
+                match kind {
+                    "header" => self.headers.push((name, paragraphs)),
+                    _ => self.footers.push((name, paragraphs)),
+                }
+            }
+        }
+        for (name, set) in [
+            ("pageMasterFirstPageDifferent", first),
+            ("pageMasterLeftRightPagesDifferent", left),
+        ] {
+            properties.push((name.to_owned(), Value::Number(f64::from(u8::from(set)))));
+        }
+        self.sections.push(Style {
+            family: Family::Section,
+            id: Some(ident.clone()),
+            ident: Some(ident.clone()),
+            name: None,
+            parent: None,
+            properties: Properties(properties),
+        });
+        Some(ident)
+    }
+
     fn skip(&mut self, name: &str) {
         match self.skipped.iter_mut().find(|(n, _)| n == name) {
             Some((_, count)) => *count += 1,
@@ -355,12 +632,26 @@ impl Reader<'_> {
             .collect();
         let styles = table(text, 5);
         let levels = table(text, 6);
+        let lists = table(text, 7);
+        let mut list = None;
         let characters = table(text, 8);
         let attachments = table(text, 9);
         let links = table(text, 11);
         let notes = table(text, 16);
         let comments = table(text, 23);
-        let mut next = [0usize; 7];
+        // The page masters of the body: where each section starts, with
+        // its headers and footers.
+        let masters = if self.depth == 1 {
+            table(text, 17)
+        } else {
+            Vec::new()
+        };
+        let layouts = if self.depth == 1 {
+            table(text, 12)
+        } else {
+            Vec::new()
+        };
+        let mut next = [0usize; 10];
         let mut paragraphs = Vec::new();
         let mut paragraph = Paragraph::default();
         let mut attrs = Attrs::default();
@@ -373,6 +664,19 @@ impl Reader<'_> {
             }
             if let Some((_, e)) = starting(&levels, &mut next[1], here).last() {
                 paragraph.list_level = e.uint(2).map_or(0, |l| l.min(8) as u8);
+            }
+            if let Some((_, e)) = starting(&masters, &mut next[8], here).last()
+                && let Some(id) = e.reference(2)
+            {
+                paragraph.section = self.section(id);
+            }
+            if let Some((_, e)) = starting(&layouts, &mut next[9], here).last()
+                && let Some(id) = e.reference(2)
+            {
+                paragraph.layout = Some(style_ident(id));
+            }
+            if let Some((_, e)) = starting(&lists, &mut next[7], here).last() {
+                list = e.reference(2);
             }
             if let Some((_, e)) = starting(&characters, &mut next[2], here).last() {
                 attrs.style = e.reference(2).map(style_ident);
@@ -425,45 +729,67 @@ impl Reader<'_> {
                 });
                 continue;
             }
+            // A section break ends its paragraph, and starts a page
+            // unless a section starts after it.
+            let ends = matches!(c, '\n' | '\u{2029}' | '\u{4}');
             let shown = match c {
-                '\n' | '\u{2029}' => {
-                    let style = paragraph.style.clone();
-                    let level = paragraph.list_level;
-                    paragraphs.push(std::mem::replace(
-                        &mut paragraph,
-                        Paragraph {
-                            style,
-                            list_level: level,
-                            ..Paragraph::default()
-                        },
-                    ));
-                    continue;
+                '\n' | '\u{2029}' => None,
+                '\u{4}' => {
+                    let starts = masters.iter().any(|(p, e)| {
+                        *p == at
+                            && e.reference(2)
+                                .is_some_and(|id| archive.get_of(id, kind::PAGE_MASTER).is_some())
+                    });
+                    (!starts).then_some(PAGE_BREAK)
                 }
-                '\r' | LINE_BREAK => LINE_BREAK,
-                // A page break, and a section break, which starts a page.
-                '\u{4}' | '\u{5}' => PAGE_BREAK,
-                '\u{c}' => COLUMN_BREAK,
-                '\t' => '\t',
-                c if c < ' ' || c == FIELD => continue,
-                c => c,
+                '\r' | LINE_BREAK => Some(LINE_BREAK),
+                '\u{5}' => Some(PAGE_BREAK),
+                '\u{c}' => Some(COLUMN_BREAK),
+                '\t' => Some('\t'),
+                c if c < ' ' || c == FIELD => None,
+                c => Some(c),
             };
-            match paragraph.runs.last_mut() {
-                Some(run)
-                    if run.field.is_none()
-                        && run.style == attrs.style
-                        && run.link == attrs.link =>
-                {
-                    run.text.push(shown);
+            if let Some(shown) = shown {
+                match paragraph.runs.last_mut() {
+                    Some(run)
+                        if run.field.is_none()
+                            && run.style == attrs.style
+                            && run.link == attrs.link =>
+                    {
+                        run.text.push(shown);
+                    }
+                    _ => paragraph.runs.push(Run {
+                        style: attrs.style.clone(),
+                        link: attrs.link.clone(),
+                        text: shown.to_string(),
+                        ..Run::default()
+                    }),
                 }
-                _ => paragraph.runs.push(Run {
-                    style: attrs.style.clone(),
-                    link: attrs.link.clone(),
-                    text: shown.to_string(),
-                    ..Run::default()
-                }),
+            }
+            if ends {
+                let style = paragraph.style.clone();
+                let level = paragraph.list_level;
+                self.in_list(&mut paragraph, list);
+                paragraphs.push(std::mem::replace(
+                    &mut paragraph,
+                    Paragraph {
+                        style,
+                        list_level: level,
+                        ..Paragraph::default()
+                    },
+                ));
             }
         }
-        if !paragraph.runs.is_empty() || paragraphs.is_empty() {
+        // A section that starts at the end, after a section break, is
+        // an empty paragraph of its own.
+        if let Some((_, e)) = starting(&masters, &mut next[8], at).last()
+            && let Some(id) = e.reference(2)
+            && let Some(section) = self.section(id)
+        {
+            paragraph.section = Some(section);
+        }
+        if !paragraph.runs.is_empty() || paragraphs.is_empty() || paragraph.section.is_some() {
+            self.in_list(&mut paragraph, list);
             paragraphs.push(paragraph);
         }
         paragraphs

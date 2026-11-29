@@ -205,3 +205,242 @@ fn w169_an_index_zip_is_looked_into_once() {
     let bytes = flat_file(&[("Index.zip", flat_file(&[("Index/Document.iwa", archive())]))]);
     check(&read_pages(&bytes).unwrap());
 }
+
+#[test]
+fn w169_lists_are_read_with_their_labels() {
+    // A numbered list of two items, a paragraph out of it, and a bulleted
+    // item at the second level.
+    // 1. at the first level.
+    let formats = [0u8];
+    let numbered = Writer::new()
+        .message(1, &Writer::new().string(2, "Numbered"))
+        .bytes(11, &[3, 2])
+        .bytes(15, &formats)
+        .string(16, "")
+        .string(16, "–")
+        .bytes(
+            12,
+            &[18.0f32, 18.0]
+                .iter()
+                .flat_map(|f| f.to_le_bytes())
+                .collect::<Vec<u8>>(),
+        );
+    let body_style = Writer::new().message(1, &Writer::new().string(2, "Body"));
+    let text = "one\ntwo\nout\nsub";
+    let body = Writer::new()
+        .string(3, text)
+        .message(5, &table(&[entry(0, 20)]))
+        .message(
+            6,
+            &table(&[
+                Writer::new().uint(1, 0),
+                Writer::new().uint(1, 12).uint(2, 1),
+            ]),
+        )
+        .message(
+            7,
+            &table(&[entry(0, 30), Writer::new().uint(1, 8), entry(12, 30)]),
+        );
+    let bytes = write_archive(&[
+        (1, kind::DOCUMENT, Writer::new().reference(4, 10)),
+        (10, kind::TEXT, body),
+        (20, kind::PARAGRAPH_STYLE, body_style),
+        (30, 2023, numbered),
+    ]);
+    let document = read_pages(&flat_file(&[("Index/Document.iwa", bytes)])).unwrap();
+    let labels: Vec<String> = document
+        .styles()
+        .list_items(document.body().iter())
+        .into_iter()
+        .map(|item| item.map_or("-".into(), |i| i.label))
+        .collect();
+    assert_eq!(labels, ["1.", "2.", "-", "–"]);
+    // The paragraphs keep the style they had.
+    let styles = document.styles();
+    assert!(
+        document
+            .body()
+            .iter()
+            .all(|p| p.style() == styles.default_paragraph())
+    );
+    assert!(styles.by_name(StyleFamily::List, "Numbered").is_some());
+}
+
+#[test]
+fn w169_sections_with_their_headers_and_footers_are_read() {
+    use desk_model::{MarginKind, MarginPages, MarginPlace, Section, Start};
+    // Two sections, the second with headers and footers of its own, after
+    // a section break.
+    let text_of = |s: &str| Writer::new().string(3, s);
+    let parts = |header: u64, footer: u64| {
+        Writer::new()
+            .message(1, &Writer::new().uint(1, header))
+            .message(2, &Writer::new().uint(1, footer))
+    };
+    let body = Writer::new()
+        .string(3, "First\u{4}Second")
+        .message(5, &table(&[entry(0, 20)]))
+        .message(17, &table(&[entry(0, 60), entry(6, 61)]));
+    let bytes = write_archive(&[
+        (1, kind::DOCUMENT, Writer::new().reference(4, 10)),
+        (10, kind::TEXT, body),
+        (
+            20,
+            kind::PARAGRAPH_STYLE,
+            Writer::new().message(1, &Writer::new().string(2, "Body")),
+        ),
+        (60, kind::PAGE_MASTER, Writer::new().reference(25, 70)),
+        (
+            61,
+            kind::PAGE_MASTER,
+            Writer::new()
+                .bool(17, false)
+                .reference(25, 71)
+                .reference(23, 72),
+        ),
+        (70, kind::HEADERS_AND_FOOTERS, parts(80, 81)),
+        (71, kind::HEADERS_AND_FOOTERS, parts(82, 83)),
+        (
+            72,
+            kind::HEADERS_AND_FOOTERS,
+            Writer::new().message(1, &Writer::new().uint(1, 84)),
+        ),
+        (80, kind::TEXT, text_of("Header one")),
+        (81, kind::TEXT, text_of("Footer one")),
+        (82, kind::TEXT, text_of("Header two")),
+        (83, kind::TEXT, text_of("Footer two")),
+        (84, kind::TEXT, text_of("First page two")),
+    ]);
+    let document = read_pages(&flat_file(&[("Index/Document.iwa", bytes)])).unwrap();
+    let texts: Vec<String> = document.body().iter().map(|p| p.text()).collect();
+    assert_eq!(texts, ["First", "Second"]);
+    let sections: Vec<(desk_model::NodeId, Section)> = document
+        .body()
+        .iter()
+        .filter_map(|p| match p.attrs().start.clone().flatten().as_deref() {
+            Some(Start::Section(section, _)) => Some((p.id(), *section)),
+            _ => None,
+        })
+        .collect();
+    assert_eq!(sections.len(), 1);
+    assert!(sections[0].1.own_margins);
+    assert!(sections[0].1.first_page_different);
+    let part = |section, kind, pages| {
+        document
+            .section_headers_footers(section)
+            .get(MarginPlace::new(kind, pages))
+            .iter()
+            .map(|p| p.text())
+            .collect::<Vec<_>>()
+    };
+    assert_eq!(
+        part(None, MarginKind::Header, MarginPages::Default),
+        ["Header one"]
+    );
+    assert_eq!(
+        part(None, MarginKind::Footer, MarginPages::Default),
+        ["Footer one"]
+    );
+    let second = Some(sections[0].0);
+    assert_eq!(
+        part(second, MarginKind::Header, MarginPages::Default),
+        ["Header two"]
+    );
+    assert_eq!(
+        part(second, MarginKind::Header, MarginPages::First),
+        ["First page two"]
+    );
+    assert!(document.page_setup().headers);
+}
+
+#[test]
+fn w169_columns_are_read() {
+    let two = Writer::new().message(
+        11,
+        &Writer::new().message(
+            7,
+            &Writer::new().message(1, &Writer::new().uint(1, 2).float(2, 0.1)),
+        ),
+    );
+    let body = Writer::new()
+        .string(3, "Text")
+        .message(5, &table(&[entry(0, 20)]))
+        .message(12, &table(&[entry(0, 90)]));
+    let bytes = write_archive(&[
+        (1, kind::DOCUMENT, Writer::new().reference(4, 10)),
+        (10, kind::TEXT, body),
+        (
+            20,
+            kind::PARAGRAPH_STYLE,
+            Writer::new().message(1, &Writer::new().string(2, "Body")),
+        ),
+        (90, kind::SECTION_STYLE, two),
+    ]);
+    let document = read_pages(&flat_file(&[("Index/Document.iwa", bytes)])).unwrap();
+    let columns = document.page_setup().layout.columns;
+    assert_eq!(columns.count, 2);
+}
+
+#[test]
+fn w169_each_section_of_a_page_master_has_its_headers() {
+    use desk_model::{MarginKind, MarginPages, MarginPlace, Start};
+    // Two sections of the same page master, the second at the end after
+    // a section break; a header with a blank line and an empty header of
+    // first pages, as a title page without one.
+    let body = Writer::new()
+        .string(3, "A\u{4}B\u{4}")
+        .message(5, &table(&[entry(0, 20)]))
+        .message(17, &table(&[entry(0, 60), entry(2, 61), entry(4, 61)]));
+    let bytes = write_archive(&[
+        (1, kind::DOCUMENT, Writer::new().reference(4, 10)),
+        (10, kind::TEXT, body),
+        (
+            20,
+            kind::PARAGRAPH_STYLE,
+            Writer::new().message(1, &Writer::new().string(2, "Body")),
+        ),
+        (60, kind::PAGE_MASTER, Writer::new()),
+        (
+            61,
+            kind::PAGE_MASTER,
+            Writer::new()
+                .bool(17, false)
+                .reference(23, 72)
+                .reference(25, 71),
+        ),
+        (
+            71,
+            kind::HEADERS_AND_FOOTERS,
+            Writer::new().message(1, &Writer::new().uint(1, 80)),
+        ),
+        (
+            72,
+            kind::HEADERS_AND_FOOTERS,
+            Writer::new().message(1, &Writer::new().uint(1, 81)),
+        ),
+        (80, kind::TEXT, Writer::new().string(3, "Line\n\nEnd")),
+        (81, kind::TEXT, Writer::new().string(3, "")),
+    ]);
+    let document = read_pages(&flat_file(&[("Index/Document.iwa", bytes)])).unwrap();
+    let texts: Vec<String> = document.body().iter().map(|p| p.text()).collect();
+    assert_eq!(texts, ["A", "B", ""]);
+    let sections: Vec<_> = document
+        .body()
+        .iter()
+        .filter_map(|p| match p.attrs().start.clone().flatten().as_deref() {
+            Some(Start::Section(section, _)) => Some((p.id(), *section)),
+            _ => None,
+        })
+        .collect();
+    assert_eq!(sections.len(), 2);
+    for (id, section) in sections {
+        assert!(section.first_page_different);
+        let header: Vec<String> = document
+            .section_headers_footers(Some(id))
+            .get(MarginPlace::new(MarginKind::Header, MarginPages::Default))
+            .iter()
+            .map(|p| p.text())
+            .collect();
+        assert_eq!(header, ["Line", "", "End"]);
+    }
+}
