@@ -1833,7 +1833,7 @@ impl DocumentWindow {
         }
         self.templates_banner.set_revealed(visiting);
         // A page of the templates is a template: none is added or taken
-        // away there.
+        // away there, and the document is not locked until Done.
         if visiting {
             for action in [
                 "delete-page",
@@ -1841,6 +1841,8 @@ impl DocumentWindow {
                 "insert-layout-break",
                 "insert-section-break",
                 "captured-pages",
+                // Done would be refused on a document locked meanwhile.
+                "lock-document",
             ] {
                 self.enable(action, false);
             }
