@@ -1198,6 +1198,36 @@ fn list_levels(style: &odf::ListStyle, pictures: &[(String, Vec<u8>)]) -> [ListL
 }
 
 /// A list style of the model as one of ODF.
+/// The name of the automatic list style of an item whose level `own` is
+/// its own, made the first time (LST-02).
+fn override_name(
+    styles: &desk_model::Styles,
+    item: &desk_model::ListItem,
+    own: Option<std::sync::Arc<ListLevel>>,
+    overrides: &mut HashMap<[ListLevel; LIST_LEVELS], String>,
+    automatic: &mut Vec<odf::ListStyle>,
+    pictures: &mut Vec<(String, Vec<u8>)>,
+) -> Option<String> {
+    let own = own?;
+    let style = styles.list(item.style)?;
+    let mut levels = (*style.levels).clone();
+    levels[usize::from(item.level)] = (*own).clone();
+    let count = overrides.len();
+    let name = overrides.entry(levels.clone()).or_insert_with(|| {
+        let name = format!("LO{}", count + 1);
+        automatic.push(odf_list_style(
+            &ListStyle {
+                levels: levels.into(),
+                ..style.clone()
+            },
+            name.clone(),
+            pictures,
+        ));
+        name
+    });
+    Some(name.clone())
+}
+
 fn odf_list_style(
     style: &ListStyle,
     name: String,
@@ -1482,12 +1512,22 @@ fn import_text(source: &odf::TextDocument) -> Result<Document, FilterError> {
     // with: their levels go on the items.
     // Those of items that deletions took too (B-068), but not those that
     // a list has as its own.
+    // Those of the items of notes too (B-075).
     let items = || {
-        source
-            .body
-            .iter()
-            .chain(source.tracked_changes.iter().flat_map(|r| &r.deleted))
-            .filter_map(|p| p.list.as_ref())
+        let story = || {
+            source
+                .body
+                .iter()
+                .chain(source.tracked_changes.iter().flat_map(|r| &r.deleted))
+        };
+        let notes = story()
+            .flat_map(|p| &p.spans)
+            .filter_map(|span| match &span.field {
+                Some(odf::Field::Note(note)) => Some(note.body.iter()),
+                _ => None,
+            })
+            .flatten();
+        story().chain(notes).filter_map(|p| p.list.as_ref())
     };
     let own: HashSet<&str> = items().map(|m| m.style.as_str()).collect();
     let overriding: HashSet<&str> = items()
@@ -1655,12 +1695,7 @@ fn import_text(source: &odf::TextDocument) -> Result<Document, FilterError> {
         .get(0)
         .expect("a new document has a paragraph")
         .id();
-    // The list styles that a list was met with, for lists that start
-    // again rather than going on from the one before.
-    let mut listed: HashSet<StyleId> = HashSet::new();
-    // Whether a header started its list, which the first item after it
-    // starts again as the list would (B-052).
-    let mut header_first = false;
+    let mut restarts = ListRestarts::default();
 
     let page = &source.page_layout;
     let mut setup = PageSetup::default();
@@ -1966,21 +2001,7 @@ fn import_text(source: &odf::TextDocument) -> Result<Document, FilterError> {
         {
             let mut attrs = built.attrs().clone();
             member_attrs(source, &document, list, member, built.style(), &mut attrs);
-            let first = if member.header {
-                header_first = member.first;
-                false
-            } else {
-                std::mem::take(&mut header_first) || member.first
-            };
-            let restart = first && !member.continues && listed.contains(&list);
-            if let Some(start) = member.start.filter(|_| !member.header) {
-                attrs.list_start = Some(Some(start));
-            } else if restart && let Some(style) = document.styles().list(list) {
-                attrs.list_start = Some(Some(style.level(member.level).start));
-            }
-            if !member.header {
-                listed.insert(list);
-            }
+            restarts.start(&document, list, member, &mut attrs);
             built = Paragraph::from_runs(
                 built.id(),
                 built.style(),
@@ -2372,6 +2393,23 @@ fn import_text(source: &odf::TextDocument) -> Result<Document, FilterError> {
         relative,
         tracked,
     )?;
+    // The backgrounds of the sections that start at paragraphs a deletion
+    // took, now in the body (B-076).
+    for (id, name) in &taken_masters {
+        if let Some(fill) = source
+            .masters
+            .iter()
+            .find(|(n, _)| n == name)
+            .and_then(|(_, page)| page.background.as_ref())
+            .and_then(|f| page_fill(source, f))
+            && document.body().iter().any(|p| p.id() == *id)
+        {
+            document.apply(Op::SetSectionBackground {
+                section: Some(*id),
+                fill: Some(fill),
+            })?;
+        }
+    }
     // Then the objects that changes moved, with the paragraphs they were
     // at all there.
     changes::import_moves(source, &mut document, &moved)?;
@@ -2636,20 +2674,47 @@ fn import_tracked(
                         })
                 };
                 // A master page of its own gives it its headers and
-                // footers, which come with those of the body (B-076).
-                let start = match start {
-                    Some(Start::Section(section, layout))
-                        if own_master_page(source, paragraph).is_some() =>
-                    {
-                        Some(Start::Section(
-                            Section {
-                                own_margins: true,
-                                ..section
-                            },
-                            layout,
-                        ))
+                // footers, which come with those of the body, and the
+                // format of the numbers of its pages when the section
+                // does not give it (B-076). The same paragraphs as those
+                // whose headers and footers are taken.
+                let own_master = (!name.is_empty())
+                    .then(|| own_master_page(source, paragraph))
+                    .flatten();
+                let start = match own_master {
+                    Some(master) => {
+                        let format = source
+                            .masters
+                            .iter()
+                            .find(|(n, _)| n == master)
+                            .map(|(_, m)| number_format(m.num_format.as_deref()))
+                            .unwrap_or_default();
+                        Some(match start {
+                            Some(Start::Section(section, layout)) => Start::Section(
+                                Section {
+                                    own_margins: true,
+                                    number_format: if section.number_format == NumberFormat::Decimal
+                                    {
+                                        format
+                                    } else {
+                                        section.number_format
+                                    },
+                                    ..section
+                                },
+                                layout,
+                            ),
+                            other => Start::Section(
+                                Section {
+                                    first_number: page_number,
+                                    own_margins: true,
+                                    number_format: format,
+                                    ..Section::default()
+                                },
+                                other.map_or_else(|| page_layout(source, &setup), |s| *s.layout()),
+                            ),
+                        })
                     }
-                    other => other,
+                    None => start,
                 };
                 if let Some(start) = start {
                     if matches!(start, Start::Section(..)) {
@@ -2814,6 +2879,45 @@ fn member_attrs(
     }
 }
 
+/// Where the lists of a story start again rather than going on from the
+/// list before.
+#[derive(Default)]
+struct ListRestarts {
+    /// The list styles that a list was met with.
+    listed: HashSet<StyleId>,
+    /// Whether a header started its list, which the first item after it
+    /// starts again as the list would (B-052).
+    header_first: bool,
+}
+
+impl ListRestarts {
+    /// Sets the start of the item `member` of `list`, the next of its
+    /// story, on its attributes.
+    fn start(
+        &mut self,
+        document: &Document,
+        list: StyleId,
+        member: &odf::ListMember,
+        attrs: &mut ParaAttrs,
+    ) {
+        let first = if member.header {
+            self.header_first = member.first;
+            false
+        } else {
+            std::mem::take(&mut self.header_first) || member.first
+        };
+        let restart = first && !member.continues && self.listed.contains(&list);
+        if let Some(start) = member.start.filter(|_| !member.header) {
+            attrs.list_start = Some(Some(start));
+        } else if restart && let Some(style) = document.styles().list(list) {
+            attrs.list_start = Some(Some(style.level(member.level).start));
+        }
+        if !member.header {
+            self.listed.insert(list);
+        }
+    }
+}
+
 /// The master page that an ODF paragraph of the body starts, through its
 /// automatic style, when it has headers and footers of its own: not one
 /// that matches the page before (W098).
@@ -2850,6 +2954,8 @@ fn import_note(
 ) -> Result<NodeId, FilterError> {
     let id = document.new_id();
     let mut paragraphs = Vec::with_capacity(note.body.len().max(1));
+    // Its lists start again as those of the body do, on their own.
+    let mut restarts = ListRestarts::default();
     // Its comments, after its mark in its first paragraph (W149).
     let mut comments: Vec<(NodeId, usize, odf::Field)> = Vec::new();
     for (i, paragraph) in note.body.iter().enumerate() {
@@ -2872,9 +2978,7 @@ fn import_note(
             Some((member, list)) => {
                 let mut attrs = built.attrs().clone();
                 member_attrs(source, document, list, member, built.style(), &mut attrs);
-                if let Some(start) = member.start.filter(|_| !member.header) {
-                    attrs.list_start = Some(Some(start));
-                }
+                restarts.start(document, list, member, &mut attrs);
                 Paragraph::from_runs(
                     built.id(),
                     built.style(),
@@ -4614,35 +4718,14 @@ pub fn export(document: &Document) -> odf::TextDocument {
         let list = item.as_ref().map(|item| {
             let first = previous != Some(item.style);
             let start = paragraph.attrs().list_start.flatten();
-            let style_override =
-                paragraph
-                    .attrs()
-                    .list_override
-                    .clone()
-                    .flatten()
-                    .and_then(|own| {
-                        let style = styles.list(item.style)?;
-                        let mut levels = (*style.levels).clone();
-                        levels[usize::from(item.level)] = (*own).clone();
-                        let key = levels.clone();
-                        let count = overrides.len();
-                        let name = overrides
-                            .entry(key)
-                            .or_insert_with(|| {
-                                let name = format!("LO{}", count + 1);
-                                out.automatic_list_styles.push(odf_list_style(
-                                    &ListStyle {
-                                        levels: levels.into(),
-                                        ..style.clone()
-                                    },
-                                    name.clone(),
-                                    &mut pictures,
-                                ));
-                                name
-                            })
-                            .clone();
-                        Some(name)
-                    });
+            let style_override = override_name(
+                styles,
+                item,
+                paragraph.attrs().list_override.clone().flatten(),
+                &mut overrides,
+                &mut out.automatic_list_styles,
+                &mut pictures,
+            );
             let member = odf::ListMember {
                 style: names[&item.style].clone(),
                 level: item.level,
@@ -4690,15 +4773,29 @@ pub fn export(document: &Document) -> odf::TextDocument {
         // The lists of its paragraphs (B-075).
         let items = styles.list_items(note.paragraphs.iter());
         let mut previous: Option<StyleId> = None;
+        let mut listed: HashSet<StyleId> = HashSet::new();
         for (paragraph, item) in note.paragraphs.iter().zip(&items) {
-            let list = item.as_ref().map(|item| odf::ListMember {
-                style: names[&item.style].clone(),
-                level: item.level,
-                start: paragraph.attrs().list_start.flatten(),
-                style_override: None,
-                first: previous != Some(item.style),
-                continues: false,
-                header: paragraph.attrs().list_header.unwrap_or(false),
+            let list = item.as_ref().map(|item| {
+                let first = previous != Some(item.style);
+                let start = paragraph.attrs().list_start.flatten();
+                let member = odf::ListMember {
+                    style: names[&item.style].clone(),
+                    level: item.level,
+                    start,
+                    style_override: override_name(
+                        styles,
+                        item,
+                        paragraph.attrs().list_override.clone().flatten(),
+                        &mut overrides,
+                        &mut out.automatic_list_styles,
+                        &mut pictures,
+                    ),
+                    first,
+                    continues: first && start.is_none() && listed.contains(&item.style),
+                    header: paragraph.attrs().list_header.unwrap_or(false),
+                };
+                listed.insert(item.style);
+                member
             });
             previous = item.as_ref().map(|i| i.style);
             // The level and start of an item are in the list elements.

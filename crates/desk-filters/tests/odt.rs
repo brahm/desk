@@ -1157,6 +1157,10 @@ fn lst_lists_in_notes_are_kept() {
 <text:list-item><text:p>one</text:p></text:list-item>
 <text:list-item><text:p>two</text:p></text:list-item>
 </text:list>
+<text:p>Then:</text:p>
+<text:list text:style-name="L1">
+<text:list-item><text:p>three</text:p></text:list-item>
+</text:list>
 </text:note-body></text:note> after.</text:p>
 </office:text></office:body>
 </office:document-content>"#;
@@ -1171,9 +1175,11 @@ fn lst_lists_in_notes_are_kept() {
             .collect()
     };
     let document = import(&source).unwrap();
-    assert_eq!(labels_of_note(&document), ["-", "", "a)", "b)"]);
+    // A list after another of its style starts again, as in the body.
+    let labels = ["-", "", "a)", "b)", "-", "a)"];
+    assert_eq!(labels_of_note(&document), labels);
     let again = read_odt(&write_odt(&document).unwrap()).unwrap();
-    assert_eq!(labels_of_note(&again), ["-", "", "a)", "b)"]);
+    assert_eq!(labels_of_note(&again), labels);
 }
 
 #[test]

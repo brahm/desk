@@ -3173,18 +3173,22 @@ impl Exporter<'_> {
             parts.push(format!("{name}={}", caption.paragraphs.len()));
             for p in caption.paragraphs.iter() {
                 let mut written = self.paragraph(p, &mut track);
-                written.style = Some(self.style(
-                    "P",
-                    odf::Family::Paragraph,
-                    written.style.take(),
-                    odf::Properties {
-                        text: odf::TextProperties {
-                            hidden: true,
-                            ..odf::TextProperties::default()
-                        },
-                        ..Default::default()
-                    },
-                ));
+                // An automatic style cannot be a parent: its own parent
+                // and properties are taken, with the text hidden.
+                let named = written.style.take();
+                let own = named.as_deref().and_then(|name| {
+                    self.automatic
+                        .iter()
+                        .find(|s| s.family == odf::Family::Paragraph && s.name == name)
+                });
+                let (parent, mut properties) = match own {
+                    Some(s) => (s.parent.clone(), s.properties.clone()),
+                    None => (named, odf::Properties::default()),
+                };
+                properties.text.hidden = true;
+                let prefix = if self.master { "MOP" } else { "OP" };
+                written.style =
+                    Some(self.style(prefix, odf::Family::Paragraph, parent, properties));
                 paragraphs.push(written);
             }
         }
