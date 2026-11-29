@@ -30,6 +30,7 @@ use crate::sf::{
     Stylesheet, Tab, Value,
 };
 
+mod formulas;
 mod looks;
 mod objects;
 mod tables;

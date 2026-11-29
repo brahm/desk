@@ -3959,6 +3959,11 @@ paragraph, and objects on a second page.
   or a picture), the line, the opacity and the shadow of the graphic
   style of a shape or text box, and of the style of a picture, with
   what their parent styles give.
+- The sixth reads the formulas of cells, from their tokens in reverse
+  Polish order: operators, functions by their numbers, numbers, texts,
+  truth values and references, relative to the cell or absolute. A
+  formula that has a token the reader does not know keeps the value
+  that Pages showed and is named in the Warnings window.
 - Nothing was moved to another phase.
 
 ## Decisions, with their reasons and consequences

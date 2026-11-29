@@ -60,6 +60,10 @@ pub struct TableCell {
     pub col: u32,
     /// What it holds.
     pub content: CellContent,
+    /// For a formula of the current Pages, the value it showed when the
+    /// document was saved, kept for a formula that cannot be computed;
+    /// [`CellContent::Empty`] otherwise.
+    pub value: CellContent,
     /// `sf:row-span`: how many rows it takes, merged.
     pub rows: u32,
     /// `sf:col-span`: how many columns it takes, merged.
@@ -357,6 +361,7 @@ pub(super) fn read(ids: &Ids<'_>, styles: &Styles<'_>, element: &Element) -> Opt
                 row,
                 col: col as u32,
                 content,
+                value: CellContent::Empty,
                 rows: rows_spanned.min(rows - row),
                 cols: cols_spanned.min(cols - col as u32),
             });
