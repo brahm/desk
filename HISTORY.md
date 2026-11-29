@@ -23,6 +23,9 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 * Added: Desk Writer opens Word documents (.docx), with their styles,
   lists, sections, headers and footers, notes, comments, tracked
   changes, fields, tables and pictures (#291).
+* Added: Export To > EPUB… in Desk Writer, reflowable or fixed layout,
+  with title, author, cover, category, language, the contents from the
+  table of contents and the fonts inside (#293).
 * Added: what Pages 15.4 does when it exports, prints, takes a password
   or saves a template, seen on the Mac for the plan of W5 (#287).
 

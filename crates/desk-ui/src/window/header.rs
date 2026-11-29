@@ -198,6 +198,7 @@ pub(super) fn main_menu(info: AppInfo, opens: bool, view: &gio::Menu) -> gio::Me
         let export = gio::Menu::new();
         export.append(Some(&tr("_PDF…")), Some("win.export-pdf"));
         export.append(Some(&tr("_Word…")), Some("win.export-word"));
+        export.append(Some(&tr("_EPUB…")), Some("win.export-epub"));
         save.append_submenu(Some(&tr("_Export To")), &export);
         save.append(Some(&tr("_Print…")), Some("win.print"));
         save.append(

@@ -3778,6 +3778,27 @@ paragraph, and objects on a second page.
   follows their paragraph for now), and the password of Word in step 6.
 - Nothing was moved to another phase.
 
+### 29 November: export EPUB (step 5 of W5)
+
+- Writer has File > Export To > EPUB…, with what Pages 15.4 asks:
+  Title, Author, Cover (none, the first page or a picture), Layout
+  (Reflowable or Fixed Layout) and, in Advanced Options, Category,
+  Language, Use Table of Contents and Embed Fonts (EXP-09; W032, W174).
+- *How:* `desk-filters` writes EPUB 3.3. A reflowable book has a
+  chapter at each paragraph of the first style of the table of contents
+  and at each break of page or section, its contents from the styles of
+  the table of contents, notes at the end of each chapter, tables as
+  tables and objects as pictures; pending changes are accepted and
+  comments left out, as Pages does. A fixed layout book has a page for
+  each page, drawn by Desk as SVG, so its text cannot be selected. The
+  fonts the text uses go inside when asked.
+- Checked with EPUBCheck 5.2.1, reflowable and fixed, with no errors or
+  warnings; it found that a table in the line of a paragraph was inside
+  that paragraph, which XHTML does not allow, and the table now goes
+  after it. Apple Books on the Mac opens them in the validation at the
+  end.
+- Nothing was moved to another phase.
+
 ## Decisions, with their reasons and consequences
 
 Ids `D-nnn` and `R-nnn` are those of [decisions.md](decisions.md).

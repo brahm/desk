@@ -186,6 +186,192 @@ pub fn ask_pdf(
     dialog.present(Some(window));
 }
 
+/// What the EPUB export offers before it asks: the title, the author and
+/// the language that the document gives, whether it is a page layout
+/// document, which only a fixed layout holds, and whether it has styles
+/// that a table of contents lists.
+pub struct EpubDefaults {
+    /// The title.
+    pub title: String,
+    /// The author.
+    pub author: String,
+    /// The language, as a BCP 47 tag.
+    pub language: String,
+    /// Whether it is a page layout document.
+    pub page_layout: bool,
+    /// Whether its tables of contents list styles.
+    pub has_toc: bool,
+}
+
+/// Asks how to export an EPUB, as the EPUB tab of Export To of Pages 15.4
+/// does (EXP-09): the title, the author, the cover, the layout, and in
+/// Advanced Options the category, the language, the table of contents
+/// and the fonts; then a picture for the cover when one is chosen, then
+/// where to save, and calls `chosen` with all of it.
+pub fn ask_epub(
+    window: &gtk::Window,
+    defaults: EpubDefaults,
+    folder: Option<&Path>,
+    stem: &str,
+    chosen: impl Fn(crate::EpubSettings, PathBuf) + 'static,
+) {
+    let dialog = adw::AlertDialog::new(Some(&tr("Export to EPUB")), None);
+    let list = gtk::ListBox::builder()
+        .selection_mode(gtk::SelectionMode::None)
+        .css_classes(["boxed-list"])
+        .build();
+    let title = adw::EntryRow::builder()
+        .title(tr("_Title"))
+        .use_underline(true)
+        .text(&defaults.title)
+        .build();
+    list.append(&title);
+    let author = adw::EntryRow::builder()
+        .title(tr("_Author"))
+        .use_underline(true)
+        .text(&defaults.author)
+        .build();
+    list.append(&author);
+    let covers = gtk::StringList::new(&[]);
+    for cover in [tr("None"), tr("First Page"), tr("Picture…")] {
+        covers.append(&cover);
+    }
+    let cover = adw::ComboRow::builder()
+        .title(tr("_Cover"))
+        .use_underline(true)
+        .model(&covers)
+        .selected(1)
+        .build();
+    list.append(&cover);
+    let layouts = gtk::StringList::new(&[]);
+    for layout in [tr("Reflowable"), tr("Fixed Layout")] {
+        layouts.append(&layout);
+    }
+    // A page layout document has no text that flows.
+    let layout = adw::ComboRow::builder()
+        .title(tr("_Layout"))
+        .use_underline(true)
+        .model(&layouts)
+        .selected(u32::from(defaults.page_layout))
+        .sensitive(!defaults.page_layout)
+        .build();
+    list.append(&layout);
+    let advanced = adw::ExpanderRow::builder()
+        .title(tr("Advanced Options"))
+        .build();
+    let category = adw::EntryRow::builder()
+        .title(tr("Cate_gory"))
+        .use_underline(true)
+        .build();
+    advanced.add_row(&category);
+    let language = adw::EntryRow::builder()
+        .title(tr("_Language"))
+        .use_underline(true)
+        .text(&defaults.language)
+        .build();
+    advanced.add_row(&language);
+    let toc = adw::SwitchRow::builder()
+        .title(tr("Use _Table of Contents"))
+        .subtitle(tr(
+            "The contents of the book list the styles of the table of contents",
+        ))
+        .use_underline(true)
+        .active(defaults.has_toc)
+        .sensitive(defaults.has_toc)
+        .build();
+    advanced.add_row(&toc);
+    let fonts = adw::SwitchRow::builder()
+        .title(tr("Embed _Fonts"))
+        .use_underline(true)
+        .build();
+    advanced.add_row(&fonts);
+    list.append(&advanced);
+    dialog.set_extra_child(Some(&list));
+    dialog.add_response("cancel", &tr("_Cancel"));
+    dialog.add_response("export", &tr("_Export…"));
+    dialog.set_response_appearance("export", adw::ResponseAppearance::Suggested);
+    dialog.set_default_response(Some("export"));
+    dialog.set_close_response("cancel");
+    let window_for_save = window.clone();
+    let folder = folder.map(Path::to_owned);
+    let stem = stem.to_owned();
+    let chosen = Rc::new(chosen);
+    dialog.connect_response(None, move |_, response| {
+        if response != "export" {
+            return;
+        }
+        let settings = crate::EpubSettings {
+            title: title.text().trim().to_owned(),
+            author: author.text().trim().to_owned(),
+            first_page_cover: cover.selected() == 1,
+            cover: None,
+            fixed: layout.selected() == 1,
+            category: category.text().trim().to_owned(),
+            language: language.text().trim().to_owned(),
+            use_toc: toc.is_active(),
+            embed_fonts: fonts.is_active(),
+        };
+        let save = {
+            let window = window_for_save.clone();
+            let folder = folder.clone();
+            let stem = stem.clone();
+            let chosen = chosen.clone();
+            move |settings: crate::EpubSettings| {
+                ask_file(&window, EPUB, folder.as_deref(), &stem, move |path| {
+                    chosen(settings, path);
+                });
+            }
+        };
+        if cover.selected() == 2 {
+            ask_cover(&window_for_save, folder.as_deref(), move |picture| {
+                save(crate::EpubSettings {
+                    cover: Some(picture),
+                    ..settings.clone()
+                });
+            });
+        } else {
+            save(settings);
+        }
+    });
+    dialog.present(Some(window));
+}
+
+/// Asks for the picture of the cover of a book, PNG or JPEG.
+fn ask_cover(window: &gtk::Window, folder: Option<&Path>, chosen: impl FnOnce(Vec<u8>) + 'static) {
+    let filter = gtk::FileFilter::new();
+    filter.set_name(Some(&tr("Pictures")));
+    filter.add_mime_type("image/png");
+    filter.add_mime_type("image/jpeg");
+    let filters = gio::ListStore::new::<gtk::FileFilter>();
+    filters.append(&filter);
+    let dialog = gtk::FileDialog::builder()
+        .title(tr("Choose a Cover"))
+        .modal(true)
+        .filters(&filters)
+        .default_filter(&filter)
+        .build();
+    if let Some(folder) = folder {
+        dialog.set_initial_folder(Some(&gio::File::for_path(folder)));
+    }
+    let parent = window.clone();
+    dialog.open(Some(window), gio::Cancellable::NONE, move |result| {
+        let Some(path) = result.ok().and_then(|file| file.path()) else {
+            return;
+        };
+        match std::fs::read(&path) {
+            Ok(bytes) => chosen(bytes),
+            Err(error) => {
+                let alert = adw::AlertDialog::new(
+                    Some(&tr("The Cover Could Not Be Read")),
+                    Some(&error.to_string()),
+                );
+                alert.add_response("close", &tr("_Close"));
+                alert.present(Some(&parent));
+            }
+        }
+    });
+}
+
 /// A format that a document is exported to: what the Save dialog names
 /// and filters.
 #[derive(Clone, Copy)]
@@ -202,6 +388,12 @@ pub const PDF: FileKind = FileKind {
     media_type: "application/pdf",
 };
 
+/// EPUB (W174).
+pub const EPUB: FileKind = FileKind {
+    extension: "epub",
+    media_type: "application/epub+zip",
+};
+
 /// Word (W172).
 pub const WORD: FileKind = FileKind {
     extension: "docx",
@@ -213,6 +405,7 @@ impl FileKind {
     fn filter_name(self) -> String {
         match self.extension {
             "pdf" => tr("PDF document"),
+            "epub" => tr("EPUB book"),
             _ => tr("Word document"),
         }
     }
@@ -221,6 +414,7 @@ impl FileKind {
     fn title(self) -> String {
         match self.extension {
             "pdf" => tr("Export to PDF"),
+            "epub" => tr("Export to EPUB"),
             _ => tr("Export to Word"),
         }
     }
@@ -289,6 +483,91 @@ fn with_extension(path: PathBuf, extension: &str) -> (PathBuf, bool) {
 /// The document as a Word document (W172), written by `write`: objects
 /// that Word cannot hold go as pictures of how they look, drawn here.
 pub fn docx_bytes(editor: &TextEditor, write: crate::WordFn) -> Result<Vec<u8>, String> {
+    with_pictures(editor, |document, pictures, _| write(document, pictures))
+}
+
+/// The document as an EPUB book (W032, W174), written by `write`: what a
+/// book cannot hold goes as pictures of how it looks, and the pages as
+/// SVG for a fixed layout and a cover of the first page.
+pub fn epub_bytes(
+    editor: &TextEditor,
+    settings: &crate::EpubSettings,
+    write: crate::EpubFn,
+) -> Result<Vec<u8>, String> {
+    with_pictures(editor, |document, pictures, layout| {
+        let mut system = desk_text::TextSystem::new();
+        let mut page_sizes = Vec::new();
+        let pages: Vec<Vec<u8>> = if settings.fixed || settings.first_page_cover {
+            // The pages as they show, without the marks of changes or the
+            // column of comments.
+            let sheets = desk_render::sheets(
+                layout,
+                &desk_render::Printed::default(),
+                desk_render::PrintOptions {
+                    backgrounds: true,
+                    comments: false,
+                },
+                &mut system,
+            );
+            let mut painter = desk_render::Painter::new().map_err(|e| e.to_string())?;
+            let count = if settings.fixed { sheets.len() } else { 1 };
+            page_sizes = sheets
+                .iter()
+                .take(count)
+                .map(|sheet| (f64::from(sheet.width), f64::from(sheet.height)))
+                .collect();
+            sheets
+                .iter()
+                .take(count)
+                .map(|sheet| painter.svg_bytes(sheet).map_err(|e| e.to_string()))
+                .collect::<Result<_, _>>()?
+        } else {
+            Vec::new()
+        };
+        // The paragraph at the top of the second page, even one that
+        // goes on from the first.
+        let text_start = layout
+            .pages
+            .get(1)
+            .and_then(|page| page.lines.iter().map(|l| l.paragraph).min())
+            .and_then(|index| document.body().iter().nth(index).map(|p| p.id()));
+        let system = RefCell::new(system);
+        let font = |family: &str, weight: u16, italic: bool| {
+            system.borrow_mut().font_file(family, weight, italic)
+        };
+        let modified = glib::DateTime::now_utc()
+            .and_then(|now| now.format("%Y-%m-%dT%H:%M:%SZ"))
+            .map(|t| t.to_string())
+            .unwrap_or_else(|_| "2026-01-01T00:00:00Z".to_owned());
+        write(
+            document,
+            settings,
+            &crate::EpubPictures {
+                pictures: crate::ExportPictures {
+                    picture: pictures.picture,
+                    page_starts: pictures.page_starts,
+                    page_numbers: pictures.page_numbers,
+                },
+                pages: &pages,
+                page_sizes: &page_sizes,
+                text_start,
+                font: &font,
+                modified: &modified,
+            },
+        )
+    })
+}
+
+/// Calls `export` with the document, pictures of its objects as they
+/// look, where its pages start and the layout of its pages.
+fn with_pictures<R>(
+    editor: &TextEditor,
+    export: impl FnOnce(
+        &desk_model::Document,
+        &crate::ExportPictures,
+        &desk_layout::DocumentLayout,
+    ) -> R,
+) -> R {
     let layout = editor.printed_layout();
     let document = editor.document();
     let body: Vec<desk_model::NodeId> = document.body().iter().map(|p| p.id()).collect();
@@ -349,13 +628,14 @@ pub fn docx_bytes(editor: &TextEditor, write: crate::WordFn) -> Result<Vec<u8>, 
         let mut painter = painter.borrow_mut();
         object_png(painter.as_mut()?, &list)
     };
-    write(
+    export(
         &document,
         &crate::ExportPictures {
             picture: &picture,
             page_starts: &starts,
             page_numbers: &page_numbers,
         },
+        &layout,
     )
 }
 
@@ -614,6 +894,66 @@ mod tests {
             assert!(with.contains("Hello world"));
             assert!(with.contains("Check this"));
             assert!(with.contains("Ana"));
+        });
+    }
+
+    #[test]
+    fn exp_09_a_book_gets_its_pages_as_svg_and_its_fonts() {
+        /// The pages, whether they are SVG, whether a font came, and the
+        /// size of the pages.
+        type Seen = (usize, bool, bool, (f64, f64));
+        thread_local! {
+            static SEEN: RefCell<Option<Seen>> =
+                const { RefCell::new(None) };
+        }
+        fn write(
+            document: &Document,
+            settings: &crate::EpubSettings,
+            pictures: &crate::EpubPictures,
+        ) -> Result<Vec<u8>, String> {
+            let svg = pictures
+                .pages
+                .iter()
+                .all(|p| String::from_utf8_lossy(p).contains("<svg"));
+            let family = document
+                .styles()
+                .printed_character(document.styles().default_paragraph())
+                .font_family;
+            let font = (pictures.font)(&family, 400, false).is_some();
+            assert!(settings.fixed);
+            SEEN.with(|s| {
+                *s.borrow_mut() = Some((
+                    pictures.pages.len(),
+                    svg,
+                    font,
+                    pictures.page_sizes.first().copied().unwrap_or_default(),
+                ));
+            });
+            assert!(pictures.modified.ends_with('Z'));
+            Ok(b"epub".to_vec())
+        }
+        crate::with_gtk(|| {
+            let mut document = Document::new_word_processing();
+            document
+                .transact("Typing", |edit| {
+                    let start = edit.document().start();
+                    edit.insert_text(start, "Hello book").map(|_| ())
+                })
+                .unwrap();
+            let editor = TextEditor::new(&crate::view::DocumentView::new(), document);
+            let settings = crate::EpubSettings {
+                fixed: true,
+                embed_fonts: true,
+                ..crate::EpubSettings::default()
+            };
+            assert_eq!(epub_bytes(&editor, &settings, write).unwrap(), b"epub");
+            let (pages, svg, font, size) = SEEN.with(|s| s.borrow_mut().take()).unwrap();
+            assert_eq!(pages, 1);
+            assert!(svg);
+            // The default font, or the free one that stands for it, is a
+            // file of its own.
+            assert!(font);
+            assert!(size.0 > 100.0 && size.1 > size.0);
         });
     }
 

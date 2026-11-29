@@ -251,7 +251,7 @@ thread_local! {
 }
 
 /// The actions that need a document.
-const DOCUMENT_ACTIONS: [&str; 101] = [
+const DOCUMENT_ACTIONS: [&str; 102] = [
     "outline",
     "screen-view",
     "text-size",
@@ -276,6 +276,7 @@ const DOCUMENT_ACTIONS: [&str; 101] = [
     "save-final",
     "export-pdf",
     "export-word",
+    "export-epub",
     "print",
     "duplicate",
     "fullscreen",
@@ -1576,6 +1577,10 @@ impl DocumentWindow {
             "export-word",
             has_document && self.opener.is_some_and(|o| o.word.is_some()),
         );
+        self.enable(
+            "export-epub",
+            has_document && self.opener.is_some_and(|o| o.epub.is_some()),
+        );
         // Paste Style is off until a style is copied, as in Pages.
         let copied = COPIED_STYLE.with(|c| c.borrow().is_some());
         self.enable("paste-style", has_document && copied);
@@ -1983,6 +1988,64 @@ impl DocumentWindow {
                 let Some(this) = weak.upgrade() else { return };
                 let Some(editor) = this.editor() else { return };
                 let written = crate::export::docx_bytes(&editor, write)
+                    .and_then(|bytes| std::fs::write(&path, bytes).map_err(|e| e.to_string()));
+                match written {
+                    Ok(()) => this.toasts.add_toast(adw::Toast::new(
+                        &tr("Exported {name}").replace("{name}", &display_name(&path)),
+                    )),
+                    Err(error) => this.alert(
+                        &tr("Cannot export {name}").replace("{name}", &display_name(&path)),
+                        &error,
+                    ),
+                }
+            },
+        );
+    }
+
+    /// Asks how and where to export the document as an EPUB book, and
+    /// writes it there (W032, W174, EXP-09).
+    fn export_epub(self: &Rc<Self>) {
+        let Some(write) = self.opener.and_then(|o| o.epub) else {
+            return;
+        };
+        let Some(editor) = self.editor() else { return };
+        let document = editor.document();
+        let metadata = document.metadata();
+        let stem = self.stem();
+        let defaults = crate::export::EpubDefaults {
+            title: if metadata.title.trim().is_empty() {
+                stem.clone()
+            } else {
+                metadata.title.trim().to_owned()
+            },
+            author: if metadata.author.trim().is_empty() {
+                glib::real_name().to_string_lossy().into_owned()
+            } else {
+                metadata.author.trim().to_owned()
+            },
+            language: {
+                let tag = document.language().tag().to_owned();
+                if tag == "und" { String::new() } else { tag }
+            },
+            page_layout: editor.is_page_layout(),
+            has_toc: !document.text_settings().toc.levels.is_empty(),
+        };
+        let folder = self
+            .path
+            .borrow()
+            .as_deref()
+            .and_then(Path::parent)
+            .map(Path::to_owned);
+        let weak = Rc::downgrade(self);
+        crate::export::ask_epub(
+            self.window().upcast_ref(),
+            defaults,
+            folder.as_deref(),
+            &stem,
+            move |settings, path| {
+                let Some(this) = weak.upgrade() else { return };
+                let Some(editor) = this.editor() else { return };
+                let written = crate::export::epub_bytes(&editor, &settings, write)
                     .and_then(|bytes| std::fs::write(&path, bytes).map_err(|e| e.to_string()));
                 match written {
                     Ok(()) => this.toasts.add_toast(adw::Toast::new(
@@ -3051,7 +3114,7 @@ impl DocumentWindow {
     }
 
     fn add_actions(self: &Rc<Self>) {
-        let simple: [(&str, WindowAction); 17] = [
+        let simple: [(&str, WindowAction); 18] = [
             ("warnings", |this| this.show_warnings()),
             // Edit in the table of contents of the sidebar: the styles it
             // lists are in the Document tab of the Inspector (W011).
@@ -3067,6 +3130,7 @@ impl DocumentWindow {
             ("save-final", Self::save_final),
             ("export-pdf", Self::export_pdf),
             ("export-word", Self::export_word),
+            ("export-epub", Self::export_epub),
             ("print", Self::print),
             ("duplicate", |this| this.duplicate()),
             ("revert", Self::revert),
