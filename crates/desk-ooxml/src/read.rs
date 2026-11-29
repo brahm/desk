@@ -58,7 +58,13 @@ pub fn read_docx(bytes: &[u8]) -> Result<WordDocument, OoxmlError> {
         media: HashMap::new(),
         headers: HashMap::new(),
         footers: HashMap::new(),
-        margins: (1440, 1440),
+        // The pages of the last section, which every part is read
+        // against, headers and notes too.
+        page: root
+            .child("w:body")
+            .and_then(|b| b.child("w:sectPr"))
+            .map(PageBox::of)
+            .unwrap_or_default(),
         para_ids: HashMap::new(),
         note: false,
         num_ids: HashMap::new(),
@@ -71,14 +77,55 @@ pub fn read_docx(bytes: &[u8]) -> Result<WordDocument, OoxmlError> {
     let body = root.child("w:body");
     if let Some(body) = body {
         if let Some(sect) = body.child("w:sectPr") {
-            let section = reader.section(sect);
-            reader.margins = (i64::from(section.margins.3), i64::from(section.margins.0));
-            reader.doc.section = section;
+            reader.doc.section = reader.section(sect);
         }
         reader.doc.body = reader.blocks(body);
     }
     reader.read_core();
     Ok(reader.doc)
+}
+
+/// The size of a page and its margins, in twips: what a picture placed
+/// from the page or the margins, by an offset or an alignment, is placed
+/// against. Word places it against the section it is in; this is the last
+/// section, which most documents have alone.
+#[derive(Clone, Copy, Debug)]
+struct PageBox {
+    size: (i64, i64),
+    /// Top, right, bottom and left.
+    margins: (i64, i64, i64, i64),
+}
+
+impl Default for PageBox {
+    fn default() -> Self {
+        Self {
+            size: (12_240, 15_840),
+            margins: (1440, 1440, 1440, 1440),
+        }
+    }
+}
+
+impl PageBox {
+    fn of(e: &Element) -> Self {
+        let mut page = Self::default();
+        let get = |e: &Element, name: &str, d: i64| {
+            twips(e.attr(name))
+                .map_or(d, i64::from)
+                .clamp(-(1 << 24), 1 << 24)
+        };
+        if let Some(size) = e.child("w:pgSz") {
+            page.size = (get(size, "w:w", 12_240), get(size, "w:h", 15_840));
+        }
+        if let Some(m) = e.child("w:pgMar") {
+            page.margins = (
+                get(m, "w:top", 1440),
+                get(m, "w:right", 1440),
+                get(m, "w:bottom", 1440),
+                get(m, "w:left", 1440).saturating_add(get(m, "w:gutter", 0).max(0)),
+            );
+        }
+        page
+    }
 }
 
 /// A relationship of a part.
@@ -240,9 +287,9 @@ struct Reader<'a> {
     /// The headers and footers read, by their part.
     headers: HashMap<String, usize>,
     footers: HashMap<String, usize>,
-    /// The left and top margins of the pages, which objects placed from
-    /// the margins are placed from.
-    margins: (i64, i64),
+    /// The size and the margins of the pages, which objects placed from
+    /// the page or the margins are placed against.
+    page: PageBox,
     /// The comments by the `w14:paraId` of their last paragraph, which
     /// `commentsExtended.xml` names them by.
     para_ids: HashMap<String, u32>,
@@ -1176,9 +1223,34 @@ impl Reader<'_> {
         let placement = match anchor {
             None => Placement::Inline,
             Some(a) => {
-                let offset = |name: &str| -> (Option<String>, i64) {
+                let emu_of = |twips: i64| twips * 635;
+                let PageBox {
+                    size: (width, height),
+                    margins: (top, right, bottom, left),
+                } = self.page;
+                // Where each origin starts on the page and how long it is,
+                // in EMU: the page, a margin, or the text between them.
+                let span = |from: Option<&str>, horizontal: bool| -> Option<(i64, i64)> {
+                    let (before, after, whole) = if horizontal {
+                        (left, right, width)
+                    } else {
+                        (top, bottom, height)
+                    };
+                    let (start, length) = match from {
+                        Some("page") => (0, whole),
+                        Some("margin" | "column") => (before, whole - before - after),
+                        Some("leftMargin" | "insideMargin" | "topMargin") => (0, before),
+                        Some("rightMargin" | "outsideMargin" | "bottomMargin") => {
+                            (whole - after, after)
+                        }
+                        _ => return None,
+                    };
+                    Some((emu_of(start), emu_of(length)))
+                };
+                let offset = |name: &str, horizontal: bool| -> (bool, i64) {
                     let p = a.child(name);
-                    let from = p.and_then(|p| p.attr("relativeFrom")).map(str::to_owned);
+                    let from = p.and_then(|p| p.attr("relativeFrom"));
+                    let size = emu(if horizontal { "cx" } else { "cy" });
                     let at = number::<i64>(
                         p.and_then(|p| p.child("wp:posOffset"))
                             .map(|o| o.text())
@@ -1186,19 +1258,24 @@ impl Reader<'_> {
                     )
                     .unwrap_or(0)
                     .clamp(-(1 << 40), 1 << 40);
-                    (from, at)
+                    let align = p.and_then(|p| p.child("wp:align")).map(|e| e.text());
+                    match span(from, horizontal) {
+                        // From the page or its margins: as from the page.
+                        Some((start, length)) => {
+                            let at = match align.as_deref() {
+                                Some("left" | "top" | "inside") => start,
+                                Some("center") => start + (length - size) / 2,
+                                Some("right" | "bottom" | "outside") => start + length - size,
+                                _ => start + at,
+                            };
+                            (true, at)
+                        }
+                        // From the paragraph, the line or the character.
+                        None => (false, at),
+                    }
                 };
-                let (h_from, mut x) = offset("wp:positionH");
-                let (v_from, mut y) = offset("wp:positionV");
-                // From the margins, as from the page with them added.
-                let emu_of = |twips: i64| twips * 635;
-                if h_from.as_deref() == Some("margin") || h_from.as_deref() == Some("column") {
-                    x += emu_of(self.margins.0);
-                }
-                let page = matches!(v_from.as_deref(), Some("page" | "margin" | "topMargin"));
-                if v_from.as_deref() == Some("margin") {
-                    y += emu_of(self.margins.1);
-                }
+                let (_, x) = offset("wp:positionH", true);
+                let (page, y) = offset("wp:positionV", false);
                 let wrap = if a.child("wp:wrapNone").is_some() {
                     WrapKind::None
                 } else if a.child("wp:wrapTopAndBottom").is_some() {
@@ -1500,7 +1577,8 @@ fn hyperlink_target(instruction: &str) -> Option<LinkTarget> {
         if arg == "\\l" {
             bookmark = iter.next().cloned();
         } else if arg.starts_with('\\') {
-            if matches!(arg.as_str(), "\\o" | "\\t" | "\\m") {
+            // `\m` and `\n` stand alone; `\o` and `\t` take a word.
+            if matches!(arg.as_str(), "\\o" | "\\t") {
                 iter.next();
             }
         } else if address.is_none() {
@@ -1528,9 +1606,10 @@ pub fn arguments(instruction: &str) -> Vec<String> {
                 quoted = !quoted;
                 any = true;
             }
-            '\\' if quoted && chars.peek() == Some(&'"') => {
-                current.push('"');
-                chars.next();
+            // In quotes, Word writes a quote or a backslash with a
+            // backslash before it.
+            '\\' if quoted && matches!(chars.peek(), Some('"' | '\\')) => {
+                current.extend(chars.next());
             }
             c if c.is_whitespace() && !quoted => {
                 if any || !current.is_empty() {
@@ -1550,6 +1629,19 @@ pub fn arguments(instruction: &str) -> Vec<String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn links_of_fields_keep_their_address() {
+        assert_eq!(
+            hyperlink_target(r#"HYPERLINK \m "https://example.org" \n"#),
+            Some(LinkTarget::External("https://example.org".to_owned()))
+        );
+        assert_eq!(
+            hyperlink_target(r#"HYPERLINK "C:\\Docs\\a.docx" \o "Tip""#),
+            Some(LinkTarget::External(r"C:\Docs\a.docx".to_owned()))
+        );
+        assert_eq!(arguments(r#"X "a \"b\"""#), ["X", r#"a "b""#]);
+    }
 
     #[test]
     fn targets_resolve_inside_the_package() {

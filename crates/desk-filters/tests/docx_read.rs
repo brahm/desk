@@ -540,3 +540,138 @@ fn doc_23_a_note_that_names_itself_and_a_huge_span_are_held() {
     assert!(table.cols() <= 1024, "{}", table.cols());
     assert_eq!(table.rows(), 1);
 }
+
+#[test]
+fn doc_23_what_the_review_of_the_reader_found() {
+    // A break in a numbered paragraph does not number the text after it.
+    let level = w::Level {
+        start: 1,
+        format: w::NumFormat::Decimal,
+        text: "%1.".to_owned(),
+        suffix: w::LevelSuffix::Tab,
+        left: 720,
+        hanging: 360,
+        run: w::RunProps::default(),
+    };
+    let item = |content| {
+        w::Block::Paragraph(w::Paragraph {
+            props: w::ParaProps {
+                numbering: Some((1, 0)),
+                ..w::ParaProps::default()
+            },
+            content,
+            ..w::Paragraph::default()
+        })
+    };
+    let revision = w::Revision {
+        id: 3,
+        author: "Ana".to_owned(),
+        date: Some("2026-11-24T13:00:00Z".to_owned()),
+    };
+    let deleted = |words: &str| w::Inline::Deleted {
+        change: revision.clone(),
+        content: vec![w::Inline::Run(w::Run::text(w::RunProps::default(), words))],
+    };
+    let word = w::WordDocument {
+        abstract_nums: vec![w::AbstractNum {
+            name: None,
+            levels: vec![level],
+        }],
+        nums: vec![
+            w::Num::default(),
+            w::Num {
+                abstract_num: 0,
+                restarts: Vec::new(),
+                levels: Vec::new(),
+            },
+        ],
+        body: vec![
+            item(vec![
+                text("Intro"),
+                w::Inline::Run(w::Run {
+                    content: vec![w::RunContent::Break(w::BreakKind::Page)],
+                    ..w::Run::default()
+                }),
+                text("more"),
+            ]),
+            item(vec![text("Next")]),
+            // A deletion that runs from one paragraph of a cell into the
+            // next, by one author at one time.
+            w::Block::Table(w::Table {
+                grid: vec![2880],
+                rows: vec![w::Row {
+                    cells: vec![w::Cell {
+                        span: 1,
+                        content: vec![
+                            w::Block::Paragraph(w::Paragraph {
+                                content: vec![text("kept "), deleted("gone")],
+                                mark_change: Some((revision.clone(), false)),
+                                ..w::Paragraph::default()
+                            }),
+                            paragraph(vec![deleted("also gone"), text("stays")]),
+                        ],
+                        ..w::Cell::default()
+                    }],
+                    ..w::Row::default()
+                }],
+                ..w::Table::default()
+            }),
+        ],
+        ..w::WordDocument::default()
+    };
+    let (document, _) = opened(&word);
+    let styles = document.styles();
+    let numbered: Vec<_> = document
+        .body()
+        .iter()
+        .take(3)
+        .map(|p| {
+            let f = styles.resolve_paragraph(p.style(), p.attrs());
+            (p.text(), f.list_style.is_some())
+        })
+        .collect();
+    assert_eq!(
+        numbered,
+        [
+            ("Intro".to_owned(), true),
+            ("more".to_owned(), false),
+            ("Next".to_owned(), true)
+        ]
+    );
+    let table = document
+        .objects()
+        .iter()
+        .find_map(|o| match &o.kind {
+            ObjectKind::Table(t) => Some(t.clone()),
+            _ => None,
+        })
+        .unwrap();
+    let desk_table::Content::Text(cell) = &table.cell(0, 0).content else {
+        panic!("{:?}", table.cell(0, 0).content);
+    };
+    assert!(!cell.contains("gone"), "{cell:?}");
+    assert!(cell.contains("kept") && cell.contains("stays"), "{cell:?}");
+
+    // Two tables in a row are written with a paragraph between them, as
+    // Word would join them.
+    let content = format!(
+        r#"{HEAD}<text:p>Before</text:p>
+<table:table table:name="T1"><table:table-column/><table:table-row><table:table-cell><text:p>A</text:p></table:table-cell></table:table-row></table:table>
+<table:table table:name="T2"><table:table-column/><table:table-row><table:table-cell><text:p>B</text:p></table:table-cell></table:table-row></table:table>
+<text:p>After</text:p>{TAIL}"#
+    );
+    let document = read_odt(&odt(&content)).unwrap();
+    let word = w::read_docx(&write_docx(&document, &DocxExtras::default()).unwrap()).unwrap();
+    let tables_together = word
+        .body
+        .windows(2)
+        .any(|p| matches!(p, [w::Block::Table(_), w::Block::Table(_)]));
+    assert!(!tables_together, "{:?}", word.body);
+    assert_eq!(
+        word.body
+            .iter()
+            .filter(|b| matches!(b, w::Block::Table(_)))
+            .count(),
+        2
+    );
+}

@@ -1751,7 +1751,10 @@ fn export(document: &Document, extras: &DocxExtras) -> w::WordDocument {
         let (p, tables) = exporter.paragraph(paragraph, Story::Body, &mut open);
         // A paragraph that holds only its tables is their place: it goes
         // with them, so that the table comes back where it was (W170).
+        // Two tables of Word with no paragraph between them are one, so
+        // the paragraph stays when a table comes just before it.
         let only_tables = !tables.is_empty()
+            && matches!(blocks.last(), None | Some(w::Block::Paragraph(_)))
             && p.content.is_empty()
             && p.mark_change.is_none()
             && p.props.page_break_before != Some(true);

@@ -1314,6 +1314,9 @@ impl<'a> Converter<'a> {
             } else if index > 0 {
                 properties.paragraph.break_before = None;
             }
+            // Word numbers the paragraph once, before its first break: the
+            // text after a break goes on in the item without a number.
+            let list_style = if index == 0 { list_style.clone() } else { None };
             piece.style = Some(
                 if properties == odf::Properties::default() && list_style.is_none() {
                     parent.clone()
@@ -1321,15 +1324,12 @@ impl<'a> Converter<'a> {
                     self.automatic_style(
                         odf::Family::Paragraph,
                         Some(parent.clone()),
-                        list_style.clone(),
+                        list_style,
                         properties,
                     )
                 },
             );
-            piece.list = member.clone();
-            if let Some(member) = &mut member {
-                member.start = None;
-            }
+            piece.list = member.take();
             out.push(piece);
         }
     }
@@ -1915,8 +1915,10 @@ impl<'a> Converter<'a> {
         // its comments are on the cell.
         let mut annotations = Vec::new();
         let mut changed = false;
+        // A deletion can run on from one paragraph into the next, as one
+        // region that only the first starts.
+        let mut deleting = Vec::new();
         for paragraph in &mut paragraphs {
-            let mut deleting = Vec::new();
             let spans = std::mem::take(&mut paragraph.spans);
             for span in spans {
                 match span.field {
