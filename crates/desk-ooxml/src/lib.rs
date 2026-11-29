@@ -1,15 +1,16 @@
 // SPDX-FileCopyrightText: 2026 Desk contributors
 // SPDX-License-Identifier: MPL-2.0
 
-//! Office Open XML (ECMA-376) packages: so far, the writer of Word
+//! Office Open XML (ECMA-376) packages: the reader and the writer of Word
 //! documents (`.docx`).
 //!
 //! A [`WordDocument`] holds what WordprocessingML names: paragraphs and
 //! runs, tables, styles, lists, sections with their headers and footers,
-//! notes, comments, tracked changes and pictures. [`write_docx`] writes
-//! it as a package that Word, LibreOffice and Pages open. It knows
-//! nothing about the Desk document model; the mapping lives in
-//! `desk-filters`.
+//! notes, comments, tracked changes and pictures. [`read_docx`] reads it
+//! from a package of Word, LibreOffice or Pages, in the Transitional or
+//! the Strict form, and [`write_docx`] writes it as a package that they
+//! open. It knows nothing about the Desk document model; the mapping
+//! lives in `desk-filters`.
 //!
 //! Like the other format libraries, this crate is licensed under the
 //! MPL-2.0 so that other programs can reuse it. For the same reason it must
@@ -37,10 +38,13 @@
 #![cfg_attr(test, allow(clippy::indexing_slicing, clippy::unwrap_used))]
 
 mod error;
+mod read;
+mod tree;
 mod wml;
 mod write;
 mod xml;
 
 pub use error::OoxmlError;
+pub use read::{MAX_PART, arguments, read_docx};
 pub use wml::*;
 pub use write::{MEDIA_TYPE, W, write_docx};

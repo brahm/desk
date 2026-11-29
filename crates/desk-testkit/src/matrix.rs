@@ -229,7 +229,7 @@ mod tests {
     fn the_matrix_of_the_corpus_reads() {
         let text = include_str!("../../../corpus/matrix.tsv");
         let rows = parse(text).unwrap();
-        assert_eq!(rows.len(), 342);
+        assert_eq!(rows.len(), 343);
         let count = |prefix: &str| rows.iter().filter(|r| r.id.starts_with(prefix)).count();
         assert_eq!(count("IOP"), 33);
         assert_eq!(count("GNM"), 14);
@@ -237,7 +237,8 @@ mod tests {
         // The features of Pages 15, written from Pages 15.4 (D-020).
         assert_eq!(count("PXV"), 31);
         let survey = rows.len() - count("IOP") - count("GNM") - count("VMI") - count("PXV");
-        assert_eq!(survey, 260);
+        // The survey, and DOC-23, added for the Word documents of W5.
+        assert_eq!(survey, 261);
         let roadmap = include_str!("../../../docs/roadmap.md");
         for row in &rows {
             match &row.phase {

@@ -3753,6 +3753,31 @@ paragraph, and objects on a second page.
 - *Still to come in step 4:* opening `.docx` (W170).
 - Nothing was moved to another phase.
 
+### 28 November: open Word documents (step 4 of W5)
+
+- Writer opens `.docx` from File > Open, and from the files, as a
+  Word document it knows (new matrix row DOC-23).
+- *How:* `desk-ooxml` reads the package, Transitional or Strict, into
+  the same model it writes from, bounding the size of each part and
+  refusing targets outside the package. `desk-filters` turns that model
+  into the ODF text document of `desk-odf` and lets the import of ODF
+  build the document, so that Word comes in with all that the import of
+  ODF already knows. Where the two formats differ, it follows what Word
+  shows: list instances that count on together, sections that keep the
+  headers of the one before, deletions whose text goes into the region
+  of their change, page breaks inside a paragraph that start one.
+- What Desk cannot hold is listed in the Warnings window: changes of
+  formatting (kept as accepted), EMF and WMF pictures, fields Desk does
+  not have and tables in tables, whose text stays.
+- A table alone in its paragraph now goes to Word without that
+  paragraph, so that the round trip keeps the text as it was.
+- Checked with the files Desk writes, those LibreOffice saves again and
+  one made from Word's own template; a new fuzz target, `docx_import`,
+  ran 160 thousand inputs without a fault.
+- *Still to come in W5:* the text boxes and shapes of Word (their text
+  follows their paragraph for now), and the password of Word in step 6.
+- Nothing was moved to another phase.
+
 ## Decisions, with their reasons and consequences
 
 Ids `D-nnn` and `R-nnn` are those of [decisions.md](decisions.md).

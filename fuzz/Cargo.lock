@@ -156,6 +156,7 @@ dependencies = [
  "desk-iwork",
  "desk-model",
  "desk-odf",
+ "desk-ooxml",
  "desk-table",
  "gif",
  "glib",
@@ -184,6 +185,7 @@ dependencies = [
  "desk-odf",
  "desk-table",
  "libfuzzer-sys",
+ "zip",
 ]
 
 [[package]]
@@ -213,6 +215,14 @@ dependencies = [
 
 [[package]]
 name = "desk-odf"
+version = "0.1.0"
+dependencies = [
+ "quick-xml",
+ "zip",
+]
+
+[[package]]
+name = "desk-ooxml"
 version = "0.1.0"
 dependencies = [
  "quick-xml",

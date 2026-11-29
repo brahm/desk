@@ -22,6 +22,7 @@ desk-table = { path = "../crates/desk-table" }
 desk-math = { path = "../crates/desk-math" }
 desk-contacts = { path = "../crates/desk-contacts" }
 desk-3d = { path = "../crates/desk-3d" }
+zip = { version = "9.2.0", default-features = false, features = ["deflate-flate2-zlib-rs"] }
 
 # Not part of the main workspace.
 [workspace]
@@ -95,6 +96,13 @@ bench = false
 [[bin]]
 name = "model_3d"
 path = "fuzz_targets/model_3d.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "docx_import"
+path = "fuzz_targets/docx_import.rs"
 test = false
 doc = false
 bench = false

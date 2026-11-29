@@ -2892,7 +2892,7 @@ pub(crate) fn num_format(format: NumberFormat) -> Option<String> {
 
 /// The source of data that the merge fields of ODF name (W105): the
 /// settings of the document say which it is.
-const MERGE_DATABASE: &str = "Desk Mail Merge";
+pub(crate) const MERGE_DATABASE: &str = "Desk Mail Merge";
 
 /// The source of a mail merge of the settings of ODF (W105).
 fn merge_source(text: &odf::TextSettings) -> Option<desk_model::MergeSource> {

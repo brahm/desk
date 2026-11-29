@@ -1,0 +1,542 @@
+// SPDX-FileCopyrightText: 2026 Desk contributors
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+//! W170 and DOC-23: Word documents opened in Desk, those that Desk writes
+//! and those that Word makes, with their styles, lists, sections, notes,
+//! comments, changes, fields, tables and pictures.
+
+use std::io::{Cursor, Write};
+
+use desk_filters::{DocxExtras, read_docx, read_docx_logged, read_odt, write_docx};
+use desk_model::{
+    Alignment, ChangeKind, Document, Field, FontWeight, Frame, MarginKind, MarginPages,
+    MarginPlace, Object, ObjectKind, Picture, Position, Start,
+};
+use desk_ooxml as w;
+
+fn odt(content: &str) -> Vec<u8> {
+    let mut bytes = Vec::new();
+    {
+        let mut zip = zip::ZipWriter::new(Cursor::new(&mut bytes));
+        let stored = zip::write::SimpleFileOptions::default()
+            .compression_method(zip::CompressionMethod::Stored);
+        zip.start_file("mimetype", stored).unwrap();
+        zip.write_all(b"application/vnd.oasis.opendocument.text")
+            .unwrap();
+        zip.start_file("content.xml", stored).unwrap();
+        zip.write_all(content.as_bytes()).unwrap();
+        zip.finish().unwrap();
+    }
+    bytes
+}
+
+const HEAD: &str = r##"<?xml version="1.0" encoding="UTF-8"?>
+<office:document-content xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" xmlns:fo="urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:draw="urn:oasis:names:tc:opendocument:xmlns:drawing:1.0" xmlns:svg="urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0" xmlns:table="urn:oasis:names:tc:opendocument:xmlns:table:1.0" xmlns:xlink="http://www.w3.org/1999/xlink" office:version="1.3">
+<office:automatic-styles>
+<style:style style:name="B" style:family="text"><style:text-properties fo:font-weight="bold" fo:color="#c00000"/></style:style>
+<style:style style:name="C" style:family="paragraph"><style:paragraph-properties fo:text-align="center"/></style:style>
+<text:list-style style:name="L1">
+<text:list-level-style-number text:level="1" style:num-suffix="." style:num-format="1">
+<style:list-level-properties text:list-level-position-and-space-mode="label-alignment">
+<style:list-level-label-alignment text:label-followed-by="listtab" fo:text-indent="-0.25in" fo:margin-left="0.5in"/>
+</style:list-level-properties>
+</text:list-level-style-number>
+</text:list-style>
+</office:automatic-styles>
+<office:body><office:text>"##;
+const TAIL: &str = "</office:text></office:body></office:document-content>";
+
+/// A document written as Word and read again.
+fn again(document: &Document) -> Document {
+    let bytes = write_docx(document, &DocxExtras::default()).unwrap();
+    read_docx(&bytes).unwrap()
+}
+
+/// The text of the paragraphs of the body.
+fn texts(document: &Document) -> Vec<String> {
+    document.body().iter().map(|p| p.text()).collect()
+}
+
+/// A document of Word, as Word makes it, opened in Desk.
+fn opened(word: &w::WordDocument) -> (Document, desk_filters::ImportLog) {
+    let bytes = w::write_docx(word).unwrap();
+    read_docx_logged(&bytes).unwrap()
+}
+
+fn paragraph(content: Vec<w::Inline>) -> w::Block {
+    w::Block::Paragraph(w::Paragraph {
+        content,
+        ..w::Paragraph::default()
+    })
+}
+
+fn text(text: &str) -> w::Inline {
+    w::Inline::Run(w::Run::text(w::RunProps::default(), text))
+}
+
+#[test]
+fn doc_23_text_styles_and_lists_come_back() {
+    let content = format!(
+        r#"{HEAD}<text:p text:style-name="C">A <text:span text:style-name="B">bold</text:span> title<text:tab/>tab<text:line-break/>line</text:p>
+<text:list text:style-name="L1"><text:list-item><text:p>one</text:p></text:list-item><text:list-item><text:p>two</text:p></text:list-item></text:list>
+<text:p>See <text:a xlink:href="https://example.org/a?b&amp;c">the site</text:a> and <text:bookmark-start text:name="here"/>here<text:bookmark-end text:name="here"/>.</text:p>{TAIL}"#
+    );
+    let document = read_odt(&odt(&content)).unwrap();
+    let back = again(&document);
+    assert_eq!(texts(&back), texts(&document));
+    let styles = back.styles();
+    let first = back.body().get(0).unwrap();
+    assert_eq!(
+        styles
+            .resolve_paragraph(first.style(), first.attrs())
+            .alignment,
+        Alignment::Center
+    );
+    let bold = first.runs().find(|r| r.text() == "bold").unwrap();
+    assert_eq!(bold.attrs.weight, Some(FontWeight::new(700)));
+    assert_eq!(bold.attrs.color, Some(desk_model::Rgba::rgb(0xc0, 0, 0)));
+    // Both items in one list, numbered.
+    let items: Vec<_> = back.body().iter().skip(1).take(2).collect();
+    let lists: Vec<_> = items
+        .iter()
+        .map(|p| styles.resolve_paragraph(p.style(), p.attrs()).list_style)
+        .collect();
+    assert!(lists[0].is_some(), "{lists:?}");
+    assert_eq!(lists[0], lists[1]);
+    let list = styles.list(lists[0].unwrap()).unwrap();
+    assert!(matches!(
+        &list.levels[0].label,
+        desk_model::ListLabel::Number { suffix, .. } if &**suffix == "."
+    ));
+    // The indents of the items, as the list had them.
+    let original = document.body().get(1).unwrap();
+    let was = document
+        .styles()
+        .resolve_paragraph(original.style(), original.attrs());
+    let is = styles.resolve_paragraph(items[0].style(), items[0].attrs());
+    let level = |f: &desk_model::ParaFormat, d: &Document| {
+        let l = d.styles().list(f.list_style.unwrap()).unwrap().levels[0].clone();
+        (f.left_indent + l.label_indent, l.text_indent)
+    };
+    assert_eq!(level(&is, &back), level(&was, &document));
+    // The link and the bookmark.
+    let last = back.body().get(3).unwrap();
+    let link = last.runs().find(|r| r.text() == "the site").unwrap();
+    assert_eq!(
+        link.attrs.link.clone().flatten().as_deref(),
+        Some("https://example.org/a?b&c")
+    );
+    let here = last.runs().find(|r| r.text() == "here").unwrap();
+    assert_eq!(
+        here.attrs.bookmark.clone().flatten().as_deref(),
+        Some("here")
+    );
+}
+
+#[test]
+fn doc_23_notes_comments_and_changes_come_back() {
+    let content = format!(
+        r#"{HEAD}<text:tracked-changes>
+<text:changed-region text:id="i"><text:insertion><office:change-info><dc:creator>Ana</dc:creator><dc:date>2026-11-24T13:00:00</dc:date></office:change-info></text:insertion></text:changed-region>
+<text:changed-region text:id="d"><text:deletion><office:change-info><dc:creator>Bo</dc:creator><dc:date>2026-11-24T13:05:00</dc:date></office:change-info><text:p>old</text:p></text:deletion></text:changed-region>
+</text:tracked-changes>
+<text:p>Body<text:note text:id="ftn1" text:note-class="footnote"><text:note-citation>1</text:note-citation><text:note-body><text:p>The note</text:p></text:note-body></text:note> and <text:change-start text:change-id="i"/>new<text:change-end text:change-id="i"/> <text:change text:change-id="d"/>text.</text:p>
+<text:p>Hello <office:annotation office:name="c0"><dc:creator>Ana Lima</dc:creator><dc:date>2026-11-22T09:14:00</dc:date><text:p>Look</text:p></office:annotation>world<office:annotation-end office:name="c0"/>.</text:p>{TAIL}"#
+    );
+    let mut document = read_odt(&odt(&content)).unwrap();
+    let comment = document.comments().iter().next().unwrap().clone();
+    document
+        .transact("Reply", |edit| {
+            edit.set_comment(
+                comment.id,
+                Some(desk_model::Comment {
+                    replies: vec![desk_model::Reply {
+                        author: "Bo".into(),
+                        date: Some("2026-11-22T10:00:00".into()),
+                        text: "Done".into(),
+                    }]
+                    .into(),
+                    ..comment.clone()
+                }),
+            )
+        })
+        .unwrap();
+    let back = again(&document);
+    assert_eq!(texts(&back), texts(&document));
+    // The note, with its text after its mark.
+    let note = back.notes().iter().next().expect("a note");
+    let note_text = note.paragraphs[0].text();
+    assert!(note_text.ends_with("The note"), "{note_text:?}");
+    // The comment on its word, with its reply.
+    let comment = back.comments().iter().next().expect("a comment");
+    assert_eq!(&*comment.author, "Ana Lima");
+    assert_eq!(&*comment.text, "Look");
+    assert_eq!(comment.replies.len(), 1);
+    assert_eq!(&*comment.replies[0].text, "Done");
+    let places = back.comment_places();
+    assert_eq!(places.len(), 1, "{places:?}");
+    // The changes, the deleted text in its place.
+    let mut kinds: Vec<_> = back
+        .changes()
+        .iter()
+        .map(|c| (c.kind, c.author.to_string()))
+        .collect();
+    kinds.sort_by_key(|(_, a)| a.clone());
+    assert_eq!(
+        kinds,
+        [
+            (ChangeKind::Insertion, "Ana".to_owned()),
+            (ChangeKind::Deletion, "Bo".to_owned())
+        ]
+    );
+    let first = back.body().get(0).unwrap();
+    let old = first.runs().find(|r| r.text() == "old").expect("old");
+    assert!(old.attrs.change.flatten().is_some());
+}
+
+#[test]
+fn doc_23_fields_tables_and_pictures_come_back() {
+    let content = format!(
+        r#"{HEAD}<text:p>Before</text:p>
+<table:table table:name="T"><table:table-column table:number-columns-repeated="2"/><table:table-row><table:table-cell table:number-columns-spanned="2"><text:p>Both</text:p></table:table-cell><table:covered-table-cell/></table:table-row><table:table-row><table:table-cell><text:p>A</text:p></table:table-cell><table:table-cell><text:p>B</text:p></table:table-cell></table:table-row></table:table>
+<text:p>After page <text:page-number text:select-page="current">1</text:page-number> of <text:page-count>1</text:page-count></text:p>{TAIL}"#
+    );
+    let mut document = read_odt(&odt(&content)).unwrap();
+    let png = {
+        let mut out = Vec::new();
+        let mut encoder = png::Encoder::new(&mut out, 2, 2);
+        encoder.set_color(png::ColorType::Rgb);
+        encoder.set_depth(png::BitDepth::Eight);
+        encoder
+            .write_header()
+            .unwrap()
+            .write_image_data(&[255; 12])
+            .unwrap();
+        out
+    };
+    document
+        .transact("Picture", |edit| {
+            let start = edit.document().start();
+            let object = Object::new(
+                edit.new_id(),
+                ObjectKind::Image(Picture::from_png(png.clone()).unwrap()),
+                Frame::from_pt(0.0, 0.0, 72.0, 36.0),
+            );
+            edit.insert_object_in_text(Position::new(start.paragraph, 6), object)
+                .map(|_| ())
+        })
+        .unwrap();
+    let back = again(&document);
+    // The table in its paragraph, between the others, as it was.
+    assert_eq!(texts(&back), texts(&document));
+    let tables: Vec<_> = back
+        .objects()
+        .iter()
+        .filter_map(|o| match &o.kind {
+            ObjectKind::Table(t) => Some(t.clone()),
+            _ => None,
+        })
+        .collect();
+    assert_eq!(tables.len(), 1);
+    let table = &tables[0];
+    assert_eq!((table.rows(), table.cols()), (2, 2));
+    let cell = |r, c| match &table.cell(r, c).content {
+        desk_table::Content::Text(t) => t.clone(),
+        other => format!("{other:?}"),
+    };
+    assert_eq!(cell(0, 0), "Both");
+    assert_eq!(cell(1, 1), "B");
+    let image = back
+        .objects()
+        .iter()
+        .find(|o| matches!(o.kind, ObjectKind::Image(_)))
+        .expect("the picture");
+    assert!((image.frame.width.to_pt() - 72.0).abs() < 0.1);
+    assert_eq!(image.anchor, desk_model::Anchor::InText);
+    // The fields of the last paragraph.
+    let last = back.body().iter().last().unwrap();
+    let fields: Vec<_> = last
+        .runs()
+        .filter_map(|r| r.attrs.field.clone().flatten())
+        .collect();
+    assert!(
+        matches!(
+            fields.as_slice(),
+            [Field::PageNumber { .. }, Field::PageCount { .. }]
+        ),
+        "{fields:?}"
+    );
+}
+
+/// A section of Word with a header of its own.
+fn section(header: Option<usize>, start: w::SectionStart, first: Option<u32>) -> w::Section {
+    w::Section {
+        start,
+        first_number: first,
+        headers: header
+            .map(|h| vec![(w::HeaderKind::Default, h)])
+            .unwrap_or_default(),
+        ..w::Section::default()
+    }
+}
+
+#[test]
+fn doc_23_sections_of_word_have_their_headers_and_numbers() {
+    let mut word = w::WordDocument {
+        headers: vec![
+            vec![paragraph(vec![text("First header")])],
+            vec![paragraph(vec![text("Third header")])],
+        ],
+        ..w::WordDocument::default()
+    };
+    let ends = |text_: &str, section: w::Section| {
+        w::Block::Paragraph(w::Paragraph {
+            content: vec![text(text_)],
+            section: Some(section),
+            ..w::Paragraph::default()
+        })
+    };
+    word.body = vec![
+        ends("one", section(Some(0), w::SectionStart::NextPage, None)),
+        // The second names no header: it has that of the first.
+        ends("two", section(None, w::SectionStart::NextPage, Some(5))),
+        paragraph(vec![text("three")]),
+    ];
+    word.section = section(Some(1), w::SectionStart::OddPage, None);
+    let (document, _) = opened(&word);
+    assert_eq!(texts(&document), ["one", "two", "three"]);
+    let place = MarginPlace::new(MarginKind::Header, MarginPages::Default);
+    let header = |section| {
+        document
+            .section_headers_footers(section)
+            .get(place)
+            .iter()
+            .map(|p| p.text())
+            .collect::<Vec<_>>()
+    };
+    assert_eq!(header(None), ["First header"]);
+    let starts: Vec<_> = document
+        .body()
+        .iter()
+        .filter_map(|p| match p.attrs().start.clone().flatten().as_deref() {
+            Some(Start::Section(s, _)) => Some((p.id(), *s)),
+            _ => None,
+        })
+        .collect();
+    assert_eq!(starts.len(), 2, "{starts:?}");
+    let (second, two) = starts[0];
+    assert_eq!(two.first_number, Some(5));
+    assert!(!two.own_margins);
+    let (third, three) = starts[1];
+    assert!(three.own_margins);
+    assert_eq!(three.start, desk_model::SectionStart::RightPage);
+    assert_eq!(header(Some(third)), ["Third header"]);
+    let _ = second;
+}
+
+#[test]
+fn doc_23_lists_of_word_count_on_and_start_again() {
+    let level = |format, text: &str| w::Level {
+        start: 1,
+        format,
+        text: text.to_owned(),
+        suffix: w::LevelSuffix::Tab,
+        left: 720,
+        hanging: 360,
+        run: w::RunProps::default(),
+    };
+    let item = |num: u32, text_: &str| {
+        w::Block::Paragraph(w::Paragraph {
+            props: w::ParaProps {
+                numbering: Some((num, 0)),
+                ..w::ParaProps::default()
+            },
+            content: vec![text(text_)],
+            ..w::Paragraph::default()
+        })
+    };
+    let word = w::WordDocument {
+        abstract_nums: vec![w::AbstractNum {
+            name: None,
+            levels: vec![level(w::NumFormat::Decimal, "%1)")],
+        }],
+        nums: vec![
+            w::Num::default(),
+            w::Num {
+                abstract_num: 0,
+                restarts: vec![(0, 1)],
+                levels: Vec::new(),
+            },
+        ],
+        body: vec![
+            item(1, "a"),
+            item(1, "b"),
+            paragraph(vec![text("between")]),
+            item(1, "c"),
+            item(2, "again"),
+        ],
+        ..w::WordDocument::default()
+    };
+    let (document, _) = opened(&word);
+    let styles = document.styles();
+    let numbers: Vec<_> = document
+        .body()
+        .iter()
+        .map(|p| {
+            let f = styles.resolve_paragraph(p.style(), p.attrs());
+            (f.list_style.is_some(), p.attrs().list_start.flatten())
+        })
+        .collect();
+    assert_eq!(
+        numbers,
+        [
+            (true, None),
+            (true, None),
+            (false, None),
+            (true, None),
+            (true, Some(1))
+        ]
+    );
+    let list = styles
+        .resolve_paragraph(
+            document.body().get(0).unwrap().style(),
+            document.body().get(0).unwrap().attrs(),
+        )
+        .list_style
+        .unwrap();
+    let level = &styles.list(list).unwrap().levels[0];
+    assert!(matches!(
+        &level.label,
+        desk_model::ListLabel::Number { suffix, .. } if &**suffix == ")"
+    ));
+    assert!((level.label_indent.to_pt() - 18.0).abs() < 0.01);
+    assert!((level.text_indent.to_pt() - 18.0).abs() < 0.01);
+}
+
+#[test]
+fn doc_23_breaks_and_deleted_paragraph_marks_of_word() {
+    let revision = w::Revision {
+        id: 7,
+        author: "Ana".to_owned(),
+        date: Some("2026-11-24T13:00:00Z".to_owned()),
+    };
+    let word = w::WordDocument {
+        body: vec![
+            w::Block::Paragraph(w::Paragraph {
+                content: vec![
+                    text("before"),
+                    w::Inline::Run(w::Run {
+                        content: vec![w::RunContent::Break(w::BreakKind::Page)],
+                        ..w::Run::default()
+                    }),
+                    text("after"),
+                ],
+                ..w::Paragraph::default()
+            }),
+            // The mark of this paragraph was deleted, with the word before
+            // it: it joins the next until the deletion is accepted.
+            w::Block::Paragraph(w::Paragraph {
+                content: vec![
+                    text("kept "),
+                    w::Inline::Deleted {
+                        change: revision.clone(),
+                        content: vec![w::Inline::Run(w::Run::text(w::RunProps::default(), "gone"))],
+                    },
+                ],
+                mark_change: Some((revision.clone(), false)),
+                ..w::Paragraph::default()
+            }),
+            paragraph(vec![text("next")]),
+        ],
+        ..w::WordDocument::default()
+    };
+    let (document, _) = opened(&word);
+    assert_eq!(texts(&document), ["before", "after", "kept gone", "next"]);
+    let after = document.body().get(1).unwrap();
+    assert_eq!(after.attrs().page_break_before, Some(true));
+    // One deletion, of the word and of the break after it.
+    assert_eq!(document.changes().iter().count(), 1);
+    let kept = document.body().get(2).unwrap();
+    let change = kept.attrs().break_change.flatten().expect("the break");
+    let gone = kept.runs().find(|r| r.text() == "gone").unwrap();
+    assert_eq!(gone.attrs.change.flatten(), Some(change));
+}
+
+#[test]
+fn doc_23_what_desk_cannot_hold_is_logged() {
+    let word = w::WordDocument {
+        body: vec![paragraph(vec![
+            w::Inline::Field {
+                instruction: "AUTHOR".to_owned(),
+                shown: vec![w::Run::text(w::RunProps::default(), "Ana")],
+            },
+            text(" wrote"),
+        ])],
+        ..w::WordDocument::default()
+    };
+    let (document, log) = opened(&word);
+    assert_eq!(texts(&document), ["Ana wrote"]);
+    assert!(
+        log.entries().iter().any(|e| e.warning
+            == desk_filters::log::Warning::Content(desk_filters::log::Content::Fields)),
+        "{log:?}"
+    );
+}
+
+#[test]
+fn doc_23_a_damaged_package_is_refused() {
+    assert!(read_docx(b"PK\x03\x04 not a package").is_err());
+    let odt = odt(&format!("{HEAD}<text:p>x</text:p>{TAIL}"));
+    assert!(read_docx(&odt).is_err());
+}
+
+#[test]
+fn doc_23_a_note_that_names_itself_and_a_huge_span_are_held() {
+    let reference = |id| {
+        w::Inline::Run(w::Run {
+            props: w::RunProps::default(),
+            content: vec![w::RunContent::FootnoteReference(id)],
+            former: None,
+        })
+    };
+    let cell = |span, words: &str| w::Cell {
+        span,
+        content: vec![paragraph(vec![text(words)])],
+        ..w::Cell::default()
+    };
+    let word = w::WordDocument {
+        body: vec![
+            paragraph(vec![text("Body"), reference(1)]),
+            w::Block::Table(w::Table {
+                grid: vec![1440],
+                rows: vec![w::Row {
+                    cells: vec![cell(u32::MAX, "Wide"), cell(u32::MAX, "Wider")],
+                    ..w::Row::default()
+                }],
+                ..w::Table::default()
+            }),
+            paragraph(vec![text("After")]),
+        ],
+        footnotes: vec![w::Note {
+            id: 1,
+            content: vec![paragraph(vec![text("Again"), reference(1)])],
+        }],
+        ..w::WordDocument::default()
+    };
+    let (document, _) = opened(&word);
+    assert!(
+        texts(&document)
+            .first()
+            .is_some_and(|t| t.starts_with("Body"))
+    );
+    let table = document
+        .objects()
+        .iter()
+        .find_map(|o| match &o.kind {
+            ObjectKind::Table(t) => Some(t.clone()),
+            _ => None,
+        })
+        .unwrap();
+    assert!(table.cols() <= 1024, "{}", table.cols());
+    assert_eq!(table.rows(), 1);
+}

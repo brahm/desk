@@ -20,6 +20,9 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 * Added: Export To > Word… in Desk Writer, which writes a .docx with
   styles, lists, notes, comments, tracked changes, fields, sections,
   tables and pictures, from a new format library, desk-ooxml (#289).
+* Added: Desk Writer opens Word documents (.docx), with their styles,
+  lists, sections, headers and footers, notes, comments, tracked
+  changes, fields, tables and pictures (#291).
 * Added: what Pages 15.4 does when it exports, prints, takes a password
   or saves a template, seen on the Mac for the plan of W5 (#287).
 

@@ -40,6 +40,7 @@ dict_of() {
         equation) echo equation.dict ;;
         merge_source) echo merge.dict ;;
         model_3d) echo model.dict ;;
+        docx_*) echo ooxml.dict ;;
         *) echo odf.dict ;;
     esac
 }
