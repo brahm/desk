@@ -16,12 +16,25 @@
 //! units of 4 bytes when 8 says so; or 3 and 4 in the older form). The
 //! field numbers and records are those that the import filter of
 //! LibreOffice reads (D-011).
+//!
+//! The look of a table comes from its table style (3, of type 6003: the
+//! rows alternate, 11 → 1, with the fill of 11 → 2), the cell styles of
+//! its parts (18 the body, 19 the header rows, 20 the header columns, 21
+//! the footer rows, of type 6004: the fill, 11 → 1, where the text sits
+//! down, 8, and the space around it, 9) and their paragraph styles (24 to
+//! 27, in the same order), the styles of its cells (the list 5 of its
+//! cells, of type 4, each style in field 4), and its lines (49, of type
+//! 6305: those on the left of the columns, 4, on their right, 5, above
+//! the rows, 6, and below them, 7, each a line of type 6306 at a column or
+//! row, 1, with its segments, 2: where each starts, 1, how far it goes,
+//! 2, and its stroke, 3).
 
 use std::collections::HashMap;
 
 use super::Reader;
 use crate::iwa::proto::Message;
-use crate::pages::{CellContent, Table, TableCell};
+use crate::pages::{CellContent, CellLook, Table, TableCell};
+use crate::sf::{Stroke, StrokePattern, Value};
 
 /// The types of the objects of tables.
 pub mod table {
@@ -33,7 +46,22 @@ pub mod table {
     pub const LIST: u32 = 6005;
     /// The sizes of the rows or the columns.
     pub const LINES: u32 = 6006;
+    /// A table style.
+    pub const TABLE_STYLE: u32 = 6003;
+    /// A cell style.
+    pub const CELL_STYLE: u32 = 6004;
+    /// The lines of a table.
+    pub const GRID_LINES: u32 = 6305;
+    /// A line of a table, at one column or row.
+    pub const GRID_LINE: u32 = 6306;
 }
+
+/// How many parents of a style are followed.
+const MAX_PARENTS: usize = 16;
+
+/// How many cells the lines of a table are set on, at most, for each
+/// cell of the table: each cell has four sides, set once from each side.
+const LINE_WORK: usize = 8;
 
 /// The most rows or columns a table is read with.
 const MAX_LINES: u64 = 10_000;
@@ -53,6 +81,9 @@ const DAYS_TO_2001: f64 = 36_892.0;
 /// What a list holds: its entries by index.
 type List<'a> = HashMap<u32, Entry<'a>>;
 
+/// The cell style and the paragraph style that a cell names.
+type Styles = (Option<u64>, Option<u64>);
+
 /// An entry of a list.
 enum Entry<'a> {
     Text(String),
@@ -69,6 +100,8 @@ struct Record {
     text: Option<u32>,
     rich: Option<u32>,
     formula: Option<u32>,
+    style: Option<u32>,
+    paragraph: Option<u32>,
 }
 
 /// A little-endian number of `N` bytes at `at`.
@@ -146,9 +179,14 @@ fn record(data: &[u8], new: bool) -> Option<Record> {
         if let Some(here) = take(4, 0x10) {
             record.rich = u32_at(data, here);
         }
-        // The cell style, its paragraph style and its conditions, then
-        // the formula.
-        for flag in [0x20, 0x40, 0x80, 0x100] {
+        if let Some(here) = take(4, 0x20) {
+            record.style = u32_at(data, here);
+        }
+        if let Some(here) = take(4, 0x40) {
+            record.paragraph = u32_at(data, here);
+        }
+        // Its conditions, then the formula.
+        for flag in [0x80, 0x100] {
             if flags & flag != 0 {
                 at += 4;
             }
@@ -171,7 +209,15 @@ fn record(data: &[u8], new: bool) -> Option<Record> {
     } else {
         let flags = u16_at(data, 4)?;
         at = 12;
-        for flag in [0x2, 0x80, 0x800, 0x400, 0x4] {
+        if flags & 0x2 != 0 {
+            record.style = u32_at(data, at);
+            at += 4;
+        }
+        if flags & 0x80 != 0 {
+            record.paragraph = u32_at(data, at);
+            at += 4;
+        }
+        for flag in [0x800, 0x400, 0x4] {
             if flags & flag != 0 {
                 at += 4;
             }
@@ -239,6 +285,7 @@ impl<'a> Reader<'a> {
                 Some(1) => entry.string(3).map(|s| Entry::Text(s.to_owned())),
                 Some(8) => entry.reference(9).map(Entry::Ref),
                 Some(3 | 5) => entry.message(5).map(Entry::Formula),
+                Some(4) => entry.reference(4).or_else(|| entry.uint(4)).map(Entry::Ref),
                 _ => None,
             };
             if let Some(value) = value {
@@ -300,6 +347,10 @@ impl<'a> Reader<'a> {
         let texts = self.list(grid.reference(4));
         let rich = self.list(grid.reference(17));
         let formulas_of = self.list(grid.reference(6));
+        let styles = self.list(grid.reference(5));
+        // The cell style and the paragraph style of each cell that names
+        // them.
+        let mut styled: HashMap<(u32, u32), Styles> = HashMap::new();
         // The row each tile starts at.
         let starts: HashMap<u64, u64> = grid
             .message(9)
@@ -366,6 +417,14 @@ impl<'a> Reader<'a> {
                     let Some(record) = data.get(*at..end).and_then(|d| record(d, new)) else {
                         continue;
                     };
+                    let style_of = |i: Option<u32>| match i.and_then(|i| styles.get(&i)) {
+                        Some(Entry::Ref(id)) => Some(*id),
+                        _ => None,
+                    };
+                    let ids = (style_of(record.style), style_of(record.paragraph));
+                    if ids != (None, None) {
+                        styled.insert((r, *c), ids);
+                    }
                     // A formula that cannot be read keeps the value it
                     // showed.
                     let formula = record.formula.and_then(|i| match formulas_of.get(&i) {
@@ -401,10 +460,225 @@ impl<'a> Reader<'a> {
             .collect();
         cells.sort_by_key(|c| (c.row, c.col));
         table.cells = cells;
+        self.table_looks(model, &styled, &mut table);
         Some(table)
     }
 
     /// What a cell holds, from its record.
+    /// A style and its parents, its own first, when they are of `kind`.
+    fn chain(&self, id: Option<u64>, kind: u32) -> Vec<Message<'a>> {
+        let archive: &'a crate::iwa::archive::Archive = self.archive;
+        let mut chain = Vec::new();
+        let mut seen = Vec::new();
+        let mut next = id;
+        while let Some(id) = next {
+            if chain.len() == MAX_PARENTS || seen.contains(&id) {
+                break;
+            }
+            let Some(message) = archive.get_of(id, kind) else {
+                break;
+            };
+            seen.push(id);
+            chain.push(message);
+            next = message.message(1).and_then(|info| info.reference(3));
+        }
+        chain
+    }
+
+    /// The look of a cell, from its cell style and its paragraph style.
+    fn cell_look(&self, cell: Option<u64>, paragraph: Option<u64>) -> CellLook {
+        let mut look = CellLook::default();
+        for style in self.chain(cell, table::CELL_STYLE) {
+            let Some(props) = style.message(11) else {
+                continue;
+            };
+            if let Some(fill) = props.message(1) {
+                look.cell.0.push(("fill".to_owned(), self.fill(fill)));
+            }
+            if let Some(align) = props.uint(8).filter(|a| *a <= 2) {
+                let value = Value::Number(align as f64);
+                look.layout.0.push(("verticalAlignment".to_owned(), value));
+            }
+            if let Some(padding) = props.message(9) {
+                let side = |n| {
+                    padding
+                        .float(n)
+                        .map(f64::from)
+                        .filter(|v| v.is_finite() && *v >= 0.0)
+                        .unwrap_or(0.0)
+                };
+                let value = Value::Padding {
+                    left: side(1),
+                    top: side(2),
+                    right: side(3),
+                    bottom: side(4),
+                };
+                look.layout.0.push(("padding".to_owned(), value));
+            }
+        }
+        for style in self.chain(paragraph, super::kind::PARAGRAPH_STYLE) {
+            if let Some(character) = style.message(11) {
+                super::character_properties(character, &mut look.text.0);
+            }
+            if let Some(paragraph) = style.message(12) {
+                // A cell aligns its text naturally (4) by the kind of its
+                // value.
+                if paragraph.uint(1) == Some(4) {
+                    look.text
+                        .0
+                        .push(("alignment".to_owned(), Value::Number(4.0)));
+                }
+                super::paragraph_properties(paragraph, &mut look.text.0);
+            }
+        }
+        look
+    }
+
+    /// The looks of the cells of a table, of its parts and its lines.
+    fn table_looks(
+        &self,
+        model: Message<'_>,
+        styled: &HashMap<(u32, u32), Styles>,
+        table: &mut Table,
+    ) {
+        let (rows, cols) = (table.rows(), table.cols());
+        // Each pair of styles is read once.
+        let mut seen: HashMap<Styles, usize> = HashMap::new();
+        let mut index_of = |ids: Styles, table: &mut Table| -> Option<usize> {
+            if ids == (None, None) {
+                return None;
+            }
+            Some(*seen.entry(ids).or_insert_with(|| {
+                table.looks.push(self.cell_look(ids.0, ids.1));
+                table.looks.len() - 1
+            }))
+        };
+        // The header rows, the header columns, the footer rows and the
+        // body.
+        let parts = [(19, 25), (20, 26), (21, 27), (18, 24)]
+            .map(|(cell, paragraph)| (model.reference(cell), model.reference(paragraph)));
+        for (i, ids) in parts.iter().enumerate() {
+            let look = index_of(*ids, table);
+            if let Some(part) = table.part_looks.get_mut(i) {
+                *part = look;
+            }
+        }
+        let header_rows = table.header_rows.min(rows);
+        let header_cols = table.header_cols.min(cols);
+        let footer_start = rows - table.footer_rows.min(rows - header_rows);
+        let part_of = |r: u32, c: u32| -> usize {
+            if r < header_rows {
+                0
+            } else if r >= footer_start {
+                2
+            } else if c < header_cols {
+                1
+            } else {
+                3
+            }
+        };
+        table.cell_looks = Vec::with_capacity((rows * cols) as usize);
+        for r in 0..rows {
+            for c in 0..cols {
+                let part = parts.get(part_of(r, c)).copied().unwrap_or_default();
+                let look = match styled.get(&(r, c)) {
+                    // What the cell does not name, its part gives.
+                    Some((cell, paragraph)) => {
+                        index_of((cell.or(part.0), paragraph.or(part.1)), table)
+                    }
+                    None => table.part_looks.get(part_of(r, c)).copied().flatten(),
+                };
+                table.cell_looks.push(look);
+            }
+        }
+        // The rows alternate when the table style says so.
+        let table_styles = self.chain(model.reference(3), table::TABLE_STYLE);
+        let props = || table_styles.iter().filter_map(|s| s.message(11));
+        if props().find_map(|p| p.bool(1)) == Some(true) {
+            table.banded =
+                props()
+                    .find_map(|p| p.message(2))
+                    .and_then(|fill| match self.fill(fill) {
+                        Value::Color(color) => Some(color),
+                        _ => None,
+                    });
+        }
+        self.grid_lines(model.reference(49), table);
+    }
+
+    /// The lines of a table, from its object of type 6305.
+    fn grid_lines(&self, id: Option<u64>, table: &mut Table) {
+        let Some(grid) = id.and_then(|id| self.archive.get_of(id, table::GRID_LINES)) else {
+            return;
+        };
+        let (rows, cols) = (table.rows() as usize, table.cols() as usize);
+        let mut h_lines: Vec<Option<Stroke>> = vec![None; (rows + 1) * cols];
+        let mut v_lines: Vec<Option<Stroke>> = vec![None; rows * (cols + 1)];
+        let mut work = rows * cols * LINE_WORK;
+        // Left of the columns and above the rows first; then right of
+        // the columns and below the rows, where those leave no line.
+        for (field, down, after) in [
+            (4, true, false),
+            (6, false, false),
+            (5, true, true),
+            (7, false, true),
+        ] {
+            for line_id in grid.messages(field).filter_map(|m| m.reference(1)) {
+                let Some(line) = self.archive.get_of(line_id, table::GRID_LINE) else {
+                    continue;
+                };
+                let Some(at) = line.uint(1).and_then(|a| usize::try_from(a).ok()) else {
+                    continue;
+                };
+                let at = at + usize::from(after);
+                for segment in line.messages(2) {
+                    let (Some(start), Some(length)) = (segment.uint(1), segment.uint(2)) else {
+                        continue;
+                    };
+                    let stroke = match segment.message(3).map(super::looks::stroke) {
+                        Some(Value::Stroke(stroke)) if stroke.width > 0.0 => stroke,
+                        Some(Value::Stroke(stroke)) => Stroke {
+                            pattern: StrokePattern::Empty,
+                            ..stroke
+                        },
+                        _ => continue,
+                    };
+                    let (along, across) = if down { (rows, cols) } else { (cols, rows) };
+                    if at > across {
+                        continue;
+                    }
+                    let start = usize::try_from(start).unwrap_or(usize::MAX).min(along);
+                    let end = start
+                        .saturating_add(usize::try_from(length).unwrap_or(usize::MAX))
+                        .min(along);
+                    for k in start..end {
+                        if work == 0 {
+                            return Self::set_lines(table, h_lines, v_lines);
+                        }
+                        work -= 1;
+                        let slot = if down {
+                            v_lines.get_mut(k * (cols + 1) + at)
+                        } else {
+                            h_lines.get_mut(at * cols + k)
+                        };
+                        if let Some(slot) = slot
+                            && (!after || slot.is_none())
+                        {
+                            *slot = Some(stroke.clone());
+                        }
+                    }
+                }
+            }
+        }
+        Self::set_lines(table, h_lines, v_lines);
+    }
+
+    /// Puts its lines on a table.
+    fn set_lines(table: &mut Table, h_lines: Vec<Option<Stroke>>, v_lines: Vec<Option<Stroke>>) {
+        table.h_lines = h_lines;
+        table.v_lines = v_lines;
+    }
+
     fn content(
         &mut self,
         record: &Record,
