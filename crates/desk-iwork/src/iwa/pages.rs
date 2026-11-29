@@ -91,8 +91,11 @@ pub fn read(archive: &Archive) -> Result<PagesDocument, IworkError> {
     set(&mut page.bottom, 35);
     set(&mut page.header, 36);
     set(&mut page.footer, 37);
-    let landscape = root.uint(42) == Some(1);
-    if landscape == (page.width < page.height) {
+    // The size as saved, turned only when the document says it is turned
+    // the other way.
+    if let Some(orientation) = root.uint(42)
+        && (orientation == 1) == (page.width < page.height)
+    {
         std::mem::swap(&mut page.width, &mut page.height);
     }
     let mut reader = Reader {
@@ -116,6 +119,9 @@ pub fn read(archive: &Archive) -> Result<PagesDocument, IworkError> {
         reader.skip("drawables");
     }
     document.has_body = true;
+    for _ in 0..archive.damaged {
+        reader.skip("archive");
+    }
     document.notes = reader.notes;
     document.skipped = reader.skipped;
     Ok(document)
@@ -193,8 +199,9 @@ fn character_properties(m: Message<'_>, out: &mut Vec<(String, Value)>) {
         out.push(("fontColor".into(), Value::Color(c)));
     }
     number(out, "superscript", m.uint(10).map(|v| v as f64));
-    number(out, "underline", flag(m.bool(11)));
-    number(out, "strikethru", flag(m.bool(12)));
+    // None, single or double.
+    number(out, "underline", m.uint(11).map(|v| v as f64));
+    number(out, "strikethru", m.uint(12).map(|v| v as f64));
     number(out, "capitalization", m.uint(13).map(|v| v as f64));
     number(out, "baselineShift", float(14));
     number(
@@ -337,10 +344,12 @@ impl Reader<'_> {
 
     fn read_text(&mut self, text: Message<'_>) -> Vec<Paragraph> {
         let archive = self.archive;
+        // A part that is not UTF-8 keeps its place, so that the positions
+        // after it still fall where they should.
         let string: String = text
             .fields()
             .filter_map(|(n, w)| match w {
-                crate::iwa::proto::Wire::Bytes(b) if n == 3 => std::str::from_utf8(b).ok(),
+                crate::iwa::proto::Wire::Bytes(b) if n == 3 => Some(String::from_utf8_lossy(b)),
                 _ => None,
             })
             .collect();
@@ -375,9 +384,13 @@ impl Reader<'_> {
                     .and_then(|link| link.string(2))
                     .map(str::to_owned);
             }
+            // The objects in the text stand at a character of their own.
+            let object = c == FIELD;
             let mut field = None;
             for (_, e) in starting(&attachments, &mut next[4], here) {
-                let Some(id) = e.reference(2) else { continue };
+                let Some(id) = e.reference(2).filter(|_| object) else {
+                    continue;
+                };
                 match self.attachment(id) {
                     Some(found) => field = field.or(Some(found)),
                     None => self.skip("attachment"),
@@ -390,13 +403,16 @@ impl Reader<'_> {
             }
             // Notes are of the body: a note in a note is left out.
             for (_, e) in starting(&notes, &mut next[5], here) {
-                if field.is_none()
-                    && self.depth == 1
-                    && let Some(note) = e.reference(2).and_then(|id| archive.get_of(id, kind::NOTE))
-                {
-                    let body = note.reference(2).map(|t| self.text(t)).unwrap_or_default();
-                    self.notes.push(body);
-                    field = Some(Field::Note { mark: None });
+                if field.is_some() || !object || self.depth != 1 {
+                    continue;
+                }
+                match e.reference(2).and_then(|id| archive.get_of(id, kind::NOTE)) {
+                    Some(note) => {
+                        let body = note.reference(2).map(|t| self.text(t)).unwrap_or_default();
+                        self.notes.push(body);
+                        field = Some(Field::Note { mark: None });
+                    }
+                    None => self.skip("footnote"),
                 }
             }
             if let Some(field) = field {
@@ -595,6 +611,27 @@ mod tests {
             emphasis.properties.get("fontColor"),
             Some(Value::Color(Color { r, .. })) if *r == 1.0
         ));
+    }
+
+    #[test]
+    fn double_lines_and_the_size_of_the_paper_are_kept() {
+        let style = Writer::new().message(11, &Writer::new().uint(11, 2).uint(12, 1));
+        // Landscape, and no orientation saved.
+        let bytes = write_archive(&[
+            (
+                1,
+                kind::DOCUMENT,
+                Writer::new().float(30, 842.0).float(31, 595.0),
+            ),
+            (20, kind::CHARACTER_STYLE, style),
+        ]);
+        let mut archive = Archive::new();
+        archive.add(&bytes).unwrap();
+        let document = read(&archive).unwrap();
+        assert_eq!((document.page.width, document.page.height), (842.0, 595.0));
+        let style = document.stylesheet.find("iwa-20").unwrap();
+        assert_eq!(style.properties.number("underline"), Some(2.0));
+        assert_eq!(style.properties.number("strikethru"), Some(1.0));
     }
 
     #[test]

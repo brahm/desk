@@ -28,6 +28,9 @@ pub struct Archive {
     objects: HashMap<u64, (u32, usize, Range<usize>)>,
     /// What all the archives take, uncompressed.
     size: usize,
+    /// How many archives of the document could not be read, and were
+    /// left out.
+    pub damaged: usize,
 }
 
 /// The most that all the archives of a document take, uncompressed.
@@ -59,21 +62,28 @@ impl Archive {
                 break;
             };
             let header = Message::new(data.get(start..end).unwrap_or_default());
+            // The object is its first message; the others follow it.
             let mut kind = None;
+            let mut first = None;
             let mut length = 0usize;
             for info in header.messages(2) {
-                kind = kind.or(info.uint(1).and_then(|k| u32::try_from(k).ok()));
-                length = length.saturating_add(
-                    info.uint(3)
-                        .and_then(|l| usize::try_from(l).ok())
-                        .unwrap_or_default(),
-                );
+                let own = info
+                    .uint(3)
+                    .and_then(|l| usize::try_from(l).ok())
+                    .unwrap_or_default();
+                if first.is_none() {
+                    kind = info.uint(1).and_then(|k| u32::try_from(k).ok());
+                    first = Some(own);
+                }
+                length = length.saturating_add(own);
             }
             let Some(next) = end.checked_add(length).filter(|n| *n <= data.len()) else {
                 break;
             };
-            if let (Some(id), Some(kind)) = (header.uint(1), kind) {
-                self.objects.entry(id).or_insert((kind, file, end..next));
+            if let (Some(id), Some(kind), Some(first)) = (header.uint(1), kind, first) {
+                self.objects
+                    .entry(id)
+                    .or_insert((kind, file, end..end + first));
             }
             at = next;
         }
@@ -157,6 +167,29 @@ mod tests {
         assert_eq!(text.string(3), Some("Hello\n"));
         assert!(archive.get_of(7, 2022).is_none());
         assert_eq!(archive.of_kind(2001), [7]);
+    }
+
+    #[test]
+    fn an_object_is_its_first_message() {
+        let mut data = Vec::new();
+        let first = Writer::new().string(2, "first").finish();
+        let second = Writer::new().string(2, "second").finish();
+        let header = Writer::new()
+            .uint(1, 5)
+            .message(2, &Writer::new().uint(1, 2022).uint(3, first.len() as u64))
+            .message(2, &Writer::new().uint(1, 9).uint(3, second.len() as u64))
+            .finish();
+        put_varint(&mut data, header.len() as u64);
+        data.extend(header);
+        data.extend(first);
+        data.extend(second);
+        let mut archive = Archive::new();
+        archive.add(&snappy::compress(&data)).unwrap();
+        archive
+            .add(&write_archive(&[(6, 1, Writer::new())]))
+            .unwrap();
+        assert_eq!(archive.get_of(5, 2022).unwrap().string(2), Some("first"));
+        assert!(archive.get(6).is_some());
     }
 
     #[test]

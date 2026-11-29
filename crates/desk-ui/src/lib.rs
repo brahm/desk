@@ -559,7 +559,7 @@ pub(crate) fn lay_out_screen(
 pub fn package_of(path: &Path) -> PathBuf {
     let is_index = path
         .file_name()
-        .is_some_and(|n| n == "index.xml.gz" || n == "index.xml");
+        .is_some_and(|n| n == "index.xml.gz" || n == "index.xml" || n == "Index.zip");
     match path.parent() {
         Some(parent)
             if is_index
@@ -982,8 +982,10 @@ pub(crate) fn document_filters(opener: &Opener) -> (gio::ListStore, gtk::FileFil
         }
         filters.append(&filter);
     }
-    // The index inside a package of Pages, which opens the package.
+    // The index inside a package of Pages, which opens the package: of
+    // Pages '09, and of the current Pages (W169).
     all.add_pattern("index.xml.gz");
+    all.add_pattern("Index.zip");
     filters.insert(0, &all);
     (filters, all)
 }
@@ -1088,6 +1090,10 @@ mod tests {
         );
         assert_eq!(
             package_of(Path::new("/d/Report.pages")),
+            PathBuf::from("/d/Report.pages")
+        );
+        assert_eq!(
+            package_of(Path::new("/d/Report.pages/Index.zip")),
             PathBuf::from("/d/Report.pages")
         );
         assert_eq!(

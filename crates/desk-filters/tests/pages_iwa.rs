@@ -8,7 +8,8 @@
 
 use std::io::Write;
 
-use desk_filters::{read_pages, read_pages_at};
+use desk_filters::log::{Content, Warning};
+use desk_filters::{read_pages, read_pages_at, read_pages_logged};
 use desk_iwork::iwa::pages::kind;
 use desk_iwork::iwa::{Writer, write_archive};
 use desk_model::{Alignment, Field, Length, LineSpacing, StyleFamily};
@@ -165,4 +166,42 @@ fn w169_a_damaged_archive_is_refused() {
     // Other archives without the document.
     let other = write_archive(&[(5, kind::TEXT, Writer::new())]);
     assert!(read_pages(&flat_file(&[("Index/Other.iwa", other)])).is_err());
+}
+
+#[test]
+fn w169_a_package_with_its_index_as_a_folder_is_read() {
+    let dir = std::env::temp_dir().join(format!("desk-iwa-folder-{}", std::process::id()));
+    let package = dir.join("doc.pages");
+    std::fs::create_dir_all(package.join("Index/Tables")).unwrap();
+    std::fs::write(package.join("Index/Document.iwa"), archive()).unwrap();
+    std::fs::write(package.join("Index/Tables/Broken.iwa"), [0, 9, 0, 0]).unwrap();
+    let document = read_pages_at(&package);
+    std::fs::remove_dir_all(&dir).unwrap();
+    check(&document.unwrap());
+}
+
+#[test]
+fn w169_a_damaged_archive_beside_the_document_is_left_out_and_logged() {
+    let bytes = flat_file(&[
+        ("Index/Document.iwa", archive()),
+        ("Index/Tables/DataList-1.iwa", vec![0, 200, 0, 0, 1]),
+    ]);
+    let (document, log) = read_pages_logged(&bytes).unwrap();
+    check(&document);
+    assert!(
+        log.entries()
+            .iter()
+            .any(|e| e.warning == Warning::Content(Content::UnreadObjects))
+    );
+}
+
+#[test]
+fn w169_an_index_zip_is_looked_into_once() {
+    // An Index.zip inside an Index.zip inside the flat file.
+    let inner = flat_file(&[("Index.zip", flat_file(&[("Index/Document.iwa", archive())]))]);
+    let bytes = flat_file(&[("Index.zip", inner)]);
+    assert!(read_pages(&bytes).is_err());
+    // One level is read.
+    let bytes = flat_file(&[("Index.zip", flat_file(&[("Index/Document.iwa", archive())]))]);
+    check(&read_pages(&bytes).unwrap());
 }

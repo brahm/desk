@@ -28,10 +28,15 @@ const GZIP_MAGIC: &[u8] = &[0x1f, 0x8b];
 
 /// Reads at most [`MAX_INDEX`] bytes.
 pub(crate) fn limited(reader: impl Read) -> Result<Vec<u8>, IworkError> {
+    limited_as(reader, INDEX)
+}
+
+/// Reads at most [`MAX_INDEX`] bytes of the file of this name.
+pub(crate) fn limited_as(reader: impl Read, name: &'static str) -> Result<Vec<u8>, IworkError> {
     let mut bytes = Vec::new();
     reader.take(MAX_INDEX + 1).read_to_end(&mut bytes)?;
     if bytes.len() as u64 > MAX_INDEX {
-        return Err(IworkError::TooLarge(INDEX));
+        return Err(IworkError::TooLarge(name));
     }
     Ok(bytes)
 }

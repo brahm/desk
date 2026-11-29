@@ -55,7 +55,7 @@ pub fn read_pages(bytes: &[u8]) -> Result<PagesDocument, IworkError> {
 fn read_zip<R: std::io::Read + std::io::Seek>(
     archive: &mut zip::ZipArchive<R>,
 ) -> Result<PagesDocument, IworkError> {
-    if let Some(objects) = zip_archives(archive)? {
+    if let Some(objects) = zip_archives(archive, false)? {
         return iwa::pages::read(&objects);
     }
     let mut document = parse_pages(&package::zip_index(archive)?)?;
@@ -74,8 +74,11 @@ pub fn read_pages_at(path: &Path) -> Result<PagesDocument, IworkError> {
         let bytes =
             package::read_file_at(path, "Index.zip").ok_or(IworkError::Missing("Index.zip"))?;
         let mut index = zip::ZipArchive::new(std::io::Cursor::new(bytes))?;
-        let objects = zip_archives(&mut index)?.ok_or(IworkError::Missing("Index"))?;
+        let objects = zip_archives(&mut index, true)?.ok_or(IworkError::Missing("Index"))?;
         return iwa::pages::read(&objects);
+    }
+    if path.is_dir() && path.join("Index").is_dir() {
+        return iwa::pages::read(&folder_archives(path)?);
     }
     if !path.is_dir() {
         return match package::open_zip(path)? {
@@ -95,10 +98,11 @@ pub fn read_pages_at(path: &Path) -> Result<PagesDocument, IworkError> {
 /// The objects of the archives of a flat file of the current apps, or
 /// of the `Index.zip` of their package: the `.iwa` files of its `Index`
 /// folder, at the root or in the one folder the package was zipped from,
-/// or those of an `Index.zip` inside it. `None` when it has none, as a
-/// file of Pages '09.
+/// or those of an `Index.zip` inside it, which is not looked into again
+/// (`nested`). `None` when it has none, as a file of Pages '09.
 fn zip_archives<R: std::io::Read + std::io::Seek>(
     archive: &mut zip::ZipArchive<R>,
+    nested: bool,
 ) -> Result<Option<iwa::Archive>, IworkError> {
     let names: Vec<String> = archive
         .file_names()
@@ -111,25 +115,89 @@ fn zip_archives<R: std::io::Read + std::io::Seek>(
         };
         name.starts_with("Index/") && name.ends_with(".iwa")
     };
-    let archives: Vec<&String> = names.iter().filter(|n| in_index(n)).collect();
+    let mut archives: Vec<&String> = names.iter().filter(|n| in_index(n)).collect();
     if archives.is_empty() {
-        let nested = names.iter().find(|n| {
+        if nested {
+            return Ok(None);
+        }
+        let inner = names.iter().find(|n| {
             *n == "Index.zip"
                 || n.split_once('/')
                     .is_some_and(|(_, rest)| rest == "Index.zip")
         });
-        return match nested.and_then(|name| package::zip_file(archive, name)) {
-            Some(bytes) => zip_archives(&mut zip::ZipArchive::new(std::io::Cursor::new(bytes))?),
+        return match inner.and_then(|name| package::zip_file(archive, name)) {
+            Some(bytes) => zip_archives(
+                &mut zip::ZipArchive::new(std::io::Cursor::new(bytes))?,
+                true,
+            ),
             None => Ok(None),
         };
     }
-    let mut objects = iwa::Archive::new();
     // The document first, whose objects win over copies elsewhere.
-    let mut archives = archives;
     archives.sort_by_key(|n| (!n.ends_with("/Document.iwa"), n.as_str().to_owned()));
+    let mut objects = iwa::Archive::new();
     for name in archives {
-        let file = archive.by_name(name)?;
-        objects.add(&package::limited(file)?)?;
+        let document = name.ends_with("/Document.iwa");
+        let read = archive
+            .by_name(name)
+            .map_err(IworkError::from)
+            .and_then(|file| package::limited_as(file, "an archive"))
+            .and_then(|bytes| objects.add(&bytes));
+        add_or_count(&mut objects, read, document)?;
     }
     Ok(Some(objects))
+}
+
+/// The objects of the archives of a package folder whose `Index` is a
+/// folder, as the current apps may leave it.
+fn folder_archives(package: &Path) -> Result<iwa::Archive, IworkError> {
+    let mut names = Vec::new();
+    let mut folders = vec![String::from("Index")];
+    // A few levels, as the apps make them, and no more.
+    for _ in 0..4 {
+        let mut deeper = Vec::new();
+        for folder in folders {
+            let Ok(entries) = std::fs::read_dir(package.join(&folder)) else {
+                continue;
+            };
+            for entry in entries.flatten() {
+                let Some(name) = entry.file_name().to_str().map(|n| format!("{folder}/{n}")) else {
+                    continue;
+                };
+                match entry.file_type() {
+                    Ok(kind) if kind.is_dir() => deeper.push(name),
+                    Ok(kind) if kind.is_file() && name.ends_with(".iwa") => names.push(name),
+                    _ => {}
+                }
+            }
+        }
+        folders = deeper;
+    }
+    names.sort_by_key(|n| (n != "Index/Document.iwa", n.clone()));
+    let mut objects = iwa::Archive::new();
+    for name in names {
+        let document = name == "Index/Document.iwa";
+        let read = package::read_file_at(package, &name)
+            .ok_or(IworkError::Missing("an archive"))
+            .and_then(|bytes| objects.add(&bytes));
+        add_or_count(&mut objects, read, document)?;
+    }
+    Ok(objects)
+}
+
+/// An archive that cannot be read is left out, and counted, unless it is
+/// the one of the document.
+fn add_or_count(
+    objects: &mut iwa::Archive,
+    read: Result<(), IworkError>,
+    document: bool,
+) -> Result<(), IworkError> {
+    match read {
+        Err(error) if document => Err(error),
+        Err(_) => {
+            objects.damaged += 1;
+            Ok(())
+        }
+        Ok(()) => Ok(()),
+    }
 }
