@@ -625,6 +625,7 @@ def main():
     mail_merge(work)
     contacts_of_the_desktop(work)
     locked_and_protected(work)
+    my_templates(work)
     print("All UI tests passed.")
 
 
@@ -3946,6 +3947,64 @@ def locked_and_protected(work):
         writer.wait(timeout=10)
 
 
+
+def my_templates(work):
+    """File > Save as Template adds the document to My Templates of the
+    template chooser, which starts a new document from it, with no file
+    (W023, W018, DOC-13)."""
+    model = work / "Model.odt"
+    subprocess.run([str(CONVERT), str(FIXTURE), str(model)], check=True)
+    templates = Path(os.environ["XDG_DATA_HOME"]) / "desk" / "templates"
+    writer = subprocess.Popen([str(WRITER), str(model)])
+    try:
+        app = wait_for("Desk Writer on the accessibility bus", lambda: app_named("desk-writer"))
+        document = wait_for(
+            "the document in the accessibility tree",
+            lambda: find(app, Atspi.Role.TEXT, "Model.odt"),
+        )
+        text = text_of(document)
+        subprocess.run(
+            ["xdotool", "search", "--sync", "--name", "Model.odt", "windowfocus", "--sync"],
+            check=True,
+        )
+        activate("save-as-template")
+        wait_for("Save as Template", lambda: showing_named(app, "Save as Template"))
+        press("Return")
+        wait_for("the name of the template", lambda: showing_named(app, "Add to Template Chooser"))
+        press("Return")
+        wait_for("the template in My Templates", lambda: (templates / "Model.ott").is_file())
+        with zipfile.ZipFile(templates / "Model.ott") as package:
+            media_type = package.read("mimetype").decode()
+        check(
+            "Save as Template adds an OpenDocument template to My Templates (W023, DOC-13)",
+            media_type == "application/vnd.oasis.opendocument.text-template",
+        )
+        press("ctrl+shift+n")
+
+        def card():
+            return next(
+                (n for n in walk(app) if n.get_role() == Atspi.Role.PUSH_BUTTON
+                 and n.get_name() == "Model" and showing(n)),
+                None,
+            )
+
+        wait_for("the template in the chooser of a new window", card).do_action(0)
+        untitled = wait_for(
+            "a new document from the template",
+            lambda: next(
+                (n for n in walk(app) if n.get_role() == Atspi.Role.TEXT
+                 and n.get_name() == "Untitled" and showing(n)),
+                None,
+            ),
+        )
+        check(
+            "a template of My Templates starts a new document with its text (W018)",
+            text_of(untitled) == text,
+        )
+    finally:
+        writer.terminate()
+        writer.wait(timeout=10)
+
+
 if __name__ == "__main__":
     main()
-

@@ -68,7 +68,8 @@ pub use draw::{
 pub use error::OdfError;
 pub use formula::{FORMULA_TYPE, MATHML, read_formula};
 pub use package::{
-    MAX_STREAM, MEDIA_TYPE, THUMBNAIL, read_odt, write_odt, write_odt_with_thumbnail,
+    MAX_STREAM, MEDIA_TYPE, TEMPLATE_MEDIA_TYPE, THUMBNAIL, is_template, read_odt, thumbnail,
+    thumbnail_at, write_odt, write_odt_with_thumbnail, write_ott_with_thumbnail,
 };
 pub use read::read_streams;
 pub use sheet::{MAX_SHEET_ROWS, SPREADSHEET_TYPE, Sheet, read_ods, read_sheets};

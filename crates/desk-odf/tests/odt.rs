@@ -637,6 +637,45 @@ fn doc_09_a_preview_goes_in_the_package_and_its_manifest() {
 }
 
 #[test]
+fn doc_13_a_template_is_a_package_of_its_own_media_type() {
+    let png = b"\x89PNG\r\n\x1a\n not really";
+    let bytes = desk_odf::write_ott_with_thumbnail(&full_document(), Some(png)).unwrap();
+    assert!(desk_odf::is_template(&bytes));
+    assert!(!desk_odf::is_template(
+        &write_odt(&full_document()).unwrap()
+    ));
+    assert!(!desk_odf::is_template(b"not a package"));
+    // The media type first, then the manifest says it too.
+    assert_eq!(&bytes[30..38], b"mimetype");
+    assert!(bytes[38..].starts_with(desk_odf::TEMPLATE_MEDIA_TYPE.as_bytes()));
+    let mut archive = zip::ZipArchive::new(std::io::Cursor::new(&bytes)).unwrap();
+    let mut manifest = String::new();
+    std::io::Read::read_to_string(
+        &mut archive.by_name("META-INF/manifest.xml").unwrap(),
+        &mut manifest,
+    )
+    .unwrap();
+    assert!(
+        manifest.contains(&format!(
+            r#"manifest:media-type="{}""#,
+            desk_odf::TEMPLATE_MEDIA_TYPE
+        )),
+        "{manifest}"
+    );
+    // It reads as the document it was made from, with its preview.
+    assert_eq!(read_odt(&bytes).unwrap(), full_document());
+    assert_eq!(desk_odf::thumbnail(&bytes).as_deref(), Some(&png[..]));
+    let path = std::env::temp_dir().join(format!("desk-odf-{}-template.ott", std::process::id()));
+    std::fs::write(&path, &bytes).unwrap();
+    assert_eq!(desk_odf::thumbnail_at(&path).as_deref(), Some(&png[..]));
+    std::fs::remove_file(&path).unwrap();
+    assert_eq!(
+        desk_odf::thumbnail(&write_odt(&full_document()).unwrap()),
+        None
+    );
+}
+
+#[test]
 fn the_package_starts_with_the_media_type_stored() {
     let bytes = write_odt(&TextDocument::default()).unwrap();
     // The local header of the first entry, then its name and its content.

@@ -1,0 +1,470 @@
+// SPDX-FileCopyrightText: 2026 Desk contributors
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+//! My Templates (W018, W023, DOC-13): the templates the owner saved with
+//! File > Save as Template > Add to Template Chooser, kept as files in a
+//! folder of Desk, which the template chooser lists, renames and deletes.
+
+use std::path::{Path, PathBuf};
+
+use adw::prelude::*;
+use gtk::{gio, glib};
+
+use crate::TemplateFormat;
+use crate::i18n::{n_, tr};
+
+/// The folder of My Templates: `desk/templates` in the data folder of the
+/// user, inside the sandbox in Flatpak.
+pub(crate) fn folder() -> PathBuf {
+    glib::user_data_dir().join("desk").join("templates")
+}
+
+/// A template of My Templates.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub(crate) struct Template {
+    /// Its name, the name of its file without the extension.
+    pub name: String,
+    /// Its file.
+    pub path: PathBuf,
+}
+
+/// The templates in `folder` whose files end in `.extension`, by name.
+pub(crate) fn list_in(folder: &Path, extension: &str) -> Vec<Template> {
+    let Ok(entries) = std::fs::read_dir(folder) else {
+        return Vec::new();
+    };
+    let mut templates: Vec<Template> = entries
+        .filter_map(Result::ok)
+        .map(|entry| entry.path())
+        .filter(|path| {
+            // As the name of a template is found again: the extension as
+            // it is written.
+            path.extension().is_some_and(|e| e == extension) && path.is_file()
+        })
+        .filter_map(|path| {
+            let name = path.file_stem()?.to_str()?.to_owned();
+            // Files that a failed save left behind start with a dot.
+            (!name.starts_with('.')).then_some(Template { name, path })
+        })
+        .collect();
+    templates.sort_by_cached_key(|t| (t.name.to_lowercase(), t.name.clone()));
+    templates
+}
+
+/// The longest name of a template, in bytes, leaving room in a file name
+/// of 255 bytes for the extension and the temporary name of a save.
+const MAX_NAME: usize = 200;
+
+/// The name of a template as its file takes it: without slashes, which
+/// would make it a path, or a dot at the start, which would hide it; none
+/// when nothing is left.
+pub(crate) fn file_name(name: &str) -> Option<String> {
+    let cleaned: String = name
+        .chars()
+        .map(|c| if c == '/' || c.is_control() { '-' } else { c })
+        .collect();
+    let mut cleaned = cleaned.trim().trim_start_matches('.').trim().to_owned();
+    while cleaned.len() > MAX_NAME {
+        cleaned.pop();
+    }
+    let cleaned = cleaned.trim_end().to_owned();
+    (!cleaned.is_empty()).then_some(cleaned)
+}
+
+/// The file of the template `name` in `folder`.
+pub(crate) fn path_in(folder: &Path, name: &str, extension: &str) -> Option<PathBuf> {
+    Some(folder.join(format!("{}.{extension}", file_name(name)?)))
+}
+
+/// Writes `bytes` as the template `path`, making its folder, whole or not
+/// at all.
+pub(crate) fn add(path: &Path, bytes: &[u8]) -> std::io::Result<()> {
+    if let Some(folder) = path.parent() {
+        std::fs::create_dir_all(folder)?;
+    }
+    crate::write_replacing(path, bytes)
+}
+
+/// Gives the template `path` the name `name`, in the same folder; never
+/// over another template.
+pub(crate) fn rename(path: &Path, name: &str) -> std::io::Result<PathBuf> {
+    let invalid = || std::io::Error::from(std::io::ErrorKind::InvalidInput);
+    let folder = path.parent().ok_or_else(invalid)?;
+    let extension = path
+        .extension()
+        .and_then(|e| e.to_str())
+        .ok_or_else(invalid)?;
+    let target = path_in(folder, name, extension).ok_or_else(invalid)?;
+    if target == path {
+        return Ok(target);
+    }
+    // A name that differs only in case is the same file on some disks.
+    let same_file = |a: &Path, b: &Path| {
+        use std::os::unix::fs::MetadataExt;
+        std::fs::metadata(a)
+            .ok()
+            .zip(std::fs::metadata(b).ok())
+            .is_some_and(|(a, b)| a.dev() == b.dev() && a.ino() == b.ino())
+    };
+    if same_file(path, &target) {
+        std::fs::rename(path, &target)?;
+    } else {
+        // A link fails where a file has the name, which a rename would
+        // replace; a disk with no links is checked first instead.
+        match std::fs::hard_link(path, &target) {
+            Ok(()) => std::fs::remove_file(path)?,
+            Err(error) if error.kind() == std::io::ErrorKind::AlreadyExists => return Err(error),
+            Err(_) if target.exists() => {
+                return Err(std::io::Error::from(std::io::ErrorKind::AlreadyExists));
+            }
+            Err(_) => std::fs::rename(path, &target)?,
+        }
+    }
+    Ok(target)
+}
+
+/// Moves the template `path` to the trash, where it can be brought back,
+/// or deletes it where there is no trash.
+pub(crate) fn remove(path: &Path) -> Result<(), String> {
+    match gio::File::for_path(path).trash(gio::Cancellable::NONE) {
+        Ok(()) => Ok(()),
+        Err(error) if error.matches(gio::IOErrorEnum::NotSupported) => {
+            std::fs::remove_file(path).map_err(|e| e.to_string())
+        }
+        Err(error) => Err(error.to_string()),
+    }
+}
+
+/// What a new document starts from, as the preference For New Documents
+/// of Pages 15.4 chooses (W019, DOC-02).
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub(crate) enum NewDocuments {
+    /// None: the template chooser shows.
+    Chooser,
+    /// A template of Basic, by its action target: `blank` or `layout`.
+    Basic(&'static str),
+    /// A template of My Templates, by its name.
+    Mine(String),
+}
+
+impl NewDocuments {
+    /// What the key of the preferences says, Blank for a key it does not
+    /// know.
+    pub fn from_key(key: &str) -> Self {
+        match key {
+            "chooser" => Self::Chooser,
+            "layout" => Self::Basic("layout"),
+            _ => match key.strip_prefix("mine:") {
+                Some(name) if !name.is_empty() => Self::Mine(name.to_owned()),
+                _ => Self::Basic("blank"),
+            },
+        }
+    }
+
+    /// The key of the preferences.
+    pub fn key(&self) -> String {
+        match self {
+            Self::Chooser => "chooser".into(),
+            Self::Basic(target) => (*target).into(),
+            Self::Mine(name) => format!("mine:{name}"),
+        }
+    }
+
+    /// The choices of the preference: the chooser, Basic, then My
+    /// Templates, each with its name.
+    pub fn choices(extension: &str) -> Vec<(Self, String)> {
+        let mut choices = vec![(Self::Chooser, tr("Show the Template Chooser"))];
+        choices.extend(
+            BASIC
+                .iter()
+                .map(|(target, name)| (Self::Basic(target), tr(name))),
+        );
+        choices.extend(
+            list_in(&folder(), extension)
+                .into_iter()
+                .map(|t| (Self::Mine(t.name.clone()), t.name)),
+        );
+        choices
+    }
+}
+
+/// Makes For New Documents follow a template of My Templates that was
+/// renamed `new`, or deleted when none, back to Blank.
+pub(crate) fn renamed_in_preferences(old: &str, new: Option<&str>) {
+    let named = NewDocuments::Mine(old.to_owned()).key();
+    if crate::preferences::get().new_documents == named {
+        let key = new.map_or_else(
+            || NewDocuments::Basic("blank").key(),
+            |new| NewDocuments::Mine(new.to_owned()).key(),
+        );
+        crate::preferences::change(|p| p.new_documents = key);
+    }
+}
+
+/// The templates of Basic, for both kinds of document: their action
+/// targets and names.
+const BASIC: [(&str, &str); 2] = [("blank", n_("Blank")), ("layout", n_("Blank Layout"))];
+
+/// The size of the page of a card, in pixels.
+const CARD: (i32, i32) = (120, 170);
+
+/// The template chooser of an empty window (INT-01, W018): the templates
+/// of Basic, then My Templates, each a card that starts a new document,
+/// and Open.
+pub(crate) struct Gallery {
+    root: gtk::Box,
+    mine: gtk::FlowBox,
+    mine_section: gtk::Box,
+    format: Option<TemplateFormat>,
+}
+
+impl Gallery {
+    /// The chooser of an app whose templates are of `format`.
+    pub fn new(format: Option<TemplateFormat>) -> Self {
+        let root = gtk::Box::builder()
+            .orientation(gtk::Orientation::Vertical)
+            .spacing(24)
+            .build();
+        let (basic_section, basic) = section(&tr("Basic"));
+        for (target, name) in BASIC {
+            let page = page();
+            if target == "layout" {
+                page.add_css_class("desk-template-layout");
+            }
+            basic.append(&card(
+                &tr(name),
+                &page,
+                "win.new-from-template",
+                &target.to_variant(),
+            ));
+        }
+        cards_take_focus(&basic);
+        root.append(&basic_section);
+        let (mine_section, mine) = section(&tr("My Templates"));
+        mine_section.set_visible(false);
+        root.append(&mine_section);
+        let open = gtk::Button::builder()
+            .label(tr("_Open a Document…"))
+            .use_underline(true)
+            .action_name("app.open")
+            .halign(gtk::Align::Center)
+            .css_classes(["pill"])
+            .build();
+        root.append(&open);
+        let gallery = Self {
+            root,
+            mine,
+            mine_section,
+            format,
+        };
+        gallery.refresh();
+        gallery
+    }
+
+    /// The widget of the chooser.
+    pub fn widget(&self) -> &gtk::Box {
+        &self.root
+    }
+
+    /// Lists My Templates again, as they are in their folder now.
+    pub fn refresh(&self) {
+        self.mine.remove_all();
+        let Some(format) = self.format else { return };
+        let templates = list_in(&folder(), format.extension);
+        self.mine_section.set_visible(!templates.is_empty());
+        for template in templates {
+            let Some(target) = template.path.to_str() else {
+                continue;
+            };
+            let target = target.to_variant();
+            let page = page();
+            let preview = (format.thumbnail)(&template.path)
+                .and_then(|png| gtk::gdk::Texture::from_bytes(&glib::Bytes::from_owned(png)).ok());
+            if let Some(preview) = preview {
+                let picture = gtk::Picture::builder()
+                    .paintable(&preview)
+                    .content_fit(gtk::ContentFit::Contain)
+                    .hexpand(true)
+                    .vexpand(true)
+                    .build();
+                page.append(&picture);
+            }
+            let button = card(&template.name, &page, "win.new-from-file", &target);
+            // Rename and Delete, on a button of the card, which the
+            // keyboard reaches too.
+            let menu = gio::Menu::new();
+            let item = |label: &str, action: &str| {
+                let item = gio::MenuItem::new(Some(label), None);
+                item.set_action_and_target_value(Some(action), Some(&target));
+                item
+            };
+            menu.append_item(&item(&tr("_Rename…"), "win.rename-template"));
+            menu.append_item(&item(&tr("_Delete"), "win.delete-template"));
+            let more = gtk::MenuButton::builder()
+                .icon_name("view-more-symbolic")
+                .menu_model(&menu)
+                .halign(gtk::Align::End)
+                .valign(gtk::Align::Start)
+                .margin_top(3)
+                .margin_end(3)
+                .tooltip_text(tr("Template Options"))
+                .css_classes(["circular", "osd"])
+                .build();
+            crate::formatting::labelled(
+                &more,
+                &tr("Options of {name}").replace("{name}", &template.name),
+            );
+            let overlay = gtk::Overlay::builder().child(&button).build();
+            overlay.add_overlay(&more);
+            self.mine.append(&overlay);
+        }
+        cards_take_focus(&self.mine);
+    }
+}
+
+/// Lets the cards of a section take the focus themselves, not the
+/// children of the flow box around them.
+fn cards_take_focus(cards: &gtk::FlowBox) {
+    let mut child = cards.first_child();
+    while let Some(widget) = child {
+        widget.set_focusable(false);
+        child = widget.next_sibling();
+    }
+}
+
+/// A section of the chooser: its title, and the box of its cards.
+fn section(title: &str) -> (gtk::Box, gtk::FlowBox) {
+    let label = gtk::Label::builder()
+        .label(title)
+        .xalign(0.0)
+        .css_classes(["heading"])
+        .build();
+    let cards = gtk::FlowBox::builder()
+        .selection_mode(gtk::SelectionMode::None)
+        .homogeneous(true)
+        .column_spacing(12)
+        .row_spacing(12)
+        .min_children_per_line(1)
+        .max_children_per_line(5)
+        .halign(gtk::Align::Center)
+        .build();
+    let section = gtk::Box::builder()
+        .orientation(gtk::Orientation::Vertical)
+        .spacing(12)
+        .build();
+    section.append(&label);
+    section.append(&cards);
+    cards.update_relation(&[gtk::accessible::Relation::LabelledBy(&[label.upcast_ref()])]);
+    (section, cards)
+}
+
+/// The page of a card, white like paper.
+fn page() -> gtk::Box {
+    gtk::Box::builder()
+        .width_request(CARD.0)
+        .height_request(CARD.1)
+        .overflow(gtk::Overflow::Hidden)
+        .css_classes(["desk-template-page"])
+        .build()
+}
+
+/// A card of the chooser: the page, its name under it, and the action
+/// that starts a document from it.
+fn card(name: &str, page: &gtk::Box, action: &str, target: &glib::Variant) -> gtk::Button {
+    let label = gtk::Label::builder()
+        .label(name)
+        .ellipsize(gtk::pango::EllipsizeMode::End)
+        .max_width_chars(14)
+        .build();
+    let content = gtk::Box::builder()
+        .orientation(gtk::Orientation::Vertical)
+        .spacing(9)
+        .build();
+    content.append(page);
+    content.append(&label);
+    let button = gtk::Button::builder()
+        .child(&content)
+        .action_name(action)
+        .action_target(target)
+        .tooltip_text(name)
+        .css_classes(["flat", "desk-template"])
+        .build();
+    crate::formatting::labelled(&button, name);
+    button
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn scratch(name: &str) -> PathBuf {
+        let dir =
+            std::env::temp_dir().join(format!("desk-templates-{}-{name}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        dir
+    }
+
+    #[test]
+    fn doc_02_the_preference_names_what_new_documents_start_from() {
+        for choice in [
+            NewDocuments::Chooser,
+            NewDocuments::Basic("blank"),
+            NewDocuments::Basic("layout"),
+            NewDocuments::Mine("Carta: nova".into()),
+        ] {
+            assert_eq!(NewDocuments::from_key(&choice.key()), choice);
+        }
+        assert_eq!(NewDocuments::from_key(""), NewDocuments::Basic("blank"));
+        assert_eq!(
+            NewDocuments::from_key("mine:"),
+            NewDocuments::Basic("blank")
+        );
+        assert_eq!(
+            NewDocuments::from_key("other"),
+            NewDocuments::Basic("blank")
+        );
+    }
+
+    #[test]
+    fn doc_13_a_template_is_named_as_a_file_takes_it() {
+        assert_eq!(file_name("Carta"), Some("Carta".into()));
+        assert_eq!(
+            file_name("  ../Relatório/2026 "),
+            Some("-Relatório-2026".into())
+        );
+        assert_eq!(file_name(".oculto"), Some("oculto".into()));
+        assert_eq!(file_name(" . "), None);
+        assert_eq!(file_name(""), None);
+        assert_eq!(file_name("a\nb"), Some("a-b".into()));
+        let long = "é".repeat(300);
+        let cut = file_name(&long).unwrap();
+        assert!(cut.len() <= MAX_NAME);
+        assert!(cut.chars().all(|c| c == 'é'));
+    }
+
+    #[test]
+    fn doc_13_my_templates_are_added_listed_renamed_and_removed() {
+        let dir = scratch("list");
+        assert!(list_in(&dir, "ott").is_empty());
+        let letter = path_in(&dir, "Carta", "ott").unwrap();
+        add(&letter, b"one").unwrap();
+        add(&path_in(&dir, "ata", "ott").unwrap(), b"two").unwrap();
+        // Not templates of the app.
+        std::fs::write(dir.join("Planilha.ots"), b"").unwrap();
+        std::fs::write(dir.join(".Carta.ott.desk-1234"), b"").unwrap();
+        let names: Vec<_> = list_in(&dir, "ott").into_iter().map(|t| t.name).collect();
+        assert_eq!(names, ["ata", "Carta"]);
+        // Saved again in its place.
+        add(&letter, b"three").unwrap();
+        assert_eq!(std::fs::read(&letter).unwrap(), b"three");
+        assert!(rename(&letter, "ata").is_err());
+        let renamed = rename(&letter, "Carta de Apresentação").unwrap();
+        assert_eq!(renamed, dir.join("Carta de Apresentação.ott"));
+        assert!(!letter.exists());
+        assert_eq!(
+            rename(&renamed, "carta de apresentação").unwrap(),
+            dir.join("carta de apresentação.ott")
+        );
+        std::fs::remove_dir_all(&dir).unwrap();
+    }
+}

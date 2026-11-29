@@ -95,6 +95,7 @@ mod table_pane;
 mod table_styles;
 mod tables;
 mod tabs;
+mod templates;
 pub mod text_nav;
 mod thumbnails;
 mod trim_bar;
@@ -147,6 +148,9 @@ pub struct Opened {
     /// What the import could not bring in, one sentence each, for the
     /// Warnings window (INT-22).
     pub warnings: Vec<String>,
+    /// Whether the file is a template, which opens as a new document with
+    /// no file, as Pages opens one (DOC-13).
+    pub template: bool,
 }
 
 /// Reads a document, with the password to open it when it has one
@@ -213,6 +217,28 @@ pub struct Opener {
     /// Writes a document as an EPUB book, for File > Export To > EPUB
     /// (W032, W174); none when the app does not export to EPUB.
     pub epub: Option<EpubFn>,
+    /// The kind of template it saves, for File > Save as Template and My
+    /// Templates of the template chooser (W023, DOC-13); none when the app
+    /// saves no templates.
+    pub template: Option<TemplateFormat>,
+}
+
+/// The templates an app saves (W023, DOC-13).
+#[derive(Clone, Copy)]
+pub struct TemplateFormat {
+    /// The name of the kind of file, for the Save dialog.
+    pub name: &'static str,
+    /// The extension of its files.
+    pub extension: &'static str,
+    /// Its media type, for the filter of the Save dialog.
+    pub media_type: &'static str,
+    /// Writes a document as a template, with a preview of its first page
+    /// as a PNG image when there is one, encrypted with the password of
+    /// the document when it has one (W026).
+    pub save: SaveFn,
+    /// The preview of the first page that the template file keeps, a PNG
+    /// image, read without the rest of the file.
+    pub thumbnail: fn(&Path) -> Option<Vec<u8>>,
 }
 
 /// Writes a document as an EPUB book, as it was asked for, with pictures
@@ -329,7 +355,7 @@ pub(crate) fn objects_format() -> Option<ObjectsFormat> {
 pub type SaveFn = fn(&Document, Option<&[u8]>, Option<&Protection>) -> Result<Vec<u8>, String>;
 
 /// The largest side of the preview saved in a document, in pixels.
-const THUMBNAIL_SIZE: u32 = 256;
+pub(crate) const THUMBNAIL_SIZE: u32 = 256;
 
 /// Writes a document to a file. It goes to a new file next to the old one,
 /// which then takes its place, so that a failed save leaves the old file
@@ -459,6 +485,8 @@ pub(crate) struct Shown {
     /// Whether the reader left out content of the file, which saving over
     /// it would lose; a font replaced by another loses nothing (D-031).
     pub left_out: bool,
+    /// Whether the file is a template, which opens as a new document.
+    pub template: bool,
 }
 
 thread_local! {
@@ -473,7 +501,11 @@ pub(crate) fn open_document(
     path: &Path,
     password: Option<&str>,
 ) -> Result<Shown, OpenError> {
-    let Opened { document, warnings } = (opener.open)(&package_of(path), password)?;
+    let Opened {
+        document,
+        warnings,
+        template,
+    } = (opener.open)(&package_of(path), password)?;
     let left_out = !warnings.is_empty();
     let mut lossy = left_out;
     let mut warnings: Vec<Warning> = warnings
@@ -497,6 +529,7 @@ pub(crate) fn open_document(
         warnings,
         lossy,
         left_out,
+        template,
     })
 }
 
@@ -798,12 +831,13 @@ fn add_actions(app: &adw::Application, info: AppInfo, opener: Option<&'static Op
             DocumentWindow::new(app, info, opener).show();
         })
         .build();
-    // Ctrl+N starts a document from the Blank template at once; a new
-    // window shows the template gallery (INT-01).
+    // Ctrl+N starts a document from the template of the preference For
+    // New Documents, Blank until it is changed, or shows the template
+    // chooser; a new window shows the chooser (INT-01, W019).
     let new_document = gio::ActionEntry::builder("new-document")
         .activate(move |app: &adw::Application, _, _| {
             let window = DocumentWindow::new(app, info, opener);
-            window.new_from_blank();
+            window.new_as_preferred();
             window.show();
         })
         .build();

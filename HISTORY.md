@@ -35,6 +35,11 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 * Added: Require Password to Open in Export To > PDF and Word of Desk
   Writer, AES-256 for the PDF and the encryption of Word for the
   document (#296).
+* Added: Save as Template… in Desk Writer, to My Templates of the
+  template chooser or to a file; templates open as new documents, and
+  My Templates are renamed and deleted from the chooser (#298).
+* Added: For New Documents in the preferences of Desk Writer: what
+  Ctrl+N starts from, the template chooser or a template (#298).
 * Added: what Pages 15.4 does when it exports, prints, takes a password
   or saves a template, seen on the Mac for the plan of W5 (#287).
 
