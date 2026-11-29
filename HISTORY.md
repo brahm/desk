@@ -44,6 +44,8 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
   Classic and a Modern envelope of the size the region uses (#299).
 * Added: a click on a text placeholder selects all its text, and any
   object can be made a placeholder in any document (#299).
+* Added: View > Edit Page Templates in Desk Writer, which edits the page
+  templates of a page layout document as pages until Done (#300).
 * Added: what Pages 15.4 does when it exports, prints, takes a password
   or saves a template, seen on the Mac for the plan of W5 (#287).
 

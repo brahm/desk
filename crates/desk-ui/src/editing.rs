@@ -506,6 +506,9 @@ struct State {
     /// The header, footer or note being edited on the page, while the
     /// editor edits a copy of it (EST-12, EST-13).
     story: Option<stories::StoryMode>,
+    /// The document itself while Edit Page Templates edits its templates
+    /// as pages (B-078).
+    template_pages: Option<page_templates::TemplatePages>,
     /// The objects selected, from back to front, rather than text
     /// (OBJ-21).
     objects: Vec<desk_model::NodeId>,
@@ -730,6 +733,7 @@ impl TextEditor {
                 squiggle_skip: None,
                 file_name: String::new(),
                 story: None,
+                template_pages: None,
                 objects: Vec::new(),
                 object_drag: None,
                 model_turn: None,
@@ -766,6 +770,11 @@ impl TextEditor {
     /// The document as it is now.
     pub fn document(&self) -> Document {
         let state = self.state.borrow();
+        // While its templates are edited as pages, the document with
+        // them as they are now (B-078).
+        if let Some(visit) = &state.template_pages {
+            return visit.document_with(Self::main_document(&state));
+        }
         match &state.story {
             Some(mode) => mode.main.snapshot(),
             None => state.editor.snapshot(),

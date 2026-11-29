@@ -331,6 +331,11 @@ pub(super) fn view_menu(navigation: &gio::Menu) -> gio::Menu {
     document.append(Some(&tr("_Ruler")), Some("win.ruler"));
     document.append(Some(&tr("_Layout")), Some("win.show-layout"));
     document.append(Some(&tr("_Invisibles")), Some("win.invisibles"));
+    // Edit Page Templates of a page layout document (B-078).
+    document.append(
+        Some(&tr("Edit Page _Templates")),
+        Some("win.edit-page-templates"),
+    );
     // Show Warnings, as the View menu of Pages 15.4 has it (W009).
     document.append(Some(&tr("Document _Warnings")), Some("win.warnings"));
     // Author Color, as View > Comments & Changes of Pages 15.4 (W150).
