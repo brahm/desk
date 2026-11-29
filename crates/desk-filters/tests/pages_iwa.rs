@@ -444,3 +444,141 @@ fn w169_each_section_of_a_page_master_has_its_headers() {
         assert_eq!(header, ["Line", "", "End"]);
     }
 }
+
+fn pixel_png() -> Vec<u8> {
+    let mut bytes = Vec::new();
+    {
+        let mut encoder = png::Encoder::new(&mut bytes, 1, 1);
+        encoder.set_color(png::ColorType::Rgba);
+        let mut writer = encoder.write_header().unwrap();
+        writer.write_image_data(&[10, 20, 30, 255]).unwrap();
+    }
+    bytes
+}
+
+/// The placement of an object at a position, of a size.
+fn placement(x: f32, y: f32, w: f32, h: f32) -> Writer {
+    Writer::new().message(
+        1,
+        &Writer::new()
+            .message(1, &Writer::new().float(1, x).float(2, y))
+            .message(2, &Writer::new().float(1, w).float(2, h)),
+    )
+}
+
+#[test]
+fn w169_objects_on_the_pages_and_in_the_text_are_read() {
+    use desk_iwork::iwa::pages::object;
+    use desk_model::{Anchor, ObjectKind};
+    // A picture on the first page and a group of a shape on the second,
+    // a text box in the line of the text, and a table, which is left out.
+    let body = Writer::new()
+        .string(3, "A\u{fffc}B")
+        .message(5, &table(&[entry(0, 20)]))
+        .message(9, &table(&[entry(1, 40)]));
+    let page = |number: u64, objects: &[u64]| {
+        objects.iter().fold(Writer::new().uint(1, number), |p, id| {
+            p.message(4, &Writer::new().reference(1, *id))
+        })
+    };
+    let pages = Writer::new()
+        .message(1, &page(0, &[50, 70]))
+        .message(1, &page(1, &[60]));
+    let metadata = Writer::new().message(
+        4,
+        &Writer::new()
+            .uint(1, 900)
+            .string(3, "photo.png")
+            .string(4, "photo-900.png"),
+    );
+    let bytes = write_archive(&[
+        (
+            1,
+            kind::DOCUMENT,
+            Writer::new().reference(4, 10).reference(3, 30),
+        ),
+        (2, 11006, metadata),
+        (10, kind::TEXT, body),
+        (
+            20,
+            kind::PARAGRAPH_STYLE,
+            Writer::new().message(1, &Writer::new().string(2, "Body")),
+        ),
+        (30, kind::PAGE_GROUP, pages),
+        (40, object::ATTACHMENT, Writer::new().reference(1, 41)),
+        (
+            41,
+            object::SHAPE,
+            Writer::new()
+                .message(
+                    1,
+                    &Writer::new().message(1, &placement(0.0, 0.0, 100.0, 40.0)),
+                )
+                .reference(2, 42),
+        ),
+        (42, kind::TEXT, Writer::new().string(3, "Inside")),
+        (
+            50,
+            object::IMAGE,
+            Writer::new()
+                .message(1, &placement(72.0, 144.0, 200.0, 100.0))
+                .reference(15, 900),
+        ),
+        (
+            60,
+            object::GROUP,
+            Writer::new()
+                .message(1, &placement(10.0, 20.0, 50.0, 50.0))
+                .message(2, &Writer::new().uint(1, 61))
+                .message(2, &Writer::new().uint(1, 60)),
+        ),
+        (
+            61,
+            object::SHAPE,
+            Writer::new().message(
+                1,
+                &Writer::new()
+                    .message(1, &placement(0.0, 0.0, 50.0, 50.0))
+                    .message(
+                        3,
+                        &Writer::new().message(4, &Writer::new().uint(1, 1).float(2, 6.0)),
+                    ),
+            ),
+        ),
+        (70, object::TABLE, Writer::new()),
+    ]);
+    let file = flat_file(&[
+        ("Index/Document.iwa", bytes),
+        ("Data/photo-900.png", pixel_png()),
+    ]);
+    let (document, log) = read_pages_logged(&file).unwrap();
+    let objects = document.objects();
+    assert_eq!(objects.len(), 3, "{objects:?}");
+    let picture = objects
+        .iter()
+        .find(|o| matches!(o.kind, ObjectKind::Image(_)))
+        .unwrap();
+    assert_eq!(picture.frame.x, Length::from_pt(72.0));
+    assert_eq!(picture.frame.y, Length::from_pt(144.0));
+    assert_eq!(picture.frame.width, Length::from_pt(200.0));
+    let group = objects
+        .iter()
+        .find(|o| matches!(o.kind, ObjectKind::Group(_)))
+        .unwrap();
+    let ObjectKind::Group(children) = &group.kind else {
+        unreachable!()
+    };
+    assert_eq!(children.len(), 1);
+    assert!(matches!(children[0].kind, ObjectKind::Shape(_)));
+    let inline = objects
+        .iter()
+        .find(|o| matches!(o.kind, ObjectKind::TextBox(_)))
+        .unwrap();
+    assert_eq!(inline.anchor, Anchor::InText);
+    // The table, and the group inside itself, are left out and logged.
+    assert!(
+        log.entries()
+            .iter()
+            .any(|e| e.warning == Warning::Content(Content::FloatingObjects))
+    );
+}

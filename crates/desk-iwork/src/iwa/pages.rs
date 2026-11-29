@@ -30,6 +30,10 @@ use crate::sf::{
     Stylesheet, Tab, Value,
 };
 
+mod objects;
+
+pub use objects::object;
+
 /// The types of the objects that the reader knows.
 pub mod kind {
     /// The document of Pages.
@@ -73,6 +77,15 @@ pub fn style_ident(id: u64) -> String {
 
 /// Reads the document of Pages from its objects.
 pub fn read(archive: &Archive) -> Result<PagesDocument, IworkError> {
+    read_with(archive, &|_| true)
+}
+
+/// Reads the document of Pages from its objects, with the files of its
+/// package at the first of their paths that `exists` finds.
+pub fn read_with(
+    archive: &Archive,
+    exists: &dyn Fn(&str) -> bool,
+) -> Result<PagesDocument, IworkError> {
     let root = match archive.get(1) {
         Some((kind::DOCUMENT, root)) => root,
         Some(_) => {
@@ -118,26 +131,25 @@ pub fn read(archive: &Archive) -> Result<PagesDocument, IworkError> {
         sections: Vec::new(),
         headers: Vec::new(),
         footers: Vec::new(),
+        files: objects::data_files(archive, exists),
+        attachments: Vec::new(),
     };
     if let Some(body) = root.reference(4) {
         document.body = reader.text(body);
     }
-    // The objects placed on the pages, which come later (field 3: each
-    // page, field 1, with its objects, field 4).
-    let placed = root
+    // The objects placed on the pages.
+    if let Some(group) = root
         .reference(3)
         .and_then(|id| archive.get_of(id, kind::PAGE_GROUP))
-        .map_or(0, |group| {
-            group.messages(1).map(|page| page.messages(4).count()).sum()
-        });
-    for _ in 0..placed {
-        reader.skip("drawables");
+    {
+        document.drawables = reader.placed(group);
     }
     document.has_body = true;
     for _ in 0..archive.damaged {
         reader.skip("archive");
     }
     document.notes = reader.notes;
+    document.attachments = reader.attachments;
     document.stylesheet.styles.extend(reader.listed);
     document.stylesheet.styles.extend(reader.sections);
     document.has_headers = !reader.headers.is_empty();
@@ -465,6 +477,11 @@ struct Reader<'a> {
     /// section, after the identifier of its style.
     headers: Vec<(String, Vec<Paragraph>)>,
     footers: Vec<(String, Vec<Paragraph>)>,
+    /// The files of the package, by their identifier.
+    files: std::collections::HashMap<u64, String>,
+    /// The objects in the line of the text, by the identifier of their
+    /// attachment.
+    attachments: Vec<(String, crate::pages::Drawable)>,
 }
 
 /// What the runs of a text are in.
@@ -796,9 +813,10 @@ impl Reader<'_> {
     }
 
     /// The field of an object in the text.
-    fn attachment(&self, id: u64) -> Option<Field> {
+    fn attachment(&mut self, id: u64) -> Option<Field> {
         let (kind, message) = self.archive.get(id)?;
         match kind {
+            object::ATTACHMENT => self.attached(message, id).map(|id| Field::Object { id }),
             kind::NOTE_START => Some(Field::NoteMark),
             kind::PAGE_FIELD => match message.message(1)?.uint(2) {
                 Some(0) | None => Some(Field::PageNumber { format: None }),
