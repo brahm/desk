@@ -288,8 +288,8 @@ impl Reader<'_> {
             return None;
         }
         self.budget -= 1;
-        let (kind, message) = self.archive.get(id)?;
-        let (geometry, kind) = match kind {
+        let (kind_of, message) = self.archive.get(id)?;
+        let (geometry, kind) = match kind_of {
             object::IMAGE => {
                 let mut geometry = geometry(message.message(1));
                 if let Some(size) = pair(message.message(9)).or_else(|| pair(message.message(4)))
@@ -376,7 +376,14 @@ impl Reader<'_> {
             ),
             _ => return None,
         };
-        Some(drawable(geometry, place, kind))
+        let style = match kind_of {
+            object::IMAGE => message.reference(3),
+            object::SHAPE => message.message(1).and_then(|s| s.reference(2)),
+            _ => None,
+        };
+        let mut drawable = drawable(geometry, place, kind);
+        (drawable.style, drawable.shadow) = self.look(style);
+        Some(drawable)
     }
 }
 
