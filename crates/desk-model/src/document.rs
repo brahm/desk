@@ -460,6 +460,8 @@ pub struct Document {
     metadata: Metadata,
     text_settings: TextSettings,
     view: Option<ViewSettings>,
+    /// Whether the document is locked against editing (W027, DOC-17).
+    locked: bool,
     pub(crate) styles: Styles,
     pub(crate) object_styles: crate::ObjectStyles,
     pub(crate) table_styles: crate::TableStyles,
@@ -504,6 +506,7 @@ impl Document {
                 ..TextSettings::default()
             },
             view: None,
+            locked: false,
             styles: Styles::new(ParagraphStyle::new(body_style, "Body")),
             object_styles,
             table_styles,
@@ -562,6 +565,18 @@ impl Document {
     /// and has no place in the history.
     pub fn set_view(&mut self, view: Option<ViewSettings>) {
         self.view = view;
+    }
+
+    /// Whether the document is locked against editing, until it is
+    /// unlocked (W027, DOC-17). It is not content, and has no place in
+    /// the history.
+    pub fn is_locked(&self) -> bool {
+        self.locked
+    }
+
+    /// Locks the document against editing, or unlocks it (W027).
+    pub fn set_locked(&mut self, locked: bool) {
+        self.locked = locked;
     }
 
     /// Whether a run is text of a tracked deletion (W148).

@@ -41,8 +41,14 @@ fn stream(
 }
 
 /// Reads a text document (ODT) from the bytes of its package.
+///
+/// A package encrypted with a password gives [`OdfError::Encrypted`]:
+/// [`crate::decrypt_package`] opens it with the password first.
 pub fn read_odt(bytes: &[u8]) -> Result<TextDocument, OdfError> {
     let mut archive = ZipArchive::new(Cursor::new(bytes))?;
+    if crate::crypt::is_encrypted(bytes) {
+        return Err(OdfError::Encrypted);
+    }
     if let Some(media_type) = stream(&mut archive, "mimetype")? {
         let media_type = media_type.trim();
         // A template reads as a document.
@@ -60,6 +66,9 @@ pub fn read_odt(bytes: &[u8]) -> Result<TextDocument, OdfError> {
     document.tabs_relative_to_indent = settings
         .as_deref()
         .and_then(crate::read::tabs_relative_to_indent);
+    document.load_readonly = settings
+        .as_deref()
+        .and_then(|s| crate::read::config_bool(s, "LoadReadonly"));
     document.style_shortcuts = settings
         .as_deref()
         .map(crate::read::style_shortcuts)

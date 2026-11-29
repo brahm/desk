@@ -26,6 +26,12 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 * Added: Export To > EPUB… in Desk Writer, reflowable or fixed layout,
   with title, author, cover, category, language, the contents from the
   table of contents and the fonts inside (#293).
+* Added: a password to open documents in Desk Writer, with its hint,
+  set, changed and removed from the main menu, kept as ODF encryption
+  that LibreOffice opens; Desk also opens documents that LibreOffice
+  encrypts (#295).
+* Added: Lock Document in Desk Writer, which keeps a document from
+  edits until Unlock and is kept in the file (#295).
 * Added: what Pages 15.4 does when it exports, prints, takes a password
   or saves a template, seen on the Mac for the plan of W5 (#287).
 

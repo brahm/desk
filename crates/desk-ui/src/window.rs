@@ -33,7 +33,7 @@ use crate::styles_drawer::StylesDrawer;
 use crate::tabs::{Frame, FramePage};
 use crate::view::DocumentView;
 use crate::writing_tools::{self, Lookup};
-use crate::{AppInfo, Opener};
+use crate::{AppInfo, OpenError, Opener, Protection};
 
 pub(crate) use objects::OBJECT_ACCELS;
 pub(crate) use tables::TABLE_ACCELS;
@@ -202,7 +202,24 @@ pub struct DocumentWindow {
     /// all of it: opened again, as after Revert or a version restored, it
     /// saves itself without asking again (D-031).
     save_over: RefCell<Option<PathBuf>>,
+    /// The password to open the document, with its hint, when it has one
+    /// (W026, DOC-08).
+    protection: RefCell<Option<Protection>>,
+    /// Whether the window asks for the password of a document it opens,
+    /// and so is not empty for another (W026).
+    asking: Cell<bool>,
+    /// The banner that says the document is locked, with Unlock (W027).
+    lock_banner: adw::Banner,
 }
+
+/// Reads a document, with a password when one is given (W026).
+type Attempt<T> = Rc<dyn Fn(Option<&str>) -> Result<T, OpenError>>;
+
+/// What runs once a document opened in a window.
+type Then = Box<dyn FnOnce(&Rc<DocumentWindow>)>;
+
+/// What runs once a document opened, with its password when it has one.
+type Opened<T> = Box<dyn FnOnce(&Rc<DocumentWindow>, T, Option<Protection>)>;
 
 /// How a document is saved: over its file, as it saves itself; after
 /// asking whether to, as its file holds content Desk did not read
@@ -478,6 +495,12 @@ impl DocumentWindow {
             .action_name("win.warnings")
             .build();
 
+        let lock_banner = adw::Banner::builder()
+            .title(tr("This document is locked"))
+            .button_label(tr("_Unlock"))
+            .action_name("win.unlock-document")
+            .build();
+
         let status = adw::StatusPage::builder()
             .icon_name(info.id)
             .title(info.name)
@@ -680,6 +703,7 @@ impl DocumentWindow {
         toolbar_view.add_top_bar(drawing_bar.widget());
         toolbar_view.add_top_bar(&screen_banner);
         toolbar_view.add_top_bar(&warnings_banner);
+        toolbar_view.add_top_bar(&lock_banner);
         let find = FindWindow::new(editor_of(), search.clone());
         toolbar_view.add_top_bar(find.widget());
         toolbar_view.set_content(Some(&split));
@@ -800,6 +824,9 @@ impl DocumentWindow {
             in_place_refused: Cell::new(false),
             lossy_pending: Cell::new(false),
             save_over: RefCell::new(None),
+            protection: RefCell::new(None),
+            asking: Cell::new(false),
+            lock_banner,
             slides,
         });
         this.add_actions();
@@ -1007,7 +1034,7 @@ impl DocumentWindow {
 
     /// Whether the window shows no document.
     pub fn is_empty(&self) -> bool {
-        self.editor.borrow().is_none()
+        self.editor.borrow().is_none() && !self.asking.get()
     }
 
     /// An open window that shows no document, if any.
@@ -1156,38 +1183,132 @@ impl DocumentWindow {
         true
     }
 
-    /// Opens a document in this window, or says why it cannot.
-    pub fn load(self: &Rc<Self>, opener: &Opener, path: &Path) {
-        match crate::open_document(opener, path) {
-            Ok(shown) => {
-                if let Some(source) = self.autosave_source.borrow_mut().take() {
-                    source.remove();
+    /// Opens a document in this window, asking for its password when it
+    /// has one, or says why it cannot. The password the window has is
+    /// tried first, as when the document opens again on Revert.
+    pub fn load(self: &Rc<Self>, opener: &'static Opener, path: &Path) {
+        self.load_then(opener, path, Box::new(|_| {}));
+    }
+
+    /// Opens a document in this window as [`Self::load`] does, then runs
+    /// `then`, once the password is given when it has one.
+    fn load_then(self: &Rc<Self>, opener: &'static Opener, path: &Path, then: Then) {
+        let owned = path.to_owned();
+        let tried = self.protection.borrow().clone();
+        self.open_asking(
+            display_name(path),
+            Rc::new(move |password| crate::open_document(opener, &owned, password)),
+            tried,
+            Box::new({
+                let path = path.to_owned();
+                move |this, shown, protection| {
+                    *this.protection.borrow_mut() = protection;
+                    if let Some(source) = this.autosave_source.borrow_mut().take() {
+                        source.remove();
+                    }
+                    this.opened_kept.set(false);
+                    this.in_place_refused.set(false);
+                    // What Desk did not read is not written over without
+                    // asking (D-031).
+                    let waits =
+                        waits_to_ask(shown.left_out, this.save_over.borrow().as_deref(), &path);
+                    this.lossy_pending.set(waits);
+                    *this.path.borrow_mut() = Some(path.clone());
+                    *this.name.borrow_mut() = display_name(&path);
+                    this.show_document(shown.document);
+                    // A banner says when something may not show as it was made;
+                    // fonts with the same metrics in place of others are only
+                    // in Document Warnings of the main menu.
+                    this.warnings_banner
+                        .set_revealed(shown.lossy && crate::preferences::get().show_warnings);
+                    *this.warnings.borrow_mut() = shown.warnings;
+                    this.enable_warnings();
+                    remember_recent(&path);
+                    then(this);
                 }
-                self.opened_kept.set(false);
-                self.in_place_refused.set(false);
-                // What Desk did not read is not written over without
-                // asking (D-031).
-                let waits = waits_to_ask(shown.left_out, self.save_over.borrow().as_deref(), path);
-                self.lossy_pending.set(waits);
-                *self.path.borrow_mut() = Some(path.to_owned());
-                *self.name.borrow_mut() = display_name(path);
-                self.show_document(shown.document);
-                // A banner says when something may not show as it was made;
-                // fonts with the same metrics in place of others are only
-                // in Document Warnings of the main menu.
-                self.warnings_banner
-                    .set_revealed(shown.lossy && crate::preferences::get().show_warnings);
-                *self.warnings.borrow_mut() = shown.warnings;
-                self.enable_warnings();
-                remember_recent(path);
+            }),
+        );
+    }
+
+    /// Opens a document with `attempt`, given a password when the file
+    /// takes one: first `known`, the password the window has, then what
+    /// the owner types, while it is wrong (W026). Then runs `done` with
+    /// what opened and its password, or says why it cannot open.
+    fn open_asking<T: 'static>(
+        self: &Rc<Self>,
+        name: String,
+        attempt: Attempt<T>,
+        known: Option<Protection>,
+        done: Opened<T>,
+    ) {
+        match attempt(None) {
+            Ok(value) => done(self, value, None),
+            Err(OpenError::Failed(message)) => self.cannot_open(&name, &message),
+            Err(OpenError::Password { hint, .. }) => match known {
+                Some(known) => self.open_with(name, attempt, known.password, hint, false, done),
+                None => self.ask_and_open(name, attempt, hint, false, done),
+            },
+        }
+    }
+
+    /// Opens a document with `attempt` and a password, typed for it when
+    /// `typed`, or asks again when it is wrong (W026).
+    fn open_with<T: 'static>(
+        self: &Rc<Self>,
+        name: String,
+        attempt: Attempt<T>,
+        password: String,
+        hint: Option<String>,
+        typed: bool,
+        done: Opened<T>,
+    ) {
+        match attempt(Some(&password)) {
+            Ok(value) => {
+                let protection = Protection {
+                    password,
+                    hint: hint.unwrap_or_default(),
+                };
+                done(self, value, Some(protection));
             }
-            Err(message) => {
-                self.alert(
-                    &tr("Cannot open {name}").replace("{name}", &display_name(path)),
-                    &message,
-                );
+            Err(OpenError::Failed(message)) => self.cannot_open(&name, &message),
+            Err(OpenError::Password { hint, wrong }) => {
+                self.ask_and_open(name, attempt, hint, wrong && typed, done);
             }
         }
+    }
+
+    /// Asks for the password of a document, with its hint, then opens it
+    /// with `attempt` (W026).
+    fn ask_and_open<T: 'static>(
+        self: &Rc<Self>,
+        name: String,
+        attempt: Attempt<T>,
+        hint: Option<String>,
+        wrong: bool,
+        done: Opened<T>,
+    ) {
+        let weak = Rc::downgrade(self);
+        let shown = name.clone();
+        let shown_hint = hint.clone();
+        // An empty window that asks is not taken for another document.
+        self.asking.set(true);
+        crate::password::ask(
+            &self.window(),
+            &shown,
+            shown_hint.as_deref(),
+            wrong,
+            move |password| {
+                let Some(this) = weak.upgrade() else { return };
+                this.asking.set(false);
+                if let Some(password) = password {
+                    this.open_with(name, attempt, password, hint, true, done);
+                }
+            },
+        );
+    }
+
+    fn cannot_open(&self, name: &str, message: &str) {
+        self.alert(&tr("Cannot open {name}").replace("{name}", name), message);
     }
 
     /// Shows a document that has no file yet, such as a duplicate.
@@ -1324,6 +1445,7 @@ impl DocumentWindow {
                 }
             });
         }
+        self.show_lock();
         self.refresh();
         self.show_format();
     }
@@ -1572,6 +1694,20 @@ impl DocumentWindow {
                 self.enable(action, has_document);
             }
         }
+        // A password is set, or changed and removed, in an app that saves
+        // documents (W026); a locked document takes no Undo or Redo
+        // (W027).
+        let saves = has_document && self.opener.is_some();
+        let protected = self.protection.borrow().is_some();
+        self.enable("set-password", saves && !protected);
+        self.enable("change-password", saves && protected);
+        let locked = editor.as_ref().is_some_and(TextEditor::is_locked);
+        self.enable("lock-document", saves);
+        self.enable("unlock-document", saves && locked);
+        if locked {
+            self.enable("undo", false);
+            self.enable("redo", false);
+        }
         // Only an app that writes Word documents exports to Word.
         self.enable(
             "export-word",
@@ -1659,6 +1795,41 @@ impl DocumentWindow {
         );
     }
 
+    /// Sets the password to open the document, or changes or removes it
+    /// (W026). The document is saved with it, as any change.
+    fn choose_password(self: &Rc<Self>) {
+        let current = self.protection.borrow().clone();
+        let weak = Rc::downgrade(self);
+        crate::password::choose(&self.window(), current.as_ref(), move |change| {
+            let Some(this) = weak.upgrade() else { return };
+            *this.protection.borrow_mut() = match change {
+                crate::password::Change::Set(protection) => Some(protection),
+                crate::password::Change::Remove => None,
+            };
+            match this.editor() {
+                Some(editor) => editor.note_changed_outside(),
+                None => this.refresh(),
+            }
+        });
+    }
+
+    /// Locks the document against editing, or unlocks it (W027).
+    fn set_locked(&self, locked: bool) {
+        let Some(editor) = self.editor() else { return };
+        if editor.is_locked() != locked {
+            editor.set_locked(locked);
+        }
+        self.show_lock();
+    }
+
+    /// Shows whether the document is locked: the banner, and Lock in the
+    /// main menu (W027).
+    fn show_lock(&self) {
+        let locked = self.editor().is_some_and(|e| e.is_locked());
+        self.lock_banner.set_revealed(locked);
+        formatting::set_state(&self.actions, "lock-document", locked.to_variant());
+    }
+
     fn alert(&self, heading: &str, body: &str) {
         let dialog = adw::AlertDialog::new(Some(heading), Some(body));
         dialog.add_response("close", &tr("_Close"));
@@ -1722,7 +1893,8 @@ impl DocumentWindow {
         let preview = pages
             .first()
             .filter(|_| crate::preferences::get().include_preview && !as_final);
-        match crate::save_document(opener, &document, preview, path) {
+        let protection = self.protection.borrow().clone();
+        match crate::save_document(opener, &document, preview, protection.as_ref(), path) {
             Ok(()) => true,
             Err(message) => {
                 self.alert(
@@ -2103,7 +2275,15 @@ impl DocumentWindow {
             .clone();
         let name = draft_name(&self.name.borrow(), self.draft_name.borrow().as_ref());
         let written = draft.name_file(&name).is_ok()
-            && crate::save_document(opener, &editor.document(), None, &draft.path).is_ok();
+            // The draft of a document with a password has it too (W026).
+            && crate::save_document(
+                opener,
+                &editor.document(),
+                None,
+                self.protection.borrow().as_ref(),
+                &draft.path,
+            )
+            .is_ok();
         if written {
             self.draft_due.set(false);
         }
@@ -2134,24 +2314,38 @@ impl DocumentWindow {
         let Some(opener) = self.opener else {
             return false;
         };
-        match crate::open_document(opener, &draft.path) {
+        let name = draft.name();
+        let shown_name = if name.is_empty() {
+            tr("Untitled")
+        } else {
+            name.clone()
+        };
+        let title = tr("{name} (recovered)").replace("{name}", &shown_name);
+        let kept = draft.clone();
+        let show: Opened<crate::Shown> = Box::new(move |this, shown, protection| {
+            // A document with a password keeps it (W026).
+            *this.protection.borrow_mut() = protection;
+            this.load_untitled(shown.document, title.clone());
+            *this.draft_name.borrow_mut() = Some((title, name));
+            // The draft stays the draft of this window until the
+            // document is saved or given up: a second crash before an
+            // edit would otherwise lose it (review RV, batch 5).
+            *this.draft.borrow_mut() = Some(kept);
+        });
+        let path = draft.path.clone();
+        let attempt: Attempt<crate::Shown> =
+            Rc::new(move |password| crate::open_document(opener, &path, password));
+        match attempt(None) {
             Ok(shown) => {
-                let name = draft.name();
-                let shown_name = if name.is_empty() {
-                    tr("Untitled")
-                } else {
-                    name.clone()
-                };
-                let title = tr("{name} (recovered)").replace("{name}", &shown_name);
-                self.load_untitled(shown.document, title.clone());
-                *self.draft_name.borrow_mut() = Some((title, name));
-                // The draft stays the draft of this window until the
-                // document is saved or given up: a second crash before an
-                // edit would otherwise lose it (review RV, batch 5).
-                *self.draft.borrow_mut() = Some(draft.clone());
+                show(self, shown, None);
                 true
             }
-            Err(_) => false,
+            // The draft of a document with a password opens with it.
+            Err(OpenError::Password { hint, .. }) => {
+                self.ask_and_open(shown_name, attempt, hint, false, show);
+                true
+            }
+            Err(OpenError::Failed(_)) => false,
         }
     }
 
@@ -2270,13 +2464,14 @@ impl DocumentWindow {
                     return;
                 };
                 let Some(path) = file.path() else { return };
-                match (opener.open)(&crate::package_of(&path)) {
-                    Ok(opened) => this.choose_styles(opened.document, &display_name(&path)),
-                    Err(message) => this.alert(
-                        &tr("Cannot open {name}").replace("{name}", &display_name(&path)),
-                        &message,
-                    ),
-                }
+                let name = display_name(&path);
+                let package = crate::package_of(&path);
+                this.open_asking(
+                    name.clone(),
+                    Rc::new(move |password| (opener.open)(&package, password)),
+                    None,
+                    Box::new(move |this, opened, _| this.choose_styles(opened.document, &name)),
+                );
             },
         );
     }
@@ -2458,8 +2653,21 @@ impl DocumentWindow {
                     return;
                 };
                 let window = Self::new(&app, self.info, Some(opener));
-                window.load(opener, &path);
-                window
+                window.show();
+                // The bookmark is found once the document opens, after
+                // its password when it has one.
+                window.load_then(
+                    opener,
+                    &path,
+                    Box::new(move |window| {
+                        if !bookmark.is_empty()
+                            && let Some(editor) = window.editor()
+                        {
+                            editor.go_to_bookmark(&bookmark);
+                        }
+                    }),
+                );
+                return;
             }
         };
         window.show();
@@ -2490,6 +2698,8 @@ impl DocumentWindow {
                 |s| s.to_string_lossy().into_owned(),
             );
         let copy = DocumentWindow::new(&app, self.info, self.opener);
+        // A duplicate keeps the password, as in Pages (W026).
+        *copy.protection.borrow_mut() = self.protection.borrow().clone();
         copy.load_untitled(editor.document(), copy_name(&stem));
         copy.view.set_zoom(self.view.zoom());
         copy.window().present();
@@ -2672,8 +2882,11 @@ impl DocumentWindow {
             match opened {
                 Some(version) => self.put_in_place(opener, &path, &version),
                 None if !self.opened_kept.get() => {
-                    self.load(opener, &path);
-                    self.drop_draft_if_read_again();
+                    self.load_then(
+                        opener,
+                        &path,
+                        Box::new(|this| this.drop_draft_if_read_again()),
+                    );
                 }
                 // A version took the place of the file, and the file as
                 // it was opened is gone from its versions.
@@ -2729,6 +2942,32 @@ impl DocumentWindow {
         path: &Path,
         version: &crate::versions::Version,
     ) {
+        // The version opens before it takes the place of the file, with
+        // its password when it has one, which the window then keeps
+        // (W026).
+        let source = version.path.clone();
+        let known = self.protection.borrow().clone();
+        let path = path.to_owned();
+        let version_path = version.path.clone();
+        self.open_asking(
+            display_name(&path),
+            Rc::new(move |password| crate::open_document(opener, &source, password)),
+            known,
+            Box::new(move |this, _, protection| {
+                this.put_version_in_place(opener, &path, &version_path, protection);
+            }),
+        );
+    }
+
+    /// Puts the bytes of a version, which opened with `protection`, in the
+    /// place of the file, and opens it again.
+    fn put_version_in_place(
+        self: &Rc<Self>,
+        opener: &'static Opener,
+        path: &Path,
+        version: &Path,
+        protection: Option<Protection>,
+    ) {
         let store = crate::versions::Store::for_document(path);
         if path.exists() {
             let kind = if self.opened_kept.get() {
@@ -2747,21 +2986,23 @@ impl DocumentWindow {
         // The bytes of the version take the place of the file, not the
         // version as Desk reads and writes it again, which may leave out
         // what Desk does not read (review RV, batch 5).
-        if let Err(message) = crate::open_document(opener, &version.path) {
-            self.alert(&tr("Cannot Restore the Version"), &message);
-            return;
-        }
-        match std::fs::read(&version.path).and_then(|bytes| crate::write_replacing(path, &bytes)) {
+        match std::fs::read(version).and_then(|bytes| crate::write_replacing(path, &bytes)) {
             Ok(()) => {
                 // Bytes Desk did not write: whether to save over what it
                 // does not read of them is asked again (D-031).
                 self.save_over.borrow_mut().take();
+                *self.protection.borrow_mut() = protection;
                 let opened = self.opened_kept.get();
-                self.load(opener, path);
-                self.drop_draft_if_read_again();
-                // The version as opened is kept already.
-                self.opened_kept.set(opened);
-                self.refresh();
+                self.load_then(
+                    opener,
+                    path,
+                    Box::new(move |this| {
+                        this.drop_draft_if_read_again();
+                        // The version as opened is kept already.
+                        this.opened_kept.set(opened);
+                        this.refresh();
+                    }),
+                );
             }
             Err(error) => self.alert(&tr("Cannot Restore the Version"), &error.to_string()),
         }
@@ -2769,7 +3010,11 @@ impl DocumentWindow {
 
     /// Opens an older version in a new window, as an untitled copy, to
     /// take what is needed from it (DOC-11).
-    pub(crate) fn open_version_copy(&self, version: &crate::versions::Version, name: String) {
+    pub(crate) fn open_version_copy(
+        self: &Rc<Self>,
+        version: &crate::versions::Version,
+        name: String,
+    ) {
         let (Some(opener), Some(app)) = (
             self.opener,
             self.window()
@@ -2778,14 +3023,20 @@ impl DocumentWindow {
         ) else {
             return;
         };
-        match crate::open_document(opener, &version.path) {
-            Ok(shown) => {
-                let copy = DocumentWindow::new(&app, self.info, self.opener);
+        let path = version.path.clone();
+        let known = self.protection.borrow().clone();
+        self.open_asking(
+            name.clone(),
+            Rc::new(move |password| crate::open_document(opener, &path, password)),
+            known,
+            Box::new(move |this, shown, protection| {
+                let copy = DocumentWindow::new(&app, this.info, this.opener);
+                // The copy keeps the password of the version (W026).
+                *copy.protection.borrow_mut() = protection;
                 copy.load_untitled(shown.document, name);
                 copy.window().present();
-            }
-            Err(message) => self.alert(&tr("Cannot Open the Version"), &message),
-        }
+            }),
+        );
     }
 
     /// Asks to save the changes before the tab closes (DOC-18), and says
@@ -3114,8 +3365,11 @@ impl DocumentWindow {
     }
 
     fn add_actions(self: &Rc<Self>) {
-        let simple: [(&str, WindowAction); 18] = [
+        let simple: [(&str, WindowAction); 21] = [
             ("warnings", |this| this.show_warnings()),
+            ("set-password", Self::choose_password),
+            ("change-password", Self::choose_password),
+            ("unlock-document", |this| this.set_locked(false)),
             // Edit in the table of contents of the sidebar: the styles it
             // lists are in the Document tab of the Inspector (W011).
             ("edit-toc", |this| {
@@ -3349,6 +3603,17 @@ impl DocumentWindow {
             }
         });
         self.actions.add_action(&align);
+
+        // Lock in the main menu, which the banner of a locked document
+        // undoes (W027).
+        let lock = gio::SimpleAction::new_stateful("lock-document", None, &false.to_variant());
+        let weak = Rc::downgrade(self);
+        lock.connect_change_state(move |_, value| {
+            if let (Some(this), Some(on)) = (weak.upgrade(), value.and_then(|v| v.get::<bool>())) {
+                this.set_locked(on);
+            }
+        });
+        self.actions.add_action(&lock);
 
         let invisibles = gio::SimpleAction::new_stateful("invisibles", None, &false.to_variant());
         let weak = Rc::downgrade(self);

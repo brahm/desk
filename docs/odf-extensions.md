@@ -1117,6 +1117,18 @@ its `dc:title` is the name they go by. A package keeps at most 64. Desk reads th
 styles of the document of the same names; other programs leave them
 out, and a package whose captured pages are lost still opens.
 
+### Hint of the password (`Desk/PasswordHint.txt`)
+
+A document with a password to open (W026, DOC-08) is encrypted as ODF
+1.3 has it (part 2, section 3.8): every stream but `mimetype` and the
+manifest. Its hint, the Password Hint of Pages 15.4, has to be read
+before the password is known, so it is a stream of its own in the clear,
+`Desk/PasswordHint.txt`: plain text in UTF-8, at most 4096 bytes read,
+listed in the manifest as `text/plain` and never encrypted. A document
+with no hint has no such stream. Other programs ask for the password
+without a hint; the stream holds nothing of the document, and the owner
+chose to show it to anyone who opens the file.
+
 ### Page templates (`desk:page-templates`)
 
 The page templates of a page layout document (W095, PXV-20), as Pages

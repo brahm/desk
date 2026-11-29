@@ -3799,6 +3799,32 @@ paragraph, and objects on a second page.
   end.
 - Nothing was moved to another phase.
 
+### 29 November: a password to open and locking (step 6 of W5)
+
+- Writer has Set Password… in the main menu, with Password, Verify and
+  Password Hint as Pages 15.4 asks; once set, Change Password… asks for
+  the old password, then a new one, or removes it. A document with a
+  password asks for it when it opens, with its hint, and says when the
+  password is wrong (DOC-08, W026).
+- *How:* `desk-odf` encrypts the package as ODF 1.3 has it, each stream
+  deflated, then AES-256 in CBC with a key from PBKDF2 of the SHA-256 of
+  the password, 100 000 rounds, and a checksum of its first kilobyte.
+  LibreOffice 24.2 opens what Desk writes and refuses a wrong password.
+  Desk opens what LibreOffice writes both ways: that form, and the whole
+  package in one stream in AES-256 GCM with Argon2id, which LibreOffice
+  writes with its experimental ODF 1.4. The hint stays in the clear, in
+  `Desk/PasswordHint.txt`, documented in docs/odf-extensions.md.
+- A protected document has no preview in its file, and its recovery
+  drafts, duplicates and copies of versions keep its password, so that
+  nothing of it is left on the disk in the clear by Desk.
+- Lock Document in the main menu keeps the document from edits, Undo
+  and Redo, with a banner and Unlock; the file keeps the lock as the
+  `LoadReadonly` setting, which LibreOffice opens read-only (DOC-17,
+  W027). Fields still update when a locked document opens.
+- *Still to come in step 6:* the passwords of the PDF (W173) and Word
+  (W172) exports (EXP-08), in a pull request of their own.
+- Nothing was moved to another phase.
+
 ## Decisions, with their reasons and consequences
 
 Ids `D-nnn` and `R-nnn` are those of [decisions.md](decisions.md).

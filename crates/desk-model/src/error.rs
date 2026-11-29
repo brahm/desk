@@ -68,6 +68,8 @@ pub enum ModelError {
     NotATable(NodeId),
     /// A table of contents there would join the one next to it (W100).
     TableOfContentsNextToAnother,
+    /// The document is locked against editing (W027).
+    Locked,
 }
 
 impl fmt::Display for ModelError {
@@ -102,6 +104,7 @@ impl fmt::Display for ModelError {
             Self::TableOfContentsNextToAnother => {
                 write!(f, "a table of contents there would join the one next to it")
             }
+            Self::Locked => write!(f, "the document is locked"),
         }
     }
 }

@@ -40,6 +40,9 @@ pub struct Sheet {
 
 /// Reads the sheets of a spreadsheet (ODS) from the bytes of its package.
 pub fn read_ods(bytes: &[u8]) -> Result<Vec<Sheet>, OdfError> {
+    if crate::crypt::is_encrypted(bytes) {
+        return Err(OdfError::Encrypted);
+    }
     let mut archive = ZipArchive::new(Cursor::new(bytes))?;
     let mut read = |name: &'static str| -> Result<Option<String>, OdfError> {
         let file = match archive.by_name(name) {

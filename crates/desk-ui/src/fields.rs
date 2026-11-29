@@ -77,19 +77,26 @@ pub fn today(locale: &desk_model::table::Locale) -> Field {
 /// the language and region of the document (PXV-09).
 pub fn opened(document: desk_model::Document, file: &str) -> desk_model::Document {
     let locale = desk_layout::document_locale(&document);
+    // The fields of a locked document update too: the lock is against
+    // the edits of people (W027).
+    let locked = document.is_locked();
     let mut editor = desk_model::Editor::new(document);
+    editor.set_locked(false);
     let date = |pattern: &str| format_date(pattern, &locale);
     let refreshed = editor.edit("Open", |edit| edit.refresh_fields(file, Some(&date)));
     if let Err(error) = refreshed {
         glib::g_warning!("desk", "cannot update the fields: {error}");
     }
+    editor.set_locked(locked);
     editor.into_document()
 }
 
 /// A document as it is saved to a file: its fields of the file name show
 /// that file.
 pub fn saved(document: desk_model::Document, file: &str) -> desk_model::Document {
+    let locked = document.is_locked();
     let mut editor = desk_model::Editor::new(document);
+    editor.set_locked(false);
     // Tables of contents are up to date in what is kept, as Pages updates
     // them when a document closes (EST-22): in the copy saved, so that
     // saving, and autosaving, never changes the undo history.
@@ -101,6 +108,7 @@ pub fn saved(document: desk_model::Document, file: &str) -> desk_model::Document
     if let Err(error) = editor.edit("Save", |edit| edit.refresh_fields(file, None)) {
         glib::g_warning!("desk", "cannot update the fields: {error}");
     }
+    editor.set_locked(locked);
     editor.into_document()
 }
 

@@ -9,7 +9,17 @@ repository.workspace = true
 publish.workspace = true
 
 [dependencies]
+aes.workspace = true
+aes-gcm.workspace = true
+argon2.workspace = true
+base64.workspace = true
+cbc.workspace = true
+flate2.workspace = true
+getrandom.workspace = true
+pbkdf2.workspace = true
 quick-xml.workspace = true
+sha1.workspace = true
+sha2.workspace = true
 zip.workspace = true
 
 [dev-dependencies]
