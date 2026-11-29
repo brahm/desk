@@ -514,7 +514,7 @@ feature	W028	done
 feature	W029	partial
 feature	W030	partial
 feature	W031	partial
-feature	W032	missing
+feature	W032	done
 feature	W033	out
 feature	W034	done
 feature	W035	missing
@@ -656,7 +656,7 @@ feature	W170	partial
 feature	W171	done
 feature	W172	partial
 feature	W173	partial
-feature	W174	missing
+feature	W174	done
 phase	B1	done
 phase	R	done
 phase	RV	done
