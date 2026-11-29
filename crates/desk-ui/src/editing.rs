@@ -506,6 +506,9 @@ struct State {
     /// The header, footer or note being edited on the page, while the
     /// editor edits a copy of it (EST-12, EST-13).
     story: Option<stories::StoryMode>,
+    /// The document itself while Edit Page Templates edits its templates
+    /// as pages (B-078).
+    template_pages: Option<page_templates::TemplatePages>,
     /// The objects selected, from back to front, rather than text
     /// (OBJ-21).
     objects: Vec<desk_model::NodeId>,
@@ -730,6 +733,7 @@ impl TextEditor {
                 squiggle_skip: None,
                 file_name: String::new(),
                 story: None,
+                template_pages: None,
                 objects: Vec::new(),
                 object_drag: None,
                 model_turn: None,
@@ -766,6 +770,11 @@ impl TextEditor {
     /// The document as it is now.
     pub fn document(&self) -> Document {
         let state = self.state.borrow();
+        // While its templates are edited as pages, the document with
+        // them as they are now (B-078).
+        if let Some(visit) = &state.template_pages {
+            return visit.document_with(Self::main_document(&state));
+        }
         match &state.story {
             Some(mode) => mode.main.snapshot(),
             None => state.editor.snapshot(),
@@ -775,11 +784,22 @@ impl TextEditor {
     /// The pages as a saved file shows them: without the data of the
     /// preview of a mail merge, which is not in the document (MAL-04).
     pub fn saved_pages(&self) -> Vec<DisplayList> {
+        // While the templates are edited, the pages of the document as it
+        // is saved, not the templates (B-078).
+        if self.editing_page_templates() {
+            return DisplayList::pages(&crate::lay_out(&self.document()));
+        }
         let state = self.state.borrow();
         if state.merge_preview.is_some() {
             return DisplayList::pages(&crate::lay_out(Self::main_document(&state)));
         }
         DisplayList::pages(Self::main_layout(&state))
+    }
+
+    /// The paper and the margins of the pages in sight, which the rulers
+    /// show.
+    pub fn page_setup(&self) -> desk_model::PageSetup {
+        *Self::main_document(&self.state.borrow()).page_setup()
     }
 
     /// The pages as they are now.
@@ -836,6 +856,9 @@ impl TextEditor {
             state.editor.set_locked(locked);
             if let Some(mode) = state.story.as_mut() {
                 mode.main.set_locked(locked);
+            }
+            if let Some(visit) = state.template_pages.as_mut() {
+                visit.set_locked(locked);
             }
             state.changed_outside = true;
             state.typing = false;

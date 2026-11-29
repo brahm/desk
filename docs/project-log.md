@@ -3873,6 +3873,22 @@ paragraph, and objects on a second page.
 - Still to come in step 7: Edit Page Templates (B-078).
 - Nothing was moved to another phase.
 
+### 29 November: Edit Page Templates (end of step 7 of W5)
+
+- View > Edit Page Templates, after a warning, shows the page templates
+  of a page layout document as its pages, one a page, under the bar
+  Edit Page Template with Done, as Pages 15.4 does (B-078, PXV-20).
+- *How:* the editor of the window edits a copy of the document whose
+  pages are the templates, their objects keeping their ids, while the
+  document waits, as the text of a header waits for its body. Done makes
+  each template that changed again from its page, and applies it again
+  to its pages, which keep the content of their placeholders by the ids;
+  it is one action of the document. A save before Done writes the
+  templates as they are.
+- A page template with a background of its own is a new backlog row,
+  B-091, still in W5: Desk has one background for all the pages.
+- Nothing was moved to another phase.
+
 ## Decisions, with their reasons and consequences
 
 Ids `D-nnn` and `R-nnn` are those of [decisions.md](decisions.md).

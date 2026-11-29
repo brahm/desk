@@ -626,6 +626,7 @@ def main():
     contacts_of_the_desktop(work)
     locked_and_protected(work)
     my_templates(work)
+    envelopes(work)
     print("All UI tests passed.")
 
 
@@ -4000,6 +4001,50 @@ def my_templates(work):
         check(
             "a template of My Templates starts a new document with its text (W018)",
             text_of(untitled) == text,
+        )
+    finally:
+        writer.terminate()
+        writer.wait(timeout=10)
+
+
+def envelopes(work):
+    """Stationery of the template chooser starts a new document from an
+    envelope (W035, W018)."""
+    model = work / "Envelope.odt"
+    subprocess.run([str(CONVERT), str(FIXTURE), str(model)], check=True)
+    writer = subprocess.Popen([str(WRITER), str(model)])
+    try:
+        app = wait_for("Desk Writer on the accessibility bus", lambda: app_named("desk-writer"))
+        wait_for(
+            "the document in the accessibility tree",
+            lambda: find(app, Atspi.Role.TEXT, "Envelope.odt"),
+        )
+        subprocess.run(
+            ["xdotool", "search", "--sync", "--name", "Envelope.odt", "windowfocus", "--sync"],
+            check=True,
+        )
+        press("ctrl+shift+n")
+
+        def card():
+            return next(
+                (n for n in walk(app) if n.get_role() == Atspi.Role.PUSH_BUTTON
+                 and n.get_name() == "Classic Envelope" and showing(n)),
+                None,
+            )
+
+        wait_for("Classic Envelope in Stationery", card).do_action(0)
+
+        untitled = wait_for(
+            "a new document from the envelope",
+            lambda: next(
+                (n for n in walk(app) if n.get_role() == Atspi.Role.TEXT
+                 and n.get_name() == "Untitled" and showing(n)),
+                None,
+            ),
+        )
+        check(
+            "Classic Envelope of Stationery starts a new document (W035, W018)",
+            untitled is not None,
         )
     finally:
         writer.terminate()

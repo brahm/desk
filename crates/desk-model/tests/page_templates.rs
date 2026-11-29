@@ -282,3 +282,110 @@ fn w095_templates_keep_their_connectors_and_leave_what_the_user_copied() {
             .all(|o| o.template_object.is_none())
     );
 }
+
+#[test]
+fn b078_page_templates_are_edited_as_pages_and_applied_again() {
+    let mut document = Document::new_page_layout();
+    let mut title = text_box(&mut document, 0, "Title");
+    title.placeholder = Some(Placeholder {
+        kind: PlaceholderKind::Text,
+        tag: Some("title".into()),
+        filled: false,
+    });
+    let mut line = Object::new(
+        document.new_id(),
+        ObjectKind::Shape(Shape::Rectangle),
+        Frame::from_pt(72.0, 140.0, 200.0, 2.0),
+    );
+    line.anchor = Anchor::Page(0);
+    for (index, object) in [title, line].into_iter().enumerate() {
+        document.apply(Op::InsertObject { index, object }).unwrap();
+    }
+    let mut editor = Editor::new(document);
+    editor
+        .edit("Template", |edit| {
+            edit.add_page_template_from_page(0, "Chapter")?;
+            edit.add_page_from_template(0, "Chapter")?;
+            edit.add_page_from_template(1, "Chapter")?;
+            Ok(())
+        })
+        .unwrap();
+    // The text of the placeholder of page 2 is typed over.
+    let mut typed = editor
+        .document()
+        .objects()
+        .iter()
+        .find(|o| o.anchor == Anchor::Page(2) && o.placeholder.is_some())
+        .unwrap()
+        .clone();
+    let style = editor.document().styles().default_paragraph();
+    let id = typed.paragraphs().next().unwrap().id();
+    typed.text_box_mut().unwrap().paragraphs =
+        Arc::from([
+            Paragraph::from_runs(id, style, Default::default(), [Run::new("Mine")]).unwrap(),
+        ]);
+    editor
+        .edit("Type", |edit| edit.replace_object(typed))
+        .unwrap();
+
+    // The templates as pages: one page, with the objects of the
+    // template, and no others.
+    let template = editor.document().page_templates().templates[0].clone();
+    let mut pages = Editor::new(editor.document().page_templates_as_pages().unwrap());
+    assert_eq!(pages.document().page_setup().layout_pages, Some(1));
+    let ids: Vec<_> = pages.document().objects().iter().map(|o| o.id).collect();
+    assert_eq!(
+        ids,
+        template.objects.iter().map(|o| o.id).collect::<Vec<_>>()
+    );
+    assert_eq!(texts(pages.document(), 0), ["Title", ""]);
+
+    // Nothing changed, nothing is applied again.
+    let before = editor.document().clone();
+    let copy = pages.document().clone();
+    editor
+        .edit("Done", |edit| edit.put_page_templates_from_pages(&copy))
+        .unwrap();
+    assert_eq!(editor.document().objects(), before.objects());
+
+    // The line moves, and a box is added, on the template.
+    let mut moved = pages.document().objects().iter().nth(1).unwrap().clone();
+    moved.frame.y = Length::from_points(300);
+    let mut added = text_box(&mut pages.document().clone(), 0, "Added");
+    pages
+        .edit("Edit", |edit| {
+            edit.replace_object(moved)?;
+            added.frame.y = Length::from_points(400);
+            edit.add_copies(&[added]).map(|_| ())
+        })
+        .unwrap();
+    let copy = pages.document().clone();
+    editor
+        .edit("Done", |edit| edit.put_page_templates_from_pages(&copy))
+        .unwrap();
+    let document = editor.document();
+    let template = &document.page_templates().templates[0];
+    assert_eq!(template.objects.len(), 3);
+    assert_eq!(template.objects[1].frame.y, Length::from_points(300));
+    // Every page of the template takes it again, and keeps the text of
+    // its placeholder.
+    assert_eq!(texts(document, 1), ["Title", "", "Added"]);
+    assert_eq!(texts(document, 2), ["Mine", "", "Added"]);
+    let page_line = document
+        .objects()
+        .iter()
+        .find(|o| {
+            o.anchor == Anchor::Page(2)
+                && o.placeholder.is_none()
+                && o.paragraphs().next().is_none()
+        })
+        .unwrap();
+    assert_eq!(page_line.frame.y, Length::from_points(300));
+    // The ids of the document stay unique.
+    let mut all: Vec<_> = document.objects().iter().map(|o| o.id).collect();
+    all.extend(template.objects.iter().map(|o| o.id));
+    let count = all.len();
+    all.sort();
+    all.dedup();
+    assert_eq!(all.len(), count);
+}

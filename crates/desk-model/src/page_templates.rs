@@ -93,6 +93,67 @@ impl Document {
         &flow.page_templates
     }
 
+    /// A copy of a page layout document whose pages are its page
+    /// templates, for Edit Page Templates (B-078): page `i` holds the
+    /// objects of template `i`, with their ids, and the objects of the
+    /// pages are gone. [`Edit::put_page_templates_from_pages`] takes the
+    /// templates back from it.
+    pub fn page_templates_as_pages(&self) -> Result<Document, ModelError> {
+        let mut editor = crate::Editor::new(self.clone());
+        editor.edit("Edit Page Templates", |edit| {
+            let old: Vec<Object> = edit
+                .document()
+                .objects()
+                .iter()
+                .filter(|o| matches!(o.anchor, Anchor::Page(_)))
+                .cloned()
+                .collect();
+            // The objects of the masters show behind the templates, as
+            // on the pages, locked: they are not the templates'.
+            let masters: Vec<Object> = edit
+                .document()
+                .objects()
+                .iter()
+                .filter(|o| !matches!(o.anchor, Anchor::Page(_) | Anchor::InText) && !o.locked)
+                .cloned()
+                .collect();
+            for mut object in masters {
+                object.locked = true;
+                edit.replace_object(object)?;
+            }
+            for object in &old {
+                if let ObjectKind::TextBox(text) = &object.kind {
+                    edit.unlink_text_box(object.id, text)?;
+                }
+                edit.remove_object(object.id)?;
+            }
+            let mut templates = edit.document().page_templates().clone();
+            let count = u32::try_from(templates.templates.len().max(1)).unwrap_or(1);
+            let mut setup = *edit.document().page_setup();
+            setup.layout_pages = Some(count);
+            edit.set_page_setup(setup)?;
+            let mut copies = Vec::new();
+            for (page, template) in (0..count).zip(templates.templates.iter()) {
+                for object in &template.objects {
+                    let mut copy = object.clone();
+                    copy.anchor = Anchor::Page(page);
+                    copies.push(copy);
+                }
+            }
+            for object in copies {
+                let index = edit.document().objects().len();
+                edit.apply(Op::InsertObject { index, object })?;
+            }
+            templates.pages = templates
+                .templates
+                .iter()
+                .map(|t| Some(t.name.clone()))
+                .collect();
+            edit.set_page_templates(templates)
+        })?;
+        Ok(editor.document().clone())
+    }
+
     /// The template of a page, when it has one that exists.
     pub fn page_template_of(&self, page: u32) -> Option<&PageTemplate> {
         let templates = self.page_templates();
@@ -220,6 +281,17 @@ impl Edit {
             .filter(|o| o.anchor == Anchor::Page(page))
             .cloned()
             .collect();
+        self.add_page_template_from_objects(name, &sources)
+    }
+
+    /// Adds a page template, or replaces the one of the name, made of
+    /// copies of objects; one that copies an object of the template it
+    /// replaces keeps its id.
+    fn add_page_template_from_objects(
+        &mut self,
+        name: &str,
+        sources: &[Object],
+    ) -> Result<(), ModelError> {
         // The objects that copy those of the template being replaced keep
         // their ids, so that its pages keep the content of their
         // placeholders when it is applied again.
@@ -230,7 +302,7 @@ impl Edit {
             .map(|t| t.objects.iter().map(|o| o.id).collect())
             .unwrap_or_default();
         let mut objects = Vec::with_capacity(sources.len());
-        for source in &sources {
+        for source in sources {
             // New ids for it, its paragraphs and the objects of a group,
             // out of its comments and tracked changes.
             let mut object = self.renumbered_object(source)?;
@@ -410,6 +482,84 @@ impl Edit {
         }
         templates.pages = pages;
         self.set_page_templates(templates)
+    }
+
+    /// Takes back the page templates from the pages of a copy made by
+    /// [`Document::page_templates_as_pages`] and edited, as Done of Edit
+    /// Page Templates (B-078): each template that changed is made again
+    /// from the first page of the copy that has it, and applied again to
+    /// the pages that have it, which keep the content of their
+    /// placeholders. The styles of the copy come too; a template whose
+    /// page is gone stays as it was.
+    pub fn put_page_templates_from_pages(&mut self, pages: &Document) -> Result<(), ModelError> {
+        // The ids handed out in the copy, and the styles made or changed
+        // there, which its objects may use.
+        self.follow_ids(pages);
+        for style in pages.styles().iter() {
+            if self.document().styles().get(style.id()) != Some(style) {
+                self.apply(Op::PutStyle {
+                    style: style.clone(),
+                })?;
+            }
+        }
+        if self.document().object_styles() != pages.object_styles() {
+            self.set_object_styles(pages.object_styles().clone())?;
+        }
+        let templates = self.document().page_templates().clone();
+        let mut changed: Vec<Arc<str>> = Vec::new();
+        for template in templates.templates.iter() {
+            // The page of the template, by its name: pages of the copy
+            // may have been added, moved or taken away.
+            let count = pages.page_setup().layout_pages.unwrap_or(0);
+            let Some(page) =
+                (0..count).find(|&p| pages.page_templates().of_page(p) == Some(&template.name))
+            else {
+                continue;
+            };
+            let mut sources = Vec::new();
+            for object in pages
+                .objects()
+                .iter()
+                .filter(|o| o.anchor == Anchor::Page(page))
+            {
+                // Its text as it shows, out of the changes tracked in
+                // the copy.
+                let mut object = object.clone();
+                shown_text(pages, &mut object)?;
+                sources.push(object);
+            }
+            let unchanged = sources.len() == template.objects.len()
+                && sources.iter().zip(&template.objects).all(|(s, t)| {
+                    let mut s = s.clone();
+                    s.anchor = Anchor::Page(0);
+                    s.template_object = None;
+                    if let Some(p) = s.placeholder.as_mut() {
+                        p.filled = false;
+                    }
+                    s == *t
+                });
+            if unchanged {
+                continue;
+            }
+            // Each object of the copy is its object of the template.
+            let sources: Vec<Object> = sources
+                .into_iter()
+                .map(|mut o| {
+                    o.template_object = Some(o.id);
+                    o
+                })
+                .collect();
+            self.add_page_template_from_objects(&template.name, &sources)?;
+            changed.push(template.name.clone());
+        }
+        let count = self.document().page_setup().layout_pages.unwrap_or(0);
+        for page in 0..count {
+            let name = self.document().page_templates().of_page(page).cloned();
+            if let Some(name) = name.filter(|n| changed.contains(n)) {
+                self.apply_page_template(page, &name)?;
+            }
+        }
+        Ok(())
     }
 
     /// Makes objects placeholders, or plain objects again (W095).

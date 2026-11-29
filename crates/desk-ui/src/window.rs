@@ -216,6 +216,8 @@ pub struct DocumentWindow {
     gallery: Option<Rc<crate::templates::Gallery>>,
     /// The banner that says the document is locked, with Unlock (W027).
     lock_banner: adw::Banner,
+    /// The bar of Edit Page Templates, with Done (B-078).
+    templates_banner: adw::Banner,
 }
 
 /// Reads a document, with a password when one is given (W026).
@@ -274,7 +276,7 @@ thread_local! {
 }
 
 /// The actions that need a document.
-const DOCUMENT_ACTIONS: [&str; 103] = [
+const DOCUMENT_ACTIONS: [&str; 105] = [
     "outline",
     "screen-view",
     "text-size",
@@ -330,6 +332,8 @@ const DOCUMENT_ACTIONS: [&str; 103] = [
     "captured-pages",
     "page-templates",
     "reapply-page-template",
+    "edit-page-templates",
+    "finish-page-templates",
     "insert-page-number",
     "insert-auto-page-numbers",
     "columns",
@@ -500,6 +504,13 @@ impl DocumentWindow {
             .title(tr("Some of the document might not show as it was made"))
             .button_label(tr("_See Warnings"))
             .action_name("win.warnings")
+            .build();
+
+        // The bar of Edit Page Templates, with Done (B-078).
+        let templates_banner = adw::Banner::builder()
+            .title(tr("Edit Page Template"))
+            .button_label(tr("_Done"))
+            .action_name("win.finish-page-templates")
             .build();
 
         let lock_banner = adw::Banner::builder()
@@ -718,6 +729,7 @@ impl DocumentWindow {
         toolbar_view.add_top_bar(&screen_banner);
         toolbar_view.add_top_bar(&warnings_banner);
         toolbar_view.add_top_bar(&lock_banner);
+        toolbar_view.add_top_bar(&templates_banner);
         let find = FindWindow::new(editor_of(), search.clone());
         toolbar_view.add_top_bar(find.widget());
         toolbar_view.set_content(Some(&split));
@@ -842,6 +854,7 @@ impl DocumentWindow {
             asking: Cell::new(false),
             gallery,
             lock_banner,
+            templates_banner,
             slides,
         });
         this.add_actions();
@@ -1528,7 +1541,7 @@ impl DocumentWindow {
         if let Some(fonts) = self.fonts.visible() {
             fonts.show(&format.character, &format.paragraph);
         }
-        let setup = *editor.document().page_setup();
+        let setup = editor.page_setup();
         self.ruler.show(setup, format.layout, &format.paragraph);
         self.vertical_ruler
             .show(setup, format.layout, &format.paragraph);
@@ -1793,8 +1806,47 @@ impl DocumentWindow {
         let layout = editor
             .as_ref()
             .is_some_and(|e| e.is_page_layout() && !e.is_presentation());
-        self.enable("page-templates", has_document && layout);
-        self.enable("reapply-page-template", has_document && layout);
+        // While the templates are edited as pages, only Done changes
+        // them (B-078).
+        let visiting = editor
+            .as_ref()
+            .is_some_and(TextEditor::editing_page_templates);
+        let has_templates = editor
+            .as_ref()
+            .is_some_and(|e| !e.page_template_names().is_empty());
+        self.enable("page-templates", has_document && layout && !visiting);
+        self.enable("reapply-page-template", has_document && layout && !visiting);
+        self.enable(
+            "edit-page-templates",
+            has_document && layout && has_templates && !visiting,
+        );
+        self.enable("finish-page-templates", has_document && visiting);
+        // The bar names the template of the page in sight, as Edit Page
+        // Template: Blank of Pages 15.4.
+        if let Some(name) = editor
+            .as_ref()
+            .filter(|_| visiting)
+            .and_then(TextEditor::current_page_template)
+        {
+            self.templates_banner
+                .set_title(&tr("Edit Page Template: {name}").replace("{name}", &name));
+        }
+        self.templates_banner.set_revealed(visiting);
+        // A page of the templates is a template: none is added or taken
+        // away there, and the document is not locked until Done.
+        if visiting {
+            for action in [
+                "delete-page",
+                "insert-page-break",
+                "insert-layout-break",
+                "insert-section-break",
+                "captured-pages",
+                // Done would be refused on a document locked meanwhile.
+                "lock-document",
+            ] {
+                self.enable(action, false);
+            }
+        }
         self.enable("text-size", has_document && screen);
         // Screen View has no pages to go to, and shows no page count, as
         // in Pages 15.4 (PXV-01).
@@ -1889,6 +1941,33 @@ impl DocumentWindow {
         let locked = self.editor().is_some_and(|e| e.is_locked());
         self.lock_banner.set_revealed(locked);
         formatting::set_state(&self.actions, "lock-document", locked.to_variant());
+    }
+
+    /// Asks before Edit Page Templates, which changes every page of a
+    /// template that is edited (B-078).
+    fn ask_edit_page_templates(self: &Rc<Self>) {
+        let dialog = adw::AlertDialog::new(
+            Some(&tr("Edit Page Templates?")),
+            Some(&tr(
+                "A change to a page template changes every page that uses it; the pages keep what their placeholders hold. Click Done when you finish.",
+            )),
+        );
+        dialog.add_response("cancel", &tr("_Cancel"));
+        dialog.add_response("edit", &tr("_Edit Templates"));
+        dialog.set_response_appearance("edit", adw::ResponseAppearance::Suggested);
+        dialog.set_default_response(Some("edit"));
+        dialog.set_close_response("cancel");
+        let weak = Rc::downgrade(self);
+        dialog.connect_response(None, move |_, response| {
+            if response == "edit"
+                && let Some(this) = weak.upgrade()
+                && let Some(editor) = this.editor()
+            {
+                editor.edit_page_templates();
+                this.refresh();
+            }
+        });
+        dialog.present(Some(&self.window()));
     }
 
     fn alert(&self, heading: &str, body: &str) {
@@ -4498,6 +4577,26 @@ impl DocumentWindow {
             }
         });
         self.actions.add_action(&reapply);
+        // Edit Page Templates asks first, as Pages 15.4 does (B-078).
+        let edit_templates = gio::SimpleAction::new("edit-page-templates", None);
+        let weak = Rc::downgrade(self);
+        edit_templates.connect_activate(move |_, _| {
+            if let Some(this) = weak.upgrade() {
+                this.ask_edit_page_templates();
+            }
+        });
+        self.actions.add_action(&edit_templates);
+        let finish_templates = gio::SimpleAction::new("finish-page-templates", None);
+        let weak = Rc::downgrade(self);
+        finish_templates.connect_activate(move |_, _| {
+            if let Some(this) = weak.upgrade()
+                && let Some(editor) = this.editor()
+            {
+                editor.finish_page_templates();
+                this.refresh();
+            }
+        });
+        self.actions.add_action(&finish_templates);
 
         let linked = gio::SimpleAction::new("open-linked", Some(glib::VariantTy::STRING));
         let weak = Rc::downgrade(self);
@@ -5764,6 +5863,10 @@ fn add_page_menu() -> gio::Menu {
     templates.append(
         Some(&tr("_Reapply Page Template")),
         Some("win.reapply-page-template"),
+    );
+    templates.append(
+        Some(&tr("_Edit Page Templates")),
+        Some("win.edit-page-templates"),
     );
     menu.append_section(None, &templates);
     menu

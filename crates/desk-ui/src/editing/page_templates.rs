@@ -9,9 +9,46 @@
 use std::cell::Cell;
 use std::sync::Arc;
 
-use desk_model::{ObjectKind, Placeholder, PlaceholderKind};
+use desk_layout::DocumentLayout;
+use desk_model::{Document, Editor, ObjectKind, Placeholder, PlaceholderKind};
 
-use super::TextEditor;
+use super::{Selection, Selections, Spot, TextEditor};
+
+/// The document while Edit Page Templates edits its page templates as
+/// the pages of a copy of it, which the editor of the window edits
+/// (B-078).
+pub(super) struct TemplatePages {
+    /// The editor of the document itself.
+    main: Editor,
+    /// The document laid out.
+    main_layout: DocumentLayout,
+    /// The selection to go back to, and the history of the selections.
+    selection: Selection,
+    undo: Selections,
+    redo: Selections,
+}
+
+impl TemplatePages {
+    /// Locks the document itself, or unlocks it (W027).
+    pub(super) fn set_locked(&mut self, locked: bool) {
+        self.main.set_locked(locked);
+    }
+
+    /// The document with the templates as the pages of the copy have
+    /// them.
+    pub(super) fn document_with(&self, pages: &Document) -> Document {
+        let mut editor = Editor::new(self.main.snapshot());
+        match editor.edit("Edit Page Templates", |edit| {
+            edit.put_page_templates_from_pages(pages)
+        }) {
+            Ok(()) => editor.snapshot(),
+            Err(error) => {
+                gtk::glib::g_warning!("desk", "cannot take the page templates back: {error}");
+                self.main.snapshot()
+            }
+        }
+    }
+}
 
 impl TextEditor {
     /// Whether the document has page templates: a page layout document,
@@ -48,9 +85,100 @@ impl TextEditor {
             .unwrap_or(0)
     }
 
+    /// Whether the page templates are being edited as pages (B-078).
+    pub fn editing_page_templates(&self) -> bool {
+        self.state.borrow().template_pages.is_some()
+    }
+
+    /// Edit Page Templates of Pages 15.4 (B-078): the pages show the page
+    /// templates, one a page, to edit as pages until
+    /// [`Self::finish_page_templates`]. Whether it started: not without
+    /// templates.
+    pub fn edit_page_templates(&self) -> bool {
+        if self.editing_page_templates()
+            || !self.has_page_templates()
+            || self.page_template_names().is_empty()
+        {
+            return false;
+        }
+        self.leave_story(None);
+        self.select_objects(Vec::new());
+        let pages = match self
+            .state
+            .borrow()
+            .editor
+            .document()
+            .page_templates_as_pages()
+        {
+            Ok(pages) => pages,
+            Err(error) => {
+                gtk::glib::g_warning!("desk", "cannot edit the page templates: {error}");
+                return false;
+            }
+        };
+        let selection = self.selection();
+        {
+            let mut guard = self.state.borrow_mut();
+            let state = &mut *guard;
+            let layout = state.lay_out(&pages);
+            let main = std::mem::replace(&mut state.editor, Editor::new(pages));
+            let main_layout = std::mem::replace(&mut state.layout, layout);
+            state.template_pages = Some(TemplatePages {
+                main,
+                main_layout,
+                selection,
+                undo: std::mem::take(&mut state.undo),
+                redo: std::mem::take(&mut state.redo),
+            });
+            state.typing = false;
+        }
+        self.show_pages();
+        self.select(Selection::cursor(Spot::new(0, 0)));
+        self.view.scroll_to_page(0);
+        self.changed();
+        true
+    }
+
+    /// Done of Edit Page Templates (B-078): the templates take what their
+    /// pages have, as one action, and the pages that have them take them
+    /// again, keeping the content of their placeholders.
+    pub fn finish_page_templates(&self) {
+        if !self.editing_page_templates() {
+            return;
+        }
+        self.leave_story(None);
+        self.select_objects(Vec::new());
+        let (pages, edited, selection) = {
+            let mut guard = self.state.borrow_mut();
+            let state = &mut *guard;
+            let Some(visit) = state.template_pages.take() else {
+                return;
+            };
+            let edited = state.editor.recorded() > 0;
+            let pages = std::mem::replace(&mut state.editor, visit.main);
+            state.layout = visit.main_layout;
+            state.undo = visit.undo;
+            state.redo = visit.redo;
+            state.typing = false;
+            (pages.snapshot(), edited, visit.selection)
+        };
+        self.select(selection);
+        if edited {
+            self.layout_page_edit("Edit Page Templates", |edit| {
+                edit.put_page_templates_from_pages(&pages)
+            });
+        } else {
+            self.show_pages();
+            self.changed();
+        }
+    }
+
     /// Adds a page from a template after the current page, and shows it:
     /// Add Page of Pages 15.4.
     pub fn add_page_from_template(&self, name: &str) {
+        if self.editing_page_templates() {
+            return;
+        }
         self.leave_story(None);
         let after = self.template_page();
         let name = name.to_owned();
@@ -69,6 +197,9 @@ impl TextEditor {
     /// Gives the page in sight a template, or the same one again: the
     /// Page Template of the Format pane and Reapply Page Template.
     pub fn apply_page_template(&self, name: &str) {
+        if self.editing_page_templates() {
+            return;
+        }
         self.leave_story(None);
         let page = self.template_page();
         let again = self.current_page_template().as_deref() == Some(name);
@@ -92,7 +223,7 @@ impl TextEditor {
     /// of the name: Create Page Template From This Page.
     pub fn create_page_template(&self, name: &str) {
         let name = name.trim().to_owned();
-        if name.is_empty() {
+        if name.is_empty() || self.editing_page_templates() {
             return;
         }
         self.leave_story(None);
@@ -104,6 +235,9 @@ impl TextEditor {
 
     /// Takes a page template away; its pages keep their objects.
     pub fn delete_page_template(&self, name: &str) {
+        if self.editing_page_templates() {
+            return;
+        }
         self.leave_story(None);
         let name = name.to_owned();
         self.layout_page_edit("Delete Page Template", |edit| {
@@ -269,6 +403,75 @@ mod tests {
             // Undo brings it back.
             editor.undo();
             assert_eq!(editor.page_template_names().len(), 1);
+        });
+    }
+
+    #[test]
+    fn b078_page_templates_are_edited_as_pages_until_done() {
+        crate::with_gtk(|| {
+            let mut document = Document::new_page_layout();
+            let id = document.new_id();
+            let mut shape = Object::new(
+                id,
+                ObjectKind::Shape(Shape::Rectangle),
+                Frame::from_pt(72.0, 72.0, 100.0, 50.0),
+            );
+            shape.anchor = Anchor::Page(0);
+            document
+                .apply(Op::InsertObject {
+                    index: 0,
+                    object: shape,
+                })
+                .unwrap();
+            let view = crate::view::DocumentView::new();
+            let editor = TextEditor::new(&view, document);
+            // Without templates there is nothing to edit.
+            assert!(!editor.edit_page_templates());
+            editor.create_page_template("Photo");
+            editor.add_page_from_template("Photo");
+            editor.add_page_from_template("Photo");
+            assert!(editor.edit_page_templates());
+            assert!(editor.editing_page_templates());
+            // The pages are the templates: one, with the shape of Photo.
+            let pages = {
+                let state = editor.state.borrow();
+                TextEditor::main_document(&state).clone()
+            };
+            assert_eq!(pages.page_setup().layout_pages, Some(1));
+            let mut moved = pages.objects().iter().next().unwrap().clone();
+            moved.frame.y = desk_model::Length::from_points(300);
+            editor.layout_page_edit("Move", |edit| edit.replace_object(moved));
+            // Saved now, the document has the template as it is now.
+            let saved = editor.document();
+            assert_eq!(saved.page_setup().layout_pages, Some(3));
+            let y = |document: &Document, page: u32| {
+                document
+                    .objects()
+                    .iter()
+                    .find(|o| o.anchor == Anchor::Page(page))
+                    .map(|o| o.frame.y.to_pt())
+            };
+            assert_eq!(y(&saved, 2), Some(300.0));
+            // Nothing else changes the templates while they are edited.
+            editor.delete_page_template("Photo");
+            assert!(editor.editing_page_templates());
+            editor.finish_page_templates();
+            assert!(!editor.editing_page_templates());
+            let done = editor.document();
+            assert_eq!(done.page_setup().layout_pages, Some(3));
+            assert_eq!(y(&done, 0), Some(72.0));
+            assert_eq!(y(&done, 1), Some(300.0));
+            assert_eq!(y(&done, 2), Some(300.0));
+            assert_eq!(
+                done.page_templates().templates[0].objects[0]
+                    .frame
+                    .y
+                    .to_pt(),
+                300.0
+            );
+            // One action undoes it all.
+            editor.undo();
+            assert_eq!(y(&editor.document(), 2), Some(72.0));
         });
     }
 }
