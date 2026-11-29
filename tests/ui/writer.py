@@ -624,6 +624,7 @@ def main():
     automatic_saving(work)
     mail_merge(work)
     contacts_of_the_desktop(work)
+    locked_and_protected(work)
     print("All UI tests passed.")
 
 
@@ -3844,6 +3845,106 @@ def contacts_of_the_desktop(work):
             writer.wait(timeout=10)
         eds.terminate()
         eds.wait(timeout=10)
+
+def locked_and_protected(work):
+    """Lock Document keeps the document from edits, with a banner that
+    unlocks it, and the file keeps the lock (W027, DOC-17); a document
+    with a password asks for it, with its hint, before it opens (W026,
+    DOC-08)."""
+    letter = work / "Locked.odt"
+    subprocess.run([str(CONVERT), str(FIXTURE), str(letter)], check=True)
+    writer = subprocess.Popen([str(WRITER), str(letter)])
+    try:
+        app = wait_for("Desk Writer on the accessibility bus", lambda: app_named("desk-writer"))
+        document = wait_for(
+            "the document in the accessibility tree",
+            lambda: find(app, Atspi.Role.TEXT, "Locked.odt"),
+        )
+        subprocess.run(
+            ["xdotool", "search", "--sync", "--name", "Locked.odt", "windowfocus", "--sync"],
+            check=True,
+        )
+        before = text_of(document)
+
+        def unlock_on():
+            # The banner of a locked document has Unlock, which is off
+            # when the document is not locked.
+            button = next(
+                (n for n in walk(app) if n.get_role() == Atspi.Role.PUSH_BUTTON
+                 and n.get_name() == "Unlock"),
+                None,
+            )
+            return button is not None and button.get_state_set().contains(Atspi.StateType.SENSITIVE)
+
+        check("Unlock is off in a document that is not locked", not unlock_on())
+        activate("lock-document")
+        wait_for("Unlock in the banner of a locked document", unlock_on)
+        press("ctrl+End", "BackSpace", "Return")
+        check("a locked document takes no edit (W027)", text_of(document) == before)
+        press("ctrl+s")
+        wait_for(
+            "the lock in the saved file",
+            lambda: saved_part(letter, "settings.xml", r'config:name="LoadReadonly"[^>]*>true<'),
+        )
+        check("the file keeps the lock (DOC-17)", True)
+        activate("unlock-document")
+        wait_for("Unlock to turn off", lambda: not unlock_on())
+        press("BackSpace")
+        wait_for("an edit once unlocked", lambda: text_of(document) != before)
+        check("Unlock lets the document be edited again (W027)", True)
+    finally:
+        writer.terminate()
+        writer.wait(timeout=10)
+    secret = work / "Secret.odt"
+    shutil.copy(ROOT / "corpus" / "fixtures" / "odf" / "libreoffice-aes-cbc.odt", secret)
+    writer = subprocess.Popen([str(WRITER), str(secret)])
+    try:
+        app = wait_for("Desk Writer on the accessibility bus", lambda: app_named("desk-writer"))
+        wait_for("the question of the password", lambda: showing_named(app, "Password Required"))
+        subprocess.run(
+            ["xdotool", "search", "--sync", "--name", "Desk Writer", "windowfocus", "--sync"],
+            check=True,
+        )
+        press("w", "r", "o", "n", "g", "Return")
+        wait_for(
+            "the wrong password said",
+            lambda: showing_named(app, "The password is incorrect. Try again."),
+        )
+        press("d", "e", "s", "k", "Return")
+        document = wait_for(
+            "the document opened with its password",
+            lambda: find(app, Atspi.Role.TEXT, "Secret.odt"),
+        )
+        check(
+            "a document with a password opens once it is given (W026, DOC-08)",
+            text_of(document).startswith("Chapter & One"),
+        )
+        def changed():
+            with zipfile.ZipFile(secret) as package:
+                return package.getinfo("content.xml").file_size
+
+        size = changed()
+        press("ctrl+End", "BackSpace", "ctrl+s")
+
+        def saved_encrypted():
+            try:
+                with zipfile.ZipFile(secret) as package:
+                    names = package.namelist()
+                    manifest = package.read("META-INF/manifest.xml").decode()
+            except (zipfile.BadZipFile, KeyError, OSError):
+                return False
+            return (
+                "Desk/PasswordHint.txt" not in names
+                and not any(n.startswith("Thumbnails/") for n in names)
+                and manifest.count("<manifest:encryption-data") >= 3
+            )
+
+        wait_for("the document saved again with its password", lambda: saved_encrypted() and changed() != size)
+        check("a document saves again with its password and no preview (W026)", True)
+    finally:
+        writer.terminate()
+        writer.wait(timeout=10)
+
 
 if __name__ == "__main__":
     main()

@@ -73,6 +73,7 @@ mod optimize;
 mod outline_view;
 mod page_templates;
 mod page_templates_pane;
+mod password;
 mod picture_pane;
 mod preferences;
 mod properties;
@@ -148,13 +149,56 @@ pub struct Opened {
     pub warnings: Vec<String>,
 }
 
+/// Reads a document, with the password to open it when it has one
+/// (W026).
+pub type OpenFn = fn(&Path, Option<&str>) -> Result<Opened, OpenError>;
+
+/// Why a document did not open.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum OpenError {
+    /// It could not be read, for the reason given.
+    Failed(String),
+    /// It takes a password to open, which was not given or was wrong
+    /// (W026, DOC-08).
+    Password {
+        /// The hint of the password, when the document has one.
+        hint: Option<String>,
+        /// Whether a password was given and it was wrong.
+        wrong: bool,
+    },
+}
+
+impl From<String> for OpenError {
+    fn from(message: String) -> Self {
+        Self::Failed(message)
+    }
+}
+
+/// The password to open a document, with its hint (W026, DOC-08).
+#[derive(Clone, PartialEq, Eq)]
+pub struct Protection {
+    /// The password.
+    pub password: String,
+    /// The hint shown when the password is asked for; empty for none.
+    pub hint: String,
+}
+
+impl std::fmt::Debug for Protection {
+    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
+        // The password stays out of logs and panics.
+        f.debug_struct("Protection")
+            .field("hint", &self.hint)
+            .finish_non_exhaustive()
+    }
+}
+
 /// How an app opens documents.
 pub struct Opener {
     /// The kinds of document it opens, for the filters of the Open dialog:
     /// a name, and the patterns of the file names.
     pub filters: &'static [(&'static str, &'static [&'static str])],
-    /// Reads a document.
-    pub open: fn(&Path) -> Result<Opened, String>,
+    /// Reads a document, with the password to open it when it has one.
+    pub open: OpenFn,
     /// The kind of file it saves: a name, and the extension of the file.
     pub saves: (&'static str, &'static str),
     /// Writes a document as the bytes of a file of that kind, with a
@@ -280,27 +324,31 @@ pub(crate) fn objects_format() -> Option<ObjectsFormat> {
 }
 
 /// Writes a document as the bytes of a file, with a preview of its first
-/// page as a PNG image when there is one.
-pub type SaveFn = fn(&Document, Option<&[u8]>) -> Result<Vec<u8>, String>;
+/// page as a PNG image when there is one, encrypted with a password when
+/// one is given (W026).
+pub type SaveFn = fn(&Document, Option<&[u8]>, Option<&Protection>) -> Result<Vec<u8>, String>;
 
 /// The largest side of the preview saved in a document, in pixels.
 const THUMBNAIL_SIZE: u32 = 256;
 
 /// Writes a document to a file. It goes to a new file next to the old one,
 /// which then takes its place, so that a failed save leaves the old file
-/// as it was.
+/// as it was. A document with a password has no preview, which would show
+/// its first page to anyone (W026).
 pub(crate) fn save_document(
     opener: &Opener,
     document: &Document,
     first_page: Option<&desk_render::DisplayList>,
+    protection: Option<&Protection>,
     path: &Path,
 ) -> Result<(), String> {
+    let first_page = first_page.filter(|_| protection.is_none());
     let thumbnail = first_page.and_then(|page| {
         desk_render::Painter::new()
             .and_then(|mut painter| painter.thumbnail_png(page, THUMBNAIL_SIZE))
             .ok()
     });
-    let bytes = (opener.save)(document, thumbnail.as_deref())?;
+    let bytes = (opener.save)(document, thumbnail.as_deref(), protection)?;
     write_replacing(path, &bytes).map_err(|e| e.to_string())
 }
 
@@ -418,9 +466,14 @@ thread_local! {
     static TEXT: RefCell<TextSystem> = RefCell::new(TextSystem::new());
 }
 
-/// Reads and lays out a document.
-pub(crate) fn open_document(opener: &Opener, path: &Path) -> Result<Shown, String> {
-    let Opened { document, warnings } = (opener.open)(&package_of(path))?;
+/// Reads and lays out a document, with the password to open it when it
+/// has one.
+pub(crate) fn open_document(
+    opener: &Opener,
+    path: &Path,
+    password: Option<&str>,
+) -> Result<Shown, OpenError> {
+    let Opened { document, warnings } = (opener.open)(&package_of(path), password)?;
     let left_out = !warnings.is_empty();
     let mut lossy = left_out;
     let mut warnings: Vec<Warning> = warnings

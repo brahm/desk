@@ -59,6 +59,19 @@ toml = "1.1.8"
 flate2 = { version = "1.1.10", default-features = false, features = ["zlib-rs"] }
 quick-xml = "0.42.0"
 zip = { version = "9.2.0", default-features = false, features = ["deflate-flate2-zlib-rs"] }
+# The password to open of an OpenDocument package (W026): AES-256 in CBC
+# with a key from PBKDF2, as ODF 1.3 writes it, and AES-256 in GCM with
+# a key from Argon2id, as LibreOffice 24.2 and later write it; Blowfish
+# of the old packages is not read.
+aes = "0.9.4"
+cbc = { version = "0.2.1", features = ["alloc"] }
+aes-gcm = "0.11.1"
+pbkdf2 = { version = "0.13.0", default-features = false, features = ["hmac"] }
+argon2 = { version = "0.6.0", default-features = false, features = ["alloc"] }
+sha1 = "0.11.0"
+sha2 = "0.11.2"
+base64 = "0.23.1"
+getrandom = "0.4.3"
 # The pictures of image bullets, which the model keeps as PNG; Pages saves
 # them as TIFF.
 png = "0.18.1"

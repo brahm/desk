@@ -1788,6 +1788,13 @@ impl Editor {
         self.document.set_markup(markup);
     }
 
+    /// Locks the document against editing, or unlocks it, outside the
+    /// history (W027). While it is locked, every edit, Undo and Redo
+    /// fails with [`ModelError::Locked`].
+    pub fn set_locked(&mut self, locked: bool) {
+        self.document.set_locked(locked);
+    }
+
     /// A snapshot of the document, which later edits do not change.
     pub fn snapshot(&self) -> Document {
         self.document.clone()
@@ -1817,6 +1824,9 @@ impl Editor {
         name: impl Into<String>,
         edits: impl FnOnce(&mut Edit) -> Result<T, ModelError>,
     ) -> Result<T, ModelError> {
+        if self.document.is_locked() {
+            return Err(ModelError::Locked);
+        }
         let tracker = self.tracker();
         let (value, transaction) = self.document.transact_tracked(name, tracker, edits)?;
         if !transaction.is_empty() {
@@ -1836,6 +1846,9 @@ impl Editor {
         name: impl Into<String>,
         edits: impl FnOnce(&mut Edit) -> Result<T, ModelError>,
     ) -> Result<(T, bool), ModelError> {
+        if self.document.is_locked() {
+            return Err(ModelError::Locked);
+        }
         let tracker = self.tracker();
         let (value, transaction) = self.document.transact_tracked(name, tracker, edits)?;
         if transaction.is_empty() {
@@ -1872,6 +1885,9 @@ impl Editor {
 
     /// Undoes the last action. Returns false when there was none.
     pub fn undo(&mut self) -> Result<bool, ModelError> {
+        if self.document.is_locked() {
+            return Err(ModelError::Locked);
+        }
         let Some(transaction) = self.undo.pop() else {
             return Ok(false);
         };
@@ -1887,6 +1903,9 @@ impl Editor {
 
     /// Redoes the last undone action. Returns false when there was none.
     pub fn redo(&mut self) -> Result<bool, ModelError> {
+        if self.document.is_locked() {
+            return Err(ModelError::Locked);
+        }
         let Some(transaction) = self.redo.pop() else {
             return Ok(false);
         };

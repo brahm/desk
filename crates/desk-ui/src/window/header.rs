@@ -201,6 +201,17 @@ pub(super) fn main_menu(info: AppInfo, opens: bool, view: &gio::Menu) -> gio::Me
         export.append(Some(&tr("_EPUB…")), Some("win.export-epub"));
         save.append_submenu(Some(&tr("_Export To")), &export);
         save.append(Some(&tr("_Print…")), Some("win.print"));
+        // Set Password or Change Password, whichever the document takes
+        // (W026), and Lock (W027).
+        for (label, action) in [
+            (tr("Set Pass_word…"), "win.set-password"),
+            (tr("Change Pass_word…"), "win.change-password"),
+        ] {
+            let item = gio::MenuItem::new(Some(&label), Some(action));
+            item.set_attribute_value("hidden-when", Some(&"action-disabled".to_variant()));
+            save.append_item(&item);
+        }
+        save.append(Some(&tr("_Lock Document")), Some("win.lock-document"));
         save.append(
             Some(&tr("_Language and Region…")),
             Some("win.language-region"),

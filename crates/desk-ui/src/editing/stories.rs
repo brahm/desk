@@ -610,6 +610,8 @@ impl TextEditor {
                 let layout = story_layout(&state.layout, story, page, &copy);
                 let mut sub = Editor::new(copy);
                 sub.set_signer(state.editor.signer().clone());
+                // The text of a locked document is locked too (W027).
+                sub.set_locked(state.editor.document().is_locked());
                 let main = std::mem::replace(&mut state.editor, sub);
                 let main_layout = std::mem::replace(&mut state.layout, layout);
                 let depth = main.recorded();

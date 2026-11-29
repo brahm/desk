@@ -737,7 +737,7 @@ fn tab_stop(e: &Element) -> Option<TabStop> {
 
 /// Reads a boolean configuration item from the settings stream, if it is
 /// there.
-fn config_bool(settings: &str, name: &str) -> Option<bool> {
+pub(crate) fn config_bool(settings: &str, name: &str) -> Option<bool> {
     let root = xml::parse(settings).ok()?;
     let mut found = None;
     visit(&root, &mut |e| {

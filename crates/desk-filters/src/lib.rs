@@ -22,6 +22,10 @@ pub mod pages;
 pub mod picture;
 mod sections;
 
+/// The password to open an ODF package (W026, DOC-08).
+pub use desk_odf::{
+    OdfError, PASSWORD_HINT, decrypt_package, encrypt_package, is_encrypted, password_hint,
+};
 pub use docx::{DocxExtras, write_docx};
 pub use docx_read::{read_docx, read_docx_logged};
 pub use epub::{EpubCover, EpubExtras, EpubLayout, EpubOptions, write_epub};

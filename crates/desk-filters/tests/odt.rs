@@ -6091,3 +6091,27 @@ fn w106_objects_in_the_cells_of_a_table_of_the_master_stay_in_them() {
     let (_, (table, _)) = marks.iter().next().unwrap();
     assert!(again.objects().get(*table).unwrap().anchor.is_master());
 }
+
+#[test]
+fn doc_17_a_locked_document_stays_locked_in_its_file() {
+    let mut document = desk_model::Document::new_word_processing();
+    document.set_locked(true);
+    let bytes = desk_filters::write_odt(&document).unwrap();
+    // As LibreOffice keeps it, which then opens the file read-only.
+    let mut archive = zip::ZipArchive::new(std::io::Cursor::new(bytes.as_slice())).unwrap();
+    let mut settings = String::new();
+    std::io::Read::read_to_string(&mut archive.by_name("settings.xml").unwrap(), &mut settings)
+        .unwrap();
+    assert!(
+        settings.contains("ooo:configuration-settings"),
+        "{settings}"
+    );
+    assert!(
+        settings.contains("config:name=\"LoadReadonly\""),
+        "{settings}"
+    );
+    assert!(desk_filters::read_odt(&bytes).unwrap().is_locked());
+    document.set_locked(false);
+    let bytes = desk_filters::write_odt(&document).unwrap();
+    assert!(!desk_filters::read_odt(&bytes).unwrap().is_locked());
+}

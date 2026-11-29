@@ -2379,6 +2379,8 @@ fn import_text(source: &odf::TextDocument) -> Result<Document, FilterError> {
         },
     })?;
     document.set_view(view_settings(&source.view));
+    // Locked against editing (W027), as LibreOffice opens it read-only.
+    document.set_locked(source.load_readonly == Some(true));
     Ok(document)
 }
 
@@ -4210,6 +4212,7 @@ pub fn export(document: &Document) -> odf::TextDocument {
         },
         notes_configuration: notes_configuration(settings.notes),
         view: document.view().map(odf_view).unwrap_or_default(),
+        load_readonly: document.is_locked().then_some(true),
         ..odf::TextDocument::default()
     };
     out.toc_levels = settings

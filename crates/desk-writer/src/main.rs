@@ -12,7 +12,10 @@ use std::path::Path;
 
 use desk_ui::gtk::glib;
 use desk_ui::i18n::{n_, tr};
-use desk_ui::{AppInfo, Document, ExportPictures, Fragment, Object, ObjectsFormat, Opened, Opener};
+use desk_ui::{
+    AppInfo, Document, ExportPictures, Fragment, Object, ObjectsFormat, OpenError, Opened, Opener,
+    Protection,
+};
 
 const APP: AppInfo = AppInfo {
     id: "br.com.brahm.Desk.Writer",
@@ -133,13 +136,43 @@ fn copy_foreign_text(fragment: &Fragment) -> Result<Vec<(&'static str, Vec<u8>)>
     desk_filters::clip::write_foreign_text(fragment).map_err(|e| e.to_string())
 }
 
-/// Writes a document as an OpenDocument text, with its preview.
-fn save(document: &Document, thumbnail: Option<&[u8]>) -> Result<Vec<u8>, String> {
-    desk_filters::write_odt_with_thumbnail(document, thumbnail).map_err(|e| e.to_string())
+/// Writes a document as an OpenDocument text, with its preview, or
+/// encrypted with its password and no preview (W026).
+fn save(
+    document: &Document,
+    thumbnail: Option<&[u8]>,
+    protection: Option<&Protection>,
+) -> Result<Vec<u8>, String> {
+    let Some(protection) = protection else {
+        return desk_filters::write_odt_with_thumbnail(document, thumbnail)
+            .map_err(|e| e.to_string());
+    };
+    let bytes = desk_filters::write_odt(document).map_err(|e| e.to_string())?;
+    let hint = Some(protection.hint.trim()).filter(|h| !h.is_empty());
+    desk_filters::encrypt_package(&bytes, &protection.password, hint).map_err(|e| e.to_string())
+}
+
+/// The bytes of an OpenDocument text in the clear, decrypted with the
+/// password when it has one (W026, DOC-08).
+fn clear_odt(bytes: Vec<u8>, password: Option<&str>) -> Result<Vec<u8>, OpenError> {
+    if !desk_filters::is_encrypted(&bytes) {
+        return Ok(bytes);
+    }
+    let hint = desk_filters::password_hint(&bytes);
+    let Some(password) = password else {
+        return Err(OpenError::Password { hint, wrong: false });
+    };
+    match desk_filters::decrypt_package(&bytes, password) {
+        Ok(clear) => Ok(clear),
+        Err(desk_filters::OdfError::WrongPassword) => {
+            Err(OpenError::Password { hint, wrong: true })
+        }
+        Err(error) => Err(OpenError::Failed(error.to_string())),
+    }
 }
 
 /// Reads an OpenDocument text or a Pages '09 document.
-fn open(path: &Path) -> Result<Opened, String> {
+fn open(path: &Path, password: Option<&str>) -> Result<Opened, OpenError> {
     let extension = path
         .extension()
         .and_then(|e| e.to_str())
@@ -147,6 +180,7 @@ fn open(path: &Path) -> Result<Opened, String> {
     match extension.as_deref() {
         Some("odt" | "ott") => {
             let bytes = std::fs::read(path).map_err(|e| e.to_string())?;
+            let bytes = clear_odt(bytes, password)?;
             let (document, log) =
                 desk_filters::read_odt_logged(&bytes).map_err(|e| e.to_string())?;
             Ok(Opened {
@@ -172,9 +206,9 @@ fn open(path: &Path) -> Result<Opened, String> {
                 warnings: log.entries().iter().map(warnings::describe).collect(),
             })
         }
-        _ => Err(tr(
+        _ => Err(OpenError::Failed(tr(
             "Desk Writer opens OpenDocument texts (.odt), Pages documents (.pages) and Word documents (.docx).",
-        )),
+        ))),
     }
 }
 
@@ -184,24 +218,25 @@ fn main() -> glib::ExitCode {
 
 #[cfg(test)]
 mod tests {
+    use desk_ui::OpenError;
     use desk_ui::gtk::gio;
 
     #[test]
     fn doc_03_opens_the_documents_of_the_fixtures() {
         let dir =
             std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../corpus/fixtures/pages");
-        let opened = super::open(&dir.join("lossy-import.pages")).unwrap();
+        let opened = super::open(&dir.join("lossy-import.pages"), None).unwrap();
         // What it opens, it saves as ODT, which opens again.
-        let bytes = super::save(&opened.document, None).unwrap();
+        let bytes = super::save(&opened.document, None, None).unwrap();
         let saved = desk_filters::read_odt(&bytes).unwrap();
         assert_eq!(saved.statistics().words, opened.document.statistics().words);
         // Everything in it is read now; the tracked changes of another
         // fixture are still left out, and the window says so.
         assert!(opened.warnings.is_empty(), "{:?}", opened.warnings);
-        let lossy = super::open(&dir.join("rev-01-04-tracked-changes.pages")).unwrap();
+        let lossy = super::open(&dir.join("rev-01-04-tracked-changes.pages"), None).unwrap();
         assert!(!lossy.warnings.is_empty());
         assert!(lossy.warnings[0].starts_with("Left out"));
-        assert!(super::open(&dir.join("manifest.tsv")).is_err());
+        assert!(super::open(&dir.join("manifest.tsv"), None).is_err());
     }
 
     #[test]
@@ -218,12 +253,53 @@ mod tests {
         std::fs::create_dir_all(&dir).unwrap();
         let path = dir.join("Carta.DOCX");
         std::fs::write(&path, bytes).unwrap();
-        let opened = super::open(&path).unwrap();
+        let opened = super::open(&path, None).unwrap();
         assert_eq!(opened.document.body().get(0).unwrap().text(), "Olá, Word");
         assert!(opened.warnings.is_empty(), "{:?}", opened.warnings);
         // A file that is not a Word document says so.
         std::fs::write(&path, b"not a package").unwrap();
-        assert!(super::open(&path).is_err());
+        assert!(super::open(&path, None).is_err());
+        std::fs::remove_dir_all(&dir).unwrap();
+    }
+
+    #[test]
+    fn doc_08_saves_and_opens_with_a_password() {
+        let mut document = desk_ui::Document::new_word_processing();
+        document
+            .transact("Text", |edit| {
+                let start = edit.document().start();
+                edit.insert_text(start, "Segredo")
+            })
+            .unwrap();
+        let protection = desk_ui::Protection {
+            password: "pão".into(),
+            hint: "  o café da manhã ".into(),
+        };
+        let bytes = super::save(&document, Some(b"not shown"), Some(&protection)).unwrap();
+        // No preview shows the first page, and the hint is in the clear.
+        assert!(desk_filters::is_encrypted(&bytes));
+        assert_eq!(
+            desk_filters::password_hint(&bytes).as_deref(),
+            Some("o café da manhã")
+        );
+        let dir = std::env::temp_dir().join(format!("desk-w026-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let path = dir.join("Segredo.odt");
+        std::fs::write(&path, bytes).unwrap();
+        let hint = Some("o café da manhã".to_owned());
+        assert_eq!(
+            super::open(&path, None).err(),
+            Some(OpenError::Password {
+                hint: hint.clone(),
+                wrong: false
+            })
+        );
+        assert_eq!(
+            super::open(&path, Some("pao")).err(),
+            Some(OpenError::Password { hint, wrong: true })
+        );
+        let opened = super::open(&path, Some("pão")).unwrap();
+        assert_eq!(opened.document.body().get(0).unwrap().text(), "Segredo");
         std::fs::remove_dir_all(&dir).unwrap();
     }
 

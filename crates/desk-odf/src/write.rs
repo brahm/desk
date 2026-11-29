@@ -225,7 +225,8 @@ fn write_settings(document: &TextDocument) -> Option<String> {
     let text = &document.text_settings;
     let has_text = *text != Default::default();
     let view = &document.view;
-    if document.style_shortcuts.is_empty() && !has_text && view.is_empty() {
+    let locked = document.load_readonly == Some(true);
+    if document.style_shortcuts.is_empty() && !has_text && view.is_empty() && !locked {
         return None;
     }
     let mut w = Writer::new();
@@ -271,6 +272,13 @@ fn write_settings(document: &TextDocument) -> Option<String> {
             config_item(&mut w, "DeskMarkupView", "string", markup);
         }
         w.end().end().end();
+    }
+    if locked {
+        // As LibreOffice writes it, which opens the document read-only.
+        w.start("config:config-item-set")
+            .attr("config:name", "ooo:configuration-settings");
+        config_item(&mut w, "LoadReadonly", "boolean", "true");
+        w.end();
     }
     if has_text {
         w.start("config:config-item-set")

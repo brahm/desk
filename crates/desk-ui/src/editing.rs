@@ -445,6 +445,9 @@ struct State {
     next_action: u64,
     /// The last action done when the document was saved, or opened.
     saved: Option<u64>,
+    /// Whether something outside the history changed since then, as the
+    /// lock of the document (W027) or its password (W026).
+    changed_outside: bool,
     /// Formatting chosen with nothing selected, which the next text typed
     /// at the cursor takes.
     pending: Option<CharAttrs>,
@@ -701,6 +704,7 @@ impl TextEditor {
                 redo: Selections::default(),
                 next_action: 0,
                 saved: None,
+                changed_outside: false,
                 on_change: Vec::new(),
                 on_comment: Vec::new(),
                 unit: Unit::Character,
@@ -797,7 +801,46 @@ impl TextEditor {
             Some(mode) => state.undo.last().or(mode.undo.last()),
             None => state.undo.last(),
         };
-        last.map(|a| a.2) != state.saved
+        state.changed_outside || last.map(|a| a.2) != state.saved
+    }
+
+    /// Notes that something outside the history changed, as the password
+    /// of the document (W026), so that it is saved.
+    pub fn note_changed_outside(&self) {
+        self.state.borrow_mut().changed_outside = true;
+        self.changed();
+    }
+
+    /// Whether the document is locked against editing (W027).
+    pub fn is_locked(&self) -> bool {
+        self.state.borrow().editor.document().is_locked()
+    }
+
+    /// Rings the bell when the document is locked, for an edit that it
+    /// refuses (W027), and says whether it is.
+    fn refuse_if_locked(&self) -> bool {
+        let locked = self.is_locked();
+        if locked {
+            self.view.area().error_bell();
+        }
+        locked
+    }
+
+    /// Locks the document against editing, or unlocks it (W027): no edit,
+    /// Undo or Redo changes it while it is locked. The lock is saved with
+    /// the document.
+    pub fn set_locked(&self, locked: bool) {
+        {
+            let mut guard = self.state.borrow_mut();
+            let state = &mut *guard;
+            state.editor.set_locked(locked);
+            if let Some(mode) = state.story.as_mut() {
+                mode.main.set_locked(locked);
+            }
+            state.changed_outside = true;
+            state.typing = false;
+        }
+        self.changed();
     }
 
     /// Notes that the document as it is now was saved. The next letter
@@ -810,6 +853,7 @@ impl TextEditor {
                 None => state.undo.last(),
             };
             state.saved = last.map(|a| a.2);
+            state.changed_outside = false;
             state.typing = false;
         }
         self.changed();
@@ -1031,6 +1075,9 @@ impl TextEditor {
 
     /// Copies the selection and deletes it.
     pub fn cut(&self) {
+        if self.refuse_if_locked() {
+            return;
+        }
         if self.selected_cells().is_some() {
             self.copy();
             self.clear_cells(false);
@@ -1051,12 +1098,18 @@ impl TextEditor {
     /// keeps its styles, and text from other apps takes the format at the
     /// cursor (TXT-04).
     pub fn paste(&self) {
+        if self.refuse_if_locked() {
+            return;
+        }
         self.paste_keeping_style(true);
     }
 
     /// Inserts the text of the clipboard over the selection with the
     /// format at the cursor: Paste and Match Style (TXT-04).
     pub fn paste_matching_style(&self) {
+        if self.refuse_if_locked() {
+            return;
+        }
         self.paste_keeping_style(false);
     }
 
@@ -1282,6 +1335,9 @@ impl TextEditor {
 
     /// Undoes the last action.
     pub fn undo(&self) {
+        if self.refuse_if_locked() {
+            return;
+        }
         self.state.borrow_mut().typing = false;
         if self.story().is_some() && self.state.borrow().undo.is_empty() {
             // Nothing left of the visit: Undo goes on in the body.
@@ -1307,6 +1363,9 @@ impl TextEditor {
 
     /// Redoes the last undone action.
     pub fn redo(&self) {
+        if self.refuse_if_locked() {
+            return;
+        }
         self.state.borrow_mut().typing = false;
         if self.story().is_some() && self.state.borrow().redo.is_empty() {
             self.leave_story(None);
@@ -1331,6 +1390,9 @@ impl TextEditor {
 
     /// Replaces the selection with text, as one action of the history.
     pub fn replace_selection(&self, name: &str, text: &str) {
+        if self.refuse_if_locked() {
+            return;
+        }
         let before = self.selection();
         let (start, end) = before.ordered();
         if self.toc_refuses(start, end) {
@@ -4209,6 +4271,22 @@ impl TextEditor {
             }
             if key == gdk::Key::Escape && this.story().is_some() {
                 this.leave_story(None);
+                return glib::Propagation::Stop;
+            }
+            // The keys that edit, in a locked document, only ring the
+            // bell (W027); typing does in the input method.
+            if matches!(
+                key,
+                gdk::Key::BackSpace
+                    | gdk::Key::Delete
+                    | gdk::Key::KP_Delete
+                    | gdk::Key::Return
+                    | gdk::Key::KP_Enter
+                    | gdk::Key::ISO_Enter
+                    | gdk::Key::Tab
+                    | gdk::Key::ISO_Left_Tab
+            ) && this.refuse_if_locked()
+            {
                 return glib::Propagation::Stop;
             }
             if this.table_key(key, modifiers)

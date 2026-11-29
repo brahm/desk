@@ -35,6 +35,10 @@ pub struct TextDocument {
     /// positions of tab stops are measured from the indent of the
     /// paragraph. LibreOffice takes it as set when it is missing.
     pub tabs_relative_to_indent: Option<bool>,
+    /// The `LoadReadonly` setting of `settings.xml`: whether the document
+    /// opens locked against editing (W027), as LibreOffice opens it
+    /// read-only.
+    pub load_readonly: Option<bool>,
     /// The function keys that apply styles, which Desk keeps in
     /// `settings.xml` because ODF has no attribute for them.
     pub style_shortcuts: Vec<StyleShortcut>,

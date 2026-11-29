@@ -24,6 +24,14 @@ pub enum OdfError {
     TooLarge(&'static str),
     /// The XML is well formed but does not make sense as ODF.
     Malformed(String),
+    /// The package is encrypted with a password to open, which
+    /// [`crate::decrypt_package`] takes.
+    Encrypted,
+    /// The password does not open the package.
+    WrongPassword,
+    /// The package is encrypted in a way that Desk does not read. Holds
+    /// what is not known.
+    UnknownEncryption(String),
 }
 
 impl fmt::Display for OdfError {
@@ -36,6 +44,14 @@ impl fmt::Display for OdfError {
             Self::Missing(name) => write!(f, "the package has no {name}"),
             Self::TooLarge(name) => write!(f, "{name} is too large"),
             Self::Malformed(why) => write!(f, "the document is malformed: {why}"),
+            Self::Encrypted => write!(f, "the document is protected by a password"),
+            Self::WrongPassword => write!(f, "the password is not correct"),
+            Self::UnknownEncryption(what) => {
+                write!(
+                    f,
+                    "the document is encrypted in a way that is not known: {what}"
+                )
+            }
         }
     }
 }
