@@ -40,6 +40,7 @@ pub(crate) use model3d::HANDLE_RADIUS as MODEL_HANDLE_RADIUS;
 mod connections;
 mod copies;
 mod custom_formats;
+mod document_kind;
 mod drawing;
 mod equations;
 mod gallery;
@@ -62,6 +63,7 @@ mod table_looks;
 mod tables;
 mod threads;
 
+pub use media::Reduction;
 pub use merge::MergePreview;
 pub use navigate::Navigate;
 pub use objects::{NewShape, ObjectInfo, ObjectStylesInfo};

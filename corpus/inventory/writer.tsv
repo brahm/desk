@@ -17,7 +17,7 @@ W013	3.1 Window, menus and panes	Several documents	Different	15.4	D-001	In	Done	
 W014	3.1 Window, menus and panes	Dark mode	Only 15	15.4	D-001	In	Done	-	B1	Libadwaita follows the light/dark style of the system
 W015	3.1 Window, menus and panes	Preferences	Equal	Equal in both	-	In	Done	-	B1	Preferences (General, Rulers, Correction) with AdwPreferencesDialog
 W016	3.1 Window, menus and panes	Undo/redo	Equal	Equal in both	-	In	Done	-	B1	Unlimited undo and redo, with the name of the change (DOC-12)
-W017	3.2 Documents, templates and files	Two kinds of document	Different	15.4	D-001	In	Partial	-	W5	Both kinds exist (INT-02, INT-03); converting from one to the other is missing
+W017	3.2 Documents, templates and files	Two kinds of document	Different	15.4	D-001	In	Done	-	W5	Both kinds exist (INT-02, INT-03), and File > Convert to Page Layout and Document Body in the Document tab convert one into the other
 W018	3.2 Documents, templates and files	Template chooser 🌐💲 (in 15)	Different	15.4	D-001	In	Done	-	W5	The chooser of the empty window has Basic, Stationery with Desk's own envelopes, and My Templates (W5 step 7); premium and downloaded templates stay out (D-004)
 W019	3.2 Documents, templates and files	New document always from the same template	Equal	Equal in both	-	In	Done	-	W5	For New Documents in Preferences: Ctrl+N shows the template chooser or starts from Blank, Blank Layout or one of My Templates (DOC-02; W5 step 7)
 W020	3.2 Documents, templates and files	Save	Different	15.4	D-001	In	Done	-	B1	A document with a file saves itself as it is edited, and closes without asking; Ctrl+S keeps a version; a new document keeps a recovery draft until Save As (DOC-11, step 5 of window M+)
@@ -29,7 +29,7 @@ W025	3.2 Documents, templates and files	Package vs single file	Different	15.4	D-
 W026	3.2 Documents, templates and files	Password	Different	15.4	D-001	In	Done	-	W5	Set, change and remove the password to open, with its hint, as ODF encryption that LibreOffice reads (DOC-08), and Require Password to Open in the PDF and Word exports (EXP-08; W5 step 6)
 W027	3.2 Documents, templates and files	Lock document	Different	15.4	D-001	In	Done	-	W5	Lock Document and Unlock, kept in the file (DOC-17; W5 step 6)
 W028	3.2 Documents, templates and files	Document information (author, title, keywords, comments)	Only '09	'09, in the form of the 15	D-002	In	Done	-	done	Document information in the Inspector (DOC-19)
-W029	3.2 Documents, templates and files	Reduce file size	Different	15.4	D-001	In	Partial	-	W5	Reduce images and media like the '09 (OBJ-05, OBJ-20); the video options of the 15 (H.264/HEVC, quality) are missing
+W029	3.2 Documents, templates and files	Reduce file size	Different	15.4	D-001	In	Done	-	W5	File > Reduce File Size reduces images and trimmed media (OBJ-05, OBJ-20) and codes movies again at 1080p or 720p, in H.264 or HEVC
 W030	3.2 Documents, templates and files	Open formats	Different	15.4, plus what the '09 did	D-001, D-003	In	Partial	the target changed	W5	Opens ODT, Pages '09 and Word .docx (DOC-03, DOC-22, DOC-23); the .doc of Word 97–2003, RTF, plain text and AppleWorks belong to phase 10
 W031	3.2 Documents, templates and files	Export	Different	15.4	D-001	In	Done	D-019	W5	D-019: only ODF, Microsoft Office, PDF and EPUB. Export To > PDF, Word and EPUB from the window (W5 steps 3 to 5), with the passwords of PDF and Word (step 6)
 W032	3.2 Documents, templates and files	ePub	Different	15.4	D-001	In	Done	-	W5	Export To > EPUB with the options of Pages 15.4, reflowable or fixed layout (EXP-09; W5 step 5)

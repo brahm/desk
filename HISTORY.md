@@ -46,6 +46,11 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
   object can be made a placeholder in any document (#299).
 * Added: View > Edit Page Templates in Desk Writer, which edits the page
   templates of a page layout document as pages until Done (#300).
+* Added: File > Convert to Page Layout in Desk Writer, and Document
+  Body in the Document tab to turn it back (#302).
+* Added: File > Reduce File Size… in Desk Writer, for large images,
+  trimmed movies and audio, and movies at 1080p or 720p in H.264 or
+  HEVC (#302).
 * Added: what Pages 15.4 does when it exports, prints, takes a password
   or saves a template, seen on the Mac for the plan of W5 (#287).
 

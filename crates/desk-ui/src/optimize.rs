@@ -18,9 +18,42 @@ use gstreamer::prelude::*;
 use gtk::glib;
 use gtk::prelude::FileExt;
 
-/// The largest a movie is made, in pixels, as Pages makes it for iPhone
-/// and iPad: the long side and the short side.
-const LARGEST: (f64, f64) = (1280.0, 720.0);
+/// How a movie is coded again: as large as it may be, in pixels, the
+/// long side and the short side, or as large as it is; and in HEVC, when
+/// the computer has its encoder, rather than H.264 (W119, W029).
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Quality {
+    pub largest: Option<(f64, f64)>,
+    pub hevc: bool,
+}
+
+impl Quality {
+    /// As Pages makes a movie for iPhone and iPad: 720p, in H.264.
+    pub const PHONE: Quality = Quality {
+        largest: Some((1280.0, 720.0)),
+        hevc: false,
+    };
+
+    /// The bits a second that pictures of `width` by `height` take, in
+    /// kilobits.
+    fn kilobits(self, width: i32, height: i32) -> u32 {
+        let pixels = f64::from(width) * f64::from(height);
+        let base = if pixels <= 854.0 * 480.0 {
+            1200
+        } else if pixels <= 1280.0 * 720.0 {
+            2500
+        } else if pixels <= 1920.0 * 1080.0 {
+            5000
+        } else {
+            8000
+        };
+        // HEVC keeps the same pictures in about two thirds.
+        if self.hevc { base * 2 / 3 } else { base }
+    }
+}
+
+/// The HEVC encoder, with its settings but the bit rate.
+const HEVC_ENCODER: Encoder = ("x265enc", &[("speed-preset", "veryfast")]);
 
 /// The encoders of pictures that MPEG-4 holds, with their settings, best
 /// first; the first the computer has is used.
@@ -72,17 +105,24 @@ enum Plan {
     Movie {
         video: Encoder,
         audio: Option<Encoder>,
+        quality: Quality,
     },
     Sound(Encoder),
 }
 
-fn plan(media: &Media) -> Option<Plan> {
+fn plan(media: &Media, quality: Quality) -> Option<Plan> {
     match media.format() {
         // Sounds of samples become MP3; MP3 and AAC are small already.
         MediaFormat::Wav | MediaFormat::Aiff => found(&[SOUND_ENCODER]).map(Plan::Sound),
         MediaFormat::QuickTime | MediaFormat::Mp4 | MediaFormat::WebM => Some(Plan::Movie {
-            video: found(&VIDEO_ENCODERS)?,
+            video: quality
+                .hevc
+                .then(|| found(&[HEVC_ENCODER]))
+                .flatten()
+                .filter(|_| gst::ElementFactory::find("h265parse").is_some())
+                .or_else(|| found(&VIDEO_ENCODERS))?,
             audio: found(&AUDIO_ENCODERS),
+            quality,
         }),
         // An Ogg file may be a sound or a movie, and an M4A or MP3 sound
         // is small already.
@@ -92,7 +132,7 @@ fn plan(media: &Media) -> Option<Plan> {
 
 /// Whether the movie or sound can be optimized on this computer.
 pub fn optimizable(media: &Media) -> bool {
-    plan(media).is_some()
+    plan(media, Quality::PHONE).is_some()
 }
 
 /// Whether an optimized file of `new` bytes saves enough over the `old`
@@ -102,17 +142,40 @@ fn worth_it(new: usize, old: usize) -> bool {
     new.saturating_mul(4) <= old.saturating_mul(3)
 }
 
-/// The size a movie of `width` by `height` is made, in even pixels.
-fn optimized_size(width: i32, height: i32) -> (i32, i32) {
+/// The size a movie of `width` by `height` is made, in even pixels, no
+/// larger than `largest` when there is one.
+fn optimized_size(width: i32, height: i32, largest: Option<(f64, f64)>) -> (i32, i32) {
     let (w, h) = (f64::from(width.max(2)), f64::from(height.max(2)));
-    let (long, short) = if w >= h {
-        LARGEST
-    } else {
-        (LARGEST.1, LARGEST.0)
-    };
-    let scale = (long / w).min(short / h).min(1.0);
+    let scale = largest.map_or(1.0, |largest| {
+        let (long, short) = if w >= h {
+            largest
+        } else {
+            (largest.1, largest.0)
+        };
+        (long / w).min(short / h).min(1.0)
+    });
     let even = |v: f64| ((v * scale / 2.0).round() as i32 * 2).max(2);
     (even(w), even(h))
+}
+
+/// The encoder of pictures, at the bit rate of its size and quality: x264enc and
+/// x265enc take kilobits, the others bits.
+fn video_encoder(
+    video: Encoder,
+    quality: Quality,
+    (width, height): (i32, i32),
+) -> Result<gst::Element, glib::BoolError> {
+    let encoder = element(video.0, video.1)?;
+    let kilobits = quality.kilobits(width, height);
+    match video.0 {
+        "x264enc" | "x265enc" => encoder.set_property_from_str("bitrate", &kilobits.to_string()),
+        "avenc_mpeg4" => encoder.set_property_from_str("bitrate", &(kilobits * 1000).to_string()),
+        "vp9enc" => {
+            encoder.set_property_from_str("target-bitrate", &(kilobits * 1000).to_string());
+        }
+        _ => {}
+    }
+    Ok(encoder)
 }
 
 fn element(name: &str, settings: &[(&str, &str)]) -> Result<gst::Element, glib::BoolError> {
@@ -186,7 +249,7 @@ fn pipeline(plan: Plan, from: &Path, to: &Path) -> Result<gst::Pipeline, glib::B
         let name = structure.name().to_string();
         let Ok(mut taken) = taken.lock() else { return };
         let made = match plan {
-            Plan::Movie { video, .. } if name.starts_with("video/") && !taken.0 => {
+            Plan::Movie { video, quality, .. } if name.starts_with("video/") && !taken.0 => {
                 taken.0 = true;
                 (|| {
                     // As it shows: its pixels may not be square.
@@ -204,7 +267,7 @@ fn pipeline(plan: Plan, from: &Path, to: &Path) -> Result<gst::Pipeline, glib::B
                             (i64::from(width) * i64::from(par.numer()) / i64::from(par.denom()))
                                 .clamp(2, i64::from(i32::MAX)) as i32
                         });
-                    let (w, h) = optimized_size(shown, height);
+                    let (w, h) = optimized_size(shown, height, quality.largest);
                     // 4:2:0, which phones and tablets decode.
                     let caps = gst::Caps::builder("video/x-raw")
                         .field("format", "I420")
@@ -223,7 +286,17 @@ fn pipeline(plan: Plan, from: &Path, to: &Path) -> Result<gst::Pipeline, glib::B
                             element("videoconvert", &[])?,
                             element("videoscale", &[])?,
                             filter,
-                            element(video.0, video.1)?,
+                            video_encoder(video, quality, (w, h))?,
+                            // MPEG-4 holds HEVC as hvc1, not as the byte
+                            // stream of x265enc.
+                            element(
+                                if video.0 == HEVC_ENCODER.0 {
+                                    "h265parse"
+                                } else {
+                                    "identity"
+                                },
+                                &[],
+                            )?,
                             element("queue", &[])?,
                         ],
                         &mux,
@@ -287,11 +360,12 @@ impl Drop for Temporary {
     }
 }
 
-/// Codes a movie or a sound again, calling `done` with the optimized one,
-/// which plays as `media` does, or none when it cannot be optimized or
-/// would not come out smaller.
-pub fn optimize(media: &Media, done: impl FnOnce(Option<Media>) + 'static) {
-    let Some((pipeline, output)) = start(media) else {
+/// Codes a movie or a sound again, the movie in the size and the format
+/// of `quality` (W119, W029), calling `done` with the optimized one, which
+/// plays as `media` does, or none when it cannot be optimized or would
+/// not come out smaller.
+pub fn optimize_with(media: &Media, quality: Quality, done: impl FnOnce(Option<Media>) + 'static) {
+    let Some((pipeline, output)) = start(media, quality) else {
         done(None);
         return;
     };
@@ -343,8 +417,8 @@ pub fn optimize(media: &Media, done: impl FnOnce(Option<Media>) + 'static) {
 }
 
 /// The pipeline started for a movie or a sound, with the file it writes.
-fn start(media: &Media) -> Option<(gst::Pipeline, Temporary)> {
-    let plan = plan(media)?;
+fn start(media: &Media, quality: Quality) -> Option<(gst::Pipeline, Temporary)> {
+    let plan = plan(media, quality)?;
     let from = crate::media::file_of(media)?.path()?;
     let dir = glib::user_cache_dir().join("desk").join("media");
     std::fs::create_dir_all(&dir).ok()?;
@@ -412,7 +486,7 @@ mod tests {
         let result: Rc<RefCell<Option<Option<Media>>>> = Rc::default();
         {
             let result = result.clone();
-            optimize(media, move |m| {
+            optimize_with(media, Quality::PHONE, move |m| {
                 result.replace(Some(m));
             });
         }
@@ -421,12 +495,46 @@ mod tests {
     }
 
     #[test]
+    fn w029_movies_are_made_as_large_and_as_fine_as_the_quality_asks() {
+        let hd = Some((1920.0, 1080.0));
+        assert_eq!(optimized_size(3840, 2160, hd), (1920, 1080));
+        // Standing up, the long side is the height.
+        assert_eq!(
+            optimized_size(1080, 1920, Quality::PHONE.largest),
+            (720, 1280)
+        );
+        assert_eq!(optimized_size(640, 480, Quality::PHONE.largest), (640, 480));
+        assert_eq!(optimized_size(641, 481, None), (642, 482));
+        let hevc = Quality {
+            hevc: true,
+            ..Quality::PHONE
+        };
+        assert!(hevc.kilobits(1280, 720) < Quality::PHONE.kilobits(1280, 720));
+        // A small movie takes fewer bits, whatever the quality allows.
+        assert!(Quality::PHONE.kilobits(640, 480) < Quality::PHONE.kilobits(1280, 720));
+        assert!(Quality::PHONE.kilobits(1920, 1080) > Quality::PHONE.kilobits(1280, 720));
+    }
+
+    #[test]
     fn w119_a_movie_is_made_no_larger_than_720p() {
-        assert_eq!(optimized_size(1920, 1080), (1280, 720));
-        assert_eq!(optimized_size(1080, 1920), (720, 1280));
-        assert_eq!(optimized_size(640, 480), (640, 480));
-        assert_eq!(optimized_size(4000, 1000), (1280, 320));
-        assert_eq!(optimized_size(333, 201), (334, 202));
+        let phone = Quality::PHONE.largest;
+        assert_eq!(optimized_size(1920, 1080, phone), (1280, 720));
+        assert_eq!(optimized_size(1080, 1920, phone), (720, 1280));
+        assert_eq!(optimized_size(640, 480, phone), (640, 480));
+        assert_eq!(optimized_size(4000, 1000, phone), (1280, 320));
+        assert_eq!(optimized_size(333, 201, phone), (334, 202));
+        // Keep Current, and 1080p (W029).
+        assert_eq!(optimized_size(3840, 2160, None), (3840, 2160));
+        assert_eq!(
+            optimized_size(3840, 2160, Some((1920.0, 1080.0))),
+            (1920, 1080)
+        );
+        assert_eq!(Quality::PHONE.kilobits(1280, 720), 2500);
+        let hevc = Quality {
+            largest: Some((1920.0, 1080.0)),
+            hevc: true,
+        };
+        assert!(hevc.kilobits(1920, 1080) < 5000);
         assert!(worth_it(75, 100) && !worth_it(76, 100));
     }
 

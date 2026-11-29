@@ -12,6 +12,68 @@ use gtk::{gdk, gio};
 use super::TextEditor;
 use super::objects::find;
 
+/// What Reduce File Size does to the document (W029, OBJ-05, OBJ-20).
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Reduction {
+    /// Pictures made no larger than their frames show them.
+    pub images: bool,
+    /// The parts of movies and sounds before their start and after their
+    /// stop taken out.
+    pub trimmed: bool,
+    /// Movies coded again in this quality, or kept as they are.
+    pub movies: Option<crate::optimize::Quality>,
+}
+
+/// The object with its pictures made smaller and its movies and sounds
+/// trimmed, as `reduction` asks, inside groups too; whether it changed.
+fn reduce_object(object: &mut Object, reduction: Reduction) -> bool {
+    match &object.kind {
+        ObjectKind::Image(picture) if reduction.images => {
+            let size = (object.frame.width.to_pt(), object.frame.height.to_pt());
+            let Some(reduced) = desk_render::reduced_picture(picture, object.picture.mask, size)
+            else {
+                return false;
+            };
+            object.kind = ObjectKind::Image(reduced);
+            // All of the picture shows now, still in the shape of its mask.
+            object.picture.mask = object
+                .picture
+                .mask_shape
+                .is_some()
+                .then(|| crate::picture_pane::whole_mask(object.frame));
+            true
+        }
+        ObjectKind::Media(media) if reduction.trimmed => match media.reduced() {
+            Some(reduced) => {
+                object.kind = ObjectKind::Media(reduced);
+                true
+            }
+            None => false,
+        },
+        ObjectKind::Group(objects) => {
+            let mut objects = objects.to_vec();
+            let mut changed = false;
+            for inner in &mut objects {
+                changed |= reduce_object(inner, reduction);
+            }
+            if changed {
+                object.kind = ObjectKind::Group(objects.into());
+            }
+            changed
+        }
+        _ => false,
+    }
+}
+
+/// Whether the object is or holds a picture, a movie or a sound.
+fn holds_media(object: &Object) -> bool {
+    match &object.kind {
+        ObjectKind::Image(_) | ObjectKind::Media(_) => true,
+        ObjectKind::Group(objects) => objects.iter().any(holds_media),
+        _ => false,
+    }
+}
+
 /// How large a sound stands on the page, as a speaker, in points.
 const SPEAKER: f64 = 48.0;
 
@@ -67,6 +129,18 @@ impl TextEditor {
     /// that is made, unless it was changed meanwhile. `done` is told
     /// whether it was.
     fn optimize_media(&self, id: NodeId, done: impl FnOnce(bool) + 'static) {
+        self.optimize_media_as(id, crate::optimize::Quality::PHONE, "Optimize Media", done);
+    }
+
+    /// Codes the movie or sound `id` again in `quality`, as
+    /// [`Self::optimize_media`] does, naming the change `name`.
+    fn optimize_media_as(
+        &self,
+        id: NodeId,
+        quality: crate::optimize::Quality,
+        name: &'static str,
+        done: impl FnOnce(bool) + 'static,
+    ) {
         let Some(Object {
             kind: ObjectKind::Media(media),
             ..
@@ -83,7 +157,7 @@ impl TextEditor {
             return;
         };
         let weak = self.downgrade();
-        crate::optimize::optimize(&media.clone(), move |optimized| {
+        crate::optimize::optimize_with(&media.clone(), quality, move |optimized| {
             let (Some(this), Some(optimized)) = (weak.upgrade(), optimized) else {
                 done(false);
                 return;
@@ -97,17 +171,72 @@ impl TextEditor {
                 done(false);
                 return;
             }
-            let mut replaced = false;
-            this.change_objects("Optimize Media", &[id], |object, _| {
+            let data = optimized.shared_data();
+            let kept = this.reduce_objects(name, &[id], |object| {
                 if let ObjectKind::Media(now) = &mut object.kind
-                    && let Some(new) = now.with_data(optimized.shared_data())
+                    && let Some(new) = now.with_data(data.clone())
                 {
                     *now = new;
-                    replaced = true;
+                    return true;
                 }
+                false
             });
+            let replaced = !kept.is_empty();
             done(replaced);
         });
+    }
+
+    /// Changes the objects `ids`, selected or not, as one change named
+    /// `name`, keeping the selection: `change` says whether it changed
+    /// one. Returns those it changed; a locked object is left as it is.
+    fn reduce_objects(
+        &self,
+        name: &str,
+        ids: &[NodeId],
+        mut change: impl FnMut(&mut Object) -> bool,
+    ) -> Vec<NodeId> {
+        if ids.is_empty() {
+            return Vec::new();
+        }
+        let selection = self.selection();
+        let depth = self.state.borrow().editor.recorded();
+        let mut changed = Vec::new();
+        let result = self.state.borrow_mut().editor.edit(name, |edit| {
+            for &id in ids {
+                let Some(before) = edit.document().objects().get(id).cloned() else {
+                    continue;
+                };
+                if before.locked {
+                    continue;
+                }
+                let mut object = before.clone();
+                if change(&mut object) {
+                    super::objects::refresh_contour(&mut object, &before);
+                    edit.replace_object(object)?;
+                    changed.push(id);
+                }
+            }
+            Ok(())
+        });
+        self.state.borrow_mut().typing = false;
+        match result {
+            Ok(()) if self.state.borrow().editor.recorded() > depth => {
+                {
+                    let mut state = self.state.borrow_mut();
+                    let action = state.next_action;
+                    state.next_action += 1;
+                    state.undo.push((selection, selection, action));
+                    state.redo.clear();
+                }
+                self.after_change(selection);
+                changed
+            }
+            Ok(()) => Vec::new(),
+            Err(error) => {
+                gtk::glib::g_warning!("desk", "cannot reduce: {error}");
+                Vec::new()
+            }
+        }
     }
 
     /// Optimizes the selected movie or sound, as the Movie tab does
@@ -116,6 +245,75 @@ impl TextEditor {
         match self.selected_objects()[..] {
             [id] => self.optimize_media(id, done),
             _ => done(false),
+        }
+    }
+
+    /// Whether the document has a picture, a movie or a sound, which
+    /// Reduce File Size could make smaller (W029).
+    pub fn has_media(&self) -> bool {
+        self.state
+            .borrow()
+            .editor
+            .document()
+            .objects()
+            .iter()
+            .any(holds_media)
+    }
+
+    /// Makes the pictures, movies and sounds of the document smaller, as
+    /// File > Reduce File Size of Pages 15.4 does (W029): pictures and
+    /// trimmed parts at once, as one change, and then each movie coded
+    /// again as its file is made. `done` is told how many objects were
+    /// made smaller, once the last movie is.
+    pub fn reduce_file_size(&self, reduction: Reduction, done: impl FnOnce(usize) + 'static) {
+        let (changing, movies): (Vec<NodeId>, Vec<NodeId>) = {
+            let state = self.state.borrow();
+            let objects = state.editor.document().objects();
+            let changing = objects
+                .iter()
+                .filter(|object| reduce_object(&mut (*object).clone(), reduction))
+                .map(|object| object.id)
+                .collect();
+            let movies = objects
+                .iter()
+                .filter(|object| {
+                    reduction.movies.is_some()
+                        && matches!(&object.kind, ObjectKind::Media(media)
+                            if !media.is_sound() && crate::optimize::optimizable(media))
+                })
+                .map(|object| object.id)
+                .collect();
+            (changing, movies)
+        };
+        // Each object counts once, trimmed and coded again too.
+        let reduced: std::rc::Rc<std::cell::RefCell<std::collections::HashSet<NodeId>>> =
+            std::rc::Rc::new(std::cell::RefCell::new(
+                self.reduce_objects("Reduce File Size", &changing, |object| {
+                    reduce_object(object, reduction)
+                })
+                .into_iter()
+                .collect(),
+            ));
+        let Some(quality) = reduction.movies.filter(|_| !movies.is_empty()) else {
+            done(reduced.borrow().len());
+            return;
+        };
+        // Told once every movie is made, or is left as it was.
+        let left = std::rc::Rc::new(std::cell::Cell::new(movies.len()));
+        let done = std::rc::Rc::new(std::cell::RefCell::new(Some(done)));
+        for id in movies {
+            let (reduced, left, done) = (reduced.clone(), left.clone(), done.clone());
+            self.optimize_media_as(id, quality, "Reduce File Size", move |replaced| {
+                if replaced {
+                    reduced.borrow_mut().insert(id);
+                }
+                left.set(left.get() - 1);
+                if left.get() == 0
+                    && let Some(done) = done.borrow_mut().take()
+                {
+                    done(reduced.borrow().len());
+                }
+            });
         }
     }
 
@@ -273,5 +471,72 @@ mod tests {
         assert_eq!(media_size(&movie, (500.0, 500.0)), MOVIE);
         // Narrower room shrinks it, keeping its proportions.
         assert_eq!(media_size(&movie, (160.0, 500.0)), (160.0, 120.0));
+    }
+
+    /// A wave sound of `rate` samples a second for ten seconds.
+    fn wave(rate: u32) -> Vec<u8> {
+        let mut out = b"RIFF\0\0\0\0WAVEfmt ".to_vec();
+        out.extend(16u32.to_le_bytes());
+        out.extend(1u16.to_le_bytes());
+        out.extend(1u16.to_le_bytes());
+        out.extend(rate.to_le_bytes());
+        out.extend((rate * 2).to_le_bytes());
+        out.extend(2u16.to_le_bytes());
+        out.extend(16u16.to_le_bytes());
+        let samples: Vec<u8> = (0..rate * 10)
+            .flat_map(|i| (i as u16).to_le_bytes())
+            .collect();
+        out.extend(b"data");
+        out.extend((samples.len() as u32).to_le_bytes());
+        out.extend(samples);
+        let size = (out.len() - 8) as u32;
+        out[4..8].copy_from_slice(&size.to_le_bytes());
+        out
+    }
+
+    #[test]
+    fn w029_reduce_file_size_takes_out_the_trimmed_parts() {
+        crate::with_gtk(|| {
+            let mut document = desk_model::Document::new_word_processing();
+            let view = crate::view::DocumentView::new();
+            let empty = TextEditor::new(&view, document.clone());
+            assert!(!empty.has_media());
+            let mut sound = Media::from_bytes(wave(1000)).unwrap();
+            sound.start = 2_000;
+            sound.stop = Some(5_000);
+            let before = sound.data().len();
+            let mut object = Object::new(
+                document.new_id(),
+                ObjectKind::Media(sound),
+                desk_model::Frame::from_pt(10.0, 20.0, SPEAKER, SPEAKER),
+            );
+            object.anchor = Anchor::Page(0);
+            let id = object.id;
+            document
+                .apply(desk_model::Op::InsertObject { index: 0, object })
+                .unwrap();
+            let view = crate::view::DocumentView::new();
+            let editor = TextEditor::new(&view, document);
+            assert!(editor.has_media());
+            let reduced = std::rc::Rc::new(std::cell::Cell::new(None));
+            let told = reduced.clone();
+            editor.reduce_file_size(
+                Reduction {
+                    images: true,
+                    trimmed: true,
+                    movies: None,
+                },
+                move |n| told.set(Some(n)),
+            );
+            assert_eq!(reduced.get(), Some(1));
+            let size =
+                |editor: &TextEditor| match &editor.document().objects().get(id).unwrap().kind {
+                    ObjectKind::Media(media) => media.data().len(),
+                    _ => 0,
+                };
+            assert!(size(&editor) < before / 2);
+            editor.undo();
+            assert_eq!(size(&editor), before);
+        });
     }
 }

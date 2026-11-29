@@ -102,6 +102,9 @@ pub struct Inspector {
     document_ligatures: compact::SwitchRow,
     /// Whether pages face each other (EST-11).
     facing_pages: compact::SwitchRow,
+    /// Whether the document has a body: a word processing document, or
+    /// off, a page layout document (W017).
+    document_body: compact::SwitchRow,
     tabs: Rc<TabStopsGroup>,
     layouts: Rc<LayoutGroups>,
     headers: Rc<crate::headers_pane::HeadersGroup>,
@@ -297,7 +300,14 @@ impl Inspector {
             .title(tr("Facing Pages"))
             .subtitle(tr("Left and right pages swap their margins, as in a book"))
             .build();
+        let document_body = compact::SwitchRow::builder()
+            .title(tr("Document Body"))
+            .subtitle(tr(
+                "Text that flows from page to page; off, a page layout document",
+            ))
+            .build();
         let document = compact::Group::builder().title(tr("Document")).build();
+        document.add(&document_body);
         document.add(&document_hyphenation);
         document.add(&document_ligatures);
         document.add(&facing_pages);
@@ -537,6 +547,7 @@ impl Inspector {
             document_hyphenation,
             document_ligatures,
             facing_pages,
+            document_body,
             tabs,
             layouts,
             headers,
@@ -607,6 +618,31 @@ impl Inspector {
                 }
             });
         }
+        // Document Body: off asks before the body goes, as Convert to
+        // Page Layout does; on makes a word processing document (W017).
+        let weak = Rc::downgrade(&this);
+        this.document_body.connect_active_notify(move |row| {
+            let Some(this) = weak.upgrade() else { return };
+            if this.updating.get() {
+                return;
+            }
+            let Some(editor) = (this.editor)() else {
+                return;
+            };
+            let wants_body = row.is_active();
+            if wants_body {
+                editor.convert_to_word_processing();
+            }
+            // The switch shows the document as it is: converted, or not
+            // yet, until the question of Convert to Page Layout is
+            // answered.
+            this.updating.set(true);
+            row.set_active(!editor.is_page_layout());
+            this.updating.set(false);
+            if !wants_body && editor.can_convert_to_page_layout() {
+                let _ = row.activate_action("win.convert-to-page-layout", None);
+            }
+        });
         let weak = Rc::downgrade(&this);
         let facing_editor = editor.clone();
         this.facing_pages.connect_active_notify(move |row| {
@@ -833,6 +869,13 @@ impl Inspector {
         if self.facing_pages.is_active() != format.setup.facing_pages {
             self.facing_pages.set_active(format.setup.facing_pages);
         }
+        let body = !format.setup.is_page_layout();
+        if self.document_body.is_active() != body {
+            self.document_body.set_active(body);
+        }
+        let convertible = (self.editor)()
+            .is_some_and(|e| e.can_convert_to_page_layout() || e.can_convert_to_word_processing());
+        self.document_body.set_visible(convertible);
         self.updating.set(false);
         self.tabs.show(paragraph);
         self.lists.show(format);

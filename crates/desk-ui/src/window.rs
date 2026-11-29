@@ -276,7 +276,7 @@ thread_local! {
 }
 
 /// The actions that need a document.
-const DOCUMENT_ACTIONS: [&str; 105] = [
+const DOCUMENT_ACTIONS: [&str; 107] = [
     "outline",
     "screen-view",
     "text-size",
@@ -298,6 +298,8 @@ const DOCUMENT_ACTIONS: [&str; 105] = [
     "save",
     "save-as",
     "save-as-template",
+    "convert-to-page-layout",
+    "reduce-file-size",
     "save-copy",
     "save-final",
     "export-pdf",
@@ -1821,6 +1823,15 @@ impl DocumentWindow {
             has_document && layout && has_templates && !visiting,
         );
         self.enable("finish-page-templates", has_document && visiting);
+        // A locked document is not made smaller (W027, W029).
+        self.enable("reduce-file-size", has_document && !locked);
+        // Convert to Page Layout, for a word processing document (W017).
+        self.enable(
+            "convert-to-page-layout",
+            editor
+                .as_ref()
+                .is_some_and(TextEditor::can_convert_to_page_layout),
+        );
         // The bar names the template of the page in sight, as Edit Page
         // Template: Blank of Pages 15.4.
         if let Some(name) = editor
@@ -1941,6 +1952,133 @@ impl DocumentWindow {
         let locked = self.editor().is_some_and(|e| e.is_locked());
         self.lock_banner.set_revealed(locked);
         formatting::set_state(&self.actions, "lock-document", locked.to_variant());
+    }
+
+    /// Asks before Convert to Page Layout, which takes the text of the
+    /// body away, as Pages 15.4 warns (W017).
+    fn ask_convert_to_page_layout(self: &Rc<Self>) {
+        let dialog = adw::AlertDialog::new(
+            Some(&tr("Convert to Page Layout?")),
+            Some(&tr(
+                "The text of the body and the objects in its lines are removed. Objects that move with the text stay where they are, fixed on their pages.",
+            )),
+        );
+        dialog.add_response("cancel", &tr("_Cancel"));
+        dialog.add_response("convert", &tr("_Convert"));
+        dialog.set_response_appearance("convert", adw::ResponseAppearance::Destructive);
+        dialog.set_default_response(Some("cancel"));
+        dialog.set_close_response("cancel");
+        let weak = Rc::downgrade(self);
+        dialog.connect_response(None, move |_, response| {
+            let Some(this) = weak.upgrade() else { return };
+            if response == "convert"
+                && let Some(editor) = this.editor()
+            {
+                editor.convert_to_page_layout();
+            }
+            this.refresh();
+            this.show_format();
+        });
+        dialog.present(Some(&self.window()));
+    }
+
+    /// Reduce File Size, as Pages 15.4 asks it (W029): what is made
+    /// smaller, or that the document has nothing to make smaller.
+    fn ask_reduce_file_size(self: &Rc<Self>) {
+        let Some(editor) = self.editor() else { return };
+        if !editor.has_media() {
+            let dialog = adw::AlertDialog::new(
+                Some(&tr("Nothing to Reduce")),
+                Some(&tr(
+                    "The document has no images, movies or audio whose file size can be reduced.",
+                )),
+            );
+            dialog.add_response("close", &tr("_OK"));
+            dialog.present(Some(&self.window()));
+            return;
+        }
+        let dialog = adw::AlertDialog::new(
+            Some(&tr("Reduce File Size")),
+            Some(&tr(
+                "Images, movies and audio are made smaller; Undo brings them back.",
+            )),
+        );
+        let list = gtk::ListBox::builder()
+            .selection_mode(gtk::SelectionMode::None)
+            .css_classes(["boxed-list"])
+            .build();
+        let images = adw::SwitchRow::builder()
+            .title(tr("Reduce Large _Images"))
+            .subtitle(tr("No larger than they show on the page"))
+            .use_underline(true)
+            .active(true)
+            .build();
+        list.append(&images);
+        let trimmed = adw::SwitchRow::builder()
+            .title(tr("Remove _Trimmed Portions of Movies and Audio"))
+            .use_underline(true)
+            .active(true)
+            .build();
+        list.append(&trimmed);
+        let qualities = gtk::StringList::new(&[]);
+        for label in [tr("Keep Current"), tr("HD 1080p"), tr("HD 720p")] {
+            qualities.append(&label);
+        }
+        let quality = adw::ComboRow::builder()
+            .title(tr("_Movie Quality"))
+            .use_underline(true)
+            .model(&qualities)
+            .build();
+        list.append(&quality);
+        let hevc = adw::SwitchRow::builder()
+            .title(tr("Convert to _HEVC When Possible"))
+            .subtitle(tr("Smaller movies, which older devices may not play"))
+            .use_underline(true)
+            .sensitive(false)
+            .build();
+        list.append(&hevc);
+        quality.connect_selected_notify({
+            let hevc = hevc.clone();
+            move |quality| hevc.set_sensitive(quality.selected() != 0)
+        });
+        dialog.set_extra_child(Some(&list));
+        dialog.add_response("cancel", &tr("_Cancel"));
+        dialog.add_response("reduce", &tr("_Reduce"));
+        dialog.set_response_appearance("reduce", adw::ResponseAppearance::Suggested);
+        dialog.set_default_response(Some("reduce"));
+        dialog.set_close_response("cancel");
+        let weak = Rc::downgrade(self);
+        dialog.connect_response(None, move |_, response| {
+            let Some(this) = weak.upgrade() else { return };
+            let Some(editor) = this.editor().filter(|_| response == "reduce") else {
+                return;
+            };
+            let largest = match quality.selected() {
+                1 => Some((1920.0, 1080.0)),
+                2 => Some((1280.0, 720.0)),
+                _ => None,
+            };
+            let reduction = crate::editing::Reduction {
+                images: images.is_active(),
+                trimmed: trimmed.is_active(),
+                movies: largest.map(|largest| crate::optimize::Quality {
+                    largest: Some(largest),
+                    hevc: hevc.is_active(),
+                }),
+            };
+            let weak = Rc::downgrade(&this);
+            editor.reduce_file_size(reduction, move |reduced| {
+                let Some(this) = weak.upgrade() else { return };
+                let message = if reduced == 0 {
+                    tr("Nothing could be made smaller")
+                } else {
+                    tr("File size reduced")
+                };
+                this.toasts.add_toast(adw::Toast::new(&message));
+                this.refresh();
+            });
+        });
+        dialog.present(Some(&self.window()));
     }
 
     /// Asks before Edit Page Templates, which changes every page of a
@@ -3808,7 +3946,7 @@ impl DocumentWindow {
     }
 
     fn add_actions(self: &Rc<Self>) {
-        let simple: [(&str, WindowAction); 22] = [
+        let simple: [(&str, WindowAction); 24] = [
             ("warnings", |this| this.show_warnings()),
             ("set-password", Self::choose_password),
             ("change-password", Self::choose_password),
@@ -3824,6 +3962,8 @@ impl DocumentWindow {
             ("save", |this| this.save(|_| {})),
             ("save-as", |this| this.save_as(|_| {})),
             ("save-as-template", Self::save_as_template),
+            ("convert-to-page-layout", Self::ask_convert_to_page_layout),
+            ("reduce-file-size", Self::ask_reduce_file_size),
             ("save-copy", Self::save_copy),
             ("save-final", Self::save_final),
             ("export-pdf", Self::export_pdf),
