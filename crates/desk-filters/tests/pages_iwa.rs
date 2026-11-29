@@ -936,13 +936,16 @@ fn w169_tables_have_the_look_of_their_styles() {
         bytes.extend(payload);
         bytes
     };
-    let cell = record(0x20, &1u32.to_le_bytes());
+    // The first cell of the last row names a style that only puts its
+    // text at the bottom, and keeps the fill of the body.
+    let mut cells = record(0x20, &2u32.to_le_bytes());
+    cells.extend(record(0x20, &1u32.to_le_bytes()));
     let tile = Writer::new().message(
         5,
         &Writer::new()
             .uint(1, 2)
-            .bytes(6, &cell)
-            .bytes(7, &[0xff, 0xff, 0, 0]),
+            .bytes(6, &cells)
+            .bytes(7, &[0, 0, 16, 0]),
     );
     let grid = Writer::new()
         .message(
@@ -992,8 +995,10 @@ fn w169_tables_have_the_look_of_their_styles() {
             table::LIST,
             Writer::new()
                 .uint(1, 4)
-                .message(3, &Writer::new().uint(1, 1).reference(4, 262)),
+                .message(3, &Writer::new().uint(1, 1).reference(4, 262))
+                .message(3, &Writer::new().uint(1, 2).reference(4, 263)),
         ),
+        (263, table::CELL_STYLE, cell_style(Writer::new().uint(8, 2))),
         (
             260,
             table::CELL_STYLE,
@@ -1025,7 +1030,34 @@ fn w169_tables_have_the_look_of_their_styles() {
         (
             290,
             table::GRID_LINES,
-            Writer::new().message(6, &Writer::new().reference(1, 291)),
+            Writer::new()
+                .message(6, &Writer::new().reference(1, 291))
+                // No line left of the second column, and a line right of
+                // the first.
+                .message(4, &Writer::new().reference(1, 292))
+                .message(5, &Writer::new().reference(1, 293)),
+        ),
+        (
+            292,
+            table::GRID_LINE,
+            Writer::new().uint(1, 1).message(
+                2,
+                &Writer::new()
+                    .uint(1, 0)
+                    .uint(2, 3)
+                    .message(3, &Writer::new().float(2, 0.0)),
+            ),
+        ),
+        (
+            293,
+            table::GRID_LINE,
+            Writer::new().uint(1, 0).message(
+                2,
+                &Writer::new()
+                    .uint(1, 0)
+                    .uint(2, 3)
+                    .message(3, &Writer::new().float(2, 2.0)),
+            ),
         ),
         (
             291,
@@ -1054,4 +1086,8 @@ fn w169_tables_have_the_look_of_their_styles() {
     assert_eq!(last.v_align, VAlign::Middle);
     assert_eq!(table.h_border(1, 1).map(|b| b.width), Some(3000));
     assert_eq!(table.h_border(2, 0), None);
+    assert_eq!(table.v_border(0, 1).map(|b| b.width), Some(2000));
+    let first = &table.cell(2, 0).style;
+    assert_eq!(first.fill, None);
+    assert_eq!(first.v_align, VAlign::Bottom);
 }

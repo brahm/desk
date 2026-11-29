@@ -84,6 +84,16 @@ type List<'a> = HashMap<u32, Entry<'a>>;
 /// The cell style and the paragraph style that a cell names.
 type Styles = (Option<u64>, Option<u64>);
 
+/// The styles a look is read from: those that a cell names, and those
+/// of its part of the table.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+struct Looks {
+    cell: Option<u64>,
+    paragraph: Option<u64>,
+    part_cell: Option<u64>,
+    part_paragraph: Option<u64>,
+}
+
 /// An entry of a list.
 enum Entry<'a> {
     Text(String),
@@ -464,7 +474,6 @@ impl<'a> Reader<'a> {
         Some(table)
     }
 
-    /// What a cell holds, from its record.
     /// A style and its parents, its own first, when they are of `kind`.
     fn chain(&self, id: Option<u64>, kind: u32) -> Vec<Message<'a>> {
         let archive: &'a crate::iwa::archive::Archive = self.archive;
@@ -485,38 +494,55 @@ impl<'a> Reader<'a> {
         chain
     }
 
-    /// The look of a cell, from its cell style and its paragraph style.
-    fn cell_look(&self, cell: Option<u64>, paragraph: Option<u64>) -> CellLook {
+    /// The look of a cell, from its cell style and its paragraph style,
+    /// then those of its part of the table for what they leave out.
+    fn cell_look(&self, ids: Looks) -> CellLook {
         let mut look = CellLook::default();
-        for style in self.chain(cell, table::CELL_STYLE) {
+        let cells = [ids.cell, ids.part_cell]
+            .into_iter()
+            .flat_map(|id| self.chain(id, table::CELL_STYLE));
+        // Each side of the padding from the first style that gives it.
+        let mut sides: [Option<f64>; 4] = [None; 4];
+        for style in cells {
             let Some(props) = style.message(11) else {
                 continue;
             };
             if let Some(fill) = props.message(1) {
-                look.cell.0.push(("fill".to_owned(), self.fill(fill)));
+                // A fill that cannot be read leaves that of the parent.
+                let fill = self.fill(fill);
+                if fill != Value::Null {
+                    look.cell.0.push(("fill".to_owned(), fill));
+                }
             }
             if let Some(align) = props.uint(8).filter(|a| *a <= 2) {
                 let value = Value::Number(align as f64);
                 look.layout.0.push(("verticalAlignment".to_owned(), value));
             }
             if let Some(padding) = props.message(9) {
-                let side = |n| {
-                    padding
-                        .float(n)
-                        .map(f64::from)
-                        .filter(|v| v.is_finite() && *v >= 0.0)
-                        .unwrap_or(0.0)
-                };
-                let value = Value::Padding {
-                    left: side(1),
-                    top: side(2),
-                    right: side(3),
-                    bottom: side(4),
-                };
-                look.layout.0.push(("padding".to_owned(), value));
+                for (n, side) in (1..).zip(sides.iter_mut()) {
+                    if side.is_none() {
+                        *side = padding
+                            .float(n)
+                            .map(f64::from)
+                            .filter(|v| v.is_finite() && *v >= 0.0);
+                    }
+                }
             }
         }
-        for style in self.chain(paragraph, super::kind::PARAGRAPH_STYLE) {
+        if sides.iter().any(Option::is_some) {
+            let [left, top, right, bottom] = sides.map(|s| s.unwrap_or(0.0));
+            let value = Value::Padding {
+                left,
+                top,
+                right,
+                bottom,
+            };
+            look.layout.0.push(("padding".to_owned(), value));
+        }
+        let paragraphs = [ids.paragraph, ids.part_paragraph]
+            .into_iter()
+            .flat_map(|id| self.chain(id, super::kind::PARAGRAPH_STYLE));
+        for style in paragraphs {
             if let Some(character) = style.message(11) {
                 super::character_properties(character, &mut look.text.0);
             }
@@ -542,14 +568,14 @@ impl<'a> Reader<'a> {
         table: &mut Table,
     ) {
         let (rows, cols) = (table.rows(), table.cols());
-        // Each pair of styles is read once.
-        let mut seen: HashMap<Styles, usize> = HashMap::new();
-        let mut index_of = |ids: Styles, table: &mut Table| -> Option<usize> {
-            if ids == (None, None) {
+        // Each set of styles is read once.
+        let mut seen: HashMap<Looks, usize> = HashMap::new();
+        let mut index_of = |ids: Looks, table: &mut Table| -> Option<usize> {
+            if ids == Looks::default() {
                 return None;
             }
             Some(*seen.entry(ids).or_insert_with(|| {
-                table.looks.push(self.cell_look(ids.0, ids.1));
+                table.looks.push(self.cell_look(ids));
                 table.looks.len() - 1
             }))
         };
@@ -557,8 +583,13 @@ impl<'a> Reader<'a> {
         // body.
         let parts = [(19, 25), (20, 26), (21, 27), (18, 24)]
             .map(|(cell, paragraph)| (model.reference(cell), model.reference(paragraph)));
-        for (i, ids) in parts.iter().enumerate() {
-            let look = index_of(*ids, table);
+        for (i, (cell, paragraph)) in parts.iter().enumerate() {
+            let ids = Looks {
+                cell: *cell,
+                paragraph: *paragraph,
+                ..Looks::default()
+            };
+            let look = index_of(ids, table);
             if let Some(part) = table.part_looks.get_mut(i) {
                 *part = look;
             }
@@ -582,9 +613,15 @@ impl<'a> Reader<'a> {
             for c in 0..cols {
                 let part = parts.get(part_of(r, c)).copied().unwrap_or_default();
                 let look = match styled.get(&(r, c)) {
-                    // What the cell does not name, its part gives.
+                    // What the cell's styles leave out, its part gives.
                     Some((cell, paragraph)) => {
-                        index_of((cell.or(part.0), paragraph.or(part.1)), table)
+                        let ids = Looks {
+                            cell: *cell,
+                            paragraph: *paragraph,
+                            part_cell: part.0,
+                            part_paragraph: part.1,
+                        };
+                        index_of(ids, table)
                     }
                     None => table.part_looks.get(part_of(r, c)).copied().flatten(),
                 };
@@ -614,24 +651,38 @@ impl<'a> Reader<'a> {
         let (rows, cols) = (table.rows() as usize, table.cols() as usize);
         let mut h_lines: Vec<Option<Stroke>> = vec![None; (rows + 1) * cols];
         let mut v_lines: Vec<Option<Stroke>> = vec![None; rows * (cols + 1)];
-        let mut work = rows * cols * LINE_WORK;
+        // Each line, segment and cell visited takes one step.
+        let mut work = (rows * cols).saturating_mul(LINE_WORK).max(LINE_WORK);
         // Left of the columns and above the rows first; then right of
         // the columns and below the rows, where those leave no line.
-        for (field, down, after) in [
+        'sides: for (field, down, after) in [
             (4, true, false),
             (6, false, false),
             (5, true, true),
             (7, false, true),
         ] {
+            let (along, across) = if down { (rows, cols) } else { (cols, rows) };
             for line_id in grid.messages(field).filter_map(|m| m.reference(1)) {
+                if work == 0 {
+                    break 'sides;
+                }
+                work -= 1;
                 let Some(line) = self.archive.get_of(line_id, table::GRID_LINE) else {
                     continue;
                 };
-                let Some(at) = line.uint(1).and_then(|a| usize::try_from(a).ok()) else {
+                let Some(at) = line
+                    .uint(1)
+                    .and_then(|a| usize::try_from(a).ok())
+                    .and_then(|a| a.checked_add(usize::from(after)))
+                    .filter(|a| *a <= across)
+                else {
                     continue;
                 };
-                let at = at + usize::from(after);
                 for segment in line.messages(2) {
+                    if work == 0 {
+                        break 'sides;
+                    }
+                    work -= 1;
                     let (Some(start), Some(length)) = (segment.uint(1), segment.uint(2)) else {
                         continue;
                     };
@@ -643,17 +694,13 @@ impl<'a> Reader<'a> {
                         },
                         _ => continue,
                     };
-                    let (along, across) = if down { (rows, cols) } else { (cols, rows) };
-                    if at > across {
-                        continue;
-                    }
                     let start = usize::try_from(start).unwrap_or(usize::MAX).min(along);
                     let end = start
                         .saturating_add(usize::try_from(length).unwrap_or(usize::MAX))
                         .min(along);
                     for k in start..end {
                         if work == 0 {
-                            return Self::set_lines(table, h_lines, v_lines);
+                            break 'sides;
                         }
                         work -= 1;
                         let slot = if down {
@@ -661,8 +708,13 @@ impl<'a> Reader<'a> {
                         } else {
                             h_lines.get_mut(at * cols + k)
                         };
+                        // A side that draws no line leaves the place to
+                        // the other side.
+                        let free = |s: &Option<Stroke>| {
+                            s.as_ref().is_none_or(|s| s.pattern == StrokePattern::Empty)
+                        };
                         if let Some(slot) = slot
-                            && (!after || slot.is_none())
+                            && (!after || free(slot))
                         {
                             *slot = Some(stroke.clone());
                         }
@@ -670,15 +722,11 @@ impl<'a> Reader<'a> {
                 }
             }
         }
-        Self::set_lines(table, h_lines, v_lines);
-    }
-
-    /// Puts its lines on a table.
-    fn set_lines(table: &mut Table, h_lines: Vec<Option<Stroke>>, v_lines: Vec<Option<Stroke>>) {
         table.h_lines = h_lines;
         table.v_lines = v_lines;
     }
 
+    /// What a cell holds, from its record.
     fn content(
         &mut self,
         record: &Record,
