@@ -1091,3 +1091,61 @@ fn w169_tables_have_the_look_of_their_styles() {
     assert_eq!(first.fill, None);
     assert_eq!(first.v_align, VAlign::Bottom);
 }
+
+#[test]
+fn w169_3d_objects_are_read_with_their_file() {
+    use desk_model::ObjectKind;
+    // An object of a kind the reader does not know, placed on the page,
+    // that keeps a USDZ file of the package (B-088).
+    let usdz = std::fs::read(format!(
+        "{}/../desk-3d/tests/data/cube-usdc.usdz",
+        env!("CARGO_MANIFEST_DIR")
+    ))
+    .unwrap();
+    let metadata = Writer::new().message(
+        4,
+        &Writer::new()
+            .uint(1, 77)
+            .string(3, "cube.usdz")
+            .string(4, "cube-77.usdz"),
+    );
+    let bytes = write_archive(&[
+        (
+            1,
+            kind::DOCUMENT,
+            Writer::new().reference(4, 10).reference(3, 30),
+        ),
+        (2, 11006, metadata),
+        (10, kind::TEXT, Writer::new().string(3, "Body")),
+        (
+            30,
+            kind::PAGE_GROUP,
+            Writer::new().message(
+                1,
+                &Writer::new()
+                    .uint(1, 0)
+                    .message(4, &Writer::new().reference(1, 50)),
+            ),
+        ),
+        (
+            50,
+            9_999,
+            Writer::new()
+                .message(1, &placement(100.0, 120.0, 200.0, 150.0))
+                .message(3, &Writer::new().message(5, &Writer::new().uint(1, 77))),
+        ),
+    ]);
+    let document = read_pages(&flat_file(&[
+        ("Index/Document.iwa", bytes),
+        ("Data/cube-77.usdz", usdz),
+    ]))
+    .unwrap();
+    let objects = document.objects();
+    let object = objects.iter().next().unwrap();
+    assert!(
+        matches!(object.kind, ObjectKind::Model(_)),
+        "{:?}",
+        object.kind
+    );
+    assert_eq!(object.frame.width, Length::from_pt(200.0));
+}
