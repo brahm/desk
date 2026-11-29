@@ -5723,6 +5723,9 @@ fn copy_name(name: &str) -> String {
 /// A new document from a template of the gallery, in the Default Font of
 /// the preferences when it is set (PXV-03).
 fn from_template(target: &str) -> Document {
+    if let Some(envelope) = crate::templates::stationery(target) {
+        return envelope;
+    }
     let mut document = match target {
         "layout" => Document::new_page_layout(),
         _ => Document::new_word_processing(),

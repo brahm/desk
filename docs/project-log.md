@@ -3852,6 +3852,24 @@ paragraph, and objects on a second page.
   chooser, placeholders and Edit Page Templates.
 - Nothing was moved to another phase.
 
+### 29 November: envelopes and placeholders (step 7 of W5)
+
+- The template chooser has Stationery, between Basic and My Templates,
+  with two envelopes, Classic and Modern (W035, W018). They are Desk's
+  own designs; Pages 15.4 has six, whose art is Apple's and stays out
+  (D-011).
+- *How:* an envelope is a page layout document of the size the region
+  uses: DL, 220 by 110 mm, or No. 10, 9.5 by 4.125 in, in the United
+  States, Canada and the Americas that use it, from the region of the
+  locale. The sender and the recipient are text boxes that are text
+  placeholders; Modern adds a band in the accent colour.
+- A click on a text placeholder selects all its text, so that typing
+  replaces it, as in Pages (INT-04). Any object can be made a
+  placeholder from the Page Templates pane, in a word processing
+  document too (W024).
+- Still to come in step 7: Edit Page Templates (B-078).
+- Nothing was moved to another phase.
+
 ## Decisions, with their reasons and consequences
 
 Ids `D-nnn` and `R-nnn` are those of [decisions.md](decisions.md).
