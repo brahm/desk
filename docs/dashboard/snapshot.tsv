@@ -52,7 +52,7 @@ backlog	B-048	done
 backlog	B-049	done
 backlog	B-050	open
 backlog	B-051	open
-backlog	B-052	open
+backlog	B-052	done
 backlog	B-053	done
 backlog	B-054	open
 backlog	B-055	open
@@ -75,13 +75,13 @@ backlog	B-071	done
 backlog	B-072	done
 backlog	B-073	done
 backlog	B-074	done
-backlog	B-075	open
-backlog	B-076	open
+backlog	B-075	done
+backlog	B-076	done
 backlog	B-077	done
 backlog	B-078	done
 backlog	B-079	open
 backlog	B-080	open
-backlog	B-081	open
+backlog	B-081	done
 backlog	B-082	open
 backlog	B-083	open
 backlog	B-084	open
@@ -650,7 +650,7 @@ feature	W163	partial
 feature	W164	out
 feature	W165	out
 feature	W166	done
-feature	W167	partial
+feature	W167	done
 feature	W168	done
 feature	W169	missing
 feature	W170	partial
