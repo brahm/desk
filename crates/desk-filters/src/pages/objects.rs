@@ -926,6 +926,22 @@ fn comment_object(
     Ok(())
 }
 
+/// Whether the engine reads a formula and has each function it calls.
+fn computable(formula: &str) -> bool {
+    use desk_formula::Expr;
+    fn known(expr: &Expr) -> bool {
+        match expr {
+            Expr::Call(name, args) => {
+                desk_formula::function(name).is_some() && args.iter().all(known)
+            }
+            Expr::Unary(_, e) => known(e),
+            Expr::Binary(_, a, b) => known(a) && known(b),
+            _ => true,
+        }
+    }
+    desk_formula::Formula::parse(formula).is_ok_and(|f| known(&f.expr))
+}
+
 /// A table of Pages '09 as a table of the model: its grid, the sizes of
 /// its rows and columns, its headers and footers, what its cells hold, its
 /// merged cells (B-048, TAB-01), and its look (B-049): the fills of its
@@ -953,7 +969,15 @@ fn table_of(source: &iwork::Table) -> desk_model::Table {
             iwork::CellContent::Number(n) => Content::Number(Num(*n)),
             iwork::CellContent::Date(d) => Content::Date(Num(*d)),
             iwork::CellContent::Duration(d) => Content::Duration(Num(*d)),
-            iwork::CellContent::Formula(f) => Content::Formula(f.clone()),
+            iwork::CellContent::Formula(f) => match (computable(f), &cell.value) {
+                // A formula of a function the engine does not have keeps
+                // the value Pages showed (W169).
+                (false, iwork::CellContent::Number(n)) => Content::Number(Num(*n)),
+                (false, iwork::CellContent::Date(d)) => Content::Date(Num(*d)),
+                (false, iwork::CellContent::Duration(d)) => Content::Duration(Num(*d)),
+                (false, iwork::CellContent::Text(text)) => Content::Text(text.clone()),
+                _ => Content::Formula(f.clone()),
+            },
         };
         table.set_content(cell.row, cell.col, content);
     }
@@ -1347,5 +1371,33 @@ mod tests {
         let outline = traced_outline(traced, (200.0, 100.0), whole, shown).unwrap();
         assert_eq!(&*outline, &[(0, 0), (10_000, 0), (0, 10_000)]);
         assert!(traced_outline("M 0 0 L 1 1", (0.0, 1.0), whole, whole).is_none());
+    }
+
+    #[test]
+    fn a_formula_of_an_unknown_function_keeps_its_value() {
+        assert!(computable("=SUM(A1:B1)*2"));
+        assert!(!computable("=STOCK(\"AAPL\",0)"));
+        assert!(!computable("=SUM(STOCK(\"AAPL\",0))"));
+        let cell = |content, value| iwork::TableCell {
+            content,
+            value,
+            rows: 1,
+            cols: 1,
+            ..iwork::TableCell::default()
+        };
+        let source = iwork::Table {
+            widths: vec![50.0],
+            heights: vec![20.0],
+            cells: vec![cell(
+                iwork::CellContent::Formula("=STOCK(\"AAPL\",0)".into()),
+                iwork::CellContent::Number(3.0),
+            )],
+            ..iwork::Table::default()
+        };
+        let table = table_of(&source);
+        assert_eq!(
+            table.cell(0, 0).content,
+            desk_model::table::Content::Number(desk_model::table::Num(3.0))
+        );
     }
 }

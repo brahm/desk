@@ -319,7 +319,8 @@ impl<'a> Reader<'a> {
         // Each tile once.
         tiles.sort_unstable();
         tiles.dedup_by_key(|(number, _)| *number);
-        let mut cells: HashMap<(u32, u32), CellContent> = HashMap::new();
+        // What each cell holds, and what a formula showed.
+        let mut cells: HashMap<(u32, u32), (CellContent, CellContent)> = HashMap::new();
         let mut formulas = 0;
         for (number, id) in tiles {
             if self.budget == 0 {
@@ -371,13 +372,15 @@ impl<'a> Reader<'a> {
                         Some(Entry::Formula(f)) => super::formulas::formula(*f, r, *c),
                         _ => None,
                     });
+                    let shown = self.content(&record, &texts, &rich);
                     if let Some(formula) = formula {
-                        cells.insert((r, *c), CellContent::Formula(formula));
+                        let value = shown.unwrap_or_default();
+                        cells.insert((r, *c), (CellContent::Formula(formula), value));
                         continue;
                     }
                     formulas += usize::from(record.formula.is_some());
-                    if let Some(content) = self.content(&record, &texts, &rich) {
-                        cells.insert((r, *c), content);
+                    if let Some(content) = shown {
+                        cells.insert((r, *c), (content, CellContent::Empty));
                     }
                 }
             }
@@ -387,10 +390,11 @@ impl<'a> Reader<'a> {
         }
         let mut cells: Vec<TableCell> = cells
             .into_iter()
-            .map(|((row, col), content)| TableCell {
+            .map(|((row, col), (content, value))| TableCell {
                 row,
                 col,
                 content,
+                value,
                 rows: 1,
                 cols: 1,
             })

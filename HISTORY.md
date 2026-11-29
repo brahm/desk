@@ -69,7 +69,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 * Added: in the documents of the current Pages, objects have the fill,
   line, opacity and shadow of their styles (#311).
 * Added: in the documents of the current Pages, Desk Writer reads the
-  formulas of the cells of tables.
+  formulas of the cells of tables (#312).
 * Added: what Pages 15.4 does when it exports, prints, takes a password
   or saves a template, seen on the Mac for the plan of W5 (#287).
 

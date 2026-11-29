@@ -48,45 +48,92 @@ fn coordinate(message: Option<Message<'_>>, at: u32) -> Option<(u32, bool)> {
     Some((u32::try_from(index).ok()?, absolute))
 }
 
+/// How tightly a part of a formula binds, as the engine reads it: a part
+/// that binds less than the operator around it is put in parentheses.
+mod bind {
+    /// `= <> < <= > >=`.
+    pub const COMPARE: u8 = 1;
+    /// `&`.
+    pub const CONCAT: u8 = 2;
+    /// `+ -`.
+    pub const ADD: u8 = 3;
+    /// `* /`.
+    pub const MULTIPLY: u8 = 4;
+    /// `^`.
+    pub const POWER: u8 = 5;
+    /// A minus or plus sign.
+    pub const SIGN: u8 = 6;
+    /// A percent.
+    pub const PERCENT: u8 = 7;
+    /// A range of two references.
+    pub const RANGE: u8 = 8;
+    /// A value, a reference, a function or parentheses.
+    pub const ATOM: u8 = 9;
+}
+
+/// A part in parentheses when it binds less than `at least`.
+fn wrapped((text, binds): (String, u8), at_least: u8) -> String {
+    if binds < at_least {
+        format!("({text})")
+    } else {
+        text
+    }
+}
+
 /// The text of a formula, with its `=`, for the cell at `row` and
-/// `column`; none when a token is not known.
+/// `column`; none when a token is not known, when the formula names
+/// another table or a cell beyond the last, or when it is longer than
+/// [`MAX_TOKENS`].
 pub(super) fn formula(message: Message<'_>, row: u32, column: u32) -> Option<String> {
-    let mut stack: Vec<String> = Vec::new();
+    // Each part with how tightly it binds.
+    let mut stack: Vec<(String, u8)> = Vec::new();
     let tokens = message.message(1)?;
-    for token in tokens.messages(1).take(MAX_TOKENS) {
+    let mut count = 0;
+    for token in tokens.messages(1) {
+        count += 1;
+        if count > MAX_TOKENS {
+            return None;
+        }
         let kind = token.uint(1)?;
         match kind {
-            1..=12 | 29 | 45 => {
+            1..=12 => {
                 let b = stack.pop()?;
                 let a = stack.pop()?;
-                let op = match kind {
-                    1 => "+",
-                    2 => "-",
-                    3 => "*",
-                    4 => "/",
-                    5 => "^",
-                    6 => "&",
-                    7 => ">",
-                    8 => ">=",
-                    9 => "<",
-                    10 => "<=",
-                    11 => "=",
-                    12 => "<>",
-                    _ => ":",
+                let (op, binds) = match kind {
+                    1 => ("+", bind::ADD),
+                    2 => ("-", bind::ADD),
+                    3 => ("*", bind::MULTIPLY),
+                    4 => ("/", bind::MULTIPLY),
+                    5 => ("^", bind::POWER),
+                    6 => ("&", bind::CONCAT),
+                    7 => (">", bind::COMPARE),
+                    8 => (">=", bind::COMPARE),
+                    9 => ("<", bind::COMPARE),
+                    10 => ("<=", bind::COMPARE),
+                    11 => ("=", bind::COMPARE),
+                    _ => ("<>", bind::COMPARE),
                 };
-                stack.push(format!("{a}{op}{b}"));
+                // From left to right: the right part binds more.
+                let text = format!("{}{op}{}", wrapped(a, binds), wrapped(b, binds + 1));
+                stack.push((text, binds));
             }
-            13 => {
+            29 | 45 => {
+                let b = stack.pop()?;
                 let a = stack.pop()?;
-                stack.push(format!("-{a}"));
+                // Only references make a range.
+                if a.1 != bind::ATOM || b.1 != bind::ATOM {
+                    return None;
+                }
+                stack.push((format!("{}:{}", a.0, b.0), bind::RANGE));
             }
-            14 => {
+            13 | 14 => {
                 let a = stack.pop()?;
-                stack.push(format!("+{a}"));
+                let sign = if kind == 13 { "-" } else { "+" };
+                stack.push((format!("{sign}{}", wrapped(a, bind::SIGN)), bind::SIGN));
             }
             15 => {
                 let a = stack.pop()?;
-                stack.push(format!("{a}%"));
+                stack.push((format!("{}%", wrapped(a, bind::PERCENT)), bind::PERCENT));
             }
             16 => {
                 let number = u32::try_from(token.uint(2)?).ok()?;
@@ -96,43 +143,67 @@ pub(super) fn formula(message: Message<'_>, row: u32, column: u32) -> Option<Str
                     .and_then(|i| FUNCTIONS.get(i))?
                     .1;
                 let count = usize::try_from(token.uint(3)?).ok()?;
-                let args = stack.split_off(stack.len().checked_sub(count)?);
-                stack.push(format!("{name}({})", args.join(",")));
+                let args: Vec<String> = stack
+                    .split_off(stack.len().checked_sub(count)?)
+                    .into_iter()
+                    .map(|(text, _)| text)
+                    .collect();
+                let text = match (name, args.as_slice()) {
+                    // The engine reads them as values.
+                    ("TRUE" | "FALSE", []) => name.to_owned(),
+                    _ => format!("{name}({})", args.join(",")),
+                };
+                stack.push((text, bind::ATOM));
             }
             17 => {
                 let value = token.double(4).filter(|v| v.is_finite())?;
-                stack.push(value.to_string());
+                let binds = if value < 0.0 { bind::SIGN } else { bind::ATOM };
+                stack.push((value.to_string(), binds));
             }
-            18 => stack.push(if token.bool(5)? { "TRUE" } else { "FALSE" }.into()),
+            18 => stack.push((
+                if token.bool(5)? { "TRUE" } else { "FALSE" }.into(),
+                bind::ATOM,
+            )),
             19 => {
                 let text = token.string(6)?;
-                stack.push(format!("\"{}\"", text.replace('"', "\"\"")));
+                stack.push((format!("\"{}\"", text.replace('"', "\"\"")), bind::ATOM));
             }
-            22 | 23 => stack.push(String::new()),
+            22 | 23 => stack.push((String::new(), bind::ATOM)),
             25 => {
                 let count = usize::try_from(token.uint(13)?).ok()?;
-                let args = stack.split_off(stack.len().checked_sub(count)?);
-                stack.push(format!("({})", args.join(",")));
+                let args: Vec<String> = stack
+                    .split_off(stack.len().checked_sub(count)?)
+                    .into_iter()
+                    .map(|(text, _)| text)
+                    .collect();
+                stack.push((format!("({})", args.join(",")), bind::ATOM));
             }
             // Separators and the bounds of arguments.
             32..=35 => {}
             36 => {
+                // A cell of another table (its UUID, 28) is not read.
+                if token.message(28).is_some() {
+                    return None;
+                }
                 let (col, col_abs) = coordinate(token.message(26), column)?;
                 let (r, row_abs) = coordinate(token.message(27), row)?;
                 let dollar = |abs: bool| if abs { "$" } else { "" };
-                stack.push(format!(
-                    "{}{}{}{}",
-                    dollar(col_abs),
-                    column_name(col),
-                    dollar(row_abs),
-                    r + 1
+                stack.push((
+                    format!(
+                        "{}{}{}{}",
+                        dollar(col_abs),
+                        column_name(col),
+                        dollar(row_abs),
+                        r.checked_add(1)?
+                    ),
+                    bind::ATOM,
                 ));
             }
             _ => return None,
         }
     }
     match stack.as_slice() {
-        [only] => Some(format!("={only}")),
+        [(only, _)] => Some(format!("={only}")),
         _ => None,
     }
 }
@@ -152,7 +223,7 @@ const FUNCTIONS: &[(u32, &str)] = &[
     (11, "ATAN"),
     (12, "ATAN2"),
     (13, "ATANH"),
-    (14, "AVERAGEDEV"),
+    (14, "AVEDEV"),
     (15, "AVERAGE"),
     (16, "AVERAGEA"),
     (17, "CEILING"),
@@ -248,7 +319,7 @@ const FUNCTIONS: &[(u32, &str)] = &[
     (107, "POWER"),
     (108, "PPMT"),
     (109, "PRICE"),
-    (110, "PRICEDIST"),
+    (110, "PRICEDISC"),
     (111, "PRICEMAT"),
     (112, "PROB"),
     (113, "PRODUCT"),
@@ -261,7 +332,7 @@ const FUNCTIONS: &[(u32, &str)] = &[
     (120, "RANK"),
     (121, "RATE"),
     (122, "REPLACE"),
-    (123, "REPEAT"),
+    (123, "REPT"),
     (124, "RIGHT"),
     (125, "ROMAN"),
     (126, "ROUND"),
@@ -314,7 +385,7 @@ const FUNCTIONS: &[(u32, &str)] = &[
     (189, "NORMINV"),
     (190, "NORMSINV"),
     (191, "YIELD"),
-    (192, "YIELDDIST"),
+    (192, "YIELDDISC"),
     (193, "YIELDMAT"),
     (194, "BONDDURATION"),
     (195, "BONDMDURATION"),
@@ -474,7 +545,7 @@ mod tests {
             Writer::new().uint(1, 16).uint(2, 168).uint(3, 1),
         ];
         assert_eq!(read(&sum, 0, 2).as_deref(), Some("=SUM(A1:B1)"));
-        // $A$1+2*"x" with a percent.
+        // $A$1+(2*"x")%: the percent is of the product.
         let mixed = [
             reference(0, 0, true),
             Writer::new().uint(1, 17).double(4, 2.0),
@@ -483,7 +554,7 @@ mod tests {
             Writer::new().uint(1, 15),
             Writer::new().uint(1, 1),
         ];
-        assert_eq!(read(&mixed, 4, 4).as_deref(), Some("=$A$1+2*\"x\"\"\"%"));
+        assert_eq!(read(&mixed, 4, 4).as_deref(), Some("=$A$1+(2*\"x\"\"\")%"));
         assert_eq!(column_name(27), "AB");
     }
 
@@ -500,5 +571,30 @@ mod tests {
             Writer::new().uint(1, 17).double(4, 2.0),
         ];
         assert_eq!(read(&two, 0, 0), None);
+        // A cell of another table, and a row beyond the last.
+        let other = [reference(0, 0, true).message(28, &Writer::new().uint(1, 7))];
+        assert_eq!(read(&other, 0, 0), None);
+        assert_eq!(read(&[reference(0, i64::from(u32::MAX), true)], 0, 0), None);
+        // Longer than is read.
+        let long = vec![Writer::new().uint(1, 32); MAX_TOKENS + 1];
+        assert_eq!(read(&long, 0, 0), None);
+    }
+
+    #[test]
+    fn parentheses_keep_the_order_of_the_tokens() {
+        let number = |v: f64| Writer::new().uint(1, 17).double(4, v);
+        let op = |k: u64| Writer::new().uint(1, k);
+        // (1+2)*3, 1-(2-3), -(2^2) and 2^3^4 read left to right.
+        let product = [number(1.0), number(2.0), op(1), number(3.0), op(3)];
+        assert_eq!(read(&product, 0, 0).as_deref(), Some("=(1+2)*3"));
+        let minus = [number(1.0), number(2.0), number(3.0), op(2), op(2)];
+        assert_eq!(read(&minus, 0, 0).as_deref(), Some("=1-(2-3)"));
+        let sign = [number(2.0), number(2.0), op(5), op(13)];
+        assert_eq!(read(&sign, 0, 0).as_deref(), Some("=-(2^2)"));
+        let power = [number(2.0), number(3.0), op(5), number(4.0), op(5)];
+        assert_eq!(read(&power, 0, 0).as_deref(), Some("=2^3^4"));
+        // TRUE() is the value TRUE.
+        let truth = [Writer::new().uint(1, 16).uint(2, 156).uint(3, 0)];
+        assert_eq!(read(&truth, 0, 0).as_deref(), Some("=TRUE"));
     }
 }
