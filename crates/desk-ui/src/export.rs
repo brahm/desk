@@ -353,12 +353,21 @@ fn ask_cover(window: &gtk::Window, folder: Option<&Path>, chosen: impl FnOnce(Ve
     if let Some(folder) = folder {
         dialog.set_initial_folder(Some(&gio::File::for_path(folder)));
     }
+    let parent = window.clone();
     dialog.open(Some(window), gio::Cancellable::NONE, move |result| {
         let Some(path) = result.ok().and_then(|file| file.path()) else {
             return;
         };
-        if let Ok(bytes) = std::fs::read(&path) {
-            chosen(bytes);
+        match std::fs::read(&path) {
+            Ok(bytes) => chosen(bytes),
+            Err(error) => {
+                let alert = adw::AlertDialog::new(
+                    Some(&tr("The Cover Could Not Be Read")),
+                    Some(&error.to_string()),
+                );
+                alert.add_response("close", &tr("_Close"));
+                alert.present(Some(&parent));
+            }
         }
     });
 }
@@ -487,6 +496,7 @@ pub fn epub_bytes(
 ) -> Result<Vec<u8>, String> {
     with_pictures(editor, |document, pictures, layout| {
         let mut system = desk_text::TextSystem::new();
+        let mut page_sizes = Vec::new();
         let pages: Vec<Vec<u8>> = if settings.fixed || settings.first_page_cover {
             // The pages as they show, without the marks of changes or the
             // column of comments.
@@ -501,6 +511,11 @@ pub fn epub_bytes(
             );
             let mut painter = desk_render::Painter::new().map_err(|e| e.to_string())?;
             let count = if settings.fixed { sheets.len() } else { 1 };
+            page_sizes = sheets
+                .iter()
+                .take(count)
+                .map(|sheet| (f64::from(sheet.width), f64::from(sheet.height)))
+                .collect();
             sheets
                 .iter()
                 .take(count)
@@ -509,8 +524,13 @@ pub fn epub_bytes(
         } else {
             Vec::new()
         };
-        let setup = document.page_setup();
-        let page_size = (setup.width.to_pt(), setup.height.to_pt());
+        // The paragraph at the top of the second page, even one that
+        // goes on from the first.
+        let text_start = layout
+            .pages
+            .get(1)
+            .and_then(|page| page.lines.iter().map(|l| l.paragraph).min())
+            .and_then(|index| document.body().iter().nth(index).map(|p| p.id()));
         let system = RefCell::new(system);
         let font = |family: &str, weight: u16, italic: bool| {
             system.borrow_mut().font_file(family, weight, italic)
@@ -529,7 +549,8 @@ pub fn epub_bytes(
                     page_numbers: pictures.page_numbers,
                 },
                 pages: &pages,
-                page_size,
+                page_sizes: &page_sizes,
+                text_start,
                 font: &font,
                 modified: &modified,
             },
@@ -901,7 +922,12 @@ mod tests {
             let font = (pictures.font)(&family, 400, false).is_some();
             assert!(settings.fixed);
             SEEN.with(|s| {
-                *s.borrow_mut() = Some((pictures.pages.len(), svg, font, pictures.page_size));
+                *s.borrow_mut() = Some((
+                    pictures.pages.len(),
+                    svg,
+                    font,
+                    pictures.page_sizes.first().copied().unwrap_or_default(),
+                ));
             });
             assert!(pictures.modified.ends_with('Z'));
             Ok(b"epub".to_vec())

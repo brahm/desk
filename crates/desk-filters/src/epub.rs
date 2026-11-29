@@ -84,14 +84,19 @@ pub struct EpubExtras<'a> {
     /// A PNG of an object as it shows, by its identifier; none leaves the
     /// object out.
     pub picture: &'a dyn Fn(NodeId) -> Option<Vec<u8>>,
-    /// The paragraph of the body at the top of each page, for the text
-    /// after a cover of the first page.
+    /// The paragraph that starts on each page, or goes on from the page
+    /// before when none starts there: the pages of the headings of a
+    /// fixed layout book, and the page of objects fixed on a page.
     pub page_starts: &'a [NodeId],
+    /// The paragraph at the top of the second page, where the text of a
+    /// reflowable book with a cover of the first page starts, even when
+    /// it went on from the first page.
+    pub text_start: Option<NodeId>,
     /// The pages of the document as SVG, for a fixed layout and a cover
     /// of the first page.
     pub pages: &'a [Vec<u8>],
-    /// The size of the pages, in points.
-    pub page_size: (f64, f64),
+    /// The size of each of the pages, in points.
+    pub page_sizes: &'a [(f64, f64)],
     /// The file of a font, by family, weight and italic, for the fonts
     /// that go inside.
     pub font: &'a FontFile<'a>,
@@ -104,8 +109,9 @@ impl Default for EpubExtras<'_> {
         Self {
             picture: &|_| None,
             page_starts: &[],
+            text_start: None,
             pages: &[],
-            page_size: (595.0, 842.0),
+            page_sizes: &[],
             font: &|_, _, _| None,
             modified: "2026-01-01T00:00:00Z",
         }
@@ -363,6 +369,12 @@ struct Book<'a> {
     /// The chapter of each paragraph of the body and the bookmarks.
     chapter_of: HashMap<NodeId, usize>,
     bookmarks: HashMap<String, usize>,
+    /// The id in the book of each bookmark, unique even where two names
+    /// make the same id, and the ids written.
+    bookmark_ids: HashMap<String, String>,
+    written_ids: HashSet<String>,
+    /// Writing the text of a note, where a note mark has nowhere to go.
+    in_note: bool,
     /// The notes in the order of their marks, with their numbers.
     note_numbers: HashMap<NodeId, String>,
     cover: Option<String>,
@@ -396,6 +408,9 @@ impl<'a> Book<'a> {
             classes: HashMap::new(),
             chapter_of: HashMap::new(),
             bookmarks: HashMap::new(),
+            bookmark_ids: HashMap::new(),
+            written_ids: HashSet::new(),
+            in_note: false,
             note_numbers: HashMap::new(),
             cover: None,
             after: String::new(),
@@ -498,7 +513,7 @@ impl<'a> Book<'a> {
             return String::new();
         };
         let image = format!(
-            "<img src=\"{}\" alt=\"{}\" style=\"width:{};max-width:100%\"/>",
+            "<img src=\"../{}\" alt=\"{}\" style=\"width:{};max-width:100%\"/>",
             escape(&path),
             escape(&description),
             pt(width)
@@ -683,7 +698,12 @@ impl<'a> Book<'a> {
         if self.options.cover != EpubCover::FirstPage {
             return 0;
         }
-        let Some(second) = self.extras.page_starts.get(1) else {
+        let Some(second) = self
+            .extras
+            .text_start
+            .as_ref()
+            .or(self.extras.page_starts.get(1))
+        else {
             return 0;
         };
         self.document
@@ -737,6 +757,7 @@ impl<'a> Book<'a> {
                 for run in paragraph.runs() {
                     if let Some(Some(name)) = &run.attrs.bookmark {
                         self.bookmarks.entry(name.to_string()).or_insert(n);
+                        self.bookmark_anchor(name);
                     }
                 }
             }
@@ -777,13 +798,13 @@ impl<'a> Book<'a> {
                 };
                 let style = paragraph.style();
                 let format = styles.resolve_paragraph(style, paragraph.attrs());
-                // A table of contents of the document: the book has its own.
-                if paragraph.attrs().toc_entry.flatten().is_some() {
-                    continue;
-                }
                 for object in anchored.get(&paragraph.id()).cloned().unwrap_or_default() {
                     let element = self.object(object, true);
                     chapter.body.push_str(&element);
+                }
+                // A table of contents of the document: the book has its own.
+                if paragraph.attrs().toc_entry.flatten().is_some() {
+                    continue;
                 }
                 let level = toc.levels.iter().position(|l| l.style == style);
                 let (tag, mut html) = match open.take() {
@@ -899,6 +920,24 @@ impl<'a> Book<'a> {
         }
     }
 
+    /// The id in the book of a bookmark: its name made fit for an id,
+    /// with a number when another name made the same.
+    fn bookmark_anchor(&mut self, name: &str) -> String {
+        if let Some(id) = self.bookmark_ids.get(name) {
+            return id.clone();
+        }
+        let base = bookmark_id(name);
+        let taken: HashSet<&String> = self.bookmark_ids.values().collect();
+        let mut id = base.clone();
+        let mut n = 2;
+        while taken.contains(&id) {
+            id = format!("{base}-{n}");
+            n += 1;
+        }
+        self.bookmark_ids.insert(name.to_owned(), id.clone());
+        id
+    }
+
     /// The text of a paragraph, with its links, bookmarks, fields, notes
     /// and objects in the line.
     fn runs(
@@ -944,8 +983,8 @@ impl<'a> Book<'a> {
                 current_link = link;
             }
             if let Some(Some(name)) = &run.attrs.bookmark {
-                let id = bookmark_id(name);
-                if !html.contains(&format!("id=\"{id}\"")) {
+                let id = self.bookmark_anchor(name);
+                if self.written_ids.insert(id.clone()) {
                     let _ = write!(html, "<span id=\"{id}\"></span>");
                 }
             }
@@ -972,10 +1011,19 @@ impl<'a> Book<'a> {
             if text.is_empty() {
                 continue;
             }
+            // The mark of a note is a link of its own, which a link cannot
+            // hold.
+            let nested = link_open && text.contains("<a ");
+            if nested {
+                html.push_str("</a>");
+            }
             if css.is_empty() {
                 html.push_str(&text);
             } else {
                 let _ = write!(html, "<span style=\"{}\">{text}</span>", escape(&css));
+            }
+            if nested && let Some(href) = &current_link {
+                let _ = write!(html, "<a href=\"{}\">", escape(href));
             }
         }
         if link_open {
@@ -986,7 +1034,11 @@ impl<'a> Book<'a> {
     /// Where a link of the document goes in the book.
     fn href(&self, link: &str, here: usize) -> String {
         if let Some(name) = link.strip_prefix('#') {
-            let id = bookmark_id(name);
+            let id = self
+                .bookmark_ids
+                .get(name)
+                .cloned()
+                .unwrap_or_else(|| bookmark_id(name));
             return match self.bookmarks.get(name) {
                 Some(n) if *n == here => format!("#{id}"),
                 Some(n) => format!("chapter{}.xhtml#{id}", n + 1),
@@ -1022,6 +1074,9 @@ impl<'a> Book<'a> {
 
     /// The mark of a note, and the note at the end of its chapter.
     fn note(&mut self, id: NodeId, chapter: &mut Chapter, count: &mut u32) -> String {
+        if self.in_note {
+            return String::new();
+        }
         let Some(note) = self.document.notes().get(id).cloned() else {
             return String::new();
         };
@@ -1038,18 +1093,24 @@ impl<'a> Book<'a> {
         self.note_numbers.insert(id, label.clone());
         let n = *count;
         let mut text = String::new();
+        // The tables in the line of the paragraph that holds the mark wait
+        // while the note takes its own.
+        let after = std::mem::take(&mut self.after);
+        self.in_note = true;
         for paragraph in note.paragraphs.iter() {
             let mut html = String::from("<p>");
             let mut inner = Chapter {
                 body: String::new(),
                 notes: String::new(),
             };
-            // A note inside a note has nowhere to go.
-            let mut none = u32::MAX;
+            let mut none = 0;
             self.runs(paragraph, &mut html, &mut inner, &mut none, usize::MAX);
             html.push_str("</p>");
             text.push_str(&html);
+            text.push_str(&std::mem::take(&mut self.after));
         }
+        self.in_note = false;
+        self.after = after;
         let _ = writeln!(
             chapter.notes,
             "<aside epub:type=\"footnote\" id=\"note{n}\"><p><a href=\"#ref{n}\">{}</a></p>{text}</aside>",
@@ -1061,16 +1122,26 @@ impl<'a> Book<'a> {
         )
     }
 
+    /// The size of a page in CSS pixels, a point each.
+    fn page_size(&self, page: usize) -> (f64, f64) {
+        let (width, height) = self
+            .extras
+            .page_sizes
+            .get(page)
+            .copied()
+            .unwrap_or((595.0, 842.0));
+        (width.round().max(1.0), height.round().max(1.0))
+    }
+
     fn fixed(&mut self) {
-        let (width, height) = self.extras.page_size;
-        let (w, h) = (width.round().max(1.0), height.round().max(1.0));
         let title = self.title();
-        let head = format!(
-            "<meta name=\"viewport\" content=\"width={w}, height={h}\"/>\n<style>body {{ margin: 0; }} img {{ display: block; }}</style>\n"
-        );
         let pages = self.extras.pages;
         let skip = usize::from(self.options.cover == EpubCover::FirstPage && pages.len() > 1);
         for (n, svg) in pages.iter().enumerate().skip(skip) {
+            let (w, h) = self.page_size(n);
+            let head = format!(
+                "<meta name=\"viewport\" content=\"width={w}, height={h}\"/>\n<style>body {{ margin: 0; }} img {{ display: block; }}</style>\n"
+            );
             let path = format!("images/page{}.svg", n + 1);
             self.items.push(Item {
                 path: path.clone(),
@@ -1094,11 +1165,15 @@ impl<'a> Book<'a> {
         let document = self.document;
         let toc = &document.text_settings().toc;
         if self.options.use_toc && !toc.levels.is_empty() {
-            let starts = self.extras.page_starts;
+            // The first page each paragraph is at the start of.
+            let mut first_page: HashMap<NodeId, usize> = HashMap::new();
+            for (page, start) in self.extras.page_starts.iter().enumerate() {
+                first_page.entry(*start).or_insert(page);
+            }
             let mut page = 0usize;
             for paragraph in document.body().iter() {
-                while starts.get(page + 1).is_some_and(|s| *s == paragraph.id()) {
-                    page += 1;
+                if let Some(start) = first_page.get(&paragraph.id()) {
+                    page = page.max(*start);
                 }
                 if paragraph.attrs().toc_entry.flatten().is_some() {
                     continue;
@@ -1151,12 +1226,8 @@ impl<'a> Book<'a> {
         self.cover = Some(path.clone());
         let title = self.title();
         let head = if self.options.layout == EpubLayout::Fixed {
-            let (w, h) = self.extras.page_size;
-            format!(
-                "<meta name=\"viewport\" content=\"width={}, height={}\"/>\n",
-                w.round().max(1.0),
-                h.round().max(1.0)
-            )
+            let (w, h) = self.page_size(0);
+            format!("<meta name=\"viewport\" content=\"width={w}, height={h}\"/>\n")
         } else {
             String::new()
         };

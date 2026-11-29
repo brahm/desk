@@ -210,8 +210,11 @@ pub struct EpubPictures<'a> {
     pub pictures: ExportPictures<'a>,
     /// The pages as SVG, when the book needs them.
     pub pages: &'a [Vec<u8>],
-    /// The size of the pages, in points.
-    pub page_size: (f64, f64),
+    /// The size of each of the pages, in points.
+    pub page_sizes: &'a [(f64, f64)],
+    /// The paragraph at the top of the second page, where the text after
+    /// a cover of the first page starts.
+    pub text_start: Option<desk_model::NodeId>,
     /// The file of a font, by family, weight and italic.
     pub font: &'a FontFile<'a>,
     /// When the book is made, as `2026-11-29T12:00:00Z`.

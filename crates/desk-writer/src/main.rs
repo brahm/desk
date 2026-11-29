@@ -77,8 +77,9 @@ fn epub(
         &desk_filters::EpubExtras {
             picture: pictures.pictures.picture,
             page_starts: pictures.pictures.page_starts,
+            text_start: pictures.text_start,
             pages: pictures.pages,
-            page_size: pictures.page_size,
+            page_sizes: pictures.page_sizes,
             font: pictures.font,
             modified: pictures.modified,
         },

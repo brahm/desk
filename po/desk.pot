@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Desk\n"
 "Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
-"POT-Creation-Date: 2026-11-29 01:24+0000\n"
+"POT-Creation-Date: 2026-11-29 01:43+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -82,8 +82,8 @@ msgstr ""
 msgid "Adjust Image"
 msgstr ""
 
-#: crates/desk-ui/src/area.rs:43 crates/desk-ui/src/export.rs:712
-#: crates/desk-ui/src/export.rs:724 crates/desk-ui/src/formatting.rs:300
+#: crates/desk-ui/src/area.rs:43 crates/desk-ui/src/export.rs:733
+#: crates/desk-ui/src/export.rs:745 crates/desk-ui/src/formatting.rs:300
 #: crates/desk-ui/src/formatting.rs:494 crates/desk-ui/src/inspector.rs:276
 #: crates/desk-ui/src/links_pane.rs:85 crates/desk-ui/src/links_pane.rs:582
 #: crates/desk-ui/src/shape_library.rs:525
@@ -176,7 +176,7 @@ msgstr ""
 #: crates/desk-ui/src/custom_format.rs:270
 #: crates/desk-ui/src/custom_format.rs:304 crates/desk-ui/src/editing.rs:4627
 #: crates/desk-ui/src/equation_editor.rs:122 crates/desk-ui/src/export.rs:155
-#: crates/desk-ui/src/export.rs:290 crates/desk-ui/src/export.rs:676
+#: crates/desk-ui/src/export.rs:290 crates/desk-ui/src/export.rs:697
 #: crates/desk-ui/src/language_region.rs:215
 #: crates/desk-ui/src/styles_drawer.rs:625
 #: crates/desk-ui/src/styles_drawer.rs:687
@@ -287,7 +287,7 @@ msgstr ""
 msgid "Delete"
 msgstr ""
 
-#: crates/desk-ui/src/captured_pages.rs:78
+#: crates/desk-ui/src/captured_pages.rs:78 crates/desk-ui/src/export.rs:368
 #: crates/desk-ui/src/page_templates.rs:106
 #: crates/desk-ui/src/styles_drawer.rs:573
 #: crates/desk-ui/src/tables/window.rs:240 crates/desk-ui/src/window.rs:472
@@ -2316,7 +2316,7 @@ msgstr ""
 msgid "{author}, {date}"
 msgstr ""
 
-#: crates/desk-ui/src/export.rs:132 crates/desk-ui/src/export.rs:407
+#: crates/desk-ui/src/export.rs:132 crates/desk-ui/src/export.rs:416
 msgid "Export to PDF"
 msgstr ""
 
@@ -2332,7 +2332,7 @@ msgstr ""
 msgid "_Export…"
 msgstr ""
 
-#: crates/desk-ui/src/export.rs:218 crates/desk-ui/src/export.rs:408
+#: crates/desk-ui/src/export.rs:218 crates/desk-ui/src/export.rs:417
 msgid "Export to EPUB"
 msgstr ""
 
@@ -2400,41 +2400,45 @@ msgstr ""
 msgid "Choose a Cover"
 msgstr ""
 
-#: crates/desk-ui/src/export.rs:398
+#: crates/desk-ui/src/export.rs:365
+msgid "The Cover Could Not Be Read"
+msgstr ""
+
+#: crates/desk-ui/src/export.rs:407
 msgid "PDF document"
 msgstr ""
 
-#: crates/desk-ui/src/export.rs:399
+#: crates/desk-ui/src/export.rs:408
 msgid "EPUB book"
 msgstr ""
 
-#: crates/desk-ui/src/export.rs:400
+#: crates/desk-ui/src/export.rs:409
 msgid "Word document"
 msgstr ""
 
-#: crates/desk-ui/src/export.rs:409
+#: crates/desk-ui/src/export.rs:418
 msgid "Export to Word"
 msgstr ""
 
-#: crates/desk-ui/src/export.rs:671 crates/desk-ui/src/window.rs:2232
+#: crates/desk-ui/src/export.rs:692 crates/desk-ui/src/window.rs:2232
 msgid "Replace {name}?"
 msgstr ""
 
-#: crates/desk-ui/src/export.rs:673 crates/desk-ui/src/window.rs:2234
+#: crates/desk-ui/src/export.rs:694 crates/desk-ui/src/window.rs:2234
 msgid ""
 "A file with this name already exists. Replacing it overwrites its contents."
 msgstr ""
 
-#: crates/desk-ui/src/export.rs:677 crates/desk-ui/src/find.rs:254
+#: crates/desk-ui/src/export.rs:698 crates/desk-ui/src/find.rs:254
 #: crates/desk-ui/src/window.rs:2238
 msgid "_Replace"
 msgstr ""
 
-#: crates/desk-ui/src/export.rs:733
+#: crates/desk-ui/src/export.rs:754
 msgid "Print _comments"
 msgstr ""
 
-#: crates/desk-ui/src/export.rs:736
+#: crates/desk-ui/src/export.rs:757
 msgid "Print page _backgrounds"
 msgstr ""
 
@@ -3753,34 +3757,34 @@ msgstr ""
 msgid "Outside Margin"
 msgstr ""
 
-#: crates/desk-ui/src/lib.rs:491
+#: crates/desk-ui/src/lib.rs:494
 msgid ""
 "The font {requested} is not installed, so {used} is used, which has the same "
 "metrics."
 msgstr ""
 
-#: crates/desk-ui/src/lib.rs:494
+#: crates/desk-ui/src/lib.rs:497
 msgid ""
 "The font {requested} is not installed, so {used} is used, which looks alike; "
 "lines may break elsewhere."
 msgstr ""
 
-#: crates/desk-ui/src/lib.rs:497
+#: crates/desk-ui/src/lib.rs:500
 msgid ""
 "The font {requested} is not installed, so {used} is used; lines may break "
 "elsewhere."
 msgstr ""
 
-#: crates/desk-ui/src/lib.rs:813 crates/desk-ui/src/tables/window.rs:463
+#: crates/desk-ui/src/lib.rs:816 crates/desk-ui/src/tables/window.rs:463
 #: crates/desk-ui/src/window.rs:2141 crates/desk-ui/src/window.rs:3164
 msgid "Untitled"
 msgstr ""
 
-#: crates/desk-ui/src/lib.rs:816
+#: crates/desk-ui/src/lib.rs:819
 msgid "Recover Unsaved Changes?"
 msgstr ""
 
-#: crates/desk-ui/src/lib.rs:819
+#: crates/desk-ui/src/lib.rs:822
 msgid ""
 "{app} closed unexpectedly. The changes to this document were kept: {names}."
 msgid_plural ""
@@ -3788,20 +3792,20 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: crates/desk-ui/src/lib.rs:827 crates/desk-ui/src/window.rs:2826
+#: crates/desk-ui/src/lib.rs:830 crates/desk-ui/src/window.rs:2826
 #: crates/desk-ui/src/window.rs:2873
 msgid "_Discard"
 msgstr ""
 
-#: crates/desk-ui/src/lib.rs:828
+#: crates/desk-ui/src/lib.rs:831
 msgid "_Recover"
 msgstr ""
 
-#: crates/desk-ui/src/lib.rs:863
+#: crates/desk-ui/src/lib.rs:866
 msgid "Open a Document"
 msgstr ""
 
-#: crates/desk-ui/src/lib.rs:885
+#: crates/desk-ui/src/lib.rs:888
 msgid "All Documents"
 msgstr ""
 
@@ -9064,7 +9068,7 @@ msgstr ""
 msgid "Word Documents"
 msgstr ""
 
-#: crates/desk-writer/src/main.rs:175
+#: crates/desk-writer/src/main.rs:176
 msgid ""
 "Desk Writer opens OpenDocument texts (.odt), Pages documents (.pages) and "
 "Word documents (.docx)."

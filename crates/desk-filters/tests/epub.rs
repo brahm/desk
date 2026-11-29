@@ -331,3 +331,76 @@ fn exp_09_a_fixed_layout_book_has_a_page_for_each_page() {
     assert!(page.contains("../images/page2.svg"));
     assert!(files.iter().any(|(n, _, _)| n == "OEBPS/text/page3.xhtml"));
 }
+
+#[test]
+fn exp_09_pictures_links_around_notes_and_bookmarks_of_one_id() {
+    let content = format!(
+        r##"{HEAD}<text:p>A <draw:rect text:anchor-type="as-char" svg:width="1in" svg:height="0.5in"/> shape.</text:p>
+<text:p><text:a xlink:href="https://example.com/">linked<text:note text:id="ftn1" text:note-class="footnote"><text:note-citation>1</text:note-citation><text:note-body><text:p>Inside</text:p></text:note-body></text:note> text</text:a></text:p>
+<text:p><text:bookmark-start text:name="a b"/>One<text:bookmark-end text:name="a b"/> <text:bookmark-start text:name="a_b"/>two<text:bookmark-end text:name="a_b"/> <text:a xlink:href="#a b">first</text:a> <text:a xlink:href="#a_b">second</text:a></text:p>{TAIL}"##
+    );
+    let document = read_odt(&odt(&content)).unwrap();
+    let png = vec![0x89, b'P', b'N', b'G', 0, 1, 2, 3];
+    let picture = |_| Some(png.clone());
+    let extras = EpubExtras {
+        picture: &picture,
+        ..EpubExtras::default()
+    };
+    let files = files(&write_epub(&document, &EpubOptions::default(), &extras).unwrap());
+    well_formed(&files);
+    let one = text(&files, "OEBPS/text/chapter1.xhtml");
+    // The picture is beside the chapters, a folder up.
+    assert!(one.contains("<img src=\"../images/image1.png\""), "{one}");
+    assert!(files.iter().any(|(n, _, _)| n == "OEBPS/images/image1.png"));
+    // The mark of the note is not inside the link.
+    let link = one.find("href=\"https://example.com/\"").unwrap();
+    let mark = one.find("epub:type=\"noteref\"").unwrap();
+    let closed = one[link..].find("</a>").unwrap() + link;
+    assert!(closed < mark, "{one}");
+    assert!(one.contains("text</a>"), "{one}");
+    // Two names of one id get two ids, and the links go to each.
+    assert!(
+        one.contains("id=\"b-a_b\"") && one.contains("id=\"b-a_b-2\""),
+        "{one}"
+    );
+    assert!(one.contains("href=\"#b-a_b\">first") && one.contains("href=\"#b-a_b-2\">second"));
+}
+
+#[test]
+fn exp_09_fixed_pages_keep_their_size_and_headings_their_page() {
+    let document = book();
+    let body: Vec<_> = document.body().iter().map(|p| p.id()).collect();
+    let svg = b"<svg xmlns=\"http://www.w3.org/2000/svg\"/>".to_vec();
+    let pages = vec![svg.clone(), svg.clone(), svg.clone(), svg];
+    // The heading "Two" (the seventh paragraph) starts on the second page
+    // and fills the third.
+    let two = document
+        .body()
+        .iter()
+        .position(|p| p.text() == "Two")
+        .unwrap();
+    let starts = [body[0], body[two], body[two], body[body.len() - 1]];
+    let sizes = [
+        (595.0, 842.0),
+        (595.0, 842.0),
+        (842.0, 595.0),
+        (595.0, 842.0),
+    ];
+    let extras = EpubExtras {
+        pages: &pages,
+        page_starts: &starts,
+        page_sizes: &sizes,
+        ..EpubExtras::default()
+    };
+    let options = EpubOptions {
+        layout: EpubLayout::Fixed,
+        use_toc: true,
+        ..EpubOptions::default()
+    };
+    let files = files(&write_epub(&document, &options, &extras).unwrap());
+    let third = text(&files, "OEBPS/text/page3.xhtml");
+    assert!(third.contains("width=842, height=595"), "{third}");
+    assert!(text(&files, "OEBPS/text/page1.xhtml").contains("width=595, height=842"));
+    let nav = text(&files, "OEBPS/nav.xhtml");
+    assert!(nav.contains("page2.xhtml\">Two"), "{nav}");
+}
