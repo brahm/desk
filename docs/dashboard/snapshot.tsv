@@ -78,7 +78,7 @@ backlog	B-074	done
 backlog	B-075	open
 backlog	B-076	open
 backlog	B-077	done
-backlog	B-078	open
+backlog	B-078	done
 backlog	B-079	open
 backlog	B-080	open
 backlog	B-081	open
@@ -91,6 +91,7 @@ backlog	B-087	open
 backlog	B-088	open
 backlog	B-089	open
 backlog	B-090	open
+backlog	B-091	open
 feature	S001	done
 feature	S002	done
 feature	S003	done
@@ -500,12 +501,12 @@ feature	W014	done
 feature	W015	done
 feature	W016	done
 feature	W017	partial
-feature	W018	partial
-feature	W019	partial
+feature	W018	done
+feature	W019	done
 feature	W020	done
 feature	W021	done
 feature	W022	done
-feature	W023	missing
+feature	W023	done
 feature	W024	partial
 feature	W025	done
 feature	W026	done
@@ -517,7 +518,7 @@ feature	W031	review
 feature	W032	done
 feature	W033	out
 feature	W034	done
-feature	W035	missing
+feature	W035	done
 feature	W036	out
 feature	W037	done
 feature	W038	done
