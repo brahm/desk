@@ -51,12 +51,13 @@ const COLUMN: f64 = 98.0;
 const DAYS_TO_2001: f64 = 36_892.0;
 
 /// What a list holds: its entries by index.
-type List = HashMap<u32, Entry>;
+type List<'a> = HashMap<u32, Entry<'a>>;
 
 /// An entry of a list.
-enum Entry {
+enum Entry<'a> {
     Text(String),
     Ref(u64),
+    Formula(Message<'a>),
 }
 
 /// The record of a cell.
@@ -67,7 +68,7 @@ struct Record {
     duration: bool,
     text: Option<u32>,
     rich: Option<u32>,
-    formula: bool,
+    formula: Option<u32>,
 }
 
 /// A little-endian number of `N` bytes at `at`.
@@ -145,11 +146,20 @@ fn record(data: &[u8], new: bool) -> Option<Record> {
         if let Some(here) = take(4, 0x10) {
             record.rich = u32_at(data, here);
         }
-        record.formula = flags & 0x200 != 0;
+        // The cell style, its paragraph style and its conditions, then
+        // the formula.
+        for flag in [0x20, 0x40, 0x80, 0x100] {
+            if flags & flag != 0 {
+                at += 4;
+            }
+        }
+        if flags & 0x200 != 0 {
+            record.formula = u32_at(data, at);
+        }
         if flags & 0x1000 != 0 {
             // The type of the result: 4 a length of time.
             let mut skip = 0;
-            for flag in [0x20, 0x40, 0x80, 0x100, 0x200, 0x400, 0x800] {
+            for flag in [0x200, 0x400, 0x800] {
                 if flags & flag != 0 {
                     skip += 4;
                 }
@@ -166,8 +176,8 @@ fn record(data: &[u8], new: bool) -> Option<Record> {
                 at += 4;
             }
         }
-        record.formula = flags & 0x8 != 0;
-        if record.formula {
+        if flags & 0x8 != 0 {
+            record.formula = u32_at(data, at);
             at += 4;
         }
         if flags & 0x1000 != 0 {
@@ -212,11 +222,12 @@ fn offsets(offsets: &[u8], length: usize, factor: usize, cols: u32) -> Vec<(u32,
         .collect()
 }
 
-impl Reader<'_> {
+impl<'a> Reader<'a> {
     /// A list of what the cells hold.
-    fn list(&self, id: Option<u64>) -> List {
+    fn list(&self, id: Option<u64>) -> List<'a> {
         let mut list = List::new();
-        let Some(message) = id.and_then(|id| self.archive.get_of(id, table::LIST)) else {
+        let archive: &'a crate::iwa::archive::Archive = self.archive;
+        let Some(message) = id.and_then(|id| archive.get_of(id, table::LIST)) else {
             return list;
         };
         let kind = message.uint(1);
@@ -227,6 +238,7 @@ impl Reader<'_> {
             let value = match kind {
                 Some(1) => entry.string(3).map(|s| Entry::Text(s.to_owned())),
                 Some(8) => entry.reference(9).map(Entry::Ref),
+                Some(3 | 5) => entry.message(5).map(Entry::Formula),
                 _ => None,
             };
             if let Some(value) = value {
@@ -287,6 +299,7 @@ impl Reader<'_> {
         table.widths = self.sizes(grid.reference(2), cols, COLUMN);
         let texts = self.list(grid.reference(4));
         let rich = self.list(grid.reference(17));
+        let formulas_of = self.list(grid.reference(6));
         // The row each tile starts at.
         let starts: HashMap<u64, u64> = grid
             .message(9)
@@ -352,7 +365,17 @@ impl Reader<'_> {
                     let Some(record) = data.get(*at..end).and_then(|d| record(d, new)) else {
                         continue;
                     };
-                    formulas += usize::from(record.formula);
+                    // A formula that cannot be read keeps the value it
+                    // showed.
+                    let formula = record.formula.and_then(|i| match formulas_of.get(&i) {
+                        Some(Entry::Formula(f)) => super::formulas::formula(*f, r, *c),
+                        _ => None,
+                    });
+                    if let Some(formula) = formula {
+                        cells.insert((r, *c), CellContent::Formula(formula));
+                        continue;
+                    }
+                    formulas += usize::from(record.formula.is_some());
                     if let Some(content) = self.content(&record, &texts, &rich) {
                         cells.insert((r, *c), content);
                     }
@@ -378,7 +401,12 @@ impl Reader<'_> {
     }
 
     /// What a cell holds, from its record.
-    fn content(&mut self, record: &Record, texts: &List, rich: &List) -> Option<CellContent> {
+    fn content(
+        &mut self,
+        record: &Record,
+        texts: &List<'_>,
+        rich: &List<'_>,
+    ) -> Option<CellContent> {
         if let Some(Entry::Ref(text)) = record.rich.and_then(|i| rich.get(&i)) {
             let paragraphs = self.object_text(*text);
             let text: Vec<String> = paragraphs
