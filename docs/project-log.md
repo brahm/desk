@@ -3821,8 +3821,13 @@ paragraph, and objects on a second page.
   and Redo, with a banner and Unlock; the file keeps the lock as the
   `LoadReadonly` setting, which LibreOffice opens read-only (DOC-17,
   W027). Fields still update when a locked document opens.
-- *Still to come in step 6:* the passwords of the PDF (W173) and Word
-  (W172) exports (EXP-08), in a pull request of their own.
+- Export To > PDF… and Word… have Require Password to Open, with
+  Password and Verify (EXP-08; W172, W173). The PDF is encrypted with
+  AES-256 of PDF 2.0 after Cairo writes it, through `lopdf`; the Word
+  document has the agile encryption of Word 2010 and later, from
+  `desk-ooxml`, in a compound file. Poppler opens the PDF and
+  LibreOffice 24.2 the Word document with the password, and refuse a
+  wrong one; Preview, Word and Pages are checked on the Mac at the end.
 - Nothing was moved to another phase.
 
 ## Decisions, with their reasons and consequences

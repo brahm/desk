@@ -215,6 +215,73 @@ pub(crate) fn choose(
     };
 }
 
+/// Require Password to Open in an export, with Password and Verify, as
+/// the PDF and Word tabs of Export To of Pages 15.4 have it (W172, W173,
+/// EXP-08). The password of the document does not go to the copy.
+pub(crate) struct ExportPassword {
+    switch: adw::SwitchRow,
+    password: adw::PasswordEntryRow,
+    verify: adw::PasswordEntryRow,
+}
+
+impl ExportPassword {
+    /// The rows, at the end of `list`; the fields show when the switch is
+    /// on.
+    pub fn new(list: &gtk::ListBox) -> Self {
+        let switch = adw::SwitchRow::builder()
+            .title(tr("Require _Password to Open"))
+            .use_underline(true)
+            .build();
+        let password = password_row(&tr("_Password"));
+        let verify = password_row(&tr("_Verify"));
+        for row in [&password, &verify] {
+            switch
+                .bind_property("active", row, "visible")
+                .sync_create()
+                .build();
+        }
+        list.append(&switch);
+        list.append(&password);
+        list.append(&verify);
+        Self {
+            switch,
+            password,
+            verify,
+        }
+    }
+
+    /// Whether the export can go: with no password, or one typed twice.
+    pub fn valid(&self) -> bool {
+        !self.switch.is_active() || can_set(None, "", &self.password.text(), &self.verify.text())
+    }
+
+    /// Turns `response` of `dialog` on only while the rows are valid.
+    pub fn enable_when_valid(&self, dialog: &adw::AlertDialog, response: &'static str) {
+        let rows = Rc::new(Self {
+            switch: self.switch.clone(),
+            password: self.password.clone(),
+            verify: self.verify.clone(),
+        });
+        let weak = dialog.downgrade();
+        let update = move || {
+            if let Some(dialog) = weak.upgrade() {
+                dialog.set_response_enabled(response, rows.valid());
+            }
+        };
+        let on_switch = update.clone();
+        self.switch.connect_active_notify(move |_| on_switch());
+        for row in [&self.password, &self.verify] {
+            let update = update.clone();
+            row.connect_changed(move |_| update());
+        }
+    }
+
+    /// The password asked for, if any.
+    pub fn password(&self) -> Option<String> {
+        (self.switch.is_active() && self.valid()).then(|| self.password.text().to_string())
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::can_set;
