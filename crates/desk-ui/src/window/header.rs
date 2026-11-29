@@ -222,6 +222,17 @@ pub(super) fn main_menu(info: AppInfo, opens: bool, view: &gio::Menu) -> gio::Me
             Some(&tr("_Language and Region…")),
             Some("win.language-region"),
         );
+        // Convert to Page Layout, for a word processing document (W017).
+        let convert = gio::MenuItem::new(
+            Some(&tr("Convert to Page _Layout…")),
+            Some("win.convert-to-page-layout"),
+        );
+        convert.set_attribute_value("hidden-when", Some(&"action-disabled".to_variant()));
+        save.append_item(&convert);
+        save.append(
+            Some(&tr("Reduce File _Size…")),
+            Some("win.reduce-file-size"),
+        );
         menu.append_section(None, &save);
     }
     let shown = gio::Menu::new();

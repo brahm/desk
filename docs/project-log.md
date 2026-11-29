@@ -3889,6 +3889,27 @@ paragraph, and objects on a second page.
   B-091, still in W5: Desk has one background for all the pages.
 - Nothing was moved to another phase.
 
+### 29 November: the kind of document and Reduce File Size (step 8 of W5)
+
+- File > Convert to Page Layout turns a word processing document into a
+  page layout document, after a warning that the text of the body and
+  the objects in its lines go; objects that move with the text stay
+  where they show, fixed on their pages. Document Body in the Document
+  tab turns it back, with the pages and their objects as they are
+  (W017).
+- *How:* both are one change of the model, which one undo takes back;
+  the body is removed without tracking, as Pages does.
+- File > Reduce File Size… asks what to make smaller: large images, to
+  what their frames show; the trimmed parts of movies and audio; and
+  the movies, kept as they are or coded again at 1080p or 720p, in
+  HEVC when the computer has its encoder. With no image, movie or
+  sound it says there is nothing to reduce, as Pages 15.4 does (W029).
+- *How:* images and trimmed parts are one change; each movie is a
+  change of its own once GStreamer has coded it, and is kept only when
+  it comes out a quarter smaller. Optimizing a movie no longer needs it
+  to stay selected.
+- Nothing was moved to another phase.
+
 ## Decisions, with their reasons and consequences
 
 Ids `D-nnn` and `R-nnn` are those of [decisions.md](decisions.md).

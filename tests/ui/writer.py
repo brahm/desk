@@ -627,6 +627,8 @@ def main():
     locked_and_protected(work)
     my_templates(work)
     envelopes(work)
+    convert_to_page_layout(work)
+    reduce_file_size(work)
     print("All UI tests passed.")
 
 
@@ -4046,6 +4048,81 @@ def envelopes(work):
             "Classic Envelope of Stationery starts a new document (W035, W018)",
             untitled is not None,
         )
+    finally:
+        writer.terminate()
+        writer.wait(timeout=10)
+
+
+def convert_to_page_layout(work):
+    """Convert to Page Layout asks first, then takes the body away and
+    saves a page layout document (W017)."""
+    letter = work / "Convert.odt"
+    subprocess.run([str(CONVERT), str(FIXTURE), str(letter)], check=True)
+    writer = subprocess.Popen([str(WRITER), str(letter)])
+    try:
+        app = wait_for("Desk Writer on the accessibility bus", lambda: app_named("desk-writer"))
+        document = wait_for(
+            "the document in the accessibility tree",
+            lambda: find(app, Atspi.Role.TEXT, "Convert.odt"),
+        )
+        subprocess.run(
+            ["xdotool", "search", "--sync", "--name", "Convert.odt", "windowfocus", "--sync"],
+            check=True,
+        )
+        activate("convert-to-page-layout")
+
+        def button():
+            return next(
+                (n for n in walk(app) if n.get_role() == Atspi.Role.PUSH_BUTTON
+                 and n.get_name() == "Convert" and showing(n)),
+                None,
+            )
+
+        wait_for("the question of Convert to Page Layout", button).do_action(0)
+        wait_for("the body taken away", lambda: text_of(document).strip() == "")
+        check("Convert to Page Layout takes the text of the body away (W017)", True)
+        press("ctrl+s")
+
+        def saved_as_layout():
+            try:
+                with zipfile.ZipFile(letter) as package:
+                    return "PageLayoutPages" in package.read("settings.xml").decode()
+            except (zipfile.BadZipFile, KeyError, OSError):
+                return False
+
+        wait_for("the page layout document saved", saved_as_layout)
+        check("the converted document is saved as a page layout document (W017)", True)
+    finally:
+        writer.terminate()
+        writer.wait(timeout=10)
+
+
+def reduce_file_size(work):
+    """Reduce File Size says so when the document has no images, movies
+    or audio (W029)."""
+    letter = work / "Reduce.odt"
+    subprocess.run([str(CONVERT), str(FIXTURE), str(letter)], check=True)
+    writer = subprocess.Popen([str(WRITER), str(letter)])
+    try:
+        app = wait_for("Desk Writer on the accessibility bus", lambda: app_named("desk-writer"))
+        wait_for(
+            "the document in the accessibility tree",
+            lambda: find(app, Atspi.Role.TEXT, "Reduce.odt"),
+        )
+        subprocess.run(
+            ["xdotool", "search", "--sync", "--name", "Reduce.odt", "windowfocus", "--sync"],
+            check=True,
+        )
+        activate("reduce-file-size")
+
+        def told():
+            return next(
+                (n for n in walk(app) if n.get_name() == "Nothing to Reduce" and showing(n)),
+                None,
+            )
+
+        wait_for("the alert of Reduce File Size", told)
+        check("Reduce File Size says when there is nothing to reduce (W029)", True)
     finally:
         writer.terminate()
         writer.wait(timeout=10)

@@ -67,6 +67,7 @@ mod connection;
 mod convert_quotes;
 mod custom_format;
 mod document;
+mod document_kind;
 mod document_language;
 mod drawing;
 mod drop_cap_style;
@@ -124,6 +125,7 @@ pub use document::{
     Container, Document, FixedGuide, Markup, Metadata, OutlineOptions, PageSetup, PagedFlow,
     ParagraphSpacing, Statistics, TextSettings, Tracking, ViewSettings, ViewZoom,
 };
+pub use document_kind::PlacedOnPage;
 pub use drop_cap_style::DropCapStyle;
 pub use equation::Equation;
 pub use error::ModelError;
