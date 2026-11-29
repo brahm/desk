@@ -60,6 +60,9 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
   numbers (#306).
 * Added: in the documents of the current Pages, Desk Writer reads lists,
   sections with their headers and footers, and columns (#307).
+* Added: in the documents of the current Pages, Desk Writer reads
+  pictures, shapes, text boxes and groups, on the pages and in the line
+  of the text.
 * Added: what Pages 15.4 does when it exports, prints, takes a password
   or saves a template, seen on the Mac for the plan of W5 (#287).
 

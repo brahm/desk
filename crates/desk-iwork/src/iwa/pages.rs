@@ -30,6 +30,10 @@ use crate::sf::{
     Stylesheet, Tab, Value,
 };
 
+mod objects;
+
+pub use objects::object;
+
 /// The types of the objects that the reader knows.
 pub mod kind {
     /// The document of Pages.
@@ -73,6 +77,15 @@ pub fn style_ident(id: u64) -> String {
 
 /// Reads the document of Pages from its objects.
 pub fn read(archive: &Archive) -> Result<PagesDocument, IworkError> {
+    read_with(archive, &|_| true)
+}
+
+/// Reads the document of Pages from its objects, with the files of its
+/// package at the first of their paths that `exists` finds.
+pub fn read_with(
+    archive: &Archive,
+    exists: &dyn Fn(&str) -> bool,
+) -> Result<PagesDocument, IworkError> {
     let root = match archive.get(1) {
         Some((kind::DOCUMENT, root)) => root,
         Some(_) => {
@@ -113,31 +126,32 @@ pub fn read(archive: &Archive) -> Result<PagesDocument, IworkError> {
         archive,
         notes: Vec::new(),
         depth: 0,
+        in_object: 0,
+        budget: objects::MAX_OBJECTS,
         skipped: Vec::new(),
         listed: Vec::new(),
         sections: Vec::new(),
         headers: Vec::new(),
         footers: Vec::new(),
+        files: objects::data_files(archive, exists),
+        attachments: Vec::new(),
     };
     if let Some(body) = root.reference(4) {
         document.body = reader.text(body);
     }
-    // The objects placed on the pages, which come later (field 3: each
-    // page, field 1, with its objects, field 4).
-    let placed = root
+    // The objects placed on the pages.
+    if let Some(group) = root
         .reference(3)
         .and_then(|id| archive.get_of(id, kind::PAGE_GROUP))
-        .map_or(0, |group| {
-            group.messages(1).map(|page| page.messages(4).count()).sum()
-        });
-    for _ in 0..placed {
-        reader.skip("drawables");
+    {
+        document.drawables = reader.placed(group);
     }
     document.has_body = true;
     for _ in 0..archive.damaged {
         reader.skip("archive");
     }
     document.notes = reader.notes;
+    document.attachments = reader.attachments;
     document.stylesheet.styles.extend(reader.listed);
     document.stylesheet.styles.extend(reader.sections);
     document.has_headers = !reader.headers.is_empty();
@@ -453,6 +467,13 @@ struct Reader<'a> {
     archive: &'a Archive,
     notes: Vec<Vec<Paragraph>>,
     depth: usize,
+    /// How many objects the text being read is inside: the text of an
+    /// object has none of what only the body has, its sections, columns
+    /// and notes.
+    in_object: usize,
+    /// How many more objects may be read, against a document whose
+    /// groups name the same objects again and again.
+    budget: usize,
     /// What was left out, by the names that the reader of Pages '09
     /// gives it, and how many times.
     skipped: Vec<(String, usize)>,
@@ -465,6 +486,11 @@ struct Reader<'a> {
     /// section, after the identifier of its style.
     headers: Vec<(String, Vec<Paragraph>)>,
     footers: Vec<(String, Vec<Paragraph>)>,
+    /// The files of the package, by their identifier.
+    files: std::collections::HashMap<u64, String>,
+    /// The objects in the line of the text, by the identifier of their
+    /// attachment.
+    attachments: Vec<(String, crate::pages::Drawable)>,
 }
 
 /// What the runs of a text are in.
@@ -641,12 +667,12 @@ impl Reader<'_> {
         let comments = table(text, 23);
         // The page masters of the body: where each section starts, with
         // its headers and footers.
-        let masters = if self.depth == 1 {
+        let masters = if self.depth == 1 && self.in_object == 0 {
             table(text, 17)
         } else {
             Vec::new()
         };
-        let layouts = if self.depth == 1 {
+        let layouts = if self.depth == 1 && self.in_object == 0 {
             table(text, 12)
         } else {
             Vec::new()
@@ -707,7 +733,7 @@ impl Reader<'_> {
             }
             // Notes are of the body: a note in a note is left out.
             for (_, e) in starting(&notes, &mut next[5], here) {
-                if field.is_some() || !object || self.depth != 1 {
+                if field.is_some() || !object || self.depth != 1 || self.in_object != 0 {
                     continue;
                 }
                 match e.reference(2).and_then(|id| archive.get_of(id, kind::NOTE)) {
@@ -796,9 +822,10 @@ impl Reader<'_> {
     }
 
     /// The field of an object in the text.
-    fn attachment(&self, id: u64) -> Option<Field> {
+    fn attachment(&mut self, id: u64) -> Option<Field> {
         let (kind, message) = self.archive.get(id)?;
         match kind {
+            object::ATTACHMENT => self.attached(message, id).map(|id| Field::Object { id }),
             kind::NOTE_START => Some(Field::NoteMark),
             kind::PAGE_FIELD => match message.message(1)?.uint(2) {
                 Some(0) | None => Some(Field::PageNumber { format: None }),

@@ -3943,6 +3943,12 @@ paragraph, and objects on a second page.
   footers, and columns. Which field of a page master holds which
   headers is taken from libetonyek and is checked against documents of
   Pages 15.4 in the validation on the Mac (step 12).
+- The third reads the objects: pictures, shapes, text boxes and groups
+  placed on the pages, and those in the line of the text. Pictures come
+  from the `Data` folder of the package, by the list of its files in
+  `Metadata.iwa`; a name that would leave that folder is refused. Tables
+  are left out and named in the Warnings window until the next pull
+  request. The look of the objects (fill, line, shadow) is not read yet.
 - Nothing was moved to another phase.
 
 ## Decisions, with their reasons and consequences

@@ -56,7 +56,19 @@ fn read_zip<R: std::io::Read + std::io::Seek>(
     archive: &mut zip::ZipArchive<R>,
 ) -> Result<PagesDocument, IworkError> {
     if let Some(objects) = zip_archives(archive, false)? {
-        return iwa::pages::read(&objects);
+        let names: Vec<String> = archive
+            .file_names()
+            .filter_map(|name| name.ok().map(|name| name.into_owned()))
+            .collect();
+        let mut document = iwa::pages::read_with(&objects, &|path| {
+            names.iter().any(|n| package::zip_name_is(n, path))
+        })?;
+        for name in document.file_paths() {
+            if let Some(file) = package::zip_file(archive, &name) {
+                document.files.push((name, file));
+            }
+        }
+        return Ok(document);
     }
     let mut document = parse_pages(&package::zip_index(archive)?)?;
     for name in document.file_paths() {
@@ -75,10 +87,17 @@ pub fn read_pages_at(path: &Path) -> Result<PagesDocument, IworkError> {
             package::read_file_at(path, "Index.zip").ok_or(IworkError::Missing("Index.zip"))?;
         let mut index = zip::ZipArchive::new(std::io::Cursor::new(bytes))?;
         let objects = zip_archives(&mut index, true)?.ok_or(IworkError::Missing("Index"))?;
-        return iwa::pages::read(&objects);
+        return package_files(
+            path,
+            iwa::pages::read_with(&objects, &|p| package::file_at(path, p))?,
+        );
     }
     if path.is_dir() && path.join("Index").is_dir() {
-        return iwa::pages::read(&folder_archives(path)?);
+        let objects = folder_archives(path)?;
+        return package_files(
+            path,
+            iwa::pages::read_with(&objects, &|p| package::file_at(path, p))?,
+        );
     }
     if !path.is_dir() {
         return match package::open_zip(path)? {
@@ -86,7 +105,11 @@ pub fn read_pages_at(path: &Path) -> Result<PagesDocument, IworkError> {
             None => parse_pages(&read_index_at(path)?),
         };
     }
-    let mut document = parse_pages(&read_index_at(path)?)?;
+    package_files(path, parse_pages(&read_index_at(path)?)?)
+}
+
+/// A document with the files of its package folder that it uses.
+fn package_files(path: &Path, mut document: PagesDocument) -> Result<PagesDocument, IworkError> {
     for name in document.file_paths() {
         if let Some(file) = package::read_file_at(path, &name) {
             document.files.push((name, file));

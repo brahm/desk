@@ -444,3 +444,263 @@ fn w169_each_section_of_a_page_master_has_its_headers() {
         assert_eq!(header, ["Line", "", "End"]);
     }
 }
+
+fn pixel_png() -> Vec<u8> {
+    let mut bytes = Vec::new();
+    {
+        let mut encoder = png::Encoder::new(&mut bytes, 1, 1);
+        encoder.set_color(png::ColorType::Rgba);
+        let mut writer = encoder.write_header().unwrap();
+        writer.write_image_data(&[10, 20, 30, 255]).unwrap();
+    }
+    bytes
+}
+
+/// The placement of an object at a position, of a size.
+fn placement(x: f32, y: f32, w: f32, h: f32) -> Writer {
+    Writer::new().message(
+        1,
+        &Writer::new()
+            .message(1, &Writer::new().float(1, x).float(2, y))
+            .message(2, &Writer::new().float(1, w).float(2, h)),
+    )
+}
+
+#[test]
+fn w169_objects_on_the_pages_and_in_the_text_are_read() {
+    use desk_iwork::iwa::pages::object;
+    use desk_model::{Anchor, ObjectKind};
+    // A picture on the first page and a group of a shape on the second,
+    // a text box in the line of the text, and a table, which is left out.
+    let body = Writer::new()
+        .string(3, "A\u{fffc}B")
+        .message(5, &table(&[entry(0, 20)]))
+        .message(9, &table(&[entry(1, 40)]));
+    let page = |number: u64, objects: &[u64]| {
+        objects.iter().fold(Writer::new().uint(1, number), |p, id| {
+            p.message(4, &Writer::new().reference(1, *id))
+        })
+    };
+    let pages = Writer::new()
+        .message(1, &page(0, &[50, 70]))
+        .message(1, &page(1, &[60]));
+    let metadata = Writer::new().message(
+        4,
+        &Writer::new()
+            .uint(1, 900)
+            .string(3, "photo.png")
+            .string(4, "photo-900.png"),
+    );
+    let bytes = write_archive(&[
+        (
+            1,
+            kind::DOCUMENT,
+            Writer::new().reference(4, 10).reference(3, 30),
+        ),
+        (2, 11006, metadata),
+        (10, kind::TEXT, body),
+        (
+            20,
+            kind::PARAGRAPH_STYLE,
+            Writer::new().message(1, &Writer::new().string(2, "Body")),
+        ),
+        (30, kind::PAGE_GROUP, pages),
+        (40, object::ATTACHMENT, Writer::new().reference(1, 41)),
+        (
+            41,
+            object::SHAPE,
+            Writer::new()
+                .message(
+                    1,
+                    &Writer::new().message(1, &placement(0.0, 0.0, 100.0, 40.0)),
+                )
+                .reference(2, 42),
+        ),
+        (42, kind::TEXT, Writer::new().string(3, "Inside")),
+        (
+            50,
+            object::IMAGE,
+            Writer::new()
+                .message(1, &placement(72.0, 144.0, 200.0, 100.0))
+                .reference(15, 900),
+        ),
+        (
+            60,
+            object::GROUP,
+            Writer::new()
+                .message(1, &placement(10.0, 20.0, 50.0, 50.0))
+                .message(2, &Writer::new().uint(1, 61))
+                .message(2, &Writer::new().uint(1, 60)),
+        ),
+        (
+            61,
+            object::SHAPE,
+            Writer::new().message(
+                1,
+                &Writer::new()
+                    .message(1, &placement(0.0, 0.0, 50.0, 50.0))
+                    .message(
+                        3,
+                        &Writer::new().message(4, &Writer::new().uint(1, 1).float(2, 6.0)),
+                    ),
+            ),
+        ),
+        (70, object::TABLE, Writer::new()),
+    ]);
+    let file = flat_file(&[
+        ("Index/Document.iwa", bytes),
+        ("Data/photo-900.png", pixel_png()),
+    ]);
+    let (document, log) = read_pages_logged(&file).unwrap();
+    let objects = document.objects();
+    assert_eq!(objects.len(), 3, "{objects:?}");
+    let picture = objects
+        .iter()
+        .find(|o| matches!(o.kind, ObjectKind::Image(_)))
+        .unwrap();
+    assert_eq!(picture.frame.x, Length::from_pt(72.0));
+    assert_eq!(picture.frame.y, Length::from_pt(144.0));
+    assert_eq!(picture.frame.width, Length::from_pt(200.0));
+    let group = objects
+        .iter()
+        .find(|o| matches!(o.kind, ObjectKind::Group(_)))
+        .unwrap();
+    let ObjectKind::Group(children) = &group.kind else {
+        unreachable!()
+    };
+    assert_eq!(children.len(), 1);
+    assert!(matches!(children[0].kind, ObjectKind::Shape(_)));
+    let inline = objects
+        .iter()
+        .find(|o| matches!(o.kind, ObjectKind::TextBox(_)))
+        .unwrap();
+    assert_eq!(inline.anchor, Anchor::InText);
+    // The table, and the group inside itself, are left out and logged.
+    assert!(
+        log.entries()
+            .iter()
+            .any(|e| e.warning == Warning::Content(Content::FloatingObjects))
+    );
+}
+
+#[test]
+fn w169_the_text_of_objects_is_read_as_their_own() {
+    use desk_iwork::iwa::pages::object;
+    use desk_model::{MarginKind, MarginPages, MarginPlace, ObjectKind};
+    // A text box on the page with a note in its text, which is not a
+    // note of the body, and a text box in the line of a header.
+    let text_box = |text: u64| {
+        Writer::new()
+            .message(
+                1,
+                &Writer::new().message(1, &placement(0.0, 0.0, 100.0, 40.0)),
+            )
+            .reference(2, text)
+    };
+    let body = Writer::new()
+        .string(3, "Body")
+        .message(5, &table(&[entry(0, 20)]))
+        .message(17, &table(&[entry(0, 60)]));
+    let boxed = Writer::new()
+        .string(3, "Boxed\u{fffc}")
+        .message(16, &table(&[entry(5, 46)]));
+    let header = Writer::new()
+        .string(3, "H\u{fffc}")
+        .message(9, &table(&[entry(1, 51)]));
+    let bytes = write_archive(&[
+        (
+            1,
+            kind::DOCUMENT,
+            Writer::new().reference(4, 10).reference(3, 30),
+        ),
+        (10, kind::TEXT, body),
+        (
+            20,
+            kind::PARAGRAPH_STYLE,
+            Writer::new().message(1, &Writer::new().string(2, "Body")),
+        ),
+        (
+            30,
+            kind::PAGE_GROUP,
+            Writer::new().message(
+                1,
+                &Writer::new()
+                    .uint(1, 0)
+                    .message(4, &Writer::new().reference(1, 40)),
+            ),
+        ),
+        (40, object::SHAPE, text_box(45)),
+        (45, kind::TEXT, boxed),
+        (46, kind::NOTE, Writer::new().reference(2, 47)),
+        (47, kind::TEXT, Writer::new().string(3, "Note")),
+        (51, object::ATTACHMENT, Writer::new().reference(1, 52)),
+        (52, object::SHAPE, text_box(53)),
+        (53, kind::TEXT, Writer::new().string(3, "Confidential")),
+        (60, kind::PAGE_MASTER, Writer::new().reference(25, 70)),
+        (
+            70,
+            kind::HEADERS_AND_FOOTERS,
+            Writer::new().message(1, &Writer::new().uint(1, 80)),
+        ),
+        (80, kind::TEXT, header),
+    ]);
+    let document = read_pages(&flat_file(&[("Index/Document.iwa", bytes)])).unwrap();
+    assert!(document.notes().iter().next().is_none());
+    let texts: Vec<String> = document
+        .objects()
+        .iter()
+        .filter_map(|o| match &o.kind {
+            ObjectKind::TextBox(t) => Some(t.paragraphs.iter().map(|p| p.text()).collect()),
+            _ => None,
+        })
+        .collect();
+    assert!(texts.contains(&"Confidential".to_owned()), "{texts:?}");
+    assert!(texts.iter().any(|t| t.starts_with("Boxed")), "{texts:?}");
+    let header: Vec<String> = document
+        .section_headers_footers(None)
+        .get(MarginPlace::new(MarginKind::Header, MarginPages::Default))
+        .iter()
+        .map(|p| p.text())
+        .collect();
+    assert_eq!(header.len(), 1);
+}
+
+#[test]
+fn w169_groups_that_name_the_same_objects_again_stop() {
+    use desk_iwork::iwa::pages::object;
+    // Eight levels of groups, each naming the next a hundred times.
+    let mut objects = vec![
+        (
+            1,
+            kind::DOCUMENT,
+            Writer::new().reference(4, 10).reference(3, 30),
+        ),
+        (10, kind::TEXT, Writer::new().string(3, "Body")),
+        (
+            30,
+            kind::PAGE_GROUP,
+            Writer::new().message(
+                1,
+                &Writer::new()
+                    .uint(1, 0)
+                    .message(4, &Writer::new().reference(1, 100)),
+            ),
+        ),
+    ];
+    for level in 0..8u64 {
+        let group = (0..100).fold(
+            Writer::new().message(1, &placement(0.0, 0.0, 10.0, 10.0)),
+            |g, _| g.message(2, &Writer::new().uint(1, 101 + level)),
+        );
+        objects.push((100 + level, object::GROUP, group));
+    }
+    objects.push((
+        108,
+        object::SHAPE,
+        Writer::new().message(1, &Writer::new().message(1, &placement(0.0, 0.0, 1.0, 1.0))),
+    ));
+    let bytes = write_archive(&objects);
+    let started = std::time::Instant::now();
+    let _ = read_pages(&flat_file(&[("Index/Document.iwa", bytes)]));
+    assert!(started.elapsed() < std::time::Duration::from_secs(30));
+}
