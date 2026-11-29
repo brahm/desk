@@ -582,3 +582,125 @@ fn w169_objects_on_the_pages_and_in_the_text_are_read() {
             .any(|e| e.warning == Warning::Content(Content::FloatingObjects))
     );
 }
+
+#[test]
+fn w169_the_text_of_objects_is_read_as_their_own() {
+    use desk_iwork::iwa::pages::object;
+    use desk_model::{MarginKind, MarginPages, MarginPlace, ObjectKind};
+    // A text box on the page with a note in its text, which is not a
+    // note of the body, and a text box in the line of a header.
+    let text_box = |text: u64| {
+        Writer::new()
+            .message(
+                1,
+                &Writer::new().message(1, &placement(0.0, 0.0, 100.0, 40.0)),
+            )
+            .reference(2, text)
+    };
+    let body = Writer::new()
+        .string(3, "Body")
+        .message(5, &table(&[entry(0, 20)]))
+        .message(17, &table(&[entry(0, 60)]));
+    let boxed = Writer::new()
+        .string(3, "Boxed\u{fffc}")
+        .message(16, &table(&[entry(5, 46)]));
+    let header = Writer::new()
+        .string(3, "H\u{fffc}")
+        .message(9, &table(&[entry(1, 51)]));
+    let bytes = write_archive(&[
+        (
+            1,
+            kind::DOCUMENT,
+            Writer::new().reference(4, 10).reference(3, 30),
+        ),
+        (10, kind::TEXT, body),
+        (
+            20,
+            kind::PARAGRAPH_STYLE,
+            Writer::new().message(1, &Writer::new().string(2, "Body")),
+        ),
+        (
+            30,
+            kind::PAGE_GROUP,
+            Writer::new().message(
+                1,
+                &Writer::new()
+                    .uint(1, 0)
+                    .message(4, &Writer::new().reference(1, 40)),
+            ),
+        ),
+        (40, object::SHAPE, text_box(45)),
+        (45, kind::TEXT, boxed),
+        (46, kind::NOTE, Writer::new().reference(2, 47)),
+        (47, kind::TEXT, Writer::new().string(3, "Note")),
+        (51, object::ATTACHMENT, Writer::new().reference(1, 52)),
+        (52, object::SHAPE, text_box(53)),
+        (53, kind::TEXT, Writer::new().string(3, "Confidential")),
+        (60, kind::PAGE_MASTER, Writer::new().reference(25, 70)),
+        (
+            70,
+            kind::HEADERS_AND_FOOTERS,
+            Writer::new().message(1, &Writer::new().uint(1, 80)),
+        ),
+        (80, kind::TEXT, header),
+    ]);
+    let document = read_pages(&flat_file(&[("Index/Document.iwa", bytes)])).unwrap();
+    assert!(document.notes().iter().next().is_none());
+    let texts: Vec<String> = document
+        .objects()
+        .iter()
+        .filter_map(|o| match &o.kind {
+            ObjectKind::TextBox(t) => Some(t.paragraphs.iter().map(|p| p.text()).collect()),
+            _ => None,
+        })
+        .collect();
+    assert!(texts.contains(&"Confidential".to_owned()), "{texts:?}");
+    assert!(texts.iter().any(|t| t.starts_with("Boxed")), "{texts:?}");
+    let header: Vec<String> = document
+        .section_headers_footers(None)
+        .get(MarginPlace::new(MarginKind::Header, MarginPages::Default))
+        .iter()
+        .map(|p| p.text())
+        .collect();
+    assert_eq!(header.len(), 1);
+}
+
+#[test]
+fn w169_groups_that_name_the_same_objects_again_stop() {
+    use desk_iwork::iwa::pages::object;
+    // Eight levels of groups, each naming the next a hundred times.
+    let mut objects = vec![
+        (
+            1,
+            kind::DOCUMENT,
+            Writer::new().reference(4, 10).reference(3, 30),
+        ),
+        (10, kind::TEXT, Writer::new().string(3, "Body")),
+        (
+            30,
+            kind::PAGE_GROUP,
+            Writer::new().message(
+                1,
+                &Writer::new()
+                    .uint(1, 0)
+                    .message(4, &Writer::new().reference(1, 100)),
+            ),
+        ),
+    ];
+    for level in 0..8u64 {
+        let group = (0..100).fold(
+            Writer::new().message(1, &placement(0.0, 0.0, 10.0, 10.0)),
+            |g, _| g.message(2, &Writer::new().uint(1, 101 + level)),
+        );
+        objects.push((100 + level, object::GROUP, group));
+    }
+    objects.push((
+        108,
+        object::SHAPE,
+        Writer::new().message(1, &Writer::new().message(1, &placement(0.0, 0.0, 1.0, 1.0))),
+    ));
+    let bytes = write_archive(&objects);
+    let started = std::time::Instant::now();
+    let _ = read_pages(&flat_file(&[("Index/Document.iwa", bytes)]));
+    assert!(started.elapsed() < std::time::Duration::from_secs(30));
+}

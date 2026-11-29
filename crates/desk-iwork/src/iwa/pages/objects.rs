@@ -44,6 +44,13 @@ pub mod object {
 /// How deep groups are read inside groups.
 const MAX_GROUPS: usize = 8;
 
+/// How many objects a document may have, counting each time a group
+/// names one.
+pub(super) const MAX_OBJECTS: usize = 100_000;
+
+/// How deep the texts of objects are read inside the texts of objects.
+const MAX_OBJECT_TEXTS: usize = 2;
+
 /// The files of the package, by their identifier: the paths in it where
 /// each may be, the first that the package has.
 pub fn data_files(archive: &Archive, exists: &dyn Fn(&str) -> bool) -> HashMap<u64, String> {
@@ -234,6 +241,11 @@ impl Reader<'_> {
                         drawable.order = i32::try_from(drawables.len()).unwrap_or(i32::MAX);
                         drawables.push(drawable);
                     }
+                    // The objects of a group were counted each.
+                    Some(Drawable {
+                        kind: DrawableKind::Group(_),
+                        ..
+                    }) => {}
                     _ => self.skip("drawables"),
                 }
             }
@@ -253,12 +265,29 @@ impl Reader<'_> {
         Some(ident)
     }
 
+    /// The text of an object, read as text of its own wherever the
+    /// object is: in the body, a header or a note.
+    fn object_text(&mut self, id: u64) -> Vec<crate::pages::Paragraph> {
+        if self.in_object >= MAX_OBJECT_TEXTS {
+            self.skip("drawables");
+            return Vec::new();
+        }
+        let depth = self.depth;
+        self.depth = depth.min(super::MAX_DEPTH - 1);
+        self.in_object += 1;
+        let text = self.text(id);
+        self.in_object -= 1;
+        self.depth = depth;
+        text
+    }
+
     /// An object, by its identifier, in the groups `within`: a group in
     /// itself is left out.
     fn drawable(&mut self, id: u64, place: &Place, within: &[u64]) -> Option<Drawable> {
-        if within.contains(&id) {
+        if within.contains(&id) || self.budget == 0 {
             return None;
         }
+        self.budget -= 1;
         let (kind, message) = self.archive.get(id)?;
         let (geometry, kind) = match kind {
             object::IMAGE => {
@@ -304,7 +333,7 @@ impl Reader<'_> {
                 let geometry = geometry(shape.and_then(|s| s.message(1)));
                 let text = message
                     .reference(2)
-                    .map(|t| self.text(t))
+                    .map(|t| self.object_text(t))
                     .unwrap_or_default();
                 let text_box = !text.is_empty()
                     && shape.and_then(|s| s.message(3)).is_none_or(|p| {

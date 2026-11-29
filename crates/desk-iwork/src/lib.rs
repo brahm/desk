@@ -60,8 +60,9 @@ fn read_zip<R: std::io::Read + std::io::Seek>(
             .file_names()
             .filter_map(|name| name.ok().map(|name| name.into_owned()))
             .collect();
-        let mut document =
-            iwa::pages::read_with(&objects, &|path| names.iter().any(|n| n == path))?;
+        let mut document = iwa::pages::read_with(&objects, &|path| {
+            names.iter().any(|n| package::zip_name_is(n, path))
+        })?;
         for name in document.file_paths() {
             if let Some(file) = package::zip_file(archive, &name) {
                 document.files.push((name, file));
@@ -88,14 +89,14 @@ pub fn read_pages_at(path: &Path) -> Result<PagesDocument, IworkError> {
         let objects = zip_archives(&mut index, true)?.ok_or(IworkError::Missing("Index"))?;
         return package_files(
             path,
-            iwa::pages::read_with(&objects, &|p| path.join(p).is_file())?,
+            iwa::pages::read_with(&objects, &|p| package::file_at(path, p))?,
         );
     }
     if path.is_dir() && path.join("Index").is_dir() {
         let objects = folder_archives(path)?;
         return package_files(
             path,
-            iwa::pages::read_with(&objects, &|p| path.join(p).is_file())?,
+            iwa::pages::read_with(&objects, &|p| package::file_at(path, p))?,
         );
     }
     if !path.is_dir() {

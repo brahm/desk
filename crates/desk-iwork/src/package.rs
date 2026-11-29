@@ -139,9 +139,24 @@ pub(crate) fn zip_file<R: Read + Seek>(archive: &mut ZipArchive<R>, name: &str) 
     let path = archive
         .file_names()
         .filter_map(|path| path.ok().map(|path| path.into_owned()))
-        .filter(|path| path == name || path.split_once('/').is_some_and(|(_, rest)| rest == name))
+        .filter(|path| zip_name_is(path, name))
         .min_by_key(String::len)?;
     limited(archive.by_name(&path).ok()?).ok()
+}
+
+/// Whether a package folder has a file at this path that
+/// [`read_file_at`] reads.
+pub fn file_at(package: &Path, name: &str) -> bool {
+    inside(name)
+        && fs::canonicalize(package).is_ok_and(|root| {
+            fs::canonicalize(package.join(name)).is_ok_and(|p| p.starts_with(&root) && p.is_file())
+        })
+}
+
+/// Whether a name of a flat file is this path of the package, at the
+/// root or in the one folder that the package was zipped from.
+pub(crate) fn zip_name_is(path: &str, name: &str) -> bool {
+    path == name || path.split_once('/').is_some_and(|(_, rest)| rest == name)
 }
 
 /// A file of a package folder, by its path in the package.

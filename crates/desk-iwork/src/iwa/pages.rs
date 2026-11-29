@@ -126,6 +126,8 @@ pub fn read_with(
         archive,
         notes: Vec::new(),
         depth: 0,
+        in_object: 0,
+        budget: objects::MAX_OBJECTS,
         skipped: Vec::new(),
         listed: Vec::new(),
         sections: Vec::new(),
@@ -465,6 +467,13 @@ struct Reader<'a> {
     archive: &'a Archive,
     notes: Vec<Vec<Paragraph>>,
     depth: usize,
+    /// How many objects the text being read is inside: the text of an
+    /// object has none of what only the body has, its sections, columns
+    /// and notes.
+    in_object: usize,
+    /// How many more objects may be read, against a document whose
+    /// groups name the same objects again and again.
+    budget: usize,
     /// What was left out, by the names that the reader of Pages '09
     /// gives it, and how many times.
     skipped: Vec<(String, usize)>,
@@ -658,12 +667,12 @@ impl Reader<'_> {
         let comments = table(text, 23);
         // The page masters of the body: where each section starts, with
         // its headers and footers.
-        let masters = if self.depth == 1 {
+        let masters = if self.depth == 1 && self.in_object == 0 {
             table(text, 17)
         } else {
             Vec::new()
         };
-        let layouts = if self.depth == 1 {
+        let layouts = if self.depth == 1 && self.in_object == 0 {
             table(text, 12)
         } else {
             Vec::new()
@@ -724,7 +733,7 @@ impl Reader<'_> {
             }
             // Notes are of the body: a note in a note is left out.
             for (_, e) in starting(&notes, &mut next[5], here) {
-                if field.is_some() || !object || self.depth != 1 {
+                if field.is_some() || !object || self.depth != 1 || self.in_object != 0 {
                     continue;
                 }
                 match e.reference(2).and_then(|id| archive.get_of(id, kind::NOTE)) {
