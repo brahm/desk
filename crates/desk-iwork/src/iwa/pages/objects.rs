@@ -267,7 +267,7 @@ impl Reader<'_> {
 
     /// The text of an object, read as text of its own wherever the
     /// object is: in the body, a header or a note.
-    fn object_text(&mut self, id: u64) -> Vec<crate::pages::Paragraph> {
+    pub(super) fn object_text(&mut self, id: u64) -> Vec<crate::pages::Paragraph> {
         if self.in_object >= MAX_OBJECT_TEXTS {
             self.skip("drawables");
             return Vec::new();
@@ -369,7 +369,10 @@ impl Reader<'_> {
             }
             object::TABLE => (
                 geometry(message.message(1)),
-                DrawableKind::Other("tabular-info".into()),
+                match self.table(message) {
+                    Some(table) => DrawableKind::Table(Box::new(table)),
+                    None => DrawableKind::Other("tabular-info".into()),
+                },
             ),
             _ => return None,
         };

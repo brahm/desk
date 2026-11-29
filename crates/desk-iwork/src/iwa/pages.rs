@@ -31,8 +31,10 @@ use crate::sf::{
 };
 
 mod objects;
+mod tables;
 
 pub use objects::object;
+pub use tables::table;
 
 /// The types of the objects that the reader knows.
 pub mod kind {

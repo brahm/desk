@@ -704,3 +704,131 @@ fn w169_groups_that_name_the_same_objects_again_stop() {
     let _ = read_pages(&flat_file(&[("Index/Document.iwa", bytes)]));
     assert!(started.elapsed() < std::time::Duration::from_secs(30));
 }
+
+#[test]
+fn w169_tables_are_read_with_what_their_cells_hold() {
+    use desk_iwork::iwa::pages::{object, table};
+    use desk_model::ObjectKind;
+    use desk_model::table::{Content, Num};
+    // A table of two rows and three columns, on the page: a text, a
+    // number as a decimal and a text with its paragraphs in the first
+    // row, a date in the second.
+    let record = |flags: u32, payload: &[u8]| {
+        let mut bytes = vec![5, 0, 0, 0, 0, 0, 0, 0];
+        bytes.extend(flags.to_le_bytes());
+        bytes.extend(payload);
+        bytes
+    };
+    let mut decimal = [0u8; 16];
+    decimal[0] = 42;
+    decimal[14..16].copy_from_slice(&12_352u16.to_le_bytes());
+    let row = |cells: &[Vec<u8>]| {
+        let mut data = Vec::new();
+        let mut places = Vec::new();
+        for cell in cells {
+            places.extend(u16::try_from(data.len()).unwrap().to_le_bytes());
+            data.extend(cell);
+        }
+        (data, places)
+    };
+    let (first, first_places) = row(&[
+        record(8, &3u32.to_le_bytes()),
+        record(1, &decimal),
+        record(0x10, &1u32.to_le_bytes()),
+    ]);
+    let (second, second_places) = row(&[record(4, &(86_400.0f64).to_le_bytes())]);
+    let tile = Writer::new()
+        .message(
+            5,
+            &Writer::new()
+                .uint(1, 0)
+                .bytes(6, &first)
+                .bytes(7, &first_places),
+        )
+        .message(
+            5,
+            &Writer::new()
+                .uint(1, 1)
+                .bytes(6, &second)
+                .bytes(7, &second_places),
+        );
+    let grid = Writer::new()
+        .message(1, &Writer::new().reference(2, 230))
+        .reference(2, 231)
+        .message(
+            3,
+            &Writer::new().message(1, &Writer::new().uint(1, 0).reference(2, 220)),
+        )
+        .reference(4, 240)
+        .reference(17, 241);
+    let model = Writer::new()
+        .uint(6, 2)
+        .uint(7, 3)
+        .string(8, "Prices")
+        .uint(9, 1)
+        .message(4, &grid);
+    let bytes = write_archive(&[
+        (
+            1,
+            kind::DOCUMENT,
+            Writer::new().reference(4, 10).reference(3, 30),
+        ),
+        (10, kind::TEXT, Writer::new().string(3, "Body")),
+        (
+            30,
+            kind::PAGE_GROUP,
+            Writer::new().message(
+                1,
+                &Writer::new()
+                    .uint(1, 0)
+                    .message(4, &Writer::new().reference(1, 200)),
+            ),
+        ),
+        (
+            200,
+            object::TABLE,
+            Writer::new()
+                .message(1, &placement(72.0, 72.0, 300.0, 40.0))
+                .reference(2, 210),
+        ),
+        (210, table::MODEL, model),
+        (220, table::TILE, tile),
+        (
+            230,
+            table::LINES,
+            Writer::new().message(2, &Writer::new().uint(1, 1).float(2, 30.0)),
+        ),
+        (
+            231,
+            table::LINES,
+            Writer::new().message(2, &Writer::new().uint(1, 0).float(2, 120.0)),
+        ),
+        (
+            240,
+            table::LIST,
+            Writer::new()
+                .uint(1, 1)
+                .message(3, &Writer::new().uint(1, 3).string(3, "Apple")),
+        ),
+        (
+            241,
+            table::LIST,
+            Writer::new()
+                .uint(1, 8)
+                .message(3, &Writer::new().uint(1, 1).reference(9, 250)),
+        ),
+        (250, kind::TEXT, Writer::new().string(3, "Two\nlines")),
+    ]);
+    let document = read_pages(&flat_file(&[("Index/Document.iwa", bytes)])).unwrap();
+    let objects = document.objects();
+    let ObjectKind::Table(table) = &objects.iter().next().unwrap().kind else {
+        panic!("{objects:?}")
+    };
+    assert_eq!(table.cell(0, 0).content, Content::Text("Apple".into()));
+    assert_eq!(table.cell(0, 1).content, Content::Number(Num(42.0)));
+    assert!(matches!(
+        &table.cell(0, 2).content,
+        Content::Text(t) if t.to_string().contains("lines")
+    ));
+    assert_eq!(table.cell(1, 0).content, Content::Date(Num(36_893.0)));
+}
