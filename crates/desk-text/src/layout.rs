@@ -385,6 +385,34 @@ impl TextSystem {
         choice
     }
 
+    /// The bytes of the font file that lays out a family in a weight and
+    /// slant, for the fonts that an EPUB carries (W032): none when the
+    /// face is one of a collection of several, which a book cannot name.
+    pub fn font_file(&mut self, family: &str, weight: u16, italic: bool) -> Option<Vec<u8>> {
+        use parley::fontique::{FontStyle, FontWeight, FontWidth};
+        let used = self.font_choice(family).used;
+        let collection = &mut self.fonts.collection;
+        let id = collection.family_id(&used)?;
+        let info = collection.family(id)?;
+        let style = if italic {
+            FontStyle::Italic
+        } else {
+            FontStyle::Normal
+        };
+        let font = info.match_font(
+            FontWidth::NORMAL,
+            style,
+            FontWeight::new(f32::from(weight)),
+            false,
+        )?;
+        if font.index() != 0 {
+            return None;
+        }
+        let blob = font.load(None)?;
+        let data: &[u8] = blob.as_ref();
+        (!data.starts_with(b"ttcf")).then(|| data.to_vec())
+    }
+
     /// Forgets the fonts chosen so far, so that [`TextSystem::substitutions`]
     /// lists only those of the documents laid out from now on. The system
     /// fonts stay loaded.

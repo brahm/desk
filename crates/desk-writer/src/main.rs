@@ -43,7 +43,48 @@ const OPENER: Opener = Opener {
         named_styles: true,
     }),
     word: Some(word),
+    epub: Some(epub),
 };
+
+/// Writes a document as an EPUB book (W032, W174).
+fn epub(
+    document: &Document,
+    settings: &desk_ui::EpubSettings,
+    pictures: &desk_ui::EpubPictures,
+) -> Result<Vec<u8>, String> {
+    use desk_filters::{EpubCover, EpubLayout};
+    let options = desk_filters::EpubOptions {
+        title: settings.title.clone(),
+        author: settings.author.clone(),
+        cover: match (&settings.cover, settings.first_page_cover) {
+            (_, true) => EpubCover::FirstPage,
+            (Some(image), false) => EpubCover::Image(image.clone()),
+            (None, false) => EpubCover::None,
+        },
+        layout: if settings.fixed {
+            EpubLayout::Fixed
+        } else {
+            EpubLayout::Reflowable
+        },
+        category: settings.category.clone(),
+        language: settings.language.clone(),
+        use_toc: settings.use_toc,
+        embed_fonts: settings.embed_fonts,
+    };
+    desk_filters::write_epub(
+        document,
+        &options,
+        &desk_filters::EpubExtras {
+            picture: pictures.pictures.picture,
+            page_starts: pictures.pictures.page_starts,
+            pages: pictures.pages,
+            page_size: pictures.page_size,
+            font: pictures.font,
+            modified: pictures.modified,
+        },
+    )
+    .map_err(|e| e.to_string())
+}
 
 /// Writes a document as a Word document (W172).
 fn word(document: &Document, pictures: &ExportPictures) -> Result<Vec<u8>, String> {

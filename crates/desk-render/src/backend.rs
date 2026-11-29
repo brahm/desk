@@ -11,6 +11,7 @@ use std::rc::Rc;
 
 use cairo::{
     Context, FontFace, FontOptions, HintMetrics, HintStyle, Matrix, PdfMetadata, PdfSurface,
+    SvgSurface, SvgUnit,
 };
 use desk_model::{Metadata, Rgba};
 use desk_text::FontData;
@@ -856,6 +857,22 @@ impl Painter {
         });
         let surface = PdfSurface::for_stream(width, height, Vec::<u8>::new())?;
         self.render_pdf(&surface, pages, metadata)?;
+        let stream = surface.finish_output_stream().map_err(|e| e.error)?;
+        Ok(*stream
+            .downcast::<Vec<u8>>()
+            .expect("the stream is the vector given above"))
+    }
+
+    /// A page as an SVG image, its size in points, for the pages of a
+    /// fixed layout EPUB (W032).
+    pub fn svg_bytes(&mut self, page: &DisplayList) -> Result<Vec<u8>, RenderError> {
+        let (width, height) = (f64::from(page.width), f64::from(page.height));
+        let mut surface = SvgSurface::for_stream(width, height, Vec::<u8>::new())?;
+        surface.set_document_unit(SvgUnit::Pt);
+        {
+            let cr = Context::new(&surface)?;
+            self.paint(&cr, page)?;
+        }
         let stream = surface.finish_output_stream().map_err(|e| e.error)?;
         Ok(*stream
             .downcast::<Vec<u8>>()

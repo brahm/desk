@@ -166,6 +166,56 @@ pub struct Opener {
     /// Writes a document as a Word document, for File > Export To > Word
     /// (W172); none when the app does not export to Word.
     pub word: Option<WordFn>,
+    /// Writes a document as an EPUB book, for File > Export To > EPUB
+    /// (W032, W174); none when the app does not export to EPUB.
+    pub epub: Option<EpubFn>,
+}
+
+/// Writes a document as an EPUB book, as it was asked for, with pictures
+/// of what a book cannot hold and of the pages.
+pub type EpubFn = fn(&Document, &EpubSettings, &EpubPictures) -> Result<Vec<u8>, String>;
+
+/// What the EPUB export asks for (EXP-09).
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct EpubSettings {
+    /// The title of the book.
+    pub title: String,
+    /// Its author.
+    pub author: String,
+    /// Whether the first page of the document is the cover.
+    pub first_page_cover: bool,
+    /// A picture, PNG or JPEG, for the cover; none for no cover unless
+    /// the first page is.
+    pub cover: Option<Vec<u8>>,
+    /// Whether each page of the book is a page of the document, rather
+    /// than text that flows.
+    pub fixed: bool,
+    /// The category of the book, empty for none.
+    pub category: String,
+    /// Its language, as a BCP 47 tag.
+    pub language: String,
+    /// Whether its table of contents lists the styles that the tables of
+    /// contents of the document list.
+    pub use_toc: bool,
+    /// Whether the fonts go inside.
+    pub embed_fonts: bool,
+}
+
+/// The file of a font, by family, weight and italic.
+pub type FontFile<'a> = dyn Fn(&str, u16, bool) -> Option<Vec<u8>> + 'a;
+
+/// What the EPUB export takes from the window beside the document.
+pub struct EpubPictures<'a> {
+    /// Pictures of objects, and where the pages start.
+    pub pictures: ExportPictures<'a>,
+    /// The pages as SVG, when the book needs them.
+    pub pages: &'a [Vec<u8>],
+    /// The size of the pages, in points.
+    pub page_size: (f64, f64),
+    /// The file of a font, by family, weight and italic.
+    pub font: &'a FontFile<'a>,
+    /// When the book is made, as `2026-11-29T12:00:00Z`.
+    pub modified: &'a str,
 }
 
 /// Writes a document as a Word document, with pictures of what Word

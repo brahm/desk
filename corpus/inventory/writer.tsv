@@ -31,8 +31,8 @@ W027	3.2 Documents, templates and files	Lock document	Different	15.4	D-001	In	Mi
 W028	3.2 Documents, templates and files	Document information (author, title, keywords, comments)	Only '09	'09, in the form of the 15	D-002	In	Done	-	done	Document information in the Inspector (DOC-19)
 W029	3.2 Documents, templates and files	Reduce file size	Different	15.4	D-001	In	Partial	-	W5	Reduce images and media like the '09 (OBJ-05, OBJ-20); the video options of the 15 (H.264/HEVC, quality) are missing
 W030	3.2 Documents, templates and files	Open formats	Different	15.4, plus what the '09 did	D-001, D-003	In	Partial	the target changed	W5	Opens ODT, Pages '09 and Word .docx (DOC-03, DOC-22, DOC-23); the .doc of Word 97–2003, RTF, plain text and AppleWorks belong to phase 10
-W031	3.2 Documents, templates and files	Export	Different	15.4	D-001	In	Partial	D-019	W5	D-019: only ODF, Microsoft Office, PDF and EPUB. Export To > PDF from the window since W5 step 3; Word and EPUB come later in W5
-W032	3.2 Documents, templates and files	ePub	Different	15.4	D-001	In	Missing	-	W5	Reflowable and fixed EPUB (phase 10)
+W031	3.2 Documents, templates and files	Export	Different	15.4	D-001	In	Partial	D-019	W5	D-019: only ODF, Microsoft Office, PDF and EPUB. Export To > PDF, Word and EPUB from the window (W5 steps 3 to 5); the passwords come in step 6
+W032	3.2 Documents, templates and files	ePub	Different	15.4	D-001	In	Done	-	W5	Export To > EPUB with the options of Pages 15.4, reflowable or fixed layout (EXP-09; W5 step 5)
 W033	3.2 Documents, templates and files	Publish to Apple Books 🌐	Only 15	15.4	D-001	Out: AI, online or paid (D-004)	Out of scope	-	-	Publish to Apple Books (online)
 W034	3.2 Documents, templates and files	Print	Different	15.4	D-001	In	Done	-	W5	File > Print with the print dialog of GNOME, on the paper of the document, with Print comments and Print page backgrounds in a tab of its own (EXP-03, EXP-04; W5 step 3)
 W035	3.2 Documents, templates and files	Envelopes	Equal	Equal in both	-	In	Missing	-	W5	Envelope templates (phase 9)
@@ -174,4 +174,4 @@ W170	File compatibility (D-010, D-019)	Open current Microsoft Office files	-	Pro
 W171	File compatibility (D-010, D-019)	Save ODF with the Desk extensions	-	Project decision	D-009	In	Done	-	done	-
 W172	File compatibility (D-010, D-019)	Export to Microsoft Office	-	Project decision	D-019	In	Partial	-	W5	File > Export To > Word writes .docx through desk-ooxml (EXP-06; W5 step 4), with shapes, text boxes and charts as pictures; the password comes with W026 in step 6
 W173	File compatibility (D-010, D-019)	Export PDF	-	Project decision	D-019	In	Partial	-	W5	Export To > PDF with Image Quality and Include comments (W5 step 3); the password, and the links and outline of the PDF, come later in W5
-W174	File compatibility (D-010, D-019)	Export EPUB	-	Project decision	D-019	In	Missing	-	W5	-
+W174	File compatibility (D-010, D-019)	Export EPUB	-	Project decision	D-019	In	Done	-	W5	EPUB 3.3 written by desk-filters, checked with EPUBCheck 5.2.1 (W5 step 5)

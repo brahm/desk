@@ -59,6 +59,9 @@ pub enum FilterError {
     Ooxml(desk_ooxml::OoxmlError),
     /// The document could not be built.
     Model(ModelError),
+    /// A package of another format, as an EPUB book, could not be
+    /// written.
+    Write(String),
 }
 
 impl fmt::Display for FilterError {
@@ -68,6 +71,7 @@ impl fmt::Display for FilterError {
             Self::Iwork(error) => error.fmt(f),
             Self::Ooxml(error) => error.fmt(f),
             Self::Model(error) => write!(f, "the document could not be built: {error:?}"),
+            Self::Write(error) => write!(f, "the file could not be written: {error}"),
         }
     }
 }

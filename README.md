@@ -123,12 +123,12 @@ its reason is in [docs/decisions.md](docs/decisions.md).
 Desk Writer came first, because the text engine is the hardest part and
 the other two apps depend on it. It has its text engine, document
 structure, writing tools, objects, tables and charts
-(<!-- parity -->264 of the 343 rows of its parity matrix have tests, 88 of them against what Pages itself laid out, all of them alike<!-- /parity -->):
+(<!-- parity -->265 of the 343 rows of its parity matrix have tests, 88 of them against what Pages itself laid out, all of them alike<!-- /parity -->):
 it opens ODT, Pages '09 and Word documents and saves ODT, edits and formats text
 with styles and a screen reader, checks spelling and grammar, lays out
 sections, headers, footers, notes and tables of contents as Pages does,
-places pictures, shapes, text boxes and media with text wrap, and exports
-PDF from the command line with `desk-convert`. It is in beta, still in the
+places pictures, shapes, text boxes and media with text wrap, prints, and
+exports PDF, Word and EPUB. It is in beta, still in the
 old window. Desk Tables and Desk Slides have their window and engines for
 tables, formulas, charts and animation that the apps do not use yet.
 
