@@ -1048,12 +1048,14 @@ impl DocumentWindow {
                 );
             }
             crate::templates::NewDocuments::Mine(name) => {
-                // A template that is gone leaves the chooser in sight.
-                if let Some(path) = opener.template.and_then(|format| {
+                match opener.template.and_then(|format| {
                     crate::templates::path_in(&crate::templates::folder(), &name, format.extension)
                         .filter(|path| path.is_file())
                 }) {
-                    self.load(opener, &path);
+                    Some(path) => self.load(opener, &path),
+                    // A template that is gone gives Blank, as Preferences
+                    // then shows.
+                    None => self.new_from_blank(),
                 }
             }
         }
@@ -1274,7 +1276,10 @@ impl DocumentWindow {
                         .set_revealed(shown.lossy && crate::preferences::get().show_warnings);
                     *this.warnings.borrow_mut() = shown.warnings;
                     this.enable_warnings();
-                    remember_recent(&path);
+                    // A template is not a document that was opened.
+                    if !shown.template {
+                        remember_recent(&path);
+                    }
                     then(this);
                 }
             }),
@@ -2285,6 +2290,7 @@ impl DocumentWindow {
             crate::export::FileKind {
                 extension: format.extension,
                 media_type: format.media_type,
+                template: Some(format.name),
             },
             folder.as_deref(),
             &self.stem(),
@@ -2378,7 +2384,12 @@ impl DocumentWindow {
             }
             let new = typed.text();
             match crate::templates::rename(&path, &new) {
-                Ok(_) => {}
+                Ok(renamed) => {
+                    // For New Documents follows the template it names.
+                    if let Some(stem) = renamed.file_stem().and_then(|s| s.to_str()) {
+                        crate::templates::renamed_in_preferences(&old, Some(stem));
+                    }
+                }
                 Err(error) if error.kind() == std::io::ErrorKind::AlreadyExists => this.alert(
                     &tr("Cannot rename {name}").replace("{name}", &old),
                     &tr("My Templates has a template of this name."),
@@ -2418,8 +2429,11 @@ impl DocumentWindow {
             if response != "delete" {
                 return;
             }
-            if let Err(error) = crate::templates::remove(&path) {
-                this.alert(&tr("Cannot delete {name}").replace("{name}", &name), &error);
+            match crate::templates::remove(&path) {
+                Ok(()) => crate::templates::renamed_in_preferences(&name, None),
+                Err(error) => {
+                    this.alert(&tr("Cannot delete {name}").replace("{name}", &name), &error);
+                }
             }
             if let Some(gallery) = &this.gallery {
                 gallery.refresh();

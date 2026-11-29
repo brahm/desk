@@ -236,8 +236,9 @@ pub struct TemplateFormat {
     /// as a PNG image when there is one, encrypted with the password of
     /// the document when it has one (W026).
     pub save: SaveFn,
-    /// The preview of the first page that a template keeps, a PNG image.
-    pub thumbnail: fn(&[u8]) -> Option<Vec<u8>>,
+    /// The preview of the first page that the template file keeps, a PNG
+    /// image, read without the rest of the file.
+    pub thumbnail: fn(&Path) -> Option<Vec<u8>>,
 }
 
 /// Writes a document as an EPUB book, as it was asked for, with pictures

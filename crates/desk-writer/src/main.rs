@@ -52,7 +52,7 @@ const OPENER: Opener = Opener {
         extension: "ott",
         media_type: desk_filters::TEMPLATE_MEDIA_TYPE,
         save: save_template,
-        thumbnail: desk_filters::thumbnail,
+        thumbnail: desk_filters::thumbnail_at,
     }),
 };
 

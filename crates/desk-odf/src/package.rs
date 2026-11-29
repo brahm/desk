@@ -232,7 +232,17 @@ pub fn is_template(bytes: &[u8]) -> bool {
 
 /// The preview of the first page that a package keeps, a PNG image.
 pub fn thumbnail(bytes: &[u8]) -> Option<Vec<u8>> {
-    let mut archive = ZipArchive::new(Cursor::new(bytes)).ok()?;
+    thumbnail_in(Cursor::new(bytes))
+}
+
+/// The preview of the first page that the package `path` keeps, read
+/// without reading the rest of it.
+pub fn thumbnail_at(path: &std::path::Path) -> Option<Vec<u8>> {
+    thumbnail_in(std::fs::File::open(path).ok()?)
+}
+
+fn thumbnail_in(reader: impl Read + std::io::Seek) -> Option<Vec<u8>> {
+    let mut archive = ZipArchive::new(reader).ok()?;
     let file = archive.by_name(THUMBNAIL).ok()?;
     // A preview is at most 256 pixels a side: a few hundred kilobytes.
     const MAX_PREVIEW: u64 = 4 << 20;

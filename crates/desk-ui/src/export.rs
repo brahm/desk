@@ -391,44 +391,54 @@ pub struct FileKind {
     pub extension: &'static str,
     /// Its media type.
     pub media_type: &'static str,
+    /// The name of a kind of template, which a template is saved as
+    /// (W023); none for an export.
+    pub template: Option<&'static str>,
 }
 
 /// PDF.
 pub const PDF: FileKind = FileKind {
     extension: "pdf",
     media_type: "application/pdf",
+    template: None,
 };
 
 /// EPUB (W174).
 pub const EPUB: FileKind = FileKind {
     extension: "epub",
     media_type: "application/epub+zip",
+    template: None,
 };
 
 /// Word (W172).
 pub const WORD: FileKind = FileKind {
     extension: "docx",
     media_type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    template: None,
 };
 
 impl FileKind {
     /// The name of its files in the filter of the Save dialog.
     fn filter_name(self) -> String {
+        if let Some(name) = self.template {
+            return tr(name);
+        }
         match self.extension {
             "pdf" => tr("PDF document"),
             "epub" => tr("EPUB book"),
-            "docx" => tr("Word document"),
-            _ => tr("Template"),
+            _ => tr("Word document"),
         }
     }
 
     /// The title of the Save dialog.
     fn title(self) -> String {
+        if self.template.is_some() {
+            return tr("Save as Template");
+        }
         match self.extension {
             "pdf" => tr("Export to PDF"),
             "epub" => tr("Export to EPUB"),
-            "docx" => tr("Export to Word"),
-            _ => tr("Save as Template"),
+            _ => tr("Export to Word"),
         }
     }
 }

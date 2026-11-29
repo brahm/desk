@@ -28,7 +28,7 @@ pub use desk_odf::{
 };
 /// Templates of ODF, which open as new documents, and the preview of
 /// the first page that a package keeps (DOC-13).
-pub use desk_odf::{TEMPLATE_MEDIA_TYPE, is_template, thumbnail};
+pub use desk_odf::{TEMPLATE_MEDIA_TYPE, is_template, thumbnail, thumbnail_at};
 /// The password to open of a Word document (W172, EXP-08).
 pub use desk_ooxml::encrypt_docx;
 pub use docx::{DocxExtras, write_docx};

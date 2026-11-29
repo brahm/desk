@@ -665,6 +665,10 @@ fn doc_13_a_template_is_a_package_of_its_own_media_type() {
     // It reads as the document it was made from, with its preview.
     assert_eq!(read_odt(&bytes).unwrap(), full_document());
     assert_eq!(desk_odf::thumbnail(&bytes).as_deref(), Some(&png[..]));
+    let path = std::env::temp_dir().join(format!("desk-odf-{}-template.ott", std::process::id()));
+    std::fs::write(&path, &bytes).unwrap();
+    assert_eq!(desk_odf::thumbnail_at(&path).as_deref(), Some(&png[..]));
+    std::fs::remove_file(&path).unwrap();
     assert_eq!(
         desk_odf::thumbnail(&write_odt(&full_document()).unwrap()),
         None

@@ -37,9 +37,9 @@ pub(crate) fn list_in(folder: &Path, extension: &str) -> Vec<Template> {
         .filter_map(Result::ok)
         .map(|entry| entry.path())
         .filter(|path| {
-            path.extension()
-                .is_some_and(|e| e.eq_ignore_ascii_case(extension))
-                && path.is_file()
+            // As the name of a template is found again: the extension as
+            // it is written.
+            path.extension().is_some_and(|e| e == extension) && path.is_file()
         })
         .filter_map(|path| {
             let name = path.file_stem()?.to_str()?.to_owned();
@@ -110,9 +110,15 @@ pub(crate) fn rename(path: &Path, name: &str) -> std::io::Result<PathBuf> {
         std::fs::rename(path, &target)?;
     } else {
         // A link fails where a file has the name, which a rename would
-        // replace.
-        std::fs::hard_link(path, &target)?;
-        std::fs::remove_file(path)?;
+        // replace; a disk with no links is checked first instead.
+        match std::fs::hard_link(path, &target) {
+            Ok(()) => std::fs::remove_file(path)?,
+            Err(error) if error.kind() == std::io::ErrorKind::AlreadyExists => return Err(error),
+            Err(_) if target.exists() => {
+                return Err(std::io::Error::from(std::io::ErrorKind::AlreadyExists));
+            }
+            Err(_) => std::fs::rename(path, &target)?,
+        }
     }
     Ok(target)
 }
@@ -179,6 +185,19 @@ impl NewDocuments {
                 .map(|t| (Self::Mine(t.name.clone()), t.name)),
         );
         choices
+    }
+}
+
+/// Makes For New Documents follow a template of My Templates that was
+/// renamed `new`, or deleted when none, back to Blank.
+pub(crate) fn renamed_in_preferences(old: &str, new: Option<&str>) {
+    let named = NewDocuments::Mine(old.to_owned()).key();
+    if crate::preferences::get().new_documents == named {
+        let key = new.map_or_else(
+            || NewDocuments::Basic("blank").key(),
+            |new| NewDocuments::Mine(new.to_owned()).key(),
+        );
+        crate::preferences::change(|p| p.new_documents = key);
     }
 }
 
@@ -259,9 +278,7 @@ impl Gallery {
             };
             let target = target.to_variant();
             let page = page();
-            let preview = std::fs::read(&template.path)
-                .ok()
-                .and_then(|bytes| (format.thumbnail)(&bytes))
+            let preview = (format.thumbnail)(&template.path)
                 .and_then(|png| gtk::gdk::Texture::from_bytes(&glib::Bytes::from_owned(png)).ok());
             if let Some(preview) = preview {
                 let picture = gtk::Picture::builder()
