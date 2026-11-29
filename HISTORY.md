@@ -58,6 +58,8 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 * Added: Desk Writer opens the documents of the current Pages, with
   their text, paragraph and character styles, links, footnotes and page
   numbers (#306).
+* Added: in the documents of the current Pages, Desk Writer reads lists,
+  sections with their headers and footers, and columns (#307).
 * Added: what Pages 15.4 does when it exports, prints, takes a password
   or saves a template, seen on the Mac for the plan of W5 (#287).
 

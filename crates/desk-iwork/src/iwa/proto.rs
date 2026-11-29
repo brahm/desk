@@ -109,6 +109,56 @@ impl<'a> Message<'a> {
         })
     }
 
+    /// Each integer of a repeated field, packed or not.
+    pub fn uints(&self, number: u32) -> Vec<u64> {
+        let mut out = Vec::new();
+        for (n, w) in self.fields() {
+            match w {
+                Wire::Varint(v) if n == number => out.push(v),
+                Wire::Bytes(mut packed) if n == number => {
+                    while let Some((v, used)) = varint(packed) {
+                        out.push(v);
+                        packed = packed.get(used..).unwrap_or_default();
+                    }
+                }
+                _ => {}
+            }
+        }
+        out
+    }
+
+    /// Each float of a repeated field, packed or not.
+    pub fn floats(&self, number: u32) -> Vec<f32> {
+        let mut out = Vec::new();
+        for (n, w) in self.fields() {
+            match w {
+                Wire::Fixed32(v) if n == number => out.push(f32::from_bits(v)),
+                Wire::Bytes(packed) if n == number => out.extend(
+                    packed
+                        .as_chunks::<4>()
+                        .0
+                        .iter()
+                        .map(|b| f32::from_bits(u32::from_le_bytes(*b))),
+                ),
+                _ => {}
+            }
+        }
+        out.into_iter()
+            .map(|f| if f.is_finite() { f } else { 0.0 })
+            .collect()
+    }
+
+    /// Each string of a repeated field, an empty one for what is not
+    /// UTF-8, so that the others keep their places.
+    pub fn strings(&self, number: u32) -> Vec<String> {
+        self.fields()
+            .filter_map(|(n, w)| match w {
+                Wire::Bytes(b) if n == number => Some(String::from_utf8_lossy(b).into_owned()),
+                _ => None,
+            })
+            .collect()
+    }
+
     /// The identifier of the object that a reference names
     /// (`TSP.Reference`, whose field 1 is the identifier).
     pub fn reference(&self, number: u32) -> Option<u64> {
@@ -275,6 +325,26 @@ mod tests {
         assert_eq!(m.uint(9), None);
         // A field of another wire type is not taken for this one.
         assert_eq!(m.float(1), None);
+    }
+
+    #[test]
+    fn reads_repeated_fields_packed_or_not() {
+        let mut packed = Vec::new();
+        put_varint(&mut packed, 3);
+        put_varint(&mut packed, 300);
+        let floats: Vec<u8> = [1.5f32, 2.0].iter().flat_map(|f| f.to_le_bytes()).collect();
+        let bytes = Writer::new()
+            .uint(1, 1)
+            .bytes(1, &packed)
+            .bytes(2, &floats)
+            .float(2, 4.0)
+            .string(3, "a")
+            .bytes(3, &[0xff])
+            .finish();
+        let m = Message::new(&bytes);
+        assert_eq!(m.uints(1), [1, 3, 300]);
+        assert_eq!(m.floats(2), [1.5, 2.0, 4.0]);
+        assert_eq!(m.strings(3), ["a", "\u{fffd}"]);
     }
 
     #[test]

@@ -3939,6 +3939,10 @@ paragraph, and objects on a second page.
   2.0), as D-011 allows. It is a module of `desk-iwork`, not the new
   crate that the architecture planned, because it makes the same tree as
   the reader of Pages '09 and so shares the import of Desk.
+- The second pull request reads lists, sections with their headers and
+  footers, and columns. Which field of a page master holds which
+  headers is taken from libetonyek and is checked against documents of
+  Pages 15.4 in the validation on the Mac (step 12).
 - Nothing was moved to another phase.
 
 ## Decisions, with their reasons and consequences
