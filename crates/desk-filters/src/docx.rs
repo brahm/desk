@@ -1034,6 +1034,13 @@ impl<'a> Exporter<'a> {
         if !definition.label.is_some() {
             return;
         }
+        // A header of a list has no number in Word: it starts where the
+        // text of the items does (B-052).
+        if format.list_header {
+            props.left = Some(level_indents(format.left_indent, &definition).0);
+            props.first_line = Some(0);
+            return;
+        }
         let abstract_index = match self.list_abstract.get(&style) {
             Some(index) => *index,
             None => {

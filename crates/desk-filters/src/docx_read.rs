@@ -1301,6 +1301,7 @@ impl<'a> Converter<'a> {
                             .map(|_| format!("wOverride{num_id}")),
                         first: false,
                         continues: true,
+                        header: false,
                     });
                 }
             }

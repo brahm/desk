@@ -167,7 +167,7 @@ W163	3.12 Collaboration, cloud, automation and accessibility	VoiceOver	Different
 W164	3.12 Collaboration, cloud, automation and accessibility	Privacy and analytics 🌐	Only 15	15.4	D-001	Out: AI, online or paid (D-004)	Out of scope	-	-	Privacy and analytics (online)
 W165	3.12 Collaboration, cloud, automation and accessibility	Creator Studio subscription 💲🌐	Only 15	15.4	D-001	Out: AI, online or paid (D-004)	Out of scope	-	-	Subscription
 W166	File compatibility (D-010, D-019)	Open Desk ODF, with the extensions	-	Project decision	D-009	In	Done	-	done	-
-W167	File compatibility (D-010, D-019)	Open ODF from current LibreOffice and OpenOffice	-	Project decision	D-010	In	Partial	-	W5	-
+W167	File compatibility (D-010, D-019)	Open ODF from current LibreOffice and OpenOffice	-	Project decision	D-010	In	Done	-	W5	List headers, lists in notes, sections in tracked deletions and the titles and captions of every object kept (W5 step 9)
 W168	File compatibility (D-010, D-019)	Open iWork '09 files	-	Project decision	D-010	In	Done	-	done	-
 W169	File compatibility (D-010, D-019)	Open current iWork files	-	Project decision	D-010, D-011	In	Missing	-	W5	-
 W170	File compatibility (D-010, D-019)	Open current Microsoft Office files	-	Project decision	D-010	In	Partial	-	W5	File > Open reads .docx through desk-ooxml and the import of ODF (DOC-23; W5 step 4), what it leaves out in the Warnings window; the text of text boxes follows their paragraph until text boxes and shapes come, later in W5

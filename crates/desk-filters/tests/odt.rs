@@ -1117,7 +1117,69 @@ fn lst_lists_from_other_programs_are_read() {
     assert_eq!(first.definition.label_indent, Length::from_points(18));
     assert_eq!(first.definition.text_indent, Length::from_points(18));
     assert_eq!(items[1].as_ref().unwrap().level, 1);
-    let _ = export(&document);
+    // The header stays in its list, without a number, its text where the
+    // text of the items starts; it is written back as a header, in the
+    // same list (B-052).
+    let header = items[2].as_ref().unwrap();
+    assert_eq!((header.level, header.number), (0, None));
+    assert_eq!(header.definition.text_indent, Length::from_points(18));
+    let written = export(&document);
+    let lists: Vec<_> = written.body.iter().map(|p| p.list.clone()).collect();
+    let header = lists[2].as_ref().unwrap();
+    assert!(header.header && !header.first);
+    assert_eq!(header.style, lists[3].as_ref().unwrap().style);
+    assert!(!lists[3].as_ref().unwrap().header);
+    let again = read_odt(&write_odt(&document).unwrap()).unwrap();
+    assert_eq!(labels(&again), ["1.", "\u{25e6}", "", "2.", ""]);
+    assert!(again.body().get(2).unwrap().attrs().list_header == Some(true));
+}
+
+#[test]
+fn lst_lists_in_notes_are_kept() {
+    // A footnote of LibreOffice whose text is a numbered list with a
+    // header (B-075, B-052).
+    let content = r#"<?xml version="1.0" encoding="UTF-8"?>
+<office:document-content xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" xmlns:fo="urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0" office:version="1.3">
+<office:automatic-styles>
+<text:list-style style:name="L1">
+<text:list-level-style-number text:level="1" style:num-suffix=")" style:num-format="a">
+<style:list-level-properties text:list-level-position-and-space-mode="label-alignment">
+<style:list-level-label-alignment text:label-followed-by="listtab" text:list-tab-stop-position="0.5in" fo:text-indent="-0.25in" fo:margin-left="0.5in"/>
+</style:list-level-properties>
+</text:list-level-style-number>
+</text:list-style>
+</office:automatic-styles>
+<office:body><office:text>
+<text:p>Text<text:note text:id="ftn1" text:note-class="footnote"><text:note-citation>1</text:note-citation><text:note-body>
+<text:p>The note.</text:p>
+<text:list text:style-name="L1">
+<text:list-header><text:p>Two cases:</text:p></text:list-header>
+<text:list-item><text:p>one</text:p></text:list-item>
+<text:list-item><text:p>two</text:p></text:list-item>
+</text:list>
+<text:p>Then:</text:p>
+<text:list text:style-name="L1">
+<text:list-item><text:p>three</text:p></text:list-item>
+</text:list>
+</text:note-body></text:note> after.</text:p>
+</office:text></office:body>
+</office:document-content>"#;
+    let source = odf::read_streams(content, None, None).unwrap();
+    let labels_of_note = |document: &Document| -> Vec<String> {
+        let note = document.notes().iter().next().expect("the note is read");
+        document
+            .styles()
+            .list_items(note.paragraphs.iter())
+            .into_iter()
+            .map(|item| item.map_or("-".into(), |i| i.label))
+            .collect()
+    };
+    let document = import(&source).unwrap();
+    // A list after another of its style starts again, as in the body.
+    let labels = ["-", "", "a)", "b)", "-", "a)"];
+    assert_eq!(labels_of_note(&document), labels);
+    let again = read_odt(&write_odt(&document).unwrap()).unwrap();
+    assert_eq!(labels_of_note(&again), labels);
 }
 
 #[test]
@@ -5465,6 +5527,149 @@ fn w122_a_title_turned_off_keeps_its_place_below() {
     assert!(captions.title_below && !captions.title.shown && captions.caption.shown);
     let was = editor.document().objects().get(id).unwrap();
     assert_eq!(read.frame, was.frame);
+}
+
+#[test]
+fn b_081_titles_and_captions_of_every_object_are_kept() {
+    use desk_model::{
+        Anchor, Edit, Editor, Frame, MarginPages, Object, ObjectKind, Position, Shape, Story,
+        TextBox,
+    };
+    use std::sync::Arc;
+    // A page layout document: a shape of a page template, a shape of the
+    // master, a group with a captioned circle, a text box in the line,
+    // and a shape whose caption is turned off, all with text.
+    let mut editor = Editor::new(Document::new_page_layout());
+    let caption = |edit: &mut Edit, id, text: &str| -> Result<(), desk_model::ModelError> {
+        edit.show_caption(id, false, true)?;
+        edit.edit_story(
+            Story::Caption {
+                object: id,
+                title: false,
+            },
+            |edit| {
+                let start = edit.document().start();
+                let end = Position::new(start.paragraph, "Caption".len());
+                edit.delete(start, end)?;
+                edit.insert_text(start, text)?;
+                Ok(())
+            },
+        )
+    };
+    editor
+        .edit("Objects", |edit| {
+            let shape = |edit: &mut Edit, shape: Shape, anchor: Anchor| {
+                let mut object = Object::new(
+                    edit.new_id(),
+                    ObjectKind::Shape(shape),
+                    Frame::from_pt(100.0, 150.0, 120.0, 80.0),
+                );
+                object.anchor = anchor;
+                object
+            };
+            let templated = shape(edit, Shape::Rectangle, Anchor::Page(0));
+            let templated_id = templated.id;
+            edit.add_object(templated)?;
+            caption(edit, templated_id, "Of the template")?;
+            edit.add_page_template_from_page(0, "Captioned")?;
+            edit.remove_object(templated_id)?;
+            let master = shape(
+                edit,
+                Shape::Rectangle,
+                Anchor::Master(None, MarginPages::Default),
+            );
+            let master_id = master.id;
+            edit.add_object(master)?;
+            caption(edit, master_id, "Of the master")?;
+            let off = shape(edit, Shape::triangle(), Anchor::Page(0));
+            let off_id = off.id;
+            edit.add_object(off)?;
+            caption(edit, off_id, "Turned off")?;
+            edit.show_caption(off_id, false, false)?;
+            // The group, made of a circle with its caption and a square.
+            let mut circle = shape(edit, Shape::Ellipse, Anchor::Page(0));
+            let circle_id = circle.id;
+            edit.add_object(circle.clone())?;
+            caption(edit, circle_id, "In the group")?;
+            circle = edit.document().objects().get(circle_id).unwrap().clone();
+            edit.remove_object(circle_id)?;
+            let square = Object::new(
+                edit.new_id(),
+                ObjectKind::Shape(Shape::Rectangle),
+                Frame::from_pt(300.0, 150.0, 40.0, 40.0),
+            );
+            let mut group = Object::new(
+                edit.new_id(),
+                ObjectKind::Group(Arc::from([circle, square])),
+                Frame::from_pt(100.0, 150.0, 240.0, 80.0),
+            );
+            group.anchor = Anchor::Page(0);
+            edit.add_object(group)?;
+            // The text box in the line of a box on the page.
+            let style = edit.document().styles().default_paragraph();
+            let text = desk_model::Paragraph::new(edit.new_id(), style);
+            let mut holder = Object::new(
+                edit.new_id(),
+                ObjectKind::TextBox(TextBox::new(Arc::from([text]), Length::from_points(4))),
+                Frame::from_pt(100.0, 400.0, 200.0, 100.0),
+            );
+            holder.anchor = Anchor::Page(0);
+            let holder_id = holder.id;
+            edit.add_object(holder)?;
+            let empty = desk_model::Paragraph::new(edit.new_id(), style);
+            let inline = Object::new(
+                edit.new_id(),
+                ObjectKind::TextBox(TextBox::new(Arc::from([empty]), Length::from_points(4))),
+                Frame::from_pt(0.0, 0.0, 60.0, 30.0),
+            );
+            let inline_id = inline.id;
+            edit.edit_story(Story::TextBox(holder_id), |edit| {
+                let start = edit.document().start();
+                edit.insert_object_in_text(start, inline)
+            })?;
+            caption(edit, inline_id, "In the line")?;
+            Ok(())
+        })
+        .unwrap();
+    let bytes = write_odt(editor.document()).unwrap();
+    keep("b-081-captions-everywhere.odt", &bytes);
+    let again = read_odt(&bytes).unwrap();
+    let text = |object: &Object| {
+        let c = object.captions.as_deref().unwrap().get(false);
+        (
+            c.shown,
+            c.paragraphs.iter().map(|p| p.text()).collect::<String>(),
+        )
+    };
+    let captions: Vec<(bool, String)> = again
+        .objects()
+        .iter()
+        .flat_map(|o| match &o.kind {
+            ObjectKind::Group(members) => members.to_vec(),
+            _ => vec![o.clone()],
+        })
+        .chain(
+            again
+                .page_templates()
+                .templates
+                .iter()
+                .flat_map(|t| t.objects.iter().cloned()),
+        )
+        .filter(|o| o.captions.is_some())
+        .map(|o| text(&o))
+        .collect();
+    for expected in [
+        (true, "Of the template"),
+        (true, "Of the master"),
+        (false, "Turned off"),
+        (true, "In the group"),
+        (true, "In the line"),
+    ] {
+        assert!(
+            captions.contains(&(expected.0, expected.1.to_owned())),
+            "{expected:?} in {captions:?}"
+        );
+    }
 }
 
 /// A small SVG drawing: a blue square on a view box, 40 by 30 pixels.

@@ -51,6 +51,10 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 * Added: File > Reduce File Size… in Desk Writer, for large images,
   trimmed movies and audio, and movies at 1080p or 720p in H.264 or
   HEVC (#302).
+* Fixed: Desk Writer keeps, in ODT, the headers of lists, the lists of
+  notes, the headers and footers of a section in a tracked deletion, and
+  the titles and captions of the objects of master pages, page
+  templates and groups, also when turned off (#304).
 * Added: what Pages 15.4 does when it exports, prints, takes a password
   or saves a template, seen on the Mac for the plan of W5 (#287).
 

@@ -932,6 +932,11 @@ formatting! {
         /// Inspector change for the selected items, until the list style
         /// is redefined from them.
         list_override: Option<Arc<ListLevel>> = None,
+        /// That the paragraph is in its list without a label, and is not
+        /// counted, as the header of an ODF list (`text:list-header`): its
+        /// text starts where the text of the items of its level starts
+        /// (B-052). It belongs to the paragraph, never to its style.
+        list_header: bool = false,
         /// Whether words break with a hyphen at the ends of lines, by the
         /// patterns of their language (TXT-09).
         hyphenate: bool = false,
@@ -995,14 +1000,16 @@ impl CharAttrs {
 impl ParaAttrs {
     /// The breaks of the paragraph that are part of the text rather than
     /// of its formatting: its column break and the section or layout that
-    /// starts at it, with its entry of a table of contents and its
-    /// tracked changes. Styles never hold them, and reverting or copying a
+    /// starts at it, with its entry of a table of contents, whether it is
+    /// the header of its list, and its tracked changes. Styles never hold
+    /// them, and reverting or copying a
     /// style keeps them where they are.
     pub fn structure(&self) -> Self {
         Self {
             column_break_before: self.column_break_before,
             start: self.start.clone(),
             toc_entry: self.toc_entry,
+            list_header: self.list_header,
             break_change: self.break_change,
             break_former: self.break_former,
             format_change: self.format_change,
@@ -1017,6 +1024,7 @@ impl ParaAttrs {
             column_break_before: None,
             start: None,
             toc_entry: None,
+            list_header: None,
             break_change: None,
             break_former: None,
             format_change: None,
