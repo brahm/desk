@@ -3955,6 +3955,10 @@ paragraph, and objects on a second page.
   from the records of the cells in their tiles. A formula keeps the value
   it last showed and is named in the Warnings window. The look of the
   cells and merged cells are not read yet.
+- The fifth reads the look of objects: the fill (a color, a gradient
+  or a picture), the line, the opacity and the shadow of the graphic
+  style of a shape or text box, and of the style of a picture, with
+  what their parent styles give.
 - Nothing was moved to another phase.
 
 ## Decisions, with their reasons and consequences

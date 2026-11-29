@@ -832,3 +832,80 @@ fn w169_tables_are_read_with_what_their_cells_hold() {
     ));
     assert_eq!(table.cell(1, 0).content, Content::Date(Num(36_893.0)));
 }
+
+#[test]
+fn w169_objects_have_the_look_of_their_styles() {
+    use desk_iwork::iwa::pages::{object, style};
+    use desk_model::Fill;
+    let rgb = |r: f32, g: f32, b: f32| Writer::new().float(3, r).float(4, g).float(5, b);
+    // A shape whose style fills it red, with an opacity of a half, and
+    // takes its line and shadow from its parent.
+    let parent = Writer::new().message(
+        1,
+        &Writer::new().message(
+            11,
+            &Writer::new()
+                .message(
+                    2,
+                    &Writer::new().message(1, &rgb(0.0, 0.0, 1.0)).float(2, 2.0),
+                )
+                .message(4, &Writer::new().float(3, 5.0).float(5, 0.5)),
+        ),
+    );
+    let own = Writer::new().message(
+        1,
+        &Writer::new()
+            .message(1, &Writer::new().reference(3, 301))
+            .message(
+                11,
+                &Writer::new()
+                    .message(1, &Writer::new().message(1, &rgb(1.0, 0.0, 0.0)))
+                    .float(3, 0.5),
+            ),
+    );
+    let bytes = write_archive(&[
+        (
+            1,
+            kind::DOCUMENT,
+            Writer::new().reference(4, 10).reference(3, 30),
+        ),
+        (10, kind::TEXT, Writer::new().string(3, "Body")),
+        (
+            30,
+            kind::PAGE_GROUP,
+            Writer::new().message(
+                1,
+                &Writer::new()
+                    .uint(1, 0)
+                    .message(4, &Writer::new().reference(1, 40)),
+            ),
+        ),
+        (
+            40,
+            object::SHAPE,
+            Writer::new().message(
+                1,
+                &Writer::new()
+                    .message(1, &placement(0.0, 0.0, 50.0, 50.0))
+                    .reference(2, 300)
+                    .message(
+                        3,
+                        &Writer::new().message(4, &Writer::new().uint(1, 1).float(2, 5.0)),
+                    ),
+            ),
+        ),
+        (300, style::GRAPHIC, own),
+        (301, style::GRAPHIC, parent),
+    ]);
+    let document = read_pages(&flat_file(&[("Index/Document.iwa", bytes)])).unwrap();
+    let shape = document.objects().iter().next().unwrap().clone();
+    let Some(Fill::Color(fill)) = shape.style.fill else {
+        panic!("{:?}", shape.style)
+    };
+    assert_eq!((fill.r, fill.g, fill.b), (255, 0, 0));
+    assert_eq!(shape.style.opacity, 50);
+    let stroke = shape.style.stroke.unwrap();
+    assert_eq!(stroke.width, Length::from_pt(2.0));
+    assert_eq!(stroke.color.b, 255);
+    assert_eq!(shape.style.shadow.unwrap().offset, Length::from_pt(5.0));
+}
