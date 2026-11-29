@@ -224,20 +224,6 @@ fn envelope_size(region: &str) -> (f64, f64) {
     }
 }
 
-/// The region of the first language of the user, as `BR` of `pt_BR`.
-fn region() -> String {
-    glib::language_names()
-        .first()
-        .and_then(|l| {
-            l.split(['.', '@'])
-                .next()?
-                .split('_')
-                .nth(1)
-                .map(str::to_owned)
-        })
-        .unwrap_or_default()
-}
-
 /// The accent of the Modern envelope: the blue of GNOME.
 const ACCENT: desk_model::Rgba = desk_model::Rgba::rgb(28, 113, 216);
 
@@ -246,7 +232,7 @@ const ACCENT: desk_model::Rgba = desk_model::Rgba::rgb(28, 113, 216);
 /// that of the recipient in text boxes that are text placeholders, which
 /// a click selects whole and typing replaces (W024, W035).
 pub(crate) fn stationery(target: &str) -> Option<desk_model::Document> {
-    envelope(target, envelope_size(&region()))
+    envelope(target, envelope_size(&crate::preferences::region()))
 }
 
 fn envelope(target: &str, (width, height): (f64, f64)) -> Option<desk_model::Document> {
@@ -314,6 +300,7 @@ fn envelope(target: &str, (width, height): (f64, f64)) -> Option<desk_model::Doc
                 object.placeholder = Some(Placeholder {
                     kind: PlaceholderKind::Text,
                     tag: Some(Arc::from(tag)),
+                    filled: false,
                 });
                 edit.add_object(object)
             };
@@ -344,6 +331,7 @@ fn envelope(target: &str, (width, height): (f64, f64)) -> Option<desk_model::Doc
             }
             Ok(())
         })
+        .map_err(|error| glib::g_warning!("desk", "cannot make the envelope: {error}"))
         .ok()?;
     Some(document)
 }

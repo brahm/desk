@@ -1648,6 +1648,7 @@ fn import_one(
             PlaceholderKind::Text
         },
         tag: object.placeholder_tag.as_deref().map(Arc::from),
+        filled: object.placeholder_filled,
     });
     // The comments on the object (W149).
     for mut comment in super::comments::object_comments(&object.annotations) {
@@ -3046,6 +3047,7 @@ impl Exporter<'_> {
                 .to_owned(),
             );
             out.placeholder_tag = placeholder.tag.as_deref().map(str::to_owned);
+            out.placeholder_filled = placeholder.filled;
         }
         out.template_object = object.template_object.map(shape_id);
         // Where it was before a tracked change moved it (W148).

@@ -2230,16 +2230,16 @@ impl TextEditor {
             return false;
         }
         // A click on a text placeholder selects all of its text, which
-        // typing replaces (INT-04, W024); one already selected is moved
-        // as an object.
+        // typing replaces (INT-04, W024). Esc then selects the box, which
+        // a press moves, as does a press on one already selected.
+        let object = self.object_by_id(id);
+        let linked = head != id || object.text_box().is_some_and(|t| t.next.is_some());
         if presses == 1
             && !shift
             && !control
             && !screen
-            && takes_placeholder_click(
-                &self.object_by_id(id),
-                self.selected_objects().contains(&id),
-            )
+            && !linked
+            && takes_placeholder_click(&object, self.selected_objects().contains(&id))
         {
             self.select_placeholder_text(id, page);
             return true;
@@ -2651,13 +2651,14 @@ pub(super) fn refresh_contour(object: &mut Object, before: &Object) {
 }
 
 /// Whether a click on an object selects all of its text, as a click on a
-/// text placeholder does (INT-04, W024): not on one already selected,
-/// which the click moves, nor on a locked one.
+/// text placeholder does (INT-04, W024): not once its text was typed
+/// over, nor on one already selected, which the click moves, nor on a
+/// locked one.
 fn takes_placeholder_click(object: &Object, selected: bool) -> bool {
     let text_placeholder = object
         .placeholder
         .as_ref()
-        .is_some_and(|p| p.kind == desk_model::PlaceholderKind::Text);
+        .is_some_and(|p| p.kind == desk_model::PlaceholderKind::Text && !p.filled);
     text_placeholder && object.holds_text() && !object.locked && !selected
 }
 
@@ -2936,6 +2937,12 @@ mod tests {
             let mut plain = recipient.clone();
             plain.placeholder = None;
             assert!(!takes_placeholder_click(&plain, false));
+            // Once typed over, a click edits it as any text box.
+            let mut filled = recipient.clone();
+            if let Some(p) = filled.placeholder.as_mut() {
+                p.filled = true;
+            }
+            assert!(!takes_placeholder_click(&filled, false));
             let view = crate::view::DocumentView::new();
             let editor = TextEditor::new(&view, document);
             editor.select_placeholder_text(recipient.id, 0);
@@ -2943,6 +2950,12 @@ mod tests {
                 editor.selected_text(),
                 "Recipient Name\nStreet Address\nCity and Postal Code"
             );
+            // Typing replaces it, and the placeholder is filled.
+            editor.replace_selection("Typing", "Ana Souza");
+            editor.leave_story(None);
+            let typed = editor.object_by_id(recipient.id);
+            assert!(typed.placeholder.as_ref().is_some_and(|p| p.filled));
+            assert!(!takes_placeholder_click(&typed, false));
         });
     }
 }

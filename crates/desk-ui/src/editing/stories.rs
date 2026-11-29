@@ -694,6 +694,21 @@ impl TextEditor {
         let write = |edit: &mut desk_model::Edit| {
             edit.adopt_document_settings(&copy)?;
             let before = edit.document().story_paragraphs(story);
+            // A text placeholder whose text is typed over is filled, and
+            // a click no longer selects all of it (INT-04).
+            if let Story::TextBox(head) = story
+                && before != paragraphs
+                && let Some(mut placeholder) = edit
+                    .document()
+                    .objects()
+                    .get(head)
+                    .and_then(|o| o.placeholder.clone())
+                && placeholder.kind == desk_model::PlaceholderKind::Text
+                && !placeholder.filled
+            {
+                placeholder.filled = true;
+                edit.set_placeholders(&[head], Some(placeholder))?;
+            }
             edit.set_story(story, paragraphs.clone())?;
             // The objects in its lines (EST-12, EST-13).
             edit.adopt_story_objects(&copy, &before)

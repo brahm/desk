@@ -165,7 +165,7 @@ impl PlaceholderGroup {
         let kind = compact::ComboRow::builder()
             .title(tr("Placeholder"))
             .subtitle(tr(
-                "A click selects all of its text, which typing replaces; a page keeps it when its template is applied again",
+                "A click on placeholder text selects all of it, which typing replaces; a page keeps the content when its template is applied again",
             ))
             .model(&string_list(PLACEHOLDERS.iter().map(|(_, name)| tr(name))))
             .build();

@@ -3864,7 +3864,10 @@ paragraph, and objects on a second page.
   locale. The sender and the recipient are text boxes that are text
   placeholders; Modern adds a band in the accent colour.
 - A click on a text placeholder selects all its text, so that typing
-  replaces it, as in Pages (INT-04). Any object can be made a
+  replaces it, as in Pages (INT-04). Once typed over it is filled, a
+  mark ODT keeps as `desk:placeholder-filled`, and a click puts the
+  cursor in it as in any text box; Esc in the text of a box selects
+  the box, which a press then moves. Any object can be made a
   placeholder from the Page Templates pane, in a word processing
   document too (W024).
 - Still to come in step 7: Edit Page Templates (B-078).

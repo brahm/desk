@@ -45,6 +45,7 @@ fn w095_pages_come_from_templates_whose_placeholders_keep_their_content() {
     title.placeholder = Some(Placeholder {
         kind: PlaceholderKind::Text,
         tag: Some("title".into()),
+        filled: false,
     });
     let mut line = Object::new(
         document.new_id(),
@@ -126,6 +127,7 @@ fn w095_pages_come_from_templates_whose_placeholders_keep_their_content() {
     other.placeholder = Some(Placeholder {
         kind: PlaceholderKind::Text,
         tag: Some("title".into()),
+        filled: false,
     });
     editor
         .edit("Other", |edit| {
