@@ -194,13 +194,18 @@ fn record(data: &[u8], new: bool) -> Option<Record> {
 
 /// Where each record of a row starts, by column: units of 2 bytes, each
 /// a place in the data or 0xffff for an empty cell.
-fn offsets(offsets: &[u8], length: usize, factor: usize) -> Vec<(u32, usize)> {
+fn offsets(offsets: &[u8], length: usize, factor: usize, cols: u32) -> Vec<(u32, usize)> {
     let (units, _) = offsets.as_chunks::<2>();
     units
         .iter()
+        .take(cols as usize)
         .enumerate()
         .filter_map(|(column, unit)| {
-            let at = usize::from(u16::from_le_bytes(*unit)) * factor;
+            let unit = u16::from_le_bytes(*unit);
+            if unit == 0xffff {
+                return None;
+            }
+            let at = usize::from(unit) * factor;
             let column = u32::try_from(column).ok()?;
             (at + 4 < length).then_some((column, at))
         })
@@ -291,21 +296,30 @@ impl Reader<'_> {
                     .collect()
             })
             .unwrap_or_default();
-        let tiles: Vec<(u64, u64)> = grid
-            .message(3)
-            .map(|t| {
-                t.messages(1)
-                    .filter_map(|e| Some((e.uint(1)?, e.reference(2)?)))
-                    .collect()
-            })
-            .unwrap_or_default();
+        let storage = grid.message(3).unwrap_or_default();
+        // The rows of a tile, when the table does not say where it starts.
+        let tile_rows = storage.uint(2).filter(|n| *n > 0).unwrap_or(256);
+        let mut tiles: Vec<(u64, u64)> = storage
+            .messages(1)
+            .filter_map(|e| Some((e.uint(1)?, e.reference(2)?)))
+            .collect();
+        // Each tile once.
+        tiles.sort_unstable();
+        tiles.dedup_by_key(|(number, _)| *number);
         let mut cells: HashMap<(u32, u32), CellContent> = HashMap::new();
         let mut formulas = 0;
         for (number, id) in tiles {
+            if self.budget == 0 {
+                break;
+            }
+            self.budget -= 1;
             let Some(tile) = self.archive.get_of(id, table::TILE) else {
                 continue;
             };
-            let start = starts.get(&number).copied().unwrap_or(0);
+            let start = starts
+                .get(&number)
+                .copied()
+                .unwrap_or_else(|| number.saturating_mul(tile_rows));
             for row in tile.messages(5) {
                 let Some(r) = row
                     .uint(1)
@@ -324,18 +338,17 @@ impl Reader<'_> {
                         _ => continue,
                     },
                 };
-                let records = offsets(places, data.len(), factor);
+                let records = offsets(places, data.len(), factor, cols);
+                // Each record ends where the next one starts.
+                let mut ends: Vec<usize> = records.iter().map(|(_, at)| *at).collect();
+                ends.sort_unstable();
+                ends.dedup();
                 for (c, at) in &records {
                     if *c >= cols {
                         continue;
                     }
-                    // A record ends where the next one starts.
-                    let end = records
-                        .iter()
-                        .map(|(_, e)| *e)
-                        .filter(|e| e > at)
-                        .min()
-                        .unwrap_or(data.len());
+                    let next = ends.partition_point(|e| e <= at);
+                    let end = ends.get(next).copied().unwrap_or(data.len());
                     let Some(record) = data.get(*at..end).and_then(|d| record(d, new)) else {
                         continue;
                     };
@@ -347,7 +360,7 @@ impl Reader<'_> {
             }
         }
         for _ in 0..formulas {
-            table.skipped.push("formula".into());
+            self.skip("formula");
         }
         let mut cells: Vec<TableCell> = cells
             .into_iter()
@@ -433,7 +446,10 @@ mod tests {
             .iter()
             .flat_map(|o| o.to_le_bytes())
             .collect();
-        assert_eq!(offsets(&places, 40, 1), [(0, 0), (2, 16)]);
-        assert_eq!(offsets(&places, 40, 4), [(0, 0)]);
+        assert_eq!(offsets(&places, 40, 1, 3), [(0, 0), (2, 16)]);
+        assert_eq!(offsets(&places, 40, 4, 3), [(0, 0)]);
+        // An empty cell is empty however long the row is.
+        assert_eq!(offsets(&places, 1 << 20, 4, 3), [(0, 0), (2, 64)]);
+        assert_eq!(offsets(&places, 40, 1, 1), [(0, 0)]);
     }
 }
