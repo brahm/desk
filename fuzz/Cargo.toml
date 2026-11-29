@@ -22,6 +22,7 @@ desk-table = { path = "../crates/desk-table" }
 desk-math = { path = "../crates/desk-math" }
 desk-contacts = { path = "../crates/desk-contacts" }
 desk-3d = { path = "../crates/desk-3d" }
+desk-iwork = { path = "../crates/desk-iwork" }
 zip = { version = "9.2.0", default-features = false, features = ["deflate-flate2-zlib-rs"] }
 
 # Not part of the main workspace.
@@ -54,6 +55,13 @@ bench = false
 [[bin]]
 name = "pages_import"
 path = "fuzz_targets/pages_import.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "pages_archive"
+path = "fuzz_targets/pages_archive.rs"
 test = false
 doc = false
 bench = false

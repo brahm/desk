@@ -1,0 +1,664 @@
+// SPDX-FileCopyrightText: 2026 Desk contributors
+// SPDX-License-Identifier: MPL-2.0
+
+//! A Pages document of the current apps, from its objects, as the same
+//! [`PagesDocument`] that the reader of Pages '09 makes.
+//!
+//! The document is the object 1, of type 10000. Its field 4 is the text
+//! of the body, an object of type 2001 whose field 3 is the text itself
+//! and whose other fields are tables of what starts where in it, each an
+//! entry (field 1) of a position (field 1) and an object (field 2): the
+//! paragraph styles (5), the levels of lists (6), the character styles
+//! (8), the objects in the text (9), the links (11) and the notes (16).
+//! Positions count the units of UTF-16 of the text.
+//!
+//! The styles are objects of types 2021 (character) and 2022
+//! (paragraph): field 1 their name (2) and parent (3), field 11 their
+//! character properties and field 12 their paragraph properties. They
+//! become the styles of the stylesheet, by the identifier `iwa-` and the
+//! number of their object, with properties of the names that Pages '09
+//! gives them, so the import reads them as it reads those.
+
+use crate::error::IworkError;
+use crate::iwa::archive::Archive;
+use crate::iwa::proto::Message;
+use crate::pages::{
+    COLUMN_BREAK, FIELD, Field, LINE_BREAK, PAGE_BREAK, PagesDocument, Paragraph, Run,
+};
+use crate::sf::{Color, Family, LineSpacingMode, Properties, Style, Stylesheet, Tab, Value};
+
+/// The types of the objects that the reader knows.
+pub mod kind {
+    /// The document of Pages.
+    pub const DOCUMENT: u32 = 10000;
+    /// A text: the body, a note, a cell.
+    pub const TEXT: u32 = 2001;
+    /// An object that stands for a text.
+    pub const TEXT_REF: u32 = 6218;
+    /// The start of the text of a note, where its mark is.
+    pub const NOTE_START: u32 = 2004;
+    /// A note.
+    pub const NOTE: u32 = 2008;
+    /// A character style.
+    pub const CHARACTER_STYLE: u32 = 2021;
+    /// A paragraph style.
+    pub const PARAGRAPH_STYLE: u32 = 2022;
+    /// A link.
+    pub const LINK: u32 = 2032;
+    /// The number of the page, or the number of pages.
+    pub const PAGE_FIELD: u32 = 2043;
+    /// The objects placed on the pages.
+    pub const PAGE_GROUP: u32 = 10010;
+}
+
+/// How deep texts are read inside texts: a note in the body, and no
+/// note in a note.
+const MAX_DEPTH: usize = 2;
+
+/// The identifier of the style of an object.
+pub fn style_ident(id: u64) -> String {
+    format!("iwa-{id}")
+}
+
+/// Reads the document of Pages from its objects.
+pub fn read(archive: &Archive) -> Result<PagesDocument, IworkError> {
+    let root = match archive.get(1) {
+        Some((kind::DOCUMENT, root)) => root,
+        Some(_) => {
+            return Err(IworkError::WrongType(
+                "a document of another app of iWork".into(),
+            ));
+        }
+        None => return Err(IworkError::Missing("the document object")),
+    };
+    let mut document = PagesDocument {
+        stylesheet: stylesheet(archive),
+        ..PagesDocument::default()
+    };
+    // The paper and its margins (fields 30 to 37), and whether it is
+    // turned (42).
+    let page = &mut document.page;
+    let set = |field: &mut f64, number: u32| {
+        if let Some(value) = root.float(number).filter(|v| *v >= 0.0) {
+            *field = f64::from(value);
+        }
+    };
+    set(&mut page.width, 30);
+    set(&mut page.height, 31);
+    set(&mut page.left, 32);
+    set(&mut page.right, 33);
+    set(&mut page.top, 34);
+    set(&mut page.bottom, 35);
+    set(&mut page.header, 36);
+    set(&mut page.footer, 37);
+    let landscape = root.uint(42) == Some(1);
+    if landscape == (page.width < page.height) {
+        std::mem::swap(&mut page.width, &mut page.height);
+    }
+    let mut reader = Reader {
+        archive,
+        notes: Vec::new(),
+        depth: 0,
+        skipped: Vec::new(),
+    };
+    if let Some(body) = root.reference(4) {
+        document.body = reader.text(body);
+    }
+    // The objects placed on the pages, which come later (field 3: each
+    // page, field 1, with its objects, field 4).
+    let placed = root
+        .reference(3)
+        .and_then(|id| archive.get_of(id, kind::PAGE_GROUP))
+        .map_or(0, |group| {
+            group.messages(1).map(|page| page.messages(4).count()).sum()
+        });
+    for _ in 0..placed {
+        reader.skip("drawables");
+    }
+    document.has_body = true;
+    document.notes = reader.notes;
+    document.skipped = reader.skipped;
+    Ok(document)
+}
+
+/// The styles of the document, wherever they are.
+fn stylesheet(archive: &Archive) -> Stylesheet {
+    let mut styles = Vec::new();
+    for (kind, family) in [
+        (kind::PARAGRAPH_STYLE, Family::Paragraph),
+        (kind::CHARACTER_STYLE, Family::Character),
+    ] {
+        for id in archive.of_kind(kind) {
+            let Some(message) = archive.get_of(id, kind) else {
+                continue;
+            };
+            let info = message.message(1).unwrap_or_default();
+            let mut properties = Vec::new();
+            if let Some(character) = message.message(11) {
+                character_properties(character, &mut properties);
+            }
+            if family == Family::Paragraph
+                && let Some(paragraph) = message.message(12)
+            {
+                paragraph_properties(paragraph, &mut properties);
+            }
+            styles.push(Style {
+                family,
+                id: Some(style_ident(id)),
+                ident: Some(style_ident(id)),
+                name: info.string(2).map(str::to_owned),
+                parent: info.reference(3).map(style_ident),
+                properties: Properties(properties),
+            });
+        }
+    }
+    Stylesheet {
+        styles,
+        list_styles: Vec::new(),
+    }
+}
+
+/// A color (`TSP.Color`): its red, green, blue and opacity in fields 3
+/// to 6.
+fn color(message: Message<'_>) -> Option<Color> {
+    let part = |n| message.float(n).map(f64::from);
+    Some(Color {
+        r: part(3)?,
+        g: part(4)?,
+        b: part(5)?,
+        a: part(6).unwrap_or(1.0),
+    })
+}
+
+fn number(out: &mut Vec<(String, Value)>, name: &str, value: Option<f64>) {
+    if let Some(value) = value {
+        out.push((name.to_owned(), Value::Number(value)));
+    }
+}
+
+fn flag(value: Option<bool>) -> Option<f64> {
+    value.map(|v| f64::from(u8::from(v)))
+}
+
+/// The character properties of a style.
+fn character_properties(m: Message<'_>, out: &mut Vec<(String, Value)>) {
+    let float = |n| m.float(n).map(f64::from);
+    number(out, "bold", flag(m.bool(1)));
+    number(out, "italic", flag(m.bool(2)));
+    number(out, "fontSize", float(3));
+    if let Some(name) = m.string(5) {
+        out.push(("fontName".into(), Value::String(name.to_owned())));
+    }
+    if let Some(c) = m.message(7).and_then(color) {
+        out.push(("fontColor".into(), Value::Color(c)));
+    }
+    number(out, "superscript", m.uint(10).map(|v| v as f64));
+    number(out, "underline", flag(m.bool(11)));
+    number(out, "strikethru", flag(m.bool(12)));
+    number(out, "capitalization", m.uint(13).map(|v| v as f64));
+    number(out, "baselineShift", float(14));
+    number(
+        out,
+        "outline",
+        float(19).map(|w| f64::from(u8::from(w > 0.0))),
+    );
+    if let Some(c) = m.message(26).and_then(color) {
+        out.push(("textBackground".into(), Value::Color(c)));
+    }
+    number(out, "tracking", float(27));
+}
+
+/// The paragraph properties of a style.
+fn paragraph_properties(m: Message<'_>, out: &mut Vec<(String, Value)>) {
+    let float = |n| m.float(n).map(f64::from);
+    // Left, right, centre, justified; natural (4) is left.
+    number(
+        out,
+        "alignment",
+        m.uint(1).map(|a| if a > 3 { 0.0 } else { a as f64 }),
+    );
+    if let Some(c) = m.message(6).and_then(color) {
+        out.push(("paragraphFill".into(), Value::Color(c)));
+    }
+    number(out, "firstLineIndent", float(7));
+    number(out, "hyphenate", flag(m.bool(8)));
+    number(out, "keepLinesTogether", flag(m.bool(9)));
+    number(out, "keepWithNext", flag(m.bool(10)));
+    number(out, "leftIndent", float(11));
+    if let Some(spacing) = m.message(13)
+        && let Some(amount) = spacing.float(2)
+    {
+        let mode = match spacing.uint(1) {
+            None | Some(0) => LineSpacingMode::Relative,
+            Some(1) => LineSpacingMode::Minimum,
+            Some(2) => LineSpacingMode::Absolute,
+            Some(4) => LineSpacingMode::Between,
+            Some(other) => LineSpacingMode::Other(other.to_string()),
+        };
+        out.push((
+            "lineSpacing".into(),
+            Value::LineSpacing {
+                mode,
+                amount: f64::from(amount),
+            },
+        ));
+    }
+    number(out, "pageBreakBefore", flag(m.bool(14)));
+    number(out, "rightIndent", float(19));
+    number(out, "spaceAfter", float(20));
+    number(out, "spaceBefore", float(21));
+    if let Some(tabs) = m.message(25) {
+        let tabs = tabs
+            .messages(1)
+            .filter_map(|tab| {
+                Some(Tab {
+                    position: f64::from(tab.float(1)?),
+                    align: "left".into(),
+                    leader: None,
+                })
+            })
+            .collect();
+        out.push(("tabs".into(), Value::Tabs(tabs)));
+    }
+    number(out, "widowControl", flag(m.bool(26)));
+}
+
+/// The entries of a table of a text, by position.
+fn table<'a>(text: Message<'a>, number: u32) -> Vec<(usize, Message<'a>)> {
+    let mut entries: Vec<(usize, Message<'a>)> = text
+        .message(number)
+        .into_iter()
+        .flat_map(|t| t.messages(1))
+        .filter_map(|e| Some((usize::try_from(e.uint(1)?).ok()?, e)))
+        .collect();
+    entries.sort_by_key(|(at, _)| *at);
+    entries
+}
+
+/// The entries of a table that start at a position, taken from its
+/// front.
+fn starting<'a, 'b>(
+    entries: &'b [(usize, Message<'a>)],
+    next: &mut usize,
+    at: usize,
+) -> &'b [(usize, Message<'a>)] {
+    let from = *next;
+    while entries.get(*next).is_some_and(|(p, _)| *p <= at) {
+        *next += 1;
+    }
+    entries.get(from..*next).unwrap_or_default()
+}
+
+struct Reader<'a> {
+    archive: &'a Archive,
+    notes: Vec<Vec<Paragraph>>,
+    depth: usize,
+    /// What was left out, by the names that the reader of Pages '09
+    /// gives it, and how many times.
+    skipped: Vec<(String, usize)>,
+}
+
+/// What the runs of a text are in.
+#[derive(Clone, Default, PartialEq)]
+struct Attrs {
+    style: Option<String>,
+    link: Option<String>,
+}
+
+impl Reader<'_> {
+    fn skip(&mut self, name: &str) {
+        match self.skipped.iter_mut().find(|(n, _)| n == name) {
+            Some((_, count)) => *count += 1,
+            None => self.skipped.push((name.to_owned(), 1)),
+        }
+    }
+
+    /// The paragraphs of a text, by the identifier of its object.
+    fn text(&mut self, id: u64) -> Vec<Paragraph> {
+        let archive = self.archive;
+        let text = match archive.get(id) {
+            Some((kind::TEXT_REF, m)) => {
+                m.reference(1).and_then(|id| archive.get_of(id, kind::TEXT))
+            }
+            Some((kind::TEXT, m)) => Some(m),
+            _ => None,
+        };
+        let Some(text) = text else {
+            return Vec::new();
+        };
+        if self.depth >= MAX_DEPTH {
+            return Vec::new();
+        }
+        self.depth += 1;
+        let paragraphs = self.read_text(text);
+        self.depth -= 1;
+        paragraphs
+    }
+
+    fn read_text(&mut self, text: Message<'_>) -> Vec<Paragraph> {
+        let archive = self.archive;
+        let string: String = text
+            .fields()
+            .filter_map(|(n, w)| match w {
+                crate::iwa::proto::Wire::Bytes(b) if n == 3 => std::str::from_utf8(b).ok(),
+                _ => None,
+            })
+            .collect();
+        let styles = table(text, 5);
+        let levels = table(text, 6);
+        let characters = table(text, 8);
+        let attachments = table(text, 9);
+        let links = table(text, 11);
+        let notes = table(text, 16);
+        let comments = table(text, 23);
+        let mut next = [0usize; 7];
+        let mut paragraphs = Vec::new();
+        let mut paragraph = Paragraph::default();
+        let mut attrs = Attrs::default();
+        let mut at = 0usize;
+        for c in string.chars() {
+            let here = at;
+            at += c.len_utf16();
+            if let Some((_, e)) = starting(&styles, &mut next[0], here).last() {
+                paragraph.style = e.reference(2).map(style_ident);
+            }
+            if let Some((_, e)) = starting(&levels, &mut next[1], here).last() {
+                paragraph.list_level = e.uint(2).map_or(0, |l| l.min(8) as u8);
+            }
+            if let Some((_, e)) = starting(&characters, &mut next[2], here).last() {
+                attrs.style = e.reference(2).map(style_ident);
+            }
+            if let Some((_, e)) = starting(&links, &mut next[3], here).last() {
+                attrs.link = e
+                    .reference(2)
+                    .and_then(|id| archive.get_of(id, kind::LINK))
+                    .and_then(|link| link.string(2))
+                    .map(str::to_owned);
+            }
+            let mut field = None;
+            for (_, e) in starting(&attachments, &mut next[4], here) {
+                let Some(id) = e.reference(2) else { continue };
+                match self.attachment(id) {
+                    Some(found) => field = field.or(Some(found)),
+                    None => self.skip("attachment"),
+                }
+            }
+            for (_, e) in starting(&comments, &mut next[6], here) {
+                if e.message(2).is_some() {
+                    self.skip("annotation");
+                }
+            }
+            // Notes are of the body: a note in a note is left out.
+            for (_, e) in starting(&notes, &mut next[5], here) {
+                if field.is_none()
+                    && self.depth == 1
+                    && let Some(note) = e.reference(2).and_then(|id| archive.get_of(id, kind::NOTE))
+                {
+                    let body = note.reference(2).map(|t| self.text(t)).unwrap_or_default();
+                    self.notes.push(body);
+                    field = Some(Field::Note { mark: None });
+                }
+            }
+            if let Some(field) = field {
+                paragraph.runs.push(Run {
+                    style: attrs.style.clone(),
+                    link: attrs.link.clone(),
+                    field: Some(field),
+                    text: FIELD.to_string(),
+                    ..Run::default()
+                });
+                continue;
+            }
+            let shown = match c {
+                '\n' | '\u{2029}' => {
+                    let style = paragraph.style.clone();
+                    let level = paragraph.list_level;
+                    paragraphs.push(std::mem::replace(
+                        &mut paragraph,
+                        Paragraph {
+                            style,
+                            list_level: level,
+                            ..Paragraph::default()
+                        },
+                    ));
+                    continue;
+                }
+                '\r' | LINE_BREAK => LINE_BREAK,
+                // A page break, and a section break, which starts a page.
+                '\u{4}' | '\u{5}' => PAGE_BREAK,
+                '\u{c}' => COLUMN_BREAK,
+                '\t' => '\t',
+                c if c < ' ' || c == FIELD => continue,
+                c => c,
+            };
+            match paragraph.runs.last_mut() {
+                Some(run)
+                    if run.field.is_none()
+                        && run.style == attrs.style
+                        && run.link == attrs.link =>
+                {
+                    run.text.push(shown);
+                }
+                _ => paragraph.runs.push(Run {
+                    style: attrs.style.clone(),
+                    link: attrs.link.clone(),
+                    text: shown.to_string(),
+                    ..Run::default()
+                }),
+            }
+        }
+        if !paragraph.runs.is_empty() || paragraphs.is_empty() {
+            paragraphs.push(paragraph);
+        }
+        paragraphs
+    }
+
+    /// The field of an object in the text.
+    fn attachment(&self, id: u64) -> Option<Field> {
+        let (kind, message) = self.archive.get(id)?;
+        match kind {
+            kind::NOTE_START => Some(Field::NoteMark),
+            kind::PAGE_FIELD => match message.message(1)?.uint(2) {
+                Some(0) | None => Some(Field::PageNumber { format: None }),
+                Some(1) => Some(Field::PageCount { format: None }),
+                _ => None,
+            },
+            _ => None,
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::iwa::archive::write_archive;
+    use crate::iwa::proto::Writer;
+
+    fn entry(at: u64, id: u64) -> Writer {
+        Writer::new().uint(1, at).reference(2, id)
+    }
+
+    fn table(entries: &[Writer]) -> Writer {
+        entries.iter().fold(Writer::new(), |t, e| t.message(1, e))
+    }
+
+    #[test]
+    fn reads_the_text_its_styles_and_notes() {
+        let red = Writer::new()
+            .float(3, 1.0)
+            .float(4, 0.0)
+            .float(5, 0.0)
+            .float(6, 1.0);
+        let body_style = Writer::new()
+            .message(1, &Writer::new().string(2, "Body"))
+            .message(11, &Writer::new().float(3, 11.0).string(5, "Helvetica"))
+            .message(
+                12,
+                &Writer::new()
+                    .uint(1, 3)
+                    .float(21, 6.0)
+                    .message(13, &Writer::new().uint(1, 2).float(2, 18.0)),
+            );
+        let heading = Writer::new()
+            .message(1, &Writer::new().string(2, "Heading").reference(3, 20))
+            .message(11, &Writer::new().bool(1, true));
+        let emphasis = Writer::new().message(11, &Writer::new().bool(2, true).message(7, &red));
+        // "Title\nA café, bold 😀 and a note.\x0e" with the note at its end.
+        let text = "Title\nA café 😀 link\u{fffc} next\u{2028}line";
+        let note_at = text.encode_utf16().position(|u| u == 0xfffc).unwrap() as u64;
+        let link_at = note_at - 4;
+        let body = Writer::new()
+            .string(3, text)
+            .message(5, &table(&[entry(0, 21), entry(6, 20)]))
+            .message(8, &table(&[entry(8, 22), Writer::new().uint(1, 12)]))
+            .message(
+                11,
+                &table(&[entry(link_at, 30), Writer::new().uint(1, note_at)]),
+            )
+            .message(16, &table(&[entry(note_at, 40)]));
+        let note_text = Writer::new()
+            .string(3, "\u{fffc}The note.")
+            .message(9, &table(&[entry(0, 42)]));
+        let document = Writer::new()
+            .reference(4, 10)
+            .float(30, 595.0)
+            .float(31, 842.0)
+            .float(32, 50.0);
+        let bytes = write_archive(&[
+            (1, kind::DOCUMENT, document),
+            (10, kind::TEXT, body),
+            (20, kind::PARAGRAPH_STYLE, body_style),
+            (21, kind::PARAGRAPH_STYLE, heading),
+            (22, kind::CHARACTER_STYLE, emphasis),
+            (
+                30,
+                kind::LINK,
+                Writer::new().string(2, "https://example.org"),
+            ),
+            (40, kind::NOTE, Writer::new().reference(2, 41)),
+            (41, kind::TEXT, note_text),
+            (42, kind::NOTE_START, Writer::new()),
+        ]);
+        let mut archive = Archive::new();
+        archive.add(&bytes).unwrap();
+        let document = read(&archive).unwrap();
+        assert_eq!(document.page.width, 595.0);
+        assert_eq!(document.page.height, 842.0);
+        assert_eq!(document.page.left, 50.0);
+        assert_eq!(document.page.top, 72.0);
+        let body = &document.body;
+        assert_eq!(body.len(), 2);
+        assert_eq!(body[0].style.as_deref(), Some("iwa-21"));
+        assert_eq!(body[0].runs[0].text, "Title");
+        assert_eq!(body[1].style.as_deref(), Some("iwa-20"));
+        let runs: Vec<(&str, Option<&str>, Option<&str>)> = body[1]
+            .runs
+            .iter()
+            .map(|r| (r.text.as_str(), r.style.as_deref(), r.link.as_deref()))
+            .collect();
+        assert_eq!(
+            runs,
+            [
+                ("A ", None, None),
+                ("café", Some("iwa-22"), None),
+                (" 😀 ", None, None),
+                ("link", None, Some("https://example.org")),
+                ("\u{fffc}", None, None),
+                (" next\u{2028}line", None, None),
+            ]
+        );
+        assert_eq!(body[1].runs[4].field, Some(Field::Note { mark: None }));
+        assert_eq!(document.notes.len(), 1);
+        let note = &document.notes[0][0];
+        assert_eq!(note.runs[0].field, Some(Field::NoteMark));
+        assert_eq!(note.runs[1].text, "The note.");
+        let sheet = &document.stylesheet;
+        let body_style = sheet.find("iwa-20").unwrap();
+        assert_eq!(body_style.name.as_deref(), Some("Body"));
+        assert_eq!(body_style.properties.number("fontSize"), Some(11.0));
+        assert_eq!(body_style.properties.string("fontName"), Some("Helvetica"));
+        assert_eq!(body_style.properties.number("alignment"), Some(3.0));
+        assert_eq!(body_style.properties.number("spaceBefore"), Some(6.0));
+        assert!(matches!(
+            body_style.properties.get("lineSpacing"),
+            Some(Value::LineSpacing { mode: LineSpacingMode::Absolute, amount }) if *amount == 18.0
+        ));
+        let heading = sheet.find("iwa-21").unwrap();
+        assert_eq!(heading.parent.as_deref(), Some("iwa-20"));
+        assert_eq!(
+            sheet.parent(heading).map(|s| s.name.as_deref()),
+            Some(Some("Body"))
+        );
+        let emphasis = sheet.find("iwa-22").unwrap();
+        assert_eq!(emphasis.family, Family::Character);
+        assert!(matches!(
+            emphasis.properties.get("fontColor"),
+            Some(Value::Color(Color { r, .. })) if *r == 1.0
+        ));
+    }
+
+    #[test]
+    fn refuses_a_document_of_another_app() {
+        let mut archive = Archive::new();
+        archive
+            .add(&write_archive(&[(1, 1, Writer::new())]))
+            .unwrap();
+        assert!(matches!(read(&archive), Err(IworkError::WrongType(_))));
+        assert!(matches!(read(&Archive::new()), Err(IworkError::Missing(_))));
+    }
+
+    #[test]
+    fn what_is_left_out_is_counted() {
+        // An object in the line, a comment, and two objects on a page.
+        let body = Writer::new()
+            .string(3, "a\u{fffc}b")
+            .message(9, &table(&[entry(1, 50)]))
+            .message(23, &table(&[entry(0, 51), Writer::new().uint(1, 2)]));
+        let page = Writer::new()
+            .uint(1, 0)
+            .message(4, &Writer::new().reference(1, 60))
+            .message(4, &Writer::new().reference(1, 61));
+        let bytes = write_archive(&[
+            (
+                1,
+                kind::DOCUMENT,
+                Writer::new().reference(4, 10).reference(3, 11),
+            ),
+            (10, kind::TEXT, body),
+            (11, kind::PAGE_GROUP, Writer::new().message(1, &page)),
+            (50, 2003, Writer::new()),
+        ]);
+        let mut archive = Archive::new();
+        archive.add(&bytes).unwrap();
+        let document = read(&archive).unwrap();
+        assert_eq!(document.body[0].runs[0].text, "ab");
+        let mut skipped = document.skipped.clone();
+        skipped.sort();
+        assert_eq!(
+            skipped,
+            [
+                ("annotation".to_owned(), 1),
+                ("attachment".to_owned(), 1),
+                ("drawables".to_owned(), 2),
+            ]
+        );
+    }
+
+    #[test]
+    fn a_note_in_a_note_is_not_followed() {
+        // A note whose text refers to itself.
+        let note_text = Writer::new()
+            .string(3, "\u{fffc}")
+            .message(16, &table(&[entry(0, 40)]));
+        let bytes = write_archive(&[
+            (1, kind::DOCUMENT, Writer::new().reference(4, 41)),
+            (40, kind::NOTE, Writer::new().reference(2, 41)),
+            (41, kind::TEXT, note_text),
+        ]);
+        let mut archive = Archive::new();
+        archive.add(&bytes).unwrap();
+        let document = read(&archive).unwrap();
+        assert_eq!(document.notes.len(), 1);
+        assert!(document.notes[0][0].runs.is_empty());
+    }
+}

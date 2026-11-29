@@ -55,6 +55,9 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
   notes, the headers and footers of a section in a tracked deletion, and
   the titles and captions of the objects of master pages, page
   templates and groups, also when turned off (#304).
+* Added: Desk Writer opens the documents of the current Pages, with
+  their text, paragraph and character styles, links, footnotes and page
+  numbers (#306).
 * Added: what Pages 15.4 does when it exports, prints, takes a password
   or saves a template, seen on the Mac for the plan of W5 (#287).
 

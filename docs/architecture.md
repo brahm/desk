@@ -126,7 +126,7 @@ What the target adds, each in the phase named in [roadmap.md](roadmap.md):
 
 | Addition | Where it goes |
 | --- | --- |
-| Readers of current iWork files | A new MPL crate beside `desk-iwork`, under the rules of D-011 |
+| Readers of current iWork files | The module `iwa` of `desk-iwork`, under the rules of D-011: it makes the same `PagesDocument` as the reader of iWork '09, so one import reads both (W5 step 10) |
 | Readers and writers of `.docx`, `.xlsx`, `.pptx` | `desk-ooxml`, an MPL crate for OOXML packages, which writes `.docx` since W5, and filters in `desk-filters` |
 | ODS and ODP | `desk-odf` and `desk-filters`, with the sheet and slide containers of the model |
 | Automatic saving and versions | `desk-model` snapshots, a store in `desk-filters`, the interface in `desk-ui`; replaces `recovery.rs` |
