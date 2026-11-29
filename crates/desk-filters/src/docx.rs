@@ -1749,7 +1749,18 @@ fn export(document: &Document, extras: &DocxExtras) -> w::WordDocument {
             }
         }
         let (p, tables) = exporter.paragraph(paragraph, Story::Body, &mut open);
-        blocks.push(w::Block::Paragraph(p));
+        // A paragraph that holds only its tables is their place: it goes
+        // with them, so that the table comes back where it was (W170).
+        // Two tables of Word with no paragraph between them are one, so
+        // the paragraph stays when a table comes just before it.
+        let only_tables = !tables.is_empty()
+            && matches!(blocks.last(), None | Some(w::Block::Paragraph(_)))
+            && p.content.is_empty()
+            && p.mark_change.is_none()
+            && p.props.page_break_before != Some(true);
+        if !only_tables {
+            blocks.push(w::Block::Paragraph(p));
+        }
         for id in tables {
             if let Some(t) = table(&mut exporter, id) {
                 blocks.push(w::Block::Table(t));
@@ -1757,6 +1768,10 @@ fn export(document: &Document, extras: &DocxExtras) -> w::WordDocument {
         }
     }
     exporter.close_open(&mut open, &mut blocks);
+    // Word ends a text with a paragraph.
+    if !matches!(blocks.last(), Some(w::Block::Paragraph(_))) {
+        blocks.push(w::Block::Paragraph(w::Paragraph::default()));
+    }
     exporter.out.body = blocks;
     exporter.out.section = current;
 

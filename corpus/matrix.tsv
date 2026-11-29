@@ -15,7 +15,8 @@
 # again on 2026-11-26 for phase W3, and those of objects and charts of
 # W4 (OBJ-01, 02, 07, 08, 18 to 20, 41, 42, GRF-01, 03, 13, 20), written
 # again on 2026-11-27; the other rows of W4 keep the text of Pages '09
-# until the step of the phase that builds them.
+# until the step of the phase that builds them. DOC-23, the Word documents
+# that Desk opens (W170), was added for W5 on 2026-11-28.
 # Tab-separated; the surveys, the roadmap, the review of 2026-11-07 and
 # the inventory of 2026-11-14 are the sources.
 # The gnome column says how Desk adapts a row to GNOME where the
@@ -68,6 +69,7 @@ DOC-19	1	Document information	Author, title, comments and keywords, indexed by t
 DOC-20	1	Statistics	Words, pages, lines, paragraphs, sections, graphics and characters, of the document or of the selection. Words and pages show at the foot of the window, which can be turned off in Preferences.	43	Native (meta.xml)	M+: the count is overlaid at the foot of the document and shows that of the selection when text is selected
 DOC-21	3	File information	Size, location and the dates of creation and change.	43	Application	
 DOC-22	2	The .pages format of iWork '09	Reading and writing the original format is a requirement of the project, but the guide does not describe it. The specification comes from outside sources and from tests on the virtual machine.	—	Application (filter)	
+DOC-23	W5	Open Word documents	File > Open opens a Word document (.docx) of Word, LibreOffice or Pages, with its styles, lists, sections with their headers and footers, notes, comments with their replies, tracked insertions and deletions, bookmarks, links, fields, tables and pictures. What Desk cannot hold (changes of formatting, pictures in EMF or WMF, fields that Desk does not have, tables in tables) is listed in the Warnings window (INT-22), and the text stays. The .doc of Word 97–2003 comes with DOC-06.	Project decision (W170, D-010)	Application (filter)	
 TXT-01	9	Placeholder text	One click selects the whole area, and the text typed takes its style. In a text box, the first click selects the box and the second the text. In a table, the cell needs a double click. Deleting with the box or the table selected removes the placeholder.	78–80	Partial: placeholders in boxes and tables	
 TXT-02	5	Delete pages	In word processing, the content of the page or the whole section is deleted (from the thumbnails or by Edit > Delete Page, with a confirmation). In page layout, the pages are selected in the thumbnails.	80–81	Native	Deleting a page deletes the whole section of the page, with a confirmation, as Pages 4.3 does (checked on the Lion virtual machine on 13 November)
 TXT-03	3	Selecting text	Drag, double click (word), triple click (paragraph), Shift-click (block), Shift-Option-arrow (to the start or the end of the paragraph), Shift-arrow, and Cmd for discontinuous selections.	81	Application	

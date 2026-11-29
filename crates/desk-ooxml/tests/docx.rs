@@ -381,3 +381,152 @@ fn a_document_with_nothing_is_still_a_package() {
     assert!(!parts.iter().any(|(n, _)| n == "word/comments.xml"));
     assert!(!parts.iter().any(|(n, _)| n == "word/numbering.xml"));
 }
+
+#[test]
+fn doc_23_what_is_written_reads_back() {
+    let mut written = sample();
+    let read = desk_ooxml::read_docx(&write_docx(&written).unwrap()).unwrap();
+    // A date that is not one is left out.
+    for c in &mut written.comments {
+        c.date = c.date.take().filter(|d| d != "not a date");
+    }
+    // A cell with nothing holds an empty paragraph.
+    for block in &mut written.body {
+        if let Block::Table(t) = block {
+            for cell in t.rows.iter_mut().flat_map(|r| &mut r.cells) {
+                if cell.content.is_empty() {
+                    cell.content.push(Block::Paragraph(Paragraph::default()));
+                }
+            }
+        }
+    }
+    assert_eq!(read.styles, written.styles);
+    assert_eq!(read.abstract_nums, written.abstract_nums);
+    assert_eq!(read.nums, written.nums);
+    assert_eq!(read.settings, written.settings);
+    assert_eq!(read.properties, written.properties);
+    assert_eq!(read.media, written.media);
+    assert_eq!(read.comments, written.comments);
+    assert_eq!(read.footnotes, written.footnotes);
+    assert_eq!(read.endnotes, written.endnotes);
+    assert_eq!(read.headers, written.headers);
+    assert_eq!(read.footers, written.footers);
+    assert_eq!(read.section, written.section);
+    assert_eq!(read.defaults, written.defaults);
+    for (r, w) in read.body.iter().zip(&written.body) {
+        assert_eq!(r, w);
+    }
+    assert_eq!(read.body.len(), written.body.len());
+}
+
+#[test]
+fn doc_23_a_package_that_is_not_word_is_refused() {
+    assert!(desk_ooxml::read_docx(b"not a zip").is_err());
+    let mut bytes = Vec::new();
+    {
+        let mut zip = zip::ZipWriter::new(std::io::Cursor::new(&mut bytes));
+        zip.start_file(
+            "word/document.xml",
+            zip::write::SimpleFileOptions::default(),
+        )
+        .unwrap();
+        std::io::Write::write_all(&mut zip, b"<html/>").unwrap();
+        zip.finish().unwrap();
+    }
+    assert!(matches!(
+        desk_ooxml::read_docx(&bytes),
+        Err(desk_ooxml::OoxmlError::NotWord)
+    ));
+}
+
+/// The package with one of its parts changed.
+fn with_part(bytes: &[u8], name: &str, change: impl Fn(&str) -> String) -> Vec<u8> {
+    let mut out = Vec::new();
+    {
+        let mut zip = zip::ZipWriter::new(Cursor::new(&mut out));
+        for (n, data) in parts(bytes) {
+            zip.start_file(n.as_str(), zip::write::SimpleFileOptions::default())
+                .unwrap();
+            let data = if n == name { change(&data) } else { data };
+            std::io::Write::write_all(&mut zip, data.as_bytes()).unwrap();
+        }
+        zip.finish().unwrap();
+    }
+    out
+}
+
+#[test]
+fn doc_23_a_picture_aligned_by_word_is_where_word_puts_it() {
+    let size = (12_700 * 72, 12_700 * 36);
+    let document = WordDocument {
+        body: vec![paragraph(vec![Inline::Run(Run {
+            content: vec![RunContent::Drawing(Drawing {
+                media: 0,
+                size,
+                name: "Picture 1".into(),
+                description: String::new(),
+                placement: Placement::Anchored {
+                    from: AnchorFrom::Page,
+                    offset: (0, 0),
+                    wrap: WrapKind::Square,
+                    behind: false,
+                    order: 1,
+                    distance: 0,
+                },
+            })],
+            ..Run::default()
+        })])],
+        media: vec![Media {
+            extension: "png",
+            content_type: "image/png",
+            data: b"\x89PNG".to_vec(),
+        }],
+        ..WordDocument::default()
+    };
+    let bytes = with_part(
+        &write_docx(&document).unwrap(),
+        "word/document.xml",
+        |xml| {
+            xml.replacen(
+                r#"<wp:positionH relativeFrom="page"><wp:posOffset>0</wp:posOffset>"#,
+                r#"<wp:positionH relativeFrom="margin"><wp:align>center</wp:align>"#,
+                1,
+            )
+            .replacen(
+                r#"<wp:positionV relativeFrom="page"><wp:posOffset>0</wp:posOffset>"#,
+                r#"<wp:positionV relativeFrom="bottomMargin"><wp:align>top</wp:align>"#,
+                1,
+            )
+        },
+    );
+    let read = read_docx(&bytes).unwrap();
+    let Some(Block::Paragraph(p)) = read.body.first() else {
+        panic!("no paragraph");
+    };
+    let offset = p
+        .content
+        .iter()
+        .find_map(|i| match i {
+            Inline::Run(r) => r.content.iter().find_map(|c| match c {
+                RunContent::Drawing(Drawing {
+                    placement: Placement::Anchored { offset, .. },
+                    ..
+                }) => Some(*offset),
+                _ => None,
+            }),
+            _ => None,
+        })
+        .expect("the picture");
+    let (width, height) = read.section.page;
+    let (_, right, bottom, left) = read.section.margins;
+    let emu = |twips: i64| twips * 635;
+    let (width, height) = (i64::from(width), i64::from(height));
+    let (left, right, bottom) = (i64::from(left), i64::from(right), i64::from(bottom));
+    assert_eq!(
+        offset,
+        (
+            emu(left) + (emu(width - left - right) - size.0) / 2,
+            emu(height - bottom)
+        )
+    );
+}

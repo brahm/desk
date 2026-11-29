@@ -25,6 +25,7 @@ const OPENER: Opener = Opener {
     filters: &[
         (n_("OpenDocument Text"), &["odt", "ott"]),
         (n_("Pages Documents"), &["pages", "template"]),
+        (n_("Word Documents"), &["docx"]),
     ],
     open,
     saves: (n_("OpenDocument Text"), "odt"),
@@ -119,8 +120,18 @@ fn open(path: &Path) -> Result<Opened, String> {
                 warnings: log.entries().iter().map(warnings::describe).collect(),
             })
         }
+        // Word documents (W170).
+        Some("docx") => {
+            let bytes = std::fs::read(path).map_err(|e| e.to_string())?;
+            let (document, log) =
+                desk_filters::read_docx_logged(&bytes).map_err(|e| e.to_string())?;
+            Ok(Opened {
+                document,
+                warnings: log.entries().iter().map(warnings::describe).collect(),
+            })
+        }
         _ => Err(tr(
-            "Desk Writer opens OpenDocument texts (.odt) and Pages documents (.pages).",
+            "Desk Writer opens OpenDocument texts (.odt), Pages documents (.pages) and Word documents (.docx).",
         )),
     }
 }
@@ -149,6 +160,29 @@ mod tests {
         assert!(!lossy.warnings.is_empty());
         assert!(lossy.warnings[0].starts_with("Left out"));
         assert!(super::open(&dir.join("manifest.tsv")).is_err());
+    }
+
+    #[test]
+    fn doc_23_opens_word_documents() {
+        let mut document = desk_ui::Document::new_word_processing();
+        document
+            .transact("Text", |edit| {
+                let start = edit.document().start();
+                edit.insert_text(start, "Olá, Word")
+            })
+            .unwrap();
+        let bytes = desk_filters::write_docx(&document, &Default::default()).unwrap();
+        let dir = std::env::temp_dir().join(format!("desk-w170-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let path = dir.join("Carta.DOCX");
+        std::fs::write(&path, bytes).unwrap();
+        let opened = super::open(&path).unwrap();
+        assert_eq!(opened.document.body().get(0).unwrap().text(), "Olá, Word");
+        assert!(opened.warnings.is_empty(), "{:?}", opened.warnings);
+        // A file that is not a Word document says so.
+        std::fs::write(&path, b"not a package").unwrap();
+        assert!(super::open(&path).is_err());
+        std::fs::remove_dir_all(&dir).unwrap();
     }
 
     #[test]
