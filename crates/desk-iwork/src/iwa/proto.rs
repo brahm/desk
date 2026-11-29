@@ -148,8 +148,8 @@ impl<'a> Message<'a> {
             .collect()
     }
 
-    /// Each string of a repeated field, an empty one for what is not
-    /// UTF-8, so that the others keep their places.
+    /// Each string of a repeated field, with the replacement character
+    /// for what is not UTF-8, so that the others keep their places.
     pub fn strings(&self, number: u32) -> Vec<String> {
         self.fields()
             .filter_map(|(n, w)| match w {

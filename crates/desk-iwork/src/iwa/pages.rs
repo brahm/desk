@@ -218,7 +218,11 @@ fn list_style(id: u64, m: Message<'_>) -> ListStyle {
                 1 => ListLabel::Image(None),
                 2 => ListLabel::Text {
                     kind: "bullet".into(),
-                    format: bullets.get(level).cloned().unwrap_or_else(|| BULLET.into()),
+                    format: bullets
+                        .get(level)
+                        .filter(|b| !b.is_empty())
+                        .cloned()
+                        .unwrap_or_else(|| BULLET.into()),
                     first: 1,
                 },
                 3 => {
@@ -516,23 +520,32 @@ impl Reader<'_> {
     /// of its footers in field 2), as the import filter of LibreOffice
     /// reads them: those of first pages, of left pages and of all pages.
     /// The identifier of its style, or none when it is no page master.
+    ///
+    /// Each section that starts at a page master has a style of its own,
+    /// even when another section has the same page master, so that each
+    /// has its headers and footers.
     fn section(&mut self, id: u64) -> Option<String> {
-        let ident = style_ident(id);
-        if self
+        let master = self.archive.get_of(id, kind::PAGE_MASTER)?;
+        let uses = self
             .sections
             .iter()
-            .any(|s| s.ident.as_deref() == Some(&ident))
-        {
-            return Some(ident);
-        }
-        let master = self.archive.get_of(id, kind::PAGE_MASTER)?;
-        let mut properties = Vec::new();
-        if let Some(previous) = master.bool(17) {
-            properties.push((
-                "inheritPreviousHF".to_owned(),
-                Value::Number(f64::from(u8::from(previous))),
-            ));
-        }
+            .filter(|s| {
+                s.ident.as_deref().is_some_and(|i| {
+                    i == style_ident(id) || i.starts_with(&format!("{}.", style_ident(id)))
+                })
+            })
+            .count();
+        let ident = match uses {
+            0 => style_ident(id),
+            n => format!("{}.{n}", style_ident(id)),
+        };
+        // Without the field, a section keeps the headers and footers of
+        // the one before, as a new section of Pages does.
+        let previous = master.bool(17).unwrap_or(true);
+        let mut properties = vec![(
+            "inheritPreviousHF".to_owned(),
+            Value::Number(f64::from(u8::from(previous))),
+        )];
         let mut first = false;
         let mut left = false;
         for (number, pages) in [(23, "first"), (24, "even"), (25, "odd")] {
@@ -542,18 +555,17 @@ impl Reader<'_> {
             else {
                 continue;
             };
+            // Headers of their own for first or left pages, even empty
+            // ones, as a title page without a header.
+            first |= pages == "first";
+            left |= pages == "even";
             for (field, kind) in [(1, "header"), (2, "footer")] {
                 let texts: Vec<u64> = parts.messages(field).filter_map(|t| t.uint(1)).collect();
-                let paragraphs: Vec<Paragraph> = texts
-                    .into_iter()
-                    .flat_map(|t| self.text(t))
-                    .filter(|p| !p.runs.is_empty())
-                    .collect();
-                if paragraphs.is_empty() {
+                let paragraphs: Vec<Paragraph> =
+                    texts.into_iter().flat_map(|t| self.text(t)).collect();
+                if paragraphs.iter().all(|p| p.runs.is_empty()) {
                     continue;
                 }
-                first |= pages == "first";
-                left |= pages == "even";
                 let name = format!("{ident}-{pages}-page-{kind}");
                 match kind {
                     "header" => self.headers.push((name, paragraphs)),
@@ -722,7 +734,14 @@ impl Reader<'_> {
             let ends = matches!(c, '\n' | '\u{2029}' | '\u{4}');
             let shown = match c {
                 '\n' | '\u{2029}' => None,
-                '\u{4}' => (!masters.iter().any(|(p, _)| *p == at)).then_some(PAGE_BREAK),
+                '\u{4}' => {
+                    let starts = masters.iter().any(|(p, e)| {
+                        *p == at
+                            && e.reference(2)
+                                .is_some_and(|id| archive.get_of(id, kind::PAGE_MASTER).is_some())
+                    });
+                    (!starts).then_some(PAGE_BREAK)
+                }
                 '\r' | LINE_BREAK => Some(LINE_BREAK),
                 '\u{5}' => Some(PAGE_BREAK),
                 '\u{c}' => Some(COLUMN_BREAK),
@@ -761,7 +780,15 @@ impl Reader<'_> {
                 ));
             }
         }
-        if !paragraph.runs.is_empty() || paragraphs.is_empty() {
+        // A section that starts at the end, after a section break, is
+        // an empty paragraph of its own.
+        if let Some((_, e)) = starting(&masters, &mut next[8], at).last()
+            && let Some(id) = e.reference(2)
+            && let Some(section) = self.section(id)
+        {
+            paragraph.section = Some(section);
+        }
+        if !paragraph.runs.is_empty() || paragraphs.is_empty() || paragraph.section.is_some() {
             self.in_list(&mut paragraph, list);
             paragraphs.push(paragraph);
         }

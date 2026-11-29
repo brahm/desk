@@ -380,3 +380,67 @@ fn w169_columns_are_read() {
     let columns = document.page_setup().layout.columns;
     assert_eq!(columns.count, 2);
 }
+
+#[test]
+fn w169_each_section_of_a_page_master_has_its_headers() {
+    use desk_model::{MarginKind, MarginPages, MarginPlace, Start};
+    // Two sections of the same page master, the second at the end after
+    // a section break; a header with a blank line and an empty header of
+    // first pages, as a title page without one.
+    let body = Writer::new()
+        .string(3, "A\u{4}B\u{4}")
+        .message(5, &table(&[entry(0, 20)]))
+        .message(17, &table(&[entry(0, 60), entry(2, 61), entry(4, 61)]));
+    let bytes = write_archive(&[
+        (1, kind::DOCUMENT, Writer::new().reference(4, 10)),
+        (10, kind::TEXT, body),
+        (
+            20,
+            kind::PARAGRAPH_STYLE,
+            Writer::new().message(1, &Writer::new().string(2, "Body")),
+        ),
+        (60, kind::PAGE_MASTER, Writer::new()),
+        (
+            61,
+            kind::PAGE_MASTER,
+            Writer::new()
+                .bool(17, false)
+                .reference(23, 72)
+                .reference(25, 71),
+        ),
+        (
+            71,
+            kind::HEADERS_AND_FOOTERS,
+            Writer::new().message(1, &Writer::new().uint(1, 80)),
+        ),
+        (
+            72,
+            kind::HEADERS_AND_FOOTERS,
+            Writer::new().message(1, &Writer::new().uint(1, 81)),
+        ),
+        (80, kind::TEXT, Writer::new().string(3, "Line\n\nEnd")),
+        (81, kind::TEXT, Writer::new().string(3, "")),
+    ]);
+    let document = read_pages(&flat_file(&[("Index/Document.iwa", bytes)])).unwrap();
+    let texts: Vec<String> = document.body().iter().map(|p| p.text()).collect();
+    assert_eq!(texts, ["A", "B", ""]);
+    let sections: Vec<_> = document
+        .body()
+        .iter()
+        .filter_map(|p| match p.attrs().start.clone().flatten().as_deref() {
+            Some(Start::Section(section, _)) => Some((p.id(), *section)),
+            _ => None,
+        })
+        .collect();
+    assert_eq!(sections.len(), 2);
+    for (id, section) in sections {
+        assert!(section.first_page_different);
+        let header: Vec<String> = document
+            .section_headers_footers(Some(id))
+            .get(MarginPlace::new(MarginKind::Header, MarginPages::Default))
+            .iter()
+            .map(|p| p.text())
+            .collect();
+        assert_eq!(header, ["Line", "", "End"]);
+    }
+}
