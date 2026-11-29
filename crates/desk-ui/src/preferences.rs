@@ -221,6 +221,10 @@ pub struct Preferences {
     /// Whether movies and sounds are made smaller when they are inserted,
     /// as Pages 15.4 optimizes them for iPhone and iPad (W119).
     pub optimize_media: bool,
+    /// What Ctrl+N starts a document from, as For New Documents of Pages
+    /// 15.4 (W019, DOC-02): `chooser`, `blank`, `layout` or `mine:` and
+    /// the name of one of My Templates.
+    pub new_documents: String,
     /// Whether new documents of the Blank templates take the font and
     /// size below, as "Set font and size for new Basic documents" of
     /// Pages 15.4 (PXV-03).
@@ -300,6 +304,8 @@ impl Default for Preferences {
             font_favorites: Vec::new(),
             include_preview: true,
             optimize_media: false,
+            // Ctrl+N starts from Blank at once (INT-01, path E).
+            new_documents: "blank".into(),
             // What the sheet of Pages 15.4 offers first.
             set_default_font: false,
             default_font: "Helvetica Neue".into(),
@@ -416,6 +422,9 @@ impl Preferences {
         out.screen_view = file
             .boolean(WINDOW, "screen-view")
             .unwrap_or(out.screen_view);
+        if let Ok(key) = file.string(WINDOW, "new-documents") {
+            out.new_documents = key.to_string();
+        }
         out.set_default_font = editing("set-default-font", out.set_default_font);
         if let Ok(font) = file.string(EDITING, "default-font")
             && !font.is_empty()
@@ -524,6 +533,7 @@ impl Preferences {
         file.set_string(FONTS, "favorites", &favorites);
         file.set_boolean(SAVING, "include-preview", self.include_preview);
         file.set_boolean(SAVING, "optimize-media", self.optimize_media);
+        file.set_string(WINDOW, "new-documents", &self.new_documents);
         file.set_boolean(EDITING, "set-default-font", self.set_default_font);
         file.set_string(EDITING, "default-font", &self.default_font);
         file.set_double(EDITING, "default-font-size", self.default_font_size.to_pt());
@@ -747,6 +757,7 @@ pub fn show_for(parent: &impl IsA<gtk::Widget>, tables: bool) {
         |p, on| p.automatic_lists = on,
     ));
     if !tables {
+        editing.add(&new_documents_row(&current));
         editing.add(&default_font_row(&current));
     }
     let correction = adw::PreferencesGroup::builder()
@@ -964,6 +975,34 @@ fn author_group() -> adw::PreferencesGroup {
         .build();
     group.add(&row);
     group
+}
+
+/// For New Documents: what Ctrl+N starts a document from, the template
+/// chooser or a template, as the General settings of Pages 15.4 have it
+/// (W019, DOC-02).
+fn new_documents_row(current: &Preferences) -> adw::ComboRow {
+    use crate::templates::NewDocuments;
+    let choices = NewDocuments::choices("ott");
+    let now = NewDocuments::from_key(&current.new_documents);
+    let names: Vec<&str> = choices.iter().map(|(_, name)| name.as_str()).collect();
+    let row = adw::ComboRow::builder()
+        .title(tr("For New Documents"))
+        .subtitle(tr("What Ctrl+N starts from"))
+        .model(&gtk::StringList::new(&names))
+        .selected(
+            choices
+                .iter()
+                .position(|(choice, _)| *choice == now)
+                .unwrap_or(1) as u32,
+        )
+        .build();
+    row.connect_selected_notify(move |row| {
+        if let Some((choice, _)) = choices.get(row.selected() as usize) {
+            let key = choice.key();
+            change(|p| p.new_documents = key);
+        }
+    });
+    row
 }
 
 /// Default Font: whether new documents of the Blank templates take a font
@@ -1208,6 +1247,7 @@ mod tests {
             font_favorites: vec!["Liberation Serif".into(), "DejaVu Sans".into()],
             include_preview: false,
             optimize_media: true,
+            new_documents: "mine:Carta".into(),
             set_default_font: true,
             default_font: "Georgia".into(),
             default_font_size: desk_model::Length::from_pt(13.5),

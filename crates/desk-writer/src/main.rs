@@ -47,7 +47,31 @@ const OPENER: Opener = Opener {
     }),
     word: Some(word),
     epub: Some(epub),
+    template: Some(desk_ui::TemplateFormat {
+        name: n_("OpenDocument Text Template"),
+        extension: "ott",
+        media_type: desk_filters::TEMPLATE_MEDIA_TYPE,
+        save: save_template,
+        thumbnail: desk_filters::thumbnail,
+    }),
 };
+
+/// Writes a document as an OpenDocument text template (W023, DOC-13),
+/// encrypted with its password when it has one (W026).
+fn save_template(
+    document: &Document,
+    thumbnail: Option<&[u8]>,
+    protection: Option<&Protection>,
+) -> Result<Vec<u8>, String> {
+    let Some(protection) = protection else {
+        return desk_filters::write_ott_with_thumbnail(document, thumbnail)
+            .map_err(|e| e.to_string());
+    };
+    let bytes =
+        desk_filters::write_ott_with_thumbnail(document, None).map_err(|e| e.to_string())?;
+    let hint = Some(protection.hint.trim()).filter(|h| !h.is_empty());
+    desk_filters::encrypt_package(&bytes, &protection.password, hint).map_err(|e| e.to_string())
+}
 
 /// Writes a document as an EPUB book (W032, W174).
 fn epub(
@@ -189,20 +213,26 @@ fn open(path: &Path, password: Option<&str>) -> Result<Opened, OpenError> {
     match extension.as_deref() {
         Some("odt" | "ott") => {
             let bytes = std::fs::read(path).map_err(|e| e.to_string())?;
+            // A template opens as a new document (DOC-13), whatever its
+            // name ends in.
+            let template = desk_filters::is_template(&bytes);
             let bytes = clear_odt(bytes, password)?;
             let (document, log) =
                 desk_filters::read_odt_logged(&bytes).map_err(|e| e.to_string())?;
             Ok(Opened {
                 document,
                 warnings: log.entries().iter().map(warnings::describe).collect(),
+                template,
             })
         }
-        Some("pages" | "template") => {
+        Some(extension @ ("pages" | "template")) => {
             let (document, log) =
                 desk_filters::read_pages_at_logged(path).map_err(|e| e.to_string())?;
             Ok(Opened {
                 document,
                 warnings: log.entries().iter().map(warnings::describe).collect(),
+                // A template of Pages '09.
+                template: extension == "template",
             })
         }
         // Word documents (W170).
@@ -213,6 +243,7 @@ fn open(path: &Path, password: Option<&str>) -> Result<Opened, OpenError> {
             Ok(Opened {
                 document,
                 warnings: log.entries().iter().map(warnings::describe).collect(),
+                template: false,
             })
         }
         _ => Err(OpenError::Failed(tr(
@@ -309,6 +340,48 @@ mod tests {
         );
         let opened = super::open(&path, Some("pão")).unwrap();
         assert_eq!(opened.document.body().get(0).unwrap().text(), "Segredo");
+        std::fs::remove_dir_all(&dir).unwrap();
+    }
+
+    #[test]
+    fn doc_13_a_template_opens_as_a_new_document() {
+        let mut document = desk_ui::Document::new_word_processing();
+        document
+            .transact("Text", |edit| {
+                let start = edit.document().start();
+                edit.insert_text(start, "Prezado cliente,")
+            })
+            .unwrap();
+        let dir = std::env::temp_dir().join(format!("desk-w023-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let template = super::save_template(&document, None, None).unwrap();
+        // By what it is, whatever its name ends in.
+        for name in ["Carta.ott", "Carta.odt"] {
+            let path = dir.join(name);
+            std::fs::write(&path, &template).unwrap();
+            let opened = super::open(&path, None).unwrap();
+            assert!(opened.template, "{name}");
+            assert_eq!(opened.document.statistics().words, 2);
+        }
+        let plain = dir.join("Documento.odt");
+        std::fs::write(&plain, super::save(&document, None, None).unwrap()).unwrap();
+        assert!(!super::open(&plain, None).unwrap().template);
+        // A template of a document with a password keeps it.
+        let protection = desk_ui::Protection {
+            password: "pão".into(),
+            hint: String::new(),
+        };
+        let protected = dir.join("Segredo.ott");
+        std::fs::write(
+            &protected,
+            super::save_template(&document, None, Some(&protection)).unwrap(),
+        )
+        .unwrap();
+        assert!(matches!(
+            super::open(&protected, None),
+            Err(OpenError::Password { .. })
+        ));
+        assert!(super::open(&protected, Some("pão")).unwrap().template);
         std::fs::remove_dir_all(&dir).unwrap();
     }
 

@@ -155,6 +155,16 @@ pub fn write_odt_with_thumbnail(
     Ok(odf::write_odt_with_thumbnail(&export(document), thumbnail)?)
 }
 
+/// Writes a document as an ODT template (`.ott`) with a preview of its
+/// first page, which opens as a new document (DOC-13).
+pub fn write_ott_with_thumbnail(
+    document: &Document,
+    thumbnail: Option<&[u8]>,
+) -> Result<Vec<u8>, FilterError> {
+    let _work = desk_table::share_work();
+    Ok(odf::write_ott_with_thumbnail(&export(document), thumbnail)?)
+}
+
 fn length(value: odf::Length) -> Length {
     Length::from_pt(value.0)
 }

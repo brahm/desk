@@ -48,7 +48,7 @@ INT-21	3	Shortcuts and context menus	List of shortcuts in Help. Control-click op
 INT-22	3	Warnings window	Lists what was not imported or saved correctly. Replaces a missing font and copies the warnings.	31	Application	Banner with View Warnings when something may not look as it was made, which Preferences can turn off; the list opens in a dialog, with Copy and Clear All, also from Document Warnings in the main menu (path I)
 INT-23	11	Help	On-screen help, video tutorials and tips when the pointer rests.	13–14	Application	Help in the GNOME format, opened by F1, which GNOME reserves for it
 DOC-01	9	Create from a template	The user picks a category and a template. Moving the pointer over the icon goes through the pages of the template, and a slider changes the size of the icons. There is a "Blank" template for each kind of document.	32–33	Application	
-DOC-02	9	Preference for new documents	Show the Template Chooser or always open a chosen template.	33	Application	
+DOC-02	W5	Preference for new documents	As For New Documents of the General settings of Pages 15.4: Ctrl+N shows the template chooser, or starts from a chosen template: Blank, as until now (path E), Blank Layout or one of My Templates.	Pages 15.4 guide, checked on the Mac at the end of W5; '09 p. 33	Application	
 DOC-03	3	Open documents	From the Chooser, by File > Open, from the recent ones, by double click or by dragging onto the icon of the app.	34	Application	
 DOC-04	-	Open earlier versions	Opens documents of iWork '05, '06 and '08. New features require saving in the '09 format.	34	Out of scope: Desk reads only the format of iWork '09	
 DOC-05	2	Missing fonts and media	The document opens anyway. Missing fonts are replaced and recorded in the Warnings window.	34, 31	Application	
@@ -59,7 +59,7 @@ DOC-09	3	Save and Save a Copy As	Option to save a copy in the Word format. "Incl
 DOC-10	8	Advanced options when saving	Copy audio and movies into the document or only link them. Copy or not the images of the template into the document.	37–38	Partial: images of the template not copied	
 DOC-11	6	Automatic saving and Versions	Saves by itself while editing, and Cmd-S keeps a version. "Browse All Versions" shows a timeline. An old version can be restored whole, compared side by side, or have objects and settings copied from it.	37, 40–42	Application	Automatic saving and versions, as in iWork 15 (D-001): the document saves itself, and the versions are browsed and restored from the main menu
 DOC-12	3	Undo, redo and revert	Unlimited undo since opening, and File > Revert to Saved.	39	Application	
-DOC-13	9	Save as template	The template then shows in My Templates in the Chooser.	39, 272	Native (.ott)	
+DOC-13	W5	Save as template	As Pages 15.4: File > Save as Template asks Add to Template Chooser or Save…; Add to Template Chooser asks a name, and the template shows in My Templates of the template chooser, which renames it and deletes it to the trash; Save… writes it as a file. A template opens as a new document with no file, as the .ott of LibreOffice and the .template of Pages '09 do, and keeps the password of the document it was made from.	Pages 15.4 (28 November); '09 pp. 39, 272	Native (.ott)	
 DOC-14	3	Duplicate	Creates an untitled copy open beside the original (in Snow Leopard, Save As).	39	Application	
 DOC-15	8	Backup when saving	Preference that keeps "Backup of <name>" with the earlier version. Only the last version is kept.	40	Application	
 DOC-16	5	Reopen in outline mode	A document saved in outline mode reopens in that mode.	42	Native (settings.xml)	

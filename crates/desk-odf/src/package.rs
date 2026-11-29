@@ -17,6 +17,10 @@ use crate::write::{VERSION, write_streams};
 /// The media type of a text document.
 pub const MEDIA_TYPE: &str = "application/vnd.oasis.opendocument.text";
 
+/// The media type of a text template (`.ott`), which opens as a new
+/// document (DOC-13).
+pub const TEMPLATE_MEDIA_TYPE: &str = "application/vnd.oasis.opendocument.text-template";
+
 /// The largest XML stream read, uncompressed, so that a small hostile
 /// file cannot take all the memory.
 pub const MAX_STREAM: u64 = 64 << 20;
@@ -52,9 +56,7 @@ pub fn read_odt(bytes: &[u8]) -> Result<TextDocument, OdfError> {
     if let Some(media_type) = stream(&mut archive, "mimetype")? {
         let media_type = media_type.trim();
         // A template reads as a document.
-        if media_type != MEDIA_TYPE
-            && media_type != "application/vnd.oasis.opendocument.text-template"
-        {
+        if media_type != MEDIA_TYPE && media_type != TEMPLATE_MEDIA_TYPE {
             return Err(OdfError::WrongType(media_type.to_owned()));
         }
     }
@@ -208,6 +210,42 @@ pub fn write_odt_with_thumbnail(
     document: &TextDocument,
     thumbnail: Option<&[u8]>,
 ) -> Result<Vec<u8>, OdfError> {
+    write_package(document, thumbnail, MEDIA_TYPE)
+}
+
+/// Writes a text template (OTT) with a preview of its first page, as
+/// [`write_odt_with_thumbnail`] writes a document (DOC-13).
+pub fn write_ott_with_thumbnail(
+    document: &TextDocument,
+    thumbnail: Option<&[u8]>,
+) -> Result<Vec<u8>, OdfError> {
+    write_package(document, thumbnail, TEMPLATE_MEDIA_TYPE)
+}
+
+/// Whether a package is a text template, by its `mimetype`.
+pub fn is_template(bytes: &[u8]) -> bool {
+    ZipArchive::new(Cursor::new(bytes))
+        .ok()
+        .and_then(|mut archive| stream(&mut archive, "mimetype").ok().flatten())
+        .is_some_and(|media_type| media_type.trim() == TEMPLATE_MEDIA_TYPE)
+}
+
+/// The preview of the first page that a package keeps, a PNG image.
+pub fn thumbnail(bytes: &[u8]) -> Option<Vec<u8>> {
+    let mut archive = ZipArchive::new(Cursor::new(bytes)).ok()?;
+    let file = archive.by_name(THUMBNAIL).ok()?;
+    // A preview is at most 256 pixels a side: a few hundred kilobytes.
+    const MAX_PREVIEW: u64 = 4 << 20;
+    let mut png = Vec::new();
+    file.take(MAX_PREVIEW + 1).read_to_end(&mut png).ok()?;
+    (png.len() as u64 <= MAX_PREVIEW && png.starts_with(b"\x89PNG")).then_some(png)
+}
+
+fn write_package(
+    document: &TextDocument,
+    thumbnail: Option<&[u8]>,
+    media_type: &str,
+) -> Result<Vec<u8>, OdfError> {
     let streams = write_streams(document);
     let mut zip = ZipWriter::new(Cursor::new(Vec::new()));
     // The media type comes first and uncompressed, so that it can be read
@@ -215,7 +253,7 @@ pub fn write_odt_with_thumbnail(
     let stored = SimpleFileOptions::default().compression_method(CompressionMethod::Stored);
     let deflated = SimpleFileOptions::default().compression_method(CompressionMethod::Deflated);
     zip.start_file("mimetype", stored)?;
-    zip.write_all(MEDIA_TYPE.as_bytes())?;
+    zip.write_all(media_type.as_bytes())?;
     for (name, text) in [
         ("content.xml", &streams.content),
         ("styles.xml", &streams.styles),
@@ -223,6 +261,7 @@ pub fn write_odt_with_thumbnail(
         (
             "META-INF/manifest.xml",
             &manifest(
+                media_type,
                 thumbnail.is_some(),
                 streams.settings.is_some(),
                 &document.pictures,
@@ -307,6 +346,7 @@ fn picture_type(path: &str) -> &'static str {
 }
 
 fn manifest(
+    media_type: &str,
     thumbnail: bool,
     settings: bool,
     pictures: &[(String, Vec<u8>)],
@@ -321,7 +361,7 @@ fn manifest(
     w.start("manifest:file-entry")
         .attr("manifest:full-path", "/")
         .attr("manifest:version", VERSION)
-        .attr("manifest:media-type", MEDIA_TYPE)
+        .attr("manifest:media-type", media_type)
         .end();
     let streams = ["content.xml", "styles.xml", "meta.xml", "settings.xml"];
     for path in streams.iter().take(if settings { 4 } else { 3 }) {

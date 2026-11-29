@@ -3830,6 +3830,28 @@ paragraph, and objects on a second page.
   wrong one; Preview, Word and Pages are checked on the Mac at the end.
 - Nothing was moved to another phase.
 
+### 29 November: save as template and My Templates (step 7 of W5)
+
+- Writer has Save as Template… in the main menu, which asks, as Pages
+  15.4 does, Add to Template Chooser or Save…. The first asks a name
+  and puts the template in My Templates of the template chooser; the
+  second saves it as a file (DOC-13, W023).
+- *How:* a template is an ODF template (`.ott`), whose media type says
+  so; `desk-odf` writes and recognises it. It opens as a new document
+  with no file, whatever its name ends in, and so does a `.template` of
+  Pages '09. My Templates is a folder of Desk in the data folder of the
+  user; the chooser lists it each time it shows, with the preview of
+  each first page, and renames and deletes its templates, a deleted one
+  going to the trash.
+- For New Documents in Preferences chooses what Ctrl+N starts from: the
+  template chooser, Blank, as until now, Blank Layout or one of My
+  Templates (DOC-02, W019).
+- A template of a document with a password keeps the password, so that
+  nothing of it is written in the clear.
+- Still to come in step 7: the envelopes and the categories of the
+  chooser, placeholders and Edit Page Templates.
+- Nothing was moved to another phase.
+
 ## Decisions, with their reasons and consequences
 
 Ids `D-nnn` and `R-nnn` are those of [decisions.md](decisions.md).

@@ -417,7 +417,8 @@ impl FileKind {
         match self.extension {
             "pdf" => tr("PDF document"),
             "epub" => tr("EPUB book"),
-            _ => tr("Word document"),
+            "docx" => tr("Word document"),
+            _ => tr("Template"),
         }
     }
 
@@ -426,7 +427,8 @@ impl FileKind {
         match self.extension {
             "pdf" => tr("Export to PDF"),
             "epub" => tr("Export to EPUB"),
-            _ => tr("Export to Word"),
+            "docx" => tr("Export to Word"),
+            _ => tr("Save as Template"),
         }
     }
 }

@@ -194,6 +194,12 @@ pub(super) fn main_menu(info: AppInfo, opens: bool, view: &gio::Menu) -> gio::Me
     if opens {
         let save = gio::Menu::new();
         save.append(Some(&tr("Save _As…")), Some("win.save-as"));
+        let template = gio::MenuItem::new(
+            Some(&tr("Save as _Template…")),
+            Some("win.save-as-template"),
+        );
+        template.set_attribute_value("hidden-when", Some(&"action-disabled".to_variant()));
+        save.append_item(&template);
         save.append(Some(&tr("_Browse Versions…")), Some("win.versions"));
         let export = gio::Menu::new();
         export.append(Some(&tr("_PDF…")), Some("win.export-pdf"));

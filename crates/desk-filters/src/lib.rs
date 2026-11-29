@@ -26,11 +26,17 @@ mod sections;
 pub use desk_odf::{
     OdfError, PASSWORD_HINT, decrypt_package, encrypt_package, is_encrypted, password_hint,
 };
+/// Templates of ODF, which open as new documents, and the preview of
+/// the first page that a package keeps (DOC-13).
+pub use desk_odf::{TEMPLATE_MEDIA_TYPE, is_template, thumbnail};
 /// The password to open of a Word document (W172, EXP-08).
 pub use desk_ooxml::encrypt_docx;
 pub use docx::{DocxExtras, write_docx};
 pub use docx_read::{read_docx, read_docx_logged};
 pub use epub::{EpubCover, EpubExtras, EpubLayout, EpubOptions, write_epub};
 pub use log::ImportLog;
-pub use odt::{FilterError, read_odt, read_odt_logged, write_odt, write_odt_with_thumbnail};
+pub use odt::{
+    FilterError, read_odt, read_odt_logged, write_odt, write_odt_with_thumbnail,
+    write_ott_with_thumbnail,
+};
 pub use pages::{read_pages, read_pages_at, read_pages_at_logged, read_pages_logged};

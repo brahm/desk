@@ -78,6 +78,9 @@ const OVERLAY_SIDEBAR: f64 = 720.0;
 const OVERLAY_INSPECTOR: f64 = 520.0;
 
 /// What an action of the window does.
+/// An action of a window on a file that its target names.
+type PathAction = fn(&Rc<DocumentWindow>, PathBuf);
+
 type WindowAction = fn(&Rc<DocumentWindow>);
 /// What an action of the menus does to the editor of a window.
 type EditorAction = fn(&TextEditor);
@@ -208,6 +211,9 @@ pub struct DocumentWindow {
     /// Whether the window asks for the password of a document it opens,
     /// and so is not empty for another (W026).
     asking: Cell<bool>,
+    /// The template chooser of the empty window (INT-01, W018), in an app
+    /// that opens documents.
+    gallery: Option<Rc<crate::templates::Gallery>>,
     /// The banner that says the document is locked, with Unlock (W027).
     lock_banner: adw::Banner,
 }
@@ -268,7 +274,7 @@ thread_local! {
 }
 
 /// The actions that need a document.
-const DOCUMENT_ACTIONS: [&str; 102] = [
+const DOCUMENT_ACTIONS: [&str; 103] = [
     "outline",
     "screen-view",
     "text-size",
@@ -289,6 +295,7 @@ const DOCUMENT_ACTIONS: [&str; 102] = [
     "language-region",
     "save",
     "save-as",
+    "save-as-template",
     "save-copy",
     "save-final",
     "export-pdf",
@@ -434,7 +441,7 @@ impl DocumentWindow {
             let frame = weak.upgrade()?;
             let document = Self::new_in(&frame, info, opener);
             if opener.is_some() {
-                document.new_from_blank();
+                document.new_as_preferred();
             }
             document.tab.get().cloned()
         });
@@ -513,7 +520,14 @@ impl DocumentWindow {
             status.set_description(Some(&tr(
                 "Start a new document, or open an OpenDocument text or a Pages document.",
             )));
-            status.set_child(Some(&template_gallery()));
+        }
+        let gallery = opener.map(|o| Rc::new(crate::templates::Gallery::new(o.template)));
+        if let Some(gallery) = &gallery {
+            status.set_child(Some(gallery.widget()));
+            // My Templates as they are now, which another window may have
+            // added to.
+            let shown = gallery.clone();
+            status.connect_map(move |_| shown.refresh());
         } else {
             status.set_description(Some(&tr(
                 "This app is at an early stage of development and cannot open documents yet.",
@@ -826,6 +840,7 @@ impl DocumentWindow {
             save_over: RefCell::new(None),
             protection: RefCell::new(None),
             asking: Cell::new(false),
+            gallery,
             lock_banner,
             slides,
         });
@@ -1013,6 +1028,35 @@ impl DocumentWindow {
             "new-from-template",
             Some(&"blank".to_variant()),
         );
+    }
+
+    /// Starts a document as the preference For New Documents says (W019,
+    /// DOC-02): from a template, or none, leaving the template chooser
+    /// in sight.
+    pub fn new_as_preferred(self: &Rc<Self>) {
+        let Some(opener) = self.opener else {
+            self.new_from_blank();
+            return;
+        };
+        match crate::templates::NewDocuments::from_key(&preferences::get().new_documents) {
+            crate::templates::NewDocuments::Chooser => {}
+            crate::templates::NewDocuments::Basic(target) => {
+                gio::prelude::ActionGroupExt::activate_action(
+                    &self.actions,
+                    "new-from-template",
+                    Some(&target.to_variant()),
+                );
+            }
+            crate::templates::NewDocuments::Mine(name) => {
+                // A template that is gone leaves the chooser in sight.
+                if let Some(path) = opener.template.and_then(|format| {
+                    crate::templates::path_in(&crate::templates::folder(), &name, format.extension)
+                        .filter(|path| path.is_file())
+                }) {
+                    self.load(opener, &path);
+                }
+            }
+        }
     }
 
     /// Brings the tab of the document and its window to the front.
@@ -1208,14 +1252,21 @@ impl DocumentWindow {
                     }
                     this.opened_kept.set(false);
                     this.in_place_refused.set(false);
-                    // What Desk did not read is not written over without
-                    // asking (D-031).
-                    let waits =
-                        waits_to_ask(shown.left_out, this.save_over.borrow().as_deref(), &path);
-                    this.lossy_pending.set(waits);
-                    *this.path.borrow_mut() = Some(path.clone());
-                    *this.name.borrow_mut() = display_name(&path);
-                    this.show_document(shown.document);
+                    if shown.template {
+                        // A template opens as a new document, with no file
+                        // (DOC-13).
+                        this.lossy_pending.set(false);
+                        this.load_untitled(shown.document, tr("Untitled"));
+                    } else {
+                        // What Desk did not read is not written over
+                        // without asking (D-031).
+                        let waits =
+                            waits_to_ask(shown.left_out, this.save_over.borrow().as_deref(), &path);
+                        this.lossy_pending.set(waits);
+                        *this.path.borrow_mut() = Some(path.clone());
+                        *this.name.borrow_mut() = display_name(&path);
+                        this.show_document(shown.document);
+                    }
                     // A banner says when something may not show as it was made;
                     // fonts with the same metrics in place of others are only
                     // in Document Warnings of the main menu.
@@ -1708,6 +1759,11 @@ impl DocumentWindow {
             self.enable("undo", false);
             self.enable("redo", false);
         }
+        // Only an app that saves templates saves one (W023).
+        self.enable(
+            "save-as-template",
+            has_document && self.opener.is_some_and(|o| o.template.is_some()),
+        );
         // Only an app that writes Word documents exports to Word.
         self.enable(
             "export-word",
@@ -2075,6 +2131,301 @@ impl DocumentWindow {
                 remember_recent(&path);
             }
         });
+    }
+
+    /// File > Save as Template (W023, DOC-13): adds the document to My
+    /// Templates of the template chooser, or saves it as a template file,
+    /// as Pages 15.4 asks.
+    fn save_as_template(self: &Rc<Self>) {
+        let Some(format) = self.opener.and_then(|o| o.template) else {
+            return;
+        };
+        let dialog = adw::AlertDialog::new(
+            Some(&tr("Save as Template")),
+            Some(&tr(
+                "Add the template to the template chooser, or save it as a file.",
+            )),
+        );
+        dialog.add_response("cancel", &tr("_Cancel"));
+        dialog.add_response("file", &tr("_Save…"));
+        dialog.add_response("chooser", &tr("_Add to Template Chooser"));
+        dialog.set_response_appearance("chooser", adw::ResponseAppearance::Suggested);
+        dialog.set_default_response(Some("chooser"));
+        dialog.set_close_response("cancel");
+        let weak = Rc::downgrade(self);
+        dialog.connect_response(None, move |_, response| {
+            let Some(this) = weak.upgrade() else { return };
+            match response {
+                "chooser" => this.name_template(format),
+                "file" => this.save_template_file(format),
+                _ => {}
+            }
+        });
+        dialog.present(Some(&self.window()));
+    }
+
+    /// Asks the name of the template that goes to My Templates, then adds
+    /// it, asking first before it replaces one of that name.
+    fn name_template(self: &Rc<Self>, format: crate::TemplateFormat) {
+        let dialog = adw::AlertDialog::new(
+            Some(&tr("Add to Template Chooser")),
+            Some(&tr(
+                "The template shows in My Templates of the template chooser.",
+            )),
+        );
+        let list = gtk::ListBox::builder()
+            .selection_mode(gtk::SelectionMode::None)
+            .css_classes(["boxed-list"])
+            .build();
+        let name = adw::EntryRow::builder()
+            .title(tr("_Name"))
+            .use_underline(true)
+            .activates_default(true)
+            .text(self.stem())
+            .build();
+        list.append(&name);
+        dialog.set_extra_child(Some(&list));
+        dialog.add_response("cancel", &tr("_Cancel"));
+        dialog.add_response("add", &tr("_Add"));
+        dialog.set_response_appearance("add", adw::ResponseAppearance::Suggested);
+        dialog.set_default_response(Some("add"));
+        dialog.set_close_response("cancel");
+        let enable = {
+            let weak = dialog.downgrade();
+            move |row: &adw::EntryRow| {
+                if let Some(dialog) = weak.upgrade() {
+                    let valid = crate::templates::file_name(&row.text()).is_some();
+                    dialog.set_response_enabled("add", valid);
+                }
+            }
+        };
+        enable(&name);
+        name.connect_changed(enable);
+        let weak = Rc::downgrade(self);
+        let typed = name.clone();
+        dialog.connect_response(None, move |_, response| {
+            let Some(this) = weak.upgrade() else { return };
+            if response != "add" {
+                return;
+            }
+            let Some(path) = crate::templates::path_in(
+                &crate::templates::folder(),
+                &typed.text(),
+                format.extension,
+            ) else {
+                return;
+            };
+            if path.exists() {
+                this.replace_template(format, path);
+            } else {
+                this.add_template(format, &path);
+            }
+        });
+        dialog.present(Some(&self.window()));
+        name.grab_focus();
+    }
+
+    /// Asks before a template of My Templates is written over.
+    fn replace_template(self: &Rc<Self>, format: crate::TemplateFormat, path: PathBuf) {
+        let name = path
+            .file_stem()
+            .map(|s| s.to_string_lossy().into_owned())
+            .unwrap_or_default();
+        let dialog = adw::AlertDialog::new(
+            Some(&tr("Replace “{name}”?").replace("{name}", &name)),
+            Some(&tr(
+                "My Templates has a template of this name. Replacing it writes over it.",
+            )),
+        );
+        dialog.add_response("cancel", &tr("_Cancel"));
+        dialog.add_response("replace", &tr("_Replace"));
+        dialog.set_response_appearance("replace", adw::ResponseAppearance::Destructive);
+        dialog.set_default_response(Some("cancel"));
+        dialog.set_close_response("cancel");
+        let weak = Rc::downgrade(self);
+        dialog.connect_response(None, move |_, response| {
+            if let Some(this) = weak.upgrade()
+                && response == "replace"
+            {
+                this.add_template(format, &path);
+            }
+        });
+        dialog.present(Some(&self.window()));
+    }
+
+    /// Writes the document as the template `path` of My Templates.
+    fn add_template(&self, format: crate::TemplateFormat, path: &Path) {
+        let written = self
+            .template_bytes(format, path)
+            .and_then(|bytes| crate::templates::add(path, &bytes).map_err(|e| e.to_string()));
+        let name = path
+            .file_stem()
+            .map(|s| s.to_string_lossy().into_owned())
+            .unwrap_or_default();
+        match written {
+            Ok(()) => self.toasts.add_toast(adw::Toast::new(
+                &tr("Added “{name}” to My Templates").replace("{name}", &name),
+            )),
+            Err(error) => self.alert(&tr("Cannot save {name}").replace("{name}", &name), &error),
+        }
+    }
+
+    /// Asks where to save the document as a template file, and saves it
+    /// there.
+    fn save_template_file(self: &Rc<Self>, format: crate::TemplateFormat) {
+        let folder = self
+            .path
+            .borrow()
+            .as_deref()
+            .and_then(Path::parent)
+            .map(Path::to_owned);
+        let weak = Rc::downgrade(self);
+        crate::export::ask_file(
+            self.window().upcast_ref(),
+            crate::export::FileKind {
+                extension: format.extension,
+                media_type: format.media_type,
+            },
+            folder.as_deref(),
+            &self.stem(),
+            move |path| {
+                let Some(this) = weak.upgrade() else { return };
+                let written = this.template_bytes(format, &path).and_then(|bytes| {
+                    crate::write_replacing(&path, &bytes).map_err(|e| e.to_string())
+                });
+                match written {
+                    Ok(()) => this.toasts.add_toast(adw::Toast::new(
+                        &tr("Saved {name}").replace("{name}", &display_name(&path)),
+                    )),
+                    Err(error) => this.alert(
+                        &tr("Cannot save {name}").replace("{name}", &display_name(&path)),
+                        &error,
+                    ),
+                }
+            },
+        );
+    }
+
+    /// The document as a template file at `path`, with the preview of its
+    /// first page when the preferences keep one, and the password of the
+    /// document when it has one, which a template made from it keeps
+    /// (W026).
+    fn template_bytes(
+        &self,
+        format: crate::TemplateFormat,
+        path: &Path,
+    ) -> Result<Vec<u8>, String> {
+        let editor = self.editor().ok_or_else(|| tr("There is no document."))?;
+        let pages = editor.saved_pages();
+        let mut document = crate::fields::saved(editor.document(), &path.to_string_lossy());
+        document.set_view(Some(self.current_view()));
+        let protection = self.protection.borrow().clone();
+        let preview = pages
+            .first()
+            .filter(|_| crate::preferences::get().include_preview && protection.is_none());
+        let thumbnail = preview.and_then(|page| {
+            desk_render::Painter::new()
+                .and_then(|mut painter| painter.thumbnail_png(page, crate::THUMBNAIL_SIZE))
+                .ok()
+        });
+        (format.save)(&document, thumbnail.as_deref(), protection.as_ref())
+    }
+
+    /// Renames a template of My Templates, asking its new name (W023).
+    fn rename_template(self: &Rc<Self>, path: PathBuf) {
+        let old = path
+            .file_stem()
+            .map(|s| s.to_string_lossy().into_owned())
+            .unwrap_or_default();
+        let dialog = adw::AlertDialog::new(
+            Some(&tr("Rename Template")),
+            Some(&tr("Rename “{name}” in My Templates.").replace("{name}", &old)),
+        );
+        let list = gtk::ListBox::builder()
+            .selection_mode(gtk::SelectionMode::None)
+            .css_classes(["boxed-list"])
+            .build();
+        let name = adw::EntryRow::builder()
+            .title(tr("_Name"))
+            .use_underline(true)
+            .activates_default(true)
+            .text(&old)
+            .build();
+        list.append(&name);
+        dialog.set_extra_child(Some(&list));
+        dialog.add_response("cancel", &tr("_Cancel"));
+        dialog.add_response("rename", &tr("_Rename"));
+        dialog.set_response_appearance("rename", adw::ResponseAppearance::Suggested);
+        dialog.set_default_response(Some("rename"));
+        dialog.set_close_response("cancel");
+        let enable = {
+            let weak = dialog.downgrade();
+            move |row: &adw::EntryRow| {
+                if let Some(dialog) = weak.upgrade() {
+                    let valid = crate::templates::file_name(&row.text()).is_some();
+                    dialog.set_response_enabled("rename", valid);
+                }
+            }
+        };
+        enable(&name);
+        name.connect_changed(enable);
+        let weak = Rc::downgrade(self);
+        let typed = name.clone();
+        dialog.connect_response(None, move |_, response| {
+            let Some(this) = weak.upgrade() else { return };
+            if response != "rename" {
+                return;
+            }
+            let new = typed.text();
+            match crate::templates::rename(&path, &new) {
+                Ok(_) => {}
+                Err(error) if error.kind() == std::io::ErrorKind::AlreadyExists => this.alert(
+                    &tr("Cannot rename {name}").replace("{name}", &old),
+                    &tr("My Templates has a template of this name."),
+                ),
+                Err(error) => this.alert(
+                    &tr("Cannot rename {name}").replace("{name}", &old),
+                    &error.to_string(),
+                ),
+            }
+            if let Some(gallery) = &this.gallery {
+                gallery.refresh();
+            }
+        });
+        dialog.present(Some(&self.window()));
+        name.grab_focus();
+    }
+
+    /// Deletes a template of My Templates, after asking: it goes to the
+    /// trash (W023).
+    fn delete_template(self: &Rc<Self>, path: PathBuf) {
+        let name = path
+            .file_stem()
+            .map(|s| s.to_string_lossy().into_owned())
+            .unwrap_or_default();
+        let dialog = adw::AlertDialog::new(
+            Some(&tr("Delete “{name}”?").replace("{name}", &name)),
+            Some(&tr("The template goes to the trash.")),
+        );
+        dialog.add_response("cancel", &tr("_Cancel"));
+        dialog.add_response("delete", &tr("_Delete"));
+        dialog.set_response_appearance("delete", adw::ResponseAppearance::Destructive);
+        dialog.set_default_response(Some("cancel"));
+        dialog.set_close_response("cancel");
+        let weak = Rc::downgrade(self);
+        dialog.connect_response(None, move |_, response| {
+            let Some(this) = weak.upgrade() else { return };
+            if response != "delete" {
+                return;
+            }
+            if let Err(error) = crate::templates::remove(&path) {
+                this.alert(&tr("Cannot delete {name}").replace("{name}", &name), &error);
+            }
+            if let Some(gallery) = &this.gallery {
+                gallery.refresh();
+            }
+        });
+        dialog.present(Some(&self.window()));
     }
 
     /// Asks where to save a copy of the document as final, with every
@@ -3364,7 +3715,7 @@ impl DocumentWindow {
     }
 
     fn add_actions(self: &Rc<Self>) {
-        let simple: [(&str, WindowAction); 21] = [
+        let simple: [(&str, WindowAction); 22] = [
             ("warnings", |this| this.show_warnings()),
             ("set-password", Self::choose_password),
             ("change-password", Self::choose_password),
@@ -3379,6 +3730,7 @@ impl DocumentWindow {
             ("versions", |this| this.browse_versions()),
             ("save", |this| this.save(|_| {})),
             ("save-as", |this| this.save_as(|_| {})),
+            ("save-as-template", Self::save_as_template),
             ("save-copy", Self::save_copy),
             ("save-final", Self::save_final),
             ("export-pdf", Self::export_pdf),
@@ -3417,6 +3769,29 @@ impl DocumentWindow {
             this.load_untitled(from_template(target), tr("Untitled"));
         });
         self.actions.add_action(&template);
+        // My Templates of the chooser (W018, W023): a new document from
+        // one, and Rename and Delete, each naming the file of the template.
+        let path_actions: [(&str, PathAction); 3] = [
+            ("new-from-file", |this, path| {
+                if let Some(opener) = this.opener {
+                    this.load(opener, &path);
+                }
+            }),
+            ("rename-template", Self::rename_template),
+            ("delete-template", Self::delete_template),
+        ];
+        for (name, run) in path_actions {
+            let action = gio::SimpleAction::new(name, Some(glib::VariantTy::STRING));
+            let weak = Rc::downgrade(self);
+            action.connect_activate(move |_, target| {
+                let (Some(this), Some(path)) = (weak.upgrade(), target.and_then(|t| t.str()))
+                else {
+                    return;
+                };
+                run(&this, PathBuf::from(path));
+            });
+            self.actions.add_action(&action);
+        }
         for (name, run) in simple {
             let weak = Rc::downgrade(self);
             let action = gio::SimpleAction::new(name, None);
@@ -5329,58 +5704,6 @@ fn style_key(key: gdk::Key, keycode: u32) -> Option<u8> {
 /// (DOC-14).
 fn copy_name(name: &str) -> String {
     tr("{name} copy").replace("{name}", name)
-}
-
-/// The templates of the gallery: their action targets and names.
-const TEMPLATES: [(&str, &str); 2] = [("blank", n_("Blank")), ("layout", n_("Blank Layout"))];
-
-/// The template gallery of an empty window: a card for each template,
-/// and Open.
-fn template_gallery() -> gtk::Box {
-    let cards = gtk::Box::builder()
-        .spacing(18)
-        .homogeneous(true)
-        .halign(gtk::Align::Center)
-        .build();
-    for (target, name) in TEMPLATES {
-        let page = gtk::Box::builder()
-            .width_request(120)
-            .height_request(170)
-            .css_classes(["desk-template-page"])
-            .build();
-        if target == "layout" {
-            page.add_css_class("desk-template-layout");
-        }
-        let label = gtk::Label::new(Some(&tr(name)));
-        let content = gtk::Box::builder()
-            .orientation(gtk::Orientation::Vertical)
-            .spacing(9)
-            .build();
-        content.append(&page);
-        content.append(&label);
-        let button = gtk::Button::builder()
-            .child(&content)
-            .action_name("win.new-from-template")
-            .action_target(&target.to_variant())
-            .css_classes(["flat", "desk-template"])
-            .build();
-        formatting::labelled(&button, &tr(name));
-        cards.append(&button);
-    }
-    let open = gtk::Button::builder()
-        .label(tr("_Open a Document…"))
-        .use_underline(true)
-        .action_name("app.open")
-        .halign(gtk::Align::Center)
-        .css_classes(["pill"])
-        .build();
-    let gallery = gtk::Box::builder()
-        .orientation(gtk::Orientation::Vertical)
-        .spacing(24)
-        .build();
-    gallery.append(&cards);
-    gallery.append(&open);
-    gallery
 }
 
 /// A new document from a template of the gallery, in the Default Font of
