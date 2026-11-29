@@ -269,19 +269,24 @@ pub const INVISIBLES_COLOR: Rgba = Rgba::rgb(46, 136, 235);
 /// owner's Mac on 28 November 2026 (W124); Pages '09 drew them blue.
 pub const GUIDE_COLOR: Rgba = Rgba::rgb(232, 203, 72);
 
+/// The region of the first language that names one, as BR in pt_BR or
+/// US in en_US; empty when none does, as in C.UTF-8.
+pub(crate) fn region() -> String {
+    glib::language_names()
+        .iter()
+        .find_map(|l| {
+            l.split(['.', '@'])
+                .next()?
+                .split('_')
+                .nth(1)
+                .map(str::to_owned)
+        })
+        .unwrap_or_default()
+}
+
 impl Default for Preferences {
     fn default() -> Self {
-        // The region of the first language, as in pt_BR or en_US.
-        let region = glib::language_names()
-            .first()
-            .and_then(|l| {
-                l.split(['.', '@'])
-                    .next()?
-                    .split('_')
-                    .nth(1)
-                    .map(str::to_owned)
-            })
-            .unwrap_or_default();
+        let region = region();
         Self {
             units: Units::of_region(&region),
             percent: false,

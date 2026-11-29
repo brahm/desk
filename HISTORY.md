@@ -40,6 +40,10 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
   My Templates are renamed and deleted from the chooser (#298).
 * Added: For New Documents in the preferences of Desk Writer: what
   Ctrl+N starts from, the template chooser or a template (#298).
+* Added: Stationery in the template chooser of Desk Writer, with a
+  Classic and a Modern envelope of the size the region uses (#299).
+* Added: a click on a text placeholder selects all its text, and any
+  object can be made a placeholder in any document (#299).
 * Added: what Pages 15.4 does when it exports, prints, takes a password
   or saves a template, seen on the Mac for the plan of W5 (#287).
 

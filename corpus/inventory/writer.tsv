@@ -18,13 +18,13 @@ W014	3.1 Window, menus and panes	Dark mode	Only 15	15.4	D-001	In	Done	-	B1	Libad
 W015	3.1 Window, menus and panes	Preferences	Equal	Equal in both	-	In	Done	-	B1	Preferences (General, Rulers, Correction) with AdwPreferencesDialog
 W016	3.1 Window, menus and panes	Undo/redo	Equal	Equal in both	-	In	Done	-	B1	Unlimited undo and redo, with the name of the change (DOC-12)
 W017	3.2 Documents, templates and files	Two kinds of document	Different	15.4	D-001	In	Partial	-	W5	Both kinds exist (INT-02, INT-03); converting from one to the other is missing
-W018	3.2 Documents, templates and files	Template chooser 🌐💲 (in 15)	Different	15.4	D-001	In	Partial	-	W5	The chooser of the empty window has Basic and My Templates (W5 step 7); the envelopes and the categories come later in step 7; premium and downloaded templates stay out (D-004)
+W018	3.2 Documents, templates and files	Template chooser 🌐💲 (in 15)	Different	15.4	D-001	In	Done	-	W5	The chooser of the empty window has Basic, Stationery with Desk's own envelopes, and My Templates (W5 step 7); premium and downloaded templates stay out (D-004)
 W019	3.2 Documents, templates and files	New document always from the same template	Equal	Equal in both	-	In	Done	-	W5	For New Documents in Preferences: Ctrl+N shows the template chooser or starts from Blank, Blank Layout or one of My Templates (DOC-02; W5 step 7)
 W020	3.2 Documents, templates and files	Save	Different	15.4	D-001	In	Done	-	B1	A document with a file saves itself as it is edited, and closes without asking; Ctrl+S keeps a version; a new document keeps a recovery draft until Save As (DOC-11, step 5 of window M+)
 W021	3.2 Documents, templates and files	Rename from the window title	Only 15	15.4	D-001	In	Done	-	done	Rename with a click on the title (PR of 15 Nov)
 W022	3.2 Documents, templates and files	Earlier versions	Different	15.4	D-001	In	Done	-	B1	Browse Versions in the main menu: restore a version, or open it as a copy to take parts from it; Revert to Last Opened; versions in the data folder of Desk (DOC-11, D-025)
 W023	3.2 Documents, templates and files	Save as template	Different	15.4	D-001	In	Done	-	W5	File > Save as Template adds to My Templates of the chooser, which renames and deletes them, or saves an .ott file; a template opens as a new document (DOC-13; W5 step 7)
-W024	3.2 Documents, templates and files	Template authoring	Different	15.4, plus what the '09 did	D-001, D-003	In	Partial	the target changed	W5	Defaults for text box, shape and image (MOD-04, MOD-07); placeholder text and media, Capture Pages and the rest of phase 9 are missing
+W024	3.2 Documents, templates and files	Template authoring	Different	15.4, plus what the '09 did	D-001, D-003	In	Partial	the target changed	W5	Defaults for text box, shape and image (MOD-04, MOD-07); any object can be a text or media placeholder, and a click on a text placeholder selects all its text (W5 step 7); Capture Pages and Edit Page Templates (B-078) are missing
 W025	3.2 Documents, templates and files	Package vs single file	Different	15.4	D-001	In	Done	-	done	ODT is a single file
 W026	3.2 Documents, templates and files	Password	Different	15.4	D-001	In	Done	-	W5	Set, change and remove the password to open, with its hint, as ODF encryption that LibreOffice reads (DOC-08), and Require Password to Open in the PDF and Word exports (EXP-08; W5 step 6)
 W027	3.2 Documents, templates and files	Lock document	Different	15.4	D-001	In	Done	-	W5	Lock Document and Unlock, kept in the file (DOC-17; W5 step 6)
@@ -35,7 +35,7 @@ W031	3.2 Documents, templates and files	Export	Different	15.4	D-001	In	Done	D-01
 W032	3.2 Documents, templates and files	ePub	Different	15.4	D-001	In	Done	-	W5	Export To > EPUB with the options of Pages 15.4, reflowable or fixed layout (EXP-09; W5 step 5)
 W033	3.2 Documents, templates and files	Publish to Apple Books 🌐	Only 15	15.4	D-001	Out: AI, online or paid (D-004)	Out of scope	-	-	Publish to Apple Books (online)
 W034	3.2 Documents, templates and files	Print	Different	15.4	D-001	In	Done	-	W5	File > Print with the print dialog of GNOME, on the paper of the document, with Print comments and Print page backgrounds in a tab of its own (EXP-03, EXP-04; W5 step 3)
-W035	3.2 Documents, templates and files	Envelopes	Equal	Equal in both	-	In	Missing	-	W5	Envelope templates (phase 9)
+W035	3.2 Documents, templates and files	Envelopes	Equal	Equal in both	-	In	Done	-	W5	Classic and Modern envelopes in Stationery, of the size of the region (DL, or No. 10 in the Americas), with the sender and the recipient as text placeholders (W5 step 7)
 W036	3.2 Documents, templates and files	Send 🌐 (in both)	Different	15.4	D-001	Out: AI, online or paid (D-004)	Out of scope	-	-	Send by Mail/Messages/AirDrop (online)
 W037	3.2 Documents, templates and files	Recent files	Equal	Equal in both	-	In	Done	-	done	Open Recent through the GTK RecentManager
 W038	3.3 View and navigation	Zoom	Equal	Equal in both	-	In	Done	-	done	Zoom (INT-07)

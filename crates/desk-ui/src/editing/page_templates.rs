@@ -134,7 +134,14 @@ impl TextEditor {
                 })
                 .map(|o| {
                     let tag = o.placeholder.as_ref().and_then(|p| p.tag.clone());
-                    (o.id, kind.map(|kind| Placeholder { kind, tag }))
+                    (
+                        o.id,
+                        kind.map(|kind| Placeholder {
+                            kind,
+                            tag,
+                            filled: false,
+                        }),
+                    )
                 })
                 .collect()
         };
@@ -173,6 +180,7 @@ impl TextEditor {
                             Placeholder {
                                 kind: placeholder.kind,
                                 tag: tag.clone(),
+                                filled: placeholder.filled,
                             },
                         )
                     })

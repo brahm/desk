@@ -48,6 +48,10 @@ pub struct Placeholder {
     /// Its tag, which carries its content to the placeholder of the same
     /// tag of another template.
     pub tag: Option<Arc<str>>,
+    /// Whether its text was typed over, after which a click on it no
+    /// longer selects all of it (INT-04); a page that takes its template
+    /// again keeps the mark with the text.
+    pub filled: bool,
 }
 
 /// The page templates of a document, and the template of each page.
@@ -99,7 +103,8 @@ impl Document {
 /// The content that a placeholder holds, to carry to another one.
 #[derive(Clone)]
 enum Content {
-    Text(Arc<[crate::Paragraph]>),
+    /// The paragraphs, and whether they were typed over.
+    Text(Arc<[crate::Paragraph]>, bool),
     Media(ObjectKind),
 }
 
@@ -108,7 +113,7 @@ fn content(object: &Object) -> Option<Content> {
     match placeholder.kind {
         PlaceholderKind::Text => object
             .text_box()
-            .map(|t| Content::Text(t.paragraphs.clone())),
+            .map(|t| Content::Text(t.paragraphs.clone(), placeholder.filled)),
         PlaceholderKind::Media => match &object.kind {
             ObjectKind::Image(_) | ObjectKind::Media(_) => {
                 Some(Content::Media(object.kind.clone()))
@@ -120,9 +125,12 @@ fn content(object: &Object) -> Option<Content> {
 
 fn fill(object: &mut Object, content: Content) {
     match content {
-        Content::Text(paragraphs) => {
+        Content::Text(paragraphs, filled) => {
             if let Some(text) = object.text_box_mut() {
                 text.paragraphs = paragraphs;
+            }
+            if let Some(placeholder) = object.placeholder.as_mut() {
+                placeholder.filled |= filled;
             }
         }
         Content::Media(kind) => {
@@ -234,6 +242,10 @@ impl Edit {
             }
             object.anchor = Anchor::Page(0);
             object.template_object = None;
+            // Its text is the prompt of the template's placeholder.
+            if let Some(placeholder) = object.placeholder.as_mut() {
+                placeholder.filled = false;
+            }
             objects.push(object);
         }
         // Connectors join the copies of the shapes they joined.

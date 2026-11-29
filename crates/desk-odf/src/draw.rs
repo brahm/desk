@@ -411,6 +411,9 @@ pub struct DrawObject {
     pub placeholder: Option<String>,
     /// `desk:placeholder-tag`: the tag of a placeholder (W095).
     pub placeholder_tag: Option<String>,
+    /// `desk:placeholder-filled`: that the text of a placeholder was typed
+    /// over (INT-04).
+    pub placeholder_filled: bool,
     /// `desk:template-object`: the `xml:id` of the object of the page
     /// template that this object of a page copies (W095).
     pub template_object: Option<String>,
@@ -462,6 +465,7 @@ impl DrawObject {
             link: None,
             placeholder: None,
             placeholder_tag: None,
+            placeholder_filled: false,
             template_object: None,
             drawing: None,
             animation_duration: None,
@@ -1199,6 +1203,7 @@ fn draw_object_at(
             .attr(DESK, "placeholder-tag")
             .filter(|t| !t.is_empty())
             .map(|t| t.chars().take(MAX_NAME).collect()),
+        placeholder_filled: e.attr(DESK, "placeholder-filled") == Some("true"),
         template_object: e.attr(DESK, "template-object").map(str::to_owned),
         // A drawing of Pages 15.4 (W117).
         drawing: e
@@ -1371,6 +1376,9 @@ fn write_shape(w: &mut Writer, object: &DrawObject, paragraph: &dyn Fn(&mut Writ
     w.attr_opt("desk:moved-from", object.moved_from.as_deref());
     w.attr_opt("desk:placeholder", object.placeholder.as_deref());
     w.attr_opt("desk:placeholder-tag", object.placeholder_tag.as_deref());
+    if object.placeholder.is_some() && object.placeholder_filled {
+        w.attr("desk:placeholder-filled", "true");
+    }
     w.attr_opt("desk:template-object", object.template_object.as_deref());
     w.attr_opt("desk:captions", object.captions.as_deref());
     // docs/odf-extensions.md: desk:drawing (W117).

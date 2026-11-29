@@ -1185,6 +1185,15 @@ page, which carry the attributes below.
 - **Value:** the tag; Desk reads at most 256 characters.
 - **Fallback:** none; the tag has no meaning without the placeholder.
 
+#### `desk:placeholder-filled`
+
+- **Feature:** that the text of a text placeholder was typed over, after
+  which a click on it puts the cursor in its text instead of selecting
+  all of it, as in Pages (INT-04).
+- **On:** an object with `desk:placeholder`.
+- **Value:** `true`; absent otherwise.
+- **Fallback:** none; without it, a click selects all of the text again.
+
 #### `desk:template-object`
 
 - **Feature:** the object of the page template that an object of a page

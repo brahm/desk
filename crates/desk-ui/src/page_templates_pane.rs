@@ -165,7 +165,7 @@ impl PlaceholderGroup {
         let kind = compact::ComboRow::builder()
             .title(tr("Placeholder"))
             .subtitle(tr(
-                "Content that a page keeps when its template is applied again",
+                "A click on placeholder text selects all of it, which typing replaces; a page keeps the content when its template is applied again",
             ))
             .model(&string_list(PLACEHOLDERS.iter().map(|(_, name)| tr(name))))
             .build();
@@ -220,14 +220,12 @@ impl PlaceholderGroup {
         &self.group
     }
 
-    /// Shows the placeholder of the first selected object of a page
-    /// layout document, and hides the group otherwise.
+    /// Shows the placeholder of the first selected object, and hides the
+    /// group otherwise: any document has placeholders, as templates of
+    /// Pages do (W024), and a page layout document keeps them when a
+    /// template is applied again (W095).
     pub fn show(&self, format: &Format) {
-        let object = format
-            .object
-            .as_ref()
-            .filter(|_| format.page_templates.is_some());
-        let Some(info) = object else {
+        let Some(info) = format.object.as_ref() else {
             self.group.set_visible(false);
             return;
         };

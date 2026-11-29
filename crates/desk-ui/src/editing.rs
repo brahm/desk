@@ -4298,7 +4298,13 @@ impl TextEditor {
                 return glib::Propagation::Stop;
             }
             if key == gdk::Key::Escape && this.story().is_some() {
+                let story = this.story();
                 this.leave_story(None);
+                // Esc in the text of a text box selects the box, as in
+                // Pages, which a press then moves (OBJ-13, INT-04).
+                if let Some(Story::TextBox(head)) = story {
+                    this.select_objects(vec![head]);
+                }
                 return glib::Propagation::Stop;
             }
             // The keys that edit, in a locked document, only ring the

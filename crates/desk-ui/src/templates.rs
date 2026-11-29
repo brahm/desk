@@ -6,6 +6,7 @@
 //! folder of Desk, which the template chooser lists, renames and deletes.
 
 use std::path::{Path, PathBuf};
+use std::sync::Arc;
 
 use adw::prelude::*;
 use gtk::{gio, glib};
@@ -205,6 +206,136 @@ pub(crate) fn renamed_in_preferences(old: &str, new: Option<&str>) {
 /// targets and names.
 const BASIC: [(&str, &str); 2] = [("blank", n_("Blank")), ("layout", n_("Blank Layout"))];
 
+/// The templates of Stationery, drawn for Desk (W035): their action
+/// targets and names.
+pub(crate) const STATIONERY: [(&str, &str); 2] = [
+    ("envelope-classic", n_("Classic Envelope")),
+    ("envelope-modern", n_("Modern Envelope")),
+];
+
+/// The size of an envelope, in points: the No. 10 of North America
+/// where its paper is Letter, the DL of ISO 269 elsewhere.
+fn envelope_size(region: &str) -> (f64, f64) {
+    if matches!(region, "US" | "CA" | "MX" | "PH" | "CL" | "CO" | "VE") {
+        (684.0, 297.0)
+    } else {
+        // 220 × 110 mm.
+        (220.0 * 72.0 / 25.4, 110.0 * 72.0 / 25.4)
+    }
+}
+
+/// The accent of the Modern envelope: the blue of GNOME.
+const ACCENT: desk_model::Rgba = desk_model::Rgba::rgb(28, 113, 216);
+
+/// A new envelope of Stationery, by its action target, in the size of
+/// the region: a page layout document with the address of the sender and
+/// that of the recipient in text boxes that are text placeholders, which
+/// a click selects whole and typing replaces (W024, W035).
+pub(crate) fn stationery(target: &str) -> Option<desk_model::Document> {
+    envelope(target, envelope_size(&crate::preferences::region()))
+}
+
+fn envelope(target: &str, (width, height): (f64, f64)) -> Option<desk_model::Document> {
+    use desk_model::{
+        CharAttrs, Document, Fill, FontWeight, Frame, Length, Object, ObjectKind, ParaAttrs,
+        Paragraph, Placeholder, PlaceholderKind, Run, Shape, TextBox,
+    };
+    let modern = match target {
+        "envelope-classic" => false,
+        "envelope-modern" => true,
+        _ => return None,
+    };
+    let mut document = Document::new_page_layout();
+    let sender = [
+        tr("Your Name"),
+        tr("Street Address"),
+        tr("City and Postal Code"),
+    ];
+    let recipient = [
+        tr("Recipient Name"),
+        tr("Street Address"),
+        tr("City and Postal Code"),
+    ];
+    document
+        .transact("Envelope", |edit| {
+            let mut page = *edit.document().page_setup();
+            page.width = Length::from_pt(width);
+            page.height = Length::from_pt(height);
+            for margin in [
+                &mut page.margin_top,
+                &mut page.margin_bottom,
+                &mut page.margin_left,
+                &mut page.margin_right,
+            ] {
+                *margin = Length::from_pt(18.0);
+            }
+            page.headers = false;
+            page.footers = false;
+            edit.set_page_setup(page)?;
+            let style = edit.document().styles().default_paragraph();
+            let text_box = |edit: &mut desk_model::Edit,
+                            lines: &[String],
+                            size: f64,
+                            frame: Frame,
+                            tag: &str|
+             -> Result<(), desk_model::ModelError> {
+                let mut paragraphs = Vec::new();
+                for (n, line) in lines.iter().enumerate() {
+                    let first = n == 0;
+                    let attrs = CharAttrs {
+                        font_size: Some(Length::from_pt(size)),
+                        weight: (first && modern).then_some(FontWeight::BOLD),
+                        color: (first && modern).then_some(ACCENT),
+                        ..Default::default()
+                    };
+                    paragraphs.push(Paragraph::from_runs(
+                        edit.new_id(),
+                        style,
+                        ParaAttrs::default(),
+                        [Run::with_attrs(line, None, attrs)],
+                    )?);
+                }
+                let text = TextBox::new(Arc::from(paragraphs), Length::from_pt(4.0));
+                let mut object = Object::new(edit.new_id(), ObjectKind::TextBox(text), frame);
+                object.placeholder = Some(Placeholder {
+                    kind: PlaceholderKind::Text,
+                    tag: Some(Arc::from(tag)),
+                    filled: false,
+                });
+                edit.add_object(object)
+            };
+            let left = if modern { 48.0 } else { 30.0 };
+            text_box(
+                edit,
+                &sender,
+                10.0,
+                Frame::from_pt(left, 26.0, 220.0, 60.0),
+                "sender",
+            )?;
+            text_box(
+                edit,
+                &recipient,
+                12.0,
+                Frame::from_pt(width * 0.45, height * 0.48, width * 0.5, 72.0),
+                "recipient",
+            )?;
+            if modern {
+                // A band of the accent down the left edge.
+                let mut band = Object::new(
+                    edit.new_id(),
+                    ObjectKind::Shape(Shape::Rectangle),
+                    Frame::from_pt(0.0, 0.0, 22.0, height),
+                );
+                band.style.fill = Some(Fill::Color(ACCENT));
+                edit.add_object(band)?;
+            }
+            Ok(())
+        })
+        .map_err(|error| glib::g_warning!("desk", "cannot make the envelope: {error}"))
+        .ok()?;
+    Some(document)
+}
+
 /// The size of the page of a card, in pixels.
 const CARD: (i32, i32) = (120, 170);
 
@@ -240,6 +371,32 @@ impl Gallery {
         }
         cards_take_focus(&basic);
         root.append(&basic_section);
+        if format.is_some() {
+            let (section, cards) = section(&tr("Stationery"));
+            for (target, name) in STATIONERY {
+                let page = page();
+                if let Some(preview) = stationery(target).and_then(|d| preview_of(&d)) {
+                    let picture = gtk::Picture::builder()
+                        .paintable(&preview)
+                        .content_fit(gtk::ContentFit::Contain)
+                        .hexpand(true)
+                        .vexpand(true)
+                        .build();
+                    page.append(&picture);
+                    // An envelope lies on its side.
+                    page.set_height_request(CARD.0 * 11 / 22);
+                    page.set_valign(gtk::Align::Center);
+                }
+                cards.append(&card(
+                    &tr(name),
+                    &page,
+                    "win.new-from-template",
+                    &target.to_variant(),
+                ));
+            }
+            cards_take_focus(&cards);
+            root.append(&section);
+        }
         let (mine_section, mine) = section(&tr("My Templates"));
         mine_section.set_visible(false);
         root.append(&mine_section);
@@ -332,6 +489,16 @@ fn cards_take_focus(cards: &gtk::FlowBox) {
     }
 }
 
+/// A picture of the first page of a document, for its card.
+fn preview_of(document: &desk_model::Document) -> Option<gtk::gdk::Texture> {
+    let pages = desk_render::DisplayList::pages(&crate::lay_out(document));
+    let first = pages.first()?;
+    let png = desk_render::Painter::new()
+        .and_then(|mut painter| painter.thumbnail_png(first, 2 * CARD.0 as u32))
+        .ok()?;
+    gtk::gdk::Texture::from_bytes(&glib::Bytes::from_owned(png)).ok()
+}
+
 /// A section of the chooser: its title, and the box of its cards.
 fn section(title: &str) -> (gtk::Box, gtk::FlowBox) {
     let label = gtk::Label::builder()
@@ -402,6 +569,36 @@ mod tests {
             std::env::temp_dir().join(format!("desk-templates-{}-{name}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         dir
+    }
+
+    #[test]
+    fn w035_envelopes_are_page_layouts_of_the_size_of_the_region() {
+        assert_eq!(envelope_size("US"), (684.0, 297.0));
+        let (width, height) = envelope_size("BR");
+        assert!((width - 623.62).abs() < 0.01 && (height - 311.81).abs() < 0.01);
+        assert!(envelope("letter", (width, height)).is_none());
+        for (target, objects) in [("envelope-classic", 2), ("envelope-modern", 3)] {
+            let document = envelope(target, (width, height)).unwrap();
+            assert!(document.page_setup().is_page_layout(), "{target}");
+            let page = document.page_setup();
+            assert!((page.width.to_pt() - width).abs() < 0.01);
+            assert!((page.height.to_pt() - height).abs() < 0.01);
+            assert_eq!(document.objects().len(), objects, "{target}");
+            // The sender and the recipient are text placeholders, on the
+            // envelope.
+            let tags: Vec<_> = document
+                .objects()
+                .iter()
+                .filter_map(|o| {
+                    let placeholder = o.placeholder.as_ref()?;
+                    assert_eq!(placeholder.kind, desk_model::PlaceholderKind::Text);
+                    assert!(o.frame.x.to_pt() + o.frame.width.to_pt() <= width);
+                    assert!(o.frame.y.to_pt() + o.frame.height.to_pt() <= height);
+                    placeholder.tag.as_deref().map(str::to_owned)
+                })
+                .collect();
+            assert_eq!(tags, ["sender", "recipient"], "{target}");
+        }
     }
 
     #[test]

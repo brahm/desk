@@ -2229,6 +2229,21 @@ impl TextEditor {
         if self.story() == Some(Story::TextBox(head)) {
             return false;
         }
+        // A click on a text placeholder selects all of its text, which
+        // typing replaces (INT-04, W024). Esc then selects the box, which
+        // a press moves, as does a press on one already selected.
+        let object = self.object_by_id(id);
+        let linked = head != id || object.text_box().is_some_and(|t| t.next.is_some());
+        if presses == 1
+            && !shift
+            && !control
+            && !screen
+            && !linked
+            && takes_placeholder_click(&object, self.selected_objects().contains(&id))
+        {
+            self.select_placeholder_text(id, page);
+            return true;
+        }
         if presses > 1 {
             // A double click on a movie or a sound plays it (OBJ-19).
             if self.play_media(id) {
@@ -2278,6 +2293,16 @@ impl TextEditor {
             self.start_object_drag(DragKind::Move, page, (px, py), self.selected_objects());
         }
         true
+    }
+
+    /// Selects all the text of a text placeholder, which typing replaces
+    /// (INT-04, W024).
+    pub(super) fn select_placeholder_text(&self, id: NodeId, page: usize) {
+        let head = Self::main_document(&self.state.borrow()).text_box_head(id);
+        self.edit_text_box(id, page, None);
+        if self.story() == Some(Story::TextBox(head)) {
+            self.select_all();
+        }
     }
 
     /// Puts the cursor in the text of a text box: where a point of the
@@ -2625,6 +2650,18 @@ pub(super) fn refresh_contour(object: &mut Object, before: &Object) {
     }
 }
 
+/// Whether a click on an object selects all of its text, as a click on a
+/// text placeholder does (INT-04, W024): not once its text was typed
+/// over, nor on one already selected, which the click moves, nor on a
+/// locked one.
+fn takes_placeholder_click(object: &Object, selected: bool) -> bool {
+    let text_placeholder = object
+        .placeholder
+        .as_ref()
+        .is_some_and(|p| p.kind == desk_model::PlaceholderKind::Text && !p.filled);
+    text_placeholder && object.holds_text() && !object.locked && !selected
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -2877,5 +2914,48 @@ mod tests {
             Length::from_points(4),
         )));
         assert_eq!(text, GraphicStyle::default());
+    }
+
+    #[test]
+    fn int_04_a_click_on_a_text_placeholder_selects_all_its_text() {
+        crate::with_gtk(|| {
+            let document = crate::templates::stationery("envelope-classic").unwrap();
+            let recipient = document
+                .objects()
+                .iter()
+                .find(|o| {
+                    o.placeholder.as_ref().and_then(|p| p.tag.as_deref()) == Some("recipient")
+                })
+                .unwrap()
+                .clone();
+            assert!(takes_placeholder_click(&recipient, false));
+            // One selected already is moved; one locked is not edited.
+            assert!(!takes_placeholder_click(&recipient, true));
+            let mut locked = recipient.clone();
+            locked.locked = true;
+            assert!(!takes_placeholder_click(&locked, false));
+            let mut plain = recipient.clone();
+            plain.placeholder = None;
+            assert!(!takes_placeholder_click(&plain, false));
+            // Once typed over, a click edits it as any text box.
+            let mut filled = recipient.clone();
+            if let Some(p) = filled.placeholder.as_mut() {
+                p.filled = true;
+            }
+            assert!(!takes_placeholder_click(&filled, false));
+            let view = crate::view::DocumentView::new();
+            let editor = TextEditor::new(&view, document);
+            editor.select_placeholder_text(recipient.id, 0);
+            assert_eq!(
+                editor.selected_text(),
+                "Recipient Name\nStreet Address\nCity and Postal Code"
+            );
+            // Typing replaces it, and the placeholder is filled.
+            editor.replace_selection("Typing", "Ana Souza");
+            editor.leave_story(None);
+            let typed = editor.object_by_id(recipient.id);
+            assert!(typed.placeholder.as_ref().is_some_and(|p| p.filled));
+            assert!(!takes_placeholder_click(&typed, false));
+        });
     }
 }

@@ -4831,9 +4831,11 @@ fn w095_page_templates_and_their_placeholders_are_kept_in_odt() {
         Frame::from_pt(72.0, 72.0, 200.0, 50.0),
     );
     title.anchor = Anchor::Page(0);
+    // Typed over (INT-04), which the template does not take.
     title.placeholder = Some(Placeholder {
         kind: PlaceholderKind::Text,
         tag: Some("title".into()),
+        filled: true,
     });
     let mut line = Object::new(
         document.new_id(),
@@ -4865,9 +4867,16 @@ fn w095_page_templates_and_their_placeholders_are_kept_in_odt() {
         template.objects[0]
             .placeholder
             .as_ref()
-            .map(|p| (p.kind, p.tag.as_deref())),
-        Some((PlaceholderKind::Text, Some("title")))
+            .map(|p| (p.kind, p.tag.as_deref(), p.filled)),
+        Some((PlaceholderKind::Text, Some("title"), false))
     );
+    let filled: Vec<bool> = read
+        .objects()
+        .iter()
+        .filter(|o| o.anchor == Anchor::Page(0))
+        .filter_map(|o| Some(o.placeholder.as_ref()?.filled))
+        .collect();
+    assert_eq!(filled, [true]);
     let pages: Vec<Option<&str>> = templates.pages.iter().map(|n| n.as_deref()).collect();
     assert_eq!(pages[..2], [None, Some("Chapter")]);
     // The objects of page 2 name those of the template that they copy.
