@@ -3949,6 +3949,12 @@ paragraph, and objects on a second page.
   `Metadata.iwa`; a name that would leave that folder is refused. Tables
   are left out and named in the Warnings window until the next pull
   request. The look of the objects (fill, line, shadow) is not read yet.
+- The fourth reads tables: their place, name, the heights of rows and
+  widths of columns, header and footer rows, and what each cell holds
+  (text, also with its paragraphs, numbers, dates and lengths of time),
+  from the records of the cells in their tiles. A formula keeps the value
+  it last showed and is named in the Warnings window. The look of the
+  cells and merged cells are not read yet.
 - Nothing was moved to another phase.
 
 ## Decisions, with their reasons and consequences
