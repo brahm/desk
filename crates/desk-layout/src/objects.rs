@@ -373,7 +373,9 @@ impl PlacedObject {
             y1: y1 + margin,
             wrap: self.object.wrap,
             profile: None,
-            width: self.object.frame.width.to_pt() as f32,
+            // As wide as it stands on the page, turned and with its
+            // captions.
+            width: x1 - x0,
         })
     }
 

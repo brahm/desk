@@ -532,9 +532,22 @@ impl<'a> Exporter<'a> {
         } else {
             self.order += 1;
             // Word has no wrap that chooses itself: Automatic goes as it
-            // is in a column as wide as the text of the page (B-085).
+            // is in the columns of the paragraph it moves with, or of the
+            // start of the document (B-085).
             let setup = self.document.page_setup();
-            let column = (setup.width - setup.margin_left - setup.margin_right).to_pt();
+            let text = (setup.width - setup.margin_left - setup.margin_right).to_pt();
+            let index = match object.anchor {
+                Anchor::Paragraph(id) => self.document.body().index_of(id).unwrap_or(0),
+                _ => 0,
+            };
+            let column = self
+                .document
+                .layout_at(index)
+                .1
+                .columns
+                .spans(text)
+                .first()
+                .map_or(text, |&(_, width)| width);
             let (wrap, behind) = match object.wrap.in_column(object.frame.width.to_pt(), column) {
                 Wrap::Both | Wrap::Automatic => (w::WrapKind::Square, false),
                 Wrap::Largest => (w::WrapKind::Largest, false),
