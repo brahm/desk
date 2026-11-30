@@ -4045,12 +4045,20 @@ paragraph, and objects on a second page.
   outline; bookmarks are places that links go to. Whether Pages 15.4
   makes its outline from the table of contents or from the bookmarks is
   still to be seen on the Mac, with the other checks of B-097.
-- Then the shapes and text boxes of Word (W170, W172, #333): a `.docx`
+- Then the shapes and text boxes of Word (W170, W172, #332): a `.docx`
   opens with its shapes and text boxes as those of Desk, with their
   text, fill, outline and rotation, the colors that a shape takes from
   its style read from the theme of the document; Export To > Word writes
   the shapes that Word has and the text boxes as shapes of Word with
   their text, and only the others as pictures.
+- Then Capture Pages (W024, MOD-10), which Desk had since W3 (EST-20):
+  a test now shows the pages captured staying with a template and the
+  documents made from it, and MOD-10 moved from phase 9 to W5.
+- W5 closed on 30 November with 17 of its 19 rows done. W169 stays
+  partial for merged cells and the turn of 3D objects, moved to W6
+  (B-092, B-093), and W030 for the `.doc`, RTF, plain text and
+  AppleWorks, which belong to phase 10. Moved to W6 during the phase:
+  B-094 to B-098.
 
 ## Decisions, with their reasons and consequences
 
@@ -4507,7 +4515,8 @@ day after six batches, and W2 resumed. W2 ended on 26 November, and
 the owner started W3, Writer structure and templates, the same day.
 W3 ended on 27 November, and W4, Writer objects and charts of 15,
 started the same day. W4 ended on 28 November, and W5, Writer files,
-started the same day. The three
+started the same day. W5 ended on 30 November; W6, the last phase of
+Writer, waits for the owner to start it. The three
 apps can advance side by side: six phases of Writer, five of Tables, five
 of Slides, and a last phase across the apps before version 1.0.
 

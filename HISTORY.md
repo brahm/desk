@@ -112,7 +112,11 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
   contents as its outline (#332).
 * Added: Desk Writer opens the shapes and text boxes of Word documents
   with their text, fill and outline, and Export To > Word writes them as
-  shapes of Word rather than pictures (#333).
+  shapes of Word rather than pictures (#332).
+* Added: the pages captured in a Desk Writer document stay with the
+  templates saved from it and the documents made from them (#332).
+* Changed: Writer files (W5) is closed; what it left goes to W6 and to
+  phase 10 (#332).
 * Added: what Pages 15.4 does when it exports, prints, takes a password
   or saves a template, seen on the Mac for the plan of W5 (#287).
 

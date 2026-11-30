@@ -514,7 +514,7 @@ feature	W020	done
 feature	W021	done
 feature	W022	done
 feature	W023	done
-feature	W024	partial
+feature	W024	review
 feature	W025	done
 feature	W026	done
 feature	W027	done
@@ -682,6 +682,6 @@ phase	W1	done
 phase	W2	done
 phase	W3	done
 phase	W4	done
-phase	W5	in-progress
+phase	W5	done
 phase	W6	not-started
 phase	X1	not-started

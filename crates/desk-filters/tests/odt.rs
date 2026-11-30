@@ -4675,6 +4675,53 @@ fn est_20_captured_pages_round_trip_and_insert_again() {
 }
 
 #[test]
+fn mod_10_w024_captured_pages_leave_their_document_and_stay_in_its_templates() {
+    use desk_model::{Editor, Position, Section, Start};
+    let mut editor = Editor::new(Document::new_word_processing());
+    let start = editor.document().start();
+    editor
+        .edit("Setup", |edit| {
+            let at = edit.insert_text(start, "Cover")?;
+            let at = edit.split_paragraph(at)?;
+            edit.insert_text(at, "Body")?;
+            edit.set_paragraph_attrs(
+                Position::new(at.paragraph, 0),
+                Position::new(at.paragraph, 0),
+                &ParaAttrs {
+                    start: Some(Some(std::sync::Arc::new(Start::Section(
+                        Section::default(),
+                        desk_model::Layout::default(),
+                    )))),
+                    ..ParaAttrs::default()
+                },
+            )?;
+            edit.capture_pages("Cover page", &[0])
+        })
+        .unwrap();
+    // The pages captured are a copy: the document can change, or lose
+    // them, and they stay as they were.
+    editor
+        .edit("Typing", |edit| {
+            edit.insert_text(Position::new(start.paragraph, 0), "Old ")
+                .map(drop)
+        })
+        .unwrap();
+    // Saved as a template, and a new document made from it.
+    let template = desk_filters::write_ott_with_thumbnail(editor.document(), None).unwrap();
+    assert!(desk_filters::is_template(&template));
+    let made = read_odt(&template).unwrap();
+    assert_eq!(made.captured_pages().len(), 1);
+    let mut editor = Editor::new(made);
+    editor
+        .edit("Insert", |edit| {
+            edit.insert_captured_pages("Cover page", 2).map(drop)
+        })
+        .unwrap();
+    let texts: Vec<String> = editor.document().body().iter().map(|p| p.text()).collect();
+    assert_eq!(texts, ["Old Cover", "Body", "Cover"]);
+}
+
+#[test]
 fn est_20_captured_pages_keep_their_headers_and_the_styles_they_lose() {
     use desk_model::{Editor, MarginKind, MarginPages, MarginPlace, Position, Section, Start};
     let mut editor = Editor::new(Document::new_word_processing());
