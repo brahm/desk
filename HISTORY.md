@@ -98,6 +98,9 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
   follows a drag through the data sets (#326).
 * Added: a background of its own for each page template in Desk
   Writer, set in Edit Page Templates (#327).
+* Added: 3D objects from U3D files take TIFF textures, the normals of
+  their base meshes and the matrix of their first texture layer; OBJ
+  textures may be TIFF too (#328).
 * Added: what Pages 15.4 does when it exports, prints, takes a password
   or saves a template, seen on the Mac for the plan of W5 (#287).
 

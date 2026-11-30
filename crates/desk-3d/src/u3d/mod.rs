@@ -9,10 +9,13 @@
 //! the faces of a model.
 //!
 //! The reader takes the nodes of models with their places in the tree of
-//! groups, their meshes (see [`clod`]), and the colors and textures of
-//! the materials their shaders name. Lights, views, animations, and the
-//! sets of points and lines are left. U3D is Z up; the scene is turned
-//! to be Y up.
+//! groups, their meshes (see [`clod`]) with the normals their base meshes
+//! give, and the colors and textures of the materials their shaders name,
+//! of the first texture layer, its coordinates moved by the matrix of the
+//! layer; a texture is a JPEG, a PNG or a TIFF picture in the file.
+//! Lights, views, animations, the sets of points and lines, the texture
+//! layers after the first and the files a U3D names beside it are left.
+//! U3D is Z up; the scene is turned to be Y up.
 
 mod bits;
 mod clod;
@@ -107,7 +110,26 @@ struct Node {
 /// the layer of texture coordinates it takes.
 struct Shader {
     material: String,
-    texture: Option<(String, usize)>,
+    texture: Option<Layer>,
+}
+
+/// The first texture layer of a shader.
+struct Layer {
+    /// The name of its texture.
+    texture: String,
+    /// The layer of texture coordinates it takes.
+    coordinates: usize,
+    /// How its coordinates are moved, as `[a, b, c, d, e, f]` taking `u`
+    /// and `v` to `a u + c v + e` and `b u + d v + f`.
+    transform: [f32; 6],
+}
+
+/// The transform of texture coordinates that leaves them as they are.
+const SAME: [f32; 6] = [1.0, 0.0, 0.0, 1.0, 0.0, 0.0];
+
+/// Texture coordinates moved by the transform of their layer.
+fn moved(t: &[f32; 6], [u, v]: [f32; 2]) -> [f32; 2] {
+    [t[0] * u + t[2] * v + t[4], t[1] * u + t[3] * v + t[5]]
 }
 
 /// The pictures of a texture: how each is compressed, and its bytes.
@@ -218,8 +240,36 @@ impl File {
                 b.u32()?; // the channels of alpha
                 let material = b.string()?;
                 let texture = if channels & 0xFF != 0 {
-                    let layer = (channels & 0xFF).trailing_zeros() as usize;
-                    Some((b.string()?, layer)).filter(|(t, _)| !t.is_empty())
+                    let coordinates = (channels & 0xFF).trailing_zeros() as usize;
+                    let texture = b.string()?;
+                    // Its intensity, blending and mode, then the matrix
+                    // of its coordinates, used when the mode takes them
+                    // as the mesh gives them. A layer cut short keeps
+                    // them as they are.
+                    let mut transform = || -> Result<[f32; 6]> {
+                        b.f32()?;
+                        b.u8()?;
+                        b.u8()?;
+                        b.f32()?;
+                        let mode = b.u8()?;
+                        let mut m = [0f32; 16];
+                        for v in &mut m {
+                            *v = b.f32()?;
+                        }
+                        let t = [m[0], m[1], m[4], m[5], m[12], m[13]];
+                        Ok(if mode == 0 && t.iter().all(|v| v.is_finite()) {
+                            t
+                        } else {
+                            SAME
+                        })
+                    };
+                    let transform = transform().unwrap_or(SAME);
+                    Some(Layer {
+                        texture,
+                        coordinates,
+                        transform,
+                    })
+                    .filter(|l| !l.texture.is_empty())
                 } else {
                     None
                 };
@@ -413,7 +463,7 @@ impl Builder<'_> {
                 p.images
                     .iter()
                     .find(|(compression, channels, _)| {
-                        matches!(compression, 1..=3) && channels & 0x1E != 0
+                        matches!(compression, 1..=4) && channels & 0x1E != 0
                     })
                     .and_then(|(_, _, bytes)| texture::decode(bytes))
             })
@@ -426,24 +476,30 @@ impl Builder<'_> {
         t
     }
 
-    /// The material of a shading, and the layer of texture coordinates
-    /// its texture takes.
-    fn material(&mut self, shaders: Option<&Shaders>, shading: u32) -> (Material, usize) {
+    /// The material of a shading, the layer of texture coordinates its
+    /// texture takes, and how they are moved.
+    fn material(&mut self, shaders: Option<&Shaders>, shading: u32) -> (Material, usize, [f32; 6]) {
         let shader = shaders
             .and_then(|s| s.get(shading as usize).or_else(|| s.last()))
             .and_then(|list| list.first())
             .and_then(|name| self.file.shaders.get(name));
         let Some(shader) = shader else {
-            return (Material::default(), 0);
+            return (Material::default(), 0, SAME);
         };
         let mut material = Material::default();
         if let Some(&color) = self.file.materials.get(&shader.material) {
             material.color = color;
             material.translucent = color[3] < 1.0;
         }
-        let layer = shader.texture.as_ref().map_or(0, |(_, l)| *l);
-        material.texture = shader.texture.as_ref().and_then(|(t, _)| self.texture(t));
-        (material, layer)
+        let (layer, transform) = shader
+            .texture
+            .as_ref()
+            .map_or((0, SAME), |l| (l.coordinates, l.transform));
+        material.texture = shader
+            .texture
+            .as_ref()
+            .and_then(|l| self.texture(&l.texture));
+        (material, layer, transform)
     }
 
     /// The meshes of a model at a place: one for each shading of its
@@ -463,7 +519,7 @@ impl Builder<'_> {
             .clone();
         let mut meshes: HashMap<u32, Mesh> = HashMap::new();
         let mut order = Vec::new();
-        let mut layers: HashMap<u32, usize> = HashMap::new();
+        let mut layers: HashMap<u32, (usize, [f32; 6])> = HashMap::new();
         for (fi, face) in clod.faces.iter().enumerate() {
             let Some(shading) = clod.declaration.shadings.get(face.shading as usize) else {
                 continue;
@@ -487,8 +543,8 @@ impl Builder<'_> {
             }
             if let Entry::Vacant(slot) = meshes.entry(face.shading) {
                 order.push(face.shading);
-                let (material, layer) = self.material(shaders, face.shading);
-                layers.insert(face.shading, layer);
+                let (material, layer, transform) = self.material(shaders, face.shading);
+                layers.insert(face.shading, (layer, transform));
                 slot.insert(Mesh {
                     material,
                     ..Mesh::default()
@@ -497,7 +553,7 @@ impl Builder<'_> {
             let Some(mesh) = meshes.get_mut(&face.shading) else {
                 continue;
             };
-            let layer = layers.get(&face.shading).copied().unwrap_or(0);
+            let (layer, transform) = layers.get(&face.shading).copied().unwrap_or((0, SAME));
             let base = mesh.positions.len() as u32;
             mesh.positions.extend(corners);
             if let (Some(n), Some(inverse)) = (normals.get(fi), inverse.as_ref()) {
@@ -515,9 +571,10 @@ impl Builder<'_> {
                 && let Some(t) = clod.tex_faces.get(layer).and_then(|t| t.get(fi))
             {
                 mesh.uvs.extend(t.map(|c| {
-                    clod.tex
-                        .get(c as usize)
-                        .map_or([0.0; 2], |v| [v[0], 1.0 - v[1]])
+                    clod.tex.get(c as usize).map_or([0.0; 2], |v| {
+                        let [u, v] = moved(&transform, [v[0], v[1]]);
+                        [u, 1.0 - v]
+                    })
                 }));
             }
             mesh.triangles.push([base, base + 1, base + 2]);
@@ -545,10 +602,16 @@ impl Builder<'_> {
     }
 }
 
-/// The normal at each corner of each face: the average of those of the
-/// faces at its position that do not make an edge with it, each as large
-/// as its face.
+/// The normal at each corner of each face: those the base mesh gives,
+/// or else the average of those of the faces at its position that do not
+/// make an edge with it, each as large as its face.
 fn normals(clod: &Clod) -> Vec<[[f32; 3]; 3]> {
+    if !clod.file_normals.is_empty() && clod.file_normals.len() == clod.faces.len() {
+        let given: Vec<_> = clod.file_normals.iter().map(|f| f.map(unit)).collect();
+        if given.iter().flatten().all(|n| *n != [0.0; 3]) {
+            return given;
+        }
+    }
     let crease = if (-1.0..1.0).contains(&clod.declaration.crease) {
         clod.declaration.crease
     } else {
@@ -668,4 +731,24 @@ pub(crate) fn read(bytes: &[u8]) -> Result<Scene> {
         }
     }
     Ok(builder.scene)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn b_090_texture_coordinates_are_moved_by_their_layer() {
+        assert_eq!(moved(&SAME, [0.25, 0.5]), [0.25, 0.5]);
+        // Twice as many repeats across, moved a half up.
+        assert_eq!(
+            moved(&[2.0, 0.0, 0.0, 1.0, 0.0, 0.5], [0.25, 0.5]),
+            [0.5, 1.0]
+        );
+        // A quarter turn.
+        assert_eq!(
+            moved(&[0.0, 1.0, -1.0, 0.0, 0.0, 0.0], [1.0, 0.0]),
+            [0.0, 1.0]
+        );
+    }
 }

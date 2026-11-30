@@ -1,14 +1,15 @@
 // SPDX-FileCopyrightText: 2026 Desk contributors
 // SPDX-License-Identifier: MPL-2.0
 
-//! The pictures of textures: PNG and JPEG, decoded into RGBA and made
+//! The pictures of textures: PNG, JPEG and TIFF, decoded into RGBA and made
 //! smaller when a side is longer than [`limits::TEXTURE_SIDE`], as a model
 //! drawn on a page needs no more.
 
 use crate::{Texture, limits};
 
-/// Decodes a picture; none when it is not PNG or JPEG, is broken, or has
-/// more pixels than [`limits::TEXTURE_PIXELS`].
+/// Decodes a picture; none when it is not PNG, JPEG or a TIFF that
+/// [`crate::tiff`] reads, is broken, or has more pixels than
+/// [`limits::TEXTURE_PIXELS`].
 pub(crate) fn decode(bytes: &[u8]) -> Option<Texture> {
     decode_shrunk(bytes).map(|(t, _)| t)
 }
@@ -20,6 +21,8 @@ pub(crate) fn decode_shrunk(bytes: &[u8]) -> Option<(Texture, bool)> {
         png(bytes)?
     } else if bytes.starts_with(&[0xFF, 0xD8]) {
         jpeg(bytes)?
+    } else if bytes.starts_with(b"II*\0") || bytes.starts_with(b"MM\0*") {
+        crate::tiff::decode(bytes)?
     } else {
         return None;
     };
@@ -40,7 +43,7 @@ pub(crate) fn encode(texture: &Texture) -> Option<Vec<u8>> {
 }
 
 /// Whether a size is within the limit, before the pixels are allocated.
-fn fits(width: u64, height: u64) -> bool {
+pub(crate) fn fits(width: u64, height: u64) -> bool {
     width > 0 && height > 0 && width * height <= limits::TEXTURE_PIXELS
 }
 
