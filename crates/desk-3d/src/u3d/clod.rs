@@ -10,8 +10,9 @@
 //! new position is, each as a difference from what the positions near it
 //! predict. Reading it all gives the mesh at its full detail.
 //!
-//! The normals of a progression are read past, as the shading made of
-//! the faces does as well; the colors of the specular light are read past
+//! The normals of a base mesh are kept for its faces while no
+//! progression changes it; those of a progression are read past, as the
+//! shading made of the faces does as well; the colors of the specular light are read past
 //! too, as a model on a page has no use for them.
 
 use super::bits::Bits;
@@ -128,6 +129,9 @@ pub(super) struct Clod {
     work: u64,
     /// A progression that did not read stops the mesh where it was.
     pub(super) stopped: bool,
+    /// The normals that the base mesh gives at the corners of each of its
+    /// faces, while no progression has changed it.
+    pub(super) file_normals: Vec<[[f32; 3]; 3]>,
 }
 
 /// Reads a declaration, after its name and the index of its chain.
@@ -356,10 +360,10 @@ impl Clod {
         for _ in 0..positions {
             self.positions.push([b.f32()?, b.f32()?, b.f32()?]);
         }
+        // As many as the block holds, each read before it is kept.
+        let mut given = Vec::new();
         for _ in 0..normals {
-            for _ in 0..3 {
-                b.f32()?;
-            }
+            given.push([b.f32()?, b.f32()?, b.f32()?]);
         }
         for _ in 0..diffuse {
             let [r, g, bl, a] = [b.f32()?, b.f32()?, b.f32()?, b.f32()?];
@@ -381,6 +385,7 @@ impl Clod {
                 ..Face::default()
             };
             let mut texes = [[0u32; 3]; LAYERS as usize];
+            let mut corner_normals = [None; 3];
             for k in 0..3 {
                 let p = b.cu32(STATIC + positions)?;
                 if p >= positions {
@@ -390,7 +395,10 @@ impl Clod {
                     *slot = p;
                 }
                 if !exclude_normals {
-                    b.cu32(STATIC + normals)?;
+                    let n = b.cu32(STATIC + normals)?;
+                    if let Some(slot) = corner_normals.get_mut(k) {
+                        *slot = given.get(n as usize).copied();
+                    }
                 }
                 if shading.diffuse {
                     let c = b.cu32(STATIC + diffuse)?;
@@ -412,6 +420,13 @@ impl Clod {
             for p in face.positions {
                 self.adjoin(p, i)?;
             }
+            if let [Some(a), Some(b), Some(c)] = corner_normals {
+                self.file_normals.push([a, b, c]);
+            }
+        }
+        // The normals are kept only when each corner has one.
+        if self.file_normals.len() != self.faces.len() {
+            self.file_normals = Vec::new();
         }
         Ok(())
     }
@@ -433,6 +448,11 @@ impl Clod {
             return Err(malformed(
                 "a U3D progression out of the resolutions of its mesh",
             ));
+        }
+        if end > start {
+            // The normals of the base mesh are not those of what it
+            // becomes.
+            self.file_normals = Vec::new();
         }
         for r in start..end {
             let faces = self.faces.len();
@@ -864,6 +884,40 @@ mod tests {
         assert!(clod.progressive(&mut b).is_err());
         assert_eq!(clod.positions.len(), 1);
         assert!(clod.adjacency.len() <= 2);
+    }
+
+    #[test]
+    fn b_090_the_normals_of_a_base_mesh_are_kept() {
+        let declaration = || Declaration {
+            faces: 1,
+            positions: 3,
+            shadings: vec![Shading::default()],
+            ..Declaration::default()
+        };
+        let mut data = Vec::new();
+        for v in [1u32, 3, 2, 0, 0, 0] {
+            data.extend(v.to_le_bytes());
+        }
+        for v in [
+            0f32, 0., 0., 1., 0., 0., 0., 1., 0., 0., 0., 1., 0., 0., -1.,
+        ] {
+            data.extend(v.to_le_bytes());
+        }
+        // The face, its corners each with a position and a normal.
+        for v in [0u32, 0, 0, 1, 1, 2, 0] {
+            data.extend(v.to_le_bytes());
+        }
+        let mut clod = Clod::new(declaration());
+        clod.base(&mut Bits::new(&data, true, 1000)).unwrap();
+        let (up, down) = ([0.0, 0.0, 1.0], [0.0, 0.0, -1.0]);
+        assert_eq!(clod.file_normals, [[up, down, up]]);
+        // A normal past those given leaves them all out.
+        let last = data.len() - 4;
+        data[last] = 7;
+        let mut clod = Clod::new(declaration());
+        clod.base(&mut Bits::new(&data, true, 1000)).unwrap();
+        assert!(clod.file_normals.is_empty());
+        assert_eq!(clod.faces.len(), 1);
     }
 
     #[test]

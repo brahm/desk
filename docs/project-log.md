@@ -4013,6 +4013,11 @@ paragraph, and objects on a second page.
 - Then a background for each page template (B-091): set in Edit Page
   Templates, the pages of the template show it over that of the
   document.
+- Then the rest of U3D (B-090): TIFF textures, read by a decoder of its
+  own in desk-3d (PackBits, LZW, Deflate; strips and tiles), the normals
+  a base mesh gives and the matrix of the first texture layer. Moved to
+  W6 (B-094): points and lines, the layers after the first, animations
+  and the files beside a U3D, which need drawing Desk does not have.
 
 ## Decisions, with their reasons and consequences
 

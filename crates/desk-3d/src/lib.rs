@@ -38,6 +38,7 @@ mod obj;
 mod prc;
 mod raster;
 mod texture;
+mod tiff;
 mod u3d;
 mod usd;
 mod usdz;
