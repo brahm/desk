@@ -4301,22 +4301,16 @@ impl TextEditor {
                         },
                         false,
                     ) => {}
-            gdk::Key::Left | gdk::Key::KP_Left => {
-                let spot = collapse(false).unwrap_or_else(|| {
+            gdk::Key::Left | gdk::Key::KP_Left | gdk::Key::Right | gdk::Key::KP_Right => {
+                // The arrows go the way the paragraph reads: from right to
+                // left, Left goes on through the text (W071).
+                let right = matches!(key, gdk::Key::Right | gdk::Key::KP_Right);
+                let forward = right != self.format().paragraph.direction.is_rtl();
+                let spot = collapse(forward).unwrap_or_else(|| {
                     if control {
-                        text_nav::move_word(&document, focus, false)
+                        text_nav::move_word(&document, focus, forward)
                     } else {
-                        text_nav::move_char(&document, focus, false)
-                    }
-                });
-                self.move_to(spot, shift, false);
-            }
-            gdk::Key::Right | gdk::Key::KP_Right => {
-                let spot = collapse(true).unwrap_or_else(|| {
-                    if control {
-                        text_nav::move_word(&document, focus, true)
-                    } else {
-                        text_nav::move_char(&document, focus, true)
+                        text_nav::move_char(&document, focus, forward)
                     }
                 });
                 self.move_to(spot, shift, false);

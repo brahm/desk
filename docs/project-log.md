@@ -4088,6 +4088,38 @@ paragraph, and objects on a second page.
   does with the camera and lights of a model.
 - *How the Mac is used:* one session at the start and one at the end.
 
+### 30 November: what Pages shows from right to left, and the paragraph
+
+- *The session on the Mac (step 2, #334):* Pages 15.4 hides Reverse Text
+  Direction, Reverse Column Order and Reverse Table Direction, and
+  Vertical Text, unless the Mac has an input source of such a language.
+  With the owner's leave, Hebrew and Japanese keyboards were added for
+  the session and removed after it. With them, Pages shows a direction
+  button beside the alignments, which also lights Align Right; Vertical
+  Text in the Document tab; and a phonetic guide popover with readings in
+  hiragana, katakana and Latin letters. Desk shows these controls in
+  every language (D-022).
+- *Paragraphs from right to left (step 3, #335):* a paragraph has a
+  direction, which sets that of its layout, so a paragraph that starts
+  with a Hebrew word no longer turns right to left by itself. A Right to
+  Left button beside the alignments reverses it and mirrors the
+  alignment of each paragraph. ODF, Word, HTML and EPUB keep it.
+- *Found with LibreOffice 24.2:* for a paragraph from right to left it
+  reads `fo:margin-left` as the indent at the start, on the right, and
+  `fo:text-align` start and end as left and right. *Consequence:* Desk
+  reads and writes ODF margins as LibreOffice does, and writes the
+  alignment as left or right, which every program reads alike.
+- *Step 3b (#336):* list items from right to left have their labels on
+  the right, and Left and Right go the way the paragraph reads. The
+  current `.pages` reads the direction once step 9 finds its field;
+  VoiceOver and Reverse Table Direction on merged cells wait for the
+  session of step 12.
+- *Moved to X1 (B-099):* tab stops and drop caps from right to left.
+  *Why:* tabs are laid from the left through the text in logical order,
+  which mixed runs reorder, and a drop cap keeps its room on the left;
+  both need a layout of their own, and Hebrew and Arabic documents
+  seldom use them.
+
 ## Decisions, with their reasons and consequences
 
 Ids `D-nnn` and `R-nnn` are those of [decisions.md](decisions.md).
