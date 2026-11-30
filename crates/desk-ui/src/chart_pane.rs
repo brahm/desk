@@ -196,12 +196,16 @@ pub struct ChartGroups {
     axis_line: compact::SwitchRow,
     min_label: compact::SwitchRow,
     minor_gridlines: compact::SwitchRow,
+    /// Minor Steps and Label Angle of the Axis tab of Pages 15.4 (B-087).
+    minor_steps: compact::SpinRow,
+    label_angle: compact::SpinRow,
     ticks: compact::SwitchRow,
     prefix: compact::EntryRow,
     suffix: compact::EntryRow,
     category_axis: compact::Group,
     category_line: compact::SwitchRow,
     category_ticks: compact::SwitchRow,
+    category_angle: compact::SpinRow,
     references: compact::Group,
     series: compact::Group,
     kind: compact::ComboRow,
@@ -460,6 +464,9 @@ impl ChartGroups {
         let axis_line = switch(n_("Axis Line"));
         let min_label = switch(n_("Show Minimum Value"));
         let minor_gridlines = switch(n_("Minor Gridlines"));
+        let minor_steps = spin(n_("Minor Steps"), 1.0, 9.0, 1.0);
+        let label_angle = spin(n_("Label Angle"), -90.0, 90.0, 15.0);
+        label_angle.set_subtitle(&tr("Degrees, counterclockwise"));
         let ticks = switch(n_("Tick Marks"));
         let prefix = compact::EntryRow::builder().title(tr("Prefix")).build();
         let suffix = compact::EntryRow::builder().title(tr("Suffix")).build();
@@ -475,22 +482,27 @@ impl ChartGroups {
         value_axis.add(&steps);
         value_axis.add(&scale);
         value_axis.add(&value_labels);
+        value_axis.add(&label_angle);
         value_axis.add(&decimals);
         value_axis.add(&prefix);
         value_axis.add(&suffix);
         value_axis.add(&min_label);
         value_axis.add(&gridlines);
         value_axis.add(&minor_gridlines);
+        value_axis.add(&minor_steps);
         value_axis.add(&ticks);
         let category_labels = switch(n_("Category Labels"));
         let category_gridlines = switch(n_("Gridlines"));
         let category_title = compact::EntryRow::builder().title(tr("Axis Title")).build();
         let category_line = switch(n_("Axis Line"));
         let category_ticks = switch(n_("Tick Marks"));
+        let category_angle = spin(n_("Label Angle"), -90.0, 90.0, 15.0);
+        category_angle.set_subtitle(&tr("Degrees, counterclockwise"));
         let category_axis = compact::Group::builder().title(tr("Category Axis")).build();
         category_axis.add(&category_title);
         category_axis.add(&category_line);
         category_axis.add(&category_labels);
+        category_axis.add(&category_angle);
         category_axis.add(&category_gridlines);
         category_axis.add(&category_ticks);
 
@@ -643,12 +655,15 @@ impl ChartGroups {
             axis_line,
             min_label,
             minor_gridlines,
+            minor_steps,
+            label_angle,
             ticks,
             prefix,
             suffix,
             category_axis,
             category_line,
             category_ticks,
+            category_angle,
             references,
             series,
             kind,
@@ -1214,7 +1229,7 @@ impl ChartGroups {
             let f = make(self, name, f);
             row.connect_active_notify(move |_| f());
         }
-        let spins: [(&compact::SpinRow, &'static str, Change); 13] = [
+        let spins: [(&compact::SpinRow, &'static str, Change); 16] = [
             (&self.inner_radius, "Inner Radius", |this, c| {
                 c.inner_radius = this.inner_radius.value() as u8;
             }),
@@ -1253,6 +1268,18 @@ impl ChartGroups {
             (&self.decimals, "Number Format", |this, c| {
                 let d = this.decimals.value();
                 this.axis_of(c).number.decimals = (d >= 0.0).then_some(d as u8);
+            }),
+            (&self.minor_steps, "Gridlines", |this, c| {
+                this.axis_of(c).minor_steps =
+                    this.minor_steps.value().round().clamp(1.0, 9.0) as u8;
+            }),
+            (&self.label_angle, "Axis Labels", |this, c| {
+                let a = this.label_angle.value().round().clamp(-90.0, 90.0);
+                this.axis_of(c).label_angle = a as i16;
+            }),
+            (&self.category_angle, "Axis Labels", |this, c| {
+                let a = this.category_angle.value().round().clamp(-90.0, 90.0);
+                c.category_axis.label_angle = a as i16;
             }),
             (&self.order, "Trendline", set_trend),
             (&self.error_value, "Error Bars", set_errors),
@@ -1457,12 +1484,22 @@ impl ChartGroups {
         for row in [&self.gridlines, &self.minor_gridlines] {
             row.set_visible(choice != AxisChoice::Y2);
         }
+        self.minor_steps.set_visible(choice != AxisChoice::Y2);
+        // A logarithmic scale has no minor gridlines.
+        self.minor_steps
+            .set_sensitive(axis.minor_gridlines && axis.scale != Scale::Logarithmic);
+        // The labels of a radar chart go round it, level.
+        let radar = chart.kind == ChartKind::Radar;
+        self.label_angle.set_visible(!radar);
+        self.category_angle.set_visible(!radar);
         // The references of W144 are on the value axis of y.
         self.references
             .set_visible(self.references.is_visible() && choice == AxisChoice::Y);
         set_switch(&self.axis_line, axis.line);
         set_switch(&self.min_label, axis.min_label);
         set_switch(&self.minor_gridlines, axis.minor_gridlines);
+        set_spin(&self.minor_steps, f64::from(axis.minor_steps));
+        set_spin(&self.label_angle, f64::from(axis.label_angle));
         set_switch(&self.ticks, axis.ticks);
         set_entry(&self.prefix, &axis.number.prefix);
         set_entry(&self.suffix, &axis.number.suffix);
@@ -1494,6 +1531,7 @@ impl ChartGroups {
         set_switch(&self.category_line, category.line);
         set_switch(&self.category_ticks, category.ticks);
         set_switch(&self.category_labels, category.labels);
+        set_spin(&self.category_angle, f64::from(category.label_angle));
         set_switch(&self.category_gridlines, category.gridlines);
         set_entry(
             &self.category_title,

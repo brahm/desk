@@ -769,6 +769,20 @@ pub struct ValueAxis {
     /// New in W4: files written before take none.
     #[serde(default)]
     pub reference_lines: Vec<ReferenceLine>,
+    /// How many minor gridlines go between two major ones, as Minor
+    /// Steps of the Axis tab of Pages 15.4 (B-087), from 1 to 9. New in
+    /// W5: files written before take 1, the line halfway they had.
+    #[serde(default = "one_minor_step")]
+    pub minor_steps: u8,
+    /// The angle the labels are written at, counterclockwise in degrees
+    /// from -90 to 90, as Label Angle of the Axis tab (B-087). New in W5:
+    /// files written before take 0.
+    #[serde(default)]
+    pub label_angle: i16,
+}
+
+fn one_minor_step() -> u8 {
+    1
 }
 
 /// The value a reference line marks (W144), as Pages 15.4 offers them in
@@ -836,6 +850,8 @@ impl Default for ValueAxis {
             scale: Scale::Linear,
             number: NumberStyle::default(),
             reference_lines: Vec::new(),
+            minor_steps: 1,
+            label_angle: 0,
         }
     }
 }
@@ -857,6 +873,11 @@ pub struct CategoryAxis {
     pub line: bool,
     /// The title; none when it does not show.
     pub title: Option<String>,
+    /// The angle the labels are written at, counterclockwise in degrees
+    /// from -90 to 90, as Label Angle of the Axis tab (B-087). New in W5:
+    /// files written before take 0.
+    #[serde(default)]
+    pub label_angle: i16,
 }
 
 impl Default for CategoryAxis {
@@ -869,6 +890,7 @@ impl Default for CategoryAxis {
             ticks: true,
             line: true,
             title: None,
+            label_angle: 0,
         }
     }
 }
@@ -1611,6 +1633,24 @@ mod tests {
         assert_eq!(read, chart);
         assert_eq!(read.inner_radius, 50);
         assert_eq!(read.bubble.scale, 100);
+    }
+
+    #[test]
+    fn b_087_axes_of_older_files_take_one_minor_step_and_level_labels() {
+        let chart = Chart::new(ChartKind::Scatter);
+        let mut json: serde_json::Value = serde_json::to_value(&chart).unwrap();
+        let map = json.as_object_mut().unwrap();
+        for axis in ["value_axis", "value_axis2", "x_axis"] {
+            let axis = map[axis].as_object_mut().unwrap();
+            assert!(axis.remove("minor_steps").is_some());
+            assert!(axis.remove("label_angle").is_some());
+        }
+        let category = map["category_axis"].as_object_mut().unwrap();
+        assert!(category.remove("label_angle").is_some());
+        let read: Chart = serde_json::from_value(json).unwrap();
+        assert_eq!(read, chart);
+        assert_eq!(read.x_axis.minor_steps, 1);
+        assert_eq!(read.category_axis.label_angle, 0);
     }
 
     #[test]
