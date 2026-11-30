@@ -4024,6 +4024,12 @@ paragraph, and objects on a second page.
   targets, which the glTF reader now reads from any file. Moved to W6
   (B-095): cameras and lights, as what Pages does with them is to be
   seen on the Mac.
+- Then the textures of PRC (B-083, #330): the pictures in the header of
+  a file structure, PNG, JPEG or pixels, on the faces whose style is a
+  texture, and kept in the GLB. Moved to W6 (B-096): the exact geometry
+  of B-rep and NURBS surfaces, which the PDFs of CAD programs tessellate
+  for their viewers, and the markups and views, which a document does
+  not show.
 
 ## Decisions, with their reasons and consequences
 
