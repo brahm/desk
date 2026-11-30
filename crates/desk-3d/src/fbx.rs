@@ -14,13 +14,21 @@
 //! first animation stack moves the models by curves of their
 //! translation, rotation and scale, from key to key in a line, as the
 //! cubic and constant keys of FBX are taken too. A file with Z up is
-//! turned to Y up; other axes of `GlobalSettings` are not read. Skins,
-//! blend shapes, cameras and lights are left out (B-082).
+//! turned to Y up; other axes of `GlobalSettings` are not read.
+//!
+//! The skin of a geometry (a `Skin` deformer and its clusters) bends it
+//! by the models of its bones, each corner by the weights of its control
+//! point; its blend shapes (a `BlendShape` deformer, its channels and
+//! their shapes) move its corners by the deform percent of each channel,
+//! at rest and through the animation (B-082). A channel of shapes in
+//! between takes its last, full one. Cameras and lights are left out
+//! (B-095).
 
 use std::collections::{HashMap, HashSet};
 use std::io::Read as _;
 
-use crate::animation::{Animation, Joint, Local, MeshJoint, Op, OpKind};
+use crate::animation::{Animation, Interpolation, Joint, Local, MeshJoint, Op, OpKind};
+use crate::deform::{self, Deform, Shape, Skin, Weights};
 use crate::matrix::{IDENTITY, Matrix, invert, mul, normal, point};
 use crate::{Error, Material, Mesh, Result, Scene, limits, malformed, texture};
 
@@ -733,6 +741,27 @@ struct Builder<'a> {
     mesh_joints: Vec<MeshJoint>,
     triangles: usize,
     corners: usize,
+    /// The meshes of geometries with deformers, to be bent once the
+    /// bones are read.
+    pending: Vec<Pending>,
+    /// The numbers of the shapes read, against [`deform::SHAPE_NUMBERS`].
+    shape_numbers: usize,
+}
+
+/// The control point, corner and normal of each corner of a mesh, as
+/// its geometry has them.
+type Raw = (Vec<usize>, Vec<[f32; 3]>, Vec<[f32; 3]>);
+
+/// A mesh of a geometry with deformers: the control point of each of its
+/// corners, and the corners and their normals as the geometry gives
+/// them, before it is placed.
+struct Pending {
+    mesh: usize,
+    geometry: i64,
+    place: Matrix,
+    points: Vec<usize>,
+    raw: Vec<[f32; 3]>,
+    raw_normals: Vec<[f32; 3]>,
 }
 
 impl Builder<'_> {
@@ -866,11 +895,16 @@ impl Builder<'_> {
     /// polygons.
     fn geometry(
         &mut self,
+        id: i64,
         geometry: &Node,
         world: &Matrix,
         materials: &[i64],
         joint: usize,
     ) -> Result<()> {
+        let deformed = !self.under(id, "Deformer").is_empty();
+        // For a geometry with deformers, the control point, corner and
+        // normal of each corner of each mesh, as the geometry has them.
+        let mut raw: HashMap<usize, Raw> = HashMap::new();
         let Some(points) = geometry.value("Vertices").and_then(Prop::floats) else {
             return Ok(());
         };
@@ -949,6 +983,16 @@ impl Builder<'_> {
             for ((j, &v), position) in corners.iter().enumerate().zip(placed) {
                 let k = s + j;
                 mesh.positions.push(position);
+                if deformed {
+                    let at = |i: usize| points.get(v * 3 + i).copied().unwrap_or(0.0) as f32;
+                    let entry = raw.entry(slot).or_default();
+                    entry.0.push(v);
+                    entry.1.push([at(0), at(1), at(2)]);
+                    if let Some(nv) = normals.as_ref().and_then(|l| l.at(k, p, v)) {
+                        let get = |i: usize| nv.get(i).copied().unwrap_or(0.0) as f32;
+                        entry.2.push(unit([get(0), get(1), get(2)]));
+                    }
+                }
                 if let Some(layer) = &normals
                     && let (Some(nv), Some(inv)) = (layer.at(k, p, v), inverse.as_ref())
                 {
@@ -1000,6 +1044,23 @@ impl Builder<'_> {
                 mesh.material.texture = None;
             }
             if !mesh.triangles.is_empty() {
+                if let Some((points, corners, normals)) = raw.remove(&slot)
+                    && corners.len() == count
+                {
+                    let raw_normals = if normals.len() == count {
+                        normals
+                    } else {
+                        Vec::new()
+                    };
+                    self.pending.push(Pending {
+                        mesh: self.scene.meshes.len(),
+                        geometry: id,
+                        place: *world,
+                        points,
+                        raw: corners,
+                        raw_normals,
+                    });
+                }
                 self.scene.meshes.push(mesh);
                 self.mesh_joints.push(Some((joint, false)));
             }
@@ -1042,7 +1103,7 @@ impl Builder<'_> {
         let place = mul(&geometric(model), &world);
         for (g, _) in self.under(id, "Geometry") {
             if let Some(geometry) = self.objects.get(&g).copied() {
-                self.geometry(geometry, &place, &materials, joint)?;
+                self.geometry(g, geometry, &place, &materials, joint)?;
             }
         }
         for (child, _) in self.under(id, "Model") {
@@ -1166,10 +1227,305 @@ impl Builder<'_> {
         }
     }
 
+    /// The deformers of an object of a class: `Skin`, `BlendShape`,
+    /// `Cluster` or `BlendShapeChannel`.
+    fn deformers(&self, id: i64, class: &str) -> Vec<i64> {
+        self.under(id, "Deformer")
+            .into_iter()
+            .map(|(d, _)| d)
+            .filter(|d| {
+                self.objects
+                    .get(d)
+                    .and_then(|n| n.prop(2))
+                    .and_then(Prop::text)
+                    == Some(class)
+            })
+            .collect()
+    }
+
+    /// The curve of the first animation stack that moves a property of
+    /// an object: its times in seconds and its values.
+    fn curve(&self, object: i64, property: &str) -> Option<(Vec<f64>, Vec<f64>)> {
+        let stack = *self.objects.get(&self.stack?)?;
+        let start = stack
+            .property("LocalStart")
+            .and_then(|v| v.first())
+            .and_then(Prop::int)
+            .unwrap_or(0) as f64;
+        for (layer, _) in self.under(self.stack?, "AnimationLayer") {
+            for (node, _) in self.under(layer, "AnimationCurveNode") {
+                if !self
+                    .parents(node)
+                    .iter()
+                    .any(|(p, prop)| *p == object && prop.as_deref() == Some(property))
+                {
+                    continue;
+                }
+                for (curve, _) in self.under(node, "AnimationCurve") {
+                    let c = self.objects.get(&curve)?;
+                    let (Some(times), Some(values)) = (
+                        c.value("KeyTime").and_then(Prop::ints),
+                        c.value("KeyValueFloat").and_then(Prop::floats),
+                    ) else {
+                        continue;
+                    };
+                    if times.len() != values.len()
+                        || times.is_empty()
+                        || times.array_windows::<2>().any(|[a, b]| b < a)
+                        || values.iter().any(|v| !v.is_finite())
+                    {
+                        continue;
+                    }
+                    let seconds = times.iter().map(|t| (*t as f64 - start) / TICKS).collect();
+                    return Some((seconds, values));
+                }
+            }
+        }
+        None
+    }
+
+    /// The shapes and skins of the meshes of geometries with deformers,
+    /// now that the bones are read: each mesh with a skin takes its
+    /// corners at rest from it.
+    fn deforms(&mut self) -> Vec<Option<Deform>> {
+        let mut out: Vec<Option<Deform>> = vec![None; self.scene.meshes.len()];
+        let rest = crate::animation::rest_worlds(&self.joints);
+        let mut keys = 0usize;
+        for pending in std::mem::take(&mut self.pending) {
+            let count = pending.raw.len();
+            let skin = self.skin(&pending);
+            // The shapes, each with its weight at rest and its curve.
+            let mut shapes = Vec::new();
+            let mut weights = Vec::new();
+            let mut curves = Vec::new();
+            for blend in self.deformers(pending.geometry, "BlendShape") {
+                for channel in self.deformers(blend, "BlendShapeChannel") {
+                    if shapes.len() >= deform::SHAPES {
+                        break;
+                    }
+                    let Some(shape) = self
+                        .under(channel, "Geometry")
+                        .last()
+                        .and_then(|(g, _)| self.objects.get(g).copied())
+                    else {
+                        continue;
+                    };
+                    let (Some(indexes), Some(moves)) = (
+                        shape.value("Indexes").and_then(Prop::ints),
+                        shape.value("Vertices").and_then(Prop::floats),
+                    ) else {
+                        continue;
+                    };
+                    self.shape_numbers += count;
+                    if self.shape_numbers > deform::SHAPE_NUMBERS {
+                        break;
+                    }
+                    let mut by_point: HashMap<usize, [f32; 3]> = HashMap::new();
+                    for (i, d) in indexes.iter().zip(moves.as_chunks::<3>().0) {
+                        if let Ok(i) = usize::try_from(*i)
+                            && d.iter().all(|v| v.is_finite())
+                        {
+                            by_point.insert(i, d.map(|v| v as f32));
+                        }
+                    }
+                    let raw: Vec<[f32; 3]> = pending
+                        .points
+                        .iter()
+                        .map(|p| by_point.get(p).copied().unwrap_or_default())
+                        .collect();
+                    // Placed as the mesh is, when no skin places it.
+                    let positions = if skin.is_some() {
+                        raw
+                    } else {
+                        let origin = point(&pending.place, [0.0; 3]);
+                        raw.iter()
+                            .map(|d| {
+                                crate::zip_with(point(&pending.place, *d), origin, |a, b| a - b)
+                            })
+                            .collect()
+                    };
+                    shapes.push(Shape {
+                        positions,
+                        normals: Vec::new(),
+                    });
+                    let percent = self
+                        .objects
+                        .get(&channel)
+                        .and_then(|c| c.number("DeformPercent"))
+                        .unwrap_or(0.0);
+                    weights.push((percent / 100.0) as f32);
+                    let curve = self.curve(channel, "DeformPercent");
+                    keys += curve.as_ref().map_or(0, |(t, _)| t.len());
+                    curves.push(curve.filter(|_| keys <= limits::ANIMATION_KEYS));
+                }
+            }
+            let track = weights_track(&curves, &weights);
+            if shapes.is_empty() && skin.is_none() {
+                continue;
+            }
+            let Some(mesh) = self.scene.meshes.get_mut(pending.mesh) else {
+                continue;
+            };
+            let d = match skin {
+                Some(skin) => Deform {
+                    positions: pending.raw,
+                    normals: pending.raw_normals,
+                    shapes,
+                    weights,
+                    track,
+                    skin: Some(skin),
+                },
+                None => Deform {
+                    positions: mesh.positions.clone(),
+                    normals: mesh.normals.clone(),
+                    shapes,
+                    weights,
+                    track,
+                    skin: None,
+                },
+            };
+            let (p, n) = d.pose(&rest, None);
+            if p.len() == mesh.positions.len() {
+                mesh.positions = p;
+                if n.len() == mesh.positions.len() {
+                    mesh.normals = n;
+                }
+            }
+            if d.skin.is_some()
+                && let Some(j) = self.mesh_joints.get_mut(pending.mesh)
+            {
+                // Its bones place it.
+                *j = None;
+            }
+            if let Some(slot) = out.get_mut(pending.mesh) {
+                *slot = Some(d);
+            }
+        }
+        out
+    }
+
+    /// The skin of a mesh of a geometry: its bones, with what takes the
+    /// corners into each, and the four bones of most weight for each
+    /// corner, by its control point.
+    fn skin(&self, pending: &Pending) -> Option<Skin> {
+        let skin = *self.deformers(pending.geometry, "Skin").first()?;
+        let mut joints = Vec::new();
+        let mut by_point: HashMap<usize, Vec<(u16, f32)>> = HashMap::new();
+        for cluster in self.deformers(skin, "Cluster") {
+            let node = *self.objects.get(&cluster)?;
+            let Some(&joint) = self
+                .under(cluster, "Model")
+                .first()
+                .and_then(|(m, _)| self.joint_of.get(m))
+            else {
+                continue;
+            };
+            let matrix = |name: &str| -> Option<Matrix> {
+                let v = node.value(name)?.floats()?;
+                let m: Matrix = v.get(..16)?.try_into().ok()?;
+                m.iter().all(|v| v.is_finite()).then_some(m)
+            };
+            // From the geometry where it was bound, into the bone then.
+            let transform = matrix("Transform").unwrap_or(IDENTITY);
+            let link = matrix("TransformLink").unwrap_or(IDENTITY);
+            let Some(into) = invert(&link).map(|l| mul(&transform, &l)) else {
+                continue;
+            };
+            let Ok(slot) = u16::try_from(joints.len()) else {
+                break;
+            };
+            joints.push((joint, into));
+            let indexes = node
+                .value("Indexes")
+                .and_then(Prop::ints)
+                .unwrap_or_default();
+            let weights = node
+                .value("Weights")
+                .and_then(Prop::floats)
+                .unwrap_or_default();
+            for (i, w) in indexes.iter().zip(&weights) {
+                if let Ok(i) = usize::try_from(*i)
+                    && *w > 0.0
+                    && w.is_finite()
+                {
+                    by_point.entry(i).or_default().push((slot, *w as f32));
+                }
+            }
+        }
+        if joints.is_empty() {
+            return None;
+        }
+        let influences = pending
+            .points
+            .iter()
+            .map(|p| {
+                let mut all = by_point.get(p).cloned().unwrap_or_default();
+                all.sort_by(|a, b| b.1.total_cmp(&a.1));
+                let mut four = [(0u16, 0f32); 4];
+                for (slot, w) in four.iter_mut().zip(all) {
+                    *slot = w;
+                }
+                four
+            })
+            .collect();
+        Some(Skin { joints, influences })
+    }
+
     /// What an object hangs from, with the property it is connected to.
     fn parents(&self, id: i64) -> Vec<(i64, Option<String>)> {
         self.over.get(&id).cloned().unwrap_or_default()
     }
+}
+
+/// The weights of the shapes of a mesh over time, from the curves of the
+/// deform percent of each, in a line between their keys; none when no
+/// curve moves them.
+fn weights_track(curves: &[Option<(Vec<f64>, Vec<f64>)>], rest: &[f32]) -> Option<Weights> {
+    if curves.iter().all(Option::is_none) {
+        return None;
+    }
+    let mut times: Vec<f64> = curves
+        .iter()
+        .flatten()
+        .flat_map(|(t, _)| t.iter().copied())
+        .collect();
+    times.sort_by(f64::total_cmp);
+    times.dedup();
+    let value_at = |curve: &(Vec<f64>, Vec<f64>), time: f64| -> f64 {
+        let (t, v) = curve;
+        let next = t.partition_point(|k| *k <= time);
+        match (next.checked_sub(1), v.get(next)) {
+            (Some(k), Some(&b)) => {
+                let (a, t0, t1) = (
+                    v.get(k).copied().unwrap_or(b),
+                    t.get(k).copied().unwrap_or(time),
+                    t.get(next).copied().unwrap_or(time),
+                );
+                let s = if t1 > t0 {
+                    (time - t0) / (t1 - t0)
+                } else {
+                    0.0
+                };
+                a + (b - a) * s
+            }
+            (None, _) => v.first().copied().unwrap_or(0.0),
+            (Some(_), None) => v.last().copied().unwrap_or(0.0),
+        }
+    };
+    let values = times
+        .iter()
+        .flat_map(|&t| {
+            curves.iter().zip(rest).map(move |(c, r)| match c {
+                Some(c) => (value_at(c, t) / 100.0) as f32,
+                None => *r,
+            })
+        })
+        .collect();
+    Some(Weights {
+        interpolation: Interpolation::Linear,
+        times: times.iter().map(|t| *t as f32).collect(),
+        values,
+    })
 }
 
 /// A model read from an FBX, with the bytes of the pictures of its
@@ -1251,18 +1607,22 @@ pub(crate) fn read(bytes: &[u8], files: &mut dyn FnMut(&str) -> Option<Vec<u8>>)
         mesh_joints: Vec::new(),
         triangles: 0,
         corners: 0,
+        pending: Vec::new(),
+        shape_numbers: 0,
     };
     let mut seen = HashSet::new();
     for (model, _) in builder.under(0, "Model") {
         builder.model(model, 0, &stage, 0, &mut seen)?;
     }
     builder.animate();
+    let deforms = builder.deforms();
     let mut scene = builder.scene;
     scene.animation = Animation::new(
         builder.joints,
         Vec::new(),
         &builder.mesh_joints,
         &scene.meshes,
+        deforms,
     );
     Ok(Read {
         scene,
@@ -1273,6 +1633,33 @@ pub(crate) fn read(bytes: &[u8], files: &mut dyn FnMut(&str) -> Option<Vec<u8>>)
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn b_082_a_skin_and_a_blend_shape_bend_the_mesh() {
+        let path = concat!(env!("CARGO_MANIFEST_DIR"), "/tests/data/fbx/bend.fbx");
+        let read = read(&std::fs::read(path).unwrap(), &mut |_| None).unwrap();
+        let glb = crate::glb::write(&read.scene, &read.pictures).unwrap();
+        for scene in [read.scene, crate::gltf::read(&glb).unwrap()] {
+            let close =
+                |a: [f32; 3], b: [f32; 3]| a.iter().zip(&b).all(|(a, b)| (a - b).abs() < 1e-4);
+            // At rest, as the geometry has its control points.
+            let mesh = &scene.meshes[0];
+            assert!(mesh.positions.iter().any(|p| close(*p, [0.5, 2.0, 0.0])));
+            let a = scene.animation.as_ref().unwrap();
+            assert!((a.duration() - 1.0).abs() < 1e-6);
+            let (p, _) = a.deformed(Some(1.0))[0].clone().unwrap();
+            // The top turned a quarter about the bone at 1 up, the bottom
+            // moved by the shape.
+            for want in [
+                [-1.0, 1.5, 0.0],
+                [-1.0, 0.5, 0.0],
+                [-0.5, 0.0, 1.0],
+                [0.5, 0.0, 1.0],
+            ] {
+                assert!(p.iter().any(|p| close(*p, want)), "{want:?} {p:?}");
+            }
+        }
+    }
 
     #[test]
     fn w116_an_index_past_any_array_is_none() {

@@ -106,6 +106,76 @@ def document(picture):
     ]
 
 
+def bend():
+    """A strip of two squares up Y, from 0 to 2, bent by a skin of two
+    bones, the second at 1 up, which turns a quarter about Z in a second;
+    the control points at 1 hang half from each. A blend shape moves the
+    two at the bottom 1 along Z, its deform percent going from 0 to 100
+    in the same second."""
+    points = [float(v) for y in (0, 1, 2) for x in (-0.5, 0.5) for v in (x, y, 0)]
+    identity = [1.0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]
+    up = [1.0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 1, 0, 1]
+    objects = [
+        ("Geometry", [100, "Strip\0\1Geometry", "Mesh"], [
+            ("Vertices", [("d", points)], []),
+            ("PolygonVertexIndex", [("i", [0, 1, 3, ~2, 2, 3, 5, ~4])], []),
+        ]),
+        ("Geometry", [102, "Moved\0\1Geometry", "Shape"], [
+            ("Indexes", [("i", [0, 1])], []),
+            ("Vertices", [("d", [0.0, 0.0, 1.0, 0.0, 0.0, 1.0])], []),
+        ]),
+        ("Model", [200, "Strip\0\1Model", "Mesh"], []),
+        ("Model", [210, "Root\0\1Model", "LimbNode"], []),
+        ("Model", [211, "Bend\0\1Model", "LimbNode"], [
+            p70(("Lcl Translation", "Lcl Translation", [0.0, 1.0, 0.0])),
+        ]),
+        ("Deformer", [700, "Skin\0\1Deformer", "Skin"], []),
+        ("Deformer", [701, "Root\0\1SubDeformer", "Cluster"], [
+            ("Indexes", [("i", [0, 1, 2, 3])], []),
+            ("Weights", [("d", [1.0, 1.0, 0.5, 0.5])], []),
+            ("Transform", [("d", identity)], []),
+            ("TransformLink", [("d", identity)], []),
+        ]),
+        ("Deformer", [702, "Bend\0\1SubDeformer", "Cluster"], [
+            ("Indexes", [("i", [2, 3, 4, 5])], []),
+            ("Weights", [("d", [0.5, 0.5, 1.0, 1.0])], []),
+            ("Transform", [("d", identity)], []),
+            ("TransformLink", [("d", up)], []),
+        ]),
+        ("Deformer", [800, "Shapes\0\1Deformer", "BlendShape"], []),
+        ("Deformer", [801, "Moved\0\1SubDeformer", "BlendShapeChannel"], [
+            p70(("DeformPercent", "Number", [0.0])),
+        ]),
+        ("AnimationStack", [600, "Take\0\1AnimStack", ""], []),
+        ("AnimationLayer", [601, "Layer\0\1AnimLayer", ""], []),
+        ("AnimationCurveNode", [602, "R\0\1AnimCurveNode", ""], []),
+        ("AnimationCurve", [603, "\0\1AnimCurve", ""], [
+            ("KeyTime", [("l", [0, TICKS])], []),
+            ("KeyValueFloat", [("f", [0.0, 90.0])], []),
+        ]),
+        ("AnimationCurveNode", [604, "DeformPercent\0\1AnimCurveNode", ""], []),
+        ("AnimationCurve", [605, "\0\1AnimCurve", ""], [
+            ("KeyTime", [("l", [0, TICKS])], []),
+            ("KeyValueFloat", [("f", [0.0, 100.0])], []),
+        ]),
+    ]
+    connections = [
+        ("OO", 200, 0), ("OO", 210, 0), ("OO", 211, 210), ("OO", 100, 200),
+        ("OO", 700, 100), ("OO", 701, 700), ("OO", 702, 700),
+        ("OO", 210, 701), ("OO", 211, 702),
+        ("OO", 800, 100), ("OO", 801, 800), ("OO", 102, 801),
+        ("OO", 601, 600), ("OO", 602, 601), ("OO", 604, 601),
+        ("OP", 602, 211, "Lcl Rotation"), ("OP", 603, 602, "d|Z"),
+        ("OP", 604, 801, "DeformPercent"), ("OP", 605, 604, "d|DeformPercent"),
+    ]
+    return [
+        ("FBXHeaderExtension", [], [("FBXVersion", [7400], [])]),
+        ("GlobalSettings", [], []),
+        ("Objects", [], objects),
+        ("Connections", [], [("C", list(c), []) for c in connections]),
+    ]
+
+
 def value(v, compress):
     """A value of the binary form."""
     if isinstance(v, tuple):
@@ -191,6 +261,8 @@ def main():
         f.write(text(nodes))
     with open("fbx/missing.png", "wb") as f:
         f.write(picture)
+    with open("fbx/bend.fbx", "wb") as f:
+        f.write(binary(bend(), 7400))
 
 
 if __name__ == "__main__":

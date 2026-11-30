@@ -1058,6 +1058,7 @@ pub(crate) fn build(root: &str, files: &mut dyn Files) -> Result<Scene> {
             Vec::new(),
             &builder.mesh_joints,
             &scene.meshes,
+            Vec::new(),
         );
     }
     Ok(scene)

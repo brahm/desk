@@ -16,8 +16,9 @@
 //! Wavefront OBJ with its MTL materials, FBX with its animation, PRC,
 //! the 3D of PDF documents, as its tessellations draw it, or U3D, the
 //! other 3D of PDF documents, is turned into a GLB by [`import`]. A reader takes the meshes of the model with their
-//! places, the colors and textures of their materials, and leaves the
-//! rest: lights, cameras and skeletons.
+//! places, the colors and textures of their materials, the skins and
+//! shapes that bend them, and leaves the rest: lights and
+//! cameras.
 //!
 //! Files come from anywhere, so the readers treat them as hostile: they
 //! use no unsafe code, index nothing without checking it, and cap the
@@ -29,6 +30,7 @@
 //! can reuse it.
 
 mod animation;
+mod deform;
 mod fbx;
 mod glb;
 mod gltf;

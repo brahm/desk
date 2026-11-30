@@ -4018,6 +4018,12 @@ paragraph, and objects on a second page.
   a base mesh gives and the matrix of the first texture layer. Moved to
   W6 (B-094): points and lines, the layers after the first, animations
   and the files beside a U3D, which need drawing Desk does not have.
+- Then the skins and blend shapes of FBX (B-082): a module of desk-3d
+  bends each corner by four joints and moves it between shapes at the
+  time it is drawn; the GLB of an FBX keeps them as glTF skins and morph
+  targets, which the glTF reader now reads from any file. Moved to W6
+  (B-095): cameras and lights, as what Pages does with them is to be
+  seen on the Mac.
 
 ## Decisions, with their reasons and consequences
 

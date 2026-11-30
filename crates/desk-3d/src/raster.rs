@@ -94,6 +94,13 @@ fn draw_scene(
             .collect(),
         None => Vec::new(),
     };
+    // The corners of the meshes that move each on their own, by their
+    // shapes and skins, where they are then.
+    let deformed = scene
+        .animation
+        .as_ref()
+        .map(|a| a.deformed(seconds))
+        .unwrap_or_default();
     if let Some((lo, hi)) = bounds {
         let center = zip_with(lo, hi, |l, h| (l + h) / 2.0);
         let radius = zip_with(hi, lo, |h, l| (h - l) / 2.0)
@@ -119,6 +126,18 @@ fn draw_scene(
                 let lets = mesh.material.translucent || mesh.material.color[3] < 0.999;
                 if lets == translucent {
                     let pose = poses.get(i).and_then(Option::as_ref);
+                    let moved;
+                    let mesh = match deformed.get(i).and_then(Option::as_ref) {
+                        Some((positions, normals)) if positions.len() == mesh.positions.len() => {
+                            moved = Mesh {
+                                positions: positions.clone(),
+                                normals: normals.clone(),
+                                ..mesh.clone()
+                            };
+                            &moved
+                        }
+                        _ => mesh,
+                    };
                     draw(
                         &mut target,
                         &camera,

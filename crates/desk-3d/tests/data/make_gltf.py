@@ -176,6 +176,67 @@ def grow():
     return glb(document, b.data)
 
 
+def skinned():
+    """A strip of two squares up Y, from 0 to 2, bent by a skin of two
+    joints, the second at 1 up, which turns a quarter about Z in a second;
+    the corners at 1 hang half from each. A shape moves the corners at the
+    bottom 1 along Z, its weight going from 0 to 1 in the same second."""
+    b = Builder()
+    positions = [[x, y, 0.0] for y in (0, 1, 2) for x in (-0.5, 0.5)]
+    normals = [[0.0, 0.0, 1.0]] * 6
+    joints = [[0, 0, 0, 0]] * 2 + [[0, 1, 0, 0]] * 2 + [[1, 0, 0, 0]] * 2
+    weights = [[1, 0, 0, 0]] * 2 + [[0.5, 0.5, 0, 0]] * 2 + [[1, 0, 0, 0]] * 2
+    shape = [[0.0, 0.0, 1.0]] * 2 + [[0.0, 0.0, 0.0]] * 4
+    indices = [0, 1, 3, 0, 3, 2, 2, 3, 5, 2, 5, 4]
+    binds = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1,
+             1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, -1, 0, 1]
+    binds_view = b.view(struct.pack("<32f", *binds))
+    b.accessors.append({"bufferView": binds_view, "componentType": FLOAT,
+                        "count": 2, "type": "MAT4"})
+    bind_accessor = len(b.accessors) - 1
+    times = b.accessor("SCALAR", FLOAT, [0.0, 1.0], bounds=True)
+    h = 0.5 ** 0.5
+    turns = b.accessor("VEC4", FLOAT, [[0, 0, 0, 1], [0, 0, h, h]])
+    amounts = b.accessor("SCALAR", FLOAT, [0.0, 1.0])
+    document = {
+        "asset": {"version": "2.0"},
+        "scenes": [{"nodes": [0, 2]}],
+        "nodes": [
+            {"name": "root", "children": [1]},
+            {"name": "bend", "translation": [0, 1, 0]},
+            {"mesh": 0, "skin": 0},
+        ],
+        "skins": [{"joints": [0, 1], "inverseBindMatrices": bind_accessor}],
+        "meshes": [{
+            "primitives": [{
+                "attributes": {
+                    "POSITION": b.accessor("VEC3", FLOAT, positions, bounds=True),
+                    "NORMAL": b.accessor("VEC3", FLOAT, normals),
+                    "JOINTS_0": b.accessor("VEC4", UBYTE, joints),
+                    "WEIGHTS_0": b.accessor("VEC4", FLOAT, weights),
+                },
+                "indices": b.accessor("SCALAR", USHORT, indices),
+                "targets": [{"POSITION": b.accessor("VEC3", FLOAT, shape, bounds=True)}],
+            }],
+            "weights": [0.0],
+        }],
+        "animations": [{
+            "channels": [
+                {"sampler": 0, "target": {"node": 1, "path": "rotation"}},
+                {"sampler": 1, "target": {"node": 2, "path": "weights"}},
+            ],
+            "samplers": [
+                {"input": times, "output": turns},
+                {"input": times, "output": amounts},
+            ],
+        }],
+        "buffers": [{"byteLength": len(b.data) + (-len(b.data) % 4)}],
+        "bufferViews": b.views,
+        "accessors": b.accessors,
+    }
+    return glb(document, b.data)
+
+
 def picture():
     """A picture of 2 by 2: red, green above blue, white."""
     return png(2, 2, [255, 0, 0, 255, 0, 255, 0, 255,
@@ -227,6 +288,8 @@ def main():
         f.write(animated())
     with open("grow.glb", "wb") as f:
         f.write(grow())
+    with open("skinned.glb", "wb") as f:
+        f.write(skinned())
     text, _, _ = textured(False)
     with open("textured.gltf", "wb") as f:
         f.write(text)
