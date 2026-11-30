@@ -924,6 +924,22 @@ pub struct Scene {
     pub lighting: Lighting,
     /// Whether the edges of a pie are beveled.
     pub bevel: bool,
+    /// The shape of the columns and bars, as Bar Shape of the 3D Scene of
+    /// Pages 15.4 (B-086). New in W5: files written before take boxes.
+    #[serde(default)]
+    pub bar_shape: BarShape,
+}
+
+/// The shape of the columns and bars of a 3D chart (B-086).
+#[derive(
+    Clone, Copy, Debug, Default, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize,
+)]
+pub enum BarShape {
+    /// A box, with its front, top and side.
+    #[default]
+    Rectangle,
+    /// A cylinder, round along its length.
+    Cylinder,
 }
 
 impl Default for Scene {
@@ -934,6 +950,7 @@ impl Default for Scene {
             depth: 100,
             lighting: Lighting::Soft,
             bevel: false,
+            bar_shape: BarShape::Rectangle,
         }
     }
 }
@@ -1645,6 +1662,8 @@ mod tests {
             assert!(axis.remove("minor_steps").is_some());
             assert!(axis.remove("label_angle").is_some());
         }
+        let scene = map["scene"].as_object_mut().unwrap();
+        assert!(scene.remove("bar_shape").is_some());
         let category = map["category_axis"].as_object_mut().unwrap();
         assert!(category.remove("label_angle").is_some());
         let read: Chart = serde_json::from_value(json).unwrap();

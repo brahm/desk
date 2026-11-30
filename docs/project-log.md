@@ -4004,6 +4004,9 @@ paragraph, and objects on a second page.
 - Then minor steps and Label Angle of the axes (B-087): the value axes
   take how many minor gridlines go between two major ones, and every
   axis an angle for its labels, which make room for them as they turn.
+- Then the cylinders of Bar Shape (B-086): the columns and bars of a 3D
+  chart can be cylinders, kept in `desk:chart` and as the solid type of
+  ODF charts.
 
 ## Decisions, with their reasons and consequences
 

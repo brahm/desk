@@ -9,7 +9,7 @@
 //! is an object of its own in the package, an `office:chart` with its
 //! data, and Desk keeps all of it in `desk:chart`.
 
-use desk_chart::{Chart, ChartData, ChartKind};
+use desk_chart::{BarShape, Chart, ChartData, ChartKind};
 use desk_model::{CharAttrs, Document, NodeId};
 use desk_odf as odf;
 use desk_table::{
@@ -657,6 +657,7 @@ pub(crate) fn export_chart(chart: &Chart, width: f64, height: f64) -> odf::Chart
         horizontal: chart.kind.is_horizontal(),
         stacked: chart.kind.is_stacked(),
         three_d: chart.three_d,
+        cylinder: chart.scene.bar_shape == BarShape::Cylinder,
         categories: (0..chart.category_count())
             .map(|c| chart.category_name(c).to_owned())
             .collect(),
@@ -733,6 +734,9 @@ pub(crate) fn import_chart(
     };
     let mut chart = Chart::new(kind);
     chart.three_d = source.three_d && kind.has_3d();
+    if source.cylinder {
+        chart.scene.bar_shape = BarShape::Cylinder;
+    }
     chart.title = source.title.clone();
     chart.legend = source.legend.is_some();
     let categories = source

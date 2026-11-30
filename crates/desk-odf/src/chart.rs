@@ -37,6 +37,9 @@ pub struct ChartDocument {
     pub percentage: bool,
     /// `chart:three-dimensional`.
     pub three_d: bool,
+    /// `chart:solid-type` is `cylinder`: the bars of a 3D chart are
+    /// cylinders (B-086).
+    pub cylinder: bool,
     /// The title of the axis of categories.
     pub x_title: Option<String>,
     /// The title of the axis of values.
@@ -317,6 +320,7 @@ pub(crate) fn read_chart(content: &str) -> Result<Option<ChartDocument>, OdfErro
         out.stacked = flag("stacked");
         out.percentage = flag("percentage");
         out.three_d = flag("three-dimensional");
+        out.cylinder = props.attr(CHART, "solid-type") == Some("cylinder");
     }
     out.three_d |=
         plot.attr(DR3D_NS, "projection").is_some() || plot.child(DR3D_NS, "light").is_some();
@@ -438,6 +442,9 @@ pub(crate) fn write_chart(chart: &ChartDocument) -> (String, String) {
         if on {
             w.attr(name, "true");
         }
+    }
+    if chart.three_d && chart.cylinder {
+        w.attr("chart:solid-type", "cylinder");
     }
     w.end().end();
     for (i, series) in chart.series.iter().enumerate() {
