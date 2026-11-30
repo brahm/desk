@@ -105,6 +105,8 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
   FBX files and the skins and morph targets of glTF (#329).
 * Added: 3D objects from PRC files take the textures of their
   materials, PNG, JPEG or pixels inside the file (#330).
+* Changed: what the validation on the Mac of W5 found, and the checks
+  and shadows moved to W6 (#331).
 * Added: what Pages 15.4 does when it exports, prints, takes a password
   or saves a template, seen on the Mac for the plan of W5 (#287).
 
