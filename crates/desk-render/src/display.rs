@@ -481,6 +481,22 @@ pub struct DisplayList {
     pub height: f32,
     /// The items, from back to front.
     pub items: Vec<Item>,
+    /// The links of a PDF on the page (W173): where each is, as its left,
+    /// top, width and height, and where it goes.
+    pub links: Vec<((f32, f32, f32, f32), LinkTarget)>,
+    /// The places on the page that links of the PDF and its outline go
+    /// to, by name, each at its left and top.
+    pub destinations: Vec<(String, (f32, f32))>,
+}
+
+/// Where a link of a PDF goes (W173).
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum LinkTarget {
+    /// An address outside the document: a web page, an e-mail message,
+    /// a phone number or another file.
+    Uri(String),
+    /// A place of the document, by the name of its destination.
+    Destination(String),
 }
 
 impl DisplayList {
@@ -489,7 +505,7 @@ impl DisplayList {
         let mut list = Self {
             width: layout.setup.width.to_pt() as f32,
             height: layout.setup.height.to_pt() as f32,
-            items: Vec::new(),
+            ..Self::default()
         };
         // The background of the section, behind all else (W098).
         if let Some(fill) = &page.background {
@@ -794,6 +810,7 @@ impl DisplayList {
             width,
             height,
             items: equation_items(laid, 0.0, 0.0, width, height),
+            ..Self::default()
         }
     }
 
@@ -807,6 +824,7 @@ impl DisplayList {
             width: placed.width.max(1.0),
             height: placed.height.max(1.0),
             items: vec![object_item(&alone)],
+            ..Self::default()
         }
     }
 }

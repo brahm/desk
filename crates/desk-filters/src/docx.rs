@@ -5,12 +5,15 @@
 //! EXP-06): the text with its styles and formatting, lists, sections with
 //! their headers and footers, notes, comments with their replies,
 //! tracked insertions, deletions and changes of formatting, bookmarks,
-//! links, fields, tables and pictures.
+//! links, fields, tables and pictures, and shapes and text boxes as
+//! shapes of Word with their text, when Word has the shape and its fill
+//! and outline are plain (W172).
 //!
-//! What Word cannot hold as Desk has it (shapes, text boxes, charts,
-//! equations, 3D objects, galleries, drawings and pictures masked or
-//! adjusted) goes as a picture of how it looks, which the caller draws:
-//! `desk-filters` has no renderer.
+//! What Word cannot hold as Desk has it (other shapes and those with
+//! gradients, pictures or effects, charts, equations, 3D objects,
+//! galleries, drawings and pictures masked or adjusted) goes as a picture
+//! of how it looks, which the caller draws: `desk-filters` has no
+//! renderer.
 
 use std::collections::{HashMap, HashSet};
 
@@ -321,6 +324,8 @@ enum Story {
     Margin,
     Note,
     Comment,
+    /// The text of a shape or a text box.
+    Shape,
 }
 
 /// A wrapper of runs that is open while the runs go on: a link, and in
@@ -516,6 +521,133 @@ impl<'a> Exporter<'a> {
         own.map(|(data, jpeg)| self.media(data, jpeg))
     }
 
+    /// An object as a shape or a text box of Word, when Word can show it
+    /// so: a shape it has, filled with a color or not, with a solid
+    /// outline or none, no effects, and text in one column with no
+    /// objects in it (W172). Others go as pictures, which show them as
+    /// they are: arrows and callouts too, whose heads and tails Word draws
+    /// otherwise.
+    fn word_shape(&mut self, object: &desk_model::Object) -> Option<w::Shape> {
+        use desk_model::{Fill, LineEnd, Shape, VerticalAlignment};
+        let style = &object.style;
+        if style.shadow.is_some()
+            || style.reflection.is_some()
+            || style.frame.is_some()
+            || style.opacity != 100
+        {
+            return None;
+        }
+        let fill = match &style.fill {
+            None => None,
+            Some(Fill::Color(c)) if c.a == 255 => Some(rgb(*c)),
+            Some(_) => return None,
+        };
+        let line = match &style.stroke {
+            None => None,
+            Some(s)
+                if s.style == BorderStyle::Solid
+                    && s.start == LineEnd::None
+                    && s.end == LineEnd::None
+                    && s.color.a == 255 =>
+            {
+                Some((rgb(s.color), emu(s.width)))
+            }
+            Some(_) => return None,
+        };
+        let mut flip_vertical = object.flip_vertical;
+        let mut adjust = Vec::new();
+        let size = object.frame.width.to_pt().min(object.frame.height.to_pt());
+        let (geometry, text_box, text) = match &object.kind {
+            ObjectKind::TextBox(text) => ("rect", true, Some(text)),
+            ObjectKind::Shape(shape) => {
+                let geometry = match shape {
+                    Shape::Rectangle => "rect",
+                    Shape::RoundedRectangle { radius } => {
+                        // The corners, in parts of 100 000 of the shorter
+                        // side.
+                        let part = if size > 0.0 {
+                            (radius.to_pt() / size * 100_000.0).round() as i64
+                        } else {
+                            0
+                        };
+                        adjust.push(("adj".to_owned(), part.clamp(0, 50_000)));
+                        "roundRect"
+                    }
+                    Shape::Ellipse => "ellipse",
+                    Shape::Line { rising } => {
+                        flip_vertical ^= *rising;
+                        "line"
+                    }
+                    Shape::Star { points, inner } => {
+                        // The inner radius, in parts of 50 000 of the
+                        // outer.
+                        adjust.push(("adj".to_owned(), i64::from(*inner).clamp(0, 10_000) * 5));
+                        match points {
+                            4 => "star4",
+                            5 => "star5",
+                            6 => "star6",
+                            8 => "star8",
+                            12 => "star12",
+                            24 => "star24",
+                            _ => return None,
+                        }
+                    }
+                    Shape::RegularPolygon { sides: 5 } => "pentagon",
+                    Shape::RegularPolygon { sides: 6 } => "hexagon",
+                    Shape::RegularPolygon { sides: 8 } => "octagon",
+                    shape if *shape == Shape::triangle() => "triangle",
+                    _ => return None,
+                };
+                if geometry == "line" && object.text.is_some() {
+                    return None;
+                }
+                (geometry, false, object.text.as_ref())
+            }
+            _ => return None,
+        };
+        // Text in columns or going on in another box, or with objects in
+        // it, which a shape of Word does not hold as Desk has them.
+        if let Some(text) = text
+            && (text.columns > 1
+                || text.next.is_some()
+                || text.thread
+                || text.paragraphs.iter().any(|p| {
+                    p.runs()
+                        .any(|r| matches!(r.attrs.field, Some(Some(Field::ObjectMark { .. }))))
+                }))
+        {
+            return None;
+        }
+        let mut blocks = Vec::new();
+        if let Some(text) = text {
+            let mut open = Open::default();
+            for paragraph in text.paragraphs.iter() {
+                let (p, _) = self.paragraph(paragraph, Story::Shape, &mut open);
+                blocks.push(w::Block::Paragraph(p));
+            }
+            self.close_open(&mut open, &mut blocks);
+        }
+        let inset = text.map_or(0, |t| emu(t.inset));
+        Some(w::Shape {
+            geometry: geometry.to_owned(),
+            adjust,
+            text_box,
+            fill,
+            line,
+            // Desk turns counterclockwise in hundredths of a degree.
+            rotation: (-i64::from(object.rotation) * 600).rem_euclid(21_600_000),
+            flip_horizontal: object.flip_horizontal,
+            flip_vertical,
+            insets: (inset, inset, inset, inset),
+            anchor: match text.map(|t| t.vertical) {
+                Some(VerticalAlignment::Middle) => w::TextAnchor::Middle,
+                Some(VerticalAlignment::Bottom) => w::TextAnchor::Bottom,
+                _ => w::TextAnchor::Top,
+            },
+            text: blocks,
+        })
+    }
+
     /// The drawing of an object, in the line or floating, with the comments
     /// on it around it.
     fn drawing(&mut self, id: NodeId, line: &mut Line, inline: bool) {
@@ -523,8 +655,12 @@ impl<'a> Exporter<'a> {
             return;
         };
         let object = object.clone();
-        let Some(media) = self.object_media(&object) else {
-            return;
+        let content = match self.word_shape(&object) {
+            Some(shape) => w::DrawingContent::Shape(Box::new(shape)),
+            None => match self.object_media(&object) {
+                Some(media) => w::DrawingContent::Picture(media),
+                None => return,
+            },
         };
         let size = (emu(object.frame.width), emu(object.frame.height));
         let placement = if inline {
@@ -584,7 +720,7 @@ impl<'a> Exporter<'a> {
         line.push(w::Inline::Run(w::Run {
             props: w::RunProps::default(),
             content: vec![w::RunContent::Drawing(w::Drawing {
-                media,
+                content,
                 size,
                 name: format!("Object {}", self.order.max(1)),
                 description: String::new(),

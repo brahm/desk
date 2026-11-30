@@ -18,7 +18,7 @@ use desk_layout::DocumentLayout;
 use desk_model::{CharFormat, FontWeight, Length, PageSetup, ParaFormat, Rgba};
 use desk_text::{ParagraphText, TextSystem};
 
-use crate::display::{DisplayList, Item};
+use crate::display::{DisplayList, Item, LinkTarget};
 
 /// What prints besides the pages, as the print dialog and the PDF export
 /// of Pages 15.4 offer it.
@@ -105,7 +105,44 @@ pub struct PrintedComment {
     pub replies: Vec<(String, String)>,
 }
 
-/// The marks and comments of a document as its pages show them.
+/// A link of the text, as the PDF keeps it (W173).
+#[derive(Clone, Debug, PartialEq)]
+pub struct PrintedLink {
+    /// The page, from 0.
+    pub page: usize,
+    /// The left, top, right and bottom of the text that links, in
+    /// points.
+    pub rect: (f32, f32, f32, f32),
+    /// Where it goes.
+    pub target: LinkTarget,
+}
+
+/// A place that links go to: a bookmark, a heading listed by a table of
+/// contents, or the top of a page (W173).
+#[derive(Clone, Debug, PartialEq)]
+pub struct PrintedDestination {
+    /// The page, from 0.
+    pub page: usize,
+    /// Its name, which links name.
+    pub name: String,
+    /// Its left and top on the page, in points.
+    pub at: (f32, f32),
+}
+
+/// An entry of the outline of a PDF, which its viewers show beside the
+/// pages: an entry of the table of contents (W173).
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct OutlineEntry {
+    /// What it reads.
+    pub title: String,
+    /// Its level, from 0 for the first level of the table.
+    pub level: usize,
+    /// The destination it goes to.
+    pub destination: String,
+}
+
+/// The marks and comments of a document as its pages show them, and
+/// its links.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Printed {
     /// The marks of tracked changes; none in the Final view.
@@ -114,6 +151,12 @@ pub struct Printed {
     pub bars: Vec<PrintedBar>,
     /// The comments, in the order of the document.
     pub comments: Vec<PrintedComment>,
+    /// The links of the text.
+    pub links: Vec<PrintedLink>,
+    /// The places that links go to.
+    pub destinations: Vec<PrintedDestination>,
+    /// The outline of a PDF of the pages.
+    pub outline: Vec<OutlineEntry>,
 }
 
 /// How much of the width of the paper the column of comments takes.
@@ -145,6 +188,7 @@ pub fn sheets(
             DisplayList::from_page(layout, &bare)
         };
         add_marks(&mut list, index, printed);
+        add_links(&mut list, index, printed);
         let comments: Vec<&PrintedComment> = if options.comments {
             printed
                 .comments
@@ -163,6 +207,19 @@ pub fn sheets(
         out.extend(beside_comments(list, &comments, first, system));
     }
     out
+}
+
+/// Adds the links of a page and the places on it that links go to.
+fn add_links(list: &mut DisplayList, page: usize, printed: &Printed) {
+    for link in printed.links.iter().filter(|l| l.page == page) {
+        let (x0, y0, x1, y1) = link.rect;
+        list.links
+            .push(((x0, y0, x1 - x0, y1 - y0), link.target.clone()));
+    }
+    for destination in printed.destinations.iter().filter(|d| d.page == page) {
+        list.destinations
+            .push((destination.name.clone(), destination.at));
+    }
 }
 
 /// Adds the marks of the tracked changes of a page and the tint of the
@@ -263,6 +320,16 @@ fn beside_comments(
         opacity: 1.0,
         items: page.items,
     }];
+    let mut links: Vec<_> = page
+        .links
+        .into_iter()
+        .map(|((x, y, w, h), target)| ((x * scale, top + y * scale, w * scale, h * scale), target))
+        .collect();
+    let mut destinations: Vec<_> = page
+        .destinations
+        .into_iter()
+        .map(|(name, (x, y))| (name, (x * scale, top + y * scale)))
+        .collect();
     // The edge of the page made smaller, so that the column does not
     // seem part of it.
     items.push(Item::Stroke {
@@ -308,10 +375,14 @@ fn beside_comments(
     let x = width - column;
     let mut sheets = Vec::with_capacity(columns.len());
     for (i, list) in columns.into_iter().enumerate() {
-        let mut sheet = if i == 0 {
-            std::mem::take(&mut items)
+        let (mut sheet, links, destinations) = if i == 0 {
+            (
+                std::mem::take(&mut items),
+                std::mem::take(&mut links),
+                std::mem::take(&mut destinations),
+            )
         } else {
-            Vec::new()
+            (Vec::new(), Vec::new(), Vec::new())
         };
         sheet.push(Item::Group {
             transform: [1.0, 0.0, 0.0, 1.0, x, 0.0],
@@ -322,6 +393,8 @@ fn beside_comments(
             width,
             height,
             items: sheet,
+            links,
+            destinations,
         });
     }
     if sheets.is_empty() {
@@ -329,6 +402,8 @@ fn beside_comments(
             width,
             height,
             items,
+            links,
+            destinations,
         });
     }
     sheets

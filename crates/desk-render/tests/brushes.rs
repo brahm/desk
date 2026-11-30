@@ -31,6 +31,7 @@ fn painted(brush: Option<Brush>) -> cairo::ImageSurface {
                 round: false,
             }),
         }],
+        ..DisplayList::default()
     };
     let surface = cairo::ImageSurface::create(cairo::Format::ARgb32, SIDE, SIDE).unwrap();
     {
@@ -116,6 +117,7 @@ fn ink_of(items: Vec<Item>) -> usize {
         width: SIDE as f32,
         height: SIDE as f32,
         items,
+        ..DisplayList::default()
     };
     let mut surface = cairo::ImageSurface::create(cairo::Format::ARgb32, SIDE, SIDE).unwrap();
     {

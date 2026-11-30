@@ -16,7 +16,7 @@ use cairo::{
 use desk_model::{Metadata, Rgba};
 use desk_text::FontData;
 
-use crate::display::{DisplayList, Item, Paint, PathOp};
+use crate::display::{DisplayList, Item, LinkTarget, Paint, PathOp};
 
 /// Why drawing or writing failed.
 #[derive(Debug)]
@@ -843,7 +843,7 @@ impl Painter {
             (f64::from(p.width), f64::from(p.height))
         });
         let surface = PdfSurface::new(width, height, path)?;
-        self.render_pdf(&surface, pages, metadata)?;
+        self.render_pdf(&surface, pages, metadata, &[])?;
         surface.finish();
         surface.status()?;
         Ok(())
@@ -855,26 +855,37 @@ impl Painter {
         pages: &[DisplayList],
         metadata: &Metadata,
     ) -> Result<Vec<u8>, RenderError> {
+        self.pdf_bytes_with_outline(pages, metadata, &[])
+    }
+
+    /// Renders pages as PDF into memory, with an outline (W173).
+    pub fn pdf_bytes_with_outline(
+        &mut self,
+        pages: &[DisplayList],
+        metadata: &Metadata,
+        outline: &[crate::OutlineEntry],
+    ) -> Result<Vec<u8>, RenderError> {
         let (width, height) = pages.first().map_or((595.0, 842.0), |p| {
             (f64::from(p.width), f64::from(p.height))
         });
         let surface = PdfSurface::for_stream(width, height, Vec::<u8>::new())?;
-        self.render_pdf(&surface, pages, metadata)?;
+        self.render_pdf(&surface, pages, metadata, outline)?;
         let stream = surface.finish_output_stream().map_err(|e| e.error)?;
         Ok(*stream
             .downcast::<Vec<u8>>()
             .expect("the stream is the vector given above"))
     }
 
-    /// The PDF of display lists, with a password to open it when one is
-    /// given (W173, EXP-08).
+    /// The PDF of display lists, with its outline and a password to open
+    /// it when one is given (W173, EXP-08).
     pub fn pdf_bytes_with_password(
         &mut self,
         pages: &[DisplayList],
         metadata: &Metadata,
+        outline: &[crate::OutlineEntry],
         password: Option<&str>,
     ) -> Result<Vec<u8>, RenderError> {
-        let pdf = self.pdf_bytes(pages, metadata)?;
+        let pdf = self.pdf_bytes_with_outline(pages, metadata, outline)?;
         match password {
             Some(password) => encrypt_pdf(&pdf, password),
             None => Ok(pdf),
@@ -928,6 +939,7 @@ impl Painter {
         surface: &PdfSurface,
         pages: &[DisplayList],
         metadata: &Metadata,
+        outline: &[crate::OutlineEntry],
     ) -> Result<(), RenderError> {
         surface.set_metadata(PdfMetadata::Creator, "Desk")?;
         for (key, value) in [
@@ -941,13 +953,106 @@ impl Painter {
             }
         }
         let cr = Context::new(surface)?;
+        // The destinations that the links and the outline name, so that a
+        // name with no place is not named.
+        let named: std::collections::HashSet<&str> = pages
+            .iter()
+            .flat_map(|p| &p.destinations)
+            .filter(|(_, (x, y))| x.is_finite() && y.is_finite())
+            .map(|(name, _)| name.as_str())
+            .collect();
+        // A name is placed once, where it first is: cairo keeps the last.
+        let mut placed = std::collections::HashSet::new();
         for page in pages {
             surface.set_size(f64::from(page.width), f64::from(page.height))?;
             self.paint(&cr, page)?;
+            for (name, (x, y)) in &page.destinations {
+                if !(x.is_finite() && y.is_finite()) || !placed.insert(name.as_str()) {
+                    continue;
+                }
+                let attributes = format!("name={} x={x} y={y}", quoted(name));
+                cr.tag_begin("cairo.dest", &attributes);
+                cr.tag_end("cairo.dest");
+            }
+            for ((x, y, w, h), target) in &page.links {
+                if ![x, y, w, h].iter().all(|v| v.is_finite()) || *w <= 0.0 || *h <= 0.0 {
+                    continue;
+                }
+                let goes = match target {
+                    LinkTarget::Uri(uri) => format!("uri={}", quoted(&ascii(uri))),
+                    LinkTarget::Destination(name) if named.contains(name.as_str()) => {
+                        format!("dest={}", quoted(name))
+                    }
+                    LinkTarget::Destination(_) => continue,
+                };
+                cr.tag_begin("Link", &format!("rect=[{x} {y} {w} {h}] {goes}"));
+                cr.tag_end("Link");
+            }
             cr.show_page()?;
+        }
+        // The outline, each entry under the last one of a level above it.
+        let mut parents: Vec<(usize, i32)> = Vec::new();
+        for entry in outline {
+            if !named.contains(entry.destination.as_str()) {
+                continue;
+            }
+            while parents
+                .last()
+                .is_some_and(|&(level, _)| level >= entry.level)
+            {
+                parents.pop();
+            }
+            let parent = parents
+                .last()
+                .map_or(cairo::PDF_OUTLINE_ROOT, |&(_, id)| id);
+            let title: String = entry.title.chars().filter(|c| *c != '\0').collect();
+            let id = surface.add_outline(
+                parent,
+                &title,
+                &format!("dest={}", quoted(&entry.destination)),
+                cairo::PdfOutline::empty(),
+            )?;
+            parents.push((entry.level, id));
         }
         Ok(())
     }
+}
+
+/// An address with its characters beyond ASCII written as the escapes of
+/// their UTF-8 bytes, as the URI of a PDF is ASCII (RFC 3986).
+fn ascii(uri: &str) -> String {
+    let mut out = String::with_capacity(uri.len());
+    for c in uri.chars() {
+        if c.is_ascii() {
+            out.push(c);
+        } else {
+            let mut bytes = [0; 4];
+            for b in c.encode_utf8(&mut bytes).bytes() {
+                out.push_str(&format!("%{b:02X}"));
+            }
+        }
+    }
+    out
+}
+
+/// A string as the attributes of the tags of cairo take it: in single
+/// quotes, with its quotes and backslashes escaped and no NUL, which
+/// cairo cannot take.
+fn quoted(text: &str) -> String {
+    let mut out = String::with_capacity(text.len() + 2);
+    out.push('\'');
+    for c in text.chars() {
+        match c {
+            '\0' => {}
+            '\'' | '\\' => {
+                out.push('\\');
+                out.push(c);
+            }
+            _ => out.push(c),
+        }
+    }
+    out.push('\'');
+    out
 }
 
 fn cairo_glyphs(glyphs: &[crate::display::PlacedGlyph]) -> Vec<cairo::Glyph> {

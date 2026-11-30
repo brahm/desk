@@ -8,9 +8,9 @@
 //! hold other fields; those that begin and end in one paragraph, or in
 //! one link or tracked change of it, become [`Inline::Field`], a link
 //! field becomes a link, and the text of a field that runs over several
-//! paragraphs, as a table of contents does, is kept as text. Text boxes
-//! and shapes are not in the model yet: the text of a text box follows
-//! the paragraph it is anchored in.
+//! paragraphs, as a table of contents does, is kept as text. Shapes and
+//! text boxes (`wps:wsp`) are read with their text; a shape in the text
+//! of another is not, and its text follows the paragraph it is in.
 
 use std::collections::HashMap;
 use std::io::{Cursor, Read};
@@ -68,7 +68,10 @@ pub fn read_docx(bytes: &[u8]) -> Result<WordDocument, OoxmlError> {
         para_ids: HashMap::new(),
         note: false,
         num_ids: HashMap::new(),
+        theme: crate::dml::Theme::default(),
+        in_shape: false,
     };
+    reader.read_theme(&rels)?;
     reader.read_numbering(&rels)?;
     reader.read_styles(&rels)?;
     reader.read_settings(&rels)?;
@@ -297,6 +300,11 @@ struct Reader<'a> {
     note: bool,
     /// The places of the lists from 1, by their `w:numId`.
     num_ids: HashMap<u32, u32>,
+    /// The colors of the theme, which shapes name.
+    theme: crate::dml::Theme,
+    /// Whether the text of a shape is being read: a shape in it is not
+    /// read as one, and its text goes after the paragraph.
+    in_shape: bool,
 }
 
 /// What the runs of a paragraph hold before the fields are put together.
@@ -686,6 +694,18 @@ impl Reader<'_> {
             }
         });
         props
+    }
+
+    /// The colors of the theme, or those of Office without one.
+    fn read_theme(&mut self, rels: &[Rel]) -> Result<(), OoxmlError> {
+        // A theme that does not read is that of Office: it gives only
+        // the colors of shapes.
+        let root = match Self::part_of(rels, "theme") {
+            Some(name) => self.package.xml(&name).ok().flatten(),
+            None => None,
+        };
+        self.theme = crate::dml::Theme::of(root.as_ref());
+        Ok(())
     }
 
     fn read_settings(&mut self, rels: &[Rel]) -> Result<(), OoxmlError> {
@@ -1185,34 +1205,43 @@ impl Reader<'_> {
         flush(&mut content, out);
     }
 
-    /// A picture in the line or anchored, from `w:drawing`. The text of a
-    /// text box goes after the paragraph.
+    /// A picture, a shape or a text box in the line or anchored, from
+    /// `w:drawing`. The text of a shape in the text of another goes after
+    /// the paragraph.
     fn drawing(&mut self, e: &Element, extra: &mut Vec<Block>) -> Option<Drawing> {
         let (inline, anchor) = (e.child("wp:inline"), e.child("wp:anchor"));
         let frame = inline.or(anchor)?;
         let graphic = frame
             .child("a:graphic")
             .and_then(|g| g.child("a:graphicData"));
-        if let Some(text) = graphic
-            .and_then(|g| g.child("wps:wsp"))
-            .and_then(|s| s.child("wps:txbx"))
-            .and_then(|t| t.child("w:txbxContent"))
-        {
-            let blocks = self.blocks(text);
-            extra.extend(blocks);
-            return None;
-        }
-        let blip = graphic
-            .and_then(|g| g.child("pic:pic"))
-            .and_then(|p| p.child("pic:blipFill"))
-            .and_then(|b| b.child("a:blip"))?;
-        let target = blip
-            .attr("r:embed")
-            .and_then(|id| self.rel(id))
-            .filter(|r| !r.external)?
-            .target
-            .clone();
-        let media = self.media(&target)?;
+        let content = if let Some(shape) = graphic.and_then(|g| g.child("wps:wsp")) {
+            if self.in_shape {
+                if let Some(text) = shape
+                    .child("wps:txbx")
+                    .and_then(|t| t.child("w:txbxContent"))
+                {
+                    let blocks = self.blocks(text);
+                    extra.extend(blocks);
+                }
+                return None;
+            }
+            self.in_shape = true;
+            let shape = self.shape(shape);
+            self.in_shape = false;
+            DrawingContent::Shape(Box::new(shape))
+        } else {
+            let blip = graphic
+                .and_then(|g| g.child("pic:pic"))
+                .and_then(|p| p.child("pic:blipFill"))
+                .and_then(|b| b.child("a:blip"))?;
+            let target = blip
+                .attr("r:embed")
+                .and_then(|id| self.rel(id))
+                .filter(|r| !r.external)?
+                .target
+                .clone();
+            DrawingContent::Picture(self.media(&target)?)
+        };
         let extent = frame.child("wp:extent");
         let emu = |name: &str| {
             number::<i64>(extent.and_then(|x| x.attr(name)))
@@ -1310,7 +1339,7 @@ impl Reader<'_> {
             }
         };
         Some(Drawing {
-            media,
+            content,
             size: (emu("cx"), emu("cy")),
             name: doc_pr
                 .and_then(|d| d.attr("name"))
@@ -1322,6 +1351,116 @@ impl Reader<'_> {
                 .to_owned(),
             placement,
         })
+    }
+
+    /// A shape or a text box of Word, `wps:wsp`: its geometry, fill,
+    /// outline and text. A fill or an outline that the shape does not
+    /// give is that of its style, as Word draws it.
+    fn shape(&mut self, e: &Element) -> Shape {
+        let props = e.child("wps:spPr");
+        let style = e.child("wps:style");
+        let xfrm = props.and_then(|p| p.child("a:xfrm"));
+        let on = |name: &str| matches!(xfrm.and_then(|x| x.attr(name)), Some("1" | "true"));
+        // The fill and outline of the style: their color, and for the
+        // outline the width of its place in the theme.
+        let from_style = |name: &str| {
+            style
+                .and_then(|s| s.child(name))
+                .filter(|r| r.attr("idx").is_some_and(|i| i != "0"))
+        };
+        // A fill the shape gives, or that of its style: a solid color,
+        // the first color of a gradient, as Desk fills shapes of Word
+        // with one, and none for a picture or a pattern, which Desk does
+        // not read in shapes.
+        let theme = &self.theme;
+        let fill_of = |e: &Element| -> Option<Option<Rgb>> {
+            let f = e.elements().find(|c| {
+                matches!(
+                    c.name.as_str(),
+                    "a:noFill"
+                        | "a:solidFill"
+                        | "a:gradFill"
+                        | "a:blipFill"
+                        | "a:pattFill"
+                        | "a:grpFill"
+                )
+            })?;
+            Some(match f.name.as_str() {
+                "a:solidFill" => theme.color_in(f),
+                "a:gradFill" => f
+                    .child("a:gsLst")
+                    .and_then(|l| l.child("a:gs"))
+                    .and_then(|g| theme.color_in(g)),
+                _ => None,
+            })
+        };
+        let fill = props
+            .and_then(fill_of)
+            .unwrap_or_else(|| from_style("a:fillRef").and_then(|r| theme.color_in(r)));
+        let ln = props.and_then(|p| p.child("a:ln"));
+        let width = number::<i64>(ln.and_then(|l| l.attr("w")));
+        let line = ln
+            .and_then(fill_of)
+            .unwrap_or_else(|| from_style("a:lnRef").and_then(|r| theme.color_in(r)))
+            .map(|color| {
+                let index = from_style("a:lnRef").and_then(|r| number::<usize>(r.attr("idx")));
+                let width = width.unwrap_or_else(|| theme.line_width(index.unwrap_or(1)));
+                (color, width.clamp(0, 1 << 30))
+            });
+        let preset = props.and_then(|p| p.child("a:prstGeom"));
+        let body = e.child("wps:bodyPr");
+        let inset = |name: &str, default: i64| {
+            number::<i64>(body.and_then(|b| b.attr(name)))
+                .unwrap_or(default)
+                .clamp(0, 1 << 30)
+        };
+        let text = e
+            .child("wps:txbx")
+            .and_then(|t| t.child("w:txbxContent"))
+            .map(|t| self.blocks(t))
+            .unwrap_or_default();
+        Shape {
+            geometry: match preset {
+                Some(g) => g.attr("prst").unwrap_or("rect").to_owned(),
+                None if props.and_then(|p| p.child("a:custGeom")).is_some() => String::new(),
+                None => "rect".to_owned(),
+            },
+            adjust: preset
+                .and_then(|g| g.child("a:avLst"))
+                .into_iter()
+                .flat_map(|l| l.children_named("a:gd"))
+                .filter_map(|gd| {
+                    let name = gd.attr("name")?;
+                    let value = gd.attr("fmla")?.trim().strip_prefix("val ")?;
+                    let value = value.trim().parse::<i64>().ok()?.clamp(-(1 << 30), 1 << 30);
+                    Some((name.to_owned(), value))
+                })
+                .take(8)
+                .collect(),
+            text_box: matches!(
+                e.child("wps:cNvSpPr").and_then(|c| c.attr("txBox")),
+                Some("1" | "true")
+            ),
+            fill,
+            line,
+            rotation: number::<i64>(xfrm.and_then(|x| x.attr("rot")))
+                .unwrap_or(0)
+                .rem_euclid(21_600_000),
+            flip_horizontal: on("flipH"),
+            flip_vertical: on("flipV"),
+            insets: (
+                inset("lIns", DEFAULT_INSETS.0),
+                inset("tIns", DEFAULT_INSETS.1),
+                inset("rIns", DEFAULT_INSETS.2),
+                inset("bIns", DEFAULT_INSETS.3),
+            ),
+            anchor: match body.and_then(|b| b.attr("anchor")) {
+                Some("ctr") => TextAnchor::Middle,
+                Some("b") => TextAnchor::Bottom,
+                _ => TextAnchor::Top,
+            },
+            text,
+        }
     }
 
     /// A picture of the package, read once.

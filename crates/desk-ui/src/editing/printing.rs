@@ -4,12 +4,19 @@
 //! What prints and exports as PDF (W034, W173): the pages of the
 //! document as they are laid out, with the marks of its tracked changes
 //! as the view of markup shows them, and its comments with where their
-//! text is, for the column beside the pages (B-077, EXP-04).
+//! text is, for the column beside the pages (B-077, EXP-04); and the
+//! links of its text, its bookmarks and its table of contents, which the
+//! PDF keeps as links and as its outline (W173).
 
 use desk_model::ChangeKind;
-use desk_render::{MarkKind, Printed, PrintedBar, PrintedComment, PrintedMark};
+use desk_render::{
+    LinkTarget, MarkKind, OutlineEntry, Printed, PrintedBar, PrintedComment, PrintedDestination,
+    PrintedLink, PrintedMark,
+};
 
-use super::TextEditor;
+use super::{Selection, Spot, TextEditor};
+use crate::links::Target;
+use crate::text_nav;
 
 impl TextEditor {
     /// The document laid out on its pages, as they print.
@@ -82,12 +89,212 @@ impl TextEditor {
                 })
             })
             .collect();
+        let (links, destinations, outline) = self.printed_links();
         Printed {
             marks,
             bars,
             comments,
+            links,
+            destinations,
+            outline,
         }
     }
+
+    /// The links of the text of the body, the places they go to, and the
+    /// outline (W173): a link of the text goes to its address, to a
+    /// bookmark or to a page; each entry of a table of contents goes to
+    /// its heading, as in the PDF of Pages, and the entries of the first
+    /// table are the outline.
+    fn printed_links(&self) -> (Vec<PrintedLink>, Vec<PrintedDestination>, Vec<OutlineEntry>) {
+        let state = self.state.borrow();
+        let document = Self::main_document(&state);
+        let layout = Self::main_layout(&state);
+        let body = document.body();
+        let toc = &document.text_settings().toc;
+        let rects = |paragraph: usize, start: usize, end: usize| {
+            text_nav::selection_rects(
+                layout,
+                &Selection {
+                    anchor: Spot::new(paragraph, start),
+                    focus: Spot::new(paragraph, end),
+                },
+            )
+        };
+        // Where a place starts: its first rectangle, or the cursor there
+        // for text with none, as an empty heading.
+        let place = |paragraph: usize, start: usize, end: usize| {
+            rects(paragraph, start, end.max(start + 1))
+                .first()
+                .map(|r| (r.page, (r.x0 as f32, r.y0 as f32)))
+                .or_else(|| {
+                    text_nav::caret(layout, Spot::new(paragraph, start))
+                        .map(|c| (c.page, (c.x as f32, c.top as f32)))
+                })
+        };
+        let (mut links, mut destinations, mut outline) = (Vec::new(), Vec::new(), Vec::new());
+        let mut pages = Vec::new();
+        let mut headings = Vec::new();
+        let mut marked = std::collections::HashSet::new();
+        // Whether the entries read are those of the first table, and
+        // whether that table has ended.
+        let (mut in_table, mut outlined) = (false, false);
+        for (index, paragraph) in body.iter().enumerate() {
+            let mut start = 0;
+            for run in paragraph.runs() {
+                let end = start + run.len();
+                if let Some(link) = run.attrs.link.clone().flatten() {
+                    let target = match Target::parse(&link) {
+                        Target::Bookmark(name) => Some(LinkTarget::Destination(bookmark(&name))),
+                        Target::Page(number) => {
+                            pages.push(number);
+                            Some(LinkTarget::Destination(page(number)))
+                        }
+                        Target::Slide(_) => None,
+                        // A file beside the document, by its path.
+                        Target::Document { .. } if path(&link) => {
+                            Some(LinkTarget::Uri(link.to_string()))
+                        }
+                        _ => outside(&link).then(|| LinkTarget::Uri(link.to_string())),
+                    };
+                    if let Some(target) = target {
+                        links.extend(rects(index, start, end).into_iter().map(|r| PrintedLink {
+                            page: r.page,
+                            rect: (r.x0 as f32, r.y0 as f32, r.x1 as f32, r.y1 as f32),
+                            target: target.clone(),
+                        }));
+                    }
+                }
+                // A bookmark over several runs goes to where it starts.
+                if let Some(name) = run.attrs.bookmark.clone().flatten()
+                    && !marked.contains(&name)
+                    && let Some((page, at)) = place(index, start, end)
+                {
+                    destinations.push(PrintedDestination {
+                        page,
+                        name: bookmark(&name),
+                        at,
+                    });
+                    marked.insert(name);
+                }
+                start = end;
+            }
+            let entry = paragraph.attrs().toc_entry.flatten();
+            let heading = entry.and_then(|e| e.target).and_then(|t| body.index_of(t));
+            if entry.is_none() && in_table {
+                outlined = true;
+                in_table = false;
+            }
+            in_table |= entry.is_some();
+            let Some(heading) = heading else {
+                continue;
+            };
+            let name = format!("h:{heading}");
+            links.extend(
+                rects(index, 0, paragraph.len())
+                    .into_iter()
+                    .map(|r| PrintedLink {
+                        page: r.page,
+                        rect: (r.x0 as f32, r.y0 as f32, r.x1 as f32, r.y1 as f32),
+                        target: LinkTarget::Destination(name.clone()),
+                    }),
+            );
+            headings.push(heading);
+            if !outlined {
+                let level = toc.levels.iter().position(|l| l.entry == paragraph.style());
+                // The text of the entry, without the tab and the page
+                // number that end it when its level shows them, or when
+                // it ends so though restyled.
+                let text = paragraph.text();
+                let numbered = level.is_some_and(|l| toc.levels[l].page_number);
+                let title = match text.rsplit_once('\t') {
+                    Some((title, number))
+                        if numbered
+                            || (!number.is_empty()
+                                && number.len() <= 8
+                                && number.chars().all(|c| c.is_alphanumeric())) =>
+                    {
+                        title
+                    }
+                    _ => text.as_str(),
+                }
+                .trim();
+                if !title.is_empty() {
+                    outline.push(OutlineEntry {
+                        title: title.to_owned(),
+                        level: level.unwrap_or(0),
+                        destination: name,
+                    });
+                }
+            }
+        }
+        headings.sort_unstable();
+        headings.dedup();
+        for heading in headings {
+            let len = body.get(heading).map_or(0, |p| p.len());
+            if let Some((page, at)) = place(heading, 0, len) {
+                destinations.push(PrintedDestination {
+                    page,
+                    name: format!("h:{heading}"),
+                    at,
+                });
+            }
+        }
+        pages.sort_unstable();
+        pages.dedup();
+        for number in pages {
+            if let Some(index) = (number as usize).checked_sub(1)
+                && index < layout.pages.len()
+            {
+                destinations.push(PrintedDestination {
+                    page: index,
+                    name: page(number),
+                    at: (0.0, 0.0),
+                });
+            }
+        }
+        (links, destinations, outline)
+    }
+}
+
+/// The name of the destination of a bookmark.
+fn bookmark(name: &str) -> String {
+    format!("b:{name}")
+}
+
+/// The name of the destination of the top of a page, by its number from 1.
+fn page(number: u32) -> String {
+    format!("p:{number}")
+}
+
+/// The scheme of a link: the text before a colon that comes before any
+/// slash, question mark or number sign; none for a path.
+fn scheme(link: &str) -> Option<&str> {
+    let end = link.find(['/', '?', '#']).unwrap_or(link.len());
+    link[..end].split_once(':').map(|(scheme, _)| scheme)
+}
+
+/// Whether a link is one that a PDF may keep: no spaces or control
+/// characters, which viewers drop and so could read a scheme the checks
+/// did not see.
+fn clean(link: &str) -> bool {
+    !link.is_empty() && !link.chars().any(|c| c.is_whitespace() || c.is_control())
+}
+
+/// Whether a link goes to an address that a PDF may keep as a link: a
+/// web page, an e-mail message, a phone number or a file, never a script.
+fn outside(link: &str) -> bool {
+    clean(link)
+        && scheme(link).is_some_and(|scheme| {
+            ["http", "https", "mailto", "tel", "ftp", "file"]
+                .iter()
+                .any(|s| scheme.eq_ignore_ascii_case(s))
+        })
+}
+
+/// Whether a link to a document is a path from the folder of the
+/// document, or a `file:` address.
+fn path(link: &str) -> bool {
+    clean(link) && scheme(link).is_none_or(|s| s.eq_ignore_ascii_case("file"))
 }
 
 /// The gray of the mark of a cell that several authors changed, as the
@@ -164,5 +371,92 @@ mod tests {
             let (page, rect) = printed.comments[0].rects[0];
             assert_eq!((page, rect), (0, (200.0, 300.0, 300.0, 350.0)));
         });
+    }
+    #[test]
+    fn w173_links_bookmarks_and_the_table_of_contents_go_into_the_pdf() {
+        use desk_model::{Position, TocLevel, TocSettings};
+        crate::with_gtk(|| {
+            let mut document = Document::new_word_processing();
+            document
+                .transact("Setup", |edit| {
+                    let start = edit.document().start();
+                    let at = edit.insert_text(start, "Chapter one")?;
+                    let at = edit.split_paragraph(at)?;
+                    let id = at.paragraph;
+                    edit.insert_text(at, "See the site now")?;
+                    let at = |o| Position::new(id, o);
+                    edit.set_link(at(8), at(12), Some("https://a.b".into()))?;
+                    edit.set_link(at(13), at(16), Some("#See".into()))?;
+                    edit.set_bookmark(at(0), at(3), Some("See".into()))?;
+                    let heading = edit.new_paragraph_style("Heading", start, start, false)?;
+                    let entry = edit.new_paragraph_style("TOC Heading", start, start, false)?;
+                    edit.set_paragraph_style(start, start, heading)?;
+                    let mut settings = edit.document().text_settings().clone();
+                    settings.toc = TocSettings {
+                        levels: vec![TocLevel {
+                            style: heading,
+                            entry,
+                            page_number: true,
+                        }],
+                        page_links: false,
+                    };
+                    edit.set_text_settings(settings)?;
+                    edit.insert_table_of_contents(0, desk_model::TocScope::Document)
+                })
+                .unwrap();
+            let editor = TextEditor::new(&crate::view::DocumentView::new(), document);
+            let printed = editor.printed("Ana", |author, _| author.to_owned());
+            let goes = |target: &LinkTarget| {
+                printed
+                    .links
+                    .iter()
+                    .filter(|l| &l.target == target)
+                    .collect::<Vec<_>>()
+            };
+            let site = goes(&LinkTarget::Uri("https://a.b".into()));
+            assert_eq!(site.len(), 1, "{:?}", printed.links);
+            let (x0, y0, x1, y1) = site[0].rect;
+            assert!(x1 > x0 && y1 > y0);
+            assert_eq!(goes(&LinkTarget::Destination("b:See".into())).len(), 1);
+            // The entry of the table goes to the heading, now after it.
+            let heading = editor
+                .document()
+                .body()
+                .iter()
+                .position(|p| p.text() == "Chapter one")
+                .unwrap();
+            let name = format!("h:{heading}");
+            assert_eq!(goes(&LinkTarget::Destination(name.clone())).len(), 1);
+            let names: Vec<&str> = printed
+                .destinations
+                .iter()
+                .map(|d| d.name.as_str())
+                .collect();
+            assert!(
+                names.contains(&"b:See") && names.contains(&name.as_str()),
+                "{names:?}"
+            );
+            assert_eq!(
+                printed.outline,
+                vec![OutlineEntry {
+                    title: "Chapter one".into(),
+                    level: 0,
+                    destination: name,
+                }]
+            );
+        });
+    }
+
+    #[test]
+    fn w173_only_addresses_that_a_pdf_may_open_are_links() {
+        assert!(outside("https://a.b") && outside("MAILTO:me@a.b") && outside("tel:+55"));
+        assert!(outside("file:///tmp/a.pdf") && !outside("notes/a.pdf"));
+        assert!(path("notes/a.pdf") && path("file:///tmp/a.pdf") && !path("https://a.b/c.pdf"));
+        assert!(!path("a b.pdf") && !outside("www.example.org"));
+        assert!(!outside("javascript:alert(1)") && !outside("data:text/html,x"));
+        assert!(!outside(""));
+        assert!(!outside(" javascript:alert(1)") && !outside("java\tscript:alert(1)"));
+        assert!(!outside("javascript\n:alert(1)") && !outside("a b.pdf"));
+        assert!(path("notes/a:b.pdf"));
     }
 }

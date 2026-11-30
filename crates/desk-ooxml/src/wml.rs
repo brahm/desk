@@ -300,11 +300,11 @@ pub enum BreakKind {
     Page,
 }
 
-/// A picture in the text or floating on the page.
+/// A picture, a shape or a text box, in the text or floating on the page.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Drawing {
-    /// The picture, by its place in [`WordDocument::media`].
-    pub media: usize,
+    /// What it shows.
+    pub content: DrawingContent,
     /// Its size, in EMU.
     pub size: (i64, i64),
     /// Its name.
@@ -314,6 +314,61 @@ pub struct Drawing {
     /// How it is placed: in the line, or floating.
     pub placement: Placement,
 }
+
+/// What a drawing shows.
+#[derive(Clone, Debug, PartialEq)]
+pub enum DrawingContent {
+    /// A picture, by its place in [`WordDocument::media`].
+    Picture(usize),
+    /// A shape of DrawingML or a text box, `wps:wsp` (W170, W172).
+    Shape(Box<Shape>),
+}
+
+/// A shape of Word, or a text box, which is a shape that holds text.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Shape {
+    /// Its preset geometry, as `rect`, `ellipse` or `star5`; empty for a
+    /// geometry of its own (`a:custGeom`), which is not read.
+    pub geometry: String,
+    /// The adjustments of the preset, by name, as `adj` with the inner
+    /// radius of a star or the corners of a rounded rectangle.
+    pub adjust: Vec<(String, i64)>,
+    /// Whether it is a text box (`txBox`) rather than a shape.
+    pub text_box: bool,
+    /// Its solid fill; none when it is not filled.
+    pub fill: Option<Rgb>,
+    /// Its outline: the color and the width in EMU; none without one.
+    pub line: Option<(Rgb, i64)>,
+    /// Its rotation, clockwise, in 60 000ths of a degree.
+    pub rotation: i64,
+    /// Whether it is flipped left to right.
+    pub flip_horizontal: bool,
+    /// Whether it is flipped upside down.
+    pub flip_vertical: bool,
+    /// The room between its edge and its text, in EMU: left, top, right
+    /// and bottom.
+    pub insets: (i64, i64, i64, i64),
+    /// Where its text sits from top to bottom.
+    pub anchor: TextAnchor,
+    /// Its text; empty when it has none.
+    pub text: Vec<Block>,
+}
+
+/// Where the text of a shape sits from top to bottom.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum TextAnchor {
+    /// At the top.
+    #[default]
+    Top,
+    /// In the middle.
+    Middle,
+    /// At the bottom.
+    Bottom,
+}
+
+/// The insets of the text of a shape that Word gives when it names none:
+/// a tenth of an inch at the sides, a twentieth above and below.
+pub const DEFAULT_INSETS: (i64, i64, i64, i64) = (91_440, 45_720, 91_440, 45_720);
 
 /// How a drawing is placed.
 #[derive(Clone, Debug, PartialEq)]

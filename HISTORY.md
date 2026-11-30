@@ -107,6 +107,16 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
   materials, PNG, JPEG or pixels inside the file (#330).
 * Changed: what the validation on the Mac of W5 found, and the checks
   and shadows moved to W6 (#331).
+* Added: the PDF that Desk Writer exports keeps the links of the text,
+  the bookmarks and the table of contents as links, and the table of
+  contents as its outline (#332).
+* Added: Desk Writer opens the shapes and text boxes of Word documents
+  with their text, fill and outline, and Export To > Word writes them as
+  shapes of Word rather than pictures (#332).
+* Added: the pages captured in a Desk Writer document stay with the
+  templates saved from it and the documents made from them (#332).
+* Changed: Writer files (W5) is closed; what it left goes to W6 and to
+  phase 10 (#332).
 * Added: what Pages 15.4 does when it exports, prints, takes a password
   or saves a template, seen on the Mac for the plan of W5 (#287).
 

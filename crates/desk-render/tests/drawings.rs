@@ -26,6 +26,7 @@ fn painted(drawing: &Drawing) -> cairo::ImageSurface {
         width: side,
         height: side,
         items: drawing_items(drawing, (0.0, 0.0, side, side)),
+        ..DisplayList::default()
     };
     let surface = cairo::ImageSurface::create(cairo::Format::ARgb32, SIDE, SIDE).unwrap();
     {

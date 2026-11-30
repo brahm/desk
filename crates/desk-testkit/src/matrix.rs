@@ -247,11 +247,13 @@ mod tests {
                     // The features of Pages 15, and the rows of review (W2),
                     // of structure and of mail merge (W3), of objects and
                     // charts (W4) and of files and print (W5) written again
-                    // from Pages 15.4.
+                    // from Pages 15.4, and Capture Pages (MOD-10), done in W5.
                     assert!(
-                        ["PXV", "REV", "EST", "MAL", "OBJ", "GRF", "EXP", "DOC"]
-                            .iter()
-                            .any(|p| row.id.starts_with(p)),
+                        [
+                            "PXV", "REV", "EST", "MAL", "OBJ", "GRF", "EXP", "DOC", "MOD"
+                        ]
+                        .iter()
+                        .any(|p| row.id.starts_with(p)),
                         "{}",
                         row.id
                     );

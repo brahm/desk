@@ -312,7 +312,10 @@ fn exp_06_an_object_word_cannot_hold_goes_as_its_picture() {
             edit.insert_text(start, "Text")?;
             let object = Object::new(
                 edit.new_id(),
-                ObjectKind::Shape(Shape::Rectangle),
+                // A polygon that Word has no shape for.
+                ObjectKind::Shape(Shape::Polygon(std::sync::Arc::from(
+                    [(0, 0), (10_000, 0), (5_000, 4_000), (0, 10_000)].as_slice(),
+                ))),
                 Frame::from_pt(100.0, 200.0, 50.0, 50.0),
             );
             let id = object.id;

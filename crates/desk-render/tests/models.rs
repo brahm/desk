@@ -27,6 +27,7 @@ fn painted(model: &Model3d, scale: f64) -> cairo::ImageSurface {
             model: model.clone(),
             rect: (0.0, 0.0, side, side),
         }],
+        ..DisplayList::default()
     };
     let pixels = (f64::from(SIDE) * scale) as i32;
     let surface = cairo::ImageSurface::create(cairo::Format::ARgb32, pixels, pixels).unwrap();
