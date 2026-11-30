@@ -4060,6 +4060,34 @@ paragraph, and objects on a second page.
   AppleWorks, which belong to phase 10. Moved to W6 during the phase:
   B-094 to B-098.
 
+### 30 November: phase W6 starts, with its plan
+
+- The owner asked for the next phase. W5 was closed on the dashboard
+  with #332, and W6, Writer finish, the last phase of Writer, started.
+- The first pull request of W6 is its plan,
+  [docs/phases/W6.md](phases/W6.md): 3 rows (W071, right-to-left and
+  vertical text with the phonetic guide; W139, right-to-left tables;
+  W163, the screen reader), the parity rows of Help, right to left and
+  translation, and 15 backlog items moved to it from W1, RV and W5, in
+  12 steps. The roadmap counted 1 row and 2 days and is corrected to 3
+  rows and 5 days, as the backlog that came to W6 is larger than the
+  phase.
+- *Decided by the owner (D-034):* Claude translates Writer into all 47
+  languages of `po/LANGUAGES.md` in this phase, with a note asking
+  native speakers to review them, rather than waiting for volunteers or
+  starting with a few. *Why:* the policy says an app is translated once
+  it has all its features, which Writer reaches in W6, and translations
+  in Hebrew and Persian are also what tests the mirrored interface.
+  *Consequence:* step 8 writes 47 catalogues of about 2,200 strings;
+  their quality is that of a machine until people review them.
+- *What reading the rows showed:* Parley already orders bidirectional
+  runs inside a line, so right to left starts from the paragraph; the
+  fields that the reader of the current `.pages` left (B-092, B-093,
+  B-097, B-098) can come from documents saved by the project on the
+  Mac, which D-011 allows; B-095 waits for a look at what Pages 15.4
+  does with the camera and lights of a model.
+- *How the Mac is used:* one session at the start and one at the end.
+
 ## Decisions, with their reasons and consequences
 
 Ids `D-nnn` and `R-nnn` are those of [decisions.md](decisions.md).
@@ -4515,8 +4543,8 @@ day after six batches, and W2 resumed. W2 ended on 26 November, and
 the owner started W3, Writer structure and templates, the same day.
 W3 ended on 27 November, and W4, Writer objects and charts of 15,
 started the same day. W4 ended on 28 November, and W5, Writer files,
-started the same day. W5 ended on 30 November; W6, the last phase of
-Writer, waits for the owner to start it. The three
+started the same day. W5 ended on 30 November, and W6, the last phase
+of Writer, started the same day. The three
 apps can advance side by side: six phases of Writer, five of Tables, five
 of Slides, and a last phase across the apps before version 1.0.
 
