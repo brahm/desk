@@ -1072,6 +1072,8 @@ impl<'a> Converter<'a> {
         layout.margin_left = Some(twips(i64::from(left)));
         layout.margin_right = Some(twips(i64::from(right)));
         layout.mirrored = Some(word.settings.mirror_margins);
+        // Vertical text (W071).
+        layout.writing_mode = first.vertical.then(|| "tb-rl".to_owned());
         // The margin of ODF is above the header, and the body below it.
         if headers_on {
             layout.margin_top = Some(twips(header.min(top)));

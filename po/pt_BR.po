@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Desk\n"
 "Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
-"POT-Creation-Date: 2026-11-30 22:26+0000\n"
+"POT-Creation-Date: 2026-11-30 23:19+0000\n"
 "PO-Revision-Date: 2026-11-02 00:54+0000\n"
 "Last-Translator: Desk contributors\n"
 "Language-Team: Brazilian Portuguese\n"
@@ -173,7 +173,7 @@ msgstr "Documento inteiro"
 #: crates/desk-ui/src/auto_numbers.rs:91
 #: crates/desk-ui/src/comments_page.rs:606
 #: crates/desk-ui/src/custom_format.rs:270
-#: crates/desk-ui/src/custom_format.rs:304 crates/desk-ui/src/editing.rs:4942
+#: crates/desk-ui/src/custom_format.rs:304 crates/desk-ui/src/editing.rs:4949
 #: crates/desk-ui/src/equation_editor.rs:122 crates/desk-ui/src/export.rs:175
 #: crates/desk-ui/src/export.rs:314 crates/desk-ui/src/export.rs:547
 #: crates/desk-ui/src/export.rs:786 crates/desk-ui/src/language_region.rs:215
@@ -1558,12 +1558,12 @@ msgstr[0] "{n} página"
 msgstr[1] "{n} páginas"
 
 #: crates/desk-ui/src/document_controls.rs:134
-#: crates/desk-ui/src/layout_pane.rs:242 crates/desk-ui/src/links_pane.rs:87
+#: crates/desk-ui/src/layout_pane.rs:249 crates/desk-ui/src/links_pane.rs:87
 msgid "Page"
 msgstr "Página"
 
 #: crates/desk-ui/src/document_controls.rs:135
-#: crates/desk-ui/src/formatting.rs:514 crates/desk-ui/src/layout_pane.rs:349
+#: crates/desk-ui/src/formatting.rs:514 crates/desk-ui/src/layout_pane.rs:357
 #: crates/desk-ui/src/links_pane.rs:612
 msgid "Section"
 msgstr "Seção"
@@ -1943,15 +1943,15 @@ msgstr "Redefinir estilo a partir da seleção"
 msgid "Delete Style"
 msgstr "Excluir estilo"
 
-#: crates/desk-ui/src/editing.rs:4939
+#: crates/desk-ui/src/editing.rs:4946
 msgid "Open This Link?"
 msgstr "Abrir este link?"
 
-#: crates/desk-ui/src/editing.rs:4943 crates/desk-ui/src/password.rs:73
+#: crates/desk-ui/src/editing.rs:4950 crates/desk-ui/src/password.rs:73
 msgid "_Open"
 msgstr "_Abrir"
 
-#: crates/desk-ui/src/editing.rs:4948
+#: crates/desk-ui/src/editing.rs:4955
 msgid ""
 "{link}\n"
 "\n"
@@ -1965,19 +1965,19 @@ msgstr ""
 "antes a cada vez ou nunca abri-los. Links para outros documentos sempre "
 "abrem. Você pode mudar isso nas Preferências."
 
-#: crates/desk-ui/src/editing.rs:4950
+#: crates/desk-ui/src/editing.rs:4957
 msgid "Open Links to the Web?"
 msgstr "Abrir links para a web?"
 
-#: crates/desk-ui/src/editing.rs:4951
+#: crates/desk-ui/src/editing.rs:4958
 msgid "_Never Open"
 msgstr "_Nunca abrir"
 
-#: crates/desk-ui/src/editing.rs:4952
+#: crates/desk-ui/src/editing.rs:4959
 msgid "_Ask First"
 msgstr "_Perguntar antes"
 
-#: crates/desk-ui/src/editing.rs:4953
+#: crates/desk-ui/src/editing.rs:4960
 msgid "Open at _Once"
 msgstr "Abrir na _hora"
 
@@ -3258,7 +3258,7 @@ msgstr ""
 "Texto que corre de página em página; desativado, um documento de layout de "
 "página"
 
-#: crates/desk-ui/src/formatting.rs:370 crates/desk-ui/src/layout_pane.rs:275
+#: crates/desk-ui/src/formatting.rs:370 crates/desk-ui/src/layout_pane.rs:283
 msgid "Layout"
 msgstr "Layout"
 
@@ -3699,163 +3699,167 @@ msgstr "JIS B5"
 msgid "Other Size"
 msgstr "Outro tamanho"
 
-#: crates/desk-ui/src/layout_pane.rs:234
+#: crates/desk-ui/src/layout_pane.rs:236
 msgid "Paper"
 msgstr "Papel"
 
-#: crates/desk-ui/src/layout_pane.rs:237
+#: crates/desk-ui/src/layout_pane.rs:239
 msgid "Landscape"
 msgstr "Paisagem"
 
-#: crates/desk-ui/src/layout_pane.rs:238
+#: crates/desk-ui/src/layout_pane.rs:243
+msgid "Vertical Text"
+msgstr "Texto vertical"
+
+#: crates/desk-ui/src/layout_pane.rs:245
 msgid "Top Margin"
 msgstr "Margem superior"
 
-#: crates/desk-ui/src/layout_pane.rs:239
+#: crates/desk-ui/src/layout_pane.rs:246
 msgid "Bottom Margin"
 msgstr "Margem inferior"
 
-#: crates/desk-ui/src/layout_pane.rs:240 crates/desk-ui/src/layout_pane.rs:607
+#: crates/desk-ui/src/layout_pane.rs:247 crates/desk-ui/src/layout_pane.rs:621
 msgid "Left Page Margin"
 msgstr "Margem esquerda da página"
 
-#: crates/desk-ui/src/layout_pane.rs:241 crates/desk-ui/src/layout_pane.rs:607
+#: crates/desk-ui/src/layout_pane.rs:248 crates/desk-ui/src/layout_pane.rs:621
 msgid "Right Page Margin"
 msgstr "Margem direita da página"
 
-#: crates/desk-ui/src/layout_pane.rs:248 crates/desk-ui/src/objects_pane.rs:306
-#: crates/desk-ui/src/ruler.rs:586 crates/desk-ui/src/ruler.rs:608
+#: crates/desk-ui/src/layout_pane.rs:256 crates/desk-ui/src/objects_pane.rs:306
+#: crates/desk-ui/src/ruler.rs:589 crates/desk-ui/src/ruler.rs:611
 #: crates/desk-ui/src/table_pane.rs:287
 #: crates/desk-ui/src/tables/inspector.rs:180
 #: crates/desk-ui/src/undo_names.rs:24
 msgid "Columns"
 msgstr "Colunas"
 
-#: crates/desk-ui/src/layout_pane.rs:249
+#: crates/desk-ui/src/layout_pane.rs:257
 msgid "Gap Between Columns"
 msgstr "Medianiz entre colunas"
 
-#: crates/desk-ui/src/layout_pane.rs:251
+#: crates/desk-ui/src/layout_pane.rs:259
 msgid "Equal Column Width"
 msgstr "Colunas de largura igual"
 
-#: crates/desk-ui/src/layout_pane.rs:255
+#: crates/desk-ui/src/layout_pane.rs:263
 msgid "Column Widths"
 msgstr "Larguras das colunas"
 
-#: crates/desk-ui/src/layout_pane.rs:261
+#: crates/desk-ui/src/layout_pane.rs:269
 msgid "Column {n}"
 msgstr "Coluna {n}"
 
-#: crates/desk-ui/src/layout_pane.rs:265
+#: crates/desk-ui/src/layout_pane.rs:273
 msgid "Gap After Column {n}"
 msgstr "Medianiz após a coluna {n}"
 
-#: crates/desk-ui/src/layout_pane.rs:270
+#: crates/desk-ui/src/layout_pane.rs:278
 msgid "Before Layout"
 msgstr "Antes do layout"
 
-#: crates/desk-ui/src/layout_pane.rs:271
+#: crates/desk-ui/src/layout_pane.rs:279
 msgid "After Layout"
 msgstr "Depois do layout"
 
-#: crates/desk-ui/src/layout_pane.rs:272
+#: crates/desk-ui/src/layout_pane.rs:280
 msgid "Left Margin"
 msgstr "Margem esquerda"
 
-#: crates/desk-ui/src/layout_pane.rs:273
+#: crates/desk-ui/src/layout_pane.rs:281
 msgid "Right Margin"
 msgstr "Margem direita"
 
-#: crates/desk-ui/src/layout_pane.rs:276
+#: crates/desk-ui/src/layout_pane.rs:284
 msgid "The columns and margins of the layout at the cursor"
 msgstr "As colunas e as margens do layout no cursor"
 
-#: crates/desk-ui/src/layout_pane.rs:286
+#: crates/desk-ui/src/layout_pane.rs:294
 msgid "Section Starts On"
 msgstr "A seção começa em"
 
-#: crates/desk-ui/src/layout_pane.rs:288
+#: crates/desk-ui/src/layout_pane.rs:296
 msgid "Any Page"
 msgstr "Qualquer página"
 
-#: crates/desk-ui/src/layout_pane.rs:289
+#: crates/desk-ui/src/layout_pane.rs:297
 msgid "Left Page"
 msgstr "Página da esquerda"
 
-#: crates/desk-ui/src/layout_pane.rs:290
+#: crates/desk-ui/src/layout_pane.rs:298
 msgid "Right Page"
 msgstr "Página da direita"
 
-#: crates/desk-ui/src/layout_pane.rs:294
+#: crates/desk-ui/src/layout_pane.rs:302
 msgid "Continue Page Numbers"
 msgstr "Continuar a numeração"
 
-#: crates/desk-ui/src/layout_pane.rs:295
+#: crates/desk-ui/src/layout_pane.rs:303
 msgid "From the section before"
 msgstr "Da seção anterior"
 
-#: crates/desk-ui/src/layout_pane.rs:297
+#: crates/desk-ui/src/layout_pane.rs:305
 msgid "Start Page Numbers At"
 msgstr "Começar a numeração em"
 
-#: crates/desk-ui/src/layout_pane.rs:299
+#: crates/desk-ui/src/layout_pane.rs:307
 msgid "Page Number Format"
 msgstr "Formato da numeração de páginas"
 
-#: crates/desk-ui/src/layout_pane.rs:309
+#: crates/desk-ui/src/layout_pane.rs:317
 msgid "Hide on First Page"
 msgstr "Ocultar na primeira página"
 
-#: crates/desk-ui/src/layout_pane.rs:310
+#: crates/desk-ui/src/layout_pane.rs:318
 msgid "No header and footer on the first page of the section"
 msgstr "Sem cabeçalho e rodapé na primeira página da seção"
 
-#: crates/desk-ui/src/layout_pane.rs:313
+#: crates/desk-ui/src/layout_pane.rs:321
 msgid "Different First Page"
 msgstr "Primeira página diferente"
 
-#: crates/desk-ui/src/layout_pane.rs:314
+#: crates/desk-ui/src/layout_pane.rs:322
 msgid "With a header and footer of its own"
 msgstr "Com cabeçalho e rodapé próprios"
 
-#: crates/desk-ui/src/layout_pane.rs:317
+#: crates/desk-ui/src/layout_pane.rs:325
 msgid "Different Left and Right Pages"
 msgstr "Páginas da esquerda e da direita diferentes"
 
-#: crates/desk-ui/src/layout_pane.rs:318
+#: crates/desk-ui/src/layout_pane.rs:326
 msgid "Left pages have a header and footer of their own"
 msgstr "As páginas da esquerda têm cabeçalho e rodapé próprios"
 
-#: crates/desk-ui/src/layout_pane.rs:321
+#: crates/desk-ui/src/layout_pane.rs:329
 msgid "Use Previous Headers and Footers"
 msgstr "Usar cabeçalhos e rodapés anteriores"
 
-#: crates/desk-ui/src/layout_pane.rs:322
+#: crates/desk-ui/src/layout_pane.rs:330
 msgid "Those of the section before, rather than its own"
 msgstr "Os da seção anterior, em vez dos próprios"
 
-#: crates/desk-ui/src/layout_pane.rs:335
+#: crates/desk-ui/src/layout_pane.rs:343
 msgid "No Fill"
 msgstr "Sem Preenchimento"
 
-#: crates/desk-ui/src/layout_pane.rs:340
+#: crates/desk-ui/src/layout_pane.rs:348
 msgid "New Section"
 msgstr "Nova seção"
 
-#: crates/desk-ui/src/layout_pane.rs:341
+#: crates/desk-ui/src/layout_pane.rs:349
 msgid "A section break at the cursor"
 msgstr "Uma quebra de seção no cursor"
 
-#: crates/desk-ui/src/layout_pane.rs:344
+#: crates/desk-ui/src/layout_pane.rs:352
 msgid "Create"
 msgstr "Criar"
 
-#: crates/desk-ui/src/layout_pane.rs:605
+#: crates/desk-ui/src/layout_pane.rs:619
 msgid "Inside Margin"
 msgstr "Margem interna"
 
-#: crates/desk-ui/src/layout_pane.rs:605
+#: crates/desk-ui/src/layout_pane.rs:619
 msgid "Outside Margin"
 msgstr "Margem externa"
 
@@ -5594,17 +5598,17 @@ msgstr "Régua vertical"
 msgid "Ruler"
 msgstr "Régua"
 
-#: crates/desk-ui/src/ruler.rs:520 crates/desk-ui/src/ruler.rs:530
-#: crates/desk-ui/src/ruler.rs:653 crates/desk-ui/src/tab_stops.rs:344
+#: crates/desk-ui/src/ruler.rs:523 crates/desk-ui/src/ruler.rs:533
+#: crates/desk-ui/src/ruler.rs:656 crates/desk-ui/src/tab_stops.rs:344
 msgid "Tab Stops"
 msgstr "Tabulações"
 
-#: crates/desk-ui/src/ruler.rs:533 crates/desk-ui/src/ruler.rs:549
-#: crates/desk-ui/src/ruler.rs:615
+#: crates/desk-ui/src/ruler.rs:536 crates/desk-ui/src/ruler.rs:552
+#: crates/desk-ui/src/ruler.rs:618
 msgid "Indent"
 msgstr "Recuo"
 
-#: crates/desk-ui/src/ruler.rs:562
+#: crates/desk-ui/src/ruler.rs:565
 msgid "Margins"
 msgstr "Margens"
 

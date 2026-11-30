@@ -4360,6 +4360,13 @@ impl TextEditor {
             (!shift && !selection.is_empty()).then_some(if forward { end } else { start })
         };
         let alt = modifiers.contains(gdk::ModifierType::ALT_MASK);
+        // In vertical text, Down and Up go along the line, which the page
+        // laid out has across, and Left goes to the next line (W071).
+        let key = if layout.setup.turns_text() {
+            vertical_arrow(key)
+        } else {
+            key
+        };
         match key {
             // In a list, Alt+Shift+Right and Alt+Shift+Left change the
             // level of the item alone, as Option-Tab does in Pages:
@@ -5178,6 +5185,23 @@ fn cjk_run(text: &str, offset: usize) -> Option<std::ops::Range<usize>> {
         .find(|(_, c)| script(*c) != Some(kind))
         .map_or(text.len(), |(i, _)| offset + i);
     (start < end).then_some(start..end)
+}
+
+/// The arrow key that does on the page laid out what an arrow does on the
+/// paper of vertical text, which is that page turned a quarter turn
+/// clockwise (W071).
+fn vertical_arrow(key: gdk::Key) -> gdk::Key {
+    match key {
+        gdk::Key::Down => gdk::Key::Right,
+        gdk::Key::KP_Down => gdk::Key::KP_Right,
+        gdk::Key::Up => gdk::Key::Left,
+        gdk::Key::KP_Up => gdk::Key::KP_Left,
+        gdk::Key::Left => gdk::Key::Down,
+        gdk::Key::KP_Left => gdk::Key::KP_Down,
+        gdk::Key::Right => gdk::Key::Up,
+        gdk::Key::KP_Right => gdk::Key::KP_Up,
+        key => key,
+    }
 }
 
 /// Whether the paragraph at a spot of the body reads from right to left

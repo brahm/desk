@@ -71,6 +71,8 @@ pub fn outline_document(document: &Document, options: OutlineOptions) -> Documen
     page.margin_bottom = Length::from_pt(height - bottom);
     // The pages of a page layout document have no outline.
     page.layout_pages = None;
+    // Its text runs across the page, not down (W071).
+    page.vertical = false;
     apply(&mut outline, Op::SetPageSetup { page });
 
     // The level of the topic each paragraph is under, from 0, and the

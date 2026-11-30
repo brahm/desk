@@ -1184,6 +1184,7 @@ fn page_layout(styles: &Element) -> Option<PageLayout> {
         columns: p.child(STYLE, "columns").and_then(columns),
         header: header_footer_style(layout, "header-style", "margin-bottom"),
         footer: header_footer_style(layout, "footer-style", "margin-top"),
+        writing_mode: p.attr(STYLE, "writing-mode").map(str::to_owned),
     })
 }
 

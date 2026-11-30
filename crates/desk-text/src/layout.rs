@@ -243,6 +243,9 @@ pub struct TextSystem {
     /// How each character of each font kerns with a space after it, in
     /// ems.
     space_kerns: HashMap<(Arc<str>, u16, bool, char), f32>,
+    /// Whether text is laid out for vertical lines, with the vertical
+    /// forms of the font (W071).
+    vertical: bool,
 }
 
 impl Default for TextSystem {
@@ -327,11 +330,20 @@ impl TextSystem {
             unit_metrics: HashMap::new(),
             digit_widths: HashMap::new(),
             space_kerns: HashMap::new(),
+            vertical: false,
         };
         for data in crate::fonts::BUNDLED {
             system.add_fonts(data.to_vec());
         }
         system
+    }
+
+    /// Lays out text from now on for vertical lines, or not, and gives
+    /// back whether it did before (W071). Vertical lines take the forms of
+    /// the font that stand upright in them: the punctuation of Chinese
+    /// and Japanese, the small kana, the long vowel mark.
+    pub fn set_vertical(&mut self, vertical: bool) -> bool {
+        std::mem::replace(&mut self.vertical, vertical)
     }
 
     /// Adds the fonts of a font file to those that lay out text, as if
@@ -451,7 +463,7 @@ impl TextSystem {
         } else {
             parley::BaseDirection::Ltr
         });
-        for property in properties(&formats[0], &families[0], false) {
+        for property in properties(&formats[0], &families[0], false, self.vertical) {
             builder.push_default(property);
         }
         builder.push_default(StyleProperty::Brush(0));
@@ -463,7 +475,12 @@ impl TextSystem {
                 continue;
             }
             let index = range.format as usize;
-            for property in properties(&formats[index], &families[index], range.small_caps) {
+            for property in properties(
+                &formats[index],
+                &families[index],
+                range.small_caps,
+                self.vertical,
+            ) {
                 builder.push(property, range.range.clone());
             }
             builder.push(StyleProperty::Brush(range.format), range.range.clone());
@@ -2087,6 +2104,7 @@ fn properties<'a>(
     format: &'a CharFormat,
     family: &'a str,
     small_caps: bool,
+    vertical: bool,
 ) -> Vec<StyleProperty<'a, u32>> {
     let mut size = format.font_size.to_pt() as f32;
     let raise = format.baseline_shift.to_pt() as f32;
@@ -2115,7 +2133,7 @@ fn properties<'a>(
         properties.push(StyleProperty::LetterSpacing(spacing * size));
     }
     properties.push(StyleProperty::FontFeatures(parley::FontFeatures::Source(
-        font_features(format, pages.is_some()).into(),
+        font_features(format, pages.is_some(), vertical).into(),
     )));
     if format.language.tag() != "und"
         && let Ok(language) = Language::parse(format.language.tag())
@@ -2128,9 +2146,13 @@ fn properties<'a>(
 /// The features of the font for a format, in the syntax of CSS
 /// `font-feature-settings` (FMT-08, FMT-09). In the fonts of Pages, the
 /// default ligatures are made with the text (DOC-05), and the font makes
-/// none of its own.
-fn font_features(format: &CharFormat, pages: bool) -> String {
+/// none of its own. Vertical lines take the vertical forms of the font
+/// (W071).
+fn font_features(format: &CharFormat, pages: bool, vertical: bool) -> String {
     let mut features: Vec<String> = Vec::new();
+    if vertical {
+        features.push("\"vert\" 1".into());
+    }
     if pages || format.ligatures == Ligatures::None {
         features.push("\"liga\" 0".into());
         features.push("\"clig\" 0".into());
@@ -2684,6 +2706,16 @@ fn char_glyph(font: &FontData, size: f32, c: char) -> Option<(u32, f32)> {
 #[cfg(test)]
 mod letters_tests {
     use super::*;
+
+    #[test]
+    fn w071_vertical_lines_take_the_vertical_forms_of_the_font() {
+        let format = CharFormat::default();
+        assert!(font_features(&format, false, true).contains("\"vert\" 1"));
+        assert!(!font_features(&format, false, false).contains("vert"));
+        let mut system = TextSystem::new();
+        assert!(!system.set_vertical(true));
+        assert!(system.set_vertical(false));
+    }
 
     #[test]
     fn ligatures_are_their_letters_in_the_text_of_a_run() {

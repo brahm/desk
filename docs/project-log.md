@@ -4132,6 +4132,20 @@ paragraph, and objects on a second page.
   proposes readings from a dictionary of macOS that GNOME lacks, so in
   Desk the reading is typed. Step 5 was split: vertical text, which
   turns the line of the layout, is step 5b.
+- *Vertical text (step 5b):* Vertical Text in the Document tab, under
+  Landscape, lays the text out on the page turned a quarter turn and
+  draws it turned back, so lines run from top to bottom and from the
+  right of the page to the left. Kanji and kana stand upright with the
+  vertical forms of the font for their punctuation; Latin letters and
+  digits turn with the line, as Pages draws them. The cursor, the
+  selection, clicks and the arrow keys follow the turned text. ODF keeps
+  it as `style:writing-mode="tb-rl"` on the page layout, Word as
+  `w:textDirection`, EPUB as `writing-mode: vertical-rl`.
+- *Moved to X1 (B-100):* objects that stay upright in vertical text,
+  numbers set across the line (tate-chu-yoko), the indents of vertical
+  text on the vertical ruler, and Screen View of vertical text. *Why:*
+  each needs a layout of its own beyond turning the page, and the text
+  itself comes first.
 
 ## Decisions, with their reasons and consequences
 

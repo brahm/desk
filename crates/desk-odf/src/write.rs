@@ -1322,6 +1322,7 @@ fn write_page_layout(
     }
     // How the numbers of its pages are written (W094).
     w.attr_opt("style:num-format", num_format);
+    w.attr_opt("style:writing-mode", page.writing_mode.as_deref());
     if let Some(columns) = &page.columns {
         write_columns(w, columns);
     }

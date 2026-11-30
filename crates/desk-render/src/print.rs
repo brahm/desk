@@ -395,6 +395,7 @@ fn beside_comments(
             items: sheet,
             links,
             destinations,
+            vertical: false,
         });
     }
     if sheets.is_empty() {
@@ -404,6 +405,7 @@ fn beside_comments(
             items,
             links,
             destinations,
+            vertical: false,
         });
     }
     sheets

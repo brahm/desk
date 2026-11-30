@@ -22,6 +22,9 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
   right, kept in ODF, Word and EPUB (#337).
 * Added: The phonetic guide (ruby) and emphasis marks of Chinese,
   Japanese and Korean text, kept in ODF, Word and EPUB (#338).
+* Added: Vertical text, from top to bottom and right to left, with
+  upright Chinese, Japanese and Korean letters, kept in ODF, Word and
+  EPUB (#PR).
 
 * Added: The plan of phase W5 of Desk Writer, its files: opening Word
   and current Pages documents and LibreOffice ODT in full, exporting

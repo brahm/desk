@@ -38,6 +38,7 @@ mod input;
 mod layout;
 mod space;
 mod tabs;
+mod vertical;
 
 pub use fonts::{FontChoice, FontMatch, PagesFont};
 pub use input::{FieldValues, ParagraphText, SMALL_CAPS_SCALE, Screen};
@@ -47,3 +48,4 @@ pub use layout::{
 };
 pub use parley::FontData;
 pub use space::{Column, LineSpace};
+pub use vertical::upright_in_vertical;

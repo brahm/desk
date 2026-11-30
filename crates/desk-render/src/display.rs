@@ -487,6 +487,11 @@ pub struct DisplayList {
     /// The places on the page that links of the PDF and its outline go
     /// to, by name, each at its left and top.
     pub destinations: Vec<(String, (f32, f32))>,
+    /// Whether its text runs from top to bottom: the page was laid out
+    /// turned, and its items are turned back onto the paper (W071). The
+    /// marks of the editor, laid on the page as the text is, turn with
+    /// it.
+    pub vertical: bool,
 }
 
 /// Where a link of a PDF goes (W173).
@@ -566,7 +571,36 @@ impl DisplayList {
         {
             list.items.push(object_item(object));
         }
+        if layout.setup.turns_text() {
+            list.turn();
+        }
         list
+    }
+
+    /// Turns a page laid out for vertical text a quarter turn clockwise
+    /// onto its paper: the lines laid out from left to right run from top
+    /// to bottom, and from the right of the paper to the left. The letters
+    /// of Chinese, Japanese and Korean stand upright in them; the others
+    /// turn with the line (W071).
+    fn turn(&mut self) {
+        let paper_width = self.height;
+        let items = std::mem::take(&mut self.items)
+            .into_iter()
+            .flat_map(upright_glyphs)
+            .collect();
+        self.items = vec![Item::Group {
+            transform: [0.0, 1.0, -1.0, 0.0, paper_width, 0.0],
+            opacity: 1.0,
+            items,
+        }];
+        for ((x, y, width, height), _) in &mut self.links {
+            (*x, *y, *width, *height) = (paper_width - *y - *height, *x, *height, *width);
+        }
+        for (_, (x, y)) in &mut self.destinations {
+            (*x, *y) = (paper_width - *y, *x);
+        }
+        (self.width, self.height) = (self.height, self.width);
+        self.vertical = true;
     }
 
     /// The items of lines placed on the page: their backgrounds, glyphs,
@@ -799,6 +833,118 @@ impl DisplayList {
             .map(|page| Self::from_page(layout, page))
             .collect()
     }
+}
+
+/// How far the middle of the em box of an upright letter is above the
+/// baseline, in ems: the ideographic em box runs from 0.12 em below the
+/// baseline to 0.88 em above it (W071).
+const EM_BOX_MIDDLE: f32 = 0.38;
+
+/// Clusters of glyphs that stand or turn alike: whether they stand, their
+/// bytes in the text, their glyphs and the clusters themselves.
+type Part = (
+    bool,
+    std::ops::Range<usize>,
+    std::ops::Range<usize>,
+    Vec<(u32, u32)>,
+);
+
+/// The glyphs of an item of a page of vertical text, the upright ones
+/// apart: each stands in its em box, turned a quarter turn
+/// counterclockwise against the page, which turns clockwise (W071).
+fn upright_glyphs(item: Item) -> Vec<Item> {
+    let Item::Glyphs {
+        font,
+        size,
+        color,
+        glyphs,
+        text,
+        clusters,
+        outline,
+        paint,
+    } = item
+    else {
+        return vec![item];
+    };
+    let upright_cluster = |start: usize| {
+        text.get(start..)
+            .and_then(|t| t.chars().next())
+            .is_some_and(desk_text::upright_in_vertical)
+    };
+    let mut parts: Vec<Part> = Vec::new();
+    let (mut byte, mut glyph) = (0usize, 0usize);
+    for &(bytes, count) in &clusters {
+        let upright = upright_cluster(byte);
+        let (bytes, count) = (bytes as usize, count as usize);
+        match parts.last_mut() {
+            Some((u, b, g, c)) if *u == upright => {
+                b.end = byte + bytes;
+                g.end = glyph + count;
+                c.push((bytes as u32, count as u32));
+            }
+            _ => parts.push((
+                upright,
+                byte..byte + bytes,
+                glyph..glyph + count,
+                vec![(bytes as u32, count as u32)],
+            )),
+        }
+        byte += bytes;
+        glyph += count;
+    }
+    if parts.iter().all(|(upright, ..)| !upright) || glyph != glyphs.len() {
+        return vec![Item::Glyphs {
+            font,
+            size,
+            color,
+            glyphs,
+            text,
+            clusters,
+            outline,
+            paint,
+        }];
+    }
+    parts
+        .into_iter()
+        .map(|(upright, bytes, range, clusters)| {
+            let mut placed = glyphs.get(range).unwrap_or_default().to_vec();
+            let part = text.get(bytes).unwrap_or_default().to_owned();
+            if !upright {
+                return Item::Glyphs {
+                    font: font.clone(),
+                    size,
+                    color,
+                    glyphs: placed,
+                    text: part,
+                    clusters,
+                    outline,
+                    paint: paint.clone(),
+                };
+            }
+            // Turned by (x, y) -> (y, -x): each glyph is placed where that
+            // puts the middle of its em box on the middle of its cell, a
+            // full-width cell of one em.
+            for g in &mut placed {
+                let middle = (g.x + 0.5 * size, g.y - EM_BOX_MIDDLE * size);
+                g.x = -middle.1 - 0.5 * size;
+                g.y = middle.0 + EM_BOX_MIDDLE * size;
+            }
+            Item::Group {
+                transform: [0.0, -1.0, 1.0, 0.0, 0.0, 0.0],
+                opacity: 1.0,
+                items: vec![Item::Glyphs {
+                    font: font.clone(),
+                    size,
+                    color,
+                    glyphs: placed,
+                    text: part,
+                    clusters,
+                    outline,
+                    paint: paint.clone(),
+                }],
+            }
+        })
+        .collect()
 }
 
 impl DisplayList {

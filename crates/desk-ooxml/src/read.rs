@@ -897,6 +897,12 @@ impl Reader<'_> {
             _ => SectionStart::NextPage,
         };
         s.title_page = on(e, "w:titlePg").unwrap_or(false);
+        // Lines from top to bottom, as transitional and strict name them
+        // (W071).
+        s.vertical = matches!(
+            e.val("w:textDirection"),
+            Some("tbRl" | "tbRlV" | "rl" | "rlV")
+        );
         if let Some(n) = e.child("w:pgNumType") {
             s.first_number = number(n.attr("w:start"));
             s.number_format = num_format(n.attr("w:fmt"));

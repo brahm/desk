@@ -1045,6 +1045,9 @@ pub struct PageLayout {
     pub header: Option<HeaderFooterStyle>,
     /// `style:footer-style`, when the pages have a footer.
     pub footer: Option<HeaderFooterStyle>,
+    /// `style:writing-mode`: `tb-rl` for text that runs from top to
+    /// bottom, its lines from right to left (W071).
+    pub writing_mode: Option<String>,
 }
 
 /// A paragraph or heading of the body.

@@ -161,7 +161,10 @@ impl Ruler {
             let mut state = self.state.borrow_mut();
             state.setup = setup;
             state.layout = layout;
-            state.format = Some(format.clone());
+            // The indents and tabs of vertical text run down the page,
+            // which the horizontal ruler does not measure: it shows the
+            // paper and its margins (W071).
+            state.format = (!setup.turns_text()).then(|| format.clone());
         }
         self.area.queue_draw();
     }
@@ -174,7 +177,7 @@ impl Ruler {
     /// Where a distance from the left edge of the page is on the ruler.
     fn to_pixels(&self, points: f64) -> Option<f64> {
         let page = self.page();
-        let (x, y) = self.view.to_visible(page, points, points)?;
+        let (x, y) = self.view.paper_to_visible(page, points, points)?;
         Some(if self.vertical { y } else { x })
     }
 

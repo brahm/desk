@@ -286,6 +286,10 @@ pub struct PageSetup {
     /// word processing document. A page layout document has no body text:
     /// its text is in text boxes, and all its objects float on its pages.
     pub layout_pages: Option<u32>,
+    /// Whether the text runs from top to bottom, its lines from the right
+    /// of the page to the left, as Chinese, Japanese and Korean are
+    /// written (W071).
+    pub vertical: bool,
 }
 
 impl PageSetup {
@@ -333,6 +337,7 @@ impl PageSetup {
             header_margin: Self::DEFAULT_HEADER_MARGIN,
             footer_margin: Self::DEFAULT_HEADER_MARGIN,
             layout_pages: None,
+            vertical: false,
         }
     }
 
@@ -368,6 +373,32 @@ impl PageSetup {
             margin_bottom: self.margin_right,
             margin_left: self.margin_bottom,
             margin_right: self.margin_top,
+            ..*self
+        }
+    }
+
+    /// Whether the text of the body runs from top to bottom: a page layout
+    /// document, whose text is in text boxes, has none (W071).
+    pub fn turns_text(&self) -> bool {
+        self.vertical && !self.is_page_layout()
+    }
+
+    /// The page that the text is laid out on: the paper itself, or for
+    /// vertical text the paper turned a quarter turn counterclockwise, so
+    /// that lines laid out from left to right and from top to bottom,
+    /// turned back clockwise, run from top to bottom and from right to
+    /// left (W071). Its top margin is the right one of the paper.
+    pub fn text_frame(&self) -> Self {
+        if !self.turns_text() {
+            return *self;
+        }
+        Self {
+            width: self.height,
+            height: self.width,
+            margin_top: self.margin_right,
+            margin_bottom: self.margin_left,
+            margin_left: self.margin_top,
+            margin_right: self.margin_bottom,
             ..*self
         }
     }
