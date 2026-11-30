@@ -612,7 +612,23 @@ impl DocumentView {
             })?
             .0;
         let rect = rects[index];
-        Some((index, (x - rect.x) / scale, (y - rect.y) / scale))
+        let (px, py) = ((x - rect.x) / scale, (y - rect.y) / scale);
+        // A page of vertical text is laid out turned: the point on the
+        // page it was laid out on (W071).
+        Some(match self.turned_width(index) {
+            Some(paper) => (index, py, paper - px),
+            None => (index, px, py),
+        })
+    }
+
+    /// The width of the paper of a page of vertical text, which is laid
+    /// out turned a quarter turn counterclockwise and drawn turned back,
+    /// or none for a page whose text runs across (W071). Points on such a
+    /// page, given and taken by the view, are on the page laid out.
+    fn turned_width(&self, page: usize) -> Option<f64> {
+        let state = self.state.borrow();
+        let list = state.pages.get(page)?;
+        list.vertical.then_some(f64::from(list.width))
     }
 
     /// The page in the middle of the part of the view in sight.
@@ -640,7 +656,59 @@ impl DocumentView {
         let (rects, _, _) = self.layout(f64::from(self.area.width()));
         let rect = rects.get(page)?;
         let scale = self.zoom() * PIXELS_PER_POINT;
+        let (x, y) = match self.turned_width(page) {
+            Some(paper) => (paper - y, x),
+            None => (x, y),
+        };
         Some((rect.x + x * scale, rect.y + y * scale))
+    }
+
+    /// The rectangle of the area that a rectangle of a page covers, from
+    /// its corners `(x0, y0)` and `(x1, y1)`: its left, top, width and
+    /// height, at least a pixel each way. A rectangle of a page of
+    /// vertical text turns with it (W071).
+    pub fn to_area_rect(
+        &self,
+        page: usize,
+        (x0, y0): (f64, f64),
+        (x1, y1): (f64, f64),
+    ) -> Option<(f64, f64, f64, f64)> {
+        let (ax, ay) = self.to_area(page, x0, y0)?;
+        let (bx, by) = self.to_area(page, x1, y1)?;
+        let (left, top) = (ax.min(bx), ay.min(by));
+        Some((
+            left,
+            top,
+            (ax.max(bx) - left).max(1.0),
+            (ay.max(by) - top).max(1.0),
+        ))
+    }
+
+    /// The point of a page under a point of the area, in points, wherever
+    /// the point is, on the page or off it: the inverse of
+    /// [`Self::to_area`] (W071).
+    pub fn from_area(&self, page: usize, x: f64, y: f64) -> Option<(f64, f64)> {
+        let (rects, _, _) = self.layout(f64::from(self.area.width()));
+        let rect = rects.get(page)?;
+        let scale = self.zoom() * PIXELS_PER_POINT;
+        let (px, py) = ((x - rect.x) / scale, (y - rect.y) / scale);
+        Some(match self.turned_width(page) {
+            Some(paper) => (py, paper - px),
+            None => (px, py),
+        })
+    }
+
+    /// Where a point of the paper of a page falls in the part of the view
+    /// in sight, in pixels from its top left corner: the paper as it is,
+    /// even where vertical text is laid out turned on it (W071).
+    pub fn paper_to_visible(&self, page: usize, x: f64, y: f64) -> Option<(f64, f64)> {
+        let (rects, _, _) = self.layout(f64::from(self.area.width()));
+        let rect = rects.get(page)?;
+        let scale = self.zoom() * PIXELS_PER_POINT;
+        Some((
+            rect.x + x * scale - self.scrolled.hadjustment().value(),
+            rect.y + y * scale - self.scrolled.vadjustment().value(),
+        ))
     }
 
     /// Where a point of a page falls in the part of the view in sight, in
@@ -1031,7 +1099,17 @@ impl DocumentView {
                     }
                     cr.restore().ok();
                 }
+                // The marks of a page of vertical text are laid on the
+                // page laid out, and turn with it (W071).
+                cr.save().ok();
+                if pages_vertical(&state, index) {
+                    let paper = f64::from(state.pages[index].width);
+                    cr.translate(rect.x + paper * scale, rect.y);
+                    cr.rotate(std::f64::consts::FRAC_PI_2);
+                    cr.translate(-rect.x, -rect.y);
+                }
                 draw_marks(cr, &state, index, rect, scale, area.has_focus());
+                cr.restore().ok();
             }
         });
         // Only the pages in sight are drawn, so scrolling draws again.
@@ -1137,6 +1215,11 @@ impl Clone for WeakView {
 /// around the pages but never the pages themselves.
 fn adw_is_dark(_widget: &gtk::DrawingArea) -> bool {
     adw::StyleManager::default().is_dark()
+}
+
+/// Whether a page shows vertical text (W071).
+fn pages_vertical(state: &State, page: usize) -> bool {
+    state.pages.get(page).is_some_and(|p| p.vertical)
 }
 
 /// The selection and the cursor on a page.

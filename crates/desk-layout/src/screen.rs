@@ -167,6 +167,8 @@ fn screen_document_with(document: &Document, width: f64, zoom: f64, fits: &Fits)
     let column = width - 2.0 * side;
     page.width = Length::from_pt(width);
     page.height = Length::from_pt(FLOW_HEIGHT);
+    // Its text runs across the page, not down (W071).
+    page.vertical = false;
     let margin = Length::from_pt(SCREEN_MARGIN);
     page.margin_top = margin;
     page.margin_bottom = margin;

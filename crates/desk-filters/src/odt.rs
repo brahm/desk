@@ -1784,6 +1784,11 @@ fn import_text(source: &odf::TextDocument) -> Result<Document, FilterError> {
     set(&mut setup.margin_left, page.margin_left);
     set(&mut setup.margin_right, page.margin_right);
     setup.facing_pages = page.mirrored == Some(true);
+    // Text from top to bottom, whichever way its lines go (W071).
+    setup.vertical = page
+        .writing_mode
+        .as_deref()
+        .is_some_and(|m| m.starts_with("tb"));
     // The margin of ODF is above the header, and the body starts below
     // it (EST-12).
     let master = &source.master;
@@ -5071,6 +5076,8 @@ pub fn export(document: &Document) -> odf::TextDocument {
         columns: None,
         header: None,
         footer: None,
+        // Vertical text (W071).
+        writing_mode: page.vertical.then(|| "tb-rl".to_owned()),
     };
     // The margin of ODF is above the header, whose height takes the rest
     // of the margin of the body (EST-12).

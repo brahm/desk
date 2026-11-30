@@ -577,11 +577,10 @@ impl TextEditor {
         let Some(drag) = self.state.borrow().marquee.clone() else {
             return false;
         };
-        let Some((ox, oy)) = self.view.to_area(drag.page, 0.0, 0.0) else {
+        let Some((px, py)) = self.view.from_area(drag.page, x, y) else {
             return true;
         };
-        let scale = self.view.scale();
-        let to = (((x - ox) / scale) as f32, ((y - oy) / scale) as f32);
+        let to = (px as f32, py as f32);
         let (x0, x1) = (drag.start.0.min(to.0), drag.start.0.max(to.0));
         let (y0, y1) = (drag.start.1.min(to.1), drag.start.1.max(to.1));
         let mut ids = drag.before.clone();

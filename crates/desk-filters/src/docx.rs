@@ -1670,6 +1670,7 @@ fn section(exporter: &mut Exporter, at: &SectionStartAt, first: bool) -> w::Sect
             None
         },
         number_format: num_format(at.section.number_format),
+        vertical: setup.turns_text(),
     };
     // A layout in the same section keeps the headers of the section, as
     // Word keeps those of the section before when it names none.

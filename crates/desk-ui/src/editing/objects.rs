@@ -2374,10 +2374,10 @@ impl TextEditor {
         };
         // The point on the page the drag started on, and the page under
         // the pointer, where a moved object fixed on a page goes.
-        let Some((ox, oy)) = self.view.to_area(drag.page, 0.0, 0.0) else {
+        let Some((px, py)) = self.view.from_area(drag.page, x, y) else {
             return;
         };
-        let point = (((x - ox) / scale) as f32, ((y - oy) / scale) as f32);
+        let point = (px as f32, py as f32);
         let under = self.view.page_at(x, y);
         let (sx, sy) = drag.start;
         let mut guides = Vec::new();

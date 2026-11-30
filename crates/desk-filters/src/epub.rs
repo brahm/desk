@@ -661,6 +661,13 @@ impl<'a> Book<'a> {
              .label { display: inline-block; min-width: 1.5em; text-indent: 0; }\n\
              aside.notes { border-top: 1px solid #999; margin-top: 1em; font-size: 0.9em; }\n",
         );
+        // Vertical text: lines from top to bottom, from the right (W071).
+        if self.document.page_setup().turns_text() {
+            css.push_str(
+                "html { writing-mode: vertical-rl; -webkit-writing-mode: vertical-rl; \
+                 -epub-writing-mode: vertical-rl; }\n",
+            );
+        }
         let mut classes: Vec<(StyleId, String)> =
             self.classes.iter().map(|(s, c)| (*s, c.clone())).collect();
         classes.sort_by(|a, b| a.1.cmp(&b.1));
@@ -1455,7 +1462,13 @@ impl<'a> Book<'a> {
             }
             opf.push_str("/>\n");
         }
-        opf.push_str("</manifest>\n<spine>\n");
+        // A book of vertical text goes from page to page from right to
+        // left (W071).
+        opf.push_str(if self.document.page_setup().turns_text() {
+            "</manifest>\n<spine page-progression-direction=\"rtl\">\n"
+        } else {
+            "</manifest>\n<spine>\n"
+        });
         for (item, id) in items.iter().zip(&ids) {
             if item.spine {
                 let _ = writeln!(opf, "<itemref idref=\"{id}\"/>");

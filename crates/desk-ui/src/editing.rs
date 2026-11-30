@@ -1041,17 +1041,12 @@ impl TextEditor {
         let chooser = gtk::EmojiChooser::new();
         chooser.set_parent(area);
         if let Some(caret) = caret
-            && let Some((x, y)) = self.view.to_area(caret.page, caret.x, caret.top)
+            && let Some((x, y, w, h)) =
+                self.view
+                    .to_area_rect(caret.page, (caret.x, caret.top), (caret.x, caret.bottom))
         {
-            let bottom = self
-                .view
-                .to_area(caret.page, caret.x, caret.bottom)
-                .map_or(y + 1.0, |(_, b)| b);
             chooser.set_pointing_to(Some(&gdk::Rectangle::new(
-                x as i32,
-                y as i32,
-                1,
-                (bottom - y).max(1.0) as i32,
+                x as i32, y as i32, w as i32, h as i32,
             )));
         }
         let weak = self.downgrade();
@@ -4307,16 +4302,12 @@ impl TextEditor {
         let body_only = self.is_page_layout() && self.story().is_none();
         if let Some(caret) = caret.filter(|_| !self.has_selected_objects() && !body_only) {
             self.view.scroll_to(&caret);
-            if let Some((x, y)) = self.view.to_area(caret.page, caret.x, caret.top) {
-                let (_, bottom) = self
-                    .view
-                    .to_area(caret.page, caret.x, caret.bottom)
-                    .unwrap_or((x, y));
+            if let Some((x, y, w, h)) =
+                self.view
+                    .to_area_rect(caret.page, (caret.x, caret.top), (caret.x, caret.bottom))
+            {
                 self.im.set_cursor_location(&gdk::Rectangle::new(
-                    x as i32,
-                    y as i32,
-                    1,
-                    (bottom - y).max(1.0) as i32,
+                    x as i32, y as i32, w as i32, h as i32,
                 ));
             }
         }
@@ -4360,6 +4351,13 @@ impl TextEditor {
             (!shift && !selection.is_empty()).then_some(if forward { end } else { start })
         };
         let alt = modifiers.contains(gdk::ModifierType::ALT_MASK);
+        // In vertical text, Down and Up go along the line, which the page
+        // laid out has across, and Left goes to the next line (W071).
+        let key = if layout.setup.turns_text() {
+            vertical_arrow(key)
+        } else {
+            key
+        };
         match key {
             // In a list, Alt+Shift+Right and Alt+Shift+Left change the
             // level of the item alone, as Option-Tab does in Pages:
@@ -4779,7 +4777,7 @@ impl TextEditor {
             };
             let copying = cell_drag::copying(gesture.current_event_state());
             if this.drag_cells(dx, dy, copying)
-                || this.drag_slider(x + dx)
+                || this.drag_slider(x + dx, y + dy)
                 || this.drag_model(x + dx, y + dy)
                 || this.drag_alpha(dx, dy)
                 || this.drag_drawing(dx, dy)
@@ -5178,6 +5176,23 @@ fn cjk_run(text: &str, offset: usize) -> Option<std::ops::Range<usize>> {
         .find(|(_, c)| script(*c) != Some(kind))
         .map_or(text.len(), |(i, _)| offset + i);
     (start < end).then_some(start..end)
+}
+
+/// The arrow key that does on the page laid out what an arrow does on the
+/// paper of vertical text, which is that page turned a quarter turn
+/// clockwise (W071).
+fn vertical_arrow(key: gdk::Key) -> gdk::Key {
+    match key {
+        gdk::Key::Down => gdk::Key::Right,
+        gdk::Key::KP_Down => gdk::Key::KP_Right,
+        gdk::Key::Up => gdk::Key::Left,
+        gdk::Key::KP_Up => gdk::Key::KP_Left,
+        gdk::Key::Left => gdk::Key::Down,
+        gdk::Key::KP_Left => gdk::Key::KP_Down,
+        gdk::Key::Right => gdk::Key::Up,
+        gdk::Key::KP_Right => gdk::Key::KP_Up,
+        key => key,
+    }
 }
 
 /// Whether the paragraph at a spot of the body reads from right to left

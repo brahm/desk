@@ -517,6 +517,9 @@ fn section_props(x: &mut Xml, s: &Section, part: &mut Part) {
     if s.title_page {
         x.empty("w:titlePg", &[]);
     }
+    if s.vertical {
+        x.val("w:textDirection", "tbRl");
+    }
     x.close("w:sectPr");
 }
 

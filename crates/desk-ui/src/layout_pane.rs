@@ -180,6 +180,8 @@ pub struct LayoutGroups {
     page_group: compact::Group,
     paper: compact::ComboRow,
     landscape: compact::SwitchRow,
+    /// Whether the text runs from top to bottom (W071).
+    vertical: compact::SwitchRow,
     margin_top: compact::SpinRow,
     margin_bottom: compact::SpinRow,
     margin_left: compact::SpinRow,
@@ -235,6 +237,11 @@ impl LayoutGroups {
             .model(&string_list(paper_names()))
             .build();
         let landscape = compact::SwitchRow::builder().title(tr("Landscape")).build();
+        // Under the orientation, as Pages has it in the Document tab: lines
+        // from top to bottom, from the right of the page (W071).
+        let vertical = compact::SwitchRow::builder()
+            .title(tr("Vertical Text"))
+            .build();
         let margin_top = spin(tr("Top Margin"), 0.0, 1.0);
         let margin_bottom = spin(tr("Bottom Margin"), 0.0, 1.0);
         let margin_left = spin(tr("Left Page Margin"), 0.0, 1.0);
@@ -245,6 +252,7 @@ impl LayoutGroups {
         }
         page_group.add(&paper);
         page_group.add(&landscape);
+        page_group.add(&vertical);
         let columns = spin(tr("Columns"), 1.0, MAX_COLUMNS as f64);
         let gap = spin(tr("Gap Between Columns"), 0.0, 1.0);
         let equal = compact::SwitchRow::builder()
@@ -364,6 +372,7 @@ impl LayoutGroups {
             page_group,
             paper,
             landscape,
+            vertical,
             margin_top,
             margin_bottom,
             margin_left,
@@ -423,14 +432,16 @@ impl LayoutGroups {
                 this.page_changed();
             }
         });
-        let weak = Rc::downgrade(self);
-        self.landscape.connect_active_notify(move |_| {
-            if let Some(this) = weak.upgrade()
-                && !this.updating.get()
-            {
-                this.page_changed();
-            }
-        });
+        for row in [&self.landscape, &self.vertical] {
+            let weak = Rc::downgrade(self);
+            row.connect_active_notify(move |_| {
+                if let Some(this) = weak.upgrade()
+                    && !this.updating.get()
+                {
+                    this.page_changed();
+                }
+            });
+        }
         for row in [
             &self.columns,
             &self.gap,
@@ -600,6 +611,9 @@ impl LayoutGroups {
         if self.landscape.is_active() != setup.is_landscape() {
             self.landscape.set_active(setup.is_landscape());
         }
+        if self.vertical.is_active() != setup.vertical {
+            self.vertical.set_active(setup.vertical);
+        }
         // With facing pages, the left margin is the inside one.
         let (left, right) = if setup.facing_pages {
             (tr("Inside Margin"), tr("Outside Margin"))
@@ -704,6 +718,7 @@ impl LayoutGroups {
             margin_bottom: length(&self.margin_bottom),
             margin_left: length(&self.margin_left),
             margin_right: length(&self.margin_right),
+            vertical: self.vertical.is_active(),
             ..shown
         };
         if self.landscape.is_active() != setup.is_landscape() {

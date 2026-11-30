@@ -220,10 +220,17 @@ impl DocumentLayout {
 /// pages: the body is laid out once to know them and again with them
 /// (EST-27). Notes numbered again on each page need the same.
 pub fn paginate(document: &Document, system: &mut TextSystem) -> DocumentLayout {
+    // Vertical text is laid out on the page turned, with the upright forms
+    // of its letters (W071).
+    crate::with_vertical(document, system, |system| paginate_frame(document, system))
+}
+
+/// [`paginate`], on the page the text is laid out on.
+fn paginate_frame(document: &Document, system: &mut TextSystem) -> DocumentLayout {
     // Every layout of the document, with its tables, shares one budget.
     let _work = desk_model::table::share_work();
     let settings = document.text_settings();
-    let setup = *document.page_setup();
+    let setup = document.page_setup().text_frame();
     let sum = settings.spacing == ParagraphSpacing::Sum;
     let plan = crate::notes::NotePlan::new(document);
     let labels = plan.labels(document, None);
@@ -523,6 +530,21 @@ pub fn margin_lines_split(
     split: bool,
     system: &mut TextSystem,
 ) -> Vec<PlacedLine> {
+    crate::with_vertical(document, system, |system| {
+        margin_field_lines(document, layout, index, place, paragraphs, split, system)
+    })
+}
+
+/// [`margin_lines_split`], with the text system as the document needs it.
+fn margin_field_lines(
+    document: &Document,
+    layout: &DocumentLayout,
+    index: usize,
+    place: MarginPlace,
+    paragraphs: &[Paragraph],
+    split: bool,
+    system: &mut TextSystem,
+) -> Vec<PlacedLine> {
     let kind = place.kind;
     let setup = layout.setup;
     let height = setup.height.to_pt() as f32;
@@ -595,7 +617,7 @@ pub(crate) struct MarginRoom {
 impl MarginRoom {
     /// The room of the headers and footers of a document, for its body.
     pub fn new(document: &Document, system: &mut TextSystem) -> Self {
-        let setup = *document.page_setup();
+        let setup = document.page_setup().text_frame();
         let mut keys = Vec::with_capacity(document.body().len());
         let mut current = None;
         for paragraph in document.body().iter() {

@@ -236,12 +236,12 @@ impl TextEditor {
     /// The guide at a point of the area, or none off the pages.
     fn guide_at(&self, vertical: bool, x: f64, y: f64) -> Option<FixedGuide> {
         let (page, px, py) = self.view.page_at(x, y)?;
-        let (top_x, top_y) = self.view.to_area(page, 0.0, 0.0)?;
-        let scale = self.view.scale();
-        let setup = *Self::main_document(&self.state.borrow()).page_setup();
+        // On the page as it is laid out, turned for vertical text (W071).
+        let setup = Self::main_document(&self.state.borrow())
+            .page_setup()
+            .text_frame();
         let (width, height) = (setup.width.to_pt(), setup.height.to_pt());
-        let on =
-            x >= top_x && y >= top_y && x <= top_x + width * scale && y <= top_y + height * scale;
+        let on = (0.0..=width).contains(&px) && (0.0..=height).contains(&py);
         on.then(|| FixedGuide {
             page: Some(page as u32),
             vertical,

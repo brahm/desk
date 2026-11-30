@@ -1883,6 +1883,8 @@ pub fn import_logged(source: &iwork::PagesDocument) -> Result<(Document, ImportL
             // A document without body text is laid out page by page
             // (INT-03).
             layout_pages: (!source.has_body).then_some(source.pages.max(1)),
+            // Where Pages '09 keeps vertical text is not known (W071).
+            vertical: false,
         },
     })?;
     // Whether Pages hyphenates and forms ligatures at all, from the

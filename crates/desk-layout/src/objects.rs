@@ -141,7 +141,9 @@ pub fn caption_lines(
         return Vec::new();
     };
     Arc::make_mut(captions).get_mut(title).paragraphs = paragraphs.into();
-    lay_out_captions(document, &mut placed, system);
+    crate::with_vertical(document, system, |system| {
+        lay_out_captions(document, &mut placed, system);
+    });
     if title { placed.title } else { placed.caption }
 }
 
@@ -1371,6 +1373,18 @@ fn box_room(placed: &PlacedObject) -> BoxRoom {
 /// each line goes in the next column, or the next box, when it does not
 /// fit, and the last column of the last box takes what is left (OBJ-13).
 pub fn flow_text_boxes(
+    document: &Document,
+    boxes: &[&PlacedObject],
+    paragraphs: &[desk_model::Paragraph],
+    system: &mut TextSystem,
+) -> Vec<Vec<PlacedLine>> {
+    crate::with_vertical(document, system, |system| {
+        flow_boxes(document, boxes, paragraphs, system)
+    })
+}
+
+/// [`flow_text_boxes`], with the text system as the document needs it.
+fn flow_boxes(
     document: &Document,
     boxes: &[&PlacedObject],
     paragraphs: &[desk_model::Paragraph],

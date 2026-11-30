@@ -788,6 +788,9 @@ pub struct Section {
     pub first_number: Option<u32>,
     /// How its page numbers are written.
     pub number_format: NumFormat,
+    /// Whether its text runs from top to bottom, its lines from right to
+    /// left: `w:textDirection` of `tbRl` (W071).
+    pub vertical: bool,
 }
 
 impl Default for Section {
@@ -804,6 +807,7 @@ impl Default for Section {
             footers: Vec::new(),
             first_number: None,
             number_format: NumFormat::Decimal,
+            vertical: false,
         }
     }
 }

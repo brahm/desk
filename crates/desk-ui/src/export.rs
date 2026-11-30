@@ -816,6 +816,12 @@ pub fn print(
     operation.set_embed_page_setup(true);
     let layout = editor.printed_layout();
     let (width, height) = (layout.setup.width.to_pt(), layout.setup.height.to_pt());
+    // Vertical text is laid out on the paper turned (W071).
+    let (width, height) = if layout.setup.turns_text() {
+        (height, width)
+    } else {
+        (width, height)
+    };
     let setup = gtk::PageSetup::new();
     let paper = gtk::PaperSize::new_custom(
         "desk-document",
