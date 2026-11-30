@@ -667,8 +667,13 @@ impl TextSystem {
             let mut label_format = text.formats()[label.format as usize].clone();
             // Pages spaces no letters of a label apart (step 19o of W1).
             label_format.tracking = 0;
+            // The label reads as its item does: "1." is ".1" from right
+            // to left (W071).
             let label_text = ParagraphText::from_runs(
-                desk_model::ParaFormat::default(),
+                desk_model::ParaFormat {
+                    direction: format.direction,
+                    ..desk_model::ParaFormat::default()
+                },
                 label_format.clone(),
                 [(label.text.as_str(), label_format.clone())],
             );

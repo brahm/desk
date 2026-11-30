@@ -2833,8 +2833,17 @@ impl TextEditor {
         let found = {
             let state = self.state.borrow();
             let document = state.editor.document();
+            // From right to left, deeper levels are further left (W071).
+            let rtl = document.body().get(drag.paragraph).is_some_and(|p| {
+                document
+                    .styles()
+                    .resolve_paragraph(p.style(), p.attrs())
+                    .direction
+                    .is_rtl()
+            });
+            let sideways = if rtl { drag.from - px } else { px - drag.from };
             text_nav::list_drop_at(&state.layout, page, py).map(|drop| {
-                let wanted = i32::from(drag.level) + ((px - drag.from) / STEP).round() as i32;
+                let wanted = i32::from(drag.level) + (sideways / STEP).round() as i32;
                 let level =
                     text_nav::list_drop_level(document, drag.paragraph, drop.before, wanted);
                 let indent = |level: u8| {
@@ -2848,6 +2857,7 @@ impl TextEditor {
                     f64::from(i32::from(level) - i32::from(drag.level)) * STEP,
                     |(to, from)| to - from,
                 );
+                let shift = if rtl { -shift } else { shift };
                 (drop, level, drop.left + drag.label + shift)
             })
         };
@@ -4294,7 +4304,11 @@ impl TextEditor {
                     && shift
                     && !control
                     && self.change_list_level(
-                        if matches!(key, gdk::Key::Left | gdk::Key::KP_Left) {
+                        // Toward the text: from right to left, Left goes
+                        // deeper (W071).
+                        if matches!(key, gdk::Key::Left | gdk::Key::KP_Left)
+                            != rtl_at(&document, focus)
+                        {
                             -1
                         } else {
                             1
@@ -4305,7 +4319,7 @@ impl TextEditor {
                 // The arrows go the way the paragraph reads: from right to
                 // left, Left goes on through the text (W071).
                 let right = matches!(key, gdk::Key::Right | gdk::Key::KP_Right);
-                let forward = right != self.format().paragraph.direction.is_rtl();
+                let forward = right != rtl_at(&document, focus);
                 let spot = collapse(forward).unwrap_or_else(|| {
                     if control {
                         text_nav::move_word(&document, focus, forward)
@@ -5063,6 +5077,18 @@ async fn read_bounded(
 /// from the preferences, at the local time (W148).
 fn signer() -> desk_model::Signer {
     desk_model::Signer::new(|| (crate::comments_page::author(), crate::comments_page::now()))
+}
+
+/// Whether the paragraph at a spot of the body reads from right to left
+/// (W071).
+fn rtl_at(document: &desk_model::Document, spot: Spot) -> bool {
+    document.body().get(spot.paragraph).is_some_and(|p| {
+        document
+            .styles()
+            .resolve_paragraph(p.style(), p.attrs())
+            .direction
+            .is_rtl()
+    })
 }
 
 #[cfg(test)]
