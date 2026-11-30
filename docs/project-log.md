@@ -4001,6 +4001,9 @@ paragraph, and objects on a second page.
 - Then Text Wrap Automatic (B-085): seen on the Mac, Pages 15.4 puts
   the text beside an object up to a third of the column wide and above
   and below a wider one; kept as the dynamic wrap of ODF.
+- Then minor steps and Label Angle of the axes (B-087): the value axes
+  take how many minor gridlines go between two major ones, and every
+  axis an angle for its labels, which make room for them as they turn.
 
 ## Decisions, with their reasons and consequences
 

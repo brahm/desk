@@ -1146,17 +1146,101 @@ fn symbol(cx: &mut Ctx<'_>, kind: Symbol, x: f32, y: f32, size: f32, color: Colo
     );
 }
 
-/// Value axis labels and gridlines; returns the width the labels take.
-fn axis_label_width(cx: &Ctx<'_>, axis: &ValueAxis, range: &Range) -> f32 {
+/// The room the labels of a value axis take from the plot on a side of
+/// it, written at their angle (B-087).
+fn axis_label_width(cx: &Ctx<'_>, axis: &ValueAxis, range: &Range, side: Side) -> f32 {
     if !axis.labels {
         return 0.0;
     }
-    range
+    let texts: Vec<String> = range
         .ticks()
         .iter()
-        .map(|v| cx.width_in(ChartPart::ValueAxis, &axis_text(cx, axis, *v), cx.size))
-        .fold(0.0, f32::max)
-        + 4.0
+        .map(|v| axis_text(cx, axis, *v))
+        .collect();
+    label_room(cx, ChartPart::ValueAxis, &texts, axis.label_angle, side)
+}
+
+/// The values between two ticks of an axis where its minor gridlines go,
+/// so many between each two (B-087); none on a logarithmic scale.
+fn minor_values(r: &Range, steps: u8) -> Vec<f64> {
+    if r.log {
+        return Vec::new();
+    }
+    let n = steps.clamp(1, 9);
+    r.ticks()
+        .windows(2)
+        .flat_map(|t| (1..=n).map(move |k| t[0] + (t[1] - t[0]) * f64::from(k) / f64::from(n + 1)))
+        .collect()
+}
+
+/// Which side of the plot labels of an axis go on.
+#[derive(Clone, Copy, PartialEq)]
+enum Side {
+    Below,
+    Left,
+    Right,
+}
+
+/// The angle labels are written at, in degrees from -90 to 90 (B-087).
+fn label_angle(angle: i16) -> f32 {
+    f32::from(angle.clamp(-90, 90))
+}
+
+/// How much room labels of an axis take out from the plot, across the
+/// axis, written at an angle (B-087): their height below it, their width
+/// beside it.
+fn label_room(cx: &Ctx<'_>, part: ChartPart, texts: &[String], angle: i16, side: Side) -> f32 {
+    let s = cx.scaled(part, cx.size);
+    let a = label_angle(angle).to_radians();
+    let widest = texts
+        .iter()
+        .map(|t| cx.width_in(part, t, cx.size))
+        .fold(0.0, f32::max);
+    match side {
+        Side::Below if a == 0.0 => s * 1.3,
+        Side::Below => widest * a.sin().abs() + s * a.cos().abs() + 6.0,
+        _ if a == 0.0 => widest + 4.0,
+        _ => widest * a.cos().abs() + s * a.sin().abs() + 6.0,
+    }
+}
+
+/// A label of an axis at a point of it, written at an angle (B-087):
+/// level labels sit centred below it or ended beside it, as before; a
+/// turned label ends at the point, with its middle on it.
+#[allow(clippy::too_many_arguments)]
+fn axis_label(
+    cx: &mut Ctx<'_>,
+    part: ChartPart,
+    at: (f32, f32),
+    side: Side,
+    text: String,
+    angle: i16,
+) {
+    let size = cx.size;
+    let s = cx.scaled(part, size);
+    let deg = label_angle(angle);
+    let (x, y, align) = match side {
+        Side::Below if deg == 0.0 => (at.0, at.1 + s * 1.1, Align::Middle),
+        Side::Left if deg == 0.0 => (at.0 - 4.0, at.1 + s * 0.35, Align::End),
+        Side::Right if deg == 0.0 => (at.0 + 4.0, at.1 + s * 0.35, Align::Start),
+        _ => {
+            // The baseline sits off the middle of the letters by a third
+            // of their size, across the line they are written along.
+            let a = deg.to_radians();
+            let (tx, ty) = match side {
+                Side::Below => (at.0, at.1 + 4.0),
+                Side::Left => (at.0 - 4.0, at.1),
+                Side::Right => (at.0 + 4.0, at.1),
+            };
+            let align = match side {
+                Side::Below if deg < 0.0 => Align::Start,
+                Side::Right => Align::Start,
+                _ => Align::End,
+            };
+            (tx + s * 0.35 * a.sin(), ty + s * 0.35 * a.cos(), align)
+        }
+    };
+    cx.text_in(part, x, y, text, size, align, deg, false);
 }
 
 fn axis_text(cx: &Ctx<'_>, axis: &ValueAxis, v: f64) -> String {
@@ -1262,7 +1346,7 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
         }
     }
     if let (Some(r2), true) = (&r2, two_axes) {
-        let lw = axis_label_width(cx, &chart.value_axis2, r2);
+        let lw = axis_label_width(cx, &chart.value_axis2, r2, Side::Right);
         w -= lw;
         if let Some(t) = &chart.value_axis2.title {
             cx.text_in(
@@ -1278,27 +1362,39 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
             w -= v_line;
         }
     }
-    let value_label_w = axis_label_width(cx, &chart.value_axis, &r1);
-    let cat_label_w = if chart.category_axis.labels {
-        cat_labels
-            .iter()
-            .map(|t| cx.width_in(ChartPart::CategoryAxis, t, size))
-            .fold(0.0, f32::max)
-            + 6.0
+    let (value_side, cat_side) = if horizontal {
+        (Side::Below, Side::Left)
+    } else {
+        (Side::Left, Side::Below)
+    };
+    let value_label_w = axis_label_width(cx, &chart.value_axis, &r1, value_side);
+    let ca = &chart.category_axis;
+    let cat_label_w = if ca.labels {
+        label_room(
+            cx,
+            ChartPart::CategoryAxis,
+            &cat_labels,
+            ca.label_angle,
+            cat_side,
+        ) + 2.0
     } else {
         0.0
     };
     if horizontal {
         x0 += cat_label_w;
         w -= cat_label_w;
-        if chart.value_axis.labels {
-            h -= v_line;
-        }
+        h -= value_label_w;
     } else {
         x0 += value_label_w;
         w -= value_label_w;
-        if chart.category_axis.labels {
-            h -= c_line;
+        if ca.labels {
+            h -= label_room(
+                cx,
+                ChartPart::CategoryAxis,
+                &cat_labels,
+                ca.label_angle,
+                cat_side,
+            );
         }
     }
     // Room for the depth of 3D bars.
@@ -1331,9 +1427,8 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
     {
         let Some(r) = r else { continue };
         let ticks = r.ticks();
-        if axis.minor_gridlines && ri == 0 && !r.log {
-            for t in ticks.windows(2) {
-                let m = (t[0] + t[1]) / 2.0;
+        if axis.minor_gridlines && ri == 0 {
+            for m in minor_values(r, axis.minor_steps) {
                 let p = pos(r, m);
                 let (a, b) = if horizontal {
                     ((p, y0), (p, y0 + h))
@@ -1376,40 +1471,14 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
             }
             if axis.labels && (i > 0 || axis.min_label) {
                 let text = axis_text(cx, axis, *t);
-                if horizontal {
-                    cx.text_in(
-                        ChartPart::ValueAxis,
-                        p,
-                        y0 + h + vs * 1.1,
-                        text,
-                        size,
-                        Align::Middle,
-                        0.0,
-                        false,
-                    );
+                let (at, side) = if horizontal {
+                    ((p, y0 + h), Side::Below)
                 } else if ri == 0 {
-                    cx.text_in(
-                        ChartPart::ValueAxis,
-                        x0 - 4.0,
-                        p + vs * 0.35,
-                        text,
-                        size,
-                        Align::End,
-                        0.0,
-                        false,
-                    );
+                    ((x0, p), Side::Left)
                 } else {
-                    cx.text_in(
-                        ChartPart::ValueAxis,
-                        x0 + w + d.0 + 4.0,
-                        p + vs * 0.35,
-                        text,
-                        size,
-                        Align::Start,
-                        0.0,
-                        false,
-                    );
-                }
+                    ((x0 + w + d.0, p), Side::Right)
+                };
+                axis_label(cx, ChartPart::ValueAxis, at, side, text, axis.label_angle);
             }
         }
         if axis.line {
@@ -1440,7 +1509,6 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
             0.0f64.clamp(r1.min, r1.max)
         },
     );
-    let ca = &chart.category_axis;
     if ca.line {
         if horizontal {
             cx.line((base, y0), (base, y0 + h), 0.75, axis_color);
@@ -1479,29 +1547,16 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
         let shown = c % every == 0 || (ca.last && c == nc - 1);
         if ca.labels && shown {
             let p = cat_center(c);
-            if horizontal {
-                cx.text_in(
-                    ChartPart::CategoryAxis,
-                    x0 - 4.0,
-                    p + cs * 0.35,
-                    cat_labels[c].clone(),
-                    size,
-                    Align::End,
-                    0.0,
-                    false,
-                );
-            } else {
-                cx.text_in(
-                    ChartPart::CategoryAxis,
-                    p,
-                    y0 + h + cs * 1.1,
-                    cat_labels[c].clone(),
-                    size,
-                    Align::Middle,
-                    0.0,
-                    false,
-                );
-            }
+            let at = if horizontal { (x0, p) } else { (p, y0 + h) };
+            let text = cat_labels[c].clone();
+            axis_label(
+                cx,
+                ChartPart::CategoryAxis,
+                at,
+                cat_side,
+                text,
+                ca.label_angle,
+            );
         }
     }
     // The series.
@@ -2249,16 +2304,29 @@ fn scatter(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
     let rx = value_range(&chart.x_axis, xlo, xhi, true);
     let ry = value_range(&chart.value_axis, ylo, yhi, true);
     let (mut x0, y0, mut w, mut h) = area;
-    let lw = axis_label_width(cx, &chart.value_axis, &ry);
+    let lw = axis_label_width(cx, &chart.value_axis, &ry, Side::Left);
     x0 += lw;
     w -= lw;
-    h -= cs * 1.3;
+    // The labels of x take their room at their angle (B-087).
+    let x_texts: Vec<String> = rx
+        .ticks()
+        .iter()
+        .map(|v| axis_text(cx, &chart.x_axis, *v))
+        .collect();
+    let x_room = label_room(
+        cx,
+        ChartPart::CategoryAxis,
+        &x_texts,
+        chart.x_axis.label_angle,
+        Side::Below,
+    );
+    h -= x_room;
     if let Some(t) = &chart.x_axis.title {
         h -= cs * 1.3;
         cx.text_in(
             ChartPart::CategoryAxis,
             x0 + w / 2.0,
-            y0 + h + cs * 2.5,
+            y0 + h + x_room + cs * 1.2,
             t.clone(),
             size,
             Align::Middle,
@@ -2296,24 +2364,16 @@ fn scatter(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
     let px = |v: f64| x0 + pad + rx.fraction(v) * (w - 2.0 * pad);
     let py = |v: f64| y0 + h - pad - ry.fraction(v) * (h - 2.0 * pad);
     let axis_color = Color::rgb(0x77, 0x76, 0x7b);
-    // Minor gridlines halve the steps, dashed, as in the other charts.
-    let minor = |r: &Range,
-                 at: &dyn Fn(f64) -> ((f32, f32), (f32, f32))|
-     -> Vec<((f32, f32), (f32, f32))> {
-        if r.log {
-            return Vec::new();
-        }
-        r.ticks()
-            .windows(2)
-            .map(|t| at((t[0] + t[1]) / 2.0))
-            .collect()
-    };
+    // Minor gridlines go between the steps, dashed, as in the other
+    // charts, as many as Minor Steps says (B-087).
     let mut dashed = Vec::new();
     if chart.value_axis.minor_gridlines {
-        dashed.extend(minor(&ry, &|v| ((x0, py(v)), (x0 + w, py(v)))));
+        let at = minor_values(&ry, chart.value_axis.minor_steps);
+        dashed.extend(at.into_iter().map(|v| ((x0, py(v)), (x0 + w, py(v)))));
     }
     if chart.x_axis.minor_gridlines {
-        dashed.extend(minor(&rx, &|v| ((px(v), y0), (px(v), y0 + h))));
+        let at = minor_values(&rx, chart.x_axis.minor_steps);
+        dashed.extend(at.into_iter().map(|v| ((px(v), y0), (px(v), y0 + h))));
     }
     for (a, b) in dashed {
         cx.shape(
@@ -2333,15 +2393,14 @@ fn scatter(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
         }
         if chart.value_axis.labels && (i > 0 || chart.value_axis.min_label) {
             let text = axis_text(cx, &chart.value_axis, t);
-            cx.text_in(
+            let angle = chart.value_axis.label_angle;
+            axis_label(
+                cx,
                 ChartPart::ValueAxis,
-                x0 - 4.0,
-                py(t) + vs * 0.35,
+                (x0, py(t)),
+                Side::Left,
                 text,
-                size,
-                Align::End,
-                0.0,
-                false,
+                angle,
             );
         }
     }
@@ -2354,16 +2413,9 @@ fn scatter(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
         }
         if chart.x_axis.labels && (i > 0 || chart.x_axis.min_label) {
             let text = axis_text(cx, &chart.x_axis, t);
-            cx.text_in(
-                ChartPart::CategoryAxis,
-                px(t),
-                y0 + h + cs * 1.1,
-                text,
-                size,
-                Align::Middle,
-                0.0,
-                false,
-            );
+            let angle = chart.x_axis.label_angle;
+            let at = (px(t), y0 + h);
+            axis_label(cx, ChartPart::CategoryAxis, at, Side::Below, text, angle);
         }
     }
     // The lines of the axes, each as its Axis Line says: Pages 15.4
@@ -3700,6 +3752,75 @@ mod tests {
         let t = texts(&d);
         assert!(!t.contains(&"0".to_owned()), "{t:?}");
         assert!(t.iter().any(|s| s.starts_with("R$")), "{t:?}");
+    }
+
+    #[test]
+    fn b_087_minor_steps_and_label_angles() {
+        let dashed = |d: &Drawing| {
+            d.marks
+                .iter()
+                .filter(|m| matches!(m, Mark::Shape { stroke: Some((_, _, dashes)), .. } if !dashes.is_empty()))
+                .count()
+        };
+        let mut chart = Chart::new(ChartKind::Column);
+        chart.value_axis.minor_gridlines = true;
+        let one = dashed(&draw(&chart, 400.0, 300.0, &rough_width, ',', '.'));
+        assert!(one > 0);
+        chart.value_axis.minor_steps = 3;
+        let three = dashed(&draw(&chart, 400.0, 300.0, &rough_width, ',', '.'));
+        assert_eq!(three, one * 3);
+
+        // The lowest a label of the categories sits, and its angle.
+        let names: Vec<String> = (0..chart.category_count())
+            .map(|c| chart.category_name(c).to_owned())
+            .collect();
+        let category = |d: &Drawing| -> Vec<(f32, f32, Align)> {
+            d.marks
+                .iter()
+                .filter_map(|m| match m {
+                    Mark::Text {
+                        text,
+                        y,
+                        angle,
+                        align,
+                        ..
+                    } if names.contains(text) => Some((*y, *angle, *align)),
+                    _ => None,
+                })
+                .collect()
+        };
+        let level = category(&draw(&chart, 400.0, 300.0, &rough_width, ',', '.'));
+        assert!(
+            level
+                .iter()
+                .all(|(_, a, al)| *a == 0.0 && *al == Align::Middle)
+        );
+        chart.category_axis.label_angle = 45;
+        let turned = category(&draw(&chart, 400.0, 300.0, &rough_width, ',', '.'));
+        assert_eq!(turned.len(), level.len());
+        // Written up to the right, they end at their category and take
+        // more room, so the plot stands higher.
+        assert!(
+            turned
+                .iter()
+                .all(|(_, a, al)| *a == 45.0 && *al == Align::End)
+        );
+        assert!(turned[0].0 < level[0].0, "{turned:?} {level:?}");
+        chart.category_axis.label_angle = -45;
+        let down = category(&draw(&chart, 400.0, 300.0, &rough_width, ',', '.'));
+        assert!(
+            down.iter()
+                .all(|(_, a, al)| *a == -45.0 && *al == Align::Start)
+        );
+
+        // The labels of a value axis turn too.
+        chart.value_axis.label_angle = 90;
+        let d = draw(&chart, 400.0, 300.0, &rough_width, ',', '.');
+        assert!(
+            d.marks.iter().any(
+                |m| matches!(m, Mark::Text { text, angle, .. } if text == "0" && *angle == 90.0)
+            )
+        );
     }
 
     #[test]

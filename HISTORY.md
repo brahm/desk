@@ -90,6 +90,8 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 * Added: Text Wrap Automatic in Desk Writer, which puts the text beside
   an object up to a third of the column wide and above and below a
   wider one, as Pages 15.4 does (#323).
+* Added: Minor Steps and Label Angle for the axes of charts in Desk
+  Writer, as in the Axis tab of Pages 15.4 (#324).
 * Added: what Pages 15.4 does when it exports, prints, takes a password
   or saves a template, seen on the Mac for the plan of W5 (#287).
 
