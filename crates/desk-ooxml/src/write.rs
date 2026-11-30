@@ -653,6 +653,7 @@ fn ruby(x: &mut Xml, base: &[&Run], deleted: bool, part: &mut Part) {
         &Run {
             props: RunProps {
                 size: Some((size / 2).max(1)),
+                emphasis: None,
                 ..first.props.clone()
             },
             content: vec![RunContent::Text(reading.to_owned())],

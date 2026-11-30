@@ -1861,7 +1861,8 @@ fn w071_a_reading_goes_over_its_text_and_marks_over_each_character() {
         ],
     );
     let line = &layout.lines[0];
-    let readings: Vec<_> = line.runs.iter().filter(|r| r.text == "xyz").collect();
+    // Readings and marks are runs with no text of their own.
+    let readings: Vec<_> = line.runs.iter().filter(|r| r.text.is_empty()).collect();
     assert_eq!(readings.len(), 1);
     let ruby = readings[0];
     let base: Vec<_> = line
@@ -1890,11 +1891,7 @@ fn w071_a_reading_goes_over_its_text_and_marks_over_each_character() {
     };
     let layout = lay(&mut system, ParaFormat::default(), &[("a b", marked)]);
     let line = &layout.lines[0];
-    let marks = line
-        .runs
-        .iter()
-        .find(|r| r.text == "\u{2022}\u{2022}")
-        .unwrap();
+    let marks = line.runs.iter().find(|r| r.text.is_empty()).unwrap();
     assert_eq!(marks.glyphs.len(), 2);
     assert!(marks.baseline < line.baseline - 6.0);
 }

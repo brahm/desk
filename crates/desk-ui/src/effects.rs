@@ -41,7 +41,7 @@ const CAPITALIZATIONS: [Capitalization; 5] = [
 ];
 
 /// The emphasis marks in the order of their menu (W071).
-const EMPHASES: [Emphasis; 6] = [
+const EMPHASES: [Emphasis; 9] = [
     Emphasis::NONE,
     Emphasis {
         mark: EmphasisMark::Dot,
@@ -63,6 +63,20 @@ const EMPHASES: [Emphasis; 6] = [
         mark: EmphasisMark::Dot,
         below: true,
     },
+    // Word and ODF also put the other marks below: a document that has
+    // them shows them in the menu (W071).
+    Emphasis {
+        mark: EmphasisMark::Accent,
+        below: true,
+    },
+    Emphasis {
+        mark: EmphasisMark::Circle,
+        below: true,
+    },
+    Emphasis {
+        mark: EmphasisMark::Disc,
+        below: true,
+    },
 ];
 
 /// The name of an emphasis mark in its menu.
@@ -71,9 +85,12 @@ fn emphasis_name(emphasis: Emphasis) -> String {
         (EmphasisMark::None, _) => tr("None"),
         (EmphasisMark::Dot, true) => tr("Dot Below"),
         (EmphasisMark::Dot, false) => tr("Dot"),
-        (EmphasisMark::Accent, _) => tr("Sesame"),
-        (EmphasisMark::Circle, _) => tr("Circle"),
-        (EmphasisMark::Disc, _) => tr("Filled Circle"),
+        (EmphasisMark::Accent, false) => tr("Sesame"),
+        (EmphasisMark::Accent, true) => tr("Sesame Below"),
+        (EmphasisMark::Circle, false) => tr("Circle"),
+        (EmphasisMark::Circle, true) => tr("Circle Below"),
+        (EmphasisMark::Disc, false) => tr("Filled Circle"),
+        (EmphasisMark::Disc, true) => tr("Filled Circle Below"),
     }
 }
 

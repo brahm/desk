@@ -15,7 +15,9 @@ fn document() -> Document {
     let mut editor = Editor::new(Document::new_word_processing());
     let start = editor.document().start();
     editor
-        .edit("Typing", |edit| edit.insert_text(start, "漢字 and text").map(|_| ()))
+        .edit("Typing", |edit| {
+            edit.insert_text(start, "漢字 and text").map(|_| ())
+        })
         .unwrap();
     let paragraph = start.paragraph;
     let at = |offset| Position::new(paragraph, offset);
@@ -67,7 +69,10 @@ fn check(document: &Document) {
     let text = runs.iter().find(|r| r.0.contains("text")).unwrap();
     assert_eq!(text.0.trim(), "text", "{runs:?}");
     assert_eq!(text.2.mark, EmphasisMark::Dot, "{runs:?}");
-    assert!(runs.iter().filter(|r| r.1.is_some()).all(|r| r.0 == "漢字"), "{runs:?}");
+    assert!(
+        runs.iter().filter(|r| r.1.is_some()).all(|r| r.0 == "漢字"),
+        "{runs:?}"
+    );
 }
 
 fn part(bytes: &[u8], name: &str) -> String {
@@ -85,7 +90,10 @@ fn w071_readings_and_marks_survive_odt() {
         content.contains("<text:ruby><text:ruby-base>漢字</text:ruby-base><text:ruby-text>かんじ</text:ruby-text></text:ruby>"),
         "{content}"
     );
-    assert!(content.contains("style:text-emphasis=\"dot above\""), "{content}");
+    assert!(
+        content.contains("style:text-emphasis=\"dot above\""),
+        "{content}"
+    );
     check(&read_odt(&bytes).unwrap());
 }
 

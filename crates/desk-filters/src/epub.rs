@@ -1037,11 +1037,17 @@ impl<'a> Book<'a> {
                 }
                 current_link = link;
             }
-            if format.ruby != ruby_open {
+            // A field has no reading of its own: its text is worked out.
+            let ruby = if matches!(run.attrs.field, Some(Some(_))) {
+                None
+            } else {
+                format.ruby.clone()
+            };
+            if ruby != ruby_open {
                 close_ruby(html, &mut ruby_open);
-                if format.ruby.is_some() {
+                if ruby.is_some() {
                     html.push_str("<ruby>");
-                    ruby_open.clone_from(&format.ruby);
+                    ruby_open = ruby;
                 }
             }
             if let Some(Some(name)) = &run.attrs.bookmark {
@@ -1077,6 +1083,7 @@ impl<'a> Book<'a> {
             // hold.
             let nested = link_open && text.contains("<a ");
             if nested {
+                close_ruby(html, &mut ruby_open);
                 html.push_str("</a>");
             }
             if css.is_empty() {

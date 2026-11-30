@@ -1105,6 +1105,15 @@ impl<'a> Exporter<'a> {
                 }
             }
             let mut props = self.run_props_of(style, run);
+            // A reading is sized from its text, which Word needs to read
+            // on the run itself (W071).
+            if resolved.ruby.is_some() && props.size.is_none() {
+                props.size = Some(
+                    (resolved.font_size.to_pt() * 2.0)
+                        .round()
+                        .clamp(2.0, 3276.0) as u32,
+                );
+            }
             if resolved
                 .comments
                 .ids()
