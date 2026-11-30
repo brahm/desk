@@ -20,6 +20,7 @@ const R: &str = "http://schemas.openxmlformats.org/officeDocument/2006/relations
 const WP: &str = "http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing";
 const A: &str = "http://schemas.openxmlformats.org/drawingml/2006/main";
 const PIC: &str = "http://schemas.openxmlformats.org/drawingml/2006/picture";
+const WPS: &str = "http://schemas.microsoft.com/office/word/2010/wordprocessingShape";
 const MC: &str = "http://schemas.openxmlformats.org/markup-compatibility/2006";
 const W14: &str = "http://schemas.microsoft.com/office/word/2010/wordml";
 const W15: &str = "http://schemas.microsoft.com/office/word/2012/wordml";
@@ -122,6 +123,7 @@ fn root(x: &mut Xml, name: &str) {
             ("xmlns:wp", WP),
             ("xmlns:a", A),
             ("xmlns:pic", PIC),
+            ("xmlns:wps", WPS),
             ("xmlns:mc", MC),
             ("xmlns:w14", W14),
             ("mc:Ignorable", "w14"),
@@ -645,8 +647,12 @@ fn run(x: &mut Xml, r: &Run, deleted: bool, part: &mut Part) {
 }
 
 fn drawing(x: &mut Xml, d: &Drawing, part: &mut Part) {
-    let Some(embed) = part.media(d.media) else {
-        return;
+    let embed = match &d.content {
+        DrawingContent::Picture(media) => match part.media(*media) {
+            Some(embed) => Some(embed),
+            None => return,
+        },
+        DrawingContent::Shape(_) => None,
     };
     *part.drawings += 1;
     let id = part.drawings.to_string();
@@ -732,6 +738,27 @@ fn drawing(x: &mut Xml, d: &Drawing, part: &mut Part) {
         "wp:docPr",
         &[("id", &id), ("name", &d.name), ("descr", &d.description)],
     );
+    match (&d.content, embed) {
+        (DrawingContent::Picture(_), Some(embed)) => picture(x, &id, &d.name, &embed, &cx, &cy),
+        (DrawingContent::Shape(shape), _) => {
+            x.empty("wp:cNvGraphicFramePr", &[]);
+            x.open("a:graphic", &[]);
+            x.open("a:graphicData", &[("uri", WPS)]);
+            wps_shape(x, shape, &cx, &cy, part);
+            x.close("a:graphicData");
+            x.close("a:graphic");
+        }
+        _ => {}
+    }
+    match &d.placement {
+        Placement::Inline => x.close("wp:inline"),
+        Placement::Anchored { .. } => x.close("wp:anchor"),
+    }
+    x.close("w:drawing");
+}
+
+/// The graphic of a picture.
+fn picture(x: &mut Xml, id: &str, name: &str, embed: &str, cx: &str, cy: &str) {
     x.open("wp:cNvGraphicFramePr", &[]);
     x.empty("a:graphicFrameLocks", &[("noChangeAspect", "1")]);
     x.close("wp:cNvGraphicFramePr");
@@ -739,11 +766,11 @@ fn drawing(x: &mut Xml, d: &Drawing, part: &mut Part) {
     x.open("a:graphicData", &[("uri", PIC)]);
     x.open("pic:pic", &[]);
     x.open("pic:nvPicPr", &[]);
-    x.empty("pic:cNvPr", &[("id", &id), ("name", &d.name)]);
+    x.empty("pic:cNvPr", &[("id", id), ("name", name)]);
     x.empty("pic:cNvPicPr", &[]);
     x.close("pic:nvPicPr");
     x.open("pic:blipFill", &[]);
-    x.empty("a:blip", &[("r:embed", &embed)]);
+    x.empty("a:blip", &[("r:embed", embed)]);
     x.open("a:stretch", &[]);
     x.empty("a:fillRect", &[]);
     x.close("a:stretch");
@@ -751,7 +778,7 @@ fn drawing(x: &mut Xml, d: &Drawing, part: &mut Part) {
     x.open("pic:spPr", &[]);
     x.open("a:xfrm", &[]);
     x.empty("a:off", &[("x", "0"), ("y", "0")]);
-    x.empty("a:ext", &[("cx", &cx), ("cy", &cy)]);
+    x.empty("a:ext", &[("cx", cx), ("cy", cy)]);
     x.close("a:xfrm");
     x.open("a:prstGeom", &[("prst", "rect")]);
     x.empty("a:avLst", &[]);
@@ -760,11 +787,107 @@ fn drawing(x: &mut Xml, d: &Drawing, part: &mut Part) {
     x.close("pic:pic");
     x.close("a:graphicData");
     x.close("a:graphic");
-    match &d.placement {
-        Placement::Inline => x.close("wp:inline"),
-        Placement::Anchored { .. } => x.close("wp:anchor"),
+}
+
+/// A shape or a text box of Word, `wps:wsp` (W172).
+fn wps_shape(x: &mut Xml, shape: &Shape, cx: &str, cy: &str, part: &mut Part) {
+    x.open("wps:wsp", &[]);
+    if shape.text_box {
+        x.empty("wps:cNvSpPr", &[("txBox", "1")]);
+    } else {
+        x.empty("wps:cNvSpPr", &[]);
     }
-    x.close("w:drawing");
+    x.open("wps:spPr", &[]);
+    let rotation = shape.rotation.rem_euclid(21_600_000).to_string();
+    let mut xfrm = Vec::new();
+    if shape.rotation.rem_euclid(21_600_000) != 0 {
+        xfrm.push(("rot", rotation.as_str()));
+    }
+    if shape.flip_horizontal {
+        xfrm.push(("flipH", "1"));
+    }
+    if shape.flip_vertical {
+        xfrm.push(("flipV", "1"));
+    }
+    x.open("a:xfrm", &xfrm);
+    x.empty("a:off", &[("x", "0"), ("y", "0")]);
+    x.empty("a:ext", &[("cx", cx), ("cy", cy)]);
+    x.close("a:xfrm");
+    let geometry = if shape.geometry.is_empty() {
+        "rect"
+    } else {
+        &shape.geometry
+    };
+    x.open("a:prstGeom", &[("prst", geometry)]);
+    if shape.adjust.is_empty() {
+        x.empty("a:avLst", &[]);
+    } else {
+        x.open("a:avLst", &[]);
+        for (name, value) in &shape.adjust {
+            x.empty("a:gd", &[("name", name), ("fmla", &format!("val {value}"))]);
+        }
+        x.close("a:avLst");
+    }
+    x.close("a:prstGeom");
+    let solid = |x: &mut Xml, color: Rgb| {
+        x.open("a:solidFill", &[]);
+        x.empty("a:srgbClr", &[("val", &color.hex())]);
+        x.close("a:solidFill");
+    };
+    match shape.fill {
+        Some(color) => solid(x, color),
+        None => x.empty("a:noFill", &[]),
+    }
+    match shape.line {
+        Some((color, width)) => {
+            x.open("a:ln", &[("w", &width.clamp(0, 20_116_800).to_string())]);
+            solid(x, color);
+            x.close("a:ln");
+        }
+        None => {
+            x.open("a:ln", &[]);
+            x.empty("a:noFill", &[]);
+            x.close("a:ln");
+        }
+    }
+    x.close("wps:spPr");
+    if shape.text_box || !shape.text.is_empty() {
+        x.open("wps:txbx", &[]);
+        x.open("w:txbxContent", &[]);
+        if shape.text.is_empty() {
+            x.empty("w:p", &[]);
+        } else {
+            blocks(x, &shape.text, part);
+        }
+        x.close("w:txbxContent");
+        x.close("wps:txbx");
+    }
+    let (l, t, r, b) = shape.insets;
+    let [l, t, r, b] = [l, t, r, b].map(|v| v.clamp(0, 1 << 30).to_string());
+    x.open(
+        "wps:bodyPr",
+        &[
+            ("rot", "0"),
+            ("vert", "horz"),
+            ("wrap", "square"),
+            ("lIns", &l),
+            ("tIns", &t),
+            ("rIns", &r),
+            ("bIns", &b),
+            (
+                "anchor",
+                match shape.anchor {
+                    TextAnchor::Top => "t",
+                    TextAnchor::Middle => "ctr",
+                    TextAnchor::Bottom => "b",
+                },
+            ),
+            ("anchorCtr", "0"),
+        ],
+    );
+    x.empty("a:noAutofit", &[]);
+    x.close("wps:bodyPr");
+    x.close("wps:wsp");
 }
 
 fn cell_borders(x: &mut Xml, b: &ParaBorders) {

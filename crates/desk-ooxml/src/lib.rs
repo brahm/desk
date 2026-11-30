@@ -6,7 +6,8 @@
 //!
 //! A [`WordDocument`] holds what WordprocessingML names: paragraphs and
 //! runs, tables, styles, lists, sections with their headers and footers,
-//! notes, comments, tracked changes and pictures. [`read_docx`] reads it
+//! notes, comments, tracked changes, pictures, shapes and text boxes.
+//! [`read_docx`] reads it
 //! from a package of Word, LibreOffice or Pages, in the Transitional or
 //! the Strict form, and [`write_docx`] writes it as a package that they
 //! open. It knows nothing about the Desk document model; the mapping
@@ -38,6 +39,7 @@
 #![cfg_attr(test, allow(clippy::indexing_slicing, clippy::unwrap_used))]
 
 mod crypt;
+mod dml;
 mod error;
 mod read;
 mod tree;

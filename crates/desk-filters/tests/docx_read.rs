@@ -675,3 +675,171 @@ fn doc_23_what_the_review_of_the_reader_found() {
         2
     );
 }
+
+#[test]
+fn w170_w172_text_boxes_and_shapes_go_to_word_and_come_back() {
+    let head = HEAD.replace(
+        "</office:automatic-styles>",
+        r##"<style:style style:name="G" style:family="graphic"><style:graphic-properties draw:fill="solid" draw:fill-color="#ff0000" draw:stroke="solid" svg:stroke-color="#0000ff" svg:stroke-width="2pt"/></style:style>
+<style:style style:name="N" style:family="graphic"><style:graphic-properties draw:fill="none" draw:stroke="none"/></style:style>
+</office:automatic-styles>"##,
+    );
+    let content = format!(
+        r#"{head}<text:p>Body<draw:frame draw:name="Box" draw:style-name="N" text:anchor-type="paragraph" svg:x="1in" svg:y="0.5in" svg:width="2in" svg:height="1in"><draw:text-box><text:p>Inside</text:p></draw:text-box></draw:frame><draw:ellipse draw:style-name="G" text:anchor-type="paragraph" svg:x="4in" svg:y="0.5in" svg:width="1in" svg:height="1in"><text:p>Round</text:p></draw:ellipse></text:p>{TAIL}"#
+    );
+    let document = read_odt(&odt(&content)).unwrap();
+    let bytes = write_docx(&document, &DocxExtras::default()).unwrap();
+    // Shapes of Word, not pictures.
+    let body = {
+        let mut zip = zip::ZipArchive::new(Cursor::new(&bytes)).unwrap();
+        let mut xml = String::new();
+        std::io::Read::read_to_string(&mut zip.by_name("word/document.xml").unwrap(), &mut xml)
+            .unwrap();
+        xml
+    };
+    assert!(body.contains("<wps:cNvSpPr txBox=\"1\"/>"), "{body}");
+    assert!(body.contains("<a:prstGeom prst=\"ellipse\">"), "{body}");
+    assert!(body.contains("<a:srgbClr val=\"FF0000\"/>"), "{body}");
+    assert!(!body.contains("<pic:pic>"), "{body}");
+    let back = read_docx(&bytes).unwrap();
+    assert_eq!(texts(&back), vec!["Body".to_owned()]);
+    let text_box = back
+        .objects()
+        .iter()
+        .find_map(|o| match &o.kind {
+            ObjectKind::TextBox(t) => Some((o.clone(), t.clone())),
+            _ => None,
+        })
+        .expect("the text box");
+    let text: Vec<String> = text_box.1.paragraphs.iter().map(|p| p.text()).collect();
+    assert_eq!(text, vec!["Inside".to_owned()]);
+    assert!((text_box.0.frame.width.to_pt() - 144.0).abs() < 0.1);
+    // Where it was.
+    let before = document
+        .objects()
+        .iter()
+        .find(|o| matches!(o.kind, ObjectKind::TextBox(_)))
+        .unwrap();
+    assert!(
+        (text_box.0.frame.x.to_pt() - before.frame.x.to_pt()).abs() < 0.1
+            && (text_box.0.frame.y.to_pt() - before.frame.y.to_pt()).abs() < 0.1,
+        "{:?} {:?}",
+        text_box.0.frame,
+        before.frame
+    );
+    assert!(text_box.0.style.fill.is_none());
+    let ellipse = back
+        .objects()
+        .iter()
+        .find(|o| matches!(o.kind, ObjectKind::Shape(desk_model::Shape::Ellipse)))
+        .expect("the ellipse");
+    assert_eq!(
+        ellipse.style.fill,
+        Some(desk_model::Fill::Color(desk_model::Rgba::rgb(255, 0, 0)))
+    );
+    let stroke = ellipse.style.stroke.expect("its outline");
+    assert_eq!(stroke.color, desk_model::Rgba::rgb(0, 0, 255));
+    assert!((stroke.width.to_pt() - 2.0).abs() < 0.01);
+    let round: Vec<String> = ellipse.paragraphs().map(|p| p.text()).collect();
+    assert_eq!(round, vec!["Round".to_owned()]);
+}
+
+#[test]
+fn w170_shapes_as_word_makes_them_open() {
+    let star = w::Drawing {
+        content: w::DrawingContent::Shape(Box::new(w::Shape {
+            geometry: "star5".to_owned(),
+            fill: Some(w::Rgb(0x44, 0x72, 0xC4)),
+            line: Some((w::Rgb(0x2F, 0x52, 0x8F), 12_700)),
+            // A quarter turn clockwise.
+            rotation: 5_400_000,
+            insets: w::DEFAULT_INSETS,
+            anchor: w::TextAnchor::Middle,
+            text: vec![paragraph(vec![text("Star")])],
+            ..w::Shape::default()
+        })),
+        size: (914_400, 914_400),
+        name: "Star 1".to_owned(),
+        description: String::new(),
+        placement: w::Placement::Anchored {
+            from: w::AnchorFrom::Page,
+            offset: (914_400, 914_400),
+            wrap: w::WrapKind::Square,
+            behind: false,
+            order: 1,
+            distance: 0,
+        },
+    };
+    // A preset that Desk has no shape for is a rectangle.
+    let mut cloud = star.clone();
+    if let w::DrawingContent::Shape(shape) = &mut cloud.content {
+        shape.geometry = "cloud".to_owned();
+        shape.rotation = 0;
+        shape.text.clear();
+    }
+    // Corners that the shape gives.
+    let mut rounded = cloud.clone();
+    if let w::DrawingContent::Shape(shape) = &mut rounded.content {
+        shape.geometry = "roundRect".to_owned();
+        shape.adjust = vec![("adj".to_owned(), 50_000)];
+    }
+    let word = w::WordDocument {
+        body: vec![paragraph(vec![
+            text("Text"),
+            w::Inline::Run(w::Run {
+                props: w::RunProps::default(),
+                content: vec![
+                    w::RunContent::Drawing(star),
+                    w::RunContent::Drawing(cloud),
+                    w::RunContent::Drawing(rounded),
+                ],
+                former: None,
+            }),
+        ])],
+        ..w::WordDocument::default()
+    };
+    let (document, _) = opened(&word);
+    let shapes: Vec<&Object> = document
+        .objects()
+        .iter()
+        .filter(|o| matches!(o.kind, ObjectKind::Shape(_)))
+        .collect();
+    assert_eq!(shapes.len(), 3);
+    // Half the shorter side of a frame an inch tall.
+    assert!(shapes.iter().any(|o| matches!(
+        &o.kind,
+        ObjectKind::Shape(desk_model::Shape::RoundedRectangle { radius })
+            if (radius.to_pt() - 36.0).abs() < 0.1
+    )));
+    let star = shapes
+        .iter()
+        .find(|o| {
+            matches!(
+                o.kind,
+                ObjectKind::Shape(desk_model::Shape::Star {
+                    points: 5,
+                    inner: 3_820
+                })
+            )
+        })
+        .expect("the star");
+    // Desk turns the other way.
+    assert_eq!(star.rotation, -9_000_i32.rem_euclid(36_000));
+    assert!(
+        (star.frame.x.to_pt() - 72.0).abs() < 0.1,
+        "{:?}",
+        star.frame
+    );
+    assert!(
+        (star.frame.y.to_pt() - 72.0).abs() < 0.1,
+        "{:?}",
+        star.frame
+    );
+    let words: Vec<String> = star.paragraphs().map(|p| p.text()).collect();
+    assert_eq!(words, vec!["Star".to_owned()]);
+    assert!(
+        shapes
+            .iter()
+            .any(|o| matches!(o.kind, ObjectKind::Shape(desk_model::Shape::Rectangle)))
+    );
+}

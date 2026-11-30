@@ -4045,6 +4045,12 @@ paragraph, and objects on a second page.
   outline; bookmarks are places that links go to. Whether Pages 15.4
   makes its outline from the table of contents or from the bookmarks is
   still to be seen on the Mac, with the other checks of B-097.
+- Then the shapes and text boxes of Word (W170, W172, #333): a `.docx`
+  opens with its shapes and text boxes as those of Desk, with their
+  text, fill, outline and rotation, the colors that a shape takes from
+  its style read from the theme of the document; Export To > Word writes
+  the shapes that Word has and the text boxes as shapes of Word with
+  their text, and only the others as pictures.
 
 ## Decisions, with their reasons and consequences
 

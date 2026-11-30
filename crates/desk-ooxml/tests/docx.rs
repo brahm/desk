@@ -71,7 +71,7 @@ fn sample() -> WordDocument {
         ..RunProps::default()
     };
     let picture = Drawing {
-        media: 0,
+        content: DrawingContent::Picture(0),
         size: (12_700 * 72, 12_700 * 36),
         name: "Picture 1".into(),
         description: "A dot".into(),
@@ -461,7 +461,7 @@ fn doc_23_a_picture_aligned_by_word_is_where_word_puts_it() {
     let document = WordDocument {
         body: vec![paragraph(vec![Inline::Run(Run {
             content: vec![RunContent::Drawing(Drawing {
-                media: 0,
+                content: DrawingContent::Picture(0),
                 size,
                 name: "Picture 1".into(),
                 description: String::new(),
@@ -529,4 +529,128 @@ fn doc_23_a_picture_aligned_by_word_is_where_word_puts_it() {
             emu(height - bottom)
         )
     );
+}
+
+#[test]
+fn w170_w172_shapes_and_text_boxes_are_written_and_read() {
+    let shape = |geometry: &str, text_box: bool, words: &str| Drawing {
+        content: DrawingContent::Shape(Box::new(Shape {
+            geometry: geometry.into(),
+            text_box,
+            rotation: 1_800_000,
+            insets: DEFAULT_INSETS,
+            anchor: TextAnchor::Bottom,
+            text: vec![paragraph(vec![text(RunProps::default(), words)])],
+            ..Shape::default()
+        })),
+        size: (914_400, 457_200),
+        name: geometry.into(),
+        description: String::new(),
+        placement: Placement::Inline,
+    };
+    let document = WordDocument {
+        body: vec![paragraph(vec![Inline::Run(Run {
+            content: vec![
+                RunContent::Drawing(shape("rect", true, "Boxed")),
+                RunContent::Drawing(shape("ellipse", false, "Round")),
+            ],
+            ..Run::default()
+        })])],
+        ..WordDocument::default()
+    };
+    let written = write_docx(&document).unwrap();
+    let read = read_docx(&written).unwrap();
+    assert_eq!(read.body, document.body);
+    // A shape that takes its fill and outline from its style and the
+    // theme, as Word makes them.
+    let styled = with_part(&written, "word/document.xml", |xml| {
+        let style = r#"<wps:style><a:lnRef idx="2"><a:schemeClr val="accent1"><a:shade val="50000"/></a:schemeClr></a:lnRef><a:fillRef idx="1"><a:schemeClr val="accent1"/></a:fillRef><a:effectRef idx="0"><a:scrgbClr r="0" g="0" b="0"/></a:effectRef><a:fontRef idx="minor"><a:schemeClr val="lt1"/></a:fontRef></wps:style>"#;
+        xml.replace("<a:noFill/>", "")
+            .replace("<a:ln></a:ln>", "")
+            .replace("</wps:spPr>", &format!("</wps:spPr>{style}"))
+    });
+    let read = read_docx(&styled).unwrap();
+    let Some(Block::Paragraph(p)) = read.body.first() else {
+        panic!("no paragraph");
+    };
+    let shapes: Vec<&Shape> = p
+        .content
+        .iter()
+        .flat_map(|i| match i {
+            Inline::Run(r) => r.content.iter().collect::<Vec<_>>(),
+            _ => Vec::new(),
+        })
+        .filter_map(|c| match c {
+            RunContent::Drawing(Drawing {
+                content: DrawingContent::Shape(s),
+                ..
+            }) => Some(&**s),
+            _ => None,
+        })
+        .collect();
+    assert_eq!(shapes.len(), 2);
+    assert_eq!(shapes[1].fill, Some(Rgb(0x44, 0x72, 0xC4)));
+    assert_eq!(shapes[1].line, Some((Rgb(0x2F, 0x52, 0x8F), 12_700)));
+    // A text box in the text of a shape is its text, after it.
+    let nested = with_part(&written, "word/document.xml", |xml| {
+        let start = xml.find("<w:drawing>").unwrap();
+        let end = xml.find("</w:drawing>").unwrap() + "</w:drawing>".len();
+        let inner = format!("<w:r>{}</w:r>", &xml[start..end]);
+        xml.replacen("Round</w:t>", &format!("Round</w:t></w:r>{inner}<w:r>"), 1)
+    });
+    let read = read_docx(&nested).unwrap();
+    let Some(Block::Paragraph(p)) = read.body.first() else {
+        panic!("no paragraph");
+    };
+    let round = p
+        .content
+        .iter()
+        .flat_map(|i| match i {
+            Inline::Run(r) => r.content.clone(),
+            _ => Vec::new(),
+        })
+        .find_map(|c| match c {
+            RunContent::Drawing(Drawing {
+                content: DrawingContent::Shape(s),
+                ..
+            }) if s.geometry == "ellipse" => Some(s),
+            _ => None,
+        })
+        .unwrap();
+    assert_eq!(round.text.len(), 2, "{:?}", round.text);
+    // A geometry of its own is not a preset; the adjustments of one are
+    // read.
+    let free = with_part(&written, "word/document.xml", |xml| {
+        xml.replacen(
+            r#"<a:prstGeom prst="rect"><a:avLst/></a:prstGeom>"#,
+            r#"<a:custGeom><a:pathLst/></a:custGeom>"#,
+            1,
+        )
+        .replacen(
+            r#"<a:prstGeom prst="ellipse"><a:avLst/></a:prstGeom>"#,
+            r#"<a:prstGeom prst="ellipse"><a:avLst><a:gd name="adj" fmla="val 25000"/></a:avLst></a:prstGeom>"#,
+            1,
+        )
+    });
+    let read = read_docx(&free).unwrap();
+    let Some(Block::Paragraph(p)) = read.body.first() else {
+        panic!("no paragraph");
+    };
+    let shapes: Vec<Shape> = p
+        .content
+        .iter()
+        .flat_map(|i| match i {
+            Inline::Run(r) => r.content.clone(),
+            _ => Vec::new(),
+        })
+        .filter_map(|c| match c {
+            RunContent::Drawing(Drawing {
+                content: DrawingContent::Shape(s),
+                ..
+            }) => Some(*s),
+            _ => None,
+        })
+        .collect();
+    assert_eq!(shapes[0].geometry, "");
+    assert_eq!(shapes[1].adjust, vec![("adj".to_owned(), 25_000)]);
 }

@@ -110,6 +110,9 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 * Added: the PDF that Desk Writer exports keeps the links of the text,
   the bookmarks and the table of contents as links, and the table of
   contents as its outline (#332).
+* Added: Desk Writer opens the shapes and text boxes of Word documents
+  with their text, fill and outline, and Export To > Word writes them as
+  shapes of Word rather than pictures (#333).
 * Added: what Pages 15.4 does when it exports, prints, takes a password
   or saves a template, seen on the Mac for the plan of W5 (#287).
 
