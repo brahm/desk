@@ -745,23 +745,25 @@ impl TextEditor {
                 .and_then(|t| t.cell_at(x - placed.x, y - placed.y));
             // The data set that a press on the slider or the buttons of
             // an interactive chart shows (W141).
-            let data_set = placed
-                .chart
-                .as_ref()
-                .and_then(|c| c.drawing.controls)
-                .and_then(|c| c.press(x - placed.x, y - placed.y));
+            let controls = placed.chart.as_ref().and_then(|c| c.drawing.controls);
+            let (cx, cy) = (x - placed.x, y - placed.y);
+            let data_set = controls.and_then(|c| c.press(cx, cy));
+            // A press on the slider starts a drag of its knob (B-084).
+            let sliding = controls.is_some_and(|c| c.on_slider(cx, cy));
             (
                 selected,
                 cell,
-                matches!(placed.object.kind, ObjectKind::Chart(_)).then_some(data_set),
+                matches!(placed.object.kind, ObjectKind::Chart(_)).then_some((data_set, sliding)),
             )
         };
-        if let Some(data_set) = chart {
+        if let Some((data_set, sliding)) = chart {
             // A single press without Shift; others select and edit as
             // on any chart.
             if let Some(shown) = data_set.filter(|_| presses == 1 && !shift) {
                 self.select_objects(vec![id]);
-                self.show_data_set(shown);
+                if !(sliding && self.start_slider_drag(id, page, shown)) {
+                    self.show_data_set(shown);
+                }
                 return true;
             }
             if presses > 1 {
@@ -1338,6 +1340,9 @@ mod tests {
                     .unwrap()
             };
             assert!(editor.press_table(id, page, x + slider.2 / 2.0, y, 1, false));
+            // The press shows it on the page; the release keeps it.
+            assert_eq!(shown(&editor), Some(1));
+            editor.end_slider_drag();
             assert_eq!(shown(&editor), Some(3));
             editor.undo();
             assert_eq!(shown(&editor), Some(1));
@@ -1351,6 +1356,73 @@ mod tests {
             let (page, x, y) = at(&editor, |c| c.next);
             assert!(!editor.press_table(id, page, x, y, 1, true));
             assert_eq!(shown(&editor), Some(1));
+        });
+    }
+
+    #[test]
+    fn b_084_the_knob_of_the_slider_follows_a_drag_as_one_change() {
+        crate::with_gtk(|| {
+            let editor = TextEditor::new(
+                &crate::view::DocumentView::new(),
+                desk_model::Document::new_word_processing(),
+            );
+            editor.insert_interactive_chart(ChartKind::Column);
+            let id = editor.selected_objects()[0];
+            let shown_in_document = |editor: &TextEditor| {
+                editor
+                    .selected_chart()
+                    .and_then(|c| c.interactive)
+                    .map(|i| i.shown)
+            };
+            // What the page shows, as the controls drawn on it say.
+            let on_page = |editor: &TextEditor| {
+                let state = editor.state.borrow();
+                let (_, placed) = find(&state.layout, id).unwrap();
+                placed
+                    .chart
+                    .as_ref()
+                    .unwrap()
+                    .drawing
+                    .controls
+                    .unwrap()
+                    .shown
+            };
+            let (page, placed_x, y, slider) = {
+                let state = editor.state.borrow();
+                let (page, placed) = find(&state.layout, id).unwrap();
+                let controls = placed.chart.as_ref().unwrap().drawing.controls.unwrap();
+                let slider = controls.slider.unwrap();
+                (page, placed.x, placed.y + slider.1 + slider.3 / 2.0, slider)
+            };
+            let count = 4;
+            // In pixels of the view, where along the slider a data set is.
+            let (ox, _) = editor.view.to_area(page, 0.0, 0.0).unwrap();
+            let pixel = |shown: usize| {
+                let px = placed_x + slider.0 + slider.2 * shown as f32 / (count - 1) as f32;
+                ox + f64::from(px) * editor.view.scale()
+            };
+            assert!(editor.press_table(id, page, placed_x + slider.0, y, 1, false));
+            assert_eq!(on_page(&editor), 0);
+            // The knob goes through the data sets, on the page alone.
+            assert!(editor.drag_slider(pixel(2)));
+            assert_eq!(on_page(&editor), 2);
+            assert!(editor.drag_slider(pixel(3) + 500.0));
+            assert_eq!(on_page(&editor), 3);
+            assert_eq!(shown_in_document(&editor), Some(0));
+            // The release keeps the last, as one change.
+            editor.end_slider_drag();
+            assert_eq!(shown_in_document(&editor), Some(3));
+            assert_eq!(on_page(&editor), 3);
+            editor.undo();
+            assert_eq!(shown_in_document(&editor), Some(0));
+            // Dragged back to where it was, nothing changes.
+            assert!(editor.press_table(id, page, placed_x + slider.0, y, 1, false));
+            assert!(editor.drag_slider(pixel(2)));
+            assert!(editor.drag_slider(pixel(0)));
+            editor.end_slider_drag();
+            assert_eq!(shown_in_document(&editor), Some(0));
+            assert_eq!(on_page(&editor), 0);
+            assert!(!editor.drag_slider(pixel(2)));
         });
     }
 }

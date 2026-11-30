@@ -4007,6 +4007,9 @@ paragraph, and objects on a second page.
 - Then the cylinders of Bar Shape (B-086): the columns and bars of a 3D
   chart can be cylinders, kept in `desk:chart` and as the solid type of
   ODF charts.
+- Then the drag of the slider of an interactive chart (B-084): its knob
+  follows the pointer through the data sets, and the release keeps the
+  one shown as one change.
 
 ## Decisions, with their reasons and consequences
 

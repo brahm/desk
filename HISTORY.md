@@ -94,6 +94,8 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
   Writer, as in the Axis tab of Pages 15.4 (#324).
 * Added: Bar Shape in the 3D Scene of charts in Desk Writer, which draws
   columns and bars as cylinders (#325).
+* Added: the knob of the slider of an interactive chart in Desk Writer
+  follows a drag through the data sets (#326).
 * Added: what Pages 15.4 does when it exports, prints, takes a password
   or saves a template, seen on the Mac for the plan of W5 (#287).
 
