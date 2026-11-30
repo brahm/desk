@@ -82,6 +82,9 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
   is written (#318).
 * Added: links to a page of a page layout document in Desk Writer, which
   follow the page when pages move (#320).
+* Added: Match Fields in the mail merge of Desk Writer, which chooses
+  the field of the source that fills each merge field, with Substitute
+  Closest Match, as Populate With of Pages 15.4 (#321).
 * Added: what Pages 15.4 does when it exports, prints, takes a password
   or saves a template, seen on the Mac for the plan of W5 (#287).
 

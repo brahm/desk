@@ -438,6 +438,10 @@ fn sample() -> Document {
                     file: "/home/ana/Clients.ods".into(),
                     table: Some("2026".into()),
                 }),
+                // A merge field filled from a column of another name, and
+                // no closest match (B-080).
+                merge_populate: vec![("First Name".into(), "Nome".into())],
+                merge_closest: false,
             },
         })
         .unwrap();

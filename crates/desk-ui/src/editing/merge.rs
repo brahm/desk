@@ -109,6 +109,59 @@ impl TextEditor {
         });
     }
 
+    /// Chooses the field of the source that fills the merge fields of a
+    /// recipient of a name, or none for the field of that name: Populate
+    /// With of Pages 15.4 (B-080).
+    pub fn set_merge_populate(&self, field: &str, source: Option<String>) {
+        let field = field.trim().to_owned();
+        let source = source
+            .map(|s| s.trim().to_owned())
+            .filter(|s| !s.is_empty());
+        self.format_edit("Populate With", move |edit| {
+            let mut settings = edit.document().text_settings().clone();
+            settings.merge_populate.retain(|(name, _)| *name != field);
+            if let Some(source) = source.filter(|s| *s != field) {
+                settings.merge_populate.push((field, source));
+                settings.merge_populate.sort();
+            }
+            edit.set_text_settings(settings)
+        });
+    }
+
+    /// Whether a merge field whose field has no datum takes that of the
+    /// closest one: Substitute closest match (B-080).
+    pub fn set_merge_closest(&self, closest: bool) {
+        self.format_edit("Substitute Closest Match", move |edit| {
+            let mut settings = edit.document().text_settings().clone();
+            settings.merge_closest = closest;
+            edit.set_text_settings(settings)
+        });
+    }
+
+    /// The names of the merge fields of a recipient in the document, in
+    /// order and once each (B-080).
+    pub fn merge_field_names(&self) -> Vec<String> {
+        let names = std::cell::RefCell::new(Vec::<String>::new());
+        let mut editor = Editor::new(self.document());
+        let _ = editor.edit("Names", |edit| {
+            edit.map_fields(&|field| {
+                if let Field::Merge {
+                    name,
+                    sender: false,
+                    ..
+                } = field
+                {
+                    let mut names = names.borrow_mut();
+                    if !names.iter().any(|n| **n == **name) {
+                        names.push(name.to_string());
+                    }
+                }
+                None
+            })
+        });
+        names.into_inner()
+    }
+
     /// Shows the merge fields filled with the data of a record, or as
     /// they are, without changing the document (MAL-04).
     pub fn set_merge_preview(&self, preview: Option<MergePreview>) {

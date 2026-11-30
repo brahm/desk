@@ -878,6 +878,15 @@ the table of a spreadsheet of several, with `CurrentDatabaseCommandType`
 document without `MergeSourceKind` has no source; other programs read
 the data source by name from their own registry and find none.
 
+What fills each merge field, as Populate With of Pages 15.4 chooses it
+(B-080), is in the same set: `MergePopulateWith` holds, one per line,
+the name of a merge field and the field or column of the source that
+fills it, with a tab between them, for the merge fields whose own name
+is not the one to look up; `MergeClosestMatch` is `false` when a merge
+field whose field has no datum is left empty rather than taking that of
+the closest field (Substitute closest match), and is absent otherwise.
+At most 1,000 lines are read.
+
 ### Text: headers and footers (`style:header`, `style:footer`)
 
 #### `desk:header-field`

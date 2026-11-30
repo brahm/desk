@@ -540,6 +540,8 @@ fn full_document() -> TextDocument {
             merge_source: Some("/home/ana/Letters/Clients.ods".into()),
             merge_table: Some("Clients".into()),
             merge_kind: Some("spreadsheet".into()),
+            merge_populate: vec![("First Name".into(), "Nome".into())],
+            merge_closest: Some(false),
         },
         style_shortcuts: vec![
             StyleShortcut {

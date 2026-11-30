@@ -418,6 +418,24 @@ fn write_settings(document: &TextDocument) -> Option<String> {
                 config_item(&mut w, "CurrentDatabaseCommandType", "int", "0");
             }
         }
+        // A name with a tab or a line break in it could not be read back:
+        // it is left out.
+        let populate: Vec<String> = text
+            .merge_populate
+            .iter()
+            .filter(|(field, source)| {
+                ![field, source]
+                    .iter()
+                    .any(|s| s.trim().is_empty() || s.contains(['\t', '\n', '\r']))
+            })
+            .map(|(field, source)| format!("{field}\t{source}"))
+            .collect();
+        if !populate.is_empty() {
+            config_item(&mut w, "MergePopulateWith", "string", &populate.join("\n"));
+        }
+        if let Some(closest) = text.merge_closest {
+            config_item(&mut w, "MergeClosestMatch", "boolean", &closest.to_string());
+        }
         if let Some(styles) = &text.chart_styles {
             config_item(&mut w, "ChartStyles", "string", &styles.join("\n"));
         }
