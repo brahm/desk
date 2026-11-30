@@ -649,6 +649,17 @@ impl Edit {
         self.map_runs(start, end, |run| run.attrs.link = link.clone().map(Some))
     }
 
+    /// Puts a reading over the text between two positions, its phonetic
+    /// guide, or takes it away (W071).
+    pub fn set_ruby(
+        &mut self,
+        start: Position,
+        end: Position,
+        reading: Option<Arc<str>>,
+    ) -> Result<(), ModelError> {
+        self.map_runs(start, end, |run| run.attrs.ruby = reading.clone().map(Some))
+    }
+
     /// Makes the text between two positions a bookmark of a name, or not a
     /// bookmark (EST-26).
     pub fn set_bookmark(

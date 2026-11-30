@@ -14,8 +14,8 @@ use std::rc::Rc;
 
 use adw::prelude::*;
 use desk_model::{
-    Baseline, BorderSides, BorderStyle, Brush, Capitalization, CharAttrs, CharFormat, Language,
-    Length, Ligatures, ParaAttrs, ParaBorder, ParaFormat, Rgba, Shadow,
+    Baseline, BorderSides, BorderStyle, Brush, Capitalization, CharAttrs, CharFormat, Emphasis,
+    EmphasisMark, Language, Length, Ligatures, ParaAttrs, ParaBorder, ParaFormat, Rgba, Shadow,
 };
 
 use crate::formatting::{EditorOf, from_gdk, labelled, to_gdk};
@@ -39,6 +39,60 @@ const CAPITALIZATIONS: [Capitalization; 5] = [
     Capitalization::Title,
     Capitalization::Start,
 ];
+
+/// The emphasis marks in the order of their menu (W071).
+const EMPHASES: [Emphasis; 9] = [
+    Emphasis::NONE,
+    Emphasis {
+        mark: EmphasisMark::Dot,
+        below: false,
+    },
+    Emphasis {
+        mark: EmphasisMark::Accent,
+        below: false,
+    },
+    Emphasis {
+        mark: EmphasisMark::Circle,
+        below: false,
+    },
+    Emphasis {
+        mark: EmphasisMark::Disc,
+        below: false,
+    },
+    Emphasis {
+        mark: EmphasisMark::Dot,
+        below: true,
+    },
+    // Word and ODF also put the other marks below: a document that has
+    // them shows them in the menu (W071).
+    Emphasis {
+        mark: EmphasisMark::Accent,
+        below: true,
+    },
+    Emphasis {
+        mark: EmphasisMark::Circle,
+        below: true,
+    },
+    Emphasis {
+        mark: EmphasisMark::Disc,
+        below: true,
+    },
+];
+
+/// The name of an emphasis mark in its menu.
+fn emphasis_name(emphasis: Emphasis) -> String {
+    match (emphasis.mark, emphasis.below) {
+        (EmphasisMark::None, _) => tr("None"),
+        (EmphasisMark::Dot, true) => tr("Dot Below"),
+        (EmphasisMark::Dot, false) => tr("Dot"),
+        (EmphasisMark::Accent, false) => tr("Sesame"),
+        (EmphasisMark::Accent, true) => tr("Sesame Below"),
+        (EmphasisMark::Circle, false) => tr("Circle"),
+        (EmphasisMark::Circle, true) => tr("Circle Below"),
+        (EmphasisMark::Disc, false) => tr("Filled Circle"),
+        (EmphasisMark::Disc, true) => tr("Filled Circle Below"),
+    }
+}
 
 /// The name of a baseline in its menu.
 fn baseline_name(baseline: Baseline) -> String {
@@ -239,6 +293,8 @@ pub struct Effects {
     capitalization: compact::ComboRow,
     ligatures: compact::ComboRow,
     outline: compact::SwitchRow,
+    /// The marks of Chinese, Japanese and Korean (W071).
+    emphasis: compact::ComboRow,
     language: compact::ComboRow,
     /// The tags of the menu of languages, in its order.
     languages: RefCell<Vec<String>>,
@@ -298,6 +354,11 @@ impl Effects {
             .model(&string_list(languages.iter().map(|t| language_name(t))))
             .build();
         character.add(&language);
+        let emphasis = compact::ComboRow::builder()
+            .title(tr("Emphasis Marks"))
+            .model(&string_list(EMPHASES.map(emphasis_name)))
+            .build();
+        character.add(&emphasis);
 
         let paragraph_background =
             ColorRow::new(&tr("Paragraph Background"), Rgba::rgb(255, 255, 117));
@@ -356,6 +417,7 @@ impl Effects {
             capitalization,
             ligatures,
             outline,
+            emphasis,
             language,
             languages: RefCell::new(languages),
             text_background,
@@ -421,6 +483,21 @@ impl Effects {
             }),
         );
         self.baseline.connect_selected_notify(move |_| changed());
+        let changed = with(
+            self,
+            Rc::new(|this, editor| {
+                let emphasis =
+                    EMPHASES[(this.emphasis.selected() as usize).min(EMPHASES.len() - 1)];
+                editor.set_character_attrs(
+                    "Emphasis Marks",
+                    &CharAttrs {
+                        emphasis: Some(emphasis),
+                        ..CharAttrs::default()
+                    },
+                );
+            }),
+        );
+        self.emphasis.connect_selected_notify(move |_| changed());
         let changed = with(
             self,
             Rc::new(|this, editor| {
@@ -670,6 +747,9 @@ impl Effects {
             LIGATURES.iter().position(|l| *l == character.ligatures),
         ));
         self.outline.set_active(character.outline);
+        self.emphasis.set_selected(index(
+            EMPHASES.iter().position(|e| *e == character.emphasis),
+        ));
         let tag = character.language.tag();
         if !self.languages.borrow().iter().any(|t| t == tag) {
             let tags = language_tags(Some(tag));

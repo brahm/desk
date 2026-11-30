@@ -228,6 +228,18 @@ fn run_props(attrs: &CharAttrs, resolved: &CharFormat) -> w::RunProps {
             .as_ref()
             .map(|l| l.tag().to_owned())
             .filter(|t| t != "und" && !t.is_empty()),
+        // Word has dots over or under, circles and commas (W071).
+        emphasis: attrs.emphasis.map(|e| {
+            use desk_model::EmphasisMark;
+            match (e.mark, e.below) {
+                (EmphasisMark::None, _) => "none",
+                (_, true) => "underDot",
+                (EmphasisMark::Circle, _) => "circle",
+                (EmphasisMark::Accent, _) => "comma",
+                (EmphasisMark::Dot | EmphasisMark::Disc, _) => "dot",
+            }
+            .to_owned()
+        }),
     }
 }
 
@@ -747,6 +759,7 @@ impl<'a> Exporter<'a> {
                 placement,
             })],
             former: None,
+            ruby: None,
         }));
         for c in &comments {
             line.push(w::Inline::CommentEnd(*c));
@@ -798,6 +811,7 @@ impl<'a> Exporter<'a> {
                         props: superscript,
                         content: vec![w::RunContent::NoteNumber],
                         former: None,
+                        ruby: None,
                     }));
                     return;
                 }
@@ -817,6 +831,7 @@ impl<'a> Exporter<'a> {
                         w::RunContent::FootnoteReference(id)
                     }],
                     former: None,
+                    ruby: None,
                 }));
             }
             Field::PageOf { paragraph } => {
@@ -920,6 +935,7 @@ impl<'a> Exporter<'a> {
                     },
                     content: vec![w::RunContent::NoteNumber],
                     former: None,
+                    ruby: None,
                 }),
             );
         }
@@ -1089,6 +1105,15 @@ impl<'a> Exporter<'a> {
                 }
             }
             let mut props = self.run_props_of(style, run);
+            // A reading is sized from its text, which Word needs to read
+            // on the run itself (W071).
+            if resolved.ruby.is_some() && props.size.is_none() {
+                props.size = Some(
+                    (resolved.font_size.to_pt() * 2.0)
+                        .round()
+                        .clamp(2.0, 3276.0) as u32,
+                );
+            }
             if resolved
                 .comments
                 .ids()
@@ -1158,6 +1183,8 @@ impl<'a> Exporter<'a> {
                     props,
                     content,
                     former,
+                    // The reading over the text (W071).
+                    ruby: run.attrs.ruby.clone().flatten().map(|r| r.to_string()),
                 }));
             }
         }

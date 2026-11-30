@@ -420,6 +420,9 @@ formatting! {
         font_features: FontFeatures = FontFeatures::none(),
         /// A color behind the text (FMT-20).
         background: Option<Rgba> = None,
+        /// A mark over or under each character, as Chinese, Japanese
+        /// and Korean emphasize text (W071).
+        emphasis: Emphasis = Emphasis::NONE,
         /// The field that the text is, one [`FIELD_CHARACTER`] for each
         /// (EST-27). Fields belong to the text: styles never hold them,
         /// and typed text never takes them.
@@ -433,6 +436,11 @@ formatting! {
         /// The name of the bookmark that the text is (EST-26). A bookmark
         /// is the text that carries its name, which belongs to the text.
         bookmark: Option<Arc<str>> = None,
+        /// The reading shown over the text, its phonetic guide (W071):
+        /// furigana over kanji, pinyin over hanzi. Next runs with the same
+        /// reading share it, centered over all of them. It belongs to the
+        /// text, as links do.
+        ruby: Option<Arc<str>> = None,
         /// The comments that the text is under (W149, REV-08), which
         /// belong to the text, as bookmarks do.
         comments: crate::CommentIds = crate::CommentIds::none(),
@@ -449,6 +457,66 @@ formatting! {
         /// another author (W148, B-070): rejecting the deletion gives it
         /// back. It belongs to the text with its change.
         former: Option<crate::NodeId> = None,
+    }
+}
+
+/// The shape of an emphasis mark (W071), as ODF names them.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+pub enum EmphasisMark {
+    /// No mark.
+    #[default]
+    None,
+    /// A small filled dot, as Chinese and Japanese put over the text.
+    Dot,
+    /// A small circle.
+    Circle,
+    /// A larger filled circle.
+    Disc,
+    /// A sesame, as Japanese puts over the text.
+    Accent,
+}
+
+impl EmphasisMark {
+    /// Every shape, in the order of the menu.
+    pub const ALL: [Self; 5] = [
+        Self::None,
+        Self::Dot,
+        Self::Circle,
+        Self::Disc,
+        Self::Accent,
+    ];
+
+    /// The character drawn for the mark, at half the size of the text.
+    pub fn character(self) -> Option<char> {
+        match self {
+            Self::None => None,
+            Self::Dot => Some('\u{2022}'),
+            Self::Circle => Some('\u{25CB}'),
+            Self::Disc => Some('\u{25CF}'),
+            Self::Accent => Some('\u{FE45}'),
+        }
+    }
+}
+
+/// An emphasis mark and its side (W071).
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+pub struct Emphasis {
+    /// Its shape.
+    pub mark: EmphasisMark,
+    /// Whether it goes under the text rather than over it.
+    pub below: bool,
+}
+
+impl Emphasis {
+    /// No mark.
+    pub const NONE: Self = Self {
+        mark: EmphasisMark::None,
+        below: false,
+    };
+
+    /// Whether there is a mark.
+    pub fn is_some(self) -> bool {
+        self.mark != EmphasisMark::None
     }
 }
 
@@ -1016,12 +1084,13 @@ formatting! {
 
 impl CharAttrs {
     /// The attributes without those that belong to the text: its field,
-    /// its link and its bookmark. Styles never hold them.
+    /// its link, its bookmark and its reading. Styles never hold them.
     pub fn without_field(&self) -> Self {
         Self {
             field: None,
             link: None,
             bookmark: None,
+            ruby: None,
             comments: None,
             change: None,
             formatted: None,
@@ -1037,6 +1106,7 @@ impl CharAttrs {
             field: self.field.clone(),
             link: self.link.clone(),
             bookmark: self.bookmark.clone(),
+            ruby: self.ruby.clone(),
             comments: self.comments.clone(),
             change: self.change,
             formatted: self.formatted.clone(),

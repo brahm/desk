@@ -232,6 +232,27 @@ fn char_css(format: &CharFormat, base: &CharFormat) -> String {
     if format.color != base.color {
         let _ = write!(css, "color:{};", css_color(format.color));
     }
+    if format.emphasis != base.emphasis {
+        // The marks of CSS, with the prefix older readers know (W071).
+        let style = match format.emphasis.mark {
+            desk_model::EmphasisMark::None => "none",
+            desk_model::EmphasisMark::Dot => "filled dot",
+            desk_model::EmphasisMark::Circle => "open circle",
+            desk_model::EmphasisMark::Disc => "filled double-circle",
+            desk_model::EmphasisMark::Accent => "filled sesame",
+        };
+        let side = if format.emphasis.below {
+            "under right"
+        } else {
+            "over right"
+        };
+        for prefix in ["", "-webkit-"] {
+            let _ = write!(
+                css,
+                "{prefix}text-emphasis-style:{style};{prefix}text-emphasis-position:{side};"
+            );
+        }
+    }
     if format.background != base.background {
         match format.background {
             Some(color) => {
@@ -973,6 +994,13 @@ impl<'a> Book<'a> {
         let base = styles.resolve_character(style, None, &CharAttrs::default());
         let mut link_open = false;
         let mut current_link: Option<String> = None;
+        // The reading of the ruby open, inside the link (W071).
+        let mut ruby_open: Option<std::sync::Arc<str>> = None;
+        let close_ruby = |html: &mut String, ruby: &mut Option<std::sync::Arc<str>>| {
+            if let Some(reading) = ruby.take() {
+                let _ = write!(html, "<rt>{}</rt></ruby>", escape(&reading));
+            }
+        };
         for run in paragraph.runs() {
             let format = styles.resolve_character(style, run.style, &run.attrs);
             // Pending changes are accepted: deleted text goes.
@@ -998,6 +1026,7 @@ impl<'a> Book<'a> {
                 .filter(|l| desk_model::linked_page(l).is_none())
                 .map(|l| self.href(l, here));
             if link != current_link {
+                close_ruby(html, &mut ruby_open);
                 if link_open {
                     html.push_str("</a>");
                     link_open = false;
@@ -1007,6 +1036,19 @@ impl<'a> Book<'a> {
                     link_open = true;
                 }
                 current_link = link;
+            }
+            // A field has no reading of its own: its text is worked out.
+            let ruby = if matches!(run.attrs.field, Some(Some(_))) {
+                None
+            } else {
+                format.ruby.clone()
+            };
+            if ruby != ruby_open {
+                close_ruby(html, &mut ruby_open);
+                if ruby.is_some() {
+                    html.push_str("<ruby>");
+                    ruby_open = ruby;
+                }
             }
             if let Some(Some(name)) = &run.attrs.bookmark {
                 let id = self.bookmark_anchor(name);
@@ -1041,6 +1083,7 @@ impl<'a> Book<'a> {
             // hold.
             let nested = link_open && text.contains("<a ");
             if nested {
+                close_ruby(html, &mut ruby_open);
                 html.push_str("</a>");
             }
             if css.is_empty() {
@@ -1052,6 +1095,7 @@ impl<'a> Book<'a> {
                 let _ = write!(html, "<a href=\"{}\">", escape(href));
             }
         }
+        close_ruby(html, &mut ruby_open);
         if link_open {
             html.push_str("</a>");
         }

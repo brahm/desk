@@ -255,6 +255,10 @@ pub struct Run {
     pub content: Vec<RunContent>,
     /// The formatting the text had before a tracked change of it.
     pub former: Option<(Revision, RunProps)>,
+    /// The reading over the text, its phonetic guide: the text of the
+    /// `w:rt` of the `w:ruby` whose base the run is in. Next runs with
+    /// the same reading share one `w:ruby`.
+    pub ruby: Option<String>,
 }
 
 impl Run {
@@ -264,6 +268,7 @@ impl Run {
             props,
             content: vec![RunContent::Text(text.to_owned())],
             former: None,
+            ruby: None,
         }
     }
 }
@@ -472,6 +477,9 @@ pub struct RunProps {
     pub shadow: Option<bool>,
     /// The language, as `pt-BR`.
     pub language: Option<String>,
+    /// `w:em`: an emphasis mark, as `dot`, `comma`, `circle`,
+    /// `underDot` or `none`.
+    pub emphasis: Option<String>,
 }
 
 /// An underline.

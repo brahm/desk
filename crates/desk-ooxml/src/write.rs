@@ -281,6 +281,9 @@ fn run_props(
             },
         );
     }
+    if let Some(emphasis) = &p.emphasis {
+        body.val("w:em", emphasis);
+    }
     if let Some(language) = &p.language {
         body.val("w:lang", language);
     }
@@ -537,8 +540,22 @@ fn paragraph(x: &mut Xml, p: &Paragraph, part: &mut Part) {
 }
 
 fn inlines(x: &mut Xml, content: &[Inline], deleted: bool, part: &mut Part) {
-    for inline in content {
+    let mut i = 0;
+    while let Some(inline) = content.get(i) {
+        i += 1;
         match inline {
+            // The runs next to it with the same reading go in one
+            // w:ruby (W071).
+            Inline::Run(r) if r.ruby.is_some() => {
+                let mut base = vec![r];
+                while let Some(Inline::Run(next)) = content.get(i)
+                    && next.ruby == r.ruby
+                {
+                    base.push(next);
+                    i += 1;
+                }
+                ruby(x, &base, deleted, part);
+            }
             Inline::Run(r) => run(x, r, deleted, part),
             Inline::Hyperlink { target, content } => {
                 match target {
@@ -611,6 +628,48 @@ fn inlines(x: &mut Xml, content: &[Inline], deleted: bool, part: &mut Part) {
             }
         }
     }
+}
+
+/// Runs under one reading: a `w:ruby` in a run of its own, the reading in
+/// half the size of the text, raised over it.
+fn ruby(x: &mut Xml, base: &[&Run], deleted: bool, part: &mut Part) {
+    let Some(first) = base.first() else {
+        return;
+    };
+    let size = first.props.size.unwrap_or(24);
+    let reading = first.ruby.as_deref().unwrap_or_default();
+    x.open("w:r", &[]);
+    x.open("w:ruby", &[]);
+    x.open("w:rubyPr", &[]);
+    x.val("w:rubyAlign", "center");
+    x.val("w:hps", &(size / 2).max(1).to_string());
+    x.val("w:hpsRaise", &size.to_string());
+    x.val("w:hpsBaseText", &size.to_string());
+    x.val("w:lid", first.props.language.as_deref().unwrap_or("ja-JP"));
+    x.close("w:rubyPr");
+    x.open("w:rt", &[]);
+    run(
+        x,
+        &Run {
+            props: RunProps {
+                size: Some((size / 2).max(1)),
+                emphasis: None,
+                ..first.props.clone()
+            },
+            content: vec![RunContent::Text(reading.to_owned())],
+            ..Run::default()
+        },
+        deleted,
+        part,
+    );
+    x.close("w:rt");
+    x.open("w:rubyBase", &[]);
+    for r in base {
+        run(x, r, deleted, part);
+    }
+    x.close("w:rubyBase");
+    x.close("w:ruby");
+    x.close("w:r");
 }
 
 fn run(x: &mut Xml, r: &Run, deleted: bool, part: &mut Part) {

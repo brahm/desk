@@ -280,7 +280,7 @@ thread_local! {
 }
 
 /// The actions that need a document.
-const DOCUMENT_ACTIONS: [&str; 108] = [
+const DOCUMENT_ACTIONS: [&str; 110] = [
     "outline",
     "screen-view",
     "text-size",
@@ -326,6 +326,8 @@ const DOCUMENT_ACTIONS: [&str; 108] = [
     "strikethrough",
     "align",
     "text-direction",
+    "phonetic-guide",
+    "remove-phonetic-guide",
     "inspector",
     "fonts",
     "styles-drawer",
@@ -6190,9 +6192,20 @@ pub(crate) fn format_menu() -> gio::Menu {
         Some(&tr("Paste and _Match Style")),
         Some("win.paste-match-style"),
     );
+    // Format > Phonetic Guide Text… of Pages 15.4 (W071).
+    let guide = gio::Menu::new();
+    guide.append(
+        Some(&tr("P_honetic Guide Text…")),
+        Some("win.phonetic-guide"),
+    );
+    guide.append(
+        Some(&tr("_Remove Phonetic Guide Text")),
+        Some("win.remove-phonetic-guide"),
+    );
     let menu = gio::Menu::new();
     menu.append_section(None, &fonts);
     menu.append_section(None, &styles);
+    menu.append_section(None, &guide);
     menu
 }
 

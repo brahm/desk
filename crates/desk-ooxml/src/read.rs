@@ -420,6 +420,7 @@ fn run_props(e: &Element) -> RunProps {
         outline: on(e, "w:outline"),
         shadow: on(e, "w:shadow"),
         language: e.val("w:lang").map(str::to_owned),
+        emphasis: e.val("w:em").map(str::to_owned),
     }
 }
 
@@ -1118,6 +1119,7 @@ impl Reader<'_> {
                     props: props.clone(),
                     content: std::mem::take(content),
                     former: former.clone(),
+                    ruby: None,
                 })));
             }
         };
@@ -1128,6 +1130,34 @@ impl Reader<'_> {
         for child in e.elements() {
             match child.name.as_str() {
                 "w:t" | "w:delText" => text(&mut content, &child.text()),
+                "w:ruby" => {
+                    // The runs of its base, with its reading.
+                    flush(&mut content, out);
+                    let reading: String = child
+                        .child("w:rt")
+                        .map(|rt| {
+                            rt.children_named("w:r")
+                                .flat_map(|r| r.children_named("w:t"))
+                                .map(Element::text)
+                                .collect()
+                        })
+                        .unwrap_or_default();
+                    let Some(base) = child.child("w:rubyBase") else {
+                        continue;
+                    };
+                    for r in base.children_named("w:r") {
+                        let mut pieces = Vec::new();
+                        self.run(r, deleted, &mut pieces, extra);
+                        for mut piece in pieces {
+                            if let Piece::Inline(Inline::Run(run)) = &mut piece
+                                && !reading.is_empty()
+                            {
+                                run.ruby = Some(reading.clone());
+                            }
+                            out.push(piece);
+                        }
+                    }
+                }
                 "w:tab" | "w:ptab" => content.push(RunContent::Tab),
                 "w:br" => content.push(RunContent::Break(match child.attr("w:type") {
                     Some("page") => BreakKind::Page,
