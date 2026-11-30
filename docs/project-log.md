@@ -3980,6 +3980,12 @@ paragraph, and objects on a second page.
   3D objects, as the filter of LibreOffice does not read them, so it
   goes by the fields every object has and the files of the package.
 - Moved to W6 (B-093): the turn and the description of 3D objects.
+- The tests of the interface typed "ação" as "aço" on the xdotool of
+  2016 (30 November). That xdotool puts a letter the keyboard map lacks
+  on a spare key just before it presses it, and the app read the press
+  with the map it had before. The test now puts those letters on spare
+  keys first, as a keyboard of the language has them. It was a fault of
+  the test, not of Desk.
 
 ## Decisions, with their reasons and consequences
 

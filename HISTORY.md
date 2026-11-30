@@ -75,6 +75,8 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
   lines have the arrows at their ends (#313).
 * Added: in the documents of the current Pages, Desk Writer shows the
   3D objects where Pages placed them (#315).
+* Fixed: the tests of the interface type accented letters again on the
+  xdotool of 2016 (#317).
 * Added: what Pages 15.4 does when it exports, prints, takes a password
   or saves a template, seen on the Mac for the plan of W5 (#287).
 

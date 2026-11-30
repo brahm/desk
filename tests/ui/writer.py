@@ -10,6 +10,7 @@ bus. It reads with PyGObject and the AT-SPI typelib (gir1.2-atspi-2.0)
 and types with xdotool.
 """
 
+import ctypes
 import os
 import re
 import shutil
@@ -119,7 +120,65 @@ def press(*keys):
     time.sleep(0.3)
 
 
+def bind_letters(text):
+    """Puts each letter of text that the keyboard map lacks, as ã, on a
+    spare key of its own, as a keyboard of that language has it. Left to
+    itself xdotool binds such a letter to a spare key just before it
+    presses it, and the app can read the press with the map it had before,
+    so the letter is lost."""
+    missing = {ch for ch in text if not ch.isascii()} - BOUND
+    if not missing:
+        return
+    x11 = ctypes.CDLL("libX11.so.6")
+    x11.XOpenDisplay.restype = ctypes.c_void_p
+    x11.XOpenDisplay.argtypes = [ctypes.c_char_p]
+    x11.XGetKeyboardMapping.restype = ctypes.POINTER(ctypes.c_ulong)
+    x11.XGetKeyboardMapping.argtypes = [ctypes.c_void_p, ctypes.c_ubyte, ctypes.c_int, ctypes.POINTER(ctypes.c_int)]
+    x11.XChangeKeyboardMapping.argtypes = [
+        ctypes.c_void_p, ctypes.c_int, ctypes.c_int, ctypes.POINTER(ctypes.c_ulong), ctypes.c_int
+    ]
+    x11.XDisplayKeycodes.argtypes = [ctypes.c_void_p, ctypes.POINTER(ctypes.c_int), ctypes.POINTER(ctypes.c_int)]
+    x11.XSync.argtypes = [ctypes.c_void_p, ctypes.c_int]
+    x11.XFree.argtypes = [ctypes.c_void_p]
+    x11.XCloseDisplay.argtypes = [ctypes.c_void_p]
+    display = x11.XOpenDisplay(None)
+    if not display:
+        fail("no X display to bind the letters on")
+    try:
+        low, high = ctypes.c_int(), ctypes.c_int()
+        x11.XDisplayKeycodes(display, ctypes.byref(low), ctypes.byref(high))
+        count = high.value - low.value + 1
+        per = ctypes.c_int()
+        keymap = x11.XGetKeyboardMapping(display, low.value, count, ctypes.byref(per))
+        spare = [
+            low.value + key
+            for key in range(count)
+            if all(keymap[key * per.value + level] == 0 for level in range(per.value))
+        ]
+        x11.XFree(keymap)
+        for ch in sorted(missing):
+            if not spare:
+                fail(f"no spare key for {ch!r}")
+            # A letter of Latin-1 has its code as its keysym; the others
+            # have it above 0x1000000.
+            keysym = ord(ch) if ord(ch) < 0x100 else 0x1000000 + ord(ch)
+            syms = (ctypes.c_ulong * per.value)(*([keysym] * 2 + [0] * (per.value - 2)))
+            x11.XChangeKeyboardMapping(display, spare.pop(), per.value, syms, 1)
+            BOUND.add(ch)
+        x11.XSync(display, 0)
+    finally:
+        x11.XCloseDisplay(display)
+    # The app reads the new map when the server tells it the map changed.
+    time.sleep(0.5)
+
+
+# The letters bind_letters put on keys.
+BOUND = set()
+
+
 def type_text(text):
+    """Types text as a keyboard would."""
+    bind_letters(text)
     subprocess.run(["xdotool", "type", "--delay", "60", text], check=True)
     time.sleep(0.3)
 
