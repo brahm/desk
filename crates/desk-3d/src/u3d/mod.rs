@@ -119,17 +119,22 @@ struct Layer {
     texture: String,
     /// The layer of texture coordinates it takes.
     coordinates: usize,
-    /// How its coordinates are moved, as `[a, b, c, d, e, f]` taking `u`
-    /// and `v` to `a u + c v + e` and `b u + d v + f`.
-    transform: [f32; 6],
+    /// How its coordinates are moved: the first two rows of the matrix
+    /// of the layer, by column, taking `(u, v, s, t)` to
+    /// `(m0 u + m2 v + m4 s + m6 t, m1 u + m3 v + m5 s + m7 t)`.
+    transform: [f32; 8],
 }
 
 /// The transform of texture coordinates that leaves them as they are.
-const SAME: [f32; 6] = [1.0, 0.0, 0.0, 1.0, 0.0, 0.0];
+const SAME: [f32; 8] = [1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0];
 
-/// Texture coordinates moved by the transform of their layer.
-fn moved(t: &[f32; 6], [u, v]: [f32; 2]) -> [f32; 2] {
-    [t[0] * u + t[2] * v + t[4], t[1] * u + t[3] * v + t[5]]
+/// Texture coordinates, of four components as U3D has them, moved by the
+/// matrix of their layer.
+fn moved(t: &[f32; 8], [u, v, s, w]: [f32; 4]) -> [f32; 2] {
+    [
+        t[0] * u + t[2] * v + t[4] * s + t[6] * w,
+        t[1] * u + t[3] * v + t[5] * s + t[7] * w,
+    ]
 }
 
 /// The pictures of a texture: how each is compressed, and its bytes.
@@ -246,7 +251,7 @@ impl File {
                     // of its coordinates, used when the mode takes them
                     // as the mesh gives them. A layer cut short keeps
                     // them as they are.
-                    let mut transform = || -> Result<[f32; 6]> {
+                    let mut transform = || -> Result<[f32; 8]> {
                         b.f32()?;
                         b.u8()?;
                         b.u8()?;
@@ -256,7 +261,7 @@ impl File {
                         for v in &mut m {
                             *v = b.f32()?;
                         }
-                        let t = [m[0], m[1], m[4], m[5], m[12], m[13]];
+                        let t = [m[0], m[1], m[4], m[5], m[8], m[9], m[12], m[13]];
                         Ok(if mode == 0 && t.iter().all(|v| v.is_finite()) {
                             t
                         } else {
@@ -478,7 +483,7 @@ impl Builder<'_> {
 
     /// The material of a shading, the layer of texture coordinates its
     /// texture takes, and how they are moved.
-    fn material(&mut self, shaders: Option<&Shaders>, shading: u32) -> (Material, usize, [f32; 6]) {
+    fn material(&mut self, shaders: Option<&Shaders>, shading: u32) -> (Material, usize, [f32; 8]) {
         let shader = shaders
             .and_then(|s| s.get(shading as usize).or_else(|| s.last()))
             .and_then(|list| list.first())
@@ -519,7 +524,7 @@ impl Builder<'_> {
             .clone();
         let mut meshes: HashMap<u32, Mesh> = HashMap::new();
         let mut order = Vec::new();
-        let mut layers: HashMap<u32, (usize, [f32; 6])> = HashMap::new();
+        let mut layers: HashMap<u32, (usize, [f32; 8])> = HashMap::new();
         for (fi, face) in clod.faces.iter().enumerate() {
             let Some(shading) = clod.declaration.shadings.get(face.shading as usize) else {
                 continue;
@@ -572,7 +577,7 @@ impl Builder<'_> {
             {
                 mesh.uvs.extend(t.map(|c| {
                     clod.tex.get(c as usize).map_or([0.0; 2], |v| {
-                        let [u, v] = moved(&transform, [v[0], v[1]]);
+                        let [u, v] = moved(&transform, *v);
                         [u, 1.0 - v]
                     })
                 }));
@@ -739,16 +744,14 @@ mod tests {
 
     #[test]
     fn b_090_texture_coordinates_are_moved_by_their_layer() {
-        assert_eq!(moved(&SAME, [0.25, 0.5]), [0.25, 0.5]);
-        // Twice as many repeats across, moved a half up.
-        assert_eq!(
-            moved(&[2.0, 0.0, 0.0, 1.0, 0.0, 0.5], [0.25, 0.5]),
-            [0.5, 1.0]
-        );
+        assert_eq!(moved(&SAME, [0.25, 0.5, 0.0, 1.0]), [0.25, 0.5]);
+        // Twice as many repeats across, moved a half up by the fourth
+        // component; coordinates whose fourth is 0 are not moved.
+        let t = [2.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.5];
+        assert_eq!(moved(&t, [0.25, 0.5, 0.0, 1.0]), [0.5, 1.0]);
+        assert_eq!(moved(&t, [0.25, 0.5, 0.0, 0.0]), [0.5, 0.5]);
         // A quarter turn.
-        assert_eq!(
-            moved(&[0.0, 1.0, -1.0, 0.0, 0.0, 0.0], [1.0, 0.0]),
-            [0.0, 1.0]
-        );
+        let t = [0.0, 1.0, -1.0, 0.0, 0.0, 0.0, 0.0, 0.0];
+        assert_eq!(moved(&t, [1.0, 0.0, 0.0, 1.0]), [0.0, 1.0]);
     }
 }

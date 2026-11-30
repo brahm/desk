@@ -117,6 +117,10 @@ pub(crate) fn decode(bytes: &[u8]) -> Option<Texture> {
     for i in 0..entries.min(ENTRIES) {
         let at = directory.checked_add(2 + i * 12)?;
         let tag = r.u16(at)?;
+        // Only the entries read are decoded.
+        if !matches!(tag, 256..=259 | 262 | 273 | 277..=279 | 284 | 317 | 320 | 322..=325 | 338) {
+            continue;
+        }
         let Some(values) = r.values(at) else {
             continue;
         };
@@ -170,7 +174,9 @@ fn picture(bytes: &[u8], tags: &Tags) -> Option<Texture> {
             if tw == 0 || th == 0 || tw % 16 != 0 || th % 16 != 0 {
                 return None;
             }
-            if !fits(u64::from(tw), u64::from(th)) {
+            // No larger than the picture, as the tiles of TIFF are
+            // multiples of 16 that cover it.
+            if tw as usize > w.next_multiple_of(16) || th as usize > h.next_multiple_of(16) {
                 return None;
             }
             (
@@ -187,11 +193,26 @@ fn picture(bytes: &[u8], tags: &Tags) -> Option<Texture> {
     };
     let (across, down) = (w.div_ceil(tw), h.div_ceil(th));
     let tiles = across.checked_mul(down)?;
+    let row = tw.checked_mul(samples)?;
+    let size = row.checked_mul(th)?;
+    // Uncompressed strips without their sizes, as some writers leave
+    // them, are as long as they hold, or as the file.
+    let whole: Vec<u32>;
+    let counts = if counts.is_empty() && compression == 1 {
+        whole = offsets
+            .iter()
+            .map(|&o| {
+                let left = bytes.len().saturating_sub(o as usize);
+                u32::try_from(size.min(left)).unwrap_or(u32::MAX)
+            })
+            .collect();
+        &whole
+    } else {
+        counts
+    };
     if offsets.len() < tiles || counts.len() < tiles {
         return None;
     }
-    let row = tw.checked_mul(samples)?;
-    let size = row.checked_mul(th)?;
     let mut pixels = vec![0u8; w * h * samples];
     for (i, (&offset, &count)) in offsets.iter().zip(counts).take(tiles).enumerate() {
         let start = usize::try_from(offset).ok()?;
@@ -235,7 +256,9 @@ fn colors(tags: &Tags, pixels: &[u8], samples: usize) -> Option<Vec<u8>> {
     if samples < color {
         return None;
     }
-    let alpha = samples > color;
+    // The sample after the colors is alpha unless the file says it is
+    // other data.
+    let alpha = samples > color && tags.extra.is_none_or(|e| matches!(e, 1 | 2));
     // Alpha that the colors were multiplied by.
     let associated = alpha && tags.extra == Some(1);
     let map = &tags.color_map;
@@ -531,6 +554,46 @@ mod tests {
         assert_eq!(gray, [255 - 65, 255 - 66, 255 - 65, 255 - 66]);
         // KwKwK: A, then the code being made, AA.
         assert_eq!(lzw(&codes(&[256, 65, 258, 257]), 16), b"AAA");
+        // Uncompressed, without the sizes of its strips.
+        let mut bare = tiff(true, (2, 2), 3, 2, 1, 1, &rgb);
+        let entry = bare.windows(2).position(|w| w == [23, 1]).unwrap();
+        bare[entry] = 0xFF; // an entry not read
+        assert_eq!(decode(&bare).unwrap().rgba, want);
+        // A fourth sample is alpha, unless the file says it is other
+        // data; alpha the colors were multiplied by is taken out.
+        let mut tags = Tags {
+            photometric: Some(2),
+            ..Tags::default()
+        };
+        assert_eq!(colors(&tags, &[90, 80, 70, 0], 4).unwrap(), [90, 80, 70, 0]);
+        tags.extra = Some(0);
+        assert_eq!(
+            colors(&tags, &[90, 80, 70, 0], 4).unwrap(),
+            [90, 80, 70, 255]
+        );
+        tags.extra = Some(1);
+        assert_eq!(
+            colors(&tags, &[40, 20, 0, 128], 4).unwrap(),
+            [79, 39, 0, 128]
+        );
+        // A tile larger than the picture gives none.
+        let tiled = Tags {
+            width: Some(1),
+            height: Some(1),
+            bits: vec![8],
+            photometric: Some(1),
+            tile_width: Some(4096),
+            tile_height: Some(16),
+            tile_offsets: vec![0],
+            tile_counts: vec![1],
+            ..Tags::default()
+        };
+        assert!(picture(&[0; 8], &tiled).is_none());
+        let fitting = Tags {
+            tile_width: Some(16),
+            ..tiled
+        };
+        assert!(picture(&[0; 8], &fitting).is_some());
         // Broken or unread pictures give none.
         assert!(decode(b"II*\0").is_none());
         assert!(decode(&tiff(true, (2, 2), 4, 5, 1, 1, &[0; 16])).is_none());
