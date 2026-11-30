@@ -103,6 +103,8 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
   textures may be TIFF too (#328).
 * Added: 3D objects bend by the skins and move by the blend shapes of
   FBX files and the skins and morph targets of glTF (#329).
+* Added: 3D objects from PRC files take the textures of their
+  materials, PNG, JPEG or pixels inside the file (#330).
 * Added: what Pages 15.4 does when it exports, prints, takes a password
   or saves a template, seen on the Mac for the plan of W5 (#287).
 

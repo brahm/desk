@@ -119,7 +119,7 @@ fn jpeg(bytes: &[u8]) -> Option<Texture> {
 
 /// The texture made smaller, by averaging, until no side is longer than
 /// [`limits::TEXTURE_SIDE`].
-fn shrink(mut texture: Texture) -> Texture {
+pub(crate) fn shrink(mut texture: Texture) -> Texture {
     while texture.width.max(texture.height) > limits::TEXTURE_SIDE {
         let (w, h) = (texture.width as usize, texture.height as usize);
         let (nw, nh) = (w.div_ceil(2), h.div_ceil(2));

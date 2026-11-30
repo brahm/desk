@@ -5,12 +5,18 @@
 //! (D-033).
 //!
 //! A file holds file structures, each with sections packed with zlib:
-//! the globals (colors, materials and styles), the tree (the parts, each
-//! with its representation items, and the product occurrences that place
-//! them), the tessellations (the triangles of the items) and the exact
-//! geometry, which is not read: what is drawn is the tessellation. The
-//! product occurrences at the root are those no other one holds or takes
-//! as its prototype, as the model file would name them.
+//! the globals (colors, materials, textures and styles), the tree (the
+//! parts, each with its representation items, and the product occurrences
+//! that place them), the tessellations (the triangles of the items) and
+//! the exact geometry, which is not read: what is drawn is the
+//! tessellation. The product occurrences at the root are those no other
+//! one holds or takes as its prototype, as the model file would name them.
+//!
+//! The header of a file structure holds its files that are not packed:
+//! the pictures of its textures, PNG, JPEG or pixels (B-083). A face whose
+//! material is a texture takes the first texture coordinates of its
+//! corners; markups and views, which are for the CAD program, are not
+//! read.
 //!
 //! A tree with what this reader does not know is left out, and the
 //! tessellations are drawn where they are, in the color of their faces.
@@ -25,7 +31,7 @@ use std::io::Read as _;
 use bits::Bits;
 
 use crate::matrix::{IDENTITY, Matrix, invert, mul, normal, point, put};
-use crate::{Error, Material, Mesh, Result, Scene, limits, malformed};
+use crate::{Error, Material, Mesh, Result, Scene, Texture, limits, malformed, texture};
 
 const MAGIC: &[u8] = b"PRC";
 
@@ -143,12 +149,36 @@ enum Look {
     },
     Texture {
         generic: Option<usize>,
+        definition: Option<usize>,
+        /// The set of texture coordinates of the corners it takes.
+        coordinates: Option<usize>,
     },
+}
+
+/// A picture: how its pixels are written, the file of the header that
+/// holds them, and its size, which only pixels need.
+#[derive(Clone, Copy, Debug)]
+struct Picture {
+    format: i32,
+    file: Option<usize>,
+    width: u32,
+    height: u32,
+}
+
+/// A texture: its picture, how many coordinates it takes, and whether it
+/// takes the place of the color rather than tinting it.
+#[derive(Clone, Copy, Debug)]
+struct Definition {
+    picture: Option<usize>,
+    dimension: u8,
+    replace: bool,
 }
 
 #[derive(Default)]
 struct Globals {
     colors: Vec<f64>,
+    pictures: Vec<Picture>,
+    definitions: Vec<Definition>,
     looks: Vec<Look>,
     styles: Vec<Style>,
     /// The coordinate systems that items name as their own.
@@ -189,11 +219,13 @@ struct Face {
     colors: Vec<[f32; 3]>,
 }
 
-/// A tessellation of triangles: its corners, each as its point and its
-/// normal, and its faces.
+/// A tessellation of triangles: its corners, each as its point, its
+/// normal and its texture coordinates, not finite when it has none, and
+/// its faces.
 struct Tess {
     points: Vec<[f32; 3]>,
     normals: Vec<[f32; 3]>,
+    uvs: Vec<[f32; 2]>,
     faces: Vec<Face>,
 }
 
@@ -384,16 +416,17 @@ impl<'a> Reader<'a> {
         for _ in 0..self.bits.count()? {
             globals.colors.extend(self.vector()?);
         }
-        self.skip_count(|r| {
+        globals.pictures = self.skip_count(|r| {
             r.expect(PICTURE)?;
             r.base(false)?;
-            r.bits.int()?;
-            for _ in 0..3 {
-                r.bits.uint()?;
-            }
-            Ok(())
+            Ok(Picture {
+                format: r.bits.int()?,
+                file: r.bits.index()?,
+                width: r.bits.uint()?,
+                height: r.bits.uint()?,
+            })
         })?;
-        self.skip_count(Self::texture_definition)?;
+        globals.definitions = self.skip_count(Self::texture_definition)?;
         globals.looks = self.skip_count(Self::look)?;
         self.skip_count(|r| {
             r.expect(LINE_PATTERN)?;
@@ -417,10 +450,10 @@ impl<'a> Reader<'a> {
         Ok(globals)
     }
 
-    fn texture_definition(&mut self) -> Result<()> {
+    fn texture_definition(&mut self) -> Result<Definition> {
         self.expect(TEXTURE_DEFINITION)?;
         self.base(true)?;
-        self.bits.uint()?; // the picture
+        let picture = self.bits.index()?;
         let dimension = self.bits.char()?;
         if self.bits.int()? == 3 {
             return Err(malformed("a PRC texture of a mapping operator"));
@@ -428,7 +461,10 @@ impl<'a> Reader<'a> {
         self.bits.uint()?;
         self.skip_count(|r| r.bits.double())?;
         self.skip_count(|r| r.bits.char())?;
-        if self.bits.int()? == 3 {
+        // How it is applied: tinting the color, in its place (2), blended
+        // with a color of its own (3) or as a decal (4).
+        let function = self.bits.int()?;
+        if function == 3 {
             for _ in 0..4 {
                 self.bits.double()?;
             }
@@ -448,7 +484,11 @@ impl<'a> Reader<'a> {
         if self.bits.bit()? {
             return Err(malformed("a PRC texture transformation"));
         }
-        Ok(())
+        Ok(Definition {
+            picture,
+            dimension,
+            replace: function == 2,
+        })
     }
 
     fn look(&mut self) -> Result<Look> {
@@ -473,10 +513,14 @@ impl<'a> Reader<'a> {
             TEXTURE_APPLICATION => {
                 self.base(true)?;
                 let generic = self.bits.index()?;
-                for _ in 0..3 {
-                    self.bits.uint()?;
-                }
-                Ok(Look::Texture { generic })
+                let definition = self.bits.index()?;
+                self.bits.uint()?; // the next texture
+                let coordinates = self.bits.index()?;
+                Ok(Look::Texture {
+                    generic,
+                    definition,
+                    coordinates,
+                })
             }
             _ => Err(malformed("a PRC material of no known type")),
         }
@@ -724,8 +768,12 @@ impl<'a> Reader<'a> {
         let mut tess = Tess {
             points: Vec::new(),
             normals: Vec::new(),
+            uvs: Vec::new(),
             faces: Vec::new(),
         };
+        // The texture coordinates of each corner, by their offset in the
+        // doubles that come after the faces.
+        let mut uv_at: Vec<Option<u32>> = Vec::new();
         let triple = |values: &[f64], at: u32| -> Option<[f32; 3]> {
             let at = at as usize;
             let v = values.get(at..at.checked_add(3)?)?;
@@ -742,8 +790,9 @@ impl<'a> Reader<'a> {
             let start = self.bits.uint()? as usize;
             let sizes = self.uints()?;
             let uv_count = self.bits.uint()? as usize;
-            // The corners of the face, each its normal and its point.
-            let mut face_corners: Vec<(Option<u32>, u32)> = Vec::new();
+            // The corners of the face, each its normal, its first texture
+            // coordinates and its point.
+            let mut face_corners: Vec<(Option<u32>, Option<u32>, u32)> = Vec::new();
             let mut triangles: Vec<[usize; 3]> = Vec::new();
             let mut at = start;
             let mut next = || -> Option<u32> {
@@ -784,11 +833,12 @@ impl<'a> Reader<'a> {
                         None if has_normals => Some(next()?),
                         None => None,
                     };
+                    let mut uv = None;
                     for _ in 0..uvs {
-                        next()?;
+                        uv = uv.or(Some(next()?));
                     }
                     let point = next()?;
-                    face_corners.push((normal, point));
+                    face_corners.push((normal, uv, point));
                     Some(face_corners.len() - 1)
                 };
                 match base {
@@ -912,12 +962,14 @@ impl<'a> Reader<'a> {
             }
             let base = tess.points.len();
             let mut kept = Vec::with_capacity(face_corners.len());
-            for (normal, point) in &face_corners {
+            let mut kept_uvs = Vec::with_capacity(face_corners.len());
+            for (normal, uv, point) in &face_corners {
                 let Some(p) = triple(&coordinates, *point) else {
                     usable = false;
                     break;
                 };
                 kept.push(p);
+                kept_uvs.push(*uv);
                 if let Some(n) = normal.and_then(|n| triple(&normals, n)) {
                     tess.normals.push(n);
                 }
@@ -927,6 +979,7 @@ impl<'a> Reader<'a> {
                 continue;
             }
             tess.points.extend(kept);
+            uv_at.extend(kept_uvs);
             if tess.normals.len() != tess.points.len() {
                 tess.normals.clear();
             }
@@ -944,19 +997,146 @@ impl<'a> Reader<'a> {
                 },
             });
         }
-        self.doubles()?; // the texture coordinates
+        let coordinates = self.doubles()?;
+        if uv_at.iter().all(Option::is_none) {
+            return Ok(Some(tess));
+        }
+        tess.uvs = uv_at
+            .into_iter()
+            .map(|at| {
+                at.and_then(|at| {
+                    let at = at as usize;
+                    let uv = coordinates.get(at..at.checked_add(2)?)?;
+                    let uv = [*uv.first()? as f32, *uv.get(1)? as f32];
+                    uv.iter().all(|c| c.is_finite()).then_some(uv)
+                })
+                .unwrap_or([f32::NAN; 2])
+            })
+            .collect();
         Ok(Some(tess))
     }
 }
 
 /// What a file structure holds that is drawn.
-struct Structure {
+struct Structure<'a> {
+    /// The files of its header that are not packed.
+    files: Vec<&'a [u8]>,
     globals: Globals,
     tree: Option<Tree>,
     tessellations: Vec<Option<Tess>>,
 }
 
+/// The first files of the header of a file structure that are not
+/// packed, as many as are wanted, those before one that ends past the
+/// file.
+fn files(bytes: &[u8], from: u32, wanted: usize) -> Vec<&[u8]> {
+    let mut out = Vec::new();
+    let Some(data) = bytes.get(from as usize..).filter(|d| d.starts_with(MAGIC)) else {
+        return out;
+    };
+    let mut words = Words {
+        data,
+        at: MAGIC.len(),
+    };
+    let header = |w: &mut Words<'_>| -> Result<u32> {
+        w.u32()?;
+        w.u32()?;
+        w.uuid()?;
+        w.uuid()?;
+        w.u32()
+    };
+    let Ok(n) = header(&mut words) else {
+        return out;
+    };
+    for _ in 0..(n as usize).min(wanted) {
+        let Ok(size) = words.u32() else {
+            break;
+        };
+        let end = words.at.saturating_add(size as usize);
+        let Some(file) = data.get(words.at..end) else {
+            break;
+        };
+        words.at = end;
+        out.push(file);
+    }
+    out
+}
+
+/// The texture of a picture: a PNG or a JPEG as it is, or pixels by
+/// rows from the bottom, as OpenGL takes them, packed with zlib within
+/// what is left of the bytes the file may unpack, or not packed.
+fn picture(bytes: &[u8], picture: &Picture, left: &mut u64) -> Option<Texture> {
+    let channels: usize = match picture.format {
+        0 | 1 => return texture::decode(bytes),
+        2 => 3,
+        3 => 4,
+        4 => 1,
+        5 => 2,
+        _ => return None,
+    };
+    let (width, height) = (picture.width, picture.height);
+    if !texture::fits(u64::from(width), u64::from(height)) {
+        return None;
+    }
+    let row = width as usize * channels;
+    let size = row * height as usize;
+    let budget = (size as u64).min(*left);
+    let mut rest = budget;
+    let unpacked = inflate(bytes, 0, &mut rest);
+    *left -= if unpacked.is_ok() {
+        budget - rest
+    } else {
+        budget
+    };
+    let pixels = match unpacked {
+        Ok(p) if p.len() == size => p,
+        _ if bytes.len() == size => bytes.to_vec(),
+        _ => return None,
+    };
+    let mut rgba = Vec::with_capacity(size / channels * 4);
+    for line in pixels.chunks_exact(row).rev() {
+        for p in line.chunks_exact(channels) {
+            rgba.extend_from_slice(&match *p {
+                [g] => [g, g, g, 255],
+                [g, a] => [g, g, g, a],
+                [r, g, b] => [r, g, b, 255],
+                [r, g, b, a] => [r, g, b, a],
+                _ => return None,
+            });
+        }
+    }
+    Some(texture::shrink(Texture {
+        width,
+        height,
+        rgba,
+    }))
+}
+
 impl Globals {
+    /// The texture of a style, when its material is one of two
+    /// coordinates that takes the first set of those of the corners.
+    fn definition(&self, style: Option<usize>) -> Option<Definition> {
+        let style = style.and_then(|i| self.styles.get(i))?;
+        if !style.material {
+            return None;
+        }
+        let Some(Look::Texture {
+            definition,
+            coordinates,
+            ..
+        }) = style.index.and_then(|i| self.looks.get(i))
+        else {
+            return None;
+        };
+        if coordinates.is_some_and(|c| c != 0) {
+            return None;
+        }
+        self.definitions
+            .get((*definition)?)
+            .filter(|d| d.dimension == 2)
+            .copied()
+    }
+
     /// The material of a style.
     fn material(&self, style: Option<usize>) -> Material {
         let Some(style) = style.and_then(|i| self.styles.get(i)) else {
@@ -972,7 +1152,7 @@ impl Globals {
         // has.
         let (color, mut alpha) = if style.material {
             let mut look = style.index.and_then(|i| self.looks.get(i));
-            if let Some(Look::Texture { generic }) = look {
+            if let Some(Look::Texture { generic, .. }) = look {
                 look = generic.and_then(|i| self.looks.get(i));
             }
             match look {
@@ -1027,6 +1207,15 @@ struct Builder {
     /// The occurrences and items visited, which a tree that holds the
     /// same ones many times makes many.
     visits: usize,
+    /// The textures of the scene made of pictures, by where their bytes
+    /// are in the file and how they are read: file structures may share
+    /// them.
+    textures: HashMap<(usize, usize, i32, u32, u32), Option<usize>>,
+    /// The pictures decoded or tried, no more than the textures of a
+    /// scene.
+    tried: usize,
+    /// What is left of the bytes that the file may unpack.
+    left: u64,
 }
 
 impl Builder {
@@ -1038,23 +1227,53 @@ impl Builder {
         Ok(())
     }
 
+    /// The texture of the scene that the picture of a texture definition
+    /// makes, once.
+    fn texture(&mut self, s: &Structure<'_>, definition: &Definition) -> Option<usize> {
+        let p = definition.picture.and_then(|p| s.globals.pictures.get(p))?;
+        let bytes = *s.files.get(p.file?)?;
+        let key = (
+            bytes.as_ptr() as usize,
+            bytes.len(),
+            p.format,
+            p.width,
+            p.height,
+        );
+        if let Some(&t) = self.textures.get(&key) {
+            return t;
+        }
+        if self.tried >= limits::TEXTURES {
+            return None;
+        }
+        self.tried += 1;
+        let t = picture(bytes, p, &mut self.left).map(|t| {
+            self.scene.textures.push(t);
+            self.scene.textures.len() - 1
+        });
+        self.textures.insert(key, t);
+        t
+    }
+
     /// A tessellation, placed by a matrix and in a style its faces do not
     /// name themselves: one mesh for each material.
     fn draw(
         &mut self,
-        globals: &Globals,
+        s: &Structure<'_>,
         tess: &Tess,
         m: &Matrix,
         style: Option<usize>,
     ) -> Result<()> {
+        let globals = &s.globals;
         let m = mul(m, &STAGE);
         let inverse = invert(&m);
-        let mut meshes: HashMap<([u32; 4], bool), usize> = HashMap::new();
+        let mut meshes: HashMap<([u32; 4], bool, Option<usize>), usize> = HashMap::new();
         'faces: for face in &tess.faces {
+            let definition = globals.definition(face.style.or(style));
             // The corners of the face, each once, placed; a face with a
             // corner that is not finite there is left out.
             let mut taken: HashMap<u32, u32> = HashMap::new();
             let (mut positions, mut normals, mut colors) = (Vec::new(), Vec::new(), Vec::new());
+            let mut uvs = Vec::new();
             let mut triangles = Vec::with_capacity(face.triangles.len());
             for t in &face.triangles {
                 let mut out = [0u32; 3];
@@ -1087,14 +1306,33 @@ impl Builder {
                     if let Some(color) = face.colors.get((c as usize).wrapping_sub(face.first)) {
                         colors.push(*color);
                     }
+                    if let Some(&uv) = tess.uvs.get(c as usize)
+                        && definition.is_some()
+                        && uv.iter().all(|v| v.is_finite())
+                    {
+                        uvs.push(uv);
+                    }
                     taken.insert(c, i);
                     *o = i;
                 }
                 triangles.push(out);
             }
-            let material = globals.material(face.style.or(style));
+            let mut material = globals.material(face.style.or(style));
+            // A face takes its texture when each of its corners has
+            // coordinates in it.
+            let texture = match definition {
+                Some(d) if uvs.len() == positions.len() => self.texture(s, &d),
+                _ => None,
+            };
+            if texture.is_some() {
+                material.texture = texture;
+                if definition.is_some_and(|d| d.replace) {
+                    material.color = [1.0; 4];
+                    material.translucent = false;
+                }
+            }
             let colored = !face.colors.is_empty();
-            let key = (material.color.map(f32::to_bits), colored);
+            let key = (material.color.map(f32::to_bits), colored, texture);
             let at = *meshes.entry(key).or_insert_with(|| {
                 self.scene.meshes.push(Mesh {
                     material,
@@ -1121,6 +1359,9 @@ impl Builder {
             } else {
                 mesh.colors.clear();
             }
+            if texture.is_some() {
+                mesh.uvs.extend(uvs);
+            }
             mesh.positions.extend(positions);
             mesh.triangles
                 .extend(triangles.into_iter().map(|t| t.map(|c| base + c)));
@@ -1130,7 +1371,7 @@ impl Builder {
 
     fn occurrence(
         &mut self,
-        s: &Structure,
+        s: &Structure<'_>,
         tree: &Tree,
         index: usize,
         parent: &Matrix,
@@ -1171,7 +1412,7 @@ impl Builder {
 
     fn item(
         &mut self,
-        s: &Structure,
+        s: &Structure<'_>,
         item: &Item,
         parent: &Matrix,
         style: Option<usize>,
@@ -1188,7 +1429,7 @@ impl Builder {
             .and_then(|t| s.tessellations.get(t))
             .and_then(Option::as_ref)
         {
-            self.draw(&s.globals, tess, &m, style)?;
+            self.draw(s, tess, &m, style)?;
         }
         for child in &item.children {
             self.item(s, child, &m, style, depth + 1)?;
@@ -1196,7 +1437,7 @@ impl Builder {
         Ok(())
     }
 
-    fn structure(&mut self, s: &Structure) -> Result<()> {
+    fn structure(&mut self, s: &Structure<'_>) -> Result<()> {
         if let Some(tree) = &s.tree
             && !tree.occurrences.is_empty()
         {
@@ -1214,7 +1455,7 @@ impl Builder {
             return Ok(());
         }
         for tess in s.tessellations.iter().flatten() {
-            self.draw(&s.globals, tess, &IDENTITY, None)?;
+            self.draw(s, tess, &IDENTITY, None)?;
         }
         Ok(())
     }
@@ -1248,9 +1489,11 @@ pub(crate) fn read(bytes: &[u8]) -> Result<Scene> {
         }
         offsets.push((0..k).map(|_| words.u32()).collect::<Result<Vec<u32>>>()?);
     }
-    let mut builder = Builder::default();
+    let mut builder = Builder {
+        left: limits::FILE_BYTES,
+        ..Builder::default()
+    };
     let mut read_any = false;
-    let mut left = limits::FILE_BYTES;
     // A section of a file structure: none when it has none or it does
     // not read, and an error when it is too large.
     fn section<T>(
@@ -1272,14 +1515,24 @@ pub(crate) fn read(bytes: &[u8]) -> Result<Scene> {
     for offsets in offsets {
         // The sections after the header: the globals, the tree and the
         // tessellations.
-        let Some(tessellations) = section(bytes, &offsets, 3, &mut left, |r| r.tessellations())?
-        else {
+        let left = &mut builder.left;
+        let Some(tessellations) = section(bytes, &offsets, 3, left, |r| r.tessellations())? else {
             continue;
         };
         read_any = true;
-        let globals = section(bytes, &offsets, 1, &mut left, |r| r.globals())?.unwrap_or_default();
-        let tree = section(bytes, &offsets, 2, &mut left, |r| r.tree())?;
+        let globals = section(bytes, &offsets, 1, left, |r| r.globals())?.unwrap_or_default();
+        let tree = section(bytes, &offsets, 2, left, |r| r.tree())?;
+        // The files of the header, as many as its pictures name.
+        let wanted = globals
+            .pictures
+            .iter()
+            .filter_map(|p| p.file)
+            .max()
+            .map_or(0, |f| f.saturating_add(1));
         builder.structure(&Structure {
+            files: offsets
+                .first()
+                .map_or_else(Vec::new, |&o| files(bytes, o, wanted)),
             globals,
             tree,
             tessellations,
@@ -1512,6 +1765,7 @@ mod tests {
                 [1.0, 0.0, 0.0],
             ],
             normals: Vec::new(),
+            uvs: Vec::new(),
             faces: vec![
                 Face {
                     style: None,
@@ -1528,9 +1782,13 @@ mod tests {
             ],
         };
         let mut builder = Builder::default();
-        builder
-            .draw(&Globals::default(), &tess, &IDENTITY, None)
-            .unwrap();
+        let s = Structure {
+            files: Vec::new(),
+            globals: Globals::default(),
+            tree: None,
+            tessellations: Vec::new(),
+        };
+        builder.draw(&s, &tess, &IDENTITY, None).unwrap();
         assert_eq!(builder.scene.triangle_count(), 1);
         assert_eq!(builder.scene.meshes[0].positions.len(), 3);
     }
@@ -1546,5 +1804,227 @@ mod tests {
         assert_eq!(inflate(&packed, 0, &mut left).unwrap().len(), 1000);
         assert_eq!(left, 500);
         assert_eq!(inflate(&packed, 0, &mut left), Err(Error::TooLarge));
+    }
+
+    fn packed(bytes: &[u8]) -> Vec<u8> {
+        use std::io::Write as _;
+        let mut packed =
+            flate2::write::ZlibEncoder::new(Vec::new(), flate2::Compression::default());
+        packed.write_all(bytes).unwrap();
+        packed.finish().unwrap()
+    }
+
+    /// The base of an entity with no attributes and the name of the last,
+    /// and the identifiers of one that can be named.
+    fn base(w: &mut Writer, referable: bool) {
+        w.uint(0).bit(true);
+        if referable {
+            w.uint(0).uint(0).uint(0);
+        }
+    }
+
+    /// Globals of a white material, a texture of a picture in the first
+    /// file of the header, in a way of applying it, and the style of it.
+    fn textured_globals(format: u32, width: u32, height: u32, function: u32) -> Vec<u8> {
+        let mut w = Writer::default();
+        w.uint(0).uint(GLOBALS);
+        base(&mut w, false);
+        w.uint(0).double(1.0).double(1.0).bit(false).uint(0);
+        // A color, white.
+        w.uint(1).double(1.0).double(1.0).double(1.0);
+        // The picture.
+        w.uint(1).uint(PICTURE);
+        base(&mut w, false);
+        w.uint(format).uint(1).uint(width).uint(height);
+        // Its texture, stored coordinates of two dimensions.
+        w.uint(1).uint(TEXTURE_DEFINITION);
+        base(&mut w, true);
+        w.uint(1).char(2).uint(1).uint(0).uint(0).uint(0);
+        w.uint(function).uint(0).uint(0).char(0).uint(0).uint(0);
+        w.bit(false);
+        // A material of the white color, and its texture.
+        w.uint(2).uint(MATERIAL);
+        base(&mut w, true);
+        w.uint(0).uint(1).uint(0).uint(0);
+        w.double(0.0)
+            .double(0.0)
+            .double(1.0)
+            .double(0.0)
+            .double(0.0);
+        w.uint(TEXTURE_APPLICATION);
+        base(&mut w, true);
+        w.uint(1).uint(1).uint(0).uint(0);
+        // No line pattern; the style of the texture.
+        w.uint(0).uint(1).uint(STYLE);
+        base(&mut w, true);
+        w.double(1.0)
+            .bit(false)
+            .uint(0)
+            .bit(true)
+            .uint(2)
+            .bit(false);
+        w.bit(false).bit(false).bit(false);
+        // No fill pattern, coordinate system nor user data.
+        w.uint(0).uint(0).uint(0);
+        w.bytes()
+    }
+
+    /// The tessellation of a triangle in the style of the texture, with
+    /// the texture coordinates of its corners.
+    fn textured_tessellation() -> Vec<u8> {
+        let mut w = Writer::default();
+        w.uint(TESSELLATION);
+        base(&mut w, false);
+        w.uint(1).uint(TESS_3D);
+        w.bit(false).uint(9);
+        for v in [0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0] {
+            w.double(v);
+        }
+        w.bit(false).bit(false).bit(false).uint(0).uint(0);
+        // Each corner its texture coordinates and its point.
+        w.uints(&[0, 0, 2, 3, 4, 6]);
+        w.uint(1).uint(TESS_FACE);
+        w.uint(1).uint(1).uint(0).uints(&[]);
+        w.uint(TRIANGLE << 8).uint(0).uints(&[1]).uint(1);
+        w.bit(false).uint(0);
+        w.uint(6);
+        for v in [0.0, 0.0, 1.0, 0.0, 0.0, 1.0] {
+            w.double(v);
+        }
+        w.bytes()
+    }
+
+    /// A file of one file structure, with a file in its header.
+    fn file(file: &[u8], globals: &[u8], tessellation: &[u8]) -> Vec<u8> {
+        let word = |out: &mut Vec<u8>, v: u32| out.extend(v.to_le_bytes());
+        let sections = [packed(globals), packed(&[0]), packed(tessellation)];
+        let mut header = MAGIC.to_vec();
+        for _ in 0..10 {
+            word(&mut header, 0);
+        }
+        word(&mut header, 1);
+        word(&mut header, file.len() as u32);
+        header.extend(file);
+        let mut out = MAGIC.to_vec();
+        for _ in 0..10 {
+            word(&mut out, 0);
+        }
+        word(&mut out, 1);
+        for _ in 0..5 {
+            word(&mut out, 0);
+        }
+        word(&mut out, 4);
+        let mut at = out.len() + 16;
+        for len in std::iter::once(header.len()).chain(sections.iter().map(Vec::len)) {
+            word(&mut out, at as u32);
+            at += len;
+        }
+        out.extend(header);
+        for s in sections {
+            out.extend(s);
+        }
+        out
+    }
+
+    #[test]
+    fn b_083_a_texture_of_a_png_in_the_header_is_drawn() {
+        let png = texture::encode(&Texture {
+            width: 2,
+            height: 1,
+            rgba: vec![255, 0, 0, 255, 0, 0, 255, 255],
+        })
+        .unwrap();
+        let bytes = file(
+            &png,
+            &textured_globals(0, 0, 0, 1),
+            &textured_tessellation(),
+        );
+        let scene = read(&bytes).unwrap();
+        assert_eq!(scene.textures.len(), 1);
+        assert_eq!(scene.textures[0].rgba, [255, 0, 0, 255, 0, 0, 255, 255]);
+        let mesh = &scene.meshes[0];
+        assert_eq!(mesh.material.texture, Some(0));
+        assert_eq!(mesh.material.color, [1.0; 4]);
+        assert_eq!(mesh.uvs, [[0.0, 0.0], [1.0, 0.0], [0.0, 1.0]]);
+        // A picture that is not there leaves the color.
+        let bytes = file(
+            b"not a picture",
+            &textured_globals(0, 0, 0, 1),
+            &textured_tessellation(),
+        );
+        let scene = read(&bytes).unwrap();
+        assert!(scene.textures.is_empty());
+        assert_eq!(scene.meshes[0].material.texture, None);
+        assert!(scene.meshes[0].uvs.is_empty());
+        assert_eq!(scene.meshes[0].triangles.len(), 1);
+    }
+
+    #[test]
+    fn b_083_pixels_packed_or_not_are_rows_from_the_bottom() {
+        // Two rows of one pixel, gray with alpha: dark, then light.
+        let pixels = [10, 255, 200, 128];
+        for file in [packed(&pixels), pixels.to_vec()] {
+            let p = Picture {
+                format: 5,
+                file: Some(0),
+                width: 1,
+                height: 2,
+            };
+            let mut left = 100;
+            let t = picture(&file, &p, &mut left).unwrap();
+            assert_eq!(t.rgba, [200, 200, 200, 128, 10, 10, 10, 255]);
+        }
+        // Pixels that are too few, or of a size past the limit, are left
+        // out.
+        let p = Picture {
+            format: 2,
+            file: Some(0),
+            width: 2,
+            height: 2,
+        };
+        assert!(picture(&pixels, &p, &mut u64::MAX.clone()).is_none());
+        // Packed pixels past what is left are not unpacked.
+        let p = Picture {
+            format: 5,
+            width: 1,
+            height: 2,
+            ..p
+        };
+        let mut left = 3;
+        assert!(picture(&packed(&pixels), &p, &mut left).is_none());
+        assert_eq!(left, 0);
+        let p = Picture {
+            width: 1 << 20,
+            height: 1 << 20,
+            ..p
+        };
+        assert!(picture(&pixels, &p, &mut u64::MAX.clone()).is_none());
+        // Replacing the color makes it white.
+        let png = texture::encode(&Texture {
+            width: 1,
+            height: 1,
+            rgba: vec![0, 255, 0, 255],
+        })
+        .unwrap();
+        let globals = textured_globals(1, 0, 0, 2);
+        let scene = read(&file(&png, &globals, &textured_tessellation())).unwrap();
+        // A PNG named a JPEG is still read for what it is.
+        assert_eq!(scene.meshes[0].material.texture, Some(0));
+        assert_eq!(scene.meshes[0].material.color, [1.0; 4]);
+    }
+
+    #[test]
+    fn b_083_the_files_of_a_header_end_at_one_past_the_file() {
+        let mut header = MAGIC.to_vec();
+        for v in [0u32; 10].into_iter().chain([3, 2]) {
+            header.extend(v.to_le_bytes());
+        }
+        header.extend(b"ab");
+        header.extend(9u32.to_le_bytes());
+        header.extend(b"cd");
+        assert_eq!(files(&header, 0, 3), [b"ab"]);
+        assert!(files(&header, 0, 0).is_empty());
+        assert!(files(&header, 1, 3).is_empty());
+        assert!(files(&header, u32::MAX, 3).is_empty());
     }
 }
