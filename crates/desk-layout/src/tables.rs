@@ -237,6 +237,20 @@ pub(crate) fn text_lines(
     width: f32,
     system: &mut TextSystem,
 ) -> Vec<PlacedLine> {
+    let ltr = desk_model::Direction::LeftToRight;
+    text_lines_in(document, text, attrs, alignment, ltr, width, system)
+}
+
+/// The same, from right to left or from left to right (W139).
+fn text_lines_in(
+    document: &Document,
+    text: &str,
+    attrs: &CharAttrs,
+    alignment: Alignment,
+    direction: desk_model::Direction,
+    width: f32,
+    system: &mut TextSystem,
+) -> Vec<PlacedLine> {
     let styles = document.styles();
     let settings = document.text_settings();
     let mut out = Vec::new();
@@ -248,6 +262,7 @@ pub(crate) fn text_lines(
             styles.default_paragraph(),
             ParaAttrs {
                 alignment: Some(alignment),
+                direction: Some(direction),
                 space_before: Some(desk_model::Length::ZERO),
                 space_after: Some(desk_model::Length::ZERO),
                 first_line_indent: Some(desk_model::Length::ZERO),
@@ -380,7 +395,16 @@ pub fn lay_out_table(
                 _ => shown.text.clone(),
             };
             let numeric = shown.numeric;
-            let alignment = match (cell.style.h_align, numeric) {
+            // From right to left, the cells read from right to left, and
+            // text starts on the right and numbers end on the left
+            // (W139).
+            let rtl = table.options.right_to_left;
+            let direction = if rtl {
+                desk_model::Direction::RightToLeft
+            } else {
+                desk_model::Direction::LeftToRight
+            };
+            let alignment = match (cell.style.h_align, numeric != rtl) {
                 (HAlign::Left, _) | (HAlign::Auto, false) => Alignment::Left,
                 (HAlign::Center, _) => Alignment::Center,
                 (HAlign::Right, _) | (HAlign::Auto, true) => Alignment::Right,
@@ -391,9 +415,18 @@ pub fn lay_out_table(
             let lines = if text.is_empty() {
                 Vec::new()
             } else if wrap {
-                text_lines(document, &text, &attrs, alignment, inner, system)
+                text_lines_in(document, &text, &attrs, alignment, direction, inner, system)
             } else {
-                text_lines(document, &text, &attrs, Alignment::Left, 100_000.0, system)
+                let width = 100_000.0;
+                text_lines_in(
+                    document,
+                    &text,
+                    &attrs,
+                    Alignment::Left,
+                    direction,
+                    width,
+                    system,
+                )
             };
             let symbol = match &shown.left_symbol {
                 Some(s) => text_lines(document, s, &attrs, Alignment::Left, inner, system),
@@ -511,8 +544,9 @@ pub fn lay_out_table(
             if natural > inner_w {
                 let next = span.col_end() as usize;
                 let blocked = next >= table.cols() as usize || filled[span.row as usize][next];
-                // From right to left, the text runs on to the left, and
-                // the cell before it is on the right (W139).
+                // From right to left, text that starts on the right runs
+                // on to the left, into the next cell, and the cell before
+                // it is on the right (W139).
                 let back = if table.options.right_to_left {
                     HAlign::Left
                 } else {

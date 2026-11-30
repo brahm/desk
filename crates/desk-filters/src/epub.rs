@@ -540,7 +540,8 @@ impl<'a> Book<'a> {
         };
         let locale = locale(document);
         let values = t.values(today());
-        // The columns from the right (W139).
+        // The columns from the right, and the text of the cells from
+        // right to left, as Desk lays them out (W139).
         let mut out = String::from(if t.options.right_to_left {
             "<table dir=\"rtl\">\n"
         } else {
@@ -583,7 +584,12 @@ impl<'a> Book<'a> {
                         fill.r, fill.g, fill.b
                     );
                 }
+                let shown = t.shown(&values, r, c, &locale);
                 css.push_str(match style.h_align {
+                    // Numbers end where the text of the cell would end,
+                    // as Desk lays them out; the cells of a table from
+                    // right to left read from right to left (W139).
+                    desk_table::HAlign::Auto if shown.numeric => "text-align:end;",
                     desk_table::HAlign::Auto => "",
                     desk_table::HAlign::Left => "text-align:left;",
                     desk_table::HAlign::Center => "text-align:center;",
@@ -601,7 +607,6 @@ impl<'a> Book<'a> {
                     let _ = write!(out, " style=\"{}\"", escape(&css));
                 }
                 out.push('>');
-                let shown = t.shown(&values, r, c, &locale);
                 let lines: Vec<String> = shown.text.split('\n').map(escape).collect();
                 out.push_str(&lines.join("<br/>"));
                 let _ = write!(out, "</{tag}>");

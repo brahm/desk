@@ -255,3 +255,47 @@ fn w139_a_table_from_right_to_left_has_its_first_column_on_the_right() {
         Some((0.0, right.rows[0], 50.0, 20.0))
     );
 }
+
+#[test]
+fn w139_text_of_a_table_from_right_to_left_starts_on_the_right() {
+    // Text starts on the right of its cell and numbers end on its left;
+    // text too long for its cell runs on into the empty cell on its
+    // left, as it runs into the one on its right from left to right.
+    let mut table = Table::new(2, 3);
+    table.options.right_to_left = true;
+    table.type_text(1, 0, "um", &Locale::pt_br());
+    table.type_text(1, 1, "12", &Locale::pt_br());
+    table.type_text(
+        0,
+        0,
+        "uma legenda longa demais para a coluna",
+        &Locale::pt_br(),
+    );
+    table.cell_mut(0, 0).style.wrap = false;
+    let layout = lay_out(&table);
+    let pad = table.style.padding as f32 / 1000.0;
+    let ends = |row, col| {
+        let c = cell(&layout, row, col);
+        // Where the glyphs of its first line start and end.
+        let line = &c.lines[0];
+        let start = line.line.runs.iter().map(|r| r.x).fold(f32::MAX, f32::min);
+        let end = line
+            .line
+            .runs
+            .iter()
+            .map(|r| r.x + r.advance)
+            .fold(0.0, f32::max);
+        (c.rect, line.origin.0 + start, line.origin.0 + end)
+    };
+    let (rect, _, end) = ends(1, 0);
+    assert!(
+        (end - (rect.0 + rect.2 - pad)).abs() < 0.5,
+        "{end} {rect:?}"
+    );
+    let (rect, start, _) = ends(1, 1);
+    assert!((start - (rect.0 + pad)).abs() < 0.5, "{start} {rect:?}");
+    let long = cell(&layout, 0, 0);
+    assert!(!long.overflow);
+    let (rect, start, end) = ends(0, 0);
+    assert!(start < rect.0 && (end - (rect.0 + rect.2 - pad)).abs() < 0.5);
+}
