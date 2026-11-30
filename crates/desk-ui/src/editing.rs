@@ -450,6 +450,9 @@ struct State {
     /// Whether something outside the history changed since then, as the
     /// lock of the document (W027) or its password (W026).
     changed_outside: bool,
+    /// How many times something outside the history changed, so that a
+    /// save that ends later knows whether it saw the last change (B-058).
+    outside_changes: u64,
     /// Formatting chosen with nothing selected, which the next text typed
     /// at the cursor takes.
     pending: Option<CharAttrs>,
@@ -651,6 +654,14 @@ struct ItemDrag {
     target: Option<(usize, u8)>,
 }
 
+/// The document at a moment, as the history names it, for a save that
+/// ends later (B-058).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct SavePoint {
+    last: Option<u64>,
+    outside: u64,
+}
+
 /// Edits the document of a window.
 #[derive(Clone)]
 pub struct TextEditor {
@@ -710,6 +721,7 @@ impl TextEditor {
                 next_action: 0,
                 saved: None,
                 changed_outside: false,
+                outside_changes: 0,
                 on_change: Vec::new(),
                 on_comment: Vec::new(),
                 unit: Unit::Character,
@@ -783,6 +795,25 @@ impl TextEditor {
         }
     }
 
+    /// Whether this is the same editor as `other`.
+    pub fn is(&self, other: &TextEditor) -> bool {
+        Rc::ptr_eq(&self.state, &other.state)
+    }
+
+    /// The first of [`Self::saved_pages`], for the preview of the file,
+    /// drawn from the layout the window has when it can be.
+    pub fn saved_first_page(&self) -> Option<DisplayList> {
+        if self.editing_page_templates() || self.state.borrow().merge_preview.is_some() {
+            return self.saved_pages().into_iter().next();
+        }
+        let state = self.state.borrow();
+        let layout = Self::main_layout(&state);
+        layout
+            .pages
+            .first()
+            .map(|page| DisplayList::from_page(layout, page))
+    }
+
     /// The pages as a saved file shows them: without the data of the
     /// preview of a mail merge, which is not in the document (MAL-04).
     pub fn saved_pages(&self) -> Vec<DisplayList> {
@@ -829,7 +860,9 @@ impl TextEditor {
     /// Notes that something outside the history changed, as the password
     /// of the document (W026), so that it is saved.
     pub fn note_changed_outside(&self) {
-        self.state.borrow_mut().changed_outside = true;
+        let mut state = self.state.borrow_mut();
+        state.changed_outside = true;
+        state.outside_changes += 1;
         self.changed();
     }
 
@@ -863,7 +896,38 @@ impl TextEditor {
                 visit.set_locked(locked);
             }
             state.changed_outside = true;
+            state.outside_changes += 1;
             state.typing = false;
+        }
+        self.changed();
+    }
+
+    /// The document as it is now, for a save that ends later and then
+    /// gives it to [`Self::mark_saved_at`] (B-058). The next letter typed
+    /// starts a new action, so that what is typed while the file is
+    /// written is not taken as saved.
+    pub fn save_point(&self) -> SavePoint {
+        let mut state = self.state.borrow_mut();
+        state.typing = false;
+        let last = match &state.story {
+            Some(mode) => state.undo.last().or(mode.undo.last()),
+            None => state.undo.last(),
+        };
+        SavePoint {
+            last: last.map(|a| a.2),
+            outside: state.outside_changes,
+        }
+    }
+
+    /// Notes that the document as it was at `point` was saved: the
+    /// changes made since are still to save.
+    pub fn mark_saved_at(&self, point: SavePoint) {
+        {
+            let mut state = self.state.borrow_mut();
+            state.saved = point.last;
+            if state.outside_changes == point.outside {
+                state.changed_outside = false;
+            }
         }
         self.changed();
     }

@@ -3736,7 +3736,10 @@ def automatic_saving(work):
         type_text(" autosaved")
         wait_for("the document to save itself", lambda: saved_content(letter, "autosaved"))
         check("a document with a file saves itself as it is edited, without Ctrl+S (DOC-11)", True)
-        check("and its title shows no unsaved changes (DOC-11)", not window_named("•"))
+        # The file is written on another thread, and the window takes in
+        # the end of the write just after (B-058).
+        wait_for("the title to show no unsaved changes", lambda: not window_named("•"))
+        check("and its title shows no unsaved changes (DOC-11)", True)
         check("the file as it was opened is kept as a version (DOC-11)", versions_of(work) == ["opened"])
         press("ctrl+s")
         wait_for("a version kept", lambda: versions_of(work) == ["opened", "saved"])

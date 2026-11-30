@@ -3986,6 +3986,9 @@ paragraph, and objects on a second page.
   with the map it had before. The test now puts those letters on spare
   keys first, as a keyboard of the language has them. It was a fault of
   the test, not of Desk.
+- Step 11 began with automatic saving (B-058, 30 November): the file is
+  written on another thread from the document as it was when the editing
+  paused, and Save and closing wait for a write that has not ended.
 
 ## Decisions, with their reasons and consequences
 
