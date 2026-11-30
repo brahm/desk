@@ -1257,6 +1257,12 @@ fn write_drawing_page_style(w: &mut Writer, name: &str, fill: &PageFill) {
     w.start("style:style")
         .attr("style:name", name)
         .attr("style:family", "drawing-page");
+    write_drawing_page_properties(w, fill);
+    w.end();
+}
+
+/// The properties of a drawing page that fill it (W098, B-091).
+fn write_drawing_page_properties(w: &mut Writer, fill: &PageFill) {
     w.start("style:drawing-page-properties")
         .attr("draw:fill", &fill.fill);
     if let Some(color) = fill.color {
@@ -1274,7 +1280,7 @@ fn write_drawing_page_style(w: &mut Writer, name: &str, fill: &PageFill) {
     if let Some(opacity) = fill.tint_opacity {
         w.attr("desk:fill-tint-opacity", &format!("{}%", decimal(opacity)));
     }
-    w.end().end();
+    w.end();
 }
 
 fn write_page_layout(
@@ -1487,6 +1493,9 @@ fn write_page_templates(w: &mut Writer, templates: &[crate::PageTemplate]) {
         if !template.pages.is_empty() {
             let pages: Vec<String> = template.pages.iter().map(u32::to_string).collect();
             w.attr("desk:pages", &pages.join(" "));
+        }
+        if let Some(fill) = &template.background {
+            write_drawing_page_properties(w, fill);
         }
         for object in &template.objects {
             crate::draw::write_draw_object(w, object, &write_paragraph);

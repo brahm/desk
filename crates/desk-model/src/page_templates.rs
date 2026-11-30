@@ -21,13 +21,18 @@ use crate::object::{Anchor, Object, ObjectKind};
 use crate::op::Op;
 use crate::transaction::Edit;
 
-/// A page template: a name, and the objects of a page.
-#[derive(Clone, Debug, PartialEq, Eq)]
+/// A page template: a name, the objects of a page, and what fills its
+/// pages.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct PageTemplate {
     /// The name it goes by.
     pub name: Arc<str>,
     /// Its objects, from back to front, on page 0.
     pub objects: Vec<Object>,
+    /// What fills the pages that have it, over the background of the
+    /// document, as the Background of a template in Edit Page Templates
+    /// of Pages 15.4 (B-091); none for that of the document.
+    pub background: Option<crate::object::Fill>,
 }
 
 /// What a placeholder holds.
@@ -342,9 +347,16 @@ impl Edit {
                 line.end = end;
             }
         }
+        // A template made again keeps its background.
+        let background = self
+            .document()
+            .page_templates()
+            .get(name)
+            .and_then(|t| t.background.clone());
         self.put_page_template(PageTemplate {
             name: name.into(),
             objects,
+            background,
         })
     }
 
@@ -359,6 +371,24 @@ impl Edit {
             Some(old) => *old = template,
             None => templates.templates.push_back(template),
         }
+        self.set_page_templates(templates)
+    }
+
+    /// Sets what fills the pages of a template (B-091); none leaves them
+    /// the background of the document.
+    pub fn set_page_template_background(
+        &mut self,
+        name: &str,
+        background: Option<crate::object::Fill>,
+    ) -> Result<(), ModelError> {
+        let mut templates = self.document().page_templates().clone();
+        let Some(template) = templates.templates.iter_mut().find(|t| &*t.name == name) else {
+            return Ok(());
+        };
+        if template.background == background {
+            return Ok(());
+        }
+        template.background = background;
         self.set_page_templates(templates)
     }
 
@@ -557,6 +587,16 @@ impl Edit {
             let name = self.document().page_templates().of_page(page).cloned();
             if let Some(name) = name.filter(|n| changed.contains(n)) {
                 self.apply_page_template(page, &name)?;
+            }
+        }
+        // The backgrounds the templates were given in the copy (B-091),
+        // of those whose page is still there.
+        let count = pages.page_setup().layout_pages.unwrap_or(0);
+        for template in templates.templates.iter() {
+            let shown =
+                (0..count).any(|p| pages.page_templates().of_page(p) == Some(&template.name));
+            if shown && let Some(edited) = pages.page_templates().get(&template.name) {
+                self.set_page_template_background(&template.name, edited.background.clone())?;
             }
         }
         Ok(())

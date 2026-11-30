@@ -2336,9 +2336,15 @@ fn import_page_templates<'a>(
                 *slot = Some(name.clone());
             }
         }
-        templates
-            .templates
-            .push_back(PageTemplate { name, objects });
+        templates.templates.push_back(PageTemplate {
+            name,
+            objects,
+            // What fills its pages (B-091).
+            background: template
+                .background
+                .as_ref()
+                .and_then(|f| super::page_fill(source, f)),
+        });
     }
     if !templates.templates.is_empty() {
         templates.pages = pages.into_iter().collect();
@@ -3820,10 +3826,16 @@ fn export_page_templates(exporter: &mut Exporter<'_>, out: &mut odf::TextDocumen
                 exporter.captioned(object, drawn)
             })
             .collect();
+        // What fills its pages, with its gradient or picture (B-091).
+        let background = template
+            .background
+            .as_ref()
+            .map(|fill| exporter.text_fills.page_fill(fill));
         out.page_templates.push(odf::PageTemplate {
             name: template.name.to_string(),
             pages,
             objects,
+            background,
         });
     }
 }

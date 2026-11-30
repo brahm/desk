@@ -4010,6 +4010,9 @@ paragraph, and objects on a second page.
 - Then the drag of the slider of an interactive chart (B-084): its knob
   follows the pointer through the data sets, and the release keeps the
   one shown as one change.
+- Then a background for each page template (B-091): set in Edit Page
+  Templates, the pages of the template show it over that of the
+  document.
 
 ## Decisions, with their reasons and consequences
 

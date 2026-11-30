@@ -186,10 +186,15 @@ fn read_page_templates(e: &Element) -> Vec<crate::PageTemplate> {
             .elements()
             .filter_map(|o| crate::draw::draw_object(o, &paragraph))
             .collect();
+        // What fills its pages (B-091).
+        let background = template
+            .child(STYLE, "drawing-page-properties")
+            .and_then(page_fill);
         out.push(crate::PageTemplate {
             name,
             pages,
             objects,
+            background,
         });
     }
     out
@@ -1060,6 +1065,11 @@ fn master_background(styles: &Element, master: &Element) -> Option<PageFill> {
     });
     let layout = master_layout(styles, master);
     let p = page.filter(|p| p.attr(DRAW, "fill").is_some()).or(layout)?;
+    page_fill(p)
+}
+
+/// What the properties of a drawing page or a page layout fill it with.
+fn page_fill(p: &Element) -> Option<PageFill> {
     let text = |ns, name| p.attr(ns, name).map(str::to_owned);
     let color = p
         .attr(DRAW, "fill-color")

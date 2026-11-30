@@ -4920,6 +4920,18 @@ fn w095_page_templates_and_their_placeholders_are_kept_in_odt() {
             edit.add_layout_page(1)
         })
         .unwrap();
+    // With a background of its own (B-091), a gradient that goes with
+    // the gradients of the document.
+    let gradient = desk_model::Fill::Gradient {
+        from: desk_model::Rgba::rgb(255, 0, 0),
+        to: desk_model::Rgba::rgb(0, 0, 255),
+        angle: 9000,
+    };
+    editor
+        .edit("Background", |edit| {
+            edit.set_page_template_background("Chapter", Some(gradient.clone()))
+        })
+        .unwrap();
     let bytes = write_odt(editor.document()).unwrap();
     keep("filters-page-templates.odt", &bytes);
     let read = read_odt(&bytes).unwrap();
@@ -4927,6 +4939,7 @@ fn w095_page_templates_and_their_placeholders_are_kept_in_odt() {
     assert_eq!(templates.templates.len(), 1);
     let template = &templates.templates[0];
     assert_eq!(&*template.name, "Chapter");
+    assert_eq!(template.background, Some(gradient));
     assert_eq!(template.objects.len(), 2);
     assert!(template.objects.iter().all(|o| o.anchor == Anchor::Page(0)));
     assert_eq!(

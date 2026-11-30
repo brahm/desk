@@ -1167,8 +1167,10 @@ page, which carry the attributes below.
 - **Feature:** one page template (W095).
 - **On:** `desk:page-templates`, as its child.
 - **Value:** its name in `desk:name`, the pages that come from it in
-  `desk:pages`, and its objects as drawing objects anchored to page 1,
-  each with an `xml:id` that the objects copied from it name.
+  `desk:pages`, what fills its pages as a `style:drawing-page-properties`
+  in it, with the attributes of a drawing page style (B-091), and its
+  objects as drawing objects anchored to page 1, each with an `xml:id`
+  that the objects copied from it name.
 - **Fallback:** none, as for `desk:page-templates`.
 
 #### `desk:pages`

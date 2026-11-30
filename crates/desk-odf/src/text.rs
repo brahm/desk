@@ -1296,7 +1296,7 @@ pub struct Note {
 /// A page template of a page layout document (`desk:page-template`,
 /// W095): its name, the pages that come from it and its objects, on
 /// page 1.
-#[derive(Clone, Debug, Default, PartialEq, Eq)]
+#[derive(Clone, Debug, Default, PartialEq)]
 pub struct PageTemplate {
     /// `desk:name`.
     pub name: String,
@@ -1304,4 +1304,7 @@ pub struct PageTemplate {
     pub pages: Vec<u32>,
     /// Its objects, the drawing objects in it.
     pub objects: Vec<crate::draw::DrawObject>,
+    /// What fills its pages (B-091): a `style:drawing-page-properties`
+    /// in it, as a drawing page style has them.
+    pub background: Option<PageFill>,
 }
