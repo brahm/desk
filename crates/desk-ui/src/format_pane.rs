@@ -329,6 +329,9 @@ fn format_menu(character_menu: &gio::Menu) -> gio::Menu {
         item.set_action_and_target_value(Some("win.align"), Some(&target.to_variant()));
         alignment.append_item(&item);
     }
+    let direction = gio::Menu::new();
+    direction.append(Some(&tr("_Right to Left")), Some("win.text-direction"));
+    alignment.append_section(None, &direction);
     paragraph.append_submenu(Some(&tr("_Alignment")), &alignment);
     paragraph.append_submenu(Some(&tr("_Line Spacing")), &line_spacing_menu());
     paragraph.append_submenu(Some(&tr("L_ist")), &list_menu());

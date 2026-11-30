@@ -287,6 +287,10 @@ fn style_char_css(format: &CharFormat) -> String {
 /// The CSS of a paragraph style.
 fn para_css(format: &desk_model::ParaFormat) -> String {
     let mut css = String::new();
+    // The direction of the paragraph (W071).
+    if format.direction.is_rtl() {
+        css.push_str("direction:rtl;");
+    }
     css.push_str(match format.alignment {
         Alignment::Left | Alignment::Auto => "text-align:left;",
         Alignment::Center => "text-align:center;",
@@ -821,10 +825,15 @@ impl<'a> Book<'a> {
                         };
                         let class = self.class(style);
                         let mut html = format!("<{tag} class=\"{class}\" id=\"p{index}\"");
-                        let own = para_css(&format);
-                        let base = para_css(
-                            &styles.resolve_paragraph(style, &desk_model::ParaAttrs::default()),
-                        );
+                        let mut own = para_css(&format);
+                        let base_format =
+                            styles.resolve_paragraph(style, &desk_model::ParaAttrs::default());
+                        let base = para_css(&base_format);
+                        // A paragraph from left to right in a style from
+                        // right to left says so over its class (W071).
+                        if base_format.direction.is_rtl() && !format.direction.is_rtl() {
+                            own.insert_str(0, "direction:ltr;");
+                        }
                         if own != base {
                             let _ = write!(html, " style=\"{}\"", escape(&own));
                         }

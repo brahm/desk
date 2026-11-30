@@ -443,6 +443,14 @@ impl TextSystem {
             .layouts
             // Font metrics rounded to whole points, as Pages lays out lines.
             .ranged_builder(&mut self.fonts, text.text(), 1.0, true);
+        // The paragraph sets its direction, as Pages does: a paragraph
+        // from left to right that starts with a Hebrew word stays so
+        // (W071).
+        builder.set_base_direction(if text.paragraph().direction.is_rtl() {
+            parley::BaseDirection::Rtl
+        } else {
+            parley::BaseDirection::Ltr
+        });
         for property in properties(&formats[0], &families[0], false) {
             builder.push_default(property);
         }
@@ -933,8 +941,12 @@ impl TextSystem {
                 let first = left + format.first_line_indent.to_pt() as f32;
                 let left = left.min(column - 18.0);
                 format.left_indent = desk_model::Length::from_pt(f64::from(left));
-                format.first_line_indent =
-                    desk_model::Length::from_pt(f64::from(first.min(column - 18.0) - left));
+                // From right to left the first-line indent is on the right,
+                // where the right indent gives way instead (W071).
+                if !format.direction.is_rtl() {
+                    format.first_line_indent =
+                        desk_model::Length::from_pt(f64::from(first.min(column - 18.0) - left));
+                }
             }
             // A table of contents is an object of its own in Pages, whose
             // page numbers end at the edge (B-022).
@@ -1002,13 +1014,6 @@ impl TextSystem {
         // way to leave each line 18 points, up to the edge of the column
         // (step 19o of W1).
         let gives_way = !screen_view && text.label().is_none();
-        let edge = |indent: f32| {
-            if gives_way {
-                (column - right).max(indent + 18.0).min(column)
-            } else {
-                column - right
-            }
-        };
 
         let mut placed: Vec<Placed> = Vec::new();
         let mut breaker = layout.break_lines();
@@ -1025,8 +1030,23 @@ impl TextSystem {
         let (mut searched, mut widened): (u32, u32) = (0, 0);
         // Whether the band was measured again with a shorter line.
         let mut shortened = false;
+        // The first-line indent is at the start of the line: on the left
+        // from left to right, on the right from right to left (W071).
+        let rtl = format.direction.is_rtl();
         'band: loop {
-            let indent = if first_line { left + first } else { left };
+            let start = if first_line { first } else { 0.0 };
+            let (indent, end) = if rtl {
+                (left, right + start)
+            } else {
+                (left + start, right)
+            };
+            let edge = |indent: f32| {
+                if gives_way {
+                    (column - end).max(indent + 18.0).min(column)
+                } else {
+                    column - end
+                }
+            };
             let mut segments: Vec<(f32, f32)> = space
                 .segments(y, guess)
                 .into_iter()

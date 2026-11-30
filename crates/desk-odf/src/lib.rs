@@ -87,7 +87,7 @@ pub use text::{
     MasterPage, Meta, Note, NotesConfiguration, PageFill, PageLayout, PageTemplate, Paragraph,
     ParagraphProperties, Properties, SectionStart, SectionStyle, Span, Style, StyleShortcut,
     TabStop, TabType, TextAlign, TextDocument, TextPosition, TextProperties, TextSettings,
-    TextShadow, TextTransform, TocLevel, ViewSettings,
+    TextShadow, TextTransform, TocLevel, ViewSettings, WritingMode,
 };
 pub use units::{Color, Length};
 pub use write::{Streams, VERSION, write_streams};

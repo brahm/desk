@@ -280,7 +280,7 @@ thread_local! {
 }
 
 /// The actions that need a document.
-const DOCUMENT_ACTIONS: [&str; 107] = [
+const DOCUMENT_ACTIONS: [&str; 108] = [
     "outline",
     "screen-view",
     "text-size",
@@ -325,6 +325,7 @@ const DOCUMENT_ACTIONS: [&str; 107] = [
     "underline",
     "strikethrough",
     "align",
+    "text-direction",
     "inspector",
     "fonts",
     "styles-drawer",
@@ -1654,6 +1655,11 @@ impl DocumentWindow {
             &self.actions,
             "align",
             formatting::alignment_name(format.paragraph.alignment).to_variant(),
+        );
+        formatting::set_state(
+            &self.actions,
+            "text-direction",
+            format.paragraph.direction.is_rtl().to_variant(),
         );
         formatting::set_state(
             &self.actions,
@@ -4341,6 +4347,23 @@ impl DocumentWindow {
             }
         });
         self.actions.add_action(&align);
+
+        // Reverse Text Direction of Pages 15.4 (W071): the paragraph runs
+        // the other way, and its alignment goes to the other side, as the
+        // start of its lines does.
+        let direction =
+            gio::SimpleAction::new_stateful("text-direction", None, &false.to_variant());
+        let weak = Rc::downgrade(self);
+        direction.connect_activate(move |action, _| {
+            let Some(this) = weak.upgrade() else { return };
+            let Some(editor) = this.editor() else { return };
+            // The paragraph at the cursor says which way the selection
+            // turns; each paragraph keeps its own alignment, mirrored.
+            let reversed = editor.format().paragraph.direction.reversed();
+            action.set_state(&reversed.is_rtl().to_variant());
+            editor.set_paragraph_direction(reversed);
+        });
+        self.actions.add_action(&direction);
 
         // Lock in the main menu, which the banner of a locked document
         // undoes (W027).

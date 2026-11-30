@@ -833,22 +833,56 @@ impl Edit {
         attrs: &ParaAttrs,
     ) -> Result<(), ModelError> {
         for id in self.paragraphs_between(start, end)? {
+            self.merge_paragraph_attrs(id, attrs)?;
+        }
+        Ok(())
+    }
+
+    /// Gives the paragraphs between two positions a direction (W071).
+    /// Each paragraph that changes direction has its alignment mirrored,
+    /// as Reverse Text Direction of Pages 15.4 does: what was at its start
+    /// stays at its start.
+    pub fn set_paragraph_direction(
+        &mut self,
+        start: Position,
+        end: Position,
+        direction: crate::Direction,
+    ) -> Result<(), ModelError> {
+        for id in self.paragraphs_between(start, end)? {
             let paragraph = self.doc.paragraph(id)?;
-            let mut new = paragraph.attrs().clone();
-            new.merge(attrs);
-            if &new != paragraph.attrs() {
-                let style = paragraph.style();
-                if self.tracking() {
-                    self.track_paragraph(id)?;
-                    let marked = self.doc.paragraph(id)?.attrs().structure();
-                    new.merge(&marked);
-                }
-                self.apply(Op::SetParagraphFormat {
-                    paragraph: id,
-                    style,
-                    attrs: new,
-                })?;
+            let resolved = self
+                .doc
+                .styles()
+                .resolve_paragraph(paragraph.style(), paragraph.attrs());
+            if resolved.direction != direction {
+                let attrs = ParaAttrs {
+                    direction: Some(direction),
+                    alignment: Some(resolved.alignment.mirrored()),
+                    ..ParaAttrs::default()
+                };
+                self.merge_paragraph_attrs(id, &attrs)?;
             }
+        }
+        Ok(())
+    }
+
+    /// Sets attributes on one paragraph, over those it has.
+    fn merge_paragraph_attrs(&mut self, id: NodeId, attrs: &ParaAttrs) -> Result<(), ModelError> {
+        let paragraph = self.doc.paragraph(id)?;
+        let mut new = paragraph.attrs().clone();
+        new.merge(attrs);
+        if &new != paragraph.attrs() {
+            let style = paragraph.style();
+            if self.tracking() {
+                self.track_paragraph(id)?;
+                let marked = self.doc.paragraph(id)?.attrs().structure();
+                new.merge(&marked);
+            }
+            self.apply(Op::SetParagraphFormat {
+                paragraph: id,
+                style,
+                attrs: new,
+            })?;
         }
         Ok(())
     }

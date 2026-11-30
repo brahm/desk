@@ -512,17 +512,22 @@ pub struct ParaProps {
     /// The list it is an item of, by `num_id`, and its level from 0; a
     /// `num_id` of 0 takes it out of the list of its style.
     pub numbering: Option<(u32, u8)>,
-    /// The alignment.
+    /// The alignment. In a paragraph from right to left, left is its
+    /// start, on the right, as Word reads it.
     pub alignment: Option<Justification>,
+    /// `w:bidi`: from right to left.
+    pub bidi: Option<bool>,
     /// The space before, in twips.
     pub space_before: Option<u32>,
     /// The space after, in twips.
     pub space_after: Option<u32>,
     /// The spacing of the lines.
     pub line: Option<LineSpacing>,
-    /// The left indent, in twips.
+    /// The left indent, in twips: the indent at the start, on the right,
+    /// in a paragraph from right to left.
     pub left: Option<i32>,
-    /// The right indent, in twips.
+    /// The right indent, in twips: the indent at the end, on the left,
+    /// in a paragraph from right to left.
     pub right: Option<i32>,
     /// The indent of the first line from the left one, in twips; negative
     /// for a hanging indent.

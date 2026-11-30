@@ -3699,7 +3699,13 @@ pub(super) fn export_objects(exporter: &mut Exporter<'_>, out: &mut odf::TextDoc
             graphic.text_box_paragraph_style = text_box
                 .paragraph_style
                 .and_then(|id| exporter.names.get(&id).cloned());
-            properties.paragraph = paragraph_properties(&text_box.paragraph);
+            properties.paragraph = paragraph_properties(
+                &text_box.paragraph,
+                text_box
+                    .paragraph
+                    .direction
+                    .is_some_and(desk_model::Direction::is_rtl),
+            );
             properties.text = text_properties(
                 &text_box.character,
                 &desk_model::CharFormat::default(),
