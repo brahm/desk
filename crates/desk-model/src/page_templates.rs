@@ -589,9 +589,13 @@ impl Edit {
                 self.apply_page_template(page, &name)?;
             }
         }
-        // The backgrounds the templates were given in the copy (B-091).
+        // The backgrounds the templates were given in the copy (B-091),
+        // of those whose page is still there.
+        let count = pages.page_setup().layout_pages.unwrap_or(0);
         for template in templates.templates.iter() {
-            if let Some(edited) = pages.page_templates().get(&template.name) {
+            let shown =
+                (0..count).any(|p| pages.page_templates().of_page(p) == Some(&template.name));
+            if shown && let Some(edited) = pages.page_templates().get(&template.name) {
                 self.set_page_template_background(&template.name, edited.background.clone())?;
             }
         }

@@ -2763,10 +2763,13 @@ impl TextEditor {
     pub fn set_section_background(&self, fill: Option<desk_model::Fill>) {
         // While the page templates are edited, that of the template of
         // the page in sight (B-091).
-        if let Some(name) = self.edited_page_template() {
-            self.format_edit("Background", move |edit| {
-                edit.set_page_template_background(&name, fill)
-            });
+        if self.editing_page_templates() {
+            // A page without a template has no background to keep.
+            if let Some(name) = self.edited_page_template() {
+                self.format_edit("Background", move |edit| {
+                    edit.set_page_template_background(&name, fill)
+                });
+            }
             return;
         }
         let (start, _) = self.selection().ordered();
