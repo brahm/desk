@@ -85,6 +85,8 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 * Added: Match Fields in the mail merge of Desk Writer, which chooses
   the field of the source that fills each merge field, with Substitute
   Closest Match, as Populate With of Pages 15.4 (#321).
+* Added: Replace in the Inspector of Desk Writer, which gives a picture,
+  a movie or sound, or a 3D object another file in the same place (#322).
 * Added: what Pages 15.4 does when it exports, prints, takes a password
   or saves a template, seen on the Mac for the plan of W5 (#287).
 
