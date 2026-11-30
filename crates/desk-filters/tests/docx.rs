@@ -389,7 +389,8 @@ fn exp_06_fields_in_changes_and_bookmark_names_follow_word() {
     assert!(
         body.contains("<w:hyperlink w:anchor=\"Chapter_one\">"),
         "{body}"
-    );    // A link to a page of a page layout document keeps its text, with no
+    );
+    // A link to a page of a page layout document keeps its text, with no
     // link Word could not follow (B-079).
     assert!(body.contains("page two"), "{body}");
     assert!(!body.contains("desk:page"), "{body}");
