@@ -21,7 +21,7 @@ use std::collections::HashMap;
 
 use super::Reader;
 use crate::iwa::archive::Archive;
-use crate::iwa::proto::Message;
+use crate::iwa::proto::{Message, Wire};
 use crate::pages::{Drawable, DrawableKind, Geometry, Place, ShapePath};
 use crate::sf::Properties;
 
@@ -374,7 +374,16 @@ impl Reader<'_> {
                     None => DrawableKind::Other("tabular-info".into()),
                 },
             ),
-            _ => return None,
+            // A group too deep, and the kinds that are not objects of
+            // their own, are left out.
+            object::GROUP | object::MASK | object::ATTACHMENT => return None,
+            // An object of a kind the reader does not know that keeps a
+            // USDZ file is a 3D object, placed as every object is.
+            _ => {
+                let placement = message.message(1).filter(|m| m.message(1).is_some())?;
+                let path = self.usdz(message)?;
+                (geometry(Some(placement)), DrawableKind::Model { path })
+            }
         };
         let style = match kind_of {
             object::IMAGE => message.reference(3),
@@ -386,6 +395,45 @@ impl Reader<'_> {
         Some(drawable)
     }
 }
+
+impl Reader<'_> {
+    /// The path of the USDZ file that an object keeps: a reference to a
+    /// file of the package (a message whose field 1 is its identifier,
+    /// and not that of an object), in the fields of the object or in
+    /// their messages, a few levels down, the nearest first.
+    fn usdz(&self, message: Message<'_>) -> Option<String> {
+        let mut queue = std::collections::VecDeque::from([(message, 0)]);
+        let mut visited = 0;
+        while let Some((message, depth)) = queue.pop_front() {
+            for (_, wire) in message.fields() {
+                visited += 1;
+                if visited > MAX_FIELDS {
+                    return None;
+                }
+                let Wire::Bytes(bytes) = wire else { continue };
+                let inner = Message::new(bytes);
+                if let Some(path) = inner
+                    .uint(1)
+                    .filter(|id| self.archive.get(*id).is_none())
+                    .and_then(|id| self.files.get(&id))
+                    .filter(|p| p.to_ascii_lowercase().ends_with(".usdz"))
+                {
+                    return Some(path.clone());
+                }
+                if depth < MAX_FIELD_DEPTH {
+                    queue.push_back((inner, depth + 1));
+                }
+            }
+        }
+        None
+    }
+}
+
+/// How deep the fields of an object are looked into for its file.
+const MAX_FIELD_DEPTH: usize = 3;
+
+/// How many fields of an object are looked at, at most, for its file.
+const MAX_FIELDS: usize = 4096;
 
 /// An object of this kind, with what Pages '09 takes when its style says
 /// nothing.

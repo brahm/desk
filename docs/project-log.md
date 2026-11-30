@@ -3974,6 +3974,12 @@ paragraph, and objects on a second page.
   sides of cell styles. The import filter of LibreOffice does not read
   them, so D-011 gives no field numbers for them; the gridlines already
   draw the lines that Pages shows.
+- The eighth reads the 3D objects (B-088): an object of a kind the
+  reader does not know that keeps a USDZ file of the package is shown
+  as a 3D object where Pages placed it. The reader knows no fields of
+  3D objects, as the filter of LibreOffice does not read them, so it
+  goes by the fields every object has and the files of the package.
+- Moved to W6 (B-093): the turn and the description of 3D objects.
 
 ## Decisions, with their reasons and consequences
 

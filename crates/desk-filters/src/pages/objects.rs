@@ -713,6 +713,17 @@ impl Builder<'_, '_> {
                 ObjectKind::Media(media)
             }
             DrawableKind::Table(table) => ObjectKind::Table(Arc::new(table_of(table))),
+            // A 3D object of the current Pages keeps its file (B-088).
+            DrawableKind::Model { path } => {
+                let Some(model) = self
+                    .source
+                    .file(path)
+                    .and_then(|bytes| desk_model::Model3d::from_bytes(bytes.to_vec()))
+                else {
+                    return Ok(None);
+                };
+                ObjectKind::Model(model)
+            }
             DrawableKind::Other(_) => return Ok(None),
         };
         let (wrap, wrap_margin) = wrap(drawable);
@@ -836,10 +847,12 @@ pub(super) fn import_objects(
         };
         let Some(mut object) = builder.object(drawable, anchor, (0.0, 0.0))? else {
             // The reader counts the objects it does not read; these are a
-            // picture or a movie whose file cannot be read.
+            // picture, a movie or a 3D object whose file cannot be read.
             if matches!(
                 drawable.kind,
-                DrawableKind::Image { .. } | DrawableKind::Media { .. }
+                DrawableKind::Image { .. }
+                    | DrawableKind::Media { .. }
+                    | DrawableKind::Model { .. }
             ) {
                 left_out += 1;
             }

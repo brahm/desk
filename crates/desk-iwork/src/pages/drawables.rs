@@ -221,8 +221,14 @@ pub enum DrawableKind {
     },
     /// A table (`sf:tabular-info`).
     Table(Box<super::Table>),
-    /// An object the reader does not read yet, by its element: a picture,
-    /// a movie or a chart.
+    /// A 3D object of the current Pages, by the path of its USDZ file in
+    /// the package (B-088).
+    Model {
+        /// The path of the file in the package, as `Data/cube.usdz`.
+        path: String,
+    },
+    /// An object of Pages '09 the reader does not read yet, by its
+    /// element: a picture, a movie or a chart.
     Other(String),
 }
 

@@ -334,6 +334,7 @@ impl PagesDocument {
                     paths.push(path.clone());
                     paths.extend(poster.clone());
                 }
+                DrawableKind::Model { path } => paths.push(path.clone()),
                 DrawableKind::Group(objects) => stack.extend(objects),
                 _ => {}
             }
