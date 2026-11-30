@@ -20,7 +20,8 @@ use crate::preferences::Units;
 use crate::tab_stops;
 
 /// The wraps, in the order of the list.
-const WRAPS: [Wrap; 7] = [
+const WRAPS: [Wrap; 8] = [
+    Wrap::Automatic,
     Wrap::Both,
     Wrap::Largest,
     Wrap::Left,
@@ -252,6 +253,7 @@ impl ObjectGroups {
         metrics.add(&flip);
 
         let names: Vec<String> = [
+            tr("Automatic"),
             tr("Both Sides"),
             tr("Largest Side"),
             tr("Left Side"),
@@ -654,7 +656,7 @@ impl ObjectGroups {
         };
         let beside = matches!(
             info.object.wrap,
-            Wrap::Both | Wrap::Largest | Wrap::Left | Wrap::Right
+            Wrap::Both | Wrap::Largest | Wrap::Left | Wrap::Right | Wrap::Automatic
         );
         let tight = info.object.contour.is_some();
         if self.tight.is_active() != tight {

@@ -3998,6 +3998,9 @@ paragraph, and objects on a second page.
 - Then replacing the file of an object (B-089): Replace in the Image,
   Movie and Sound, and 3D Object groups swaps the file and keeps the
   place, width, wrap and description, in one change to undo.
+- Then Text Wrap Automatic (B-085): seen on the Mac, Pages 15.4 puts
+  the text beside an object up to a third of the column wide and above
+  and below a wider one; kept as the dynamic wrap of ODF.
 
 ## Decisions, with their reasons and consequences
 

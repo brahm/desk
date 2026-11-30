@@ -1278,6 +1278,8 @@ fn model_wrap(g: &odf::GraphicProperties) -> Wrap {
         (Some("left"), _) => Wrap::Left,
         (Some("right"), _) => Wrap::Right,
         (Some("biggest"), _) => Wrap::Largest,
+        // The wrap of ODF that chooses its sides, as Automatic (B-085).
+        (Some("dynamic"), _) => Wrap::Automatic,
         (Some("run-through"), Some("background")) => Wrap::Behind,
         (Some("run-through"), _) => Wrap::Through,
         _ => Wrap::Both,
@@ -1295,6 +1297,7 @@ fn odf_wrap(wrap: Wrap) -> (&'static str, Option<&'static str>) {
         Wrap::AboveAndBelow => ("none", None),
         Wrap::Through => ("run-through", Some("foreground")),
         Wrap::Behind => ("run-through", Some("background")),
+        Wrap::Automatic => ("dynamic", None),
     }
 }
 
@@ -4021,6 +4024,17 @@ fn alpha_kept(value: &str) -> Option<desk_model::AlphaOutline> {
 
 #[cfg(test)]
 mod tests {
+    use super::*;
+
+    #[test]
+    fn b_085_automatic_is_the_dynamic_wrap_of_odf() {
+        assert_eq!(odf_wrap(Wrap::Automatic), ("dynamic", None));
+        let g = odf::GraphicProperties {
+            wrap: Some("dynamic".into()),
+            ..Default::default()
+        };
+        assert_eq!(model_wrap(&g), Wrap::Automatic);
+    }
 
     #[test]
     fn w113_the_parts_of_a_path_are_read_each_from_its_start() {
@@ -4039,8 +4053,6 @@ mod tests {
         assert_eq!(parts[1][0].at, (0, 0));
         assert_eq!(parts[1].len(), 3);
     }
-
-    use super::*;
 
     #[test]
     fn w110_the_sharpness_and_the_levels_are_read_within_their_bounds() {

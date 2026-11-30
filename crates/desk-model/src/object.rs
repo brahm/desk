@@ -910,6 +910,22 @@ pub enum Wrap {
     Through,
     /// Through it, with the object behind the text.
     Behind,
+    /// Chosen by its width, as Text Wrap Automatic of Pages 15.4: on both
+    /// sides of an object no wider than a third of the column, and above
+    /// and below a wider one (B-085).
+    Automatic,
+}
+
+impl Wrap {
+    /// The wrap that an object as wide as `width` takes in a column as
+    /// wide as `column`: Automatic is chosen, the others are as they are.
+    pub fn in_column(self, width: f64, column: f64) -> Self {
+        match self {
+            Self::Automatic if width <= column / 3.0 => Self::Both,
+            Self::Automatic => Self::AboveAndBelow,
+            wrap => wrap,
+        }
+    }
 }
 
 /// How an object is filled and outlined, as the Graphic inspector of

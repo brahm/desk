@@ -531,8 +531,12 @@ impl<'a> Exporter<'a> {
             w::Placement::Inline
         } else {
             self.order += 1;
-            let (wrap, behind) = match object.wrap {
-                Wrap::Both => (w::WrapKind::Square, false),
+            // Word has no wrap that chooses itself: Automatic goes as it
+            // is in a column as wide as the text of the page (B-085).
+            let setup = self.document.page_setup();
+            let column = (setup.width - setup.margin_left - setup.margin_right).to_pt();
+            let (wrap, behind) = match object.wrap.in_column(object.frame.width.to_pt(), column) {
+                Wrap::Both | Wrap::Automatic => (w::WrapKind::Square, false),
                 Wrap::Largest => (w::WrapKind::Largest, false),
                 Wrap::Left => (w::WrapKind::Left, false),
                 Wrap::Right => (w::WrapKind::Right, false),
