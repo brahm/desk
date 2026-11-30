@@ -94,7 +94,11 @@ fn datum(
     if sender {
         return crate::desktop_contacts::own_card_now().and_then(|c| c.get(name));
     }
-    let field = settings.populated(name);
+    // A field chosen from another source than this one gives way to the
+    // field of its own name.
+    let field = Some(settings.populated(name))
+        .filter(|field| *field == name || records.column(field).is_some())
+        .unwrap_or(name);
     let found = if settings.merge_closest {
         records.datum(record, field)
     } else {
@@ -605,7 +609,11 @@ impl MailMergeGroup {
         };
         // The fields as the source has them now.
         *self.records.borrow_mut() = None;
-        let sources = self.current().map(|r| r.fields.clone()).unwrap_or_default();
+        // A source that cannot be read says why in the group, and has no
+        // fields to choose.
+        let Some(sources) = self.current().map(|r| r.fields.clone()) else {
+            return;
+        };
         let settings = editor.document().text_settings().clone();
         let list = gtk::ListBox::builder()
             .selection_mode(gtk::SelectionMode::None)
@@ -622,7 +630,7 @@ impl MailMergeGroup {
             let chosen = settings
                 .merge_populate
                 .iter()
-                .find(|(field, _)| field == name)
+                .find(|(field, _)| field == name.trim())
                 .and_then(|(_, source)| sources.iter().position(|s| s == source))
                 .map_or(0, |at| at + 1);
             row.set_selected(chosen as u32);
@@ -639,8 +647,9 @@ impl MailMergeGroup {
                 let source = (row.selected() as usize)
                     .checked_sub(1)
                     .and_then(|at| sources.get(at).cloned());
+                let previewing = this.preview.is_active();
                 editor.set_merge_populate(&name, source);
-                this.refresh_preview();
+                this.refresh_preview(previewing);
             });
             list.append(&row);
         }
@@ -664,8 +673,9 @@ impl MailMergeGroup {
                 return;
             };
             if let Some(editor) = (this.editor)() {
+                let previewing = this.preview.is_active();
                 editor.set_merge_closest(row.is_active());
-                this.refresh_preview();
+                this.refresh_preview(previewing);
             }
         });
         let options = gtk::ListBox::builder()
@@ -711,11 +721,15 @@ impl MailMergeGroup {
     }
 
     /// Shows the record of the preview again, with the fields as they are
-    /// matched now.
-    fn refresh_preview(&self) {
-        if self.preview.is_active() {
-            self.show_preview();
+    /// matched now, when it was on before the edit that ended it.
+    fn refresh_preview(&self, previewing: bool) {
+        if !previewing {
+            return;
         }
+        self.updating.set(true);
+        self.preview.set_active(true);
+        self.updating.set(false);
+        self.show_preview();
     }
 
     /// Shows the arrows of the preview, while it is on.
@@ -921,6 +935,13 @@ mod tests {
         assert_eq!(
             datum(&records, 0, "Home Phone", false, &settings).as_deref(),
             Some("")
+        );
+        // A column that this source does not have gives way to the field
+        // of the name.
+        settings.merge_populate = vec![("Work Phone".into(), "Telefone".into())];
+        assert_eq!(
+            datum(&records, 0, "Work Phone", false, &settings).as_deref(),
+            Some("555 0100")
         );
     }
 }

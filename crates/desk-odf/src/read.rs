@@ -792,7 +792,10 @@ pub(crate) fn text_settings(settings: &str) -> TextSettings {
                         .map(|(field, source)| (field.to_owned(), source.to_owned()))
                         .collect();
                 }
-                Some("MergeClosestMatch") => out.merge_closest = Some(text.trim() == "true"),
+                Some("MergeClosestMatch") => {
+                    let text = text.trim();
+                    out.merge_closest = Some(text.eq_ignore_ascii_case("true") || text == "1");
+                }
                 Some("BookmarkSuggestions") => {
                     out.bookmark_suggestions = Some(
                         text.lines()

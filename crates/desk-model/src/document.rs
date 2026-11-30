@@ -241,7 +241,7 @@ impl TextSettings {
     pub fn populated<'a>(&'a self, name: &'a str) -> &'a str {
         self.merge_populate
             .iter()
-            .find(|(field, _)| field == name)
+            .find(|(field, _)| field == name.trim())
             .map_or(name, |(_, source)| source.as_str())
     }
 

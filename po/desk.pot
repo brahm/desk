@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Desk\n"
 "Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
-"POT-Creation-Date: 2026-11-30 04:36+0000\n"
+"POT-Creation-Date: 2026-11-30 04:43+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -527,7 +527,7 @@ msgstr ""
 #: crates/desk-ui/src/format_pane.rs:272 crates/desk-ui/src/graphic_pane.rs:89
 #: crates/desk-ui/src/graphic_pane.rs:117
 #: crates/desk-ui/src/graphic_pane.rs:119 crates/desk-ui/src/links_pane.rs:375
-#: crates/desk-ui/src/lists_pane.rs:59 crates/desk-ui/src/mail_merge.rs:140
+#: crates/desk-ui/src/lists_pane.rs:59 crates/desk-ui/src/mail_merge.rs:144
 #: crates/desk-ui/src/media_pane.rs:97
 #: crates/desk-ui/src/page_templates_pane.rs:28
 #: crates/desk-ui/src/page_templates_pane.rs:133
@@ -1422,7 +1422,7 @@ msgstr ""
 #: crates/desk-ui/src/drawing_pane.rs:76
 #: crates/desk-ui/src/equation_editor.rs:110
 #: crates/desk-ui/src/language_region.rs:159
-#: crates/desk-ui/src/mail_merge.rs:266 crates/desk-ui/src/record_dialog.rs:142
+#: crates/desk-ui/src/mail_merge.rs:270 crates/desk-ui/src/record_dialog.rs:142
 #: crates/desk-ui/src/record_dialog.rs:200
 msgid "Preview"
 msgstr ""
@@ -1975,7 +1975,7 @@ msgstr ""
 
 #: crates/desk-ui/src/editing/tables.rs:206
 #: crates/desk-ui/src/formatting.rs:447 crates/desk-ui/src/inspector.rs:79
-#: crates/desk-ui/src/mail_merge.rs:246 crates/desk-ui/src/table_pane.rs:267
+#: crates/desk-ui/src/mail_merge.rs:250 crates/desk-ui/src/table_pane.rs:267
 #: crates/desk-ui/src/tables/header.rs:53
 #: crates/desk-ui/src/tables/inspector.rs:194
 #: crates/desk-ui/src/tables/inspector.rs:400
@@ -4107,147 +4107,147 @@ msgstr ""
 msgid "_More Fields"
 msgstr ""
 
-#: crates/desk-ui/src/mail_merge.rs:111
+#: crates/desk-ui/src/mail_merge.rs:115
 msgid "Choose where the data come from first."
 msgstr ""
 
-#: crates/desk-ui/src/mail_merge.rs:115 crates/desk-ui/src/mail_merge.rs:740
+#: crates/desk-ui/src/mail_merge.rs:119 crates/desk-ui/src/mail_merge.rs:754
 msgid "The source has no records."
 msgstr ""
 
-#: crates/desk-ui/src/mail_merge.rs:127
+#: crates/desk-ui/src/mail_merge.rs:131
 msgid "The contacts of the desktop cannot be read."
 msgstr ""
 
-#: crates/desk-ui/src/mail_merge.rs:128
+#: crates/desk-ui/src/mail_merge.rs:132
 msgid "The file is too large."
 msgstr ""
 
-#: crates/desk-ui/src/mail_merge.rs:129
+#: crates/desk-ui/src/mail_merge.rs:133
 msgid "The file is not a vCard, ODS or CSV file."
 msgstr ""
 
-#: crates/desk-ui/src/mail_merge.rs:131
+#: crates/desk-ui/src/mail_merge.rs:135
 msgid "The spreadsheet has no table named “{name}”."
 msgstr ""
 
-#: crates/desk-ui/src/mail_merge.rs:133
+#: crates/desk-ui/src/mail_merge.rs:137
 msgid "The file cannot be read."
 msgstr ""
 
-#: crates/desk-ui/src/mail_merge.rs:141
+#: crates/desk-ui/src/mail_merge.rs:145
 msgid "All Contacts"
 msgstr ""
 
-#: crates/desk-ui/src/mail_merge.rs:175 crates/desk-ui/src/mail_merge.rs:579
+#: crates/desk-ui/src/mail_merge.rs:179 crates/desk-ui/src/mail_merge.rs:583
 msgid "_Sender Field"
 msgstr ""
 
-#: crates/desk-ui/src/mail_merge.rs:207
+#: crates/desk-ui/src/mail_merge.rs:211
 msgid "Choose"
 msgstr ""
 
-#: crates/desk-ui/src/mail_merge.rs:242
+#: crates/desk-ui/src/mail_merge.rs:246
 msgid "Populate With"
 msgstr ""
 
-#: crates/desk-ui/src/mail_merge.rs:250 crates/desk-ui/src/undo_names.rs:13
+#: crates/desk-ui/src/mail_merge.rs:254 crates/desk-ui/src/undo_names.rs:13
 msgid "Add"
 msgstr ""
 
-#: crates/desk-ui/src/mail_merge.rs:254
+#: crates/desk-ui/src/mail_merge.rs:258
 msgid "Add Merge Field"
 msgstr ""
 
-#: crates/desk-ui/src/mail_merge.rs:258
+#: crates/desk-ui/src/mail_merge.rs:262
 msgid "Match…"
 msgstr ""
 
-#: crates/desk-ui/src/mail_merge.rs:263 crates/desk-ui/src/mail_merge.rs:705
+#: crates/desk-ui/src/mail_merge.rs:267 crates/desk-ui/src/mail_merge.rs:715
 msgid "Match Fields"
 msgstr ""
 
-#: crates/desk-ui/src/mail_merge.rs:269 crates/desk-ui/src/mail_merge.rs:280
+#: crates/desk-ui/src/mail_merge.rs:273 crates/desk-ui/src/mail_merge.rs:284
 msgid "Previous Record"
 msgstr ""
 
-#: crates/desk-ui/src/mail_merge.rs:275 crates/desk-ui/src/mail_merge.rs:281
+#: crates/desk-ui/src/mail_merge.rs:279 crates/desk-ui/src/mail_merge.rs:285
 msgid "Next Record"
 msgstr ""
 
-#: crates/desk-ui/src/mail_merge.rs:288
+#: crates/desk-ui/src/mail_merge.rs:292
 msgid "Record"
 msgstr ""
 
-#: crates/desk-ui/src/mail_merge.rs:293 crates/desk-ui/src/table_pane.rs:293
+#: crates/desk-ui/src/mail_merge.rs:297 crates/desk-ui/src/table_pane.rs:293
 msgid "Merge"
 msgstr ""
 
-#: crates/desk-ui/src/mail_merge.rs:298
+#: crates/desk-ui/src/mail_merge.rs:302
 msgid "Mail Merge"
 msgstr ""
 
-#: crates/desk-ui/src/mail_merge.rs:416
+#: crates/desk-ui/src/mail_merge.rs:420
 msgid "vCard Files"
 msgstr ""
 
-#: crates/desk-ui/src/mail_merge.rs:421
+#: crates/desk-ui/src/mail_merge.rs:425
 msgid "Spreadsheets"
 msgstr ""
 
-#: crates/desk-ui/src/mail_merge.rs:432
+#: crates/desk-ui/src/mail_merge.rs:436
 msgid "Choose a vCard File"
 msgstr ""
 
-#: crates/desk-ui/src/mail_merge.rs:434
+#: crates/desk-ui/src/mail_merge.rs:438
 msgid "Choose a Spreadsheet"
 msgstr ""
 
-#: crates/desk-ui/src/mail_merge.rs:519
+#: crates/desk-ui/src/mail_merge.rs:523
 msgid "Only the first records of the source are used."
 msgstr ""
 
-#: crates/desk-ui/src/mail_merge.rs:615
+#: crates/desk-ui/src/mail_merge.rs:623
 msgid "Same Name"
 msgstr ""
 
-#: crates/desk-ui/src/mail_merge.rs:650
+#: crates/desk-ui/src/mail_merge.rs:659
 msgid "The document has no merge fields."
 msgstr ""
 
-#: crates/desk-ui/src/mail_merge.rs:655
+#: crates/desk-ui/src/mail_merge.rs:664
 msgid "Substitute Closest Match"
 msgstr ""
 
-#: crates/desk-ui/src/mail_merge.rs:657
+#: crates/desk-ui/src/mail_merge.rs:666
 msgid "A field with no data takes that of the field closest to it"
 msgstr ""
 
-#: crates/desk-ui/src/mail_merge.rs:678
+#: crates/desk-ui/src/mail_merge.rs:688
 msgid "Choose the field of the source that fills each merge field."
 msgstr ""
 
-#: crates/desk-ui/src/mail_merge.rs:755
+#: crates/desk-ui/src/mail_merge.rs:769
 msgid "{n} of {count}"
 msgstr ""
 
-#: crates/desk-ui/src/mail_merge.rs:824
+#: crates/desk-ui/src/mail_merge.rs:838
 msgid "_All Contacts"
 msgstr ""
 
-#: crates/desk-ui/src/mail_merge.rs:828
+#: crates/desk-ui/src/mail_merge.rs:842
 msgid "Contacts"
 msgstr ""
 
-#: crates/desk-ui/src/mail_merge.rs:830
+#: crates/desk-ui/src/mail_merge.rs:844
 msgid "_vCard File…"
 msgstr ""
 
-#: crates/desk-ui/src/mail_merge.rs:831
+#: crates/desk-ui/src/mail_merge.rs:845
 msgid "_Spreadsheet…"
 msgstr ""
 
-#: crates/desk-ui/src/mail_merge.rs:834
+#: crates/desk-ui/src/mail_merge.rs:848
 msgid "_Remove Source"
 msgstr ""
 

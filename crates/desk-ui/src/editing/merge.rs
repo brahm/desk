@@ -113,7 +113,10 @@ impl TextEditor {
     /// recipient of a name, or none for the field of that name: Populate
     /// With of Pages 15.4 (B-080).
     pub fn set_merge_populate(&self, field: &str, source: Option<String>) {
-        let field = field.to_owned();
+        let field = field.trim().to_owned();
+        let source = source
+            .map(|s| s.trim().to_owned())
+            .filter(|s| !s.is_empty());
         self.format_edit("Populate With", move |edit| {
             let mut settings = edit.document().text_settings().clone();
             settings.merge_populate.retain(|(name, _)| *name != field);
@@ -138,7 +141,7 @@ impl TextEditor {
     /// The names of the merge fields of a recipient in the document, in
     /// order and once each (B-080).
     pub fn merge_field_names(&self) -> Vec<String> {
-        let names = std::cell::RefCell::new(std::collections::BTreeSet::new());
+        let names = std::cell::RefCell::new(Vec::<String>::new());
         let mut editor = Editor::new(self.document());
         let _ = editor.edit("Names", |edit| {
             edit.map_fields(&|field| {
@@ -148,12 +151,15 @@ impl TextEditor {
                     ..
                 } = field
                 {
-                    names.borrow_mut().insert(name.to_string());
+                    let mut names = names.borrow_mut();
+                    if !names.iter().any(|n| **n == **name) {
+                        names.push(name.to_string());
+                    }
                 }
                 None
             })
         });
-        names.into_inner().into_iter().collect()
+        names.into_inner()
     }
 
     /// Shows the merge fields filled with the data of a record, or as
