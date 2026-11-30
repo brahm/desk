@@ -14,6 +14,7 @@
 
 use std::collections::HashMap;
 
+use crate::deform::{Deform, Posed};
 use crate::matrix::{
     IDENTITY, Matrix, invert, mul, orient, point, quaternion, rotate, scale, translate,
 };
@@ -30,6 +31,9 @@ pub struct Animation {
     pub(crate) tracks: Vec<Track>,
     /// For each mesh of the scene that moves, how.
     pub(crate) bindings: Vec<Option<Binding>>,
+    /// For each mesh of the scene whose corners move each on its own,
+    /// how: by its shapes and its skin (B-082).
+    pub(crate) deforms: Vec<Option<Deform>>,
     /// The box around the scene at all times.
     pub(crate) bounds: ([f32; 3], [f32; 3]),
 }
@@ -359,6 +363,20 @@ impl Local {
     }
 }
 
+/// Where each node is in the scene at rest.
+pub(crate) fn rest_worlds(joints: &[Joint]) -> Vec<Matrix> {
+    let mut worlds: Vec<Matrix> = Vec::with_capacity(joints.len());
+    for joint in joints {
+        let parent = joint
+            .parent
+            .and_then(|p| worlds.get(p))
+            .copied()
+            .unwrap_or(IDENTITY);
+        worlds.push(mul(&joint.rest.matrix(None), &parent));
+    }
+    worlds
+}
+
 /// The matrix of a translation, a rotation and a scale: the scale first.
 pub(crate) fn trs(t: [f64; 3], r: [f64; 4], s: [f64; 3]) -> Matrix {
     mul(&mul(&scale(&s), &quaternion(r)), &translate(&t))
@@ -442,19 +460,48 @@ impl Animation {
             .collect()
     }
 
+    /// The shapes and the skin of a mesh, if its corners move each on its
+    /// own.
+    pub(crate) fn deform(&self, mesh: usize) -> Option<&Deform> {
+        self.deforms.get(mesh)?.as_ref()
+    }
+
+    /// The corners and normals of each mesh whose corners move each on
+    /// its own, at a time or at rest: in the space of the scene for one
+    /// with a skin, and where the mesh is kept for one without, which its
+    /// pose then places.
+    pub(crate) fn deformed(&self, time: Option<f32>) -> Vec<Option<Posed>> {
+        if self.deforms.iter().all(Option::is_none) {
+            return Vec::new();
+        }
+        let worlds = self.worlds(time);
+        self.deforms
+            .iter()
+            .map(|d| Some(d.as_ref()?.pose(&worlds, time)))
+            .collect()
+    }
+
     /// Makes the animation of a scene: binds the meshes that hang from
-    /// moving nodes, and those kept in the space of their node, and finds
-    /// the box around the scene as it moves. None when nothing moves.
+    /// moving nodes, and those kept in the space of their node, keeps
+    /// the shapes and skins that move, and finds the box around the scene
+    /// as it moves. None when nothing moves.
     pub(crate) fn new(
         joints: Vec<Joint>,
         tracks: Vec<Track>,
         mesh_joints: &[MeshJoint],
         meshes: &[crate::Mesh],
+        deforms: Vec<Option<Deform>>,
     ) -> Option<Self> {
         let duration = tracks
             .iter()
             .filter_map(|t| t.times.last().copied())
             .chain(joints.iter().flat_map(|j| j.rest.times()))
+            .chain(
+                deforms
+                    .iter()
+                    .flatten()
+                    .filter_map(|d| Some(d.track.as_ref()?.end())),
+            )
             .fold(0.0f32, f32::max);
         if !(duration > 0.0 && duration.is_finite()) {
             return None;
@@ -467,7 +514,8 @@ impl Animation {
                 *m = true;
             }
         }
-        if !moves.contains(&true) {
+        let shapes_move = deforms.iter().flatten().any(|d| d.track.is_some());
+        if !moves.contains(&true) && !shapes_move {
             return None;
         }
         for (i, joint) in joints.iter().enumerate() {
@@ -477,11 +525,27 @@ impl Animation {
                 *m = true;
             }
         }
+        // A shape or a skin is kept when its weights change or a joint of
+        // the skin moves; else the mesh rests as the scene has it.
+        let deforms: Vec<Option<Deform>> = deforms
+            .into_iter()
+            .map(|d| {
+                d.filter(|d| {
+                    d.track.is_some()
+                        || d.skin.as_ref().is_some_and(|s| {
+                            s.joints
+                                .iter()
+                                .any(|(j, _)| moves.get(*j).copied().unwrap_or(false))
+                        })
+                })
+            })
+            .collect();
         let mut animation = Self {
             duration,
             joints,
             tracks,
             bindings: Vec::new(),
+            deforms,
             bounds: ([0.0; 3], [0.0; 3]),
         };
         let rest = animation.worlds(None);
@@ -504,7 +568,9 @@ impl Animation {
                 })
             })
             .collect();
-        if animation.bindings.iter().all(Option::is_none) {
+        if animation.bindings.iter().all(Option::is_none)
+            && animation.deforms.iter().all(Option::is_none)
+        {
             return None;
         }
         // The corners of the box of each mesh, at times through the
@@ -532,9 +598,32 @@ impl Animation {
             .collect();
         let every = keys.len().div_ceil(KEYS).max(1);
         times.extend(keys.iter().step_by(every).map(|t| Some(*t)));
+        // The corners of a mesh that moves each on its own, as many as are
+        // not too many, at rest and at even times.
+        const DEFORMED: usize = 65_536;
+        for step in 0..=SAMPLES + 1 {
+            let time = (step > 0).then(|| duration * (step - 1) as f32 / SAMPLES as f32);
+            let worlds = animation.worlds(time);
+            let poses = animation.poses(time);
+            for (i, d) in animation.deforms.iter().enumerate() {
+                let Some(d) = d else { continue };
+                let every = d.positions.len().div_ceil(DEFORMED).max(1);
+                let (corners, _) = d.pose_every(&worlds, time, every, false);
+                let pose = poses.get(i).copied().flatten();
+                for c in corners {
+                    grow(match &pose {
+                        Some(m) => point(m, c),
+                        None => c,
+                    });
+                }
+            }
+        }
         for time in times {
             let poses = animation.poses(time);
             for (i, b) in boxes.iter().enumerate() {
+                if animation.deforms.get(i).is_some_and(Option::is_some) {
+                    continue;
+                }
                 let Some((l, h)) = b else { continue };
                 let pose = poses.get(i).copied().flatten();
                 for corner in 0..8 {
@@ -660,6 +749,7 @@ mod tests {
             tracks,
             &[Some((1, false)), Some((2, false))],
             &meshes,
+            Vec::new(),
         )
         .unwrap();
         assert_eq!(animation.duration(), 2.0);

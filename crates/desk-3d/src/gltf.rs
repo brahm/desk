@@ -8,8 +8,10 @@
 //! triangles of their meshes (lists, strips and fans), the base colors
 //! and textures of their materials, the colors of the corners, and the
 //! first animation of the file, which moves nodes by their translation,
-//! rotation and scale. It leaves out skins, morph targets, cameras and
-//! lights, and the lines and points of meshes.
+//! rotation and scale, and the weights of morph targets. A mesh with a
+//! skin is bent by its joints, four to a corner, and one with morph
+//! targets moves between them (B-082). It leaves out cameras and lights,
+//! and the lines and points of meshes.
 //!
 //! A text glTF names its buffers and pictures by URIs: inside the file
 //! as `data:` URIs, or files beside it. [`pack`] gathers them into one
@@ -21,6 +23,7 @@ use std::collections::HashMap;
 use serde_json::{Map, Value as Json};
 
 use crate::animation::{Animation, Interpolation, Joint, Local, MeshJoint, Path, Track};
+use crate::deform::{self, Deform, Shape, Weights};
 use crate::matrix::{IDENTITY, Matrix, invert, mul, normal, point};
 use crate::{Error, Material, Mesh, Result, Scene, Texture, limits, malformed, texture};
 
@@ -369,6 +372,37 @@ struct Builder<'a> {
     node_joint: HashMap<usize, usize>,
     triangles: usize,
     corners: usize,
+    /// The shapes and skin of each mesh whose corners move each on its
+    /// own.
+    deforms: Vec<Option<Deform>>,
+    /// The meshes with a skin, with the index of their skin, for the
+    /// joints to be found once all the nodes are read.
+    skinned: Vec<Skinned>,
+    /// The meshes of each node with shapes, for the tracks of their
+    /// weights.
+    node_meshes: HashMap<usize, Vec<(usize, usize)>>,
+    /// The corners of the shapes read, against [`deform::SHAPE_NUMBERS`].
+    shape_numbers: usize,
+    /// The joints of the skins put on, against [`deform::SKIN_JOINTS`].
+    skin_joints: usize,
+}
+
+/// A mesh with a skin, before its joints are found: its index, that of
+/// its skin, and the place and joint of its node, which place it when
+/// the skin cannot.
+struct Skinned {
+    mesh: usize,
+    skin: usize,
+    world: Matrix,
+    joint: usize,
+}
+
+/// What a node gives the primitives of its mesh: its index, the weights
+/// of their shapes, and its skin.
+struct Owner {
+    node: usize,
+    weights: Vec<f32>,
+    skin: Option<usize>,
 }
 
 impl Builder<'_> {
@@ -460,7 +494,8 @@ impl Builder<'_> {
     }
 
     /// The meshes of a primitive, placed by the world matrix of its node.
-    fn primitive(&mut self, p: &Json, world: &Matrix, joint: usize) -> Result<()> {
+    fn primitive(&mut self, p: &Json, world: &Matrix, joint: usize, owner: &Owner) -> Result<()> {
+        let node_world = world;
         if !matches!(index(p, "mode").unwrap_or(4), 4..=6) {
             return Ok(());
         }
@@ -513,9 +548,35 @@ impl Builder<'_> {
             return Err(Error::TooLarge);
         }
         let material = self.material(index(p, "material"));
+        // The joints of a skin, four to a corner, and their weights.
+        let skin = owner.skin.and_then(|_| {
+            let (4, joints) = self.doc.accessor(index(attributes, "JOINTS_0")?, integer)? else {
+                return None;
+            };
+            let (4, weights) = self.doc.floats(index(attributes, "WEIGHTS_0")?)? else {
+                return None;
+            };
+            if joints.len() != count * 4 || weights.len() != count * 4 {
+                return None;
+            }
+            Some(
+                joints
+                    .as_chunks::<4>()
+                    .0
+                    .iter()
+                    .zip(weights.as_chunks::<4>().0)
+                    .map(|(&[j0, j1, j2, j3], &[w0, w1, w2, w3])| {
+                        [(j0, w0), (j1, w1), (j2, w2), (j3, w3)]
+                            .map(|(j, w)| (u16::try_from(j).unwrap_or(u16::MAX), w))
+                    })
+                    .collect::<Vec<_>>(),
+            )
+        });
         // A node with no inverse, as at a scale of 0, keeps the corners in
-        // its own space, for its animation to place.
+        // its own space, for its animation to place; a mesh with a skin
+        // keeps them as they are, for its joints to place.
         let (world, inverse, local) = match invert(world) {
+            _ if skin.is_some() => (IDENTITY, IDENTITY, false),
             Some(inverse) => (*world, inverse, false),
             None => (IDENTITY, IDENTITY, true),
         };
@@ -551,6 +612,66 @@ impl Builder<'_> {
         if uvs.is_empty() {
             material.texture = None;
         }
+        // The shapes, each corner moved as the node turns it.
+        let origin = point(world, [0.0; 3]);
+        let mut shapes = Vec::new();
+        let targets = list(p, "targets");
+        for target in targets.iter().take(deform::SHAPES) {
+            self.shape_numbers = self.shape_numbers.saturating_add(count);
+            if self.shape_numbers > deform::SHAPE_NUMBERS {
+                // Too many: the mesh rests as it is.
+                shapes.clear();
+                break;
+            }
+            let moves = |key: &str| -> Option<Vec<[f32; 3]>> {
+                let (3, d) = self.doc.floats(index(target, key)?)? else {
+                    return None;
+                };
+                (d.len() == count * 3).then_some(d.as_chunks::<3>().0.to_vec())
+            };
+            let positions = moves("POSITION").map_or_else(
+                || vec![[0.0; 3]; count],
+                |d| {
+                    d.iter()
+                        .map(|d| crate::zip_with(point(world, *d), origin, |a, b| a - b))
+                        .collect()
+                },
+            );
+            let normals = moves("NORMAL")
+                .filter(|_| normals.len() == count)
+                .map(|d| d.iter().map(|d| normal(&inverse, *d)).collect())
+                .unwrap_or_default();
+            shapes.push(Shape { positions, normals });
+        }
+        let deform = (!shapes.is_empty() || skin.is_some()).then(|| {
+            let mut weights = owner.weights.clone();
+            weights.resize(shapes.len(), 0.0);
+            Deform {
+                positions: positions.clone(),
+                normals: normals.clone(),
+                shapes,
+                weights,
+                track: None,
+                skin: skin.map(|influences| deform::Skin {
+                    joints: Vec::new(),
+                    influences,
+                }),
+            }
+        });
+        // At rest, by the weights of the shapes; the skin is put on once
+        // its joints are read.
+        let (positions, normals) = match &deform {
+            Some(d) => {
+                let bare = Deform {
+                    skin: None,
+                    ..d.clone()
+                };
+                let (p, n) = bare.pose(&[], None);
+                let n = if n.len() == p.len() { n } else { Vec::new() };
+                (p, n)
+            }
+            None => (positions, normals),
+        };
         let colors = match index(attributes, "COLOR_0").and_then(|a| self.doc.floats(a)) {
             Some((n @ (3 | 4), c)) if c.len() == positions.len() * n => {
                 let base = material.color;
@@ -565,6 +686,7 @@ impl Builder<'_> {
             }
             _ => Vec::new(),
         };
+        let mesh = self.meshes.len();
         self.meshes.push(Mesh {
             positions,
             normals,
@@ -573,7 +695,25 @@ impl Builder<'_> {
             triangles,
             material,
         });
-        self.mesh_joints.push(Some((joint, local)));
+        match (&deform, owner.skin) {
+            (Some(Deform { skin: Some(_), .. }), Some(skin)) => {
+                self.skinned.push(Skinned {
+                    mesh,
+                    skin,
+                    world: *node_world,
+                    joint,
+                });
+                self.mesh_joints.push(None);
+            }
+            _ => self.mesh_joints.push(Some((joint, local))),
+        }
+        if deform.as_ref().is_some_and(|d| !d.shapes.is_empty()) {
+            self.node_meshes
+                .entry(owner.node)
+                .or_default()
+                .push((mesh, targets.len()));
+        }
+        self.deforms.push(deform);
         Ok(())
     }
 
@@ -616,8 +756,23 @@ impl Builder<'_> {
             .and_then(|m| self.doc.get("meshes", m))
             .cloned()
         {
+            let weights = |v: &Json| -> Option<Vec<f32>> {
+                v.get("weights")?
+                    .as_array()?
+                    .iter()
+                    .take(deform::SHAPES)
+                    .map(|w| Some(w.as_f64()? as f32).filter(|w| w.is_finite()))
+                    .collect()
+            };
+            let owner = Owner {
+                node: i,
+                weights: weights(&node)
+                    .or_else(|| weights(&mesh))
+                    .unwrap_or_default(),
+                skin: index(&node, "skin"),
+            };
             for p in list(&mesh, "primitives") {
-                self.primitive(p, &world, joint)?;
+                self.primitive(p, &world, joint, &owner)?;
             }
         }
         for child in list(&node, "children") {
@@ -628,8 +783,141 @@ impl Builder<'_> {
         Ok(())
     }
 
-    /// The tracks of the first animation, by the joints they move.
-    fn tracks(&self) -> Vec<Track> {
+    /// Puts the track of a channel of weights on the meshes of its node;
+    /// how many keys it has.
+    fn weights(&mut self, node: usize, channel: &Json, samplers: &[Json]) -> usize {
+        let Some(meshes) = self.node_meshes.get(&node).cloned() else {
+            return 0;
+        };
+        let Some(sampler) = index(channel, "sampler").and_then(|s| samplers.get(s)) else {
+            return 0;
+        };
+        let interpolation = match sampler.get("interpolation").and_then(Json::as_str) {
+            Some("STEP") => Interpolation::Step,
+            Some("CUBICSPLINE") => Interpolation::Cubic,
+            _ => Interpolation::Linear,
+        };
+        let per = if interpolation == Interpolation::Cubic {
+            3
+        } else {
+            1
+        };
+        let Some((1, times)) = index(sampler, "input").and_then(|a| self.doc.floats(a)) else {
+            return 0;
+        };
+        let Some((1, values)) = index(sampler, "output").and_then(|a| self.doc.floats(a)) else {
+            return 0;
+        };
+        if times.is_empty()
+            || times.array_windows::<2>().any(|[a, b]| b < a)
+            || times.iter().any(|t| !t.is_finite())
+            || values.iter().any(|v| !v.is_finite())
+        {
+            return 0;
+        }
+        let mut keys = times.len();
+        for (mesh, all) in meshes {
+            let Some(Some(d)) = self.deforms.get_mut(mesh) else {
+                continue;
+            };
+            let n = d.shapes.len();
+            if n == 0 || Some(values.len()) != times.len().checked_mul(per * all) {
+                continue;
+            }
+            // The weights of the shapes kept, of those of all the targets.
+            let kept: Vec<f32> = values
+                .chunks_exact(all)
+                .flat_map(|group| group.iter().take(n).copied())
+                .collect();
+            keys = keys.saturating_add(kept.len());
+            if keys > limits::ANIMATION_KEYS {
+                break;
+            }
+            d.track = Some(Weights {
+                interpolation,
+                times: times.clone(),
+                values: kept,
+            });
+        }
+        keys
+    }
+
+    /// Puts on the skins of the meshes that have one, now that the
+    /// joints are read, and places their corners at rest. A mesh whose
+    /// skin cannot be put on is placed by its node.
+    fn skins(&mut self) {
+        let rest = crate::animation::rest_worlds(&self.joints);
+        for skinned in std::mem::take(&mut self.skinned) {
+            let found = self.skin_joints(skinned.skin);
+            let (Some(Some(deform)), Some(target)) = (
+                self.deforms.get_mut(skinned.mesh),
+                self.meshes.get_mut(skinned.mesh),
+            ) else {
+                continue;
+            };
+            match found {
+                Some(joints) => {
+                    if let Some(s) = deform.skin.as_mut() {
+                        s.joints = joints;
+                        s.clean();
+                    }
+                }
+                None => {
+                    deform.skin = None;
+                    let local = place(deform, &skinned.world);
+                    if let Some(j) = self.mesh_joints.get_mut(skinned.mesh) {
+                        *j = Some((skinned.joint, local));
+                    }
+                }
+            }
+            let (p, n) = deform.pose(&rest, None);
+            target.positions = p;
+            target.normals = if n.len() == target.positions.len() {
+                n
+            } else {
+                Vec::new()
+            };
+        }
+    }
+
+    /// The joints of a skin, with the inverses of where they were bound;
+    /// none when one is not a node of the scene or there are too many.
+    fn skin_joints(&mut self, skin: usize) -> Option<Vec<(usize, Matrix)>> {
+        let json = self.doc.get("skins", skin)?;
+        let nodes = list(json, "joints");
+        if nodes.is_empty() || nodes.len() > usize::from(u16::MAX) {
+            return None;
+        }
+        self.skin_joints = self.skin_joints.saturating_add(nodes.len());
+        if self.skin_joints > deform::SKIN_JOINTS {
+            return None;
+        }
+        let joints: Vec<usize> = nodes
+            .iter()
+            .map(|n| {
+                self.node_joint
+                    .get(&usize::try_from(n.as_u64()?).ok()?)
+                    .copied()
+            })
+            .collect::<Option<_>>()?;
+        let binds = index(json, "inverseBindMatrices")
+            .and_then(|a| self.doc.floats(a))
+            .filter(|(n, b)| *n == 16 && b.len() == joints.len() * 16);
+        let binds: Vec<Matrix> = match binds {
+            Some((_, b)) => b
+                .as_chunks::<16>()
+                .0
+                .iter()
+                .map(|m| m.map(f64::from))
+                .collect(),
+            None => vec![IDENTITY; joints.len()],
+        };
+        Some(joints.into_iter().zip(binds).collect())
+    }
+
+    /// The tracks of the first animation, by the joints they move; the
+    /// tracks of the weights of shapes are put on their meshes.
+    fn tracks(&mut self) -> Vec<Track> {
         let Some(animation) = list(self.doc.json, "animations").first() else {
             return Vec::new();
         };
@@ -640,6 +928,15 @@ impl Builder<'_> {
             let Some(target) = channel.get("target") else {
                 continue;
             };
+            if target.get("path").and_then(Json::as_str) == Some("weights") {
+                if let Some(n) = index(target, "node") {
+                    keys += self.weights(n, channel, samplers);
+                }
+                if keys > limits::ANIMATION_KEYS {
+                    break;
+                }
+                continue;
+            }
             let path = match target.get("path").and_then(Json::as_str) {
                 Some("translation") => Path::Translation,
                 Some("rotation") => Path::Rotation,
@@ -722,6 +1019,32 @@ fn unit(v: [f32; 3]) -> [f32; 3] {
     }
 }
 
+/// Places the corners, normals and shapes of a mesh by the place of its
+/// node; whether it has no inverse, and they are kept as they were, in
+/// the space of the node.
+fn place(deform: &mut Deform, world: &Matrix) -> bool {
+    let Some(inverse) = invert(world) else {
+        return true;
+    };
+    let origin = point(world, [0.0; 3]);
+    let shift = |d: &[f32; 3]| crate::zip_with(point(world, *d), origin, |a, b| a - b);
+    for p in &mut deform.positions {
+        *p = point(world, *p);
+    }
+    for n in &mut deform.normals {
+        *n = unit(normal(&inverse, *n));
+    }
+    for shape in &mut deform.shapes {
+        for d in &mut shape.positions {
+            *d = shift(d);
+        }
+        for n in &mut shape.normals {
+            *n = normal(&inverse, *n);
+        }
+    }
+    false
+}
+
 /// The buffers of a document: that of a GLB and those of `data:` URIs.
 fn buffers<'a>(json: &Json, bin: Option<&'a [u8]>) -> Vec<Option<Cow<'a, [u8]>>> {
     list(json, "buffers")
@@ -753,6 +1076,11 @@ pub(crate) fn read(bytes: &[u8]) -> Result<Scene> {
         node_joint: HashMap::new(),
         triangles: 0,
         corners: 0,
+        deforms: Vec::new(),
+        skinned: Vec::new(),
+        node_meshes: HashMap::new(),
+        shape_numbers: 0,
+        skin_joints: 0,
     };
     let scenes = list(&json, "scenes");
     let roots: Vec<usize> = match index(&json, "scene")
@@ -779,12 +1107,14 @@ pub(crate) fn read(bytes: &[u8]) -> Result<Scene> {
     for root in roots {
         builder.node(root, None, &IDENTITY, 0)?;
     }
+    builder.skins();
     let tracks = builder.tracks();
     let animation = Animation::new(
         std::mem::take(&mut builder.joints),
         tracks,
         &builder.mesh_joints,
         &builder.meshes,
+        std::mem::take(&mut builder.deforms),
     );
     // With nothing to move them, the meshes of nodes at a scale of 0 are
     // nowhere to be seen.

@@ -101,6 +101,8 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 * Added: 3D objects from U3D files take TIFF textures, the normals of
   their base meshes and the matrix of their first texture layer; OBJ
   textures may be TIFF too (#328).
+* Added: 3D objects bend by the skins and move by the blend shapes of
+  FBX files and the skins and morph targets of glTF (#329).
 * Added: what Pages 15.4 does when it exports, prints, takes a password
   or saves a template, seen on the Mac for the plan of W5 (#287).
 

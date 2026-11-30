@@ -9,8 +9,11 @@
 //! does not move has its corners in the space of the scene; one that
 //! moves hangs from the nodes of its joint and those above it, each
 //! sampled through the animation as a translation, a rotation and a
-//! scale, which loses only a shear of a node in its parent. Read again,
-//! the GLB draws as the scene does.
+//! scale, which loses only a shear of a node in its parent. A mesh whose
+//! corners move each on its own keeps its shapes as morph targets, their
+//! weights sampled through the animation, and its skin as a skin of the
+//! nodes of its joints, its corners as they were bound. Read again, the
+//! GLB draws as the scene does.
 
 use serde_json::{Map, Value as Json, json};
 
@@ -19,6 +22,7 @@ use crate::{Error, Result, Scene, limits, texture};
 
 const FLOAT: u32 = 5126;
 const UINT: u32 = 5125;
+const USHORT: u32 = 5123;
 
 /// The buffer, views and accessors of the GLB being written.
 #[derive(Default)]
@@ -52,6 +56,7 @@ impl Writer {
             1 => "SCALAR",
             2 => "VEC2",
             3 => "VEC3",
+            16 => "MAT4",
             _ => "VEC4",
         };
         let mut accessor = Map::new();
@@ -71,6 +76,23 @@ impl Writer {
         }
         let accessor = Json::Object(accessor);
         self.accessors.push(accessor);
+        Ok(self.accessors.len() - 1)
+    }
+
+    /// The joints of the skin of each corner.
+    fn joints(&mut self, values: &[[u16; 4]]) -> Result<usize> {
+        let data: Vec<u8> = values
+            .iter()
+            .flatten()
+            .flat_map(|v| v.to_le_bytes())
+            .collect();
+        let view = self.view(&data)?;
+        self.accessors.push(json!({
+            "bufferView": view,
+            "componentType": USHORT,
+            "count": values.len(),
+            "type": "VEC4",
+        }));
         Ok(self.accessors.len() - 1)
     }
 
@@ -153,26 +175,35 @@ pub(crate) fn write(scene: &Scene, pictures: &[Option<Vec<u8>>]) -> Result<Vec<u
     // axis bends what turns under it as it does in the scene.
     let mut joint_nodes: Vec<Option<usize>> = Vec::new();
     let mut rest_worlds = Vec::new();
+    let mut times: Vec<[f32; 1]> = Vec::new();
+    let mut time_accessor = None;
     if let Some(a) = &scene.animation {
         rest_worlds = a.worlds(None);
         let mut needed = vec![false; a.joints.len()];
         for i in 0..scene.meshes.len() {
-            let mut joint = a.binding(i).map(|(j, _)| j);
-            while let Some(j) = joint {
-                match needed.get_mut(j) {
-                    Some(n) if !*n => *n = true,
-                    _ => break,
+            // The joint of the mesh, and those of its skin.
+            let skin = a.deform(i).and_then(|d| d.skin.as_ref());
+            let starts = a.binding(i).map(|(j, _)| j).into_iter().chain(
+                skin.into_iter()
+                    .flat_map(|s| s.joints.iter().map(|(j, _)| *j)),
+            );
+            for start in starts {
+                let mut joint = Some(start);
+                while let Some(j) = joint {
+                    match needed.get_mut(j) {
+                        Some(n) if !*n => *n = true,
+                        _ => break,
+                    }
+                    joint = a.joints.get(j).and_then(|j| j.parent);
                 }
-                joint = a.joints.get(j).and_then(|j| j.parent);
             }
         }
         let steps = ((a.duration() * RATE).ceil() as usize).clamp(1, MOST_SAMPLES);
-        let times: Vec<[f32; 1]> = (0..=steps)
+        times = (0..=steps)
             .map(|k| [a.duration() * k as f32 / steps as f32])
             .collect();
         let samples: Vec<Vec<Matrix>> = times.iter().map(|[t]| a.locals(Some(*t))).collect();
         let rest = a.locals(None);
-        let mut time_accessor = None;
         joint_nodes = vec![None; a.joints.len()];
         for (j, joint) in a.joints.iter().enumerate() {
             if !needed.get(j).copied().unwrap_or(false) {
@@ -238,6 +269,7 @@ pub(crate) fn write(scene: &Scene, pictures: &[Option<Vec<u8>>]) -> Result<Vec<u
     }
     let mut meshes = Vec::new();
     let mut materials = Vec::new();
+    let mut skins = Vec::new();
     for (index, mesh) in scene.meshes.iter().enumerate() {
         let count = mesh.positions.len();
         if mesh.triangles.is_empty() || count == 0 {
@@ -249,17 +281,82 @@ pub(crate) fn write(scene: &Scene, pictures: &[Option<Vec<u8>>]) -> Result<Vec<u
         let into = binding
             .filter(|_| parent.is_some())
             .and_then(|(j, inverse)| Some((inverse?, rest_worlds.get(j)?)));
-        let (positions, normals) = match into {
-            Some((inverse, world)) => (
-                mesh.positions.iter().map(|p| point(inverse, *p)).collect(),
-                mesh.normals.iter().map(|n| normal(world, *n)).collect(),
-            ),
-            None => (mesh.positions.clone(), mesh.normals.clone()),
+        // A mesh whose corners move each on its own is written as they
+        // are before its shapes and skin.
+        let deform = scene
+            .animation
+            .as_ref()
+            .and_then(|a| a.deform(index))
+            .filter(|d| d.positions.len() == count);
+        let skin = deform.and_then(|d| d.skin.as_ref()).filter(|s| {
+            s.influences.len() == count
+                && s.joints
+                    .iter()
+                    .all(|(j, _)| joint_nodes.get(*j).copied().flatten().is_some())
+        });
+        let (kept_positions, kept_normals) = match deform {
+            Some(d) => (&d.positions, &d.normals),
+            None => (&mesh.positions, &mesh.normals),
         };
+        let into = into.filter(|_| skin.is_none());
+        let place = |p: &[[f32; 3]]| -> Vec<[f32; 3]> {
+            match into {
+                Some((inverse, _)) => p.iter().map(|p| point(inverse, *p)).collect(),
+                None => p.to_vec(),
+            }
+        };
+        let turn = |n: &[[f32; 3]]| -> Vec<[f32; 3]> {
+            match into {
+                Some((_, world)) => n.iter().map(|n| normal(world, *n)).collect(),
+                None => n.to_vec(),
+            }
+        };
+        // How far the corners of a shape go, in the space they are
+        // written in.
+        let shift = |d: &[[f32; 3]]| -> Vec<[f32; 3]> {
+            match into {
+                Some((inverse, _)) => {
+                    let origin = point(inverse, [0.0; 3]);
+                    d.iter()
+                        .map(|d| crate::zip_with(point(inverse, *d), origin, |a, b| a - b))
+                        .collect()
+                }
+                None => d.to_vec(),
+            }
+        };
+        let positions = place(kept_positions);
+        let normals = turn(kept_normals);
         let mut attributes = serde_json::Map::new();
         attributes.insert("POSITION".into(), w.floats(&positions, true)?.into());
         if normals.len() == count {
             attributes.insert("NORMAL".into(), w.floats(&normals, false)?.into());
+        }
+        if let Some(s) = skin {
+            let joints: Vec<[u16; 4]> = s.influences.iter().map(|i| i.map(|(j, _)| j)).collect();
+            let weights: Vec<[f32; 4]> = s.influences.iter().map(|i| i.map(|(_, w)| w)).collect();
+            attributes.insert("JOINTS_0".into(), w.joints(&joints)?.into());
+            attributes.insert("WEIGHTS_0".into(), w.floats(&weights, false)?.into());
+        }
+        let mut targets = Vec::new();
+        for shape in deform.map(|d| d.shapes.as_slice()).unwrap_or_default() {
+            let mut target = Map::new();
+            let moved = shift(&shape.positions);
+            if moved.len() != count {
+                continue;
+            }
+            target.insert("POSITION".into(), w.floats(&moved, true)?.into());
+            if shape.normals.len() == count && normals.len() == count {
+                target.insert(
+                    "NORMAL".into(),
+                    w.floats(&turn(&shape.normals), false)?.into(),
+                );
+            }
+            targets.push(Json::Object(target));
+        }
+        // A shape left out leaves them all out, as the weights go by
+        // their place.
+        if targets.len() != deform.map_or(0, |d| d.shapes.len()) {
+            targets.clear();
         }
         let m = &mesh.material;
         let texture = m
@@ -301,16 +398,62 @@ pub(crate) fn write(scene: &Scene, pictures: &[Option<Vec<u8>>]) -> Result<Vec<u
         material.insert("pbrMetallicRoughness".into(), Json::Object(pbr));
         let material = Json::Object(material);
         materials.push(material);
-        meshes.push(json!({"primitives": [{
+        let mut primitive = json!({
             "attributes": attributes,
             "indices": indices,
             "material": materials.len() - 1,
-        }]}));
+        });
+        let mut gltf_mesh = Map::new();
+        let at = nodes.len();
+        if let (Some(d), false) = (deform, targets.is_empty()) {
+            if let Some(p) = primitive.as_object_mut() {
+                p.insert("targets".into(), targets.into());
+            }
+            gltf_mesh.insert("weights".into(), json!(d.weights_at(None)));
+            if d.track.is_some() && !times.is_empty() {
+                let input = match time_accessor {
+                    Some(a) => a,
+                    None => {
+                        let a = w.floats(&times, true)?;
+                        time_accessor = Some(a);
+                        a
+                    }
+                };
+                let values: Vec<[f32; 1]> = times
+                    .iter()
+                    .flat_map(|[t]| d.weights_at(Some(*t)))
+                    .map(|v| [v])
+                    .collect();
+                samplers.push(json!({"input": input, "output": w.floats(&values, false)?}));
+                channels.push(json!({
+                    "sampler": samplers.len() - 1,
+                    "target": {"node": at, "path": "weights"},
+                }));
+            }
+        }
+        gltf_mesh.insert("primitives".into(), json!([primitive]));
+        meshes.push(Json::Object(gltf_mesh));
         let mut node = Map::new();
         node.insert("mesh".into(), (meshes.len() - 1).into());
-        let at = nodes.len();
+        if let Some(s) = skin {
+            let mut binds: Vec<[f32; 16]> = Vec::new();
+            for (_, m) in &s.joints {
+                binds.push(m.map(|v| v as f32));
+            }
+            let joints: Vec<usize> = s
+                .joints
+                .iter()
+                .filter_map(|(j, _)| joint_nodes.get(*j).copied().flatten())
+                .collect();
+            skins.push(json!({
+                "joints": joints,
+                "inverseBindMatrices": w.floats(&binds, false)?,
+            }));
+            node.insert("skin".into(), (skins.len() - 1).into());
+        }
         nodes.push(node);
-        match parent {
+        // A mesh with a skin is placed by its joints alone.
+        match parent.filter(|_| skin.is_none()) {
             Some(p) => adopt(&mut nodes, p, at),
             None => roots.push(at),
         }
@@ -338,6 +481,11 @@ pub(crate) fn write(scene: &Scene, pictures: &[Option<Vec<u8>>]) -> Result<Vec<u
             json!([{"channels": channels, "samplers": samplers}]),
         );
     }
+    if !skins.is_empty()
+        && let Some(d) = document.as_object_mut()
+    {
+        d.insert("skins".into(), skins.into());
+    }
     if !images.is_empty()
         && let Some(d) = document.as_object_mut()
     {
@@ -351,6 +499,45 @@ pub(crate) fn write(scene: &Scene, pictures: &[Option<Vec<u8>>]) -> Result<Vec<u
 mod tests {
     use super::*;
     use crate::{View, render};
+
+    fn close(a: [f32; 3], b: [f32; 3]) -> bool {
+        a.iter().zip(&b).all(|(a, b)| (a - b).abs() < 1e-4)
+    }
+
+    #[test]
+    fn b_082_a_skin_and_a_shape_move_the_corners_and_are_written_again() {
+        let path = concat!(env!("CARGO_MANIFEST_DIR"), "/tests/data/skinned.glb");
+        let scene = crate::gltf::read(&std::fs::read(path).unwrap()).unwrap();
+        let check = |scene: &Scene| {
+            let mesh = &scene.meshes[0];
+            // At rest, as the file has the corners.
+            assert!(close(mesh.positions[0], [-0.5, 0.0, 0.0]));
+            assert!(close(mesh.positions[5], [0.5, 2.0, 0.0]));
+            let a = scene.animation.as_ref().unwrap();
+            assert_eq!(a.duration(), 1.0);
+            let (p, n) = a.deformed(Some(1.0))[0].clone().unwrap();
+            // The top turned a quarter about the joint at 1 up, the bottom
+            // moved by the shape.
+            assert!(close(p[4], [-1.0, 0.5, 0.0]), "{:?}", p[4]);
+            assert!(close(p[5], [-1.0, 1.5, 0.0]), "{:?}", p[5]);
+            assert!(close(p[0], [-0.5, 0.0, 1.0]), "{:?}", p[0]);
+            assert_eq!(n.len(), 6);
+            let (lo, hi) = a.bounds;
+            assert!(
+                lo[0] <= -1.0 && hi[1] >= 2.0 && hi[2] >= 1.0,
+                "{lo:?} {hi:?}"
+            );
+        };
+        check(&scene);
+        let again = crate::gltf::read(&write(&scene, &[]).unwrap()).unwrap();
+        check(&again);
+        // Drawn as it moves.
+        let view = View::default();
+        assert_ne!(
+            crate::render_at(&again, view, 0.0, 48, 48),
+            crate::render_at(&again, view, 1.0, 48, 48)
+        );
+    }
 
     #[test]
     fn w116_a_scene_written_as_a_glb_draws_as_it_did() {

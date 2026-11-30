@@ -94,6 +94,13 @@ fn draw_scene(
             .collect(),
         None => Vec::new(),
     };
+    // The corners of the meshes that move each on their own, by their
+    // shapes and skins, where they are then.
+    let deformed = scene
+        .animation
+        .as_ref()
+        .map(|a| a.deformed(seconds))
+        .unwrap_or_default();
     if let Some((lo, hi)) = bounds {
         let center = zip_with(lo, hi, |l, h| (l + h) / 2.0);
         let radius = zip_with(hi, lo, |h, l| (h - l) / 2.0)
@@ -119,10 +126,17 @@ fn draw_scene(
                 let lets = mesh.material.translucent || mesh.material.color[3] < 0.999;
                 if lets == translucent {
                     let pose = poses.get(i).and_then(Option::as_ref);
+                    // A mesh that moves each corner on its own, at the
+                    // time.
+                    let (positions, normals) = match deformed.get(i).and_then(Option::as_ref) {
+                        Some((p, n)) if p.len() == mesh.positions.len() => (p, n),
+                        _ => (&mesh.positions, &mesh.normals),
+                    };
                     draw(
                         &mut target,
                         &camera,
                         mesh,
+                        (positions, normals),
                         pose,
                         &scene.textures,
                         translucent,
@@ -217,6 +231,7 @@ fn draw(
     target: &mut Target,
     camera: &Camera,
     mesh: &Mesh,
+    (positions, normals): (&[[f32; 3]], &[[f32; 3]]),
     pose: Option<&(Matrix, Option<Matrix>)>,
     textures: &[Texture],
     translucent: bool,
@@ -230,7 +245,7 @@ fn draw(
     for tri in &mesh.triangles {
         let idx = tri.map(|i| i as usize);
         let [Some(a), Some(b), Some(c)] =
-            idx.map(|i| mesh.positions.get(i).map(|p| camera.project(place(*p))))
+            idx.map(|i| positions.get(i).map(|p| camera.project(place(*p))))
         else {
             continue;
         };
@@ -239,7 +254,7 @@ fn draw(
             continue;
         }
         let normals = idx.map(|i| {
-            let n = mesh.normals.get(i)?;
+            let n = normals.get(i)?;
             let n = match pose {
                 None => *n,
                 Some((_, Some(inverse))) => normal(inverse, *n),
@@ -257,11 +272,9 @@ fn draw(
         // A flat normal for corners that have none, from the corners
         // turned as the normals are, before they are put on the screen.
         let flat = {
-            let [Some(ta), Some(tb), Some(tc)] = idx.map(|i| {
-                mesh.positions
-                    .get(i)
-                    .map(|p| apply(&camera.turn, place(*p)))
-            }) else {
+            let [Some(ta), Some(tb), Some(tc)] =
+                idx.map(|i| positions.get(i).map(|p| apply(&camera.turn, place(*p))))
+            else {
                 continue;
             };
             let e1 = [tb[0] - ta[0], tb[1] - ta[1], tb[2] - ta[2]];

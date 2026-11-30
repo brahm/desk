@@ -159,3 +159,15 @@ fn w116_a_corner_of_an_fbx_not_finite_leaves_its_polygon_out() {
         assert!(mesh.positions.iter().flatten().all(|c| c.is_finite()));
     }
 }
+
+#[test]
+fn b_082_a_skin_and_a_blend_shape_become_a_glb_that_bends() {
+    let glb = import(&data("bend.fbx"), &mut |_| None).unwrap();
+    let scene = read(&glb).unwrap();
+    assert_eq!(scene.triangle_count(), 4);
+    let view = View::default();
+    assert_ne!(
+        render_at(&scene, view, 0.0, 40, 40),
+        render_at(&scene, view, 1.0, 40, 40)
+    );
+}

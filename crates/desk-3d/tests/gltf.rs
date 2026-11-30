@@ -204,3 +204,20 @@ fn w116_packing_takes_only_the_files_that_are_used() {
     });
     assert_eq!(asked, 0);
 }
+
+#[test]
+fn b_082_a_skin_and_a_morph_target_bend_the_mesh_as_it_moves() {
+    let scene = read(&data("skinned.glb")).unwrap();
+    assert_eq!(scene.triangle_count(), 4);
+    let animation = scene.animation.as_ref().unwrap();
+    assert_eq!(animation.duration(), 1.0);
+    let view = View::default();
+    assert_eq!(
+        render(&scene, view, 40, 40),
+        render_at(&scene, view, 0.0, 40, 40)
+    );
+    assert_ne!(
+        render_at(&scene, view, 0.0, 40, 40),
+        render_at(&scene, view, 1.0, 40, 40)
+    );
+}
