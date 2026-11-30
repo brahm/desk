@@ -95,7 +95,9 @@ fn w071_a_page_of_vertical_text_turns_onto_its_paper() {
     // margin: "Desk", turned, from where the laid out line puts it.
     let (x, y) = on_paper(&list, (turned[4].2, turned[4].3));
     assert!(x > list.width - 72.0 - 20.0 && x < list.width - 72.0, "{x}");
-    assert!((y - (72.0 + 4.0 * 12.0)).abs() < 0.01, "{y}");
+    // Along it, as far down as the line across has it from the left
+    // (the kana are as wide as the font that draws them makes them).
+    assert!((y - flat[4].2).abs() < 0.01, "{y} {}", flat[4].2);
     // An upright glyph, turned back by its own group, has the middle of
     // its em box where the turned line has it.
     let (gx, gy) = (turned[0].2, turned[0].3);
