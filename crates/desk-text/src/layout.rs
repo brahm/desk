@@ -648,6 +648,13 @@ impl TextSystem {
             return laid;
         }
         let mut format = text.paragraph().clone();
+        // From right to left, the label and the indents of a list item are
+        // worked out as from left to right, with the sides swapped, and
+        // swapped back after (W071).
+        let rtl = format.direction.is_rtl();
+        if rtl {
+            std::mem::swap(&mut format.left_indent, &mut format.right_indent);
+        }
         // The label of a list item, laid out on its own: the text of the
         // item starts after it, on every line (LST-02).
         // The right edge of the text: the column less a right indent,
@@ -660,8 +667,13 @@ impl TextSystem {
             let mut label_format = text.formats()[label.format as usize].clone();
             // Pages spaces no letters of a label apart (step 19o of W1).
             label_format.tracking = 0;
+            // The label reads as its item does: "1." is ".1" from right
+            // to left (W071).
             let label_text = ParagraphText::from_runs(
-                desk_model::ParaFormat::default(),
+                desk_model::ParaFormat {
+                    direction: format.direction,
+                    ..desk_model::ParaFormat::default()
+                },
                 label_format.clone(),
                 [(label.text.as_str(), label_format.clone())],
             );
@@ -783,6 +795,9 @@ impl TextSystem {
             format.first_line_indent = desk_model::Length::from_pt(f64::from(first - rest));
             (laid, x, label.format, label.raise, label.image.clone())
         });
+        if rtl {
+            std::mem::swap(&mut format.left_indent, &mut format.right_indent);
+        }
         let mut layout = self.build(text);
         let source = text.text();
 
@@ -1661,6 +1676,10 @@ impl TextSystem {
         } else {
             0.0
         };
+        let column = space.width();
+        // From right to left, the label is as far from the right edge as
+        // it was worked out from the left (W071).
+        let mirrored = |x: f32, width: f32| if rtl { column - x - width } else { x };
         if let (Some((laid, x, format, raise, image)), Some(first)) = (label, lines.first_mut()) {
             let baseline = first.baseline - raise - label_lift;
             if let Some((picture, height)) = image {
@@ -1668,6 +1687,7 @@ impl TextSystem {
                 // baseline of the line, which the offset of the label
                 // does not move (LST-03).
                 let width = height * picture.aspect() as f32;
+                let x = mirrored(x, width);
                 first.label = Some(x..x + width);
                 first.label_image = Some(LabelImage {
                     picture,
@@ -1680,6 +1700,7 @@ impl TextSystem {
                 return ParagraphLayout { lines, top, bottom };
             }
             let width = laid.lines.first().map_or(0.0, |l| l.advance);
+            let x = mirrored(x, width);
             first.label = Some(x..x + width);
             let runs = laid.lines.into_iter().take(1).flat_map(|line| {
                 let shift = baseline - line.baseline;

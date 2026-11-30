@@ -285,3 +285,39 @@ fn lst_a_margin_that_rounds_up_as_a_float_breaks_the_tie() {
         assert_eq!(text.baseline > label.baseline + 1.0, alone, "{margin}");
     }
 }
+
+#[test]
+fn w071_a_list_item_from_right_to_left_has_its_label_on_the_right() {
+    // The same item from left to right and from right to left: the label
+    // and the start of the text are as far from the right edge as they
+    // are from the left one.
+    let mut system = TextSystem::new();
+    let ltr = list_item("one two", 10.0, 30.0, &[]);
+    let mut rtl = list_item("one two", 10.0, 30.0, &[]);
+    let first = rtl.document().body().get(0).unwrap().id();
+    rtl.edit("Text Direction", |edit| {
+        let at = Position::new(first, 0);
+        edit.set_paragraph_direction(at, at, desk_model::Direction::RightToLeft)
+    })
+    .unwrap();
+    let width = column(ltr.document());
+    let print = paginate(ltr.document(), &mut system);
+    let line = &print.pages[0].lines[0].line;
+    let (label, text) = (&line.runs[0], &line.runs[1]);
+    let (label_x, label_width, text_x) = (label.x, label.advance, text.x);
+    let print = paginate(rtl.document(), &mut system);
+    let line = &print.pages[0].lines[0].line;
+    let label = &line.runs[0];
+    let text = line.runs.last().unwrap();
+    assert!(
+        (label.x - (width - label_x - label_width)).abs() < 0.01,
+        "{} {width} {label_x} {label_width}",
+        label.x
+    );
+    assert!(
+        (text.x + text.advance - (width - text_x)).abs() < 0.5,
+        "{} {} {width} {text_x}",
+        text.x,
+        text.advance
+    );
+}
