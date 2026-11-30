@@ -373,6 +373,9 @@ impl PlacedObject {
             y1: y1 + margin,
             wrap: self.object.wrap,
             profile: None,
+            // As wide as it stands on the page, turned and with its
+            // captions.
+            width: x1 - x0,
         })
     }
 
@@ -716,6 +719,9 @@ pub(crate) struct Exclusion {
     pub y1: f32,
     pub wrap: Wrap,
     pub profile: Option<Profile>,
+    /// How wide the object is, without the room around it, which
+    /// chooses an Automatic wrap by the width of the column (B-085).
+    pub width: f32,
 }
 
 impl Exclusion {
@@ -814,9 +820,10 @@ fn free_segments(piece: &Piece, width: f32, top: f32, height: f32) -> Vec<(f32, 
     let (y0, y1) = (piece.origin + top, piece.origin + top + height);
     let mut free = vec![(0.0f32, width)];
     for e in &piece.exclusions {
+        let wrap = e.wrap.in_column(f64::from(e.width), f64::from(width));
         // On both sides, the text also runs between the parts of an
         // outline apart, as in Pages 15.4 (B-047).
-        if e.wrap == Wrap::Both {
+        if wrap == Wrap::Both {
             for (x0, x1) in e.spans(y0, y1) {
                 free = cut(free, x0 - piece.left, x1 - piece.left);
             }
@@ -829,8 +836,8 @@ fn free_segments(piece: &Piece, width: f32, top: f32, height: f32) -> Vec<(f32, 
         if b <= 0.0 || a >= width {
             continue;
         }
-        let (cut0, cut1) = match e.wrap {
-            Wrap::Both => (a, b),
+        let (cut0, cut1) = match wrap {
+            Wrap::Both | Wrap::Automatic => (a, b),
             // The text only on the left of the object.
             Wrap::Left => (a, f32::INFINITY),
             Wrap::Right => (f32::NEG_INFINITY, b),
@@ -1972,6 +1979,7 @@ mod tests {
                 y1: 200.0,
                 wrap,
                 profile: None,
+                width: 100.0,
             }],
         }
     }
@@ -2253,6 +2261,20 @@ mod tests {
             free_segments(&piece(Wrap::Through), width, 60.0, 20.0),
             vec![(0.0, 400.0)]
         );
+    }
+
+    #[test]
+    fn b_085_automatic_chooses_by_a_third_of_the_column() {
+        // An object 100 wide, as Pages 15.4 laid out objects of 5.2 and
+        // 5.7 cm in a column of 15.9: beside the text up to a third.
+        assert_eq!(
+            free_segments(&piece(Wrap::Automatic), 300.0, 60.0, 20.0),
+            vec![(0.0, 100.0), (200.0, 100.0)]
+        );
+        assert!(free_segments(&piece(Wrap::Automatic), 299.0, 60.0, 20.0).is_empty());
+        assert_eq!(Wrap::Automatic.in_column(5.21, 15.92), Wrap::Both);
+        assert_eq!(Wrap::Automatic.in_column(5.69, 15.92), Wrap::AboveAndBelow);
+        assert_eq!(Wrap::Left.in_column(15.0, 15.92), Wrap::Left);
     }
 
     #[test]

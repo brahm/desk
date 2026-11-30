@@ -43,7 +43,8 @@ pub const LISTS: [(&str, &str); 4] = [
 ];
 
 /// The wraps of the menu: the target of `win.object-wrap` and its name.
-pub const WRAPS: [(&str, &str); 7] = [
+pub const WRAPS: [(&str, &str); 8] = [
+    ("automatic", n_("Automatic")),
     ("both", n_("Around")),
     ("largest", n_("Largest Side")),
     ("left", n_("Left Side")),

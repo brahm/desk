@@ -1253,7 +1253,7 @@ fn text_box_default(
         Some("bottom") => VerticalAlignment::Bottom,
         _ => VerticalAlignment::Top,
     };
-    default.wrap = model_wrap(g);
+    default.wrap = model_wrap(g, by_desk(source));
     default.paragraph_style = g.text_box_paragraph_style.as_deref().and_then(|name| {
         let shown = source
             .styles
@@ -1271,13 +1271,27 @@ fn text_box_default(
     default
 }
 
-/// How the body goes around an object, from its graphic properties.
-fn model_wrap(g: &odf::GraphicProperties) -> Wrap {
+/// Whether Desk wrote the document, whose `dynamic` wrap is Automatic.
+fn by_desk(source: &odf::TextDocument) -> bool {
+    source
+        .meta
+        .generator
+        .as_deref()
+        .is_some_and(|g| g.starts_with("Desk/"))
+}
+
+/// How the body goes around an object, from its graphic properties. The
+/// `dynamic` wrap is Automatic in a document of Desk, and on both sides
+/// in another, whose Optimal wrap chooses by the room beside it and not
+/// by its width as Automatic does (B-085).
+fn model_wrap(g: &odf::GraphicProperties, desk: bool) -> Wrap {
     match (g.wrap.as_deref(), g.run_through.as_deref()) {
         (Some("none"), _) => Wrap::AboveAndBelow,
         (Some("left"), _) => Wrap::Left,
         (Some("right"), _) => Wrap::Right,
         (Some("biggest"), _) => Wrap::Largest,
+        // The wrap of ODF that chooses its sides, as Automatic (B-085).
+        (Some("dynamic"), _) if desk => Wrap::Automatic,
         (Some("run-through"), Some("background")) => Wrap::Behind,
         (Some("run-through"), _) => Wrap::Through,
         _ => Wrap::Both,
@@ -1295,6 +1309,7 @@ fn odf_wrap(wrap: Wrap) -> (&'static str, Option<&'static str>) {
         Wrap::AboveAndBelow => ("none", None),
         Wrap::Through => ("run-through", Some("foreground")),
         Wrap::Behind => ("run-through", Some("background")),
+        Wrap::Automatic => ("dynamic", None),
     }
 }
 
@@ -1601,7 +1616,7 @@ fn import_one(
     if let ObjectKind::Image(picture) = &built.kind {
         built.picture = model_picture_settings(&g, picture, frame);
     }
-    built.wrap = model_wrap(&g);
+    built.wrap = model_wrap(&g, by_desk(source));
     if anchor_type == "as-char" {
         built.wrap = Wrap::AboveAndBelow;
     }
@@ -4021,6 +4036,19 @@ fn alpha_kept(value: &str) -> Option<desk_model::AlphaOutline> {
 
 #[cfg(test)]
 mod tests {
+    use super::*;
+
+    #[test]
+    fn b_085_automatic_is_the_dynamic_wrap_of_odf() {
+        assert_eq!(odf_wrap(Wrap::Automatic), ("dynamic", None));
+        let g = odf::GraphicProperties {
+            wrap: Some("dynamic".into()),
+            ..Default::default()
+        };
+        assert_eq!(model_wrap(&g, true), Wrap::Automatic);
+        // The Optimal wrap of LibreOffice goes on both sides.
+        assert_eq!(model_wrap(&g, false), Wrap::Both);
+    }
 
     #[test]
     fn w113_the_parts_of_a_path_are_read_each_from_its_start() {
@@ -4039,8 +4067,6 @@ mod tests {
         assert_eq!(parts[1][0].at, (0, 0));
         assert_eq!(parts[1].len(), 3);
     }
-
-    use super::*;
 
     #[test]
     fn w110_the_sharpness_and_the_levels_are_read_within_their_bounds() {

@@ -53,6 +53,7 @@ fn wrap_of(name: &str) -> Option<Wrap> {
         "above-and-below" => Wrap::AboveAndBelow,
         "through" => Wrap::Through,
         "behind" => Wrap::Behind,
+        "automatic" => Wrap::Automatic,
         _ => return None,
     })
 }
@@ -67,6 +68,7 @@ fn wrap_name(wrap: Wrap) -> &'static str {
         Wrap::AboveAndBelow => "above-and-below",
         Wrap::Through => "through",
         Wrap::Behind => "behind",
+        Wrap::Automatic => "automatic",
     }
 }
 

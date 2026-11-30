@@ -87,6 +87,9 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
   Closest Match, as Populate With of Pages 15.4 (#321).
 * Added: Replace in the Inspector of Desk Writer, which gives a picture,
   a movie or sound, or a 3D object another file in the same place (#322).
+* Added: Text Wrap Automatic in Desk Writer, which puts the text beside
+  an object up to a third of the column wide and above and below a
+  wider one, as Pages 15.4 does (#323).
 * Added: what Pages 15.4 does when it exports, prints, takes a password
   or saves a template, seen on the Mac for the plan of W5 (#287).
 
