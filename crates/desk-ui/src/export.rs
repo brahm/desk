@@ -74,11 +74,24 @@ pub fn sheets(
     editor: &TextEditor,
     options: desk_render::PrintOptions,
 ) -> Vec<desk_render::DisplayList> {
+    sheets_and_outline(editor, options).0
+}
+
+/// The sheets of a document as they print, and the outline of its PDF
+/// (W173).
+fn sheets_and_outline(
+    editor: &TextEditor,
+    options: desk_render::PrintOptions,
+) -> (
+    Vec<desk_render::DisplayList>,
+    Vec<desk_render::OutlineEntry>,
+) {
     let local = crate::comments_page::author();
     let printed = editor.printed(&local, heading);
     let layout = editor.printed_layout();
     let mut system = desk_text::TextSystem::new();
-    desk_render::sheets(&layout, &printed, options, &mut system)
+    let sheets = desk_render::sheets(&layout, &printed, options, &mut system);
+    (sheets, printed.outline)
 }
 
 /// Who wrote a comment and when, as the column beside the printed pages
@@ -111,7 +124,7 @@ pub fn pdf_bytes(
     options: PdfOptions,
     password: Option<&str>,
 ) -> Result<Vec<u8>, String> {
-    let sheets = sheets(
+    let (sheets, outline) = sheets_and_outline(
         editor,
         desk_render::PrintOptions {
             comments: options.comments,
@@ -121,7 +134,7 @@ pub fn pdf_bytes(
     let mut painter = desk_render::Painter::new().map_err(|e| e.to_string())?;
     painter.set_image_resolution(options.quality.pixels_per_point());
     painter
-        .pdf_bytes_with_password(&sheets, editor.document().metadata(), password)
+        .pdf_bytes_with_password(&sheets, editor.document().metadata(), &outline, password)
         .map_err(|e| e.to_string())
 }
 

@@ -11,7 +11,7 @@ use desk_layout::{DocumentLayout, paginate_texts};
 use desk_model::{
     CharFormat, LINE_BREAK, Length, LineStyle, Metadata, PageSetup, ParaFormat, Rgba,
 };
-use desk_render::{DisplayList, Item, Painter, cairo};
+use desk_render::{DisplayList, Item, LinkTarget, OutlineEntry, Painter, cairo};
 use desk_text::{ParagraphText, TextSystem};
 
 fn sans() -> CharFormat {
@@ -728,6 +728,7 @@ fn obj_01_jpeg_and_pdf_pictures_are_drawn() {
                 height: 40.0,
             },
         ],
+        ..DisplayList::default()
     };
     let mut surface = cairo::ImageSurface::create(cairo::Format::ARgb32, 200, 100).unwrap();
     {
@@ -1321,6 +1322,7 @@ fn w108_svg_and_heic_pictures_are_drawn() {
                 height: 40.0,
             },
         ],
+        ..DisplayList::default()
     };
     let mut surface = cairo::ImageSurface::create(cairo::Format::ARgb32, 200, 100).unwrap();
     {
@@ -1514,6 +1516,7 @@ fn exp_05_image_quality_draws_pictures_with_fewer_pixels() {
             width: 100.0,
             height: 100.0,
         }],
+        ..DisplayList::default()
     };
     let pdf = |resolution: Option<f64>| {
         let mut painter = Painter::new().unwrap();
@@ -1557,7 +1560,7 @@ fn exp_08_a_pdf_takes_a_password_to_open() {
     };
     let pdf = Painter::new()
         .unwrap()
-        .pdf_bytes_with_password(&pages, &metadata, Some("pão"))
+        .pdf_bytes_with_password(&pages, &metadata, &[], Some("pão"))
         .unwrap();
     assert!(pdf.starts_with(b"%PDF-"));
     // The text is not in the clear, and opens with the password only.
@@ -1594,4 +1597,87 @@ fn exp_08_a_pdf_takes_a_password_to_open() {
     assert!(info.contains("AES-256"), "{info}");
     assert!(info.contains("Title:           Relatório"), "{info}");
     assert!(pdf.starts_with(b"%PDF-1.7"));
+}
+
+#[test]
+fn w173_a_pdf_keeps_links_destinations_and_its_outline() {
+    let layout = layout(&[("Sumário", sans())], PageSetup::a4());
+    let mut pages = DisplayList::pages(&layout);
+    let mut second = pages[0].clone();
+    pages[0].links = vec![
+        (
+            (72.0, 72.0, 120.0, 14.0),
+            LinkTarget::Uri("https://example.org/a?b='c'".into()),
+        ),
+        (
+            (72.0, 100.0, 120.0, 14.0),
+            LinkTarget::Destination("h:1".into()),
+        ),
+        // A destination that no page has is left out.
+        (
+            (72.0, 130.0, 120.0, 14.0),
+            LinkTarget::Destination("h:9".into()),
+        ),
+        // An address beyond ASCII is escaped, as a PDF keeps it.
+        (
+            (72.0, 190.0, 120.0, 14.0),
+            LinkTarget::Uri("https://exemplo.br/relatório".into()),
+        ),
+        // A link with no size is left out.
+        (
+            (72.0, 160.0, 0.0, 14.0),
+            LinkTarget::Uri("https://example.org/none".into()),
+        ),
+    ];
+    // A name placed twice goes where it is first.
+    pages[0].destinations = vec![("b:twice".into(), (72.0, 72.0))];
+    second.destinations = vec![
+        ("h:1".into(), (72.0, 300.0)),
+        ("b:twice".into(), (72.0, 72.0)),
+        ("b:nowhere".into(), (f32::NAN, 72.0)),
+    ];
+    pages.push(second);
+    let outline = [
+        OutlineEntry {
+            title: "Chapter".into(),
+            level: 0,
+            destination: "h:1".into(),
+        },
+        OutlineEntry {
+            title: "Section 'one'".into(),
+            level: 1,
+            destination: "h:1".into(),
+        },
+        OutlineEntry {
+            title: "Nowhere".into(),
+            level: 0,
+            destination: "h:9".into(),
+        },
+    ];
+    let pdf = Painter::new()
+        .unwrap()
+        .pdf_bytes_with_outline(&pages, &Metadata::default(), &outline)
+        .unwrap();
+    let urls = poppler("pdfinfo", &["-url"], &pdf);
+    assert!(urls.contains("https://example.org/a?b='c'"), "{urls}");
+    assert!(!urls.contains("none"), "{urls}");
+    assert!(urls.contains("https://exemplo.br/relat%C3%B3rio"), "{urls}");
+    let dests = poppler("pdfinfo", &["-dests"], &pdf);
+    assert!(dests.contains("h:1"), "{dests}");
+    assert!(
+        !dests.contains("h:9") && !dests.contains("nowhere"),
+        "{dests}"
+    );
+    let twice: Vec<&str> = dests.lines().filter(|l| l.contains("b:twice")).collect();
+    assert_eq!(twice.len(), 1, "{dests}");
+    assert!(twice[0].trim_start().starts_with("1 "), "{dests}");
+    let xml = poppler("pdftohtml", &["-xml", "-stdout", "-i", "-q"], &pdf);
+    let outline = xml
+        .split_once("<outline>")
+        .map_or("", |(_, outline)| outline);
+    assert!(outline.contains(">Chapter</item>"), "{xml}");
+    assert!(outline.contains("Section"), "{xml}");
+    assert!(!outline.contains("Nowhere"), "{xml}");
+    // The section is an entry under the chapter.
+    assert_eq!(xml.matches("<outline>").count(), 2, "{xml}");
 }

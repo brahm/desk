@@ -4037,6 +4037,14 @@ paragraph, and objects on a second page.
   (B-098), and the checks that need a document saved by Pages 15.4
   (B-097), as background control does not open the pop-up menus of the
   inspector.
+- Then, by the choice of the owner on 30 November, the rows still
+  partial are finished in W5 rather than moved to W6. First the links
+  and outline of the PDF (W173, #332): the links of the text, the
+  bookmarks and the entries of the table of contents are links of the
+  exported PDF, and the entries of its first table of contents are its
+  outline; bookmarks are places that links go to. Whether Pages 15.4
+  makes its outline from the table of contents or from the bookmarks is
+  still to be seen on the Mac, with the other checks of B-097.
 
 ## Decisions, with their reasons and consequences
 
