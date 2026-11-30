@@ -4030,6 +4030,13 @@ paragraph, and objects on a second page.
   of B-rep and NURBS surfaces, which the PDFs of CAD programs tessellate
   for their viewers, and the markups and views, which a document does
   not show.
+- Then the validation on the Mac (step 12, 30 November): the 3D object
+  of a `.pages` of 15.4 opens where Pages keeps it, Minor Steps counts
+  gridlines as Desk does, and Label Angle names five angles that the
+  degrees of Desk hold. Moved to W6: the contact and curved shadows
+  (B-098), and the checks that need a document saved by Pages 15.4
+  (B-097), as background control does not open the pop-up menus of the
+  inspector.
 
 ## Decisions, with their reasons and consequences
 
