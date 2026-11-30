@@ -77,6 +77,9 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
   3D objects where Pages placed them (#315).
 * Fixed: the tests of the interface type accented letters again on the
   xdotool of 2016 (#317).
+* Changed: Desk Writer saves a document on its own on another thread,
+  so a long document with pictures no longer stops the typing while it
+  is written (#318).
 * Added: what Pages 15.4 does when it exports, prints, takes a password
   or saves a template, seen on the Mac for the plan of W5 (#287).
 

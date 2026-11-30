@@ -14,6 +14,7 @@
 use std::cell::{Cell, RefCell};
 use std::path::{Path, PathBuf};
 use std::rc::{Rc, Weak};
+use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 
 use adw::prelude::*;
 use desk_model::{CharAttrs, Document, Field, LineStyle, ParaAttrs};
@@ -191,6 +192,9 @@ pub struct DocumentWindow {
     before_screen: Cell<Option<(f64, Option<geometry::Fit>, bool)>>,
     /// The save that waits for a pause in the editing (DOC-11).
     autosave_source: RefCell<Option<glib::SourceId>>,
+    /// The writes of the file, made on another thread when the document
+    /// saves itself (B-058).
+    writes: Writes,
     /// Whether the file as it was opened is kept as a version yet.
     opened_kept: Cell<bool>,
     /// Whether the file is no longer saved over on its own, as the copy of
@@ -848,6 +852,7 @@ impl DocumentWindow {
             toasts,
             before_screen: Cell::new(None),
             autosave_source: RefCell::new(None),
+            writes: Writes::default(),
             opened_kept: Cell::new(false),
             in_place_refused: Cell::new(false),
             lossy_pending: Cell::new(false),
@@ -1169,7 +1174,7 @@ impl DocumentWindow {
             if let Some(this) = weak.upgrade() {
                 // The source has run: forget it before saving.
                 this.autosave_source.borrow_mut().take();
-                this.autosave();
+                this.autosave_in_background();
             }
         });
         *self.autosave_source.borrow_mut() = Some(source);
@@ -1177,7 +1182,8 @@ impl DocumentWindow {
 
     /// Saves the changes of a document that saves itself, keeping a
     /// version of the file first when one is due, and says whether the
-    /// file holds the document now.
+    /// file holds the document now. A write made on another thread ends
+    /// first (B-058).
     fn autosave(&self) -> bool {
         if let Some(source) = self.autosave_source.borrow_mut().take() {
             source.remove();
@@ -1188,60 +1194,165 @@ impl DocumentWindow {
         if !self.autosaves() {
             return false;
         }
-        if !self.editor().is_some_and(|e| e.is_modified()) {
-            return true;
-        }
-        if !self.keep_version_before_writing(&path) {
-            // The file as it was opened is kept nowhere else: it is not
-            // written over (review RV, batch 5).
-            self.in_place_refused.set(true);
-            self.alert(
-                &tr("Cannot Keep the Original of {name}")
-                    .replace("{name}", &display_name(&path)),
-                &tr("Desk could not keep a copy of the file as it was opened, so it will not save over the file on its own. Choose Save to save the changes in a file."),
-            );
-            self.refresh();
+        let mut file = self.writes.wait();
+        if file.refused {
+            self.refuse_in_place(&path);
             return false;
         }
+        let Some(editor) = self.editor() else {
+            return false;
+        };
+        if !editor.is_modified() {
+            return true;
+        }
+        let kind = self.version_due(&path);
+        if !keep_version(&path, kind) {
+            file.refused = true;
+            self.refuse_in_place(&path);
+            return false;
+        }
+        if kind == Some(crate::versions::Kind::Opened) {
+            self.opened_kept.set(true);
+        }
+        let number = self.writes.number();
         if !self.write_to(&path) {
             return false;
         }
-        if let Some(editor) = self.editor() {
-            editor.mark_saved();
-        }
+        file.written = number;
+        self.writes.applied.set(number);
+        editor.mark_saved();
         self.refresh();
         true
     }
 
-    /// Keeps the file as it is as a version before it is written over:
-    /// the first time after the document opened, then once an hour, and
-    /// thins the old versions (DOC-11). Whether the file may be written
-    /// over: not when the version of it as opened could not be kept.
-    fn keep_version_before_writing(&self, path: &Path) -> bool {
+    /// Saves the changes as [`Self::autosave`] does, with the file written
+    /// on another thread, so that a long document with pictures does not
+    /// stop the typing while it is written (B-058). The document is taken
+    /// as it is now; what changes meanwhile is saved by the next write.
+    fn autosave_in_background(self: &Rc<Self>) {
+        let Some(path) = self.path.borrow().clone() else {
+            return;
+        };
+        let (Some(opener), Some(editor)) = (self.opener, self.editor()) else {
+            return;
+        };
+        if !self.autosaves() || !editor.is_modified() {
+            return;
+        }
+        if self.writes.busy.get() {
+            self.writes.again.set(true);
+            return;
+        }
+        let kind = self.version_due(&path);
+        let point = editor.save_point();
+        let Some((document, preview)) = self.copy_to_save(&editor, &path, false) else {
+            return;
+        };
+        let protection = self.protection.borrow().clone();
+        let number = self.writes.number();
+        let file = Arc::clone(&self.writes.file);
+        if kind == Some(crate::versions::Kind::Opened) {
+            // A save made meanwhile waits for this one, and does not keep
+            // the file as opened again.
+            self.opened_kept.set(true);
+        }
+        self.writes.busy.set(true);
+        let weak = Rc::downgrade(self);
+        glib::spawn_future_local(async move {
+            let written = path.clone();
+            let ended = gio::spawn_blocking(move || {
+                write_once(&file, number, || {
+                    if !keep_version(&written, kind) {
+                        return Err(None);
+                    }
+                    crate::save_document(
+                        opener,
+                        &document,
+                        preview.as_ref(),
+                        protection.as_ref(),
+                        &written,
+                    )
+                    .map_err(Some)
+                })
+            })
+            .await
+            .unwrap_or_else(|_| Ended::Failed(tr("The save stopped before it ended.")));
+            let Some(this) = weak.upgrade() else {
+                return;
+            };
+            this.writes.busy.set(false);
+            this.write_ended(&editor, &path, number, point, ended);
+            if this.writes.again.replace(false) {
+                this.schedule_autosave();
+            }
+        });
+    }
+
+    /// Takes in the end of a write made on another thread: the document
+    /// as it was taken is saved, or the window says why not.
+    fn write_ended(
+        &self,
+        editor: &TextEditor,
+        path: &Path,
+        number: u64,
+        point: crate::editing::SavePoint,
+        ended: Ended,
+    ) {
+        // A document opened meanwhile, or a write that came after, is not
+        // the one this write was of.
+        let current = self.path.borrow().as_deref() == Some(path)
+            && self.editor().is_some_and(|e| e.is(editor));
+        if !current || number <= self.writes.applied.get() {
+            return;
+        }
+        match ended {
+            Ended::Written => {
+                self.writes.applied.set(number);
+                editor.mark_saved_at(point);
+                self.refresh();
+            }
+            Ended::Overtaken => {}
+            Ended::NotKept => {
+                self.opened_kept.set(false);
+                self.refuse_in_place(path);
+            }
+            Ended::Failed(message) => self.alert(
+                &tr("Cannot save {name}").replace("{name}", &display_name(path)),
+                &message,
+            ),
+        }
+    }
+
+    /// Stops saving over a file whose version as opened could not be kept,
+    /// and says so once.
+    fn refuse_in_place(&self, path: &Path) {
+        if self.in_place_refused.replace(true) {
+            return;
+        }
+        // The file as it was opened is kept nowhere else: it is not
+        // written over (review RV, batch 5).
+        self.alert(
+            &tr("Cannot Keep the Original of {name}").replace("{name}", &display_name(path)),
+            &tr("Desk could not keep a copy of the file as it was opened, so it will not save over the file on its own. Choose Save to save the changes in a file."),
+        );
+        self.refresh();
+    }
+
+    /// The version of the file that is due before it is written over: the
+    /// file as opened the first time, then one each hour (DOC-11).
+    fn version_due(&self, path: &Path) -> Option<crate::versions::Kind> {
         if !path.exists() {
-            return true;
+            return None;
+        }
+        if !self.opened_kept.get() {
+            return Some(crate::versions::Kind::Opened);
         }
         let store = crate::versions::Store::for_document(path);
         let now = crate::versions::now();
-        let kind = if !self.opened_kept.get() {
-            Some(crate::versions::Kind::Opened)
-        } else if store
+        store
             .latest()
             .is_none_or(|v| now - v.time >= crate::versions::HOURLY_SECONDS)
-        {
-            Some(crate::versions::Kind::Automatic)
-        } else {
-            None
-        };
-        let kept = kind.is_none_or(|kind| store.keep(path, kind, now).is_ok());
-        if kind == Some(crate::versions::Kind::Opened) {
-            if !kept {
-                return false;
-            }
-            self.opened_kept.set(true);
-        }
-        store.thin(now, crate::versions::local_offset());
-        true
+            .then_some(crate::versions::Kind::Automatic)
     }
 
     /// Opens a document in this window, asking for its password when it
@@ -1254,6 +1365,9 @@ impl DocumentWindow {
     /// Opens a document in this window as [`Self::load`] does, then runs
     /// `then`, once the password is given when it has one.
     fn load_then(self: &Rc<Self>, opener: &'static Opener, path: &Path, then: Then) {
+        // A write of the file on another thread ends before it is read
+        // again, as on Revert (B-058).
+        drop(self.writes.wait());
         let owned = path.to_owned();
         let tried = self.protection.borrow().clone();
         self.open_asking(
@@ -1269,6 +1383,7 @@ impl DocumentWindow {
                     }
                     this.opened_kept.set(false);
                     this.in_place_refused.set(false);
+                    this.writes.wait().refused = false;
                     if shown.template {
                         // A template opens as a new document, with no file
                         // (DOC-13).
@@ -2142,16 +2257,47 @@ impl DocumentWindow {
         let (Some(opener), Some(editor)) = (self.opener, self.editor()) else {
             return false;
         };
-        let pages = editor.saved_pages();
+        let Some((document, preview)) = self.copy_to_save(&editor, named, as_final) else {
+            return false;
+        };
+        let protection = self.protection.borrow().clone();
+        match crate::save_document(
+            opener,
+            &document,
+            preview.as_ref(),
+            protection.as_ref(),
+            path,
+        ) {
+            Ok(()) => true,
+            Err(message) => {
+                self.alert(
+                    &tr("Cannot save {name}").replace("{name}", &display_name(path)),
+                    &message,
+                );
+                false
+            }
+        }
+    }
+
+    /// The document as it is saved, with the fields of its file name
+    /// showing `named`, or a copy of it as final when `as_final`, and the
+    /// first page for the preview of the file; none, saying why, when a
+    /// copy as final cannot be made.
+    fn copy_to_save(
+        &self,
+        editor: &TextEditor,
+        named: &Path,
+        as_final: bool,
+    ) -> Option<(Document, Option<desk_render::DisplayList>)> {
         let document = if as_final {
             match editor.document().final_copy() {
                 Ok(copy) => copy,
                 Err(error) => {
                     self.alert(
-                        &tr("Cannot save {name}").replace("{name}", &display_name(path)),
+                        &tr("Cannot save {name}").replace("{name}", &display_name(named)),
                         &error.to_string(),
                     );
-                    return false;
+                    return None;
                 }
             }
         } else {
@@ -2165,23 +2311,12 @@ impl DocumentWindow {
             document.set_markup(desk_model::Markup::default());
         }
         // A picture of the first page, unless the preferences leave it out
-        // (DOC-09).
-        // The pages show the changes and comments that a copy as final
-        // leaves out: it has no picture.
-        let preview = pages
-            .first()
-            .filter(|_| crate::preferences::get().include_preview && !as_final);
-        let protection = self.protection.borrow().clone();
-        match crate::save_document(opener, &document, preview, protection.as_ref(), path) {
-            Ok(()) => true,
-            Err(message) => {
-                self.alert(
-                    &tr("Cannot save {name}").replace("{name}", &display_name(path)),
-                    &message,
-                );
-                false
-            }
-        }
+        // (DOC-09). The pages show the changes and comments that a copy as
+        // final leaves out: it has no picture.
+        let preview = (crate::preferences::get().include_preview && !as_final)
+            .then(|| editor.saved_first_page())
+            .flatten();
+        Some((document, preview))
     }
 
     /// Saves the document to its file, or asks where when it has none
@@ -6209,6 +6344,37 @@ mod tests {
     use super::*;
 
     #[test]
+    fn a_write_asked_for_earlier_does_not_land_after_a_later_one() {
+        // B-058: the file is written on another thread, and a save on
+        // close writes it on the thread of the window meanwhile.
+        let file = Mutex::new(WrittenFile::default());
+        assert_eq!(write_once(&file, 2, || Ok(())), Ended::Written);
+        let mut wrote = false;
+        let ended = write_once(&file, 1, || {
+            wrote = true;
+            Ok(())
+        });
+        assert_eq!(ended, Ended::Overtaken);
+        assert!(!wrote);
+        assert_eq!(
+            write_once(&file, 3, || Err(Some("full".into()))),
+            Ended::Failed("full".into())
+        );
+        assert_eq!(file.lock().unwrap().written, 2);
+        // A file whose original could not be kept is not written over.
+        assert_eq!(write_once(&file, 4, || Err(None)), Ended::NotKept);
+        assert_eq!(write_once(&file, 5, || Ok(())), Ended::Overtaken);
+    }
+
+    #[test]
+    fn the_writes_of_a_window_are_numbered_in_order() {
+        let writes = Writes::default();
+        assert_eq!((writes.number(), writes.number()), (1, 2));
+        writes.wait().written = 2;
+        assert_eq!(writes.wait().written, 2);
+    }
+
+    #[test]
     fn a_file_read_with_losses_is_saved_over_only_after_asking() {
         // B-061, decided by the owner (D-031): a file opened with content
         // Desk does not read was saved over on its own after the first
@@ -6284,4 +6450,95 @@ mod tests {
             PathBuf::from("/d/Report.pages.odt")
         );
     }
+}
+
+/// The file of a window as its writes leave it (B-058).
+#[derive(Default)]
+struct WrittenFile {
+    /// The number of the last write that reached the file.
+    written: u64,
+    /// Whether the file as it was opened could not be kept, so that it is
+    /// not written over.
+    refused: bool,
+}
+
+/// The writes of the file of a window, in the order the window asked for
+/// them, whether made on its thread or on another (B-058).
+#[derive(Default)]
+struct Writes {
+    /// The file, held while a write is made, so that two never cross and
+    /// one asked for earlier does not land after a later one.
+    file: Arc<Mutex<WrittenFile>>,
+    /// The number of the last write asked for.
+    asked: Cell<u64>,
+    /// The number of the last write whose end the window took in.
+    applied: Cell<u64>,
+    /// Whether a write is being made on another thread.
+    busy: Cell<bool>,
+    /// Whether a save was due while it was.
+    again: Cell<bool>,
+}
+
+impl Writes {
+    /// The number of a new write.
+    fn number(&self) -> u64 {
+        let number = self.asked.get() + 1;
+        self.asked.set(number);
+        number
+    }
+
+    /// The file, once a write made on another thread has ended.
+    fn wait<'a>(&'a self) -> MutexGuard<'a, WrittenFile> {
+        self.file.lock().unwrap_or_else(PoisonError::into_inner)
+    }
+}
+
+/// How a write made on another thread ended.
+#[derive(Debug, PartialEq, Eq)]
+enum Ended {
+    Written,
+    /// A later write was made first, which holds more.
+    Overtaken,
+    /// The file as it was opened could not be kept, so it was not written.
+    NotKept,
+    Failed(String),
+}
+
+/// Makes write number `number` of the file with `write`, unless a later
+/// one was made first or the file is not to be written over; `write`
+/// fails with no message when the file as it was opened could not be kept.
+fn write_once(
+    file: &Mutex<WrittenFile>,
+    number: u64,
+    write: impl FnOnce() -> Result<(), Option<String>>,
+) -> Ended {
+    let mut file = file.lock().unwrap_or_else(PoisonError::into_inner);
+    if file.written >= number || file.refused {
+        return Ended::Overtaken;
+    }
+    match write() {
+        Ok(()) => {
+            file.written = number;
+            Ended::Written
+        }
+        Err(None) => {
+            file.refused = true;
+            Ended::NotKept
+        }
+        Err(Some(message)) => Ended::Failed(message),
+    }
+}
+
+/// Keeps the file as it is as a version of `kind` before it is written
+/// over, and thins the old versions (DOC-11). Whether the file may be
+/// written over: not when the version of it as opened could not be kept.
+fn keep_version(path: &Path, kind: Option<crate::versions::Kind>) -> bool {
+    let store = crate::versions::Store::for_document(path);
+    let now = crate::versions::now();
+    let kept = kind.is_none_or(|kind| store.keep(path, kind, now).is_ok());
+    if kind == Some(crate::versions::Kind::Opened) && !kept {
+        return false;
+    }
+    store.thin(now, crate::versions::local_offset());
+    true
 }
