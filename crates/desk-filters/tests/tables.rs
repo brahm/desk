@@ -51,6 +51,7 @@ fn document() -> Document {
     let mut chart = Chart::new(ChartKind::StackedBar);
     chart.title = Some("Vendas por região".into());
     chart.three_d = true;
+    chart.scene.bar_shape = desk_chart::BarShape::Cylinder;
     editor
         .edit("Insert", |edit| {
             let mut o = Object::new(
@@ -177,6 +178,8 @@ fn iop_01_other_programs_read_the_cells_and_the_chart() {
     let chart = &plain.charts[0].1;
     assert_eq!(chart.class, "bar");
     assert!(chart.horizontal && chart.stacked && chart.three_d);
+    // The cylinders of B-086 are the solid type of ODF.
+    assert!(chart.cylinder);
     assert_eq!(chart.series.len(), 2);
     assert_eq!(chart.categories, ["2007", "2008", "2009", "2010"]);
     let after = read_odt(&odf::write_odt(&plain).unwrap()).unwrap();
@@ -212,6 +215,7 @@ fn iop_01_other_programs_read_the_cells_and_the_chart() {
     assert_eq!(chart.title.as_deref(), Some("Vendas por região"));
     assert_eq!(chart.series_count(), 2);
     assert_eq!(chart.value(1, 3), Some(58.0));
+    assert_eq!(chart.scene.bar_shape, desk_chart::BarShape::Cylinder);
 }
 
 /// The table of [`document`] with a footer that sums its columns by the

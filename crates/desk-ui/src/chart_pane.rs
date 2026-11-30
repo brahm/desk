@@ -12,9 +12,9 @@ use std::rc::Rc;
 
 use adw::prelude::*;
 use desk_model::chart::{
-    Chart, ChartKind, ChartPart, ChartText, Collection, DataSetName, ErrorAmount, ErrorBars,
-    ErrorDirection, LabelPosition, Lighting, ReferenceKind, ReferenceLine, Scale, SeriesFill,
-    Symbol, TrendKind, Trendline, ValueAxis,
+    BarShape, Chart, ChartKind, ChartPart, ChartText, Collection, DataSetName, ErrorAmount,
+    ErrorBars, ErrorDirection, LabelPosition, Lighting, ReferenceKind, ReferenceLine, Scale,
+    SeriesFill, Symbol, TrendKind, Trendline, ValueAxis,
 };
 use desk_model::table::Num;
 
@@ -230,6 +230,8 @@ pub struct ChartGroups {
     rotation_y: compact::SpinRow,
     lighting: compact::ComboRow,
     bevel: compact::SwitchRow,
+    /// Bar Shape of the 3D Scene of Pages 15.4 (B-086).
+    bar_shape: compact::ComboRow,
     min_on: compact::SwitchRow,
     min: compact::SpinRow,
     max_on: compact::SwitchRow,
@@ -373,6 +375,7 @@ impl ChartGroups {
         depth.set_subtitle(&tr("Percent"));
         let lighting = combo(n_("Lighting"), &[n_("Soft"), n_("Strong"), n_("Flat")]);
         let bevel = switch(n_("Bevel Edges"));
+        let bar_shape = combo(n_("Bar Shape"), &[n_("Rectangle"), n_("Cylinder")]);
         // The angles the chart is seen from, as Rotation X and Y of Pages
         // 15.4, within those that Desk draws.
         let rotation_x = spin(n_("Rotation X"), 0.0, 45.0, 1.0);
@@ -385,6 +388,7 @@ impl ChartGroups {
         scene.add(&rotation_y);
         scene.add(&lighting);
         scene.add(&bevel);
+        scene.add(&bar_shape);
 
         // Chart Font (GRF-08): the font, style, color and size of the
         // text of the whole chart, or of its title, legend, axes or the
@@ -687,6 +691,7 @@ impl ChartGroups {
             rotation_y,
             lighting,
             bevel,
+            bar_shape,
             min_on,
             min,
             max_on,
@@ -1069,7 +1074,7 @@ impl ChartGroups {
                 }
             }
         };
-        let combos: [(&compact::ComboRow, &'static str, Change); 11] = [
+        let combos: [(&compact::ComboRow, &'static str, Change); 12] = [
             (&self.controls, "Interactive Chart", |this, c| {
                 if let Some(i) = c.interactive.as_mut() {
                     i.buttons_only = this.controls.selected() == 1;
@@ -1101,6 +1106,12 @@ impl ChartGroups {
                 if let Some(collection) = Collection::ALL.get(this.colors.selected() as usize) {
                     c.apply_collection(*collection);
                 }
+            }),
+            (&self.bar_shape, "Bar Shape", |this, c| {
+                c.scene.bar_shape = match this.bar_shape.selected() {
+                    1 => BarShape::Cylinder,
+                    _ => BarShape::Rectangle,
+                };
             }),
             (&self.lighting, "Lighting", |this, c| {
                 c.scene.lighting = match this.lighting.selected() {
@@ -1446,6 +1457,16 @@ impl ChartGroups {
             Lighting::Flat => 2,
         });
         set_switch(&self.bevel, chart.scene.bevel);
+        // Columns and bars take a shape; pies, lines and areas none.
+        let bars = chart.kind.has_bars();
+        self.bar_shape.set_visible(bars);
+        // A cylinder has no edges to bevel.
+        self.bevel
+            .set_visible(!(bars && chart.scene.bar_shape == BarShape::Cylinder));
+        self.bar_shape.set_selected(match chart.scene.bar_shape {
+            BarShape::Rectangle => 0,
+            BarShape::Cylinder => 1,
+        });
         self.show_interactive(&chart);
         self.show_text(&chart);
         self.value_axis.set_visible(!pie);

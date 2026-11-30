@@ -9,9 +9,9 @@ use std::f32::consts::PI;
 use desk_table::{Color, Num};
 
 use crate::model::{
-    Chart, ChartKind, ChartPart, DataSetName, ErrorDirection, LabelPosition, Lighting, NumberStyle,
-    Scale, SeriesFill, SeriesKind, SeriesStyle, Symbol, Texture, TrendKind, ValueAxis, darker,
-    lighter,
+    BarShape, Chart, ChartKind, ChartPart, DataSetName, ErrorDirection, LabelPosition, Lighting,
+    NumberStyle, Scale, SeriesFill, SeriesKind, SeriesStyle, Symbol, Texture, TrendKind, ValueAxis,
+    darker, lighter,
 };
 use crate::stats;
 
@@ -1122,6 +1122,146 @@ fn prism(
     });
 }
 
+/// A quarter of an ellipse round a centre, from the angle `from` to the
+/// next quarter, as a cubic curve (angles in quarters, 0 at the right,
+/// 1 below, 2 at the left, 3 above).
+fn quarter(c: (f32, f32), r: (f32, f32), from: u8, back: bool) -> PathOp {
+    const K: f32 = 0.552_284_8;
+    let at = |q: u8| -> (f32, f32) {
+        match q % 4 {
+            0 => (c.0 + r.0, c.1),
+            1 => (c.0, c.1 + r.1),
+            2 => (c.0 - r.0, c.1),
+            _ => (c.0, c.1 - r.1),
+        }
+    };
+    // The way a point of a quarter leaves it, along the ellipse.
+    let tangent = |q: u8| -> (f32, f32) {
+        match q % 4 {
+            0 => (0.0, r.1),
+            1 => (-r.0, 0.0),
+            2 => (0.0, -r.1),
+            _ => (r.0, 0.0),
+        }
+    };
+    let (p, q) = if back {
+        (from, (from + 3) % 4)
+    } else {
+        (from, (from + 1) % 4)
+    };
+    let sign = if back { -1.0 } else { 1.0 };
+    let (a, b) = (at(p), at(q));
+    let (ta, tb) = (tangent(p), tangent(q));
+    PathOp::Curve(
+        a.0 + sign * K * ta.0,
+        a.1 + sign * K * ta.1,
+        b.0 - sign * K * tb.0,
+        b.1 - sign * K * tb.1,
+        b.0,
+        b.1,
+    )
+}
+
+/// An ellipse round a centre.
+fn ellipse(c: (f32, f32), r: (f32, f32)) -> Vec<PathOp> {
+    let mut path = vec![PathOp::Move(c.0 + r.0, c.1)];
+    path.extend((0..4).map(|q| quarter(c, r, q, false)));
+    path.push(PathOp::Close);
+    path
+}
+
+/// A column or bar of a 3D chart as a cylinder (B-086): round along its
+/// length, in the room the box of its depth would take, with its end
+/// lit as the top of a box and the far half of its side in shade.
+#[allow(clippy::too_many_arguments)]
+fn cylinder(
+    cx: &mut Ctx<'_>,
+    x: f32,
+    y: f32,
+    w: f32,
+    h: f32,
+    d: (f32, f32),
+    horizontal: bool,
+    style: &SeriesStyle,
+    s: usize,
+    c: usize,
+) {
+    let fill = &style.fill;
+    let opacity = f32::from(style.opacity) / 100.0;
+    let (end_shade, side_shade): Shades = match cx.chart.scene.lighting {
+        Lighting::Soft => (lighter, darker),
+        Lighting::Strong => (lighter, |c| darker(darker(c))),
+        Lighting::Flat => (|c| c, |c| c),
+    };
+    // The ends are ellipses across the length, as wide as the bar and
+    // its depth together.
+    let (body, shaded, end) = if horizontal {
+        let r = ((d.0 / 2.0).max(1.0), (h - d.1) / 2.0);
+        let cy = y + h / 2.0 + d.1 / 2.0;
+        let (a, b) = ((x + d.0 / 2.0, cy), (x + w + d.0 / 2.0, cy));
+        let mut body = vec![PathOp::Move(a.0, cy - r.1), PathOp::Line(b.0, cy - r.1)];
+        body.extend([quarter(b, r, 3, false), quarter(b, r, 0, false)]);
+        body.push(PathOp::Line(a.0, cy + r.1));
+        body.extend([quarter(a, r, 1, false), quarter(a, r, 2, false)]);
+        body.push(PathOp::Close);
+        // The lower half, away from the light.
+        let mut shaded = vec![PathOp::Move(a.0 - r.0, cy), PathOp::Line(b.0 + r.0, cy)];
+        shaded.push(quarter(b, r, 0, false));
+        shaded.push(PathOp::Line(a.0, cy + r.1));
+        shaded.push(quarter(a, r, 1, false));
+        shaded.push(PathOp::Close);
+        (body, shaded, ellipse(b, r))
+    } else {
+        let r = ((w + d.0) / 2.0, (-d.1 / 2.0).max(1.0));
+        let cxm = x + w / 2.0 + d.0 / 2.0;
+        let (top, bottom) = ((cxm, y + d.1 / 2.0), (cxm, y + h + d.1 / 2.0));
+        let mut body = vec![
+            PathOp::Move(cxm - r.0, top.1),
+            PathOp::Line(cxm - r.0, bottom.1),
+        ];
+        body.extend([quarter(bottom, r, 2, true), quarter(bottom, r, 1, true)]);
+        body.push(PathOp::Line(cxm + r.0, top.1));
+        body.extend([quarter(top, r, 0, true), quarter(top, r, 3, true)]);
+        body.push(PathOp::Close);
+        // The right half, away from the light.
+        let mut shaded = vec![
+            PathOp::Move(cxm, top.1 - r.1),
+            PathOp::Line(cxm, bottom.1 + r.1),
+        ];
+        shaded.push(quarter(bottom, r, 1, true));
+        shaded.push(PathOp::Line(cxm + r.0, top.1));
+        shaded.push(quarter(top, r, 0, true));
+        shaded.push(PathOp::Close);
+        (body, shaded, ellipse(top, r))
+    };
+    cx.shape(
+        body,
+        Some(paint(fill)),
+        stroke_of(style),
+        opacity,
+        style.shadow,
+    );
+    cx.shape(
+        shaded,
+        Some(shade(fill, side_shade)),
+        None,
+        opacity * 0.6,
+        false,
+    );
+    cx.shape(
+        end,
+        Some(shade(fill, end_shade)),
+        stroke_of(style),
+        opacity,
+        false,
+    );
+    cx.out.hits.push(Hit {
+        series: s,
+        category: Some(c),
+        rect: (x, y + d.1, w + d.0, h - d.1),
+    });
+}
+
 fn stroke_of(style: &SeriesStyle) -> Option<(f32, Color, Vec<f32>)> {
     style
         .stroke
@@ -1680,7 +1820,9 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
                         } else {
                             (along, a.min(b), bar, (b - a).abs())
                         };
-                        if chart.three_d {
+                        if chart.three_d && chart.scene.bar_shape == BarShape::Cylinder {
+                            cylinder(cx, x, y, bw, bh, d, horizontal, &style, s, c);
+                        } else if chart.three_d {
                             prism(cx, x, y, bw, bh, d, &style, s, c);
                         } else {
                             let outermost = !stacked || outer(c, v < 0.0) == Some(s);
@@ -3901,6 +4043,36 @@ mod tests {
             m,
             Mark::Text { text, angle, align: Align::Middle, .. } if text == "0" && *angle == 90.0
         )));
+    }
+
+    #[test]
+    fn b_086_3d_bars_can_be_cylinders() {
+        let curved = |d: &Drawing, color: Color| {
+            d.marks.iter().any(|m| match m {
+                Mark::Shape {
+                    path,
+                    fill: Some(Paint::Color(c)),
+                    ..
+                } if *c == color => path.iter().any(|op| matches!(op, PathOp::Curve(..))),
+                _ => false,
+            })
+        };
+        for kind in [ChartKind::Column, ChartKind::Bar] {
+            let mut chart = Chart::new(kind);
+            chart.three_d = true;
+            let color = chart.style(0).color();
+            let boxes = draw(&chart, 300.0, 200.0, &rough_width, ',', '.');
+            assert!(!curved(&boxes, color), "{kind:?}");
+            chart.scene.bar_shape = BarShape::Cylinder;
+            let round = draw(&chart, 300.0, 200.0, &rough_width, ',', '.');
+            assert!(curved(&round, color), "{kind:?}");
+            // As many bars to click as before.
+            assert_eq!(round.hits.len(), boxes.hits.len());
+            // A flat chart keeps its bars.
+            chart.three_d = false;
+            let flat = draw(&chart, 300.0, 200.0, &rough_width, ',', '.');
+            assert!(!curved(&flat, color), "{kind:?}");
+        }
     }
 
     #[test]
