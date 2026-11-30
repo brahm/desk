@@ -139,7 +139,7 @@ W135	3.9 Tables	Sort	Equal	Equal in both	-	In	Done	-	done	Sort (TAB-15)
 W136	3.9 Tables	Autofill and autocomplete	Equal	Equal in both	-	In	Done	-	done	Autofill and suggestions from the column (TAB-19)
 W137	3.9 Tables	Alternating colors	Equal	Equal in both	-	In	Done	-	done	Alternating colors (TAB-14)
 W138	3.9 Tables	Table title	Only 15	15.4	D-001	In	Done	-	done	Title in the Table tab shows the name of the table centered above it, inside the table, and Outline Table Title draws a line around it (PXV-15); kept in desk:table
-W139	3.9 Tables	Table direction (bidi)	Only 15	15.4	D-001	In	Missing	-	W6	Right-to-left table
+W139	3.9 Tables	Table direction (bidi)	Only 15	15.4	D-001	In	Partial	-	W6	Right to Left in the Table tab orders the columns from the right, with their lines, the name and the arrow keys; kept in ODF (style:writing-mode), Word (w:bidiVisual) and EPUB (dir); the field of .pages goes with step 9 and the check of merged cells against Reverse Table Direction on the Mac with step 12 of W6
 W140	3.9 Tables	Lock table	Only 15	15.4	D-001	In	Done	-	done	Lock and Unlock of a table: a locked table is selected only as an object, its cells are not edited and its tabs are off until Unlock (PXV-16); kept as the style:protect of its frame
 W141	3.10 Charts	Types	Different	15.4	D-001	In	Done	the window changes (D-008)	W4	Eleven 2D and 3D types (GRF-01); donut, radar and bubble (W4 step 10); the interactive column, bar, scatter and bubble, stepped by a slider and buttons (W4 step 12)
 W142	3.10 Charts	Data	Different	15.4	D-001	In	Done	the window changes (D-008)	W4	Data Editor (GRF-03, GRF-05); sharing the X values (W4 step 10); the editor of 15.4 checked on the Mac has nothing else (W4 step 13)

@@ -1567,6 +1567,7 @@ impl Reader<'_> {
                 "left" | "start" => Some(Justification::Left),
                 _ => None,
             }),
+            bidi_visual: props.and_then(|p| on(p, "w:bidiVisual")).unwrap_or(false),
         }
     }
 }

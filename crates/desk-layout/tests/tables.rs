@@ -216,3 +216,86 @@ fn w106_objects_in_a_cell_go_under_its_text_no_wider_than_it() {
     let before = plain.rows[2] - plain.rows[1];
     assert!(grown >= before + h + 10.0, "{grown} {before}");
 }
+
+#[test]
+fn w139_a_table_from_right_to_left_has_its_first_column_on_the_right() {
+    // Columns of 72, 100 and 50 points, with a cell merged over the last
+    // two in the second row: from right to left, each is as far from the
+    // right edge as it is from the left from left to right.
+    let mut ltr = Table::new(3, 3);
+    ltr.set_width(1, 100_000);
+    ltr.set_width(2, 50_000);
+    ltr.type_text(0, 0, "um", &Locale::pt_br());
+    ltr.merge(
+        desk_model::table::Area::between((1, 1), (1, 2)),
+        &Locale::pt_br(),
+    )
+    .unwrap();
+    let mut rtl = ltr.clone();
+    rtl.options.right_to_left = true;
+    let (left, right) = (lay_out(&ltr), lay_out(&rtl));
+    let width = left.width();
+    assert_eq!(right.width(), width);
+    for c in &left.cells {
+        let (x, y, w, h) = c.rect;
+        let mirrored = cell(&right, c.row, c.col).rect;
+        assert!((mirrored.0 - (width - x - w)).abs() < 0.01, "{c:?}");
+        assert_eq!((mirrored.1, mirrored.2, mirrored.3), (y, w, h));
+    }
+    // The text of the first cell moves with it; the edges of the columns
+    // go from the right, and a cell is found where it is drawn.
+    let text = &cell(&right, 0, 0).lines[0];
+    assert!(text.origin.0 >= width - 72.0, "{}", text.origin.0);
+    assert_eq!(right.col_x(0), width);
+    assert_eq!(right.col_x(3), 0.0);
+    assert_eq!(right.cell_at(width - 1.0, 1.0), Some((0, 0)));
+    assert_eq!(right.cell_at(1.0, 1.0), Some((0, 2)));
+    assert_eq!(
+        right.cell_rect(0, 2),
+        Some((0.0, right.rows[0], 50.0, 20.0))
+    );
+}
+
+#[test]
+fn w139_text_of_a_table_from_right_to_left_starts_on_the_right() {
+    // Text starts on the right of its cell and numbers end on its left;
+    // text too long for its cell runs on into the empty cell on its
+    // left, as it runs into the one on its right from left to right.
+    let mut table = Table::new(2, 3);
+    table.options.right_to_left = true;
+    table.type_text(1, 0, "um", &Locale::pt_br());
+    table.type_text(1, 1, "12", &Locale::pt_br());
+    table.type_text(
+        0,
+        0,
+        "uma legenda longa demais para a coluna",
+        &Locale::pt_br(),
+    );
+    table.cell_mut(0, 0).style.wrap = false;
+    let layout = lay_out(&table);
+    let pad = table.style.padding as f32 / 1000.0;
+    let ends = |row, col| {
+        let c = cell(&layout, row, col);
+        // Where the glyphs of its first line start and end.
+        let line = &c.lines[0];
+        let start = line.line.runs.iter().map(|r| r.x).fold(f32::MAX, f32::min);
+        let end = line
+            .line
+            .runs
+            .iter()
+            .map(|r| r.x + r.advance)
+            .fold(0.0, f32::max);
+        (c.rect, line.origin.0 + start, line.origin.0 + end)
+    };
+    let (rect, _, end) = ends(1, 0);
+    assert!(
+        (end - (rect.0 + rect.2 - pad)).abs() < 0.5,
+        "{end} {rect:?}"
+    );
+    let (rect, start, _) = ends(1, 1);
+    assert!((start - (rect.0 + pad)).abs() < 0.5, "{start} {rect:?}");
+    let long = cell(&layout, 0, 0);
+    assert!(!long.overflow);
+    let (rect, start, end) = ends(0, 0);
+    assert!(start < rect.0 && (end - (rect.0 + rect.2 - pad)).abs() < 0.5);
+}

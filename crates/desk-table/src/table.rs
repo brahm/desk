@@ -215,6 +215,10 @@ pub struct TableOptions {
     pub last_cell_tab: LastCellTab,
     /// Whether typing suggests values of the same column (TAB-17).
     pub autocomplete: bool,
+    /// Whether the columns go from right to left: the first on the
+    /// right, as Reverse Table Direction of Pages 15.4 orders them
+    /// (W139).
+    pub right_to_left: bool,
 }
 
 impl Default for TableOptions {
@@ -227,6 +231,7 @@ impl Default for TableOptions {
             return_moves: true,
             last_cell_tab: LastCellTab::AddRow,
             autocomplete: true,
+            right_to_left: false,
         }
     }
 }

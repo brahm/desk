@@ -87,9 +87,13 @@ fn objects_height(objects: &[(desk_model::NodeId, f32, f32)], after_text: bool) 
 /// A table laid out: the edges of its columns and rows and its cells.
 #[derive(Clone, Debug, Default)]
 pub struct TableLayout {
-    /// The left edge of each column and the right edge of the last, from
-    /// the left of the frame.
+    /// The start edge of each column and the end edge of the last, from
+    /// the start of the table: from the left of the frame, or from its
+    /// right when the table goes from right to left (W139); the place on
+    /// the frame of an edge is [`TableLayout::col_x`].
     pub cols: Vec<f32>,
+    /// Whether the columns go from right to left (W139).
+    pub rtl: bool,
     /// The top edge of each row and the bottom edge of the last, from the
     /// top of the frame, below the name.
     pub rows: Vec<f32>,
@@ -104,6 +108,13 @@ pub struct TableLayout {
 }
 
 impl TableLayout {
+    /// Where an edge of the columns is, from the left of the frame: the
+    /// start edge of column `edge`, or the end edge of the last.
+    pub fn col_x(&self, edge: usize) -> f32 {
+        let x = self.cols.get(edge).copied().unwrap_or(0.0);
+        if self.rtl { self.width() - x } else { x }
+    }
+
     /// The width of the table.
     pub fn width(&self) -> f32 {
         self.cols.last().copied().unwrap_or(0.0)
@@ -137,7 +148,7 @@ impl TableLayout {
             .find(|cell| cell.row == row && cell.col == col)
             .map(|cell| cell.rect)
             .or(Some((
-                self.cols[c],
+                self.col_x(if self.rtl { c + 1 } else { c }),
                 self.rows[r],
                 self.cols[c + 1] - self.cols[c],
                 self.rows[r + 1] - self.rows[r],
@@ -226,6 +237,20 @@ pub(crate) fn text_lines(
     width: f32,
     system: &mut TextSystem,
 ) -> Vec<PlacedLine> {
+    let ltr = desk_model::Direction::LeftToRight;
+    text_lines_in(document, text, attrs, alignment, ltr, width, system)
+}
+
+/// The same, from right to left or from left to right (W139).
+fn text_lines_in(
+    document: &Document,
+    text: &str,
+    attrs: &CharAttrs,
+    alignment: Alignment,
+    direction: desk_model::Direction,
+    width: f32,
+    system: &mut TextSystem,
+) -> Vec<PlacedLine> {
     let styles = document.styles();
     let settings = document.text_settings();
     let mut out = Vec::new();
@@ -237,6 +262,7 @@ pub(crate) fn text_lines(
             styles.default_paragraph(),
             ParaAttrs {
                 alignment: Some(alignment),
+                direction: Some(direction),
                 space_before: Some(desk_model::Length::ZERO),
                 space_after: Some(desk_model::Length::ZERO),
                 first_line_indent: Some(desk_model::Length::ZERO),
@@ -323,6 +349,9 @@ pub fn lay_out_table(
         let width = cols[cols.len() - 1];
         let align = if table.options.name_centered {
             Alignment::Center
+        } else if table.options.right_to_left {
+            // Over the first column (W139).
+            Alignment::Right
         } else {
             Alignment::Left
         };
@@ -366,7 +395,16 @@ pub fn lay_out_table(
                 _ => shown.text.clone(),
             };
             let numeric = shown.numeric;
-            let alignment = match (cell.style.h_align, numeric) {
+            // From right to left, the cells read from right to left, and
+            // text starts on the right and numbers end on the left
+            // (W139).
+            let rtl = table.options.right_to_left;
+            let direction = if rtl {
+                desk_model::Direction::RightToLeft
+            } else {
+                desk_model::Direction::LeftToRight
+            };
+            let alignment = match (cell.style.h_align, numeric != rtl) {
                 (HAlign::Left, _) | (HAlign::Auto, false) => Alignment::Left,
                 (HAlign::Center, _) => Alignment::Center,
                 (HAlign::Right, _) | (HAlign::Auto, true) => Alignment::Right,
@@ -377,9 +415,18 @@ pub fn lay_out_table(
             let lines = if text.is_empty() {
                 Vec::new()
             } else if wrap {
-                text_lines(document, &text, &attrs, alignment, inner, system)
+                text_lines_in(document, &text, &attrs, alignment, direction, inner, system)
             } else {
-                text_lines(document, &text, &attrs, Alignment::Left, 100_000.0, system)
+                let width = 100_000.0;
+                text_lines_in(
+                    document,
+                    &text,
+                    &attrs,
+                    Alignment::Left,
+                    direction,
+                    width,
+                    system,
+                )
             };
             let symbol = match &shown.left_symbol {
                 Some(s) => text_lines(document, s, &attrs, Alignment::Left, inner, system),
@@ -497,7 +544,15 @@ pub fn lay_out_table(
             if natural > inner_w {
                 let next = span.col_end() as usize;
                 let blocked = next >= table.cols() as usize || filled[span.row as usize][next];
-                overflow = blocked || p.align == HAlign::Right;
+                // From right to left, text that starts on the right runs
+                // on to the left, into the next cell, and the cell before
+                // it is on the right (W139).
+                let back = if table.options.right_to_left {
+                    HAlign::Left
+                } else {
+                    HAlign::Right
+                };
+                overflow = blocked || p.align == back;
             }
         }
         if text_h > h - pad {
@@ -535,8 +590,24 @@ pub fn lay_out_table(
             objects,
         });
     }
+    // From right to left, each cell goes as far from the right edge as
+    // it would be from the left, with its text and objects (W139).
+    let rtl = table.options.right_to_left;
+    if rtl {
+        let width = cols[cols.len() - 1];
+        for cell in &mut cells {
+            let (x, _, w, _) = cell.rect;
+            let dx = width - 2.0 * x - w;
+            cell.rect.0 += dx;
+            shift(&mut cell.lines, dx, 0.0);
+            for (_, rect) in &mut cell.objects {
+                rect.0 += dx;
+            }
+        }
+    }
     TableLayout {
         cols,
+        rtl,
         rows,
         cells,
         name,

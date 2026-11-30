@@ -4119,6 +4119,12 @@ paragraph, and objects on a second page.
   which mixed runs reorder, and a drop cap keeps its room on the left;
   both need a layout of their own, and Hebrew and Arabic documents
   seldom use them.
+- *Tables from right to left (step 4):* Right to Left in the Table tab
+  puts the first column on the right, with the cells, their text and
+  lines mirrored, and Left and Right going the way the columns go. ODF
+  keeps it as the writing mode of the table, Word as `w:bidiVisual`,
+  EPUB as `dir`. B-041 stays open until the Mac session of step 12
+  checks merged cells against Reverse Table Direction.
 
 ## Decisions, with their reasons and consequences
 

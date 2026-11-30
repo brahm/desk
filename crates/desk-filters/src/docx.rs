@@ -1407,6 +1407,7 @@ fn table(exporter: &mut Exporter, id: NodeId) -> Option<w::Table> {
         rows: Vec::new(),
         indent: 0,
         alignment: None,
+        bidi_visual: t.options.right_to_left,
     };
     for r in 0..t.rows() {
         let mut row = w::Row {
