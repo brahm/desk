@@ -57,6 +57,7 @@ mod points;
 mod printing;
 mod screen;
 mod sections;
+mod slider_drag;
 mod slides;
 mod stories;
 mod table_looks;
@@ -521,6 +522,8 @@ struct State {
     object_drag: Option<objects::ObjectDrag>,
     /// A drag of the handle that turns a 3D object (W116).
     model_turn: Option<model3d::ModelTurn>,
+    /// The slider of an interactive chart being dragged (B-084).
+    slider_drag: Option<slider_drag::SliderDrag>,
     /// The animation of a 3D model as it plays (W116).
     model_playing: Option<model3d::ModelPlaying>,
     /// A drag that selects the objects in a rectangle (OBJ-21).
@@ -751,6 +754,7 @@ impl TextEditor {
                 objects: Vec::new(),
                 object_drag: None,
                 model_turn: None,
+                slider_drag: None,
                 model_playing: None,
                 marquee: None,
                 show_layout: false,
@@ -4676,6 +4680,7 @@ impl TextEditor {
             };
             let copying = cell_drag::copying(gesture.current_event_state());
             if this.drag_cells(dx, dy, copying)
+                || this.drag_slider(x + dx)
                 || this.drag_model(x + dx, y + dy)
                 || this.drag_alpha(dx, dy)
                 || this.drag_drawing(dx, dy)
@@ -4719,6 +4724,7 @@ impl TextEditor {
                 this.end_cell_drag(x + dx, y + dy, copying);
             }
             this.end_object_drag();
+            this.end_slider_drag();
             this.end_model_drag();
             this.end_marquee();
             this.end_guide_drag();

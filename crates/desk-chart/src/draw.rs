@@ -146,12 +146,28 @@ impl Controls {
         if inside(self.next) {
             return Some((self.shown + 1).min(last));
         }
-        // The knob stands out of the ends of the slider by its radius.
-        let slider = self.slider.filter(|r| {
+        if !self.on_slider(x, y) {
+            return None;
+        }
+        self.slide(x)
+    }
+
+    /// Whether a point is on the slider, its knob standing out of its
+    /// ends by its radius (B-084).
+    pub fn on_slider(&self, x: f32, y: f32) -> bool {
+        self.slider.is_some_and(|r| {
             let k = r.3 * 0.35;
-            inside((r.0 - k, r.1, r.2 + 2.0 * k, r.3))
-        })?;
-        let part = if slider.2 > 0.0 {
+            x >= r.0 - k && x <= r.0 + r.2 + k && y >= r.1 && y <= r.1 + r.3
+        })
+    }
+
+    /// The data set nearest a point along the slider, wherever the point
+    /// is across it, as the knob follows a drag (B-084). None without a
+    /// slider or data sets.
+    pub fn slide(&self, x: f32) -> Option<usize> {
+        let last = self.count.checked_sub(1)?;
+        let slider = self.slider?;
+        let part = if slider.2 > 0.0 && x.is_finite() {
             ((x - slider.0) / slider.2).clamp(0.0, 1.0)
         } else {
             0.0
