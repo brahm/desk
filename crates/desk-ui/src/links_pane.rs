@@ -518,15 +518,27 @@ impl LinksGroup {
                 bookmark: second,
             },
             4 => Target::Bookmark(first),
-            // A page that is not in the document is no link (B-079).
-            5 => Target::Page(
-                first
-                    .trim()
-                    .parse()
-                    .ok()
-                    .filter(|n| (1..=editor.page_count()).contains(n))
-                    .unwrap_or(0),
-            ),
+            // An empty row takes the link away; a page that is not in the
+            // document leaves it as it was (B-079).
+            5 if first.trim().is_empty() => Target::Page(0),
+            5 => match first
+                .trim()
+                .parse()
+                .ok()
+                .filter(|n| (1..=editor.page_count()).contains(n))
+            {
+                Some(number) => Target::Page(number),
+                None => {
+                    self.link.error_bell();
+                    let shown = self.shown.borrow().0.clone();
+                    let number = shown.as_deref().map(Target::parse).and_then(|t| match t {
+                        Target::Page(n) => Some(n.to_string()),
+                        _ => None,
+                    });
+                    self.link.set_text(number.as_deref().unwrap_or(""));
+                    return;
+                }
+            },
             _ => Target::Web(first),
         };
         let empty = matches!(&target, Target::Web(a) | Target::Bookmark(a) if a.is_empty())

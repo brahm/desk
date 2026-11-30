@@ -241,7 +241,9 @@ impl Target {
             Self::Document { file, bookmark } if bookmark.is_empty() => file.clone(),
             Self::Document { file, bookmark } => format!("{file}#{}", escape(bookmark)),
             Self::Bookmark(name) => format!("#{name}"),
-            Self::Page(number) => desk_model::page_link(number.saturating_sub(1)),
+            // No page has the number 0: its link is no link to a page.
+            Self::Page(0) => "desk:page/0".to_owned(),
+            Self::Page(number) => desk_model::page_link(number - 1),
             Self::Slide(Slide::Number(n)) => format!("desk:slide/{n}"),
             Self::Slide(slide) => {
                 let word = SLIDES
@@ -510,7 +512,10 @@ mod tests {
         assert_eq!(target.link(), "desk:page/3");
         assert_eq!(target.kind(), 5);
         // A page that no number names is an address like another.
-        assert_eq!(Target::parse("desk:page/0"), Target::Web("desk:page/0".into()));
+        assert_eq!(
+            Target::parse("desk:page/0"),
+            Target::Web("desk:page/0".into())
+        );
     }
 
     #[test]

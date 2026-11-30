@@ -1206,6 +1206,23 @@ page, which carry the attributes below.
   that names none is ignored.
 - **Fallback:** the object, as an ordinary object of its page.
 
+### Addresses of links (`xlink:href` of `text:a` and `draw:a`)
+
+Links that only Desk follows are kept as the address of a standard link,
+in a scheme of Desk, not as an attribute; a reader without Desk shows
+the link and cannot follow it.
+
+- `desk:page/N` goes to page N, counted from 1, of a page layout
+  document: Link To > Page (W102, B-079). The pages have no names, so
+  the edits that add, take out, move, copy and paste pages write N again
+  wherever the link is; a link to a page taken out is taken away. The
+  export to Word and EPUB keeps the text of such a link without the
+  link. An N that is not a whole number from 1 is no link to a page, and
+  is followed as an address outside the document, after asking.
+- `desk:slide/N`, or `desk:slide/` with `next`, `previous`, `first`,
+  `last`, `last-viewed` or `exit`, goes to a slide of a presentation,
+  which only Desk Slides follows (IOP-32).
+
 ## Extensions the new target needs
 
 A first pass over [the inventory](../corpus/inventory/README.md): the

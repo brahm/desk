@@ -367,7 +367,8 @@ fn exp_06_fields_in_changes_and_bookmark_names_follow_word() {
 <text:changed-region text:id="i"><text:insertion><office:change-info><dc:creator>Ana</dc:creator><dc:date>2026-11-24T13:00:00</dc:date></office:change-info></text:insertion></text:changed-region>
 </text:tracked-changes>
 <text:p>Page <text:change-start text:change-id="i"/>at <text:page-number text:select-page="current">1</text:page-number><text:change-end text:change-id="i"/>.</text:p>
-<text:p><text:bookmark-start text:name="Chapter one"/>Start<text:bookmark-end text:name="Chapter one"/> and <text:a xlink:href="#Chapter one">back</text:a>.</text:p>{TAIL}"##
+<text:p><text:bookmark-start text:name="Chapter one"/>Start<text:bookmark-end text:name="Chapter one"/> and <text:a xlink:href="#Chapter one">back</text:a>.</text:p>
+<text:p>See <text:a xlink:href="desk:page/2">page two</text:a>.</text:p>{TAIL}"##
     );
     let document = read_odt(&odt(&content)).unwrap();
     let parts = written(&document, "w172-names.docx");
@@ -388,5 +389,9 @@ fn exp_06_fields_in_changes_and_bookmark_names_follow_word() {
     assert!(
         body.contains("<w:hyperlink w:anchor=\"Chapter_one\">"),
         "{body}"
-    );
+    );    // A link to a page of a page layout document keeps its text, with no
+    // link Word could not follow (B-079).
+    assert!(body.contains("page two"), "{body}");
+    assert!(!body.contains("desk:page"), "{body}");
+    assert!(!part(&parts, "word/_rels/document.xml.rels").contains("desk:page"));
 }

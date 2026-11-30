@@ -384,7 +384,9 @@ impl Line {
             return;
         };
         match link.as_deref() {
-            Some(url) if !url.is_empty() => {
+            // A link to a page of a page layout document has no target
+            // in Word: its text is kept without it (B-079).
+            Some(url) if !url.is_empty() && desk_model::linked_page(url).is_none() => {
                 let target = match url.strip_prefix('#') {
                     Some(name) => w::LinkTarget::Bookmark(exporter.bookmark_name(name)),
                     None => w::LinkTarget::External(url.to_owned()),

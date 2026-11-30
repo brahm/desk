@@ -1154,7 +1154,7 @@ impl Edit {
             })
             .collect();
         let mut objects: Vec<Object> = objects;
-        crate::page_links::renumber_objects(&mut objects, &shifted);
+        crate::page_links::renumber_objects(&mut objects, &shifted)?;
         self.add_copies_of_template(&objects)?;
         Ok(before)
     }
@@ -1760,6 +1760,34 @@ mod tests {
                 e.replace_object(object)
             })
             .unwrap();
+        // And the footer links to the second.
+        let place = crate::MarginPlace::new(crate::MarginKind::Footer, crate::MarginPages::Default);
+        editor
+            .edit("Footer", |e| {
+                let attrs = crate::CharAttrs {
+                    link: Some(Some(crate::page_link(1).into())),
+                    ..crate::CharAttrs::default()
+                };
+                let style = e.document().styles().default_paragraph();
+                let paragraph = crate::Paragraph::from_runs(
+                    e.new_id(),
+                    style,
+                    crate::ParaAttrs::default(),
+                    [crate::text::Run::with_attrs("p. 2", None, attrs)],
+                )?;
+                e.set_header_footer(place, vec![paragraph])
+            })
+            .unwrap();
+        let footer = |editor: &Editor| {
+            editor
+                .document()
+                .section_headers_footers(None)
+                .get(place)
+                .iter()
+                .flat_map(|p| p.runs())
+                .find_map(|r| r.attrs.link.clone().flatten())
+                .and_then(|l| crate::linked_page(&l))
+        };
         let link = |editor: &Editor| {
             editor
                 .document()
@@ -1770,6 +1798,7 @@ mod tests {
         // A page added before it moves it on.
         editor.edit("Add Page", |e| e.add_layout_page(0)).unwrap();
         assert_eq!(link(&editor), Some(3));
+        assert_eq!(footer(&editor), Some(2));
         // Moved to the front, it is the first.
         editor
             .edit("Move Pages", |e| e.move_layout_pages(&[3], 0))
@@ -1793,6 +1822,8 @@ mod tests {
             .edit("Delete Pages", |e| e.delete_layout_pages(&[0]))
             .unwrap();
         assert_eq!(editor.document().objects().get(id).unwrap().link, None);
+        // The footer, whose page is still there, follows it.
+        assert_eq!(footer(&editor), Some(3));
     }
 
     #[test]
