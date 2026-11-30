@@ -96,6 +96,8 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
   columns and bars as cylinders (#325).
 * Added: the knob of the slider of an interactive chart in Desk Writer
   follows a drag through the data sets (#326).
+* Added: a background of its own for each page template in Desk
+  Writer, set in Edit Page Templates (#327).
 * Added: what Pages 15.4 does when it exports, prints, takes a password
   or saves a template, seen on the Mac for the plan of W5 (#287).
 

@@ -134,6 +134,7 @@ fn w095_pages_come_from_templates_whose_placeholders_keep_their_content() {
             edit.put_page_template(desk_model::PageTemplate {
                 name: "Simple".into(),
                 objects: vec![other],
+                background: None,
             })?;
             edit.apply_page_template(1, "Simple")
         })
@@ -269,6 +270,7 @@ fn w095_templates_keep_their_connectors_and_leave_what_the_user_copied() {
             edit.put_page_template(desk_model::PageTemplate {
                 name: "Empty".into(),
                 objects: Vec::new(),
+                background: None,
             })?;
             edit.apply_page_template(1, "Empty")
         })

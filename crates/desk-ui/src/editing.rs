@@ -2761,6 +2761,14 @@ impl TextEditor {
     /// Sets what fills the pages of the section at the cursor, as one
     /// action of the history (W098).
     pub fn set_section_background(&self, fill: Option<desk_model::Fill>) {
+        // While the page templates are edited, that of the template of
+        // the page in sight (B-091).
+        if let Some(name) = self.edited_page_template() {
+            self.format_edit("Background", move |edit| {
+                edit.set_page_template_background(&name, fill)
+            });
+            return;
+        }
         let (start, _) = self.selection().ordered();
         self.format_edit("Background", move |edit| {
             let section = edit.document().section_key(start.paragraph);
@@ -3327,6 +3335,7 @@ impl TextEditor {
             names: self.page_template_names(),
             current: self.current_page_template(),
         });
+        let edited_template = self.edited_page_template();
         let state = self.state.borrow();
         let document = state.editor.document();
         let (start, end) = state.selection.ordered();
@@ -3364,9 +3373,15 @@ impl TextEditor {
             layout: document.layout_at(start.paragraph).1,
             section: document.section_at(start.paragraph).1,
             first_section: document.section_at(start.paragraph).0.is_none(),
-            background: document
-                .section_background(document.section_key(start.paragraph))
-                .cloned(),
+            background: match &edited_template {
+                Some(name) => document
+                    .page_templates()
+                    .get(name)
+                    .and_then(|t| t.background.clone()),
+                None => document
+                    .section_background(document.section_key(start.paragraph))
+                    .cloned(),
+            },
             headers_section: document.headers_section(start.paragraph),
             headers: document
                 .section_headers_footers(document.headers_section(start.paragraph))

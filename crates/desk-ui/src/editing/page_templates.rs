@@ -85,6 +85,22 @@ impl TextEditor {
             .unwrap_or(0)
     }
 
+    /// The template of the page in sight while the page templates are
+    /// edited as pages (B-091); none otherwise.
+    pub(super) fn edited_page_template(&self) -> Option<Arc<str>> {
+        if !self.editing_page_templates() {
+            return None;
+        }
+        let page = self.template_page();
+        self.state
+            .borrow()
+            .editor
+            .document()
+            .page_templates()
+            .of_page(page)
+            .cloned()
+    }
+
     /// Whether the page templates are being edited as pages (B-078).
     pub fn editing_page_templates(&self) -> bool {
         self.state.borrow().template_pages.is_some()
@@ -472,6 +488,45 @@ mod tests {
             // One action undoes it all.
             editor.undo();
             assert_eq!(y(&editor.document(), 2), Some(72.0));
+        });
+    }
+    #[test]
+    fn b_091_a_page_template_has_a_background_of_its_own() {
+        crate::with_gtk(|| {
+            let editor = TextEditor::new(
+                &crate::view::DocumentView::new(),
+                Document::new_page_layout(),
+            );
+            editor.create_page_template("Cover");
+            editor.add_page_from_template("Cover");
+            let red = desk_model::Fill::Color(desk_model::Rgba::rgb(200, 0, 0));
+            // While the templates are edited, Background is the template's.
+            assert!(editor.edit_page_templates());
+            editor.set_section_background(Some(red.clone()));
+            assert_eq!(editor.format().background, Some(red.clone()));
+            {
+                let state = editor.state.borrow();
+                assert_eq!(state.layout.pages[0].background, Some(red.clone()));
+            }
+            editor.finish_page_templates();
+            let done = editor.document();
+            assert_eq!(
+                done.page_templates().templates[0].background,
+                Some(red.clone())
+            );
+            // The document keeps its own, and the page of the template
+            // shows the template's.
+            assert_eq!(done.section_background(None), None);
+            let backgrounds: Vec<_> = {
+                let state = editor.state.borrow();
+                state
+                    .layout
+                    .pages
+                    .iter()
+                    .map(|p| p.background.clone())
+                    .collect()
+            };
+            assert_eq!(backgrounds, [None, Some(red)]);
         });
     }
 }

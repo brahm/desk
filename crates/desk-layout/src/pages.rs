@@ -310,9 +310,16 @@ pub fn paginate(document: &Document, system: &mut TextSystem) -> DocumentLayout 
 /// known by the paragraph that starts it, the first on the first page of
 /// the section; a blank page before a section has the background of the
 /// section before. The pages of a page layout document have that of the
-/// first section.
+/// first section, or that of their page template when it has one
+/// (B-091).
 fn place_backgrounds(document: &Document, layout: &mut DocumentLayout) {
-    if document.section_backgrounds().is_empty() {
+    let templated = document.page_setup().layout_pages.is_some()
+        && document
+            .page_templates()
+            .templates
+            .iter()
+            .any(|t| t.background.is_some());
+    if document.section_backgrounds().is_empty() && !templated {
         return;
     }
     let mut key = None;
@@ -325,6 +332,14 @@ fn place_backgrounds(document: &Document, layout: &mut DocumentLayout) {
             key = document.section_key(line.paragraph);
         }
         page.background = document.section_background(key).cloned();
+        if templated
+            && let Some(fill) = u32::try_from(index)
+                .ok()
+                .and_then(|i| document.page_template_of(i))
+                .and_then(|t| t.background.as_ref())
+        {
+            page.background = Some(fill.clone());
+        }
     }
 }
 
