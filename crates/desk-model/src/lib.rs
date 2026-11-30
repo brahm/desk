@@ -92,6 +92,8 @@ mod object_edit;
 mod object_style;
 mod op;
 mod outline;
+mod page_links;
+pub use page_links::{linked_page, page_link};
 mod page_templates;
 mod picture;
 mod pixel_outline;

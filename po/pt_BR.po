@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Desk\n"
 "Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
-"POT-Creation-Date: 2026-11-30 02:32+0000\n"
+"POT-Creation-Date: 2026-11-30 03:49+0000\n"
 "PO-Revision-Date: 2026-11-02 00:54+0000\n"
 "Last-Translator: Desk contributors\n"
 "Language-Team: Brazilian Portuguese\n"
@@ -84,7 +84,7 @@ msgstr "Ajustar imagem"
 #: crates/desk-ui/src/area.rs:43 crates/desk-ui/src/export.rs:809
 #: crates/desk-ui/src/export.rs:821 crates/desk-ui/src/formatting.rs:309
 #: crates/desk-ui/src/formatting.rs:504 crates/desk-ui/src/inspector.rs:276
-#: crates/desk-ui/src/links_pane.rs:85 crates/desk-ui/src/links_pane.rs:582
+#: crates/desk-ui/src/links_pane.rs:85 crates/desk-ui/src/links_pane.rs:599
 #: crates/desk-ui/src/shape_library.rs:525
 #: crates/desk-ui/src/tables/inspector.rs:143
 #: crates/desk-ui/src/tables/inspector.rs:260
@@ -173,7 +173,7 @@ msgstr "Documento inteiro"
 #: crates/desk-ui/src/auto_numbers.rs:91
 #: crates/desk-ui/src/comments_page.rs:606
 #: crates/desk-ui/src/custom_format.rs:270
-#: crates/desk-ui/src/custom_format.rs:304 crates/desk-ui/src/editing.rs:4826
+#: crates/desk-ui/src/custom_format.rs:304 crates/desk-ui/src/editing.rs:4837
 #: crates/desk-ui/src/equation_editor.rs:122 crates/desk-ui/src/export.rs:162
 #: crates/desk-ui/src/export.rs:301 crates/desk-ui/src/export.rs:534
 #: crates/desk-ui/src/export.rs:773 crates/desk-ui/src/language_region.rs:215
@@ -527,7 +527,7 @@ msgstr "Texturas"
 #: crates/desk-ui/src/format_pane.rs:111 crates/desk-ui/src/format_pane.rs:224
 #: crates/desk-ui/src/format_pane.rs:272 crates/desk-ui/src/graphic_pane.rs:89
 #: crates/desk-ui/src/graphic_pane.rs:117
-#: crates/desk-ui/src/graphic_pane.rs:119 crates/desk-ui/src/links_pane.rs:374
+#: crates/desk-ui/src/graphic_pane.rs:119 crates/desk-ui/src/links_pane.rs:375
 #: crates/desk-ui/src/lists_pane.rs:59 crates/desk-ui/src/mail_merge.rs:124
 #: crates/desk-ui/src/media_pane.rs:97
 #: crates/desk-ui/src/page_templates_pane.rs:28
@@ -1257,7 +1257,7 @@ msgstr "Segundos"
 msgid "s"
 msgstr "s"
 
-#: crates/desk-ui/src/contents_page.rs:100 crates/desk-ui/src/links_pane.rs:625
+#: crates/desk-ui/src/contents_page.rs:100 crates/desk-ui/src/links_pane.rs:642
 #: crates/desk-ui/src/window.rs:653
 msgid "Table of Contents"
 msgstr "Sumário"
@@ -1527,13 +1527,13 @@ msgstr[0] "{n} página"
 msgstr[1] "{n} páginas"
 
 #: crates/desk-ui/src/document_controls.rs:134
-#: crates/desk-ui/src/layout_pane.rs:242
+#: crates/desk-ui/src/layout_pane.rs:242 crates/desk-ui/src/links_pane.rs:87
 msgid "Page"
 msgstr "Página"
 
 #: crates/desk-ui/src/document_controls.rs:135
 #: crates/desk-ui/src/formatting.rs:514 crates/desk-ui/src/layout_pane.rs:349
-#: crates/desk-ui/src/links_pane.rs:583
+#: crates/desk-ui/src/links_pane.rs:600
 msgid "Section"
 msgstr "Seção"
 
@@ -1552,7 +1552,7 @@ msgstr "Link"
 
 #: crates/desk-ui/src/document_controls.rs:139
 #: crates/desk-ui/src/editing.rs:2258 crates/desk-ui/src/links_pane.rs:86
-#: crates/desk-ui/src/links_pane.rs:481 crates/desk-ui/src/links_pane.rs:545
+#: crates/desk-ui/src/links_pane.rs:487 crates/desk-ui/src/links_pane.rs:562
 #: crates/desk-ui/src/shape_library.rs:560
 msgid "Bookmark"
 msgstr "Marcador"
@@ -1912,15 +1912,15 @@ msgstr "Redefinir estilo a partir da seleção"
 msgid "Delete Style"
 msgstr "Excluir estilo"
 
-#: crates/desk-ui/src/editing.rs:4823
+#: crates/desk-ui/src/editing.rs:4834
 msgid "Open This Link?"
 msgstr "Abrir este link?"
 
-#: crates/desk-ui/src/editing.rs:4827 crates/desk-ui/src/password.rs:73
+#: crates/desk-ui/src/editing.rs:4838 crates/desk-ui/src/password.rs:73
 msgid "_Open"
 msgstr "_Abrir"
 
-#: crates/desk-ui/src/editing.rs:4832
+#: crates/desk-ui/src/editing.rs:4843
 msgid ""
 "{link}\n"
 "\n"
@@ -1934,19 +1934,19 @@ msgstr ""
 "antes a cada vez ou nunca abri-los. Links para outros documentos sempre "
 "abrem. Você pode mudar isso nas Preferências."
 
-#: crates/desk-ui/src/editing.rs:4834
+#: crates/desk-ui/src/editing.rs:4845
 msgid "Open Links to the Web?"
 msgstr "Abrir links para a web?"
 
-#: crates/desk-ui/src/editing.rs:4835
+#: crates/desk-ui/src/editing.rs:4846
 msgid "_Never Open"
 msgstr "_Nunca abrir"
 
-#: crates/desk-ui/src/editing.rs:4836
+#: crates/desk-ui/src/editing.rs:4847
 msgid "_Ask First"
 msgstr "_Perguntar antes"
 
-#: crates/desk-ui/src/editing.rs:4837
+#: crates/desk-ui/src/editing.rs:4848
 msgid "Open at _Once"
 msgstr "Abrir na _hora"
 
@@ -3221,8 +3221,8 @@ msgstr "Escreva-a de novo em LaTeX ou MathML"
 msgid "Edit…"
 msgstr "Editar…"
 
-#: crates/desk-ui/src/formatting.rs:516 crates/desk-ui/src/links_pane.rs:132
-#: crates/desk-ui/src/links_pane.rs:290
+#: crates/desk-ui/src/formatting.rs:516 crates/desk-ui/src/links_pane.rs:133
+#: crates/desk-ui/src/links_pane.rs:291
 msgid "Bookmarks"
 msgstr "Marcadores"
 
@@ -3855,31 +3855,31 @@ msgstr "Abrir um documento"
 msgid "All Documents"
 msgstr "Todos os documentos"
 
-#: crates/desk-ui/src/links.rs:82
+#: crates/desk-ui/src/links.rs:85
 msgid "Goes to slide {n}"
 msgstr "Vai para o slide {n}"
 
-#: crates/desk-ui/src/links.rs:83
+#: crates/desk-ui/src/links.rs:86
 msgid "Goes to the next slide"
 msgstr "Vai para o próximo slide"
 
-#: crates/desk-ui/src/links.rs:84
+#: crates/desk-ui/src/links.rs:87
 msgid "Goes to the previous slide"
 msgstr "Vai para o slide anterior"
 
-#: crates/desk-ui/src/links.rs:85
+#: crates/desk-ui/src/links.rs:88
 msgid "Goes to the first slide"
 msgstr "Vai para o primeiro slide"
 
-#: crates/desk-ui/src/links.rs:86
+#: crates/desk-ui/src/links.rs:89
 msgid "Goes to the last slide"
 msgstr "Vai para o último slide"
 
-#: crates/desk-ui/src/links.rs:87
+#: crates/desk-ui/src/links.rs:90
 msgid "Goes to the slide shown last"
 msgstr "Vai para o último slide visto"
 
-#: crates/desk-ui/src/links.rs:88
+#: crates/desk-ui/src/links.rs:91
 msgid "Ends the slideshow"
 msgstr "Encerra a apresentação"
 
@@ -3891,58 +3891,58 @@ msgstr "Página da web"
 msgid "Email Message"
 msgstr "Mensagem de e-mail"
 
-#: crates/desk-ui/src/links_pane.rs:84 crates/desk-ui/src/links_pane.rs:479
+#: crates/desk-ui/src/links_pane.rs:84 crates/desk-ui/src/links_pane.rs:485
 msgid "Phone Number"
 msgstr "Número de telefone"
 
-#: crates/desk-ui/src/links_pane.rs:90
+#: crates/desk-ui/src/links_pane.rs:91
 msgid "Link To"
 msgstr "Link para"
 
-#: crates/desk-ui/src/links_pane.rs:93
+#: crates/desk-ui/src/links_pane.rs:94
 msgid "Follow Link"
 msgstr "Seguir link"
 
-#: crates/desk-ui/src/links_pane.rs:94
+#: crates/desk-ui/src/links_pane.rs:95
 msgid "Remove Link"
 msgstr "Remover link"
 
-#: crates/desk-ui/src/links_pane.rs:98 crates/desk-ui/src/links_pane.rs:482
+#: crates/desk-ui/src/links_pane.rs:99 crates/desk-ui/src/links_pane.rs:489
 msgid "Address"
 msgstr "Endereço"
 
-#: crates/desk-ui/src/links_pane.rs:101 crates/desk-ui/src/links_pane.rs:526
+#: crates/desk-ui/src/links_pane.rs:102 crates/desk-ui/src/links_pane.rs:543
 msgid "Choose Document"
 msgstr "Escolher documento"
 
-#: crates/desk-ui/src/links_pane.rs:106 crates/desk-ui/src/links_pane.rs:109
+#: crates/desk-ui/src/links_pane.rs:107 crates/desk-ui/src/links_pane.rs:110
 msgid "Choose Bookmark"
 msgstr "Escolher marcador"
 
-#: crates/desk-ui/src/links_pane.rs:112 crates/desk-ui/src/links_pane.rs:478
+#: crates/desk-ui/src/links_pane.rs:113 crates/desk-ui/src/links_pane.rs:484
 msgid "Subject"
 msgstr "Assunto"
 
-#: crates/desk-ui/src/links_pane.rs:116
+#: crates/desk-ui/src/links_pane.rs:117
 msgid "Make Links Inactive"
 msgstr "Desativar links"
 
-#: crates/desk-ui/src/links_pane.rs:118
+#: crates/desk-ui/src/links_pane.rs:119
 msgid "A click puts the cursor in a link instead of following it"
 msgstr "Um clique põe o cursor no link em vez de segui-lo"
 
-#: crates/desk-ui/src/links_pane.rs:122
+#: crates/desk-ui/src/links_pane.rs:123
 msgid "Hyperlinks"
 msgstr "Hiperlinks"
 
-#: crates/desk-ui/src/links_pane.rs:124
+#: crates/desk-ui/src/links_pane.rs:125
 msgid ""
 "Insert ▸ Hyperlink links the selection. A link to a bookmark starts with #."
 msgstr ""
 "Inserir ▸ Hiperlink cria um link na seleção. Um link para um marcador começa "
 "com #."
 
-#: crates/desk-ui/src/links_pane.rs:134
+#: crates/desk-ui/src/links_pane.rs:135
 msgid ""
 "Add Bookmark marks the selection, or the word at the cursor. An empty name "
 "takes a bookmark away."
@@ -3950,103 +3950,107 @@ msgstr ""
 "Adicionar marcador marca a seleção, ou a palavra no cursor. Um nome vazio "
 "remove o marcador."
 
-#: crates/desk-ui/src/links_pane.rs:137
+#: crates/desk-ui/src/links_pane.rs:138
 msgid "By Name"
 msgstr "Por nome"
 
-#: crates/desk-ui/src/links_pane.rs:137
+#: crates/desk-ui/src/links_pane.rs:138
 msgid "By Page"
 msgstr "Por página"
 
-#: crates/desk-ui/src/links_pane.rs:139 crates/desk-ui/src/links_pane.rs:140
+#: crates/desk-ui/src/links_pane.rs:140 crates/desk-ui/src/links_pane.rs:141
 msgid "Sort Bookmarks"
 msgstr "Ordenar marcadores"
 
-#: crates/desk-ui/src/links_pane.rs:142
+#: crates/desk-ui/src/links_pane.rs:143
 msgid "Add Bookmark"
 msgstr "Adicionar marcador"
 
-#: crates/desk-ui/src/links_pane.rs:151
+#: crates/desk-ui/src/links_pane.rs:152
 msgid "Styles to Suggest"
 msgstr "Estilos a sugerir"
 
-#: crates/desk-ui/src/links_pane.rs:154 crates/desk-ui/src/undo_names.rs:19
+#: crates/desk-ui/src/links_pane.rs:155 crates/desk-ui/src/undo_names.rs:19
 msgid "Bookmark Suggestions"
 msgstr "Sugestões de marcadores"
 
-#: crates/desk-ui/src/links_pane.rs:156
+#: crates/desk-ui/src/links_pane.rs:157
 msgid "A link to a bookmark also suggests the paragraphs of these styles."
 msgstr "Um link para um marcador também sugere os parágrafos destes estilos."
 
-#: crates/desk-ui/src/links_pane.rs:308
+#: crates/desk-ui/src/links_pane.rs:309
 msgid "Suggested"
 msgstr "Sugeridos"
 
-#: crates/desk-ui/src/links_pane.rs:327
+#: crates/desk-ui/src/links_pane.rs:328
 msgid "No Bookmarks"
 msgstr "Nenhum marcador"
 
-#: crates/desk-ui/src/links_pane.rs:376 crates/desk-ui/src/links_pane.rs:748
+#: crates/desk-ui/src/links_pane.rs:377 crates/desk-ui/src/links_pane.rs:765
 msgid "{n} styles"
 msgstr "{n} estilos"
 
-#: crates/desk-ui/src/links_pane.rs:471
+#: crates/desk-ui/src/links_pane.rs:477
 msgid "Link of a Presentation"
 msgstr "Link de apresentação"
 
-#: crates/desk-ui/src/links_pane.rs:478
+#: crates/desk-ui/src/links_pane.rs:484
 msgid "To"
 msgstr "Para"
 
-#: crates/desk-ui/src/links_pane.rs:480
+#: crates/desk-ui/src/links_pane.rs:486
 msgid "Bookmark in the Document"
 msgstr "Marcador no documento"
 
-#: crates/desk-ui/src/links_pane.rs:480
+#: crates/desk-ui/src/links_pane.rs:486
 msgid "File"
 msgstr "Arquivo"
 
-#: crates/desk-ui/src/links_pane.rs:549
+#: crates/desk-ui/src/links_pane.rs:488
+msgid "Page to Go To"
+msgstr "Página de destino"
+
+#: crates/desk-ui/src/links_pane.rs:566
 msgid "Go to Bookmark"
 msgstr "Ir para o marcador"
 
-#: crates/desk-ui/src/links_pane.rs:550
+#: crates/desk-ui/src/links_pane.rs:567
 msgid "Remove Bookmark"
 msgstr "Remover marcador"
 
-#: crates/desk-ui/src/links_pane.rs:584
+#: crates/desk-ui/src/links_pane.rs:601
 msgid "To Next Occurrence"
 msgstr "Até a próxima ocorrência"
 
-#: crates/desk-ui/src/links_pane.rs:606
+#: crates/desk-ui/src/links_pane.rs:623
 msgid "Make Page Numbers Links"
 msgstr "Números de página como links"
 
-#: crates/desk-ui/src/links_pane.rs:610
+#: crates/desk-ui/src/links_pane.rs:627
 msgid "Styles to Include"
 msgstr "Estilos a incluir"
 
-#: crates/desk-ui/src/links_pane.rs:613
+#: crates/desk-ui/src/links_pane.rs:630
 msgid "Range"
 msgstr "Intervalo"
 
-#: crates/desk-ui/src/links_pane.rs:614
+#: crates/desk-ui/src/links_pane.rs:631
 msgid "The paragraphs that the table at the cursor lists"
 msgstr "Os parágrafos que o sumário no cursor lista"
 
-#: crates/desk-ui/src/links_pane.rs:621
+#: crates/desk-ui/src/links_pane.rs:638
 msgid "Update Now"
 msgstr "Atualizar agora"
 
-#: crates/desk-ui/src/links_pane.rs:627
+#: crates/desk-ui/src/links_pane.rs:644
 msgid "Insert ▸ Table of Contents adds one before the paragraph of the cursor."
 msgstr "Inserir ▸ Sumário adiciona um antes do parágrafo do cursor."
 
-#: crates/desk-ui/src/links_pane.rs:703
+#: crates/desk-ui/src/links_pane.rs:720
 msgid "Show Page Number"
 msgstr "Mostrar número da página"
 
-#: crates/desk-ui/src/links_pane.rs:746
+#: crates/desk-ui/src/links_pane.rs:763
 msgid "Headings, once a table is inserted"
 msgstr "Títulos, quando um sumário for inserido"
 
@@ -9600,6 +9604,10 @@ msgid "Left out {what}, in {n} paragraph."
 msgid_plural "Left out {what}, in {n} paragraphs."
 msgstr[0] "Não importado: {what}, em {n} parágrafo."
 msgstr[1] "Não importado: {what}, em {n} parágrafos."
+
+#, fuzzy
+#~ msgid "Page Number"
+#~ msgstr "_Número da página"
 
 #~ msgid "Template"
 #~ msgstr "Modelo"

@@ -167,6 +167,11 @@ impl TextEditor {
         }
     }
 
+    /// How many pages the document has, as laid out now.
+    pub fn page_count(&self) -> u32 {
+        u32::try_from(self.view.page_count()).unwrap_or(u32::MAX)
+    }
+
     /// Shows a page, from 0, with the cursor at the start of its text
     /// (Go to Page).
     pub fn go_to_page(&self, page: usize) {

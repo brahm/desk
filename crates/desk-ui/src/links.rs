@@ -41,6 +41,9 @@ pub enum Target {
     },
     /// A bookmark of this document.
     Bookmark(String),
+    /// A page of this page layout document, by its number from 1, which
+    /// the link follows when pages move (W102, B-079).
+    Page(u32),
     /// A slide of the presentation, which only Desk Slides follows.
     Slide(Slide),
 }
@@ -177,6 +180,9 @@ impl Target {
                 return Self::Slide(slide);
             }
         }
+        if let Some(page) = desk_model::linked_page(link) {
+            return Self::Page(page + 1);
+        }
         if let Some(name) = link.strip_prefix('#') {
             return Self::Bookmark(name.to_owned());
         }
@@ -235,6 +241,7 @@ impl Target {
             Self::Document { file, bookmark } if bookmark.is_empty() => file.clone(),
             Self::Document { file, bookmark } => format!("{file}#{}", escape(bookmark)),
             Self::Bookmark(name) => format!("#{name}"),
+            Self::Page(number) => desk_model::page_link(number.saturating_sub(1)),
             Self::Slide(Slide::Number(n)) => format!("desk:slide/{n}"),
             Self::Slide(slide) => {
                 let word = SLIDES
@@ -255,7 +262,8 @@ impl Target {
             Self::Phone(_) => 2,
             Self::Document { .. } => 3,
             Self::Bookmark(_) => 4,
-            Self::Slide(_) => 5,
+            Self::Page(_) => 5,
+            Self::Slide(_) => 6,
         }
     }
 }
@@ -493,6 +501,16 @@ mod tests {
             }
             assert_eq!(follow(link, Some(OpenLinks::Never)), Follow::Refuse);
         }
+    }
+
+    #[test]
+    fn b_079_a_link_to_a_page_keeps_its_number() {
+        let target = Target::parse("desk:page/3");
+        assert_eq!(target, Target::Page(3));
+        assert_eq!(target.link(), "desk:page/3");
+        assert_eq!(target.kind(), 5);
+        // A page that no number names is an address like another.
+        assert_eq!(Target::parse("desk:page/0"), Target::Web("desk:page/0".into()));
     }
 
     #[test]
