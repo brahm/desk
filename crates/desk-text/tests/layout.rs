@@ -9,8 +9,8 @@ use desk_model::FontWeight;
 use std::sync::Arc;
 
 use desk_model::{
-    Alignment, Baseline, Capitalization, CharFormat, Direction, LINE_BREAK, Length, LineColor,
-    LineSpacing, LineStyle, NO_BREAK_SPACE, ParaFormat, Rgba, TextSettings,
+    Alignment, Baseline, Capitalization, CharFormat, Direction, Emphasis, EmphasisMark, LINE_BREAK,
+    Length, LineColor, LineSpacing, LineStyle, NO_BREAK_SPACE, ParaFormat, Rgba, TextSettings,
 };
 use desk_text::{
     Column, LineSpace, ParagraphLayout, ParagraphText, SCRIPT_SCALE, SOFT_HYPHEN, TextSystem,
@@ -1834,4 +1834,67 @@ fn w071_paragraph_direction() {
     assert!(x_of(&ltr, true) < x_of(&ltr, false));
     let rtl = plain(&mut system, rtl, mixed);
     assert!(x_of(&rtl, true) > x_of(&rtl, false));
+}
+
+#[test]
+fn w071_a_reading_goes_over_its_text_and_marks_over_each_character() {
+    let mut system = TextSystem::new();
+    let plain_line = plain(&mut system, ParaFormat::default(), "ab cd ef").lines[0].clone();
+    // A reading over "cd", given to two runs of different formats, which
+    // share it: one reading, centered over both, the line taller for it.
+    let reading = CharFormat {
+        ruby: Some(Arc::from("xyz")),
+        ..sans()
+    };
+    let bold = CharFormat {
+        weight: FontWeight::BOLD,
+        ..reading.clone()
+    };
+    let layout = lay(
+        &mut system,
+        ParaFormat::default(),
+        &[
+            ("ab ", sans()),
+            ("c", reading),
+            ("d", bold),
+            (" ef", sans()),
+        ],
+    );
+    let line = &layout.lines[0];
+    let readings: Vec<_> = line.runs.iter().filter(|r| r.text == "xyz").collect();
+    assert_eq!(readings.len(), 1);
+    let ruby = readings[0];
+    let base: Vec<_> = line
+        .runs
+        .iter()
+        .filter(|r| r.text == "c" || r.text == "d")
+        .collect();
+    let (x0, x1) = (base[0].x, base[1].x + base[1].advance);
+    assert!((ruby.x + ruby.advance / 2.0 - (x0 + x1) / 2.0).abs() < 0.01);
+    assert!(ruby.size < 7.0);
+    assert!(
+        ruby.baseline < line.baseline - 8.0,
+        "{} {}",
+        ruby.baseline,
+        line.baseline
+    );
+    assert!(line.baseline > plain_line.baseline);
+
+    // Dots over each letter of "a b", none over the space.
+    let marked = CharFormat {
+        emphasis: Emphasis {
+            mark: EmphasisMark::Dot,
+            below: false,
+        },
+        ..sans()
+    };
+    let layout = lay(&mut system, ParaFormat::default(), &[("a b", marked)]);
+    let line = &layout.lines[0];
+    let marks = line
+        .runs
+        .iter()
+        .find(|r| r.text == "\u{2022}\u{2022}")
+        .unwrap();
+    assert_eq!(marks.glyphs.len(), 2);
+    assert!(marks.baseline < line.baseline - 6.0);
 }

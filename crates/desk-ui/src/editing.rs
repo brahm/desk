@@ -2421,6 +2421,66 @@ impl TextEditor {
 
     /// Makes the selection, or the word at the cursor, a bookmark named by
     /// its text (EST-26).
+    /// The selection, or the word at the cursor when nothing is
+    /// selected.
+    fn selection_or_word(&self) -> (Spot, Spot) {
+        let (mut start, mut end) = self.selection().ordered();
+        if start == end {
+            let state = self.state.borrow();
+            if let Some(paragraph) = state.editor.document().body().get(start.paragraph)
+                && let Some(word) = desk_lang::words(&paragraph.text())
+                    .into_iter()
+                    .find(|r| r.start <= start.offset && start.offset <= r.end)
+            {
+                start.offset = word.start;
+                end.offset = word.end;
+            }
+        }
+        (start, end)
+    }
+
+    /// The reading over the text at the start of the selection, its
+    /// phonetic guide (W071).
+    pub fn phonetic_guide(&self) -> Option<String> {
+        let (start, _) = self.selection_or_word();
+        let state = self.state.borrow();
+        let paragraph = state.editor.document().body().get(start.paragraph)?;
+        let mut at = 0;
+        for run in paragraph.runs() {
+            let end = at + run.len();
+            if start.offset < end || (start.offset == end && end == paragraph.text().len()) {
+                return run.attrs.ruby.clone().flatten().map(|r| r.to_string());
+            }
+            at = end;
+        }
+        None
+    }
+
+    /// Puts a reading over the selected text, or over the word at the
+    /// cursor, as Phonetic Guide Text of Pages 15.4 does; none, or an
+    /// empty one, takes it away (W071).
+    pub fn set_phonetic_guide(&self, reading: Option<&str>) {
+        let (start, end) = self.selection_or_word();
+        if start == end {
+            return;
+        }
+        let reading: Option<Arc<str>> = reading
+            .map(str::trim)
+            .filter(|r| !r.is_empty())
+            .map(Arc::from);
+        let name = if reading.is_some() {
+            "Phonetic Guide Text"
+        } else {
+            "Remove Phonetic Guide Text"
+        };
+        self.format_edit(name, move |edit| {
+            let document = edit.document();
+            let from = at_spot(document, start)?;
+            let to = at_spot(document, end)?;
+            edit.set_ruby(from, to, reading)
+        });
+    }
+
     pub fn insert_bookmark(&self) {
         let (mut start, mut end) = self.selection().ordered();
         if start == end {

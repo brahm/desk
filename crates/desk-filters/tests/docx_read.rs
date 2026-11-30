@@ -497,6 +497,7 @@ fn doc_23_a_note_that_names_itself_and_a_huge_span_are_held() {
             props: w::RunProps::default(),
             content: vec![w::RunContent::FootnoteReference(id)],
             former: None,
+            ruby: None,
         })
     };
     let cell = |span, words: &str| w::Cell {
@@ -794,6 +795,7 @@ fn w170_shapes_as_word_makes_them_open() {
                     w::RunContent::Drawing(rounded),
                 ],
                 former: None,
+                ruby: None,
             }),
         ])],
         ..w::WordDocument::default()

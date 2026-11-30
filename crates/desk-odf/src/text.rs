@@ -672,6 +672,9 @@ pub struct TextProperties {
     pub outline: Option<bool>,
     /// `fo:text-shadow`.
     pub shadow: Option<TextShadow>,
+    /// `style:text-emphasis`: `none`, or a mark and its side, as
+    /// `dot above` (W071).
+    pub emphasis: Option<String>,
     /// `fo:background-color`.
     pub background: Option<Background>,
     /// `fo:hyphenate`: whether words break with hyphens at the ends of
@@ -1168,6 +1171,9 @@ pub struct Span {
     /// The name of the bookmark (`text:bookmark-start` to
     /// `text:bookmark-end`) that the span is in.
     pub bookmark: Option<String>,
+    /// The `text:ruby-text` of the `text:ruby` whose base the span is
+    /// in: its reading (W071).
+    pub ruby: Option<String>,
 }
 
 /// A field of the text, which shows a value that the program fills in.

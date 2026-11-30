@@ -371,12 +371,14 @@ fn char_attrs(source: &odf::TextDocument, t: &odf::TextProperties, size: f64) ->
         }),
         outline: t.outline,
         shadow: t.shadow.map(|s| shadow(s, t.shadow_opacity)),
+        emphasis: t.emphasis.as_deref().map(emphasis),
         ligatures,
         font_features,
         background: t.background.map(background),
         field: None,
         link: None,
         bookmark: None,
+        ruby: None,
         comments: None,
         change: None,
         formatted: None,
@@ -695,6 +697,7 @@ fn text_properties(
         tracking: a.tracking,
         outline: a.outline,
         shadow: a.shadow.map(odf_shadow),
+        emphasis: a.emphasis.map(odf_emphasis),
         shadow_opacity: a
             .shadow
             .flatten()
@@ -3529,6 +3532,9 @@ fn import_paragraph(
         if let Some(bookmark) = &span.bookmark {
             run_attrs.bookmark = Some(Some(bookmark.as_str().into()));
         }
+        if let Some(ruby) = &span.ruby {
+            run_attrs.ruby = Some(Some(ruby.as_str().into()));
+        }
         if let Some(odf::Field::Object(_)) = &span.field {
             // The object itself comes with the other objects, by the
             // identifier of its mark.
@@ -3818,6 +3824,7 @@ fn export_spans(
         let name = style(run);
         let link = run.attrs.link.clone().flatten().map(|l| l.to_string());
         let bookmark = run.attrs.bookmark.clone().flatten().map(|b| b.to_string());
+        let ruby = run.attrs.ruby.clone().flatten().map(|r| r.to_string());
         let first = spans.len();
         match &run.attrs.field {
             Some(Some(Field::PageOf { paragraph })) => {
@@ -3876,6 +3883,11 @@ fn export_spans(
         for span in &mut spans[first..] {
             span.link.clone_from(&link);
             span.bookmark.clone_from(&bookmark);
+            // A reading goes over text, not over the marks of changes
+            // and comments (W071).
+            if span.field.is_none() {
+                span.ruby.clone_from(&ruby);
+            }
         }
     }
     comments(&mut spans, offset, last);
@@ -5269,4 +5281,35 @@ fn toc_scope(source: &odf::TextDocument, scope: Option<&str>) -> TocScope {
         }
         None => TocScope::Document,
     }
+}
+
+/// An emphasis mark from `style:text-emphasis` (W071): a shape and
+/// `above` or `below`, or `none`.
+fn emphasis(value: &str) -> desk_model::Emphasis {
+    use desk_model::EmphasisMark;
+    let mut words = value.split_whitespace();
+    let mark = match words.next() {
+        Some("dot") => EmphasisMark::Dot,
+        Some("circle") => EmphasisMark::Circle,
+        Some("disc") => EmphasisMark::Disc,
+        Some("accent") => EmphasisMark::Accent,
+        _ => EmphasisMark::None,
+    };
+    desk_model::Emphasis {
+        mark,
+        below: words.next() == Some("below"),
+    }
+}
+
+/// `style:text-emphasis` of an emphasis mark (W071).
+fn odf_emphasis(emphasis: desk_model::Emphasis) -> String {
+    use desk_model::EmphasisMark;
+    let mark = match emphasis.mark {
+        EmphasisMark::None => return "none".to_owned(),
+        EmphasisMark::Dot => "dot",
+        EmphasisMark::Circle => "circle",
+        EmphasisMark::Disc => "disc",
+        EmphasisMark::Accent => "accent",
+    };
+    format!("{mark} {}", if emphasis.below { "below" } else { "above" })
 }

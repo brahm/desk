@@ -1202,6 +1202,7 @@ fn text_attrs(w: &mut Writer, t: &TextProperties) {
     if let Some(outline) = t.outline {
         w.attr("style:text-outline", if outline { "true" } else { "false" });
     }
+    w.attr_opt("style:text-emphasis", t.emphasis.as_deref());
     match t.shadow {
         Some(TextShadow::None) => {
             w.attr("fo:text-shadow", "none");
@@ -1423,9 +1424,20 @@ fn write_paragraph_in(w: &mut Writer, paragraph: &Paragraph, header_field: Optio
     let mut text = TextWriter { after_space: true };
     let mut link: Option<&str> = None;
     let mut bookmark: Option<&str> = None;
+    // The reading of the `text:ruby` open, inside the link (W071).
+    let mut ruby: Option<&str> = None;
+    let close_ruby = |w: &mut Writer, ruby: &mut Option<&str>| {
+        if let Some(reading) = ruby.take() {
+            w.end();
+            w.text_element("text:ruby-text", reading);
+            w.end();
+        }
+    };
     for span in &paragraph.spans {
-        // Bookmarks start and end outside links.
+        // Bookmarks start and end outside links, and links outside
+        // readings.
         if span.bookmark.as_deref() != bookmark {
+            close_ruby(w, &mut ruby);
             if link.take().is_some() {
                 w.end();
             }
@@ -1438,6 +1450,7 @@ fn write_paragraph_in(w: &mut Writer, paragraph: &Paragraph, header_field: Optio
             }
         }
         if span.link.as_deref() != link {
+            close_ruby(w, &mut ruby);
             if link.take().is_some() {
                 w.end();
             }
@@ -1446,6 +1459,13 @@ fn write_paragraph_in(w: &mut Writer, paragraph: &Paragraph, header_field: Optio
                     .attr("xlink:type", "simple")
                     .attr("xlink:href", href);
                 link = Some(href);
+            }
+        }
+        if span.ruby.as_deref() != ruby {
+            close_ruby(w, &mut ruby);
+            if let Some(reading) = span.ruby.as_deref() {
+                w.start("text:ruby").start("text:ruby-base");
+                ruby = Some(reading);
             }
         }
         if let Some(style) = &span.style {
@@ -1474,6 +1494,7 @@ fn write_paragraph_in(w: &mut Writer, paragraph: &Paragraph, header_field: Optio
             text.after_space = false;
         }
     }
+    close_ruby(w, &mut ruby);
     if link.is_some() {
         w.end();
     }

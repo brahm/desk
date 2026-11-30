@@ -131,6 +131,16 @@ fn text_properties(r: &w::RunProps) -> odf::TextProperties {
         small_caps: r.small_caps,
         letter_spacing: r.spacing.map(|s| twips(i64::from(s))),
         outline: r.outline,
+        emphasis: r.emphasis.as_deref().map(|e| {
+            match e {
+                "dot" => "dot above",
+                "comma" => "accent above",
+                "circle" => "circle above",
+                "underDot" => "dot below",
+                _ => "none",
+            }
+            .to_owned()
+        }),
         shadow: r.shadow.map(|s| {
             if s {
                 odf::TextShadow::Shadow {
@@ -609,6 +619,8 @@ struct Converter<'a> {
     notes: usize,
     /// Whether a note is being read, so a reference inside it is skipped.
     in_note: bool,
+    /// The reading of the run read now (W071).
+    ruby: Option<String>,
     /// The cells of the tables read so far, held under
     /// `desk_odf::MAX_DOCUMENT_CELLS` as the ODF reader holds them.
     cells: usize,
@@ -645,6 +657,7 @@ impl<'a> Converter<'a> {
             in_table: 0,
             notes: 0,
             in_note: false,
+            ruby: None,
             cells: 0,
         }
     }
@@ -1561,11 +1574,13 @@ impl<'a> Converter<'a> {
             && last.style == *style
             && last.link == link
             && last.bookmark == bookmark
+            && last.ruby == self.ruby
         {
             last.text.push_str(text);
             return;
         }
         current.spans.push(odf::Span {
+            ruby: self.ruby.clone(),
             style: style.clone(),
             text: text.to_owned(),
             field: None,
@@ -1579,6 +1594,7 @@ impl<'a> Converter<'a> {
             self.log.add(Warning::Content(Content::AcceptedChanges), 1);
         }
         let style = self.text_style(&run.props);
+        self.ruby.clone_from(&run.ruby);
         for content in &run.content {
             match content {
                 w::RunContent::Text(text) => self.push_text(pieces, text, &style, link),
@@ -1640,6 +1656,7 @@ impl<'a> Converter<'a> {
         let body = self.story(&note.content, self.margin);
         self.in_note = false;
         pieces.push(odf::Span {
+            ruby: None,
             style: style.clone(),
             text: self.notes.to_string(),
             field: Some(odf::Field::Note(Box::new(odf::Note {
@@ -1717,6 +1734,7 @@ impl<'a> Converter<'a> {
         };
         let style = shown.first().and_then(|r| self.text_style(&r.props));
         pieces.push(odf::Span {
+            ruby: None,
             style,
             text,
             field: Some(field),

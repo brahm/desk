@@ -1360,6 +1360,8 @@ impl TextSystem {
             let delta = baseline - metrics.baseline;
             let mut glyph_runs = Vec::new();
             let mut decorations = Vec::new();
+            // The runs of the line with a reading over them (W071).
+            let mut readings: Vec<Reading> = Vec::new();
             let mut end_x = place.x;
             let mut descent = None::<f32>;
             let mut carets: Vec<(usize, f32)> = Vec::new();
@@ -1541,6 +1543,43 @@ impl TextSystem {
                         },
                     });
                 }
+                // A mark over or under each character but spaces (W071).
+                if let Some(c) = format.emphasis.mark.character() {
+                    let size = run.font_size() * MARK_SCALE;
+                    let (ascent, descent, ..) = vertical_metrics(format, run.font_size(), m);
+                    let y = if format.emphasis.below {
+                        baseline + descent + size * 0.9
+                    } else {
+                        baseline - ascent + size * 0.1
+                    };
+                    let centers = spans.iter().filter_map(|span| {
+                        let text = source.get(span.range.clone())?;
+                        if text.chars().all(|c| c.is_whitespace() || c.is_control()) {
+                            return None;
+                        }
+                        let left = span.x + moved(span.range.start);
+                        let right = span.right + moved(span.range.end);
+                        Some((left + right) / 2.0)
+                    });
+                    if let Some(marks) =
+                        mark_run(run.font(), size, c, centers, y, format_index, format)
+                    {
+                        glyph_runs.push(marks);
+                    }
+                }
+                if let Some(ruby) = &format.ruby {
+                    let (ascent, ..) = vertical_metrics(format, run.font_size(), m);
+                    readings.push(Reading {
+                        text: ruby.clone(),
+                        range: text.to_model(range.start)..text.to_model(range.end),
+                        x0,
+                        x1,
+                        top: baseline - ascent,
+                        font: run.font().clone(),
+                        size: run.font_size() * RUBY_SCALE,
+                        format: format_index,
+                    });
+                }
                 let (run_text, clusters) = run_text(
                     source,
                     run,
@@ -1565,6 +1604,14 @@ impl TextSystem {
                     fill: format.fill.clone(),
                     fill_page: format.fill_page,
                 });
+            }
+            for reading in join_readings(readings) {
+                let format = &text.formats()[reading.format as usize];
+                let center = (reading.x0 + reading.x1) / 2.0;
+                let y = reading.top - reading.size * 0.2;
+                if let Some(run) = reading_run(&reading, center, y, format) {
+                    glyph_runs.push(run);
+                }
             }
             for (place, font, size, format_index) in leaders {
                 let format = &text.formats()[format_index as usize];
@@ -2309,9 +2356,10 @@ fn run_box(format: &CharFormat, size: f32, metrics: &parley::FontMetrics) -> Run
         LeadingPlace::Around => ascent + (leading / 2.0).floor(),
     };
     let raise = (format.baseline_shift.to_pt() as f32).round();
+    let (above, below) = annotation_room(format, size);
     RunBox {
-        over: over + raise,
-        under: ascent + descent + leading - over - raise,
+        over: over + raise + above,
+        under: ascent + descent + leading - over - raise + below,
         leading,
         fixed: match place {
             LeadingPlace::Above => 0.0,
@@ -2421,6 +2469,145 @@ fn hyphen_glyph(font: &FontData, size: f32) -> Option<(u32, f32)> {
 }
 
 /// The glyph of a character in a font and its advance at a size.
+/// How large an emphasis mark is beside its text (W071).
+const MARK_SCALE: f32 = 0.5;
+
+/// How large a reading is beside the text under it (W071).
+const RUBY_SCALE: f32 = 0.5;
+
+/// The room above a run for its reading, and above or below it for its
+/// marks, which the line grows by (W071).
+fn annotation_room(format: &CharFormat, size: f32) -> (f32, f32) {
+    let mut above = 0.0;
+    let mut below = 0.0;
+    if format.ruby.is_some() {
+        above += (size * RUBY_SCALE * 1.2).round();
+    }
+    if format.emphasis.is_some() {
+        let room = (size * MARK_SCALE * 0.6).round();
+        if format.emphasis.below {
+            below += room;
+        } else {
+            above += room;
+        }
+    }
+    (above, below)
+}
+
+/// A run with a reading over it, on a line (W071).
+struct Reading {
+    text: Arc<str>,
+    range: Range<usize>,
+    x0: f32,
+    x1: f32,
+    top: f32,
+    font: FontData,
+    size: f32,
+    format: u32,
+}
+
+/// The runs of a line with a reading, those next to each other with the
+/// same reading joined: it goes over all of them (W071).
+fn join_readings(mut readings: Vec<Reading>) -> Vec<Reading> {
+    readings.sort_by_key(|r| r.range.start);
+    let mut out: Vec<Reading> = Vec::with_capacity(readings.len());
+    for reading in readings {
+        match out.last_mut() {
+            Some(last) if last.text == reading.text && last.range.end == reading.range.start => {
+                last.range.end = reading.range.end;
+                last.x0 = last.x0.min(reading.x0);
+                last.x1 = last.x1.max(reading.x1);
+                last.top = last.top.min(reading.top);
+            }
+            _ => out.push(reading),
+        }
+    }
+    out
+}
+
+/// The glyphs of a reading, centered on `center` with their baseline at
+/// `y`, in the font of the text under it; the characters the font lacks
+/// are left out.
+fn reading_run(reading: &Reading, center: f32, y: f32, format: &CharFormat) -> Option<GlyphRun> {
+    let glyphs: Vec<(char, u32, f32)> = reading
+        .text
+        .chars()
+        .filter_map(|c| char_glyph(&reading.font, reading.size, c).map(|(id, a)| (c, id, a)))
+        .collect();
+    if glyphs.is_empty() {
+        return None;
+    }
+    let width: f32 = glyphs.iter().map(|g| g.2).sum();
+    let start = center - width / 2.0;
+    let mut x = start;
+    let mut text = String::new();
+    let mut clusters = Vec::with_capacity(glyphs.len());
+    let mut placed = Vec::with_capacity(glyphs.len());
+    for (c, id, advance) in glyphs {
+        text.push(c);
+        clusters.push((c.len_utf8() as u32, 1));
+        placed.push(Glyph { id, x, y });
+        x += advance;
+    }
+    Some(GlyphRun {
+        font: reading.font.clone(),
+        size: reading.size,
+        format: reading.format,
+        color: format.color,
+        text,
+        clusters,
+        glyphs: placed,
+        x: start,
+        advance: width,
+        baseline: y,
+        outline: format.outline,
+        shadow: format.shadow,
+        background: None,
+        fill: format.fill.clone(),
+        fill_page: format.fill_page,
+    })
+}
+
+/// The emphasis marks of a run: the character `c` centered on each of
+/// `centers`, with its baseline at `y` (W071).
+fn mark_run(
+    font: &FontData,
+    size: f32,
+    c: char,
+    centers: impl Iterator<Item = f32>,
+    y: f32,
+    index: u32,
+    format: &CharFormat,
+) -> Option<GlyphRun> {
+    let (id, advance) = char_glyph(font, size, c)?;
+    let glyphs: Vec<Glyph> = centers
+        .map(|center| Glyph {
+            id,
+            x: center - advance / 2.0,
+            y,
+        })
+        .collect();
+    let first = glyphs.first()?.x;
+    let last = glyphs.last()?.x;
+    Some(GlyphRun {
+        font: font.clone(),
+        size,
+        format: index,
+        color: format.color,
+        text: std::iter::repeat_n(c, glyphs.len()).collect(),
+        clusters: vec![(c.len_utf8() as u32, 1); glyphs.len()],
+        x: first.min(last),
+        advance: (last - first).abs() + advance,
+        glyphs,
+        baseline: y,
+        outline: format.outline,
+        shadow: format.shadow,
+        background: None,
+        fill: format.fill.clone(),
+        fill_page: format.fill_page,
+    })
+}
+
 fn char_glyph(font: &FontData, size: f32, c: char) -> Option<(u32, f32)> {
     use skrifa::MetadataProvider;
     use skrifa::instance::{LocationRef, Size};

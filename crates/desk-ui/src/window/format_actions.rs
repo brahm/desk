@@ -11,13 +11,14 @@
 
 use std::rc::Rc;
 
+use adw::prelude::*;
 use desk_model::{Anchor, LineSpacing, ObjectShadow, ParaAttrs, Wrap};
-use gtk::prelude::*;
 use gtk::{gio, glib};
 
 use super::DocumentWindow;
 use crate::editing::{Format, ObjectInfo, TextEditor};
 use crate::formatting;
+use crate::tr;
 
 /// The formatting actions, which need a document.
 pub(super) const FORMAT_BAR_ACTIONS: [&str; 17] = [
@@ -83,6 +84,7 @@ fn spacing_name(spacing: LineSpacing) -> String {
 
 impl DocumentWindow {
     pub(super) fn add_text_format_actions(self: &Rc<Self>) {
+        self.add_phonetic_guide_actions();
         // A stateful action whose state follows the selection, and whose
         // change runs `apply` with the editor.
         fn stateful(
@@ -403,6 +405,52 @@ impl DocumentWindow {
             }
         });
         dialog.present(Some(&self.window()));
+    }
+}
+
+impl DocumentWindow {
+    /// Format > Phonetic Guide Text… and Remove Phonetic Guide Text of
+    /// Pages 15.4: the reading over the selected text, or the word at the
+    /// cursor, asked for in a dialog (W071).
+    fn add_phonetic_guide_actions(self: &Rc<Self>) {
+        let action = gio::SimpleAction::new("phonetic-guide", None);
+        let weak = Rc::downgrade(self);
+        action.connect_activate(move |_, _| {
+            let Some(this) = weak.upgrade() else { return };
+            let Some(editor) = this.editor() else { return };
+            let dialog = adw::AlertDialog::new(Some(&tr("Phonetic Guide Text")), None);
+            let entry = gtk::Entry::builder()
+                .text(editor.phonetic_guide().unwrap_or_default())
+                .activates_default(true)
+                .build();
+            formatting::labelled(&entry, &tr("Reading"));
+            dialog.set_extra_child(Some(&entry));
+            dialog.add_response("cancel", &tr("_Cancel"));
+            dialog.add_response("done", &tr("_Apply"));
+            dialog.set_response_appearance("done", adw::ResponseAppearance::Suggested);
+            dialog.set_default_response(Some("done"));
+            dialog.set_close_response("cancel");
+            let field = entry.clone();
+            dialog.choose(
+                Some(&this.window()),
+                gio::Cancellable::NONE,
+                move |response| {
+                    if response == "done" {
+                        editor.set_phonetic_guide(Some(&field.text()));
+                    }
+                },
+            );
+            entry.grab_focus();
+        });
+        self.actions.add_action(&action);
+        let action = gio::SimpleAction::new("remove-phonetic-guide", None);
+        let weak = Rc::downgrade(self);
+        action.connect_activate(move |_, _| {
+            if let Some(editor) = weak.upgrade().and_then(|this| this.editor()) {
+                editor.set_phonetic_guide(None);
+            }
+        });
+        self.actions.add_action(&action);
     }
 }
 

@@ -439,6 +439,7 @@ impl Reader {
             }),
             outline: e.attr(STYLE, "text-outline").map(|v| v == "true"),
             shadow: e.attr(FO, "text-shadow").and_then(text_shadow),
+            emphasis: e.attr(STYLE, "text-emphasis").map(str::to_owned),
             background: e.attr(FO, "background-color").and_then(background),
             hyphenate: e.attr(FO, "hyphenate").map(|v| v == "true"),
             hidden: e.attr(TEXT, "display") == Some("none"),
@@ -1423,6 +1424,8 @@ struct SpanBuilder {
     /// The link and the bookmark that the text read now is in.
     link: Option<String>,
     bookmark: Option<String>,
+    /// The reading of the `text:ruby` read now (W071).
+    ruby: Option<String>,
     /// The bookmarks of one point met.
     marks: Vec<String>,
     /// The drawing objects met.
@@ -1439,7 +1442,8 @@ impl SpanBuilder {
                 if last.style.as_deref() == style
                     && last.field.is_none()
                     && last.link == self.link
-                    && last.bookmark == self.bookmark =>
+                    && last.bookmark == self.bookmark
+                    && last.ruby == self.ruby =>
             {
                 last.text.push_str(text);
             }
@@ -1449,6 +1453,7 @@ impl SpanBuilder {
                 field: None,
                 link: self.link.clone(),
                 bookmark: self.bookmark.clone(),
+                ruby: self.ruby.clone(),
             }),
         }
     }
@@ -1461,6 +1466,7 @@ impl SpanBuilder {
             field: Some(field),
             link: self.link.clone(),
             bookmark: self.bookmark.clone(),
+            ruby: self.ruby.clone(),
         });
         self.collapse = false;
     }
@@ -1488,6 +1494,7 @@ impl SpanBuilder {
             field: Some(Field::Note(Box::new(note))),
             link: self.link.clone(),
             bookmark: self.bookmark.clone(),
+            ruby: self.ruby.clone(),
         });
         self.collapse = false;
     }
@@ -1500,6 +1507,7 @@ impl SpanBuilder {
             field: Some(Field::Annotation(Box::new(annotation))),
             link: self.link.clone(),
             bookmark: self.bookmark.clone(),
+            ruby: self.ruby.clone(),
             ..Span::default()
         });
     }
@@ -1591,6 +1599,19 @@ impl SpanBuilder {
                     return self.field(style, e, field);
                 }
                 "note" => return self.note(style, e),
+                "ruby" => {
+                    // The text of its base, with its reading (W071).
+                    let reading = e
+                        .child(TEXT, "ruby-text")
+                        .map(Element::text)
+                        .filter(|t| !t.is_empty());
+                    if let Some(base) = e.child(TEXT, "ruby-base") {
+                        let outer = std::mem::replace(&mut self.ruby, reading);
+                        self.content(base, style);
+                        self.ruby = outer;
+                    }
+                    return;
+                }
                 "a" => {
                     let outer = self.link.take();
                     self.link = e.attr(XLINK, "href").map(str::to_owned);
@@ -1629,6 +1650,7 @@ impl SpanBuilder {
                         field: Some(field),
                         link: self.link.clone(),
                         bookmark: self.bookmark.clone(),
+                        ruby: self.ruby.clone(),
                         ..Span::default()
                     });
                     return;
@@ -1652,6 +1674,7 @@ impl SpanBuilder {
                         field: Some(Field::Object(Box::new(object))),
                         link: self.link.clone(),
                         bookmark: self.bookmark.clone(),
+                        ruby: self.ruby.clone(),
                     });
                     self.collapse = false;
                 }
@@ -1670,6 +1693,7 @@ impl SpanBuilder {
                 }),
                 link: self.link.clone(),
                 bookmark: self.bookmark.clone(),
+                ruby: self.ruby.clone(),
                 ..Span::default()
             });
             return;
@@ -1743,6 +1767,7 @@ pub(crate) fn paragraph(e: &Element) -> Paragraph {
         collapse: true,
         link: None,
         bookmark: None,
+        ruby: None,
         marks: Vec::new(),
         frames: Vec::new(),
     };

@@ -4125,6 +4125,13 @@ paragraph, and objects on a second page.
   keeps it as the writing mode of the table, Word as `w:bidiVisual`,
   EPUB as `dir`. B-041 stays open until the Mac session of step 12
   checks merged cells against Reverse Table Direction.
+- *The phonetic guide and emphasis marks (step 5a):* Format > Phonetic
+  Guide Text… puts a typed reading over the text, drawn at half its
+  size, and Emphasis Marks in the Format pane puts a dot, a sesame or a
+  circle over each character. ODF, Word and EPUB keep both. Pages
+  proposes readings from a dictionary of macOS that GNOME lacks, so in
+  Desk the reading is typed. Step 5 was split: vertical text, which
+  turns the line of the layout, is step 5b.
 
 ## Decisions, with their reasons and consequences
 

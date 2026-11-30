@@ -134,9 +134,9 @@ pub use error::ModelError;
 pub use find::{Found, Query};
 pub use format::{
     Alignment, Baseline, BorderSides, BorderStyle, Brush, Capitalization, CharAttrs, CharFormat,
-    DEFAULT_TAB_INTERVAL, Direction, DropCap, DropCapShape, FontFeature, FontFeatures, FontWeight,
-    Language, Ligatures, LineColor, LineSpacing, LineStyle, ParaAttrs, ParaBorder, ParaFormat,
-    Shadow, TabAlignment, TabLeader, TabStop, TabStops,
+    DEFAULT_TAB_INTERVAL, Direction, DropCap, DropCapShape, Emphasis, EmphasisMark, FontFeature,
+    FontFeatures, FontWeight, Language, Ligatures, LineColor, LineSpacing, LineStyle, ParaAttrs,
+    ParaBorder, ParaFormat, Shadow, TabAlignment, TabLeader, TabStop, TabStops,
 };
 pub use header::{
     DateWriter, FIELD_CHARACTER, Field, HeadersFooters, MarginField, MarginKind, MarginPages,
