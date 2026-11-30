@@ -126,17 +126,24 @@ impl DocumentWindow {
                             &tr("A file named {name} is already in the folder.")
                                 .replace("{name}", &display_name(&new)),
                         ),
-                        Some(new) => match crate::versions::Store::for_document(&path)
-                            .renaming(&path, &new)
-                        {
-                            Ok(()) => {
-                                popover.popdown();
-                                this.renamed_to(&new);
+                        Some(new) => {
+                            // A write of the file on another thread ends
+                            // first, and one that has not started is not
+                            // made under the old name (B-058).
+                            let file = this.writes.overtake();
+                            let moved =
+                                crate::versions::Store::for_document(&path).renaming(&path, &new);
+                            drop(file);
+                            match moved {
+                                Ok(()) => {
+                                    popover.popdown();
+                                    this.renamed_to(&new);
+                                }
+                                Err(error) => {
+                                    this.alert(&tr("Cannot Rename"), &error.to_string());
+                                }
                             }
-                            Err(error) => {
-                                this.alert(&tr("Cannot Rename"), &error.to_string());
-                            }
-                        },
+                        }
                         None => this.window().error_bell(),
                     },
                     None => this.window().error_bell(),
