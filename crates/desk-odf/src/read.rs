@@ -17,7 +17,7 @@ use crate::text::{
     MasterPage, Meta, Note, NotesConfiguration, PageLayout, Paragraph, ParagraphProperties,
     Properties, SectionStart, SectionStyle, Span, Style, StyleShortcut, TabStop, TabType,
     TextAlign, TextDocument, TextPosition, TextProperties, TextSettings, TextShadow, TextTransform,
-    TocLevel,
+    TocLevel, WritingMode,
 };
 use crate::units::{Color, Length, parse_percent};
 use crate::xml::{self, Element, Node};
@@ -623,6 +623,7 @@ fn paragraph_properties(e: &Element) -> ParagraphProperties {
             "justify" => Some(TextAlign::Justify),
             _ => None,
         }),
+        writing_mode: e.attr(STYLE, "writing-mode").and_then(WritingMode::parse),
         line_height: e.attr(FO, "line-height").and_then(|h| {
             if h == "normal" {
                 Some(LineHeight::Normal)

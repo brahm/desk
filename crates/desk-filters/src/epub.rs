@@ -287,6 +287,10 @@ fn style_char_css(format: &CharFormat) -> String {
 /// The CSS of a paragraph style.
 fn para_css(format: &desk_model::ParaFormat) -> String {
     let mut css = String::new();
+    // The direction of the paragraph (W071).
+    if format.direction.is_rtl() {
+        css.push_str("direction:rtl;");
+    }
     css.push_str(match format.alignment {
         Alignment::Left | Alignment::Auto => "text-align:left;",
         Alignment::Center => "text-align:center;",

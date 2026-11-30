@@ -384,6 +384,7 @@ fn para_props(x: &mut Xml, p: &ParaProps, mark: Option<&Paragraph>, part: &mut P
         body.close("w:tabs");
     }
     on(&mut body, "w:suppressAutoHyphens", p.suppress_hyphens);
+    on(&mut body, "w:bidi", p.bidi);
     let mut spacing: Vec<(&str, String)> = Vec::new();
     if let Some(before) = p.space_before {
         spacing.push(("w:before", before.to_string()));

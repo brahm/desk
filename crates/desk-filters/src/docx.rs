@@ -19,11 +19,11 @@ use std::collections::{HashMap, HashSet};
 
 use desk_model::{
     Alignment, Anchor, Baseline, BorderSides, BorderStyle, Capitalization, ChangeKind, CharAttrs,
-    CharFormat, Document, Field, FontWeight, LabelFollow, Length, LineColor, LineSpacing,
-    LineStyle, ListLabel, ListLevel, MarginField, MarginKind, MarginPages, MarginPlace, NodeId,
-    NoteFormat, NoteKind, NoteNumbering, NumberFormat, ObjectKind, ParaAttrs, ParaFormat,
-    Paragraph, PictureFormat, Rgba, Run, SectionStart, Start, Style, StyleId, TabAlignment,
-    TabLeader, Wrap,
+    CharFormat, Direction, Document, Field, FontWeight, LabelFollow, Length, LineColor,
+    LineSpacing, LineStyle, ListLabel, ListLevel, MarginField, MarginKind, MarginPages,
+    MarginPlace, NodeId, NoteFormat, NoteKind, NoteNumbering, NumberFormat, ObjectKind, ParaAttrs,
+    ParaFormat, Paragraph, PictureFormat, Rgba, Run, SectionStart, Start, Style, StyleId,
+    TabAlignment, TabLeader, Wrap,
 };
 use desk_ooxml as w;
 
@@ -258,15 +258,24 @@ fn para_props(attrs: &ParaAttrs, size: f64) -> w::ParaProps {
             right: line.filter(|_| sides == BorderSides::Box),
         }
     });
+    // Word reads left and right as the start and the end of a paragraph
+    // from right to left, its indents as its alignment (W071).
+    let rtl = attrs.direction.is_some_and(Direction::is_rtl);
+    let (start, end) = if rtl {
+        (attrs.right_indent, attrs.left_indent)
+    } else {
+        (attrs.left_indent, attrs.right_indent)
+    };
     w::ParaProps {
         style: None,
         numbering: None,
-        alignment: attrs.alignment.map(|a| match a {
+        alignment: attrs.alignment.map(|a| match a.mirrored_if(rtl) {
             Alignment::Left | Alignment::Auto => w::Justification::Left,
             Alignment::Center => w::Justification::Center,
             Alignment::Right => w::Justification::Right,
             Alignment::Justify => w::Justification::Both,
         }),
+        bidi: attrs.direction.map(Direction::is_rtl),
         space_before: attrs.space_before.map(utwips),
         space_after: attrs.space_after.map(utwips),
         line: attrs.line_spacing.map(|l| match l {
@@ -279,8 +288,8 @@ fn para_props(attrs: &ParaAttrs, size: f64) -> w::ParaProps {
                 w::LineSpacing::AtLeast(utwips(Length::from_pt(size * 1.2) + l))
             }
         }),
-        left: attrs.left_indent.map(twips),
-        right: attrs.right_indent.map(twips),
+        left: start.map(twips),
+        right: end.map(twips),
         first_line: attrs.first_line_indent.map(twips),
         keep_next: attrs.keep_with_next,
         keep_lines: attrs.keep_lines_together,

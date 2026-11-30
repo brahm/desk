@@ -9,8 +9,8 @@ use std::io::{Cursor, Write};
 
 use desk_filters::{DocxExtras, read_docx, read_docx_logged, read_odt, write_docx};
 use desk_model::{
-    Alignment, ChangeKind, Document, Field, FontWeight, Frame, MarginKind, MarginPages,
-    MarginPlace, Object, ObjectKind, Picture, Position, Start,
+    Alignment, ChangeKind, Direction, Document, Field, FontWeight, Frame, Length, MarginKind,
+    MarginPages, MarginPlace, Object, ObjectKind, Picture, Position, Start,
 };
 use desk_ooxml as w;
 
@@ -842,4 +842,57 @@ fn w170_shapes_as_word_makes_them_open() {
             .iter()
             .any(|o| matches!(o.kind, ObjectKind::Shape(desk_model::Shape::Rectangle)))
     );
+}
+
+#[test]
+fn w071_paragraphs_from_right_to_left_are_kept() {
+    // A paragraph from right to left that starts at its start, on the
+    // right, with its first line indented on the right and a left indent.
+    let content = format!(
+        r#"{HEAD}<text:p>left to right</text:p>{TAIL}"#
+    )
+    .replace(
+        "</office:automatic-styles>",
+        r#"<style:style style:name="R" style:family="paragraph"><style:paragraph-properties style:writing-mode="rl-tb" fo:text-align="start" fo:margin-left="0.5in" fo:text-indent="0.25in"/></style:style></office:automatic-styles>"#,
+    )
+    .replace(
+        "<text:p>left to right</text:p>",
+        "<text:p>left to right</text:p><text:p text:style-name=\"R\">\u{5e9}\u{5dc}\u{5d5}\u{5dd}</text:p>",
+    );
+    let check = |document: &Document, from: &str| {
+        let styles = document.styles();
+        let resolved = |index: usize| {
+            let p = document.body().get(index).unwrap();
+            styles.resolve_paragraph(p.style(), p.attrs())
+        };
+        let (ltr, rtl) = (resolved(0), resolved(1));
+        assert_eq!(ltr.direction, Direction::LeftToRight, "{from}");
+        assert_eq!(rtl.direction, Direction::RightToLeft, "{from}");
+        assert_eq!(rtl.alignment, Alignment::Right, "{from}");
+        assert_eq!(rtl.left_indent, Length::from_pt(36.0), "{from}");
+        assert_eq!(rtl.first_line_indent, Length::from_pt(18.0), "{from}");
+    };
+    let document = read_odt(&odt(&content)).unwrap();
+    check(&document, "ODF");
+    check(
+        &read_odt(&desk_filters::write_odt(&document).unwrap()).unwrap(),
+        "ODF again",
+    );
+
+    // Word reads left as the start of the paragraph, on the right, for its
+    // alignment and its indents.
+    let docx = write_docx(&document, &DocxExtras::default()).unwrap();
+    let mut xml = String::new();
+    {
+        use std::io::Read;
+        let mut zip = zip::ZipArchive::new(Cursor::new(&docx)).unwrap();
+        zip.by_name("word/document.xml")
+            .unwrap()
+            .read_to_string(&mut xml)
+            .unwrap();
+    }
+    assert!(xml.contains("<w:bidi/>"), "{xml}");
+    assert!(xml.contains("<w:jc w:val=\"left\"/>"), "{xml}");
+    assert!(xml.contains("w:right=\"720\""), "{xml}");
+    check(&again(&document), "Word");
 }

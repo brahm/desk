@@ -784,6 +784,47 @@ pub enum TextTransform {
     Capitalize,
 }
 
+/// `style:writing-mode`: the direction of the lines and of the text in
+/// them.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum WritingMode {
+    /// `lr-tb` or `lr`: from left to right, lines from top to bottom.
+    LrTb,
+    /// `rl-tb` or `rl`: from right to left, lines from top to bottom.
+    RlTb,
+    /// `tb-rl` or `tb`: from top to bottom, lines from right to left.
+    TbRl,
+    /// `tb-lr`: from top to bottom, lines from left to right.
+    TbLr,
+    /// `page`: that of the page.
+    Page,
+}
+
+impl WritingMode {
+    /// The mode named by the value of the attribute.
+    pub fn parse(value: &str) -> Option<Self> {
+        match value.trim() {
+            "lr-tb" | "lr" => Some(Self::LrTb),
+            "rl-tb" | "rl" => Some(Self::RlTb),
+            "tb-rl" | "tb" => Some(Self::TbRl),
+            "tb-lr" => Some(Self::TbLr),
+            "page" => Some(Self::Page),
+            _ => None,
+        }
+    }
+
+    /// The value of the attribute.
+    pub fn name(self) -> &'static str {
+        match self {
+            Self::LrTb => "lr-tb",
+            Self::RlTb => "rl-tb",
+            Self::TbRl => "tb-rl",
+            Self::TbLr => "tb-lr",
+            Self::Page => "page",
+        }
+    }
+}
+
 /// `fo:text-align`.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum TextAlign {
@@ -828,6 +869,8 @@ pub enum Break {
 pub struct ParagraphProperties {
     /// `fo:text-align`.
     pub align: Option<TextAlign>,
+    /// `style:writing-mode`.
+    pub writing_mode: Option<WritingMode>,
     /// `fo:line-height`.
     pub line_height: Option<LineHeight>,
     /// `style:line-height-at-least`.

@@ -198,17 +198,34 @@ fn border(b: Option<w::Border>) -> Option<odf::Border> {
 /// The paragraph and text properties of ODF for the formatting of a
 /// paragraph of Word.
 fn paragraph_properties(p: &w::ParaProps) -> odf::Properties {
+    // Left and right are the start and the end of a paragraph from right
+    // to left, for its alignment and its indents (W071).
+    let rtl = p.bidi == Some(true);
+    let (left, right) = if rtl {
+        (p.right, p.left)
+    } else {
+        (p.left, p.right)
+    };
     let mut out = odf::ParagraphProperties {
         align: p.alignment.map(|a| match a {
+            w::Justification::Left if rtl => odf::TextAlign::Right,
+            w::Justification::Right if rtl => odf::TextAlign::Left,
             w::Justification::Left => odf::TextAlign::Left,
             w::Justification::Center => odf::TextAlign::Center,
             w::Justification::Right => odf::TextAlign::Right,
             w::Justification::Both => odf::TextAlign::Justify,
         }),
+        writing_mode: p.bidi.map(|bidi| {
+            if bidi {
+                odf::WritingMode::RlTb
+            } else {
+                odf::WritingMode::LrTb
+            }
+        }),
         margin_top: p.space_before.map(|s| twips(i64::from(s))),
         margin_bottom: p.space_after.map(|s| twips(i64::from(s))),
-        margin_left: p.left.map(|l| twips(i64::from(l))),
-        margin_right: p.right.map(|r| twips(i64::from(r))),
+        margin_left: left.map(|l| twips(i64::from(l))),
+        margin_right: right.map(|r| twips(i64::from(r))),
         text_indent: p.first_line.map(|f| twips(i64::from(f))),
         keep_with_next: p.keep_next,
         keep_together: p.keep_lines,

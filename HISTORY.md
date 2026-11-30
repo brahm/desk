@@ -13,6 +13,9 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
   screen reader, Help, the translation into 47 languages, and what W5
   and the review left (#333).
 * Changed: Writer finish (W6) is the phase in progress (#333).
+* Added: Paragraphs from right to left in Desk Writer: a Right to Left
+  button beside the alignments, kept in ODF, Word, HTML and EPUB; the
+  paragraph, not its first word, sets its direction (#335).
 
 * Added: The plan of phase W5 of Desk Writer, its files: opening Word
   and current Pages documents and LibreOffice ODT in full, exporting

@@ -198,10 +198,21 @@ impl ObjectTextGroups {
             button.set_action_target_value(Some(&target.to_variant()));
             alignments.append(&button);
         }
+        // The direction of the paragraph, beside the alignments as in
+        // Pages 15.4, and always there, as GNOME shows it (W071, D-022).
+        let direction = gtk::ToggleButton::builder()
+            .icon_name("format-text-direction-rtl-symbolic")
+            .tooltip_text(tr("Right to Left"))
+            .margin_start(6)
+            .valign(gtk::Align::Center)
+            .build();
+        labelled(&direction, &tr("Right to Left"));
+        direction.set_action_name(Some("win.text-direction"));
         let horizontal = compact::ActionRow::builder()
             .title(tr("Horizontal"))
             .build();
         horizontal.add_suffix(&alignments);
+        horizontal.add_suffix(&direction);
         alignment.add(&horizontal);
         let names: Vec<String> = crate::format_pane::LISTS
             .iter()

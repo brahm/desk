@@ -9,8 +9,8 @@ use desk_model::FontWeight;
 use std::sync::Arc;
 
 use desk_model::{
-    Alignment, Baseline, Capitalization, CharFormat, LINE_BREAK, Length, LineColor, LineSpacing,
-    LineStyle, NO_BREAK_SPACE, ParaFormat, Rgba, TextSettings,
+    Alignment, Baseline, Capitalization, CharFormat, Direction, LINE_BREAK, Length, LineColor,
+    LineSpacing, LineStyle, NO_BREAK_SPACE, ParaFormat, Rgba, TextSettings,
 };
 use desk_text::{
     Column, LineSpace, ParagraphLayout, ParagraphText, SCRIPT_SCALE, SOFT_HYPHEN, TextSystem,
@@ -1794,4 +1794,44 @@ fn rev_04_deleted_text_that_does_not_show_takes_no_room() {
     assert_eq!(line.range, 0..6);
     assert!((line.caret_x(2) - line.caret_x(4)).abs() < 0.01);
     assert!(line.caret_x(5) > line.caret_x(4));
+}
+
+#[test]
+fn w071_paragraph_direction() {
+    let mut system = TextSystem::new();
+    // From right to left, the first-line indent is on the right, and the
+    // left and right indents stay on their sides.
+    let rtl = ParaFormat {
+        direction: Direction::RightToLeft,
+        alignment: Alignment::Right,
+        left_indent: Length::from_points(20),
+        first_line_indent: Length::from_points(15),
+        right_indent: Length::from_points(30),
+        ..ParaFormat::default()
+    };
+    let layout = plain(&mut system, rtl.clone(), TEXT);
+    assert!(layout.lines.len() > 2);
+    assert_eq!(layout.lines[0].x, 20.0);
+    assert_eq!(layout.lines[0].width, 135.0);
+    for line in &layout.lines[1..] {
+        assert_eq!(line.x, 20.0);
+        assert_eq!(line.width, 150.0);
+    }
+
+    // The direction of the paragraph, not its first word, orders the
+    // runs: a Hebrew word then an English one reads from the left from
+    // left to right, and from the right from right to left.
+    let mixed = "\u{5e9}\u{5dc}\u{5d5}\u{5dd} world";
+    let x_of = |layout: &ParagraphLayout, hebrew: bool| {
+        layout.lines[0]
+            .runs
+            .iter()
+            .find(|r| r.text.chars().any(|c| ('\u{5d0}'..='\u{5ea}').contains(&c)) == hebrew)
+            .map(|r| r.x)
+            .unwrap()
+    };
+    let ltr = plain(&mut system, ParaFormat::default(), mixed);
+    assert!(x_of(&ltr, true) < x_of(&ltr, false));
+    let rtl = plain(&mut system, rtl, mixed);
+    assert!(x_of(&rtl, true) > x_of(&rtl, false));
 }

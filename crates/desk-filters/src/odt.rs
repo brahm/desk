@@ -15,7 +15,7 @@ use std::sync::Arc;
 
 use desk_model::{
     Alignment, Baseline, BorderSides, BorderStyle, Capitalization, CharAttrs, CharFormat,
-    CharacterStyle, ChartStyle, DEFAULT_TAB_INTERVAL, Document, DropCap, DropCapShape,
+    CharacterStyle, ChartStyle, DEFAULT_TAB_INTERVAL, Direction, Document, DropCap, DropCapShape,
     DropCapStyle, Fill, FontFeature, FontFeatures, FontWeight, ImageFill, LINE_BREAK, LIST_LEVELS,
     LabelFollow, Language, Length, Ligatures, LineColor, LineSpacing, LineStyle, ListLabel,
     ListLevel, ListStyle, Metadata, ModelError, NumberFormat, Op, PageSetup, ParaAttrs, ParaBorder,
@@ -731,14 +731,26 @@ fn para_attrs(p: &odf::ParagraphProperties, t: &odf::TextProperties) -> ParaAttr
         (None, None) => None,
         (widows, orphans) => Some(widows.unwrap_or(0) >= 2 || orphans.unwrap_or(0) >= 2),
     };
+    // The direction of the paragraph (W071); the vertical modes belong to
+    // the page, not to a paragraph of Desk.
+    let direction = p.writing_mode.and_then(|mode| match mode {
+        odf::WritingMode::LrTb => Some(Direction::LeftToRight),
+        odf::WritingMode::RlTb => Some(Direction::RightToLeft),
+        _ => None,
+    });
+    // Start and end are on the right and the left from right to left.
+    let rtl = direction.is_some_and(Direction::is_rtl);
     ParaAttrs {
         hyphenate: t.desk_hyphenate.or(t.hyphenate),
         alignment: p.align.map(|a| match a {
+            odf::TextAlign::Start if rtl => Alignment::Right,
+            odf::TextAlign::End if rtl => Alignment::Left,
             odf::TextAlign::Start | odf::TextAlign::Left => Alignment::Left,
             odf::TextAlign::Center => Alignment::Center,
             odf::TextAlign::End | odf::TextAlign::Right => Alignment::Right,
             odf::TextAlign::Justify => Alignment::Justify,
         }),
+        direction,
         line_spacing,
         space_before: p.margin_top.map(length),
         space_after: p.margin_bottom.map(length),
@@ -964,12 +976,20 @@ fn tabs_move_at(attrs: &ParaAttrs, resolved: &ParaFormat) -> bool {
 }
 
 fn paragraph_properties(a: &ParaAttrs) -> odf::ParagraphProperties {
+    // From right to left, the start is on the right (W071).
+    let rtl = a.direction.is_some_and(Direction::is_rtl);
     let mut p = odf::ParagraphProperties {
-        align: a.alignment.map(|a| match a {
+        align: a.alignment.map(|align| match align {
+            Alignment::Left | Alignment::Auto if rtl => odf::TextAlign::End,
+            Alignment::Right if rtl => odf::TextAlign::Start,
             Alignment::Left | Alignment::Auto => odf::TextAlign::Start,
             Alignment::Center => odf::TextAlign::Center,
             Alignment::Right => odf::TextAlign::End,
             Alignment::Justify => odf::TextAlign::Justify,
+        }),
+        writing_mode: a.direction.map(|d| match d {
+            Direction::LeftToRight => odf::WritingMode::LrTb,
+            Direction::RightToLeft => odf::WritingMode::RlTb,
         }),
         margin_top: a.space_before.map(odf_length),
         margin_bottom: a.space_after.map(odf_length),

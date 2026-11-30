@@ -494,6 +494,9 @@ fn para_attrs(properties: &Properties) -> ParaAttrs {
             3 => Alignment::Justify,
             _ => Alignment::Left,
         }),
+        // The field of the direction is read once a document saved by
+        // Pages 15.4 shows it (step 9 of W6).
+        direction: None,
         line_spacing: match properties.get("lineSpacing") {
             Some(Value::LineSpacing { mode, amount }) if amount.is_finite() => Some(match mode {
                 LineSpacingMode::Minimum => LineSpacing::AtLeast(Length::from_pt(*amount)),

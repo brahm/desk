@@ -902,6 +902,9 @@ fn paragraph_attrs(w: &mut Writer, p: &ParagraphProperties) {
             },
         );
     }
+    if let Some(mode) = p.writing_mode {
+        w.attr("style:writing-mode", mode.name());
+    }
     match p.line_height {
         Some(LineHeight::Normal) => {
             w.attr("fo:line-height", "normal");

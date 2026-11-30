@@ -508,6 +508,7 @@ fn para_props(e: &Element) -> ParaProps {
             | "thaiDistribute" => Some(Justification::Both),
             _ => None,
         }),
+        bidi: on(e, "w:bidi"),
         space_before: spacing.and_then(|s| unsigned(s.attr("w:before"))),
         space_after: spacing.and_then(|s| unsigned(s.attr("w:after"))),
         line,

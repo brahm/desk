@@ -452,6 +452,50 @@ formatting! {
     }
 }
 
+/// The direction of a paragraph (W071).
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+pub enum Direction {
+    /// From left to right, as Latin text.
+    #[default]
+    LeftToRight,
+    /// From right to left, as Hebrew and Arabic text.
+    RightToLeft,
+}
+
+impl Direction {
+    /// Whether it runs from right to left.
+    pub fn is_rtl(self) -> bool {
+        self == Self::RightToLeft
+    }
+
+    /// The other direction.
+    pub fn reversed(self) -> Self {
+        match self {
+            Self::LeftToRight => Self::RightToLeft,
+            Self::RightToLeft => Self::LeftToRight,
+        }
+    }
+}
+
+impl Alignment {
+    /// The alignment on the other side of the page: left for right and
+    /// right for left. What reversing the direction of a paragraph does to
+    /// its alignment, as in Pages 15.4.
+    pub fn mirrored(self) -> Self {
+        match self {
+            Self::Left => Self::Right,
+            Self::Right => Self::Left,
+            other => other,
+        }
+    }
+
+    /// The alignment mirrored when `mirror` is true, as it is the
+    /// other way round from right to left.
+    pub fn mirrored_if(self, mirror: bool) -> Self {
+        if mirror { self.mirrored() } else { self }
+    }
+}
+
 /// The horizontal alignment of a paragraph (FMT-12).
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
 pub enum Alignment {
@@ -877,8 +921,13 @@ formatting! {
     /// Paragraph formatting with every attribute resolved.
     format ParaFormat;
     fields {
-        /// The horizontal alignment (FMT-12).
+        /// The horizontal alignment (FMT-12). It stays the side of the
+        /// page that it names in a paragraph from right to left.
         alignment: Alignment = Alignment::Left,
+        /// The direction of the paragraph (W071): the order of its runs
+        /// of words and the side its first-line indent is on. Pages calls
+        /// changing it Reverse Text Direction.
+        direction: Direction = Direction::LeftToRight,
         /// The spacing between lines (FMT-14).
         line_spacing: LineSpacing = LineSpacing::SINGLE,
         /// The space above the paragraph. Between two paragraphs, the

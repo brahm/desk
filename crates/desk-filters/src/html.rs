@@ -186,7 +186,15 @@ fn paragraph_css(format: &ParaFormat, item: bool) -> String {
             points(format.first_line_indent)
         ));
     }
+    // From right to left, the first-line indent of CSS is on the right,
+    // as in Desk, and left is no longer where the text starts (W071).
+    if format.direction.is_rtl() {
+        css.push_str(";direction:rtl");
+    }
     match format.alignment {
+        Alignment::Left | Alignment::Auto if format.direction.is_rtl() => {
+            css.push_str(";text-align:left");
+        }
         Alignment::Left | Alignment::Auto => {}
         Alignment::Center => css.push_str(";text-align:center"),
         Alignment::Right => css.push_str(";text-align:right"),
