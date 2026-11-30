@@ -970,7 +970,14 @@ impl<'a> Book<'a> {
                 format.weight.value(),
                 format.italic,
             ));
-            let link = format.link.as_deref().map(|l| self.href(l, here));
+            // A link to a page of a page layout document has no place in
+            // a book, whose pages flow: its text is kept without it
+            // (B-079).
+            let link = format
+                .link
+                .as_deref()
+                .filter(|l| desk_model::linked_page(l).is_none())
+                .map(|l| self.href(l, here));
             if link != current_link {
                 if link_open {
                     html.push_str("</a>");

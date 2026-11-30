@@ -80,6 +80,8 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 * Changed: Desk Writer saves a document on its own on another thread,
   so a long document with pictures no longer stops the typing while it
   is written (#318).
+* Added: links to a page of a page layout document in Desk Writer, which
+  follow the page when pages move (#320).
 * Added: what Pages 15.4 does when it exports, prints, takes a password
   or saves a template, seen on the Mac for the plan of W5 (#287).
 

@@ -84,6 +84,7 @@ impl LinksGroup {
             tr("Phone Number"),
             tr("Document"),
             tr("Bookmark"),
+            tr("Page"),
         ];
         let kinds: Vec<&str> = kinds.iter().map(String::as_str).collect();
         let kind = compact::ComboRow::builder()
@@ -418,7 +419,11 @@ impl LinksGroup {
                 Target::Phone(number) => (number.as_str(), ""),
                 Target::Document { file, bookmark } => (file.as_str(), bookmark.as_str()),
                 Target::Bookmark(name) => (name.as_str(), ""),
-                Target::Slide(_) => ("", ""),
+                Target::Page(_) | Target::Slide(_) => ("", ""),
+            };
+            let number = match &target {
+                Target::Page(number) => Some(number.to_string()),
+                _ => None,
             };
             // A link to a slide, which only Desk Slides follows, shows what
             // it does and stays as it is (IOP-32).
@@ -428,7 +433,8 @@ impl LinksGroup {
             };
             self.kind.set_sensitive(slide.is_none());
             self.link.set_editable(slide.is_none());
-            self.link.set_text(slide.as_deref().unwrap_or(first));
+            self.link
+                .set_text(slide.as_deref().or(number.as_deref()).unwrap_or(first));
             self.second.set_text(second);
         }
         self.updating.set(false);
@@ -479,6 +485,7 @@ impl LinksGroup {
             2 => (tr("Phone Number"), None),
             3 => (tr("File"), Some(tr("Bookmark in the Document"))),
             4 => (tr("Bookmark"), None),
+            5 => (tr("Page to Go To"), None),
             _ => (tr("Address"), None),
         };
         self.link.set_title(&first);
@@ -511,11 +518,33 @@ impl LinksGroup {
                 bookmark: second,
             },
             4 => Target::Bookmark(first),
+            // An empty row takes the link away; a page that is not in the
+            // document leaves it as it was (B-079).
+            5 if first.trim().is_empty() => Target::Page(0),
+            5 => match first
+                .trim()
+                .parse()
+                .ok()
+                .filter(|n| (1..=editor.page_count()).contains(n))
+            {
+                Some(number) => Target::Page(number),
+                None => {
+                    self.link.error_bell();
+                    let shown = self.shown.borrow().0.clone();
+                    let number = shown.as_deref().map(Target::parse).and_then(|t| match t {
+                        Target::Page(n) => Some(n.to_string()),
+                        _ => None,
+                    });
+                    self.link.set_text(number.as_deref().unwrap_or(""));
+                    return;
+                }
+            },
             _ => Target::Web(first),
         };
         let empty = matches!(&target, Target::Web(a) | Target::Bookmark(a) if a.is_empty())
             || matches!(&target, Target::Phone(n) if !n.chars().any(|c| c.is_ascii_digit()))
             || matches!(&target, Target::Email { to, .. } if to.is_empty())
+            || matches!(&target, Target::Page(0))
             || matches!(&target, Target::Document { file, .. } if file.is_empty());
         editor.set_link(&if empty { String::new() } else { target.link() });
     }

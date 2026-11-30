@@ -941,6 +941,8 @@ impl Edit {
             let at = (after as usize + 1).min(slides.len());
             slides.insert(at, crate::Slide::default());
         })?;
+        // Links to the pages after it follow them (B-079).
+        self.renumber_page_links(|p| Some(if p > after { p + 1 } else { p }))?;
         self.set_page_setup(setup)
     }
 
@@ -988,6 +990,13 @@ impl Edit {
             if (page as usize) < slides.len() {
                 slides.remove(page as usize);
             }
+        })?;
+        // Links to the page go with it, and those to the pages after it
+        // follow them (B-079).
+        self.renumber_page_links(|p| match p.cmp(&page) {
+            std::cmp::Ordering::Less => Some(p),
+            std::cmp::Ordering::Equal => None,
+            std::cmp::Ordering::Greater => Some(p - 1),
         })?;
         self.set_page_setup(setup)
     }
@@ -1056,6 +1065,8 @@ impl Edit {
                 }
             }
         })?;
+        // Links to the pages follow them (B-079).
+        self.renumber_page_links(|p| Some(to.get(p as usize).copied().unwrap_or(p)))?;
         Ok(at as u32)
     }
 
@@ -1097,6 +1108,16 @@ impl Edit {
             }
         })?;
         setup.layout_pages = Some(count.saturating_add(added));
+        // Links to the pages after them follow those pages, in the copies
+        // too (B-079).
+        let shifted = move |p: u32| {
+            Some(if p >= before {
+                p.saturating_add(added)
+            } else {
+                p
+            })
+        };
+        self.renumber_page_links(shifted)?;
         self.change_slides(|slides| {
             let at = (before as usize).min(slides.len());
             for (i, page) in (0..clip.pages.len()).enumerate() {
@@ -1132,6 +1153,8 @@ impl Edit {
                 })
             })
             .collect();
+        let mut objects: Vec<Object> = objects;
+        crate::page_links::renumber_objects(&mut objects, &shifted)?;
         self.add_copies_of_template(&objects)?;
         Ok(before)
     }
@@ -1716,6 +1739,91 @@ mod tests {
         let mut editor = Editor::new(Document::new_word_processing());
         editor.edit("Add Page", |e| e.add_layout_page(0)).unwrap();
         assert_eq!(editor.document().page_setup().layout_pages, None);
+    }
+
+    #[test]
+    fn b_079_links_to_pages_follow_their_pages() {
+        let mut editor = Editor::new(Document::new_page_layout());
+        editor
+            .edit("Pages", |e| {
+                e.add_layout_page(0)?;
+                e.add_layout_page(1)
+            })
+            .unwrap();
+        // An object on the first page links to the third.
+        let id = add(&mut editor, 10.0, 10.0, 20.0, 20.0);
+        editor
+            .edit("Link", |e| {
+                let mut object = e.document().objects().get(id).unwrap().clone();
+                object.anchor = Anchor::Page(0);
+                object.link = Some(crate::page_link(2).into());
+                e.replace_object(object)
+            })
+            .unwrap();
+        // And the footer links to the second.
+        let place = crate::MarginPlace::new(crate::MarginKind::Footer, crate::MarginPages::Default);
+        editor
+            .edit("Footer", |e| {
+                let attrs = crate::CharAttrs {
+                    link: Some(Some(crate::page_link(1).into())),
+                    ..crate::CharAttrs::default()
+                };
+                let style = e.document().styles().default_paragraph();
+                let paragraph = crate::Paragraph::from_runs(
+                    e.new_id(),
+                    style,
+                    crate::ParaAttrs::default(),
+                    [crate::text::Run::with_attrs("p. 2", None, attrs)],
+                )?;
+                e.set_header_footer(place, vec![paragraph])
+            })
+            .unwrap();
+        let footer = |editor: &Editor| {
+            editor
+                .document()
+                .section_headers_footers(None)
+                .get(place)
+                .iter()
+                .flat_map(|p| p.runs())
+                .find_map(|r| r.attrs.link.clone().flatten())
+                .and_then(|l| crate::linked_page(&l))
+        };
+        let link = |editor: &Editor| {
+            editor
+                .document()
+                .objects()
+                .get(id)
+                .and_then(|o| o.link.as_deref().and_then(crate::linked_page))
+        };
+        // A page added before it moves it on.
+        editor.edit("Add Page", |e| e.add_layout_page(0)).unwrap();
+        assert_eq!(link(&editor), Some(3));
+        assert_eq!(footer(&editor), Some(2));
+        // Moved to the front, it is the first.
+        editor
+            .edit("Move Pages", |e| e.move_layout_pages(&[3], 0))
+            .unwrap();
+        assert_eq!(link(&editor), Some(0));
+        // A copy of the page with the object links to the same page; the
+        // copies go after the last copied, and the linked page is before.
+        editor
+            .edit("Duplicate", |e| e.duplicate_layout_pages(&[1]))
+            .unwrap();
+        assert_eq!(link(&editor), Some(0));
+        let copies: Vec<_> = editor
+            .document()
+            .objects()
+            .iter()
+            .filter_map(|o| o.link.as_deref().and_then(crate::linked_page))
+            .collect();
+        assert_eq!(copies, [0, 0]);
+        // Taken out, its page takes the link with it.
+        editor
+            .edit("Delete Pages", |e| e.delete_layout_pages(&[0]))
+            .unwrap();
+        assert_eq!(editor.document().objects().get(id).unwrap().link, None);
+        // The footer, whose page is still there, follows it.
+        assert_eq!(footer(&editor), Some(3));
     }
 
     #[test]

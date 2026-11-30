@@ -3989,6 +3989,9 @@ paragraph, and objects on a second page.
 - Step 11 began with automatic saving (B-058, 30 November): the file is
   written on another thread from the document as it was when the editing
   paused, and Save and closing wait for a write that has not ended.
+- Then links to a page of a page layout document (B-079): kept as the
+  number of the page, they are numbered again by every edit that moves
+  pages, as the objects on the pages are.
 
 ## Decisions, with their reasons and consequences
 

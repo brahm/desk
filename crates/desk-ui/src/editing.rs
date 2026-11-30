@@ -2388,6 +2388,17 @@ impl TextEditor {
             self.go_to_bookmark(name);
             return;
         }
+        // A link to a page goes to it (B-079).
+        if let crate::links::Target::Page(number) = crate::links::Target::parse(link) {
+            match (number as usize)
+                .checked_sub(1)
+                .filter(|&p| p < self.page_count() as usize)
+            {
+                Some(page) => self.go_to_page(page),
+                None => self.view.area().error_bell(),
+            }
+            return;
+        }
         // A link of a presentation does nothing in a document (IOP-32).
         if let crate::links::Target::Slide(_) = crate::links::Target::parse(link) {
             self.view.area().error_bell();
