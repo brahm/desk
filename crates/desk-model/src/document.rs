@@ -399,6 +399,10 @@ impl PageSetup {
             margin_bottom: self.margin_left,
             margin_left: self.margin_top,
             margin_right: self.margin_bottom,
+            // The inside margin of facing pages is on the left or right of
+            // the paper, which the page laid out has at its foot and top:
+            // vertical text keeps its margins on every page (B-100).
+            facing_pages: false,
             ..*self
         }
     }

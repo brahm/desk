@@ -293,13 +293,14 @@ impl TextEditor {
         let Some(turn) = self.state.borrow().model_turn.clone() else {
             return false;
         };
-        let Some((ox, oy)) = self.view.to_area(turn.page, 0.0, 0.0) else {
+        let Some((sx, sy)) =
+            self.view
+                .to_area(turn.page, f64::from(turn.start.0), f64::from(turn.start.1))
+        else {
             return true;
         };
-        let scale = self.view.scale();
         // In pixels, so that the model turns as fast at any zoom.
-        let dx = x - ox - f64::from(turn.start.0) * scale;
-        let dy = y - oy - f64::from(turn.start.1) * scale;
+        let (dx, dy) = (x - sx, y - sy);
         // The roll turns the picture last, so the drag is turned back by
         // it, to the axes that the yaw and the pitch turn about.
         let (s, c) = (f64::from(turn.model.roll) / 100.0).to_radians().sin_cos();

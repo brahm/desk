@@ -4143,7 +4143,8 @@ paragraph, and objects on a second page.
   `w:textDirection`, EPUB as `writing-mode: vertical-rl`.
 - *Moved to X1 (B-100):* objects that stay upright in vertical text,
   numbers set across the line (tate-chu-yoko), the indents of vertical
-  text on the vertical ruler, and Screen View of vertical text. *Why:*
+  text on the vertical ruler, the margins of facing pages, and Screen
+  View of vertical text. *Why:*
   each needs a layout of its own beyond turning the page, and the text
   itself comes first.
 

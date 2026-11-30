@@ -397,14 +397,12 @@ impl TextEditor {
                 f64::from(placed.width),
                 f64::from(placed.height),
             );
-            let (Some((ax, ay)), Some((bx, by))) = (
-                self.view.to_area(page, x, y),
-                self.view.to_area(page, x + w, y + h),
-            ) else {
+            let Some((_, _, width, height)) = self.view.to_area_rect(page, (x, y), (x + w, y + h))
+            else {
                 return true;
             };
             // As large as it shows on the page.
-            let size = ((bx - ax).round() as i32, (by - ay).round() as i32);
+            let size = (width.round() as i32, height.round() as i32);
             (media.clone(), size)
         };
         crate::media::play(self.view.area(), size, &media);

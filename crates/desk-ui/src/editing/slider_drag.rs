@@ -40,9 +40,10 @@ impl TextEditor {
         true
     }
 
-    /// Moves the knob to the data set nearest the pointer, at `x` across
-    /// the view. Whether a slider is being dragged.
-    pub(super) fn drag_slider(&self, x: f64) -> bool {
+    /// Moves the knob to the data set nearest the pointer, at `(x, y)` in
+    /// the view, along the slider wherever the pointer is across it.
+    /// Whether a slider is being dragged.
+    pub(super) fn drag_slider(&self, x: f64, y: f64) -> bool {
         let Some((id, page)) = self
             .state
             .borrow()
@@ -53,10 +54,9 @@ impl TextEditor {
             return false;
         };
         // Along the page the chart is on, wherever the pointer is.
-        let Some((ox, _)) = self.view.to_area(page, 0.0, 0.0) else {
+        let Some((px, _)) = self.view.from_area(page, x, y) else {
             return true;
         };
-        let px = (x - ox) / self.view.scale();
         let shown = {
             let state = self.state.borrow();
             find(&state.layout, id).and_then(|(_, placed)| {

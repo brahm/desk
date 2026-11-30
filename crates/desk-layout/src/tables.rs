@@ -618,8 +618,10 @@ pub fn lay_out_table(
 /// The size of a table laid out: its width and its height with its name,
 /// which its frame takes.
 pub fn table_size(document: &Document, table: &Table, system: &mut TextSystem) -> (f32, f32) {
-    let layout = lay_out_table(document, table, system, &document_locale(document), today());
-    (layout.width(), layout.height())
+    crate::with_vertical(document, system, |system| {
+        let layout = lay_out_table(document, table, system, &document_locale(document), today());
+        (layout.width(), layout.height())
+    })
 }
 
 /// A line of text of a chart, laid out.

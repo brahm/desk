@@ -148,20 +148,12 @@ impl ChangeBubbleView {
         let Some((_, at)) = self.shown.get() else {
             return;
         };
-        let (Some((x0, y0)), Some((x1, y1))) = (
-            view.to_area(at.page, at.x0, at.y0),
-            view.to_area(at.page, at.x1, at.y1),
-        ) else {
+        let Some((x, y, w, h)) = view.to_area_rect(at.page, (at.x0, at.y0), (at.x1, at.y1)) else {
             // Its change is not on the pages shown.
             self.popover.popdown();
             return;
         };
-        let rect = gtk::gdk::Rectangle::new(
-            x0 as i32,
-            y0 as i32,
-            ((x1 - x0) as i32).max(1),
-            ((y1 - y0) as i32).max(1),
-        );
+        let rect = gtk::gdk::Rectangle::new(x as i32, y as i32, w as i32, h as i32);
         self.popover.set_pointing_to(Some(&rect));
         if !self.popover.is_visible() {
             self.popover.popup();

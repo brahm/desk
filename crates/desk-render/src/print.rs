@@ -181,14 +181,19 @@ pub fn sheets(
     let mut number = 0;
     for (index, page) in layout.pages.iter().enumerate() {
         let mut list = if options.backgrounds || page.background.is_none() {
-            DisplayList::from_page(layout, page)
+            DisplayList::laid_out(layout, page)
         } else {
             let mut bare = page.clone();
             bare.background = None;
-            DisplayList::from_page(layout, &bare)
+            DisplayList::laid_out(layout, &bare)
         };
+        // The marks and links are where the text was laid out, and a page
+        // of vertical text turns with them (W071).
         add_marks(&mut list, index, printed);
         add_links(&mut list, index, printed);
+        if layout.setup.turns_text() {
+            list.turn();
+        }
         let comments: Vec<&PrintedComment> = if options.comments {
             printed
                 .comments
@@ -355,6 +360,13 @@ fn beside_comments(
             continue;
         };
         let label = (first + n).to_string();
+        // On a page of vertical text, the start of the comment turned
+        // onto the paper (W071).
+        let (x0, y0) = if page.vertical {
+            (width - y0, x0)
+        } else {
+            (x0, y0)
+        };
         let (x, y) = (x0 * scale, top + y0 * scale);
         items.extend(number_label(&label, comment.color, (x, y), system));
     }

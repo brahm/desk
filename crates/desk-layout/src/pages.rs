@@ -222,10 +222,7 @@ impl DocumentLayout {
 pub fn paginate(document: &Document, system: &mut TextSystem) -> DocumentLayout {
     // Vertical text is laid out on the page turned, with the upright forms
     // of its letters (W071).
-    let was = system.set_vertical(document.page_setup().turns_text());
-    let layout = paginate_frame(document, system);
-    system.set_vertical(was);
-    layout
+    crate::with_vertical(document, system, |system| paginate_frame(document, system))
 }
 
 /// [`paginate`], on the page the text is laid out on.
@@ -525,6 +522,21 @@ pub fn margin_lines(
 /// to lay out its left field in its third while another is being typed
 /// (W096).
 pub fn margin_lines_split(
+    document: &Document,
+    layout: &DocumentLayout,
+    index: usize,
+    place: MarginPlace,
+    paragraphs: &[Paragraph],
+    split: bool,
+    system: &mut TextSystem,
+) -> Vec<PlacedLine> {
+    crate::with_vertical(document, system, |system| {
+        margin_field_lines(document, layout, index, place, paragraphs, split, system)
+    })
+}
+
+/// [`margin_lines_split`], with the text system as the document needs it.
+fn margin_field_lines(
     document: &Document,
     layout: &DocumentLayout,
     index: usize,

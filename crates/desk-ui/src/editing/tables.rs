@@ -1416,9 +1416,9 @@ mod tests {
             assert!(editor.press_table(id, page, placed_x + slider.0, y, 1, false));
             assert_eq!(on_page(&editor), 0);
             // The knob goes through the data sets, on the page alone.
-            assert!(editor.drag_slider(pixel(2)));
+            assert!(editor.drag_slider(pixel(2), 0.0));
             assert_eq!(on_page(&editor), 2);
-            assert!(editor.drag_slider(pixel(3) + 500.0));
+            assert!(editor.drag_slider(pixel(3) + 500.0, 0.0));
             assert_eq!(on_page(&editor), 3);
             assert_eq!(shown_in_document(&editor), Some(0));
             // The release keeps the last, as one change.
@@ -1429,12 +1429,12 @@ mod tests {
             assert_eq!(shown_in_document(&editor), Some(0));
             // Dragged back to where it was, nothing changes.
             assert!(editor.press_table(id, page, placed_x + slider.0, y, 1, false));
-            assert!(editor.drag_slider(pixel(2)));
-            assert!(editor.drag_slider(pixel(0)));
+            assert!(editor.drag_slider(pixel(2), 0.0));
+            assert!(editor.drag_slider(pixel(0), 0.0));
             editor.end_slider_drag();
             assert_eq!(shown_in_document(&editor), Some(0));
             assert_eq!(on_page(&editor), 0);
-            assert!(!editor.drag_slider(pixel(2)));
+            assert!(!editor.drag_slider(pixel(2), 0.0));
         });
     }
 }

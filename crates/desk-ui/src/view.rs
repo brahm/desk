@@ -663,6 +663,41 @@ impl DocumentView {
         Some((rect.x + x * scale, rect.y + y * scale))
     }
 
+    /// The rectangle of the area that a rectangle of a page covers, from
+    /// its corners `(x0, y0)` and `(x1, y1)`: its left, top, width and
+    /// height, at least a pixel each way. A rectangle of a page of
+    /// vertical text turns with it (W071).
+    pub fn to_area_rect(
+        &self,
+        page: usize,
+        (x0, y0): (f64, f64),
+        (x1, y1): (f64, f64),
+    ) -> Option<(f64, f64, f64, f64)> {
+        let (ax, ay) = self.to_area(page, x0, y0)?;
+        let (bx, by) = self.to_area(page, x1, y1)?;
+        let (left, top) = (ax.min(bx), ay.min(by));
+        Some((
+            left,
+            top,
+            (ax.max(bx) - left).max(1.0),
+            (ay.max(by) - top).max(1.0),
+        ))
+    }
+
+    /// The point of a page under a point of the area, in points, wherever
+    /// the point is, on the page or off it: the inverse of
+    /// [`Self::to_area`] (W071).
+    pub fn from_area(&self, page: usize, x: f64, y: f64) -> Option<(f64, f64)> {
+        let (rects, _, _) = self.layout(f64::from(self.area.width()));
+        let rect = rects.get(page)?;
+        let scale = self.zoom() * PIXELS_PER_POINT;
+        let (px, py) = ((x - rect.x) / scale, (y - rect.y) / scale);
+        Some(match self.turned_width(page) {
+            Some(paper) => (py, paper - px),
+            None => (px, py),
+        })
+    }
+
     /// Where a point of the paper of a page falls in the part of the view
     /// in sight, in pixels from its top left corner: the paper as it is,
     /// even where vertical text is laid out turned on it (W071).
@@ -1182,12 +1217,12 @@ fn adw_is_dark(_widget: &gtk::DrawingArea) -> bool {
     adw::StyleManager::default().is_dark()
 }
 
-/// The selection and the cursor on a page.
 /// Whether a page shows vertical text (W071).
 fn pages_vertical(state: &State, page: usize) -> bool {
     state.pages.get(page).is_some_and(|p| p.vertical)
 }
 
+/// The selection and the cursor on a page.
 fn draw_marks(
     cr: &gtk::cairo::Context,
     state: &State,

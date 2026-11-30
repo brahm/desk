@@ -1041,17 +1041,12 @@ impl TextEditor {
         let chooser = gtk::EmojiChooser::new();
         chooser.set_parent(area);
         if let Some(caret) = caret
-            && let Some((x, y)) = self.view.to_area(caret.page, caret.x, caret.top)
+            && let Some((x, y, w, h)) =
+                self.view
+                    .to_area_rect(caret.page, (caret.x, caret.top), (caret.x, caret.bottom))
         {
-            let bottom = self
-                .view
-                .to_area(caret.page, caret.x, caret.bottom)
-                .map_or(y + 1.0, |(_, b)| b);
             chooser.set_pointing_to(Some(&gdk::Rectangle::new(
-                x as i32,
-                y as i32,
-                1,
-                (bottom - y).max(1.0) as i32,
+                x as i32, y as i32, w as i32, h as i32,
             )));
         }
         let weak = self.downgrade();
@@ -4307,16 +4302,12 @@ impl TextEditor {
         let body_only = self.is_page_layout() && self.story().is_none();
         if let Some(caret) = caret.filter(|_| !self.has_selected_objects() && !body_only) {
             self.view.scroll_to(&caret);
-            if let Some((x, y)) = self.view.to_area(caret.page, caret.x, caret.top) {
-                let (_, bottom) = self
-                    .view
-                    .to_area(caret.page, caret.x, caret.bottom)
-                    .unwrap_or((x, y));
+            if let Some((x, y, w, h)) =
+                self.view
+                    .to_area_rect(caret.page, (caret.x, caret.top), (caret.x, caret.bottom))
+            {
                 self.im.set_cursor_location(&gdk::Rectangle::new(
-                    x as i32,
-                    y as i32,
-                    1,
-                    (bottom - y).max(1.0) as i32,
+                    x as i32, y as i32, w as i32, h as i32,
                 ));
             }
         }
@@ -4786,7 +4777,7 @@ impl TextEditor {
             };
             let copying = cell_drag::copying(gesture.current_event_state());
             if this.drag_cells(dx, dy, copying)
-                || this.drag_slider(x + dx)
+                || this.drag_slider(x + dx, y + dy)
                 || this.drag_model(x + dx, y + dy)
                 || this.drag_alpha(dx, dy)
                 || this.drag_drawing(dx, dy)

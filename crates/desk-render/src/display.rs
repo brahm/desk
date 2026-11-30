@@ -507,6 +507,16 @@ pub enum LinkTarget {
 impl DisplayList {
     /// The display list of a page of a laid out document.
     pub fn from_page(layout: &DocumentLayout, page: &Page) -> Self {
+        let mut list = Self::laid_out(layout, page);
+        if layout.setup.turns_text() {
+            list.turn();
+        }
+        list
+    }
+
+    /// The display list of a page as it is laid out, before a page of
+    /// vertical text is turned onto its paper (W071).
+    pub(crate) fn laid_out(layout: &DocumentLayout, page: &Page) -> Self {
         let mut list = Self {
             width: layout.setup.width.to_pt() as f32,
             height: layout.setup.height.to_pt() as f32,
@@ -571,9 +581,6 @@ impl DisplayList {
         {
             list.items.push(object_item(object));
         }
-        if layout.setup.turns_text() {
-            list.turn();
-        }
         list
     }
 
@@ -582,12 +589,9 @@ impl DisplayList {
     /// to bottom, and from the right of the paper to the left. The letters
     /// of Chinese, Japanese and Korean stand upright in them; the others
     /// turn with the line (W071).
-    fn turn(&mut self) {
+    pub(crate) fn turn(&mut self) {
         let paper_width = self.height;
-        let items = std::mem::take(&mut self.items)
-            .into_iter()
-            .flat_map(upright_glyphs)
-            .collect();
+        let items = upright_items(std::mem::take(&mut self.items));
         self.items = vec![Item::Group {
             transform: [0.0, 1.0, -1.0, 0.0, paper_width, 0.0],
             opacity: 1.0,
@@ -849,10 +853,88 @@ type Part = (
     Vec<(u32, u32)>,
 );
 
+/// The items of a page of vertical text, with the upright glyphs apart:
+/// each stands in its em box, turned a quarter turn counterclockwise
+/// against the page, which turns clockwise, with its shadow. The glyphs of
+/// objects, inside groups and clips, stand as those of the body (W071).
+fn upright_items(items: Vec<Item>) -> Vec<Item> {
+    let mut out = Vec::with_capacity(items.len());
+    let mut items = items.into_iter().peekable();
+    while let Some(item) = items.next() {
+        match item {
+            // The shadow of glyphs comes just before them, with the same
+            // glyphs, and stands with them.
+            Item::Shadow { ref glyphs, .. } if matches!(items.peek(), Some(Item::Glyphs { glyphs: next, .. }) if next == glyphs) => {
+                if let Some(next) = items.next() {
+                    out.extend(upright_glyphs(next, Some(item)));
+                }
+            }
+            Item::Glyphs { .. } => out.extend(upright_glyphs(item, None)),
+            Item::Group {
+                transform,
+                opacity,
+                items,
+            } => out.push(Item::Group {
+                transform,
+                opacity,
+                items: upright_items(items),
+            }),
+            Item::Clipped { rect, items } => out.push(Item::Clipped {
+                rect,
+                items: upright_items(items),
+            }),
+            Item::ClippedTo { path, items } => out.push(Item::ClippedTo {
+                path,
+                items: upright_items(items),
+            }),
+            other => out.push(other),
+        }
+    }
+    out
+}
+
+/// A point turned into a group of upright glyphs, whose transform is
+/// `(x, y) -> (y, -x)` (W071).
+fn into_upright((x, y): (f32, f32)) -> (f32, f32) {
+    (-y, x)
+}
+
+/// A paint of upright glyphs, where it was on the page (W071).
+fn upright_paint(paint: Paint) -> Paint {
+    match paint {
+        Paint::Linear { start, end, stops } => Paint::Linear {
+            start: into_upright(start),
+            end: into_upright(end),
+            stops,
+        },
+        Paint::Radial {
+            center,
+            radius,
+            stops,
+        } => Paint::Radial {
+            center: into_upright(center),
+            radius,
+            stops,
+        },
+        Paint::Image {
+            picture,
+            rect: (x, y, w, h),
+            tile,
+            tint,
+        } => Paint::Image {
+            picture,
+            rect: (-y - h, x, h, w),
+            tile,
+            tint,
+        },
+        paint @ Paint::Color(_) => paint,
+    }
+}
+
 /// The glyphs of an item of a page of vertical text, the upright ones
-/// apart: each stands in its em box, turned a quarter turn
-/// counterclockwise against the page, which turns clockwise (W071).
-fn upright_glyphs(item: Item) -> Vec<Item> {
+/// apart, each with its part of the shadow of the item when it has one
+/// (W071).
+fn upright_glyphs(item: Item, shadow: Option<Item>) -> Vec<Item> {
     let Item::Glyphs {
         font,
         size,
@@ -864,7 +946,7 @@ fn upright_glyphs(item: Item) -> Vec<Item> {
         paint,
     } = item
     else {
-        return vec![item];
+        return shadow.into_iter().chain([item]).collect();
     };
     let upright_cluster = |start: usize| {
         text.get(start..)
@@ -893,58 +975,81 @@ fn upright_glyphs(item: Item) -> Vec<Item> {
         glyph += count;
     }
     if parts.iter().all(|(upright, ..)| !upright) || glyph != glyphs.len() {
-        return vec![Item::Glyphs {
-            font,
-            size,
-            color,
-            glyphs,
-            text,
-            clusters,
-            outline,
-            paint,
-        }];
+        return shadow
+            .into_iter()
+            .chain([Item::Glyphs {
+                font,
+                size,
+                color,
+                glyphs,
+                text,
+                clusters,
+                outline,
+                paint,
+            }])
+            .collect();
     }
-    parts
-        .into_iter()
-        .map(|(upright, bytes, range, clusters)| {
-            let mut placed = glyphs.get(range).unwrap_or_default().to_vec();
-            let part = text.get(bytes).unwrap_or_default().to_owned();
-            if !upright {
-                return Item::Glyphs {
-                    font: font.clone(),
-                    size,
-                    color,
-                    glyphs: placed,
-                    text: part,
-                    clusters,
-                    outline,
-                    paint: paint.clone(),
-                };
-            }
-            // Turned by (x, y) -> (y, -x): each glyph is placed where that
-            // puts the middle of its em box on the middle of its cell, a
-            // full-width cell of one em.
+    let shadow = shadow.and_then(|s| match s {
+        Item::Shadow {
+            color,
+            offset,
+            blur,
+            ..
+        } => Some((color, offset, blur)),
+        _ => None,
+    });
+    let mut out = Vec::new();
+    for (upright, bytes, range, clusters) in parts {
+        let mut placed = glyphs.get(range).unwrap_or_default().to_vec();
+        let part = text.get(bytes).unwrap_or_default().to_owned();
+        if upright {
+            // Each glyph is placed where the turn puts the middle of its
+            // em box on the middle of its cell, a full-width cell of one
+            // em.
             for g in &mut placed {
                 let middle = (g.x + 0.5 * size, g.y - EM_BOX_MIDDLE * size);
                 g.x = -middle.1 - 0.5 * size;
                 g.y = middle.0 + EM_BOX_MIDDLE * size;
             }
-            Item::Group {
+        }
+        let mut items: Vec<Item> = Vec::with_capacity(2);
+        if let Some((shadow_color, offset, blur)) = shadow {
+            items.push(Item::Shadow {
+                font: font.clone(),
+                size,
+                color: shadow_color,
+                glyphs: placed.clone(),
+                // Upright glyphs are as they would be across, on the
+                // paper: their shadow falls the same way.
+                offset,
+                blur,
+            });
+        }
+        items.push(Item::Glyphs {
+            font: font.clone(),
+            size,
+            color,
+            glyphs: placed,
+            text: part,
+            clusters,
+            outline,
+            paint: if upright {
+                paint.clone().map(upright_paint)
+            } else {
+                paint.clone()
+            },
+        });
+        if upright {
+            out.push(Item::Group {
                 transform: [0.0, -1.0, 1.0, 0.0, 0.0, 0.0],
                 opacity: 1.0,
-                items: vec![Item::Glyphs {
-                    font: font.clone(),
-                    size,
-                    color,
-                    glyphs: placed,
-                    text: part,
-                    clusters,
-                    outline,
-                    paint: paint.clone(),
-                }],
-            }
-        })
-        .collect()
+                items,
+            });
+        } else {
+            out.extend(items);
+        }
+    }
+    out
 }
 
 impl DisplayList {

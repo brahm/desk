@@ -5324,18 +5324,13 @@ impl DocumentWindow {
             at = now;
             self.bubble_at.set(Some((Some(id), at)));
         }
-        let (Some((x0, y0)), Some((x1, y1))) = (
-            self.view.to_area(at.page, at.x0, at.y0),
-            self.view.to_area(at.page, at.x1, at.y1),
-        ) else {
+        let Some((x, y, w, h)) = self
+            .view
+            .to_area_rect(at.page, (at.x0, at.y0), (at.x1, at.y1))
+        else {
             return;
         };
-        let rect = gtk::gdk::Rectangle::new(
-            x0 as i32,
-            y0 as i32,
-            ((x1 - x0) as i32).max(1),
-            ((y1 - y0) as i32).max(1),
-        );
+        let rect = gtk::gdk::Rectangle::new(x as i32, y as i32, w as i32, h as i32);
         self.bubble_popover.set_pointing_to(Some(&rect));
     }
 

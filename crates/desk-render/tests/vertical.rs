@@ -103,3 +103,38 @@ fn w071_a_page_of_vertical_text_turns_onto_its_paper() {
     let middle = (gy - 0.38 * size, -gx - 0.5 * size);
     assert!((middle.0 - (72.0 + 0.5 * size)).abs() < 0.01, "{middle:?}");
 }
+
+#[test]
+fn w071_the_links_of_a_printed_page_of_vertical_text_turn_with_it() {
+    let mut system = TextSystem::new();
+    let layout = desk_layout::paginate(&document(true), &mut system);
+    // A link over the first four letters of the line laid out, and a
+    // place a link goes to at its start.
+    let printed = desk_render::Printed {
+        links: vec![desk_render::PrintedLink {
+            page: 0,
+            rect: (72.0, 72.0, 120.0, 90.0),
+            target: desk_render::LinkTarget::Uri("https://example.com".into()),
+        }],
+        destinations: vec![desk_render::PrintedDestination {
+            page: 0,
+            name: "start".into(),
+            at: (72.0, 72.0),
+        }],
+        ..desk_render::Printed::default()
+    };
+    let sheets = desk_render::sheets(
+        &layout,
+        &printed,
+        desk_render::PrintOptions::default(),
+        &mut system,
+    );
+    let sheet = &sheets[0];
+    assert!(sheet.vertical);
+    let paper = sheet.width;
+    // On the paper, the link runs down the right margin: as wide as the
+    // line is tall, as tall as the four letters are wide.
+    let ((x, y, w, h), _) = &sheet.links[0];
+    assert_eq!((*x, *y, *w, *h), (paper - 90.0, 72.0, 18.0, 48.0));
+    assert_eq!(sheet.destinations[0].1, (paper - 72.0, 72.0));
+}

@@ -67,3 +67,19 @@ pub use pages::{
     hides_margins, margin_lines, margin_lines_split, margin_of_page, paginate, paginate_texts,
     paginate_texts_spaced,
 };
+
+/// Runs a layout of some of a document with the text system laid out for
+/// vertical lines when the document has vertical text, and as it was
+/// after (W071): the headers, text boxes, captions and tables of such a
+/// document, laid out again as they are edited, take the vertical forms
+/// of the font as its pages do.
+pub(crate) fn with_vertical<T>(
+    document: &desk_model::Document,
+    system: &mut desk_text::TextSystem,
+    layout: impl FnOnce(&mut desk_text::TextSystem) -> T,
+) -> T {
+    let was = system.set_vertical(document.page_setup().turns_text());
+    let out = layout(system);
+    system.set_vertical(was);
+    out
+}
