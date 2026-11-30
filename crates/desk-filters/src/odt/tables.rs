@@ -268,16 +268,22 @@ pub(crate) fn export_table(
         desk: serde_json::to_string(kept.as_ref().unwrap_or(table)).ok(),
         ..odf::Table::default()
     };
-    out.style = Some(styles.table_style(
-        odf::Family::Table,
-        odf::Properties {
-            table: odf::TableProperties {
-                width: Some(pt(table.total_width())),
-                ..odf::TableProperties::default()
+    out.style = Some(
+        styles.table_style(
+            odf::Family::Table,
+            odf::Properties {
+                table: odf::TableProperties {
+                    width: Some(pt(table.total_width())),
+                    writing_mode: table
+                        .options
+                        .right_to_left
+                        .then_some(odf::WritingMode::RlTb),
+                    ..odf::TableProperties::default()
+                },
+                ..odf::Properties::default()
             },
-            ..odf::Properties::default()
-        },
-    ));
+        ),
+    );
     for c in 0..table.cols() {
         let style = styles.table_style(
             odf::Family::TableColumn,
@@ -453,6 +459,9 @@ pub(crate) fn import_table(source: &odf::TextDocument, odf_table: &odf::Table) -
     }
     let mut table = Table::new(rows, cols);
     table.name = odf_table.name.clone().unwrap_or_default();
+    // The columns from the right (W139).
+    table.options.right_to_left = style_of(source, odf::Family::Table, odf_table.style.as_deref())
+        .is_some_and(|s| s.properties.table.writing_mode == Some(odf::WritingMode::RlTb));
     let _ = table.set_header_rows(odf_table.header_rows.min(5) as u32);
     let _ = table.set_header_cols(odf_table.header_columns.min(5) as u32);
     // Tables of other programs have their borders on their cells.

@@ -2048,6 +2048,8 @@ impl<'a> Converter<'a> {
             odf::Properties {
                 table: odf::TableProperties {
                     width: Some(twips(total)),
+                    // The columns from the right (W139).
+                    writing_mode: t.bidi_visual.then_some(odf::WritingMode::RlTb),
                     ..odf::TableProperties::default()
                 },
                 ..odf::Properties::default()

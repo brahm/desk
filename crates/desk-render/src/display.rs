@@ -1808,8 +1808,8 @@ fn table_items(
                 let yy = y + laid.rows[r as usize];
                 list.items.push(stroke(
                     b,
-                    (x + laid.cols[c as usize], yy),
-                    (x + laid.cols[c as usize + 1], yy),
+                    (x + laid.col_x(c as usize), yy),
+                    (x + laid.col_x(c as usize + 1), yy),
                 ));
             }
         }
@@ -1820,7 +1820,7 @@ fn table_items(
                 && !inside(r, c, false)
                 && b.width > 0
             {
-                let xx = x + laid.cols[c as usize];
+                let xx = x + laid.col_x(c as usize);
                 list.items.push(stroke(
                     b,
                     (xx, y + laid.rows[r as usize]),

@@ -906,6 +906,9 @@ fn cell_borders(x: &mut Xml, b: &ParaBorders) {
 fn table(x: &mut Xml, t: &Table, part: &mut Part) {
     x.open("w:tbl", &[]);
     x.open("w:tblPr", &[]);
+    if t.bidi_visual {
+        x.empty("w:bidiVisual", &[]);
+    }
     x.empty("w:tblW", &[("w:w", "0"), ("w:type", "auto")]);
     if let Some(alignment) = t.alignment {
         x.val(

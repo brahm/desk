@@ -540,7 +540,12 @@ impl<'a> Book<'a> {
         };
         let locale = locale(document);
         let values = t.values(today());
-        let mut out = String::from("<table>\n");
+        // The columns from the right (W139).
+        let mut out = String::from(if t.options.right_to_left {
+            "<table dir=\"rtl\">\n"
+        } else {
+            "<table>\n"
+        });
         for r in 0..t.rows() {
             out.push_str("<tr>");
             for c in 0..t.cols() {

@@ -18,6 +18,8 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
   paragraph, not its first word, sets its direction (#335).
 * Added: List items from right to left with their labels on the right,
   and arrow keys that go the way the paragraph reads (#336).
+* Added: Tables from right to left, with their first column on the
+  right, kept in ODF, Word and EPUB (#337).
 
 * Added: The plan of phase W5 of Desk Writer, its files: opening Word
   and current Pages documents and LibreOffice ODT in full, exporting

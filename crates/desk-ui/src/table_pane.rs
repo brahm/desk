@@ -193,6 +193,8 @@ pub struct TableGroups {
     font_size: compact::SpinRow,
     return_moves: compact::SwitchRow,
     autocomplete: compact::SwitchRow,
+    /// Reverse Table Direction of Pages 15.4 (W139).
+    right_to_left: compact::SwitchRow,
     last_tab: compact::ComboRow,
     rows: compact::SpinRow,
     cols: compact::SpinRow,
@@ -256,6 +258,8 @@ impl TableGroups {
         font_size.set_subtitle(&tr("Points"));
         let return_moves = switch(n_("Return Moves to Next Cell"));
         let autocomplete = switch(n_("Suggest Values of the Column"));
+        // The first column on the right (W139).
+        let right_to_left = switch(n_("Right to Left"));
         let last_tab = combo(
             n_("Tab in the Last Cell"),
             &[
@@ -276,6 +280,7 @@ impl TableGroups {
         table.add(&font_size);
         table.add(&return_moves);
         table.add(&autocomplete);
+        table.add(&right_to_left);
         table.add(&last_tab);
 
         let rows = spin(n_("Rows"), 1.0, 1000.0);
@@ -443,6 +448,7 @@ impl TableGroups {
             font_size,
             return_moves,
             autocomplete,
+            right_to_left,
             last_tab,
             rows,
             cols,
@@ -518,7 +524,7 @@ impl TableGroups {
             });
             self.name.connect_apply(move |_| f());
         }
-        let switches: [(&compact::SwitchRow, &'static str, TableChange); 6] = [
+        let switches: [(&compact::SwitchRow, &'static str, TableChange); 7] = [
             (&self.show_name, "Table Title", |this, t| {
                 t.options.show_name = this.show_name.is_active();
                 t.options.name_centered = true;
@@ -540,6 +546,9 @@ impl TableGroups {
             }),
             (&self.autocomplete, "Table Options", |this, t| {
                 t.options.autocomplete = this.autocomplete.is_active();
+            }),
+            (&self.right_to_left, "Table Direction", |this, t| {
+                t.options.right_to_left = this.right_to_left.is_active();
             }),
         ];
         for (row, name, f) in switches {
@@ -917,6 +926,7 @@ impl TableGroups {
         set_spin(&self.font_size, f64::from(table.style.font_size) / 1000.0);
         set_switch(&self.return_moves, table.options.return_moves);
         set_switch(&self.autocomplete, table.options.autocomplete);
+        set_switch(&self.right_to_left, table.options.right_to_left);
         self.last_tab
             .set_selected(match table.options.last_cell_tab {
                 LastCellTab::AddRow => 0,

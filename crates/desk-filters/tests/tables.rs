@@ -13,6 +13,11 @@ use desk_odf as odf;
 use desk_table::{Area, CellFill, Color, Content, Format, Negative, Num};
 
 fn document() -> Document {
+    document_with(|_| {})
+}
+
+/// The same, with a change to the table.
+fn document_with(change: impl FnOnce(&mut desk_model::Table)) -> Document {
     let mut editor = Editor::new(Document::new_word_processing());
     let mut table = desk_model::Table::new(4, 3);
     table.name = "Vendas".into();
@@ -48,6 +53,7 @@ fn document() -> Document {
             &desk_table::Locale::en_us(),
         )
         .unwrap();
+    change(&mut table);
     let mut chart = Chart::new(ChartKind::StackedBar);
     chart.title = Some("Vendas por região".into());
     chart.three_d = true;
@@ -356,4 +362,32 @@ fn w141_an_interactive_chart_survives_odt_and_others_read_all_its_data_sets() {
     assert_eq!(odf_chart.class, "bar");
     assert_eq!(chart.interactive, None);
     assert_eq!(chart.category_count(), 4);
+}
+
+#[test]
+fn w139_a_table_from_right_to_left_survives_odt_and_word() {
+    let document = document_with(|t| t.options.right_to_left = true);
+    // Other programs read the direction from the style of the table.
+    let mut plain = odf::read_odt(&write_odt(&document).unwrap()).unwrap();
+    for o in objects(&mut plain) {
+        if let odf::DrawKind::Table(t) = &mut o.kind {
+            t.desk = None;
+        }
+    }
+    let after = read_odt(&odf::write_odt(&plain).unwrap()).unwrap();
+    assert!(table_of(&after).options.right_to_left);
+    // Word has it as bidiVisual.
+    let bytes = desk_filters::write_docx(&document, &desk_filters::DocxExtras::default()).unwrap();
+    let mut body = String::new();
+    std::io::Read::read_to_string(
+        &mut zip::ZipArchive::new(std::io::Cursor::new(&bytes))
+            .unwrap()
+            .by_name("word/document.xml")
+            .unwrap(),
+        &mut body,
+    )
+    .unwrap();
+    assert!(body.contains("<w:tblPr><w:bidiVisual/>"), "{body}");
+    let after = desk_filters::read_docx(&bytes).unwrap();
+    assert!(table_of(&after).options.right_to_left);
 }

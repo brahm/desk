@@ -861,6 +861,8 @@ pub struct Table {
     pub indent: i32,
     /// Its alignment on the page.
     pub alignment: Option<Justification>,
+    /// `w:bidiVisual`: its columns go from right to left.
+    pub bidi_visual: bool,
 }
 
 /// A row of a table.

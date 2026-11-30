@@ -216,3 +216,42 @@ fn w106_objects_in_a_cell_go_under_its_text_no_wider_than_it() {
     let before = plain.rows[2] - plain.rows[1];
     assert!(grown >= before + h + 10.0, "{grown} {before}");
 }
+
+#[test]
+fn w139_a_table_from_right_to_left_has_its_first_column_on_the_right() {
+    // Columns of 72, 100 and 50 points, with a cell merged over the last
+    // two in the second row: from right to left, each is as far from the
+    // right edge as it is from the left from left to right.
+    let mut ltr = Table::new(3, 3);
+    ltr.set_width(1, 100_000);
+    ltr.set_width(2, 50_000);
+    ltr.type_text(0, 0, "um", &Locale::pt_br());
+    ltr.merge(
+        desk_model::table::Area::between((1, 1), (1, 2)),
+        &Locale::pt_br(),
+    )
+    .unwrap();
+    let mut rtl = ltr.clone();
+    rtl.options.right_to_left = true;
+    let (left, right) = (lay_out(&ltr), lay_out(&rtl));
+    let width = left.width();
+    assert_eq!(right.width(), width);
+    for c in &left.cells {
+        let (x, y, w, h) = c.rect;
+        let mirrored = cell(&right, c.row, c.col).rect;
+        assert!((mirrored.0 - (width - x - w)).abs() < 0.01, "{c:?}");
+        assert_eq!((mirrored.1, mirrored.2, mirrored.3), (y, w, h));
+    }
+    // The text of the first cell moves with it; the edges of the columns
+    // go from the right, and a cell is found where it is drawn.
+    let text = &cell(&right, 0, 0).lines[0];
+    assert!(text.origin.0 >= width - 72.0, "{}", text.origin.0);
+    assert_eq!(right.col_x(0), width);
+    assert_eq!(right.col_x(3), 0.0);
+    assert_eq!(right.cell_at(width - 1.0, 1.0), Some((0, 0)));
+    assert_eq!(right.cell_at(1.0, 1.0), Some((0, 2)));
+    assert_eq!(
+        right.cell_rect(0, 2),
+        Some((0.0, right.rows[0], 50.0, 20.0))
+    );
+}

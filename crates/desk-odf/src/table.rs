@@ -104,6 +104,9 @@ impl TableCell {
 pub struct TableProperties {
     /// `style:width` of a table.
     pub width: Option<Length>,
+    /// `style:writing-mode` of a table: `rl-tb` orders its columns from
+    /// the right.
+    pub writing_mode: Option<crate::WritingMode>,
     /// `style:column-width` of a column.
     pub column_width: Option<Length>,
     /// `style:row-height` of a row.
@@ -513,6 +516,9 @@ pub(crate) fn table_properties(
     };
     TableProperties {
         width: length(table, STYLE, "width"),
+        writing_mode: table
+            .and_then(|t| t.attr(STYLE, "writing-mode"))
+            .and_then(crate::WritingMode::parse),
         column_width: length(column, STYLE, "column-width"),
         row_height: length(row, STYLE, "row-height"),
         min_row_height: length(row, STYLE, "min-row-height"),
@@ -537,10 +543,15 @@ pub(crate) fn write_table_properties(
     t: &TableProperties,
     border: &dyn Fn(Border) -> String,
 ) {
-    if let Some(width) = t.width {
-        w.start("style:table-properties")
-            .attr("style:width", &width.to_string())
-            .end();
+    if t.width.is_some() || t.writing_mode.is_some() {
+        w.start("style:table-properties");
+        if let Some(width) = t.width {
+            w.attr("style:width", &width.to_string());
+        }
+        if let Some(mode) = t.writing_mode {
+            w.attr("style:writing-mode", mode.name());
+        }
+        w.end();
     }
     if let Some(width) = t.column_width {
         w.start("style:table-column-properties")

@@ -645,11 +645,14 @@ impl TextEditor {
         let (x0, y0) = (f64::from(placed.x), f64::from(placed.y));
         let first = layout.cell_rect(area.row, area.col)?;
         let last = layout.cell_rect(area.row_end() - 1, area.col_end() - 1)?;
+        // From right to left, the first cell is on the right (W139).
+        let left = first.0.min(last.0);
+        let right = (first.0 + first.2).max(last.0 + last.2);
         Some(vec![crate::text_nav::SpanRect {
             page,
-            x0: x0 + f64::from(first.0),
+            x0: x0 + f64::from(left),
             y0: y0 + f64::from(first.1),
-            x1: x0 + f64::from(last.0 + last.2),
+            x1: x0 + f64::from(right),
             y1: y0 + f64::from(last.1 + last.3),
         }])
     }
@@ -833,11 +836,20 @@ impl TextEditor {
         if control || modifiers.contains(gdk::ModifierType::ALT_MASK) {
             return false;
         }
+        // From right to left, Left goes to the next column (W139).
+        let rtl = self
+            .table_selection()
+            .is_some_and(|(table, _)| table.options.right_to_left);
+        let (left, right) = if rtl {
+            (Step::Right, Step::Left)
+        } else {
+            (Step::Left, Step::Right)
+        };
         let step = match key {
             gdk::Key::Up => Step::Up,
             gdk::Key::Down => Step::Down,
-            gdk::Key::Left => Step::Left,
-            gdk::Key::Right => Step::Right,
+            gdk::Key::Left => left,
+            gdk::Key::Right => right,
             gdk::Key::Tab | gdk::Key::KP_Tab => Step::Next,
             gdk::Key::ISO_Left_Tab => Step::Previous,
             gdk::Key::Return | gdk::Key::KP_Enter => {
