@@ -19,8 +19,14 @@ use crate::matrix::{Matrix, invert, mul, normal, point};
 pub(crate) const SHAPES: usize = 256;
 
 /// The most corners of the shapes of a scene, in all, as a file may give
-/// many shapes of few control points to a mesh of many corners.
-pub(crate) const SHAPE_NUMBERS: usize = 16 * 1024 * 1024;
+/// many shapes of few control points to a mesh of many corners; with
+/// what reading them takes.
+pub(crate) const SHAPE_NUMBERS: usize = 4 * 1024 * 1024;
+
+/// The most joints of the skins of the meshes of a scene, in all, each
+/// mesh counting the joints of its skin: they are placed again for each
+/// time a scene is drawn.
+pub(crate) const SKIN_JOINTS: usize = 65_536;
 
 /// The corners of a mesh and their normals, as a pose places them.
 pub(crate) type Posed = (Vec<[f32; 3]>, Vec<[f32; 3]>);
@@ -61,6 +67,29 @@ pub(crate) struct Skin {
     pub(crate) joints: Vec<(usize, Matrix)>,
     /// For each corner, up to four joints of the skin and their weights.
     pub(crate) influences: Vec<[(u16, f32); 4]>,
+}
+
+impl Skin {
+    /// Leaves out the weights of joints past those of the skin, and
+    /// makes those of each corner add up to 1, as glTF has them; a
+    /// corner with no weight keeps none.
+    pub(crate) fn clean(&mut self) {
+        let joints = self.joints.len();
+        for corner in &mut self.influences {
+            for (j, w) in corner.iter_mut() {
+                if usize::from(*j) >= joints || !(*w > 0.0 && w.is_finite()) {
+                    *j = 0;
+                    *w = 0.0;
+                }
+            }
+            let total: f32 = corner.iter().map(|(_, w)| w).sum();
+            if total > 0.0 && total.is_finite() {
+                for (_, w) in corner.iter_mut() {
+                    *w /= total;
+                }
+            }
+        }
+    }
 }
 
 /// The weights of the shapes of a mesh over time.
@@ -140,12 +169,17 @@ impl Deform {
     /// for a mesh with a skin, and where the mesh is kept for one
     /// without. The normals are none when the mesh has none.
     pub(crate) fn pose(&self, worlds: &[Matrix], time: Option<f32>) -> Posed {
-        self.pose_every(worlds, time, 1)
+        self.pose_every(worlds, time, 1, true)
     }
 
-    /// The pose of every `step`th corner, without the normals when
-    /// `step` is more than 1.
-    pub(crate) fn pose_every(&self, worlds: &[Matrix], time: Option<f32>, step: usize) -> Posed {
+    /// The pose of every `step`th corner, with or without the normals.
+    pub(crate) fn pose_every(
+        &self,
+        worlds: &[Matrix],
+        time: Option<f32>,
+        step: usize,
+        with_normals: bool,
+    ) -> Posed {
         let weights = self.weights_at(time);
         let shapes: Vec<(&Shape, f32)> = self
             .shapes
@@ -153,7 +187,7 @@ impl Deform {
             .zip(weights)
             .filter(|(_, w)| *w != 0.0 && w.is_finite())
             .collect();
-        let with_normals = step == 1 && self.normals.len() == self.positions.len();
+        let with_normals = with_normals && step == 1 && self.normals.len() == self.positions.len();
         // What takes the corners into each joint, and on to where it is.
         let joints: Vec<(Matrix, Option<Matrix>)> = self
             .skin
@@ -269,8 +303,22 @@ mod tests {
         assert_eq!(p[0], [0.0, 1.0, 0.0]);
         let (p, _) = deform.pose(&worlds, Some(5.0));
         assert_eq!(p[0], [0.0, 2.0, 0.0]);
-        let (p, n) = deform.pose_every(&worlds, None, 2);
+        let (p, n) = deform.pose_every(&worlds, None, 2, true);
         assert_eq!((p.len(), n.len()), (1, 0));
+    }
+
+    #[test]
+    fn b_082_the_weights_of_a_skin_are_cleaned() {
+        let mut skin = Skin {
+            joints: vec![(0, IDENTITY), (1, IDENTITY)],
+            influences: vec![[(0, 0.3), (1, 0.1), (7, 0.5), (0, f32::NAN)], [(0, 0.0); 4]],
+        };
+        skin.clean();
+        // A joint past the skin's is left out, and the rest make 1.
+        let [a, b, c, d] = skin.influences[0];
+        assert!((a.1 - 0.75).abs() < 1e-6 && (b.1 - 0.25).abs() < 1e-6);
+        assert_eq!((c, d), ((0, 0.0), (0, 0.0)));
+        assert_eq!(skin.influences[1], [(0, 0.0); 4]);
     }
 
     #[test]

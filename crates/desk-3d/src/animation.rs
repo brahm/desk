@@ -607,8 +607,8 @@ impl Animation {
             let poses = animation.poses(time);
             for (i, d) in animation.deforms.iter().enumerate() {
                 let Some(d) = d else { continue };
-                let every = d.positions.len().div_ceil(DEFORMED).max(2);
-                let (corners, _) = d.pose_every(&worlds, time, every);
+                let every = d.positions.len().div_ceil(DEFORMED).max(1);
+                let (corners, _) = d.pose_every(&worlds, time, every, false);
                 let pose = poses.get(i).copied().flatten();
                 for c in corners {
                     grow(match &pose {

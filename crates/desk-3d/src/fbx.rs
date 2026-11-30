@@ -746,11 +746,17 @@ struct Builder<'a> {
     pending: Vec<Pending>,
     /// The numbers of the shapes read, against [`deform::SHAPE_NUMBERS`].
     shape_numbers: usize,
+    /// The joints of the skins put on, against [`deform::SKIN_JOINTS`].
+    skin_joints: usize,
 }
 
 /// The control point, corner and normal of each corner of a mesh, as
 /// its geometry has them.
 type Raw = (Vec<usize>, Vec<[f32; 3]>, Vec<[f32; 3]>);
+
+/// The bones of the skin of a geometry, and the four of most weight for
+/// each control point.
+type Bones = (Vec<(usize, Matrix)>, HashMap<usize, [(u16, f32); 4]>);
 
 /// A mesh of a geometry with deformers: the control point of each of its
 /// corners, and the corners and their normals as the geometry gives
@@ -758,6 +764,8 @@ type Raw = (Vec<usize>, Vec<[f32; 3]>, Vec<[f32; 3]>);
 struct Pending {
     mesh: usize,
     geometry: i64,
+    /// The joint of its model.
+    joint: usize,
     place: Matrix,
     points: Vec<usize>,
     raw: Vec<[f32; 3]>,
@@ -1055,6 +1063,7 @@ impl Builder<'_> {
                     self.pending.push(Pending {
                         mesh: self.scene.meshes.len(),
                         geometry: id,
+                        joint,
                         place: *world,
                         points,
                         raw: corners,
@@ -1262,7 +1271,9 @@ impl Builder<'_> {
                     continue;
                 }
                 for (curve, _) in self.under(node, "AnimationCurve") {
-                    let c = self.objects.get(&curve)?;
+                    let Some(c) = self.objects.get(&curve) else {
+                        continue;
+                    };
                     let (Some(times), Some(values)) = (
                         c.value("KeyTime").and_then(Prop::ints),
                         c.value("KeyValueFloat").and_then(Prop::floats),
@@ -1291,17 +1302,26 @@ impl Builder<'_> {
         let mut out: Vec<Option<Deform>> = vec![None; self.scene.meshes.len()];
         let rest = crate::animation::rest_worlds(&self.joints);
         let mut keys = 0usize;
+        // The bones of each geometry, read once for the models that share
+        // it.
+        let mut bones_of: HashMap<i64, Option<Bones>> = HashMap::new();
         for pending in std::mem::take(&mut self.pending) {
             let count = pending.raw.len();
-            let skin = self.skin(&pending);
+            let bones = bones_of
+                .entry(pending.geometry)
+                .or_insert_with(|| self.bones(pending.geometry))
+                .clone();
+            let skin = bones.and_then(|b| self.skin(&pending, b, &rest));
             // The shapes, each with its weight at rest and its curve.
             let mut shapes = Vec::new();
             let mut weights = Vec::new();
             let mut curves = Vec::new();
-            for blend in self.deformers(pending.geometry, "BlendShape") {
+            'blends: for blend in self.deformers(pending.geometry, "BlendShape") {
                 for channel in self.deformers(blend, "BlendShapeChannel") {
-                    if shapes.len() >= deform::SHAPES {
-                        break;
+                    if shapes.len() >= deform::SHAPES
+                        || self.shape_numbers.saturating_add(count) > deform::SHAPE_NUMBERS
+                    {
+                        break 'blends;
                     }
                     let Some(shape) = self
                         .under(channel, "Geometry")
@@ -1316,9 +1336,14 @@ impl Builder<'_> {
                     ) else {
                         continue;
                     };
-                    self.shape_numbers += count;
+                    // What a shape takes to read: its own numbers, and those
+                    // of the corners it moves.
+                    self.shape_numbers = self
+                        .shape_numbers
+                        .saturating_add(count)
+                        .saturating_add(indexes.len());
                     if self.shape_numbers > deform::SHAPE_NUMBERS {
-                        break;
+                        break 'blends;
                     }
                     let mut by_point: HashMap<usize, [f32; 3]> = HashMap::new();
                     for (i, d) in indexes.iter().zip(moves.as_chunks::<3>().0) {
@@ -1404,15 +1429,17 @@ impl Builder<'_> {
         out
     }
 
-    /// The skin of a mesh of a geometry: its bones, with what takes the
-    /// corners into each, and the four bones of most weight for each
-    /// corner, by its control point.
-    fn skin(&self, pending: &Pending) -> Option<Skin> {
-        let skin = *self.deformers(pending.geometry, "Skin").first()?;
+    /// The bones of the skin of a geometry, with what takes its control
+    /// points into each, and the four bones of most weight for each
+    /// control point.
+    fn bones(&self, geometry: i64) -> Option<Bones> {
+        let skin = *self.deformers(geometry, "Skin").first()?;
         let mut joints = Vec::new();
-        let mut by_point: HashMap<usize, Vec<(u16, f32)>> = HashMap::new();
+        let mut by_point: HashMap<usize, [(u16, f32); 4]> = HashMap::new();
         for cluster in self.deformers(skin, "Cluster") {
-            let node = *self.objects.get(&cluster)?;
+            let Some(node) = self.objects.get(&cluster).copied() else {
+                continue;
+            };
             let Some(&joint) = self
                 .under(cluster, "Model")
                 .first()
@@ -1431,9 +1458,13 @@ impl Builder<'_> {
             let Some(into) = invert(&link).map(|l| mul(&transform, &l)) else {
                 continue;
             };
+            // One slot is left for the model of the mesh.
             let Ok(slot) = u16::try_from(joints.len()) else {
                 break;
             };
+            if slot == u16::MAX {
+                break;
+            }
             joints.push((joint, into));
             let indexes = node
                 .value("Indexes")
@@ -1444,31 +1475,54 @@ impl Builder<'_> {
                 .and_then(Prop::floats)
                 .unwrap_or_default();
             for (i, w) in indexes.iter().zip(&weights) {
-                if let Ok(i) = usize::try_from(*i)
-                    && *w > 0.0
-                    && w.is_finite()
+                let (Ok(i), w) = (usize::try_from(*i), *w as f32) else {
+                    continue;
+                };
+                if !(w > 0.0 && w.is_finite()) {
+                    continue;
+                }
+                // In place of the least weight of the four, if heavier.
+                let four = by_point.entry(i).or_default();
+                if let Some(least) = four.iter_mut().min_by(|a, b| a.1.total_cmp(&b.1))
+                    && least.1 < w
                 {
-                    by_point.entry(i).or_default().push((slot, *w as f32));
+                    *least = (slot, w);
                 }
             }
         }
-        if joints.is_empty() {
+        (!joints.is_empty()).then_some((joints, by_point))
+    }
+
+    /// The skin of a mesh of a geometry with bones: a corner that no bone
+    /// weighs goes with the model of the mesh. None when the skins of
+    /// the scene have too many joints.
+    fn skin(
+        &mut self,
+        pending: &Pending,
+        (mut joints, by_point): Bones,
+        rest: &[Matrix],
+    ) -> Option<Skin> {
+        let model = u16::try_from(joints.len()).ok()?;
+        let into = rest
+            .get(pending.joint)
+            .and_then(invert)
+            .map(|w| mul(&pending.place, &w))?;
+        joints.push((pending.joint, into));
+        self.skin_joints = self.skin_joints.saturating_add(joints.len());
+        if self.skin_joints > deform::SKIN_JOINTS {
             return None;
         }
         let influences = pending
             .points
             .iter()
-            .map(|p| {
-                let mut all = by_point.get(p).cloned().unwrap_or_default();
-                all.sort_by(|a, b| b.1.total_cmp(&a.1));
-                let mut four = [(0u16, 0f32); 4];
-                for (slot, w) in four.iter_mut().zip(all) {
-                    *slot = w;
-                }
-                four
+            .map(|p| match by_point.get(p) {
+                Some(four) if four.iter().any(|(_, w)| *w > 0.0) => *four,
+                _ => [(model, 1.0), (0, 0.0), (0, 0.0), (0, 0.0)],
             })
             .collect();
-        Some(Skin { joints, influences })
+        let mut skin = Skin { joints, influences };
+        skin.clean();
+        Some(skin)
     }
 
     /// What an object hangs from, with the property it is connected to.
@@ -1491,6 +1545,9 @@ fn weights_track(curves: &[Option<(Vec<f64>, Vec<f64>)>], rest: &[f32]) -> Optio
         .collect();
     times.sort_by(f64::total_cmp);
     times.dedup();
+    if times.len().saturating_mul(rest.len()) > limits::ANIMATION_KEYS {
+        return None;
+    }
     let value_at = |curve: &(Vec<f64>, Vec<f64>), time: f64| -> f64 {
         let (t, v) = curve;
         let next = t.partition_point(|k| *k <= time);
@@ -1609,6 +1666,7 @@ pub(crate) fn read(bytes: &[u8], files: &mut dyn FnMut(&str) -> Option<Vec<u8>>)
         corners: 0,
         pending: Vec::new(),
         shape_numbers: 0,
+        skin_joints: 0,
     };
     let mut seen = HashSet::new();
     for (model, _) in builder.under(0, "Model") {
