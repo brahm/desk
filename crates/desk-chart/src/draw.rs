@@ -1204,9 +1204,43 @@ fn label_room(cx: &Ctx<'_>, part: ChartPart, texts: &[String], angle: i16, side:
     }
 }
 
+/// Narrows the plot, from `x0` and of width `w`, so that labels turned
+/// below it stay in the area of the chart (B-087): written up to the
+/// right they reach left of their tick as far as `widest * cos`, down to
+/// the right they reach as far right.
+fn keep_turned_labels_in(
+    cx: &Ctx<'_>,
+    part: ChartPart,
+    texts: &[String],
+    angle: i16,
+    area: (f32, f32, f32, f32),
+    x0: &mut f32,
+    w: &mut f32,
+) {
+    let a = label_angle(angle).to_radians();
+    if a == 0.0 {
+        return;
+    }
+    let widest = texts
+        .iter()
+        .map(|t| cx.width_in(part, t, cx.size))
+        .fold(0.0, f32::max);
+    let reach = widest * a.cos();
+    if a > 0.0 {
+        let extra = (reach - (*x0 - area.0)).max(0.0);
+        *x0 += extra;
+        *w -= extra;
+    } else {
+        let extra = (reach - (area.0 + area.2 - (*x0 + *w))).max(0.0);
+        *w -= extra;
+    }
+}
+
 /// A label of an axis at a point of it, written at an angle (B-087):
 /// level labels sit centred below it or ended beside it, as before; a
-/// turned label ends at the point, with its middle on it.
+/// label turned below ends at the point, with its middle on it, and one
+/// turned beside the axis is centred on the point, as far out as it
+/// takes.
 #[allow(clippy::too_many_arguments)]
 fn axis_label(
     cx: &mut Ctx<'_>,
@@ -1227,15 +1261,14 @@ fn axis_label(
             // The baseline sits off the middle of the letters by a third
             // of their size, across the line they are written along.
             let a = deg.to_radians();
-            let (tx, ty) = match side {
-                Side::Below => (at.0, at.1 + 4.0),
-                Side::Left => (at.0 - 4.0, at.1),
-                Side::Right => (at.0 + 4.0, at.1),
-            };
-            let align = match side {
-                Side::Below if deg < 0.0 => Align::Start,
-                Side::Right => Align::Start,
-                _ => Align::End,
+            // Beside the axis, the middle of the label is half as far out
+            // as the label is wide, turned.
+            let half = (cx.width_in(part, &text, size) * a.cos().abs() + s * a.sin().abs()) / 2.0;
+            let (tx, ty, align) = match side {
+                Side::Below if deg < 0.0 => (at.0, at.1 + 4.0, Align::Start),
+                Side::Below => (at.0, at.1 + 4.0, Align::End),
+                Side::Left => (at.0 - 4.0 - half, at.1, Align::Middle),
+                Side::Right => (at.0 + 4.0 + half, at.1, Align::Middle),
             };
             (tx + s * 0.35 * a.sin(), ty + s * 0.35 * a.cos(), align)
         }
@@ -1384,6 +1417,15 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
         x0 += cat_label_w;
         w -= cat_label_w;
         h -= value_label_w;
+        if chart.value_axis.labels {
+            let texts: Vec<String> = r1
+                .ticks()
+                .iter()
+                .map(|v| axis_text(cx, &chart.value_axis, *v))
+                .collect();
+            let (part, angle) = (ChartPart::ValueAxis, chart.value_axis.label_angle);
+            keep_turned_labels_in(cx, part, &texts, angle, area, &mut x0, &mut w);
+        }
     } else {
         x0 += value_label_w;
         w -= value_label_w;
@@ -1395,6 +1437,8 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
                 ca.label_angle,
                 cat_side,
             );
+            let (part, angle) = (ChartPart::CategoryAxis, ca.label_angle);
+            keep_turned_labels_in(cx, part, &cat_labels, angle, area, &mut x0, &mut w);
         }
     }
     // Room for the depth of 3D bars.
@@ -2313,13 +2357,15 @@ fn scatter(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
         .iter()
         .map(|v| axis_text(cx, &chart.x_axis, *v))
         .collect();
-    let x_room = label_room(
-        cx,
-        ChartPart::CategoryAxis,
-        &x_texts,
-        chart.x_axis.label_angle,
-        Side::Below,
-    );
+    // Labels that are off keep the room of a level line, as before.
+    let x_angle = if chart.x_axis.labels {
+        chart.x_axis.label_angle
+    } else {
+        0
+    };
+    let part = ChartPart::CategoryAxis;
+    keep_turned_labels_in(cx, part, &x_texts, x_angle, area, &mut x0, &mut w);
+    let x_room = label_room(cx, part, &x_texts, x_angle, Side::Below);
     h -= x_room;
     if let Some(t) = &chart.x_axis.title {
         h -= cs * 1.3;
@@ -3813,14 +3859,48 @@ mod tests {
                 .all(|(_, a, al)| *a == -45.0 && *al == Align::Start)
         );
 
-        // The labels of a value axis turn too.
+        // Turned, long labels stay in the chart, on its left and right.
+        let n = chart.data.cols.len();
+        chart.data.cols[0] = "The northeast region".into();
+        chart.data.cols[n - 1] = "The southwest region".into();
+        let names = chart.data.cols.clone();
+        for angle in [45, 90, -45, -90] {
+            chart.category_axis.label_angle = angle;
+            let d = draw(&chart, 400.0, 300.0, &rough_width, ',', '.');
+            let mut seen = 0;
+            for m in &d.marks {
+                if let Mark::Text {
+                    x,
+                    text,
+                    size,
+                    angle: a,
+                    align,
+                    ..
+                } = m
+                    && names.contains(text)
+                {
+                    seen += 1;
+                    let reach = rough_width(text, *size) * a.to_radians().cos();
+                    let (left, right) = match align {
+                        Align::End => (x - reach, *x),
+                        _ => (*x, x + reach),
+                    };
+                    assert!(
+                        left >= -0.5 && right <= 400.5,
+                        "{angle} {text} {left} {right}"
+                    );
+                }
+            }
+            assert_eq!(seen, n);
+        }
+
+        // The labels of a value axis turn too, centred on their ticks.
         chart.value_axis.label_angle = 90;
         let d = draw(&chart, 400.0, 300.0, &rough_width, ',', '.');
-        assert!(
-            d.marks.iter().any(
-                |m| matches!(m, Mark::Text { text, angle, .. } if text == "0" && *angle == 90.0)
-            )
-        );
+        assert!(d.marks.iter().any(|m| matches!(
+            m,
+            Mark::Text { text, angle, align: Align::Middle, .. } if text == "0" && *angle == 90.0
+        )));
     }
 
     #[test]

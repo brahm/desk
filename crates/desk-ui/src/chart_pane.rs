@@ -1485,7 +1485,13 @@ impl ChartGroups {
             row.set_visible(choice != AxisChoice::Y2);
         }
         self.minor_steps.set_visible(choice != AxisChoice::Y2);
-        self.minor_steps.set_sensitive(axis.minor_gridlines);
+        // A logarithmic scale has no minor gridlines.
+        self.minor_steps
+            .set_sensitive(axis.minor_gridlines && axis.scale != Scale::Logarithmic);
+        // The labels of a radar chart go round it, level.
+        let radar = chart.kind == ChartKind::Radar;
+        self.label_angle.set_visible(!radar);
+        self.category_angle.set_visible(!radar);
         // The references of W144 are on the value axis of y.
         self.references
             .set_visible(self.references.is_visible() && choice == AxisChoice::Y);
