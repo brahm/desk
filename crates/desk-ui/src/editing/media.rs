@@ -457,6 +457,115 @@ impl TextEditor {
     }
 }
 
+/// The frame of an object whose file is replaced by one of `size`: as
+/// wide as it was, from the same corner, and as high as the new file
+/// shows at that width (B-089).
+fn replaced_frame(frame: desk_model::Frame, size: (f64, f64)) -> desk_model::Frame {
+    let (w, h) = size;
+    if w <= 0.0 || h <= 0.0 || !w.is_finite() || !h.is_finite() {
+        return frame;
+    }
+    desk_model::Frame {
+        height: desk_model::Length::from_pt(frame.width.to_pt() * h / w),
+        ..frame
+    }
+}
+
+impl TextEditor {
+    /// Replace of the Image tab of Pages 15.4 (B-089): the selected
+    /// picture shows another, in the same place and as wide, with its
+    /// wrap, style, adjustments and the shape of its mask; Instant Alpha
+    /// and the part of the old picture that the mask showed go, and a
+    /// tight wrap is traced again. One change to undo.
+    pub fn replace_picture(&self, picture: desk_model::Picture) {
+        let Some(info) = self.object_info() else {
+            return;
+        };
+        if !matches!(info.object.kind, ObjectKind::Image(_)) {
+            return;
+        }
+        let size = (f64::from(picture.width()), f64::from(picture.height()));
+        self.change_objects("Replace File", &[info.object.id], move |object, _| {
+            object.kind = ObjectKind::Image(picture.clone());
+            object.frame = replaced_frame(object.frame, size);
+            object.picture.mask = None;
+            object.picture.alpha = Default::default();
+            object.picture.alpha_kept = None;
+            if object.contour.is_some() {
+                desk_render::trace_contour(object);
+            }
+        });
+    }
+
+    /// Replace of the Movie tab of Pages 15.4 (B-089): the selected movie
+    /// or sound plays another file, in the same place, keeping how it
+    /// repeats, its volume and its description; a movie is as wide as it
+    /// was and as high as the new one shows, and a sound is the size of
+    /// a speaker. Its start, stop and poster frame are those of the new
+    /// file. One change to undo.
+    pub fn replace_media(&self, media: Media) {
+        let Some(info) = self.object_info() else {
+            return;
+        };
+        if !matches!(info.object.kind, ObjectKind::Media(_)) {
+            return;
+        }
+        let id = info.object.id;
+        let weak = self.downgrade();
+        crate::media::probe(&media.clone(), 0, move |poster, duration| {
+            let Some(this) = weak.upgrade() else {
+                return;
+            };
+            let mut media = media;
+            media.poster = poster;
+            media.duration = duration;
+            this.change_objects("Replace File", &[id], move |object, _| {
+                let ObjectKind::Media(old) = &object.kind else {
+                    return;
+                };
+                let mut new = media.clone();
+                new.repeat = old.repeat;
+                new.volume = old.volume;
+                new.description = old.description.clone();
+                object.frame = if new.is_sound() {
+                    desk_model::Frame {
+                        width: desk_model::Length::from_pt(SPEAKER),
+                        height: desk_model::Length::from_pt(SPEAKER),
+                        ..object.frame
+                    }
+                } else {
+                    replaced_frame(object.frame, media_size(&new, (f64::MAX, f64::MAX)))
+                };
+                object.kind = ObjectKind::Media(new);
+            });
+        });
+    }
+
+    /// Replace of the 3D Object tab of Pages 15.4 (B-089): the selected
+    /// 3D object shows another model in the same frame, turned as it
+    /// was and with its description. One change to undo.
+    pub fn replace_model(&self, model: desk_model::Model3d) {
+        let Some(info) = self.object_info() else {
+            return;
+        };
+        if !matches!(info.object.kind, ObjectKind::Model(_)) {
+            return;
+        }
+        self.change_objects("Replace File", &[info.object.id], move |object, _| {
+            let ObjectKind::Model(old) = &object.kind else {
+                return;
+            };
+            let mut new = model.clone();
+            new.yaw = old.yaw;
+            new.pitch = old.pitch;
+            new.roll = old.roll;
+            new.description = old.description.clone();
+            new.moment = None;
+            object.kind = ObjectKind::Model(new);
+        });
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -537,6 +646,56 @@ mod tests {
             assert!(size(&editor) < before / 2);
             editor.undo();
             assert_eq!(size(&editor), before);
+        });
+    }
+
+    #[test]
+    fn b_089_replace_keeps_the_place_of_a_picture() {
+        crate::with_gtk(|| {
+            let png = |w: u32, h: u32| {
+                let mut bytes = b"\x89PNG\r\n\x1a\n\0\0\0\x0dIHDR".to_vec();
+                bytes.extend_from_slice(&w.to_be_bytes());
+                bytes.extend_from_slice(&h.to_be_bytes());
+                desk_model::Picture::from_png(bytes).unwrap()
+            };
+            let mut document = desk_model::Document::new_word_processing();
+            let mut object = Object::new(
+                document.new_id(),
+                ObjectKind::Image(png(100, 100)),
+                desk_model::Frame::from_pt(10.0, 20.0, 200.0, 200.0),
+            );
+            object.anchor = Anchor::Page(0);
+            object.wrap = desk_model::Wrap::AboveAndBelow;
+            object.picture.mask = Some(desk_model::Frame::from_pt(-10.0, -10.0, 220.0, 220.0));
+            object.picture.alpha = vec![desk_model::AlphaSeed {
+                x: 1,
+                y: 1,
+                tolerance: 10,
+            }]
+            .into();
+            let id = object.id;
+            document
+                .apply(desk_model::Op::InsertObject { index: 0, object })
+                .unwrap();
+            let view = crate::view::DocumentView::new();
+            let editor = TextEditor::new(&view, document);
+            editor.select_objects(vec![id]);
+            editor.replace_picture(png(400, 100));
+            let object = editor.document().objects().get(id).unwrap().clone();
+            assert!(matches!(&object.kind, ObjectKind::Image(p) if p.width() == 400));
+            // As wide and from the same corner, as high as the new one.
+            assert_eq!(
+                object.frame,
+                desk_model::Frame::from_pt(10.0, 20.0, 200.0, 50.0)
+            );
+            assert_eq!(object.wrap, desk_model::Wrap::AboveAndBelow);
+            assert_eq!(object.picture.mask, None);
+            assert!(object.picture.alpha.is_empty());
+            // One change to undo.
+            editor.undo();
+            let object = editor.document().objects().get(id).unwrap().clone();
+            assert!(matches!(&object.kind, ObjectKind::Image(p) if p.width() == 100));
+            assert_eq!(object.frame.height, desk_model::Length::from_pt(200.0));
         });
     }
 }

@@ -37,6 +37,10 @@ pub struct ModelGroup {
 impl ModelGroup {
     pub fn new(editor: EditorOf) -> Rc<Self> {
         let group = compact::Group::builder().title(tr("3D Object")).build();
+        group.add(&crate::replace_file::row(
+            editor.clone(),
+            crate::replace_file::Replaced::Model,
+        ));
         let yaw = compact::SpinRow::with_range(-180.0, 180.0, 5.0);
         yaw.set_title(&tr("Turn"));
         yaw.set_subtitle(&tr("Degrees about the vertical axis"));

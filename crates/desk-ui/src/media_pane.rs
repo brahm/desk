@@ -114,6 +114,10 @@ impl MediaGroup {
             .title(tr("Movie and Sound"))
             .header_suffix(&play)
             .build();
+        group.add(&crate::replace_file::row(
+            editor.clone(),
+            crate::replace_file::Replaced::Media,
+        ));
         let trim = TrimBar::new();
         group.add_widget(trim.widget());
         let poster_picture = gtk::Picture::builder()

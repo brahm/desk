@@ -80,6 +80,7 @@ mod properties;
 mod record_dialog;
 mod recorder;
 mod recovery;
+mod replace_file;
 mod review_bar;
 mod ruler;
 mod saved_fills;

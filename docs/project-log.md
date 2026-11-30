@@ -3995,6 +3995,9 @@ paragraph, and objects on a second page.
 - Then Populate With of the merge (B-080): Match Fields chooses the
   field of the source for each merge field, and whether a field with no
   datum takes the closest one; both are kept in `settings.xml`.
+- Then replacing the file of an object (B-089): Replace in the Image,
+  Movie and Sound, and 3D Object groups swaps the file and keeps the
+  place, width, wrap and description, in one change to undo.
 
 ## Decisions, with their reasons and consequences
 

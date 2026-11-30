@@ -163,6 +163,10 @@ impl PictureGroup {
         let reset_row = compact::ActionRow::new();
         reset_row.add_suffix(&reset);
         let group = compact::Group::builder().title(tr("Image")).build();
+        group.add(&crate::replace_file::row(
+            editor.clone(),
+            crate::replace_file::Replaced::Picture,
+        ));
         group.add(&mask);
         group.add(&mask_shape);
         group.add(&scale);
