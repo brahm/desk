@@ -672,7 +672,7 @@ pub struct TextProperties {
     pub outline: Option<bool>,
     /// `fo:text-shadow`.
     pub shadow: Option<TextShadow>,
-    /// `style:text-emphasis`: `none`, or a mark and its side, as
+    /// `style:text-emphasize`: `none`, or a mark and its side, as
     /// `dot above` (W071).
     pub emphasis: Option<String>,
     /// `fo:background-color`.

@@ -5283,7 +5283,7 @@ fn toc_scope(source: &odf::TextDocument, scope: Option<&str>) -> TocScope {
     }
 }
 
-/// An emphasis mark from `style:text-emphasis` (W071): a shape and
+/// An emphasis mark from `style:text-emphasize` (W071): a shape and
 /// `above` or `below`, or `none`.
 fn emphasis(value: &str) -> desk_model::Emphasis {
     use desk_model::EmphasisMark;
@@ -5301,7 +5301,7 @@ fn emphasis(value: &str) -> desk_model::Emphasis {
     }
 }
 
-/// `style:text-emphasis` of an emphasis mark (W071).
+/// `style:text-emphasize` of an emphasis mark (W071).
 fn odf_emphasis(emphasis: desk_model::Emphasis) -> String {
     use desk_model::EmphasisMark;
     let mark = match emphasis.mark {

@@ -91,7 +91,7 @@ fn w071_readings_and_marks_survive_odt() {
         "{content}"
     );
     assert!(
-        content.contains("style:text-emphasis=\"dot above\""),
+        content.contains("style:text-emphasize=\"dot above\""),
         "{content}"
     );
     check(&read_odt(&bytes).unwrap());
