@@ -657,7 +657,7 @@ pub(crate) fn export_chart(chart: &Chart, width: f64, height: f64) -> odf::Chart
         horizontal: chart.kind.is_horizontal(),
         stacked: chart.kind.is_stacked(),
         three_d: chart.three_d,
-        cylinder: chart.scene.bar_shape == BarShape::Cylinder,
+        cylinder: chart.kind.has_bars() && chart.scene.bar_shape == BarShape::Cylinder,
         categories: (0..chart.category_count())
             .map(|c| chart.category_name(c).to_owned())
             .collect(),
@@ -734,7 +734,7 @@ pub(crate) fn import_chart(
     };
     let mut chart = Chart::new(kind);
     chart.three_d = source.three_d && kind.has_3d();
-    if source.cylinder {
+    if source.cylinder && kind.has_bars() {
         chart.scene.bar_shape = BarShape::Cylinder;
     }
     chart.title = source.title.clone();

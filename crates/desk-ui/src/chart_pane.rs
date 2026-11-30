@@ -1458,11 +1458,11 @@ impl ChartGroups {
         });
         set_switch(&self.bevel, chart.scene.bevel);
         // Columns and bars take a shape; pies, lines and areas none.
-        let bars = matches!(
-            chart.kind,
-            ChartKind::Column | ChartKind::StackedColumn | ChartKind::Bar | ChartKind::StackedBar
-        );
+        let bars = chart.kind.has_bars();
         self.bar_shape.set_visible(bars);
+        // A cylinder has no edges to bevel.
+        self.bevel
+            .set_visible(!(bars && chart.scene.bar_shape == BarShape::Cylinder));
         self.bar_shape.set_selected(match chart.scene.bar_shape {
             BarShape::Rectangle => 0,
             BarShape::Cylinder => 1,

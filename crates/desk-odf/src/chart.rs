@@ -354,7 +354,16 @@ pub(crate) fn read_chart(content: &str) -> Result<Option<ChartDocument>, OdfErro
             .child(CHART, "domain")
             .and_then(|d| d.attr(TABLE, "cell-range-address"))
             .map(|a| range_values(a, &grid, usize::MAX, number_of));
-        let color = style(series.attr(CHART, "style-name"))
+        // LibreOffice keeps the solid type on each series as well.
+        let own = style(series.attr(CHART, "style-name"));
+        if own
+            .and_then(|s| s.child(STYLE, "chart-properties"))
+            .and_then(|p| p.attr(CHART, "solid-type"))
+            == Some("cylinder")
+        {
+            out.cylinder = true;
+        }
+        let color = own
             .and_then(|s| s.child(STYLE, "graphic-properties"))
             .and_then(|g| {
                 g.attr(DRAW, "fill-color")
@@ -639,6 +648,24 @@ mod tests {
         assert_eq!(read_chart(&content).unwrap().unwrap(), chart);
         assert_eq!(column_name(27), "AB");
         assert_eq!(cell_ref("$AB$3"), Some((27, 2)));
+    }
+
+    #[test]
+    fn b_086_cylinders_are_read_from_the_series_as_libreoffice_keeps_them() {
+        let content = format!(
+            r#"<office:document-content xmlns:office="{OFFICE}" xmlns:chart="{CHART}" xmlns:style="{STYLE}"><office:automatic-styles><style:style style:name="ch3" style:family="chart"><style:chart-properties chart:solid-type="cylinder"/></style:style></office:automatic-styles><office:body><office:chart><chart:chart chart:class="chart:bar"><chart:plot-area><chart:series chart:style-name="ch3"/></chart:plot-area></chart:chart></office:chart></office:body></office:document-content>"#
+        );
+        assert!(read_chart(&content).unwrap().unwrap().cylinder);
+        // Written by Desk, on the plot area of a 3D chart, and read back.
+        let chart = ChartDocument {
+            class: "bar".into(),
+            three_d: true,
+            cylinder: true,
+            ..ChartDocument::default()
+        };
+        let (content, _) = write_chart(&chart);
+        assert!(content.contains(r#"chart:solid-type="cylinder""#));
+        assert_eq!(read_chart(&content).unwrap().unwrap(), chart);
     }
 
     /// The content of a chart with one series over `rows`, whose data
