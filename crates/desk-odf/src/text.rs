@@ -402,6 +402,13 @@ pub struct TextSettings {
     pub merge_table: Option<String>,
     /// `MergeSourceKind`: `contacts`, `vcard` or `spreadsheet`.
     pub merge_kind: Option<String>,
+    /// `MergePopulateWith`: the field of the source that fills a merge
+    /// field, one per line, the name of the merge field and that of the
+    /// field of the source with a tab between them (B-080).
+    pub merge_populate: Vec<(String, String)>,
+    /// `MergeClosestMatch`: `false` when a merge field without a datum
+    /// takes none of another field (B-080).
+    pub merge_closest: Option<bool>,
 }
 
 /// A list style (`text:list-style`).

@@ -154,6 +154,15 @@ pub struct TextSettings {
     /// Where the data of the merge fields come from, once a source is
     /// chosen (W105, MAL-04).
     pub merge_source: Option<crate::MergeSource>,
+    /// The field of the source that fills each merge field of a recipient
+    /// whose own name is not the one to look up, as Populate With of
+    /// Pages 15.4 chooses it (B-080): the name of the merge field, then
+    /// that of the field or column, in the order of the names.
+    pub merge_populate: Vec<(String, String)>,
+    /// Whether a merge field whose field has no datum takes that of the
+    /// closest field, as the work address for the home one:
+    /// Substitute closest match of Pages 15.4 (MAL-04, B-080).
+    pub merge_closest: bool,
 }
 
 /// Whether the changes made to a document are tracked (W148, REV-03).
@@ -219,11 +228,23 @@ impl Default for TextSettings {
             author_colors: Vec::new(),
             tracking: Tracking::Off,
             merge_source: None,
+            merge_populate: Vec::new(),
+            merge_closest: true,
         }
     }
 }
 
 impl TextSettings {
+    /// The field of the source that fills the merge field of a recipient
+    /// of a name: the one Populate With chose for it, or its own name
+    /// (B-080).
+    pub fn populated<'a>(&'a self, name: &'a str) -> &'a str {
+        self.merge_populate
+            .iter()
+            .find(|(field, _)| field == name)
+            .map_or(name, |(_, source)| source.as_str())
+    }
+
     /// Whether a word may be hyphenated, by the list of words never
     /// hyphenated.
     pub fn may_hyphenate(&self, word: &str) -> bool {

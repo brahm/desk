@@ -2334,6 +2334,8 @@ fn import_text(source: &odf::TextDocument) -> Result<Document, FilterError> {
             },
             links_inactive: text.links_inactive.unwrap_or(false),
             merge_source: merge_source(text),
+            merge_populate: text.merge_populate.clone(),
+            merge_closest: text.merge_closest.unwrap_or(true),
             // The styles suggested, by name (W101).
             bookmark_suggestions: text.bookmark_suggestions.as_ref().map(|names| {
                 names
@@ -4352,6 +4354,8 @@ pub fn export(document: &Document) -> odf::TextDocument {
             merge_kind: merge.0,
             merge_source: merge.1,
             merge_table: merge.2,
+            merge_populate: settings.merge_populate.clone(),
+            merge_closest: (!settings.merge_closest).then_some(false),
             bookmark_suggestions: settings.bookmark_suggestions.as_ref().map(|styles| {
                 styles
                     .iter()

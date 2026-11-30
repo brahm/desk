@@ -3992,6 +3992,9 @@ paragraph, and objects on a second page.
 - Then links to a page of a page layout document (B-079): kept as the
   number of the page, they are numbered again by every edit that moves
   pages, as the objects on the pages are.
+- Then Populate With of the merge (B-080): Match Fields chooses the
+  field of the source for each merge field, and whether a field with no
+  datum takes the closest one; both are kept in `settings.xml`.
 
 ## Decisions, with their reasons and consequences
 

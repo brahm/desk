@@ -782,6 +782,17 @@ pub(crate) fn text_settings(settings: &str) -> TextSettings {
                 Some("CurrentDatabaseDataSource") => out.merge_source = Some(text.to_owned()),
                 Some("CurrentDatabaseCommand") => out.merge_table = Some(text.to_owned()),
                 Some("MergeSourceKind") => out.merge_kind = Some(text.trim().to_owned()),
+                Some("MergePopulateWith") => {
+                    out.merge_populate = text
+                        .lines()
+                        .filter_map(|line| line.split_once('\t'))
+                        .map(|(field, source)| (field.trim(), source.trim()))
+                        .filter(|(field, source)| !field.is_empty() && !source.is_empty())
+                        .take(1_000)
+                        .map(|(field, source)| (field.to_owned(), source.to_owned()))
+                        .collect();
+                }
+                Some("MergeClosestMatch") => out.merge_closest = Some(text.trim() == "true"),
                 Some("BookmarkSuggestions") => {
                     out.bookmark_suggestions = Some(
                         text.lines()

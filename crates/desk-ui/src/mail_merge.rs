@@ -81,11 +81,26 @@ pub fn read_records(source: &MergeSource) -> Result<Records, SourceError> {
 /// The datum that a field of a record shows: a recipient field takes
 /// that of the record, or nothing when it has none; a sender field that
 /// of the person's own card, once the desktop gave it (MAL-01).
-fn datum(records: &Records, record: usize, name: &str, sender: bool) -> Option<String> {
+/// A recipient field takes the field of the source that Populate With
+/// chose for it, and, unless Substitute closest match is off, that of the
+/// closest field when its own has none (B-080).
+fn datum(
+    records: &Records,
+    record: usize,
+    name: &str,
+    sender: bool,
+    settings: &desk_model::TextSettings,
+) -> Option<String> {
     if sender {
         return crate::desktop_contacts::own_card_now().and_then(|c| c.get(name));
     }
-    Some(records.datum(record, name).unwrap_or_default().to_owned())
+    let field = settings.populated(name);
+    let found = if settings.merge_closest {
+        records.datum(record, field)
+    } else {
+        records.value(record, field)
+    };
+    Some(found.unwrap_or_default().to_owned())
 }
 
 /// The merged document of the document of an editor, from its source
@@ -99,8 +114,9 @@ pub fn merged(editor: &TextEditor) -> Result<Document, String> {
     if records.is_empty() {
         return Err(tr("The source has no records."));
     }
+    let settings = document.text_settings().clone();
     desk_model::merge_document(&document, records.len(), &|record, name, sender| {
-        datum(&records, record, name, sender)
+        datum(&records, record, name, sender, &settings)
     })
     .map_err(|e| e.to_string())
 }
@@ -166,6 +182,8 @@ pub struct MailMergeGroup {
     source: compact::ActionRow,
     table: compact::ComboRow,
     fields: gtk::MenuButton,
+    /// Match Fields: the field of the source for each merge field.
+    matching: gtk::Button,
     preview: compact::SwitchRow,
     record: gtk::Label,
     previous: gtk::Button,
@@ -236,6 +254,15 @@ impl MailMergeGroup {
             .title(tr("Add Merge Field"))
             .build();
         add.add_suffix(&fields);
+        let matching = gtk::Button::builder()
+            .label(tr("Match…"))
+            .valign(gtk::Align::Center)
+            .sensitive(false)
+            .build();
+        let matches = compact::ActionRow::builder()
+            .title(tr("Match Fields"))
+            .build();
+        matches.add_suffix(&matching);
         let preview = compact::SwitchRow::builder().title(tr("Preview")).build();
         let previous = gtk::Button::builder()
             .icon_name("go-previous-symbolic")
@@ -272,6 +299,7 @@ impl MailMergeGroup {
         group.add(&source);
         group.add(&table);
         group.add(&add);
+        group.add(&matches);
         group.add(&preview);
         group.add(&stepper);
         group.add_widget(&merge);
@@ -280,6 +308,7 @@ impl MailMergeGroup {
             source,
             table,
             fields,
+            matching,
             preview,
             record,
             previous,
@@ -298,6 +327,12 @@ impl MailMergeGroup {
         this.fields.set_create_popup_func(move |button| {
             if let Some(this) = weak.upgrade() {
                 button.set_menu_model(Some(&this.fields_menu()));
+            }
+        });
+        let weak = Rc::downgrade(&this);
+        this.matching.connect_clicked(move |_| {
+            if let Some(this) = weak.upgrade() {
+                this.match_fields();
             }
         });
         let weak = Rc::downgrade(&this);
@@ -545,6 +580,144 @@ impl MailMergeGroup {
         menu
     }
 
+    /// Match Fields: chooses the field of the source that fills each merge
+    /// field of the document, and whether a field with no datum takes the
+    /// closest one, as Populate With of Pages 15.4 does (B-080).
+    fn match_fields(self: &Rc<Self>) {
+        let Some(source) = self.shown.borrow().clone() else {
+            return;
+        };
+        let weak = Rc::downgrade(self);
+        self.with_contacts(&source, move || {
+            if let Some(this) = weak.upgrade() {
+                this.show_matches();
+            }
+        });
+    }
+
+    /// The dialog of Match Fields.
+    fn show_matches(self: &Rc<Self>) {
+        let Some(editor) = (self.editor)() else {
+            return;
+        };
+        let Some(parent) = self.group.root().and_downcast::<gtk::Window>() else {
+            return;
+        };
+        // The fields as the source has them now.
+        *self.records.borrow_mut() = None;
+        let sources = self.current().map(|r| r.fields.clone()).unwrap_or_default();
+        let settings = editor.document().text_settings().clone();
+        let list = gtk::ListBox::builder()
+            .selection_mode(gtk::SelectionMode::None)
+            .css_classes(["boxed-list"])
+            .build();
+        let names = editor.merge_field_names();
+        let mut choices = vec![tr("Same Name")];
+        choices.extend(sources.iter().cloned());
+        for name in &names {
+            let row = adw::ComboRow::builder()
+                .title(name.as_str())
+                .model(&crate::tab_stops::string_list(choices.iter().cloned()))
+                .build();
+            let chosen = settings
+                .merge_populate
+                .iter()
+                .find(|(field, _)| field == name)
+                .and_then(|(_, source)| sources.iter().position(|s| s == source))
+                .map_or(0, |at| at + 1);
+            row.set_selected(chosen as u32);
+            let weak = Rc::downgrade(self);
+            let name = name.clone();
+            let sources = sources.clone();
+            row.connect_selected_notify(move |row| {
+                let Some(this) = weak.upgrade() else {
+                    return;
+                };
+                let Some(editor) = (this.editor)() else {
+                    return;
+                };
+                let source = (row.selected() as usize)
+                    .checked_sub(1)
+                    .and_then(|at| sources.get(at).cloned());
+                editor.set_merge_populate(&name, source);
+                this.refresh_preview();
+            });
+            list.append(&row);
+        }
+        if names.is_empty() {
+            list.append(
+                &adw::ActionRow::builder()
+                    .title(tr("The document has no merge fields."))
+                    .build(),
+            );
+        }
+        let closest = adw::SwitchRow::builder()
+            .title(tr("Substitute Closest Match"))
+            .subtitle(tr(
+                "A field with no data takes that of the field closest to it",
+            ))
+            .active(settings.merge_closest)
+            .build();
+        let weak = Rc::downgrade(self);
+        closest.connect_active_notify(move |row| {
+            let Some(this) = weak.upgrade() else {
+                return;
+            };
+            if let Some(editor) = (this.editor)() {
+                editor.set_merge_closest(row.is_active());
+                this.refresh_preview();
+            }
+        });
+        let options = gtk::ListBox::builder()
+            .selection_mode(gtk::SelectionMode::None)
+            .css_classes(["boxed-list"])
+            .build();
+        options.append(&closest);
+        let description = gtk::Label::builder()
+            .label(tr(
+                "Choose the field of the source that fills each merge field.",
+            ))
+            .wrap(true)
+            .xalign(0.0)
+            .css_classes(["dim-label"])
+            .build();
+        let content = gtk::Box::builder()
+            .orientation(gtk::Orientation::Vertical)
+            .spacing(12)
+            .margin_top(12)
+            .margin_bottom(24)
+            .margin_start(12)
+            .margin_end(12)
+            .build();
+        content.append(&description);
+        content.append(&list);
+        content.append(&options);
+        let clamp = adw::Clamp::builder().child(&content).build();
+        let scrolled = gtk::ScrolledWindow::builder()
+            .child(&clamp)
+            .hscrollbar_policy(gtk::PolicyType::Never)
+            .propagate_natural_height(true)
+            .build();
+        let view = adw::ToolbarView::new();
+        view.add_top_bar(&adw::HeaderBar::new());
+        view.set_content(Some(&scrolled));
+        let dialog = adw::Dialog::builder()
+            .title(tr("Match Fields"))
+            .content_width(420)
+            .content_height(420)
+            .child(&view)
+            .build();
+        dialog.present(Some(&parent));
+    }
+
+    /// Shows the record of the preview again, with the fields as they are
+    /// matched now.
+    fn refresh_preview(&self) {
+        if self.preview.is_active() {
+            self.show_preview();
+        }
+    }
+
     /// Shows the arrows of the preview, while it is on.
     fn stepper_visible(&self, visible: bool) {
         self.stepper.set_visible(visible);
@@ -586,7 +759,9 @@ impl MailMergeGroup {
         self.previous.set_sensitive(at > 0);
         self.next.set_sensitive(at + 1 < records.len());
         self.stepper_visible(true);
-        let preview: MergePreview = Rc::new(move |name, sender| datum(&records, at, name, sender));
+        let settings = editor.document().text_settings().clone();
+        let preview: MergePreview =
+            Rc::new(move |name, sender| datum(&records, at, name, sender, &settings));
         editor.set_merge_preview(Some(preview));
     }
 
@@ -612,6 +787,7 @@ impl MailMergeGroup {
         *self.shown.borrow_mut() = source.clone();
         self.source.set_subtitle(&source_name(source.as_ref()));
         self.merge.set_sensitive(source.is_some());
+        self.matching.set_sensitive(source.is_some());
         self.fields.set_sensitive(true);
         // Another source: the preview ends, and its records go.
         let read = self.records.borrow().as_ref().map(|(s, _)| s.clone());
@@ -708,11 +884,43 @@ mod tests {
             vec!["First Name".into(), "City".into()],
             vec!["Ana".into(), String::new()],
         ]);
+        let settings = desk_model::TextSettings::default();
         assert_eq!(
-            datum(&records, 0, "First Name", false).as_deref(),
+            datum(&records, 0, "First Name", false, &settings).as_deref(),
             Some("Ana")
         );
-        assert_eq!(datum(&records, 0, "City", false).as_deref(), Some(""));
-        assert_eq!(datum(&records, 0, "First Name", true), None);
+        assert_eq!(
+            datum(&records, 0, "City", false, &settings).as_deref(),
+            Some("")
+        );
+        assert_eq!(datum(&records, 0, "First Name", true, &settings), None);
+    }
+
+    #[test]
+    fn b_080_populate_with_chooses_the_field_and_the_closest_match() {
+        let records = Records::of_table(&[
+            vec!["Nome".into(), "Work Phone".into()],
+            vec!["Ana".into(), "555 0100".into()],
+        ]);
+        // A column of another name fills the field.
+        let mut settings = desk_model::TextSettings {
+            merge_populate: vec![("First Name".into(), "Nome".into())],
+            ..Default::default()
+        };
+        assert_eq!(
+            datum(&records, 0, "First Name", false, &settings).as_deref(),
+            Some("Ana")
+        );
+        // The home phone takes the work one, the closest match...
+        assert_eq!(
+            datum(&records, 0, "Home Phone", false, &settings).as_deref(),
+            Some("555 0100")
+        );
+        // ...unless that is off.
+        settings.merge_closest = false;
+        assert_eq!(
+            datum(&records, 0, "Home Phone", false, &settings).as_deref(),
+            Some("")
+        );
     }
 }
