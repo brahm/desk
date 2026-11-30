@@ -4357,17 +4357,11 @@ impl DocumentWindow {
         direction.connect_activate(move |action, _| {
             let Some(this) = weak.upgrade() else { return };
             let Some(editor) = this.editor() else { return };
-            let paragraph = editor.format().paragraph;
-            let reversed = paragraph.direction.reversed();
+            // The paragraph at the cursor says which way the selection
+            // turns; each paragraph keeps its own alignment, mirrored.
+            let reversed = editor.format().paragraph.direction.reversed();
             action.set_state(&reversed.is_rtl().to_variant());
-            editor.set_paragraph_attrs(
-                "Text Direction",
-                &ParaAttrs {
-                    direction: Some(reversed),
-                    alignment: Some(paragraph.alignment.mirrored()),
-                    ..ParaAttrs::default()
-                },
-            );
+            editor.set_paragraph_direction(reversed);
         });
         self.actions.add_action(&direction);
 

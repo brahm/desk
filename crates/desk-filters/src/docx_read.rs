@@ -197,15 +197,14 @@ fn border(b: Option<w::Border>) -> Option<odf::Border> {
 
 /// The paragraph and text properties of ODF for the formatting of a
 /// paragraph of Word.
-fn paragraph_properties(p: &w::ParaProps) -> odf::Properties {
+/// `inherited_rtl` is whether the style of the paragraph, or the style a
+/// style is based on, runs from right to left.
+fn paragraph_properties(p: &w::ParaProps, inherited_rtl: bool) -> odf::Properties {
     // Left and right are the start and the end of a paragraph from right
-    // to left, for its alignment and its indents (W071).
-    let rtl = p.bidi == Some(true);
-    let (left, right) = if rtl {
-        (p.right, p.left)
-    } else {
-        (p.left, p.right)
-    };
+    // to left, for its alignment and its indents (W071). The margins of
+    // ODF are the start and the end too, as LibreOffice reads them, and
+    // the alignment the side of the page.
+    let rtl = p.bidi.unwrap_or(inherited_rtl);
     let mut out = odf::ParagraphProperties {
         align: p.alignment.map(|a| match a {
             w::Justification::Left if rtl => odf::TextAlign::Right,
@@ -224,8 +223,8 @@ fn paragraph_properties(p: &w::ParaProps) -> odf::Properties {
         }),
         margin_top: p.space_before.map(|s| twips(i64::from(s))),
         margin_bottom: p.space_after.map(|s| twips(i64::from(s))),
-        margin_left: left.map(|l| twips(i64::from(l))),
-        margin_right: right.map(|r| twips(i64::from(r))),
+        margin_left: p.left.map(|l| twips(i64::from(l))),
+        margin_right: p.right.map(|r| twips(i64::from(r))),
         text_indent: p.first_line.map(|f| twips(i64::from(f))),
         keep_with_next: p.keep_next,
         keep_together: p.keep_lines,
@@ -760,7 +759,7 @@ impl<'a> Converter<'a> {
             }
         }
         let (run, paragraph) = &word.defaults;
-        let mut defaults = paragraph_properties(paragraph);
+        let mut defaults = paragraph_properties(paragraph, false);
         defaults.text = odf::TextProperties {
             hyphenate: defaults.text.hyphenate,
             ..text_properties(run)
@@ -775,7 +774,10 @@ impl<'a> Converter<'a> {
                     let name = self.paragraph_style(Some(&style.id));
                     let standard = name == "Standard";
                     has_standard |= standard;
-                    let mut properties = paragraph_properties(&style.paragraph);
+                    let mut properties = paragraph_properties(
+                        &style.paragraph,
+                        self.style_rtl(style.based_on.as_deref()),
+                    );
                     properties.text = odf::TextProperties {
                         hyphenate: properties.text.hyphenate,
                         ..text_properties(&style.run)
@@ -977,6 +979,29 @@ impl<'a> Converter<'a> {
                     .levels
                     .get(usize::from(level))
             })
+    }
+
+    /// Whether a paragraph style of Word runs from right to left, by its
+    /// own `w:bidi`, that of the styles it is based on, or the defaults;
+    /// no style is the default paragraph style (W071).
+    fn style_rtl(&self, id: Option<&str>) -> bool {
+        let styles = &self.word.styles;
+        let mut next = id.or_else(|| {
+            styles
+                .iter()
+                .find(|s| s.default && s.kind == w::StyleKind::Paragraph)
+                .map(|s| s.id.as_str())
+        });
+        for _ in 0..32 {
+            let Some(style) = next.and_then(|id| styles.iter().find(|s| s.id == id)) else {
+                break;
+            };
+            if let Some(bidi) = style.paragraph.bidi {
+                return bidi;
+            }
+            next = style.based_on.as_deref();
+        }
+        self.word.defaults.1.bidi == Some(true)
     }
 
     /// Whether a paragraph style of Word, or one it is based on, sets the
@@ -1278,7 +1303,8 @@ impl<'a> Converter<'a> {
         }
 
         let parent = self.paragraph_style(p.props.style.as_deref());
-        let mut properties = paragraph_properties(&p.props);
+        let mut properties =
+            paragraph_properties(&p.props, self.style_rtl(p.props.style.as_deref()));
         let mut list_style = None;
         let mut member = None;
         match p.props.numbering {
@@ -2186,7 +2212,10 @@ impl<'a> Converter<'a> {
             .to_owned()
         });
         if let Some(p) = first {
-            properties.paragraph.align = paragraph_properties(&p.props).paragraph.align;
+            properties.paragraph.align =
+                paragraph_properties(&p.props, self.style_rtl(p.props.style.as_deref()))
+                    .paragraph
+                    .align;
             let run = p.content.iter().find_map(|i| match i {
                 w::Inline::Run(run) => Some(run),
                 _ => None,

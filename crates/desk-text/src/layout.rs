@@ -941,8 +941,12 @@ impl TextSystem {
                 let first = left + format.first_line_indent.to_pt() as f32;
                 let left = left.min(column - 18.0);
                 format.left_indent = desk_model::Length::from_pt(f64::from(left));
-                format.first_line_indent =
-                    desk_model::Length::from_pt(f64::from(first.min(column - 18.0) - left));
+                // From right to left the first-line indent is on the right,
+                // where the right indent gives way instead (W071).
+                if !format.direction.is_rtl() {
+                    format.first_line_indent =
+                        desk_model::Length::from_pt(f64::from(first.min(column - 18.0) - left));
+                }
             }
             // A table of contents is an object of its own in Pages, whose
             // page numbers end at the edge (B-022).

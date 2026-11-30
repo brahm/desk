@@ -3630,6 +3630,14 @@ impl TextEditor {
         });
     }
 
+    /// Gives the selected paragraphs a direction, mirroring the alignment
+    /// of each that changes (W071).
+    pub fn set_paragraph_direction(&self, direction: desk_model::Direction) {
+        self.format_ranges("Text Direction", move |edit, from, to| {
+            edit.set_paragraph_direction(from, to, direction)
+        });
+    }
+
     /// The styles of drop caps of the document (PXV-06).
     pub fn drop_cap_styles(&self) -> Vec<desk_model::DropCapStyle> {
         self.state

@@ -536,13 +536,23 @@ impl Ruler {
                         ..ParaAttrs::default()
                     },
                 ),
-                (Some(Marker::FirstLine), true) => (
-                    tr("Indent"),
-                    ParaAttrs {
-                        first_line_indent: Some(position - format.left_indent),
-                        ..ParaAttrs::default()
-                    },
-                ),
+                (Some(Marker::FirstLine), true) => {
+                    // From right to left, the first line starts on the
+                    // right, from the right indent (W071).
+                    let first = if format.direction.is_rtl() {
+                        let width = ruler.state.borrow().setup.body_width();
+                        width - format.right_indent - position
+                    } else {
+                        position - format.left_indent
+                    };
+                    (
+                        tr("Indent"),
+                        ParaAttrs {
+                            first_line_indent: Some(first),
+                            ..ParaAttrs::default()
+                        },
+                    )
+                }
                 (Some(marker @ (Marker::LeftMargin | Marker::RightMargin)), true) => {
                     let setup = ruler.state.borrow().setup;
                     let Some((setup, shift)) = moved_margin(setup, marker, drag.position) else {
@@ -769,10 +779,17 @@ fn column_edges(setup: &PageSetup, layout: &desk_model::Layout) -> Vec<(Marker, 
 /// places, in points from the left edge of the text.
 fn markers(format: &ParaFormat, width: f64) -> Vec<(Marker, f64)> {
     let left = format.left_indent.to_pt();
+    let right = width - format.right_indent.to_pt();
+    // The first line starts at the right indent from right to left (W071).
+    let first = if format.direction.is_rtl() {
+        right - format.first_line_indent.to_pt()
+    } else {
+        left + format.first_line_indent.to_pt()
+    };
     let mut out = vec![
         (Marker::Left, left),
-        (Marker::FirstLine, left + format.first_line_indent.to_pt()),
-        (Marker::Right, width - format.right_indent.to_pt()),
+        (Marker::FirstLine, first),
+        (Marker::Right, right),
     ];
     out.extend(
         format
@@ -884,6 +901,13 @@ mod tests {
         );
         assert_eq!(format_number(2.0), "2");
         assert_eq!(format_number(2.5), "2.5");
+        // From right to left, the first line starts at the right indent.
+        let rtl = ParaFormat {
+            direction: desk_model::Direction::RightToLeft,
+            right_indent: Length::from_points(10),
+            ..format
+        };
+        assert!(markers(&rtl, 400.0).contains(&(Marker::FirstLine, 408.0)));
     }
 
     #[test]

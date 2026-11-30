@@ -246,7 +246,9 @@ fn border(width: Length, color: Rgba, style: BorderStyle, offset: Length) -> w::
 
 /// The paragraph properties that `attrs` sets, as Word writes them, with
 /// `resolved` for the size of the text.
-fn para_props(attrs: &ParaAttrs, size: f64) -> w::ParaProps {
+/// `rtl` is whether the paragraph or the style runs from right to left,
+/// with what it inherits (W071).
+fn para_props(attrs: &ParaAttrs, size: f64, rtl: bool) -> w::ParaProps {
     let borders = attrs.border.as_ref().map(|b| {
         let line =
             (b.sides != BorderSides::None).then(|| border(b.width, b.color, b.style, b.offset));
@@ -260,7 +262,6 @@ fn para_props(attrs: &ParaAttrs, size: f64) -> w::ParaProps {
     });
     // Word reads left and right as the start and the end of a paragraph
     // from right to left, its indents as its alignment (W071).
-    let rtl = attrs.direction.is_some_and(Direction::is_rtl);
     let (start, end) = if rtl {
         (attrs.right_indent, attrs.left_indent)
     } else {
@@ -269,12 +270,22 @@ fn para_props(attrs: &ParaAttrs, size: f64) -> w::ParaProps {
     w::ParaProps {
         style: None,
         numbering: None,
-        alignment: attrs.alignment.map(|a| match a.mirrored_if(rtl) {
-            Alignment::Left | Alignment::Auto => w::Justification::Left,
-            Alignment::Center => w::Justification::Center,
-            Alignment::Right => w::Justification::Right,
-            Alignment::Justify => w::Justification::Both,
-        }),
+        // Auto is on the left, as Desk lays it out, before mirroring.
+        alignment: attrs
+            .alignment
+            .map(|a| {
+                match a {
+                    Alignment::Auto => Alignment::Left,
+                    a => a,
+                }
+                .mirrored_if(rtl)
+            })
+            .map(|a| match a {
+                Alignment::Left | Alignment::Auto => w::Justification::Left,
+                Alignment::Center => w::Justification::Center,
+                Alignment::Right => w::Justification::Right,
+                Alignment::Justify => w::Justification::Both,
+            }),
         bidi: attrs.direction.map(Direction::is_rtl),
         space_before: attrs.space_before.map(utwips),
         space_after: attrs.space_after.map(utwips),
@@ -957,7 +968,11 @@ impl<'a> Exporter<'a> {
         let style = paragraph.style();
         let format: ParaFormat = styles.resolve_paragraph(style, paragraph.attrs());
         let size = styles.printed_character(style).font_size.to_pt();
-        let mut props = para_props(&paragraph.attrs().without_structure(), size);
+        let mut props = para_props(
+            &paragraph.attrs().without_structure().with_sides_of(&format),
+            size,
+            format.direction.is_rtl(),
+        );
         props.page_break_before = paragraph.attrs().page_break_before.filter(|b| *b);
         props.style = self.style_ids.get(&style).cloned();
         self.list(paragraph, &format, &mut props);
@@ -1759,6 +1774,7 @@ fn export(document: &Document, extras: &DocxExtras) -> w::WordDocument {
         para_props(
             &ParaAttrs::from(ParaFormat::default()).without_structure(),
             12.0,
+            false,
         ),
     );
     exporter.out.defaults.1.tabs.clear();
@@ -1770,6 +1786,7 @@ fn export(document: &Document, extras: &DocxExtras) -> w::WordDocument {
         match style {
             Style::Paragraph(p) => {
                 let resolved = styles.printed_character(p.id);
+                let format = styles.resolve_paragraph(p.id, &ParaAttrs::default());
                 exporter.out.styles.push(w::Style {
                     id,
                     name: style_name(&p.name),
@@ -1778,8 +1795,9 @@ fn export(document: &Document, extras: &DocxExtras) -> w::WordDocument {
                     next: parent(p.next),
                     default: p.id == default,
                     paragraph: para_props(
-                        &p.paragraph.without_structure(),
+                        &p.paragraph.without_structure().with_sides_of(&format),
                         resolved.font_size.to_pt(),
+                        format.direction.is_rtl(),
                     ),
                     run: run_props(&p.character.without_field(), &resolved),
                 });

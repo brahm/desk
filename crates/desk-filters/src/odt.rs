@@ -738,13 +738,19 @@ fn para_attrs(p: &odf::ParagraphProperties, t: &odf::TextProperties) -> ParaAttr
         odf::WritingMode::RlTb => Some(Direction::RightToLeft),
         _ => None,
     });
-    // Start and end are on the right and the left from right to left.
+    // From right to left, LibreOffice reads `fo:margin-left` as the indent
+    // at the start of the line, on the right, and `fo:text-align` start
+    // and end as left and right whatever the direction; Desk reads them as
+    // LibreOffice writes them (W071).
     let rtl = direction.is_some_and(Direction::is_rtl);
+    let (margin_left, margin_right) = if rtl {
+        (p.margin_right, p.margin_left)
+    } else {
+        (p.margin_left, p.margin_right)
+    };
     ParaAttrs {
         hyphenate: t.desk_hyphenate.or(t.hyphenate),
         alignment: p.align.map(|a| match a {
-            odf::TextAlign::Start if rtl => Alignment::Right,
-            odf::TextAlign::End if rtl => Alignment::Left,
             odf::TextAlign::Start | odf::TextAlign::Left => Alignment::Left,
             odf::TextAlign::Center => Alignment::Center,
             odf::TextAlign::End | odf::TextAlign::Right => Alignment::Right,
@@ -755,8 +761,8 @@ fn para_attrs(p: &odf::ParagraphProperties, t: &odf::TextProperties) -> ParaAttr
         space_before: p.margin_top.map(length),
         space_after: p.margin_bottom.map(length),
         first_line_indent: p.text_indent.map(length),
-        left_indent: p.margin_left.map(length),
-        right_indent: p.margin_right.map(length),
+        left_indent: margin_left.map(length),
+        right_indent: margin_right.map(length),
         page_break_before: p.break_before.and_then(|b| match b {
             odf::Break::Page => Some(true),
             odf::Break::Column => None,
@@ -975,13 +981,22 @@ fn tabs_move_at(attrs: &ParaAttrs, resolved: &ParaFormat) -> bool {
     (attrs.tab_stops.is_some() || attrs.left_indent.is_some()) && !resolved.tab_stops.is_empty()
 }
 
-fn paragraph_properties(a: &ParaAttrs) -> odf::ParagraphProperties {
-    // From right to left, the start is on the right (W071).
-    let rtl = a.direction.is_some_and(Direction::is_rtl);
+/// `rtl` is whether the paragraph or the style runs from right to left,
+/// with what it inherits: its start is then on the right (W071).
+///
+/// From right to left, the alignment is left or right, which every program
+/// reads alike, and the margins are swapped, as LibreOffice reads
+/// `fo:margin-left` as the indent at the start of the line (W071).
+fn paragraph_properties(a: &ParaAttrs, rtl: bool) -> odf::ParagraphProperties {
+    let (margin_left, margin_right) = if rtl {
+        (a.right_indent, a.left_indent)
+    } else {
+        (a.left_indent, a.right_indent)
+    };
     let mut p = odf::ParagraphProperties {
         align: a.alignment.map(|align| match align {
-            Alignment::Left | Alignment::Auto if rtl => odf::TextAlign::End,
-            Alignment::Right if rtl => odf::TextAlign::Start,
+            Alignment::Left | Alignment::Auto if rtl => odf::TextAlign::Left,
+            Alignment::Right if rtl => odf::TextAlign::Right,
             Alignment::Left | Alignment::Auto => odf::TextAlign::Start,
             Alignment::Center => odf::TextAlign::Center,
             Alignment::Right => odf::TextAlign::End,
@@ -993,8 +1008,8 @@ fn paragraph_properties(a: &ParaAttrs) -> odf::ParagraphProperties {
         }),
         margin_top: a.space_before.map(odf_length),
         margin_bottom: a.space_after.map(odf_length),
-        margin_left: a.left_indent.map(odf_length),
-        margin_right: a.right_indent.map(odf_length),
+        margin_left: margin_left.map(odf_length),
+        margin_right: margin_right.map(odf_length),
         text_indent: a.first_line_indent.map(odf_length),
         break_before: match (a.page_break_before, a.column_break_before) {
             (Some(true), _) => Some(odf::Break::Page),
@@ -1083,6 +1098,33 @@ fn odf_font_size(
         name = style.parent.as_deref();
     }
     None
+}
+
+/// Whether a paragraph style of ODF runs from right to left, by its own
+/// `style:writing-mode` or that of the styles it inherits from, then the
+/// default style (W071).
+fn odf_rtl(source: &odf::TextDocument, name: Option<&str>) -> bool {
+    let rtl = |mode: odf::WritingMode| mode == odf::WritingMode::RlTb;
+    let mut name = name;
+    for _ in 0..64 {
+        let Some(style) = name.and_then(|n| source.style(odf::Family::Paragraph, n)) else {
+            break;
+        };
+        if let Some(mode) = style.properties.paragraph.writing_mode {
+            return rtl(mode);
+        }
+        name = style.parent.as_deref();
+    }
+    source.default_style.paragraph.writing_mode.is_some_and(rtl)
+}
+
+/// The attributes of a style of ODF that does not set its direction and
+/// inherits one from right to left: its margins, which [`para_attrs`]
+/// read from left to right, are on the other sides.
+fn inherit_direction(attrs: &mut ParaAttrs, p: &odf::ParagraphProperties, inherited_rtl: bool) {
+    if p.writing_mode.is_none() && inherited_rtl {
+        std::mem::swap(&mut attrs.left_indent, &mut attrs.right_indent);
+    }
 }
 
 /// The size of the text of the default style of an ODF document.
@@ -1667,9 +1709,17 @@ fn import_text(source: &odf::TextDocument) -> Result<Document, FilterError> {
                     shortcut,
                     parent: link(&style.parent, odf::Family::Paragraph).or(Some(default)),
                     next: link(&style.next, odf::Family::Paragraph),
-                    paragraph: ParaAttrs {
-                        list_style: list_of(&style.list_style),
-                        ..para_attrs(&style.properties.paragraph, &style.properties.text)
+                    paragraph: {
+                        let mut attrs = ParaAttrs {
+                            list_style: list_of(&style.list_style),
+                            ..para_attrs(&style.properties.paragraph, &style.properties.text)
+                        };
+                        inherit_direction(
+                            &mut attrs,
+                            &style.properties.paragraph,
+                            odf_rtl(source, style.parent.as_deref()),
+                        );
+                        attrs
                     },
                     character: char_attrs(source, &style.properties.text, size),
                 }
@@ -3351,6 +3401,11 @@ fn paragraph_format(
         .and_then(|p| ids.get(&(odf::Family::Paragraph, p)).copied())
         .unwrap_or(default);
     let mut attrs = para_attrs(&automatic.properties.paragraph, &automatic.properties.text);
+    inherit_direction(
+        &mut attrs,
+        &automatic.properties.paragraph,
+        odf_rtl(source, automatic.parent.as_deref()),
+    );
     // The list style it sets, empty for none.
     if let Some(list) = &automatic.list_style {
         attrs.list_style = Some(lists.get(list.as_str()).copied());
@@ -3415,6 +3470,11 @@ fn import_paragraph(
                 .and_then(|p| ids.get(&(odf::Family::Paragraph, p)).copied())
                 .unwrap_or(default);
             attrs = para_attrs(&automatic.properties.paragraph, &automatic.properties.text);
+            inherit_direction(
+                &mut attrs,
+                &automatic.properties.paragraph,
+                odf_rtl(source, automatic.parent.as_deref()),
+            );
             base = char_attrs(source, &automatic.properties.text, paragraph_size);
         }
     }
@@ -3544,7 +3604,8 @@ fn odf_paragraph_properties(
     resolved: &ParaFormat,
     default: bool,
 ) -> odf::ParagraphProperties {
-    let mut properties = paragraph_properties(attrs);
+    let mut properties =
+        paragraph_properties(&attrs.with_sides_of(resolved), resolved.direction.is_rtl());
     if tabs_move_at(attrs, resolved) {
         let stops = shifted(&resolved.tab_stops, -resolved.left_indent);
         properties.tab_stops = Some(stops.stops().iter().map(odf_tab_stop).collect());

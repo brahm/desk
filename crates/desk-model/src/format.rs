@@ -1067,6 +1067,24 @@ impl ParaAttrs {
         }
     }
 
+    /// The attributes with the alignment and the indents of `resolved`
+    /// when they set the direction (W071). Formats that read the start
+    /// and the end of a paragraph by its direction, as ODF reads its
+    /// alignment and Word its alignment and indents, would otherwise put
+    /// what the paragraph inherits on the other side when its direction
+    /// is not that of its style.
+    pub fn with_sides_of(&self, resolved: &ParaFormat) -> Self {
+        if self.direction.is_none() {
+            return self.clone();
+        }
+        Self {
+            alignment: self.alignment.or(Some(resolved.alignment)),
+            left_indent: self.left_indent.or(Some(resolved.left_indent)),
+            right_indent: self.right_indent.or(Some(resolved.right_indent)),
+            ..self.clone()
+        }
+    }
+
     /// The attributes without [`ParaAttrs::structure`].
     pub fn without_structure(&self) -> Self {
         Self {
