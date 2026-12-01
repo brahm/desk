@@ -60,8 +60,10 @@ case ${1:-} in
         # match, with a warning, which fails the check.
         itstool -m "$built/$language.mo" -o "$built/$language" "${pages[@]}" help/C/legal.xml \
             2>"$built/$language.log"
-        if [[ -s $built/$language.log ]]; then
-            cat "$built/$language.log" >&2
+        # Only the warnings of itstool itself count: the itstool of some
+        # systems also prints warnings of Python about its own code.
+        if grep -q -e '^Warning: ' -e '^Error: ' "$built/$language.log"; then
+            grep -A1 -e '^Warning: ' -e '^Error: ' "$built/$language.log" >&2
             exit 1
         fi
         yelp-check validate "$built/$language"
