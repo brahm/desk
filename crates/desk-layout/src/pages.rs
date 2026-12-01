@@ -1608,8 +1608,11 @@ impl Paginator<'_> {
         cursor: Cursor,
         limit: f32,
     ) -> bool {
-        let pages = self.pages.clone();
-        let met = self.met.clone();
+        // Placing only changes the page of the cursor and those after it,
+        // and only adds notes met: keep those, not every page laid out so
+        // far, which made balancing many sections slow (B-055).
+        let kept = self.pages[cursor.page..].to_vec();
+        let met = self.met.len();
         let mut at = Cursor {
             region: Region {
                 limit: Some(limit),
@@ -1633,8 +1636,9 @@ impl Paginator<'_> {
                 break;
             }
         }
-        self.pages = pages;
-        self.met = met;
+        self.pages.truncate(cursor.page);
+        self.pages.extend(kept);
+        self.met.truncate(met);
         fits
     }
 

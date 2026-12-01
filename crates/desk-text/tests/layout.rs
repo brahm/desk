@@ -1895,3 +1895,35 @@ fn w071_a_reading_goes_over_its_text_and_marks_over_each_character() {
     assert_eq!(marks.glyphs.len(), 2);
     assert!(marks.baseline < line.baseline - 6.0);
 }
+
+#[test]
+fn b_057_lines_with_tabs_are_laid_out_about_as_fast_as_without() {
+    // Each place a line with tabs may end lays its tabs out again: on
+    // 3000 words, a tab after each, that costs about as much as the
+    // spaces do (236 ms against 199 ms in a debug build), so the tabs are
+    // not laid out as the line grows (B-057).
+    let mut system = TextSystem::new();
+    // The fonts are opened before the times are taken, and each try lays
+    // out a text of its own, which the text system has not kept; the
+    // quickest of three tries is taken, so that a pause of the machine
+    // does not count.
+    lay(
+        &mut system,
+        ParaFormat::default(),
+        &[("word\tword", sans())],
+    );
+    let mut time = |gap: char| {
+        (0..3)
+            .map(|round| {
+                let text: String = (0..3000).map(|n| format!("w{round}rd{n}{gap}")).collect();
+                let started = std::time::Instant::now();
+                let layout = lay(&mut system, ParaFormat::default(), &[(&text, sans())]);
+                assert!(layout.lines.len() > 900);
+                started.elapsed()
+            })
+            .min()
+            .unwrap()
+    };
+    let (spaces, tabs) = (time(' '), time('\t'));
+    assert!(tabs < spaces * 3, "{tabs:?} {spaces:?}");
+}

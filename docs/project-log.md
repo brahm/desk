@@ -4173,6 +4173,13 @@ paragraph, and objects on a second page.
   paragraph again at each key; the text system now keeps them, and the
   thumbnails and the outline draw only what changed, what is in view
   first. Nothing moved to another phase.
+- *Speed and tests (step 11b, B-055, B-057, B-064):* balancing a section
+  of columns copied every page laid out so far for each height it
+  tried; 1600 short sections took 28.9 s, 0.1 s now. A PDF placed as a
+  picture was read by Poppler at each paint, 3.5 ms each on a book of
+  400 pages, 64 µs now. Lines with tabs were measured and needed no
+  change. A workflow measures the coverage of the tests per crate.
+  Nothing moved to another phase.
 
 ## Decisions, with their reasons and consequences
 
