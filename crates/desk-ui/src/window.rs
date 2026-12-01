@@ -481,7 +481,7 @@ impl DocumentWindow {
             shape_button,
             find_toggle,
             menu_button,
-        } = header::Header::new(info, opener.is_some(), &controls.navigation);
+        } = header::Header::new(info, opener.map(|o| o.filters), &controls.navigation);
         let shape_library = crate::shape_popover::ShapePopover::new();
         shape_button.set_popover(Some(shape_library.popover()));
         let leave_fullscreen = gtk::Button::builder()
@@ -4064,7 +4064,7 @@ impl DocumentWindow {
             let mut menus: Vec<(String, gio::MenuModel)> = [
                 (
                     tr("Main Menu"),
-                    header::main_menu(this.info, opens, &gio::Menu::new()),
+                    header::main_menu(this.info, this.opener.map(|o| o.filters), &gio::Menu::new()),
                 ),
                 (tr("Main Menu"), header::more_commands(opens)),
                 (tr("View"), view),

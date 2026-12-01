@@ -38,7 +38,7 @@ pub(super) struct Header {
 }
 
 impl Header {
-    pub fn new(info: AppInfo, opens: bool, navigation: &gio::Menu) -> Self {
+    pub fn new(info: AppInfo, opens: Option<Filters>, navigation: &gio::Menu) -> Self {
         let title = adw::WindowTitle::new(info.name, "");
         let slides = crate::is_slides(info);
         let (view, insert) = if slides {
@@ -179,19 +179,20 @@ fn object_button(icon: &str, label: &str, action: &str) -> gtk::Button {
 /// `view`, the View menu, as a submenu. What the menu bar of iWork had and
 /// is not here, the command search finds. Save is not in it: a document
 /// saves itself, and its versions are browsed from here (D-001, DOC-11);
-/// Ctrl+S keeps a version.
-pub(super) fn main_menu(info: AppInfo, opens: bool, view: &gio::Menu) -> gio::Menu {
+/// Ctrl+S keeps a version. `opens` holds the kinds of document the app
+/// opens, when it opens documents.
+pub(super) fn main_menu(info: AppInfo, opens: Option<Filters>, view: &gio::Menu) -> gio::Menu {
     let menu = gio::Menu::new();
     let file = gio::Menu::new();
-    if opens {
+    if let Some(filters) = opens {
         file.append(Some(&tr("_New Document")), Some("app.new-document"));
         file.append(Some(&tr("_Open…")), Some("app.open"));
-        file.append_submenu(Some(&tr("Open _Recent")), &recent_menu());
+        file.append_submenu(Some(&tr("Open _Recent")), &recent_menu(filters));
     } else {
         file.append(Some(&tr("_New Window")), Some("app.new-window"));
     }
     menu.append_section(None, &file);
-    if opens {
+    if opens.is_some() {
         let save = gio::Menu::new();
         save.append(Some(&tr("Save _As…")), Some("win.save-as"));
         let template = gio::MenuItem::new(
@@ -277,31 +278,30 @@ pub(super) fn more_commands(opens: bool) -> gio::Menu {
     menu
 }
 
+/// The kinds of document an app opens: a name, and the extensions of the
+/// file names.
+pub(crate) type Filters = &'static [(&'static str, &'static [&'static str])];
+
 /// The documents opened last, newest first, for Open Recent. The menu is
 /// made again each time the main menu opens.
-pub(super) fn recent_menu() -> gio::Menu {
+pub(super) fn recent_menu(filters: Filters) -> gio::Menu {
     let menu = gio::Menu::new();
-    fill_recent(&menu);
+    fill_recent(&menu, filters);
     menu
 }
 
 /// The number of documents that Open Recent lists.
 const RECENT: usize = 10;
 
-/// Puts the recent documents of Desk in `menu`.
-pub(super) fn fill_recent(menu: &gio::Menu) {
+/// Puts in `menu` the recent documents of the kinds the app opens: Word
+/// documents and Pages templates too in Desk Writer, by the extensions of
+/// its Open dialog.
+pub(super) fn fill_recent(menu: &gio::Menu, filters: Filters) {
     menu.remove_all();
     let mut items: Vec<_> = gtk::RecentManager::default()
         .items()
         .into_iter()
-        .filter(|item| {
-            item.exists()
-                && item
-                    .mime_type()
-                    .as_str()
-                    .starts_with("application/vnd.oasis.opendocument.text")
-                    | item.uri().ends_with(".pages")
-        })
+        .filter(|item| item.exists() && opened(&item.uri(), filters))
         .collect();
     items.sort_by_key(|item| std::cmp::Reverse(item.modified().to_unix()));
     for item in items.into_iter().take(RECENT) {
@@ -313,6 +313,18 @@ pub(super) fn fill_recent(menu: &gio::Menu) {
         );
         menu.append_item(&entry);
     }
+}
+
+/// Whether a document is of a kind the app opens, by the extension of its
+/// name, in any case.
+fn opened(uri: &str, filters: Filters) -> bool {
+    let name = uri.rsplit('/').next().unwrap_or(uri);
+    name.rsplit_once('.').is_some_and(|(_, extension)| {
+        filters
+            .iter()
+            .flat_map(|(_, extensions)| extensions.iter())
+            .any(|wanted| extension.eq_ignore_ascii_case(wanted))
+    })
 }
 
 /// The views of the markup of tracked changes (REV-04).
@@ -586,6 +598,33 @@ const MIN_SCREEN: (i32, i32) = (1280, 720);
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn doc_03_open_recent_lists_every_kind_the_app_opens() {
+        const WRITER: Filters = &[
+            ("OpenDocument Text", &["odt", "ott"]),
+            ("Pages Documents", &["pages", "template"]),
+            ("Word Documents", &["docx"]),
+        ];
+        for uri in [
+            "file:///home/a/report.docx",
+            "file:///home/a/Letter.DOCX",
+            "file:///home/a/Plan.template",
+            "file:///home/a/notes.odt",
+            "file:///home/a/form.ott",
+            "file:///home/a/x.y/book.pages",
+        ] {
+            assert!(opened(uri, WRITER), "{uri}");
+        }
+        for uri in [
+            "file:///home/a/sheet.ods",
+            "file:///home/a/talk.key",
+            "file:///home/a/x.docx/readme",
+            "file:///home/a/docx",
+        ] {
+            assert!(!opened(uri, WRITER), "{uri}");
+        }
+    }
 
     #[test]
     fn gnm_14_a_screen_below_720p_is_small() {

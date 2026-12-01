@@ -62,6 +62,9 @@ fn levels(model: &gio::MenuModel, go_to: &str) -> Vec<Vec<String>> {
     out
 }
 
+/// The kinds of document Desk Writer opens, for its Open Recent.
+const WRITER_OPENS: header::Filters = &[("Word Documents", &["docx"])];
+
 const WRITER: AppInfo = AppInfo {
     id: "br.com.brahm.Desk.Writer",
     name: "Desk Writer",
@@ -160,7 +163,7 @@ fn menus() -> Vec<(String, gio::MenuModel)> {
                 header::view_menu(&navigation)
             };
             let info = if slides { SLIDES } else { WRITER };
-            for opens in [false, true] {
+            for opens in [None, Some(WRITER_OPENS)] {
                 add(
                     &format!("{app} main menu ({kind:?})"),
                     header::main_menu(info, opens, &view),
