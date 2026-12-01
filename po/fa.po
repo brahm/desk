@@ -1537,7 +1537,7 @@ msgstr "صفحه‌ها (_G)"
 #: crates/desk-ui/src/document_controls.rs:86
 msgctxt "thousands separator"
 msgid ","
-msgstr "٬"
+msgstr ","
 
 #: crates/desk-ui/src/document_controls.rs:119
 msgid "{n} word"
@@ -1836,7 +1836,7 @@ msgstr "مدت"
 
 #: crates/desk-ui/src/drawing_pane.rs:65 crates/desk-ui/src/media_pane.rs:97
 msgid "Loop"
-msgstr "تکرار"
+msgstr "پخش پیوسته"
 
 #: crates/desk-ui/src/drawing_pane.rs:66
 msgid "Starts again when it ends"
@@ -1972,7 +1972,7 @@ msgid ""
 msgstr ""
 "{link}\n"
 "\n"
-"Desk می‌تواند پیوندهای سند به وب را بی‌درنگ باز کند، هر بار نخست بپرسد، یا هرگز باز نکند. پیوندها به سندهای دیگر همیشه باز می‌شوند. این را می‌توانید در ترجیحات تغییر دهید."
+"برنامهٔ Desk می‌تواند پیوندهای سند به وب را بی‌درنگ باز کند، هر بار نخست بپرسد، یا هرگز باز نکند. پیوندها به سندهای دیگر همیشه باز می‌شوند. این را می‌توانید در ترجیحات تغییر دهید."
 
 #: crates/desk-ui/src/editing.rs:4954
 msgid "Open Links to the Web?"
@@ -2399,7 +2399,7 @@ msgstr "یک آکولاد، \\left یا \\begin بسته نشده است."
 
 #: crates/desk-ui/src/equation_editor.rs:44
 msgid "{name} is missing what it applies to."
-msgstr "{name} چیزی ندارد که بر آن اعمال شود."
+msgstr "چیزی برای اعمال {name} نیست."
 
 #: crates/desk-ui/src/equation_editor.rs:46
 msgid "The groups are nested too deep."
@@ -2407,7 +2407,7 @@ msgstr "گروه‌ها بیش از اندازه تودرتو هستند."
 
 #: crates/desk-ui/src/equation_editor.rs:48
 msgid "{name} is written twice on the same base."
-msgstr "{name} دو بار روی یک پایه نوشته شده است."
+msgstr "روی یک پایه دو بار {name} نوشته شده است."
 
 #: crates/desk-ui/src/equation_editor.rs:65
 #: crates/desk-ui/src/undo_names.rs:208
@@ -2564,7 +2564,7 @@ msgstr "برون‌ریزی به Word"
 
 #: crates/desk-ui/src/export.rs:781 crates/desk-ui/src/window.rs:3140
 msgid "Replace {name}?"
-msgstr "{name} جایگزین شود؟"
+msgstr "جایگزینی {name}؟"
 
 #: crates/desk-ui/src/export.rs:783 crates/desk-ui/src/window.rs:3142
 msgid "A file with this name already exists. Replacing it overwrites its contents."
@@ -3748,7 +3748,7 @@ msgstr "روسی"
 
 #: crates/desk-ui/src/language_region.rs:55
 msgid "Slovak"
-msgstr "اسلواکی"
+msgstr "اسلواکیایی"
 
 #: crates/desk-ui/src/language_region.rs:56
 msgid "Slovenian"
@@ -4196,8 +4196,8 @@ msgstr "تغییرات ذخیره‌نشده بازیابی شوند؟"
 #: crates/desk-ui/src/lib.rs:971
 msgid "{app} closed unexpectedly. The changes to this document were kept: {names}."
 msgid_plural "{app} closed unexpectedly. The changes to these documents were kept: {names}."
-msgstr[0] "{app} به‌طور غیرمنتظره بسته شد. تغییرات این سند نگه داشته شد: {names}."
-msgstr[1] "{app} به‌طور غیرمنتظره بسته شد. تغییرات این سندها نگه داشته شد: {names}."
+msgstr[0] "برنامهٔ {app} به‌طور غیرمنتظره بسته شد. تغییرات این سند نگه داشته شد: {names}."
+msgstr[1] "برنامهٔ {app} به‌طور غیرمنتظره بسته شد. تغییرات این سندها نگه داشته شد: {names}."
 
 #: crates/desk-ui/src/lib.rs:979 crates/desk-ui/src/window.rs:3797
 #: crates/desk-ui/src/window.rs:3844
@@ -4805,15 +4805,15 @@ msgstr "پانوشت‌ها"
 
 #: crates/desk-ui/src/notes_pane.rs:136
 msgid "Footnotes"
-msgstr "پانویس‌ها"
+msgstr "پاورقی‌ها"
 
 #: crates/desk-ui/src/notes_pane.rs:137
 msgid "Endnotes at the End of the Document"
-msgstr "یادداشت‌های پایانی در پایان سند"
+msgstr "پی‌نوشت‌ها در پایان سند"
 
 #: crates/desk-ui/src/notes_pane.rs:138
 msgid "Endnotes at the End of Each Section"
-msgstr "یادداشت‌های پایانی در پایان هر بخش"
+msgstr "پی‌نوشت‌ها در پایان هر بخش"
 
 #: crates/desk-ui/src/notes_pane.rs:150
 msgid "Numbering"
@@ -4845,11 +4845,11 @@ msgstr "نشانهٔ ویژهٔ خود"
 
 #: crates/desk-ui/src/notes_pane.rs:168
 msgid "Footnotes and Endnotes"
-msgstr "پانویس‌ها و یادداشت‌های پایانی"
+msgstr "پاورقی‌ها و پی‌نوشت‌ها"
 
 #: crates/desk-ui/src/notes_pane.rs:170
 msgid "Insert ▸ Footnote adds a note at the cursor. Its text is edited here."
-msgstr "درج ▸ پانویس یک پانوشت در مکان‌نما می‌افزاید. متن آن اینجا ویرایش می‌شود."
+msgstr "درج ▸ پاورقی یک پانوشت در مکان‌نما می‌افزاید. متن آن اینجا ویرایش می‌شود."
 
 #: crates/desk-ui/src/object_styles_pane.rs:33
 #: crates/desk-ui/src/shape_library.rs:48 crates/desk-ui/src/table_styles.rs:20
@@ -4972,19 +4972,19 @@ msgstr "بلندی"
 
 #: crates/desk-ui/src/objects_pane.rs:202
 msgid "Start X"
-msgstr "X آغاز"
+msgstr "آغاز X"
 
 #: crates/desk-ui/src/objects_pane.rs:203
 msgid "Start Y"
-msgstr "Y آغاز"
+msgstr "آغاز Y"
 
 #: crates/desk-ui/src/objects_pane.rs:204
 msgid "End X"
-msgstr "X پایان"
+msgstr "پایان X"
 
 #: crates/desk-ui/src/objects_pane.rs:205
 msgid "End Y"
-msgstr "Y پایان"
+msgstr "پایان Y"
 
 #: crates/desk-ui/src/objects_pane.rs:208
 msgid "Constrain Proportions"
@@ -5453,7 +5453,7 @@ msgstr "تشخیص خودکار فهرست‌ها"
 
 #: crates/desk-ui/src/preferences.rs:760
 msgid "“1.”, “a.”, “I.”, “•”, “-” or “*” and a space start a list on Return"
-msgstr "«1.»، «a.»، «I.»، «•»، «-» یا «*» و یک فاصله، با Enter فهرستی را آغاز می‌کند"
+msgstr "با نوشتن «1.»، «a.»، «I.»، «•»، «-» یا «*» و یک فاصله و زدن Enter، فهرستی آغاز می‌شود"
 
 #: crates/desk-ui/src/preferences.rs:769
 msgid "Auto-Correction"
@@ -5705,7 +5705,7 @@ msgstr "چیزی ضبط نشد"
 
 #: crates/desk-ui/src/record_dialog.rs:117
 msgid "Desk cannot record: {error}"
-msgstr "Desk نمی‌تواند ضبط کند: {error}"
+msgstr "ضبط با Desk ممکن نیست: {error}"
 
 #: crates/desk-ui/src/record_dialog.rs:171
 msgid "Loudness"
@@ -5743,7 +5743,7 @@ msgstr "جایگزینی شیء سه‌بعدی"
 #: crates/desk-ui/src/window/objects.rs:283
 #: crates/desk-ui/src/window/objects.rs:316
 msgid "Cannot open {name}"
-msgstr "{name} باز نمی‌شود"
+msgstr "باز کردن {name} ممکن نیست"
 
 #: crates/desk-ui/src/replace_file.rs:91
 msgid "The file is not an image that Desk can read."
@@ -7015,7 +7015,7 @@ msgstr "سبک حذف نمی‌شود"
 
 #: crates/desk-ui/src/styles_drawer.rs:736 crates/desk-ui/src/window.rs:2768
 msgid "Delete “{name}”?"
-msgstr "«{name}» حذف شود؟"
+msgstr "حذف «{name}»؟"
 
 #: crates/desk-ui/src/styles_drawer.rs:737
 msgid "The style you want to delete is used in the document. Choose a style to replace it."
@@ -7023,7 +7023,7 @@ msgstr "سبکی که می‌خواهید حذف کنید در سند به کا�
 
 #: crates/desk-ui/src/styles_drawer.rs:774 crates/desk-ui/src/window.rs:2590
 msgid "Replace “{name}”?"
-msgstr "«{name}» جایگزین شود؟"
+msgstr "جایگزینی «{name}»؟"
 
 #: crates/desk-ui/src/styles_drawer.rs:775
 msgid "All the text that uses the style, in text boxes and shapes too, takes the style chosen."
@@ -7049,7 +7049,7 @@ msgstr "سبک بند بعدی"
 
 #: crates/desk-ui/src/styles_drawer.rs:813
 msgid "Return after a paragraph of “{name}” starts one of this style."
-msgstr "Enter پس از بندی با «{name}» بندی با این سبک آغاز می‌کند."
+msgstr "زدن Enter پس از بندی با «{name}» بندی با این سبک آغاز می‌کند."
 
 #: crates/desk-ui/src/styles_drawer.rs:825
 msgid "_Set"
@@ -7208,7 +7208,7 @@ msgstr "ستون‌های سرردیف"
 #: crates/desk-ui/src/table_pane.rs:254
 #: crates/desk-ui/src/tables/inspector.rs:172
 msgid "Footer Rows"
-msgstr "ردیف‌های پاورقی"
+msgstr "ردیف‌های پایانی"
 
 #: crates/desk-ui/src/table_pane.rs:255
 msgid "Repeat Header Rows on Each Page"
@@ -7224,7 +7224,7 @@ msgstr "اندازهٔ قلم جدول"
 
 #: crates/desk-ui/src/table_pane.rs:259
 msgid "Return Moves to Next Cell"
-msgstr "Enter به خانهٔ بعدی می‌رود"
+msgstr "کلید Enter به خانهٔ بعدی می‌رود"
 
 #: crates/desk-ui/src/table_pane.rs:260
 msgid "Suggest Values of the Column"
@@ -7517,7 +7517,7 @@ msgstr "محاسبه‌های فوری"
 
 #: crates/desk-ui/src/tables/bars.rs:449
 msgid "{name} ({n} of {count})"
-msgstr "{name} ({n} از {count})"
+msgstr "برگهٔ {name} ({n} از {count})"
 
 #: crates/desk-ui/src/tables/bars.rs:457
 msgid "{n} cell"
@@ -7537,7 +7537,7 @@ msgstr "برگه"
 
 #: crates/desk-ui/src/tables/canvas.rs:537
 msgid "{name}, {rows} rows by {columns} columns"
-msgstr "{name}، {rows} ردیف در {columns} ستون"
+msgstr "جدول {name}، {rows} ردیف در {columns} ستون"
 
 #: crates/desk-ui/src/tables/header.rs:38
 #: crates/desk-ui/src/tables/header.rs:40
@@ -7811,7 +7811,7 @@ msgstr "نمایش نام جدول"
 
 #: crates/desk-ui/src/tables/inspector.rs:174
 msgid "Headers and Footer"
-msgstr "سرستون‌ها و پاورقی"
+msgstr "سرستون‌ها و ردیف پایانی"
 
 #: crates/desk-ui/src/tables/inspector.rs:210
 msgid "Sort the rows of the table by its columns."
@@ -8105,7 +8105,7 @@ msgstr "{n}، ردشده"
 
 #: crates/desk-ui/src/thumbnails.rs:275 crates/desk-ui/src/window/slides.rs:785
 msgid "{slide}, skipped"
-msgstr "{slide}، ردشده"
+msgstr "ردشده: {slide}"
 
 #: crates/desk-ui/src/thumbnails.rs:547 crates/desk-ui/src/window.rs:3537
 msgid "Delete Page?"
@@ -8692,7 +8692,7 @@ msgstr "فراموش کردن هشدارهای سند"
 
 #: crates/desk-ui/src/warnings.rs:102
 msgid "{document} opened with these changes. Saving it keeps them."
-msgstr "{document} با این تغییرات باز شد. ذخیره کردن آن، آن‌ها را نگه می‌دارد."
+msgstr "سند {document} با این تغییرات باز شد. ذخیره کردن آن، آن‌ها را نگه می‌دارد."
 
 #: crates/desk-ui/src/warnings.rs:131
 msgid "Document Warnings"
@@ -8757,7 +8757,7 @@ msgstr "نسخهٔ اصلی {name} نگه داشته نمی‌شود"
 
 #: crates/desk-ui/src/window.rs:1212
 msgid "Desk could not keep a copy of the file as it was opened, so it will not save over the file on its own. Choose Save to save the changes in a file."
-msgstr "Desk نتوانست رونوشتی از پرونده را آن‌گونه که باز شده بود نگه دارد، پس خودبه‌خود روی پرونده ذخیره نمی‌کند. برای ذخیرهٔ تغییرات در یک پرونده، «ذخیره» را برگزینید."
+msgstr "برنامهٔ Desk نتوانست رونوشتی از پرونده را آن‌گونه که باز شده بود نگه دارد، پس خودبه‌خود روی پرونده ذخیره نمی‌کند. برای ذخیرهٔ تغییرات در یک پرونده، «ذخیره» را برگزینید."
 
 #: crates/desk-ui/src/window.rs:1275
 msgid "The save stopped before it ended."
@@ -8767,7 +8767,7 @@ msgstr "ذخیره پیش از پایان متوقف شد."
 #: crates/desk-ui/src/window.rs:2295 crates/desk-ui/src/window.rs:2624
 #: crates/desk-ui/src/window.rs:2657 crates/desk-ui/src/window.rs:2809
 msgid "Cannot save {name}"
-msgstr "{name} ذخیره نمی‌شود"
+msgstr "ذخیرهٔ {name} ممکن نیست"
 
 #: crates/desk-ui/src/window.rs:1945
 msgid "Edit Page Template: {name}"
@@ -8863,7 +8863,7 @@ msgstr "روی «{name}» ذخیره شود؟"
 
 #: crates/desk-ui/src/window.rs:2357
 msgid "Desk did not read everything in this file, as Document Warnings lists. Saving over it leaves out what Desk did not read. The file as it was opened stays among its versions."
-msgstr "Desk همه‌چیز را در این پرونده نخواند، چنان‌که «هشدارهای سند» فهرست می‌کند. ذخیره روی آن، آنچه را Desk نخوانده کنار می‌گذارد. پرونده آن‌گونه که باز شده بود در میان نسخه‌هایش می‌ماند."
+msgstr "برنامهٔ Desk همه‌چیز را در این پرونده نخواند، چنان‌که «هشدارهای سند» فهرست می‌کند. ذخیره روی آن، آنچه را Desk نخوانده کنار می‌گذارد. پرونده آن‌گونه که باز شده بود در میان نسخه‌هایش می‌ماند."
 
 #: crates/desk-ui/src/window.rs:2361 crates/desk-ui/src/window.rs:3846
 msgid "Save as _New File"
@@ -8911,11 +8911,11 @@ msgstr "«الگوهای من» الگویی با این نام دارد. جای
 
 #: crates/desk-ui/src/window.rs:2622
 msgid "Added “{name}” to My Templates"
-msgstr "«{name}» به «الگوهای من» افزوده شد"
+msgstr "الگوی «{name}» به «الگوهای من» افزوده شد"
 
 #: crates/desk-ui/src/window.rs:2654
 msgid "Saved {name}"
-msgstr "{name} ذخیره شد"
+msgstr "پروندهٔ {name} ذخیره شد"
 
 #: crates/desk-ui/src/window.rs:2674
 msgid "There is no document."
@@ -8943,7 +8943,7 @@ msgstr "الگو به زباله‌دان می‌رود."
 
 #: crates/desk-ui/src/window.rs:2785
 msgid "Cannot delete {name}"
-msgstr "{name} حذف نمی‌شود"
+msgstr "حذف {name} ممکن نیست"
 
 #: crates/desk-ui/src/window.rs:2800
 msgid "{name} (Final)"
@@ -8960,12 +8960,12 @@ msgstr "رونوشت نهایی نمی‌تواند جایگزین سندی شو
 #: crates/desk-ui/src/window.rs:2845 crates/desk-ui/src/window.rs:2880
 #: crates/desk-ui/src/window.rs:2938
 msgid "Exported {name}"
-msgstr "{name} برون‌ریزی شد"
+msgstr "پروندهٔ {name} برون‌ریزی شد"
 
 #: crates/desk-ui/src/window.rs:2848 crates/desk-ui/src/window.rs:2883
 #: crates/desk-ui/src/window.rs:2941
 msgid "Cannot export {name}"
-msgstr "{name} برون‌ریزی نمی‌شود"
+msgstr "برون‌ریزی {name} ممکن نیست"
 
 #: crates/desk-ui/src/window.rs:2957
 msgid "Cannot print the document"
@@ -9053,7 +9053,7 @@ msgstr "تغییرات ذخیره شوند؟"
 
 #: crates/desk-ui/src/window.rs:3792
 msgid "“{name}” contains unsaved changes. Changes which are not saved will be permanently lost."
-msgstr "«{name}» تغییرات ذخیره‌نشده دارد. تغییراتی که ذخیره نشوند برای همیشه از دست می‌روند."
+msgstr "سند «{name}» تغییرات ذخیره‌نشده دارد. تغییراتی که ذخیره نشوند برای همیشه از دست می‌روند."
 
 #: crates/desk-ui/src/window.rs:3798 crates/desk-ui/src/window/header.rs:266
 #: crates/desk-ui/src/window/objects.rs:349
@@ -9062,7 +9062,7 @@ msgstr "ذخیره (_S)"
 
 #: crates/desk-ui/src/window.rs:3839
 msgid "“{name}” contains unsaved changes. Desk did not read everything in this file, as Document Warnings lists: saving over it leaves out what Desk did not read, and saving as a new file keeps the file as it is."
-msgstr "«{name}» تغییرات ذخیره‌نشده دارد. Desk همه‌چیز را در این پرونده نخواند، چنان‌که «هشدارهای سند» فهرست می‌کند: ذخیره روی آن، آنچه را Desk نخوانده کنار می‌گذارد، و ذخیره به‌عنوان پروندهٔ تازه، پرونده را همان‌گونه که هست نگه می‌دارد."
+msgstr "سند «{name}» تغییرات ذخیره‌نشده دارد. برنامهٔ Desk همه‌چیز را در این پرونده نخواند، چنان‌که «هشدارهای سند» فهرست می‌کند: ذخیره روی آن، آنچه را Desk نخوانده کنار می‌گذارد، و ذخیره به‌عنوان پروندهٔ تازه، پرونده را همان‌گونه که هست نگه می‌دارد."
 
 #: crates/desk-ui/src/window.rs:4070
 msgid "Edit"
@@ -9557,7 +9557,7 @@ msgstr "فیلد (_F)"
 
 #: crates/desk-ui/src/window/header.rs:463
 msgid "Foot_note"
-msgstr "پانویس (_N)"
+msgstr "پاورقی (_N)"
 
 #: crates/desk-ui/src/window/header.rs:464
 msgid "Ne_xt Note"
@@ -10026,7 +10026,7 @@ msgstr "الگوی متن OpenDocument"
 
 #: crates/desk-writer/src/main.rs:250
 msgid "Desk Writer opens OpenDocument texts (.odt), Pages documents (.pages) and Word documents (.docx)."
-msgstr "Desk Writer متن‌های OpenDocument (.odt)، سندهای Pages (.pages) و سندهای Word (.docx) را باز می‌کند."
+msgstr "برنامهٔ Desk Writer متن‌های OpenDocument (.odt)، سندهای Pages (.pages) و سندهای Word (.docx) را باز می‌کند."
 
 #: crates/desk-writer/src/warnings.rs:17 crates/desk-writer/src/warnings.rs:72
 msgid "headers"
@@ -10046,7 +10046,7 @@ msgstr "اشیای درون متن"
 
 #: crates/desk-writer/src/warnings.rs:21
 msgid "footnotes"
-msgstr "پانویس‌ها"
+msgstr "پاورقی‌ها"
 
 #: crates/desk-writer/src/warnings.rs:22
 msgid "comments"

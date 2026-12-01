@@ -424,7 +424,7 @@ mod tests {
         assert_eq!(lookup(Some(catalog), "_Save").unwrap()[0], "ذخیره (_S)");
         assert_eq!(
             lookup(Some(catalog), "thousands separator\u{4},").unwrap()[0],
-            "\u{66c}"
+            ","
         );
         // Zero takes the form of one, as CLDR has it for Persian.
         let words = lookup(Some(catalog), "{n} word").unwrap();
