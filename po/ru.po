@@ -1706,7 +1706,7 @@ msgstr "По _ширине"
 
 #: crates/desk-ui/src/document_controls.rs:245
 msgid "Fit _Page"
-msgstr "По _странице"
+msgstr "_По странице"
 
 #: crates/desk-ui/src/document_controls.rs:254
 #: crates/desk-ui/src/tables/header.rs:194
@@ -2482,7 +2482,7 @@ msgstr "_Название"
 
 #: crates/desk-ui/src/export.rs:254
 msgid "_Author"
-msgstr "_Автор"
+msgstr "А_втор"
 
 #: crates/desk-ui/src/export.rs:260
 msgid "First Page"
@@ -2522,7 +2522,7 @@ msgstr "_Язык"
 
 #: crates/desk-ui/src/export.rs:298
 msgid "Use _Table of Contents"
-msgstr "Использовать _оглавление"
+msgstr "_Использовать оглавление"
 
 #: crates/desk-ui/src/export.rs:300
 msgid "The contents of the book list the styles of the table of contents"
@@ -4195,7 +4195,7 @@ msgstr "Восстановить несохранённые изменения?"
 #: crates/desk-ui/src/lib.rs:971
 msgid "{app} closed unexpectedly. The changes to this document were kept: {names}."
 msgid_plural "{app} closed unexpectedly. The changes to these documents were kept: {names}."
-msgstr[0] "{app} неожиданно завершилось. Изменения этого документа сохранены: {names}."
+msgstr[0] "{app} неожиданно завершилось. Изменения сохранены: {names}."
 msgstr[1] "{app} неожиданно завершилось. Изменения этих документов сохранены: {names}."
 msgstr[2] "{app} неожиданно завершилось. Изменения этих документов сохранены: {names}."
 
@@ -5810,7 +5810,7 @@ msgstr "Нет комментариев и изменений"
 #: crates/desk-ui/src/review_bar.rs:173
 msgid "{n} Comment or Change"
 msgid_plural "{n} Comments & Changes"
-msgstr[0] "{n} комментарий или изменение"
+msgstr[0] "{n} комментарий и изменение"
 msgstr[1] "{n} комментария и изменения"
 msgstr[2] "{n} комментариев и изменений"
 
@@ -8119,7 +8119,7 @@ msgstr "Удалить страницы?"
 #: crates/desk-ui/src/thumbnails.rs:376
 msgid "The page and all its objects will be deleted."
 msgid_plural "The {n} pages and all their objects will be deleted."
-msgstr[0] "Страница и все её объекты будут удалены."
+msgstr[0] "{n} страница и все её объекты будут удалены."
 msgstr[1] "{n} страницы и все их объекты будут удалены."
 msgstr[2] "{n} страниц и все их объекты будут удалены."
 
@@ -8133,7 +8133,7 @@ msgstr[2] "Удалить разделы?"
 #: crates/desk-ui/src/thumbnails.rs:385
 msgid "The section and all its pages will be deleted."
 msgid_plural "The {n} sections and all their pages will be deleted."
-msgstr[0] "Раздел и все его страницы будут удалены."
+msgstr[0] "{n} раздел и все его страницы будут удалены."
 msgstr[1] "{n} раздела и все их страницы будут удалены."
 msgstr[2] "{n} разделов и все их страницы будут удалены."
 
@@ -9116,7 +9116,7 @@ msgstr "Показать пр_авописание и грамматику"
 
 #: crates/desk-ui/src/window.rs:6263
 msgid "_Check Document Now"
-msgstr "Про_верить документ сейчас"
+msgstr "_Проверить документ сейчас"
 
 #: crates/desk-ui/src/window.rs:6266
 msgid "Check Spelling While _Typing"
@@ -9444,7 +9444,7 @@ msgstr "До_бавить связанное текстовое поле"
 #: crates/desk-ui/src/window/header.rs:506
 #: crates/desk-ui/src/window/slides.rs:318
 msgid "C_hoose…"
-msgstr "_Выбрать…"
+msgstr "В_ыбрать…"
 
 #: crates/desk-ui/src/window/header.rs:515
 msgid "_Equation…"

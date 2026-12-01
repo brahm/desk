@@ -2458,7 +2458,7 @@ msgstr "_Qualidade da imagem"
 
 #: crates/desk-ui/src/export.rs:168
 msgid "Include _Comments"
-msgstr "Incluir _comentários"
+msgstr "I_ncluir comentários"
 
 #: crates/desk-ui/src/export.rs:176 crates/desk-ui/src/export.rs:315
 #: crates/desk-ui/src/export.rs:548
@@ -2487,7 +2487,7 @@ msgstr "Imagem…"
 
 #: crates/desk-ui/src/export.rs:264
 msgid "_Cover"
-msgstr "_Capa"
+msgstr "Ca_pa"
 
 #: crates/desk-ui/src/export.rs:271
 msgid "Fixed Layout"
@@ -9427,7 +9427,7 @@ msgstr "Adicionar caixa de texto _ligada"
 #: crates/desk-ui/src/window/header.rs:506
 #: crates/desk-ui/src/window/slides.rs:318
 msgid "C_hoose…"
-msgstr "E_scolher…"
+msgstr "Esc_olher…"
 
 #: crates/desk-ui/src/window/header.rs:515
 msgid "_Equation…"
