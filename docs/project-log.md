@@ -4192,7 +4192,8 @@ paragraph, and objects on a second page.
   have the 38 languages translated here, one per pull request, rather
   than by agents in parallel. Spanish comes first: the interface, the
   guide, the desktop file and the AppStream metadata, each catalog asking
-  native speakers to review it (D-034).
+  native speakers to review it (D-034). French follows, with its plural
+  and its spaces before punctuation.
 
 ## Decisions, with their reasons and consequences
 
