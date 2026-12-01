@@ -3208,7 +3208,7 @@ msgstr "Alinhar, distribuir e espelhar"
 
 #: crates/desk-ui/src/format_pane.rs:396
 msgid "_Instant Alpha"
-msgstr "_Alfa instantâneo"
+msgstr "Al_fa instantâneo"
 
 #: crates/desk-ui/src/format_pane.rs:397
 #: crates/desk-ui/src/window/objects.rs:603
@@ -5753,7 +5753,7 @@ msgstr "Comentários e alterações"
 #: crates/desk-ui/src/window/header.rs:468
 #: crates/desk-ui/src/window/slides.rs:294
 msgid "Co_mment"
-msgstr "_Comentário"
+msgstr "Coment_ário"
 
 #: crates/desk-ui/src/review_bar.rs:80 crates/desk-ui/src/window.rs:5723
 #: crates/desk-ui/src/window/header.rs:469
@@ -5917,7 +5917,7 @@ msgstr "pirâmide"
 #: crates/desk-ui/src/shape_library.rs:222
 #: crates/desk-ui/src/window/objects.rs:523
 msgid "Ri_ght Triangle"
-msgstr "Triângulo r_etângulo"
+msgstr "Tr_iângulo retângulo"
 
 #: crates/desk-ui/src/shape_library.rs:223
 msgid "triangle"
@@ -5980,7 +5980,7 @@ msgstr "fala conversa banda desenhada balão"
 #: crates/desk-ui/src/shape_library.rs:249
 #: crates/desk-ui/src/window/objects.rs:530
 msgid "Call_out"
-msgstr "Balão reta_ngular"
+msgstr "Balã_o retangular"
 
 #: crates/desk-ui/src/shape_library.rs:250
 msgid "speech talk balloon"
@@ -6394,7 +6394,7 @@ msgstr "D_esenho"
 #: crates/desk-ui/src/shape_popover.rs:105
 #: crates/desk-ui/src/window/header.rs:537
 msgid "Connection L_ine"
-msgstr "Linha de c_onexão"
+msgstr "Linha de _conexão"
 
 #: crates/desk-ui/src/shape_popover.rs:266
 msgid "Save a shape here with Arrange > Shape > Save to My Shapes"
@@ -7596,7 +7596,7 @@ msgstr "_Nova janela"
 
 #: crates/desk-ui/src/tables/header.rs:152 crates/desk-ui/src/undo_names.rs:216
 msgid "_Undo"
-msgstr "_Anular"
+msgstr "An_ular"
 
 #: crates/desk-ui/src/tables/header.rs:153 crates/desk-ui/src/undo_names.rs:224
 msgid "_Redo"
@@ -8122,7 +8122,7 @@ msgstr[1] "As {n} secções e todas as suas páginas serão eliminadas."
 
 #: crates/desk-ui/src/thumbnails.rs:489 crates/desk-ui/src/window.rs:5709
 msgid "Cu_t"
-msgstr "Co_rtar"
+msgstr "Cor_tar"
 
 #: crates/desk-ui/src/thumbnails.rs:490 crates/desk-ui/src/warnings.rs:82
 #: crates/desk-ui/src/window.rs:5710
@@ -8933,7 +8933,7 @@ msgstr "Copiar estilo de _parágrafo"
 
 #: crates/desk-ui/src/window.rs:5741 crates/desk-ui/src/window.rs:6182
 msgid "Copy C_haracter Style"
-msgstr "Copiar estilo de c_arácter"
+msgstr "Copiar estilo de car_ácter"
 
 #: crates/desk-ui/src/window.rs:5744 crates/desk-ui/src/window.rs:6185
 msgid "Paste Sty_le"
@@ -8945,7 +8945,7 @@ msgstr "Ferrame_ntas de escrita"
 
 #: crates/desk-ui/src/window.rs:5748
 msgid "T_ransformations"
-msgstr "_Transformações"
+msgstr "Transforma_ções"
 
 #: crates/desk-ui/src/window.rs:5749
 msgid "Su_bstitutions"
@@ -8974,7 +8974,7 @@ msgstr "_Ignorar ortografia"
 
 #: crates/desk-ui/src/window.rs:5944
 msgid "_Learn Spelling"
-msgstr "_Aprender ortografia"
+msgstr "Aprender ortogra_fia"
 
 #: crates/desk-ui/src/window.rs:5962
 msgid "Never _Hyphenate"
@@ -9359,7 +9359,7 @@ msgstr "_Data"
 #: crates/desk-ui/src/window/header.rs:452
 #: crates/desk-ui/src/window/slides.rs:304
 msgid "_File Name"
-msgstr "Nome do _ficheiro"
+msgstr "No_me do ficheiro"
 
 #: crates/desk-ui/src/window/header.rs:455
 msgid "_Mail Merge Field"
@@ -9708,7 +9708,7 @@ msgstr "_Número do diapositivo"
 
 #: crates/desk-ui/src/window/slides.rs:302
 msgid "Slide Co_unt"
-msgstr "_Total de diapositivos"
+msgstr "T_otal de diapositivos"
 
 #: crates/desk-ui/src/window/slides.rs:329
 msgid "_Duplicate Slide"

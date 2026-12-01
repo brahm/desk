@@ -217,7 +217,7 @@ msgstr "_Batal"
 #: crates/desk-ui/src/tables/header.rs:43
 #: crates/desk-ui/src/window/header.rs:64
 msgid "_Insert"
-msgstr "_Sisipkan"
+msgstr "S_isipkan"
 
 #: crates/desk-ui/src/bullet_pictures.rs:37
 msgid "Blue Ball"
@@ -333,7 +333,7 @@ msgstr "Komentar atau Perubahan Berikutnya"
 
 #: crates/desk-ui/src/change_bubble.rs:100
 msgid "_Accept"
-msgstr "_Terima"
+msgstr "T_erima"
 
 #: crates/desk-ui/src/change_bubble.rs:107
 msgid "_Reject"
@@ -3228,7 +3228,7 @@ msgstr "Terapkan Ulang _Bawaan ke Pilihan"
 #: crates/desk-ui/src/format_pane.rs:413
 #: crates/desk-ui/src/object_styles_pane.rs:88
 msgid "Set as Default _Text Box Appearance"
-msgstr "Jadikan Tampilan Bawaan _Kotak Teks"
+msgstr "_Jadikan Tampilan Bawaan Kotak Teks"
 
 #: crates/desk-ui/src/format_pane.rs:417
 msgid "Show Co_nnection Lines"
@@ -3236,7 +3236,7 @@ msgstr "Tampilkan Garis _Penghubung"
 
 #: crates/desk-ui/src/format_pane.rs:428
 msgid "_Wrap"
-msgstr "_Lilitan"
+msgstr "L_ilitan"
 
 #: crates/desk-ui/src/formatting.rs:239
 msgid "Line Spacing"
@@ -4866,7 +4866,7 @@ msgstr "_Perbarui Gaya dari Pilihan"
 
 #: crates/desk-ui/src/object_styles_pane.rs:80
 msgid "_New Style from Selection"
-msgstr "Gaya _Baru dari Pilihan"
+msgstr "_Gaya Baru dari Pilihan"
 
 #: crates/desk-ui/src/object_styles_pane.rs:84
 msgid "Define as _Default Style"
@@ -5895,7 +5895,7 @@ msgstr "lingkaran elips bulat"
 #: crates/desk-ui/src/shape_library.rs:216
 #: crates/desk-ui/src/window/objects.rs:522
 msgid "Tr_iangle"
-msgstr "Se_gitiga"
+msgstr "S_egitiga"
 
 #: crates/desk-ui/src/shape_library.rs:217
 msgid "pyramid"
@@ -5931,7 +5931,7 @@ msgstr "kanan"
 #: crates/desk-ui/src/shape_library.rs:235
 #: crates/desk-ui/src/window/objects.rs:526
 msgid "Dou_ble Arrow"
-msgstr "Pa_nah Ganda"
+msgstr "Panah Gan_da"
 
 #: crates/desk-ui/src/shape_library.rs:236
 msgid "left right"
@@ -5958,7 +5958,7 @@ msgstr "segi lima"
 #: crates/desk-ui/src/shape_library.rs:243
 #: crates/desk-ui/src/window/objects.rs:529
 msgid "_Quote Bubble"
-msgstr "Gelembung _Kutipan"
+msgstr "Gelemb_ung Kutipan"
 
 #: crates/desk-ui/src/shape_library.rs:244
 msgid "speech talk comic balloon"
@@ -5967,7 +5967,7 @@ msgstr "bicara obrolan komik balon"
 #: crates/desk-ui/src/shape_library.rs:249
 #: crates/desk-ui/src/window/objects.rs:530
 msgid "Call_out"
-msgstr "K_eterangan Gambar"
+msgstr "_Keterangan Gambar"
 
 #: crates/desk-ui/src/shape_library.rs:250
 msgid "speech talk balloon"
@@ -6381,7 +6381,7 @@ msgstr "_Gambar Bebas"
 #: crates/desk-ui/src/shape_popover.rs:105
 #: crates/desk-ui/src/window/header.rs:537
 msgid "Connection L_ine"
-msgstr "Garis _Penghubung"
+msgstr "Ga_ris Penghubung"
 
 #: crates/desk-ui/src/shape_popover.rs:266
 msgid "Save a shape here with Arrange > Shape > Save to My Shapes"
@@ -7582,7 +7582,7 @@ msgstr "J_endela Baru"
 
 #: crates/desk-ui/src/tables/header.rs:152 crates/desk-ui/src/undo_names.rs:216
 msgid "_Undo"
-msgstr "U_rungkan"
+msgstr "Urun_gkan"
 
 #: crates/desk-ui/src/tables/header.rs:153 crates/desk-ui/src/undo_names.rs:224
 msgid "_Redo"
@@ -8609,7 +8609,7 @@ msgstr "Tidak lebih besar dari tampilannya di halaman"
 
 #: crates/desk-ui/src/window.rs:2120
 msgid "Remove _Trimmed Portions of Movies and Audio"
-msgstr "Hapus _Bagian Film dan Audio yang Dipangkas"
+msgstr "Hapus Bagian _Film dan Audio yang Dipangkas"
 
 #: crates/desk-ui/src/window.rs:2126
 msgid "HD 1080p"
@@ -8637,7 +8637,7 @@ msgstr "Film lebih kecil, yang mungkin tidak dapat diputar oleh perangkat lama"
 
 #: crates/desk-ui/src/window.rs:2148
 msgid "_Reduce"
-msgstr "_Kurangi"
+msgstr "K_urangi"
 
 #: crates/desk-ui/src/window.rs:2175
 msgid "Nothing could be made smaller"
@@ -8795,7 +8795,7 @@ msgstr "Gaya dengan nama yang sama memakai gaya yang diimpor"
 
 #: crates/desk-ui/src/window.rs:3286
 msgid "_Import"
-msgstr "_Impor"
+msgstr "I_mpor"
 
 #: crates/desk-ui/src/window.rs:3318
 msgid "Cannot Import the Styles"
@@ -8924,7 +8924,7 @@ msgstr "Tempel Ga_ya"
 
 #: crates/desk-ui/src/window.rs:5747
 msgid "_Writing Tools"
-msgstr "A_lat Menulis"
+msgstr "Alat M_enulis"
 
 #: crates/desk-ui/src/window.rs:5748
 msgid "T_ransformations"
@@ -8953,11 +8953,11 @@ msgstr "Tidak Ada Tebakan"
 
 #: crates/desk-ui/src/window.rs:5943
 msgid "_Ignore Spelling"
-msgstr "_Abaikan Ejaan"
+msgstr "Le_wati Ejaan"
 
 #: crates/desk-ui/src/window.rs:5944
 msgid "_Learn Spelling"
-msgstr "_Pelajari Ejaan"
+msgstr "Pela_jari Ejaan"
 
 #: crates/desk-ui/src/window.rs:5962
 msgid "Never _Hyphenate"
@@ -8973,7 +8973,7 @@ msgstr "_Format Angka"
 
 #: crates/desk-ui/src/window.rs:6035
 msgid "Date and Time _Format"
-msgstr "Format Tanggal dan _Waktu"
+msgstr "_Format Tanggal dan Waktu"
 
 #: crates/desk-ui/src/window.rs:6037
 msgid "_Automatically Update on Open"
@@ -8985,7 +8985,7 @@ msgstr "Tampilkan Jalur _Direktori"
 
 #: crates/desk-ui/src/window.rs:6051
 msgid "Always Show File_name Extension"
-msgstr "Selalu Tampilkan _Ekstensi Nama Berkas"
+msgstr "Selalu Tampil_kan Ekstensi Nama Berkas"
 
 #: crates/desk-ui/src/window.rs:6068
 msgid "Change _Field"
@@ -9337,12 +9337,12 @@ msgstr "_Jumlah Halaman"
 #: crates/desk-ui/src/window/header.rs:451
 #: crates/desk-ui/src/window/slides.rs:303
 msgid "_Date"
-msgstr "_Tanggal"
+msgstr "Tangga_l"
 
 #: crates/desk-ui/src/window/header.rs:452
 #: crates/desk-ui/src/window/slides.rs:304
 msgid "_File Name"
-msgstr "Nama _Berkas"
+msgstr "N_ama Berkas"
 
 #: crates/desk-ui/src/window/header.rs:455
 msgid "_Mail Merge Field"
@@ -9491,7 +9491,7 @@ msgstr "K_anan"
 
 #: crates/desk-ui/src/window/objects.rs:566
 msgid "_Top"
-msgstr "_Atas"
+msgstr "Ata_s"
 
 #: crates/desk-ui/src/window/objects.rs:567
 msgid "_Middle"
@@ -9683,7 +9683,7 @@ msgstr "_Catatan Penyaji"
 #: crates/desk-ui/src/window/slides.rs:298
 #: crates/desk-ui/src/window/slides.rs:328
 msgid "_New Slide"
-msgstr "Salindia _Baru"
+msgstr "_Salindia Baru"
 
 #: crates/desk-ui/src/window/slides.rs:301
 msgid "Slide _Number"
