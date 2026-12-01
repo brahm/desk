@@ -311,6 +311,8 @@ mod tests {
         assert_eq!(plain("सहेजें (_S)"), "सहेजें");
         assert_eq!(plain("प्रिंट करें (_P)…"), "प्रिंट करें…");
         assert_eq!(plain("Note (a)"), "Note (a)");
+        // Korean writes it right after the word.
+        assert_eq!(plain("다른 이름으로 저장(_A)…"), "다른 이름으로 저장…");
     }
 
     #[test]
