@@ -57,64 +57,37 @@ fn sort_order(a: &Value, b: &Value) -> Ordering {
     }
 }
 
-/// The names of months and weekdays that a fill continues, in Portuguese
-/// and English, in full and short.
-const SERIES: &[&[&str]] = &[
-    &[
-        "janeiro",
-        "fevereiro",
-        "março",
-        "abril",
-        "maio",
-        "junho",
-        "julho",
-        "agosto",
-        "setembro",
-        "outubro",
-        "novembro",
-        "dezembro",
-    ],
-    &[
-        "jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez",
-    ],
-    &[
-        "january",
-        "february",
-        "march",
-        "april",
-        "may",
-        "june",
-        "july",
-        "august",
-        "september",
-        "october",
-        "november",
-        "december",
-    ],
-    &[
-        "jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec",
-    ],
-    &[
-        "domingo",
-        "segunda-feira",
-        "terça-feira",
-        "quarta-feira",
-        "quinta-feira",
-        "sexta-feira",
-        "sábado",
-    ],
-    &["dom", "seg", "ter", "qua", "qui", "sex", "sáb"],
-    &[
-        "sunday",
-        "monday",
-        "tuesday",
-        "wednesday",
-        "thursday",
-        "friday",
-        "saturday",
-    ],
-    &["sun", "mon", "tue", "wed", "thu", "fri", "sat"],
-];
+/// The names of months and weekdays that a fill continues, in every
+/// language Desk has the words of, in full and short (B-043). Portuguese
+/// and English come first, as they did before the other languages, so
+/// that a lone "jan" goes on as it did.
+static SERIES: std::sync::LazyLock<Vec<Vec<String>>> = std::sync::LazyLock::new(|| {
+    let first = |w: &&crate::Words| match w.code {
+        "pt" => 0,
+        "en" => 1,
+        _ => 2,
+    };
+    let mut languages: Vec<&crate::Words> = crate::WORDS.to_vec();
+    languages.sort_by_key(first);
+    let lower =
+        |names: &[&str]| -> Vec<String> { names.iter().map(|n| n.to_lowercase()).collect() };
+    let mut series: Vec<Vec<String>> = Vec::new();
+    for words in languages {
+        for names in [
+            &words.months[..],
+            &words.months_of[..],
+            &words.short_months[..],
+            &words.weekdays[..],
+            &words.short_weekdays[..],
+        ] {
+            let names = lower(names);
+            if !series.contains(&names) {
+                series.push(names);
+            }
+        }
+    }
+    series
+});
 
 /// Where a name is in a series.
 fn position_in(series: usize, text: &str) -> Option<usize> {
@@ -254,7 +227,7 @@ impl<T: CellText> Table<T> {
                         Content::Date(Num(last + d * offset(k)))
                     }
                     (Some(Step::Named(s, d)), Content::Text(t)) => {
-                        let names = SERIES[*s];
+                        let names = &SERIES[*s];
                         let last_text =
                             match &cells[if backward { 0 } else { cells.len() - 1 }].content {
                                 Content::Text(t) => t.plain(),
@@ -263,7 +236,7 @@ impl<T: CellText> Table<T> {
                         let last = position_in(*s, &last_text).unwrap_or(0) as i64;
                         let n = names.len() as i64;
                         let pos = (last + d * offset(k) as i64).rem_euclid(n) as usize;
-                        Content::Text(T::from_plain(&in_case_of(names[pos], &t.plain())))
+                        Content::Text(T::from_plain(&in_case_of(&names[pos], &t.plain())))
                     }
                     (_, Content::Formula(f)) => match Formula::parse(f) {
                         Ok(parsed) => Content::Formula(

@@ -1,0 +1,33 @@
+// SPDX-FileCopyrightText: 2026 Desk contributors
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+//! Croatian.
+
+use super::{Words, east_slavic};
+
+#[rustfmt::skip]
+pub static WORDS: Words = Words {
+    code: "hr",
+    name: "Croatian",
+    region: "HR",
+    months: ["siječanj", "veljača", "ožujak", "travanj", "svibanj", "lipanj", "srpanj", "kolovoz", "rujan", "listopad", "studeni", "prosinac"],
+    months_of: ["siječnja", "veljače", "ožujka", "travnja", "svibnja", "lipnja", "srpnja", "kolovoza", "rujna", "listopada", "studenoga", "prosinca"],
+    short_months: ["sij", "velj", "ožu", "tra", "svi", "lip", "srp", "kol", "ruj", "lis", "stu", "pro"],
+    weekdays: ["nedjelja", "ponedjeljak", "utorak", "srijeda", "četvrtak", "petak", "subota"],
+    short_weekdays: ["ned", "pon", "uto", "sri", "čet", "pet", "sub"],
+    long: "{d}. {month} {y}.",
+    medium: "{d}. {mon} {y}.",
+    full: "{weekday}, {d}. {month} {y}.",
+    true_word: "TOČNO",
+    false_word: "NETOČNO",
+    plural: east_slavic,
+    units: [
+        ("tj", &["tjedan", "tjedna", "tjedana"]),
+        ("d", &["dan", "dana", "dana"]),
+        ("h", &["sat", "sata", "sati"]),
+        ("min", &["minuta", "minute", "minuta"]),
+        ("s", &["sekunda", "sekunde", "sekundi"]),
+    ],
+    currency_after: true,
+    currency_space: true,
+};
