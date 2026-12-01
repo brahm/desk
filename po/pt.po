@@ -132,11 +132,11 @@ msgstr "Cabeçalho"
 
 #: crates/desk-ui/src/auto_numbers.rs:53
 msgid "_Position"
-msgstr "_Posição"
+msgstr "P_osição"
 
 #: crates/desk-ui/src/auto_numbers.rs:55 crates/desk-ui/src/format_pane.rs:335
 msgid "_Alignment"
-msgstr "_Alinhamento"
+msgstr "Alin_hamento"
 
 #: crates/desk-ui/src/auto_numbers.rs:57 crates/desk-ui/src/formatting.rs:244
 #: crates/desk-ui/src/tab_stops.rs:41 crates/desk-ui/src/table_pane.rs:372
@@ -1511,7 +1511,7 @@ msgstr "As células que usam “{name}” passarão a ter o formato Automático.
 #: crates/desk-ui/src/thumbnails.rs:396 crates/desk-ui/src/thumbnails.rs:493
 #: crates/desk-ui/src/window.rs:2772 crates/desk-ui/src/window.rs:3551
 msgid "_Delete"
-msgstr "_Eliminar"
+msgstr "E_liminar"
 
 #: crates/desk-ui/src/document_controls.rs:63
 msgid "_Words"
@@ -1843,7 +1843,7 @@ msgstr "Recomeça quando termina"
 #: crates/desk-ui/src/drawing_pane.rs:70 crates/desk-ui/src/drawing_pane.rs:160
 #: crates/desk-ui/src/model_pane.rs:75 crates/desk-ui/src/model_pane.rs:190
 msgid "_Play"
-msgstr "_Reproduzir"
+msgstr "R_eproduzir"
 
 #: crates/desk-ui/src/drawing_pane.rs:160
 msgid "_Stop"
@@ -3146,7 +3146,7 @@ msgstr "Uma página da web, um e-mail ou um marcador"
 
 #: crates/desk-ui/src/format_pane.rs:310
 msgid "C_haracter Style"
-msgstr "Estilo de _carácter"
+msgstr "E_stilo de carácter"
 
 #: crates/desk-ui/src/format_pane.rs:311
 msgid "_Strikethrough"
@@ -5229,7 +5229,7 @@ msgstr "Será preciso uma palavra-passe para abrir o documento."
 
 #: crates/desk-ui/src/password.rs:124
 msgid "_Old Password"
-msgstr "Palavra-passe _antiga"
+msgstr "_Palavra-passe antiga"
 
 #: crates/desk-ui/src/password.rs:129
 msgid "_New Password"
@@ -5241,7 +5241,7 @@ msgstr "Con_firmar"
 
 #: crates/desk-ui/src/password.rs:137
 msgid "Password _Hint"
-msgstr "_Dica da palavra-passe"
+msgstr "D_ica da palavra-passe"
 
 #: crates/desk-ui/src/password.rs:146
 msgid "_Remove Password"
@@ -5762,7 +5762,7 @@ msgstr "Rea_lce"
 
 #: crates/desk-ui/src/review_bar.rs:87 crates/desk-ui/src/window.rs:6217
 msgid "_Track Changes"
-msgstr "_Controlar alterações"
+msgstr "C_ontrolar alterações"
 
 #: crates/desk-ui/src/review_bar.rs:97 crates/desk-ui/src/review_bar.rs:99
 msgid "Record Changes"
@@ -7354,7 +7354,7 @@ msgstr "Unir células"
 
 #: crates/desk-ui/src/tables/bars.rs:204
 msgid "_Automatic"
-msgstr "_Automático"
+msgstr "Automát_ico"
 
 #: crates/desk-ui/src/tables/bars.rs:205
 msgid "_Number"
@@ -7362,7 +7362,7 @@ msgstr "_Número"
 
 #: crates/desk-ui/src/tables/bars.rs:206
 msgid "_Currency"
-msgstr "_Moeda"
+msgstr "M_oeda"
 
 #: crates/desk-ui/src/tables/bars.rs:207
 msgid "_Percentage"
@@ -7773,7 +7773,7 @@ msgstr "Adicionar linha a_baixo"
 
 #: crates/desk-ui/src/tables/header.rs:314
 msgid "Add Column B_efore"
-msgstr "Adicionar coluna a_ntes"
+msgstr "Adicionar col_una antes"
 
 #: crates/desk-ui/src/tables/header.rs:317
 msgid "Add Column A_fter"
@@ -9147,7 +9147,7 @@ msgstr "Leitura"
 
 #: crates/desk-ui/src/window/header.rs:188
 msgid "_Open…"
-msgstr "_Abrir…"
+msgstr "A_brir…"
 
 #: crates/desk-ui/src/window/header.rs:189
 msgid "Open _Recent"
@@ -9191,11 +9191,11 @@ msgstr "De_finir palavra-passe…"
 
 #: crates/desk-ui/src/window/header.rs:214
 msgid "Change Pass_word…"
-msgstr "Alterar _palavra-passe…"
+msgstr "_Alterar palavra-passe…"
 
 #: crates/desk-ui/src/window/header.rs:220
 msgid "_Lock Document"
-msgstr "_Bloquear documento"
+msgstr "Blo_quear documento"
 
 #: crates/desk-ui/src/window/header.rs:222
 msgid "_Language and Region…"
@@ -9687,7 +9687,7 @@ msgstr "_Destaque"
 
 #: crates/desk-ui/src/window/slides.rs:252
 msgid "_Master Slides"
-msgstr "Diapositivos _mestres"
+msgstr "Dia_positivos mestres"
 
 #: crates/desk-ui/src/window/slides.rs:257
 msgid "Light _Table"
@@ -9695,7 +9695,7 @@ msgstr "Mesa de _luz"
 
 #: crates/desk-ui/src/window/slides.rs:258
 msgid "Presenter _Notes"
-msgstr "_Notas do orador"
+msgstr "Notas do _orador"
 
 #: crates/desk-ui/src/window/slides.rs:298
 #: crates/desk-ui/src/window/slides.rs:328
