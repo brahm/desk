@@ -113,3 +113,4 @@ is not on it.
 |---|---|---|---|
 | `es` | Spanish | yes | yes |
 | `fr` | French | yes | yes |
+| `pt` | Portuguese (Portugal) | yes | yes |
