@@ -198,7 +198,11 @@ fn shown(name: &str) -> Option<String> {
 /// `{Action}` for a name that keeps its capital, as German nouns do
 /// ("Rückgängig: Tippen").
 fn label(format: &str, name: &str) -> String {
-    let translated = tr(format);
+    fill(&tr(format), format, name)
+}
+
+/// The label of `label`, from the translation of `format`.
+fn fill(translated: &str, format: &str, name: &str) -> String {
     if translated.contains("{Action}") {
         return translated.replace("{Action}", name);
     }
@@ -217,6 +221,9 @@ fn label(format: &str, name: &str) -> String {
 /// The label of Undo for the change it takes back.
 pub fn undo_label(name: Option<&str>) -> String {
     match name.and_then(shown) {
+        // Translators: {action} is the name of the change, with its first
+        // letter made small; write {Action} instead to keep its capital,
+        // as German nouns do.
         Some(name) => label(n_("_Undo {action}"), &name),
         None => tr("_Undo"),
     }
@@ -225,6 +232,7 @@ pub fn undo_label(name: Option<&str>) -> String {
 /// The label of Redo for the change it brings back.
 pub fn redo_label(name: Option<&str>) -> String {
     match name.and_then(shown) {
+        // Translators: as for "_Undo {action}".
         Some(name) => label(n_("_Redo {action}"), &name),
         None => tr("_Redo"),
     }
@@ -241,5 +249,19 @@ mod tests {
         // A change without a name to show, or none at all.
         assert_eq!(undo_label(Some("Nudge 7")), "_Undo");
         assert_eq!(redo_label(None), "_Redo");
+    }
+
+    #[test]
+    fn doc_12_a_translation_lowers_the_name_unless_it_keeps_the_capital() {
+        let format = "_Undo {action}";
+        assert_eq!(
+            fill("_Desfazer {action}", format, "Digitação"),
+            "_Desfazer digitação"
+        );
+        assert_eq!(
+            fill("Rück_gängig: {Action}", format, "Tippen"),
+            "Rück_gängig: Tippen"
+        );
+        assert_eq!(fill(format, format, "Typing"), "_Undo Typing");
     }
 }

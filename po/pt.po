@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Desk\n"
 "Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
-"POT-Creation-Date: 2026-12-01 10:25+0000\n"
+"POT-Creation-Date: 2026-12-01 10:31+0000\n"
 "PO-Revision-Date: 2026-12-01 06:00+0000\n"
 "Last-Translator: Claude (machine translation, to be reviewed)\n"
 "Language-Team: Portuguese (Portugal)\n"
@@ -7686,11 +7686,11 @@ msgstr "_Sobre o {app}"
 msgid "_New Window"
 msgstr "_Nova janela"
 
-#: crates/desk-ui/src/tables/header.rs:152 crates/desk-ui/src/undo_names.rs:221
+#: crates/desk-ui/src/tables/header.rs:152 crates/desk-ui/src/undo_names.rs:228
 msgid "_Undo"
 msgstr "An_ular"
 
-#: crates/desk-ui/src/tables/header.rs:153 crates/desk-ui/src/undo_names.rs:229
+#: crates/desk-ui/src/tables/header.rs:153 crates/desk-ui/src/undo_names.rs:237
 msgid "_Redo"
 msgstr "_Refazer"
 
@@ -8580,11 +8580,15 @@ msgstr "Aceitar todas as alterações"
 msgid "Reject All Changes"
 msgstr "Rejeitar todas as alterações"
 
-#: crates/desk-ui/src/undo_names.rs:220
+#. Translators: {action} is the name of the change, with its first
+#. letter made small; write {Action} instead to keep its capital,
+#. as German nouns do.
+#: crates/desk-ui/src/undo_names.rs:227
 msgid "_Undo {action}"
 msgstr "An_ular {action}"
 
-#: crates/desk-ui/src/undo_names.rs:228
+#. Translators: as for "_Undo {action}".
+#: crates/desk-ui/src/undo_names.rs:236
 msgid "_Redo {action}"
 msgstr "_Refazer {action}"
 
