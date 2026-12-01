@@ -13,6 +13,68 @@ use unicode_segmentation::UnicodeSegmentation;
 
 use crate::text_nav::Spot;
 
+/// An object of a document by its identifier, inside groups too.
+pub(crate) fn find_object(
+    document: &Document,
+    id: desk_model::NodeId,
+) -> Option<&desk_model::Object> {
+    fn find(o: &desk_model::Object, id: desk_model::NodeId) -> Option<&desk_model::Object> {
+        if o.id == id {
+            return Some(o);
+        }
+        match &o.kind {
+            desk_model::ObjectKind::Group(members) => members.iter().find_map(|m| find(m, id)),
+            _ => None,
+        }
+    }
+    document.objects().iter().find_map(|o| find(o, id))
+}
+
+/// The name of a kind of object, as the cards of comments and screen
+/// readers say it.
+pub(crate) fn object_kind_name(kind: Option<&desk_model::ObjectKind>) -> String {
+    use desk_model::ObjectKind;
+    crate::i18n::tr(match kind {
+        Some(ObjectKind::TextBox(_)) => "Text Box",
+        Some(ObjectKind::Image(_)) => "Image",
+        Some(ObjectKind::Media(_)) => "Movie",
+        Some(ObjectKind::Table(_)) => "Table",
+        Some(ObjectKind::Chart(_)) => "Chart",
+        Some(ObjectKind::Equation(_)) => "Equation",
+        Some(ObjectKind::Gallery(_)) => "Image Gallery",
+        Some(ObjectKind::Drawing(_)) => "Drawing",
+        Some(ObjectKind::Model(_)) => "3D Object",
+        _ => "Shape",
+    })
+}
+
+/// What it says of an object, as a screen reader reads it: its kind, and
+/// its description when it has one (W163).
+pub(crate) fn object_description(object: &desk_model::Object) -> Option<&str> {
+    use desk_model::ObjectKind;
+    let described = match &object.kind {
+        ObjectKind::Media(media) => media.description.as_deref(),
+        ObjectKind::Model(model) => model.description.as_deref(),
+        ObjectKind::Gallery(gallery) => gallery
+            .images
+            .get(gallery.shown_index())
+            .map(|image| image.description.as_str()),
+        _ => object.picture.description.as_deref(),
+    };
+    described.map(str::trim).filter(|d| !d.is_empty())
+}
+
+/// An object as a screen reader reads it: its kind, then what it shows
+/// (W163).
+pub(crate) fn spoken_object(document: &Document, id: desk_model::NodeId) -> String {
+    let object = find_object(document, id);
+    let kind = object_kind_name(object.map(|o| &o.kind));
+    match object.and_then(object_description) {
+        Some(description) => format!("{kind}: {description}"),
+        None => kind,
+    }
+}
+
 /// How much text an offset of the text names, as screen readers ask.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Unit {
@@ -60,7 +122,14 @@ impl AccessText {
                 match run.attrs.field.clone().flatten() {
                     Some(field) => {
                         for c in run.text().chars() {
-                            let shown = values.text(&field);
+                            let mut shown = values.text(&field);
+                            // An object in the text reads as what it is
+                            // and what it shows (W163).
+                            if let desk_model::Field::ObjectMark { object } = field
+                                && !shown.is_empty()
+                            {
+                                shown = spoken_object(document, object);
+                            }
                             own.push((at, shown.chars().count() as u32));
                             text.push_str(&shown);
                             at += c.len_utf8();

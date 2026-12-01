@@ -147,7 +147,8 @@ pub struct Moved {
 }
 
 /// How a picture shows in its frame: masked, with colors taken out, and
-/// adjusted, as Pages does it to an image.
+/// adjusted, as Pages does it to an image; and what it shows, for those
+/// who cannot see it.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Hash)]
 pub struct PictureSettings {
     /// Where the whole picture lies, from the top left corner of the
@@ -168,6 +169,10 @@ pub struct PictureSettings {
     pub alpha_kept: Option<AlphaOutline>,
     /// The changes of Adjust Image (OBJ-07).
     pub adjust: Adjustments,
+    /// What the picture shows, for those who cannot see it: the
+    /// Description of the Image tab of Pages 15.4, which screen readers
+    /// read (W163); none when it has none.
+    pub description: Option<Arc<str>>,
 }
 
 /// The parts of the outline that text wraps tightly around, apart from the

@@ -725,6 +725,7 @@ def main():
     envelopes(work)
     convert_to_page_layout(work)
     reduce_file_size(work)
+    accessibility_pass(work)
     print("All UI tests passed.")
 
 
@@ -4225,6 +4226,95 @@ def reduce_file_size(work):
     finally:
         writer.terminate()
         writer.wait(timeout=10)
+
+
+# The roles of the controls that a screen reader must be able to name.
+CONTROLS = {
+    Atspi.Role.PUSH_BUTTON,
+    Atspi.Role.TOGGLE_BUTTON,
+    Atspi.Role.CHECK_BOX,
+    Atspi.Role.RADIO_BUTTON,
+    Atspi.Role.COMBO_BOX,
+    Atspi.Role.SPIN_BUTTON,
+    Atspi.Role.SLIDER,
+    Atspi.Role.ENTRY,
+    Atspi.Role.PASSWORD_TEXT,
+    Atspi.Role.LINK,
+}
+
+
+def unnamed_controls(app):
+    """The controls that show and have no name a screen reader can say,
+    each with the names of the nodes above it, to find it by."""
+    found = []
+
+    def visit(node, path, depth=0):
+        if node is None or depth > 60:
+            return
+        # The application itself does not show; what is under it does.
+        if node.get_role() != Atspi.Role.APPLICATION and not showing(node):
+            return
+        name = (node.get_name() or "").strip()
+        if node.get_role() in CONTROLS and not name and not node.get_description():
+            found.append(" > ".join(p for p in path[-3:] if p) + f" > {node.get_role_name()}")
+        for i in range(node.get_child_count()):
+            visit(node.get_child_at_index(i), path + [name], depth + 1)
+
+    visit(app, [])
+    return found
+
+
+def accessibility_pass(work):
+    """Every control of the window, the toolbar and each tab of the
+    Inspector, for text and for a picture, has a name a screen reader
+    says (W163, GNM-04)."""
+    name = "Access.odt"
+    letter = work / name
+    subprocess.run([str(CONVERT), str(FIXTURE), str(letter)], check=True)
+    writer = subprocess.Popen([str(WRITER), str(letter)])
+    unnamed = set()
+    try:
+        app = wait_for("Desk Writer on the accessibility bus", lambda: app_named("desk-writer"))
+        wait_for("the document", lambda: find(app, Atspi.Role.TEXT, name))
+        subprocess.run(
+            ["xdotool", "search", "--sync", "--name", name, "windowfocus", "--sync"],
+            check=True,
+        )
+        unnamed.update(unnamed_controls(app))
+        activate("show-inspector")
+        wait_for("the levels of the Inspector", lambda: len(toggles_named(app, LEVELS)) == 2)
+        for tab, shown in (
+            ("style", None),
+            ("layout", "Default Tabs"),
+            ("more", None),
+            ("document", None),
+            ("section", None),
+            ("info", "Words"),
+        ):
+            activate("inspector-tab", tab)
+            if shown is not None:
+                wait_for(f"the {tab} tab", lambda: showing_named(app, shown))
+            else:
+                time.sleep(0.8)
+            unnamed.update(f"{tab}: {c}" for c in unnamed_controls(app))
+    finally:
+        writer.terminate()
+        writer.wait(timeout=10)
+
+    writer, app, letter = open_with_a_shape(work, "AccessShape.odt")
+    try:
+        activate("show-inspector")
+        wait_for("the title of a shape", lambda: context_title(app, "Shape"))
+        for tab in ("style", "text", "arrange"):
+            activate("inspector-tab", tab)
+            time.sleep(0.8)
+            unnamed.update(f"shape {tab}: {c}" for c in unnamed_controls(app))
+    finally:
+        writer.terminate()
+        writer.wait(timeout=10)
+    for control in sorted(unnamed):
+        print(f"  unnamed: {control}")
+    check("every control of the window has a name (W163, GNM-04)", not unnamed)
 
 
 if __name__ == "__main__":

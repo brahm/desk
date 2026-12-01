@@ -25,6 +25,9 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 * Added: Vertical text, from top to bottom and right to left, with
   upright Chinese, Japanese and Korean letters, kept in ODF, Word and
   EPUB (#339).
+* Added: Picture descriptions for the screen reader, kept in ODF, Word
+  and EPUB; comments and tracked changes said with their authors as
+  the cursor comes into them (#340).
 
 * Added: The plan of phase W5 of Desk Writer, its files: opening Word
   and current Pages documents and LibreOffice ODT in full, exporting

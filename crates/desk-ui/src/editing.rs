@@ -59,6 +59,7 @@ mod screen;
 mod sections;
 mod slider_drag;
 mod slides;
+mod speech;
 mod stories;
 mod table_looks;
 mod tables;
@@ -548,6 +549,9 @@ struct State {
     /// The data of the record that the merge fields show, while the
     /// preview of a mail merge is on (MAL-04).
     merge_preview: Option<merge::MergePreview>,
+    /// The comment and the tracked changes at the cursor that the screen
+    /// reader was told of last (W163).
+    spoken: speech::Spoken,
 }
 
 impl State {
@@ -736,6 +740,7 @@ impl TextEditor {
                 drawn: None,
                 drawing_tools: drawing::DrawingTools::default(),
                 playing: None,
+                spoken: speech::Spoken::default(),
                 connection_drag: None,
                 points_edit: None,
                 typing: false,
@@ -3395,6 +3400,7 @@ impl TextEditor {
         {
             self.stop_model_animation();
         }
+        self.speak_review_marks();
         let callbacks = self.state.borrow().on_select.clone();
         for callback in callbacks {
             callback();

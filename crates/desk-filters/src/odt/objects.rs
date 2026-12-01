@@ -908,7 +908,7 @@ fn kind(
                 None => custom_shape(shape),
             })
         }
-        odf::DrawKind::Image { href, fallback } => {
+        odf::DrawKind::Image { href, fallback, .. } => {
             let read = |href: &str| {
                 let path = href.strip_prefix("./").unwrap_or(href);
                 source
@@ -1615,6 +1615,10 @@ fn import_one(
     });
     if let ObjectKind::Image(picture) = &built.kind {
         built.picture = model_picture_settings(&g, picture, frame);
+        // What it shows, for screen readers (W163).
+        if let odf::DrawKind::Image { description, .. } = &object.kind {
+            built.picture.description = description.as_deref().map(Arc::from);
+        }
     }
     built.wrap = model_wrap(&g, by_desk(source));
     if anchor_type == "as-char" {
@@ -2852,6 +2856,7 @@ impl Exporter<'_> {
                 href: self.picture(picture),
                 // A PNG for the programs that read no SVG or HEIC (W108).
                 fallback: crate::picture::png_fallback(picture).map(|png| self.picture(&png)),
+                description: object.picture.description.as_deref().map(str::to_owned),
             },
             ObjectKind::Gallery(gallery) => {
                 let mut track = super::Track::new(self.document);

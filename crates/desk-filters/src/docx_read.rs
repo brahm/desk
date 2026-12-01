@@ -1777,6 +1777,10 @@ impl<'a> Converter<'a> {
                 odf::DrawObject::new(odf::DrawKind::Image {
                     href,
                     fallback: None,
+                    // The Alt Text of Word (W163).
+                    description: Some(drawing.description.trim())
+                        .filter(|d| !d.is_empty())
+                        .map(str::to_owned),
                 })
             }
             w::DrawingContent::Shape(shape) => {

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Desk\n"
 "Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
-"POT-Creation-Date: 2026-11-30 23:30+0000\n"
+"POT-Creation-Date: 2026-12-01 00:10+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,6 +17,13 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+
+#: crates/desk-ui/src/access.rs:38 crates/desk-ui/src/inspector.rs:74
+#: crates/desk-ui/src/objects_pane.rs:307
+#: crates/desk-ui/src/tables/header.rs:57
+#: crates/desk-ui/src/window/header.rs:92
+msgid "Text Box"
+msgstr ""
 
 #: crates/desk-ui/src/adjust_dialog.rs:147
 #: crates/desk-ui/src/outline_view.rs:97
@@ -52,12 +59,12 @@ msgid "Contrast"
 msgstr ""
 
 #: crates/desk-ui/src/adjust_dialog.rs:172
-#: crates/desk-ui/src/picture_pane.rs:178
+#: crates/desk-ui/src/picture_pane.rs:181
 msgid "Saturation"
 msgstr ""
 
 #: crates/desk-ui/src/adjust_dialog.rs:173
-#: crates/desk-ui/src/picture_pane.rs:177
+#: crates/desk-ui/src/picture_pane.rs:180
 msgid "Exposure"
 msgstr ""
 
@@ -74,7 +81,7 @@ msgid "Sharpness"
 msgstr ""
 
 #: crates/desk-ui/src/adjust_dialog.rs:183
-#: crates/desk-ui/src/picture_pane.rs:151
+#: crates/desk-ui/src/picture_pane.rs:154
 msgid "Reset Image"
 msgstr ""
 
@@ -174,7 +181,7 @@ msgstr ""
 #: crates/desk-ui/src/auto_numbers.rs:91
 #: crates/desk-ui/src/comments_page.rs:606
 #: crates/desk-ui/src/custom_format.rs:270
-#: crates/desk-ui/src/custom_format.rs:304 crates/desk-ui/src/editing.rs:4940
+#: crates/desk-ui/src/custom_format.rs:304 crates/desk-ui/src/editing.rs:4946
 #: crates/desk-ui/src/equation_editor.rs:122 crates/desk-ui/src/export.rs:175
 #: crates/desk-ui/src/export.rs:314 crates/desk-ui/src/export.rs:547
 #: crates/desk-ui/src/export.rs:786 crates/desk-ui/src/language_region.rs:215
@@ -237,7 +244,7 @@ msgid "Blue Square"
 msgstr ""
 
 #: crates/desk-ui/src/bullet_pictures.rs:44
-#: crates/desk-ui/src/graphic_pane.rs:90 crates/desk-ui/src/picture_pane.rs:98
+#: crates/desk-ui/src/graphic_pane.rs:90 crates/desk-ui/src/picture_pane.rs:101
 msgid "Arrow"
 msgstr ""
 
@@ -692,7 +699,7 @@ msgid "Edit Data"
 msgstr ""
 
 #: crates/desk-ui/src/chart_pane.rs:356
-#: crates/desk-ui/src/editing/tables.rs:705
+#: crates/desk-ui/src/editing/tables.rs:706
 #: crates/desk-ui/src/formatting.rs:471 crates/desk-ui/src/inspector.rs:80
 #: crates/desk-ui/src/tables/header.rs:54
 #: crates/desk-ui/src/tables/inspector.rs:401
@@ -733,7 +740,7 @@ msgstr ""
 msgid "Cylinder"
 msgstr ""
 
-#: crates/desk-ui/src/chart_pane.rs:378 crates/desk-ui/src/picture_pane.rs:92
+#: crates/desk-ui/src/chart_pane.rs:378 crates/desk-ui/src/picture_pane.rs:95
 msgid "Rectangle"
 msgstr ""
 
@@ -1007,7 +1014,7 @@ msgstr ""
 msgid "Circle"
 msgstr ""
 
-#: crates/desk-ui/src/chart_pane.rs:574 crates/desk-ui/src/picture_pane.rs:95
+#: crates/desk-ui/src/chart_pane.rs:574 crates/desk-ui/src/picture_pane.rs:98
 msgid "Triangle"
 msgstr ""
 
@@ -1015,7 +1022,7 @@ msgstr ""
 msgid "Square"
 msgstr ""
 
-#: crates/desk-ui/src/chart_pane.rs:576 crates/desk-ui/src/picture_pane.rs:97
+#: crates/desk-ui/src/chart_pane.rs:576 crates/desk-ui/src/picture_pane.rs:100
 msgid "Diamond"
 msgstr ""
 
@@ -1581,7 +1588,7 @@ msgid "Link"
 msgstr ""
 
 #: crates/desk-ui/src/document_controls.rs:139
-#: crates/desk-ui/src/editing.rs:2257 crates/desk-ui/src/links_pane.rs:86
+#: crates/desk-ui/src/editing.rs:2262 crates/desk-ui/src/links_pane.rs:86
 #: crates/desk-ui/src/links_pane.rs:487 crates/desk-ui/src/links_pane.rs:574
 #: crates/desk-ui/src/shape_library.rs:560
 msgid "Bookmark"
@@ -1942,15 +1949,15 @@ msgstr ""
 msgid "Delete Style"
 msgstr ""
 
-#: crates/desk-ui/src/editing.rs:4937
+#: crates/desk-ui/src/editing.rs:4943
 msgid "Open This Link?"
 msgstr ""
 
-#: crates/desk-ui/src/editing.rs:4941 crates/desk-ui/src/password.rs:73
+#: crates/desk-ui/src/editing.rs:4947 crates/desk-ui/src/password.rs:73
 msgid "_Open"
 msgstr ""
 
-#: crates/desk-ui/src/editing.rs:4946
+#: crates/desk-ui/src/editing.rs:4952
 msgid ""
 "{link}\n"
 "\n"
@@ -1959,30 +1966,23 @@ msgid ""
 "in Preferences."
 msgstr ""
 
-#: crates/desk-ui/src/editing.rs:4948
+#: crates/desk-ui/src/editing.rs:4954
 msgid "Open Links to the Web?"
 msgstr ""
 
-#: crates/desk-ui/src/editing.rs:4949
+#: crates/desk-ui/src/editing.rs:4955
 msgid "_Never Open"
 msgstr ""
 
-#: crates/desk-ui/src/editing.rs:4950
+#: crates/desk-ui/src/editing.rs:4956
 msgid "_Ask First"
 msgstr ""
 
-#: crates/desk-ui/src/editing.rs:4951
+#: crates/desk-ui/src/editing.rs:4957
 msgid "Open at _Once"
 msgstr ""
 
-#: crates/desk-ui/src/editing/comments.rs:249
-#: crates/desk-ui/src/inspector.rs:74 crates/desk-ui/src/objects_pane.rs:307
-#: crates/desk-ui/src/tables/header.rs:57
-#: crates/desk-ui/src/window/header.rs:92
-msgid "Text Box"
-msgstr ""
-
-#: crates/desk-ui/src/editing/comments.rs:1653
+#: crates/desk-ui/src/editing/comments.rs:1628
 #: crates/desk-ui/src/inspector.rs:73 crates/desk-ui/src/shape_pane.rs:153
 #: crates/desk-ui/src/tables/header.rs:60 crates/desk-ui/src/undo_names.rs:146
 #: crates/desk-ui/src/window/header.rs:98
@@ -1998,6 +1998,41 @@ msgstr ""
 #: crates/desk-ui/src/object_text_pane.rs:136
 #: crates/desk-ui/src/tables/bars.rs:140
 msgid "Style"
+msgstr ""
+
+#: crates/desk-ui/src/editing/speech.rs:26
+#, c-format
+msgid "Comment by %s"
+msgstr ""
+
+#: crates/desk-ui/src/editing/speech.rs:33
+#, c-format
+msgid "%d replies"
+msgstr ""
+
+#: crates/desk-ui/src/editing/speech.rs:39
+#, c-format
+msgid "Inserted by %s"
+msgstr ""
+
+#: crates/desk-ui/src/editing/speech.rs:40
+#, c-format
+msgid "Deleted by %s"
+msgstr ""
+
+#: crates/desk-ui/src/editing/speech.rs:41
+#, c-format
+msgid "Formatted by %s"
+msgstr ""
+
+#: crates/desk-ui/src/editing/speech.rs:42
+#, c-format
+msgid "Moved by %s"
+msgstr ""
+
+#: crates/desk-ui/src/editing/speech.rs:43
+#, c-format
+msgid "Cell changed by %s"
 msgstr ""
 
 #: crates/desk-ui/src/editing/table_looks.rs:67
@@ -2023,18 +2058,23 @@ msgstr ""
 msgid "Region"
 msgstr ""
 
-#: crates/desk-ui/src/editing/tables.rs:687
+#: crates/desk-ui/src/editing/tables.rs:688
 #, c-format
 msgid "%d cells selected"
 msgstr ""
 
-#: crates/desk-ui/src/editing/tables.rs:696
+#: crates/desk-ui/src/editing/tables.rs:697
 msgid "%r rows, %c columns"
 msgstr ""
 
-#: crates/desk-ui/src/editing/tables.rs:704
+#: crates/desk-ui/src/editing/tables.rs:705
 #, c-format
 msgid "%d series"
+msgstr ""
+
+#: crates/desk-ui/src/editing/tables.rs:719
+#, c-format
+msgid "%d objects selected"
 msgstr ""
 
 #: crates/desk-ui/src/editing/threads.rs:239
@@ -2567,7 +2607,7 @@ msgstr ""
 
 #: crates/desk-ui/src/fill_rows.rs:166 crates/desk-ui/src/formatting.rs:380
 #: crates/desk-ui/src/inspector.rs:72 crates/desk-ui/src/lists_pane.rs:242
-#: crates/desk-ui/src/picture_pane.rs:165
+#: crates/desk-ui/src/picture_pane.rs:168
 msgid "Image"
 msgstr ""
 
@@ -4383,7 +4423,7 @@ msgid "Movie and Sound"
 msgstr ""
 
 #: crates/desk-ui/src/media_pane.rs:136 crates/desk-ui/src/model_pane.rs:88
-#: crates/desk-ui/src/undo_names.rs:35
+#: crates/desk-ui/src/picture_pane.rs:192 crates/desk-ui/src/undo_names.rs:35
 msgid "Description"
 msgstr ""
 
@@ -4965,114 +5005,118 @@ msgstr ""
 msgid "Require _Password to Open"
 msgstr ""
 
-#: crates/desk-ui/src/picture_pane.rs:88
+#: crates/desk-ui/src/picture_pane.rs:91
 msgid "Mask"
 msgstr ""
 
-#: crates/desk-ui/src/picture_pane.rs:89
+#: crates/desk-ui/src/picture_pane.rs:92
 msgid "Shows only the part of the picture inside its frame"
 msgstr ""
 
-#: crates/desk-ui/src/picture_pane.rs:93
+#: crates/desk-ui/src/picture_pane.rs:96
 msgid "Rounded Rectangle"
 msgstr ""
 
-#: crates/desk-ui/src/picture_pane.rs:94
+#: crates/desk-ui/src/picture_pane.rs:97
 msgid "Oval"
 msgstr ""
 
-#: crates/desk-ui/src/picture_pane.rs:96
+#: crates/desk-ui/src/picture_pane.rs:99
 msgid "Right Triangle"
 msgstr ""
 
-#: crates/desk-ui/src/picture_pane.rs:99
+#: crates/desk-ui/src/picture_pane.rs:102
 msgid "Double Arrow"
 msgstr ""
 
-#: crates/desk-ui/src/picture_pane.rs:100
+#: crates/desk-ui/src/picture_pane.rs:103
 msgid "Star"
 msgstr ""
 
-#: crates/desk-ui/src/picture_pane.rs:101
+#: crates/desk-ui/src/picture_pane.rs:104
 msgid "Polygon"
 msgstr ""
 
-#: crates/desk-ui/src/picture_pane.rs:102
+#: crates/desk-ui/src/picture_pane.rs:105
 msgid "Quote Bubble"
 msgstr ""
 
-#: crates/desk-ui/src/picture_pane.rs:103
+#: crates/desk-ui/src/picture_pane.rs:106
 msgid "Callout"
 msgstr ""
 
-#: crates/desk-ui/src/picture_pane.rs:105
+#: crates/desk-ui/src/picture_pane.rs:108
 msgid "Other Shape"
 msgstr ""
 
-#: crates/desk-ui/src/picture_pane.rs:109
+#: crates/desk-ui/src/picture_pane.rs:112
 msgid "Mask Shape"
 msgstr ""
 
-#: crates/desk-ui/src/picture_pane.rs:112
+#: crates/desk-ui/src/picture_pane.rs:115
 msgid "Picture Size"
 msgstr ""
 
-#: crates/desk-ui/src/picture_pane.rs:113
+#: crates/desk-ui/src/picture_pane.rs:116
 msgid "Percent of the frame"
 msgstr ""
 
-#: crates/desk-ui/src/picture_pane.rs:114
+#: crates/desk-ui/src/picture_pane.rs:117
 msgid "Picture Left"
 msgstr ""
 
-#: crates/desk-ui/src/picture_pane.rs:115
-#: crates/desk-ui/src/picture_pane.rs:117
+#: crates/desk-ui/src/picture_pane.rs:118
+#: crates/desk-ui/src/picture_pane.rs:120
 msgid "Points from the frame"
 msgstr ""
 
-#: crates/desk-ui/src/picture_pane.rs:116
+#: crates/desk-ui/src/picture_pane.rs:119
 msgid "Picture Top"
 msgstr ""
 
-#: crates/desk-ui/src/picture_pane.rs:119
+#: crates/desk-ui/src/picture_pane.rs:122
 msgid "Take Out a Color"
 msgstr ""
 
-#: crates/desk-ui/src/picture_pane.rs:122
-#: crates/desk-ui/src/picture_pane.rs:132
+#: crates/desk-ui/src/picture_pane.rs:125
+#: crates/desk-ui/src/picture_pane.rs:135
 msgid "Click a color in the picture, and drag to take out more or less"
 msgstr ""
 
-#: crates/desk-ui/src/picture_pane.rs:126
+#: crates/desk-ui/src/picture_pane.rs:129
 msgid "Restore Colors"
 msgstr ""
 
-#: crates/desk-ui/src/picture_pane.rs:130 crates/desk-ui/src/undo_names.rs:115
+#: crates/desk-ui/src/picture_pane.rs:133 crates/desk-ui/src/undo_names.rs:115
 msgid "Instant Alpha"
 msgstr ""
 
-#: crates/desk-ui/src/picture_pane.rs:141
+#: crates/desk-ui/src/picture_pane.rs:144
 msgid "Enhance"
 msgstr ""
 
-#: crates/desk-ui/src/picture_pane.rs:143
+#: crates/desk-ui/src/picture_pane.rs:146
 msgid "Sets the exposure and the saturation from the picture"
 msgstr ""
 
-#: crates/desk-ui/src/picture_pane.rs:146
+#: crates/desk-ui/src/picture_pane.rs:149
 msgid "Adjust Image…"
 msgstr ""
 
-#: crates/desk-ui/src/picture_pane.rs:148
+#: crates/desk-ui/src/picture_pane.rs:151
 msgid "The levels, the sharpness and all the adjustments"
 msgstr ""
 
-#: crates/desk-ui/src/picture_pane.rs:155 crates/desk-ui/src/window.rs:2103
+#: crates/desk-ui/src/picture_pane.rs:158 crates/desk-ui/src/window.rs:2103
 msgid "Reduce File Size"
 msgstr ""
 
-#: crates/desk-ui/src/picture_pane.rs:158
+#: crates/desk-ui/src/picture_pane.rs:161
 msgid "Keeps only the part of the picture that shows, at the size it is shown"
+msgstr ""
+
+#: crates/desk-ui/src/picture_pane.rs:195
+msgid "Says what the picture shows, for those who cannot see it"
 msgstr ""
 
 #: crates/desk-ui/src/preferences.rs:156

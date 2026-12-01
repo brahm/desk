@@ -755,7 +755,13 @@ impl<'a> Exporter<'a> {
                 content,
                 size,
                 name: format!("Object {}", self.order.max(1)),
-                description: String::new(),
+                // The Alt Text of Word (W163).
+                description: object
+                    .picture
+                    .description
+                    .as_deref()
+                    .unwrap_or_default()
+                    .to_owned(),
                 placement,
             })],
             former: None,

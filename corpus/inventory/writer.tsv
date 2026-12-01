@@ -163,7 +163,7 @@ W159	3.12 Collaboration, cloud, automation and accessibility	iCloud Drive, Hando
 W160	3.12 Collaboration, cloud, automation and accessibility	AppleScript	Equal	Equal in both	-	Not applicable to GNOME (D-005)	Not applicable	-	-	AppleScript does not exist in GNOME; the equivalent (D-Bus) is not requested
 W161	3.12 Collaboration, cloud, automation and accessibility	Shortcuts	Only 15	15.4	D-001	Not applicable to GNOME (D-005)	Not applicable	-	-	The Shortcuts app does not exist in GNOME
 W162	3.12 Collaboration, cloud, automation and accessibility	Siri 🌐🤖	Only 15	15.4	D-001	Out: AI, online or paid (D-004)	Out of scope	-	-	Siri (AI/online)
-W163	3.12 Collaboration, cloud, automation and accessibility	VoiceOver	Different	15.4	D-001	In	Partial	the window changes (D-008)	W6	Screen reader in text and cells (Orca); the rotor for comments and changes and media descriptions are missing
+W163	3.12 Collaboration, cloud, automation and accessibility	VoiceOver	Different	15.4	D-001	In	Done	the window changes (D-008)	W6	Screen reader in text, cells and objects (Orca): picture descriptions kept in ODF, Word and EPUB; comments and changes said with their authors; every control of the window named. To see in step 12 what VoiceOver reads in Pages 15.4
 W164	3.12 Collaboration, cloud, automation and accessibility	Privacy and analytics 🌐	Only 15	15.4	D-001	Out: AI, online or paid (D-004)	Out of scope	-	-	Privacy and analytics (online)
 W165	3.12 Collaboration, cloud, automation and accessibility	Creator Studio subscription 💲🌐	Only 15	15.4	D-001	Out: AI, online or paid (D-004)	Out of scope	-	-	Subscription
 W166	File compatibility (D-010, D-019)	Open Desk ODF, with the extensions	-	Project decision	D-009	In	Done	-	done	-
