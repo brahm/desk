@@ -4193,7 +4193,8 @@ paragraph, and objects on a second page.
   than by agents in parallel. Spanish comes first: the interface, the
   guide, the desktop file and the AppStream metadata, each catalog asking
   native speakers to review it (D-034). French follows, with its plural
-  and its spaces before punctuation.
+  and its spaces before punctuation, then the Portuguese of Portugal,
+  beside the Brazilian catalog of the owner.
 
 ## Decisions, with their reasons and consequences
 

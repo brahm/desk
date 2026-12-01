@@ -309,6 +309,19 @@ mod tests {
     }
 
     #[test]
+    fn gnm_09_portuguese_of_portugal_is_built_in() {
+        let catalog = choose(&["pt_PT.UTF-8", "pt_PT", "pt", "C"]).expect("pt");
+        assert_eq!(catalog.language, "pt");
+        assert_eq!(lookup(Some(catalog), "_Save").unwrap()[0], "_Guardar");
+        let words = lookup(Some(catalog), "{n} word").unwrap();
+        assert_eq!(words[catalog.plural.form(1)], "{n} palavra");
+        assert_eq!(words[catalog.plural.form(0)], "{n} palavras");
+        // Brazil keeps its own catalog, ahead of the Portuguese one.
+        let brazil = choose(&["pt_BR.UTF-8", "pt_BR", "pt", "C"]).expect("pt_BR");
+        assert_eq!(brazil.language, "pt_BR");
+    }
+
+    #[test]
     fn gnm_09_plural_rules_of_gettext_are_worked_out() {
         let english = Plural {
             rule: "n != 1",
