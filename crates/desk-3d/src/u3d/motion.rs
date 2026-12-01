@@ -29,6 +29,10 @@ const SCALE: u32 = 8;
 /// its node, not bones.
 const SINGLE_TRACK: u32 = 0x4;
 
+/// The attribute of an animation modifier that plays: one without it
+/// leaves its node at rest.
+const PLAYING: u32 = 0x1;
+
 /// A key of a track.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub(super) struct Key {
@@ -159,7 +163,8 @@ pub(super) fn read(b: &mut Bits<'_>, keys: &mut usize) -> Result<Vec<(String, Ve
 }
 
 /// What an animation modifier plays on its node: the name of its first
-/// motion and how fast, none for one of bones or with no motion.
+/// motion and how fast, none for one of bones, one that does not play or
+/// one with no motion.
 #[derive(Clone, Debug, PartialEq)]
 pub(super) struct Play {
     pub(super) motion: String,
@@ -182,7 +187,7 @@ pub(super) fn modifier(b: &mut Bits<'_>) -> Result<Option<Play>> {
             first = Some((name, own));
         }
     }
-    if attributes & SINGLE_TRACK == 0 {
+    if attributes & SINGLE_TRACK == 0 || attributes & PLAYING == 0 {
         return Ok(None);
     }
     let Some((motion, own)) = first else {
@@ -191,4 +196,40 @@ pub(super) fn modifier(b: &mut Bits<'_>) -> Result<Option<Play>> {
     // One that does not move on in time rests.
     let speed = scale * own;
     Ok((speed.is_finite() && speed > 0.0).then_some(Play { motion, speed }))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// An animation modifier of a motion "M", after its name and index.
+    fn modifier_of(attributes: u32) -> Vec<u8> {
+        let mut out = Vec::new();
+        out.extend(attributes.to_le_bytes());
+        out.extend(1f32.to_le_bytes()); // its time scale
+        out.extend(1u32.to_le_bytes()); // one motion
+        out.extend(1u16.to_le_bytes());
+        out.push(b'M');
+        out.extend(0u32.to_le_bytes());
+        out.extend(0f32.to_le_bytes());
+        out.extend(2f32.to_le_bytes()); // its own speed
+        out
+    }
+
+    #[test]
+    fn b_094_a_modifier_plays_only_when_it_says_it_does() {
+        let play = |attributes| {
+            let data = modifier_of(attributes);
+            modifier(&mut Bits::new(&data, true, 0)).unwrap()
+        };
+        assert_eq!(
+            play(SINGLE_TRACK | PLAYING),
+            Some(Play {
+                motion: "M".into(),
+                speed: 2.0
+            })
+        );
+        assert_eq!(play(SINGLE_TRACK), None);
+        assert_eq!(play(PLAYING), None);
+    }
 }

@@ -75,7 +75,9 @@ pub(super) struct Set {
     /// The lines at each position, as the progression made them before
     /// the step being read.
     around: Vec<Vec<u32>>,
-    work: u64,
+    /// The work of predicting colors spent so far by the whole file,
+    /// which its reader carries from one set to the next.
+    pub(super) work: u64,
 }
 
 /// A line of a set.
@@ -357,6 +359,9 @@ impl Set {
                         *s += v;
                     }
                 }
+                // The decoder of reference scales the sum by the count
+                // of lines, not down by it; the encoder does the same, so
+                // the colors of a file come out as they went in.
                 Ok(sum.map(|v| v * at.len() as f32))
             }
             Kind::Points => {

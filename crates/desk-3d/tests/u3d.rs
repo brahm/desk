@@ -359,3 +359,81 @@ fn b_094_a_u3d_brings_the_files_it_names_beside_it() {
     assert!(scene.meshes.iter().all(|m| m.lines.is_empty()));
     assert!(scene.textures.is_empty());
 }
+
+#[test]
+fn b_094_a_broken_file_beside_a_u3d_leaves_it_whole() {
+    // sets.u3d is a U3D cut short: the file that names it reads alone,
+    // its quad with the picture beside it.
+    let bytes = data("beside.u3d");
+    let glb = import(&bytes, &mut |file| {
+        if file == "sets.u3d" {
+            return Some(data("sets.u3d")[..40].to_vec());
+        }
+        std::fs::read(format!(
+            "{}/tests/data/u3d/{file}",
+            env!("CARGO_MANIFEST_DIR")
+        ))
+        .ok()
+    })
+    .unwrap();
+    let scene = read(&glb).unwrap();
+    assert!(scene.meshes.iter().all(|m| m.lines.is_empty()));
+    assert_eq!(scene.textures.len(), 1);
+}
+
+#[test]
+fn b_094_the_files_a_named_u3d_names_are_found_from_its_folder() {
+    // beside.u3d, with sets.u3d renamed s/ts.u3d, names itself in a
+    // folder below: each copy finds the files it names from its own
+    // folder, down to the depth the reader allows.
+    let mut bytes = data("beside.u3d");
+    let at = bytes.windows(8).position(|w| w == b"sets.u3d").unwrap();
+    bytes[at..at + 8].copy_from_slice(b"s/ts.u3d");
+    let mut asked = Vec::new();
+    let copy = bytes.clone();
+    import(&bytes, &mut |file| {
+        asked.push(file.to_owned());
+        if file.ends_with("ts.u3d") {
+            Some(copy.clone())
+        } else {
+            std::fs::read(format!(
+                "{}/tests/data/u3d/quad.png",
+                env!("CARGO_MANIFEST_DIR")
+            ))
+            .ok()
+        }
+    })
+    .unwrap();
+    assert_eq!(
+        asked,
+        [
+            "s/ts.u3d",
+            "s/s/ts.u3d",
+            "s/s/s/ts.u3d",
+            "s/s/s/s/ts.u3d",
+            "s/s/s/s/quad.png",
+            "s/s/s/quad.png",
+            "s/s/quad.png",
+            "s/quad.png",
+            "quad.png",
+        ]
+    );
+}
+
+#[test]
+fn b_094_a_u3d_names_no_file_outside_its_folder() {
+    // The name of the file it names, of the same length, leaves the
+    // folder: nothing is asked for it.
+    for name in [b"../a.u3d", b".hidden/", b"a\\..\\..\\"] {
+        let mut bytes = data("beside.u3d");
+        let at = bytes.windows(8).position(|w| w == b"sets.u3d").unwrap();
+        bytes[at..at + 8].copy_from_slice(&name[..8]);
+        let mut asked = Vec::new();
+        import(&bytes, &mut |file| {
+            asked.push(file.to_owned());
+            None
+        })
+        .unwrap();
+        assert_eq!(asked, ["quad.png"], "{}", String::from_utf8_lossy(name));
+    }
+}

@@ -194,6 +194,9 @@ struct File {
     picture_bytes: u64,
     /// The files that files name, read so far.
     references: usize,
+    /// The work of predicting the colors of sets of lines and points,
+    /// for the whole file and those it names.
+    work: u64,
 }
 
 impl File {
@@ -243,10 +246,13 @@ impl File {
                 let Some(&i) = self.by_name.get(&name) else {
                     return Ok(());
                 };
+                let work = self.work;
                 let Some((Geometry::Set(set), _)) = self.clods.get_mut(i) else {
                     return Ok(());
                 };
+                set.work = work;
                 let read = set.continuation(&mut b);
+                self.work = set.work;
                 self.spent(&b);
                 read
             }
@@ -522,11 +528,20 @@ fn key_matrix(key: &motion::Key) -> Matrix {
     )
 }
 
+/// A path of a node to the root of the scene, from the root: each node,
+/// none for a name no node has, with where it is in the one before.
+type NodePath<'a> = Vec<(Option<&'a Node>, Matrix)>;
+
 /// The scene being made.
 struct Builder<'a> {
     file: &'a File,
     /// The first node of each name.
     nodes: HashMap<&'a str, &'a Node>,
+    /// The nodes of the paths made so far, against [`limits::PRIMS`].
+    entries: usize,
+    /// The keys of the tracks made so far, against
+    /// [`limits::ANIMATION_KEYS`].
+    keys: usize,
     textures: HashMap<String, Option<usize>>,
     /// The normals of each mesh, made once for all its places.
     normals: HashMap<usize, Vec<[[f32; 3]; 3]>>,
@@ -536,58 +551,65 @@ struct Builder<'a> {
 }
 
 impl<'a> Builder<'a> {
-    /// The paths of a node to the root of the scene: on each, the node
-    /// and those above it, each with where it is in the next.
-    fn paths<'n>(
+    /// The paths of a node to the root of the scene, each from the root;
+    /// `node` is the node itself, or none for the first of `name`.
+    fn paths(
         &mut self,
-        name: &'n str,
+        node: Option<&'a Node>,
+        name: &'a str,
         depth: usize,
-        out: &mut Vec<Vec<(&'n str, Matrix)>>,
-    ) -> Result<()>
-    where
-        'a: 'n,
-    {
+        out: &mut Vec<NodePath<'a>>,
+    ) -> Result<()> {
         self.visits += 1;
         if depth > limits::DEPTH || self.visits > limits::PRIMS {
             return Err(Error::TooLarge);
         }
-        let Some(&node) = self.nodes.get(name) else {
-            out.push(vec![(name, IDENTITY)]);
-            return Ok(());
+        let Some(node) = node.or_else(|| self.nodes.get(name).copied()) else {
+            return self.path(out, vec![(None, IDENTITY)]);
         };
         if node.parents.is_empty() {
-            out.push(vec![(name, IDENTITY)]);
+            self.path(out, vec![(Some(node), IDENTITY)])?;
         }
         for (parent, m) in &node.parents {
             if parent.is_empty() {
-                out.push(vec![(name, *m)]);
+                self.path(out, vec![(Some(node), *m)])?;
                 continue;
             }
             let mut above = Vec::new();
-            self.paths(parent, depth + 1, &mut above)?;
-            for path in above {
-                let mut path = path;
-                path.insert(0, (name, *m));
-                out.push(path);
+            self.paths(None, parent, depth + 1, &mut above)?;
+            for mut path in above {
+                path.push((Some(node), *m));
+                self.path(out, path)?;
             }
         }
         Ok(())
     }
 
+    /// Keeps a path, its nodes counted: paths that share nodes above
+    /// would otherwise make many more than the nodes the file holds.
+    fn path(&mut self, out: &mut Vec<NodePath<'a>>, path: NodePath<'a>) -> Result<()> {
+        self.entries += path.len();
+        if self.entries > limits::PRIMS {
+            return Err(Error::TooLarge);
+        }
+        out.push(path);
+        Ok(())
+    }
+
     /// The first track of the motion a node plays, with how fast.
-    fn track(&self, name: &str) -> Option<(&'a [motion::Key], f32)> {
+    fn track(&self, node: Option<&'a Node>) -> Option<(&'a [motion::Key], f32)> {
         let file = self.file;
-        let play = self.nodes.get(name)?.play.as_ref()?;
+        let play = node?.play.as_ref()?;
         let (_, keys) = file.motions.get(&play.motion)?.first()?;
         (!keys.is_empty()).then_some((keys.as_slice(), play.speed))
     }
 
     /// Where a path places a node at rest: each node of it moved by the
     /// first key of its motion, in its own space.
-    fn place(&self, path: &[(&str, Matrix)]) -> Matrix {
+    fn place(&self, path: &[(Option<&'a Node>, Matrix)]) -> Matrix {
         let mut m = IDENTITY;
-        for (name, local) in path.iter().rev() {
-            let local = match self.track(name).and_then(|(k, _)| k.first()) {
+        for (node, local) in path {
+            let local = match self.track(*node).and_then(|(k, _)| k.first()) {
                 Some(key) => mul(&key_matrix(key), local),
                 None => *local,
             };
@@ -759,12 +781,12 @@ impl<'a> Builder<'a> {
     }
 }
 
-impl Builder<'_> {
+impl<'a> Builder<'a> {
     /// The joints of a path, from the root, each node moved by its
     /// motion in its own space; gives the last.
     fn joints(
-        &self,
-        path: &[(&str, Matrix)],
+        &mut self,
+        path: &[(Option<&'a Node>, Matrix)],
         joints: &mut Vec<Joint>,
         tracks: &mut Vec<Track>,
     ) -> Result<usize> {
@@ -772,12 +794,12 @@ impl Builder<'_> {
             parent: None,
             rest: Local::Matrix(STAGE),
         });
-        for (name, local) in path.iter().rev() {
+        for (node, local) in path {
             joints.push(Joint {
                 parent: Some(joints.len() - 1),
                 rest: Local::Matrix(*local),
             });
-            let Some((keys, speed)) = self.track(name) else {
+            let Some((keys, speed)) = self.track(*node) else {
                 continue;
             };
             if joints.len() > limits::PRIMS {
@@ -812,6 +834,11 @@ impl Builder<'_> {
             let times: Vec<f32> = kept.iter().map(|k| (k.time - start) / speed).collect();
             if times.iter().any(|t| !t.is_finite()) {
                 continue;
+            }
+            // A motion played in many places makes tracks for each.
+            self.keys += times.len();
+            if self.keys > limits::ANIMATION_KEYS {
+                return Err(Error::TooLarge);
             }
             for (path, values) in [
                 (
@@ -866,7 +893,9 @@ impl Builder<'_> {
                 .collect(),
         };
         for (positions, shading, diffuse) in items {
-            self.corners += positions.len();
+            // Each counts as a face, as the GLB that Desk keeps counts each
+            // line and point against the faces a model may have.
+            self.corners += 3;
             if self.corners > limits::CORNERS {
                 return Err(Error::TooLarge);
             }
@@ -994,19 +1023,19 @@ fn unit(v: [f32; 3]) -> [f32; 3] {
     }
 }
 
-/// The file beside a U3D that a name gives: one by its path from the
-/// U3D, or by its name alone for one by a path from elsewhere, a URL or
-/// a path of a disk.
-fn beside(name: &str, files: &mut dyn FnMut(&str) -> Option<Vec<u8>>) -> Option<Vec<u8>> {
-    let name = name.trim();
-    if name.is_empty() {
-        return None;
-    }
-    if !name.contains(':') && !name.starts_with('/') && !name.starts_with('\\') {
-        return files(name);
-    }
-    let last = name.rsplit(['/', '\\']).next()?;
-    (!last.is_empty()).then(|| files(last)).flatten()
+/// The file beside a U3D that a name gives, with its path from the U3D:
+/// one by its path from the U3D, or by its name alone for one by a path
+/// from elsewhere, a URL or a path of a disk. A path that would leave
+/// the folder of the U3D, or names a hidden file, gives none.
+fn beside(name: &str, files: &mut dyn FnMut(&str) -> Option<Vec<u8>>) -> Option<(String, Vec<u8>)> {
+    let name = name.trim().replace('\\', "/");
+    let path = if !name.contains(':') && !name.starts_with('/') {
+        crate::obj::clean(&name)?
+    } else {
+        crate::gltf::safe_path(name.rsplit('/').next()?.to_owned())?
+    };
+    let bytes = files(&path)?;
+    Some((path, bytes))
 }
 
 impl File {
@@ -1038,13 +1067,14 @@ impl File {
             }
         }
         self.plain = plain;
-        Ok(())
+        self.pictures_beside(files)
     }
 
     /// A file named by this one (B-094): its nodes, resources and
     /// motions join those of this file, its world hung from the node of
     /// the alias. Its filters and its policy for names that collide are
-    /// left: all it holds is taken, by the names it gives.
+    /// left (B-103): all it holds is taken, and where it gives a name this
+    /// file gives too, this file's wins. One that cannot be read is left.
     fn reference(
         &mut self,
         data: &[u8],
@@ -1089,9 +1119,9 @@ impl File {
         if depth >= REFERENCE_DEPTH || self.references >= REFERENCES {
             return Ok(());
         }
-        let Some(bytes) = urls
+        let Some((path, bytes)) = urls
             .iter()
-            .find_map(|u| beside(u, files).filter(|b| is_u3d(b)))
+            .find_map(|u| beside(u, files).filter(|(_, b)| is_u3d(b)))
         else {
             return Ok(());
         };
@@ -1100,19 +1130,69 @@ impl File {
         if self.picture_bytes > limits::FILE_BYTES {
             return Err(Error::TooLarge);
         }
-        let first = self.nodes.len();
-        self.load(&bytes, files, depth + 1)?;
-        // Its world is the node of the alias.
-        if !alias.is_empty() {
-            for (_, node) in self.nodes.iter_mut().skip(first) {
+        // Read on its own, with the files it names found from its own
+        // folder, and with what this one may still spend.
+        let folder = path
+            .rsplit_once('/')
+            .map(|(f, _)| format!("{f}/"))
+            .unwrap_or_default();
+        let mut named = File {
+            symbols: self.symbols,
+            keys: self.keys,
+            picture_bytes: self.picture_bytes,
+            references: self.references,
+            work: self.work,
+            ..File::default()
+        };
+        let read = named.load(&bytes, &mut |n| files(&format!("{folder}{n}")), depth + 1);
+        self.symbols = named.symbols;
+        self.keys = named.keys;
+        self.picture_bytes = named.picture_bytes;
+        self.references = named.references;
+        self.work = named.work;
+        match read {
+            Err(Error::TooLarge) => return Err(Error::TooLarge),
+            // A broken file beside it is left, and this one read alone.
+            Err(_) => return Ok(()),
+            Ok(()) => {}
+        }
+        self.merge(named, &alias);
+        Ok(())
+    }
+
+    /// Takes in what a file named by this one holds: its nodes, its world
+    /// hung from the node of the alias, and its resources by the names
+    /// this file does not give.
+    fn merge(&mut self, named: File, alias: &str) {
+        for (name, mut node) in named.nodes {
+            // A node of the alias's name stays in the world, not under
+            // itself.
+            if !alias.is_empty() && name != alias {
                 for (parent, _) in &mut node.parents {
                     if parent.is_empty() {
-                        parent.clone_from(&alias);
+                        *parent = alias.to_owned();
                     }
                 }
             }
+            self.nodes.push((name, node));
         }
-        Ok(())
+        let offset = self.clods.len();
+        self.clods.extend(named.clods);
+        for (name, i) in named.by_name {
+            self.by_name.entry(name).or_insert(i + offset);
+        }
+        for (name, v) in named.shaders {
+            self.shaders.entry(name).or_insert(v);
+        }
+        for (name, v) in named.materials {
+            self.materials.entry(name).or_insert(v);
+        }
+        for (name, v) in named.textures {
+            self.textures.entry(name).or_insert(v);
+        }
+        for (name, v) in named.motions {
+            self.motions.entry(name).or_insert(v);
+        }
     }
 
     /// Reads the pictures of textures that are in files beside the U3D.
@@ -1122,7 +1202,7 @@ impl File {
                 if !bytes.is_empty() {
                     continue;
                 }
-                if let Some(found) = urls.iter().find_map(|u| beside(u, files)) {
+                if let Some((_, found)) = urls.iter().find_map(|u| beside(u, files)) {
                     self.picture_bytes += found.len() as u64;
                     if self.picture_bytes > limits::FILE_BYTES {
                         return Err(Error::TooLarge);
@@ -1140,7 +1220,6 @@ impl File {
 pub(crate) fn read(bytes: &[u8], files: &mut dyn FnMut(&str) -> Option<Vec<u8>>) -> Result<Scene> {
     let mut file = File::default();
     file.load(bytes, files, 0)?;
-    file.pictures_beside(files)?;
     let mut nodes = HashMap::new();
     for (name, node) in &file.nodes {
         nodes.entry(name.as_str()).or_insert(node);
@@ -1148,6 +1227,8 @@ pub(crate) fn read(bytes: &[u8], files: &mut dyn FnMut(&str) -> Option<Vec<u8>>)
     let mut builder = Builder {
         file: &file,
         nodes,
+        entries: 0,
+        keys: 0,
         textures: HashMap::new(),
         normals: HashMap::new(),
         scene: Scene::default(),
@@ -1168,13 +1249,13 @@ pub(crate) fn read(bytes: &[u8], files: &mut dyn FnMut(&str) -> Option<Vec<u8>>)
             continue;
         };
         let mut paths = Vec::new();
-        builder.paths(name, 0, &mut paths)?;
+        builder.paths(Some(node), name, 0, &mut paths)?;
         for path in paths {
             let m = builder.place(&path);
             let first = builder.scene.meshes.len();
             builder.draw(i, node.shading.as_ref(), &m)?;
             drawn = true;
-            let moves = path.iter().any(|(n, _)| builder.track(n).is_some());
+            let moves = path.iter().any(|(n, _)| builder.track(*n).is_some());
             let joint = if moves {
                 Some(builder.joints(&path, &mut joints, &mut tracks)?)
             } else {

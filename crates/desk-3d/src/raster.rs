@@ -440,6 +440,9 @@ fn strokes(
         } else {
             half * length / d_along.abs()
         };
+        if !span.is_finite() {
+            continue;
+        }
         let start = from.min(to).floor() as i64;
         let end = from.max(to).ceil() as i64;
         // Against a line of a broken file that leaves the picture far.
@@ -456,8 +459,8 @@ fn strokes(
             let mid = if across_x { a[0] } else { a[1] } + t * d_across;
             let z = a[2] + t * (b[2] - a[2]);
             let color = zip_with(ca, cb, |p, q| p + t * (q - p));
-            let lo = (mid - span).floor() as i64;
-            let hi = (mid + span).ceil() as i64;
+            let lo = ((mid - span).floor() as i64).max(-limit);
+            let hi = ((mid + span).ceil() as i64).min(limit);
             for across in lo..hi {
                 let c = across as f32 + 0.5;
                 if (c - mid).abs() > span {
@@ -476,6 +479,12 @@ fn strokes(
         let Some((at, color)) = corner(p) else {
             continue;
         };
+        // A point of a broken file far from the picture is left out,
+        // before its corner can overflow.
+        let limit = (target.width.max(target.height) as i64 + side) as f32;
+        if at[0].abs() > limit || at[1].abs() > limit {
+            continue;
+        }
         let x0 = (at[0] - side as f32 / 2.0).round() as i64;
         let y0 = (at[1] - side as f32 / 2.0).round() as i64;
         for y in y0..y0 + side {
@@ -678,5 +687,22 @@ mod tests {
         assert!(!alone.is_empty() && alone.bounds().is_some());
         let image = render(&alone, View::default(), 50, 50).unwrap();
         assert!(image.chunks(4).any(|p| p[1] > 200));
+    }
+
+    #[test]
+    fn b_094_a_point_far_from_the_picture_is_left_out() {
+        // A point so far that the scene has no size to measure: drawn
+        // without overflowing.
+        let mesh = Mesh {
+            positions: vec![[0.0; 3], [1e20, 0.0, 0.0], [-1e20, 1e20, 0.0]],
+            points: vec![0, 1, 2],
+            lines: vec![[1, 2]],
+            ..Mesh::default()
+        };
+        let scene = Scene {
+            meshes: vec![mesh],
+            ..Default::default()
+        };
+        render(&scene, View::default(), 20, 20).unwrap();
     }
 }
