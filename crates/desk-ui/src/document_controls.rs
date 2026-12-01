@@ -83,12 +83,28 @@ impl Count {
 /// A number with its thousands apart, as 26,171 or, in Portuguese,
 /// 26.171.
 pub fn grouped(n: usize) -> String {
-    let separator = trc("thousands separator", ",");
+    group_digits(
+        n,
+        &trc("thousands separator", ","),
+        crate::i18n::interface_groups_by_lakh(),
+    )
+}
+
+/// The digits of `n` in groups of three, or, by `lakh`, a group of three
+/// and then groups of two, as Hindi writes them: 12,34,567.
+fn group_digits(n: usize, separator: &str, lakh: bool) -> String {
     let digits = n.to_string();
     let mut out = String::new();
     for (i, digit) in digits.chars().enumerate() {
-        if i > 0 && (digits.len() - i).is_multiple_of(3) {
-            out.push_str(&separator);
+        // How many digits are left after this one.
+        let left = digits.len() - i;
+        let breaks = if lakh {
+            left >= 3 && (left == 3 || (left - 3).is_multiple_of(2))
+        } else {
+            left.is_multiple_of(3)
+        };
+        if i > 0 && breaks {
+            out.push_str(separator);
         }
         out.push(digit);
     }
@@ -530,6 +546,12 @@ mod tests {
         let all = statistics(26171, 150_000);
         assert_eq!(grouped(26171), "26,171");
         assert_eq!(grouped(171), "171");
+        // Hindi groups by three, then by two.
+        assert_eq!(group_digits(1_234_567, ",", true), "12,34,567");
+        assert_eq!(group_digits(123_456, ",", true), "1,23,456");
+        assert_eq!(group_digits(12_345, ",", true), "12,345");
+        assert_eq!(group_digits(999, ",", true), "999");
+        assert_eq!(group_digits(1_234_567, ".", false), "1.234.567");
         assert_eq!(grouped(1_000_000), "1,000,000");
         assert_eq!(count_label(Count::Words, &all, None, 41), "26,171 words");
         let one = statistics(1, 4);

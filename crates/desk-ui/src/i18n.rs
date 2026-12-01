@@ -244,11 +244,59 @@ pub fn interface_is_rtl() -> bool {
     })
 }
 
+/// Languages of India, which group the digits of a number by three, then
+/// by two: 12,34,567 (lakh and crore).
+const LAKH: [&str; 1] = ["hi"];
+
+/// Whether the interface groups digits as the languages of India do.
+pub fn interface_groups_by_lakh() -> bool {
+    current().is_some_and(|c| {
+        let base = c.language.split(['_', '@']).next().unwrap_or_default();
+        LAKH.contains(&base)
+    })
+}
+
 /// A string in the language of the interface.
 pub fn tr(message: &str) -> String {
     lookup(current(), message)
         .and_then(|t| t.first())
         .map_or_else(|| message.to_owned(), |t| (*t).to_owned())
+}
+
+/// A label of a menu or button without its access key: the underline
+/// goes, a doubled one stands for one, and a key written after the label
+/// in brackets, as Hindi and other languages of India write it in GNOME
+/// ("सहेजें (_S)", "प्रिंट करें (_P)…"), goes with its brackets.
+pub fn without_mnemonic(label: &str) -> String {
+    let mut out = String::with_capacity(label.len());
+    let mut chars = label.char_indices().peekable();
+    while let Some((at, c)) = chars.next() {
+        let rest = &label[at..];
+        // " (_X)": a space, then a bracket, an underline, one letter and
+        // a bracket.
+        let bracketed = |s: &str| {
+            let mut it = s.chars();
+            it.next() == Some('(')
+                && it.next() == Some('_')
+                && it.next().is_some_and(|k| k != ')')
+                && it.next() == Some(')')
+        };
+        if c == ' ' && bracketed(&rest[1..]) {
+            for _ in 0..4 {
+                chars.next();
+            }
+            continue;
+        }
+        match c {
+            '_' if chars.peek().is_some_and(|&(_, n)| n == '_') => {
+                chars.next();
+                out.push('_');
+            }
+            '_' => {}
+            _ => out.push(c),
+        }
+    }
+    out
 }
 
 /// A string that names a number, in the form the number takes.
@@ -359,9 +407,11 @@ mod tests {
         // Access keys of Indic languages are the Latin letter of English,
         // after the word, as in GNOME.
         assert_eq!(lookup(Some(catalog), "_Save").unwrap()[0], "सहेजें (_S)");
-        let words = lookup(Some(catalog), "{n} word").unwrap();
-        for n in [0, 1, 2, 21] {
-            assert_eq!(words[catalog.plural.form(n)], "{n} शब्द");
+        // Zero takes the form of one, as CLDR has it for Hindi.
+        let comments = lookup(Some(catalog), "{n} Comment").unwrap();
+        for (n, form) in [(0, "{n} टिप्पणी"), (1, "{n} टिप्पणी"), (2, "{n} टिप्पणियाँ")]
+        {
+            assert_eq!(comments[catalog.plural.form(n)], form, "{n}");
         }
     }
 

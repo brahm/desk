@@ -16,7 +16,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
 #. Put one translator per line, in the form NAME <EMAIL>, YEAR1, YEAR2
 msgctxt "_"
@@ -54,7 +54,7 @@ msgstr "सुलभता"
 #. (itstool) path: page/p
 #: help/C/accessibility.page:19
 msgid "Desk Writer works with the Orca screen reader. Orca reads the text, the cells of tables and the selected objects with their descriptions. As the cursor comes into a comment or a tracked change, Orca says it with its author."
-msgstr "Desk Writer, Orca स्क्रीन रीडर के साथ काम करता है। Orca टेक्स्ट, तालिकाओं के सेल और चुने गए ऑब्जेक्ट को उनके विवरण के साथ पढ़ता है। जब कर्सर किसी टिप्पणी या ट्रैक किए गए परिवर्तन पर आता है, तो Orca उसे उसके लेखक के साथ बताता है।"
+msgstr "Desk Writer, Orca स्क्रीन रीडर के साथ काम करता है। Orca टेक्स्ट, तालिकाओं के सेल और चुनी गई वस्तुओं को उनके विवरण के साथ पढ़ता है। जब कर्सर किसी टिप्पणी या ट्रैक किए गए परिवर्तन पर आता है, तो Orca उसे उसके लेखक के साथ बताता है।"
 
 #. (itstool) path: page/p
 #: help/C/accessibility.page:24
@@ -74,7 +74,7 @@ msgstr "<keyseq><key>Ctrl</key><key>/</key></keyseq> सभी आदेशो�
 #. (itstool) path: item/p
 #: help/C/accessibility.page:29
 msgid "<keyseq><key>Shift</key><key>F10</key></keyseq> opens the menu of the text or of the object."
-msgstr "<keyseq><key>Shift</key><key>F10</key></keyseq> टेक्स्ट या ऑब्जेक्ट का मेनू खोलता है।"
+msgstr "<keyseq><key>Shift</key><key>F10</key></keyseq> टेक्स्ट या वस्तु का मेनू खोलता है।"
 
 #. (itstool) path: item/p
 #: help/C/accessibility.page:31
@@ -264,7 +264,7 @@ msgstr "पृष्ठ"
 #. (itstool) path: section/title
 #: help/C/index.page:31
 msgid "Objects"
-msgstr "ऑब्जेक्ट"
+msgstr "वस्तुएँ"
 
 #. (itstool) path: section/title
 #: help/C/index.page:35
@@ -309,22 +309,22 @@ msgstr "<gui>मर्ज करें</gui> दबाएँ। एक नए �
 #. (itstool) path: info/desc
 #: help/C/objects.page:14
 msgid "Pictures, movies, shapes, text boxes and 3D objects."
-msgstr "चित्र, मूवी, आकृतियाँ, टेक्स्ट बॉक्स और 3D ऑब्जेक्ट।"
+msgstr "चित्र, मूवी, आकृतियाँ, टेक्स्ट बॉक्स और 3D वस्तुएँ।"
 
 #. (itstool) path: page/title
 #: help/C/objects.page:17
 msgid "Add pictures, shapes and other objects"
-msgstr "चित्र, आकृतियाँ और अन्य ऑब्जेक्ट जोड़ें"
+msgstr "चित्र, आकृतियाँ और अन्य वस्तुएँ जोड़ें"
 
 #. (itstool) path: page/p
 #: help/C/objects.page:19
 msgid "The buttons of the header bar add objects: <gui>Table</gui>, <gui>Chart</gui>, <gui>Text Box</gui>, <gui>Shape</gui> and <gui>Media</gui>, which chooses an image, a movie or a sound, or a 3D object. <keyseq><key>Ctrl</key><key>Alt</key><key>P</key></keyseq> chooses an image, a movie or a sound."
-msgstr "हेडर बार के बटन ऑब्जेक्ट जोड़ते हैं: <gui>तालिका</gui>, <gui>चार्ट</gui>, <gui>टेक्स्ट बॉक्स</gui>, <gui>आकृति</gui> और <gui>मीडिया</gui>, जो एक चित्र, मूवी या ध्वनि, या 3D ऑब्जेक्ट चुनता है। <keyseq><key>Ctrl</key><key>Alt</key><key>P</key></keyseq> एक चित्र, मूवी या ध्वनि चुनता है।"
+msgstr "हेडर बार के बटन वस्तुएँ जोड़ते हैं: <gui>तालिका</gui>, <gui>चार्ट</gui>, <gui>टेक्स्ट बॉक्स</gui>, <gui>आकृति</gui> और <gui>मीडिया</gui>, जो एक चित्र, मूवी या ध्वनि, या 3D वस्तु चुनता है। <keyseq><key>Ctrl</key><key>Alt</key><key>P</key></keyseq> एक चित्र, मूवी या ध्वनि चुनता है।"
 
 #. (itstool) path: page/p
 #: help/C/objects.page:25
 msgid "Drag an object to move it, or its handles to change its size. The <gui>Arrange</gui> tab of the <gui>Inspector</gui> sets its exact size, its position, its turn and how the text wraps around it. The arrow keys nudge the selected objects."
-msgstr "किसी ऑब्जेक्ट को हिलाने के लिए उसे खींचें, या उसका आकार बदलने के लिए उसके हैंडल खींचें। <gui>निरीक्षक</gui> का <gui>व्यवस्थित करें</gui> टैब उसका सटीक आकार, उसकी स्थिति, उसका घुमाव और टेक्स्ट उसके चारों ओर कैसे लिपटता है, सेट करता है। तीर कुंजियाँ चुने गए ऑब्जेक्ट को थोड़ा खिसकाती हैं।"
+msgstr "किसी वस्तु को हिलाने के लिए उसे खींचें, या उसका आकार बदलने के लिए उसके हैंडल खींचें। <gui>निरीक्षक</gui> का <gui>व्यवस्थित करें</gui> टैब उसका सटीक आकार, उसकी स्थिति, उसका घुमाव और टेक्स्ट उसके चारों ओर कैसे लिपटता है, सेट करता है। तीर कुंजियाँ चुनी गई वस्तुओं को थोड़ा खिसकाती हैं।"
 
 #. (itstool) path: section/title
 #: help/C/objects.page:31
@@ -354,17 +354,17 @@ msgstr "<gui>निरीक्षक</gui> का <gui>दस्तावेज
 #. (itstool) path: page/p
 #: help/C/pages-setup.page:25
 msgid "A section starts with <guiseq><gui>Insert</gui><gui>Break</gui><gui>Section Break</gui></guiseq>. The <gui>Section</gui> tab sets its own columns, headers and footers, and where its page numbers start."
-msgstr "खंड <guiseq><gui>सम्मिलित करें</gui><gui>विराम</gui><gui>खंड विराम</gui></guiseq> से शुरू होता है। <gui>खंड</gui> टैब उसके अपने कॉलम, हेडर और फ़ुटर, और उसकी पृष्ठ संख्याएँ कहाँ से शुरू हों, सेट करता है।"
+msgstr "खंड <guiseq><gui>सम्मिलित करें</gui><gui>विराम</gui><gui>खंड विराम</gui></guiseq> से शुरू होता है। <gui>खंड</gui> टैब उसके अपने स्तंभ, हेडर और फ़ुटर, और उसकी पृष्ठ संख्याएँ कहाँ से शुरू हों, सेट करता है।"
 
 #. (itstool) path: page/p
 #: help/C/pages-setup.page:29
 msgid "A page layout document places text boxes and objects freely on its pages, as for a flyer or a poster. <guiseq><gui>Main Menu</gui><gui>Convert to Page Layout…</gui></guiseq> turns a document into one."
-msgstr "पृष्ठ लेआउट दस्तावेज़ अपने पृष्ठों पर टेक्स्ट बॉक्स और ऑब्जेक्ट कहीं भी रखता है, जैसे किसी पर्चे या पोस्टर के लिए। <guiseq><gui>मुख्य मेनू</gui><gui>पृष्ठ लेआउट में बदलें…</gui></guiseq> किसी दस्तावेज़ को ऐसा बना देता है।"
+msgstr "पृष्ठ लेआउट दस्तावेज़ अपने पृष्ठों पर टेक्स्ट बॉक्स और वस्तुएँ कहीं भी रखता है, जैसे किसी पर्चे या पोस्टर के लिए। <guiseq><gui>मुख्य मेनू</gui><gui>पृष्ठ लेआउट में बदलें…</gui></guiseq> किसी दस्तावेज़ को ऐसा बना देता है।"
 
 #. (itstool) path: page/p
 #: help/C/pages-setup.page:34
 msgid "The <gui>Info</gui> tab counts the words, characters, paragraphs and pages."
-msgstr "<gui>जानकारी</gui> टैब शब्द, वर्ण, अनुच्छेद और पृष्ठ गिनता है।"
+msgstr "<gui>जानकारी</gui> टैब शब्द, अक्षर, अनुच्छेद और पृष्ठ गिनता है।"
 
 #. (itstool) path: info/desc
 #: help/C/review.page:14
@@ -514,7 +514,7 @@ msgstr "तालिकाएँ और चार्ट"
 #. (itstool) path: page/p
 #: help/C/tables-charts.page:19
 msgid "Press <gui>Table</gui> in the header bar and pick a table. Click a cell to type in it; <key>Tab</key> goes to the next cell. The <gui>Table</gui> and <gui>Cell</gui> tabs of the <gui>Inspector</gui> set the rows, the columns, the borders and the format of the numbers."
-msgstr "हेडर बार में <gui>तालिका</gui> दबाएँ और एक तालिका चुनें। किसी सेल में टाइप करने के लिए उस पर क्लिक करें; <key>Tab</key> अगले सेल पर जाता है। <gui>निरीक्षक</gui> के <gui>तालिका</gui> और <gui>सेल</gui> टैब पंक्तियाँ, कॉलम, बॉर्डर और संख्याओं का प्रारूप सेट करते हैं।"
+msgstr "हेडर बार में <gui>तालिका</gui> दबाएँ और एक तालिका चुनें। किसी सेल में टाइप करने के लिए उस पर क्लिक करें; <key>Tab</key> अगले सेल पर जाता है। <gui>निरीक्षक</gui> के <gui>तालिका</gui> और <gui>सेल</gui> टैब पंक्तियाँ, स्तंभ, बॉर्डर और संख्याओं का प्रारूप सेट करते हैं।"
 
 #. (itstool) path: page/p
 #: help/C/tables-charts.page:25
@@ -549,7 +549,7 @@ msgstr "<keyseq><key>Ctrl</key><key>B</key></keyseq>, <keyseq><key>Ctrl</key><ke
 #. (itstool) path: section/title
 #: help/C/text-format.page:30
 msgid "Paragraph and character styles"
-msgstr "अनुच्छेद और वर्ण शैलियाँ"
+msgstr "अनुच्छेद और अक्षर शैलियाँ"
 
 #. (itstool) path: section/p
 #: help/C/text-format.page:31
@@ -594,7 +594,7 @@ msgstr "दाएँ से बाएँ"
 #. (itstool) path: section/p
 #: help/C/text-languages.page:25
 msgid "For Arabic, Hebrew and other languages written from right to left, select the paragraphs and press the <gui>Right to Left</gui> button beside the alignments in the <gui>Style</gui> tab. Lists take their labels on the right. For a table whose first column is on the right, select the table and turn on <gui>Right to Left</gui> in the <gui>Table</gui> tab."
-msgstr "अरबी, हिब्रू और दाएँ से बाएँ लिखी जाने वाली अन्य भाषाओं के लिए, अनुच्छेद चुनें और <gui>शैली</gui> टैब में संरेखणों के पास <gui>दाएँ से बाएँ</gui> बटन दबाएँ। सूचियों के लेबल दाईं ओर आते हैं। ऐसी तालिका के लिए जिसका पहला कॉलम दाईं ओर हो, तालिका चुनें और <gui>तालिका</gui> टैब में <gui>दाएँ से बाएँ</gui> चालू करें।"
+msgstr "अरबी, हिब्रू और दाएँ से बाएँ लिखी जाने वाली अन्य भाषाओं के लिए, अनुच्छेद चुनें और <gui>शैली</gui> टैब में संरेखणों के पास <gui>दाएँ से बाएँ</gui> बटन दबाएँ। सूचियों के लेबल दाईं ओर आते हैं। ऐसी तालिका के लिए जिसका पहला स्तंभ दाईं ओर हो, तालिका चुनें और <gui>तालिका</gui> टैब में <gui>दाएँ से बाएँ</gui> चालू करें।"
 
 #. (itstool) path: section/title
 #: help/C/text-languages.page:34
@@ -604,7 +604,7 @@ msgstr "ऊर्ध्वाधर टेक्स्ट"
 #. (itstool) path: section/p
 #: help/C/text-languages.page:35
 msgid "For Chinese, Japanese and Korean written in columns, turn on <gui>Vertical Text</gui> in the <gui>Document</gui> tab of the <gui>Inspector</gui>. Lines then run from top to bottom and from the right of the page to the left."
-msgstr "कॉलम में लिखी जाने वाली चीनी, जापानी और कोरियाई के लिए, <gui>निरीक्षक</gui> के <gui>दस्तावेज़</gui> टैब में <gui>ऊर्ध्वाधर टेक्स्ट</gui> चालू करें। तब पंक्तियाँ ऊपर से नीचे और पृष्ठ के दाएँ से बाएँ चलती हैं।"
+msgstr "स्तंभों में लिखी जाने वाली चीनी, जापानी और कोरियाई के लिए, <gui>निरीक्षक</gui> के <gui>दस्तावेज़</gui> टैब में <gui>ऊर्ध्वाधर टेक्स्ट</gui> चालू करें। तब पंक्तियाँ ऊपर से नीचे और पृष्ठ के दाएँ से बाएँ चलती हैं।"
 
 #. (itstool) path: section/title
 #: help/C/text-languages.page:42
@@ -619,7 +619,7 @@ msgstr "किसी शब्द के ऊपर यह दिखाने क
 #. (itstool) path: section/p
 #: help/C/text-languages.page:46
 msgid "<gui>Emphasis Marks</gui>, in the <gui>Style</gui> tab, puts a dot, a sesame or a circle by each character of the selection."
-msgstr "<gui>शैली</gui> टैब में <gui>ज़ोर चिह्न</gui> चयन के हर वर्ण के पास एक बिंदु, एक तिल या एक वृत्त लगाता है।"
+msgstr "<gui>शैली</gui> टैब में <gui>ज़ोर चिह्न</gui> चयन के हर अक्षर के पास एक बिंदु, एक तिल या एक वृत्त लगाता है।"
 
 #. (itstool) path: p/link
 #: help/C/legal.xml:8
