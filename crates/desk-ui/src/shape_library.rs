@@ -95,7 +95,7 @@ pub(crate) enum Made {
 impl Entry {
     /// Its name, translated, without the mnemonic of a menu.
     pub(crate) fn name(&self) -> String {
-        tr(self.name).replace('_', "")
+        crate::i18n::without_mnemonic(&tr(self.name))
     }
 
     /// Whether it is found with `query`, by its name or its words.

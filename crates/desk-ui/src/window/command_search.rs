@@ -25,10 +25,7 @@ pub(super) struct Command {
 /// The name of a menu item without the underline of its mnemonic; a
 /// doubled underline stands for one.
 pub(super) fn plain(label: &str) -> String {
-    label
-        .replace("__", "\u{0}")
-        .replace('_', "")
-        .replace('\u{0}', "_")
+    crate::i18n::without_mnemonic(label)
 }
 
 /// The commands of `menu`, under the menus of `path`, in their order.
@@ -310,6 +307,10 @@ mod tests {
         assert_eq!(plain("Page _Thumbnails"), "Page Thumbnails");
         assert_eq!(plain("Save _As…"), "Save As…");
         assert_eq!(plain("A__B"), "A_B");
+        // Hindi writes the key of English in brackets after the label.
+        assert_eq!(plain("सहेजें (_S)"), "सहेजें");
+        assert_eq!(plain("प्रिंट करें (_P)…"), "प्रिंट करें…");
+        assert_eq!(plain("Note (a)"), "Note (a)");
     }
 
     #[test]
