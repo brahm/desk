@@ -297,6 +297,18 @@ mod tests {
     }
 
     #[test]
+    fn gnm_09_french_is_built_in() {
+        let catalog = choose(&["fr_CA.UTF-8", "fr_CA", "fr", "C"]).expect("fr");
+        assert_eq!(catalog.language, "fr");
+        assert_eq!(lookup(Some(catalog), "_Save").unwrap()[0], "_Enregistrer");
+        // French takes the singular for 0 and 1.
+        let words = lookup(Some(catalog), "{n} word").unwrap();
+        assert_eq!(words[catalog.plural.form(0)], "{n} mot");
+        assert_eq!(words[catalog.plural.form(1)], "{n} mot");
+        assert_eq!(words[catalog.plural.form(2)], "{n} mots");
+    }
+
+    #[test]
     fn gnm_09_plural_rules_of_gettext_are_worked_out() {
         let english = Plural {
             rule: "n != 1",

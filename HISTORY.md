@@ -44,6 +44,8 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
   (#345).
 * Added: Desk Writer in Spanish, its interface and its guide, translated
   by Claude for native speakers to review (#346).
+* Added: Desk Writer in French, its interface and its guide, translated
+  by Claude for native speakers to review (#348).
 
 * Added: The plan of phase W5 of Desk Writer, its files: opening Word
   and current Pages documents and LibreOffice ODT in full, exporting
