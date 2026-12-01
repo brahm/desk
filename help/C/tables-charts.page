@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 Desk contributors -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<page xmlns="http://projectmallard.org/1.0/"
+      xmlns:its="http://www.w3.org/2005/11/its"
+      type="topic" style="task" id="tables-charts">
+  <info>
+    <link type="guide" xref="index#objects"/>
+    <revision version="0.8" date="2026-12-01" status="candidate"/>
+    <credit type="author">
+      <name>Desk contributors</name>
+    </credit>
+    <include href="legal.xml" xmlns="http://www.w3.org/2001/XInclude"/>
+    <desc>Add a table or a chart and format its cells.</desc>
+  </info>
+
+  <title>Tables and charts</title>
+
+  <p>Press <gui>Table</gui> in the header bar and pick a table. Click a
+  cell to type in it; <key>Tab</key> goes to the next cell. The
+  <gui>Table</gui> and <gui>Cell</gui> tabs of the <gui>Inspector</gui>
+  set the rows, the columns, the borders and the format of the
+  numbers.</p>
+
+  <p>A cell that starts with <key>=</key> holds a formula, which works out
+  its value from other cells.</p>
+
+  <p>Press <gui>Chart</gui> to add a chart; its data are edited in a table
+  of their own, and the <gui>Chart</gui>, <gui>Axis</gui> and
+  <gui>Series</gui> tabs set its look.</p>
+
+</page>

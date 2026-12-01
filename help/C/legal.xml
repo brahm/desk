@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 Desk contributors -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<license xmlns="http://projectmallard.org/1.0/"
+         href="https://www.gnu.org/licenses/gpl-3.0.html">
+  <p>This guide is free software: you can redistribute it and modify it
+  under the terms of the
+  <link href="https://www.gnu.org/licenses/gpl-3.0.html">GNU General Public
+  License</link>, version 3 or any later version, as Desk itself.</p>
+</license>

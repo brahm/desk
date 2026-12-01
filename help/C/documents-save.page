@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 Desk contributors -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<page xmlns="http://projectmallard.org/1.0/"
+      xmlns:its="http://www.w3.org/2005/11/its"
+      type="topic" style="task" id="documents-save">
+  <info>
+    <link type="guide" xref="index#documents"/>
+    <revision version="0.8" date="2026-12-01" status="candidate"/>
+    <credit type="author">
+      <name>Desk contributors</name>
+    </credit>
+    <include href="legal.xml" xmlns="http://www.w3.org/2001/XInclude"/>
+    <desc>Save a document, go back to a version, protect it with a password.</desc>
+  </info>
+
+  <title>Save and keep versions</title>
+
+  <p>Press <keyseq><key>Ctrl</key><key>S</key></keyseq> to save. A new
+  document asks for a name and a folder; Desk Writer saves in the
+  OpenDocument format, <file>.odt</file>.</p>
+
+  <p>Once a document has a file, Desk Writer saves it on its own as you
+  type, so closing it does not ask to save. It keeps the document as it
+  was when you opened it, and each time you press
+  <keyseq><key>Ctrl</key><key>S</key></keyseq>, as a version.</p>
+
+  <steps>
+    <title>Go back to an earlier version</title>
+    <item><p>Open the <gui>Main Menu</gui> and choose <gui>Browse Versions…</gui>.</p></item>
+    <item><p>Pick the version and restore it.</p></item>
+  </steps>
+
+  <section id="protect">
+    <title>Protect a document</title>
+    <p><guiseq><gui>Main Menu</gui><gui>Set Password…</gui></guiseq> asks
+    for the password each time the document opens. A hint helps you
+    remember it: without the password, the document cannot be opened.</p>
+    <p><guiseq><gui>Main Menu</gui><gui>Lock Document</gui></guiseq> keeps
+    the document from changes until you unlock it from the banner at the
+    top of the window.</p>
+  </section>
+
+</page>

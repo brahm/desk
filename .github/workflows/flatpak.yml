@@ -32,6 +32,8 @@ on:
       - build-aux/flatpak/**
       - data/*.desktop
       - data/*.metainfo.xml
+      - help/**
+      - ci/update-help.sh
       - ci/flatpak-publish.sh
       - .github/workflows/flatpak.yml
   pull_request:
@@ -39,6 +41,8 @@ on:
       - build-aux/flatpak/**
       - data/*.desktop
       - data/*.metainfo.xml
+      - help/**
+      - ci/update-help.sh
       - ci/flatpak-publish.sh
       - .github/workflows/flatpak.yml
 

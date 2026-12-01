@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 Desk contributors -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<page xmlns="http://projectmallard.org/1.0/"
+      xmlns:its="http://www.w3.org/2005/11/its"
+      type="guide" id="index">
+  <info>
+    <revision version="0.8" date="2026-12-01" status="candidate"/>
+    <credit type="author">
+      <name>Desk contributors</name>
+    </credit>
+    <include href="legal.xml" xmlns="http://www.w3.org/2001/XInclude"/>
+    <desc>The guide to Desk Writer, the word processor of Desk.</desc>
+  </info>
+
+  <title>Desk Writer Help</title>
+
+  <section id="documents">
+    <title>Documents</title>
+    <links type="topic" style="2column"/>
+  </section>
+  <section id="text">
+    <title>Text</title>
+    <links type="topic" style="2column"/>
+  </section>
+  <section id="pages">
+    <title>Pages</title>
+    <links type="topic" style="2column"/>
+  </section>
+  <section id="objects">
+    <title>Objects</title>
+    <links type="topic" style="2column"/>
+  </section>
+  <section id="review">
+    <title>Review</title>
+    <links type="topic" style="2column"/>
+  </section>
+  <section id="tips">
+    <title>Tips</title>
+    <links type="topic" style="2column"/>
+  </section>
+
+</page>

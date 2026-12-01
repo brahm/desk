@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 Desk contributors -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<page xmlns="http://projectmallard.org/1.0/"
+      xmlns:its="http://www.w3.org/2005/11/its"
+      type="topic" style="task" id="review">
+  <info>
+    <link type="guide" xref="index#review"/>
+    <revision version="0.8" date="2026-12-01" status="candidate"/>
+    <credit type="author">
+      <name>Desk contributors</name>
+    </credit>
+    <include href="legal.xml" xmlns="http://www.w3.org/2001/XInclude"/>
+    <desc>Comment on a document and track the changes made to it.</desc>
+  </info>
+
+  <title>Comments and tracked changes</title>
+
+  <p>Select some text and press <gui>Comment</gui> in the header bar, or
+  <keyseq><key>Ctrl</key><key>Shift</key><key>K</key></keyseq>, then type
+  the comment. The comments show in the margin and in the
+  <gui>Comments</gui> page of the sidebar, where they can be answered.</p>
+
+  <section id="changes">
+    <title>Track changes</title>
+    <p>Press <gui>Track Changes</gui> in the bar of comments and changes.
+    From then on, what is typed and deleted shows in the color of its
+    author until it is accepted or rejected. The menu of the bar accepts
+    or rejects the change selected, or all of them, and turns tracking
+    off.</p>
+    <p><gui>Previous</gui> and <gui>Next</gui> in the bar go through the
+    comments and the changes in the order of the pages.</p>
+  </section>
+
+</page>

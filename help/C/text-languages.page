@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 Desk contributors -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<page xmlns="http://projectmallard.org/1.0/"
+      xmlns:its="http://www.w3.org/2005/11/its"
+      type="topic" style="task" id="text-languages">
+  <info>
+    <link type="guide" xref="index#text"/>
+    <revision version="0.8" date="2026-12-01" status="candidate"/>
+    <credit type="author">
+      <name>Desk contributors</name>
+    </credit>
+    <include href="legal.xml" xmlns="http://www.w3.org/2001/XInclude"/>
+    <desc>Text from right to left, vertical text, phonetic guides and emphasis marks.</desc>
+  </info>
+
+  <title>Write in other languages</title>
+
+  <p>The language and region of a document set how dates, times and
+  numbers are written. Choose them in
+  <guiseq><gui>Main Menu</gui><gui>Language and Region…</gui></guiseq>.</p>
+
+  <section id="rtl">
+    <title>Right to left</title>
+    <p>For Arabic, Hebrew and other languages written from right to left,
+    select the paragraphs and press the <gui>Right to Left</gui> button
+    beside the alignments in the <gui>Style</gui> tab. Lists take their
+    labels on the right. For a table whose first column is on the right,
+    select the table and turn on <gui>Right to Left</gui> in the
+    <gui>Table</gui> tab.</p>
+  </section>
+
+  <section id="vertical">
+    <title>Vertical text</title>
+    <p>For Chinese, Japanese and Korean written in columns, turn on
+    <gui>Vertical Text</gui> in the <gui>Document</gui> tab of the
+    <gui>Inspector</gui>. Lines then run from top to bottom and from the
+    right of the page to the left.</p>
+  </section>
+
+  <section id="ruby">
+    <title>Phonetic guides and emphasis marks</title>
+    <p>To show how a word reads above it, select it, press
+    <keyseq><key>Ctrl</key><key>/</key></keyseq> to search the commands,
+    and choose <gui>Phonetic Guide Text…</gui>. Type the reading.</p>
+    <p><gui>Emphasis Marks</gui>, in the <gui>Style</gui> tab, puts a dot,
+    a sesame or a circle by each character of the selection.</p>
+  </section>
+
+</page>

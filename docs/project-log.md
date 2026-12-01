@@ -4153,6 +4153,12 @@ paragraph, and objects on a second page.
   as the cursor comes into it, which is what Pages gives VoiceOver in
   its rotor. A UI test of the whole window found no control without a
   name. Nothing moved to another phase.
+- *Help (step 7):* the guide of Desk Writer in Mallard, 14 pages,
+  opened by F1 and Help in the main menu in Yelp, translated with
+  `itstool` into Brazilian Portuguese and installed in the Flatpak. It
+  uses the license of the repository, GPL-3.0-or-later, as the choice
+  of another license for the documentation is the owner's. Nothing moved
+  to another phase.
 
 ## Decisions, with their reasons and consequences
 

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 Desk contributors -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<page xmlns="http://projectmallard.org/1.0/"
+      xmlns:its="http://www.w3.org/2005/11/its"
+      type="topic" style="task" id="mail-merge">
+  <info>
+    <link type="guide" xref="index#review"/>
+    <revision version="0.8" date="2026-12-01" status="candidate"/>
+    <credit type="author">
+      <name>Desk contributors</name>
+    </credit>
+    <include href="legal.xml" xmlns="http://www.w3.org/2001/XInclude"/>
+    <desc>Make one letter for each person of a list.</desc>
+  </info>
+
+  <title>Mail merge</title>
+
+  <steps>
+    <item><p>Put a field for each piece of data where it goes, with
+    <guiseq><gui>Insert</gui><gui>Field</gui><gui>Mail Merge Field</gui></guiseq>.</p></item>
+    <item><p>In the <gui>Document</gui> tab, under <gui>Mail Merge</gui>,
+    choose the source: a spreadsheet or your contacts.</p></item>
+    <item><p>The preview shows the data of each record, and its arrows
+    step through them.</p></item>
+    <item><p>Press <gui>Merge</gui>. A new document holds a copy for each
+    record.</p></item>
+  </steps>
+
+</page>

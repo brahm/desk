@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 Desk contributors -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<page xmlns="http://projectmallard.org/1.0/"
+      xmlns:its="http://www.w3.org/2005/11/its"
+      type="topic" style="task" id="find">
+  <info>
+    <link type="guide" xref="index#review"/>
+    <revision version="0.8" date="2026-12-01" status="candidate"/>
+    <credit type="author">
+      <name>Desk contributors</name>
+    </credit>
+    <include href="legal.xml" xmlns="http://www.w3.org/2001/XInclude"/>
+    <desc>Find and replace text, and check the spelling and grammar.</desc>
+  </info>
+
+  <title>Find and check spelling</title>
+
+  <p>Press <keyseq><key>Ctrl</key><key>F</key></keyseq> to find text;
+  <keyseq><key>Ctrl</key><key>G</key></keyseq> goes to the next match.
+  <keyseq><key>Ctrl</key><key>H</key></keyseq> replaces it, and
+  <gui>Replace All</gui> replaces every match.</p>
+
+  <p>Misspelled words are underlined as you type. Right-click one to
+  choose a correction, or press
+  <keyseq><key>Ctrl</key><key>;</key></keyseq> to go to the next
+  misspelled word. <gui>Spelling and Grammar</gui> in the menu of the text
+  checks the grammar too.</p>
+
+</page>

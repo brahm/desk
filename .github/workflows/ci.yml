@@ -137,9 +137,11 @@ jobs:
       - name: Install the gettext tools and the desktop file validators
         run: |
           sudo apt-get update
-          sudo apt-get install --yes --no-install-recommends gettext desktop-file-utils appstream
+          sudo apt-get install --yes --no-install-recommends gettext desktop-file-utils appstream itstool yelp-tools xsltproc
       - name: Check that every string is in the template and the catalogs build
         run: ci/update-translations.sh --check
+      - name: Validate the help and check its translations
+        run: ci/update-help.sh --check
       - name: Validate the desktop files and the AppStream metadata
         run: |
           desktop-file-validate data/*.desktop

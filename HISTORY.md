@@ -28,6 +28,8 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 * Added: Picture descriptions for the screen reader, kept in ODF, Word
   and EPUB; comments and tracked changes said with their authors as
   the cursor comes into them (#340).
+* Added: The guide of Desk Writer, opened by F1 and Help in the main
+  menu, in English and Brazilian Portuguese (#341).
 
 * Added: The plan of phase W5 of Desk Writer, its files: opening Word
   and current Pages documents and LibreOffice ODT in full, exporting

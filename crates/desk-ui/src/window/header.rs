@@ -244,6 +244,10 @@ pub(super) fn main_menu(info: AppInfo, opens: bool, view: &gio::Menu) -> gio::Me
     let help = gio::Menu::new();
     help.append(Some(&tr("_Preferences")), Some("app.preferences"));
     help.append(Some(&tr("_Keyboard Shortcuts")), Some("win.shortcuts"));
+    // The guide, in Yelp, as GNOME apps have it (INT-23, D-016).
+    if crate::has_help(info) {
+        help.append(Some(&tr("_Help")), Some("app.help"));
+    }
     help.append(
         Some(&tr("_About {app}").replace("{app}", info.name)),
         Some("app.about"),

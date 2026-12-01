@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 Desk contributors -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<page xmlns="http://projectmallard.org/1.0/"
+      xmlns:its="http://www.w3.org/2005/11/its"
+      type="topic" style="task" id="documents-export">
+  <info>
+    <link type="guide" xref="index#documents"/>
+    <revision version="0.8" date="2026-12-01" status="candidate"/>
+    <credit type="author">
+      <name>Desk contributors</name>
+    </credit>
+    <include href="legal.xml" xmlns="http://www.w3.org/2001/XInclude"/>
+    <desc>Make a PDF, a Word document or an EPUB book, or print.</desc>
+  </info>
+
+  <title>Export and print</title>
+
+  <p>Open the <gui>Main Menu</gui> and choose <gui>Export To</gui>, then
+  the format:</p>
+  <terms>
+    <item><title><gui>PDF…</gui></title>
+      <p>For a document that looks the same everywhere.</p></item>
+    <item><title><gui>Word…</gui></title>
+      <p>For people who use Microsoft Word.</p></item>
+    <item><title><gui>EPUB…</gui></title>
+      <p>For a book that e-readers flow to their screens.</p></item>
+  </terms>
+
+  <p>To print, choose <guiseq><gui>Main Menu</gui><gui>Print…</gui></guiseq>.</p>
+
+  <p>When a document is large, <guiseq><gui>Main Menu</gui><gui>Reduce File
+  Size…</gui></guiseq> makes its pictures and movies smaller.</p>
+
+</page>

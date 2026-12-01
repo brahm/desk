@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 Desk contributors -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<page xmlns="http://projectmallard.org/1.0/"
+      xmlns:its="http://www.w3.org/2005/11/its"
+      type="topic" style="task" id="objects">
+  <info>
+    <link type="guide" xref="index#objects"/>
+    <revision version="0.8" date="2026-12-01" status="candidate"/>
+    <credit type="author">
+      <name>Desk contributors</name>
+    </credit>
+    <include href="legal.xml" xmlns="http://www.w3.org/2001/XInclude"/>
+    <desc>Pictures, movies, shapes, text boxes and 3D objects.</desc>
+  </info>
+
+  <title>Add pictures, shapes and other objects</title>
+
+  <p>The buttons of the header bar add objects: <gui>Table</gui>,
+  <gui>Chart</gui>, <gui>Text Box</gui>, <gui>Shape</gui> and
+  <gui>Media</gui>, which chooses an image, a movie or a sound, or a 3D
+  object. <keyseq><key>Ctrl</key><key>Alt</key><key>P</key></keyseq>
+  chooses an image, a movie or a sound.</p>
+
+  <p>Drag an object to move it, or its handles to change its size. The
+  <gui>Arrange</gui> tab of the <gui>Inspector</gui> sets its exact size,
+  its position, its turn and how the text wraps around it. The arrow keys
+  nudge the selected objects.</p>
+
+  <section id="description">
+    <title>Describe a picture</title>
+    <p>Select the picture and type what it shows in <gui>Description</gui>,
+    in the <gui>Image</gui> tab. A screen reader reads the description to
+    those who cannot see the picture, and it is kept in the files you save
+    and export.</p>
+  </section>
+
+</page>
