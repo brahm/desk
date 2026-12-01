@@ -231,32 +231,7 @@ pub(super) fn object_rect(layout: &DocumentLayout, id: NodeId) -> Option<SpanRec
 
 /// The name of an object, which the card of a comment on it quotes.
 fn object_name(document: &Document, id: NodeId) -> String {
-    fn find(o: &desk_model::Object, id: NodeId) -> Option<&desk_model::Object> {
-        if o.id == id {
-            return Some(o);
-        }
-        match &o.kind {
-            ObjectKind::Group(members) => members.iter().find_map(|m| find(m, id)),
-            _ => None,
-        }
-    }
-    let kind = document
-        .objects()
-        .iter()
-        .find_map(|o| find(o, id))
-        .map(|o| &o.kind);
-    crate::i18n::tr(match kind {
-        Some(ObjectKind::TextBox(_)) => "Text Box",
-        Some(ObjectKind::Image(_)) => "Image",
-        Some(ObjectKind::Media(_)) => "Movie",
-        Some(ObjectKind::Table(_)) => "Table",
-        Some(ObjectKind::Chart(_)) => "Chart",
-        Some(ObjectKind::Equation(_)) => "Equation",
-        Some(ObjectKind::Gallery(_)) => "Image Gallery",
-        Some(ObjectKind::Drawing(_)) => "Drawing",
-        Some(ObjectKind::Model(_)) => "3D Object",
-        _ => "Shape",
-    })
+    crate::access::object_kind_name(crate::access::find_object(document, id).map(|o| &o.kind))
 }
 
 /// A position of a story as a spot of its text.

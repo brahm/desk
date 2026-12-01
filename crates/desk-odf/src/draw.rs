@@ -504,7 +504,7 @@ impl DrawObject {
     /// link to.
     pub fn hrefs(&self) -> Vec<&str> {
         match &self.kind {
-            DrawKind::Image { href, fallback } => std::iter::once(href.as_str())
+            DrawKind::Image { href, fallback, .. } => std::iter::once(href.as_str())
                 .chain(fallback.as_deref())
                 .collect(),
             DrawKind::Gallery { poster, images, .. } => poster
@@ -633,6 +633,9 @@ pub enum DrawKind {
         /// the first in those that cannot read it, as for an SVG or HEIC
         /// one (W108).
         fallback: Option<String>,
+        /// The `svg:desc` of the frame: what the picture shows, for those
+        /// who cannot see it (W163).
+        description: Option<String>,
     },
     /// `draw:frame` with a `desk:gallery`: several pictures shown one at a
     /// time, with a `draw:image` of the one shown for other programs
@@ -1114,6 +1117,10 @@ fn draw_object_at(
                         .nth(1)
                         .and_then(|i| i.attr(XLINK, "href"))
                         .map(str::to_owned),
+                    description: e
+                        .child(SVG, "desc")
+                        .map(|d| d.text())
+                        .filter(|d| !d.trim().is_empty()),
                 }
             } else {
                 let text = e.child(DRAW, "text-box")?;
@@ -1480,7 +1487,11 @@ fn write_shape(w: &mut Writer, object: &DrawObject, paragraph: &dyn Fn(&mut Writ
             w.attr_opt("desk:shape", desk_shape.as_deref());
             w.end();
         }
-        DrawKind::Image { href, fallback } => {
+        DrawKind::Image {
+            href,
+            fallback,
+            description,
+        } => {
             for href in std::iter::once(href).chain(fallback) {
                 w.start("draw:image")
                     .attr("xlink:href", href)
@@ -1488,6 +1499,10 @@ fn write_shape(w: &mut Writer, object: &DrawObject, paragraph: &dyn Fn(&mut Writ
                     .attr("xlink:show", "embed")
                     .attr("xlink:actuate", "onLoad")
                     .end();
+            }
+            // After the content of the frame, before its contour.
+            if let Some(description) = description {
+                w.text_element("svg:desc", description);
             }
         }
         DrawKind::Gallery {

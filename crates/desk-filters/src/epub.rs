@@ -486,7 +486,7 @@ impl<'a> Book<'a> {
     /// or as the caller draws it.
     fn object_picture(&mut self, id: NodeId) -> Option<String> {
         let object = self.document.objects().get(id)?;
-        let plain = object.picture == desk_model::PictureSettings::default()
+        let plain = object.picture.is_plain()
             && object.style.stroke.is_none()
             && object.style.shadow.is_none()
             && object.style.frame.is_none()
@@ -524,16 +524,23 @@ impl<'a> Book<'a> {
             return String::new();
         }
         let width = object.frame.width.to_pt();
-        // The caption of the object, when it shows one, says what it is.
-        let description = object
-            .captions
-            .as_deref()
-            .filter(|c| c.caption.shown)
-            .map(|c| {
-                let lines: Vec<String> = c.caption.paragraphs.iter().map(Paragraph::text).collect();
-                lines.join(" ")
-            })
-            .unwrap_or_default();
+        // Its description says what it is (W163), or else its caption,
+        // when it shows one.
+        let description = object.picture.description.as_deref().map_or_else(
+            || {
+                object
+                    .captions
+                    .as_deref()
+                    .filter(|c| c.caption.shown)
+                    .map(|c| {
+                        let lines: Vec<String> =
+                            c.caption.paragraphs.iter().map(Paragraph::text).collect();
+                        lines.join(" ")
+                    })
+                    .unwrap_or_default()
+            },
+            str::to_owned,
+        );
         let Some(path) = self.object_picture(id) else {
             return String::new();
         };

@@ -9,6 +9,7 @@
 use crate::compact;
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
+use std::sync::Arc;
 
 use adw::prelude::*;
 use desk_model::{Adjustments, Frame, ObjectKind};
@@ -73,6 +74,8 @@ pub struct PictureGroup {
     /// in the document, in points, as an object that moves with a
     /// paragraph is.
     shift: Cell<(f64, f64)>,
+    /// What the picture shows, for those who cannot see it (W163).
+    description: compact::EntryRow,
     updating: Cell<bool>,
 }
 
@@ -184,6 +187,14 @@ impl PictureGroup {
         group.add(&more_row);
         group.add(&reduce_row);
         group.add(&reset_row);
+        // As the Image tab of Pages 15.4 has it, under the picture.
+        let description = compact::EntryRow::builder()
+            .title(tr("Description"))
+            .build();
+        description.set_subtitle(&tr(
+            "Says what the picture shows, for those who cannot see it",
+        ));
+        group.add(&description);
         let this = Rc::new(Self {
             group,
             mask,
@@ -202,9 +213,36 @@ impl PictureGroup {
             reset,
             reduce,
             shift: Cell::new((0.0, 0.0)),
+            description,
             updating: Cell::new(false),
         });
         this.show(None);
+
+        let weak = Rc::downgrade(&this);
+        let described_editor = editor.clone();
+        this.description.connect_apply(move |row| {
+            let Some(this) = weak.upgrade() else { return };
+            if this.updating.get() {
+                return;
+            }
+            let Some(editor) = described_editor() else {
+                return;
+            };
+            let text = row.text();
+            let text = text.trim();
+            let new = (!text.is_empty()).then(|| Arc::<str>::from(text));
+            // Only a picture takes the description of this row: the
+            // selection may have moved on before the row lost the focus.
+            let old = editor
+                .object_info()
+                .filter(|i| matches!(i.object.kind, desk_model::ObjectKind::Image(_)))
+                .map(|i| i.object.picture.description);
+            if old.is_some_and(|old| old != new) {
+                editor.set_object("Description", move |object| {
+                    object.picture.description = new;
+                });
+            }
+        });
 
         let weak = Rc::downgrade(&this);
         let mask_editor = editor.clone();
@@ -447,6 +485,10 @@ impl PictureGroup {
             }
         };
         let settings = &info.object.picture;
+        let description = settings.description.as_deref().unwrap_or_default();
+        if self.description.text() != description {
+            self.description.set_text(description);
+        }
         if self.mask.is_active() != settings.mask.is_some() {
             self.mask.set_active(settings.mask.is_some());
         }

@@ -668,8 +668,9 @@ impl TextEditor {
     }
 
     /// Tells the screen reader what is selected in a table or which chart
-    /// is (GNM-04): the description of the page area, which changes with
-    /// the cell, and an announcement of it.
+    /// is (GNM-04), or which other object, with its description (W163):
+    /// the description of the page area, which changes with the cell, and
+    /// an announcement of it.
     pub(super) fn describe_table_or_chart(&self) {
         let text = if let Some((table, area)) = self.table_selection() {
             let locale = self.locale();
@@ -707,6 +708,22 @@ impl TextEditor {
                 .filter(|s| !s.is_empty())
                 .collect::<Vec<_>>()
                 .join(", ")
+        } else if let Some(&first) = self.selected_objects().first() {
+            // Another object: what it is and what it shows (W163).
+            // The objects selected are those of the story being edited.
+            let count = self.selected_objects().len();
+            let spoken = {
+                let state = self.state.borrow();
+                crate::access::spoken_object(state.editor.document(), first)
+            };
+            if count > 1 {
+                format!(
+                    "{spoken} ({})",
+                    crate::i18n::tr("%d objects selected").replace("%d", &count.to_string())
+                )
+            } else {
+                spoken
+            }
         } else {
             String::new()
         };

@@ -4147,6 +4147,12 @@ paragraph, and objects on a second page.
   View of vertical text. *Why:*
   each needs a layout of its own beyond turning the page, and the text
   itself comes first.
+- *The screen reader (step 6):* a picture has a Description, kept in
+  ODF, Word and EPUB, and a selected object is said by its kind and its
+  description. A comment or a tracked change is said with its author
+  as the cursor comes into it, which is what Pages gives VoiceOver in
+  its rotor. A UI test of the whole window found no control without a
+  name. Nothing moved to another phase.
 
 ## Decisions, with their reasons and consequences
 

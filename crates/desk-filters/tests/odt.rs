@@ -2212,6 +2212,7 @@ fn with_objects() -> Document {
                     black: 12,
                     white: 240,
                 },
+                description: Some(Arc::from("A cropped picture")),
             };
             edit.add_object(image)?;
             let mut triangle = Object::new(
