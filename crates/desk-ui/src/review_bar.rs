@@ -181,7 +181,7 @@ pub fn position_label(
 }
 
 /// The menu of the actions of tracking.
-fn actions_menu() -> gio::Menu {
+pub(crate) fn actions_menu() -> gio::Menu {
     let menu = gio::Menu::new();
     let one = gio::Menu::new();
     one.append(Some(&tr("Acc_ept Change")), Some("win.accept-change"));

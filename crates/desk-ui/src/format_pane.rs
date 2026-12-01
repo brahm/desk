@@ -229,7 +229,8 @@ impl TextFormat {
         }
         self.character_menu.remove_all();
         for (index, name) in names.iter().enumerate() {
-            let item = gio::MenuItem::new(Some(name), None);
+            // Underscores would be mnemonics.
+            let item = gio::MenuItem::new(Some(&name.replace('_', "__")), None);
             item.set_action_and_target_value(
                 Some("win.character-style"),
                 Some(&(index as i32).to_variant()),
@@ -290,7 +291,7 @@ pub(crate) fn line_spacing_menu() -> gio::Menu {
 }
 
 /// The List menu: none, bullets or numbers.
-fn list_menu() -> gio::Menu {
+pub(crate) fn list_menu() -> gio::Menu {
     let menu = gio::Menu::new();
     for (target, name) in LISTS {
         let item = gio::MenuItem::new(Some(&tr(name)), None);
@@ -304,7 +305,7 @@ fn list_menu() -> gio::Menu {
 /// Commands keeps finding: the character style, strikethrough, columns,
 /// the alignment, the line spacing, the list, and the Format menu of
 /// Pages.
-fn format_menu(character_menu: &gio::Menu) -> gio::Menu {
+pub(crate) fn format_menu(character_menu: &gio::Menu) -> gio::Menu {
     let menu = gio::Menu::new();
     let character = gio::Menu::new();
     character.append_submenu(Some(&tr("C_haracter Style")), character_menu);

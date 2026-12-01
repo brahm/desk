@@ -136,7 +136,7 @@ msgstr "_Posisi"
 
 #: crates/desk-ui/src/auto_numbers.rs:55 crates/desk-ui/src/format_pane.rs:335
 msgid "_Alignment"
-msgstr "Pe_rataan"
+msgstr "Perataa_n"
 
 #: crates/desk-ui/src/auto_numbers.rs:57 crates/desk-ui/src/formatting.rs:244
 #: crates/desk-ui/src/tab_stops.rs:41 crates/desk-ui/src/table_pane.rs:372
@@ -1521,7 +1521,7 @@ msgstr "_Kata"
 
 #: crates/desk-ui/src/document_controls.rs:64
 msgid "_Characters"
-msgstr "_Karakter"
+msgstr "Ka_rakter"
 
 #: crates/desk-ui/src/document_controls.rs:65
 msgid "Characters _Without Spaces"
@@ -1605,7 +1605,7 @@ msgstr "Gaya Paragraf"
 
 #: crates/desk-ui/src/document_controls.rs:148
 msgid "_Next Slide"
-msgstr "Salindia _Berikutnya"
+msgstr "Sa_lindia Berikutnya"
 
 #: crates/desk-ui/src/document_controls.rs:148
 msgid "_Previous Slide"
@@ -1753,7 +1753,7 @@ msgstr "Buka Halaman"
 
 #: crates/desk-ui/src/document_controls.rs:392
 msgid "_Go to Page"
-msgstr "_Buka Halaman"
+msgstr "Bu_ka Halaman"
 
 #: crates/desk-ui/src/document_controls.rs:485
 msgid "of {count}"
@@ -1958,7 +1958,7 @@ msgstr "Buka Tautan Ini?"
 
 #: crates/desk-ui/src/editing.rs:4947 crates/desk-ui/src/password.rs:73
 msgid "_Open"
-msgstr "_Buka"
+msgstr "Buk_a"
 
 #: crates/desk-ui/src/editing.rs:4952
 msgid ""
@@ -3159,7 +3159,7 @@ msgstr "Gaya _Karakter"
 
 #: crates/desk-ui/src/format_pane.rs:311
 msgid "_Strikethrough"
-msgstr "_Coret"
+msgstr "Core_t"
 
 #: crates/desk-ui/src/format_pane.rs:314
 msgid "1 Column"
@@ -3228,7 +3228,7 @@ msgstr "_Lepas Masker"
 #: crates/desk-ui/src/window/objects.rs:627
 msgctxt "Arrange"
 msgid "Dupl_icate"
-msgstr "_Duplikat"
+msgstr "D_uplikat"
 
 #: crates/desk-ui/src/format_pane.rs:404
 #: crates/desk-ui/src/window/objects.rs:632
@@ -4223,7 +4223,7 @@ msgstr[0] ""
 #: crates/desk-ui/src/lib.rs:979 crates/desk-ui/src/window.rs:3797
 #: crates/desk-ui/src/window.rs:3844
 msgid "_Discard"
-msgstr "_Buang"
+msgstr "B_uang"
 
 #: crates/desk-ui/src/lib.rs:980
 msgid "_Recover"
@@ -5288,7 +5288,7 @@ msgstr "Kata Sandi _Lama"
 
 #: crates/desk-ui/src/password.rs:129
 msgid "_New Password"
-msgstr "K_ata Sandi Baru"
+msgstr "Kata _Sandi Baru"
 
 #: crates/desk-ui/src/password.rs:134 crates/desk-ui/src/password.rs:236
 msgid "_Verify"
@@ -5894,7 +5894,7 @@ msgstr "Terima Semua _Perubahan"
 
 #: crates/desk-ui/src/review_bar.rs:196 crates/desk-ui/src/window.rs:5273
 msgid "_Reject All Changes"
-msgstr "Tolak Se_mua Perubahan"
+msgstr "To_lak Semua Perubahan"
 
 #: crates/desk-ui/src/review_bar.rs:202
 msgid "_Save a Copy as Final…"
@@ -7041,7 +7041,7 @@ msgstr "Terapkan Gaya Baru Ini Saat Dibuat"
 
 #: crates/desk-ui/src/styles_drawer.rs:626
 msgid "C_reate"
-msgstr "_Buat"
+msgstr "B_uat"
 
 #: crates/desk-ui/src/styles_drawer.rs:669
 msgid "Cannot Make the Style"
@@ -7524,7 +7524,7 @@ msgstr "_Hitung"
 
 #: crates/desk-ui/src/tables/bars.rs:263
 msgid "_Product"
-msgstr "_Hasil Kali"
+msgstr "H_asil Kali"
 
 #: crates/desk-ui/src/tables/bars.rs:271
 msgid "More _Functions…"
@@ -7684,7 +7684,7 @@ msgstr "U_langi"
 #: crates/desk-ui/src/tables/header.rs:154 crates/desk-ui/src/window.rs:3250
 #: crates/desk-ui/src/window.rs:5718 crates/desk-ui/src/window.rs:6213
 msgid "_Deselect All"
-msgstr "Batalkan Semua P_ilihan"
+msgstr "Batalkan Semua Pili_han"
 
 #: crates/desk-ui/src/tables/header.rs:155
 msgid "_Previous Sheet"
@@ -8200,12 +8200,12 @@ msgstr[0] "{n} bagian dan semua halamannya akan dihapus."
 
 #: crates/desk-ui/src/thumbnails.rs:665 crates/desk-ui/src/window.rs:5709
 msgid "Cu_t"
-msgstr "Poto_ng"
+msgstr "Po_tong"
 
 #: crates/desk-ui/src/thumbnails.rs:666 crates/desk-ui/src/warnings.rs:82
 #: crates/desk-ui/src/window.rs:5710
 msgid "_Copy"
-msgstr "_Salin"
+msgstr "Sal_in"
 
 #: crates/desk-ui/src/thumbnails.rs:667 crates/desk-ui/src/window.rs:5711
 msgid "_Paste"
@@ -8959,7 +8959,7 @@ msgstr ""
 
 #: crates/desk-ui/src/window.rs:2361 crates/desk-ui/src/window.rs:3846
 msgid "Save as _New File"
-msgstr "Simpan sebagai Berkas _Baru"
+msgstr "_Simpan sebagai Berkas Baru"
 
 #: crates/desk-ui/src/window.rs:2362 crates/desk-ui/src/window.rs:3845
 msgid "Save _Over"
@@ -9209,11 +9209,11 @@ msgstr "Hapus S_orotan dan Komentar"
 
 #: crates/desk-ui/src/window.rs:5731
 msgid "_Bold"
-msgstr "_Tebal"
+msgstr "Te_bal"
 
 #: crates/desk-ui/src/window.rs:5732
 msgid "_Italic"
-msgstr "_Miring"
+msgstr "Miri_ng"
 
 #: crates/desk-ui/src/window.rs:5733
 msgid "_Underline"
@@ -9233,7 +9233,7 @@ msgstr "Tempel Ga_ya"
 
 #: crates/desk-ui/src/window.rs:5747
 msgid "_Writing Tools"
-msgstr "Alat M_enulis"
+msgstr "Alat _Menulis"
 
 #: crates/desk-ui/src/window.rs:5748
 msgid "T_ransformations"
@@ -9241,7 +9241,7 @@ msgstr "Transf_ormasi"
 
 #: crates/desk-ui/src/window.rs:5749
 msgid "Su_bstitutions"
-msgstr "Subs_titusi"
+msgstr "Su_bstitusi"
 
 #: crates/desk-ui/src/window.rs:5750 crates/desk-ui/src/window/header.rs:344
 #: crates/desk-ui/src/window/slides.rs:255
@@ -9254,7 +9254,7 @@ msgstr "_Atur"
 
 #: crates/desk-ui/src/window.rs:5754
 msgid "Delete _Page…"
-msgstr "Hapus _Halaman…"
+msgstr "Ha_pus Halaman…"
 
 #: crates/desk-ui/src/window.rs:5929
 msgid "No Guesses Found"
@@ -9310,7 +9310,7 @@ msgstr "Isi _dengan Kartu Saya"
 
 #: crates/desk-ui/src/window.rs:6081
 msgid "Single _Line Address"
-msgstr "Alamat Satu _Baris"
+msgstr "Alamat _Satu Baris"
 
 #: crates/desk-ui/src/window.rs:6110
 msgid "{name} copy"
@@ -9355,7 +9355,7 @@ msgstr "_Warna…"
 #: crates/desk-ui/src/window.rs:6173 crates/desk-ui/src/window/header.rs:499
 #: crates/desk-ui/src/window/slides.rs:311
 msgid "Special _Characters…"
-msgstr "Karakter _Khusus…"
+msgstr "Karakter Kh_usus…"
 
 #: crates/desk-ui/src/window.rs:6193
 msgid "P_honetic Guide Text…"
@@ -9523,7 +9523,7 @@ msgstr "_Markah"
 
 #: crates/desk-ui/src/window/header.rs:323
 msgid "Markup _Without Deletions"
-msgstr "Markah _Tanpa Penghapusan"
+msgstr "Ma_rkah Tanpa Penghapusan"
 
 #: crates/desk-ui/src/window/header.rs:324
 msgid "_Final"
@@ -9570,7 +9570,7 @@ msgstr "Ubah _Markah"
 
 #: crates/desk-ui/src/window/header.rs:369
 msgid "As _Outline"
-msgstr "Sebagai _Kerangka"
+msgstr "Sebaga_i Kerangka"
 
 #: crates/desk-ui/src/window/header.rs:371
 msgid "Scr_een View"
@@ -9714,7 +9714,7 @@ msgstr "_Hyperlink"
 #: crates/desk-ui/src/window/header.rs:503
 #: crates/desk-ui/src/window/slides.rs:315
 msgid "Add _Linked Text Box"
-msgstr "Tambah Kotak Teks Terta_ut"
+msgstr "Tambah _Kotak Teks Tertaut"
 
 #: crates/desk-ui/src/window/header.rs:506
 #: crates/desk-ui/src/window/slides.rs:318
@@ -9838,7 +9838,7 @@ msgstr "Balik _Vertikal"
 
 #: crates/desk-ui/src/window/objects.rs:587
 msgid "Make _Editable"
-msgstr "_Jadikan Dapat Disunting"
+msgstr "J_adikan Dapat Disunting"
 
 #: crates/desk-ui/src/window/objects.rs:588
 msgid "Smoo_th Path"
@@ -9850,7 +9850,7 @@ msgstr "_Tajamkan Jalur"
 
 #: crates/desk-ui/src/window/objects.rs:591
 msgid "_Reset Text and Object Handles"
-msgstr "_Atur Ulang Pegangan Teks dan Objek"
+msgstr "Atur Ulang Pegangan _Teks dan Objek"
 
 #: crates/desk-ui/src/window/objects.rs:602
 msgid "Mask with S_hape"
@@ -9894,7 +9894,7 @@ msgstr "Pi_ndahkan ke Halaman"
 
 #: crates/desk-ui/src/window/objects.rs:642
 msgid "Make Background Objects _Selectable"
-msgstr "Jadikan Objek Latar _Dapat Dipilih"
+msgstr "_Jadikan Objek Latar Dapat Dipilih"
 
 #: crates/desk-ui/src/window/objects.rs:646
 msgid "Make Master _Objects Selectable"

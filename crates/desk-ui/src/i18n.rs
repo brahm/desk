@@ -208,6 +208,10 @@ fn choose(languages: &[&str]) -> Option<&'static Catalog> {
 }
 
 fn current() -> Option<&'static Catalog> {
+    #[cfg(test)]
+    if let Some(catalog) = TEST_CATALOG.with(std::cell::Cell::get) {
+        return catalog;
+    }
     static CURRENT: OnceLock<Option<&'static Catalog>> = OnceLock::new();
     *CURRENT.get_or_init(|| {
         let names = gtk::glib::language_names();
@@ -222,6 +226,35 @@ fn lookup(catalog: Option<&'static Catalog>, key: &str) -> Option<&'static [&'st
         .binary_search_by(|(k, _)| (*k).cmp(key))
         .ok()
         .map(|i| messages[i].1)
+}
+
+#[cfg(test)]
+thread_local! {
+    /// The catalog a test runs in, in place of the language of the system.
+    static TEST_CATALOG: std::cell::Cell<Option<Option<&'static Catalog>>> =
+        const { std::cell::Cell::new(None) };
+}
+
+/// Runs a test with the interface in a language, or in English for
+/// `None`, on this thread.
+#[cfg(test)]
+pub(crate) fn in_language<T>(language: Option<&str>, f: impl FnOnce() -> T) -> T {
+    /// Puts back the language the thread had, also when `f` panics.
+    struct Back(Option<Option<&'static Catalog>>);
+    impl Drop for Back {
+        fn drop(&mut self) {
+            TEST_CATALOG.with(|c| c.set(self.0));
+        }
+    }
+    let catalog = language.map(|l| choose(&[l]).expect("a catalog"));
+    let _back = Back(TEST_CATALOG.with(|c| c.replace(Some(catalog))));
+    f()
+}
+
+/// The languages Desk has a catalog of.
+#[cfg(test)]
+pub(crate) fn languages() -> Vec<&'static str> {
+    CATALOGS.iter().map(|c| c.language).collect()
 }
 
 /// Marks a string to translate where it cannot be translated yet, such as

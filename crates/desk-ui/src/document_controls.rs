@@ -159,7 +159,7 @@ fn navigate_label(kind: Navigate) -> String {
 
 /// Fills the items that go to the previous and the next place, named
 /// after where they go.
-fn fill_steps(steps: &gio::Menu, slides: bool, kind: Navigate) {
+pub(crate) fn fill_steps(steps: &gio::Menu, slides: bool, kind: Navigate) {
     let (previous, next) = if slides {
         (tr("_Previous Slide"), tr("_Next Slide"))
     } else {
@@ -191,7 +191,7 @@ fn step_labels(kind: Navigate) -> (String, String) {
 /// a field held by the item `go-to-page`, the previous and the next place,
 /// the first and the last page, and Navigate By; in Desk Slides Go to Slide, the previous and the next
 /// slide, and the first and the last.
-fn navigation_menu(slides: bool, steps: &gio::Menu) -> gio::Menu {
+pub(crate) fn navigation_menu(slides: bool, steps: &gio::Menu) -> gio::Menu {
     let menu = gio::Menu::new();
     let go = gio::Menu::new();
     let item = gio::MenuItem::new(None, None);
@@ -228,7 +228,7 @@ fn navigation_menu(slides: bool, steps: &gio::Menu) -> gio::Menu {
 }
 
 /// The menu of the count: what it counts, and Show Statistics (DOC-20).
-fn count_menu() -> gio::Menu {
+pub(crate) fn count_menu() -> gio::Menu {
     let menu = gio::Menu::new();
     let kinds = gio::Menu::new();
     for kind in Count::ALL {

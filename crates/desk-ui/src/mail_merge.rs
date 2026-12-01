@@ -827,7 +827,7 @@ impl MailMergeGroup {
 
 /// The menu of Populate With: every contact or those of a group, a
 /// vCard file or a spreadsheet.
-fn source_menu(groups: &[String]) -> gio::Menu {
+pub(crate) fn source_menu(groups: &[String]) -> gio::Menu {
     let item = |label: &str, kind: &str| {
         let item = gio::MenuItem::new(Some(label), None);
         item.set_action_and_target_value(Some("merge.source"), Some(&kind.to_variant()));

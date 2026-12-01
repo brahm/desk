@@ -120,7 +120,7 @@ impl Header {
 
 /// The main menu (NGNM-10): what belongs to the file and to the app.
 /// Opening and saving come with the spreadsheet files.
-pub(super) fn main_menu(info: AppInfo) -> gio::Menu {
+pub(crate) fn main_menu(info: AppInfo) -> gio::Menu {
     let menu = gio::Menu::new();
     let file = gio::Menu::new();
     file.append(Some(&tr("_New Document")), Some("app.new-document"));
@@ -146,7 +146,7 @@ pub(super) fn main_menu(info: AppInfo) -> gio::Menu {
 
 /// The commands that are in no menu, which the command search still finds
 /// by name.
-pub(super) fn more_commands() -> gio::Menu {
+pub(crate) fn more_commands() -> gio::Menu {
     let menu = gio::Menu::new();
     menu.append(Some(&tr("_New Window")), Some("app.new-window"));
     menu.append(Some(&tr("_Undo")), Some("win.undo"));
@@ -162,7 +162,7 @@ pub(super) fn more_commands() -> gio::Menu {
 
 /// The View menu, a submenu of the main menu (NGNM-10): the
 /// pages of the sidebar, the bars the window shows, and the zoom.
-pub(super) fn view_menu() -> gio::Menu {
+pub(crate) fn view_menu() -> gio::Menu {
     let panes = gio::Menu::new();
     panes.append(Some(&tr("S_heets")), Some("win.sheets"));
     panes.append(Some(&tr("_Table Styles")), Some("win.table-styles"));
@@ -182,7 +182,7 @@ pub(super) fn view_menu() -> gio::Menu {
 }
 
 /// The zoom levels, at the bottom and in the View menu (NINT-04).
-pub(super) fn zoom_menu() -> gio::Menu {
+pub(crate) fn zoom_menu() -> gio::Menu {
     let menu = gio::Menu::new();
     for level in crate::geometry::ZOOM_LEVELS {
         let item = gio::MenuItem::new(Some(&crate::geometry::zoom_label(level)), None);
@@ -201,7 +201,7 @@ pub(super) fn zoom_menu() -> gio::Menu {
 /// The Insert menu (NGNM-10): with `objects`, the objects too, as a window
 /// narrower than 720 px shows them; then the sheet, and what goes in a
 /// table.
-pub(super) fn insert_menu(objects: bool) -> gio::Menu {
+pub(crate) fn insert_menu(objects: bool) -> gio::Menu {
     let menu = gio::Menu::new();
     if objects {
         let items = gio::Menu::new();
@@ -233,7 +233,7 @@ pub(super) fn insert_menu(objects: bool) -> gio::Menu {
 
 /// The menu of the Add button of the sidebar: a new sheet, or a copy of
 /// the one shown (NTAB-02).
-pub(super) fn add_sheet_menu() -> gio::Menu {
+pub(crate) fn add_sheet_menu() -> gio::Menu {
     let menu = gio::Menu::new();
     menu.append(Some(&tr("_Blank Sheet")), Some("win.add-sheet"));
     menu.append(Some(&tr("_Duplicate Sheet")), Some("win.duplicate-sheet"));
@@ -242,7 +242,7 @@ pub(super) fn add_sheet_menu() -> gio::Menu {
 
 /// What the + button of the sidebar adds to the sheet in sight: a table or
 /// a chart (NGNM-12).
-pub(super) fn add_item_menu() -> gio::Menu {
+pub(crate) fn add_item_menu() -> gio::Menu {
     let menu = gio::Menu::new();
     menu.append(Some(&tr("_Table")), Some("win.insert-table"));
     menu.append(Some(&tr("C_hart")), Some("win.insert-chart"));
@@ -251,7 +251,7 @@ pub(super) fn add_item_menu() -> gio::Menu {
 
 /// The menu of a sheet in the switcher of the bottom bar (NINT-16,
 /// NTAB-02, NTAB-03).
-pub(super) fn sheet_menu() -> gio::Menu {
+pub(crate) fn sheet_menu() -> gio::Menu {
     let menu = gio::Menu::new();
     let edit = gio::Menu::new();
     edit.append(Some(&tr("Re_name…")), Some("win.rename-sheet"));
@@ -268,7 +268,7 @@ pub(super) fn sheet_menu() -> gio::Menu {
 }
 
 /// The menu of a table or a chart in the sidebar (NINT-16, NTAB-03).
-pub(super) fn item_menu() -> gio::Menu {
+pub(crate) fn item_menu() -> gio::Menu {
     let menu = gio::Menu::new();
     let order = gio::Menu::new();
     order.append(Some(&tr("Move _Up")), Some("win.move-item('up')"));
@@ -292,7 +292,7 @@ pub(super) fn item_menu() -> gio::Menu {
 
 /// Fills `history` with Undo and Redo, each with the name of the change
 /// it takes back or brings back, as Numbers 15.4 shows it (NDOC-08).
-pub(super) fn fill_history(history: &gio::Menu, undo: Option<&str>, redo: Option<&str>) {
+pub(crate) fn fill_history(history: &gio::Menu, undo: Option<&str>, redo: Option<&str>) {
     history.remove_all();
     history.append(Some(&crate::undo_names::undo_label(undo)), Some("win.undo"));
     history.append(Some(&crate::undo_names::redo_label(redo)), Some("win.redo"));
@@ -301,7 +301,7 @@ pub(super) fn fill_history(history: &gio::Menu, undo: Option<&str>, redo: Option
 /// The context menu of a table on the canvas (NINT-16): undo, the rows
 /// and columns, and the table itself. `history` is the section of Undo
 /// and Redo, which the window fills before the menu opens.
-pub(super) fn table_menu(history: &gio::Menu) -> gio::Menu {
+pub(crate) fn table_menu(history: &gio::Menu) -> gio::Menu {
     let menu = gio::Menu::new();
     if history.n_items() == 0 {
         fill_history(history, None, None);

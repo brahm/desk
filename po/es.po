@@ -136,7 +136,7 @@ msgstr "_Posición"
 
 #: crates/desk-ui/src/auto_numbers.rs:55 crates/desk-ui/src/format_pane.rs:335
 msgid "_Alignment"
-msgstr "_Alineación"
+msgstr "A_lineación"
 
 #: crates/desk-ui/src/auto_numbers.rs:57 crates/desk-ui/src/formatting.rs:244
 #: crates/desk-ui/src/tab_stops.rs:41 crates/desk-ui/src/table_pane.rs:372
@@ -169,7 +169,7 @@ msgstr "_Formato"
 
 #: crates/desk-ui/src/auto_numbers.rs:72
 msgid "Include Number on _First Page"
-msgstr "Incluir número en la _primera página"
+msgstr "Incluir número _en la primera página"
 
 #: crates/desk-ui/src/auto_numbers.rs:77
 msgid "_Apply To"
@@ -1612,7 +1612,7 @@ msgstr "Estilo de párrafo"
 
 #: crates/desk-ui/src/document_controls.rs:148
 msgid "_Next Slide"
-msgstr "Diapositiva _siguiente"
+msgstr "Diapositiva siguie_nte"
 
 #: crates/desk-ui/src/document_controls.rs:148
 msgid "_Previous Slide"
@@ -1676,11 +1676,11 @@ msgstr "Párrafo _siguiente del estilo"
 
 #: crates/desk-ui/src/document_controls.rs:188
 msgid "_First Slide"
-msgstr "_Primera diapositiva"
+msgstr "Primera diapositi_va"
 
 #: crates/desk-ui/src/document_controls.rs:189
 msgid "_Last Slide"
-msgstr "Ú_ltima diapositiva"
+msgstr "Últi_ma diapositiva"
 
 #: crates/desk-ui/src/document_controls.rs:197
 msgid "_First Page"
@@ -1688,7 +1688,7 @@ msgstr "_Primera página"
 
 #: crates/desk-ui/src/document_controls.rs:200
 msgid "_Last Page"
-msgstr "Ú_ltima página"
+msgstr "Últ_ima página"
 
 #: crates/desk-ui/src/document_controls.rs:209
 msgid "Navigate _By"
@@ -1718,7 +1718,7 @@ msgstr "Ajustar al _contenido"
 
 #: crates/desk-ui/src/document_controls.rs:262
 msgid "_Auto-Center"
-msgstr "Centrar _automáticamente"
+msgstr "C_entrar automáticamente"
 
 #: crates/desk-ui/src/document_controls.rs:266
 msgid "_One Page"
@@ -1760,7 +1760,7 @@ msgstr "Ir a la página"
 
 #: crates/desk-ui/src/document_controls.rs:392
 msgid "_Go to Page"
-msgstr "_Ir a la página"
+msgstr "Ir a la pá_gina"
 
 #: crates/desk-ui/src/document_controls.rs:485
 msgid "of {count}"
@@ -2466,7 +2466,7 @@ msgstr "Exportar a PDF"
 
 #: crates/desk-ui/src/export.rs:161
 msgid "_Image Quality"
-msgstr "_Calidad de imagen"
+msgstr "Calidad _de imagen"
 
 #: crates/desk-ui/src/export.rs:168
 msgid "Include _Comments"
@@ -2483,7 +2483,7 @@ msgstr "Exportar a EPUB"
 
 #: crates/desk-ui/src/export.rs:248
 msgid "_Title"
-msgstr "_Título"
+msgstr "Tít_ulo"
 
 #: crates/desk-ui/src/export.rs:254
 msgid "_Author"
@@ -2511,7 +2511,7 @@ msgstr "Ajustable"
 
 #: crates/desk-ui/src/export.rs:276 crates/desk-ui/src/window/header.rs:347
 msgid "_Layout"
-msgstr "_Diseño"
+msgstr "D_iseño"
 
 #: crates/desk-ui/src/export.rs:284 crates/desk-ui/src/object_text_pane.rs:181
 msgid "Advanced Options"
@@ -2527,7 +2527,7 @@ msgstr "_Idioma"
 
 #: crates/desk-ui/src/export.rs:298
 msgid "Use _Table of Contents"
-msgstr "Usar el _índice"
+msgstr "_Usar el índice"
 
 #: crates/desk-ui/src/export.rs:300
 msgid "The contents of the book list the styles of the table of contents"
@@ -2778,7 +2778,7 @@ msgstr "Palabras completas"
 
 #: crates/desk-ui/src/find.rs:228
 msgid "Insert _Tab"
-msgstr "Insertar _tabulación"
+msgstr "_Insertar tabulación"
 
 #: crates/desk-ui/src/find.rs:233
 msgid "Insert _Line Break"
@@ -3168,11 +3168,11 @@ msgstr "Una página web, un correo electrónico o un marcador"
 
 #: crates/desk-ui/src/format_pane.rs:310
 msgid "C_haracter Style"
-msgstr "Estilo de _carácter"
+msgstr "_Estilo de carácter"
 
 #: crates/desk-ui/src/format_pane.rs:311
 msgid "_Strikethrough"
-msgstr "_Tachado"
+msgstr "Tac_hado"
 
 #: crates/desk-ui/src/format_pane.rs:314
 msgid "1 Column"
@@ -3200,7 +3200,7 @@ msgstr "De _derecha a izquierda"
 
 #: crates/desk-ui/src/format_pane.rs:336
 msgid "_Line Spacing"
-msgstr "_Interlineado"
+msgstr "I_nterlineado"
 
 #: crates/desk-ui/src/format_pane.rs:337
 msgid "L_ist"
@@ -3230,7 +3230,7 @@ msgstr "Alinear, distribuir y voltear"
 
 #: crates/desk-ui/src/format_pane.rs:396
 msgid "_Instant Alpha"
-msgstr "_Alfa instantáneo"
+msgstr "A_lfa instantáneo"
 
 #: crates/desk-ui/src/format_pane.rs:397
 #: crates/desk-ui/src/window/objects.rs:603
@@ -4814,7 +4814,7 @@ msgstr "Grados alrededor del eje que apunta hacia usted"
 
 #: crates/desk-ui/src/model_pane.rs:62
 msgid "_Reset"
-msgstr "_Restablecer"
+msgstr "R_establecer"
 
 #: crates/desk-ui/src/model_pane.rs:68 crates/desk-ui/src/undo_names.rs:96
 msgid "Reset Rotation"
@@ -5207,7 +5207,7 @@ msgstr "Aplicar a la página actual"
 
 #: crates/desk-ui/src/page_templates.rs:107
 msgid "_Make Template"
-msgstr "_Crear plantilla"
+msgstr "Crear _plantilla"
 
 #: crates/desk-ui/src/page_templates_pane.rs:50
 #: crates/desk-ui/src/page_templates_pane.rs:67
@@ -5279,7 +5279,7 @@ msgstr "Se necesita una contraseña"
 #: crates/desk-ui/src/password.rs:59 crates/desk-ui/src/password.rs:131
 #: crates/desk-ui/src/password.rs:235
 msgid "_Password"
-msgstr "_Contraseña"
+msgstr "C_ontraseña"
 
 #: crates/desk-ui/src/password.rs:64
 msgid "Hint: {hint}"
@@ -5305,7 +5305,7 @@ msgstr "Se necesitará una contraseña para abrir el documento."
 
 #: crates/desk-ui/src/password.rs:124
 msgid "_Old Password"
-msgstr "Contraseña _anterior"
+msgstr "Cont_raseña anterior"
 
 #: crates/desk-ui/src/password.rs:129
 msgid "_New Password"
@@ -5313,7 +5313,7 @@ msgstr "Contraseña _nueva"
 
 #: crates/desk-ui/src/password.rs:134 crates/desk-ui/src/password.rs:236
 msgid "_Verify"
-msgstr "_Confirmar"
+msgstr "Con_firmar"
 
 #: crates/desk-ui/src/password.rs:137
 msgid "Password _Hint"
@@ -5847,12 +5847,12 @@ msgstr "Comentarios y cambios"
 #: crates/desk-ui/src/window/header.rs:468
 #: crates/desk-ui/src/window/slides.rs:294
 msgid "Co_mment"
-msgstr "Co_mentario"
+msgstr "_Comentario"
 
 #: crates/desk-ui/src/review_bar.rs:80 crates/desk-ui/src/window.rs:5723
 #: crates/desk-ui/src/window/header.rs:469
 msgid "_Highlight"
-msgstr "_Resaltar"
+msgstr "R_esaltar"
 
 #: crates/desk-ui/src/review_bar.rs:87 crates/desk-ui/src/window.rs:6217
 msgid "_Track Changes"
@@ -5908,7 +5908,7 @@ msgstr "Acep_tar cambio"
 
 #: crates/desk-ui/src/review_bar.rs:188
 msgid "Re_ject Change"
-msgstr "Re_chazar cambio"
+msgstr "Rec_hazar cambio"
 
 #: crates/desk-ui/src/review_bar.rs:192 crates/desk-ui/src/window.rs:5274
 msgid "_Accept All Changes"
@@ -6011,7 +6011,7 @@ msgstr "pirámide"
 #: crates/desk-ui/src/shape_library.rs:222
 #: crates/desk-ui/src/window/objects.rs:523
 msgid "Ri_ght Triangle"
-msgstr "Triángulo r_ectángulo"
+msgstr "_Triángulo rectángulo"
 
 #: crates/desk-ui/src/shape_library.rs:223
 msgid "triangle"
@@ -6038,7 +6038,7 @@ msgstr "derecha"
 #: crates/desk-ui/src/shape_library.rs:235
 #: crates/desk-ui/src/window/objects.rs:526
 msgid "Dou_ble Arrow"
-msgstr "Flecha _doble"
+msgstr "Fle_cha doble"
 
 #: crates/desk-ui/src/shape_library.rs:236
 msgid "left right"
@@ -6476,14 +6476,14 @@ msgstr "Categorías"
 #: crates/desk-ui/src/shape_popover.rs:103
 #: crates/desk-ui/src/window/header.rs:535
 msgid "Pe_n"
-msgstr "Plu_ma"
+msgstr "Pl_uma"
 
 #: crates/desk-ui/src/shape_popover.rs:104
 #: crates/desk-ui/src/window/header.rs:432
 #: crates/desk-ui/src/window/header.rs:517
 #: crates/desk-ui/src/window/header.rs:536
 msgid "Dra_wing"
-msgstr "Di_bujo"
+msgstr "Dibu_jo"
 
 #: crates/desk-ui/src/shape_popover.rs:105
 #: crates/desk-ui/src/window/header.rs:537
@@ -7174,7 +7174,7 @@ msgstr "_Seleccionar todos los usos"
 
 #: crates/desk-ui/src/styles_drawer.rs:1103
 msgid "Re_place All Uses…"
-msgstr "Reem_plazar todos los usos…"
+msgstr "Reemplazar _todos los usos…"
 
 #: crates/desk-ui/src/styles_drawer.rs:1119
 msgid "_Following Paragraph Style…"
@@ -7464,7 +7464,7 @@ msgstr "_Número"
 
 #: crates/desk-ui/src/tables/bars.rs:206
 msgid "_Currency"
-msgstr "_Moneda"
+msgstr "M_oneda"
 
 #: crates/desk-ui/src/tables/bars.rs:207
 msgid "_Percentage"
@@ -7476,7 +7476,7 @@ msgstr "_Casilla"
 
 #: crates/desk-ui/src/tables/bars.rs:217
 msgid "_Date and Time"
-msgstr "_Fecha y hora"
+msgstr "Fecha _y hora"
 
 #: crates/desk-ui/src/tables/bars.rs:218
 msgid "D_uration"
@@ -7504,7 +7504,7 @@ msgstr "_Ajustar el texto en la celda"
 
 #: crates/desk-ui/src/tables/bars.rs:236
 msgid "_Merge Cells"
-msgstr "_Combinar celdas"
+msgstr "C_ombinar celdas"
 
 #: crates/desk-ui/src/tables/bars.rs:239
 msgid "_Copy Style"
@@ -7530,7 +7530,7 @@ msgstr "_Suma"
 
 #: crates/desk-ui/src/tables/bars.rs:259
 msgid "_Average"
-msgstr "_Promedio"
+msgstr "Pr_omedio"
 
 #: crates/desk-ui/src/tables/bars.rs:260
 msgid "_Minimum"
@@ -7657,7 +7657,7 @@ msgstr "Documentos abiertos"
 #: crates/desk-ui/src/tables/header.rs:126
 #: crates/desk-ui/src/window/header.rs:187
 msgid "_New Document"
-msgstr "_Documento nuevo"
+msgstr "Doc_umento nuevo"
 
 #: crates/desk-ui/src/tables/header.rs:127
 #: crates/desk-ui/src/tables/header.rs:258
@@ -7673,17 +7673,17 @@ msgstr "_Ver"
 #: crates/desk-ui/src/tables/header.rs:134
 #: crates/desk-ui/src/window/header.rs:242
 msgid "Search _Commands…"
-msgstr "Buscar _órdenes…"
+msgstr "Bu_scar órdenes…"
 
 #: crates/desk-ui/src/tables/header.rs:137
 #: crates/desk-ui/src/window/header.rs:245
 msgid "_Preferences"
-msgstr "_Preferencias"
+msgstr "Prefere_ncias"
 
 #: crates/desk-ui/src/tables/header.rs:138
 #: crates/desk-ui/src/window/header.rs:246
 msgid "_Keyboard Shortcuts"
-msgstr "_Atajos de teclado"
+msgstr "Ata_jos de teclado"
 
 #: crates/desk-ui/src/tables/header.rs:140
 #: crates/desk-ui/src/window/header.rs:252
@@ -7694,11 +7694,11 @@ msgstr "_Acerca de {app}"
 #: crates/desk-ui/src/window/header.rs:191
 #: crates/desk-ui/src/window/header.rs:265
 msgid "_New Window"
-msgstr "_Ventana nueva"
+msgstr "V_entana nueva"
 
 #: crates/desk-ui/src/tables/header.rs:152 crates/desk-ui/src/undo_names.rs:324
 msgid "_Undo"
-msgstr "_Deshacer"
+msgstr "De_shacer"
 
 #: crates/desk-ui/src/tables/header.rs:153 crates/desk-ui/src/undo_names.rs:333
 msgid "_Redo"
@@ -7744,17 +7744,17 @@ msgstr "_Estilos de tabla"
 #: crates/desk-ui/src/window/header.rs:342
 #: crates/desk-ui/src/window/slides.rs:253
 msgid "_Comments"
-msgstr "_Comentarios"
+msgstr "C_omentarios"
 
 #: crates/desk-ui/src/tables/header.rs:170
 #: crates/desk-ui/src/window/header.rs:343
 #: crates/desk-ui/src/window/slides.rs:254
 msgid "Search _Results"
-msgstr "_Resultados de la búsqueda"
+msgstr "Resultados de la bús_queda"
 
 #: crates/desk-ui/src/tables/header.rs:171
 msgid "Formula _List"
-msgstr "_Lista de fórmulas"
+msgstr "Lista de _fórmulas"
 
 #: crates/desk-ui/src/tables/header.rs:173
 msgid "For_mula Bar"
@@ -7770,21 +7770,21 @@ msgstr "_Pantalla completa"
 #: crates/desk-ui/src/window/header.rs:379
 #: crates/desk-ui/src/window/slides.rs:267
 msgid "_Zoom"
-msgstr "_Ampliación"
+msgstr "Amp_liación"
 
 #: crates/desk-ui/src/tables/header.rs:208
 #: crates/desk-ui/src/tables/header.rs:247
 #: crates/desk-ui/src/window/header.rs:417
 #: crates/desk-ui/src/window/slides.rs:286
 msgid "_Table"
-msgstr "_Tabla"
+msgstr "Tab_la"
 
 #: crates/desk-ui/src/tables/header.rs:209
 #: crates/desk-ui/src/tables/header.rs:248
 #: crates/desk-ui/src/window/header.rs:418
 #: crates/desk-ui/src/window/slides.rs:287
 msgid "C_hart"
-msgstr "_Gráfico"
+msgstr "Grá_fico"
 
 #: crates/desk-ui/src/tables/header.rs:210
 #: crates/desk-ui/src/window/header.rs:419
@@ -7802,7 +7802,7 @@ msgstr "_Forma"
 #: crates/desk-ui/src/window/header.rs:422
 #: crates/desk-ui/src/window/slides.rs:291
 msgid "_Image, Movie or Sound…"
-msgstr "_Imagen, película o sonido…"
+msgstr "Imagen, _película o sonido…"
 
 #: crates/desk-ui/src/tables/header.rs:220
 msgid "_Sheet"
@@ -7822,11 +7822,11 @@ msgstr "Columna _antes"
 
 #: crates/desk-ui/src/tables/header.rs:226
 msgid "Column A_fter"
-msgstr "Columna _después"
+msgstr "C_olumna después"
 
 #: crates/desk-ui/src/tables/header.rs:229
 msgid "_Function"
-msgstr "_Función"
+msgstr "Fu_nción"
 
 #: crates/desk-ui/src/tables/header.rs:238
 msgid "_Blank Sheet"
@@ -7847,7 +7847,7 @@ msgstr "Mover a la _izquierda"
 
 #: crates/desk-ui/src/tables/header.rs:262
 msgid "Move _Right"
-msgstr "Mover a la _derecha"
+msgstr "Mover _a la derecha"
 
 #: crates/desk-ui/src/tables/header.rs:274
 msgid "Move _Up"
@@ -7879,11 +7879,11 @@ msgstr "Añadir columna _antes"
 
 #: crates/desk-ui/src/tables/header.rs:317
 msgid "Add Column A_fter"
-msgstr "Añadir columna _después"
+msgstr "Añadir _columna después"
 
 #: crates/desk-ui/src/tables/header.rs:325
 msgid "_Delete Table"
-msgstr "_Eliminar tabla"
+msgstr "Eliminar _tabla"
 
 #: crates/desk-ui/src/tables/inspector.rs:142
 msgid "Data"
@@ -8228,12 +8228,12 @@ msgstr[1] "Se eliminarán las {n} secciones con todas sus páginas."
 
 #: crates/desk-ui/src/thumbnails.rs:665 crates/desk-ui/src/window.rs:5709
 msgid "Cu_t"
-msgstr "Cor_tar"
+msgstr "_Cortar"
 
 #: crates/desk-ui/src/thumbnails.rs:666 crates/desk-ui/src/warnings.rs:82
 #: crates/desk-ui/src/window.rs:5710
 msgid "_Copy"
-msgstr "_Copiar"
+msgstr "C_opiar"
 
 #: crates/desk-ui/src/thumbnails.rs:667 crates/desk-ui/src/window.rs:5711
 msgid "_Paste"
@@ -8752,7 +8752,7 @@ msgstr "Actualizar estilo"
 #. as German nouns do.
 #: crates/desk-ui/src/undo_names.rs:323
 msgid "_Undo {action}"
-msgstr "_Deshacer {action}"
+msgstr "De_shacer {action}"
 
 #. Translators: as for "_Undo {action}".
 #: crates/desk-ui/src/undo_names.rs:332
@@ -8934,7 +8934,7 @@ msgstr "Mantener la actual"
 
 #: crates/desk-ui/src/window.rs:2130
 msgid "_Movie Quality"
-msgstr "_Calidad de las películas"
+msgstr "Calidad _de las películas"
 
 #: crates/desk-ui/src/window.rs:2136
 msgid "Convert to _HEVC When Possible"
@@ -8948,7 +8948,7 @@ msgstr ""
 
 #: crates/desk-ui/src/window.rs:2148
 msgid "_Reduce"
-msgstr "_Reducir"
+msgstr "R_educir"
 
 #: crates/desk-ui/src/window.rs:2175
 msgid "Nothing could be made smaller"
@@ -9247,7 +9247,7 @@ msgstr "_Negrita"
 
 #: crates/desk-ui/src/window.rs:5732
 msgid "_Italic"
-msgstr "_Cursiva"
+msgstr "Curs_iva"
 
 #: crates/desk-ui/src/window.rs:5733
 msgid "_Underline"
@@ -9259,11 +9259,11 @@ msgstr "Copiar estilo de _párrafo"
 
 #: crates/desk-ui/src/window.rs:5741 crates/desk-ui/src/window.rs:6182
 msgid "Copy C_haracter Style"
-msgstr "Copiar estilo de _carácter"
+msgstr "Copiar _estilo de carácter"
 
 #: crates/desk-ui/src/window.rs:5744 crates/desk-ui/src/window.rs:6185
 msgid "Paste Sty_le"
-msgstr "Pegar est_ilo"
+msgstr "Pe_gar estilo"
 
 #: crates/desk-ui/src/window.rs:5747
 msgid "_Writing Tools"
@@ -9275,16 +9275,16 @@ msgstr "T_ransformaciones"
 
 #: crates/desk-ui/src/window.rs:5749
 msgid "Su_bstitutions"
-msgstr "Su_stituciones"
+msgstr "Sustitucio_nes"
 
 #: crates/desk-ui/src/window.rs:5750 crates/desk-ui/src/window/header.rs:344
 #: crates/desk-ui/src/window/slides.rs:255
 msgid "Spe_lling and Grammar"
-msgstr "_Ortografía y gramática"
+msgstr "Ortografía _y gramática"
 
 #: crates/desk-ui/src/window.rs:5751
 msgid "_Arrange"
-msgstr "_Organizar"
+msgstr "Organi_zar"
 
 #: crates/desk-ui/src/window.rs:5754
 msgid "Delete _Page…"
@@ -9300,15 +9300,15 @@ msgstr "_Ignorar ortografía"
 
 #: crates/desk-ui/src/window.rs:5944
 msgid "_Learn Spelling"
-msgstr "_Aprender ortografía"
+msgstr "Aprender orto_grafía"
 
 #: crates/desk-ui/src/window.rs:5962
 msgid "Never _Hyphenate"
-msgstr "No dividir _nunca con guiones"
+msgstr "No di_vidir nunca con guiones"
 
 #: crates/desk-ui/src/window.rs:5964
 msgid "Allow _Hyphenation"
-msgstr "Permitir _guiones"
+msgstr "P_ermitir guiones"
 
 #: crates/desk-ui/src/window.rs:6016
 msgid "Number _Format"
@@ -9320,23 +9320,23 @@ msgstr "_Formato de fecha y hora"
 
 #: crates/desk-ui/src/window.rs:6037
 msgid "_Automatically Update on Open"
-msgstr "_Actualizar automáticamente al abrir"
+msgstr "Act_ualizar automáticamente al abrir"
 
 #: crates/desk-ui/src/window.rs:6047
 msgid "Show _Directory Path"
-msgstr "Mostrar la _ruta de la carpeta"
+msgstr "_Mostrar la ruta de la carpeta"
 
 #: crates/desk-ui/src/window.rs:6051
 msgid "Always Show File_name Extension"
-msgstr "Mostrar siempre la _extensión del archivo"
+msgstr "Mostrar siempre la e_xtensión del archivo"
 
 #: crates/desk-ui/src/window.rs:6068
 msgid "Change _Field"
-msgstr "Cambiar _campo"
+msgstr "Cam_biar campo"
 
 #: crates/desk-ui/src/window.rs:6070
 msgid "Use as _Sender Field"
-msgstr "Usar como campo del _remitente"
+msgstr "_Usar como campo del remitente"
 
 #: crates/desk-ui/src/window.rs:6075
 msgid "Fill With _My Card"
@@ -9389,7 +9389,7 @@ msgstr "_Colores…"
 #: crates/desk-ui/src/window.rs:6173 crates/desk-ui/src/window/header.rs:499
 #: crates/desk-ui/src/window/slides.rs:311
 msgid "Special _Characters…"
-msgstr "_Caracteres especiales…"
+msgstr "Ca_racteres especiales…"
 
 #: crates/desk-ui/src/window.rs:6193
 msgid "P_honetic Guide Text…"
@@ -9473,7 +9473,7 @@ msgstr "Lectura"
 
 #: crates/desk-ui/src/window/header.rs:188
 msgid "_Open…"
-msgstr "_Abrir…"
+msgstr "A_brir…"
 
 #: crates/desk-ui/src/window/header.rs:189
 msgid "Open _Recent"
@@ -9521,15 +9521,15 @@ msgstr "Cambiar _contraseña…"
 
 #: crates/desk-ui/src/window/header.rs:220
 msgid "_Lock Document"
-msgstr "_Bloquear documento"
+msgstr "B_loquear documento"
 
 #: crates/desk-ui/src/window/header.rs:222
 msgid "_Language and Region…"
-msgstr "_Idioma y región…"
+msgstr "Idi_oma y región…"
 
 #: crates/desk-ui/src/window/header.rs:227
 msgid "Convert to Page _Layout…"
-msgstr "Convertir en _diseño de página…"
+msgstr "C_onvertir en diseño de página…"
 
 #: crates/desk-ui/src/window/header.rs:233
 msgid "Reduce File _Size…"
@@ -9565,15 +9565,15 @@ msgstr "_Final"
 
 #: crates/desk-ui/src/window/header.rs:339
 msgid "Page _Thumbnails"
-msgstr "_Miniaturas de las páginas"
+msgstr "Miniaturas _de las páginas"
 
 #: crates/desk-ui/src/window/header.rs:340
 msgid "Table of C_ontents"
-msgstr "Í_ndice"
+msgstr "Índi_ce"
 
 #: crates/desk-ui/src/window/header.rs:341
 msgid "_Styles"
-msgstr "_Estilos"
+msgstr "Es_tilos"
 
 #: crates/desk-ui/src/window/header.rs:346
 #: crates/desk-ui/src/window/slides.rs:260
@@ -9583,20 +9583,20 @@ msgstr "_Regla"
 #: crates/desk-ui/src/window/header.rs:348
 #: crates/desk-ui/src/window/slides.rs:261
 msgid "_Invisibles"
-msgstr "_Invisibles"
+msgstr "Invisi_bles"
 
 #: crates/desk-ui/src/window/header.rs:351
 msgid "Edit Page _Templates"
-msgstr "Editar _plantillas de página"
+msgstr "Editar plantillas _de página"
 
 #: crates/desk-ui/src/window/header.rs:355
 #: crates/desk-ui/src/window/slides.rs:263
 msgid "Document _Warnings"
-msgstr "_Advertencias del documento"
+msgstr "Adv_ertencias del documento"
 
 #: crates/desk-ui/src/window/header.rs:364
 msgid "_Author Color"
-msgstr "_Color del autor"
+msgstr "Color del a_utor"
 
 #: crates/desk-ui/src/window/header.rs:367
 msgid "Change _Markup"
@@ -9604,11 +9604,11 @@ msgstr "_Marcas de cambios"
 
 #: crates/desk-ui/src/window/header.rs:369
 msgid "As _Outline"
-msgstr "Como _esquema"
+msgstr "_Como esquema"
 
 #: crates/desk-ui/src/window/header.rs:371
 msgid "Scr_een View"
-msgstr "Vista de _pantalla"
+msgstr "_Vista de pantalla"
 
 #: crates/desk-ui/src/window/header.rs:373
 msgid "_Auto"
@@ -9641,12 +9641,12 @@ msgstr "Azul grisáceo"
 #: crates/desk-ui/src/window/header.rs:425
 #: crates/desk-ui/src/window/header.rs:508
 msgid "3D _Object…"
-msgstr "_Objeto 3D…"
+msgstr "Objeto _3D…"
 
 #: crates/desk-ui/src/window/header.rs:427
 #: crates/desk-ui/src/window/header.rs:509
 msgid "Record _Audio…"
-msgstr "Grabar _audio…"
+msgstr "Gra_bar audio…"
 
 #: crates/desk-ui/src/window/header.rs:429
 #: crates/desk-ui/src/window/header.rs:512
@@ -9667,7 +9667,7 @@ msgstr "Salto de _diseño"
 
 #: crates/desk-ui/src/window/header.rs:446
 msgid "_Auto Page Numbers…"
-msgstr "Números de página _automáticos…"
+msgstr "Números _de página automáticos…"
 
 #: crates/desk-ui/src/window/header.rs:449
 msgid "Page _Number"
@@ -9693,7 +9693,7 @@ msgstr "Campo de _combinación"
 
 #: crates/desk-ui/src/window/header.rs:459
 msgid "_Break"
-msgstr "_Salto"
+msgstr "S_alto"
 
 #: crates/desk-ui/src/window/header.rs:460
 #: crates/desk-ui/src/window/slides.rs:306
@@ -9702,15 +9702,15 @@ msgstr "Ca_mpo"
 
 #: crates/desk-ui/src/window/header.rs:463
 msgid "Foot_note"
-msgstr "_Nota al pie"
+msgstr "No_ta al pie"
 
 #: crates/desk-ui/src/window/header.rs:464
 msgid "Ne_xt Note"
-msgstr "Nota _siguiente"
+msgstr "_Nota siguiente"
 
 #: crates/desk-ui/src/window/header.rs:465
 msgid "Pre_vious Note"
-msgstr "Nota _anterior"
+msgstr "N_ota anterior"
 
 #: crates/desk-ui/src/window/header.rs:477
 msgid "_Document"
@@ -9722,11 +9722,11 @@ msgstr "_Sección"
 
 #: crates/desk-ui/src/window/header.rs:479
 msgid "To _Next Occurrence"
-msgstr "Hasta la _siguiente aparición"
+msgstr "_Hasta la siguiente aparición"
 
 #: crates/desk-ui/src/window/header.rs:483
 msgid "_Table of Contents"
-msgstr "Í_ndice"
+msgstr "Índ_ice"
 
 #: crates/desk-ui/src/window/header.rs:485
 msgid "Update Table of C_ontents"
@@ -9734,7 +9734,7 @@ msgstr "Actuali_zar el índice"
 
 #: crates/desk-ui/src/window/header.rs:488
 msgid "_Bookmark"
-msgstr "_Marcador"
+msgstr "M_arcador"
 
 #: crates/desk-ui/src/window/header.rs:492
 msgid "Manage Bookmark _Suggestions"
@@ -9748,16 +9748,16 @@ msgstr "_Hipervínculo"
 #: crates/desk-ui/src/window/header.rs:503
 #: crates/desk-ui/src/window/slides.rs:315
 msgid "Add _Linked Text Box"
-msgstr "Añadir cuadro de texto _enlazado"
+msgstr "Añadir cuadro _de texto enlazado"
 
 #: crates/desk-ui/src/window/header.rs:506
 #: crates/desk-ui/src/window/slides.rs:318
 msgid "C_hoose…"
-msgstr "E_legir…"
+msgstr "_Elegir…"
 
 #: crates/desk-ui/src/window/header.rs:515
 msgid "_Equation…"
-msgstr "_Ecuación…"
+msgstr "Ec_uación…"
 
 #: crates/desk-ui/src/window/header.rs:552
 msgid "Choose _File…"
@@ -9813,7 +9813,7 @@ msgstr "Traer al _frente"
 
 #: crates/desk-ui/src/window/objects.rs:558
 msgid "Bring _Forward"
-msgstr "Traer _adelante"
+msgstr "Traer adela_nte"
 
 #: crates/desk-ui/src/window/objects.rs:559
 msgid "Send _Backward"
@@ -9821,7 +9821,7 @@ msgstr "Enviar a_trás"
 
 #: crates/desk-ui/src/window/objects.rs:560
 msgid "Send to Bac_k"
-msgstr "Enviar al fon_do"
+msgstr "Enviar _al fondo"
 
 #: crates/desk-ui/src/window/objects.rs:563
 msgid "_Left"
@@ -9857,11 +9857,11 @@ msgstr "_Verticalmente"
 
 #: crates/desk-ui/src/window/objects.rs:582
 msgid "_Align Objects"
-msgstr "_Alinear objetos"
+msgstr "A_linear objetos"
 
 #: crates/desk-ui/src/window/objects.rs:583
 msgid "_Distribute Objects"
-msgstr "_Distribuir objetos"
+msgstr "Distribuir ob_jetos"
 
 #: crates/desk-ui/src/window/objects.rs:584
 msgid "Flip _Horizontally"
@@ -9881,7 +9881,7 @@ msgstr "Suavi_zar trazado"
 
 #: crates/desk-ui/src/window/objects.rs:589
 msgid "Sha_rpen Path"
-msgstr "Afi_lar trazado"
+msgstr "Afila_r trazado"
 
 #: crates/desk-ui/src/window/objects.rs:591
 msgid "_Reset Text and Object Handles"
@@ -9889,7 +9889,7 @@ msgstr "_Restablecer el texto y los tiradores del objeto"
 
 #: crates/desk-ui/src/window/objects.rs:602
 msgid "Mask with S_hape"
-msgstr "Máscara con _forma"
+msgstr "Máscara _con forma"
 
 #: crates/desk-ui/src/window/objects.rs:608
 msgid "Unite Shapes"
@@ -9985,7 +9985,7 @@ msgstr "Diapositiva en _blanco"
 
 #: crates/desk-ui/src/window/slides.rs:211
 msgid "Play from _Start"
-msgstr "Reproducir desde el _principio"
+msgstr "Reproducir _desde el principio"
 
 #: crates/desk-ui/src/window/slides.rs:213
 msgid "Play from _This Slide"
@@ -9993,7 +9993,7 @@ msgstr "Reproducir desde _esta diapositiva"
 
 #: crates/desk-ui/src/window/slides.rs:218
 msgid "_Rehearse Slideshow"
-msgstr "_Ensayar la presentación"
+msgstr "Ensayar _la presentación"
 
 #: crates/desk-ui/src/window/slides.rs:219
 msgid "Re_cord Slideshow…"
@@ -10017,15 +10017,15 @@ msgstr "_Navegador"
 
 #: crates/desk-ui/src/window/slides.rs:251
 msgid "_Outline"
-msgstr "_Esquema"
+msgstr "E_squema"
 
 #: crates/desk-ui/src/window/slides.rs:252
 msgid "_Master Slides"
-msgstr "Diapositivas _maestras"
+msgstr "_Diapositivas maestras"
 
 #: crates/desk-ui/src/window/slides.rs:257
 msgid "Light _Table"
-msgstr "_Mesa de luz"
+msgstr "Mesa de l_uz"
 
 #: crates/desk-ui/src/window/slides.rs:258
 msgid "Presenter _Notes"

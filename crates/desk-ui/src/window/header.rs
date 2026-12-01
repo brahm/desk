@@ -305,7 +305,8 @@ pub(super) fn fill_recent(menu: &gio::Menu) {
         .collect();
     items.sort_by_key(|item| std::cmp::Reverse(item.modified().to_unix()));
     for item in items.into_iter().take(RECENT) {
-        let entry = gio::MenuItem::new(Some(&item.display_name()), None);
+        // Underscores would be mnemonics.
+        let entry = gio::MenuItem::new(Some(&item.display_name().replace('_', "__")), None);
         entry.set_action_and_target_value(
             Some("app.open-recent"),
             Some(&item.uri().as_str().to_variant()),
