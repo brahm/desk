@@ -8953,9 +8953,7 @@ msgstr "Não é possível mesclar"
 
 #: crates/desk-ui/src/window.rs:3497
 msgid "Some content is hidden in Screen View"
-msgstr ""
-"Parte do conteúdo fica oculta na Visualização de TelaParte do conteúdo, como "
-"cabeçalhos e rodapés, fica oculta na Visualização de Tela"
+msgstr "Parte do conteúdo fica oculta na Visualização de Tela"
 
 #: crates/desk-ui/src/window.rs:3499
 msgid "Screen View is on"

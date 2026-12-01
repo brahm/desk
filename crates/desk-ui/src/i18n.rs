@@ -286,6 +286,17 @@ mod tests {
     }
 
     #[test]
+    fn gnm_09_spanish_is_built_in() {
+        let catalog = choose(&["es_MX.UTF-8", "es_MX", "es", "C"]).expect("es");
+        assert_eq!(catalog.language, "es");
+        assert_eq!(lookup(Some(catalog), "_Save").unwrap()[0], "_Guardar");
+        let words = lookup(Some(catalog), "{n} word").unwrap();
+        assert_eq!(words[catalog.plural.form(1)], "{n} palabra");
+        assert_eq!(words[catalog.plural.form(0)], "{n} palabras");
+        assert_eq!(words[catalog.plural.form(2)], "{n} palabras");
+    }
+
+    #[test]
     fn gnm_09_plural_rules_of_gettext_are_worked_out() {
         let english = Plural {
             rule: "n != 1",

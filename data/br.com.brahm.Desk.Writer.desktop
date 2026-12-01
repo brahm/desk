@@ -2,8 +2,10 @@
 Type=Application
 Name=Desk Writer
 GenericName=Word Processor
+GenericName[es]=Procesador de textos
 GenericName[pt_BR]=Processador de texto
 Comment=Write letters, reports and documents laid out as in Pages
+Comment[es]=Escriba cartas, informes y documentos con el diseño de Pages
 Comment[pt_BR]=Escreva cartas, relatórios e documentos com a diagramação do Pages
 Icon=br.com.brahm.Desk.Writer
 Exec=desk-writer %F
@@ -12,5 +14,6 @@ StartupNotify=true
 DBusActivatable=false
 Categories=Office;WordProcessor;GTK;
 Keywords=document;text;writer;word;pages;odt;
+Keywords[es]=documento;texto;procesador;editor;word;palabra;pages;odt;
 Keywords[pt_BR]=documento;texto;editor;palavra;pages;odt;
 MimeType=application/vnd.oasis.opendocument.text;application/vnd.oasis.opendocument.text-template;application/vnd.apple.pages;application/x-iwork-pages-sffpages;application/vnd.openxmlformats-officedocument.wordprocessingml.document;

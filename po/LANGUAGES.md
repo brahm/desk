@@ -6,10 +6,9 @@ SPDX-License-Identifier: GPL-3.0-or-later
 # Languages
 
 Desk will be translated into every language that GNOME supports and
-that has a spelling dictionary Desk can use. Until then the interface
-stays in English and Brazilian Portuguese: each app is translated into
-the other languages only when it has all of its features, first Writer,
-then Tables and Slides.
+that has a spelling dictionary Desk can use. Desk Writer is translated
+into them in its last phase, W6 (D-034); Desk Tables and Desk Slides
+follow when they have all of their features.
 
 ## Which languages GNOME supports
 
@@ -100,3 +99,16 @@ language of `po/LINGUAS`. The guide of Desk Writer, in Mallard in
 extracts its strings with `itstool` into `help/desk-help.pot` and merges
 them into `help/<code>/<code>.po`. The labels of the interface that the
 guide names, in `<gui>`, take the words of the interface catalog.
+
+## Translations to review
+
+Following D-034, Claude translates the interface and the guide into
+each language above, one language at a time, and each catalog asks
+native speakers, in its header, to review it. The languages go most
+spoken first; a language leaves this list once a native speaker has
+read it through. Brazilian Portuguese was translated by the owner and
+is not on it.
+
+| Code | Language | Interface | Guide |
+|---|---|---|---|
+| `es` | Spanish | yes | yes |
