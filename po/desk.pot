@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Desk\n"
 "Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
-"POT-Creation-Date: 2026-12-01 00:10+0000\n"
+"POT-Creation-Date: 2026-12-01 00:19+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,7 +18,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 
-#: crates/desk-ui/src/access.rs:38 crates/desk-ui/src/inspector.rs:74
+#: crates/desk-ui/src/access.rs:38 crates/desk-ui/src/inspector.rs:78
+msgctxt "inspector title"
+msgid "Group"
+msgstr ""
+
+#: crates/desk-ui/src/access.rs:41 crates/desk-ui/src/inspector.rs:74
 #: crates/desk-ui/src/objects_pane.rs:307
 #: crates/desk-ui/src/tables/header.rs:57
 #: crates/desk-ui/src/window/header.rs:92
@@ -1166,7 +1171,8 @@ msgstr ""
 #: crates/desk-ui/src/comments_page.rs:403
 #: crates/desk-ui/src/comments_page.rs:479
 #: crates/desk-ui/src/document_controls.rs:137
-#: crates/desk-ui/src/table_pane.rs:330 crates/desk-ui/src/tables/header.rs:62
+#: crates/desk-ui/src/editing/speech.rs:26 crates/desk-ui/src/table_pane.rs:330
+#: crates/desk-ui/src/tables/header.rs:62
 #: crates/desk-ui/src/window/header.rs:105
 msgid "Comment"
 msgstr ""
@@ -2005,32 +2011,54 @@ msgstr ""
 msgid "Comment by %s"
 msgstr ""
 
-#: crates/desk-ui/src/editing/speech.rs:33
+#: crates/desk-ui/src/editing/speech.rs:35
 #, c-format
-msgid "%d replies"
-msgstr ""
+msgid "%d reply"
+msgid_plural "%d replies"
+msgstr[0] ""
+msgstr[1] ""
 
-#: crates/desk-ui/src/editing/speech.rs:39
-#, c-format
-msgid "Inserted by %s"
-msgstr ""
-
-#: crates/desk-ui/src/editing/speech.rs:40
-#, c-format
-msgid "Deleted by %s"
-msgstr ""
-
-#: crates/desk-ui/src/editing/speech.rs:41
-#, c-format
-msgid "Formatted by %s"
+#: crates/desk-ui/src/editing/speech.rs:42
+msgid "Inserted"
 msgstr ""
 
 #: crates/desk-ui/src/editing/speech.rs:42
 #, c-format
-msgid "Moved by %s"
+msgid "Inserted by %s"
 msgstr ""
 
 #: crates/desk-ui/src/editing/speech.rs:43
+msgid "Deleted"
+msgstr ""
+
+#: crates/desk-ui/src/editing/speech.rs:43
+#, c-format
+msgid "Deleted by %s"
+msgstr ""
+
+#: crates/desk-ui/src/editing/speech.rs:44
+msgid "Formatted"
+msgstr ""
+
+#: crates/desk-ui/src/editing/speech.rs:44
+#, c-format
+msgid "Formatted by %s"
+msgstr ""
+
+#: crates/desk-ui/src/editing/speech.rs:45
+msgid "Moved"
+msgstr ""
+
+#: crates/desk-ui/src/editing/speech.rs:45
+#, c-format
+msgid "Moved by %s"
+msgstr ""
+
+#: crates/desk-ui/src/editing/speech.rs:46
+msgid "Cell changed"
+msgstr ""
+
+#: crates/desk-ui/src/editing/speech.rs:46
 #, c-format
 msgid "Cell changed by %s"
 msgstr ""
@@ -2072,7 +2100,7 @@ msgstr ""
 msgid "%d series"
 msgstr ""
 
-#: crates/desk-ui/src/editing/tables.rs:719
+#: crates/desk-ui/src/editing/tables.rs:722
 #, c-format
 msgid "%d objects selected"
 msgstr ""
@@ -3591,11 +3619,6 @@ msgstr ""
 
 #: crates/desk-ui/src/inspector.rs:76 crates/desk-ui/src/media.rs:229
 msgid "Sound"
-msgstr ""
-
-#: crates/desk-ui/src/inspector.rs:78
-msgctxt "inspector title"
-msgid "Group"
 msgstr ""
 
 #: crates/desk-ui/src/inspector.rs:84 crates/desk-ui/src/model_pane.rs:39

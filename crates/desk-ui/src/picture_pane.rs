@@ -231,7 +231,12 @@ impl PictureGroup {
             let text = row.text();
             let text = text.trim();
             let new = (!text.is_empty()).then(|| Arc::<str>::from(text));
-            let old = editor.object_info().map(|i| i.object.picture.description);
+            // Only a picture takes the description of this row: the
+            // selection may have moved on before the row lost the focus.
+            let old = editor
+                .object_info()
+                .filter(|i| matches!(i.object.kind, desk_model::ObjectKind::Image(_)))
+                .map(|i| i.object.picture.description);
             if old.is_some_and(|old| old != new) {
                 editor.set_object("Description", move |object| {
                     object.picture.description = new;

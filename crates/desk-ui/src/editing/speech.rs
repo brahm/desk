@@ -9,7 +9,7 @@ use desk_model::{ChangeKind, Document, NodeId};
 use gtk::prelude::*;
 
 use super::TextEditor;
-use crate::i18n::tr;
+use crate::i18n::{n_, tr, trn};
 
 /// The comment and the changes at the cursor, which were told last.
 pub(super) type Spoken = (Option<NodeId>, Vec<NodeId>);
@@ -23,28 +23,42 @@ pub(crate) fn review_speech(
 ) -> String {
     let mut parts = Vec::new();
     if let Some(comment) = comment.and_then(|id| document.comments().get(id)) {
-        let mut said = tr("Comment by %s").replace("%s", &comment.author);
+        let mut said = by(&comment.author, n_("Comment"), n_("Comment by %s"));
         if !comment.text.trim().is_empty() {
             said.push_str(": ");
             said.push_str(comment.text.trim());
         }
         if !comment.replies.is_empty() {
             said.push_str(", ");
-            said.push_str(&tr("%d replies").replace("%d", &comment.replies.len().to_string()));
+            let replies = comment.replies.len();
+            said.push_str(
+                &trn("%d reply", "%d replies", replies as u64).replace("%d", &replies.to_string()),
+            );
         }
         parts.push(said);
     }
     for change in changes.iter().filter_map(|id| document.changes().get(*id)) {
-        let kind = match change.kind {
-            ChangeKind::Insertion => tr("Inserted by %s"),
-            ChangeKind::Deletion => tr("Deleted by %s"),
-            ChangeKind::Format => tr("Formatted by %s"),
-            ChangeKind::Placement => tr("Moved by %s"),
-            ChangeKind::Cell => tr("Cell changed by %s"),
+        let (alone, with_author) = match change.kind {
+            ChangeKind::Insertion => (n_("Inserted"), n_("Inserted by %s")),
+            ChangeKind::Deletion => (n_("Deleted"), n_("Deleted by %s")),
+            ChangeKind::Format => (n_("Formatted"), n_("Formatted by %s")),
+            ChangeKind::Placement => (n_("Moved"), n_("Moved by %s")),
+            ChangeKind::Cell => (n_("Cell changed"), n_("Cell changed by %s")),
         };
-        parts.push(kind.replace("%s", &change.author));
+        parts.push(by(&change.author, alone, with_author));
     }
     parts.join(". ")
+}
+
+/// A mark said with its author, or without one when it has none, as in a
+/// file whose author was left out.
+fn by(author: &str, alone: &str, with_author: &str) -> String {
+    let author = author.trim();
+    if author.is_empty() {
+        tr(alone)
+    } else {
+        tr(with_author).replace("%s", author)
+    }
 }
 
 impl TextEditor {
@@ -52,6 +66,9 @@ impl TextEditor {
     /// cursor has come into, once each time it comes into them (W163).
     pub(super) fn speak_review_marks(&self) {
         if self.has_selected_objects() {
+            // Coming back into the same comment after an object is said
+            // again.
+            self.state.borrow_mut().spoken = Spoken::default();
             return;
         }
         let comment = self.comment_at_cursor();
@@ -109,5 +126,43 @@ mod tests {
         let said = review_speech(&document, comment, &[]);
         assert_eq!(said, "Comment by Ana: Check this");
         assert_eq!(review_speech(&document, None, &[]), "");
+    }
+
+    #[test]
+    fn w163_one_reply_and_no_author_are_said_as_they_are() {
+        let mut editor = Editor::new(Document::new_word_processing());
+        let start = editor.document().start();
+        editor
+            .edit("Typing", |edit| {
+                edit.insert_text(start, "one two").map(|_| ())
+            })
+            .unwrap();
+        let at = |offset| Position::new(start.paragraph, offset);
+        editor
+            .edit("Comment", |edit| {
+                edit.add_comment(
+                    at(0),
+                    at(3),
+                    desk_model::Comment {
+                        id: NodeId::new(1).unwrap(),
+                        author: "".into(),
+                        date: None,
+                        text: "Check this".into(),
+                        replies: std::sync::Arc::new([desk_model::Reply {
+                            author: "Bo".into(),
+                            date: None,
+                            text: "Done".into(),
+                        }]),
+                    },
+                )
+                .map(|_| ())
+            })
+            .unwrap();
+        let document = editor.document().clone();
+        let comment = document.comments().iter().next().map(|c| c.id);
+        assert_eq!(
+            review_speech(&document, comment, &[]),
+            "Comment: Check this, 1 reply"
+        );
     }
 }

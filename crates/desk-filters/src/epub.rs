@@ -486,7 +486,7 @@ impl<'a> Book<'a> {
     /// or as the caller draws it.
     fn object_picture(&mut self, id: NodeId) -> Option<String> {
         let object = self.document.objects().get(id)?;
-        let plain = object.picture == desk_model::PictureSettings::default()
+        let plain = object.picture.is_plain()
             && object.style.stroke.is_none()
             && object.style.shadow.is_none()
             && object.style.frame.is_none()

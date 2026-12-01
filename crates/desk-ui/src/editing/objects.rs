@@ -2641,7 +2641,7 @@ pub(super) fn refresh_contour(object: &mut Object, before: &Object) {
         return;
     }
     let changed = object.kind != before.kind
-        || object.picture != before.picture
+        || !object.picture.looks_like(&before.picture)
         || object.wrap_threshold != before.wrap_threshold
         || object.frame.width != before.frame.width
         || object.frame.height != before.frame.height;

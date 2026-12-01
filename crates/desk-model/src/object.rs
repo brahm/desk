@@ -175,6 +175,27 @@ pub struct PictureSettings {
     pub description: Option<Arc<str>>,
 }
 
+impl PictureSettings {
+    /// Whether the picture shows the same as `other`: the description
+    /// says what it shows and changes nothing of how it is drawn.
+    pub fn looks_like(&self, other: &Self) -> bool {
+        let (a, b) = (self.clone(), other.clone());
+        Self {
+            description: None,
+            ..a
+        } == Self {
+            description: None,
+            ..b
+        }
+    }
+
+    /// Whether the picture shows as it is, with nothing masked, taken out
+    /// or adjusted.
+    pub fn is_plain(&self) -> bool {
+        self.looks_like(&Self::default())
+    }
+}
+
 /// The parts of the outline that text wraps tightly around, apart from the
 /// first, each a closed polygon (B-047).
 pub type ContourParts = Arc<[Arc<[(i32, i32)]>]>;

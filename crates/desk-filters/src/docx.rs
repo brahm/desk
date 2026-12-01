@@ -528,7 +528,7 @@ impl<'a> Exporter<'a> {
     /// The picture of an object, as it is when Word can show it so, or
     /// as the caller draws it.
     fn object_media(&mut self, object: &desk_model::Object) -> Option<usize> {
-        let plain = object.picture == desk_model::PictureSettings::default()
+        let plain = object.picture.is_plain()
             && object.style.stroke.is_none()
             && object.style.shadow.is_none()
             && object.style.frame.is_none()

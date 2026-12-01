@@ -710,9 +710,12 @@ impl TextEditor {
                 .join(", ")
         } else if let Some(&first) = self.selected_objects().first() {
             // Another object: what it is and what it shows (W163).
-            let document = self.document();
+            // The objects selected are those of the story being edited.
             let count = self.selected_objects().len();
-            let spoken = crate::access::spoken_object(&document, first);
+            let spoken = {
+                let state = self.state.borrow();
+                crate::access::spoken_object(state.editor.document(), first)
+            };
             if count > 1 {
                 format!(
                     "{spoken} ({})",

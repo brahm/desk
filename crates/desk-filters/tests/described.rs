@@ -76,9 +76,26 @@ fn w163_a_picture_keeps_its_description_in_odt() {
 
 #[test]
 fn w163_a_picture_keeps_its_description_in_word() {
-    let bytes = write_docx(&document(), &DocxExtras::default()).unwrap();
+    // A caller that draws pictures again, as the app does for those it
+    // changes.
+    let drawn = |_| Some(b"drawn again".to_vec());
+    let extras = DocxExtras {
+        picture: &drawn,
+        ..DocxExtras::default()
+    };
+    let bytes = write_docx(&document(), &extras).unwrap();
     let read = read_docx(&bytes).unwrap();
     assert_eq!(described(&read).as_deref(), Some(SAID));
+    // The description changes nothing of the picture: Word gets the
+    // file as it is, not one drawn again.
+    let mut zip = zip::ZipArchive::new(Cursor::new(&bytes)).unwrap();
+    let kept = (0..zip.len()).any(|i| {
+        let mut file = zip.by_index(i).unwrap();
+        let mut data = Vec::new();
+        file.read_to_end(&mut data).unwrap();
+        data == pixel_png()
+    });
+    assert!(kept);
 }
 
 #[test]

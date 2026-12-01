@@ -34,6 +34,9 @@ pub(crate) fn find_object(
 /// readers say it.
 pub(crate) fn object_kind_name(kind: Option<&desk_model::ObjectKind>) -> String {
     use desk_model::ObjectKind;
+    if let Some(ObjectKind::Group(_)) = kind {
+        return crate::i18n::trc("inspector title", "Group");
+    }
     crate::i18n::tr(match kind {
         Some(ObjectKind::TextBox(_)) => "Text Box",
         Some(ObjectKind::Image(_)) => "Image",
