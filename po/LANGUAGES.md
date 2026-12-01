@@ -117,6 +117,7 @@ is not on it.
 | `fr` | French | yes | yes |
 | `hi` | Hindi | yes | yes |
 | `id` | Indonesian | yes | yes |
+| `it` | Italian | yes | yes |
 | `ko` | Korean | yes | yes |
 | `pt` | Portuguese (Portugal) | yes | yes |
 | `ru` | Russian | yes | yes |
