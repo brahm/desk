@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Desk\n"
 "Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
-"POT-Creation-Date: 2026-12-01 17:37+0000\n"
+"POT-Creation-Date: 2026-12-01 17:46+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -636,7 +636,8 @@ msgstr ""
 msgid "Chart Type"
 msgstr ""
 
-#: crates/desk-ui/src/chart_pane.rs:326 crates/desk-ui/src/window/tables.rs:194
+#: crates/desk-ui/src/chart_pane.rs:326 crates/desk-ui/src/undo_names.rs:246
+#: crates/desk-ui/src/window/tables.rs:194
 msgid "3D"
 msgstr ""
 
@@ -993,7 +994,7 @@ msgstr ""
 msgid "Series"
 msgstr ""
 
-#: crates/desk-ui/src/chart_pane.rs:561
+#: crates/desk-ui/src/chart_pane.rs:561 crates/desk-ui/src/undo_names.rs:263
 msgid "Label Position"
 msgstr ""
 
@@ -2414,7 +2415,7 @@ msgid "Insert Equation"
 msgstr ""
 
 #: crates/desk-ui/src/equation_editor.rs:67
-#: crates/desk-ui/src/formatting.rs:482
+#: crates/desk-ui/src/formatting.rs:482 crates/desk-ui/src/undo_names.rs:256
 msgid "Edit Equation"
 msgstr ""
 
@@ -2600,6 +2601,7 @@ msgid "Stretch"
 msgstr ""
 
 #: crates/desk-ui/src/fill_rows.rs:38 crates/desk-ui/src/objects_pane.rs:246
+#: crates/desk-ui/src/undo_names.rs:269
 msgid "Original Size"
 msgstr ""
 
@@ -3312,7 +3314,7 @@ msgstr ""
 msgid "Left and right pages swap their margins, as in a book"
 msgstr ""
 
-#: crates/desk-ui/src/formatting.rs:304
+#: crates/desk-ui/src/formatting.rs:304 crates/desk-ui/src/undo_names.rs:255
 msgid "Document Body"
 msgstr ""
 
@@ -3555,7 +3557,7 @@ msgstr ""
 msgid "Bottom"
 msgstr ""
 
-#: crates/desk-ui/src/graphic_pane.rs:158
+#: crates/desk-ui/src/graphic_pane.rs:158 crates/desk-ui/src/undo_names.rs:276
 msgid "Title Position"
 msgstr ""
 
@@ -4442,7 +4444,7 @@ msgstr ""
 msgid "Indent Level"
 msgstr ""
 
-#: crates/desk-ui/src/lists_pane.rs:233
+#: crates/desk-ui/src/lists_pane.rs:233 crates/desk-ui/src/undo_names.rs:248
 msgid "Bullet"
 msgstr ""
 
@@ -4450,7 +4452,7 @@ msgstr ""
 msgid "Choose the Picture of the Bullets"
 msgstr ""
 
-#: crates/desk-ui/src/lists_pane.rs:246
+#: crates/desk-ui/src/lists_pane.rs:246 crates/desk-ui/src/undo_names.rs:267
 msgid "Number Format"
 msgstr ""
 
@@ -4474,7 +4476,7 @@ msgstr ""
 msgid "Scale with Text"
 msgstr ""
 
-#: crates/desk-ui/src/lists_pane.rs:265
+#: crates/desk-ui/src/lists_pane.rs:265 crates/desk-ui/src/undo_names.rs:247
 msgid "Align"
 msgstr ""
 
@@ -4482,7 +4484,7 @@ msgstr ""
 msgid "Points above the baseline"
 msgstr ""
 
-#: crates/desk-ui/src/lists_pane.rs:268
+#: crates/desk-ui/src/lists_pane.rs:268 crates/desk-ui/src/undo_names.rs:262
 msgid "Label Color"
 msgstr ""
 
@@ -5002,7 +5004,7 @@ msgstr ""
 msgid "Constrain Proportions"
 msgstr ""
 
-#: crates/desk-ui/src/objects_pane.rs:210
+#: crates/desk-ui/src/objects_pane.rs:210 crates/desk-ui/src/undo_names.rs:274
 msgid "Rotate"
 msgstr ""
 
@@ -5887,7 +5889,7 @@ msgid "Tab Stops"
 msgstr ""
 
 #: crates/desk-ui/src/ruler.rs:536 crates/desk-ui/src/ruler.rs:552
-#: crates/desk-ui/src/ruler.rs:618
+#: crates/desk-ui/src/ruler.rs:618 crates/desk-ui/src/undo_names.rs:260
 msgid "Indent"
 msgstr ""
 
@@ -6701,11 +6703,11 @@ msgstr ""
 msgid "Send to back"
 msgstr ""
 
-#: crates/desk-ui/src/shortcuts.rs:129
+#: crates/desk-ui/src/shortcuts.rs:129 crates/desk-ui/src/undo_names.rs:258
 msgid "Group"
 msgstr ""
 
-#: crates/desk-ui/src/shortcuts.rs:130
+#: crates/desk-ui/src/shortcuts.rs:130 crates/desk-ui/src/undo_names.rs:277
 msgid "Ungroup"
 msgstr ""
 
@@ -7319,7 +7321,7 @@ msgstr ""
 msgid "Highlight When"
 msgstr ""
 
-#: crates/desk-ui/src/table_pane.rs:351
+#: crates/desk-ui/src/table_pane.rs:351 crates/desk-ui/src/undo_names.rs:249
 msgid "Conditional Highlighting"
 msgstr ""
 
@@ -7635,11 +7637,11 @@ msgstr ""
 msgid "_New Window"
 msgstr ""
 
-#: crates/desk-ui/src/tables/header.rs:152 crates/desk-ui/src/undo_names.rs:290
+#: crates/desk-ui/src/tables/header.rs:152 crates/desk-ui/src/undo_names.rs:324
 msgid "_Undo"
 msgstr ""
 
-#: crates/desk-ui/src/tables/header.rs:153 crates/desk-ui/src/undo_names.rs:299
+#: crates/desk-ui/src/tables/header.rs:153 crates/desk-ui/src/undo_names.rs:333
 msgid "_Redo"
 msgstr ""
 
@@ -8611,15 +8613,87 @@ msgstr ""
 msgid "Wrap Text"
 msgstr ""
 
+#: crates/desk-ui/src/undo_names.rs:250
+msgid "Convert to Page Layout"
+msgstr ""
+
+#: crates/desk-ui/src/undo_names.rs:251
+msgid "Copy Pages"
+msgstr ""
+
+#: crates/desk-ui/src/undo_names.rs:252
+msgid "Copy Sections"
+msgstr ""
+
+#: crates/desk-ui/src/undo_names.rs:253
+msgid "Define Default Style"
+msgstr ""
+
+#: crates/desk-ui/src/undo_names.rs:254
+msgid "Delete Page"
+msgstr ""
+
+#: crates/desk-ui/src/undo_names.rs:257
+msgid "Edit Points"
+msgstr ""
+
+#: crates/desk-ui/src/undo_names.rs:259
+msgid "Image Bullet"
+msgstr ""
+
+#: crates/desk-ui/src/undo_names.rs:261
+msgid "Insert Page"
+msgstr ""
+
+#: crates/desk-ui/src/undo_names.rs:264
+msgid "Label Size"
+msgstr ""
+
+#: crates/desk-ui/src/undo_names.rs:265
+msgid "Move Pages"
+msgstr ""
+
+#: crates/desk-ui/src/undo_names.rs:266
+msgid "Move Sections"
+msgstr ""
+
+#: crates/desk-ui/src/undo_names.rs:268
+msgid "Object Style"
+msgstr ""
+
+#: crates/desk-ui/src/undo_names.rs:270
+msgid "Paste Pages"
+msgstr ""
+
+#: crates/desk-ui/src/undo_names.rs:271
+msgid "Paste Sections"
+msgstr ""
+
+#: crates/desk-ui/src/undo_names.rs:272
+msgid "Reapply Defaults"
+msgstr ""
+
+#: crates/desk-ui/src/undo_names.rs:273
+msgid "Reset Text and Object Handles"
+msgstr ""
+
+#: crates/desk-ui/src/undo_names.rs:275
+msgid "Text Direction"
+msgstr ""
+
+#: crates/desk-ui/src/undo_names.rs:278
+msgid "Update Style"
+msgstr ""
+
 #. Translators: {action} is the name of the change, with its first
 #. letter made small; write {Action} instead to keep its capital,
 #. as German nouns do.
-#: crates/desk-ui/src/undo_names.rs:289
+#: crates/desk-ui/src/undo_names.rs:323
 msgid "_Undo {action}"
 msgstr ""
 
 #. Translators: as for "_Undo {action}".
-#: crates/desk-ui/src/undo_names.rs:298
+#: crates/desk-ui/src/undo_names.rs:332
 msgid "_Redo {action}"
 msgstr ""
 

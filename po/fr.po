@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Desk\n"
 "Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
-"POT-Creation-Date: 2026-12-01 17:37+0000\n"
+"POT-Creation-Date: 2026-12-01 17:46+0000\n"
 "PO-Revision-Date: 2026-12-01 06:00+0000\n"
 "Last-Translator: Claude (machine translation, to be reviewed)\n"
 "Language-Team: French\n"
@@ -638,7 +638,8 @@ msgstr "Valeur (Y2)"
 msgid "Chart Type"
 msgstr "Type de graphique"
 
-#: crates/desk-ui/src/chart_pane.rs:326 crates/desk-ui/src/window/tables.rs:194
+#: crates/desk-ui/src/chart_pane.rs:326 crates/desk-ui/src/undo_names.rs:246
+#: crates/desk-ui/src/window/tables.rs:194
 msgid "3D"
 msgstr "3D"
 
@@ -995,7 +996,7 @@ msgstr "Lignes de référence"
 msgid "Series"
 msgstr "Séries"
 
-#: crates/desk-ui/src/chart_pane.rs:561
+#: crates/desk-ui/src/chart_pane.rs:561 crates/desk-ui/src/undo_names.rs:263
 msgid "Label Position"
 msgstr "Position des étiquettes"
 
@@ -2422,7 +2423,7 @@ msgid "Insert Equation"
 msgstr "Insérer une équation"
 
 #: crates/desk-ui/src/equation_editor.rs:67
-#: crates/desk-ui/src/formatting.rs:482
+#: crates/desk-ui/src/formatting.rs:482 crates/desk-ui/src/undo_names.rs:256
 msgid "Edit Equation"
 msgstr "Modifier l’équation"
 
@@ -2608,6 +2609,7 @@ msgid "Stretch"
 msgstr "Étirer"
 
 #: crates/desk-ui/src/fill_rows.rs:38 crates/desk-ui/src/objects_pane.rs:246
+#: crates/desk-ui/src/undo_names.rs:269
 msgid "Original Size"
 msgstr "Taille d’origine"
 
@@ -3327,7 +3329,7 @@ msgid "Left and right pages swap their margins, as in a book"
 msgstr ""
 "Les pages de gauche et de droite échangent leurs marges, comme dans un livre"
 
-#: crates/desk-ui/src/formatting.rs:304
+#: crates/desk-ui/src/formatting.rs:304 crates/desk-ui/src/undo_names.rs:255
 msgid "Document Body"
 msgstr "Corps du document"
 
@@ -3571,7 +3573,7 @@ msgstr "Opacité"
 msgid "Bottom"
 msgstr "Bas"
 
-#: crates/desk-ui/src/graphic_pane.rs:158
+#: crates/desk-ui/src/graphic_pane.rs:158 crates/desk-ui/src/undo_names.rs:276
 msgid "Title Position"
 msgstr "Position du titre"
 
@@ -4476,7 +4478,7 @@ msgstr "Liste"
 msgid "Indent Level"
 msgstr "Niveau de retrait"
 
-#: crates/desk-ui/src/lists_pane.rs:233
+#: crates/desk-ui/src/lists_pane.rs:233 crates/desk-ui/src/undo_names.rs:248
 msgid "Bullet"
 msgstr "Puce"
 
@@ -4484,7 +4486,7 @@ msgstr "Puce"
 msgid "Choose the Picture of the Bullets"
 msgstr "Choisir l’image des puces"
 
-#: crates/desk-ui/src/lists_pane.rs:246
+#: crates/desk-ui/src/lists_pane.rs:246 crates/desk-ui/src/undo_names.rs:267
 msgid "Number Format"
 msgstr "Format des numéros"
 
@@ -4508,7 +4510,7 @@ msgstr "Retrait du texte"
 msgid "Scale with Text"
 msgstr "Suivre la taille du texte"
 
-#: crates/desk-ui/src/lists_pane.rs:265
+#: crates/desk-ui/src/lists_pane.rs:265 crates/desk-ui/src/undo_names.rs:247
 msgid "Align"
 msgstr "Aligner"
 
@@ -4516,7 +4518,7 @@ msgstr "Aligner"
 msgid "Points above the baseline"
 msgstr "Points au-dessus de la ligne de base"
 
-#: crates/desk-ui/src/lists_pane.rs:268
+#: crates/desk-ui/src/lists_pane.rs:268 crates/desk-ui/src/undo_names.rs:262
 msgid "Label Color"
 msgstr "Couleur de la puce"
 
@@ -5040,7 +5042,7 @@ msgstr "Y de fin"
 msgid "Constrain Proportions"
 msgstr "Conserver les proportions"
 
-#: crates/desk-ui/src/objects_pane.rs:210
+#: crates/desk-ui/src/objects_pane.rs:210 crates/desk-ui/src/undo_names.rs:274
 msgid "Rotate"
 msgstr "Rotation"
 
@@ -5951,7 +5953,7 @@ msgid "Tab Stops"
 msgstr "Taquets de tabulation"
 
 #: crates/desk-ui/src/ruler.rs:536 crates/desk-ui/src/ruler.rs:552
-#: crates/desk-ui/src/ruler.rs:618
+#: crates/desk-ui/src/ruler.rs:618 crates/desk-ui/src/undo_names.rs:260
 msgid "Indent"
 msgstr "Retrait"
 
@@ -6767,11 +6769,11 @@ msgstr "Reculer"
 msgid "Send to back"
 msgstr "Mettre à l’arrière-plan"
 
-#: crates/desk-ui/src/shortcuts.rs:129
+#: crates/desk-ui/src/shortcuts.rs:129 crates/desk-ui/src/undo_names.rs:258
 msgid "Group"
 msgstr "Grouper"
 
-#: crates/desk-ui/src/shortcuts.rs:130
+#: crates/desk-ui/src/shortcuts.rs:130 crates/desk-ui/src/undo_names.rs:277
 msgid "Ungroup"
 msgstr "Dissocier"
 
@@ -7389,7 +7391,7 @@ msgstr "Bordures"
 msgid "Highlight When"
 msgstr "Surligner quand"
 
-#: crates/desk-ui/src/table_pane.rs:351
+#: crates/desk-ui/src/table_pane.rs:351 crates/desk-ui/src/undo_names.rs:249
 msgid "Conditional Highlighting"
 msgstr "Surlignage conditionnel"
 
@@ -7705,11 +7707,11 @@ msgstr "À pr_opos de {app}"
 msgid "_New Window"
 msgstr "_Nouvelle fenêtre"
 
-#: crates/desk-ui/src/tables/header.rs:152 crates/desk-ui/src/undo_names.rs:290
+#: crates/desk-ui/src/tables/header.rs:152 crates/desk-ui/src/undo_names.rs:324
 msgid "_Undo"
 msgstr "_Annuler"
 
-#: crates/desk-ui/src/tables/header.rs:153 crates/desk-ui/src/undo_names.rs:299
+#: crates/desk-ui/src/tables/header.rs:153 crates/desk-ui/src/undo_names.rs:333
 msgid "_Redo"
 msgstr "_Rétablir"
 
@@ -8606,7 +8608,7 @@ msgstr "Couleur de l’auteur"
 
 #: crates/desk-ui/src/undo_names.rs:194
 msgid "Clear"
-msgstr "Effacer"
+msgstr "Vider"
 
 #: crates/desk-ui/src/undo_names.rs:195
 msgid "Column Width"
@@ -8666,7 +8668,7 @@ msgstr "Texte de la note"
 
 #: crates/desk-ui/src/undo_names.rs:224
 msgid "Page Setup"
-msgstr "Mise en page"
+msgstr "Format de page"
 
 #: crates/desk-ui/src/undo_names.rs:240
 msgid "Unmask"
@@ -8684,15 +8686,87 @@ msgstr "Mettre à jour la table des matières"
 msgid "Wrap Text"
 msgstr "Renvoyer le texte à la ligne"
 
+#: crates/desk-ui/src/undo_names.rs:250
+msgid "Convert to Page Layout"
+msgstr "Convertir en mise en page"
+
+#: crates/desk-ui/src/undo_names.rs:251
+msgid "Copy Pages"
+msgstr "Copier les pages"
+
+#: crates/desk-ui/src/undo_names.rs:252
+msgid "Copy Sections"
+msgstr "Copier les sections"
+
+#: crates/desk-ui/src/undo_names.rs:253
+msgid "Define Default Style"
+msgstr "Définir le style par défaut"
+
+#: crates/desk-ui/src/undo_names.rs:254
+msgid "Delete Page"
+msgstr "Supprimer la page"
+
+#: crates/desk-ui/src/undo_names.rs:257
+msgid "Edit Points"
+msgstr "Modifier les points"
+
+#: crates/desk-ui/src/undo_names.rs:259
+msgid "Image Bullet"
+msgstr "Puce image"
+
+#: crates/desk-ui/src/undo_names.rs:261
+msgid "Insert Page"
+msgstr "Insérer une page"
+
+#: crates/desk-ui/src/undo_names.rs:264
+msgid "Label Size"
+msgstr "Taille de l’étiquette"
+
+#: crates/desk-ui/src/undo_names.rs:265
+msgid "Move Pages"
+msgstr "Déplacer les pages"
+
+#: crates/desk-ui/src/undo_names.rs:266
+msgid "Move Sections"
+msgstr "Déplacer les sections"
+
+#: crates/desk-ui/src/undo_names.rs:268
+msgid "Object Style"
+msgstr "Style d’objet"
+
+#: crates/desk-ui/src/undo_names.rs:270
+msgid "Paste Pages"
+msgstr "Coller les pages"
+
+#: crates/desk-ui/src/undo_names.rs:271
+msgid "Paste Sections"
+msgstr "Coller les sections"
+
+#: crates/desk-ui/src/undo_names.rs:272
+msgid "Reapply Defaults"
+msgstr "Réappliquer les valeurs par défaut"
+
+#: crates/desk-ui/src/undo_names.rs:273
+msgid "Reset Text and Object Handles"
+msgstr "Réinitialiser les poignées du texte et de l’objet"
+
+#: crates/desk-ui/src/undo_names.rs:275
+msgid "Text Direction"
+msgstr "Sens du texte"
+
+#: crates/desk-ui/src/undo_names.rs:278
+msgid "Update Style"
+msgstr "Mettre à jour le style"
+
 #. Translators: {action} is the name of the change, with its first
 #. letter made small; write {Action} instead to keep its capital,
 #. as German nouns do.
-#: crates/desk-ui/src/undo_names.rs:289
+#: crates/desk-ui/src/undo_names.rs:323
 msgid "_Undo {action}"
 msgstr "_Annuler : {action}"
 
 #. Translators: as for "_Undo {action}".
-#: crates/desk-ui/src/undo_names.rs:298
+#: crates/desk-ui/src/undo_names.rs:332
 msgid "_Redo {action}"
 msgstr "_Rétablir : {action}"
 

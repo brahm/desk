@@ -175,7 +175,7 @@ impl DocumentWindow {
             "both".to_variant(),
             |_, editor, value| {
                 if let Some(wrap) = value.get::<String>().as_deref().and_then(wrap_of) {
-                    editor.set_each_object("Wrap", |object, _| object.wrap = wrap);
+                    editor.set_each_object("Text Wrap", |object, _| object.wrap = wrap);
                 }
             },
         );
