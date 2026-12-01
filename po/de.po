@@ -1615,11 +1615,11 @@ msgstr "_Vorherige Folie"
 
 #: crates/desk-ui/src/document_controls.rs:161
 msgid "_Next Page"
-msgstr "_Nächste Seite"
+msgstr "Näc_hste Seite"
 
 #: crates/desk-ui/src/document_controls.rs:161
 msgid "_Previous Page"
-msgstr "_Vorherige Seite"
+msgstr "Vorherige _Seite"
 
 #: crates/desk-ui/src/document_controls.rs:162
 msgid "_Next Section"
@@ -1679,7 +1679,7 @@ msgstr "_Letzte Folie"
 
 #: crates/desk-ui/src/document_controls.rs:197
 msgid "_First Page"
-msgstr "_Erste Seite"
+msgstr "E_rste Seite"
 
 #: crates/desk-ui/src/document_controls.rs:200
 msgid "_Last Page"
@@ -3941,7 +3941,7 @@ msgstr "System"
 
 #: crates/desk-ui/src/language_region.rs:241
 msgid "_Region"
-msgstr "_Region"
+msgstr "R_egion"
 
 #: crates/desk-ui/src/language_region.rs:257
 msgid "Date"
@@ -7420,7 +7420,7 @@ msgstr "Tabellen_namen anzeigen"
 #: crates/desk-ui/src/tables/bars.rs:245
 #: crates/desk-ui/src/tables/header.rs:322
 msgid "Show in _Inspector"
-msgstr "In _Inspektor anzeigen"
+msgstr "In Ins_pektor anzeigen"
 
 #: crates/desk-ui/src/tables/bars.rs:258
 msgid "_Sum"
@@ -7605,7 +7605,7 @@ msgstr "_Wiederholen"
 #: crates/desk-ui/src/tables/header.rs:154 crates/desk-ui/src/window.rs:3250
 #: crates/desk-ui/src/window.rs:5718 crates/desk-ui/src/window.rs:6213
 msgid "_Deselect All"
-msgstr "Auswahl a_ufheben"
+msgstr "Auswah_l aufheben"
 
 #: crates/desk-ui/src/tables/header.rs:155
 msgid "_Previous Sheet"
@@ -8913,11 +8913,11 @@ msgstr "Einsetzen und Stil an_passen"
 
 #: crates/desk-ui/src/window.rs:5725
 msgid "_Remove Highlights and Comments"
-msgstr "Hervorhebungen und Ko_mmentare entfernen"
+msgstr "_Hervorhebungen und Kommentare entfernen"
 
 #: crates/desk-ui/src/window.rs:5731
 msgid "_Bold"
-msgstr "_Fett"
+msgstr "Fe_tt"
 
 #: crates/desk-ui/src/window.rs:5732
 msgid "_Italic"
@@ -8925,7 +8925,7 @@ msgstr "Kursi_v"
 
 #: crates/desk-ui/src/window.rs:5733
 msgid "_Underline"
-msgstr "U_nterstrichen"
+msgstr "_Unterstrichen"
 
 #: crates/desk-ui/src/window.rs:5737 crates/desk-ui/src/window.rs:6178
 msgid "Copy _Paragraph Style"
@@ -8945,7 +8945,7 @@ msgstr "Schreib_werkzeuge"
 
 #: crates/desk-ui/src/window.rs:5748
 msgid "T_ransformations"
-msgstr "_Transformationen"
+msgstr "Transfor_mationen"
 
 #: crates/desk-ui/src/window.rs:5749
 msgid "Su_bstitutions"
@@ -8962,7 +8962,7 @@ msgstr "An_ordnen"
 
 #: crates/desk-ui/src/window.rs:5754
 msgid "Delete _Page…"
-msgstr "Seite _löschen …"
+msgstr "S_eite löschen …"
 
 #: crates/desk-ui/src/window.rs:5929
 msgid "No Guesses Found"
@@ -8978,11 +8978,11 @@ msgstr "Rechtschreibung _lernen"
 
 #: crates/desk-ui/src/window.rs:5962
 msgid "Never _Hyphenate"
-msgstr "_Nie trennen"
+msgstr "Nie t_rennen"
 
 #: crates/desk-ui/src/window.rs:5964
 msgid "Allow _Hyphenation"
-msgstr "_Silbentrennung erlauben"
+msgstr "Silbent_rennung erlauben"
 
 #: crates/desk-ui/src/window.rs:6016
 msgid "Number _Format"
@@ -8998,7 +8998,7 @@ msgstr "Beim Öffnen _automatisch aktualisieren"
 
 #: crates/desk-ui/src/window.rs:6047
 msgid "Show _Directory Path"
-msgstr "_Verzeichnispfad anzeigen"
+msgstr "Verzeichnisp_fad anzeigen"
 
 #: crates/desk-ui/src/window.rs:6051
 msgid "Always Show File_name Extension"
@@ -9010,15 +9010,15 @@ msgstr "_Feld ändern"
 
 #: crates/desk-ui/src/window.rs:6070
 msgid "Use as _Sender Field"
-msgstr "Als _Absenderfeld verwenden"
+msgstr "Als Abse_nderfeld verwenden"
 
 #: crates/desk-ui/src/window.rs:6075
 msgid "Fill With _My Card"
-msgstr "Mit _meiner Karte füllen"
+msgstr "Mit meiner Karte f_üllen"
 
 #: crates/desk-ui/src/window.rs:6081
 msgid "Single _Line Address"
-msgstr "Adresse in einer _Zeile"
+msgstr "Adresse _in einer Zeile"
 
 #: crates/desk-ui/src/window.rs:6110
 msgid "{name} copy"
@@ -9079,7 +9079,7 @@ msgstr "Kopie als endgültig speichern …"
 
 #: crates/desk-ui/src/window.rs:6241
 msgid "Convert _Quotes"
-msgstr "_Anführungszeichen umwandeln"
+msgstr "Anfü_hrungszeichen umwandeln"
 
 #: crates/desk-ui/src/window.rs:6250
 msgid "Make _Upper Case"
@@ -9247,12 +9247,12 @@ msgstr "_Inhaltsverzeichnis"
 
 #: crates/desk-ui/src/window/header.rs:341
 msgid "_Styles"
-msgstr "_Stile"
+msgstr "S_tile"
 
 #: crates/desk-ui/src/window/header.rs:346
 #: crates/desk-ui/src/window/slides.rs:260
 msgid "_Ruler"
-msgstr "_Lineal"
+msgstr "Lin_eal"
 
 #: crates/desk-ui/src/window/header.rs:348
 #: crates/desk-ui/src/window/slides.rs:261
@@ -9278,7 +9278,7 @@ msgstr "Markierungen än_dern"
 
 #: crates/desk-ui/src/window/header.rs:369
 msgid "As _Outline"
-msgstr "Als _Gliederung"
+msgstr "Als Gl_iederung"
 
 #: crates/desk-ui/src/window/header.rs:371
 msgid "Scr_een View"
@@ -9380,11 +9380,11 @@ msgstr "Fuß_note"
 
 #: crates/desk-ui/src/window/header.rs:464
 msgid "Ne_xt Note"
-msgstr "Nä_chste Notiz"
+msgstr "Nä_chste Fußnote"
 
 #: crates/desk-ui/src/window/header.rs:465
 msgid "Pre_vious Note"
-msgstr "Vor_herige Notiz"
+msgstr "Vor_herige Fußnote"
 
 #: crates/desk-ui/src/window/header.rs:477
 msgid "_Document"
@@ -9412,7 +9412,7 @@ msgstr "Le_sezeichen"
 
 #: crates/desk-ui/src/window/header.rs:492
 msgid "Manage Bookmark _Suggestions"
-msgstr "Lesezeichenvorschläge ver_walten"
+msgstr "Lesezeichenvorschläge _verwalten"
 
 #: crates/desk-ui/src/window/header.rs:495
 #: crates/desk-ui/src/window/slides.rs:307
@@ -9422,12 +9422,12 @@ msgstr "H_yperlink"
 #: crates/desk-ui/src/window/header.rs:503
 #: crates/desk-ui/src/window/slides.rs:315
 msgid "Add _Linked Text Box"
-msgstr "_Verknüpftes Textfeld hinzufügen"
+msgstr "Verknü_pftes Textfeld hinzufügen"
 
 #: crates/desk-ui/src/window/header.rs:506
 #: crates/desk-ui/src/window/slides.rs:318
 msgid "C_hoose…"
-msgstr "Wä_hlen …"
+msgstr "_Wählen …"
 
 #: crates/desk-ui/src/window/header.rs:515
 msgid "_Equation…"

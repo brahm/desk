@@ -1621,11 +1621,11 @@ msgstr "_Предыдущий слайд"
 
 #: crates/desk-ui/src/document_controls.rs:161
 msgid "_Next Page"
-msgstr "_Следующая страница"
+msgstr "Следу_ющая страница"
 
 #: crates/desk-ui/src/document_controls.rs:161
 msgid "_Previous Page"
-msgstr "_Предыдущая страница"
+msgstr "Пред_ыдущая страница"
 
 #: crates/desk-ui/src/document_controls.rs:162
 msgid "_Next Section"
@@ -1685,7 +1685,7 @@ msgstr "П_оследний слайд"
 
 #: crates/desk-ui/src/document_controls.rs:197
 msgid "_First Page"
-msgstr "П_ервая страница"
+msgstr "Пе_рвая страница"
 
 #: crates/desk-ui/src/document_controls.rs:200
 msgid "_Last Page"
@@ -1693,7 +1693,7 @@ msgstr "П_оследняя страница"
 
 #: crates/desk-ui/src/document_controls.rs:209
 msgid "Navigate _By"
-msgstr "Переходить п_о"
+msgstr "Пере_ходить по"
 
 #: crates/desk-ui/src/document_controls.rs:225
 #: crates/desk-ui/src/window.rs:6289
@@ -1761,7 +1761,7 @@ msgstr "Перейти к странице"
 
 #: crates/desk-ui/src/document_controls.rs:392
 msgid "_Go to Page"
-msgstr "_Перейти к странице"
+msgstr "Пере_йти к странице"
 
 #: crates/desk-ui/src/document_controls.rs:485
 msgid "of {count}"
@@ -8139,7 +8139,7 @@ msgstr[2] "{n} разделов и все их страницы будут уд�
 
 #: crates/desk-ui/src/thumbnails.rs:489 crates/desk-ui/src/window.rs:5709
 msgid "Cu_t"
-msgstr "_Вырезать"
+msgstr "В_ырезать"
 
 #: crates/desk-ui/src/thumbnails.rs:490 crates/desk-ui/src/warnings.rs:82
 #: crates/desk-ui/src/window.rs:5710
@@ -8934,7 +8934,7 @@ msgstr "У_брать выделения цветом и комментарии"
 
 #: crates/desk-ui/src/window.rs:5731
 msgid "_Bold"
-msgstr "_Полужирный"
+msgstr "Полу_жирный"
 
 #: crates/desk-ui/src/window.rs:5732
 msgid "_Italic"
@@ -8942,7 +8942,7 @@ msgstr "Кур_сив"
 
 #: crates/desk-ui/src/window.rs:5733
 msgid "_Underline"
-msgstr "П_одчёркнутый"
+msgstr "Под_чёркнутый"
 
 #: crates/desk-ui/src/window.rs:5737 crates/desk-ui/src/window.rs:6178
 msgid "Copy _Paragraph Style"
@@ -8954,7 +8954,7 @@ msgstr "Копировать стиль си_мволов"
 
 #: crates/desk-ui/src/window.rs:5744 crates/desk-ui/src/window.rs:6185
 msgid "Paste Sty_le"
-msgstr "Вставить ст_иль"
+msgstr "_Вставить стиль"
 
 #: crates/desk-ui/src/window.rs:5747
 msgid "_Writing Tools"
@@ -8962,7 +8962,7 @@ msgstr "И_нструменты письма"
 
 #: crates/desk-ui/src/window.rs:5748
 msgid "T_ransformations"
-msgstr "П_реобразования"
+msgstr "Прео_бразования"
 
 #: crates/desk-ui/src/window.rs:5749
 msgid "Su_bstitutions"
@@ -8995,7 +8995,7 @@ msgstr "_Запомнить слово"
 
 #: crates/desk-ui/src/window.rs:5962
 msgid "Never _Hyphenate"
-msgstr "_Никогда не переносить"
+msgstr "Никогда не пе_реносить"
 
 #: crates/desk-ui/src/window.rs:5964
 msgid "Allow _Hyphenation"
@@ -9011,7 +9011,7 @@ msgstr "_Формат даты и времени"
 
 #: crates/desk-ui/src/window.rs:6037
 msgid "_Automatically Update on Open"
-msgstr "_Обновлять при открытии"
+msgstr "Обновлять _при открытии"
 
 #: crates/desk-ui/src/window.rs:6047
 msgid "Show _Directory Path"
@@ -9019,11 +9019,11 @@ msgstr "Показывать _путь к папке"
 
 #: crates/desk-ui/src/window.rs:6051
 msgid "Always Show File_name Extension"
-msgstr "Всегда показывать _расширение файла"
+msgstr "Всег_да показывать расширение файла"
 
 #: crates/desk-ui/src/window.rs:6068
 msgid "Change _Field"
-msgstr "Изменить _поле"
+msgstr "_Изменить поле"
 
 #: crates/desk-ui/src/window.rs:6070
 msgid "Use as _Sender Field"
@@ -9031,11 +9031,11 @@ msgstr "Использовать как поле _отправителя"
 
 #: crates/desk-ui/src/window.rs:6075
 msgid "Fill With _My Card"
-msgstr "Заполнить _моей карточкой"
+msgstr "Заполнит_ь моей карточкой"
 
 #: crates/desk-ui/src/window.rs:6081
 msgid "Single _Line Address"
-msgstr "Адрес в одну _строку"
+msgstr "Адрес _в одну строку"
 
 #: crates/desk-ui/src/window.rs:6110
 msgid "{name} copy"
@@ -9260,7 +9260,7 @@ msgstr "М_иниатюры страниц"
 
 #: crates/desk-ui/src/window/header.rs:340
 msgid "Table of C_ontents"
-msgstr "_Оглавление"
+msgstr "Оглавле_ние"
 
 #: crates/desk-ui/src/window/header.rs:341
 msgid "_Styles"
@@ -9401,7 +9401,7 @@ msgstr "С_ледующая сноска"
 
 #: crates/desk-ui/src/window/header.rs:465
 msgid "Pre_vious Note"
-msgstr "Пред_ыдущая сноска"
+msgstr "Предыду_щая сноска"
 
 #: crates/desk-ui/src/window/header.rs:477
 msgid "_Document"
