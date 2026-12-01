@@ -64,7 +64,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
   by Claude for native speakers to review (#356).
 * Added: Desk Writer in Persian, its interface and its guide, translated
   by Claude for native speakers to review; the window reads from right
-  to left.
+  to left (#357).
 
 * Added: The plan of phase W5 of Desk Writer, its files: opening Word
   and current Pages documents and LibreOffice ODT in full, exporting
