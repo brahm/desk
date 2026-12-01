@@ -2156,3 +2156,30 @@ fn w122_an_object_in_the_text_makes_its_line_as_tall_as_it_with_its_caption() {
     assert!(caption.bottom() <= line.baseline() + 0.5);
     assert!((placed.y + placed.height + placed.room.below - line.baseline()).abs() < 0.01);
 }
+
+#[test]
+fn b_055_many_balanced_sections_take_time_in_step_with_their_count() {
+    // Balancing tried each height on a copy of every page laid out so far:
+    // twice the sections took four times as long. It keeps only the page
+    // being balanced now, so twice the sections take about twice as long.
+    let mut system = TextSystem::new();
+    let balanced = Layout {
+        balanced: true,
+        ..columns(2)
+    };
+    let mut time = |sections: usize| {
+        let mut texts = vec![para(1, ParaFormat::default())];
+        for _ in 0..sections {
+            texts.push(para(6, starting(Start::Layout(balanced))));
+        }
+        let start = std::time::Instant::now();
+        let layout = paginate_texts(setup(500.0), &texts, &mut system);
+        (start.elapsed(), layout.pages.len())
+    };
+    time(50);
+    let (short, pages) = time(400);
+    let (long, more) = time(1600);
+    assert!(more > pages * 3, "{pages} {more}");
+    eprintln!("{short:?} {long:?}");
+    assert!(long < short * 8, "{short:?} {long:?}");
+}

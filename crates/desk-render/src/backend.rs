@@ -1738,7 +1738,7 @@ pub fn picture_surface(picture: &desk_model::Picture) -> Option<cairo::ImageSurf
                         .ok()?;
                 } else {
                     cr.scale(scale, scale);
-                    pdf_page(picture.data())?.render(&cr);
+                    kept_pdf_page(picture)?.render(&cr);
                 }
             }
             surface.flush();
@@ -1862,6 +1862,35 @@ fn pdf_page(data: &[u8]) -> Option<poppler::Page> {
     document.page(0)
 }
 
+/// How many PDFs placed as pictures stay read, for the pages painted
+/// again and again (B-057).
+const KEPT_PDFS: usize = 16;
+
+thread_local! {
+    /// The first page of the PDFs placed as pictures and drawn last, the
+    /// last drawn first: Poppler read each again at each paint (B-057).
+    static PDF_PAGES: std::cell::RefCell<Vec<(desk_model::Picture, poppler::Page)>> =
+        const { std::cell::RefCell::new(Vec::new()) };
+}
+
+/// The first page of a PDF placed as a picture, read once while it is
+/// drawn again and again (B-057).
+fn kept_pdf_page(picture: &desk_model::Picture) -> Option<poppler::Page> {
+    PDF_PAGES.with(|pages| {
+        let mut pages = pages.borrow_mut();
+        if let Some(at) = pages.iter().position(|(p, _)| p == picture) {
+            let found = pages.remove(at);
+            let page = found.1.clone();
+            pages.insert(0, found);
+            return Some(page);
+        }
+        let page = pdf_page(picture.data())?;
+        pages.insert(0, (picture.clone(), page.clone()));
+        pages.truncate(KEPT_PDFS);
+        Some(page)
+    })
+}
+
 /// The size of the first page of a PDF, in points.
 pub fn pdf_size(data: &[u8]) -> Option<(f64, f64)> {
     let (width, height) = pdf_page(data)?.size();
@@ -1876,7 +1905,7 @@ fn paint_pdf(
     picture: &desk_model::Picture,
     (x, y, width, height): (f32, f32, f32, f32),
 ) -> Result<(), RenderError> {
-    let Some(page) = pdf_page(picture.data()) else {
+    let Some(page) = kept_pdf_page(picture) else {
         return Ok(());
     };
     let (pw, ph) = page.size();

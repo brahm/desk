@@ -1681,3 +1681,54 @@ fn w173_a_pdf_keeps_links_destinations_and_its_outline() {
     // The section is an entry under the chapter.
     assert_eq!(xml.matches("<outline>").count(), 2, "{xml}");
 }
+
+#[test]
+fn b_057_a_pdf_placed_as_a_picture_is_read_once() {
+    use desk_model::Picture;
+    // A PDF of 400 pages of lines, as a book placed as a picture: reading
+    // it is most of the time of drawing its first page.
+    let pdf = {
+        let surface = cairo::PdfSurface::for_stream(400.0, 600.0, Vec::<u8>::new()).unwrap();
+        {
+            let cr = cairo::Context::new(&surface).unwrap();
+            for page in 0..400 {
+                for line in 0..60 {
+                    cr.move_to(10.0, f64::from(line) * 9.0);
+                    cr.line_to(390.0, f64::from(line * 9 + page % 7));
+                }
+                cr.stroke().unwrap();
+                cr.show_page().unwrap();
+            }
+        }
+        *surface
+            .finish_output_stream()
+            .unwrap()
+            .downcast::<Vec<u8>>()
+            .unwrap()
+    };
+    let picture = Picture::from_pdf(pdf, 400.0, 600.0).unwrap();
+    let list = DisplayList {
+        width: 200.0,
+        height: 300.0,
+        items: vec![Item::Image {
+            picture,
+            x: 0.0,
+            y: 0.0,
+            width: 200.0,
+            height: 300.0,
+        }],
+        ..DisplayList::default()
+    };
+    let mut painter = Painter::new().unwrap();
+    let mut paint = || {
+        let surface = cairo::ImageSurface::create(cairo::Format::ARgb32, 200, 300).unwrap();
+        let cr = cairo::Context::new(&surface).unwrap();
+        let started = std::time::Instant::now();
+        painter.paint(&cr, &list).unwrap();
+        started.elapsed()
+    };
+    let first = paint();
+    let again: std::time::Duration = (0..10).map(|_| paint()).sum::<std::time::Duration>() / 10;
+    println!("first paint {first:?}, then {again:?}");
+    assert!(again * 2 < first, "{first:?} {again:?}");
+}

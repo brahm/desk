@@ -1,0 +1,65 @@
+name: Coverage
+
+# How much of each crate the tests run, as cargo llvm-cov measures it, to
+# find code without tests (B-064). It runs on main, by hand, and on a pull
+# request that changes it; the table per crate is in the summary of the
+# run and the full report in its artifact.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    paths:
+      - .github/workflows/coverage.yml
+      - ci/coverage.py
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  DEBIAN_FRONTEND: noninteractive
+  # Coverage needs no debug information, which made the instrumented
+  # build too large for the disk of the machine.
+  CARGO_PROFILE_DEV_DEBUG: "0"
+  CARGO_PROFILE_TEST_DEBUG: "0"
+
+jobs:
+  coverage:
+    name: Coverage of the tests per crate
+    runs-on: ubuntu-24.04
+    container:
+      image: ubuntu:26.10
+    steps:
+      - name: Install GTK, Libadwaita, the test fonts, Poppler and a display
+        run: |
+          apt-get update
+          apt-get install --yes --no-install-recommends curl ca-certificates git build-essential pkg-config libgtk-4-dev libadwaita-1-dev libpoppler-glib-dev librsvg2-dev libheif-dev libheif-plugin-libde265 libgstreamer1.0-dev fonts-liberation fonts-texgyre fonts-urw-base35 fonts-crosextra-carlito fonts-crosextra-caladea poppler-utils hunspell-en-us hunspell-pt-br hyphen-en-us hyphen-pt-br xvfb xauth gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-libav python3
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master
+        with:
+          toolchain: stable
+          components: llvm-tools-preview
+      - name: Install cargo-llvm-cov
+        run: cargo install --locked cargo-llvm-cov
+      - name: Run the tests with coverage
+        run: xvfb-run --auto-servernum cargo llvm-cov --workspace --locked --no-report
+      - name: Write the report
+        run: |
+          cargo llvm-cov report --json --summary-only --output-path target/coverage.json
+          cargo llvm-cov report --html --output-dir target/coverage
+          python3 ci/coverage.py target/coverage.json >> "$GITHUB_STEP_SUMMARY"
+          python3 ci/coverage.py target/coverage.json
+      - name: Keep the report
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: coverage
+          path: |
+            target/coverage.json
+            target/coverage/html
+          if-no-files-found: ignore

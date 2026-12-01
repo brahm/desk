@@ -1895,3 +1895,22 @@ fn w071_a_reading_goes_over_its_text_and_marks_over_each_character() {
     assert_eq!(marks.glyphs.len(), 2);
     assert!(marks.baseline < line.baseline - 6.0);
 }
+
+#[test]
+fn b_057_lines_with_tabs_are_laid_out_about_as_fast_as_without() {
+    // Each place a line with tabs may end lays its tabs out again: on
+    // 3000 words, a tab after each, that costs about as much as the
+    // spaces do (236 ms against 199 ms in a debug build), so the tabs are
+    // not laid out as the line grows (B-057).
+    let words: String = (0..3000).map(|n| format!("word{n} ")).collect();
+    let tabbed: String = (0..3000).map(|n| format!("word{n}\t")).collect();
+    let mut system = TextSystem::new();
+    let mut time = |text: &str| {
+        let started = std::time::Instant::now();
+        let layout = lay(&mut system, ParaFormat::default(), &[(text, sans())]);
+        assert!(layout.lines.len() > 900);
+        started.elapsed()
+    };
+    let (spaces, tabs) = (time(&words), time(&tabbed));
+    assert!(tabs < spaces * 3, "{tabs:?} {spaces:?}");
+}
