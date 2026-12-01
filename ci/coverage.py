@@ -19,7 +19,9 @@ def crate_of(filename: str) -> str | None:
     parts = PurePosixPath(filename).parts
     if "crates" not in parts:
         return None
-    at = len(parts) - 1 - parts[::-1].index("crates")
+    # The first part named crates: a folder of that name inside a crate is
+    # one of its modules.
+    at = parts.index("crates")
     return parts[at + 1] if at + 1 < len(parts) - 1 else None
 
 

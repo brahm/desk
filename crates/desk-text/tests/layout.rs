@@ -1902,15 +1902,28 @@ fn b_057_lines_with_tabs_are_laid_out_about_as_fast_as_without() {
     // 3000 words, a tab after each, that costs about as much as the
     // spaces do (236 ms against 199 ms in a debug build), so the tabs are
     // not laid out as the line grows (B-057).
-    let words: String = (0..3000).map(|n| format!("word{n} ")).collect();
-    let tabbed: String = (0..3000).map(|n| format!("word{n}\t")).collect();
     let mut system = TextSystem::new();
-    let mut time = |text: &str| {
-        let started = std::time::Instant::now();
-        let layout = lay(&mut system, ParaFormat::default(), &[(text, sans())]);
-        assert!(layout.lines.len() > 900);
-        started.elapsed()
+    // The fonts are opened before the times are taken, and each try lays
+    // out a text of its own, which the text system has not kept; the
+    // quickest of three tries is taken, so that a pause of the machine
+    // does not count.
+    lay(
+        &mut system,
+        ParaFormat::default(),
+        &[("word\tword", sans())],
+    );
+    let mut time = |gap: char| {
+        (0..3)
+            .map(|round| {
+                let text: String = (0..3000).map(|n| format!("w{round}rd{n}{gap}")).collect();
+                let started = std::time::Instant::now();
+                let layout = lay(&mut system, ParaFormat::default(), &[(&text, sans())]);
+                assert!(layout.lines.len() > 900);
+                started.elapsed()
+            })
+            .min()
+            .unwrap()
     };
-    let (spaces, tabs) = (time(&words), time(&tabbed));
+    let (spaces, tabs) = (time(' '), time('\t'));
     assert!(tabs < spaces * 3, "{tabs:?} {spaces:?}");
 }

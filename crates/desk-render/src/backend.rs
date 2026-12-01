@@ -72,6 +72,9 @@ pub struct Painter {
     adjusted: Vec<(AdjustedKey, cairo::ImageSurface)>,
     /// The SVG pictures read so far, newest last (W108).
     svgs: Vec<(desk_model::Picture, librsvg_rebind::Handle)>,
+    /// The first page of the PDFs placed as pictures read so far, newest
+    /// last: Poppler read each again at each paint (B-057).
+    pdfs: Vec<(desk_model::Picture, poppler::Page)>,
     /// The scenes of the 3D models read so far, newest last, none for a
     /// file that could not be read (W116).
     scenes: Vec<(std::sync::Arc<[u8]>, Option<SharedScene>)>,
@@ -121,6 +124,7 @@ impl Painter {
             pictures: Vec::new(),
             adjusted: Vec::new(),
             svgs: Vec::new(),
+            pdfs: Vec::new(),
             scenes: Vec::new(),
             models: Vec::new(),
             image_resolution: None,
@@ -202,6 +206,27 @@ impl Painter {
         }
         self.svgs.push((picture.clone(), handle.clone()));
         Some(handle)
+    }
+
+    /// The first page of a PDF placed as a picture, kept so that it is
+    /// not read again at each paint (B-057).
+    fn pdf(&mut self, picture: &desk_model::Picture) -> Option<poppler::Page> {
+        if let Some(at) = self
+            .pdfs
+            .iter()
+            .position(|(p, _)| p.same_data(picture) || p == picture)
+        {
+            let entry = self.pdfs.remove(at);
+            let page = entry.1.clone();
+            self.pdfs.push(entry);
+            return Some(page);
+        }
+        let page = pdf_page(picture.data())?;
+        if self.pdfs.len() >= 16 {
+            self.pdfs.remove(0);
+        }
+        self.pdfs.push((picture.clone(), page.clone()));
+        Some(page)
     }
 
     /// The picture decoded, or `None` when Cairo cannot read it.
@@ -446,7 +471,9 @@ impl Painter {
                         continue;
                     }
                     if picture.format() == desk_model::PictureFormat::Pdf {
-                        paint_pdf(cr, picture, (*x, *y, *width, *height))?;
+                        if let Some(page) = self.pdf(picture) {
+                            paint_pdf(cr, &page, (*x, *y, *width, *height))?;
+                        }
                         continue;
                     }
                     if picture.format() == desk_model::PictureFormat::Svg {
@@ -1738,7 +1765,7 @@ pub fn picture_surface(picture: &desk_model::Picture) -> Option<cairo::ImageSurf
                         .ok()?;
                 } else {
                     cr.scale(scale, scale);
-                    kept_pdf_page(picture)?.render(&cr);
+                    pdf_page(picture.data())?.render(&cr);
                 }
             }
             surface.flush();
@@ -1862,35 +1889,6 @@ fn pdf_page(data: &[u8]) -> Option<poppler::Page> {
     document.page(0)
 }
 
-/// How many PDFs placed as pictures stay read, for the pages painted
-/// again and again (B-057).
-const KEPT_PDFS: usize = 16;
-
-thread_local! {
-    /// The first page of the PDFs placed as pictures and drawn last, the
-    /// last drawn first: Poppler read each again at each paint (B-057).
-    static PDF_PAGES: std::cell::RefCell<Vec<(desk_model::Picture, poppler::Page)>> =
-        const { std::cell::RefCell::new(Vec::new()) };
-}
-
-/// The first page of a PDF placed as a picture, read once while it is
-/// drawn again and again (B-057).
-fn kept_pdf_page(picture: &desk_model::Picture) -> Option<poppler::Page> {
-    PDF_PAGES.with(|pages| {
-        let mut pages = pages.borrow_mut();
-        if let Some(at) = pages.iter().position(|(p, _)| p == picture) {
-            let found = pages.remove(at);
-            let page = found.1.clone();
-            pages.insert(0, found);
-            return Some(page);
-        }
-        let page = pdf_page(picture.data())?;
-        pages.insert(0, (picture.clone(), page.clone()));
-        pages.truncate(KEPT_PDFS);
-        Some(page)
-    })
-}
-
 /// The size of the first page of a PDF, in points.
 pub fn pdf_size(data: &[u8]) -> Option<(f64, f64)> {
     let (width, height) = pdf_page(data)?.size();
@@ -1902,12 +1900,9 @@ pub fn pdf_size(data: &[u8]) -> Option<(f64, f64)> {
 /// that it stays sharp on screen and in a PDF.
 fn paint_pdf(
     cr: &Context,
-    picture: &desk_model::Picture,
+    page: &poppler::Page,
     (x, y, width, height): (f32, f32, f32, f32),
 ) -> Result<(), RenderError> {
-    let Some(page) = kept_pdf_page(picture) else {
-        return Ok(());
-    };
     let (pw, ph) = page.size();
     if !(pw > 0.0 && ph > 0.0 && drawn_rect(width, height)) {
         return Ok(());

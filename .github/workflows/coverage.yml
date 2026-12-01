@@ -62,4 +62,4 @@ jobs:
           path: |
             target/coverage.json
             target/coverage/html
-          if-no-files-found: ignore
+          if-no-files-found: error

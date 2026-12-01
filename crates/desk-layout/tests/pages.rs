@@ -2172,9 +2172,20 @@ fn b_055_many_balanced_sections_take_time_in_step_with_their_count() {
         for _ in 0..sections {
             texts.push(para(6, starting(Start::Layout(balanced))));
         }
-        let start = std::time::Instant::now();
-        let layout = paginate_texts(setup(500.0), &texts, &mut system);
-        (start.elapsed(), layout.pages.len())
+        // The quickest of three tries, so that a pause of the machine does
+        // not count.
+        let mut pages = 0;
+        let quickest = (0..3)
+            .map(|_| {
+                let start = std::time::Instant::now();
+                pages = paginate_texts(setup(500.0), &texts, &mut system)
+                    .pages
+                    .len();
+                start.elapsed()
+            })
+            .min()
+            .unwrap();
+        (quickest, pages)
     };
     time(50);
     let (short, pages) = time(400);
