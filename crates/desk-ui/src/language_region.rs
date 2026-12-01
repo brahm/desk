@@ -136,14 +136,18 @@ fn system() -> String {
 /// the language when the document follows the system, and the region of
 /// the language when the tag has none.
 fn parts(tag: &str) -> (Option<&'static str>, &'static str) {
+    let full = tag;
     let tag = tag.split(['.', '@']).next().unwrap_or_default();
     let mut pieces = tag.split(['-', '_']);
     let language = pieces.next().unwrap_or_default();
     let rest: Vec<&str> = pieces.collect();
     // Serbian in the Latin script has words of its own (B-043).
+    // `sr@latin` is how a system names Serbian in the Latin script.
     let script = rest
         .iter()
-        .find(|p| p.len() == 4 && p.chars().all(|c| c.is_ascii_alphabetic()));
+        .find(|p| p.len() == 4 && p.chars().all(|c| c.is_ascii_alphabetic()))
+        .copied()
+        .or_else(|| full.contains("@latin").then_some("Latn"));
     let known = script
         .and_then(|s| words_of(&format!("{language}-{s}")))
         .or_else(|| words_of(language));
@@ -334,6 +338,8 @@ mod tests {
         assert_eq!(parts("pt_PT.UTF-8"), (Some("pt"), "PT"));
         assert_eq!(parts("fr-FR"), (Some("fr"), "FR"));
         assert_eq!(parts("xx-FR"), (None, "FR"));
+        assert_eq!(parts("sr_RS.UTF-8@latin"), (Some("sr-Latn"), "RS"));
+        assert_eq!(parts("sr-Latn-RS"), (Some("sr-Latn"), "RS"));
         assert_eq!(tag(Some("en"), "BR"), Language::new("en-BR"));
         assert_eq!(tag(None, "BR"), Language::undetermined());
     }

@@ -39,10 +39,15 @@ fn odf_locale(source: &odf::TextDocument) -> Locale {
     let text = &source.default_style.text;
     match text.language.as_deref() {
         Some(language) if !language.is_empty() && !matches!(language, "zxx" | "und") => {
-            let tag = text
-                .country
-                .as_deref()
-                .map_or_else(|| language.to_owned(), |c| format!("{language}-{c}"));
+            // With the script, as Serbian in Latin letters (B-043).
+            let mut tag = language.to_owned();
+            for part in [text.script.as_deref(), text.country.as_deref()]
+                .into_iter()
+                .flatten()
+            {
+                tag.push('-');
+                tag.push_str(part);
+            }
             Locale::from_tag(&tag)
         }
         _ => Locale::from_tag(&std::env::var("LANG").unwrap_or_default()),

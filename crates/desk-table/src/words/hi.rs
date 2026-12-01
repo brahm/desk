@@ -18,8 +18,8 @@ pub static WORDS: Words = Words {
     long: "{d} {month} {y}",
     medium: "{d} {mon} {y}",
     full: "{weekday}, {d} {month} {y}",
-    true_word: "सत्य",
-    false_word: "असत्य",
+    true_word: "TRUE",
+    false_word: "FALSE",
     plural: zero_one_and_many,
     units: [
         ("सप्ताह", &["सप्ताह", "सप्ताह"]),

@@ -18,8 +18,8 @@ pub static WORDS: Words = Words {
     long: "{d} {month} {y}",
     medium: "{d} {mon} {y}",
     full: "{weekday}, {d} {month} {y}",
-    true_word: "BENAR",
-    false_word: "SALAH",
+    true_word: "TRUE",
+    false_word: "FALSE",
     plural: one_form,
     units: [
         ("mgg", &["minggu"]),

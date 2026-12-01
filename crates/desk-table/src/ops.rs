@@ -57,11 +57,26 @@ fn sort_order(a: &Value, b: &Value) -> Ordering {
     }
 }
 
+/// A series of names that a fill continues: months or weekdays of a
+/// language, in full or short.
+struct Series {
+    /// The names, in lower case.
+    names: Vec<String>,
+    /// Whether the names are of Portuguese or English, which one cell
+    /// alone starts, as before the other languages.
+    familiar: bool,
+    /// Whether the names are in full. Of the other languages, one cell
+    /// alone starts only a series of full names, with a name longer than
+    /// three letters, so that a short word of one language, as "do" or
+    /// "h", is not taken for a day of another.
+    full: bool,
+}
+
 /// The names of months and weekdays that a fill continues, in every
 /// language Desk has the words of, in full and short (B-043). Portuguese
 /// and English come first, as they did before the other languages, so
 /// that a lone "jan" goes on as it did.
-static SERIES: std::sync::LazyLock<Vec<Vec<String>>> = std::sync::LazyLock::new(|| {
+static SERIES: std::sync::LazyLock<Vec<Series>> = std::sync::LazyLock::new(|| {
     let first = |w: &&crate::Words| match w.code {
         "pt" => 0,
         "en" => 1,
@@ -69,20 +84,23 @@ static SERIES: std::sync::LazyLock<Vec<Vec<String>>> = std::sync::LazyLock::new(
     };
     let mut languages: Vec<&crate::Words> = crate::WORDS.to_vec();
     languages.sort_by_key(first);
-    let lower =
-        |names: &[&str]| -> Vec<String> { names.iter().map(|n| n.to_lowercase()).collect() };
-    let mut series: Vec<Vec<String>> = Vec::new();
+    let mut series: Vec<Series> = Vec::new();
     for words in languages {
-        for names in [
-            &words.months[..],
-            &words.months_of[..],
-            &words.short_months[..],
-            &words.weekdays[..],
-            &words.short_weekdays[..],
+        let familiar = matches!(words.code, "pt" | "en");
+        for (names, full) in [
+            (&words.months[..], true),
+            (&words.months_of[..], true),
+            (&words.short_months[..], false),
+            (&words.weekdays[..], true),
+            (&words.short_weekdays[..], false),
         ] {
-            let names = lower(names);
-            if !series.contains(&names) {
-                series.push(names);
+            let names: Vec<String> = names.iter().map(|n| n.to_lowercase()).collect();
+            if !series.iter().any(|s| s.names == names) {
+                series.push(Series {
+                    names,
+                    familiar,
+                    full,
+                });
             }
         }
     }
@@ -92,7 +110,7 @@ static SERIES: std::sync::LazyLock<Vec<Vec<String>>> = std::sync::LazyLock::new(
 /// Where a name is in a series.
 fn position_in(series: usize, text: &str) -> Option<usize> {
     let lower = text.trim().to_lowercase();
-    SERIES.get(series)?.iter().position(|n| *n == lower)
+    SERIES.get(series)?.names.iter().position(|n| *n == lower)
 }
 
 /// The first series that holds every name, and where each is in it. Short
@@ -101,6 +119,13 @@ fn position_in(series: usize, text: &str) -> Option<usize> {
 /// the Portuguese, had no "feb".
 fn series_of(texts: &[String]) -> Option<(usize, Vec<usize>)> {
     (0..SERIES.len()).find_map(|s| {
+        let series = &SERIES[s];
+        if let [text] = texts
+            && !series.familiar
+            && !(series.full && text.trim().chars().count() > 3)
+        {
+            return None;
+        }
         let positions: Option<Vec<usize>> = texts.iter().map(|t| position_in(s, t)).collect();
         positions.map(|p| (s, p))
     })
@@ -227,7 +252,7 @@ impl<T: CellText> Table<T> {
                         Content::Date(Num(last + d * offset(k)))
                     }
                     (Some(Step::Named(s, d)), Content::Text(t)) => {
-                        let names = &SERIES[*s];
+                        let names = &SERIES[*s].names;
                         let last_text =
                             match &cells[if backward { 0 } else { cells.len() - 1 }].content {
                                 Content::Text(t) => t.plain(),
@@ -594,7 +619,7 @@ fn sequence_step<T: CellText>(cells: &[Cell<T>]) -> Option<Step> {
     if positions.len() == 1 {
         return Some(Step::Named(series, 1));
     }
-    let n = SERIES.get(series)?.len() as i64;
+    let n = SERIES.get(series)?.names.len() as i64;
     let d = (*positions.get(1)? as i64 - *positions.first()? as i64).rem_euclid(n);
     if positions
         .windows(2)
@@ -691,6 +716,12 @@ mod tests {
         let mut t = table(&[&["Jan"], &["Feb"], &[""], &[""]]);
         t.fill(Area::between((0, 0), (1, 0)), FillDirection::Down, 2);
         assert_eq!(texts(&t, 0), ["Jan", "Feb", "Mar", "Apr"]);
+        // A short word of one language alone is copied, not taken for a
+        // day of another; a full name of another language goes on.
+        let mut t = table(&[&["do", "Montag"], &["", ""], &["", ""]]);
+        t.fill(Area::between((0, 0), (0, 1)), FillDirection::Down, 2);
+        assert_eq!(texts(&t, 0), ["do", "do", "do"]);
+        assert_eq!(texts(&t, 1), ["Montag", "Dienstag", "Mittwoch"]);
     }
 
     #[test]

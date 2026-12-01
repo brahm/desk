@@ -18,8 +18,8 @@ pub static WORDS: Words = Words {
     long: "{d} {month} {y}",
     medium: "{d} ב{mon} {y}",
     full: "{weekday}, {d} {month} {y}",
-    true_word: "אמת",
-    false_word: "שקר",
+    true_word: "TRUE",
+    false_word: "FALSE",
     plural: one_and_many,
     units: [
         ("שב׳", &["שבוע", "שבועות"]),

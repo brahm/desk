@@ -18,8 +18,8 @@ pub static WORDS: Words = Words {
     long: "{y}년 {month} {d}일",
     medium: "{y}년 {mon} {d}일",
     full: "{y}년 {month} {d}일 {weekday}",
-    true_word: "참",
-    false_word: "거짓",
+    true_word: "TRUE",
+    false_word: "FALSE",
     plural: one_form,
     units: [
         ("주", &["주"]),

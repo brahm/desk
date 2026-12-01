@@ -312,6 +312,7 @@ impl Locale {
     /// date fields of the text are (EST-27, PXV-09). Unlike the patterns of
     /// cells, a lone `y` is the whole year.
     pub fn date(&self, days: f64, pattern: &str) -> String {
+        let with_day = has_day(pattern);
         let chars: Vec<char> = pattern.chars().collect();
         let mut out = String::new();
         // The symbols since the last quoted text.
@@ -320,7 +321,7 @@ impl Locale {
         while i < chars.len() {
             let c = chars[i];
             if c == '\'' {
-                out += &custom_date(days, &std::mem::take(&mut symbols), self);
+                out += &custom_date(days, &std::mem::take(&mut symbols), self, with_day);
                 // Quoted text, where '' is a quote, inside quotes or out.
                 if chars.get(i + 1) == Some(&'\'') {
                     out.push('\'');
@@ -352,7 +353,7 @@ impl Locale {
             }
             i += 1;
         }
-        out += &custom_date(days, &symbols, self);
+        out += &custom_date(days, &symbols, self, with_day);
         out
     }
 
@@ -809,9 +810,21 @@ fn number_by_pattern(n: f64, pattern: &str, locale: &Locale) -> String {
     format!("{prefix}{sign}{out}{suffix}")
 }
 
+/// Whether a pattern of a date has its day, outside quoted text: a month
+/// beside a day is declined in some languages.
+fn has_day(pattern: &str) -> bool {
+    let mut quoted = false;
+    pattern.chars().any(|c| {
+        if c == '\'' {
+            quoted = !quoted;
+        }
+        !quoted && c == 'd'
+    })
+}
+
 /// A date written by a custom pattern such as `dd/MM/yyyy HH:mm`
-/// (TAB-30).
-fn custom_date(days: f64, pattern: &str, locale: &Locale) -> String {
+/// (TAB-30), with the months declined when `with_day`.
+fn custom_date(days: f64, pattern: &str, locale: &Locale, with_day: bool) -> String {
     let day = days.floor();
     let (y, m, d) = date_from_days(day as i64);
     let seconds = ((days - day) * 86_400.0).round() as i64;
@@ -841,7 +854,10 @@ fn custom_date(days: f64, pattern: &str, locale: &Locale) -> String {
                     1 => m.to_string(),
                     2 => format!("{m:02}"),
                     3 => words.short_months[month].to_owned(),
-                    _ => words.months_of[month].to_owned(),
+                    // The month declined, or with its preposition, only
+                    // beside a day: "18 ноября", but "ноябрь 2026".
+                    _ if with_day => words.months_of[month].to_owned(),
+                    _ => words.months[month].to_owned(),
                 }
             }
             'd' => {
@@ -978,7 +994,7 @@ impl Format {
                     match self {
                         Self::DateTime { date, time } => date_text(*d, *date, *time, locale),
                         Self::Custom(c) if is_date_pattern(&c.pattern) => {
-                            custom_date(*d, &c.pattern, locale)
+                            custom_date(*d, &c.pattern, locale, has_day(&c.pattern))
                         }
                         _ => {
                             let time = if d.fract() == 0.0 {
@@ -1081,7 +1097,10 @@ impl Format {
             }
             Self::Custom(c) => {
                 if is_date_pattern(&c.pattern) {
-                    return numeric(custom_date(n, &c.pattern, locale), false);
+                    return numeric(
+                        custom_date(n, &c.pattern, locale, has_day(&c.pattern)),
+                        false,
+                    );
                 }
                 let (text, red) = custom_number(n, &c.pattern, locale);
                 numeric(text, red)
@@ -1115,13 +1134,14 @@ pub fn parse_input<T: crate::CellText>(
     if format.is_text() {
         return (Content::Text(T::from_plain(text)), None);
     }
-    // True and false in English, as formulas write them, and in the
-    // language of the document (B-043).
+    // True and false in English, as formulas write them, in Portuguese,
+    // as Desk read them before its other languages, and in the language
+    // of the document (B-043).
     let upper = trimmed.to_uppercase();
-    if upper == "TRUE" || upper == locale.words.true_word {
+    if matches!(upper.as_str(), "TRUE" | "VERDADEIRO") || upper == locale.words.true_word {
         return (Content::Bool(true), None);
     }
-    if upper == "FALSE" || upper == locale.words.false_word {
+    if matches!(upper.as_str(), "FALSE" | "FALSO") || upper == locale.words.false_word {
         return (Content::Bool(false), None);
     }
     if let Some((n, typed)) = parse_number(trimmed, locale) {
@@ -1179,7 +1199,28 @@ pub fn parse_number(text: &str, locale: &Locale) -> Option<(f64, Option<Format>)
             negative: Negative::Minus,
         });
     }
-    for symbol in [locale.currency.as_str(), "R$", "US$", "$", "€", "£", "¥"] {
+    let symbols = [locale.currency.as_str(), "R$", "US$", "$", "€", "£", "¥"];
+    // A symbol after the amount, as many languages write it: "12,50 €"
+    // (B-043).
+    for symbol in symbols {
+        if let Some(rest) = s.strip_suffix(symbol)
+            && rest.trim_end().ends_with(|c: char| c.is_ascii_digit())
+        {
+            s = rest.trim().to_owned();
+            format = Some(Format::Currency {
+                symbol: symbol.to_owned(),
+                decimals: 2,
+                thousands: true,
+                negative: Negative::Minus,
+                accounting: false,
+            });
+            break;
+        }
+    }
+    for symbol in symbols {
+        if format.is_some() {
+            break;
+        }
         if let Some(rest) = s.strip_prefix(symbol) {
             let rest = rest.trim().to_owned();
             match rest.strip_prefix(['-', '−']) {
@@ -1232,6 +1273,29 @@ pub fn parse_number(text: &str, locale: &Locale) -> Option<(f64, Option<Format>)
                 precision: FractionPrecision::UpTo(1),
             }),
         ));
+    }
+    // A date with dots, as 18.11.2026, is a date, not a number with
+    // groups (B-043).
+    if format.is_none() && s.matches('.').count() >= 2 && parse_date(&s, locale).is_some() {
+        return None;
+    }
+    // Groups of three digits parted by a space, as many regions write
+    // them, or by an apostrophe, as Switzerland does: "1 234,50".
+    if s.contains([' ', '\u{202f}', '’', '\'']) {
+        let mut parts = s.split([' ', '\u{202f}', '’', '\'']);
+        let head = parts.next().unwrap_or_default();
+        let grouped = !head.is_empty()
+            && head.len() <= 3
+            && head.chars().all(|c| c.is_ascii_digit())
+            && parts.all(|p| {
+                p.get(..3)
+                    .is_some_and(|d| d.chars().all(|c| c.is_ascii_digit()))
+                    && !p[3..].starts_with(|c: char| c.is_ascii_digit())
+            });
+        if !grouped {
+            return None;
+        }
+        s.retain(|c| !matches!(c, ' ' | '\u{202f}' | '’' | '\''));
     }
     // Digits, with the separators of the locale or of plain numbers.
     let has_exp = s.contains(['e', 'E']);
@@ -1484,8 +1548,43 @@ mod tests {
         };
         assert_eq!(read("wahr", "de"), Content::Bool(true));
         assert_eq!(read("FALSE", "de"), Content::Bool(false));
-        // Another language's words stay text.
+        // Another language's words stay text, but Portuguese ones are read
+        // everywhere, as before.
         assert!(matches!(read("wahr", "fr"), Content::Text(_)));
+        assert_eq!(read("Verdadeiro", "en"), Content::Bool(true));
+        // A date with dots stays a date when it is typed again.
+        let ru = Locale::from_tag("ru-RU");
+        let shown_day = short.show(&day, &ru).text;
+        assert_eq!(shown_day, "18.11.2026");
+        assert_eq!(read(&shown_day, "ru-RU"), Content::Date(Num(46_344.0)));
+        assert_eq!(read("2026.11.18", "hu-HU"), Content::Date(Num(46_344.0)));
+        assert_eq!(
+            read("1.234.567", "de-DE"),
+            Content::Number(Num(1_234_567.0))
+        );
+        // Numbers and amounts typed as they are shown.
+        assert_eq!(read("1\u{a0}234,50", "pl-PL"), Content::Number(Num(1234.5)));
+        assert_eq!(read("1 234,50", "pl-PL"), Content::Number(Num(1234.5)));
+        assert_eq!(read("1’234.50", "de-CH"), Content::Number(Num(1234.5)));
+        assert!(matches!(read("12 34", "pl-PL"), Content::Text(_)));
+        let typed =
+            parse_input::<String>("12,50 €", &Format::Automatic, &Locale::from_tag("de-DE"));
+        assert_eq!(typed.0, Content::Number(Num(12.5)));
+        assert!(matches!(typed.1, Some(Format::Currency { .. })));
+        let shown_money = money
+            .show(&Value::Number(-1234.5), &Locale::from_tag("fr-FR"))
+            .text;
+        assert_eq!(read(&shown_money, "fr-FR"), Content::Number(Num(-1234.5)));
+        // A month without a day stands alone.
+        assert_eq!(
+            Locale::from_tag("ru").date(46_344.0, "MMMM y"),
+            "ноябрь 2026"
+        );
+        assert_eq!(Locale::from_tag("ru").date(46_344.0, "d MMMM"), "18 ноября");
+        assert_eq!(
+            Locale::from_tag("ca").date(46_344.0, "MMMM 'de' y"),
+            "novembre de 2026"
+        );
     }
 
     #[test]
