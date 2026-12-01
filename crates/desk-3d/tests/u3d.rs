@@ -217,3 +217,145 @@ fn w116_a_broken_u3d_gives_an_error() {
         let _ = import(&broken, &mut |_| None);
     }
 }
+
+#[test]
+fn b_094_the_sets_of_lines_and_points_of_a_u3d_are_read_with_their_colors() {
+    let scene = scene("sets.u3d");
+    assert_eq!(scene.triangle_count(), 0);
+    let lines: Vec<_> = scene
+        .meshes
+        .iter()
+        .filter(|m| !m.lines.is_empty())
+        .collect();
+    let points: Vec<_> = scene
+        .meshes
+        .iter()
+        .filter(|m| !m.points.is_empty())
+        .collect();
+    assert_eq!((lines.len(), points.len()), (1, 1));
+    // The outline of the square, Z up turned Y up: each line by its ends
+    // and its color, which a step gives as it differs from the color of
+    // the lines at the position it splits from.
+    let mesh = lines[0];
+    let red = [1.0, 0.0, 0.0];
+    let green = [0.0, 1.0, 0.0];
+    let blue = [0.0, 0.0, 1.0];
+    let found: Vec<_> = mesh
+        .lines
+        .iter()
+        .map(|l| {
+            let [a, b] = l.map(|i| mesh.positions[i as usize]);
+            (a, b, mesh.colors[l[0] as usize], mesh.colors[l[1] as usize])
+        })
+        .collect();
+    let expected = [
+        ([0.0, 0.0, 0.0], [1.0, 0.0, 0.0], red),
+        ([1.0, 0.0, 0.0], [1.0, 0.0, -1.0], green),
+        ([1.0, 0.0, -1.0], [0.0, 0.0, -1.0], blue),
+        ([0.0, 0.0, 0.0], [0.0, 0.0, -1.0], blue),
+    ];
+    assert_eq!(found.len(), expected.len());
+    for ((a, b, ca, cb), (ea, eb, color)) in found.iter().zip(expected) {
+        assert!(near(*a, ea, 1e-6) && near(*b, eb, 1e-6), "{a:?} {b:?}");
+        assert!(
+            near(*ca, color, 1e-6) && near(*cb, color, 1e-6),
+            "{ca:?} {cb:?}"
+        );
+    }
+    // The points, 2 apart, blue by their shader, in their node moved 5
+    // along X.
+    let mesh = points[0];
+    let at: Vec<_> = mesh
+        .points
+        .iter()
+        .map(|&p| mesh.positions[p as usize])
+        .collect();
+    assert_eq!(at, [[5.0, 0.0, 0.0], [7.0, 0.0, 0.0]]);
+    assert!(mesh.colors.is_empty());
+    assert_eq!(mesh.material.color, [0.0, 0.0, 1.0, 1.0]);
+    // Drawn from above, the lines show in their colors.
+    let above = desk_3d::View {
+        pitch: 90.0,
+        ..desk_3d::View::default()
+    };
+    let image = desk_3d::render(&scene, above, 64, 64).unwrap();
+    assert!(image.chunks(4).any(|p| p[0] > 200 && p[1] < 50));
+    assert!(image.chunks(4).any(|p| p[1] > 200 && p[0] < 50));
+}
+
+/// The width and the height of what is drawn of a scene seen from
+/// above, at a time.
+fn extent(scene: &Scene, seconds: f32) -> (usize, usize) {
+    let above = desk_3d::View {
+        pitch: 90.0,
+        ..desk_3d::View::default()
+    };
+    let image = desk_3d::render_at(scene, above, seconds, 64, 64).unwrap();
+    let drawn: Vec<(usize, usize)> = image
+        .chunks(4)
+        .enumerate()
+        .filter(|(_, p)| p[3] > 128)
+        .map(|(i, _)| (i % 64, i / 64))
+        .collect();
+    let span = |v: Vec<usize>| v.iter().max().unwrap() - v.iter().min().unwrap() + 1;
+    (
+        span(drawn.iter().map(|p| p.0).collect()),
+        span(drawn.iter().map(|p| p.1).collect()),
+    )
+}
+
+#[test]
+fn b_094_a_node_of_a_u3d_turns_as_its_motion_says() {
+    let scene = scene("animated.u3d");
+    // Its three keys at twice their speed: 1 s.
+    let animation = scene.animation.as_ref().expect("an animation");
+    assert!((animation.duration() - 1.0).abs() < 1e-4);
+    // Seen from above, the bar lies along X at the start, along Z after a
+    // quarter turn, and along X again after a half turn.
+    let (w, h) = extent(&scene, 0.0);
+    assert!(w > 3 * h, "{w} {h}");
+    let (w, h) = extent(&scene, 0.5);
+    assert!(h > 3 * w, "{w} {h}");
+    let (w, h) = extent(&scene, 1.0);
+    assert!(w > 3 * h, "{w} {h}");
+}
+
+#[test]
+fn b_094_a_u3d_brings_the_files_it_names_beside_it() {
+    // A file that names sets.u3d, its world hung from a group moved 10
+    // along X, and a texture in quad.png.
+    let bytes = data("beside.u3d");
+    let mut asked = Vec::new();
+    let glb = import(&bytes, &mut |file| {
+        asked.push(file.to_owned());
+        std::fs::read(format!(
+            "{}/tests/data/u3d/{file}",
+            env!("CARGO_MANIFEST_DIR")
+        ))
+        .ok()
+    })
+    .unwrap();
+    assert_eq!(asked, ["sets.u3d", "quad.png"]);
+    let scene = read(&glb).unwrap();
+    let lines = scene.meshes.iter().find(|m| !m.lines.is_empty()).unwrap();
+    let start = lines.positions[lines.lines[0][0] as usize];
+    assert_eq!(start, [10.0, 0.0, 0.0]);
+    let points = scene.meshes.iter().find(|m| !m.points.is_empty()).unwrap();
+    assert_eq!(
+        points.positions[points.points[0] as usize],
+        [15.0, 0.0, 0.0]
+    );
+    // The quad keeps the picture beside it.
+    let quad = scene
+        .meshes
+        .iter()
+        .find(|m| !m.triangles.is_empty())
+        .unwrap();
+    let texture = &scene.textures[quad.material.texture.unwrap()];
+    assert_eq!((texture.width, texture.height), (8, 8));
+    assert_eq!(&texture.rgba[..4], &[255, 0, 0, 255]);
+    // Without the files beside it, the quad is drawn with no texture.
+    let scene = read(&import(&bytes, &mut |_| None).unwrap()).unwrap();
+    assert!(scene.meshes.iter().all(|m| m.lines.is_empty()));
+    assert!(scene.textures.is_empty());
+}

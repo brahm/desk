@@ -496,7 +496,8 @@ impl Builder<'_> {
     /// The meshes of a primitive, placed by the world matrix of its node.
     fn primitive(&mut self, p: &Json, world: &Matrix, joint: usize, owner: &Owner) -> Result<()> {
         let node_world = world;
-        if !matches!(index(p, "mode").unwrap_or(4), 4..=6) {
+        let mode = index(p, "mode").unwrap_or(4);
+        if mode > 6 {
             return Ok(());
         }
         let Some(attributes) = p.get("attributes") else {
@@ -515,6 +516,8 @@ impl Builder<'_> {
             None => (0..count as u32).collect(),
         };
         let mut triangles: Vec<[u32; 3]> = Vec::new();
+        let mut lines: Vec<[u32; 2]> = Vec::new();
+        let mut points: Vec<u32> = Vec::new();
         let mut push = |t: [u32; 3]| {
             if t.iter().all(|i| (*i as usize) < count)
                 && t[0] != t[1]
@@ -524,7 +527,23 @@ impl Builder<'_> {
                 triangles.push(t);
             }
         };
-        match index(p, "mode").unwrap_or(4) {
+        let mut line = |l: [u32; 2]| {
+            if l.iter().all(|i| (*i as usize) < count) {
+                lines.push(l);
+            }
+        };
+        // Points and lines, drawn thin (B-094).
+        match mode {
+            0 => points.extend(order.iter().filter(|i| (**i as usize) < count)),
+            1 => order.as_chunks::<2>().0.iter().for_each(|l| line(*l)),
+            2 | 3 => {
+                order.array_windows::<2>().for_each(|l| line(*l));
+                if let (2, Some(&last), Some(&first)) = (mode, order.last(), order.first())
+                    && order.len() > 2
+                {
+                    line([last, first]);
+                }
+            }
             4 => order.as_chunks::<3>().0.iter().for_each(|t| push(*t)),
             5 => {
                 for (k, &[a, b, c]) in order.array_windows::<3>().enumerate() {
@@ -539,10 +558,10 @@ impl Builder<'_> {
                 }
             }
         }
-        if triangles.is_empty() {
+        if triangles.is_empty() && lines.is_empty() && points.is_empty() {
             return Ok(());
         }
-        self.triangles += triangles.len();
+        self.triangles += triangles.len() + lines.len() + points.len();
         self.corners += count;
         if self.triangles > limits::TRIANGLES || self.corners > limits::CORNERS {
             return Err(Error::TooLarge);
@@ -693,6 +712,8 @@ impl Builder<'_> {
             uvs,
             colors,
             triangles,
+            lines,
+            points,
             material,
         });
         match (&deform, owner.skin) {

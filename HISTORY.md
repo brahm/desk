@@ -39,6 +39,9 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 * Changed: Many sections of balanced columns, and PDFs placed as
   pictures, are laid out and drawn quickly; the coverage of the tests
   is measured per crate (#344).
+* Added: The lines and points of 3D models in U3D and glTF, the
+  motions of the nodes of a U3D, and the files a U3D names beside it
+  (#345).
 
 * Added: The plan of phase W5 of Desk Writer, its files: opening Word
   and current Pages documents and LibreOffice ODT in full, exporting

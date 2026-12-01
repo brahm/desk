@@ -4180,6 +4180,14 @@ paragraph, and objects on a second page.
   400 pages, 64 µs now. Lines with tabs were measured and needed no
   change. A workflow measures the coverage of the tests per crate.
   Nothing moved to another phase.
+- *U3D, the rest (step 10a, B-094):* ECMA-363 could not be fetched, so
+  the reader follows the decoder of reference that MeshLab ships, read
+  as source and not built. Lines and points of U3D and glTF are drawn
+  thin and unlit over their faces and kept as GLB primitives; the motion
+  of a node plays as a glTF animation; file references bring in the
+  U3D files and pictures beside the model, within the limits. Moved to
+  X1: texture layers after the first (B-101), bone motions (B-102) and
+  the filters and name policy of file references (B-103).
 
 ## Decisions, with their reasons and consequences
 

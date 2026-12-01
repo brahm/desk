@@ -17,8 +17,8 @@
 //! the 3D of PDF documents, as its tessellations draw it, or U3D, the
 //! other 3D of PDF documents, is turned into a GLB by [`import`]. A reader takes the meshes of the model with their
 //! places, the colors and textures of their materials, the skins and
-//! shapes that bend them, and leaves the rest: lights and
-//! cameras.
+//! shapes that bend them, the lines and points of glTF and U3D, and
+//! leaves the rest: lights and cameras.
 //!
 //! Files come from anywhere, so the readers treat them as hostile: they
 //! use no unsafe code, index nothing without checking it, and cap the
@@ -234,28 +234,28 @@ pub fn import(bytes: &[u8], files: &mut dyn FnMut(&str) -> Option<Vec<u8>>) -> R
         (Some(Format::Gltf), _) => gltf::pack(bytes, files),
         (None, Some(Import::Obj)) => {
             let read = obj::read(bytes, files)?;
-            if read.scene.triangle_count() == 0 {
+            if read.scene.is_empty() {
                 return Err(Error::Empty);
             }
             glb::write(&read.scene, &read.pictures)
         }
         (None, Some(Import::Fbx)) => {
             let read = fbx::read(bytes, files)?;
-            if read.scene.triangle_count() == 0 {
+            if read.scene.is_empty() {
                 return Err(Error::Empty);
             }
             glb::write(&read.scene, &read.pictures)
         }
         (None, Some(Import::Prc)) => {
             let scene = prc::read(bytes)?;
-            if scene.triangle_count() == 0 {
+            if scene.is_empty() {
                 return Err(Error::Empty);
             }
             glb::write(&scene, &[])
         }
         (None, Some(Import::U3d)) => {
-            let scene = u3d::read(bytes)?;
-            if scene.triangle_count() == 0 {
+            let scene = u3d::read(bytes, files)?;
+            if scene.is_empty() {
                 return Err(Error::Empty);
             }
             glb::write(&scene, &[])
@@ -302,8 +302,10 @@ impl Default for Material {
     }
 }
 
-/// A mesh of triangles, in the space of the scene: Y up, as the models of
-/// USD are by default.
+/// A mesh of triangles, lines and points, in the space of the scene: Y
+/// up, as the models of USD are by default. Lines and points are drawn
+/// with no light, as thin as a pixel or two whatever the size of the
+/// picture (B-094).
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Mesh {
     /// The corners of its triangles.
@@ -319,6 +321,10 @@ pub struct Mesh {
     pub colors: Vec<[f32; 3]>,
     /// Its triangles, by the indices of their corners.
     pub triangles: Vec<[u32; 3]>,
+    /// Its lines, by the indices of their ends.
+    pub lines: Vec<[u32; 2]>,
+    /// Its points, by their indices.
+    pub points: Vec<u32>,
     /// How it is colored.
     pub material: Material,
 }
@@ -337,21 +343,21 @@ pub struct Scene {
 
 impl Scene {
     /// The least and the greatest corner of the box around the scene,
-    /// none when it has no triangle.
+    /// none when it has nothing to draw.
     pub fn bounds(&self) -> Option<([f32; 3], [f32; 3])> {
         let mut lo = [f32::INFINITY; 3];
         let mut hi = [f32::NEG_INFINITY; 3];
         let mut any = false;
         for mesh in &self.meshes {
-            for t in &mesh.triangles {
-                for &i in t {
-                    let Some(p) = mesh.positions.get(i as usize) else {
-                        continue;
-                    };
-                    lo = zip_with(lo, *p, f32::min);
-                    hi = zip_with(hi, *p, f32::max);
-                    any = true;
-                }
+            let drawn = mesh.triangles.iter().flatten();
+            let drawn = drawn.chain(mesh.lines.iter().flatten());
+            for &i in drawn.chain(&mesh.points) {
+                let Some(p) = mesh.positions.get(i as usize) else {
+                    continue;
+                };
+                lo = zip_with(lo, *p, f32::min);
+                hi = zip_with(hi, *p, f32::max);
+                any = true;
             }
         }
         any.then_some((lo, hi))
@@ -360,6 +366,13 @@ impl Scene {
     /// How many triangles it has.
     pub fn triangle_count(&self) -> usize {
         self.meshes.iter().map(|m| m.triangles.len()).sum()
+    }
+
+    /// Whether it has no triangle, line or point to draw.
+    pub fn is_empty(&self) -> bool {
+        self.meshes
+            .iter()
+            .all(|m| m.triangles.is_empty() && m.lines.is_empty() && m.points.is_empty())
     }
 }
 
@@ -396,7 +409,7 @@ pub fn read(bytes: &[u8]) -> Result<Scene> {
         Some(Format::Glb | Format::Gltf) => gltf::read(bytes)?,
         None => return Err(Error::Unknown),
     };
-    if scene.triangle_count() == 0 {
+    if scene.is_empty() {
         return Err(Error::Empty);
     }
     Ok(scene)
