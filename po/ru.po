@@ -1679,11 +1679,11 @@ msgstr "Пред_ыдущий абзац этого стиля"
 
 #: crates/desk-ui/src/document_controls.rs:169
 msgid "_Next Paragraph of the Style"
-msgstr "_Следующий абзац этого стиля"
+msgstr "Сл_едующий абзац этого стиля"
 
 #: crates/desk-ui/src/document_controls.rs:188
 msgid "_First Slide"
-msgstr "Пе_рвый слайд"
+msgstr "П_ервый слайд"
 
 #: crates/desk-ui/src/document_controls.rs:189
 msgid "_Last Slide"
@@ -3213,7 +3213,7 @@ msgstr "_Междустрочный интервал"
 
 #: crates/desk-ui/src/format_pane.rs:337
 msgid "L_ist"
-msgstr "Списо_к"
+msgstr "С_писок"
 
 #: crates/desk-ui/src/format_pane.rs:352 crates/desk-ui/src/format_pane.rs:379
 #: crates/desk-ui/src/format_pane.rs:382 crates/desk-ui/src/formatting.rs:339
@@ -3250,7 +3250,7 @@ msgstr "Сн_ять маску"
 #: crates/desk-ui/src/window/objects.rs:627
 msgctxt "Arrange"
 msgid "Dupl_icate"
-msgstr "Ду_блировать"
+msgstr "Дуб_лировать"
 
 #: crates/desk-ui/src/format_pane.rs:404
 #: crates/desk-ui/src/window/objects.rs:632
@@ -4952,7 +4952,7 @@ msgstr "Сделать стилем _по умолчанию"
 #: crates/desk-ui/src/object_styles_pane.rs:93
 #: crates/desk-ui/src/styles_drawer.rs:1125
 msgid "_Rename Style…"
-msgstr "Пе_реименовать стиль…"
+msgstr "Пере_именовать стиль…"
 
 #: crates/desk-ui/src/object_styles_pane.rs:94
 msgid "De_lete Style"
@@ -7175,7 +7175,7 @@ msgstr "_Вернуть заданный стиль"
 
 #: crates/desk-ui/src/styles_drawer.rs:1102
 msgid "_Select All Uses"
-msgstr "Выделить все _использования"
+msgstr "В_ыделить все использования"
 
 #: crates/desk-ui/src/styles_drawer.rs:1103
 msgid "Re_place All Uses…"
@@ -7756,7 +7756,7 @@ msgstr "_Комментарии"
 #: crates/desk-ui/src/window/header.rs:343
 #: crates/desk-ui/src/window/slides.rs:254
 msgid "Search _Results"
-msgstr "Р_езультаты поиска"
+msgstr "Резул_ьтаты поиска"
 
 #: crates/desk-ui/src/tables/header.rs:171
 msgid "Formula _List"
@@ -8922,7 +8922,7 @@ msgstr "Не больше, чем они показаны на странице"
 
 #: crates/desk-ui/src/window.rs:2120
 msgid "Remove _Trimmed Portions of Movies and Audio"
-msgstr "Удалить _обрезанные части видео и звука"
+msgstr "Удалить обрезанные части _видео и звука"
 
 #: crates/desk-ui/src/window.rs:2126
 msgid "HD 1080p"
@@ -9240,7 +9240,7 @@ msgstr "Вставит_ь с текущим стилем"
 
 #: crates/desk-ui/src/window.rs:5725
 msgid "_Remove Highlights and Comments"
-msgstr "Уб_рать выделения цветом и комментарии"
+msgstr "У_брать выделения цветом и комментарии"
 
 #: crates/desk-ui/src/window.rs:5731
 msgid "_Bold"
@@ -9272,7 +9272,7 @@ msgstr "И_нструменты письма"
 
 #: crates/desk-ui/src/window.rs:5748
 msgid "T_ransformations"
-msgstr "П_реобразования"
+msgstr "Прео_бразования"
 
 #: crates/desk-ui/src/window.rs:5749
 msgid "Su_bstitutions"
@@ -9566,7 +9566,7 @@ msgstr "_Итог"
 
 #: crates/desk-ui/src/window/header.rs:339
 msgid "Page _Thumbnails"
-msgstr "Миниат_юры страниц"
+msgstr "М_иниатюры страниц"
 
 #: crates/desk-ui/src/window/header.rs:340
 msgid "Table of C_ontents"
@@ -9574,7 +9574,7 @@ msgstr "Оглавле_ние"
 
 #: crates/desk-ui/src/window/header.rs:341
 msgid "_Styles"
-msgstr "Ст_или"
+msgstr "_Стили"
 
 #: crates/desk-ui/src/window/header.rs:346
 #: crates/desk-ui/src/window/slides.rs:260
@@ -9887,7 +9887,7 @@ msgstr "Заострить _контур"
 
 #: crates/desk-ui/src/window/objects.rs:591
 msgid "_Reset Text and Object Handles"
-msgstr "Сбросить мар_керы текста и объекта"
+msgstr "С_бросить маркеры текста и объекта"
 
 #: crates/desk-ui/src/window/objects.rs:602
 msgid "Mask with S_hape"

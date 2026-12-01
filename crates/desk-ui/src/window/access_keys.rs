@@ -190,6 +190,7 @@ fn menus() -> Vec<(String, gio::MenuModel)> {
     add("Slides Add Slide", slides::add_slide_menu());
     add("Slides Play", slides::play_menu());
     add("Slides slide", slides::slide_menu());
+    add("Slides thumbnails", crate::thumbnails::thumbnails_menu());
     add("Arrange", objects::arrange_menu());
     add("Shapes", header::shape_menu());
     add("Change Markup", header::markup_menu());
@@ -234,16 +235,17 @@ fn menus() -> Vec<(String, gio::MenuModel)> {
     out
 }
 
-/// The buttons of the dialogs: those a function adds to one dialog, one
-/// after another, read from the source, as English messages.
-fn dialogs() -> Vec<(String, Vec<String>)> {
+/// The labels with an access key that one function of the source shows
+/// together, other than in menus, which [`menus`] builds: the buttons and
+/// rows of a dialog, a bar or a pane. As English messages, by function.
+fn by_function() -> Vec<(String, Vec<String>)> {
     let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("src");
-    let mut files = vec![root.clone()];
+    let mut paths = vec![root];
     let mut out = Vec::new();
-    while let Some(path) = files.pop() {
+    while let Some(path) = paths.pop() {
         if path.is_dir() {
             for entry in std::fs::read_dir(&path).unwrap() {
-                files.push(entry.unwrap().path());
+                paths.push(entry.unwrap().path());
             }
             continue;
         }
@@ -251,79 +253,93 @@ fn dialogs() -> Vec<(String, Vec<String>)> {
             continue;
         }
         let text = std::fs::read_to_string(&path).unwrap();
-        // A dialog's buttons are added on lines close together.
-        let mut group: Vec<String> = Vec::new();
-        let mut last: Option<(String, usize)> = None;
-        for (line, receiver, label) in responses(&text) {
-            let near = last
-                .as_ref()
-                .is_some_and(|(r, l)| *r == receiver && line <= l + 12);
-            if !near && group.len() > 1 {
-                out.push((path.display().to_string(), std::mem::take(&mut group)));
+        // The tests are not shown.
+        let text = text
+            .split("#[cfg(test)]\nmod tests")
+            .next()
+            .unwrap_or_default();
+        for (name, body) in functions(text) {
+            // Menus are built by [`menus`], level by level.
+            if name.contains("menu") || MENU_PARTS.contains(&name.as_str()) {
+                continue;
             }
-            if !near {
-                group.clear();
+            let mut labels: Vec<String> = messages(body)
+                .into_iter()
+                .filter(|m| key(m).is_some())
+                .collect();
+            labels.sort();
+            labels.dedup();
+            if labels.len() > 1 {
+                out.push((format!("{}: {name}", path.display()), labels));
             }
-            group.push(label);
-            last = Some((receiver, line));
-        }
-        if group.len() > 1 {
-            out.push((path.display().to_string(), group));
         }
     }
     out
 }
 
-/// The calls of `add_response` in a text with a message of their own:
-/// the line, the dialog and the message of the button.
-fn responses(text: &str) -> Vec<(usize, String, String)> {
-    {
-        let mut out = Vec::new();
-        let needle = ".add_response(";
-        let mut from = 0;
-        while let Some(at) = text[from..].find(needle).map(|i| i + from) {
-            from = at + needle.len();
-            let receiver: String = text[..at]
+/// Functions that fill menus without "menu" in their names.
+const MENU_PARTS: &[&str] = &[
+    "fill_undo",
+    "fill_guesses",
+    "fill_hyphenation",
+    "field_items",
+    "fill_steps",
+    "step_labels",
+    "fill_history",
+    "contact_items",
+    "more_commands",
+];
+
+/// The functions of a text, by name, each with its body up to the next
+/// function.
+fn functions(text: &str) -> Vec<(String, &str)> {
+    let mut starts = Vec::new();
+    let mut at = 0;
+    for line in text.split_inclusive('\n') {
+        let trimmed = line.trim_start();
+        let rest = trimmed
+            .strip_prefix("pub(crate) ")
+            .or_else(|| trimmed.strip_prefix("pub(super) "))
+            .or_else(|| trimmed.strip_prefix("pub "))
+            .unwrap_or(trimmed);
+        if let Some(rest) = rest.strip_prefix("fn ") {
+            let name: String = rest
                 .chars()
-                .rev()
                 .take_while(|c| c.is_alphanumeric() || *c == '_')
-                .collect::<Vec<_>>()
-                .into_iter()
-                .rev()
                 .collect();
-            let rest = &text[from..];
-            let Some(close) = rest.find(')') else {
-                continue;
-            };
-            let args = &rest[..close.min(rest.len())];
-            let Some(tr_at) = rest.find("&tr(\"") else {
-                continue;
-            };
-            // Only a message of this call.
-            let after_first_comma = args.find(',').unwrap_or(0);
-            if tr_at < after_first_comma || tr_at > args.len() + 6 {
-                continue;
-            }
-            let message = &rest[tr_at + 5..];
-            let Some(end) = message.find("\")") else {
-                continue;
-            };
-            let line = text[..at].lines().count();
-            out.push((line, receiver, message[..end].to_owned()));
+            starts.push((at, name));
         }
-        out
+        at += line.len();
     }
+    starts
+        .iter()
+        .enumerate()
+        .map(|(i, (from, name))| {
+            let to = starts.get(i + 1).map_or(text.len(), |(t, _)| *t);
+            (name.clone(), &text[*from..to])
+        })
+        .collect()
 }
 
-/// The buttons that a bar or pane shows together with their keys.
-const BARS: &[&[&str]] = &[
-    // The find bar.
-    &["Replace _All", "_Replace", "Replace & _Find"],
-    // The drawing bar.
-    &[
-        "_Pen", "Pen_cil", "C_rayon", "_Fill", "_Eraser", "_Width", "_Done",
-    ],
-];
+/// The messages a text translates with `tr("...")`, written in full.
+fn messages(text: &str) -> Vec<String> {
+    let mut out = Vec::new();
+    let mut rest = text;
+    while let Some(at) = rest.find("tr(\"") {
+        let before = rest[..at].chars().next_back();
+        rest = &rest[at + 4..];
+        // `tr(`, not `ctr(` or `trc(`.
+        if before.is_some_and(|c| c.is_alphanumeric() || c == '_') {
+            continue;
+        }
+        let Some(end) = rest.find("\")") else { break };
+        let message = &rest[..end];
+        if !message.contains('\\') && !message.contains('"') {
+            out.push(message.to_owned());
+        }
+    }
+    out
+}
 
 /// Two labels of one level whose keys are alike in a language and differ
 /// in English.
@@ -353,19 +369,39 @@ fn gnm_09_keys_are_read_from_labels() {
 
 #[test]
 fn gnm_09_dialogs_are_found_in_the_source() {
-    let dialogs = dialogs();
-    assert!(
-        dialogs
+    let found = by_function();
+    let has = |labels: &[&str]| {
+        found
             .iter()
-            .any(|(_, d)| d.contains(&"_Discard".to_owned()) && d.contains(&"_Save".to_owned())),
-        "{dialogs:?}"
-    );
+            .any(|(_, f)| labels.iter().all(|l| f.contains(&(*l).to_owned())))
+    };
+    // The buttons of Save Changes?, the find bar and the drawing bar.
+    assert!(has(&["_Discard", "_Save", "_Cancel"]), "{found:?}");
+    assert!(has(&["Replace _All", "_Replace", "Replace & _Find"]));
+    assert!(has(&["_Pen", "C_rayon"]));
+}
+
+/// A text as a string of JSON.
+fn json(text: &str) -> String {
+    let mut out = String::from("\"");
+    for c in text.chars() {
+        match c {
+            '"' => out.push_str("\\\""),
+            '\\' => out.push_str("\\\\"),
+            c if (c as u32) < 0x20 => out.push_str(&format!("\\u{:04x}", c as u32)),
+            c => out.push(c),
+        }
+    }
+    out.push('"');
+    out
 }
 
 #[test]
 fn gnm_09_items_shown_together_have_keys_of_their_own() {
     // Open Recent reads the recent files of GTK, which needs a display.
-    crate::with_gtk(items_have_keys_of_their_own);
+    if crate::with_gtk(items_have_keys_of_their_own).is_none() {
+        eprintln!("no display: the access keys of the menus are not checked");
+    }
 }
 
 fn items_have_keys_of_their_own() {
@@ -375,17 +411,20 @@ fn items_have_keys_of_their_own() {
             .map(|(name, menu)| (name, levels(&menu)))
             .collect()
     });
-    let dialogs = dialogs();
-    // For translators: the labels shown together, as JSON.
+    let functions = by_function();
+    // For the scripts that place keys: the labels shown together, as
+    // JSON, a list of lists of English labels.
     if let Ok(path) = std::env::var("DESK_ACCESS_KEYS") {
-        let groups: Vec<&Vec<String>> = english
+        let groups: Vec<String> = english
             .iter()
             .flat_map(|(_, levels)| levels)
-            .chain(dialogs.iter().map(|(_, d)| d))
+            .chain(functions.iter().map(|(_, f)| f))
+            .map(|g| {
+                let labels: Vec<String> = g.iter().map(|l| json(l)).collect();
+                format!("[{}]", labels.join(", "))
+            })
             .collect();
-        let bars: Vec<Vec<&str>> = BARS.iter().map(|b| b.to_vec()).collect();
-        let json = format!("{{\"menus\": {groups:?}, \"bars\": {bars:?}}}");
-        std::fs::write(path, json).unwrap();
+        std::fs::write(path, format!("[{}]", groups.join(",\n"))).unwrap();
     }
     let mut failures = Vec::new();
     for language in languages() {
@@ -399,18 +438,11 @@ fn items_have_keys_of_their_own() {
                 }
             }
         }
-        let groups = dialogs
-            .iter()
-            .map(|(file, d)| (file.as_str(), d.clone()))
-            .chain(
-                BARS.iter()
-                    .map(|b| ("bar", b.iter().map(|s| (*s).to_owned()).collect())),
-            );
-        for (file, group) in groups {
+        for (place, group) in &functions {
             let translated: Vec<String> =
                 in_language(Some(language), || group.iter().map(|m| tr(m)).collect());
-            for pair in shared(&group, &translated) {
-                failures.push(format!("{language}: {file}: {pair}"));
+            for pair in shared(group, &translated) {
+                failures.push(format!("{language}: {place}: {pair}"));
             }
         }
     }

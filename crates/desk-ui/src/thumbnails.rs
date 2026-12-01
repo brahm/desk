@@ -661,15 +661,7 @@ impl Thumbnails {
     }
 
     fn connect_menu(self: &Rc<Self>) {
-        let menu = gio::Menu::new();
-        menu.append(Some(&tr("Cu_t")), Some("thumbs.cut"));
-        menu.append(Some(&tr("_Copy")), Some("thumbs.copy"));
-        menu.append(Some(&tr("_Paste")), Some("thumbs.paste"));
-        menu.append(Some(&tr("D_uplicate")), Some("thumbs.duplicate"));
-        menu.append(Some(&tr("_Delete")), Some("thumbs.delete"));
-        let all = gio::Menu::new();
-        all.append(Some(&tr("Select _All")), Some("thumbs.select-all"));
-        menu.append_section(None, &all);
+        let menu = thumbnails_menu();
         let popover = gtk::PopoverMenu::from_model(Some(&menu));
         popover.set_parent(&self.list);
         popover.set_has_arrow(false);
@@ -682,4 +674,18 @@ impl Thumbnails {
         });
         self.list.add_controller(click);
     }
+}
+
+/// The context menu of the thumbnails of slides.
+pub(crate) fn thumbnails_menu() -> gio::Menu {
+    let menu = gio::Menu::new();
+    menu.append(Some(&tr("Cu_t")), Some("thumbs.cut"));
+    menu.append(Some(&tr("_Copy")), Some("thumbs.copy"));
+    menu.append(Some(&tr("_Paste")), Some("thumbs.paste"));
+    menu.append(Some(&tr("D_uplicate")), Some("thumbs.duplicate"));
+    menu.append(Some(&tr("_Delete")), Some("thumbs.delete"));
+    let all = gio::Menu::new();
+    all.append(Some(&tr("Select _All")), Some("thumbs.select-all"));
+    menu.append_section(None, &all);
+    menu
 }

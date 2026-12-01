@@ -136,7 +136,7 @@ msgstr "_Posisi"
 
 #: crates/desk-ui/src/auto_numbers.rs:55 crates/desk-ui/src/format_pane.rs:335
 msgid "_Alignment"
-msgstr "Perataa_n"
+msgstr "Pera_taan"
 
 #: crates/desk-ui/src/auto_numbers.rs:57 crates/desk-ui/src/formatting.rs:244
 #: crates/desk-ui/src/tab_stops.rs:41 crates/desk-ui/src/table_pane.rs:372
@@ -208,7 +208,7 @@ msgstr "Seluruh Dokumen"
 #: crates/desk-ui/src/window/format_actions.rs:428
 #: crates/desk-ui/src/window/objects.rs:430
 msgid "_Cancel"
-msgstr "B_atal"
+msgstr "_Batal"
 
 #: crates/desk-ui/src/auto_numbers.rs:92
 #: crates/desk-ui/src/contents_page.rs:120
@@ -1250,7 +1250,7 @@ msgstr "Komentar oleh {author}"
 #: crates/desk-ui/src/comments_page.rs:608
 #: crates/desk-ui/src/drawing_bar.rs:121 crates/desk-ui/src/window.rs:521
 msgid "_Done"
-msgstr "Seles_ai"
+msgstr "_Selesai"
 
 #: crates/desk-ui/src/comments_page.rs:733
 msgid "Unknown Author"
@@ -4223,7 +4223,7 @@ msgstr[0] ""
 #: crates/desk-ui/src/lib.rs:979 crates/desk-ui/src/window.rs:3797
 #: crates/desk-ui/src/window.rs:3844
 msgid "_Discard"
-msgstr "B_uang"
+msgstr "Bu_ang"
 
 #: crates/desk-ui/src/lib.rs:980
 msgid "_Recover"
@@ -5288,7 +5288,7 @@ msgstr "Kata Sandi _Lama"
 
 #: crates/desk-ui/src/password.rs:129
 msgid "_New Password"
-msgstr "K_ata Sandi Baru"
+msgstr "Kata _Sandi Baru"
 
 #: crates/desk-ui/src/password.rs:134 crates/desk-ui/src/password.rs:236
 msgid "_Verify"
@@ -5882,7 +5882,7 @@ msgstr[0] "{n} Komentar"
 
 #: crates/desk-ui/src/review_bar.rs:187
 msgid "Acc_ept Change"
-msgstr "T_erima Perubahan"
+msgstr "Te_rima Perubahan"
 
 #: crates/desk-ui/src/review_bar.rs:188
 msgid "Re_ject Change"
@@ -5894,7 +5894,7 @@ msgstr "Terima Semua _Perubahan"
 
 #: crates/desk-ui/src/review_bar.rs:196 crates/desk-ui/src/window.rs:5273
 msgid "_Reject All Changes"
-msgstr "Tolak Se_mua Perubahan"
+msgstr "To_lak Semua Perubahan"
 
 #: crates/desk-ui/src/review_bar.rs:202
 msgid "_Save a Copy as Final…"
@@ -7041,7 +7041,7 @@ msgstr "Terapkan Gaya Baru Ini Saat Dibuat"
 
 #: crates/desk-ui/src/styles_drawer.rs:626
 msgid "C_reate"
-msgstr "_Buat"
+msgstr "B_uat"
 
 #: crates/desk-ui/src/styles_drawer.rs:669
 msgid "Cannot Make the Style"
@@ -7120,7 +7120,7 @@ msgstr "Enter setelah paragraf “{name}” memulai paragraf dengan gaya ini."
 
 #: crates/desk-ui/src/styles_drawer.rs:825
 msgid "_Set"
-msgstr "At_ur"
+msgstr "_Atur"
 
 #: crates/desk-ui/src/styles_drawer.rs:840
 msgid "Cannot Set the Following Style"
@@ -7524,7 +7524,7 @@ msgstr "_Hitung"
 
 #: crates/desk-ui/src/tables/bars.rs:263
 msgid "_Product"
-msgstr "Hasil Ka_li"
+msgstr "Ha_sil Kali"
 
 #: crates/desk-ui/src/tables/bars.rs:271
 msgid "More _Functions…"
@@ -7679,12 +7679,12 @@ msgstr "Urun_gkan"
 
 #: crates/desk-ui/src/tables/header.rs:153 crates/desk-ui/src/undo_names.rs:333
 msgid "_Redo"
-msgstr "U_langi"
+msgstr "Ulang_i"
 
 #: crates/desk-ui/src/tables/header.rs:154 crates/desk-ui/src/window.rs:3250
 #: crates/desk-ui/src/window.rs:5718 crates/desk-ui/src/window.rs:6213
 msgid "_Deselect All"
-msgstr "Batalkan Semua P_ilihan"
+msgstr "Batalkan Semua Pili_han"
 
 #: crates/desk-ui/src/tables/header.rs:155
 msgid "_Previous Sheet"
@@ -8959,7 +8959,7 @@ msgstr ""
 
 #: crates/desk-ui/src/window.rs:2361 crates/desk-ui/src/window.rs:3846
 msgid "Save as _New File"
-msgstr "Simpan sebagai Berkas _Baru"
+msgstr "_Simpan sebagai Berkas Baru"
 
 #: crates/desk-ui/src/window.rs:2362 crates/desk-ui/src/window.rs:3845
 msgid "Save _Over"
@@ -9209,7 +9209,7 @@ msgstr "Hapus S_orotan dan Komentar"
 
 #: crates/desk-ui/src/window.rs:5731
 msgid "_Bold"
-msgstr "_Tebal"
+msgstr "Te_bal"
 
 #: crates/desk-ui/src/window.rs:5732
 msgid "_Italic"
@@ -9233,7 +9233,7 @@ msgstr "Tempel Ga_ya"
 
 #: crates/desk-ui/src/window.rs:5747
 msgid "_Writing Tools"
-msgstr "Alat M_enulis"
+msgstr "Ala_t Menulis"
 
 #: crates/desk-ui/src/window.rs:5748
 msgid "T_ransformations"
@@ -9241,7 +9241,7 @@ msgstr "Transf_ormasi"
 
 #: crates/desk-ui/src/window.rs:5749
 msgid "Su_bstitutions"
-msgstr "Subs_titusi"
+msgstr "Su_bstitusi"
 
 #: crates/desk-ui/src/window.rs:5750 crates/desk-ui/src/window/header.rs:344
 #: crates/desk-ui/src/window/slides.rs:255
@@ -9298,11 +9298,11 @@ msgstr "Selalu Tampil_kan Ekstensi Nama Berkas"
 
 #: crates/desk-ui/src/window.rs:6068
 msgid "Change _Field"
-msgstr "Uba_h Kolom Isian"
+msgstr "Ubah _Kolom Isian"
 
 #: crates/desk-ui/src/window.rs:6070
 msgid "Use as _Sender Field"
-msgstr "Gunakan sebagai _Kolom Isian Pengirim"
+msgstr "Gunakan s_ebagai Kolom Isian Pengirim"
 
 #: crates/desk-ui/src/window.rs:6075
 msgid "Fill With _My Card"
@@ -9310,7 +9310,7 @@ msgstr "Isi _dengan Kartu Saya"
 
 #: crates/desk-ui/src/window.rs:6081
 msgid "Single _Line Address"
-msgstr "Alamat Satu _Baris"
+msgstr "A_lamat Satu Baris"
 
 #: crates/desk-ui/src/window.rs:6110
 msgid "{name} copy"
@@ -9519,7 +9519,7 @@ msgstr "_Info Dokumen"
 
 #: crates/desk-ui/src/window/header.rs:322
 msgid "_Markup"
-msgstr "Ma_rkah"
+msgstr "_Markah"
 
 #: crates/desk-ui/src/window/header.rs:323
 msgid "Markup _Without Deletions"

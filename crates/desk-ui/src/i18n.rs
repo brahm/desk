@@ -239,11 +239,16 @@ thread_local! {
 /// `None`, on this thread.
 #[cfg(test)]
 pub(crate) fn in_language<T>(language: Option<&str>, f: impl FnOnce() -> T) -> T {
+    /// Puts back the language the thread had, also when `f` panics.
+    struct Back(Option<Option<&'static Catalog>>);
+    impl Drop for Back {
+        fn drop(&mut self) {
+            TEST_CATALOG.with(|c| c.set(self.0));
+        }
+    }
     let catalog = language.map(|l| choose(&[l]).expect("a catalog"));
-    let before = TEST_CATALOG.with(|c| c.replace(Some(catalog)));
-    let out = f();
-    TEST_CATALOG.with(|c| c.set(before));
-    out
+    let _back = Back(TEST_CATALOG.with(|c| c.replace(Some(catalog))));
+    f()
 }
 
 /// The languages Desk has a catalog of.
