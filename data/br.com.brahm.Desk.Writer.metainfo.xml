@@ -11,6 +11,7 @@
   <summary xml:lang="fr">Écrivez et mettez en page des documents</summary>
   <summary xml:lang="pt">Escreva e pagine documentos</summary>
   <summary xml:lang="pt-BR">Escreva e diagrame documentos</summary>
+  <summary xml:lang="ru">Пишите и верстайте документы</summary>
   <developer id="br.com.brahm">
     <name>Desk contributors</name>
   </developer>
@@ -45,6 +46,12 @@
       com aplicativos simples e focados, desenhados para funcionar juntos e com
       o GNOME. Ele faz processamento de texto e diagramação no mesmo aplicativo,
       salva texto OpenDocument e abre os documentos do Pages ’09.
+    </p>
+    <p xml:lang="ru">
+      Desk Writer — текстовый процессор Desk, офисного пакета простых
+      и сосредоточенных приложений, созданных для совместной работы друг
+      с другом и с GNOME. Он объединяет обработку текста и вёрстку в одном
+      приложении, сохраняет текст OpenDocument и открывает документы Pages ’09.
     </p>
     <p>
       Desk Writer is in development. Text, styles, lists, sections, notes,
@@ -87,6 +94,13 @@
       controle de alterações, modelos, arquivos do Word e impressão ainda
       estão por vir.
     </p>
+    <p xml:lang="ru">
+      Desk Writer находится в разработке. Текст, стили, списки, разделы,
+      сноски, оглавления, изображения, фигуры, текстовые блоки, медиафайлы,
+      таблицы и диаграммы готовы, в окне с документами во вкладках, панелью
+      «Формат» рядом и автоматическим сохранением с версиями. Комментарии
+      и отслеживание изменений, шаблоны, файлы Word и печать ещё впереди.
+    </p>
   </description>
   <screenshots>
     <screenshot type="default">
@@ -95,6 +109,7 @@
       <caption xml:lang="fr">Un rapport avec le panneau Format à côté</caption>
       <caption xml:lang="pt">Um relatório com o painel Formato ao lado</caption>
       <caption xml:lang="pt-BR">Um relatório com o painel Formatar ao lado</caption>
+      <caption xml:lang="ru">Отчёт с панелью «Формат» рядом</caption>
       <image>https://raw.githubusercontent.com/brahm/desk/main/data/screenshots/writer-window.png</image>
     </screenshot>
     <screenshot>
@@ -103,6 +118,7 @@
       <caption xml:lang="fr">Le menu des polices, ouvert depuis la ligne Famille</caption>
       <caption xml:lang="pt">O menu de fontes, aberto a partir da linha Família</caption>
       <caption xml:lang="pt-BR">O popover de Fontes, aberto pela linha Família</caption>
+      <caption xml:lang="ru">Меню шрифтов, открытое из строки «Семейство»</caption>
       <image>https://raw.githubusercontent.com/brahm/desk/main/data/screenshots/writer-fonts.png</image>
     </screenshot>
     <screenshot>
@@ -111,6 +127,7 @@
       <caption xml:lang="fr">Rechercher, dans la barre de titre</caption>
       <caption xml:lang="pt">Procurar, na barra de título</caption>
       <caption xml:lang="pt-BR">Buscar, na barra de título</caption>
+      <caption xml:lang="ru">Поиск в строке заголовка</caption>
       <image>https://raw.githubusercontent.com/brahm/desk/main/data/screenshots/writer-find.png</image>
     </screenshot>
     <screenshot>
@@ -119,6 +136,7 @@
       <caption xml:lang="fr">La même fenêtre dans le style sombre</caption>
       <caption xml:lang="pt">A mesma janela no estilo escuro</caption>
       <caption xml:lang="pt-BR">A mesma janela no estilo escuro</caption>
+      <caption xml:lang="ru">То же окно в тёмном стиле</caption>
       <image>https://raw.githubusercontent.com/brahm/desk/main/data/screenshots/writer-dark.png</image>
     </screenshot>
   </screenshots>

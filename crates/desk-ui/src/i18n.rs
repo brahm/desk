@@ -322,6 +322,21 @@ mod tests {
     }
 
     #[test]
+    fn gnm_09_russian_is_built_in() {
+        let catalog = choose(&["ru_RU.UTF-8", "ru_RU", "ru", "C"]).expect("ru");
+        assert_eq!(catalog.language, "ru");
+        assert_eq!(lookup(Some(catalog), "_Save").unwrap()[0], "_Сохранить");
+        // Russian has three forms: 1 and 21, 2 to 4, and 5 to 20 with 11.
+        let words = lookup(Some(catalog), "{n} word").unwrap();
+        let word = |n| words[catalog.plural.form(n)];
+        assert_eq!(word(1), "{n} слово");
+        assert_eq!(word(21), "{n} слово");
+        assert_eq!(word(3), "{n} слова");
+        assert_eq!(word(5), "{n} слов");
+        assert_eq!(word(11), "{n} слов");
+    }
+
+    #[test]
     fn gnm_09_plural_rules_of_gettext_are_worked_out() {
         let english = Plural {
             rule: "n != 1",
