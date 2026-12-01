@@ -36,6 +36,9 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 * Changed: Long documents stay quick: a key lays out again only the
   paragraph it changed, and the page thumbnails and the outline draw
   only what changed, what is in view first (#343).
+* Changed: Many sections of balanced columns, and PDFs placed as
+  pictures, are laid out and drawn quickly; the coverage of the tests
+  is measured per crate (#344).
 
 * Added: The plan of phase W5 of Desk Writer, its files: opening Word
   and current Pages documents and LibreOffice ODT in full, exporting
