@@ -194,9 +194,14 @@ fn shown(name: &str) -> Option<String> {
 /// A label of the form `format`, with the name of a change in place of
 /// `{action}`. In English the name keeps its capitals ("Undo Typing"); a
 /// translation follows the capitalization of GNOME in its language, with
-/// only the first word capitalized ("Desfazer digitação").
+/// only the first word capitalized ("Desfazer digitação"), unless it puts
+/// `{Action}` for a name that keeps its capital, as German nouns do
+/// ("Rückgängig: Tippen").
 fn label(format: &str, name: &str) -> String {
     let translated = tr(format);
+    if translated.contains("{Action}") {
+        return translated.replace("{Action}", name);
+    }
     let name = if translated == format {
         name.to_owned()
     } else {
@@ -212,7 +217,7 @@ fn label(format: &str, name: &str) -> String {
 /// The label of Undo for the change it takes back.
 pub fn undo_label(name: Option<&str>) -> String {
     match name.and_then(shown) {
-        Some(name) => label("_Undo {action}", &name),
+        Some(name) => label(n_("_Undo {action}"), &name),
         None => tr("_Undo"),
     }
 }
@@ -220,7 +225,7 @@ pub fn undo_label(name: Option<&str>) -> String {
 /// The label of Redo for the change it brings back.
 pub fn redo_label(name: Option<&str>) -> String {
     match name.and_then(shown) {
-        Some(name) => label("_Redo {action}", &name),
+        Some(name) => label(n_("_Redo {action}"), &name),
         None => tr("_Redo"),
     }
 }

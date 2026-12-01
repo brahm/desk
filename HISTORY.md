@@ -54,6 +54,8 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
   by Claude for native speakers to review (#351).
 * Added: Desk Writer in Indonesian, its interface and its guide,
   translated by Claude for native speakers to review (#352).
+* Fixed: Undo and Redo name the change in every language of Desk
+  Writer, not in English ("Rückgängig: Tippen").
 
 * Added: The plan of phase W5 of Desk Writer, its files: opening Word
   and current Pages documents and LibreOffice ODT in full, exporting

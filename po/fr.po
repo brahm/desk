@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Desk\n"
 "Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
-"POT-Creation-Date: 2026-12-01 02:06+0000\n"
+"POT-Creation-Date: 2026-12-01 10:25+0000\n"
 "PO-Revision-Date: 2026-12-01 06:00+0000\n"
 "Last-Translator: Claude (machine translation, to be reviewed)\n"
 "Language-Team: French\n"
@@ -31,7 +31,7 @@ msgid "Text Box"
 msgstr "Zone de texte"
 
 #: crates/desk-ui/src/adjust_dialog.rs:147
-#: crates/desk-ui/src/outline_view.rs:97
+#: crates/desk-ui/src/outline_view.rs:116
 msgid "Levels"
 msgstr "Niveaux"
 
@@ -189,13 +189,13 @@ msgstr "Document entier"
 #: crates/desk-ui/src/custom_format.rs:304 crates/desk-ui/src/editing.rs:4946
 #: crates/desk-ui/src/equation_editor.rs:122 crates/desk-ui/src/export.rs:175
 #: crates/desk-ui/src/export.rs:314 crates/desk-ui/src/export.rs:547
-#: crates/desk-ui/src/export.rs:786 crates/desk-ui/src/language_region.rs:311
+#: crates/desk-ui/src/export.rs:786 crates/desk-ui/src/language_region.rs:315
 #: crates/desk-ui/src/password.rs:72 crates/desk-ui/src/password.rs:144
 #: crates/desk-ui/src/styles_drawer.rs:625
 #: crates/desk-ui/src/styles_drawer.rs:687
 #: crates/desk-ui/src/styles_drawer.rs:824
 #: crates/desk-ui/src/styles_drawer.rs:897
-#: crates/desk-ui/src/tables/window.rs:802 crates/desk-ui/src/thumbnails.rs:395
+#: crates/desk-ui/src/tables/window.rs:802 crates/desk-ui/src/thumbnails.rs:571
 #: crates/desk-ui/src/window.rs:2068 crates/desk-ui/src/window.rs:2147
 #: crates/desk-ui/src/window.rs:2195 crates/desk-ui/src/window.rs:2360
 #: crates/desk-ui/src/window.rs:2504 crates/desk-ui/src/window.rs:2543
@@ -276,8 +276,11 @@ msgid "Captured Pages"
 msgstr "Pages capturées"
 
 #: crates/desk-ui/src/captured_pages.rs:22
-msgid "Capture the section at the cursor to insert its pages again in this document."
-msgstr "Capturez la section du curseur pour insérer de nouveau ses pages dans ce document."
+msgid ""
+"Capture the section at the cursor to insert its pages again in this document."
+msgstr ""
+"Capturez la section du curseur pour insérer de nouveau ses pages dans ce "
+"document."
 
 #: crates/desk-ui/src/captured_pages.rs:30
 #: crates/desk-ui/src/page_templates.rs:32 crates/desk-ui/src/window.rs:2536
@@ -1331,7 +1334,7 @@ msgid "Date and Time"
 msgstr "Date et heure"
 
 #: crates/desk-ui/src/custom_format.rs:20
-#: crates/desk-ui/src/language_region.rs:257
+#: crates/desk-ui/src/language_region.rs:261
 #: crates/desk-ui/src/table_pane.rs:28 crates/desk-ui/src/tables/bars.rs:38
 msgid "Number"
 msgstr "Nombre"
@@ -1342,7 +1345,7 @@ msgstr "Nombre"
 #: crates/desk-ui/src/editing/objects.rs:1871 crates/desk-ui/src/fonts.rs:367
 #: crates/desk-ui/src/formatting.rs:389 crates/desk-ui/src/formatting.rs:451
 #: crates/desk-ui/src/function_browser.rs:23 crates/desk-ui/src/inspector.rs:71
-#: crates/desk-ui/src/outline_view.rs:361
+#: crates/desk-ui/src/outline_view.rs:480
 #: crates/desk-ui/src/page_templates_pane.rs:29
 #: crates/desk-ui/src/table_pane.rs:35
 #: crates/desk-ui/src/tables/inspector.rs:196
@@ -1359,7 +1362,7 @@ msgid "Decimal"
 msgstr "Décimal"
 
 #: crates/desk-ui/src/custom_format.rs:33
-#: crates/desk-ui/src/language_region.rs:257
+#: crates/desk-ui/src/language_region.rs:261
 #: crates/desk-ui/src/table_pane.rs:29
 msgid "Currency"
 msgstr "Monnaie"
@@ -1464,7 +1467,7 @@ msgstr "Format"
 #: crates/desk-ui/src/custom_format.rs:119
 #: crates/desk-ui/src/drawing_pane.rs:76
 #: crates/desk-ui/src/equation_editor.rs:110
-#: crates/desk-ui/src/language_region.rs:255
+#: crates/desk-ui/src/language_region.rs:259
 #: crates/desk-ui/src/mail_merge.rs:270 crates/desk-ui/src/record_dialog.rs:142
 #: crates/desk-ui/src/record_dialog.rs:200
 msgid "Preview"
@@ -1508,7 +1511,7 @@ msgstr "Les cellules qui utilisent « {name} » prendront le format Automatiqu
 #: crates/desk-ui/src/shape_popover.rs:303
 #: crates/desk-ui/src/tables/header.rs:265
 #: crates/desk-ui/src/tables/header.rs:288 crates/desk-ui/src/templates.rs:459
-#: crates/desk-ui/src/thumbnails.rs:396 crates/desk-ui/src/thumbnails.rs:493
+#: crates/desk-ui/src/thumbnails.rs:572 crates/desk-ui/src/thumbnails.rs:669
 #: crates/desk-ui/src/window.rs:2772 crates/desk-ui/src/window.rs:3551
 msgid "_Delete"
 msgstr "_Supprimer"
@@ -1966,11 +1969,16 @@ msgstr "_Ouvrir"
 msgid ""
 "{link}\n"
 "\n"
-"Desk can open links of documents to the web at once, ask first each time, or never open them. Links to other documents always open. You can change this in Preferences."
+"Desk can open links of documents to the web at once, ask first each time, or "
+"never open them. Links to other documents always open. You can change this "
+"in Preferences."
 msgstr ""
 "{link}\n"
 "\n"
-"Desk peut ouvrir les liens des documents vers le web aussitôt, demander d’abord à chaque fois, ou ne jamais les ouvrir. Les liens vers d’autres documents s’ouvrent toujours. Vous pouvez modifier ce choix dans les Préférences."
+"Desk peut ouvrir les liens des documents vers le web aussitôt, demander "
+"d’abord à chaque fois, ou ne jamais les ouvrir. Les liens vers d’autres "
+"documents s’ouvrent toujours. Vous pouvez modifier ce choix dans les "
+"Préférences."
 
 #: crates/desk-ui/src/editing.rs:4954
 msgid "Open Links to the Web?"
@@ -2305,7 +2313,7 @@ msgstr "Majuscules"
 
 #: crates/desk-ui/src/effects.rs:342
 #: crates/desk-ui/src/object_styles_pane.rs:44
-#: crates/desk-ui/src/outline_view.rs:125
+#: crates/desk-ui/src/outline_view.rs:144
 msgid "Outline"
 msgstr "Contour"
 
@@ -2509,7 +2517,7 @@ msgstr "Options avancées"
 msgid "Cate_gory"
 msgstr "Caté_gorie"
 
-#: crates/desk-ui/src/export.rs:292 crates/desk-ui/src/language_region.rs:229
+#: crates/desk-ui/src/export.rs:292 crates/desk-ui/src/language_region.rs:233
 msgid "_Language"
 msgstr "_Langue"
 
@@ -2562,7 +2570,8 @@ msgid "Replace {name}?"
 msgstr "Remplacer {name} ?"
 
 #: crates/desk-ui/src/export.rs:783 crates/desk-ui/src/window.rs:3142
-msgid "A file with this name already exists. Replacing it overwrites its contents."
+msgid ""
+"A file with this name already exists. Replacing it overwrites its contents."
 msgstr "Un fichier de ce nom existe déjà. Le remplacer écrase son contenu."
 
 #: crates/desk-ui/src/export.rs:787 crates/desk-ui/src/find.rs:254
@@ -2688,7 +2697,8 @@ msgstr "Enregistrer le remplissage"
 
 #: crates/desk-ui/src/fill_rows.rs:208
 msgid "Keeps this fill here, to use again in any document"
-msgstr "Garde ce remplissage ici, pour le réutiliser dans n’importe quel document"
+msgstr ""
+"Garde ce remplissage ici, pour le réutiliser dans n’importe quel document"
 
 #: crates/desk-ui/src/fill_rows.rs:229 crates/desk-ui/src/fill_rows.rs:232
 #: crates/desk-ui/src/fill_rows.rs:234
@@ -2721,15 +2731,20 @@ msgstr "Les images ne sont pas enregistrées ici."
 
 #: crates/desk-ui/src/fill_rows.rs:410
 msgid "This gradient has more colors or values than a saved fill keeps."
-msgstr "Ce dégradé a plus de couleurs ou de valeurs qu’un remplissage enregistré n’en garde."
+msgstr ""
+"Ce dégradé a plus de couleurs ou de valeurs qu’un remplissage enregistré "
+"n’en garde."
 
 #: crates/desk-ui/src/fill_rows.rs:413
 msgid "As many fills are saved as are kept. Delete one to save another."
-msgstr "Il y a déjà autant de remplissages enregistrés que possible. Supprimez-en un pour en enregistrer un autre."
+msgstr ""
+"Il y a déjà autant de remplissages enregistrés que possible. Supprimez-en un "
+"pour en enregistrer un autre."
 
 #: crates/desk-ui/src/fill_rows.rs:417
 msgid "The file of saved fills cannot be read or written."
-msgstr "Impossible de lire ou d’écrire le fichier des remplissages enregistrés."
+msgstr ""
+"Impossible de lire ou d’écrire le fichier des remplissages enregistrés."
 
 #: crates/desk-ui/src/fill_rows.rs:603
 msgid "Choose an Image to Fill With"
@@ -2829,7 +2844,7 @@ msgid_plural "{n} matches"
 msgstr[0] "{n} occurrence"
 msgstr[1] "{n} occurrences"
 
-#: crates/desk-ui/src/find.rs:782 crates/desk-ui/src/thumbnails.rs:188
+#: crates/desk-ui/src/find.rs:782 crates/desk-ui/src/thumbnails.rs:280
 msgid "Page {n}"
 msgstr "Page {n}"
 
@@ -3302,7 +3317,8 @@ msgstr "Pages en vis-à-vis"
 
 #: crates/desk-ui/src/formatting.rs:301
 msgid "Left and right pages swap their margins, as in a book"
-msgstr "Les pages de gauche et de droite échangent leurs marges, comme dans un livre"
+msgstr ""
+"Les pages de gauche et de droite échangent leurs marges, comme dans un livre"
 
 #: crates/desk-ui/src/formatting.rs:304
 msgid "Document Body"
@@ -3310,7 +3326,8 @@ msgstr "Corps du document"
 
 #: crates/desk-ui/src/formatting.rs:306
 msgid "Text that flows from page to page; off, a page layout document"
-msgstr "Texte qui coule de page en page ; désactivé, un document de mise en page"
+msgstr ""
+"Texte qui coule de page en page ; désactivé, un document de mise en page"
 
 #: crates/desk-ui/src/formatting.rs:370 crates/desk-ui/src/layout_pane.rs:283
 msgid "Layout"
@@ -3607,8 +3624,12 @@ msgid "Headers and Footers"
 msgstr "En-têtes et pieds de page"
 
 #: crates/desk-ui/src/headers_pane.rs:196
-msgid "Fields: {page} for the page number, {pages} for the page count, {date} and {file}"
-msgstr "Champs : {page} pour le numéro de page, {pages} pour le nombre de pages, {date} et {file}"
+msgid ""
+"Fields: {page} for the page number, {pages} for the page count, {date} and "
+"{file}"
+msgstr ""
+"Champs : {page} pour le numéro de page, {pages} pour le nombre de pages, "
+"{date} et {file}"
 
 #: crates/desk-ui/src/inspector.rs:75 crates/desk-ui/src/media.rs:231
 msgid "Movie"
@@ -3927,31 +3948,31 @@ msgstr "États-Unis"
 msgid "South Africa"
 msgstr "Afrique du Sud"
 
-#: crates/desk-ui/src/language_region.rs:209
+#: crates/desk-ui/src/language_region.rs:213
 msgid "Language and Region"
 msgstr "Langue et région"
 
-#: crates/desk-ui/src/language_region.rs:219
+#: crates/desk-ui/src/language_region.rs:223
 msgid "System ({language})"
 msgstr "Système ({language})"
 
-#: crates/desk-ui/src/language_region.rs:223
+#: crates/desk-ui/src/language_region.rs:227
 msgid "System"
 msgstr "Système"
 
-#: crates/desk-ui/src/language_region.rs:241
+#: crates/desk-ui/src/language_region.rs:245
 msgid "_Region"
 msgstr "_Région"
 
-#: crates/desk-ui/src/language_region.rs:257
+#: crates/desk-ui/src/language_region.rs:261
 msgid "Date"
 msgstr "Date"
 
-#: crates/desk-ui/src/language_region.rs:257
+#: crates/desk-ui/src/language_region.rs:261
 msgid "Time"
 msgstr "Heure"
 
-#: crates/desk-ui/src/language_region.rs:312
+#: crates/desk-ui/src/language_region.rs:316
 #: crates/desk-ui/src/window/format_actions.rs:429
 msgid "_Apply"
 msgstr "A_ppliquer"
@@ -4158,19 +4179,32 @@ msgstr "Impossible d’ouvrir l’aide"
 
 #: crates/desk-ui/src/lib.rs:181
 msgid "The help browser of the desktop, Yelp, is needed to read the guide."
-msgstr "Le navigateur d’aide du bureau, Yelp, est nécessaire pour lire le guide."
+msgstr ""
+"Le navigateur d’aide du bureau, Yelp, est nécessaire pour lire le guide."
 
 #: crates/desk-ui/src/lib.rs:631
-msgid "The font {requested} is not installed, so {used} is used, which has the same metrics."
-msgstr "La police {requested} n’est pas installée ; {used}, qui a les mêmes métriques, est utilisée à la place."
+msgid ""
+"The font {requested} is not installed, so {used} is used, which has the same "
+"metrics."
+msgstr ""
+"La police {requested} n’est pas installée ; {used}, qui a les mêmes "
+"métriques, est utilisée à la place."
 
 #: crates/desk-ui/src/lib.rs:634
-msgid "The font {requested} is not installed, so {used} is used, which looks alike; lines may break elsewhere."
-msgstr "La police {requested} n’est pas installée ; {used}, qui lui ressemble, est utilisée à la place ; les lignes peuvent se couper ailleurs."
+msgid ""
+"The font {requested} is not installed, so {used} is used, which looks alike; "
+"lines may break elsewhere."
+msgstr ""
+"La police {requested} n’est pas installée ; {used}, qui lui ressemble, est "
+"utilisée à la place ; les lignes peuvent se couper ailleurs."
 
 #: crates/desk-ui/src/lib.rs:637
-msgid "The font {requested} is not installed, so {used} is used; lines may break elsewhere."
-msgstr "La police {requested} n’est pas installée ; {used} est utilisée à la place ; les lignes peuvent se couper ailleurs."
+msgid ""
+"The font {requested} is not installed, so {used} is used; lines may break "
+"elsewhere."
+msgstr ""
+"La police {requested} n’est pas installée ; {used} est utilisée à la place ; "
+"les lignes peuvent se couper ailleurs."
 
 #: crates/desk-ui/src/lib.rs:965 crates/desk-ui/src/tables/window.rs:463
 #: crates/desk-ui/src/window.rs:1373 crates/desk-ui/src/window.rs:3033
@@ -4183,10 +4217,16 @@ msgid "Recover Unsaved Changes?"
 msgstr "Récupérer les modifications non enregistrées ?"
 
 #: crates/desk-ui/src/lib.rs:971
-msgid "{app} closed unexpectedly. The changes to this document were kept: {names}."
-msgid_plural "{app} closed unexpectedly. The changes to these documents were kept: {names}."
-msgstr[0] "{app} s’est fermé de façon inattendue. Les modifications de ce document ont été conservées : {names}."
-msgstr[1] "{app} s’est fermé de façon inattendue. Les modifications de ces documents ont été conservées : {names}."
+msgid ""
+"{app} closed unexpectedly. The changes to this document were kept: {names}."
+msgid_plural ""
+"{app} closed unexpectedly. The changes to these documents were kept: {names}."
+msgstr[0] ""
+"{app} s’est fermé de façon inattendue. Les modifications de ce document ont "
+"été conservées : {names}."
+msgstr[1] ""
+"{app} s’est fermé de façon inattendue. Les modifications de ces documents "
+"ont été conservées : {names}."
 
 #: crates/desk-ui/src/lib.rs:979 crates/desk-ui/src/window.rs:3797
 #: crates/desk-ui/src/window.rs:3844
@@ -4286,12 +4326,19 @@ msgid "Hyperlinks"
 msgstr "Hyperliens"
 
 #: crates/desk-ui/src/links_pane.rs:125
-msgid "Insert ▸ Hyperlink links the selection. A link to a bookmark starts with #."
-msgstr "Insertion ▸ Hyperlien crée un lien sur la sélection. Un lien vers un signet commence par #."
+msgid ""
+"Insert ▸ Hyperlink links the selection. A link to a bookmark starts with #."
+msgstr ""
+"Insertion ▸ Hyperlien crée un lien sur la sélection. Un lien vers un signet "
+"commence par #."
 
 #: crates/desk-ui/src/links_pane.rs:135
-msgid "Add Bookmark marks the selection, or the word at the cursor. An empty name takes a bookmark away."
-msgstr "Ajouter un signet marque la sélection, ou le mot au curseur. Un nom vide supprime le signet."
+msgid ""
+"Add Bookmark marks the selection, or the word at the cursor. An empty name "
+"takes a bookmark away."
+msgstr ""
+"Ajouter un signet marque la sélection, ou le mot au curseur. Un nom vide "
+"supprime le signet."
 
 #: crates/desk-ui/src/links_pane.rs:138
 msgid "By Name"
@@ -4387,7 +4434,8 @@ msgstr "Mettre à jour"
 
 #: crates/desk-ui/src/links_pane.rs:656
 msgid "Insert ▸ Table of Contents adds one before the paragraph of the cursor."
-msgstr "Insertion ▸ Table des matières en ajoute une avant le paragraphe du curseur."
+msgstr ""
+"Insertion ▸ Table des matières en ajoute une avant le paragraphe du curseur."
 
 #: crates/desk-ui/src/links_pane.rs:732
 msgid "Show Page Number"
@@ -4690,7 +4738,9 @@ msgstr "Description"
 
 #: crates/desk-ui/src/media_pane.rs:139
 msgid "Says what it shows or plays, for those who cannot see or hear it"
-msgstr "Dit ce qu’il montre ou fait entendre, pour qui ne peut pas le voir ou l’entendre"
+msgstr ""
+"Dit ce qu’il montre ou fait entendre, pour qui ne peut pas le voir ou "
+"l’entendre"
 
 #: crates/desk-ui/src/media_pane.rs:143
 msgid "Reduce"
@@ -4838,7 +4888,9 @@ msgstr "Notes de bas de page et de fin"
 
 #: crates/desk-ui/src/notes_pane.rs:170
 msgid "Insert ▸ Footnote adds a note at the cursor. Its text is edited here."
-msgstr "Insertion ▸ Note de bas de page ajoute une note au curseur. Son texte se modifie ici."
+msgstr ""
+"Insertion ▸ Note de bas de page ajoute une note au curseur. Son texte se "
+"modifie ici."
 
 #: crates/desk-ui/src/object_styles_pane.rs:33
 #: crates/desk-ui/src/shape_library.rs:48 crates/desk-ui/src/table_styles.rs:20
@@ -5033,7 +5085,8 @@ msgstr "Alpha"
 
 #: crates/desk-ui/src/objects_pane.rs:279
 msgid "How opaque the picture must be for the text to go around it, in percent"
-msgstr "Opacité que doit avoir l’image pour que le texte la contourne, en pourcentage"
+msgstr ""
+"Opacité que doit avoir l’image pour que le texte la contourne, en pourcentage"
 
 #: crates/desk-ui/src/objects_pane.rs:281
 msgid "Extra Space"
@@ -5067,47 +5120,47 @@ msgstr "Habillage"
 msgid "Vertical Alignment"
 msgstr "Alignement vertical"
 
-#: crates/desk-ui/src/outline_view.rs:65 crates/desk-ui/src/outline_view.rs:66
+#: crates/desk-ui/src/outline_view.rs:84 crates/desk-ui/src/outline_view.rs:85
 msgid "Visible Levels"
 msgstr "Niveaux visibles"
 
-#: crates/desk-ui/src/outline_view.rs:69 crates/desk-ui/src/outline_view.rs:71
+#: crates/desk-ui/src/outline_view.rs:88 crates/desk-ui/src/outline_view.rs:90
 msgid "Show Only the First Line"
 msgstr "N’afficher que la première ligne"
 
-#: crates/desk-ui/src/outline_view.rs:74 crates/desk-ui/src/outline_view.rs:76
+#: crates/desk-ui/src/outline_view.rs:93 crates/desk-ui/src/outline_view.rs:95
 msgid "Show Objects in Miniature"
 msgstr "Afficher les objets en miniature"
 
-#: crates/desk-ui/src/outline_view.rs:83
+#: crates/desk-ui/src/outline_view.rs:102
 msgid "Promote"
 msgstr "Hausser"
 
-#: crates/desk-ui/src/outline_view.rs:84
+#: crates/desk-ui/src/outline_view.rs:103
 msgid "Demote"
 msgstr "Abaisser"
 
-#: crates/desk-ui/src/outline_view.rs:85
+#: crates/desk-ui/src/outline_view.rs:104
 msgid "Copy as Outline"
 msgstr "Copier comme plan"
 
-#: crates/desk-ui/src/outline_view.rs:86
+#: crates/desk-ui/src/outline_view.rs:105
 msgid "Paste as Outline"
 msgstr "Coller comme plan"
 
-#: crates/desk-ui/src/outline_view.rs:310
+#: crates/desk-ui/src/outline_view.rs:428
 msgid "Drag to move the topic"
 msgstr "Faites glisser pour déplacer le sujet"
 
-#: crates/desk-ui/src/outline_view.rs:327
+#: crates/desk-ui/src/outline_view.rs:445
 msgid "Show or Hide the Subtopics"
 msgstr "Afficher ou masquer les sous-sujets"
 
-#: crates/desk-ui/src/outline_view.rs:360
+#: crates/desk-ui/src/outline_view.rs:479
 msgid "Topic, level {n}"
 msgstr "Sujet, niveau {n}"
 
-#: crates/desk-ui/src/outline_view.rs:601 crates/desk-ui/src/preferences.rs:871
+#: crates/desk-ui/src/outline_view.rs:731 crates/desk-ui/src/preferences.rs:871
 #: crates/desk-ui/src/shape_library.rs:53 crates/desk-ui/src/window.rs:4077
 msgid "Objects"
 msgstr "Objets"
@@ -5117,8 +5170,12 @@ msgid "Page Templates"
 msgstr "Modèles de page"
 
 #: crates/desk-ui/src/page_templates.rs:26
-msgid "Add a page from a template after the current page, the page of the selection or in sight, or make that page a template."
-msgstr "Ajoutez une page d’un modèle après la page actuelle, celle de la sélection ou celle affichée, ou faites de cette page un modèle."
+msgid ""
+"Add a page from a template after the current page, the page of the selection "
+"or in sight, or make that page a template."
+msgstr ""
+"Ajoutez une page d’un modèle après la page actuelle, celle de la sélection "
+"ou celle affichée, ou faites de cette page un modèle."
 
 #: crates/desk-ui/src/page_templates.rs:38
 msgid "A template of the same name takes the objects of the current page."
@@ -5160,8 +5217,11 @@ msgid "Reapply"
 msgstr "Réappliquer"
 
 #: crates/desk-ui/src/page_templates_pane.rs:56
-msgid "Put back the objects of the template, keeping the content of its placeholders"
-msgstr "Remet les objets du modèle, en conservant le contenu de ses paramètres fictifs"
+msgid ""
+"Put back the objects of the template, keeping the content of its placeholders"
+msgstr ""
+"Remet les objets du modèle, en conservant le contenu de ses paramètres "
+"fictifs"
 
 #: crates/desk-ui/src/page_templates_pane.rs:61
 msgid "Templates…"
@@ -5178,8 +5238,12 @@ msgid "Placeholder"
 msgstr "Paramètre fictif"
 
 #: crates/desk-ui/src/page_templates_pane.rs:168
-msgid "A click on placeholder text selects all of it, which typing replaces; a page keeps the content when its template is applied again"
-msgstr "Un clic sur le texte d’un paramètre fictif le sélectionne entièrement, et la saisie le remplace ; la page garde le contenu quand son modèle est réappliqué"
+msgid ""
+"A click on placeholder text selects all of it, which typing replaces; a page "
+"keeps the content when its template is applied again"
+msgstr ""
+"Un clic sur le texte d’un paramètre fictif le sélectionne entièrement, et la "
+"saisie le remplace ; la page garde le contenu quand son modèle est réappliqué"
 
 #: crates/desk-ui/src/page_templates_pane.rs:172
 #: crates/desk-ui/src/shape_library.rs:536
@@ -5187,8 +5251,10 @@ msgid "Tag"
 msgstr "Étiquette"
 
 #: crates/desk-ui/src/page_templates_pane.rs:174
-msgid "Carries the content to the placeholder of the same tag of another template"
-msgstr "Transmet le contenu au paramètre fictif de même étiquette d’un autre modèle"
+msgid ""
+"Carries the content to the placeholder of the same tag of another template"
+msgstr ""
+"Transmet le contenu au paramètre fictif de même étiquette d’un autre modèle"
 
 #: crates/desk-ui/src/password.rs:52
 msgid "The password is incorrect. Try again."
@@ -5216,8 +5282,11 @@ msgid "Change Password"
 msgstr "Changer le mot de passe"
 
 #: crates/desk-ui/src/password.rs:113
-msgid "Enter the password of the document, then a new one, or remove the password."
-msgstr "Saisissez le mot de passe du document, puis un nouveau, ou supprimez le mot de passe."
+msgid ""
+"Enter the password of the document, then a new one, or remove the password."
+msgstr ""
+"Saisissez le mot de passe du document, puis un nouveau, ou supprimez le mot "
+"de passe."
 
 #: crates/desk-ui/src/password.rs:117
 msgid "Set Password"
@@ -5335,7 +5404,9 @@ msgstr "Retirer une couleur"
 #: crates/desk-ui/src/picture_pane.rs:125
 #: crates/desk-ui/src/picture_pane.rs:135
 msgid "Click a color in the picture, and drag to take out more or less"
-msgstr "Cliquez sur une couleur de l’image, puis faites glisser pour en retirer plus ou moins"
+msgstr ""
+"Cliquez sur une couleur de l’image, puis faites glisser pour en retirer plus "
+"ou moins"
 
 #: crates/desk-ui/src/picture_pane.rs:129
 msgid "Restore Colors"
@@ -5367,7 +5438,8 @@ msgstr "Réduire la taille du fichier"
 
 #: crates/desk-ui/src/picture_pane.rs:161
 msgid "Keeps only the part of the picture that shows, at the size it is shown"
-msgstr "Ne garde que la partie visible de l’image, à la taille où elle s’affiche"
+msgstr ""
+"Ne garde que la partie visible de l’image, à la taille où elle s’affiche"
 
 #: crates/desk-ui/src/picture_pane.rs:195
 msgid "Says what the picture shows, for those who cannot see it"
@@ -5440,7 +5512,9 @@ msgstr "Détecter les listes automatiquement"
 
 #: crates/desk-ui/src/preferences.rs:760
 msgid "“1.”, “a.”, “I.”, “•”, “-” or “*” and a space start a list on Return"
-msgstr "« 1. », « a. », « I. », « • », « - » ou « * » suivi d’une espace commence une liste en appuyant sur Entrée"
+msgstr ""
+"« 1. », « a. », « I. », « • », « - » ou « * » suivi d’une espace commence "
+"une liste en appuyant sur Entrée"
 
 #: crates/desk-ui/src/preferences.rs:769
 msgid "Auto-Correction"
@@ -5456,7 +5530,9 @@ msgstr "Utiliser les guillemets et tirets typographiques"
 
 #: crates/desk-ui/src/preferences.rs:774
 msgid "Straight quotes become curly quotes, and two hyphens a dash"
-msgstr "Les guillemets droits deviennent typographiques, et deux traits d’union un tiret"
+msgstr ""
+"Les guillemets droits deviennent typographiques, et deux traits d’union un "
+"tiret"
 
 #: crates/desk-ui/src/preferences.rs:779
 msgid "Double Quotes"
@@ -5548,7 +5624,8 @@ msgstr "Inclure un aperçu dans le document"
 
 #: crates/desk-ui/src/preferences.rs:865
 msgid "A picture of the first page, which file managers show"
-msgstr "Une image de la première page, que montrent les gestionnaires de fichiers"
+msgstr ""
+"Une image de la première page, que montrent les gestionnaires de fichiers"
 
 #: crates/desk-ui/src/preferences.rs:883
 msgid "Alignment Guides Color"
@@ -5564,15 +5641,20 @@ msgstr "Afficher les guides au centre des objets"
 
 #: crates/desk-ui/src/preferences.rs:891
 msgid "A dragged object snaps to the middles of the page and of other objects"
-msgstr "Un objet déplacé s’aligne sur le milieu de la page et des autres objets"
+msgstr ""
+"Un objet déplacé s’aligne sur le milieu de la page et des autres objets"
 
 #: crates/desk-ui/src/preferences.rs:896
 msgid "Show Guides at Object Edges"
 msgstr "Afficher les guides aux bords des objets"
 
 #: crates/desk-ui/src/preferences.rs:897
-msgid "A dragged object snaps to the edges of the page, its margins and other objects"
-msgstr "Un objet déplacé s’aligne sur les bords de la page, ses marges et les autres objets"
+msgid ""
+"A dragged object snaps to the edges of the page, its margins and other "
+"objects"
+msgstr ""
+"Un objet déplacé s’aligne sur les bords de la page, ses marges et les autres "
+"objets"
 
 #: crates/desk-ui/src/preferences.rs:902
 msgid "Show Size and Position When Moving Objects"
@@ -5587,8 +5669,10 @@ msgid "Optimize Movies and Sounds"
 msgstr "Optimiser les films et les sons"
 
 #: crates/desk-ui/src/preferences.rs:909
-msgid "Makes them smaller as they are inserted, as phones and tablets play them"
-msgstr "Les réduit à l’insertion, au format que lisent les téléphones et tablettes"
+msgid ""
+"Makes them smaller as they are inserted, as phones and tablets play them"
+msgstr ""
+"Les réduit à l’insertion, au format que lisent les téléphones et tablettes"
 
 #: crates/desk-ui/src/preferences.rs:915
 msgid "Move Objects Aside as Tables Grow"
@@ -5596,7 +5680,9 @@ msgstr "Écarter les objets quand les tableaux s’agrandissent"
 
 #: crates/desk-ui/src/preferences.rs:916
 msgid "Rows and columns added to a table push the objects beside and under it"
-msgstr "Les lignes et colonnes ajoutées à un tableau poussent les objets à côté et en dessous"
+msgstr ""
+"Les lignes et colonnes ajoutées à un tableau poussent les objets à côté et "
+"en dessous"
 
 #: crates/desk-ui/src/preferences.rs:922
 msgid "General"
@@ -5643,8 +5729,12 @@ msgid "Links to the Web"
 msgstr "Liens vers le Web"
 
 #: crates/desk-ui/src/preferences.rs:1070
-msgid "What a click on a link of a document does. Links to other documents always open"
-msgstr "Ce que fait un clic sur un lien d’un document. Les liens vers d’autres documents s’ouvrent toujours"
+msgid ""
+"What a click on a link of a document does. Links to other documents always "
+"open"
+msgstr ""
+"Ce que fait un clic sur un lien d’un document. Les liens vers d’autres "
+"documents s’ouvrent toujours"
 
 #: crates/desk-ui/src/preferences.rs:1124
 msgid "Symbol and Text Substitution"
@@ -6398,7 +6488,9 @@ msgstr "Ligne de conne_xion"
 
 #: crates/desk-ui/src/shape_popover.rs:266
 msgid "Save a shape here with Arrange > Shape > Save to My Shapes"
-msgstr "Enregistrez ici une forme avec Organiser > Forme > Enregistrer dans Mes formes"
+msgstr ""
+"Enregistrez ici une forme avec Organiser > Forme > Enregistrer dans Mes "
+"formes"
 
 #: crates/desk-ui/src/shape_popover.rs:268
 msgid "No Shapes Found"
@@ -7005,16 +7097,24 @@ msgid "Delete “{name}”?"
 msgstr "Supprimer « {name} » ?"
 
 #: crates/desk-ui/src/styles_drawer.rs:737
-msgid "The style you want to delete is used in the document. Choose a style to replace it."
-msgstr "Le style que vous voulez supprimer est utilisé dans le document. Choisissez un style pour le remplacer."
+msgid ""
+"The style you want to delete is used in the document. Choose a style to "
+"replace it."
+msgstr ""
+"Le style que vous voulez supprimer est utilisé dans le document. Choisissez "
+"un style pour le remplacer."
 
 #: crates/desk-ui/src/styles_drawer.rs:774 crates/desk-ui/src/window.rs:2590
 msgid "Replace “{name}”?"
 msgstr "Remplacer « {name} » ?"
 
 #: crates/desk-ui/src/styles_drawer.rs:775
-msgid "All the text that uses the style, in text boxes and shapes too, takes the style chosen."
-msgstr "Tout le texte qui utilise ce style, dans les zones de texte et les formes aussi, prend le style choisi."
+msgid ""
+"All the text that uses the style, in text boxes and shapes too, takes the "
+"style chosen."
+msgstr ""
+"Tout le texte qui utilise ce style, dans les zones de texte et les formes "
+"aussi, prend le style choisi."
 
 #: crates/desk-ui/src/styles_drawer.rs:783 crates/desk-ui/src/undo_names.rs:143
 msgid "Replace Style"
@@ -7594,11 +7694,11 @@ msgstr "À pr_opos de {app}"
 msgid "_New Window"
 msgstr "_Nouvelle fenêtre"
 
-#: crates/desk-ui/src/tables/header.rs:152 crates/desk-ui/src/undo_names.rs:216
+#: crates/desk-ui/src/tables/header.rs:152 crates/desk-ui/src/undo_names.rs:221
 msgid "_Undo"
 msgstr "_Annuler"
 
-#: crates/desk-ui/src/tables/header.rs:153 crates/desk-ui/src/undo_names.rs:224
+#: crates/desk-ui/src/tables/header.rs:153 crates/desk-ui/src/undo_names.rs:229
 msgid "_Redo"
 msgstr "_Rétablir"
 
@@ -7931,8 +8031,11 @@ msgid "Leave Fullscreen"
 msgstr "Quitter le plein écran"
 
 #: crates/desk-ui/src/tables/window.rs:238 crates/desk-ui/src/window.rs:507
-msgid "The screen is smaller than 1280 × 720, so parts of the window might not fit"
-msgstr "L’écran est plus petit que 1280 × 720, certaines parties de la fenêtre pourraient ne pas tenir"
+msgid ""
+"The screen is smaller than 1280 × 720, so parts of the window might not fit"
+msgstr ""
+"L’écran est plus petit que 1280 × 720, certaines parties de la fenêtre "
+"pourraient ne pas tenir"
 
 #: crates/desk-ui/src/tables/window.rs:261
 msgid "Add Table or Chart"
@@ -7940,7 +8043,8 @@ msgstr "Ajouter un tableau ou un graphique"
 
 #: crates/desk-ui/src/tables/window.rs:271
 msgid "Comments on the cells and the objects of the sheets show here."
-msgstr "Les commentaires sur les cellules et les objets des feuilles s’affichent ici."
+msgstr ""
+"Les commentaires sur les cellules et les objets des feuilles s’affichent ici."
 
 #: crates/desk-ui/src/tables/window.rs:275
 msgid "No Results"
@@ -8077,67 +8181,67 @@ msgstr "Options du modèle"
 msgid "Options of {name}"
 msgstr "Options de {name}"
 
-#: crates/desk-ui/src/thumbnails.rs:64
+#: crates/desk-ui/src/thumbnails.rs:106
 msgid "Page Thumbnails"
 msgstr "Vignettes des pages"
 
-#: crates/desk-ui/src/thumbnails.rs:179 crates/desk-ui/src/window/slides.rs:490
+#: crates/desk-ui/src/thumbnails.rs:271 crates/desk-ui/src/window/slides.rs:490
 #: crates/desk-ui/src/window/slides.rs:783
 msgid "Slide {n}"
 msgstr "Diapositive {n}"
 
-#: crates/desk-ui/src/thumbnails.rs:182
+#: crates/desk-ui/src/thumbnails.rs:274
 msgid "{n}, skipped"
 msgstr "{n}, ignorée"
 
-#: crates/desk-ui/src/thumbnails.rs:183 crates/desk-ui/src/window/slides.rs:785
+#: crates/desk-ui/src/thumbnails.rs:275 crates/desk-ui/src/window/slides.rs:785
 msgid "{slide}, skipped"
 msgstr "{slide}, ignorée"
 
-#: crates/desk-ui/src/thumbnails.rs:371 crates/desk-ui/src/window.rs:3537
+#: crates/desk-ui/src/thumbnails.rs:547 crates/desk-ui/src/window.rs:3537
 msgid "Delete Page?"
 msgstr "Supprimer la page ?"
 
-#: crates/desk-ui/src/thumbnails.rs:373 crates/desk-ui/src/window.rs:3543
+#: crates/desk-ui/src/thumbnails.rs:549 crates/desk-ui/src/window.rs:3543
 msgid "Delete Pages?"
 msgstr "Supprimer les pages ?"
 
-#: crates/desk-ui/src/thumbnails.rs:376
+#: crates/desk-ui/src/thumbnails.rs:552
 msgid "The page and all its objects will be deleted."
 msgid_plural "The {n} pages and all their objects will be deleted."
 msgstr[0] "La page et tous ses objets seront supprimés."
 msgstr[1] "Les {n} pages et tous leurs objets seront supprimés."
 
-#: crates/desk-ui/src/thumbnails.rs:383
+#: crates/desk-ui/src/thumbnails.rs:559
 msgid "Delete Section?"
 msgid_plural "Delete Sections?"
 msgstr[0] "Supprimer la section ?"
 msgstr[1] "Supprimer les sections ?"
 
-#: crates/desk-ui/src/thumbnails.rs:385
+#: crates/desk-ui/src/thumbnails.rs:561
 msgid "The section and all its pages will be deleted."
 msgid_plural "The {n} sections and all their pages will be deleted."
 msgstr[0] "La section et toutes ses pages seront supprimées."
 msgstr[1] "Les {n} sections et toutes leurs pages seront supprimées."
 
-#: crates/desk-ui/src/thumbnails.rs:489 crates/desk-ui/src/window.rs:5709
+#: crates/desk-ui/src/thumbnails.rs:665 crates/desk-ui/src/window.rs:5709
 msgid "Cu_t"
 msgstr "Cou_per"
 
-#: crates/desk-ui/src/thumbnails.rs:490 crates/desk-ui/src/warnings.rs:82
+#: crates/desk-ui/src/thumbnails.rs:666 crates/desk-ui/src/warnings.rs:82
 #: crates/desk-ui/src/window.rs:5710
 msgid "_Copy"
 msgstr "_Copier"
 
-#: crates/desk-ui/src/thumbnails.rs:491 crates/desk-ui/src/window.rs:5711
+#: crates/desk-ui/src/thumbnails.rs:667 crates/desk-ui/src/window.rs:5711
 msgid "_Paste"
 msgstr "C_oller"
 
-#: crates/desk-ui/src/thumbnails.rs:492
+#: crates/desk-ui/src/thumbnails.rs:668
 msgid "D_uplicate"
 msgstr "D_upliquer"
 
-#: crates/desk-ui/src/thumbnails.rs:495 crates/desk-ui/src/window.rs:5717
+#: crates/desk-ui/src/thumbnails.rs:671 crates/desk-ui/src/window.rs:5717
 #: crates/desk-ui/src/window.rs:6212
 msgid "Select _All"
 msgstr "_Tout sélectionner"
@@ -8485,6 +8589,14 @@ msgstr "Accepter toutes les modifications"
 msgid "Reject All Changes"
 msgstr "Rejeter toutes les modifications"
 
+#: crates/desk-ui/src/undo_names.rs:220
+msgid "_Undo {action}"
+msgstr "_Annuler : {action}"
+
+#: crates/desk-ui/src/undo_names.rs:228
+msgid "_Redo {action}"
+msgstr "_Rétablir : {action}"
+
 #: crates/desk-ui/src/warnings.rs:40
 msgid "_Replace…"
 msgstr "_Remplacer…"
@@ -8511,7 +8623,8 @@ msgstr "Oublier les avertissements du document"
 
 #: crates/desk-ui/src/warnings.rs:102
 msgid "{document} opened with these changes. Saving it keeps them."
-msgstr "{document} s’est ouvert avec ces modifications. L’enregistrer les conserve."
+msgstr ""
+"{document} s’est ouvert avec ces modifications. L’enregistrer les conserve."
 
 #: crates/desk-ui/src/warnings.rs:131
 msgid "Document Warnings"
@@ -8519,7 +8632,8 @@ msgstr "Avertissements du document"
 
 #: crates/desk-ui/src/window.rs:513
 msgid "Some of the document might not show as it was made"
-msgstr "Une partie du document pourrait ne pas s’afficher comme elle a été créée"
+msgstr ""
+"Une partie du document pourrait ne pas s’afficher comme elle a été créée"
 
 #: crates/desk-ui/src/window.rs:514
 msgid "_See Warnings"
@@ -8543,11 +8657,16 @@ msgstr "Choisir un modèle"
 
 #: crates/desk-ui/src/window.rs:541
 msgid "Start a new document, or open an OpenDocument text or a Pages document."
-msgstr "Commencez un nouveau document, ou ouvrez un texte OpenDocument ou un document Pages."
+msgstr ""
+"Commencez un nouveau document, ou ouvrez un texte OpenDocument ou un "
+"document Pages."
 
 #: crates/desk-ui/src/window.rs:553
-msgid "This app is at an early stage of development and cannot open documents yet."
-msgstr "Cette application est à un stade précoce de développement et ne peut pas encore ouvrir de documents."
+msgid ""
+"This app is at an early stage of development and cannot open documents yet."
+msgstr ""
+"Cette application est à un stade précoce de développement et ne peut pas "
+"encore ouvrir de documents."
 
 #: crates/desk-ui/src/window.rs:626
 msgid "Add Slide"
@@ -8575,8 +8694,13 @@ msgid "Cannot Keep the Original of {name}"
 msgstr "Impossible de conserver l’original de {name}"
 
 #: crates/desk-ui/src/window.rs:1212
-msgid "Desk could not keep a copy of the file as it was opened, so it will not save over the file on its own. Choose Save to save the changes in a file."
-msgstr "Desk n’a pas pu conserver une copie du fichier tel qu’il a été ouvert, il ne l’écrasera donc pas de lui-même. Choisissez Enregistrer pour enregistrer les modifications dans un fichier."
+msgid ""
+"Desk could not keep a copy of the file as it was opened, so it will not save "
+"over the file on its own. Choose Save to save the changes in a file."
+msgstr ""
+"Desk n’a pas pu conserver une copie du fichier tel qu’il a été ouvert, il ne "
+"l’écrasera donc pas de lui-même. Choisissez Enregistrer pour enregistrer les "
+"modifications dans un fichier."
 
 #: crates/desk-ui/src/window.rs:1275
 msgid "The save stopped before it ended."
@@ -8597,8 +8721,12 @@ msgid "Convert to Page Layout?"
 msgstr "Convertir en mise en page ?"
 
 #: crates/desk-ui/src/window.rs:2065
-msgid "The text of the body and the objects in its lines are removed. Objects that move with the text stay where they are, fixed on their pages."
-msgstr "Le texte du corps et les objets dans ses lignes sont supprimés. Les objets qui se déplacent avec le texte restent où ils sont, fixés sur leurs pages."
+msgid ""
+"The text of the body and the objects in its lines are removed. Objects that "
+"move with the text stay where they are, fixed on their pages."
+msgstr ""
+"Le texte du corps et les objets dans ses lignes sont supprimés. Les objets "
+"qui se déplacent avec le texte restent où ils sont, fixés sur leurs pages."
 
 #: crates/desk-ui/src/window.rs:2069
 msgid "_Convert"
@@ -8609,8 +8737,11 @@ msgid "Nothing to Reduce"
 msgstr "Rien à réduire"
 
 #: crates/desk-ui/src/window.rs:2095
-msgid "The document has no images, movies or audio whose file size can be reduced."
-msgstr "Le document n’a aucune image, aucun film ni aucun son dont la taille de fichier peut être réduite."
+msgid ""
+"The document has no images, movies or audio whose file size can be reduced."
+msgstr ""
+"Le document n’a aucune image, aucun film ni aucun son dont la taille de "
+"fichier peut être réduite."
 
 #: crates/desk-ui/src/window.rs:2105
 msgid "Images, movies and audio are made smaller; Undo brings them back."
@@ -8650,7 +8781,8 @@ msgstr "Convertir en _HEVC si possible"
 
 #: crates/desk-ui/src/window.rs:2137
 msgid "Smaller movies, which older devices may not play"
-msgstr "Des films plus petits, que les appareils anciens pourraient ne pas lire"
+msgstr ""
+"Des films plus petits, que les appareils anciens pourraient ne pas lire"
 
 #: crates/desk-ui/src/window.rs:2148
 msgid "_Reduce"
@@ -8669,8 +8801,13 @@ msgid "Edit Page Templates?"
 msgstr "Modifier les modèles de page ?"
 
 #: crates/desk-ui/src/window.rs:2192
-msgid "A change to a page template changes every page that uses it; the pages keep what their placeholders hold. Click Done when you finish."
-msgstr "Une modification d’un modèle de page change toutes les pages qui l’utilisent ; les pages gardent ce que contiennent leurs paramètres fictifs. Cliquez sur Terminé quand vous avez fini."
+msgid ""
+"A change to a page template changes every page that uses it; the pages keep "
+"what their placeholders hold. Click Done when you finish."
+msgstr ""
+"Une modification d’un modèle de page change toutes les pages qui "
+"l’utilisent ; les pages gardent ce que contiennent leurs paramètres fictifs. "
+"Cliquez sur Terminé quand vous avez fini."
 
 #: crates/desk-ui/src/window.rs:2196
 msgid "_Edit Templates"
@@ -8681,8 +8818,14 @@ msgid "Save Over “{name}”?"
 msgstr "Écraser « {name} » ?"
 
 #: crates/desk-ui/src/window.rs:2357
-msgid "Desk did not read everything in this file, as Document Warnings lists. Saving over it leaves out what Desk did not read. The file as it was opened stays among its versions."
-msgstr "Desk n’a pas tout lu dans ce fichier, comme l’indiquent les avertissements du document. L’écraser laisse de côté ce que Desk n’a pas lu. Le fichier tel qu’il a été ouvert reste parmi ses versions."
+msgid ""
+"Desk did not read everything in this file, as Document Warnings lists. "
+"Saving over it leaves out what Desk did not read. The file as it was opened "
+"stays among its versions."
+msgstr ""
+"Desk n’a pas tout lu dans ce fichier, comme l’indiquent les avertissements "
+"du document. L’écraser laisse de côté ce que Desk n’a pas lu. Le fichier tel "
+"qu’il a été ouvert reste parmi ses versions."
 
 #: crates/desk-ui/src/window.rs:2361 crates/desk-ui/src/window.rs:3846
 msgid "Save as _New File"
@@ -8702,7 +8845,8 @@ msgstr "Enregistrer une copie"
 
 #: crates/desk-ui/src/window.rs:2501
 msgid "Add the template to the template chooser, or save it as a file."
-msgstr "Ajoutez le modèle au sélecteur de modèles, ou enregistrez-le dans un fichier."
+msgstr ""
+"Ajoutez le modèle au sélecteur de modèles, ou enregistrez-le dans un fichier."
 
 #: crates/desk-ui/src/window.rs:2505
 msgid "_Save…"
@@ -8773,8 +8917,12 @@ msgid "Save a Copy as Final"
 msgstr "Enregistrer une copie finale"
 
 #: crates/desk-ui/src/window.rs:2810
-msgid "A copy as final cannot replace the document it is made from. Choose another name or folder."
-msgstr "Une copie finale ne peut pas remplacer le document dont elle est tirée. Choisissez un autre nom ou un autre dossier."
+msgid ""
+"A copy as final cannot replace the document it is made from. Choose another "
+"name or folder."
+msgstr ""
+"Une copie finale ne peut pas remplacer le document dont elle est tirée. "
+"Choisissez un autre nom ou un autre dossier."
 
 #: crates/desk-ui/src/window.rs:2845 crates/desk-ui/src/window.rs:2880
 #: crates/desk-ui/src/window.rs:2938
@@ -8824,7 +8972,8 @@ msgstr "Impossible de suivre le lien"
 
 #: crates/desk-ui/src/window.rs:3348
 msgid "Save this document first: the link names a file from its folder."
-msgstr "Enregistrez d’abord ce document : le lien nomme un fichier de son dossier."
+msgstr ""
+"Enregistrez d’abord ce document : le lien nomme un fichier de son dossier."
 
 #: crates/desk-ui/src/window.rs:3436
 msgid "Merged Document"
@@ -8852,7 +9001,8 @@ msgstr "Tout le contenu de la page {n} sera supprimé."
 
 #: crates/desk-ui/src/window.rs:3544
 msgid "Pages {first} to {last}, the section of this page, will be deleted."
-msgstr "Les pages {first} à {last}, la section de cette page, seront supprimées."
+msgstr ""
+"Les pages {first} à {last}, la section de cette page, seront supprimées."
 
 #: crates/desk-ui/src/window.rs:3608
 msgid "Cannot Revert"
@@ -8871,8 +9021,12 @@ msgid "Save Changes?"
 msgstr "Enregistrer les modifications ?"
 
 #: crates/desk-ui/src/window.rs:3792
-msgid "“{name}” contains unsaved changes. Changes which are not saved will be permanently lost."
-msgstr "« {name} » contient des modifications non enregistrées. Les modifications non enregistrées seront définitivement perdues."
+msgid ""
+"“{name}” contains unsaved changes. Changes which are not saved will be "
+"permanently lost."
+msgstr ""
+"« {name} » contient des modifications non enregistrées. Les modifications "
+"non enregistrées seront définitivement perdues."
 
 #: crates/desk-ui/src/window.rs:3798 crates/desk-ui/src/window/header.rs:266
 #: crates/desk-ui/src/window/objects.rs:349
@@ -8880,8 +9034,15 @@ msgid "_Save"
 msgstr "_Enregistrer"
 
 #: crates/desk-ui/src/window.rs:3839
-msgid "“{name}” contains unsaved changes. Desk did not read everything in this file, as Document Warnings lists: saving over it leaves out what Desk did not read, and saving as a new file keeps the file as it is."
-msgstr "« {name} » contient des modifications non enregistrées. Desk n’a pas tout lu dans ce fichier, comme l’indiquent les avertissements du document : l’écraser laisse de côté ce que Desk n’a pas lu, et l’enregistrer comme nouveau fichier garde le fichier tel qu’il est."
+msgid ""
+"“{name}” contains unsaved changes. Desk did not read everything in this "
+"file, as Document Warnings lists: saving over it leaves out what Desk did "
+"not read, and saving as a new file keeps the file as it is."
+msgstr ""
+"« {name} » contient des modifications non enregistrées. Desk n’a pas tout lu "
+"dans ce fichier, comme l’indiquent les avertissements du document : "
+"l’écraser laisse de côté ce que Desk n’a pas lu, et l’enregistrer comme "
+"nouveau fichier garde le fichier tel qu’il est."
 
 #: crates/desk-ui/src/window.rs:4070
 msgid "Edit"
@@ -8901,7 +9062,9 @@ msgstr "Désactiver le suivi des modifications"
 
 #: crates/desk-ui/src/window.rs:5269
 msgid "To turn off change tracking, you must accept or reject all changes."
-msgstr "Pour désactiver le suivi des modifications, vous devez accepter ou rejeter toutes les modifications."
+msgstr ""
+"Pour désactiver le suivi des modifications, vous devez accepter ou rejeter "
+"toutes les modifications."
 
 #: crates/desk-ui/src/window.rs:5712
 msgid "Dupl_icate"
@@ -9447,7 +9610,9 @@ msgstr "Choisir une image, un film, un son ou un objet 3D"
 
 #: crates/desk-ui/src/window/objects.rs:322
 msgid "The file is not an image, movie, sound or 3D object that Desk can read."
-msgstr "Le fichier n’est pas une image, un film, un son ou un objet 3D que Desk peut lire."
+msgstr ""
+"Le fichier n’est pas une image, un film, un son ou un objet 3D que Desk peut "
+"lire."
 
 #: crates/desk-ui/src/window/objects.rs:340
 #: crates/desk-ui/src/window/objects.rs:369
@@ -9456,7 +9621,9 @@ msgstr "Impossible d’enregistrer la forme"
 
 #: crates/desk-ui/src/window/objects.rs:341
 msgid "Select one shape to save it to My Shapes. Lines are not saved."
-msgstr "Sélectionnez une forme pour l’enregistrer dans Mes formes. Les lignes ne sont pas enregistrées."
+msgstr ""
+"Sélectionnez une forme pour l’enregistrer dans Mes formes. Les lignes ne "
+"sont pas enregistrées."
 
 #: crates/desk-ui/src/window/objects.rs:347
 msgid "Save to My Shapes"
@@ -9468,7 +9635,8 @@ msgstr "Cette forme ne peut pas être enregistrée dans Mes formes."
 
 #: crates/desk-ui/src/window/objects.rs:362
 msgid "My Shapes is full. Delete a shape of it to save another."
-msgstr "Mes formes est plein. Supprimez-en une forme pour en enregistrer une autre."
+msgstr ""
+"Mes formes est plein. Supprimez-en une forme pour en enregistrer une autre."
 
 #: crates/desk-ui/src/window/objects.rs:366
 msgid "The file of My Shapes cannot be read or written."
@@ -9635,15 +9803,20 @@ msgstr "Aucune diapositive maîtresse"
 
 #: crates/desk-ui/src/window/slides.rs:172
 msgid "The master slides of the theme show here. Every slide is blank for now."
-msgstr "Les diapositives maîtresses du thème s’affichent ici. Toutes les diapositives sont vierges pour l’instant."
+msgstr ""
+"Les diapositives maîtresses du thème s’affichent ici. Toutes les "
+"diapositives sont vierges pour l’instant."
 
 #: crates/desk-ui/src/window/slides.rs:183
 msgid "No Animations Yet"
 msgstr "Aucune animation pour l’instant"
 
 #: crates/desk-ui/src/window/slides.rs:185
-msgid "The transition of the slide and the builds of the selected object show here."
-msgstr "La transition de la diapositive et les animations de l’objet sélectionné s’affichent ici."
+msgid ""
+"The transition of the slide and the builds of the selected object show here."
+msgstr ""
+"La transition de la diapositive et les animations de l’objet sélectionné "
+"s’affichent ici."
 
 #: crates/desk-ui/src/window/slides.rs:201
 msgid "_Blank Slide"
@@ -9800,8 +9973,13 @@ msgid "No Versions Yet"
 msgstr "Aucune version pour l’instant"
 
 #: crates/desk-ui/src/window/versions.rs:69
-msgid "A version is kept when the document first saves itself after it opens, every hour while it is edited, and with Save."
-msgstr "Une version est conservée quand le document s’enregistre lui-même pour la première fois après son ouverture, toutes les heures pendant qu’il est modifié, et avec Enregistrer."
+msgid ""
+"A version is kept when the document first saves itself after it opens, every "
+"hour while it is edited, and with Save."
+msgstr ""
+"Une version est conservée quand le document s’enregistre lui-même pour la "
+"première fois après son ouverture, toutes les heures pendant qu’il est "
+"modifié, et avec Enregistrer."
 
 #: crates/desk-ui/src/window/versions.rs:115
 msgid "Open a _Copy"
@@ -9844,8 +10022,12 @@ msgid "OpenDocument Text Template"
 msgstr "Modèle de texte OpenDocument"
 
 #: crates/desk-writer/src/main.rs:250
-msgid "Desk Writer opens OpenDocument texts (.odt), Pages documents (.pages) and Word documents (.docx)."
-msgstr "Desk Writer ouvre les textes OpenDocument (.odt), les documents Pages (.pages) et les documents Word (.docx)."
+msgid ""
+"Desk Writer opens OpenDocument texts (.odt), Pages documents (.pages) and "
+"Word documents (.docx)."
+msgstr ""
+"Desk Writer ouvre les textes OpenDocument (.odt), les documents Pages "
+"(.pages) et les documents Word (.docx)."
 
 #: crates/desk-writer/src/warnings.rs:17 crates/desk-writer/src/warnings.rs:72
 msgid "headers"

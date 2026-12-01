@@ -345,6 +345,11 @@ mod tests {
         assert_eq!(words[catalog.plural.form(1)], "{n} Wort");
         assert_eq!(words[catalog.plural.form(0)], "{n} Wörter");
         assert_eq!(words[catalog.plural.form(2)], "{n} Wörter");
+        // German nouns keep their capital in the name of a change.
+        assert_eq!(
+            lookup(Some(catalog), "_Undo {action}").unwrap()[0],
+            "Rück_gängig: {Action}"
+        );
     }
 
     #[test]
