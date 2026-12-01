@@ -136,6 +136,56 @@ pub struct AppInfo {
     pub version: &'static str,
 }
 
+/// Whether an app has a guide in Mallard, installed under its id, which
+/// F1 and Help in the main menu open in Yelp (INT-23, D-016). Desk Writer
+/// has one; the guides of the other apps come with their own phases.
+pub(crate) fn has_help(info: AppInfo) -> bool {
+    info.id.ends_with(".Writer")
+}
+
+/// Opens the guide of an app, at its first page, in the help browser of
+/// the desktop; a desktop without one says so.
+///
+/// In the Flatpak the guide is under `/app/share/help`, which the Yelp of
+/// the desktop does not see, and `help:` goes to it through the portal:
+/// the Yelp of the GNOME runtime, in the sandbox, reads it instead, as
+/// the runtime ships Yelp for this.
+fn show_help(app: &adw::Application, info: AppInfo) {
+    let uri = format!("help:{}", info.id);
+    let window = app.active_window();
+    let sandboxed = Path::new("/.flatpak-info").exists();
+    if sandboxed && gtk::glib::find_program_in_path("yelp").is_some() {
+        let started = gio::AppInfo::create_from_commandline(
+            "yelp",
+            Some("Yelp"),
+            gio::AppInfoCreateFlags::SUPPORTS_URIS,
+        )
+        .and_then(|yelp| yelp.launch_uris(&[uri.as_str()], gio::AppLaunchContext::NONE));
+        match started {
+            Ok(()) => return,
+            Err(error) => gtk::glib::g_warning!("desk", "cannot start Yelp: {error}"),
+        }
+    }
+    let parent = window.clone();
+    gtk::UriLauncher::new(&uri).launch(window.as_ref(), gio::Cancellable::NONE, move |result| {
+        let Err(error) = result else { return };
+        // Closing the chooser of an app is not a failure.
+        if error.matches(gtk::DialogError::Dismissed) || error.matches(gio::IOErrorEnum::Cancelled)
+        {
+            return;
+        }
+        gtk::glib::g_warning!("desk", "cannot open the help: {error}");
+        let dialog = adw::AlertDialog::new(
+            Some(&tr("Cannot Open Help")),
+            Some(&tr(
+                "The help browser of the desktop, Yelp, is needed to read the guide.",
+            )),
+        );
+        dialog.add_response("close", &tr("_Close"));
+        dialog.present(parent.as_ref());
+    });
+}
+
 /// Whether an app is Desk Slides, whose window shows presentations
 /// (KINT-05).
 pub(crate) fn is_slides(info: AppInfo) -> bool {
@@ -849,6 +899,13 @@ fn add_actions(app: &adw::Application, info: AppInfo, opener: Option<&'static Op
             }
         })
         .build();
+    if has_help(info) {
+        let help = gio::ActionEntry::builder("help")
+            .activate(move |app: &adw::Application, _, _| show_help(app, info))
+            .build();
+        app.add_action_entries([help]);
+        app.set_accels_for_action("app.help", &["F1"]);
+    }
     app.add_action_entries([
         about,
         quit,
@@ -1048,6 +1105,26 @@ pub(crate) fn with_gtk<R: Send + 'static>(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn int_23_writer_has_its_guide_under_its_id() {
+        let writer = AppInfo {
+            id: "br.com.brahm.Desk.Writer",
+            name: "Desk Writer",
+            version: "0",
+        };
+        let slides = AppInfo {
+            id: "br.com.brahm.Desk.Slides",
+            ..writer
+        };
+        assert!(has_help(writer));
+        assert!(!has_help(slides));
+        // The guide is installed under the id that help: names.
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+        assert!(root.join("help/C/index.page").is_file());
+        let script = std::fs::read_to_string(root.join("ci/update-help.sh")).unwrap();
+        assert!(script.contains(&format!("app={}\n", writer.id)));
+    }
 
     #[test]
     fn a_file_is_written_whole_without_following_links() {

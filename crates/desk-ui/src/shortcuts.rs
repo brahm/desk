@@ -40,6 +40,7 @@ const SECTIONS: &[Section] = &[
             ("F11", n_("Fullscreen")),
             ("<Control>comma", n_("Preferences")),
             ("<Control>question", n_("Keyboard shortcuts")),
+            ("F1", n_("Help")),
             ("F10", n_("Main menu")),
             ("<Control>slash", n_("Search commands")),
         ],
@@ -207,7 +208,8 @@ const SLIDES: Section = (
 
 /// The dialog of Desk Slides, which opens no files yet: the sections that
 /// need a document but not a file, but for the comments, which Desk Slides
-/// has with phase S2 (S158), and the slides.
+/// has with phase S2 (S158), and the slides. Desk Slides has no guide
+/// yet, so no F1 either.
 pub fn slides_dialog() -> adw::ShortcutsDialog {
     let dialog = adw::ShortcutsDialog::new();
     for (title, _, shortcuts) in SECTIONS
@@ -216,7 +218,7 @@ pub fn slides_dialog() -> adw::ShortcutsDialog {
         .chain([&SLIDES])
     {
         let section = adw::ShortcutsSection::new(Some(&tr(title)));
-        for (keys, what) in *shortcuts {
+        for (keys, what) in shortcuts.iter().filter(|(keys, _)| *keys != "F1") {
             section.add(adw::ShortcutsItem::new(&tr(what), keys));
         }
         dialog.add(section);

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 Desk contributors -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<page xmlns="http://projectmallard.org/1.0/"
+      xmlns:its="http://www.w3.org/2005/11/its"
+      type="topic" style="task" id="pages-setup">
+  <info>
+    <link type="guide" xref="index#pages"/>
+    <revision version="0.8" date="2026-12-01" status="candidate"/>
+    <credit type="author">
+      <name>Desk contributors</name>
+    </credit>
+    <include href="legal.xml" xmlns="http://www.w3.org/2001/XInclude"/>
+    <desc>Paper size, orientation, margins, headers and footers, sections.</desc>
+  </info>
+
+  <title>Set up the pages</title>
+
+  <p>The <gui>Document</gui> tab of the <gui>Inspector</gui> sets the paper
+  size, the orientation, the margins and <gui>Facing Pages</gui>, and
+  turns the headers and footers on and off. Click in a header or footer
+  on the page to type in it; <guiseq><gui>Insert</gui><gui>Field</gui><gui>Page
+  Number</gui></guiseq> puts the number of the page in it.</p>
+
+  <p>A section starts with <guiseq><gui>Insert</gui><gui>Break</gui><gui>Section
+  Break</gui></guiseq>. The <gui>Section</gui> tab sets its own columns,
+  headers and footers, and where its page numbers start.</p>
+
+  <p>A page layout document places text boxes and objects freely on its
+  pages, as for a flyer or a poster.
+  <guiseq><gui>Main Menu</gui><gui>Convert to Page Layout…</gui></guiseq>
+  turns a document into one.</p>
+
+  <p>The <gui>Info</gui> tab counts the words, characters, paragraphs and
+  pages.</p>
+
+</page>

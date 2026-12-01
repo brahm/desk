@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 Desk contributors -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<page xmlns="http://projectmallard.org/1.0/"
+      xmlns:its="http://www.w3.org/2005/11/its"
+      type="topic" style="task" id="accessibility">
+  <info>
+    <link type="guide" xref="index#tips"/>
+    <revision version="0.8" date="2026-12-01" status="candidate"/>
+    <credit type="author">
+      <name>Desk contributors</name>
+    </credit>
+    <include href="legal.xml" xmlns="http://www.w3.org/2001/XInclude"/>
+    <desc>Use Desk Writer with a screen reader or the keyboard alone.</desc>
+  </info>
+
+  <title>Accessibility</title>
+
+  <p>Desk Writer works with the Orca screen reader. Orca reads the text,
+  the cells of tables and the selected objects with their descriptions.
+  As the cursor comes into a comment or a tracked change, Orca says it
+  with its author.</p>
+
+  <p>Every command can be reached from the keyboard:</p>
+  <list>
+    <item><p><key>F10</key> opens the <gui>Main Menu</gui>.</p></item>
+    <item><p><keyseq><key>Ctrl</key><key>/</key></keyseq> searches all the
+    commands by name, and runs the one you pick.</p></item>
+    <item><p><keyseq><key>Shift</key><key>F10</key></keyseq> opens the
+    menu of the text or of the object.</p></item>
+    <item><p><keyseq><key>Ctrl</key><key>?</key></keyseq> lists the
+    keyboard shortcuts.</p></item>
+  </list>
+
+  <p>To make pictures readable to those who cannot see them, give them a
+  <link xref="objects#description">description</link>.</p>
+
+</page>

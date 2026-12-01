@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 Desk contributors -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<page xmlns="http://projectmallard.org/1.0/"
+      xmlns:its="http://www.w3.org/2005/11/its"
+      type="topic" style="task" id="shortcuts">
+  <info>
+    <link type="guide" xref="index#tips"/>
+    <revision version="0.8" date="2026-12-01" status="candidate"/>
+    <credit type="author">
+      <name>Desk contributors</name>
+    </credit>
+    <include href="legal.xml" xmlns="http://www.w3.org/2001/XInclude"/>
+    <desc>The keys that do the most common things.</desc>
+  </info>
+
+  <title>Keyboard shortcuts</title>
+
+  <p>Press <keyseq><key>Ctrl</key><key>?</key></keyseq>, or choose
+  <guiseq><gui>Main Menu</gui><gui>Keyboard Shortcuts</gui></guiseq>, to
+  see them all.</p>
+  <table frame="all" rules="rows">
+    <tr><td><p><keyseq><key>Ctrl</key><key>N</key></keyseq></p></td><td><p>New document</p></td></tr>
+    <tr><td><p><keyseq><key>Ctrl</key><key>O</key></keyseq></p></td><td><p>Open a document</p></td></tr>
+    <tr><td><p><keyseq><key>Ctrl</key><key>S</key></keyseq></p></td><td><p>Save</p></td></tr>
+    <tr><td><p><keyseq><key>Ctrl</key><key>Z</key></keyseq></p></td><td><p>Undo</p></td></tr>
+    <tr><td><p><keyseq><key>Ctrl</key><key>F</key></keyseq></p></td><td><p>Find and replace</p></td></tr>
+    <tr><td><p><keyseq><key>Ctrl</key><key>Alt</key><key>I</key></keyseq></p></td><td><p>Show the Inspector</p></td></tr>
+    <tr><td><p><key>F9</key></p></td><td><p>Show the sidebar</p></td></tr>
+    <tr><td><p><keyseq><key>Ctrl</key><key>/</key></keyseq></p></td><td><p>Search the commands</p></td></tr>
+    <tr><td><p><key>F1</key></p></td><td><p>This help</p></td></tr>
+  </table>
+
+</page>

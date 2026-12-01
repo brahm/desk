@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 Desk contributors -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<page xmlns="http://projectmallard.org/1.0/"
+      xmlns:its="http://www.w3.org/2005/11/its"
+      type="topic" style="task" id="text-format">
+  <info>
+    <link type="guide" xref="index#text"/>
+    <revision version="0.8" date="2026-12-01" status="candidate"/>
+    <credit type="author">
+      <name>Desk contributors</name>
+    </credit>
+    <include href="legal.xml" xmlns="http://www.w3.org/2001/XInclude"/>
+    <desc>Change the font, the style of paragraphs and lists.</desc>
+  </info>
+
+  <title>Format text</title>
+
+  <p>Select the text and use the <gui>Style</gui> tab of the
+  <gui>Inspector</gui>, which <keyseq><key>Ctrl</key><key>Alt</key><key>I</key></keyseq>
+  shows and hides. It has the paragraph style, the font, its size and
+  color, the alignment, the spacing and the lists.</p>
+
+  <p><keyseq><key>Ctrl</key><key>B</key></keyseq>,
+  <keyseq><key>Ctrl</key><key>I</key></keyseq> and
+  <keyseq><key>Ctrl</key><key>U</key></keyseq> make the selection bold,
+  italic or underlined.</p>
+
+  <section id="styles">
+    <title>Paragraph and character styles</title>
+    <p>A style gives the same look to every paragraph that has it. Choose
+    one from the paragraph style at the top of the <gui>Style</gui> tab,
+    or show the styles in the sidebar with
+    <keyseq><key>Ctrl</key><key>Shift</key><key>T</key></keyseq>. When you
+    change a paragraph that has a style, the style shows the change, which
+    you can apply to the style so that all its paragraphs follow.</p>
+    <p>To give the look of one paragraph to another, copy its style with
+    <keyseq><key>Ctrl</key><key>Alt</key><key>C</key></keyseq> and paste it
+    with <keyseq><key>Ctrl</key><key>Alt</key><key>V</key></keyseq>.</p>
+  </section>
+
+  <section id="lists">
+    <title>Lists</title>
+    <p>Choose a list style under <gui>List</gui> in the <gui>Style</gui>
+    tab. <key>Tab</key> and <keyseq><key>Shift</key><key>Tab</key></keyseq>
+    at the start of an item move it a level in or out.</p>
+  </section>
+
+</page>

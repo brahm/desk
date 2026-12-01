@@ -90,3 +90,13 @@ too.
   (`ug`), **Georgian** (`ka`) and **Friulian** (`fur`): there is no
   Hunspell dictionary for them in Ubuntu, and spelling dictionaries do not
   apply to Chinese and Japanese.
+
+## Translating
+
+The interface is in `po/`: `ci/update-translations.sh` extracts its
+strings into `po/desk.pot` and merges them into the catalog of each
+language of `po/LINGUAS`. The guide of Desk Writer, in Mallard in
+`help/C`, is translated with the same languages: `ci/update-help.sh`
+extracts its strings with `itstool` into `help/desk-help.pot` and merges
+them into `help/<code>/<code>.po`. The labels of the interface that the
+guide names, in `<gui>`, take the words of the interface catalog.
