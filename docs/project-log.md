@@ -4195,7 +4195,7 @@ paragraph, and objects on a second page.
   native speakers to review it (D-034). French follows, with its plural
   and its spaces before punctuation, then the Portuguese of Portugal,
   beside the Brazilian catalog of the owner, Russian, German,
-  Indonesian, Hindi and Korean.
+  Indonesian, Hindi, Korean and Persian.
 
 ## Decisions, with their reasons and consequences
 
