@@ -1616,7 +1616,7 @@ msgstr "_Diapositiva successiva"
 
 #: crates/desk-ui/src/document_controls.rs:148
 msgid "_Previous Slide"
-msgstr "Diapositi_va precedente"
+msgstr "Diapositiva pre_cedente"
 
 #: crates/desk-ui/src/document_controls.rs:161
 msgid "_Next Page"
@@ -1692,7 +1692,7 @@ msgstr "Ultim_a pagina"
 
 #: crates/desk-ui/src/document_controls.rs:209
 msgid "Navigate _By"
-msgstr "_Naviga per"
+msgstr "Na_viga per"
 
 #: crates/desk-ui/src/document_controls.rs:225
 #: crates/desk-ui/src/window.rs:6289
@@ -1760,7 +1760,7 @@ msgstr "Vai alla pagina"
 
 #: crates/desk-ui/src/document_controls.rs:392
 msgid "_Go to Page"
-msgstr "_Vai alla pagina"
+msgstr "Vai alla pagi_na"
 
 #: crates/desk-ui/src/document_controls.rs:485
 msgid "of {count}"
@@ -2512,7 +2512,7 @@ msgstr "Adattabile"
 
 #: crates/desk-ui/src/export.rs:276 crates/desk-ui/src/window/header.rs:347
 msgid "_Layout"
-msgstr "I_mpaginazione"
+msgstr "Imp_aginazione"
 
 #: crates/desk-ui/src/export.rs:284 crates/desk-ui/src/object_text_pane.rs:181
 msgid "Advanced Options"
@@ -2528,7 +2528,7 @@ msgstr "_Lingua"
 
 #: crates/desk-ui/src/export.rs:298
 msgid "Use _Table of Contents"
-msgstr "Us_a l'indice"
+msgstr "U_sa l'indice"
 
 #: crates/desk-ui/src/export.rs:300
 msgid "The contents of the book list the styles of the table of contents"
@@ -3194,7 +3194,7 @@ msgstr "4 colonne"
 
 #: crates/desk-ui/src/format_pane.rs:323
 msgid "Col_umns"
-msgstr "C_olonne"
+msgstr "Co_lonne"
 
 #: crates/desk-ui/src/format_pane.rs:333
 msgid "_Right to Left"
@@ -3206,7 +3206,7 @@ msgstr "Interline_a"
 
 #: crates/desk-ui/src/format_pane.rs:337
 msgid "L_ist"
-msgstr "E_lenco"
+msgstr "Elen_co"
 
 #: crates/desk-ui/src/format_pane.rs:352 crates/desk-ui/src/format_pane.rs:379
 #: crates/desk-ui/src/format_pane.rs:382 crates/desk-ui/src/formatting.rs:339
@@ -5920,7 +5920,7 @@ msgstr "_Accetta tutte le modifiche"
 
 #: crates/desk-ui/src/review_bar.rs:196 crates/desk-ui/src/window.rs:5273
 msgid "_Reject All Changes"
-msgstr "Rifiuta _tutte le modifiche"
+msgstr "_Rifiuta tutte le modifiche"
 
 #: crates/desk-ui/src/review_bar.rs:202
 msgid "_Save a Copy as Final…"
@@ -7748,7 +7748,7 @@ msgstr "Stili di _tabella"
 #: crates/desk-ui/src/window/header.rs:342
 #: crates/desk-ui/src/window/slides.rs:253
 msgid "_Comments"
-msgstr "C_ommenti"
+msgstr "Comm_enti"
 
 #: crates/desk-ui/src/tables/header.rs:170
 #: crates/desk-ui/src/window/header.rs:343
@@ -8231,7 +8231,7 @@ msgstr[1] "Le {n} sezioni e tutte le loro pagine verranno eliminate."
 
 #: crates/desk-ui/src/thumbnails.rs:665 crates/desk-ui/src/window.rs:5709
 msgid "Cu_t"
-msgstr "Tag_lia"
+msgstr "_Taglia"
 
 #: crates/desk-ui/src/thumbnails.rs:666 crates/desk-ui/src/warnings.rs:82
 #: crates/desk-ui/src/window.rs:5710
@@ -9249,7 +9249,7 @@ msgstr "_Rimuovi evidenziazioni e commenti"
 
 #: crates/desk-ui/src/window.rs:5731
 msgid "_Bold"
-msgstr "Grasse_tto"
+msgstr "Gra_ssetto"
 
 #: crates/desk-ui/src/window.rs:5732
 msgid "_Italic"
@@ -9257,7 +9257,7 @@ msgstr "Corsi_vo"
 
 #: crates/desk-ui/src/window.rs:5733
 msgid "_Underline"
-msgstr "_Sottolineato"
+msgstr "Sotto_lineato"
 
 #: crates/desk-ui/src/window.rs:5737 crates/desk-ui/src/window.rs:6178
 msgid "Copy _Paragraph Style"
@@ -9281,7 +9281,7 @@ msgstr "T_rasformazioni"
 
 #: crates/desk-ui/src/window.rs:5749
 msgid "Su_bstitutions"
-msgstr "Sos_tituzioni"
+msgstr "_Sostituzioni"
 
 #: crates/desk-ui/src/window.rs:5750 crates/desk-ui/src/window/header.rs:344
 #: crates/desk-ui/src/window/slides.rs:255
@@ -9346,7 +9346,7 @@ msgstr "Usa come cam_po del mittente"
 
 #: crates/desk-ui/src/window.rs:6075
 msgid "Fill With _My Card"
-msgstr "Compila con la mia sc_heda"
+msgstr "Compila co_n la mia scheda"
 
 #: crates/desk-ui/src/window.rs:6081
 msgid "Single _Line Address"
@@ -9390,7 +9390,7 @@ msgstr "Cara_tteri…"
 
 #: crates/desk-ui/src/window.rs:6171
 msgid "_Colors…"
-msgstr "_Colori…"
+msgstr "C_olori…"
 
 #: crates/desk-ui/src/window.rs:6173 crates/desk-ui/src/window/header.rs:499
 #: crates/desk-ui/src/window/slides.rs:311
@@ -9559,7 +9559,7 @@ msgstr "_Informazioni sul documento"
 
 #: crates/desk-ui/src/window/header.rs:322
 msgid "_Markup"
-msgstr "_Revisioni"
+msgstr "Re_visioni"
 
 #: crates/desk-ui/src/window/header.rs:323
 msgid "Markup _Without Deletions"
@@ -9571,7 +9571,7 @@ msgstr "De_finitivo"
 
 #: crates/desk-ui/src/window/header.rs:339
 msgid "Page _Thumbnails"
-msgstr "Miniat_ure delle pagine"
+msgstr "_Miniature delle pagine"
 
 #: crates/desk-ui/src/window/header.rs:340
 msgid "Table of C_ontents"
@@ -9598,7 +9598,7 @@ msgstr "Modi_fica i modelli di pagina"
 #: crates/desk-ui/src/window/header.rs:355
 #: crates/desk-ui/src/window/slides.rs:263
 msgid "Document _Warnings"
-msgstr "Avvisi d_el documento"
+msgstr "Avvisi del doc_umento"
 
 #: crates/desk-ui/src/window/header.rs:364
 msgid "_Author Color"
@@ -9606,7 +9606,7 @@ msgstr "Colore _dell'autore"
 
 #: crates/desk-ui/src/window/header.rs:367
 msgid "Change _Markup"
-msgstr "Re_visioni"
+msgstr "Revisi_oni"
 
 #: crates/desk-ui/src/window/header.rs:369
 msgid "As _Outline"

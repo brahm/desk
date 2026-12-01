@@ -1496,7 +1496,7 @@ msgstr "Переместить вниз"
 
 #: crates/desk-ui/src/custom_format.rs:271 crates/desk-ui/src/window.rs:2098
 msgid "_OK"
-msgstr "_ОК"
+msgstr "О_К"
 
 #: crates/desk-ui/src/custom_format.rs:284
 msgid "Custom Format"
@@ -1619,7 +1619,7 @@ msgstr "Стиль абзаца"
 
 #: crates/desk-ui/src/document_controls.rs:148
 msgid "_Next Slide"
-msgstr "След_ующий слайд"
+msgstr "_Следующий слайд"
 
 #: crates/desk-ui/src/document_controls.rs:148
 msgid "_Previous Slide"
@@ -1647,7 +1647,7 @@ msgstr "_Следующая сноска"
 
 #: crates/desk-ui/src/document_controls.rs:163
 msgid "_Previous Note"
-msgstr "_Предыдущая сноска"
+msgstr "Пр_едыдущая сноска"
 
 #: crates/desk-ui/src/document_controls.rs:164
 msgid "_Next Comment"
@@ -1655,7 +1655,7 @@ msgstr "_Следующий комментарий"
 
 #: crates/desk-ui/src/document_controls.rs:164
 msgid "_Previous Comment"
-msgstr "_Предыдущий комментарий"
+msgstr "Пр_едыдущий комментарий"
 
 #: crates/desk-ui/src/document_controls.rs:165
 msgid "_Next Link"
@@ -1663,7 +1663,7 @@ msgstr "_Следующая ссылка"
 
 #: crates/desk-ui/src/document_controls.rs:165
 msgid "_Previous Link"
-msgstr "Пред_ыдущая ссылка"
+msgstr "Пр_едыдущая ссылка"
 
 #: crates/desk-ui/src/document_controls.rs:166
 msgid "_Next Bookmark"
@@ -1675,7 +1675,7 @@ msgstr "Пре_дыдущая закладка"
 
 #: crates/desk-ui/src/document_controls.rs:168
 msgid "_Previous Paragraph of the Style"
-msgstr "Пре_дыдущий абзац этого стиля"
+msgstr "_Предыдущий абзац этого стиля"
 
 #: crates/desk-ui/src/document_controls.rs:169
 msgid "_Next Paragraph of the Style"
@@ -1759,7 +1759,7 @@ msgstr "Перейти к слайду"
 
 #: crates/desk-ui/src/document_controls.rs:390
 msgid "_Go to Slide"
-msgstr "_Перейти к слайду"
+msgstr "Пере_йти к слайду"
 
 #: crates/desk-ui/src/document_controls.rs:392
 msgid "Go to Page"
@@ -3201,7 +3201,7 @@ msgstr "4 столбца"
 
 #: crates/desk-ui/src/format_pane.rs:323
 msgid "Col_umns"
-msgstr "Ст_олбцы"
+msgstr "_Столбцы"
 
 #: crates/desk-ui/src/format_pane.rs:333
 msgid "_Right to Left"
@@ -3213,7 +3213,7 @@ msgstr "_Междустрочный интервал"
 
 #: crates/desk-ui/src/format_pane.rs:337
 msgid "L_ist"
-msgstr "С_писок"
+msgstr "Спис_ок"
 
 #: crates/desk-ui/src/format_pane.rs:352 crates/desk-ui/src/format_pane.rs:379
 #: crates/desk-ui/src/format_pane.rs:382 crates/desk-ui/src/formatting.rs:339
@@ -4952,7 +4952,7 @@ msgstr "Сделать стилем _по умолчанию"
 #: crates/desk-ui/src/object_styles_pane.rs:93
 #: crates/desk-ui/src/styles_drawer.rs:1125
 msgid "_Rename Style…"
-msgstr "Пере_именовать стиль…"
+msgstr "Пе_реименовать стиль…"
 
 #: crates/desk-ui/src/object_styles_pane.rs:94
 msgid "De_lete Style"
@@ -7175,7 +7175,7 @@ msgstr "_Вернуть заданный стиль"
 
 #: crates/desk-ui/src/styles_drawer.rs:1102
 msgid "_Select All Uses"
-msgstr "В_ыделить все использования"
+msgstr "Выделить все _использования"
 
 #: crates/desk-ui/src/styles_drawer.rs:1103
 msgid "Re_place All Uses…"
@@ -8922,7 +8922,7 @@ msgstr "Не больше, чем они показаны на странице"
 
 #: crates/desk-ui/src/window.rs:2120
 msgid "Remove _Trimmed Portions of Movies and Audio"
-msgstr "Удалить обрезанные _части видео и звука"
+msgstr "Удалить _обрезанные части видео и звука"
 
 #: crates/desk-ui/src/window.rs:2126
 msgid "HD 1080p"
@@ -8938,7 +8938,7 @@ msgstr "Оставить текущее"
 
 #: crates/desk-ui/src/window.rs:2130
 msgid "_Movie Quality"
-msgstr "_Качество видео"
+msgstr "Качество _видео"
 
 #: crates/desk-ui/src/window.rs:2136
 msgid "Convert to _HEVC When Possible"
@@ -9240,7 +9240,7 @@ msgstr "Вставит_ь с текущим стилем"
 
 #: crates/desk-ui/src/window.rs:5725
 msgid "_Remove Highlights and Comments"
-msgstr "У_брать выделения цветом и комментарии"
+msgstr "Уб_рать выделения цветом и комментарии"
 
 #: crates/desk-ui/src/window.rs:5731
 msgid "_Bold"
@@ -9390,7 +9390,7 @@ msgstr "_Цвета…"
 #: crates/desk-ui/src/window.rs:6173 crates/desk-ui/src/window/header.rs:499
 #: crates/desk-ui/src/window/slides.rs:311
 msgid "Special _Characters…"
-msgstr "_Специальные символы…"
+msgstr "С_пециальные символы…"
 
 #: crates/desk-ui/src/window.rs:6193
 msgid "P_honetic Guide Text…"
@@ -9566,7 +9566,7 @@ msgstr "_Итог"
 
 #: crates/desk-ui/src/window/header.rs:339
 msgid "Page _Thumbnails"
-msgstr "М_иниатюры страниц"
+msgstr "_Миниатюры страниц"
 
 #: crates/desk-ui/src/window/header.rs:340
 msgid "Table of C_ontents"
@@ -9574,7 +9574,7 @@ msgstr "Оглавле_ние"
 
 #: crates/desk-ui/src/window/header.rs:341
 msgid "_Styles"
-msgstr "С_тили"
+msgstr "Ст_или"
 
 #: crates/desk-ui/src/window/header.rs:346
 #: crates/desk-ui/src/window/slides.rs:260
@@ -9625,7 +9625,7 @@ msgstr "Ме_льче"
 
 #: crates/desk-ui/src/window/header.rs:376
 msgid "Te_xt Size"
-msgstr "Раз_мер текста"
+msgstr "Размер _текста"
 
 #: crates/desk-ui/src/window/header.rs:397
 msgid "Pink"
@@ -9699,7 +9699,7 @@ msgstr "_Разрыв"
 #: crates/desk-ui/src/window/header.rs:460
 #: crates/desk-ui/src/window/slides.rs:306
 msgid "_Field"
-msgstr "_Поле"
+msgstr "Пол_е"
 
 #: crates/desk-ui/src/window/header.rs:463
 msgid "Foot_note"
@@ -9744,7 +9744,7 @@ msgstr "Упра_влять подсказками закладок"
 #: crates/desk-ui/src/window/header.rs:495
 #: crates/desk-ui/src/window/slides.rs:307
 msgid "_Hyperlink"
-msgstr "Гип_ерссылка"
+msgstr "Гипер_ссылка"
 
 #: crates/desk-ui/src/window/header.rs:503
 #: crates/desk-ui/src/window/slides.rs:315
@@ -9887,7 +9887,7 @@ msgstr "Заострить _контур"
 
 #: crates/desk-ui/src/window/objects.rs:591
 msgid "_Reset Text and Object Handles"
-msgstr "Сбросить мар_керы текста и объекта"
+msgstr "С_бросить маркеры текста и объекта"
 
 #: crates/desk-ui/src/window/objects.rs:602
 msgid "Mask with S_hape"
@@ -10015,7 +10015,7 @@ msgstr "_Навигатор"
 
 #: crates/desk-ui/src/window/slides.rs:251
 msgid "_Outline"
-msgstr "_Структура"
+msgstr "Стр_уктура"
 
 #: crates/desk-ui/src/window/slides.rs:252
 msgid "_Master Slides"

@@ -33,27 +33,32 @@ fn key(label: &str) -> Option<char> {
 
 /// The labels GTK shows together, for each level of a menu: a section
 /// is part of the level it is in, and a submenu is a level of its own.
-fn levels(model: &gio::MenuModel) -> Vec<Vec<String>> {
-    fn walk(model: &gio::MenuModel, level: usize, out: &mut Vec<Vec<String>>) {
+/// The field Go to Page, a widget of the menu, has the label `go_to`.
+fn levels(model: &gio::MenuModel, go_to: &str) -> Vec<Vec<String>> {
+    fn walk(model: &gio::MenuModel, level: usize, go_to: &str, out: &mut Vec<Vec<String>>) {
         for i in 0..model.n_items() {
+            let custom = model
+                .item_attribute_value(i, "custom", Some(glib::VariantTy::STRING))
+                .and_then(|v| v.get::<String>());
             let label = model
                 .item_attribute_value(i, "label", Some(glib::VariantTy::STRING))
-                .and_then(|v| v.get::<String>());
+                .and_then(|v| v.get::<String>())
+                .or_else(|| (custom.as_deref() == Some("go-to-page")).then(|| go_to.to_owned()));
             if let Some(label) = &label {
                 out[level].push(label.clone());
             }
             if let Some(section) = model.item_link(i, "section") {
-                walk(&section, level, out);
+                walk(&section, level, go_to, out);
             }
             if let Some(submenu) = model.item_link(i, "submenu") {
                 out.push(Vec::new());
                 let at = out.len() - 1;
-                walk(&submenu, at, out);
+                walk(&submenu, at, go_to, out);
             }
         }
     }
     let mut out = vec![Vec::new()];
-    walk(model, 0, &mut out);
+    walk(model, 0, go_to, &mut out);
     out
 }
 
@@ -119,6 +124,16 @@ fn context(
         Some("win.redo"),
     );
     menu.menu
+}
+
+/// The label of the field Go to Page in the menus of an app, by the
+/// name of the menu.
+fn go_to(menu: &str) -> String {
+    if menu.starts_with("Slides") {
+        tr("_Go to Slide")
+    } else {
+        tr("_Go to Page")
+    }
 }
 
 /// Every menu of the windows, named for the message of a failure, in the
@@ -460,15 +475,18 @@ fn json(text: &str) -> String {
 fn gnm_09_items_shown_together_have_keys_of_their_own() {
     // Open Recent reads the recent files of GTK, which needs a display.
     if crate::with_gtk(items_have_keys_of_their_own).is_none() {
+        // CI runs the tests on a display of their own.
+        assert!(std::env::var_os("CI").is_none(), "no display in CI");
         eprintln!("no display: the access keys of the menus are not checked");
     }
 }
 
 #[test]
 fn gnm_09_labels_of_dialogs_and_panes_have_keys_of_their_own() {
+    let functions = by_function();
     let mut failures = Vec::new();
     for language in languages() {
-        for (place, group) in &by_function() {
+        for (place, group) in &functions {
             let translated: Vec<String> =
                 in_language(Some(language), || group.iter().map(|m| tr(m)).collect());
             for pair in shared(group, &translated) {
@@ -488,7 +506,10 @@ fn items_have_keys_of_their_own() {
     let english: Vec<(String, Vec<Vec<String>>)> = in_language(None, || {
         menus()
             .into_iter()
-            .map(|(name, menu)| (name, levels(&menu)))
+            .map(|(name, menu)| {
+                let levels = levels(&menu, &go_to(&name));
+                (name, levels)
+            })
             .collect()
     });
     let functions = by_function();
@@ -509,7 +530,10 @@ fn items_have_keys_of_their_own() {
     let mut failures = Vec::new();
     for language in languages() {
         let translated: Vec<Vec<Vec<String>>> = in_language(Some(language), || {
-            menus().iter().map(|(_, menu)| levels(menu)).collect()
+            menus()
+                .iter()
+                .map(|(name, menu)| levels(menu, &go_to(name)))
+                .collect()
         });
         for ((name, en), tr_levels) in english.iter().zip(&translated) {
             for (a, b) in en.iter().zip(tr_levels) {
