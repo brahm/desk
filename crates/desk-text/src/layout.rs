@@ -250,15 +250,72 @@ pub struct TextSystem {
     /// an edit lays the whole document out again, and shaping each of its
     /// paragraphs again was most of the time of a key in a long document
     /// (B-059).
-    shaped: HashMap<u64, Vec<(Shaping, Layout<u32>)>>,
-    /// How many paragraphs `shaped` holds.
-    shaped_count: usize,
+    shaped: Kept<Shaping, Layout<u32>>,
     /// The paragraphs laid out so far in a column of a width with
     /// nothing in it, by a hash of their text and formats, with the width
     /// in its bits and whether the lines were vertical (B-059).
-    columns: HashMap<u64, Vec<(ParagraphText, u32, bool, ParagraphLayout)>>,
-    /// How many paragraphs `columns` holds.
-    columns_count: usize,
+    columns: Kept<(ParagraphText, u32, bool), ParagraphLayout>,
+}
+
+/// What a text system keeps of the paragraphs laid out, by a hash, up to
+/// [`KEPT_MAX`]: past it, the half used longest ago is forgotten, so that
+/// a document longer than that still finds most of its paragraphs
+/// (B-059).
+struct Kept<K, V> {
+    entries: HashMap<u64, Vec<(K, V, u64)>>,
+    count: usize,
+    /// Counts the uses, which date each entry.
+    clock: u64,
+}
+
+impl<K: PartialEq, V: Clone> Kept<K, V> {
+    fn new() -> Self {
+        Self {
+            entries: HashMap::new(),
+            count: 0,
+            clock: 0,
+        }
+    }
+
+    fn clear(&mut self) {
+        self.entries.clear();
+        self.count = 0;
+    }
+
+    fn get(&mut self, hash: u64, key: &K) -> Option<V> {
+        self.clock += 1;
+        let clock = self.clock;
+        let (_, value, used) = self
+            .entries
+            .get_mut(&hash)?
+            .iter_mut()
+            .find(|(k, _, _)| k == key)?;
+        *used = clock;
+        Some(value.clone())
+    }
+
+    fn insert(&mut self, hash: u64, key: K, value: V) {
+        if self.count >= KEPT_MAX {
+            let mut uses: Vec<u64> = self
+                .entries
+                .values()
+                .flat_map(|e| e.iter().map(|(_, _, used)| *used))
+                .collect();
+            let middle = uses.len() / 2;
+            let (_, &mut median, _) = uses.select_nth_unstable(middle);
+            for entries in self.entries.values_mut() {
+                entries.retain(|(_, _, used)| *used > median);
+            }
+            self.entries.retain(|_, e| !e.is_empty());
+            self.count = self.entries.values().map(Vec::len).sum();
+        }
+        self.clock += 1;
+        self.count += 1;
+        self.entries
+            .entry(hash)
+            .or_default()
+            .push((key, value, self.clock));
+    }
 }
 
 /// What shaping a paragraph depends on, besides the fonts.
@@ -272,9 +329,10 @@ struct Shaping {
     vertical: bool,
 }
 
-/// The most paragraphs kept shaped: those of a long book, a few hundred
-/// bytes each but for their glyphs. Past it, all are forgotten.
-const SHAPED_MAX: usize = 20_000;
+/// The most paragraphs kept laid out, and kept shaped: those of a long
+/// book, a few hundred bytes each but for their glyphs. Past it, the half
+/// used longest ago is forgotten.
+const KEPT_MAX: usize = 20_000;
 
 impl Default for TextSystem {
     fn default() -> Self {
@@ -358,10 +416,8 @@ impl TextSystem {
             unit_metrics: HashMap::new(),
             digit_widths: HashMap::new(),
             space_kerns: HashMap::new(),
-            shaped: HashMap::new(),
-            shaped_count: 0,
-            columns: HashMap::new(),
-            columns_count: 0,
+            shaped: Kept::new(),
+            columns: Kept::new(),
             vertical: false,
         };
         for data in crate::fonts::BUNDLED {
@@ -469,9 +525,7 @@ impl TextSystem {
     /// Forgets the paragraphs shaped so far, whose fonts may have changed.
     fn forget_shaped(&mut self) {
         self.shaped.clear();
-        self.shaped_count = 0;
         self.columns.clear();
-        self.columns_count = 0;
     }
 
     /// A paragraph laid out at the top of a column of a width with
@@ -487,24 +541,12 @@ impl TextSystem {
         text.paragraph().hash(&mut hasher);
         width.to_bits().hash(&mut hasher);
         let hash = hasher.finish();
-        let (bits, vertical) = (width.to_bits(), self.vertical);
-        if let Some((_, _, _, laid)) = self.columns.get(&hash).and_then(|found| {
-            found
-                .iter()
-                .find(|(t, w, v, _)| *w == bits && *v == vertical && t == text)
-        }) {
-            return laid.clone();
+        let key = (text.clone(), width.to_bits(), self.vertical);
+        if let Some(laid) = self.columns.get(hash, &key) {
+            return laid;
         }
         let laid = self.layout(text, &crate::Column::new(width), 0.0);
-        if self.columns_count >= SHAPED_MAX {
-            self.columns.clear();
-            self.columns_count = 0;
-        }
-        self.columns_count += 1;
-        self.columns
-            .entry(hash)
-            .or_default()
-            .push((text.clone(), bits, vertical, laid.clone()));
+        self.columns.insert(hash, key, laid.clone());
         laid
     }
 
@@ -525,22 +567,11 @@ impl TextSystem {
             objects: text.objects.clone(),
             vertical: self.vertical,
         };
-        if let Some((_, layout)) = self
-            .shaped
-            .get(&hash)
-            .and_then(|found| found.iter().find(|(k, _)| *k == key))
-        {
-            return layout.clone();
+        if let Some(layout) = self.shaped.get(hash, &key) {
+            return layout;
         }
         let layout = self.build(text);
-        if self.shaped_count >= SHAPED_MAX {
-            self.forget_shaped();
-        }
-        self.shaped_count += 1;
-        self.shaped
-            .entry(hash)
-            .or_default()
-            .push((key, layout.clone()));
+        self.shaped.insert(hash, key, layout.clone());
         layout
     }
 
@@ -2861,5 +2892,30 @@ mod letters_tests {
         assert!(system.digit_widths.is_empty());
         assert!(system.unit_metrics.is_empty());
         assert!(system.space_kerns.is_empty());
+    }
+}
+
+#[cfg(test)]
+mod kept_tests {
+    use super::*;
+
+    #[test]
+    fn b_059_past_its_size_what_was_used_longest_ago_is_forgotten() {
+        let mut kept: Kept<u64, u64> = Kept::new();
+        for n in 0..KEPT_MAX as u64 {
+            kept.insert(n % 7, n, n);
+        }
+        // The first paragraphs are used again, as the next layout of the
+        // document does.
+        for n in 0..100 {
+            assert_eq!(kept.get(n % 7, &n), Some(n));
+        }
+        kept.insert(0, u64::MAX, 1);
+        assert!(kept.count <= KEPT_MAX / 2 + 2, "{}", kept.count);
+        for n in 0..100 {
+            assert_eq!(kept.get(n % 7, &n), Some(n), "{n}");
+        }
+        assert_eq!(kept.get(1, &1000), None);
+        assert_eq!(kept.get(0, &u64::MAX), Some(1));
     }
 }

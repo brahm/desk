@@ -33,6 +33,16 @@ struct Thumb {
     /// The width the page is drawn at.
     width: u32,
     drawn: bool,
+    /// How many times drawing it failed since it changed: it is tried
+    /// again, up to three times.
+    failed: u8,
+}
+
+impl Thumb {
+    /// Whether it is still to be drawn.
+    fn waiting(&self) -> bool {
+        !self.drawn && self.failed < 3
+    }
 }
 
 /// What the frames and rows of the thumbnails follow: the section of
@@ -44,6 +54,9 @@ struct Shape {
     facing: bool,
     presentation: bool,
     skipped: Vec<bool>,
+    /// The width and height of each page, in their bits, which the size
+    /// of its picture follows.
+    sizes: Vec<(u32, u32)>,
 }
 
 /// The thumbnails of a document window.
@@ -155,6 +168,13 @@ impl Thumbnails {
 
     fn rebuild(self: &Rc<Self>) {
         let Some(editor) = (self.editor)() else {
+            // No document: no pages of the one before.
+            while let Some(child) = self.list.first_child() {
+                self.list.remove(&child);
+            }
+            self.frames.borrow_mut().clear();
+            self.thumbs.borrow_mut().clear();
+            *self.shape.borrow_mut() = None;
             return;
         };
         let pages = editor.pages();
@@ -167,6 +187,10 @@ impl Thumbnails {
                 .map(|index| presentation && editor.slide_skipped(index))
                 .collect(),
             sections,
+            sizes: pages
+                .iter()
+                .map(|p| (p.width.to_bits(), p.height.to_bits()))
+                .collect(),
         };
         // A spread takes the width of one page alone.
         let width = if shape.facing { WIDTH / 2 - 2 } else { WIDTH };
@@ -178,6 +202,7 @@ impl Thumbnails {
                 if thumb.page != page {
                     thumb.page = page;
                     thumb.drawn = false;
+                    thumb.failed = 0;
                 }
             }
             self.draw_soon();
@@ -262,6 +287,7 @@ impl Thumbnails {
                 picture,
                 width,
                 drawn,
+                failed: 0,
             });
             let Some((_, frame)) = &frame else {
                 continue;
@@ -327,11 +353,13 @@ impl Thumbnails {
                 };
                 let mut thumbs = this.thumbs.borrow_mut();
                 let thumb = &mut thumbs[index];
-                thumb.drawn = true;
                 if let Ok(png) = painter.thumbnail_png(&thumb.page, thumb.width)
                     && let Ok(texture) = gdk::Texture::from_bytes(&glib::Bytes::from_owned(png))
                 {
                     thumb.picture.set_paintable(Some(&texture));
+                    thumb.drawn = true;
+                } else {
+                    thumb.failed += 1;
                 }
             }
             glib::ControlFlow::Continue
@@ -359,7 +387,7 @@ impl Thumbnails {
         let in_view = thumbs[first..]
             .iter()
             .take_while(|t| bounds(t).is_some_and(|(start, _)| start <= bottom))
-            .position(|t| !t.drawn)
+            .position(Thumb::waiting)
             .map(|at| first + at);
         if in_view.is_some() {
             return in_view;
@@ -367,7 +395,7 @@ impl Thumbnails {
         let from = self.cursor.get();
         let next = thumbs[from.min(thumbs.len())..]
             .iter()
-            .position(|t| !t.drawn)
+            .position(Thumb::waiting)
             .map(|at| from + at);
         self.cursor.set(next.unwrap_or(thumbs.len()));
         next

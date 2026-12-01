@@ -275,6 +275,14 @@ impl OutlineView {
             return;
         }
         let Some(editor) = (self.editor)() else {
+            // No document: no rows of the one before.
+            while let Some(child) = self.list.first_child() {
+                self.list.remove(&child);
+            }
+            self.views.borrow_mut().clear();
+            self.plan.borrow_mut().clear();
+            self.made.set(0);
+            *self.made_for.borrow_mut() = (Vec::new(), None);
             return;
         };
         let rows = editor.outline_rows();
@@ -311,6 +319,11 @@ impl OutlineView {
             self.made_for.borrow_mut().0 = rows;
             if let Some((row, offset)) = self.focus.take() {
                 self.focus_row(row, offset);
+            }
+            // Rows left when the outline hid are made now, once.
+            if self.made.get() < self.plan.borrow().len() {
+                self.generation.set(self.generation.get() + 1);
+                self.make_rest();
             }
             return;
         }
@@ -350,12 +363,19 @@ impl OutlineView {
         let now = plan.partition_point(|&(index, _)| index <= wanted) + 60;
         *self.plan.borrow_mut() = plan;
         self.made.set(0);
-        let generation = self.generation.get() + 1;
-        self.generation.set(generation);
+        self.generation.set(self.generation.get() + 1);
         self.make_rows(now);
         if let Some((row, offset)) = self.focus.take() {
             self.focus_row(row, offset);
         }
+        self.make_rest();
+    }
+
+    /// Makes the rows left of the plan while the window is idle, until
+    /// the rows are made again or the outline hides; showing it again
+    /// goes on with them.
+    fn make_rest(self: &Rc<Self>) {
+        let generation = self.generation.get();
         let weak = Rc::downgrade(self);
         glib::idle_add_local(move || {
             let Some(this) = weak.upgrade() else {
@@ -570,6 +590,14 @@ impl OutlineView {
     /// level under the topic it is in, and a first level topic stays.
     fn shift_level(self: &Rc<Self>, index: usize, by: i8) {
         let Some(editor) = (self.editor)() else {
+            // No document: no rows of the one before.
+            while let Some(child) = self.list.first_child() {
+                self.list.remove(&child);
+            }
+            self.views.borrow_mut().clear();
+            self.plan.borrow_mut().clear();
+            self.made.set(0);
+            *self.made_for.borrow_mut() = (Vec::new(), None);
             return;
         };
         let rows = editor.outline_rows();
