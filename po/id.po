@@ -1250,7 +1250,7 @@ msgstr "Komentar oleh {author}"
 #: crates/desk-ui/src/comments_page.rs:608
 #: crates/desk-ui/src/drawing_bar.rs:121 crates/desk-ui/src/window.rs:521
 msgid "_Done"
-msgstr "_Selesai"
+msgstr "Seles_ai"
 
 #: crates/desk-ui/src/comments_page.rs:733
 msgid "Unknown Author"
@@ -1521,7 +1521,7 @@ msgstr "_Kata"
 
 #: crates/desk-ui/src/document_controls.rs:64
 msgid "_Characters"
-msgstr "_Karakter"
+msgstr "Ka_rakter"
 
 #: crates/desk-ui/src/document_controls.rs:65
 msgid "Characters _Without Spaces"
@@ -4223,7 +4223,7 @@ msgstr[0] ""
 #: crates/desk-ui/src/lib.rs:979 crates/desk-ui/src/window.rs:3797
 #: crates/desk-ui/src/window.rs:3844
 msgid "_Discard"
-msgstr "_Buang"
+msgstr "B_uang"
 
 #: crates/desk-ui/src/lib.rs:980
 msgid "_Recover"
@@ -7524,7 +7524,7 @@ msgstr "_Hitung"
 
 #: crates/desk-ui/src/tables/bars.rs:263
 msgid "_Product"
-msgstr "_Hasil Kali"
+msgstr "Hasil Ka_li"
 
 #: crates/desk-ui/src/tables/bars.rs:271
 msgid "More _Functions…"
@@ -9254,7 +9254,7 @@ msgstr "_Atur"
 
 #: crates/desk-ui/src/window.rs:5754
 msgid "Delete _Page…"
-msgstr "Hapus _Halaman…"
+msgstr "Ha_pus Halaman…"
 
 #: crates/desk-ui/src/window.rs:5929
 msgid "No Guesses Found"
@@ -9298,11 +9298,11 @@ msgstr "Selalu Tampil_kan Ekstensi Nama Berkas"
 
 #: crates/desk-ui/src/window.rs:6068
 msgid "Change _Field"
-msgstr "Ubah _Kolom Isian"
+msgstr "Uba_h Kolom Isian"
 
 #: crates/desk-ui/src/window.rs:6070
 msgid "Use as _Sender Field"
-msgstr "Gunakan s_ebagai Kolom Isian Pengirim"
+msgstr "Gunakan sebagai _Kolom Isian Pengirim"
 
 #: crates/desk-ui/src/window.rs:6075
 msgid "Fill With _My Card"

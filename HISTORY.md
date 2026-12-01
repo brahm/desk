@@ -67,6 +67,9 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
   to left (#357).
 * Added: Desk Writer in Italian, its interface and its guide, translated
   by Claude for native speakers to review (#358).
+* Fixed: Access keys shared by two items of a menu, a dialog or a bar
+  in Spanish, French, Brazilian Portuguese, German, Russian and
+  Indonesian.
 
 * Added: The plan of phase W5 of Desk Writer, its files: opening Word
   and current Pages documents and LibreOffice ODT in full, exporting

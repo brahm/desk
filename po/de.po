@@ -1252,7 +1252,7 @@ msgstr "Kommentar von {author}"
 #: crates/desk-ui/src/comments_page.rs:608
 #: crates/desk-ui/src/drawing_bar.rs:121 crates/desk-ui/src/window.rs:521
 msgid "_Done"
-msgstr "_Fertig"
+msgstr "F_ertig"
 
 #: crates/desk-ui/src/comments_page.rs:733
 msgid "Unknown Author"

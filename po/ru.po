@@ -4952,7 +4952,7 @@ msgstr "Сделать стилем _по умолчанию"
 #: crates/desk-ui/src/object_styles_pane.rs:93
 #: crates/desk-ui/src/styles_drawer.rs:1125
 msgid "_Rename Style…"
-msgstr "Пере_именовать стиль…"
+msgstr "Пе_реименовать стиль…"
 
 #: crates/desk-ui/src/object_styles_pane.rs:94
 msgid "De_lete Style"
