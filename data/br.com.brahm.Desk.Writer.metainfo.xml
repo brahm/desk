@@ -12,6 +12,7 @@
   <summary xml:lang="fr">Écrivez et mettez en page des documents</summary>
   <summary xml:lang="hi">दस्तावेज़ लिखें और उनका लेआउट बनाएँ</summary>
   <summary xml:lang="id">Tulis dan tata letak dokumen</summary>
+  <summary xml:lang="ko">문서 작성 및 레이아웃</summary>
   <summary xml:lang="pt">Escreva e pagine documentos</summary>
   <summary xml:lang="pt-BR">Escreva e diagrame documentos</summary>
   <summary xml:lang="ru">Пишите и верстайте документы</summary>
@@ -57,6 +58,13 @@
       dan dengan GNOME. Desk Writer mengolah kata dan menata letak halaman
       dalam satu aplikasi, menyimpan teks OpenDocument, dan membuka dokumen
       Pages ’09.
+    </p>
+    <p xml:lang="ko">
+      Desk Writer는 GNOME과 함께, 그리고 GNOME 위에서 서로 어울려
+      동작하도록 설계된 단순하고 집중된 애플리케이션 모음인 오피스 제품군
+      Desk의 워드 프로세서입니다. Desk Writer는 워드 프로세싱과 페이지
+      레이아웃을 한 애플리케이션에서 하고, OpenDocument 텍스트를 저장하며,
+      Pages ’09 문서를 엽니다.
     </p>
     <p xml:lang="pt">
       O Desk Writer é o processador de texto do Desk, um pacote de escritório
@@ -125,6 +133,13 @@
       pelacakan perubahan, templat, berkas Word, dan pencetakan masih akan
       datang.
     </p>
+    <p xml:lang="ko">
+      Desk Writer는 개발 중입니다. 텍스트, 스타일, 목록, 구역, 주석,
+      목차, 그림, 도형, 텍스트 상자, 미디어, 표, 차트가 완성되었고, 문서를
+      탭으로 여는 창, 그 옆의 서식 패널, 버전과 함께 하는 자동 저장도
+      갖추었습니다. 메모와 변경 내용 추적, 서식 파일, Word 파일, 인쇄는
+      앞으로 나옵니다.
+    </p>
     <p xml:lang="pt">
       O Desk Writer está em desenvolvimento. Texto, estilos, listas, secções,
       notas, índices, imagens, formas, caixas de texto, multimédia, tabelas e
@@ -157,6 +172,7 @@
       <caption xml:lang="fr">Un rapport avec le panneau Format à côté</caption>
       <caption xml:lang="hi">बगल में प्रारूप फलक के साथ एक रिपोर्ट</caption>
       <caption xml:lang="id">Laporan dengan panel Format di sampingnya</caption>
+      <caption xml:lang="ko">옆에 서식 패널이 있는 보고서</caption>
       <caption xml:lang="pt">Um relatório com o painel Formato ao lado</caption>
       <caption xml:lang="pt-BR">Um relatório com o painel Formatar ao lado</caption>
       <caption xml:lang="ru">Отчёт с панелью «Формат» рядом</caption>
@@ -169,6 +185,7 @@
       <caption xml:lang="fr">Le menu des polices, ouvert depuis la ligne Famille</caption>
       <caption xml:lang="hi">फ़ॉन्ट मेनू, परिवार पंक्ति से खोला गया</caption>
       <caption xml:lang="id">Menu fon, dibuka dari baris Keluarga</caption>
+      <caption xml:lang="ko">글꼴 패밀리 행에서 연 글꼴 메뉴</caption>
       <caption xml:lang="pt">O menu de fontes, aberto a partir da linha Família</caption>
       <caption xml:lang="pt-BR">O popover de Fontes, aberto pela linha Família</caption>
       <caption xml:lang="ru">Меню шрифтов, открытое из строки «Семейство»</caption>
@@ -181,6 +198,7 @@
       <caption xml:lang="fr">Rechercher, dans la barre de titre</caption>
       <caption xml:lang="hi">खोज, शीर्षक पट्टी में</caption>
       <caption xml:lang="id">Cari, di bilah judul</caption>
+      <caption xml:lang="ko">제목 표시줄의 검색</caption>
       <caption xml:lang="pt">Procurar, na barra de título</caption>
       <caption xml:lang="pt-BR">Buscar, na barra de título</caption>
       <caption xml:lang="ru">Поиск в строке заголовка</caption>
@@ -193,6 +211,7 @@
       <caption xml:lang="fr">La même fenêtre dans le style sombre</caption>
       <caption xml:lang="hi">वही विंडो गहरी शैली में</caption>
       <caption xml:lang="id">Jendela yang sama dalam gaya gelap</caption>
+      <caption xml:lang="ko">어두운 스타일의 같은 창</caption>
       <caption xml:lang="pt">A mesma janela no estilo escuro</caption>
       <caption xml:lang="pt-BR">A mesma janela no estilo escuro</caption>
       <caption xml:lang="ru">То же окно в тёмном стиле</caption>

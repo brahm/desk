@@ -265,24 +265,26 @@ pub fn tr(message: &str) -> String {
 
 /// A label of a menu or button without its access key: the underline
 /// goes, a doubled one stands for one, and a key written after the label
-/// in brackets, as Hindi and other languages of India write it in GNOME
-/// ("सहेजें (_S)", "प्रिंट करें (_P)…"), goes with its brackets.
+/// in brackets, as Hindi and Korean write it in GNOME ("सहेजें (_S)",
+/// "저장(_S)", "인쇄(_P)…"), goes with its brackets and a space before
+/// them.
 pub fn without_mnemonic(label: &str) -> String {
     let mut out = String::with_capacity(label.len());
     let mut chars = label.char_indices().peekable();
     while let Some((at, c)) = chars.next() {
         let rest = &label[at..];
-        // " (_X)": a space, then a bracket, an underline, one letter and
-        // a bracket.
+        // "(_X)": a bracket, an underline, one letter and a bracket,
+        // after a space in Hindi and right after the word in Korean.
         let bracketed = |s: &str| {
             let mut it = s.chars();
             it.next() == Some('(')
                 && it.next() == Some('_')
-                && it.next().is_some_and(|k| k != ')')
+                && it.next().is_some_and(|k| k.is_ascii_alphanumeric())
                 && it.next() == Some(')')
         };
-        if c == ' ' && bracketed(&rest[1..]) {
-            for _ in 0..4 {
+        let spaced = c == ' ' && bracketed(&rest[1..]);
+        if spaced || bracketed(rest) {
+            for _ in 0..if spaced { 4 } else { 3 } {
                 chars.next();
             }
             continue;
@@ -412,6 +414,19 @@ mod tests {
         for (n, form) in [(0, "{n} टिप्पणी"), (1, "{n} टिप्पणी"), (2, "{n} टिप्पणियाँ")]
         {
             assert_eq!(comments[catalog.plural.form(n)], form, "{n}");
+        }
+    }
+
+    #[test]
+    fn gnm_09_korean_is_built_in() {
+        let catalog = choose(&["ko_KR.UTF-8", "ko_KR", "ko", "C"]).expect("ko");
+        assert_eq!(catalog.language, "ko");
+        // As in GNOME, the key of English in brackets right after the word.
+        assert_eq!(lookup(Some(catalog), "_Save").unwrap()[0], "저장(_S)");
+        // Korean has one form, for one word and for many.
+        let words = lookup(Some(catalog), "{n} word").unwrap();
+        for n in [0, 1, 2, 21] {
+            assert_eq!(words[catalog.plural.form(n)], "{n}단어");
         }
     }
 
