@@ -4194,7 +4194,7 @@ paragraph, and objects on a second page.
   guide, the desktop file and the AppStream metadata, each catalog asking
   native speakers to review it (D-034). French follows, with its plural
   and its spaces before punctuation, then the Portuguese of Portugal,
-  beside the Brazilian catalog of the owner, and Russian.
+  beside the Brazilian catalog of the owner, Russian and German.
 
 ## Decisions, with their reasons and consequences
 

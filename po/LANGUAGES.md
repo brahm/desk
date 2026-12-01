@@ -111,6 +111,7 @@ is not on it.
 
 | Code | Language | Interface | Guide |
 |---|---|---|---|
+| `de` | German | yes | yes |
 | `es` | Spanish | yes | yes |
 | `fr` | French | yes | yes |
 | `pt` | Portuguese (Portugal) | yes | yes |
