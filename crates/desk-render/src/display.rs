@@ -22,7 +22,7 @@ pub struct PlacedGlyph {
 }
 
 /// Something to draw.
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, PartialEq)]
 pub enum Item {
     /// Glyphs of one font, size and color.
     Glyphs {
@@ -473,7 +473,7 @@ pub struct PathStroke {
 
 /// What one page, slide or sheet draws, in points from its top left
 /// corner, in drawing order.
-#[derive(Clone, Debug, Default)]
+#[derive(Clone, Debug, Default, PartialEq)]
 pub struct DisplayList {
     /// The width of the page.
     pub width: f32,

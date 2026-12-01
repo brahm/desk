@@ -246,7 +246,93 @@ pub struct TextSystem {
     /// Whether text is laid out for vertical lines, with the vertical
     /// forms of the font (W071).
     vertical: bool,
+    /// The paragraphs shaped so far, by a hash of their text and formats:
+    /// an edit lays the whole document out again, and shaping each of its
+    /// paragraphs again was most of the time of a key in a long document
+    /// (B-059).
+    shaped: Kept<Shaping, Layout<u32>>,
+    /// The paragraphs laid out so far in a column of a width with
+    /// nothing in it, by a hash of their text and formats, with the width
+    /// in its bits and whether the lines were vertical (B-059).
+    columns: Kept<(ParagraphText, u32, bool), ParagraphLayout>,
 }
+
+/// What a text system keeps of the paragraphs laid out, by a hash, up to
+/// [`KEPT_MAX`]: past it, the half used longest ago is forgotten, so that
+/// a document longer than that still finds most of its paragraphs
+/// (B-059).
+struct Kept<K, V> {
+    entries: HashMap<u64, Vec<(K, V, u64)>>,
+    count: usize,
+    /// Counts the uses, which date each entry.
+    clock: u64,
+}
+
+impl<K: PartialEq, V: Clone> Kept<K, V> {
+    fn new() -> Self {
+        Self {
+            entries: HashMap::new(),
+            count: 0,
+            clock: 0,
+        }
+    }
+
+    fn clear(&mut self) {
+        self.entries.clear();
+        self.count = 0;
+    }
+
+    fn get(&mut self, hash: u64, key: &K) -> Option<V> {
+        self.clock += 1;
+        let clock = self.clock;
+        let (_, value, used) = self
+            .entries
+            .get_mut(&hash)?
+            .iter_mut()
+            .find(|(k, _, _)| k == key)?;
+        *used = clock;
+        Some(value.clone())
+    }
+
+    fn insert(&mut self, hash: u64, key: K, value: V) {
+        if self.count >= KEPT_MAX {
+            let mut uses: Vec<u64> = self
+                .entries
+                .values()
+                .flat_map(|e| e.iter().map(|(_, _, used)| *used))
+                .collect();
+            let middle = uses.len() / 2;
+            let (_, &mut median, _) = uses.select_nth_unstable(middle);
+            for entries in self.entries.values_mut() {
+                entries.retain(|(_, _, used)| *used > median);
+            }
+            self.entries.retain(|_, e| !e.is_empty());
+            self.count = self.entries.values().map(Vec::len).sum();
+        }
+        self.clock += 1;
+        self.count += 1;
+        self.entries
+            .entry(hash)
+            .or_default()
+            .push((key, value, self.clock));
+    }
+}
+
+/// What shaping a paragraph depends on, besides the fonts.
+#[derive(PartialEq)]
+struct Shaping {
+    text: String,
+    formats: Vec<CharFormat>,
+    ranges: Vec<crate::input::StyledRange>,
+    rtl: bool,
+    objects: Vec<(u32, f32, f32)>,
+    vertical: bool,
+}
+
+/// The most paragraphs kept laid out, and kept shaped: those of a long
+/// book, a few hundred bytes each but for their glyphs. Past it, the half
+/// used longest ago is forgotten.
+const KEPT_MAX: usize = 20_000;
 
 impl Default for TextSystem {
     fn default() -> Self {
@@ -330,6 +416,8 @@ impl TextSystem {
             unit_metrics: HashMap::new(),
             digit_widths: HashMap::new(),
             space_kerns: HashMap::new(),
+            shaped: Kept::new(),
+            columns: Kept::new(),
             vertical: false,
         };
         for data in crate::fonts::BUNDLED {
@@ -358,6 +446,7 @@ impl TextSystem {
         self.unit_metrics.clear();
         self.digit_widths.clear();
         self.space_kerns.clear();
+        self.forget_shaped();
         added.iter().map(|(_, fonts)| fonts.len()).sum()
     }
 
@@ -430,6 +519,60 @@ impl TextSystem {
     /// fonts stay loaded.
     pub fn forget_choices(&mut self) {
         self.choices.clear();
+        self.forget_shaped();
+    }
+
+    /// Forgets the paragraphs shaped so far, whose fonts may have changed.
+    fn forget_shaped(&mut self) {
+        self.shaped.clear();
+        self.columns.clear();
+    }
+
+    /// A paragraph laid out at the top of a column of a width with
+    /// nothing in it, as pagination lays out each paragraph before it
+    /// places its lines: from those laid out before when it was laid out
+    /// already, so that a key in a long document lays out again only the
+    /// paragraph it changed (B-059).
+    pub fn layout_in_column(&mut self, text: &ParagraphText, width: f32) -> ParagraphLayout {
+        use std::hash::{Hash, Hasher};
+        let mut hasher = std::collections::hash_map::DefaultHasher::new();
+        text.text().hash(&mut hasher);
+        text.formats().hash(&mut hasher);
+        text.paragraph().hash(&mut hasher);
+        width.to_bits().hash(&mut hasher);
+        let hash = hasher.finish();
+        let key = (text.clone(), width.to_bits(), self.vertical);
+        if let Some(laid) = self.columns.get(hash, &key) {
+            return laid;
+        }
+        let laid = self.layout(text, &crate::Column::new(width), 0.0);
+        self.columns.insert(hash, key, laid.clone());
+        laid
+    }
+
+    /// A paragraph shaped as one line, from those shaped before when it
+    /// was shaped already (B-059).
+    fn shaped(&mut self, text: &ParagraphText) -> Layout<u32> {
+        use std::hash::{Hash, Hasher};
+        let mut hasher = std::collections::hash_map::DefaultHasher::new();
+        text.text().hash(&mut hasher);
+        text.formats().hash(&mut hasher);
+        self.vertical.hash(&mut hasher);
+        let hash = hasher.finish();
+        let key = Shaping {
+            text: text.text().to_owned(),
+            formats: text.formats().to_vec(),
+            ranges: text.ranges.clone(),
+            rtl: text.paragraph().direction.is_rtl(),
+            objects: text.objects.clone(),
+            vertical: self.vertical,
+        };
+        if let Some(layout) = self.shaped.get(hash, &key) {
+            return layout;
+        }
+        let layout = self.build(text);
+        self.shaped.insert(hash, key, layout.clone());
+        layout
     }
 
     /// The families laid out so far with another font, by name: what the
@@ -815,7 +958,7 @@ impl TextSystem {
         if rtl {
             std::mem::swap(&mut format.left_indent, &mut format.right_indent);
         }
-        let mut layout = self.build(text);
+        let mut layout = self.shaped(text);
         let source = text.text();
 
         // Shaped widths, from the paragraph on one line (or one line per
@@ -2749,5 +2892,30 @@ mod letters_tests {
         assert!(system.digit_widths.is_empty());
         assert!(system.unit_metrics.is_empty());
         assert!(system.space_kerns.is_empty());
+    }
+}
+
+#[cfg(test)]
+mod kept_tests {
+    use super::*;
+
+    #[test]
+    fn b_059_past_its_size_what_was_used_longest_ago_is_forgotten() {
+        let mut kept: Kept<u64, u64> = Kept::new();
+        for n in 0..KEPT_MAX as u64 {
+            kept.insert(n % 7, n, n);
+        }
+        // The first paragraphs are used again, as the next layout of the
+        // document does.
+        for n in 0..100 {
+            assert_eq!(kept.get(n % 7, &n), Some(n));
+        }
+        kept.insert(0, u64::MAX, 1);
+        assert!(kept.count <= KEPT_MAX / 2 + 2, "{}", kept.count);
+        for n in 0..100 {
+            assert_eq!(kept.get(n % 7, &n), Some(n), "{n}");
+        }
+        assert_eq!(kept.get(1, &1000), None);
+        assert_eq!(kept.get(0, &u64::MAX), Some(1));
     }
 }

@@ -1248,7 +1248,7 @@ impl Paginator<'_> {
         let key = (index, width.to_bits());
         if !self.blocks.contains_key(&key) {
             let text = &self.texts[index];
-            let lines = self.system.layout(text, &Column::new(width), 0.0).lines;
+            let lines = self.system.layout_in_column(text, width).lines;
             self.blocks.insert(
                 key,
                 Rc::new(Block {

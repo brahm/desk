@@ -25,6 +25,40 @@ use crate::view::DocumentView;
 /// The width of a page, in pixels.
 const WIDTH: u32 = 120;
 
+/// A page as its thumbnail shows it: what it draws, its picture and
+/// whether the picture shows it yet (B-059).
+struct Thumb {
+    page: desk_render::DisplayList,
+    picture: gtk::Picture,
+    /// The width the page is drawn at.
+    width: u32,
+    drawn: bool,
+    /// How many times drawing it failed since it changed: it is tried
+    /// again, up to three times.
+    failed: u8,
+}
+
+impl Thumb {
+    /// Whether it is still to be drawn.
+    fn waiting(&self) -> bool {
+        !self.drawn && self.failed < 3
+    }
+}
+
+/// What the frames and rows of the thumbnails follow: the section of
+/// each page, facing pages, and the slides skipped. While it stays the
+/// same, an edit draws again only the pages that changed (B-059).
+#[derive(Clone, PartialEq)]
+struct Shape {
+    sections: Vec<usize>,
+    facing: bool,
+    presentation: bool,
+    skipped: Vec<bool>,
+    /// The width and height of each page, in their bits, which the size
+    /// of its picture follows.
+    sizes: Vec<(u32, u32)>,
+}
+
 /// The thumbnails of a document window.
 pub struct Thumbnails {
     root: gtk::ScrolledWindow,
@@ -42,6 +76,14 @@ pub struct Thumbnails {
     parent: RefCell<Option<gtk::Window>>,
     /// Cut, Copy, Paste, Duplicate and Delete.
     actions: gio::SimpleActionGroup,
+    /// The pages shown, in order.
+    thumbs: RefCell<Vec<Thumb>>,
+    /// What the widgets were made for.
+    shape: RefCell<Option<Shape>>,
+    /// Whether pages are being drawn while the window is idle.
+    drawing: Cell<bool>,
+    /// The pages before it are drawn, but for those changed since.
+    cursor: Cell<usize>,
 }
 
 impl Thumbnails {
@@ -73,6 +115,10 @@ impl Thumbnails {
             pending: Cell::new(false),
             parent: RefCell::new(None),
             actions: gio::SimpleActionGroup::new(),
+            thumbs: RefCell::new(Vec::new()),
+            shape: RefCell::new(None),
+            drawing: Cell::new(false),
+            cursor: Cell::new(0),
         });
         this.add_actions();
         this.connect_keys();
@@ -121,27 +167,64 @@ impl Thumbnails {
     }
 
     fn rebuild(self: &Rc<Self>) {
-        while let Some(child) = self.list.first_child() {
-            self.list.remove(&child);
-        }
-        self.frames.borrow_mut().clear();
         let Some(editor) = (self.editor)() else {
+            // No document: no pages of the one before.
+            while let Some(child) = self.list.first_child() {
+                self.list.remove(&child);
+            }
+            self.frames.borrow_mut().clear();
+            self.thumbs.borrow_mut().clear();
+            *self.shape.borrow_mut() = None;
             return;
         };
         let pages = editor.pages();
         let sections = editor.page_sections();
-        let count = sections.iter().max().map_or(0, |m| m + 1);
-        self.selected.borrow_mut().retain(|&s| s < count);
-        let mut painter = desk_render::Painter::new().ok();
-        let facing = editor.facing_pages();
+        let presentation = editor.is_presentation();
+        let shape = Shape {
+            facing: editor.facing_pages(),
+            presentation,
+            skipped: (0..pages.len())
+                .map(|index| presentation && editor.slide_skipped(index))
+                .collect(),
+            sections,
+            sizes: pages
+                .iter()
+                .map(|p| (p.width.to_bits(), p.height.to_bits()))
+                .collect(),
+        };
         // A spread takes the width of one page alone.
-        let width = if facing { WIDTH / 2 - 2 } else { WIDTH };
+        let width = if shape.facing { WIDTH / 2 - 2 } else { WIDTH };
+        // The same frames and rows: only the pages that changed are drawn
+        // again (B-059).
+        if self.shape.borrow().as_ref() == Some(&shape) && self.thumbs.borrow().len() == pages.len()
+        {
+            for (thumb, page) in self.thumbs.borrow_mut().iter_mut().zip(pages) {
+                if thumb.page != page {
+                    thumb.page = page;
+                    thumb.drawn = false;
+                    thumb.failed = 0;
+                }
+            }
+            self.draw_soon();
+            return;
+        }
+        while let Some(child) = self.list.first_child() {
+            self.list.remove(&child);
+        }
+        self.frames.borrow_mut().clear();
+        let old = std::mem::take(&mut *self.thumbs.borrow_mut());
+        // Pages added or taken out before a page move it by as many.
+        let shift = pages.len() as isize - old.len() as isize;
+        let count = shape.sections.iter().max().map_or(0, |m| m + 1);
+        self.selected.borrow_mut().retain(|&s| s < count);
+        let facing = shape.facing;
         let mut frame: Option<(usize, gtk::Box)> = None;
         // With facing pages, a left page and the right page after it are
         // a spread side by side; the first page is a right page alone.
         let mut spread: Option<gtk::Box> = None;
-        for (index, page) in pages.iter().enumerate() {
-            let section = sections.get(index).copied().unwrap_or(0);
+        let mut thumbs = Vec::with_capacity(pages.len());
+        for (index, page) in pages.into_iter().enumerate() {
+            let section = shape.sections.get(index).copied().unwrap_or(0);
             if frame.as_ref().is_none_or(|(s, _)| *s != section) {
                 let new = self.section_frame(section);
                 self.list.append(&new);
@@ -154,13 +237,22 @@ impl Thumbnails {
                 .css_classes(["card"])
                 .halign(gtk::Align::Center)
                 .build();
-            if let Some(png) = painter
-                .as_mut()
-                .and_then(|p| p.thumbnail_png(page, width).ok())
-                && let Ok(texture) = gdk::Texture::from_bytes(&glib::Bytes::from_owned(png))
-            {
-                picture.set_paintable(Some(&texture));
-            }
+            // Its size before it is drawn, so that the list does not move
+            // as the pages are drawn.
+            let (w, h) = (page.width.max(1.0), page.height.max(1.0));
+            let scale = width as f32 / w.max(h);
+            picture.set_size_request((w * scale).round() as i32, (h * scale).round() as i32);
+            // A page drawn before, here or where pages added before it
+            // moved it, keeps its picture.
+            let before = [Some(index), index.checked_add_signed(-shift)];
+            let kept = before.into_iter().flatten().find_map(|at| {
+                old.get(at)
+                    .filter(|t| t.drawn && t.width == width && t.page == page)
+            });
+            let drawn = kept.is_some_and(|t| {
+                picture.set_paintable(t.picture.paintable().as_ref());
+                true
+            });
             let number = (index + 1).to_string();
             let label = gtk::Label::builder()
                 .label(&number)
@@ -175,9 +267,9 @@ impl Thumbnails {
             item.append(&label);
             // The navigator of Desk Slides names slides, and dims those
             // that the presentation skips (KINT-07, KSLD-06).
-            let name = if editor.is_presentation() {
+            let name = if presentation {
                 let name = tr("Slide {n}").replace("{n}", &number);
-                if editor.slide_skipped(index) {
+                if shape.skipped[index] {
                     picture.set_opacity(0.4);
                     label.set_label(&tr("{n}, skipped").replace("{n}", &number));
                     tr("{slide}, skipped").replace("{slide}", &name)
@@ -190,6 +282,13 @@ impl Thumbnails {
             picture.set_alternative_text(Some(&name));
             item.update_property(&[gtk::accessible::Property::Label(&name)]);
             self.connect_page(&item, index, section);
+            thumbs.push(Thumb {
+                page,
+                picture,
+                width,
+                drawn,
+                failed: 0,
+            });
             let Some((_, frame)) = &frame else {
                 continue;
             };
@@ -222,7 +321,84 @@ impl Thumbnails {
                 spread = Some(row);
             }
         }
+        *self.thumbs.borrow_mut() = thumbs;
+        *self.shape.borrow_mut() = Some(shape);
         self.show_selection();
+        self.draw_soon();
+    }
+
+    /// Draws the pages not drawn yet while the window is idle, a few at a
+    /// time, those in view first, so that a document of thousands of
+    /// pages does not hold the window (B-059).
+    fn draw_soon(self: &Rc<Self>) {
+        self.cursor.set(0);
+        if self.drawing.replace(true) {
+            return;
+        }
+        let weak = Rc::downgrade(self);
+        let mut painter = desk_render::Painter::new().ok();
+        glib::idle_add_local(move || {
+            let Some(this) = weak.upgrade() else {
+                return glib::ControlFlow::Break;
+            };
+            let Some(painter) = painter.as_mut() else {
+                this.drawing.set(false);
+                return glib::ControlFlow::Break;
+            };
+            let started = std::time::Instant::now();
+            while started.elapsed() < Duration::from_millis(12) {
+                let Some(index) = this.next_to_draw() else {
+                    this.drawing.set(false);
+                    return glib::ControlFlow::Break;
+                };
+                let mut thumbs = this.thumbs.borrow_mut();
+                let thumb = &mut thumbs[index];
+                if let Ok(png) = painter.thumbnail_png(&thumb.page, thumb.width)
+                    && let Ok(texture) = gdk::Texture::from_bytes(&glib::Bytes::from_owned(png))
+                {
+                    thumb.picture.set_paintable(Some(&texture));
+                    thumb.drawn = true;
+                } else {
+                    thumb.failed += 1;
+                }
+            }
+            glib::ControlFlow::Continue
+        });
+    }
+
+    /// The page to draw next: the first not drawn in view, or else the
+    /// first not drawn after those already looked at.
+    fn next_to_draw(&self) -> Option<usize> {
+        if !self.shown.get() {
+            return None;
+        }
+        let thumbs = self.thumbs.borrow();
+        let top = self.root.vadjustment().value();
+        let bottom = top + f64::from(self.root.height());
+        // The pages are in order down the list: the first whose bottom is
+        // below the top of the view, by halves.
+        let bounds = |thumb: &Thumb| {
+            thumb
+                .picture
+                .compute_bounds(&self.list)
+                .map(|b| (f64::from(b.y()), f64::from(b.y() + b.height())))
+        };
+        let first = thumbs.partition_point(|t| bounds(t).is_some_and(|(_, end)| end < top));
+        let in_view = thumbs[first..]
+            .iter()
+            .take_while(|t| bounds(t).is_some_and(|(start, _)| start <= bottom))
+            .position(Thumb::waiting)
+            .map(|at| first + at);
+        if in_view.is_some() {
+            return in_view;
+        }
+        let from = self.cursor.get();
+        let next = thumbs[from.min(thumbs.len())..]
+            .iter()
+            .position(Thumb::waiting)
+            .map(|at| from + at);
+        self.cursor.set(next.unwrap_or(thumbs.len()));
+        next
     }
 
     /// The frame of the pages of a section, which drags start from and

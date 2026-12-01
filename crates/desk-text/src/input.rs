@@ -199,7 +199,7 @@ pub(crate) const OBJECT_CHARACTER: char = '\u{a0}';
 
 /// A paragraph ready for layout: its text with capitalization applied, its
 /// character formats and its paragraph format.
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, PartialEq)]
 pub struct ParagraphText {
     text: String,
     /// The model offset of each character start of the laid out text, and
@@ -229,7 +229,7 @@ pub struct ParagraphText {
 }
 
 /// What lays out a paragraph as Screen View of Pages 15.4 shows it.
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, PartialEq)]
 pub struct Screen {
     /// The Text Size, 1 for 100%.
     pub zoom: f32,
