@@ -279,7 +279,7 @@ pub fn without_mnemonic(label: &str) -> String {
             let mut it = s.chars();
             it.next() == Some('(')
                 && it.next() == Some('_')
-                && it.next().is_some_and(|k| k != ')')
+                && it.next().is_some_and(|k| k.is_ascii_alphanumeric())
                 && it.next() == Some(')')
         };
         let spaced = c == ' ' && bracketed(&rest[1..]);

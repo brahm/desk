@@ -5238,7 +5238,7 @@ msgstr "새 암호(_N)"
 
 #: crates/desk-ui/src/password.rs:134 crates/desk-ui/src/password.rs:236
 msgid "_Verify"
-msgstr "확인(_V)"
+msgstr "암호 확인(_V)"
 
 #: crates/desk-ui/src/password.rs:137
 msgid "Password _Hint"
@@ -6569,7 +6569,7 @@ msgstr "상황 메뉴"
 
 #: crates/desk-ui/src/shortcuts.rs:89
 msgid "Formatting"
-msgstr "서식"
+msgstr "서식 지정"
 
 #: crates/desk-ui/src/shortcuts.rs:95
 msgid "Align left"
@@ -8531,11 +8531,11 @@ msgstr "연락처 병합"
 
 #: crates/desk-ui/src/undo_names.rs:219
 msgid "Move to Page"
-msgstr "페이지로 이동"
+msgstr "페이지로 옮기기"
 
 #: crates/desk-ui/src/undo_names.rs:220
 msgid "Move to Section Master"
-msgstr "구역 마스터로 이동"
+msgstr "구역 마스터로 옮기기"
 
 #: crates/desk-ui/src/undo_names.rs:221
 msgid "Note Mark"
@@ -9756,11 +9756,11 @@ msgstr "그룹 해제(_U)"
 
 #: crates/desk-ui/src/window/objects.rs:637
 msgid "Move to Section _Master"
-msgstr "구역 마스터로 이동(_M)"
+msgstr "구역 마스터로 옮기기(_M)"
 
 #: crates/desk-ui/src/window/objects.rs:640
 msgid "Move to _Page"
-msgstr "페이지로 이동(_P)"
+msgstr "페이지로 옮기기(_P)"
 
 #: crates/desk-ui/src/window/objects.rs:642
 msgid "Make Background Objects _Selectable"
