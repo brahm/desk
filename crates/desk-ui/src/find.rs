@@ -723,7 +723,8 @@ impl SearchSidebar {
     fn show_recent(&self) {
         let menu = gtk::gio::Menu::new();
         for text in self.search.recent.borrow().iter() {
-            let item = gtk::gio::MenuItem::new(Some(text), None);
+            // Underscores would be mnemonics.
+            let item = gtk::gio::MenuItem::new(Some(&text.replace('_', "__")), None);
             item.set_action_and_target_value(Some("win.recent-search"), Some(&text.to_variant()));
             menu.append_item(&item);
         }

@@ -229,7 +229,8 @@ impl TextFormat {
         }
         self.character_menu.remove_all();
         for (index, name) in names.iter().enumerate() {
-            let item = gio::MenuItem::new(Some(name), None);
+            // Underscores would be mnemonics.
+            let item = gio::MenuItem::new(Some(&name.replace('_', "__")), None);
             item.set_action_and_target_value(
                 Some("win.character-style"),
                 Some(&(index as i32).to_variant()),

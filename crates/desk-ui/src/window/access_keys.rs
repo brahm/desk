@@ -75,25 +75,31 @@ const TABLES: AppInfo = AppInfo {
     version: "0",
 };
 
+/// The states of Undo and Redo: with the name of a change or without.
+const HISTORY: [(Option<&str>, Option<&str>); 4] = [
+    (None, None),
+    (Some("Typing"), None),
+    (None, Some("Typing")),
+    (Some("Typing"), Some("Typing")),
+];
+
 /// The context menu of text with its sections filled as one state of the
 /// text at the cursor fills them.
-fn context(slides: bool, hyphenate: Option<bool>, field: Option<&Field>) -> gio::Menu {
+fn context(
+    slides: bool,
+    hyphenate: Option<bool>,
+    field: Option<&Field>,
+    (undo, redo): (Option<&str>, Option<&str>),
+) -> gio::Menu {
     let menu = context_menu(slides);
     // A misspelled word with a guess.
     menu.guesses.append(Some("guess"), Some("win.none"));
-    menu.guesses
-        .append(Some(&tr("_Ignore Spelling")), Some("win.ignore-spelling"));
-    menu.guesses
-        .append(Some(&tr("_Learn Spelling")), Some("win.learn-spelling"));
-    match hyphenate {
-        Some(true) => menu
-            .hyphenation
-            .append(Some(&tr("Never _Hyphenate")), Some("win.never-hyphenate")),
-        Some(false) => menu.hyphenation.append(
-            Some(&tr("Allow _Hyphenation")),
-            Some("win.allow-hyphenation"),
-        ),
-        None => {}
+    for (label, action) in spelling_items() {
+        menu.guesses.append(Some(&label), Some(action));
+    }
+    if let Some(never) = hyphenate {
+        let (label, action) = hyphenation_item(never);
+        menu.hyphenation.append(Some(&label), Some(action));
     }
     if let Some(field) = field {
         field_items(
@@ -103,7 +109,15 @@ fn context(slides: bool, hyphenate: Option<bool>, field: Option<&Field>) -> gio:
             &|_, _| {},
         );
     }
-    fill_undo(&menu.undo, None);
+    let name = |n: Option<&str>| n.map(tr);
+    menu.undo.append(
+        Some(&crate::undo_names::undo_label(name(undo).as_deref())),
+        Some("win.undo"),
+    );
+    menu.undo.append(
+        Some(&crate::undo_names::redo_label(name(redo).as_deref())),
+        Some("win.redo"),
+    );
     menu.menu
 }
 
@@ -135,10 +149,6 @@ fn menus() -> Vec<(String, gio::MenuModel)> {
                 add(
                     &format!("{app} main menu ({kind:?})"),
                     header::main_menu(info, opens, &view),
-                );
-                add(
-                    &format!("{app} more commands"),
-                    header::more_commands(opens),
                 );
             }
         }
@@ -181,10 +191,12 @@ fn menus() -> Vec<(String, gio::MenuModel)> {
         ];
         for hyphenate in [None, Some(true), Some(false)] {
             for field in &fields {
-                add(
-                    &format!("{app} context menu ({hyphenate:?}, {field:?})"),
-                    context(slides, hyphenate, field.as_ref()),
-                );
+                for history in HISTORY {
+                    add(
+                        &format!("{app} context menu ({hyphenate:?}, {field:?}, {history:?})"),
+                        context(slides, hyphenate, field.as_ref(), history),
+                    );
+                }
             }
         }
     }
@@ -217,7 +229,6 @@ fn menus() -> Vec<(String, gio::MenuModel)> {
     add("object", crate::format_pane::object_menu());
     use crate::tables::{bars, header as sheet};
     add("Tables main menu", sheet::main_menu(TABLES));
-    add("Tables more commands", sheet::more_commands());
     add("Tables View", sheet::view_menu());
     add("Tables zoom", sheet::zoom_menu());
     for objects in [false, true] {
@@ -227,9 +238,11 @@ fn menus() -> Vec<(String, gio::MenuModel)> {
     add("Tables add item", sheet::add_item_menu());
     add("Tables sheet", sheet::sheet_menu());
     add("Tables item", sheet::item_menu());
-    let history = gio::Menu::new();
-    sheet::fill_history(&history, Some("Typing"), Some("Typing"));
-    add("Tables table", sheet::table_menu(&history));
+    for (undo, redo) in HISTORY {
+        let history = gio::Menu::new();
+        sheet::fill_history(&history, undo, redo);
+        add("Tables table", sheet::table_menu(&history));
+    }
     add("Tables data format", bars::data_format_menu());
     add("Tables more", bars::more_menu());
     add("Tables functions", bars::function_menu());
@@ -261,7 +274,7 @@ fn by_function() -> Vec<(String, Vec<String>)> {
             .unwrap_or_default();
         for (name, body) in functions(text) {
             // Menus are built by [`menus`], level by level.
-            if name.contains("menu") || MENU_PARTS.contains(&name.as_str()) {
+            if MENU_PARTS.contains(&name.as_str()) {
                 continue;
             }
             let mut labels: Vec<String> = messages(body)
@@ -278,17 +291,60 @@ fn by_function() -> Vec<(String, Vec<String>)> {
     out
 }
 
-/// Functions that fill menus without "menu" in their names.
+/// The functions that build menus, which [`menus`] reads level by level,
+/// and those of the command search alone, which shows no keys.
 const MENU_PARTS: &[&str] = &[
+    "context_menu",
     "fill_undo",
     "fill_guesses",
     "fill_hyphenation",
+    "spelling_items",
+    "hyphenation_item",
     "field_items",
     "fill_steps",
     "step_labels",
+    "navigate_label",
     "fill_history",
     "contact_items",
     "more_commands",
+    "main_menu",
+    "recent_menu",
+    "markup_menu",
+    "view_menu",
+    "insert_menu",
+    "shape_menu",
+    "zoom_menu",
+    "navigation_menu",
+    "count_menu",
+    "add_slide_menu",
+    "play_menu",
+    "slide_menu",
+    "arrange_menu",
+    "chart_menu",
+    "add_page_menu",
+    "format_menu",
+    "edit_menu",
+    "substitutions_menu",
+    "transformations_menu",
+    "spelling_menu",
+    "writing_tools_menu",
+    "actions_menu",
+    "source_menu",
+    "style_menu",
+    "commands_menu",
+    "line_spacing_menu",
+    "list_menu",
+    "object_menu",
+    "add_sheet_menu",
+    "add_item_menu",
+    "sheet_menu",
+    "item_menu",
+    "table_menu",
+    "data_format_menu",
+    "more_menu",
+    "function_menu",
+    "thumbnails_menu",
+    "menu_label",
 ];
 
 /// The functions of a text, by name, each with its body up to the next

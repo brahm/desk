@@ -1515,7 +1515,7 @@ msgstr "Die Zellen, die „{name}“ verwenden, erhalten das Format „Automatis
 #: crates/desk-ui/src/thumbnails.rs:572 crates/desk-ui/src/thumbnails.rs:669
 #: crates/desk-ui/src/window.rs:2772 crates/desk-ui/src/window.rs:3551
 msgid "_Delete"
-msgstr "Lös_chen"
+msgstr "_Löschen"
 
 #: crates/desk-ui/src/document_controls.rs:63
 msgid "_Words"
@@ -7721,7 +7721,7 @@ msgstr "Rück_gängig"
 
 #: crates/desk-ui/src/tables/header.rs:153 crates/desk-ui/src/undo_names.rs:333
 msgid "_Redo"
-msgstr "_Wiederholen"
+msgstr "Wieder_holen"
 
 #: crates/desk-ui/src/tables/header.rs:154 crates/desk-ui/src/window.rs:3250
 #: crates/desk-ui/src/window.rs:5718 crates/desk-ui/src/window.rs:6213
@@ -8249,16 +8249,16 @@ msgstr[1] "Die {n} Abschnitte und alle ihre Seiten werden gelöscht."
 
 #: crates/desk-ui/src/thumbnails.rs:665 crates/desk-ui/src/window.rs:5709
 msgid "Cu_t"
-msgstr "Aussc_hneiden"
+msgstr "Aus_schneiden"
 
 #: crates/desk-ui/src/thumbnails.rs:666 crates/desk-ui/src/warnings.rs:82
 #: crates/desk-ui/src/window.rs:5710
 msgid "_Copy"
-msgstr "K_opieren"
+msgstr "_Kopieren"
 
 #: crates/desk-ui/src/thumbnails.rs:667 crates/desk-ui/src/window.rs:5711
 msgid "_Paste"
-msgstr "Einse_tzen"
+msgstr "_Einsetzen"
 
 #: crates/desk-ui/src/thumbnails.rs:668
 msgid "D_uplicate"
@@ -9265,11 +9265,11 @@ msgstr "Einsetzen und Stil an_passen"
 
 #: crates/desk-ui/src/window.rs:5725
 msgid "_Remove Highlights and Comments"
-msgstr "Hervorhebungen und Ko_mmentare entfernen"
+msgstr "_Hervorhebungen und Kommentare entfernen"
 
 #: crates/desk-ui/src/window.rs:5731
 msgid "_Bold"
-msgstr "F_ett"
+msgstr "Fe_tt"
 
 #: crates/desk-ui/src/window.rs:5732
 msgid "_Italic"
@@ -9281,7 +9281,7 @@ msgstr "_Unterstrichen"
 
 #: crates/desk-ui/src/window.rs:5737 crates/desk-ui/src/window.rs:6178
 msgid "Copy _Paragraph Style"
-msgstr "Absa_tzstil kopieren"
+msgstr "A_bsatzstil kopieren"
 
 #: crates/desk-ui/src/window.rs:5741 crates/desk-ui/src/window.rs:6182
 msgid "Copy C_haracter Style"
@@ -9289,19 +9289,19 @@ msgstr "_Zeichenstil kopieren"
 
 #: crates/desk-ui/src/window.rs:5744 crates/desk-ui/src/window.rs:6185
 msgid "Paste Sty_le"
-msgstr "_Stil einsetzen"
+msgstr "Stil ei_nsetzen"
 
 #: crates/desk-ui/src/window.rs:5747
 msgid "_Writing Tools"
-msgstr "Schrei_bwerkzeuge"
+msgstr "Schreib_werkzeuge"
 
 #: crates/desk-ui/src/window.rs:5748
 msgid "T_ransformations"
-msgstr "Transfor_mationen"
+msgstr "Transf_ormationen"
 
 #: crates/desk-ui/src/window.rs:5749
 msgid "Su_bstitutions"
-msgstr "_Ersetzungen"
+msgstr "Erse_tzungen"
 
 #: crates/desk-ui/src/window.rs:5750 crates/desk-ui/src/window/header.rs:344
 #: crates/desk-ui/src/window/slides.rs:255
@@ -9314,7 +9314,7 @@ msgstr "_Anordnen"
 
 #: crates/desk-ui/src/window.rs:5754
 msgid "Delete _Page…"
-msgstr "Sei_te löschen …"
+msgstr "S_eite löschen …"
 
 #: crates/desk-ui/src/window.rs:5929
 msgid "No Guesses Found"
@@ -9326,7 +9326,7 @@ msgstr "Rechtschreibung _ignorieren"
 
 #: crates/desk-ui/src/window.rs:5944
 msgid "_Learn Spelling"
-msgstr "Re_chtschreibung lernen"
+msgstr "Rechtschreibu_ng lernen"
 
 #: crates/desk-ui/src/window.rs:5962
 msgid "Never _Hyphenate"
@@ -9338,11 +9338,11 @@ msgstr "Silbent_rennung erlauben"
 
 #: crates/desk-ui/src/window.rs:6016
 msgid "Number _Format"
-msgstr "Zahlen_format"
+msgstr "Zahlenfor_mat"
 
 #: crates/desk-ui/src/window.rs:6035
 msgid "Date and Time _Format"
-msgstr "Datums- und Zeit_format"
+msgstr "Datu_ms- und Zeitformat"
 
 #: crates/desk-ui/src/window.rs:6037
 msgid "_Automatically Update on Open"
@@ -9350,11 +9350,11 @@ msgstr "Beim Öffnen _automatisch aktualisieren"
 
 #: crates/desk-ui/src/window.rs:6047
 msgid "Show _Directory Path"
-msgstr "Verzeichnisp_fad anzeigen"
+msgstr "_Verzeichnispfad anzeigen"
 
 #: crates/desk-ui/src/window.rs:6051
 msgid "Always Show File_name Extension"
-msgstr "Datei_namenserweiterung immer anzeigen"
+msgstr "Dateina_menserweiterung immer anzeigen"
 
 #: crates/desk-ui/src/window.rs:6068
 msgid "Change _Field"
@@ -9366,7 +9366,7 @@ msgstr "Als Absenderfeld _verwenden"
 
 #: crates/desk-ui/src/window.rs:6075
 msgid "Fill With _My Card"
-msgstr "Mit meiner _Karte füllen"
+msgstr "_Mit meiner Karte füllen"
 
 #: crates/desk-ui/src/window.rs:6081
 msgid "Single _Line Address"
@@ -9406,7 +9406,7 @@ msgstr "Sei_tenvorlagen bearbeiten"
 
 #: crates/desk-ui/src/window.rs:6170
 msgid "_Fonts…"
-msgstr "S_chriften …"
+msgstr "_Schriften …"
 
 #: crates/desk-ui/src/window.rs:6171
 msgid "_Colors…"

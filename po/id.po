@@ -136,7 +136,7 @@ msgstr "_Posisi"
 
 #: crates/desk-ui/src/auto_numbers.rs:55 crates/desk-ui/src/format_pane.rs:335
 msgid "_Alignment"
-msgstr "Pera_taan"
+msgstr "Perataa_n"
 
 #: crates/desk-ui/src/auto_numbers.rs:57 crates/desk-ui/src/formatting.rs:244
 #: crates/desk-ui/src/tab_stops.rs:41 crates/desk-ui/src/table_pane.rs:372
@@ -173,7 +173,7 @@ msgstr "Sertakan Nomor di Halaman P_ertama"
 
 #: crates/desk-ui/src/auto_numbers.rs:77
 msgid "_Apply To"
-msgstr "_Terapkan Pada"
+msgstr "Te_rapkan Pada"
 
 #: crates/desk-ui/src/auto_numbers.rs:78
 msgid "Current Section"
@@ -1517,11 +1517,11 @@ msgstr "_Hapus"
 
 #: crates/desk-ui/src/document_controls.rs:63
 msgid "_Words"
-msgstr "_Kata"
+msgstr "K_ata"
 
 #: crates/desk-ui/src/document_controls.rs:64
 msgid "_Characters"
-msgstr "Ka_rakter"
+msgstr "_Karakter"
 
 #: crates/desk-ui/src/document_controls.rs:65
 msgid "Characters _Without Spaces"
@@ -3155,7 +3155,7 @@ msgstr "Halaman web, email, atau penanda"
 
 #: crates/desk-ui/src/format_pane.rs:310
 msgid "C_haracter Style"
-msgstr "_Gaya Karakter"
+msgstr "Gaya _Karakter"
 
 #: crates/desk-ui/src/format_pane.rs:311
 msgid "_Strikethrough"
@@ -3222,13 +3222,13 @@ msgstr "_Alfa Instan"
 #: crates/desk-ui/src/format_pane.rs:397
 #: crates/desk-ui/src/window/objects.rs:603
 msgid "Un_mask"
-msgstr "_Lepas Masker"
+msgstr "Lepas _Masker"
 
 #: crates/desk-ui/src/format_pane.rs:401
 #: crates/desk-ui/src/window/objects.rs:627
 msgctxt "Arrange"
 msgid "Dupl_icate"
-msgstr "D_uplikat"
+msgstr "Dup_likat"
 
 #: crates/desk-ui/src/format_pane.rs:404
 #: crates/desk-ui/src/window/objects.rs:632
@@ -3971,7 +3971,7 @@ msgstr "Waktu"
 #: crates/desk-ui/src/language_region.rs:316
 #: crates/desk-ui/src/window/format_actions.rs:429
 msgid "_Apply"
-msgstr "_Terapkan"
+msgstr "T_erapkan"
 
 #: crates/desk-ui/src/layout_pane.rs:59
 msgid "US Letter"
@@ -4223,7 +4223,7 @@ msgstr[0] ""
 #: crates/desk-ui/src/lib.rs:979 crates/desk-ui/src/window.rs:3797
 #: crates/desk-ui/src/window.rs:3844
 msgid "_Discard"
-msgstr "Bu_ang"
+msgstr "B_uang"
 
 #: crates/desk-ui/src/lib.rs:980
 msgid "_Recover"
@@ -5308,7 +5308,7 @@ msgstr "_Ubah Kata Sandi"
 
 #: crates/desk-ui/src/password.rs:153
 msgid "_Set Password"
-msgstr "_Atur Kata Sandi"
+msgstr "A_tur Kata Sandi"
 
 #: crates/desk-ui/src/password.rs:232
 msgid "Require _Password to Open"
@@ -5894,7 +5894,7 @@ msgstr "Terima Semua _Perubahan"
 
 #: crates/desk-ui/src/review_bar.rs:196 crates/desk-ui/src/window.rs:5273
 msgid "_Reject All Changes"
-msgstr "To_lak Semua Perubahan"
+msgstr "Tolak Se_mua Perubahan"
 
 #: crates/desk-ui/src/review_bar.rs:202
 msgid "_Save a Copy as Final…"
@@ -7679,12 +7679,12 @@ msgstr "Urun_gkan"
 
 #: crates/desk-ui/src/tables/header.rs:153 crates/desk-ui/src/undo_names.rs:333
 msgid "_Redo"
-msgstr "Ulang_i"
+msgstr "_Ulangi"
 
 #: crates/desk-ui/src/tables/header.rs:154 crates/desk-ui/src/window.rs:3250
 #: crates/desk-ui/src/window.rs:5718 crates/desk-ui/src/window.rs:6213
 msgid "_Deselect All"
-msgstr "Batalkan Semua Pili_han"
+msgstr "Batalkan Semua P_ilihan"
 
 #: crates/desk-ui/src/tables/header.rs:155
 msgid "_Previous Sheet"
@@ -8729,7 +8729,7 @@ msgstr "Urun_gkan {Action}"
 #. Translators: as for "_Undo {action}".
 #: crates/desk-ui/src/undo_names.rs:332
 msgid "_Redo {action}"
-msgstr "U_langi {Action}"
+msgstr "_Ulangi {Action}"
 
 #: crates/desk-ui/src/warnings.rs:40
 msgid "_Replace…"
@@ -8963,7 +8963,7 @@ msgstr "_Simpan sebagai Berkas Baru"
 
 #: crates/desk-ui/src/window.rs:2362 crates/desk-ui/src/window.rs:3845
 msgid "Save _Over"
-msgstr "_Timpa"
+msgstr "T_impa"
 
 #: crates/desk-ui/src/window.rs:2426
 msgid "Cannot Keep the Changes"
@@ -9197,7 +9197,7 @@ msgstr ""
 
 #: crates/desk-ui/src/window.rs:5712
 msgid "Dupl_icate"
-msgstr "D_uplikat"
+msgstr "Dup_likat"
 
 #: crates/desk-ui/src/window.rs:5714 crates/desk-ui/src/window.rs:6187
 msgid "Paste and _Match Style"
@@ -9205,7 +9205,7 @@ msgstr "Tempel dan _Cocokkan Gaya"
 
 #: crates/desk-ui/src/window.rs:5725
 msgid "_Remove Highlights and Comments"
-msgstr "Hapus S_orotan dan Komentar"
+msgstr "Hap_us Sorotan dan Komentar"
 
 #: crates/desk-ui/src/window.rs:5731
 msgid "_Bold"
@@ -9233,7 +9233,7 @@ msgstr "Tempel Ga_ya"
 
 #: crates/desk-ui/src/window.rs:5747
 msgid "_Writing Tools"
-msgstr "Ala_t Menulis"
+msgstr "Alat M_enulis"
 
 #: crates/desk-ui/src/window.rs:5748
 msgid "T_ransformations"
@@ -9298,11 +9298,11 @@ msgstr "Selalu Tampil_kan Ekstensi Nama Berkas"
 
 #: crates/desk-ui/src/window.rs:6068
 msgid "Change _Field"
-msgstr "Ubah _Kolom Isian"
+msgstr "Uba_h Kolom Isian"
 
 #: crates/desk-ui/src/window.rs:6070
 msgid "Use as _Sender Field"
-msgstr "Gunakan s_ebagai Kolom Isian Pengirim"
+msgstr "Gunakan sebagai _Kolom Isian Pengirim"
 
 #: crates/desk-ui/src/window.rs:6075
 msgid "Fill With _My Card"
@@ -9310,7 +9310,7 @@ msgstr "Isi _dengan Kartu Saya"
 
 #: crates/desk-ui/src/window.rs:6081
 msgid "Single _Line Address"
-msgstr "A_lamat Satu Baris"
+msgstr "Alama_t Satu Baris"
 
 #: crates/desk-ui/src/window.rs:6110
 msgid "{name} copy"
@@ -9355,7 +9355,7 @@ msgstr "_Warna…"
 #: crates/desk-ui/src/window.rs:6173 crates/desk-ui/src/window/header.rs:499
 #: crates/desk-ui/src/window/slides.rs:311
 msgid "Special _Characters…"
-msgstr "Karakter _Khusus…"
+msgstr "Karakter Kh_usus…"
 
 #: crates/desk-ui/src/window.rs:6193
 msgid "P_honetic Guide Text…"
@@ -9519,7 +9519,7 @@ msgstr "_Info Dokumen"
 
 #: crates/desk-ui/src/window/header.rs:322
 msgid "_Markup"
-msgstr "_Markah"
+msgstr "Marka_h"
 
 #: crates/desk-ui/src/window/header.rs:323
 msgid "Markup _Without Deletions"
@@ -9714,7 +9714,7 @@ msgstr "_Hyperlink"
 #: crates/desk-ui/src/window/header.rs:503
 #: crates/desk-ui/src/window/slides.rs:315
 msgid "Add _Linked Text Box"
-msgstr "Tambah Kotak Teks Terta_ut"
+msgstr "Tambah _Kotak Teks Tertaut"
 
 #: crates/desk-ui/src/window/header.rs:506
 #: crates/desk-ui/src/window/slides.rs:318
@@ -9782,7 +9782,7 @@ msgstr "Ba_wa Maju"
 
 #: crates/desk-ui/src/window/objects.rs:559
 msgid "Send _Backward"
-msgstr "Kirim _Mundur"
+msgstr "Kirim M_undur"
 
 #: crates/desk-ui/src/window/objects.rs:560
 msgid "Send to Bac_k"
