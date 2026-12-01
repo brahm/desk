@@ -436,6 +436,23 @@ mod tests {
     }
 
     #[test]
+    fn gnm_09_italian_is_built_in() {
+        let catalog = choose(&["it_IT.UTF-8", "it_IT", "it", "C"]).expect("it");
+        assert_eq!(catalog.language, "it");
+        // An underlined letter of the Italian word, as in GNOME.
+        assert_eq!(lookup(Some(catalog), "_Save").unwrap()[0], "_Salva");
+        assert_eq!(
+            lookup(Some(catalog), "thousands separator\u{4},").unwrap()[0],
+            "."
+        );
+        let words = lookup(Some(catalog), "{n} word").unwrap();
+        assert_eq!(words[catalog.plural.form(1)], "{n} parola");
+        for n in [0, 2, 21] {
+            assert_eq!(words[catalog.plural.form(n)], "{n} parole");
+        }
+    }
+
+    #[test]
     fn gnm_09_korean_is_built_in() {
         let catalog = choose(&["ko_KR.UTF-8", "ko_KR", "ko", "C"]).expect("ko");
         assert_eq!(catalog.language, "ko");

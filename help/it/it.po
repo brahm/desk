@@ -1,0 +1,632 @@
+# Italian translation of Desk.
+# Copyright (C) 2026 Desk contributors
+# This file is distributed under the same license as the Desk package.
+# Translated by Claude (D-034). Native speakers: please review it and
+# report or correct what reads wrong at https://github.com/brahm/desk/issues.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Desk\n"
+"Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
+"POT-Creation-Date: 2026-12-01 00:57+0000\n"
+"PO-Revision-Date: 2026-12-01 06:00+0000\n"
+"Last-Translator: Claude (machine translation, to be reviewed)\n"
+"Language-Team: Italian\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. Put one translator per line, in the form NAME <EMAIL>, YEAR1, YEAR2
+msgctxt "_"
+msgid "translator-credits"
+msgstr "Collaboratori di Desk"
+
+#. (itstool) path: credit/name
+#: help/C/accessibility.page:11
+#: help/C/documents-export.page:11
+#: help/C/documents-new.page:11
+#: help/C/documents-save.page:11
+#: help/C/find.page:11
+#: help/C/index.page:10
+#: help/C/mail-merge.page:11
+#: help/C/objects.page:11
+#: help/C/pages-setup.page:11
+#: help/C/review.page:11
+#: help/C/shortcuts.page:11
+#: help/C/tables-charts.page:11
+#: help/C/text-format.page:11
+#: help/C/text-languages.page:11
+msgid "Desk contributors"
+msgstr "Collaboratori di Desk"
+
+#. (itstool) path: info/desc
+#: help/C/accessibility.page:14
+msgid "Use Desk Writer with a screen reader or the keyboard alone."
+msgstr "Usa Desk Writer con un lettore di schermo o solo con la tastiera."
+
+#. (itstool) path: page/title
+#: help/C/accessibility.page:17
+msgid "Accessibility"
+msgstr "Accessibilità"
+
+#. (itstool) path: page/p
+#: help/C/accessibility.page:19
+msgid "Desk Writer works with the Orca screen reader. Orca reads the text, the cells of tables and the selected objects with their descriptions. As the cursor comes into a comment or a tracked change, Orca says it with its author."
+msgstr "Desk Writer funziona con il lettore di schermo Orca. Orca legge il testo, le celle delle tabelle e gli oggetti selezionati con le loro descrizioni. Quando il cursore entra in un commento o in una revisione, Orca la annuncia con il suo autore."
+
+#. (itstool) path: page/p
+#: help/C/accessibility.page:24
+msgid "Every command can be reached from the keyboard:"
+msgstr "Ogni comando si può raggiungere dalla tastiera:"
+
+#. (itstool) path: item/p
+#: help/C/accessibility.page:26
+msgid "<key>F10</key> opens the <gui>Main Menu</gui>."
+msgstr "<key>F10</key> apre il <gui>Menu principale</gui>."
+
+#. (itstool) path: item/p
+#: help/C/accessibility.page:27
+msgid "<keyseq><key>Ctrl</key><key>/</key></keyseq> searches all the commands by name, and runs the one you pick."
+msgstr "<keyseq><key>Ctrl</key><key>/</key></keyseq> cerca tutti i comandi per nome ed esegue quello che scegli."
+
+#. (itstool) path: item/p
+#: help/C/accessibility.page:29
+msgid "<keyseq><key>Shift</key><key>F10</key></keyseq> opens the menu of the text or of the object."
+msgstr "<keyseq><key>Shift</key><key>F10</key></keyseq> apre il menu del testo o dell'oggetto."
+
+#. (itstool) path: item/p
+#: help/C/accessibility.page:31
+msgid "<keyseq><key>Ctrl</key><key>?</key></keyseq> lists the keyboard shortcuts."
+msgstr "<keyseq><key>Ctrl</key><key>?</key></keyseq> elenca le scorciatoie da tastiera."
+
+#. (itstool) path: page/p
+#: help/C/accessibility.page:35
+msgid "To make pictures readable to those who cannot see them, give them a <link xref=\"objects#description\">description</link>."
+msgstr "Per rendere le immagini leggibili a chi non può vederle, dai loro una <link xref=\"objects#description\">descrizione</link>."
+
+#. (itstool) path: info/desc
+#: help/C/documents-export.page:14
+msgid "Make a PDF, a Word document or an EPUB book, or print."
+msgstr "Crea un PDF, un documento Word o un libro EPUB, oppure stampa."
+
+#. (itstool) path: page/title
+#: help/C/documents-export.page:17
+msgid "Export and print"
+msgstr "Esportare e stampare"
+
+#. (itstool) path: page/p
+#: help/C/documents-export.page:19
+msgid "Open the <gui>Main Menu</gui> and choose <gui>Export To</gui>, then the format:"
+msgstr "Apri il <gui>Menu principale</gui> e scegli <gui>Esporta in</gui>, poi il formato:"
+
+#. (itstool) path: item/title
+#: help/C/documents-export.page:22
+msgid "<gui>PDF…</gui>"
+msgstr "<gui>PDF…</gui>"
+
+#. (itstool) path: item/p
+#: help/C/documents-export.page:23
+msgid "For a document that looks the same everywhere."
+msgstr "Per un documento che appare uguale ovunque."
+
+#. (itstool) path: item/title
+#: help/C/documents-export.page:24
+msgid "<gui>Word…</gui>"
+msgstr "<gui>Word…</gui>"
+
+#. (itstool) path: item/p
+#: help/C/documents-export.page:25
+msgid "For people who use Microsoft Word."
+msgstr "Per chi usa Microsoft Word."
+
+#. (itstool) path: item/title
+#: help/C/documents-export.page:26
+msgid "<gui>EPUB…</gui>"
+msgstr "<gui>EPUB…</gui>"
+
+#. (itstool) path: item/p
+#: help/C/documents-export.page:27
+msgid "For a book that e-readers flow to their screens."
+msgstr "Per un libro che i lettori di e-book adattano al loro schermo."
+
+#. (itstool) path: page/p
+#: help/C/documents-export.page:30
+msgid "To print, choose <guiseq><gui>Main Menu</gui><gui>Print…</gui></guiseq>."
+msgstr "Per stampare, scegli <guiseq><gui>Menu principale</gui><gui>Stampa…</gui></guiseq>."
+
+#. (itstool) path: page/p
+#: help/C/documents-export.page:32
+msgid "When a document is large, <guiseq><gui>Main Menu</gui><gui>Reduce File Size…</gui></guiseq> makes its pictures and movies smaller."
+msgstr "Quando un documento è grande, <guiseq><gui>Menu principale</gui><gui>Riduci dimensioni del file…</gui></guiseq> rimpicciolisce le sue immagini e i suoi filmati."
+
+#. (itstool) path: info/desc
+#: help/C/documents-new.page:14
+msgid "Start from a template or a blank page, or open a document."
+msgstr "Parti da un modello o da una pagina vuota, oppure apri un documento."
+
+#. (itstool) path: page/title
+#: help/C/documents-new.page:17
+msgid "Start a document"
+msgstr "Iniziare un documento"
+
+#. (itstool) path: page/p
+#: help/C/documents-new.page:19
+msgid "Press <keyseq><key>Ctrl</key><key>N</key></keyseq> to start a new document. Unless you chose a template for new documents in <gui>Preferences</gui>, the template chooser shows: pick <gui>Blank</gui> or one of the templates, and the new document opens in a tab of the window."
+msgstr "Premi <keyseq><key>Ctrl</key><key>N</key></keyseq> per iniziare un nuovo documento. Se non hai scelto un modello per i nuovi documenti nelle <gui>Preferenze</gui>, appare la scelta dei modelli: scegli <gui>Vuoto</gui> o uno dei modelli, e il nuovo documento si apre in una scheda della finestra."
+
+#. (itstool) path: page/p
+#: help/C/documents-new.page:25
+msgid "To open a document, press <keyseq><key>Ctrl</key><key>O</key></keyseq>, or choose <guiseq><gui>Main Menu</gui><gui>Open Recent</gui></guiseq> for one you used lately. Desk Writer opens OpenDocument text (<file>.odt</file>), Word (<file>.docx</file>) and Pages (<file>.pages</file>) documents."
+msgstr "Per aprire un documento, premi <keyseq><key>Ctrl</key><key>O</key></keyseq>, oppure scegli <guiseq><gui>Menu principale</gui><gui>Apri recenti</gui></guiseq> per uno usato di recente. Desk Writer apre documenti di testo OpenDocument (<file>.odt</file>), Word (<file>.docx</file>) e Pages (<file>.pages</file>)."
+
+#. (itstool) path: note/p
+#: help/C/documents-new.page:32
+msgid "A document saved as a template with <guiseq><gui>Main Menu</gui><gui>Save as Template…</gui></guiseq> shows under <gui>My Templates</gui> in the template chooser."
+msgstr "Un documento salvato come modello con <guiseq><gui>Menu principale</gui><gui>Salva come modello…</gui></guiseq> appare in <gui>I miei modelli</gui> nella scelta dei modelli."
+
+#. (itstool) path: info/desc
+#: help/C/documents-save.page:14
+msgid "Save a document, go back to a version, protect it with a password."
+msgstr "Salva un documento, torna a una versione, proteggilo con una password."
+
+#. (itstool) path: page/title
+#: help/C/documents-save.page:17
+msgid "Save and keep versions"
+msgstr "Salvare e conservare le versioni"
+
+#. (itstool) path: page/p
+#: help/C/documents-save.page:19
+msgid "Press <keyseq><key>Ctrl</key><key>S</key></keyseq> to save. A new document asks for a name and a folder; Desk Writer saves in the OpenDocument format, <file>.odt</file>."
+msgstr "Premi <keyseq><key>Ctrl</key><key>S</key></keyseq> per salvare. Un nuovo documento chiede un nome e una cartella; Desk Writer salva nel formato OpenDocument, <file>.odt</file>."
+
+#. (itstool) path: page/p
+#: help/C/documents-save.page:23
+msgid "Once a document has a file, Desk Writer saves it on its own as you type, so closing it does not ask to save. It keeps the document as it was when you opened it, and each time you press <keyseq><key>Ctrl</key><key>S</key></keyseq>, as a version."
+msgstr "Quando un documento ha un file, Desk Writer lo salva da solo mentre scrivi, quindi chiuderlo non chiede di salvare. Conserva come versione il documento com'era quando l'hai aperto e ogni volta che premi <keyseq><key>Ctrl</key><key>S</key></keyseq>."
+
+#. (itstool) path: steps/title
+#: help/C/documents-save.page:29
+msgid "Go back to an earlier version"
+msgstr "Tornare a una versione precedente"
+
+#. (itstool) path: item/p
+#: help/C/documents-save.page:30
+msgid "Open the <gui>Main Menu</gui> and choose <gui>Browse Versions…</gui>."
+msgstr "Apri il <gui>Menu principale</gui> e scegli <gui>Sfoglia le versioni…</gui>."
+
+#. (itstool) path: item/p
+#: help/C/documents-save.page:31
+msgid "Pick the version and restore it."
+msgstr "Scegli la versione e ripristinala."
+
+#. (itstool) path: section/title
+#: help/C/documents-save.page:35
+msgid "Protect a document"
+msgstr "Proteggere un documento"
+
+#. (itstool) path: section/p
+#: help/C/documents-save.page:36
+msgid "<guiseq><gui>Main Menu</gui><gui>Set Password…</gui></guiseq> asks for the password each time the document opens. A hint helps you remember it: without the password, the document cannot be opened."
+msgstr "<guiseq><gui>Menu principale</gui><gui>Imposta password…</gui></guiseq> chiede la password ogni volta che il documento si apre. Un suggerimento ti aiuta a ricordarla: senza la password, il documento non si può aprire."
+
+#. (itstool) path: section/p
+#: help/C/documents-save.page:39
+msgid "<guiseq><gui>Main Menu</gui><gui>Lock Document</gui></guiseq> keeps the document from changes until you unlock it from the banner at the top of the window."
+msgstr "<guiseq><gui>Menu principale</gui><gui>Blocca documento</gui></guiseq> impedisce modifiche al documento finché non lo sblocchi dal banner in cima alla finestra."
+
+#. (itstool) path: info/desc
+#: help/C/find.page:14
+msgid "Find and replace text, and check the spelling and grammar."
+msgstr "Trova e sostituisci testo, e controlla ortografia e grammatica."
+
+#. (itstool) path: page/title
+#: help/C/find.page:17
+msgid "Find and check spelling"
+msgstr "Trovare e controllare l'ortografia"
+
+#. (itstool) path: page/p
+#: help/C/find.page:19
+msgid "Press <keyseq><key>Ctrl</key><key>F</key></keyseq> to find text; <keyseq><key>Ctrl</key><key>G</key></keyseq> goes to the next match. <keyseq><key>Ctrl</key><key>H</key></keyseq> replaces it, and <gui>Replace All</gui> replaces every match."
+msgstr "Premi <keyseq><key>Ctrl</key><key>F</key></keyseq> per trovare del testo; <keyseq><key>Ctrl</key><key>G</key></keyseq> va alla corrispondenza successiva. <keyseq><key>Ctrl</key><key>H</key></keyseq> la sostituisce, e <gui>Sostituisci tutto</gui> sostituisce ogni corrispondenza."
+
+#. (itstool) path: page/p
+#: help/C/find.page:24
+msgid "Misspelled words are underlined as you type. Right-click one to choose a correction, or press <keyseq><key>Ctrl</key><key>;</key></keyseq> to go to the next misspelled word. <gui>Spelling and Grammar</gui> in the menu of the text checks the grammar too."
+msgstr "Le parole scritte male vengono sottolineate mentre scrivi. Fai clic destro su una per scegliere una correzione, oppure premi <keyseq><key>Ctrl</key><key>;</key></keyseq> per andare alla parola errata successiva. <gui>Ortografia e grammatica</gui> nel menu del testo controlla anche la grammatica."
+
+#. (itstool) path: info/desc
+#: help/C/index.page:13
+msgid "The guide to Desk Writer, the word processor of Desk."
+msgstr "La guida di Desk Writer, l'elaboratore di testi di Desk."
+
+#. (itstool) path: page/title
+#: help/C/index.page:16
+msgid "Desk Writer Help"
+msgstr "Guida di Desk Writer"
+
+#. (itstool) path: section/title
+#: help/C/index.page:19
+msgid "Documents"
+msgstr "Documenti"
+
+#. (itstool) path: section/title
+#: help/C/index.page:23
+msgid "Text"
+msgstr "Testo"
+
+#. (itstool) path: section/title
+#: help/C/index.page:27
+msgid "Pages"
+msgstr "Pagine"
+
+#. (itstool) path: section/title
+#: help/C/index.page:31
+msgid "Objects"
+msgstr "Oggetti"
+
+#. (itstool) path: section/title
+#: help/C/index.page:35
+msgid "Review"
+msgstr "Revisione"
+
+#. (itstool) path: section/title
+#: help/C/index.page:39
+msgid "Tips"
+msgstr "Suggerimenti"
+
+#. (itstool) path: info/desc
+#: help/C/mail-merge.page:14
+msgid "Make one letter for each person of a list."
+msgstr "Crea una lettera per ogni persona di un elenco."
+
+#. (itstool) path: page/title
+#: help/C/mail-merge.page:17
+msgid "Mail merge"
+msgstr "Stampa unione"
+
+#. (itstool) path: item/p
+#: help/C/mail-merge.page:20
+msgid "Put a field for each piece of data where it goes, with <guiseq><gui>Insert</gui><gui>Field</gui><gui>Mail Merge Field</gui></guiseq>."
+msgstr "Metti un campo per ogni dato dove deve andare, con <guiseq><gui>Inserisci</gui><gui>Campo</gui><gui>Campo di stampa unione</gui></guiseq>."
+
+#. (itstool) path: item/p
+#: help/C/mail-merge.page:22
+msgid "In the <gui>Document</gui> tab, under <gui>Mail Merge</gui>, choose the source: a spreadsheet or your contacts."
+msgstr "Nella scheda <gui>Documento</gui>, sotto <gui>Stampa unione</gui>, scegli l'origine: un foglio di calcolo o i tuoi contatti."
+
+#. (itstool) path: item/p
+#: help/C/mail-merge.page:24
+msgid "The preview shows the data of each record, and its arrows step through them."
+msgstr "L'anteprima mostra i dati di ogni record, e le sue frecce li scorrono uno per uno."
+
+#. (itstool) path: item/p
+#: help/C/mail-merge.page:26
+msgid "Press <gui>Merge</gui>. A new document holds a copy for each record."
+msgstr "Premi <gui>Unisci</gui>. Un nuovo documento contiene una copia per ogni record."
+
+#. (itstool) path: info/desc
+#: help/C/objects.page:14
+msgid "Pictures, movies, shapes, text boxes and 3D objects."
+msgstr "Immagini, filmati, forme, caselle di testo e oggetti 3D."
+
+#. (itstool) path: page/title
+#: help/C/objects.page:17
+msgid "Add pictures, shapes and other objects"
+msgstr "Aggiungere immagini, forme e altri oggetti"
+
+#. (itstool) path: page/p
+#: help/C/objects.page:19
+msgid "The buttons of the header bar add objects: <gui>Table</gui>, <gui>Chart</gui>, <gui>Text Box</gui>, <gui>Shape</gui> and <gui>Media</gui>, which chooses an image, a movie or a sound, or a 3D object. <keyseq><key>Ctrl</key><key>Alt</key><key>P</key></keyseq> chooses an image, a movie or a sound."
+msgstr "I pulsanti della barra dell'intestazione aggiungono oggetti: <gui>Tabella</gui>, <gui>Grafico</gui>, <gui>Casella di testo</gui>, <gui>Forma</gui> e <gui>Multimedia</gui>, che sceglie un'immagine, un filmato o un suono, oppure un oggetto 3D. <keyseq><key>Ctrl</key><key>Alt</key><key>P</key></keyseq> sceglie un'immagine, un filmato o un suono."
+
+#. (itstool) path: page/p
+#: help/C/objects.page:25
+msgid "Drag an object to move it, or its handles to change its size. The <gui>Arrange</gui> tab of the <gui>Inspector</gui> sets its exact size, its position, its turn and how the text wraps around it. The arrow keys nudge the selected objects."
+msgstr "Trascina un oggetto per spostarlo, o le sue maniglie per cambiarne le dimensioni. La scheda <gui>Disponi</gui> dell'<gui>Ispettore</gui> imposta le dimensioni esatte, la posizione, la rotazione e come il testo gli scorre intorno. I tasti freccia spostano di poco gli oggetti selezionati."
+
+#. (itstool) path: section/title
+#: help/C/objects.page:31
+msgid "Describe a picture"
+msgstr "Descrivere un'immagine"
+
+#. (itstool) path: section/p
+#: help/C/objects.page:32
+msgid "Select the picture and type what it shows in <gui>Description</gui>, in the <gui>Image</gui> tab. A screen reader reads the description to those who cannot see the picture, and it is kept in the files you save and export."
+msgstr "Seleziona l'immagine e scrivi ciò che mostra in <gui>Descrizione</gui>, nella scheda <gui>Immagine</gui>. Un lettore di schermo legge la descrizione a chi non può vedere l'immagine, e viene conservata nei file che salvi ed esporti."
+
+#. (itstool) path: info/desc
+#: help/C/pages-setup.page:14
+msgid "Paper size, orientation, margins, headers and footers, sections."
+msgstr "Formato della carta, orientamento, margini, intestazioni e piè di pagina, sezioni."
+
+#. (itstool) path: page/title
+#: help/C/pages-setup.page:17
+msgid "Set up the pages"
+msgstr "Impostare le pagine"
+
+#. (itstool) path: page/p
+#: help/C/pages-setup.page:19
+msgid "The <gui>Document</gui> tab of the <gui>Inspector</gui> sets the paper size, the orientation, the margins and <gui>Facing Pages</gui>, and turns the headers and footers on and off. Click in a header or footer on the page to type in it; <guiseq><gui>Insert</gui><gui>Field</gui><gui>Page Number</gui></guiseq> puts the number of the page in it."
+msgstr "La scheda <gui>Documento</gui> dell'<gui>Ispettore</gui> imposta il formato della carta, l'orientamento, i margini e le <gui>Pagine affiancate</gui>, e attiva o disattiva le intestazioni e i piè di pagina. Fai clic in un'intestazione o in un piè di pagina sulla pagina per scriverci; <guiseq><gui>Inserisci</gui><gui>Campo</gui><gui>Numero di pagina</gui></guiseq> ci inserisce il numero della pagina."
+
+#. (itstool) path: page/p
+#: help/C/pages-setup.page:25
+msgid "A section starts with <guiseq><gui>Insert</gui><gui>Break</gui><gui>Section Break</gui></guiseq>. The <gui>Section</gui> tab sets its own columns, headers and footers, and where its page numbers start."
+msgstr "Una sezione inizia con <guiseq><gui>Inserisci</gui><gui>Interruzione</gui><gui>Interruzione di sezione</gui></guiseq>. La scheda <gui>Sezione</gui> imposta le sue colonne, intestazioni e piè di pagina, e da dove partono i suoi numeri di pagina."
+
+#. (itstool) path: page/p
+#: help/C/pages-setup.page:29
+msgid "A page layout document places text boxes and objects freely on its pages, as for a flyer or a poster. <guiseq><gui>Main Menu</gui><gui>Convert to Page Layout…</gui></guiseq> turns a document into one."
+msgstr "Un documento di impaginazione dispone liberamente caselle di testo e oggetti sulle sue pagine, come per un volantino o un manifesto. <guiseq><gui>Menu principale</gui><gui>Converti in impaginazione…</gui></guiseq> trasforma un documento in uno di questi."
+
+#. (itstool) path: page/p
+#: help/C/pages-setup.page:34
+msgid "The <gui>Info</gui> tab counts the words, characters, paragraphs and pages."
+msgstr "La scheda <gui>Informazioni</gui> conta le parole, i caratteri, i paragrafi e le pagine."
+
+#. (itstool) path: info/desc
+#: help/C/review.page:14
+msgid "Comment on a document and track the changes made to it."
+msgstr "Commenta un documento e rileva le modifiche che vi si apportano."
+
+#. (itstool) path: page/title
+#: help/C/review.page:17
+msgid "Comments and tracked changes"
+msgstr "Commenti e revisioni"
+
+#. (itstool) path: page/p
+#: help/C/review.page:19
+msgid "Select some text and press <gui>Comment</gui> in the header bar, or <keyseq><key>Ctrl</key><key>Shift</key><key>K</key></keyseq>, then type the comment. The comments show in the margin and in the <gui>Comments</gui> page of the sidebar, where they can be answered."
+msgstr "Seleziona del testo e premi <gui>Commento</gui> nella barra dell'intestazione, oppure <keyseq><key>Ctrl</key><key>Shift</key><key>K</key></keyseq>, poi scrivi il commento. I commenti appaiono nel margine e nella pagina <gui>Commenti</gui> della barra laterale, dove si può rispondere."
+
+#. (itstool) path: section/title
+#: help/C/review.page:25
+msgid "Track changes"
+msgstr "Rilevare le modifiche"
+
+#. (itstool) path: section/p
+#: help/C/review.page:26
+msgid "Press <gui>Track Changes</gui> in the bar of comments and changes. From then on, what is typed and deleted shows in the color of its author until it is accepted or rejected. The menu of the bar accepts or rejects the change selected, or all of them, and turns tracking off."
+msgstr "Premi <gui>Rileva modifiche</gui> nella barra dei commenti e delle modifiche. Da quel momento, ciò che si scrive e si elimina appare nel colore del suo autore finché non viene accettato o rifiutato. Il menu della barra accetta o rifiuta la modifica selezionata, o tutte, e disattiva la rilevazione."
+
+#. (itstool) path: section/p
+#: help/C/review.page:31
+msgid "<gui>Previous</gui> and <gui>Next</gui> in the bar go through the comments and the changes in the order of the pages."
+msgstr "<gui>Precedente</gui> e <gui>Successivo</gui> nella barra scorrono i commenti e le modifiche nell'ordine delle pagine."
+
+#. (itstool) path: info/desc
+#: help/C/shortcuts.page:14
+msgid "The keys that do the most common things."
+msgstr "I tasti che fanno le cose più comuni."
+
+#. (itstool) path: page/title
+#: help/C/shortcuts.page:17
+msgid "Keyboard shortcuts"
+msgstr "Scorciatoie da tastiera"
+
+#. (itstool) path: page/p
+#: help/C/shortcuts.page:19
+msgid "Press <keyseq><key>Ctrl</key><key>?</key></keyseq>, or choose <guiseq><gui>Main Menu</gui><gui>Keyboard Shortcuts</gui></guiseq>, to see them all."
+msgstr "Premi <keyseq><key>Ctrl</key><key>?</key></keyseq>, oppure scegli <guiseq><gui>Menu principale</gui><gui>Scorciatoie da tastiera</gui></guiseq>, per vederle tutte."
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:23
+msgid "<keyseq><key>Ctrl</key><key>N</key></keyseq>"
+msgstr "<keyseq><key>Ctrl</key><key>N</key></keyseq>"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:23
+msgid "New document"
+msgstr "Nuovo documento"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:24
+msgid "<keyseq><key>Ctrl</key><key>O</key></keyseq>"
+msgstr "<keyseq><key>Ctrl</key><key>O</key></keyseq>"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:24
+msgid "Open a document"
+msgstr "Apri un documento"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:25
+msgid "<keyseq><key>Ctrl</key><key>S</key></keyseq>"
+msgstr "<keyseq><key>Ctrl</key><key>S</key></keyseq>"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:25
+msgid "Save"
+msgstr "Salva"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:26
+msgid "<keyseq><key>Ctrl</key><key>Z</key></keyseq>"
+msgstr "<keyseq><key>Ctrl</key><key>Z</key></keyseq>"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:26
+msgid "Undo"
+msgstr "Annulla"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:27
+msgid "<keyseq><key>Ctrl</key><key>F</key></keyseq>"
+msgstr "<keyseq><key>Ctrl</key><key>F</key></keyseq>"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:27
+msgid "Find and replace"
+msgstr "Trova e sostituisci"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:28
+msgid "<keyseq><key>Ctrl</key><key>Alt</key><key>I</key></keyseq>"
+msgstr "<keyseq><key>Ctrl</key><key>Alt</key><key>I</key></keyseq>"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:28
+msgid "Show the Inspector"
+msgstr "Mostra l'Ispettore"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:29
+msgid "<key>F9</key>"
+msgstr "<key>F9</key>"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:29
+msgid "Show the sidebar"
+msgstr "Mostra la barra laterale"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:30
+msgid "<keyseq><key>Ctrl</key><key>/</key></keyseq>"
+msgstr "<keyseq><key>Ctrl</key><key>/</key></keyseq>"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:30
+msgid "Search the commands"
+msgstr "Cerca i comandi"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:31
+msgid "<key>F1</key>"
+msgstr "<key>F1</key>"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:31
+msgid "This help"
+msgstr "Questa guida"
+
+#. (itstool) path: info/desc
+#: help/C/tables-charts.page:14
+msgid "Add a table or a chart and format its cells."
+msgstr "Aggiungi una tabella o un grafico e formatta le sue celle."
+
+#. (itstool) path: page/title
+#: help/C/tables-charts.page:17
+msgid "Tables and charts"
+msgstr "Tabelle e grafici"
+
+#. (itstool) path: page/p
+#: help/C/tables-charts.page:19
+msgid "Press <gui>Table</gui> in the header bar and pick a table. Click a cell to type in it; <key>Tab</key> goes to the next cell. The <gui>Table</gui> and <gui>Cell</gui> tabs of the <gui>Inspector</gui> set the rows, the columns, the borders and the format of the numbers."
+msgstr "Premi <gui>Tabella</gui> nella barra dell'intestazione e scegli una tabella. Fai clic su una cella per scriverci; <key>Tab</key> va alla cella successiva. Le schede <gui>Tabella</gui> e <gui>Cella</gui> dell'<gui>Ispettore</gui> impostano le righe, le colonne, i bordi e il formato dei numeri."
+
+#. (itstool) path: page/p
+#: help/C/tables-charts.page:25
+msgid "A cell that starts with <key>=</key> holds a formula, which works out its value from other cells."
+msgstr "Una cella che inizia con <key>=</key> contiene una formula, che calcola il suo valore da altre celle."
+
+#. (itstool) path: page/p
+#: help/C/tables-charts.page:28
+msgid "Press <gui>Chart</gui> to add a chart; its data are edited in a table of their own, and the <gui>Chart</gui>, <gui>Axis</gui> and <gui>Series</gui> tabs set its look."
+msgstr "Premi <gui>Grafico</gui> per aggiungere un grafico; i suoi dati si modificano in una tabella a parte, e le schede <gui>Grafico</gui>, <gui>Asse</gui> e <gui>Serie</gui> ne impostano l'aspetto."
+
+#. (itstool) path: info/desc
+#: help/C/text-format.page:14
+msgid "Change the font, the style of paragraphs and lists."
+msgstr "Cambia il carattere, lo stile dei paragrafi e degli elenchi."
+
+#. (itstool) path: page/title
+#: help/C/text-format.page:17
+msgid "Format text"
+msgstr "Formattare il testo"
+
+#. (itstool) path: page/p
+#: help/C/text-format.page:19
+msgid "Select the text and use the <gui>Style</gui> tab of the <gui>Inspector</gui>, which <keyseq><key>Ctrl</key><key>Alt</key><key>I</key></keyseq> shows and hides. It has the paragraph style, the font, its size and color, the alignment, the spacing and the lists."
+msgstr "Seleziona il testo e usa la scheda <gui>Stile</gui> dell'<gui>Ispettore</gui>, che <keyseq><key>Ctrl</key><key>Alt</key><key>I</key></keyseq> mostra e nasconde. Contiene lo stile di paragrafo, il carattere, la sua dimensione e il colore, l'allineamento, la spaziatura e gli elenchi."
+
+#. (itstool) path: page/p
+#: help/C/text-format.page:24
+msgid "<keyseq><key>Ctrl</key><key>B</key></keyseq>, <keyseq><key>Ctrl</key><key>I</key></keyseq> and <keyseq><key>Ctrl</key><key>U</key></keyseq> make the selection bold, italic or underlined."
+msgstr "<keyseq><key>Ctrl</key><key>B</key></keyseq>, <keyseq><key>Ctrl</key><key>I</key></keyseq> e <keyseq><key>Ctrl</key><key>U</key></keyseq> rendono la selezione grassetto, corsivo o sottolineata."
+
+#. (itstool) path: section/title
+#: help/C/text-format.page:30
+msgid "Paragraph and character styles"
+msgstr "Stili di paragrafo e di carattere"
+
+#. (itstool) path: section/p
+#: help/C/text-format.page:31
+msgid "A style gives the same look to every paragraph that has it. Choose one from the paragraph style at the top of the <gui>Style</gui> tab, or show the styles in the sidebar with <keyseq><key>Ctrl</key><key>Shift</key><key>T</key></keyseq>. When you change a paragraph that has a style, the style shows the change, which you can apply to the style so that all its paragraphs follow."
+msgstr "Uno stile dà lo stesso aspetto a ogni paragrafo che lo ha. Scegline uno dallo stile di paragrafo in cima alla scheda <gui>Stile</gui>, oppure mostra gli stili nella barra laterale con <keyseq><key>Ctrl</key><key>Shift</key><key>T</key></keyseq>. Quando modifichi un paragrafo che ha uno stile, lo stile mostra la modifica, che puoi applicare allo stile perché tutti i suoi paragrafi la seguano."
+
+#. (itstool) path: section/p
+#: help/C/text-format.page:37
+msgid "To give the look of one paragraph to another, copy its style with <keyseq><key>Ctrl</key><key>Alt</key><key>C</key></keyseq> and paste it with <keyseq><key>Ctrl</key><key>Alt</key><key>V</key></keyseq>."
+msgstr "Per dare l'aspetto di un paragrafo a un altro, copia il suo stile con <keyseq><key>Ctrl</key><key>Alt</key><key>C</key></keyseq> e incollalo con <keyseq><key>Ctrl</key><key>Alt</key><key>V</key></keyseq>."
+
+#. (itstool) path: section/title
+#: help/C/text-format.page:43
+msgid "Lists"
+msgstr "Elenchi"
+
+#. (itstool) path: section/p
+#: help/C/text-format.page:44
+msgid "Choose a list style under <gui>List</gui> in the <gui>Style</gui> tab. <key>Tab</key> and <keyseq><key>Shift</key><key>Tab</key></keyseq> at the start of an item move it a level in or out."
+msgstr "Scegli uno stile di elenco in <gui>Elenco</gui> nella scheda <gui>Stile</gui>. <key>Tab</key> e <keyseq><key>Shift</key><key>Tab</key></keyseq> all'inizio di una voce la spostano di un livello in dentro o in fuori."
+
+#. (itstool) path: info/desc
+#: help/C/text-languages.page:14
+msgid "Text from right to left, vertical text, phonetic guides and emphasis marks."
+msgstr "Testo da destra a sinistra, testo verticale, guide fonetiche e segni di enfasi."
+
+#. (itstool) path: page/title
+#: help/C/text-languages.page:17
+msgid "Write in other languages"
+msgstr "Scrivere in altre lingue"
+
+#. (itstool) path: page/p
+#: help/C/text-languages.page:19
+msgid "The language and region of a document set how dates, times and numbers are written. Choose them in <guiseq><gui>Main Menu</gui><gui>Language and Region…</gui></guiseq>."
+msgstr "La lingua e la regione di un documento stabiliscono come si scrivono date, ore e numeri. Sceglile in <guiseq><gui>Menu principale</gui><gui>Lingua e regione…</gui></guiseq>."
+
+#. (itstool) path: section/title
+#: help/C/text-languages.page:24
+msgid "Right to left"
+msgstr "Da destra a sinistra"
+
+#. (itstool) path: section/p
+#: help/C/text-languages.page:25
+msgid "For Arabic, Hebrew and other languages written from right to left, select the paragraphs and press the <gui>Right to Left</gui> button beside the alignments in the <gui>Style</gui> tab. Lists take their labels on the right. For a table whose first column is on the right, select the table and turn on <gui>Right to Left</gui> in the <gui>Table</gui> tab."
+msgstr "Per l'arabo, l'ebraico e le altre lingue scritte da destra a sinistra, seleziona i paragrafi e premi il pulsante <gui>Da destra a sinistra</gui> accanto agli allineamenti nella scheda <gui>Stile</gui>. Gli elenchi hanno le etichette a destra. Per una tabella con la prima colonna a destra, seleziona la tabella e attiva <gui>Da destra a sinistra</gui> nella scheda <gui>Tabella</gui>."
+
+#. (itstool) path: section/title
+#: help/C/text-languages.page:34
+msgid "Vertical text"
+msgstr "Testo verticale"
+
+#. (itstool) path: section/p
+#: help/C/text-languages.page:35
+msgid "For Chinese, Japanese and Korean written in columns, turn on <gui>Vertical Text</gui> in the <gui>Document</gui> tab of the <gui>Inspector</gui>. Lines then run from top to bottom and from the right of the page to the left."
+msgstr "Per il cinese, il giapponese e il coreano scritti in colonne, attiva <gui>Testo verticale</gui> nella scheda <gui>Documento</gui> dell'<gui>Ispettore</gui>. Le righe allora vanno dall'alto in basso e da destra a sinistra della pagina."
+
+#. (itstool) path: section/title
+#: help/C/text-languages.page:42
+msgid "Phonetic guides and emphasis marks"
+msgstr "Guide fonetiche e segni di enfasi"
+
+#. (itstool) path: section/p
+#: help/C/text-languages.page:43
+msgid "To show how a word reads above it, select it, press <keyseq><key>Ctrl</key><key>/</key></keyseq> to search the commands, and choose <gui>Phonetic Guide Text…</gui>. Type the reading."
+msgstr "Per mostrare come si legge una parola sopra di essa, selezionala, premi <keyseq><key>Ctrl</key><key>/</key></keyseq> per cercare i comandi e scegli <gui>Guida fonetica…</gui>. Scrivi la lettura."
+
+#. (itstool) path: section/p
+#: help/C/text-languages.page:46
+msgid "<gui>Emphasis Marks</gui>, in the <gui>Style</gui> tab, puts a dot, a sesame or a circle by each character of the selection."
+msgstr "<gui>Segni di enfasi</gui>, nella scheda <gui>Stile</gui>, mette un punto, un sesamo o un cerchio accanto a ogni carattere della selezione."
+
+#. (itstool) path: p/link
+#: help/C/legal.xml:8
+msgid "GNU General Public License"
+msgstr "GNU General Public License"
+
+#. (itstool) path: license/p
+#: help/C/legal.xml:6
+msgid "This guide is free software: you can redistribute it and modify it under the terms of the <_:link-1/>, version 3 or any later version, as Desk itself."
+msgstr "Questa guida è software libero: puoi ridistribuirla e modificarla secondo i termini della <_:link-1/>, versione 3 o qualsiasi versione successiva, come Desk stesso."
