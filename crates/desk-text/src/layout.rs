@@ -246,7 +246,35 @@ pub struct TextSystem {
     /// Whether text is laid out for vertical lines, with the vertical
     /// forms of the font (W071).
     vertical: bool,
+    /// The paragraphs shaped so far, by a hash of their text and formats:
+    /// an edit lays the whole document out again, and shaping each of its
+    /// paragraphs again was most of the time of a key in a long document
+    /// (B-059).
+    shaped: HashMap<u64, Vec<(Shaping, Layout<u32>)>>,
+    /// How many paragraphs `shaped` holds.
+    shaped_count: usize,
+    /// The paragraphs laid out so far in a column of a width with
+    /// nothing in it, by a hash of their text and formats, with the width
+    /// in its bits and whether the lines were vertical (B-059).
+    columns: HashMap<u64, Vec<(ParagraphText, u32, bool, ParagraphLayout)>>,
+    /// How many paragraphs `columns` holds.
+    columns_count: usize,
 }
+
+/// What shaping a paragraph depends on, besides the fonts.
+#[derive(PartialEq)]
+struct Shaping {
+    text: String,
+    formats: Vec<CharFormat>,
+    ranges: Vec<crate::input::StyledRange>,
+    rtl: bool,
+    objects: Vec<(u32, f32, f32)>,
+    vertical: bool,
+}
+
+/// The most paragraphs kept shaped: those of a long book, a few hundred
+/// bytes each but for their glyphs. Past it, all are forgotten.
+const SHAPED_MAX: usize = 20_000;
 
 impl Default for TextSystem {
     fn default() -> Self {
@@ -330,6 +358,10 @@ impl TextSystem {
             unit_metrics: HashMap::new(),
             digit_widths: HashMap::new(),
             space_kerns: HashMap::new(),
+            shaped: HashMap::new(),
+            shaped_count: 0,
+            columns: HashMap::new(),
+            columns_count: 0,
             vertical: false,
         };
         for data in crate::fonts::BUNDLED {
@@ -358,6 +390,7 @@ impl TextSystem {
         self.unit_metrics.clear();
         self.digit_widths.clear();
         self.space_kerns.clear();
+        self.forget_shaped();
         added.iter().map(|(_, fonts)| fonts.len()).sum()
     }
 
@@ -430,6 +463,85 @@ impl TextSystem {
     /// fonts stay loaded.
     pub fn forget_choices(&mut self) {
         self.choices.clear();
+        self.forget_shaped();
+    }
+
+    /// Forgets the paragraphs shaped so far, whose fonts may have changed.
+    fn forget_shaped(&mut self) {
+        self.shaped.clear();
+        self.shaped_count = 0;
+        self.columns.clear();
+        self.columns_count = 0;
+    }
+
+    /// A paragraph laid out at the top of a column of a width with
+    /// nothing in it, as pagination lays out each paragraph before it
+    /// places its lines: from those laid out before when it was laid out
+    /// already, so that a key in a long document lays out again only the
+    /// paragraph it changed (B-059).
+    pub fn layout_in_column(&mut self, text: &ParagraphText, width: f32) -> ParagraphLayout {
+        use std::hash::{Hash, Hasher};
+        let mut hasher = std::collections::hash_map::DefaultHasher::new();
+        text.text().hash(&mut hasher);
+        text.formats().hash(&mut hasher);
+        text.paragraph().hash(&mut hasher);
+        width.to_bits().hash(&mut hasher);
+        let hash = hasher.finish();
+        let (bits, vertical) = (width.to_bits(), self.vertical);
+        if let Some((_, _, _, laid)) = self.columns.get(&hash).and_then(|found| {
+            found
+                .iter()
+                .find(|(t, w, v, _)| *w == bits && *v == vertical && t == text)
+        }) {
+            return laid.clone();
+        }
+        let laid = self.layout(text, &crate::Column::new(width), 0.0);
+        if self.columns_count >= SHAPED_MAX {
+            self.columns.clear();
+            self.columns_count = 0;
+        }
+        self.columns_count += 1;
+        self.columns
+            .entry(hash)
+            .or_default()
+            .push((text.clone(), bits, vertical, laid.clone()));
+        laid
+    }
+
+    /// A paragraph shaped as one line, from those shaped before when it
+    /// was shaped already (B-059).
+    fn shaped(&mut self, text: &ParagraphText) -> Layout<u32> {
+        use std::hash::{Hash, Hasher};
+        let mut hasher = std::collections::hash_map::DefaultHasher::new();
+        text.text().hash(&mut hasher);
+        text.formats().hash(&mut hasher);
+        self.vertical.hash(&mut hasher);
+        let hash = hasher.finish();
+        let key = Shaping {
+            text: text.text().to_owned(),
+            formats: text.formats().to_vec(),
+            ranges: text.ranges.clone(),
+            rtl: text.paragraph().direction.is_rtl(),
+            objects: text.objects.clone(),
+            vertical: self.vertical,
+        };
+        if let Some((_, layout)) = self
+            .shaped
+            .get(&hash)
+            .and_then(|found| found.iter().find(|(k, _)| *k == key))
+        {
+            return layout.clone();
+        }
+        let layout = self.build(text);
+        if self.shaped_count >= SHAPED_MAX {
+            self.forget_shaped();
+        }
+        self.shaped_count += 1;
+        self.shaped
+            .entry(hash)
+            .or_default()
+            .push((key, layout.clone()));
+        layout
     }
 
     /// The families laid out so far with another font, by name: what the
@@ -815,7 +927,7 @@ impl TextSystem {
         if rtl {
             std::mem::swap(&mut format.left_indent, &mut format.right_indent);
         }
-        let mut layout = self.build(text);
+        let mut layout = self.shaped(text);
         let source = text.text();
 
         // Shaped widths, from the paragraph on one line (or one line per

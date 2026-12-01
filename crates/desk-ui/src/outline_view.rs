@@ -30,6 +30,10 @@ const INDENT: i32 = 24;
 /// The largest side of an object in miniature, in pixels.
 const MINIATURE: u32 = 48;
 
+/// The levels that show, and whether only first lines and miniatures
+/// do.
+type Settings = (u8, bool, bool);
+
 /// The outline of a document window.
 pub struct OutlineView {
     root: gtk::Box,
@@ -55,6 +59,21 @@ pub struct OutlineView {
     shown: Cell<bool>,
     /// Whether the rows are to be made again soon.
     pending: Cell<bool>,
+    /// The paragraphs the rows were made for, and the levels, first lines
+    /// and miniatures they showed: while these stay the same, a change of
+    /// the document only sets the text of the rows that changed (B-059).
+    made_for: RefCell<(Vec<OutlineRow>, Option<Settings>)>,
+    /// Whether the text of a row is being set from the document, which
+    /// is then not set back into it.
+    quiet: Cell<bool>,
+    /// The rows to show, as the paragraph of each and its depth, and how
+    /// many of them are made: the rest are made while the window is idle,
+    /// so that thousands of paragraphs do not hold it (B-059).
+    plan: RefCell<Vec<(usize, u8)>>,
+    made: Cell<usize>,
+    /// Counts the times the rows were made again, which stops the making
+    /// of the rows of an older time.
+    generation: Cell<u64>,
 }
 
 impl OutlineView {
@@ -137,6 +156,11 @@ impl OutlineView {
             current: Cell::new(0),
             shown: Cell::new(false),
             pending: Cell::new(false),
+            made_for: RefCell::new((Vec::new(), None)),
+            quiet: Cell::new(false),
+            plan: RefCell::new(Vec::new()),
+            made: Cell::new(0),
+            generation: Cell::new(0),
         });
         let weak = Rc::downgrade(&this);
         this.levels.connect_value_changed(move |_| {
@@ -250,17 +274,52 @@ impl OutlineView {
         if !self.shown.get() {
             return;
         }
-        while let Some(child) = self.list.first_child() {
-            self.list.remove(&child);
-        }
         let Some(editor) = (self.editor)() else {
             return;
         };
         let rows = editor.outline_rows();
         let visible = self.levels.value() as u8;
-        let mut views = vec![None; rows.len()];
+        let settings = Some((
+            visible,
+            self.truncate.is_active(),
+            self.miniatures.is_active(),
+        ));
+        // The same rows but for their text: set only the text that changed
+        // (B-059).
+        let same = {
+            let (before, made) = &*self.made_for.borrow();
+            *made == settings
+                && before.len() == rows.len()
+                && before.iter().zip(&rows).all(|(a, b)| {
+                    a.level == b.level && a.has_children == b.has_children && a.objects == b.objects
+                })
+        };
+        if same {
+            let views = self.views.borrow();
+            self.quiet.set(true);
+            for (view, row) in views.iter().zip(&rows) {
+                let Some(view) = view else {
+                    continue;
+                };
+                let buffer = view.buffer();
+                if buffer.text(&buffer.start_iter(), &buffer.end_iter(), false) != row.text {
+                    buffer.set_text(&row.text);
+                }
+            }
+            self.quiet.set(false);
+            drop(views);
+            self.made_for.borrow_mut().0 = rows;
+            if let Some((row, offset)) = self.focus.take() {
+                self.focus_row(row, offset);
+            }
+            return;
+        }
+        while let Some(child) = self.list.first_child() {
+            self.list.remove(&child);
+        }
         // The level of the topic each row is under, and whether a topic
         // above it is collapsed.
+        let mut plan = Vec::new();
         let mut topic = 0u8;
         let mut hidden_below: Option<u8> = None;
         for (index, row) in rows.iter().enumerate() {
@@ -281,14 +340,53 @@ impl OutlineView {
             if row.level.is_some() && self.collapsed.borrow().contains(&index) {
                 hidden_below = Some(depth);
             }
-            let (widget, text) = self.row(index, row, depth);
-            self.list.append(&widget);
-            views[index] = Some(text);
+            plan.push((index, depth));
         }
-        *self.views.borrow_mut() = views;
+        *self.views.borrow_mut() = vec![None; rows.len()];
+        *self.made_for.borrow_mut() = (rows, settings);
+        // The rows up to the one to put the cursor in, and a screen more,
+        // now; the rest while the window is idle.
+        let wanted = self.focus.get().map_or(self.current.get(), |(row, _)| row);
+        let now = plan.partition_point(|&(index, _)| index <= wanted) + 60;
+        *self.plan.borrow_mut() = plan;
+        self.made.set(0);
+        let generation = self.generation.get() + 1;
+        self.generation.set(generation);
+        self.make_rows(now);
         if let Some((row, offset)) = self.focus.take() {
             self.focus_row(row, offset);
         }
+        let weak = Rc::downgrade(self);
+        glib::idle_add_local(move || {
+            let Some(this) = weak.upgrade() else {
+                return glib::ControlFlow::Break;
+            };
+            if this.generation.get() != generation || !this.shown.get() {
+                return glib::ControlFlow::Break;
+            }
+            let started = std::time::Instant::now();
+            while started.elapsed() < std::time::Duration::from_millis(12) {
+                if !this.make_rows(this.made.get() + 10) {
+                    return glib::ControlFlow::Break;
+                }
+            }
+            glib::ControlFlow::Continue
+        });
+    }
+
+    /// Makes the rows of the plan up to a count; whether rows are left.
+    fn make_rows(self: &Rc<Self>, upto: usize) -> bool {
+        let total = self.plan.borrow().len();
+        let upto = upto.min(total);
+        let part: Vec<(usize, u8)> = self.plan.borrow()[self.made.get().min(upto)..upto].to_vec();
+        for (index, depth) in part {
+            let row = self.made_for.borrow().0[index].clone();
+            let (widget, text) = self.row(index, &row, depth);
+            self.list.append(&widget);
+            self.views.borrow_mut()[index] = Some(text);
+        }
+        self.made.set(upto.max(self.made.get()));
+        self.made.get() < total
     }
 
     /// The row of a paragraph, and its text.
@@ -334,6 +432,7 @@ impl OutlineView {
                         collapsed.insert(index);
                     }
                 }
+                this.made_for.borrow_mut().1 = None;
                 this.rebuild();
             }
         });
@@ -386,6 +485,9 @@ impl OutlineView {
             let Some(this) = weak.upgrade() else {
                 return;
             };
+            if this.quiet.get() {
+                return;
+            }
             let typed = buffer.text(&buffer.start_iter(), &buffer.end_iter(), false);
             if let Some(editor) = (this.editor)() {
                 this.editing.set(true);

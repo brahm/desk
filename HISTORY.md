@@ -33,6 +33,9 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 * Added: Dates, lengths of time, true and false and amounts in the
   words of 38 languages, with the numbers of 42 regions, and the
   interface mirrored in Hebrew, Persian, Arabic and Urdu (#342).
+* Changed: Long documents stay quick: a key lays out again only the
+  paragraph it changed, and the page thumbnails and the outline draw
+  only what changed, what is in view first (#343).
 
 * Added: The plan of phase W5 of Desk Writer, its files: opening Word
   and current Pages documents and LibreOffice ODT in full, exporting

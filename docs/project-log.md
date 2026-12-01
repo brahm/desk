@@ -4167,6 +4167,12 @@ paragraph, and objects on a second page.
   is mirrored in Hebrew and Persian. *For native speakers:* Persian and
   Hindi have Latin digits and the Gregorian calendar for now. Nothing
   moved to another phase.
+- *Long documents (step 11a, B-059):* on 9000 paragraphs and 300 pages,
+  three keys beside the page thumbnails held the window 7.6 s in a debug
+  build, 1.1 s now. Most of it was laying out and shaping every
+  paragraph again at each key; the text system now keeps them, and the
+  thumbnails and the outline draw only what changed, what is in view
+  first. Nothing moved to another phase.
 
 ## Decisions, with their reasons and consequences
 

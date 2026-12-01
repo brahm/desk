@@ -683,6 +683,7 @@ def main():
     shadow_of_a_shape(work)
     shadow_of_the_text(work)
     objects_in_the_outline(work)
+    long_documents_stay_quick(work)
     instant_alpha_of_a_picture(work)
     chosen_picture(work)
     chosen_movie(work)
@@ -1385,6 +1386,56 @@ def objects_in_the_outline(work):
             ),
         )
         check("the outline shows the objects of a paragraph in miniature (TXT-14)", True)
+    finally:
+        writer.terminate()
+        writer.wait(timeout=10)
+
+
+def long_documents_stay_quick(work):
+    """A document of 9000 paragraphs and about 300 pages: the outline
+    makes the rows in view first and the rest while the window is idle,
+    and the thumbnails draw the pages in view first, so the window keeps
+    answering while they show (B-059). The longest wait for an answer of
+    the window over a few seconds is timed, as the state of an action
+    asked again and again."""
+    words = b"Words that fill the line of a long document, paragraph "
+    paragraphs = b"".join(
+        (b'<text:h text:outline-level="1">Topic %d</text:h>' % n)
+        if n % 30 == 0
+        else (b"<text:p>" + words + b"%d</text:p>" % n)
+        for n in range(9000)
+    )
+    writer, app, letter = open_with_a_shape(work, "Long.odt", paragraphs)
+
+    def longest_wait(seconds=6):
+        longest = 0.0
+        until = time.monotonic() + seconds
+        while time.monotonic() < until:
+            started = time.monotonic()
+            action_state("thumbnails")
+            longest = max(longest, time.monotonic() - started)
+            time.sleep(0.05)
+        return longest
+
+    try:
+        started = time.monotonic()
+        activate("outline")
+        wait = max(time.monotonic() - started, longest_wait())
+        print(f"the outline of 9000 paragraphs: the window waited at most {wait:.2f} s")
+        check("the window answers while the outline of 9000 paragraphs is made (B-059)", wait < 1)
+        activate("outline")
+        activate("thumbnails")
+        wait_for("the thumbnail of the first page", lambda: showing_named(app, "Page 1"))
+        longest_wait(3)
+        # Typing lays out again only the paragraph typed in, and draws
+        # again only the page it is on: before, three keys held the window
+        # for 7.6 s in a debug build, as long as 1.1 s now with the
+        # dictionary read at the first key.
+        press("Escape", "ctrl+Home")
+        type_text("abc")
+        wait = longest_wait(4)
+        print(f"typing with the thumbnails of 300 pages: the window waited at most {wait:.2f} s")
+        check("and while typing beside the thumbnails of 300 pages (B-059)", wait < 3)
     finally:
         writer.terminate()
         writer.wait(timeout=10)
