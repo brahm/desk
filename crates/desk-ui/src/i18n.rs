@@ -353,6 +353,19 @@ mod tests {
     }
 
     #[test]
+    fn gnm_09_hindi_is_built_in() {
+        let catalog = choose(&["hi_IN.UTF-8", "hi_IN", "hi", "C"]).expect("hi");
+        assert_eq!(catalog.language, "hi");
+        // Access keys of Indic languages are the Latin letter of English,
+        // after the word, as in GNOME.
+        assert_eq!(lookup(Some(catalog), "_Save").unwrap()[0], "सहेजें (_S)");
+        let words = lookup(Some(catalog), "{n} word").unwrap();
+        for n in [0, 1, 2, 21] {
+            assert_eq!(words[catalog.plural.form(n)], "{n} शब्द");
+        }
+    }
+
+    #[test]
     fn gnm_09_indonesian_is_built_in() {
         let catalog = choose(&["id_ID.UTF-8", "id_ID", "id", "C"]).expect("id");
         assert_eq!(catalog.language, "id");

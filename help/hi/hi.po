@@ -1,0 +1,632 @@
+# Hindi translation of Desk.
+# Copyright (C) 2026 Desk contributors
+# This file is distributed under the same license as the Desk package.
+# Translated by Claude (D-034). Native speakers: please review it and
+# report or correct what reads wrong at https://github.com/brahm/desk/issues.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Desk\n"
+"Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
+"POT-Creation-Date: 2026-12-01 00:57+0000\n"
+"PO-Revision-Date: 2026-12-01 06:00+0000\n"
+"Last-Translator: Claude (machine translation, to be reviewed)\n"
+"Language-Team: Hindi\n"
+"Language: hi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. Put one translator per line, in the form NAME <EMAIL>, YEAR1, YEAR2
+msgctxt "_"
+msgid "translator-credits"
+msgstr "Desk योगदानकर्ता"
+
+#. (itstool) path: credit/name
+#: help/C/accessibility.page:11
+#: help/C/documents-export.page:11
+#: help/C/documents-new.page:11
+#: help/C/documents-save.page:11
+#: help/C/find.page:11
+#: help/C/index.page:10
+#: help/C/mail-merge.page:11
+#: help/C/objects.page:11
+#: help/C/pages-setup.page:11
+#: help/C/review.page:11
+#: help/C/shortcuts.page:11
+#: help/C/tables-charts.page:11
+#: help/C/text-format.page:11
+#: help/C/text-languages.page:11
+msgid "Desk contributors"
+msgstr "Desk योगदानकर्ता"
+
+#. (itstool) path: info/desc
+#: help/C/accessibility.page:14
+msgid "Use Desk Writer with a screen reader or the keyboard alone."
+msgstr "स्क्रीन रीडर के साथ या केवल कीबोर्ड से Desk Writer का उपयोग करें।"
+
+#. (itstool) path: page/title
+#: help/C/accessibility.page:17
+msgid "Accessibility"
+msgstr "सुलभता"
+
+#. (itstool) path: page/p
+#: help/C/accessibility.page:19
+msgid "Desk Writer works with the Orca screen reader. Orca reads the text, the cells of tables and the selected objects with their descriptions. As the cursor comes into a comment or a tracked change, Orca says it with its author."
+msgstr "Desk Writer, Orca स्क्रीन रीडर के साथ काम करता है। Orca टेक्स्ट, तालिकाओं के सेल और चुने गए ऑब्जेक्ट को उनके विवरण के साथ पढ़ता है। जब कर्सर किसी टिप्पणी या ट्रैक किए गए परिवर्तन पर आता है, तो Orca उसे उसके लेखक के साथ बताता है।"
+
+#. (itstool) path: page/p
+#: help/C/accessibility.page:24
+msgid "Every command can be reached from the keyboard:"
+msgstr "हर आदेश कीबोर्ड से चलाया जा सकता है:"
+
+#. (itstool) path: item/p
+#: help/C/accessibility.page:26
+msgid "<key>F10</key> opens the <gui>Main Menu</gui>."
+msgstr "<key>F10</key> <gui>मुख्य मेनू</gui> खोलता है।"
+
+#. (itstool) path: item/p
+#: help/C/accessibility.page:27
+msgid "<keyseq><key>Ctrl</key><key>/</key></keyseq> searches all the commands by name, and runs the one you pick."
+msgstr "<keyseq><key>Ctrl</key><key>/</key></keyseq> सभी आदेशों को नाम से खोजता है, और जिसे आप चुनें उसे चलाता है।"
+
+#. (itstool) path: item/p
+#: help/C/accessibility.page:29
+msgid "<keyseq><key>Shift</key><key>F10</key></keyseq> opens the menu of the text or of the object."
+msgstr "<keyseq><key>Shift</key><key>F10</key></keyseq> टेक्स्ट या ऑब्जेक्ट का मेनू खोलता है।"
+
+#. (itstool) path: item/p
+#: help/C/accessibility.page:31
+msgid "<keyseq><key>Ctrl</key><key>?</key></keyseq> lists the keyboard shortcuts."
+msgstr "<keyseq><key>Ctrl</key><key>?</key></keyseq> कीबोर्ड शॉर्टकट की सूची दिखाता है।"
+
+#. (itstool) path: page/p
+#: help/C/accessibility.page:35
+msgid "To make pictures readable to those who cannot see them, give them a <link xref=\"objects#description\">description</link>."
+msgstr "जो लोग चित्र नहीं देख सकते, उनके लिए चित्रों को समझने योग्य बनाने हेतु उन्हें एक <link xref=\"objects#description\">विवरण</link> दें।"
+
+#. (itstool) path: info/desc
+#: help/C/documents-export.page:14
+msgid "Make a PDF, a Word document or an EPUB book, or print."
+msgstr "PDF, Word दस्तावेज़ या EPUB पुस्तक बनाएँ, या प्रिंट करें।"
+
+#. (itstool) path: page/title
+#: help/C/documents-export.page:17
+msgid "Export and print"
+msgstr "निर्यात और प्रिंट"
+
+#. (itstool) path: page/p
+#: help/C/documents-export.page:19
+msgid "Open the <gui>Main Menu</gui> and choose <gui>Export To</gui>, then the format:"
+msgstr "<gui>मुख्य मेनू</gui> खोलें और <gui>इसमें निर्यात करें</gui> चुनें, फिर प्रारूप:"
+
+#. (itstool) path: item/title
+#: help/C/documents-export.page:22
+msgid "<gui>PDF…</gui>"
+msgstr "<gui>PDF…</gui>"
+
+#. (itstool) path: item/p
+#: help/C/documents-export.page:23
+msgid "For a document that looks the same everywhere."
+msgstr "ऐसे दस्तावेज़ के लिए जो हर जगह एक जैसा दिखे।"
+
+#. (itstool) path: item/title
+#: help/C/documents-export.page:24
+msgid "<gui>Word…</gui>"
+msgstr "<gui>Word…</gui>"
+
+#. (itstool) path: item/p
+#: help/C/documents-export.page:25
+msgid "For people who use Microsoft Word."
+msgstr "उन लोगों के लिए जो Microsoft Word का उपयोग करते हैं।"
+
+#. (itstool) path: item/title
+#: help/C/documents-export.page:26
+msgid "<gui>EPUB…</gui>"
+msgstr "<gui>EPUB…</gui>"
+
+#. (itstool) path: item/p
+#: help/C/documents-export.page:27
+msgid "For a book that e-readers flow to their screens."
+msgstr "ऐसी पुस्तक के लिए जिसे ई-रीडर अपनी स्क्रीन के अनुसार ढालते हैं।"
+
+#. (itstool) path: page/p
+#: help/C/documents-export.page:30
+msgid "To print, choose <guiseq><gui>Main Menu</gui><gui>Print…</gui></guiseq>."
+msgstr "प्रिंट करने के लिए <guiseq><gui>मुख्य मेनू</gui><gui>प्रिंट करें…</gui></guiseq> चुनें।"
+
+#. (itstool) path: page/p
+#: help/C/documents-export.page:32
+msgid "When a document is large, <guiseq><gui>Main Menu</gui><gui>Reduce File Size…</gui></guiseq> makes its pictures and movies smaller."
+msgstr "जब कोई दस्तावेज़ बड़ा हो, तो <guiseq><gui>मुख्य मेनू</gui><gui>फ़ाइल का आकार घटाएँ…</gui></guiseq> उसके चित्रों और मूवी को छोटा करता है।"
+
+#. (itstool) path: info/desc
+#: help/C/documents-new.page:14
+msgid "Start from a template or a blank page, or open a document."
+msgstr "किसी टेम्पलेट या खाली पृष्ठ से शुरू करें, या कोई दस्तावेज़ खोलें।"
+
+#. (itstool) path: page/title
+#: help/C/documents-new.page:17
+msgid "Start a document"
+msgstr "दस्तावेज़ शुरू करें"
+
+#. (itstool) path: page/p
+#: help/C/documents-new.page:19
+msgid "Press <keyseq><key>Ctrl</key><key>N</key></keyseq> to start a new document. Unless you chose a template for new documents in <gui>Preferences</gui>, the template chooser shows: pick <gui>Blank</gui> or one of the templates, and the new document opens in a tab of the window."
+msgstr "नया दस्तावेज़ शुरू करने के लिए <keyseq><key>Ctrl</key><key>N</key></keyseq> दबाएँ। जब तक आपने <gui>प्राथमिकताएँ</gui> में नए दस्तावेज़ों के लिए कोई टेम्पलेट न चुना हो, टेम्पलेट चयनकर्ता दिखता है: <gui>खाली</gui> या कोई टेम्पलेट चुनें, और नया दस्तावेज़ विंडो के एक टैब में खुलता है।"
+
+#. (itstool) path: page/p
+#: help/C/documents-new.page:25
+msgid "To open a document, press <keyseq><key>Ctrl</key><key>O</key></keyseq>, or choose <guiseq><gui>Main Menu</gui><gui>Open Recent</gui></guiseq> for one you used lately. Desk Writer opens OpenDocument text (<file>.odt</file>), Word (<file>.docx</file>) and Pages (<file>.pages</file>) documents."
+msgstr "कोई दस्तावेज़ खोलने के लिए <keyseq><key>Ctrl</key><key>O</key></keyseq> दबाएँ, या हाल में उपयोग किए गए दस्तावेज़ के लिए <guiseq><gui>मुख्य मेनू</gui><gui>हाल के खोलें</gui></guiseq> चुनें। Desk Writer OpenDocument टेक्स्ट (<file>.odt</file>), Word (<file>.docx</file>) और Pages (<file>.pages</file>) दस्तावेज़ खोलता है।"
+
+#. (itstool) path: note/p
+#: help/C/documents-new.page:32
+msgid "A document saved as a template with <guiseq><gui>Main Menu</gui><gui>Save as Template…</gui></guiseq> shows under <gui>My Templates</gui> in the template chooser."
+msgstr "<guiseq><gui>मुख्य मेनू</gui><gui>टेम्पलेट के रूप में सहेजें…</gui></guiseq> से टेम्पलेट के रूप में सहेजा गया दस्तावेज़ टेम्पलेट चयनकर्ता में <gui>मेरे टेम्पलेट</gui> के अंतर्गत दिखता है।"
+
+#. (itstool) path: info/desc
+#: help/C/documents-save.page:14
+msgid "Save a document, go back to a version, protect it with a password."
+msgstr "दस्तावेज़ सहेजें, किसी संस्करण पर वापस जाएँ, उसे पासवर्ड से सुरक्षित करें।"
+
+#. (itstool) path: page/title
+#: help/C/documents-save.page:17
+msgid "Save and keep versions"
+msgstr "सहेजें और संस्करण रखें"
+
+#. (itstool) path: page/p
+#: help/C/documents-save.page:19
+msgid "Press <keyseq><key>Ctrl</key><key>S</key></keyseq> to save. A new document asks for a name and a folder; Desk Writer saves in the OpenDocument format, <file>.odt</file>."
+msgstr "सहेजने के लिए <keyseq><key>Ctrl</key><key>S</key></keyseq> दबाएँ। नया दस्तावेज़ एक नाम और एक फ़ोल्डर पूछता है; Desk Writer OpenDocument प्रारूप, <file>.odt</file>, में सहेजता है।"
+
+#. (itstool) path: page/p
+#: help/C/documents-save.page:23
+msgid "Once a document has a file, Desk Writer saves it on its own as you type, so closing it does not ask to save. It keeps the document as it was when you opened it, and each time you press <keyseq><key>Ctrl</key><key>S</key></keyseq>, as a version."
+msgstr "जब किसी दस्तावेज़ की फ़ाइल बन जाती है, तो Desk Writer आपके टाइप करते समय उसे अपने आप सहेजता है, इसलिए उसे बंद करते समय सहेजने के लिए नहीं पूछा जाता। वह दस्तावेज़ को वैसा ही, जैसा वह खोलते समय था, और हर बार जब आप <keyseq><key>Ctrl</key><key>S</key></keyseq> दबाते हैं, एक संस्करण के रूप में रखता है।"
+
+#. (itstool) path: steps/title
+#: help/C/documents-save.page:29
+msgid "Go back to an earlier version"
+msgstr "किसी पुराने संस्करण पर वापस जाएँ"
+
+#. (itstool) path: item/p
+#: help/C/documents-save.page:30
+msgid "Open the <gui>Main Menu</gui> and choose <gui>Browse Versions…</gui>."
+msgstr "<gui>मुख्य मेनू</gui> खोलें और <gui>संस्करण ब्राउज़ करें…</gui> चुनें।"
+
+#. (itstool) path: item/p
+#: help/C/documents-save.page:31
+msgid "Pick the version and restore it."
+msgstr "संस्करण चुनें और उसे पुनर्स्थापित करें।"
+
+#. (itstool) path: section/title
+#: help/C/documents-save.page:35
+msgid "Protect a document"
+msgstr "दस्तावेज़ सुरक्षित करें"
+
+#. (itstool) path: section/p
+#: help/C/documents-save.page:36
+msgid "<guiseq><gui>Main Menu</gui><gui>Set Password…</gui></guiseq> asks for the password each time the document opens. A hint helps you remember it: without the password, the document cannot be opened."
+msgstr "<guiseq><gui>मुख्य मेनू</gui><gui>पासवर्ड सेट करें…</gui></guiseq> हर बार दस्तावेज़ खुलने पर पासवर्ड पूछता है। एक संकेत आपको उसे याद रखने में मदद करता है: पासवर्ड के बिना दस्तावेज़ नहीं खोला जा सकता।"
+
+#. (itstool) path: section/p
+#: help/C/documents-save.page:39
+msgid "<guiseq><gui>Main Menu</gui><gui>Lock Document</gui></guiseq> keeps the document from changes until you unlock it from the banner at the top of the window."
+msgstr "<guiseq><gui>मुख्य मेनू</gui><gui>दस्तावेज़ लॉक करें</gui></guiseq> दस्तावेज़ को तब तक बदलावों से बचाता है जब तक आप उसे विंडो के ऊपर वाली पट्टी से अनलॉक न करें।"
+
+#. (itstool) path: info/desc
+#: help/C/find.page:14
+msgid "Find and replace text, and check the spelling and grammar."
+msgstr "टेक्स्ट खोजें और बदलें, और वर्तनी और व्याकरण जाँचें।"
+
+#. (itstool) path: page/title
+#: help/C/find.page:17
+msgid "Find and check spelling"
+msgstr "खोजें और वर्तनी जाँचें"
+
+#. (itstool) path: page/p
+#: help/C/find.page:19
+msgid "Press <keyseq><key>Ctrl</key><key>F</key></keyseq> to find text; <keyseq><key>Ctrl</key><key>G</key></keyseq> goes to the next match. <keyseq><key>Ctrl</key><key>H</key></keyseq> replaces it, and <gui>Replace All</gui> replaces every match."
+msgstr "टेक्स्ट खोजने के लिए <keyseq><key>Ctrl</key><key>F</key></keyseq> दबाएँ; <keyseq><key>Ctrl</key><key>G</key></keyseq> अगले मिलान पर जाता है। <keyseq><key>Ctrl</key><key>H</key></keyseq> उसे बदलता है, और <gui>सभी बदलें</gui> हर मिलान को बदलता है।"
+
+#. (itstool) path: page/p
+#: help/C/find.page:24
+msgid "Misspelled words are underlined as you type. Right-click one to choose a correction, or press <keyseq><key>Ctrl</key><key>;</key></keyseq> to go to the next misspelled word. <gui>Spelling and Grammar</gui> in the menu of the text checks the grammar too."
+msgstr "गलत वर्तनी वाले शब्द टाइप करते समय रेखांकित होते हैं। सुधार चुनने के लिए किसी पर राइट-क्लिक करें, या अगले गलत शब्द पर जाने के लिए <keyseq><key>Ctrl</key><key>;</key></keyseq> दबाएँ। टेक्स्ट के मेनू में <gui>वर्तनी और व्याकरण</gui> व्याकरण भी जाँचता है।"
+
+#. (itstool) path: info/desc
+#: help/C/index.page:13
+msgid "The guide to Desk Writer, the word processor of Desk."
+msgstr "Desk के वर्ड प्रोसेसर, Desk Writer की मार्गदर्शिका।"
+
+#. (itstool) path: page/title
+#: help/C/index.page:16
+msgid "Desk Writer Help"
+msgstr "Desk Writer सहायता"
+
+#. (itstool) path: section/title
+#: help/C/index.page:19
+msgid "Documents"
+msgstr "दस्तावेज़"
+
+#. (itstool) path: section/title
+#: help/C/index.page:23
+msgid "Text"
+msgstr "टेक्स्ट"
+
+#. (itstool) path: section/title
+#: help/C/index.page:27
+msgid "Pages"
+msgstr "पृष्ठ"
+
+#. (itstool) path: section/title
+#: help/C/index.page:31
+msgid "Objects"
+msgstr "ऑब्जेक्ट"
+
+#. (itstool) path: section/title
+#: help/C/index.page:35
+msgid "Review"
+msgstr "समीक्षा"
+
+#. (itstool) path: section/title
+#: help/C/index.page:39
+msgid "Tips"
+msgstr "सुझाव"
+
+#. (itstool) path: info/desc
+#: help/C/mail-merge.page:14
+msgid "Make one letter for each person of a list."
+msgstr "किसी सूची के हर व्यक्ति के लिए एक पत्र बनाएँ।"
+
+#. (itstool) path: page/title
+#: help/C/mail-merge.page:17
+msgid "Mail merge"
+msgstr "मेल मर्ज"
+
+#. (itstool) path: item/p
+#: help/C/mail-merge.page:20
+msgid "Put a field for each piece of data where it goes, with <guiseq><gui>Insert</gui><gui>Field</gui><gui>Mail Merge Field</gui></guiseq>."
+msgstr "डेटा के हर हिस्से के लिए, जहाँ वह आना है वहाँ <guiseq><gui>सम्मिलित करें</gui><gui>फ़ील्ड</gui><gui>मेल मर्ज फ़ील्ड</gui></guiseq> से एक फ़ील्ड रखें।"
+
+#. (itstool) path: item/p
+#: help/C/mail-merge.page:22
+msgid "In the <gui>Document</gui> tab, under <gui>Mail Merge</gui>, choose the source: a spreadsheet or your contacts."
+msgstr "<gui>दस्तावेज़</gui> टैब में, <gui>मेल मर्ज</gui> के अंतर्गत, स्रोत चुनें: एक स्प्रेडशीट या आपके संपर्क।"
+
+#. (itstool) path: item/p
+#: help/C/mail-merge.page:24
+msgid "The preview shows the data of each record, and its arrows step through them."
+msgstr "पूर्वावलोकन हर रिकॉर्ड का डेटा दिखाता है, और उसके तीर उनमें एक-एक करके आगे बढ़ते हैं।"
+
+#. (itstool) path: item/p
+#: help/C/mail-merge.page:26
+msgid "Press <gui>Merge</gui>. A new document holds a copy for each record."
+msgstr "<gui>मर्ज करें</gui> दबाएँ। एक नए दस्तावेज़ में हर रिकॉर्ड की एक प्रति होती है।"
+
+#. (itstool) path: info/desc
+#: help/C/objects.page:14
+msgid "Pictures, movies, shapes, text boxes and 3D objects."
+msgstr "चित्र, मूवी, आकृतियाँ, टेक्स्ट बॉक्स और 3D ऑब्जेक्ट।"
+
+#. (itstool) path: page/title
+#: help/C/objects.page:17
+msgid "Add pictures, shapes and other objects"
+msgstr "चित्र, आकृतियाँ और अन्य ऑब्जेक्ट जोड़ें"
+
+#. (itstool) path: page/p
+#: help/C/objects.page:19
+msgid "The buttons of the header bar add objects: <gui>Table</gui>, <gui>Chart</gui>, <gui>Text Box</gui>, <gui>Shape</gui> and <gui>Media</gui>, which chooses an image, a movie or a sound, or a 3D object. <keyseq><key>Ctrl</key><key>Alt</key><key>P</key></keyseq> chooses an image, a movie or a sound."
+msgstr "हेडर बार के बटन ऑब्जेक्ट जोड़ते हैं: <gui>तालिका</gui>, <gui>चार्ट</gui>, <gui>टेक्स्ट बॉक्स</gui>, <gui>आकृति</gui> और <gui>मीडिया</gui>, जो एक चित्र, मूवी या ध्वनि, या 3D ऑब्जेक्ट चुनता है। <keyseq><key>Ctrl</key><key>Alt</key><key>P</key></keyseq> एक चित्र, मूवी या ध्वनि चुनता है।"
+
+#. (itstool) path: page/p
+#: help/C/objects.page:25
+msgid "Drag an object to move it, or its handles to change its size. The <gui>Arrange</gui> tab of the <gui>Inspector</gui> sets its exact size, its position, its turn and how the text wraps around it. The arrow keys nudge the selected objects."
+msgstr "किसी ऑब्जेक्ट को हिलाने के लिए उसे खींचें, या उसका आकार बदलने के लिए उसके हैंडल खींचें। <gui>निरीक्षक</gui> का <gui>व्यवस्थित करें</gui> टैब उसका सटीक आकार, उसकी स्थिति, उसका घुमाव और टेक्स्ट उसके चारों ओर कैसे लिपटता है, सेट करता है। तीर कुंजियाँ चुने गए ऑब्जेक्ट को थोड़ा खिसकाती हैं।"
+
+#. (itstool) path: section/title
+#: help/C/objects.page:31
+msgid "Describe a picture"
+msgstr "चित्र का विवरण दें"
+
+#. (itstool) path: section/p
+#: help/C/objects.page:32
+msgid "Select the picture and type what it shows in <gui>Description</gui>, in the <gui>Image</gui> tab. A screen reader reads the description to those who cannot see the picture, and it is kept in the files you save and export."
+msgstr "चित्र चुनें और <gui>चित्र</gui> टैब में <gui>विवरण</gui> में लिखें कि वह क्या दिखाता है। स्क्रीन रीडर यह विवरण उन लोगों को पढ़कर सुनाता है जो चित्र नहीं देख सकते, और यह आपके द्वारा सहेजी और निर्यात की गई फ़ाइलों में रखा जाता है।"
+
+#. (itstool) path: info/desc
+#: help/C/pages-setup.page:14
+msgid "Paper size, orientation, margins, headers and footers, sections."
+msgstr "कागज़ का आकार, अभिविन्यास, हाशिये, हेडर और फ़ुटर, खंड।"
+
+#. (itstool) path: page/title
+#: help/C/pages-setup.page:17
+msgid "Set up the pages"
+msgstr "पृष्ठ सेट करें"
+
+#. (itstool) path: page/p
+#: help/C/pages-setup.page:19
+msgid "The <gui>Document</gui> tab of the <gui>Inspector</gui> sets the paper size, the orientation, the margins and <gui>Facing Pages</gui>, and turns the headers and footers on and off. Click in a header or footer on the page to type in it; <guiseq><gui>Insert</gui><gui>Field</gui><gui>Page Number</gui></guiseq> puts the number of the page in it."
+msgstr "<gui>निरीक्षक</gui> का <gui>दस्तावेज़</gui> टैब कागज़ का आकार, अभिविन्यास, हाशिये और <gui>आमने-सामने के पृष्ठ</gui> सेट करता है, और हेडर और फ़ुटर चालू और बंद करता है। पृष्ठ पर किसी हेडर या फ़ुटर में टाइप करने के लिए उसमें क्लिक करें; <guiseq><gui>सम्मिलित करें</gui><gui>फ़ील्ड</gui><gui>पृष्ठ संख्या</gui></guiseq> उसमें पृष्ठ की संख्या रखता है।"
+
+#. (itstool) path: page/p
+#: help/C/pages-setup.page:25
+msgid "A section starts with <guiseq><gui>Insert</gui><gui>Break</gui><gui>Section Break</gui></guiseq>. The <gui>Section</gui> tab sets its own columns, headers and footers, and where its page numbers start."
+msgstr "खंड <guiseq><gui>सम्मिलित करें</gui><gui>विराम</gui><gui>खंड विराम</gui></guiseq> से शुरू होता है। <gui>खंड</gui> टैब उसके अपने कॉलम, हेडर और फ़ुटर, और उसकी पृष्ठ संख्याएँ कहाँ से शुरू हों, सेट करता है।"
+
+#. (itstool) path: page/p
+#: help/C/pages-setup.page:29
+msgid "A page layout document places text boxes and objects freely on its pages, as for a flyer or a poster. <guiseq><gui>Main Menu</gui><gui>Convert to Page Layout…</gui></guiseq> turns a document into one."
+msgstr "पृष्ठ लेआउट दस्तावेज़ अपने पृष्ठों पर टेक्स्ट बॉक्स और ऑब्जेक्ट कहीं भी रखता है, जैसे किसी पर्चे या पोस्टर के लिए। <guiseq><gui>मुख्य मेनू</gui><gui>पृष्ठ लेआउट में बदलें…</gui></guiseq> किसी दस्तावेज़ को ऐसा बना देता है।"
+
+#. (itstool) path: page/p
+#: help/C/pages-setup.page:34
+msgid "The <gui>Info</gui> tab counts the words, characters, paragraphs and pages."
+msgstr "<gui>जानकारी</gui> टैब शब्द, वर्ण, अनुच्छेद और पृष्ठ गिनता है।"
+
+#. (itstool) path: info/desc
+#: help/C/review.page:14
+msgid "Comment on a document and track the changes made to it."
+msgstr "किसी दस्तावेज़ पर टिप्पणी करें और उसमें किए गए परिवर्तन ट्रैक करें।"
+
+#. (itstool) path: page/title
+#: help/C/review.page:17
+msgid "Comments and tracked changes"
+msgstr "टिप्पणियाँ और ट्रैक किए गए परिवर्तन"
+
+#. (itstool) path: page/p
+#: help/C/review.page:19
+msgid "Select some text and press <gui>Comment</gui> in the header bar, or <keyseq><key>Ctrl</key><key>Shift</key><key>K</key></keyseq>, then type the comment. The comments show in the margin and in the <gui>Comments</gui> page of the sidebar, where they can be answered."
+msgstr "कुछ टेक्स्ट चुनें और हेडर बार में <gui>टिप्पणी</gui> दबाएँ, या <keyseq><key>Ctrl</key><key>Shift</key><key>K</key></keyseq>, फिर टिप्पणी लिखें। टिप्पणियाँ हाशिये में और साइडबार के <gui>टिप्पणियाँ</gui> पृष्ठ में दिखती हैं, जहाँ उनका उत्तर दिया जा सकता है।"
+
+#. (itstool) path: section/title
+#: help/C/review.page:25
+msgid "Track changes"
+msgstr "परिवर्तन ट्रैक करें"
+
+#. (itstool) path: section/p
+#: help/C/review.page:26
+msgid "Press <gui>Track Changes</gui> in the bar of comments and changes. From then on, what is typed and deleted shows in the color of its author until it is accepted or rejected. The menu of the bar accepts or rejects the change selected, or all of them, and turns tracking off."
+msgstr "टिप्पणियों और परिवर्तनों की पट्टी में <gui>परिवर्तन ट्रैक करें</gui> दबाएँ। तब से, जो टाइप किया और हटाया जाता है वह अपने लेखक के रंग में दिखता है, जब तक उसे स्वीकार या अस्वीकार न किया जाए। पट्टी का मेनू चुने गए परिवर्तन को, या सभी को, स्वीकार या अस्वीकार करता है, और ट्रैकिंग बंद करता है।"
+
+#. (itstool) path: section/p
+#: help/C/review.page:31
+msgid "<gui>Previous</gui> and <gui>Next</gui> in the bar go through the comments and the changes in the order of the pages."
+msgstr "पट्टी में <gui>पिछला</gui> और <gui>अगला</gui> टिप्पणियों और परिवर्तनों में पृष्ठों के क्रम में चलते हैं।"
+
+#. (itstool) path: info/desc
+#: help/C/shortcuts.page:14
+msgid "The keys that do the most common things."
+msgstr "वे कुंजियाँ जो सबसे आम काम करती हैं।"
+
+#. (itstool) path: page/title
+#: help/C/shortcuts.page:17
+msgid "Keyboard shortcuts"
+msgstr "कीबोर्ड शॉर्टकट"
+
+#. (itstool) path: page/p
+#: help/C/shortcuts.page:19
+msgid "Press <keyseq><key>Ctrl</key><key>?</key></keyseq>, or choose <guiseq><gui>Main Menu</gui><gui>Keyboard Shortcuts</gui></guiseq>, to see them all."
+msgstr "सभी देखने के लिए <keyseq><key>Ctrl</key><key>?</key></keyseq> दबाएँ, या <guiseq><gui>मुख्य मेनू</gui><gui>कीबोर्ड शॉर्टकट</gui></guiseq> चुनें।"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:23
+msgid "<keyseq><key>Ctrl</key><key>N</key></keyseq>"
+msgstr "<keyseq><key>Ctrl</key><key>N</key></keyseq>"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:23
+msgid "New document"
+msgstr "नया दस्तावेज़"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:24
+msgid "<keyseq><key>Ctrl</key><key>O</key></keyseq>"
+msgstr "<keyseq><key>Ctrl</key><key>O</key></keyseq>"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:24
+msgid "Open a document"
+msgstr "दस्तावेज़ खोलें"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:25
+msgid "<keyseq><key>Ctrl</key><key>S</key></keyseq>"
+msgstr "<keyseq><key>Ctrl</key><key>S</key></keyseq>"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:25
+msgid "Save"
+msgstr "सहेजें"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:26
+msgid "<keyseq><key>Ctrl</key><key>Z</key></keyseq>"
+msgstr "<keyseq><key>Ctrl</key><key>Z</key></keyseq>"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:26
+msgid "Undo"
+msgstr "पूर्ववत करें"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:27
+msgid "<keyseq><key>Ctrl</key><key>F</key></keyseq>"
+msgstr "<keyseq><key>Ctrl</key><key>F</key></keyseq>"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:27
+msgid "Find and replace"
+msgstr "खोजें और बदलें"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:28
+msgid "<keyseq><key>Ctrl</key><key>Alt</key><key>I</key></keyseq>"
+msgstr "<keyseq><key>Ctrl</key><key>Alt</key><key>I</key></keyseq>"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:28
+msgid "Show the Inspector"
+msgstr "निरीक्षक दिखाएँ"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:29
+msgid "<key>F9</key>"
+msgstr "<key>F9</key>"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:29
+msgid "Show the sidebar"
+msgstr "साइडबार दिखाएँ"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:30
+msgid "<keyseq><key>Ctrl</key><key>/</key></keyseq>"
+msgstr "<keyseq><key>Ctrl</key><key>/</key></keyseq>"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:30
+msgid "Search the commands"
+msgstr "आदेश खोजें"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:31
+msgid "<key>F1</key>"
+msgstr "<key>F1</key>"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:31
+msgid "This help"
+msgstr "यह सहायता"
+
+#. (itstool) path: info/desc
+#: help/C/tables-charts.page:14
+msgid "Add a table or a chart and format its cells."
+msgstr "तालिका या चार्ट जोड़ें और उसके सेल का प्रारूप तय करें।"
+
+#. (itstool) path: page/title
+#: help/C/tables-charts.page:17
+msgid "Tables and charts"
+msgstr "तालिकाएँ और चार्ट"
+
+#. (itstool) path: page/p
+#: help/C/tables-charts.page:19
+msgid "Press <gui>Table</gui> in the header bar and pick a table. Click a cell to type in it; <key>Tab</key> goes to the next cell. The <gui>Table</gui> and <gui>Cell</gui> tabs of the <gui>Inspector</gui> set the rows, the columns, the borders and the format of the numbers."
+msgstr "हेडर बार में <gui>तालिका</gui> दबाएँ और एक तालिका चुनें। किसी सेल में टाइप करने के लिए उस पर क्लिक करें; <key>Tab</key> अगले सेल पर जाता है। <gui>निरीक्षक</gui> के <gui>तालिका</gui> और <gui>सेल</gui> टैब पंक्तियाँ, कॉलम, बॉर्डर और संख्याओं का प्रारूप सेट करते हैं।"
+
+#. (itstool) path: page/p
+#: help/C/tables-charts.page:25
+msgid "A cell that starts with <key>=</key> holds a formula, which works out its value from other cells."
+msgstr "<key>=</key> से शुरू होने वाले सेल में एक सूत्र होता है, जो दूसरे सेल से उसका मान निकालता है।"
+
+#. (itstool) path: page/p
+#: help/C/tables-charts.page:28
+msgid "Press <gui>Chart</gui> to add a chart; its data are edited in a table of their own, and the <gui>Chart</gui>, <gui>Axis</gui> and <gui>Series</gui> tabs set its look."
+msgstr "चार्ट जोड़ने के लिए <gui>चार्ट</gui> दबाएँ; उसका डेटा उसकी अपनी तालिका में संपादित होता है, और <gui>चार्ट</gui>, <gui>अक्ष</gui> और <gui>शृंखला</gui> टैब उसका रूप सेट करते हैं।"
+
+#. (itstool) path: info/desc
+#: help/C/text-format.page:14
+msgid "Change the font, the style of paragraphs and lists."
+msgstr "फ़ॉन्ट, अनुच्छेदों और सूचियों की शैली बदलें।"
+
+#. (itstool) path: page/title
+#: help/C/text-format.page:17
+msgid "Format text"
+msgstr "टेक्स्ट का प्रारूप"
+
+#. (itstool) path: page/p
+#: help/C/text-format.page:19
+msgid "Select the text and use the <gui>Style</gui> tab of the <gui>Inspector</gui>, which <keyseq><key>Ctrl</key><key>Alt</key><key>I</key></keyseq> shows and hides. It has the paragraph style, the font, its size and color, the alignment, the spacing and the lists."
+msgstr "टेक्स्ट चुनें और <gui>निरीक्षक</gui> के <gui>शैली</gui> टैब का उपयोग करें, जिसे <keyseq><key>Ctrl</key><key>Alt</key><key>I</key></keyseq> दिखाता और छिपाता है। उसमें अनुच्छेद शैली, फ़ॉन्ट, उसका आकार और रंग, संरेखण, अंतराल और सूचियाँ हैं।"
+
+#. (itstool) path: page/p
+#: help/C/text-format.page:24
+msgid "<keyseq><key>Ctrl</key><key>B</key></keyseq>, <keyseq><key>Ctrl</key><key>I</key></keyseq> and <keyseq><key>Ctrl</key><key>U</key></keyseq> make the selection bold, italic or underlined."
+msgstr "<keyseq><key>Ctrl</key><key>B</key></keyseq>, <keyseq><key>Ctrl</key><key>I</key></keyseq> और <keyseq><key>Ctrl</key><key>U</key></keyseq> चयन को बोल्ड, इटैलिक या रेखांकित बनाते हैं।"
+
+#. (itstool) path: section/title
+#: help/C/text-format.page:30
+msgid "Paragraph and character styles"
+msgstr "अनुच्छेद और वर्ण शैलियाँ"
+
+#. (itstool) path: section/p
+#: help/C/text-format.page:31
+msgid "A style gives the same look to every paragraph that has it. Choose one from the paragraph style at the top of the <gui>Style</gui> tab, or show the styles in the sidebar with <keyseq><key>Ctrl</key><key>Shift</key><key>T</key></keyseq>. When you change a paragraph that has a style, the style shows the change, which you can apply to the style so that all its paragraphs follow."
+msgstr "एक शैली हर उस अनुच्छेद को, जिसमें वह है, एक जैसा रूप देती है। <gui>शैली</gui> टैब के ऊपर अनुच्छेद शैली से एक चुनें, या <keyseq><key>Ctrl</key><key>Shift</key><key>T</key></keyseq> से साइडबार में शैलियाँ दिखाएँ। जब आप किसी शैली वाले अनुच्छेद को बदलते हैं, तो शैली वह परिवर्तन दिखाती है, जिसे आप शैली पर लागू कर सकते हैं ताकि उसके सभी अनुच्छेद उसका पालन करें।"
+
+#. (itstool) path: section/p
+#: help/C/text-format.page:37
+msgid "To give the look of one paragraph to another, copy its style with <keyseq><key>Ctrl</key><key>Alt</key><key>C</key></keyseq> and paste it with <keyseq><key>Ctrl</key><key>Alt</key><key>V</key></keyseq>."
+msgstr "एक अनुच्छेद का रूप दूसरे को देने के लिए, उसकी शैली <keyseq><key>Ctrl</key><key>Alt</key><key>C</key></keyseq> से कॉपी करें और <keyseq><key>Ctrl</key><key>Alt</key><key>V</key></keyseq> से चिपकाएँ।"
+
+#. (itstool) path: section/title
+#: help/C/text-format.page:43
+msgid "Lists"
+msgstr "सूचियाँ"
+
+#. (itstool) path: section/p
+#: help/C/text-format.page:44
+msgid "Choose a list style under <gui>List</gui> in the <gui>Style</gui> tab. <key>Tab</key> and <keyseq><key>Shift</key><key>Tab</key></keyseq> at the start of an item move it a level in or out."
+msgstr "<gui>शैली</gui> टैब में <gui>सूची</gui> के अंतर्गत एक सूची शैली चुनें। किसी आइटम की शुरुआत में <key>Tab</key> और <keyseq><key>Shift</key><key>Tab</key></keyseq> उसे एक स्तर अंदर या बाहर ले जाते हैं।"
+
+#. (itstool) path: info/desc
+#: help/C/text-languages.page:14
+msgid "Text from right to left, vertical text, phonetic guides and emphasis marks."
+msgstr "दाएँ से बाएँ टेक्स्ट, ऊर्ध्वाधर टेक्स्ट, उच्चारण मार्गदर्शक और ज़ोर चिह्न।"
+
+#. (itstool) path: page/title
+#: help/C/text-languages.page:17
+msgid "Write in other languages"
+msgstr "अन्य भाषाओं में लिखें"
+
+#. (itstool) path: page/p
+#: help/C/text-languages.page:19
+msgid "The language and region of a document set how dates, times and numbers are written. Choose them in <guiseq><gui>Main Menu</gui><gui>Language and Region…</gui></guiseq>."
+msgstr "किसी दस्तावेज़ की भाषा और क्षेत्र तय करते हैं कि तिथियाँ, समय और संख्याएँ कैसे लिखी जाती हैं। उन्हें <guiseq><gui>मुख्य मेनू</gui><gui>भाषा और क्षेत्र…</gui></guiseq> में चुनें।"
+
+#. (itstool) path: section/title
+#: help/C/text-languages.page:24
+msgid "Right to left"
+msgstr "दाएँ से बाएँ"
+
+#. (itstool) path: section/p
+#: help/C/text-languages.page:25
+msgid "For Arabic, Hebrew and other languages written from right to left, select the paragraphs and press the <gui>Right to Left</gui> button beside the alignments in the <gui>Style</gui> tab. Lists take their labels on the right. For a table whose first column is on the right, select the table and turn on <gui>Right to Left</gui> in the <gui>Table</gui> tab."
+msgstr "अरबी, हिब्रू और दाएँ से बाएँ लिखी जाने वाली अन्य भाषाओं के लिए, अनुच्छेद चुनें और <gui>शैली</gui> टैब में संरेखणों के पास <gui>दाएँ से बाएँ</gui> बटन दबाएँ। सूचियों के लेबल दाईं ओर आते हैं। ऐसी तालिका के लिए जिसका पहला कॉलम दाईं ओर हो, तालिका चुनें और <gui>तालिका</gui> टैब में <gui>दाएँ से बाएँ</gui> चालू करें।"
+
+#. (itstool) path: section/title
+#: help/C/text-languages.page:34
+msgid "Vertical text"
+msgstr "ऊर्ध्वाधर टेक्स्ट"
+
+#. (itstool) path: section/p
+#: help/C/text-languages.page:35
+msgid "For Chinese, Japanese and Korean written in columns, turn on <gui>Vertical Text</gui> in the <gui>Document</gui> tab of the <gui>Inspector</gui>. Lines then run from top to bottom and from the right of the page to the left."
+msgstr "कॉलम में लिखी जाने वाली चीनी, जापानी और कोरियाई के लिए, <gui>निरीक्षक</gui> के <gui>दस्तावेज़</gui> टैब में <gui>ऊर्ध्वाधर टेक्स्ट</gui> चालू करें। तब पंक्तियाँ ऊपर से नीचे और पृष्ठ के दाएँ से बाएँ चलती हैं।"
+
+#. (itstool) path: section/title
+#: help/C/text-languages.page:42
+msgid "Phonetic guides and emphasis marks"
+msgstr "उच्चारण मार्गदर्शक और ज़ोर चिह्न"
+
+#. (itstool) path: section/p
+#: help/C/text-languages.page:43
+msgid "To show how a word reads above it, select it, press <keyseq><key>Ctrl</key><key>/</key></keyseq> to search the commands, and choose <gui>Phonetic Guide Text…</gui>. Type the reading."
+msgstr "किसी शब्द के ऊपर यह दिखाने के लिए कि वह कैसे पढ़ा जाता है, उसे चुनें, आदेश खोजने के लिए <keyseq><key>Ctrl</key><key>/</key></keyseq> दबाएँ, और <gui>उच्चारण मार्गदर्शक टेक्स्ट…</gui> चुनें। उच्चारण लिखें।"
+
+#. (itstool) path: section/p
+#: help/C/text-languages.page:46
+msgid "<gui>Emphasis Marks</gui>, in the <gui>Style</gui> tab, puts a dot, a sesame or a circle by each character of the selection."
+msgstr "<gui>शैली</gui> टैब में <gui>ज़ोर चिह्न</gui> चयन के हर वर्ण के पास एक बिंदु, एक तिल या एक वृत्त लगाता है।"
+
+#. (itstool) path: p/link
+#: help/C/legal.xml:8
+msgid "GNU General Public License"
+msgstr "GNU General Public License"
+
+#. (itstool) path: license/p
+#: help/C/legal.xml:6
+msgid "This guide is free software: you can redistribute it and modify it under the terms of the <_:link-1/>, version 3 or any later version, as Desk itself."
+msgstr "यह मार्गदर्शिका मुक्त सॉफ़्टवेयर है: आप इसे <_:link-1/> की शर्तों के अंतर्गत, संस्करण 3 या किसी बाद के संस्करण में, Desk की तरह ही, फिर से वितरित और संशोधित कर सकते हैं।"

@@ -10,6 +10,7 @@
   <summary xml:lang="de">Dokumente schreiben und gestalten</summary>
   <summary xml:lang="es">Escriba y diseñe documentos</summary>
   <summary xml:lang="fr">Écrivez et mettez en page des documents</summary>
+  <summary xml:lang="hi">दस्तावेज़ लिखें और उनका लेआउट बनाएँ</summary>
   <summary xml:lang="id">Tulis dan tata letak dokumen</summary>
   <summary xml:lang="pt">Escreva e pagine documentos</summary>
   <summary xml:lang="pt-BR">Escreva e diagrame documentos</summary>
@@ -42,6 +43,13 @@
       avec GNOME. Il fait du traitement de texte et de la mise en page dans
       une seule application, enregistre du texte OpenDocument et ouvre les
       documents de Pages ’09.
+    </p>
+    <p xml:lang="hi">
+      Desk Writer, Desk का वर्ड प्रोसेसर है, जो सरल और केंद्रित
+      अनुप्रयोगों का एक ऑफ़िस सूट है, जिन्हें एक साथ और GNOME के साथ
+      काम करने के लिए बनाया गया है। Desk Writer शब्द संसाधन और पृष्ठ
+      लेआउट को एक ही अनुप्रयोग में करता है, OpenDocument टेक्स्ट सहेजता
+      है, और Pages ’09 दस्तावेज़ खोलता है।
     </p>
     <p xml:lang="id">
       Desk Writer adalah pengolah kata dari Desk, paket perkantoran berisi
@@ -101,6 +109,14 @@
       commentaires et le suivi des modifications, les modèles, les fichiers
       Word et l’impression sont encore à venir.
     </p>
+    <p xml:lang="hi">
+      Desk Writer पर काम चल रहा है। टेक्स्ट, शैलियाँ, सूचियाँ, खंड, नोट,
+      विषय-सूची, चित्र, आकृतियाँ, टेक्स्ट बॉक्स, मीडिया, तालिकाएँ और चार्ट
+      पूरे हो चुके हैं, एक विंडो में जिसके टैब में दस्तावेज़ हैं, बगल में
+      प्रारूप फलक है, और संस्करणों के साथ स्वचालित सहेजना है। टिप्पणियाँ
+      और परिवर्तन ट्रैकिंग, टेम्पलेट, Word फ़ाइलें और प्रिंटिंग अभी आने
+      वाले हैं।
+    </p>
     <p xml:lang="id">
       Desk Writer sedang dikembangkan. Teks, gaya, daftar, bagian, catatan,
       daftar isi, gambar, bentuk, kotak teks, media, tabel, dan bagan sudah
@@ -139,6 +155,7 @@
       <caption xml:lang="de">Ein Bericht mit dem Bereich „Format“ daneben</caption>
       <caption xml:lang="es">Un informe con el panel Formato al lado</caption>
       <caption xml:lang="fr">Un rapport avec le panneau Format à côté</caption>
+      <caption xml:lang="hi">बगल में प्रारूप फलक के साथ एक रिपोर्ट</caption>
       <caption xml:lang="id">Laporan dengan panel Format di sampingnya</caption>
       <caption xml:lang="pt">Um relatório com o painel Formato ao lado</caption>
       <caption xml:lang="pt-BR">Um relatório com o painel Formatar ao lado</caption>
@@ -150,6 +167,7 @@
       <caption xml:lang="de">Das Menü der Schriften, aus der Zeile „Familie“ geöffnet</caption>
       <caption xml:lang="es">El menú emergente de tipos de letra, abierto desde la fila Familia</caption>
       <caption xml:lang="fr">Le menu des polices, ouvert depuis la ligne Famille</caption>
+      <caption xml:lang="hi">फ़ॉन्ट मेनू, परिवार पंक्ति से खोला गया</caption>
       <caption xml:lang="id">Menu fon, dibuka dari baris Keluarga</caption>
       <caption xml:lang="pt">O menu de fontes, aberto a partir da linha Família</caption>
       <caption xml:lang="pt-BR">O popover de Fontes, aberto pela linha Família</caption>
@@ -161,6 +179,7 @@
       <caption xml:lang="de">Suchen, in der Titelleiste</caption>
       <caption xml:lang="es">Buscar, en la barra de título</caption>
       <caption xml:lang="fr">Rechercher, dans la barre de titre</caption>
+      <caption xml:lang="hi">खोज, शीर्षक पट्टी में</caption>
       <caption xml:lang="id">Cari, di bilah judul</caption>
       <caption xml:lang="pt">Procurar, na barra de título</caption>
       <caption xml:lang="pt-BR">Buscar, na barra de título</caption>
@@ -172,6 +191,7 @@
       <caption xml:lang="de">Dasselbe Fenster im dunklen Stil</caption>
       <caption xml:lang="es">La misma ventana en el estilo oscuro</caption>
       <caption xml:lang="fr">La même fenêtre dans le style sombre</caption>
+      <caption xml:lang="hi">वही विंडो गहरी शैली में</caption>
       <caption xml:lang="id">Jendela yang sama dalam gaya gelap</caption>
       <caption xml:lang="pt">A mesma janela no estilo escuro</caption>
       <caption xml:lang="pt-BR">A mesma janela no estilo escuro</caption>
