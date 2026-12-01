@@ -7,6 +7,7 @@
   <project_license>GPL-3.0-or-later</project_license>
   <name>Desk Writer</name>
   <summary>Write and lay out documents</summary>
+  <summary xml:lang="es">Escriba y diseñe documentos</summary>
   <summary xml:lang="pt-BR">Escreva e diagrame documentos</summary>
   <developer id="br.com.brahm">
     <name>Desk contributors</name>
@@ -17,6 +18,12 @@
       focused apps designed to work together and with GNOME. It does word
       processing and page layout in one app, saves OpenDocument text, and
       opens the documents of Pages ’09.
+    </p>
+    <p xml:lang="es">
+      Desk Writer es el procesador de textos de Desk, un paquete ofimático de
+      aplicaciones sencillas y centradas, pensadas para funcionar juntas y con
+      GNOME. Hace procesamiento de textos y diseño de página en una sola
+      aplicación, guarda texto OpenDocument y abre los documentos de Pages ’09.
     </p>
     <p xml:lang="pt-BR">
       O Desk Writer é o processador de texto do Desk, uma suíte de escritório
@@ -31,6 +38,15 @@
       beside them, and automatic saving with versions. Comments and change
       tracking, templates, Word files and printing are still to come.
     </p>
+    <p xml:lang="es">
+      Desk Writer está en desarrollo. El texto, los estilos, las listas, las
+      secciones, las notas, los índices, las imágenes, las formas, los cuadros
+      de texto, el contenido multimedia, las tablas y los gráficos están
+      hechos, en una ventana con los documentos en pestañas, el panel Formato
+      al lado y guardado automático con versiones. Los comentarios y el
+      registro de cambios, las plantillas, los archivos de Word y la
+      impresión están por llegar.
+    </p>
     <p xml:lang="pt-BR">
       O Desk Writer está em desenvolvimento. Texto, estilos, listas, seções,
       notas, sumários, imagens, formas, caixas de texto, mídia, tabelas e
@@ -43,21 +59,25 @@
   <screenshots>
     <screenshot type="default">
       <caption>A report with the Format pane beside it</caption>
+      <caption xml:lang="es">Un informe con el panel Formato al lado</caption>
       <caption xml:lang="pt-BR">Um relatório com o painel Formatar ao lado</caption>
       <image>https://raw.githubusercontent.com/brahm/desk/main/data/screenshots/writer-window.png</image>
     </screenshot>
     <screenshot>
       <caption>The Fonts popover, from the Family row</caption>
+      <caption xml:lang="es">El menú emergente de tipos de letra, abierto desde la fila Familia</caption>
       <caption xml:lang="pt-BR">O popover de Fontes, aberto pela linha Família</caption>
       <image>https://raw.githubusercontent.com/brahm/desk/main/data/screenshots/writer-fonts.png</image>
     </screenshot>
     <screenshot>
       <caption>Find, in the header bar</caption>
+      <caption xml:lang="es">Buscar, en la barra de título</caption>
       <caption xml:lang="pt-BR">Buscar, na barra de título</caption>
       <image>https://raw.githubusercontent.com/brahm/desk/main/data/screenshots/writer-find.png</image>
     </screenshot>
     <screenshot>
       <caption>The same window in the dark style</caption>
+      <caption xml:lang="es">La misma ventana en el estilo oscuro</caption>
       <caption xml:lang="pt-BR">A mesma janela no estilo escuro</caption>
       <image>https://raw.githubusercontent.com/brahm/desk/main/data/screenshots/writer-dark.png</image>
     </screenshot>

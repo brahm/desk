@@ -4188,6 +4188,11 @@ paragraph, and objects on a second page.
   U3D files and pictures beside the model, within the limits. Moved to
   X1: texture layers after the first (B-101), bone motions (B-102) and
   the filters and name policy of file references (B-103).
+- *Translations, one language at a time (step 8b):* the owner chose to
+  have the 38 languages translated here, one per pull request, rather
+  than by agents in parallel. Spanish comes first: the interface, the
+  guide, the desktop file and the AppStream metadata, each catalog asking
+  native speakers to review it (D-034).
 
 ## Decisions, with their reasons and consequences
 

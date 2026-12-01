@@ -100,3 +100,15 @@ language of `po/LINGUAS`. The guide of Desk Writer, in Mallard in
 extracts its strings with `itstool` into `help/desk-help.pot` and merges
 them into `help/<code>/<code>.po`. The labels of the interface that the
 guide names, in `<gui>`, take the words of the interface catalog.
+
+## Translations to review
+
+Following D-034, Claude translates the interface and the guide into
+each language above, one language at a time, and each catalog asks
+native speakers, in its header, to review it. A language leaves this
+list once a native speaker has read it through.
+
+| Code | Language | Interface | Guide | Reviewed |
+|---|---|---|---|---|
+| `pt_BR` | Portuguese (Brazil) | yes | yes | by the owner |
+| `es` | Spanish | yes | yes | not yet |
