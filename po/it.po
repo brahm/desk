@@ -1524,11 +1524,11 @@ msgstr "_Caratteri"
 
 #: crates/desk-ui/src/document_controls.rs:65
 msgid "Characters _Without Spaces"
-msgstr "_Caratteri senza spazi"
+msgstr "Caratteri senza _spazi"
 
 #: crates/desk-ui/src/document_controls.rs:66
 msgid "_Paragraphs"
-msgstr "_Paragrafi"
+msgstr "Pa_ragrafi"
 
 #: crates/desk-ui/src/document_controls.rs:67
 msgid "Pa_ges"
@@ -1773,7 +1773,7 @@ msgstr "_Matita"
 
 #: crates/desk-ui/src/drawing_bar.rs:37
 msgid "C_rayon"
-msgstr "_Pastello"
+msgstr "Pas_tello"
 
 #: crates/desk-ui/src/drawing_bar.rs:38
 msgid "_Fill"
@@ -2777,11 +2777,11 @@ msgstr "Avanzate"
 
 #: crates/desk-ui/src/find.rs:253
 msgid "Replace _All"
-msgstr "_Sostituisci tutto"
+msgstr "Sostituisci _tutto"
 
 #: crates/desk-ui/src/find.rs:255
 msgid "Replace & _Find"
-msgstr "_Sostituisci e trova"
+msgstr "Sostituisci e tr_ova"
 
 #: crates/desk-ui/src/find.rs:258 crates/desk-ui/src/find.rs:260
 msgid "Previous"
@@ -4202,7 +4202,7 @@ msgstr[1] "{app} si è chiuso inaspettatamente. Le modifiche a questi documenti 
 #: crates/desk-ui/src/lib.rs:979 crates/desk-ui/src/window.rs:3797
 #: crates/desk-ui/src/window.rs:3844
 msgid "_Discard"
-msgstr "_Scarta"
+msgstr "S_carta"
 
 #: crates/desk-ui/src/lib.rs:980
 msgid "_Recover"
@@ -4897,7 +4897,7 @@ msgstr "_Definisci come stile predefinito"
 #: crates/desk-ui/src/object_styles_pane.rs:93
 #: crates/desk-ui/src/styles_drawer.rs:1125
 msgid "_Rename Style…"
-msgstr "_Rinomina stile…"
+msgstr "Rino_mina stile…"
 
 #: crates/desk-ui/src/object_styles_pane.rs:94
 msgid "De_lete Style"
@@ -7085,7 +7085,7 @@ msgstr "_Seleziona tutti gli usi"
 
 #: crates/desk-ui/src/styles_drawer.rs:1103
 msgid "Re_place All Uses…"
-msgstr "_Sostituisci tutti gli usi…"
+msgstr "Sos_tituisci tutti gli usi…"
 
 #: crates/desk-ui/src/styles_drawer.rs:1119
 msgid "_Following Paragraph Style…"
@@ -7449,7 +7449,7 @@ msgstr "_Minimo"
 
 #: crates/desk-ui/src/tables/bars.rs:261
 msgid "Ma_ximum"
-msgstr "_Massimo"
+msgstr "Mass_imo"
 
 #: crates/desk-ui/src/tables/bars.rs:262
 msgid "_Count"
@@ -9412,7 +9412,7 @@ msgstr "_Revisioni"
 
 #: crates/desk-ui/src/window/header.rs:323
 msgid "Markup _Without Deletions"
-msgstr "_Revisioni senza eliminazioni"
+msgstr "Revisioni senza e_liminazioni"
 
 #: crates/desk-ui/src/window/header.rs:324
 msgid "_Final"
@@ -9475,7 +9475,7 @@ msgstr "_Più grande"
 
 #: crates/desk-ui/src/window/header.rs:375
 msgid "_Smaller"
-msgstr "_Più piccolo"
+msgstr "Più pi_ccolo"
 
 #: crates/desk-ui/src/window/header.rs:376
 msgid "Te_xt Size"
@@ -9832,7 +9832,7 @@ msgstr "_Diapositiva vuota"
 
 #: crates/desk-ui/src/window/slides.rs:211
 msgid "Play from _Start"
-msgstr "_Riproduci dall'inizio"
+msgstr "Riproduci dall'i_nizio"
 
 #: crates/desk-ui/src/window/slides.rs:213
 msgid "Play from _This Slide"
@@ -9844,7 +9844,7 @@ msgstr "P_rova la presentazione"
 
 #: crates/desk-ui/src/window/slides.rs:219
 msgid "Re_cord Slideshow…"
-msgstr "_Registra la presentazione…"
+msgstr "Re_gistra la presentazione…"
 
 #: crates/desk-ui/src/window/slides.rs:223
 msgid "_Presenter Display"
@@ -9852,7 +9852,7 @@ msgstr "_Schermo del relatore"
 
 #: crates/desk-ui/src/window/slides.rs:226
 msgid "Play in a _Window"
-msgstr "_Riproduci in una finestra"
+msgstr "Riproduci in una _finestra"
 
 #: crates/desk-ui/src/window/slides.rs:239
 msgid "Slideshow Options"
