@@ -313,21 +313,18 @@ const RECENT: usize = 10;
 
 /// Puts in `menu` the recent documents of the kinds the app opens: Word
 /// documents and Pages templates too in Desk Writer, by the extensions of
-/// its Open dialog, or OpenDocument text by its type. Only local files
-/// are listed, as only they open, and no text file, as a name such as
-/// `deploy.env.template` is not a Pages template.
+/// its Open dialog. Only local files are listed, as only they open, and no
+/// text file, as a name such as `deploy.env.template` is not a Pages
+/// template.
 pub(super) fn fill_recent(menu: &gio::Menu, filters: Filters) {
     menu.remove_all();
     let mut items: Vec<_> = gtk::RecentManager::default()
         .items()
         .into_iter()
         .filter(|item| {
-            let mime = item.mime_type();
-            item.is_local()
-                && item.exists()
-                && !mime.starts_with("text/")
-                && (opened(&item.uri(), filters)
-                    || mime.starts_with("application/vnd.oasis.opendocument.text"))
+            // The file is looked for last, for the few items left: GTK
+            // finds only local files.
+            !item.mime_type().starts_with("text/") && opened(&item.uri(), filters) && item.exists()
         })
         .collect();
     items.sort_by_key(|item| std::cmp::Reverse(item.modified().to_unix()));
@@ -628,7 +625,7 @@ mod tests {
     use super::*;
 
     #[test]
-    fn doc_03_open_recent_is_found_to_be_made_again() {
+    fn doc_03_the_main_menu_has_open_recent_to_fill_again() {
         // Open Recent reads the recent files of GTK, which needs a display.
         let found = crate::with_gtk(|| {
             const OPENS: Filters = &[("Word Documents", &["docx"])];
