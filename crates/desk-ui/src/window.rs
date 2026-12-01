@@ -5971,8 +5971,27 @@ fn fill_guesses(menu: &gio::Menu, found: Option<(crate::spelling::Mistake, Strin
         menu.append_item(&item);
     }
     if let MistakeKind::Spelling { .. } = mistake.kind {
-        menu.append(Some(&tr("_Ignore Spelling")), Some("win.ignore-spelling"));
-        menu.append(Some(&tr("_Learn Spelling")), Some("win.learn-spelling"));
+        for (label, action) in spelling_items() {
+            menu.append(Some(&label), Some(action));
+        }
+    }
+}
+
+/// The items of the context menu for a misspelled word, after its
+/// guesses.
+fn spelling_items() -> [(String, &'static str); 2] {
+    [
+        (tr("_Ignore Spelling"), "win.ignore-spelling"),
+        (tr("_Learn Spelling"), "win.learn-spelling"),
+    ]
+}
+
+/// The item of the context menu that hyphenates a word never, or again.
+fn hyphenation_item(never: bool) -> (String, &'static str) {
+    if never {
+        (tr("Never _Hyphenate"), "win.never-hyphenate")
+    } else {
+        (tr("Allow _Hyphenation"), "win.allow-hyphenation")
     }
 }
 
@@ -5989,11 +6008,7 @@ fn fill_hyphenation(menu: &gio::Menu, editor: Option<&TextEditor>) {
     if !settings.hyphenation {
         return;
     }
-    let (label, action) = if settings.may_hyphenate(&word) {
-        (tr("Never _Hyphenate"), "win.never-hyphenate")
-    } else {
-        (tr("Allow _Hyphenation"), "win.allow-hyphenation")
-    };
+    let (label, action) = hyphenation_item(settings.may_hyphenate(&word));
     let item = gio::MenuItem::new(Some(&label), None);
     item.set_action_and_target_value(Some(action), Some(&word.to_variant()));
     menu.append_item(&item);

@@ -1619,7 +1619,7 @@ msgstr "Стиль абзаца"
 
 #: crates/desk-ui/src/document_controls.rs:148
 msgid "_Next Slide"
-msgstr "_Следующий слайд"
+msgstr "След_ующий слайд"
 
 #: crates/desk-ui/src/document_controls.rs:148
 msgid "_Previous Slide"
@@ -1639,7 +1639,7 @@ msgstr "_Следующий раздел"
 
 #: crates/desk-ui/src/document_controls.rs:162
 msgid "_Previous Section"
-msgstr "_Предыдущий раздел"
+msgstr "Пре_дыдущий раздел"
 
 #: crates/desk-ui/src/document_controls.rs:163
 msgid "_Next Note"
@@ -1663,7 +1663,7 @@ msgstr "_Следующая ссылка"
 
 #: crates/desk-ui/src/document_controls.rs:165
 msgid "_Previous Link"
-msgstr "_Предыдущая ссылка"
+msgstr "Пред_ыдущая ссылка"
 
 #: crates/desk-ui/src/document_controls.rs:166
 msgid "_Next Bookmark"
@@ -1671,15 +1671,15 @@ msgstr "_Следующая закладка"
 
 #: crates/desk-ui/src/document_controls.rs:166
 msgid "_Previous Bookmark"
-msgstr "_Предыдущая закладка"
+msgstr "Пре_дыдущая закладка"
 
 #: crates/desk-ui/src/document_controls.rs:168
 msgid "_Previous Paragraph of the Style"
-msgstr "Пред_ыдущий абзац этого стиля"
+msgstr "Пре_дыдущий абзац этого стиля"
 
 #: crates/desk-ui/src/document_controls.rs:169
 msgid "_Next Paragraph of the Style"
-msgstr "Сл_едующий абзац этого стиля"
+msgstr "_Следующий абзац этого стиля"
 
 #: crates/desk-ui/src/document_controls.rs:188
 msgid "_First Slide"
@@ -7776,7 +7776,7 @@ msgstr "Полный эк_ран"
 #: crates/desk-ui/src/window/header.rs:379
 #: crates/desk-ui/src/window/slides.rs:267
 msgid "_Zoom"
-msgstr "_Масштаб"
+msgstr "Масшта_б"
 
 #: crates/desk-ui/src/tables/header.rs:208
 #: crates/desk-ui/src/tables/header.rs:247
@@ -8922,7 +8922,7 @@ msgstr "Не больше, чем они показаны на странице"
 
 #: crates/desk-ui/src/window.rs:2120
 msgid "Remove _Trimmed Portions of Movies and Audio"
-msgstr "Удалить обрезанные части _видео и звука"
+msgstr "Удалить обрезанные _части видео и звука"
 
 #: crates/desk-ui/src/window.rs:2126
 msgid "HD 1080p"
@@ -9574,7 +9574,7 @@ msgstr "Оглавле_ние"
 
 #: crates/desk-ui/src/window/header.rs:341
 msgid "_Styles"
-msgstr "_Стили"
+msgstr "С_тили"
 
 #: crates/desk-ui/src/window/header.rs:346
 #: crates/desk-ui/src/window/slides.rs:260
@@ -9593,7 +9593,7 @@ msgstr "Изменить _шаблоны страниц"
 #: crates/desk-ui/src/window/header.rs:355
 #: crates/desk-ui/src/window/slides.rs:263
 msgid "Document _Warnings"
-msgstr "_Предупреждения документа"
+msgstr "Предупре_ждения документа"
 
 #: crates/desk-ui/src/window/header.rs:364
 msgid "_Author Color"
@@ -9625,7 +9625,7 @@ msgstr "Ме_льче"
 
 #: crates/desk-ui/src/window/header.rs:376
 msgid "Te_xt Size"
-msgstr "Размер _текста"
+msgstr "Раз_мер текста"
 
 #: crates/desk-ui/src/window/header.rs:397
 msgid "Pink"
@@ -9887,7 +9887,7 @@ msgstr "Заострить _контур"
 
 #: crates/desk-ui/src/window/objects.rs:591
 msgid "_Reset Text and Object Handles"
-msgstr "С_бросить маркеры текста и объекта"
+msgstr "Сбросить мар_керы текста и объекта"
 
 #: crates/desk-ui/src/window/objects.rs:602
 msgid "Mask with S_hape"
@@ -10015,11 +10015,11 @@ msgstr "_Навигатор"
 
 #: crates/desk-ui/src/window/slides.rs:251
 msgid "_Outline"
-msgstr "Стр_уктура"
+msgstr "_Структура"
 
 #: crates/desk-ui/src/window/slides.rs:252
 msgid "_Master Slides"
-msgstr "М_астер-слайды"
+msgstr "_Мастер-слайды"
 
 #: crates/desk-ui/src/window/slides.rs:257
 msgid "Light _Table"

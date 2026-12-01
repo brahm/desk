@@ -114,16 +114,17 @@ fn menus() -> Vec<(String, gio::MenuModel)> {
     let mut add = |name: &str, menu: gio::Menu| out.push((name.to_owned(), menu.upcast()));
     for slides in [false, true] {
         let app = if slides { "Slides" } else { "Writer" };
-        let steps = gio::Menu::new();
-        let navigation = crate::document_controls::navigation_menu(slides, &steps);
-        // The previous and the next place, for each kind of place.
+        // The previous and the next place, for each kind of place: a menu
+        // of its own for each, as the levels are read after.
         let kinds: Vec<_> = if slides {
             vec![crate::editing::Navigate::Page]
         } else {
             crate::editing::Navigate::ALL.to_vec()
         };
         for kind in kinds {
+            let steps = gio::Menu::new();
             crate::document_controls::fill_steps(&steps, slides, kind);
+            let navigation = crate::document_controls::navigation_menu(slides, &steps);
             let view = if slides {
                 slides::view_menu(&navigation)
             } else {
@@ -302,6 +303,9 @@ fn functions(text: &str) -> Vec<(String, &str)> {
             .or_else(|| trimmed.strip_prefix("pub(super) "))
             .or_else(|| trimmed.strip_prefix("pub "))
             .unwrap_or(trimmed);
+        let rest = ["const ", "async ", "unsafe "]
+            .iter()
+            .fold(rest, |r, p| r.strip_prefix(p).unwrap_or(r));
         if let Some(rest) = rest.strip_prefix("fn ") {
             let name: String = rest
                 .chars()
@@ -404,6 +408,26 @@ fn gnm_09_items_shown_together_have_keys_of_their_own() {
     }
 }
 
+#[test]
+fn gnm_09_labels_of_dialogs_and_panes_have_keys_of_their_own() {
+    let mut failures = Vec::new();
+    for language in languages() {
+        for (place, group) in &by_function() {
+            let translated: Vec<String> =
+                in_language(Some(language), || group.iter().map(|m| tr(m)).collect());
+            for pair in shared(group, &translated) {
+                failures.push(format!("{language}: {place}: {pair}"));
+            }
+        }
+    }
+    assert!(
+        failures.is_empty(),
+        "{} keys shared:\n{}",
+        failures.len(),
+        failures.join("\n")
+    );
+}
+
 fn items_have_keys_of_their_own() {
     let english: Vec<(String, Vec<Vec<String>>)> = in_language(None, || {
         menus()
@@ -436,13 +460,6 @@ fn items_have_keys_of_their_own() {
                 for pair in shared(a, b) {
                     failures.push(format!("{language}: {name}: {pair}"));
                 }
-            }
-        }
-        for (place, group) in &functions {
-            let translated: Vec<String> =
-                in_language(Some(language), || group.iter().map(|m| tr(m)).collect());
-            for pair in shared(group, &translated) {
-                failures.push(format!("{language}: {place}: {pair}"));
             }
         }
     }
