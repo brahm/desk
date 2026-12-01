@@ -6382,7 +6382,7 @@ msgstr "Kategorien"
 #: crates/desk-ui/src/shape_popover.rs:103
 #: crates/desk-ui/src/window/header.rs:535
 msgid "Pe_n"
-msgstr "_Stift"
+msgstr "Sti_ft"
 
 #: crates/desk-ui/src/shape_popover.rs:104
 #: crates/desk-ui/src/window/header.rs:432
@@ -6394,7 +6394,7 @@ msgstr "_Zeichnung"
 #: crates/desk-ui/src/shape_popover.rs:105
 #: crates/desk-ui/src/window/header.rs:537
 msgid "Connection L_ine"
-msgstr "_Verbindungslinie"
+msgstr "V_erbindungslinie"
 
 #: crates/desk-ui/src/shape_popover.rs:266
 msgid "Save a shape here with Arrange > Shape > Save to My Shapes"
@@ -7600,7 +7600,7 @@ msgstr "Rück_gängig"
 
 #: crates/desk-ui/src/tables/header.rs:153 crates/desk-ui/src/undo_names.rs:224
 msgid "_Redo"
-msgstr "_Wiederholen"
+msgstr "Wieder_holen"
 
 #: crates/desk-ui/src/tables/header.rs:154 crates/desk-ui/src/window.rs:3250
 #: crates/desk-ui/src/window.rs:5718 crates/desk-ui/src/window.rs:6213
@@ -8140,7 +8140,7 @@ msgstr "_Duplizieren"
 #: crates/desk-ui/src/thumbnails.rs:495 crates/desk-ui/src/window.rs:5717
 #: crates/desk-ui/src/window.rs:6212
 msgid "Select _All"
-msgstr "_Alles auswählen"
+msgstr "Alles ausw_ählen"
 
 #: crates/desk-ui/src/undo_names.rs:15
 msgid "Add Linked Text Box"
@@ -8937,7 +8937,7 @@ msgstr "_Zeichenstil kopieren"
 
 #: crates/desk-ui/src/window.rs:5744 crates/desk-ui/src/window.rs:6185
 msgid "Paste Sty_le"
-msgstr "St_il einsetzen"
+msgstr "Stil ei_nsetzen"
 
 #: crates/desk-ui/src/window.rs:5747
 msgid "_Writing Tools"
@@ -8949,7 +8949,7 @@ msgstr "Transfor_mationen"
 
 #: crates/desk-ui/src/window.rs:5749
 msgid "Su_bstitutions"
-msgstr "Ersetzun_gen"
+msgstr "Erse_tzungen"
 
 #: crates/desk-ui/src/window.rs:5750 crates/desk-ui/src/window/header.rs:344
 #: crates/desk-ui/src/window/slides.rs:255
@@ -8974,7 +8974,7 @@ msgstr "Rechtschreibung _ignorieren"
 
 #: crates/desk-ui/src/window.rs:5944
 msgid "_Learn Spelling"
-msgstr "Rechtschreibung _lernen"
+msgstr "Re_chtschreibung lernen"
 
 #: crates/desk-ui/src/window.rs:5962
 msgid "Never _Hyphenate"
@@ -9002,7 +9002,7 @@ msgstr "Verzeichnisp_fad anzeigen"
 
 #: crates/desk-ui/src/window.rs:6051
 msgid "Always Show File_name Extension"
-msgstr "Datei_namenserweiterung immer anzeigen"
+msgstr "Dateinamenserweiterung immer _anzeigen"
 
 #: crates/desk-ui/src/window.rs:6068
 msgid "Change _Field"
@@ -9010,7 +9010,7 @@ msgstr "_Feld ändern"
 
 #: crates/desk-ui/src/window.rs:6070
 msgid "Use as _Sender Field"
-msgstr "Als Abse_nderfeld verwenden"
+msgstr "_Als Absenderfeld verwenden"
 
 #: crates/desk-ui/src/window.rs:6075
 msgid "Fill With _My Card"
@@ -9018,7 +9018,7 @@ msgstr "Mit meiner Karte f_üllen"
 
 #: crates/desk-ui/src/window.rs:6081
 msgid "Single _Line Address"
-msgstr "Adresse _in einer Zeile"
+msgstr "Adresse i_n einer Zeile"
 
 #: crates/desk-ui/src/window.rs:6110
 msgid "{name} copy"
@@ -9038,7 +9038,7 @@ msgstr "_Abschnittsumbruch"
 
 #: crates/desk-ui/src/window.rs:6150 crates/desk-ui/src/window/header.rs:443
 msgid "_Captured Pages…"
-msgstr "Erfasste Seite_n …"
+msgstr "_Erfasste Seiten …"
 
 #: crates/desk-ui/src/window.rs:6153
 msgid "Page _Templates…"
@@ -9354,7 +9354,7 @@ msgstr "Seitena_nzahl"
 #: crates/desk-ui/src/window/header.rs:451
 #: crates/desk-ui/src/window/slides.rs:303
 msgid "_Date"
-msgstr "_Datum"
+msgstr "Dat_um"
 
 #: crates/desk-ui/src/window/header.rs:452
 #: crates/desk-ui/src/window/slides.rs:304

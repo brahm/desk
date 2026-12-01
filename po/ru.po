@@ -3243,7 +3243,7 @@ msgstr "Откреп_ить"
 
 #: crates/desk-ui/src/format_pane.rs:409
 msgid "Reapply _Defaults to Selection"
-msgstr "Восстановить _исходные значения выделения"
+msgstr "_Восстановить исходные значения выделения"
 
 #: crates/desk-ui/src/format_pane.rs:413
 #: crates/desk-ui/src/object_styles_pane.rs:88
@@ -6395,7 +6395,7 @@ msgstr "Категории"
 #: crates/desk-ui/src/shape_popover.rs:103
 #: crates/desk-ui/src/window/header.rs:535
 msgid "Pe_n"
-msgstr "_Ручка"
+msgstr "Ру_чка"
 
 #: crates/desk-ui/src/shape_popover.rs:104
 #: crates/desk-ui/src/window/header.rs:432
@@ -8950,7 +8950,7 @@ msgstr "Копировать стиль _абзаца"
 
 #: crates/desk-ui/src/window.rs:5741 crates/desk-ui/src/window.rs:6182
 msgid "Copy C_haracter Style"
-msgstr "Копировать стиль си_мволов"
+msgstr "Коп_ировать стиль символов"
 
 #: crates/desk-ui/src/window.rs:5744 crates/desk-ui/src/window.rs:6185
 msgid "Paste Sty_le"
@@ -8987,19 +8987,19 @@ msgstr "Вариантов не найдено"
 
 #: crates/desk-ui/src/window.rs:5943
 msgid "_Ignore Spelling"
-msgstr "_Пропустить слово"
+msgstr "Пропустить _слово"
 
 #: crates/desk-ui/src/window.rs:5944
 msgid "_Learn Spelling"
-msgstr "_Запомнить слово"
+msgstr "Запомнить сло_во"
 
 #: crates/desk-ui/src/window.rs:5962
 msgid "Never _Hyphenate"
-msgstr "Никогда не пе_реносить"
+msgstr "Н_икогда не переносить"
 
 #: crates/desk-ui/src/window.rs:5964
 msgid "Allow _Hyphenation"
-msgstr "_Разрешить переносы"
+msgstr "Разре_шить переносы"
 
 #: crates/desk-ui/src/window.rs:6016
 msgid "Number _Format"
@@ -9023,7 +9023,7 @@ msgstr "Всег_да показывать расширение файла"
 
 #: crates/desk-ui/src/window.rs:6068
 msgid "Change _Field"
-msgstr "_Изменить поле"
+msgstr "Изменить _поле"
 
 #: crates/desk-ui/src/window.rs:6070
 msgid "Use as _Sender Field"
@@ -9358,7 +9358,7 @@ msgstr "Разрыв _макета"
 
 #: crates/desk-ui/src/window/header.rs:446
 msgid "_Auto Page Numbers…"
-msgstr "_Автоматические номера страниц…"
+msgstr "А_втоматические номера страниц…"
 
 #: crates/desk-ui/src/window/header.rs:449
 msgid "Page _Number"
@@ -9371,12 +9371,12 @@ msgstr "_Число страниц"
 #: crates/desk-ui/src/window/header.rs:451
 #: crates/desk-ui/src/window/slides.rs:303
 msgid "_Date"
-msgstr "_Дата"
+msgstr "Д_ата"
 
 #: crates/desk-ui/src/window/header.rs:452
 #: crates/desk-ui/src/window/slides.rs:304
 msgid "_File Name"
-msgstr "_Имя файла"
+msgstr "Им_я файла"
 
 #: crates/desk-ui/src/window/header.rs:455
 msgid "_Mail Merge Field"

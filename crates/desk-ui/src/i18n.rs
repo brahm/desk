@@ -348,6 +348,18 @@ mod tests {
     }
 
     #[test]
+    fn gnm_09_indonesian_is_built_in() {
+        let catalog = choose(&["id_ID.UTF-8", "id_ID", "id", "C"]).expect("id");
+        assert_eq!(catalog.language, "id");
+        assert_eq!(lookup(Some(catalog), "_Save").unwrap()[0], "Sim_pan");
+        // Indonesian has one form, for one word and for many.
+        let words = lookup(Some(catalog), "{n} word").unwrap();
+        for n in [0, 1, 2, 21] {
+            assert_eq!(words[catalog.plural.form(n)], "{n} kata");
+        }
+    }
+
+    #[test]
     fn gnm_09_plural_rules_of_gettext_are_worked_out() {
         let english = Plural {
             rule: "n != 1",

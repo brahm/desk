@@ -114,5 +114,6 @@ is not on it.
 | `de` | German | yes | yes |
 | `es` | Spanish | yes | yes |
 | `fr` | French | yes | yes |
+| `id` | Indonesian | yes | yes |
 | `pt` | Portuguese (Portugal) | yes | yes |
 | `ru` | Russian | yes | yes |
