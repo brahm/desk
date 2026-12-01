@@ -197,7 +197,7 @@ fn button(icon: &str, label: &str, action: &str) -> gtk::Button {
 }
 
 /// The data formats of a cell, as the format bar of Numbers had them.
-fn data_format_menu() -> gio::Menu {
+pub(crate) fn data_format_menu() -> gio::Menu {
     let menu = gio::Menu::new();
     let common = gio::Menu::new();
     for (label, value) in [
@@ -229,7 +229,7 @@ fn data_format_menu() -> gio::Menu {
 }
 
 /// The More menu of the Cells group, which Search Commands finds too.
-fn more_menu() -> gio::Menu {
+pub(crate) fn more_menu() -> gio::Menu {
     let menu = gio::Menu::new();
     let cells = gio::Menu::new();
     cells.append(Some(&tr("_Wrap Text in Cell")), Some("cell.wrap"));
@@ -251,7 +251,7 @@ fn more_menu() -> gio::Menu {
 
 /// The functions of the Function button of the formula bar, and of the
 /// Insert menu.
-pub(super) fn function_menu() -> gio::Menu {
+pub(crate) fn function_menu() -> gio::Menu {
     let menu = gio::Menu::new();
     let common = gio::Menu::new();
     for (label, value) in [

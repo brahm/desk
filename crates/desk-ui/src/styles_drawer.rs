@@ -1091,7 +1091,7 @@ fn holder(list: &gtk::ListBox) -> gtk::Box {
 }
 
 /// The menu of a style.
-fn style_menu() -> gio::Menu {
+pub(crate) fn style_menu() -> gio::Menu {
     let menu = gio::Menu::new();
     let change = gio::Menu::new();
     change.append(

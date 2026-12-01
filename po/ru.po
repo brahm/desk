@@ -137,7 +137,7 @@ msgstr "_Положение"
 
 #: crates/desk-ui/src/auto_numbers.rs:55 crates/desk-ui/src/format_pane.rs:335
 msgid "_Alignment"
-msgstr "_Выравнивание"
+msgstr "В_ыравнивание"
 
 #: crates/desk-ui/src/auto_numbers.rs:57 crates/desk-ui/src/formatting.rs:244
 #: crates/desk-ui/src/tab_stops.rs:41 crates/desk-ui/src/table_pane.rs:372
@@ -1623,7 +1623,7 @@ msgstr "_Следующий слайд"
 
 #: crates/desk-ui/src/document_controls.rs:148
 msgid "_Previous Slide"
-msgstr "_Предыдущий слайд"
+msgstr "Пре_дыдущий слайд"
 
 #: crates/desk-ui/src/document_controls.rs:161
 msgid "_Next Page"
@@ -1675,7 +1675,7 @@ msgstr "_Предыдущая закладка"
 
 #: crates/desk-ui/src/document_controls.rs:168
 msgid "_Previous Paragraph of the Style"
-msgstr "_Предыдущий абзац этого стиля"
+msgstr "Пред_ыдущий абзац этого стиля"
 
 #: crates/desk-ui/src/document_controls.rs:169
 msgid "_Next Paragraph of the Style"
@@ -1683,7 +1683,7 @@ msgstr "_Следующий абзац этого стиля"
 
 #: crates/desk-ui/src/document_controls.rs:188
 msgid "_First Slide"
-msgstr "П_ервый слайд"
+msgstr "Пе_рвый слайд"
 
 #: crates/desk-ui/src/document_controls.rs:189
 msgid "_Last Slide"
@@ -3201,7 +3201,7 @@ msgstr "4 столбца"
 
 #: crates/desk-ui/src/format_pane.rs:323
 msgid "Col_umns"
-msgstr "_Столбцы"
+msgstr "Ст_олбцы"
 
 #: crates/desk-ui/src/format_pane.rs:333
 msgid "_Right to Left"
@@ -3213,7 +3213,7 @@ msgstr "_Междустрочный интервал"
 
 #: crates/desk-ui/src/format_pane.rs:337
 msgid "L_ist"
-msgstr "Сп_исок"
+msgstr "Списо_к"
 
 #: crates/desk-ui/src/format_pane.rs:352 crates/desk-ui/src/format_pane.rs:379
 #: crates/desk-ui/src/format_pane.rs:382 crates/desk-ui/src/formatting.rs:339
@@ -9240,7 +9240,7 @@ msgstr "Вставит_ь с текущим стилем"
 
 #: crates/desk-ui/src/window.rs:5725
 msgid "_Remove Highlights and Comments"
-msgstr "У_брать выделения цветом и комментарии"
+msgstr "Уб_рать выделения цветом и комментарии"
 
 #: crates/desk-ui/src/window.rs:5731
 msgid "_Bold"
@@ -9272,7 +9272,7 @@ msgstr "И_нструменты письма"
 
 #: crates/desk-ui/src/window.rs:5748
 msgid "T_ransformations"
-msgstr "Прео_бразования"
+msgstr "П_реобразования"
 
 #: crates/desk-ui/src/window.rs:5749
 msgid "Su_bstitutions"
@@ -9566,7 +9566,7 @@ msgstr "_Итог"
 
 #: crates/desk-ui/src/window/header.rs:339
 msgid "Page _Thumbnails"
-msgstr "М_иниатюры страниц"
+msgstr "Миниат_юры страниц"
 
 #: crates/desk-ui/src/window/header.rs:340
 msgid "Table of C_ontents"
@@ -9574,7 +9574,7 @@ msgstr "Оглавле_ние"
 
 #: crates/desk-ui/src/window/header.rs:341
 msgid "_Styles"
-msgstr "_Стили"
+msgstr "Ст_или"
 
 #: crates/desk-ui/src/window/header.rs:346
 #: crates/desk-ui/src/window/slides.rs:260
@@ -9887,7 +9887,7 @@ msgstr "Заострить _контур"
 
 #: crates/desk-ui/src/window/objects.rs:591
 msgid "_Reset Text and Object Handles"
-msgstr "С_бросить маркеры текста и объекта"
+msgstr "Сбросить мар_керы текста и объекта"
 
 #: crates/desk-ui/src/window/objects.rs:602
 msgid "Mask with S_hape"
@@ -10015,11 +10015,11 @@ msgstr "_Навигатор"
 
 #: crates/desk-ui/src/window/slides.rs:251
 msgid "_Outline"
-msgstr "_Структура"
+msgstr "Стр_уктура"
 
 #: crates/desk-ui/src/window/slides.rs:252
 msgid "_Master Slides"
-msgstr "_Мастер-слайды"
+msgstr "М_астер-слайды"
 
 #: crates/desk-ui/src/window/slides.rs:257
 msgid "Light _Table"

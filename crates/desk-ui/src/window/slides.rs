@@ -205,7 +205,7 @@ pub(super) fn add_slide_menu() -> gio::Menu {
 /// The menu of the Play button (KINT-12): it plays in phase 4, and
 /// rehearses and shows the presenter display in phase 6, so its items are
 /// off until then.
-fn play_menu() -> gio::Menu {
+pub(super) fn play_menu() -> gio::Menu {
     let menu = gio::Menu::new();
     let play = gio::Menu::new();
     play.append(Some(&tr("Play from _Start")), Some("win.play"));

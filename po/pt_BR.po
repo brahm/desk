@@ -135,7 +135,7 @@ msgstr "_Posição"
 
 #: crates/desk-ui/src/auto_numbers.rs:55 crates/desk-ui/src/format_pane.rs:335
 msgid "_Alignment"
-msgstr "_Alinhamento"
+msgstr "Ali_nhamento"
 
 #: crates/desk-ui/src/auto_numbers.rs:57 crates/desk-ui/src/formatting.rs:244
 #: crates/desk-ui/src/tab_stops.rs:41 crates/desk-ui/src/table_pane.rs:372
@@ -1611,11 +1611,11 @@ msgstr "Estilo de parágrafo"
 
 #: crates/desk-ui/src/document_controls.rs:148
 msgid "_Next Slide"
-msgstr "_Próximo slide"
+msgstr "Pró_ximo slide"
 
 #: crates/desk-ui/src/document_controls.rs:148
 msgid "_Previous Slide"
-msgstr "Slide _anterior"
+msgstr "_Slide anterior"
 
 #: crates/desk-ui/src/document_controls.rs:161
 msgid "_Next Page"
@@ -1667,7 +1667,7 @@ msgstr "Marcador _anterior"
 
 #: crates/desk-ui/src/document_controls.rs:168
 msgid "_Previous Paragraph of the Style"
-msgstr "Parágrafo _anterior do estilo"
+msgstr "Parágra_fo anterior do estilo"
 
 #: crates/desk-ui/src/document_controls.rs:169
 msgid "_Next Paragraph of the Style"
@@ -1683,7 +1683,7 @@ msgstr "Ú_ltimo slide"
 
 #: crates/desk-ui/src/document_controls.rs:197
 msgid "_First Page"
-msgstr "Primeir_a página"
+msgstr "Primeira pá_gina"
 
 #: crates/desk-ui/src/document_controls.rs:200
 msgid "_Last Page"
@@ -3167,11 +3167,11 @@ msgstr "Uma página da web, um e-mail ou um marcador"
 
 #: crates/desk-ui/src/format_pane.rs:310
 msgid "C_haracter Style"
-msgstr "_Estilo de caractere"
+msgstr "Estilo _de caractere"
 
 #: crates/desk-ui/src/format_pane.rs:311
 msgid "_Strikethrough"
-msgstr "_Tachado"
+msgstr "Tac_hado"
 
 #: crates/desk-ui/src/format_pane.rs:314
 msgid "1 Column"
@@ -3191,7 +3191,7 @@ msgstr "4 colunas"
 
 #: crates/desk-ui/src/format_pane.rs:323
 msgid "Col_umns"
-msgstr "_Colunas"
+msgstr "C_olunas"
 
 #: crates/desk-ui/src/format_pane.rs:333
 msgid "_Right to Left"
@@ -3203,7 +3203,7 @@ msgstr "E_spaçamento entre linhas"
 
 #: crates/desk-ui/src/format_pane.rs:337
 msgid "L_ist"
-msgstr "_Lista"
+msgstr "L_ista"
 
 #: crates/desk-ui/src/format_pane.rs:352 crates/desk-ui/src/format_pane.rs:379
 #: crates/desk-ui/src/format_pane.rs:382 crates/desk-ui/src/formatting.rs:339
@@ -5839,7 +5839,7 @@ msgstr "Comentários e Alterações"
 #: crates/desk-ui/src/window/header.rs:468
 #: crates/desk-ui/src/window/slides.rs:294
 msgid "Co_mment"
-msgstr "Co_mentário"
+msgstr "C_omentário"
 
 #: crates/desk-ui/src/review_bar.rs:80 crates/desk-ui/src/window.rs:5723
 #: crates/desk-ui/src/window/header.rs:469
@@ -5912,7 +5912,7 @@ msgstr "_Rejeitar Todas as Alterações"
 
 #: crates/desk-ui/src/review_bar.rs:202
 msgid "_Save a Copy as Final…"
-msgstr "_Salvar uma cópia como final…"
+msgstr "Salvar _uma cópia como final…"
 
 #: crates/desk-ui/src/review_bar.rs:213
 msgid "Author _Color"
@@ -7769,7 +7769,7 @@ msgstr "_Zoom"
 #: crates/desk-ui/src/window/header.rs:417
 #: crates/desk-ui/src/window/slides.rs:286
 msgid "_Table"
-msgstr "Tab_ela"
+msgstr "_Tabela"
 
 #: crates/desk-ui/src/tables/header.rs:209
 #: crates/desk-ui/src/tables/header.rs:248
@@ -7788,7 +7788,7 @@ msgstr "Cai_xa de texto"
 #: crates/desk-ui/src/window/header.rs:420
 #: crates/desk-ui/src/window/slides.rs:289
 msgid "S_hape"
-msgstr "F_orma"
+msgstr "Fo_rma"
 
 #: crates/desk-ui/src/tables/header.rs:213
 #: crates/desk-ui/src/window/header.rs:422
@@ -7867,7 +7867,7 @@ msgstr "Adicionar linha a_baixo"
 
 #: crates/desk-ui/src/tables/header.rs:314
 msgid "Add Column B_efore"
-msgstr "A_dicionar coluna antes"
+msgstr "Adicionar _coluna antes"
 
 #: crates/desk-ui/src/tables/header.rs:317
 msgid "Add Column A_fter"
@@ -8217,7 +8217,7 @@ msgstr[1] "As {n} seções e todas as suas páginas serão excluídas."
 
 #: crates/desk-ui/src/thumbnails.rs:665 crates/desk-ui/src/window.rs:5709
 msgid "Cu_t"
-msgstr "Recor_tar"
+msgstr "Rec_ortar"
 
 #: crates/desk-ui/src/thumbnails.rs:666 crates/desk-ui/src/warnings.rs:82
 #: crates/desk-ui/src/window.rs:5710
@@ -9305,7 +9305,7 @@ msgstr "Formato _de data e hora"
 
 #: crates/desk-ui/src/window.rs:6037
 msgid "_Automatically Update on Open"
-msgstr "Atualizar aut_omaticamente ao abrir"
+msgstr "A_tualizar automaticamente ao abrir"
 
 #: crates/desk-ui/src/window.rs:6047
 msgid "Show _Directory Path"
@@ -9313,11 +9313,11 @@ msgstr "Mostrar caminho _da pasta"
 
 #: crates/desk-ui/src/window.rs:6051
 msgid "Always Show File_name Extension"
-msgstr "Sempre m_ostrar a extensão do arquivo"
+msgstr "Sempre mostrar a extensão do ar_quivo"
 
 #: crates/desk-ui/src/window.rs:6068
 msgid "Change _Field"
-msgstr "Tr_ocar campo"
+msgstr "_Trocar campo"
 
 #: crates/desk-ui/src/window.rs:6070
 msgid "Use as _Sender Field"
@@ -9530,7 +9530,7 @@ msgstr "Salvar uma _cópia…"
 
 #: crates/desk-ui/src/window/header.rs:270
 msgid "Revert to _Last Opened"
-msgstr "Reverter para a _última abertura"
+msgstr "_Reverter para a última abertura"
 
 #: crates/desk-ui/src/window/header.rs:271
 msgid "Document _Info"
@@ -9636,7 +9636,7 @@ msgstr "Gra_var Áudio…"
 #: crates/desk-ui/src/window/header.rs:429
 #: crates/desk-ui/src/window/header.rs:512
 msgid "Image _Gallery"
-msgstr "_Galeria de imagens"
+msgstr "Galeria _de imagens"
 
 #: crates/desk-ui/src/window/header.rs:436
 msgid "_Page Break"
@@ -9687,7 +9687,7 @@ msgstr "Cam_po"
 
 #: crates/desk-ui/src/window/header.rs:463
 msgid "Foot_note"
-msgstr "Nota _de rodapé"
+msgstr "_Nota de rodapé"
 
 #: crates/desk-ui/src/window/header.rs:464
 msgid "Ne_xt Note"
@@ -9695,7 +9695,7 @@ msgstr "Pró_xima nota"
 
 #: crates/desk-ui/src/window/header.rs:465
 msgid "Pre_vious Note"
-msgstr "_Nota anterior"
+msgstr "Nota _anterior"
 
 #: crates/desk-ui/src/window/header.rs:477
 msgid "_Document"
@@ -9719,11 +9719,11 @@ msgstr "Atuali_zar sumário"
 
 #: crates/desk-ui/src/window/header.rs:488
 msgid "_Bookmark"
-msgstr "M_arcador"
+msgstr "_Marcador"
 
 #: crates/desk-ui/src/window/header.rs:492
 msgid "Manage Bookmark _Suggestions"
-msgstr "Gerenciar suges_tões de marcadores"
+msgstr "_Gerenciar sugestões de marcadores"
 
 #: crates/desk-ui/src/window/header.rs:495
 #: crates/desk-ui/src/window/slides.rs:307

@@ -39,6 +39,8 @@ use crate::{AppInfo, OpenError, Opener, Protection};
 pub(crate) use objects::OBJECT_ACCELS;
 pub(crate) use tables::TABLE_ACCELS;
 
+#[cfg(test)]
+mod access_keys;
 pub(crate) mod command_search;
 mod format_actions;
 mod header;
@@ -5690,69 +5692,13 @@ impl DocumentWindow {
     /// A menu of the document at the pointer, on a secondary click or the
     /// Menu key (INT-21).
     fn connect_context_menu(&self) {
-        let menu = gio::Menu::new();
-        // The guesses for a misspelled word or a mistake, filled when the
-        // menu opens on one (TXT-10, TXT-11).
-        let guesses = gio::Menu::new();
-        menu.append_section(None, &guesses);
-        // Never Hyphenate for the word at the cursor (TXT-09).
-        let hyphenation = gio::Menu::new();
-        menu.append_section(None, &hyphenation);
-        // The format of the field at the cursor (EST-27).
-        let field = gio::Menu::new();
-        menu.append_section(None, &field);
-        // Undo and Redo, with the name of the change, filled when the menu
-        // opens (DOC-12).
-        let undo = gio::Menu::new();
-        menu.append_section(None, &undo);
-        let edit = gio::Menu::new();
-        edit.append(Some(&tr("Cu_t")), Some("win.cut"));
-        edit.append(Some(&tr("_Copy")), Some("win.copy"));
-        edit.append(Some(&tr("_Paste")), Some("win.paste"));
-        edit.append(Some(&tr("Dupl_icate")), Some("win.duplicate-objects"));
-        edit.append(
-            Some(&tr("Paste and _Match Style")),
-            Some("win.paste-match-style"),
-        );
-        edit.append(Some(&tr("Select _All")), Some("win.select-all"));
-        edit.append(Some(&tr("_Deselect All")), Some("win.deselect-all"));
-        menu.append_section(None, &edit);
-        // Desk Slides has its comments with phase S2 (S158).
-        if self.slides.is_none() {
-            let comments = gio::Menu::new();
-            comments.append(Some(&tr("_Highlight")), Some("win.insert-highlight"));
-            comments.append(
-                Some(&tr("_Remove Highlights and Comments")),
-                Some("win.remove-comments"),
-            );
-            menu.append_section(None, &comments);
-        }
-        let format = gio::Menu::new();
-        format.append(Some(&tr("_Bold")), Some("win.bold"));
-        format.append(Some(&tr("_Italic")), Some("win.italic"));
-        format.append(Some(&tr("_Underline")), Some("win.underline"));
-        menu.append_section(None, &format);
-        let style = gio::Menu::new();
-        style.append(
-            Some(&tr("Copy _Paragraph Style")),
-            Some("win.copy-paragraph-style"),
-        );
-        style.append(
-            Some(&tr("Copy C_haracter Style")),
-            Some("win.copy-character-style"),
-        );
-        style.append(Some(&tr("Paste Sty_le")), Some("win.paste-style"));
-        menu.append_section(None, &style);
-        let tools = gio::Menu::new();
-        tools.append_submenu(Some(&tr("_Writing Tools")), &writing_tools_menu());
-        tools.append_submenu(Some(&tr("T_ransformations")), &transformations_menu());
-        tools.append_submenu(Some(&tr("Su_bstitutions")), &substitutions_menu());
-        tools.append_submenu(Some(&tr("Spe_lling and Grammar")), &spelling_menu());
-        tools.append_submenu(Some(&tr("_Arrange")), &objects::arrange_menu());
-        menu.append_section(None, &tools);
-        let page = gio::Menu::new();
-        page.append(Some(&tr("Delete _Page…")), Some("win.delete-page"));
-        menu.append_section(None, &page);
+        let ContextMenu {
+            menu,
+            guesses,
+            hyphenation,
+            field,
+            undo,
+        } = context_menu(self.slides.is_some());
         let popover = gtk::PopoverMenu::from_model(Some(&menu));
         popover.set_parent(self.view.area());
         popover.set_has_arrow(false);
@@ -5899,6 +5845,91 @@ fn when_shown<W: IsA<gtk::Widget> + Clone>(widget: &W, f: impl FnOnce(&W) + 'sta
     handler.set(Some(id));
 }
 
+/// The context menu of text, with its sections that are filled as it
+/// opens: the guesses of a mistake, hyphenation, the field at the cursor,
+/// and Undo and Redo.
+fn context_menu(slides: bool) -> ContextMenu {
+    let menu = gio::Menu::new();
+    // The guesses for a misspelled word or a mistake, filled when the
+    // menu opens on one (TXT-10, TXT-11).
+    let guesses = gio::Menu::new();
+    menu.append_section(None, &guesses);
+    // Never Hyphenate for the word at the cursor (TXT-09).
+    let hyphenation = gio::Menu::new();
+    menu.append_section(None, &hyphenation);
+    // The format of the field at the cursor (EST-27).
+    let field = gio::Menu::new();
+    menu.append_section(None, &field);
+    // Undo and Redo, with the name of the change, filled when the menu
+    // opens (DOC-12).
+    let undo = gio::Menu::new();
+    menu.append_section(None, &undo);
+    let edit = gio::Menu::new();
+    edit.append(Some(&tr("Cu_t")), Some("win.cut"));
+    edit.append(Some(&tr("_Copy")), Some("win.copy"));
+    edit.append(Some(&tr("_Paste")), Some("win.paste"));
+    edit.append(Some(&tr("Dupl_icate")), Some("win.duplicate-objects"));
+    edit.append(
+        Some(&tr("Paste and _Match Style")),
+        Some("win.paste-match-style"),
+    );
+    edit.append(Some(&tr("Select _All")), Some("win.select-all"));
+    edit.append(Some(&tr("_Deselect All")), Some("win.deselect-all"));
+    menu.append_section(None, &edit);
+    // Desk Slides has its comments with phase S2 (S158).
+    if !slides {
+        let comments = gio::Menu::new();
+        comments.append(Some(&tr("_Highlight")), Some("win.insert-highlight"));
+        comments.append(
+            Some(&tr("_Remove Highlights and Comments")),
+            Some("win.remove-comments"),
+        );
+        menu.append_section(None, &comments);
+    }
+    let format = gio::Menu::new();
+    format.append(Some(&tr("_Bold")), Some("win.bold"));
+    format.append(Some(&tr("_Italic")), Some("win.italic"));
+    format.append(Some(&tr("_Underline")), Some("win.underline"));
+    menu.append_section(None, &format);
+    let style = gio::Menu::new();
+    style.append(
+        Some(&tr("Copy _Paragraph Style")),
+        Some("win.copy-paragraph-style"),
+    );
+    style.append(
+        Some(&tr("Copy C_haracter Style")),
+        Some("win.copy-character-style"),
+    );
+    style.append(Some(&tr("Paste Sty_le")), Some("win.paste-style"));
+    menu.append_section(None, &style);
+    let tools = gio::Menu::new();
+    tools.append_submenu(Some(&tr("_Writing Tools")), &writing_tools_menu());
+    tools.append_submenu(Some(&tr("T_ransformations")), &transformations_menu());
+    tools.append_submenu(Some(&tr("Su_bstitutions")), &substitutions_menu());
+    tools.append_submenu(Some(&tr("Spe_lling and Grammar")), &spelling_menu());
+    tools.append_submenu(Some(&tr("_Arrange")), &objects::arrange_menu());
+    menu.append_section(None, &tools);
+    let page = gio::Menu::new();
+    page.append(Some(&tr("Delete _Page…")), Some("win.delete-page"));
+    menu.append_section(None, &page);
+    ContextMenu {
+        menu,
+        guesses,
+        hyphenation,
+        field,
+        undo,
+    }
+}
+
+/// The context menu of text and its sections filled as it opens.
+struct ContextMenu {
+    menu: gio::Menu,
+    guesses: gio::Menu,
+    hyphenation: gio::Menu,
+    field: gio::Menu,
+    undo: gio::Menu,
+}
+
 fn fill_undo(menu: &gio::Menu, editor: Option<&TextEditor>) {
     menu.remove_all();
     let undo = editor.and_then(TextEditor::undo_name);
@@ -5995,10 +6026,21 @@ fn fill_field(menu: &gio::Menu, window: &adw::ApplicationWindow, editor: Option<
     let Some((_, field)) = editor.and_then(TextEditor::field_at_cursor) else {
         return;
     };
-    let state = |name: &str, value: glib::Variant| {
+    let locale = editor.map(TextEditor::locale).unwrap_or_default();
+    field_items(menu, &field, &locale, &|name, value| {
         formatting::set_state(window, name, value);
-    };
-    match &field {
+    });
+}
+
+/// The items of the context menu for a field, setting the states of their
+/// actions with `state`.
+fn field_items(
+    menu: &gio::Menu,
+    field: &Field,
+    locale: &desk_model::table::Locale,
+    state: &dyn Fn(&str, glib::Variant),
+) {
+    match field {
         Field::PageNumber { format } | Field::PageCount { format } => {
             state(
                 "field-number-format",
@@ -6021,10 +6063,9 @@ fn fill_field(menu: &gio::Menu, window: &adw::ApplicationWindow, editor: Option<
             state("field-date-format", pattern.to_variant());
             state("field-date-update", update.to_variant());
             let formats = gio::Menu::new();
-            let locale = editor.map(TextEditor::locale).unwrap_or_default();
             for pattern in crate::fields::DATE_FORMATS {
                 let shown =
-                    crate::fields::format_date(pattern, &locale).unwrap_or_else(|| pattern.into());
+                    crate::fields::format_date(pattern, locale).unwrap_or_else(|| pattern.into());
                 let item = gio::MenuItem::new(Some(&shown.replace('_', "__")), None);
                 item.set_action_and_target_value(
                     Some("win.field-date-format"),

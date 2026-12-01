@@ -1535,7 +1535,7 @@ msgstr "_Absätze"
 
 #: crates/desk-ui/src/document_controls.rs:67
 msgid "Pa_ges"
-msgstr "_Seiten"
+msgstr "Se_iten"
 
 #: crates/desk-ui/src/document_controls.rs:86
 msgctxt "thousands separator"
@@ -1668,7 +1668,7 @@ msgstr "_Vorheriges Lesezeichen"
 
 #: crates/desk-ui/src/document_controls.rs:168
 msgid "_Previous Paragraph of the Style"
-msgstr "_Vorheriger Absatz des Stils"
+msgstr "Vor_heriger Absatz des Stils"
 
 #: crates/desk-ui/src/document_controls.rs:169
 msgid "_Next Paragraph of the Style"
@@ -1676,7 +1676,7 @@ msgstr "_Nächster Absatz des Stils"
 
 #: crates/desk-ui/src/document_controls.rs:188
 msgid "_First Slide"
-msgstr "_Erste Folie"
+msgstr "E_rste Folie"
 
 #: crates/desk-ui/src/document_controls.rs:189
 msgid "_Last Slide"
@@ -1692,7 +1692,7 @@ msgstr "_Letzte Seite"
 
 #: crates/desk-ui/src/document_controls.rs:209
 msgid "Navigate _By"
-msgstr "Navigieren _nach"
+msgstr "Navi_gieren nach"
 
 #: crates/desk-ui/src/document_controls.rs:225
 #: crates/desk-ui/src/window.rs:6289
@@ -3208,11 +3208,11 @@ msgstr "_Rechts nach links"
 
 #: crates/desk-ui/src/format_pane.rs:336
 msgid "_Line Spacing"
-msgstr "Z_eilenabstand"
+msgstr "Ze_ilenabstand"
 
 #: crates/desk-ui/src/format_pane.rs:337
 msgid "L_ist"
-msgstr "L_iste"
+msgstr "Lis_te"
 
 #: crates/desk-ui/src/format_pane.rs:352 crates/desk-ui/src/format_pane.rs:379
 #: crates/desk-ui/src/format_pane.rs:382 crates/desk-ui/src/formatting.rs:339
@@ -3249,12 +3249,12 @@ msgstr "_Maske entfernen"
 #: crates/desk-ui/src/window/objects.rs:627
 msgctxt "Arrange"
 msgid "Dupl_icate"
-msgstr "_Duplizieren"
+msgstr "Dupli_zieren"
 
 #: crates/desk-ui/src/format_pane.rs:404
 #: crates/desk-ui/src/window/objects.rs:632
 msgid "_Lock"
-msgstr "S_perren"
+msgstr "Spe_rren"
 
 #: crates/desk-ui/src/format_pane.rs:405
 #: crates/desk-ui/src/window/objects.rs:633
@@ -5872,7 +5872,7 @@ msgstr "He_rvorheben"
 
 #: crates/desk-ui/src/review_bar.rs:87 crates/desk-ui/src/window.rs:6217
 msgid "_Track Changes"
-msgstr "Änderungen _nachverfolgen"
+msgstr "Än_derungen nachverfolgen"
 
 #: crates/desk-ui/src/review_bar.rs:97 crates/desk-ui/src/review_bar.rs:99
 msgid "Record Changes"
@@ -7769,7 +7769,7 @@ msgstr "_Kommentare"
 #: crates/desk-ui/src/window/header.rs:343
 #: crates/desk-ui/src/window/slides.rs:254
 msgid "Search _Results"
-msgstr "Such_ergebnisse"
+msgstr "_Suchergebnisse"
 
 #: crates/desk-ui/src/tables/header.rs:171
 msgid "Formula _List"
@@ -8249,16 +8249,16 @@ msgstr[1] "Die {n} Abschnitte und alle ihre Seiten werden gelöscht."
 
 #: crates/desk-ui/src/thumbnails.rs:665 crates/desk-ui/src/window.rs:5709
 msgid "Cu_t"
-msgstr "Aus_schneiden"
+msgstr "Ausschnei_den"
 
 #: crates/desk-ui/src/thumbnails.rs:666 crates/desk-ui/src/warnings.rs:82
 #: crates/desk-ui/src/window.rs:5710
 msgid "_Copy"
-msgstr "_Kopieren"
+msgstr "Ko_pieren"
 
 #: crates/desk-ui/src/thumbnails.rs:667 crates/desk-ui/src/window.rs:5711
 msgid "_Paste"
-msgstr "_Einsetzen"
+msgstr "Ein_setzen"
 
 #: crates/desk-ui/src/thumbnails.rs:668
 msgid "D_uplicate"
@@ -8267,7 +8267,7 @@ msgstr "_Duplizieren"
 #: crates/desk-ui/src/thumbnails.rs:671 crates/desk-ui/src/window.rs:5717
 #: crates/desk-ui/src/window.rs:6212
 msgid "Select _All"
-msgstr "Alles ausw_ählen"
+msgstr "Alles a_uswählen"
 
 #: crates/desk-ui/src/undo_names.rs:15
 msgid "Add Linked Text Box"
@@ -9257,11 +9257,11 @@ msgstr ""
 
 #: crates/desk-ui/src/window.rs:5712
 msgid "Dupl_icate"
-msgstr "_Duplizieren"
+msgstr "Dupli_zieren"
 
 #: crates/desk-ui/src/window.rs:5714 crates/desk-ui/src/window.rs:6187
 msgid "Paste and _Match Style"
-msgstr "Einsetzen und Stil an_passen"
+msgstr "Ei_nsetzen und Stil anpassen"
 
 #: crates/desk-ui/src/window.rs:5725
 msgid "_Remove Highlights and Comments"
@@ -9277,19 +9277,19 @@ msgstr "Kursi_v"
 
 #: crates/desk-ui/src/window.rs:5733
 msgid "_Underline"
-msgstr "_Unterstrichen"
+msgstr "Unt_erstrichen"
 
 #: crates/desk-ui/src/window.rs:5737 crates/desk-ui/src/window.rs:6178
 msgid "Copy _Paragraph Style"
-msgstr "A_bsatzstil kopieren"
+msgstr "Ab_satzstil kopieren"
 
 #: crates/desk-ui/src/window.rs:5741 crates/desk-ui/src/window.rs:6182
 msgid "Copy C_haracter Style"
-msgstr "_Zeichenstil kopieren"
+msgstr "Zeichenstil _kopieren"
 
 #: crates/desk-ui/src/window.rs:5744 crates/desk-ui/src/window.rs:6185
 msgid "Paste Sty_le"
-msgstr "Stil ei_nsetzen"
+msgstr "St_il einsetzen"
 
 #: crates/desk-ui/src/window.rs:5747
 msgid "_Writing Tools"
@@ -9314,7 +9314,7 @@ msgstr "An_ordnen"
 
 #: crates/desk-ui/src/window.rs:5754
 msgid "Delete _Page…"
-msgstr "S_eite löschen …"
+msgstr "_Seite löschen …"
 
 #: crates/desk-ui/src/window.rs:5929
 msgid "No Guesses Found"
@@ -9322,7 +9322,7 @@ msgstr "Keine Vorschläge gefunden"
 
 #: crates/desk-ui/src/window.rs:5943
 msgid "_Ignore Spelling"
-msgstr "Rechtschreibung _ignorieren"
+msgstr "Rechtschrei_bung ignorieren"
 
 #: crates/desk-ui/src/window.rs:5944
 msgid "_Learn Spelling"
@@ -9366,11 +9366,11 @@ msgstr "_Als Absenderfeld verwenden"
 
 #: crates/desk-ui/src/window.rs:6075
 msgid "Fill With _My Card"
-msgstr "Mit meiner Karte f_üllen"
+msgstr "Mit mei_ner Karte füllen"
 
 #: crates/desk-ui/src/window.rs:6081
 msgid "Single _Line Address"
-msgstr "Adresse i_n einer Zeile"
+msgstr "Adresse _in einer Zeile"
 
 #: crates/desk-ui/src/window.rs:6110
 msgid "{name} copy"
@@ -9406,7 +9406,7 @@ msgstr "Sei_tenvorlagen bearbeiten"
 
 #: crates/desk-ui/src/window.rs:6170
 msgid "_Fonts…"
-msgstr "_Schriften …"
+msgstr "S_chriften …"
 
 #: crates/desk-ui/src/window.rs:6171
 msgid "_Colors…"
@@ -9890,11 +9890,11 @@ msgstr "Objekte _ausrichten"
 
 #: crates/desk-ui/src/window/objects.rs:583
 msgid "_Distribute Objects"
-msgstr "Objekte ve_rteilen"
+msgstr "Ob_jekte verteilen"
 
 #: crates/desk-ui/src/window/objects.rs:584
 msgid "Flip _Horizontally"
-msgstr "Hori_zontal spiegeln"
+msgstr "Horizontal s_piegeln"
 
 #: crates/desk-ui/src/window/objects.rs:585
 msgid "Flip _Vertically"
@@ -9906,7 +9906,7 @@ msgstr "_Bearbeitbar machen"
 
 #: crates/desk-ui/src/window/objects.rs:588
 msgid "Smoo_th Path"
-msgstr "Pfad g_lätten"
+msgstr "Pfa_d glätten"
 
 #: crates/desk-ui/src/window/objects.rs:589
 msgid "Sha_rpen Path"

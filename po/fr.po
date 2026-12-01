@@ -136,7 +136,7 @@ msgstr "_Position"
 
 #: crates/desk-ui/src/auto_numbers.rs:55 crates/desk-ui/src/format_pane.rs:335
 msgid "_Alignment"
-msgstr "_Alignement"
+msgstr "Aligne_ment"
 
 #: crates/desk-ui/src/auto_numbers.rs:57 crates/desk-ui/src/formatting.rs:244
 #: crates/desk-ui/src/tab_stops.rs:41 crates/desk-ui/src/table_pane.rs:372
@@ -1527,7 +1527,7 @@ msgstr "_Caractères"
 
 #: crates/desk-ui/src/document_controls.rs:65
 msgid "Characters _Without Spaces"
-msgstr "Caractères _sans espaces"
+msgstr "Caractères sans _espaces"
 
 #: crates/desk-ui/src/document_controls.rs:66
 msgid "_Paragraphs"
@@ -1668,7 +1668,7 @@ msgstr "Signet _précédent"
 
 #: crates/desk-ui/src/document_controls.rs:168
 msgid "_Previous Paragraph of the Style"
-msgstr "Paragraphe _précédent du style"
+msgstr "P_aragraphe précédent du style"
 
 #: crates/desk-ui/src/document_controls.rs:169
 msgid "_Next Paragraph of the Style"
@@ -1676,7 +1676,7 @@ msgstr "Paragraphe _suivant du style"
 
 #: crates/desk-ui/src/document_controls.rs:188
 msgid "_First Slide"
-msgstr "_Première diapositive"
+msgstr "Première diapositi_ve"
 
 #: crates/desk-ui/src/document_controls.rs:189
 msgid "_Last Slide"
@@ -3194,7 +3194,7 @@ msgstr "4 colonnes"
 
 #: crates/desk-ui/src/format_pane.rs:323
 msgid "Col_umns"
-msgstr "Col_onnes"
+msgstr "Colo_nnes"
 
 #: crates/desk-ui/src/format_pane.rs:333
 msgid "_Right to Left"
@@ -5865,7 +5865,7 @@ msgstr "_Surligner"
 
 #: crates/desk-ui/src/review_bar.rs:87 crates/desk-ui/src/window.rs:6217
 msgid "_Track Changes"
-msgstr "Suivi _des modifications"
+msgstr "_Suivi des modifications"
 
 #: crates/desk-ui/src/review_bar.rs:97 crates/desk-ui/src/review_bar.rs:99
 msgid "Record Changes"
@@ -5929,7 +5929,7 @@ msgstr "_Rejeter toutes les modifications"
 
 #: crates/desk-ui/src/review_bar.rs:202
 msgid "_Save a Copy as Final…"
-msgstr "Enregi_strer une copie finale…"
+msgstr "Enregistrer _une copie finale…"
 
 #: crates/desk-ui/src/review_bar.rs:213
 msgid "Author _Color"
@@ -7755,7 +7755,7 @@ msgstr "Styles de _tableau"
 #: crates/desk-ui/src/window/header.rs:342
 #: crates/desk-ui/src/window/slides.rs:253
 msgid "_Comments"
-msgstr "Commen_taires"
+msgstr "_Commentaires"
 
 #: crates/desk-ui/src/tables/header.rs:170
 #: crates/desk-ui/src/window/header.rs:343
@@ -7775,7 +7775,7 @@ msgstr "_Barre de formule"
 #: crates/desk-ui/src/window/header.rs:377
 #: crates/desk-ui/src/window/slides.rs:265
 msgid "_Fullscreen"
-msgstr "P_lein écran"
+msgstr "Ple_in écran"
 
 #: crates/desk-ui/src/tables/header.rs:176
 #: crates/desk-ui/src/window/header.rs:379
@@ -7890,7 +7890,7 @@ msgstr "Ajouter une colonne a_vant"
 
 #: crates/desk-ui/src/tables/header.rs:317
 msgid "Add Column A_fter"
-msgstr "_Ajouter une colonne après"
+msgstr "A_jouter une colonne après"
 
 #: crates/desk-ui/src/tables/header.rs:325
 msgid "_Delete Table"
@@ -9394,7 +9394,7 @@ msgstr "_Polices…"
 
 #: crates/desk-ui/src/window.rs:6171
 msgid "_Colors…"
-msgstr "_Couleurs…"
+msgstr "Co_uleurs…"
 
 #: crates/desk-ui/src/window.rs:6173 crates/desk-ui/src/window/header.rs:499
 #: crates/desk-ui/src/window/slides.rs:311
@@ -9423,7 +9423,7 @@ msgstr "Mettre en _majuscules"
 
 #: crates/desk-ui/src/window.rs:6251
 msgid "Make _Lower Case"
-msgstr "Mettre en mi_nuscules"
+msgstr "Me_ttre en minuscules"
 
 #: crates/desk-ui/src/window.rs:6252
 msgid "_Capitalize"
@@ -9593,7 +9593,7 @@ msgstr "_Règle"
 #: crates/desk-ui/src/window/header.rs:348
 #: crates/desk-ui/src/window/slides.rs:261
 msgid "_Invisibles"
-msgstr "Caractères _invisibles"
+msgstr "Caractères invisib_les"
 
 #: crates/desk-ui/src/window/header.rs:351
 msgid "Edit Page _Templates"
@@ -10029,7 +10029,7 @@ msgstr "_Navigateur"
 
 #: crates/desk-ui/src/window/slides.rs:251
 msgid "_Outline"
-msgstr "_Plan"
+msgstr "Pl_an"
 
 #: crates/desk-ui/src/window/slides.rs:252
 msgid "_Master Slides"
@@ -10037,7 +10037,7 @@ msgstr "Diapositives _maîtresses"
 
 #: crates/desk-ui/src/window/slides.rs:257
 msgid "Light _Table"
-msgstr "T_able lumineuse"
+msgstr "_Table lumineuse"
 
 #: crates/desk-ui/src/window/slides.rs:258
 msgid "Presenter _Notes"

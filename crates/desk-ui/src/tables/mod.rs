@@ -16,9 +16,9 @@
 //! table, and the Cell and Text tabs, the formula bar and the instant
 //! calculations have their place in it and wait for their function.
 
-mod bars;
+pub(crate) mod bars;
 mod canvas;
-mod header;
+pub(crate) mod header;
 mod inspector;
 mod shortcuts;
 mod window;

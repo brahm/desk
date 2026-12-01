@@ -136,7 +136,7 @@ msgstr "_Posisi"
 
 #: crates/desk-ui/src/auto_numbers.rs:55 crates/desk-ui/src/format_pane.rs:335
 msgid "_Alignment"
-msgstr "Pe_rataan"
+msgstr "Perataa_n"
 
 #: crates/desk-ui/src/auto_numbers.rs:57 crates/desk-ui/src/formatting.rs:244
 #: crates/desk-ui/src/tab_stops.rs:41 crates/desk-ui/src/table_pane.rs:372
@@ -208,7 +208,7 @@ msgstr "Seluruh Dokumen"
 #: crates/desk-ui/src/window/format_actions.rs:428
 #: crates/desk-ui/src/window/objects.rs:430
 msgid "_Cancel"
-msgstr "_Batal"
+msgstr "B_atal"
 
 #: crates/desk-ui/src/auto_numbers.rs:92
 #: crates/desk-ui/src/contents_page.rs:120
@@ -1958,7 +1958,7 @@ msgstr "Buka Tautan Ini?"
 
 #: crates/desk-ui/src/editing.rs:4947 crates/desk-ui/src/password.rs:73
 msgid "_Open"
-msgstr "_Buka"
+msgstr "B_uka"
 
 #: crates/desk-ui/src/editing.rs:4952
 msgid ""
@@ -3155,11 +3155,11 @@ msgstr "Halaman web, email, atau penanda"
 
 #: crates/desk-ui/src/format_pane.rs:310
 msgid "C_haracter Style"
-msgstr "Gaya _Karakter"
+msgstr "_Gaya Karakter"
 
 #: crates/desk-ui/src/format_pane.rs:311
 msgid "_Strikethrough"
-msgstr "_Coret"
+msgstr "Cor_et"
 
 #: crates/desk-ui/src/format_pane.rs:314
 msgid "1 Column"
@@ -3228,7 +3228,7 @@ msgstr "_Lepas Masker"
 #: crates/desk-ui/src/window/objects.rs:627
 msgctxt "Arrange"
 msgid "Dupl_icate"
-msgstr "_Duplikat"
+msgstr "D_uplikat"
 
 #: crates/desk-ui/src/format_pane.rs:404
 #: crates/desk-ui/src/window/objects.rs:632
@@ -5882,7 +5882,7 @@ msgstr[0] "{n} Komentar"
 
 #: crates/desk-ui/src/review_bar.rs:187
 msgid "Acc_ept Change"
-msgstr "_Terima Perubahan"
+msgstr "T_erima Perubahan"
 
 #: crates/desk-ui/src/review_bar.rs:188
 msgid "Re_ject Change"
@@ -7120,7 +7120,7 @@ msgstr "Enter setelah paragraf “{name}” memulai paragraf dengan gaya ini."
 
 #: crates/desk-ui/src/styles_drawer.rs:825
 msgid "_Set"
-msgstr "_Atur"
+msgstr "At_ur"
 
 #: crates/desk-ui/src/styles_drawer.rs:840
 msgid "Cannot Set the Following Style"
@@ -9519,7 +9519,7 @@ msgstr "_Info Dokumen"
 
 #: crates/desk-ui/src/window/header.rs:322
 msgid "_Markup"
-msgstr "_Markah"
+msgstr "Ma_rkah"
 
 #: crates/desk-ui/src/window/header.rs:323
 msgid "Markup _Without Deletions"
