@@ -418,6 +418,24 @@ mod tests {
     }
 
     #[test]
+    fn gnm_09_persian_is_built_in() {
+        let catalog = choose(&["fa_IR.UTF-8", "fa_IR", "fa", "C"]).expect("fa");
+        assert_eq!(catalog.language, "fa");
+        assert_eq!(lookup(Some(catalog), "_Save").unwrap()[0], "ذخیره (_S)");
+        assert_eq!(
+            lookup(Some(catalog), "thousands separator\u{4},").unwrap()[0],
+            "\u{66c}"
+        );
+        // Zero takes the form of one, as CLDR has it for Persian.
+        let words = lookup(Some(catalog), "{n} word").unwrap();
+        for n in [0, 1, 2, 21] {
+            assert_eq!(words[catalog.plural.form(n)], "{n} واژه");
+        }
+        assert_eq!(catalog.plural.form(0), catalog.plural.form(1));
+        assert_ne!(catalog.plural.form(2), catalog.plural.form(1));
+    }
+
+    #[test]
     fn gnm_09_korean_is_built_in() {
         let catalog = choose(&["ko_KR.UTF-8", "ko_KR", "ko", "C"]).expect("ko");
         assert_eq!(catalog.language, "ko");
