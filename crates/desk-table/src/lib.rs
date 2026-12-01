@@ -22,6 +22,7 @@ mod format;
 mod nav;
 mod ops;
 mod table;
+mod words;
 
 pub use cell::{
     Cell, CellFill, CellStyle, CellText, Color, Content, HAlign, Num, TextStyle, Tracked, VAlign,
@@ -29,8 +30,8 @@ pub use cell::{
 pub use conditional::{Condition, Operand, Rule, RuleStyle};
 pub use eval::{Values, WorkScope, header_range, share_work};
 pub use format::{
-    CustomFormat, DateStyle, DurationStyle, Format, FractionPrecision, HUNDREDS, LANGUAGES, Locale,
-    Negative, PERCENT, REGIONS, Shown, TimeStyle, is_date_pattern, parse_date, parse_input,
+    CustomFormat, DateStyle, DurationStyle, Format, FractionPrecision, HUNDREDS, Locale, Negative,
+    PERCENT, Place, REGIONS, Shown, TimeStyle, is_date_pattern, parse_date, parse_input,
     parse_number,
 };
 pub use nav::{Landing, Step};
@@ -39,5 +40,6 @@ pub use table::{
     Area, Border, BorderSet, DEFAULT_BORDER, LastCellTab, LineStyle, MAX_CELLS, MAX_HEADERS,
     Region, Table, TableError, TableOptions, TableStyle,
 };
+pub use words::{WORDS, Words, words_of};
 
 pub use desk_formula::{CellRef, ErrorKind, FUNCTIONS, Formula, FunctionInfo, Value};

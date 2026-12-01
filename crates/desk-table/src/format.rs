@@ -9,6 +9,7 @@ use std::sync::Arc;
 use desk_formula::{Value, date_from_days, days_from_date};
 
 use crate::cell::{Content, Num};
+use crate::words::{Words, words_of};
 
 /// How negative numbers are written.
 #[derive(
@@ -196,39 +197,80 @@ pub struct Locale {
     pub day_first: bool,
     /// What separates the day, the month and the year of a short date.
     pub date_separator: char,
-    /// The months, from January.
-    pub months: [&'static str; 12],
-    /// The days of the week, from Sunday.
-    pub weekdays: [&'static str; 7],
-    /// The word between the parts of a long date, as "de"; empty for an
-    /// English date.
-    pub of: &'static str,
-    /// Whether the words are Portuguese, rather than English.
-    pub portuguese: bool,
+    /// Whether short dates start with the year, as 2009-01-06.
+    pub year_first: bool,
+    /// The words of the language: months, days, durations, true and
+    /// false (B-043).
+    pub words: &'static Words,
 }
 
-/// The languages whose words Desk writes dates and numbers in, as their
-/// BCP 47 tags, with the region each takes when none is given (PXV-09).
-pub const LANGUAGES: [(&str, &str); 2] = [("en", "US"), ("pt", "BR")];
+/// A region: how its numbers, short dates and money are written (PXV-09).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Place {
+    /// The ISO 3166 code, or the UN M49 code of a region of the world.
+    pub code: &'static str,
+    /// The name in English, which the interface translates.
+    pub name: &'static str,
+    /// The decimal separator.
+    pub decimal: char,
+    /// The thousands separator.
+    pub group: char,
+    /// Whether a short date has the day before the month.
+    pub day_first: bool,
+    /// Whether a short date starts with the year.
+    pub year_first: bool,
+    /// What parts the day, the month and the year of a short date.
+    pub separator: char,
+    /// The currency symbol of new currency cells.
+    pub currency: &'static str,
+}
 
-/// The regions whose separators, short dates and currencies Desk knows,
-/// as ISO 3166 codes: decimal separator, thousands separator, whether the
-/// day comes first, the separator of the short date, and the currency
-/// symbol (PXV-09).
-pub const REGIONS: [(&str, char, char, bool, char, &str); 13] = [
-    ("AR", ',', '.', true, '/', "$"),
-    ("AU", '.', ',', true, '/', "$"),
-    ("BR", ',', '.', true, '/', "R$"),
-    ("CA", '.', ',', false, '/', "$"),
-    ("DE", ',', '.', true, '.', "€"),
-    ("ES", ',', '.', true, '/', "€"),
-    ("FR", ',', '\u{202f}', true, '/', "€"),
-    ("GB", '.', ',', true, '/', "£"),
-    ("IT", ',', '.', true, '/', "€"),
-    ("MX", '.', ',', true, '/', "$"),
-    ("PT", ',', '.', true, '/', "€"),
-    ("US", '.', ',', false, '/', "$"),
-    ("ZA", ',', '\u{a0}', true, '/', "R"),
+/// The regions Desk knows, by code (PXV-09, B-043): those of the
+/// languages it is translated into, and a few more of the same languages.
+#[rustfmt::skip]
+pub const REGIONS: &[Place] = &[
+    Place { code: "001", name: "Esperanto speakers", decimal: ',', group: '\u{a0}', day_first: false, year_first: true, separator: '-', currency: "€" },
+    Place { code: "AR", name: "Argentina", decimal: ',', group: '.', day_first: true, year_first: false, separator: '/', currency: "$" },
+    Place { code: "AT", name: "Austria", decimal: ',', group: '\u{a0}', day_first: true, year_first: false, separator: '.', currency: "€" },
+    Place { code: "AU", name: "Australia", decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "$" },
+    Place { code: "BE", name: "Belgium", decimal: ',', group: '\u{202f}', day_first: true, year_first: false, separator: '/', currency: "€" },
+    Place { code: "BG", name: "Bulgaria", decimal: ',', group: '\u{a0}', day_first: true, year_first: false, separator: '.', currency: "€" },
+    Place { code: "BR", name: "Brazil", decimal: ',', group: '.', day_first: true, year_first: false, separator: '/', currency: "R$" },
+    Place { code: "BY", name: "Belarus", decimal: ',', group: '\u{a0}', day_first: true, year_first: false, separator: '.', currency: "Br" },
+    Place { code: "CA", name: "Canada", decimal: '.', group: ',', day_first: false, year_first: false, separator: '/', currency: "$" },
+    Place { code: "CH", name: "Switzerland", decimal: '.', group: '’', day_first: true, year_first: false, separator: '.', currency: "CHF" },
+    Place { code: "CZ", name: "Czechia", decimal: ',', group: '\u{a0}', day_first: true, year_first: false, separator: '.', currency: "Kč" },
+    Place { code: "DE", name: "Germany", decimal: ',', group: '.', day_first: true, year_first: false, separator: '.', currency: "€" },
+    Place { code: "ES", name: "Spain", decimal: ',', group: '.', day_first: true, year_first: false, separator: '/', currency: "€" },
+    Place { code: "FR", name: "France", decimal: ',', group: '\u{202f}', day_first: true, year_first: false, separator: '/', currency: "€" },
+    Place { code: "GB", name: "United Kingdom", decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "£" },
+    Place { code: "GR", name: "Greece", decimal: ',', group: '.', day_first: true, year_first: false, separator: '/', currency: "€" },
+    Place { code: "HR", name: "Croatia", decimal: ',', group: '.', day_first: true, year_first: false, separator: '.', currency: "€" },
+    Place { code: "HU", name: "Hungary", decimal: ',', group: '\u{a0}', day_first: false, year_first: true, separator: '.', currency: "Ft" },
+    Place { code: "ID", name: "Indonesia", decimal: ',', group: '.', day_first: true, year_first: false, separator: '/', currency: "Rp" },
+    Place { code: "IL", name: "Israel", decimal: '.', group: ',', day_first: true, year_first: false, separator: '.', currency: "₪" },
+    Place { code: "IN", name: "India", decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "₹" },
+    Place { code: "IR", name: "Iran", decimal: '.', group: ',', day_first: false, year_first: true, separator: '/', currency: "ریال" },
+    Place { code: "IT", name: "Italy", decimal: ',', group: '.', day_first: true, year_first: false, separator: '/', currency: "€" },
+    Place { code: "KR", name: "South Korea", decimal: '.', group: ',', day_first: false, year_first: true, separator: '.', currency: "₩" },
+    Place { code: "KZ", name: "Kazakhstan", decimal: ',', group: '\u{a0}', day_first: true, year_first: false, separator: '.', currency: "₸" },
+    Place { code: "LT", name: "Lithuania", decimal: ',', group: '\u{a0}', day_first: false, year_first: true, separator: '-', currency: "€" },
+    Place { code: "LV", name: "Latvia", decimal: ',', group: '\u{a0}', day_first: true, year_first: false, separator: '.', currency: "€" },
+    Place { code: "ME", name: "Montenegro", decimal: ',', group: '.', day_first: true, year_first: false, separator: '.', currency: "€" },
+    Place { code: "MX", name: "Mexico", decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "$" },
+    Place { code: "NL", name: "Netherlands", decimal: ',', group: '.', day_first: true, year_first: false, separator: '-', currency: "€" },
+    Place { code: "NO", name: "Norway", decimal: ',', group: '\u{a0}', day_first: true, year_first: false, separator: '.', currency: "kr" },
+    Place { code: "PL", name: "Poland", decimal: ',', group: '\u{a0}', day_first: true, year_first: false, separator: '.', currency: "zł" },
+    Place { code: "PT", name: "Portugal", decimal: ',', group: '.', day_first: true, year_first: false, separator: '/', currency: "€" },
+    Place { code: "RO", name: "Romania", decimal: ',', group: '.', day_first: true, year_first: false, separator: '.', currency: "RON" },
+    Place { code: "RS", name: "Serbia", decimal: ',', group: '.', day_first: true, year_first: false, separator: '.', currency: "RSD" },
+    Place { code: "RU", name: "Russia", decimal: ',', group: '\u{a0}', day_first: true, year_first: false, separator: '.', currency: "₽" },
+    Place { code: "SE", name: "Sweden", decimal: ',', group: '\u{a0}', day_first: false, year_first: true, separator: '-', currency: "kr" },
+    Place { code: "SI", name: "Slovenia", decimal: ',', group: '.', day_first: true, year_first: false, separator: '.', currency: "€" },
+    Place { code: "SK", name: "Slovakia", decimal: ',', group: '\u{a0}', day_first: true, year_first: false, separator: '.', currency: "€" },
+    Place { code: "UA", name: "Ukraine", decimal: ',', group: '\u{a0}', day_first: true, year_first: false, separator: '.', currency: "₴" },
+    Place { code: "US", name: "United States", decimal: '.', group: ',', day_first: false, year_first: false, separator: '/', currency: "$" },
+    Place { code: "ZA", name: "South Africa", decimal: ',', group: '\u{a0}', day_first: true, year_first: false, separator: '/', currency: "R" },
 ];
 
 impl Locale {
@@ -246,83 +288,22 @@ impl Locale {
     /// language Desk has no words for writes English; a region Desk does
     /// not know, or none, takes the one of the language.
     pub fn of(language: &str, region: Option<&str>) -> Self {
-        let portuguese = language.eq_ignore_ascii_case("pt");
-        let fallback = if portuguese { "BR" } else { "US" };
+        let words = words_of(language).unwrap_or(crate::words::WORDS[0]);
+        // A language Desk has no words for keeps its region.
+        let fallback = words_of(language).map_or("US", |w| w.region);
         let region = region
-            .and_then(|r| {
-                REGIONS
-                    .iter()
-                    .find(|(code, ..)| code.eq_ignore_ascii_case(r))
-            })
-            .or_else(|| REGIONS.iter().find(|(code, ..)| *code == fallback))
-            .copied()
-            .unwrap_or(("US", '.', ',', false, '/', "$"));
-        let (_, decimal, group, day_first, date_separator, currency) = region;
-        let (months, weekdays, of) = if portuguese {
-            (
-                [
-                    "janeiro",
-                    "fevereiro",
-                    "março",
-                    "abril",
-                    "maio",
-                    "junho",
-                    "julho",
-                    "agosto",
-                    "setembro",
-                    "outubro",
-                    "novembro",
-                    "dezembro",
-                ],
-                [
-                    "domingo",
-                    "segunda-feira",
-                    "terça-feira",
-                    "quarta-feira",
-                    "quinta-feira",
-                    "sexta-feira",
-                    "sábado",
-                ],
-                "de",
-            )
-        } else {
-            (
-                [
-                    "January",
-                    "February",
-                    "March",
-                    "April",
-                    "May",
-                    "June",
-                    "July",
-                    "August",
-                    "September",
-                    "October",
-                    "November",
-                    "December",
-                ],
-                [
-                    "Sunday",
-                    "Monday",
-                    "Tuesday",
-                    "Wednesday",
-                    "Thursday",
-                    "Friday",
-                    "Saturday",
-                ],
-                "",
-            )
-        };
+            .and_then(|r| REGIONS.iter().find(|g| g.code.eq_ignore_ascii_case(r)))
+            .or_else(|| REGIONS.iter().find(|g| g.code == fallback))
+            .or_else(|| REGIONS.iter().find(|g| g.code == "US"))
+            .expect("the United States are a region");
         Self {
-            decimal,
-            group,
-            currency: currency.to_owned(),
-            day_first,
-            date_separator,
-            months,
-            weekdays,
-            of,
-            portuguese,
+            decimal: region.decimal,
+            group: region.group,
+            currency: region.currency.to_owned(),
+            day_first: region.day_first,
+            date_separator: region.separator,
+            year_first: region.year_first,
+            words,
         }
     }
 
@@ -331,6 +312,7 @@ impl Locale {
     /// date fields of the text are (EST-27, PXV-09). Unlike the patterns of
     /// cells, a lone `y` is the whole year.
     pub fn date(&self, days: f64, pattern: &str) -> String {
+        let with_day = has_day(pattern);
         let chars: Vec<char> = pattern.chars().collect();
         let mut out = String::new();
         // The symbols since the last quoted text.
@@ -339,7 +321,7 @@ impl Locale {
         while i < chars.len() {
             let c = chars[i];
             if c == '\'' {
-                out += &custom_date(days, &std::mem::take(&mut symbols), self);
+                out += &custom_date(days, &std::mem::take(&mut symbols), self, with_day);
                 // Quoted text, where '' is a quote, inside quotes or out.
                 if chars.get(i + 1) == Some(&'\'') {
                     out.push('\'');
@@ -371,22 +353,37 @@ impl Locale {
             }
             i += 1;
         }
-        out += &custom_date(days, &symbols, self);
+        out += &custom_date(days, &symbols, self, with_day);
         out
     }
 
     /// The locale of a tag such as `pt-BR`, `en-GB` or `pt_BR.UTF-8`: its
     /// language and its region.
     pub fn from_tag(tag: &str) -> Self {
+        let full = tag;
         let tag = tag.split(['.', '@']).next().unwrap_or_default();
         let mut parts = tag.split(['-', '_']);
         let language = parts.next().unwrap_or_default();
+        let rest: Vec<&str> = parts.collect();
         // The region is the part of two letters or three digits, after a
         // script of four letters if there is one.
-        let region = parts.find(|p| {
+        let region = rest.iter().copied().find(|p| {
             (p.len() == 2 && p.chars().all(|c| c.is_ascii_alphabetic()))
                 || (p.len() == 3 && p.chars().all(|c| c.is_ascii_digit()))
         });
+        // A language written in two scripts has words for each, as
+        // Serbian, `sr-Latn` (B-043); `sr@latin` is the same of a system.
+        let script = rest
+            .iter()
+            .find(|p| p.len() == 4 && p.chars().all(|c| c.is_ascii_alphabetic()))
+            .map(|s| (*s).to_owned())
+            .or_else(|| full.contains("@latin").then(|| "Latn".to_owned()));
+        if let Some(script) = script {
+            let code = format!("{language}-{script}");
+            if words_of(&code).is_some() {
+                return Self::of(&code, region);
+            }
+        }
         Self::of(language, region)
     }
 }
@@ -544,21 +541,26 @@ fn in_base(n: f64, base: u8, places: u8, twos: bool) -> String {
 fn date_text(days: f64, date: DateStyle, time: TimeStyle, locale: &Locale) -> String {
     let day = days.floor();
     let (y, m, d) = date_from_days(day as i64);
-    let month = locale.months[(m as usize).saturating_sub(1).min(11)];
-    let weekday = locale.weekdays[((day as i64 + 6).rem_euclid(7)) as usize];
-    let short_month: String = month.chars().take(3).collect();
+    let words = locale.words;
+    let month = (m as usize).saturating_sub(1).min(11);
+    let weekday = words.weekdays[((day as i64 + 6).rem_euclid(7)) as usize];
+    let pattern = |pattern: &str| {
+        pattern
+            .replace("{weekday}", weekday)
+            .replace("{month}", words.months_of[month])
+            .replace("{mon}", words.short_months[month])
+            .replace("{d}", &d.to_string())
+            .replace("{y}", &y.to_string())
+    };
+    let sep = locale.date_separator;
     let date_part = match date {
         DateStyle::None => String::new(),
-        DateStyle::Short if locale.day_first => {
-            format!("{d:02}{sep}{m:02}{sep}{y:04}", sep = locale.date_separator)
-        }
-        DateStyle::Short => format!("{m}{sep}{d}{sep}{y:04}", sep = locale.date_separator),
-        DateStyle::Medium if locale.of.is_empty() => format!("{short_month} {d}, {y}"),
-        DateStyle::Medium => format!("{d} {of} {short_month}. {of} {y}", of = locale.of),
-        DateStyle::Long if locale.of.is_empty() => format!("{month} {d}, {y}"),
-        DateStyle::Long => format!("{d} {of} {month} {of} {y}", of = locale.of),
-        DateStyle::Full if locale.of.is_empty() => format!("{weekday}, {month} {d}, {y}"),
-        DateStyle::Full => format!("{weekday}, {d} {of} {month} {of} {y}", of = locale.of),
+        DateStyle::Short if locale.year_first => format!("{y:04}{sep}{m:02}{sep}{d:02}"),
+        DateStyle::Short if locale.day_first => format!("{d:02}{sep}{m:02}{sep}{y:04}"),
+        DateStyle::Short => format!("{m}{sep}{d}{sep}{y:04}"),
+        DateStyle::Medium => pattern(words.medium),
+        DateStyle::Long => pattern(words.long),
+        DateStyle::Full => pattern(words.full),
         DateStyle::Iso => format!("{y:04}-{m:02}-{d:02}"),
     };
     let seconds = ((days - day) * 86_400.0).round() as i64;
@@ -575,7 +577,9 @@ fn date_text(days: f64, date: DateStyle, time: TimeStyle, locale: &Locale) -> St
     }
 }
 
-fn duration_text(days: f64, style: DurationStyle, pt: bool) -> String {
+/// A length of time in days, in weeks, days, hours, minutes and seconds
+/// with the words of a language (B-043).
+fn duration_text(days: f64, style: DurationStyle, words: &Words) -> String {
     let negative = days < 0.0;
     let total = (days.abs() * 86_400.0).round() as i64;
     let sign = if negative { "-" } else { "" };
@@ -587,59 +591,27 @@ fn duration_text(days: f64, style: DurationStyle, pt: bool) -> String {
             total % 60
         );
     }
-    let parts = [
-        (
-            total / 604_800,
-            "sem",
-            "semana",
-            "semanas",
-            "w",
-            "week",
-            "weeks",
-        ),
-        (total / 86_400 % 7, "d", "dia", "dias", "d", "day", "days"),
-        (
-            total / 3600 % 24,
-            "h",
-            "hora",
-            "horas",
-            "h",
-            "hour",
-            "hours",
-        ),
-        (
-            total / 60 % 60,
-            "min",
-            "minuto",
-            "minutos",
-            "m",
-            "minute",
-            "minutes",
-        ),
-        (
-            total % 60,
-            "s",
-            "segundo",
-            "segundos",
-            "s",
-            "second",
-            "seconds",
-        ),
+    let counts = [
+        total / 604_800,
+        total / 86_400 % 7,
+        total / 3600 % 24,
+        total / 60 % 60,
+        total % 60,
     ];
     let mut out = Vec::new();
-    for (n, pt_short, pt_one, pt_many, en_short, en_one, en_many) in parts {
+    for (n, (short, forms)) in counts.into_iter().zip(words.units) {
         if n == 0 {
             continue;
         }
-        out.push(match (style, pt) {
-            (DurationStyle::Compact, true) => format!("{n}{pt_short}"),
-            (DurationStyle::Compact, false) => format!("{n}{en_short}"),
-            (_, true) => format!("{n} {}", if n == 1 { pt_one } else { pt_many }),
-            (_, false) => format!("{n} {}", if n == 1 { en_one } else { en_many }),
+        out.push(if style == DurationStyle::Compact {
+            format!("{n}{short}")
+        } else {
+            let form = (words.plural)(n.unsigned_abs()).min(forms.len() - 1);
+            format!("{n} {}", forms[form])
         });
     }
     if out.is_empty() {
-        return "0s".into();
+        return format!("0{}", words.units[4].0);
     }
     format!("{sign}{}", out.join(" "))
 }
@@ -838,15 +810,28 @@ fn number_by_pattern(n: f64, pattern: &str, locale: &Locale) -> String {
     format!("{prefix}{sign}{out}{suffix}")
 }
 
+/// Whether a pattern of a date has its day, outside quoted text: a month
+/// beside a day is declined in some languages.
+fn has_day(pattern: &str) -> bool {
+    let mut quoted = false;
+    pattern.chars().any(|c| {
+        if c == '\'' {
+            quoted = !quoted;
+        }
+        !quoted && c == 'd'
+    })
+}
+
 /// A date written by a custom pattern such as `dd/MM/yyyy HH:mm`
-/// (TAB-30).
-fn custom_date(days: f64, pattern: &str, locale: &Locale) -> String {
+/// (TAB-30), with the months declined when `with_day`.
+fn custom_date(days: f64, pattern: &str, locale: &Locale, with_day: bool) -> String {
     let day = days.floor();
     let (y, m, d) = date_from_days(day as i64);
     let seconds = ((days - day) * 86_400.0).round() as i64;
     let (h, mi, s) = (seconds / 3600 % 24, seconds / 60 % 60, seconds % 60);
-    let weekday = locale.weekdays[((day as i64 + 6).rem_euclid(7)) as usize];
-    let month = locale.months[(m as usize).saturating_sub(1).min(11)];
+    let words = locale.words;
+    let weekday = ((day as i64 + 6).rem_euclid(7)) as usize;
+    let month = (m as usize).saturating_sub(1).min(11);
     let mut out = String::new();
     let chars: Vec<char> = pattern.chars().collect();
     let mut i = 0;
@@ -868,8 +853,11 @@ fn custom_date(days: f64, pattern: &str, locale: &Locale) -> String {
                 out += &match n {
                     1 => m.to_string(),
                     2 => format!("{m:02}"),
-                    3 => month.chars().take(3).collect(),
-                    _ => month.to_owned(),
+                    3 => words.short_months[month].to_owned(),
+                    // The month declined, or with its preposition, only
+                    // beside a day: "18 ноября", but "ноябрь 2026".
+                    _ if with_day => words.months_of[month].to_owned(),
+                    _ => words.months[month].to_owned(),
                 }
             }
             'd' => {
@@ -880,10 +868,10 @@ fn custom_date(days: f64, pattern: &str, locale: &Locale) -> String {
                 }
             }
             'E' => {
-                out += &if n <= 3 {
-                    weekday.chars().take(3).collect()
+                out += if n <= 3 {
+                    words.short_weekdays[weekday]
                 } else {
-                    weekday.to_owned()
+                    words.weekdays[weekday]
                 }
             }
             'H' => {
@@ -964,7 +952,7 @@ impl Format {
 
     /// A value written in this format.
     pub fn show(&self, value: &Value, locale: &Locale) -> Shown {
-        let pt = locale.portuguese;
+        let words = locale.words;
         let numeric = |text: String, red: bool| Shown {
             text,
             red,
@@ -991,11 +979,10 @@ impl Format {
             }
             Value::Bool(b) => {
                 return Shown {
-                    text: match (b, pt) {
-                        (true, true) => "VERDADEIRO",
-                        (false, true) => "FALSO",
-                        (true, false) => "TRUE",
-                        (false, false) => "FALSE",
+                    text: if *b {
+                        words.true_word
+                    } else {
+                        words.false_word
                     }
                     .to_owned(),
                     ..Shown::default()
@@ -1007,7 +994,7 @@ impl Format {
                     match self {
                         Self::DateTime { date, time } => date_text(*d, *date, *time, locale),
                         Self::Custom(c) if is_date_pattern(&c.pattern) => {
-                            custom_date(*d, &c.pattern, locale)
+                            custom_date(*d, &c.pattern, locale, has_day(&c.pattern))
                         }
                         _ => {
                             let time = if d.fract() == 0.0 {
@@ -1029,8 +1016,8 @@ impl Format {
             Value::Duration(d) => {
                 return numeric(
                     match self {
-                        Self::Duration { style } => duration_text(*d, *style, pt),
-                        _ => duration_text(*d, DurationStyle::Compact, pt),
+                        Self::Duration { style } => duration_text(*d, *style, words),
+                        _ => duration_text(*d, DurationStyle::Compact, words),
                     },
                     false,
                 );
@@ -1075,8 +1062,13 @@ impl Format {
                         left_symbol: Some(symbol.clone()),
                     }
                 } else {
-                    let space = if pt { "\u{a0}" } else { "" };
-                    let (text, red) = signed(format!("{symbol}{space}{body}"), neg, *negative);
+                    let space = if words.currency_space { "\u{a0}" } else { "" };
+                    let amount = if words.currency_after {
+                        format!("{body}{space}{symbol}")
+                    } else {
+                        format!("{symbol}{space}{body}")
+                    };
+                    let (text, red) = signed(amount, neg, *negative);
                     numeric(text, red)
                 }
             }
@@ -1105,7 +1097,10 @@ impl Format {
             }
             Self::Custom(c) => {
                 if is_date_pattern(&c.pattern) {
-                    return numeric(custom_date(n, &c.pattern, locale), false);
+                    return numeric(
+                        custom_date(n, &c.pattern, locale, has_day(&c.pattern)),
+                        false,
+                    );
                 }
                 let (text, red) = custom_number(n, &c.pattern, locale);
                 numeric(text, red)
@@ -1139,10 +1134,15 @@ pub fn parse_input<T: crate::CellText>(
     if format.is_text() {
         return (Content::Text(T::from_plain(text)), None);
     }
-    match trimmed.to_uppercase().as_str() {
-        "TRUE" | "VERDADEIRO" => return (Content::Bool(true), None),
-        "FALSE" | "FALSO" => return (Content::Bool(false), None),
-        _ => {}
+    // True and false in English, as formulas write them, in Portuguese,
+    // as Desk read them before its other languages, and in the language
+    // of the document (B-043).
+    let upper = trimmed.to_uppercase();
+    if matches!(upper.as_str(), "TRUE" | "VERDADEIRO") || upper == locale.words.true_word {
+        return (Content::Bool(true), None);
+    }
+    if matches!(upper.as_str(), "FALSE" | "FALSO") || upper == locale.words.false_word {
+        return (Content::Bool(false), None);
     }
     if let Some((n, typed)) = parse_number(trimmed, locale) {
         let new_format = match (format, typed) {
@@ -1199,7 +1199,28 @@ pub fn parse_number(text: &str, locale: &Locale) -> Option<(f64, Option<Format>)
             negative: Negative::Minus,
         });
     }
-    for symbol in [locale.currency.as_str(), "R$", "US$", "$", "€", "£", "¥"] {
+    let symbols = [locale.currency.as_str(), "R$", "US$", "$", "€", "£", "¥"];
+    // A symbol after the amount, as many languages write it: "12,50 €"
+    // (B-043).
+    for symbol in symbols {
+        if let Some(rest) = s.strip_suffix(symbol)
+            && rest.trim_end().ends_with(|c: char| c.is_ascii_digit())
+        {
+            s = rest.trim().to_owned();
+            format = Some(Format::Currency {
+                symbol: symbol.to_owned(),
+                decimals: 2,
+                thousands: true,
+                negative: Negative::Minus,
+                accounting: false,
+            });
+            break;
+        }
+    }
+    for symbol in symbols {
+        if format.is_some() {
+            break;
+        }
         if let Some(rest) = s.strip_prefix(symbol) {
             let rest = rest.trim().to_owned();
             match rest.strip_prefix(['-', '−']) {
@@ -1252,6 +1273,29 @@ pub fn parse_number(text: &str, locale: &Locale) -> Option<(f64, Option<Format>)
                 precision: FractionPrecision::UpTo(1),
             }),
         ));
+    }
+    // A date with dots, as 18.11.2026, is a date, not a number with
+    // groups (B-043).
+    if format.is_none() && s.matches('.').count() >= 2 && parse_date(&s, locale).is_some() {
+        return None;
+    }
+    // Groups of three digits parted by a space, as many regions write
+    // them, or by an apostrophe, as Switzerland does: "1 234,50".
+    if s.contains([' ', '\u{202f}', '’', '\'']) {
+        let mut parts = s.split([' ', '\u{202f}', '’', '\'']);
+        let head = parts.next().unwrap_or_default();
+        let grouped = !head.is_empty()
+            && head.len() <= 3
+            && head.chars().all(|c| c.is_ascii_digit())
+            && parts.all(|p| {
+                p.get(..3)
+                    .is_some_and(|d| d.chars().all(|c| c.is_ascii_digit()))
+                    && !p[3..].starts_with(|c: char| c.is_ascii_digit())
+            });
+        if !grouped {
+            return None;
+        }
+        s.retain(|c| !matches!(c, ' ' | '\u{202f}' | '’' | '\''));
     }
     // Digits, with the separators of the locale or of plain numbers.
     let has_exp = s.contains(['e', 'E']);
@@ -1449,6 +1493,97 @@ mod tests {
         assert_eq!(
             Locale::en_us().date(46_344.5, "d/M/yy HH:mm"),
             "18/11/26 12:00"
+        );
+    }
+
+    #[test]
+    fn b_043_each_language_writes_dates_durations_and_money_in_its_words() {
+        let long = Format::DateTime {
+            date: DateStyle::Long,
+            time: TimeStyle::None,
+        };
+        let short = Format::DateTime {
+            date: DateStyle::Short,
+            time: TimeStyle::None,
+        };
+        let day = Value::Date(46_344.0);
+        let shown = |format: &Format, value: &Value, tag: &str| {
+            format.show(value, &Locale::from_tag(tag)).text
+        };
+        assert_eq!(shown(&long, &day, "de-DE"), "18. November 2026");
+        // The month of a date with a day is declined.
+        assert_eq!(shown(&long, &day, "ru-RU"), "18 ноября 2026 г.");
+        assert_eq!(shown(&long, &day, "hu-HU"), "2026. november 18.");
+        assert_eq!(shown(&short, &day, "hu-HU"), "2026.11.18");
+        assert_eq!(shown(&short, &day, "sv-SE"), "2026-11-18");
+        assert_eq!(shown(&long, &day, "sr@latin"), "18. novembar 2026.");
+        assert_eq!(shown(&long, &day, "sr-Latn-RS"), "18. novembar 2026.");
+        assert_eq!(shown(&long, &day, "sr-RS"), "18. новембар 2026.");
+        // A length of time in the plural forms of the language.
+        let words = Format::Duration {
+            style: DurationStyle::Full,
+        };
+        let days = |n: f64| Value::Duration(n);
+        assert_eq!(shown(&words, &days(2.0), "pl"), "2 dni");
+        assert_eq!(shown(&words, &days(22.0 / 24.0), "pl"), "22 godziny");
+        assert_eq!(shown(&words, &days(5.0 / 24.0), "pl"), "5 godzin");
+        assert_eq!(shown(&words, &days(1.0 / 24.0), "ru"), "1 час");
+        assert_eq!(shown(&words, &days(3.0 / 24.0), "ru"), "3 часа");
+        assert_eq!(shown(&words, &days(20.0 / 1440.0), "ro"), "20 de minute");
+        // The currency symbol after the amount, and true and false.
+        let money = Format::Currency {
+            symbol: "€".into(),
+            decimals: 2,
+            thousands: true,
+            negative: Negative::Minus,
+            accounting: false,
+        };
+        assert_eq!(
+            shown(&money, &Value::Number(1234.5), "de-DE"),
+            "1.234,50\u{a0}€"
+        );
+        assert_eq!(shown(&Format::Automatic, &Value::Bool(true), "fr"), "VRAI");
+        let read = |text: &str, tag: &str| {
+            parse_input::<String>(text, &Format::Automatic, &Locale::from_tag(tag)).0
+        };
+        assert_eq!(read("wahr", "de"), Content::Bool(true));
+        assert_eq!(read("FALSE", "de"), Content::Bool(false));
+        // Another language's words stay text, but Portuguese ones are read
+        // everywhere, as before.
+        assert!(matches!(read("wahr", "fr"), Content::Text(_)));
+        assert_eq!(read("Verdadeiro", "en"), Content::Bool(true));
+        // A date with dots stays a date when it is typed again.
+        let ru = Locale::from_tag("ru-RU");
+        let shown_day = short.show(&day, &ru).text;
+        assert_eq!(shown_day, "18.11.2026");
+        assert_eq!(read(&shown_day, "ru-RU"), Content::Date(Num(46_344.0)));
+        assert_eq!(read("2026.11.18", "hu-HU"), Content::Date(Num(46_344.0)));
+        assert_eq!(
+            read("1.234.567", "de-DE"),
+            Content::Number(Num(1_234_567.0))
+        );
+        // Numbers and amounts typed as they are shown.
+        assert_eq!(read("1\u{a0}234,50", "pl-PL"), Content::Number(Num(1234.5)));
+        assert_eq!(read("1 234,50", "pl-PL"), Content::Number(Num(1234.5)));
+        assert_eq!(read("1’234.50", "de-CH"), Content::Number(Num(1234.5)));
+        assert!(matches!(read("12 34", "pl-PL"), Content::Text(_)));
+        let typed =
+            parse_input::<String>("12,50 €", &Format::Automatic, &Locale::from_tag("de-DE"));
+        assert_eq!(typed.0, Content::Number(Num(12.5)));
+        assert!(matches!(typed.1, Some(Format::Currency { .. })));
+        let shown_money = money
+            .show(&Value::Number(-1234.5), &Locale::from_tag("fr-FR"))
+            .text;
+        assert_eq!(read(&shown_money, "fr-FR"), Content::Number(Num(-1234.5)));
+        // A month without a day stands alone.
+        assert_eq!(
+            Locale::from_tag("ru").date(46_344.0, "MMMM y"),
+            "ноябрь 2026"
+        );
+        assert_eq!(Locale::from_tag("ru").date(46_344.0, "d MMMM"), "18 ноября");
+        assert_eq!(
+            Locale::from_tag("ca").date(46_344.0, "MMMM 'de' y"),
+            "novembre de 2026"
         );
     }
 

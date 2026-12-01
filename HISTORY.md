@@ -30,6 +30,9 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
   the cursor comes into them (#340).
 * Added: The guide of Desk Writer, opened by F1 and Help in the main
   menu, in English and Brazilian Portuguese (#341).
+* Added: Dates, lengths of time, true and false and amounts in the
+  words of 38 languages, with the numbers of 42 regions, and the
+  interface mirrored in Hebrew, Persian, Arabic and Urdu (#342).
 
 * Added: The plan of phase W5 of Desk Writer, its files: opening Word
   and current Pages documents and LibreOffice ODT in full, exporting

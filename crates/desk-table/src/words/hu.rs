@@ -1,0 +1,33 @@
+// SPDX-FileCopyrightText: 2026 Desk contributors
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+//! Hungarian, where a noun after a number stays singular.
+
+use super::{Words, one_form};
+
+#[rustfmt::skip]
+pub static WORDS: Words = Words {
+    code: "hu",
+    name: "Hungarian",
+    region: "HU",
+    months: ["január", "február", "március", "április", "május", "június", "július", "augusztus", "szeptember", "október", "november", "december"],
+    months_of: ["január", "február", "március", "április", "május", "június", "július", "augusztus", "szeptember", "október", "november", "december"],
+    short_months: ["jan", "febr", "márc", "ápr", "máj", "jún", "júl", "aug", "szept", "okt", "nov", "dec"],
+    weekdays: ["vasárnap", "hétfő", "kedd", "szerda", "csütörtök", "péntek", "szombat"],
+    short_weekdays: ["v", "h", "k", "sze", "cs", "p", "szo"],
+    long: "{y}. {month} {d}.",
+    medium: "{y}. {mon} {d}.",
+    full: "{y}. {month} {d}., {weekday}",
+    true_word: "IGAZ",
+    false_word: "HAMIS",
+    plural: one_form,
+    units: [
+        ("hét", &["hét"]),
+        ("n", &["nap"]),
+        ("ó", &["óra"]),
+        ("p", &["perc"]),
+        ("mp", &["másodperc"]),
+    ],
+    currency_after: true,
+    currency_space: true,
+};

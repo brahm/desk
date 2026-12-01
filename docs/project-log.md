@@ -4159,6 +4159,14 @@ paragraph, and objects on a second page.
   uses the license of the repository, GPL-3.0-or-later, as the choice
   of another license for the documentation is the owner's. Nothing moved
   to another phase.
+- *Dates and numbers in 38 languages (step 8a, B-043):* the months,
+  declined where a date with a day declines them, the days, the long
+  dates, the units of a length of time in each plural form, true and
+  false, and the side of the currency symbol, for every language of
+  po/LANGUAGES.md, from the Unicode CLDR, with 42 regions. The interface
+  is mirrored in Hebrew and Persian. *For native speakers:* Persian and
+  Hindi have Latin digits and the Gregorian calendar for now. Nothing
+  moved to another phase.
 
 ## Decisions, with their reasons and consequences
 

@@ -665,6 +665,10 @@ pub fn run(info: AppInfo, opener: Option<&'static Opener>) -> gtk::glib::ExitCod
             gtk::IconTheme::for_display(&display).add_resource_path(ICONS);
         }
         gtk::Window::set_default_icon_name(info.id);
+        // Hebrew and Persian mirror the windows (GNM-08).
+        if i18n::interface_is_rtl() {
+            gtk::Widget::set_default_direction(gtk::TextDirection::Rtl);
+        }
         load_css();
         add_actions(app, info, opener);
         app.set_accels_for_action("app.quit", &["<Control>q"]);

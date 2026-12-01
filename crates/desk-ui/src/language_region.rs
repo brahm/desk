@@ -9,38 +9,121 @@
 use adw::prelude::*;
 use desk_model::Language;
 use desk_model::table::{
-    DateStyle, Format, LANGUAGES, Locale, Negative, REGIONS, TimeStyle, Value,
+    DateStyle, Format, Locale, Negative, Place, REGIONS, TimeStyle, Value, WORDS, Words, words_of,
 };
 use gtk::{gio, glib};
 
 use crate::editing::TextEditor;
 use crate::i18n::tr;
 
-/// The name of a language Desk writes dates and numbers in.
-fn language_name(code: &str) -> String {
-    match code {
+/// The name of a language Desk writes dates and numbers in, translated;
+/// the English one of its words for one this list misses.
+fn language_name(words: &Words) -> String {
+    match words.code {
+        "be" => tr("Belarusian"),
+        "bg" => tr("Bulgarian"),
+        "ca" => tr("Catalan"),
+        "cs" => tr("Czech"),
+        "de" => tr("German"),
+        "el" => tr("Greek"),
+        "en" => tr("English"),
+        "eo" => tr("Esperanto"),
+        "es" => tr("Spanish"),
+        "eu" => tr("Basque"),
+        "fa" => tr("Persian"),
+        "fr" => tr("French"),
+        "gl" => tr("Galician"),
+        "he" => tr("Hebrew"),
+        "hi" => tr("Hindi"),
+        "hr" => tr("Croatian"),
+        "hu" => tr("Hungarian"),
+        "id" => tr("Indonesian"),
+        "it" => tr("Italian"),
+        "kk" => tr("Kazakh"),
+        "ko" => tr("Korean"),
+        "lt" => tr("Lithuanian"),
+        "lv" => tr("Latvian"),
+        "nb" => tr("Norwegian Bokmål"),
+        "nl" => tr("Dutch"),
+        "nn" => tr("Norwegian Nynorsk"),
+        "oc" => tr("Occitan"),
+        "pa" => tr("Punjabi"),
+        "pl" => tr("Polish"),
         "pt" => tr("Portuguese"),
-        _ => tr("English"),
+        "ro" => tr("Romanian"),
+        "ru" => tr("Russian"),
+        "sk" => tr("Slovak"),
+        "sl" => tr("Slovenian"),
+        "sr" => tr("Serbian"),
+        "sr-Latn" => tr("Serbian (Latin)"),
+        "sv" => tr("Swedish"),
+        "uk" => tr("Ukrainian"),
+        _ => words.name.to_owned(),
     }
 }
 
-/// The name of a region Desk knows.
-fn region_name(code: &str) -> String {
-    match code {
+/// The name of a region Desk knows, translated; its English one for one
+/// this list misses.
+fn region_name(place: &Place) -> String {
+    match place.code {
+        "001" => tr("Esperanto speakers"),
         "AR" => tr("Argentina"),
+        "AT" => tr("Austria"),
         "AU" => tr("Australia"),
+        "BE" => tr("Belgium"),
+        "BG" => tr("Bulgaria"),
         "BR" => tr("Brazil"),
+        "BY" => tr("Belarus"),
         "CA" => tr("Canada"),
+        "CH" => tr("Switzerland"),
+        "CZ" => tr("Czechia"),
         "DE" => tr("Germany"),
         "ES" => tr("Spain"),
         "FR" => tr("France"),
         "GB" => tr("United Kingdom"),
+        "GR" => tr("Greece"),
+        "HR" => tr("Croatia"),
+        "HU" => tr("Hungary"),
+        "ID" => tr("Indonesia"),
+        "IL" => tr("Israel"),
+        "IN" => tr("India"),
+        "IR" => tr("Iran"),
         "IT" => tr("Italy"),
+        "KR" => tr("South Korea"),
+        "KZ" => tr("Kazakhstan"),
+        "LT" => tr("Lithuania"),
+        "LV" => tr("Latvia"),
+        "ME" => tr("Montenegro"),
         "MX" => tr("Mexico"),
+        "NL" => tr("Netherlands"),
+        "NO" => tr("Norway"),
+        "PL" => tr("Poland"),
         "PT" => tr("Portugal"),
+        "RO" => tr("Romania"),
+        "RS" => tr("Serbia"),
+        "RU" => tr("Russia"),
+        "SE" => tr("Sweden"),
+        "SI" => tr("Slovenia"),
+        "SK" => tr("Slovakia"),
+        "UA" => tr("Ukraine"),
+        "US" => tr("United States"),
         "ZA" => tr("South Africa"),
-        _ => tr("United States"),
+        _ => place.name.to_owned(),
     }
+}
+
+/// The languages Desk has the words of, by their names in the interface.
+fn known_languages() -> Vec<(&'static Words, String)> {
+    let mut all: Vec<_> = WORDS.iter().map(|w| (*w, language_name(w))).collect();
+    all.sort_by_key(|(_, name)| name.to_lowercase());
+    all
+}
+
+/// The regions Desk knows, by their names in the interface.
+fn known_regions() -> Vec<(&'static Place, String)> {
+    let mut all: Vec<_> = REGIONS.iter().map(|r| (r, region_name(r))).collect();
+    all.sort_by_key(|(_, name)| name.to_lowercase());
+    all
 }
 
 /// The language and region of the system, from `LANG`, as the document
@@ -53,18 +136,28 @@ fn system() -> String {
 /// the language when the document follows the system, and the region of
 /// the language when the tag has none.
 fn parts(tag: &str) -> (Option<&'static str>, &'static str) {
+    let full = tag;
     let tag = tag.split(['.', '@']).next().unwrap_or_default();
     let mut pieces = tag.split(['-', '_']);
     let language = pieces.next().unwrap_or_default();
-    let known = LANGUAGES
+    let rest: Vec<&str> = pieces.collect();
+    // Serbian in the Latin script has words of its own (B-043).
+    // `sr@latin` is how a system names Serbian in the Latin script.
+    let script = rest
         .iter()
-        .find(|(code, _)| code.eq_ignore_ascii_case(language));
-    let region = pieces
-        .filter_map(|p| REGIONS.iter().find(|r| r.0.eq_ignore_ascii_case(p)))
-        .map(|r| r.0)
+        .find(|p| p.len() == 4 && p.chars().all(|c| c.is_ascii_alphabetic()))
+        .copied()
+        .or_else(|| full.contains("@latin").then_some("Latn"));
+    let known = script
+        .and_then(|s| words_of(&format!("{language}-{s}")))
+        .or_else(|| words_of(language));
+    let region = rest
+        .iter()
+        .filter_map(|p| REGIONS.iter().find(|r| r.code.eq_ignore_ascii_case(p)))
+        .map(|r| r.code)
         .next();
-    let fallback = known.map_or("US", |(_, region)| *region);
-    (known.map(|(code, _)| *code), region.unwrap_or(fallback))
+    let fallback = known.map_or("US", |w| w.region);
+    (known.map(|w| w.code), region.unwrap_or(fallback))
 }
 
 /// The tag of a language and a region; the undetermined language when the
@@ -127,10 +220,14 @@ pub fn present(parent: &impl IsA<gtk::Widget>, editor: &TextEditor) {
     };
 
     let mut languages = vec![match system_language {
-        Some(code) => tr("System ({language})").replace("{language}", &language_name(code)),
+        Some(code) => tr("System ({language})").replace(
+            "{language}",
+            &words_of(code).map_or_else(String::new, language_name),
+        ),
         None => tr("System"),
     }];
-    languages.extend(LANGUAGES.iter().map(|(code, _)| language_name(code)));
+    let known = known_languages();
+    languages.extend(known.iter().map(|(_, name)| name.clone()));
     let names: Vec<&str> = languages.iter().map(String::as_str).collect();
     let language_row = adw::ComboRow::builder()
         .title(tr("_Language"))
@@ -138,18 +235,21 @@ pub fn present(parent: &impl IsA<gtk::Widget>, editor: &TextEditor) {
         .model(&gtk::StringList::new(&names))
         .build();
     let chosen = language
-        .and_then(|l| LANGUAGES.iter().position(|(code, _)| *code == l))
+        .and_then(|l| known.iter().position(|(w, _)| w.code == l))
         .map_or(0, |i| i + 1);
     language_row.set_selected(chosen as u32);
 
-    let regions: Vec<String> = REGIONS.iter().map(|r| region_name(r.0)).collect();
-    let names: Vec<&str> = regions.iter().map(String::as_str).collect();
+    let places = known_regions();
+    let names: Vec<&str> = places.iter().map(|(_, name)| name.as_str()).collect();
     let region_row = adw::ComboRow::builder()
         .title(tr("_Region"))
         .use_underline(true)
         .model(&gtk::StringList::new(&names))
         .build();
-    let at = REGIONS.iter().position(|r| r.0 == region).unwrap_or(0);
+    let at = places
+        .iter()
+        .position(|(r, _)| r.code == region)
+        .unwrap_or(0);
     region_row.set_selected(at as u32);
 
     let group = adw::PreferencesGroup::new();
@@ -184,11 +284,11 @@ pub fn present(parent: &impl IsA<gtk::Widget>, editor: &TextEditor) {
         move || {
             let language = (language_row.selected() as usize)
                 .checked_sub(1)
-                .and_then(|i| LANGUAGES.get(i))
-                .map(|(code, _)| *code);
-            let region = REGIONS
+                .and_then(|i| known.get(i))
+                .map(|(w, _)| w.code);
+            let region = places
                 .get(region_row.selected() as usize)
-                .map_or("US", |r| r.0);
+                .map_or("US", |(r, _)| r.code);
             (language, region)
         }
     };
@@ -236,9 +336,27 @@ mod tests {
         assert_eq!(parts("pt"), (Some("pt"), "BR"));
         assert_eq!(parts("en-GB"), (Some("en"), "GB"));
         assert_eq!(parts("pt_PT.UTF-8"), (Some("pt"), "PT"));
-        assert_eq!(parts("fr-FR"), (None, "FR"));
+        assert_eq!(parts("fr-FR"), (Some("fr"), "FR"));
+        assert_eq!(parts("xx-FR"), (None, "FR"));
+        assert_eq!(parts("sr_RS.UTF-8@latin"), (Some("sr-Latn"), "RS"));
+        assert_eq!(parts("sr-Latn-RS"), (Some("sr-Latn"), "RS"));
         assert_eq!(tag(Some("en"), "BR"), Language::new("en-BR"));
         assert_eq!(tag(None, "BR"), Language::undetermined());
+    }
+
+    #[test]
+    fn b_043_every_language_and_region_has_a_name_to_translate() {
+        // A name the match misses would show in English in every
+        // language: each code has its arm.
+        let source = include_str!("language_region.rs");
+        for words in WORDS {
+            let arm = format!("\"{}\" => tr(\"{}\")", words.code, words.name);
+            assert!(source.contains(&arm), "{arm}");
+        }
+        for place in REGIONS {
+            let arm = format!("\"{}\" => tr(\"{}\")", place.code, place.name);
+            assert!(source.contains(&arm), "{arm}");
+        }
     }
 
     #[test]

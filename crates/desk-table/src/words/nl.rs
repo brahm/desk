@@ -1,0 +1,33 @@
+// SPDX-FileCopyrightText: 2026 Desk contributors
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+//! Dutch, of the Netherlands and Belgium.
+
+use super::{Words, one_and_many};
+
+#[rustfmt::skip]
+pub static WORDS: Words = Words {
+    code: "nl",
+    name: "Dutch",
+    region: "NL",
+    months: ["januari", "februari", "maart", "april", "mei", "juni", "juli", "augustus", "september", "oktober", "november", "december"],
+    months_of: ["januari", "februari", "maart", "april", "mei", "juni", "juli", "augustus", "september", "oktober", "november", "december"],
+    short_months: ["jan", "feb", "mrt", "apr", "mei", "jun", "jul", "aug", "sep", "okt", "nov", "dec"],
+    weekdays: ["zondag", "maandag", "dinsdag", "woensdag", "donderdag", "vrijdag", "zaterdag"],
+    short_weekdays: ["zo", "ma", "di", "wo", "do", "vr", "za"],
+    long: "{d} {month} {y}",
+    medium: "{d} {mon} {y}",
+    full: "{weekday} {d} {month} {y}",
+    true_word: "WAAR",
+    false_word: "ONWAAR",
+    plural: one_and_many,
+    units: [
+        ("w", &["week", "weken"]),
+        ("d", &["dag", "dagen"]),
+        ("u", &["uur", "uur"]),
+        ("min", &["minuut", "minuten"]),
+        ("s", &["seconde", "seconden"]),
+    ],
+    currency_after: false,
+    currency_space: true,
+};

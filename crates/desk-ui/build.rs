@@ -53,9 +53,9 @@ fn unquote(text: &str) -> String {
 
 /// Reads the messages of a PO file and its plural rule. Fuzzy and
 /// untranslated messages are left out, so that the English shows.
-fn read_po(text: &str) -> (Vec<Message>, String) {
+fn read_po(text: &str) -> (Vec<Message>, (String, usize)) {
     let mut messages = Vec::new();
-    let mut plural = String::from("n != 1");
+    let mut plural = (String::from("n != 1"), 2);
     for entry in text.split("\n\n") {
         let mut fuzzy = false;
         let mut fields: Vec<(String, String)> = Vec::new();
@@ -81,12 +81,16 @@ fn read_po(text: &str) -> (Vec<Message>, String) {
         let Some(id) = get("msgid") else { continue };
         if id.is_empty() {
             if let Some(header) = get("msgstr")
-                && let Some(rule) = header
-                    .lines()
-                    .find_map(|l| l.strip_prefix("Plural-Forms:"))
-                    .and_then(|f| f.split("plural=").nth(1))
+                && let Some(forms) = header.lines().find_map(|l| l.strip_prefix("Plural-Forms:"))
             {
-                plural = rule.trim().trim_end_matches(';').trim().to_owned();
+                let rule = forms.split("plural=").nth(1).unwrap_or("n != 1");
+                let count = forms
+                    .split("nplurals=")
+                    .nth(1)
+                    .and_then(|n| n.split(';').next())
+                    .and_then(|n| n.trim().parse().ok())
+                    .unwrap_or(2);
+                plural = (rule.trim().trim_end_matches(';').trim().to_owned(), count);
             }
             continue;
         }
@@ -121,12 +125,7 @@ fn translations() {
         let text =
             std::fs::read_to_string(&path).unwrap_or_else(|e| panic!("{}: {e}", path.display()));
         let (mut messages, plural) = read_po(&text);
-        let rule = match plural.replace(' ', "").as_str() {
-            "(n!=1)" | "n!=1" => "Plural::NotOne",
-            "(n>1)" | "n>1" => "Plural::MoreThanOne",
-            "0" => "Plural::None",
-            other => panic!("{language}: the plural rule {other} is not known yet"),
-        };
+        let (rule, forms) = plural;
         // Sorted by key, for a binary search.
         let key = |m: &Message| match &m.context {
             Some(context) => format!("{context}\u{4}{}", m.id),
@@ -135,7 +134,7 @@ fn translations() {
         messages.sort_by_key(key);
         let _ = writeln!(
             out,
-            "    Catalog {{ language: {language:?}, plural: {rule}, messages: &["
+            "    Catalog {{ language: {language:?}, plural: Plural {{ rule: {rule:?}, forms: {forms} }}, messages: &["
         );
         for message in &messages {
             let _ = writeln!(

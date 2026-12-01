@@ -11,28 +11,182 @@
 
 use std::sync::OnceLock;
 
-/// How a language picks the plural form of a number.
+/// How a language picks the plural form of a number: the `plural=`
+/// expression of the header of its catalog, in the C syntax of gettext,
+/// such as `n%10==1 && n%100!=11 ? 0 : 1` (GNM-09).
 #[derive(Clone, Copy, Debug)]
-#[allow(
-    dead_code,
-    reason = "only the rules of the languages built in are used"
-)]
-pub(crate) enum Plural {
-    /// One form for 1, another for the rest, as in English.
-    NotOne,
-    /// One form for 0 and 1, another for the rest, as in Brazilian
-    /// Portuguese and French.
-    MoreThanOne,
-    /// One form for every number.
-    None,
+pub(crate) struct Plural {
+    /// The expression.
+    rule: &'static str,
+    /// How many forms the catalog gives a message (`nplurals`).
+    forms: usize,
 }
 
 impl Plural {
+    /// The form of a number: an index into the translations of a message,
+    /// never past the last.
     fn form(self, n: u64) -> usize {
-        match self {
-            Self::NotOne => usize::from(n != 1),
-            Self::MoreThanOne => usize::from(n > 1),
-            Self::None => 0,
+        let mut parser = Expression {
+            tokens: tokens(self.rule),
+            at: 0,
+            n,
+        };
+        let form = parser.ternary();
+        usize::try_from(form)
+            .unwrap_or(0)
+            .min(self.forms.saturating_sub(1))
+    }
+}
+
+/// The tokens of a plural expression: numbers, `n`, and operators.
+fn tokens(rule: &str) -> Vec<&str> {
+    let mut out = Vec::new();
+    let mut rest = rule.trim();
+    while let Some(c) = rest.chars().next() {
+        if c.is_whitespace() {
+            rest = &rest[c.len_utf8()..];
+            continue;
+        }
+        let len = if c.is_ascii_digit() {
+            rest.find(|c: char| !c.is_ascii_digit())
+                .unwrap_or(rest.len())
+        } else if ["==", "!=", "<=", ">=", "&&", "||"]
+            .iter()
+            .any(|op| rest.starts_with(op))
+        {
+            2
+        } else {
+            c.len_utf8()
+        };
+        out.push(&rest[..len]);
+        rest = &rest[len..];
+    }
+    out
+}
+
+/// A plural expression read and worked out at once, for one number.
+struct Expression<'a> {
+    tokens: Vec<&'a str>,
+    at: usize,
+    n: u64,
+}
+
+impl<'a> Expression<'a> {
+    fn peek(&self) -> Option<&'a str> {
+        self.tokens.get(self.at).copied()
+    }
+
+    fn take(&mut self, token: &str) -> bool {
+        let found = self.peek() == Some(token);
+        if found {
+            self.at += 1;
+        }
+        found
+    }
+
+    fn ternary(&mut self) -> u64 {
+        let condition = self.or();
+        if self.take("?") {
+            let yes = self.ternary();
+            self.take(":");
+            let no = self.ternary();
+            if condition != 0 { yes } else { no }
+        } else {
+            condition
+        }
+    }
+
+    fn or(&mut self) -> u64 {
+        let mut value = self.and();
+        while self.take("||") {
+            let right = self.and();
+            value = u64::from(value != 0 || right != 0);
+        }
+        value
+    }
+
+    fn and(&mut self) -> u64 {
+        let mut value = self.equality();
+        while self.take("&&") {
+            let right = self.equality();
+            value = u64::from(value != 0 && right != 0);
+        }
+        value
+    }
+
+    fn equality(&mut self) -> u64 {
+        let mut value = self.relation();
+        loop {
+            if self.take("==") {
+                value = u64::from(value == self.relation());
+            } else if self.take("!=") {
+                value = u64::from(value != self.relation());
+            } else {
+                return value;
+            }
+        }
+    }
+
+    fn relation(&mut self) -> u64 {
+        let mut value = self.sum();
+        loop {
+            if self.take("<=") {
+                value = u64::from(value <= self.sum());
+            } else if self.take(">=") {
+                value = u64::from(value >= self.sum());
+            } else if self.take("<") {
+                value = u64::from(value < self.sum());
+            } else if self.take(">") {
+                value = u64::from(value > self.sum());
+            } else {
+                return value;
+            }
+        }
+    }
+
+    fn sum(&mut self) -> u64 {
+        let mut value = self.product();
+        loop {
+            if self.take("+") {
+                value = value.wrapping_add(self.product());
+            } else if self.take("-") {
+                value = value.wrapping_sub(self.product());
+            } else {
+                return value;
+            }
+        }
+    }
+
+    fn product(&mut self) -> u64 {
+        let mut value = self.unary();
+        loop {
+            if self.take("*") {
+                value = value.wrapping_mul(self.unary());
+            } else if self.take("/") {
+                value = value.checked_div(self.unary()).unwrap_or(0);
+            } else if self.take("%") {
+                value = value.checked_rem(self.unary()).unwrap_or(0);
+            } else {
+                return value;
+            }
+        }
+    }
+
+    fn unary(&mut self) -> u64 {
+        if self.take("!") {
+            return u64::from(self.unary() == 0);
+        }
+        if self.take("(") {
+            let value = self.ternary();
+            self.take(")");
+            return value;
+        }
+        let token = self.peek().unwrap_or("0");
+        self.at += 1;
+        if token == "n" {
+            self.n
+        } else {
+            token.parse().unwrap_or(0)
         }
     }
 }
@@ -76,6 +230,20 @@ pub const fn n_(message: &'static str) -> &'static str {
     message
 }
 
+/// The languages of the interface that read from right to left, whose
+/// windows are mirrored (GNM-08).
+const RIGHT_TO_LEFT: [&str; 4] = ["ar", "fa", "he", "ur"];
+
+/// Whether the interface is in a language read from right to left. GTK
+/// mirrors itself by the translation of its own library, which a system
+/// may lack; Desk mirrors by the catalog it chose.
+pub fn interface_is_rtl() -> bool {
+    current().is_some_and(|c| {
+        let base = c.language.split(['_', '@']).next().unwrap_or_default();
+        RIGHT_TO_LEFT.contains(&base)
+    })
+}
+
 /// A string in the language of the interface.
 pub fn tr(message: &str) -> String {
     lookup(current(), message)
@@ -114,7 +282,76 @@ mod tests {
         assert_eq!(words[catalog.plural.form(1)], "{n} palavra");
         assert_eq!(words[catalog.plural.form(0)], "{n} palavra");
         assert_eq!(words[catalog.plural.form(2)], "{n} palavras");
-        assert!(choose(&["de_DE", "C"]).is_none());
+        assert!(choose(&["xx_XX", "C"]).is_none());
+    }
+
+    #[test]
+    fn gnm_09_plural_rules_of_gettext_are_worked_out() {
+        let english = Plural {
+            rule: "n != 1",
+            forms: 2,
+        };
+        assert_eq!([0, 1, 2].map(|n| english.form(n)), [1, 0, 1]);
+        let french = Plural {
+            rule: "(n > 1)",
+            forms: 2,
+        };
+        assert_eq!([0, 1, 2].map(|n| french.form(n)), [0, 0, 1]);
+        // Russian, Ukrainian, Serbian and Croatian.
+        let slavic = Plural {
+            rule: "(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2)",
+            forms: 3,
+        };
+        assert_eq!(
+            [1, 2, 5, 11, 21, 22, 25, 111, 112].map(|n| slavic.form(n)),
+            [0, 1, 2, 2, 0, 1, 2, 2, 2]
+        );
+        // Slovenian, with four forms.
+        let slovenian = Plural {
+            rule: "(n%100==1 ? 0 : n%100==2 ? 1 : n%100==3 || n%100==4 ? 2 : 3)",
+            forms: 4,
+        };
+        assert_eq!(
+            [1, 2, 3, 5, 101, 102].map(|n| slovenian.form(n)),
+            [0, 1, 2, 3, 0, 1]
+        );
+        // One form, and a rule that gives a form past the last.
+        assert_eq!(
+            Plural {
+                rule: "0",
+                forms: 1
+            }
+            .form(7),
+            0
+        );
+        assert_eq!(
+            Plural {
+                rule: "n",
+                forms: 2
+            }
+            .form(7),
+            1
+        );
+    }
+
+    #[test]
+    fn gnm_09_every_catalog_gives_each_number_a_form_it_has() {
+        for catalog in CATALOGS {
+            for n in 0..1000 {
+                assert!(
+                    catalog.plural.form(n) < catalog.plural.forms,
+                    "{}",
+                    catalog.language
+                );
+            }
+            for (key, translations) in catalog.messages {
+                assert!(
+                    translations.len() == 1 || translations.len() == catalog.plural.forms,
+                    "{}: {key}",
+                    catalog.language
+                );
+            }
+        }
     }
 
     #[test]

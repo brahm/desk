@@ -1,0 +1,33 @@
+// SPDX-FileCopyrightText: 2026 Desk contributors
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+//! Basque. A year takes -ko or -eko by how it sounds; the long date writes -ko for every year, which a native speaker should check.
+
+use super::{Words, one_and_many};
+
+#[rustfmt::skip]
+pub static WORDS: Words = Words {
+    code: "eu",
+    name: "Basque",
+    region: "ES",
+    months: ["urtarrila", "otsaila", "martxoa", "apirila", "maiatza", "ekaina", "uztaila", "abuztua", "iraila", "urria", "azaroa", "abendua"],
+    months_of: ["urtarrilaren", "otsailaren", "martxoaren", "apirilaren", "maiatzaren", "ekainaren", "uztailaren", "abuztuaren", "irailaren", "urriaren", "azaroaren", "abenduaren"],
+    short_months: ["urt", "ots", "mar", "api", "mai", "eka", "uzt", "abu", "ira", "urr", "aza", "abe"],
+    weekdays: ["igandea", "astelehena", "asteartea", "asteazkena", "osteguna", "ostirala", "larunbata"],
+    short_weekdays: ["ig", "al", "ar", "az", "og", "or", "lr"],
+    long: "{y}ko {month} {d}a",
+    medium: "{y} {mon} {d}",
+    full: "{y}ko {month} {d}a, {weekday}",
+    true_word: "EGIA",
+    false_word: "GEZURRA",
+    plural: one_and_many,
+    units: [
+        ("aste", &["aste", "aste"]),
+        ("e", &["egun", "egun"]),
+        ("h", &["ordu", "ordu"]),
+        ("min", &["minutu", "minutu"]),
+        ("s", &["segundo", "segundo"]),
+    ],
+    currency_after: true,
+    currency_space: true,
+};

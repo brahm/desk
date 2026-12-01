@@ -1,0 +1,33 @@
+// SPDX-FileCopyrightText: 2026 Desk contributors
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+//! Serbian in the Latin script, of Serbia and Montenegro.
+
+use super::{Words, east_slavic};
+
+#[rustfmt::skip]
+pub static WORDS: Words = Words {
+    code: "sr-Latn",
+    name: "Serbian (Latin)",
+    region: "RS",
+    months: ["januar", "februar", "mart", "april", "maj", "jun", "jul", "avgust", "septembar", "oktobar", "novembar", "decembar"],
+    months_of: ["januar", "februar", "mart", "april", "maj", "jun", "jul", "avgust", "septembar", "oktobar", "novembar", "decembar"],
+    short_months: ["jan", "feb", "mar", "apr", "maj", "jun", "jul", "avg", "sep", "okt", "nov", "dec"],
+    weekdays: ["nedelja", "ponedeljak", "utorak", "sreda", "četvrtak", "petak", "subota"],
+    short_weekdays: ["ned", "pon", "uto", "sre", "čet", "pet", "sub"],
+    long: "{d}. {month} {y}.",
+    medium: "{d}. {mon} {y}.",
+    full: "{weekday}, {d}. {month} {y}.",
+    true_word: "TAČNO",
+    false_word: "NETAČNO",
+    plural: east_slavic,
+    units: [
+        ("ned", &["nedelja", "nedelje", "nedelja"]),
+        ("d", &["dan", "dana", "dana"]),
+        ("č", &["sat", "sata", "sati"]),
+        ("min", &["minut", "minuta", "minuta"]),
+        ("s", &["sekunda", "sekunde", "sekundi"]),
+    ],
+    currency_after: true,
+    currency_space: true,
+};
