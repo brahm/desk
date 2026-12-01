@@ -71,7 +71,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
   in Italian, Spanish, French, both Portuguese, German, Russian and
   Indonesian, which a test now checks in every language (#359).
 * Fixed: Open Recent in Desk Writer lists Word documents and Pages
-  templates too, as the Open dialog does.
+  templates too, as the Open dialog does (#360).
 
 * Added: The plan of phase W5 of Desk Writer, its files: opening Word
   and current Pages documents and LibreOffice ODT in full, exporting
