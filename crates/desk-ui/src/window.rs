@@ -6416,9 +6416,10 @@ fn folder_of(path: &Path) -> String {
     }
 }
 
-/// Adds a document to the recent files of the desktop (DOC-03).
+/// Adds a document to the recent files of the desktop (DOC-03): a Pages
+/// package, not the index file in it that the Open dialog may have picked.
 fn remember_recent(path: &Path) {
-    let file = gio::File::for_path(path);
+    let file = gio::File::for_path(crate::package_of(path));
     gtk::RecentManager::default().add_item(&file.uri());
 }
 

@@ -111,12 +111,22 @@ impl Header {
         start.append(&objects);
         header.pack_start(&start);
 
+        let main = main_menu(info, opens, &view);
         let menu_button = gtk::MenuButton::builder()
             .icon_name("open-menu-symbolic")
-            .menu_model(&main_menu(info, opens, &view))
+            .menu_model(&main)
             .primary(true)
             .tooltip_text(tr("Main Menu"))
             .build();
+        // Open Recent is made again each time the main menu opens, with
+        // the documents opened since.
+        if let (Some(filters), Some(recent)) = (opens, recent_in(&main)) {
+            menu_button.connect_notify_local(Some("active"), move |button, _| {
+                if button.is_active() {
+                    fill_recent(&recent, filters);
+                }
+            });
+        }
         formatting::labelled(&menu_button, &tr("Main Menu"));
         header.pack_end(&menu_button);
         let inspector_toggle = gtk::ToggleButton::builder()
@@ -290,18 +300,35 @@ pub(super) fn recent_menu(filters: Filters) -> gio::Menu {
     menu
 }
 
+/// The Open Recent submenu of a main menu, in its first section.
+fn recent_in(main: &gio::Menu) -> Option<gio::Menu> {
+    let file = main.item_link(0, "section")?;
+    (0..file.n_items())
+        .find_map(|i| file.item_link(i, "submenu"))
+        .and_then(|recent| recent.downcast().ok())
+}
+
 /// The number of documents that Open Recent lists.
 const RECENT: usize = 10;
 
 /// Puts in `menu` the recent documents of the kinds the app opens: Word
 /// documents and Pages templates too in Desk Writer, by the extensions of
-/// its Open dialog.
+/// its Open dialog, or OpenDocument text by its type. Only local files
+/// are listed, as only they open, and no text file, as a name such as
+/// `deploy.env.template` is not a Pages template.
 pub(super) fn fill_recent(menu: &gio::Menu, filters: Filters) {
     menu.remove_all();
     let mut items: Vec<_> = gtk::RecentManager::default()
         .items()
         .into_iter()
-        .filter(|item| item.exists() && opened(&item.uri(), filters))
+        .filter(|item| {
+            let mime = item.mime_type();
+            item.is_local()
+                && item.exists()
+                && !mime.starts_with("text/")
+                && (opened(&item.uri(), filters)
+                    || mime.starts_with("application/vnd.oasis.opendocument.text"))
+        })
         .collect();
     items.sort_by_key(|item| std::cmp::Reverse(item.modified().to_unix()));
     for item in items.into_iter().take(RECENT) {
@@ -318,6 +345,7 @@ pub(super) fn fill_recent(menu: &gio::Menu, filters: Filters) {
 /// Whether a document is of a kind the app opens, by the extension of its
 /// name, in any case.
 fn opened(uri: &str, filters: Filters) -> bool {
+    let uri = uri.trim_end_matches('/');
     let name = uri.rsplit('/').next().unwrap_or(uri);
     name.rsplit_once('.').is_some_and(|(_, extension)| {
         filters
@@ -600,6 +628,26 @@ mod tests {
     use super::*;
 
     #[test]
+    fn doc_03_open_recent_is_found_to_be_made_again() {
+        // Open Recent reads the recent files of GTK, which needs a display.
+        let found = crate::with_gtk(|| {
+            const OPENS: Filters = &[("Word Documents", &["docx"])];
+            let info = crate::AppInfo {
+                id: "br.com.brahm.Desk.Writer",
+                name: "Desk Writer",
+                version: "0",
+            };
+            let main = main_menu(info, Some(OPENS), &gio::Menu::new());
+            let none = main_menu(info, None, &gio::Menu::new());
+            (recent_in(&main).is_some(), recent_in(&none).is_none())
+        });
+        match found {
+            Some(found) => assert_eq!(found, (true, true)),
+            None => assert!(std::env::var_os("CI").is_none(), "no display in CI"),
+        }
+    }
+
+    #[test]
     fn doc_03_open_recent_lists_every_kind_the_app_opens() {
         const WRITER: Filters = &[
             ("OpenDocument Text", &["odt", "ott"]),
@@ -613,6 +661,7 @@ mod tests {
             "file:///home/a/notes.odt",
             "file:///home/a/form.ott",
             "file:///home/a/x.y/book.pages",
+            "file:///home/a/Book.pages/",
         ] {
             assert!(opened(uri, WRITER), "{uri}");
         }
