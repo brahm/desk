@@ -537,6 +537,7 @@ pub(crate) fn read(bytes: &[u8], files: &mut dyn FnMut(&str) -> Option<Vec<u8>>)
                 translucent: mtl.opacity < 1.0,
                 ..Material::default()
             },
+            ..Mesh::default()
         });
     }
     Ok(Read {

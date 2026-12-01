@@ -4,9 +4,11 @@
 """Makes the U3D files of the tests of desk-3d. Run it from this folder:
 python3 make_u3d.py
 
-model.u3d is written here by ECMA-363 itself, in the profile whose values
-are not compressed: a quad of two shadings in two places, with a base
-mesh and no progression. The others are made by the U3D export of
+model.u3d and sets.u3d are written here by ECMA-363 itself, in the
+profile whose values are not compressed: a quad of two shadings in two
+places, with a base mesh and no progression, a set of lines and one of
+points, a bar that a motion turns, and a file that names sets.u3d and
+quad.png beside it. The others are made by the U3D export of
 MeshLab, through PyMeshLab (pip install pymeshlab), each beside the OBJ
 of the mesh it was made from, which the tests compare it with: those
 files have no base mesh, as MeshLab writes them, and give their meshes as
@@ -109,6 +111,163 @@ def model():
         f.write(header + declarations + rest)
 
 
+def sets():
+    """A line set and a point set, written as the decoder of reference reads them,
+    in the profile whose values are not compressed (B-094): the outline
+    of a square of side 1 in the plane Z = 0, its bottom red, its right
+    side green and its top and left blue, each color given as it differs
+    from the one predicted; and two points 2 apart along X, blue by
+    their shader."""
+    def u8(*v):
+        return struct.pack("<%dB" % len(v), *v)
+
+    def node(name, resource, x=0.0):
+        return block(0xFFFFFF22, string(name) + u32(1) + string("") + matrix(x=x)
+                     + string(resource) + u32(3))
+
+    def declaration(kind, name, items, positions, diffuse, attributes):
+        return block(kind, string(name) + u32(0) + u32(0)
+                     + u32(items, positions, 0, diffuse, 0, 0) + u32(1)
+                     + u32(attributes, 0, 0)
+                     + u32(1000, 1000, 1000) + f32(0.5, 1, 1, 0.25, 1)
+                     + u32(0, 0, 0) + u32(0))
+
+    def step(split, signs, mags, items):
+        return u32(split) + u8(signs) + u32(*mags) + u32(0) + u32(len(items)) + b"".join(items)
+
+    def new(signs, mags):
+        # A normal index, then a color not the same as the last.
+        return u32(0) + u8(0) + u8(signs) + u32(*mags)
+
+    same = u32(0) + u8(1)
+    # Colors are kept as blue, green, red and alpha; each step of them
+    # is worth 0.25. Red, from nothing predicted.
+    red = new(0, (0, 0, 4, 4))
+    # Green, from the red of the line at the position split from.
+    green = new(4, (0, 4, 4, 0))
+    # Blue, from the green there.
+    blue = new(2, (4, 4, 0, 0))
+    lines = (string("FrameSet") + u32(0) + u32(0, 4)
+             + step(0, 0, (0, 0, 0), [])
+             + step(0, 0, (2, 0, 0), [u32(0, 0) + red + same])
+             + step(1, 0, (0, 2, 0), [u32(0, 1) + green + same])
+             + step(2, 1, (2, 0, 0), [u32(0, 2) + blue + same, u32(0, 0) + same + same]))
+    points = (string("DotSet") + u32(0) + u32(0, 2)
+              + step(0, 0, (0, 0, 0), [u32(0) + u32(0)])
+              + step(0, 0, (4, 0, 0), [u32(0) + u32(0)]))
+    shader = block(0xFFFFFF53, string("Blue") + u32(1) + f32(0) + u32(0x617, 0x606, 1)
+                   + u32(0, 0) + string("BlueMat"))
+    material = block(0xFFFFFF54, string("BlueMat") + u32(0x3F) + f32(0, 0, 0) + f32(0, 0, 1)
+                     + f32(0, 0, 0) + f32(0, 0, 0) + f32(0) + f32(1))
+    declarations = (chain("Frame", 0, [node("Frame", "FrameSet")])
+                    + chain("Dots", 0, [node("Dots", "DotSet", x=5),
+                                        block(0xFFFFFF45, string("Dots") + u32(1, 4, 1) + u32(1)
+                                              + string("Blue"))])
+                    + chain("FrameSet", 1, [declaration(0xFFFFFF37, "FrameSet", 4, 4, 8, 1)])
+                    + chain("DotSet", 1, [declaration(0xFFFFFF36, "DotSet", 2, 2, 0, 0)])
+                    + shader + material)
+    rest = block(0xFFFFFF3F, lines) + block(0xFFFFFF3E, points)
+    header_size = 12 + 24
+    size = header_size + len(declarations) + len(rest)
+    header = block(0x00443355, struct.pack("<hhIIQI", 0, 0, 0x4, header_size + len(declarations), size, 106))
+    with open("sets.u3d", "wb") as f:
+        f.write(header + declarations + rest)
+
+
+def animated():
+    """A bar along X, 1 long and 0.2 wide in the plane Z = 0, that its
+    node turns about Z by a motion of three keys, at twice its speed
+    (B-094): a quarter turn at 1 s, quantized as it differs from the
+    first key, then a half turn at 2 s, moved 2 along X, as plain
+    numbers."""
+    def u8(*v):
+        return struct.pack("<%dB" % len(v), *v)
+
+    node = block(0xFFFFFF22, string("Bar") + u32(1) + string("") + matrix() + string("BarMesh") + u32(3))
+    animation = block(0xFFFFFF43, string("Bar") + u32(1) + u32(0x5) + f32(1) + u32(1)
+                      + string("Turn") + u32(0) + f32(0) + f32(2) + f32(0))
+    declaration = block(
+        0xFFFFFF31,
+        string("BarMesh") + u32(0) + u32(1)
+        + u32(2, 4, 0, 0, 0, 0) + u32(1) + u32(0, 0, 0)
+        + u32(4, 4) + u32(1000, 1000, 1000) + f32(1, 1, 1, 1, 1) + f32(0.9, 0.5, 0.985)
+        + u32(0),
+    )
+    base = block(
+        0xFFFFFF3B,
+        string("BarMesh") + u32(0) + u32(2, 4, 0, 0, 0, 0)
+        + f32(0, 0, 0, 1, 0, 0, 1, 0.2, 0, 0, 0.2, 0)
+        + u32(0, 0, 1, 2) + u32(0, 0, 2, 3),
+    )
+    # A quarter turn about Z as it differs from the key before: z is
+    # sin 45 degrees in steps of 1/1024, w made of the rest.
+    quarter = u8(0) + u32(0, 0, 724)
+    motion = block(
+        0xFFFFFF56,
+        string("Turn") + u32(1) + f32(1 / 16, 1 / 1024)
+        + string("Key") + u32(3) + f32(1, 1)
+        # The first key: plain numbers, from no time, no displacement, no
+        # turn and a scale of 1.
+        + f32(0) + f32(0, 0, 0) + f32(1, 0, 0, 0) + f32(0, 0, 0)
+        # The second: quantized, 16 steps of 1/16 s later.
+        + u8(0) + u32(16) + u8(0) + u32(0, 0, 0) + quarter + u8(0) + u32(0, 0, 0)
+        # The last: plain numbers, a half turn as it is, the others as
+        # they differ.
+        + f32(1) + f32(2, 0, 0) + f32(0, 0, 0, 1) + f32(0, 0, 0),
+    )
+    declarations = chain("Bar", 0, [node, animation]) + chain("BarMesh", 1, [declaration]) + motion
+    rest = base
+    header_size = 12 + 24
+    size = header_size + len(declarations) + len(rest)
+    header = block(0x00443355, struct.pack("<hhIIQI", 0, 0, 0x4, header_size + len(declarations), size, 106))
+    with open("animated.u3d", "wb") as f:
+        f.write(header + declarations + rest)
+
+
+def beside():
+    """A file that names files beside it (B-094): sets.u3d, its world
+    hung from a group moved 10 along X, and the picture of the texture
+    of a quad, quad.png, red on its left half and blue on its right."""
+    def u8(*v):
+        return struct.pack("<%dB" % len(v), *v)
+
+    holder = chain("Holder", 0, [block(0xFFFFFF21, string("Holder") + u32(1) + string("") + matrix(x=10))])
+    reference = block(0xFFFFFF12, string("Sets") + u32(0) + u32(1) + string("sets.u3d") + u32(0) + u8(0)
+                      + string("Holder"))
+    node = block(0xFFFFFF22, string("Pic") + u32(1) + string("") + matrix(z=-5) + string("PicMesh") + u32(3))
+    shading = block(0xFFFFFF45, string("Pic") + u32(1, 1, 1) + u32(1) + string("PicShader"))
+    declaration = block(
+        0xFFFFFF31,
+        string("PicMesh") + u32(0) + u32(1)
+        + u32(2, 4, 0, 0, 0, 4) + u32(1) + u32(0, 1, 2, 0)
+        + u32(4, 4) + u32(1000, 1000, 1000) + f32(1, 1, 1, 1, 1) + f32(0.9, 0.5, 0.985)
+        + u32(0),
+    )
+    base = block(
+        0xFFFFFF3B,
+        string("PicMesh") + u32(0) + u32(2, 4, 0, 0, 0, 4)
+        + f32(0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0)
+        + f32(0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0, 0, 1, 0, 0)
+        + u32(0, 0, 0, 1, 1, 2, 2) + u32(0, 0, 0, 2, 2, 3, 3),
+    )
+    shader = block(0xFFFFFF53, string("PicShader") + u32(1) + f32(0) + u32(0x617, 0x606, 1) + u32(1, 0)
+                   + string("WhiteMat") + string("Pic") + f32(1) + u8(0, 0) + f32(0) + u8(0)
+                   + f32(*IDENTITY) + u8(0))
+    material = block(0xFFFFFF54, string("WhiteMat") + u32(0x3F) + f32(0, 0, 0) + f32(1, 1, 1)
+                     + f32(0, 0, 0) + f32(0, 0, 0) + f32(0) + f32(1))
+    # A PNG with its colors in quad.png beside the file.
+    texture = block(0xFFFFFF55, string("Pic") + u32(8, 8) + u8(0) + u32(1)
+                    + u8(2, 0x0E) + struct.pack("<H", 1) + u32(1) + string("quad.png"))
+    declarations = (holder + reference + chain("Pic", 0, [node, shading])
+                    + chain("PicMesh", 1, [declaration]) + shader + material + texture)
+    rest = base
+    header_size = 12 + 24
+    size = header_size + len(declarations) + len(rest)
+    header = block(0x00443355, struct.pack("<hhIIQI", 0, 0, 0x4, header_size + len(declarations), size, 106))
+    with open("beside.u3d", "wb") as f:
+        f.write(header + declarations + rest)
+
+
 def png(width, height, rows):
     def chunk(kind, data):
         return (struct.pack(">I", len(data)) + kind + data
@@ -157,6 +316,9 @@ if __name__ == "__main__":
         meshlab(sys.argv[1])
         sys.exit()
     model()
+    sets()
+    animated()
+    beside()
     try:
         import pymeshlab  # noqa: F401
     except ImportError:

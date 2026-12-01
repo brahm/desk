@@ -96,17 +96,13 @@ impl Writer {
         Ok(self.accessors.len() - 1)
     }
 
-    fn indices(&mut self, triangles: &[[u32; 3]]) -> Result<usize> {
-        let data: Vec<u8> = triangles
-            .iter()
-            .flatten()
-            .flat_map(|v| v.to_le_bytes())
-            .collect();
+    fn indices(&mut self, indices: &[u32]) -> Result<usize> {
+        let data: Vec<u8> = indices.iter().flat_map(|v| v.to_le_bytes()).collect();
         let view = self.view(&data)?;
         self.accessors.push(json!({
             "bufferView": view,
             "componentType": UINT,
-            "count": triangles.len() * 3,
+            "count": indices.len(),
             "type": "SCALAR",
         }));
         Ok(self.accessors.len() - 1)
@@ -272,7 +268,9 @@ pub(crate) fn write(scene: &Scene, pictures: &[Option<Vec<u8>>]) -> Result<Vec<u
     let mut skins = Vec::new();
     for (index, mesh) in scene.meshes.iter().enumerate() {
         let count = mesh.positions.len();
-        if mesh.triangles.is_empty() || count == 0 {
+        if (mesh.triangles.is_empty() && mesh.lines.is_empty() && mesh.points.is_empty())
+            || count == 0
+        {
             continue;
         }
         // The node the mesh hangs from, and its corners in its space.
@@ -374,7 +372,18 @@ pub(crate) fn write(scene: &Scene, pictures: &[Option<Vec<u8>>]) -> Result<Vec<u
             attributes.insert("COLOR_0".into(), w.floats(&mesh.colors, false)?.into());
             color[..3].copy_from_slice(&[1.0; 3]);
         }
-        let indices = w.indices(&mesh.triangles)?;
+        // Triangles, lines and points, each a primitive of the mesh
+        // (B-094).
+        let mut kinds = Vec::new();
+        for (mode, indices) in [
+            (4, mesh.triangles.as_flattened()),
+            (1, mesh.lines.as_flattened()),
+            (0, mesh.points.as_slice()),
+        ] {
+            if !indices.is_empty() {
+                kinds.push((mode, w.indices(indices)?));
+            }
+        }
         let opaque_texture = texture
             .and_then(|t| scene.textures.get(t))
             .is_none_or(|t| t.rgba.as_chunks::<4>().0.iter().all(|p| p[3] == 255));
@@ -398,16 +407,28 @@ pub(crate) fn write(scene: &Scene, pictures: &[Option<Vec<u8>>]) -> Result<Vec<u
         material.insert("pbrMetallicRoughness".into(), Json::Object(pbr));
         let material = Json::Object(material);
         materials.push(material);
-        let mut primitive = json!({
-            "attributes": attributes,
-            "indices": indices,
-            "material": materials.len() - 1,
-        });
+        let material = materials.len() - 1;
+        let mut primitives: Vec<Json> = kinds
+            .iter()
+            .map(|&(mode, indices)| {
+                let mut p = json!({
+                    "attributes": attributes,
+                    "indices": indices,
+                    "material": material,
+                });
+                if mode != 4
+                    && let Some(p) = p.as_object_mut()
+                {
+                    p.insert("mode".into(), mode.into());
+                }
+                p
+            })
+            .collect();
         let mut gltf_mesh = Map::new();
         let at = nodes.len();
         if let (Some(d), false) = (deform, targets.is_empty()) {
-            if let Some(p) = primitive.as_object_mut() {
-                p.insert("targets".into(), targets.into());
+            for p in primitives.iter_mut().filter_map(Json::as_object_mut) {
+                p.insert("targets".into(), targets.clone().into());
             }
             gltf_mesh.insert("weights".into(), json!(d.weights_at(None)));
             if d.track.is_some() && !times.is_empty() {
@@ -431,7 +452,7 @@ pub(crate) fn write(scene: &Scene, pictures: &[Option<Vec<u8>>]) -> Result<Vec<u
                 }));
             }
         }
-        gltf_mesh.insert("primitives".into(), json!([primitive]));
+        gltf_mesh.insert("primitives".into(), Json::Array(primitives));
         meshes.push(Json::Object(gltf_mesh));
         let mut node = Map::new();
         node.insert("mesh".into(), (meshes.len() - 1).into());
@@ -646,5 +667,51 @@ def Xform "Tall"
         assert_eq!(again, scene);
         scene.meshes.clear();
         assert_eq!(write(&scene, &[]), Err(Error::Empty));
+    }
+
+    #[test]
+    fn b_094_lines_and_points_are_kept_as_primitives_of_their_own() {
+        let mesh = crate::Mesh {
+            positions: vec![[0.0; 3], [1.0, 0.0, 0.0], [0.0, 1.0, 0.0]],
+            colors: vec![[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]],
+            triangles: vec![[0, 1, 2]],
+            lines: vec![[0, 1], [1, 2]],
+            points: vec![2],
+            ..crate::Mesh::default()
+        };
+        let scene = crate::Scene {
+            meshes: vec![mesh.clone()],
+            ..crate::Scene::default()
+        };
+        let again = crate::gltf::read(&write(&scene, &[]).unwrap()).unwrap();
+        // One mesh of each kind, with the same corners.
+        assert_eq!(again.meshes.len(), 3);
+        let kinds: Vec<_> = again
+            .meshes
+            .iter()
+            .map(|m| (m.triangles.len(), m.lines.clone(), m.points.clone()))
+            .collect();
+        assert_eq!(
+            kinds,
+            [
+                (1, vec![], vec![]),
+                (0, mesh.lines.clone(), vec![]),
+                (0, vec![], vec![2]),
+            ]
+        );
+        for m in &again.meshes {
+            assert_eq!((&m.positions, &m.colors), (&mesh.positions, &mesh.colors));
+        }
+        // A model of lines alone is one to keep.
+        let lines = crate::Scene {
+            meshes: vec![crate::Mesh {
+                triangles: Vec::new(),
+                points: Vec::new(),
+                ..mesh
+            }],
+            ..crate::Scene::default()
+        };
+        let again = crate::gltf::read(&write(&lines, &[]).unwrap()).unwrap();
+        assert_eq!(again.meshes[0].lines, lines.meshes[0].lines);
     }
 }

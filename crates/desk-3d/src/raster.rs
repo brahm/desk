@@ -118,6 +118,7 @@ fn draw_scene(
             center,
             scale: w.min(h) as f32 / 2.0 * 0.96 / radius,
             mid: [w as f32 / 2.0, h as f32 / 2.0],
+            pixel: samples as f32,
         };
         // The opaque meshes first, then those that let the others show
         // through, over them.
@@ -141,6 +142,7 @@ fn draw_scene(
                         &scene.textures,
                         translucent,
                     );
+                    strokes(&mut target, &camera, mesh, positions, pose, translucent);
                 }
             }
         }
@@ -164,6 +166,8 @@ struct Camera {
     center: [f32; 3],
     scale: f32,
     mid: [f32; 2],
+    /// The samples a side of a pixel.
+    pixel: f32,
 }
 
 impl Camera {
@@ -361,6 +365,136 @@ fn draw(
     }
 }
 
+/// How wide a line is, and how wide a point, in pixels of the picture.
+const LINE_WIDTH: f32 = 1.5;
+const POINT_SIZE: f32 = 3.0;
+
+/// Draws the lines and the points of a mesh, with no light, a little
+/// nearer than they are, so that a line drawn on a face shows over it
+/// (B-094).
+fn strokes(
+    target: &mut Target,
+    camera: &Camera,
+    mesh: &Mesh,
+    positions: &[[f32; 3]],
+    pose: Option<&(Matrix, Option<Matrix>)>,
+    translucent: bool,
+) {
+    if mesh.lines.is_empty() && mesh.points.is_empty() {
+        return;
+    }
+    let place = |p: [f32; 3]| pose.map_or(p, |(m, _)| point(m, p));
+    let corner = |i: u32| -> Option<([f32; 3], [f32; 4])> {
+        let p = camera.project(place(*positions.get(i as usize)?));
+        if !p.iter().all(|v| v.is_finite()) {
+            return None;
+        }
+        let mut color = mesh.material.color;
+        if let Some(c) = mesh.colors.get(i as usize) {
+            color[..3].copy_from_slice(c);
+        }
+        Some((p, color))
+    };
+    // A sample's worth of depth.
+    let bias = 1.0 / camera.scale.max(f32::MIN_POSITIVE);
+    let mut plot = |x: i64, y: i64, z: f32, color: [f32; 4]| {
+        if x < 0 || y < 0 || x as usize >= target.width || y as usize >= target.height {
+            return;
+        }
+        let at = y as usize * target.width + x as usize;
+        let z = z + bias;
+        if target.depth.get(at).is_none_or(|d| z <= *d) {
+            return;
+        }
+        let alpha = if translucent { color[3] } else { 1.0 };
+        let rgb = [color[0], color[1], color[2]].map(|c| c.clamp(0.0, 1.0) * alpha);
+        if let (Some(pixel), Some(depth)) = (target.color.get_mut(at), target.depth.get_mut(at)) {
+            if translucent {
+                for (p, c) in pixel.iter_mut().zip(rgb) {
+                    *p = c + *p * (1.0 - alpha);
+                }
+                pixel[3] = alpha + pixel[3] * (1.0 - alpha);
+            } else {
+                *pixel = [rgb[0], rgb[1], rgb[2], 1.0];
+                *depth = z;
+            }
+        }
+    };
+    let half = LINE_WIDTH * camera.pixel / 2.0;
+    for line in &mesh.lines {
+        let (Some((a, ca)), Some((b, cb))) = (corner(line[0]), corner(line[1])) else {
+            continue;
+        };
+        let (dx, dy) = (b[0] - a[0], b[1] - a[1]);
+        // Along the longer side of the picture, a span across the other
+        // at each step, each sample once.
+        let across_x = dy.abs() > dx.abs();
+        let (from, to, d_along, d_across) = if across_x {
+            (a[1], b[1], dy, dx)
+        } else {
+            (a[0], b[0], dx, dy)
+        };
+        let length = (dx * dx + dy * dy).sqrt();
+        let span = if d_along == 0.0 {
+            half
+        } else {
+            half * length / d_along.abs()
+        };
+        if !span.is_finite() {
+            continue;
+        }
+        let start = from.min(to).floor() as i64;
+        let end = from.max(to).ceil() as i64;
+        // Against a line of a broken file that leaves the picture far.
+        let limit = (target.width.max(target.height) as i64) * 2;
+        let start = start.max(-limit);
+        let end = end.min(limit);
+        for along in start..=end {
+            let centre = along as f32 + 0.5;
+            let t = if d_along == 0.0 {
+                0.0
+            } else {
+                ((centre - if across_x { a[1] } else { a[0] }) / d_along).clamp(0.0, 1.0)
+            };
+            let mid = if across_x { a[0] } else { a[1] } + t * d_across;
+            let z = a[2] + t * (b[2] - a[2]);
+            let color = zip_with(ca, cb, |p, q| p + t * (q - p));
+            let lo = ((mid - span).floor() as i64).max(-limit);
+            let hi = ((mid + span).ceil() as i64).min(limit);
+            for across in lo..hi {
+                let c = across as f32 + 0.5;
+                if (c - mid).abs() > span {
+                    continue;
+                }
+                if across_x {
+                    plot(across, along, z, color);
+                } else {
+                    plot(along, across, z, color);
+                }
+            }
+        }
+    }
+    let side = (POINT_SIZE * camera.pixel).round().max(1.0) as i64;
+    for &p in &mesh.points {
+        let Some((at, color)) = corner(p) else {
+            continue;
+        };
+        // A point of a broken file far from the picture is left out,
+        // before its corner can overflow.
+        let limit = (target.width.max(target.height) as i64 + side) as f32;
+        if at[0].abs() > limit || at[1].abs() > limit {
+            continue;
+        }
+        let x0 = (at[0] - side as f32 / 2.0).round() as i64;
+        let y0 = (at[1] - side as f32 / 2.0).round() as i64;
+        for y in y0..y0 + side {
+            for x in x0..x0 + side {
+                plot(x, y, at[2], color);
+            }
+        }
+    }
+}
+
 /// The picture at its size: the samples of each pixel averaged.
 fn resolve(target: &Target, width: usize, height: usize, samples: usize) -> Vec<u8> {
     let mut out = Vec::with_capacity(width * height * 4);
@@ -507,5 +641,68 @@ mod tests {
         let center = pixel(&image, 20, 10, 10);
         assert!((120..=135).contains(&center[3]), "{center:?}");
         assert!(center[0] <= center[3]);
+    }
+
+    #[test]
+    fn b_094_lines_and_points_are_drawn_thin_and_over_the_faces_they_lie_on() {
+        // A red square, a green line across it on its face, and a blue
+        // point at its corner.
+        let mut lines = square([1.0, 0.0, 0.0, 1.0], 0.0);
+        lines.triangles.clear();
+        lines.lines = vec![[0, 2]];
+        lines.material.color = [0.0, 1.0, 0.0, 1.0];
+        let mut points = square([0.0, 0.0, 1.0, 1.0], 0.0);
+        points.triangles.clear();
+        points.points = vec![1];
+        let scene = Scene {
+            meshes: vec![square([1.0, 0.0, 0.0, 1.0], 0.0), lines, points],
+            ..Default::default()
+        };
+        let image = render(&scene, View::default(), 100, 100).unwrap();
+        // The diagonal from the lower left to the upper right is green,
+        // the square beside it red.
+        let on = (45..55)
+            .map(|x| pixel(&image, 100, x, 50))
+            .max_by_key(|p| p[1])
+            .unwrap();
+        assert!(on[1] > 200 && on[0] < 60, "{on:?}");
+        let off = pixel(&image, 100, 40, 40);
+        assert!(off[0] > 100 && off[1] == 0, "{off:?}");
+        // A pixel or two wide.
+        let wide = (40..60)
+            .filter(|&x| pixel(&image, 100, x, 50)[1] > 100)
+            .count();
+        assert!((1..=3).contains(&wide), "{wide}");
+        // The point at the lower right corner, a few pixels square.
+        let corner = (0..100)
+            .flat_map(|y| (0..100).map(move |x| (x, y)))
+            .filter(|&(x, y)| pixel(&image, 100, x, y)[2] > 100)
+            .count();
+        assert!((4..=16).contains(&corner), "{corner}");
+        // Lines alone are a scene to draw.
+        let alone = Scene {
+            meshes: vec![scene.meshes[1].clone()],
+            ..Default::default()
+        };
+        assert!(!alone.is_empty() && alone.bounds().is_some());
+        let image = render(&alone, View::default(), 50, 50).unwrap();
+        assert!(image.chunks(4).any(|p| p[1] > 200));
+    }
+
+    #[test]
+    fn b_094_a_point_far_from_the_picture_is_left_out() {
+        // A point so far that the scene has no size to measure: drawn
+        // without overflowing.
+        let mesh = Mesh {
+            positions: vec![[0.0; 3], [1e20, 0.0, 0.0], [-1e20, 1e20, 0.0]],
+            points: vec![0, 1, 2],
+            lines: vec![[1, 2]],
+            ..Mesh::default()
+        };
+        let scene = Scene {
+            meshes: vec![mesh],
+            ..Default::default()
+        };
+        render(&scene, View::default(), 20, 20).unwrap();
     }
 }
