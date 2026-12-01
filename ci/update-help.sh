@@ -33,16 +33,38 @@ case ${1:-} in
 --check)
     yelp-check validate help/C
     fresh=$(mktemp)
-    trap 'rm -f "$fresh"' EXIT
     itstool -o "$fresh" "${pages[@]}" help/C/legal.xml
     if ! diff <(msgcat --no-location --sort-output "$fresh" | grep -v POT-Creation-Date) \
         <(msgcat --no-location --sort-output help/desk-help.pot | grep -v POT-Creation-Date) >/dev/null; then
         echo "help/desk-help.pot is out of date; run ci/update-help.sh" >&2
         exit 1
     fi
+    built=$(mktemp -d)
+    trap 'rm -rf "$fresh" "$built"' EXIT
     for language in $(languages); do
-        msgfmt --check --output-file=/dev/null "help/$language/$language.po"
-        echo "help $language: $(msgfmt --statistics --output-file=/dev/null "help/$language/$language.po" 2>&1)"
+        catalog=help/$language/$language.po
+        if [[ ! -f $catalog ]]; then
+            echo "$catalog is missing; run ci/update-help.sh" >&2
+            exit 1
+        fi
+        # The catalog holds every string of the template as it is now.
+        if ! msgcmp --use-fuzzy --use-untranslated "$catalog" help/desk-help.pot 2>/dev/null; then
+            echo "$catalog is not merged with help/desk-help.pot; run ci/update-help.sh" >&2
+            exit 1
+        fi
+        msgfmt --check --output-file="$built/$language.mo" "$catalog"
+        echo "help $language: $(msgfmt --statistics --output-file=/dev/null "$catalog" 2>&1)"
+        # The translated pages are valid Mallard too.
+        mkdir -p "$built/$language"
+        # itstool keeps the English of a translation whose markup does not
+        # match, with a warning, which fails the check.
+        itstool -m "$built/$language.mo" -o "$built/$language" "${pages[@]}" help/C/legal.xml \
+            2>"$built/$language.log"
+        if [[ -s $built/$language.log ]]; then
+            cat "$built/$language.log" >&2
+            exit 1
+        fi
+        yelp-check validate "$built/$language"
     done
     ;;
 --install)

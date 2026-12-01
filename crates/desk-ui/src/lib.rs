@@ -145,26 +145,45 @@ pub(crate) fn has_help(info: AppInfo) -> bool {
 
 /// Opens the guide of an app, at its first page, in the help browser of
 /// the desktop; a desktop without one says so.
+///
+/// In the Flatpak the guide is under `/app/share/help`, which the Yelp of
+/// the desktop does not see, and `help:` goes to it through the portal:
+/// the Yelp of the GNOME runtime, in the sandbox, reads it instead, as
+/// the runtime ships Yelp for this.
 fn show_help(app: &adw::Application, info: AppInfo) {
+    let uri = format!("help:{}", info.id);
     let window = app.active_window();
+    let sandboxed = Path::new("/.flatpak-info").exists();
+    if sandboxed && gtk::glib::find_program_in_path("yelp").is_some() {
+        let started = gio::AppInfo::create_from_commandline(
+            "yelp",
+            Some("Yelp"),
+            gio::AppInfoCreateFlags::SUPPORTS_URIS,
+        )
+        .and_then(|yelp| yelp.launch_uris(&[uri.as_str()], gio::AppLaunchContext::NONE));
+        match started {
+            Ok(()) => return,
+            Err(error) => gtk::glib::g_warning!("desk", "cannot start Yelp: {error}"),
+        }
+    }
     let parent = window.clone();
-    gtk::UriLauncher::new(&format!("help:{}", info.id)).launch(
-        window.as_ref(),
-        gio::Cancellable::NONE,
-        move |result| {
-            if let Err(error) = result {
-                gtk::glib::g_warning!("desk", "cannot open the help: {error}");
-                let dialog = adw::AlertDialog::new(
-                    Some(&tr("Cannot Open Help")),
-                    Some(&tr(
-                        "The help browser of the desktop, Yelp, is needed to read the guide.",
-                    )),
-                );
-                dialog.add_response("close", &tr("_Close"));
-                dialog.present(parent.as_ref());
-            }
-        },
-    );
+    gtk::UriLauncher::new(&uri).launch(window.as_ref(), gio::Cancellable::NONE, move |result| {
+        let Err(error) = result else { return };
+        // Closing the chooser of an app is not a failure.
+        if error.matches(gtk::DialogError::Dismissed) || error.matches(gio::IOErrorEnum::Cancelled)
+        {
+            return;
+        }
+        gtk::glib::g_warning!("desk", "cannot open the help: {error}");
+        let dialog = adw::AlertDialog::new(
+            Some(&tr("Cannot Open Help")),
+            Some(&tr(
+                "The help browser of the desktop, Yelp, is needed to read the guide.",
+            )),
+        );
+        dialog.add_response("close", &tr("_Close"));
+        dialog.present(parent.as_ref());
+    });
 }
 
 /// Whether an app is Desk Slides, whose window shows presentations
