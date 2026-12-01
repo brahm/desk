@@ -14,6 +14,6 @@ StartupNotify=true
 DBusActivatable=false
 Categories=Office;WordProcessor;GTK;
 Keywords=document;text;writer;word;pages;odt;
-Keywords[es]=documento;texto;procesador;palabra;pages;odt;
+Keywords[es]=documento;texto;procesador;editor;word;palabra;pages;odt;
 Keywords[pt_BR]=documento;texto;editor;palavra;pages;odt;
 MimeType=application/vnd.oasis.opendocument.text;application/vnd.oasis.opendocument.text-template;application/vnd.apple.pages;application/x-iwork-pages-sffpages;application/vnd.openxmlformats-officedocument.wordprocessingml.document;
