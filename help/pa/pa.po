@@ -389,7 +389,7 @@ msgstr "ਤਬਦੀਲੀਆਂ ਟਰੈਕ ਕਰੋ"
 #. (itstool) path: section/p
 #: help/C/review.page:26
 msgid "Press <gui>Track Changes</gui> in the bar of comments and changes. From then on, what is typed and deleted shows in the color of its author until it is accepted or rejected. The menu of the bar accepts or rejects the change selected, or all of them, and turns tracking off."
-msgstr "ਟਿੱਪਣੀਆਂ ਅਤੇ ਤਬਦੀਲੀਆਂ ਦੀ ਪੱਟੀ ਵਿੱਚ <gui>ਤਬਦੀਲੀਆਂ ਟਰੈਕ ਕਰੋ</gui> ਦਬਾਓ। ਉਸ ਤੋਂ ਬਾਅਦ, ਜੋ ਟਾਈਪ ਕੀਤਾ ਅਤੇ ਮਿਟਾਇਆ ਜਾਂਦਾ ਹੈ ਉਹ ਆਪਣੇ ਲੇਖਕ ਦੇ ਰੰਗ ਵਿੱਚ ਵਿਖਾਈ ਦਿੰਦਾ ਹੈ ਜਦੋਂ ਤੱਕ ਉਹ ਮਨਜ਼ੂਰ ਜਾਂ ਰੱਦ ਨਹੀਂ ਹੁੰਦਾ। ਪੱਟੀ ਦਾ ਮੀਨੂ ਚੁਣੀ ਤਬਦੀਲੀ, ਜਾਂ ਸਾਰੀਆਂ, ਮਨਜ਼ੂਰ ਜਾਂ ਰੱਦ ਕਰਦਾ ਹੈ, ਅਤੇ ਟਰੈਕਿੰਗ ਬੰਦ ਕਰਦਾ ਹੈ।"
+msgstr "ਟਿੱਪਣੀਆਂ ਅਤੇ ਤਬਦੀਲੀਆਂ ਦੀ ਪੱਟੀ ਵਿੱਚ <gui>ਤਬਦੀਲੀਆਂ ਟਰੈਕ ਕਰੋ</gui> ਦਬਾਓ। ਉਸ ਤੋਂ ਬਾਅਦ, ਜੋ ਟਾਈਪ ਕੀਤਾ ਅਤੇ ਮਿਟਾਇਆ ਜਾਂਦਾ ਹੈ ਉਹ ਆਪਣੇ ਲੇਖਕ ਦੇ ਰੰਗ ਵਿੱਚ ਵਿਖਾਈ ਦਿੰਦਾ ਹੈ ਜਦੋਂ ਤੱਕ ਉਹ ਮਨਜ਼ੂਰ ਜਾਂ ਨਾਮਨਜ਼ੂਰ ਨਹੀਂ ਹੁੰਦਾ। ਪੱਟੀ ਦਾ ਮੀਨੂ ਚੁਣੀ ਤਬਦੀਲੀ, ਜਾਂ ਸਾਰੀਆਂ, ਮਨਜ਼ੂਰ ਜਾਂ ਨਾਮਨਜ਼ੂਰ ਕਰਦਾ ਹੈ, ਅਤੇ ਟਰੈਕਿੰਗ ਬੰਦ ਕਰਦਾ ਹੈ।"
 
 #. (itstool) path: section/p
 #: help/C/review.page:31

@@ -338,7 +338,7 @@ msgstr "ਮਨਜ਼ੂਰ ਕਰੋ (_A)"
 
 #: crates/desk-ui/src/change_bubble.rs:107
 msgid "_Reject"
-msgstr "ਰੱਦ ਕਰੋ (_R)"
+msgstr "ਨਾਮਨਜ਼ੂਰ ਕਰੋ (_R)"
 
 #: crates/desk-ui/src/change_bubble.rs:168
 msgid "Added:"
@@ -4222,7 +4222,7 @@ msgstr[1] "{app} ਅਚਾਨਕ ਬੰਦ ਹੋ ਗਿਆ। ਇਹਨਾਂ �
 #: crates/desk-ui/src/lib.rs:979 crates/desk-ui/src/window.rs:3797
 #: crates/desk-ui/src/window.rs:3844
 msgid "_Discard"
-msgstr "ਰੱਦ ਕਰੋ (_D)"
+msgstr "ਛੱਡ ਦਿਓ (_D)"
 
 #: crates/desk-ui/src/lib.rs:980
 msgid "_Recover"
@@ -5867,7 +5867,7 @@ msgstr "ਤਬਦੀਲੀ ਮਨਜ਼ੂਰ ਕਰੋ (_E)"
 
 #: crates/desk-ui/src/review_bar.rs:188
 msgid "Re_ject Change"
-msgstr "ਤਬਦੀਲੀ ਰੱਦ ਕਰੋ (_J)"
+msgstr "ਤਬਦੀਲੀ ਨਾਮਨਜ਼ੂਰ ਕਰੋ (_J)"
 
 #: crates/desk-ui/src/review_bar.rs:192 crates/desk-ui/src/window.rs:5274
 msgid "_Accept All Changes"
@@ -5875,7 +5875,7 @@ msgstr "ਸਾਰੀਆਂ ਤਬਦੀਲੀਆਂ ਮਨਜ਼ੂਰ ਕਰੋ
 
 #: crates/desk-ui/src/review_bar.rs:196 crates/desk-ui/src/window.rs:5273
 msgid "_Reject All Changes"
-msgstr "ਸਾਰੀਆਂ ਤਬਦੀਲੀਆਂ ਰੱਦ ਕਰੋ (_R)"
+msgstr "ਸਾਰੀਆਂ ਤਬਦੀਲੀਆਂ ਨਾਮਨਜ਼ੂਰ ਕਰੋ (_R)"
 
 #: crates/desk-ui/src/review_bar.rs:202
 msgid "_Save a Copy as Final…"
@@ -8526,7 +8526,7 @@ msgstr "ਤਬਦੀਲੀ ਮਨਜ਼ੂਰ ਕਰੋ"
 
 #: crates/desk-ui/src/undo_names.rs:178 crates/desk-ui/src/window.rs:6219
 msgid "Reject Change"
-msgstr "ਤਬਦੀਲੀ ਰੱਦ ਕਰੋ"
+msgstr "ਤਬਦੀਲੀ ਨਾਮਨਜ਼ੂਰ ਕਰੋ"
 
 #: crates/desk-ui/src/undo_names.rs:179
 msgid "Accept Changes"
@@ -8534,7 +8534,7 @@ msgstr "ਤਬਦੀਲੀਆਂ ਮਨਜ਼ੂਰ ਕਰੋ"
 
 #: crates/desk-ui/src/undo_names.rs:180
 msgid "Reject Changes"
-msgstr "ਤਬਦੀਲੀਆਂ ਰੱਦ ਕਰੋ"
+msgstr "ਤਬਦੀਲੀਆਂ ਨਾਮਨਜ਼ੂਰ ਕਰੋ"
 
 #: crates/desk-ui/src/undo_names.rs:181 crates/desk-ui/src/window.rs:6221
 msgid "Accept All Changes"
@@ -8542,7 +8542,7 @@ msgstr "ਸਾਰੀਆਂ ਤਬਦੀਲੀਆਂ ਮਨਜ਼ੂਰ ਕਰੋ
 
 #: crates/desk-ui/src/undo_names.rs:182 crates/desk-ui/src/window.rs:6225
 msgid "Reject All Changes"
-msgstr "ਸਾਰੀਆਂ ਤਬਦੀਲੀਆਂ ਰੱਦ ਕਰੋ"
+msgstr "ਸਾਰੀਆਂ ਤਬਦੀਲੀਆਂ ਨਾਮਨਜ਼ੂਰ ਕਰੋ"
 
 #: crates/desk-ui/src/undo_names.rs:186
 msgid "Author Color"
@@ -9167,7 +9167,7 @@ msgstr "ਤਬਦੀਲੀ ਟਰੈਕਿੰਗ ਬੰਦ ਕਰੋ"
 
 #: crates/desk-ui/src/window.rs:5269
 msgid "To turn off change tracking, you must accept or reject all changes."
-msgstr "ਤਬਦੀਲੀ ਟਰੈਕਿੰਗ ਬੰਦ ਕਰਨ ਲਈ, ਤੁਹਾਨੂੰ ਸਾਰੀਆਂ ਤਬਦੀਲੀਆਂ ਮਨਜ਼ੂਰ ਜਾਂ ਰੱਦ ਕਰਨੀਆਂ ਪੈਣਗੀਆਂ।"
+msgstr "ਤਬਦੀਲੀ ਟਰੈਕਿੰਗ ਬੰਦ ਕਰਨ ਲਈ, ਤੁਹਾਨੂੰ ਸਾਰੀਆਂ ਤਬਦੀਲੀਆਂ ਮਨਜ਼ੂਰ ਜਾਂ ਨਾਮਨਜ਼ੂਰ ਕਰਨੀਆਂ ਪੈਣਗੀਆਂ।"
 
 #: crates/desk-ui/src/window.rs:5712
 msgid "Dupl_icate"
