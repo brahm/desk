@@ -279,7 +279,7 @@ pub fn interface_is_rtl() -> bool {
 
 /// Languages of India, which group the digits of a number by three, then
 /// by two: 12,34,567 (lakh and crore).
-const LAKH: [&str; 1] = ["hi"];
+const LAKH: [&str; 2] = ["hi", "pa"];
 
 /// Whether the interface groups digits as the languages of India do.
 pub fn interface_groups_by_lakh() -> bool {
@@ -445,6 +445,21 @@ mod tests {
         // Zero takes the form of one, as CLDR has it for Hindi.
         let comments = lookup(Some(catalog), "{n} Comment").unwrap();
         for (n, form) in [(0, "{n} टिप्पणी"), (1, "{n} टिप्पणी"), (2, "{n} टिप्पणियाँ")]
+        {
+            assert_eq!(comments[catalog.plural.form(n)], form, "{n}");
+        }
+    }
+
+    #[test]
+    fn gnm_09_punjabi_is_built_in() {
+        let catalog = choose(&["pa_IN.UTF-8", "pa_IN", "pa", "C"]).expect("pa");
+        assert_eq!(catalog.language, "pa");
+        // As in Hindi, the access key is the Latin letter of English after
+        // the word.
+        assert_eq!(lookup(Some(catalog), "_Save").unwrap()[0], "ਸੰਭਾਲੋ (_S)");
+        // Zero takes the form of one, as CLDR has it for Punjabi.
+        let comments = lookup(Some(catalog), "{n} Comment").unwrap();
+        for (n, form) in [(0, "{n} ਟਿੱਪਣੀ"), (1, "{n} ਟਿੱਪਣੀ"), (2, "{n} ਟਿੱਪਣੀਆਂ")]
         {
             assert_eq!(comments[catalog.plural.form(n)], form, "{n}");
         }
