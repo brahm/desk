@@ -202,8 +202,15 @@ static CATALOGS: &[Catalog] = include!(concat!(env!("OUT_DIR"), "/catalogs.rs"))
 
 /// The catalog of the first language asked for that has one.
 fn choose(languages: &[&str]) -> Option<&'static Catalog> {
+    // A language written in Latin letters, as Serbian can be, takes no
+    // catalog in the letters of its own script: English, until a catalog
+    // of its own (`sr@latin`) is there.
+    let latin = languages
+        .first()
+        .is_some_and(|name| name.ends_with("@latin"));
     languages
         .iter()
+        .filter(|name| !latin || name.contains('@'))
         .find_map(|name| CATALOGS.iter().find(|c| c.language == *name))
 }
 
@@ -577,6 +584,44 @@ mod tests {
         for n in [0, 1, 2] {
             assert_eq!(words[catalog.plural.form(n)], "{n} сөз", "{n}");
         }
+    }
+
+    #[test]
+    fn gnm_09_serbian_is_built_in() {
+        let catalog = choose(&["sr_RS.UTF-8", "sr_RS", "sr", "C"]).expect("sr");
+        assert_eq!(catalog.language, "sr");
+        assert_eq!(lookup(Some(catalog), "_Save").unwrap()[0], "_Сачувај");
+        assert_eq!(
+            lookup(Some(catalog), "_Undo {action}").unwrap()[0],
+            "Опозо_ви: {action}"
+        );
+        assert_eq!(
+            lookup(Some(catalog), "thousands separator\u{4},").unwrap()[0],
+            "."
+        );
+        // Four forms, the last for one alone: 1 реч, 21 реч, 2 речи, 5 речи.
+        let words = lookup(Some(catalog), "{n} word").unwrap();
+        for (n, word) in [(1, "реч"), (21, "реч"), (2, "речи"), (5, "речи")] {
+            assert_eq!(
+                words[catalog.plural.form(n)],
+                format!("{{n}} {word}"),
+                "{n}"
+            );
+        }
+        // Serbian in Latin letters does not take the Cyrillic catalog.
+        let latin = [
+            "sr_RS.UTF-8@latin",
+            "sr_RS@latin",
+            "sr@latin",
+            "sr_RS.UTF-8",
+            "sr_RS",
+            "sr",
+            "C",
+        ];
+        assert!(choose(&latin).is_none_or(|c| c.language != "sr"));
+        let pages = lookup(Some(catalog), "{n} page").unwrap();
+        assert_eq!(pages[catalog.plural.form(3)], "{n} стране");
+        assert_eq!(pages[catalog.plural.form(11)], "{n} страна");
     }
 
     #[test]

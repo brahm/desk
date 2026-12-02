@@ -94,6 +94,8 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
   translated by Claude for native speakers to review (#369).
 * Added: Desk Writer in Kazakh, its interface and its guide,
   translated by Claude for native speakers to review (#370).
+* Added: Desk Writer in Serbian, its interface and its guide,
+  translated by Claude for native speakers to review (#371).
 
 * Added: The plan of phase W5 of Desk Writer, its files: opening Word
   and current Pages documents and LibreOffice ODT in full, exporting
