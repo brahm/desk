@@ -580,6 +580,33 @@ mod tests {
     }
 
     #[test]
+    fn gnm_09_serbian_is_built_in() {
+        let catalog = choose(&["sr_RS.UTF-8", "sr_RS", "sr", "C"]).expect("sr");
+        assert_eq!(catalog.language, "sr");
+        assert_eq!(lookup(Some(catalog), "_Save").unwrap()[0], "_Сачувај");
+        assert_eq!(
+            lookup(Some(catalog), "_Undo {action}").unwrap()[0],
+            "Опозо_ви: {action}"
+        );
+        assert_eq!(
+            lookup(Some(catalog), "thousands separator\u{4},").unwrap()[0],
+            "."
+        );
+        // Four forms, the last for one alone: 1 реч, 21 реч, 2 речи, 5 речи.
+        let words = lookup(Some(catalog), "{n} word").unwrap();
+        for (n, word) in [(1, "реч"), (21, "реч"), (2, "речи"), (5, "речи")] {
+            assert_eq!(
+                words[catalog.plural.form(n)],
+                format!("{{n}} {word}"),
+                "{n}"
+            );
+        }
+        let pages = lookup(Some(catalog), "{n} page").unwrap();
+        assert_eq!(pages[catalog.plural.form(3)], "{n} стране");
+        assert_eq!(pages[catalog.plural.form(11)], "{n} страна");
+    }
+
+    #[test]
     fn gnm_09_persian_is_built_in() {
         let catalog = choose(&["fa_IR.UTF-8", "fa_IR", "fa", "C"]).expect("fa");
         assert_eq!(catalog.language, "fa");
