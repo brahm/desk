@@ -481,6 +481,30 @@ mod tests {
     }
 
     #[test]
+    fn gnm_09_ukrainian_is_built_in() {
+        let catalog = choose(&["uk_UA.UTF-8", "uk_UA", "uk", "C"]).expect("uk");
+        assert_eq!(catalog.language, "uk");
+        assert_eq!(lookup(Some(catalog), "_Save").unwrap()[0], "_Зберегти");
+        assert_eq!(
+            lookup(Some(catalog), "thousands separator\u{4},").unwrap()[0],
+            "\u{202f}"
+        );
+        // Ukrainian has three forms: a number ending in 1 but not 11; one
+        // ending in 2 to 4 but not 12 to 14; and every other number.
+        let words = lookup(Some(catalog), "{n} word").unwrap();
+        let word = |n| words[catalog.plural.form(n)];
+        for n in [1, 21, 101] {
+            assert_eq!(word(n), "{n} слово", "{n}");
+        }
+        for n in [2, 3, 22, 104] {
+            assert_eq!(word(n), "{n} слова", "{n}");
+        }
+        for n in [0, 5, 11, 12, 111, 1000] {
+            assert_eq!(word(n), "{n} слів", "{n}");
+        }
+    }
+
+    #[test]
     fn gnm_09_polish_is_built_in() {
         let catalog = choose(&["pl_PL.UTF-8", "pl_PL", "pl", "C"]).expect("pl");
         assert_eq!(catalog.language, "pl");

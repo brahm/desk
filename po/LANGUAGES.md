@@ -122,3 +122,4 @@ is not on it.
 | `pl` | Polish | yes | yes |
 | `pt` | Portuguese (Portugal) | yes | yes |
 | `ru` | Russian | yes | yes |
+| `uk` | Ukrainian | yes | yes |
