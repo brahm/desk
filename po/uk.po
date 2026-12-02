@@ -1362,7 +1362,7 @@ msgstr "Ціле"
 
 #: crates/desk-ui/src/custom_format.rs:31 crates/desk-ui/src/tab_stops.rs:44
 msgid "Decimal"
-msgstr "Десяткове"
+msgstr "За десятковим знаком"
 
 #: crates/desk-ui/src/custom_format.rs:33
 #: crates/desk-ui/src/language_region.rs:261
@@ -4238,8 +4238,7 @@ msgid ""
 "{app} closed unexpectedly. The changes to this document were kept: {names}."
 msgid_plural ""
 "{app} closed unexpectedly. The changes to these documents were kept: {names}."
-msgstr[0] ""
-"{app} неочікувано закрився. Зміни в цьому документі збережено: {names}."
+msgstr[0] "{app} неочікувано закрився. Зміни збережено: {names}."
 msgstr[1] ""
 "{app} неочікувано закрився. Зміни в цих документах збережено: {names}."
 msgstr[2] ""
@@ -8208,21 +8207,21 @@ msgstr "Вилучити сторінки?"
 #: crates/desk-ui/src/thumbnails.rs:552
 msgid "The page and all its objects will be deleted."
 msgid_plural "The {n} pages and all their objects will be deleted."
-msgstr[0] "Сторінку та всі її об’єкти буде вилучено."
+msgstr[0] "{n} сторінку та всі її об’єкти буде вилучено."
 msgstr[1] "{n} сторінки та всі їхні об’єкти буде вилучено."
 msgstr[2] "{n} сторінок і всі їхні об’єкти буде вилучено."
 
 #: crates/desk-ui/src/thumbnails.rs:559
 msgid "Delete Section?"
 msgid_plural "Delete Sections?"
-msgstr[0] "Вилучити розділ?"
+msgstr[0] "Вилучити розділи?"
 msgstr[1] "Вилучити розділи?"
 msgstr[2] "Вилучити розділи?"
 
 #: crates/desk-ui/src/thumbnails.rs:561
 msgid "The section and all its pages will be deleted."
 msgid_plural "The {n} sections and all their pages will be deleted."
-msgstr[0] "Розділ і всі його сторінки буде вилучено."
+msgstr[0] "{n} розділ і всі його сторінки буде вилучено."
 msgstr[1] "{n} розділи та всі їхні сторінки буде вилучено."
 msgstr[2] "{n} розділів і всі їхні сторінки буде вилучено."
 
@@ -8673,7 +8672,7 @@ msgstr "Оновити зміст"
 
 #: crates/desk-ui/src/undo_names.rs:244
 msgid "Wrap Text"
-msgstr "Обтікання текстом"
+msgstr "Перенесення тексту"
 
 #: crates/desk-ui/src/undo_names.rs:250
 msgid "Convert to Page Layout"
