@@ -517,7 +517,7 @@ msgstr "Вісь категорій"
 #: crates/desk-ui/src/editing/objects.rs:1716
 #: crates/desk-ui/src/editing/objects.rs:1744 crates/desk-ui/src/effects.rs:100
 msgid "Default"
-msgstr "Типові"
+msgstr "Типово"
 
 #: crates/desk-ui/src/chart_pane.rs:57
 msgid "Pastel"
@@ -1362,7 +1362,7 @@ msgstr "Ціле"
 
 #: crates/desk-ui/src/custom_format.rs:31 crates/desk-ui/src/tab_stops.rs:44
 msgid "Decimal"
-msgstr "За десятковим знаком"
+msgstr "Десяткові"
 
 #: crates/desk-ui/src/custom_format.rs:33
 #: crates/desk-ui/src/language_region.rs:261
@@ -2336,7 +2336,7 @@ msgstr "Мова"
 
 #: crates/desk-ui/src/effects.rs:358 crates/desk-ui/src/undo_names.rs:200
 msgid "Emphasis Marks"
-msgstr "Знаки наголосу"
+msgstr "Знаки виділення"
 
 #: crates/desk-ui/src/effects.rs:364 crates/desk-ui/src/fonts.rs:387
 #: crates/desk-ui/src/undo_names.rs:225
@@ -2936,11 +2936,11 @@ msgstr "Тонкий курсив"
 
 #: crates/desk-ui/src/fonts.rs:166
 msgid "Extra Light"
-msgstr "Наддуже світлий"
+msgstr "Надсвітлий"
 
 #: crates/desk-ui/src/fonts.rs:167
 msgid "Extra Light Italic"
-msgstr "Наддуже світлий курсив"
+msgstr "Надсвітлий курсив"
 
 #: crates/desk-ui/src/fonts.rs:168
 msgid "Light"
@@ -4402,7 +4402,7 @@ msgstr "Посилання презентації"
 
 #: crates/desk-ui/src/links_pane.rs:484
 msgid "To"
-msgstr "До"
+msgstr "Кому"
 
 #: crates/desk-ui/src/links_pane.rs:486
 msgid "Bookmark in the Document"
@@ -4718,7 +4718,7 @@ msgstr "Початок"
 
 #: crates/desk-ui/src/media_pane.rs:95 crates/desk-ui/src/record_dialog.rs:136
 msgid "Stop"
-msgstr "Кінець"
+msgstr "Стоп"
 
 #: crates/desk-ui/src/media_pane.rs:96 crates/desk-ui/src/undo_names.rs:226
 msgid "Poster Frame"
@@ -6104,7 +6104,7 @@ msgstr "багатокутник вісім стоп"
 
 #: crates/desk-ui/src/shape_library.rs:263
 msgid "Four-Pointed Star"
-msgstr "Чотирикутна зірка"
+msgstr "Чотирипроменева зірка"
 
 #: crates/desk-ui/src/shape_library.rs:264
 msgid "sparkle twinkle"
@@ -6112,7 +6112,7 @@ msgstr "іскра мерехтіння"
 
 #: crates/desk-ui/src/shape_library.rs:270
 msgid "Six-Pointed Star"
-msgstr "Шестикутна зірка"
+msgstr "Шестипроменева зірка"
 
 #: crates/desk-ui/src/shape_library.rs:270
 msgid "hexagram"
@@ -8214,7 +8214,7 @@ msgstr[2] "{n} сторінок і всі їхні об’єкти буде ви
 #: crates/desk-ui/src/thumbnails.rs:559
 msgid "Delete Section?"
 msgid_plural "Delete Sections?"
-msgstr[0] "Вилучити розділи?"
+msgstr[0] "Вилучити розділ?"
 msgstr[1] "Вилучити розділи?"
 msgstr[2] "Вилучити розділи?"
 

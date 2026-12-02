@@ -574,7 +574,7 @@ msgstr "Виберіть стиль списку в полі <gui>Список</
 #. (itstool) path: info/desc
 #: help/C/text-languages.page:14
 msgid "Text from right to left, vertical text, phonetic guides and emphasis marks."
-msgstr "Текст справа наліво, вертикальний текст, фонетичні підказки та знаки наголосу."
+msgstr "Текст справа наліво, вертикальний текст, фонетичні підказки та знаки виділення."
 
 #. (itstool) path: page/title
 #: help/C/text-languages.page:17
@@ -609,7 +609,7 @@ msgstr "Для китайської, японської та корейсько�
 #. (itstool) path: section/title
 #: help/C/text-languages.page:42
 msgid "Phonetic guides and emphasis marks"
-msgstr "Фонетичні підказки та знаки наголосу"
+msgstr "Фонетичні підказки та знаки виділення"
 
 #. (itstool) path: section/p
 #: help/C/text-languages.page:43
@@ -619,7 +619,7 @@ msgstr "Щоб показати над словом, як воно читаєт�
 #. (itstool) path: section/p
 #: help/C/text-languages.page:46
 msgid "<gui>Emphasis Marks</gui>, in the <gui>Style</gui> tab, puts a dot, a sesame or a circle by each character of the selection."
-msgstr "<gui>Знаки наголосу</gui> на вкладці <gui>Стиль</gui> ставлять крапку, кунжут або коло біля кожного символу виділеного."
+msgstr "<gui>Знаки виділення</gui> на вкладці <gui>Стиль</gui> ставлять крапку, кунжут або коло біля кожного символу виділеного."
 
 #. (itstool) path: p/link
 #: help/C/legal.xml:8
