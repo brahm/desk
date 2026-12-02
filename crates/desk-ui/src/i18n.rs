@@ -706,6 +706,31 @@ mod tests {
     }
 
     #[test]
+    fn gnm_09_slovak_is_built_in() {
+        let catalog = choose(&["sk_SK.UTF-8", "sk_SK", "sk", "C"]).expect("sk");
+        assert_eq!(catalog.language, "sk");
+        assert_eq!(lookup(Some(catalog), "_Save").unwrap()[0], "_Uložiť");
+        assert_eq!(
+            lookup(Some(catalog), "_Undo {action}").unwrap()[0],
+            "_Späť: {action}"
+        );
+        // A no-break space between thousands.
+        assert_eq!(
+            lookup(Some(catalog), "thousands separator\u{4},").unwrap()[0],
+            "\u{a0}"
+        );
+        // Three forms: 1 slovo, 2 to 4 slová, 5 and more slov.
+        let words = lookup(Some(catalog), "{n} word").unwrap();
+        for (n, word) in [(1, "slovo"), (3, "slová"), (5, "slov"), (22, "slov")] {
+            assert_eq!(
+                words[catalog.plural.form(n)],
+                format!("{{n}} {word}"),
+                "{n}"
+            );
+        }
+    }
+
+    #[test]
     fn gnm_09_persian_is_built_in() {
         let catalog = choose(&["fa_IR.UTF-8", "fa_IR", "fa", "C"]).expect("fa");
         assert_eq!(catalog.language, "fa");
