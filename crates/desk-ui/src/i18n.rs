@@ -681,6 +681,31 @@ mod tests {
     }
 
     #[test]
+    fn gnm_09_swedish_is_built_in() {
+        let catalog = choose(&["sv_SE.UTF-8", "sv_SE", "sv", "C"]).expect("sv");
+        assert_eq!(catalog.language, "sv");
+        assert_eq!(lookup(Some(catalog), "_Save").unwrap()[0], "_Spara");
+        assert_eq!(
+            lookup(Some(catalog), "_Undo {action}").unwrap()[0],
+            "Å_ngra {action}"
+        );
+        // A no-break space between thousands.
+        assert_eq!(
+            lookup(Some(catalog), "thousands separator\u{4},").unwrap()[0],
+            "\u{a0}"
+        );
+        // Two forms: 1 sida, and sidor for any other count, 0 too.
+        let pages = lookup(Some(catalog), "{n} page").unwrap();
+        for (n, page) in [(0, "sidor"), (1, "sida"), (2, "sidor"), (21, "sidor")] {
+            assert_eq!(
+                pages[catalog.plural.form(n)],
+                format!("{{n}} {page}"),
+                "{n}"
+            );
+        }
+    }
+
+    #[test]
     fn gnm_09_persian_is_built_in() {
         let catalog = choose(&["fa_IR.UTF-8", "fa_IR", "fa", "C"]).expect("fa");
         assert_eq!(catalog.language, "fa");

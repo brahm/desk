@@ -28,6 +28,7 @@
   <summary xml:lang="ru">Пишите и верстайте документы</summary>
   <summary xml:lang="sr">Писање и распоређивање докумената</summary>
   <summary xml:lang="sr-Latn">Pisanje i raspoređivanje dokumenata</summary>
+  <summary xml:lang="sv">Skriv dokument och gör deras layout</summary>
   <summary xml:lang="uk">Пишіть і верстайте документи</summary>
   <developer id="br.com.brahm">
     <name>Desk contributors</name>
@@ -176,6 +177,12 @@
       zajedno i sa GNOME-om. Objedinjuje obradu teksta i raspored strana u
       jednom programu, čuva OpenDocument tekst i otvara dokumente iz
       Pages-a ’09.
+    </p>
+    <p xml:lang="sv">
+      Desk Writer är ordbehandlaren i Desk, en kontorssvit av enkla,
+      fokuserade appar gjorda för att fungera tillsammans och med GNOME.
+      Den förenar ordbehandling och sidlayout i en app, sparar
+      OpenDocument-text och öppnar dokument från Pages ’09.
     </p>
     <p xml:lang="uk">
       Desk Writer — текстовий процесор Desk, набору простих зосереджених
@@ -355,6 +362,14 @@
       panela Format, uz samostalno čuvanje sa verzijama. Komentari i praćenje
       izmena, šabloni, Word datoteke i štampanje dolaze kasnije.
     </p>
+    <p xml:lang="sv">
+      Desk Writer är under utveckling. Text, stilar, listor, avsnitt,
+      noter, innehållsförteckningar, bilder, former, textrutor, media,
+      tabeller och diagram är klara, i ett fönster där dokumenten öppnas
+      i flikar bredvid panelen Format, med automatisk sparning och
+      versioner. Kommentarer och ändringsspårning, mallar, Word-filer och
+      utskrift kommer senare.
+    </p>
     <p xml:lang="uk">
       Desk Writer у розробці. Текст, стилі, списки, розділи, примітки,
       змісти, зображення, фігури, текстові поля, медіа, таблиці й діаграми
@@ -387,6 +402,7 @@
       <caption xml:lang="ru">Отчёт с панелью «Формат» рядом</caption>
       <caption xml:lang="sr">Извештај са панелом Формат поред</caption>
       <caption xml:lang="sr-Latn">Izveštaj sa panelom Format pored</caption>
+      <caption xml:lang="sv">En rapport med panelen Format bredvid</caption>
       <caption xml:lang="uk">Звіт із панеллю «Формат» поруч</caption>
       <image>https://raw.githubusercontent.com/brahm/desk/main/data/screenshots/writer-window.png</image>
     </screenshot>
@@ -413,6 +429,7 @@
       <caption xml:lang="ru">Меню шрифтов, открытое из строки «Семейство»</caption>
       <caption xml:lang="sr">Искачући мени Фонтови, отворен из реда Породица</caption>
       <caption xml:lang="sr-Latn">Iskačući meni Fontovi, otvoren iz reda Porodica</caption>
+      <caption xml:lang="sv">Popover-menyn Typsnitt, öppnad från raden Familj</caption>
       <caption xml:lang="uk">Панель «Шрифти», відкрита з рядка «Сімейство»</caption>
       <image>https://raw.githubusercontent.com/brahm/desk/main/data/screenshots/writer-fonts.png</image>
     </screenshot>
@@ -439,6 +456,7 @@
       <caption xml:lang="ru">Поиск в строке заголовка</caption>
       <caption xml:lang="sr">Проналажење на траци заглавља</caption>
       <caption xml:lang="sr-Latn">Pronalaženje na traci zaglavlja</caption>
+      <caption xml:lang="sv">Sök, i rubrikfältet</caption>
       <caption xml:lang="uk">Пошук на панелі заголовка</caption>
       <image>https://raw.githubusercontent.com/brahm/desk/main/data/screenshots/writer-find.png</image>
     </screenshot>
@@ -465,6 +483,7 @@
       <caption xml:lang="ru">То же окно в тёмном стиле</caption>
       <caption xml:lang="sr">Исти прозор у тамном стилу</caption>
       <caption xml:lang="sr-Latn">Isti prozor u tamnom stilu</caption>
+      <caption xml:lang="sv">Samma fönster i mörk stil</caption>
       <caption xml:lang="uk">Те саме вікно в темному стилі</caption>
       <image>https://raw.githubusercontent.com/brahm/desk/main/data/screenshots/writer-dark.png</image>
     </screenshot>
