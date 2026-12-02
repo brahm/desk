@@ -1362,7 +1362,7 @@ msgstr "Całkowita"
 
 #: crates/desk-ui/src/custom_format.rs:31 crates/desk-ui/src/tab_stops.rs:44
 msgid "Decimal"
-msgstr "Dziesiętna"
+msgstr "Dziesiętnie"
 
 #: crates/desk-ui/src/custom_format.rs:33
 #: crates/desk-ui/src/language_region.rs:261
@@ -8219,7 +8219,7 @@ msgid "The page and all its objects will be deleted."
 msgid_plural "The {n} pages and all their objects will be deleted."
 msgstr[0] "Strona i wszystkie jej obiekty zostaną usunięte."
 msgstr[1] "{n} strony i wszystkie ich obiekty zostaną usunięte."
-msgstr[2] "{n} stron i wszystkie ich obiekty zostanie usuniętych."
+msgstr[2] "{n} stron i wszystkie ich obiekty zostaną usunięte."
 
 #: crates/desk-ui/src/thumbnails.rs:559
 msgid "Delete Section?"
@@ -8233,7 +8233,7 @@ msgid "The section and all its pages will be deleted."
 msgid_plural "The {n} sections and all their pages will be deleted."
 msgstr[0] "Sekcja i wszystkie jej strony zostaną usunięte."
 msgstr[1] "{n} sekcje i wszystkie ich strony zostaną usunięte."
-msgstr[2] "{n} sekcji i wszystkie ich strony zostanie usuniętych."
+msgstr[2] "{n} sekcji i wszystkie ich strony zostaną usunięte."
 
 #: crates/desk-ui/src/thumbnails.rs:665 crates/desk-ui/src/window.rs:5709
 msgid "Cu_t"
