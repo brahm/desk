@@ -99,7 +99,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 * Added: Desk Writer in Serbian in Latin letters, written from the
   Cyrillic catalog, for native speakers to review (#372).
 * Added: Desk Writer in Czech, its interface and its guide,
-  translated by Claude for native speakers to review.
+  translated by Claude for native speakers to review (#373).
 
 * Added: The plan of phase W5 of Desk Writer, its files: opening Word
   and current Pages documents and LibreOffice ODT in full, exporting
