@@ -89,7 +89,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
   translated by Claude for native speakers to review (#367).
 * Fixed: Outline Table Title, the line around the name of a table, read
   as a title in the outline view in Persian, Indonesian, Italian, Korean
-  and Romanian.
+  and Romanian (#368).
 
 * Added: The plan of phase W5 of Desk Writer, its files: opening Word
   and current Pages documents and LibreOffice ODT in full, exporting
