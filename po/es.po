@@ -2314,7 +2314,7 @@ msgstr "Mayúsculas"
 
 #: crates/desk-ui/src/effects.rs:342
 #: crates/desk-ui/src/object_styles_pane.rs:44
-#: crates/desk-ui/src/outline_view.rs:144 crates/desk-ui/src/undo_names.rs:223
+#: crates/desk-ui/src/undo_names.rs:223
 msgid "Outline"
 msgstr "Contorno"
 
@@ -8836,7 +8836,7 @@ msgstr "Añadir diapositiva"
 msgid "Navigator"
 msgstr "Navegador"
 
-#: crates/desk-ui/src/outline_view.rs:144
+#: crates/desk-ui/src/outline_view.rs:146
 msgctxt "outline view"
 msgid "Outline"
 msgstr "Esquema"

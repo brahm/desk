@@ -475,8 +475,8 @@ mod tests {
         for language in languages() {
             let catalog = choose(&[language]).expect(language);
             let view = lookup(Some(catalog), "outline view\u{4}Outline").expect(language);
-            let slides = lookup(Some(catalog), "slides\u{4}Outline").expect(language);
-            assert_eq!(view, slides, "{language}");
+            let letters = lookup(Some(catalog), "Outline").expect(language);
+            assert_ne!(view, letters, "{language}");
         }
     }
 
