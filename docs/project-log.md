@@ -4197,7 +4197,7 @@ paragraph, and objects on a second page.
   beside the Brazilian catalog of the owner, Russian, German,
   Indonesian, Hindi, Korean, Persian, Italian, Polish, Ukrainian,
   Punjabi, Dutch, Romanian, Greek, Hungarian, Kazakh, Serbian, in
-  Cyrillic and in Latin letters, Czech and Swedish.
+  Cyrillic and in Latin letters, Czech, Swedish and Slovak.
 
 ## Decisions, with their reasons and consequences
 

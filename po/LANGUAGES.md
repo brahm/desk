@@ -129,6 +129,7 @@ is not on it.
 | `pt` | Portuguese (Portugal) | yes | yes |
 | `ro` | Romanian | yes | yes |
 | `ru` | Russian | yes | yes |
+| `sk` | Slovak | yes | yes |
 | `sr` | Serbian (Cyrillic) | yes | yes |
 | `sr@latin` | Serbian (Latin) | yes | yes |
 | `sv` | Swedish | yes | yes |
