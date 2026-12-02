@@ -154,7 +154,7 @@ msgstr "Rozpoczynanie dokumentu"
 #. (itstool) path: page/p
 #: help/C/documents-new.page:19
 msgid "Press <keyseq><key>Ctrl</key><key>N</key></keyseq> to start a new document. Unless you chose a template for new documents in <gui>Preferences</gui>, the template chooser shows: pick <gui>Blank</gui> or one of the templates, and the new document opens in a tab of the window."
-msgstr "Naciśnij <keyseq><key>Ctrl</key><key>N</key></keyseq>, aby zacząć nowy dokument. Jeśli w <gui>Preferencjach</gui> nie wybrano szablonu dla nowych dokumentów, pojawia się wybór szablonu: wybierz <gui>Pusty</gui> lub jeden z szablonów, a nowy dokument otworzy się w karcie okna."
+msgstr "Naciśnij <keyseq><key>Ctrl</key><key>N</key></keyseq>, aby zacząć nowy dokument. Jeśli w oknie <gui>Preferencje</gui> nie wybrano szablonu dla nowych dokumentów, pojawia się wybór szablonu: wybierz <gui>Pusty</gui> lub jeden z szablonów, a nowy dokument otworzy się w karcie okna."
 
 #. (itstool) path: page/p
 #: help/C/documents-new.page:25
@@ -164,7 +164,7 @@ msgstr "Aby otworzyć dokument, naciśnij <keyseq><key>Ctrl</key><key>O</key></k
 #. (itstool) path: note/p
 #: help/C/documents-new.page:32
 msgid "A document saved as a template with <guiseq><gui>Main Menu</gui><gui>Save as Template…</gui></guiseq> shows under <gui>My Templates</gui> in the template chooser."
-msgstr "Dokument zapisany jako szablon poleceniem <guiseq><gui>Menu główne</gui><gui>Zapisz jako szablon…</gui></guiseq> pojawia się w <gui>Moich szablonach</gui> w wyborze szablonu."
+msgstr "Dokument zapisany jako szablon poleceniem <guiseq><gui>Menu główne</gui><gui>Zapisz jako szablon…</gui></guiseq> pojawia się w sekcji <gui>Moje szablony</gui> w wyborze szablonu."
 
 #. (itstool) path: info/desc
 #: help/C/documents-save.page:14
@@ -324,7 +324,7 @@ msgstr "Przyciski paska nagłówka dodają obiekty: <gui>Tabela</gui>, <gui>Wykr
 #. (itstool) path: page/p
 #: help/C/objects.page:25
 msgid "Drag an object to move it, or its handles to change its size. The <gui>Arrange</gui> tab of the <gui>Inspector</gui> sets its exact size, its position, its turn and how the text wraps around it. The arrow keys nudge the selected objects."
-msgstr "Przeciągnij obiekt, aby go przenieść, albo jego uchwyty, aby zmienić rozmiar. Karta <gui>Rozmieść</gui> <gui>Inspektora</gui> ustawia jego dokładny rozmiar, położenie, obrót i sposób oblewania go tekstem. Klawisze strzałek lekko przesuwają zaznaczone obiekty."
+msgstr "Przeciągnij obiekt, aby go przenieść, albo jego uchwyty, aby zmienić rozmiar. Karta <gui>Rozmieść</gui> w panelu <gui>Inspektor</gui> ustawia jego dokładny rozmiar, położenie, obrót i sposób oblewania go tekstem. Klawisze strzałek lekko przesuwają zaznaczone obiekty."
 
 #. (itstool) path: section/title
 #: help/C/objects.page:31
@@ -349,7 +349,7 @@ msgstr "Ustawianie stron"
 #. (itstool) path: page/p
 #: help/C/pages-setup.page:19
 msgid "The <gui>Document</gui> tab of the <gui>Inspector</gui> sets the paper size, the orientation, the margins and <gui>Facing Pages</gui>, and turns the headers and footers on and off. Click in a header or footer on the page to type in it; <guiseq><gui>Insert</gui><gui>Field</gui><gui>Page Number</gui></guiseq> puts the number of the page in it."
-msgstr "Karta <gui>Dokument</gui> <gui>Inspektora</gui> ustawia rozmiar papieru, orientację, marginesy i <gui>Strony widzące</gui> oraz włącza i wyłącza nagłówki i stopki. Kliknij nagłówek lub stopkę na stronie, aby w nich pisać; <guiseq><gui>Wstaw</gui><gui>Pole</gui><gui>Numer strony</gui></guiseq> wstawia w nich numer strony."
+msgstr "Karta <gui>Dokument</gui> w panelu <gui>Inspektor</gui> ustawia rozmiar papieru, orientację, marginesy i <gui>Strony sąsiadujące</gui> oraz włącza i wyłącza nagłówki i stopki. Kliknij nagłówek lub stopkę na stronie, aby w nich pisać; <guiseq><gui>Wstaw</gui><gui>Pole</gui><gui>Numer strony</gui></guiseq> wstawia w nich numer strony."
 
 #. (itstool) path: page/p
 #: help/C/pages-setup.page:25
@@ -514,7 +514,7 @@ msgstr "Tabele i wykresy"
 #. (itstool) path: page/p
 #: help/C/tables-charts.page:19
 msgid "Press <gui>Table</gui> in the header bar and pick a table. Click a cell to type in it; <key>Tab</key> goes to the next cell. The <gui>Table</gui> and <gui>Cell</gui> tabs of the <gui>Inspector</gui> set the rows, the columns, the borders and the format of the numbers."
-msgstr "Naciśnij <gui>Tabela</gui> na pasku nagłówka i wybierz tabelę. Kliknij komórkę, aby w niej pisać; <key>Tab</key> przechodzi do następnej komórki. Karty <gui>Tabela</gui> i <gui>Komórka</gui> <gui>Inspektora</gui> ustawiają wiersze, kolumny, obramowania i format liczb."
+msgstr "Naciśnij <gui>Tabela</gui> na pasku nagłówka i wybierz tabelę. Kliknij komórkę, aby w niej pisać; <key>Tab</key> przechodzi do następnej komórki. Karty <gui>Tabela</gui> i <gui>Komórka</gui> w panelu <gui>Inspektor</gui> ustawiają wiersze, kolumny, obramowania i format liczb."
 
 #. (itstool) path: page/p
 #: help/C/tables-charts.page:25
@@ -539,7 +539,7 @@ msgstr "Formatowanie tekstu"
 #. (itstool) path: page/p
 #: help/C/text-format.page:19
 msgid "Select the text and use the <gui>Style</gui> tab of the <gui>Inspector</gui>, which <keyseq><key>Ctrl</key><key>Alt</key><key>I</key></keyseq> shows and hides. It has the paragraph style, the font, its size and color, the alignment, the spacing and the lists."
-msgstr "Zaznacz tekst i użyj karty <gui>Styl</gui> <gui>Inspektora</gui>, który <keyseq><key>Ctrl</key><key>Alt</key><key>I</key></keyseq> pokazuje i ukrywa. Zawiera ona styl akapitu, czcionkę, jej rozmiar i kolor, wyrównanie, odstępy i listy."
+msgstr "Zaznacz tekst i użyj karty <gui>Styl</gui> w panelu <gui>Inspektor</gui>, który <keyseq><key>Ctrl</key><key>Alt</key><key>I</key></keyseq> pokazuje i ukrywa. Zawiera ona styl akapitu, czcionkę, jej rozmiar i kolor, wyrównanie, odstępy i listy."
 
 #. (itstool) path: page/p
 #: help/C/text-format.page:24
@@ -604,7 +604,7 @@ msgstr "Tekst pionowy"
 #. (itstool) path: section/p
 #: help/C/text-languages.page:35
 msgid "For Chinese, Japanese and Korean written in columns, turn on <gui>Vertical Text</gui> in the <gui>Document</gui> tab of the <gui>Inspector</gui>. Lines then run from top to bottom and from the right of the page to the left."
-msgstr "W przypadku chińskiego, japońskiego i koreańskiego pisanego w kolumnach włącz <gui>Tekst pionowy</gui> na karcie <gui>Dokument</gui> <gui>Inspektora</gui>. Wiersze biegną wtedy z góry na dół i od prawej strony strony do lewej."
+msgstr "W przypadku chińskiego, japońskiego i koreańskiego pisanego w kolumnach włącz <gui>Tekst pionowy</gui> na karcie <gui>Dokument</gui> w panelu <gui>Inspektor</gui>. Wiersze biegną wtedy z góry na dół i od prawej strony strony do lewej."
 
 #. (itstool) path: section/title
 #: help/C/text-languages.page:42

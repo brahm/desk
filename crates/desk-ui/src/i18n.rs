@@ -477,15 +477,17 @@ mod tests {
             lookup(Some(catalog), "thousands separator\u{4},").unwrap()[0],
             "\u{202f}"
         );
-        // Polish has three forms: 1; 2 to 4, 22 to 24; and 5 to 21, 25 on.
+        // Polish has three forms: 1; a number ending in 2 to 4, but not
+        // in 12 to 14; and every other number.
         let words = lookup(Some(catalog), "{n} word").unwrap();
         let word = |n| words[catalog.plural.form(n)];
         assert_eq!(word(1), "{n} słowo");
-        assert_eq!(word(3), "{n} słowa");
-        assert_eq!(word(22), "{n} słowa");
-        assert_eq!(word(5), "{n} słów");
-        assert_eq!(word(12), "{n} słów");
-        assert_eq!(word(21), "{n} słów");
+        for n in [2, 3, 22, 32, 104, 122] {
+            assert_eq!(word(n), "{n} słowa", "{n}");
+        }
+        for n in [0, 5, 11, 12, 21, 25, 112, 1000] {
+            assert_eq!(word(n), "{n} słów", "{n}");
+        }
     }
 
     #[test]
