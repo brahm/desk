@@ -112,6 +112,7 @@ is not on it.
 | Code | Language | Interface | Guide |
 |---|---|---|---|
 | `de` | German | yes | yes |
+| `el` | Greek | yes | yes |
 | `es` | Spanish | yes | yes |
 | `fa` | Persian | yes | yes |
 | `fr` | French | yes | yes |
