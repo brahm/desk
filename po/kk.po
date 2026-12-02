@@ -165,7 +165,7 @@ msgstr "Сыртқы жақ"
 
 #: crates/desk-ui/src/auto_numbers.rs:67
 msgid "_Format"
-msgstr "_Пішімі"
+msgstr "_Пішім"
 
 #: crates/desk-ui/src/auto_numbers.rs:72
 msgid "Include Number on _First Page"
@@ -1005,7 +1005,7 @@ msgstr "Ішкі шет"
 #: crates/desk-ui/src/chart_pane.rs:565 crates/desk-ui/src/objects_pane.rs:298
 #: crates/desk-ui/src/table_pane.rs:380
 msgid "Middle"
-msgstr "Ортасы"
+msgstr "Ортаңғы"
 
 #: crates/desk-ui/src/chart_pane.rs:566
 msgid "Inside Base"
@@ -1461,7 +1461,7 @@ msgstr "Таңдаулы пішім жасау"
 #: crates/desk-ui/src/notes_pane.rs:142 crates/desk-ui/src/tables/bars.rs:63
 #: crates/desk-ui/src/tables/inspector.rs:141 crates/desk-ui/src/window.rs:4071
 msgid "Format"
-msgstr "Пішімі"
+msgstr "Пішім"
 
 #: crates/desk-ui/src/custom_format.rs:119
 #: crates/desk-ui/src/drawing_pane.rs:76
@@ -1579,7 +1579,7 @@ msgstr "Бөлім"
 #: crates/desk-ui/src/document_controls.rs:136
 #: crates/desk-ui/src/undo_names.rs:129
 msgid "Note"
-msgstr "Ескерту"
+msgstr "Ескертпе"
 
 #: crates/desk-ui/src/document_controls.rs:138
 #: crates/desk-ui/src/format_pane.rs:123 crates/desk-ui/src/format_pane.rs:126
@@ -1629,11 +1629,11 @@ msgstr "_Алдыңғы бөлім"
 
 #: crates/desk-ui/src/document_controls.rs:163
 msgid "_Next Note"
-msgstr "Ке_лесі ескерту"
+msgstr "Ке_лесі ескертпе"
 
 #: crates/desk-ui/src/document_controls.rs:163
 msgid "_Previous Note"
-msgstr "_Алдыңғы ескерту"
+msgstr "_Алдыңғы ескертпе"
 
 #: crates/desk-ui/src/document_controls.rs:164
 msgid "_Next Comment"
@@ -1781,7 +1781,7 @@ msgstr "_Өшіргіш"
 
 #: crates/desk-ui/src/drawing_bar.rs:93
 msgid "Drawing Tools"
-msgstr "Сурет салу құралдары"
+msgstr "Сызу құралдары"
 
 #: crates/desk-ui/src/drawing_bar.rs:97 crates/desk-ui/src/drawing_bar.rs:99
 #: crates/desk-ui/src/effects.rs:218 crates/desk-ui/src/effects.rs:228
@@ -1799,28 +1799,28 @@ msgstr "Ені"
 
 #: crates/desk-ui/src/drawing_bar.rs:113
 msgid "Draw with the pointer or a stylus"
-msgstr "Нұсқағышпен не стилуспен салыңыз"
+msgstr "Нұсқағышпен не стилуспен сызыңыз"
 
 #: crates/desk-ui/src/drawing_pane.rs:34
 msgid "_Edit Drawing"
-msgstr "_Суретті түзету"
+msgstr "Сызбаны _түзету"
 
 #: crates/desk-ui/src/drawing_pane.rs:39 crates/desk-ui/src/formatting.rs:419
 #: crates/desk-ui/src/inspector.rs:83
 msgid "Drawing"
-msgstr "Сурет"
+msgstr "Сызба"
 
 #: crates/desk-ui/src/drawing_pane.rs:41
 msgid "Draw on It"
-msgstr "Үстіне салу"
+msgstr "Үстіне сызу"
 
 #: crates/desk-ui/src/drawing_pane.rs:42
 msgid "Or double click the drawing"
-msgstr "Не суретті екі рет шертіңіз"
+msgstr "Не сызбаны екі рет шертіңіз"
 
 #: crates/desk-ui/src/drawing_pane.rs:48 crates/desk-ui/src/undo_names.rs:91
 msgid "Animate Drawing"
-msgstr "Суретті анимациялау"
+msgstr "Сызбаны анимациялау"
 
 #: crates/desk-ui/src/drawing_pane.rs:50
 msgid "Its lines are drawn again, in the order they were drawn"
@@ -1832,7 +1832,7 @@ msgstr "Ұзақтығы"
 
 #: crates/desk-ui/src/drawing_pane.rs:65 crates/desk-ui/src/media_pane.rs:97
 msgid "Loop"
-msgstr "Қайталау"
+msgstr "Циклмен"
 
 #: crates/desk-ui/src/drawing_pane.rs:66
 msgid "Starts again when it ends"
@@ -1850,7 +1850,7 @@ msgstr "_Тоқтату"
 #: crates/desk-ui/src/drop_cap_pane.rs:47
 #: crates/desk-ui/src/drop_cap_pane.rs:84 crates/desk-ui/src/undo_names.rs:58
 msgid "Drop Cap"
-msgstr "Бас әріп"
+msgstr "Бастапқы әріп"
 
 #: crates/desk-ui/src/drop_cap_pane.rs:48
 msgid "The first letters as tall as several lines"
@@ -1900,15 +1900,15 @@ msgstr "Фон пішіні"
 
 #: crates/desk-ui/src/drop_cap_pane.rs:70
 msgid "Border"
-msgstr "Жиек"
+msgstr "Шекара"
 
 #: crates/desk-ui/src/drop_cap_pane.rs:71 crates/desk-ui/src/table_pane.rs:325
 msgid "Border Width"
-msgstr "Жиек ені"
+msgstr "Шекара ені"
 
 #: crates/desk-ui/src/drop_cap_pane.rs:74
 msgid "Border Style"
-msgstr "Жиек стилі"
+msgstr "Шекара стилі"
 
 #: crates/desk-ui/src/drop_cap_pane.rs:77
 msgid "Letter Size"
@@ -1927,7 +1927,7 @@ msgstr "Бұрыш радиусы"
 #: crates/desk-ui/src/drop_cap_styles.rs:165
 #: crates/desk-ui/src/drop_cap_styles.rs:169
 msgid "Drop Cap Styles"
-msgstr "Бас әріп стильдері"
+msgstr "Бастапқы әріп стильдері"
 
 #: crates/desk-ui/src/drop_cap_styles.rs:142
 msgid "Save as New Style"
@@ -1936,11 +1936,11 @@ msgstr "Жаңа стиль ретінде сақтау"
 #: crates/desk-ui/src/drop_cap_styles.rs:291
 #: crates/desk-ui/src/undo_names.rs:59
 msgid "Drop Cap Style"
-msgstr "Бас әріп стилі"
+msgstr "Бастапқы әріп стилі"
 
 #: crates/desk-ui/src/drop_cap_styles.rs:309
 msgid "Apply Drop Cap Style"
-msgstr "Бас әріп стилін қолдану"
+msgstr "Бастапқы әріп стилін қолдану"
 
 #: crates/desk-ui/src/drop_cap_styles.rs:310
 msgid "Redefine Style from Selection"
@@ -2247,7 +2247,7 @@ msgstr "Үстіндегі және астындағы сызықтар"
 
 #: crates/desk-ui/src/effects.rs:181
 msgid "Border Around"
-msgstr "Айналадағы жиек"
+msgstr "Айналадағы шекара"
 
 #: crates/desk-ui/src/effects.rs:187
 msgid "Solid"
@@ -2329,7 +2329,7 @@ msgstr "Абзац фоны"
 
 #: crates/desk-ui/src/effects.rs:366
 msgid "Borders and Rules"
-msgstr "Жиектер мен сызықтар"
+msgstr "Шекаралар мен сызықтар"
 
 #: crates/desk-ui/src/effects.rs:370
 msgid "Line Style"
@@ -2353,7 +2353,7 @@ msgstr "Мәтіннен пункт"
 
 #: crates/desk-ui/src/effects.rs:385
 msgid "Background and Borders"
-msgstr "Фон мен жиектер"
+msgstr "Фон мен шекаралар"
 
 #: crates/desk-ui/src/effects.rs:394 crates/desk-ui/src/effects.rs:405
 #: crates/desk-ui/src/undo_names.rs:236
@@ -4698,7 +4698,7 @@ msgstr "Постер кадры"
 
 #: crates/desk-ui/src/media_pane.rs:97
 msgid "Loop Back and Forth"
-msgstr "Алға-артқа қайталау"
+msgstr "Алға-артқа циклмен"
 
 #: crates/desk-ui/src/media_pane.rs:100
 msgid "Repeat"
@@ -4825,11 +4825,11 @@ msgstr "Бүйірлік панель мазмұны"
 
 #: crates/desk-ui/src/notes_pane.rs:134 crates/desk-ui/src/undo_names.rs:130
 msgid "Notes"
-msgstr "Ескертулер"
+msgstr "Ескертпелер"
 
 #: crates/desk-ui/src/notes_pane.rs:136
 msgid "Footnotes"
-msgstr "Ескертпелер"
+msgstr "Бет асты ескертпелері"
 
 #: crates/desk-ui/src/notes_pane.rs:137
 msgid "Endnotes at the End of the Document"
@@ -4869,7 +4869,7 @@ msgstr "Өз белгісі"
 
 #: crates/desk-ui/src/notes_pane.rs:168
 msgid "Footnotes and Endnotes"
-msgstr "Ескертпелер мен соңғы ескертпелер"
+msgstr "Бет асты және соңғы ескертпелер"
 
 #: crates/desk-ui/src/notes_pane.rs:170
 msgid "Insert ▸ Footnote adds a note at the cursor. Its text is edited here."
@@ -4906,7 +4906,7 @@ msgstr "Карточка"
 
 #: crates/desk-ui/src/object_styles_pane.rs:48
 msgid "Thin Border"
-msgstr "Жіңішке жиек"
+msgstr "Жіңішке шекара"
 
 #: crates/desk-ui/src/object_styles_pane.rs:76
 msgid "_Update Style from Selection"
@@ -6451,7 +6451,7 @@ msgstr "_Қалам"
 #: crates/desk-ui/src/window/header.rs:517
 #: crates/desk-ui/src/window/header.rs:536
 msgid "Dra_wing"
-msgstr "С_урет"
+msgstr "Сы_зба"
 
 #: crates/desk-ui/src/shape_popover.rs:105
 #: crates/desk-ui/src/window/header.rs:537
@@ -7199,31 +7199,31 @@ msgstr "Бөлшек"
 
 #: crates/desk-ui/src/table_pane.rs:40
 msgid "All Borders"
-msgstr "Барлық жиектер"
+msgstr "Барлық шекаралар"
 
 #: crates/desk-ui/src/table_pane.rs:41
 msgid "Outside Borders"
-msgstr "Сыртқы жиектер"
+msgstr "Сыртқы шекаралар"
 
 #: crates/desk-ui/src/table_pane.rs:42
 msgid "Inside Borders"
-msgstr "Ішкі жиектер"
+msgstr "Ішкі шекаралар"
 
 #: crates/desk-ui/src/table_pane.rs:43
 msgid "Top Border"
-msgstr "Жоғарғы жиек"
+msgstr "Жоғарғы шекара"
 
 #: crates/desk-ui/src/table_pane.rs:44
 msgid "Bottom Border"
-msgstr "Төменгі жиек"
+msgstr "Төменгі шекара"
 
 #: crates/desk-ui/src/table_pane.rs:45
 msgid "Left Border"
-msgstr "Сол жиек"
+msgstr "Сол шекара"
 
 #: crates/desk-ui/src/table_pane.rs:46
 msgid "Right Border"
-msgstr "Оң жиек"
+msgstr "Оң шекара"
 
 #: crates/desk-ui/src/table_pane.rs:51
 msgid "Greater Than"
@@ -7339,11 +7339,11 @@ msgstr "Ұяшықтағы мәтінді тасымалдау"
 
 #: crates/desk-ui/src/table_pane.rs:321
 msgid "No Borders"
-msgstr "Жиектерсіз"
+msgstr "Шекарасыз"
 
 #: crates/desk-ui/src/table_pane.rs:324 crates/desk-ui/src/undo_names.rs:190
 msgid "Borders"
-msgstr "Жиектер"
+msgstr "Шекаралар"
 
 #: crates/desk-ui/src/table_pane.rs:345
 msgid "Highlight When"
@@ -7401,7 +7401,7 @@ msgstr "Ондық таңбаларды көбейту"
 
 #: crates/desk-ui/src/tables/bars.rs:66
 msgid "Fill and Borders"
-msgstr "Құю және жиектер"
+msgstr "Құю және шекаралар"
 
 #: crates/desk-ui/src/tables/bars.rs:69 crates/desk-ui/src/tables/bars.rs:70
 msgid "Cell Fill"
@@ -7409,7 +7409,7 @@ msgstr "Ұяшыққа құю"
 
 #: crates/desk-ui/src/tables/bars.rs:73 crates/desk-ui/src/tables/bars.rs:74
 msgid "Cell Borders"
-msgstr "Ұяшық жиектері"
+msgstr "Ұяшық шекаралары"
 
 #: crates/desk-ui/src/tables/bars.rs:82
 msgid "More Cell Options"
@@ -8379,7 +8379,7 @@ msgstr "Сурет кірістіру"
 
 #: crates/desk-ui/src/undo_names.rs:89
 msgid "Draw"
-msgstr "Сурет салу"
+msgstr "Сызу"
 
 #: crates/desk-ui/src/undo_names.rs:90
 msgid "Erase"
@@ -9659,7 +9659,7 @@ msgstr "_Өріс"
 
 #: crates/desk-ui/src/window/header.rs:463
 msgid "Foot_note"
-msgstr "Е_скертпе"
+msgstr "Бет асты е_скертпесі"
 
 #: crates/desk-ui/src/window/header.rs:464
 msgid "Ne_xt Note"
@@ -9797,7 +9797,7 @@ msgstr "_Үсті"
 
 #: crates/desk-ui/src/window/objects.rs:567
 msgid "_Middle"
-msgstr "Ор_тасы"
+msgstr "Ор_таңғы"
 
 #: crates/desk-ui/src/window/objects.rs:568
 msgid "_Bottom"
@@ -10213,7 +10213,7 @@ msgstr "тек сөздердің астындағы не үстінен өте�
 
 #: crates/desk-writer/src/warnings.rs:40
 msgid "drop caps"
-msgstr "бас әріптер"
+msgstr "бастапқы әріптер"
 
 #: crates/desk-writer/src/warnings.rs:41
 msgid "hidden text, which is shown"
