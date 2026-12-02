@@ -269,7 +269,7 @@ msgstr "Objektumok"
 #. (itstool) path: section/title
 #: help/C/index.page:35
 msgid "Review"
-msgstr "Áttekintés"
+msgstr "Véleményezés"
 
 #. (itstool) path: section/title
 #: help/C/index.page:39

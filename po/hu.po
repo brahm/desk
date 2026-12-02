@@ -793,7 +793,7 @@ msgstr "Dőlt"
 #: crates/desk-ui/src/preferences.rs:1041 crates/desk-ui/src/table_pane.rs:361
 #: crates/desk-ui/src/tables/bars.rs:116 crates/desk-ui/src/tables/bars.rs:137
 msgid "Font"
-msgstr "Betűtípus"
+msgstr "Betűkészlet"
 
 #: crates/desk-ui/src/chart_pane.rs:416 crates/desk-ui/src/fonts.rs:302
 #: crates/desk-ui/src/fonts.rs:343 crates/desk-ui/src/lists_pane.rs:259
@@ -820,11 +820,11 @@ msgstr "Pont"
 
 #: crates/desk-ui/src/chart_pane.rs:419
 msgid "Use Chart Font"
-msgstr "Diagram betűtípusának használata"
+msgstr "Diagram betűkészletének használata"
 
 #: crates/desk-ui/src/chart_pane.rs:422 crates/desk-ui/src/undo_names.rs:27
 msgid "Chart Font"
-msgstr "Diagram betűtípusa"
+msgstr "Diagram betűkészlete"
 
 #: crates/desk-ui/src/chart_pane.rs:431 crates/desk-ui/src/chart_pane.rs:442
 #: crates/desk-ui/src/undo_names.rs:33
@@ -1694,7 +1694,7 @@ msgstr "Utolsó ol_dal"
 
 #: crates/desk-ui/src/document_controls.rs:209
 msgid "Navigate _By"
-msgstr "_Navigálás eszerint"
+msgstr "Navi_gálás eszerint"
 
 #: crates/desk-ui/src/document_controls.rs:225
 #: crates/desk-ui/src/window.rs:6289
@@ -2124,7 +2124,7 @@ msgstr "{number}. szál"
 #: crates/desk-ui/src/editing/threads.rs:261
 #: crates/desk-ui/src/undo_names.rs:43
 msgid "Layout Order"
-msgstr "Elrendezési sorrend"
+msgstr "Tördelési sorrend"
 
 #: crates/desk-ui/src/editing/threads.rs:262
 #: crates/desk-ui/src/undo_names.rs:26
@@ -2506,7 +2506,7 @@ msgstr "_Borító"
 
 #: crates/desk-ui/src/export.rs:271
 msgid "Fixed Layout"
-msgstr "Rögzített elrendezés"
+msgstr "Rögzített tördelés"
 
 #: crates/desk-ui/src/export.rs:271
 msgid "Reflowable"
@@ -2514,7 +2514,7 @@ msgstr "Újratördelhető"
 
 #: crates/desk-ui/src/export.rs:276 crates/desk-ui/src/window/header.rs:347
 msgid "_Layout"
-msgstr "Elren_dezés"
+msgstr "Tör_delés"
 
 #: crates/desk-ui/src/export.rs:284 crates/desk-ui/src/object_text_pane.rs:181
 msgid "Advanced Options"
@@ -2530,7 +2530,7 @@ msgstr "_Nyelv"
 
 #: crates/desk-ui/src/export.rs:298
 msgid "Use _Table of Contents"
-msgstr "_Tartalomjegyzék használata"
+msgstr "T_artalomjegyzék használata"
 
 #: crates/desk-ui/src/export.rs:300
 msgid "The contents of the book list the styles of the table of contents"
@@ -2861,7 +2861,7 @@ msgstr "Régi stílusú számjegyek"
 
 #: crates/desk-ui/src/fonts.rs:122
 msgid "Lining Figures"
-msgstr "Sorszámjegyek"
+msgstr "Verzál számjegyek"
 
 #: crates/desk-ui/src/fonts.rs:123
 msgid "Proportional Figures"
@@ -2957,15 +2957,15 @@ msgstr "Közepes dőlt"
 
 #: crates/desk-ui/src/fonts.rs:174
 msgid "Semibold"
-msgstr "Félkövér"
+msgstr "Középkövér"
 
 #: crates/desk-ui/src/fonts.rs:175
 msgid "Semibold Italic"
-msgstr "Félkövér dőlt"
+msgstr "Középkövér dőlt"
 
 #: crates/desk-ui/src/fonts.rs:177
 msgid "Bold Italic"
-msgstr "Kövér dőlt"
+msgstr "Félkövér dőlt"
 
 #: crates/desk-ui/src/fonts.rs:178
 msgid "Extra Bold"
@@ -7194,7 +7194,7 @@ msgstr "Pontok"
 
 #: crates/desk-ui/src/tab_stops.rs:52
 msgid "Dashes"
-msgstr "Gondolatjelek"
+msgstr "Kötőjelek"
 
 #: crates/desk-ui/src/tab_stops.rs:108
 msgid "Tabs"
@@ -7744,7 +7744,7 @@ msgstr "Tá_blázatstílusok"
 #: crates/desk-ui/src/window/header.rs:342
 #: crates/desk-ui/src/window/slides.rs:253
 msgid "_Comments"
-msgstr "Me_gjegyzések"
+msgstr "Meg_jegyzések"
 
 #: crates/desk-ui/src/tables/header.rs:170
 #: crates/desk-ui/src/window/header.rs:343
@@ -8674,7 +8674,7 @@ msgstr "Tartalomjegyzék frissítése"
 
 #: crates/desk-ui/src/undo_names.rs:244
 msgid "Wrap Text"
-msgstr "Szöveg körbefuttatása"
+msgstr "Szöveg tördelése"
 
 #: crates/desk-ui/src/undo_names.rs:250
 msgid "Convert to Page Layout"
@@ -9600,11 +9600,11 @@ msgstr "Dokumentum_figyelmeztetések"
 
 #: crates/desk-ui/src/window/header.rs:364
 msgid "_Author Color"
-msgstr "S_zerző színe"
+msgstr "Szerző szí_ne"
 
 #: crates/desk-ui/src/window/header.rs:367
 msgid "Change _Markup"
-msgstr "_Jelölések módosítása"
+msgstr "Jelölések _módosítása"
 
 #: crates/desk-ui/src/window/header.rs:369
 msgid "As _Outline"
@@ -9628,7 +9628,7 @@ msgstr "_Kisebb"
 
 #: crates/desk-ui/src/window/header.rs:376
 msgid "Te_xt Size"
-msgstr "Szöveg_méret"
+msgstr "S_zövegméret"
 
 #: crates/desk-ui/src/window/header.rs:397
 msgid "Pink"
@@ -10031,7 +10031,7 @@ msgstr "Fé_nyasztal"
 
 #: crates/desk-ui/src/window/slides.rs:258
 msgid "Presenter _Notes"
-msgstr "Előadói _jegyzetek"
+msgstr "Elő_adói jegyzetek"
 
 #: crates/desk-ui/src/window/slides.rs:298
 #: crates/desk-ui/src/window/slides.rs:328
@@ -10153,11 +10153,11 @@ msgstr "_Visszaállítás"
 
 #: crates/desk-ui/src/window/versions.rs:126
 msgid "The version of {time}"
-msgstr "A(z) {time} verzió"
+msgstr "A(z) {time} időpontú verzió"
 
 #: crates/desk-ui/src/window/versions.rs:134
 msgid "{name} (version of {time})"
-msgstr "{name} ({time} verzió)"
+msgstr "{name} ({time} időpontú verzió)"
 
 #: crates/desk-ui/src/writing_tools.rs:76
 msgid "Characters Without Spaces"
