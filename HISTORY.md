@@ -73,7 +73,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 * Fixed: Open Recent in Desk Writer lists Word documents and Pages
   templates too, as the Open dialog does (#360).
 * Added: Desk Writer in Polish, its interface and its guide, translated
-  by Claude for native speakers to review.
+  by Claude for native speakers to review (#361).
 
 * Added: The plan of phase W5 of Desk Writer, its files: opening Word
   and current Pages documents and LibreOffice ODT in full, exporting
