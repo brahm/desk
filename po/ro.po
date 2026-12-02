@@ -2337,7 +2337,7 @@ msgstr "Limbă"
 
 #: crates/desk-ui/src/effects.rs:358 crates/desk-ui/src/undo_names.rs:200
 msgid "Emphasis Marks"
-msgstr "Semne de accentuare"
+msgstr "Semne de evidențiere"
 
 #: crates/desk-ui/src/effects.rs:364 crates/desk-ui/src/fonts.rs:387
 #: crates/desk-ui/src/undo_names.rs:225
@@ -3535,7 +3535,7 @@ msgstr "Ramă de tablou"
 
 #: crates/desk-ui/src/graphic_pane.rs:123
 msgid "Stroke"
-msgstr "Contur"
+msgstr "Linie de contur"
 
 #: crates/desk-ui/src/graphic_pane.rs:128
 #: crates/desk-ui/src/shape_library.rs:337
@@ -3548,11 +3548,11 @@ msgstr "Grosimea ramei"
 
 #: crates/desk-ui/src/graphic_pane.rs:131
 msgid "Stroke Color"
-msgstr "Culoarea conturului"
+msgstr "Culoarea liniei de contur"
 
 #: crates/desk-ui/src/graphic_pane.rs:132
 msgid "Stroke Width"
-msgstr "Grosimea conturului"
+msgstr "Grosimea liniei de contur"
 
 #: crates/desk-ui/src/graphic_pane.rs:136
 msgid "Start of the Line"
@@ -4769,11 +4769,11 @@ msgstr "Spune ce arată sau redă, pentru cei care nu pot vedea sau auzi"
 
 #: crates/desk-ui/src/media_pane.rs:143
 msgid "Reduce"
-msgstr "Reduce"
+msgstr "Redu"
 
 #: crates/desk-ui/src/media_pane.rs:147 crates/desk-ui/src/undo_names.rs:228
 msgid "Reduce Media"
-msgstr "Reduce media"
+msgstr "Redu media"
 
 #: crates/desk-ui/src/media_pane.rs:148 crates/desk-ui/src/media_pane.rs:376
 msgid "Removes the parts outside the start and stop"
@@ -5458,7 +5458,7 @@ msgstr "Nivelurile, claritatea și toate ajustările"
 #: crates/desk-ui/src/picture_pane.rs:158 crates/desk-ui/src/undo_names.rs:227
 #: crates/desk-ui/src/window.rs:2103
 msgid "Reduce File Size"
-msgstr "Reduce mărimea fișierului"
+msgstr "Redu mărimea fișierului"
 
 #: crates/desk-ui/src/picture_pane.rs:161
 msgid "Keeps only the part of the picture that shows, at the size it is shown"
@@ -7588,11 +7588,11 @@ msgstr "Conținutul celulei"
 
 #: crates/desk-ui/src/tables/bars.rs:322
 msgid "AVERAGE"
-msgstr "MEDIE"
+msgstr "AVERAGE"
 
 #: crates/desk-ui/src/tables/bars.rs:322
 msgid "COUNT"
-msgstr "NUMĂRARE"
+msgstr "COUNT"
 
 #: crates/desk-ui/src/tables/bars.rs:322
 msgid "MAX"
@@ -7604,7 +7604,7 @@ msgstr "MIN"
 
 #: crates/desk-ui/src/tables/bars.rs:322
 msgid "SUM"
-msgstr "SUMĂ"
+msgstr "SUM"
 
 #: crates/desk-ui/src/tables/bars.rs:349 crates/desk-ui/src/tables/bars.rs:352
 #: crates/desk-ui/src/tables/window.rs:950
