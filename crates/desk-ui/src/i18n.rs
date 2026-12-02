@@ -469,6 +469,18 @@ mod tests {
     }
 
     #[test]
+    fn gnm_09_the_outline_view_is_named_as_a_view() {
+        // The outline view, which a screen reader names, is not the
+        // outline of letters of Format, which shares its English word.
+        for language in languages() {
+            let catalog = choose(&[language]).expect(language);
+            let view = lookup(Some(catalog), "outline view\u{4}Outline").expect(language);
+            let slides = lookup(Some(catalog), "slides\u{4}Outline").expect(language);
+            assert_eq!(view, slides, "{language}");
+        }
+    }
+
+    #[test]
     fn gnm_09_polish_is_built_in() {
         let catalog = choose(&["pl_PL.UTF-8", "pl_PL", "pl", "C"]).expect("pl");
         assert_eq!(catalog.language, "pl");

@@ -8844,6 +8844,11 @@ msgstr "Dodaj slajd"
 msgid "Navigator"
 msgstr "Nawigator"
 
+#: crates/desk-ui/src/outline_view.rs:144
+msgctxt "outline view"
+msgid "Outline"
+msgstr "Konspekt"
+
 #: crates/desk-ui/src/window.rs:635 crates/desk-ui/src/window/slides.rs:388
 msgctxt "slides"
 msgid "Outline"

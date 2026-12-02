@@ -22,7 +22,7 @@ use gtk::{gdk, glib};
 
 use crate::editing::OutlineRow;
 use crate::formatting::{EditorOf, labelled};
-use crate::i18n::tr;
+use crate::i18n::{tr, trc};
 
 /// How far each level is indented, in pixels.
 const INDENT: i32 = 24;
@@ -141,7 +141,10 @@ impl OutlineView {
         root.append(&bar);
         root.append(&gtk::Separator::new(gtk::Orientation::Horizontal));
         root.append(&scroll);
-        root.update_property(&[gtk::accessible::Property::Label(&tr("Outline"))]);
+        root.update_property(&[gtk::accessible::Property::Label(&trc(
+            "outline view",
+            "Outline",
+        ))]);
         let this = Rc::new(Self {
             root,
             list,

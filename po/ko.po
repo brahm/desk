@@ -8721,6 +8721,11 @@ msgstr "슬라이드 추가"
 msgid "Navigator"
 msgstr "탐색기"
 
+#: crates/desk-ui/src/outline_view.rs:144
+msgctxt "outline view"
+msgid "Outline"
+msgstr "개요"
+
 #: crates/desk-ui/src/window.rs:635 crates/desk-ui/src/window/slides.rs:388
 msgctxt "slides"
 msgid "Outline"
