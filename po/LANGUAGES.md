@@ -119,5 +119,6 @@ is not on it.
 | `id` | Indonesian | yes | yes |
 | `it` | Italian | yes | yes |
 | `ko` | Korean | yes | yes |
+| `pl` | Polish | yes | yes |
 | `pt` | Portuguese (Portugal) | yes | yes |
 | `ru` | Russian | yes | yes |
