@@ -3006,7 +3006,7 @@ msgstr "Οικογένεια"
 #: crates/desk-ui/src/object_text_pane.rs:112
 #: crates/desk-ui/src/undo_names.rs:238
 msgid "Typeface"
-msgstr "Γραμματοσειρά"
+msgstr "Τεχνοτροπία"
 
 #: crates/desk-ui/src/fonts.rs:306 crates/desk-ui/src/preferences.rs:1046
 #: crates/desk-ui/src/tables/bars.rs:121 crates/desk-ui/src/undo_names.rs:204
@@ -3514,7 +3514,7 @@ msgstr "Μέταλλο"
 
 #: crates/desk-ui/src/graphic_pane.rs:48
 msgid "Tape"
-msgstr "Ταινία"
+msgstr "Κολλητική ταινία"
 
 #: crates/desk-ui/src/graphic_pane.rs:91
 msgid "Open Arrow"
@@ -4717,11 +4717,11 @@ msgstr "Προσθήκη φακέλου"
 
 #: crates/desk-ui/src/media_pane.rs:94
 msgid "Start"
-msgstr "Αρχή"
+msgstr "Έναρξη"
 
 #: crates/desk-ui/src/media_pane.rs:95 crates/desk-ui/src/record_dialog.rs:136
 msgid "Stop"
-msgstr "Τέλος"
+msgstr "Διακοπή"
 
 #: crates/desk-ui/src/media_pane.rs:96 crates/desk-ui/src/undo_names.rs:226
 msgid "Poster Frame"
@@ -7300,7 +7300,7 @@ msgstr "Το κελί είναι κενό"
 
 #: crates/desk-ui/src/table_pane.rs:251 crates/desk-ui/src/undo_names.rs:44
 msgid "Outline Table Title"
-msgstr "Τίτλος πίνακα στη διάρθρωση"
+msgstr "Περίγραμμα τίτλου πίνακα"
 
 #: crates/desk-ui/src/table_pane.rs:252
 #: crates/desk-ui/src/tables/inspector.rs:170

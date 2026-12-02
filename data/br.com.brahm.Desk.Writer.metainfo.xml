@@ -310,7 +310,7 @@
     <screenshot>
       <caption>The Fonts popover, from the Family row</caption>
       <caption xml:lang="de">Das Menü der Schriften, aus der Zeile „Familie“ geöffnet</caption>
-      <caption xml:lang="el">Το πάνελ Γραμματοσειρές, ανοιγμένο από τη γραμμή Οικογένεια</caption>
+      <caption xml:lang="el">Το αναδυόμενο μενού Γραμματοσειρές, ανοιγμένο από τη γραμμή Οικογένεια</caption>
       <caption xml:lang="es">El menú emergente de tipos de letra, abierto desde la fila Familia</caption>
       <caption xml:lang="fa">منوی قلم، باز شده از ردیف خانواده</caption>
       <caption xml:lang="fr">Le menu des polices, ouvert depuis la ligne Famille</caption>
@@ -331,7 +331,7 @@
     <screenshot>
       <caption>Find, in the header bar</caption>
       <caption xml:lang="de">Suchen, in der Titelleiste</caption>
-      <caption xml:lang="el">Αναζήτηση στη γραμμή κεφαλίδας</caption>
+      <caption xml:lang="el">Εύρεση στη γραμμή κεφαλίδας</caption>
       <caption xml:lang="es">Buscar, en la barra de título</caption>
       <caption xml:lang="fa">جست‌وجو، در نوار عنوان</caption>
       <caption xml:lang="fr">Rechercher, dans la barre de titre</caption>
