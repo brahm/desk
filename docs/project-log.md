@@ -4196,7 +4196,7 @@ paragraph, and objects on a second page.
   and its spaces before punctuation, then the Portuguese of Portugal,
   beside the Brazilian catalog of the owner, Russian, German,
   Indonesian, Hindi, Korean, Persian, Italian, Polish, Ukrainian,
-  Punjabi, Dutch, Romanian, Greek and Hungarian.
+  Punjabi, Dutch, Romanian, Greek, Hungarian and Kazakh.
 
 ## Decisions, with their reasons and consequences
 

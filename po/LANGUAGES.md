@@ -120,6 +120,7 @@ is not on it.
 | `hu` | Hungarian | yes | yes |
 | `id` | Indonesian | yes | yes |
 | `it` | Italian | yes | yes |
+| `kk` | Kazakh | yes | yes |
 | `ko` | Korean | yes | yes |
 | `nl` | Dutch | yes | yes |
 | `pa` | Punjabi | yes | yes |
