@@ -3391,7 +3391,7 @@ msgstr "Обележивачи"
 #: crates/desk-ui/src/formatting.rs:517
 #: crates/desk-ui/src/tables/inspector.rs:269
 msgid "Info"
-msgstr "Подаци"
+msgstr "Информације"
 
 #: crates/desk-ui/src/formatting.rs:902 crates/desk-ui/src/writing_tools.rs:121
 msgid "Statistics"
@@ -5895,7 +5895,7 @@ msgstr "Нема коментара ни измена"
 #: crates/desk-ui/src/review_bar.rs:173
 msgid "{n} Comment or Change"
 msgid_plural "{n} Comments & Changes"
-msgstr[0] "{n} коментар или измена"
+msgstr[0] "{n} коментар и измена"
 msgstr[1] "{n} коментара и измене"
 msgstr[2] "{n} коментара и измена"
 msgstr[3] "{n} коментар или измена"
