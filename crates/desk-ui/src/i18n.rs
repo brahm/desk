@@ -731,6 +731,36 @@ mod tests {
     }
 
     #[test]
+    fn gnm_09_bulgarian_is_built_in() {
+        let catalog = choose(&["bg_BG.UTF-8", "bg_BG", "bg", "C"]).expect("bg");
+        assert_eq!(catalog.language, "bg");
+        assert_eq!(lookup(Some(catalog), "_Save").unwrap()[0], "_Запазване");
+        assert_eq!(
+            lookup(Some(catalog), "_Undo {action}").unwrap()[0],
+            "Отм_яна: {action}"
+        );
+        // A no-break space between thousands.
+        assert_eq!(
+            lookup(Some(catalog), "thousands separator\u{4},").unwrap()[0],
+            "\u{a0}"
+        );
+        // Two forms: 1 страница, 0, 2 and more страници.
+        let pages = lookup(Some(catalog), "{n} page").unwrap();
+        for (n, page) in [
+            (1, "страница"),
+            (0, "страници"),
+            (2, "страници"),
+            (21, "страници"),
+        ] {
+            assert_eq!(
+                pages[catalog.plural.form(n)],
+                format!("{{n}} {page}"),
+                "{n}"
+            );
+        }
+    }
+
+    #[test]
     fn gnm_09_persian_is_built_in() {
         let catalog = choose(&["fa_IR.UTF-8", "fa_IR", "fa", "C"]).expect("fa");
         assert_eq!(catalog.language, "fa");

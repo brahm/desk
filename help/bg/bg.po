@@ -1,0 +1,905 @@
+# Bulgarian translation of Desk.
+# Copyright (C) 2026 Desk contributors
+# This file is distributed under the same license as the Desk package.
+# Translated by Claude (D-034). Native speakers: please review it and
+# report or correct what reads wrong at https://github.com/brahm/desk/issues.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Desk\n"
+"Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
+"POT-Creation-Date: 2026-12-01 00:57+0000\n"
+"PO-Revision-Date: 2026-12-01 06:00+0000\n"
+"Last-Translator: Claude (machine translation, to be reviewed)\n"
+"Language-Team: Bulgarian\n"
+"Language: bg\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. Put one translator per line, in the form NAME <EMAIL>, YEAR1, YEAR2
+msgctxt "_"
+msgid "translator-credits"
+msgstr "Сътрудници на Desk"
+
+#. (itstool) path: credit/name
+#: help/C/accessibility.page:11 help/C/documents-export.page:11
+#: help/C/documents-new.page:11 help/C/documents-save.page:11
+#: help/C/find.page:11 help/C/index.page:10 help/C/mail-merge.page:11
+#: help/C/objects.page:11 help/C/pages-setup.page:11 help/C/review.page:11
+#: help/C/shortcuts.page:11 help/C/tables-charts.page:11
+#: help/C/text-format.page:11 help/C/text-languages.page:11
+msgid "Desk contributors"
+msgstr "Сътрудници на Desk"
+
+#. (itstool) path: info/desc
+#: help/C/accessibility.page:14
+msgid "Use Desk Writer with a screen reader or the keyboard alone."
+msgstr "Използвайте Desk Writer с екранен четец или само с клавиатурата."
+
+#. (itstool) path: page/title
+#: help/C/accessibility.page:17
+msgid "Accessibility"
+msgstr "Достъпност"
+
+#. (itstool) path: page/p
+#: help/C/accessibility.page:19
+msgid ""
+"Desk Writer works with the Orca screen reader. Orca reads the text, the "
+"cells of tables and the selected objects with their descriptions. As the "
+"cursor comes into a comment or a tracked change, Orca says it with its "
+"author."
+msgstr ""
+"Desk Writer работи с екранния четец Orca. Orca чете текста, клетките на "
+"таблиците и избраните обекти с техните описания. Когато курсорът влезе в "
+"коментар или проследена промяна, Orca го съобщава заедно с автора му."
+
+#. (itstool) path: page/p
+#: help/C/accessibility.page:24
+msgid "Every command can be reached from the keyboard:"
+msgstr "Всяка команда е достъпна от клавиатурата:"
+
+#. (itstool) path: item/p
+#: help/C/accessibility.page:26
+msgid "<key>F10</key> opens the <gui>Main Menu</gui>."
+msgstr "<key>F10</key> отваря <gui>Главно меню</gui>."
+
+#. (itstool) path: item/p
+#: help/C/accessibility.page:27
+msgid ""
+"<keyseq><key>Ctrl</key><key>/</key></keyseq> searches all the commands by "
+"name, and runs the one you pick."
+msgstr ""
+"<keyseq><key>Ctrl</key><key>/</key></keyseq> търси всички команди по име и "
+"изпълнява тази, която изберете."
+
+#. (itstool) path: item/p
+#: help/C/accessibility.page:29
+msgid ""
+"<keyseq><key>Shift</key><key>F10</key></keyseq> opens the menu of the text "
+"or of the object."
+msgstr ""
+"<keyseq><key>Shift</key><key>F10</key></keyseq> отваря менюто на текста или "
+"на обекта."
+
+#. (itstool) path: item/p
+#: help/C/accessibility.page:31
+msgid ""
+"<keyseq><key>Ctrl</key><key>?</key></keyseq> lists the keyboard shortcuts."
+msgstr ""
+"<keyseq><key>Ctrl</key><key>?</key></keyseq> изброява клавишните комбинации."
+
+#. (itstool) path: page/p
+#: help/C/accessibility.page:35
+msgid ""
+"To make pictures readable to those who cannot see them, give them a <link "
+"xref=\"objects#description\">description</link>."
+msgstr ""
+"За да направите картините достъпни за тези, които не могат да ги видят, "
+"дайте им <link xref=\"objects#description\">описание</link>."
+
+#. (itstool) path: info/desc
+#: help/C/documents-export.page:14
+msgid "Make a PDF, a Word document or an EPUB book, or print."
+msgstr "Създайте PDF, документ на Word или книга EPUB, или отпечатайте."
+
+#. (itstool) path: page/title
+#: help/C/documents-export.page:17
+msgid "Export and print"
+msgstr "Изнасяне и печат"
+
+#. (itstool) path: page/p
+#: help/C/documents-export.page:19
+msgid ""
+"Open the <gui>Main Menu</gui> and choose <gui>Export To</gui>, then the "
+"format:"
+msgstr ""
+"Отворете <gui>Главно меню</gui>, изберете <gui>Изнасяне към</gui> и после "
+"формата:"
+
+#. (itstool) path: item/title
+#: help/C/documents-export.page:22
+msgid "<gui>PDF…</gui>"
+msgstr "<gui>PDF…</gui>"
+
+#. (itstool) path: item/p
+#: help/C/documents-export.page:23
+msgid "For a document that looks the same everywhere."
+msgstr "За документ, който изглежда еднакво навсякъде."
+
+#. (itstool) path: item/title
+#: help/C/documents-export.page:24
+msgid "<gui>Word…</gui>"
+msgstr "<gui>Word…</gui>"
+
+#. (itstool) path: item/p
+#: help/C/documents-export.page:25
+msgid "For people who use Microsoft Word."
+msgstr "За хора, които използват Microsoft Word."
+
+#. (itstool) path: item/title
+#: help/C/documents-export.page:26
+msgid "<gui>EPUB…</gui>"
+msgstr "<gui>EPUB…</gui>"
+
+#. (itstool) path: item/p
+#: help/C/documents-export.page:27
+msgid "For a book that e-readers flow to their screens."
+msgstr "За книга, която електронните четци пренареждат според екраните си."
+
+#. (itstool) path: page/p
+#: help/C/documents-export.page:30
+msgid ""
+"To print, choose <guiseq><gui>Main Menu</gui><gui>Print…</gui></guiseq>."
+msgstr ""
+"За печат изберете <guiseq><gui>Главно меню</gui><gui>Печат…</gui></guiseq>."
+
+#. (itstool) path: page/p
+#: help/C/documents-export.page:32
+msgid ""
+"When a document is large, <guiseq><gui>Main Menu</gui><gui>Reduce File Size…"
+"</gui></guiseq> makes its pictures and movies smaller."
+msgstr ""
+"Когато документът е голям, <guiseq><gui>Главно меню</gui><gui>Намаляване на "
+"размера на файла…</gui></guiseq> намалява картините и филмите му."
+
+#. (itstool) path: info/desc
+#: help/C/documents-new.page:14
+msgid "Start from a template or a blank page, or open a document."
+msgstr "Започнете от шаблон или празна страница, или отворете документ."
+
+#. (itstool) path: page/title
+#: help/C/documents-new.page:17
+msgid "Start a document"
+msgstr "Започване на документ"
+
+#. (itstool) path: page/p
+#: help/C/documents-new.page:19
+msgid ""
+"Press <keyseq><key>Ctrl</key><key>N</key></keyseq> to start a new document. "
+"Unless you chose a template for new documents in <gui>Preferences</gui>, the "
+"template chooser shows: pick <gui>Blank</gui> or one of the templates, and "
+"the new document opens in a tab of the window."
+msgstr ""
+"Натиснете <keyseq><key>Ctrl</key><key>N</key></keyseq>, за да започнете нов "
+"документ. Ако не сте избрали шаблон за новите документи в <gui>Настройки</"
+"gui>, се показва изборът на шаблон: изберете <gui>Празен</gui> или някой от "
+"шаблоните и новият документ се отваря в раздел на прозореца."
+
+#. (itstool) path: page/p
+#: help/C/documents-new.page:25
+msgid ""
+"To open a document, press <keyseq><key>Ctrl</key><key>O</key></keyseq>, or "
+"choose <guiseq><gui>Main Menu</gui><gui>Open Recent</gui></guiseq> for one "
+"you used lately. Desk Writer opens OpenDocument text (<file>.odt</file>), "
+"Word (<file>.docx</file>) and Pages (<file>.pages</file>) documents."
+msgstr ""
+"За да отворите документ, натиснете <keyseq><key>Ctrl</key><key>O</key></"
+"keyseq> или изберете <guiseq><gui>Главно меню</gui><gui>Скорошни</gui></"
+"guiseq> за документ, използван наскоро. Desk Writer отваря текстови "
+"документи OpenDocument (<file>.odt</file>), Word (<file>.docx</file>) и "
+"Pages (<file>.pages</file>)."
+
+#. (itstool) path: note/p
+#: help/C/documents-new.page:32
+msgid ""
+"A document saved as a template with <guiseq><gui>Main Menu</gui><gui>Save as "
+"Template…</gui></guiseq> shows under <gui>My Templates</gui> in the template "
+"chooser."
+msgstr ""
+"Документ, запазен като шаблон с <guiseq><gui>Главно меню</gui><gui>Запазване "
+"като шаблон…</gui></guiseq>, се показва под <gui>Моите шаблони</gui> в "
+"избора на шаблон."
+
+#. (itstool) path: info/desc
+#: help/C/documents-save.page:14
+msgid "Save a document, go back to a version, protect it with a password."
+msgstr "Запазете документ, върнете се към версия, защитете го с парола."
+
+#. (itstool) path: page/title
+#: help/C/documents-save.page:17
+msgid "Save and keep versions"
+msgstr "Запазване и пазене на версии"
+
+#. (itstool) path: page/p
+#: help/C/documents-save.page:19
+msgid ""
+"Press <keyseq><key>Ctrl</key><key>S</key></keyseq> to save. A new document "
+"asks for a name and a folder; Desk Writer saves in the OpenDocument format, "
+"<file>.odt</file>."
+msgstr ""
+"Натиснете <keyseq><key>Ctrl</key><key>S</key></keyseq>, за да запазите. "
+"Новият документ пита за име и папка; Desk Writer запазва във формата "
+"OpenDocument, <file>.odt</file>."
+
+#. (itstool) path: page/p
+#: help/C/documents-save.page:23
+msgid ""
+"Once a document has a file, Desk Writer saves it on its own as you type, so "
+"closing it does not ask to save. It keeps the document as it was when you "
+"opened it, and each time you press <keyseq><key>Ctrl</key><key>S</key></"
+"keyseq>, as a version."
+msgstr ""
+"Щом документът има файл, Desk Writer го запазва сам, докато пишете, затова "
+"затварянето му не пита за запазване. Той пази като версия документа такъв, "
+"какъвто е бил при отварянето, и всеки път, когато натиснете "
+"<keyseq><key>Ctrl</key><key>S</key></keyseq>."
+
+#. (itstool) path: steps/title
+#: help/C/documents-save.page:29
+msgid "Go back to an earlier version"
+msgstr "Връщане към по-ранна версия"
+
+#. (itstool) path: item/p
+#: help/C/documents-save.page:30
+msgid "Open the <gui>Main Menu</gui> and choose <gui>Browse Versions…</gui>."
+msgstr ""
+"Отворете <gui>Главно меню</gui> и изберете <gui>Преглед на версиите…</gui>."
+
+#. (itstool) path: item/p
+#: help/C/documents-save.page:31
+msgid "Pick the version and restore it."
+msgstr "Изберете версията и я възстановете."
+
+#. (itstool) path: section/title
+#: help/C/documents-save.page:35
+msgid "Protect a document"
+msgstr "Защита на документ"
+
+#. (itstool) path: section/p
+#: help/C/documents-save.page:36
+msgid ""
+"<guiseq><gui>Main Menu</gui><gui>Set Password…</gui></guiseq> asks for the "
+"password each time the document opens. A hint helps you remember it: without "
+"the password, the document cannot be opened."
+msgstr ""
+"<guiseq><gui>Главно меню</gui><gui>Задаване на парола…</gui></guiseq> иска "
+"паролата всеки път, когато документът се отваря. Подсказка ви помага да я "
+"запомните: без паролата документът не може да бъде отворен."
+
+#. (itstool) path: section/p
+#: help/C/documents-save.page:39
+msgid ""
+"<guiseq><gui>Main Menu</gui><gui>Lock Document</gui></guiseq> keeps the "
+"document from changes until you unlock it from the banner at the top of the "
+"window."
+msgstr ""
+"<guiseq><gui>Главно меню</gui><gui>Заключване на документа</gui></guiseq> "
+"пази документа от промени, докато не го отключите от лентата в горната част "
+"на прозореца."
+
+#. (itstool) path: info/desc
+#: help/C/find.page:14
+msgid "Find and replace text, and check the spelling and grammar."
+msgstr "Намерете и заменете текст и проверете правописа и граматиката."
+
+#. (itstool) path: page/title
+#: help/C/find.page:17
+msgid "Find and check spelling"
+msgstr "Търсене и проверка на правописа"
+
+#. (itstool) path: page/p
+#: help/C/find.page:19
+msgid ""
+"Press <keyseq><key>Ctrl</key><key>F</key></keyseq> to find text; "
+"<keyseq><key>Ctrl</key><key>G</key></keyseq> goes to the next match. "
+"<keyseq><key>Ctrl</key><key>H</key></keyseq> replaces it, and <gui>Replace "
+"All</gui> replaces every match."
+msgstr ""
+"Натиснете <keyseq><key>Ctrl</key><key>F</key></keyseq>, за да намерите "
+"текст; <keyseq><key>Ctrl</key><key>G</key></keyseq> отива на следващото "
+"съвпадение. <keyseq><key>Ctrl</key><key>H</key></keyseq> го заменя, а "
+"<gui>Замяна на всички</gui> заменя всяко съвпадение."
+
+#. (itstool) path: page/p
+#: help/C/find.page:24
+msgid ""
+"Misspelled words are underlined as you type. Right-click one to choose a "
+"correction, or press <keyseq><key>Ctrl</key><key>;</key></keyseq> to go to "
+"the next misspelled word. <gui>Spelling and Grammar</gui> in the menu of the "
+"text checks the grammar too."
+msgstr ""
+"Сгрешените думи се подчертават, докато пишете. Щракнете с десния бутон върху "
+"някоя, за да изберете поправка, или натиснете <keyseq><key>Ctrl</key><key>;</"
+"key></keyseq>, за да отидете на следващата сгрешена дума. <gui>Правопис и "
+"граматика</gui> в менюто на текста проверява и граматиката."
+
+#. (itstool) path: info/desc
+#: help/C/index.page:13
+msgid "The guide to Desk Writer, the word processor of Desk."
+msgstr "Ръководството за Desk Writer, текстовия процесор на Desk."
+
+#. (itstool) path: page/title
+#: help/C/index.page:16
+msgid "Desk Writer Help"
+msgstr "Помощ за Desk Writer"
+
+#. (itstool) path: section/title
+#: help/C/index.page:19
+msgid "Documents"
+msgstr "Документи"
+
+#. (itstool) path: section/title
+#: help/C/index.page:23
+msgid "Text"
+msgstr "Текст"
+
+#. (itstool) path: section/title
+#: help/C/index.page:27
+msgid "Pages"
+msgstr "Страници"
+
+#. (itstool) path: section/title
+#: help/C/index.page:31
+msgid "Objects"
+msgstr "Обекти"
+
+#. (itstool) path: section/title
+#: help/C/index.page:35
+msgid "Review"
+msgstr "Преглед"
+
+#. (itstool) path: section/title
+#: help/C/index.page:39
+msgid "Tips"
+msgstr "Съвети"
+
+#. (itstool) path: info/desc
+#: help/C/mail-merge.page:14
+msgid "Make one letter for each person of a list."
+msgstr "Създайте по едно писмо за всеки човек от списък."
+
+#. (itstool) path: page/title
+#: help/C/mail-merge.page:17
+msgid "Mail merge"
+msgstr "Циркулярни писма"
+
+#. (itstool) path: item/p
+#: help/C/mail-merge.page:20
+msgid ""
+"Put a field for each piece of data where it goes, with <guiseq><gui>Insert</"
+"gui><gui>Field</gui><gui>Mail Merge Field</gui></guiseq>."
+msgstr ""
+"Поставете поле за всеки елемент от данните там, където трябва да бъде, с "
+"<guiseq><gui>Вмъкване</gui><gui>Поле</gui><gui>Поле за сливане</gui></"
+"guiseq>."
+
+#. (itstool) path: item/p
+#: help/C/mail-merge.page:22
+msgid ""
+"In the <gui>Document</gui> tab, under <gui>Mail Merge</gui>, choose the "
+"source: a spreadsheet or your contacts."
+msgstr ""
+"В раздела <gui>Документ</gui>, под <gui>Циркулярни писма</gui>, изберете "
+"източника: електронна таблица или вашите контакти."
+
+#. (itstool) path: item/p
+#: help/C/mail-merge.page:24
+msgid ""
+"The preview shows the data of each record, and its arrows step through them."
+msgstr ""
+"Прегледът показва данните на всеки запис, а стрелките му минават през тях."
+
+#. (itstool) path: item/p
+#: help/C/mail-merge.page:26
+msgid "Press <gui>Merge</gui>. A new document holds a copy for each record."
+msgstr ""
+"Натиснете <gui>Сливане</gui>. Нов документ съдържа по едно копие за всеки "
+"запис."
+
+#. (itstool) path: info/desc
+#: help/C/objects.page:14
+msgid "Pictures, movies, shapes, text boxes and 3D objects."
+msgstr "Картини, филми, форми, текстови полета и 3D обекти."
+
+#. (itstool) path: page/title
+#: help/C/objects.page:17
+msgid "Add pictures, shapes and other objects"
+msgstr "Добавяне на картини, форми и други обекти"
+
+#. (itstool) path: page/p
+#: help/C/objects.page:19
+msgid ""
+"The buttons of the header bar add objects: <gui>Table</gui>, <gui>Chart</"
+"gui>, <gui>Text Box</gui>, <gui>Shape</gui> and <gui>Media</gui>, which "
+"chooses an image, a movie or a sound, or a 3D object. <keyseq><key>Ctrl</"
+"key><key>Alt</key><key>P</key></keyseq> chooses an image, a movie or a sound."
+msgstr ""
+"Бутоните на заглавната лента добавят обекти: <gui>Таблица</gui>, "
+"<gui>Диаграма</gui>, <gui>Текстово поле</gui>, <gui>Форма</gui> и "
+"<gui>Медия</gui>, която избира изображение, филм или звук, или 3D обект. "
+"<keyseq><key>Ctrl</key><key>Alt</key><key>P</key></keyseq> избира "
+"изображение, филм или звук."
+
+#. (itstool) path: page/p
+#: help/C/objects.page:25
+msgid ""
+"Drag an object to move it, or its handles to change its size. The "
+"<gui>Arrange</gui> tab of the <gui>Inspector</gui> sets its exact size, its "
+"position, its turn and how the text wraps around it. The arrow keys nudge "
+"the selected objects."
+msgstr ""
+"Плъзнете обект, за да го преместите, или дръжките му, за да промените "
+"размера му. Разделът <gui>Подреждане</gui> на <gui>Инспектор</gui> задава "
+"точния му размер, положението, завъртането и как текстът го обтича. "
+"Клавишите със стрелки побутват избраните обекти."
+
+#. (itstool) path: section/title
+#: help/C/objects.page:31
+msgid "Describe a picture"
+msgstr "Описание на картина"
+
+#. (itstool) path: section/p
+#: help/C/objects.page:32
+msgid ""
+"Select the picture and type what it shows in <gui>Description</gui>, in the "
+"<gui>Image</gui> tab. A screen reader reads the description to those who "
+"cannot see the picture, and it is kept in the files you save and export."
+msgstr ""
+"Изберете картината и напишете какво показва в <gui>Описание</gui>, в раздела "
+"<gui>Изображение</gui>. Екранният четец прочита описанието на тези, които не "
+"могат да видят картината, и то се пази във файловете, които запазвате и "
+"изнасяте."
+
+#. (itstool) path: info/desc
+#: help/C/pages-setup.page:14
+msgid "Paper size, orientation, margins, headers and footers, sections."
+msgstr "Размер на хартията, ориентация, полета, колонтитули, раздели."
+
+#. (itstool) path: page/title
+#: help/C/pages-setup.page:17
+msgid "Set up the pages"
+msgstr "Настройка на страниците"
+
+#. (itstool) path: page/p
+#: help/C/pages-setup.page:19
+msgid ""
+"The <gui>Document</gui> tab of the <gui>Inspector</gui> sets the paper size, "
+"the orientation, the margins and <gui>Facing Pages</gui>, and turns the "
+"headers and footers on and off. Click in a header or footer on the page to "
+"type in it; <guiseq><gui>Insert</gui><gui>Field</gui><gui>Page Number</gui></"
+"guiseq> puts the number of the page in it."
+msgstr ""
+"Разделът <gui>Документ</gui> на <gui>Инспектор</gui> задава размера на "
+"хартията, ориентацията, полетата и <gui>Двойни страници</gui> и включва и "
+"изключва колонтитулите. Щракнете в горен или долен колонтитул на страницата, "
+"за да пишете в него; <guiseq><gui>Вмъкване</gui><gui>Поле</gui><gui>Номер на "
+"страницата</gui></guiseq> поставя в него номера на страницата."
+
+#. (itstool) path: page/p
+#: help/C/pages-setup.page:25
+msgid ""
+"A section starts with <guiseq><gui>Insert</gui><gui>Break</gui><gui>Section "
+"Break</gui></guiseq>. The <gui>Section</gui> tab sets its own columns, "
+"headers and footers, and where its page numbers start."
+msgstr ""
+"Разделът на документа започва с <guiseq><gui>Вмъкване</gui><gui>Прекъсване</"
+"gui><gui>Прекъсване на раздел</gui></guiseq>. Разделът <gui>Раздел</gui> "
+"задава собствените му колони, колонтитули и откъде започват номерата на "
+"страниците му."
+
+#. (itstool) path: page/p
+#: help/C/pages-setup.page:29
+msgid ""
+"A page layout document places text boxes and objects freely on its pages, as "
+"for a flyer or a poster. <guiseq><gui>Main Menu</gui><gui>Convert to Page "
+"Layout…</gui></guiseq> turns a document into one."
+msgstr ""
+"Документ с оформление на страници поставя текстови полета и обекти свободно "
+"по страниците си, като за листовка или плакат. <guiseq><gui>Главно меню</"
+"gui><gui>Преобразуване в оформление на страници…</gui></guiseq> превръща "
+"документ в такъв."
+
+#. (itstool) path: page/p
+#: help/C/pages-setup.page:34
+msgid ""
+"The <gui>Info</gui> tab counts the words, characters, paragraphs and pages."
+msgstr ""
+"Разделът <gui>Информация</gui> брои думите, знаците, абзаците и страниците."
+
+#. (itstool) path: info/desc
+#: help/C/review.page:14
+msgid "Comment on a document and track the changes made to it."
+msgstr "Коментирайте документ и проследявайте промените, направени в него."
+
+#. (itstool) path: page/title
+#: help/C/review.page:17
+msgid "Comments and tracked changes"
+msgstr "Коментари и проследени промени"
+
+#. (itstool) path: page/p
+#: help/C/review.page:19
+msgid ""
+"Select some text and press <gui>Comment</gui> in the header bar, or "
+"<keyseq><key>Ctrl</key><key>Shift</key><key>K</key></keyseq>, then type the "
+"comment. The comments show in the margin and in the <gui>Comments</gui> page "
+"of the sidebar, where they can be answered."
+msgstr ""
+"Изберете текст и натиснете <gui>Коментар</gui> в заглавната лента или "
+"<keyseq><key>Ctrl</key><key>Shift</key><key>K</key></keyseq>, после напишете "
+"коментара. Коментарите се показват в полето и в страницата <gui>Коментари</"
+"gui> на страничната лента, където може да им се отговори."
+
+#. (itstool) path: section/title
+#: help/C/review.page:25
+msgid "Track changes"
+msgstr "Проследяване на промените"
+
+#. (itstool) path: section/p
+#: help/C/review.page:26
+msgid ""
+"Press <gui>Track Changes</gui> in the bar of comments and changes. From then "
+"on, what is typed and deleted shows in the color of its author until it is "
+"accepted or rejected. The menu of the bar accepts or rejects the change "
+"selected, or all of them, and turns tracking off."
+msgstr ""
+"Натиснете <gui>Проследяване на промените</gui> в лентата на коментарите и "
+"промените. Оттогава написаното и изтритото се показва в цвета на автора си, "
+"докато не бъде прието или отхвърлено. Менюто на лентата приема или отхвърля "
+"избраната промяна или всички, и изключва проследяването."
+
+#. (itstool) path: section/p
+#: help/C/review.page:31
+msgid ""
+"<gui>Previous</gui> and <gui>Next</gui> in the bar go through the comments "
+"and the changes in the order of the pages."
+msgstr ""
+"<gui>Предишно</gui> и <gui>Следващо</gui> в лентата минават през коментарите "
+"и промените по реда на страниците."
+
+#. (itstool) path: info/desc
+#: help/C/shortcuts.page:14
+msgid "The keys that do the most common things."
+msgstr "Клавишите за най-честите действия."
+
+#. (itstool) path: page/title
+#: help/C/shortcuts.page:17
+msgid "Keyboard shortcuts"
+msgstr "Клавишни комбинации"
+
+#. (itstool) path: page/p
+#: help/C/shortcuts.page:19
+msgid ""
+"Press <keyseq><key>Ctrl</key><key>?</key></keyseq>, or choose "
+"<guiseq><gui>Main Menu</gui><gui>Keyboard Shortcuts</gui></guiseq>, to see "
+"them all."
+msgstr ""
+"Натиснете <keyseq><key>Ctrl</key><key>?</key></keyseq> или изберете "
+"<guiseq><gui>Главно меню</gui><gui>Клавишни комбинации</gui></guiseq>, за да "
+"ги видите всички."
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:23
+msgid "<keyseq><key>Ctrl</key><key>N</key></keyseq>"
+msgstr "<keyseq><key>Ctrl</key><key>N</key></keyseq>"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:23
+msgid "New document"
+msgstr "Нов документ"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:24
+msgid "<keyseq><key>Ctrl</key><key>O</key></keyseq>"
+msgstr "<keyseq><key>Ctrl</key><key>O</key></keyseq>"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:24
+msgid "Open a document"
+msgstr "Отваряне на документ"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:25
+msgid "<keyseq><key>Ctrl</key><key>S</key></keyseq>"
+msgstr "<keyseq><key>Ctrl</key><key>S</key></keyseq>"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:25
+msgid "Save"
+msgstr "Запазване"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:26
+msgid "<keyseq><key>Ctrl</key><key>Z</key></keyseq>"
+msgstr "<keyseq><key>Ctrl</key><key>Z</key></keyseq>"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:26
+msgid "Undo"
+msgstr "Отмяна"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:27
+msgid "<keyseq><key>Ctrl</key><key>F</key></keyseq>"
+msgstr "<keyseq><key>Ctrl</key><key>F</key></keyseq>"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:27
+msgid "Find and replace"
+msgstr "Търсене и замяна"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:28
+msgid "<keyseq><key>Ctrl</key><key>Alt</key><key>I</key></keyseq>"
+msgstr "<keyseq><key>Ctrl</key><key>Alt</key><key>I</key></keyseq>"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:28
+msgid "Show the Inspector"
+msgstr "Показване на Инспектора"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:29
+msgid "<key>F9</key>"
+msgstr "<key>F9</key>"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:29
+msgid "Show the sidebar"
+msgstr "Показване на страничната лента"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:30
+msgid "<keyseq><key>Ctrl</key><key>/</key></keyseq>"
+msgstr "<keyseq><key>Ctrl</key><key>/</key></keyseq>"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:30
+msgid "Search the commands"
+msgstr "Търсене на команди"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:31
+msgid "<key>F1</key>"
+msgstr "<key>F1</key>"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:31
+msgid "This help"
+msgstr "Тази помощ"
+
+#. (itstool) path: info/desc
+#: help/C/tables-charts.page:14
+msgid "Add a table or a chart and format its cells."
+msgstr "Добавете таблица или диаграма и форматирайте клетките ѝ."
+
+#. (itstool) path: page/title
+#: help/C/tables-charts.page:17
+msgid "Tables and charts"
+msgstr "Таблици и диаграми"
+
+#. (itstool) path: page/p
+#: help/C/tables-charts.page:19
+msgid ""
+"Press <gui>Table</gui> in the header bar and pick a table. Click a cell to "
+"type in it; <key>Tab</key> goes to the next cell. The <gui>Table</gui> and "
+"<gui>Cell</gui> tabs of the <gui>Inspector</gui> set the rows, the columns, "
+"the borders and the format of the numbers."
+msgstr ""
+"Натиснете <gui>Таблица</gui> в заглавната лента и изберете таблица. Щракнете "
+"в клетка, за да пишете в нея; <key>Tab</key> отива на следващата клетка. "
+"Разделите <gui>Таблица</gui> и <gui>Клетка</gui> на <gui>Инспектор</gui> "
+"задават редовете, колоните, рамките и формата на числата."
+
+#. (itstool) path: page/p
+#: help/C/tables-charts.page:25
+msgid ""
+"A cell that starts with <key>=</key> holds a formula, which works out its "
+"value from other cells."
+msgstr ""
+"Клетка, която започва с <key>=</key>, съдържа формула, която изчислява "
+"стойността ѝ от други клетки."
+
+#. (itstool) path: page/p
+#: help/C/tables-charts.page:28
+msgid ""
+"Press <gui>Chart</gui> to add a chart; its data are edited in a table of "
+"their own, and the <gui>Chart</gui>, <gui>Axis</gui> and <gui>Series</gui> "
+"tabs set its look."
+msgstr ""
+"Натиснете <gui>Диаграма</gui>, за да добавите диаграма; данните ѝ се "
+"редактират в собствена таблица, а разделите <gui>Диаграма</gui>, <gui>Ос</"
+"gui> и <gui>Серия</gui> задават вида ѝ."
+
+#. (itstool) path: info/desc
+#: help/C/text-format.page:14
+msgid "Change the font, the style of paragraphs and lists."
+msgstr "Променете шрифта, стила на абзаците и списъците."
+
+#. (itstool) path: page/title
+#: help/C/text-format.page:17
+msgid "Format text"
+msgstr "Форматиране на текст"
+
+#. (itstool) path: page/p
+#: help/C/text-format.page:19
+msgid ""
+"Select the text and use the <gui>Style</gui> tab of the <gui>Inspector</"
+"gui>, which <keyseq><key>Ctrl</key><key>Alt</key><key>I</key></keyseq> shows "
+"and hides. It has the paragraph style, the font, its size and color, the "
+"alignment, the spacing and the lists."
+msgstr ""
+"Изберете текста и използвайте раздела <gui>Стил</gui> на <gui>Инспектор</"
+"gui>, който <keyseq><key>Ctrl</key><key>Alt</key><key>I</key></keyseq> "
+"показва и скрива. В него са стилът на абзаца, шрифтът, размерът и цветът му, "
+"подравняването, разредката и списъците."
+
+#. (itstool) path: page/p
+#: help/C/text-format.page:24
+msgid ""
+"<keyseq><key>Ctrl</key><key>B</key></keyseq>, <keyseq><key>Ctrl</key><key>I</"
+"key></keyseq> and <keyseq><key>Ctrl</key><key>U</key></keyseq> make the "
+"selection bold, italic or underlined."
+msgstr ""
+"<keyseq><key>Ctrl</key><key>B</key></keyseq>, <keyseq><key>Ctrl</key><key>I</"
+"key></keyseq> и <keyseq><key>Ctrl</key><key>U</key></keyseq> правят "
+"избраното получер, курсив или подчертан."
+
+#. (itstool) path: section/title
+#: help/C/text-format.page:30
+msgid "Paragraph and character styles"
+msgstr "Стилове на абзаци и на знаци"
+
+#. (itstool) path: section/p
+#: help/C/text-format.page:31
+msgid ""
+"A style gives the same look to every paragraph that has it. Choose one from "
+"the paragraph style at the top of the <gui>Style</gui> tab, or show the "
+"styles in the sidebar with <keyseq><key>Ctrl</key><key>Shift</key><key>T</"
+"key></keyseq>. When you change a paragraph that has a style, the style shows "
+"the change, which you can apply to the style so that all its paragraphs "
+"follow."
+msgstr ""
+"Стилът дава един и същ вид на всеки абзац, който го има. Изберете стил от "
+"стила на абзаца в горната част на раздела <gui>Стил</gui> или покажете "
+"стиловете в страничната лента с <keyseq><key>Ctrl</key><key>Shift</"
+"key><key>T</key></keyseq>. Когато промените абзац, който има стил, стилът "
+"показва промяната и можете да я приложите към стила, така че всичките му "
+"абзаци да я последват."
+
+#. (itstool) path: section/p
+#: help/C/text-format.page:37
+msgid ""
+"To give the look of one paragraph to another, copy its style with "
+"<keyseq><key>Ctrl</key><key>Alt</key><key>C</key></keyseq> and paste it with "
+"<keyseq><key>Ctrl</key><key>Alt</key><key>V</key></keyseq>."
+msgstr ""
+"За да дадете вида на един абзац на друг, копирайте стила му с "
+"<keyseq><key>Ctrl</key><key>Alt</key><key>C</key></keyseq> и го поставете с "
+"<keyseq><key>Ctrl</key><key>Alt</key><key>V</key></keyseq>."
+
+#. (itstool) path: section/title
+#: help/C/text-format.page:43
+msgid "Lists"
+msgstr "Списъци"
+
+#. (itstool) path: section/p
+#: help/C/text-format.page:44
+msgid ""
+"Choose a list style under <gui>List</gui> in the <gui>Style</gui> tab. "
+"<key>Tab</key> and <keyseq><key>Shift</key><key>Tab</key></keyseq> at the "
+"start of an item move it a level in or out."
+msgstr ""
+"Изберете стил на списък под <gui>Списък</gui> в раздела <gui>Стил</gui>. "
+"<key>Tab</key> и <keyseq><key>Shift</key><key>Tab</key></keyseq> в началото "
+"на елемент го местят с едно ниво навътре или навън."
+
+#. (itstool) path: info/desc
+#: help/C/text-languages.page:14
+msgid ""
+"Text from right to left, vertical text, phonetic guides and emphasis marks."
+msgstr ""
+"Текст от дясно наляво, вертикален текст, фонетични указания и акцентни знаци."
+
+#. (itstool) path: page/title
+#: help/C/text-languages.page:17
+msgid "Write in other languages"
+msgstr "Писане на други езици"
+
+#. (itstool) path: page/p
+#: help/C/text-languages.page:19
+msgid ""
+"The language and region of a document set how dates, times and numbers are "
+"written. Choose them in <guiseq><gui>Main Menu</gui><gui>Language and Region…"
+"</gui></guiseq>."
+msgstr ""
+"Езикът и регионът на документа определят как се пишат датите, часовете и "
+"числата. Изберете ги в <guiseq><gui>Главно меню</gui><gui>Език и регион…</"
+"gui></guiseq>."
+
+#. (itstool) path: section/title
+#: help/C/text-languages.page:24
+msgid "Right to left"
+msgstr "От дясно наляво"
+
+#. (itstool) path: section/p
+#: help/C/text-languages.page:25
+msgid ""
+"For Arabic, Hebrew and other languages written from right to left, select "
+"the paragraphs and press the <gui>Right to Left</gui> button beside the "
+"alignments in the <gui>Style</gui> tab. Lists take their labels on the "
+"right. For a table whose first column is on the right, select the table and "
+"turn on <gui>Right to Left</gui> in the <gui>Table</gui> tab."
+msgstr ""
+"За арабски, иврит и други езици, които се пишат от дясно наляво, изберете "
+"абзаците и натиснете бутона <gui>От дясно наляво</gui> до подравняванията в "
+"раздела <gui>Стил</gui>. Списъците получават етикетите си отдясно. За "
+"таблица, чиято първа колона е отдясно, изберете таблицата и включете <gui>От "
+"дясно наляво</gui> в раздела <gui>Таблица</gui>."
+
+#. (itstool) path: section/title
+#: help/C/text-languages.page:34
+msgid "Vertical text"
+msgstr "Вертикален текст"
+
+#. (itstool) path: section/p
+#: help/C/text-languages.page:35
+msgid ""
+"For Chinese, Japanese and Korean written in columns, turn on <gui>Vertical "
+"Text</gui> in the <gui>Document</gui> tab of the <gui>Inspector</gui>. Lines "
+"then run from top to bottom and from the right of the page to the left."
+msgstr ""
+"За китайски, японски и корейски, писани в колони, включете <gui>Вертикален "
+"текст</gui> в раздела <gui>Документ</gui> на <gui>Инспектор</gui>. Тогава "
+"редовете вървят отгоре надолу и от дясната страна на страницата към лявата."
+
+#. (itstool) path: section/title
+#: help/C/text-languages.page:42
+msgid "Phonetic guides and emphasis marks"
+msgstr "Фонетични указания и акцентни знаци"
+
+#. (itstool) path: section/p
+#: help/C/text-languages.page:43
+msgid ""
+"To show how a word reads above it, select it, press <keyseq><key>Ctrl</"
+"key><key>/</key></keyseq> to search the commands, and choose <gui>Phonetic "
+"Guide Text…</gui>. Type the reading."
+msgstr ""
+"За да покажете над дума как се чете, изберете я, натиснете "
+"<keyseq><key>Ctrl</key><key>/</key></keyseq>, за да търсите в командите, и "
+"изберете <gui>Фонетични указания…</gui>. Напишете четенето."
+
+#. (itstool) path: section/p
+#: help/C/text-languages.page:46
+msgid ""
+"<gui>Emphasis Marks</gui>, in the <gui>Style</gui> tab, puts a dot, a sesame "
+"or a circle by each character of the selection."
+msgstr ""
+"<gui>Акцентни знаци</gui> в раздела <gui>Стил</gui> поставя точка, сусамово "
+"зрънце или кръгче до всеки знак от избраното."
+
+#. (itstool) path: p/link
+#: help/C/legal.xml:8
+msgid "GNU General Public License"
+msgstr "Общ публичен лиценз на GNU"
+
+#. (itstool) path: license/p
+#: help/C/legal.xml:6
+msgid ""
+"This guide is free software: you can redistribute it and modify it under the "
+"terms of the <_:link-1/>, version 3 or any later version, as Desk itself."
+msgstr ""
+"Това ръководство е свободен софтуер: можете да го разпространявате и "
+"променяте при условията на <_:link-1/>, версия 3 или всяка по-късна версия, "
+"както самия Desk."

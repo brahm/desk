@@ -7,6 +7,7 @@
   <project_license>GPL-3.0-or-later</project_license>
   <name>Desk Writer</name>
   <summary>Write and lay out documents</summary>
+  <summary xml:lang="bg">Писане и оформление на документи</summary>
   <summary xml:lang="cs">Psaní a rozvržení dokumentů</summary>
   <summary xml:lang="de">Dokumente schreiben und gestalten</summary>
   <summary xml:lang="el">Γράψτε και μορφοποιήστε έγγραφα</summary>
@@ -40,6 +41,13 @@
       focused apps designed to work together and with GNOME. It does word
       processing and page layout in one app, saves OpenDocument text, and
       opens the documents of Pages ’09.
+    </p>
+    <p xml:lang="bg">
+      Desk Writer е текстовият процесор на Desk, офис пакет от прости,
+      съсредоточени приложения, създадени да работят заедно и с GNOME.
+      Той съчетава обработката на текст и оформлението на страници в едно
+      приложение, запазва текст OpenDocument и отваря документите на
+      Pages ’09.
     </p>
     <p xml:lang="cs">
       Desk Writer je textový procesor Desku, kancelářského balíku
@@ -204,6 +212,14 @@
       charts are done, in a window with documents in tabs, the Format pane
       beside them, and automatic saving with versions. Comments and change
       tracking, templates, Word files and printing are still to come.
+    </p>
+    <p xml:lang="bg">
+      Desk Writer е в процес на разработка. Текстът, стиловете, списъците,
+      разделите, бележките, съдържанията, картините, формите, текстовите
+      полета, медията, таблиците и диаграмите са готови, в прозорец с
+      документи в раздели, панела „Формат“ до тях и автоматично запазване
+      с версии. Коментарите и проследяването на промените, шаблоните,
+      файловете на Word и печатът предстоят.
     </p>
     <p xml:lang="cs">
       Desk Writer je ve vývoji. Text, styly, seznamy, oddíly, poznámky,
@@ -396,6 +412,7 @@
   <screenshots>
     <screenshot type="default">
       <caption>A report with the Format pane beside it</caption>
+      <caption xml:lang="bg">Доклад с панела „Формат“ до него</caption>
       <caption xml:lang="cs">Zpráva s panelem Formát vedle</caption>
       <caption xml:lang="de">Ein Bericht mit dem Bereich „Format“ daneben</caption>
       <caption xml:lang="el">Μια αναφορά με το πάνελ Μορφή δίπλα</caption>
@@ -424,6 +441,7 @@
     </screenshot>
     <screenshot>
       <caption>The Fonts popover, from the Family row</caption>
+      <caption xml:lang="bg">Изскачащият прозорец „Шрифтове“, отворен от реда „Семейство“</caption>
       <caption xml:lang="cs">Vyskakovací nabídka Písma otevřená z řádku Rodina</caption>
       <caption xml:lang="de">Das Menü der Schriften, aus der Zeile „Familie“ geöffnet</caption>
       <caption xml:lang="el">Το αναδυόμενο μενού Γραμματοσειρές, ανοιγμένο από τη γραμμή Οικογένεια</caption>
@@ -452,6 +470,7 @@
     </screenshot>
     <screenshot>
       <caption>Find, in the header bar</caption>
+      <caption xml:lang="bg">Търсене в заглавната лента</caption>
       <caption xml:lang="cs">Hledání v záhlaví okna</caption>
       <caption xml:lang="de">Suchen, in der Titelleiste</caption>
       <caption xml:lang="el">Εύρεση στη γραμμή κεφαλίδας</caption>
@@ -480,6 +499,7 @@
     </screenshot>
     <screenshot>
       <caption>The same window in the dark style</caption>
+      <caption xml:lang="bg">Същият прозорец в тъмен стил</caption>
       <caption xml:lang="cs">Totéž okno v tmavém stylu</caption>
       <caption xml:lang="de">Dasselbe Fenster im dunklen Stil</caption>
       <caption xml:lang="el">Το ίδιο παράθυρο με το σκούρο στυλ</caption>
