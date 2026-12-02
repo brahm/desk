@@ -1,0 +1,632 @@
+# Czech translation of Desk.
+# Copyright (C) 2026 Desk contributors
+# This file is distributed under the same license as the Desk package.
+# Translated by Claude (D-034). Native speakers: please review it and
+# report or correct what reads wrong at https://github.com/brahm/desk/issues.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Desk\n"
+"Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
+"POT-Creation-Date: 2026-12-01 00:57+0000\n"
+"PO-Revision-Date: 2026-12-01 06:00+0000\n"
+"Last-Translator: Claude (machine translation, to be reviewed)\n"
+"Language-Team: Czech\n"
+"Language: cs\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
+
+#. Put one translator per line, in the form NAME <EMAIL>, YEAR1, YEAR2
+msgctxt "_"
+msgid "translator-credits"
+msgstr "Přispěvatelé Desku"
+
+#. (itstool) path: credit/name
+#: help/C/accessibility.page:11
+#: help/C/documents-export.page:11
+#: help/C/documents-new.page:11
+#: help/C/documents-save.page:11
+#: help/C/find.page:11
+#: help/C/index.page:10
+#: help/C/mail-merge.page:11
+#: help/C/objects.page:11
+#: help/C/pages-setup.page:11
+#: help/C/review.page:11
+#: help/C/shortcuts.page:11
+#: help/C/tables-charts.page:11
+#: help/C/text-format.page:11
+#: help/C/text-languages.page:11
+msgid "Desk contributors"
+msgstr "Přispěvatelé Desku"
+
+#. (itstool) path: info/desc
+#: help/C/accessibility.page:14
+msgid "Use Desk Writer with a screen reader or the keyboard alone."
+msgstr "Používejte Desk Writer se čtečkou obrazovky nebo jen s klávesnicí."
+
+#. (itstool) path: page/title
+#: help/C/accessibility.page:17
+msgid "Accessibility"
+msgstr "Přístupnost"
+
+#. (itstool) path: page/p
+#: help/C/accessibility.page:19
+msgid "Desk Writer works with the Orca screen reader. Orca reads the text, the cells of tables and the selected objects with their descriptions. As the cursor comes into a comment or a tracked change, Orca says it with its author."
+msgstr "Desk Writer funguje se čtečkou obrazovky Orca. Orca čte text, buňky tabulek a vybrané objekty s jejich popisy. Když kurzor vstoupí do komentáře nebo sledované změny, Orca to oznámí i s autorem."
+
+#. (itstool) path: page/p
+#: help/C/accessibility.page:24
+msgid "Every command can be reached from the keyboard:"
+msgstr "Každý příkaz je dostupný z klávesnice:"
+
+#. (itstool) path: item/p
+#: help/C/accessibility.page:26
+msgid "<key>F10</key> opens the <gui>Main Menu</gui>."
+msgstr "<key>F10</key> otevře nabídku <gui>Hlavní nabídka</gui>."
+
+#. (itstool) path: item/p
+#: help/C/accessibility.page:27
+msgid "<keyseq><key>Ctrl</key><key>/</key></keyseq> searches all the commands by name, and runs the one you pick."
+msgstr "<keyseq><key>Ctrl</key><key>/</key></keyseq> prohledá všechny příkazy podle názvu a spustí ten, který vyberete."
+
+#. (itstool) path: item/p
+#: help/C/accessibility.page:29
+msgid "<keyseq><key>Shift</key><key>F10</key></keyseq> opens the menu of the text or of the object."
+msgstr "<keyseq><key>Shift</key><key>F10</key></keyseq> otevře nabídku textu nebo objektu."
+
+#. (itstool) path: item/p
+#: help/C/accessibility.page:31
+msgid "<keyseq><key>Ctrl</key><key>?</key></keyseq> lists the keyboard shortcuts."
+msgstr "<keyseq><key>Ctrl</key><key>?</key></keyseq> vypíše klávesové zkratky."
+
+#. (itstool) path: page/p
+#: help/C/accessibility.page:35
+msgid "To make pictures readable to those who cannot see them, give them a <link xref=\"objects#description\">description</link>."
+msgstr "Aby obrázky byly srozumitelné i těm, kdo je nevidí, dejte jim <link xref=\"objects#description\">popis</link>."
+
+#. (itstool) path: info/desc
+#: help/C/documents-export.page:14
+msgid "Make a PDF, a Word document or an EPUB book, or print."
+msgstr "Vytvořte PDF, dokument Word nebo knihu EPUB, nebo tiskněte."
+
+#. (itstool) path: page/title
+#: help/C/documents-export.page:17
+msgid "Export and print"
+msgstr "Export a tisk"
+
+#. (itstool) path: page/p
+#: help/C/documents-export.page:19
+msgid "Open the <gui>Main Menu</gui> and choose <gui>Export To</gui>, then the format:"
+msgstr "Otevřete nabídku <gui>Hlavní nabídka</gui> a zvolte <gui>Exportovat do</gui>, pak formát:"
+
+#. (itstool) path: item/title
+#: help/C/documents-export.page:22
+msgid "<gui>PDF…</gui>"
+msgstr "<gui>PDF…</gui>"
+
+#. (itstool) path: item/p
+#: help/C/documents-export.page:23
+msgid "For a document that looks the same everywhere."
+msgstr "Pro dokument, který všude vypadá stejně."
+
+#. (itstool) path: item/title
+#: help/C/documents-export.page:24
+msgid "<gui>Word…</gui>"
+msgstr "<gui>Word…</gui>"
+
+#. (itstool) path: item/p
+#: help/C/documents-export.page:25
+msgid "For people who use Microsoft Word."
+msgstr "Pro ty, kdo používají Microsoft Word."
+
+#. (itstool) path: item/title
+#: help/C/documents-export.page:26
+msgid "<gui>EPUB…</gui>"
+msgstr "<gui>EPUB…</gui>"
+
+#. (itstool) path: item/p
+#: help/C/documents-export.page:27
+msgid "For a book that e-readers flow to their screens."
+msgstr "Pro knihu, kterou čtečky e-knih přizpůsobí svým obrazovkám."
+
+#. (itstool) path: page/p
+#: help/C/documents-export.page:30
+msgid "To print, choose <guiseq><gui>Main Menu</gui><gui>Print…</gui></guiseq>."
+msgstr "K tisku zvolte <guiseq><gui>Hlavní nabídka</gui><gui>Tisk…</gui></guiseq>."
+
+#. (itstool) path: page/p
+#: help/C/documents-export.page:32
+msgid "When a document is large, <guiseq><gui>Main Menu</gui><gui>Reduce File Size…</gui></guiseq> makes its pictures and movies smaller."
+msgstr "Když je dokument velký, <guiseq><gui>Hlavní nabídka</gui><gui>Zmenšit velikost souboru…</gui></guiseq> zmenší jeho obrázky a filmy."
+
+#. (itstool) path: info/desc
+#: help/C/documents-new.page:14
+msgid "Start from a template or a blank page, or open a document."
+msgstr "Začněte ze šablony nebo prázdné strany, nebo otevřete dokument."
+
+#. (itstool) path: page/title
+#: help/C/documents-new.page:17
+msgid "Start a document"
+msgstr "Začít dokument"
+
+#. (itstool) path: page/p
+#: help/C/documents-new.page:19
+msgid "Press <keyseq><key>Ctrl</key><key>N</key></keyseq> to start a new document. Unless you chose a template for new documents in <gui>Preferences</gui>, the template chooser shows: pick <gui>Blank</gui> or one of the templates, and the new document opens in a tab of the window."
+msgstr "Nový dokument začnete klávesami <keyseq><key>Ctrl</key><key>N</key></keyseq>. Pokud jste v okně <gui>Předvolby</gui> nezvolili šablonu pro nové dokumenty, zobrazí se výběr šablon: zvolte <gui>Prázdný</gui> nebo některou ze šablon a nový dokument se otevře na kartě okna."
+
+#. (itstool) path: page/p
+#: help/C/documents-new.page:25
+msgid "To open a document, press <keyseq><key>Ctrl</key><key>O</key></keyseq>, or choose <guiseq><gui>Main Menu</gui><gui>Open Recent</gui></guiseq> for one you used lately. Desk Writer opens OpenDocument text (<file>.odt</file>), Word (<file>.docx</file>) and Pages (<file>.pages</file>) documents."
+msgstr "Dokument otevřete klávesami <keyseq><key>Ctrl</key><key>O</key></keyseq>, nebo pro nedávno použitý zvolte <guiseq><gui>Hlavní nabídka</gui><gui>Otevřít nedávné</gui></guiseq>. Desk Writer otevírá text OpenDocument (<file>.odt</file>), dokumenty Word (<file>.docx</file>) a Pages (<file>.pages</file>)."
+
+#. (itstool) path: note/p
+#: help/C/documents-new.page:32
+msgid "A document saved as a template with <guiseq><gui>Main Menu</gui><gui>Save as Template…</gui></guiseq> shows under <gui>My Templates</gui> in the template chooser."
+msgstr "Dokument uložený jako šablona přes <guiseq><gui>Hlavní nabídka</gui><gui>Uložit jako šablonu…</gui></guiseq> se zobrazí v části <gui>Moje šablony</gui> výběru šablon."
+
+#. (itstool) path: info/desc
+#: help/C/documents-save.page:14
+msgid "Save a document, go back to a version, protect it with a password."
+msgstr "Uložte dokument, vraťte se k verzi, chraňte ho heslem."
+
+#. (itstool) path: page/title
+#: help/C/documents-save.page:17
+msgid "Save and keep versions"
+msgstr "Ukládání a verze"
+
+#. (itstool) path: page/p
+#: help/C/documents-save.page:19
+msgid "Press <keyseq><key>Ctrl</key><key>S</key></keyseq> to save. A new document asks for a name and a folder; Desk Writer saves in the OpenDocument format, <file>.odt</file>."
+msgstr "Uložíte klávesami <keyseq><key>Ctrl</key><key>S</key></keyseq>. Nový dokument se zeptá na název a složku; Desk Writer ukládá ve formátu OpenDocument, <file>.odt</file>."
+
+#. (itstool) path: page/p
+#: help/C/documents-save.page:23
+msgid "Once a document has a file, Desk Writer saves it on its own as you type, so closing it does not ask to save. It keeps the document as it was when you opened it, and each time you press <keyseq><key>Ctrl</key><key>S</key></keyseq>, as a version."
+msgstr "Jakmile má dokument soubor, Desk Writer ho při psaní ukládá sám, takže se při zavření na uložení neptá. Uchovává dokument v podobě, v jaké byl při otevření, a při každém stisku <keyseq><key>Ctrl</key><key>S</key></keyseq>, jako verzi."
+
+#. (itstool) path: steps/title
+#: help/C/documents-save.page:29
+msgid "Go back to an earlier version"
+msgstr "Návrat k dřívější verzi"
+
+#. (itstool) path: item/p
+#: help/C/documents-save.page:30
+msgid "Open the <gui>Main Menu</gui> and choose <gui>Browse Versions…</gui>."
+msgstr "Otevřete nabídku <gui>Hlavní nabídka</gui> a zvolte <gui>Procházet verze…</gui>."
+
+#. (itstool) path: item/p
+#: help/C/documents-save.page:31
+msgid "Pick the version and restore it."
+msgstr "Vyberte verzi a obnovte ji."
+
+#. (itstool) path: section/title
+#: help/C/documents-save.page:35
+msgid "Protect a document"
+msgstr "Ochrana dokumentu"
+
+#. (itstool) path: section/p
+#: help/C/documents-save.page:36
+msgid "<guiseq><gui>Main Menu</gui><gui>Set Password…</gui></guiseq> asks for the password each time the document opens. A hint helps you remember it: without the password, the document cannot be opened."
+msgstr "<guiseq><gui>Hlavní nabídka</gui><gui>Nastavit heslo…</gui></guiseq> se na heslo ptá při každém otevření dokumentu. Tip vám pomůže si ho zapamatovat: bez hesla dokument otevřít nelze."
+
+#. (itstool) path: section/p
+#: help/C/documents-save.page:39
+msgid "<guiseq><gui>Main Menu</gui><gui>Lock Document</gui></guiseq> keeps the document from changes until you unlock it from the banner at the top of the window."
+msgstr "<guiseq><gui>Hlavní nabídka</gui><gui>Zamknout dokument</gui></guiseq> chrání dokument před změnami, dokud ho neodemknete z pruhu v horní části okna."
+
+#. (itstool) path: info/desc
+#: help/C/find.page:14
+msgid "Find and replace text, and check the spelling and grammar."
+msgstr "Najděte a nahraďte text a zkontrolujte pravopis a gramatiku."
+
+#. (itstool) path: page/title
+#: help/C/find.page:17
+msgid "Find and check spelling"
+msgstr "Hledání a kontrola pravopisu"
+
+#. (itstool) path: page/p
+#: help/C/find.page:19
+msgid "Press <keyseq><key>Ctrl</key><key>F</key></keyseq> to find text; <keyseq><key>Ctrl</key><key>G</key></keyseq> goes to the next match. <keyseq><key>Ctrl</key><key>H</key></keyseq> replaces it, and <gui>Replace All</gui> replaces every match."
+msgstr "Text najdete klávesami <keyseq><key>Ctrl</key><key>F</key></keyseq>; <keyseq><key>Ctrl</key><key>G</key></keyseq> přejde na další shodu. <keyseq><key>Ctrl</key><key>H</key></keyseq> ji nahradí a <gui>Nahradit vše</gui> nahradí všechny shody."
+
+#. (itstool) path: page/p
+#: help/C/find.page:24
+msgid "Misspelled words are underlined as you type. Right-click one to choose a correction, or press <keyseq><key>Ctrl</key><key>;</key></keyseq> to go to the next misspelled word. <gui>Spelling and Grammar</gui> in the menu of the text checks the grammar too."
+msgstr "Chybně napsaná slova se při psaní podtrhávají. Klepnutím pravým tlačítkem na některé zvolíte opravu, nebo stiskem <keyseq><key>Ctrl</key><key>;</key></keyseq> přejdete na další chybně napsané slovo. <gui>Pravopis a gramatika</gui> v nabídce textu kontroluje i gramatiku."
+
+#. (itstool) path: info/desc
+#: help/C/index.page:13
+msgid "The guide to Desk Writer, the word processor of Desk."
+msgstr "Příručka k Desk Writeru, textovému procesoru Desku."
+
+#. (itstool) path: page/title
+#: help/C/index.page:16
+msgid "Desk Writer Help"
+msgstr "Nápověda k Desk Writeru"
+
+#. (itstool) path: section/title
+#: help/C/index.page:19
+msgid "Documents"
+msgstr "Dokumenty"
+
+#. (itstool) path: section/title
+#: help/C/index.page:23
+msgid "Text"
+msgstr "Text"
+
+#. (itstool) path: section/title
+#: help/C/index.page:27
+msgid "Pages"
+msgstr "Strany"
+
+#. (itstool) path: section/title
+#: help/C/index.page:31
+msgid "Objects"
+msgstr "Objekty"
+
+#. (itstool) path: section/title
+#: help/C/index.page:35
+msgid "Review"
+msgstr "Revize"
+
+#. (itstool) path: section/title
+#: help/C/index.page:39
+msgid "Tips"
+msgstr "Tipy"
+
+#. (itstool) path: info/desc
+#: help/C/mail-merge.page:14
+msgid "Make one letter for each person of a list."
+msgstr "Vytvořte jeden dopis pro každou osobu ze seznamu."
+
+#. (itstool) path: page/title
+#: help/C/mail-merge.page:17
+msgid "Mail merge"
+msgstr "Hromadná korespondence"
+
+#. (itstool) path: item/p
+#: help/C/mail-merge.page:20
+msgid "Put a field for each piece of data where it goes, with <guiseq><gui>Insert</gui><gui>Field</gui><gui>Mail Merge Field</gui></guiseq>."
+msgstr "Pro každý údaj vložte na jeho místo pole přes <guiseq><gui>Vložit</gui><gui>Pole</gui><gui>Slučovací pole</gui></guiseq>."
+
+#. (itstool) path: item/p
+#: help/C/mail-merge.page:22
+msgid "In the <gui>Document</gui> tab, under <gui>Mail Merge</gui>, choose the source: a spreadsheet or your contacts."
+msgstr "Na kartě <gui>Dokument</gui> v části <gui>Hromadná korespondence</gui> zvolte zdroj: sešit nebo své kontakty."
+
+#. (itstool) path: item/p
+#: help/C/mail-merge.page:24
+msgid "The preview shows the data of each record, and its arrows step through them."
+msgstr "Náhled zobrazí data každého záznamu a jeho šipky mezi nimi přecházejí."
+
+#. (itstool) path: item/p
+#: help/C/mail-merge.page:26
+msgid "Press <gui>Merge</gui>. A new document holds a copy for each record."
+msgstr "Stiskněte <gui>Sloučit</gui>. Nový dokument obsahuje kopii pro každý záznam."
+
+#. (itstool) path: info/desc
+#: help/C/objects.page:14
+msgid "Pictures, movies, shapes, text boxes and 3D objects."
+msgstr "Obrázky, filmy, tvary, textová pole a 3D objekty."
+
+#. (itstool) path: page/title
+#: help/C/objects.page:17
+msgid "Add pictures, shapes and other objects"
+msgstr "Přidání obrázků, tvarů a dalších objektů"
+
+#. (itstool) path: page/p
+#: help/C/objects.page:19
+msgid "The buttons of the header bar add objects: <gui>Table</gui>, <gui>Chart</gui>, <gui>Text Box</gui>, <gui>Shape</gui> and <gui>Media</gui>, which chooses an image, a movie or a sound, or a 3D object. <keyseq><key>Ctrl</key><key>Alt</key><key>P</key></keyseq> chooses an image, a movie or a sound."
+msgstr "Tlačítka v záhlaví okna přidávají objekty: <gui>Tabulka</gui>, <gui>Graf</gui>, <gui>Textové pole</gui>, <gui>Tvar</gui> a <gui>Média</gui>, které vybere obrázek, film nebo zvuk, nebo 3D objekt. <keyseq><key>Ctrl</key><key>Alt</key><key>P</key></keyseq> vybere obrázek, film nebo zvuk."
+
+#. (itstool) path: page/p
+#: help/C/objects.page:25
+msgid "Drag an object to move it, or its handles to change its size. The <gui>Arrange</gui> tab of the <gui>Inspector</gui> sets its exact size, its position, its turn and how the text wraps around it. The arrow keys nudge the selected objects."
+msgstr "Objekt přesunete tažením, velikost změníte tažením jeho úchytů. Karta <gui>Uspořádání</gui> panelu <gui>Inspektor</gui> nastaví přesnou velikost, umístění, otočení a to, jak ho text obtéká. Šipkové klávesy vybrané objekty posunou o kousek."
+
+#. (itstool) path: section/title
+#: help/C/objects.page:31
+msgid "Describe a picture"
+msgstr "Popis obrázku"
+
+#. (itstool) path: section/p
+#: help/C/objects.page:32
+msgid "Select the picture and type what it shows in <gui>Description</gui>, in the <gui>Image</gui> tab. A screen reader reads the description to those who cannot see the picture, and it is kept in the files you save and export."
+msgstr "Vyberte obrázek a do pole <gui>Popis</gui> na kartě <gui>Obrázek</gui> napište, co zobrazuje. Čtečka obrazovky popis přečte těm, kdo obrázek nevidí, a popis se uchová v souborech, které uložíte a exportujete."
+
+#. (itstool) path: info/desc
+#: help/C/pages-setup.page:14
+msgid "Paper size, orientation, margins, headers and footers, sections."
+msgstr "Velikost papíru, orientace, okraje, záhlaví a zápatí, oddíly."
+
+#. (itstool) path: page/title
+#: help/C/pages-setup.page:17
+msgid "Set up the pages"
+msgstr "Nastavení stran"
+
+#. (itstool) path: page/p
+#: help/C/pages-setup.page:19
+msgid "The <gui>Document</gui> tab of the <gui>Inspector</gui> sets the paper size, the orientation, the margins and <gui>Facing Pages</gui>, and turns the headers and footers on and off. Click in a header or footer on the page to type in it; <guiseq><gui>Insert</gui><gui>Field</gui><gui>Page Number</gui></guiseq> puts the number of the page in it."
+msgstr "Karta <gui>Dokument</gui> panelu <gui>Inspektor</gui> nastaví velikost papíru, orientaci, okraje a <gui>Protilehlé strany</gui> a zapíná a vypíná záhlaví a zápatí. Do záhlaví nebo zápatí na straně klepněte a můžete v něm psát; <guiseq><gui>Vložit</gui><gui>Pole</gui><gui>Číslo strany</gui></guiseq> do něj vloží číslo strany."
+
+#. (itstool) path: page/p
+#: help/C/pages-setup.page:25
+msgid "A section starts with <guiseq><gui>Insert</gui><gui>Break</gui><gui>Section Break</gui></guiseq>. The <gui>Section</gui> tab sets its own columns, headers and footers, and where its page numbers start."
+msgstr "Oddíl začíná přes <guiseq><gui>Vložit</gui><gui>Zalomení</gui><gui>Konec oddílu</gui></guiseq>. Karta <gui>Oddíl</gui> nastaví jeho vlastní sloupce, záhlaví a zápatí a číslo, od kterého se jeho strany číslují."
+
+#. (itstool) path: page/p
+#: help/C/pages-setup.page:29
+msgid "A page layout document places text boxes and objects freely on its pages, as for a flyer or a poster. <guiseq><gui>Main Menu</gui><gui>Convert to Page Layout…</gui></guiseq> turns a document into one."
+msgstr "Dokument s rozvržením stran umisťuje textová pole a objekty na stránky volně, jako u letáku nebo plakátu. <guiseq><gui>Hlavní nabídka</gui><gui>Převést na rozvržení stran…</gui></guiseq> na takový dokument převede."
+
+#. (itstool) path: page/p
+#: help/C/pages-setup.page:34
+msgid "The <gui>Info</gui> tab counts the words, characters, paragraphs and pages."
+msgstr "Karta <gui>Informace</gui> počítá slova, znaky, odstavce a strany."
+
+#. (itstool) path: info/desc
+#: help/C/review.page:14
+msgid "Comment on a document and track the changes made to it."
+msgstr "Komentujte dokument a sledujte změny, které se v něm dělají."
+
+#. (itstool) path: page/title
+#: help/C/review.page:17
+msgid "Comments and tracked changes"
+msgstr "Komentáře a sledované změny"
+
+#. (itstool) path: page/p
+#: help/C/review.page:19
+msgid "Select some text and press <gui>Comment</gui> in the header bar, or <keyseq><key>Ctrl</key><key>Shift</key><key>K</key></keyseq>, then type the comment. The comments show in the margin and in the <gui>Comments</gui> page of the sidebar, where they can be answered."
+msgstr "Vyberte text a stiskněte <gui>Komentář</gui> v záhlaví okna nebo <keyseq><key>Ctrl</key><key>Shift</key><key>K</key></keyseq>, pak napište komentář. Komentáře se zobrazují na okraji a na stránce <gui>Komentáře</gui> postranního panelu, kde na ně lze odpovídat."
+
+#. (itstool) path: section/title
+#: help/C/review.page:25
+msgid "Track changes"
+msgstr "Sledování změn"
+
+#. (itstool) path: section/p
+#: help/C/review.page:26
+msgid "Press <gui>Track Changes</gui> in the bar of comments and changes. From then on, what is typed and deleted shows in the color of its author until it is accepted or rejected. The menu of the bar accepts or rejects the change selected, or all of them, and turns tracking off."
+msgstr "Stiskněte <gui>Sledovat změny</gui> na liště komentářů a změn. Od té chvíle se napsaný a smazaný text zobrazuje barvou svého autora, dokud není přijat nebo odmítnut. Nabídka lišty přijme nebo odmítne vybranou změnu nebo všechny a vypne sledování."
+
+#. (itstool) path: section/p
+#: help/C/review.page:31
+msgid "<gui>Previous</gui> and <gui>Next</gui> in the bar go through the comments and the changes in the order of the pages."
+msgstr "<gui>Předchozí</gui> a <gui>Další</gui> na liště procházejí komentáře a změny v pořadí stran."
+
+#. (itstool) path: info/desc
+#: help/C/shortcuts.page:14
+msgid "The keys that do the most common things."
+msgstr "Klávesy pro nejčastější činnosti."
+
+#. (itstool) path: page/title
+#: help/C/shortcuts.page:17
+msgid "Keyboard shortcuts"
+msgstr "Klávesové zkratky"
+
+#. (itstool) path: page/p
+#: help/C/shortcuts.page:19
+msgid "Press <keyseq><key>Ctrl</key><key>?</key></keyseq>, or choose <guiseq><gui>Main Menu</gui><gui>Keyboard Shortcuts</gui></guiseq>, to see them all."
+msgstr "Všechny je uvidíte po stisku <keyseq><key>Ctrl</key><key>?</key></keyseq> nebo volbou <guiseq><gui>Hlavní nabídka</gui><gui>Klávesové zkratky</gui></guiseq>."
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:23
+msgid "<keyseq><key>Ctrl</key><key>N</key></keyseq>"
+msgstr "<keyseq><key>Ctrl</key><key>N</key></keyseq>"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:23
+msgid "New document"
+msgstr "Nový dokument"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:24
+msgid "<keyseq><key>Ctrl</key><key>O</key></keyseq>"
+msgstr "<keyseq><key>Ctrl</key><key>O</key></keyseq>"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:24
+msgid "Open a document"
+msgstr "Otevřít dokument"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:25
+msgid "<keyseq><key>Ctrl</key><key>S</key></keyseq>"
+msgstr "<keyseq><key>Ctrl</key><key>S</key></keyseq>"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:25
+msgid "Save"
+msgstr "Uložit"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:26
+msgid "<keyseq><key>Ctrl</key><key>Z</key></keyseq>"
+msgstr "<keyseq><key>Ctrl</key><key>Z</key></keyseq>"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:26
+msgid "Undo"
+msgstr "Zpět"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:27
+msgid "<keyseq><key>Ctrl</key><key>F</key></keyseq>"
+msgstr "<keyseq><key>Ctrl</key><key>F</key></keyseq>"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:27
+msgid "Find and replace"
+msgstr "Najít a nahradit"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:28
+msgid "<keyseq><key>Ctrl</key><key>Alt</key><key>I</key></keyseq>"
+msgstr "<keyseq><key>Ctrl</key><key>Alt</key><key>I</key></keyseq>"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:28
+msgid "Show the Inspector"
+msgstr "Zobrazit inspektor"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:29
+msgid "<key>F9</key>"
+msgstr "<key>F9</key>"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:29
+msgid "Show the sidebar"
+msgstr "Zobrazit postranní panel"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:30
+msgid "<keyseq><key>Ctrl</key><key>/</key></keyseq>"
+msgstr "<keyseq><key>Ctrl</key><key>/</key></keyseq>"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:30
+msgid "Search the commands"
+msgstr "Hledat příkazy"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:31
+msgid "<key>F1</key>"
+msgstr "<key>F1</key>"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:31
+msgid "This help"
+msgstr "Tato nápověda"
+
+#. (itstool) path: info/desc
+#: help/C/tables-charts.page:14
+msgid "Add a table or a chart and format its cells."
+msgstr "Přidejte tabulku nebo graf a naformátujte jejich buňky."
+
+#. (itstool) path: page/title
+#: help/C/tables-charts.page:17
+msgid "Tables and charts"
+msgstr "Tabulky a grafy"
+
+#. (itstool) path: page/p
+#: help/C/tables-charts.page:19
+msgid "Press <gui>Table</gui> in the header bar and pick a table. Click a cell to type in it; <key>Tab</key> goes to the next cell. The <gui>Table</gui> and <gui>Cell</gui> tabs of the <gui>Inspector</gui> set the rows, the columns, the borders and the format of the numbers."
+msgstr "Stiskněte <gui>Tabulka</gui> v záhlaví okna a vyberte tabulku. Do buňky klepněte a můžete psát; <key>Tab</key> přejde do další buňky. Karty <gui>Tabulka</gui> a <gui>Buňka</gui> panelu <gui>Inspektor</gui> nastavují řádky, sloupce, ohraničení a formát čísel."
+
+#. (itstool) path: page/p
+#: help/C/tables-charts.page:25
+msgid "A cell that starts with <key>=</key> holds a formula, which works out its value from other cells."
+msgstr "Buňka, která začíná znakem <key>=</key>, obsahuje vzorec, který svou hodnotu počítá z jiných buněk."
+
+#. (itstool) path: page/p
+#: help/C/tables-charts.page:28
+msgid "Press <gui>Chart</gui> to add a chart; its data are edited in a table of their own, and the <gui>Chart</gui>, <gui>Axis</gui> and <gui>Series</gui> tabs set its look."
+msgstr "Graf přidáte tlačítkem <gui>Graf</gui>; jeho data se upravují ve vlastní tabulce a karty <gui>Graf</gui>, <gui>Osa</gui> a <gui>Řada</gui> nastavují jeho vzhled."
+
+#. (itstool) path: info/desc
+#: help/C/text-format.page:14
+msgid "Change the font, the style of paragraphs and lists."
+msgstr "Změňte písmo a styl odstavců a seznamů."
+
+#. (itstool) path: page/title
+#: help/C/text-format.page:17
+msgid "Format text"
+msgstr "Formátování textu"
+
+#. (itstool) path: page/p
+#: help/C/text-format.page:19
+msgid "Select the text and use the <gui>Style</gui> tab of the <gui>Inspector</gui>, which <keyseq><key>Ctrl</key><key>Alt</key><key>I</key></keyseq> shows and hides. It has the paragraph style, the font, its size and color, the alignment, the spacing and the lists."
+msgstr "Vyberte text a použijte kartu <gui>Styl</gui> panelu <gui>Inspektor</gui>, který <keyseq><key>Ctrl</key><key>Alt</key><key>I</key></keyseq> zobrazí a skryje. Najdete na ní styl odstavce, písmo, jeho velikost a barvu, zarovnání, mezery a seznamy."
+
+#. (itstool) path: page/p
+#: help/C/text-format.page:24
+msgid "<keyseq><key>Ctrl</key><key>B</key></keyseq>, <keyseq><key>Ctrl</key><key>I</key></keyseq> and <keyseq><key>Ctrl</key><key>U</key></keyseq> make the selection bold, italic or underlined."
+msgstr "<keyseq><key>Ctrl</key><key>B</key></keyseq>, <keyseq><key>Ctrl</key><key>I</key></keyseq> a <keyseq><key>Ctrl</key><key>U</key></keyseq> změní výběr na tučný, kurzívu nebo podtržený."
+
+#. (itstool) path: section/title
+#: help/C/text-format.page:30
+msgid "Paragraph and character styles"
+msgstr "Styly odstavců a znaků"
+
+#. (itstool) path: section/p
+#: help/C/text-format.page:31
+msgid "A style gives the same look to every paragraph that has it. Choose one from the paragraph style at the top of the <gui>Style</gui> tab, or show the styles in the sidebar with <keyseq><key>Ctrl</key><key>Shift</key><key>T</key></keyseq>. When you change a paragraph that has a style, the style shows the change, which you can apply to the style so that all its paragraphs follow."
+msgstr "Styl dá stejný vzhled každému odstavci, který ho má. Zvolte ho ze stylu odstavce v horní části karty <gui>Styl</gui>, nebo zobrazte styly v postranním panelu klávesami <keyseq><key>Ctrl</key><key>Shift</key><key>T</key></keyseq>. Když změníte odstavec, který má styl, styl změnu zobrazí a vy ji můžete použít na styl, aby ji převzaly všechny jeho odstavce."
+
+#. (itstool) path: section/p
+#: help/C/text-format.page:37
+msgid "To give the look of one paragraph to another, copy its style with <keyseq><key>Ctrl</key><key>Alt</key><key>C</key></keyseq> and paste it with <keyseq><key>Ctrl</key><key>Alt</key><key>V</key></keyseq>."
+msgstr "Chcete-li dát vzhled jednoho odstavce jinému, zkopírujte jeho styl klávesami <keyseq><key>Ctrl</key><key>Alt</key><key>C</key></keyseq> a vložte ho klávesami <keyseq><key>Ctrl</key><key>Alt</key><key>V</key></keyseq>."
+
+#. (itstool) path: section/title
+#: help/C/text-format.page:43
+msgid "Lists"
+msgstr "Seznamy"
+
+#. (itstool) path: section/p
+#: help/C/text-format.page:44
+msgid "Choose a list style under <gui>List</gui> in the <gui>Style</gui> tab. <key>Tab</key> and <keyseq><key>Shift</key><key>Tab</key></keyseq> at the start of an item move it a level in or out."
+msgstr "Styl seznamu zvolte v části <gui>Seznam</gui> na kartě <gui>Styl</gui>. <key>Tab</key> a <keyseq><key>Shift</key><key>Tab</key></keyseq> na začátku položky ji posunou o úroveň dovnitř nebo ven."
+
+#. (itstool) path: info/desc
+#: help/C/text-languages.page:14
+msgid "Text from right to left, vertical text, phonetic guides and emphasis marks."
+msgstr "Text zprava doleva, svislý text, fonetičtí průvodci a zdůrazňovací značky."
+
+#. (itstool) path: page/title
+#: help/C/text-languages.page:17
+msgid "Write in other languages"
+msgstr "Psaní v jiných jazycích"
+
+#. (itstool) path: page/p
+#: help/C/text-languages.page:19
+msgid "The language and region of a document set how dates, times and numbers are written. Choose them in <guiseq><gui>Main Menu</gui><gui>Language and Region…</gui></guiseq>."
+msgstr "Jazyk a oblast dokumentu určují, jak se píšou data, časy a čísla. Zvolíte je v <guiseq><gui>Hlavní nabídka</gui><gui>Jazyk a oblast…</gui></guiseq>."
+
+#. (itstool) path: section/title
+#: help/C/text-languages.page:24
+msgid "Right to left"
+msgstr "Zprava doleva"
+
+#. (itstool) path: section/p
+#: help/C/text-languages.page:25
+msgid "For Arabic, Hebrew and other languages written from right to left, select the paragraphs and press the <gui>Right to Left</gui> button beside the alignments in the <gui>Style</gui> tab. Lists take their labels on the right. For a table whose first column is on the right, select the table and turn on <gui>Right to Left</gui> in the <gui>Table</gui> tab."
+msgstr "Pro arabštinu, hebrejštinu a další jazyky psané zprava doleva vyberte odstavce a stiskněte tlačítko <gui>Zprava doleva</gui> vedle zarovnání na kartě <gui>Styl</gui>. Seznamy dostanou značky vpravo. Pro tabulku, jejíž první sloupec je vpravo, vyberte tabulku a zapněte <gui>Zprava doleva</gui> na kartě <gui>Tabulka</gui>."
+
+#. (itstool) path: section/title
+#: help/C/text-languages.page:34
+msgid "Vertical text"
+msgstr "Svislý text"
+
+#. (itstool) path: section/p
+#: help/C/text-languages.page:35
+msgid "For Chinese, Japanese and Korean written in columns, turn on <gui>Vertical Text</gui> in the <gui>Document</gui> tab of the <gui>Inspector</gui>. Lines then run from top to bottom and from the right of the page to the left."
+msgstr "Pro čínštinu, japonštinu a korejštinu psané ve sloupcích zapněte <gui>Svislý text</gui> na kartě <gui>Dokument</gui> panelu <gui>Inspektor</gui>. Řádky pak vedou shora dolů a od pravé strany stránky k levé."
+
+#. (itstool) path: section/title
+#: help/C/text-languages.page:42
+msgid "Phonetic guides and emphasis marks"
+msgstr "Fonetičtí průvodci a zdůrazňovací značky"
+
+#. (itstool) path: section/p
+#: help/C/text-languages.page:43
+msgid "To show how a word reads above it, select it, press <keyseq><key>Ctrl</key><key>/</key></keyseq> to search the commands, and choose <gui>Phonetic Guide Text…</gui>. Type the reading."
+msgstr "Chcete-li nad slovem ukázat, jak se čte, vyberte ho, stiskem <keyseq><key>Ctrl</key><key>/</key></keyseq> prohledejte příkazy a zvolte <gui>Text fonetického průvodce…</gui>. Napište výslovnost."
+
+#. (itstool) path: section/p
+#: help/C/text-languages.page:46
+msgid "<gui>Emphasis Marks</gui>, in the <gui>Style</gui> tab, puts a dot, a sesame or a circle by each character of the selection."
+msgstr "<gui>Zdůrazňovací značky</gui> na kartě <gui>Styl</gui> přidají ke každému znaku výběru tečku, sezam nebo kroužek."
+
+#. (itstool) path: p/link
+#: help/C/legal.xml:8
+msgid "GNU General Public License"
+msgstr "GNU General Public License"
+
+#. (itstool) path: license/p
+#: help/C/legal.xml:6
+msgid "This guide is free software: you can redistribute it and modify it under the terms of the <_:link-1/>, version 3 or any later version, as Desk itself."
+msgstr "Tato příručka je svobodný software: můžete ji šířit a upravovat za podmínek <_:link-1/>, verze 3 nebo kterékoli pozdější verze, stejně jako samotný Desk."
