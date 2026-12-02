@@ -481,7 +481,7 @@ impl DocumentWindow {
             shape_button,
             find_toggle,
             menu_button,
-        } = header::Header::new(info, opener.is_some(), &controls.navigation);
+        } = header::Header::new(info, opener.map(|o| o.filters), &controls.navigation);
         let shape_library = crate::shape_popover::ShapePopover::new();
         shape_button.set_popover(Some(shape_library.popover()));
         let leave_fullscreen = gtk::Button::builder()
@@ -4064,7 +4064,7 @@ impl DocumentWindow {
             let mut menus: Vec<(String, gio::MenuModel)> = [
                 (
                     tr("Main Menu"),
-                    header::main_menu(this.info, opens, &gio::Menu::new()),
+                    header::main_menu(this.info, this.opener.map(|o| o.filters), &gio::Menu::new()),
                 ),
                 (tr("Main Menu"), header::more_commands(opens)),
                 (tr("View"), view),
@@ -6416,9 +6416,10 @@ fn folder_of(path: &Path) -> String {
     }
 }
 
-/// Adds a document to the recent files of the desktop (DOC-03).
+/// Adds a document to the recent files of the desktop (DOC-03): a Pages
+/// package, not the index file in it that the Open dialog may have picked.
 fn remember_recent(path: &Path) {
-    let file = gio::File::for_path(path);
+    let file = gio::File::for_path(crate::package_of(path));
     gtk::RecentManager::default().add_item(&file.uri());
 }
 
