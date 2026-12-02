@@ -470,6 +470,11 @@ mod tests {
         let catalog = choose(&["nl_NL.UTF-8", "nl_BE", "nl", "C"]).expect("nl");
         assert_eq!(catalog.language, "nl");
         assert_eq!(lookup(Some(catalog), "_Save").unwrap()[0], "Op_slaan");
+        // The change comes after a colon, so the label starts with the verb.
+        assert_eq!(
+            lookup(Some(catalog), "_Undo {action}").unwrap()[0],
+            "_Ongedaan maken: {action}"
+        );
         assert_eq!(
             lookup(Some(catalog), "thousands separator\u{4},").unwrap()[0],
             "."

@@ -1586,7 +1586,7 @@ msgstr "Sectie"
 #: crates/desk-ui/src/document_controls.rs:136
 #: crates/desk-ui/src/undo_names.rs:129
 msgid "Note"
-msgstr "Notitie"
+msgstr "Noot"
 
 #: crates/desk-ui/src/document_controls.rs:138
 #: crates/desk-ui/src/format_pane.rs:123 crates/desk-ui/src/format_pane.rs:126
@@ -1636,11 +1636,11 @@ msgstr "_Vorige sectie"
 
 #: crates/desk-ui/src/document_controls.rs:163
 msgid "_Next Note"
-msgstr "Volgende _notitie"
+msgstr "Volgende _noot"
 
 #: crates/desk-ui/src/document_controls.rs:163
 msgid "_Previous Note"
-msgstr "_Vorige notitie"
+msgstr "_Vorige noot"
 
 #: crates/desk-ui/src/document_controls.rs:164
 msgid "_Next Comment"
@@ -1840,7 +1840,7 @@ msgstr "Duur"
 
 #: crates/desk-ui/src/drawing_pane.rs:65 crates/desk-ui/src/media_pane.rs:97
 msgid "Loop"
-msgstr "Herhalen"
+msgstr "Lus"
 
 #: crates/desk-ui/src/drawing_pane.rs:66
 msgid "Starts again when it ends"
@@ -4782,7 +4782,7 @@ msgstr "Dit bestand kan niet worden ingekort"
 
 #: crates/desk-ui/src/media_pane.rs:298
 msgid "Optimizing…"
-msgstr "Optimaliseren…"
+msgstr "Bezig met optimaliseren…"
 
 #: crates/desk-ui/src/media_pane.rs:306
 msgid "Optimized"
@@ -4850,7 +4850,7 @@ msgstr "Inhoud van zijbalk"
 
 #: crates/desk-ui/src/notes_pane.rs:134 crates/desk-ui/src/undo_names.rs:130
 msgid "Notes"
-msgstr "Notities"
+msgstr "Noten"
 
 #: crates/desk-ui/src/notes_pane.rs:136
 msgid "Footnotes"
@@ -4882,11 +4882,11 @@ msgstr "In elke sectie opnieuw"
 
 #: crates/desk-ui/src/notes_pane.rs:158
 msgid "Space Between Notes"
-msgstr "Ruimte tussen notities"
+msgstr "Ruimte tussen noten"
 
 #: crates/desk-ui/src/notes_pane.rs:160
 msgid "Note at the Cursor"
-msgstr "Notitie bij de cursor"
+msgstr "Noot bij de cursor"
 
 #: crates/desk-ui/src/notes_pane.rs:164
 msgid "Mark of Its Own"
@@ -4899,7 +4899,7 @@ msgstr "Voetnoten en eindnoten"
 #: crates/desk-ui/src/notes_pane.rs:170
 msgid "Insert ▸ Footnote adds a note at the cursor. Its text is edited here."
 msgstr ""
-"Invoegen ▸ Voetnoot voegt een notitie in bij de cursor. De tekst ervan wordt "
+"Invoegen ▸ Voetnoot voegt een noot in bij de cursor. De tekst ervan wordt "
 "hier bewerkt."
 
 #: crates/desk-ui/src/object_styles_pane.rs:33
@@ -8376,7 +8376,7 @@ msgstr "Diagramgegevens bewerken"
 
 #: crates/desk-ui/src/undo_names.rs:73
 msgid "Edit Note"
-msgstr "Notitie bewerken"
+msgstr "Noot bewerken"
 
 #: crates/desk-ui/src/undo_names.rs:74
 msgid "Edit Presenter Notes"
@@ -8482,7 +8482,7 @@ msgstr "Link invoegen"
 
 #: crates/desk-ui/src/undo_names.rs:110
 msgid "Insert Note"
-msgstr "Notitie invoegen"
+msgstr "Noot invoegen"
 
 #: crates/desk-ui/src/undo_names.rs:111
 msgid "Insert Shape"
@@ -8658,11 +8658,11 @@ msgstr "Naar sectiemodel verplaatsen"
 
 #: crates/desk-ui/src/undo_names.rs:221
 msgid "Note Mark"
-msgstr "Notitieteken"
+msgstr "Nootteken"
 
 #: crates/desk-ui/src/undo_names.rs:222
 msgid "Note Text"
-msgstr "Notitietekst"
+msgstr "Noottekst"
 
 #: crates/desk-ui/src/undo_names.rs:224
 msgid "Page Setup"
@@ -8761,12 +8761,12 @@ msgstr "Stijl bijwerken"
 #. as German nouns do.
 #: crates/desk-ui/src/undo_names.rs:323
 msgid "_Undo {action}"
-msgstr "{action} _ongedaan maken"
+msgstr "_Ongedaan maken: {action}"
 
 #. Translators: as for "_Undo {action}".
 #: crates/desk-ui/src/undo_names.rs:332
 msgid "_Redo {action}"
-msgstr "{action} opnie_uw"
+msgstr "Opnie_uw: {action}"
 
 #: crates/desk-ui/src/warnings.rs:40
 msgid "_Replace…"
@@ -9721,11 +9721,11 @@ msgstr "Voet_noot"
 
 #: crates/desk-ui/src/window/header.rs:464
 msgid "Ne_xt Note"
-msgstr "_Volgende notitie"
+msgstr "_Volgende noot"
 
 #: crates/desk-ui/src/window/header.rs:465
 msgid "Pre_vious Note"
-msgstr "Vo_rige notitie"
+msgstr "Vo_rige noot"
 
 #: crates/desk-ui/src/window/header.rs:477
 msgid "_Document"
@@ -9845,7 +9845,7 @@ msgstr "_Links"
 
 #: crates/desk-ui/src/window/objects.rs:564
 msgid "_Center"
-msgstr "_Midden"
+msgstr "_Centreren"
 
 #: crates/desk-ui/src/window/objects.rs:565
 msgid "_Right"
