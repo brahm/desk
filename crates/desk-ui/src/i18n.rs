@@ -538,6 +538,27 @@ mod tests {
     }
 
     #[test]
+    fn gnm_09_hungarian_is_built_in() {
+        let catalog = choose(&["hu_HU.UTF-8", "hu_HU", "hu", "C"]).expect("hu");
+        assert_eq!(catalog.language, "hu");
+        assert_eq!(lookup(Some(catalog), "_Save").unwrap()[0], "Men_tés");
+        assert_eq!(
+            lookup(Some(catalog), "_Undo {action}").unwrap()[0],
+            "_Visszavonás: {action}"
+        );
+        // A no-break space between thousands.
+        assert_eq!(
+            lookup(Some(catalog), "thousands separator\u{4},").unwrap()[0],
+            "\u{a0}"
+        );
+        // A noun after a number stays singular: "2 szó".
+        let words = lookup(Some(catalog), "{n} word").unwrap();
+        for n in [0, 1, 2] {
+            assert_eq!(words[catalog.plural.form(n)], "{n} szó", "{n}");
+        }
+    }
+
+    #[test]
     fn gnm_09_persian_is_built_in() {
         let catalog = choose(&["fa_IR.UTF-8", "fa_IR", "fa", "C"]).expect("fa");
         assert_eq!(catalog.language, "fa");

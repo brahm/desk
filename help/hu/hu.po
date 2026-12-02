@@ -1,0 +1,632 @@
+# Hungarian translation of Desk.
+# Copyright (C) 2026 Desk contributors
+# This file is distributed under the same license as the Desk package.
+# Translated by Claude (D-034). Native speakers: please review it and
+# report or correct what reads wrong at https://github.com/brahm/desk/issues.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Desk\n"
+"Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
+"POT-Creation-Date: 2026-12-01 00:57+0000\n"
+"PO-Revision-Date: 2026-12-01 06:00+0000\n"
+"Last-Translator: Claude (machine translation, to be reviewed)\n"
+"Language-Team: Hungarian\n"
+"Language: hu\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. Put one translator per line, in the form NAME <EMAIL>, YEAR1, YEAR2
+msgctxt "_"
+msgid "translator-credits"
+msgstr "A Desk közreműködői"
+
+#. (itstool) path: credit/name
+#: help/C/accessibility.page:11
+#: help/C/documents-export.page:11
+#: help/C/documents-new.page:11
+#: help/C/documents-save.page:11
+#: help/C/find.page:11
+#: help/C/index.page:10
+#: help/C/mail-merge.page:11
+#: help/C/objects.page:11
+#: help/C/pages-setup.page:11
+#: help/C/review.page:11
+#: help/C/shortcuts.page:11
+#: help/C/tables-charts.page:11
+#: help/C/text-format.page:11
+#: help/C/text-languages.page:11
+msgid "Desk contributors"
+msgstr "A Desk közreműködői"
+
+#. (itstool) path: info/desc
+#: help/C/accessibility.page:14
+msgid "Use Desk Writer with a screen reader or the keyboard alone."
+msgstr "Használja a Desk Writert képernyőolvasóval vagy csak billentyűzettel."
+
+#. (itstool) path: page/title
+#: help/C/accessibility.page:17
+msgid "Accessibility"
+msgstr "Akadálymentesítés"
+
+#. (itstool) path: page/p
+#: help/C/accessibility.page:19
+msgid "Desk Writer works with the Orca screen reader. Orca reads the text, the cells of tables and the selected objects with their descriptions. As the cursor comes into a comment or a tracked change, Orca says it with its author."
+msgstr "A Desk Writer együttműködik az Orca képernyőolvasóval. Az Orca felolvassa a szöveget, a táblázatok celláit és a kijelölt objektumokat a leírásukkal együtt. Amikor a kurzor megjegyzésbe vagy követett módosításba ér, az Orca a szerzőjével együtt bemondja."
+
+#. (itstool) path: page/p
+#: help/C/accessibility.page:24
+msgid "Every command can be reached from the keyboard:"
+msgstr "Minden parancs elérhető a billentyűzetről:"
+
+#. (itstool) path: item/p
+#: help/C/accessibility.page:26
+msgid "<key>F10</key> opens the <gui>Main Menu</gui>."
+msgstr "Az <key>F10</key> megnyitja a <gui>Főmenü</gui> menüt."
+
+#. (itstool) path: item/p
+#: help/C/accessibility.page:27
+msgid "<keyseq><key>Ctrl</key><key>/</key></keyseq> searches all the commands by name, and runs the one you pick."
+msgstr "A <keyseq><key>Ctrl</key><key>/</key></keyseq> név szerint keres az összes parancs között, és futtatja a kiválasztottat."
+
+#. (itstool) path: item/p
+#: help/C/accessibility.page:29
+msgid "<keyseq><key>Shift</key><key>F10</key></keyseq> opens the menu of the text or of the object."
+msgstr "A <keyseq><key>Shift</key><key>F10</key></keyseq> megnyitja a szöveg vagy az objektum menüjét."
+
+#. (itstool) path: item/p
+#: help/C/accessibility.page:31
+msgid "<keyseq><key>Ctrl</key><key>?</key></keyseq> lists the keyboard shortcuts."
+msgstr "A <keyseq><key>Ctrl</key><key>?</key></keyseq> felsorolja a gyorsbillentyűket."
+
+#. (itstool) path: page/p
+#: help/C/accessibility.page:35
+msgid "To make pictures readable to those who cannot see them, give them a <link xref=\"objects#description\">description</link>."
+msgstr "Hogy a képek azok számára is érthetők legyenek, akik nem látják őket, adjon nekik <link xref=\"objects#description\">leírást</link>."
+
+#. (itstool) path: info/desc
+#: help/C/documents-export.page:14
+msgid "Make a PDF, a Word document or an EPUB book, or print."
+msgstr "Készítsen PDF-et, Word-dokumentumot vagy EPUB-könyvet, vagy nyomtasson."
+
+#. (itstool) path: page/title
+#: help/C/documents-export.page:17
+msgid "Export and print"
+msgstr "Exportálás és nyomtatás"
+
+#. (itstool) path: page/p
+#: help/C/documents-export.page:19
+msgid "Open the <gui>Main Menu</gui> and choose <gui>Export To</gui>, then the format:"
+msgstr "Nyissa meg a <gui>Főmenü</gui> menüt, válassza az <gui>Exportálás</gui> pontot, majd a formátumot:"
+
+#. (itstool) path: item/title
+#: help/C/documents-export.page:22
+msgid "<gui>PDF…</gui>"
+msgstr "<gui>PDF…</gui>"
+
+#. (itstool) path: item/p
+#: help/C/documents-export.page:23
+msgid "For a document that looks the same everywhere."
+msgstr "Olyan dokumentumhoz, amely mindenhol ugyanúgy néz ki."
+
+#. (itstool) path: item/title
+#: help/C/documents-export.page:24
+msgid "<gui>Word…</gui>"
+msgstr "<gui>Word…</gui>"
+
+#. (itstool) path: item/p
+#: help/C/documents-export.page:25
+msgid "For people who use Microsoft Word."
+msgstr "A Microsoft Wordöt használóknak."
+
+#. (itstool) path: item/title
+#: help/C/documents-export.page:26
+msgid "<gui>EPUB…</gui>"
+msgstr "<gui>EPUB…</gui>"
+
+#. (itstool) path: item/p
+#: help/C/documents-export.page:27
+msgid "For a book that e-readers flow to their screens."
+msgstr "Olyan könyvhöz, amelyet az e-könyv-olvasók a képernyőjükhöz tördelnek."
+
+#. (itstool) path: page/p
+#: help/C/documents-export.page:30
+msgid "To print, choose <guiseq><gui>Main Menu</gui><gui>Print…</gui></guiseq>."
+msgstr "Nyomtatáshoz válassza a <guiseq><gui>Főmenü</gui><gui>Nyomtatás…</gui></guiseq> pontot."
+
+#. (itstool) path: page/p
+#: help/C/documents-export.page:32
+msgid "When a document is large, <guiseq><gui>Main Menu</gui><gui>Reduce File Size…</gui></guiseq> makes its pictures and movies smaller."
+msgstr "Ha egy dokumentum nagy, a <guiseq><gui>Főmenü</gui><gui>Fájlméret csökkentése…</gui></guiseq> kisebbé teszi a képeit és filmjeit."
+
+#. (itstool) path: info/desc
+#: help/C/documents-new.page:14
+msgid "Start from a template or a blank page, or open a document."
+msgstr "Kezdjen sablonból vagy üres oldalról, vagy nyisson meg egy dokumentumot."
+
+#. (itstool) path: page/title
+#: help/C/documents-new.page:17
+msgid "Start a document"
+msgstr "Dokumentum kezdése"
+
+#. (itstool) path: page/p
+#: help/C/documents-new.page:19
+msgid "Press <keyseq><key>Ctrl</key><key>N</key></keyseq> to start a new document. Unless you chose a template for new documents in <gui>Preferences</gui>, the template chooser shows: pick <gui>Blank</gui> or one of the templates, and the new document opens in a tab of the window."
+msgstr "Új dokumentum kezdéséhez nyomja meg a <keyseq><key>Ctrl</key><key>N</key></keyseq> billentyűkombinációt. Ha a <gui>Beállítások</gui> között nem választott sablont az új dokumentumokhoz, megjelenik a sablonválasztó: válassza az <gui>Üres</gui> lehetőséget vagy az egyik sablont, és az új dokumentum az ablak egy lapján nyílik meg."
+
+#. (itstool) path: page/p
+#: help/C/documents-new.page:25
+msgid "To open a document, press <keyseq><key>Ctrl</key><key>O</key></keyseq>, or choose <guiseq><gui>Main Menu</gui><gui>Open Recent</gui></guiseq> for one you used lately. Desk Writer opens OpenDocument text (<file>.odt</file>), Word (<file>.docx</file>) and Pages (<file>.pages</file>) documents."
+msgstr "Dokumentum megnyitásához nyomja meg a <keyseq><key>Ctrl</key><key>O</key></keyseq> billentyűkombinációt, vagy egy nemrég használthoz válassza a <guiseq><gui>Főmenü</gui><gui>Legutóbbi megnyitása</gui></guiseq> pontot. A Desk Writer OpenDocument szöveg (<file>.odt</file>), Word (<file>.docx</file>) és Pages (<file>.pages</file>) dokumentumokat nyit meg."
+
+#. (itstool) path: note/p
+#: help/C/documents-new.page:32
+msgid "A document saved as a template with <guiseq><gui>Main Menu</gui><gui>Save as Template…</gui></guiseq> shows under <gui>My Templates</gui> in the template chooser."
+msgstr "A <guiseq><gui>Főmenü</gui><gui>Mentés sablonként…</gui></guiseq> paranccsal sablonként mentett dokumentum a sablonválasztó <gui>Saját sablonok</gui> részében jelenik meg."
+
+#. (itstool) path: info/desc
+#: help/C/documents-save.page:14
+msgid "Save a document, go back to a version, protect it with a password."
+msgstr "Mentsen egy dokumentumot, térjen vissza egy verzióhoz, védje jelszóval."
+
+#. (itstool) path: page/title
+#: help/C/documents-save.page:17
+msgid "Save and keep versions"
+msgstr "Mentés és verziók megtartása"
+
+#. (itstool) path: page/p
+#: help/C/documents-save.page:19
+msgid "Press <keyseq><key>Ctrl</key><key>S</key></keyseq> to save. A new document asks for a name and a folder; Desk Writer saves in the OpenDocument format, <file>.odt</file>."
+msgstr "Mentéshez nyomja meg a <keyseq><key>Ctrl</key><key>S</key></keyseq> billentyűkombinációt. Egy új dokumentum nevet és mappát kér; a Desk Writer OpenDocument formátumban, <file>.odt</file> fájlba ment."
+
+#. (itstool) path: page/p
+#: help/C/documents-save.page:23
+msgid "Once a document has a file, Desk Writer saves it on its own as you type, so closing it does not ask to save. It keeps the document as it was when you opened it, and each time you press <keyseq><key>Ctrl</key><key>S</key></keyseq>, as a version."
+msgstr "Amint egy dokumentumnak van fájlja, a Desk Writer gépelés közben magától menti, így bezáráskor nem kérdez rá a mentésre. Verzióként megtartja a dokumentumot a megnyitáskori állapotában, és minden alkalommal, amikor megnyomja a <keyseq><key>Ctrl</key><key>S</key></keyseq> billentyűkombinációt."
+
+#. (itstool) path: steps/title
+#: help/C/documents-save.page:29
+msgid "Go back to an earlier version"
+msgstr "Visszatérés egy korábbi verzióhoz"
+
+#. (itstool) path: item/p
+#: help/C/documents-save.page:30
+msgid "Open the <gui>Main Menu</gui> and choose <gui>Browse Versions…</gui>."
+msgstr "Nyissa meg a <gui>Főmenü</gui> menüt, és válassza a <gui>Verziók böngészése…</gui> pontot."
+
+#. (itstool) path: item/p
+#: help/C/documents-save.page:31
+msgid "Pick the version and restore it."
+msgstr "Válassza ki a verziót, és állítsa vissza."
+
+#. (itstool) path: section/title
+#: help/C/documents-save.page:35
+msgid "Protect a document"
+msgstr "Dokumentum védelme"
+
+#. (itstool) path: section/p
+#: help/C/documents-save.page:36
+msgid "<guiseq><gui>Main Menu</gui><gui>Set Password…</gui></guiseq> asks for the password each time the document opens. A hint helps you remember it: without the password, the document cannot be opened."
+msgstr "A <guiseq><gui>Főmenü</gui><gui>Jelszó beállítása…</gui></guiseq> minden megnyitáskor elkéri a jelszót. Egy tipp segít megjegyezni: jelszó nélkül a dokumentum nem nyitható meg."
+
+#. (itstool) path: section/p
+#: help/C/documents-save.page:39
+msgid "<guiseq><gui>Main Menu</gui><gui>Lock Document</gui></guiseq> keeps the document from changes until you unlock it from the banner at the top of the window."
+msgstr "A <guiseq><gui>Főmenü</gui><gui>Dokumentum zárolása</gui></guiseq> megóvja a dokumentumot a módosításoktól, amíg fel nem oldja az ablak tetején lévő sávból."
+
+#. (itstool) path: info/desc
+#: help/C/find.page:14
+msgid "Find and replace text, and check the spelling and grammar."
+msgstr "Szöveg keresése és cseréje, a helyesírás és a nyelvtan ellenőrzése."
+
+#. (itstool) path: page/title
+#: help/C/find.page:17
+msgid "Find and check spelling"
+msgstr "Keresés és helyesírás-ellenőrzés"
+
+#. (itstool) path: page/p
+#: help/C/find.page:19
+msgid "Press <keyseq><key>Ctrl</key><key>F</key></keyseq> to find text; <keyseq><key>Ctrl</key><key>G</key></keyseq> goes to the next match. <keyseq><key>Ctrl</key><key>H</key></keyseq> replaces it, and <gui>Replace All</gui> replaces every match."
+msgstr "Szöveg kereséséhez nyomja meg a <keyseq><key>Ctrl</key><key>F</key></keyseq> billentyűkombinációt; a <keyseq><key>Ctrl</key><key>G</key></keyseq> a következő találatra ugrik. A <keyseq><key>Ctrl</key><key>H</key></keyseq> lecseréli, az <gui>Az összes cseréje</gui> pedig minden találatot lecserél."
+
+#. (itstool) path: page/p
+#: help/C/find.page:24
+msgid "Misspelled words are underlined as you type. Right-click one to choose a correction, or press <keyseq><key>Ctrl</key><key>;</key></keyseq> to go to the next misspelled word. <gui>Spelling and Grammar</gui> in the menu of the text checks the grammar too."
+msgstr "Az elgépelt szavak gépelés közben alá vannak húzva. Kattintson jobb gombbal egyre a javítás kiválasztásához, vagy nyomja meg a <keyseq><key>Ctrl</key><key>;</key></keyseq> billentyűkombinációt a következő elgépelt szóra ugráshoz. A szöveg menüjében a <gui>Helyesírás és nyelvtan</gui> a nyelvtant is ellenőrzi."
+
+#. (itstool) path: info/desc
+#: help/C/index.page:13
+msgid "The guide to Desk Writer, the word processor of Desk."
+msgstr "Útmutató a Desk Writerhez, a Desk szövegszerkesztőjéhez."
+
+#. (itstool) path: page/title
+#: help/C/index.page:16
+msgid "Desk Writer Help"
+msgstr "A Desk Writer súgója"
+
+#. (itstool) path: section/title
+#: help/C/index.page:19
+msgid "Documents"
+msgstr "Dokumentumok"
+
+#. (itstool) path: section/title
+#: help/C/index.page:23
+msgid "Text"
+msgstr "Szöveg"
+
+#. (itstool) path: section/title
+#: help/C/index.page:27
+msgid "Pages"
+msgstr "Oldalak"
+
+#. (itstool) path: section/title
+#: help/C/index.page:31
+msgid "Objects"
+msgstr "Objektumok"
+
+#. (itstool) path: section/title
+#: help/C/index.page:35
+msgid "Review"
+msgstr "Véleményezés"
+
+#. (itstool) path: section/title
+#: help/C/index.page:39
+msgid "Tips"
+msgstr "Tippek"
+
+#. (itstool) path: info/desc
+#: help/C/mail-merge.page:14
+msgid "Make one letter for each person of a list."
+msgstr "Készítsen egy-egy levelet egy lista minden személyének."
+
+#. (itstool) path: page/title
+#: help/C/mail-merge.page:17
+msgid "Mail merge"
+msgstr "Körlevél"
+
+#. (itstool) path: item/p
+#: help/C/mail-merge.page:20
+msgid "Put a field for each piece of data where it goes, with <guiseq><gui>Insert</gui><gui>Field</gui><gui>Mail Merge Field</gui></guiseq>."
+msgstr "Tegyen be egy mezőt minden adatnak a helyére a <guiseq><gui>Beszúrás</gui><gui>Mező</gui><gui>Körlevélmező</gui></guiseq> paranccsal."
+
+#. (itstool) path: item/p
+#: help/C/mail-merge.page:22
+msgid "In the <gui>Document</gui> tab, under <gui>Mail Merge</gui>, choose the source: a spreadsheet or your contacts."
+msgstr "A <gui>Dokumentum</gui> lapon, a <gui>Körlevél</gui> résznél válassza ki a forrást: egy munkafüzetet vagy a névjegyeit."
+
+#. (itstool) path: item/p
+#: help/C/mail-merge.page:24
+msgid "The preview shows the data of each record, and its arrows step through them."
+msgstr "Az előnézet mutatja az egyes rekordok adatait, a nyilaival pedig lépkedhet köztük."
+
+#. (itstool) path: item/p
+#: help/C/mail-merge.page:26
+msgid "Press <gui>Merge</gui>. A new document holds a copy for each record."
+msgstr "Nyomja meg az <gui>Egyesítés</gui> gombot. Egy új dokumentum minden rekordhoz egy példányt tartalmaz."
+
+#. (itstool) path: info/desc
+#: help/C/objects.page:14
+msgid "Pictures, movies, shapes, text boxes and 3D objects."
+msgstr "Képek, filmek, alakzatok, szövegdobozok és 3D objektumok."
+
+#. (itstool) path: page/title
+#: help/C/objects.page:17
+msgid "Add pictures, shapes and other objects"
+msgstr "Képek, alakzatok és más objektumok hozzáadása"
+
+#. (itstool) path: page/p
+#: help/C/objects.page:19
+msgid "The buttons of the header bar add objects: <gui>Table</gui>, <gui>Chart</gui>, <gui>Text Box</gui>, <gui>Shape</gui> and <gui>Media</gui>, which chooses an image, a movie or a sound, or a 3D object. <keyseq><key>Ctrl</key><key>Alt</key><key>P</key></keyseq> chooses an image, a movie or a sound."
+msgstr "A fejlécsáv gombjai objektumokat adnak hozzá: <gui>Táblázat</gui>, <gui>Diagram</gui>, <gui>Szövegdoboz</gui>, <gui>Alakzat</gui> és <gui>Média</gui>, amely képet, filmet, hangot vagy 3D objektumot választ. A <keyseq><key>Ctrl</key><key>Alt</key><key>P</key></keyseq> képet, filmet vagy hangot választ."
+
+#. (itstool) path: page/p
+#: help/C/objects.page:25
+msgid "Drag an object to move it, or its handles to change its size. The <gui>Arrange</gui> tab of the <gui>Inspector</gui> sets its exact size, its position, its turn and how the text wraps around it. The arrow keys nudge the selected objects."
+msgstr "Húzzon egy objektumot az áthelyezéséhez, vagy a fogantyúit az átméretezéséhez. A <gui>Felügyelő</gui> <gui>Elrendezés</gui> lapja állítja be a pontos méretét, helyzetét, elforgatását, és hogy hogyan fut körül rajta a szöveg. A nyílbillentyűk finoman mozgatják a kijelölt objektumokat."
+
+#. (itstool) path: section/title
+#: help/C/objects.page:31
+msgid "Describe a picture"
+msgstr "Kép leírása"
+
+#. (itstool) path: section/p
+#: help/C/objects.page:32
+msgid "Select the picture and type what it shows in <gui>Description</gui>, in the <gui>Image</gui> tab. A screen reader reads the description to those who cannot see the picture, and it is kept in the files you save and export."
+msgstr "Jelölje ki a képet, és írja be, mit ábrázol, a <gui>Kép</gui> lap <gui>Leírás</gui> mezőjébe. A képernyőolvasó felolvassa a leírást azoknak, akik nem látják a képet, és a leírás megmarad a mentett és exportált fájlokban."
+
+#. (itstool) path: info/desc
+#: help/C/pages-setup.page:14
+msgid "Paper size, orientation, margins, headers and footers, sections."
+msgstr "Papírméret, tájolás, margók, fejlécek és láblécek, szakaszok."
+
+#. (itstool) path: page/title
+#: help/C/pages-setup.page:17
+msgid "Set up the pages"
+msgstr "Az oldalak beállítása"
+
+#. (itstool) path: page/p
+#: help/C/pages-setup.page:19
+msgid "The <gui>Document</gui> tab of the <gui>Inspector</gui> sets the paper size, the orientation, the margins and <gui>Facing Pages</gui>, and turns the headers and footers on and off. Click in a header or footer on the page to type in it; <guiseq><gui>Insert</gui><gui>Field</gui><gui>Page Number</gui></guiseq> puts the number of the page in it."
+msgstr "A <gui>Felügyelő</gui> <gui>Dokumentum</gui> lapja állítja be a papírméretet, a tájolást, a margókat és a <gui>Szemközti oldalak</gui> beállítást, és kapcsolja be vagy ki a fejléceket és lábléceket. Kattintson egy fejlécbe vagy láblécbe az oldalon, hogy írjon bele; a <guiseq><gui>Beszúrás</gui><gui>Mező</gui><gui>Oldalszám</gui></guiseq> beleteszi az oldal számát."
+
+#. (itstool) path: page/p
+#: help/C/pages-setup.page:25
+msgid "A section starts with <guiseq><gui>Insert</gui><gui>Break</gui><gui>Section Break</gui></guiseq>. The <gui>Section</gui> tab sets its own columns, headers and footers, and where its page numbers start."
+msgstr "Szakaszt a <guiseq><gui>Beszúrás</gui><gui>Törés</gui><gui>Szakasztörés</gui></guiseq> kezd. A <gui>Szakasz</gui> lap állítja be a saját hasábjait, fejléceit és lábléceit, valamint azt, hogy honnan kezdődik az oldalszámozása."
+
+#. (itstool) path: page/p
+#: help/C/pages-setup.page:29
+msgid "A page layout document places text boxes and objects freely on its pages, as for a flyer or a poster. <guiseq><gui>Main Menu</gui><gui>Convert to Page Layout…</gui></guiseq> turns a document into one."
+msgstr "Az oldalelrendezéses dokumentum szabadon helyezi el a szövegdobozokat és objektumokat az oldalain, mint egy szórólapon vagy plakáton. A <guiseq><gui>Főmenü</gui><gui>Átalakítás oldalelrendezéssé…</gui></guiseq> ilyenné alakít egy dokumentumot."
+
+#. (itstool) path: page/p
+#: help/C/pages-setup.page:34
+msgid "The <gui>Info</gui> tab counts the words, characters, paragraphs and pages."
+msgstr "Az <gui>Információ</gui> lap megszámolja a szavakat, karaktereket, bekezdéseket és oldalakat."
+
+#. (itstool) path: info/desc
+#: help/C/review.page:14
+msgid "Comment on a document and track the changes made to it."
+msgstr "Fűzzön megjegyzéseket egy dokumentumhoz, és kövesse a benne végzett módosításokat."
+
+#. (itstool) path: page/title
+#: help/C/review.page:17
+msgid "Comments and tracked changes"
+msgstr "Megjegyzések és követett módosítások"
+
+#. (itstool) path: page/p
+#: help/C/review.page:19
+msgid "Select some text and press <gui>Comment</gui> in the header bar, or <keyseq><key>Ctrl</key><key>Shift</key><key>K</key></keyseq>, then type the comment. The comments show in the margin and in the <gui>Comments</gui> page of the sidebar, where they can be answered."
+msgstr "Jelöljön ki szöveget, és nyomja meg a fejlécsáv <gui>Megjegyzés</gui> gombját vagy a <keyseq><key>Ctrl</key><key>Shift</key><key>K</key></keyseq> billentyűkombinációt, majd írja be a megjegyzést. A megjegyzések a margón és az oldalsáv <gui>Megjegyzések</gui> oldalán jelennek meg, ahol válaszolni lehet rájuk."
+
+#. (itstool) path: section/title
+#: help/C/review.page:25
+msgid "Track changes"
+msgstr "Módosítások követése"
+
+#. (itstool) path: section/p
+#: help/C/review.page:26
+msgid "Press <gui>Track Changes</gui> in the bar of comments and changes. From then on, what is typed and deleted shows in the color of its author until it is accepted or rejected. The menu of the bar accepts or rejects the change selected, or all of them, and turns tracking off."
+msgstr "Nyomja meg a <gui>Módosítások követése</gui> gombot a megjegyzések és módosítások sávján. Ettől kezdve a beírt és törölt szöveg a szerzője színében látszik, amíg el nem fogadják vagy el nem utasítják. A sáv menüje elfogadja vagy elutasítja a kijelölt módosítást vagy mindet, és kikapcsolja a követést."
+
+#. (itstool) path: section/p
+#: help/C/review.page:31
+msgid "<gui>Previous</gui> and <gui>Next</gui> in the bar go through the comments and the changes in the order of the pages."
+msgstr "A sáv <gui>Előző</gui> és <gui>Következő</gui> gombja az oldalak sorrendjében lépked végig a megjegyzéseken és módosításokon."
+
+#. (itstool) path: info/desc
+#: help/C/shortcuts.page:14
+msgid "The keys that do the most common things."
+msgstr "A leggyakoribb műveletek billentyűi."
+
+#. (itstool) path: page/title
+#: help/C/shortcuts.page:17
+msgid "Keyboard shortcuts"
+msgstr "Gyorsbillentyűk"
+
+#. (itstool) path: page/p
+#: help/C/shortcuts.page:19
+msgid "Press <keyseq><key>Ctrl</key><key>?</key></keyseq>, or choose <guiseq><gui>Main Menu</gui><gui>Keyboard Shortcuts</gui></guiseq>, to see them all."
+msgstr "Mindegyik megtekintéséhez nyomja meg a <keyseq><key>Ctrl</key><key>?</key></keyseq> billentyűkombinációt, vagy válassza a <guiseq><gui>Főmenü</gui><gui>Gyorsbillentyűk</gui></guiseq> pontot."
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:23
+msgid "<keyseq><key>Ctrl</key><key>N</key></keyseq>"
+msgstr "<keyseq><key>Ctrl</key><key>N</key></keyseq>"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:23
+msgid "New document"
+msgstr "Új dokumentum"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:24
+msgid "<keyseq><key>Ctrl</key><key>O</key></keyseq>"
+msgstr "<keyseq><key>Ctrl</key><key>O</key></keyseq>"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:24
+msgid "Open a document"
+msgstr "Dokumentum megnyitása"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:25
+msgid "<keyseq><key>Ctrl</key><key>S</key></keyseq>"
+msgstr "<keyseq><key>Ctrl</key><key>S</key></keyseq>"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:25
+msgid "Save"
+msgstr "Mentés"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:26
+msgid "<keyseq><key>Ctrl</key><key>Z</key></keyseq>"
+msgstr "<keyseq><key>Ctrl</key><key>Z</key></keyseq>"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:26
+msgid "Undo"
+msgstr "Visszavonás"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:27
+msgid "<keyseq><key>Ctrl</key><key>F</key></keyseq>"
+msgstr "<keyseq><key>Ctrl</key><key>F</key></keyseq>"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:27
+msgid "Find and replace"
+msgstr "Keresés és csere"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:28
+msgid "<keyseq><key>Ctrl</key><key>Alt</key><key>I</key></keyseq>"
+msgstr "<keyseq><key>Ctrl</key><key>Alt</key><key>I</key></keyseq>"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:28
+msgid "Show the Inspector"
+msgstr "A felügyelő megjelenítése"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:29
+msgid "<key>F9</key>"
+msgstr "<key>F9</key>"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:29
+msgid "Show the sidebar"
+msgstr "Az oldalsáv megjelenítése"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:30
+msgid "<keyseq><key>Ctrl</key><key>/</key></keyseq>"
+msgstr "<keyseq><key>Ctrl</key><key>/</key></keyseq>"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:30
+msgid "Search the commands"
+msgstr "Parancsok keresése"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:31
+msgid "<key>F1</key>"
+msgstr "<key>F1</key>"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:31
+msgid "This help"
+msgstr "Ez a súgó"
+
+#. (itstool) path: info/desc
+#: help/C/tables-charts.page:14
+msgid "Add a table or a chart and format its cells."
+msgstr "Adjon hozzá táblázatot vagy diagramot, és formázza a celláit."
+
+#. (itstool) path: page/title
+#: help/C/tables-charts.page:17
+msgid "Tables and charts"
+msgstr "Táblázatok és diagramok"
+
+#. (itstool) path: page/p
+#: help/C/tables-charts.page:19
+msgid "Press <gui>Table</gui> in the header bar and pick a table. Click a cell to type in it; <key>Tab</key> goes to the next cell. The <gui>Table</gui> and <gui>Cell</gui> tabs of the <gui>Inspector</gui> set the rows, the columns, the borders and the format of the numbers."
+msgstr "Nyomja meg a fejlécsáv <gui>Táblázat</gui> gombját, és válasszon táblázatot. Kattintson egy cellába, hogy írjon bele; a <key>Tab</key> a következő cellára lép. A <gui>Felügyelő</gui> <gui>Táblázat</gui> és <gui>Cella</gui> lapja állítja be a sorokat, az oszlopokat, a szegélyeket és a számok formátumát."
+
+#. (itstool) path: page/p
+#: help/C/tables-charts.page:25
+msgid "A cell that starts with <key>=</key> holds a formula, which works out its value from other cells."
+msgstr "Az <key>=</key> jellel kezdődő cella képletet tartalmaz, amely más cellákból számítja ki az értékét."
+
+#. (itstool) path: page/p
+#: help/C/tables-charts.page:28
+msgid "Press <gui>Chart</gui> to add a chart; its data are edited in a table of their own, and the <gui>Chart</gui>, <gui>Axis</gui> and <gui>Series</gui> tabs set its look."
+msgstr "Diagram hozzáadásához nyomja meg a <gui>Diagram</gui> gombot; az adatai saját táblázatban szerkeszthetők, a <gui>Diagram</gui>, <gui>Tengely</gui> és <gui>Adatsor</gui> lap pedig a megjelenését állítja be."
+
+#. (itstool) path: info/desc
+#: help/C/text-format.page:14
+msgid "Change the font, the style of paragraphs and lists."
+msgstr "Módosítsa a betűkészletet, a bekezdések és listák stílusát."
+
+#. (itstool) path: page/title
+#: help/C/text-format.page:17
+msgid "Format text"
+msgstr "Szöveg formázása"
+
+#. (itstool) path: page/p
+#: help/C/text-format.page:19
+msgid "Select the text and use the <gui>Style</gui> tab of the <gui>Inspector</gui>, which <keyseq><key>Ctrl</key><key>Alt</key><key>I</key></keyseq> shows and hides. It has the paragraph style, the font, its size and color, the alignment, the spacing and the lists."
+msgstr "Jelölje ki a szöveget, és használja a <gui>Felügyelő</gui> <gui>Stílus</gui> lapját, amelyet a <keyseq><key>Ctrl</key><key>Alt</key><key>I</key></keyseq> megjelenít és elrejt. Ezen van a bekezdésstílus, a betűkészlet, a mérete és színe, az igazítás, a térközök és a listák."
+
+#. (itstool) path: page/p
+#: help/C/text-format.page:24
+msgid "<keyseq><key>Ctrl</key><key>B</key></keyseq>, <keyseq><key>Ctrl</key><key>I</key></keyseq> and <keyseq><key>Ctrl</key><key>U</key></keyseq> make the selection bold, italic or underlined."
+msgstr "A <keyseq><key>Ctrl</key><key>B</key></keyseq>, a <keyseq><key>Ctrl</key><key>I</key></keyseq> és a <keyseq><key>Ctrl</key><key>U</key></keyseq> félkövérré, dőltté vagy aláhúzottá teszi a kijelölést."
+
+#. (itstool) path: section/title
+#: help/C/text-format.page:30
+msgid "Paragraph and character styles"
+msgstr "Bekezdés- és karakterstílusok"
+
+#. (itstool) path: section/p
+#: help/C/text-format.page:31
+msgid "A style gives the same look to every paragraph that has it. Choose one from the paragraph style at the top of the <gui>Style</gui> tab, or show the styles in the sidebar with <keyseq><key>Ctrl</key><key>Shift</key><key>T</key></keyseq>. When you change a paragraph that has a style, the style shows the change, which you can apply to the style so that all its paragraphs follow."
+msgstr "A stílus ugyanazt a megjelenést adja minden bekezdésnek, amelyen van. Válasszon egyet a <gui>Stílus</gui> lap tetején lévő bekezdésstílusból, vagy jelenítse meg a stílusokat az oldalsávban a <keyseq><key>Ctrl</key><key>Shift</key><key>T</key></keyseq> billentyűkombinációval. Ha módosít egy stílusos bekezdést, a stílus jelzi a módosítást, amelyet alkalmazhat a stílusra, hogy minden bekezdése kövesse."
+
+#. (itstool) path: section/p
+#: help/C/text-format.page:37
+msgid "To give the look of one paragraph to another, copy its style with <keyseq><key>Ctrl</key><key>Alt</key><key>C</key></keyseq> and paste it with <keyseq><key>Ctrl</key><key>Alt</key><key>V</key></keyseq>."
+msgstr "Ha egy bekezdés megjelenését egy másiknak is meg akarja adni, másolja a stílusát a <keyseq><key>Ctrl</key><key>Alt</key><key>C</key></keyseq>, és illessze be a <keyseq><key>Ctrl</key><key>Alt</key><key>V</key></keyseq> billentyűkombinációval."
+
+#. (itstool) path: section/title
+#: help/C/text-format.page:43
+msgid "Lists"
+msgstr "Listák"
+
+#. (itstool) path: section/p
+#: help/C/text-format.page:44
+msgid "Choose a list style under <gui>List</gui> in the <gui>Style</gui> tab. <key>Tab</key> and <keyseq><key>Shift</key><key>Tab</key></keyseq> at the start of an item move it a level in or out."
+msgstr "Válasszon listastílust a <gui>Stílus</gui> lap <gui>Lista</gui> részén. A <key>Tab</key> és a <keyseq><key>Shift</key><key>Tab</key></keyseq> egy elem elején egy szinttel beljebb vagy kijjebb viszi."
+
+#. (itstool) path: info/desc
+#: help/C/text-languages.page:14
+msgid "Text from right to left, vertical text, phonetic guides and emphasis marks."
+msgstr "Jobbról balra írt szöveg, függőleges szöveg, fonetikus segédszöveg és kiemelőjelek."
+
+#. (itstool) path: page/title
+#: help/C/text-languages.page:17
+msgid "Write in other languages"
+msgstr "Írás más nyelveken"
+
+#. (itstool) path: page/p
+#: help/C/text-languages.page:19
+msgid "The language and region of a document set how dates, times and numbers are written. Choose them in <guiseq><gui>Main Menu</gui><gui>Language and Region…</gui></guiseq>."
+msgstr "A dokumentum nyelve és régiója határozza meg, hogyan íródnak a dátumok, időpontok és számok. Válassza ki őket a <guiseq><gui>Főmenü</gui><gui>Nyelv és régió…</gui></guiseq> pontban."
+
+#. (itstool) path: section/title
+#: help/C/text-languages.page:24
+msgid "Right to left"
+msgstr "Jobbról balra"
+
+#. (itstool) path: section/p
+#: help/C/text-languages.page:25
+msgid "For Arabic, Hebrew and other languages written from right to left, select the paragraphs and press the <gui>Right to Left</gui> button beside the alignments in the <gui>Style</gui> tab. Lists take their labels on the right. For a table whose first column is on the right, select the table and turn on <gui>Right to Left</gui> in the <gui>Table</gui> tab."
+msgstr "Arab, héber és más jobbról balra írt nyelvekhez jelölje ki a bekezdéseket, és nyomja meg a <gui>Stílus</gui> lapon az igazítások mellett lévő <gui>Jobbról balra</gui> gombot. A listák címkéi a jobb oldalra kerülnek. Ha egy táblázat első oszlopa jobbra legyen, jelölje ki a táblázatot, és kapcsolja be a <gui>Jobbról balra</gui> beállítást a <gui>Táblázat</gui> lapon."
+
+#. (itstool) path: section/title
+#: help/C/text-languages.page:34
+msgid "Vertical text"
+msgstr "Függőleges szöveg"
+
+#. (itstool) path: section/p
+#: help/C/text-languages.page:35
+msgid "For Chinese, Japanese and Korean written in columns, turn on <gui>Vertical Text</gui> in the <gui>Document</gui> tab of the <gui>Inspector</gui>. Lines then run from top to bottom and from the right of the page to the left."
+msgstr "Hasábokba írt kínai, japán és koreai szöveghez kapcsolja be a <gui>Függőleges szöveg</gui> beállítást a <gui>Felügyelő</gui> <gui>Dokumentum</gui> lapján. A sorok ekkor fentről lefelé, az oldal jobb szélétől balra haladnak."
+
+#. (itstool) path: section/title
+#: help/C/text-languages.page:42
+msgid "Phonetic guides and emphasis marks"
+msgstr "Fonetikus segédszöveg és kiemelőjelek"
+
+#. (itstool) path: section/p
+#: help/C/text-languages.page:43
+msgid "To show how a word reads above it, select it, press <keyseq><key>Ctrl</key><key>/</key></keyseq> to search the commands, and choose <gui>Phonetic Guide Text…</gui>. Type the reading."
+msgstr "Ha egy szó fölött meg akarja mutatni, hogyan kell olvasni, jelölje ki, nyomja meg a <keyseq><key>Ctrl</key><key>/</key></keyseq> billentyűkombinációt a parancsok kereséséhez, és válassza a <gui>Fonetikus segédszöveg…</gui> parancsot. Írja be a kiejtést."
+
+#. (itstool) path: section/p
+#: help/C/text-languages.page:46
+msgid "<gui>Emphasis Marks</gui>, in the <gui>Style</gui> tab, puts a dot, a sesame or a circle by each character of the selection."
+msgstr "A <gui>Stílus</gui> lapon a <gui>Kiemelőjelek</gui> egy pontot, szezámot vagy kört tesz a kijelölés minden karaktere mellé."
+
+#. (itstool) path: p/link
+#: help/C/legal.xml:8
+msgid "GNU General Public License"
+msgstr "GNU General Public License"
+
+#. (itstool) path: license/p
+#: help/C/legal.xml:6
+msgid "This guide is free software: you can redistribute it and modify it under the terms of the <_:link-1/>, version 3 or any later version, as Desk itself."
+msgstr "Ez az útmutató szabad szoftver: terjesztheti és módosíthatja a <_:link-1/> feltételei szerint, annak 3. vagy bármely későbbi változata szerint, ahogy magát a Desket is."
