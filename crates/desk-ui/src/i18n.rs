@@ -466,6 +466,21 @@ mod tests {
     }
 
     #[test]
+    fn gnm_09_dutch_is_built_in() {
+        let catalog = choose(&["nl_NL.UTF-8", "nl_BE", "nl", "C"]).expect("nl");
+        assert_eq!(catalog.language, "nl");
+        assert_eq!(lookup(Some(catalog), "_Save").unwrap()[0], "Op_slaan");
+        assert_eq!(
+            lookup(Some(catalog), "thousands separator\u{4},").unwrap()[0],
+            "."
+        );
+        let words = lookup(Some(catalog), "{n} word").unwrap();
+        for (n, form) in [(0, "{n} woorden"), (1, "{n} woord"), (2, "{n} woorden")] {
+            assert_eq!(words[catalog.plural.form(n)], form, "{n}");
+        }
+    }
+
+    #[test]
     fn gnm_09_persian_is_built_in() {
         let catalog = choose(&["fa_IR.UTF-8", "fa_IR", "fa", "C"]).expect("fa");
         assert_eq!(catalog.language, "fa");
