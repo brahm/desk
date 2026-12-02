@@ -1,0 +1,632 @@
+# Serbian translation of Desk.
+# Copyright (C) 2026 Desk contributors
+# This file is distributed under the same license as the Desk package.
+# Translated by Claude (D-034). Native speakers: please review it and
+# report or correct what reads wrong at https://github.com/brahm/desk/issues.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Desk\n"
+"Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
+"POT-Creation-Date: 2026-12-01 00:57+0000\n"
+"PO-Revision-Date: 2026-12-01 06:00+0000\n"
+"Last-Translator: Claude (machine translation, to be reviewed)\n"
+"Language-Team: Serbian (Latin)\n"
+"Language: sr@latin\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=4; plural=n==1? 3 : n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
+
+#. Put one translator per line, in the form NAME <EMAIL>, YEAR1, YEAR2
+msgctxt "_"
+msgid "translator-credits"
+msgstr "Saradnici Desk-a"
+
+#. (itstool) path: credit/name
+#: help/C/accessibility.page:11
+#: help/C/documents-export.page:11
+#: help/C/documents-new.page:11
+#: help/C/documents-save.page:11
+#: help/C/find.page:11
+#: help/C/index.page:10
+#: help/C/mail-merge.page:11
+#: help/C/objects.page:11
+#: help/C/pages-setup.page:11
+#: help/C/review.page:11
+#: help/C/shortcuts.page:11
+#: help/C/tables-charts.page:11
+#: help/C/text-format.page:11
+#: help/C/text-languages.page:11
+msgid "Desk contributors"
+msgstr "Saradnici Desk-a"
+
+#. (itstool) path: info/desc
+#: help/C/accessibility.page:14
+msgid "Use Desk Writer with a screen reader or the keyboard alone."
+msgstr "Koristite Desk Writer sa čitačem ekrana ili samo tastaturom."
+
+#. (itstool) path: page/title
+#: help/C/accessibility.page:17
+msgid "Accessibility"
+msgstr "Pristupačnost"
+
+#. (itstool) path: page/p
+#: help/C/accessibility.page:19
+msgid "Desk Writer works with the Orca screen reader. Orca reads the text, the cells of tables and the selected objects with their descriptions. As the cursor comes into a comment or a tracked change, Orca says it with its author."
+msgstr "Desk Writer radi sa čitačem ekrana Orca. Orca čita tekst, ćelije tabela i izabrane objekte sa njihovim opisima. Kad kursor uđe u komentar ili praćenu izmenu, Orca to izgovara zajedno sa autorom."
+
+#. (itstool) path: page/p
+#: help/C/accessibility.page:24
+msgid "Every command can be reached from the keyboard:"
+msgstr "Svakoj naredbi može se pristupiti sa tastature:"
+
+#. (itstool) path: item/p
+#: help/C/accessibility.page:26
+msgid "<key>F10</key> opens the <gui>Main Menu</gui>."
+msgstr "<key>F10</key> otvara <gui>Glavni meni</gui>."
+
+#. (itstool) path: item/p
+#: help/C/accessibility.page:27
+msgid "<keyseq><key>Ctrl</key><key>/</key></keyseq> searches all the commands by name, and runs the one you pick."
+msgstr "<keyseq><key>Ctrl</key><key>/</key></keyseq> pretražuje sve naredbe po nazivu i pokreće onu koju odaberete."
+
+#. (itstool) path: item/p
+#: help/C/accessibility.page:29
+msgid "<keyseq><key>Shift</key><key>F10</key></keyseq> opens the menu of the text or of the object."
+msgstr "<keyseq><key>Shift</key><key>F10</key></keyseq> otvara meni teksta ili objekta."
+
+#. (itstool) path: item/p
+#: help/C/accessibility.page:31
+msgid "<keyseq><key>Ctrl</key><key>?</key></keyseq> lists the keyboard shortcuts."
+msgstr "<keyseq><key>Ctrl</key><key>?</key></keyseq> prikazuje prečice tastature."
+
+#. (itstool) path: page/p
+#: help/C/accessibility.page:35
+msgid "To make pictures readable to those who cannot see them, give them a <link xref=\"objects#description\">description</link>."
+msgstr "Da bi slike bile razumljive onima koji ne mogu da ih vide, dajte im <link xref=\"objects#description\">opis</link>."
+
+#. (itstool) path: info/desc
+#: help/C/documents-export.page:14
+msgid "Make a PDF, a Word document or an EPUB book, or print."
+msgstr "Napravite PDF, Word dokument ili EPUB knjigu, ili štampajte."
+
+#. (itstool) path: page/title
+#: help/C/documents-export.page:17
+msgid "Export and print"
+msgstr "Izvoz i štampanje"
+
+#. (itstool) path: page/p
+#: help/C/documents-export.page:19
+msgid "Open the <gui>Main Menu</gui> and choose <gui>Export To</gui>, then the format:"
+msgstr "Otvorite <gui>Glavni meni</gui> i odaberite <gui>Izvezi u</gui>, pa format:"
+
+#. (itstool) path: item/title
+#: help/C/documents-export.page:22
+msgid "<gui>PDF…</gui>"
+msgstr "<gui>PDF…</gui>"
+
+#. (itstool) path: item/p
+#: help/C/documents-export.page:23
+msgid "For a document that looks the same everywhere."
+msgstr "Za dokument koji svuda izgleda isto."
+
+#. (itstool) path: item/title
+#: help/C/documents-export.page:24
+msgid "<gui>Word…</gui>"
+msgstr "<gui>Word…</gui>"
+
+#. (itstool) path: item/p
+#: help/C/documents-export.page:25
+msgid "For people who use Microsoft Word."
+msgstr "Za one koji koriste Microsoft Word."
+
+#. (itstool) path: item/title
+#: help/C/documents-export.page:26
+msgid "<gui>EPUB…</gui>"
+msgstr "<gui>EPUB…</gui>"
+
+#. (itstool) path: item/p
+#: help/C/documents-export.page:27
+msgid "For a book that e-readers flow to their screens."
+msgstr "Za knjigu koju e-čitači prilagođavaju svojim ekranima."
+
+#. (itstool) path: page/p
+#: help/C/documents-export.page:30
+msgid "To print, choose <guiseq><gui>Main Menu</gui><gui>Print…</gui></guiseq>."
+msgstr "Da biste štampali, odaberite <guiseq><gui>Glavni meni</gui><gui>Štampaj…</gui></guiseq>."
+
+#. (itstool) path: page/p
+#: help/C/documents-export.page:32
+msgid "When a document is large, <guiseq><gui>Main Menu</gui><gui>Reduce File Size…</gui></guiseq> makes its pictures and movies smaller."
+msgstr "Kad je dokument velik, <guiseq><gui>Glavni meni</gui><gui>Smanji veličinu datoteke…</gui></guiseq> smanjuje njegove slike i filmove."
+
+#. (itstool) path: info/desc
+#: help/C/documents-new.page:14
+msgid "Start from a template or a blank page, or open a document."
+msgstr "Počnite od šablona ili prazne strane, ili otvorite dokument."
+
+#. (itstool) path: page/title
+#: help/C/documents-new.page:17
+msgid "Start a document"
+msgstr "Započinjanje dokumenta"
+
+#. (itstool) path: page/p
+#: help/C/documents-new.page:19
+msgid "Press <keyseq><key>Ctrl</key><key>N</key></keyseq> to start a new document. Unless you chose a template for new documents in <gui>Preferences</gui>, the template chooser shows: pick <gui>Blank</gui> or one of the templates, and the new document opens in a tab of the window."
+msgstr "Pritisnite <keyseq><key>Ctrl</key><key>N</key></keyseq> da započnete novi dokument. Ako u prozoru <gui>Postavke</gui> niste odabrali šablon za nove dokumente, prikazuje se birač šablona: odaberite <gui>Prazno</gui> ili neki od šablona, i novi dokument se otvara u jezičku prozora."
+
+#. (itstool) path: page/p
+#: help/C/documents-new.page:25
+msgid "To open a document, press <keyseq><key>Ctrl</key><key>O</key></keyseq>, or choose <guiseq><gui>Main Menu</gui><gui>Open Recent</gui></guiseq> for one you used lately. Desk Writer opens OpenDocument text (<file>.odt</file>), Word (<file>.docx</file>) and Pages (<file>.pages</file>) documents."
+msgstr "Da biste otvorili dokument, pritisnite <keyseq><key>Ctrl</key><key>O</key></keyseq> ili odaberite <guiseq><gui>Glavni meni</gui><gui>Otvori skorašnje</gui></guiseq> za onaj koji ste nedavno koristili. Desk Writer otvara OpenDocument tekst (<file>.odt</file>), Word (<file>.docx</file>) i Pages (<file>.pages</file>) dokumente."
+
+#. (itstool) path: note/p
+#: help/C/documents-new.page:32
+msgid "A document saved as a template with <guiseq><gui>Main Menu</gui><gui>Save as Template…</gui></guiseq> shows under <gui>My Templates</gui> in the template chooser."
+msgstr "Dokument sačuvan kao šablon preko <guiseq><gui>Glavni meni</gui><gui>Sačuvaj kao šablon…</gui></guiseq> prikazuje se u odeljku <gui>Moji šabloni</gui> u biraču šablona."
+
+#. (itstool) path: info/desc
+#: help/C/documents-save.page:14
+msgid "Save a document, go back to a version, protect it with a password."
+msgstr "Sačuvajte dokument, vratite se na verziju, zaštitite ga lozinkom."
+
+#. (itstool) path: page/title
+#: help/C/documents-save.page:17
+msgid "Save and keep versions"
+msgstr "Čuvanje i verzije"
+
+#. (itstool) path: page/p
+#: help/C/documents-save.page:19
+msgid "Press <keyseq><key>Ctrl</key><key>S</key></keyseq> to save. A new document asks for a name and a folder; Desk Writer saves in the OpenDocument format, <file>.odt</file>."
+msgstr "Pritisnite <keyseq><key>Ctrl</key><key>S</key></keyseq> da sačuvate. Novi dokument traži naziv i fasciklu; Desk Writer čuva u OpenDocument formatu, <file>.odt</file>."
+
+#. (itstool) path: page/p
+#: help/C/documents-save.page:23
+msgid "Once a document has a file, Desk Writer saves it on its own as you type, so closing it does not ask to save. It keeps the document as it was when you opened it, and each time you press <keyseq><key>Ctrl</key><key>S</key></keyseq>, as a version."
+msgstr "Kad dokument ima datoteku, Desk Writer ga sam čuva dok kucate, pa zatvaranje ne traži čuvanje. Čuva dokument kakav je bio kad ste ga otvorili, i svaki put kad pritisnete <keyseq><key>Ctrl</key><key>S</key></keyseq>, kao verziju."
+
+#. (itstool) path: steps/title
+#: help/C/documents-save.page:29
+msgid "Go back to an earlier version"
+msgstr "Vraćanje na raniju verziju"
+
+#. (itstool) path: item/p
+#: help/C/documents-save.page:30
+msgid "Open the <gui>Main Menu</gui> and choose <gui>Browse Versions…</gui>."
+msgstr "Otvorite <gui>Glavni meni</gui> i odaberite <gui>Pregledaj verzije…</gui>."
+
+#. (itstool) path: item/p
+#: help/C/documents-save.page:31
+msgid "Pick the version and restore it."
+msgstr "Odaberite verziju i povratite je."
+
+#. (itstool) path: section/title
+#: help/C/documents-save.page:35
+msgid "Protect a document"
+msgstr "Zaštita dokumenta"
+
+#. (itstool) path: section/p
+#: help/C/documents-save.page:36
+msgid "<guiseq><gui>Main Menu</gui><gui>Set Password…</gui></guiseq> asks for the password each time the document opens. A hint helps you remember it: without the password, the document cannot be opened."
+msgstr "<guiseq><gui>Glavni meni</gui><gui>Postavi lozinku…</gui></guiseq> traži lozinku svaki put kad se dokument otvori. Nagoveštaj vam pomaže da je zapamtite: bez lozinke dokument ne može da se otvori."
+
+#. (itstool) path: section/p
+#: help/C/documents-save.page:39
+msgid "<guiseq><gui>Main Menu</gui><gui>Lock Document</gui></guiseq> keeps the document from changes until you unlock it from the banner at the top of the window."
+msgstr "<guiseq><gui>Glavni meni</gui><gui>Zaključaj dokument</gui></guiseq> čuva dokument od izmena dok ga ne otključate sa trake na vrhu prozora."
+
+#. (itstool) path: info/desc
+#: help/C/find.page:14
+msgid "Find and replace text, and check the spelling and grammar."
+msgstr "Pronađite i zamenite tekst, i proverite pravopis i gramatiku."
+
+#. (itstool) path: page/title
+#: help/C/find.page:17
+msgid "Find and check spelling"
+msgstr "Pronalaženje i provera pravopisa"
+
+#. (itstool) path: page/p
+#: help/C/find.page:19
+msgid "Press <keyseq><key>Ctrl</key><key>F</key></keyseq> to find text; <keyseq><key>Ctrl</key><key>G</key></keyseq> goes to the next match. <keyseq><key>Ctrl</key><key>H</key></keyseq> replaces it, and <gui>Replace All</gui> replaces every match."
+msgstr "Pritisnite <keyseq><key>Ctrl</key><key>F</key></keyseq> da pronađete tekst; <keyseq><key>Ctrl</key><key>G</key></keyseq> ide na sledeće poklapanje. <keyseq><key>Ctrl</key><key>H</key></keyseq> ga zamenjuje, a <gui>Zameni sve</gui> zamenjuje svako poklapanje."
+
+#. (itstool) path: page/p
+#: help/C/find.page:24
+msgid "Misspelled words are underlined as you type. Right-click one to choose a correction, or press <keyseq><key>Ctrl</key><key>;</key></keyseq> to go to the next misspelled word. <gui>Spelling and Grammar</gui> in the menu of the text checks the grammar too."
+msgstr "Pogrešno napisane reči se podvlače dok kucate. Kliknite desnim tasterom na jednu da odaberete ispravku, ili pritisnite <keyseq><key>Ctrl</key><key>;</key></keyseq> da odete na sledeću pogrešno napisanu reč. <gui>Pravopis i gramatika</gui> u meniju teksta proverava i gramatiku."
+
+#. (itstool) path: info/desc
+#: help/C/index.page:13
+msgid "The guide to Desk Writer, the word processor of Desk."
+msgstr "Vodič za Desk Writer, program za obradu teksta iz Desk-a."
+
+#. (itstool) path: page/title
+#: help/C/index.page:16
+msgid "Desk Writer Help"
+msgstr "Pomoć za Desk Writer"
+
+#. (itstool) path: section/title
+#: help/C/index.page:19
+msgid "Documents"
+msgstr "Dokumenti"
+
+#. (itstool) path: section/title
+#: help/C/index.page:23
+msgid "Text"
+msgstr "Tekst"
+
+#. (itstool) path: section/title
+#: help/C/index.page:27
+msgid "Pages"
+msgstr "Strane"
+
+#. (itstool) path: section/title
+#: help/C/index.page:31
+msgid "Objects"
+msgstr "Objekti"
+
+#. (itstool) path: section/title
+#: help/C/index.page:35
+msgid "Review"
+msgstr "Pregledanje"
+
+#. (itstool) path: section/title
+#: help/C/index.page:39
+msgid "Tips"
+msgstr "Saveti"
+
+#. (itstool) path: info/desc
+#: help/C/mail-merge.page:14
+msgid "Make one letter for each person of a list."
+msgstr "Napravite po jedno pismo za svaku osobu sa spiska."
+
+#. (itstool) path: page/title
+#: help/C/mail-merge.page:17
+msgid "Mail merge"
+msgstr "Objedinjavanje pošte"
+
+#. (itstool) path: item/p
+#: help/C/mail-merge.page:20
+msgid "Put a field for each piece of data where it goes, with <guiseq><gui>Insert</gui><gui>Field</gui><gui>Mail Merge Field</gui></guiseq>."
+msgstr "Stavite polje za svaki podatak tamo gde treba, preko <guiseq><gui>Ubaci</gui><gui>Polje</gui><gui>Polje objedinjavanja pošte</gui></guiseq>."
+
+#. (itstool) path: item/p
+#: help/C/mail-merge.page:22
+msgid "In the <gui>Document</gui> tab, under <gui>Mail Merge</gui>, choose the source: a spreadsheet or your contacts."
+msgstr "U jezičku <gui>Dokument</gui>, pod <gui>Objedinjavanje pošte</gui>, odaberite izvor: tabelarni proračun ili svoje kontakte."
+
+#. (itstool) path: item/p
+#: help/C/mail-merge.page:24
+msgid "The preview shows the data of each record, and its arrows step through them."
+msgstr "Pregled prikazuje podatke svakog zapisa, a njegove strelice prelaze preko njih."
+
+#. (itstool) path: item/p
+#: help/C/mail-merge.page:26
+msgid "Press <gui>Merge</gui>. A new document holds a copy for each record."
+msgstr "Pritisnite <gui>Objedini</gui>. Novi dokument sadrži primerak za svaki zapis."
+
+#. (itstool) path: info/desc
+#: help/C/objects.page:14
+msgid "Pictures, movies, shapes, text boxes and 3D objects."
+msgstr "Slike, filmovi, oblici, okviri za tekst i 3D objekti."
+
+#. (itstool) path: page/title
+#: help/C/objects.page:17
+msgid "Add pictures, shapes and other objects"
+msgstr "Dodavanje slika, oblika i drugih objekata"
+
+#. (itstool) path: page/p
+#: help/C/objects.page:19
+msgid "The buttons of the header bar add objects: <gui>Table</gui>, <gui>Chart</gui>, <gui>Text Box</gui>, <gui>Shape</gui> and <gui>Media</gui>, which chooses an image, a movie or a sound, or a 3D object. <keyseq><key>Ctrl</key><key>Alt</key><key>P</key></keyseq> chooses an image, a movie or a sound."
+msgstr "Dugmad na traci zaglavlja dodaju objekte: <gui>Tabela</gui>, <gui>Grafikon</gui>, <gui>Okvir za tekst</gui>, <gui>Oblik</gui> i <gui>Mediji</gui>, koje bira sliku, film ili zvuk, ili 3D objekat. <keyseq><key>Ctrl</key><key>Alt</key><key>P</key></keyseq> bira sliku, film ili zvuk."
+
+#. (itstool) path: page/p
+#: help/C/objects.page:25
+msgid "Drag an object to move it, or its handles to change its size. The <gui>Arrange</gui> tab of the <gui>Inspector</gui> sets its exact size, its position, its turn and how the text wraps around it. The arrow keys nudge the selected objects."
+msgstr "Prevucite objekat da ga pomerite, ili njegove ručice da mu promenite veličinu. Jezičak <gui>Raspoređivanje</gui> (<gui>Inspektor</gui>) podešava tačnu veličinu, položaj, okret i kako ga tekst obavija. Tasteri sa strelicama malo pomeraju izabrane objekte."
+
+#. (itstool) path: section/title
+#: help/C/objects.page:31
+msgid "Describe a picture"
+msgstr "Opis slike"
+
+#. (itstool) path: section/p
+#: help/C/objects.page:32
+msgid "Select the picture and type what it shows in <gui>Description</gui>, in the <gui>Image</gui> tab. A screen reader reads the description to those who cannot see the picture, and it is kept in the files you save and export."
+msgstr "Izaberite sliku i upišite šta prikazuje u polje <gui>Opis</gui>, u jezičku <gui>Slika</gui>. Čitač ekrana čita opis onima koji ne mogu da vide sliku, a opis se čuva u datotekama koje sačuvate i izvezete."
+
+#. (itstool) path: info/desc
+#: help/C/pages-setup.page:14
+msgid "Paper size, orientation, margins, headers and footers, sections."
+msgstr "Veličina papira, usmerenje, margine, zaglavlja i podnožja, odeljci."
+
+#. (itstool) path: page/title
+#: help/C/pages-setup.page:17
+msgid "Set up the pages"
+msgstr "Podešavanje strana"
+
+#. (itstool) path: page/p
+#: help/C/pages-setup.page:19
+msgid "The <gui>Document</gui> tab of the <gui>Inspector</gui> sets the paper size, the orientation, the margins and <gui>Facing Pages</gui>, and turns the headers and footers on and off. Click in a header or footer on the page to type in it; <guiseq><gui>Insert</gui><gui>Field</gui><gui>Page Number</gui></guiseq> puts the number of the page in it."
+msgstr "Jezičak <gui>Dokument</gui> na panelu <gui>Inspektor</gui> podešava veličinu papira, usmerenje, margine i <gui>Naspramne strane</gui>, i uključuje i isključuje zaglavlja i podnožja. Kliknite u zaglavlje ili podnožje na strani da kucate u njemu; <guiseq><gui>Ubaci</gui><gui>Polje</gui><gui>Broj strane</gui></guiseq> stavlja u njega broj strane."
+
+#. (itstool) path: page/p
+#: help/C/pages-setup.page:25
+msgid "A section starts with <guiseq><gui>Insert</gui><gui>Break</gui><gui>Section Break</gui></guiseq>. The <gui>Section</gui> tab sets its own columns, headers and footers, and where its page numbers start."
+msgstr "Odeljak počinje preko <guiseq><gui>Ubaci</gui><gui>Prelom</gui><gui>Prelom odeljka</gui></guiseq>. Jezičak <gui>Odeljak</gui> podešava njegove kolone, zaglavlja i podnožja, i od kog broja počinju njegove strane."
+
+#. (itstool) path: page/p
+#: help/C/pages-setup.page:29
+msgid "A page layout document places text boxes and objects freely on its pages, as for a flyer or a poster. <guiseq><gui>Main Menu</gui><gui>Convert to Page Layout…</gui></guiseq> turns a document into one."
+msgstr "Dokument sa rasporedom strana slobodno postavlja okvire za tekst i objekte na svoje strane, kao za letak ili plakat. <guiseq><gui>Glavni meni</gui><gui>Pretvori u raspored strana…</gui></guiseq> pretvara dokument u takav."
+
+#. (itstool) path: page/p
+#: help/C/pages-setup.page:34
+msgid "The <gui>Info</gui> tab counts the words, characters, paragraphs and pages."
+msgstr "Jezičak <gui>Podaci</gui> broji reči, znakove, pasuse i strane."
+
+#. (itstool) path: info/desc
+#: help/C/review.page:14
+msgid "Comment on a document and track the changes made to it."
+msgstr "Komentarišite dokument i pratite izmene u njemu."
+
+#. (itstool) path: page/title
+#: help/C/review.page:17
+msgid "Comments and tracked changes"
+msgstr "Komentari i praćene izmene"
+
+#. (itstool) path: page/p
+#: help/C/review.page:19
+msgid "Select some text and press <gui>Comment</gui> in the header bar, or <keyseq><key>Ctrl</key><key>Shift</key><key>K</key></keyseq>, then type the comment. The comments show in the margin and in the <gui>Comments</gui> page of the sidebar, where they can be answered."
+msgstr "Izaberite tekst i pritisnite <gui>Komentar</gui> na traci zaglavlja, ili <keyseq><key>Ctrl</key><key>Shift</key><key>K</key></keyseq>, pa upišite komentar. Komentari se prikazuju na margini i na stranici <gui>Komentari</gui> u bočnoj traci, gde se na njih može odgovoriti."
+
+#. (itstool) path: section/title
+#: help/C/review.page:25
+msgid "Track changes"
+msgstr "Praćenje izmena"
+
+#. (itstool) path: section/p
+#: help/C/review.page:26
+msgid "Press <gui>Track Changes</gui> in the bar of comments and changes. From then on, what is typed and deleted shows in the color of its author until it is accepted or rejected. The menu of the bar accepts or rejects the change selected, or all of them, and turns tracking off."
+msgstr "Pritisnite <gui>Prati izmene</gui> na traci komentara i izmena. Od tada se otkucano i obrisano prikazuje bojom svog autora dok se ne prihvati ili odbije. Meni trake prihvata ili odbija izabranu izmenu, ili sve njih, i isključuje praćenje."
+
+#. (itstool) path: section/p
+#: help/C/review.page:31
+msgid "<gui>Previous</gui> and <gui>Next</gui> in the bar go through the comments and the changes in the order of the pages."
+msgstr "<gui>Prethodno</gui> i <gui>Sledeće</gui> na traci prelaze preko komentara i izmena redom strana."
+
+#. (itstool) path: info/desc
+#: help/C/shortcuts.page:14
+msgid "The keys that do the most common things."
+msgstr "Tasteri za najčešće radnje."
+
+#. (itstool) path: page/title
+#: help/C/shortcuts.page:17
+msgid "Keyboard shortcuts"
+msgstr "Prečice tastature"
+
+#. (itstool) path: page/p
+#: help/C/shortcuts.page:19
+msgid "Press <keyseq><key>Ctrl</key><key>?</key></keyseq>, or choose <guiseq><gui>Main Menu</gui><gui>Keyboard Shortcuts</gui></guiseq>, to see them all."
+msgstr "Pritisnite <keyseq><key>Ctrl</key><key>?</key></keyseq> ili odaberite <guiseq><gui>Glavni meni</gui><gui>Prečice tastature</gui></guiseq> da ih vidite sve."
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:23
+msgid "<keyseq><key>Ctrl</key><key>N</key></keyseq>"
+msgstr "<keyseq><key>Ctrl</key><key>N</key></keyseq>"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:23
+msgid "New document"
+msgstr "Novi dokument"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:24
+msgid "<keyseq><key>Ctrl</key><key>O</key></keyseq>"
+msgstr "<keyseq><key>Ctrl</key><key>O</key></keyseq>"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:24
+msgid "Open a document"
+msgstr "Otvori dokument"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:25
+msgid "<keyseq><key>Ctrl</key><key>S</key></keyseq>"
+msgstr "<keyseq><key>Ctrl</key><key>S</key></keyseq>"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:25
+msgid "Save"
+msgstr "Sačuvaj"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:26
+msgid "<keyseq><key>Ctrl</key><key>Z</key></keyseq>"
+msgstr "<keyseq><key>Ctrl</key><key>Z</key></keyseq>"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:26
+msgid "Undo"
+msgstr "Opozovi"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:27
+msgid "<keyseq><key>Ctrl</key><key>F</key></keyseq>"
+msgstr "<keyseq><key>Ctrl</key><key>F</key></keyseq>"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:27
+msgid "Find and replace"
+msgstr "Pronađi i zameni"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:28
+msgid "<keyseq><key>Ctrl</key><key>Alt</key><key>I</key></keyseq>"
+msgstr "<keyseq><key>Ctrl</key><key>Alt</key><key>I</key></keyseq>"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:28
+msgid "Show the Inspector"
+msgstr "Prikaži inspektor"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:29
+msgid "<key>F9</key>"
+msgstr "<key>F9</key>"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:29
+msgid "Show the sidebar"
+msgstr "Prikaži bočnu traku"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:30
+msgid "<keyseq><key>Ctrl</key><key>/</key></keyseq>"
+msgstr "<keyseq><key>Ctrl</key><key>/</key></keyseq>"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:30
+msgid "Search the commands"
+msgstr "Pretraži naredbe"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:31
+msgid "<key>F1</key>"
+msgstr "<key>F1</key>"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:31
+msgid "This help"
+msgstr "Ova pomoć"
+
+#. (itstool) path: info/desc
+#: help/C/tables-charts.page:14
+msgid "Add a table or a chart and format its cells."
+msgstr "Dodajte tabelu ili grafikon i formatirajte ćelije."
+
+#. (itstool) path: page/title
+#: help/C/tables-charts.page:17
+msgid "Tables and charts"
+msgstr "Tabele i grafikoni"
+
+#. (itstool) path: page/p
+#: help/C/tables-charts.page:19
+msgid "Press <gui>Table</gui> in the header bar and pick a table. Click a cell to type in it; <key>Tab</key> goes to the next cell. The <gui>Table</gui> and <gui>Cell</gui> tabs of the <gui>Inspector</gui> set the rows, the columns, the borders and the format of the numbers."
+msgstr "Pritisnite <gui>Tabela</gui> na traci zaglavlja i odaberite tabelu. Kliknite u ćeliju da kucate u njoj; <key>Tab</key> ide u sledeću ćeliju. Jezičci <gui>Tabela</gui> i <gui>Ćelija</gui> na panelu <gui>Inspektor</gui> podešavaju redove, kolone, ivice i format brojeva."
+
+#. (itstool) path: page/p
+#: help/C/tables-charts.page:25
+msgid "A cell that starts with <key>=</key> holds a formula, which works out its value from other cells."
+msgstr "Ćelija koja počinje sa <key>=</key> sadrži formulu, koja izračunava njenu vrednost iz drugih ćelija."
+
+#. (itstool) path: page/p
+#: help/C/tables-charts.page:28
+msgid "Press <gui>Chart</gui> to add a chart; its data are edited in a table of their own, and the <gui>Chart</gui>, <gui>Axis</gui> and <gui>Series</gui> tabs set its look."
+msgstr "Pritisnite <gui>Grafikon</gui> da dodate grafikon; njegovi podaci se uređuju u zasebnoj tabeli, a jezičci <gui>Grafikon</gui>, <gui>Osa</gui> i <gui>Niz</gui> podešavaju njegov izgled."
+
+#. (itstool) path: info/desc
+#: help/C/text-format.page:14
+msgid "Change the font, the style of paragraphs and lists."
+msgstr "Promenite font, stil pasusa i spiskova."
+
+#. (itstool) path: page/title
+#: help/C/text-format.page:17
+msgid "Format text"
+msgstr "Formatiranje teksta"
+
+#. (itstool) path: page/p
+#: help/C/text-format.page:19
+msgid "Select the text and use the <gui>Style</gui> tab of the <gui>Inspector</gui>, which <keyseq><key>Ctrl</key><key>Alt</key><key>I</key></keyseq> shows and hides. It has the paragraph style, the font, its size and color, the alignment, the spacing and the lists."
+msgstr "Izaberite tekst i koristite jezičak <gui>Stil</gui> na panelu <gui>Inspektor</gui>, koji <keyseq><key>Ctrl</key><key>Alt</key><key>I</key></keyseq> prikazuje i skriva. U njemu su stil pasusa, font, njegova veličina i boja, poravnanje, razmaci i spiskovi."
+
+#. (itstool) path: page/p
+#: help/C/text-format.page:24
+msgid "<keyseq><key>Ctrl</key><key>B</key></keyseq>, <keyseq><key>Ctrl</key><key>I</key></keyseq> and <keyseq><key>Ctrl</key><key>U</key></keyseq> make the selection bold, italic or underlined."
+msgstr "<keyseq><key>Ctrl</key><key>B</key></keyseq>, <keyseq><key>Ctrl</key><key>I</key></keyseq> i <keyseq><key>Ctrl</key><key>U</key></keyseq> čine izbor podebljanim, kurzivom ili podvučenim."
+
+#. (itstool) path: section/title
+#: help/C/text-format.page:30
+msgid "Paragraph and character styles"
+msgstr "Stilovi pasusa i znakova"
+
+#. (itstool) path: section/p
+#: help/C/text-format.page:31
+msgid "A style gives the same look to every paragraph that has it. Choose one from the paragraph style at the top of the <gui>Style</gui> tab, or show the styles in the sidebar with <keyseq><key>Ctrl</key><key>Shift</key><key>T</key></keyseq>. When you change a paragraph that has a style, the style shows the change, which you can apply to the style so that all its paragraphs follow."
+msgstr "Stil daje isti izgled svakom pasusu koji ga ima. Odaberite ga iz stila pasusa na vrhu jezička <gui>Stil</gui>, ili prikažite stilove u bočnoj traci pomoću <keyseq><key>Ctrl</key><key>Shift</key><key>T</key></keyseq>. Kad izmenite pasus koji ima stil, stil prikazuje izmenu, koju možete primeniti na stil da bi ga pratili svi njegovi pasusi."
+
+#. (itstool) path: section/p
+#: help/C/text-format.page:37
+msgid "To give the look of one paragraph to another, copy its style with <keyseq><key>Ctrl</key><key>Alt</key><key>C</key></keyseq> and paste it with <keyseq><key>Ctrl</key><key>Alt</key><key>V</key></keyseq>."
+msgstr "Da biste izgled jednog pasusa dali drugom, kopirajte njegov stil pomoću <keyseq><key>Ctrl</key><key>Alt</key><key>C</key></keyseq> i nalepite ga pomoću <keyseq><key>Ctrl</key><key>Alt</key><key>V</key></keyseq>."
+
+#. (itstool) path: section/title
+#: help/C/text-format.page:43
+msgid "Lists"
+msgstr "Spiskovi"
+
+#. (itstool) path: section/p
+#: help/C/text-format.page:44
+msgid "Choose a list style under <gui>List</gui> in the <gui>Style</gui> tab. <key>Tab</key> and <keyseq><key>Shift</key><key>Tab</key></keyseq> at the start of an item move it a level in or out."
+msgstr "Odaberite stil spiska pod <gui>Spisak</gui> u jezičku <gui>Stil</gui>. <key>Tab</key> i <keyseq><key>Shift</key><key>Tab</key></keyseq> na početku stavke pomeraju je za nivo unutra ili napolje."
+
+#. (itstool) path: info/desc
+#: help/C/text-languages.page:14
+msgid "Text from right to left, vertical text, phonetic guides and emphasis marks."
+msgstr "Tekst zdesna nalevo, uspravan tekst, fonetski vodiči i znaci naglašavanja."
+
+#. (itstool) path: page/title
+#: help/C/text-languages.page:17
+msgid "Write in other languages"
+msgstr "Pisanje na drugim jezicima"
+
+#. (itstool) path: page/p
+#: help/C/text-languages.page:19
+msgid "The language and region of a document set how dates, times and numbers are written. Choose them in <guiseq><gui>Main Menu</gui><gui>Language and Region…</gui></guiseq>."
+msgstr "Jezik i region dokumenta određuju kako se pišu datumi, vreme i brojevi. Odaberite ih u <guiseq><gui>Glavni meni</gui><gui>Jezik i region…</gui></guiseq>."
+
+#. (itstool) path: section/title
+#: help/C/text-languages.page:24
+msgid "Right to left"
+msgstr "Zdesna nalevo"
+
+#. (itstool) path: section/p
+#: help/C/text-languages.page:25
+msgid "For Arabic, Hebrew and other languages written from right to left, select the paragraphs and press the <gui>Right to Left</gui> button beside the alignments in the <gui>Style</gui> tab. Lists take their labels on the right. For a table whose first column is on the right, select the table and turn on <gui>Right to Left</gui> in the <gui>Table</gui> tab."
+msgstr "Za arapski, hebrejski i druge jezike koji se pišu zdesna nalevo, izaberite pasuse i pritisnite dugme <gui>Zdesna nalevo</gui> pored poravnanja u jezičku <gui>Stil</gui>. Spiskovi dobijaju oznake na desnoj strani. Za tabelu čija je prva kolona na desnoj strani, izaberite tabelu i uključite <gui>Zdesna nalevo</gui> u jezičku <gui>Tabela</gui>."
+
+#. (itstool) path: section/title
+#: help/C/text-languages.page:34
+msgid "Vertical text"
+msgstr "Uspravan tekst"
+
+#. (itstool) path: section/p
+#: help/C/text-languages.page:35
+msgid "For Chinese, Japanese and Korean written in columns, turn on <gui>Vertical Text</gui> in the <gui>Document</gui> tab of the <gui>Inspector</gui>. Lines then run from top to bottom and from the right of the page to the left."
+msgstr "Za kineski, japanski i korejski koji se pišu u kolonama, uključite <gui>Uspravan tekst</gui> u jezičku <gui>Dokument</gui> na panelu <gui>Inspektor</gui>. Redovi tada idu odozgo nadole i od desne strane stranice ka levoj."
+
+#. (itstool) path: section/title
+#: help/C/text-languages.page:42
+msgid "Phonetic guides and emphasis marks"
+msgstr "Fonetski vodiči i znaci naglašavanja"
+
+#. (itstool) path: section/p
+#: help/C/text-languages.page:43
+msgid "To show how a word reads above it, select it, press <keyseq><key>Ctrl</key><key>/</key></keyseq> to search the commands, and choose <gui>Phonetic Guide Text…</gui>. Type the reading."
+msgstr "Da biste iznad reči prikazali kako se čita, izaberite je, pritisnite <keyseq><key>Ctrl</key><key>/</key></keyseq> da pretražite naredbe i odaberite <gui>Tekst fonetskog vodiča…</gui>. Upišite izgovor."
+
+#. (itstool) path: section/p
+#: help/C/text-languages.page:46
+msgid "<gui>Emphasis Marks</gui>, in the <gui>Style</gui> tab, puts a dot, a sesame or a circle by each character of the selection."
+msgstr "<gui>Znaci naglašavanja</gui>, u jezičku <gui>Stil</gui>, stavljaju tačku, susam ili krug uz svaki znak izbora."
+
+#. (itstool) path: p/link
+#: help/C/legal.xml:8
+msgid "GNU General Public License"
+msgstr "GNU General Public License"
+
+#. (itstool) path: license/p
+#: help/C/legal.xml:6
+msgid "This guide is free software: you can redistribute it and modify it under the terms of the <_:link-1/>, version 3 or any later version, as Desk itself."
+msgstr "Ovaj vodič je slobodan softver: možete ga raspodeljivati i menjati pod uslovima <_:link-1/>, verzije 3 ili bilo koje kasnije verzije, kao i sam Desk."

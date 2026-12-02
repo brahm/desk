@@ -202,16 +202,31 @@ static CATALOGS: &[Catalog] = include!(concat!(env!("OUT_DIR"), "/catalogs.rs"))
 
 /// The catalog of the first language asked for that has one.
 fn choose(languages: &[&str]) -> Option<&'static Catalog> {
-    // A language written in Latin letters, as Serbian can be, takes no
-    // catalog in the letters of its own script: English, until a catalog
-    // of its own (`sr@latin`) is there.
-    let latin = languages
-        .first()
-        .is_some_and(|name| name.ends_with("@latin"));
+    // A language asked for in Latin letters (`sr@latin`, or a modifier
+    // such as `@ijekavianlatin`) takes its catalog in Latin letters, never
+    // the one of the same language in another script (the Cyrillic `sr`);
+    // the other languages asked for after it stay as they are.
+    let first = languages.first().copied().unwrap_or_default();
+    let base = |name: &str| {
+        name.split(['_', '.', '@'])
+            .next()
+            .unwrap_or_default()
+            .to_owned()
+    };
+    let latin = first
+        .split_once('@')
+        .is_some_and(|(_, modifier)| modifier.contains("latin"));
+    let own = format!("{}@latin", base(first));
     languages
         .iter()
-        .filter(|name| !latin || name.contains('@'))
-        .find_map(|name| CATALOGS.iter().find(|c| c.language == *name))
+        .copied()
+        .filter(|name| !latin || base(name) != base(first) || name.contains("latin"))
+        .flat_map(|name| {
+            // Before the language itself, its catalog in Latin letters.
+            let latin_catalog = (latin && base(name) == base(first)).then_some(own.as_str());
+            latin_catalog.into_iter().chain(std::iter::once(name))
+        })
+        .find_map(|name| CATALOGS.iter().find(|c| c.language == name))
 }
 
 fn current() -> Option<&'static Catalog> {
@@ -608,7 +623,8 @@ mod tests {
                 "{n}"
             );
         }
-        // Serbian in Latin letters does not take the Cyrillic catalog.
+        // Serbian in Latin letters takes its own catalog, not the Cyrillic
+        // one.
         let latin = [
             "sr_RS.UTF-8@latin",
             "sr_RS@latin",
@@ -618,7 +634,22 @@ mod tests {
             "sr",
             "C",
         ];
-        assert!(choose(&latin).is_none_or(|c| c.language != "sr"));
+        // So does Serbian in Latin letters of another kind, and a language
+        // asked for after it keeps its place.
+        for asked in [
+            &["sr@ijekavianlatin", "sr", "C"][..],
+            &["uz@latin", "ru", "C"],
+        ] {
+            let chosen = choose(asked).map(|c| c.language);
+            assert_ne!(chosen, Some("sr"), "{asked:?}");
+            assert!(chosen.is_some(), "{asked:?}");
+        }
+        let latin = choose(&latin).expect("sr@latin");
+        assert_eq!(latin.language, "sr@latin");
+        assert_eq!(lookup(Some(latin), "_Save").unwrap()[0], "_Sačuvaj");
+        let words = lookup(Some(latin), "{n} word").unwrap();
+        assert_eq!(words[latin.plural.form(1)], "{n} reč");
+        assert_eq!(words[latin.plural.form(5)], "{n} reči");
         let pages = lookup(Some(catalog), "{n} page").unwrap();
         assert_eq!(pages[catalog.plural.form(3)], "{n} стране");
         assert_eq!(pages[catalog.plural.form(11)], "{n} страна");
