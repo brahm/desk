@@ -1338,7 +1338,7 @@ msgstr "Datum och tid"
 #: crates/desk-ui/src/language_region.rs:261
 #: crates/desk-ui/src/table_pane.rs:28 crates/desk-ui/src/tables/bars.rs:38
 msgid "Number"
-msgstr "Nummer"
+msgstr "Tal"
 
 #: crates/desk-ui/src/custom_format.rs:20
 #: crates/desk-ui/src/custom_format.rs:46
@@ -1776,7 +1776,7 @@ msgstr "_Blyerts"
 
 #: crates/desk-ui/src/drawing_bar.rs:37
 msgid "C_rayon"
-msgstr "_Krita"
+msgstr "_Vaxkrita"
 
 #: crates/desk-ui/src/drawing_bar.rs:38
 msgid "_Fill"
@@ -3101,11 +3101,11 @@ msgstr "Punkter"
 
 #: crates/desk-ui/src/format_pane.rs:41 crates/desk-ui/src/lists_pane.rs:62
 msgid "Numbers"
-msgstr "Nummer"
+msgstr "Numrerad"
 
 #: crates/desk-ui/src/format_pane.rs:42 crates/desk-ui/src/lists_pane.rs:63
 msgid "Tiered Numbers"
-msgstr "Nivåindelade nummer"
+msgstr "Nivåindelat numrerad"
 
 #: crates/desk-ui/src/format_pane.rs:47 crates/desk-ui/src/objects_pane.rs:256
 #: crates/desk-ui/src/table_pane.rs:27 crates/desk-ui/src/table_pane.rs:371
@@ -3261,7 +3261,7 @@ msgstr "Återställ standard _för markeringen"
 #: crates/desk-ui/src/format_pane.rs:413
 #: crates/desk-ui/src/object_styles_pane.rs:88
 msgid "Set as Default _Text Box Appearance"
-msgstr "Ange som standardutseende för _textruta"
+msgstr "An_ge som standardutseende för textruta"
 
 #: crates/desk-ui/src/format_pane.rs:417
 msgid "Show Co_nnection Lines"
@@ -3269,7 +3269,7 @@ msgstr "_Visa anslutningslinjer"
 
 #: crates/desk-ui/src/format_pane.rs:428
 msgid "_Wrap"
-msgstr "_Radbyte"
+msgstr "_Textombrytning"
 
 #: crates/desk-ui/src/formatting.rs:239 crates/desk-ui/src/undo_names.rs:211
 msgid "Line Spacing"
@@ -4786,7 +4786,7 @@ msgstr "Den kan inte göras mindre"
 
 #: crates/desk-ui/src/model_pane.rs:45
 msgid "Turn"
-msgstr "Vrid"
+msgstr "Vridning"
 
 #: crates/desk-ui/src/model_pane.rs:46
 msgid "Degrees about the vertical axis"
@@ -4794,7 +4794,7 @@ msgstr "Grader kring den lodräta axeln"
 
 #: crates/desk-ui/src/model_pane.rs:51
 msgid "Tip"
-msgstr "Tippa"
+msgstr "Lutning"
 
 #: crates/desk-ui/src/model_pane.rs:52
 msgid "Degrees about the horizontal axis"
@@ -4802,7 +4802,7 @@ msgstr "Grader kring den vågräta axeln"
 
 #: crates/desk-ui/src/model_pane.rs:57
 msgid "Roll"
-msgstr "Rulla"
+msgstr "Rullning"
 
 #: crates/desk-ui/src/model_pane.rs:58
 msgid "Degrees about the axis toward you"
@@ -6919,7 +6919,7 @@ msgstr "_Ignorera"
 
 #: crates/desk-ui/src/spelling_window.rs:74
 msgid "_Learn"
-msgstr "_Lär"
+msgstr "_Lär in"
 
 #: crates/desk-ui/src/spelling_window.rs:75
 msgid "F_orget"
@@ -7446,7 +7446,7 @@ msgstr "_Automatiskt"
 
 #: crates/desk-ui/src/tables/bars.rs:205
 msgid "_Number"
-msgstr "_Nummer"
+msgstr "_Tal"
 
 #: crates/desk-ui/src/tables/bars.rs:206
 msgid "_Currency"
