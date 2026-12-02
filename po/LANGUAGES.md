@@ -131,4 +131,5 @@ is not on it.
 | `ru` | Russian | yes | yes |
 | `sr` | Serbian (Cyrillic) | yes | yes |
 | `sr@latin` | Serbian (Latin) | yes | yes |
+| `sv` | Swedish | yes | yes |
 | `uk` | Ukrainian | yes | yes |
