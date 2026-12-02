@@ -76,7 +76,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
   by Claude for native speakers to review (#361).
 * Fixed: Screen readers name the outline view of Desk Writer as an
   outline of the document, not as the outline of letters, in every
-  language.
+  language (#362).
 
 * Added: The plan of phase W5 of Desk Writer, its files: opening Word
   and current Pages documents and LibreOffice ODT in full, exporting
