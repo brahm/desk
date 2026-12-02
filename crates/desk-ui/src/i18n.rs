@@ -486,6 +486,37 @@ mod tests {
     }
 
     #[test]
+    fn gnm_09_romanian_is_built_in() {
+        let catalog = choose(&["ro_RO.UTF-8", "ro_MD", "ro", "C"]).expect("ro");
+        assert_eq!(catalog.language, "ro");
+        assert_eq!(lookup(Some(catalog), "_Save").unwrap()[0], "_Salvează");
+        // The change is quoted with its capital, so a name that is a verb,
+        // as on its button, reads as well as one that is a noun.
+        assert_eq!(
+            lookup(Some(catalog), "_Undo {action}").unwrap()[0],
+            "An_ulează „{Action}”"
+        );
+        assert_eq!(
+            lookup(Some(catalog), "thousands separator\u{4},").unwrap()[0],
+            "."
+        );
+        // Three forms: one, a few (and 1 to 19 past each hundred), and
+        // twenty or more with "de".
+        let words = lookup(Some(catalog), "{n} word").unwrap();
+        for (n, form) in [
+            (0, "{n} cuvinte"),
+            (1, "{n} cuvânt"),
+            (2, "{n} cuvinte"),
+            (19, "{n} cuvinte"),
+            (20, "{n} de cuvinte"),
+            (100, "{n} de cuvinte"),
+            (101, "{n} cuvinte"),
+        ] {
+            assert_eq!(words[catalog.plural.form(n)], form, "{n}");
+        }
+    }
+
+    #[test]
     fn gnm_09_persian_is_built_in() {
         let catalog = choose(&["fa_IR.UTF-8", "fa_IR", "fa", "C"]).expect("fa");
         assert_eq!(catalog.language, "fa");
