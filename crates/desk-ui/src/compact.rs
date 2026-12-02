@@ -38,11 +38,6 @@ pub trait Row {
 /// “Points” or “Points above the baseline”.
 fn unit_symbol(subtitle: &str) -> Option<String> {
     use crate::i18n::tr;
-    // The English of the subtitle: the unit need not come first in a
-    // translation, as in Korean or Hindi, nor in the same form, as in
-    // Czech or Hungarian.
-    let english = crate::i18n::english_of(subtitle);
-    let texts = || std::iter::once(subtitle).chain(english.iter().copied());
     let units = [
         ("Points", tr("pt")),
         ("Centimeters", tr("cm")),
@@ -52,14 +47,28 @@ fn unit_symbol(subtitle: &str) -> Option<String> {
         ("Degrees", "°".to_owned()),
         ("Seconds", tr("s")),
     ];
-    units.into_iter().find_map(|(name, symbol)| {
-        texts()
-            .any(|text| {
-                text.strip_prefix(name)
-                    .is_some_and(|rest| rest.is_empty() || rest.starts_with([' ', ',']))
-            })
-            .then_some(symbol)
-    })
+    let starts_with = |text: &str, name: &str| {
+        text.strip_prefix(name)
+            .is_some_and(|rest| rest.is_empty() || rest.starts_with([' ', ',']))
+    };
+    // In English, or the unit by its own name as the language gives it.
+    let found = units
+        .iter()
+        .position(|(name, _)| starts_with(subtitle, name) || subtitle == tr(name));
+    // Else a longer hint read in English: the unit need not come first in
+    // a translation, as in Korean or Hindi, nor in the same form, as in
+    // Czech or Hungarian. A bare unit name is left to the line above, as
+    // a language may give it to another word too ("Степени" is Degrees
+    // and Power in Serbian).
+    let found = found.or_else(|| {
+        let english = crate::i18n::english_of(subtitle);
+        units.iter().position(|(name, _)| {
+            english
+                .iter()
+                .any(|text| text.len() > name.len() && starts_with(text, name))
+        })
+    });
+    found.map(|i| units[i].1.clone())
 }
 
 /// What every row has: its line, the title, and the subtitle.
