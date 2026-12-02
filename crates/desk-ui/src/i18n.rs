@@ -203,8 +203,8 @@ static CATALOGS: &[Catalog] = include!(concat!(env!("OUT_DIR"), "/catalogs.rs"))
 /// The catalog of the first language asked for that has one.
 fn choose(languages: &[&str]) -> Option<&'static Catalog> {
     // A language written in Latin letters, as Serbian can be, takes no
-    // catalog in the letters of its own script: English, until a catalog
-    // of its own (`sr@latin`) is there.
+    // catalog in the letters of its own script, only one of its own
+    // (`sr@latin`), or English.
     let latin = languages
         .first()
         .is_some_and(|name| name.ends_with("@latin"));
@@ -608,7 +608,8 @@ mod tests {
                 "{n}"
             );
         }
-        // Serbian in Latin letters does not take the Cyrillic catalog.
+        // Serbian in Latin letters takes its own catalog, not the Cyrillic
+        // one.
         let latin = [
             "sr_RS.UTF-8@latin",
             "sr_RS@latin",
@@ -618,7 +619,12 @@ mod tests {
             "sr",
             "C",
         ];
-        assert!(choose(&latin).is_none_or(|c| c.language != "sr"));
+        let latin = choose(&latin).expect("sr@latin");
+        assert_eq!(latin.language, "sr@latin");
+        assert_eq!(lookup(Some(latin), "_Save").unwrap()[0], "_Sačuvaj");
+        let words = lookup(Some(latin), "{n} word").unwrap();
+        assert_eq!(words[latin.plural.form(1)], "{n} reč");
+        assert_eq!(words[latin.plural.form(5)], "{n} reči");
         let pages = lookup(Some(catalog), "{n} page").unwrap();
         assert_eq!(pages[catalog.plural.form(3)], "{n} стране");
         assert_eq!(pages[catalog.plural.form(11)], "{n} страна");
