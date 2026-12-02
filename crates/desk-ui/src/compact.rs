@@ -38,18 +38,27 @@ pub trait Row {
 /// “Points” or “Points above the baseline”.
 fn unit_symbol(subtitle: &str) -> Option<String> {
     use crate::i18n::tr;
+    // The English of the subtitle: the unit need not come first in a
+    // translation, as in Korean or Hindi, nor in the same form, as in
+    // Czech or Hungarian.
+    let english = crate::i18n::english_of(subtitle);
+    let texts = || std::iter::once(subtitle).chain(english.iter().copied());
     let units = [
-        (tr("Points"), tr("pt")),
-        (tr("Centimeters"), tr("cm")),
-        (tr("Inches"), tr("in")),
-        (tr("Picas"), tr("pc")),
-        (tr("Percent"), "%".to_owned()),
-        (tr("Degrees"), "°".to_owned()),
-        (tr("Seconds"), tr("s")),
+        ("Points", tr("pt")),
+        ("Centimeters", tr("cm")),
+        ("Inches", tr("in")),
+        ("Picas", tr("pc")),
+        ("Percent", "%".to_owned()),
+        ("Degrees", "°".to_owned()),
+        ("Seconds", tr("s")),
     ];
     units.into_iter().find_map(|(name, symbol)| {
-        let rest = subtitle.strip_prefix(name.as_str())?;
-        (rest.is_empty() || rest.starts_with([' ', ','])).then_some(symbol)
+        texts()
+            .any(|text| {
+                text.strip_prefix(name)
+                    .is_some_and(|rest| rest.is_empty() || rest.starts_with([' ', ',']))
+            })
+            .then_some(symbol)
     })
 }
 
@@ -1201,6 +1210,39 @@ impl Row for gtk::Widget {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_unit_shows_as_its_symbol_in_every_language() {
+        use crate::i18n::{in_language, languages, tr};
+        let subtitles = [
+            ("Points", "pt"),
+            ("Points from the text", "pt"),
+            ("Points above the baseline", "pt"),
+            ("Percent of the way to the next color", "%"),
+            ("Percent of the outer radius", "%"),
+            ("Degrees, counterclockwise", "°"),
+            ("Degrees about the vertical axis", "°"),
+        ];
+        let languages = std::iter::once(None).chain(languages().into_iter().map(Some));
+        for language in languages {
+            in_language(language, || {
+                for (subtitle, symbol) in subtitles {
+                    let symbol = if symbol == "pt" {
+                        tr("pt")
+                    } else {
+                        symbol.to_owned()
+                    };
+                    assert_eq!(
+                        unit_symbol(&tr(subtitle)),
+                        Some(symbol),
+                        "{language:?} {subtitle}"
+                    );
+                }
+                // A sentence after a semicolon is not a unit.
+                assert_eq!(unit_symbol(&tr("Points; 0 for that of the table")), None);
+            });
+        }
+    }
 
     #[test]
     fn rows_with_handlers_are_freed() {

@@ -250,6 +250,24 @@ fn lookup(catalog: Option<&'static Catalog>, key: &str) -> Option<&'static [&'st
         .map(|i| messages[i].1)
 }
 
+/// The English messages, with no context, that the language of the
+/// interface translates as `text`, for code that reads what a translated
+/// text means: a language may put its words in another order than
+/// English does, and give one word for several. None in English or for a
+/// text no message gives.
+pub(crate) fn english_of(text: &str) -> Vec<&'static str> {
+    current().map_or_else(Vec::new, |catalog| {
+        catalog
+            .messages
+            .iter()
+            .filter(|(key, translations)| {
+                !key.contains('\u{4}') && translations.first() == Some(&text)
+            })
+            .map(|(key, _)| *key)
+            .collect()
+    })
+}
+
 #[cfg(test)]
 thread_local! {
     /// The catalog a test runs in, in place of the language of the system.
