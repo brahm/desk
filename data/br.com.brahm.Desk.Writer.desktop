@@ -2,7 +2,7 @@
 Type=Application
 Name=Desk Writer
 GenericName=Word Processor
-GenericName[cs]=Textový editor
+GenericName[cs]=Textový procesor
 GenericName[de]=Textverarbeitung
 GenericName[el]=Επεξεργαστής κειμένου
 GenericName[es]=Procesador de textos
@@ -54,7 +54,7 @@ StartupNotify=true
 DBusActivatable=false
 Categories=Office;WordProcessor;GTK;
 Keywords=document;text;writer;word;pages;odt;
-Keywords[cs]=dokument;text;textový editor;psaní;word;pages;odt;
+Keywords[cs]=dokument;text;textový procesor;psaní;word;pages;odt;
 Keywords[de]=Dokument;Text;Textverarbeitung;Editor;Wort;word;pages;odt;
 Keywords[el]=έγγραφο;κείμενο;επεξεργαστής κειμένου;επεξεργασία;word;pages;odt;
 Keywords[es]=documento;texto;procesador;editor;word;palabra;pages;odt;

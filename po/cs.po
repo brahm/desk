@@ -441,7 +441,7 @@ msgstr "Skládaný sloupcový"
 #: crates/desk-ui/src/window/tables.rs:155
 #: crates/desk-ui/src/window/tables.rs:183
 msgid "Bar"
-msgstr "Pruhový"
+msgstr "Pruh"
 
 #: crates/desk-ui/src/chart_pane.rs:32 crates/desk-ui/src/window/tables.rs:156
 msgid "Stacked Bar"
@@ -450,7 +450,7 @@ msgstr "Skládaný pruhový"
 #: crates/desk-ui/src/chart_pane.rs:33 crates/desk-ui/src/tab_stops.rs:53
 #: crates/desk-ui/src/window/tables.rs:157
 msgid "Line"
-msgstr "Spojnicový"
+msgstr "Čára"
 
 #: crates/desk-ui/src/chart_pane.rs:34 crates/desk-ui/src/window/tables.rs:158
 msgid "Area"
@@ -526,7 +526,7 @@ msgstr "Pastelové"
 #: crates/desk-ui/src/object_styles_pane.rs:38
 #: crates/desk-ui/src/tables/window.rs:64
 msgid "Gray"
-msgstr "Šedé"
+msgstr "Šedá"
 
 #: crates/desk-ui/src/chart_pane.rs:59
 msgid "Gradients"
@@ -1361,7 +1361,7 @@ msgstr "Celé číslo"
 
 #: crates/desk-ui/src/custom_format.rs:31 crates/desk-ui/src/tab_stops.rs:44
 msgid "Decimal"
-msgstr "Desetinné číslo"
+msgstr "Desetinný"
 
 #: crates/desk-ui/src/custom_format.rs:33
 #: crates/desk-ui/src/language_region.rs:261
@@ -4921,7 +4921,7 @@ msgstr "Silný"
 #: crates/desk-ui/src/object_styles_pane.rs:43
 #: crates/desk-ui/src/table_styles.rs:21
 msgid "Plain"
-msgstr "Prostý"
+msgstr "Prostá"
 
 #: crates/desk-ui/src/object_styles_pane.rs:46
 msgid "Light Blue"
@@ -8459,7 +8459,7 @@ msgstr "Vyloučení"
 #: crates/desk-ui/src/undo_names.rs:108
 #: crates/desk-ui/src/window/objects.rs:618
 msgid "Break Apart"
-msgstr "Rozdělení"
+msgstr "Rozdělit"
 
 #: crates/desk-ui/src/undo_names.rs:109
 msgid "Insert Link"

@@ -239,7 +239,7 @@ msgstr "Chybně napsaná slova se při psaní podtrhávají. Klepnutím pravým 
 #. (itstool) path: info/desc
 #: help/C/index.page:13
 msgid "The guide to Desk Writer, the word processor of Desk."
-msgstr "Příručka k Desk Writeru, textovému editoru Desku."
+msgstr "Příručka k Desk Writeru, textovému procesoru Desku."
 
 #. (itstool) path: page/title
 #: help/C/index.page:16
