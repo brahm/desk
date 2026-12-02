@@ -668,7 +668,7 @@ msgstr "Разстояние между лентите"
 #: crates/desk-ui/src/graphic_pane.rs:155 crates/desk-ui/src/lists_pane.rs:260
 #: crates/desk-ui/src/media_pane.rs:105
 msgid "Percent"
-msgstr "Проценти"
+msgstr "Процент"
 
 #: crates/desk-ui/src/chart_pane.rs:333
 msgid "Values as Percentages"
@@ -1007,7 +1007,7 @@ msgstr "Вътре в края"
 #: crates/desk-ui/src/chart_pane.rs:565 crates/desk-ui/src/objects_pane.rs:298
 #: crates/desk-ui/src/table_pane.rs:380
 msgid "Middle"
-msgstr "Среда"
+msgstr "По средата"
 
 #: crates/desk-ui/src/chart_pane.rs:566
 msgid "Inside Base"
@@ -5136,7 +5136,7 @@ msgstr "Само първият ред"
 
 #: crates/desk-ui/src/outline_view.rs:93 crates/desk-ui/src/outline_view.rs:95
 msgid "Show Objects in Miniature"
-msgstr "Обектите в умален вид"
+msgstr "Показване на обектите в умален вид"
 
 #: crates/desk-ui/src/outline_view.rs:102
 msgid "Promote"
@@ -9828,7 +9828,7 @@ msgstr "_Горе"
 
 #: crates/desk-ui/src/window/objects.rs:567
 msgid "_Middle"
-msgstr "_Среда"
+msgstr "По _средата"
 
 #: crates/desk-ui/src/window/objects.rs:568
 msgid "_Bottom"
