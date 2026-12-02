@@ -2307,9 +2307,9 @@ msgstr "बड़े अक्षर"
 
 #: crates/desk-ui/src/effects.rs:342
 #: crates/desk-ui/src/object_styles_pane.rs:44
-#: crates/desk-ui/src/outline_view.rs:144 crates/desk-ui/src/undo_names.rs:223
+#: crates/desk-ui/src/undo_names.rs:223
 msgid "Outline"
-msgstr "रूपरेखा"
+msgstr "बाह्यरेखा"
 
 #: crates/desk-ui/src/effects.rs:343 crates/desk-ui/src/undo_names.rs:192
 msgid "Character Background"
@@ -4859,7 +4859,7 @@ msgstr "मूल"
 
 #: crates/desk-ui/src/object_styles_pane.rs:37
 msgid "Red Outline"
-msgstr "लाल रूपरेखा"
+msgstr "लाल बाह्यरेखा"
 
 #: crates/desk-ui/src/object_styles_pane.rs:39
 msgid "Thick"
@@ -7193,7 +7193,7 @@ msgstr "सेल खाली है"
 
 #: crates/desk-ui/src/table_pane.rs:251 crates/desk-ui/src/undo_names.rs:44
 msgid "Outline Table Title"
-msgstr "तालिका शीर्षक की रूपरेखा"
+msgstr "तालिका शीर्षक की बाह्यरेखा"
 
 #: crates/desk-ui/src/table_pane.rs:252
 #: crates/desk-ui/src/tables/inspector.rs:170
@@ -8737,6 +8737,11 @@ msgstr "स्लाइड जोड़ें"
 #: crates/desk-ui/src/window.rs:629
 msgid "Navigator"
 msgstr "नेविगेटर"
+
+#: crates/desk-ui/src/outline_view.rs:146
+msgctxt "outline view"
+msgid "Outline"
+msgstr "रूपरेखा"
 
 #: crates/desk-ui/src/window.rs:635 crates/desk-ui/src/window/slides.rs:388
 msgctxt "slides"

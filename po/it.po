@@ -2315,7 +2315,7 @@ msgstr "Maiuscole"
 
 #: crates/desk-ui/src/effects.rs:342
 #: crates/desk-ui/src/object_styles_pane.rs:44
-#: crates/desk-ui/src/outline_view.rs:144 crates/desk-ui/src/undo_names.rs:223
+#: crates/desk-ui/src/undo_names.rs:223
 msgid "Outline"
 msgstr "Contorno"
 
@@ -8839,6 +8839,11 @@ msgstr "Aggiungi diapositiva"
 #: crates/desk-ui/src/window.rs:629
 msgid "Navigator"
 msgstr "Navigatore"
+
+#: crates/desk-ui/src/outline_view.rs:146
+msgctxt "outline view"
+msgid "Outline"
+msgstr "Struttura"
 
 #: crates/desk-ui/src/window.rs:635 crates/desk-ui/src/window/slides.rs:388
 msgctxt "slides"
