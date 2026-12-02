@@ -109,7 +109,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 * Fixed: The units of the fields of the Inspector show as their
   symbols, such as pt, % and °, in every language, also where a
   translation does not start with the unit, as in Korean, Hindi, Czech
-  and Hungarian.
+  and Hungarian (#377).
 
 * Added: The plan of phase W5 of Desk Writer, its files: opening Word
   and current Pages documents and LibreOffice ODT in full, exporting
