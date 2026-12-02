@@ -8840,12 +8840,12 @@ msgstr "Navegador"
 #: crates/desk-ui/src/outline_view.rs:146
 msgctxt "outline view"
 msgid "Outline"
-msgstr "Destaques"
+msgstr "Destaque"
 
 #: crates/desk-ui/src/window.rs:635 crates/desk-ui/src/window/slides.rs:388
 msgctxt "slides"
 msgid "Outline"
-msgstr "Destaques"
+msgstr "Destaque"
 
 #: crates/desk-ui/src/window.rs:641
 msgid "Master Slides"

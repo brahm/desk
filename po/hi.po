@@ -4859,7 +4859,7 @@ msgstr "मूल"
 
 #: crates/desk-ui/src/object_styles_pane.rs:37
 msgid "Red Outline"
-msgstr "लाल रूपरेखा"
+msgstr "लाल बाह्यरेखा"
 
 #: crates/desk-ui/src/object_styles_pane.rs:39
 msgid "Thick"
@@ -7193,7 +7193,7 @@ msgstr "सेल खाली है"
 
 #: crates/desk-ui/src/table_pane.rs:251 crates/desk-ui/src/undo_names.rs:44
 msgid "Outline Table Title"
-msgstr "तालिका शीर्षक की रूपरेखा"
+msgstr "तालिका शीर्षक की बाह्यरेखा"
 
 #: crates/desk-ui/src/table_pane.rs:252
 #: crates/desk-ui/src/tables/inspector.rs:170
