@@ -111,6 +111,7 @@ is not on it.
 
 | Code | Language | Interface | Guide |
 |---|---|---|---|
+| `bg` | Bulgarian | yes | yes |
 | `cs` | Czech | yes | yes |
 | `de` | German | yes | yes |
 | `el` | Greek | yes | yes |
