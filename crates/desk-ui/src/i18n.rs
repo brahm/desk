@@ -469,6 +469,26 @@ mod tests {
     }
 
     #[test]
+    fn gnm_09_polish_is_built_in() {
+        let catalog = choose(&["pl_PL.UTF-8", "pl_PL", "pl", "C"]).expect("pl");
+        assert_eq!(catalog.language, "pl");
+        assert_eq!(lookup(Some(catalog), "_Save").unwrap()[0], "Za_pisz");
+        assert_eq!(
+            lookup(Some(catalog), "thousands separator\u{4},").unwrap()[0],
+            "\u{202f}"
+        );
+        // Polish has three forms: 1; 2 to 4, 22 to 24; and 5 to 21, 25 on.
+        let words = lookup(Some(catalog), "{n} word").unwrap();
+        let word = |n| words[catalog.plural.form(n)];
+        assert_eq!(word(1), "{n} słowo");
+        assert_eq!(word(3), "{n} słowa");
+        assert_eq!(word(22), "{n} słowa");
+        assert_eq!(word(5), "{n} słów");
+        assert_eq!(word(12), "{n} słów");
+        assert_eq!(word(21), "{n} słów");
+    }
+
+    #[test]
     fn gnm_09_italian_is_built_in() {
         let catalog = choose(&["it_IT.UTF-8", "it_IT", "it", "C"]).expect("it");
         assert_eq!(catalog.language, "it");
