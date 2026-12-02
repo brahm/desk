@@ -8,6 +8,7 @@
   <name>Desk Writer</name>
   <summary>Write and lay out documents</summary>
   <summary xml:lang="de">Dokumente schreiben und gestalten</summary>
+  <summary xml:lang="el">Γράψτε και μορφοποιήστε έγγραφα</summary>
   <summary xml:lang="es">Escriba y diseñe documentos</summary>
   <summary xml:lang="fa">نوشتن و چیدمان سندها</summary>
   <summary xml:lang="fr">Écrivez et mettez en page des documents</summary>
@@ -38,6 +39,13 @@
       einfachen, fokussierten Apps, die füreinander und für GNOME gemacht
       sind. Es vereint Textverarbeitung und Seitenlayout in einer App,
       speichert OpenDocument-Text und öffnet die Dokumente von Pages ’09.
+    </p>
+    <p xml:lang="el">
+      Το Desk Writer είναι ο επεξεργαστής κειμένου του Desk, μιας σουίτας
+      γραφείου από απλές, εστιασμένες εφαρμογές που φτιάχτηκαν για να
+      δουλεύουν μαζί και με το GNOME. Συνδυάζει την επεξεργασία κειμένου
+      και τη διάταξη σελίδας σε μία εφαρμογή, αποθηκεύει κείμενο
+      OpenDocument και ανοίγει έγγραφα του Pages ’09.
     </p>
     <p xml:lang="es">
       Desk Writer es el procesador de textos de Desk, un paquete ofimático de
@@ -149,6 +157,15 @@
       Tabs, dem Bereich „Format“ daneben und automatischem Speichern mit
       Versionen. Kommentare und Änderungsverfolgung, Vorlagen, Word-Dateien
       und Drucken folgen noch.
+    </p>
+    <p xml:lang="el">
+      Το Desk Writer βρίσκεται σε ανάπτυξη. Το κείμενο, τα στυλ, οι λίστες,
+      οι ενότητες, οι σημειώσεις, οι πίνακες περιεχομένων, οι εικόνες, τα
+      σχήματα, τα πλαίσια κειμένου, τα πολυμέσα, οι πίνακες και τα
+      γραφήματα είναι έτοιμα, σε ένα παράθυρο με τα έγγραφα σε καρτέλες,
+      το πάνελ Μορφή δίπλα και αυτόματη αποθήκευση με εκδόσεις. Τα σχόλια
+      και η παρακολούθηση αλλαγών, τα πρότυπα, τα αρχεία Word και η
+      εκτύπωση θα ακολουθήσουν.
     </p>
     <p xml:lang="es">
       Desk Writer está en desarrollo. El texto, los estilos, las listas, las
@@ -272,6 +289,7 @@
     <screenshot type="default">
       <caption>A report with the Format pane beside it</caption>
       <caption xml:lang="de">Ein Bericht mit dem Bereich „Format“ daneben</caption>
+      <caption xml:lang="el">Μια αναφορά με το πάνελ Μορφή δίπλα</caption>
       <caption xml:lang="es">Un informe con el panel Formato al lado</caption>
       <caption xml:lang="fa">گزارشی با صفحهٔ قالب در کنارش</caption>
       <caption xml:lang="fr">Un rapport avec le panneau Format à côté</caption>
@@ -292,6 +310,7 @@
     <screenshot>
       <caption>The Fonts popover, from the Family row</caption>
       <caption xml:lang="de">Das Menü der Schriften, aus der Zeile „Familie“ geöffnet</caption>
+      <caption xml:lang="el">Το αναδυόμενο μενού Γραμματοσειρές, ανοιγμένο από τη γραμμή Οικογένεια</caption>
       <caption xml:lang="es">El menú emergente de tipos de letra, abierto desde la fila Familia</caption>
       <caption xml:lang="fa">منوی قلم، باز شده از ردیف خانواده</caption>
       <caption xml:lang="fr">Le menu des polices, ouvert depuis la ligne Famille</caption>
@@ -312,6 +331,7 @@
     <screenshot>
       <caption>Find, in the header bar</caption>
       <caption xml:lang="de">Suchen, in der Titelleiste</caption>
+      <caption xml:lang="el">Εύρεση στη γραμμή κεφαλίδας</caption>
       <caption xml:lang="es">Buscar, en la barra de título</caption>
       <caption xml:lang="fa">جست‌وجو، در نوار عنوان</caption>
       <caption xml:lang="fr">Rechercher, dans la barre de titre</caption>
@@ -332,6 +352,7 @@
     <screenshot>
       <caption>The same window in the dark style</caption>
       <caption xml:lang="de">Dasselbe Fenster im dunklen Stil</caption>
+      <caption xml:lang="el">Το ίδιο παράθυρο με το σκούρο στυλ</caption>
       <caption xml:lang="es">La misma ventana en el estilo oscuro</caption>
       <caption xml:lang="fa">همان پنجره در سبک تیره</caption>
       <caption xml:lang="fr">La même fenêtre dans le style sombre</caption>

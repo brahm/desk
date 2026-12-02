@@ -517,6 +517,27 @@ mod tests {
     }
 
     #[test]
+    fn gnm_09_greek_is_built_in() {
+        let catalog = choose(&["el_GR.UTF-8", "el_CY", "el", "C"]).expect("el");
+        assert_eq!(catalog.language, "el");
+        assert_eq!(lookup(Some(catalog), "_Save").unwrap()[0], "Απο_θήκευση");
+        // The changes are named as nouns, so the label reads "Αναίρεση:
+        // επικόλληση".
+        assert_eq!(
+            lookup(Some(catalog), "_Undo {action}").unwrap()[0],
+            "Αναί_ρεση: {action}"
+        );
+        assert_eq!(
+            lookup(Some(catalog), "thousands separator\u{4},").unwrap()[0],
+            "."
+        );
+        let words = lookup(Some(catalog), "{n} word").unwrap();
+        for (n, form) in [(0, "{n} λέξεις"), (1, "{n} λέξη"), (2, "{n} λέξεις")] {
+            assert_eq!(words[catalog.plural.form(n)], form, "{n}");
+        }
+    }
+
+    #[test]
     fn gnm_09_persian_is_built_in() {
         let catalog = choose(&["fa_IR.UTF-8", "fa_IR", "fa", "C"]).expect("fa");
         assert_eq!(catalog.language, "fa");
