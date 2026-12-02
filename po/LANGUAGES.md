@@ -117,6 +117,7 @@ is not on it.
 | `fa` | Persian | yes | yes |
 | `fr` | French | yes | yes |
 | `hi` | Hindi | yes | yes |
+| `hu` | Hungarian | yes | yes |
 | `id` | Indonesian | yes | yes |
 | `it` | Italian | yes | yes |
 | `ko` | Korean | yes | yes |
