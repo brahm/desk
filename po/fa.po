@@ -7193,7 +7193,7 @@ msgstr "خانه خالی است"
 
 #: crates/desk-ui/src/table_pane.rs:251 crates/desk-ui/src/undo_names.rs:44
 msgid "Outline Table Title"
-msgstr "عنوان جدول طرح کلی"
+msgstr "کادر دور عنوان جدول"
 
 #: crates/desk-ui/src/table_pane.rs:252
 #: crates/desk-ui/src/tables/inspector.rs:170

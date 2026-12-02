@@ -7260,7 +7260,7 @@ msgstr "Sel Kosong"
 
 #: crates/desk-ui/src/table_pane.rs:251 crates/desk-ui/src/undo_names.rs:44
 msgid "Outline Table Title"
-msgstr "Judul Tabel Kerangka"
+msgstr "Garis Tepi Judul Tabel"
 
 #: crates/desk-ui/src/table_pane.rs:252
 #: crates/desk-ui/src/tables/inspector.rs:170

@@ -7300,7 +7300,7 @@ msgstr "Celula este goală"
 
 #: crates/desk-ui/src/table_pane.rs:251 crates/desk-ui/src/undo_names.rs:44
 msgid "Outline Table Title"
-msgstr "Titlul tabelului în schiță"
+msgstr "Chenar în jurul titlului tabelului"
 
 #: crates/desk-ui/src/table_pane.rs:252
 #: crates/desk-ui/src/tables/inspector.rs:170
