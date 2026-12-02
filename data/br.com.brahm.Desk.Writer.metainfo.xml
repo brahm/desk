@@ -20,6 +20,7 @@
   <summary xml:lang="pl">Pisz i układaj dokumenty</summary>
   <summary xml:lang="pt">Escreva e pagine documentos</summary>
   <summary xml:lang="pt-BR">Escreva e diagrame documentos</summary>
+  <summary xml:lang="ro">Scrieți și formatați documente</summary>
   <summary xml:lang="ru">Пишите и верстайте документы</summary>
   <summary xml:lang="uk">Пишіть і верстайте документи</summary>
   <developer id="br.com.brahm">
@@ -114,6 +115,13 @@
       com aplicativos simples e focados, desenhados para funcionar juntos e com
       o GNOME. Ele faz processamento de texto e diagramação no mesmo aplicativo,
       salva texto OpenDocument e abre os documentos do Pages ’09.
+    </p>
+    <p xml:lang="ro">
+      Desk Writer este procesorul de text din Desk, o suită de birou de
+      aplicații simple și concentrate, făcute să lucreze împreună și cu
+      GNOME. Reunește procesarea de text și aspectul de pagină într-o
+      singură aplicație, salvează text OpenDocument și deschide documente
+      Pages ’09.
     </p>
     <p xml:lang="ru">
       Desk Writer — текстовый процессор Desk, офисного пакета простых
@@ -237,6 +245,14 @@
       controle de alterações, modelos, arquivos do Word e impressão ainda
       estão por vir.
     </p>
+    <p xml:lang="ro">
+      Desk Writer este în dezvoltare. Textul, stilurile, listele,
+      secțiunile, notele, cuprinsurile, imaginile, formele, casetele de
+      text, media, tabelele și diagramele sunt gata, într-o fereastră cu
+      documentele în file, panoul Format alături și salvare automată cu
+      versiuni. Comentariile și urmărirea modificărilor, șabloanele,
+      fișierele Word și tipărirea vor urma.
+    </p>
     <p xml:lang="ru">
       Desk Writer находится в разработке. Текст, стили, списки, разделы,
       сноски, оглавления, изображения, фигуры, текстовые блоки, медиафайлы,
@@ -268,6 +284,7 @@
       <caption xml:lang="pl">Raport z panelem Format obok</caption>
       <caption xml:lang="pt">Um relatório com o painel Formato ao lado</caption>
       <caption xml:lang="pt-BR">Um relatório com o painel Formatar ao lado</caption>
+      <caption xml:lang="ro">Un raport cu panoul Format alături</caption>
       <caption xml:lang="ru">Отчёт с панелью «Формат» рядом</caption>
       <caption xml:lang="uk">Звіт із панеллю «Формат» поруч</caption>
       <image>https://raw.githubusercontent.com/brahm/desk/main/data/screenshots/writer-window.png</image>
@@ -287,6 +304,7 @@
       <caption xml:lang="pl">Panel Czcionki otwarty z wiersza Rodzina</caption>
       <caption xml:lang="pt">O menu de fontes, aberto a partir da linha Família</caption>
       <caption xml:lang="pt-BR">O popover de Fontes, aberto pela linha Família</caption>
+      <caption xml:lang="ro">Panoul Fonturi, deschis din rândul Familie</caption>
       <caption xml:lang="ru">Меню шрифтов, открытое из строки «Семейство»</caption>
       <caption xml:lang="uk">Панель «Шрифти», відкрита з рядка «Сімейство»</caption>
       <image>https://raw.githubusercontent.com/brahm/desk/main/data/screenshots/writer-fonts.png</image>
@@ -306,6 +324,7 @@
       <caption xml:lang="pl">Znajdź na pasku nagłówka</caption>
       <caption xml:lang="pt">Procurar, na barra de título</caption>
       <caption xml:lang="pt-BR">Buscar, na barra de título</caption>
+      <caption xml:lang="ro">Căutarea în bara de antet</caption>
       <caption xml:lang="ru">Поиск в строке заголовка</caption>
       <caption xml:lang="uk">Пошук на панелі заголовка</caption>
       <image>https://raw.githubusercontent.com/brahm/desk/main/data/screenshots/writer-find.png</image>
@@ -325,6 +344,7 @@
       <caption xml:lang="pl">To samo okno w ciemnym stylu</caption>
       <caption xml:lang="pt">A mesma janela no estilo escuro</caption>
       <caption xml:lang="pt-BR">A mesma janela no estilo escuro</caption>
+      <caption xml:lang="ro">Aceeași fereastră în stilul întunecat</caption>
       <caption xml:lang="ru">То же окно в тёмном стиле</caption>
       <caption xml:lang="uk">Те саме вікно в темному стилі</caption>
       <image>https://raw.githubusercontent.com/brahm/desk/main/data/screenshots/writer-dark.png</image>

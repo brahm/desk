@@ -123,5 +123,6 @@ is not on it.
 | `pa` | Punjabi | yes | yes |
 | `pl` | Polish | yes | yes |
 | `pt` | Portuguese (Portugal) | yes | yes |
+| `ro` | Romanian | yes | yes |
 | `ru` | Russian | yes | yes |
 | `uk` | Ukrainian | yes | yes |
