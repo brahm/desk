@@ -16,6 +16,7 @@
   <summary xml:lang="hu">Dokumentumok írása és formázása</summary>
   <summary xml:lang="id">Tulis dan tata letak dokumen</summary>
   <summary xml:lang="it">Scrivi e impagina documenti</summary>
+  <summary xml:lang="kk">Құжаттарды жазу және беттеу</summary>
   <summary xml:lang="ko">문서 작성 및 레이아웃</summary>
   <summary xml:lang="nl">Documenten schrijven en opmaken</summary>
   <summary xml:lang="pa">ਦਸਤਾਵੇਜ਼ ਲਿਖੋ ਅਤੇ ਉਹਨਾਂ ਦਾ ਲੇਆਉਟ ਬਣਾਓ</summary>
@@ -93,6 +94,13 @@
       app semplici e mirate, pensate per funzionare insieme e con GNOME. Unisce
       elaborazione di testi e impaginazione in un'unica app, salva testo
       OpenDocument e apre i documenti di Pages ’09.
+    </p>
+    <p xml:lang="kk">
+      Desk Writer — Desk мәтін өңдегіші. Desk — бір-бірімен және GNOME-мен
+      бірге жұмыс істеуге жасалған қарапайым, мақсатты қолданбалардан
+      тұратын кеңсе жиынтығы. Desk Writer мәтін өңдеу мен бет макетін бір
+      қолданбада атқарады, OpenDocument мәтінін сақтайды және Pages ’09
+      құжаттарын ашады.
     </p>
     <p xml:lang="ko">
       Desk Writer는 GNOME과 함께, 그리고 GNOME 위에서 서로 어울려
@@ -233,6 +241,14 @@
       Commenti e rilevamento delle modifiche, modelli, file Word e stampa
       arriveranno più avanti.
     </p>
+    <p xml:lang="kk">
+      Desk Writer әзірленіп жатыр. Мәтін, стильдер, тізімдер, бөлімдер,
+      ескертпелер, мазмұндар, суреттер, пішіндер, мәтін өрістері, медиа,
+      кестелер мен диаграммалар дайын: құжаттар қасында Пішім панелі бар
+      беттерде ашылатын бір терезеде, нұсқалары бар автосақтаумен.
+      Түсіндірмелер мен өзгерістерді бақылау, үлгілер, Word файлдары және
+      басып шығару кейінірек келеді.
+    </p>
     <p xml:lang="ko">
       Desk Writer는 개발 중입니다. 텍스트, 스타일, 목록, 구역, 주석,
       목차, 그림, 도형, 텍스트 상자, 미디어, 표, 차트가 완성되었고, 문서를
@@ -314,6 +330,7 @@
       <caption xml:lang="hu">Egy jelentés a Formátum panellel mellette</caption>
       <caption xml:lang="id">Laporan dengan panel Format di sampingnya</caption>
       <caption xml:lang="it">Una relazione con il pannello Formato accanto</caption>
+      <caption xml:lang="kk">Қасында Пішім панелі бар есеп</caption>
       <caption xml:lang="ko">옆에 서식 패널이 있는 보고서</caption>
       <caption xml:lang="nl">Een verslag met het paneel Opmaak ernaast</caption>
       <caption xml:lang="pa">ਨਾਲ ਫ਼ਾਰਮੈਟ ਪੈਨ ਵਾਲੀ ਇੱਕ ਰਿਪੋਰਟ</caption>
@@ -336,6 +353,7 @@
       <caption xml:lang="hu">A Betűkészletek felugró menü, a Család sorból megnyitva</caption>
       <caption xml:lang="id">Menu fon, dibuka dari baris Keluarga</caption>
       <caption xml:lang="it">Il riquadro Caratteri, aperto dalla riga Famiglia</caption>
+      <caption xml:lang="kk">Отбасы жолынан ашылған Қаріптер қалқымалы мәзірі</caption>
       <caption xml:lang="ko">글꼴 패밀리 행에서 연 글꼴 메뉴</caption>
       <caption xml:lang="nl">Het paneel Lettertypen, geopend vanuit de rij Familie</caption>
       <caption xml:lang="pa">ਫ਼ੌਂਟ ਪੈਨ, ਪਰਿਵਾਰ ਵਾਲੀ ਕਤਾਰ ਤੋਂ ਖੋਲ੍ਹਿਆ</caption>
@@ -358,6 +376,7 @@
       <caption xml:lang="hu">Keresés a fejlécsávban</caption>
       <caption xml:lang="id">Cari, di bilah judul</caption>
       <caption xml:lang="it">Trova, nella barra dell'intestazione</caption>
+      <caption xml:lang="kk">Тақырып жолағындағы табу</caption>
       <caption xml:lang="ko">제목 표시줄의 검색</caption>
       <caption xml:lang="nl">Zoeken in de kopbalk</caption>
       <caption xml:lang="pa">ਹੈਡਰ ਪੱਟੀ ਵਿੱਚ ਖੋਜ</caption>
@@ -380,6 +399,7 @@
       <caption xml:lang="hu">Ugyanez az ablak sötét stílusban</caption>
       <caption xml:lang="id">Jendela yang sama dalam gaya gelap</caption>
       <caption xml:lang="it">La stessa finestra nello stile scuro</caption>
+      <caption xml:lang="kk">Қараңғы стильдегі сол терезе</caption>
       <caption xml:lang="ko">어두운 스타일의 같은 창</caption>
       <caption xml:lang="nl">Hetzelfde venster in de donkere stijl</caption>
       <caption xml:lang="pa">ਉਹੀ ਵਿੰਡੋ ਗੂੜ੍ਹੀ ਸ਼ੈਲੀ ਵਿੱਚ</caption>
