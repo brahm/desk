@@ -146,7 +146,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
   apart from where a movie stops; the end of a movie no longer reads
   as a command in nine languages (#394).
 * Fixed: When the preview of a recording plays to its end, its button
-  offers Preview again, and one click plays it again (#NNN).
+  offers Preview again, and one click plays it again (#395).
 * Fixed: The units of the fields of the Inspector show as their
   symbols, such as pt, % and °, in every language, also where a
   translation does not start with the unit, as in Korean, Hindi, Czech
