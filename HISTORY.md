@@ -144,7 +144,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
   page, as Lithuanian, Latvian and Russian name them, and the button
   that stops the preview of a recording apart from where a movie
   stops; the end of a movie no longer reads as a command in nine
-  languages (#NNN).
+  languages (#394).
 * Fixed: The units of the fields of the Inspector show as their
   symbols, such as pt, % and °, in every language, also where a
   translation does not start with the unit, as in Korean, Hindi, Czech
