@@ -4236,7 +4236,7 @@ msgstr "Vratiti nespremljene promjene?"
 msgid ""
 "{app} closed unexpectedly. The changes to this document were kept: {names}."
 msgstr ""
-"{app} se neočekivano zatvorio. Promjene su sačuvane: {names}."
+"{app} se neočekivano zatvorio. Promjene ovog dokumenta su sačuvane: {names}."
 
 #: crates/desk-ui/src/lib.rs:976
 msgid ""

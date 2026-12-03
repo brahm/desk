@@ -4237,7 +4237,7 @@ msgstr "Аднавіць незахаваныя змены?"
 msgid ""
 "{app} closed unexpectedly. The changes to this document were kept: {names}."
 msgstr ""
-"{app} нечакана закрылася. Змены захаваны: {names}."
+"{app} нечакана закрылася. Змены гэтага дакумента захаваны: {names}."
 
 #: crates/desk-ui/src/lib.rs:976
 msgid ""

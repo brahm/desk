@@ -116,7 +116,7 @@ use desk_text::{FontChoice, FontMatch, TextSystem};
 use gtk::gio;
 
 pub use desk_model::{Document, Fragment, Object};
-use i18n::{tr, trn};
+use i18n::tr;
 pub use view::DocumentView;
 use window::DocumentWindow;
 

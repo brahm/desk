@@ -4237,7 +4237,7 @@ msgstr "Восстановить несохранённые изменения?"
 msgid ""
 "{app} closed unexpectedly. The changes to this document were kept: {names}."
 msgstr ""
-"{app} неожиданно завершилось. Изменения сохранены: {names}."
+"{app} неожиданно завершилось. Изменения этого документа сохранены: {names}."
 
 #: crates/desk-ui/src/lib.rs:976
 msgid ""

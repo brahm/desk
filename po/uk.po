@@ -4237,7 +4237,7 @@ msgstr "Відновити незбережені зміни?"
 msgid ""
 "{app} closed unexpectedly. The changes to this document were kept: {names}."
 msgstr ""
-"{app} неочікувано закрився. Зміни збережено: {names}."
+"{app} неочікувано закрився. Зміни цього документа збережено: {names}."
 
 #: crates/desk-ui/src/lib.rs:976
 msgid ""
