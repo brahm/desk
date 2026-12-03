@@ -4222,17 +4222,17 @@ msgstr "Uten navn"
 msgid "Recover Unsaved Changes?"
 msgstr "Gjenopprette ulagrede endringer?"
 
-#: crates/desk-ui/src/lib.rs:971
+#: crates/desk-ui/src/lib.rs:974
 msgid ""
 "{app} closed unexpectedly. The changes to this document were kept: {names}."
-msgid_plural ""
+msgstr ""
+"{app} ble avsluttet uventet. Endringene i dette dokumentet ble tatt vare på: {names}."
+
+#: crates/desk-ui/src/lib.rs:976
+msgid ""
 "{app} closed unexpectedly. The changes to these documents were kept: {names}."
-msgstr[0] ""
-"{app} ble avsluttet uventet. Endringene i dette dokumentet ble tatt vare på: "
-"{names}."
-msgstr[1] ""
-"{app} ble avsluttet uventet. Endringene i disse dokumentene ble tatt vare "
-"på: {names}."
+msgstr ""
+"{app} ble avsluttet uventet. Endringene i disse dokumentene ble tatt vare på: {names}."
 
 #: crates/desk-ui/src/lib.rs:979 crates/desk-ui/src/window.rs:3797
 #: crates/desk-ui/src/window.rs:3844

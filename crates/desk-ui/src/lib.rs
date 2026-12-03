@@ -116,7 +116,7 @@ use desk_text::{FontChoice, FontMatch, TextSystem};
 use gtk::gio;
 
 pub use desk_model::{Document, Fragment, Object};
-use i18n::{tr, trn};
+use i18n::tr;
 pub use view::DocumentView;
 use window::DocumentWindow;
 
@@ -967,11 +967,14 @@ fn offer_recovery(
     let dialog = adw::AlertDialog::new(
         Some(&tr("Recover Unsaved Changes?")),
         Some(
-            &trn(
-                "{app} closed unexpectedly. The changes to this document were kept: {names}.",
-                "{app} closed unexpectedly. The changes to these documents were kept: {names}.",
-                drafts.len() as u64,
-            )
+            // The message shows no count, so it says one or many rather
+            // than taking the plural form of the count, which in
+            // Slovenian or Russian is the singular for 101 or 21.
+            &if drafts.len() == 1 {
+                tr("{app} closed unexpectedly. The changes to this document were kept: {names}.")
+            } else {
+                tr("{app} closed unexpectedly. The changes to these documents were kept: {names}.")
+            }
             .replace("{app}", info.name)
             .replace("{names}", &names.join(", ")),
         ),

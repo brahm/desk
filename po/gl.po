@@ -4223,17 +4223,17 @@ msgstr "Sen título"
 msgid "Recover Unsaved Changes?"
 msgstr "Recuperar os cambios sen gardar?"
 
-#: crates/desk-ui/src/lib.rs:971
+#: crates/desk-ui/src/lib.rs:974
 msgid ""
 "{app} closed unexpectedly. The changes to this document were kept: {names}."
-msgid_plural ""
+msgstr ""
+"{app} pechouse de forma inesperada. Conserváronse os cambios deste documento: {names}."
+
+#: crates/desk-ui/src/lib.rs:976
+msgid ""
 "{app} closed unexpectedly. The changes to these documents were kept: {names}."
-msgstr[0] ""
-"{app} pechouse de forma inesperada. Conserváronse os cambios deste "
-"documento: {names}."
-msgstr[1] ""
-"{app} pechouse de forma inesperada. Conserváronse os cambios destes "
-"documentos: {names}."
+msgstr ""
+"{app} pechouse de forma inesperada. Conserváronse os cambios destes documentos: {names}."
 
 #: crates/desk-ui/src/lib.rs:979 crates/desk-ui/src/window.rs:3797
 #: crates/desk-ui/src/window.rs:3844

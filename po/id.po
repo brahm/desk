@@ -4211,14 +4211,17 @@ msgstr "Tanpa Judul"
 msgid "Recover Unsaved Changes?"
 msgstr "Pulihkan Perubahan yang Belum Disimpan?"
 
-#: crates/desk-ui/src/lib.rs:971
+#: crates/desk-ui/src/lib.rs:974
 msgid ""
 "{app} closed unexpectedly. The changes to this document were kept: {names}."
-msgid_plural ""
+msgstr ""
+"{app} tertutup secara tak terduga. Perubahan pada dokumen ini disimpan: {names}."
+
+#: crates/desk-ui/src/lib.rs:976
+msgid ""
 "{app} closed unexpectedly. The changes to these documents were kept: {names}."
-msgstr[0] ""
-"{app} tertutup secara tak terduga. Perubahan pada dokumen ini disimpan: "
-"{names}."
+msgstr ""
+"{app} tertutup secara tak terduga. Perubahan pada dokumen-dokumen ini disimpan: {names}."
 
 #: crates/desk-ui/src/lib.rs:979 crates/desk-ui/src/window.rs:3797
 #: crates/desk-ui/src/window.rs:3844

@@ -4231,16 +4231,16 @@ msgstr "Bez názvu"
 msgid "Recover Unsaved Changes?"
 msgstr "Obnovit neuložené změny?"
 
-#: crates/desk-ui/src/lib.rs:971
+#: crates/desk-ui/src/lib.rs:974
 msgid ""
 "{app} closed unexpectedly. The changes to this document were kept: {names}."
-msgid_plural ""
-"{app} closed unexpectedly. The changes to these documents were kept: {names}."
-msgstr[0] ""
+msgstr ""
 "{app} se neočekávaně ukončil. Změny tohoto dokumentu byly zachovány: {names}."
-msgstr[1] ""
-"{app} se neočekávaně ukončil. Změny těchto dokumentů byly zachovány: {names}."
-msgstr[2] ""
+
+#: crates/desk-ui/src/lib.rs:976
+msgid ""
+"{app} closed unexpectedly. The changes to these documents were kept: {names}."
+msgstr ""
 "{app} se neočekávaně ukončil. Změny těchto dokumentů byly zachovány: {names}."
 
 #: crates/desk-ui/src/lib.rs:979 crates/desk-ui/src/window.rs:3797

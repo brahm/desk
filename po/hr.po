@@ -4232,15 +4232,16 @@ msgstr "Bez naslova"
 msgid "Recover Unsaved Changes?"
 msgstr "Vratiti nespremljene promjene?"
 
-#: crates/desk-ui/src/lib.rs:971
+#: crates/desk-ui/src/lib.rs:974
 msgid ""
 "{app} closed unexpectedly. The changes to this document were kept: {names}."
-msgid_plural ""
+msgstr ""
+"{app} se neočekivano zatvorio. Promjene ovog dokumenta su sačuvane: {names}."
+
+#: crates/desk-ui/src/lib.rs:976
+msgid ""
 "{app} closed unexpectedly. The changes to these documents were kept: {names}."
-msgstr[0] "{app} se neočekivano zatvorio. Promjene su sačuvane: {names}."
-msgstr[1] ""
-"{app} se neočekivano zatvorio. Promjene ovih dokumenata su sačuvane: {names}."
-msgstr[2] ""
+msgstr ""
 "{app} se neočekivano zatvorio. Promjene ovih dokumenata su sačuvane: {names}."
 
 #: crates/desk-ui/src/lib.rs:979 crates/desk-ui/src/window.rs:3797

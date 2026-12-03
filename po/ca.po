@@ -4229,17 +4229,17 @@ msgstr "Sense títol"
 msgid "Recover Unsaved Changes?"
 msgstr "Voleu recuperar els canvis no desats?"
 
-#: crates/desk-ui/src/lib.rs:971
+#: crates/desk-ui/src/lib.rs:974
 msgid ""
 "{app} closed unexpectedly. The changes to this document were kept: {names}."
-msgid_plural ""
+msgstr ""
+"{app} s’ha tancat de manera inesperada. S’han conservat els canvis d’aquest document: {names}."
+
+#: crates/desk-ui/src/lib.rs:976
+msgid ""
 "{app} closed unexpectedly. The changes to these documents were kept: {names}."
-msgstr[0] ""
-"{app} s’ha tancat de manera inesperada. S’han conservat els canvis d’aquest "
-"document: {names}."
-msgstr[1] ""
-"{app} s’ha tancat de manera inesperada. S’han conservat els canvis d’aquests "
-"documents: {names}."
+msgstr ""
+"{app} s’ha tancat de manera inesperada. S’han conservat els canvis d’aquests documents: {names}."
 
 #: crates/desk-ui/src/lib.rs:979 crates/desk-ui/src/window.rs:3797
 #: crates/desk-ui/src/window.rs:3844

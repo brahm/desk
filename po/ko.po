@@ -4183,10 +4183,17 @@ msgstr "제목 없음"
 msgid "Recover Unsaved Changes?"
 msgstr "저장하지 않은 변경 사항을 복구할까요?"
 
-#: crates/desk-ui/src/lib.rs:971
-msgid "{app} closed unexpectedly. The changes to this document were kept: {names}."
-msgid_plural "{app} closed unexpectedly. The changes to these documents were kept: {names}."
-msgstr[0] "{app}이(가) 예기치 않게 종료되었습니다. 다음 문서의 변경 사항이 보존되었습니다: {names}."
+#: crates/desk-ui/src/lib.rs:974
+msgid ""
+"{app} closed unexpectedly. The changes to this document were kept: {names}."
+msgstr ""
+"{app}이(가) 예기치 않게 종료되었습니다. 다음 문서의 변경 사항이 보존되었습니다: {names}."
+
+#: crates/desk-ui/src/lib.rs:976
+msgid ""
+"{app} closed unexpectedly. The changes to these documents were kept: {names}."
+msgstr ""
+"{app}이(가) 예기치 않게 종료되었습니다. 다음 문서의 변경 사항이 보존되었습니다: {names}."
 
 #: crates/desk-ui/src/lib.rs:979 crates/desk-ui/src/window.rs:3797
 #: crates/desk-ui/src/window.rs:3844

@@ -4193,11 +4193,17 @@ msgstr "शीर्षकहीन"
 msgid "Recover Unsaved Changes?"
 msgstr "बिना सहेजे परिवर्तन पुनर्प्राप्त करें?"
 
-#: crates/desk-ui/src/lib.rs:971
-msgid "{app} closed unexpectedly. The changes to this document were kept: {names}."
-msgid_plural "{app} closed unexpectedly. The changes to these documents were kept: {names}."
-msgstr[0] "{app} अनपेक्षित रूप से बंद हो गया। इस दस्तावेज़ के परिवर्तन रखे गए: {names}।"
-msgstr[1] "{app} अनपेक्षित रूप से बंद हो गया। इन दस्तावेज़ों के परिवर्तन रखे गए: {names}।"
+#: crates/desk-ui/src/lib.rs:974
+msgid ""
+"{app} closed unexpectedly. The changes to this document were kept: {names}."
+msgstr ""
+"{app} अनपेक्षित रूप से बंद हो गया। इस दस्तावेज़ के परिवर्तन रखे गए: {names}।"
+
+#: crates/desk-ui/src/lib.rs:976
+msgid ""
+"{app} closed unexpectedly. The changes to these documents were kept: {names}."
+msgstr ""
+"{app} अनपेक्षित रूप से बंद हो गया। इन दस्तावेज़ों के परिवर्तन रखे गए: {names}।"
 
 #: crates/desk-ui/src/lib.rs:979 crates/desk-ui/src/window.rs:3797
 #: crates/desk-ui/src/window.rs:3844
