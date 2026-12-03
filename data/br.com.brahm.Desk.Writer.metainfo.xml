@@ -27,6 +27,7 @@
   <summary xml:lang="it">Scrivi e impagina documenti</summary>
   <summary xml:lang="kk">Құжаттарды жазу және беттеу</summary>
   <summary xml:lang="ko">문서 작성 및 레이아웃</summary>
+  <summary xml:lang="lt">Rašykite ir formatuokite dokumentus</summary>
   <summary xml:lang="nl">Documenten schrijven en opmaken</summary>
   <summary xml:lang="pa">ਦਸਤਾਵੇਜ਼ ਲਿਖੋ ਅਤੇ ਉਹਨਾਂ ਦਾ ਲੇਆਉਟ ਬਣਾਓ</summary>
   <summary xml:lang="pl">Pisz i układaj dokumenty</summary>
@@ -182,6 +183,12 @@
       Desk의 워드 프로세서입니다. Desk Writer는 워드 프로세싱과 페이지
       레이아웃을 한 애플리케이션에서 하고, OpenDocument 텍스트를 저장하며,
       Pages ’09 문서를 엽니다.
+    </p>
+    <p xml:lang="lt">
+      Desk Writer yra Desk tekstų rengyklė. Desk – tai paprastų ir
+      sutelktų biuro programų rinkinys, sukurtas veikti kartu ir su GNOME.
+      Vienoje programoje ji sujungia teksto rengimą ir puslapių maketavimą,
+      įrašo OpenDocument tekstą ir atveria Pages ’09 dokumentus.
     </p>
     <p xml:lang="nl">
       Desk Writer is de tekstverwerker van Desk, een kantoorpakket van
@@ -426,6 +433,13 @@
       갖추었습니다. 메모와 변경 내용 추적, 서식 파일, Word 파일, 인쇄는
       앞으로 나옵니다.
     </p>
+    <p xml:lang="lt">
+      Desk Writer dar kuriama. Tekstas, stiliai, sąrašai, sekcijos,
+      išnašos, turiniai, paveikslėliai, formos, teksto laukai, medija,
+      lentelės ir diagramos jau veikia lange su dokumentais kortelėse,
+      inspektoriumi šone ir automatiniu įrašymu su versijomis. Komentarai
+      ir keitimų sekimas, šablonai, Word failai ir spausdinimas bus vėliau.
+    </p>
     <p xml:lang="nl">
       Desk Writer is in ontwikkeling. Tekst, stijlen, lijsten, secties,
       notities, inhoudsopgaven, afbeeldingen, vormen, tekstvakken, media,
@@ -540,6 +554,7 @@
       <caption xml:lang="it">Una relazione con il pannello Formato accanto</caption>
       <caption xml:lang="kk">Қасында Пішім панелі бар есеп</caption>
       <caption xml:lang="ko">옆에 서식 패널이 있는 보고서</caption>
+      <caption xml:lang="lt">Ataskaita su inspektoriumi šone</caption>
       <caption xml:lang="nl">Een verslag met het paneel Opmaak ernaast</caption>
       <caption xml:lang="pa">ਨਾਲ ਫ਼ਾਰਮੈਟ ਪੈਨ ਵਾਲੀ ਇੱਕ ਰਿਪੋਰਟ</caption>
       <caption xml:lang="pl">Raport z panelem Format obok</caption>
@@ -576,6 +591,7 @@
       <caption xml:lang="it">Il riquadro Caratteri, aperto dalla riga Famiglia</caption>
       <caption xml:lang="kk">Отбасы жолынан ашылған Қаріптер қалқымалы мәзірі</caption>
       <caption xml:lang="ko">글꼴 패밀리 행에서 연 글꼴 메뉴</caption>
+      <caption xml:lang="lt">Šriftų meniu, atvertas iš eilutės Šeima</caption>
       <caption xml:lang="nl">Het paneel Lettertypen, geopend vanuit de rij Familie</caption>
       <caption xml:lang="pa">ਫ਼ੌਂਟ ਪੈਨ, ਪਰਿਵਾਰ ਵਾਲੀ ਕਤਾਰ ਤੋਂ ਖੋਲ੍ਹਿਆ</caption>
       <caption xml:lang="pl">Panel Czcionki otwarty z wiersza Rodzina</caption>
@@ -612,6 +628,7 @@
       <caption xml:lang="it">Trova, nella barra dell'intestazione</caption>
       <caption xml:lang="kk">Тақырып жолағындағы табу</caption>
       <caption xml:lang="ko">제목 표시줄의 검색</caption>
+      <caption xml:lang="lt">Paieška antraštės juostoje</caption>
       <caption xml:lang="nl">Zoeken in de kopbalk</caption>
       <caption xml:lang="pa">ਹੈਡਰ ਪੱਟੀ ਵਿੱਚ ਖੋਜ</caption>
       <caption xml:lang="pl">Znajdź na pasku nagłówka</caption>
@@ -648,6 +665,7 @@
       <caption xml:lang="it">La stessa finestra nello stile scuro</caption>
       <caption xml:lang="kk">Қараңғы стильдегі сол терезе</caption>
       <caption xml:lang="ko">어두운 스타일의 같은 창</caption>
+      <caption xml:lang="lt">Tas pats langas tamsiuoju stiliumi</caption>
       <caption xml:lang="nl">Hetzelfde venster in de donkere stijl</caption>
       <caption xml:lang="pa">ਉਹੀ ਵਿੰਡੋ ਗੂੜ੍ਹੀ ਸ਼ੈਲੀ ਵਿੱਚ</caption>
       <caption xml:lang="pl">To samo okno w ciemnym stylu</caption>

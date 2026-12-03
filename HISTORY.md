@@ -122,6 +122,8 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
   translated by Claude for native speakers to review (#384).
 * Added: Desk Writer in Croatian, its interface and its guide,
   translated by Claude for native speakers to review (#385).
+* Added: Desk Writer in Lithuanian, its interface and its guide,
+  translated by Claude for native speakers to review.
 * Fixed: The units of the fields of the Inspector show as their
   symbols, such as pt, % and °, in every language, also where a
   translation does not start with the unit, as in Korean, Hindi, Czech
