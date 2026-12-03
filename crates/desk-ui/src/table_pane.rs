@@ -580,7 +580,7 @@ impl TableGroups {
                     let _ = t.delete_rows(n, t.rows() - n);
                 }
             }),
-            (&self.cols, "Columns", |this, t| {
+            (&self.cols, crate::undo_names::TABLE_COLUMNS, |this, t| {
                 let n = this.cols.value() as u32;
                 if n > t.cols() {
                     let _ = t.insert_cols(t.cols(), n - t.cols());
