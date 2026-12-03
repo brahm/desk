@@ -949,6 +949,38 @@ mod tests {
     }
 
     #[test]
+    fn gnm_09_croatian_is_built_in() {
+        let catalog = choose(&["hr_HR.UTF-8", "hr_HR", "hr", "C"]).expect("hr");
+        assert_eq!(catalog.language, "hr");
+        assert_eq!(lookup(Some(catalog), "_Save").unwrap()[0], "_Spremi");
+        assert_eq!(
+            lookup(Some(catalog), "_Undo {action}").unwrap()[0],
+            "Poniš_ti: {action}"
+        );
+        // A full stop between thousands.
+        assert_eq!(
+            lookup(Some(catalog), "thousands separator\u{4},").unwrap()[0],
+            "."
+        );
+        // Three forms: 1 and 21 znak, 2 to 4 znaka, 0, 5 and 11 znakova.
+        let characters = lookup(Some(catalog), "{n} character").unwrap();
+        for (n, text) in [
+            (1, "{n} znak"),
+            (21, "{n} znak"),
+            (2, "{n} znaka"),
+            (4, "{n} znaka"),
+            (0, "{n} znakova"),
+            (5, "{n} znakova"),
+            (11, "{n} znakova"),
+        ] {
+            assert_eq!(characters[catalog.plural.form(n)], text, "{n}");
+        }
+        // Pages and the sheets of Tables have words of their own.
+        assert_eq!(lookup(Some(catalog), "Page").unwrap()[0], "Stranica");
+        assert_eq!(lookup(Some(catalog), "Sheet").unwrap()[0], "List");
+    }
+
+    #[test]
     fn gnm_09_persian_is_built_in() {
         let catalog = choose(&["fa_IR.UTF-8", "fa_IR", "fa", "C"]).expect("fa");
         assert_eq!(catalog.language, "fa");

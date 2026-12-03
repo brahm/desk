@@ -21,6 +21,7 @@
   <summary xml:lang="gl">Escriba e deseñe documentos</summary>
   <summary xml:lang="he">כתיבה ועימוד של מסמכים</summary>
   <summary xml:lang="hi">दस्तावेज़ लिखें और उनका लेआउट बनाएँ</summary>
+  <summary xml:lang="hr">Pišite i oblikujte dokumente</summary>
   <summary xml:lang="hu">Dokumentumok írása és formázása</summary>
   <summary xml:lang="id">Tulis dan tata letak dokumen</summary>
   <summary xml:lang="it">Scrivi e impagina documenti</summary>
@@ -140,6 +141,13 @@
       काम करने के लिए बनाया गया है। Desk Writer शब्द संसाधन और पृष्ठ
       लेआउट को एक ही अनुप्रयोग में करता है, OpenDocument टेक्स्ट सहेजता
       है, और Pages ’09 दस्तावेज़ खोलता है।
+    </p>
+    <p xml:lang="hr">
+      Desk Writer je program za obradu teksta paketa Desk, skupa
+      jednostavnih i usredotočenih uredskih aplikacija izrađenih da rade
+      zajedno i s GNOME-om. U jednoj aplikaciji spaja obradu teksta i
+      raspored stranice, sprema OpenDocument tekst i otvara dokumente
+      Pagesa ’09.
     </p>
     <p xml:lang="hu">
       A Desk Writer a Desk szövegszerkesztője. A Desk egyszerű, célzott
@@ -371,6 +379,13 @@
       और परिवर्तन ट्रैकिंग, टेम्पलेट, Word फ़ाइलें और प्रिंटिंग अभी आने
       वाले हैं।
     </p>
+    <p xml:lang="hr">
+      Desk Writer je u razvoju. Tekst, stilovi, popisi, odjeljci,
+      bilješke, sadržaji, slike, oblici, tekstna polja, mediji, tablice i
+      grafikoni su gotovi, u prozoru s dokumentima u karticama, Inspektorom
+      sa strane te automatskim spremanjem s inačicama. Komentari i praćenje
+      promjena, predlošci, Word datoteke i ispis dolaze kasnije.
+    </p>
     <p xml:lang="hu">
       A Desk Writer fejlesztés alatt áll. A szöveg, a stílusok, a listák,
       a szakaszok, a jegyzetek, a tartalomjegyzékek, a képek, az
@@ -519,6 +534,7 @@
       <caption xml:lang="gl">Un informe co panel Formato ao lado</caption>
       <caption xml:lang="he">דוח עם חלונית הפורמט לצידו</caption>
       <caption xml:lang="hi">बगल में प्रारूप फलक के साथ एक रिपोर्ट</caption>
+      <caption xml:lang="hr">Izvještaj s Inspektorom sa strane</caption>
       <caption xml:lang="hu">Egy jelentés a Formátum panellel mellette</caption>
       <caption xml:lang="id">Laporan dengan panel Format di sampingnya</caption>
       <caption xml:lang="it">Una relazione con il pannello Formato accanto</caption>
@@ -554,6 +570,7 @@
       <caption xml:lang="gl">O menú dos tipos de letra, aberto desde a fila Familia</caption>
       <caption xml:lang="he">תפריט הגופנים, שנפתח משורת המשפחה</caption>
       <caption xml:lang="hi">फ़ॉन्ट मेनू, परिवार पंक्ति से खोला गया</caption>
+      <caption xml:lang="hr">Izbornik fontova, otvoren iz retka Obitelj</caption>
       <caption xml:lang="hu">A Betűkészletek felugró menü, a Család sorból megnyitva</caption>
       <caption xml:lang="id">Menu fon, dibuka dari baris Keluarga</caption>
       <caption xml:lang="it">Il riquadro Caratteri, aperto dalla riga Famiglia</caption>
@@ -589,6 +606,7 @@
       <caption xml:lang="gl">Buscar, na barra de cabeceira</caption>
       <caption xml:lang="he">חיפוש, בסרגל הכותרת</caption>
       <caption xml:lang="hi">खोज, शीर्षक पट्टी में</caption>
+      <caption xml:lang="hr">Traženje, na traci zaglavlja</caption>
       <caption xml:lang="hu">Keresés a fejlécsávban</caption>
       <caption xml:lang="id">Cari, di bilah judul</caption>
       <caption xml:lang="it">Trova, nella barra dell'intestazione</caption>
@@ -624,6 +642,7 @@
       <caption xml:lang="gl">A mesma xanela no estilo escuro</caption>
       <caption xml:lang="he">אותו חלון בסגנון הכהה</caption>
       <caption xml:lang="hi">वही विंडो गहरी शैली में</caption>
+      <caption xml:lang="hr">Isti prozor u tamnom stilu</caption>
       <caption xml:lang="hu">Ugyanez az ablak sötét stílusban</caption>
       <caption xml:lang="id">Jendela yang sama dalam gaya gelap</caption>
       <caption xml:lang="it">La stessa finestra nello stile scuro</caption>
