@@ -134,6 +134,7 @@ is not on it.
 | `ko` | Korean | yes | yes |
 | `lt` | Lithuanian | yes | yes |
 | `lv` | Latvian | yes | yes |
+| `nb` | Norwegian Bokmål | yes | yes |
 | `nl` | Dutch | yes | yes |
 | `pa` | Punjabi | yes | yes |
 | `pl` | Polish | yes | yes |
