@@ -394,12 +394,16 @@ fn character_properties(m: Message<'_>, out: &mut Vec<(String, Value)>) {
 /// The paragraph properties of a style.
 fn paragraph_properties(m: Message<'_>, out: &mut Vec<(String, Value)>) {
     let float = |n| m.float(n).map(f64::from);
-    // Left, right, centre, justified; natural (4) is left.
+    // Left, right, centre, justified; natural (4) is left, and is the
+    // start of the line, on the right from right to left (W071).
     number(
         out,
         "alignment",
         m.uint(1).map(|a| if a > 3 { 0.0 } else { a as f64 }),
     );
+    if m.uint(1) == Some(4) {
+        out.push(("alignmentNatural".into(), Value::Number(1.0)));
+    }
     if let Some(c) = m.message(6).and_then(color) {
         out.push(("paragraphFill".into(), Value::Color(c)));
     }
@@ -691,7 +695,7 @@ impl Reader<'_> {
         // (24: 1 from right to left), as Pages 15.4 saves them (B-097).
         let rubies = table(text, 18);
         let directions = table(text, 24);
-        let mut ruby: Option<String> = None;
+        let mut ruby: Option<std::sync::Arc<str>> = None;
         let mut rtl = false;
         let comments = table(text, 23);
         // The page masters of the body: where each section starts, with
@@ -743,7 +747,7 @@ impl Reader<'_> {
                     .and_then(|id| archive.get_of(id, kind::RUBY))
                     .and_then(|r| r.string(2))
                     .filter(|r| !r.is_empty())
-                    .map(str::to_owned);
+                    .map(std::sync::Arc::from);
             }
             if let Some((_, e)) = starting(&characters, &mut next[2], here).last() {
                 attrs.style = e.reference(2).map(style_ident);
@@ -790,7 +794,6 @@ impl Reader<'_> {
                 paragraph.runs.push(Run {
                     style: attrs.style.clone(),
                     link: attrs.link.clone(),
-                    ruby: ruby.clone(),
                     field: Some(field),
                     text: FIELD.to_string(),
                     ..Run::default()
@@ -858,6 +861,10 @@ impl Reader<'_> {
         {
             paragraph.section = Some(section);
         }
+        if let Some((_, e)) = starting(&directions, &mut next[11], at).last() {
+            rtl = e.uint(2) == Some(1);
+        }
+        paragraph.right_to_left = rtl;
         if !paragraph.runs.is_empty() || paragraphs.is_empty() || paragraph.section.is_some() {
             self.in_list(&mut paragraph, list);
             paragraphs.push(paragraph);

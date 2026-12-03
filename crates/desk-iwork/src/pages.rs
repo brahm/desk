@@ -194,8 +194,8 @@ pub struct Run {
     /// comment on it is the [`Annotation`] with that target (W149).
     pub comment: Option<String>,
     /// The reading over the run, its phonetic guide (W071): kept only by
-    /// the current Pages.
-    pub ruby: Option<String>,
+    /// the current Pages. Shared, as the runs it is over hold it once.
+    pub ruby: Option<std::sync::Arc<str>>,
     /// The text, with breaks as [`LINE_BREAK`], [`PAGE_BREAK`],
     /// [`COLUMN_BREAK`] and tabs as `\t`. A column break that ends a
     /// paragraph is not kept: the next paragraph starts a new column.

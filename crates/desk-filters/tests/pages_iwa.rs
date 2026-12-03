@@ -489,7 +489,11 @@ fn b097_direction_ruby_and_vertical_text_are_read_from_pages_15() {
         body[0].attrs().direction,
         Some(desk_model::Direction::RightToLeft)
     );
+    // Natural alignment, the default of Pages, is on the right from right
+    // to left, as Pages lights Align Right.
+    assert_eq!(body[0].attrs().alignment, Some(Alignment::Right));
     assert_eq!(body[1].attrs().direction, None);
+    assert_eq!(body[1].attrs().alignment, None);
     let runs: Vec<_> = body[1]
         .runs()
         .map(|r| (r.text().to_string(), r.attrs.ruby.clone().flatten()))

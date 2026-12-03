@@ -1156,10 +1156,17 @@ impl<'a> Importer<'a> {
         let mut style = self.body;
         let mut attrs = ParaAttrs::default();
         let mut base = CharAttrs::default();
+        // Whether the paragraph aligns to the start of its lines, as the
+        // Natural alignment of Pages does and as its default is.
+        let mut natural = true;
         if let Some(found) = source.style.as_deref().and_then(|s| sheet.find(s))
             && found.family == Family::Paragraph
         {
             let chain = sheet.ancestry(found);
+            natural = chain
+                .iter()
+                .find(|s| s.properties.number("alignment").is_some())
+                .is_none_or(|s| s.properties.number("alignmentNatural").is_some());
             let (named, anonymous) = self.base(&chain, Family::Paragraph);
             style = named.unwrap_or(self.body);
             (attrs, base) = merged(&chain, anonymous);
@@ -1170,8 +1177,13 @@ impl<'a> Importer<'a> {
                 attrs.list_style = self.list_value(value)?;
             }
         }
+        // From right to left, the start of the lines is on the right: a
+        // natural alignment is Align Right, as Pages 15.4 lights it.
         if source.right_to_left {
             attrs.direction = Some(desk_model::Direction::RightToLeft);
+            if natural {
+                attrs.alignment = Some(Alignment::Right);
+            }
         }
         let styles = self.document.styles();
         let format = styles.resolve_paragraph(style, &attrs);
@@ -1202,7 +1214,7 @@ impl<'a> Importer<'a> {
                 run_attrs.bookmark = Some(Some(bookmark.as_str().into()));
             }
             if let Some(reading) = &run.ruby {
-                run_attrs.ruby = Some(Some(reading.as_str().into()));
+                run_attrs.ruby = Some(Some(reading.clone()));
             }
             if let Some(field) = &run.comment {
                 if self.in_body {
