@@ -779,6 +779,37 @@ mod tests {
     }
 
     #[test]
+    fn gnm_09_belarusian_is_built_in() {
+        let catalog = choose(&["be_BY.UTF-8", "be_BY", "be", "C"]).expect("be");
+        assert_eq!(catalog.language, "be");
+        assert_eq!(lookup(Some(catalog), "_Save").unwrap()[0], "_Захаваць");
+        assert_eq!(
+            lookup(Some(catalog), "_Undo {action}").unwrap()[0],
+            "_Адрабіць: {action}"
+        );
+        // A no-break space between thousands.
+        assert_eq!(
+            lookup(Some(catalog), "thousands separator\u{4},").unwrap()[0],
+            "\u{a0}"
+        );
+        // Three forms: 1 and 21 слова, 2 to 4 словы, 5 to 20 and 11 слоў.
+        let words = lookup(Some(catalog), "{n} word").unwrap();
+        for (n, word) in [
+            (1, "слова"),
+            (21, "слова"),
+            (3, "словы"),
+            (5, "слоў"),
+            (11, "слоў"),
+        ] {
+            assert_eq!(
+                words[catalog.plural.form(n)],
+                format!("{{n}} {word}"),
+                "{n}"
+            );
+        }
+    }
+
+    #[test]
     fn gnm_09_persian_is_built_in() {
         let catalog = choose(&["fa_IR.UTF-8", "fa_IR", "fa", "C"]).expect("fa");
         assert_eq!(catalog.language, "fa");
