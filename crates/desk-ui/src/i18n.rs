@@ -849,6 +849,31 @@ mod tests {
     }
 
     #[test]
+    fn gnm_09_esperanto_is_built_in() {
+        let catalog = choose(&["eo.UTF-8", "eo", "C"]).expect("eo");
+        assert_eq!(catalog.language, "eo");
+        assert_eq!(lookup(Some(catalog), "_Save").unwrap()[0], "_Konservi");
+        assert_eq!(
+            lookup(Some(catalog), "_Undo {action}").unwrap()[0],
+            "Mal_fari: {action}"
+        );
+        // A no-break space between thousands.
+        assert_eq!(
+            lookup(Some(catalog), "thousands separator\u{4},").unwrap()[0],
+            "\u{a0}"
+        );
+        // Two forms: 1 vorto, 0 and 2 vortoj.
+        let words = lookup(Some(catalog), "{n} word").unwrap();
+        for (n, word) in [(1, "vorto"), (0, "vortoj"), (2, "vortoj")] {
+            assert_eq!(
+                words[catalog.plural.form(n)],
+                format!("{{n}} {word}"),
+                "{n}"
+            );
+        }
+    }
+
+    #[test]
     fn gnm_09_persian_is_built_in() {
         let catalog = choose(&["fa_IR.UTF-8", "fa_IR", "fa", "C"]).expect("fa");
         assert_eq!(catalog.language, "fa");
