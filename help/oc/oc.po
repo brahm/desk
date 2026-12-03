@@ -59,7 +59,7 @@ msgstr ""
 #. (itstool) path: page/p
 #: help/C/accessibility.page:24
 msgid "Every command can be reached from the keyboard:"
-msgstr "Totas las comandas son accessiblas a partir del clavièr :"
+msgstr "Totas las comandas son accessiblas a partir del clavièr :"
 
 #. (itstool) path: item/p
 #: help/C/accessibility.page:26
@@ -117,7 +117,7 @@ msgid ""
 "format:"
 msgstr ""
 "Dobrissètz lo <gui>Menú principal</gui> e causissètz <gui>Exportar en</gui>, "
-"puèi lo format :"
+"puèi lo format :"
 
 #. (itstool) path: item/title
 #: help/C/documents-export.page:22
@@ -187,7 +187,7 @@ msgid ""
 msgstr ""
 "Quichatz <keyseq><key>Ctrl</key><key>N</key></keyseq> per començar un "
 "document novèl. Levat se avètz causit un modèl per los documents novèls dins "
-"las <gui>Preferéncias</gui>, lo selector de modèls s'aficha : causissètz "
+"las <gui>Preferéncias</gui>, lo selector de modèls s'aficha : causissètz "
 "<gui>Void</gui> o un dels modèls, e lo document novèl se dobrís dins un "
 "onglet de la fenèstra."
 
@@ -235,7 +235,7 @@ msgid ""
 "<file>.odt</file>."
 msgstr ""
 "Quichatz <keyseq><key>Ctrl</key><key>S</key></keyseq> per enregistrar. Un "
-"document novèl demanda un nom e un dorsièr ; Desk Writer enregistra al "
+"document novèl demanda un nom e un dorsièr ; Desk Writer enregistra al "
 "format OpenDocument, <file>.odt</file>."
 
 #. (itstool) path: page/p
@@ -282,7 +282,7 @@ msgid ""
 msgstr ""
 "<guiseq><gui>Menú principal</gui><gui>Definir un senhal…</gui></guiseq> "
 "demanda lo senhal a cada dobertura del document. Un indici vos ajuda a vos "
-"en remembrar : sens lo senhal, lo document se pòt pas dobrir."
+"en remembrar : sens lo senhal, lo document se pòt pas dobrir."
 
 #. (itstool) path: section/p
 #: help/C/documents-save.page:39
@@ -315,7 +315,7 @@ msgid ""
 "All</gui> replaces every match."
 msgstr ""
 "Quichatz <keyseq><key>Ctrl</key><key>F</key></keyseq> per recercar de "
-"tèxte ; <keyseq><key>Ctrl</key><key>G</key></keyseq> va a la correspondéncia "
+"tèxte ; <keyseq><key>Ctrl</key><key>G</key></keyseq> va a la correspondéncia "
 "seguenta. <keyseq><key>Ctrl</key><key>H</key></keyseq> la remplaça, e "
 "<gui>Remplaçar tot</gui> remplaça totas las correspondéncias."
 
@@ -399,7 +399,7 @@ msgid ""
 "source: a spreadsheet or your contacts."
 msgstr ""
 "Dins l'onglet <gui>Document</gui>, jos <gui>Publipostatge</gui>, causissètz "
-"la font : un fuèlh de calcul o vòstres contactes."
+"la font : un fuèlh de calcul o vòstres contactes."
 
 #. (itstool) path: item/p
 #: help/C/mail-merge.page:24
@@ -434,7 +434,7 @@ msgid ""
 "chooses an image, a movie or a sound, or a 3D object. <keyseq><key>Ctrl</"
 "key><key>Alt</key><key>P</key></keyseq> chooses an image, a movie or a sound."
 msgstr ""
-"Los botons de la barra superiora apondon d'objèctes : <gui>Taula</gui>, "
+"Los botons de la barra superiora apondon d'objèctes : <gui>Taula</gui>, "
 "<gui>Grafic</gui>, <gui>Zòna de tèxte</gui>, <gui>Forma</gui> e <gui>Mèdia</"
 "gui>, que causís un imatge, un filme, un son o un objècte 3D. "
 "<keyseq><key>Ctrl</key><key>Alt</key><key>P</key></keyseq> causís un imatge, "
@@ -493,7 +493,7 @@ msgstr ""
 "L'onglet <gui>Document</gui> de l'<gui>Inspector</gui> definís la talha del "
 "papièr, l'orientacion, los marges e las <gui>Paginas en vis-a-vis</gui>, e "
 "activa o desactiva las entèstas e los pès de pagina. Clicatz dins una "
-"entèsta o un pè de pagina sus la pagina per i escriure ; "
+"entèsta o un pè de pagina sus la pagina per i escriure ; "
 "<guiseq><gui>Inserir</gui><gui>Camp</gui><gui>Numèro de pagina</gui></"
 "guiseq> insereís lo numèro de pagina."
 
@@ -710,7 +710,7 @@ msgid ""
 "the borders and the format of the numbers."
 msgstr ""
 "Quichatz <gui>Taula</gui> dins la barra superiora e causissètz una taula. "
-"Clicatz dins una cèla per i escriure ; <key>Tab</key> va a la cèla seguenta. "
+"Clicatz dins una cèla per i escriure ; <key>Tab</key> va a la cèla seguenta. "
 "Los onglets <gui>Taula</gui> e <gui>Cèla</gui> de l'<gui>Inspector</gui> "
 "definisson las linhas, las colomnas, las bordaduras e lo format dels nombres."
 
@@ -730,9 +730,9 @@ msgid ""
 "their own, and the <gui>Chart</gui>, <gui>Axis</gui> and <gui>Series</gui> "
 "tabs set its look."
 msgstr ""
-"Quichatz <gui>Grafic</gui> per apondre un grafic ; sas donadas se modifican "
+"Quichatz <gui>Grafic</gui> per apondre un grafic ; sas donadas se modifican "
 "dins una taula pròpria, e los onglets <gui>Grafic</gui>, <gui>Axe</gui> e "
-"<gui>Series</gui> definisson son aparéncia."
+"<gui>Sèrias</gui> definisson son aparéncia."
 
 #. (itstool) path: info/desc
 #: help/C/text-format.page:14
@@ -914,6 +914,6 @@ msgid ""
 "This guide is free software: you can redistribute it and modify it under the "
 "terms of the <_:link-1/>, version 3 or any later version, as Desk itself."
 msgstr ""
-"Aqueste guida es un logicial liure : lo podètz redistribuir e modificar "
+"Aqueste guida es un logicial liure : lo podètz redistribuir e modificar "
 "segon los tèrmes de la <_:link-1/>, version 3 o una version ulteriora, coma "
 "Desk el meteis."

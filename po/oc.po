@@ -344,27 +344,27 @@ msgstr "_Regetar"
 
 #: crates/desk-ui/src/change_bubble.rs:168
 msgid "Added:"
-msgstr "Apondut :"
+msgstr "Apondut :"
 
 #: crates/desk-ui/src/change_bubble.rs:169
 msgid "Deleted:"
-msgstr "Suprimit :"
+msgstr "Suprimit :"
 
 #: crates/desk-ui/src/change_bubble.rs:170
 msgid "Formatted:"
-msgstr "Formatat :"
+msgstr "Formatat :"
 
 #: crates/desk-ui/src/change_bubble.rs:171
 msgid "Moved:"
-msgstr "Desplaçat :"
+msgstr "Desplaçat :"
 
 #: crates/desk-ui/src/change_bubble.rs:172
 msgid "Changed:"
-msgstr "Modificat :"
+msgstr "Modificat :"
 
 #: crates/desk-ui/src/change_bubble.rs:175
 msgid "“{text}”"
-msgstr "« {text} »"
+msgstr "« {text} »"
 
 #: crates/desk-ui/src/change_bubble.rs:179
 msgid "{n} Paragraph"
@@ -404,11 +404,11 @@ msgstr "Suprimir la colomna"
 
 #: crates/desk-ui/src/chart_data.rs:195
 msgid "Series in Rows"
-msgstr "Series en linhas"
+msgstr "Sèrias en linhas"
 
 #: crates/desk-ui/src/chart_data.rs:196
 msgid "Series in Columns"
-msgstr "Series en colomnas"
+msgstr "Sèrias en colomnas"
 
 #: crates/desk-ui/src/chart_data.rs:216 crates/desk-ui/src/chart_pane.rs:340
 msgid "Share X Values"
@@ -758,7 +758,7 @@ msgstr "Rotacion X"
 
 #: crates/desk-ui/src/chart_pane.rs:382
 msgid "Degrees, seen from above"
-msgstr "Grases, vist d'en naut"
+msgstr "Grads, vist d'en naut"
 
 #: crates/desk-ui/src/chart_pane.rs:383
 msgid "Rotation Y"
@@ -766,7 +766,7 @@ msgstr "Rotacion Y"
 
 #: crates/desk-ui/src/chart_pane.rs:384
 msgid "Degrees, seen from the side"
-msgstr "Grases, vist de costat"
+msgstr "Grads, vist de costat"
 
 #: crates/desk-ui/src/chart_pane.rs:385
 msgid "3D Scene"
@@ -929,7 +929,7 @@ msgstr "Angle de las etiquetas"
 #: crates/desk-ui/src/graphic_pane.rs:141
 #: crates/desk-ui/src/objects_pane.rs:211
 msgid "Degrees, counterclockwise"
-msgstr "Grases, dins lo sens antiorari"
+msgstr "Grads, dins lo sens antiorari"
 
 #: crates/desk-ui/src/chart_pane.rs:474 crates/desk-ui/src/chart_pane.rs:502
 msgid "Tick Marks"
@@ -994,7 +994,7 @@ msgstr "Linhas de referéncia"
 #: crates/desk-ui/src/chart_pane.rs:551 crates/desk-ui/src/chart_pane.rs:586
 #: crates/desk-ui/src/formatting.rs:475
 msgid "Series"
-msgstr "Series"
+msgstr "Sèrias"
 
 #: crates/desk-ui/src/chart_pane.rs:561 crates/desk-ui/src/undo_names.rs:263
 msgid "Label Position"
@@ -1292,7 +1292,7 @@ msgstr "pc"
 
 #: crates/desk-ui/src/compact.rs:47 crates/desk-ui/src/fonts.rs:398
 msgid "Degrees"
-msgstr "Grases"
+msgstr "Grads"
 
 #: crates/desk-ui/src/compact.rs:48 crates/desk-ui/src/drawing_pane.rs:61
 #: crates/desk-ui/src/media_pane.rs:90
@@ -1502,11 +1502,11 @@ msgstr "Format personalizat"
 
 #: crates/desk-ui/src/custom_format.rs:298
 msgid "Delete Format?"
-msgstr "Suprimir lo format ?"
+msgstr "Suprimir lo format ?"
 
 #: crates/desk-ui/src/custom_format.rs:300
 msgid "The cells that use “{name}” will take the Automatic format."
-msgstr "Las cèlas qu'utilizan « {name} » prendràn lo format automatic."
+msgstr "Las cèlas qu'utilizan « {name} » prendràn lo format automatic."
 
 #: crates/desk-ui/src/custom_format.rs:305
 #: crates/desk-ui/src/shape_popover.rs:303
@@ -1962,7 +1962,7 @@ msgstr "Suprimir l'estil"
 
 #: crates/desk-ui/src/editing.rs:4943
 msgid "Open This Link?"
-msgstr "Dobrir aqueste ligam ?"
+msgstr "Dobrir aqueste ligam ?"
 
 #: crates/desk-ui/src/editing.rs:4947 crates/desk-ui/src/password.rs:73
 msgid "_Open"
@@ -1984,7 +1984,7 @@ msgstr ""
 
 #: crates/desk-ui/src/editing.rs:4954
 msgid "Open Links to the Web?"
-msgstr "Dobrir los ligams cap al web ?"
+msgstr "Dobrir los ligams cap al web ?"
 
 #: crates/desk-ui/src/editing.rs:4955
 msgid "_Never Open"
@@ -2108,7 +2108,7 @@ msgstr "%r linhas, %c colomnas"
 #: crates/desk-ui/src/editing/tables.rs:705
 #, c-format
 msgid "%d series"
-msgstr "%d series"
+msgstr "%d sèrias"
 
 #: crates/desk-ui/src/editing/tables.rs:722
 #, c-format
@@ -2572,7 +2572,7 @@ msgstr "Exportar en Word"
 
 #: crates/desk-ui/src/export.rs:781 crates/desk-ui/src/window.rs:3140
 msgid "Replace {name}?"
-msgstr "Remplaçar {name} ?"
+msgstr "Remplaçar {name} ?"
 
 #: crates/desk-ui/src/export.rs:783 crates/desk-ui/src/window.rs:3142
 msgid ""
@@ -3337,7 +3337,7 @@ msgstr "Còs del document"
 #: crates/desk-ui/src/formatting.rs:306
 msgid "Text that flows from page to page; off, a page layout document"
 msgstr ""
-"Tèxte que s'escampa de pagina en pagina ; desactivat, un document de mesa en "
+"Tèxte que s'escampa de pagina en pagina ; desactivat, un document de mesa en "
 "pagina"
 
 #: crates/desk-ui/src/formatting.rs:370 crates/desk-ui/src/layout_pane.rs:283
@@ -3641,7 +3641,7 @@ msgid ""
 "Fields: {page} for the page number, {pages} for the page count, {date} and "
 "{file}"
 msgstr ""
-"Camps : {page} per lo numèro de pagina, {pages} per lo nombre de paginas, "
+"Camps : {page} per lo numèro de pagina, {pages} per lo nombre de paginas, "
 "{date} e {file}"
 
 #: crates/desk-ui/src/inspector.rs:75 crates/desk-ui/src/media.rs:231
@@ -4208,14 +4208,14 @@ msgid ""
 "lines may break elsewhere."
 msgstr ""
 "La poliça {requested} es pas installada, alara {used} es utilizada, que s'i "
-"sembla ; las linhas se pòdon copar endacòm mai."
+"sembla ; las linhas se pòdon copar endacòm mai."
 
 #: crates/desk-ui/src/lib.rs:637
 msgid ""
 "The font {requested} is not installed, so {used} is used; lines may break "
 "elsewhere."
 msgstr ""
-"La poliça {requested} es pas installada, alara {used} es utilizada ; las "
+"La poliça {requested} es pas installada, alara {used} es utilizada ; las "
 "linhas se pòdon copar endacòm mai."
 
 #: crates/desk-ui/src/lib.rs:965 crates/desk-ui/src/tables/window.rs:463
@@ -4226,7 +4226,7 @@ msgstr "Sens títol"
 
 #: crates/desk-ui/src/lib.rs:968
 msgid "Recover Unsaved Changes?"
-msgstr "Recuperar las modificacions pas enregistradas ?"
+msgstr "Recuperar las modificacions pas enregistradas ?"
 
 #: crates/desk-ui/src/lib.rs:971
 msgid ""
@@ -4235,10 +4235,10 @@ msgid_plural ""
 "{app} closed unexpectedly. The changes to these documents were kept: {names}."
 msgstr[0] ""
 "{app} s'es tampat d'un biais imprevist. Las modificacions d'aqueste document "
-"son estadas gardadas : {names}."
+"son estadas gardadas : {names}."
 msgstr[1] ""
 "{app} s'es tampat d'un biais imprevist. Las modificacions d'aqueles "
-"documents son estadas gardadas : {names}."
+"documents son estadas gardadas : {names}."
 
 #: crates/desk-ui/src/lib.rs:979 crates/desk-ui/src/window.rs:3797
 #: crates/desk-ui/src/window.rs:3844
@@ -4562,7 +4562,7 @@ msgstr "Lo fichièr es pas un fichièr vCard, ODS o CSV."
 
 #: crates/desk-ui/src/mail_merge.rs:135
 msgid "The spreadsheet has no table named “{name}”."
-msgstr "Lo fuèlh de calcul a pas cap de taula nomenada « {name} »."
+msgstr "Lo fuèlh de calcul a pas cap de taula nomenada « {name} »."
 
 #: crates/desk-ui/src/mail_merge.rs:137
 msgid "The file cannot be read."
@@ -4799,7 +4799,7 @@ msgstr "Virar"
 
 #: crates/desk-ui/src/model_pane.rs:46
 msgid "Degrees about the vertical axis"
-msgstr "Grases a l'entorn de l'axe vertical"
+msgstr "Grads a l'entorn de l'axe vertical"
 
 #: crates/desk-ui/src/model_pane.rs:51
 msgid "Tip"
@@ -4807,7 +4807,7 @@ msgstr "Inclinar"
 
 #: crates/desk-ui/src/model_pane.rs:52
 msgid "Degrees about the horizontal axis"
-msgstr "Grases a l'entorn de l'axe orizontal"
+msgstr "Grads a l'entorn de l'axe orizontal"
 
 #: crates/desk-ui/src/model_pane.rs:57
 msgid "Roll"
@@ -4815,7 +4815,7 @@ msgstr "Rotlar"
 
 #: crates/desk-ui/src/model_pane.rs:58
 msgid "Degrees about the axis toward you"
-msgstr "Grases a l'entorn de l'axe cap a vos"
+msgstr "Grads a l'entorn de l'axe cap a vos"
 
 #: crates/desk-ui/src/model_pane.rs:62
 msgid "_Reset"
@@ -5255,7 +5255,7 @@ msgid ""
 "keeps the content when its template is applied again"
 msgstr ""
 "Un clic sul tèxte d'un espaçament reservat lo selecciona tot, e çò que "
-"picatz lo remplaça ; una pagina garda lo contengut quand son modèl es tornat "
+"picatz lo remplaça ; una pagina garda lo contengut quand son modèl es tornat "
 "aplicar"
 
 #: crates/desk-ui/src/page_templates_pane.rs:172
@@ -5276,7 +5276,7 @@ msgstr "Lo senhal es incorrècte. Ensajatz tornarmai."
 
 #: crates/desk-ui/src/password.rs:54
 msgid "Enter the password to open “{name}”."
-msgstr "Picatz lo senhal per dobrir « {name} »."
+msgstr "Picatz lo senhal per dobrir « {name} »."
 
 #: crates/desk-ui/src/password.rs:56
 msgid "Password Required"
@@ -5289,7 +5289,7 @@ msgstr "_Senhal"
 
 #: crates/desk-ui/src/password.rs:64
 msgid "Hint: {hint}"
-msgstr "Indici : {hint}"
+msgstr "Indici : {hint}"
 
 #: crates/desk-ui/src/password.rs:112
 msgid "Change Password"
@@ -5524,7 +5524,7 @@ msgstr "Detectar automaticament las listas"
 #: crates/desk-ui/src/preferences.rs:760
 msgid "“1.”, “a.”, “I.”, “•”, “-” or “*” and a space start a list on Return"
 msgstr ""
-"« 1. », « a. », « I. », « • », « - » o « * » e un espaci començan una lista "
+"« 1. », « a. », « I. », « • », « - » o « * » e un espaci començan una lista "
 "amb Entrada"
 
 #: crates/desk-ui/src/preferences.rs:769
@@ -5752,11 +5752,11 @@ msgstr "Substitucion de simbòls e de tèxte"
 
 #: crates/desk-ui/src/preferences.rs:1125
 msgid "Such as “(c)” for “©”, when typed as a word"
-msgstr "Coma « (c) » per « © », quand es picat coma un mot"
+msgstr "Coma « (c) » per « © », quand es picat coma un mot"
 
 #: crates/desk-ui/src/preferences.rs:1190
 msgid "Add: text, a space and its replacement"
-msgstr "Apondre : tèxte, un espaci e son remplaçament"
+msgstr "Apondre : tèxte, un espaci e son remplaçament"
 
 #: crates/desk-ui/src/properties.rs:35
 msgid "Unknown"
@@ -5792,7 +5792,7 @@ msgstr "Res es pas estat enregistrat"
 
 #: crates/desk-ui/src/record_dialog.rs:117
 msgid "Desk cannot record: {error}"
-msgstr "Desk pòt pas enregistrar : {error}"
+msgstr "Desk pòt pas enregistrar : {error}"
 
 #: crates/desk-ui/src/record_dialog.rs:171
 msgid "Loudness"
@@ -6952,7 +6952,7 @@ msgstr "Cap d'error pas trobada"
 
 #: crates/desk-ui/src/spelling_window.rs:241
 msgid "Language: {language}"
-msgstr "Lenga : {language}"
+msgstr "Lenga : {language}"
 
 #: crates/desk-ui/src/spelling_window.rs:251
 msgid "(Delete)"
@@ -7043,7 +7043,7 @@ msgstr "Un estil a besonh d'un nom."
 #: crates/desk-ui/src/styles_drawer.rs:568
 #: crates/desk-ui/src/window/format_actions.rs:398
 msgid "Another style is already named “{name}”."
-msgstr "Un autre estil se nomena ja « {name} »."
+msgstr "Un autre estil se nomena ja « {name} »."
 
 #: crates/desk-ui/src/styles_drawer.rs:593 crates/desk-ui/src/undo_names.rs:122
 msgid "List Style"
@@ -7104,7 +7104,7 @@ msgstr "Impossible de suprimir l'estil"
 
 #: crates/desk-ui/src/styles_drawer.rs:736 crates/desk-ui/src/window.rs:2768
 msgid "Delete “{name}”?"
-msgstr "Suprimir « {name} » ?"
+msgstr "Suprimir « {name} » ?"
 
 #: crates/desk-ui/src/styles_drawer.rs:737
 msgid ""
@@ -7116,7 +7116,7 @@ msgstr ""
 
 #: crates/desk-ui/src/styles_drawer.rs:774 crates/desk-ui/src/window.rs:2590
 msgid "Replace “{name}”?"
-msgstr "Remplaçar « {name} » ?"
+msgstr "Remplaçar « {name} » ?"
 
 #: crates/desk-ui/src/styles_drawer.rs:775
 msgid ""
@@ -7146,7 +7146,7 @@ msgstr "Estil del paragraf seguent"
 
 #: crates/desk-ui/src/styles_drawer.rs:813
 msgid "Return after a paragraph of “{name}” starts one of this style."
-msgstr "Entrada aprèp un paragraf de « {name} » ne comença un d'aqueste estil."
+msgstr "Entrada aprèp un paragraf de « {name} » ne comença un d'aqueste estil."
 
 #: crates/desk-ui/src/styles_drawer.rs:825
 msgid "_Set"
@@ -7394,7 +7394,7 @@ msgstr "Subrebrilhança condicionala"
 
 #: crates/desk-ui/src/table_pane.rs:367
 msgid "Points; 0 for that of the table"
-msgstr "Punts ; 0 per lo de la taula"
+msgstr "Punts ; 0 per lo de la taula"
 
 #: crates/desk-ui/src/table_pane.rs:375
 msgid "Justified"
@@ -8078,7 +8078,7 @@ msgstr "Modificat"
 
 #: crates/desk-ui/src/tables/window.rs:491
 msgid "In “{sheet}”"
-msgstr "Dins « {sheet} »"
+msgstr "Dins « {sheet} »"
 
 #: crates/desk-ui/src/tables/window.rs:737 crates/desk-ui/src/undo_names.rs:161
 msgid "Rename Table"
@@ -8210,11 +8210,11 @@ msgstr "{slide}, passada"
 
 #: crates/desk-ui/src/thumbnails.rs:547 crates/desk-ui/src/window.rs:3537
 msgid "Delete Page?"
-msgstr "Suprimir la pagina ?"
+msgstr "Suprimir la pagina ?"
 
 #: crates/desk-ui/src/thumbnails.rs:549 crates/desk-ui/src/window.rs:3543
 msgid "Delete Pages?"
-msgstr "Suprimir las paginas ?"
+msgstr "Suprimir las paginas ?"
 
 #: crates/desk-ui/src/thumbnails.rs:552
 msgid "The page and all its objects will be deleted."
@@ -8225,8 +8225,8 @@ msgstr[1] "Las {n} paginas e totes lors objèctes seràn suprimits."
 #: crates/desk-ui/src/thumbnails.rs:559
 msgid "Delete Section?"
 msgid_plural "Delete Sections?"
-msgstr[0] "Suprimir la seccion ?"
-msgstr[1] "Suprimir las seccions ?"
+msgstr[0] "Suprimir la seccion ?"
+msgstr[1] "Suprimir las seccions ?"
 
 #: crates/desk-ui/src/thumbnails.rs:561
 msgid "The section and all its pages will be deleted."
@@ -8888,11 +8888,11 @@ msgstr "Impossible d'enregistrar {name}"
 
 #: crates/desk-ui/src/window.rs:1945
 msgid "Edit Page Template: {name}"
-msgstr "Modificar lo modèl de pagina : {name}"
+msgstr "Modificar lo modèl de pagina : {name}"
 
 #: crates/desk-ui/src/window.rs:2063
 msgid "Convert to Page Layout?"
-msgstr "Convertir en mesa en pagina ?"
+msgstr "Convertir en mesa en pagina ?"
 
 #: crates/desk-ui/src/window.rs:2065
 msgid ""
@@ -8919,7 +8919,7 @@ msgstr ""
 
 #: crates/desk-ui/src/window.rs:2105
 msgid "Images, movies and audio are made smaller; Undo brings them back."
-msgstr "Los imatges, filmes e àudio son fachs mai pichons ; Anullar los torna."
+msgstr "Los imatges, filmes e àudio son fachs mai pichons ; Anullar los torna."
 
 #: crates/desk-ui/src/window.rs:2113
 msgid "Reduce Large _Images"
@@ -8971,14 +8971,14 @@ msgstr "Talha del fichièr reducha"
 
 #: crates/desk-ui/src/window.rs:2190
 msgid "Edit Page Templates?"
-msgstr "Modificar los modèls de pagina ?"
+msgstr "Modificar los modèls de pagina ?"
 
 #: crates/desk-ui/src/window.rs:2192
 msgid ""
 "A change to a page template changes every page that uses it; the pages keep "
 "what their placeholders hold. Click Done when you finish."
 msgstr ""
-"Una modificacion d'un modèl de pagina modifica cada pagina que l'utiliza ; "
+"Una modificacion d'un modèl de pagina modifica cada pagina que l'utiliza ; "
 "las paginas gardan çò que contenon lors espaçaments reservats. Clicatz sus "
 "Acabat quand avètz acabat."
 
@@ -8988,7 +8988,7 @@ msgstr "_Modificar los modèls"
 
 #: crates/desk-ui/src/window.rs:2355
 msgid "Save Over “{name}”?"
-msgstr "Enregistrar sus « {name} » ?"
+msgstr "Enregistrar sus « {name} » ?"
 
 #: crates/desk-ui/src/window.rs:2357
 msgid ""
@@ -9047,7 +9047,7 @@ msgstr "Mos modèls a ja un modèl d'aqueste nom. Lo remplaçar l'espotís."
 
 #: crates/desk-ui/src/window.rs:2622
 msgid "Added “{name}” to My Templates"
-msgstr "« {name} » apondut a Mos modèls"
+msgstr "« {name} » apondut a Mos modèls"
 
 #: crates/desk-ui/src/window.rs:2654
 msgid "Saved {name}"
@@ -9063,7 +9063,7 @@ msgstr "Renomenar lo modèl"
 
 #: crates/desk-ui/src/window.rs:2698
 msgid "Rename “{name}” in My Templates."
-msgstr "Renomenar « {name} » dins Mos modèls."
+msgstr "Renomenar « {name} » dins Mos modèls."
 
 #: crates/desk-ui/src/window.rs:2744 crates/desk-ui/src/window.rs:2748
 msgid "Cannot rename {name}"
@@ -9117,7 +9117,7 @@ msgstr "{name} (recuperat)"
 
 #: crates/desk-ui/src/window.rs:3197
 msgid "Choose the styles of “{name}” to import."
-msgstr "Causissètz los estils de « {name} » d'importar."
+msgstr "Causissètz los estils de « {name} » d'importar."
 
 #: crates/desk-ui/src/window.rs:3246
 msgid "_Select All"
@@ -9146,7 +9146,7 @@ msgstr "Impossible de seguir lo ligam"
 #: crates/desk-ui/src/window.rs:3348
 msgid "Save this document first: the link names a file from its folder."
 msgstr ""
-"Enregistratz d'en primièr aqueste document : lo ligam nomena un fichièr de "
+"Enregistratz d'en primièr aqueste document : lo ligam nomena un fichièr de "
 "son dorsièr."
 
 #: crates/desk-ui/src/window.rs:3436
@@ -9192,14 +9192,14 @@ msgstr "Impossible de restablir la version"
 
 #: crates/desk-ui/src/window.rs:3790 crates/desk-ui/src/window.rs:3837
 msgid "Save Changes?"
-msgstr "Enregistrar las modificacions ?"
+msgstr "Enregistrar las modificacions ?"
 
 #: crates/desk-ui/src/window.rs:3792
 msgid ""
 "“{name}” contains unsaved changes. Changes which are not saved will be "
 "permanently lost."
 msgstr ""
-"« {name} » conten de modificacions pas enregistradas. Las modificacions pas "
+"« {name} » conten de modificacions pas enregistradas. Las modificacions pas "
 "enregistradas seràn perdudas definitivament."
 
 #: crates/desk-ui/src/window.rs:3798 crates/desk-ui/src/window/header.rs:266
@@ -9213,8 +9213,8 @@ msgid ""
 "file, as Document Warnings lists: saving over it leaves out what Desk did "
 "not read, and saving as a new file keeps the file as it is."
 msgstr ""
-"« {name} » conten de modificacions pas enregistradas. Desk a pas legit tot "
-"dins aqueste fichièr, coma o lista Avertiments del document : enregistrar "
+"« {name} » conten de modificacions pas enregistradas. Desk a pas legit tot "
+"dins aqueste fichièr, coma o lista Avertiments del document : enregistrar "
 "dessús daissa de costat çò que Desk a pas legit, e enregistrar coma fichièr "
 "novèl garda lo fichièr tal coma es."
 
@@ -10140,7 +10140,7 @@ msgstr "Ièr"
 
 #: crates/desk-ui/src/window/versions.rs:56
 msgid "Versions of “{name}”"
-msgstr "Versions de « {name} »"
+msgstr "Versions de « {name} »"
 
 #: crates/desk-ui/src/window/versions.rs:67
 msgid "No Versions Yet"
@@ -10258,7 +10258,7 @@ msgstr "objèctes coma de grafics e de documents incorporats"
 
 #: crates/desk-writer/src/warnings.rs:32
 msgid "content of the kind “{name}”"
-msgstr "contengut del tipe « {name} »"
+msgstr "contengut del tipe « {name} »"
 
 #: crates/desk-writer/src/warnings.rs:34
 msgid "Left out {what} ({n})."
