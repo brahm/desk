@@ -4227,7 +4227,7 @@ paragraph, and objects on a second page.
 
 ### 3 December: the manual of Desk Writer, on the website
 
-- *The manual (#PRNUM):* the owner asked for a complete manual of Desk
+- *The manual (#404):* the owner asked for a complete manual of Desk
   Writer on the website, an overview first and then feature by feature,
   with animations of the main features, in the style of the site, and
   pointed to the user guide of Pages '09 as the model. The manual, in

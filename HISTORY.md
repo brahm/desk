@@ -6,6 +6,14 @@ details are in the [project log](docs/project-log.md), the
 [decisions](docs/decisions.md) and the pull requests, and the current state
 is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
+## Changes since 0.8.0 (unreleased)
+
+* Added: The manual of Desk Writer on the website, in English and
+  Portuguese, chapter by chapter after the guide of Pages '09, with
+  clips recorded from the running app (#404).
+* Changed: The website shows Desk Writer as it runs and says that its
+  six phases are done (#404).
+
 ## Changes in 0.8.0 (3 Dec 2026)
 
 * Added: The plan of phase W6, the last of Desk Writer: right-to-left

@@ -16,18 +16,27 @@
   var watch = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
       var video = entry.target;
-      if (entry.isIntersecting) {
+      if (entry.isIntersecting && !video.held) {
         video.preload = "auto";
         var playing = video.play();
         if (playing && playing.catch) {
           playing.catch(function () {});
         }
-      } else {
+      } else if (!entry.isIntersecting && !video.paused) {
+        video.leaving = true;
         video.pause();
       }
     });
   }, { threshold: 0.5 });
   clips.forEach(function (video) {
+    // A clip the reader paused stays paused until they play it again.
+    video.addEventListener("pause", function () {
+      video.held = !video.leaving;
+      video.leaving = false;
+    });
+    video.addEventListener("play", function () {
+      video.held = false;
+    });
     watch.observe(video);
   });
 })();

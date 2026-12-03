@@ -19,8 +19,8 @@ pull request that touches it and publishes it from `main`.
 `painel/index.html` is not in this directory: `ci/build-site.sh` generates
 it with `ci/dashboard.py` from the inventory, the roadmap and the backlog,
 so the published page is rebuilt whenever one of them changes on `main`.
-It is in Portuguese, and it is the one page with a script, which filters
-the list of features. See [docs/dashboard](../docs/dashboard/README.md).
+It is in Portuguese, and has a script that filters the list of
+features. See [docs/dashboard](../docs/dashboard/README.md).
 
 ## The manual of Desk Writer
 
@@ -44,8 +44,8 @@ accessibility tree, the way the UI tests do. The pointer is drawn on the
 frames afterwards, at the positions the recorder moved it to, because
 the X server shows no cursor theme. Recording needs `xvfb-run`,
 `xdotool`, `xsetroot`, `ffmpeg`, Python's `numpy` and GObject
-introspection, the `pt_BR.UTF-8` locale, and the Cantarell, Inter and
-Adwaita fonts. Record the clips again when the window changes, in both
+introspection, the `pt_BR.UTF-8` locale, and the Adwaita Sans, Inter and
+Liberation fonts. Record the clips again when the window changes, in both
 languages, as with the mockups.
 
 `manual.js` plays a clip while it is on the screen and pauses it when

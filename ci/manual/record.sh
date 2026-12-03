@@ -18,13 +18,13 @@ cargo build --locked --release --quiet --package desk-writer
 
 python=
 for candidate in /usr/bin/python3 /usr/bin/python3.*[0-9]; do
-    if "$candidate" -I -c 'import gi' 2>/dev/null; then
+    if "$candidate" -I -c 'import gi, numpy' 2>/dev/null; then
         python=$candidate
         break
     fi
 done
 if [[ -z $python ]]; then
-    echo "No Python with PyGObject found (python3-gi)" >&2
+    echo "No Python with PyGObject and NumPy found (python3-gi, python3-numpy)" >&2
     exit 1
 fi
 
@@ -36,11 +36,19 @@ run() {
         locale=pt_BR.UTF-8 language=pt_BR
     fi
     # A home of its own, so that the header bar shows ~/Documents.
-    HOME=$(mktemp -d) LANG=$locale LC_ALL=$locale LANGUAGE=$language \
-        ci/manual/session.sh "$python" -I ci/manual/record.py --lang "$lang" "$@"
+    local home status=0
+    home=$(mktemp -d)
+    HOME=$home LANG=$locale LC_ALL=$locale LANGUAGE=$language \
+        ci/manual/session.sh "$python" -I ci/manual/record.py --lang "$lang" "$@" || status=$?
+    rm -rf "$home"
+    return "$status"
 }
 
 if [[ ${1:-} == --lang ]]; then
+    if [[ $# -lt 2 ]]; then
+        echo "usage: ci/manual/record.sh [--lang en|pt] [clip ...]" >&2
+        exit 2
+    fi
     run "$2" "${@:3}"
 else
     run en "$@"

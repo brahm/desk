@@ -58,8 +58,6 @@ NAMES = {
     "Zoom In": "Aumentar zoom",
     "Zoom Out": "Diminuir zoom",
     "Replace All": "Substituir tudo",
-    "Font Family": "Família da fonte",
-    "Text Color": "Cor do texto",
     "List": "Lista",
     "Arrange": "Organizar",
     "Heading 1": "Título 1",
@@ -67,6 +65,7 @@ NAMES = {
     "Blue": "Azul",
     "Orange": "Laranja",
     "Star": "Estrela",
+    "Export to PDF": "Exportar para PDF",
     "Done": "Concluir",  # the button of a comment, not of the chart data
     "Record Changes": "Registrar alterações",
     "Landscape": "Paisagem",
@@ -437,10 +436,16 @@ def recording(clip, lead=0.6, tail=1.4):
             capture_output=True, text=True, check=True,
         ).stdout.split()
     ]
+    if not times:
+        shutil.rmtree(raw.parent, ignore_errors=True)
+        ui.fail(f"the capture of {clip} has no frames")
     arrow = xcursor(ARROW)
     mp4 = out / f"{clip}.mp4"
     decode = subprocess.Popen(
-        ["ffmpeg", "-loglevel", "error", "-i", str(raw), "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
+        # One decoded frame per captured frame, so that each meets the
+        # time FFprobe read for it, even where the capture missed some.
+        ["ffmpeg", "-loglevel", "error", "-i", str(raw), "-fps_mode", "passthrough",
+         "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
         stdout=subprocess.PIPE,
     )
     # H.264 in yuv420p plays in every browser; a constant quality keeps
@@ -473,6 +478,9 @@ def recording(clip, lead=0.6, tail=1.4):
     encode.stdin.close()
     encode.wait()
     decode.wait()
+    if last is None:
+        shutil.rmtree(raw.parent, ignore_errors=True)
+        ui.fail(f"the capture of {clip} could not be decoded")
     poster = subprocess.run(
         ["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24",
          "-video_size", f"{WIDTH}x{HEIGHT}", "-i", "-", "-frames:v", "1",
@@ -521,8 +529,8 @@ def clip_new_document(work):
 
 
 def clip_format_text(work):
-    """A word made bold, bigger and of another colour from the Format
-    pane of the Inspector, and a paragraph centred."""
+    """Words made bold and italic from the Format pane of the Inspector,
+    and a heading centred."""
     w = Writer(sample_doc(work))
     try:
         ui.activate("show-inspector")
@@ -836,6 +844,9 @@ def clip_export(work):
             click_at(1088, 285)
             rest(0.6)
             click_at(1053, 112)
+            # Should the menu move, the clip fails instead of recording
+            # another dialog.
+            w.node("Export to PDF")
             rest(2.5)
     finally:
         w.close()
@@ -906,15 +917,21 @@ def main():
     parser.add_argument("--probe", nargs="+", help="steps to run on the sample before a dump")
     parser.add_argument("clips", nargs="*")
     args = parser.parse_args()
+    unknown = [clip for clip in args.clips if clip not in CLIPS]
+    if unknown:
+        parser.error(f"unknown clips: {', '.join(unknown)}; the clips are {', '.join(CLIPS)}")
     LANG = args.lang
     ui.bind_letters("ãçáéíóúâêôõà")
     work = Path(tempfile.mkdtemp(prefix="desk-manual-"))
-    if args.probe:
-        probe(work, args.probe)
-        return
-    for clip in args.clips or CLIPS:
-        print(f"==> {clip} ({LANG})", flush=True)
-        CLIPS[clip](work)
+    try:
+        if args.probe:
+            probe(work, args.probe)
+            return
+        for clip in args.clips or CLIPS:
+            print(f"==> {clip} ({LANG})", flush=True)
+            CLIPS[clip](work)
+    finally:
+        shutil.rmtree(work, ignore_errors=True)
 
 
 if __name__ == "__main__":

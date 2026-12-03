@@ -26,6 +26,7 @@ export XDG_CONFIG_HOME XDG_DATA_HOME XDG_CACHE_HOME
 XDG_CONFIG_HOME=$(mktemp -d)
 XDG_DATA_HOME=$(mktemp -d)
 XDG_CACHE_HOME=$(mktemp -d)
+trap 'rm -rf "$XDG_CONFIG_HOME" "$XDG_DATA_HOME" "$XDG_CACHE_HOME"' EXIT
 mkdir -p "$XDG_CONFIG_HOME/gtk-4.0"
 # GNOME's own font and the buttons of its windows, Close alone.
 printf '[Settings]\ngtk-font-name=Adwaita Sans 11\ngtk-decoration-layout=appmenu:close\ngtk-cursor-blink=false\ngtk-cursor-theme-name=Adwaita\ngtk-cursor-theme-size=24\n' \
