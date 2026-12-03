@@ -4202,6 +4202,29 @@ paragraph, and objects on a second page.
   Esperanto, Basque, Galician, Hebrew, Croatian, Lithuanian, Latvian, Norwegian Bokmål
   and Nynorsk, Occitan and Slovenian.
 
+### 3 December: the end of W6, checked on the Mac
+
+- *The session on the Mac (step 12, #NNN):* with Hebrew and Japanese
+  input sources added for it and removed after it, as in steps 2 and 9.
+  Pages 15.4 draws a USDZ model with a red light of its own, and one
+  with a camera of its own, as it draws the model with neither: it
+  ignores both, as Desk does, so B-095 closes. Reverse Table Direction
+  keeps merged cells merged and mirrors them, as Desk lays them out, so
+  B-041 closes. Word opened the table from right to left that Desk
+  exports with its first column on the right and its merged header
+  kept, but the text of its cells on the left; Desk now writes the
+  paragraphs of those cells from right to left too.
+- *Headers in vertical text:* Pages keeps headers and footers across,
+  at the top and the bottom of the page, where Desk turns them with the
+  page. Added to B-100, in X1.
+- *Moved to X1 by the owner (B-045):* the breaks of the dictionary of
+  macOS in hyphenation.
+- *Not checked:* what VoiceOver reads in Pages, as it speaks aloud on
+  the owner's Mac, and F1 in the installed Flatpak on a GNOME desktop,
+  which this environment does not have.
+- *W6 closed:* B-040 closes with what W6 did and what it moved to X1
+  (B-099, B-100); the backlog of the phase is empty.
+
 ## Decisions, with their reasons and consequences
 
 Ids `D-nnn` and `R-nnn` are those of [decisions.md](decisions.md).
@@ -4658,7 +4681,7 @@ the owner started W3, Writer structure and templates, the same day.
 W3 ended on 27 November, and W4, Writer objects and charts of 15,
 started the same day. W4 ended on 28 November, and W5, Writer files,
 started the same day. W5 ended on 30 November, and W6, the last phase
-of Writer, started the same day. The three
+of Writer, started the same day; it ended on 3 December. The three
 apps can advance side by side: six phases of Writer, five of Tables, five
 of Slides, and a last phase across the apps before version 1.0.
 

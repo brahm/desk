@@ -184,6 +184,13 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
   symbols, such as pt, % and °, in every language, also where a
   translation does not start with the unit, as in Korean, Hindi, Czech
   and Hungarian (#377).
+* Fixed: A table from right to left exported to Word has the text of
+  its cells from the right, as Word showed on the Mac (#NNN).
+* Changed: what the validation on the Mac of W6 found; hyphenation by
+  the dictionary of macOS and upright headers in vertical text go to X1
+  (#NNN).
+* Changed: Writer finish (W6) is closed; what it left goes to X1
+  (#NNN).
 
 * Added: The plan of phase W5 of Desk Writer, its files: opening Word
   and current Pages documents and LibreOffice ODT in full, exporting

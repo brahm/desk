@@ -40,8 +40,8 @@ backlog	B-036	open
 backlog	B-037	open
 backlog	B-038	done
 backlog	B-039	done
-backlog	B-040	open
-backlog	B-041	open
+backlog	B-040	done
+backlog	B-041	done
 backlog	B-042	open
 backlog	B-043	done
 backlog	B-044	done
@@ -95,7 +95,7 @@ backlog	B-091	done
 backlog	B-092	done
 backlog	B-093	done
 backlog	B-094	done
-backlog	B-095	open
+backlog	B-095	done
 backlog	B-096	done
 backlog	B-097	done
 backlog	B-098	done
@@ -569,7 +569,7 @@ feature	W067	done
 feature	W068	out
 feature	W069	out
 feature	W070	out
-feature	W071	partial
+feature	W071	done
 feature	W072	done
 feature	W073	done
 feature	W074	done
@@ -637,7 +637,7 @@ feature	W135	done
 feature	W136	done
 feature	W137	done
 feature	W138	done
-feature	W139	partial
+feature	W139	done
 feature	W140	done
 feature	W141	review
 feature	W142	review
@@ -691,5 +691,5 @@ phase	W2	done
 phase	W3	done
 phase	W4	done
 phase	W5	done
-phase	W6	in-progress
+phase	W6	done
 phase	X1	not-started
