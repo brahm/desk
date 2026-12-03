@@ -1,0 +1,898 @@
+# Norwegian Nynorsk translation of Desk.
+# Copyright (C) 2026 Desk contributors
+# This file is distributed under the same license as the Desk package.
+# Translated by Claude (D-034). Native speakers: please review it and
+# report or correct what reads wrong at https://github.com/brahm/desk/issues.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Desk\n"
+"Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
+"POT-Creation-Date: 2026-12-01 00:57+0000\n"
+"PO-Revision-Date: 2026-12-01 06:00+0000\n"
+"Last-Translator: Claude (machine translation, to be reviewed)\n"
+"Language-Team: Norwegian Nynorsk\n"
+"Language: nn\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. Put one translator per line, in the form NAME <EMAIL>, YEAR1, YEAR2
+msgctxt "_"
+msgid "translator-credits"
+msgstr "Desk-bidragsytarar"
+
+#. (itstool) path: credit/name
+#: help/C/accessibility.page:11 help/C/documents-export.page:11
+#: help/C/documents-new.page:11 help/C/documents-save.page:11
+#: help/C/find.page:11 help/C/index.page:10 help/C/mail-merge.page:11
+#: help/C/objects.page:11 help/C/pages-setup.page:11 help/C/review.page:11
+#: help/C/shortcuts.page:11 help/C/tables-charts.page:11
+#: help/C/text-format.page:11 help/C/text-languages.page:11
+msgid "Desk contributors"
+msgstr "Desk-bidragsytarar"
+
+#. (itstool) path: info/desc
+#: help/C/accessibility.page:14
+msgid "Use Desk Writer with a screen reader or the keyboard alone."
+msgstr "Bruk Desk Writer med ein skjermlesar eller berre med tastaturet."
+
+#. (itstool) path: page/title
+#: help/C/accessibility.page:17
+msgid "Accessibility"
+msgstr "Tilgjenge"
+
+#. (itstool) path: page/p
+#: help/C/accessibility.page:19
+msgid ""
+"Desk Writer works with the Orca screen reader. Orca reads the text, the "
+"cells of tables and the selected objects with their descriptions. As the "
+"cursor comes into a comment or a tracked change, Orca says it with its "
+"author."
+msgstr ""
+"Desk Writer verkar med skjermlesaren Orca. Orca les teksten, cellene i "
+"tabellar og dei merkte objekta med skildringane deira. Når markøren kjem inn "
+"i ein kommentar eller ei spora endring, seier Orca han saman med forfattaren."
+
+#. (itstool) path: page/p
+#: help/C/accessibility.page:24
+msgid "Every command can be reached from the keyboard:"
+msgstr "Alle kommandoar kan nåast frå tastaturet:"
+
+#. (itstool) path: item/p
+#: help/C/accessibility.page:26
+msgid "<key>F10</key> opens the <gui>Main Menu</gui>."
+msgstr "<key>F10</key> opnar <gui>Hovudmeny</gui>."
+
+#. (itstool) path: item/p
+#: help/C/accessibility.page:27
+msgid ""
+"<keyseq><key>Ctrl</key><key>/</key></keyseq> searches all the commands by "
+"name, and runs the one you pick."
+msgstr ""
+"<keyseq><key>Ctrl</key><key>/</key></keyseq> søkjer i alle kommandoane etter "
+"namn og køyrer den du vel."
+
+#. (itstool) path: item/p
+#: help/C/accessibility.page:29
+msgid ""
+"<keyseq><key>Shift</key><key>F10</key></keyseq> opens the menu of the text "
+"or of the object."
+msgstr ""
+"<keyseq><key>Shift</key><key>F10</key></keyseq> opnar menyen for teksten "
+"eller objektet."
+
+#. (itstool) path: item/p
+#: help/C/accessibility.page:31
+msgid ""
+"<keyseq><key>Ctrl</key><key>?</key></keyseq> lists the keyboard shortcuts."
+msgstr "<keyseq><key>Ctrl</key><key>?</key></keyseq> viser tastatursnarvegane."
+
+#. (itstool) path: page/p
+#: help/C/accessibility.page:35
+msgid ""
+"To make pictures readable to those who cannot see them, give them a <link "
+"xref=\"objects#description\">description</link>."
+msgstr ""
+"For at bilete skal kunna forståast av dei som ikkje kan sjå dei, gje dei ei "
+"<link xref=\"objects#description\">skildring</link>."
+
+#. (itstool) path: info/desc
+#: help/C/documents-export.page:14
+msgid "Make a PDF, a Word document or an EPUB book, or print."
+msgstr "Lag ein PDF, eit Word-dokument eller ei EPUB-bok, eller skriv ut."
+
+#. (itstool) path: page/title
+#: help/C/documents-export.page:17
+msgid "Export and print"
+msgstr "Eksporter og skriv ut"
+
+#. (itstool) path: page/p
+#: help/C/documents-export.page:19
+msgid ""
+"Open the <gui>Main Menu</gui> and choose <gui>Export To</gui>, then the "
+"format:"
+msgstr ""
+"Opna <gui>Hovudmeny</gui> og vel <gui>Eksporter til</gui>, deretter formatet:"
+
+#. (itstool) path: item/title
+#: help/C/documents-export.page:22
+msgid "<gui>PDF…</gui>"
+msgstr "<gui>PDF…</gui>"
+
+#. (itstool) path: item/p
+#: help/C/documents-export.page:23
+msgid "For a document that looks the same everywhere."
+msgstr "For eit dokument som ser likt ut overalt."
+
+#. (itstool) path: item/title
+#: help/C/documents-export.page:24
+msgid "<gui>Word…</gui>"
+msgstr "<gui>Word…</gui>"
+
+#. (itstool) path: item/p
+#: help/C/documents-export.page:25
+msgid "For people who use Microsoft Word."
+msgstr "For folk som brukar Microsoft Word."
+
+#. (itstool) path: item/title
+#: help/C/documents-export.page:26
+msgid "<gui>EPUB…</gui>"
+msgstr "<gui>EPUB…</gui>"
+
+#. (itstool) path: item/p
+#: help/C/documents-export.page:27
+msgid "For a book that e-readers flow to their screens."
+msgstr "For ei bok som lesebrett tilpassar til skjermane sine."
+
+#. (itstool) path: page/p
+#: help/C/documents-export.page:30
+msgid ""
+"To print, choose <guiseq><gui>Main Menu</gui><gui>Print…</gui></guiseq>."
+msgstr ""
+"For å skriva ut, vel <guiseq><gui>Hovudmeny</gui><gui>Skriv ut…</gui></"
+"guiseq>."
+
+#. (itstool) path: page/p
+#: help/C/documents-export.page:32
+msgid ""
+"When a document is large, <guiseq><gui>Main Menu</gui><gui>Reduce File Size…"
+"</gui></guiseq> makes its pictures and movies smaller."
+msgstr ""
+"Når eit dokument er stort, gjer <guiseq><gui>Hovudmeny</gui><gui>Minsk "
+"filstorleik…</gui></guiseq> bileta og filmane i det mindre."
+
+#. (itstool) path: info/desc
+#: help/C/documents-new.page:14
+msgid "Start from a template or a blank page, or open a document."
+msgstr "Byrj frå ein mal eller ei tom side, eller opna eit dokument."
+
+#. (itstool) path: page/title
+#: help/C/documents-new.page:17
+msgid "Start a document"
+msgstr "Byrj eit dokument"
+
+#. (itstool) path: page/p
+#: help/C/documents-new.page:19
+msgid ""
+"Press <keyseq><key>Ctrl</key><key>N</key></keyseq> to start a new document. "
+"Unless you chose a template for new documents in <gui>Preferences</gui>, the "
+"template chooser shows: pick <gui>Blank</gui> or one of the templates, and "
+"the new document opens in a tab of the window."
+msgstr ""
+"Trykk <keyseq><key>Ctrl</key><key>N</key></keyseq> for å byrja eit nytt "
+"dokument. Med mindre du har valt ein mal for nye dokument i "
+"<gui>Innstillingar</gui>, vert malveljaren vist: vel <gui>Tom</gui> eller "
+"ein av malane, så vert det nye dokumentet opna i ei fane i vindauget."
+
+#. (itstool) path: page/p
+#: help/C/documents-new.page:25
+msgid ""
+"To open a document, press <keyseq><key>Ctrl</key><key>O</key></keyseq>, or "
+"choose <guiseq><gui>Main Menu</gui><gui>Open Recent</gui></guiseq> for one "
+"you used lately. Desk Writer opens OpenDocument text (<file>.odt</file>), "
+"Word (<file>.docx</file>) and Pages (<file>.pages</file>) documents."
+msgstr ""
+"For å opna eit dokument, trykk <keyseq><key>Ctrl</key><key>O</key></keyseq>, "
+"eller vel <guiseq><gui>Hovudmeny</gui><gui>Opna nyleg brukte</gui></guiseq> "
+"for eit du har brukt nyleg. Desk Writer opnar OpenDocument-tekst "
+"(<file>.odt</file>), Word- (<file>.docx</file>) og Pages-dokument "
+"(<file>.pages</file>)."
+
+#. (itstool) path: note/p
+#: help/C/documents-new.page:32
+msgid ""
+"A document saved as a template with <guiseq><gui>Main Menu</gui><gui>Save as "
+"Template…</gui></guiseq> shows under <gui>My Templates</gui> in the template "
+"chooser."
+msgstr ""
+"Eit dokument som er lagra som mal med <guiseq><gui>Hovudmeny</gui><gui>Lagra "
+"som mal…</gui></guiseq>, vert vist under <gui>Malane mine</gui> i "
+"malveljaren."
+
+#. (itstool) path: info/desc
+#: help/C/documents-save.page:14
+msgid "Save a document, go back to a version, protect it with a password."
+msgstr ""
+"Lagra eit dokument, gå tilbake til ein versjon, vern det med eit passord."
+
+#. (itstool) path: page/title
+#: help/C/documents-save.page:17
+msgid "Save and keep versions"
+msgstr "Lagra og ta vare på versjonar"
+
+#. (itstool) path: page/p
+#: help/C/documents-save.page:19
+msgid ""
+"Press <keyseq><key>Ctrl</key><key>S</key></keyseq> to save. A new document "
+"asks for a name and a folder; Desk Writer saves in the OpenDocument format, "
+"<file>.odt</file>."
+msgstr ""
+"Trykk <keyseq><key>Ctrl</key><key>S</key></keyseq> for å lagra. Eit nytt "
+"dokument ber om eit namn og ei mappe; Desk Writer lagrar i OpenDocument-"
+"formatet, <file>.odt</file>."
+
+#. (itstool) path: page/p
+#: help/C/documents-save.page:23
+msgid ""
+"Once a document has a file, Desk Writer saves it on its own as you type, so "
+"closing it does not ask to save. It keeps the document as it was when you "
+"opened it, and each time you press <keyseq><key>Ctrl</key><key>S</key></"
+"keyseq>, as a version."
+msgstr ""
+"Når eit dokument har ei fil, lagrar Desk Writer det av seg sjølv medan du "
+"skriv, så du vert ikkje spurd om å lagra når du lèt det att. Han held på "
+"dokumentet slik det var då du opna det, og kvar gong du trykkjer "
+"<keyseq><key>Ctrl</key><key>S</key></keyseq>, som ein versjon."
+
+#. (itstool) path: steps/title
+#: help/C/documents-save.page:29
+msgid "Go back to an earlier version"
+msgstr "Gå tilbake til ein tidlegare versjon"
+
+#. (itstool) path: item/p
+#: help/C/documents-save.page:30
+msgid "Open the <gui>Main Menu</gui> and choose <gui>Browse Versions…</gui>."
+msgstr "Opna <gui>Hovudmeny</gui> og vel <gui>Bla gjennom versjonar…</gui>."
+
+#. (itstool) path: item/p
+#: help/C/documents-save.page:31
+msgid "Pick the version and restore it."
+msgstr "Vel versjonen og gjenopprett han."
+
+#. (itstool) path: section/title
+#: help/C/documents-save.page:35
+msgid "Protect a document"
+msgstr "Vern eit dokument"
+
+#. (itstool) path: section/p
+#: help/C/documents-save.page:36
+msgid ""
+"<guiseq><gui>Main Menu</gui><gui>Set Password…</gui></guiseq> asks for the "
+"password each time the document opens. A hint helps you remember it: without "
+"the password, the document cannot be opened."
+msgstr ""
+"<guiseq><gui>Hovudmeny</gui><gui>Set passord…</gui></guiseq> ber om "
+"passordet kvar gong dokumentet vert opna. Eit hint hjelper deg å hugsa det: "
+"utan passordet kan dokumentet ikkje opnast."
+
+#. (itstool) path: section/p
+#: help/C/documents-save.page:39
+msgid ""
+"<guiseq><gui>Main Menu</gui><gui>Lock Document</gui></guiseq> keeps the "
+"document from changes until you unlock it from the banner at the top of the "
+"window."
+msgstr ""
+"<guiseq><gui>Hovudmeny</gui><gui>Lås dokumentet</gui></guiseq> hindrar "
+"endringar i dokumentet til du låser det opp frå banneret øvst i vindauget."
+
+#. (itstool) path: info/desc
+#: help/C/find.page:14
+msgid "Find and replace text, and check the spelling and grammar."
+msgstr "Finn og byt ut tekst, og kontroller staving og grammatikk."
+
+#. (itstool) path: page/title
+#: help/C/find.page:17
+msgid "Find and check spelling"
+msgstr "Finn og kontroller staving"
+
+#. (itstool) path: page/p
+#: help/C/find.page:19
+msgid ""
+"Press <keyseq><key>Ctrl</key><key>F</key></keyseq> to find text; "
+"<keyseq><key>Ctrl</key><key>G</key></keyseq> goes to the next match. "
+"<keyseq><key>Ctrl</key><key>H</key></keyseq> replaces it, and <gui>Replace "
+"All</gui> replaces every match."
+msgstr ""
+"Trykk <keyseq><key>Ctrl</key><key>F</key></keyseq> for å finna tekst; "
+"<keyseq><key>Ctrl</key><key>G</key></keyseq> går til neste treff. "
+"<keyseq><key>Ctrl</key><key>H</key></keyseq> byter det ut, og <gui>Byt ut "
+"alle</gui> byter ut alle treff."
+
+#. (itstool) path: page/p
+#: help/C/find.page:24
+msgid ""
+"Misspelled words are underlined as you type. Right-click one to choose a "
+"correction, or press <keyseq><key>Ctrl</key><key>;</key></keyseq> to go to "
+"the next misspelled word. <gui>Spelling and Grammar</gui> in the menu of the "
+"text checks the grammar too."
+msgstr ""
+"Feilstava ord vert understreka medan du skriv. Høgreklikk på eitt for å "
+"velja ei retting, eller trykk <keyseq><key>Ctrl</key><key>;</key></keyseq> "
+"for å gå til neste feilstava ord. <gui>Staving og grammatikk</gui> i "
+"tekstmenyen kontrollerer òg grammatikken."
+
+#. (itstool) path: info/desc
+#: help/C/index.page:13
+msgid "The guide to Desk Writer, the word processor of Desk."
+msgstr "Rettleiinga til Desk Writer, tekstbehandlaren i Desk."
+
+#. (itstool) path: page/title
+#: help/C/index.page:16
+msgid "Desk Writer Help"
+msgstr "Hjelp for Desk Writer"
+
+#. (itstool) path: section/title
+#: help/C/index.page:19
+msgid "Documents"
+msgstr "Dokument"
+
+#. (itstool) path: section/title
+#: help/C/index.page:23
+msgid "Text"
+msgstr "Tekst"
+
+#. (itstool) path: section/title
+#: help/C/index.page:27
+msgid "Pages"
+msgstr "Sider"
+
+#. (itstool) path: section/title
+#: help/C/index.page:31
+msgid "Objects"
+msgstr "Objekt"
+
+#. (itstool) path: section/title
+#: help/C/index.page:35
+msgid "Review"
+msgstr "Gjennomgang"
+
+#. (itstool) path: section/title
+#: help/C/index.page:39
+msgid "Tips"
+msgstr "Tips"
+
+#. (itstool) path: info/desc
+#: help/C/mail-merge.page:14
+msgid "Make one letter for each person of a list."
+msgstr "Lag eitt brev for kvar person på ei liste."
+
+#. (itstool) path: page/title
+#: help/C/mail-merge.page:17
+msgid "Mail merge"
+msgstr "Brevfletting"
+
+#. (itstool) path: item/p
+#: help/C/mail-merge.page:20
+msgid ""
+"Put a field for each piece of data where it goes, with <guiseq><gui>Insert</"
+"gui><gui>Field</gui><gui>Mail Merge Field</gui></guiseq>."
+msgstr ""
+"Set eit felt for kvar opplysning der ho skal stå, med <guiseq><gui>Set inn</"
+"gui><gui>Felt</gui><gui>Flettefelt</gui></guiseq>."
+
+#. (itstool) path: item/p
+#: help/C/mail-merge.page:22
+msgid ""
+"In the <gui>Document</gui> tab, under <gui>Mail Merge</gui>, choose the "
+"source: a spreadsheet or your contacts."
+msgstr ""
+"I fana <gui>Dokument</gui>, under <gui>Brevfletting</gui>, vel du kjelda: "
+"eit rekneark eller kontaktane dine."
+
+#. (itstool) path: item/p
+#: help/C/mail-merge.page:24
+msgid ""
+"The preview shows the data of each record, and its arrows step through them."
+msgstr ""
+"Førehandsvisinga viser dataa for kvar post, og pilene blar gjennom dei."
+
+#. (itstool) path: item/p
+#: help/C/mail-merge.page:26
+msgid "Press <gui>Merge</gui>. A new document holds a copy for each record."
+msgstr ""
+"Trykk <gui>Flett</gui>. Eit nytt dokument inneheld ein kopi for kvar post."
+
+#. (itstool) path: info/desc
+#: help/C/objects.page:14
+msgid "Pictures, movies, shapes, text boxes and 3D objects."
+msgstr "Bilete, filmar, figurar, tekstboksar og 3D-objekt."
+
+#. (itstool) path: page/title
+#: help/C/objects.page:17
+msgid "Add pictures, shapes and other objects"
+msgstr "Legg til bilete, figurar og andre objekt"
+
+#. (itstool) path: page/p
+#: help/C/objects.page:19
+msgid ""
+"The buttons of the header bar add objects: <gui>Table</gui>, <gui>Chart</"
+"gui>, <gui>Text Box</gui>, <gui>Shape</gui> and <gui>Media</gui>, which "
+"chooses an image, a movie or a sound, or a 3D object. <keyseq><key>Ctrl</"
+"key><key>Alt</key><key>P</key></keyseq> chooses an image, a movie or a sound."
+msgstr ""
+"Knappane på topplinja legg til objekt: <gui>Tabell</gui>, <gui>Diagram</"
+"gui>, <gui>Tekstboks</gui>, <gui>Figur</gui> og <gui>Media</gui>, som vel "
+"eit bilete, ein film, ein lyd eller eit 3D-objekt. <keyseq><key>Ctrl</"
+"key><key>Alt</key><key>P</key></keyseq> vel eit bilete, ein film eller ein "
+"lyd."
+
+#. (itstool) path: page/p
+#: help/C/objects.page:25
+msgid ""
+"Drag an object to move it, or its handles to change its size. The "
+"<gui>Arrange</gui> tab of the <gui>Inspector</gui> sets its exact size, its "
+"position, its turn and how the text wraps around it. The arrow keys nudge "
+"the selected objects."
+msgstr ""
+"Dra eit objekt for å flytta det, eller handtaka for å endra storleiken. Fana "
+"<gui>Ordna</gui> i <gui>Inspektør</gui> set nøyaktig storleik, plassering, "
+"rotasjon og korleis teksten vert broten rundt det. Piltastane skuvar dei "
+"merkte objekta litt."
+
+#. (itstool) path: section/title
+#: help/C/objects.page:31
+msgid "Describe a picture"
+msgstr "Skildra eit bilete"
+
+#. (itstool) path: section/p
+#: help/C/objects.page:32
+msgid ""
+"Select the picture and type what it shows in <gui>Description</gui>, in the "
+"<gui>Image</gui> tab. A screen reader reads the description to those who "
+"cannot see the picture, and it is kept in the files you save and export."
+msgstr ""
+"Merk biletet og skriv kva det viser i <gui>Skildring</gui>, i fana "
+"<gui>Bilete</gui>. Ein skjermlesar les skildringa for dei som ikkje kan sjå "
+"biletet, og ho vert halden på i filene du lagrar og eksporterer."
+
+#. (itstool) path: info/desc
+#: help/C/pages-setup.page:14
+msgid "Paper size, orientation, margins, headers and footers, sections."
+msgstr ""
+"Papirstorleik, retning, margar, topptekstar og botntekstar, inndelingar."
+
+#. (itstool) path: page/title
+#: help/C/pages-setup.page:17
+msgid "Set up the pages"
+msgstr "Set opp sidene"
+
+#. (itstool) path: page/p
+#: help/C/pages-setup.page:19
+msgid ""
+"The <gui>Document</gui> tab of the <gui>Inspector</gui> sets the paper size, "
+"the orientation, the margins and <gui>Facing Pages</gui>, and turns the "
+"headers and footers on and off. Click in a header or footer on the page to "
+"type in it; <guiseq><gui>Insert</gui><gui>Field</gui><gui>Page Number</gui></"
+"guiseq> puts the number of the page in it."
+msgstr ""
+"Fana <gui>Dokument</gui> i <gui>Inspektør</gui> set papirstorleik, retning, "
+"margar og <gui>Motståande sider</gui>, og slår topptekstar og botntekstar av "
+"og på. Klikk i ein topptekst eller botntekst på sida for å skriva i han; "
+"<guiseq><gui>Set inn</gui><gui>Felt</gui><gui>Sidetal</gui></guiseq> set inn "
+"sidetalet."
+
+#. (itstool) path: page/p
+#: help/C/pages-setup.page:25
+msgid ""
+"A section starts with <guiseq><gui>Insert</gui><gui>Break</gui><gui>Section "
+"Break</gui></guiseq>. The <gui>Section</gui> tab sets its own columns, "
+"headers and footers, and where its page numbers start."
+msgstr ""
+"Ei inndeling byrjar med <guiseq><gui>Set inn</gui><gui>Skift</"
+"gui><gui>Inndelingsskift</gui></guiseq>. Fana <gui>Inndeling</gui> set eigne "
+"spalter, topptekstar og botntekstar, og kvar sidetala byrjar."
+
+#. (itstool) path: page/p
+#: help/C/pages-setup.page:29
+msgid ""
+"A page layout document places text boxes and objects freely on its pages, as "
+"for a flyer or a poster. <guiseq><gui>Main Menu</gui><gui>Convert to Page "
+"Layout…</gui></guiseq> turns a document into one."
+msgstr ""
+"Eit sideoppsettdokument plasserer tekstboksar og objekt fritt på sidene, som "
+"for ein brosjyre eller ein plakat. <guiseq><gui>Hovudmeny</"
+"gui><gui>Konverter til sideoppsett…</gui></guiseq> gjer eit dokument om til "
+"eit slikt."
+
+#. (itstool) path: page/p
+#: help/C/pages-setup.page:34
+msgid ""
+"The <gui>Info</gui> tab counts the words, characters, paragraphs and pages."
+msgstr "Fana <gui>Info</gui> tel orda, teikna, avsnitta og sidene."
+
+#. (itstool) path: info/desc
+#: help/C/review.page:14
+msgid "Comment on a document and track the changes made to it."
+msgstr "Kommenter eit dokument og spor endringane som vert gjorde i det."
+
+#. (itstool) path: page/title
+#: help/C/review.page:17
+msgid "Comments and tracked changes"
+msgstr "Kommentarar og spora endringar"
+
+#. (itstool) path: page/p
+#: help/C/review.page:19
+msgid ""
+"Select some text and press <gui>Comment</gui> in the header bar, or "
+"<keyseq><key>Ctrl</key><key>Shift</key><key>K</key></keyseq>, then type the "
+"comment. The comments show in the margin and in the <gui>Comments</gui> page "
+"of the sidebar, where they can be answered."
+msgstr ""
+"Merk tekst og trykk <gui>Kommentar</gui> på topplinja, eller "
+"<keyseq><key>Ctrl</key><key>Shift</key><key>K</key></keyseq>, og skriv "
+"kommentaren. Kommentarane vert viste i margen og på sida <gui>Kommentarar</"
+"gui> i sidepanelet, der dei kan svarast på."
+
+#. (itstool) path: section/title
+#: help/C/review.page:25
+msgid "Track changes"
+msgstr "Spor endringar"
+
+#. (itstool) path: section/p
+#: help/C/review.page:26
+msgid ""
+"Press <gui>Track Changes</gui> in the bar of comments and changes. From then "
+"on, what is typed and deleted shows in the color of its author until it is "
+"accepted or rejected. The menu of the bar accepts or rejects the change "
+"selected, or all of them, and turns tracking off."
+msgstr ""
+"Trykk <gui>Spor endringar</gui> på linja for kommentarar og endringar. Frå "
+"då av vert det som vert skrive og sletta, vist i fargen til forfattaren til "
+"det vert godteke eller avvist. Menyen på linja godtek eller avviser den "
+"merkte endringa, eller alle, og slår av sporinga."
+
+#. (itstool) path: section/p
+#: help/C/review.page:31
+msgid ""
+"<gui>Previous</gui> and <gui>Next</gui> in the bar go through the comments "
+"and the changes in the order of the pages."
+msgstr ""
+"<gui>Førre</gui> og <gui>Neste</gui> på linja går gjennom kommentarane og "
+"endringane i rekkjefølgja til sidene."
+
+#. (itstool) path: info/desc
+#: help/C/shortcuts.page:14
+msgid "The keys that do the most common things."
+msgstr "Tastane som gjer dei vanlegaste tinga."
+
+#. (itstool) path: page/title
+#: help/C/shortcuts.page:17
+msgid "Keyboard shortcuts"
+msgstr "Tastatursnarvegar"
+
+#. (itstool) path: page/p
+#: help/C/shortcuts.page:19
+msgid ""
+"Press <keyseq><key>Ctrl</key><key>?</key></keyseq>, or choose "
+"<guiseq><gui>Main Menu</gui><gui>Keyboard Shortcuts</gui></guiseq>, to see "
+"them all."
+msgstr ""
+"Trykk <keyseq><key>Ctrl</key><key>?</key></keyseq>, eller vel "
+"<guiseq><gui>Hovudmeny</gui><gui>Tastatursnarvegar</gui></guiseq>, for å sjå "
+"alle."
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:23
+msgid "<keyseq><key>Ctrl</key><key>N</key></keyseq>"
+msgstr "<keyseq><key>Ctrl</key><key>N</key></keyseq>"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:23
+msgid "New document"
+msgstr "Nytt dokument"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:24
+msgid "<keyseq><key>Ctrl</key><key>O</key></keyseq>"
+msgstr "<keyseq><key>Ctrl</key><key>O</key></keyseq>"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:24
+msgid "Open a document"
+msgstr "Opna eit dokument"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:25
+msgid "<keyseq><key>Ctrl</key><key>S</key></keyseq>"
+msgstr "<keyseq><key>Ctrl</key><key>S</key></keyseq>"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:25
+msgid "Save"
+msgstr "Lagra"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:26
+msgid "<keyseq><key>Ctrl</key><key>Z</key></keyseq>"
+msgstr "<keyseq><key>Ctrl</key><key>Z</key></keyseq>"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:26
+msgid "Undo"
+msgstr "Angra"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:27
+msgid "<keyseq><key>Ctrl</key><key>F</key></keyseq>"
+msgstr "<keyseq><key>Ctrl</key><key>F</key></keyseq>"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:27
+msgid "Find and replace"
+msgstr "Finn og byt ut"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:28
+msgid "<keyseq><key>Ctrl</key><key>Alt</key><key>I</key></keyseq>"
+msgstr "<keyseq><key>Ctrl</key><key>Alt</key><key>I</key></keyseq>"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:28
+msgid "Show the Inspector"
+msgstr "Vis inspektøren"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:29
+msgid "<key>F9</key>"
+msgstr "<key>F9</key>"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:29
+msgid "Show the sidebar"
+msgstr "Vis sidepanelet"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:30
+msgid "<keyseq><key>Ctrl</key><key>/</key></keyseq>"
+msgstr "<keyseq><key>Ctrl</key><key>/</key></keyseq>"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:30
+msgid "Search the commands"
+msgstr "Søk etter kommandoar"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:31
+msgid "<key>F1</key>"
+msgstr "<key>F1</key>"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:31
+msgid "This help"
+msgstr "Denne hjelpa"
+
+#. (itstool) path: info/desc
+#: help/C/tables-charts.page:14
+msgid "Add a table or a chart and format its cells."
+msgstr "Legg til ein tabell eller eit diagram og formater cellene."
+
+#. (itstool) path: page/title
+#: help/C/tables-charts.page:17
+msgid "Tables and charts"
+msgstr "Tabellar og diagram"
+
+#. (itstool) path: page/p
+#: help/C/tables-charts.page:19
+msgid ""
+"Press <gui>Table</gui> in the header bar and pick a table. Click a cell to "
+"type in it; <key>Tab</key> goes to the next cell. The <gui>Table</gui> and "
+"<gui>Cell</gui> tabs of the <gui>Inspector</gui> set the rows, the columns, "
+"the borders and the format of the numbers."
+msgstr ""
+"Trykk <gui>Tabell</gui> på topplinja og vel ein tabell. Klikk i ei celle for "
+"å skriva i henne; <key>Tab</key> går til neste celle. Fanene <gui>Tabell</"
+"gui> og <gui>Celle</gui> i <gui>Inspektør</gui> set rader, kolonnar, "
+"kantlinjer og talformat."
+
+#. (itstool) path: page/p
+#: help/C/tables-charts.page:25
+msgid ""
+"A cell that starts with <key>=</key> holds a formula, which works out its "
+"value from other cells."
+msgstr ""
+"Ei celle som byrjar med <key>=</key>, inneheld ein formel, som reknar ut "
+"verdien frå andre celler."
+
+#. (itstool) path: page/p
+#: help/C/tables-charts.page:28
+msgid ""
+"Press <gui>Chart</gui> to add a chart; its data are edited in a table of "
+"their own, and the <gui>Chart</gui>, <gui>Axis</gui> and <gui>Series</gui> "
+"tabs set its look."
+msgstr ""
+"Trykk <gui>Diagram</gui> for å leggja til eit diagram; dataa vert redigerte "
+"i ein eigen tabell, og fanene <gui>Diagram</gui>, <gui>Akse</gui> og "
+"<gui>Seriar</gui> set utsjånaden."
+
+#. (itstool) path: info/desc
+#: help/C/text-format.page:14
+msgid "Change the font, the style of paragraphs and lists."
+msgstr "Endra skrift, avsnittsstil og lister."
+
+#. (itstool) path: page/title
+#: help/C/text-format.page:17
+msgid "Format text"
+msgstr "Formater tekst"
+
+#. (itstool) path: page/p
+#: help/C/text-format.page:19
+msgid ""
+"Select the text and use the <gui>Style</gui> tab of the <gui>Inspector</"
+"gui>, which <keyseq><key>Ctrl</key><key>Alt</key><key>I</key></keyseq> shows "
+"and hides. It has the paragraph style, the font, its size and color, the "
+"alignment, the spacing and the lists."
+msgstr ""
+"Merk teksten og bruk fana <gui>Stil</gui> i <gui>Inspektør</gui>, som "
+"<keyseq><key>Ctrl</key><key>Alt</key><key>I</key></keyseq> viser og gøymer. "
+"Ho har avsnittsstilen, skrifta, storleiken og fargen, justeringa, avstanden "
+"og listene."
+
+#. (itstool) path: page/p
+#: help/C/text-format.page:24
+msgid ""
+"<keyseq><key>Ctrl</key><key>B</key></keyseq>, <keyseq><key>Ctrl</key><key>I</"
+"key></keyseq> and <keyseq><key>Ctrl</key><key>U</key></keyseq> make the "
+"selection bold, italic or underlined."
+msgstr ""
+"<keyseq><key>Ctrl</key><key>B</key></keyseq>, <keyseq><key>Ctrl</key><key>I</"
+"key></keyseq> og <keyseq><key>Ctrl</key><key>U</key></keyseq> gjer det "
+"merkte feit, kursiv eller understreka."
+
+#. (itstool) path: section/title
+#: help/C/text-format.page:30
+msgid "Paragraph and character styles"
+msgstr "Avsnitts- og teiknstilar"
+
+#. (itstool) path: section/p
+#: help/C/text-format.page:31
+msgid ""
+"A style gives the same look to every paragraph that has it. Choose one from "
+"the paragraph style at the top of the <gui>Style</gui> tab, or show the "
+"styles in the sidebar with <keyseq><key>Ctrl</key><key>Shift</key><key>T</"
+"key></keyseq>. When you change a paragraph that has a style, the style shows "
+"the change, which you can apply to the style so that all its paragraphs "
+"follow."
+msgstr ""
+"Ein stil gjev den same utsjånaden til kvart avsnitt som har han. Vel ein frå "
+"avsnittsstilen øvst i fana <gui>Stil</gui>, eller vis stilane i sidepanelet "
+"med <keyseq><key>Ctrl</key><key>Shift</key><key>T</key></keyseq>. Når du "
+"endrar eit avsnitt som har ein stil, viser stilen endringa, som du kan bruka "
+"på stilen slik at alle avsnitta følgjer."
+
+#. (itstool) path: section/p
+#: help/C/text-format.page:37
+msgid ""
+"To give the look of one paragraph to another, copy its style with "
+"<keyseq><key>Ctrl</key><key>Alt</key><key>C</key></keyseq> and paste it with "
+"<keyseq><key>Ctrl</key><key>Alt</key><key>V</key></keyseq>."
+msgstr ""
+"For å gje utsjånaden til eitt avsnitt til eit anna, kopier stilen med "
+"<keyseq><key>Ctrl</key><key>Alt</key><key>C</key></keyseq> og lim han inn "
+"med <keyseq><key>Ctrl</key><key>Alt</key><key>V</key></keyseq>."
+
+#. (itstool) path: section/title
+#: help/C/text-format.page:43
+msgid "Lists"
+msgstr "Lister"
+
+#. (itstool) path: section/p
+#: help/C/text-format.page:44
+msgid ""
+"Choose a list style under <gui>List</gui> in the <gui>Style</gui> tab. "
+"<key>Tab</key> and <keyseq><key>Shift</key><key>Tab</key></keyseq> at the "
+"start of an item move it a level in or out."
+msgstr ""
+"Vel ein listestil under <gui>Liste</gui> i fana <gui>Stil</gui>. <key>Tab</"
+"key> og <keyseq><key>Shift</key><key>Tab</key></keyseq> i byrjinga av eit "
+"punkt flyttar det eit nivå inn eller ut."
+
+#. (itstool) path: info/desc
+#: help/C/text-languages.page:14
+msgid ""
+"Text from right to left, vertical text, phonetic guides and emphasis marks."
+msgstr ""
+"Tekst frå høgre mot venstre, loddrett tekst, uttalerettleiing og trykkteikn."
+
+#. (itstool) path: page/title
+#: help/C/text-languages.page:17
+msgid "Write in other languages"
+msgstr "Skriv på andre språk"
+
+#. (itstool) path: page/p
+#: help/C/text-languages.page:19
+msgid ""
+"The language and region of a document set how dates, times and numbers are "
+"written. Choose them in <guiseq><gui>Main Menu</gui><gui>Language and Region…"
+"</gui></guiseq>."
+msgstr ""
+"Språket og regionen til eit dokument avgjer korleis datoar, klokkeslett og "
+"tal vert skrivne. Vel dei i <guiseq><gui>Hovudmeny</gui><gui>Språk og region…"
+"</gui></guiseq>."
+
+#. (itstool) path: section/title
+#: help/C/text-languages.page:24
+msgid "Right to left"
+msgstr "Høgre mot venstre"
+
+#. (itstool) path: section/p
+#: help/C/text-languages.page:25
+msgid ""
+"For Arabic, Hebrew and other languages written from right to left, select "
+"the paragraphs and press the <gui>Right to Left</gui> button beside the "
+"alignments in the <gui>Style</gui> tab. Lists take their labels on the "
+"right. For a table whose first column is on the right, select the table and "
+"turn on <gui>Right to Left</gui> in the <gui>Table</gui> tab."
+msgstr ""
+"For arabisk, hebraisk og andre språk som vert skrivne frå høgre mot venstre, "
+"merk avsnitta og trykk knappen <gui>Høgre mot venstre</gui> ved sida av "
+"justeringane i fana <gui>Stil</gui>. Lister får etikettane til høgre. For "
+"ein tabell der første kolonne er til høgre, merk tabellen og slå på "
+"<gui>Høgre mot venstre</gui> i fana <gui>Tabell</gui>."
+
+#. (itstool) path: section/title
+#: help/C/text-languages.page:34
+msgid "Vertical text"
+msgstr "Loddrett tekst"
+
+#. (itstool) path: section/p
+#: help/C/text-languages.page:35
+msgid ""
+"For Chinese, Japanese and Korean written in columns, turn on <gui>Vertical "
+"Text</gui> in the <gui>Document</gui> tab of the <gui>Inspector</gui>. Lines "
+"then run from top to bottom and from the right of the page to the left."
+msgstr ""
+"For kinesisk, japansk og koreansk skrive i spalter, slå på <gui>Loddrett "
+"tekst</gui> i fana <gui>Dokument</gui> i <gui>Inspektør</gui>. Linjene går "
+"då ovanfrå og ned og frå høgre side av sida mot venstre."
+
+#. (itstool) path: section/title
+#: help/C/text-languages.page:42
+msgid "Phonetic guides and emphasis marks"
+msgstr "Uttalerettleiing og trykkteikn"
+
+#. (itstool) path: section/p
+#: help/C/text-languages.page:43
+msgid ""
+"To show how a word reads above it, select it, press <keyseq><key>Ctrl</"
+"key><key>/</key></keyseq> to search the commands, and choose <gui>Phonetic "
+"Guide Text…</gui>. Type the reading."
+msgstr ""
+"For å visa korleis eit ord vert uttalt over det, merk det, trykk "
+"<keyseq><key>Ctrl</key><key>/</key></keyseq> for å søkja i kommandoane, og "
+"vel <gui>Uttalerettleiing…</gui>. Skriv uttalen."
+
+#. (itstool) path: section/p
+#: help/C/text-languages.page:46
+msgid ""
+"<gui>Emphasis Marks</gui>, in the <gui>Style</gui> tab, puts a dot, a sesame "
+"or a circle by each character of the selection."
+msgstr ""
+"<gui>Trykkteikn</gui> i fana <gui>Stil</gui> set ein prikk, ein sesam eller "
+"ein sirkel ved kvart teikn i det merkte."
+
+#. (itstool) path: p/link
+#: help/C/legal.xml:8
+msgid "GNU General Public License"
+msgstr "GNU General Public License"
+
+#. (itstool) path: license/p
+#: help/C/legal.xml:6
+msgid ""
+"This guide is free software: you can redistribute it and modify it under the "
+"terms of the <_:link-1/>, version 3 or any later version, as Desk itself."
+msgstr ""
+"Denne rettleiinga er fri programvare: du kan vidaredistribuera og endra "
+"henne under vilkåra i <_:link-1/>, versjon 3 eller ein seinare versjon, som "
+"Desk sjølv."

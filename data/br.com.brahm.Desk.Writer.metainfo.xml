@@ -31,6 +31,7 @@
   <summary xml:lang="lv">Rakstiet un formatējiet dokumentus</summary>
   <summary xml:lang="nb">Skriv og formater dokumenter</summary>
   <summary xml:lang="nl">Documenten schrijven en opmaken</summary>
+  <summary xml:lang="nn">Skriv og formater dokument</summary>
   <summary xml:lang="pa">ਦਸਤਾਵੇਜ਼ ਲਿਖੋ ਅਤੇ ਉਹਨਾਂ ਦਾ ਲੇਆਉਟ ਬਣਾਓ</summary>
   <summary xml:lang="pl">Pisz i układaj dokumenty</summary>
   <summary xml:lang="pt">Escreva e pagine documentos</summary>
@@ -210,6 +211,12 @@
       eenvoudige, gerichte apps die zijn gemaakt om samen en met GNOME te
       werken. Het combineert tekstverwerking en pagina-opmaak in één app,
       slaat OpenDocument-tekst op en opent documenten van Pages ’09.
+    </p>
+    <p xml:lang="nn">
+      Desk Writer er tekstbehandlaren i Desk, ei samling enkle og
+      fokuserte kontorprogram laga for å verka saman og med GNOME.
+      Han sameinar tekstbehandling og sideoppsett i eitt program, lagrar
+      OpenDocument-tekst og opnar dokument frå Pages ’09.
     </p>
     <p xml:lang="pa">
       Desk Writer, Desk ਦਾ ਵਰਡ ਪ੍ਰੋਸੈਸਰ ਹੈ, ਜੋ ਸਾਦੀਆਂ ਅਤੇ ਕੇਂਦਰਿਤ
@@ -478,6 +485,14 @@
       versies. Opmerkingen en het bijhouden van wijzigingen, sjablonen,
       Word-bestanden en afdrukken volgen later.
     </p>
+    <p xml:lang="nn">
+      Desk Writer er under utvikling. Tekst, stilar, lister, inndelingar,
+      notar, innhaldslister, bilete, figurar, tekstboksar, media,
+      tabellar og diagram er på plass, i eit vindauge med dokument i
+      faner, inspektøren ved sida og automatisk lagring med versjonar.
+      Kommentarar og sporing av endringar, malar, Word-filer og utskrift
+      kjem seinare.
+    </p>
     <p xml:lang="pa">
       Desk Writer ’ਤੇ ਕੰਮ ਚੱਲ ਰਿਹਾ ਹੈ। ਟੈਕਸਟ, ਸ਼ੈਲੀਆਂ, ਸੂਚੀਆਂ, ਸੈਕਸ਼ਨ, ਨੋਟ,
       ਵਿਸ਼ਾ-ਸੂਚੀਆਂ, ਚਿੱਤਰ, ਆਕਾਰ, ਟੈਕਸਟ ਬਾਕਸ, ਮੀਡੀਆ, ਟੇਬਲ ਅਤੇ ਚਾਰਟ
@@ -588,6 +603,7 @@
       <caption xml:lang="lv">Atskaite ar inspektoru sānos</caption>
       <caption xml:lang="nb">En rapport med inspektøren ved siden</caption>
       <caption xml:lang="nl">Een verslag met het paneel Opmaak ernaast</caption>
+      <caption xml:lang="nn">Ein rapport med inspektøren ved sida</caption>
       <caption xml:lang="pa">ਨਾਲ ਫ਼ਾਰਮੈਟ ਪੈਨ ਵਾਲੀ ਇੱਕ ਰਿਪੋਰਟ</caption>
       <caption xml:lang="pl">Raport z panelem Format obok</caption>
       <caption xml:lang="pt">Um relatório com o painel Formato ao lado</caption>
@@ -627,6 +643,7 @@
       <caption xml:lang="lv">Fontu izvēlne, atvērta no rindas Saime</caption>
       <caption xml:lang="nb">Skriftmenyen, åpnet fra raden Familie</caption>
       <caption xml:lang="nl">Het paneel Lettertypen, geopend vanuit de rij Familie</caption>
+      <caption xml:lang="nn">Skriftmenyen, opna frå rada Familie</caption>
       <caption xml:lang="pa">ਫ਼ੌਂਟ ਪੈਨ, ਪਰਿਵਾਰ ਵਾਲੀ ਕਤਾਰ ਤੋਂ ਖੋਲ੍ਹਿਆ</caption>
       <caption xml:lang="pl">Panel Czcionki otwarty z wiersza Rodzina</caption>
       <caption xml:lang="pt">O menu de fontes, aberto a partir da linha Família</caption>
@@ -666,6 +683,7 @@
       <caption xml:lang="lv">Meklēšana galvenes joslā</caption>
       <caption xml:lang="nb">Søk, i toppfeltet</caption>
       <caption xml:lang="nl">Zoeken in de kopbalk</caption>
+      <caption xml:lang="nn">Søk, på topplinja</caption>
       <caption xml:lang="pa">ਹੈਡਰ ਪੱਟੀ ਵਿੱਚ ਖੋਜ</caption>
       <caption xml:lang="pl">Znajdź na pasku nagłówka</caption>
       <caption xml:lang="pt">Procurar, na barra de título</caption>
@@ -705,6 +723,7 @@
       <caption xml:lang="lv">Tas pats logs tumšajā stilā</caption>
       <caption xml:lang="nb">Det samme vinduet i mørk stil</caption>
       <caption xml:lang="nl">Hetzelfde venster in de donkere stijl</caption>
+      <caption xml:lang="nn">Det same vindauget i mørk stil</caption>
       <caption xml:lang="pa">ਉਹੀ ਵਿੰਡੋ ਗੂੜ੍ਹੀ ਸ਼ੈਲੀ ਵਿੱਚ</caption>
       <caption xml:lang="pl">To samo okno w ciemnym stylu</caption>
       <caption xml:lang="pt">A mesma janela no estilo escuro</caption>
