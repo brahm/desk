@@ -39,18 +39,36 @@ pub trait Row {
 fn unit_symbol(subtitle: &str) -> Option<String> {
     use crate::i18n::tr;
     let units = [
-        (tr("Points"), tr("pt")),
-        (tr("Centimeters"), tr("cm")),
-        (tr("Inches"), tr("in")),
-        (tr("Picas"), tr("pc")),
-        (tr("Percent"), "%".to_owned()),
-        (tr("Degrees"), "°".to_owned()),
-        (tr("Seconds"), tr("s")),
+        ("Points", tr("pt")),
+        ("Centimeters", tr("cm")),
+        ("Inches", tr("in")),
+        ("Picas", tr("pc")),
+        ("Percent", "%".to_owned()),
+        ("Degrees", "°".to_owned()),
+        ("Seconds", tr("s")),
     ];
-    units.into_iter().find_map(|(name, symbol)| {
-        let rest = subtitle.strip_prefix(name.as_str())?;
-        (rest.is_empty() || rest.starts_with([' ', ','])).then_some(symbol)
-    })
+    let starts_with = |text: &str, name: &str| {
+        text.strip_prefix(name)
+            .is_some_and(|rest| rest.is_empty() || rest.starts_with([' ', ',']))
+    };
+    // In English, or the unit by its own name as the language gives it.
+    let found = units
+        .iter()
+        .position(|(name, _)| starts_with(subtitle, name) || subtitle == tr(name));
+    // Else a longer hint read in English: the unit need not come first in
+    // a translation, as in Korean or Hindi, nor in the same form, as in
+    // Czech or Hungarian. A bare unit name is left to the line above, as
+    // a language may give it to another word too ("Степени" is Degrees
+    // and Power in Serbian).
+    let found = found.or_else(|| {
+        let english = crate::i18n::english_of(subtitle);
+        units.iter().position(|(name, _)| {
+            english
+                .iter()
+                .any(|text| text.len() > name.len() && starts_with(text, name))
+        })
+    });
+    found.map(|i| units[i].1.clone())
 }
 
 /// What every row has: its line, the title, and the subtitle.
@@ -1201,6 +1219,39 @@ impl Row for gtk::Widget {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_unit_shows_as_its_symbol_in_every_language() {
+        use crate::i18n::{in_language, languages, tr};
+        let subtitles = [
+            ("Points", "pt"),
+            ("Points from the text", "pt"),
+            ("Points above the baseline", "pt"),
+            ("Percent of the way to the next color", "%"),
+            ("Percent of the outer radius", "%"),
+            ("Degrees, counterclockwise", "°"),
+            ("Degrees about the vertical axis", "°"),
+        ];
+        let languages = std::iter::once(None).chain(languages().into_iter().map(Some));
+        for language in languages {
+            in_language(language, || {
+                for (subtitle, symbol) in subtitles {
+                    let symbol = if symbol == "pt" {
+                        tr("pt")
+                    } else {
+                        symbol.to_owned()
+                    };
+                    assert_eq!(
+                        unit_symbol(&tr(subtitle)),
+                        Some(symbol),
+                        "{language:?} {subtitle}"
+                    );
+                }
+                // A sentence after a semicolon is not a unit.
+                assert_eq!(unit_symbol(&tr("Points; 0 for that of the table")), None);
+            });
+        }
+    }
 
     #[test]
     fn rows_with_handlers_are_freed() {
