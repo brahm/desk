@@ -981,6 +981,35 @@ mod tests {
     }
 
     #[test]
+    fn gnm_09_occitan_is_built_in() {
+        let catalog = choose(&["oc_FR.UTF-8", "oc_FR", "oc", "C"]).expect("oc");
+        assert_eq!(catalog.language, "oc");
+        assert_eq!(lookup(Some(catalog), "_Save").unwrap()[0], "_Enregistrar");
+        assert_eq!(
+            lookup(Some(catalog), "_Undo {action}").unwrap()[0],
+            "An_ullar {action}"
+        );
+        // A narrow no-break space between thousands, as in French.
+        assert_eq!(
+            lookup(Some(catalog), "thousands separator\u{4},").unwrap()[0],
+            "\u{202f}"
+        );
+        // Two forms, where 0 takes the singular: 0 and 1 pagina, 2 paginas.
+        let pages = lookup(Some(catalog), "{n} page").unwrap();
+        for (n, text) in [
+            (0, "{n} pagina"),
+            (1, "{n} pagina"),
+            (2, "{n} paginas"),
+            (21, "{n} paginas"),
+        ] {
+            assert_eq!(pages[catalog.plural.form(n)], text, "{n}");
+        }
+        // Pages and the sheets of Tables have words of their own.
+        assert_eq!(lookup(Some(catalog), "Page").unwrap()[0], "Pagina");
+        assert_eq!(lookup(Some(catalog), "Sheet").unwrap()[0], "Fuèlh");
+    }
+
+    #[test]
     fn gnm_09_norwegian_nynorsk_is_built_in() {
         let catalog = choose(&["nn_NO.UTF-8", "nn_NO", "nn", "C"]).expect("nn");
         assert_eq!(catalog.language, "nn");
