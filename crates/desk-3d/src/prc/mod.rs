@@ -8,8 +8,9 @@
 //! the globals (colors, materials, textures and styles), the tree (the
 //! parts, each with its representation items, and the product occurrences
 //! that place them), the tessellations (the triangles of the items) and
-//! the exact geometry, which is not read: what is drawn is the
-//! tessellation. The product occurrences at the root are those no other
+//! the exact geometry: the bodies of faces on surfaces that an item of
+//! B-rep draws, which Desk lays into triangles itself (B-096, `exact`).
+//! The product occurrences at the root are those no other
 //! one holds or takes as its prototype, as the model file would name them.
 //!
 //! The header of a file structure holds its files that are not packed:
@@ -24,9 +25,11 @@
 
 mod bits;
 mod doubles;
+mod exact;
 
 use std::collections::HashMap;
 use std::io::Read as _;
+use std::rc::Rc;
 
 use bits::Bits;
 
@@ -127,6 +130,8 @@ struct Graphics {
 struct Reader<'a> {
     bits: Bits<'a>,
     graphics: Graphics,
+    /// What is left of the points a geometry section may hold (B-096).
+    budget: usize,
 }
 
 /// A style: a color, by its index in the doubles of the colors, or a
@@ -189,6 +194,8 @@ struct Globals {
 #[derive(Clone, Debug)]
 struct Item {
     tessellation: Option<usize>,
+    /// The body of exact geometry it draws: its context and its index.
+    body: Option<(usize, usize)>,
     style: Option<usize>,
     system: Option<usize>,
     children: Vec<Item>,
@@ -234,6 +241,7 @@ impl<'a> Reader<'a> {
         Self {
             bits: Bits::new(data),
             graphics: Graphics { style: None },
+            budget: exact::SECTION_POINTS,
         }
     }
 
@@ -565,6 +573,7 @@ impl<'a> Reader<'a> {
         let mut item = Item {
             system: self.bits.index()?,
             tessellation: self.bits.index()?,
+            body: None,
             style: graphics.style,
             children: Vec::new(),
         };
@@ -572,8 +581,9 @@ impl<'a> Reader<'a> {
         match kind {
             RI_BREP => {
                 if self.bits.bit()? {
-                    self.bits.uint()?;
-                    self.bits.uint()?;
+                    let context = self.bits.index()?;
+                    let body = self.bits.index()?;
+                    item.body = context.zip(body);
                 }
                 self.bits.bit()?;
             }
@@ -1024,6 +1034,10 @@ struct Structure<'a> {
     globals: Globals,
     tree: Option<Tree>,
     tessellations: Vec<Option<Tess>>,
+    /// The bodies of exact geometry of each context, laid into
+    /// triangles, and the styles of their faces.
+    bodies: Vec<Vec<exact::Body>>,
+    face_styles: Vec<Vec<Option<usize>>>,
 }
 
 /// The first files of the header of a file structure that are not
@@ -1199,6 +1213,38 @@ const STAGE: Matrix = [
     0.0, 0.0, 0.0, 1.0,
 ];
 
+/// A section that may be left out when it is too large.
+fn partial<T>(read: Result<Option<T>>) -> Result<Option<T>> {
+    match read {
+        Err(Error::TooLarge) => Ok(None),
+        read => read,
+    }
+}
+
+/// The tessellation an item draws, when it has one that reads.
+fn tessellation<'s>(s: &'s Structure<'_>, item: &Item) -> Option<&'s Tess> {
+    item.tessellation
+        .and_then(|t| s.tessellations.get(t))
+        .and_then(Option::as_ref)
+}
+
+/// Whether an item of a tree draws a body of exact geometry: one that
+/// names a body and has no tessellation that reads.
+fn wants_bodies(tree: &Tree, tessellations: &[Option<Tess>]) -> bool {
+    let mut items: Vec<&Item> = tree.parts.iter().flat_map(|(items, _)| items).collect();
+    while let Some(item) = items.pop() {
+        let drawn = item
+            .tessellation
+            .and_then(|t| tessellations.get(t))
+            .is_some_and(Option::is_some);
+        if item.body.is_some() && !drawn {
+            return true;
+        }
+        items.extend(&item.children);
+    }
+    false
+}
+
 /// The scene being made, and how much of it there is.
 #[derive(Default)]
 struct Builder {
@@ -1216,6 +1262,11 @@ struct Builder {
     tried: usize,
     /// What is left of the bytes that the file may unpack.
     left: u64,
+    /// What is left of the work of laying exact bodies into triangles.
+    work: usize,
+    /// The bodies of the file structure being built, laid into
+    /// triangles once, by their context and their index.
+    exact: HashMap<(usize, usize), Rc<Tess>>,
 }
 
 impl Builder {
@@ -1424,12 +1475,27 @@ impl Builder {
             None => *parent,
         };
         let style = item.style.or(style);
-        if let Some(tess) = item
-            .tessellation
-            .and_then(|t| s.tessellations.get(t))
-            .and_then(Option::as_ref)
-        {
+        if let Some(tess) = tessellation(s, item) {
             self.draw(s, tess, &m, style)?;
+        } else if let Some((context, body)) = item.body
+            && let Some(bodies) = s.bodies.get(context)
+            && let Some(Some(faces)) = bodies.get(body)
+        {
+            // The exact body, when the item has no tessellation of it.
+            let tess = match self.exact.get(&(context, body)) {
+                Some(tess) => Rc::clone(tess),
+                None => {
+                    let styles = s.face_styles.get(context).map_or(&[][..], |styles| {
+                        styles
+                            .get(exact::faces_before(bodies, body)..)
+                            .unwrap_or_default()
+                    });
+                    let tess = Rc::new(exact::tessellate(faces, styles, &mut self.work)?);
+                    self.exact.insert((context, body), Rc::clone(&tess));
+                    tess
+                }
+            };
+            self.draw(s, &tess, &m, style)?;
         }
         for child in &item.children {
             self.item(s, child, &m, style, depth + 1)?;
@@ -1438,6 +1504,7 @@ impl Builder {
     }
 
     fn structure(&mut self, s: &Structure<'_>) -> Result<()> {
+        self.exact.clear();
         if let Some(tree) = &s.tree
             && !tree.occurrences.is_empty()
         {
@@ -1491,6 +1558,7 @@ pub(crate) fn read(bytes: &[u8]) -> Result<Scene> {
     }
     let mut builder = Builder {
         left: limits::FILE_BYTES,
+        work: exact::WORK,
         ..Builder::default()
     };
     let mut read_any = false;
@@ -1522,6 +1590,29 @@ pub(crate) fn read(bytes: &[u8]) -> Result<Scene> {
         read_any = true;
         let globals = section(bytes, &offsets, 1, left, |r| r.globals())?.unwrap_or_default();
         let tree = section(bytes, &offsets, 2, left, |r| r.tree())?;
+        // The exact geometry, which the items of B-rep with no
+        // tessellation draw (B-096): read only for them, and left out
+        // when it is too large, as the rest of the model still draws.
+        let (bodies, face_styles) = if tree
+            .as_ref()
+            .is_some_and(|t| wants_bodies(t, &tessellations))
+        {
+            let bodies =
+                partial(section(bytes, &offsets, 4, left, |r| r.geometry()))?.unwrap_or_default();
+            let faces: Vec<usize> = bodies
+                .iter()
+                .map(|c| exact::faces_before(c, c.len()))
+                .collect();
+            let styles = if faces.iter().any(|&n| n > 0) {
+                partial(section(bytes, &offsets, 5, left, |r| r.face_styles(&faces)))?
+                    .unwrap_or_default()
+            } else {
+                Vec::new()
+            };
+            (bodies, styles)
+        } else {
+            (Vec::new(), Vec::new())
+        };
         // The files of the header, as many as its pictures name.
         let wanted = globals
             .pictures
@@ -1536,6 +1627,8 @@ pub(crate) fn read(bytes: &[u8]) -> Result<Scene> {
             globals,
             tree,
             tessellations,
+            bodies,
+            face_styles,
         })?;
     }
     if !read_any {
@@ -1787,6 +1880,8 @@ mod tests {
             globals: Globals::default(),
             tree: None,
             tessellations: Vec::new(),
+            bodies: Vec::new(),
+            face_styles: Vec::new(),
         };
         builder.draw(&s, &tess, &IDENTITY, None).unwrap();
         assert_eq!(builder.scene.triangle_count(), 1);

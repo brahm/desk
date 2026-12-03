@@ -56,6 +56,26 @@ impl<'a> Bits<'a> {
         Ok(c)
     }
 
+    /// An integer of `n` bits, from the highest, as the compressed
+    /// entities of PRC write their numbers.
+    pub(super) fn fixed(&mut self, n: u32) -> Result<u32> {
+        if n > 32 {
+            return Err(malformed("a PRC integer of more than 32 bits"));
+        }
+        let mut v = 0u64;
+        for _ in 0..n {
+            v = v << 1 | u64::from(self.bit()?);
+        }
+        u32::try_from(v).map_err(|_| malformed("a PRC integer of more than 32 bits"))
+    }
+
+    /// An integer of `n` bits: its sign, then its size in the rest.
+    pub(super) fn signed(&mut self, n: u32) -> Result<i64> {
+        let negative = self.bit()?;
+        let size = i64::from(self.fixed(n.saturating_sub(1))?);
+        Ok(if negative { -size } else { size })
+    }
+
     /// The bytes of an integer, from the lowest, and how many they are.
     fn bytes(&mut self) -> Result<(u32, u32)> {
         let mut value = 0u32;
