@@ -153,7 +153,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
   Audio (#396).
 * Fixed: Undo and Redo name a change to the number of columns of a
   table with the word for the columns of a table, where a language has
-  one (#NNN).
+  one (#397).
 * Fixed: The units of the fields of the Inspector show as their
   symbols, such as pt, % and °, in every language, also where a
   translation does not start with the unit, as in Korean, Hindi, Czech
