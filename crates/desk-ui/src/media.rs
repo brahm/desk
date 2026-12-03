@@ -9,7 +9,6 @@ use std::cell::{Cell, RefCell};
 use std::collections::HashMap;
 use std::path::PathBuf;
 use std::rc::Rc;
-use std::sync::{Arc, Weak};
 use std::time::Duration;
 
 use desk_model::{Media, Picture, Repeat};
@@ -23,17 +22,11 @@ const PROBE_TIME: Duration = Duration::from_secs(10);
 /// The widest or highest a poster frame is kept, in pixels.
 const POSTER_SIDE: f64 = 1280.0;
 
-/// A file written for bytes, with a weak hold on them.
-type Written = (Weak<[u8]>, PathBuf);
-
 thread_local! {
-    /// The files written for the movies and sounds played, by the
-    /// address and length of their bytes, with a weak hold on the bytes:
-    /// once they are gone, new bytes at the same address are not theirs.
-    static FILES: RefCell<HashMap<(usize, usize), Written>> = RefCell::new(HashMap::new());
-    /// The files of bytes that are gone, which a player may still read,
-    /// taken out as the app quits.
-    static STALE: RefCell<Vec<PathBuf>> = const { RefCell::new(Vec::new()) };
+    /// The files written for the movies and sounds played, by the length
+    /// and a hash of their bytes: never by their address, which new bytes
+    /// take once old ones are freed.
+    static FILES: RefCell<HashMap<(usize, u64), PathBuf>> = RefCell::new(HashMap::new());
     /// The files written so far, which numbers their names.
     static WRITTEN: Cell<usize> = const { Cell::new(0) };
 }
@@ -41,17 +34,16 @@ thread_local! {
 /// A file with the bytes of a movie or a sound, which the player reads:
 /// written once in the cache of the user for the bytes of a document.
 pub fn file_of(media: &Media) -> Option<gio::File> {
-    let data = media.shared_data();
-    let key = (data.as_ptr() as usize, data.len());
-    let known = FILES.with(|f| f.borrow().get(&key).cloned());
-    if let Some((bytes, path)) = known {
-        if bytes.upgrade().is_some_and(|b| Arc::ptr_eq(&b, &data)) {
-            if path.exists() {
-                return Some(gio::File::for_path(path));
-            }
-        } else {
-            STALE.with(|s| s.borrow_mut().push(path));
-        }
+    let data = media.data();
+    let key = (data.len(), {
+        let mut hasher = std::hash::DefaultHasher::new();
+        std::hash::Hasher::write(&mut hasher, data);
+        std::hash::Hasher::finish(&hasher)
+    });
+    if let Some(path) = FILES.with(|f| f.borrow().get(&key).cloned())
+        && path.exists()
+    {
+        return Some(gio::File::for_path(path));
     }
     let dir = glib::user_cache_dir().join("desk").join("media");
     std::fs::create_dir_all(&dir).ok()?;
@@ -63,22 +55,18 @@ pub fn file_of(media: &Media) -> Option<gio::File> {
         media.format().extension()
     );
     let path = dir.join(name);
-    std::fs::write(&path, &data).ok()?;
-    FILES.with(|f| {
-        f.borrow_mut()
-            .insert(key, (Arc::downgrade(&data), path.clone()))
-    });
+    std::fs::write(&path, data).ok()?;
+    FILES.with(|f| f.borrow_mut().insert(key, path.clone()));
     Some(gio::File::for_path(path))
 }
 
 /// Takes out the files written for playing, as the app quits.
 pub fn clean_up() {
-    let mut paths: Vec<PathBuf> =
-        FILES.with(|f| f.borrow_mut().drain().map(|(_, (_, p))| p).collect());
-    paths.extend(STALE.with(|s| std::mem::take(&mut *s.borrow_mut())));
-    for path in paths {
-        let _ = std::fs::remove_file(path);
-    }
+    FILES.with(|f| {
+        for path in f.borrow_mut().drain().map(|(_, p)| p) {
+            let _ = std::fs::remove_file(path);
+        }
+    });
 }
 
 /// A frame of a movie as a picture in PNG.
@@ -278,18 +266,23 @@ mod tests {
 
     #[test]
     fn w118_the_file_of_a_sound_holds_its_own_bytes() {
+        // Cleaned up even when an assertion fails.
+        struct Clean;
+        impl Drop for Clean {
+            fn drop(&mut self) {
+                clean_up();
+            }
+        }
+        let _clean = Clean;
         let first = sound(1);
         let file = file_of(&first).unwrap();
-        // The same bytes keep their file.
+        // The same bytes keep their file, also as another copy.
         assert_eq!(file_of(&first).unwrap().path(), file.path());
-        // Other bytes of the same length get their own.
-        let second = sound(2);
-        assert_eq!(read(&file_of(&second).unwrap()), second.data());
-        // Once the bytes are gone, new ones of the same length, which the
-        // allocator may put at the same address, are never read from
-        // the old file.
+        assert_eq!(file_of(&sound(1)).unwrap().path(), file.path());
+        // Other bytes of the same length get their own, also once the
+        // first are gone and new ones may take their address.
         drop(first);
-        for tag in 3..20 {
+        for tag in 2..20 {
             let next = sound(tag);
             assert_eq!(read(&file_of(&next).unwrap()), next.data());
         }
