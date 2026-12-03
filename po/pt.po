@@ -4050,8 +4050,6 @@ msgstr "Margem direita da página"
 
 #: crates/desk-ui/src/layout_pane.rs:256 crates/desk-ui/src/objects_pane.rs:306
 #: crates/desk-ui/src/ruler.rs:589 crates/desk-ui/src/ruler.rs:611
-#: crates/desk-ui/src/table_pane.rs:287
-#: crates/desk-ui/src/tables/inspector.rs:180
 #: crates/desk-ui/src/undo_names.rs:24
 msgid "Columns"
 msgstr "Colunas"
@@ -4720,7 +4718,7 @@ msgstr "Adicionar uma pasta"
 msgid "Start"
 msgstr "Início"
 
-#: crates/desk-ui/src/media_pane.rs:95 crates/desk-ui/src/record_dialog.rs:136
+#: crates/desk-ui/src/media_pane.rs:95
 msgid "Stop"
 msgstr "Fim"
 

@@ -141,7 +141,8 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
   or many, also in languages where 21 or 101 take the form of one
   (#393).
 * Fixed: The columns of a table are named apart from the columns of a
-  page, as Lithuanian, Latvian and Russian name them, and the button
+  page, as Lithuanian, Latvian, Russian, Ukrainian and Belarusian
+  name them, and the button
   that stops the preview of a recording apart from where a movie
   stops; the end of a movie no longer reads as a command in nine
   languages (#394).
