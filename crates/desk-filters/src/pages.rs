@@ -494,8 +494,8 @@ fn para_attrs(properties: &Properties) -> ParaAttrs {
             3 => Alignment::Justify,
             _ => Alignment::Left,
         }),
-        // The field of the direction is read once a document saved by
-        // Pages 15.4 shows it (step 9 of W6).
+        // The direction is not in the styles: the current Pages keeps it
+        // with the text, which the paragraph reads (W071).
         direction: None,
         line_spacing: match properties.get("lineSpacing") {
             Some(Value::LineSpacing { mode, amount }) if amount.is_finite() => Some(match mode {
@@ -1170,6 +1170,9 @@ impl<'a> Importer<'a> {
                 attrs.list_style = self.list_value(value)?;
             }
         }
+        if source.right_to_left {
+            attrs.direction = Some(desk_model::Direction::RightToLeft);
+        }
         let styles = self.document.styles();
         let format = styles.resolve_paragraph(style, &attrs);
         if let Some(list) = format.list_style.and_then(|id| styles.list(id)) {
@@ -1197,6 +1200,9 @@ impl<'a> Importer<'a> {
             }
             if let Some(bookmark) = &run.bookmark {
                 run_attrs.bookmark = Some(Some(bookmark.as_str().into()));
+            }
+            if let Some(reading) = &run.ruby {
+                run_attrs.ruby = Some(Some(reading.as_str().into()));
             }
             if let Some(field) = &run.comment {
                 if self.in_body {
@@ -1885,8 +1891,9 @@ pub fn import_logged(source: &iwork::PagesDocument) -> Result<(Document, ImportL
             // A document without body text is laid out page by page
             // (INT-03).
             layout_pages: (!source.has_body).then_some(source.pages.max(1)),
-            // Where Pages '09 keeps vertical text is not known (W071).
-            vertical: false,
+            // Where Pages '09 keeps vertical text is not known; the
+            // current Pages keeps it in the document (W071).
+            vertical: source.vertical,
         },
     })?;
     // Whether Pages hyphenates and forms ligatures at all, from the

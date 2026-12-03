@@ -446,11 +446,70 @@ fn w169_each_section_of_a_page_master_has_its_headers() {
 }
 
 #[test]
+fn b097_direction_ruby_and_vertical_text_are_read_from_pages_15() {
+    // As Pages 15.4 saved them on the Mac: the direction of each
+    // paragraph in field 24 of the text (1 from right to left), the
+    // readings of runs in field 18, each an object of type 2042 with its
+    // text in field 2, and Vertical Text in field 39 of the document.
+    let body = Writer::new()
+        .string(3, "One\nTwo kanji\n")
+        .message(5, &table(&[entry(0, 20)]))
+        .message(
+            18,
+            &table(&[
+                Writer::new().uint(1, 0),
+                entry(8, 30),
+                Writer::new().uint(1, 13),
+            ]),
+        )
+        .message(
+            24,
+            &table(&[
+                Writer::new().uint(1, 0).uint(2, 1).uint(3, 0),
+                Writer::new().uint(1, 4).uint(2, 0).uint(3, 0),
+            ]),
+        );
+    let bytes = write_archive(&[
+        (
+            1,
+            kind::DOCUMENT,
+            Writer::new().reference(4, 10).uint(39, 1),
+        ),
+        (10, kind::TEXT, body),
+        (
+            20,
+            kind::PARAGRAPH_STYLE,
+            Writer::new().message(1, &Writer::new().string(2, "Body")),
+        ),
+        (30, kind::RUBY, Writer::new().string(2, "desu")),
+    ]);
+    let document = read_pages(&flat_file(&[("Index/Document.iwa", bytes)])).unwrap();
+    let body: Vec<_> = document.body().iter().collect();
+    assert_eq!(
+        body[0].attrs().direction,
+        Some(desk_model::Direction::RightToLeft)
+    );
+    assert_eq!(body[1].attrs().direction, None);
+    let runs: Vec<_> = body[1]
+        .runs()
+        .map(|r| (r.text().to_string(), r.attrs.ruby.clone().flatten()))
+        .collect();
+    assert_eq!(
+        runs,
+        [
+            ("Two ".to_string(), None),
+            ("kanji".to_string(), Some("desu".into())),
+        ]
+    );
+    assert!(document.page_setup().vertical);
+}
+
+#[test]
 fn b097_the_fields_of_pages_15_say_which_pages_have_headers_of_their_own() {
     use desk_model::Start;
     // Pages 15.4 keeps the headers of first, left and right pages in
-    // every master: fields 19 and 28 say whether the first page hides
-    // them and whether left and right pages differ.
+    // every master: field 28 says whether the first page hides them and
+    // field 19 whether left and right pages differ.
     let body = Writer::new()
         .string(3, "A\u{4}B\u{4}")
         .message(5, &table(&[entry(0, 20)]))
@@ -458,8 +517,8 @@ fn b097_the_fields_of_pages_15_say_which_pages_have_headers_of_their_own() {
     let master = |hide: u64, sides: u64| {
         Writer::new()
             .bool(17, false)
-            .uint(19, hide)
-            .uint(28, sides)
+            .uint(19, sides)
+            .uint(28, hide)
             .reference(23, 70)
             .reference(24, 70)
             .reference(25, 70)
@@ -1151,9 +1210,13 @@ fn w169_tables_have_the_look_of_their_styles() {
         (
             280,
             table::TABLE_STYLE,
+            // Reverse Table Direction is field 45 (B-097).
             Writer::new().message(
                 11,
-                &Writer::new().bool(1, true).message(2, &fill(1.0, 1.0, 0.0)),
+                &Writer::new()
+                    .bool(1, true)
+                    .message(2, &fill(1.0, 1.0, 0.0))
+                    .uint(45, 1),
             ),
         ),
         (
@@ -1208,6 +1271,7 @@ fn w169_tables_have_the_look_of_their_styles() {
     assert_eq!(table.style.body_fill, Some(Color::rgb(0, 255, 0)));
     assert_eq!(table.style.header_row_fill, Some(Color::rgb(0, 0, 255)));
     assert_eq!(table.style.alternating, Some(Color::rgb(255, 255, 0)));
+    assert!(table.options.right_to_left);
     assert!(table.cell(0, 0).style.text.bold);
     assert!(!table.cell(1, 0).style.text.bold);
     let last = &table.cell(2, 1).style;
@@ -1440,7 +1504,9 @@ fn w169_3d_objects_are_read_with_their_file() {
     let ObjectKind::Model(model) = &object.kind else {
         panic!("{:?}", object.kind)
     };
-    assert_eq!((model.yaw, model.pitch, model.roll), (4500, 3000, -6000));
+    // Pages turns the right of the model away from the viewer, the yaw
+    // of Desk toward it (B-097).
+    assert_eq!((model.yaw, model.pitch, model.roll), (-4500, 3000, -6000));
     assert_eq!(model.description.as_deref(), Some("A red cube"));
     assert_eq!(object.frame.width, Length::from_pt(200.0));
 }

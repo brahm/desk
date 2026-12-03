@@ -650,6 +650,8 @@ impl<'a> Reader<'a> {
                         _ => None,
                     });
         }
+        // Reverse Table Direction (45), seen on the Mac (B-097).
+        table.right_to_left = props().find_map(|p| p.uint(45)) == Some(1);
         self.grid_lines(model.reference(49), table);
     }
 

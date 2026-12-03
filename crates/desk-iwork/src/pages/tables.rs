@@ -112,6 +112,10 @@ pub struct Table {
     /// The fill of every other body row, when the rows alternate
     /// (`SFTTableBandedRowsProperty`, TAB-14).
     pub banded: Option<Color>,
+    /// Whether the columns go from right to left, the first on the
+    /// right (Reverse Table Direction, W139): kept only by the current
+    /// Pages.
+    pub right_to_left: bool,
 }
 
 /// The look of a cell: the properties of its cell style (`fill`,

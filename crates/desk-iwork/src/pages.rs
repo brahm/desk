@@ -193,6 +193,9 @@ pub struct Run {
     /// `sfa:ID` of the `sf:annotation-field` that the run is in: the
     /// comment on it is the [`Annotation`] with that target (W149).
     pub comment: Option<String>,
+    /// The reading over the run, its phonetic guide (W071): kept only by
+    /// the current Pages.
+    pub ruby: Option<String>,
     /// The text, with breaks as [`LINE_BREAK`], [`PAGE_BREAK`],
     /// [`COLUMN_BREAK`] and tabs as `\t`. A column break that ends a
     /// paragraph is not kept: the next paragraph starts a new column.
@@ -223,6 +226,9 @@ pub struct Paragraph {
     /// Whether the paragraph is an entry of a table of contents (`sf:toc`).
     /// Neighbors are one table.
     pub toc: bool,
+    /// Whether the paragraph reads from right to left (W071): kept only
+    /// by the current Pages.
+    pub right_to_left: bool,
     /// The text, in runs.
     pub runs: Vec<Run>,
 }
@@ -276,6 +282,9 @@ pub struct PagesDocument {
     /// Whether Pages hyphenates words at the ends of lines by itself
     /// (Document Inspector), in the paragraphs that allow it.
     pub auto_hyphenation: bool,
+    /// Whether the text runs from top to bottom (Vertical Text of the
+    /// Document tab, W071): kept only by the current Pages.
+    pub vertical: bool,
     /// Whether the text uses ligatures (Document Inspector, "Use
     /// ligatures"), true when the document does not say.
     pub use_ligatures: bool,
@@ -763,6 +772,7 @@ impl<'a> BodyReader<'a, '_> {
             layout: self.layout.take(),
             marks: Vec::new(),
             toc: self.in_toc,
+            right_to_left: false,
             runs: Vec::new(),
         };
         self.inline(element, None, &mut paragraph.runs);
@@ -966,6 +976,7 @@ impl BodyReader<'_, '_> {
                 link: self.link.clone(),
                 bookmark: self.bookmark.clone(),
                 comment: self.comment.clone(),
+                ruby: None,
                 text: text.to_owned(),
             }),
         }
@@ -979,6 +990,7 @@ impl BodyReader<'_, '_> {
             link: self.link.clone(),
             bookmark: self.bookmark.clone(),
             comment: self.comment.clone(),
+            ruby: None,
             text: FIELD.to_string(),
         });
     }
