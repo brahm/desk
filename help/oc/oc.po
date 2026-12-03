@@ -1,0 +1,919 @@
+# Occitan translation of Desk.
+# Copyright (C) 2026 Desk contributors
+# This file is distributed under the same license as the Desk package.
+# Translated by Claude (D-034). Native speakers: please review it and
+# report or correct what reads wrong at https://github.com/brahm/desk/issues.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Desk\n"
+"Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
+"POT-Creation-Date: 2026-12-01 00:57+0000\n"
+"PO-Revision-Date: 2026-12-01 06:00+0000\n"
+"Last-Translator: Claude (machine translation, to be reviewed)\n"
+"Language-Team: Occitan\n"
+"Language: oc\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. Put one translator per line, in the form NAME <EMAIL>, YEAR1, YEAR2
+msgctxt "_"
+msgid "translator-credits"
+msgstr "Contributors de Desk"
+
+#. (itstool) path: credit/name
+#: help/C/accessibility.page:11 help/C/documents-export.page:11
+#: help/C/documents-new.page:11 help/C/documents-save.page:11
+#: help/C/find.page:11 help/C/index.page:10 help/C/mail-merge.page:11
+#: help/C/objects.page:11 help/C/pages-setup.page:11 help/C/review.page:11
+#: help/C/shortcuts.page:11 help/C/tables-charts.page:11
+#: help/C/text-format.page:11 help/C/text-languages.page:11
+msgid "Desk contributors"
+msgstr "Contributors de Desk"
+
+#. (itstool) path: info/desc
+#: help/C/accessibility.page:14
+msgid "Use Desk Writer with a screen reader or the keyboard alone."
+msgstr "Utilizar Desk Writer amb un lector d'ecran o sonque amb lo clavièr."
+
+#. (itstool) path: page/title
+#: help/C/accessibility.page:17
+msgid "Accessibility"
+msgstr "Accessibilitat"
+
+#. (itstool) path: page/p
+#: help/C/accessibility.page:19
+msgid ""
+"Desk Writer works with the Orca screen reader. Orca reads the text, the "
+"cells of tables and the selected objects with their descriptions. As the "
+"cursor comes into a comment or a tracked change, Orca says it with its "
+"author."
+msgstr ""
+"Desk Writer fonciona amb lo lector d'ecran Orca. Orca legís lo tèxte, las "
+"cèlas de las taulas e los objèctes seleccionats amb lors descripcions. Quand "
+"lo cursor dintra dins un comentari o una modificacion seguida, Orca la ditz "
+"amb son autor."
+
+#. (itstool) path: page/p
+#: help/C/accessibility.page:24
+msgid "Every command can be reached from the keyboard:"
+msgstr "Totas las comandas son accessiblas a partir del clavièr :"
+
+#. (itstool) path: item/p
+#: help/C/accessibility.page:26
+msgid "<key>F10</key> opens the <gui>Main Menu</gui>."
+msgstr "<key>F10</key> dobrís lo <gui>Menú principal</gui>."
+
+#. (itstool) path: item/p
+#: help/C/accessibility.page:27
+msgid ""
+"<keyseq><key>Ctrl</key><key>/</key></keyseq> searches all the commands by "
+"name, and runs the one you pick."
+msgstr ""
+"<keyseq><key>Ctrl</key><key>/</key></keyseq> recèrca totas las comandas per "
+"nom e executa la que causissètz."
+
+#. (itstool) path: item/p
+#: help/C/accessibility.page:29
+msgid ""
+"<keyseq><key>Shift</key><key>F10</key></keyseq> opens the menu of the text "
+"or of the object."
+msgstr ""
+"<keyseq><key>Maj</key><key>F10</key></keyseq> dobrís lo menú del tèxte o de "
+"l'objècte."
+
+#. (itstool) path: item/p
+#: help/C/accessibility.page:31
+msgid ""
+"<keyseq><key>Ctrl</key><key>?</key></keyseq> lists the keyboard shortcuts."
+msgstr ""
+"<keyseq><key>Ctrl</key><key>?</key></keyseq> aficha los acorchis de clavièr."
+
+#. (itstool) path: page/p
+#: help/C/accessibility.page:35
+msgid ""
+"To make pictures readable to those who cannot see them, give them a <link "
+"xref=\"objects#description\">description</link>."
+msgstr ""
+"Per que los imatges sián compreses pels que los pòdon pas veire, donatz-lor "
+"una <link xref=\"objects#description\">descripcion</link>."
+
+#. (itstool) path: info/desc
+#: help/C/documents-export.page:14
+msgid "Make a PDF, a Word document or an EPUB book, or print."
+msgstr "Far un PDF, un document Word o un libre EPUB, o imprimir."
+
+#. (itstool) path: page/title
+#: help/C/documents-export.page:17
+msgid "Export and print"
+msgstr "Exportar e imprimir"
+
+#. (itstool) path: page/p
+#: help/C/documents-export.page:19
+msgid ""
+"Open the <gui>Main Menu</gui> and choose <gui>Export To</gui>, then the "
+"format:"
+msgstr ""
+"Dobrissètz lo <gui>Menú principal</gui> e causissètz <gui>Exportar en</gui>, "
+"puèi lo format :"
+
+#. (itstool) path: item/title
+#: help/C/documents-export.page:22
+msgid "<gui>PDF…</gui>"
+msgstr "<gui>PDF…</gui>"
+
+#. (itstool) path: item/p
+#: help/C/documents-export.page:23
+msgid "For a document that looks the same everywhere."
+msgstr "Per un document que sembla parièr pertot."
+
+#. (itstool) path: item/title
+#: help/C/documents-export.page:24
+msgid "<gui>Word…</gui>"
+msgstr "<gui>Word…</gui>"
+
+#. (itstool) path: item/p
+#: help/C/documents-export.page:25
+msgid "For people who use Microsoft Word."
+msgstr "Per las personas qu'utilizan Microsoft Word."
+
+#. (itstool) path: item/title
+#: help/C/documents-export.page:26
+msgid "<gui>EPUB…</gui>"
+msgstr "<gui>EPUB…</gui>"
+
+#. (itstool) path: item/p
+#: help/C/documents-export.page:27
+msgid "For a book that e-readers flow to their screens."
+msgstr "Per un libre que los liseires adaptan a lors ecrans."
+
+#. (itstool) path: page/p
+#: help/C/documents-export.page:30
+msgid ""
+"To print, choose <guiseq><gui>Main Menu</gui><gui>Print…</gui></guiseq>."
+msgstr ""
+"Per imprimir, causissètz <guiseq><gui>Menú principal</gui><gui>Imprimir…</"
+"gui></guiseq>."
+
+#. (itstool) path: page/p
+#: help/C/documents-export.page:32
+msgid ""
+"When a document is large, <guiseq><gui>Main Menu</gui><gui>Reduce File Size…"
+"</gui></guiseq> makes its pictures and movies smaller."
+msgstr ""
+"Quand un document es grand, <guiseq><gui>Menú principal</gui><gui>Reduire la "
+"talha del fichièr…</gui></guiseq> fa sos imatges e sos filmes mai pichons."
+
+#. (itstool) path: info/desc
+#: help/C/documents-new.page:14
+msgid "Start from a template or a blank page, or open a document."
+msgstr ""
+"Començar a partir d'un modèl o d'una pagina voida, o dobrir un document."
+
+#. (itstool) path: page/title
+#: help/C/documents-new.page:17
+msgid "Start a document"
+msgstr "Començar un document"
+
+#. (itstool) path: page/p
+#: help/C/documents-new.page:19
+msgid ""
+"Press <keyseq><key>Ctrl</key><key>N</key></keyseq> to start a new document. "
+"Unless you chose a template for new documents in <gui>Preferences</gui>, the "
+"template chooser shows: pick <gui>Blank</gui> or one of the templates, and "
+"the new document opens in a tab of the window."
+msgstr ""
+"Quichatz <keyseq><key>Ctrl</key><key>N</key></keyseq> per començar un "
+"document novèl. Levat se avètz causit un modèl per los documents novèls dins "
+"las <gui>Preferéncias</gui>, lo selector de modèls s'aficha : causissètz "
+"<gui>Void</gui> o un dels modèls, e lo document novèl se dobrís dins un "
+"onglet de la fenèstra."
+
+#. (itstool) path: page/p
+#: help/C/documents-new.page:25
+msgid ""
+"To open a document, press <keyseq><key>Ctrl</key><key>O</key></keyseq>, or "
+"choose <guiseq><gui>Main Menu</gui><gui>Open Recent</gui></guiseq> for one "
+"you used lately. Desk Writer opens OpenDocument text (<file>.odt</file>), "
+"Word (<file>.docx</file>) and Pages (<file>.pages</file>) documents."
+msgstr ""
+"Per dobrir un document, quichatz <keyseq><key>Ctrl</key><key>O</key></"
+"keyseq>, o causissètz <guiseq><gui>Menú principal</gui><gui>Dobrir un "
+"document recent</gui></guiseq> per un qu'avètz utilizat recentament. Desk "
+"Writer dobrís los tèxtes OpenDocument (<file>.odt</file>), los documents "
+"Word (<file>.docx</file>) e Pages (<file>.pages</file>)."
+
+#. (itstool) path: note/p
+#: help/C/documents-new.page:32
+msgid ""
+"A document saved as a template with <guiseq><gui>Main Menu</gui><gui>Save as "
+"Template…</gui></guiseq> shows under <gui>My Templates</gui> in the template "
+"chooser."
+msgstr ""
+"Un document enregistrat coma modèl amb <guiseq><gui>Menú principal</"
+"gui><gui>Enregistrar coma modèl…</gui></guiseq> s'aficha jos <gui>Mos "
+"modèls</gui> dins lo selector de modèls."
+
+#. (itstool) path: info/desc
+#: help/C/documents-save.page:14
+msgid "Save a document, go back to a version, protect it with a password."
+msgstr ""
+"Enregistrar un document, tornar a una version, lo protegir amb un senhal."
+
+#. (itstool) path: page/title
+#: help/C/documents-save.page:17
+msgid "Save and keep versions"
+msgstr "Enregistrar e gardar de versions"
+
+#. (itstool) path: page/p
+#: help/C/documents-save.page:19
+msgid ""
+"Press <keyseq><key>Ctrl</key><key>S</key></keyseq> to save. A new document "
+"asks for a name and a folder; Desk Writer saves in the OpenDocument format, "
+"<file>.odt</file>."
+msgstr ""
+"Quichatz <keyseq><key>Ctrl</key><key>S</key></keyseq> per enregistrar. Un "
+"document novèl demanda un nom e un dorsièr ; Desk Writer enregistra al "
+"format OpenDocument, <file>.odt</file>."
+
+#. (itstool) path: page/p
+#: help/C/documents-save.page:23
+msgid ""
+"Once a document has a file, Desk Writer saves it on its own as you type, so "
+"closing it does not ask to save. It keeps the document as it was when you "
+"opened it, and each time you press <keyseq><key>Ctrl</key><key>S</key></"
+"keyseq>, as a version."
+msgstr ""
+"Quand un document a un fichièr, Desk Writer l'enregistra de el meteis "
+"pendent que picatz, alara vos es pas demandat de l'enregistrar quand lo "
+"tampatz. Garda lo document tal coma èra quand l'avètz dobèrt, e a cada còp "
+"que quichatz <keyseq><key>Ctrl</key><key>S</key></keyseq>, coma una version."
+
+#. (itstool) path: steps/title
+#: help/C/documents-save.page:29
+msgid "Go back to an earlier version"
+msgstr "Tornar a una version anteriora"
+
+#. (itstool) path: item/p
+#: help/C/documents-save.page:30
+msgid "Open the <gui>Main Menu</gui> and choose <gui>Browse Versions…</gui>."
+msgstr ""
+"Dobrissètz lo <gui>Menú principal</gui> e causissètz <gui>Percórrer las "
+"versions…</gui>."
+
+#. (itstool) path: item/p
+#: help/C/documents-save.page:31
+msgid "Pick the version and restore it."
+msgstr "Causissètz la version e restablissètz-la."
+
+#. (itstool) path: section/title
+#: help/C/documents-save.page:35
+msgid "Protect a document"
+msgstr "Protegir un document"
+
+#. (itstool) path: section/p
+#: help/C/documents-save.page:36
+msgid ""
+"<guiseq><gui>Main Menu</gui><gui>Set Password…</gui></guiseq> asks for the "
+"password each time the document opens. A hint helps you remember it: without "
+"the password, the document cannot be opened."
+msgstr ""
+"<guiseq><gui>Menú principal</gui><gui>Definir un senhal…</gui></guiseq> "
+"demanda lo senhal a cada dobertura del document. Un indici vos ajuda a vos "
+"en remembrar : sens lo senhal, lo document se pòt pas dobrir."
+
+#. (itstool) path: section/p
+#: help/C/documents-save.page:39
+msgid ""
+"<guiseq><gui>Main Menu</gui><gui>Lock Document</gui></guiseq> keeps the "
+"document from changes until you unlock it from the banner at the top of the "
+"window."
+msgstr ""
+"<guiseq><gui>Menú principal</gui><gui>Verrolhar lo document</gui></guiseq> "
+"empacha las modificacions del document fins que lo desverrolhatz a partir de "
+"la banièra en naut de la fenèstra."
+
+#. (itstool) path: info/desc
+#: help/C/find.page:14
+msgid "Find and replace text, and check the spelling and grammar."
+msgstr ""
+"Recercar e remplaçar de tèxte, e verificar l'ortografia e la gramatica."
+
+#. (itstool) path: page/title
+#: help/C/find.page:17
+msgid "Find and check spelling"
+msgstr "Recercar e verificar l'ortografia"
+
+#. (itstool) path: page/p
+#: help/C/find.page:19
+msgid ""
+"Press <keyseq><key>Ctrl</key><key>F</key></keyseq> to find text; "
+"<keyseq><key>Ctrl</key><key>G</key></keyseq> goes to the next match. "
+"<keyseq><key>Ctrl</key><key>H</key></keyseq> replaces it, and <gui>Replace "
+"All</gui> replaces every match."
+msgstr ""
+"Quichatz <keyseq><key>Ctrl</key><key>F</key></keyseq> per recercar de "
+"tèxte ; <keyseq><key>Ctrl</key><key>G</key></keyseq> va a la correspondéncia "
+"seguenta. <keyseq><key>Ctrl</key><key>H</key></keyseq> la remplaça, e "
+"<gui>Remplaçar tot</gui> remplaça totas las correspondéncias."
+
+#. (itstool) path: page/p
+#: help/C/find.page:24
+msgid ""
+"Misspelled words are underlined as you type. Right-click one to choose a "
+"correction, or press <keyseq><key>Ctrl</key><key>;</key></keyseq> to go to "
+"the next misspelled word. <gui>Spelling and Grammar</gui> in the menu of the "
+"text checks the grammar too."
+msgstr ""
+"Los mots mal ortografiats son soslinhats pendent que picatz. Fasètz un clic "
+"drech sus un d'eles per causir una correccion, o quichatz <keyseq><key>Ctrl</"
+"key><key>;</key></keyseq> per anar al mot mal ortografiat seguent. "
+"<gui>Ortografia e gramatica</gui> dins lo menú del tèxte verifica tanben la "
+"gramatica."
+
+#. (itstool) path: info/desc
+#: help/C/index.page:13
+msgid "The guide to Desk Writer, the word processor of Desk."
+msgstr "Lo guida de Desk Writer, lo tractament de tèxte de Desk."
+
+#. (itstool) path: page/title
+#: help/C/index.page:16
+msgid "Desk Writer Help"
+msgstr "Ajuda de Desk Writer"
+
+#. (itstool) path: section/title
+#: help/C/index.page:19
+msgid "Documents"
+msgstr "Documents"
+
+#. (itstool) path: section/title
+#: help/C/index.page:23
+msgid "Text"
+msgstr "Tèxte"
+
+#. (itstool) path: section/title
+#: help/C/index.page:27
+msgid "Pages"
+msgstr "Paginas"
+
+#. (itstool) path: section/title
+#: help/C/index.page:31
+msgid "Objects"
+msgstr "Objèctes"
+
+#. (itstool) path: section/title
+#: help/C/index.page:35
+msgid "Review"
+msgstr "Revision"
+
+#. (itstool) path: section/title
+#: help/C/index.page:39
+msgid "Tips"
+msgstr "Astúcias"
+
+#. (itstool) path: info/desc
+#: help/C/mail-merge.page:14
+msgid "Make one letter for each person of a list."
+msgstr "Far una letra per cada persona d'una lista."
+
+#. (itstool) path: page/title
+#: help/C/mail-merge.page:17
+msgid "Mail merge"
+msgstr "Publipostatge"
+
+#. (itstool) path: item/p
+#: help/C/mail-merge.page:20
+msgid ""
+"Put a field for each piece of data where it goes, with <guiseq><gui>Insert</"
+"gui><gui>Field</gui><gui>Mail Merge Field</gui></guiseq>."
+msgstr ""
+"Plaçatz un camp per cada informacion ont deu anar, amb <guiseq><gui>Inserir</"
+"gui><gui>Camp</gui><gui>Camp de publipostatge</gui></guiseq>."
+
+#. (itstool) path: item/p
+#: help/C/mail-merge.page:22
+msgid ""
+"In the <gui>Document</gui> tab, under <gui>Mail Merge</gui>, choose the "
+"source: a spreadsheet or your contacts."
+msgstr ""
+"Dins l'onglet <gui>Document</gui>, jos <gui>Publipostatge</gui>, causissètz "
+"la font : un fuèlh de calcul o vòstres contactes."
+
+#. (itstool) path: item/p
+#: help/C/mail-merge.page:24
+msgid ""
+"The preview shows the data of each record, and its arrows step through them."
+msgstr ""
+"L'apercebut aficha las donadas de cada enregistrament, e las sagetas los "
+"percórron."
+
+#. (itstool) path: item/p
+#: help/C/mail-merge.page:26
+msgid "Press <gui>Merge</gui>. A new document holds a copy for each record."
+msgstr ""
+"Quichatz <gui>Fusionar</gui>. Un document novèl conten una còpia per cada "
+"enregistrament."
+
+#. (itstool) path: info/desc
+#: help/C/objects.page:14
+msgid "Pictures, movies, shapes, text boxes and 3D objects."
+msgstr "Imatges, filmes, formas, zònas de tèxte e objèctes 3D."
+
+#. (itstool) path: page/title
+#: help/C/objects.page:17
+msgid "Add pictures, shapes and other objects"
+msgstr "Apondre d'imatges, de formas e d'autres objèctes"
+
+#. (itstool) path: page/p
+#: help/C/objects.page:19
+msgid ""
+"The buttons of the header bar add objects: <gui>Table</gui>, <gui>Chart</"
+"gui>, <gui>Text Box</gui>, <gui>Shape</gui> and <gui>Media</gui>, which "
+"chooses an image, a movie or a sound, or a 3D object. <keyseq><key>Ctrl</"
+"key><key>Alt</key><key>P</key></keyseq> chooses an image, a movie or a sound."
+msgstr ""
+"Los botons de la barra superiora apondon d'objèctes : <gui>Taula</gui>, "
+"<gui>Grafic</gui>, <gui>Zòna de tèxte</gui>, <gui>Forma</gui> e <gui>Mèdia</"
+"gui>, que causís un imatge, un filme, un son o un objècte 3D. "
+"<keyseq><key>Ctrl</key><key>Alt</key><key>P</key></keyseq> causís un imatge, "
+"un filme o un son."
+
+#. (itstool) path: page/p
+#: help/C/objects.page:25
+msgid ""
+"Drag an object to move it, or its handles to change its size. The "
+"<gui>Arrange</gui> tab of the <gui>Inspector</gui> sets its exact size, its "
+"position, its turn and how the text wraps around it. The arrow keys nudge "
+"the selected objects."
+msgstr ""
+"Lisatz un objècte per lo desplaçar, o sas pòmas per lo redimensionar. "
+"L'onglet <gui>Organizar</gui> de l'<gui>Inspector</gui> definís la talha "
+"exacta, la posicion, la rotacion e cossí lo tèxte l'envolopa. Las tòcas de "
+"sageta bolegan un pauc los objèctes seleccionats."
+
+#. (itstool) path: section/title
+#: help/C/objects.page:31
+msgid "Describe a picture"
+msgstr "Descriure un imatge"
+
+#. (itstool) path: section/p
+#: help/C/objects.page:32
+msgid ""
+"Select the picture and type what it shows in <gui>Description</gui>, in the "
+"<gui>Image</gui> tab. A screen reader reads the description to those who "
+"cannot see the picture, and it is kept in the files you save and export."
+msgstr ""
+"Seleccionatz l'imatge e escrivètz çò que mòstra dins <gui>Descripcion</gui>, "
+"dins l'onglet <gui>Imatge</gui>. Un lector d'ecran legís la descripcion pels "
+"que pòdon pas veire l'imatge, e es gardada dins los fichièrs qu'enregistratz "
+"e exportatz."
+
+#. (itstool) path: info/desc
+#: help/C/pages-setup.page:14
+msgid "Paper size, orientation, margins, headers and footers, sections."
+msgstr ""
+"Talha del papièr, orientacion, marges, entèstas e pès de pagina, seccions."
+
+#. (itstool) path: page/title
+#: help/C/pages-setup.page:17
+msgid "Set up the pages"
+msgstr "Configurar las paginas"
+
+#. (itstool) path: page/p
+#: help/C/pages-setup.page:19
+msgid ""
+"The <gui>Document</gui> tab of the <gui>Inspector</gui> sets the paper size, "
+"the orientation, the margins and <gui>Facing Pages</gui>, and turns the "
+"headers and footers on and off. Click in a header or footer on the page to "
+"type in it; <guiseq><gui>Insert</gui><gui>Field</gui><gui>Page Number</gui></"
+"guiseq> puts the number of the page in it."
+msgstr ""
+"L'onglet <gui>Document</gui> de l'<gui>Inspector</gui> definís la talha del "
+"papièr, l'orientacion, los marges e las <gui>Paginas en vis-a-vis</gui>, e "
+"activa o desactiva las entèstas e los pès de pagina. Clicatz dins una "
+"entèsta o un pè de pagina sus la pagina per i escriure ; "
+"<guiseq><gui>Inserir</gui><gui>Camp</gui><gui>Numèro de pagina</gui></"
+"guiseq> insereís lo numèro de pagina."
+
+#. (itstool) path: page/p
+#: help/C/pages-setup.page:25
+msgid ""
+"A section starts with <guiseq><gui>Insert</gui><gui>Break</gui><gui>Section "
+"Break</gui></guiseq>. The <gui>Section</gui> tab sets its own columns, "
+"headers and footers, and where its page numbers start."
+msgstr ""
+"Una seccion comença amb <guiseq><gui>Inserir</gui><gui>Saut</gui><gui>Saut "
+"de seccion</gui></guiseq>. L'onglet <gui>Seccion</gui> definís sas pròprias "
+"colomnas, entèstas e pès de pagina, e ont comença la numerotacion de las "
+"paginas."
+
+#. (itstool) path: page/p
+#: help/C/pages-setup.page:29
+msgid ""
+"A page layout document places text boxes and objects freely on its pages, as "
+"for a flyer or a poster. <guiseq><gui>Main Menu</gui><gui>Convert to Page "
+"Layout…</gui></guiseq> turns a document into one."
+msgstr ""
+"Un document de mesa en pagina plaça liurament las zònas de tèxte e los "
+"objèctes sus las paginas, coma per una brocadura o una afica. "
+"<guiseq><gui>Menú principal</gui><gui>Convertir en mesa en pagina…</gui></"
+"guiseq> transforma un document en un document d'aquel tipe."
+
+#. (itstool) path: page/p
+#: help/C/pages-setup.page:34
+msgid ""
+"The <gui>Info</gui> tab counts the words, characters, paragraphs and pages."
+msgstr ""
+"L'onglet <gui>Info</gui> compta los mots, los caractèrs, los paragrafs e las "
+"paginas."
+
+#. (itstool) path: info/desc
+#: help/C/review.page:14
+msgid "Comment on a document and track the changes made to it."
+msgstr "Comentar un document e seguir las modificacions que i son fachas."
+
+#. (itstool) path: page/title
+#: help/C/review.page:17
+msgid "Comments and tracked changes"
+msgstr "Comentaris e modificacions seguidas"
+
+#. (itstool) path: page/p
+#: help/C/review.page:19
+msgid ""
+"Select some text and press <gui>Comment</gui> in the header bar, or "
+"<keyseq><key>Ctrl</key><key>Shift</key><key>K</key></keyseq>, then type the "
+"comment. The comments show in the margin and in the <gui>Comments</gui> page "
+"of the sidebar, where they can be answered."
+msgstr ""
+"Seleccionatz de tèxte e quichatz <gui>Comentari</gui> dins la barra "
+"superiora, o <keyseq><key>Ctrl</key><key>Maj</key><key>K</key></keyseq>, e "
+"escrivètz lo comentari. Los comentaris s'afichan dins lo marge e sus la "
+"pagina <gui>Comentaris</gui> del panèl lateral, ont se pòt i respondre."
+
+#. (itstool) path: section/title
+#: help/C/review.page:25
+msgid "Track changes"
+msgstr "Seguir las modificacions"
+
+#. (itstool) path: section/p
+#: help/C/review.page:26
+msgid ""
+"Press <gui>Track Changes</gui> in the bar of comments and changes. From then "
+"on, what is typed and deleted shows in the color of its author until it is "
+"accepted or rejected. The menu of the bar accepts or rejects the change "
+"selected, or all of them, and turns tracking off."
+msgstr ""
+"Quichatz <gui>Seguir las modificacions</gui> dins la barra dels comentaris e "
+"de las modificacions. A partir d'aquel moment, çò qu'es escrich e suprimit "
+"s'aficha dins la color de son autor fins qu'es acceptat o regetat. Lo menú "
+"de la barra accepta o regèta la modificacion seleccionada, o totas, e "
+"desactiva lo seguiment."
+
+#. (itstool) path: section/p
+#: help/C/review.page:31
+msgid ""
+"<gui>Previous</gui> and <gui>Next</gui> in the bar go through the comments "
+"and the changes in the order of the pages."
+msgstr ""
+"<gui>Precedent</gui> e <gui>Seguent</gui> dins la barra percórron los "
+"comentaris e las modificacions dins l'òrdre de las paginas."
+
+#. (itstool) path: info/desc
+#: help/C/shortcuts.page:14
+msgid "The keys that do the most common things."
+msgstr "Las tòcas que fan las causas mai correntas."
+
+#. (itstool) path: page/title
+#: help/C/shortcuts.page:17
+msgid "Keyboard shortcuts"
+msgstr "Acorchis de clavièr"
+
+#. (itstool) path: page/p
+#: help/C/shortcuts.page:19
+msgid ""
+"Press <keyseq><key>Ctrl</key><key>?</key></keyseq>, or choose "
+"<guiseq><gui>Main Menu</gui><gui>Keyboard Shortcuts</gui></guiseq>, to see "
+"them all."
+msgstr ""
+"Quichatz <keyseq><key>Ctrl</key><key>?</key></keyseq>, o causissètz "
+"<guiseq><gui>Menú principal</gui><gui>Acorchis de clavièr</gui></guiseq>, "
+"per los veire totes."
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:23
+msgid "<keyseq><key>Ctrl</key><key>N</key></keyseq>"
+msgstr "<keyseq><key>Ctrl</key><key>N</key></keyseq>"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:23
+msgid "New document"
+msgstr "Document novèl"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:24
+msgid "<keyseq><key>Ctrl</key><key>O</key></keyseq>"
+msgstr "<keyseq><key>Ctrl</key><key>O</key></keyseq>"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:24
+msgid "Open a document"
+msgstr "Dobrir un document"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:25
+msgid "<keyseq><key>Ctrl</key><key>S</key></keyseq>"
+msgstr "<keyseq><key>Ctrl</key><key>S</key></keyseq>"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:25
+msgid "Save"
+msgstr "Enregistrar"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:26
+msgid "<keyseq><key>Ctrl</key><key>Z</key></keyseq>"
+msgstr "<keyseq><key>Ctrl</key><key>Z</key></keyseq>"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:26
+msgid "Undo"
+msgstr "Anullar"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:27
+msgid "<keyseq><key>Ctrl</key><key>F</key></keyseq>"
+msgstr "<keyseq><key>Ctrl</key><key>F</key></keyseq>"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:27
+msgid "Find and replace"
+msgstr "Recercar e remplaçar"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:28
+msgid "<keyseq><key>Ctrl</key><key>Alt</key><key>I</key></keyseq>"
+msgstr "<keyseq><key>Ctrl</key><key>Alt</key><key>I</key></keyseq>"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:28
+msgid "Show the Inspector"
+msgstr "Afichar l'inspector"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:29
+msgid "<key>F9</key>"
+msgstr "<key>F9</key>"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:29
+msgid "Show the sidebar"
+msgstr "Afichar lo panèl lateral"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:30
+msgid "<keyseq><key>Ctrl</key><key>/</key></keyseq>"
+msgstr "<keyseq><key>Ctrl</key><key>/</key></keyseq>"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:30
+msgid "Search the commands"
+msgstr "Recercar de comandas"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:31
+msgid "<key>F1</key>"
+msgstr "<key>F1</key>"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:31
+msgid "This help"
+msgstr "Aquesta ajuda"
+
+#. (itstool) path: info/desc
+#: help/C/tables-charts.page:14
+msgid "Add a table or a chart and format its cells."
+msgstr "Apondre una taula o un grafic e formatar sas cèlas."
+
+#. (itstool) path: page/title
+#: help/C/tables-charts.page:17
+msgid "Tables and charts"
+msgstr "Taulas e grafics"
+
+#. (itstool) path: page/p
+#: help/C/tables-charts.page:19
+msgid ""
+"Press <gui>Table</gui> in the header bar and pick a table. Click a cell to "
+"type in it; <key>Tab</key> goes to the next cell. The <gui>Table</gui> and "
+"<gui>Cell</gui> tabs of the <gui>Inspector</gui> set the rows, the columns, "
+"the borders and the format of the numbers."
+msgstr ""
+"Quichatz <gui>Taula</gui> dins la barra superiora e causissètz una taula. "
+"Clicatz dins una cèla per i escriure ; <key>Tab</key> va a la cèla seguenta. "
+"Los onglets <gui>Taula</gui> e <gui>Cèla</gui> de l'<gui>Inspector</gui> "
+"definisson las linhas, las colomnas, las bordaduras e lo format dels nombres."
+
+#. (itstool) path: page/p
+#: help/C/tables-charts.page:25
+msgid ""
+"A cell that starts with <key>=</key> holds a formula, which works out its "
+"value from other cells."
+msgstr ""
+"Una cèla que comença per <key>=</key> conten una formula, que calcula sa "
+"valor a partir d'autras cèlas."
+
+#. (itstool) path: page/p
+#: help/C/tables-charts.page:28
+msgid ""
+"Press <gui>Chart</gui> to add a chart; its data are edited in a table of "
+"their own, and the <gui>Chart</gui>, <gui>Axis</gui> and <gui>Series</gui> "
+"tabs set its look."
+msgstr ""
+"Quichatz <gui>Grafic</gui> per apondre un grafic ; sas donadas se modifican "
+"dins una taula pròpria, e los onglets <gui>Grafic</gui>, <gui>Axe</gui> e "
+"<gui>Series</gui> definisson son aparéncia."
+
+#. (itstool) path: info/desc
+#: help/C/text-format.page:14
+msgid "Change the font, the style of paragraphs and lists."
+msgstr "Cambiar la poliça, l'estil de paragraf e las listas."
+
+#. (itstool) path: page/title
+#: help/C/text-format.page:17
+msgid "Format text"
+msgstr "Formatar lo tèxte"
+
+#. (itstool) path: page/p
+#: help/C/text-format.page:19
+msgid ""
+"Select the text and use the <gui>Style</gui> tab of the <gui>Inspector</"
+"gui>, which <keyseq><key>Ctrl</key><key>Alt</key><key>I</key></keyseq> shows "
+"and hides. It has the paragraph style, the font, its size and color, the "
+"alignment, the spacing and the lists."
+msgstr ""
+"Seleccionatz lo tèxte e utilizatz l'onglet <gui>Estil</gui> de "
+"l'<gui>Inspector</gui>, que <keyseq><key>Ctrl</key><key>Alt</key><key>I</"
+"key></keyseq> aficha e amaga. Conten l'estil de paragraf, la poliça, sa "
+"talha e sa color, l'alinhament, l'espaçament e las listas."
+
+#. (itstool) path: page/p
+#: help/C/text-format.page:24
+msgid ""
+"<keyseq><key>Ctrl</key><key>B</key></keyseq>, <keyseq><key>Ctrl</key><key>I</"
+"key></keyseq> and <keyseq><key>Ctrl</key><key>U</key></keyseq> make the "
+"selection bold, italic or underlined."
+msgstr ""
+"<keyseq><key>Ctrl</key><key>B</key></keyseq>, <keyseq><key>Ctrl</key><key>I</"
+"key></keyseq> e <keyseq><key>Ctrl</key><key>U</key></keyseq> meton la "
+"seleccion en gras, en italica o la soslinhan."
+
+#. (itstool) path: section/title
+#: help/C/text-format.page:30
+msgid "Paragraph and character styles"
+msgstr "Estils de paragraf e de caractèr"
+
+#. (itstool) path: section/p
+#: help/C/text-format.page:31
+msgid ""
+"A style gives the same look to every paragraph that has it. Choose one from "
+"the paragraph style at the top of the <gui>Style</gui> tab, or show the "
+"styles in the sidebar with <keyseq><key>Ctrl</key><key>Shift</key><key>T</"
+"key></keyseq>. When you change a paragraph that has a style, the style shows "
+"the change, which you can apply to the style so that all its paragraphs "
+"follow."
+msgstr ""
+"Un estil dona la meteissa aparéncia a cada paragraf que l'a. Causissètz-ne "
+"un dins l'estil de paragraf en naut de l'onglet <gui>Estil</gui>, o afichatz "
+"los estils dins lo panèl lateral amb <keyseq><key>Ctrl</key><key>Maj</"
+"key><key>T</key></keyseq>. Quand modificatz un paragraf qu'a un estil, "
+"l'estil aficha la modificacion, que podètz aplicar a l'estil per que totes "
+"los paragrafs seguiscan."
+
+#. (itstool) path: section/p
+#: help/C/text-format.page:37
+msgid ""
+"To give the look of one paragraph to another, copy its style with "
+"<keyseq><key>Ctrl</key><key>Alt</key><key>C</key></keyseq> and paste it with "
+"<keyseq><key>Ctrl</key><key>Alt</key><key>V</key></keyseq>."
+msgstr ""
+"Per donar l'aparéncia d'un paragraf a un autre, copiatz son estil amb "
+"<keyseq><key>Ctrl</key><key>Alt</key><key>C</key></keyseq> e pegatz-lo amb "
+"<keyseq><key>Ctrl</key><key>Alt</key><key>V</key></keyseq>."
+
+#. (itstool) path: section/title
+#: help/C/text-format.page:43
+msgid "Lists"
+msgstr "Listas"
+
+#. (itstool) path: section/p
+#: help/C/text-format.page:44
+msgid ""
+"Choose a list style under <gui>List</gui> in the <gui>Style</gui> tab. "
+"<key>Tab</key> and <keyseq><key>Shift</key><key>Tab</key></keyseq> at the "
+"start of an item move it a level in or out."
+msgstr ""
+"Causissètz un estil de lista jos <gui>Lista</gui> dins l'onglet <gui>Estil</"
+"gui>. <key>Tab</key> e <keyseq><key>Maj</key><key>Tab</key></keyseq> al "
+"començament d'un element lo desplaçan d'un nivèl cap a dins o cap a defòra."
+
+#. (itstool) path: info/desc
+#: help/C/text-languages.page:14
+msgid ""
+"Text from right to left, vertical text, phonetic guides and emphasis marks."
+msgstr ""
+"Tèxte de drecha a esquèrra, tèxte vertical, guida fonetica e marcas d'emfasi."
+
+#. (itstool) path: page/title
+#: help/C/text-languages.page:17
+msgid "Write in other languages"
+msgstr "Escriure dins d'autras lengas"
+
+#. (itstool) path: page/p
+#: help/C/text-languages.page:19
+msgid ""
+"The language and region of a document set how dates, times and numbers are "
+"written. Choose them in <guiseq><gui>Main Menu</gui><gui>Language and Region…"
+"</gui></guiseq>."
+msgstr ""
+"La lenga e la region d'un document decidisson cossí s'escrivon las datas, "
+"las oras e los nombres. Causissètz-las dins <guiseq><gui>Menú principal</"
+"gui><gui>Lenga e region…</gui></guiseq>."
+
+#. (itstool) path: section/title
+#: help/C/text-languages.page:24
+msgid "Right to left"
+msgstr "De drecha a esquèrra"
+
+#. (itstool) path: section/p
+#: help/C/text-languages.page:25
+msgid ""
+"For Arabic, Hebrew and other languages written from right to left, select "
+"the paragraphs and press the <gui>Right to Left</gui> button beside the "
+"alignments in the <gui>Style</gui> tab. Lists take their labels on the "
+"right. For a table whose first column is on the right, select the table and "
+"turn on <gui>Right to Left</gui> in the <gui>Table</gui> tab."
+msgstr ""
+"Per l'arabi, l'ebrieu e las autras lengas que s'escrivon de drecha a "
+"esquèrra, seleccionatz los paragrafs e quichatz lo boton <gui>De drecha a "
+"esquèrra</gui> al costat dels alinhaments dins l'onglet <gui>Estil</gui>. "
+"Las listas an lors etiquetas a drecha. Per una taula que sa primièra colomna "
+"es a drecha, seleccionatz la taula e activatz <gui>De drecha a esquèrra</"
+"gui> dins l'onglet <gui>Taula</gui>."
+
+#. (itstool) path: section/title
+#: help/C/text-languages.page:34
+msgid "Vertical text"
+msgstr "Tèxte vertical"
+
+#. (itstool) path: section/p
+#: help/C/text-languages.page:35
+msgid ""
+"For Chinese, Japanese and Korean written in columns, turn on <gui>Vertical "
+"Text</gui> in the <gui>Document</gui> tab of the <gui>Inspector</gui>. Lines "
+"then run from top to bottom and from the right of the page to the left."
+msgstr ""
+"Per lo chinés, lo japonés e lo corean escriches en colomnas, activatz "
+"<gui>Tèxte vertical</gui> dins l'onglet <gui>Document</gui> de "
+"l'<gui>Inspector</gui>. Las linhas van alara de naut en bas e del costat "
+"drech de la pagina cap a esquèrra."
+
+#. (itstool) path: section/title
+#: help/C/text-languages.page:42
+msgid "Phonetic guides and emphasis marks"
+msgstr "Guida fonetica e marcas d'emfasi"
+
+#. (itstool) path: section/p
+#: help/C/text-languages.page:43
+msgid ""
+"To show how a word reads above it, select it, press <keyseq><key>Ctrl</"
+"key><key>/</key></keyseq> to search the commands, and choose <gui>Phonetic "
+"Guide Text…</gui>. Type the reading."
+msgstr ""
+"Per mostrar cossí un mot se prononcia dessús, seleccionatz-lo, quichatz "
+"<keyseq><key>Ctrl</key><key>/</key></keyseq> per recercar dins las comandas, "
+"e causissètz <gui>Tèxte de guida fonetica…</gui>. Escrivètz la prononciacion."
+
+#. (itstool) path: section/p
+#: help/C/text-languages.page:46
+msgid ""
+"<gui>Emphasis Marks</gui>, in the <gui>Style</gui> tab, puts a dot, a sesame "
+"or a circle by each character of the selection."
+msgstr ""
+"<gui>Marcas d'emfasi</gui> dins l'onglet <gui>Estil</gui> plaça un punt, un "
+"sesam o un cercle a cada caractèr de la seleccion."
+
+#. (itstool) path: p/link
+#: help/C/legal.xml:8
+msgid "GNU General Public License"
+msgstr "GNU General Public License"
+
+#. (itstool) path: license/p
+#: help/C/legal.xml:6
+msgid ""
+"This guide is free software: you can redistribute it and modify it under the "
+"terms of the <_:link-1/>, version 3 or any later version, as Desk itself."
+msgstr ""
+"Aqueste guida es un logicial liure : lo podètz redistribuir e modificar "
+"segon los tèrmes de la <_:link-1/>, version 3 o una version ulteriora, coma "
+"Desk el meteis."

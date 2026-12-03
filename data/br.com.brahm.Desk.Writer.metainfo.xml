@@ -32,6 +32,7 @@
   <summary xml:lang="nb">Skriv og formater dokumenter</summary>
   <summary xml:lang="nl">Documenten schrijven en opmaken</summary>
   <summary xml:lang="nn">Skriv og formater dokument</summary>
+  <summary xml:lang="oc">Escriure e formatar de documents</summary>
   <summary xml:lang="pa">ਦਸਤਾਵੇਜ਼ ਲਿਖੋ ਅਤੇ ਉਹਨਾਂ ਦਾ ਲੇਆਉਟ ਬਣਾਓ</summary>
   <summary xml:lang="pl">Pisz i układaj dokumenty</summary>
   <summary xml:lang="pt">Escreva e pagine documentos</summary>
@@ -217,6 +218,13 @@
       fokuserte kontorprogram laga for å verka saman og med GNOME.
       Han sameinar tekstbehandling og sideoppsett i eitt program, lagrar
       OpenDocument-tekst og opnar dokument frå Pages ’09.
+    </p>
+    <p xml:lang="oc">
+      Desk Writer es lo tractament de tèxte de Desk, una sèria
+      d'aplicacions de burèu simplas e centradas, fachas per foncionar
+      ensems e amb GNOME. Unís lo tractament de tèxte e la mesa en pagina
+      dins una sola aplicacion, enregistra de tèxte OpenDocument e dobrís
+      los documents de Pages ’09.
     </p>
     <p xml:lang="pa">
       Desk Writer, Desk ਦਾ ਵਰਡ ਪ੍ਰੋਸੈਸਰ ਹੈ, ਜੋ ਸਾਦੀਆਂ ਅਤੇ ਕੇਂਦਰਿਤ
@@ -493,6 +501,15 @@
       Kommentarar og sporing av endringar, malar, Word-filer og utskrift
       kjem seinare.
     </p>
+    <p xml:lang="oc">
+      Desk Writer es en desvolopament. Lo tèxte, los estils, las listas,
+      las seccions, las nòtas, las taulas de las matèrias, los imatges,
+      las formas, las zònas de tèxte, los mèdias, las taulas e los
+      grafics son prèstes, dins una fenèstra amb los documents en onglets,
+      l'inspector al costat e l'enregistrament automatic amb de versions.
+      Los comentaris e lo seguiment de las modificacions, los modèls, los
+      fichièrs Word e l'impression venon mai tard.
+    </p>
     <p xml:lang="pa">
       Desk Writer ’ਤੇ ਕੰਮ ਚੱਲ ਰਿਹਾ ਹੈ। ਟੈਕਸਟ, ਸ਼ੈਲੀਆਂ, ਸੂਚੀਆਂ, ਸੈਕਸ਼ਨ, ਨੋਟ,
       ਵਿਸ਼ਾ-ਸੂਚੀਆਂ, ਚਿੱਤਰ, ਆਕਾਰ, ਟੈਕਸਟ ਬਾਕਸ, ਮੀਡੀਆ, ਟੇਬਲ ਅਤੇ ਚਾਰਟ
@@ -604,6 +621,7 @@
       <caption xml:lang="nb">En rapport med inspektøren ved siden</caption>
       <caption xml:lang="nl">Een verslag met het paneel Opmaak ernaast</caption>
       <caption xml:lang="nn">Ein rapport med inspektøren ved sida</caption>
+      <caption xml:lang="oc">Un rapòrt amb l'inspector al costat</caption>
       <caption xml:lang="pa">ਨਾਲ ਫ਼ਾਰਮੈਟ ਪੈਨ ਵਾਲੀ ਇੱਕ ਰਿਪੋਰਟ</caption>
       <caption xml:lang="pl">Raport z panelem Format obok</caption>
       <caption xml:lang="pt">Um relatório com o painel Formato ao lado</caption>
@@ -644,6 +662,7 @@
       <caption xml:lang="nb">Skriftmenyen, åpnet fra raden Familie</caption>
       <caption xml:lang="nl">Het paneel Lettertypen, geopend vanuit de rij Familie</caption>
       <caption xml:lang="nn">Skriftmenyen, opna frå rada Familie</caption>
+      <caption xml:lang="oc">Lo menú de las poliças, dobèrt a partir de la linha Familha</caption>
       <caption xml:lang="pa">ਫ਼ੌਂਟ ਪੈਨ, ਪਰਿਵਾਰ ਵਾਲੀ ਕਤਾਰ ਤੋਂ ਖੋਲ੍ਹਿਆ</caption>
       <caption xml:lang="pl">Panel Czcionki otwarty z wiersza Rodzina</caption>
       <caption xml:lang="pt">O menu de fontes, aberto a partir da linha Família</caption>
@@ -684,6 +703,7 @@
       <caption xml:lang="nb">Søk, i toppfeltet</caption>
       <caption xml:lang="nl">Zoeken in de kopbalk</caption>
       <caption xml:lang="nn">Søk, på topplinja</caption>
+      <caption xml:lang="oc">La recèrca, dins la barra superiora</caption>
       <caption xml:lang="pa">ਹੈਡਰ ਪੱਟੀ ਵਿੱਚ ਖੋਜ</caption>
       <caption xml:lang="pl">Znajdź na pasku nagłówka</caption>
       <caption xml:lang="pt">Procurar, na barra de título</caption>
@@ -724,6 +744,7 @@
       <caption xml:lang="nb">Det samme vinduet i mørk stil</caption>
       <caption xml:lang="nl">Hetzelfde venster in de donkere stijl</caption>
       <caption xml:lang="nn">Det same vindauget i mørk stil</caption>
+      <caption xml:lang="oc">La meteissa fenèstra en estil escur</caption>
       <caption xml:lang="pa">ਉਹੀ ਵਿੰਡੋ ਗੂੜ੍ਹੀ ਸ਼ੈਲੀ ਵਿੱਚ</caption>
       <caption xml:lang="pl">To samo okno w ciemnym stylu</caption>
       <caption xml:lang="pt">A mesma janela no estilo escuro</caption>
