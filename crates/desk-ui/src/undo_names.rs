@@ -6,6 +6,12 @@
 
 use crate::i18n::{n_, tr, trc};
 
+/// The name of a change to the number of columns of a table, which some
+/// languages name otherwise than the columns of a page: the key of
+/// `trc("table", "Columns")`, which the Table pane names its field with
+/// and which is extracted there.
+pub const TABLE_COLUMNS: &str = "table\u{4}Columns";
+
 /// The changes with a name to show, marked for translation. A change
 /// whose name is not here shows as plain Undo or Redo, so that a name is
 /// never shown in another language than the menu.
@@ -22,10 +28,7 @@ const NAMES: &[&str] = &[
     n_("Change Language and Region"),
     n_("Character Style"),
     n_("Columns"),
-    // The number of columns of a table, which some languages name
-    // otherwise than the columns of a page: extracted where the Table
-    // pane names its field.
-    "table\u{4}Columns",
+    TABLE_COLUMNS,
     n_("Convert Quotes"),
     n_("Create New Thread"),
     n_("Chart Font"),
@@ -360,7 +363,16 @@ mod tests {
         assert_eq!(undo_label(Some("Nudge 7")), "_Undo");
         assert_eq!(redo_label(None), "_Redo");
         // A name with a context shows without it.
-        assert_eq!(undo_label(Some("table\u{4}Columns")), "_Undo Columns");
+        assert_eq!(undo_label(Some(TABLE_COLUMNS)), "_Undo Columns");
+        // In Lithuanian, the columns of a table and of a page apart, also
+        // for a name kept translated already.
+        crate::i18n::in_language(Some("lt"), || {
+            let table = undo_label(Some(TABLE_COLUMNS));
+            assert!(table.contains("stulpeliai"), "{table}");
+            assert_eq!(undo_label(Some(&tr(TABLE_COLUMNS))), table);
+            let page = undo_label(Some("Columns"));
+            assert!(page.contains("skiltys"), "{page}");
+        });
     }
 
     #[test]
