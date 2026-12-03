@@ -4050,7 +4050,7 @@ msgstr "Marg på høgre side"
 #: crates/desk-ui/src/tables/inspector.rs:180
 #: crates/desk-ui/src/undo_names.rs:24
 msgid "Columns"
-msgstr "Spalter"
+msgstr "Kolonnar"
 
 #: crates/desk-ui/src/layout_pane.rs:257
 msgid "Gap Between Columns"
