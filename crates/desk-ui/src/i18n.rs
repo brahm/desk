@@ -981,6 +981,35 @@ mod tests {
     }
 
     #[test]
+    fn gnm_09_norwegian_bokmal_is_built_in() {
+        let catalog = choose(&["nb_NO.UTF-8", "nb_NO", "nb", "C"]).expect("nb");
+        assert_eq!(catalog.language, "nb");
+        assert_eq!(lookup(Some(catalog), "_Save").unwrap()[0], "_Lagre");
+        assert_eq!(
+            lookup(Some(catalog), "_Undo {action}").unwrap()[0],
+            "A_ngre {action}"
+        );
+        // A no-break space between thousands.
+        assert_eq!(
+            lookup(Some(catalog), "thousands separator\u{4},").unwrap()[0],
+            "\u{a0}"
+        );
+        // Two forms: 1 side, 0, 2 and 21 sider.
+        let pages = lookup(Some(catalog), "{n} page").unwrap();
+        for (n, text) in [
+            (1, "{n} side"),
+            (0, "{n} sider"),
+            (2, "{n} sider"),
+            (21, "{n} sider"),
+        ] {
+            assert_eq!(pages[catalog.plural.form(n)], text, "{n}");
+        }
+        // Pages and the sheets of Tables have words of their own.
+        assert_eq!(lookup(Some(catalog), "Page").unwrap()[0], "Side");
+        assert_eq!(lookup(Some(catalog), "Sheet").unwrap()[0], "Ark");
+    }
+
+    #[test]
     fn gnm_09_latvian_is_built_in() {
         let catalog = choose(&["lv_LV.UTF-8", "lv_LV", "lv", "C"]).expect("lv");
         assert_eq!(catalog.language, "lv");

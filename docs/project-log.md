@@ -4199,7 +4199,7 @@ paragraph, and objects on a second page.
   Punjabi, Dutch, Romanian, Greek, Hungarian, Kazakh, Serbian, in
   Cyrillic and in Latin letters, Czech, Swedish, Slovak, Bulgarian,
   Belarusian, Catalan, the English of the UK,
-  Esperanto, Basque, Galician, Hebrew, Croatian, Lithuanian and Latvian.
+  Esperanto, Basque, Galician, Hebrew, Croatian, Lithuanian, Latvian and Norwegian Bokmål.
 
 ## Decisions, with their reasons and consequences
 
