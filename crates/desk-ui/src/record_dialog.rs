@@ -139,9 +139,6 @@ impl Dialog {
             let Some(this) = weak.upgrade() else { return };
             if this.player.borrow().as_ref() == Some(player) {
                 this.stop_preview();
-                if let Some(error) = player.error() {
-                    this.fail(error.message());
-                }
             }
         };
         let ended = done.clone();
