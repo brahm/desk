@@ -119,7 +119,7 @@ impl Dialog {
     }
 
     /// Plays what was recorded, or stops playing it.
-    fn preview(&self) {
+    fn preview(self: &Rc<Self>) {
         if self.stop_preview() {
             return;
         }
@@ -132,6 +132,26 @@ impl Dialog {
             return;
         };
         let player = gtk::MediaFile::for_file(&file);
+        // At the end of the sound, or when it cannot play, the button
+        // offers Preview again; a player stopped before no longer counts.
+        let weak = Rc::downgrade(self);
+        let done = move |player: &gtk::MediaFile| {
+            let Some(this) = weak.upgrade() else { return };
+            if this.player.borrow().as_ref() == Some(player) {
+                this.stop_preview();
+            }
+        };
+        let ended = done.clone();
+        player.connect_ended_notify(move |player| {
+            if player.is_ended() {
+                ended(player);
+            }
+        });
+        player.connect_error_notify(move |player| {
+            if player.error().is_some() {
+                done(player);
+            }
+        });
         player.play();
         // The button stops the preview; the "Stop" of a movie is where it
         // ends.
