@@ -123,6 +123,7 @@ is not on it.
 | `eu` | Basque | yes | yes |
 | `fa` | Persian | yes | yes |
 | `fr` | French | yes | yes |
+| `gl` | Galician | yes | yes |
 | `hi` | Hindi | yes | yes |
 | `hu` | Hungarian | yes | yes |
 | `id` | Indonesian | yes | yes |

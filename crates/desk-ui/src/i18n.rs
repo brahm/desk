@@ -898,6 +898,31 @@ mod tests {
     }
 
     #[test]
+    fn gnm_09_galician_is_built_in() {
+        let catalog = choose(&["gl_ES.UTF-8", "gl_ES", "gl", "C"]).expect("gl");
+        assert_eq!(catalog.language, "gl");
+        assert_eq!(lookup(Some(catalog), "_Save").unwrap()[0], "_Gardar");
+        assert_eq!(
+            lookup(Some(catalog), "_Undo {action}").unwrap()[0],
+            "De_sfacer: {action}"
+        );
+        // A full stop between thousands.
+        assert_eq!(
+            lookup(Some(catalog), "thousands separator\u{4},").unwrap()[0],
+            "."
+        );
+        // One word, and words for 0 and 2.
+        let words = lookup(Some(catalog), "{n} word").unwrap();
+        assert_eq!(words[catalog.plural.form(1)], "{n} palabra");
+        for n in [0, 2] {
+            assert_eq!(words[catalog.plural.form(n)], "{n} palabras", "{n}");
+        }
+        // Pages and the sheets of Tables have words of their own.
+        assert_eq!(lookup(Some(catalog), "Page").unwrap()[0], "Páxina");
+        assert_eq!(lookup(Some(catalog), "Sheet").unwrap()[0], "Folla");
+    }
+
+    #[test]
     fn gnm_09_persian_is_built_in() {
         let catalog = choose(&["fa_IR.UTF-8", "fa_IR", "fa", "C"]).expect("fa");
         assert_eq!(catalog.language, "fa");
