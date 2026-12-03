@@ -4204,7 +4204,7 @@ paragraph, and objects on a second page.
 
 ### 3 December: the end of W6, checked on the Mac
 
-- *The session on the Mac (step 12, #NNN):* with Hebrew and Japanese
+- *The session on the Mac (step 12, #402):* with Hebrew and Japanese
   input sources added for it and removed after it, as in steps 2 and 9.
   Pages 15.4 draws a USDZ model with a red light of its own, and one
   with a camera of its own, as it draws the model with neither: it
