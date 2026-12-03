@@ -94,9 +94,10 @@ fn sheets_and_outline(
     (sheets, printed.outline)
 }
 
-/// Who wrote a comment and when, as the column beside the printed pages
-/// writes it: the full date, as a printed page outlives the day.
-fn heading(author: &str, date: Option<&str>) -> String {
+/// Who wrote a comment, and when, as the column beside the printed pages
+/// writes them on two lines: the full date, as a printed page outlives
+/// the day.
+fn heading(author: &str, date: Option<&str>) -> (String, String) {
     let when = date.and_then(|date| {
         let local = glib::TimeZone::local();
         let date = glib::DateTime::from_iso8601(date, Some(&local)).ok()?;
@@ -109,12 +110,7 @@ fn heading(author: &str, date: Option<&str>) -> String {
     } else {
         author.to_owned()
     };
-    match when {
-        Some(when) => tr("{author}, {date}")
-            .replace("{author}", &author)
-            .replace("{date}", &when),
-        None => author,
-    }
+    (author, when.unwrap_or_default())
 }
 
 /// The PDF of a document, as bytes, with a password to open it when one
@@ -1055,10 +1051,13 @@ mod tests {
 
     #[test]
     fn a_heading_has_the_author_and_the_full_date() {
-        let heading = heading("Ana", Some("2026-11-22T20:33:34"));
-        assert!(heading.starts_with("Ana, "));
-        assert!(heading.contains("2026") && heading.contains("20:33"));
-        assert_eq!(super::heading("", None), "Unknown author");
+        let (author, date) = heading("Ana", Some("2026-11-22T20:33:34"));
+        assert_eq!(author, "Ana");
+        assert!(date.contains("2026") && date.contains("20:33"));
+        assert_eq!(
+            super::heading("", None),
+            ("Unknown author".to_owned(), String::new())
+        );
     }
 
     #[test]

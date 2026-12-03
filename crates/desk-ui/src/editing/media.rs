@@ -469,6 +469,29 @@ fn replaced_frame(frame: desk_model::Frame, size: (f64, f64)) -> desk_model::Fra
     }
 }
 
+/// Where a picture of `size` lies to cover a frame, centered, from the
+/// top left corner of the frame: none when it fills the frame as it is
+/// (B-097).
+fn covering_mask(frame: desk_model::Frame, size: (f64, f64)) -> Option<desk_model::Frame> {
+    let (w, h) = size;
+    let (fw, fh) = (frame.width.to_pt(), frame.height.to_pt());
+    if w <= 0.0 || h <= 0.0 || !w.is_finite() || !h.is_finite() || fw <= 0.0 || fh <= 0.0 {
+        return None;
+    }
+    let scale = (fw / w).max(fh / h);
+    let (width, height) = (w * scale, h * scale);
+    // Within a hundredth of a point, it fills the frame.
+    if (width - fw).abs() < 0.01 && (height - fh).abs() < 0.01 {
+        return None;
+    }
+    Some(desk_model::Frame {
+        x: desk_model::Length::from_pt((fw - width) / 2.0),
+        y: desk_model::Length::from_pt((fh - height) / 2.0),
+        width: desk_model::Length::from_pt(width),
+        height: desk_model::Length::from_pt(height),
+    })
+}
+
 impl TextEditor {
     /// Changes the object `id` to take another file, as one change named
     /// Replace File: in the frame of the document, without the frame of
@@ -496,11 +519,13 @@ impl TextEditor {
         });
     }
 
-    /// Replace of the Image tab of Pages 15.4 (B-089): the selected
-    /// picture shows another, in the same place and as wide, with its
-    /// wrap, style, adjustments and the shape of its mask; Instant Alpha
-    /// and the part of the old picture that the mask showed go, and a
-    /// tight wrap is traced again. One change to undo.
+    /// Replace of the Image tab of Pages 15.4 (B-089, B-097): the selected
+    /// picture shows another in the same frame, with its wrap, style,
+    /// adjustments and the shape of its mask; the new picture covers the
+    /// frame, centered, and the frame masks what goes past it, as Pages
+    /// 15.4 does. Instant Alpha and the part of the old picture that the
+    /// mask showed go, and a tight wrap is traced again. One change to
+    /// undo.
     pub fn replace_picture(&self, picture: desk_model::Picture) {
         let Some(info) = self.object_info() else {
             return;
@@ -511,8 +536,7 @@ impl TextEditor {
         let size = (f64::from(picture.width()), f64::from(picture.height()));
         self.replace_file_of(info.object.id, move |object| {
             object.kind = ObjectKind::Image(picture);
-            object.frame = replaced_frame(object.frame, size);
-            object.picture.mask = None;
+            object.picture.mask = covering_mask(object.frame, size);
             object.picture.alpha = Default::default();
             object.picture.alpha_kept = None;
         });
@@ -714,21 +738,34 @@ mod tests {
             editor.replace_picture(png(400, 100));
             let object = editor.document().objects().get(id).unwrap().clone();
             assert!(matches!(&object.kind, ObjectKind::Image(p) if p.width() == 400));
-            // As wide and from the same corner, as high as the new one.
+            // The same frame, which the new picture covers, centered and
+            // masked, as in Pages 15.4 (B-097).
             assert_eq!(
                 object.frame,
-                desk_model::Frame::from_pt(10.0, 20.0, 200.0, 50.0)
+                desk_model::Frame::from_pt(10.0, 20.0, 200.0, 200.0)
             );
             assert_eq!(object.wrap, desk_model::Wrap::AboveAndBelow);
-            assert_eq!(object.picture.mask, None);
+            assert_eq!(
+                object.picture.mask,
+                Some(desk_model::Frame::from_pt(-300.0, 0.0, 800.0, 200.0))
+            );
             assert!(object.picture.alpha.is_empty());
-            // A shape of a mask stays, on the whole of the new picture.
+            // A shape of a mask stays, the new picture under it.
             editor.mask_picture(crate::editing::NewShape::Ellipse);
             editor.replace_picture(png(100, 200));
             let object = editor.document().objects().get(id).unwrap().clone();
+            assert!(object.picture.mask_shape.is_some());
             assert_eq!(
                 object.picture.mask,
-                Some(desk_model::Frame::from_pt(0.0, 0.0, 200.0, 400.0))
+                Some(desk_model::Frame::from_pt(0.0, -100.0, 200.0, 400.0))
+            );
+            // A picture of the shape of the frame fills it, unmasked.
+            assert_eq!(
+                covering_mask(
+                    desk_model::Frame::from_pt(0.0, 0.0, 200.0, 100.0),
+                    (40.0, 20.0)
+                ),
+                None
             );
             editor.undo();
             editor.undo();

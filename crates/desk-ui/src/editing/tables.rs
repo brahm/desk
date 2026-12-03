@@ -187,11 +187,13 @@ impl TextEditor {
     /// style in the popover of the Table button does (PXV-14), or in the
     /// look of new tables.
     pub fn insert_table_of(&self, style: Option<desk_model::StyleId>) {
-        let mut table = Table::new(5, 4);
+        let setup = self.state.borrow().layout.setup;
+        let room = setup.width.to_pt() - setup.margin_left.to_pt() - setup.margin_right.to_pt();
+        let mut table = new_table(room);
         if let Some(entry) = style.and_then(|s| self.document().table_styles().get(s).cloned()) {
             entry.look.apply_to(&mut table);
         }
-        self.add_table(table, None, (1, 1), "Insert Table", |_| Ok(()));
+        self.add_table(table, None, (1, 0), "Insert Table", |_| Ok(()));
     }
 
     /// The name of the next table: Table and the number after those of
@@ -1284,9 +1286,41 @@ impl TextEditor {
     }
 }
 
+/// The table that Insert Table makes, as Pages 15.4 makes it (B-097):
+/// five rows of 22.73 points and four columns as wide as the text, `room`
+/// in points, between them, one header row and no header column.
+fn new_table(room: f64) -> Table {
+    let mut table = Table::new(5, 4);
+    // A table of 5 by 4 has room for both, so neither fails.
+    let _ = table.set_header_cols(0);
+    let _ = table.set_header_rows(1);
+    // Thousandths of a point; too narrow, the widths of Table.
+    let width = (room / 4.0 * 1000.0).floor();
+    for col in 0..4 {
+        if width.is_finite() && (18_000.0..=1_000_000.0).contains(&width) {
+            table.set_width(col, width as u32);
+        }
+    }
+    for row in 0..5 {
+        table.set_height(row, 22_730);
+    }
+    table
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn b097_a_new_table_is_as_pages_makes_it() {
+        let table = new_table(481.5);
+        assert_eq!((table.rows(), table.cols()), (5, 4));
+        assert_eq!((table.header_rows(), table.header_cols()), (1, 0));
+        assert!((0..4).all(|c| table.width(c) == 120_375));
+        assert!((0..5).all(|r| table.height(r) == 22_730));
+        // A column too narrow for its text keeps the width of Table.
+        assert_eq!(new_table(10.0).width(0), 72_000);
+    }
     use crate::preferences::Preferences;
 
     #[test]
