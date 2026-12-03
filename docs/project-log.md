@@ -4261,6 +4261,13 @@ paragraph, and objects on a second page.
   subject, it is a row of the backlog for T1, where the window code is
   shared with Desk Tables, and the recorder moves the caret with the
   keyboard instead.
+- *The review of the pull request:* the code review asked that the
+  recorder decode one frame per captured frame, so that the drawn
+  pointer cannot fall behind the screen where the capture missed
+  frames; that it fail plainly on an empty capture or a moved menu and
+  remove its temporary folders; and that a clip the reader paused stay
+  paused. All 28 clips were recorded again after it. The security review
+  found nothing.
 - *The rest of the website and the README:* the home page links the
   manual from its top bar, shows Desk Writer with a frame of a clip
   instead of a mockup, and says that W1 to W6 are done and Desk Tables
