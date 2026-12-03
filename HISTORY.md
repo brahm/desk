@@ -6,7 +6,7 @@ details are in the [project log](docs/project-log.md), the
 [decisions](docs/decisions.md) and the pull requests, and the current state
 is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
-## Changes since 0.7.0 (unreleased)
+## Changes in 0.8.0 (3 Dec 2026)
 
 * Added: The plan of phase W6, the last of Desk Writer: right-to-left
   and vertical text, the phonetic guide, right-to-left tables, the
