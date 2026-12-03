@@ -157,7 +157,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 * Added: 3D objects from PRC files of exact surfaces, with no
   tessellation, as Asymptote writes them in PDF documents: Desk lays
   their NURBS, spheres, cylinders, cones, tori, ruled surfaces and
-  compressed patches into triangles (#NNN).
+  compressed patches into triangles (#398).
 * Fixed: The units of the fields of the Inspector show as their
   symbols, such as pt, % and °, in every language, also where a
   translation does not start with the unit, as in Korean, Hindi, Czech
