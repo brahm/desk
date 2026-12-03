@@ -1468,7 +1468,9 @@ fn shadow_caster(
             let top = ys.iter().copied().fold(f32::INFINITY, f32::min);
             let foot = ys.iter().copied().fold(f32::NEG_INFINITY, f32::max);
             let middle = (top + foot) / 2.0;
-            let k = (perspective as f32 / 100.0).to_radians().sin();
+            // Seen from the ground itself the shadow would have no height, and
+            // a transform with none has no inverse: a sliver at least.
+            let k = (perspective as f32 / 100.0).to_radians().sin().max(1e-3);
             Item::Group {
                 transform: [1.0, 0.0, 0.0, k, 0.0, foot - middle * k],
                 opacity: 1.0,
@@ -2418,6 +2420,16 @@ mod tests {
         let y = |y: f32| transform[3] * y + transform[5];
         assert!((transform[3] - 0.5).abs() < 1e-6, "{transform:?}");
         assert!((y(20.0) - 65.0).abs() < 1e-4 && (y(80.0) - 95.0).abs() < 1e-4);
+        // Seen from the ground, still a sliver, which can be undone.
+        let Item::Group { transform, .. } = shadow_caster(
+            ShadowKind::Contact { perspective: 0 },
+            &object,
+            IDENTITY,
+            frame,
+        ) else {
+            unreachable!()
+        };
+        assert!(transform[3] > 0.0, "{transform:?}");
         // The drop shadow is cast by the object itself.
         assert_eq!(
             shadow_caster(ShadowKind::Drop, &object, IDENTITY, frame),

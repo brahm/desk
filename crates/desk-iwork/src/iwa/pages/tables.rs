@@ -778,6 +778,12 @@ fn merge_cells(model: Message<'_>, rows: u32, cols: u32, cells: &mut Vec<TableCe
     let Some(list) = model.message(47).and_then(|m| m.message(2)) else {
         return;
     };
+    // Each merge finds its cell by its place, not by a walk of them all.
+    let mut at: std::collections::HashMap<(u32, u32), usize> = cells
+        .iter()
+        .enumerate()
+        .map(|(i, c)| ((c.row, c.col), i))
+        .collect();
     for entry in list.messages(3).take(MAX_MERGES) {
         let Some(range) = entry
             .message(2)
@@ -801,16 +807,23 @@ fn merge_cells(model: Message<'_>, rows: u32, cols: u32, cells: &mut Vec<TableCe
             continue;
         }
         let (span_rows, span_cols) = (r1 - r0 + 1, c1 - c0 + 1);
-        match cells.iter_mut().find(|c| (c.row, c.col) == (r0, c0)) {
-            Some(cell) => (cell.rows, cell.cols) = (span_rows, span_cols),
-            None => cells.push(TableCell {
-                row: r0,
-                col: c0,
-                content: CellContent::Empty,
-                value: CellContent::Empty,
-                rows: span_rows,
-                cols: span_cols,
-            }),
+        match at.get(&(r0, c0)) {
+            Some(&i) => {
+                if let Some(cell) = cells.get_mut(i) {
+                    (cell.rows, cell.cols) = (span_rows, span_cols);
+                }
+            }
+            None => {
+                at.insert((r0, c0), cells.len());
+                cells.push(TableCell {
+                    row: r0,
+                    col: c0,
+                    content: CellContent::Empty,
+                    value: CellContent::Empty,
+                    rows: span_rows,
+                    cols: span_cols,
+                });
+            }
         }
     }
 }

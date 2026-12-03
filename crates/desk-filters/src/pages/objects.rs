@@ -726,12 +726,8 @@ impl Builder<'_, '_> {
                 // Turned and described as the 3D Object tab says (B-093):
                 // about its Y axis is the yaw, about its X axis the pitch
                 // and about its Z axis the roll.
-                // Within a half turn each way, as 300 degrees is -60.
-                let hundredths =
-                    |d: f64| (((d + 180.0).rem_euclid(360.0) - 180.0) * 100.0).round() as i32;
-                let mut model = model
-                    .turned(hundredths(turn.0), hundredths(turn.1))
-                    .rolled(hundredths(turn.2));
+                let (yaw, pitch, roll) = model_turn(*turn);
+                let mut model = model.turned(yaw, pitch).rolled(roll);
                 model.description = drawable.description.as_deref().map(Arc::from);
                 ObjectKind::Model(model)
             }
@@ -1388,9 +1384,36 @@ fn remove_mark(document: &mut desk_model::Document, id: NodeId) -> Result<(), Fi
     Ok(())
 }
 
+/// The yaw, pitch and roll of a 3D object, in hundredths of a degree, from
+/// its turns in degrees about its Y, X and Z axes (B-093).
+fn model_turn((yaw, pitch, roll): (f64, f64, f64)) -> (i32, i32, i32) {
+    // Within a half turn each way, as 300 degrees is -60.
+    let within = |d: f64| (d + 180.0).rem_euclid(360.0) - 180.0;
+    let hundredths = |d: f64| (within(d) * 100.0).round() as i32;
+    // A pitch past a quarter turn is the same turn as half a turn of yaw
+    // and roll with the pitch less than a quarter.
+    let p = within(pitch);
+    if p.abs() > 90.0 {
+        let pitch = p.signum() * 180.0 - p;
+        return (
+            hundredths(yaw + 180.0),
+            hundredths(pitch),
+            hundredths(roll + 180.0),
+        );
+    }
+    (hundredths(yaw), hundredths(p), hundredths(roll))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn b093_a_pitch_past_a_quarter_turn_turns_the_model_over() {
+        assert_eq!(model_turn((45.0, 30.0, -60.0)), (4500, 3000, -6000));
+        assert_eq!(model_turn((0.0, 150.0, 0.0)), (-18000, 3000, -18000));
+        assert_eq!(model_turn((10.0, -120.0, 20.0)), (-17000, -6000, -16000));
+    }
 
     #[test]
     fn obj_17_the_traced_outline_of_a_picture_is_placed_in_its_mask() {

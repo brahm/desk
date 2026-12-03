@@ -2708,7 +2708,8 @@ impl Exporter<'_> {
             g.shadow_opacity = Some(f64::from(shadow.opacity));
             g.shadow_blur = Some(odf_length(shadow.blur));
             match shadow.kind {
-                desk_model::ShadowKind::Drop => {}
+                // Named, so that a style may undo the kind of its parent.
+                desk_model::ShadowKind::Drop => g.shadow_kind = Some("drop".into()),
                 desk_model::ShadowKind::Contact { perspective } => {
                     g.shadow_kind = Some("contact".into());
                     g.shadow_perspective = Some(f64::from(perspective) / 100.0);

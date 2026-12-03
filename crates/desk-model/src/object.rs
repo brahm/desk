@@ -1272,7 +1272,7 @@ pub enum ShadowKind {
     /// its corners than at its middle, or the other way.
     Curved {
         /// How far the foot of the shadow bends, in percent from -100 up
-        /// to 100 of the height of the object: below zero its middle
+        /// to 100 of half the height of the object: below zero its middle
         /// rises, as Pages makes it at first.
         curvature: i32,
     },
