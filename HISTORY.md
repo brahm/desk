@@ -162,9 +162,9 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
   current .pages documents, drawn, kept in ODF and offered in the
   Graphic inspector; merged cells and text that does not wrap in the
   tables of current documents; and the turn of their 3D objects and the
-  descriptions of their pictures and 3D objects (#NNN).
+  descriptions of their pictures and 3D objects (#399).
 * Fixed: The drop shadows of current .pages documents are as blurred
-  as Pages draws them (#NNN).
+  as Pages draws them (#399).
 * Fixed: The units of the fields of the Inspector show as their
   symbols, such as pt, % and °, in every language, also where a
   translation does not start with the unit, as in Korean, Hindi, Czech
