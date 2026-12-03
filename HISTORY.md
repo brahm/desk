@@ -175,11 +175,11 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
   First Page of Section is read (#400).
 * Added: The direction of paragraphs, the phonetic guide, vertical text
   and Reverse Table Direction are read from current .pages documents
-  (#NNN).
+  (#401).
 * Fixed: Current .pages documents read Hide on First Page of Section
   and different left and right pages from the right fields, and their
   3D objects turn about their vertical axis the way Pages turns them
-  (#NNN).
+  (#401).
 * Fixed: The units of the fields of the Inspector show as their
   symbols, such as pt, % and °, in every language, also where a
   translation does not start with the unit, as in Korean, Hindi, Czech
