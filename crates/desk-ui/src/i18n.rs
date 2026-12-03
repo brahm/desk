@@ -923,6 +923,32 @@ mod tests {
     }
 
     #[test]
+    fn gnm_09_hebrew_is_built_in() {
+        let catalog = choose(&["he_IL.UTF-8", "he_IL", "he", "C"]).expect("he");
+        assert_eq!(catalog.language, "he");
+        // The access key is the Latin letter of the English label, as for
+        // Persian.
+        assert_eq!(lookup(Some(catalog), "_Save").unwrap()[0], "שמירה (_S)");
+        assert_eq!(
+            lookup(Some(catalog), "_Undo {action}").unwrap()[0],
+            "ביטול {action} (_U)"
+        );
+        assert_eq!(
+            lookup(Some(catalog), "thousands separator\u{4},").unwrap()[0],
+            ","
+        );
+        // One word is מילה אחת; other counts take the number.
+        let words = lookup(Some(catalog), "{n} word").unwrap();
+        assert_eq!(words[catalog.plural.form(1)], "מילה אחת");
+        for n in [0, 2] {
+            assert_eq!(words[catalog.plural.form(n)], "{n} מילים", "{n}");
+        }
+        // Pages and the sheets of Tables have words of their own.
+        assert_eq!(lookup(Some(catalog), "Page").unwrap()[0], "עמוד");
+        assert_eq!(lookup(Some(catalog), "Sheet").unwrap()[0], "גיליון");
+    }
+
+    #[test]
     fn gnm_09_persian_is_built_in() {
         let catalog = choose(&["fa_IR.UTF-8", "fa_IR", "fa", "C"]).expect("fa");
         assert_eq!(catalog.language, "fa");
