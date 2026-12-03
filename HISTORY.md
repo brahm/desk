@@ -134,6 +134,9 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
   translated by Claude for native speakers to review (#390).
 * Added: Desk Writer in Slovenian, its interface and its guide,
   translated by Claude for native speakers to review (#391).
+* Fixed: The question before sections are deleted asks about one
+  section or many, also in languages where 21 or 101 take the form
+  of one, such as Russian and Slovenian (#392).
 * Fixed: The units of the fields of the Inspector show as their
   symbols, such as pt, % and °, in every language, also where a
   translation does not start with the unit, as in Korean, Hindi, Czech

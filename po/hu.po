@@ -8215,11 +8215,13 @@ msgid_plural "The {n} pages and all their objects will be deleted."
 msgstr[0] "Az oldal és minden objektuma törlődik."
 msgstr[1] "A(z) {n} oldal és minden objektumuk törlődik."
 
-#: crates/desk-ui/src/thumbnails.rs:559
+#: crates/desk-ui/src/thumbnails.rs:563
 msgid "Delete Section?"
-msgid_plural "Delete Sections?"
-msgstr[0] "Törli a szakaszt?"
-msgstr[1] "Törli a szakaszokat?"
+msgstr "Törli a szakaszt?"
+
+#: crates/desk-ui/src/thumbnails.rs:565
+msgid "Delete Sections?"
+msgstr "Törli a szakaszokat?"
 
 #: crates/desk-ui/src/thumbnails.rs:561
 msgid "The section and all its pages will be deleted."

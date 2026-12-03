@@ -8211,12 +8211,13 @@ msgstr[0] "{n} stranica i svi njezini objekti bit će izbrisani."
 msgstr[1] "{n} stranice i svi njihovi objekti bit će izbrisani."
 msgstr[2] "{n} stranica i svi njihovi objekti bit će izbrisani."
 
-#: crates/desk-ui/src/thumbnails.rs:559
+#: crates/desk-ui/src/thumbnails.rs:563
 msgid "Delete Section?"
-msgid_plural "Delete Sections?"
-msgstr[0] "Izbrisati odjeljak?"
-msgstr[1] "Izbrisati odjeljke?"
-msgstr[2] "Izbrisati odjeljke?"
+msgstr "Izbrisati odjeljak?"
+
+#: crates/desk-ui/src/thumbnails.rs:565
+msgid "Delete Sections?"
+msgstr "Izbrisati odjeljke?"
 
 #: crates/desk-ui/src/thumbnails.rs:561
 msgid "The section and all its pages will be deleted."

@@ -8212,12 +8212,13 @@ msgstr[0] "Tiks dzēsta {n} lappuse ar visiem objektiem."
 msgstr[1] "Tiks dzēstas {n} lappuses ar visiem objektiem."
 msgstr[2] "Tiks dzēstas {n} lappuses ar visiem objektiem."
 
-#: crates/desk-ui/src/thumbnails.rs:559
+#: crates/desk-ui/src/thumbnails.rs:563
 msgid "Delete Section?"
-msgid_plural "Delete Sections?"
-msgstr[0] "Dzēst sadaļu?"
-msgstr[1] "Dzēst sadaļas?"
-msgstr[2] "Dzēst sadaļas?"
+msgstr "Dzēst sadaļu?"
+
+#: crates/desk-ui/src/thumbnails.rs:565
+msgid "Delete Sections?"
+msgstr "Dzēst sadaļas?"
 
 #: crates/desk-ui/src/thumbnails.rs:561
 msgid "The section and all its pages will be deleted."

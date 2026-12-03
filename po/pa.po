@@ -8167,11 +8167,13 @@ msgid_plural "The {n} pages and all their objects will be deleted."
 msgstr[0] "ਸਫ਼ਾ ਅਤੇ ਉਸ ਦੀਆਂ ਸਾਰੀਆਂ ਵਸਤੂਆਂ ਮਿਟਾ ਦਿੱਤੀਆਂ ਜਾਣਗੀਆਂ।"
 msgstr[1] "{n} ਸਫ਼ੇ ਅਤੇ ਉਹਨਾਂ ਦੀਆਂ ਸਾਰੀਆਂ ਵਸਤੂਆਂ ਮਿਟਾ ਦਿੱਤੀਆਂ ਜਾਣਗੀਆਂ।"
 
-#: crates/desk-ui/src/thumbnails.rs:559
+#: crates/desk-ui/src/thumbnails.rs:563
 msgid "Delete Section?"
-msgid_plural "Delete Sections?"
-msgstr[0] "ਸੈਕਸ਼ਨ ਮਿਟਾਉਣਾ ਹੈ?"
-msgstr[1] "ਸੈਕਸ਼ਨ ਮਿਟਾਉਣੇ ਹਨ?"
+msgstr "ਸੈਕਸ਼ਨ ਮਿਟਾਉਣਾ ਹੈ?"
+
+#: crates/desk-ui/src/thumbnails.rs:565
+msgid "Delete Sections?"
+msgstr "ਸੈਕਸ਼ਨ ਮਿਟਾਉਣੇ ਹਨ?"
 
 #: crates/desk-ui/src/thumbnails.rs:561
 msgid "The section and all its pages will be deleted."

@@ -8225,11 +8225,13 @@ msgid_plural "The {n} pages and all their objects will be deleted."
 msgstr[0] "La page et tous ses objets seront supprimés."
 msgstr[1] "Les {n} pages et tous leurs objets seront supprimés."
 
-#: crates/desk-ui/src/thumbnails.rs:559
+#: crates/desk-ui/src/thumbnails.rs:563
 msgid "Delete Section?"
-msgid_plural "Delete Sections?"
-msgstr[0] "Supprimer la section ?"
-msgstr[1] "Supprimer les sections ?"
+msgstr "Supprimer la section ?"
+
+#: crates/desk-ui/src/thumbnails.rs:565
+msgid "Delete Sections?"
+msgstr "Supprimer les sections ?"
 
 #: crates/desk-ui/src/thumbnails.rs:561
 msgid "The section and all its pages will be deleted."
