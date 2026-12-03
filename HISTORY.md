@@ -138,7 +138,8 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
   section or many, also in languages where 21 or 101 take the form
   of one, such as Russian and Slovenian (#392).
 * Fixed: The offer to recover unsaved changes speaks of one document
-  or many, also in languages where 21 or 101 take the form of one.
+  or many, also in languages where 21 or 101 take the form of one
+  (#393).
 * Fixed: The units of the fields of the Inspector show as their
   symbols, such as pt, % and °, in every language, also where a
   translation does not start with the unit, as in Korean, Hindi, Czech
