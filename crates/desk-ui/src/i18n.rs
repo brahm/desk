@@ -981,6 +981,41 @@ mod tests {
     }
 
     #[test]
+    fn gnm_09_lithuanian_is_built_in() {
+        let catalog = choose(&["lt_LT.UTF-8", "lt_LT", "lt", "C"]).expect("lt");
+        assert_eq!(catalog.language, "lt");
+        assert_eq!(lookup(Some(catalog), "_Save").unwrap()[0], "Į_rašyti");
+        assert_eq!(
+            lookup(Some(catalog), "_Undo {action}").unwrap()[0],
+            "Atša_ukti: {action}"
+        );
+        // A no-break space between thousands.
+        assert_eq!(
+            lookup(Some(catalog), "thousands separator\u{4},").unwrap()[0],
+            "\u{a0}"
+        );
+        // Three forms: 1 and 21 simbolis, 2 to 9 simboliai, 0, 10 to 20
+        // and 30 simbolių.
+        let characters = lookup(Some(catalog), "{n} character").unwrap();
+        for (n, text) in [
+            (1, "{n} simbolis"),
+            (21, "{n} simbolis"),
+            (2, "{n} simboliai"),
+            (9, "{n} simboliai"),
+            (22, "{n} simboliai"),
+            (0, "{n} simbolių"),
+            (10, "{n} simbolių"),
+            (11, "{n} simbolių"),
+            (30, "{n} simbolių"),
+        ] {
+            assert_eq!(characters[catalog.plural.form(n)], text, "{n}");
+        }
+        // Pages and the sheets of Tables have words of their own.
+        assert_eq!(lookup(Some(catalog), "Page").unwrap()[0], "Puslapis");
+        assert_eq!(lookup(Some(catalog), "Sheet").unwrap()[0], "Lapas");
+    }
+
+    #[test]
     fn gnm_09_persian_is_built_in() {
         let catalog = choose(&["fa_IR.UTF-8", "fa_IR", "fa", "C"]).expect("fa");
         assert_eq!(catalog.language, "fa");

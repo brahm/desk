@@ -132,6 +132,7 @@ is not on it.
 | `it` | Italian | yes | yes |
 | `kk` | Kazakh | yes | yes |
 | `ko` | Korean | yes | yes |
+| `lt` | Lithuanian | yes | yes |
 | `nl` | Dutch | yes | yes |
 | `pa` | Punjabi | yes | yes |
 | `pl` | Polish | yes | yes |

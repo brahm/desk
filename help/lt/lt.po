@@ -1,0 +1,915 @@
+# Lithuanian translation of Desk.
+# Copyright (C) 2026 Desk contributors
+# This file is distributed under the same license as the Desk package.
+# Translated by Claude (D-034). Native speakers: please review it and
+# report or correct what reads wrong at https://github.com/brahm/desk/issues.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Desk\n"
+"Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
+"POT-Creation-Date: 2026-12-01 00:57+0000\n"
+"PO-Revision-Date: 2026-12-01 06:00+0000\n"
+"Last-Translator: Claude (machine translation, to be reviewed)\n"
+"Language-Team: Lithuanian\n"
+"Language: lt\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"(n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#. Put one translator per line, in the form NAME <EMAIL>, YEAR1, YEAR2
+msgctxt "_"
+msgid "translator-credits"
+msgstr "Desk bendradarbiai"
+
+#. (itstool) path: credit/name
+#: help/C/accessibility.page:11 help/C/documents-export.page:11
+#: help/C/documents-new.page:11 help/C/documents-save.page:11
+#: help/C/find.page:11 help/C/index.page:10 help/C/mail-merge.page:11
+#: help/C/objects.page:11 help/C/pages-setup.page:11 help/C/review.page:11
+#: help/C/shortcuts.page:11 help/C/tables-charts.page:11
+#: help/C/text-format.page:11 help/C/text-languages.page:11
+msgid "Desk contributors"
+msgstr "Desk bendradarbiai"
+
+#. (itstool) path: info/desc
+#: help/C/accessibility.page:14
+msgid "Use Desk Writer with a screen reader or the keyboard alone."
+msgstr "Naudokite Desk Writer su ekrano skaitytuvu arba vien klaviatūra."
+
+#. (itstool) path: page/title
+#: help/C/accessibility.page:17
+msgid "Accessibility"
+msgstr "Prieinamumas"
+
+#. (itstool) path: page/p
+#: help/C/accessibility.page:19
+msgid ""
+"Desk Writer works with the Orca screen reader. Orca reads the text, the "
+"cells of tables and the selected objects with their descriptions. As the "
+"cursor comes into a comment or a tracked change, Orca says it with its "
+"author."
+msgstr ""
+"Desk Writer veikia su ekrano skaitytuvu Orca. Orca skaito tekstą, lentelių "
+"langelius ir pažymėtus objektus su jų aprašais. Kai žymeklis patenka į "
+"komentarą ar sekamą keitimą, Orca jį praneša kartu su autoriumi."
+
+#. (itstool) path: page/p
+#: help/C/accessibility.page:24
+msgid "Every command can be reached from the keyboard:"
+msgstr "Kiekvieną komandą galima pasiekti klaviatūra:"
+
+#. (itstool) path: item/p
+#: help/C/accessibility.page:26
+msgid "<key>F10</key> opens the <gui>Main Menu</gui>."
+msgstr "<key>F10</key> atveria <gui>Pagrindinis meniu</gui>."
+
+#. (itstool) path: item/p
+#: help/C/accessibility.page:27
+msgid ""
+"<keyseq><key>Ctrl</key><key>/</key></keyseq> searches all the commands by "
+"name, and runs the one you pick."
+msgstr ""
+"<keyseq><key>Ctrl</key><key>/</key></keyseq> ieško visų komandų pagal "
+"pavadinimą ir vykdo pasirinktąją."
+
+#. (itstool) path: item/p
+#: help/C/accessibility.page:29
+msgid ""
+"<keyseq><key>Shift</key><key>F10</key></keyseq> opens the menu of the text "
+"or of the object."
+msgstr ""
+"<keyseq><key>Shift</key><key>F10</key></keyseq> atveria teksto ar objekto "
+"meniu."
+
+#. (itstool) path: item/p
+#: help/C/accessibility.page:31
+msgid ""
+"<keyseq><key>Ctrl</key><key>?</key></keyseq> lists the keyboard shortcuts."
+msgstr ""
+"<keyseq><key>Ctrl</key><key>?</key></keyseq> parodo sparčiųjų klavišų sąrašą."
+
+#. (itstool) path: page/p
+#: help/C/accessibility.page:35
+msgid ""
+"To make pictures readable to those who cannot see them, give them a <link "
+"xref=\"objects#description\">description</link>."
+msgstr ""
+"Kad paveikslėliai būtų suprantami tiems, kurie jų nemato, pridėkite jiems "
+"<link xref=\"objects#description\">aprašą</link>."
+
+#. (itstool) path: info/desc
+#: help/C/documents-export.page:14
+msgid "Make a PDF, a Word document or an EPUB book, or print."
+msgstr "Sukurkite PDF, Word dokumentą ar EPUB knygą arba spausdinkite."
+
+#. (itstool) path: page/title
+#: help/C/documents-export.page:17
+msgid "Export and print"
+msgstr "Eksportavimas ir spausdinimas"
+
+#. (itstool) path: page/p
+#: help/C/documents-export.page:19
+msgid ""
+"Open the <gui>Main Menu</gui> and choose <gui>Export To</gui>, then the "
+"format:"
+msgstr ""
+"Atverkite <gui>Pagrindinis meniu</gui>, pasirinkite <gui>Eksportuoti į</"
+"gui>, tada formatą:"
+
+#. (itstool) path: item/title
+#: help/C/documents-export.page:22
+msgid "<gui>PDF…</gui>"
+msgstr "<gui>PDF…</gui>"
+
+#. (itstool) path: item/p
+#: help/C/documents-export.page:23
+msgid "For a document that looks the same everywhere."
+msgstr "Dokumentui, kuris visur atrodo vienodai."
+
+#. (itstool) path: item/title
+#: help/C/documents-export.page:24
+msgid "<gui>Word…</gui>"
+msgstr "<gui>Word…</gui>"
+
+#. (itstool) path: item/p
+#: help/C/documents-export.page:25
+msgid "For people who use Microsoft Word."
+msgstr "Tiems, kurie naudoja Microsoft Word."
+
+#. (itstool) path: item/title
+#: help/C/documents-export.page:26
+msgid "<gui>EPUB…</gui>"
+msgstr "<gui>EPUB…</gui>"
+
+#. (itstool) path: item/p
+#: help/C/documents-export.page:27
+msgid "For a book that e-readers flow to their screens."
+msgstr "Knygai, kurią el. skaityklės pritaiko prie savo ekranų."
+
+#. (itstool) path: page/p
+#: help/C/documents-export.page:30
+msgid ""
+"To print, choose <guiseq><gui>Main Menu</gui><gui>Print…</gui></guiseq>."
+msgstr ""
+"Norėdami spausdinti, pasirinkite <guiseq><gui>Pagrindinis meniu</"
+"gui><gui>Spausdinti…</gui></guiseq>."
+
+#. (itstool) path: page/p
+#: help/C/documents-export.page:32
+msgid ""
+"When a document is large, <guiseq><gui>Main Menu</gui><gui>Reduce File Size…"
+"</gui></guiseq> makes its pictures and movies smaller."
+msgstr ""
+"Kai dokumentas didelis, <guiseq><gui>Pagrindinis meniu</gui><gui>Sumažinti "
+"failo dydį…</gui></guiseq> sumažina jo paveikslėlius ir filmus."
+
+#. (itstool) path: info/desc
+#: help/C/documents-new.page:14
+msgid "Start from a template or a blank page, or open a document."
+msgstr "Pradėkite nuo šablono ar tuščio puslapio arba atverkite dokumentą."
+
+#. (itstool) path: page/title
+#: help/C/documents-new.page:17
+msgid "Start a document"
+msgstr "Dokumento pradėjimas"
+
+#. (itstool) path: page/p
+#: help/C/documents-new.page:19
+msgid ""
+"Press <keyseq><key>Ctrl</key><key>N</key></keyseq> to start a new document. "
+"Unless you chose a template for new documents in <gui>Preferences</gui>, the "
+"template chooser shows: pick <gui>Blank</gui> or one of the templates, and "
+"the new document opens in a tab of the window."
+msgstr ""
+"Paspauskite <keyseq><key>Ctrl</key><key>N</key></keyseq>, kad pradėtumėte "
+"naują dokumentą. Jei <gui>Nuostatos</gui> nepasirinkote šablono naujiems "
+"dokumentams, parodomas šablonų parinkiklis: pasirinkite <gui>Tuščias</gui> "
+"arba vieną iš šablonų, ir naujas dokumentas atsivers lango kortelėje."
+
+#. (itstool) path: page/p
+#: help/C/documents-new.page:25
+msgid ""
+"To open a document, press <keyseq><key>Ctrl</key><key>O</key></keyseq>, or "
+"choose <guiseq><gui>Main Menu</gui><gui>Open Recent</gui></guiseq> for one "
+"you used lately. Desk Writer opens OpenDocument text (<file>.odt</file>), "
+"Word (<file>.docx</file>) and Pages (<file>.pages</file>) documents."
+msgstr ""
+"Norėdami atverti dokumentą, paspauskite <keyseq><key>Ctrl</key><key>O</key></"
+"keyseq> arba neseniai naudotam pasirinkite <guiseq><gui>Pagrindinis meniu</"
+"gui><gui>Atverti neseniai naudotą</gui></guiseq>. Desk Writer atveria "
+"OpenDocument teksto (<file>.odt</file>), Word (<file>.docx</file>) ir Pages "
+"(<file>.pages</file>) dokumentus."
+
+#. (itstool) path: note/p
+#: help/C/documents-new.page:32
+msgid ""
+"A document saved as a template with <guiseq><gui>Main Menu</gui><gui>Save as "
+"Template…</gui></guiseq> shows under <gui>My Templates</gui> in the template "
+"chooser."
+msgstr ""
+"Dokumentas, įrašytas kaip šablonas per <guiseq><gui>Pagrindinis meniu</"
+"gui><gui>Įrašyti kaip šabloną…</gui></guiseq>, rodomas šablonų parinkiklio "
+"skiltyje <gui>Mano šablonai</gui>."
+
+#. (itstool) path: info/desc
+#: help/C/documents-save.page:14
+msgid "Save a document, go back to a version, protect it with a password."
+msgstr ""
+"Įrašykite dokumentą, grįžkite prie versijos, apsaugokite jį slaptažodžiu."
+
+#. (itstool) path: page/title
+#: help/C/documents-save.page:17
+msgid "Save and keep versions"
+msgstr "Įrašymas ir versijos"
+
+#. (itstool) path: page/p
+#: help/C/documents-save.page:19
+msgid ""
+"Press <keyseq><key>Ctrl</key><key>S</key></keyseq> to save. A new document "
+"asks for a name and a folder; Desk Writer saves in the OpenDocument format, "
+"<file>.odt</file>."
+msgstr ""
+"Paspauskite <keyseq><key>Ctrl</key><key>S</key></keyseq>, kad įrašytumėte. "
+"Naujam dokumentui reikia pavadinimo ir aplanko; Desk Writer įrašo "
+"OpenDocument formatu, <file>.odt</file>."
+
+#. (itstool) path: page/p
+#: help/C/documents-save.page:23
+msgid ""
+"Once a document has a file, Desk Writer saves it on its own as you type, so "
+"closing it does not ask to save. It keeps the document as it was when you "
+"opened it, and each time you press <keyseq><key>Ctrl</key><key>S</key></"
+"keyseq>, as a version."
+msgstr ""
+"Kai dokumentas jau turi failą, Desk Writer pats jį įrašo jums rašant, todėl "
+"jį užveriant neklausiama, ar įrašyti. Dokumentą, koks jis buvo jį atvėrus, "
+"ir kaskart paspaudus <keyseq><key>Ctrl</key><key>S</key></keyseq> jis "
+"išsaugo kaip versiją."
+
+#. (itstool) path: steps/title
+#: help/C/documents-save.page:29
+msgid "Go back to an earlier version"
+msgstr "Grįžimas prie ankstesnės versijos"
+
+#. (itstool) path: item/p
+#: help/C/documents-save.page:30
+msgid "Open the <gui>Main Menu</gui> and choose <gui>Browse Versions…</gui>."
+msgstr ""
+"Atverkite <gui>Pagrindinis meniu</gui> ir pasirinkite <gui>Naršyti versijas…"
+"</gui>."
+
+#. (itstool) path: item/p
+#: help/C/documents-save.page:31
+msgid "Pick the version and restore it."
+msgstr "Pasirinkite versiją ir ją atkurkite."
+
+#. (itstool) path: section/title
+#: help/C/documents-save.page:35
+msgid "Protect a document"
+msgstr "Dokumento apsauga"
+
+#. (itstool) path: section/p
+#: help/C/documents-save.page:36
+msgid ""
+"<guiseq><gui>Main Menu</gui><gui>Set Password…</gui></guiseq> asks for the "
+"password each time the document opens. A hint helps you remember it: without "
+"the password, the document cannot be opened."
+msgstr ""
+"<guiseq><gui>Pagrindinis meniu</gui><gui>Nustatyti slaptažodį…</gui></"
+"guiseq> paprašo slaptažodžio kaskart atveriant dokumentą. Užuomina padeda jį "
+"prisiminti: be slaptažodžio dokumento atverti negalima."
+
+#. (itstool) path: section/p
+#: help/C/documents-save.page:39
+msgid ""
+"<guiseq><gui>Main Menu</gui><gui>Lock Document</gui></guiseq> keeps the "
+"document from changes until you unlock it from the banner at the top of the "
+"window."
+msgstr ""
+"<guiseq><gui>Pagrindinis meniu</gui><gui>Užrakinti dokumentą</gui></guiseq> "
+"apsaugo dokumentą nuo pakeitimų, kol jo neatrakinsite juostoje lango viršuje."
+
+#. (itstool) path: info/desc
+#: help/C/find.page:14
+msgid "Find and replace text, and check the spelling and grammar."
+msgstr "Raskite ir pakeiskite tekstą, patikrinkite rašybą ir gramatiką."
+
+#. (itstool) path: page/title
+#: help/C/find.page:17
+msgid "Find and check spelling"
+msgstr "Paieška ir rašybos tikrinimas"
+
+#. (itstool) path: page/p
+#: help/C/find.page:19
+msgid ""
+"Press <keyseq><key>Ctrl</key><key>F</key></keyseq> to find text; "
+"<keyseq><key>Ctrl</key><key>G</key></keyseq> goes to the next match. "
+"<keyseq><key>Ctrl</key><key>H</key></keyseq> replaces it, and <gui>Replace "
+"All</gui> replaces every match."
+msgstr ""
+"Paspauskite <keyseq><key>Ctrl</key><key>F</key></keyseq>, kad rastumėte "
+"tekstą; <keyseq><key>Ctrl</key><key>G</key></keyseq> pereina prie kito "
+"atitikmens. <keyseq><key>Ctrl</key><key>H</key></keyseq> jį pakeičia, o "
+"<gui>Pakeisti visus</gui> pakeičia visus atitikmenis."
+
+#. (itstool) path: page/p
+#: help/C/find.page:24
+msgid ""
+"Misspelled words are underlined as you type. Right-click one to choose a "
+"correction, or press <keyseq><key>Ctrl</key><key>;</key></keyseq> to go to "
+"the next misspelled word. <gui>Spelling and Grammar</gui> in the menu of the "
+"text checks the grammar too."
+msgstr ""
+"Klaidingai parašyti žodžiai pabraukiami jums rašant. Spustelėkite tokį žodį "
+"dešiniuoju mygtuku, kad pasirinktumėte pataisą, arba paspauskite "
+"<keyseq><key>Ctrl</key><key>;</key></keyseq>, kad pereitumėte prie kito "
+"klaidingo žodžio. <gui>Rašyba ir gramatika</gui> teksto meniu tikrina ir "
+"gramatiką."
+
+#. (itstool) path: info/desc
+#: help/C/index.page:13
+msgid "The guide to Desk Writer, the word processor of Desk."
+msgstr "Desk Writer, Desk tekstų rengyklės, vadovas."
+
+#. (itstool) path: page/title
+#: help/C/index.page:16
+msgid "Desk Writer Help"
+msgstr "Desk Writer žinynas"
+
+#. (itstool) path: section/title
+#: help/C/index.page:19
+msgid "Documents"
+msgstr "Dokumentai"
+
+#. (itstool) path: section/title
+#: help/C/index.page:23
+msgid "Text"
+msgstr "Tekstas"
+
+#. (itstool) path: section/title
+#: help/C/index.page:27
+msgid "Pages"
+msgstr "Puslapiai"
+
+#. (itstool) path: section/title
+#: help/C/index.page:31
+msgid "Objects"
+msgstr "Objektai"
+
+#. (itstool) path: section/title
+#: help/C/index.page:35
+msgid "Review"
+msgstr "Peržiūra"
+
+#. (itstool) path: section/title
+#: help/C/index.page:39
+msgid "Tips"
+msgstr "Patarimai"
+
+#. (itstool) path: info/desc
+#: help/C/mail-merge.page:14
+msgid "Make one letter for each person of a list."
+msgstr "Sukurkite po laišką kiekvienam sąrašo asmeniui."
+
+#. (itstool) path: page/title
+#: help/C/mail-merge.page:17
+msgid "Mail merge"
+msgstr "Laiškų suliejimas"
+
+#. (itstool) path: item/p
+#: help/C/mail-merge.page:20
+msgid ""
+"Put a field for each piece of data where it goes, with <guiseq><gui>Insert</"
+"gui><gui>Field</gui><gui>Mail Merge Field</gui></guiseq>."
+msgstr ""
+"Kiekvienam duomeniui įdėkite lauką ten, kur jis turi būti, per "
+"<guiseq><gui>Įterpti</gui><gui>Laukas</gui><gui>Laiškų suliejimo laukas</"
+"gui></guiseq>."
+
+#. (itstool) path: item/p
+#: help/C/mail-merge.page:22
+msgid ""
+"In the <gui>Document</gui> tab, under <gui>Mail Merge</gui>, choose the "
+"source: a spreadsheet or your contacts."
+msgstr ""
+"Kortelėje <gui>Dokumentas</gui>, skiltyje <gui>Laiškų suliejimas</gui>, "
+"pasirinkite šaltinį: skaičiuoklę arba savo kontaktus."
+
+#. (itstool) path: item/p
+#: help/C/mail-merge.page:24
+msgid ""
+"The preview shows the data of each record, and its arrows step through them."
+msgstr ""
+"Peržiūroje rodomi kiekvieno įrašo duomenys, o jos rodyklėmis pereinama nuo "
+"vieno prie kito."
+
+#. (itstool) path: item/p
+#: help/C/mail-merge.page:26
+msgid "Press <gui>Merge</gui>. A new document holds a copy for each record."
+msgstr ""
+"Paspauskite <gui>Sulieti</gui>. Naujame dokumente bus po kopiją kiekvienam "
+"įrašui."
+
+#. (itstool) path: info/desc
+#: help/C/objects.page:14
+msgid "Pictures, movies, shapes, text boxes and 3D objects."
+msgstr "Paveikslėliai, filmai, formos, teksto laukai ir trimačiai objektai."
+
+#. (itstool) path: page/title
+#: help/C/objects.page:17
+msgid "Add pictures, shapes and other objects"
+msgstr "Paveikslėlių, formų ir kitų objektų pridėjimas"
+
+#. (itstool) path: page/p
+#: help/C/objects.page:19
+msgid ""
+"The buttons of the header bar add objects: <gui>Table</gui>, <gui>Chart</"
+"gui>, <gui>Text Box</gui>, <gui>Shape</gui> and <gui>Media</gui>, which "
+"chooses an image, a movie or a sound, or a 3D object. <keyseq><key>Ctrl</"
+"key><key>Alt</key><key>P</key></keyseq> chooses an image, a movie or a sound."
+msgstr ""
+"Antraštės juostos mygtukai prideda objektus: <gui>Lentelė</gui>, "
+"<gui>Diagrama</gui>, <gui>Teksto laukas</gui>, <gui>Forma</gui> ir "
+"<gui>Medija</gui>, kuri pasirenka paveikslėlį, filmą ar garsą arba trimatį "
+"objektą. <keyseq><key>Ctrl</key><key>Alt</key><key>P</key></keyseq> "
+"pasirenka paveikslėlį, filmą ar garsą."
+
+#. (itstool) path: page/p
+#: help/C/objects.page:25
+msgid ""
+"Drag an object to move it, or its handles to change its size. The "
+"<gui>Arrange</gui> tab of the <gui>Inspector</gui> sets its exact size, its "
+"position, its turn and how the text wraps around it. The arrow keys nudge "
+"the selected objects."
+msgstr ""
+"Vilkite objektą, kad jį perkeltumėte, arba jo rankenėles, kad pakeistumėte "
+"dydį. <gui>Inspektorius</gui> kortelė <gui>Išdėstymas</gui> nustato tikslų "
+"jo dydį, padėtį, pasukimą ir tai, kaip tekstas jį apgaubia. Rodyklių "
+"klavišai pastumia pažymėtus objektus."
+
+#. (itstool) path: section/title
+#: help/C/objects.page:31
+msgid "Describe a picture"
+msgstr "Paveikslėlio aprašymas"
+
+#. (itstool) path: section/p
+#: help/C/objects.page:32
+msgid ""
+"Select the picture and type what it shows in <gui>Description</gui>, in the "
+"<gui>Image</gui> tab. A screen reader reads the description to those who "
+"cannot see the picture, and it is kept in the files you save and export."
+msgstr ""
+"Pažymėkite paveikslėlį ir kortelės <gui>Paveikslėlis</gui> lauke "
+"<gui>Aprašas</gui> įrašykite, ką jis rodo. Ekrano skaitytuvas perskaito "
+"aprašą tiems, kurie paveikslėlio nemato, ir jis išsaugomas jūsų įrašomuose "
+"ir eksportuojamuose failuose."
+
+#. (itstool) path: info/desc
+#: help/C/pages-setup.page:14
+msgid "Paper size, orientation, margins, headers and footers, sections."
+msgstr ""
+"Popieriaus dydis, orientacija, paraštės, puslapinės antraštės ir poraštės, "
+"sekcijos."
+
+#. (itstool) path: page/title
+#: help/C/pages-setup.page:17
+msgid "Set up the pages"
+msgstr "Puslapių sąranka"
+
+#. (itstool) path: page/p
+#: help/C/pages-setup.page:19
+msgid ""
+"The <gui>Document</gui> tab of the <gui>Inspector</gui> sets the paper size, "
+"the orientation, the margins and <gui>Facing Pages</gui>, and turns the "
+"headers and footers on and off. Click in a header or footer on the page to "
+"type in it; <guiseq><gui>Insert</gui><gui>Field</gui><gui>Page Number</gui></"
+"guiseq> puts the number of the page in it."
+msgstr ""
+"<gui>Inspektorius</gui> kortelė <gui>Dokumentas</gui> nustato popieriaus "
+"dydį, orientaciją, paraštes ir <gui>Priešiniai puslapiai</gui>, įjungia ir "
+"išjungia puslapines antraštes ir poraštes. Spustelėkite puslapinę antraštę "
+"ar poraštę puslapyje, kad joje rašytumėte; <guiseq><gui>Įterpti</"
+"gui><gui>Laukas</gui><gui>Puslapio numeris</gui></guiseq> įdeda į ją "
+"puslapio numerį."
+
+#. (itstool) path: page/p
+#: help/C/pages-setup.page:25
+msgid ""
+"A section starts with <guiseq><gui>Insert</gui><gui>Break</gui><gui>Section "
+"Break</gui></guiseq>. The <gui>Section</gui> tab sets its own columns, "
+"headers and footers, and where its page numbers start."
+msgstr ""
+"Sekcija prasideda per <guiseq><gui>Įterpti</gui><gui>Lūžis</"
+"gui><gui>Sekcijos lūžis</gui></guiseq>. Kortelė <gui>Sekcija</gui> nustato "
+"jos skiltis, puslapines antraštes ir poraštes bei tai, nuo kur prasideda jos "
+"puslapių numeriai."
+
+#. (itstool) path: page/p
+#: help/C/pages-setup.page:29
+msgid ""
+"A page layout document places text boxes and objects freely on its pages, as "
+"for a flyer or a poster. <guiseq><gui>Main Menu</gui><gui>Convert to Page "
+"Layout…</gui></guiseq> turns a document into one."
+msgstr ""
+"Puslapių maketo dokumentas laisvai išdėsto teksto laukus ir objektus savo "
+"puslapiuose, kaip skrajutėje ar plakate. <guiseq><gui>Pagrindinis meniu</"
+"gui><gui>Paversti puslapių maketu…</gui></guiseq> paverčia dokumentą tokiu."
+
+#. (itstool) path: page/p
+#: help/C/pages-setup.page:34
+msgid ""
+"The <gui>Info</gui> tab counts the words, characters, paragraphs and pages."
+msgstr ""
+"Kortelė <gui>Informacija</gui> suskaičiuoja žodžius, simbolius, pastraipas "
+"ir puslapius."
+
+#. (itstool) path: info/desc
+#: help/C/review.page:14
+msgid "Comment on a document and track the changes made to it."
+msgstr "Komentuokite dokumentą ir sekite jame daromus keitimus."
+
+#. (itstool) path: page/title
+#: help/C/review.page:17
+msgid "Comments and tracked changes"
+msgstr "Komentarai ir sekami keitimai"
+
+#. (itstool) path: page/p
+#: help/C/review.page:19
+msgid ""
+"Select some text and press <gui>Comment</gui> in the header bar, or "
+"<keyseq><key>Ctrl</key><key>Shift</key><key>K</key></keyseq>, then type the "
+"comment. The comments show in the margin and in the <gui>Comments</gui> page "
+"of the sidebar, where they can be answered."
+msgstr ""
+"Pažymėkite tekstą ir antraštės juostoje paspauskite <gui>Komentaras</gui> "
+"arba <keyseq><key>Ctrl</key><key>Shift</key><key>K</key></keyseq>, tada "
+"įrašykite komentarą. Komentarai rodomi paraštėje ir šoninės juostos "
+"puslapyje <gui>Komentarai</gui>, kur į juos galima atsakyti."
+
+#. (itstool) path: section/title
+#: help/C/review.page:25
+msgid "Track changes"
+msgstr "Keitimų sekimas"
+
+#. (itstool) path: section/p
+#: help/C/review.page:26
+msgid ""
+"Press <gui>Track Changes</gui> in the bar of comments and changes. From then "
+"on, what is typed and deleted shows in the color of its author until it is "
+"accepted or rejected. The menu of the bar accepts or rejects the change "
+"selected, or all of them, and turns tracking off."
+msgstr ""
+"Komentarų ir keitimų juostoje paspauskite <gui>Sekti keitimus</gui>. Nuo "
+"tada tai, kas įrašoma ir ištrinama, rodoma autoriaus spalva, kol bus priimta "
+"ar atmesta. Juostos meniu priima arba atmeta pažymėtą keitimą ar visus "
+"keitimus ir išjungia sekimą."
+
+#. (itstool) path: section/p
+#: help/C/review.page:31
+msgid ""
+"<gui>Previous</gui> and <gui>Next</gui> in the bar go through the comments "
+"and the changes in the order of the pages."
+msgstr ""
+"Juostos mygtukai <gui>Ankstesnis</gui> ir <gui>Kitas</gui> pereina per "
+"komentarus ir keitimus puslapių tvarka."
+
+#. (itstool) path: info/desc
+#: help/C/shortcuts.page:14
+msgid "The keys that do the most common things."
+msgstr "Klavišai, atliekantys dažniausius veiksmus."
+
+#. (itstool) path: page/title
+#: help/C/shortcuts.page:17
+msgid "Keyboard shortcuts"
+msgstr "Spartieji klavišai"
+
+#. (itstool) path: page/p
+#: help/C/shortcuts.page:19
+msgid ""
+"Press <keyseq><key>Ctrl</key><key>?</key></keyseq>, or choose "
+"<guiseq><gui>Main Menu</gui><gui>Keyboard Shortcuts</gui></guiseq>, to see "
+"them all."
+msgstr ""
+"Paspauskite <keyseq><key>Ctrl</key><key>?</key></keyseq> arba pasirinkite "
+"<guiseq><gui>Pagrindinis meniu</gui><gui>Spartieji klavišai</gui></guiseq>, "
+"kad pamatytumėte visus."
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:23
+msgid "<keyseq><key>Ctrl</key><key>N</key></keyseq>"
+msgstr "<keyseq><key>Ctrl</key><key>N</key></keyseq>"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:23
+msgid "New document"
+msgstr "Naujas dokumentas"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:24
+msgid "<keyseq><key>Ctrl</key><key>O</key></keyseq>"
+msgstr "<keyseq><key>Ctrl</key><key>O</key></keyseq>"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:24
+msgid "Open a document"
+msgstr "Atverti dokumentą"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:25
+msgid "<keyseq><key>Ctrl</key><key>S</key></keyseq>"
+msgstr "<keyseq><key>Ctrl</key><key>S</key></keyseq>"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:25
+msgid "Save"
+msgstr "Įrašyti"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:26
+msgid "<keyseq><key>Ctrl</key><key>Z</key></keyseq>"
+msgstr "<keyseq><key>Ctrl</key><key>Z</key></keyseq>"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:26
+msgid "Undo"
+msgstr "Atšaukti"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:27
+msgid "<keyseq><key>Ctrl</key><key>F</key></keyseq>"
+msgstr "<keyseq><key>Ctrl</key><key>F</key></keyseq>"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:27
+msgid "Find and replace"
+msgstr "Rasti ir pakeisti"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:28
+msgid "<keyseq><key>Ctrl</key><key>Alt</key><key>I</key></keyseq>"
+msgstr "<keyseq><key>Ctrl</key><key>Alt</key><key>I</key></keyseq>"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:28
+msgid "Show the Inspector"
+msgstr "Rodyti inspektorių"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:29
+msgid "<key>F9</key>"
+msgstr "<key>F9</key>"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:29
+msgid "Show the sidebar"
+msgstr "Rodyti šoninę juostą"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:30
+msgid "<keyseq><key>Ctrl</key><key>/</key></keyseq>"
+msgstr "<keyseq><key>Ctrl</key><key>/</key></keyseq>"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:30
+msgid "Search the commands"
+msgstr "Ieškoti komandų"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:31
+msgid "<key>F1</key>"
+msgstr "<key>F1</key>"
+
+#. (itstool) path: td/p
+#: help/C/shortcuts.page:31
+msgid "This help"
+msgstr "Šis žinynas"
+
+#. (itstool) path: info/desc
+#: help/C/tables-charts.page:14
+msgid "Add a table or a chart and format its cells."
+msgstr "Pridėkite lentelę ar diagramą ir formatuokite jos langelius."
+
+#. (itstool) path: page/title
+#: help/C/tables-charts.page:17
+msgid "Tables and charts"
+msgstr "Lentelės ir diagramos"
+
+#. (itstool) path: page/p
+#: help/C/tables-charts.page:19
+msgid ""
+"Press <gui>Table</gui> in the header bar and pick a table. Click a cell to "
+"type in it; <key>Tab</key> goes to the next cell. The <gui>Table</gui> and "
+"<gui>Cell</gui> tabs of the <gui>Inspector</gui> set the rows, the columns, "
+"the borders and the format of the numbers."
+msgstr ""
+"Antraštės juostoje paspauskite <gui>Lentelė</gui> ir pasirinkite lentelę. "
+"Spustelėkite langelį, kad jame rašytumėte; <key>Tab</key> pereina į kitą "
+"langelį. <gui>Inspektorius</gui> kortelės <gui>Lentelė</gui> ir "
+"<gui>Langelis</gui> nustato eilutes, stulpelius, kraštines ir skaičių "
+"formatą."
+
+#. (itstool) path: page/p
+#: help/C/tables-charts.page:25
+msgid ""
+"A cell that starts with <key>=</key> holds a formula, which works out its "
+"value from other cells."
+msgstr ""
+"Langelyje, kuris prasideda <key>=</key>, yra formulė, kuri apskaičiuoja jo "
+"reikšmę iš kitų langelių."
+
+#. (itstool) path: page/p
+#: help/C/tables-charts.page:28
+msgid ""
+"Press <gui>Chart</gui> to add a chart; its data are edited in a table of "
+"their own, and the <gui>Chart</gui>, <gui>Axis</gui> and <gui>Series</gui> "
+"tabs set its look."
+msgstr ""
+"Paspauskite <gui>Diagrama</gui>, kad pridėtumėte diagramą; jos duomenys "
+"taisomi atskiroje lentelėje, o kortelės <gui>Diagrama</gui>, <gui>Ašis</gui> "
+"ir <gui>Sekos</gui> nustato jos išvaizdą."
+
+#. (itstool) path: info/desc
+#: help/C/text-format.page:14
+msgid "Change the font, the style of paragraphs and lists."
+msgstr "Keiskite šriftą, pastraipų stilių ir sąrašus."
+
+#. (itstool) path: page/title
+#: help/C/text-format.page:17
+msgid "Format text"
+msgstr "Teksto formatavimas"
+
+#. (itstool) path: page/p
+#: help/C/text-format.page:19
+msgid ""
+"Select the text and use the <gui>Style</gui> tab of the <gui>Inspector</"
+"gui>, which <keyseq><key>Ctrl</key><key>Alt</key><key>I</key></keyseq> shows "
+"and hides. It has the paragraph style, the font, its size and color, the "
+"alignment, the spacing and the lists."
+msgstr ""
+"Pažymėkite tekstą ir naudokite <gui>Inspektorius</gui> kortelę <gui>Stilius</"
+"gui>, kurią <keyseq><key>Ctrl</key><key>Alt</key><key>I</key></keyseq> "
+"parodo ir paslepia. Joje yra pastraipos stilius, šriftas, jo dydis ir "
+"spalva, lygiuotė, tarpai ir sąrašai."
+
+#. (itstool) path: page/p
+#: help/C/text-format.page:24
+msgid ""
+"<keyseq><key>Ctrl</key><key>B</key></keyseq>, <keyseq><key>Ctrl</key><key>I</"
+"key></keyseq> and <keyseq><key>Ctrl</key><key>U</key></keyseq> make the "
+"selection bold, italic or underlined."
+msgstr ""
+"<keyseq><key>Ctrl</key><key>B</key></keyseq>, <keyseq><key>Ctrl</key><key>I</"
+"key></keyseq> ir <keyseq><key>Ctrl</key><key>U</key></keyseq> padaro "
+"žymėjimą pusjuodį, kursyvinį ar pabrauktą."
+
+#. (itstool) path: section/title
+#: help/C/text-format.page:30
+msgid "Paragraph and character styles"
+msgstr "Pastraipų ir simbolių stiliai"
+
+#. (itstool) path: section/p
+#: help/C/text-format.page:31
+msgid ""
+"A style gives the same look to every paragraph that has it. Choose one from "
+"the paragraph style at the top of the <gui>Style</gui> tab, or show the "
+"styles in the sidebar with <keyseq><key>Ctrl</key><key>Shift</key><key>T</"
+"key></keyseq>. When you change a paragraph that has a style, the style shows "
+"the change, which you can apply to the style so that all its paragraphs "
+"follow."
+msgstr ""
+"Stilius suteikia vienodą išvaizdą kiekvienai jį turinčiai pastraipai. "
+"Pasirinkite jį iš pastraipos stiliaus kortelės <gui>Stilius</gui> viršuje "
+"arba parodykite stilius šoninėje juostoje su <keyseq><key>Ctrl</"
+"key><key>Shift</key><key>T</key></keyseq>. Kai pakeičiate pastraipą, "
+"turinčią stilių, stilius parodo pakeitimą, kurį galite pritaikyti stiliui, "
+"kad visos jo pastraipos jį perimtų."
+
+#. (itstool) path: section/p
+#: help/C/text-format.page:37
+msgid ""
+"To give the look of one paragraph to another, copy its style with "
+"<keyseq><key>Ctrl</key><key>Alt</key><key>C</key></keyseq> and paste it with "
+"<keyseq><key>Ctrl</key><key>Alt</key><key>V</key></keyseq>."
+msgstr ""
+"Norėdami vienos pastraipos išvaizdą suteikti kitai, nukopijuokite jos stilių "
+"su <keyseq><key>Ctrl</key><key>Alt</key><key>C</key></keyseq> ir įdėkite jį "
+"su <keyseq><key>Ctrl</key><key>Alt</key><key>V</key></keyseq>."
+
+#. (itstool) path: section/title
+#: help/C/text-format.page:43
+msgid "Lists"
+msgstr "Sąrašai"
+
+#. (itstool) path: section/p
+#: help/C/text-format.page:44
+msgid ""
+"Choose a list style under <gui>List</gui> in the <gui>Style</gui> tab. "
+"<key>Tab</key> and <keyseq><key>Shift</key><key>Tab</key></keyseq> at the "
+"start of an item move it a level in or out."
+msgstr ""
+"Kortelėje <gui>Stilius</gui>, skiltyje <gui>Sąrašas</gui>, pasirinkite "
+"sąrašo stilių. <key>Tab</key> ir <keyseq><key>Shift</key><key>Tab</key></"
+"keyseq> elemento pradžioje perkelia jį lygiu giliau ar aukščiau."
+
+#. (itstool) path: info/desc
+#: help/C/text-languages.page:14
+msgid ""
+"Text from right to left, vertical text, phonetic guides and emphasis marks."
+msgstr ""
+"Tekstas iš dešinės į kairę, vertikalus tekstas, fonetinė transkripcija ir "
+"pabrėžimo ženklai."
+
+#. (itstool) path: page/title
+#: help/C/text-languages.page:17
+msgid "Write in other languages"
+msgstr "Rašymas kitomis kalbomis"
+
+#. (itstool) path: page/p
+#: help/C/text-languages.page:19
+msgid ""
+"The language and region of a document set how dates, times and numbers are "
+"written. Choose them in <guiseq><gui>Main Menu</gui><gui>Language and Region…"
+"</gui></guiseq>."
+msgstr ""
+"Dokumento kalba ir regionas nustato, kaip rašomos datos, laikas ir skaičiai. "
+"Pasirinkite juos per <guiseq><gui>Pagrindinis meniu</gui><gui>Kalba ir "
+"regionas…</gui></guiseq>."
+
+#. (itstool) path: section/title
+#: help/C/text-languages.page:24
+msgid "Right to left"
+msgstr "Iš dešinės į kairę"
+
+#. (itstool) path: section/p
+#: help/C/text-languages.page:25
+msgid ""
+"For Arabic, Hebrew and other languages written from right to left, select "
+"the paragraphs and press the <gui>Right to Left</gui> button beside the "
+"alignments in the <gui>Style</gui> tab. Lists take their labels on the "
+"right. For a table whose first column is on the right, select the table and "
+"turn on <gui>Right to Left</gui> in the <gui>Table</gui> tab."
+msgstr ""
+"Arabų, hebrajų ir kitoms iš dešinės į kairę rašomoms kalboms pažymėkite "
+"pastraipas ir kortelėje <gui>Stilius</gui> paspauskite mygtuką <gui>Iš "
+"dešinės į kairę</gui> šalia lygiuočių. Sąrašų žymenys atsiduria dešinėje. "
+"Lentelei, kurios pirmasis stulpelis yra dešinėje, pažymėkite lentelę ir "
+"kortelėje <gui>Lentelė</gui> įjunkite <gui>Iš dešinės į kairę</gui>."
+
+#. (itstool) path: section/title
+#: help/C/text-languages.page:34
+msgid "Vertical text"
+msgstr "Vertikalus tekstas"
+
+#. (itstool) path: section/p
+#: help/C/text-languages.page:35
+msgid ""
+"For Chinese, Japanese and Korean written in columns, turn on <gui>Vertical "
+"Text</gui> in the <gui>Document</gui> tab of the <gui>Inspector</gui>. Lines "
+"then run from top to bottom and from the right of the page to the left."
+msgstr ""
+"Kinų, japonų ir korėjiečių tekstui, rašomam stulpeliais, <gui>Inspektorius</"
+"gui> kortelėje <gui>Dokumentas</gui> įjunkite <gui>Vertikalus tekstas</gui>. "
+"Tada eilutės eina iš viršaus į apačią ir iš dešinės puslapio pusės į kairę."
+
+#. (itstool) path: section/title
+#: help/C/text-languages.page:42
+msgid "Phonetic guides and emphasis marks"
+msgstr "Fonetinė transkripcija ir pabrėžimo ženklai"
+
+#. (itstool) path: section/p
+#: help/C/text-languages.page:43
+msgid ""
+"To show how a word reads above it, select it, press <keyseq><key>Ctrl</"
+"key><key>/</key></keyseq> to search the commands, and choose <gui>Phonetic "
+"Guide Text…</gui>. Type the reading."
+msgstr ""
+"Norėdami virš žodžio parodyti, kaip jis tariamas, pažymėkite jį, paspauskite "
+"<keyseq><key>Ctrl</key><key>/</key></keyseq>, kad ieškotumėte komandų, ir "
+"pasirinkite <gui>Fonetinės transkripcijos tekstas…</gui>. Įrašykite tarimą."
+
+#. (itstool) path: section/p
+#: help/C/text-languages.page:46
+msgid ""
+"<gui>Emphasis Marks</gui>, in the <gui>Style</gui> tab, puts a dot, a sesame "
+"or a circle by each character of the selection."
+msgstr ""
+"<gui>Pabrėžimo ženklai</gui>, kortelėje <gui>Stilius</gui>, prie kiekvieno "
+"žymėjimo simbolio padeda tašką, sezamą ar apskritimą."
+
+#. (itstool) path: p/link
+#: help/C/legal.xml:8
+msgid "GNU General Public License"
+msgstr "GNU bendroji viešoji licencija"
+
+#. (itstool) path: license/p
+#: help/C/legal.xml:6
+msgid ""
+"This guide is free software: you can redistribute it and modify it under the "
+"terms of the <_:link-1/>, version 3 or any later version, as Desk itself."
+msgstr ""
+"Šis vadovas yra laisva programinė įranga: jį galite platinti ir keisti pagal "
+"<_:link-1/> 3 versijos arba bet kurios vėlesnės versijos sąlygas, kaip ir "
+"patį Desk."
