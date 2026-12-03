@@ -117,6 +117,7 @@ is not on it.
 | `cs` | Czech | yes | yes |
 | `de` | German | yes | yes |
 | `el` | Greek | yes | yes |
+| `en_GB` | English (UK) | yes | yes |
 | `es` | Spanish | yes | yes |
 | `fa` | Persian | yes | yes |
 | `fr` | French | yes | yes |

@@ -835,6 +835,20 @@ mod tests {
     }
 
     #[test]
+    fn gnm_09_british_english_is_built_in() {
+        let catalog = choose(&["en_GB.UTF-8", "en_GB", "en", "C"]).expect("en_GB");
+        assert_eq!(catalog.language, "en_GB");
+        assert_eq!(
+            lookup(Some(catalog), "Text Color").unwrap()[0],
+            "Text Colour"
+        );
+        assert_eq!(lookup(Some(catalog), "_Center").unwrap()[0], "_Centre");
+        assert_eq!(lookup(Some(catalog), "Gray").unwrap()[0], "Grey");
+        // American English stays as the source is.
+        assert!(choose(&["en_US.UTF-8", "en_US", "en", "C"]).is_none());
+    }
+
+    #[test]
     fn gnm_09_persian_is_built_in() {
         let catalog = choose(&["fa_IR.UTF-8", "fa_IR", "fa", "C"]).expect("fa");
         assert_eq!(catalog.language, "fa");
@@ -855,8 +869,9 @@ mod tests {
     #[test]
     fn gnm_09_the_outline_view_is_named_as_a_view() {
         // The outline view, which a screen reader names, is not the
-        // outline of letters of Format, which shares its English word.
-        for language in languages() {
+        // outline of letters of Format, which shares its English word;
+        // English of other places shares it as well.
+        for language in languages().into_iter().filter(|l| !l.starts_with("en_")) {
             let catalog = choose(&[language]).expect(language);
             let view = lookup(Some(catalog), "outline view\u{4}Outline").expect(language);
             let letters = lookup(Some(catalog), "Outline").expect(language);

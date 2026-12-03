@@ -110,6 +110,8 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
   translated by Claude for native speakers to review (#378).
 * Added: Desk Writer in Catalan, its interface and its guide,
   translated by Claude for native speakers to review (#379).
+* Added: Desk Writer in the English of the UK, its interface and its
+  guide, in British spelling, for native speakers to review.
 * Fixed: The units of the fields of the Inspector show as their
   symbols, such as pt, % and °, in every language, also where a
   translation does not start with the unit, as in Korean, Hindi, Czech
