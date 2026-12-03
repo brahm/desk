@@ -6,7 +6,8 @@
 # (target/site by default): the pages in site/, plus the logo and the app
 # icons copied from data/ and the English mockups of the window copied
 # from docs/interface/proposals/, so that the images have one source, and the
-# progress dashboard that ci/dashboard.py generates in painel/.
+# progress dashboard that ci/dashboard.py generates in painel/, and the
+# manuals in manual/.
 #
 # The Flatpak repository is published on the same site, under paths that
 # the pages must never use; site/README.md lists them.
@@ -19,7 +20,12 @@ out=${1:-target/site}
 rm -rf "$out"
 mkdir -p "$out/img"
 
-cp site/index.html site/style.css "$out/"
+cp site/index.html site/style.css site/manual.js "$out/"
+# The manuals, with the clips recorded from the running apps by
+# ci/manual/record.sh, in English at the root and in each translation.
+if [[ -d site/manual ]]; then
+    cp -r site/manual "$out/"
+fi
 # One directory per translation, named by its language code. A translation
 # may have an img/ of its own, with the mockups drawn in its language.
 for page in site/*/index.html; do
@@ -28,6 +34,9 @@ for page in site/*/index.html; do
     cp "$page" "$out/$lang/"
     if [[ -d "site/$lang/img" ]]; then
         cp -r "site/$lang/img" "$out/$lang/"
+    fi
+    if [[ -d "site/$lang/manual" ]]; then
+        cp -r "site/$lang/manual" "$out/$lang/"
     fi
 done
 cp data/logo/desk.svg data/logo/desk-logo.svg data/logo/desk-logo-dark.svg \

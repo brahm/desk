@@ -39,6 +39,7 @@
       <a class="brand" href="#"><img src="../img/desk.svg" alt="" width="24" height="24"> Desk</a>
       <nav aria-label="Seções">
         <a href="#apps">Aplicativos</a>
+        <a href="manual/writer/">Manual</a>
         <a href="#about">Por quê</a>
         <a href="#built">Arquitetura</a>
         <a href="#roadmap">Plano</a>
@@ -67,6 +68,7 @@
       <p class="developer">por Wagner Brahm, com Claude</p>
       <div class="actions">
         <a class="pill suggested" href="#install">Instalar</a>
+        <a class="pill" href="manual/writer/">Manual do Writer</a>
         <a class="pill" href="https://github.com/brahm/desk">Código-fonte</a>
       </div>
       <ul class="badges" aria-label="Características">
@@ -85,10 +87,10 @@
             <img src="../img/br.com.brahm.Desk.Writer.svg" alt="" width="64" height="64">
             <div class="row-text">
               <h3>Desk Writer</h3>
-              <p>Processador de texto e diagramação no mesmo aplicativo, do TCC ao folheto da padaria: estilos, seções e colunas, notas de rodapé, sumários, e imagens e formas com o texto correndo em volta.</p>
+              <p>Processador de texto e diagramação no mesmo aplicativo, do TCC ao folheto da padaria: estilos, seções e colunas, notas de rodapé, sumários, e imagens e formas com o texto correndo em volta. <a href="manual/writer/">Leia o manual</a>.</p>
             </div>
           </div>
-          <figure><img src="img/writer-m-mais.png" alt="Janela do Desk Writer: miniaturas das páginas na barra lateral, um relatório com imagem e tabela, documentos em abas e o painel Formato aberto no estilo do texto" width="1280" height="720" loading="lazy"></figure>
+          <figure><img src="manual/writer/clips/shape.webp" alt="Janela do Desk Writer: um boletim com uma forma de estrela que o texto contorna, e o Inspetor aberto no estilo da forma" width="1280" height="720" loading="lazy"></figure>
         </li>
         <li>
           <div class="app-row">
@@ -111,7 +113,7 @@
           <figure><img src="img/slides-m-mais.png" alt="Janela do Desk Slides: o navegador de slides na barra lateral, um slide com uma imagem selecionada, as notas do apresentador embaixo e o botão Reproduzir na barra de título" width="1280" height="720" loading="lazy"></figure>
         </li>
       </ul>
-      <p class="section-note">São maquetes da janela que os três aplicativos vão compartilhar, desenhadas com os widgets reais do GTK 4 e da Libadwaita em 1280 × 720, a menor tela para a qual o Desk é feito.</p>
+      <p class="section-note">O Desk Writer aparece como roda hoje. O Desk Tables e o Desk Slides são maquetes da mesma janela, desenhadas com os widgets reais do GTK 4 e da Libadwaita em 1280 × 720, a menor tela para a qual o Desk é feito.</p>
     </section>
 
     <section class="description" id="about" aria-labelledby="about-title">
@@ -168,7 +170,7 @@
     <section id="status" aria-labelledby="status-title">
       <h2 id="status-title">Onde o Desk está hoje</h2>
       <div class="card">
-        <p class="card-intro">O Desk Writer veio primeiro, porque o motor de texto é a parte mais difícil e os outros dois aplicativos dependem dele. Ele já tem o motor de texto, estilos e estrutura do documento, ortografia e gramática, imagens, formas e mídia, tabelas e gráficos, e abre documentos do Pages '09 com a diagramação do Pages. Está em beta, ainda na janela antiga. O Desk Tables e o Desk Slides já têm sua janela e motores de tabelas, fórmulas, gráficos e animação, que os aplicativos ainda não usam.</p>
+        <p class="card-intro">O Desk Writer veio primeiro, porque o motor de texto é a parte mais difícil e os outros dois aplicativos dependem dele. As suas seis fases terminaram em 3 de dezembro de 2026: ele tem a janela que os três aplicativos compartilham, estilos e estrutura do documento, comentários e controle de alterações, modelos de página e mala direta, imagens, formas, mídia e objetos 3D, tabelas e gráficos, texto da direita para a esquerda e vertical, abre documentos ODT, do Word e do Pages e exporta PDF, Word e EPUB. Está em beta, e o <a href="manual/writer/">manual</a> mostra cada recurso. O Desk Tables e o Desk Slides já têm sua janela e motores de tabelas, fórmulas, gráficos e animação, que os aplicativos ainda não usam.</p>
         <p class="card-note">Em novembro de 2026 eu defini novos objetivos para o projeto: o Desk agora se mede pelos recursos do Pages, do Numbers e do Keynote atuais, mantendo o que o iWork '09 fazia e as versões novas perderam, e deixando de fora o que precisa de IA, de serviço online ou de pagamento. O Desk é feito por mim junto com o Claude, a IA da Anthropic, com o rigor que se espera de qualquer equipe: cada recurso é uma linha de um inventário, cada mudança passa por revisão e por um CI, e o resultado é comparado com documentos feitos pelo próprio iWork. O <a href="../painel/">painel de andamento</a> mostra cada recurso, fase e previsão, atualizado a cada mudança.</p>
       </div>
     </section>
@@ -182,20 +184,20 @@
             <h3>Desk Writer, primeira rodada <span class="tag done">beta</span></h3>
             <p>Motor de texto, estilos, estrutura do documento, ferramentas de escrita, objetos, tabelas e gráficos, e abertura de documentos do Pages '09.</p>
           </li>
-          <li class="current">
-            <h3>Novos objetivos <span class="tag current">agora</span></h3>
+          <li class="done">
+            <h3>Novos objetivos <span class="tag done">feito</span></h3>
             <p>Os objetivos, as decisões, o inventário de recursos, a janela escolhida e o plano que guiam tudo o que vem abaixo.</p>
           </li>
-          <li>
-            <h3>Base comum</h3>
+          <li class="done">
+            <h3>Base comum <span class="tag done">feito</span></h3>
             <p>A janela compartilhada nos três aplicativos, documentos em abas, salvamento automático com versões e os documentos de referência refeitos no iWork atual.</p>
           </li>
-          <li>
-            <h3>Desk Writer</h3>
-            <p>O comportamento do Pages atual, comentários e controle de alterações, modelos de página e mala direta, novos objetos e gráficos, arquivos do Word e do Pages, impressão e exportação.</p>
+          <li class="done">
+            <h3>Desk Writer <span class="tag done">beta</span></h3>
+            <p>O comportamento do Pages atual, comentários e controle de alterações, modelos de página e mala direta, novos objetos e gráficos, arquivos do Word e do Pages, impressão e exportação, outros idiomas e o leitor de tela.</p>
           </li>
-          <li>
-            <h3>Desk Tables</h3>
+          <li class="current">
+            <h3>Desk Tables <span class="tag current">a seguir</span></h3>
             <p>Arquivos próprios, células e fórmulas, ordenação, filtros, categorias e tabelas dinâmicas, gráficos, e arquivos do Excel e do Numbers.</p>
           </li>
           <li>
@@ -261,6 +263,13 @@ flatpak install desk br.com.brahm.Desk.Writer//beta</code></pre>
           </a>
         </li>
         <li>
+          <a class="row link-row" href="manual/writer/">
+            <span class="row-icon"><svg aria-hidden="true"><use href="#i-doc"/></svg></span>
+            <span class="row-text"><strong>Ler o manual</strong><span>Cada recurso do Desk Writer, com clipes gravados do aplicativo.</span></span>
+            <svg class="chevron" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </a>
+        </li>
+        <li>
           <a class="row link-row" href="../painel/">
             <span class="row-icon"><svg aria-hidden="true"><use href="#i-chart"/></svg></span>
             <span class="row-text"><strong>Acompanhar o andamento</strong><span>O painel mostra cada recurso, fase, pendência e a previsão, atualizado a cada mudança.</span></span>
@@ -295,7 +304,7 @@ flatpak install desk br.com.brahm.Desk.Writer//beta</code></pre>
         </li>
         <li class="row">
           <span class="row-icon"><svg aria-hidden="true"><use href="#i-doc"/></svg></span>
-          <span class="row-text"><strong>Formatos</strong><span>OpenDocument (ODF); já abre o Pages '09, e os outros arquivos do iWork e do Microsoft Office estão no plano</span></span>
+          <span class="row-text"><strong>Formatos</strong><span>OpenDocument (ODF); o Desk Writer abre documentos do Word e do Pages, antigos e novos, e exporta PDF, Word e EPUB</span></span>
         </li>
         <li class="row">
           <span class="row-icon"><svg aria-hidden="true"><use href="#i-person"/></svg></span>
