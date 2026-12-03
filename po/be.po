@@ -3185,23 +3185,23 @@ msgstr "_Перакрэсліванне"
 
 #: crates/desk-ui/src/format_pane.rs:314
 msgid "1 Column"
-msgstr "1 калонка"
+msgstr "1 слупок"
 
 #: crates/desk-ui/src/format_pane.rs:315
 msgid "2 Columns"
-msgstr "2 калонкі"
+msgstr "2 слупкі"
 
 #: crates/desk-ui/src/format_pane.rs:316
 msgid "3 Columns"
-msgstr "3 калонкі"
+msgstr "3 слупкі"
 
 #: crates/desk-ui/src/format_pane.rs:317
 msgid "4 Columns"
-msgstr "4 калонкі"
+msgstr "4 слупкі"
 
 #: crates/desk-ui/src/format_pane.rs:323
 msgid "Col_umns"
-msgstr "К_алонкі"
+msgstr "С_лупкі"
 
 #: crates/desk-ui/src/format_pane.rs:333
 msgid "_Right to Left"
@@ -4060,27 +4060,27 @@ msgstr "Правае поле старонкі"
 #: crates/desk-ui/src/tables/inspector.rs:180
 #: crates/desk-ui/src/undo_names.rs:24
 msgid "Columns"
-msgstr "Калонкі"
+msgstr "Слупкі"
 
 #: crates/desk-ui/src/layout_pane.rs:257
 msgid "Gap Between Columns"
-msgstr "Прамежак паміж калонкамі"
+msgstr "Прамежак паміж слупкамі"
 
 #: crates/desk-ui/src/layout_pane.rs:259
 msgid "Equal Column Width"
-msgstr "Калонкі аднолькавай шырыні"
+msgstr "Слупкі аднолькавай шырыні"
 
 #: crates/desk-ui/src/layout_pane.rs:263
 msgid "Column Widths"
-msgstr "Шырыня калонак"
+msgstr "Шырыня слупкоў"
 
 #: crates/desk-ui/src/layout_pane.rs:269
 msgid "Column {n}"
-msgstr "Калонка {n}"
+msgstr "Слупок {n}"
 
 #: crates/desk-ui/src/layout_pane.rs:273
 msgid "Gap After Column {n}"
-msgstr "Прамежак пасля калонкі {n}"
+msgstr "Прамежак пасля слупка {n}"
 
 #: crates/desk-ui/src/layout_pane.rs:278
 msgid "Before Layout"
@@ -4100,7 +4100,7 @@ msgstr "Правае поле"
 
 #: crates/desk-ui/src/layout_pane.rs:284
 msgid "The columns and margins of the layout at the cursor"
-msgstr "Калонкі і палі макета пры курсоры"
+msgstr "Слупкі і палі макета пры курсоры"
 
 #: crates/desk-ui/src/layout_pane.rs:294
 msgid "Section Starts On"
@@ -4238,7 +4238,7 @@ msgid ""
 "{app} closed unexpectedly. The changes to this document were kept: {names}."
 msgid_plural ""
 "{app} closed unexpectedly. The changes to these documents were kept: {names}."
-msgstr[0] "{app} нечакана закрылася. Змены гэтага дакумента захаваны: {names}."
+msgstr[0] "{app} нечакана закрылася. Змены захаваны: {names}."
 msgstr[1] "{app} нечакана закрылася. Змены гэтых дакументаў захаваны: {names}."
 msgstr[2] "{app} нечакана закрылася. Змены гэтых дакументаў захаваны: {names}."
 
@@ -5886,7 +5886,7 @@ msgstr "Няма каментарыяў і змен"
 #: crates/desk-ui/src/review_bar.rs:173
 msgid "{n} Comment or Change"
 msgid_plural "{n} Comments & Changes"
-msgstr[0] "{n} каментарый і змена"
+msgstr[0] "{n} каментарый або змена"
 msgstr[1] "{n} каментарыі і змены"
 msgstr[2] "{n} каментарыяў і змен"
 
@@ -9651,7 +9651,7 @@ msgstr "Разрыў _старонкі"
 
 #: crates/desk-ui/src/window/header.rs:437
 msgid "_Column Break"
-msgstr "Разрыў _калонкі"
+msgstr "Р_азрыў слупка"
 
 #: crates/desk-ui/src/window/header.rs:438
 msgid "_Layout Break"
