@@ -169,10 +169,10 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
   the right of the sheet, with the column of comments at the left and
   each number in the margin beside its line, as Pages 15.4 prints them;
   a new table is as Pages 15.4 makes it, as wide as the text; and a
-  replaced picture keeps its frame, which masks the new one (#NNN).
+  replaced picture keeps its frame, which masks the new one (#400).
 * Fixed: Current .pages documents no longer open with different headers
   on first, left and right pages that Pages does not show; Hide on
-  First Page of Section is read (#NNN).
+  First Page of Section is read (#400).
 * Fixed: The units of the fields of the Inspector show as their
   symbols, such as pt, % and °, in every language, also where a
   translation does not start with the unit, as in Korean, Hindi, Czech
