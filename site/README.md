@@ -2,7 +2,8 @@
 
 The project website, published on GitHub Pages at
 <https://brahm.github.io/desk/>. It is plain HTML and CSS, with no
-build tool and no scripts.
+build tool; the only scripts are the filter of the progress dashboard
+and `manual.js`, below.
 
 `ci/build-site.sh` assembles it in `target/site`, copying the logo and
 the app icons from [data](../data), and the English mockups of the
@@ -18,8 +19,38 @@ pull request that touches it and publishes it from `main`.
 `painel/index.html` is not in this directory: `ci/build-site.sh` generates
 it with `ci/dashboard.py` from the inventory, the roadmap and the backlog,
 so the published page is rebuilt whenever one of them changes on `main`.
-It is in Portuguese, and it is the one page with a script, which filters
-the list of features. See [docs/dashboard](../docs/dashboard/README.md).
+It is in Portuguese, and has a script that filters the list of
+features. See [docs/dashboard](../docs/dashboard/README.md).
+
+## The manual of Desk Writer
+
+`manual/writer/index.html` (and `pt-BR/manual/writer/index.html`) is the
+manual of Desk Writer, modelled on the chapters of the Pages '09 user
+guide: an overview, then one chapter per feature, and an appendix of
+keyboard shortcuts. Its clips, in `manual/writer/clips/` and
+`pt-BR/manual/writer/clips/`, are short MP4 videos with a WebP poster,
+recorded from the running app, not drawn, by
+[ci/manual/record.sh](../ci/manual/record.sh):
+
+```sh
+desk-gnome-51 ci/manual/record.sh            # every clip, in English and Portuguese
+desk-gnome-51 ci/manual/record.sh --lang pt table chart
+```
+
+It builds the release `desk-writer`, opens the sample newsletter that
+[ci/manual/sample.py](../ci/manual/sample.py) writes, and drives the app
+in an X server of 1280×720 through its actions, the keyboard and the
+accessibility tree, the way the UI tests do. The pointer is drawn on the
+frames afterwards, at the positions the recorder moved it to, because
+the X server shows no cursor theme. Recording needs `xvfb-run`,
+`xdotool`, `xsetroot`, `ffmpeg`, Python's `numpy` and GObject
+introspection, the `pt_BR.UTF-8` locale, and the Adwaita Sans, Inter and
+Liberation fonts. Record the clips again when the window changes, in both
+languages, as with the mockups.
+
+`manual.js` plays a clip while it is on the screen and pauses it when
+it leaves, and does nothing when the reader asks for reduced motion;
+without it the clips still play from their controls.
 
 ## Translations
 

@@ -4225,6 +4225,48 @@ paragraph, and objects on a second page.
 - *W6 closed:* B-040 closes with what W6 did and what it moved to X1
   (B-099, B-100); the backlog of the phase is empty.
 
+### 3 December: the manual of Desk Writer, on the website
+
+- *The manual (#404):* the owner asked for a complete manual of Desk
+  Writer on the website, an overview first and then feature by feature,
+  with animations of the main features, in the style of the site, and
+  pointed to the user guide of Pages '09 as the model. The manual, in
+  English at `/manual/writer/` and in Portuguese at
+  `/pt-BR/manual/writer/`, follows the order of that guide: a welcome,
+  then fourteen chapters (tools and techniques, creating and saving,
+  pages and document parts, reviewing, text, styles, paragraphs and
+  lists, objects, tables, charts, mail merge, printing and exporting,
+  templates, languages and accessibility) and an appendix of keyboard
+  shortcuts. Each chapter has the "To do something:" boxes of the guide,
+  and the names of menus and buttons are those of the app, in
+  Portuguese those of its translation.
+- *Clips of the app, not drawings:* the fourteen clips of each
+  language are recorded from the release build running in an X server,
+  by `ci/manual/record.sh`, which opens a sample newsletter of a bakery
+  and drives the window through its actions, the keyboard and the
+  accessibility tree, as the UI tests do. That way they can be recorded
+  again whenever the window changes, in every language, instead of
+  being drawn by hand and going stale. The X server here shows no
+  cursor theme, so the recorder captures without the pointer and draws
+  the Adwaita arrow and a ring on each click afterwards, at the
+  positions it moved the pointer to. Each clip is a short MP4 of
+  40 to 300 KB with a poster; a small script plays a clip while it is
+  on the screen, and does nothing for readers who ask for reduced
+  motion.
+- *A crash found on the way (B-107, moved to T1):* asking the
+  accessibility tree where a character of the page is drawn ends Desk
+  Writer, because the page implements the text interface of GTK
+  without its extents; a magnifier or a screen reader that follows the
+  caret would close the app. Under the rule of keeping a change to its
+  subject, it is a row of the backlog for T1, where the window code is
+  shared with Desk Tables, and the recorder moves the caret with the
+  keyboard instead.
+- *The rest of the website and the README:* the home page links the
+  manual from its top bar, shows Desk Writer with a frame of a clip
+  instead of a mockup, and says that W1 to W6 are done and Desk Tables
+  is next; the README no longer says that Desk Writer is in the old
+  window.
+
 ## Decisions, with their reasons and consequences
 
 Ids `D-nnn` and `R-nnn` are those of [decisions.md](decisions.md).

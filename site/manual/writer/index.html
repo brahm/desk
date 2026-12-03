@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Desk Writer manual</title>
+  <meta name="description" content="The complete manual of Desk Writer, the word processor of Desk: an overview, then every feature, with clips recorded from the app.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:title" content="Desk Writer manual">
+  <meta property="og:description" content="Word processing and page layout for GNOME: the complete guide, feature by feature.">
+  <meta property="og:image" content="https://brahm.github.io/desk/manual/writer/clips/format-text.webp">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="../../img/desk.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="alternate" hreflang="en" href="https://brahm.github.io/desk/manual/writer/">
+  <link rel="alternate" hreflang="pt-BR" href="https://brahm.github.io/desk/pt-BR/manual/writer/">
+  <link rel="alternate" hreflang="x-default" href="https://brahm.github.io/desk/manual/writer/">
+</head>
+<body class="wide">
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+    <symbol id="i-lang" viewBox="0 0 16 16"><path fill="currentColor" d="M1 2h8v1.5H6.5c-.3 1.6-1 3-2 4.1.6.5 1.3.9 2 1.2l-.5 1.4c-.9-.4-1.7-.9-2.5-1.5-.8.6-1.6 1.1-2.5 1.5L.5 8.8c.8-.3 1.5-.7 2-1.2-.6-.7-1.1-1.5-1.4-2.4l1.4-.5c.2.6.6 1.2 1 1.7.6-.8 1.1-1.8 1.3-2.9H1zm10 4h1.6L16 15h-1.6l-.8-2.2H10L9.2 15H7.6zm.8 2.2-1.3 3.1h2.6z"/></symbol>
+  </svg>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../../"><img src="../../img/desk.svg" alt="" width="24" height="24"> Desk</a>
+      <nav aria-label="Sections">
+        <a href="../../#apps">Apps</a>
+        <a href="./" aria-current="page">Writer manual</a>
+        <a href="../../#install">Install</a>
+        <a href="../../painel/" hreflang="pt-BR">Progress</a>
+      </nav>
+      <details class="lang-menu">
+        <summary aria-label="Language: English"><svg aria-hidden="true"><use href="#i-lang"/></svg> <span>English</span></summary>
+        <ul class="lang-list">
+          <li><a href="./" hreflang="en" lang="en" aria-current="page">English</a></li>
+          <li><a href="../../pt-BR/manual/writer/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li>
+        </ul>
+      </details>
+    </div>
+  </header>
+
+  <div class="manual">
+    <nav class="manual-toc" aria-label="Contents">
+      <details open>
+        <summary>Contents</summary>
+        <ol>
+          <li><a href="#welcome"><span class="num"></span>Welcome to Desk Writer</a></li>
+          <li><a href="#tools"><span class="num">1</span>Tools and techniques</a></li>
+          <li><a href="#documents"><span class="num">2</span>Creating, opening and saving</a></li>
+          <li><a href="#pages"><span class="num">3</span>Pages and document parts</a></li>
+          <li><a href="#review"><span class="num">4</span>Reviewing and revising</a></li>
+          <li><a href="#text"><span class="num">5</span>Working with text</a></li>
+          <li><a href="#styles"><span class="num">6</span>Working with styles</a></li>
+          <li><a href="#paragraphs"><span class="num">7</span>Paragraphs, lists and columns</a></li>
+          <li><a href="#objects"><span class="num">8</span>Images, shapes and other objects</a></li>
+          <li><a href="#tables"><span class="num">9</span>Tables</a></li>
+          <li><a href="#charts"><span class="num">10</span>Charts</a></li>
+          <li><a href="#merge"><span class="num">11</span>Mail merge</a></li>
+          <li><a href="#export"><span class="num">12</span>Printing and exporting</a></li>
+          <li><a href="#templates"><span class="num">13</span>Templates of your own</a></li>
+          <li><a href="#languages"><span class="num">14</span>Languages and accessibility</a></li>
+          <li><a href="#shortcuts"><span class="num">A</span>Keyboard shortcuts</a></li>
+        </ol>
+      </details>
+    </nav>
+
+    <main class="manual-body">
+      <section class="app-header" id="welcome" aria-labelledby="welcome-title">
+        <img src="../../img/br.com.brahm.Desk.Writer.svg" alt="" width="96" height="96">
+        <h1 id="welcome-title">Desk Writer manual</h1>
+        <p class="summary">Word processing and page layout in one app</p>
+        <p class="developer">For Desk Writer 0.8, the beta</p>
+      </section>
+
+      <section class="chapter" aria-labelledby="overview-title">
+        <div class="chapter-head">
+          <div>
+            <h2 id="overview-title">Welcome to Desk Writer</h2>
+            <p>What Desk Writer is, and how this manual is laid out.</p>
+          </div>
+        </div>
+        <p>Desk Writer is the word processor of Desk, the office suite for GNOME. Whatever you write, from a school paper or a letter to the flyer of a bakery or a book, you start from a template or a blank page, type, and give the text and the pages the look you want with styles and the Inspector. Pictures, shapes, tables and charts sit in the text or float on the page, and the text flows around them.</p>
+        <p>Desk Writer makes two kinds of document:</p>
+        <ul>
+          <li><strong>Word processing documents</strong>, for text that flows from page to page: letters, reports, papers, books. Pages are added as you type.</li>
+          <li><strong>Page layout documents</strong>, for designs where you place every block yourself: flyers, posters, newsletters, cards. Text lives in text boxes that you can link so that it runs from one to the next.</li>
+        </ul>
+        <p>Desk Writer saves in OpenDocument (<code>.odt</code>), the standard format that LibreOffice and other programs read too. It opens Word documents (<code>.docx</code>), Pages documents, from Pages '09 to the current one, and exports PDF, Word and EPUB. It works without an account or an internet connection, and nothing in it needs a subscription.</p>
+        <p>This manual follows the order of the user guide of Pages '09, which many people learned from: the first chapter tours the window, the next ones go through the work of a document, from the first page to printing and exporting, and each chapter takes its features one by one. The clips were recorded from Desk Writer itself, running on GNOME. Hover over a clip to see its controls, or pause it with a click.</p>
+        <p class="tip">Desk Writer has a shorter guide built in: press <kbd>F1</kbd> or choose <span class="gui">Main Menu › Help</span>. To see every keyboard shortcut, press <kbd>Ctrl</kbd>+<kbd>?</kbd>.</p>
+      </section>
+
+      <section class="chapter" id="tools" aria-labelledby="tools-title">
+        <div class="chapter-head">
+          <span class="chapter-num" aria-hidden="true">1</span>
+          <div>
+            <h2 id="tools-title">Tools and techniques</h2>
+            <p>The window and the tools you use in every document.</p>
+          </div>
+        </div>
+
+        <h3 id="window">The window</h3>
+        <p>Every document opens in a tab of a window. The window has four parts:</p>
+        <ul>
+          <li><strong>The header bar</strong>, at the top. On the left are the <span class="gui">Sidebar</span> button, the <span class="gui">Insert</span> menu and the buttons that add objects: <span class="gui">Table</span>, <span class="gui">Chart</span>, <span class="gui">Text Box</span>, <span class="gui">Shape</span>, <span class="gui">Media</span> and <span class="gui">Comment</span>. In the middle are the name of the document and its folder. On the right are <span class="gui">Open Documents</span>, <span class="gui">Find</span>, the <span class="gui">Inspector</span> button and the <span class="gui">Main Menu</span>.</li>
+          <li><strong>The sidebar</strong>, on the left, which shows the page thumbnails, the table of contents, the styles, the comments or the search results.</li>
+          <li><strong>The Inspector</strong>, on the right, which holds all the formatting. Its <span class="gui">Format</span> page changes with what is selected (text, a picture, a shape, a table, a chart) and its <span class="gui">Document</span> page holds the settings of the whole document.</li>
+          <li><strong>The page</strong>, with the word count and the zoom over its bottom edge.</li>
+        </ul>
+        <p>Desk is made for screens of 1280 × 720 pixels or larger. On a smaller screen the window still opens, with a notice that parts of it might not fit.</p>
+
+        <h3 id="inspector">The Inspector</h3>
+        <p>Where the Pages '09 had a format bar, a Fonts window, a Colors window and an Inspector window, Desk Writer keeps everything in one Inspector beside the page, as the current Pages does. Press <span class="gui">Inspector</span> in the header bar, or <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>I</kbd>, to show or hide it.</p>
+        <ul>
+          <li>With text selected, <span class="gui">Format</span> has the <span class="gui">Style</span> tab (paragraph style, font, alignment, spacing, lists), the <span class="gui">Layout</span> tab (indents, tabs, borders, columns) and the <span class="gui">More</span> tab (pagination, hyphenation, language).</li>
+          <li>With an object selected, it has the tabs of that object: <span class="gui">Image</span>, <span class="gui">Text</span> and <span class="gui">Arrange</span> for a picture; <span class="gui">Table</span>, <span class="gui">Cell</span>, <span class="gui">Text</span> and <span class="gui">Arrange</span> for a table; <span class="gui">Chart</span>, <span class="gui">Axis</span>, <span class="gui">Series</span> and <span class="gui">Arrange</span> for a chart.</li>
+          <li><span class="gui">Document</span> has the <span class="gui">Document</span>, <span class="gui">Section</span>, <span class="gui">Bookmarks</span> and <span class="gui">Info</span> tabs.</li>
+        </ul>
+
+        <h3 id="views">Seeing your document</h3>
+        <p>The zoom is at the bottom right of the page: <span class="gui">Zoom Out</span>, the percentage, which opens a menu of sizes, and <span class="gui">Zoom In</span>. The <span class="gui">View</span> menu, in the Main Menu, has the rest:</p>
+        <ul>
+          <li><strong>One or two pages</strong> side by side.</li>
+          <li><strong>Page Thumbnails</strong> and the <strong>Table of Contents</strong> in the sidebar (<kbd>F9</kbd> shows the sidebar). Drag a thumbnail to move its section; click a heading of the table of contents to go to it. The table of contents follows the headings as you type them.</li>
+          <li><strong>Screen View</strong> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd>), which lays the text out in one flow as wide as the window, for reading and writing without the pages; <span class="gui">Text Size</span> makes it larger or smaller, and a notice says what it hides.</li>
+          <li><strong>Outline</strong>, which shows the document as its headings, to move whole parts of it up and down.</li>
+          <li><strong>Invisibles</strong> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd>), the marks of spaces, tabs, breaks and paragraphs; <strong>Layout</strong> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd>), the lines of the margins, columns and boxes; and the <strong>Ruler</strong> (<kbd>Ctrl</kbd>+<kbd>R</kbd>).</li>
+          <li><strong>Full screen</strong> with <kbd>F11</kbd>.</li>
+        </ul>
+        <figure class="clip">
+          <video src="clips/views.mp4" poster="clips/views.webp" width="1280" height="720" muted loop playsinline controls preload="none" aria-describedby="views-cap"></video>
+          <figcaption id="views-cap">The page thumbnails in the sidebar, the zoom, and Screen View.</figcaption>
+        </figure>
+        <p>To go somewhere in a long document, use <span class="gui">Go to Page</span> in the View menu, or <span class="gui">Navigate By</span>, which steps by page, section, heading, comment, change, bookmark or search match.</p>
+
+        <h3 id="command-search">Searching the commands</h3>
+        <p>Every command of Desk Writer can be found by its name. Press <kbd>Ctrl</kbd>+<kbd>/</kbd>, type a few letters of what you want to do, and press <kbd>Enter</kbd> to run the command you pick. It is the quickest way to reach a command whose place you do not remember.</p>
+        <figure class="clip">
+          <video src="clips/command-search.mp4" poster="clips/command-search.webp" width="1280" height="720" muted loop playsinline controls preload="none" aria-describedby="command-search-cap"></video>
+          <figcaption id="command-search-cap">A heading made upper case from the command search.</figcaption>
+        </figure>
+
+        <h3 id="warnings">Warnings and preferences</h3>
+        <p>When a document opens with something Desk Writer could not keep, such as a font you do not have, a banner says so. <span class="gui">See Warnings</span> lists each problem, and lets you choose a font to use in place of a missing one.</p>
+        <p><span class="gui">Main Menu › Preferences</span> (<kbd>Ctrl</kbd>+<kbd>,</kbd>) has the settings shared by your documents: the template for new documents, your author name, the units of the rulers, the default font, and the corrections made as you type (smart quotes and dashes, fractions, the replacement list).</p>
+        <p>Desk Writer follows the light or dark style of GNOME. Your documents stay on white paper in both.</p>
+      </section>
+
+      <section class="chapter" id="documents" aria-labelledby="documents-title">
+        <div class="chapter-head">
+          <span class="chapter-num" aria-hidden="true">2</span>
+          <div>
+            <h2 id="documents-title">Creating, opening and saving</h2>
+            <p>Templates, the files Desk Writer opens, and how it keeps your work.</p>
+          </div>
+        </div>
+
+        <h3 id="new">Creating a document</h3>
+        <p>When Desk Writer opens with no document, it shows the template chooser. <span class="gui">Basic</span> has <span class="gui">Blank</span>, for a word processing document, and <span class="gui">Blank Layout</span>, for a page layout one; <span class="gui">Stationery</span> has envelopes of the size used in your region; <span class="gui">My Templates</span> has the templates you saved.</p>
+        <div class="task">
+          <strong>To start a new document:</strong>
+          <ol>
+            <li>Press <kbd>Ctrl</kbd>+<kbd>N</kbd>, or choose <span class="gui">Main Menu › New Document</span>.</li>
+            <li>Double-click a template. The document opens in a new tab, ready for typing.</li>
+          </ol>
+        </div>
+        <figure class="clip">
+          <video src="clips/new-document.mp4" poster="clips/new-document.webp" width="1280" height="720" muted loop playsinline controls preload="none" aria-describedby="new-document-cap"></video>
+          <figcaption id="new-document-cap">The template chooser, Blank, and the first words.</figcaption>
+        </figure>
+        <p class="tip">To skip the chooser, pick a template under <span class="gui">For New Documents</span> in Preferences. <kbd>Ctrl</kbd>+<kbd>N</kbd> then starts straight from it.</p>
+
+        <h3 id="open">Opening a document</h3>
+        <p>Press <kbd>Ctrl</kbd>+<kbd>O</kbd>, or choose <span class="gui">Main Menu › Open Recent</span> for a document you used lately. You can also open a document from Files, or drop it on the window. Desk Writer opens:</p>
+        <ul>
+          <li>OpenDocument text (<code>.odt</code>), from Desk, LibreOffice and others, and OpenDocument templates (<code>.ott</code>);</li>
+          <li>Word documents (<code>.docx</code>);</li>
+          <li>Pages documents, both those of Pages '09 and those of the current Pages.</li>
+        </ul>
+        <p>A Pages or Word document opens as a new, untitled document, so that its file stays as it was. Anything that could not be kept is listed in the warnings.</p>
+
+        <h3 id="tabs">Several documents</h3>
+        <p>Each document has a tab. <kbd>Ctrl</kbd>+<kbd>Page Up</kbd> and <kbd>Ctrl</kbd>+<kbd>Page Down</kbd> go to the previous and the next one, <kbd>Alt</kbd>+<kbd>1</kbd> to <kbd>Alt</kbd>+<kbd>9</kbd> to the first nine, and <span class="gui">Open Documents</span> in the header bar shows them all side by side. Drag a tab out of the window to give it a window of its own.</p>
+
+        <h3 id="save">Saving, and the versions of a document</h3>
+        <p>Press <kbd>Ctrl</kbd>+<kbd>S</kbd> to save. The first time, Desk Writer asks for a name and a folder. From then on it saves on its own as you work, so closing a document never asks whether to save it.</p>
+        <p>Desk Writer keeps versions: the document as it was when you opened it, and as it was each time you pressed <kbd>Ctrl</kbd>+<kbd>S</kbd>.</p>
+        <div class="task">
+          <strong>To go back to an earlier version:</strong>
+          <ol>
+            <li>Choose <span class="gui">Main Menu › Browse Versions</span>.</li>
+            <li>Pick a version. <span class="gui">Restore</span> makes it the document again; opening it as a copy lets you take parts of it.</li>
+          </ol>
+        </div>
+        <p>To rename a document, click its name in the header bar. <span class="gui">Save As</span> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>) saves it somewhere else, and <span class="gui">Duplicate</span> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd>) opens a copy. A new document that you have not saved yet keeps a recovery draft, so it is not lost if the app closes.</p>
+
+        <h3 id="protect">Protecting a document</h3>
+        <ul>
+          <li><span class="gui">Main Menu › Set Password</span> asks for the password each time the document opens, with a hint to help you remember it. Without the password, the document cannot be opened, by Desk Writer or by LibreOffice. <span class="gui">Change Password</span> changes or removes it.</li>
+          <li><span class="gui">Main Menu › Lock Document</span> keeps the document from changes until you unlock it from the banner at the top of the window.</li>
+        </ul>
+
+        <h3 id="info">Document information</h3>
+        <p>The <span class="gui">Info</span> tab of the Document page of the Inspector (<kbd>Alt</kbd>+<kbd>Enter</kbd>) has the title, author, keywords and comments of the document, and counts its words, characters, paragraphs and pages. The word count is also always at the bottom of the page: click it to choose what it counts, or select some text to count only the selection.</p>
+      </section>
+
+      <section class="chapter" id="pages" aria-labelledby="pages-title">
+        <div class="chapter-head">
+          <span class="chapter-num" aria-hidden="true">3</span>
+          <div>
+            <h2 id="pages-title">Pages and document parts</h2>
+            <p>Paper and margins, sections, headers and footers, notes, and the table of contents.</p>
+          </div>
+        </div>
+
+        <h3 id="setup">Paper, orientation and margins</h3>
+        <p>The <span class="gui">Document</span> tab of the Document page of the Inspector sets the paper, landscape or portrait, the four margins, and <span class="gui">Facing Pages</span>, which gives left and right pages mirrored margins and headers, as in a book. It also turns headers and footers on and off, sets hyphenation and ligatures for the whole document, and turns a word processing document into a page layout one (<span class="gui">Document Body</span>).</p>
+        <figure class="clip">
+          <video src="clips/document.mp4" poster="clips/document.webp" width="1280" height="720" muted loop playsinline controls preload="none" aria-describedby="document-cap"></video>
+          <figcaption id="document-cap">The Document tab: the page turned to landscape and back, then facing pages.</figcaption>
+        </figure>
+
+        <h3 id="breaks">Breaks</h3>
+        <p><span class="gui">Insert › Break</span> has a page break, a column break, a line break (also <kbd>Shift</kbd>+<kbd>Enter</kbd>), a section break and a layout break. To keep a paragraph from being split, or to keep it with the next one, use the pagination options of the <span class="gui">More</span> tab; they also control widows and orphans, the lone lines at the top or bottom of a page.</p>
+
+        <h3 id="sections">Sections</h3>
+        <p>A section is a part of the document with its own page settings: its columns, headers and footers, page numbers and page background. A chapter is often a section.</p>
+        <div class="task">
+          <strong>To start a new section:</strong>
+          <ol>
+            <li>Put the cursor where the section should begin.</li>
+            <li>Choose <span class="gui">Insert › Break › Section Break</span>.</li>
+            <li>In the <span class="gui">Section</span> tab of the Document page, set its columns, whether it starts on a right page, its page numbers (continued, or starting again), and whether its first page hides the header and footer.</li>
+          </ol>
+        </div>
+        <p>In the page thumbnails, a section's pages are grouped: drag them to move the whole section, or use the menu of a thumbnail to duplicate or delete it.</p>
+
+        <h3 id="headers">Headers, footers and page numbers</h3>
+        <p>Turn on <span class="gui">Headers</span> or <span class="gui">Footers</span> in the Document tab, then click in the header or footer on the page to type in it. A header has three fields, on the left, in the middle and on the right. <span class="gui">Insert › Field › Page Number</span>, <span class="gui">Page Count</span> and <span class="gui">Date and Time</span> put fields that update by themselves. <span class="gui">Insert › Auto Page Numbers</span> places the numbers for you.</p>
+
+        <h3 id="notes">Footnotes and endnotes</h3>
+        <p><span class="gui">Insert › Footnote</span> puts a mark at the cursor and a note at the bottom of the page. In the Document tab, under <span class="gui">Notes</span>, choose footnotes, endnotes at the end of the document or at the end of each section, the format of their marks (numbers, Roman numerals, letters or symbols), whether they restart on each page or section, and the space between them. Click a mark to go to its note, and the number of a note to go back.</p>
+
+        <h3 id="page-templates">Page templates and master objects</h3>
+        <p>In a page layout document, a page template is a page you reuse: its text and media placeholders, its background and its objects. <span class="gui">Add Page</span> in the header bar adds a page from a template, and the <span class="gui">Section</span> tab changes the template of a page or reapplies it. <span class="gui">Edit Page Templates</span> opens the templates for changes.</p>
+        <p>In any document, an object moved to the section layout, such as a logo or a watermark, shows on every page of the section behind the text. The <span class="gui">Section</span> tab also sets the page background: a colour, a gradient or a picture.</p>
+
+        <h3 id="toc">Table of contents</h3>
+        <p><span class="gui">Insert › Table of Contents</span> lists the headings of the document, of its section, or up to the next table of contents. In the Document page, <span class="gui">Styles to Include</span> chooses which paragraph styles it lists, and <span class="gui">Make Page Numbers Links</span> turns its entries into links. It updates as you write; <span class="gui">Update Now</span> updates it at once.</p>
+
+        <h3 id="links">Bookmarks and links</h3>
+        <p>A bookmark names a place in the document. Add one with <span class="gui">Insert › Bookmark</span>; the <span class="gui">Bookmarks</span> tab lists them. <span class="gui">Insert › Link</span> turns the selected text or object into a link to a web page, an email address, a phone number, another document, a bookmark or, in a page layout document, a page.</p>
+      </section>
+
+      <section class="chapter" id="review" aria-labelledby="review-title">
+        <div class="chapter-head">
+          <span class="chapter-num" aria-hidden="true">4</span>
+          <div>
+            <h2 id="review-title">Reviewing and revising</h2>
+            <p>Comments, highlights and tracked changes, to work on a document with others.</p>
+          </div>
+        </div>
+
+        <h3 id="comments">Comments</h3>
+        <div class="task">
+          <strong>To add a comment:</strong>
+          <ol>
+            <li>Select some text, an object or a table cell.</li>
+            <li>Press <span class="gui">Comment</span> in the header bar, or <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd>.</li>
+            <li>Type the comment.</li>
+          </ol>
+        </div>
+        <figure class="clip">
+          <video src="clips/comments.mp4" poster="clips/comments.webp" width="1280" height="720" muted loop playsinline controls preload="none" aria-describedby="comments-cap"></video>
+          <figcaption id="comments-cap">A comment on a selected word.</figcaption>
+        </figure>
+        <p>Comments show in the margin and on the <span class="gui">Comments</span> page of the sidebar, where they can be answered, so that a comment becomes a conversation. <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>K</kbd> goes to the next comment. A highlight (<span class="gui">Insert › Highlight</span>, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>H</kbd>) marks text without a comment; type in it to make it one.</p>
+
+        <h3 id="track">Tracking changes</h3>
+        <p>With change tracking on, what you type and delete is kept as a change, in the colour of its author, until someone accepts or rejects it. It works in the body text, in notes, headers, footers, text boxes and shapes.</p>
+        <div class="task">
+          <strong>To track changes:</strong>
+          <ol>
+            <li>Open the bar of comments and changes from the View menu, and turn on <span class="gui">Record Changes</span>.</li>
+            <li>Edit the document. Insertions are underlined and deletions struck through, with a bar in the margin.</li>
+            <li>To decide on the changes, select one and use the <span class="gui">Tracking Actions</span> menu to accept or reject it, or all of them. <span class="gui">Previous</span> and <span class="gui">Next</span> go through the comments and changes in the order of the pages.</li>
+          </ol>
+        </div>
+        <figure class="clip">
+          <video src="clips/track-changes.mp4" poster="clips/track-changes.webp" width="1280" height="720" muted loop playsinline controls preload="none" aria-describedby="track-changes-cap"></video>
+          <figcaption id="track-changes-cap">An insertion and a deletion recorded as changes.</figcaption>
+        </figure>
+
+        <h3 id="author">Your name and colour</h3>
+        <p>Your comments and changes carry the name set under <span class="gui">Author</span> in <span class="gui">Preferences › General</span>. <span class="gui">View › Author Color</span> picks the colour they show in, one per document, so that the changes of each person stand apart.</p>
+      </section>
+
+      <section class="chapter" id="text" aria-labelledby="text-title">
+        <div class="chapter-head">
+          <span class="chapter-num" aria-hidden="true">5</span>
+          <div>
+            <h2 id="text-title">Working with text</h2>
+            <p>Fonts and their look, typing aids, finding and replacing, and spelling.</p>
+          </div>
+        </div>
+
+        <h3 id="select">Selecting text</h3>
+        <p>Drag over text, or double-click a word and triple-click a paragraph. Hold <kbd>Shift</kbd> with the arrow keys to select from the keyboard, and <kbd>Ctrl</kbd> while you drag to add another piece of text to the selection, so that you can format words in different places at once.</p>
+
+        <h3 id="fonts">Fonts, size and style</h3>
+        <p>Select the text, then use the <span class="gui">Font</span> group of the <span class="gui">Style</span> tab: <span class="gui">Family</span> opens the font chooser, with your collections and a preview; <span class="gui">Typeface</span> picks the weight and width; <span class="gui">Size</span> sets the size in points; and the four buttons make the text <strong>bold</strong> (<kbd>Ctrl</kbd>+<kbd>B</kbd>), <em>italic</em> (<kbd>Ctrl</kbd>+<kbd>I</kbd>), underlined (<kbd>Ctrl</kbd>+<kbd>U</kbd>) or struck through.</p>
+        <figure class="clip">
+          <video src="clips/format-text.mp4" poster="clips/format-text.webp" width="1280" height="720" muted loop playsinline controls preload="none" aria-describedby="format-text-cap"></video>
+          <figcaption id="format-text-cap">Words made bold and italic, and a heading centred, from the Inspector.</figcaption>
+        </figure>
+
+        <h3 id="color">Colour and fills</h3>
+        <p><span class="gui">Fill</span> gives text a colour, a gradient that runs across the whole selection, an advanced gradient of several colours, or a picture. <span class="gui">Saved Fills</span> keeps the fills you use often. Under <span class="gui">Advanced Options</span> are a character background colour, the outline of the letters, the text shadow, and the baseline, character spacing, ligatures and capitalization.</p>
+        <p>Capitalization has <span class="gui">All Caps</span>, <span class="gui">Small Caps</span>, <span class="gui">Title Case</span> (which leaves short joining words in lower case) and <span class="gui">Start Case</span>. Unlike typing the text again, it can be turned off and leaves the letters as you typed them.</p>
+
+        <h3 id="drop-cap">Drop caps</h3>
+        <p>Turn on <span class="gui">Drop Cap</span> in the Style tab to set the first letters of a paragraph as tall as several lines. <span class="gui">Drop Cap Styles</span> has ready-made looks, and you can set the number of lines and letters, raise it above the first line, give it a background shape and a border, and let the text follow its shape.</p>
+
+        <h3 id="typing">Typing aids</h3>
+        <ul>
+          <li><strong>Smart quotes and dashes.</strong> Straight quotes become the curly quotes of your language as you type, and two hyphens become a dash. Preferences sets the quotes to use.</li>
+          <li><strong>Automatic fractions.</strong> With <span class="gui">Format Fractions Automatically</span> on, 1/2 becomes ½.</li>
+          <li><strong>Text replacement.</strong> A list in Preferences replaces what you type, such as (c) with ©.</li>
+          <li><strong>Special characters.</strong> <kbd>Ctrl</kbd>+<kbd>.</kbd> opens the emoji and symbol chooser of GNOME.</li>
+          <li><strong>Fields.</strong> <span class="gui">Insert › Field</span> adds the date and time, the page number and count, the file name, and merge fields.</li>
+          <li><strong>Equations.</strong> <span class="gui">Insert › Equation</span> (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>E</kbd>) takes LaTeX or MathML with a live preview; the equation sits in the line at the size and colour of the text.</li>
+        </ul>
+
+        <h3 id="find">Finding and replacing</h3>
+        <p>Press <kbd>Ctrl</kbd>+<kbd>F</kbd> to find text: the matches light up as you type, and <kbd>Ctrl</kbd>+<kbd>G</kbd> goes to the next one. <kbd>Ctrl</kbd>+<kbd>H</kbd> shows the replace field. <span class="gui">Advanced</span> matches whole words and case, and finds and replaces paragraph and character styles too. <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F</kbd> lists every match in the sidebar.</p>
+        <figure class="clip">
+          <video src="clips/find-replace.mp4" poster="clips/find-replace.webp" width="1280" height="720" muted loop playsinline controls preload="none" aria-describedby="find-replace-cap"></video>
+          <figcaption id="find-replace-cap">Every match of a word replaced at once.</figcaption>
+        </figure>
+
+        <h3 id="spelling">Spelling and grammar</h3>
+        <p>Misspelled words are underlined as you type, in the language of the text. Right-click one to choose a correction, learn the word or ignore it, or press <kbd>Ctrl</kbd>+<kbd>;</kbd> to go to the next one. <span class="gui">Spelling and Grammar</span> (<kbd>Ctrl</kbd>+<kbd>:</kbd>) checks the grammar too. The menu of a word also looks it up in the dictionary.</p>
+
+        <h3 id="hyphenation">Hyphenation</h3>
+        <p>Hyphenation is set for the whole document in the Document tab, and turned off for single paragraphs in the More tab. A word you never want broken can be marked from its menu.</p>
+      </section>
+
+      <section class="chapter" id="styles" aria-labelledby="styles-title">
+        <div class="chapter-head">
+          <span class="chapter-num" aria-hidden="true">6</span>
+          <div>
+            <h2 id="styles-title">Working with styles</h2>
+            <p>One change to a style changes every paragraph that has it.</p>
+          </div>
+        </div>
+        <p>A style is a named set of formatting. Paragraph styles give their look to whole paragraphs (a heading, the body text, a caption), character styles to words inside a paragraph (an emphasis, a name), and list styles to the labels and indents of lists. Using styles keeps a document consistent, builds its table of contents, and lets you change its whole look at once.</p>
+
+        <h3 id="apply-style">Applying a style</h3>
+        <p>Choose a style from <span class="gui">Paragraph Style</span> at the top of the Style tab, or show the styles in the sidebar with <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd> and click one. The keys <kbd>Ctrl</kbd>+<kbd>1</kbd> to <kbd>Ctrl</kbd>+<kbd>8</kbd> apply the styles you assign to them.</p>
+        <figure class="clip">
+          <video src="clips/styles.mp4" poster="clips/styles.webp" width="1280" height="720" muted loop playsinline controls preload="none" aria-describedby="styles-cap"></video>
+          <figcaption id="styles-cap">A new heading and its text, styled from the sidebar.</figcaption>
+        </figure>
+
+        <h3 id="change-style">Changing a style</h3>
+        <p>When you change the look of a paragraph that has a style, the style shows that it was changed. <span class="gui">Update Style</span> applies the change to the style, so that all its paragraphs follow; <span class="gui">Revert to Defined Style</span> takes the change back. The menu of a style in the sidebar renames it, deletes it, gives it a shortcut, or creates a new one from the selection. The buttons at the bottom of the sidebar show the character and list styles, and the styles in use.</p>
+
+        <h3 id="copy-style">Copying a look</h3>
+        <p>To give the look of some text to another, select it and press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>C</kbd> (paragraph) or <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>C</kbd> (character), then select the other text and press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>V</kbd>. <span class="gui">Import Styles</span>, in the menu of the styles, brings the styles of another document into this one.</p>
+
+        <h3 id="object-styles">Object, table and chart styles</h3>
+        <p>Shapes, text boxes, pictures, tables and charts have styles too, shown at the top of their tabs in the Inspector. Click one to apply it, and <span class="gui">Create Style</span> makes one from the selected object. For text boxes, <span class="gui">Set as Default Text Box Appearance</span> gives the new text boxes of the document the look of the selected one.</p>
+      </section>
+
+      <section class="chapter" id="paragraphs" aria-labelledby="paragraphs-title">
+        <div class="chapter-head">
+          <span class="chapter-num" aria-hidden="true">7</span>
+          <div>
+            <h2 id="paragraphs-title">Paragraphs, lists and columns</h2>
+            <p>Alignment, spacing, tabs and borders, lists of every kind, and columns.</p>
+          </div>
+        </div>
+
+        <h3 id="alignment">Alignment, spacing and indents</h3>
+        <p>The <span class="gui">Alignment</span> group of the Style tab aligns paragraphs to the left, centre or right, or justifies them; the button beside them sets the direction of the paragraph, right to left or left to right. <span class="gui">Spacing</span> sets the line spacing and the space before and after. The <span class="gui">Layout</span> tab has the indents, the tab stops, and the borders, rules and background of paragraphs. You can also drag the indents and tabs on the ruler.</p>
+
+        <h3 id="lists">Lists</h3>
+        <p>Start a line with a number and a full stop, a letter, or a hyphen, then type a space: Desk Writer turns it into a list. <kbd>Tab</kbd> and <kbd>Shift</kbd>+<kbd>Tab</kbd> at the start of an item move it a level in or out, and pressing <kbd>Enter</kbd> on an empty item ends the list.</p>
+        <figure class="clip">
+          <video src="clips/lists.mp4" poster="clips/lists.webp" width="1280" height="720" muted loop playsinline controls preload="none" aria-describedby="lists-cap"></video>
+          <figcaption id="lists-cap">A numbered list typed as text, with a second level.</figcaption>
+        </figure>
+        <p><span class="gui">Bullets &amp; Numbering</span> in the Style tab chooses the kind of list: text bullets, picture bullets, numbers or letters, or tiered numbers such as 1.1 and 1.2 for legal documents. In the Outline view, or by dragging the bullet of an item in the text, you move an item with its sub-items.</p>
+
+        <h3 id="columns">Columns</h3>
+        <p>The <span class="gui">Layout</span> tab sets the number of columns, their widths and the space between them, for the section or only for the selected paragraphs. Columns of selected paragraphs are balanced when text follows them. <span class="gui">Insert › Break › Column Break</span> moves the text after the cursor to the next column.</p>
+
+        <h3 id="text-boxes">Text boxes and linked text</h3>
+        <p><span class="gui">Text Box</span> in the header bar adds a box of text you can place anywhere. To make text run from one box to another, select a box and click the circle on its edge, then click the next box: the boxes of a thread show their order, and the text flows through them as it grows.</p>
+      </section>
+
+      <section class="chapter" id="objects" aria-labelledby="objects-title">
+        <div class="chapter-head">
+          <span class="chapter-num" aria-hidden="true">8</span>
+          <div>
+            <h2 id="objects-title">Images, shapes and other objects</h2>
+            <p>Pictures, shapes, drawings, sound, movies and 3D objects, and how text wraps around them.</p>
+          </div>
+        </div>
+        <p>Objects either float on the page, where you drag them and the text wraps around them, or sit in the line of the text and move with it. In the <span class="gui">Arrange</span> tab, <span class="gui">Inline with Text</span>, under <span class="gui">Text Wrap</span>, chooses the second.</p>
+
+        <h3 id="shapes">Shapes</h3>
+        <p><span class="gui">Shape</span> in the header bar opens the library of shapes, by category and with a search. Shapes you save go to <span class="gui">My Shapes</span>. From the same place, <span class="gui">Pen</span> draws your own shape point by point, <span class="gui">Drawing</span> draws freehand, and <span class="gui">Connection Line</span> joins two objects with a line that follows them.</p>
+        <figure class="clip">
+          <video src="clips/shape.mp4" poster="clips/shape.webp" width="1280" height="720" muted loop playsinline controls preload="none" aria-describedby="shape-cap"></video>
+          <figcaption id="shape-cap">A star from the library, dragged into the text, which wraps around it, and given another style.</figcaption>
+        </figure>
+        <p>Double-click a shape to type text in it. Its points can be edited with <span class="gui">Make Editable</span>, and several shapes combined with <span class="gui">Unite</span>, <span class="gui">Intersect</span>, <span class="gui">Subtract</span> and <span class="gui">Exclude</span>. The <span class="gui">Style</span> tab sets the fill (colour, gradient or picture), the stroke, including the artistic lines of Pages, the shadow, the reflection and the opacity.</p>
+
+        <h3 id="images">Pictures</h3>
+        <p><span class="gui">Media</span> in the header bar, or <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>P</kbd>, adds a picture, a movie or a sound. You can also drop a file on the page. Desk Writer takes PNG, JPEG, GIF, TIFF, HEIC, SVG (kept as vectors) and PDF.</p>
+        <ul>
+          <li><strong>Adjust.</strong> The <span class="gui">Image</span> tab has <span class="gui">Exposure</span>, <span class="gui">Saturation</span> and <span class="gui">Enhance</span>; <span class="gui">Adjust Image</span> adds levels with their histogram, contrast, temperature and sharpness.</li>
+          <li><strong>Mask.</strong> <span class="gui">Mask</span> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd>) crops a picture, to a rectangle or to any shape.</li>
+          <li><strong>Instant Alpha.</strong> Drag over a colour of the picture to make it transparent, such as the sky behind a building.</li>
+          <li><strong>Description.</strong> Type what the picture shows, for those who use a screen reader. It is kept when you save and export.</li>
+          <li><strong>Image gallery.</strong> <span class="gui">Insert › Image Gallery</span> holds several pictures in one place, with arrows to go through them and a caption for each.</li>
+        </ul>
+
+        <h3 id="media">Sound, movies and 3D objects</h3>
+        <p>Movies and sounds play in the document. The <span class="gui">Media</span> tab trims them with handles, chooses the poster frame, and repeats them; <span class="gui">Record Audio</span> records from your microphone. A 3D object (USDZ, glTF or OBJ) can be turned with the pointer and plays its animation.</p>
+
+        <h3 id="wrap">Text wrap</h3>
+        <p>In the <span class="gui">Arrange</span> tab, <span class="gui">Text Wrap</span> chooses how text flows around a floating object: <span class="gui">Automatic</span> puts it on both sides of a narrow object and above and below a wide one; you can also choose one side, both sides, above and below, or none, set the space around the object, and make the text follow its outline or its box.</p>
+
+        <h3 id="arrange">Arranging objects</h3>
+        <ul>
+          <li>Drag an object to move it, and its handles to resize it; hold <kbd>Shift</kbd> to keep its proportions. The arrow keys nudge it.</li>
+          <li>Guides show while you drag, to line objects up with the page and with each other. Drag from the ruler to add a guide of your own.</li>
+          <li>The <span class="gui">Arrange</span> tab sets the exact size and position, the rotation, and flips; it aligns and distributes several objects.</li>
+          <li>Bring an object forward or send it back with <kbd>Ctrl</kbd>+<kbd>]</kbd> and <kbd>Ctrl</kbd>+<kbd>[</kbd>; group objects with <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>G</kbd>, and lock one with <kbd>Ctrl</kbd>+<kbd>L</kbd> so that it is not moved by mistake.</li>
+          <li>Any object can have a title and a caption, set in its Style tab and edited on the page.</li>
+        </ul>
+      </section>
+
+      <section class="chapter" id="tables" aria-labelledby="tables-title">
+        <div class="chapter-head">
+          <span class="chapter-num" aria-hidden="true">9</span>
+          <div>
+            <h2 id="tables-title">Tables</h2>
+            <p>Tables of text and numbers, with formulas, sorting and conditional highlighting.</p>
+          </div>
+        </div>
+
+        <h3 id="add-table">Adding a table</h3>
+        <div class="task">
+          <strong>To add a table:</strong>
+          <ol>
+            <li>Press <span class="gui">Table</span> in the header bar.</li>
+            <li>Click one of the table styles. The table is added with its first cell ready for typing.</li>
+            <li>Type, and press <kbd>Tab</kbd> to go to the next cell. At the end of the last row, <kbd>Tab</kbd> adds a row.</li>
+          </ol>
+        </div>
+        <figure class="clip">
+          <video src="clips/table.mp4" poster="clips/table.webp" width="1280" height="720" muted loop playsinline controls preload="none" aria-describedby="table-cap"></video>
+          <figcaption id="table-cap">A table of a style, with a formula that multiplies two cells.</figcaption>
+        </figure>
+        <p>To make a new table from part of another, select its cells and drag them out onto the page; hold <kbd>Alt</kbd> while you drag them within a table to copy them.</p>
+
+        <h3 id="table-layout">Rows, columns and cells</h3>
+        <p>The <span class="gui">Table</span> tab sets the number of header rows, header columns and footer rows, repeats the header rows on each page, alternates the colour of rows, shows the table's title, and turns the table from right to left. <kbd>Alt</kbd> with an arrow key adds a row or column on that side. Merge selected cells, or split them, from the menu of the cells. <span class="gui">Lock</span> keeps a table from changes.</p>
+
+        <h3 id="cell-format">Cell formats</h3>
+        <p>The <span class="gui">Cell</span> tab sets the format of the numbers: number, currency, percentage, fraction, scientific, date and time, duration, or a custom format of your own, as well as the borders and fill of the cells. <span class="gui">Conditional Highlighting</span> colours cells by their value, such as negative numbers in red.</p>
+
+        <h3 id="formulas">Formulas</h3>
+        <p>A cell that starts with <kbd>=</kbd> holds a formula. Click other cells to add them to it, or type their names, such as <code>B2</code>. The function browser (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F3</kbd>) lists the functions by category with their help. Drag the handle of a cell to fill the cells beside it, and use <span class="gui">Sort</span> to order the rows by a column.</p>
+      </section>
+
+      <section class="chapter" id="charts" aria-labelledby="charts-title">
+        <div class="chapter-head">
+          <span class="chapter-num" aria-hidden="true">10</span>
+          <div>
+            <h2 id="charts-title">Charts</h2>
+            <p>Charts from your data, in two and three dimensions.</p>
+          </div>
+        </div>
+        <div class="task">
+          <strong>To add a chart:</strong>
+          <ol>
+            <li>Press <span class="gui">Chart</span> in the header bar and click a chart style.</li>
+            <li>Choose the kind of chart in <span class="gui">Chart Type</span>, in the Chart tab.</li>
+            <li>Press <span class="gui">Edit Data</span> to type the data of the chart in its own table.</li>
+          </ol>
+        </div>
+        <figure class="clip">
+          <video src="clips/chart.mp4" poster="clips/chart.webp" width="1280" height="720" muted loop playsinline controls preload="none" aria-describedby="chart-cap"></video>
+          <figcaption id="chart-cap">A chart added from the header bar, then given other chart styles.</figcaption>
+        </figure>
+        <p>Desk Writer draws column, bar, line, area, pie, donut, scatter, bubble and radar charts, stacked or not, in 2D and 3D, and interactive charts that step through their data with a slider. The tabs of the Inspector set the rest:</p>
+        <ul>
+          <li><span class="gui">Chart</span>: the style, title, legend, colours, the gap between bars, rounded corners, and for 3D charts the light, the angle and the bevel.</li>
+          <li><span class="gui">Axis</span>: the scale, the gridlines and tick marks, the number format with its prefix and suffix, and reference lines for the average, the median or a value.</li>
+          <li><span class="gui">Series</span>: the value labels, error bars and trendlines of each series.</li>
+        </ul>
+      </section>
+
+      <section class="chapter" id="merge" aria-labelledby="merge-title">
+        <div class="chapter-head">
+          <span class="chapter-num" aria-hidden="true">11</span>
+          <div>
+            <h2 id="merge-title">Mail merge</h2>
+            <p>One letter, envelope or label for each person of a list.</p>
+          </div>
+        </div>
+        <div class="task">
+          <strong>To merge a document with a list:</strong>
+          <ol>
+            <li>Put a field for each piece of data where it goes, with <span class="gui">Insert › Field › Mail Merge Field</span>: the name, the address, or any column of your list. Sender fields take your own details.</li>
+            <li>In the Document tab, under <span class="gui">Mail Merge</span>, choose the source: a spreadsheet, or a group of your GNOME contacts.</li>
+            <li>Turn on <span class="gui">Preview</span> to see the data of each record in the document, with arrows to step through them.</li>
+            <li>Press <span class="gui">Merge</span>. A new document holds one copy for each record, ready to print or export.</li>
+          </ol>
+        </div>
+        <p>The envelopes of <span class="gui">Stationery</span>, in the template chooser, come with the fields of the sender and the recipient in place.</p>
+      </section>
+
+      <section class="chapter" id="export" aria-labelledby="export-title">
+        <div class="chapter-head">
+          <span class="chapter-num" aria-hidden="true">12</span>
+          <div>
+            <h2 id="export-title">Printing and exporting</h2>
+            <p>Paper, PDF, Word and EPUB.</p>
+          </div>
+        </div>
+
+        <h3 id="print">Printing</h3>
+        <p>Choose <span class="gui">Main Menu › Print</span> (<kbd>Ctrl</kbd>+<kbd>P</kbd>). The print dialog of GNOME opens on the paper of the document, with a tab of its own that chooses whether to print the comments and the page backgrounds.</p>
+
+        <h3 id="export-formats">Exporting</h3>
+        <p>Open <span class="gui">Main Menu › Export To</span> and choose the format:</p>
+        <ul>
+          <li><strong>PDF</strong>, for a document that looks the same everywhere. Choose the image quality, whether to include the comments, and a password to open it. Links, bookmarks and the table of contents become links of the PDF, and the headings its outline.</li>
+          <li><strong>Word</strong>, for people who use Microsoft Word, with a password if you want one. Shapes and text boxes stay editable where Word has them.</li>
+          <li><strong>EPUB</strong>, for a book that e-readers flow to their screens, or with a fixed layout that keeps the pages. Set the title, author, cover and language.</li>
+        </ul>
+        <figure class="clip">
+          <video src="clips/export.mp4" poster="clips/export.webp" width="1280" height="720" muted loop playsinline controls preload="none" aria-describedby="export-cap"></video>
+          <figcaption id="export-cap">Export To › PDF from the main menu, with its options.</figcaption>
+        </figure>
+
+        <h3 id="reduce">Reducing the size of a document</h3>
+        <p>A document with many pictures and movies can grow large. <span class="gui">Main Menu › Reduce File Size</span> makes large pictures smaller, removes the parts of trimmed movies and sounds that do not play, and can encode movies again at 1080p or 720p.</p>
+
+        <h3 id="convert">Changing the kind of document</h3>
+        <p><span class="gui">Main Menu › Convert to Page Layout</span> turns a word processing document into a page layout one, with its text in text boxes; <span class="gui">Document Body</span>, in the Document tab, turns it back.</p>
+      </section>
+
+      <section class="chapter" id="templates" aria-labelledby="templates-title">
+        <div class="chapter-head">
+          <span class="chapter-num" aria-hidden="true">13</span>
+          <div>
+            <h2 id="templates-title">Templates of your own</h2>
+            <p>Start your documents from your own designs.</p>
+          </div>
+        </div>
+        <div class="task">
+          <strong>To make a template:</strong>
+          <ol>
+            <li>Make a document with the styles, the pages and the objects you want every new document to have.</li>
+            <li>To mark where people type or drop their own pictures, select a text box, a shape or a picture and turn on <span class="gui">Placeholder</span> in its tab. A click on a text placeholder selects all its text, so that typing replaces it.</li>
+            <li>Choose <span class="gui">Main Menu › Save as Template</span>. Add it to <span class="gui">My Templates</span>, where the template chooser shows it, or save it as an <code>.ott</code> file to share.</li>
+          </ol>
+        </div>
+        <p>In the template chooser, the menu of a template of yours renames or deletes it. In Preferences, <span class="gui">For New Documents</span> can start every new document from it.</p>
+      </section>
+
+      <section class="chapter" id="languages" aria-labelledby="languages-title">
+        <div class="chapter-head">
+          <span class="chapter-num" aria-hidden="true">14</span>
+          <div>
+            <h2 id="languages-title">Languages and accessibility</h2>
+            <p>Writing in any language, and using Desk Writer with a screen reader or the keyboard alone.</p>
+          </div>
+        </div>
+
+        <h3 id="region">Language and region</h3>
+        <p><span class="gui">Main Menu › Language and Region</span> sets the language and region of the document, which decide how dates, times, numbers and amounts are written, with a preview. The <span class="gui">Language</span> of the text, in the Style tab, sets the dictionary that checks it. The interface of Desk Writer is translated into 40 languages, and follows the language of your desktop.</p>
+
+        <h3 id="rtl">Right to left</h3>
+        <p>For Arabic, Hebrew, Persian and other languages written from right to left, select the paragraphs and press <span class="gui">Right to Left</span> beside the alignments. Lists take their labels on the right, and the arrow keys go the way the text reads. A table whose first column is on the right is set with <span class="gui">Right to Left</span> in its Table tab. In these languages the window itself is mirrored.</p>
+
+        <h3 id="cjk">Vertical text, phonetic guides and emphasis marks</h3>
+        <p>For Chinese, Japanese and Korean written in columns, turn on <span class="gui">Vertical Text</span> in the Document tab: lines run from top to bottom and from the right of the page to the left. To show how a word reads above it, select it and choose <span class="gui">Phonetic Guide Text</span> from the command search. <span class="gui">Emphasis Marks</span>, in the Style tab, puts a dot, a sesame or a circle by each character.</p>
+
+        <h3 id="a11y">Screen reader and keyboard</h3>
+        <p>Desk Writer works with Orca, the screen reader of GNOME. Orca reads the text, the cells of tables and the selected objects with their descriptions, and says comments and tracked changes with their authors as the cursor comes into them. Every control of the window has a name.</p>
+        <p>Every command can be reached from the keyboard: <kbd>F10</kbd> opens the Main Menu, <kbd>Ctrl</kbd>+<kbd>/</kbd> searches the commands, <kbd>Shift</kbd>+<kbd>F10</kbd> opens the menu of the text or object, and <kbd>Ctrl</kbd>+<kbd>?</kbd> lists the shortcuts.</p>
+      </section>
+
+      <section class="chapter" id="shortcuts" aria-labelledby="shortcuts-title">
+        <div class="chapter-head">
+          <span class="chapter-num" aria-hidden="true">A</span>
+          <div>
+            <h2 id="shortcuts-title">Keyboard shortcuts</h2>
+            <p>The keys of the most common tasks. Desk Writer follows the shortcuts of GNOME where they differ from those of iWork.</p>
+          </div>
+        </div>
+        <table class="keys">
+          <tr><th><kbd>Ctrl</kbd>+<kbd>N</kbd></th><td>New document</td></tr>
+          <tr><th><kbd>Ctrl</kbd>+<kbd>O</kbd></th><td>Open a document</td></tr>
+          <tr><th><kbd>Ctrl</kbd>+<kbd>S</kbd></th><td>Save, and keep a version</td></tr>
+          <tr><th><kbd>Ctrl</kbd>+<kbd>P</kbd></th><td>Print</td></tr>
+          <tr><th><kbd>Ctrl</kbd>+<kbd>W</kbd></th><td>Close the document</td></tr>
+          <tr><th><kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd></th><td>Undo and redo, with the name of the change</td></tr>
+          <tr><th><kbd>Ctrl</kbd>+<kbd>B</kbd> <kbd>I</kbd> <kbd>U</kbd></th><td>Bold, italic, underline</td></tr>
+          <tr><th><kbd>Ctrl</kbd>+<kbd>1</kbd> … <kbd>8</kbd></th><td>Apply the style of the key</td></tr>
+          <tr><th><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>C</kbd> / <kbd>V</kbd></th><td>Copy and paste a paragraph style</td></tr>
+          <tr><th><kbd>Ctrl</kbd>+<kbd>F</kbd> / <kbd>Ctrl</kbd>+<kbd>H</kbd></th><td>Find, and replace</td></tr>
+          <tr><th><kbd>Ctrl</kbd>+<kbd>G</kbd></th><td>Find next</td></tr>
+          <tr><th><kbd>Ctrl</kbd>+<kbd>;</kbd></th><td>Next misspelled word</td></tr>
+          <tr><th><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd></th><td>Add a comment</td></tr>
+          <tr><th><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>H</kbd></th><td>Highlight</td></tr>
+          <tr><th><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>P</kbd></th><td>Choose an image, movie or sound</td></tr>
+          <tr><th><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>E</kbd></th><td>Insert an equation</td></tr>
+          <tr><th><kbd>Ctrl</kbd>+<kbd>.</kbd></th><td>Emoji and special characters</td></tr>
+          <tr><th><kbd>Shift</kbd>+<kbd>Enter</kbd></th><td>Line break</td></tr>
+          <tr><th><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>I</kbd></th><td>Show or hide the Inspector</td></tr>
+          <tr><th><kbd>F9</kbd></th><td>Show or hide the sidebar</td></tr>
+          <tr><th><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd></th><td>Show the styles in the sidebar</td></tr>
+          <tr><th><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd></th><td>Screen View</td></tr>
+          <tr><th><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd></th><td>Show invisibles</td></tr>
+          <tr><th><kbd>F11</kbd></th><td>Full screen</td></tr>
+          <tr><th><kbd>Ctrl</kbd>+<kbd>/</kbd></th><td>Search the commands</td></tr>
+          <tr><th><kbd>Ctrl</kbd>+<kbd>?</kbd></th><td>All the keyboard shortcuts</td></tr>
+          <tr><th><kbd>F1</kbd></th><td>Help</td></tr>
+        </table>
+      </section>
+
+      <nav class="chapter-nav" aria-label="More">
+        <a class="pill" href="../../">Back to the Desk website</a>
+        <a class="pill suggested" href="../../#install">Install Desk Writer</a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <p>The clips were recorded from Desk Writer running on GNOME, by <a href="https://github.com/brahm/desk/tree/main/ci/manual">the scripts in the repository</a>.</p>
+    <p>Desk is an independent project, not affiliated with Apple. iWork, Pages, Numbers and Keynote are trademarks of Apple Inc. GNOME is a trademark of the GNOME Foundation.</p>
+  </footer>
+  <script src="../../manual.js"></script>
+</body>
+</html>

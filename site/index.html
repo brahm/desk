@@ -39,6 +39,7 @@
       <a class="brand" href="#"><img src="img/desk.svg" alt="" width="24" height="24"> Desk</a>
       <nav aria-label="Sections">
         <a href="#apps">Apps</a>
+        <a href="manual/writer/">Manual</a>
         <a href="#about">Why Desk</a>
         <a href="#built">Architecture</a>
         <a href="#roadmap">Roadmap</a>
@@ -67,6 +68,7 @@
       <p class="developer">by Wagner Brahm, with Claude</p>
       <div class="actions">
         <a class="pill suggested" href="#install">Install</a>
+        <a class="pill" href="manual/writer/">Writer manual</a>
         <a class="pill" href="https://github.com/brahm/desk">Source code</a>
       </div>
       <ul class="badges" aria-label="Highlights">
@@ -85,10 +87,10 @@
             <img src="img/br.com.brahm.Desk.Writer.svg" alt="" width="64" height="64">
             <div class="row-text">
               <h3>Desk Writer</h3>
-              <p>Word processing and page layout in one app, from a school paper to the bakery's flyer: styles, sections and columns, footnotes, tables of contents, and pictures and shapes that the text flows around.</p>
+              <p>Word processing and page layout in one app, from a school paper to the bakery's flyer: styles, sections and columns, footnotes, tables of contents, and pictures and shapes that the text flows around. <a href="manual/writer/">Read the manual</a>.</p>
             </div>
           </div>
-          <figure><img src="img/interface/writer-m-plus.png" alt="Desk Writer window: page thumbnails in the sidebar, a report with a picture and a table, document tabs, and the Format pane open on the text style" width="1280" height="720" loading="lazy"></figure>
+          <figure><img src="manual/writer/clips/shape.webp" alt="Desk Writer window: a newsletter with a star shape that the text wraps around, and the Inspector open on the style of the shape" width="1280" height="720" loading="lazy"></figure>
         </li>
         <li>
           <div class="app-row">
@@ -111,7 +113,7 @@
           <figure><img src="img/interface/slides-m-plus.png" alt="Desk Slides window: the slide navigator in the sidebar, a slide with a picture selected, presenter notes below and the Play button in the header bar" width="1280" height="720" loading="lazy"></figure>
         </li>
       </ul>
-      <p class="section-note">These are mockups of the window the three apps will share, drawn with the real GTK 4 and Libadwaita widgets at 1280 × 720, the smallest screen Desk is made for.</p>
+      <p class="section-note">Desk Writer is shown as it runs today. Desk Tables and Desk Slides are mockups of the same window, drawn with the real GTK 4 and Libadwaita widgets at 1280 × 720, the smallest screen Desk is made for.</p>
     </section>
 
     <section class="description" id="about" aria-labelledby="about-title">
@@ -168,7 +170,7 @@
     <section id="status" aria-labelledby="status-title">
       <h2 id="status-title">Where Desk is today</h2>
       <div class="card">
-        <p class="card-intro">Desk Writer came first, because the text engine is the hardest part and the other two apps depend on it. It already has its text engine, styles and document structure, spelling and grammar, pictures, shapes and media, tables and charts, and it opens Pages '09 documents with the layout of Pages. It is in beta, in the old window. Desk Tables and Desk Slides have their window and engines for tables, formulas, charts and animation, which the apps do not use yet.</p>
+        <p class="card-intro">Desk Writer came first, because the text engine is the hardest part and the other two apps depend on it. Its six phases ended on 3 December 2026: it has the window that the three apps share, styles and document structure, comments and tracked changes, page templates and mail merge, pictures, shapes, media and 3D objects, tables and charts, right-to-left and vertical text, and it opens ODT, Word and Pages documents and exports PDF, Word and EPUB. It is in beta, and the <a href="manual/writer/">manual</a> shows it feature by feature. Desk Tables and Desk Slides have their window and engines for tables, formulas, charts and animation, which the apps do not use yet.</p>
         <p class="card-note">In November 2026 I set new goals for the project: Desk now measures itself against the features of the current Pages, Numbers and Keynote, keeping what iWork '09 did and the newer versions lost, and leaving out what needs AI, an online service or a payment. Desk is built by me together with Claude, Anthropic's AI, with the rigor expected of any team: every feature is a row in an inventory, every change goes through review and a CI, and the output is compared with documents made by iWork itself. The <a href="painel/" hreflang="pt-BR">progress dashboard</a> (in Portuguese) shows each feature, phase and forecast, updated with every change.</p>
       </div>
     </section>
@@ -182,20 +184,20 @@
             <h3>Desk Writer, first round <span class="tag done">beta</span></h3>
             <p>Text engine, styles, document structure, writing tools, objects, tables and charts, and opening Pages '09 documents.</p>
           </li>
-          <li class="current">
-            <h3>New goals <span class="tag current">now</span></h3>
+          <li class="done">
+            <h3>New goals <span class="tag done">done</span></h3>
             <p>The goals, decisions, feature inventory, chosen window and roadmap that guide everything below.</p>
           </li>
-          <li>
-            <h3>Common base</h3>
+          <li class="done">
+            <h3>Common base <span class="tag done">done</span></h3>
             <p>The shared window in the three apps, documents in tabs, automatic saving with versions, and the reference documents remade on the current iWork.</p>
           </li>
-          <li>
-            <h3>Desk Writer</h3>
-            <p>The behaviour of the current Pages, comments and change tracking, page templates and mail merge, new objects and charts, Word and Pages files, printing and export.</p>
+          <li class="done">
+            <h3>Desk Writer <span class="tag done">beta</span></h3>
+            <p>The behaviour of the current Pages, comments and change tracking, page templates and mail merge, new objects and charts, Word and Pages files, printing and export, other languages and the screen reader.</p>
           </li>
-          <li>
-            <h3>Desk Tables</h3>
+          <li class="current">
+            <h3>Desk Tables <span class="tag current">next</span></h3>
             <p>Its own files, cells and formulas, sorting, filters, categories and pivot tables, charts, and Excel and Numbers files.</p>
           </li>
           <li>
@@ -261,6 +263,13 @@ flatpak install desk br.com.brahm.Desk.Writer//beta</code></pre>
           </a>
         </li>
         <li>
+          <a class="row link-row" href="manual/writer/">
+            <span class="row-icon"><svg aria-hidden="true"><use href="#i-doc"/></svg></span>
+            <span class="row-text"><strong>Read the manual</strong><span>Every feature of Desk Writer, with clips recorded from the app.</span></span>
+            <svg class="chevron" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </a>
+        </li>
+        <li>
           <a class="row link-row" href="painel/" hreflang="pt-BR">
             <span class="row-icon"><svg aria-hidden="true"><use href="#i-chart"/></svg></span>
             <span class="row-text"><strong>Follow the progress</strong><span>The dashboard shows every feature, phase, open item and the forecast, updated with each change. It is in Portuguese.</span></span>
@@ -295,7 +304,7 @@ flatpak install desk br.com.brahm.Desk.Writer//beta</code></pre>
         </li>
         <li class="row">
           <span class="row-icon"><svg aria-hidden="true"><use href="#i-doc"/></svg></span>
-          <span class="row-text"><strong>Formats</strong><span>OpenDocument (ODF); opens Pages '09 today, with the other iWork and Microsoft Office files on the roadmap</span></span>
+          <span class="row-text"><strong>Formats</strong><span>OpenDocument (ODF); Desk Writer opens Word and Pages documents, old and new, and exports PDF, Word and EPUB</span></span>
         </li>
         <li class="row">
           <span class="row-icon"><svg aria-hidden="true"><use href="#i-person"/></svg></span>

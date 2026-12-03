@@ -7,6 +7,7 @@
 
 <p align="center">
   <a href="https://brahm.github.io/desk/">Website</a> ·
+  <a href="https://brahm.github.io/desk/manual/writer/">Writer manual</a> ·
   <a href="https://brahm.github.io/desk/painel/">Progress dashboard</a> ·
   <a href="https://github.com/brahm/desk/issues">Report a bug or ask for a feature</a>
 </p>
@@ -124,13 +125,18 @@ Desk Writer came first, because the text engine is the hardest part and
 the other two apps depend on it. It has its text engine, document
 structure, writing tools, objects, tables and charts
 (<!-- parity -->274 of the 343 rows of its parity matrix have tests, 88 of them against what Pages itself laid out, all of them alike<!-- /parity -->):
-it opens ODT, Pages '09 and Word documents and saves ODT, edits and formats text
-with styles and a screen reader, checks spelling and grammar, lays out
-sections, headers, footers, notes and tables of contents as Pages does,
-places pictures, shapes, text boxes and media with text wrap, prints, and
-exports PDF, Word and EPUB. It is in beta, still in the
-old window. Desk Tables and Desk Slides have their window and engines for
-tables, formulas, charts and animation that the apps do not use yet.
+it opens ODT, Pages '09 and Word documents and saves ODT, edits and
+formats text with styles and a screen reader, checks spelling and
+grammar, lays out sections, headers, footers, notes and tables of
+contents as Pages does, places pictures, shapes, text boxes and media
+with text wrap, prints, and exports PDF, Word and EPUB, in the new
+window with its Inspector, writes from right to left and vertically, and
+is translated into 39 languages besides English. Its six phases are done
+and it is in beta (0.8.0); the [manual of Desk
+Writer](https://brahm.github.io/desk/manual/writer/) shows each feature
+with clips of the app running. Desk Tables and Desk Slides have their
+window and engines for tables, formulas, charts and animation that the
+apps do not use yet.
 
 Desk is built by Wagner Brahm working with Claude, Anthropic's AI, with
 the engineering rigor expected of any team: every change goes through
@@ -328,7 +334,8 @@ will support, and when.
 ## Website
 
 The website at <https://brahm.github.io/desk/> lives in [site](site),
-and shares GitHub Pages with the Flatpak repository; see
+with the [manual of Desk Writer](https://brahm.github.io/desk/manual/writer/),
+whose clips [ci/manual](ci/manual) records from the running app, and shares GitHub Pages with the Flatpak repository; see
 [site/README.md](site/README.md).
 
 ## License
