@@ -368,7 +368,10 @@ fn w141_an_interactive_chart_survives_odt_and_others_read_all_its_data_sets() {
 
 #[test]
 fn w139_a_table_from_right_to_left_survives_odt_and_word() {
-    let document = document_with(|t| t.options.right_to_left = true);
+    let document = document_with(|t| {
+        t.options.right_to_left = true;
+        t.cell_mut(0, 1).style.h_align = desk_table::HAlign::Left;
+    });
     // Other programs read the direction from the style of the table.
     let mut plain = odf::read_odt(&write_odt(&document).unwrap()).unwrap();
     for o in objects(&mut plain) {
@@ -390,6 +393,16 @@ fn w139_a_table_from_right_to_left_survives_odt_and_word() {
     )
     .unwrap();
     assert!(body.contains("<w:tblPr><w:bidiVisual/>"), "{body}");
+    // Its cells read from right to left too, so that their text starts on
+    // the right, as Word showed on the Mac; a cell on the left of Desk is
+    // at the end of Word's paragraph from right to left (step 12).
+    let cells = &body[body.find("<w:tbl>").unwrap()..];
+    assert!(!cells.contains("<w:p><w:pPr><w:spacing"), "{cells}");
+    assert!(cells.contains("<w:pPr><w:bidi/>"), "{cells}");
+    assert!(
+        cells.contains(r#"<w:spacing w:before="0" w:after="0"/><w:jc w:val="right"/>"#),
+        "{cells}"
+    );
     let after = desk_filters::read_docx(&bytes).unwrap();
     assert!(table_of(&after).options.right_to_left);
 }

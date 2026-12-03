@@ -1483,12 +1483,21 @@ fn table(exporter: &mut Exporter, id: NodeId) -> Option<w::Table> {
                 color: text.color.map(|c| w::Rgb(c.r, c.g, c.b)),
                 ..w::RunProps::default()
             };
-            let alignment = match style.h_align {
-                desk_table::HAlign::Auto => None,
-                desk_table::HAlign::Left => Some(w::Justification::Left),
-                desk_table::HAlign::Center => Some(w::Justification::Center),
-                desk_table::HAlign::Right => Some(w::Justification::Right),
-                desk_table::HAlign::Justify => Some(w::Justification::Both),
+            // From right to left, the cells read from right to left: Word
+            // reads left and right as the start and the end of such a
+            // paragraph, and Desk's left and right are the sides of the
+            // cell (W139).
+            let rtl = t.options.right_to_left;
+            let alignment = match (style.h_align, rtl) {
+                (desk_table::HAlign::Auto, _) => None,
+                (desk_table::HAlign::Left, false) | (desk_table::HAlign::Right, true) => {
+                    Some(w::Justification::Left)
+                }
+                (desk_table::HAlign::Center, _) => Some(w::Justification::Center),
+                (desk_table::HAlign::Right, false) | (desk_table::HAlign::Left, true) => {
+                    Some(w::Justification::Right)
+                }
+                (desk_table::HAlign::Justify, _) => Some(w::Justification::Both),
             };
             let mut content: Vec<w::Block> = shown
                 .text
@@ -1497,6 +1506,7 @@ fn table(exporter: &mut Exporter, id: NodeId) -> Option<w::Table> {
                     w::Block::Paragraph(w::Paragraph {
                         props: w::ParaProps {
                             alignment,
+                            bidi: rtl.then_some(true),
                             space_before: Some(0),
                             space_after: Some(0),
                             ..w::ParaProps::default()
