@@ -2777,7 +2777,7 @@ msgstr "Tutaj vortoj"
 
 #: crates/desk-ui/src/find.rs:228
 msgid "Insert _Tab"
-msgstr "Enmeti _taboon"
+msgstr "Enmeti _tabon"
 
 #: crates/desk-ui/src/find.rs:233
 msgid "Insert _Line Break"
