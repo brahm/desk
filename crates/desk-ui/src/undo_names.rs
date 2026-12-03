@@ -4,7 +4,7 @@
 //! The names of the changes that Undo and Redo take back and bring back,
 //! as Pages shows them in its menus: "Undo Typing", "Redo Paste" (DOC-12).
 
-use crate::i18n::{n_, tr};
+use crate::i18n::{n_, tr, trc};
 
 /// The changes with a name to show, marked for translation. A change
 /// whose name is not here shows as plain Undo or Redo, so that a name is
@@ -22,6 +22,10 @@ const NAMES: &[&str] = &[
     n_("Change Language and Region"),
     n_("Character Style"),
     n_("Columns"),
+    // The number of columns of a table, which some languages name
+    // otherwise than the columns of a page: extracted where the Table
+    // pane names its field.
+    "table\u{4}Columns",
     n_("Convert Quotes"),
     n_("Create New Thread"),
     n_("Chart Font"),
@@ -283,8 +287,17 @@ const NAMES: &[&str] = &[
 fn shown(name: &str) -> Option<String> {
     NAMES
         .iter()
-        .find(|known| **known == name || tr(known) == name)
-        .map(|known| tr(known))
+        .find(|known| **known == name || translated(known) == name)
+        .map(|known| translated(known))
+}
+
+/// A name in the language of the interface, with its context, if it has
+/// one, before a U+0004 as in the catalogs.
+fn translated(name: &str) -> String {
+    match name.split_once('\u{4}') {
+        Some((context, message)) => trc(context, message),
+        None => tr(name),
+    }
 }
 
 /// A label of the form `format`, with the name of a change in place of
@@ -346,6 +359,8 @@ mod tests {
         // A change without a name to show, or none at all.
         assert_eq!(undo_label(Some("Nudge 7")), "_Undo");
         assert_eq!(redo_label(None), "_Redo");
+        // A name with a context shows without it.
+        assert_eq!(undo_label(Some("table\u{4}Columns")), "_Undo Columns");
     }
 
     #[test]
