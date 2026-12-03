@@ -810,6 +810,31 @@ mod tests {
     }
 
     #[test]
+    fn gnm_09_catalan_is_built_in() {
+        let catalog = choose(&["ca_ES.UTF-8", "ca_ES", "ca", "C"]).expect("ca");
+        assert_eq!(catalog.language, "ca");
+        assert_eq!(lookup(Some(catalog), "_Save").unwrap()[0], "De_sa");
+        assert_eq!(
+            lookup(Some(catalog), "_Undo {action}").unwrap()[0],
+            "_Desfés: {action}"
+        );
+        // A full stop between thousands.
+        assert_eq!(
+            lookup(Some(catalog), "thousands separator\u{4},").unwrap()[0],
+            "."
+        );
+        // Two forms: 1 paraula, 0 and 2 paraules.
+        let words = lookup(Some(catalog), "{n} word").unwrap();
+        for (n, word) in [(1, "paraula"), (0, "paraules"), (2, "paraules")] {
+            assert_eq!(
+                words[catalog.plural.form(n)],
+                format!("{{n}} {word}"),
+                "{n}"
+            );
+        }
+    }
+
+    #[test]
     fn gnm_09_persian_is_built_in() {
         let catalog = choose(&["fa_IR.UTF-8", "fa_IR", "fa", "C"]).expect("fa");
         assert_eq!(catalog.language, "fa");
