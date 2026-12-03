@@ -2117,7 +2117,7 @@ msgstr "Izbranih celic: %d"
 
 #: crates/desk-ui/src/editing/tables.rs:697
 msgid "%r rows, %c columns"
-msgstr "%r vrstic, %c stolpcev"
+msgstr "Vrstic: %r, stolpcev: %c"
 
 #: crates/desk-ui/src/editing/tables.rs:705
 #, c-format
@@ -3395,7 +3395,7 @@ msgstr "Zaznamki"
 #: crates/desk-ui/src/formatting.rs:517
 #: crates/desk-ui/src/tables/inspector.rs:269
 msgid "Info"
-msgstr "Podatki"
+msgstr "Informacije"
 
 #: crates/desk-ui/src/formatting.rs:902 crates/desk-ui/src/writing_tools.rs:121
 msgid "Statistics"
@@ -5132,7 +5132,7 @@ msgstr "Ni ga mogoče premakniti, mu spremeniti velikosti ali ga izbrisati"
 
 #: crates/desk-ui/src/objects_pane.rs:286 crates/desk-ui/src/undo_names.rs:209
 msgid "Inset"
-msgstr "Vdelano"
+msgstr "Notranji odmik"
 
 #: crates/desk-ui/src/objects_pane.rs:288
 msgid "Inline with Text"
@@ -7645,7 +7645,7 @@ msgstr "List"
 
 #: crates/desk-ui/src/tables/canvas.rs:537
 msgid "{name}, {rows} rows by {columns} columns"
-msgstr "{name}, {rows} vrstic in {columns} stolpcev"
+msgstr "{name}, vrstic: {rows}, stolpcev: {columns}"
 
 #: crates/desk-ui/src/tables/header.rs:38
 #: crates/desk-ui/src/tables/header.rs:40
@@ -8103,19 +8103,19 @@ msgstr "Preimenuj list"
 
 #: crates/desk-ui/src/tables/window.rs:825 crates/desk-ui/src/undo_names.rs:163
 msgid "Add Row Above"
-msgstr "Dodaj vrstico zgoraj"
+msgstr "Dodaj vrstico nad"
 
 #: crates/desk-ui/src/tables/window.rs:826 crates/desk-ui/src/undo_names.rs:164
 msgid "Add Row Below"
-msgstr "Dodaj vrstico spodaj"
+msgstr "Dodaj vrstico pod"
 
 #: crates/desk-ui/src/tables/window.rs:827 crates/desk-ui/src/undo_names.rs:165
 msgid "Add Column Before"
-msgstr "Dodaj stolpec prej"
+msgstr "Dodaj stolpec pred"
 
 #: crates/desk-ui/src/tables/window.rs:828 crates/desk-ui/src/undo_names.rs:166
 msgid "Add Column After"
-msgstr "Dodaj stolpec potem"
+msgstr "Dodaj stolpec za"
 
 #: crates/desk-ui/src/tables/window.rs:868 crates/desk-ui/src/undo_names.rs:112
 msgid "Insert Table"
@@ -8774,12 +8774,12 @@ msgstr "Posodobi slog"
 #. as German nouns do.
 #: crates/desk-ui/src/undo_names.rs:323
 msgid "_Undo {action}"
-msgstr "_Razveljavi {action}"
+msgstr "_Razveljavi: {action}"
 
 #. Translators: as for "_Undo {action}".
 #: crates/desk-ui/src/undo_names.rs:332
 msgid "_Redo {action}"
-msgstr "_Uveljavi {action}"
+msgstr "_Uveljavi: {action}"
 
 #: crates/desk-ui/src/warnings.rs:40
 msgid "_Replace…"

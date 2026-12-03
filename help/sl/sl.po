@@ -511,7 +511,8 @@ msgstr ""
 #: help/C/pages-setup.page:34
 msgid ""
 "The <gui>Info</gui> tab counts the words, characters, paragraphs and pages."
-msgstr "Zavihek <gui>Podatki</gui> šteje besede, znake, odstavke in strani."
+msgstr ""
+"Zavihek <gui>Informacije</gui> šteje besede, znake, odstavke in strani."
 
 #. (itstool) path: info/desc
 #: help/C/review.page:14

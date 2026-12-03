@@ -987,7 +987,7 @@ mod tests {
         assert_eq!(lookup(Some(catalog), "_Save").unwrap()[0], "_Shrani");
         assert_eq!(
             lookup(Some(catalog), "_Undo {action}").unwrap()[0],
-            "_Razveljavi {action}"
+            "_Razveljavi: {action}"
         );
         // A dot between thousands.
         assert_eq!(
