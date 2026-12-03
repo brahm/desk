@@ -981,6 +981,42 @@ mod tests {
     }
 
     #[test]
+    fn gnm_09_slovenian_is_built_in() {
+        let catalog = choose(&["sl_SI.UTF-8", "sl_SI", "sl", "C"]).expect("sl");
+        assert_eq!(catalog.language, "sl");
+        assert_eq!(lookup(Some(catalog), "_Save").unwrap()[0], "_Shrani");
+        assert_eq!(
+            lookup(Some(catalog), "_Undo {action}").unwrap()[0],
+            "_Razveljavi {action}"
+        );
+        // A dot between thousands.
+        assert_eq!(
+            lookup(Some(catalog), "thousands separator\u{4},").unwrap()[0],
+            "."
+        );
+        // Four forms, by the last two digits: 1 and 101 beseda, 2 besedi,
+        // 3 and 4 besede, the rest besed.
+        let words = lookup(Some(catalog), "{n} word").unwrap();
+        for (n, text) in [
+            (1, "{n} beseda"),
+            (101, "{n} beseda"),
+            (2, "{n} besedi"),
+            (102, "{n} besedi"),
+            (3, "{n} besede"),
+            (4, "{n} besede"),
+            (0, "{n} besed"),
+            (5, "{n} besed"),
+            (11, "{n} besed"),
+            (21, "{n} besed"),
+        ] {
+            assert_eq!(words[catalog.plural.form(n)], text, "{n}");
+        }
+        // Pages and the sheets of Tables have words of their own.
+        assert_eq!(lookup(Some(catalog), "Page").unwrap()[0], "Stran");
+        assert_eq!(lookup(Some(catalog), "Sheet").unwrap()[0], "List");
+    }
+
+    #[test]
     fn gnm_09_occitan_is_built_in() {
         let catalog = choose(&["oc_FR.UTF-8", "oc_FR", "oc", "C"]).expect("oc");
         assert_eq!(catalog.language, "oc");

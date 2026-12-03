@@ -40,6 +40,7 @@
   <summary xml:lang="ro">Scrieți și formatați documente</summary>
   <summary xml:lang="ru">Пишите и верстайте документы</summary>
   <summary xml:lang="sk">Písanie a rozloženie dokumentov</summary>
+  <summary xml:lang="sl">Pišite in oblikujte dokumente</summary>
   <summary xml:lang="sr">Писање и распоређивање докумената</summary>
   <summary xml:lang="sr-Latn">Pisanje i raspoređivanje dokumenata</summary>
   <summary xml:lang="sv">Skriv och formge dokument</summary>
@@ -269,6 +270,13 @@
       jednoduchých, sústredených aplikácií navrhnutých tak, aby fungovali
       spolu navzájom aj s GNOME. Spája spracovanie textu a rozloženie strán
       v jednej aplikácii, ukladá text OpenDocument a otvára dokumenty
+      Pages ’09.
+    </p>
+    <p xml:lang="sl">
+      Desk Writer je urejevalnik besedil Deska, zbirke preprostih in
+      osredotočenih pisarniških programov, narejenih za delo skupaj in z
+      GNOME. Združuje urejanje besedil in postavitev strani v enem
+      programu, shranjuje besedilo OpenDocument in odpira dokumente
       Pages ’09.
     </p>
     <p xml:lang="sr">
@@ -563,6 +571,14 @@
       panela Formát, s automatickým ukladaním a verziami. Komentáre a
       sledovanie zmien, šablóny, súbory Word a tlač prídu neskôr.
     </p>
+    <p xml:lang="sl">
+      Desk Writer je v razvoju. Besedilo, slogi, seznami, odseki,
+      opombe, kazala vsebine, slike, liki, polja z besedilom, mediji,
+      tabele in grafikoni so na voljo, v oknu z dokumenti v zavihkih,
+      nadzornikom ob strani in samodejnim shranjevanjem z različicami.
+      Komentarji in sledenje spremembam, predloge, datoteke Word in
+      tiskanje pridejo pozneje.
+    </p>
     <p xml:lang="sr">
       Desk Writer је у развоју. Текст, стилови, спискови, одељци, напомене,
       садржаји, слике, облици, оквири за текст, медији, табеле и графикони
@@ -629,6 +645,7 @@
       <caption xml:lang="ro">Un raport cu panoul Format alături</caption>
       <caption xml:lang="ru">Отчёт с панелью «Формат» рядом</caption>
       <caption xml:lang="sk">Správa s panelom Formát vedľa</caption>
+      <caption xml:lang="sl">Poročilo z nadzornikom ob strani</caption>
       <caption xml:lang="sr">Извештај са панелом Формат поред</caption>
       <caption xml:lang="sr-Latn">Izveštaj sa panelom Format pored</caption>
       <caption xml:lang="sv">En rapport med panelen Format bredvid</caption>
@@ -670,6 +687,7 @@
       <caption xml:lang="ro">Panoul Fonturi, deschis din rândul Familie</caption>
       <caption xml:lang="ru">Меню шрифтов, открытое из строки «Семейство»</caption>
       <caption xml:lang="sk">Kontextové okno Písma otvorené z riadka Rodina</caption>
+      <caption xml:lang="sl">Meni pisav, odprt iz vrstice Družina</caption>
       <caption xml:lang="sr">Искачући мени Фонтови, отворен из реда Породица</caption>
       <caption xml:lang="sr-Latn">Iskačući meni Fontovi, otvoren iz reda Porodica</caption>
       <caption xml:lang="sv">Popover-menyn Typsnitt, öppnad från raden Familj</caption>
@@ -711,6 +729,7 @@
       <caption xml:lang="ro">Căutarea în bara de antet</caption>
       <caption xml:lang="ru">Поиск в строке заголовка</caption>
       <caption xml:lang="sk">Hľadanie v hlavičke okna</caption>
+      <caption xml:lang="sl">Iskanje v zgornji vrstici</caption>
       <caption xml:lang="sr">Проналажење на траци заглавља</caption>
       <caption xml:lang="sr-Latn">Pronalaženje na traci zaglavlja</caption>
       <caption xml:lang="sv">Sök, i rubrikfältet</caption>
@@ -752,6 +771,7 @@
       <caption xml:lang="ro">Aceeași fereastră în stilul întunecat</caption>
       <caption xml:lang="ru">То же окно в тёмном стиле</caption>
       <caption xml:lang="sk">To isté okno v tmavom štýle</caption>
+      <caption xml:lang="sl">Isto okno v temnem slogu</caption>
       <caption xml:lang="sr">Исти прозор у тамном стилу</caption>
       <caption xml:lang="sr-Latn">Isti prozor u tamnom stilu</caption>
       <caption xml:lang="sv">Samma fönster i mörk stil</caption>
