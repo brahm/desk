@@ -136,6 +136,7 @@ is not on it.
 | `lv` | Latvian | yes | yes |
 | `nb` | Norwegian Bokmål | yes | yes |
 | `nl` | Dutch | yes | yes |
+| `nn` | Norwegian Nynorsk | yes | yes |
 | `pa` | Punjabi | yes | yes |
 | `pl` | Polish | yes | yes |
 | `pt` | Portuguese (Portugal) | yes | yes |
