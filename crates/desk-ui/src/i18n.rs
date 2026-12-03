@@ -981,6 +981,39 @@ mod tests {
     }
 
     #[test]
+    fn gnm_09_latvian_is_built_in() {
+        let catalog = choose(&["lv_LV.UTF-8", "lv_LV", "lv", "C"]).expect("lv");
+        assert_eq!(catalog.language, "lv");
+        assert_eq!(lookup(Some(catalog), "_Save").unwrap()[0], "_Saglabāt");
+        assert_eq!(
+            lookup(Some(catalog), "_Undo {action}").unwrap()[0],
+            "Atsa_ukt: {action}"
+        );
+        // A no-break space between thousands.
+        assert_eq!(
+            lookup(Some(catalog), "thousands separator\u{4},").unwrap()[0],
+            "\u{a0}"
+        );
+        // Three forms: 1 and 21 rakstzīme, 2, 10, 11 and 22 rakstzīmes,
+        // and 0 rakstzīmju.
+        let characters = lookup(Some(catalog), "{n} character").unwrap();
+        for (n, text) in [
+            (1, "{n} rakstzīme"),
+            (21, "{n} rakstzīme"),
+            (2, "{n} rakstzīmes"),
+            (10, "{n} rakstzīmes"),
+            (11, "{n} rakstzīmes"),
+            (22, "{n} rakstzīmes"),
+            (0, "{n} rakstzīmju"),
+        ] {
+            assert_eq!(characters[catalog.plural.form(n)], text, "{n}");
+        }
+        // Pages and the sheets of Tables have words of their own.
+        assert_eq!(lookup(Some(catalog), "Page").unwrap()[0], "Lappuse");
+        assert_eq!(lookup(Some(catalog), "Sheet").unwrap()[0], "Lapa");
+    }
+
+    #[test]
     fn gnm_09_lithuanian_is_built_in() {
         let catalog = choose(&["lt_LT.UTF-8", "lt_LT", "lt", "C"]).expect("lt");
         assert_eq!(catalog.language, "lt");

@@ -133,6 +133,7 @@ is not on it.
 | `kk` | Kazakh | yes | yes |
 | `ko` | Korean | yes | yes |
 | `lt` | Lithuanian | yes | yes |
+| `lv` | Latvian | yes | yes |
 | `nl` | Dutch | yes | yes |
 | `pa` | Punjabi | yes | yes |
 | `pl` | Polish | yes | yes |
