@@ -4053,6 +4053,12 @@ msgstr "Marxe dereita da páxina"
 msgid "Columns"
 msgstr "Columnas"
 
+#: crates/desk-ui/src/table_pane.rs:290
+#: crates/desk-ui/src/tables/inspector.rs:180
+msgctxt "table"
+msgid "Columns"
+msgstr "Columnas"
+
 #: crates/desk-ui/src/layout_pane.rs:257
 msgid "Gap Between Columns"
 msgstr "Espazo entre columnas"
@@ -4710,6 +4716,11 @@ msgstr "Inicio"
 #: crates/desk-ui/src/media_pane.rs:95 crates/desk-ui/src/record_dialog.rs:136
 msgid "Stop"
 msgstr "Fin"
+
+#: crates/desk-ui/src/record_dialog.rs:138
+msgctxt "recording"
+msgid "Stop"
+msgstr "Deter"
 
 #: crates/desk-ui/src/media_pane.rs:96 crates/desk-ui/src/undo_names.rs:226
 msgid "Poster Frame"

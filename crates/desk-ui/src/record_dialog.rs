@@ -13,7 +13,7 @@ use adw::prelude::*;
 use desk_model::Media;
 use gtk::glib;
 
-use crate::i18n::tr;
+use crate::i18n::{tr, trc};
 use crate::recorder::{Event, Recorder};
 
 /// Minutes and seconds, as `1:05`.
@@ -133,7 +133,9 @@ impl Dialog {
         };
         let player = gtk::MediaFile::for_file(&file);
         player.play();
-        self.preview.set_label(&tr("Stop"));
+        // The button stops the preview; the "Stop" of a movie is where it
+        // ends.
+        self.preview.set_label(&trc("recording", "Stop"));
         self.player.replace(Some(player));
     }
 

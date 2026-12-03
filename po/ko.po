@@ -4025,6 +4025,12 @@ msgstr "오른쪽 페이지 여백"
 msgid "Columns"
 msgstr "단"
 
+#: crates/desk-ui/src/table_pane.rs:290
+#: crates/desk-ui/src/tables/inspector.rs:180
+msgctxt "table"
+msgid "Columns"
+msgstr "열"
+
 #: crates/desk-ui/src/layout_pane.rs:257
 msgid "Gap Between Columns"
 msgstr "단 사이 간격"
@@ -4663,6 +4669,11 @@ msgstr "시작"
 #: crates/desk-ui/src/media_pane.rs:95 crates/desk-ui/src/record_dialog.rs:136
 msgid "Stop"
 msgstr "끝"
+
+#: crates/desk-ui/src/record_dialog.rs:138
+msgctxt "recording"
+msgid "Stop"
+msgstr "정지"
 
 #: crates/desk-ui/src/media_pane.rs:96 crates/desk-ui/src/undo_names.rs:226
 msgid "Poster Frame"

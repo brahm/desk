@@ -4037,6 +4037,12 @@ msgstr "Оң бет жиегі"
 msgid "Columns"
 msgstr "Бағандар"
 
+#: crates/desk-ui/src/table_pane.rs:290
+#: crates/desk-ui/src/tables/inspector.rs:180
+msgctxt "table"
+msgid "Columns"
+msgstr "Бағандар"
+
 #: crates/desk-ui/src/layout_pane.rs:257
 msgid "Gap Between Columns"
 msgstr "Бағандар арасы"
@@ -4693,7 +4699,12 @@ msgstr "Бастау"
 
 #: crates/desk-ui/src/media_pane.rs:95 crates/desk-ui/src/record_dialog.rs:136
 msgid "Stop"
-msgstr "Тоқтау"
+msgstr "Соңы"
+
+#: crates/desk-ui/src/record_dialog.rs:138
+msgctxt "recording"
+msgid "Stop"
+msgstr "Тоқтату"
 
 #: crates/desk-ui/src/media_pane.rs:96 crates/desk-ui/src/undo_names.rs:226
 msgid "Poster Frame"

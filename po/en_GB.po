@@ -4047,6 +4047,12 @@ msgstr "Right Page Margin"
 msgid "Columns"
 msgstr "Columns"
 
+#: crates/desk-ui/src/table_pane.rs:290
+#: crates/desk-ui/src/tables/inspector.rs:180
+msgctxt "table"
+msgid "Columns"
+msgstr "Columns"
+
 #: crates/desk-ui/src/layout_pane.rs:257
 msgid "Gap Between Columns"
 msgstr "Gap Between Columns"
@@ -4702,6 +4708,11 @@ msgid "Start"
 msgstr "Start"
 
 #: crates/desk-ui/src/media_pane.rs:95 crates/desk-ui/src/record_dialog.rs:136
+msgid "Stop"
+msgstr "Stop"
+
+#: crates/desk-ui/src/record_dialog.rs:138
+msgctxt "recording"
 msgid "Stop"
 msgstr "Stop"
 
