@@ -57,6 +57,12 @@ const SCALE: u8 = 0x08;
 /// a curve.
 const FACES: usize = 1_000_000;
 const CONTROL_POINTS: usize = 1_000_000;
+/// The control points, knots and faces of a whole geometry section, a
+/// face counted as eight: each holds its surface besides its points.
+pub(super) const SECTION_POINTS: usize = 4_000_000;
+/// The work of laying the bodies of a model into triangles: a point of
+/// a face of a NURBS surface counts as the control points it blends.
+pub(super) const WORK: usize = 200_000_000;
 
 /// The highest degree of a spline that is read; CAD programs write
 /// degrees below ten.
@@ -326,17 +332,15 @@ impl Surface {
 
     /// How many steps each parameter takes over a domain.
     fn steps(&self, domain: [f64; 4]) -> (usize, usize) {
+        // The steps are worked out on the parameters of the surface, and
+        // given back to those of the face, which may be swapped.
         let [u0, v0, u1, v1] = domain;
+        let ((u0, v0), (u1, v1)) = match &self.uv {
+            Some(uv) => (uv.map(u0, v0), uv.map(u1, v1)),
+            None => ((u0, v0), (u1, v1)),
+        };
         // An angle takes a step each sixteenth of a half turn.
-        let angle = |lo: f64, hi: f64, scale: f64| {
-            ((hi - lo).abs() * scale.abs() / (PI / 16.0)).ceil() as usize
-        };
-        let (su, sv) = self.uv.map_or((1.0, 1.0), |uv| (uv.u.0, uv.v.0));
-        let (su, sv) = if self.uv.is_some_and(|uv| uv.swap) {
-            (sv, su)
-        } else {
-            (su, sv)
-        };
+        let angle = |lo: f64, hi: f64| ((hi - lo).abs() / (PI / 16.0)).ceil() as usize;
         let (u, v) = match &self.kind {
             Kind::Nurbs(patch) => {
                 let per = |degree: usize| if degree > 1 { 8 } else { 1 };
@@ -345,19 +349,37 @@ impl Surface {
                     patch.v_spline().spans(v0, v1) * per(patch.v_degree),
                 )
             }
-            Kind::Sphere(_) | Kind::Torus { .. } => (angle(u0, u1, su), angle(v0, v1, sv)),
-            Kind::Cylinder(_) | Kind::Cone { .. } => (angle(u0, u1, su), 1),
+            Kind::Sphere(_) | Kind::Torus { .. } => (angle(u0, u1), angle(v0, v1)),
+            Kind::Cylinder(_) | Kind::Cone { .. } => (angle(u0, u1), 1),
             Kind::Ruled(first, second) => {
                 let round = |c: &Curve| matches!(c, Curve::Circle { .. } | Curve::Nurbs(_));
                 let v = if round(first) || round(second) {
-                    angle(v0, v1, sv).max(16)
+                    angle(v0, v1).max(16)
                 } else {
                     16
                 };
                 (1, v)
             }
         };
+        let (u, v) = if self.uv.is_some_and(|uv| uv.swap) {
+            (v, u)
+        } else {
+            (u, v)
+        };
         (u.clamp(1, STEPS), v.clamp(1, STEPS))
+    }
+
+    /// The work of a point of a face: the control points a NURBS blends.
+    fn cost(&self) -> usize {
+        let curve = |c: &Curve| match c {
+            Curve::Nurbs(spline) => spline.degree + 1,
+            _ => 1,
+        };
+        match &self.kind {
+            Kind::Nurbs(patch) => (patch.u.degree + 1) * (patch.v_degree + 1),
+            Kind::Ruled(first, second) => curve(first) + curve(second),
+            _ => 1,
+        }
     }
 }
 
@@ -368,12 +390,20 @@ pub(super) struct ExactFace {
     surface: Surface,
     domain: Option<[f64; 4]>,
     forward: bool,
+    /// The scale of its context.
+    scale: f64,
 }
 
 /// The faces of a body, or none when it holds what is not read.
 pub(super) type Body = Option<Vec<ExactFace>>;
 
 impl Reader<'_> {
+    /// Takes `n` from what a geometry section may hold.
+    fn charge(&mut self, n: usize) -> Result<()> {
+        self.budget = self.budget.checked_sub(n).ok_or(Error::TooLarge)?;
+        Ok(())
+    }
+
     /// The base of a topological or geometrical entity: its attributes,
     /// its name and its identifier, when it has them.
     fn topology_base(&mut self) -> Result<()> {
@@ -490,6 +520,7 @@ impl Reader<'_> {
                 let place = self.place(!three)?;
                 let param = self.parameterization()?;
                 let n = self.bits.count()?;
+                self.charge(n)?;
                 let points = (0..n)
                     .map(|_| {
                         if three {
@@ -521,6 +552,7 @@ impl Reader<'_> {
                 {
                     return Err(malformed("a PRC NURBS curve of no sound size"));
                 }
+                self.charge(points + knots)?;
                 let points = (0..points)
                     .map(|_| {
                         let x = self.bits.double()?;
@@ -571,6 +603,7 @@ impl Reader<'_> {
             {
                 return Err(malformed("a PRC NURBS surface of no sound size"));
             }
+            self.charge(nu * nv + ku + kv)?;
             let points = (0..nu * nv)
                 .map(|_| {
                     let x = self.bits.double()?;
@@ -624,6 +657,7 @@ impl Reader<'_> {
     }
 
     fn face(&mut self, forward: bool) -> Result<ExactFace> {
+        self.charge(8)?;
         self.topology_base()?;
         let surface = match self.pointer()? {
             Some(kind) => self.surface(kind)?,
@@ -647,6 +681,7 @@ impl Reader<'_> {
             surface,
             domain,
             forward,
+            scale: 1.0,
         })
     }
 
@@ -658,7 +693,8 @@ impl Reader<'_> {
             if self.pointer()? != Some(TOPO_FACE) {
                 return Err(malformed("a PRC shell of something else than faces"));
             }
-            // A face whose orientation is written before it is read.
+            // The orientation follows the face, and is set once the face
+            // is read.
             let at = faces.len();
             faces.push(self.face(true)?);
             let orientation = self.bits.char()?;
@@ -721,7 +757,10 @@ impl Reader<'_> {
         } else {
             self.sized()? as usize
         };
-        if n > FACES || n > self.bits.left() {
+        if n > self.bits.left() {
+            return Err(malformed("more compressed PRC faces than the body holds"));
+        }
+        if n > FACES {
             return Err(Error::TooLarge);
         }
         let faces = (0..n)
@@ -770,6 +809,8 @@ impl Reader<'_> {
         self.bits.bit()?;
         self.bits.bit()?;
         let (nu, nv) = (du + 1, dv + 1);
+        // The points twice, as read and with their weights, and the knots.
+        self.charge(8 + 2 * nu * nv + 2 * (nu + nv))?;
         let iso = self.bits.fixed(20)? + 1;
         let rest = self.bits.fixed(20)? + 1;
         let mut p = vec![[0.0f64; 3]; nu * nv];
@@ -851,6 +892,7 @@ impl Reader<'_> {
             },
             domain: None,
             forward,
+            scale: 1.0,
         })
     }
 
@@ -864,13 +906,16 @@ impl Reader<'_> {
             self.expect(TOPO_CONTEXT)?;
             self.base(false)?;
             self.bits.char()?;
-            self.bits.double()?;
-            self.bits.double()?;
-            for _ in 0..2 {
-                if self.bits.bit()? {
-                    self.bits.double()?;
-                }
+            self.bits.double()?; // granularity
+            self.bits.double()?; // tolerance
+            if self.bits.bit()? {
+                self.bits.double()?; // the smallest thickness of a face
             }
+            let scale = if self.bits.bit()? {
+                self.bits.double()?
+            } else {
+                1.0
+            };
             let bodies = self.bits.count()?;
             let mut out = Vec::with_capacity(bodies.min(1024));
             for _ in 0..bodies {
@@ -882,8 +927,19 @@ impl Reader<'_> {
                     _ => Err(malformed("a PRC body of a kind not read")),
                 };
                 match body {
-                    Ok(faces) => out.push(Some(faces)),
-                    Err(Error::TooLarge) => return Err(Error::TooLarge),
+                    Ok(mut faces) => {
+                        for face in &mut faces {
+                            face.scale = scale;
+                        }
+                        out.push(Some(faces));
+                    }
+                    // A body larger than what is left ends the section:
+                    // the bodies read are drawn, and the rest left out.
+                    Err(Error::TooLarge) => {
+                        out.push(None);
+                        contexts.push(out);
+                        return Ok(contexts);
+                    }
                     Err(_) => {
                         out.push(None);
                         break;
@@ -900,13 +956,18 @@ impl Reader<'_> {
     }
 
     /// The extra geometry section: the style of each face of each
-    /// context, in the order of its bodies and their faces.
-    pub(super) fn face_styles(&mut self) -> Result<Vec<Vec<Option<usize>>>> {
+    /// context, in the order of its bodies and their faces, no more than
+    /// `faces` of each context has.
+    pub(super) fn face_styles(&mut self, faces: &[usize]) -> Result<Vec<Vec<Option<usize>>>> {
         self.expect(EXTRA_GEOMETRY)?;
         self.base(false)?;
         let n = self.bits.count()?;
-        let mut contexts = Vec::with_capacity(n.min(1024));
-        for _ in 0..n {
+        let mut contexts = Vec::with_capacity(n.min(faces.len()));
+        for context in 0..n {
+            let most = faces.get(context).copied().unwrap_or(0);
+            // A face written as the current graphics takes that of its
+            // context, which starts with none (as Asymptote writes it).
+            self.graphics = super::Graphics { style: None };
             let bodies = self.bits.count()?;
             for _ in 0..bodies {
                 if self.bits.uint()? == TOPO_BREP_DATA_COMPRESSED {
@@ -924,7 +985,7 @@ impl Reader<'_> {
                     } else {
                         None
                     };
-                    if kind == TOPO_FACE {
+                    if kind == TOPO_FACE && styles.len() < most {
                         styles.push(style);
                     }
                 }
@@ -936,8 +997,14 @@ impl Reader<'_> {
 }
 
 /// The triangles of the faces of a body, each in the style the extra
-/// geometry gives it, from `first` of the faces of its context.
-pub(super) fn tessellate(faces: &[ExactFace], styles: &[Option<usize>]) -> Result<Tess> {
+/// geometry gives it: `styles` starts at the first face of the body.
+/// Each point taken from a surface is charged to `work`, whether its
+/// triangles are kept or not.
+pub(super) fn tessellate(
+    faces: &[ExactFace],
+    styles: &[Option<usize>],
+    work: &mut usize,
+) -> Result<Tess> {
     let mut tess = Tess {
         points: Vec::new(),
         normals: Vec::new(),
@@ -955,12 +1022,15 @@ pub(super) fn tessellate(faces: &[ExactFace], styles: &[Option<usize>]) -> Resul
         if first + (nu + 1) * (nv + 1) > limits::CORNERS {
             return Err(Error::TooLarge);
         }
+        *work = work
+            .checked_sub((nu + 1) * (nv + 1) * face.surface.cost())
+            .ok_or(Error::TooLarge)?;
         let mut points = Vec::with_capacity((nu + 1) * (nv + 1));
         for i in 0..=nu {
             let u = u0 + (u1 - u0) * i as f64 / nu as f64;
             for j in 0..=nv {
                 let v = v0 + (v1 - v0) * j as f64 / nv as f64;
-                points.push(face.surface.at(u, v));
+                points.push(scaled(face.surface.at(u, v), face.scale));
             }
         }
         let corner = |i: usize, j: usize| i * (nv + 1) + j;
@@ -978,10 +1048,12 @@ pub(super) fn tessellate(faces: &[ExactFace], styles: &[Option<usize>]) -> Resul
                     let t = if face.forward { t } else { [t[0], t[2], t[1]] };
                     let [p, q, r] = t.map(|k| points.get(k).copied().unwrap_or([0.0; 3]));
                     let n = cross(sub(q, p), sub(r, p));
-                    // A triangle with no area, at a pole or a point of a
-                    // cone, is left out.
+                    // A triangle with no area against its own size, at a
+                    // pole or a point of a cone, is left out.
+                    let (e, f) = (sub(q, p), sub(r, p));
+                    let size = dot(e, e).max(dot(f, f));
                     let area = dot(n, n).sqrt();
-                    if area.is_nan() || area <= 1e-12 * (1.0 + dot(p, p)) {
+                    if area.is_nan() || area <= 1e-9 * size {
                         continue;
                     }
                     for &k in &t {
@@ -1189,15 +1261,20 @@ mod tests {
     /// A geometry section of one context with one body of B-rep data of
     /// one shell of the faces that `faces` writes, `n` of them.
     fn brep(n: u32, faces: impl Fn(&mut W)) -> Vec<u8> {
+        scaled_brep(None, n, faces)
+    }
+
+    /// The same, in a context of a scale, when it has one.
+    fn scaled_brep(scale: Option<f64>, n: u32, faces: impl Fn(&mut W)) -> Vec<u8> {
         let mut w = W::default();
         w.uint(GEOMETRY).uint(0).bit(true).uint(1);
         w.uint(TOPO_CONTEXT).uint(0).bit(true);
-        w.char(0)
-            .double(1.0)
-            .double(0.0)
-            .bit(false)
-            .bit(false)
-            .uint(1);
+        w.char(0).double(1.0).double(0.0).bit(false);
+        match scale {
+            Some(scale) => w.bit(true).double(scale),
+            None => w.bit(false),
+        };
+        w.uint(1);
         w.uint(TOPO_BREP_DATA).bit(false).char(0).uint(1);
         w.bit(false).uint(TOPO_CONNEX).bit(false).uint(1);
         w.bit(false).uint(TOPO_SHELL).bit(false).bit(false).uint(n);
@@ -1223,7 +1300,7 @@ mod tests {
     fn points(section: &[u8]) -> Vec<Point> {
         let contexts = Reader::new(section).geometry().unwrap();
         let faces = contexts[0][0].as_ref().unwrap();
-        let tess = tessellate(faces, &[]).unwrap();
+        let tess = tessellate(faces, &[], &mut { WORK }).unwrap();
         assert!(!tess.faces.is_empty());
         tess.points.iter().map(|p| p.map(f64::from)).collect()
     }
@@ -1302,7 +1379,7 @@ mod tests {
             });
         });
         let contexts = Reader::new(&disk).geometry().unwrap();
-        let tess = tessellate(contexts[0][0].as_ref().unwrap(), &[]).unwrap();
+        let tess = tessellate(contexts[0][0].as_ref().unwrap(), &[], &mut { WORK }).unwrap();
         let mut area = 0.0;
         for t in &tess.faces[0].triangles {
             let [a, b, c] = t.map(|k| tess.points[k as usize].map(f64::from));
@@ -1447,7 +1524,90 @@ mod tests {
         w.bit(true).bit(false).uint(1).uint(3).char(1).char(0);
         w.bit(false);
         w.bit(true).bit(true);
-        let styles = Reader::new(&w.bytes()).face_styles().unwrap();
+        let styles = Reader::new(&w.bytes()).face_styles(&[3]).unwrap();
         assert_eq!(styles, vec![vec![Some(2), None, Some(2)]]);
+    }
+
+    #[test]
+    fn b096_a_face_with_its_parameters_swapped_is_laid_out_along_its_angle() {
+        // A cylinder whose face runs along its height in u and around it
+        // in v: the steps go around in v.
+        let cylinder = brep(1, |w| {
+            face(w, SURF_CYLINDER, |w| {
+                w.bit(true).char(TRANSLATE).doubles(&[0.0; 3]);
+                w.bit(true)
+                    .doubles(&[0.0, 0.0, 3.0, 2.0 * PI])
+                    .doubles(&[1.0, 1.0, 0.0, 0.0]);
+                w.double(0.5);
+            });
+        });
+        let points = points(&cylinder);
+        assert_eq!(points.len(), 2 * 33);
+        for p in &points {
+            assert!((length([p[0], p[1], 0.0]) - 0.5).abs() < 1e-5, "{p:?}");
+        }
+    }
+
+    #[test]
+    fn b096_a_context_of_a_scale_scales_its_bodies() {
+        let sphere = scaled_brep(Some(3.0), 1, |w| {
+            face(w, SURF_SPHERE, |w| {
+                placed(w, [1.0, 0.0, 0.0], [0.0, -PI / 2.0, 2.0 * PI, PI / 2.0]);
+                w.double(2.0);
+            });
+        });
+        for p in points(&sphere) {
+            assert!(
+                (length(sub(p, [3.0, 0.0, 0.0])) - 6.0).abs() < 1e-4,
+                "{p:?}"
+            );
+        }
+    }
+
+    #[test]
+    fn b096_a_small_face_far_from_the_origin_is_kept() {
+        let cylinder = brep(1, |w| {
+            face(w, SURF_CYLINDER, |w| {
+                placed(w, [1e5, 0.0, 0.0], [0.0, 0.0, 2.0 * PI, 1e-3]);
+                w.double(1e-3);
+            });
+        });
+        assert_eq!(points(&cylinder).len(), 33 * 2);
+    }
+
+    #[test]
+    fn b096_a_geometry_larger_than_its_budget_leaves_the_rest_out() {
+        let sphere = brep(1, |w| {
+            face(w, SURF_SPHERE, |w| {
+                placed(w, [0.0; 3], [0.0, 0.0, 1.0, 1.0]);
+                w.double(1.0);
+            });
+        });
+        let mut reader = Reader::new(&sphere);
+        reader.budget = 4;
+        let contexts = reader.geometry().unwrap();
+        assert!(matches!(contexts.as_slice(), [c] if matches!(c.as_slice(), [None])));
+        // The work of laying it out is bounded too, faces left out or not.
+        let contexts = Reader::new(&sphere).geometry().unwrap();
+        let faces = contexts[0][0].as_ref().unwrap();
+        assert!(matches!(
+            tessellate(faces, &[], &mut 10),
+            Err(Error::TooLarge)
+        ));
+    }
+
+    #[test]
+    fn b096_each_context_of_the_extra_geometry_starts_with_no_style() {
+        let mut w = W::default();
+        w.uint(EXTRA_GEOMETRY).uint(0).bit(true).uint(2);
+        // A context of one face and two styles, the second not kept.
+        w.uint(0).uint(1).uint(TOPO_FACE).uint(2);
+        w.bit(true).bit(false).uint(1).uint(3).char(1).char(0);
+        w.bit(true).bit(true);
+        // A context whose face is written as the current graphics.
+        w.uint(0).uint(1).uint(TOPO_FACE).uint(1);
+        w.bit(true).bit(true);
+        let styles = Reader::new(&w.bytes()).face_styles(&[1, 1]).unwrap();
+        assert_eq!(styles, vec![vec![Some(2)], vec![None]]);
     }
 }

@@ -29,6 +29,7 @@ mod exact;
 
 use std::collections::HashMap;
 use std::io::Read as _;
+use std::rc::Rc;
 
 use bits::Bits;
 
@@ -129,6 +130,8 @@ struct Graphics {
 struct Reader<'a> {
     bits: Bits<'a>,
     graphics: Graphics,
+    /// What is left of the points a geometry section may hold (B-096).
+    budget: usize,
 }
 
 /// A style: a color, by its index in the doubles of the colors, or a
@@ -238,6 +241,7 @@ impl<'a> Reader<'a> {
         Self {
             bits: Bits::new(data),
             graphics: Graphics { style: None },
+            budget: exact::SECTION_POINTS,
         }
     }
 
@@ -1209,6 +1213,38 @@ const STAGE: Matrix = [
     0.0, 0.0, 0.0, 1.0,
 ];
 
+/// A section that may be left out when it is too large.
+fn partial<T>(read: Result<Option<T>>) -> Result<Option<T>> {
+    match read {
+        Err(Error::TooLarge) => Ok(None),
+        read => read,
+    }
+}
+
+/// The tessellation an item draws, when it has one that reads.
+fn tessellation<'s>(s: &'s Structure<'_>, item: &Item) -> Option<&'s Tess> {
+    item.tessellation
+        .and_then(|t| s.tessellations.get(t))
+        .and_then(Option::as_ref)
+}
+
+/// Whether an item of a tree draws a body of exact geometry: one that
+/// names a body and has no tessellation that reads.
+fn wants_bodies(tree: &Tree, tessellations: &[Option<Tess>]) -> bool {
+    let mut items: Vec<&Item> = tree.parts.iter().flat_map(|(items, _)| items).collect();
+    while let Some(item) = items.pop() {
+        let drawn = item
+            .tessellation
+            .and_then(|t| tessellations.get(t))
+            .is_some_and(Option::is_some);
+        if item.body.is_some() && !drawn {
+            return true;
+        }
+        items.extend(&item.children);
+    }
+    false
+}
+
 /// The scene being made, and how much of it there is.
 #[derive(Default)]
 struct Builder {
@@ -1226,6 +1262,11 @@ struct Builder {
     tried: usize,
     /// What is left of the bytes that the file may unpack.
     left: u64,
+    /// What is left of the work of laying exact bodies into triangles.
+    work: usize,
+    /// The bodies of the file structure being built, laid into
+    /// triangles once, by their context and their index.
+    exact: HashMap<(usize, usize), Rc<Tess>>,
 }
 
 impl Builder {
@@ -1434,23 +1475,26 @@ impl Builder {
             None => *parent,
         };
         let style = item.style.or(style);
-        if let Some(tess) = item
-            .tessellation
-            .and_then(|t| s.tessellations.get(t))
-            .and_then(Option::as_ref)
-        {
+        if let Some(tess) = tessellation(s, item) {
             self.draw(s, tess, &m, style)?;
-        }
-        if let Some((context, body)) = item.body
+        } else if let Some((context, body)) = item.body
             && let Some(bodies) = s.bodies.get(context)
             && let Some(Some(faces)) = bodies.get(body)
         {
-            let styles = s.face_styles.get(context).map_or(&[][..], |styles| {
-                styles
-                    .get(exact::faces_before(bodies, body)..)
-                    .unwrap_or_default()
-            });
-            let tess = exact::tessellate(faces, styles)?;
+            // The exact body, when the item has no tessellation of it.
+            let tess = match self.exact.get(&(context, body)) {
+                Some(tess) => Rc::clone(tess),
+                None => {
+                    let styles = s.face_styles.get(context).map_or(&[][..], |styles| {
+                        styles
+                            .get(exact::faces_before(bodies, body)..)
+                            .unwrap_or_default()
+                    });
+                    let tess = Rc::new(exact::tessellate(faces, styles, &mut self.work)?);
+                    self.exact.insert((context, body), Rc::clone(&tess));
+                    tess
+                }
+            };
             self.draw(s, &tess, &m, style)?;
         }
         for child in &item.children {
@@ -1460,6 +1504,7 @@ impl Builder {
     }
 
     fn structure(&mut self, s: &Structure<'_>) -> Result<()> {
+        self.exact.clear();
         if let Some(tree) = &s.tree
             && !tree.occurrences.is_empty()
         {
@@ -1513,6 +1558,7 @@ pub(crate) fn read(bytes: &[u8]) -> Result<Scene> {
     }
     let mut builder = Builder {
         left: limits::FILE_BYTES,
+        work: exact::WORK,
         ..Builder::default()
     };
     let mut read_any = false;
@@ -1544,12 +1590,28 @@ pub(crate) fn read(bytes: &[u8]) -> Result<Scene> {
         read_any = true;
         let globals = section(bytes, &offsets, 1, left, |r| r.globals())?.unwrap_or_default();
         let tree = section(bytes, &offsets, 2, left, |r| r.tree())?;
-        // The exact geometry, which the items of B-rep draw (B-096).
-        let bodies = section(bytes, &offsets, 4, left, |r| r.geometry())?.unwrap_or_default();
-        let face_styles = if bodies.is_empty() {
-            Vec::new()
+        // The exact geometry, which the items of B-rep with no
+        // tessellation draw (B-096): read only for them, and left out
+        // when it is too large, as the rest of the model still draws.
+        let (bodies, face_styles) = if tree
+            .as_ref()
+            .is_some_and(|t| wants_bodies(t, &tessellations))
+        {
+            let bodies =
+                partial(section(bytes, &offsets, 4, left, |r| r.geometry()))?.unwrap_or_default();
+            let faces: Vec<usize> = bodies
+                .iter()
+                .map(|c| exact::faces_before(c, c.len()))
+                .collect();
+            let styles = if faces.iter().any(|&n| n > 0) {
+                partial(section(bytes, &offsets, 5, left, |r| r.face_styles(&faces)))?
+                    .unwrap_or_default()
+            } else {
+                Vec::new()
+            };
+            (bodies, styles)
         } else {
-            section(bytes, &offsets, 5, left, |r| r.face_styles())?.unwrap_or_default()
+            (Vec::new(), Vec::new())
         };
         // The files of the header, as many as its pictures name.
         let wanted = globals
