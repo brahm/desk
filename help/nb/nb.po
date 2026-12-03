@@ -492,7 +492,7 @@ msgid ""
 msgstr ""
 "En inndeling begynner med <guiseq><gui>Sett inn</gui><gui>Skift</"
 "gui><gui>Inndelingsskift</gui></guiseq>. Fanen <gui>Inndeling</gui> angir "
-"egne spalter, topptekster og bunntekster, og hvor sidetallene begynner."
+"egne kolonner, topptekster og bunntekster, og hvor sidetallene begynner."
 
 #. (itstool) path: page/p
 #: help/C/pages-setup.page:29
@@ -854,7 +854,7 @@ msgid ""
 "Text</gui> in the <gui>Document</gui> tab of the <gui>Inspector</gui>. Lines "
 "then run from top to bottom and from the right of the page to the left."
 msgstr ""
-"For kinesisk, japansk og koreansk skrevet i spalter, slå på <gui>Loddrett "
+"For kinesisk, japansk og koreansk skrevet i kolonner, slå på <gui>Loddrett "
 "tekst</gui> i fanen <gui>Dokument</gui> i <gui>Inspektør</gui>. Linjene går "
 "da ovenfra og ned og fra høyre side av siden mot venstre."
 

@@ -3177,23 +3177,23 @@ msgstr "_Gjennomstreking"
 
 #: crates/desk-ui/src/format_pane.rs:314
 msgid "1 Column"
-msgstr "1 spalte"
+msgstr "1 kolonne"
 
 #: crates/desk-ui/src/format_pane.rs:315
 msgid "2 Columns"
-msgstr "2 spalter"
+msgstr "2 kolonner"
 
 #: crates/desk-ui/src/format_pane.rs:316
 msgid "3 Columns"
-msgstr "3 spalter"
+msgstr "3 kolonner"
 
 #: crates/desk-ui/src/format_pane.rs:317
 msgid "4 Columns"
-msgstr "4 spalter"
+msgstr "4 kolonner"
 
 #: crates/desk-ui/src/format_pane.rs:323
 msgid "Col_umns"
-msgstr "Spal_ter"
+msgstr "_Kolonner"
 
 #: crates/desk-ui/src/format_pane.rs:333
 msgid "_Right to Left"
@@ -4050,27 +4050,27 @@ msgstr "Høyre sides marg"
 #: crates/desk-ui/src/tables/inspector.rs:180
 #: crates/desk-ui/src/undo_names.rs:24
 msgid "Columns"
-msgstr "Spalter"
+msgstr "Kolonner"
 
 #: crates/desk-ui/src/layout_pane.rs:257
 msgid "Gap Between Columns"
-msgstr "Mellomrom mellom spalter"
+msgstr "Mellomrom mellom kolonner"
 
 #: crates/desk-ui/src/layout_pane.rs:259
 msgid "Equal Column Width"
-msgstr "Lik spaltebredde"
+msgstr "Lik kolonnebredde"
 
 #: crates/desk-ui/src/layout_pane.rs:263
 msgid "Column Widths"
-msgstr "Spaltebredder"
+msgstr "Kolonnebredder"
 
 #: crates/desk-ui/src/layout_pane.rs:269
 msgid "Column {n}"
-msgstr "Spalte {n}"
+msgstr "Kolonne {n}"
 
 #: crates/desk-ui/src/layout_pane.rs:273
 msgid "Gap After Column {n}"
-msgstr "Mellomrom etter spalte {n}"
+msgstr "Mellomrom etter kolonne {n}"
 
 #: crates/desk-ui/src/layout_pane.rs:278
 msgid "Before Layout"
@@ -4090,7 +4090,7 @@ msgstr "Høyre marg"
 
 #: crates/desk-ui/src/layout_pane.rs:284
 msgid "The columns and margins of the layout at the cursor"
-msgstr "Spaltene og margene i oppsettet der markøren står"
+msgstr "Kolonnene og margene i oppsettet der markøren står"
 
 #: crates/desk-ui/src/layout_pane.rs:294
 msgid "Section Starts On"
@@ -5103,7 +5103,7 @@ msgstr "Låst"
 
 #: crates/desk-ui/src/objects_pane.rs:284
 msgid "Cannot be moved, resized or deleted"
-msgstr "Kan ikke flyttes, endre størrelse eller slettes"
+msgstr "Kan ikke flyttes, endres i størrelse eller slettes"
 
 #: crates/desk-ui/src/objects_pane.rs:286 crates/desk-ui/src/undo_names.rs:209
 msgid "Inset"
@@ -9646,7 +9646,7 @@ msgstr "Si_deskift"
 
 #: crates/desk-ui/src/window/header.rs:437
 msgid "_Column Break"
-msgstr "_Spalteskift"
+msgstr "_Kolonneskift"
 
 #: crates/desk-ui/src/window/header.rs:438
 msgid "_Layout Break"
