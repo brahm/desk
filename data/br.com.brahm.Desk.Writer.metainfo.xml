@@ -810,6 +810,20 @@
     <mediatype>application/vnd.apple.pages</mediatype>
   </provides>
   <releases>
+    <release version="0.8.0~beta1" date="2026-12-03" type="development">
+      <description>
+        <p>The fourth beta, with Desk Writer brought to the behaviour of Pages 15.4:</p>
+        <ul>
+          <li>A window in the style of Pages, with the Format pane, documents in tabs, automatic saving and versions</li>
+          <li>Comment threads with replies, tracked changes of text, format and table cells, and the review pane</li>
+          <li>Page templates, placeholders, a live table of contents, bookmarks and mail merge</li>
+          <li>Shapes, an image gallery, captions, 3D objects, audio recording and the charts of Pages 15.4</li>
+          <li>Word documents and current Pages documents opened; Word, PDF and EPUB exported; printing and a password to open</li>
+          <li>Text and tables from right to left, vertical text and the phonetic guide</li>
+          <li>Help in the Help menu and with F1, a screen reader pass, and translations into 39 languages</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.7.0~beta1" date="2026-11-14" type="development">
       <description>
         <p>The third beta, with a window made for GNOME 51:</p>
