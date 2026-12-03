@@ -113,15 +113,27 @@ fn w116_a_prc_keeps_the_normal_and_the_color_of_each_corner() {
 }
 
 #[test]
-fn w116_a_prc_of_exact_surfaces_only_has_nothing_to_show() {
-    let bytes = data("brep.prc");
-    assert_eq!(Import::sniff(&bytes), Some(Import::Prc));
-    assert_eq!(import(&bytes, &mut |_| None), Err(Error::Empty));
+fn b096_a_prc_of_exact_surfaces_is_laid_into_triangles() {
+    // The same cube as tess.prc, of six compressed faces with no
+    // tessellation, laid into triangles by Desk: as large, and red.
+    let exact = scene("brep.prc");
+    let tessellated = scene("tess.prc");
+    assert_eq!(exact.triangle_count(), 12);
+    let (lo, hi) = exact.bounds().unwrap();
+    let (tlo, thi) = tessellated.bounds().unwrap();
+    for k in 0..3 {
+        // The compressed points are rounded to a tolerance of the body.
+        assert!((lo[k] - tlo[k]).abs() < 0.01 && (hi[k] - thi[k]).abs() < 0.01);
+    }
+    for mesh in &exact.meshes {
+        assert_eq!(mesh.material.color, [1.0, 0.0, 0.0, 1.0]);
+        assert_eq!(mesh.normals.len(), mesh.positions.len());
+    }
 }
 
 #[test]
 fn w116_a_prc_cut_short_or_spoiled_is_an_error_not_a_panic() {
-    for name in ["tess.prc", "shapes.prc", "triangles.prc"] {
+    for name in ["tess.prc", "shapes.prc", "triangles.prc", "brep.prc"] {
         let bytes = data(name);
         for end in 0..bytes.len() {
             let _ = import(&bytes[..end], &mut |_| None);

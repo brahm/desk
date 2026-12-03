@@ -8,8 +8,9 @@
 //! the globals (colors, materials, textures and styles), the tree (the
 //! parts, each with its representation items, and the product occurrences
 //! that place them), the tessellations (the triangles of the items) and
-//! the exact geometry, which is not read: what is drawn is the
-//! tessellation. The product occurrences at the root are those no other
+//! the exact geometry: the bodies of faces on surfaces that an item of
+//! B-rep draws, which Desk lays into triangles itself (B-096, `exact`).
+//! The product occurrences at the root are those no other
 //! one holds or takes as its prototype, as the model file would name them.
 //!
 //! The header of a file structure holds its files that are not packed:
@@ -24,6 +25,7 @@
 
 mod bits;
 mod doubles;
+mod exact;
 
 use std::collections::HashMap;
 use std::io::Read as _;
@@ -189,6 +191,8 @@ struct Globals {
 #[derive(Clone, Debug)]
 struct Item {
     tessellation: Option<usize>,
+    /// The body of exact geometry it draws: its context and its index.
+    body: Option<(usize, usize)>,
     style: Option<usize>,
     system: Option<usize>,
     children: Vec<Item>,
@@ -565,6 +569,7 @@ impl<'a> Reader<'a> {
         let mut item = Item {
             system: self.bits.index()?,
             tessellation: self.bits.index()?,
+            body: None,
             style: graphics.style,
             children: Vec::new(),
         };
@@ -572,8 +577,9 @@ impl<'a> Reader<'a> {
         match kind {
             RI_BREP => {
                 if self.bits.bit()? {
-                    self.bits.uint()?;
-                    self.bits.uint()?;
+                    let context = self.bits.index()?;
+                    let body = self.bits.index()?;
+                    item.body = context.zip(body);
                 }
                 self.bits.bit()?;
             }
@@ -1024,6 +1030,10 @@ struct Structure<'a> {
     globals: Globals,
     tree: Option<Tree>,
     tessellations: Vec<Option<Tess>>,
+    /// The bodies of exact geometry of each context, laid into
+    /// triangles, and the styles of their faces.
+    bodies: Vec<Vec<exact::Body>>,
+    face_styles: Vec<Vec<Option<usize>>>,
 }
 
 /// The first files of the header of a file structure that are not
@@ -1431,6 +1441,18 @@ impl Builder {
         {
             self.draw(s, tess, &m, style)?;
         }
+        if let Some((context, body)) = item.body
+            && let Some(bodies) = s.bodies.get(context)
+            && let Some(Some(faces)) = bodies.get(body)
+        {
+            let styles = s.face_styles.get(context).map_or(&[][..], |styles| {
+                styles
+                    .get(exact::faces_before(bodies, body)..)
+                    .unwrap_or_default()
+            });
+            let tess = exact::tessellate(faces, styles)?;
+            self.draw(s, &tess, &m, style)?;
+        }
         for child in &item.children {
             self.item(s, child, &m, style, depth + 1)?;
         }
@@ -1522,6 +1544,13 @@ pub(crate) fn read(bytes: &[u8]) -> Result<Scene> {
         read_any = true;
         let globals = section(bytes, &offsets, 1, left, |r| r.globals())?.unwrap_or_default();
         let tree = section(bytes, &offsets, 2, left, |r| r.tree())?;
+        // The exact geometry, which the items of B-rep draw (B-096).
+        let bodies = section(bytes, &offsets, 4, left, |r| r.geometry())?.unwrap_or_default();
+        let face_styles = if bodies.is_empty() {
+            Vec::new()
+        } else {
+            section(bytes, &offsets, 5, left, |r| r.face_styles())?.unwrap_or_default()
+        };
         // The files of the header, as many as its pictures name.
         let wanted = globals
             .pictures
@@ -1536,6 +1565,8 @@ pub(crate) fn read(bytes: &[u8]) -> Result<Scene> {
             globals,
             tree,
             tessellations,
+            bodies,
+            face_styles,
         })?;
     }
     if !read_any {
@@ -1787,6 +1818,8 @@ mod tests {
             globals: Globals::default(),
             tree: None,
             tessellations: Vec::new(),
+            bodies: Vec::new(),
+            face_styles: Vec::new(),
         };
         builder.draw(&s, &tess, &IDENTITY, None).unwrap();
         assert_eq!(builder.scene.triangle_count(), 1);
