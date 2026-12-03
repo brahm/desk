@@ -776,7 +776,7 @@ msgstr "Trīsdimensiju aina"
 
 #: crates/desk-ui/src/chart_pane.rs:397
 msgid "Text Of"
-msgstr "Teksts:"
+msgstr "Teksts elementam"
 
 #: crates/desk-ui/src/chart_pane.rs:405 crates/desk-ui/src/fonts.rs:176
 #: crates/desk-ui/src/object_text_pane.rs:44 crates/desk-ui/src/shortcuts.rs:92
@@ -5889,7 +5889,7 @@ msgstr "Nav komentāru vai izmaiņu"
 #: crates/desk-ui/src/review_bar.rs:173
 msgid "{n} Comment or Change"
 msgid_plural "{n} Comments & Changes"
-msgstr[0] "{n} komentārs vai izmaiņa"
+msgstr[0] "{n} komentārs un izmaiņa"
 msgstr[1] "{n} komentāri un izmaiņas"
 msgstr[2] "{n} komentāru un izmaiņu"
 

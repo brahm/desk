@@ -332,7 +332,7 @@ msgstr ""
 #. (itstool) path: info/desc
 #: help/C/index.page:13
 msgid "The guide to Desk Writer, the word processor of Desk."
-msgstr "Desk Writer, Desk teksta redaktora, rokasgrāmata."
+msgstr "Desk Writer, Desk tekstapstrādes programmas, rokasgrāmata."
 
 #. (itstool) path: page/title
 #: help/C/index.page:16
