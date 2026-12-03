@@ -120,6 +120,7 @@ is not on it.
 | `en_GB` | English (UK) | yes | yes |
 | `eo` | Esperanto | yes | yes |
 | `es` | Spanish | yes | yes |
+| `eu` | Basque | yes | yes |
 | `fa` | Persian | yes | yes |
 | `fr` | French | yes | yes |
 | `hi` | Hindi | yes | yes |

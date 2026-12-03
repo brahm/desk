@@ -4198,8 +4198,8 @@ paragraph, and objects on a second page.
   Indonesian, Hindi, Korean, Persian, Italian, Polish, Ukrainian,
   Punjabi, Dutch, Romanian, Greek, Hungarian, Kazakh, Serbian, in
   Cyrillic and in Latin letters, Czech, Swedish, Slovak, Bulgarian,
-  Belarusian, Catalan, the English of the UK and
-  Esperanto.
+  Belarusian, Catalan, the English of the UK,
+  Esperanto and Basque.
 
 ## Decisions, with their reasons and consequences
 
