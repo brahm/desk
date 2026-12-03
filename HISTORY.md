@@ -148,6 +148,9 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 * Fixed: When the preview of a recording plays to its end, or cannot
   play, its button offers Preview again, and one click plays it again
   (#395).
+* Fixed: A movie or sound never plays the bytes of one taken out
+  before it, such as an earlier take of the same length in Record
+  Audio (#NNN).
 * Fixed: The units of the fields of the Inspector show as their
   symbols, such as pt, % and °, in every language, also where a
   translation does not start with the unit, as in Korean, Hindi, Czech
