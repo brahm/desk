@@ -124,6 +124,7 @@ is not on it.
 | `fa` | Persian | yes | yes |
 | `fr` | French | yes | yes |
 | `gl` | Galician | yes | yes |
+| `he` | Hebrew | yes | yes |
 | `hi` | Hindi | yes | yes |
 | `hu` | Hungarian | yes | yes |
 | `id` | Indonesian | yes | yes |
