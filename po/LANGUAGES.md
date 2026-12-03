@@ -125,8 +125,8 @@ is not on it.
 | `fr` | French | yes | yes |
 | `gl` | Galician | yes | yes |
 | `he` | Hebrew | yes | yes |
-| `hr` | Croatian | yes | yes |
 | `hi` | Hindi | yes | yes |
+| `hr` | Croatian | yes | yes |
 | `hu` | Hungarian | yes | yes |
 | `id` | Indonesian | yes | yes |
 | `it` | Italian | yes | yes |

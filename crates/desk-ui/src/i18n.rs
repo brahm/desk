@@ -962,12 +962,19 @@ mod tests {
             lookup(Some(catalog), "thousands separator\u{4},").unwrap()[0],
             "."
         );
-        // Three forms: 1 and 21 riječ, 2 to 4 riječi, 0, 5 and 11 riječi.
-        let words = lookup(Some(catalog), "{n} word").unwrap();
-        for (n, form) in [(1, 0), (21, 0), (2, 1), (4, 1), (0, 2), (5, 2), (11, 2)] {
-            assert_eq!(catalog.plural.form(n), form, "{n}");
+        // Three forms: 1 and 21 znak, 2 to 4 znaka, 0, 5 and 11 znakova.
+        let characters = lookup(Some(catalog), "{n} character").unwrap();
+        for (n, text) in [
+            (1, "{n} znak"),
+            (21, "{n} znak"),
+            (2, "{n} znaka"),
+            (4, "{n} znaka"),
+            (0, "{n} znakova"),
+            (5, "{n} znakova"),
+            (11, "{n} znakova"),
+        ] {
+            assert_eq!(characters[catalog.plural.form(n)], text, "{n}");
         }
-        assert_eq!(words[0], "{n} riječ");
         // Pages and the sheets of Tables have words of their own.
         assert_eq!(lookup(Some(catalog), "Page").unwrap()[0], "Stranica");
         assert_eq!(lookup(Some(catalog), "Sheet").unwrap()[0], "List");
