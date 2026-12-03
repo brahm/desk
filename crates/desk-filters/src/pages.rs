@@ -494,8 +494,8 @@ fn para_attrs(properties: &Properties) -> ParaAttrs {
             3 => Alignment::Justify,
             _ => Alignment::Left,
         }),
-        // The field of the direction is read once a document saved by
-        // Pages 15.4 shows it (step 9 of W6).
+        // The direction is not in the styles: the current Pages keeps it
+        // with the text, which the paragraph reads (W071).
         direction: None,
         line_spacing: match properties.get("lineSpacing") {
             Some(Value::LineSpacing { mode, amount }) if amount.is_finite() => Some(match mode {
@@ -1156,10 +1156,17 @@ impl<'a> Importer<'a> {
         let mut style = self.body;
         let mut attrs = ParaAttrs::default();
         let mut base = CharAttrs::default();
+        // Whether the paragraph aligns to the start of its lines, as the
+        // Natural alignment of Pages does and as its default is.
+        let mut natural = true;
         if let Some(found) = source.style.as_deref().and_then(|s| sheet.find(s))
             && found.family == Family::Paragraph
         {
             let chain = sheet.ancestry(found);
+            natural = chain
+                .iter()
+                .find(|s| s.properties.number("alignment").is_some())
+                .is_none_or(|s| s.properties.number("alignmentNatural").is_some());
             let (named, anonymous) = self.base(&chain, Family::Paragraph);
             style = named.unwrap_or(self.body);
             (attrs, base) = merged(&chain, anonymous);
@@ -1168,6 +1175,14 @@ impl<'a> Importer<'a> {
                 .find_map(|s| s.properties.get("listStyle"))
             {
                 attrs.list_style = self.list_value(value)?;
+            }
+        }
+        // From right to left, the start of the lines is on the right: a
+        // natural alignment is Align Right, as Pages 15.4 lights it.
+        if source.right_to_left {
+            attrs.direction = Some(desk_model::Direction::RightToLeft);
+            if natural {
+                attrs.alignment = Some(Alignment::Right);
             }
         }
         let styles = self.document.styles();
@@ -1197,6 +1212,9 @@ impl<'a> Importer<'a> {
             }
             if let Some(bookmark) = &run.bookmark {
                 run_attrs.bookmark = Some(Some(bookmark.as_str().into()));
+            }
+            if let Some(reading) = &run.ruby {
+                run_attrs.ruby = Some(Some(reading.clone()));
             }
             if let Some(field) = &run.comment {
                 if self.in_body {
@@ -1885,8 +1903,9 @@ pub fn import_logged(source: &iwork::PagesDocument) -> Result<(Document, ImportL
             // A document without body text is laid out page by page
             // (INT-03).
             layout_pages: (!source.has_body).then_some(source.pages.max(1)),
-            // Where Pages '09 keeps vertical text is not known (W071).
-            vertical: false,
+            // Where Pages '09 keeps vertical text is not known; the
+            // current Pages keeps it in the document (W071).
+            vertical: source.vertical,
         },
     })?;
     // Whether Pages hyphenates and forms ligatures at all, from the

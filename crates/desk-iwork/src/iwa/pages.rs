@@ -61,6 +61,8 @@ pub mod kind {
     pub const SECTION_STYLE: u32 = 2024;
     /// A link.
     pub const LINK: u32 = 2032;
+    /// The reading of a run, its phonetic guide.
+    pub const RUBY: u32 = 2042;
     /// The number of the page, or the number of pages.
     pub const PAGE_FIELD: u32 = 2043;
     /// The objects placed on the pages.
@@ -152,6 +154,8 @@ pub fn read_with(
         document.drawables = reader.placed(group);
     }
     document.has_body = true;
+    // Vertical Text of the Document tab (39), seen on the Mac (B-097).
+    document.vertical = root.uint(39) == Some(1);
     for _ in 0..archive.damaged {
         reader.skip("archive");
     }
@@ -390,12 +394,16 @@ fn character_properties(m: Message<'_>, out: &mut Vec<(String, Value)>) {
 /// The paragraph properties of a style.
 fn paragraph_properties(m: Message<'_>, out: &mut Vec<(String, Value)>) {
     let float = |n| m.float(n).map(f64::from);
-    // Left, right, centre, justified; natural (4) is left.
+    // Left, right, centre, justified; natural (4) is left, and is the
+    // start of the line, on the right from right to left (W071).
     number(
         out,
         "alignment",
         m.uint(1).map(|a| if a > 3 { 0.0 } else { a as f64 }),
     );
+    if m.uint(1) == Some(4) {
+        out.push(("alignmentNatural".into(), Value::Number(1.0)));
+    }
     if let Some(c) = m.message(6).and_then(color) {
         out.push(("paragraphFill".into(), Value::Color(c)));
     }
@@ -606,15 +614,16 @@ impl Reader<'_> {
         }
         // Pages 15.4 keeps the three sets of headers in every master and
         // says in fields of their own whether the first page shows none
-        // (19: Hide on First Page of Section) and whether left and right
-        // pages differ (28), both 1 with both options on; a file without
-        // them is different where it has headers of their own (B-097).
+        // (28: Hide on First Page of Section) and whether left and right
+        // pages differ (19), each 1 with its option on, as documents with
+        // one option at a time show; a file without them is different
+        // where it has headers of their own (B-097).
         if master.uint(19).is_some() || master.uint(28).is_some() {
             first = false;
-            left = master.uint(28) == Some(1);
+            left = master.uint(19) == Some(1);
             properties.push((
                 "pageMasterHideFirst".to_owned(),
-                Value::Number(f64::from(u8::from(master.uint(19) == Some(1)))),
+                Value::Number(f64::from(u8::from(master.uint(28) == Some(1)))),
             ));
         }
         for (name, set) in [
@@ -682,6 +691,12 @@ impl Reader<'_> {
         let attachments = table(text, 9);
         let links = table(text, 11);
         let notes = table(text, 16);
+        // The readings of runs (18), and the direction of each paragraph
+        // (24: 1 from right to left), as Pages 15.4 saves them (B-097).
+        let rubies = table(text, 18);
+        let directions = table(text, 24);
+        let mut ruby: Option<std::sync::Arc<str>> = None;
+        let mut rtl = false;
         let comments = table(text, 23);
         // The page masters of the body: where each section starts, with
         // its headers and footers.
@@ -695,7 +710,7 @@ impl Reader<'_> {
         } else {
             Vec::new()
         };
-        let mut next = [0usize; 10];
+        let mut next = [0usize; 12];
         let mut paragraphs = Vec::new();
         let mut paragraph = Paragraph::default();
         let mut attrs = Attrs::default();
@@ -721,6 +736,18 @@ impl Reader<'_> {
             }
             if let Some((_, e)) = starting(&lists, &mut next[7], here).last() {
                 list = e.reference(2);
+            }
+            if let Some((_, e)) = starting(&directions, &mut next[11], here).last() {
+                rtl = e.uint(2) == Some(1);
+            }
+            paragraph.right_to_left = rtl;
+            if let Some((_, e)) = starting(&rubies, &mut next[10], here).last() {
+                ruby = e
+                    .reference(2)
+                    .and_then(|id| archive.get_of(id, kind::RUBY))
+                    .and_then(|r| r.string(2))
+                    .filter(|r| !r.is_empty())
+                    .map(std::sync::Arc::from);
             }
             if let Some((_, e)) = starting(&characters, &mut next[2], here).last() {
                 attrs.style = e.reference(2).map(style_ident);
@@ -798,13 +825,15 @@ impl Reader<'_> {
                     Some(run)
                         if run.field.is_none()
                             && run.style == attrs.style
-                            && run.link == attrs.link =>
+                            && run.link == attrs.link
+                            && run.ruby == ruby =>
                     {
                         run.text.push(shown);
                     }
                     _ => paragraph.runs.push(Run {
                         style: attrs.style.clone(),
                         link: attrs.link.clone(),
+                        ruby: ruby.clone(),
                         text: shown.to_string(),
                         ..Run::default()
                     }),
@@ -832,6 +861,10 @@ impl Reader<'_> {
         {
             paragraph.section = Some(section);
         }
+        if let Some((_, e)) = starting(&directions, &mut next[11], at).last() {
+            rtl = e.uint(2) == Some(1);
+        }
+        paragraph.right_to_left = rtl;
         if !paragraph.runs.is_empty() || paragraphs.is_empty() || paragraph.section.is_some() {
             self.in_list(&mut paragraph, list);
             paragraphs.push(paragraph);

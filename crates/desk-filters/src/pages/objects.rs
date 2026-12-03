@@ -725,8 +725,10 @@ impl Builder<'_, '_> {
                 };
                 // Turned and described as the 3D Object tab says (B-093):
                 // about its Y axis is the yaw, about its X axis the pitch
-                // and about its Z axis the roll.
-                let (yaw, pitch, roll) = model_turn(*turn);
+                // and about its Z axis the roll. A turn of Pages about Y
+                // takes the right of the model away from the viewer, and
+                // the yaw of Desk toward it: seen on the Mac (B-097).
+                let (yaw, pitch, roll) = model_turn((-turn.0, turn.1, turn.2));
                 let mut model = model.turned(yaw, pitch).rolled(roll);
                 model.description = drawable.description.as_deref().map(Arc::from);
                 ObjectKind::Model(model)
@@ -981,6 +983,7 @@ fn table_of(source: &iwork::Table) -> desk_model::Table {
     let mut table = desk_model::Table::new(source.rows(), source.cols());
     table.name = source.name.clone();
     table.options.show_name = source.name_shown;
+    table.options.right_to_left = source.right_to_left;
     let thousandths = |pt: f64| (pt * 1000.0).round().clamp(1000.0, f64::from(u32::MAX)) as u32;
     for (c, width) in source.widths.iter().enumerate() {
         table.set_width(c as u32, thousandths(*width));
