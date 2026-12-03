@@ -451,7 +451,7 @@ msgstr "Sudėtinės juostos"
 #: crates/desk-ui/src/chart_pane.rs:33 crates/desk-ui/src/tab_stops.rs:53
 #: crates/desk-ui/src/window/tables.rs:157
 msgid "Line"
-msgstr "Linijinė"
+msgstr "Linija"
 
 #: crates/desk-ui/src/chart_pane.rs:34 crates/desk-ui/src/window/tables.rs:158
 msgid "Area"
@@ -1009,7 +1009,7 @@ msgstr "Viduje, gale"
 #: crates/desk-ui/src/chart_pane.rs:565 crates/desk-ui/src/objects_pane.rs:298
 #: crates/desk-ui/src/table_pane.rs:380
 msgid "Middle"
-msgstr "Vidurys"
+msgstr "Viduryje"
 
 #: crates/desk-ui/src/chart_pane.rs:566
 msgid "Inside Base"
