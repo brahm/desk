@@ -480,8 +480,8 @@ msgid ""
 "headers and footers, and where its page numbers start."
 msgstr ""
 "מקטע מתחיל עם <guiseq><gui>הכנסה</gui><gui>מעבר</gui><gui>מעבר מקטע</gui></"
-"guiseq>. הלשונית <gui>מקטע</gui> קובעת את הטורים, הכותרות העליונות והתחתונות "
-"שלו, ואת המקום שבו מתחיל מספור העמודים שלו."
+"guiseq>. הלשונית <gui>מקטע</gui> קובעת את העמודות, הכותרות העליונות "
+"והתחתונות שלו, ואת המקום שבו מתחיל מספור העמודים שלו."
 
 #. (itstool) path: page/p
 #: help/C/pages-setup.page:29

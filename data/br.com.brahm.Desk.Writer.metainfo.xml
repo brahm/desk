@@ -359,7 +359,7 @@
     <p xml:lang="he">
       Desk Writer נמצא בפיתוח. הטקסט, הסגנונות, הרשימות, המקטעים, הערות
       השוליים, תוכני העניינים, התמונות, הצורות, תיבות הטקסט, המדיה,
-      הטבלאות והתרשימים מוכנים, בחלון עם מסמכים בלשוניות, חלונית העיצוב
+      הטבלאות והתרשימים מוכנים, בחלון עם מסמכים בלשוניות, חלונית הפורמט
       לצידו, ושמירה אוטומטית עם גרסאות. הערות ומעקב אחר שינויים, תבניות,
       קובצי Word והדפסה יגיעו בהמשך.
     </p>
@@ -517,7 +517,7 @@
       <caption xml:lang="fa">گزارشی با صفحهٔ قالب در کنارش</caption>
       <caption xml:lang="fr">Un rapport avec le panneau Format à côté</caption>
       <caption xml:lang="gl">Un informe co panel Formato ao lado</caption>
-      <caption xml:lang="he">דוח עם חלונית העיצוב לצידו</caption>
+      <caption xml:lang="he">דוח עם חלונית הפורמט לצידו</caption>
       <caption xml:lang="hi">बगल में प्रारूप फलक के साथ एक रिपोर्ट</caption>
       <caption xml:lang="hu">Egy jelentés a Formátum panellel mellette</caption>
       <caption xml:lang="id">Laporan dengan panel Format di sampingnya</caption>

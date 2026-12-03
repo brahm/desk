@@ -3168,23 +3168,23 @@ msgstr "קו חוצה (_S)"
 
 #: crates/desk-ui/src/format_pane.rs:314
 msgid "1 Column"
-msgstr "טור אחד"
+msgstr "עמודה אחת"
 
 #: crates/desk-ui/src/format_pane.rs:315
 msgid "2 Columns"
-msgstr "2 טורים"
+msgstr "2 עמודות"
 
 #: crates/desk-ui/src/format_pane.rs:316
 msgid "3 Columns"
-msgstr "3 טורים"
+msgstr "3 עמודות"
 
 #: crates/desk-ui/src/format_pane.rs:317
 msgid "4 Columns"
-msgstr "4 טורים"
+msgstr "4 עמודות"
 
 #: crates/desk-ui/src/format_pane.rs:323
 msgid "Col_umns"
-msgstr "טורים (_U)"
+msgstr "עמודות (_U)"
 
 #: crates/desk-ui/src/format_pane.rs:333
 msgid "_Right to Left"
@@ -4040,27 +4040,27 @@ msgstr "שוליים ימניים של העמוד"
 #: crates/desk-ui/src/tables/inspector.rs:180
 #: crates/desk-ui/src/undo_names.rs:24
 msgid "Columns"
-msgstr "טורים"
+msgstr "עמודות"
 
 #: crates/desk-ui/src/layout_pane.rs:257
 msgid "Gap Between Columns"
-msgstr "רווח בין הטורים"
+msgstr "רווח בין העמודות"
 
 #: crates/desk-ui/src/layout_pane.rs:259
 msgid "Equal Column Width"
-msgstr "טורים ברוחב שווה"
+msgstr "עמודות ברוחב שווה"
 
 #: crates/desk-ui/src/layout_pane.rs:263
 msgid "Column Widths"
-msgstr "רוחבי הטורים"
+msgstr "רוחבי העמודות"
 
 #: crates/desk-ui/src/layout_pane.rs:269
 msgid "Column {n}"
-msgstr "טור {n}"
+msgstr "עמודה {n}"
 
 #: crates/desk-ui/src/layout_pane.rs:273
 msgid "Gap After Column {n}"
-msgstr "רווח אחרי טור {n}"
+msgstr "רווח אחרי עמודה {n}"
 
 #: crates/desk-ui/src/layout_pane.rs:278
 msgid "Before Layout"
@@ -4080,7 +4080,7 @@ msgstr "שוליים ימניים"
 
 #: crates/desk-ui/src/layout_pane.rs:284
 msgid "The columns and margins of the layout at the cursor"
-msgstr "הטורים והשוליים של הפריסה שבסמן"
+msgstr "העמודות והשוליים של הפריסה שבסמן"
 
 #: crates/desk-ui/src/layout_pane.rs:294
 msgid "Section Starts On"
@@ -4857,11 +4857,11 @@ msgstr "התחלה מחדש בכל מקטע"
 
 #: crates/desk-ui/src/notes_pane.rs:158
 msgid "Space Between Notes"
-msgstr "רווח בין ההערות"
+msgstr "רווח בין הערות השוליים"
 
 #: crates/desk-ui/src/notes_pane.rs:160
 msgid "Note at the Cursor"
-msgstr "ההערה שבסמן"
+msgstr "הערת השוליים שבסמן"
 
 #: crates/desk-ui/src/notes_pane.rs:164
 msgid "Mark of Its Own"
@@ -8319,7 +8319,7 @@ msgstr "עריכת נתוני התרשים"
 
 #: crates/desk-ui/src/undo_names.rs:73
 msgid "Edit Note"
-msgstr "עריכת ההערה"
+msgstr "עריכת הערת השוליים"
 
 #: crates/desk-ui/src/undo_names.rs:74
 msgid "Edit Presenter Notes"
@@ -8601,11 +8601,11 @@ msgstr "הזזה לאב של המקטע"
 
 #: crates/desk-ui/src/undo_names.rs:221
 msgid "Note Mark"
-msgstr "סימן הערה"
+msgstr "סימן הערת השוליים"
 
 #: crates/desk-ui/src/undo_names.rs:222
 msgid "Note Text"
-msgstr "טקסט ההערה"
+msgstr "טקסט הערת השוליים"
 
 #: crates/desk-ui/src/undo_names.rs:224
 msgid "Page Setup"
@@ -9595,7 +9595,7 @@ msgstr "מעבר עמוד (_P)"
 
 #: crates/desk-ui/src/window/header.rs:437
 msgid "_Column Break"
-msgstr "מעבר טור (_C)"
+msgstr "מעבר עמודה (_C)"
 
 #: crates/desk-ui/src/window/header.rs:438
 msgid "_Layout Break"
@@ -9642,11 +9642,11 @@ msgstr "הערת שוליים (_N)"
 
 #: crates/desk-ui/src/window/header.rs:464
 msgid "Ne_xt Note"
-msgstr "ההערה הבאה (_X)"
+msgstr "הערת השוליים הבאה (_X)"
 
 #: crates/desk-ui/src/window/header.rs:465
 msgid "Pre_vious Note"
-msgstr "ההערה הקודמת (_V)"
+msgstr "הערת השוליים הקודמת (_V)"
 
 #: crates/desk-ui/src/window/header.rs:477
 msgid "_Document"
