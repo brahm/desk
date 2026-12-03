@@ -874,6 +874,30 @@ mod tests {
     }
 
     #[test]
+    fn gnm_09_basque_is_built_in() {
+        let catalog = choose(&["eu_ES.UTF-8", "eu_ES", "eu", "C"]).expect("eu");
+        assert_eq!(catalog.language, "eu");
+        assert_eq!(lookup(Some(catalog), "_Save").unwrap()[0], "_Gorde");
+        assert_eq!(
+            lookup(Some(catalog), "_Undo {action}").unwrap()[0],
+            "Deseg_in: {action}"
+        );
+        // A full stop between thousands.
+        assert_eq!(
+            lookup(Some(catalog), "thousands separator\u{4},").unwrap()[0],
+            "."
+        );
+        // A noun after a number stays as it is: 1, 0 and 2 hitz.
+        let words = lookup(Some(catalog), "{n} word").unwrap();
+        for n in [1, 0, 2] {
+            assert_eq!(words[catalog.plural.form(n)], "{n} hitz", "{n}");
+        }
+        // Pages and the sheets of Tables have words of their own.
+        assert_eq!(lookup(Some(catalog), "Page").unwrap()[0], "Orrialdea");
+        assert_eq!(lookup(Some(catalog), "Sheet").unwrap()[0], "Orria");
+    }
+
+    #[test]
     fn gnm_09_persian_is_built_in() {
         let catalog = choose(&["fa_IR.UTF-8", "fa_IR", "fa", "C"]).expect("fa");
         assert_eq!(catalog.language, "fa");
