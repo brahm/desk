@@ -113,6 +113,7 @@ is not on it.
 |---|---|---|---|
 | `be` | Belarusian | yes | yes |
 | `bg` | Bulgarian | yes | yes |
+| `ca` | Catalan | yes | yes |
 | `cs` | Czech | yes | yes |
 | `de` | German | yes | yes |
 | `el` | Greek | yes | yes |

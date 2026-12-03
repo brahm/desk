@@ -9,6 +9,7 @@
   <summary>Write and lay out documents</summary>
   <summary xml:lang="be">Пісаць і верстаць дакументы</summary>
   <summary xml:lang="bg">Писане и оформление на документи</summary>
+  <summary xml:lang="ca">Escriviu i compagineu documents</summary>
   <summary xml:lang="cs">Psaní a rozvržení dokumentů</summary>
   <summary xml:lang="de">Dokumente schreiben und gestalten</summary>
   <summary xml:lang="el">Γράψτε και μορφοποιήστε έγγραφα</summary>
@@ -55,6 +56,13 @@
       Той съчетава обработката на текст и оформлението на страници в едно
       приложение, запазва текст OpenDocument и отваря документите на
       Pages ’09.
+    </p>
+    <p xml:lang="ca">
+      El Desk Writer és el processador de textos del Desk, un paquet
+      ofimàtic d’aplicacions senzilles i centrades, fetes per a treballar
+      juntes i amb el GNOME. Fa el tractament de textos i la disposició de
+      pàgines en una sola aplicació, desa text OpenDocument i obre els
+      documents del Pages ’09.
     </p>
     <p xml:lang="cs">
       Desk Writer je textový procesor Desku, kancelářského balíku
@@ -234,6 +242,15 @@
       документи в раздели, панела „Формат“ до тях и автоматично запазване
       с версии. Коментарите и проследяването на промените, шаблоните,
       файловете на Word и печатът предстоят.
+    </p>
+    <p xml:lang="ca">
+      El Desk Writer està en desenvolupament. El text, els estils, les
+      llistes, les seccions, les notes, les taules de continguts, les
+      imatges, les formes, els quadres de text, el contingut multimèdia,
+      les taules i els gràfics ja estan fets, en una finestra amb els
+      documents en pestanyes, la subfinestra Format al costat i el desament
+      automàtic amb versions. Els comentaris i el registre de canvis, les
+      plantilles, els fitxers del Word i la impressió encara han d’arribar.
     </p>
     <p xml:lang="cs">
       Desk Writer je ve vývoji. Text, styly, seznamy, oddíly, poznámky,
@@ -428,6 +445,7 @@
       <caption>A report with the Format pane beside it</caption>
       <caption xml:lang="be">Справаздача з панэллю «Фармат» побач</caption>
       <caption xml:lang="bg">Доклад с панела „Формат“ до него</caption>
+      <caption xml:lang="ca">Un informe amb la subfinestra Format al costat</caption>
       <caption xml:lang="cs">Zpráva s panelem Formát vedle</caption>
       <caption xml:lang="de">Ein Bericht mit dem Bereich „Format“ daneben</caption>
       <caption xml:lang="el">Μια αναφορά με το πάνελ Μορφή δίπλα</caption>
@@ -458,6 +476,7 @@
       <caption>The Fonts popover, from the Family row</caption>
       <caption xml:lang="be">Выплыўное акно «Шрыфты», адкрытае з радка «Сямейства»</caption>
       <caption xml:lang="bg">Изскачащият прозорец „Шрифтове“, отворен от реда „Семейство“</caption>
+      <caption xml:lang="ca">La finestra emergent Tipus de lletra, oberta des de la fila Família</caption>
       <caption xml:lang="cs">Vyskakovací nabídka Písma otevřená z řádku Rodina</caption>
       <caption xml:lang="de">Das Menü der Schriften, aus der Zeile „Familie“ geöffnet</caption>
       <caption xml:lang="el">Το αναδυόμενο μενού Γραμματοσειρές, ανοιγμένο από τη γραμμή Οικογένεια</caption>
@@ -488,6 +507,7 @@
       <caption>Find, in the header bar</caption>
       <caption xml:lang="be">Пошук на загалоўнай панэлі</caption>
       <caption xml:lang="bg">Търсене в заглавната лента</caption>
+      <caption xml:lang="ca">Cerca, a la barra de capçalera</caption>
       <caption xml:lang="cs">Hledání v záhlaví okna</caption>
       <caption xml:lang="de">Suchen, in der Titelleiste</caption>
       <caption xml:lang="el">Εύρεση στη γραμμή κεφαλίδας</caption>
@@ -518,6 +538,7 @@
       <caption>The same window in the dark style</caption>
       <caption xml:lang="be">Тое ж акно ў цёмным стылі</caption>
       <caption xml:lang="bg">Същият прозорец в тъмен стил</caption>
+      <caption xml:lang="ca">La mateixa finestra en l’estil fosc</caption>
       <caption xml:lang="cs">Totéž okno v tmavém stylu</caption>
       <caption xml:lang="de">Dasselbe Fenster im dunklen Stil</caption>
       <caption xml:lang="el">Το ίδιο παράθυρο με το σκούρο στυλ</caption>
