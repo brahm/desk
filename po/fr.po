@@ -4227,17 +4227,17 @@ msgstr "Sans titre"
 msgid "Recover Unsaved Changes?"
 msgstr "Récupérer les modifications non enregistrées ?"
 
-#: crates/desk-ui/src/lib.rs:971
+#: crates/desk-ui/src/lib.rs:974
 msgid ""
 "{app} closed unexpectedly. The changes to this document were kept: {names}."
-msgid_plural ""
+msgstr ""
+"{app} s’est fermé de façon inattendue. Les modifications de ce document ont été conservées : {names}."
+
+#: crates/desk-ui/src/lib.rs:976
+msgid ""
 "{app} closed unexpectedly. The changes to these documents were kept: {names}."
-msgstr[0] ""
-"{app} s’est fermé de façon inattendue. Les modifications de ce document ont "
-"été conservées : {names}."
-msgstr[1] ""
-"{app} s’est fermé de façon inattendue. Les modifications de ces documents "
-"ont été conservées : {names}."
+msgstr ""
+"{app} s’est fermé de façon inattendue. Les modifications de ces documents ont été conservées : {names}."
 
 #: crates/desk-ui/src/lib.rs:979 crates/desk-ui/src/window.rs:3797
 #: crates/desk-ui/src/window.rs:3844

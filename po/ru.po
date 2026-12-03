@@ -4233,15 +4233,16 @@ msgstr "Без имени"
 msgid "Recover Unsaved Changes?"
 msgstr "Восстановить несохранённые изменения?"
 
-#: crates/desk-ui/src/lib.rs:971
+#: crates/desk-ui/src/lib.rs:974
 msgid ""
 "{app} closed unexpectedly. The changes to this document were kept: {names}."
-msgid_plural ""
+msgstr ""
+"{app} неожиданно завершилось. Изменения сохранены: {names}."
+
+#: crates/desk-ui/src/lib.rs:976
+msgid ""
 "{app} closed unexpectedly. The changes to these documents were kept: {names}."
-msgstr[0] "{app} неожиданно завершилось. Изменения сохранены: {names}."
-msgstr[1] ""
-"{app} неожиданно завершилось. Изменения этих документов сохранены: {names}."
-msgstr[2] ""
+msgstr ""
 "{app} неожиданно завершилось. Изменения этих документов сохранены: {names}."
 
 #: crates/desk-ui/src/lib.rs:979 crates/desk-ui/src/window.rs:3797

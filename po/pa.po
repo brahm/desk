@@ -4211,13 +4211,17 @@ msgstr "ਬੇਨਾਮ"
 msgid "Recover Unsaved Changes?"
 msgstr "ਨਾ ਸੰਭਾਲੀਆਂ ਤਬਦੀਲੀਆਂ ਮੁੜ ਹਾਸਲ ਕਰਨੀਆਂ ਹਨ?"
 
-#: crates/desk-ui/src/lib.rs:971
+#: crates/desk-ui/src/lib.rs:974
 msgid ""
 "{app} closed unexpectedly. The changes to this document were kept: {names}."
-msgid_plural ""
+msgstr ""
+"{app} ਅਚਾਨਕ ਬੰਦ ਹੋ ਗਿਆ। ਇਸ ਦਸਤਾਵੇਜ਼ ਦੀਆਂ ਤਬਦੀਲੀਆਂ ਰੱਖੀਆਂ ਗਈਆਂ: {names}।"
+
+#: crates/desk-ui/src/lib.rs:976
+msgid ""
 "{app} closed unexpectedly. The changes to these documents were kept: {names}."
-msgstr[0] "{app} ਅਚਾਨਕ ਬੰਦ ਹੋ ਗਿਆ। ਇਸ ਦਸਤਾਵੇਜ਼ ਦੀਆਂ ਤਬਦੀਲੀਆਂ ਰੱਖੀਆਂ ਗਈਆਂ: {names}।"
-msgstr[1] "{app} ਅਚਾਨਕ ਬੰਦ ਹੋ ਗਿਆ। ਇਹਨਾਂ ਦਸਤਾਵੇਜ਼ਾਂ ਦੀਆਂ ਤਬਦੀਲੀਆਂ ਰੱਖੀਆਂ ਗਈਆਂ: {names}।"
+msgstr ""
+"{app} ਅਚਾਨਕ ਬੰਦ ਹੋ ਗਿਆ। ਇਹਨਾਂ ਦਸਤਾਵੇਜ਼ਾਂ ਦੀਆਂ ਤਬਦੀਲੀਆਂ ਰੱਖੀਆਂ ਗਈਆਂ: {names}।"
 
 #: crates/desk-ui/src/lib.rs:979 crates/desk-ui/src/window.rs:3797
 #: crates/desk-ui/src/window.rs:3844

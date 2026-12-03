@@ -4234,14 +4234,17 @@ msgstr "Be pavadinimo"
 msgid "Recover Unsaved Changes?"
 msgstr "Atkurti neįrašytus pakeitimus?"
 
-#: crates/desk-ui/src/lib.rs:971
+#: crates/desk-ui/src/lib.rs:974
 msgid ""
 "{app} closed unexpectedly. The changes to this document were kept: {names}."
-msgid_plural ""
+msgstr ""
+"{app} netikėtai užsivėrė. Išlaikyti pakeitimai: {names}."
+
+#: crates/desk-ui/src/lib.rs:976
+msgid ""
 "{app} closed unexpectedly. The changes to these documents were kept: {names}."
-msgstr[0] "{app} netikėtai užsivėrė. Išlaikyti pakeitimai: {names}."
-msgstr[1] "{app} netikėtai užsivėrė. Išlaikyti pakeitimai: {names}."
-msgstr[2] "{app} netikėtai užsivėrė. Išlaikyti pakeitimai: {names}."
+msgstr ""
+"{app} netikėtai užsivėrė. Išlaikyti pakeitimai: {names}."
 
 #: crates/desk-ui/src/lib.rs:979 crates/desk-ui/src/window.rs:3797
 #: crates/desk-ui/src/window.rs:3844

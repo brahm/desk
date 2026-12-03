@@ -4207,14 +4207,17 @@ msgstr "Атаусыз"
 msgid "Recover Unsaved Changes?"
 msgstr "Сақталмаған өзгерістерді қалпына келтіру керек пе?"
 
-#: crates/desk-ui/src/lib.rs:971
+#: crates/desk-ui/src/lib.rs:974
 msgid ""
 "{app} closed unexpectedly. The changes to this document were kept: {names}."
-msgid_plural ""
+msgstr ""
+"{app} күтпеген жерден жабылды. Мына құжаттағы өзгерістер сақталды: {names}."
+
+#: crates/desk-ui/src/lib.rs:976
+msgid ""
 "{app} closed unexpectedly. The changes to these documents were kept: {names}."
-msgstr[0] ""
-"{app} күтпеген жерден жабылды. Мына құжаттардағы өзгерістер сақталды: "
-"{names}."
+msgstr ""
+"{app} күтпеген жерден жабылды. Мына құжаттардағы өзгерістер сақталды: {names}."
 
 #: crates/desk-ui/src/lib.rs:979 crates/desk-ui/src/window.rs:3797
 #: crates/desk-ui/src/window.rs:3844

@@ -4226,17 +4226,17 @@ msgstr "Névtelen"
 msgid "Recover Unsaved Changes?"
 msgstr "Visszaállítja a nem mentett módosításokat?"
 
-#: crates/desk-ui/src/lib.rs:971
+#: crates/desk-ui/src/lib.rs:974
 msgid ""
 "{app} closed unexpectedly. The changes to this document were kept: {names}."
-msgid_plural ""
+msgstr ""
+"A(z) {app} váratlanul bezárult. A dokumentum módosításai megmaradtak: {names}."
+
+#: crates/desk-ui/src/lib.rs:976
+msgid ""
 "{app} closed unexpectedly. The changes to these documents were kept: {names}."
-msgstr[0] ""
-"A(z) {app} váratlanul bezárult. A dokumentum módosításai megmaradtak: "
-"{names}."
-msgstr[1] ""
-"A(z) {app} váratlanul bezárult. A dokumentumok módosításai megmaradtak: "
-"{names}."
+msgstr ""
+"A(z) {app} váratlanul bezárult. A dokumentumok módosításai megmaradtak: {names}."
 
 #: crates/desk-ui/src/lib.rs:979 crates/desk-ui/src/window.rs:3797
 #: crates/desk-ui/src/window.rs:3844
