@@ -13,7 +13,7 @@ use std::rc::Rc;
 use adw::prelude::*;
 use desk_model::workbook::{Grid, ItemKind, Sheet, SheetItem, Workbook};
 
-use crate::i18n::{n_, tr};
+use crate::i18n::{n_, tr, trc};
 
 /// The name of the level of the format.
 pub(super) const FORMAT: &str = "format";
@@ -177,7 +177,7 @@ impl Inspector {
         headers.add(&header_columns);
         headers.add(&footer_rows);
         let rows = spin_row(&tr("Rows"), 1.0, 9999.0);
-        let columns = spin_row(&tr("Columns"), 1.0, 999.0);
+        let columns = spin_row(&trc("table", "Columns"), 1.0, 999.0);
         let size = adw::PreferencesGroup::builder()
             .title(tr("Rows and Columns"))
             .build();

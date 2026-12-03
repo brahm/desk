@@ -4041,9 +4041,13 @@ msgstr "Right Page Margin"
 
 #: crates/desk-ui/src/layout_pane.rs:256 crates/desk-ui/src/objects_pane.rs:306
 #: crates/desk-ui/src/ruler.rs:589 crates/desk-ui/src/ruler.rs:611
-#: crates/desk-ui/src/table_pane.rs:287
-#: crates/desk-ui/src/tables/inspector.rs:180
 #: crates/desk-ui/src/undo_names.rs:24
+msgid "Columns"
+msgstr "Columns"
+
+#: crates/desk-ui/src/table_pane.rs:290
+#: crates/desk-ui/src/tables/inspector.rs:180
+msgctxt "table"
 msgid "Columns"
 msgstr "Columns"
 
@@ -4701,7 +4705,12 @@ msgstr "Add a Folder"
 msgid "Start"
 msgstr "Start"
 
-#: crates/desk-ui/src/media_pane.rs:95 crates/desk-ui/src/record_dialog.rs:136
+#: crates/desk-ui/src/media_pane.rs:95
+msgid "Stop"
+msgstr "Stop"
+
+#: crates/desk-ui/src/record_dialog.rs:138
+msgctxt "recording"
 msgid "Stop"
 msgstr "Stop"
 

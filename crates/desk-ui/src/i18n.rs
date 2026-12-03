@@ -981,6 +981,21 @@ mod tests {
     }
 
     #[test]
+    fn gnm_09_columns_of_a_table_and_stop_of_a_recording_have_contexts() {
+        // Lithuanian names the columns of a page and of a table apart.
+        let lt = choose(&["lt"]).expect("lt");
+        assert_eq!(lookup(Some(lt), "Columns").unwrap()[0], "Skiltys");
+        assert_eq!(
+            lookup(Some(lt), "table\u{4}Columns").unwrap()[0],
+            "Stulpeliai"
+        );
+        // The end of a movie, and the button that stops a recording.
+        let pt = choose(&["pt_BR"]).expect("pt_BR");
+        assert_eq!(lookup(Some(pt), "Stop").unwrap()[0], "Fim");
+        assert_eq!(lookup(Some(pt), "recording\u{4}Stop").unwrap()[0], "Parar");
+    }
+
+    #[test]
     fn gnm_09_slovenian_is_built_in() {
         let catalog = choose(&["sl_SI.UTF-8", "sl_SI", "sl", "C"]).expect("sl");
         assert_eq!(catalog.language, "sl");

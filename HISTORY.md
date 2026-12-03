@@ -140,6 +140,11 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 * Fixed: The offer to recover unsaved changes speaks of one document
   or many, also in languages where 21 or 101 take the form of one
   (#393).
+* Fixed: The columns of a table are named apart from the columns of a
+  page, as Lithuanian, Latvian, Russian, Ukrainian and Belarusian
+  name them, and the button that stops the preview of a recording
+  apart from where a movie stops; the end of a movie no longer reads
+  as a command in nine languages (#394).
 * Fixed: The units of the fields of the Inspector show as their
   symbols, such as pt, % and °, in every language, also where a
   translation does not start with the unit, as in Korean, Hindi, Czech

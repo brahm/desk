@@ -20,7 +20,7 @@ use std::sync::Arc;
 
 use crate::compact;
 use crate::formatting::EditorOf;
-use crate::i18n::{n_, tr};
+use crate::i18n::{n_, tr, trc};
 
 /// The data formats of the menu, in the order of iWork (TAB-28).
 pub(crate) const FORMATS: [&str; 9] = [
@@ -284,7 +284,10 @@ impl TableGroups {
         table.add(&last_tab);
 
         let rows = spin(n_("Rows"), 1.0, 1000.0);
-        let cols = spin(n_("Columns"), 1.0, 1000.0);
+        // The columns of a table, which some languages name otherwise
+        // than the columns of a page.
+        let cols = compact::SpinRow::with_range(1.0, 1000.0, 1.0);
+        cols.set_title(&trc("table", "Columns"));
         let rows_cols = compact::Group::builder()
             .title(tr("Rows and Columns"))
             .build();
