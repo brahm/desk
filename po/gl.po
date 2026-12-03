@@ -1857,7 +1857,7 @@ msgstr "_Deter"
 #: crates/desk-ui/src/drop_cap_pane.rs:47
 #: crates/desk-ui/src/drop_cap_pane.rs:84 crates/desk-ui/src/undo_names.rs:58
 msgid "Drop Cap"
-msgstr "Capital"
+msgstr "Letra capitular"
 
 #: crates/desk-ui/src/drop_cap_pane.rs:48
 msgid "The first letters as tall as several lines"
@@ -1934,7 +1934,7 @@ msgstr "Raio das esquinas"
 #: crates/desk-ui/src/drop_cap_styles.rs:165
 #: crates/desk-ui/src/drop_cap_styles.rs:169
 msgid "Drop Cap Styles"
-msgstr "Estilos de capital"
+msgstr "Estilos de letra capitular"
 
 #: crates/desk-ui/src/drop_cap_styles.rs:142
 msgid "Save as New Style"
@@ -1943,11 +1943,11 @@ msgstr "Gardar como estilo novo"
 #: crates/desk-ui/src/drop_cap_styles.rs:291
 #: crates/desk-ui/src/undo_names.rs:59
 msgid "Drop Cap Style"
-msgstr "Estilo de capital"
+msgstr "Estilo de letra capitular"
 
 #: crates/desk-ui/src/drop_cap_styles.rs:309
 msgid "Apply Drop Cap Style"
-msgstr "Aplicar o estilo de capital"
+msgstr "Aplicar o estilo de letra capitular"
 
 #: crates/desk-ui/src/drop_cap_styles.rs:310
 msgid "Redefine Style from Selection"
@@ -4393,7 +4393,7 @@ msgstr "Ligazón dunha presentación"
 
 #: crates/desk-ui/src/links_pane.rs:484
 msgid "To"
-msgstr "A"
+msgstr "Para"
 
 #: crates/desk-ui/src/links_pane.rs:486
 msgid "Bookmark in the Document"
@@ -10261,7 +10261,7 @@ msgstr "liñas só debaixo das palabras ou a través delas"
 
 #: crates/desk-writer/src/warnings.rs:40
 msgid "drop caps"
-msgstr "capitais"
+msgstr "letras capitulares"
 
 #: crates/desk-writer/src/warnings.rs:41
 msgid "hidden text, which is shown"
