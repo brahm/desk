@@ -188,7 +188,12 @@ impl TextEditor {
     /// look of new tables.
     pub fn insert_table_of(&self, style: Option<desk_model::StyleId>) {
         let setup = self.state.borrow().layout.setup;
-        let room = setup.width.to_pt() - setup.margin_left.to_pt() - setup.margin_right.to_pt();
+        let mut room = setup.width.to_pt() - setup.margin_left.to_pt() - setup.margin_right.to_pt();
+        // As wide as the first column of the text, when it has more.
+        let columns = setup.layout.columns;
+        if columns.count > 1 {
+            room *= f64::from(columns.widths[0]) / 1_000_000.0;
+        }
         let mut table = new_table(room);
         if let Some(entry) = style.and_then(|s| self.document().table_styles().get(s).cloned()) {
             entry.look.apply_to(&mut table);
