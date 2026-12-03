@@ -132,6 +132,13 @@ impl Dialog {
             return;
         };
         let player = gtk::MediaFile::for_file(&file);
+        // At the end of the sound, the button offers Preview again.
+        let button = self.preview.downgrade();
+        player.connect_ended_notify(move |player| {
+            if let (true, Some(button)) = (player.is_ended(), button.upgrade()) {
+                button.set_label(&tr("Preview"));
+            }
+        });
         player.play();
         // The button stops the preview; the "Stop" of a movie is where it
         // ends.
@@ -143,9 +150,11 @@ impl Dialog {
     fn stop_preview(&self) -> bool {
         self.preview.set_label(&tr("Preview"));
         match self.player.take() {
+            // A preview that played to its end has stopped already, and
+            // the click plays it again.
             Some(player) => {
                 player.pause();
-                true
+                !player.is_ended()
             }
             None => false,
         }
