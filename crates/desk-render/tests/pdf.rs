@@ -378,6 +378,7 @@ fn obj_35_obj_37_obj_41_gradients_line_ends_and_shadows_are_painted() {
                 offset: Length::from_pt(10.0 * std::f64::consts::SQRT_2),
                 blur: Length::ZERO,
                 opacity: 100,
+                ..ObjectShadow::default()
             });
             square.wrap = Wrap::Through;
             edit.add_object(square)?;
@@ -1032,6 +1033,7 @@ fn iop_07_objects_and_their_effects_look_the_same_on_screen_and_in_the_pdf() {
                 offset: Length::from_pt(10.0 * std::f64::consts::SQRT_2),
                 blur: Length::ZERO,
                 opacity: 100,
+                ..ObjectShadow::default()
             });
             square.style.reflection = Some(60);
             square.wrap = Wrap::Through;

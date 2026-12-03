@@ -6,7 +6,7 @@
 use desk_layout::{DocumentLayout, Page, PlacedBlock, PlacedLine, PlacedObject};
 use desk_model::{
     BorderSides, Fill, FrameStyle, Gradient, ImageFill, LineEnd, LineStyle, ObjectKind, Picture,
-    PictureFrame, Rgba, Shape, Wrap,
+    PictureFrame, Rgba, ShadowKind, Shape, Wrap,
 };
 use desk_text::FontData;
 
@@ -1415,8 +1415,9 @@ fn object_body_item(placed: &PlacedObject) -> Item {
         let (dx, dy) = shadow.offset_xy();
         let mut color = shadow.color;
         color.a = (u16::from(color.a) * u16::from(shadow.opacity.min(100)) / 100) as u8;
+        let caster = shadow_caster(shadow.kind, &object, transform, (x, y, w, h));
         items.push(Item::CastShadow {
-            items: vec![object.clone()],
+            items: vec![caster],
             offset: (dx as f32, dy as f32),
             blur: shadow.blur.to_pt() as f32,
             color,
@@ -1444,6 +1445,67 @@ fn object_body_item(placed: &PlacedObject) -> Item {
         transform: [1.0, 0.0, 0.0, 1.0, 0.0, 0.0],
         opacity,
         items,
+    }
+}
+
+/// What casts the shadow of a kind (B-098): the object itself for a drop
+/// shadow; for a contact shadow, the object as it stands on the page laid
+/// flat on the ground, its height times the sine of the angle it is seen
+/// from, its middle at its foot; for a curved shadow, its frame with its
+/// foot bent by the curvature, turned as the object is.
+fn shadow_caster(
+    kind: ShadowKind,
+    object: &Item,
+    transform: [f32; 6],
+    (x, y, w, h): (f32, f32, f32, f32),
+) -> Item {
+    match kind.clamped() {
+        ShadowKind::Drop => object.clone(),
+        ShadowKind::Contact { perspective } => {
+            // The top and the foot of the object as it stands.
+            let ys = [(x, y), (x + w, y), (x, y + h), (x + w, y + h)]
+                .map(|(px, py)| transform[1] * px + transform[3] * py + transform[5]);
+            let top = ys.iter().copied().fold(f32::INFINITY, f32::min);
+            let foot = ys.iter().copied().fold(f32::NEG_INFINITY, f32::max);
+            let middle = (top + foot) / 2.0;
+            // Seen from the ground itself the shadow would have no height, and
+            // a transform with none has no inverse: a sliver at least.
+            let k = (perspective as f32 / 100.0).to_radians().sin().max(1e-3);
+            Item::Group {
+                transform: [1.0, 0.0, 0.0, k, 0.0, foot - middle * k],
+                opacity: 1.0,
+                items: vec![object.clone()],
+            }
+        }
+        ShadowKind::Curved { curvature } => {
+            // The middle of the foot moves by up to half the height, and
+            // a curve whose control points move together moves its middle
+            // three quarters as far.
+            let bend = curvature as f32 / 100.0 * h / 2.0 / 0.75;
+            let foot = y + h;
+            Item::Group {
+                transform,
+                opacity: 1.0,
+                items: vec![Item::Path {
+                    path: vec![
+                        PathOp::Move(x, y),
+                        PathOp::Line(x + w, y),
+                        PathOp::Line(x + w, foot),
+                        PathOp::Curve(
+                            x + w * 2.0 / 3.0,
+                            foot + bend,
+                            x + w / 3.0,
+                            foot + bend,
+                            x,
+                            foot,
+                        ),
+                        PathOp::Close,
+                    ],
+                    fill: Some(Paint::Color(Rgba::BLACK)),
+                    stroke: None,
+                }],
+            }
+        }
     }
 }
 
@@ -2329,4 +2391,78 @@ fn chart_items(laid: &desk_layout::ChartLayout, x: f32, y: f32) -> Vec<Item> {
         }
     }
     items
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const IDENTITY: [f32; 6] = [1.0, 0.0, 0.0, 1.0, 0.0, 0.0];
+
+    #[test]
+    fn b098_a_contact_shadow_lies_flat_at_the_foot_of_the_object() {
+        let object = Item::Group {
+            transform: IDENTITY,
+            opacity: 1.0,
+            items: Vec::new(),
+        };
+        let frame = (10.0, 20.0, 40.0, 60.0);
+        // Seen from 30 degrees, half as tall, its middle at the foot.
+        let caster = shadow_caster(
+            ShadowKind::Contact { perspective: 3000 },
+            &object,
+            IDENTITY,
+            frame,
+        );
+        let Item::Group { transform, .. } = caster else {
+            panic!("{caster:?}")
+        };
+        let y = |y: f32| transform[3] * y + transform[5];
+        assert!((transform[3] - 0.5).abs() < 1e-6, "{transform:?}");
+        assert!((y(20.0) - 65.0).abs() < 1e-4 && (y(80.0) - 95.0).abs() < 1e-4);
+        // Seen from the ground, still a sliver, which can be undone.
+        let Item::Group { transform, .. } = shadow_caster(
+            ShadowKind::Contact { perspective: 0 },
+            &object,
+            IDENTITY,
+            frame,
+        ) else {
+            unreachable!()
+        };
+        assert!(transform[3] > 0.0, "{transform:?}");
+        // The drop shadow is cast by the object itself.
+        assert_eq!(
+            shadow_caster(ShadowKind::Drop, &object, IDENTITY, frame),
+            object
+        );
+    }
+
+    #[test]
+    fn b098_a_curved_shadow_bends_its_foot() {
+        let object = Item::Group {
+            transform: IDENTITY,
+            opacity: 1.0,
+            items: Vec::new(),
+        };
+        let caster = shadow_caster(
+            ShadowKind::Curved { curvature: -50 },
+            &object,
+            IDENTITY,
+            (10.0, 20.0, 40.0, 60.0),
+        );
+        let Item::Group { items, .. } = caster else {
+            panic!("{caster:?}")
+        };
+        let Item::Path { path, .. } = &items[0] else {
+            panic!("{items:?}")
+        };
+        // Its middle rises by a quarter of the height: the curve of the
+        // foot passes through 80 less 15 halfway along.
+        let PathOp::Curve(_, y1, _, y2, x, y) = path[3] else {
+            panic!("{path:?}")
+        };
+        let middle = 0.125 * 80.0 + 0.375 * y1 + 0.375 * y2 + 0.125 * y;
+        assert!((middle - 65.0).abs() < 1e-4, "{middle}");
+        assert_eq!((x, y), (10.0, 80.0));
+    }
 }

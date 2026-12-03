@@ -208,6 +208,21 @@ These sit on the `style:graphic-properties` of the graphic style of a
   give a sharp shadow. Desk also reads `loext:shadow-blur`, which
   LibreOffice writes for the same thing.
 
+#### `desk:shadow-kind`, `desk:shadow-perspective`, `desk:shadow-curvature`
+
+- **Feature:** the contact and curved shadows of Pages 15.4 (OBJ-37,
+  B-098).
+- **Value:** `desk:shadow-kind` is `drop`, `contact`, a shadow on the
+  ground at the foot of the object, or `curved`, the shadow of an object
+  whose foot curls; absent, the kind of the parent style, or a drop
+  shadow.
+  `desk:shadow-perspective` is how far above the ground a contact shadow
+  is seen from, an angle in degrees (`10deg`); `desk:shadow-curvature`
+  is how far the foot of a curved shadow bends, a percentage of half the
+  height of the object from `-100%` to `100%`, its middle rising below
+  zero.
+- **Fallback:** the drop shadow of the other attributes of the shadow.
+
 ### Object styles (`style:graphic-properties` of a named style)
 
 #### `desk:object-style`

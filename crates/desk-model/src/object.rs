@@ -1248,6 +1248,54 @@ pub struct ObjectShadow {
     pub blur: Length,
     /// How opaque it is, in percent.
     pub opacity: u8,
+    /// Which shadow of Pages 15.4 it is: one cast behind the object, one
+    /// on the ground under it, or one under a curled object (B-098).
+    pub kind: ShadowKind,
+}
+
+/// Which shadow an object casts, as Shadow of the Style tab of Pages 15.4
+/// offers them (B-098).
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+pub enum ShadowKind {
+    /// Drop Shadow: the object cast behind it, offset and blurred.
+    #[default]
+    Drop,
+    /// Contact Shadow: the object laid on the ground at its foot, seen
+    /// from above at an angle.
+    Contact {
+        /// How far above the ground the object is seen from, in
+        /// hundredths of a degree, from 0 up to 9000: the shadow is as
+        /// deep as the object is tall times the sine of the angle.
+        perspective: i32,
+    },
+    /// Curved Shadow: the shadow of an object whose foot curls, deeper at
+    /// its corners than at its middle, or the other way.
+    Curved {
+        /// How far the foot of the shadow bends, in percent from -100 up
+        /// to 100 of half the height of the object: below zero its middle
+        /// rises, as Pages makes it at first.
+        curvature: i32,
+    },
+}
+
+impl ShadowKind {
+    /// The contact shadow of Pages 15.4, seen from 10 degrees above.
+    pub const CONTACT: Self = Self::Contact { perspective: 1000 };
+    /// The curved shadow of Pages 15.4, its middle risen a little.
+    pub const CURVED: Self = Self::Curved { curvature: -12 };
+
+    /// The same kind with its measure within the range it takes.
+    pub fn clamped(self) -> Self {
+        match self {
+            Self::Drop => Self::Drop,
+            Self::Contact { perspective } => Self::Contact {
+                perspective: perspective.clamp(0, 9000),
+            },
+            Self::Curved { curvature } => Self::Curved {
+                curvature: curvature.clamp(-100, 100),
+            },
+        }
+    }
 }
 
 impl Default for ObjectShadow {
@@ -1259,6 +1307,7 @@ impl Default for ObjectShadow {
             offset: Length::from_points(5),
             blur: Length::from_points(4),
             opacity: 75,
+            kind: ShadowKind::Drop,
         }
     }
 }

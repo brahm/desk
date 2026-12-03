@@ -402,6 +402,7 @@ pub(crate) fn export_table(
                         }
                         .to_owned(),
                     ),
+                    wrap_option: (!style.wrap).then(|| "no-wrap".to_owned()),
                     ..odf::TableProperties::default()
                 },
                 paragraph: odf::ParagraphProperties {
@@ -600,6 +601,7 @@ pub(crate) fn import_table(source: &odf::TextDocument, odf_table: &odf::Table) -
                 Some("bottom") => VAlign::Bottom,
                 _ => VAlign::Top,
             };
+            look.wrap = p.table.wrap_option.as_deref() != Some("no-wrap");
             look.h_align = match p.paragraph.align {
                 Some(odf::TextAlign::Start | odf::TextAlign::Left) => HAlign::Left,
                 Some(odf::TextAlign::Center) => HAlign::Center,

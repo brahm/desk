@@ -16,7 +16,7 @@
 
 use super::{Reader, color};
 use crate::iwa::proto::Message;
-use crate::pages::ObjectShadow;
+use crate::pages::{ObjectShadow, ShadowKind};
 use crate::sf::{Color, Properties, Stroke, StrokePattern, Value};
 
 /// The types of the styles of objects.
@@ -83,17 +83,42 @@ fn line_end(message: Message<'_>) -> Option<Value> {
 }
 
 /// A shadow (`TSD.ShadowArchive`): its color (1), angle (2), distance
-/// (3), blur (4), opacity (5) and whether it shows (6).
+/// (3), blur (4, a whole number), opacity (5), whether it shows (6) and its kind (7: 0
+/// drop, 1 contact, 2 curved), with the sine of the angle a contact
+/// shadow is seen from (9 → 2) and how far a curved one bends (10 → 1),
+/// as Pages 15.4 saves them (B-098).
 fn shadow(message: Message<'_>) -> Option<ObjectShadow> {
     if message.bool(6) == Some(false) {
         return None;
     }
     let default = ObjectShadow::default();
+    let kind = match message.uint(7) {
+        Some(1) => ShadowKind::Contact {
+            perspective: message
+                .message(9)
+                .and_then(|m| float(m, 2))
+                .map_or(10.0, |s| s.clamp(0.0, 1.0).asin().to_degrees()),
+        },
+        Some(2) => ShadowKind::Curved {
+            curvature: message
+                .message(10)
+                .and_then(|m| float(m, 1))
+                .map_or(-0.12, |c| c.clamp(-1.0, 1.0)),
+        },
+        _ => ShadowKind::Drop,
+    };
     Some(ObjectShadow {
+        kind,
         color: message.message(1).and_then(color).unwrap_or(default.color),
         angle: float(message, 2).unwrap_or(default.angle),
         distance: float(message, 3).unwrap_or(default.distance).max(0.0),
-        radius: float(message, 4).unwrap_or(default.radius).max(0.0),
+        // Pages 15.4 saves the blur as a whole number of points.
+        radius: message
+            .uint(4)
+            .map(|b| b.min(1000) as f64)
+            .or_else(|| float(message, 4))
+            .unwrap_or(default.radius)
+            .max(0.0),
         opacity: float(message, 5).unwrap_or(default.opacity).clamp(0.0, 1.0),
     })
 }

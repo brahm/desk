@@ -382,7 +382,19 @@ impl Reader<'_> {
             _ => {
                 let placement = message.message(1).filter(|m| m.message(1).is_some())?;
                 let path = self.usdz(message)?;
-                (geometry(Some(placement)), DrawableKind::Model { path })
+                // How it is turned (200 → 3): radians about its Y axis
+                // (1), its X axis (2) and its Z axis (3), as Pages 15.4
+                // saves them (B-093).
+                let turn = message.message(200).and_then(|m| m.message(3));
+                let degrees = |n| {
+                    turn.and_then(|t| t.float(n))
+                        .map_or(0.0, |r| f64::from(r).to_degrees())
+                };
+                let turn = (degrees(1), degrees(2), degrees(3));
+                (
+                    geometry(Some(placement)),
+                    DrawableKind::Model { path, turn },
+                )
             }
         };
         let style = match kind_of {
@@ -392,6 +404,19 @@ impl Reader<'_> {
         };
         let mut drawable = drawable(geometry, place, kind);
         (drawable.style, drawable.shadow) = self.look(style);
+        // The Description of a picture or a 3D object, in its drawable
+        // (1 → 8), which screen readers read (B-093).
+        if matches!(
+            drawable.kind,
+            DrawableKind::Image { .. } | DrawableKind::Model { .. }
+        ) {
+            drawable.description = message
+                .message(1)
+                .and_then(|d| d.string(8))
+                .map(str::trim)
+                .filter(|d| !d.is_empty())
+                .map(|d| d.chars().take(MAX_DESCRIPTION).collect());
+        }
         Some(drawable)
     }
 }
@@ -429,6 +454,9 @@ impl Reader<'_> {
     }
 }
 
+/// The longest description of an object that is read, in characters.
+const MAX_DESCRIPTION: usize = 10_000;
+
 /// How deep the fields of an object are looked into for its file.
 const MAX_FIELD_DEPTH: usize = 3;
 
@@ -450,6 +478,7 @@ fn drawable(geometry: Geometry, place: &Place, kind: DrawableKind) -> Drawable {
         shadow: None,
         reflection: None,
         text_layout: None,
+        description: None,
     }
 }
 

@@ -158,6 +158,13 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
   tessellation, as Asymptote writes them in PDF documents: Desk lays
   their NURBS, spheres, cylinders, cones, tori, ruled surfaces and
   compressed patches into triangles (#398).
+* Added: The contact and curved shadows of Pages 15.4, read from
+  current .pages documents, drawn, kept in ODF and offered in the
+  Graphic inspector; merged cells and text that does not wrap in the
+  tables of current documents; and the turn of their 3D objects and the
+  descriptions of their pictures and 3D objects (#399).
+* Fixed: The drop shadows of current .pages documents are as blurred
+  as Pages draws them (#399).
 * Fixed: The units of the fields of the Inspector show as their
   symbols, such as pt, % and °, in every language, also where a
   translation does not start with the unit, as in Korean, Hindi, Czech

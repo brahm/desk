@@ -2068,6 +2068,12 @@ fn with_objects() -> Document {
             );
             ellipse.anchor = Anchor::Paragraph(second);
             ellipse.wrap = Wrap::Behind;
+            // The contact shadow of Pages 15.4, seen from 30 degrees
+            // (B-098).
+            ellipse.style.shadow = Some(desk_model::ObjectShadow {
+                kind: desk_model::ShadowKind::Contact { perspective: 3000 },
+                ..desk_model::ObjectShadow::default()
+            });
             ellipse.style.fill = Some(Fill::Gradient {
                 from: Rgba::rgb(255, 200, 0),
                 to: Rgba::rgb(0, 0, 120),
@@ -2105,6 +2111,10 @@ fn with_objects() -> Document {
                 Frame::from_pt(10.0, 90.0, 80.0, 30.0),
             );
             back.flip_horizontal = true;
+            back.style.shadow = Some(desk_model::ObjectShadow {
+                kind: desk_model::ShadowKind::Curved { curvature: -40 },
+                ..desk_model::ObjectShadow::default()
+            });
             back.style.stroke = Some(Stroke {
                 end: desk_model::LineEnd::Arrow,
                 ..Stroke::new(Rgba::BLACK, Length::from_points(1))

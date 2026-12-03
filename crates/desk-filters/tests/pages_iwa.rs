@@ -521,7 +521,11 @@ fn w169_objects_on_the_pages_and_in_the_text_are_read() {
             50,
             object::IMAGE,
             Writer::new()
-                .message(1, &placement(72.0, 144.0, 200.0, 100.0))
+                // With its Description (B-093).
+                .message(
+                    1,
+                    &placement(72.0, 144.0, 200.0, 100.0).string(8, "A gray square"),
+                )
                 .reference(15, 900),
         ),
         (
@@ -561,6 +565,10 @@ fn w169_objects_on_the_pages_and_in_the_text_are_read() {
     assert_eq!(picture.frame.x, Length::from_pt(72.0));
     assert_eq!(picture.frame.y, Length::from_pt(144.0));
     assert_eq!(picture.frame.width, Length::from_pt(200.0));
+    assert_eq!(
+        picture.picture.description.as_deref(),
+        Some("A gray square")
+    );
     let group = objects
         .iter()
         .find(|o| matches!(o.kind, ObjectKind::Group(_)))
@@ -920,6 +928,72 @@ fn w169_objects_have_the_look_of_their_styles() {
 }
 
 #[test]
+fn b098_contact_and_curved_shadows_are_read() {
+    use desk_iwork::iwa::pages::{object, style};
+    use desk_model::ShadowKind;
+    // The shadow of the style of a shape, as Pages 15.4 saves its kinds:
+    // 7 is the kind, 9 → 2 the sine of the angle a contact shadow is seen
+    // from, 10 → 1 how far a curved one bends.
+    let read = |shadow: Writer| {
+        let own = Writer::new().message(
+            1,
+            &Writer::new().message(11, &Writer::new().message(4, &shadow)),
+        );
+        let bytes = write_archive(&[
+            (
+                1,
+                kind::DOCUMENT,
+                Writer::new().reference(4, 10).reference(3, 30),
+            ),
+            (10, kind::TEXT, Writer::new().string(3, "Body")),
+            (
+                30,
+                kind::PAGE_GROUP,
+                Writer::new().message(
+                    1,
+                    &Writer::new()
+                        .uint(1, 0)
+                        .message(4, &Writer::new().reference(1, 40)),
+                ),
+            ),
+            (
+                40,
+                object::SHAPE,
+                Writer::new().message(
+                    1,
+                    &Writer::new()
+                        .message(1, &placement(0.0, 0.0, 50.0, 50.0))
+                        .reference(2, 300),
+                ),
+            ),
+            (300, style::GRAPHIC, own),
+        ]);
+        let document = read_pages(&flat_file(&[("Index/Document.iwa", bytes)])).unwrap();
+        let shape = document.objects().iter().next().unwrap().clone();
+        shape.style.shadow
+    };
+    let shadow = |kind: u64| {
+        Writer::new()
+            .float(3, 0.0)
+            .uint(4, 28)
+            .float(5, 0.75)
+            .uint(6, 1)
+            .uint(7, kind)
+    };
+    let contact = read(shadow(1).message(9, &Writer::new().float(2, 0.5))).unwrap();
+    assert_eq!(contact.kind, ShadowKind::Contact { perspective: 3000 });
+    assert_eq!((contact.blur, contact.opacity), (Length::from_pt(28.0), 75));
+    let curved = read(shadow(2).message(10, &Writer::new().float(1, -0.123))).unwrap();
+    assert_eq!(curved.kind, ShadowKind::Curved { curvature: -12 });
+    // Bent outward as far as it goes, and a kind that is not known.
+    let outward = read(shadow(2).message(10, &Writer::new().float(1, 4.0))).unwrap();
+    assert_eq!(outward.kind, ShadowKind::Curved { curvature: 100 });
+    assert_eq!(read(shadow(9)).unwrap().kind, ShadowKind::Drop);
+    // A contact shadow that says no angle is seen from 10 degrees.
+    assert_eq!(read(shadow(1)).unwrap().kind, ShadowKind::CONTACT);
+}
+
+#[test]
 fn w169_tables_have_the_look_of_their_styles() {
     use desk_iwork::iwa::pages::{object, table};
     use desk_model::ObjectKind;
@@ -1093,6 +1167,142 @@ fn w169_tables_have_the_look_of_their_styles() {
 }
 
 #[test]
+fn b092_merged_cells_and_text_that_does_not_wrap_are_read() {
+    use desk_iwork::iwa::pages::{object, table};
+    use desk_model::ObjectKind;
+    use desk_model::table::Area;
+    // A table of four rows and three columns, as Pages 15.4 saves its
+    // merged cells: A2:B2 and C3:C4, each a formula of one range (type
+    // 67) whose columns (40 → 3) and rows (40 → 4) say their first and
+    // last, the last the first when it says none. A4 does not wrap its
+    // text: its cell style says 0 in field 3.
+    let range = |cols: Writer, rows: Writer| {
+        let token = Writer::new().uint(1, 67).message(
+            40,
+            &Writer::new().message(3, &cols).message(4, &rows).uint(5, 1),
+        );
+        let tokens = Writer::new()
+            .message(1, &token)
+            .message(1, &Writer::new().uint(1, 16).uint(2, 168));
+        Writer::new().message(1, &tokens)
+    };
+    let merges = Writer::new().message(
+        2,
+        &Writer::new()
+            .uint(2, 3)
+            .message(
+                3,
+                &Writer::new().uint(1, 0).message(
+                    2,
+                    &range(
+                        Writer::new().uint(1, 0).uint(2, 1),
+                        Writer::new().uint(1, 1),
+                    ),
+                ),
+            )
+            .message(
+                3,
+                &Writer::new().uint(1, 1).message(
+                    2,
+                    &range(
+                        Writer::new().uint(1, 2),
+                        Writer::new().uint(1, 2).uint(2, 3),
+                    ),
+                ),
+            )
+            // One cell, and a range beyond the last row, are left out.
+            .message(
+                3,
+                &Writer::new()
+                    .uint(1, 2)
+                    .message(2, &range(Writer::new(), Writer::new().uint(1, 3))),
+            )
+            .message(
+                3,
+                &Writer::new().uint(1, 3).message(
+                    2,
+                    &range(Writer::new(), Writer::new().uint(1, 3).uint(2, 9)),
+                ),
+            ),
+    );
+    let mut cell = vec![5, 0, 0, 0, 0, 0, 0, 0];
+    cell.extend(0x20u32.to_le_bytes());
+    cell.extend(1u32.to_le_bytes());
+    let tile = Writer::new().message(
+        5,
+        &Writer::new()
+            .uint(1, 3)
+            .bytes(6, &cell)
+            .bytes(7, &[0, 0, 0xff, 0xff, 0xff, 0xff]),
+    );
+    let grid = Writer::new()
+        .message(
+            3,
+            &Writer::new().message(1, &Writer::new().uint(1, 0).reference(2, 220)),
+        )
+        .reference(5, 240);
+    let model = Writer::new()
+        .uint(6, 4)
+        .uint(7, 3)
+        .uint(9, 1)
+        .message(4, &grid)
+        .message(47, &merges);
+    let bytes = write_archive(&[
+        (
+            1,
+            kind::DOCUMENT,
+            Writer::new().reference(4, 10).reference(3, 30),
+        ),
+        (10, kind::TEXT, Writer::new().string(3, "Body")),
+        (
+            30,
+            kind::PAGE_GROUP,
+            Writer::new().message(
+                1,
+                &Writer::new()
+                    .uint(1, 0)
+                    .message(4, &Writer::new().reference(1, 200)),
+            ),
+        ),
+        (
+            200,
+            object::TABLE,
+            Writer::new()
+                .message(1, &placement(72.0, 72.0, 200.0, 80.0))
+                .reference(2, 210),
+        ),
+        (210, table::MODEL, model),
+        (220, table::TILE, tile),
+        (
+            240,
+            table::LIST,
+            Writer::new()
+                .uint(1, 4)
+                .message(3, &Writer::new().uint(1, 1).reference(4, 250)),
+        ),
+        (
+            250,
+            table::CELL_STYLE,
+            Writer::new().message(11, &Writer::new().uint(3, 0)),
+        ),
+    ]);
+    let document = read_pages(&flat_file(&[("Index/Document.iwa", bytes)])).unwrap();
+    let objects = document.objects();
+    let ObjectKind::Table(table) = &objects.iter().next().unwrap().kind else {
+        panic!("{objects:?}")
+    };
+    let area = |row, col, rows, cols| Area {
+        row,
+        col,
+        rows,
+        cols,
+    };
+    assert_eq!(table.merges(), &[area(1, 0, 1, 2), area(2, 2, 2, 1)]);
+    assert!(!table.cell(3, 0).style.wrap);
+    assert!(table.cell(3, 1).style.wrap);
+}
+
+#[test]
 fn w169_3d_objects_are_read_with_their_file() {
     use desk_model::ObjectKind;
     // An object of a kind the reader does not know, placed on the page,
@@ -1144,8 +1354,23 @@ fn w169_3d_objects_are_read_with_their_file() {
             50,
             9_999,
             Writer::new()
-                .message(1, &placement(100.0, 120.0, 200.0, 150.0))
-                .message(3, &Writer::new().message(5, &Writer::new().uint(1, 77))),
+                .message(
+                    1,
+                    &placement(100.0, 120.0, 200.0, 150.0).string(8, " A red cube "),
+                )
+                .message(3, &Writer::new().message(5, &Writer::new().uint(1, 77)))
+                // Turned 45 degrees about its Y axis, 30 about its X axis
+                // and 300 about its Z axis, in radians (B-093).
+                .message(
+                    200,
+                    &Writer::new().message(
+                        3,
+                        &Writer::new()
+                            .float(1, 45f32.to_radians())
+                            .float(2, 30f32.to_radians())
+                            .float(3, 300f32.to_radians()),
+                    ),
+                ),
         ),
     ]);
     let document = read_pages(&flat_file(&[
@@ -1157,10 +1382,10 @@ fn w169_3d_objects_are_read_with_their_file() {
     let objects = document.objects();
     assert_eq!(objects.iter().count(), 1);
     let object = objects.iter().next().unwrap();
-    assert!(
-        matches!(object.kind, ObjectKind::Model(_)),
-        "{:?}",
-        object.kind
-    );
+    let ObjectKind::Model(model) = &object.kind else {
+        panic!("{:?}", object.kind)
+    };
+    assert_eq!((model.yaw, model.pitch, model.roll), (4500, 3000, -6000));
+    assert_eq!(model.description.as_deref(), Some("A red cube"));
     assert_eq!(object.frame.width, Length::from_pt(200.0));
 }

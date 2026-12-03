@@ -127,6 +127,8 @@ pub struct TableProperties {
     pub padding: Option<Length>,
     /// `style:vertical-align` of a cell: `top`, `middle` or `bottom`.
     pub vertical_align: Option<String>,
+    /// `fo:wrap-option` of a cell: `wrap` or `no-wrap` (B-092).
+    pub wrap_option: Option<String>,
 }
 
 fn count(e: &Element, name: &str) -> usize {
@@ -533,6 +535,9 @@ pub(crate) fn table_properties(
         vertical_align: cell
             .and_then(|c| c.attr(STYLE, "vertical-align"))
             .map(str::to_owned),
+        wrap_option: cell
+            .and_then(|c| c.attr(fo, "wrap-option"))
+            .map(str::to_owned),
     }
 }
 
@@ -577,6 +582,7 @@ pub(crate) fn write_table_properties(
     if t.background.is_some()
         || t.padding.is_some()
         || t.vertical_align.is_some()
+        || t.wrap_option.is_some()
         || sides.iter().any(|(_, b)| b.is_some())
     {
         w.start("style:table-cell-properties");
@@ -592,6 +598,7 @@ pub(crate) fn write_table_properties(
             w.attr("fo:padding", &padding.to_string());
         }
         w.attr_opt("style:vertical-align", t.vertical_align.as_deref());
+        w.attr_opt("fo:wrap-option", t.wrap_option.as_deref());
         w.end();
     }
 }

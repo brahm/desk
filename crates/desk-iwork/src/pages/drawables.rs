@@ -226,6 +226,10 @@ pub enum DrawableKind {
     Model {
         /// The path of the file in the package, as `Data/cube.usdz`.
         path: String,
+        /// How it is turned, as the 3D Object tab of Pages 15.4 says it:
+        /// the degrees about its Y axis, its X axis and its Z axis
+        /// (B-093).
+        turn: (f64, f64, f64),
     },
     /// An object of Pages '09 the reader does not read yet, by its
     /// element: a picture, a movie or a chart.
@@ -263,6 +267,9 @@ pub struct Drawable {
     /// identifier or object ID: its inset, columns and vertical
     /// alignment.
     pub text_layout: Option<String>,
+    /// What a picture or a 3D object of the current Pages shows, for
+    /// those who cannot see it: its Description (B-093).
+    pub description: Option<String>,
 }
 
 /// The shadow of an object (`SFIUDropShadow`), with what Pages takes when
@@ -279,6 +286,27 @@ pub struct ObjectShadow {
     pub radius: f64,
     /// `inputOpacity`, from 0 to 1.
     pub opacity: f64,
+    /// Which shadow it is: Pages '09 casts only the drop shadow (B-098).
+    pub kind: ShadowKind,
+}
+
+/// Which shadow an object of the current Pages casts (B-098).
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub enum ShadowKind {
+    /// Drop Shadow, the only one of Pages '09.
+    #[default]
+    Drop,
+    /// Contact Shadow, on the ground at the foot of the object.
+    Contact {
+        /// How far above the ground it is seen from, in degrees.
+        perspective: f64,
+    },
+    /// Curved Shadow, under an object whose foot curls.
+    Curved {
+        /// How far its foot bends, from -1 up to 1: below zero its middle
+        /// rises.
+        curvature: f64,
+    },
 }
 
 impl Default for ObjectShadow {
@@ -294,6 +322,7 @@ impl Default for ObjectShadow {
             distance: 6.0,
             radius: 10.0,
             opacity: 0.75,
+            kind: ShadowKind::Drop,
         }
     }
 }
@@ -512,6 +541,7 @@ impl<'a> Reader<'a, '_> {
                                 distance: get("inputDistance").unwrap_or(base.distance),
                                 radius: get("inputRadius").unwrap_or(base.radius),
                                 opacity: get("inputOpacity").unwrap_or(base.opacity),
+                                kind: ShadowKind::Drop,
                             });
                         }
                         Some("SFIUReflection") => {
@@ -724,6 +754,7 @@ impl<'a> Reader<'a, '_> {
                 .child(SF, "text")
                 .and_then(|t| t.attr(SF, "layoutstyle"))
                 .map(str::to_owned),
+            description: None,
         })
     }
 }

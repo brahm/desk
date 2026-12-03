@@ -89,6 +89,9 @@ fn graphic(source: &odf::TextDocument, name: Option<&str>) -> odf::GraphicProper
             shadow_color,
             shadow_opacity,
             shadow_blur,
+            shadow_kind,
+            shadow_perspective,
+            shadow_curvature,
             reflection,
             picture_frame,
             picture_frame_scale,
@@ -302,6 +305,19 @@ fn model_shadow(g: &odf::GraphicProperties) -> desk_model::ObjectShadow {
         opacity: g
             .shadow_opacity
             .map_or(100, |o| o.round().clamp(0.0, 100.0) as u8),
+        kind: match g.shadow_kind.as_deref() {
+            Some("contact") => desk_model::ShadowKind::Contact {
+                perspective: g
+                    .shadow_perspective
+                    .map_or(1000, |p| (p * 100.0).round().clamp(0.0, 9000.0) as i32),
+            },
+            Some("curved") => desk_model::ShadowKind::Curved {
+                curvature: g
+                    .shadow_curvature
+                    .map_or(-12, |c| c.round().clamp(-100.0, 100.0) as i32),
+            },
+            _ => desk_model::ShadowKind::Drop,
+        },
     }
 }
 
@@ -2691,6 +2707,18 @@ impl Exporter<'_> {
             g.shadow_color = Some(odf_color(shadow.color));
             g.shadow_opacity = Some(f64::from(shadow.opacity));
             g.shadow_blur = Some(odf_length(shadow.blur));
+            match shadow.kind {
+                // Named, so that a style may undo the kind of its parent.
+                desk_model::ShadowKind::Drop => g.shadow_kind = Some("drop".into()),
+                desk_model::ShadowKind::Contact { perspective } => {
+                    g.shadow_kind = Some("contact".into());
+                    g.shadow_perspective = Some(f64::from(perspective) / 100.0);
+                }
+                desk_model::ShadowKind::Curved { curvature } => {
+                    g.shadow_kind = Some("curved".into());
+                    g.shadow_curvature = Some(f64::from(curvature));
+                }
+            }
         }
         g
     }
