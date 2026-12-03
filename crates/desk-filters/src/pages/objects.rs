@@ -672,6 +672,7 @@ impl Builder<'_, '_> {
                     }
                 }
                 picture_settings.adjust = adjustments(adjust);
+                picture_settings.description = drawable.description.as_deref().map(Arc::from);
                 picture_settings.alpha_kept = alpha_mask
                     .as_deref()
                     .and_then(|m| alpha_outline(m, geometry.natural));
@@ -714,7 +715,7 @@ impl Builder<'_, '_> {
             }
             DrawableKind::Table(table) => ObjectKind::Table(Arc::new(table_of(table))),
             // A 3D object of the current Pages keeps its file (B-088).
-            DrawableKind::Model { path } => {
+            DrawableKind::Model { path, turn } => {
                 let Some(model) = self
                     .source
                     .file(path)
@@ -722,6 +723,16 @@ impl Builder<'_, '_> {
                 else {
                     return Ok(None);
                 };
+                // Turned and described as the 3D Object tab says (B-093):
+                // about its Y axis is the yaw, about its X axis the pitch
+                // and about its Z axis the roll.
+                // Within a half turn each way, as 300 degrees is -60.
+                let hundredths =
+                    |d: f64| (((d + 180.0).rem_euclid(360.0) - 180.0) * 100.0).round() as i32;
+                let mut model = model
+                    .turned(hundredths(turn.0), hundredths(turn.1))
+                    .rolled(hundredths(turn.2));
+                model.description = drawable.description.as_deref().map(Arc::from);
                 ObjectKind::Model(model)
             }
             DrawableKind::Other(_) => return Ok(None),
@@ -787,6 +798,15 @@ impl Builder<'_, '_> {
             offset: Length::from_pt(shadow.distance.max(0.0)),
             blur: Length::from_pt(shadow.radius.max(0.0)),
             opacity: (shadow.opacity * 100.0).round().clamp(0.0, 100.0) as u8,
+            kind: match shadow.kind {
+                iwork::ShadowKind::Drop => desk_model::ShadowKind::Drop,
+                iwork::ShadowKind::Contact { perspective } => desk_model::ShadowKind::Contact {
+                    perspective: (perspective * 100.0).round().clamp(0.0, 9000.0) as i32,
+                },
+                iwork::ShadowKind::Curved { curvature } => desk_model::ShadowKind::Curved {
+                    curvature: (curvature * 100.0).round().clamp(-100.0, 100.0) as i32,
+                },
+            },
         });
         if object.holds_text() && !text.iter().all(desk_model::Paragraph::is_empty) {
             // Pages lays the text of a shape out from its top, aligned as

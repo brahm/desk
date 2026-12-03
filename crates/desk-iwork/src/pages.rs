@@ -23,7 +23,8 @@ pub use tables::{
 };
 
 pub use drawables::{
-    AlignmentGuide, Drawable, DrawableKind, Geometry, ObjectShadow, Place, ShapePath, TextWrap,
+    AlignmentGuide, Drawable, DrawableKind, Geometry, ObjectShadow, Place, ShadowKind, ShapePath,
+    TextWrap,
 };
 
 /// A line break inside a paragraph (`sf:lnbr`), as the model writes it.
@@ -334,7 +335,7 @@ impl PagesDocument {
                     paths.push(path.clone());
                     paths.extend(poster.clone());
                 }
-                DrawableKind::Model { path } => paths.push(path.clone()),
+                DrawableKind::Model { path, .. } => paths.push(path.clone()),
                 DrawableKind::Group(objects) => stack.extend(objects),
                 _ => {}
             }

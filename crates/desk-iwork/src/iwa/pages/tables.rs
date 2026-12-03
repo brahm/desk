@@ -68,6 +68,8 @@ const MAX_LINES: u64 = 10_000;
 
 /// The most cells a table is read with.
 const MAX_GRID: u64 = 100_000;
+/// The most merged cells a table is read with.
+const MAX_MERGES: usize = 10_000;
 
 /// The height of a row and the width of a column that the table does not
 /// give, in points.
@@ -468,6 +470,7 @@ impl<'a> Reader<'a> {
                 cols: 1,
             })
             .collect();
+        merge_cells(model, rows, cols, &mut cells);
         cells.sort_by_key(|c| (c.row, c.col));
         table.cells = cells;
         self.table_looks(model, &styled, &mut table);
@@ -513,6 +516,13 @@ impl<'a> Reader<'a> {
                 if fill != Value::Null {
                     look.cell.0.push(("fill".to_owned(), fill));
                 }
+            }
+            // Wrap Text in Cell, which Pages 15.4 saves off as 0 (B-092).
+            if let Some(wrap) = props.uint(3) {
+                let value = Value::Number(if wrap == 0 { 0.0 } else { 1.0 });
+                look.cell
+                    .0
+                    .push(("SFTCellTextWrapProperty".to_owned(), value));
             }
             if let Some(align) = props.uint(8).filter(|a| *a <= 2) {
                 let value = Value::Number(align as f64);
@@ -753,6 +763,55 @@ impl<'a> Reader<'a> {
         } else {
             CellContent::Number(number)
         })
+    }
+}
+
+/// The merged cells of a table (field 47 of its model, B-092), each a
+/// formula of one range: a list (2) of entries (3) whose formula (2)
+/// holds, in its tokens (1 → 1), a range of type 67 whose columns (40 →
+/// 3) and rows (40 → 4) each say their first (1) and last (2), the last
+/// the first when it says none. The cell at the top left of each takes
+/// the rows and columns of its range; a range of one cell, or beyond the
+/// table, is left out, and the table leaves out one that overlaps
+/// another.
+fn merge_cells(model: Message<'_>, rows: u32, cols: u32, cells: &mut Vec<TableCell>) {
+    let Some(list) = model.message(47).and_then(|m| m.message(2)) else {
+        return;
+    };
+    for entry in list.messages(3).take(MAX_MERGES) {
+        let Some(range) = entry
+            .message(2)
+            .and_then(|f| f.message(1))
+            .and_then(|t| t.messages(1).find(|t| t.uint(1) == Some(67)))
+            .and_then(|t| t.message(40))
+        else {
+            continue;
+        };
+        let span = |m: Option<Message<'_>>| -> Option<(u32, u32)> {
+            let m = m.unwrap_or_default();
+            let first = u32::try_from(m.uint(1).unwrap_or(0)).ok()?;
+            let last = u32::try_from(m.uint(2).unwrap_or(u64::from(first))).ok()?;
+            (last >= first).then_some((first, last))
+        };
+        let (Some((c0, c1)), Some((r0, r1))) = (span(range.message(3)), span(range.message(4)))
+        else {
+            continue;
+        };
+        if r1 >= rows || c1 >= cols || (r0, c0) == (r1, c1) {
+            continue;
+        }
+        let (span_rows, span_cols) = (r1 - r0 + 1, c1 - c0 + 1);
+        match cells.iter_mut().find(|c| (c.row, c.col) == (r0, c0)) {
+            Some(cell) => (cell.rows, cell.cols) = (span_rows, span_cols),
+            None => cells.push(TableCell {
+                row: r0,
+                col: c0,
+                content: CellContent::Empty,
+                value: CellContent::Empty,
+                rows: span_rows,
+                cols: span_cols,
+            }),
+        }
     }
 }
 

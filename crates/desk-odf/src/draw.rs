@@ -92,6 +92,15 @@ pub struct GraphicProperties {
     /// `desk:shadow-blur`, or `loext:shadow-blur` as LibreOffice writes
     /// it: the radius of the blur of the shadow.
     pub shadow_blur: Option<Length>,
+    /// `desk:shadow-kind`: `contact` or `curved`, the shadows of Pages
+    /// 15.4 other than the drop shadow (B-098).
+    pub shadow_kind: Option<String>,
+    /// `desk:shadow-perspective`: how far above the ground a contact
+    /// shadow is seen from, in degrees.
+    pub shadow_perspective: Option<f64>,
+    /// `desk:shadow-curvature`: how far the foot of a curved shadow bends,
+    /// in percent of the height of the object.
+    pub shadow_curvature: Option<f64>,
     /// `draw:opacity`, in percent.
     pub opacity: Option<f64>,
     /// `desk:fill-tint`: the color laid over a picture that fills the
@@ -746,6 +755,12 @@ pub(crate) fn graphic_properties(e: &Element) -> GraphicProperties {
         shadow_color: e.attr(DRAW, "shadow-color").and_then(Color::parse),
         shadow_opacity: e.attr(DRAW, "shadow-opacity").and_then(parse_percent),
         shadow_blur: length(DESK, "shadow-blur").or_else(|| length(LOEXT, "shadow-blur")),
+        shadow_kind: text(DESK, "shadow-kind"),
+        shadow_perspective: e
+            .attr(DESK, "shadow-perspective")
+            .and_then(|v| v.trim().trim_end_matches("deg").parse().ok())
+            .filter(|v: &f64| v.is_finite()),
+        shadow_curvature: e.attr(DESK, "shadow-curvature").and_then(parse_percent),
         opacity: e.attr(DRAW, "opacity").and_then(parse_percent),
         reflection: e.attr(DESK, "reflection").and_then(parse_percent),
         picture_frame: text(DESK, "picture-frame"),
@@ -837,6 +852,16 @@ pub(crate) fn write_graphic_properties(w: &mut Writer, g: &GraphicProperties) {
         if let Some(length) = length {
             w.attr(name, &length.to_string());
         }
+    }
+    w.attr_opt("desk:shadow-kind", g.shadow_kind.as_deref());
+    if let Some(perspective) = g.shadow_perspective {
+        w.attr(
+            "desk:shadow-perspective",
+            &format!("{}deg", decimal(perspective)),
+        );
+    }
+    if let Some(curvature) = g.shadow_curvature {
+        w.attr("desk:shadow-curvature", &format!("{}%", decimal(curvature)));
     }
     if let Some(color) = g.shadow_color {
         w.attr("draw:shadow-color", &color.to_string());

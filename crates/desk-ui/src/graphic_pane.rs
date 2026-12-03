@@ -13,7 +13,7 @@ use std::rc::Rc;
 use adw::prelude::*;
 use desk_model::{
     BorderStyle, FrameStyle, GraphicStyle, Length, LineEnd, ObjectKind, ObjectShadow, PictureFrame,
-    Rgba, Stroke,
+    Rgba, ShadowKind, Stroke,
 };
 
 use crate::editing::ObjectInfo;
@@ -67,6 +67,11 @@ pub struct GraphicGroup {
     start: compact::ComboRow,
     end: compact::ComboRow,
     shadow: compact::SwitchRow,
+    /// Drop, contact or curved, as in Pages 15.4 (B-098), with the angle
+    /// a contact shadow is seen from and how far a curved one bends.
+    shadow_kind: compact::ComboRow,
+    shadow_perspective: compact::SpinRow,
+    shadow_curvature: compact::SpinRow,
     shadow_color: gtk::ColorDialogButton,
     shadow_color_row: compact::ActionRow,
     shadow_angle: compact::SpinRow,
@@ -136,6 +141,14 @@ impl GraphicGroup {
         let start = combo(&tr("Start of the Line"), &ends);
         let end = combo(&tr("End of the Line"), &ends);
         let shadow = compact::SwitchRow::builder().title(tr("Shadow")).build();
+        let shadow_kind = combo(
+            &tr("Shadow Kind"),
+            &[tr("Drop Shadow"), tr("Contact Shadow"), tr("Curved Shadow")],
+        );
+        let shadow_perspective = spin(&tr("Shadow Perspective"), 0.0, 90.0, 1.0);
+        shadow_perspective.set_subtitle(&tr("Degrees"));
+        let shadow_curvature = spin(&tr("Shadow Curvature"), -100.0, 100.0, 1.0);
+        shadow_curvature.set_subtitle(&tr("Percent"));
         let (shadow_color_row, shadow_color, shadow_colors) = color_row(&tr("Shadow Color"));
         let shadow_angle = spin(&tr("Shadow Angle"), 0.0, 359.0, 1.0);
         shadow_angle.set_subtitle(&tr("Degrees, counterclockwise"));
@@ -170,6 +183,9 @@ impl GraphicGroup {
             start.upcast_ref(),
             end.upcast_ref(),
             shadow.upcast_ref(),
+            shadow_kind.upcast_ref(),
+            shadow_perspective.upcast_ref(),
+            shadow_curvature.upcast_ref(),
             shadow_color_row.upcast_ref(),
             shadow_angle.upcast_ref(),
             shadow_offset.upcast_ref(),
@@ -196,6 +212,9 @@ impl GraphicGroup {
             start,
             end,
             shadow,
+            shadow_kind,
+            shadow_perspective,
+            shadow_curvature,
             shadow_color,
             shadow_color_row,
             shadow_angle,
@@ -323,11 +342,16 @@ impl GraphicGroup {
         let on = changed.clone();
         this.shadow_color
             .connect_rgba_notify(move |_| on("Shadow", Part::Shadow));
+        let on = changed.clone();
+        this.shadow_kind
+            .connect_selected_notify(move |_| on("Shadow", Part::Shadow));
         for row in [
             &this.shadow_angle,
             &this.shadow_offset,
             &this.shadow_blur,
             &this.shadow_opacity,
+            &this.shadow_perspective,
+            &this.shadow_curvature,
         ] {
             let on = changed.clone();
             row.connect_value_notify(move |_| on("Shadow", Part::Shadow));
@@ -389,6 +413,17 @@ impl GraphicGroup {
             offset: Length::from_pt(self.shadow_offset.value()),
             blur: Length::from_pt(self.shadow_blur.value()),
             opacity: self.shadow_opacity.value().round().clamp(0.0, 100.0) as u8,
+            kind: match self.shadow_kind.selected() {
+                1 => ShadowKind::Contact {
+                    perspective: (self.shadow_perspective.value() * 100.0)
+                        .round()
+                        .clamp(0.0, 9000.0) as i32,
+                },
+                2 => ShadowKind::Curved {
+                    curvature: self.shadow_curvature.value().round().clamp(-100.0, 100.0) as i32,
+                },
+                _ => ShadowKind::Drop,
+            },
         })
     }
 
@@ -413,6 +448,10 @@ impl GraphicGroup {
         ] {
             row.set_visible(shadow);
         }
+        let kind = self.shadow_kind.selected();
+        self.shadow_kind.set_visible(shadow);
+        self.shadow_perspective.set_visible(shadow && kind == 1);
+        self.shadow_curvature.set_visible(shadow && kind == 2);
         self.reflection_opacity
             .set_visible(self.reflection.is_active());
         self.title_position.set_visible(self.title.is_active());
@@ -483,6 +522,14 @@ impl GraphicGroup {
         set(&self.shadow_offset, shadow.offset.to_pt());
         set(&self.shadow_blur, shadow.blur.to_pt());
         set(&self.shadow_opacity, f64::from(shadow.opacity));
+        let (kind, perspective, curvature) = match shadow.kind {
+            ShadowKind::Drop => (0, 1000, -12),
+            ShadowKind::Contact { perspective } => (1, perspective, -12),
+            ShadowKind::Curved { curvature } => (2, 1000, curvature),
+        };
+        select(&self.shadow_kind, kind);
+        set(&self.shadow_perspective, f64::from(perspective) / 100.0);
+        set(&self.shadow_curvature, f64::from(curvature));
         if self.reflection.is_active() != style.reflection.is_some() {
             self.reflection.set_active(style.reflection.is_some());
         }

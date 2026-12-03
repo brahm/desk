@@ -42,6 +42,8 @@ fn document_with(change: impl FnOnce(&mut desk_model::Table)) -> Document {
     };
     table.cell_mut(1, 0).style.fill = Some(CellFill::Color(Color::rgb(200, 30, 30)));
     table.cell_mut(1, 0).style.text.bold = true;
+    // A cell whose text does not wrap, kept as fo:wrap-option (B-092).
+    table.cell_mut(2, 0).style.wrap = false;
     table
         .merge(
             Area {
