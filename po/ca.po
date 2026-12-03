@@ -1164,11 +1164,11 @@ msgstr "Personalitzat…"
 
 #: crates/desk-ui/src/comments_page.rs:114
 msgid "Today at {time}"
-msgstr "Avui a les {time}"
+msgstr "Avui, {time}"
 
 #: crates/desk-ui/src/comments_page.rs:116
 msgid "Yesterday at {time}"
-msgstr "Ahir a les {time}"
+msgstr "Ahir, {time}"
 
 #: crates/desk-ui/src/comments_page.rs:182
 #: crates/desk-ui/src/comments_page.rs:403
@@ -10168,11 +10168,11 @@ msgstr "_Restaura"
 
 #: crates/desk-ui/src/window/versions.rs:126
 msgid "The version of {time}"
-msgstr "La versió de les {time}"
+msgstr "Versió: {time}"
 
 #: crates/desk-ui/src/window/versions.rs:134
 msgid "{name} (version of {time})"
-msgstr "{name} (versió de les {time})"
+msgstr "{name} (versió: {time})"
 
 #: crates/desk-ui/src/writing_tools.rs:76
 msgid "Characters Without Spaces"
