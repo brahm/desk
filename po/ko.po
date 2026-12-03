@@ -8106,10 +8106,13 @@ msgid "The page and all its objects will be deleted."
 msgid_plural "The {n} pages and all their objects will be deleted."
 msgstr[0] "페이지 {n}개와 그 안의 모든 개체가 삭제됩니다."
 
-#: crates/desk-ui/src/thumbnails.rs:559
+#: crates/desk-ui/src/thumbnails.rs:563
 msgid "Delete Section?"
-msgid_plural "Delete Sections?"
-msgstr[0] "구역을 삭제할까요?"
+msgstr "구역을 삭제할까요?"
+
+#: crates/desk-ui/src/thumbnails.rs:565
+msgid "Delete Sections?"
+msgstr "구역을 삭제할까요?"
 
 #: crates/desk-ui/src/thumbnails.rs:561
 msgid "The section and all its pages will be deleted."

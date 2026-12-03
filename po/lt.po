@@ -8214,12 +8214,13 @@ msgstr[0] "Bus ištrintas {n} puslapis su visais objektais."
 msgstr[1] "Bus ištrinti {n} puslapiai su visais objektais."
 msgstr[2] "Bus ištrinta {n} puslapių su visais objektais."
 
-#: crates/desk-ui/src/thumbnails.rs:559
+#: crates/desk-ui/src/thumbnails.rs:563
 msgid "Delete Section?"
-msgid_plural "Delete Sections?"
-msgstr[0] "Ištrinti sekciją?"
-msgstr[1] "Ištrinti sekcijas?"
-msgstr[2] "Ištrinti sekcijas?"
+msgstr "Ištrinti sekciją?"
+
+#: crates/desk-ui/src/thumbnails.rs:565
+msgid "Delete Sections?"
+msgstr "Ištrinti sekcijas?"
 
 #: crates/desk-ui/src/thumbnails.rs:561
 msgid "The section and all its pages will be deleted."

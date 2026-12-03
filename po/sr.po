@@ -8222,13 +8222,13 @@ msgstr[1] "{n} стране и сви њихови објекти биће об�
 msgstr[2] "{n} страна и сви њихови објекти биће обрисани."
 msgstr[3] "Страна и сви њени објекти биће обрисани."
 
-#: crates/desk-ui/src/thumbnails.rs:559
+#: crates/desk-ui/src/thumbnails.rs:563
 msgid "Delete Section?"
-msgid_plural "Delete Sections?"
-msgstr[0] "Обрисати одељке?"
-msgstr[1] "Обрисати одељке?"
-msgstr[2] "Обрисати одељке?"
-msgstr[3] "Обрисати одељак?"
+msgstr "Обрисати одељак?"
+
+#: crates/desk-ui/src/thumbnails.rs:565
+msgid "Delete Sections?"
+msgstr "Обрисати одељке?"
 
 #: crates/desk-ui/src/thumbnails.rs:561
 msgid "The section and all its pages will be deleted."

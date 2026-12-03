@@ -8211,12 +8211,13 @@ msgstr[0] "{n} сторінку та всі її об’єкти буде вил
 msgstr[1] "{n} сторінки та всі їхні об’єкти буде вилучено."
 msgstr[2] "{n} сторінок і всі їхні об’єкти буде вилучено."
 
-#: crates/desk-ui/src/thumbnails.rs:559
+#: crates/desk-ui/src/thumbnails.rs:563
 msgid "Delete Section?"
-msgid_plural "Delete Sections?"
-msgstr[0] "Вилучити розділ?"
-msgstr[1] "Вилучити розділи?"
-msgstr[2] "Вилучити розділи?"
+msgstr "Вилучити розділ?"
+
+#: crates/desk-ui/src/thumbnails.rs:565
+msgid "Delete Sections?"
+msgstr "Вилучити розділи?"
 
 #: crates/desk-ui/src/thumbnails.rs:561
 msgid "The section and all its pages will be deleted."

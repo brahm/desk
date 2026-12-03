@@ -8232,13 +8232,13 @@ msgstr[1] "{n} strani in vsi njihovi predmeti bodo izbrisani."
 msgstr[2] "{n} strani in vsi njihovi predmeti bodo izbrisani."
 msgstr[3] "{n} strani in vsi njihovi predmeti bodo izbrisani."
 
-#: crates/desk-ui/src/thumbnails.rs:559
+#: crates/desk-ui/src/thumbnails.rs:563
 msgid "Delete Section?"
-msgid_plural "Delete Sections?"
-msgstr[0] "Ali želite izbrisati odsek?"
-msgstr[1] "Ali želite izbrisati odseka?"
-msgstr[2] "Ali želite izbrisati odseke?"
-msgstr[3] "Ali želite izbrisati odseke?"
+msgstr "Ali želite izbrisati odsek?"
+
+#: crates/desk-ui/src/thumbnails.rs:565
+msgid "Delete Sections?"
+msgstr "Ali želite izbrisati odseke?"
 
 #: crates/desk-ui/src/thumbnails.rs:561
 msgid "The section and all its pages will be deleted."

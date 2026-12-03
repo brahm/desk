@@ -8205,11 +8205,13 @@ msgid_plural "The {n} pages and all their objects will be deleted."
 msgstr[0] "Siden og alle objektene på den slettes."
 msgstr[1] "De {n} sidene og alle objektene på dem slettes."
 
-#: crates/desk-ui/src/thumbnails.rs:559
+#: crates/desk-ui/src/thumbnails.rs:563
 msgid "Delete Section?"
-msgid_plural "Delete Sections?"
-msgstr[0] "Slette inndelingen?"
-msgstr[1] "Slette inndelingene?"
+msgstr "Slette inndelingen?"
+
+#: crates/desk-ui/src/thumbnails.rs:565
+msgid "Delete Sections?"
+msgstr "Slette inndelingene?"
 
 #: crates/desk-ui/src/thumbnails.rs:561
 msgid "The section and all its pages will be deleted."

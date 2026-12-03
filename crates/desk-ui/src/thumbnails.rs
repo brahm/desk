@@ -556,7 +556,14 @@ impl Thumbnails {
             )
         } else {
             (
-                trn("Delete Section?", "Delete Sections?", count),
+                // The heading has no number, so it says one or many
+                // rather than taking the plural form of the count, which
+                // in Slovenian or Russian is the singular for 101 or 21.
+                if count == 1 {
+                    tr("Delete Section?")
+                } else {
+                    tr("Delete Sections?")
+                },
                 trn(
                     "The section and all its pages will be deleted.",
                     "The {n} sections and all their pages will be deleted.",

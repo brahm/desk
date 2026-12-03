@@ -8221,12 +8221,13 @@ msgstr[0] "Strona i wszystkie jej obiekty zostaną usunięte."
 msgstr[1] "{n} strony i wszystkie ich obiekty zostaną usunięte."
 msgstr[2] "{n} stron i wszystkie ich obiekty zostaną usunięte."
 
-#: crates/desk-ui/src/thumbnails.rs:559
+#: crates/desk-ui/src/thumbnails.rs:563
 msgid "Delete Section?"
-msgid_plural "Delete Sections?"
-msgstr[0] "Usunąć sekcję?"
-msgstr[1] "Usunąć sekcje?"
-msgstr[2] "Usunąć sekcje?"
+msgstr "Usunąć sekcję?"
+
+#: crates/desk-ui/src/thumbnails.rs:565
+msgid "Delete Sections?"
+msgstr "Usunąć sekcje?"
 
 #: crates/desk-ui/src/thumbnails.rs:561
 msgid "The section and all its pages will be deleted."

@@ -8233,12 +8233,13 @@ msgstr[0] "Pagina și toate obiectele ei vor fi șterse."
 msgstr[1] "Cele {n} pagini și toate obiectele lor vor fi șterse."
 msgstr[2] "Cele {n} de pagini și toate obiectele lor vor fi șterse."
 
-#: crates/desk-ui/src/thumbnails.rs:559
+#: crates/desk-ui/src/thumbnails.rs:563
 msgid "Delete Section?"
-msgid_plural "Delete Sections?"
-msgstr[0] "Ștergeți secțiunea?"
-msgstr[1] "Ștergeți secțiunile?"
-msgstr[2] "Ștergeți secțiunile?"
+msgstr "Ștergeți secțiunea?"
+
+#: crates/desk-ui/src/thumbnails.rs:565
+msgid "Delete Sections?"
+msgstr "Ștergeți secțiunile?"
 
 #: crates/desk-ui/src/thumbnails.rs:561
 msgid "The section and all its pages will be deleted."
