@@ -23,16 +23,23 @@ const PROBE_TIME: Duration = Duration::from_secs(10);
 const POSTER_SIDE: f64 = 1280.0;
 
 thread_local! {
-    /// The files written for the movies and sounds played, by the
-    /// address and length of their bytes.
-    static FILES: RefCell<HashMap<(usize, usize), PathBuf>> = RefCell::new(HashMap::new());
+    /// The files written for the movies and sounds played, by the length
+    /// and a hash of their bytes: never by their address, which new bytes
+    /// take once old ones are freed.
+    static FILES: RefCell<HashMap<(usize, u64), PathBuf>> = RefCell::new(HashMap::new());
+    /// The files written so far, which numbers their names.
+    static WRITTEN: Cell<usize> = const { Cell::new(0) };
 }
 
 /// A file with the bytes of a movie or a sound, which the player reads:
 /// written once in the cache of the user for the bytes of a document.
 pub fn file_of(media: &Media) -> Option<gio::File> {
-    let data = media.shared_data();
-    let key = (data.as_ptr() as usize, data.len());
+    let data = media.data();
+    let key = (data.len(), {
+        let mut hasher = std::hash::DefaultHasher::new();
+        std::hash::Hasher::write(&mut hasher, data);
+        std::hash::Hasher::finish(&hasher)
+    });
     if let Some(path) = FILES.with(|f| f.borrow().get(&key).cloned())
         && path.exists()
     {
@@ -40,15 +47,15 @@ pub fn file_of(media: &Media) -> Option<gio::File> {
     }
     let dir = glib::user_cache_dir().join("desk").join("media");
     std::fs::create_dir_all(&dir).ok()?;
+    let number = WRITTEN.replace(WRITTEN.get() + 1);
     let name = format!(
-        "{}-{}-{:x}.{}",
+        "{}-{number}-{:x}.{}",
         std::process::id(),
-        FILES.with(|f| f.borrow().len()),
         data.len(),
         media.format().extension()
     );
     let path = dir.join(name);
-    std::fs::write(&path, &data).ok()?;
+    std::fs::write(&path, data).ok()?;
     FILES.with(|f| f.borrow_mut().insert(key, path.clone()));
     Some(gio::File::for_path(path))
 }
@@ -241,4 +248,45 @@ pub fn play(parent: &impl IsA<gtk::Widget>, size: (i32, i32), media: &Media) {
         glib::Propagation::Proceed
     });
     window.present();
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn sound(tag: u8) -> Media {
+        let mut bytes = b"RIFF\0\0\0\0WAVE".to_vec();
+        bytes.extend([tag; 16]);
+        Media::from_bytes(bytes).unwrap()
+    }
+
+    fn read(file: &gio::File) -> Vec<u8> {
+        std::fs::read(file.path().unwrap()).unwrap()
+    }
+
+    #[test]
+    fn w118_the_file_of_a_sound_holds_its_own_bytes() {
+        // Cleaned up even when an assertion fails.
+        struct Clean;
+        impl Drop for Clean {
+            fn drop(&mut self) {
+                clean_up();
+            }
+        }
+        let _clean = Clean;
+        let first = sound(1);
+        let file = file_of(&first).unwrap();
+        // The same bytes keep their file, also as another copy.
+        assert_eq!(file_of(&first).unwrap().path(), file.path());
+        assert_eq!(file_of(&sound(1)).unwrap().path(), file.path());
+        // Other bytes of the same length get their own, also once the
+        // first are gone and new ones may take their address.
+        drop(first);
+        for tag in 2..20 {
+            let next = sound(tag);
+            assert_eq!(read(&file_of(&next).unwrap()), next.data());
+        }
+        clean_up();
+        assert!(!file.path().unwrap().exists());
+    }
 }
