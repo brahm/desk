@@ -1951,9 +1951,17 @@ impl TextEditor {
                     h,
                 ),
             ),
+            // In the middle of the text between the margins, which is the
+            // middle of the page when they are alike.
             None => (
                 self.view.current_page().unwrap_or(0),
-                Frame::from_pt((width - w) / 2.0, (height - h) / 2.0, w, h),
+                Frame::from_pt(
+                    (setup.margin_left.to_pt() + (room_w - w) / 2.0)
+                        .clamp(0.0, (width - w).max(0.0)),
+                    (height - h) / 2.0,
+                    w,
+                    h,
+                ),
             ),
         }
     }

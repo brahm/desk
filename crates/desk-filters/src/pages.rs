@@ -1373,6 +1373,8 @@ fn section(sheet: &Stylesheet, style: Option<&str>) -> Section {
     out.first_page_different = number("pageMasterFirstPageDifferent").is_some_and(|n| n != 0.0);
     out.left_right_different =
         number("pageMasterLeftRightPagesDifferent").is_some_and(|n| n != 0.0);
+    // Hide on First Page of Section, as Pages 15.4 saves it (B-097).
+    out.hide_first = number("pageMasterHideFirst").is_some_and(|n| n != 0.0);
     // Pages saves 1 for a right page (est-12-16-section-headers).
     out.start = match number("startKind") {
         Some(1.0) => SectionStart::RightPage,

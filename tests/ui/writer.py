@@ -3538,7 +3538,9 @@ def tables_and_charts(work):
         press("Tab")
         type_text("30")
         press("Tab")
-        type_text("=B2+C2")
+        # A new table starts in the first cell under its header row, as
+        # in Pages 15.4, which has no header column (B-097).
+        type_text("=A2+B2")
         press("Return")
         wait_for(
             "the cell for the screen reader",
@@ -3550,7 +3552,7 @@ def tables_and_charts(work):
         press("ctrl+s")
         wait_for(
             "the sum in the saved file",
-            lambda: saved_content(letter, r'<table:table-cell [^>]*table:formula="[^"]*B2[^"]*C2[^"]*"')
+            lambda: saved_content(letter, r'<table:table-cell [^>]*table:formula="[^"]*A2[^"]*B2[^"]*"')
             and saved_content(letter, r'<table:table-cell [^>]*office:value="42"'),
         )
         check("typing in the cells and a formula reach the file (TAB-01, TAB-22)", True)

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Desk\n"
 "Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
-"POT-Creation-Date: 2026-12-03 15:54+0000\n"
+"POT-Creation-Date: 2026-12-03 16:49+0000\n"
 "PO-Revision-Date: 2026-12-01 06:00+0000\n"
 "Last-Translator: Claude (machine translation, to be reviewed)\n"
 "Language-Team: Croatian\n"
@@ -95,8 +95,8 @@ msgstr "Vrati sliku"
 msgid "Adjust Image"
 msgstr "Prilagodi sliku"
 
-#: crates/desk-ui/src/area.rs:43 crates/desk-ui/src/export.rs:828
-#: crates/desk-ui/src/export.rs:840 crates/desk-ui/src/formatting.rs:309
+#: crates/desk-ui/src/area.rs:43 crates/desk-ui/src/export.rs:824
+#: crates/desk-ui/src/export.rs:836 crates/desk-ui/src/formatting.rs:309
 #: crates/desk-ui/src/formatting.rs:504 crates/desk-ui/src/inspector.rs:276
 #: crates/desk-ui/src/links_pane.rs:85 crates/desk-ui/src/links_pane.rs:611
 #: crates/desk-ui/src/shape_library.rs:525
@@ -188,9 +188,9 @@ msgstr "Cijeli dokument"
 #: crates/desk-ui/src/comments_page.rs:606
 #: crates/desk-ui/src/custom_format.rs:270
 #: crates/desk-ui/src/custom_format.rs:304 crates/desk-ui/src/editing.rs:4946
-#: crates/desk-ui/src/equation_editor.rs:122 crates/desk-ui/src/export.rs:175
-#: crates/desk-ui/src/export.rs:314 crates/desk-ui/src/export.rs:547
-#: crates/desk-ui/src/export.rs:786 crates/desk-ui/src/language_region.rs:315
+#: crates/desk-ui/src/equation_editor.rs:122 crates/desk-ui/src/export.rs:171
+#: crates/desk-ui/src/export.rs:310 crates/desk-ui/src/export.rs:543
+#: crates/desk-ui/src/export.rs:782 crates/desk-ui/src/language_region.rs:315
 #: crates/desk-ui/src/password.rs:72 crates/desk-ui/src/password.rs:144
 #: crates/desk-ui/src/styles_drawer.rs:625
 #: crates/desk-ui/src/styles_drawer.rs:687
@@ -310,7 +310,7 @@ msgstr "Umetni"
 msgid "Delete"
 msgstr "Izbriši"
 
-#: crates/desk-ui/src/captured_pages.rs:78 crates/desk-ui/src/export.rs:392
+#: crates/desk-ui/src/captured_pages.rs:78 crates/desk-ui/src/export.rs:388
 #: crates/desk-ui/src/lib.rs:184 crates/desk-ui/src/page_templates.rs:106
 #: crates/desk-ui/src/replace_file.rs:96
 #: crates/desk-ui/src/styles_drawer.rs:573
@@ -541,7 +541,7 @@ msgstr "Teksture"
 #: crates/desk-ui/src/chart_pane.rs:436 crates/desk-ui/src/chart_pane.rs:572
 #: crates/desk-ui/src/color_popover.rs:160 crates/desk-ui/src/effects.rs:85
 #: crates/desk-ui/src/effects.rs:109 crates/desk-ui/src/effects.rs:177
-#: crates/desk-ui/src/export.rs:260 crates/desk-ui/src/fonts.rs:187
+#: crates/desk-ui/src/export.rs:256 crates/desk-ui/src/fonts.rs:187
 #: crates/desk-ui/src/format_pane.rs:39 crates/desk-ui/src/format_pane.rs:112
 #: crates/desk-ui/src/format_pane.rs:225 crates/desk-ui/src/format_pane.rs:274
 #: crates/desk-ui/src/graphic_pane.rs:94 crates/desk-ui/src/graphic_pane.rs:122
@@ -709,7 +709,7 @@ msgid "Edit Data"
 msgstr "Uredi podatke"
 
 #: crates/desk-ui/src/chart_pane.rs:356
-#: crates/desk-ui/src/editing/tables.rs:706
+#: crates/desk-ui/src/editing/tables.rs:708
 #: crates/desk-ui/src/formatting.rs:471 crates/desk-ui/src/inspector.rs:80
 #: crates/desk-ui/src/tables/header.rs:54
 #: crates/desk-ui/src/tables/inspector.rs:401
@@ -2073,7 +2073,7 @@ msgstr "Ćelija promijenjena, autor: %s"
 msgid "Table Style {number}"
 msgstr "Stil tablice {number}"
 
-#: crates/desk-ui/src/editing/tables.rs:206
+#: crates/desk-ui/src/editing/tables.rs:208
 #: crates/desk-ui/src/formatting.rs:447 crates/desk-ui/src/inspector.rs:79
 #: crates/desk-ui/src/mail_merge.rs:250 crates/desk-ui/src/table_pane.rs:271
 #: crates/desk-ui/src/tables/header.rs:53
@@ -2088,25 +2088,25 @@ msgstr "Stil tablice {number}"
 msgid "Table"
 msgstr "Tablica"
 
-#: crates/desk-ui/src/editing/tables.rs:277
+#: crates/desk-ui/src/editing/tables.rs:279
 msgid "Region"
 msgstr "Područje"
 
-#: crates/desk-ui/src/editing/tables.rs:688
+#: crates/desk-ui/src/editing/tables.rs:690
 #, c-format
 msgid "%d cells selected"
 msgstr "Odabrano ćelija: %d"
 
-#: crates/desk-ui/src/editing/tables.rs:697
+#: crates/desk-ui/src/editing/tables.rs:699
 msgid "%r rows, %c columns"
 msgstr "Redaka: %r, stupaca: %c"
 
-#: crates/desk-ui/src/editing/tables.rs:705
+#: crates/desk-ui/src/editing/tables.rs:707
 #, c-format
 msgid "%d series"
 msgstr "Nizova: %d"
 
-#: crates/desk-ui/src/editing/tables.rs:722
+#: crates/desk-ui/src/editing/tables.rs:724
 #, c-format
 msgid "%d objects selected"
 msgstr "Odabrano objekata: %d"
@@ -2449,143 +2449,139 @@ msgstr "Bolja"
 msgid "Best"
 msgstr "Najbolja"
 
-#: crates/desk-ui/src/export.rs:108
+#: crates/desk-ui/src/export.rs:109
 msgid "Unknown author"
 msgstr "Nepoznati autor"
 
-#: crates/desk-ui/src/export.rs:113
-msgid "{author}, {date}"
-msgstr "{author}, {date}"
-
-#: crates/desk-ui/src/export.rs:151 crates/desk-ui/src/export.rs:452
+#: crates/desk-ui/src/export.rs:147 crates/desk-ui/src/export.rs:448
 msgid "Export to PDF"
 msgstr "Izvezi u PDF"
 
-#: crates/desk-ui/src/export.rs:161
+#: crates/desk-ui/src/export.rs:157
 msgid "_Image Quality"
 msgstr "_Kvaliteta slika"
 
-#: crates/desk-ui/src/export.rs:168
+#: crates/desk-ui/src/export.rs:164
 msgid "Include _Comments"
 msgstr "Uk_ljuči komentare"
 
-#: crates/desk-ui/src/export.rs:176 crates/desk-ui/src/export.rs:315
-#: crates/desk-ui/src/export.rs:548
+#: crates/desk-ui/src/export.rs:172 crates/desk-ui/src/export.rs:311
+#: crates/desk-ui/src/export.rs:544
 msgid "_Export…"
 msgstr "_Izvezi…"
 
-#: crates/desk-ui/src/export.rs:242 crates/desk-ui/src/export.rs:453
+#: crates/desk-ui/src/export.rs:238 crates/desk-ui/src/export.rs:449
 msgid "Export to EPUB"
 msgstr "Izvezi u EPUB"
 
-#: crates/desk-ui/src/export.rs:248
+#: crates/desk-ui/src/export.rs:244
 msgid "_Title"
 msgstr "Na_slov"
 
-#: crates/desk-ui/src/export.rs:254
+#: crates/desk-ui/src/export.rs:250
 msgid "_Author"
 msgstr "_Autor"
 
-#: crates/desk-ui/src/export.rs:260
+#: crates/desk-ui/src/export.rs:256
 msgid "First Page"
 msgstr "Prva stranica"
 
-#: crates/desk-ui/src/export.rs:260
+#: crates/desk-ui/src/export.rs:256
 msgid "Picture…"
 msgstr "Slika…"
 
-#: crates/desk-ui/src/export.rs:264
+#: crates/desk-ui/src/export.rs:260
 msgid "_Cover"
 msgstr "_Naslovnica"
 
-#: crates/desk-ui/src/export.rs:271
+#: crates/desk-ui/src/export.rs:267
 msgid "Fixed Layout"
 msgstr "Fiksni raspored"
 
-#: crates/desk-ui/src/export.rs:271
+#: crates/desk-ui/src/export.rs:267
 msgid "Reflowable"
 msgstr "Prilagodljiv"
 
-#: crates/desk-ui/src/export.rs:276 crates/desk-ui/src/window/header.rs:385
+#: crates/desk-ui/src/export.rs:272 crates/desk-ui/src/window/header.rs:385
 msgid "_Layout"
 msgstr "_Raspored"
 
-#: crates/desk-ui/src/export.rs:284 crates/desk-ui/src/object_text_pane.rs:181
+#: crates/desk-ui/src/export.rs:280 crates/desk-ui/src/object_text_pane.rs:181
 msgid "Advanced Options"
 msgstr "Napredne mogućnosti"
 
-#: crates/desk-ui/src/export.rs:287
+#: crates/desk-ui/src/export.rs:283
 msgid "Cate_gory"
 msgstr "Ka_tegorija"
 
-#: crates/desk-ui/src/export.rs:292 crates/desk-ui/src/language_region.rs:233
+#: crates/desk-ui/src/export.rs:288 crates/desk-ui/src/language_region.rs:233
 msgid "_Language"
 msgstr "_Jezik"
 
-#: crates/desk-ui/src/export.rs:298
+#: crates/desk-ui/src/export.rs:294
 msgid "Use _Table of Contents"
 msgstr "Koristi _sadržaj"
 
-#: crates/desk-ui/src/export.rs:300
+#: crates/desk-ui/src/export.rs:296
 msgid "The contents of the book list the styles of the table of contents"
 msgstr "Sadržaj knjige navodi stilove sadržaja"
 
-#: crates/desk-ui/src/export.rs:308
+#: crates/desk-ui/src/export.rs:304
 msgid "Embed _Fonts"
 msgstr "_Ugradi fontove"
 
-#: crates/desk-ui/src/export.rs:366
+#: crates/desk-ui/src/export.rs:362
 msgid "Pictures"
 msgstr "Slike"
 
-#: crates/desk-ui/src/export.rs:372
+#: crates/desk-ui/src/export.rs:368
 msgid "Choose a Cover"
 msgstr "Odaberite naslovnicu"
 
-#: crates/desk-ui/src/export.rs:389
+#: crates/desk-ui/src/export.rs:385
 msgid "The Cover Could Not Be Read"
 msgstr "Naslovnicu nije moguće pročitati"
 
-#: crates/desk-ui/src/export.rs:440
+#: crates/desk-ui/src/export.rs:436
 msgid "PDF document"
 msgstr "PDF dokument"
 
-#: crates/desk-ui/src/export.rs:441
+#: crates/desk-ui/src/export.rs:437
 msgid "EPUB book"
 msgstr "EPUB knjiga"
 
-#: crates/desk-ui/src/export.rs:442
+#: crates/desk-ui/src/export.rs:438
 msgid "Word document"
 msgstr "Word dokument"
 
-#: crates/desk-ui/src/export.rs:449 crates/desk-ui/src/window.rs:2501
+#: crates/desk-ui/src/export.rs:445 crates/desk-ui/src/window.rs:2501
 msgid "Save as Template"
 msgstr "Spremi kao predložak"
 
-#: crates/desk-ui/src/export.rs:454 crates/desk-ui/src/export.rs:540
+#: crates/desk-ui/src/export.rs:450 crates/desk-ui/src/export.rs:536
 msgid "Export to Word"
 msgstr "Izvezi u Word"
 
-#: crates/desk-ui/src/export.rs:781 crates/desk-ui/src/window.rs:3142
+#: crates/desk-ui/src/export.rs:777 crates/desk-ui/src/window.rs:3142
 msgid "Replace {name}?"
 msgstr "Zamijeniti {name}?"
 
-#: crates/desk-ui/src/export.rs:783 crates/desk-ui/src/window.rs:3144
+#: crates/desk-ui/src/export.rs:779 crates/desk-ui/src/window.rs:3144
 msgid ""
 "A file with this name already exists. Replacing it overwrites its contents."
 msgstr ""
 "Datoteka s ovim nazivom već postoji. Zamjenom se prepisuje njezin sadržaj."
 
-#: crates/desk-ui/src/export.rs:787 crates/desk-ui/src/find.rs:254
+#: crates/desk-ui/src/export.rs:783 crates/desk-ui/src/find.rs:254
 #: crates/desk-ui/src/window.rs:2598 crates/desk-ui/src/window.rs:3148
 msgid "_Replace"
 msgstr "_Zamijeni"
 
-#: crates/desk-ui/src/export.rs:849
+#: crates/desk-ui/src/export.rs:845
 msgid "Print _comments"
 msgstr "Ispiši _komentare"
 
-#: crates/desk-ui/src/export.rs:852
+#: crates/desk-ui/src/export.rs:848
 msgid "Print page _backgrounds"
 msgstr "Ispiši _pozadine stranica"
 
@@ -10301,3 +10297,6 @@ msgid_plural "Left out {what}, in {n} paragraphs."
 msgstr[0] "Izostavljeno: {what}, u {n} odlomku."
 msgstr[1] "Izostavljeno: {what}, u {n} odlomka."
 msgstr[2] "Izostavljeno: {what}, u {n} odlomaka."
+
+#~ msgid "{author}, {date}"
+#~ msgstr "{author}, {date}"

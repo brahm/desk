@@ -26,9 +26,13 @@ impl TextEditor {
 
     /// The marks of the tracked changes and the comments of the pages,
     /// for the author of this computer named `local`, each comment with
-    /// its heading and those of its replies as `heading` writes them from
-    /// an author and a date.
-    pub fn printed(&self, local: &str, heading: impl Fn(&str, Option<&str>) -> String) -> Printed {
+    /// who wrote it and when, and those of its replies, as `heading`
+    /// writes them from an author and a date.
+    pub fn printed(
+        &self,
+        local: &str,
+        heading: impl Fn(&str, Option<&str>) -> (String, String),
+    ) -> Printed {
         let (marks, bars) = self.change_view(local);
         let marks = marks
             .into_iter()
@@ -74,17 +78,22 @@ impl TextEditor {
                     .collect();
                 let page = rects.first()?.0;
                 let author = color(id);
+                let (who, when) = heading(&comment.author, comment.date.as_deref());
                 Some(PrintedComment {
                     page,
                     rects,
                     color: author.ink(),
                     highlight: author.highlight(),
-                    heading: heading(&comment.author, comment.date.as_deref()),
+                    heading: who,
+                    date: when,
                     text: comment.text.to_string(),
                     replies: comment
                         .replies
                         .iter()
-                        .map(|r| (heading(&r.author, r.date.as_deref()), r.text.to_string()))
+                        .map(|r| {
+                            let (who, when) = heading(&r.author, r.date.as_deref());
+                            (who, when, r.text.to_string())
+                        })
                         .collect(),
                 })
             })
@@ -323,13 +332,13 @@ mod tests {
                 .add_comment((Spot::new(0, 0), Spot::new(0, 5)), "Ana", "Check this")
                 .unwrap();
             let printed = editor.printed("Ana", |author, date| {
-                format!("{author}, {}", date.is_some())
+                (author.to_owned(), date.is_some().to_string())
             });
             assert_eq!(printed.comments.len(), 1);
             let comment = &printed.comments[0];
             assert_eq!(comment.page, 0);
             assert_eq!(comment.text, "Check this");
-            assert_eq!(comment.heading, "Ana, true");
+            assert_eq!((&*comment.heading, &*comment.date), ("Ana", "true"));
             // Over "Hello", on the first line of the page.
             let (page, (x0, _, x1, _)) = comment.rects[0];
             assert_eq!(page, 0);
@@ -366,7 +375,7 @@ mod tests {
                     "On the shape",
                 )
                 .unwrap();
-            let printed = editor.printed("Ana", |author, _| author.to_owned());
+            let printed = editor.printed("Ana", |author, _| (author.to_owned(), String::new()));
             assert_eq!(printed.comments.len(), 1);
             let (page, rect) = printed.comments[0].rects[0];
             assert_eq!((page, rect), (0, (200.0, 300.0, 300.0, 350.0)));
@@ -405,7 +414,7 @@ mod tests {
                 })
                 .unwrap();
             let editor = TextEditor::new(&crate::view::DocumentView::new(), document);
-            let printed = editor.printed("Ana", |author, _| author.to_owned());
+            let printed = editor.printed("Ana", |author, _| (author.to_owned(), String::new()));
             let goes = |target: &LinkTarget| {
                 printed
                     .links

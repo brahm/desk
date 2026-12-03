@@ -445,6 +445,61 @@ fn w169_each_section_of_a_page_master_has_its_headers() {
     }
 }
 
+#[test]
+fn b097_the_fields_of_pages_15_say_which_pages_have_headers_of_their_own() {
+    use desk_model::Start;
+    // Pages 15.4 keeps the headers of first, left and right pages in
+    // every master: fields 19 and 28 say whether the first page hides
+    // them and whether left and right pages differ.
+    let body = Writer::new()
+        .string(3, "A\u{4}B\u{4}")
+        .message(5, &table(&[entry(0, 20)]))
+        .message(17, &table(&[entry(0, 60), entry(2, 61), entry(4, 62)]));
+    let master = |hide: u64, sides: u64| {
+        Writer::new()
+            .bool(17, false)
+            .uint(19, hide)
+            .uint(28, sides)
+            .reference(23, 70)
+            .reference(24, 70)
+            .reference(25, 70)
+    };
+    let bytes = write_archive(&[
+        (1, kind::DOCUMENT, Writer::new().reference(4, 10)),
+        (10, kind::TEXT, body),
+        (
+            20,
+            kind::PARAGRAPH_STYLE,
+            Writer::new().message(1, &Writer::new().string(2, "Body")),
+        ),
+        (60, kind::PAGE_MASTER, master(0, 0)),
+        (61, kind::PAGE_MASTER, master(1, 0)),
+        (62, kind::PAGE_MASTER, master(1, 1)),
+        (
+            70,
+            kind::HEADERS_AND_FOOTERS,
+            Writer::new().message(1, &Writer::new().uint(1, 80)),
+        ),
+        (80, kind::TEXT, Writer::new().string(3, "")),
+    ]);
+    let document = read_pages(&flat_file(&[("Index/Document.iwa", bytes)])).unwrap();
+    let sections: Vec<_> = document
+        .body()
+        .iter()
+        .filter_map(|p| match p.attrs().start.clone().flatten().as_deref() {
+            Some(Start::Section(section, _)) => Some((
+                section.first_page_different,
+                section.hide_first,
+                section.left_right_different,
+            )),
+            _ => None,
+        })
+        .collect();
+    assert_eq!(sections, [(false, true, false), (false, true, true)]);
+    let first = document.page_setup().section;
+    assert!(!first.first_page_different && !first.hide_first && !first.left_right_different);
+}
+
 fn pixel_png() -> Vec<u8> {
     let mut bytes = Vec::new();
     {

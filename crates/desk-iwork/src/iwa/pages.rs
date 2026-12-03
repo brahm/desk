@@ -604,6 +604,19 @@ impl Reader<'_> {
                 }
             }
         }
+        // Pages 15.4 keeps the three sets of headers in every master and
+        // says in fields of their own whether the first page shows none
+        // (19: Hide on First Page of Section) and whether left and right
+        // pages differ (28), both 1 with both options on; a file without
+        // them is different where it has headers of their own (B-097).
+        if master.uint(19).is_some() || master.uint(28).is_some() {
+            first = false;
+            left = master.uint(28) == Some(1);
+            properties.push((
+                "pageMasterHideFirst".to_owned(),
+                Value::Number(f64::from(u8::from(master.uint(19) == Some(1)))),
+            ));
+        }
         for (name, set) in [
             ("pageMasterFirstPageDifferent", first),
             ("pageMasterLeftRightPagesDifferent", left),

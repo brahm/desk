@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Desk\n"
 "Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
-"POT-Creation-Date: 2026-12-03 15:54+0000\n"
+"POT-Creation-Date: 2026-12-03 16:49+0000\n"
 "PO-Revision-Date: 2026-12-01 06:00+0000\n"
 "Last-Translator: Claude (machine translation, to be reviewed)\n"
 "Language-Team: Korean\n"
@@ -94,8 +94,8 @@ msgstr "이미지 재설정"
 msgid "Adjust Image"
 msgstr "이미지 조정"
 
-#: crates/desk-ui/src/area.rs:43 crates/desk-ui/src/export.rs:828
-#: crates/desk-ui/src/export.rs:840 crates/desk-ui/src/formatting.rs:309
+#: crates/desk-ui/src/area.rs:43 crates/desk-ui/src/export.rs:824
+#: crates/desk-ui/src/export.rs:836 crates/desk-ui/src/formatting.rs:309
 #: crates/desk-ui/src/formatting.rs:504 crates/desk-ui/src/inspector.rs:276
 #: crates/desk-ui/src/links_pane.rs:85 crates/desk-ui/src/links_pane.rs:611
 #: crates/desk-ui/src/shape_library.rs:525
@@ -187,9 +187,9 @@ msgstr "문서 전체"
 #: crates/desk-ui/src/comments_page.rs:606
 #: crates/desk-ui/src/custom_format.rs:270
 #: crates/desk-ui/src/custom_format.rs:304 crates/desk-ui/src/editing.rs:4946
-#: crates/desk-ui/src/equation_editor.rs:122 crates/desk-ui/src/export.rs:175
-#: crates/desk-ui/src/export.rs:314 crates/desk-ui/src/export.rs:547
-#: crates/desk-ui/src/export.rs:786 crates/desk-ui/src/language_region.rs:315
+#: crates/desk-ui/src/equation_editor.rs:122 crates/desk-ui/src/export.rs:171
+#: crates/desk-ui/src/export.rs:310 crates/desk-ui/src/export.rs:543
+#: crates/desk-ui/src/export.rs:782 crates/desk-ui/src/language_region.rs:315
 #: crates/desk-ui/src/password.rs:72 crates/desk-ui/src/password.rs:144
 #: crates/desk-ui/src/styles_drawer.rs:625
 #: crates/desk-ui/src/styles_drawer.rs:687
@@ -307,7 +307,7 @@ msgstr "삽입"
 msgid "Delete"
 msgstr "삭제"
 
-#: crates/desk-ui/src/captured_pages.rs:78 crates/desk-ui/src/export.rs:392
+#: crates/desk-ui/src/captured_pages.rs:78 crates/desk-ui/src/export.rs:388
 #: crates/desk-ui/src/lib.rs:184 crates/desk-ui/src/page_templates.rs:106
 #: crates/desk-ui/src/replace_file.rs:96
 #: crates/desk-ui/src/styles_drawer.rs:573
@@ -536,7 +536,7 @@ msgstr "질감"
 #: crates/desk-ui/src/chart_pane.rs:436 crates/desk-ui/src/chart_pane.rs:572
 #: crates/desk-ui/src/color_popover.rs:160 crates/desk-ui/src/effects.rs:85
 #: crates/desk-ui/src/effects.rs:109 crates/desk-ui/src/effects.rs:177
-#: crates/desk-ui/src/export.rs:260 crates/desk-ui/src/fonts.rs:187
+#: crates/desk-ui/src/export.rs:256 crates/desk-ui/src/fonts.rs:187
 #: crates/desk-ui/src/format_pane.rs:39 crates/desk-ui/src/format_pane.rs:112
 #: crates/desk-ui/src/format_pane.rs:225 crates/desk-ui/src/format_pane.rs:274
 #: crates/desk-ui/src/graphic_pane.rs:94 crates/desk-ui/src/graphic_pane.rs:122
@@ -704,7 +704,7 @@ msgid "Edit Data"
 msgstr "데이터 편집"
 
 #: crates/desk-ui/src/chart_pane.rs:356
-#: crates/desk-ui/src/editing/tables.rs:706
+#: crates/desk-ui/src/editing/tables.rs:708
 #: crates/desk-ui/src/formatting.rs:471 crates/desk-ui/src/inspector.rs:80
 #: crates/desk-ui/src/tables/header.rs:54
 #: crates/desk-ui/src/tables/inspector.rs:401
@@ -2056,7 +2056,7 @@ msgstr "%s이(가) 셀 변경함"
 msgid "Table Style {number}"
 msgstr "표 스타일 {number}"
 
-#: crates/desk-ui/src/editing/tables.rs:206
+#: crates/desk-ui/src/editing/tables.rs:208
 #: crates/desk-ui/src/formatting.rs:447 crates/desk-ui/src/inspector.rs:79
 #: crates/desk-ui/src/mail_merge.rs:250 crates/desk-ui/src/table_pane.rs:271
 #: crates/desk-ui/src/tables/header.rs:53
@@ -2071,25 +2071,25 @@ msgstr "표 스타일 {number}"
 msgid "Table"
 msgstr "표"
 
-#: crates/desk-ui/src/editing/tables.rs:277
+#: crates/desk-ui/src/editing/tables.rs:279
 msgid "Region"
 msgstr "영역"
 
-#: crates/desk-ui/src/editing/tables.rs:688
+#: crates/desk-ui/src/editing/tables.rs:690
 #, c-format
 msgid "%d cells selected"
 msgstr "셀 %d개 선택됨"
 
-#: crates/desk-ui/src/editing/tables.rs:697
+#: crates/desk-ui/src/editing/tables.rs:699
 msgid "%r rows, %c columns"
 msgstr "%r행, %c열"
 
-#: crates/desk-ui/src/editing/tables.rs:705
+#: crates/desk-ui/src/editing/tables.rs:707
 #, c-format
 msgid "%d series"
 msgstr "계열 %d개"
 
-#: crates/desk-ui/src/editing/tables.rs:722
+#: crates/desk-ui/src/editing/tables.rs:724
 #, c-format
 msgid "%d objects selected"
 msgstr "개체 %d개 선택됨"
@@ -2432,142 +2432,138 @@ msgstr "더 좋음"
 msgid "Best"
 msgstr "가장 좋음"
 
-#: crates/desk-ui/src/export.rs:108
+#: crates/desk-ui/src/export.rs:109
 msgid "Unknown author"
 msgstr "알 수 없는 작성자"
 
-#: crates/desk-ui/src/export.rs:113
-msgid "{author}, {date}"
-msgstr "{author}, {date}"
-
-#: crates/desk-ui/src/export.rs:151 crates/desk-ui/src/export.rs:452
+#: crates/desk-ui/src/export.rs:147 crates/desk-ui/src/export.rs:448
 msgid "Export to PDF"
 msgstr "PDF로 내보내기"
 
-#: crates/desk-ui/src/export.rs:161
+#: crates/desk-ui/src/export.rs:157
 msgid "_Image Quality"
 msgstr "이미지 품질(_I)"
 
-#: crates/desk-ui/src/export.rs:168
+#: crates/desk-ui/src/export.rs:164
 msgid "Include _Comments"
 msgstr "메모 포함(_C)"
 
-#: crates/desk-ui/src/export.rs:176 crates/desk-ui/src/export.rs:315
-#: crates/desk-ui/src/export.rs:548
+#: crates/desk-ui/src/export.rs:172 crates/desk-ui/src/export.rs:311
+#: crates/desk-ui/src/export.rs:544
 msgid "_Export…"
 msgstr "내보내기(_E)…"
 
-#: crates/desk-ui/src/export.rs:242 crates/desk-ui/src/export.rs:453
+#: crates/desk-ui/src/export.rs:238 crates/desk-ui/src/export.rs:449
 msgid "Export to EPUB"
 msgstr "EPUB로 내보내기"
 
-#: crates/desk-ui/src/export.rs:248
+#: crates/desk-ui/src/export.rs:244
 msgid "_Title"
 msgstr "제목(_T)"
 
-#: crates/desk-ui/src/export.rs:254
+#: crates/desk-ui/src/export.rs:250
 msgid "_Author"
 msgstr "작성자(_A)"
 
-#: crates/desk-ui/src/export.rs:260
+#: crates/desk-ui/src/export.rs:256
 msgid "First Page"
 msgstr "첫 페이지"
 
-#: crates/desk-ui/src/export.rs:260
+#: crates/desk-ui/src/export.rs:256
 msgid "Picture…"
 msgstr "그림…"
 
-#: crates/desk-ui/src/export.rs:264
+#: crates/desk-ui/src/export.rs:260
 msgid "_Cover"
 msgstr "표지(_C)"
 
-#: crates/desk-ui/src/export.rs:271
+#: crates/desk-ui/src/export.rs:267
 msgid "Fixed Layout"
 msgstr "고정 레이아웃"
 
-#: crates/desk-ui/src/export.rs:271
+#: crates/desk-ui/src/export.rs:267
 msgid "Reflowable"
 msgstr "리플로우"
 
-#: crates/desk-ui/src/export.rs:276 crates/desk-ui/src/window/header.rs:385
+#: crates/desk-ui/src/export.rs:272 crates/desk-ui/src/window/header.rs:385
 msgid "_Layout"
 msgstr "레이아웃(_L)"
 
-#: crates/desk-ui/src/export.rs:284 crates/desk-ui/src/object_text_pane.rs:181
+#: crates/desk-ui/src/export.rs:280 crates/desk-ui/src/object_text_pane.rs:181
 msgid "Advanced Options"
 msgstr "고급 옵션"
 
-#: crates/desk-ui/src/export.rs:287
+#: crates/desk-ui/src/export.rs:283
 msgid "Cate_gory"
 msgstr "분류(_G)"
 
-#: crates/desk-ui/src/export.rs:292 crates/desk-ui/src/language_region.rs:233
+#: crates/desk-ui/src/export.rs:288 crates/desk-ui/src/language_region.rs:233
 msgid "_Language"
 msgstr "언어(_L)"
 
-#: crates/desk-ui/src/export.rs:298
+#: crates/desk-ui/src/export.rs:294
 msgid "Use _Table of Contents"
 msgstr "목차 사용(_T)"
 
-#: crates/desk-ui/src/export.rs:300
+#: crates/desk-ui/src/export.rs:296
 msgid "The contents of the book list the styles of the table of contents"
 msgstr "책의 차례에 목차 스타일을 나열합니다"
 
-#: crates/desk-ui/src/export.rs:308
+#: crates/desk-ui/src/export.rs:304
 msgid "Embed _Fonts"
 msgstr "글꼴 포함(_F)"
 
-#: crates/desk-ui/src/export.rs:366
+#: crates/desk-ui/src/export.rs:362
 msgid "Pictures"
 msgstr "그림"
 
-#: crates/desk-ui/src/export.rs:372
+#: crates/desk-ui/src/export.rs:368
 msgid "Choose a Cover"
 msgstr "표지 선택"
 
-#: crates/desk-ui/src/export.rs:389
+#: crates/desk-ui/src/export.rs:385
 msgid "The Cover Could Not Be Read"
 msgstr "표지를 읽을 수 없습니다"
 
-#: crates/desk-ui/src/export.rs:440
+#: crates/desk-ui/src/export.rs:436
 msgid "PDF document"
 msgstr "PDF 문서"
 
-#: crates/desk-ui/src/export.rs:441
+#: crates/desk-ui/src/export.rs:437
 msgid "EPUB book"
 msgstr "EPUB 책"
 
-#: crates/desk-ui/src/export.rs:442
+#: crates/desk-ui/src/export.rs:438
 msgid "Word document"
 msgstr "Word 문서"
 
-#: crates/desk-ui/src/export.rs:449 crates/desk-ui/src/window.rs:2501
+#: crates/desk-ui/src/export.rs:445 crates/desk-ui/src/window.rs:2501
 msgid "Save as Template"
 msgstr "서식 파일로 저장"
 
-#: crates/desk-ui/src/export.rs:454 crates/desk-ui/src/export.rs:540
+#: crates/desk-ui/src/export.rs:450 crates/desk-ui/src/export.rs:536
 msgid "Export to Word"
 msgstr "Word로 내보내기"
 
-#: crates/desk-ui/src/export.rs:781 crates/desk-ui/src/window.rs:3142
+#: crates/desk-ui/src/export.rs:777 crates/desk-ui/src/window.rs:3142
 msgid "Replace {name}?"
 msgstr "{name}을(를) 바꿀까요?"
 
-#: crates/desk-ui/src/export.rs:783 crates/desk-ui/src/window.rs:3144
+#: crates/desk-ui/src/export.rs:779 crates/desk-ui/src/window.rs:3144
 msgid ""
 "A file with this name already exists. Replacing it overwrites its contents."
 msgstr "같은 이름의 파일이 이미 있습니다. 바꾸면 내용을 덮어씁니다."
 
-#: crates/desk-ui/src/export.rs:787 crates/desk-ui/src/find.rs:254
+#: crates/desk-ui/src/export.rs:783 crates/desk-ui/src/find.rs:254
 #: crates/desk-ui/src/window.rs:2598 crates/desk-ui/src/window.rs:3148
 msgid "_Replace"
 msgstr "바꾸기(_R)"
 
-#: crates/desk-ui/src/export.rs:849
+#: crates/desk-ui/src/export.rs:845
 msgid "Print _comments"
 msgstr "메모 인쇄(_C)"
 
-#: crates/desk-ui/src/export.rs:852
+#: crates/desk-ui/src/export.rs:848
 msgid "Print page _backgrounds"
 msgstr "페이지 배경 인쇄(_B)"
 
@@ -10249,3 +10245,6 @@ msgstr "글꼴 기능"
 msgid "Left out {what}, in {n} paragraph."
 msgid_plural "Left out {what}, in {n} paragraphs."
 msgstr[0] "{what} 생략, 문단 {n}개."
+
+#~ msgid "{author}, {date}"
+#~ msgstr "{author}, {date}"

@@ -5,8 +5,9 @@
 //! the pages of a laid out document, with or without the backgrounds of
 //! their sections, with the marks of tracked changes as the view of
 //! markup shows them, and, when the comments print, each page made
-//! smaller beside a column that lists its comments, numbered as the marks
-//! at their text (B-077, EXP-04).
+//! smaller at the right of a column that lists its comments, numbered as
+//! the marks in the margin beside their text, as Pages 15.4 prints them
+//! (B-077, B-097, EXP-04).
 //!
 //! The marks and the comments are worked out by the window, which knows
 //! where each change and comment is on the pages; this module only draws
@@ -97,12 +98,14 @@ pub struct PrintedComment {
     pub color: Rgba,
     /// The tint of the text under it.
     pub highlight: Rgba,
-    /// Who wrote it and when, as the column writes it.
+    /// Who wrote it, as the column writes it.
     pub heading: String,
+    /// When, as the column writes it on the line under, or empty.
+    pub date: String,
     /// Its text.
     pub text: String,
-    /// The replies, each who wrote it and when, and its text.
-    pub replies: Vec<(String, String)>,
+    /// The replies, each who wrote it, when and its text.
+    pub replies: Vec<(String, String, String)>,
 }
 
 /// A link of the text, as the PDF keeps it (W173).
@@ -159,12 +162,27 @@ pub struct Printed {
     pub outline: Vec<OutlineEntry>,
 }
 
-/// How much of the width of the paper the column of comments takes.
-const COLUMN_SHARE: f32 = 0.32;
-/// The margin around the column, and between it and the page.
+/// How much smaller each page prints beside the column of comments, as
+/// Pages 15.4 makes it (B-097).
+const PAGE_SCALE: f32 = 0.6805;
+/// The margin around the column and the page, and between them.
 const COLUMN_MARGIN: f32 = 18.0;
+/// How far from the top of the sheet the column starts.
+const COLUMN_TOP: f32 = 25.4;
+/// How far the text of a comment is indented, past its number.
+const COLUMN_INDENT: f32 = 9.67;
+/// How much wider the indent is for each digit of a number past the
+/// first, as a digit of the column in bold is about as wide.
+const DIGIT_WIDTH: f32 = 4.5;
 /// The size of the text of the column.
 const COLUMN_SIZE: i32 = 8;
+/// The size of the date of a comment.
+const DATE_SIZE: i32 = 7;
+/// How far before the margin of the page the number of a comment ends,
+/// in points of the page.
+const NUMBER_GAP: f32 = 20.0;
+/// The room a number takes in the margin, in points of the page.
+const NUMBER_ROOM: f32 = 16.0;
 /// The font of the column, which the metric-compatible fonts of GNOME
 /// have.
 const COLUMN_FONT: &str = "Liberation Sans";
@@ -179,6 +197,9 @@ pub fn sheets(
 ) -> Vec<DisplayList> {
     let mut out = Vec::with_capacity(layout.pages.len());
     let mut number = 0;
+    // When the comments print, every page is made smaller, those with no
+    // comments too, as in Pages 15.4 (B-097).
+    let beside = options.comments && !printed.comments.is_empty();
     for (index, page) in layout.pages.iter().enumerate() {
         let mut list = if options.backgrounds || page.background.is_none() {
             DisplayList::laid_out(layout, page)
@@ -203,13 +224,16 @@ pub fn sheets(
         } else {
             Vec::new()
         };
-        if comments.is_empty() {
+        if !beside {
             out.push(list);
             continue;
         }
         let first = number + 1;
         number += comments.len();
-        out.extend(beside_comments(list, &comments, first, system));
+        // The left margin of this page, the outside one on a left page of
+        // facing pages.
+        let margin = page.margins.0;
+        out.extend(beside_comments(list, &comments, first, margin, system));
     }
     out
 }
@@ -305,45 +329,48 @@ fn add_marks(list: &mut DisplayList, page: usize, printed: &Printed) {
     }
 }
 
-/// A page made smaller at the left of a sheet of its size, with a column
-/// at the right that lists its comments from `first`, the number of the
-/// first, and each comment numbered at the start of its text: the sheet,
-/// and the sheets of the column that did not fit.
+/// A page made smaller at the right of a sheet of its size, in the middle
+/// of its height, with a column at the left that lists its comments from
+/// `first`, the number of the first, and each comment numbered in the
+/// margin of the page, `margin` from its left, beside the line where its
+/// text starts, as Pages 15.4 prints them (B-097): the sheet, and the
+/// sheets of the column that did not fit.
 fn beside_comments(
     page: DisplayList,
     comments: &[&PrintedComment],
     first: usize,
+    margin: f32,
     system: &mut TextSystem,
 ) -> Vec<DisplayList> {
     let (width, height) = (page.width, page.height);
-    let column = width * COLUMN_SHARE;
-    let scale = ((width - column) / width).min(1.0);
-    // At the top, level with the column.
-    let top = COLUMN_MARGIN.min(height - height * scale);
+    let scale = PAGE_SCALE;
+    let left = (width - COLUMN_MARGIN - width * scale).max(0.0);
+    let top = (height - height * scale) / 2.0;
     let mut items = vec![Item::Group {
-        transform: [scale, 0.0, 0.0, scale, 0.0, top],
+        transform: [scale, 0.0, 0.0, scale, left, top],
         opacity: 1.0,
         items: page.items,
     }];
     let mut links: Vec<_> = page
         .links
         .into_iter()
-        .map(|((x, y, w, h), target)| ((x * scale, top + y * scale, w * scale, h * scale), target))
+        .map(|((x, y, w, h), target)| {
+            (
+                (left + x * scale, top + y * scale, w * scale, h * scale),
+                target,
+            )
+        })
         .collect();
     let mut destinations: Vec<_> = page
         .destinations
         .into_iter()
-        .map(|(name, (x, y))| (name, (x * scale, top + y * scale)))
+        .map(|(name, (x, y))| (name, (left + x * scale, top + y * scale)))
         .collect();
     // The edge of the page made smaller, so that the column does not
     // seem part of it.
+    let (right, bottom) = (left + width * scale, top + height * scale);
     items.push(Item::Stroke {
-        points: vec![
-            (0.0, top),
-            (width * scale, top),
-            (width * scale, top + height * scale),
-            (0.0, top + height * scale),
-        ],
+        points: vec![(left, top), (right, top), (right, bottom), (left, bottom)],
         closed: true,
         width: 0.5,
         color: Rgba {
@@ -354,37 +381,51 @@ fn beside_comments(
         },
         dashes: Vec::new(),
     });
-    // The numbers at the start of the text of each comment.
+    // The number of each comment, in the margin beside the line where its
+    // text starts, those of one line side by side toward the edge; on a
+    // page of vertical text, over its start (W071).
+    let mut placed: Vec<f32> = Vec::new();
     for (n, comment) in comments.iter().enumerate() {
-        let Some(&(_, (x0, y0, _, _))) = comment.rects.first() else {
+        let Some(&(_, (x0, y0, _, y1))) = comment.rects.first() else {
             continue;
         };
         let label = (first + n).to_string();
-        // On a page of vertical text, the start of the comment turned
-        // onto the paper (W071).
-        let (x0, y0) = if page.vertical {
-            (width - y0, x0)
+        let (x, y) = if page.vertical {
+            let (x, y) = (width - y0, x0);
+            (left + x * scale, top + y * scale)
         } else {
-            (x0, y0)
+            let middle = (y0 + y1) / 2.0;
+            let before = placed.iter().filter(|y| (*y - middle).abs() < 4.0).count();
+            placed.push(middle);
+            // Inside the page, however narrow its margin.
+            let end = (margin - NUMBER_GAP).max(NUMBER_ROOM) - NUMBER_ROOM * before as f32;
+            (left + end.max(NUMBER_ROOM) * scale, top + middle * scale)
         };
-        let (x, y) = (x0 * scale, top + y0 * scale);
-        items.extend(number_label(&label, comment.color, (x, y), system));
+        items.extend(number_label(
+            &label,
+            comment.color,
+            (x, y),
+            page.vertical,
+            system,
+        ));
     }
     // The column, laid out on pages of its own size.
+    // At least room for a few words, which on paper too narrow for both
+    // may run over the page.
+    let column = (left - COLUMN_MARGIN).max(COLUMN_MARGIN * 3.0);
     let texts = column_texts(comments, first);
     let setup = PageSetup {
         width: Length::from_pt(f64::from(column)),
         height: Length::from_pt(f64::from(height)),
-        margin_top: Length::from_pt(f64::from(COLUMN_MARGIN)),
+        margin_top: Length::from_pt(f64::from(COLUMN_TOP)),
         margin_bottom: Length::from_pt(f64::from(COLUMN_MARGIN)),
-        margin_left: Length::from_pt(f64::from(COLUMN_MARGIN / 2.0)),
-        margin_right: Length::from_pt(f64::from(COLUMN_MARGIN)),
+        margin_left: Length::from_pt(f64::from(COLUMN_MARGIN)),
+        margin_right: Length::ZERO,
         headers: false,
         ..PageSetup::default()
     };
     let laid = desk_layout::paginate_texts(setup, &texts, system);
     let columns = DisplayList::pages(&laid);
-    let x = width - column;
     let mut sheets = Vec::with_capacity(columns.len());
     for (i, list) in columns.into_iter().enumerate() {
         let (mut sheet, links, destinations) = if i == 0 {
@@ -397,7 +438,7 @@ fn beside_comments(
             (Vec::new(), Vec::new(), Vec::new())
         };
         sheet.push(Item::Group {
-            transform: [1.0, 0.0, 0.0, 1.0, x, 0.0],
+            transform: [1.0, 0.0, 0.0, 1.0, 0.0, 0.0],
             opacity: 1.0,
             items: list.items,
         });
@@ -423,53 +464,78 @@ fn beside_comments(
     sheets
 }
 
-/// The paragraphs of the column: for each comment its number and heading
-/// in bold, its text, and its replies, each with its heading.
+/// The paragraphs of the column, as Pages 15.4 prints them: for each
+/// comment its number and who wrote it in bold, the date under, and its
+/// text, indented past the number; then its replies, each the same.
 fn column_texts(comments: &[&PrintedComment], first: usize) -> Vec<ParagraphText> {
     let plain = column_format(false, Rgba::BLACK);
-    let gray = column_format(
-        false,
-        Rgba {
-            r: 94,
-            g: 92,
-            b: 100,
-            a: 255,
-        },
-    );
-    let paragraph = |space_before: f32, indent: f32| ParaFormat {
+    let gray = Rgba {
+        r: 94,
+        g: 92,
+        b: 100,
+        a: 255,
+    };
+    let date = CharFormat {
+        font_size: Length::from_points(DATE_SIZE),
+        ..column_format(false, gray)
+    };
+    let paragraph = |space_before: f32, indent: f32, first_line: f32| ParaFormat {
         space_before: Length::from_pt(f64::from(space_before)),
         left_indent: Length::from_pt(f64::from(indent)),
+        first_line_indent: Length::from_pt(f64::from(first_line)),
+        tab_stops: desk_model::TabStops::new([desk_model::TabStop::left(Length::from_pt(
+            f64::from(indent),
+        ))]),
         ..ParaFormat::default()
     };
     let mut texts = Vec::new();
-    for (n, comment) in comments.iter().enumerate() {
-        let number = format!("{}  ", first + n);
+    let entry = |texts: &mut Vec<ParagraphText>,
+                 number: Option<String>,
+                 space: f32,
+                 (author, when, text): (&str, &str, &str),
+                 color: Rgba,
+                 indent: f32| {
+        let bold = column_format(true, Rgba::BLACK);
+        let mut runs = Vec::new();
+        if let Some(number) = &number {
+            runs.push((number.as_str(), column_format(true, color)));
+        }
+        runs.push((author, bold));
+        let start = number.is_some();
         texts.push(ParagraphText::from_runs(
-            paragraph(if n == 0 { 0.0 } else { 9.0 }, 0.0),
+            paragraph(space, indent, if start { -indent } else { 0.0 }),
             plain.clone(),
-            [
-                (number.as_str(), column_format(true, comment.color)),
-                (comment.heading.as_str(), column_format(true, Rgba::BLACK)),
-            ],
+            runs,
         ));
-        if !comment.text.is_empty() {
+        if !when.is_empty() {
             texts.push(ParagraphText::from_runs(
-                paragraph(2.0, 0.0),
-                plain.clone(),
-                [(comment.text.as_str(), plain.clone())],
+                paragraph(2.0, indent, 0.0),
+                date.clone(),
+                [(when, date.clone())],
             ));
         }
-        for (heading, text) in &comment.replies {
+        if !text.is_empty() {
             texts.push(ParagraphText::from_runs(
-                paragraph(4.0, 8.0),
-                gray.clone(),
-                [(heading.as_str(), column_format(true, gray.color))],
-            ));
-            texts.push(ParagraphText::from_runs(
-                paragraph(1.0, 8.0),
+                paragraph(1.5, indent, 0.0),
                 plain.clone(),
-                [(text.as_str(), plain.clone())],
+                [(text, plain.clone())],
             ));
+        }
+    };
+    for (n, comment) in comments.iter().enumerate() {
+        let number = (first + n).to_string();
+        // Past the widest number, so that 10 lines up as 9 does.
+        let indent = COLUMN_INDENT + DIGIT_WIDTH * (number.len() - 1) as f32;
+        entry(
+            &mut texts,
+            Some(format!("{number}.\t")),
+            if n == 0 { 0.0 } else { 9.0 },
+            (&comment.heading, &comment.date, &comment.text),
+            comment.color,
+            indent,
+        );
+        for (author, when, text) in &comment.replies {
+            entry(&mut texts, None, 4.0, (author, when, text), gray, indent);
         }
     }
     texts
@@ -490,12 +556,13 @@ fn column_format(bold: bool, color: Rgba) -> CharFormat {
     }
 }
 
-/// The number of a comment at the start of its text: small, in the
-/// colour of its author, over a white disc so that it reads on any text.
+/// The number of a comment, in the margin ending at its point or `over`
+/// it: small, in white on a disc of the colour of its author.
 fn number_label(
     label: &str,
     color: Rgba,
     (x, y): (f32, f32),
+    over: bool,
     system: &mut TextSystem,
 ) -> Vec<Item> {
     let format = CharFormat {
@@ -524,8 +591,13 @@ fn number_label(
         .unwrap_or_default();
     let advance = glyph_width(&glyphs).max(3.5);
     let (w, h) = (advance + 4.0, 8.0);
-    // Above the start of the text, so that it hides none of it.
-    let (left, top) = (x - w / 2.0, y - h);
+    // Above the start of the text, so that it hides none of it; in the
+    // margin, ending at `x` and level with the middle of its line.
+    let (left, top) = if over {
+        (x - w / 2.0, y - h)
+    } else {
+        (x - w, y - h / 2.0)
+    };
     let mut items = vec![Item::Path {
         path: rounded(left, top, w, h, h / 2.0),
         fill: Some(crate::Paint::Color(color)),
@@ -607,9 +679,14 @@ mod tests {
                 b: 241,
                 a: 255,
             },
-            heading: "Ana, 22 November 2026, 20:33".into(),
+            heading: "Ana".into(),
+            date: "22 November 2026, 20:33".into(),
             text: text.into(),
-            replies: vec![("Bruno, 23 November 2026, 09:10".into(), "Done.".into())],
+            replies: vec![(
+                "Bruno".into(),
+                "23 November 2026, 09:10".into(),
+                "Done.".into(),
+            )],
         }
     }
 
@@ -655,7 +732,9 @@ mod tests {
             &mut system,
         );
         assert_eq!(with.len(), 1);
-        // The page made smaller, then its column.
+        // The page made smaller at the right, in the middle of the
+        // height, 18 points from the edge, as Pages 15.4 prints it; then
+        // the column, at the left.
         let groups: Vec<_> = with[0]
             .items
             .iter()
@@ -664,8 +743,84 @@ mod tests {
                 _ => None,
             })
             .collect();
-        assert!(groups.first().is_some_and(|t| t[0] < 1.0));
-        assert!(groups.last().is_some_and(|t| t[4] > 300.0));
+        let page = groups[0];
+        let (width, height) = (with[0].width, with[0].height);
+        assert!((page[0] - PAGE_SCALE).abs() < 1e-6);
+        assert!((page[4] + width * PAGE_SCALE - (width - 18.0)).abs() < 0.01);
+        assert!((page[5] * 2.0 + height * PAGE_SCALE - height).abs() < 0.01);
+        assert!(groups.last().is_some_and(|t| t[4] == 0.0));
+        // The number, in the margin of the page, before its text.
+        let disc = with[0]
+            .items
+            .iter()
+            .find_map(|i| match i {
+                Item::Path { path, .. } => Some(path.clone()),
+                _ => None,
+            })
+            .unwrap();
+        let crate::PathOp::Move(x, _) = disc[0] else {
+            panic!("{disc:?}")
+        };
+        let margin = laid.setup.margin_left.to_pt() as f32;
+        assert!(x < page[4] + margin * PAGE_SCALE, "{x}");
+    }
+
+    #[test]
+    fn b097_numbers_of_one_line_go_side_by_side() {
+        let laid = layout(&["One page"]);
+        let printed = Printed {
+            comments: vec![comment(0, "One"), comment(0, "Two")],
+            ..Printed::default()
+        };
+        let options = PrintOptions {
+            comments: true,
+            ..PrintOptions::default()
+        };
+        let out = sheets(&laid, &printed, options, &mut TextSystem::new());
+        let starts: Vec<f32> = out[0]
+            .items
+            .iter()
+            .filter_map(|i| match i {
+                Item::Path { path, .. } => match path.first() {
+                    Some(crate::PathOp::Move(x, _)) => Some(*x),
+                    _ => None,
+                },
+                _ => None,
+            })
+            .collect();
+        assert_eq!(starts.len(), 2);
+        assert!(starts[1] < starts[0] - 5.0, "{starts:?}");
+    }
+
+    #[test]
+    fn b097_the_text_of_comment_10_lines_up_past_its_number() {
+        let comments = [comment(0, "Ten")];
+        let refs: Vec<&PrintedComment> = comments.iter().collect();
+        let texts = column_texts(&refs, 10);
+        let indent = texts[0].paragraph().left_indent.to_pt() as f32;
+        assert!(indent > COLUMN_INDENT, "{indent}");
+        assert_eq!(
+            texts[0].paragraph().first_line_indent.to_pt() as f32,
+            -indent
+        );
+    }
+
+    #[test]
+    fn b097_every_page_prints_smaller_once_comments_print() {
+        let laid = layout(&["One page"; 1]);
+        let printed = Printed {
+            comments: vec![comment(5, "On another page")],
+            ..Printed::default()
+        };
+        let options = PrintOptions {
+            comments: true,
+            ..PrintOptions::default()
+        };
+        let out = sheets(&laid, &printed, options, &mut TextSystem::new());
+        assert!(matches!(
+            out[0].items[0],
+            Item::Group { transform, .. } if transform[0] < 1.0
+        ));
     }
 
     #[test]
