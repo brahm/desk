@@ -928,7 +928,7 @@ msgstr "Label Angle"
 #: crates/desk-ui/src/graphic_pane.rs:141
 #: crates/desk-ui/src/objects_pane.rs:211
 msgid "Degrees, counterclockwise"
-msgstr "Degrees, counterclockwise"
+msgstr "Degrees, anticlockwise"
 
 #: crates/desk-ui/src/chart_pane.rs:474 crates/desk-ui/src/chart_pane.rs:502
 msgid "Tick Marks"
@@ -6030,7 +6030,7 @@ msgstr "_Star"
 
 #: crates/desk-ui/src/shape_library.rs:239
 msgid "favorite"
-msgstr "favourite"
+msgstr "favourite favorite"
 
 #: crates/desk-ui/src/shape_library.rs:240
 #: crates/desk-ui/src/window/objects.rs:528
