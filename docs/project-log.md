@@ -4200,7 +4200,7 @@ paragraph, and objects on a second page.
   Cyrillic and in Latin letters, Czech, Swedish, Slovak, Bulgarian,
   Belarusian, Catalan, the English of the UK,
   Esperanto, Basque, Galician, Hebrew, Croatian, Lithuanian, Latvian, Norwegian Bokmål
-  and Nynorsk, and Occitan.
+  and Nynorsk, Occitan and Slovenian.
 
 ## Decisions, with their reasons and consequences
 

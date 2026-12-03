@@ -144,6 +144,7 @@ is not on it.
 | `ro` | Romanian | yes | yes |
 | `ru` | Russian | yes | yes |
 | `sk` | Slovak | yes | yes |
+| `sl` | Slovenian | yes | yes |
 | `sr` | Serbian (Cyrillic) | yes | yes |
 | `sr@latin` | Serbian (Latin) | yes | yes |
 | `sv` | Swedish | yes | yes |
