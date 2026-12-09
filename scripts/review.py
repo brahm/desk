@@ -46,6 +46,7 @@ import json
 import os
 import pathlib
 import re
+import shlex
 import shutil
 import subprocess
 import sys
@@ -60,12 +61,6 @@ COLUMNS = ['date', 'source', 'pr', 'head', 'fingerprint', 'engine', 'files', 're
            'open_blocking', 'behavior_changes', 'categories']
 NOT_REVIEWED = [':(exclude)docs', ':(exclude)HISTORY.md']
 PR_COMMAND = re.compile(r'(^|[\s;&|(\'"`])gh(\s+(-R|--repo)\s+\S+|\s+--repo=\S+)?\s+pr\s+(create|ready)\b(?![^;&|]*--undo)')
-# The same two steps through the REST API, as the cloud threads of this
-# project open pull requests (docs/lessons.md, L-001): a write (POST, or
-# fields that make gh post) to repos/OWNER/REPO/pulls, or to the
-# ready_for_review endpoint of one. A read of the list is let through.
-PR_API = re.compile(r'(^|[\s;&|(\'"`])gh\s+api\b(?=[^;&|]*(\s(-X|--method)\s*POST\b|\s(-f|-F|--field|--raw-field|--input)\b))'
-                    r'[^;&|]*\brepos/[^/\s]+/[^/\s]+/pulls(/\d+/ccr/ready_for_review)?/?(?=[\s\'"?]|$)')
 BLOCKING = ('critical', 'high')
 SETTINGS = ROOT / 'docs/review.toml'
 UNAVAILABLE = 3                        # the exit of `cross` when it cannot run here
@@ -534,11 +529,77 @@ def command_of(payload):
     return ' '.join(map(str, command)) if isinstance(command, list) else str(command)
 
 
+
+# The same two steps through the REST API, as the cloud threads of this
+# project open pull requests (docs/lessons.md, L-001): a POST to
+# repos/OWNER/REPO/pulls, or to the ready_for_review endpoint of one.
+PR_ENDPOINT = re.compile(r'^/?repos/[^/]+/[^/]+/pulls(/\d+(/ccr)?/ready_for_review)?/?(\?.*)?$')
+GH_API_VALUE_FLAGS = {'-f', '-F', '--field', '--raw-field', '--input', '-H', '--header', '-q', '--jq',
+                      '-t', '--template', '--hostname', '--cache', '-p', '--preview', '-X', '--method'}
+GH_API_FIELD_FLAGS = {'-f', '-F', '--field', '--raw-field', '--input'}
+
+
+def pr_api_call(command):
+    """Whether COMMAND opens a pull request or marks one ready through `gh api`.
+
+    gh posts when a field is given and no method is, so a call counts when
+    its method, named or implied, is POST and its endpoint is the list of
+    pull requests or the ready_for_review of one. A command the shell
+    syntax of which cannot be read is not counted: the gate never blocks by
+    its own mistake.
+    """
+    try:
+        lex = shlex.shlex(command, posix=True, punctuation_chars=';&|()')
+        lex.whitespace_split = True
+        tokens = list(lex)
+    except ValueError:
+        return False
+    segment = []
+    for token in tokens + [';']:
+        if token and set(token) <= set(';&|()'):
+            if _pr_api_segment(segment):
+                return True
+            segment = []
+        else:
+            segment.append(token)
+    return False
+
+
+def _pr_api_segment(words):
+    """`pr_api_call` for one simple command, given as its words."""
+    i = next((n for n, w in enumerate(words) if os.path.basename(w) == 'gh'), None)
+    if i is None:
+        return False
+    rest = words[i + 1:]
+    while rest and (rest[0] in ('-R', '--repo') or rest[0].startswith('--repo=')):
+        rest = rest[2:] if rest[0] in ('-R', '--repo') else rest[1:]
+    if not rest or rest[0] != 'api':
+        return False
+    method, fields, endpoint = None, False, None
+    args = iter(rest[1:])
+    for word in args:
+        if word in GH_API_VALUE_FLAGS:
+            value = next(args, '')
+            if word in ('-X', '--method'):
+                method = value
+            fields = fields or word in GH_API_FIELD_FLAGS
+        elif word.startswith('--method='):
+            method = word.split('=', 1)[1]
+        elif word.startswith('-X') and len(word) > 2:
+            method = word[2:]
+        elif word.startswith('-') and len(word) > 1:
+            if '=' in word and word.split('=', 1)[0] in GH_API_FIELD_FLAGS:
+                fields = True
+        elif endpoint is None:
+            endpoint = word
+    method = (method or ('POST' if fields else 'GET')).upper()
+    return method == 'POST' and bool(endpoint) and bool(PR_ENDPOINT.match(endpoint))
+
 def gate(args):
     try:
         raw = sys.stdin.read() if not sys.stdin.isatty() else ''
         command = command_of(json.loads(raw)) if raw.strip() else ''
-        if not (PR_COMMAND.search(command) or PR_API.search(command)) or os.environ.get('KIT_REVIEW_GATE') == 'off':
+        if not (PR_COMMAND.search(command) or pr_api_call(command)) or os.environ.get('KIT_REVIEW_GATE') == 'off':
             return 0
         why = verdict()
     except Exception:                         # the gate never blocks by its own mistake

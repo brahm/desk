@@ -1,6 +1,7 @@
 # The checks of the project rules: backlog register and notes in the code,
 # dashboard sources, security register, Second Brain, pages and records.
-# The build, lint, test and licence jobs are in ci.yml.
+# The build, lint, test and licence jobs are in ci.yml. The job keeps the
+# name of the kit's, which scripts/setup-github.sh makes a required check.
 name: Checks
 
 on:
@@ -17,7 +18,7 @@ concurrency:
 
 jobs:
   rules:
-    name: Backlog, dashboard, security, pages and records
+    name: Backlog, dashboard, pages, records and licences
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -31,6 +32,8 @@ jobs:
         run: python3 scripts/security.py check
       - name: Check the Second Brain
         run: python3 scripts/brain.py check
+      - name: Check the review gate
+        run: python3 scripts/test-review-gate.py
       - name: Check the pages (links, ids, decision log)
         run: python3 scripts/check-docs.py
       # A pull request must record the dashboard and add its HISTORY line

@@ -14,7 +14,7 @@ because something was not specified.
 
 | Id | Date | What went wrong | Cause | Guard | Status |
 | --- | --- | --- | --- | --- | --- |
-| L-001 | 2026-12-09 | The kit's gate, which refuses a pull request with no review recorded, would not have run in the cloud threads of Desk, where pull requests are opened with `gh api repos/OWNER/REPO/pulls` and marked ready with `gh api .../ready_for_review` | The gate only knew `gh pr create` and `gh pr ready` | `PR_COMMAND` of `scripts/review.py` also matches those two calls of `gh api` | proposed |
+| L-001 | 2026-12-09 | The kit's gate, which refuses a pull request with no review recorded, would not have run in the cloud threads of Desk, where pull requests are opened with `gh api repos/OWNER/REPO/pulls` and marked ready with `gh api .../ready_for_review` | The gate only knew `gh pr create` and `gh pr ready` | `pr_api_call` of `scripts/review.py` also stops those calls of `gh api`, and `scripts/test-review-gate.py`, run by `scripts/check-all.sh` and the CI, keeps it doing so | proposed |
 
 | Column | Meaning |
 | --- | --- |

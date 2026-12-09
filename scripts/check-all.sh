@@ -68,6 +68,9 @@ python3 scripts/security.py check
 step 'Second Brain: notes and their index'
 python3 scripts/brain.py check
 
+step 'Review gate'
+python3 scripts/test-review-gate.py
+
 step 'Pages: links, ids and the decision log'
 python3 scripts/check-docs.py
 
@@ -80,8 +83,7 @@ python3 scripts/check-records.py
 if command -v reuse >/dev/null; then
     step 'REUSE compliance'
     reuse lint
+    printf '\nAll checks passed.\n'
 else
-    printf '\n(reuse is not installed: skipping the licence check; the CI runs it)\n'
+    printf '\nAll checks passed but REUSE: reuse is not installed here (ci/setup-env.sh installs it; the CI runs it).\n'
 fi
-
-printf '\nAll checks passed.\n'

@@ -14,6 +14,12 @@ on:
       - docs/roadmap.md
       - docs/backlog/**
       - docs/dashboard/**
+      - docs/decisions.md
+      - docs/goals.md
+      - docs/security/**
+      - scripts/sessions.py
+      - scripts/ponytail.py
+      - scripts/security.py
       - .github/workflows/pages.yml
   pull_request:
     paths:
@@ -27,6 +33,12 @@ on:
       - docs/roadmap.md
       - docs/backlog/**
       - docs/dashboard/**
+      - docs/decisions.md
+      - docs/goals.md
+      - docs/security/**
+      - scripts/sessions.py
+      - scripts/ponytail.py
+      - scripts/security.py
       - .github/workflows/pages.yml
   workflow_dispatch:
 

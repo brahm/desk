@@ -142,6 +142,18 @@ ruleset `agent-kit: main` of steps 2 and 3. By hand, the steps are:
    for no approval count, and lets the repository's admins bypass it
    only through a pull request, never by a direct push.
 
+In Desk, the jobs of `ci.yml` are required too, so the ruleset is written
+with every check named (each `--check` replaces the default list, so
+`Review` and the rules job are named as well):
+
+    scripts/setup-github.sh --check 'Review' \
+        --check 'Backlog, dashboard, pages, records and licences' \
+        --check 'Format, lint and test' --check 'Build with the minimum Rust version' \
+        --check 'Validate the ODF that Desk writes' --check 'UI tests through the accessibility tree' \
+        --check 'Translations and desktop files' --check 'Fuzz the readers' \
+        --check 'Crates of the Flatpak build' --check 'Licenses and advisories of dependencies' \
+        --check 'REUSE compliance'
+
 GitHub Free has no rulesets for private repositories. There the review
 still comments on every pull request, but cannot stop a merge; making the
 repository public, or GitHub Pro, lets it.

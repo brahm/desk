@@ -47,7 +47,7 @@ jobs:
             echo '::notice::Automatic review skipped: the secret CLAUDE_CODE_OAUTH_TOKEN is not set (claude setup-token), or this pull request comes from a fork (docs/kit.md).'
           fi
 
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         if: steps.key.outputs.present == 'true'
         with:
           fetch-depth: 0               # the review compares with the base branch
@@ -84,7 +84,7 @@ jobs:
       - name: Review the change
         id: review
         if: steps.key.outputs.present == 'true'
-        uses: anthropics/claude-code-action@v1
+        uses: anthropics/claude-code-action@d305b0f28abc435c6c13fb5a49abec683fbfc74f # v1.0.296
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
