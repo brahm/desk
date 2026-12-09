@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "hooks": {
+    "sessionStart": [
+      { "command": "[ ! -f scripts/status.py ] || python3 scripts/status.py --hook cursor 2>/dev/null || true" }
+    ],
+    "beforeShellExecution": [
+      { "command": "[ ! -f scripts/review.py ] || python3 scripts/review.py gate --format cursor" }
+    ]
+  }
+}

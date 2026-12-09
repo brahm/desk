@@ -9,11 +9,17 @@ on:
       - data/icons/hicolor/scalable/apps/**
       - docs/interface/proposals/*.png
       - ci/build-site.sh
-      - ci/dashboard.py
-      - corpus/inventory/**
+      - scripts/dashboard.py
+      - docs/inventory/**
       - docs/roadmap.md
       - docs/backlog/**
       - docs/dashboard/**
+      - docs/decisions.md
+      - docs/goals.md
+      - docs/security/**
+      - scripts/sessions.py
+      - scripts/ponytail.py
+      - scripts/security.py
       - .github/workflows/pages.yml
   pull_request:
     paths:
@@ -22,11 +28,17 @@ on:
       - data/icons/hicolor/scalable/apps/**
       - docs/interface/proposals/*.png
       - ci/build-site.sh
-      - ci/dashboard.py
-      - corpus/inventory/**
+      - scripts/dashboard.py
+      - docs/inventory/**
       - docs/roadmap.md
       - docs/backlog/**
       - docs/dashboard/**
+      - docs/decisions.md
+      - docs/goals.md
+      - docs/security/**
+      - scripts/sessions.py
+      - scripts/ponytail.py
+      - scripts/security.py
       - .github/workflows/pages.yml
   workflow_dispatch:
 

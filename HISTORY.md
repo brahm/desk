@@ -8,6 +8,20 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since 0.8.0 (unreleased)
 
+* Added: The agent project kit: one set of rules for every coding
+  agent, skills for each moment of the work, a Second Brain, a register
+  of security audits and lessons, and checks that fail when a record
+  falls behind (#406).
+* Changed: The progress dashboard is the kit's, with views of the scope
+  and of cost and trust, still at `/painel/`; the inventory moved to
+  `docs/inventory` (#406).
+* Changed: The checks of the project run from `scripts/check-all.sh`
+  (#406).
+* Added: Phases K1, the adoption of the kit, and SA, a security audit
+  before X1 (#406).
+* Fixed: serde 1.0.230 and serde_json 1.0.157, for the advisories
+  RUSTSEC-2026-0649, 0650 and 0659 published while the pull request was
+  open (#406).
 * Added: The manual of Desk Writer on the website, in English and
   Portuguese, chapter by chapter after the guide of Pages '09, with
   clips recorded from the running app (#404).

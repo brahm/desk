@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "hooks": {
+    "preToolUse": [
+      { "type": "command", "timeoutSec": 30, "cwd": ".",
+        "bash": "[ ! -f scripts/review.py ] || python3 scripts/review.py gate --format copilot || [ $? -ne 2 ]" }
+    ]
+  }
+}

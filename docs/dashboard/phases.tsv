@@ -1,23 +1,25 @@
 # SPDX-FileCopyrightText: 2026 Desk contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
-phase	status	started	ended
-R	done	2026-11-16	2026-11-16
-B1	done	2026-11-16	2026-11-17
-W1	done	2026-11-17	2026-11-22
-W2	done	2026-11-22	2026-11-26
-W3	done	2026-11-26	2026-11-27
-W4	done	2026-11-27	2026-11-28
-W5	done	2026-11-28	2026-11-30
-W6	done	2026-11-30	2026-12-03
-T1	not-started	-	-
-T2	not-started	-	-
-T3	not-started	-	-
-T4	not-started	-	-
-T5	not-started	-	-
-S1	not-started	-	-
-S2	not-started	-	-
-S3	not-started	-	-
-S4	not-started	-	-
-S5	not-started	-	-
-RV	done	2026-11-24	2026-11-24
-X1	not-started	-	-
+phase	status	started	ended	track
+R	done	2026-11-16	2026-11-16	-
+B1	done	2026-11-16	2026-11-17	-
+W1	done	2026-11-17	2026-11-22	writer
+W2	done	2026-11-22	2026-11-26	writer
+W3	done	2026-11-26	2026-11-27	writer
+W4	done	2026-11-27	2026-11-28	writer
+W5	done	2026-11-28	2026-11-30	writer
+W6	done	2026-11-30	2026-12-03	writer
+T1	not-started	-	-	tables
+T2	not-started	-	-	tables
+T3	not-started	-	-	tables
+T4	not-started	-	-	tables
+T5	not-started	-	-	tables
+S1	not-started	-	-	slides
+S2	not-started	-	-	slides
+S3	not-started	-	-	slides
+S4	not-started	-	-	slides
+S5	not-started	-	-	slides
+RV	done	2026-11-24	2026-11-24	-
+K1	done	2026-12-09	2026-12-09	-
+SA	not-started	-	-	-
+X1	not-started	-	-	-

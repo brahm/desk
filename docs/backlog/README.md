@@ -30,14 +30,14 @@ here, with the reason, and comes back at the end of the phase.
    that phase or `end-of-phase` is done before the phase is closed.
 3. A row that cannot be done at the end of the phase moves to a named
    later phase, with a new reason, and the owner is told.
-4. `ci/check-backlog.py` checks the file: the columns, unique ids, a
+4. `scripts/check-backlog.py` checks the file: the columns, unique ids, a
    reason on every row, and `closed_by` on every row that is not open.
    With `--phase NAME` it fails while that phase has open rows, which is
    the check that closes a phase.
 5. Every `TODO`, `FIXME`, `XXX` or `HACK` in the code cites the id of an
    open row, as in `TODO(B-012)`, and the change that marks the row `done`
-   or `dropped` removes all of its notes. `ci/check-backlog.py` checks this
-   too, in `ci/check-all.sh` and in the CI: it fails on a note that cites
+   or `dropped` removes all of its notes. `scripts/check-backlog.py` checks this
+   too, in `scripts/check-all.sh` and in the CI: it fails on a note that cites
    no row, a row that is not in the register, or a row that is no longer
    open. Markdown files, the register and the script itself are not
    scanned, since they name the markers in prose.
