@@ -12,7 +12,10 @@ the rules of docs/decisions.md to each row and writes writer.tsv,
 tables.tsv and slides.tsv beside itself. The old inventory is in Portuguese;
 translations.tsv gives the English of each area, feature and note, and this
 script fails on a text that is not there. It is kept so that the mapping
-can be read and repeated.
+can be read and repeated. Its output has since moved to docs/inventory,
+in the columns of the agent project kit (D-035), and is kept there by
+hand: running this script again would rebuild the inventory of
+2026-11-16 here, not the current one.
 
 What each rule does to a row:
   D-001  a feature of both versions takes the behaviour of iWork 15.4

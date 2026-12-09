@@ -1,0 +1,9 @@
+# Settings of the code review (review.md). The project's own: the kit
+# writes this file once and never replaces it.
+
+# The cross review (kit.md, "The cross review"): before a pull request, the
+# CLI of another provider also reviews the change, read-only, with its own
+# sign-in (Codex for a Claude session, Claude Code for any other agent).
+# It runs where both CLIs are installed and signed in, so on the maker's
+# computer; anywhere else it is skipped with a notice. true or false.
+cross_review = false

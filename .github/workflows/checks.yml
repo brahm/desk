@@ -1,0 +1,43 @@
+# The checks of the project rules: backlog register and notes in the code,
+# dashboard sources, security register, Second Brain, pages and records.
+# The build, lint, test and licence jobs are in ci.yml.
+name: Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  rules:
+    name: Backlog, dashboard, security, pages and records
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0    # the records check compares with the base branch
+      - name: Check the backlog register
+        run: python3 scripts/check-backlog.py
+      - name: Check the dashboard sources
+        run: python3 scripts/dashboard.py --check
+      - name: Check the security register
+        run: python3 scripts/security.py check
+      - name: Check the Second Brain
+        run: python3 scripts/brain.py check
+      - name: Check the pages (links, ids, decision log)
+        run: python3 scripts/check-docs.py
+      # A pull request must record the dashboard and add its HISTORY line
+      # and its project log entry. Pull requests opened by a bot (dependency
+      # updates) are let through.
+      - name: Check the records of the set of tasks
+        if: github.event_name == 'pull_request' && !endsWith(github.actor, '[bot]')
+        env:
+          BASE: ${{ github.base_ref }}
+        run: python3 scripts/check-records.py --base "origin/$BASE"

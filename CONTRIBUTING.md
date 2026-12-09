@@ -12,16 +12,16 @@ Ubuntu.
 
 ```sh
 cargo run --package desk-writer      # or desk-tables, desk-slides
-ci/check-all.sh                      # what the CI runs
+scripts/check-all.sh                 # what the CI runs
 ```
 
-While you work, run the tests of what you changed; run `ci/check-all.sh`
+While you work, run the tests of what you changed; run `scripts/check-all.sh`
 once before you send the change.
 
 ## What a change needs
 
 1. **A row to point to.** A feature belongs to a row of
-   [`corpus/inventory`](corpus/inventory/README.md) and, once specified, to
+   [`docs/inventory`](docs/inventory/README.md) and, once specified, to
    rows of the parity matrix. Name them in the pull request and in the
    tests.
 2. **Tests.** Engine code has unit tests; behaviour that iWork defines is
@@ -63,7 +63,7 @@ that file.
 - **A `TODO`, `FIXME`, `XXX` or `HACK` cites its open row** of
   [the backlog](docs/backlog/README.md), as in `TODO(B-012)`, and is
   removed in the change that closes the row. A note without a row is not
-  accepted: `ci/check-backlog.py` fails on it.
+  accepted: `scripts/check-backlog.py` fails on it.
 
 The CI builds the documentation with warnings as errors, so a public item
 without a doc comment fails.

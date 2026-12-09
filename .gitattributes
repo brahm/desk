@@ -1,0 +1,19 @@
+# The records and registers that sets of tasks add rows to. When two pull
+# requests open at the same time both add some, git keeps the rows of both
+# instead of stopping on a conflict, and the scripts work every total out
+# from the rows. A row that both changed comes out twice, and the checks
+# name its id. GitHub's merge button does not read this file: when a pull
+# request shows a conflict, merge the main branch into it with git
+# (close-task-set).
+HISTORY.md merge=union
+docs/project-log.md merge=union
+docs/decisions.md merge=union
+docs/lessons.md merge=union
+docs/backlog/deferred.tsv merge=union
+docs/inventory/*.tsv merge=union
+docs/security/*.tsv merge=union
+docs/dashboard/history.tsv merge=union
+docs/dashboard/changes.tsv merge=union
+docs/dashboard/scope.tsv merge=union
+docs/dashboard/sessions.tsv merge=union
+docs/dashboard/reviews.tsv merge=union

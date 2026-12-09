@@ -284,7 +284,7 @@ Desk (D-013).
 
 ```mermaid
 flowchart LR
-    main[main branch] --> ci[CI: ci/check-all.sh<br>format, Clippy, tests, UI tests,<br>ODF validation, licenses, REUSE]
+    main[main branch] --> ci[CI: scripts/check-all.sh<br>format, Clippy, tests, UI tests,<br>ODF validation, licenses, REUSE]
     ci --> nightly[Flatpak nightly branch<br>built every night]
     ci --> beta[Flatpak beta branch]
     nightly & beta --> repo[(Flatpak repository<br>brahm.github.io/desk)]
@@ -294,7 +294,7 @@ flowchart LR
 
 ## Where to read next
 
-- What each feature must do: [`corpus/inventory`](../corpus/inventory/README.md)
+- What each feature must do: [`docs/inventory`](inventory/README.md)
   and the parity matrices in [`corpus`](../corpus/README.md).
 - Where each control sits in the window: [`interface`](interface/README.md)
   and the chosen proposal in [`interface/proposals`](interface/proposals/README.md).

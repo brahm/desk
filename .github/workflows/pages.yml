@@ -9,8 +9,8 @@ on:
       - data/icons/hicolor/scalable/apps/**
       - docs/interface/proposals/*.png
       - ci/build-site.sh
-      - ci/dashboard.py
-      - corpus/inventory/**
+      - scripts/dashboard.py
+      - docs/inventory/**
       - docs/roadmap.md
       - docs/backlog/**
       - docs/dashboard/**
@@ -22,8 +22,8 @@ on:
       - data/icons/hicolor/scalable/apps/**
       - docs/interface/proposals/*.png
       - ci/build-site.sh
-      - ci/dashboard.py
-      - corpus/inventory/**
+      - scripts/dashboard.py
+      - docs/inventory/**
       - docs/roadmap.md
       - docs/backlog/**
       - docs/dashboard/**

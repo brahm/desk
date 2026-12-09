@@ -1,0 +1,10 @@
+# Changes to the workflows and to the automatic review need the review of the
+# owner, once "Require review from Code Owners" is on for main (docs/kit.md).
+/.github/ @brahm
+/scripts/review-report.py @brahm
+/scripts/review.py @brahm
+/.claude/skills/open-code-review/ @brahm
+/.opencodereview/ @brahm
+/.claude/skills/security-review/ @brahm
+/.claude/skills/security-audit/ @brahm
+/docs/review.md @brahm

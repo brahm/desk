@@ -113,7 +113,7 @@ its reason is in [docs/decisions.md](docs/decisions.md).
   the GNOME 51 runtime, with GTK 4.24 and Libadwaita 1.10 (D-013). It has
   no server and no account (D-004).
 - **Measured, not guessed.** Every feature is a row of
-  [`corpus/inventory`](corpus/inventory/README.md) with its phase and
+  [`docs/inventory`](docs/inventory/README.md) with its phase and
   tests, and the output is compared with documents made by iWork itself:
   15.4 on a Mac, and 9.3 on a virtual machine for what only iWork '09 has
   (D-020). UI tests drive the apps through the accessibility tree, as a
@@ -317,7 +317,7 @@ Code contributions, by people or by their coding agents, start with
 [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md): find the
 feature in the inventory and its phase in the roadmap, keep to the layers
 of the architecture, and write the tests with it.
-Before you open a pull request, run `ci/check-all.sh`, which runs every
+Before you open a pull request, run `scripts/check-all.sh`, which runs every
 check of the CI; `ci/setup-env.sh` installs what it needs.
 
 ### Translations

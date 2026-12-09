@@ -1928,7 +1928,7 @@ paragraph, and objects on a second page.
   código já produzido atrás de bugs e otimizações". W2 is paused, not
   closed: its open rows stay in W2 and wait for the review.
 - The plan, which the owner approved the same morning, is in
-  [review/README.md](review/README.md): about 148,000 lines in 19 crates,
+  [review-rv/README.md](review-rv/README.md): about 148,000 lines in 19 crates,
   read in six batches ordered by risk (the file readers, formulas and
   tables, the document model, text and layout, the interface, a pass
   across the crates), each with a report of findings and a pull request
@@ -1947,7 +1947,7 @@ paragraph, and objects on a second page.
 
 - `/code-review` read `desk-iwork`, `desk-odf` and `desk-filters`, the
   crates that read files Desk did not write, and found twelve problems;
-  the report is [review/batch-1.md](review/batch-1.md). Six could close
+  the report is [review-rv/batch-1.md](review-rv/batch-1.md). Six could close
   the app or take all its memory with a crafted or damaged file: a Pages
   '09 span or group that refers back to itself overflowed the stack;
   character styles whose parents loop made saving fail; the `desk:table`
@@ -1972,7 +1972,7 @@ paragraph, and objects on a second page.
 
 - `/code-review`, `/security-review` and a new fuzz target read
   `desk-formula` and `desk-table`, and found 24 problems; the report is
-  [review/batch-2.md](review/batch-2.md). Three could close the app: a
+  [review-rv/batch-2.md](review-rv/batch-2.md). Three could close the app: a
   formula of thousands of parentheses overflowed the stack of the parser,
   and a running balance of thousands of rows the stack of the evaluator;
   and a formula written back after a row was inserted lost its small
@@ -2017,7 +2017,7 @@ paragraph, and objects on a second page.
 
 - `/code-review`, `/security-review` and new property tests read
   `desk-model`, and found 12 problems; the report is
-  [review/batch-3.md](review/batch-3.md). Six were security findings,
+  [review-rv/batch-3.md](review-rv/batch-3.md). Six were security findings,
   all about a file holding the app or filling its memory: Reduce Media
   on AIFF and MP4 files made to panic or to count billions of samples,
   and documents of thousands of linked text boxes, of a span for each
@@ -2043,7 +2043,7 @@ paragraph, and objects on a second page.
 
 - `/code-review` and `/security-review` read `desk-text`, `desk-layout`,
   `desk-render` and `desk-chart`, and found 16 problems to fix; the
-  report is [review/batch-4.md](review/batch-4.md). Seven came from the
+  report is [review-rv/batch-4.md](review-rv/batch-4.md). Seven came from the
   security review. Most were a document making the app hang or run out
   of memory: very narrow table columns, tiny fonts with long lines or
   tab leaders, huge wrap margins, PNGs that declare a huge size, and
@@ -2071,7 +2071,7 @@ paragraph, and objects on a second page.
 
 - `/code-review` and `/security-review` read `desk-ui`, the app crates,
   `desk-lang` and the Flatpak manifest, and found 21 problems; 17 are
-  fixed and the report is [review/batch-5.md](review/batch-5.md).
+  fixed and the report is [review-rv/batch-5.md](review-rv/batch-5.md).
 - The worst: a click on any link of a document launched it, whatever it
   pointed to. The owner decided how links open (D-030):
   - a link to a bookmark or to another document opens at once;
@@ -2115,7 +2115,7 @@ paragraph, and objects on a second page.
 - Batch 5 merged as #206 after three rounds of review. Then batch 6 read
   the whole workspace, the CI, the fuzz targets and the Flatpak manifest.
   It found eight problems, all fixed. The report is
-  [review/batch-6.md](review/batch-6.md).
+  [review-rv/batch-6.md](review-rv/batch-6.md).
 - Security: the actions of the workflows are pinned by commit, as the
   build that the project signs ran an action from a branch. The Flatpak
   build no longer has network access: its crates are vendored from
@@ -4274,6 +4274,72 @@ paragraph, and objects on a second page.
   is next; the README no longer says that Desk Writer is in the old
   window.
 
+### 9 December: the agent project kit adopted (phase K1)
+
+- *What the owner asked (#406):* everything that had to change for Desk
+  to follow the agent project kit (<https://github.com/brahm/project-kit>),
+  first as a report and then, once he chose "adopt as recommended", the
+  adoption itself. The kit grew out of the practices of this project (the
+  backlog register, HISTORY.md, this log, the decision log, the table of
+  phases and the dashboard generated from the repository), so most of it
+  was already in place under other names and paths; the report listed
+  what conformed, what was missing and the ten points where the two
+  disagreed, each with a recommendation.
+- *How it was installed:* the kit's installer, in its mode for a project
+  under way, added the skills, the hooks of each agent, the Second Brain,
+  the security register, the lessons, the pages of engineering, writing,
+  verification and specs, and the scripts of `scripts/`, without
+  overwriting a file of Desk; what both had was merged by hand.
+  `AGENTS.md` is now one file: the rules of the kit, then a section of
+  the rules of Desk that the kit does not have (the target, the layers of
+  the crates, GNOME first, ODF and its `desk:` extensions, nothing taken
+  from Apple, the validation on the Mac and the Lion virtual machine, the
+  reviews and merges, the published copies) (D-035).
+- *The scripts:* `scripts/check-all.sh` runs the checks of the Rust code
+  and the apps that `ci/check-all.sh` ran, then those of the kit
+  (backlog, dashboard sources, security register, Second Brain, pages,
+  records); the kit's `check-backlog.py` replaces the one of `ci/`, which
+  it extends with deliberate `shortcut:` comments. `ci/` keeps the tooling
+  of the code, the apps and Flatpak. The CI's backlog job moved into the
+  kit's `checks.yml`, with its actions pinned like the others.
+- *The inventory and the dashboard, in the same pull request:* the report
+  had planned them for a second pull request, but the kit's checks read
+  the inventory through its dashboard, so the kit could not pass its own
+  checks without them; both went in together. The inventory moved from
+  `corpus/inventory` to `docs/inventory` with the kit's names for two
+  columns (`item`, `status`) and `Started` for `Engine ready`; the
+  snapshot and the log of changes of the dashboard were renamed the same
+  way, so no change of status is lost. The kit's `scripts/dashboard.py`
+  replaces `ci/dashboard.py` and gives the same numbers on the same
+  sources (174 of 494 items done, 30 backlog rows open, forecast
+  18 January 2027 before the new phases), and adds three views: today,
+  scope and decisions, cost and trust. The website still publishes it at
+  `/painel/`; the kit's own dashboard workflow was left out, since it
+  would have deployed over the website.
+- *Decisions:* the reviews of D-029 stay and are recorded in the kit's
+  ledger, and `main` will be protected so that a change to the workflows
+  or the review skills waits for the owner (D-036); the audits the kit
+  runs on adoption become phase SA (D-037); the way of writing code
+  follows the kit's ponytail section at level full, assumed (D-038).
+  Three statuses of the decision log were rewritten to the form the
+  kit's check reads, without changing what they say.
+- *Moved to SA (B-108):* the `ponytail-audit` and the standard
+  `security-audit` of the whole repository, which the kit runs when it is
+  adopted; about 265,000 lines of Rust, and RV already read the code up
+  to pull request 200.
+- *A lesson for the kit (L-001):* its gate refuses `gh pr create` without
+  a recorded review, but the cloud threads of this project open pull
+  requests with `gh api`, which it did not see. The gate now recognizes
+  those calls too, and the lesson is marked to be proposed to the kit.
+- *Smaller changes:* `docs/review/`, the reports of RV, is now
+  `docs/review-rv/`, so that it is not mistaken for the kit's
+  `docs/review.md`; the roadmap gains K1 (1 day) and SA (3 days), and
+  the estimate goes from 78 to 82 days.
+- *Left for the owner:* `scripts/setup-github.sh`, run once in his own
+  terminal, saves the token of his Claude plan for the automatic review
+  of the CI and writes the rules of `main`. Until then the review of the
+  CI is skipped with a notice.
+
 ## Decisions, with their reasons and consequences
 
 Ids `D-nnn` and `R-nnn` are those of [decisions.md](decisions.md).
@@ -4688,6 +4754,30 @@ models of those documents open in Desk too.
 formats, each with a reader of its own in Rust and its own fuzzing;
 the estimate of W4 grows by about a day, corrected when the phase ends.
 
+### The project kit (9 December)
+
+**D-035: Desk follows the agent project kit (9 December).**
+*Why:* the kit is the method of this project made reusable, with checks
+that fail when a record falls behind, skills for each moment of the work,
+a Second Brain and a register of security; adopting it keeps Desk and the
+kit in step instead of drifting apart. *Consequences:* one `AGENTS.md`;
+the scripts of the rules in `scripts/`; the inventory in
+`docs/inventory/`; the kit's dashboard at `/painel/`; phase K1.
+
+**D-036: the reviews stay, and `main` is protected (9 December).**
+*Why:* the owner wanted the merges without him that D-029 allows, and
+the kit wants a pull request never able to turn its own review off.
+*Consequences:* every pull request is still reviewed with
+`/code-review` and `/security-review` and merged by Claude when both and
+the CI pass; one that changes the workflows, the review scripts or the
+review and security skills waits for the owner.
+
+**D-037: the audits of adoption are a phase of their own (9 December).**
+*Why:* a standard audit of 265,000 lines inside the pull request that
+installs the kit would make it long and costly, and RV already read the
+code up to pull request 200. *Consequences:* phase SA, of 3 days, before
+X1, starting with the code of W3 to W6 and the file readers (B-108).
+
 ## What changed direction, and what it cost
 
 | Date | Change | What was redone or set aside |
@@ -4730,7 +4820,9 @@ the owner started W3, Writer structure and templates, the same day.
 W3 ended on 27 November, and W4, Writer objects and charts of 15,
 started the same day. W4 ended on 28 November, and W5, Writer files,
 started the same day. W5 ended on 30 November, and W6, the last phase
-of Writer, started the same day; it ended on 3 December. The three
+of Writer, started the same day; it ended on 3 December. On 9 December
+the project adopted the agent project kit (K1, D-035); a security audit
+of its own (SA) comes before X1. The three
 apps can advance side by side: six phases of Writer, five of Tables, five
 of Slides, and a last phase across the apps before version 1.0.
 

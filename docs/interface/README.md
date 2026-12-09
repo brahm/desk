@@ -361,7 +361,7 @@ format bar, which M+ does not have. The format bar modes themselves are
 
 These rows read iWork '09, whose inventory was taken on the virtual
 machine. The features of iWork 15.4 are in the inventory of the current
-target (`corpus/inventory/`) and in the matrices; the place of each one in
+target (`docs/inventory/`) and in the matrices; the place of each one in
 the window follows the same rules.
 
 The inventory on the virtual machine also found commands that the manuals

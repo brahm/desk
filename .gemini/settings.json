@@ -1,0 +1,13 @@
+{
+  "context": { "fileName": ["AGENTS.md"] },
+  "hooks": {
+    "SessionStart": [
+      { "hooks": [ { "type": "command", "timeout": 30000,
+          "command": "python3 \"$(git rev-parse --show-toplevel)/scripts/status.py\" --hook gemini 2>/dev/null || true" } ] }
+    ],
+    "BeforeTool": [
+      { "matcher": "run_shell_command", "hooks": [ { "type": "command", "timeout": 30000,
+          "command": "f=\"$(git rev-parse --show-toplevel)/scripts/review.py\"; [ -f \"$f\" ] || exit 0; python3 \"$f\" gate" } ] }
+    ]
+  }
+}
