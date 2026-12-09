@@ -4335,6 +4335,10 @@ paragraph, and objects on a second page.
   `docs/review-rv/`, so that it is not mistaken for the kit's
   `docs/review.md`; the roadmap gains K1 (1 day) and SA (3 days), and
   the estimate goes from 78 to 82 days.
+- *A check that failed on the way:* `cargo deny` failed on three
+  advisories of serde and serde_json published that day, not on the
+  change; the two crates were updated in the same pull request, since it
+  could not be merged otherwise.
 - *Left for the owner:* `scripts/setup-github.sh`, run once in his own
   terminal, saves the token of his Claude plan for the automatic review
   of the CI and writes the rules of `main`. Until then the review of the

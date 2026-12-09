@@ -19,6 +19,9 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
   (#406).
 * Added: Phases K1, the adoption of the kit, and SA, a security audit
   before X1 (#406).
+* Fixed: serde 1.0.230 and serde_json 1.0.157, for the advisories
+  RUSTSEC-2026-0649, 0650 and 0659 published while the pull request was
+  open (#406).
 * Added: The manual of Desk Writer on the website, in English and
   Portuguese, chapter by chapter after the guide of Pages '09, with
   clips recorded from the running app (#404).
