@@ -1,3 +1,4 @@
 # SPDX-FileCopyrightText: 2026 Desk contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
 date	source	pr	head	fingerprint	engine	files	reviewed	skipped	critical	high	medium	low	fixed	deferred	dismissed	open	open_blocking	behavior_changes	categories
+2026-12-09	local		d0d65bd228fc	6e690f10b9b81027	git	147	147	0	0	0	3	7	10	0	0	0	0	2	bug:5,documentation:3,security:2
