@@ -186,7 +186,7 @@ def base_ref(given=None):
 def fingerprint(base, head=None):
     """The hash of the change against the merge base (working tree included, or up to head), or '' for no change."""
     merge = git('merge-base', base, head or 'HEAD').strip()
-    diff = git('diff', '--no-ext-diff', '--no-textconv', '--no-color', merge, *([head] if head else []),
+    diff = git('diff', '--no-ext-diff', '--no-textconv', '--no-color', '--no-renames', merge, *([head] if head else []),
                '--', '.', *NOT_REVIEWED)
     return hashlib.sha256(diff.encode()).hexdigest()[:16] if diff.strip() else ''
 
