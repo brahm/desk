@@ -27,7 +27,7 @@ run when not given.
 `report` turns REPORT.md, FINDINGS-DETAIL.md and NEEDS-VALIDATION.md of
 the output directory into one HTML page with no outside resource
 (OUTPUT_DIR/report.html by default). It holds the full account, so it is
-never committed: it is published to a private page of the owner, whose
+never committed: it is published to a private page of the maker, whose
 address `--report` keeps in audits.tsv for the dashboard to link.
 
 `check` fails on a malformed row, and on an open finding that needs a
@@ -211,7 +211,7 @@ def record(out, moment, scope, report, today):
           f'{audit["rejected"]} rejected; validators: {validated}.')
     for row in added:
         print(f'{row["id"]} {row["verdict"]} {row["severity"]} {row["class"]} in {row["where"]}: '
-              'give it a backlog row (defer-work) unless it is fixed in this phase, and write its id in `backlog`.')
+              'give it a backlog row (scripts/kit.py defer) unless it is fixed in this phase, and write its id in `backlog`.')
 
 
 REPORT_FILES = ['REPORT.md', 'FINDINGS-DETAIL.md', 'NEEDS-VALIDATION.md']
@@ -367,7 +367,7 @@ def check_findings(findings, backlog):
             problems.append(f'{at}: a {r["status"]} finding needs closed (the day and the pull request)')
         if r['verdict'] in VERDICTS and needs_backlog(r) and r['backlog'] not in backlog:
             problems.append(f'{at}: an open {r["severity"] if r["severity"] != "-" else "needs_validation"} '
-                            'finding needs a row of docs/backlog/deferred.tsv in backlog (defer-work)')
+                            'finding needs a row of docs/backlog/deferred.tsv in backlog (scripts/kit.py defer)')
     return problems
 
 

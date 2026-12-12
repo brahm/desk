@@ -1,3 +1,4 @@
+<!-- prose: ok: the history written by hand before the prose check of kit 2.0; new entries come from the text of the pull requests, which the check reads -->
 # Project log
 
 The history of Desk from its first day, written to be read on its own: what
@@ -64,6 +65,9 @@ The last three rows come from the inventory and the roadmap written on
 matrix rows done on 9 November, before the change of target.
 
 ## Timeline
+
+<!-- records: begin, after fb77166 -->
+<!-- records: end -->
 
 ### 30 October: planning
 
@@ -4782,6 +4786,20 @@ installs the kit would make it long and costly, and RV already read the
 code up to pull request 200. *Consequences:* phase SA, of 3 days, before
 X1, starting with the code of W3 to W6 and the file readers (B-108).
 
+D-039, kit 2.0.1 on the guided profile (12 December, assumed). The
+owner asked for the newest version of the kit. Version 2.0 separates the
+kit's files from the project's: an update copies `scripts/` and
+`.github/` whole, and Desk's own rules now sit in the project block of
+`AGENTS.md`. *Why guided:* it is the profile a project taken from 1.x
+starts on, and its steps are the moments of the skills that Desk already
+followed; `frontier` is one line of `docs/kit.toml` away. *Consequences:*
+HISTORY.md and the timeline of this log are built from the title and the
+description of each pull request (`scripts/records.py`); the dashboard
+reads its history from git, and `docs/dashboard/history.tsv` was
+removed; the kit's `dashboard.yml` is not used, because its deployment to
+GitHub Pages would replace the website. The update also took back what
+it had replaced, and L-002 lists it for the next one.
+
 ## What changed direction, and what it cost
 
 | Date | Change | What was redone or set aside |
@@ -4856,11 +4874,11 @@ Open questions that this log should close when they are answered:
 This log is one of the documents updated throughout the project, with the
 inventory, the backlog register and the dashboard.
 
-1. At the end of each set of tasks, add an entry to the timeline: the
-   date, what was delivered with its pull requests, and what was left
-   undone and where it went. Add the same changes, one short line each,
-   to [HISTORY.md](../HISTORY.md), the summary for visitors of the
-   repository.
+1. Since kit 2.0 (D-039), each set of tasks reaches the timeline and
+   [HISTORY.md](../HISTORY.md) through its pull request: the title becomes
+   the line of HISTORY.md and the description the entry of the timeline,
+   written by `scripts/records.py` between the `records` markers. Write
+   them with what was delivered and what was left undone and where it went.
 2. When the owner takes a decision, or one is replaced, add it to
    [decisions.md](decisions.md) first, then here with its reason, in his
    words where they exist, and its consequences. Never rewrite an old

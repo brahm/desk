@@ -8,7 +8,7 @@
 
 ## Decisions assumed
 
-<!-- What nobody specified and was settled to keep working, each with its id (D-014, assumed), for the owner to confirm or replace. Write "None" if none. -->
+<!-- What nobody specified and was settled to keep working, each with its id (D-014, assumed), for the maker to confirm or replace. Write "None" if none. -->
 
 ## How it was tested
 
@@ -26,8 +26,7 @@
 
 - [ ] Inventory rows and `docs/dashboard/phases.tsv`
 - [ ] `docs/backlog/deferred.tsv` (and `scripts/check-backlog.py` passes)
-- [ ] `python3 scripts/dashboard.py --record` run and its files committed
-- [ ] `docs/project-log.md` entry (what, why, consequences)
-- [ ] `HISTORY.md` line(s)
+- [ ] The title, one change in plain words: it becomes the line of `HISTORY.md`
+- [ ] This description: it becomes the entry of the project log (`scripts/records.py`)
 - [ ] `docs/decisions.md`, if a decision was taken or assumed
-- [ ] `docs/lessons.md`, if the owner had to correct something
+- [ ] `docs/lessons.md`, if the maker had to correct something

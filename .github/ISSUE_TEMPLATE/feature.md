@@ -12,4 +12,4 @@ labels: enhancement
 
 ## Anything that conflicts with a decision
 
-<!-- docs/decisions.md. A conflict is settled by the owner before the work starts. -->
+<!-- docs/decisions.md. A conflict is settled by the maker before the work starts. -->

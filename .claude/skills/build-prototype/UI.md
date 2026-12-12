@@ -39,7 +39,7 @@ When the project has no code to host the variants (the prototype is
 built at the end of `start-project`), build **one self-contained HTML
 file**: plain HTML, CSS and JavaScript inline, fixed sample data in the
 domain's words, the variants switched by `?variant=` and the same bottom
-bar. The owner opens it with a double click. The winner is rebuilt in the
+bar. The maker opens it with a double click. The winner is rebuilt in the
 project's real technology; the file stays on the prototype branch.
 
 ## Process

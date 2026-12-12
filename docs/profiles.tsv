@@ -1,0 +1,13 @@
+# SPDX-FileCopyrightText: 2026 Desk contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+# The profile and the agent for each model, read by the installer and by scripts/status.py.
+# match: a regular expression on the model's name, lower case; the first row that matches wins.
+# measured: the kit version the evaluation ran in both profiles (tools/eval of the kit), or "no" while the row is a default.
+match	profile	agent	guide	measured
+opus|fable	frontier	Claude Code on your Claude plan	-	no
+sonnet	guided	Claude Code on your Claude plan	-	2.0.0-alpha.1.6
+haiku|^claude	guided	Claude Code on your Claude plan	-	no
+gpt|codex|^o\d	guided	Codex on your ChatGPT plan	OTHER-MODELS.md#codex-on-a-local-model	no
+ollama|lm ?studio|llama|local|gguf|localhost	guided	Claude Code on a local model	OTHER-MODELS.md#claude-code-on-a-local-model	no
+nemotron	guided	Claude Code pointed to that provider	OTHER-MODELS.md#claude-code-on-another-provider	2.0.0-alpha.1.7
+.	guided	Claude Code pointed to that provider	OTHER-MODELS.md#claude-code-on-another-provider	no

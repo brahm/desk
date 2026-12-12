@@ -1,6 +1,6 @@
 ---
 name: ponytail-debt
-description: Use when you take a deliberate shortcut in code, when a phase closes (close-phase runs it), and whenever the owner asks what was simplified or deferred. Marks the shortcut with a `shortcut:` comment that names its limit and when to upgrade, and keeps the ledger of them so that "later" does not become "never".
+description: Use when you take a deliberate shortcut in code, when a phase closes (close-phase runs it), and whenever the maker asks what was simplified or deferred. Marks the shortcut with a `shortcut:` comment that names its limit and when to upgrade, and keeps the ledger of them so that "later" does not become "never".
 ---
 
 <!-- Adapted from ponytail by Dietrich Gebert (https://github.com/DietrichGebert/ponytail), MIT licence:
@@ -24,12 +24,12 @@ it counts the same.
 
 - Only for a limit the expected load does not reach. A shortcut never
   cuts validation at a trust boundary, error handling that prevents data
-  loss, security, accessibility, or anything the owner asked for.
+  loss, security, accessibility, or anything the maker asked for.
 - Write the comment in the same change, with its trigger. A shortcut
   with no trigger is the kind that silently rots: `scripts/check-backlog.py`
   (and so `scripts/check-all.sh`) fails on it.
-- It needs no backlog row: the comment is its record. Work the owner
-  asked for and did not get is not a shortcut; it goes to `defer-work`.
+- It needs no backlog row: the comment is its record. Work the maker
+  asked for and did not get is not a shortcut; it goes to `scripts/kit.py defer`.
 
 ## The ledger
 
@@ -39,6 +39,6 @@ report (`scripts/status.py`) and the dashboard show the count.
 
 When a phase closes (`close-phase`), read the ledger once: a shortcut
 whose trigger the project has reached becomes a backlog row for the next
-phase (`defer-work`), and the report to the owner says so. Whenever the
-owner asks, give the ledger as the script prints it, ending with
+phase (`scripts/kit.py defer`), and the report to the maker says so. Whenever the
+maker asks, give the ledger as the script prints it, ending with
 `<N> shortcuts, <M> past their trigger.`

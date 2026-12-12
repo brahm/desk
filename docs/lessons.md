@@ -15,6 +15,7 @@ because something was not specified.
 | Id | Date | What went wrong | Cause | Guard | Status |
 | --- | --- | --- | --- | --- | --- |
 | L-001 | 2026-12-09 | The kit's gate, which refuses a pull request with no review recorded, would not have run in the cloud threads of Desk, where pull requests are opened with `gh api repos/OWNER/REPO/pulls` and marked ready with `gh api .../ready_for_review` | The gate only knew `gh pr create` and `gh pr ready` | `pr_api_call` of `scripts/review.py` also stops those calls of `gh api`, and `scripts/test-review-gate.py`, run by `scripts/check-all.sh` and the CI, keeps it doing so | proposed |
+| L-002 | 2026-12-12 | Updating the kit from 1.23.3 to 2.0.1 replaced Desk's own changes to files of the kit: the actions pinned to a commit in checks.yml and review.yml, the gate of gh api in scripts/review.py (L-001), and it added .github/workflows/dashboard.yml, whose deployment to GitHub Pages would replace Desk's website | From 2.0 an update copies every file of scripts/ and .github/ from the template; the project's changes survive only in the project block of AGENTS.md, project-checks.sh, project.yml and the files given once | The project block of AGENTS.md lists what to take back after an update; scripts/project-checks.sh runs scripts/test-review-gate.py, which fails when the gate of gh api is gone. For the template: pin its actions to a commit, keep the gate of gh api, and let a project turn dashboard.yml off in docs/kit.toml | proposed |
 
 | Column | Meaning |
 | --- | --- |

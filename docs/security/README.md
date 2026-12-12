@@ -13,7 +13,7 @@ of the kit. Nobody has to ask for it: it runs at these moments.
 | A phase closes (`close-phase`) | `security-audit`, full audit mode | `quick`, scoped to what changed since the last audit (`git diff <commit of the last row of audits.tsv>`); the whole repository when there is no row |
 | A phase named `Security audit` closes: a milestone the plan judged critical (`start-project` puts one before the first release to real users, real money or personal data, an exposed service) | `security-audit`, full audit mode | `standard`, the whole repository |
 | The kit is adopted in a project under way (`start-project`) | `security-audit`, full audit mode | `standard`, the whole repository |
-| The owner asks for a security audit or a pen test | `security-audit`, full audit mode | What the owner names; `standard` and the whole repository by default |
+| The maker asks for a security audit or a pen test | `security-audit`, full audit mode | What the maker names; `standard` and the whole repository by default |
 
 The profile of each moment is a decision of the project: change it in
 [decisions.md](../decisions.md) and in this table. `deep` costs several
@@ -25,14 +25,14 @@ By the skill, a security finding names the lower-trust actor, what it
 sends or does, the control it should meet, the boundary it crosses and the
 concrete result. Then:
 
-- **confirmed**: the path is traced in the source and the result was
+- confirmed: the path is traced in the source and the result was
   seen, by an agent that did not find it. Only these get a severity:
   `critical`, `high`, `medium`, `low` or `info`, by the anchors of the
   skill ("Separate priority from certainty").
-- **needs validation**: a real path whose last fact is not in the
+- needs validation: a real path whose last fact is not in the
   source (a proxy setting, a policy of the host). It has no severity; it
-  names the fact and how the owner can check it.
-- **rejected**: disproved; not registered.
+  names the fact and how the maker can check it.
+- rejected: disproved; not registered.
 
 A missing best practice with no reachable attack is a hardening note in
 the report, not a finding. Running the project's code to prove a finding
@@ -46,7 +46,7 @@ finding stays "needs validation".
 | confirmed `critical` or `high` | Fixed before merge, with a test that fails first | Fixed before the phase closes |
 | confirmed `medium` or `low` | Fixed, or a backlog row for a named phase | By the rules of the backlog |
 | confirmed `info` | A line in the report | Nothing |
-| needs validation | A backlog row, and the owner is asked for the missing fact | The next audit checks it again |
+| needs validation | A backlog row, and the maker is asked for the missing fact | The next audit checks it again |
 
 ## The report of a standard audit
 
@@ -55,17 +55,17 @@ A `standard` or `deep` audit also gets a report as one HTML page:
 `<output-dir>/report.html` from the skill's `REPORT.md`,
 `FINDINGS-DETAIL.md` and `NEEDS-VALIDATION.md`. It holds the full
 account, so it never enters the repository. Publish it where only the
-owner can open it (a private claude.ai Artifact, made with the agent's
+maker can open it (a private claude.ai Artifact, made with the agent's
 artifact tool; never a public site), then give its address to `record
 --report <url>`: the dashboard links it from its audit. An agent that
-cannot publish a page leaves `report` at `-` and gives the owner the path
+cannot publish a page leaves `report` at `-` and gives the maker the path
 of the file.
 
 ## The register
 
 Kept in git and read by the dashboard. Neither file says how to exploit
 anything: the full account of an audit stays in its output directory,
-outside the repository, and reaches the owner in the report.
+outside the repository, and reaches the maker in the report.
 
 [`audits.tsv`](audits.tsv), one row per full audit:
 

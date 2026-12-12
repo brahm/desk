@@ -5,11 +5,11 @@
 # request, updated on every push. A critical or high finding fails this
 # check. The check stops a merge once it is
 # required on main; a pull request can still edit this file, so
-# .github/CODEOWNERS asks the owner to review any change to it. Setup,
+# .github/CODEOWNERS asks the maker to review any change to it. Setup,
 # cost and how to turn it off are in docs/kit.md, "The automatic review".
 #
 # Needs the repository secret CLAUDE_CODE_OAUTH_TOKEN, made by
-# `claude setup-token` from the owner's Claude Pro or Max subscription.
+# `claude setup-token` from the maker's Claude Pro or Max subscription.
 # ANTHROPIC_API_KEY, an API key paid by use, works instead; with both, the
 # API key is used. Without either, and on drafts, the review is skipped with a notice and the
 # check passes. GitHub gives no secrets to pull requests from forks, so

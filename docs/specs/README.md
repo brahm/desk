@@ -2,7 +2,7 @@
 
 What an item of Desk must do, written before it is built, when
 no reference already says it. A specification here is short: its job is to
-turn what the owner asked into sentences a test can check, and to bring
+turn what the maker asked into sentences a test can check, and to bring
 out what nobody said.
 
 ## When an item gets a page
@@ -13,7 +13,7 @@ out what nobody said.
 | An item that a reference of [verification.md](../verification.md) defines completely | Its reference case. No page. |
 | Anything else | A page here, written by whoever builds the item, before the code. |
 
-The agent writes the page; the owner reads only its last two sections,
+The agent writes the page; the maker reads only its last two sections,
 the assumptions and the questions.
 
 ## The form of a page
@@ -25,7 +25,7 @@ One file per item or group of items, named after the inventory row:
 # F-012: export to PDF
 
 ## Goal
-One or two sentences, in the owner's words where they exist: who needs
+One or two sentences, in the maker's words where they exist: who needs
 this, and what changes for them.
 
 ## Acceptance criteria
@@ -43,8 +43,8 @@ The tests of each criterion, and the reference when there is one.
 What nobody specified and was settled to keep working, each with its
 decision id (D-014, assumed).
 
-## Questions for the owner
-Only what belongs to the owner, each with the options and the one
+## Questions for the maker
+Only what belongs to the maker, each with the options and the one
 recommended. Empty when there is none.
 ```
 

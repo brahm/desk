@@ -1,18 +1,22 @@
 {
   "permissions": {
     "allow": [
+      "Bash(python3 scripts/kit.py *)",
       "Bash(python3 scripts/status.py *)",
       "Bash(python3 scripts/brain.py *)",
       "Bash(python3 scripts/dashboard.py *)",
       "Bash(python3 scripts/check-backlog.py *)",
       "Bash(python3 scripts/check-docs.py *)",
-      "Bash(python3 scripts/check-records.py *)",
+      "Bash(python3 scripts/check-prose.py *)",
+      "Bash(python3 scripts/check-evidence.py *)",
+      "Bash(python3 scripts/records.py *)",
       "Bash(scripts/check-all.sh *)",
       "Bash(scripts/code-graph.sh *)",
       "Bash(python3 scripts/ponytail.py *)",
       "Bash(python3 scripts/sessions.py *)",
       "Bash(python3 scripts/review.py *)",
-      "Bash(python3 scripts/security.py *)"
+      "Bash(python3 scripts/security.py *)",
+      "Bash(scripts/project-checks.sh *)"
     ]
   },
   "hooks": {
@@ -31,26 +35,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"${CLAUDE_PROJECT_DIR:-.}/scripts/brain.py\" nudge 2>/dev/null || true"
-          }
-        ]
-      },
-      {
-        "hooks": [
-          {
-            "type": "command",
             "command": "python3 \"${CLAUDE_PROJECT_DIR:-.}/scripts/sessions.py\" record 2>/dev/null || true",
             "timeout": 60
-          }
-        ]
-      }
-    ],
-    "SubagentStart": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "python3 \"${CLAUDE_PROJECT_DIR:-.}/scripts/ponytail.py\" context SubagentStart 2>/dev/null || true"
           }
         ]
       }
