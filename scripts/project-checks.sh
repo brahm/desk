@@ -54,10 +54,13 @@ if [ -z "${KIT_ONLY:-}" ]; then
     cargo deny check
 fi
 
-# The kit's checks.yml no longer runs these two in CI; project.yml does.
-step 'Security register'
-python3 scripts/security.py check
-step 'Second Brain'
-python3 scripts/brain.py check
+# The kit's checks.yml no longer runs these two in CI, so project.yml runs
+# them here; scripts/check-all.sh, which sources this file, runs them itself.
+if [ "${BASH_SOURCE[0]}" = "$0" ]; then
+    step 'Security register'
+    python3 scripts/security.py check
+    step 'Second Brain'
+    python3 scripts/brain.py check
+fi
 step 'Review gate'
 python3 scripts/test-review-gate.py
