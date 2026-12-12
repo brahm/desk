@@ -3,9 +3,10 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 # The checks of Desk's own code and apps, one step each, in the order of the
-# CI (.github/workflows/ci.yml), then the test of the review gate's extension
-# for `gh api` (docs/lessons.md, L-001). scripts/check-all.sh runs them
-# first; ci/setup-env.sh installs what they need. This file is the
+# CI (.github/workflows/ci.yml). Then the registers of security and of the
+# Second Brain, and the test of the review gate's extension for `gh api`
+# (docs/lessons.md, L-001). scripts/check-all.sh runs them first;
+# ci/setup-env.sh installs what they need. This file is the
 # project's: an update of the kit never replaces it.
 #
 # The fuzz targets run for FUZZ_SECONDS each, 30 by default; the CI runs
@@ -53,5 +54,10 @@ if [ -z "${KIT_ONLY:-}" ]; then
     cargo deny check
 fi
 
+# The kit's checks.yml no longer runs these two in CI; project.yml does.
+step 'Security register'
+python3 scripts/security.py check
+step 'Second Brain'
+python3 scripts/brain.py check
 step 'Review gate'
 python3 scripts/test-review-gate.py

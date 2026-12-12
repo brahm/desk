@@ -157,11 +157,13 @@ they had before kit 2.0, so that the decisions citing them stay right.
   [docs/inventory/desk.md](docs/inventory/desk.md) (the tracks and the
   columns of Desk's inventory).
 - Checks of its own: `scripts/project-checks.sh` (the Rust code and
-  the apps, skipped with `KIT_ONLY=1`, and the test of the review gate);
-  in CI, `.github/workflows/ci.yml` and `project.yml`. The required
+  the apps, skipped with `KIT_ONLY=1`; the registers of security and of
+  the Second Brain; the test of the review gate);
+  in CI, `.github/workflows/ci.yml` and `project.yml`. The checkout of
+  `pages.yml` keeps the whole history, which the dashboard reads. The required
   checks of `main` are set with `scripts/setup-github.sh --check NAME`
   once per job of `ci.yml`, `Review`, `Backlog, dashboard, pages, records
-  and licences` and `Review gate`.
+  and licences` and `Registers and review gate`.
 - After an update of the kit, take back what the update replaced
   (docs/lessons.md, L-002): `.github/workflows/dashboard.yml` is deleted
   (the website of `pages.yml` publishes the dashboard, and a second

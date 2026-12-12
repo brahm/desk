@@ -1,6 +1,7 @@
 # The checks of Desk that are not the kit's and need no Rust toolchain:
-# scripts/project-checks.sh with KIT_ONLY=1, which runs the test of the review
-# gate's extension for `gh api` (docs/lessons.md, L-001). The checks of the
+# scripts/project-checks.sh with KIT_ONLY=1, which runs the registers of
+# security and of the Second Brain, and the test of the review gate's
+# extension for `gh api` (docs/lessons.md, L-001). The checks of the
 # code and the apps are the jobs of ci.yml. This file is the project's: an
 # update of the kit never replaces it.
 name: Project checks
@@ -19,7 +20,7 @@ concurrency:
 
 jobs:
   project:
-    name: Review gate
+    name: Registers and review gate
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

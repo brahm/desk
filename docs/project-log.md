@@ -66,9 +66,6 @@ matrix rows done on 9 November, before the change of target.
 
 ## Timeline
 
-<!-- records: begin, after fb77166 -->
-<!-- records: end -->
-
 ### 30 October: planning
 
 - The owner opened the project with the three iWork '09 manuals and asked
@@ -4348,6 +4345,9 @@ paragraph, and objects on a second page.
   of the CI and writes the rules of `main`. Until then the review of the
   CI is skipped with a notice.
 
+<!-- records: begin, after fb77166 -->
+<!-- records: end -->
+
 ## Decisions, with their reasons and consequences
 
 Ids `D-nnn` and `R-nnn` are those of [decisions.md](decisions.md).
@@ -4795,8 +4795,9 @@ starts on, and its steps are the moments of the skills that Desk already
 followed; `frontier` is one line of `docs/kit.toml` away. *Consequences:*
 HISTORY.md and the timeline of this log are built from the title and the
 description of each pull request (`scripts/records.py`); the dashboard
-reads its history from git, and `docs/dashboard/history.tsv` was
-removed; the kit's `dashboard.yml` is not used, because its deployment to
+reads its history from git, which rebuilds it only from 1 December, so
+`docs/dashboard/history.tsv`, `changes.tsv` and `snapshot.tsv` stay as
+the record of the days before, until the owner decides; the kit's `dashboard.yml` is not used, because its deployment to
 GitHub Pages would replace the website. The update also took back what
 it had replaced, and L-002 lists it for the next one.
 
