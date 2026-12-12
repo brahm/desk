@@ -2,5 +2,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 date	source	pr	head	fingerprint	engine	files	reviewed	skipped	critical	high	medium	low	fixed	deferred	dismissed	open	open_blocking	behavior_changes	categories
 2026-12-09	local		d0d65bd228fc	6e690f10b9b81027	git	147	147	0	0	0	3	7	10	0	0	0	0	2	bug:5,documentation:3,security:2
-2026-12-12	local		6d7a4bb06df0	fd177a0cef15acf9	git	72	72	0	0	0	4	3	5	0	2	0	0	2	bug:7
 2026-12-12	ci	407	f7695d446df2		ocr	27	27	0	0	0	2	1				3	0	6	bug:1,maintainability:1,test:1
+2026-12-12	local		1262dd61efb8	6dbeac70b3c60b0b	git	72	72	0	0	0	4	3	5	0	2	0	0	2	bug:7

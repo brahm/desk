@@ -170,7 +170,8 @@ they had before kit 2.0, so that the decisions citing them stay right.
   deployment to GitHub Pages would replace the website); the actions of
   the kit's workflows are pinned to a commit, as in `ci.yml`; and
   `scripts/review.py` keeps `pr_api_call` (L-001), which
-  `scripts/test-review-gate.py` checks. Its `fingerprint` diffs with
-  `--no-renames`, since the rename detection of the git of the CI and of
-  a session can differ, and the CI then fails to find the local review.
+  `scripts/test-review-gate.py` checks. Its `fingerprint` hashes the paths and
+  blobs of the change instead of the text of its diff, which differs
+  between the git of the CI and that of a session, and the CI then fails
+  to find the local review.
 <!-- project end -->

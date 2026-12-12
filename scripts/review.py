@@ -184,11 +184,27 @@ def base_ref(given=None):
 
 
 def fingerprint(base, head=None):
-    """The hash of the change against the merge base (working tree included, or up to head), or '' for no change."""
+    """The hash of the change against the merge base (working tree included, or up to head), or '' for no change.
+
+    It hashes the path and the blob of each changed file, not the text of the
+    diff, whose rename detection and hunk headers change between versions of
+    git: the CI's and a session's must agree (docs/lessons.md, L-002).
+    """
     merge = git('merge-base', base, head or 'HEAD').strip()
-    diff = git('diff', '--no-ext-diff', '--no-textconv', '--no-color', '--no-renames', merge, *([head] if head else []),
-               '--', '.', *NOT_REVIEWED)
-    return hashlib.sha256(diff.encode()).hexdigest()[:16] if diff.strip() else ''
+    names = git('diff', '--name-only', '--no-renames', '-z', merge, *([head] if head else []),
+                '--', '.', *NOT_REVIEWED).split('\0')
+    parts = []
+    for name in sorted(n for n in names if n):
+        path = ROOT / name
+        if head:
+            blob = git('rev-parse', '--verify', '--quiet', f'{head}:{name}', check=False).strip()
+        elif path.is_symlink():         # git stores the target of a link, not what it points to
+            target = os.readlink(path).encode()
+            blob = hashlib.sha1(b'blob %d\0' % len(target) + target).hexdigest()
+        else:
+            blob = git('hash-object', '--', name).strip() if path.exists() else ''
+        parts.append(f'{name}\t{blob or "deleted"}')
+    return hashlib.sha256('\n'.join(parts).encode()).hexdigest()[:16] if parts else ''
 
 
 def ocr_plan(ocr, base, rule):
