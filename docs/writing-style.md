@@ -1,67 +1,99 @@
 # Writing style
 
-How documentation, comments, commit messages, history lines and reports to
-the owner are written in Desk. The aim is text that a person
-reads once and understands, and that is still true a month later.
+How documentation, comments, commit messages, history lines, pull
+requests and reports to the maker are written in Desk. The aim
+is text that a person reads once and understands, and that is still true a
+month later.
 
-Every piece of prose an agent writes ends with a pass of the
-[humanizer](../.claude/skills/humanizer/SKILL.md) skill, before it is
-committed or sent. That skill lists the signs of AI writing and how to
-remove them; this page is the project's own voice, and where the two
-differ, this page wins.
+`python3 scripts/check-prose.py` checks the Markdown a change touches:
+the signs on the lines it touches, the measures on each whole page.
+`--stdin NAME` checks a pull request or a commit message. Each problem
+it prints points to a section of this page. The skill `fix-prose` shows how
+to rewrite each one. A failure blocks the change; a warning asks for a
+second look. Where a text truly needs the form the check refuses, a line
+`<!-- prose: ok: REASON -->` before it says why. The review reads every
+such line, and the dashboard counts them.
+
+## Words
+
+- Plain words. Use the word of the domain (an invoice, a build, a
+  paragraph) and the short word a newcomer knows: `use`, not `utilize`;
+  `do`, not `perform`; `usar`, not `utilizar`; `fazer`, not `realizar`.
+- No stock words of AI text (`delve`, `tapestry`, `pivotal`, `seamless`,
+  `leverage`, `showcase`, `underscore`) and no sales words (`powerful`,
+  `cutting-edge`, `effortless`, `revolutionary`, `poderoso`, `incrível`).
+- No inflated claims (`a testament to`, `marks a pivotal moment`,
+  `plays a crucial role`, `um testemunho de`, `marca um momento`) and no filler
+  (`it is worth noting that`, `vale ressaltar`). Say the fact.
+- The terms of [the glossary](brain/glossary.md), and never the words it
+  forbids.
 
 ## Voice
 
-- **Plain words, full sentences.** Write as you would explain the thing to
-  a capable colleague who was not in the room. No slogans, no hype, no
-  marketing adjectives ("powerful", "seamless", "blazing").
-- **Say what it does, in the words of the domain.** A paragraph, an
-  invoice, a build; not a struct, a handler, a callback, unless the reader
-  needs those.
-- **Active and concrete.** "The script stops when the phase has open
-  rows", not "Execution may be halted in certain circumstances".
-- **The reason, not only the fact.** A decision, a rule or a comment says
+- Active and concrete. "The script stops when the phase has open rows",
+  not "Execution may be halted in certain circumstances".
+- The reason, not only the fact. A decision, a rule or a comment says
   why. The what is usually visible already.
-- **Honest.** Say what was not done, what failed, and what is a guess.
-  Never write that something was checked when it was not.
-- **Neutral about people.** Use the name or "they" unless someone's
-  pronouns are known.
+- Say a thing directly. No "not X, but Y" built for effect, no clause
+  hung on the end of a sentence (`, highlighting…`, `, ensuring…`,
+  `, destacando…`), no chat leftovers (`I hope this helps`,
+  `great question`).
+- Honest and neutral. Say what was not done, what failed and what is a
+  guess. Use a person's name or "they" unless their pronouns are known.
+- Write for the reader who will act on the text. Do not borrow authority
+  ("experts agree") or inflate importance; these two the check cannot
+  see, so the review reads for them.
 
 ## Form
 
-- **Lead with the result or the ask.** The first sentence of a report, a
-  pull request or a log entry says what happened or what is needed.
-- **Short paragraphs, short lists.** A list is for things that are really
-  parallel; an argument is prose. Bold marks the name of an item (a
-  numbered rule, a step, a term), not emphasis in a sentence.
-- **No dashes as connectors and no arrow chains** ("A → B → C"). An em
-  dash or an en dash between clauses becomes a comma, a colon, a period
-  or parentheses; a range is written "20 to 40". Write the sentence.
-- **Headings in sentence case**, short, and saying what the section holds.
-- **Dates are absolute** (2026-11-16 or 16 November 2026), never
-  "yesterday" or "last week". **Numbers are dated**: a count without its
-  date is wrong the next day.
-- **Ids are cited** where they explain something: rows (`F-104`),
-  decisions (`D-003`), backlog items (`B-007`), pull requests (`#42`).
-- **Links instead of repetition.** Say a thing once, in its page, and link
-  to it.
+- Lead with the result or the ask.
+- A list is for things that are really parallel; an argument is prose.
+- No bold as a label at the start of an item or a paragraph, and little
+  bold anywhere else. A heading or a table does that work.
+- No dash as a connector and no arrow chain (`A → B → C`). A dash between
+  clauses becomes a comma, a colon, a period or parentheses. Write a range
+  as "20 to 40".
+- Headings in sentence case, short, saying what the section holds.
+- Absolute dates (2026-11-16), and dated numbers. Cite ids where they
+  explain something: `F-104`, `D-003`, `B-007`, `#42`.
+- Link instead of repeating.
+
+## Plain language
+
+The check measures each text of 80 words or more. Past the first limit it
+warns; past the second it fails.
+
+| Measure | First limit | Second limit |
+| --- | --- | --- |
+| Sentences in the passive voice | 25% | 40% |
+| Words that are adverbs in -ly or -mente | 2% | 4% |
+| Words that are nouns in -tion or -ção | 4% | 7% |
+| Sentences of more than 25 words | 15% | 30% |
+| Numbered steps with a sentence of more than 20 words | 30% | 60% |
+
+The evaluation set these limits. On Sonnet, in both profiles, the guides
+of its writing task stayed under 7% passive and 5% long sentences, and the
+kit's own pages under 30% long. So the limits leave room for a careful
+page and stop a careless one.
+
+A numbered step is one action, in the imperative, in the active voice, in
+20 words or fewer. Put the detail in a sentence after it.
+
+## Rhythm
+
+- Vary the length of sentences within a paragraph. The check warns when
+  most paragraphs have sentences of the same length.
+- Do not cut one sentence into a list of short items. Write the sentence.
+- Never add a short sentence only for effect ("And it works.").
 
 ## By kind of text
 
 | Text | Form |
 | --- | --- |
-| Code comment | By [CONTRIBUTING.md](../CONTRIBUTING.md#comments): a short header per file, a short contract per public item, inside a body only the why. Full sentences; none repeats the code. |
+| Code comment | By [CONTRIBUTING.md](../CONTRIBUTING.md#comments): a short header per file, a short contract per public item, inside a body only the why. |
 | Commit message | Imperative subject of at most 72 characters, then what changed and why. |
-| Pull request | What it does, the rows it covers, how it was tested, what it left undone and where it went. |
+| Pull request | What it does, the rows it covers, how it was tested, and what it left undone and where it went. It holds the HISTORY line and the project log entry as they are written. |
 | HISTORY line | `Added:`, `Changed:`, `Fixed:` or `Removed:`, one change in plain words for a visitor, with the pull request. |
 | Project log | A dated entry: what was done, each decision with its reason, what followed, what was left undone. |
-| Specification | The goal in the owner's words, numbered acceptance criteria a test can check, what is out, what was assumed, and the questions for the owner. |
-| Report to the owner | The outcome first; then what it depends on; then the decisions assumed; then what was left undone, naming each item and the phase it moved to; then, at most once, a suggested next step. In pt-BR. |
-
-## Words to avoid
-
-Vague intensifiers (very, really, extremely), filler openings ("It is
-worth noting that", "In order to"), hedges stacked on hedges, and jargon a
-newcomer would have to look up when a plain word exists. `humanizer`
-lists the rest: the stock words of AI text (§12), sales language (§16)
-and chatbot residue (§22).
+| Specification | The goal in the maker's words, numbered acceptance criteria a test can check, what is out, what was assumed, and the questions for the maker. |
+| Report to the maker | The outcome first, then what it depends on, the decisions assumed, what was left undone and where it went, and at most one next step. In pt-BR. |

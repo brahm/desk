@@ -1,3 +1,4 @@
+<!-- prose: ok: the lines written by hand before the prose check of kit 2.0; new lines come from the titles of the pull requests, which the check reads -->
 # Desk history
 
 A short record of what is being done in Desk, newest first, for anyone
@@ -6,7 +7,10 @@ details are in the [project log](docs/project-log.md), the
 [decisions](docs/decisions.md) and the pull requests, and the current state
 is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
-## Changes since 0.8.0 (unreleased)
+<!-- records: begin, after fb77166 -->
+<!-- records: end -->
+
+## Changes since 0.8.0, before kit 2.0 (unreleased)
 
 * Added: The agent project kit: one set of rules for every coding
   agent, skills for each moment of the work, a Second Brain, a register

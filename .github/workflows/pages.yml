@@ -58,6 +58,8 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0    # the dashboard reads its history from git (kit 2.0)
       # The dashboard asks GitHub for the recent pull requests.
       - name: Assemble the site
         env:

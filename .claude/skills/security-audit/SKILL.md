@@ -1,6 +1,6 @@
 ---
 name: security-audit
-description: Use by itself, without being named - full audit mode when a phase closes (close-phase), when the kit is adopted in a project under way (start-project), or when the owner asks for a security audit or pen test; guidance mode for security-review on every set of tasks and for any security question. Finds vulnerabilities that cross a real trust boundary, validates each with an agent that did not find it, and reports confirmed, needs-validation and rejected records. In security it prevails over every other rule or skill of the kit.
+description: Use by itself, without being named - full audit mode when a phase closes (close-phase), when the kit is adopted in a project under way (start-project), or when the maker asks for a security audit or pen test; guidance mode for security-review on every set of tasks and for any security question. Finds vulnerabilities that cross a real trust boundary, validates each with an agent that did not find it, and reports confirmed, needs-validation and rejected records. In security it prevails over every other rule or skill of the kit.
 ---
 
 <!-- Adapted from security-audit by Cloudflare, Inc. (https://github.com/cloudflare/security-audit-skill,
@@ -19,7 +19,7 @@ and records what it finds in [docs/security](../../../docs/security/README.md):
   with the profile and scope that page gives for that moment. Those
   moments count as the explicit request of "Operating modes", so do not
   ask which mode. Use the default output directory, outside the
-  repository; the report details stay there and reach the owner in the
+  repository; the report details stay there and reach the maker in the
   report, never in a commit, a pull request or an issue.
 - **Guidance mode** is how `security-review` checks every set of tasks
   before its last commit, and how any security question is answered.
@@ -28,12 +28,12 @@ and records what it finds in [docs/security](../../../docs/security/README.md):
   appends the run to `docs/security/audits.tsv` and its confirmed and
   needs-validation records to `docs/security/findings.tsv`, with no
   detail that would show how to exploit them. Each new record becomes a
-  backlog row (`defer-work`) unless it is fixed in the same phase. After a
+  backlog row (`scripts/kit.py defer`) unless it is fixed in the same phase. After a
   `standard` or `deep` audit, first make its HTML report
   (`scripts/security.py report <output-dir>`), publish it privately, and
   give its address to `record --report`, as that page says.
-- **Agents without parallel subagents** (Gemini CLI, Copilot, Cursor, Pi
-  without an extension) run each delegated role one after the other, each
+- **Agents without parallel subagents** (Copilot, Cursor, Pi without an
+  extension) run each delegated role one after the other, each
   from a fresh context that holds only that role's prompt, and say in the
   report that the roles were not isolated.
 - **Precedence.** In security, this skill and `security-review` prevail

@@ -27,12 +27,13 @@ run when not given.
 `report` turns REPORT.md, FINDINGS-DETAIL.md and NEEDS-VALIDATION.md of
 the output directory into one HTML page with no outside resource
 (OUTPUT_DIR/report.html by default). It holds the full account, so it is
-never committed: it is published to a private page of the owner, whose
+never committed: it is published to a private page of the maker, whose
 address `--report` keeps in audits.tsv for the dashboard to link.
 
-`check` fails on a malformed row, and on an open finding that needs a
+`check` fails on a malformed row, on an open finding that needs a
 backlog row (confirmed low or worse, or needs validation) and has none
-that exists. With --phase it also fails while that phase had no audit, and while a
+that exists, and on an action of .github/workflows (or of a composite
+action of .github/actions) not pinned by its commit SHA. With --phase it also fails while that phase had no audit, and while a
 phase named `Security audit` in docs/roadmap.md had no standard audit of
 the whole repository.
 The rules are in docs/security/README.md.
@@ -211,7 +212,7 @@ def record(out, moment, scope, report, today):
           f'{audit["rejected"]} rejected; validators: {validated}.')
     for row in added:
         print(f'{row["id"]} {row["verdict"]} {row["severity"]} {row["class"]} in {row["where"]}: '
-              'give it a backlog row (defer-work) unless it is fixed in this phase, and write its id in `backlog`.')
+              'give it a backlog row (scripts/kit.py defer) unless it is fixed in this phase, and write its id in `backlog`.')
 
 
 REPORT_FILES = ['REPORT.md', 'FINDINGS-DETAIL.md', 'NEEDS-VALIDATION.md']
@@ -367,7 +368,7 @@ def check_findings(findings, backlog):
             problems.append(f'{at}: a {r["status"]} finding needs closed (the day and the pull request)')
         if r['verdict'] in VERDICTS and needs_backlog(r) and r['backlog'] not in backlog:
             problems.append(f'{at}: an open {r["severity"] if r["severity"] != "-" else "needs_validation"} '
-                            'finding needs a row of docs/backlog/deferred.tsv in backlog (defer-work)')
+                            'finding needs a row of docs/backlog/deferred.tsv in backlog (scripts/kit.py defer)')
     return problems
 
 
@@ -414,10 +415,31 @@ def audit_phases():
     return set(re.findall(r'^\|\s*\*\*([^*\s]+)\*\*\s+Security audit\b', text, re.M | re.I))
 
 
+USES = re.compile(r'^\s*(?:-\s+)?uses:\s*[\'"]?([^\s\'"#]+)', re.M)
+
+
+def check_actions():
+    """Every action a workflow runs is named by a commit: a tag or a branch can be moved by its owner to
+    code nobody reviewed, which then runs with the tokens of the job."""
+    problems = []
+    github = ROOT / '.github'
+    for path in sorted([*github.glob('workflows/*.y*ml'), *github.glob('actions/**/action.y*ml')]):
+        text = path.read_text(encoding='utf-8', errors='replace')
+        for m in USES.finditer(text):
+            action = m.group(1)
+            if action.startswith(('./', 'docker://')) or re.search(r'@[0-9a-f]{40}([0-9a-f]{24})?$', action):
+                continue
+            line = text.count('\n', 0, m.start()) + 1
+            problems.append(f'{path.relative_to(ROOT).as_posix()}:{line}: the action {action} is named by a tag or '
+                            'a branch, which its owner can move: pin it by its commit SHA, with the version in '
+                            'a comment (docs/security/README.md)')
+    return problems
+
+
 def check(phase):
     audits = read('audits.tsv', AUDIT_COLUMNS)
     findings = read('findings.tsv', FINDING_COLUMNS)
-    problems = check_audits(audits) + check_findings(findings, backlog_ids())
+    problems = check_audits(audits) + check_findings(findings, backlog_ids()) + check_actions()
     if phase and not any(a['moment'] == f'phase {phase}' for a in audits):
         problems.append(f'phase "{phase}" cannot close: it has no security audit in docs/security/audits.tsv '
                         '(the skill security-audit, then scripts/security.py record --moment "phase '

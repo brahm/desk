@@ -1,5 +1,5 @@
 # Changes to the workflows and to the automatic review need the review of the
-# owner, once "Require review from Code Owners" is on for main (docs/kit.md).
+# maker, once "Require review from Code Owners" is on for main (docs/kit.md).
 /.github/ @brahm
 /scripts/review-report.py @brahm
 /scripts/review.py @brahm

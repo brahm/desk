@@ -3,60 +3,45 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 # Runs every check of the CI on the working tree, in the same order, and
-# stops at the first that fails: first those of the Rust code and the
-# apps, then those of the project rules (backlog, dashboard, security,
-# Second Brain, pages, records). Run it once before opening or updating a
-# pull request; ci/setup-env.sh installs what it needs.
-#
-# The fuzz targets run for FUZZ_SECONDS each, 30 by default; the CI runs
-# them for longer. KIT_ONLY=1 runs only the checks of the project rules,
-# for a change that touches no code.
+# stops at the first that fails. Run it once before opening or updating a
+# pull request. The checks of the project's language (format, lint, tests,
+# documentation with warnings as errors) go in scripts/project-checks.sh.
 
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-# Keep in sync with rust-version in Cargo.toml.
-msrv=1.98
-
 step() {
+    current=$1
     printf '\n==> %s\n' "$1"
 }
 
-if [ -z "${KIT_ONLY:-}" ]; then
-    step 'Formatting'
-    cargo fmt --all --check
-    cargo fmt --manifest-path fuzz/Cargo.toml --check
-    step 'Clippy'
-    cargo clippy --workspace --all-targets --locked -- --deny warnings
-    step 'Tests'
-    cargo test --workspace --locked
-    step 'Documentation'
-    RUSTDOCFLAGS='--deny warnings' cargo doc --workspace --no-deps --locked
-    step 'Dependency rules'
-    ci/check-deps.sh
-    step 'ODF extensions defined'
-    python3 ci/check-extensions.py
-    step 'Parity with Pages'
-    cargo run --locked --quiet --package desk-testkit --bin desk-parity -- --check-readme
-    step "Minimum Rust version ($msrv)"
-    cargo "+$msrv" check --workspace --all-targets --locked
-    step 'Translations'
-    ci/update-translations.sh --check
-    ci/update-help.sh --check
-    step 'Desktop files'
-    desktop-file-validate data/*.desktop
-    appstreamcli validate --no-net --pedantic data/*.metainfo.xml
-    step 'UI tests'
-    ci/ui-test.sh
-    step 'ODF validation'
-    ci/validate-odf.sh
-    step 'Fuzzing'
-    ci/fuzz.sh "${FUZZ_SECONDS:-30}"
-    step 'Licenses and advisories of dependencies'
-    cargo deny check
-fi
+# The result is left for the state report and the review gate, with the
+# fingerprint of the change (scripts/review.py checked).
+# A step that scripts/project-checks.sh leaves out on purpose says so with
+# `skip REASON`: the run is then partial, which lets a pull request through
+# only when the change has no code.
+current='-'
+skipped=''
+skip() {
+    skipped="${skipped:+$skipped; }$1"
+    printf '\n(skipped: %s)\n' "$1"
+}
+record() {
+    local code=$? result=pass step=$current
+    if [ "$code" != 0 ]; then
+        result=fail
+    elif [ -n "$skipped" ]; then
+        result=partial step=$skipped
+    fi
+    python3 scripts/review.py checked "$result" --step "$step" >/dev/null 2>&1 || true
+}
+trap record EXIT
 
-step 'Backlog register and notes in the code'
+# The checks of the project's language, which the project owns and an
+# update of the kit never replaces.
+[ ! -f scripts/project-checks.sh ] || . scripts/project-checks.sh
+
+step 'Backlog register'
 python3 scripts/check-backlog.py
 
 step 'Dashboard sources'
@@ -68,22 +53,26 @@ python3 scripts/security.py check
 step 'Second Brain: notes and their index'
 python3 scripts/brain.py check
 
-step 'Review gate'
-python3 scripts/test-review-gate.py
-
 step 'Pages: links, ids and the decision log'
 python3 scripts/check-docs.py
 
-# Fails while the dashboard was not recorded, or the change has no line in
-# HISTORY.md and no entry in the project log. Run this script once the
-# records are written.
-step 'Records of the set of tasks'
-python3 scripts/check-records.py
+step 'Prose of the pages this change touches'
+python3 scripts/check-prose.py
+
+step 'Evidence of the items done'
+python3 scripts/check-evidence.py
 
 if command -v reuse >/dev/null; then
     step 'REUSE compliance'
+    want=$(grep -oE 'reuse==[0-9.]+' .github/workflows/checks.yml 2>/dev/null | head -n 1 | cut -d= -f3 || true)
+    have=$(reuse --version 2>/dev/null | head -n 1 | grep -oE '[0-9][0-9.]*$' || true)
+    if [ -n "$want" ] && [ "$want" != "$have" ]; then
+        printf '(reuse %s here and %s in the CI, which may judge otherwise: pipx install reuse==%s)\n' \
+            "${have:-?}" "$want" "$want"
+    fi
     reuse lint
-    printf '\nAll checks passed.\n'
 else
-    printf '\nAll checks passed but REUSE: reuse is not installed here (ci/setup-env.sh installs it; the CI runs it).\n'
+    printf '\n(reuse is not installed: skipping the licence check; the CI runs it)\n'
 fi
+
+printf '\nAll checks passed.\n'

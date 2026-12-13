@@ -9,7 +9,7 @@ Usage:
   scripts/ponytail.py context EVENT     the rules as hook output (Claude Code)
 
 `debt` lists every `shortcut: <limit>, <when to upgrade>` comment kept in
-git (the skill ponytail-debt). `context` prints the section of AGENTS.md
+git (the skill ponytail-debt). `context` prints the section of AGENTS.md (or docs/guided.md)
 between the `ponytail` markers as the JSON a Claude Code hook returns, so
 that a subagent, which reads no CLAUDE.md of its own, follows them too.
 """
@@ -76,13 +76,16 @@ def shortcuts(root=ROOT, files=None):
 
 
 def rules(root=ROOT):
-    """The ponytail section of AGENTS.md, or '' when it has none."""
-    try:
-        text = (root / 'AGENTS.md').read_text(encoding='utf-8')
-    except OSError:
-        return ''
-    start, end = text.find(BEGIN), text.find(END)
-    return text[start + len(BEGIN):end].strip() if 0 <= start < end else ''
+    """The ponytail section of AGENTS.md, or of docs/guided.md since kit 2.0; '' when neither has one."""
+    for page in ('AGENTS.md', 'docs/guided.md'):
+        try:
+            text = (root / page).read_text(encoding='utf-8')
+        except OSError:
+            continue
+        start, end = text.find(BEGIN), text.find(END)
+        if 0 <= start < end:
+            return text[start + len(BEGIN):end].strip()
+    return ''
 
 
 def main(argv):

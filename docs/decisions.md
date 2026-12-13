@@ -8,6 +8,7 @@ the project takes the decisions; the date is the day he took them.
 
 | Id | Date | Decision | Status |
 | --- | --- | --- | --- |
+| D-039 | 2026-12-12 | Desk follows the agent kit 2.0 (2.0.8 when it was taken) on the profile guided, the default of a project taken from 1.x. The dashboard is published by the website of pages.yml and by the Artifact of the maker, so the kit's dashboard.yml is not used; HISTORY.md and the timeline of the project log are built from the pull requests by scripts/records.py, and the dashboard reads its history from git; docs/dashboard/history.tsv, changes.tsv and snapshot.tsv stay as the record of the days before December, which git cannot rebuild, until the maker decides | Current (assumed, not contested) |
 | D-001 | 2026-11-16 | The target is feature parity with Pages, Numbers and Keynote 15.4. Where iWork '09 and the current iWork share a feature, the behaviour of the current one is adopted. | Current |
 | D-002 | 2026-11-16 | Features that only iWork '09 has are implemented, adapted to the behaviour and presentation of the current iWork, including features without interface (live update of charts and tables inserted from other documents). | Current |
 | D-003 | 2026-11-16 | What the current iWork lost inside a shared feature, or does only with AI, is kept, in the form of the current iWork. | Current |

@@ -6,6 +6,7 @@
 Usage: scripts/brain.py find WORDS...
        scripts/brain.py index
        scripts/brain.py check
+       scripts/brain.py stale
        scripts/brain.py nudge
 
 find    Prints what the project knows about the words: the notes of the
@@ -18,7 +19,10 @@ index   Rewrites the table of notes in docs/brain/README.md from the notes.
 check   Fails when a note has no title, no summary or no valid Updated
         date, when its name is not lower case with hyphens, or when the
         table of notes is out of date. scripts/check-all.sh runs it.
-nudge   The Claude Code Stop hook of .claude/settings.json. When the work
+stale   Lists the notes that may no longer be true: a file the note cites
+        (a link, or a path in code quotes) had a commit after the note's
+        Updated date. scripts/status.py prints them when a session starts.
+nudge   A Claude Code Stop hook, off in the kit since 2.0. When the work
         changed files and no note of the brain, it asks the agent once,
         for that set of files, whether something learned should be
         written down (the update-brain skill). It never fails.
@@ -210,6 +214,34 @@ def git(*args):
         return ''
 
 
+CITED = re.compile(r'\]\(([^)#\s]+)[^)]*\)|`([\w./-]+\.\w+|[\w.-]+/[\w./-]+)`')
+
+
+def stale():
+    """The notes a later commit may have made false: [(note, cited path, its last commit date, note date)]."""
+    last, out = {}, []
+    for path in note_paths():
+        note = parse(path)
+        try:
+            updated = datetime.date.fromisoformat(note['updated'])
+        except ValueError:
+            continue
+        for m in CITED.finditer(note['text']):
+            target = m.group(1) or m.group(2)
+            if '://' in target:
+                continue
+            file = (path.parent / target).resolve() if m.group(1) else (ROOT / target).resolve()
+            if not file.is_relative_to(ROOT) or not file.is_file() or file.parent == BRAIN:
+                continue
+            name = file.relative_to(ROOT).as_posix()
+            if name not in last:
+                last[name] = git('log', '-1', '--format=%cs', '--', name).strip()
+            if last[name] and datetime.date.fromisoformat(last[name]) > updated:
+                out.append((rel(path), name, last[name], note['updated']))
+                break                           # one cited file is enough to name the note
+    return out
+
+
 def changed_paths():
     """The files this piece of work changed: in the working tree, and on the branch since main."""
     paths = {line[3:].split(' -> ')[-1].strip('"') for line in git('status', '--porcelain').splitlines()}
@@ -241,7 +273,7 @@ def nudge():
     print(json.dumps({'decision': 'block', 'reason': (
         f'Second Brain: this work changed {len(changed)} files and no note of docs/brain. If it taught '
         'something the next session will need (how a part works, a fact of the domain or of an outside '
-        'service, the cause of a problem, context the owner gave), write it now by the update-brain '
+        'service, the cause of a problem, context the maker gave), write it now by the update-brain '
         'skill. If it taught nothing lasting, finish as you were. This reminder comes once for this '
         'set of files.')}))
 
@@ -254,6 +286,12 @@ def main(argv):
         index()
     elif command == 'check' and not args:
         check()
+    elif command == 'stale' and not args:
+        found = stale()
+        for note, name, changed, updated in found:
+            print(f'{note}: cites {name}, changed {changed}, after the note ({updated})')
+        print(f'{len(found)} notes may be stale: check each by the update-brain skill.' if found
+              else 'No note cites a file changed after it.')
     elif command == 'nudge' and not args:
         try:
             nudge()

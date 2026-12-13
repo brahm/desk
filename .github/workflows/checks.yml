@@ -1,13 +1,14 @@
-# The checks of the project rules: backlog register and notes in the code,
-# dashboard sources, security register, Second Brain, pages and records.
-# The build, lint, test and licence jobs are in ci.yml. The job keeps the
-# name of the kit's, which scripts/setup-github.sh makes a required check.
+# The checks of the project rules: backlog register, dashboard sources,
+# security register, Second Brain, pages, prose, evidence and licences.
+# The checks of the project's language run in .github/workflows/project.yml,
+# which is the project's own.
 name: Checks
 
 on:
   push:
     branches: [main]
   pull_request:
+    types: [opened, synchronize, reopened, edited]   # edited: the text of the pull request is checked too
 
 permissions:
   contents: read
@@ -18,12 +19,16 @@ concurrency:
 
 jobs:
   rules:
-    name: Backlog, dashboard, pages, records and licences
+    name: Backlog, dashboard, pages, records and licences   # a required check: keep the name
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
-          fetch-depth: 0    # the records check compares with the base branch
+          fetch-depth: 0    # the prose of the commits and the local review compare with the base branch
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: "3.12"
       - name: Check the backlog register
         run: python3 scripts/check-backlog.py
       - name: Check the dashboard sources
@@ -32,15 +37,33 @@ jobs:
         run: python3 scripts/security.py check
       - name: Check the Second Brain
         run: python3 scripts/brain.py check
-      - name: Check the review gate
-        run: python3 scripts/test-review-gate.py
       - name: Check the pages (links, ids, decision log)
         run: python3 scripts/check-docs.py
-      # A pull request must record the dashboard and add its HISTORY line
-      # and its project log entry. Pull requests opened by a bot (dependency
-      # updates) are let through.
-      - name: Check the records of the set of tasks
+      - name: Check the evidence of the items done
+        run: python3 scripts/check-evidence.py
+      # The pages the pull request changes, its title and text, and its
+      # commit messages, by docs/writing-style.md.
+      - name: Check the prose
         if: github.event_name == 'pull_request' && !endsWith(github.actor, '[bot]')
         env:
           BASE: ${{ github.base_ref }}
-        run: python3 scripts/check-records.py --base "origin/$BASE"
+          TITLE: ${{ github.event.pull_request.title }}
+          BODY: ${{ github.event.pull_request.body }}
+        run: |
+          status=0
+          python3 scripts/check-prose.py --base "origin/$BASE" || status=1
+          printf '%s\n\n%s\n' "$TITLE" "$BODY" | python3 scripts/check-prose.py --stdin 'the pull request' || status=1
+          git log --no-merges --format='%B' "origin/$BASE..HEAD" | grep -v -E '^(Co-Authored-By|Claude-Session|Signed-off-by): ' \
+              | python3 scripts/check-prose.py --stdin 'the commit messages' || status=1
+          exit $status
+      # A change that needs a review before its pull request (docs/review.md)
+      # has it recorded in docs/dashboard/reviews.tsv.
+      - name: Check the local review of the change
+        if: github.event_name == 'pull_request' && !endsWith(github.actor, '[bot]')
+        env:
+          BASE: ${{ github.base_ref }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+          CI_REVIEW: ${{ (secrets.CLAUDE_CODE_OAUTH_TOKEN != '' || secrets.ANTHROPIC_API_KEY != '') && 'yes' || 'no' }}
+        run: python3 scripts/review.py classify --base "origin/$BASE" --head "$HEAD" --ci-review "$CI_REVIEW" --require
+      - name: REUSE compliance       # a fixed version: another one may judge the same files otherwise
+        run: pip install --quiet reuse==6.3.0 && reuse lint

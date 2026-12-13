@@ -22,7 +22,7 @@ boundary it touches: input from users, the network, files or a model;
 authentication and permissions; data of one user or tenant seen by
 another; secrets; queries, shell commands, paths and templates; parsers;
 dependencies, CI and releases; anything that spends a shared or paid
-resource. **None touched:** say "no trust boundary touched" in the report
+resource. None touched: say "no trust boundary touched" in the report
 and stop here.
 
 ## 2. Hunt, with the skill's rules
@@ -43,28 +43,28 @@ candidate, its trace and the rules of step 2, and ask it to disprove it.
 Without subagents, do it in a new pass that rereads the source from the
 entry point, and report that it was not independent. Each candidate is:
 
-- **confirmed**: the path holds and the result was shown. Give it a
+- confirmed: the path holds and the result was shown. Give it a
   severity by the anchors of the skill (critical, high, medium, low,
   info), never above the impact shown.
-- **needs validation**: the path holds in the source, but a fact outside
+- needs validation: the path holds in the source, but a fact outside
   it decides (a proxy, a host setting). Name that fact and how to check
   it. No severity.
-- **rejected**: dropped. A missing best practice with no reachable attack
+- rejected: dropped. A missing best practice with no reachable attack
   is a hardening note in the report.
 
 ## 4. Act, and record
 
 As [docs/security](../../../docs/security/README.md) says:
 
-- **critical or high**: fix it in this change, with a test that fails first.
-- **medium or low**: fix it now, or a backlog row for a named phase
-  (`defer-work`).
-- **needs validation**: a backlog row, and ask the owner for the fact.
+- critical or high: fix it in this change, with a test that fails first.
+- medium or low: fix it now, or a backlog row for a named phase
+  (`scripts/kit.py defer`).
+- needs validation: a backlog row, and ask the maker for the fact.
 - Register each confirmed or needs-validation finding with
   `python3 scripts/security.py add` (`--fixed <pull request>` when this
   change fixes it, `--backlog B-nnn` otherwise). The register, the commit
   messages and the pull request name a finding by its id, class and
-  folder only; how to exploit it goes to the owner in the report.
+  folder only; how to exploit it goes to the maker in the report.
 
 The report gives the boundaries checked, each finding with its id and
 severity, and what was not checked.

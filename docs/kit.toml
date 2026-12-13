@@ -1,0 +1,24 @@
+# The values init-project.sh filled in, read by scripts/update-kit.py to fill
+# a newer version of the kit the same way. Edit a value here, and the next
+# update of the kit takes it.
+
+[project]
+name = "Desk"
+summary = "an office suite for GNOME in Rust, GTK 4 and Libadwaita"
+maker = "Brahm"
+repo = "brahm/desk"
+repo_language = "English (D-018)"
+maker_language = "pt-BR"
+dashboard_language = "pt-BR"
+timezone = "America/Sao_Paulo"
+license = "GPL-3.0-or-later"
+dashboard_url = "https://claude.ai/artifact/KtMvLZGQdaALziw5ZHJw3u"
+year = "2026"
+
+[kit]
+# guided: the steps of docs/guided.md at every task; frontier: the rules alone.
+profile = "guided"
+
+[agents]
+tools = "all"
+copy_skills = false
