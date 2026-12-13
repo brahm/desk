@@ -19,8 +19,11 @@ next.
 
 | Where | How it is updated |
 | --- | --- |
-| A file in the repository's site (optional) | `.github/workflows/dashboard.yml` regenerates it from `main` and publishes it with GitHub Pages |
+| A file in the repository's site (optional) | `.github/workflows/dashboard.yml` regenerates it from `main` and publishes it with GitHub Pages. A project whose own workflow already publishes its site with Pages builds the page there instead, with `python3 scripts/dashboard.py --out SITE/dashboard/index.html`, and has no `dashboard.yml`: two workflows that deploy Pages replace each other's site |
 | A hosted page of the maker (optional, for example a claude.ai Artifact) | By the agent that ends a set of tasks, with step 3 below, always at the same address: https://claude.ai/artifact/KtMvLZGQdaALziw5ZHJw3u |
+
+The address of the page is `dashboard_url` in `docs/kit.toml`,
+which fills the table above at each update of the kit.
 
 ## Update it when a set of tasks ends
 
@@ -47,7 +50,7 @@ are built from the pull requests merged into main
 | [`../goals.md`](../goals.md) | "What was agreed": the sentence under the title, the first paragraph of the first section and the first numbered list, whatever the language of the page | When the goal or its rules change |
 | [`../inventory/*.tsv`](../inventory/README.md) | Scope, status, phase and note of every item | When an item changes status |
 | [`../roadmap.md`](../roadmap.md) | The table of phases: id, name, what it delivers, rows, estimate in days | When the plan changes |
-| [`phases.tsv`](phases.tsv) | The status of each phase (`not-started`, `in-progress`, `done`), the days it started and ended, and its track (`-` for none) | When a phase starts or ends |
+| [`phases.tsv`](phases.tsv) | The status of each phase (`not-started`, `in-progress`, `paused`, `done`), the days it started and ended, and its track (`-` for none) | When a phase starts, pauses or ends |
 | [`forecast.tsv`](forecast.tsv) | The estimate of the plan: its day and the least, likely and most days | When the roadmap corrects its estimate |
 | [`scope.tsv`](scope.tsv) | The ledger of the scope: the items it started with, then one row per change with its decision, the items it adds (`+`) or cuts (`-`), the days and tokens it costs or saves, who proposed it and why | Only by `scripts/dashboard.py --scope`, when a row enters or leaves the scope |
 | [`../backlog/deferred.tsv`](../backlog/README.md) | What was left undone, and the phase it moved to | By the rules of the backlog |
@@ -197,9 +200,11 @@ reason in `review` shows as "Done, to review" and does not count.
 
 ## How the forecast is worked out
 
-The work is measured in the estimated days of the phases. A phase that is
-`done` counts whole; a phase `in-progress` counts by the share of its
-inventory rows that are done; the others count nothing. The forecast is
+The work is measured in the estimated days of the phases, so each phase
+not done needs its estimate as a number (`--check` fails otherwise). A
+phase that is `done` counts whole; a phase `in-progress` or `paused`
+counts by the share of its inventory rows that are done; the others count
+nothing. The forecast is
 the day the page is generated plus the share still to do of the least,
 likely and most days of `forecast.tsv`. With no progress it moves one day
 later each day. It is an estimate, not a commitment.

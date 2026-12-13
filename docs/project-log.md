@@ -4786,11 +4786,10 @@ installs the kit would make it long and costly, and RV already read the
 code up to pull request 200. *Consequences:* phase SA, of 3 days, before
 X1, starting with the code of W3 to W6 and the file readers (B-108).
 
-D-039, kit 2.0.1 on the guided profile (12 December, assumed). The
+D-039, kit 2.0 on the guided profile (12 and 13 December, assumed). The
 owner asked for the newest version of the kit. Version 2.0 separates the
-kit's files from the project's: an update copies `scripts/` and
-`.github/` whole, and Desk's own rules now sit in the project block of
-`AGENTS.md`. *Why guided:* it is the profile a project taken from 1.x
+kit's files from the project's, and Desk's own rules now sit in the
+project block of `AGENTS.md`. *Why guided:* it is the profile a project taken from 1.x
 starts on, and its steps are the moments of the skills that Desk already
 followed; `frontier` is one line of `docs/kit.toml` away. *Consequences:*
 HISTORY.md and the timeline of this log are built from the title and the
@@ -4798,8 +4797,10 @@ description of each pull request (`scripts/records.py`); the dashboard
 reads its history from git, which rebuilds it only from 1 December, so
 `docs/dashboard/history.tsv`, `changes.tsv` and `snapshot.tsv` stay as
 the record of the days before, until the owner decides; the kit's `dashboard.yml` is not used, because its deployment to
-GitHub Pages would replace the website. The update also took back what
-it had replaced, and L-002 lists it for the next one.
+GitHub Pages would replace the website. The update to 2.0.1 copied
+the kit over what Desk had fitted (L-002); the kit took those lessons in
+2.0.3 and 2.0.4, and the same pull request then went to 2.0.8, whose
+update merges in three ways and keeps what the project fitted.
 
 ## What changed direction, and what it cost
 

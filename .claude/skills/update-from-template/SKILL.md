@@ -10,8 +10,9 @@ of the kit it has, and the files that come from the kit.
 
 ## Bringing the template's changes in
 
-1. Get the template: a shallow clone of the address in `docs/kit.md`
-   into a temporary folder, or the local copy the maker points to. If it
+1. Get the template: `git clone --filter=blob:none` of the address in
+   `docs/kit.md` into a temporary folder, or the local copy the maker
+   points to. The update needs its history, not a shallow clone. If it
    cannot be reached, say so in one line and stop.
 2. Read its `HISTORY.md` from this project's kit version onwards. If
    there is nothing newer, say so in one line and stop. A project of 1.x
@@ -19,19 +20,18 @@ of the kit it has, and the files that come from the kit.
    `python3 KIT/tools/migrate-1x.py .`, KIT being the copy of step 1,
    instead of step 3: it does that step and the records, and lists what
    it could not settle.
-3. Copy it in: `python3 scripts/update-kit.py TEMPLATE_FOLDER`. It
-   fills the template with this project's values (`docs/kit.toml`) and
-   copies the kit's files, keeping the `project` block of `AGENTS.md`, the
-   files the project owns (`scripts/project-checks.sh`,
-   `.github/workflows/project.yml`, the docs, the records) and the skills
-   the project added. Read `git diff`: put back with git anything of the
-   project's that a kit's file held (a line fitted into a kit skill or
-   script goes to the project's own files), and judge each file it lists
-   as no longer in the template by the template's `HISTORY.md`. A new rule
-   that conflicts with a decision of the project is a question for the
-   maker.
+3. Merge it in: `python3 scripts/update-kit.py TEMPLATE_FOLDER`. It
+   fills the template of this project's kit version and the new one with
+   the values of `docs/kit.toml`, and merges the kit's change into each
+   file of the kit, keeping what the project fitted
+   ([kit.md](../../../docs/kit.md#the-files-that-come-from-the-kit)).
+   Resolve each conflict it lists: keep what is right of both sides and
+   remove the markers. Read `git diff`, and judge each file it lists as
+   left out, or as no longer in the template, by the template's
+   `HISTORY.md`. A new rule that conflicts with a decision of the
+   project is a question for the maker.
 4. Check and record: run `scripts/check-all.sh` (the kit version in
-   `docs/kit.md` came with the copy). Title the pull request `Update the
+   `docs/kit.md` came with the merge). Title the pull request `Update the
    agent kit to version X`: it becomes the HISTORY line. If `HISTORY.md`
    or the project log has no `records` markers, add them where the
    template has them, as `<!-- records: begin, after SHA -->` with the

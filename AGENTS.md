@@ -157,21 +157,9 @@ they had before kit 2.0, so that the decisions citing them stay right.
   [docs/inventory/desk.md](docs/inventory/desk.md) (the tracks and the
   columns of Desk's inventory).
 - Checks of its own: `scripts/project-checks.sh` (the Rust code and
-  the apps, skipped with `KIT_ONLY=1`; the registers of security and of
-  the Second Brain; the test of the review gate);
-  in CI, `.github/workflows/ci.yml` and `project.yml`. The checkout of
-  `pages.yml` keeps the whole history, which the dashboard reads. The required
-  checks of `main` are set with `scripts/setup-github.sh --check NAME`
-  once per job of `ci.yml`, `Review`, `Backlog, dashboard, pages, records
-  and licences` and `Registers and review gate`.
-- After an update of the kit, take back what the update replaced
-  (docs/lessons.md, L-002): `.github/workflows/dashboard.yml` is deleted
-  (the website of `pages.yml` publishes the dashboard, and a second
-  deployment to GitHub Pages would replace the website); the actions of
-  the kit's workflows are pinned to a commit, as in `ci.yml`; and
-  `scripts/review.py` keeps `pr_api_call` (L-001), which
-  `scripts/test-review-gate.py` checks. Its `fingerprint` hashes the paths and
-  blobs of the change instead of the text of its diff, which differs
-  between the git of the CI and that of a session, and the CI then fails
-  to find the local review.
+  the apps, skipped with `KIT_ONLY=1`, and the test of the review gate's
+  extension for `gh api`, L-001); in CI, `.github/workflows/ci.yml` and
+  `project.yml`. The checkout of `pages.yml` keeps the whole history,
+  which the dashboard reads, and `pages.yml` publishes the dashboard, so
+  the kit's `dashboard.yml` stays out.
 <!-- project end -->

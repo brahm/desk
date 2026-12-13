@@ -9,9 +9,10 @@ Usage:
   scripts/review.py record --ci PR
   scripts/review.py cross [--by claude|codex]              (a second opinion from another provider)
   scripts/review.py gate [--format plain|cursor|copilot|antigravity]   (a hook: reads the tool call on stdin)
+  scripts/review.py gate --pr          (by hand: would the gate refuse a pull request now?)
   scripts/review.py check                                  (the pre-push hook)
   scripts/review.py guard                                  (where the guarantees of main live)
-  scripts/review.py checked pass|fail [--step NAME]        (check-all.sh records its result)
+  scripts/review.py checked pass|partial|fail [--step NAME]   (check-all.sh records its result)
   scripts/review.py classify [--base REF] [--head REF] [--ci-review yes|no] [--require]
 
 `prepare` lists the files of the change against the main branch and the
@@ -31,9 +32,11 @@ to check. Exit 3 when it cannot run here (no such CLI, not signed in).
 
 `gate` runs before every shell command of the agent (the hooks of Claude
 Code, Codex, Antigravity, Cursor and Copilot): it refuses `gh pr create` and
-`gh pr ready` while the change has no review recorded, or a critical or
-high finding left open. It never blocks anything else, and an error of its
-own lets the command through. `check` says the same before a push, for
+`gh pr ready`, and the same calls through `gh api`, while the change has
+no review recorded, or a critical or high finding left open. It never blocks anything else, and an error of its
+own lets the command through. `gate --pr` asks it by hand, for a session
+that started before the kit was installed and so runs without its hooks.
+`check` says the same before a push, for
 every agent and for people, without blocking it; in a project with no
 remote on GitHub, where no server runs the checks, it also runs
 `scripts/check-all.sh` and refuses the push while it fails.
@@ -49,7 +52,9 @@ is kept a day in `.review/guard.json`, and its silence an hour.
 request, by `docs/review.toml`: every change of code does while the
 pull requests have no automatic review (`ci_review`); with it, only a
 change of more lines of code than `local_review_lines`, one that touches
-a path of `sensitive_paths`, a dependency or a migration. `gate` and
+a path of `sensitive_paths`, a dependency or a migration. A file that is
+still what the last update of the kit copied (`docs/kit-files.tsv`) is not
+counted: the kit was reviewed where it is made. `gate` and
 `check` follow it, and the CI runs it with `--require`, which fails when
 the change needs a local review and `docs/dashboard/reviews.tsv` has
 none of it.
@@ -57,11 +62,16 @@ none of it.
 `checked` is how `scripts/check-all.sh` leaves its last result, with the
 fingerprint of the change, in `.review/checks.json` (not committed): the
 state report opens the next session with it, and `gate` also refuses a
-pull request while the checks have not passed on the change as it is.
+pull request while the checks have not passed on the change as it is. A
+run that left out a step (`skip` in scripts/project-checks.sh) is
+`partial`, and lets a pull request through only when no line of code
+changed.
 
-The change is known by its fingerprint: a hash of its diff against the
-merge base, without `docs/` and `HISTORY.md`, so that the records written
-after the review do not make it stale while a fix to the code does.
+The change is known by its fingerprint: a hash of the path and the git
+id of each file it changes against the merge base, the same in any
+version of git, without `docs/` and `HISTORY.md`, so that the records
+written after the review do not make it stale while a fix to the code
+does.
 """
 import argparse
 import datetime
@@ -144,6 +154,7 @@ finding. Answer with the JSON object of the schema only; use null for a line, a 
 do not have.
 """
 GENERATED = 'docs/dashboard/*.tsv'     # written by the scripts, never reviewed
+KIT_FILES = 'docs/kit-files.tsv'       # the kit's files as its update copied them (scripts/update-kit.py)
 
 
 def project_today():
@@ -186,24 +197,26 @@ def base_ref(given=None):
 def fingerprint(base, head=None):
     """The hash of the change against the merge base (working tree included, or up to head), or '' for no change.
 
-    It hashes the path and the blob of each changed file, not the text of the
-    diff, whose rename detection and hunk headers change between versions of
-    git: the CI's and a session's must agree (docs/lessons.md, L-002).
+    It hashes the path and the git id of each changed file, not the text of
+    the diff: rename detection and hunk headers differ between versions of
+    git, and the CI's must find the review a session recorded.
     """
     merge = git('merge-base', base, head or 'HEAD').strip()
-    names = git('diff', '--name-only', '--no-renames', '-z', merge, *([head] if head else []),
-                '--', '.', *NOT_REVIEWED).split('\0')
-    parts = []
-    for name in sorted(n for n in names if n):
-        path = ROOT / name
-        if head:
-            blob = git('rev-parse', '--verify', '--quiet', f'{head}:{name}', check=False).strip()
-        elif path.is_symlink():         # git stores the target of a link, not what it points to
-            target = os.readlink(path).encode()
-            blob = hashlib.sha1(b'blob %d\0' % len(target) + target).hexdigest()
-        else:
-            blob = git('hash-object', '--', name).strip() if path.exists() else ''
-        parts.append(f'{name}\t{blob or "deleted"}')
+    names = sorted(n for n in git('diff', '--name-only', '--no-renames', '-z', merge, *([head] if head else []),
+                                  '--', '.', *NOT_REVIEWED).split('\0') if n)
+    if head:
+        ids = {n: blob(n, head) for n in names}
+    else:
+        links = [n for n in names if (ROOT / n).is_symlink()]
+        files = [n for n in names if n not in links and (ROOT / n).is_file()]
+        # hash-object cleans a file as `git add` would (line endings, filters), so the id is the committed one.
+        out = subprocess.run(['git', '-C', str(ROOT), 'hash-object', '--stdin-paths'], input='\n'.join(files) + '\n',
+                             capture_output=True, text=True, check=True).stdout if files else ''
+        ids = dict(zip(files, out.split()))
+        for n in links:                         # git keeps the target of a link, not what it points to
+            target = os.readlink(ROOT / n).encode()
+            ids[n] = hashlib.sha1(b'blob %d\0' % len(target) + target).hexdigest()
+    parts = [f'{n}\t{ids.get(n) or "deleted"}' for n in names]
     return hashlib.sha256('\n'.join(parts).encode()).hexdigest()[:16] if parts else ''
 
 
@@ -311,9 +324,54 @@ def matches(path, glob):
     return re.fullmatch(rx, path) is not None
 
 
+def blob(path, head=None):
+    """The git id of a file at head, or in the working tree; '' when it is not there."""
+    if head:
+        done = subprocess.run(['git', 'rev-parse', '-q', '--verify', f'{head}:{path}'], cwd=ROOT,
+                              capture_output=True, text=True)
+        return done.stdout.strip() if done.returncode == 0 else ''
+    try:
+        data = (ROOT / path).read_bytes()
+    except OSError:
+        return ''
+    return hashlib.sha1(b'blob %d\0' % len(data) + data).hexdigest()
+
+
+def shown(path, ref=None):
+    """A file at a commit, or in the working tree; '' when it is not there."""
+    if ref:
+        done = subprocess.run(['git', 'show', f'{ref}:{path}'], cwd=ROOT, capture_output=True, text=True)
+        return done.stdout if done.returncode == 0 else ''
+    return (ROOT / path).read_text(encoding='utf-8') if (ROOT / path).is_file() else ''
+
+
+def kit_files(merge, head=None):
+    """The files of the kit and their git ids, as the last update of the kit copied them.
+
+    The list is the base's, unless the change is itself an update of the kit
+    to a newer version (docs/kit.md): a change cannot vouch for its own files
+    by rewriting the list alone."""
+    version = re.compile(r'^\| Kit version \| (\S+) \|$', re.M)
+
+    def number(ref):
+        m = version.search(shown('docs/kit.md', ref))
+        return tuple(int(n) for n in re.findall(r'\d+', m.group(1))) if m else ()
+    after = number(head)
+    update = bool(after) and after > number(merge)
+    text = shown(KIT_FILES, head) if update else shown(KIT_FILES, merge)
+    return dict(line.split('\t', 1) for line in text.splitlines() if '\t' in line and not line.startswith('#'))
+
+
 def classify(base, head=None, ci_review=None):
     """The reasons why the change needs a local review (none: the review of the pull request covers it),
-    and the lines of code it changes. head None: the working tree, as fingerprint() sees it."""
+    the lines of code it changes, and the files it leaves as the kit gave them. head None: the working
+    tree, as fingerprint() sees it.
+
+    A file of the kit that is still byte for byte what its update copied
+    (docs/kit-files.tsv) was reviewed where the kit is made: it counts
+    neither in the lines nor as a sensitive path, when the automatic review
+    of the pull request reads it. The list is the base's unless the change
+    updates the kit to a newer version (kit_files)."""
     merge = git('merge-base', base, head or 'HEAD').strip()
     rows = git('diff', '--numstat', '--no-renames', '-z', merge, *([head] if head else []),
                '--', '.', *NOT_REVIEWED).split('\0')
@@ -324,11 +382,16 @@ def classify(base, head=None, ci_review=None):
     limit = limit if isinstance(limit, int) and not isinstance(limit, bool) and limit >= 0 else LOCAL_LINES
     sensitive = [g for g in conf.get('sensitive_paths', []) if isinstance(g, str)] \
         if isinstance(conf.get('sensitive_paths'), list) else []
-    lines, code, reasons = 0, [], []
+    lines, code, reasons, from_kit = 0, [], [], []
+    # Only the automatic review of the pull request, which reads every file, may stand in for this one.
+    kit = kit_files(merge, head) if ci_review else {}
     for row in rows:
         added, _, deleted_path = row.partition('\t')
         deleted, _, path = deleted_path.partition('\t')
         if not path or fnmatch.fnmatch(path, GENERATED):
+            continue
+        if path in kit and kit[path] == blob(path, head):
+            from_kit.append(path)
             continue
         name = path.rsplit('/', 1)[-1]
         if not any(fnmatch.fnmatch(name, g) for g in PROSE):
@@ -345,13 +408,16 @@ def classify(base, head=None, ci_review=None):
         reasons.insert(0, 'the pull requests have no automatic review (ci_review in docs/review.toml)')
     if lines > limit:
         reasons.insert(0, f'{lines} lines of code changed, more than {limit} (local_review_lines)')
-    return reasons, lines
+    return reasons, lines, from_kit
 
 
 def classify_cmd(args):
     base = base_ref(args.base)
     ci = {'yes': True, 'no': False}.get(args.ci_review)
-    reasons, lines = classify(base, args.head, ci)
+    reasons, lines, from_kit = classify(base, args.head, ci)
+    if from_kit:
+        print(f'review: {len(from_kit)} files are the kit\'s, as its update copied them ({KIT_FILES}); '
+              'they are not counted.')
     if not reasons:
         print(f'review: no local review needed ({lines} lines of code, nothing sensitive); '
               'the automatic review of the pull request covers it.')
@@ -646,6 +712,11 @@ def verdict(base=None):
         return ('the last review of this change left findings open; fix every critical or high one, '
                 'or move it to the backlog (scripts/kit.py defer), and record the review again.')
     last = last_checks()
+    if last and last['current'] and last.get('result') == 'partial':
+        if not classify(base)[1]:           # no line of code changed: the steps left out had nothing to check
+            return None
+        return (f'scripts/check-all.sh left out steps on a change of code ({last.get("step")}). '
+                'Run it whole, and fix what it reports.')
     if not last or not last['current'] or last.get('result') != 'pass':
         return ('scripts/check-all.sh has not passed on this change as it is. Run it, fix what it reports, '
                 'and run it again until it passes.')
@@ -686,6 +757,9 @@ def checks_line():
                 'run it again before the pull request.')
     if last.get('result') == 'pass':
         return f'Checks: scripts/check-all.sh passed on the change as it is ({when}).'
+    if last.get('result') == 'partial':
+        return (f'Checks: scripts/check-all.sh passed on the change as it is ({when}), but left out: '
+                f'{last.get("step")}. That is enough only for a change of no code.')
     return (f'Checks: scripts/check-all.sh failed on the change as it is ({when}), at "{last.get("step")}": '
             'fix that before anything else.')
 
@@ -735,10 +809,29 @@ def github_guards(repo, branch):
             or bool(unless_absent(where.format('branches') + '/protection/required_status_checks', {}))
     except (OSError, ValueError, AttributeError, subprocess.SubprocessError):
         guarded = None              # asked again in an hour, not at every start
+    try:                            # what a squash merge writes on main, which records.py reads
+        settings = ask(f'repos/{repo}')
+        squash = f'{settings.get("squash_merge_commit_title")} {settings.get("squash_merge_commit_message")}'
+    except (OSError, ValueError, AttributeError, subprocess.SubprocessError):
+        squash = None
     GUARD.parent.mkdir(exist_ok=True)
-    GUARD.write_text(json.dumps({'repo': repo, 'branch': branch, 'guarded': guarded, 'at': int(time.time())}) + '\n',
-                     encoding='utf-8')
+    GUARD.write_text(json.dumps({'repo': repo, 'branch': branch, 'guarded': guarded, 'squash': squash,
+                                 'at': int(time.time())}) + '\n', encoding='utf-8')
     return guarded
+
+
+def squash_line():
+    """A line for the state report when a squash merge on GitHub does not take the title and the
+    description of the pull request, as scripts/setup-github.sh sets it; '' otherwise or unknown."""
+    try:
+        squash = json.loads(GUARD.read_text(encoding='utf-8')).get('squash')
+    except (OSError, ValueError, AttributeError):
+        return ''
+    if not squash or squash == 'PR_TITLE PR_BODY' or squash.startswith('None'):
+        return ''
+    return ('Merge: a squash merge on GitHub does not take the title and the description of the pull request '
+            f'here ({squash}), so the records of main lose them. Run scripts/setup-github.sh, or set it in the '
+            'settings of the repository ("Default to pull request title and description").')
 
 
 def guard():
@@ -782,9 +875,8 @@ def command_of(payload):
     return ' '.join(map(str, command)) if isinstance(command, list) else str(command)
 
 
-# The same two steps through the REST API, as the cloud threads of this
-# project open pull requests (docs/lessons.md, L-001): a POST to
-# repos/OWNER/REPO/pulls, or to the ready_for_review endpoint of one.
+# The same two steps through the REST API, as cloud sessions open pull
+# requests: a POST to repos/OWNER/REPO/pulls, or to the ready_for_review of one.
 PR_ENDPOINT = re.compile(r'^/?repos/[^/]+/[^/]+/pulls(/\d+(/ccr)?/ready_for_review)?/?(\?.*)?$')
 GH_API_VALUE_FLAGS = {'-f', '-F', '--field', '--raw-field', '--input', '-H', '--header', '-q', '--jq',
                       '-t', '--template', '--hostname', '--cache', '-p', '--preview', '-X', '--method'}
@@ -794,22 +886,22 @@ GH_API_FIELD_FLAGS = {'-f', '-F', '--field', '--raw-field', '--input'}
 def pr_api_call(command):
     """Whether COMMAND opens a pull request or marks one ready through `gh api`.
 
-    gh posts when a field is given and no method is, so a call counts when
-    its method, named or implied, is POST and its endpoint is the list of
-    pull requests or the ready_for_review of one. A command the shell
-    syntax of which cannot be read is not counted: the gate never blocks by
-    its own mistake.
+    gh posts when a field is given and no method is, so a call counts when its
+    method, named or implied, is POST and its endpoint is the list of pull
+    requests or the ready_for_review of one. A command whose shell syntax
+    cannot be read does not count: the gate never blocks by its own mistake.
     """
-    try:
-        lex = shlex.shlex(command, posix=True, punctuation_chars=';&|()')
+    try:                                    # a line break ends a command too, unless a backslash joins the lines
+        lex = shlex.shlex(command.replace('\\\n', ' '), posix=True, punctuation_chars=';&|()\n')
+        lex.whitespace = ' \t\r'
         lex.whitespace_split = True
         tokens = list(lex)
     except ValueError:
         return False
     segment = []
     for token in tokens + [';']:
-        if token and set(token) <= set(';&|()'):
-            if _pr_api_segment(segment):
+        if token and set(token) <= set(';&|()\n'):
+            if pr_api_segment(segment):
                 return True
             segment = []
         else:
@@ -817,12 +909,15 @@ def pr_api_call(command):
     return False
 
 
-def _pr_api_segment(words):
-    """`pr_api_call` for one simple command, given as its words."""
-    i = next((n for n, w in enumerate(words) if os.path.basename(w) == 'gh'), None)
-    if i is None:
-        return False
-    rest = words[i + 1:]
+def pr_api_segment(words):
+    """`pr_api_call` for one simple command, given as its words: any `gh` in them that is not echoed
+    counts, since a comment can join two lines into one."""
+    return any(pr_api_words(words[i + 1:]) for i, w in enumerate(words)
+               if os.path.basename(w) == 'gh' and not (i and words[i - 1] in ('echo', 'printf')))
+
+
+def pr_api_words(rest):
+    """Whether the words after `gh` make a POST that opens a pull request or marks one ready."""
     while rest and (rest[0] in ('-R', '--repo') or rest[0].startswith('--repo=')):
         rest = rest[2:] if rest[0] in ('-R', '--repo') else rest[1:]
     if not rest or rest[0] != 'api':
@@ -839,20 +934,30 @@ def _pr_api_segment(words):
             method = word.split('=', 1)[1]
         elif word.startswith('-X') and len(word) > 2:
             method = word[2:]
+        elif word[:2] in ('-f', '-F') and len(word) > 2:    # a field with its value joined: -ftitle=x
+            fields = True
         elif word.startswith('-') and len(word) > 1:
-            if '=' in word and word.split('=', 1)[0] in GH_API_FIELD_FLAGS:
-                fields = True
+            fields = fields or ('=' in word and word.split('=', 1)[0] in GH_API_FIELD_FLAGS)
         elif endpoint is None:
             endpoint = word
     method = (method or ('POST' if fields else 'GET')).upper()
     return method == 'POST' and bool(endpoint) and bool(PR_ENDPOINT.match(endpoint))
 
 
+def opens_pr(command):
+    """Whether COMMAND opens a pull request or marks one ready, with `gh pr` or `gh api`."""
+    return bool(PR_COMMAND.search(command)) or pr_api_call(command)
+
+
 def gate(args):
+    if args.pr:
+        why = verdict()
+        print(f'Pull request refused: {why}' if why else 'review: the gate lets a pull request through.')
+        return 2 if why else 0
     try:
         raw = sys.stdin.read() if not sys.stdin.isatty() else ''
         command = command_of(json.loads(raw)) if raw.strip() else ''
-        why = verdict() if (PR_COMMAND.search(command) or pr_api_call(command)) and os.environ.get('KIT_REVIEW_GATE') != 'off' else None
+        why = verdict() if opens_pr(command) and os.environ.get('KIT_REVIEW_GATE') != 'off' else None
     except Exception:                         # the gate never blocks by its own mistake
         why = None
     if args.format == 'antigravity':          # it stops the tool on an exit other than 0, or without its JSON
@@ -922,10 +1027,11 @@ def main():
     c.add_argument('--by', choices=['claude', 'codex'], help='the reviewer, instead of the provider the agent is not')
     g = sub.add_parser('gate')
     g.add_argument('--format', choices=['plain', 'cursor', 'copilot', 'antigravity'], default='plain')
+    g.add_argument('--pr', action='store_true', help='say, by hand, whether a pull request would be refused now')
     sub.add_parser('check')
     sub.add_parser('guard')
     k = sub.add_parser('checked')
-    k.add_argument('result', choices=['pass', 'fail'])
+    k.add_argument('result', choices=['pass', 'partial', 'fail'])
     k.add_argument('--step', default='-')
     s = sub.add_parser('classify')
     s.add_argument('--base')

@@ -4,9 +4,9 @@ Every item of the target, one row each, with its scope, status and phase.
 It is the list the work is planned from, the list the tests cite, and the
 source of the dashboard.
 
-Each file of this directory is one track (an app, a module, a
-component): `main.tsv` to start with. Add a track by adding a file and
-naming it in `docs/dashboard/config.toml`.
+Each file of this directory named under `[tracks]` in
+`docs/dashboard/config.toml` is one track (an app, a module, a
+component). Add a track by adding a file and naming it there.
 
 | Column | Meaning |
 | --- | --- |

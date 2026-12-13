@@ -8,7 +8,8 @@ available and not required: the rules alone apply. Changing the profile
 is changing that line.
 
 Do not skip a step because the task looks small. A step that does not
-apply is named in the report as skipped, with the reason.
+apply is named in the report as skipped, with the reason. A rule of the
+project block of AGENTS.md wins over a step here: it is the maker's.
 
 1. Find what is known. Read the state (`python3 scripts/status.py`),
    then `python3 scripts/brain.py find WORDS` with the words of the task.

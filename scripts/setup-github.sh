@@ -6,20 +6,26 @@
 #   1. the secret CLAUDE_CODE_OAUTH_TOKEN, the token of the maker's Claude
 #      Pro or Max plan, made by `claude setup-token`;
 #   2. a ruleset on the default branch: changes arrive by pull request, the
-#      checks `Review` and those of checks.yml must pass, and a change to
-#      the files of .github/CODEOWNERS waits for the maker;
+#      checks `Review`, those of checks.yml and those of project.yml must
+#      pass, and a change to the files of .github/CODEOWNERS waits for the
+#      maker;
 #   3. a squash merge whose commit message is the title and the
 #      description of the pull request (scripts/records.py).
 #
 # Usage: scripts/setup-github.sh [--repo owner/name] [--check NAME]...
-#            [--replace-token] [--no-token] [--no-rules] [--dir DIR] [--dry-run]
+#            [--only-checks] [--replace-token] [--no-token] [--no-rules]
+#            [--dir DIR] [--yes] [--dry-run]
 #
 # Run it on your computer, at the root of the project, with the GitHub CLI
-# (gh) signed in. It can be run again at any time: a secret that exists is
-# kept unless --replace-token is given, and the ruleset, named
-# "agent-kit: main", is updated in place. Each --check names a required
-# check, in place of the default ones. --dir names the project when the
-# script runs from elsewhere (the kit's install.sh does).
+# (gh) signed in. It names the folder and the repository, and asks before
+# it changes anything (--yes does not ask); it stops when the repository
+# is not the one of docs/kit.toml, unless --repo names it. It can be run
+# again at any time: a secret that exists is kept unless --replace-token
+# is given, and the ruleset, named "agent-kit: main", is updated in place,
+# keeping the checks it already requires. Each --check adds a required
+# check, such as the job of a CI the project had before the kit;
+# --only-checks requires only those given and `Review`. --dir names the
+# project when the script runs from elsewhere (the kit's install.sh does).
 #
 # The token is read from the variable CLAUDE_CODE_OAUTH_TOKEN, or typed at
 # the terminal without being shown. It goes from memory to `gh secret set`
@@ -33,18 +39,20 @@
 
 set -euo pipefail
 
-DIR=$(dirname "$0")/.. REPO= CHECKS= REPLACE=0 TOKEN_STEP=1 RULES_STEP=1 DRY=0
+DIR=$(dirname "$0")/.. REPO= REPO_GIVEN=0 CHECKS= ONLY=0 YES=0 REPLACE=0 TOKEN_STEP=1 RULES_STEP=1 DRY=0
 RULESET_NAME='agent-kit: main'
 while [ $# -gt 0 ]; do
     case "$1" in
-        --repo) REPO=$2; shift 2 ;;
+        --repo) REPO=$2; REPO_GIVEN=1; shift 2 ;;
         --check) CHECKS=$CHECKS$2$'\n'; shift 2 ;;
+        --only-checks) ONLY=1; shift ;;
+        --yes) YES=1; shift ;;
         --replace-token) REPLACE=1; shift ;;
         --no-token) TOKEN_STEP=0; shift ;;
         --no-rules) RULES_STEP=0; shift ;;
         --dir) DIR=$2; shift 2 ;;
         --dry-run) DRY=1; shift ;;
-        -h|--help) sed -n '2,30p' "$0"; exit 0 ;;
+        -h|--help) sed -n '2,38p' "$0"; exit 0 ;;
         *) echo "unknown option: $1" >&2; exit 2 ;;
     esac
 done
@@ -69,7 +77,18 @@ if [ -z "$REPO" ]; then
         || die 'no GitHub repository found here; give it with --repo owner/name'
 fi
 [[ "$REPO" =~ ^[A-Za-z0-9][A-Za-z0-9-]*/[A-Za-z0-9._-]+$ ]] || die "--repo \"$REPO\" is not owner/name"
+# The project's own repository, as init-project.sh kept it: a folder of
+# another repository (a parent, a clone beside it) is refused.
+KIT_REPO=$(sed -nE 's/^repo = "(.*)"$/\1/p' docs/kit.toml 2>/dev/null | head -n 1 || true)
+if [ -n "$KIT_REPO" ] && [ "$KIT_REPO" != "$REPO" ] && [ "$REPO_GIVEN" = 0 ]; then
+    die "this folder ($PWD) is the project $KIT_REPO by docs/kit.toml, but gh finds $REPO here; run it at the root of the project, or give --repo $REPO if that is the one"
+fi
+say "Project folder: $PWD"
 say "Repository: $REPO"
+if [ "$YES" = 0 ] && interactive; then
+    read -r -p "Set up the automatic review of $REPO? [Y/n]: " answer || answer=n
+    [[ ! "$answer" =~ ^[nN] ]] || die 'nothing was changed'
+fi
 
 # The pull requests have the automatic review: a small change of code no
 # longer needs a review on the computer first (docs/review.md).
@@ -140,16 +159,55 @@ token_step() {
 
 # 2. The ruleset of the default branch.
 rules_step() {
-    if [ -z "$CHECKS" ]; then
-        # One name per line: a job's name may hold commas.
-        CHECKS=Review$'\n'
+    # One name per line: a job's name may hold commas.
+    local given=$CHECKS
+    CHECKS=Review$'\n'
+    if [ "$ONLY" = 0 ]; then
         # The job of the template's checks.yml, when the project still has it.
         local rules_job='Backlog, dashboard, pages, records and licences'
         if grep -qsF "name: $rules_job" .github/workflows/checks.yml .github/workflows/kit-checks.yml; then
             CHECKS=$CHECKS$rules_job$'\n'
         fi
+        # The jobs of project.yml, the checks of the project's language: a job's name, or its id.
+        if [ -f .github/workflows/project.yml ]; then
+            CHECKS=$CHECKS$(python3 - .github/workflows/project.yml <<'PY'
+import re, sys
+text = open(sys.argv[1], encoding='utf-8').read()
+jobs = text.split('\njobs:\n', 1)[1] if '\njobs:\n' in text else ''
+for m in re.finditer(r'^  ([\w-]+):[ \t]*\n((?:    .*\n|[ \t]*\n)*)', jobs + '\n', re.M):
+    name = re.search(r'^    name:[ \t]*(.+?)[ \t]*(?:#.*)?$', m.group(2), re.M)
+    name = name.group(1).strip('\'"') if name else m.group(1)
+    # GitHub names the check of a matrix or of a called workflow otherwise: requiring
+    # this name would hold every pull request. The maker names it with --check.
+    if '${{' in name or re.search(r'^    (strategy|uses):', m.group(2), re.M):
+        print(f'Not required: the job "{name}" of project.yml (a matrix, an expression or a called '
+              'workflow); give the name GitHub shows for its check with --check.', file=sys.stderr)
+        continue
+    print(name)
+PY
+)$'\n'
+        fi
     fi
+    CHECKS=$CHECKS$given
     [ -f .github/CODEOWNERS ] || say 'Note: there is no .github/CODEOWNERS here, so no file waits for the maker (docs/kit.md).'
+    local id action=created
+    id=$(gh api "repos/$REPO/rulesets?includes_parents=false" --jq ".[] | select(.name == \"$RULESET_NAME\") | .id" 2>/dev/null | head -n 1 || true)
+    [ -z "$id" ] || action=updated
+    # The checks the ruleset already requires stay, unless --only-checks.
+    if [ -n "$id" ] && [ "$ONLY" = 0 ]; then
+        CHECKS=$CHECKS$(gh api "repos/$REPO/rulesets/$id" 2>/dev/null | python3 -c '
+import json, sys
+try:
+    rules = json.load(sys.stdin).get("rules", [])
+except ValueError:
+    rules = []
+for r in rules:
+    if r.get("type") == "required_status_checks":
+        for c in r.get("parameters", {}).get("required_status_checks", []):
+            print(c.get("context", ""))
+' || true)$'\n'
+    fi
+    CHECKS=$(printf '%s' "$CHECKS" | awk 'NF && !seen[$0]++')$'\n'
     local body
     body=$(CHECKS=$CHECKS NAME=$RULESET_NAME python3 - <<'PY'
 import json, os
@@ -178,9 +236,6 @@ print(json.dumps({
 }))
 PY
 )
-    local id action=created
-    id=$(gh api "repos/$REPO/rulesets?includes_parents=false" --jq ".[] | select(.name == \"$RULESET_NAME\") | .id" 2>/dev/null | head -n 1 || true)
-    [ -z "$id" ] || action=updated
     if [ "$DRY" = 1 ]; then
         say "would: save ($action) the ruleset \"$RULESET_NAME\" requiring: ${CHECKS//$'\n'/; }"
         return

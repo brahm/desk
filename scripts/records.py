@@ -94,15 +94,33 @@ def changes(ref, after=None):
     return rows
 
 
+# The headings this script writes, in the language of the repository (repo_language of docs/kit.toml).
+WORDS = {'en': {'release': '## Changes in {tag} ({date})', 'unreleased': '## Changes since the last release',
+                'none': 'Nothing merged into main yet.'},
+         'pt': {'release': '## Mudanças na {tag} ({date})', 'unreleased': '## Mudanças desde a última versão',
+                'none': 'Nada entrou no main ainda.'}}
+
+
+def words():
+    """The headings for the language of the repository; English when it is another or unknown."""
+    try:
+        import tomllib
+        data = tomllib.loads((ROOT / 'docs' / 'kit.toml').read_text(encoding='utf-8'))
+        language = data.get('project', {}).get('repo_language') or data.get('repo_language', '')
+    except (ImportError, OSError, ValueError, AttributeError):
+        language = ''
+    return WORDS['pt' if re.search(r'(?i)portugu|^pt\b', str(language)) else 'en']
+
+
 def history(rows):
-    """The lines of HISTORY.md between the markers."""
-    out = []
+    """The lines of HISTORY.md between the markers, newest first."""
+    w, out = words(), []
     for _, date, tags, title, _ in rows:
         if tags or not out:     # newest first: a tag opens the section of its release
-            out += ([''] if out else []) + [f'## Changes in {tags[0]} ({date})' if tags
-                                            else '## Changes since the last release', '']
+            out += ([''] if out else []) + [w['release'].format(tag=tags[0], date=date) if tags
+                                            else w['unreleased'], '']
         out.append(f'* {title}')
-    return out or ['Nothing merged into main yet.']
+    return out or [w['none']]
 
 
 def timeline(rows):
@@ -115,7 +133,7 @@ def timeline(rows):
         out += ['', f'#### {title}' + (f' ({", ".join(tags)})' if tags else '')]
         if body:
             out += ['', body]
-    return out or ['Nothing merged into main yet.']
+    return out or [words()['none']]
 
 
 def fill(path, build, ref):

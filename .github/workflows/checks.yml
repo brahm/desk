@@ -1,6 +1,7 @@
 # The checks of the project rules: backlog register, dashboard sources,
-# pages, prose, evidence and licences. The checks of the project's language run in
-# .github/workflows/ci.yml and project.yml, which are the project's own.
+# security register, Second Brain, pages, prose, evidence and licences.
+# The checks of the project's language run in .github/workflows/project.yml,
+# which is the project's own.
 name: Checks
 
 on:
@@ -20,8 +21,9 @@ jobs:
   rules:
     name: Backlog, dashboard, pages, records and licences   # a required check: keep the name
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           fetch-depth: 0    # the prose of the commits and the local review compare with the base branch
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
@@ -31,6 +33,10 @@ jobs:
         run: python3 scripts/check-backlog.py
       - name: Check the dashboard sources
         run: python3 scripts/dashboard.py --check
+      - name: Check the security register
+        run: python3 scripts/security.py check
+      - name: Check the Second Brain
+        run: python3 scripts/brain.py check
       - name: Check the pages (links, ids, decision log)
         run: python3 scripts/check-docs.py
       - name: Check the evidence of the items done
@@ -59,5 +65,5 @@ jobs:
           HEAD: ${{ github.event.pull_request.head.sha }}
           CI_REVIEW: ${{ (secrets.CLAUDE_CODE_OAUTH_TOKEN != '' || secrets.ANTHROPIC_API_KEY != '') && 'yes' || 'no' }}
         run: python3 scripts/review.py classify --base "origin/$BASE" --head "$HEAD" --ci-review "$CI_REVIEW" --require
-      - name: REUSE compliance
-        uses: fsfe/reuse-action@676e2d560c9a403aa252096d99fcab3e1132b0f5 # v6.0.0
+      - name: REUSE compliance       # a fixed version: another one may judge the same files otherwise
+        run: pip install --quiet reuse==6.3.0 && reuse lint

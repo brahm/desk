@@ -5,8 +5,9 @@ requests and reports to the maker are written in Desk. The aim
 is text that a person reads once and understands, and that is still true a
 month later.
 
-`python3 scripts/check-prose.py` checks the Markdown a change touches,
-and `--stdin NAME` checks a pull request or a commit message. Each problem
+`python3 scripts/check-prose.py` checks the Markdown a change touches:
+the signs on the lines it touches, the measures on each whole page.
+`--stdin NAME` checks a pull request or a commit message. Each problem
 it prints points to a section of this page. The skill `fix-prose` shows how
 to rewrite each one. A failure blocks the change; a warning asks for a
 second look. Where a text truly needs the form the check refuses, a line

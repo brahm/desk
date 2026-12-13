@@ -10,7 +10,8 @@ review `-` (docs/inventory/README.md). Its evidence is one of:
 
   - a test that cites the id of the item (`F-012`), in a comment, a name
     or a string: a file under a folder named test, tests, __tests__ or
-    e2e, or named like test_x, x_test, x.test, x.spec or XTest;
+    e2e, or named like test_x, x_test, x.test, x.spec or XTest, or the
+    `#[cfg(test)]` module of a Rust file;
   - a file whose name holds the id, outside docs/specs: a parity
     document or a capture (`docs/parity/F-012-export.md`,
     `F-012-screen.png`).
@@ -46,6 +47,7 @@ SKIP_DIRS = {'.git', 'graphify-out', 'node_modules', 'target', 'dist', 'build', 
              '__pycache__', 'LICENSES'}
 TEST_DIRS = {'test', 'tests', '__tests__', 'e2e'}
 TEST_NAME = re.compile(r'^test_|_test\.|\.test\.|\.spec\.|_spec\.|[a-z0-9]Tests?\.')
+RUST_TESTS = '#[cfg(test)]'
 CRITERION = re.compile(r'^\s*[-*]?\s*(AC-\d+)\b', re.M)
 LEGACY_HEAD = ('# Items done before scripts/check-evidence.py existed, written by its first run.\n'
                '# They are not asked for evidence. An id leaves when its item gets its evidence;\n'
@@ -124,11 +126,17 @@ def survey():
     items = done_items()
     all_files = files()
     tests = {}
-    for path in filter(is_test, all_files):
+    for path in all_files:
+        if not is_test(path) and path.suffix != '.rs':
+            continue
         try:
-            tests[path] = path.read_text(encoding='utf-8')
+            text = path.read_text(encoding='utf-8')
         except (UnicodeDecodeError, OSError):
             continue
+        if is_test(path):
+            tests[path] = text
+        elif RUST_TESTS in text:            # the unit tests of Rust live in the module they test
+            tests[path] = text[text.index(RUST_TESTS):]
 
     def evidence(item):
         """The first file that is evidence of the item, or None."""

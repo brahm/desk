@@ -4,7 +4,8 @@
 """Checks that the prose of the project does not read as machine-written.
 
 Usage:
-  scripts/check-prose.py [--base REF]    the Markdown pages this change touches
+  scripts/check-prose.py [--base REF]    the Markdown pages this change touches: the signs
+                                         on the lines it touches, the measures on each page
   scripts/check-prose.py FILE ...        the Markdown or HTML files given
   scripts/check-prose.py --all           every Markdown page kept in git
   scripts/check-prose.py --stdin NAME    text read from standard input, such as a
@@ -87,7 +88,7 @@ SIGNS = {
         ('stock-word', r'\b(tapeçaria|mergulh(e|ar|amos) (fundo|de cabeça)|no cenário atual|no mundo atual'
                        r'|vale (ressaltar|destacar|lembrar)|é importante (notar|destacar|ressaltar)|em suma)\b', 'words'),
         ('sales-word', r'\b(revolucionári[oa]s?|inovador(a|es|as)?|poderos[oa]s?|incríve(l|is)|sem esforço'
-                       r'|potencializ(a|ar|e)|alavanc(a|ar|ando)|desbloque(ia|ar|ie)|de ponta|divisor de águas'
+                       r'|potencializ(a|ar|e)|alavanc(a|ar|ando)|desbloque(ia|ar|ie)|de ponta(?! a ponta)|divisor de águas'
                        r'|de última geração)\b', 'words'),
         ('inflated', r'\b(um testemunho d[eoa]s?|marca um momento|marca um marco|desempenha um papel (crucial'
                      r'|fundamental|essencial|vital|central))\b', 'words'),
@@ -274,7 +275,8 @@ def sentences(text):
 
 def forbidden():
     """The words the glossary forbids, from the last column of its table when that column is "Never write"
-    (or "Nunca escrever"): {word: the term to write instead}."""
+    (or "Nunca escrever"): {word: (the term to write instead, level)}. A word with a note in brackets,
+    `owner (as the role)`, has other meanings the check cannot tell apart: it warns instead of failing."""
     try:
         lines = (ROOT / GLOSSARY).read_text(encoding='utf-8').splitlines()
     except OSError:
@@ -288,9 +290,10 @@ def forbidden():
             column = next((i for i, c in enumerate(cells) if re.fullmatch(r'(?i)never write|nunca escrever', c)), None)
         elif column < len(cells) and not re.fullmatch(r'[\s:-]*', cells[column]):
             for word in cells[column].split(','):
+                word, note = re.match(r'([^(]*)(\(.*)?', word.strip()).groups()
                 word = word.strip(' `"*').lower()
                 if word and word != '-':
-                    out[word] = cells[0].strip('`*')
+                    out[word] = (cells[0].strip('`*'), 'warn' if note else 'FAIL')
     return out
 
 
@@ -314,9 +317,9 @@ def check_text(name, text, problems, notes, words_out=None, measured=None):
                 problems.append((esc[1], 'FAIL', 'exception-without-reason', 'prose: ok', 'form'))
             escapes.add(esc[1])
             continue
-        for word, instead in (words_out or {}).items():
+        for word, (instead, level) in (words_out or {}).items():
             for m in re.finditer(rf'(?i)\b{re.escape(word)}s?\b', body):
-                problems.append((line, 'FAIL', 'forbidden-word', f'{m.group(0)} (the glossary says {instead})', 'words'))
+                problems.append((line, level, 'forbidden-word', f'{m.group(0)} (the glossary says {instead})', 'words'))
         langs = [lang] if lang or len(words) >= 20 else ['en', 'pt']
         for rx, word in (r for key in langs for r in SIMPLER.get(key, [])):
             for m in rx.finditer(body):
@@ -396,13 +399,41 @@ def git(*args):
         return ''
 
 
-def changed(target=None):
-    """The Markdown files this change adds or edits, against the branch it will merge into."""
+def merge_base(target=None):
+    """The commit this change started from: the merge base with the branch it will merge into."""
     base = git('merge-base', 'HEAD', target).strip() if target else ''
     for ref in () if target else ('origin/main', 'main', 'origin/master', 'master'):
         base = git('merge-base', 'HEAD', ref).strip()
         if base:
             break
+    return base
+
+
+def touched_lines(name, base):
+    """The lines of a file that this change adds or edits, working tree included; None for all of it
+    (a new file, or no base to compare with)."""
+    if not base or subprocess.run(['git', 'cat-file', '-e', f'{base}:{name}'], cwd=ROOT,
+                                  capture_output=True).returncode:
+        return None
+    lines = set()
+    for start, count in re.findall(r'^@@ -\S+ \+(\d+)(?:,(\d+))? @@', git('diff', '-U0', '--no-color', '--no-ext-diff',
+                                                                          base, '--', name), re.M):
+        lines.update(range(int(start), int(start) + int(count or 1)))
+    return lines
+
+
+def on_touched(line, starts, touched):
+    """Whether the block that starts at line holds a line the change touched: a sign found on a line
+    the change did not touch is the page's history, not this change's."""
+    if not line or touched is None:
+        return True
+    end = next((s for s in starts if s > line), float('inf'))
+    return any(line <= n < end for n in touched)
+
+
+def changed(target=None):
+    """The Markdown files this change adds or edits, against the branch it will merge into."""
+    base = merge_base(target)
     names = set(git('diff', '--name-only', '--diff-filter=AMR', base).split()) if base else set()
     names |= set(git('diff', '--name-only', '--diff-filter=AMR', 'HEAD').split())
     names |= set(git('ls-files', '--others', '--exclude-standard').split())
@@ -431,13 +462,23 @@ def main(argv):
                 texts.append((rel, path.read_text(encoding='utf-8')))
             except (OSError, UnicodeDecodeError):
                 continue
-    failures = warnings = escapes = 0
+    failures = warnings = escapes = untouched = 0
     banned = forbidden()
     notes = []
+    base = merge_base(args.base) if not (args.files or args.all or args.stdin) else ''
     for name, text in texts:
         problems = []
         measured = {}
         escapes += check_text(name, text, problems, notes, {} if name == GLOSSARY else banned, measured)
+        if base:        # a change: the signs of each line only where it changed the page; the measures on all of it
+            touched = touched_lines(name, base)
+            lines = text.splitlines()
+            if touched is not None:     # a blank line added between blocks touches none of them
+                touched = {n for n in touched if n <= len(lines) and lines[n - 1].strip()}
+            starts = sorted({b[1] for b in (html_blocks(text) if name.endswith('.html') else blocks(text))})
+            kept = [p for p in problems if on_touched(p[0], starts, touched)]
+            untouched += len(problems) - len(kept)
+            problems = kept
         if args.measures:
             print(f'{name}: measures: ' + (', '.join(f'{k} {v:.1%}' for k, v in measured.items())
                                            or f'none (fewer than {MIN_WORDS} words or {MIN_SENTENCES} sentences)'))
@@ -448,6 +489,8 @@ def main(argv):
             warnings += level == 'warn'
     for note in notes:
         print(note)
+    if untouched:
+        print(f'{untouched} signs on lines this change does not touch were left out (--all reads them).')
     print(f'Prose: {len(texts)} texts, {failures} failures, {warnings} warnings, {escapes} exceptions.')
     return 1 if failures else 0
 

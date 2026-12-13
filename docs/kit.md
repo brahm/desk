@@ -8,7 +8,7 @@ project, and how the project and the template stay in step.
 | | |
 | --- | --- |
 | Template | <https://github.com/brahm/project-kit>, folder `project-template` |
-| Kit version | 2.0.1 |
+| Kit version | 2.0.8 |
 
 ## How the pieces fit
 
@@ -22,7 +22,7 @@ project, and how the project and the template stay in step.
 | `.pi/extensions/project-kit.js`, `.opencode/plugins/project-kit.js` | The same state at the start of a session and the same refusal of a pull request without a code review, for Pi (once the maker trusts the project) and OpenCode ([below](#other-models)) | At the start of a session, and before each shell command |
 | `scripts/review.py`, `.opencodereview/rule.json` and `docs/review.toml` | The code review's deterministic half: the files of the change and the rules of each (`prepare`), the second opinion of another provider when the project turns it on (`cross`, [below](#the-cross-review)), the record of the result in `docs/dashboard/reviews.tsv` (`record`), whether the change needs a review here (`classify`), and the gate of the hooks (`gate`) ([below](#the-review-before-the-pull-request)) | Before every pull request, and in CI |
 | `scripts/ponytail.py` and `docs/review.md` | The ledger of deliberate `shortcut:` comments (`debt`), the ponytail section as a hook's output (`context`, no longer run by the kit since 2.0), and how a change or the repository is reviewed | `debt` in the state report, the checks and the dashboard; the review at the end of every set of tasks and in CI; the audit when a phase closes |
-| `.claude/skills/security-audit/`, `security-review`, `docs/security/` and `scripts/security.py` | The security method of [security-audit](https://github.com/cloudflare/security-audit-skill) (Cloudflare, MIT), which prevails over every other rule on security: a finding needs a crossed trust boundary and a concrete result, and is checked by an agent that did not find it. `security.py` keeps the register of audits and findings, with no detail that shows how to exploit them ([security/README.md](security/README.md)) | The review of the security of every set of tasks; a full audit when a phase closes (`quick`, on what changed), in a phase named `Security audit` and when the kit is adopted (`standard`, the whole repository); the register in the state report, the checks and the dashboard |
+| `.claude/skills/security-audit/`, `security-review`, `docs/security/` and `scripts/security.py` | The security method of [security-audit](https://github.com/cloudflare/security-audit-skill) (Cloudflare, MIT), which prevails over every other rule on security: a finding needs a crossed trust boundary and a concrete result, and is checked by an agent that did not find it. `security.py` keeps the register of audits and findings, with no detail that shows how to exploit them, and fails on an action of a workflow not pinned by its commit SHA ([security/README.md](security/README.md)) | The review of the security of every set of tasks; a full audit when a phase closes (`quick`, on what changed), in a phase named `Security audit` and when the kit is adopted (`standard`, the whole repository); the register in the state report, the checks and the dashboard |
 | `scripts/sessions.py` | Reads the transcript of a Claude Code or Codex session and writes its row of `docs/dashboard/sessions.tsv`: agent time, turns, tokens and what they were spent on (building, checking, fixing), code reuse, the last test run; no prompt text | At the end of every turn, by a hook |
 | `scripts/dashboard.py` and `docs/dashboard/` | The page the maker reads, in three views (today, scope and decisions, cost and trust), generated from the records and their history in git: `--scope` writes a change of scope with its price, and `--check` stops while the sources disagree or a change of scope has no row ([dashboard/README.md](dashboard/README.md)) | `--scope` when a row enters or leaves the scope; `--check` in `check-all.sh`; the page on every push to `main` that changes a source |
 | `scripts/kit.py` | The one entry to the scripts: `defer`, `decide`, `lesson` and `done` write a row of the backlog, the decision log, the lessons or the inventory with the next free id, check it and print the facts for the report; every other script runs by a short name (`kit.py status`, `kit.py check`); `--help` lists them | Whenever a register gets a row; instead of the long script names |
@@ -31,10 +31,10 @@ project, and how the project and the template stay in step.
 | `scripts/code-graph.sh` | Optional: a graph of the code, built by [Graphify](https://github.com/Graphify-Labs/graphify) from the code alone, with no model, so that the agent asks it which functions a task touches and who calls them instead of reading files one by one ([below](#the-code-graph)) | When a task touches code the agent has not read; built in seconds by each session, never committed |
 | `scripts/project-checks.sh` and `.github/workflows/project.yml` | The checks of the project's language (format, lint, tests, documentation) and the CI that runs them with the setup of their tools; the project's own, written by `start-project` | The script first in `check-all.sh`; the workflow on every push to a pull request |
 | `docs/kit.toml` and `docs/guided.md` | The profile of the project ([below](#profiles)): `guided` adds the steps of `guided.md` at every task, which `status.py` repeats when a session starts; `frontier` leaves the rules alone | Read by `status.py` and by the agent, by rule 4 |
-| `scripts/update-kit.py` and `docs/kit.toml` | Brings a newer version of the kit by copying files: fills the template with the values init-project.sh kept in `kit.toml` and copies the kit's files, keeping what is the project's ([below](#the-files-that-come-from-the-kit)) | By `update-from-template` |
+| `scripts/update-kit.py` and `docs/kit.toml` | Brings a newer version of the kit: fills the template of the project's version and the new one with the values init-project.sh kept in `kit.toml`, and merges the kit's change into each file in three ways, so that what the project fitted stays ([below](#the-files-that-come-from-the-kit)). It lists in `docs/kit-files.tsv` the files that are byte for byte the kit's, which the code review then leaves out (`review.py classify`) | By `update-from-template` |
 | `scripts/check-all.sh` | Every check: the language's (`project-checks.sh`), the backlog, the dashboard sources, the docs, the prose, the evidence, the licences; it leaves its result with the fingerprint of the change for the state report and the review gate | Once before a set of tasks ends, and in CI |
-| `scripts/check-docs.py` | Links between pages resolve, ids cited exist, the decision log is well formed, no placeholder is left | In `check-all.sh` |
-| `scripts/check-prose.py` | The prose of the Markdown a change touches, or of a pull request or commit message (`--stdin`), against [writing-style.md](writing-style.md): the signs of AI text and the words the glossary forbids fail; plain language and rhythm are measured with two limits, a warning and a failure. Its lists come from Wikipedia's [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), Strunk's *The Elements of Style* (1918) and the principles of ASD-STE100; the skill `fix-prose` shows the fixes | In `check-all.sh` and in CI |
+| `scripts/check-docs.py` | Links between pages resolve, and their anchors name a heading; ids cited exist, the decision log is well formed, no placeholder is left, every path of `REUSE.toml` matches a file | In `check-all.sh` |
+| `scripts/check-prose.py` | The prose of the Markdown a change touches (the signs on the lines it touches, the measures on the whole page), or of a pull request or commit message (`--stdin`), against [writing-style.md](writing-style.md): the signs of AI text and the words the glossary forbids fail; plain language and rhythm are measured with two limits, a warning and a failure. Its lists come from Wikipedia's [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), Strunk's *The Elements of Style* (1918) and the principles of ASD-STE100; the skill `fix-prose` shows the fixes | In `check-all.sh` and in CI |
 | `scripts/check-evidence.py` | Every item done points to its evidence: a test that cites its id, or a parity document or capture named after it; every criterion of its specification is cited by a test. Items done before the check are listed once in `docs/inventory/legacy.txt`. It warns while `check-all.sh` runs no test of the project's language (a failure from 2.0) | In `check-all.sh` and in CI |
 | `scripts/records.py` | Builds `HISTORY.md` and the timeline of the project log from the commits of main: the title and the description of each pull request merged with squash, grouped by the tags of the releases | By `close-task-set`, after merging main |
 | `scripts/setup-github.sh` | Turns the automatic review on for the GitHub repository: the secret of the maker's Claude plan and the rules of `main` ([below](#the-automatic-review)) | Once, by the maker on their computer; again when the token expires |
@@ -72,25 +72,41 @@ agent reading what the rules point to.
 `.cursor/`, `.pi/extensions/`, `.opencode/plugins/`), and in `docs`:
 `README.md`, `writing-style.md`, `review.md`, `kit.md`, `guided.md`, and the
 `README.md` of `backlog`, `brain`, `dashboard`, `inventory`, `security`
-and `specs`. `scripts/update-kit.py` replaces them with the template's,
-except what is the project's inside them:
+and `specs`. `scripts/update-kit.py` brings the template's new text into
+them by a three-way merge, file by file: the base is the template of the
+kit version the project has, taken from the git history of the copy of
+the kit and filled with the values of `docs/kit.toml`.
+
+- A file the project never changed takes the new text.
+- A file the project changed and the kit did not stays the project's.
+- A file both changed gets the kit's change joined to the project's.
+  Where both changed the same lines, the update marks the conflict
+  (`<<<<<<< project` and `>>>>>>> new kit`), lists it and exits 1, and
+  `scripts/check-docs.py` fails until it is resolved.
+- A file of the kit the project deleted stays deleted, and is listed;
+  so does `.github/workflows/dashboard.yml` when a workflow of the
+  project already deploys GitHub Pages.
+
+A copy of the kit with no history (a downloaded archive, a shallow
+clone) has no base: the update says so and copies the kit's files over
+the project's. Clone the kit with `--filter=blob:none`, which brings the
+history without the old files. Whatever the merge, these stay the
+project's:
 
 - the block of `AGENTS.md` between the `project` markers, where the rules
   of this project only go (from `start-project` and the lessons);
 - `scripts/project-checks.sh` and `.github/workflows/project.yml`, the
   checks of the project's language;
-- the lines the project added to `.github/CODEOWNERS`, kept after the
-  kit's;
 - the skills the project added, and `.claude/settings.local.json`.
 
-`CONTRIBUTING.md`, `REUSE.toml`, `docs/engineering.md`,
-`docs/review.toml`, `.opencodereview/rule.json`,
+`REUSE.toml` and `docs/review.toml` come once, when the project has
+none, and then are merged the same way: the project fills them in, and
+the kit adds paths and keys to them. `CONTRIBUTING.md`,
+`docs/engineering.md`, `.opencodereview/rule.json`,
 `docs/dashboard/reviews.tsv` and `docs/dashboard/scope.tsv` come once,
-when the project has none, and then are the project's, as are the notes
-of `docs/brain`, the other pages of `docs`, `HISTORY.md` and the code. So
-what is fitted to the project goes in the project's files, never in a
-kit's one, where the next update would replace it: a workflow of its own
-goes in `project.yml` or in a file of its own name, which the update
+and then are the project's, as are the notes of `docs/brain`, the other
+pages of `docs`, `HISTORY.md` and the code. A workflow of the project's
+own goes in `project.yml` or in a file of its own name, which the update
 lists and leaves.
 
 ## Profiles
@@ -134,10 +150,11 @@ Every pull request is reviewed before it is merged, by a model that did
 not write it. `.github/workflows/review.yml` runs Claude Code
 ([anthropics/claude-code-action](https://github.com/anthropics/claude-code-action))
 by the skill `open-code-review` and [review.md](review.md): the copy of
-`scripts/review.py` on the base branch chooses the files and the rules
-of each (with the `ocr` CLI, pinned in the workflow, and the base
-branch's `.opencodereview/rule.json`, so a pull request cannot narrow
-its own review), the model reviews every file, and
+`scripts/review.py` on the base branch chooses the files with git and
+the rules of each from the base branch's `.opencodereview/rule.json`, so
+a pull request cannot narrow its own review. The model reads the rules
+(AGENTS.md, review.md, the review skills) as the base branch has them,
+reviews every file, and
 `scripts/review-report.py` turns its answer into one comment on the
 pull request:
 
@@ -153,7 +170,10 @@ pull request:
   `scripts/review.py record --ci` adds to the dashboard.
 - The model gets the change as files and no shell, and may read and
   search only the checkout, which keeps no token. The text of the pull
-  request is material under review, never instructions.
+  request is material under review, never instructions. The job installs
+  nothing from a registry, runs Python with `-I` so that no module of the
+  pull request is imported, and fails a pull request whose base is not
+  the default branch.
 - What it returns is checked before anything is posted, by the copy of
   `scripts/review-report.py` on the base branch, not the pull request's:
   links, images and code fences are neutralised so that the comment
@@ -225,11 +245,13 @@ the skill `open-code-review`, and the hooks make sure it does not
 forget. `scripts/review.py prepare` lists the files and the rules.
 `record` checks the result and adds a row to
 `docs/dashboard/reviews.tsv`. `gate` refuses `gh pr create` and `gh pr
-ready` in three cases: the change needs a review here and has none
+ready`, and the same calls through `gh api`, in three cases: the change needs a review here and has none
 recorded, a critical or high finding is left open, or
 `scripts/check-all.sh` has not passed on the change as it is.
 `check-all.sh` leaves its result in `.review/checks.json`, and the state
-report shows it. A fix made after
+report shows it. A step that `project-checks.sh` leaves out on purpose
+says `skip REASON`; the run is then partial, which is enough only for a
+change of no code. A fix made after
 the review needs a new review and a new run; the records written after
 them (`docs/`, `HISTORY.md`) do not.
 
