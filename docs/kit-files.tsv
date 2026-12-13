@@ -65,6 +65,8 @@
 .github/hooks/review-gate.json	fbf9b32ce08c7a1ea6867d97375e7417425a7a1c
 .github/hooks/status.json	ed3b143bb8542e2b2bfb798432a4762f6385e9d8
 .github/pull_request_template.md	3104f6953fc98845709108208aab87184e8cc143
+.github/workflows/checks.yml	5e0842fa55ed506ffad1d2a6033baf1a31898d72
+.github/workflows/review.yml	ef23950a34ad75e800ba70e465d91a930b978798
 .opencode/plugins/project-kit.js	83c51a6473a5c8ae170781a8437f583100131453
 .pi/extensions/project-kit.js	785958e9994a113191921b41bd0ca49a56068fed
 CLAUDE.md	98c50e0b2808e9d8bdbd8556287b0bef3646f410
@@ -73,7 +75,7 @@ docs/backlog/README.md	41bcecbe08ec7a45a6e059f03bc391727cbdc9e7
 docs/dashboard/README.md	aab0922149aaae8d7f355d07ebd8c9f7b2d67414
 docs/guided.md	305641fb2e208eec47a313ba5d044ab90a90ee4a
 docs/inventory/README.md	11477e65eebbe225b9472a82204a8e9fc31ec2d3
-docs/kit.md	0131e6b894fd19f44eb34ab0991f2f41cdc9f0d8
+docs/kit.md	0db6fccf1e019d5499e4d341cdd4fda09c5258ba
 docs/profiles.tsv	74da0806bec899d697f733a96e9b1db6a0170603
 docs/review.md	d06afd18ed084ce860d8eb36e1fa712eb706b719
 docs/security/README.md	9589b9bb84942d6cc4989c7864812c93e2e6ac59
@@ -83,7 +85,7 @@ scripts/brain.py	716c8d48098b5fce3971501ff2bd94fbcc564920
 scripts/check-all.sh	ecdb3d379854a4e5e736547621521fbfc648ab51
 scripts/check-backlog.py	da0a07c27f65a56908e1c1d31cf0d635fc26c7f8
 scripts/check-docs.py	74091df52e351f6e93ca9db2026b4872d7732dbc
-scripts/check-evidence.py	78f57c0ea5b0187bcf254fac932acdb49e177eca
+scripts/check-evidence.py	2d572959ca3404b37ca747c04121f05ca43a7116
 scripts/check-prose.py	c170b75aaa717f2761c9b808cb56cf5faed39820
 scripts/code-graph.sh	1061ac6ecc0243ea9cbc625e1b4bc5eb4f2213fd
 scripts/dashboard.py	2c830bc16ccec48ea5e068568a157fbdf36c73f6
@@ -91,8 +93,9 @@ scripts/kit.py	6d1a27e7a8830dbafb3f686ef245a44951810368
 scripts/ponytail.py	313b10d66c1d0099d3951d2ef431bb2616103d09
 scripts/records.py	1007fc160eb303c99c41bb92ae48b6ffd499fa0d
 scripts/review-report.py	ad86293efbcf7f334c7bb20a5362ffa02025649b
+scripts/review.py	e8a3a7158b8184fd6432cdb5db003c1b98454588
 scripts/security.py	06adb8fe3d6ad6fa0bfd4519d7fc265c2c8c15e3
 scripts/sessions.py	5819802990bf4c9c64907d7809ef8bb14fce9bc7
-scripts/setup-github.sh	b1d4a08b33cb64a93954dfbb9d50f30ca2d14016
+scripts/setup-github.sh	395bbe17dd44bd350731e3fac35b210143fbe145
 scripts/status.py	842768b1e94a379c55d6b7e4bb369e2214f1e2b2
 scripts/update-kit.py	38d3fa638f7d01dfdbf8c3ba632e39eb84e3957b

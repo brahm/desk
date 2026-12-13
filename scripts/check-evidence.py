@@ -10,8 +10,9 @@ review `-` (docs/inventory/README.md). Its evidence is one of:
 
   - a test that cites the id of the item (`F-012`), in a comment, a name
     or a string: a file under a folder named test, tests, __tests__ or
-    e2e, or named like test_x, x_test, x.test, x.spec or XTest, or the
-    `#[cfg(test)]` module of a Rust file;
+    e2e, or named like test_x, x_test, x.test, x.spec, XTest or tests.rs,
+    or a `#[cfg(test)] mod tests { ... }` written inside a Rust file (a
+    `mod tests;` that points to another file counts only there);
   - a file whose name holds the id, outside docs/specs: a parity
     document or a capture (`docs/parity/F-012-export.md`,
     `F-012-screen.png`).
@@ -46,8 +47,9 @@ SPECS = ROOT / 'docs' / 'specs'
 SKIP_DIRS = {'.git', 'graphify-out', 'node_modules', 'target', 'dist', 'build', '_site', 'vendor', '.venv', 'venv',
              '__pycache__', 'LICENSES'}
 TEST_DIRS = {'test', 'tests', '__tests__', 'e2e'}
-TEST_NAME = re.compile(r'^test_|_test\.|\.test\.|\.spec\.|_spec\.|[a-z0-9]Tests?\.')
-RUST_TESTS = '#[cfg(test)]'
+TEST_NAME = re.compile(r'^test_|_test\.|\.test\.|\.spec\.|_spec\.|[a-z0-9]Tests?\.|^tests?\.rs$')
+# A module of unit tests written in a Rust file: its attribute, maybe others, then `mod name {`.
+RUST_TESTS = re.compile(r'#\[cfg\(test\)\]\s*(?:#\[[^\]]*\]\s*)*(?:pub(?:\([^)]*\))?\s+)?mod\s+\w+\s*\{')
 CRITERION = re.compile(r'^\s*[-*]?\s*(AC-\d+)\b', re.M)
 LEGACY_HEAD = ('# Items done before scripts/check-evidence.py existed, written by its first run.\n'
                '# They are not asked for evidence. An id leaves when its item gets its evidence;\n'
@@ -73,6 +75,19 @@ def rel(path):
 def is_test(path):
     parts = path.relative_to(ROOT).parts
     return parts[0] != 'docs' and (bool(TEST_DIRS & set(parts[:-1])) or bool(TEST_NAME.search(path.name)))
+
+
+def rust_tests(text):
+    """The text of the `#[cfg(test)]` modules written in a Rust file, each up to the brace that closes
+    it; '' when there is none. The rest of the file is code, not a test."""
+    out = []
+    for m in RUST_TESTS.finditer(text):
+        depth, end = 1, m.end()
+        while depth and end < len(text):
+            depth += {'{': 1, '}': -1}.get(text[end], 0)
+            end += 1
+        out.append(text[m.start():end])
+    return '\n'.join(out)
 
 
 def done_items():
@@ -135,8 +150,10 @@ def survey():
             continue
         if is_test(path):
             tests[path] = text
-        elif RUST_TESTS in text:            # the unit tests of Rust live in the module they test
-            tests[path] = text[text.index(RUST_TESTS):]
+        else:                               # the unit tests of Rust live in the module they test
+            body = rust_tests(text)
+            if body:
+                tests[path] = body
 
     def evidence(item):
         """The first file that is evidence of the item, or None."""
