@@ -810,6 +810,14 @@
     <mediatype>application/vnd.apple.pages</mediatype>
   </provides>
   <releases>
+    <release version="0.8.0~beta3" date="2026-12-14" type="development">
+      <description>
+        <p>A fix of the fourth beta:</p>
+        <ul>
+          <li>Accents typed with dead keys work in the text fields too, such as those of the Chart Data Editor, on Wayland without an input method</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.8.0~beta2" date="2026-12-14" type="development">
       <description>
         <p>A fix of the fourth beta:</p>
