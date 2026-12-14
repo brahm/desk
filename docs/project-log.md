@@ -4348,6 +4348,18 @@ paragraph, and objects on a second page.
 <!-- records: begin, after fb77166 -->
 <!-- Built by scripts/records.py from the commits of main: edit the pull request, not these lines. -->
 
+### 2026-12-14
+
+#### Updated the agent kit to version 2.0.10 (#408)
+
+_Requested by **Brahm** · [project thread](https://claude.ai/code/project/chan_017KF6G5hmnTDJdAwepgTSGL?thread=cmsg_017KF6G5hmnTDJdAwepgTSGLMj5PKn6yNTQPiioxbga4Ak)_
+
+The agent kit goes from 2.0.9 to 2.0.10. This version changes only text: the kit is a starting point, and a newer kit is taken when the maker asks for one. The skills `close-phase` and `update-from-template`, `docs/guided.md` and `docs/kit.md` say so. `scripts/update-kit.py` merged it with no conflict.
+
+The pull request also brings HISTORY.md and the project log up to date with main (`scripts/records.py`), with the entry of #407.
+
+Decisions: none. Left undone: nothing. Reviews: `scripts/review.py classify` asks for no local review (no code, nothing sensitive); the automatic review of the pull request covers it. Checks: `scripts/check-all.sh` passed without the Rust checks, which the CI runs.
+
 ### 2026-12-13
 
 #### Updated the agent kit to version 2.0.9 (#407)

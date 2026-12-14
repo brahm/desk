@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Updated the agent kit to version 2.0.10 (#408)
 * Updated the agent kit to version 2.0.9 (#407)
 
 <!-- records: end -->
