@@ -20,6 +20,7 @@ use desk_model::{
     StyleId,
 };
 use desk_render::DisplayList;
+use glib::translate::IntoGlib;
 use gtk::prelude::*;
 use gtk::{gdk, glib};
 
@@ -674,6 +675,9 @@ pub struct SavePoint {
 pub struct TextEditor {
     view: DocumentView,
     im: gtk::IMMulticontext,
+    /// Composes dead keys and Compose sequences that the input method
+    /// leaves alone (see `connect_keyboard`).
+    compose: gtk::IMContextSimple,
     state: Rc<RefCell<State>>,
 }
 
@@ -683,6 +687,7 @@ pub struct TextEditor {
 struct WeakEditor {
     view: WeakView,
     im: glib::WeakRef<gtk::IMMulticontext>,
+    compose: glib::WeakRef<gtk::IMContextSimple>,
     state: std::rc::Weak<RefCell<State>>,
 }
 
@@ -691,6 +696,7 @@ impl WeakEditor {
         Some(TextEditor {
             view: self.view.upgrade()?,
             im: self.im.upgrade()?,
+            compose: self.compose.upgrade()?,
             state: self.state.upgrade()?,
         })
     }
@@ -701,6 +707,7 @@ impl TextEditor {
         WeakEditor {
             view: self.view.downgrade(),
             im: self.im.downgrade(),
+            compose: self.compose.downgrade(),
             state: Rc::downgrade(&self.state),
         }
     }
@@ -712,6 +719,7 @@ impl TextEditor {
         let this = Self {
             view: view.clone(),
             im,
+            compose: gtk::IMContextSimple::new(),
             state: Rc::new(RefCell::new(State {
                 editor: {
                     let mut editor = Editor::new(document);
@@ -4491,10 +4499,22 @@ impl TextEditor {
         let keys = gtk::EventControllerKey::new();
         keys.set_im_context(Some(&self.im));
         let weak = self.downgrade();
-        keys.connect_key_pressed(move |_, key, _, modifiers| {
+        keys.connect_key_pressed(move |keys, key, _, modifiers| {
             let Some(this) = weak.upgrade() else {
                 return glib::Propagation::Proceed;
             };
+            // Since GTK 4.20 the input method of Wayland leaves dead keys
+            // and Compose to an input method of the compositor. Without
+            // one, as in KDE Plasma by default, they reach this handler
+            // and the accent was lost: "não" came out "nao". They start a
+            // sequence of the context that GTK used for them before.
+            if is_compose_key(key)
+                && keys
+                    .current_event()
+                    .is_some_and(|event| this.compose.filter_keypress(&event))
+            {
+                return glib::Propagation::Stop;
+            }
             // Esc takes the cursor from a header, footer or note back to
             // the body.
             if this.drawing_key(key) || this.pen_key(key) || this.points_key(key) {
@@ -4539,6 +4559,28 @@ impl TextEditor {
         });
         self.attach(keys);
 
+        // The keys of a sequence begun above go to it before the input
+        // method, which would type the letter without its accent.
+        let sequence = gtk::EventControllerKey::new();
+        sequence.set_propagation_phase(gtk::PropagationPhase::Capture);
+        let weak = self.downgrade();
+        sequence.connect_key_pressed(move |sequence, _, _, _| {
+            let Some(this) = weak.upgrade() else {
+                return glib::Propagation::Proceed;
+            };
+            let composing = !this.compose.preedit_string().0.is_empty();
+            if composing
+                && sequence
+                    .current_event()
+                    .is_some_and(|event| this.compose.filter_keypress(&event))
+            {
+                glib::Propagation::Stop
+            } else {
+                glib::Propagation::Proceed
+            }
+        });
+        self.attach(sequence);
+
         let focus = gtk::EventControllerFocus::new();
         let weak = self.downgrade();
         focus.connect_enter(move |_| {
@@ -4551,6 +4593,7 @@ impl TextEditor {
         focus.connect_leave(move |_| {
             if let Some(this) = weak.upgrade() {
                 this.im.focus_out();
+                this.compose.reset();
                 this.view.area().queue_draw();
             }
         });
@@ -4558,9 +4601,18 @@ impl TextEditor {
     }
 
     fn connect_input_method(&self) {
-        self.im.set_client_widget(Some(self.view.area()));
+        for context in [
+            self.im.upcast_ref::<gtk::IMContext>(),
+            self.compose.upcast_ref(),
+        ] {
+            self.connect_context(context);
+        }
+    }
+
+    fn connect_context(&self, im: &gtk::IMContext) {
+        im.set_client_widget(Some(self.view.area()));
         let weak = self.downgrade();
-        self.im.connect_commit(move |_, text| {
+        im.connect_commit(move |_, text| {
             let Some(this) = weak.upgrade() else {
                 return Default::default();
             };
@@ -4576,7 +4628,7 @@ impl TextEditor {
             this.replace_selection("Typing", text);
         });
         let weak = self.downgrade();
-        self.im.connect_preedit_changed(move |im| {
+        im.connect_preedit_changed(move |im| {
             let Some(this) = weak.upgrade() else {
                 return Default::default();
             };
@@ -4584,7 +4636,7 @@ impl TextEditor {
             this.view.set_preedit(&text);
         });
         let weak = self.downgrade();
-        self.im.connect_preedit_end(move |_| {
+        im.connect_preedit_end(move |_| {
             if let Some(this) = weak.upgrade() {
                 this.view.set_preedit("");
             }
@@ -5201,6 +5253,14 @@ fn vertical_arrow(key: gdk::Key) -> gdk::Key {
     }
 }
 
+/// Whether a key starts a sequence that composes a letter: a dead key,
+/// as the accents of a Brazilian keyboard, or Compose (W065).
+fn is_compose_key(key: gdk::Key) -> bool {
+    let value = key.into_glib();
+    let dead = gdk::Key::dead_grave.into_glib()..=gdk::Key::dead_longsolidusoverlay.into_glib();
+    dead.contains(&value) || key == gdk::Key::Multi_key
+}
+
 /// Whether the paragraph at a spot of the body reads from right to left
 /// (W071).
 fn rtl_at(document: &desk_model::Document, spot: Spot) -> bool {
@@ -5216,6 +5276,28 @@ fn rtl_at(document: &desk_model::Document, spot: Spot) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn w065_dead_keys_and_compose_start_a_sequence() {
+        for key in [
+            gdk::Key::dead_acute,
+            gdk::Key::dead_tilde,
+            gdk::Key::dead_circumflex,
+            gdk::Key::dead_grave,
+            gdk::Key::dead_diaeresis,
+            gdk::Key::Multi_key,
+        ] {
+            assert!(is_compose_key(key), "{key:?}");
+        }
+        for key in [
+            gdk::Key::a,
+            gdk::Key::ccedilla,
+            gdk::Key::space,
+            gdk::Key::Return,
+        ] {
+            assert!(!is_compose_key(key), "{key:?}");
+        }
+    }
 
     #[test]
     fn w071_a_reading_goes_over_the_kanji_around_the_cursor() {

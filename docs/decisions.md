@@ -8,6 +8,7 @@ the project takes the decisions; the date is the day he took them.
 
 | Id | Date | Decision | Status |
 | --- | --- | --- | --- |
+| D-041 | 2026-12-14 | Desk Writer composes dead keys and Compose sequences itself when the input method lets them through, as on Wayland without an input method of the compositor (KDE Plasma by default) since GTK 4.20; the input method still goes first, so IBus and Fcitx keep composing as before (W065). | Current (assumed, not contested) |
 | D-040 | 2026-12-14 | The way code is written follows the ponytail section of docs/guided.md at level **lite**, the lightest the kit offers (lite, full, ultra): the agent builds what was asked and names the smaller option, without skipping a part on its own. | Current |
 | D-039 | 2026-12-12 | Desk follows the agent kit 2.0 (2.0.8 when it was taken) on the profile guided, the default of a project taken from 1.x. The dashboard is published by the website of pages.yml and by the Artifact of the maker, so the kit's dashboard.yml is not used; HISTORY.md and the timeline of the project log are built from the pull requests by scripts/records.py, and the dashboard reads its history from git; docs/dashboard/history.tsv, changes.tsv and snapshot.tsv stay as the record of the days before December, which git cannot rebuild, until the maker decides | Current |
 | D-001 | 2026-11-16 | The target is feature parity with Pages, Numbers and Keynote 15.4. Where iWork '09 and the current iWork share a feature, the behaviour of the current one is adopted. | Current |
