@@ -1,12 +1,16 @@
 ---
 name: update-from-template
-description: Use when the maker says the template changed, when a phase closes, or when a lesson of this project is worth taking to the template. Brings the template's newer rules, skills and scripts into the project without losing what was fitted to it, and takes the project's proposed lessons the other way.
+description: Use when the maker asks to update the kit or says the template changed, or when a lesson of this project is worth taking to the template. Brings the template's newer rules, skills and scripts into the project without losing what was fitted to it, and takes the project's proposed lessons the other way.
 ---
 
 # Keep the project and the template in step
 
 `docs/kit.md` names the template this project was made from, the version
 of the kit it has, and the files that come from the kit.
+
+The kit was this project's starting point, and the project grows from
+there. Taking a newer version is the maker's choice: the project needs
+none to keep working, so bring one in only when the maker asks.
 
 ## Bringing the template's changes in
 

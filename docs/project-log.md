@@ -4346,6 +4346,40 @@ paragraph, and objects on a second page.
   CI is skipped with a notice.
 
 <!-- records: begin, after fb77166 -->
+<!-- Built by scripts/records.py from the commits of main: edit the pull request, not these lines. -->
+
+### 2026-12-13
+
+#### Updated the agent kit to version 2.0.9 (#407)
+
+_Requested by **Brahm** · [project thread](https://claude.ai/code/project/chan_017KF6G5hmnTDJdAwepgTSGL?thread=cmsg_017KF6G5hmnTDJdAwepgTSGLMj5PKn6yNTQPiioxbga4Ak)_
+
+The agent kit goes from 1.23.3 to 2.0.9, the newest version of brahm/project-kit. The kit's `tools/migrate-1x.py` took it to 2.0.1 and Desk's own changes were taken back. The kit then took those lessons in 2.0.3 and 2.0.4, and `scripts/update-kit.py` of 2.0.8 and 2.0.9, which merges in three ways, brought the rest.
+
+What changed:
+
+- `AGENTS.md` has the 14 rules of kit 2.0. Desk's rules 25 to 33 sit in its project block, with their old numbers, so the decisions that cite them stay right.
+- `docs/kit.toml` keeps the values of the project, on the `guided` profile.
+- The skills of 1.x that 2.0 removed or renamed are gone: `record-decision`, `defer-work` and `capture-lesson` became `scripts/kit.py decide`, `defer` and `lesson`; `humanizer` became `scripts/check-prose.py` and `fix-prose`; `interview-owner` and `report-to-owner` became `interview-maker` and `report-to-maker`.
+- HISTORY.md and the timeline of the project log are now built from the title and description of each pull request (`scripts/records.py`). The dashboard reads its history from git.
+- The checks of the Rust code moved from `scripts/check-all.sh` to `scripts/project-checks.sh`, which the kit never replaces.
+
+What Desk keeps of its own:
+
+- The kit's workflows take the kit's pinned actions; `project.yml` keeps the checkout of `ci.yml`.
+- `scripts/test-review-gate.py` still tests the gate of `gh api` (L-001), which the kit now has.
+- `docs/dashboard/history.tsv`, `changes.tsv` and `snapshot.tsv` stay: git rebuilds the history only from 1 December.
+- The kit's `dashboard.yml` is left out, since `pages.yml` publishes the website. `pages.yml` now checks out the whole history.
+- The tracks and columns of Desk's inventory moved to `docs/inventory/desk.md`.
+
+Decisions: D-039 (assumed): Desk follows kit 2.0 on the guided profile, without `dashboard.yml`. Lessons L-001 and L-002 are now in the template (kit 2.0.3 and 2.0.4).
+
+Reviews: `/code-review` ran on 2.0.1 and again on the step to 2.0.8. What it found in Desk's files is fixed. Of what it found in the kit's scripts, 2.0.9 fixed check-evidence.py; the rest went to B-110. `/security-review` found no finding: the workflows pass the text of the pull request through the environment, and the new scripts run git without a shell.
+
+After the merge, Brahm runs `scripts/setup-github.sh` again, so that the required checks move to a ruleset that nobody bypasses (kit 2.0.9).
+
+Left undone: B-109 (tests of the local review logic) and B-110 (four problems the review found in the kit's own scripts, to send to the template), both in phase SA. Security: S-001, low, a pull request can mark its own files as the kit's (B-110). Not run here: the Rust checks of `scripts/project-checks.sh` (no toolchain in this session; the CI runs them). This change touches paths of `.github/CODEOWNERS`, so it waits for Brahm (D-036).
+
 <!-- records: end -->
 
 ## Decisions, with their reasons and consequences

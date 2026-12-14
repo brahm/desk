@@ -38,6 +38,7 @@ A phase ends with its backlog at zero.
    rows of `docs/decisions.md` still `Current (assumed, not contested)`,
    in one message, so that each is confirmed or replaced.
 9. Look back. Give every `open` row of `docs/lessons.md` its guard
-   (`scripts/kit.py lesson`), and check the template for a newer version and
-   for lessons to take to it (`update-from-template`).
+   (`scripts/kit.py lesson`), and take the lessons marked `proposed` to the
+   template (`update-from-template`). If the template has a newer version,
+   say so in one line: taking it is the maker's choice.
 10. Finish with `close-task-set`.
