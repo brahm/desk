@@ -4348,6 +4348,18 @@ paragraph, and objects on a second page.
 <!-- records: begin, after fb77166 -->
 <!-- Built by scripts/records.py from the commits of main: edit the pull request, not these lines. -->
 
+### 2026-12-14
+
+#### Updated the agent kit to version 2.0.10 (#408)
+
+_Requested by **Brahm** · [project thread](https://claude.ai/code/project/chan_017KF6G5hmnTDJdAwepgTSGL?thread=cmsg_017KF6G5hmnTDJdAwepgTSGLMj5PKn6yNTQPiioxbga4Ak)_
+
+The agent kit goes from 2.0.9 to 2.0.10. This version changes only text: the kit is a starting point, and a newer kit is taken when the maker asks for one. The skills `close-phase` and `update-from-template`, `docs/guided.md` and `docs/kit.md` say so. `scripts/update-kit.py` merged it with no conflict.
+
+The pull request also brings HISTORY.md and the project log up to date with main (`scripts/records.py`), with the entry of #407.
+
+Decisions: none. Left undone: nothing. Reviews: `scripts/review.py classify` asks for no local review (no code, nothing sensitive); the automatic review of the pull request covers it. Checks: `scripts/check-all.sh` passed without the Rust checks, which the CI runs.
+
 ### 2026-12-13
 
 #### Updated the agent kit to version 2.0.9 (#407)
@@ -4836,6 +4848,24 @@ the kit over what Desk had fitted (L-002); the kit took those lessons in
 2.0.3 and 2.0.4, and the same pull request then went to 2.0.8, whose
 update merges in three ways and keeps what the project fitted.
 
+### The assumed decisions answered (14 December)
+
+The maker answered the four decisions the dashboard showed as assumed by
+the agent. D-005 (features tied to Apple platforms are not applicable to
+GNOME unless GNOME has an equivalent), D-006 (the target is iWork 15.4,
+and a new release is a review of the inventory) and D-039 (kit 2.0 on the
+guided profile) are confirmed and lose the mark "assumed".
+
+**D-040: the code is written at the ponytail level lite (14 December),
+replacing D-038.** *Why:* the maker chose the lowest level the kit
+offers. The kit has three: lite, full and ultra; D-038 had assumed full,
+the kit's default. *What changed:* the ponytail section, which kit 2.0
+moved from `AGENTS.md` to `docs/guided.md`, now says lite: the agent
+builds every part that was asked and names a smaller option in its report
+instead of skipping a part on its own. *Consequences:* the maker, not the
+agent, chooses when a request gets its smaller version. The update of the
+kit merges in three ways, so the next version of the kit keeps the level.
+
 ## What changed direction, and what it cost
 
 | Date | Change | What was redone or set aside |
@@ -4850,6 +4880,7 @@ update merges in three ways and keeps what the project fitted.
 | 16 Nov | One reference for checking (iWork 15.4) to two (D-020) | Nothing redone: the cases of features only iWork '09 has stay on the Lion virtual machine |
 | 16 Nov | Portuguese to English for everything in the repository | Matrices, `docs/interface`, mockup scripts |
 | 24 Nov | Development paused after pull request 200 for a review of all the code (RV) | W2 waits; 8 days added to the plan |
+| 14 Dec | Ponytail level full to lite (D-040) | Nothing redone: the level applies to the code written from now on |
 
 What did not change in seventeen days: Rust, GTK and Libadwaita; ODF with
 extensions as the native format; the shared engine under three apps; the
