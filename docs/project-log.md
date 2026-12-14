@@ -4866,6 +4866,25 @@ instead of skipping a part on its own. *Consequences:* the maker, not the
 agent, chooses when a request gets its smaller version. The update of the
 kit merges in three ways, so the next version of the kit keeps the level.
 
+### Accents on KDE (14 December)
+
+**D-041: Desk Writer composes dead keys itself when the input method
+lets them through (14 December, assumed).** *Why:* a user of Arch Linux
+with KDE Plasma typed "tres" and "nao" in place of "três" and "não".
+Since GTK 4.20 the input method of GTK on Wayland no longer composes dead
+keys; it leaves them to an input method of the compositor, such as IBus
+or Fcitx. GNOME always runs IBus; KDE Plasma runs none by default, so
+every GTK 4 app there loses the accents of a Brazilian keyboard. The
+Flatpak does not help, since GNOME 51 has GTK 4.24. *What changed:* a
+dead key or Compose that reaches the document unhandled starts a
+sequence of the simple input method of GTK, the one GTK used for these
+keys before 4.20, and the keys of the sequence go to it first.
+*Consequences:* the input method of the system still goes first, so IBus
+and Fcitx work as before. The text fields of the dialogs and panes
+remain as GTK makes them: on KDE without an input method they still lose
+the accents. A UI test types on Sway without a screen and with no input
+method, so the CI installs Sway and wtype.
+
 ## What changed direction, and what it cost
 
 | Date | Change | What was redone or set aside |

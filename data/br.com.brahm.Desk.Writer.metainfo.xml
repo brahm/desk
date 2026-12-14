@@ -810,6 +810,14 @@
     <mediatype>application/vnd.apple.pages</mediatype>
   </provides>
   <releases>
+    <release version="0.8.0~beta2" date="2026-12-14" type="development">
+      <description>
+        <p>A fix of the fourth beta:</p>
+        <ul>
+          <li>Accents typed with dead keys work in a document on Wayland without an input method, as in KDE Plasma by default</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.8.0~beta1" date="2026-12-03" type="development">
       <description>
         <p>The fourth beta, with Desk Writer brought to the behaviour of Pages 15.4:</p>

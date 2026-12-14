@@ -5,7 +5,8 @@
 # Runs the UI tests of tests/ui, which drive the apps and read them
 # through the accessibility tree, on a virtual display with its own
 # session and accessibility buses. It needs Xvfb, xdotool, D-Bus, AT-SPI
-# and PyGObject, which ci/setup-env.sh installs.
+# and PyGObject, and Sway and wtype for the test on Wayland, which
+# ci/setup-env.sh installs.
 
 set -euo pipefail
 cd "$(dirname "$0")/.."
