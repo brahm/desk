@@ -12,6 +12,12 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Accents typed with dead keys work in Desk Writer on KDE Plasma (#410)
+* Bump the actions group across 1 directory with 2 updates (#347)
+
+## Changes in nightly (2026-12-14)
+
+* Recorded the maker's answers to D-005, D-006, D-038 and D-039 (#409)
 * Updated the agent kit to version 2.0.10 (#408)
 * Updated the agent kit to version 2.0.9 (#407)
 
