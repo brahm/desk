@@ -28,8 +28,9 @@ from writer import CONVERT, FIXTURE, WRITER, app_named, check, fail, find, text_
 from gi.repository import Atspi  # noqa: E402
 
 # The keys, with a pause in milliseconds before each, as wtype takes them.
-# The first two give the compositor time to send the keyboard map of
-# wtype to the app; then Ctrl+End, and the words.
+# The first two give Sway time to give the window the keyboard of wtype
+# and its map, which a key pressed sooner would miss; then Ctrl+End, and
+# the words.
 KEYS = [
     "-k", "space", "-s", "800", "-k", "BackSpace", "-s", "500",
     "-M", "ctrl", "-k", "End", "-m", "ctrl", "-s", "300",
@@ -61,10 +62,17 @@ def main():
     env.pop("DISPLAY", None)
     letter = work / "Letter.odt"
     subprocess.run([str(CONVERT), str(FIXTURE), str(letter)], check=True)
-    sway = subprocess.Popen(["sway", "-c", str(config)], env=env, stderr=subprocess.DEVNULL)
+    log = work / "sway.log"
+    sway = subprocess.Popen(["sway", "-c", str(config)], env=env, stderr=log.open("w"))
     writer = None
     try:
-        socket = wait_for("Sway to start", lambda: next(runtime.glob("wayland-*[0-9]"), None))
+        socket = next(runtime.glob("wayland-*[0-9]"), None)
+        deadline = time.monotonic() + 20
+        while socket is None and sway.poll() is None and time.monotonic() < deadline:
+            time.sleep(0.1)
+            socket = next(runtime.glob("wayland-*[0-9]"), None)
+        if socket is None:
+            fail(f"Sway did not start:\n{log.read_text()}")
         env.update(WAYLAND_DISPLAY=socket.name, GDK_BACKEND="wayland")
         # No input method: GTK takes its own of Wayland.
         env.pop("GTK_IM_MODULE", None)
@@ -74,8 +82,8 @@ def main():
             "the document in the accessibility tree",
             lambda: find(app, Atspi.Role.TEXT, "Letter.odt"),
         )
-        # Sway gives the keyboard to the window it maps.
-        time.sleep(2)
+        # Sway has no keyboard, and gives the window none, until wtype
+        # brings its own: the first keys of KEYS wait for it.
         subprocess.run(["wtype", *KEYS], env=env, check=True)
         expected = "US Letter, landscape três não é\n"
         deadline = time.monotonic() + 10
@@ -86,9 +94,13 @@ def main():
             text_of(document) == expected,
         )
     finally:
-        if writer is not None:
-            writer.kill()
-        sway.kill()
+        # The next test starts the Writer again on the same buses: this
+        # one must be gone first.
+        for process in (writer, sway):
+            if process is not None:
+                process.terminate()
+                process.wait(timeout=10)
+        shutil.rmtree(work, ignore_errors=True)
 
 
 if __name__ == "__main__":

@@ -511,6 +511,9 @@ struct State {
     /// The cursor at the end of a word being typed, which the spelling
     /// checker leaves unmarked until the cursor leaves it.
     squiggle_skip: Option<Spot>,
+    /// Whether a dead key began a sequence of `TextEditor::compose` that
+    /// has not ended (W065).
+    composing: bool,
     /// The header, footer or note being edited on the page, while the
     /// editor edits a copy of it (EST-12, EST-13).
     story: Option<stories::StoryMode>,
@@ -761,6 +764,7 @@ impl TextEditor {
                 others: Vec::new(),
                 adding: false,
                 squiggle_skip: None,
+                composing: false,
                 file_name: String::new(),
                 story: None,
                 template_pages: None,
@@ -4266,6 +4270,7 @@ impl TextEditor {
 
     /// Sets the selection and shows it.
     fn select(&self, selection: Selection) {
+        let mut moved = false;
         let (rects, caret) = {
             let mut state = self.state.borrow_mut();
             let document = state.editor.document();
@@ -4277,6 +4282,7 @@ impl TextEditor {
                 },
             );
             if state.selection != selection {
+                moved = true;
                 state.pending = None;
                 if !state.adding {
                     state.others.clear();
@@ -4289,6 +4295,10 @@ impl TextEditor {
             }
             (rects, text_nav::caret(&state.layout, selection.focus))
         };
+        // A click or a move ends a sequence of dead keys, as in GtkTextView.
+        if moved && self.state.borrow().composing {
+            self.compose.reset();
+        }
         // The selected cells of a table, in place of the text's.
         let (rects, caret) = match self.cell_rects() {
             Some(cells) => (cells, None),
@@ -4513,6 +4523,7 @@ impl TextEditor {
                     .current_event()
                     .is_some_and(|event| this.compose.filter_keypress(&event))
             {
+                this.state.borrow_mut().composing = true;
                 return glib::Propagation::Stop;
             }
             // Esc takes the cursor from a header, footer or note back to
@@ -4568,7 +4579,7 @@ impl TextEditor {
             let Some(this) = weak.upgrade() else {
                 return glib::Propagation::Proceed;
             };
-            let composing = !this.compose.preedit_string().0.is_empty();
+            let composing = this.state.borrow().composing;
             if composing
                 && sequence
                     .current_event()
@@ -4601,6 +4612,17 @@ impl TextEditor {
     }
 
     fn connect_input_method(&self) {
+        // A sequence ends when it gives its letter, or when it is dropped;
+        // before the letter is typed, which moves the cursor.
+        let weak = self.downgrade();
+        let ended = move || {
+            if let Some(this) = weak.upgrade() {
+                this.state.borrow_mut().composing = false;
+            }
+        };
+        let end = ended.clone();
+        self.compose.connect_commit(move |_, _| end());
+        self.compose.connect_preedit_end(move |_| ended());
         for context in [
             self.im.upcast_ref::<gtk::IMContext>(),
             self.compose.upcast_ref(),
