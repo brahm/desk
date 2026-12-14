@@ -5,7 +5,8 @@ target is the current iWork (15.4, decision D-001); the matrices and the
 cases here were written from iWork '09, whose features Desk keeps
 (D-002), and the parity documents of features only '09 has are made on
 the Lion virtual machine (D-020). The matrices of the current iWork are
-the inventory in [`inventory/`](inventory).
+the inventory in [`docs/inventory`](../docs/inventory/README.md); the script that
+first built it is in [`inventory/`](inventory).
 
 - `matrix.tsv` is the parity matrix of Desk Writer, 342 rows, each with
   the phase that completes it: the 260 rows of the survey

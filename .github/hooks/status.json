@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "hooks": {
+    "sessionStart": [
+      { "type": "command", "timeoutSec": 30, "cwd": ".",
+        "bash": "[ ! -f scripts/status.py ] || python3 scripts/status.py --hook copilot 2>/dev/null || true" }
+    ]
+  }
+}

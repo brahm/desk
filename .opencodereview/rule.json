@@ -1,0 +1,9 @@
+{
+  "rules": [
+    {
+      "path": "**",
+      "rule": "Apply also the checklist of docs/review.md (bug, risk, scale, missing test, speed, lean) and the decisions of docs/decisions.md. A `shortcut:` comment that names its limit is a decision, not a finding, unless the expected load already crosses it.",
+      "merge_system_rule": true
+    }
+  ]
+}

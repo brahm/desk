@@ -2,7 +2,7 @@
 # SPDX-FileCopyrightText: 2026 Desk contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
 
-# Installs everything that ci/check-all.sh needs: the GTK and Libadwaita
+# Installs everything that scripts/check-all.sh needs: the GTK and Libadwaita
 # libraries of GNOME 51, which the Flatpak of Desk runs on, the fonts the
 # tests measure with, the Poppler tools the PDF tests read back with, Jing
 # for validating ODF, the stable Rust toolchain and the minimum supported
@@ -16,7 +16,7 @@
 # libraries in /opt/gnome-51 and installs desk-gnome-51, which runs a
 # command there with the Rust toolchains and the files of this machine:
 #
-#     desk-gnome-51 ci/check-all.sh
+#     desk-gnome-51 scripts/check-all.sh
 
 set -euo pipefail
 

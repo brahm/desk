@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Desk contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
-date	in_scope	done	review	partial	base	missing	backlog_open	forecast
+date	in_scope	done	review	partial	started	missing	backlog_open	forecast
 2026-11-16	494	62	43	58	138	193	10	2027-01-25
 2026-11-17	494	103	13	55	131	192	27	2027-01-19
 2026-11-18	494	110	13	50	131	190	26	2027-01-19
@@ -18,3 +18,4 @@ date	in_scope	done	review	partial	base	missing	backlog_open	forecast
 2026-12-01	494	172	10	22	132	158	34	2027-01-15
 2026-12-02	494	172	10	22	132	158	34	2027-01-16
 2026-12-03	494	174	10	20	132	158	30	2027-01-12
+2026-12-09	494	174	10	20	132	158	31	2027-01-21

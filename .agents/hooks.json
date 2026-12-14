@@ -1,0 +1,12 @@
+{
+  "project-kit": {
+    "SessionStart": [
+      { "type": "command", "timeout": 30,
+        "command": "python3 \"$(git rev-parse --show-toplevel)/scripts/status.py\" --hook antigravity 2>/dev/null || echo {}" }
+    ],
+    "PreToolUse": [
+      { "matcher": "run_command", "hooks": [ { "type": "command", "timeout": 30,
+          "command": "f=\"$(git rev-parse --show-toplevel)/scripts/review.py\"; [ -f \"$f\" ] && python3 \"$f\" gate --format antigravity 2>/dev/null || echo \"{\\\"decision\\\": \\\"allow\\\"}\"" } ] }
+    ]
+  }
+}

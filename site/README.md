@@ -17,7 +17,7 @@ pull request that touches it and publishes it from `main`.
 ## Progress dashboard
 
 `painel/index.html` is not in this directory: `ci/build-site.sh` generates
-it with `ci/dashboard.py` from the inventory, the roadmap and the backlog,
+it with `scripts/dashboard.py` from the inventory, the roadmap and the backlog,
 so the published page is rebuilt whenever one of them changes on `main`.
 It is in Portuguese, and has a script that filters the list of
 features. See [docs/dashboard](../docs/dashboard/README.md).

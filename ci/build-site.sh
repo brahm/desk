@@ -6,7 +6,7 @@
 # (target/site by default): the pages in site/, plus the logo and the app
 # icons copied from data/ and the English mockups of the window copied
 # from docs/interface/proposals/, so that the images have one source, and the
-# progress dashboard that ci/dashboard.py generates in painel/, and the
+# progress dashboard that scripts/dashboard.py generates in painel/, and the
 # manuals in manual/.
 #
 # The Flatpak repository is published on the same site, under paths that
@@ -51,7 +51,7 @@ cp docs/interface/proposals/writer-m-plus.png docs/interface/proposals/tables-m-
 # The progress dashboard, generated from the inventory, the roadmap and
 # the backlog (docs/dashboard/README.md), so that it is current on every
 # publication.
-python3 ci/dashboard.py --out "$out/painel/index.html"
+python3 scripts/dashboard.py --out "$out/painel/index.html"
 
 # The site is plain files: tell GitHub Pages not to run Jekyll on it.
 touch "$out/.nojekyll"

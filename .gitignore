@@ -2,3 +2,12 @@
 __pycache__/
 # The virtual machines of the reference, which hold software of Apple.
 /desk-vm/
+
+# Added by the agent project kit
+/_site/
+/.review/
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+graphify-out/

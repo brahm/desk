@@ -1,0 +1,4 @@
+# SPDX-FileCopyrightText: 2026 Desk contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+id	verdict	severity	class	where	found	source	backlog	status	closed	fingerprint
+S-001	confirmed	low	review gate bypass	scripts/review.py	2026-12-13	security-review of PR 407	B-110	open	-	-

@@ -1,3 +1,4 @@
+<!-- prose: ok: the history written by hand before the prose check of kit 2.0; new entries come from the text of the pull requests, which the check reads -->
 # Project log
 
 The history of Desk from its first day, written to be read on its own: what
@@ -1928,7 +1929,7 @@ paragraph, and objects on a second page.
   código já produzido atrás de bugs e otimizações". W2 is paused, not
   closed: its open rows stay in W2 and wait for the review.
 - The plan, which the owner approved the same morning, is in
-  [review/README.md](review/README.md): about 148,000 lines in 19 crates,
+  [review-rv/README.md](review-rv/README.md): about 148,000 lines in 19 crates,
   read in six batches ordered by risk (the file readers, formulas and
   tables, the document model, text and layout, the interface, a pass
   across the crates), each with a report of findings and a pull request
@@ -1947,7 +1948,7 @@ paragraph, and objects on a second page.
 
 - `/code-review` read `desk-iwork`, `desk-odf` and `desk-filters`, the
   crates that read files Desk did not write, and found twelve problems;
-  the report is [review/batch-1.md](review/batch-1.md). Six could close
+  the report is [review-rv/batch-1.md](review-rv/batch-1.md). Six could close
   the app or take all its memory with a crafted or damaged file: a Pages
   '09 span or group that refers back to itself overflowed the stack;
   character styles whose parents loop made saving fail; the `desk:table`
@@ -1972,7 +1973,7 @@ paragraph, and objects on a second page.
 
 - `/code-review`, `/security-review` and a new fuzz target read
   `desk-formula` and `desk-table`, and found 24 problems; the report is
-  [review/batch-2.md](review/batch-2.md). Three could close the app: a
+  [review-rv/batch-2.md](review-rv/batch-2.md). Three could close the app: a
   formula of thousands of parentheses overflowed the stack of the parser,
   and a running balance of thousands of rows the stack of the evaluator;
   and a formula written back after a row was inserted lost its small
@@ -2017,7 +2018,7 @@ paragraph, and objects on a second page.
 
 - `/code-review`, `/security-review` and new property tests read
   `desk-model`, and found 12 problems; the report is
-  [review/batch-3.md](review/batch-3.md). Six were security findings,
+  [review-rv/batch-3.md](review-rv/batch-3.md). Six were security findings,
   all about a file holding the app or filling its memory: Reduce Media
   on AIFF and MP4 files made to panic or to count billions of samples,
   and documents of thousands of linked text boxes, of a span for each
@@ -2043,7 +2044,7 @@ paragraph, and objects on a second page.
 
 - `/code-review` and `/security-review` read `desk-text`, `desk-layout`,
   `desk-render` and `desk-chart`, and found 16 problems to fix; the
-  report is [review/batch-4.md](review/batch-4.md). Seven came from the
+  report is [review-rv/batch-4.md](review-rv/batch-4.md). Seven came from the
   security review. Most were a document making the app hang or run out
   of memory: very narrow table columns, tiny fonts with long lines or
   tab leaders, huge wrap margins, PNGs that declare a huge size, and
@@ -2071,7 +2072,7 @@ paragraph, and objects on a second page.
 
 - `/code-review` and `/security-review` read `desk-ui`, the app crates,
   `desk-lang` and the Flatpak manifest, and found 21 problems; 17 are
-  fixed and the report is [review/batch-5.md](review/batch-5.md).
+  fixed and the report is [review-rv/batch-5.md](review-rv/batch-5.md).
 - The worst: a click on any link of a document launched it, whatever it
   pointed to. The owner decided how links open (D-030):
   - a link to a bookmark or to another document opens at once;
@@ -2115,7 +2116,7 @@ paragraph, and objects on a second page.
 - Batch 5 merged as #206 after three rounds of review. Then batch 6 read
   the whole workspace, the CI, the fuzz targets and the Flatpak manifest.
   It found eight problems, all fixed. The report is
-  [review/batch-6.md](review/batch-6.md).
+  [review-rv/batch-6.md](review-rv/batch-6.md).
 - Security: the actions of the workflows are pinned by commit, as the
   build that the project signs ran an action from a branch. The Flatpak
   build no longer has network access: its crates are vendored from
@@ -4274,6 +4275,125 @@ paragraph, and objects on a second page.
   is next; the README no longer says that Desk Writer is in the old
   window.
 
+### 9 December: the agent project kit adopted (phase K1)
+
+- *What the owner asked (#406):* everything that had to change for Desk
+  to follow the agent project kit (<https://github.com/brahm/project-kit>),
+  first as a report and then, once he chose "adopt as recommended", the
+  adoption itself. The kit grew out of the practices of this project (the
+  backlog register, HISTORY.md, this log, the decision log, the table of
+  phases and the dashboard generated from the repository), so most of it
+  was already in place under other names and paths; the report listed
+  what conformed, what was missing and the ten points where the two
+  disagreed, each with a recommendation.
+- *How it was installed:* the kit's installer, in its mode for a project
+  under way, added the skills, the hooks of each agent, the Second Brain,
+  the security register, the lessons, the pages of engineering, writing,
+  verification and specs, and the scripts of `scripts/`, without
+  overwriting a file of Desk; what both had was merged by hand.
+  `AGENTS.md` is now one file: the rules of the kit, then a section of
+  the rules of Desk that the kit does not have (the target, the layers of
+  the crates, GNOME first, ODF and its `desk:` extensions, nothing taken
+  from Apple, the validation on the Mac and the Lion virtual machine, the
+  reviews and merges, the published copies) (D-035).
+- *The scripts:* `scripts/check-all.sh` runs the checks of the Rust code
+  and the apps that `ci/check-all.sh` ran, then those of the kit
+  (backlog, dashboard sources, security register, Second Brain, pages,
+  records); the kit's `check-backlog.py` replaces the one of `ci/`, which
+  it extends with deliberate `shortcut:` comments. `ci/` keeps the tooling
+  of the code, the apps and Flatpak. The CI's backlog job moved into the
+  kit's `checks.yml`, with its actions pinned like the others.
+- *The inventory and the dashboard, in the same pull request:* the report
+  had planned them for a second pull request, but the kit's checks read
+  the inventory through its dashboard, so the kit could not pass its own
+  checks without them; both went in together. The inventory moved from
+  `corpus/inventory` to `docs/inventory` with the kit's names for two
+  columns (`item`, `status`) and `Started` for `Engine ready`; the
+  snapshot and the log of changes of the dashboard were renamed the same
+  way, so no change of status is lost. The kit's `scripts/dashboard.py`
+  replaces `ci/dashboard.py` and gives the same numbers on the same
+  sources (174 of 494 items done, 30 backlog rows open, forecast
+  18 January 2027 before the new phases), and adds three views: today,
+  scope and decisions, cost and trust. The website still publishes it at
+  `/painel/`; the kit's own dashboard workflow was left out, since it
+  would have deployed over the website.
+- *Decisions:* the reviews of D-029 stay and are recorded in the kit's
+  ledger, and `main` will be protected so that a change to the workflows
+  or the review skills waits for the owner (D-036); the audits the kit
+  runs on adoption become phase SA (D-037); the way of writing code
+  follows the kit's ponytail section at level full, assumed (D-038).
+  Three statuses of the decision log were rewritten to the form the
+  kit's check reads, without changing what they say.
+- *Moved to SA (B-108):* the `ponytail-audit` and the standard
+  `security-audit` of the whole repository, which the kit runs when it is
+  adopted; about 265,000 lines of Rust, and RV already read the code up
+  to pull request 200.
+- *A lesson for the kit (L-001):* its gate refuses `gh pr create` without
+  a recorded review, but the cloud threads of this project open pull
+  requests with `gh api`, which it did not see. The gate now recognizes
+  those calls too, and the lesson is marked to be proposed to the kit.
+- *Smaller changes:* `docs/review/`, the reports of RV, is now
+  `docs/review-rv/`, so that it is not mistaken for the kit's
+  `docs/review.md`; the roadmap gains K1 (1 day) and SA (3 days), and
+  the estimate goes from 78 to 82 days.
+- *A check that failed on the way:* `cargo deny` failed on three
+  advisories of serde and serde_json published that day, not on the
+  change; the two crates were updated in the same pull request, since it
+  could not be merged otherwise.
+- *Left for the owner:* `scripts/setup-github.sh`, run once in his own
+  terminal, saves the token of his Claude plan for the automatic review
+  of the CI and writes the rules of `main`. Until then the review of the
+  CI is skipped with a notice.
+
+<!-- records: begin, after fb77166 -->
+<!-- Built by scripts/records.py from the commits of main: edit the pull request, not these lines. -->
+
+### 2026-12-14
+
+#### Updated the agent kit to version 2.0.10 (#408)
+
+_Requested by **Brahm** · [project thread](https://claude.ai/code/project/chan_017KF6G5hmnTDJdAwepgTSGL?thread=cmsg_017KF6G5hmnTDJdAwepgTSGLMj5PKn6yNTQPiioxbga4Ak)_
+
+The agent kit goes from 2.0.9 to 2.0.10. This version changes only text: the kit is a starting point, and a newer kit is taken when the maker asks for one. The skills `close-phase` and `update-from-template`, `docs/guided.md` and `docs/kit.md` say so. `scripts/update-kit.py` merged it with no conflict.
+
+The pull request also brings HISTORY.md and the project log up to date with main (`scripts/records.py`), with the entry of #407.
+
+Decisions: none. Left undone: nothing. Reviews: `scripts/review.py classify` asks for no local review (no code, nothing sensitive); the automatic review of the pull request covers it. Checks: `scripts/check-all.sh` passed without the Rust checks, which the CI runs.
+
+### 2026-12-13
+
+#### Updated the agent kit to version 2.0.9 (#407)
+
+_Requested by **Brahm** · [project thread](https://claude.ai/code/project/chan_017KF6G5hmnTDJdAwepgTSGL?thread=cmsg_017KF6G5hmnTDJdAwepgTSGLMj5PKn6yNTQPiioxbga4Ak)_
+
+The agent kit goes from 1.23.3 to 2.0.9, the newest version of brahm/project-kit. The kit's `tools/migrate-1x.py` took it to 2.0.1 and Desk's own changes were taken back. The kit then took those lessons in 2.0.3 and 2.0.4, and `scripts/update-kit.py` of 2.0.8 and 2.0.9, which merges in three ways, brought the rest.
+
+What changed:
+
+- `AGENTS.md` has the 14 rules of kit 2.0. Desk's rules 25 to 33 sit in its project block, with their old numbers, so the decisions that cite them stay right.
+- `docs/kit.toml` keeps the values of the project, on the `guided` profile.
+- The skills of 1.x that 2.0 removed or renamed are gone: `record-decision`, `defer-work` and `capture-lesson` became `scripts/kit.py decide`, `defer` and `lesson`; `humanizer` became `scripts/check-prose.py` and `fix-prose`; `interview-owner` and `report-to-owner` became `interview-maker` and `report-to-maker`.
+- HISTORY.md and the timeline of the project log are now built from the title and description of each pull request (`scripts/records.py`). The dashboard reads its history from git.
+- The checks of the Rust code moved from `scripts/check-all.sh` to `scripts/project-checks.sh`, which the kit never replaces.
+
+What Desk keeps of its own:
+
+- The kit's workflows take the kit's pinned actions; `project.yml` keeps the checkout of `ci.yml`.
+- `scripts/test-review-gate.py` still tests the gate of `gh api` (L-001), which the kit now has.
+- `docs/dashboard/history.tsv`, `changes.tsv` and `snapshot.tsv` stay: git rebuilds the history only from 1 December.
+- The kit's `dashboard.yml` is left out, since `pages.yml` publishes the website. `pages.yml` now checks out the whole history.
+- The tracks and columns of Desk's inventory moved to `docs/inventory/desk.md`.
+
+Decisions: D-039 (assumed): Desk follows kit 2.0 on the guided profile, without `dashboard.yml`. Lessons L-001 and L-002 are now in the template (kit 2.0.3 and 2.0.4).
+
+Reviews: `/code-review` ran on 2.0.1 and again on the step to 2.0.8. What it found in Desk's files is fixed. Of what it found in the kit's scripts, 2.0.9 fixed check-evidence.py; the rest went to B-110. `/security-review` found no finding: the workflows pass the text of the pull request through the environment, and the new scripts run git without a shell.
+
+After the merge, Brahm runs `scripts/setup-github.sh` again, so that the required checks move to a ruleset that nobody bypasses (kit 2.0.9).
+
+Left undone: B-109 (tests of the local review logic) and B-110 (four problems the review found in the kit's own scripts, to send to the template), both in phase SA. Security: S-001, low, a pull request can mark its own files as the kit's (B-110). Not run here: the Rust checks of `scripts/project-checks.sh` (no toolchain in this session; the CI runs them). This change touches paths of `.github/CODEOWNERS`, so it waits for Brahm (D-036).
+
+<!-- records: end -->
+
 ## Decisions, with their reasons and consequences
 
 Ids `D-nnn` and `R-nnn` are those of [decisions.md](decisions.md).
@@ -4688,6 +4808,64 @@ models of those documents open in Desk too.
 formats, each with a reader of its own in Rust and its own fuzzing;
 the estimate of W4 grows by about a day, corrected when the phase ends.
 
+### The project kit (9 December)
+
+**D-035: Desk follows the agent project kit (9 December).**
+*Why:* the kit is the method of this project made reusable, with checks
+that fail when a record falls behind, skills for each moment of the work,
+a Second Brain and a register of security; adopting it keeps Desk and the
+kit in step instead of drifting apart. *Consequences:* one `AGENTS.md`;
+the scripts of the rules in `scripts/`; the inventory in
+`docs/inventory/`; the kit's dashboard at `/painel/`; phase K1.
+
+**D-036: the reviews stay, and `main` is protected (9 December).**
+*Why:* the owner wanted the merges without him that D-029 allows, and
+the kit wants a pull request never able to turn its own review off.
+*Consequences:* every pull request is still reviewed with
+`/code-review` and `/security-review` and merged by Claude when both and
+the CI pass; one that changes the workflows, the review scripts or the
+review and security skills waits for the owner.
+
+**D-037: the audits of adoption are a phase of their own (9 December).**
+*Why:* a standard audit of 265,000 lines inside the pull request that
+installs the kit would make it long and costly, and RV already read the
+code up to pull request 200. *Consequences:* phase SA, of 3 days, before
+X1, starting with the code of W3 to W6 and the file readers (B-108).
+
+D-039, kit 2.0 on the guided profile (12 and 13 December, assumed). The
+owner asked for the newest version of the kit. Version 2.0 separates the
+kit's files from the project's, and Desk's own rules now sit in the
+project block of `AGENTS.md`. *Why guided:* it is the profile a project taken from 1.x
+starts on, and its steps are the moments of the skills that Desk already
+followed; `frontier` is one line of `docs/kit.toml` away. *Consequences:*
+HISTORY.md and the timeline of this log are built from the title and the
+description of each pull request (`scripts/records.py`); the dashboard
+reads its history from git, which rebuilds it only from 1 December, so
+`docs/dashboard/history.tsv`, `changes.tsv` and `snapshot.tsv` stay as
+the record of the days before, until the owner decides; the kit's `dashboard.yml` is not used, because its deployment to
+GitHub Pages would replace the website. The update to 2.0.1 copied
+the kit over what Desk had fitted (L-002); the kit took those lessons in
+2.0.3 and 2.0.4, and the same pull request then went to 2.0.8, whose
+update merges in three ways and keeps what the project fitted.
+
+### The assumed decisions answered (14 December)
+
+The maker answered the four decisions the dashboard showed as assumed by
+the agent. D-005 (features tied to Apple platforms are not applicable to
+GNOME unless GNOME has an equivalent), D-006 (the target is iWork 15.4,
+and a new release is a review of the inventory) and D-039 (kit 2.0 on the
+guided profile) are confirmed and lose the mark "assumed".
+
+**D-040: the code is written at the ponytail level lite (14 December),
+replacing D-038.** *Why:* the maker chose the lowest level the kit
+offers. The kit has three: lite, full and ultra; D-038 had assumed full,
+the kit's default. *What changed:* the ponytail section, which kit 2.0
+moved from `AGENTS.md` to `docs/guided.md`, now says lite: the agent
+builds every part that was asked and names a smaller option in its report
+instead of skipping a part on its own. *Consequences:* the maker, not the
+agent, chooses when a request gets its smaller version. The update of the
+kit merges in three ways, so the next version of the kit keeps the level.
+
 ## What changed direction, and what it cost
 
 | Date | Change | What was redone or set aside |
@@ -4702,6 +4880,7 @@ the estimate of W4 grows by about a day, corrected when the phase ends.
 | 16 Nov | One reference for checking (iWork 15.4) to two (D-020) | Nothing redone: the cases of features only iWork '09 has stay on the Lion virtual machine |
 | 16 Nov | Portuguese to English for everything in the repository | Matrices, `docs/interface`, mockup scripts |
 | 24 Nov | Development paused after pull request 200 for a review of all the code (RV) | W2 waits; 8 days added to the plan |
+| 14 Dec | Ponytail level full to lite (D-040) | Nothing redone: the level applies to the code written from now on |
 
 What did not change in seventeen days: Rust, GTK and Libadwaita; ODF with
 extensions as the native format; the shared engine under three apps; the
@@ -4730,7 +4909,9 @@ the owner started W3, Writer structure and templates, the same day.
 W3 ended on 27 November, and W4, Writer objects and charts of 15,
 started the same day. W4 ended on 28 November, and W5, Writer files,
 started the same day. W5 ended on 30 November, and W6, the last phase
-of Writer, started the same day; it ended on 3 December. The three
+of Writer, started the same day; it ended on 3 December. On 9 December
+the project adopted the agent project kit (K1, D-035); a security audit
+of its own (SA) comes before X1. The three
 apps can advance side by side: six phases of Writer, five of Tables, five
 of Slides, and a last phase across the apps before version 1.0.
 
@@ -4760,11 +4941,11 @@ Open questions that this log should close when they are answered:
 This log is one of the documents updated throughout the project, with the
 inventory, the backlog register and the dashboard.
 
-1. At the end of each set of tasks, add an entry to the timeline: the
-   date, what was delivered with its pull requests, and what was left
-   undone and where it went. Add the same changes, one short line each,
-   to [HISTORY.md](../HISTORY.md), the summary for visitors of the
-   repository.
+1. Since kit 2.0 (D-039), each set of tasks reaches the timeline and
+   [HISTORY.md](../HISTORY.md) through its pull request: the title becomes
+   the line of HISTORY.md and the description the entry of the timeline,
+   written by `scripts/records.py` between the `records` markers. Write
+   them with what was delivered and what was left undone and where it went.
 2. When the owner takes a decision, or one is replaced, add it to
    [decisions.md](decisions.md) first, then here with its reason, in his
    words where they exist, and its consequences. Never rewrite an old

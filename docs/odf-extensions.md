@@ -1252,7 +1252,7 @@ the link and cannot follow it.
 
 ## Extensions the new target needs
 
-A first pass over [the inventory](../corpus/inventory/README.md): the
+A first pass over [the inventory](inventory/README.md): the
 features of the target that ODF 1.3 has no standard place for. Each one is
 specified here, by the rules above, in the phase that implements it.
 
