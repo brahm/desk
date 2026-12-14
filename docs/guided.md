@@ -63,7 +63,7 @@ before one except a prototype.
 | Before prose you wrote is committed or sent, or `check-prose.py` fails | `fix-prose` |
 | The maker corrects you, or a mistake repeats | `scripts/kit.py lesson` |
 | You learn something the next session will need | `update-brain` |
-| The template has a newer version | `update-from-template` |
+| The maker asks for a newer kit, or a lesson is `proposed` | `update-from-template` |
 
 ## How the code is written
 

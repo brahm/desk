@@ -8,6 +8,12 @@ details are in the [project log](docs/project-log.md), the
 is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 <!-- records: begin, after fb77166 -->
+<!-- Built by scripts/records.py from the commits of main: edit the pull request, not these lines. -->
+
+## Changes since the last release
+
+* Updated the agent kit to version 2.0.9 (#407)
+
 <!-- records: end -->
 
 ## Changes since 0.8.0, before kit 2.0 (unreleased)

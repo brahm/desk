@@ -8,7 +8,7 @@ project, and how the project and the template stay in step.
 | | |
 | --- | --- |
 | Template | <https://github.com/brahm/project-kit>, folder `project-template` |
-| Kit version | 2.0.9 |
+| Kit version | 2.0.10 |
 
 ## How the pieces fit
 
@@ -473,7 +473,12 @@ in its folder. `LICENSES/` holds the texts of those licences and
 The template improves as its projects learn. The `update-from-template`
 skill brings its newer rules, skills and scripts into this project with
 `scripts/update-kit.py`, without losing what was fitted here, and takes the lessons of this
-project marked `proposed` in [lessons.md](lessons.md) the other way. It
-runs when the maker says the template changed and when a phase closes.
+project marked `proposed` in [lessons.md](lessons.md) the other way.
+Taking a newer version is optional. The kit was the project's starting
+point, and the project grows from here as the maker shapes it: it needs
+no newer kit to keep working, and a review or an audit finds bugs and
+security problems in the kit's files as in the rest. The update runs
+when the maker asks for it; when a phase closes, the agent names a newer
+version in one line and takes the lessons.
 The copy brings the template's `docs/kit.md`, and with it its kit
 version.
