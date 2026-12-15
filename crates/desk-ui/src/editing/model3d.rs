@@ -259,32 +259,35 @@ impl TextEditor {
     /// Starts turning the selected 3D model when a press at a point of a
     /// page lands on its handle.
     pub(super) fn press_model_handle(&self, page: usize, x: f32, y: f32) -> bool {
-        let reach = (HANDLE_RADIUS / self.view.scale()) as f32;
-        let turn = {
-            let state = self.state.borrow();
-            let [id] = state.objects[..] else {
-                return false;
-            };
-            let Some((on, placed)) = find(&state.layout, id) else {
-                return false;
-            };
-            let (Some(model), Some((hx, hy))) = (placed.object.model(), model_handle(placed))
-            else {
-                return false;
-            };
-            if on != page || placed.object.locked || (hx - x).hypot(hy - y) > reach {
-                return false;
-            }
-            ModelTurn {
-                id,
-                page,
-                start: (x, y),
-                model: model.clone(),
-                turned: model.clone(),
-            }
+        let Some(turn) = self.model_turn_at(page, x, y) else {
+            return false;
         };
         self.state.borrow_mut().model_turn = Some(turn);
         true
+    }
+
+    /// The turn that a press at a point of a page starts, when it lands on
+    /// the handle of the selected 3D model.
+    pub(super) fn model_turn_at(&self, page: usize, x: f32, y: f32) -> Option<ModelTurn> {
+        let reach = (HANDLE_RADIUS / self.view.scale()) as f32;
+        let state = self.state.borrow();
+        let [id] = state.objects[..] else {
+            return None;
+        };
+        let (on, placed) = find(&state.layout, id)?;
+        let (Some(model), Some((hx, hy))) = (placed.object.model(), model_handle(placed)) else {
+            return None;
+        };
+        if on != page || placed.object.locked || (hx - x).hypot(hy - y) > reach {
+            return None;
+        }
+        Some(ModelTurn {
+            id,
+            page,
+            start: (x, y),
+            model: model.clone(),
+            turned: model.clone(),
+        })
     }
 
     /// Turns the model of the handle being dragged, to a point of the

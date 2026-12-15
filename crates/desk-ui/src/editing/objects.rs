@@ -2160,21 +2160,34 @@ impl TextEditor {
     }
 
     /// The pointer for a point of the area, by what a press there does,
-    /// as `press_object` decides it: the resize pointer over a handle of a
-    /// selected object, the move pointer over a selected object, the
-    /// cell pointer over the cells of a selected table, the arrow over an
-    /// object a press selects, and the text pointer over text; `None`
+    /// as `press_object` decides it: the arrow over the arrows of a
+    /// gallery and the controls of a chart, which are buttons; the grab
+    /// pointer over the handle that turns a 3D object; the resize pointer
+    /// over a handle of a selected object; the cell pointer over the
+    /// cells of a table selected alone; the move pointer over an object a
+    /// press selects and drags; the text pointer over a text placeholder
+    /// and the text being edited; and the arrow over an object a press
+    /// only selects, locked or, in Screen View, not in the text. `None`
     /// off the objects, where the text and its links decide.
     pub(super) fn object_pointer(&self, x: f64, y: f64) -> Option<&'static str> {
         let (page, px, py) = self.view.page_at(x, y)?;
         let (px, py) = (px as f32, py as f32);
+        if self.gallery_arrow_at(page, px, py).is_some() {
+            return Some("default");
+        }
+        if self.model_turn_at(page, px, py).is_some() {
+            return Some("grab");
+        }
         let reach = (REACH / self.view.scale()) as f32;
+        let screen = self.screen_view();
         let state = self.state.borrow();
+        let in_text = |placed: &PlacedObject| placed.object.anchor == Anchor::InText;
         if state.story.is_none() {
             for &id in &state.objects {
                 if let Some((p, placed)) = find(&state.layout, id)
                     && p == page
                     && !placed.object.locked
+                    && (!screen || in_text(placed))
                     && let Some((handle, _)) = handles(placed)
                         .into_iter()
                         .find(|(_, (hx, hy))| (hx - px).abs() <= reach && (hy - py).abs() <= reach)
@@ -2189,15 +2202,44 @@ impl TextEditor {
             return Some("text");
         }
         let (_, placed) = find(&state.layout, id)?;
-        if !state.objects.contains(&id) || placed.object.locked {
-            return Some("default");
+        let alone = state.objects == [id];
+        if !placed.object.locked {
+            let (cx, cy) = (px - placed.x, py - placed.y);
+            if let Some(controls) = placed.chart.as_ref().and_then(|c| c.drawing.controls)
+                && (controls.press(cx, cy).is_some() || controls.on_slider(cx, cy))
+            {
+                return Some("default");
+            }
+            if alone
+                && placed
+                    .table
+                    .as_ref()
+                    .and_then(|t| t.cell_at(cx, cy))
+                    .is_some()
+            {
+                return Some("cell");
+            }
         }
-        let on_cell = placed
-            .table
-            .as_ref()
-            .and_then(|t| t.cell_at(px - placed.x, py - placed.y))
-            .is_some();
-        Some(if on_cell { "cell" } else { "move" })
+        let linked = head != id || placed.object.text_box().is_some_and(|t| t.next.is_some());
+        let selected = state.objects.contains(&id);
+        if !screen && !linked && takes_placeholder_click(&placed.object, selected) {
+            return Some("text");
+        }
+        // A press keeps a selection that holds the object, or selects the
+        // object alone, and drags what of it is not locked; in Screen
+        // View, only when all of it is in the text.
+        let moved = !placed.object.locked
+            && (!screen
+                || if selected {
+                    state
+                        .objects
+                        .iter()
+                        .filter_map(|&s| find(&state.layout, s))
+                        .all(|(_, p)| in_text(p))
+                } else {
+                    in_text(placed)
+                });
+        Some(if moved { "move" } else { "default" })
     }
 
     /// Answers a press on the pages: on a handle of a selected object, it
@@ -2851,10 +2893,10 @@ mod tests {
             assert_eq!(pointer(corner), "se-resize");
             let middle = placed.center();
             assert_eq!(pointer(middle), "move");
-            // Not selected, a press selects it.
+            // Not selected, a press selects it and drags it at once.
             editor.select_objects(Vec::new());
-            assert_eq!(pointer(corner), "default");
-            assert_eq!(pointer(middle), "default");
+            assert_eq!(pointer(corner), "move");
+            assert_eq!(pointer(middle), "move");
             // Locked, it is selected but not moved nor resized.
             editor.select_objects(vec![id]);
             editor.lock_objects(true);

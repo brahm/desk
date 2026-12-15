@@ -4924,25 +4924,45 @@ impl TextEditor {
     /// text (OBJ-33). Drawing, the pen and Instant Alpha keep their cross,
     /// and a drag keeps the pointer it started with.
     fn follow_pointer(&self) {
+        // Where the pointer last was, to show again what a press does
+        // when the selection changes under it.
+        let at = Rc::new(std::cell::Cell::new(None));
         let motion = gtk::EventControllerMotion::new();
         let weak = self.downgrade();
+        let last = at.clone();
         motion.connect_motion(move |controller, x, y| {
             let Some(this) = weak.upgrade() else { return };
+            last.set(Some((x, y)));
             let held = controller.current_event_state().intersects(
                 gdk::ModifierType::BUTTON1_MASK
                     | gdk::ModifierType::BUTTON2_MASK
                     | gdk::ModifierType::BUTTON3_MASK,
             );
-            if held || this.drawing_on() || this.pen_on() || this.instant_alpha_on() {
-                return;
-            }
-            let name = this.pointer_at(x, y);
-            let area = this.view.area();
-            if area.cursor().and_then(|c| c.name()).as_deref() != Some(name) {
-                area.set_cursor_from_name(Some(name));
+            if !held {
+                this.show_pointer(x, y);
             }
         });
+        let last = at.clone();
+        motion.connect_leave(move |_| last.set(None));
         self.attach(motion);
+        let weak = self.downgrade();
+        self.connect_selection_changed(move || {
+            if let (Some(this), Some((x, y))) = (weak.upgrade(), at.get()) {
+                this.show_pointer(x, y);
+            }
+        });
+    }
+
+    /// Sets the pointer for a point of the area: see `follow_pointer`.
+    fn show_pointer(&self, x: f64, y: f64) {
+        if self.drawing_on() || self.pen_on() || self.instant_alpha_on() {
+            return;
+        }
+        let name = self.pointer_at(x, y);
+        let area = self.view.area();
+        if area.cursor().and_then(|c| c.name()).as_deref() != Some(name) {
+            area.set_cursor_from_name(Some(name));
+        }
     }
 
     /// The name of the pointer for a point of the area: see
@@ -4951,11 +4971,11 @@ impl TextEditor {
         if let Some(name) = self.object_pointer(x, y) {
             return name;
         }
+        // As `follow_link` finds the link a click follows.
         let on_link = self.spot_at(x, y).is_some_and(|spot| {
             let state = self.state.borrow();
             let document = state.editor.document();
-            !document.text_settings().links_inactive
-                && link_at(document, spot).is_some_and(|(_, range)| range.contains(&spot.offset))
+            !document.text_settings().links_inactive && link_at(document, spot).is_some()
         });
         if on_link { "pointer" } else { "text" }
     }

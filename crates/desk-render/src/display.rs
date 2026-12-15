@@ -1415,7 +1415,8 @@ fn object_body_item(placed: &PlacedObject) -> Item {
         let (dx, dy) = shadow.offset_xy();
         let mut color = shadow.color;
         color.a = (u16::from(color.a) * u16::from(shadow.opacity.min(100)) / 100) as u8;
-        let caster = shadow_caster(shadow.kind, &object, transform, (x, y, w, h));
+        let upside_down = sy < 0.0;
+        let caster = shadow_caster(shadow.kind, &object, transform, (x, y, w, h), upside_down);
         items.push(Item::CastShadow {
             items: vec![caster],
             offset: (dx as f32, dy as f32),
@@ -1458,6 +1459,7 @@ fn shadow_caster(
     object: &Item,
     transform: [f32; 6],
     (x, y, w, h): (f32, f32, f32, f32),
+    upside_down: bool,
 ) -> Item {
     match kind.clamped() {
         ShadowKind::Drop => object.clone(),
@@ -1482,10 +1484,18 @@ fn shadow_caster(
             // less towards the sides and towards the top, so that the
             // shadow keeps the outline of the object (a star casts a
             // star) with its foot bent.
-            let bend = curvature as f32 / 100.0 * h / 2.0;
+            // Flipped upside down, the foot on the page is the top of
+            // the object, and down on the page is up in the object.
+            let mut bend = curvature as f32 / 100.0 * h / 2.0;
+            if upside_down {
+                bend = -bend;
+            }
             let warp = |px: f32, py: f32| {
                 let t = ((px - x) / w).clamp(0.0, 1.0);
-                let s = ((py - y) / h).clamp(0.0, 1.0);
+                let mut s = ((py - y) / h).clamp(0.0, 1.0);
+                if upside_down {
+                    s = 1.0 - s;
+                }
                 if t.is_finite() && s.is_finite() {
                     (px, py + bend * 4.0 * t * (1.0 - t) * s)
                 } else {
@@ -1539,7 +1549,7 @@ fn bent_items(items: &[Item], m: [f32; 6], warp: &impl Fn(f32, f32) -> (f32, f32
                 color,
                 dashes,
             } => Item::Stroke {
-                points: points.iter().map(|&(px, py)| at(px, py)).collect(),
+                points: bent_points(points, *closed, &at),
                 closed: *closed,
                 width: *width,
                 color: *color,
@@ -1550,8 +1560,12 @@ fn bent_items(items: &[Item], m: [f32; 6], warp: &impl Fn(f32, f32) -> (f32, f32
                 y,
                 width,
                 height,
-                ..
-            } => solid(rect((*x, *y, *width, *height))),
+                color,
+            } => Item::Path {
+                path: rect((*x, *y, *width, *height)),
+                fill: Some(Paint::Color(*color)),
+                stroke: None,
+            },
             Item::Image {
                 x,
                 y,
@@ -1584,6 +1598,36 @@ fn bent_items(items: &[Item], m: [f32; 6], warp: &impl Fn(f32, f32) -> (f32, f32
             },
         })
         .collect()
+}
+
+/// The points of a stroke bent by `at`, each segment cut into pieces
+/// first, as `bent_path` cuts lines; the last point of a closed one goes
+/// back to the first.
+fn bent_points(
+    points: &[(f32, f32)],
+    closed: bool,
+    at: &impl Fn(f32, f32) -> (f32, f32),
+) -> Vec<(f32, f32)> {
+    let Some(&first) = points.first() else {
+        return Vec::new();
+    };
+    let mut out = vec![at(first.0, first.1)];
+    let back = closed.then_some(first);
+    for pair in points.windows(2).map(|p| (p[0], p[1])).chain(
+        back.zip(points.last().copied())
+            .map(|(first, last)| (last, first)),
+    ) {
+        let ((ax, ay), (bx, by)) = pair;
+        for i in 1..=BEND_PIECES {
+            let t = i as f32 / BEND_PIECES as f32;
+            out.push(at(ax + (bx - ax) * t, ay + (by - ay) * t));
+        }
+    }
+    if closed {
+        // The stroke closes itself: the copy of the first point goes.
+        out.pop();
+    }
+    out
 }
 
 /// The affine transform that applies `inner` and then `outer`.
@@ -2556,6 +2600,7 @@ mod tests {
             &object,
             IDENTITY,
             frame,
+            false,
         );
         let Item::Group { transform, .. } = caster else {
             panic!("{caster:?}")
@@ -2569,13 +2614,14 @@ mod tests {
             &object,
             IDENTITY,
             frame,
+            false,
         ) else {
             unreachable!()
         };
         assert!(transform[3] > 0.0, "{transform:?}");
         // The drop shadow is cast by the object itself.
         assert_eq!(
-            shadow_caster(ShadowKind::Drop, &object, IDENTITY, frame),
+            shadow_caster(ShadowKind::Drop, &object, IDENTITY, frame, false),
             object
         );
     }
@@ -2617,6 +2663,7 @@ mod tests {
             &shape_object(&Shape::Rectangle, frame),
             IDENTITY,
             frame,
+            false,
         );
         let mut points = Vec::new();
         path_points(&caster, IDENTITY, &mut points);
@@ -2644,6 +2691,7 @@ mod tests {
             &shape_object(&Shape::Ellipse, frame),
             IDENTITY,
             frame,
+            false,
         );
         let mut points = Vec::new();
         path_points(&caster, IDENTITY, &mut points);
@@ -2659,5 +2707,37 @@ mod tests {
         // The middle of its foot falls by a quarter of the height.
         let lowest = points.iter().map(|p| p.1).fold(f32::NEG_INFINITY, f32::max);
         assert!((lowest - 95.0).abs() < 0.5, "{lowest}");
+    }
+
+    #[test]
+    fn a_curved_shadow_bends_the_foot_of_an_object_flipped_upside_down() {
+        // Flipped, the top of the frame is the foot on the page: it bends
+        // up in the frame, which is down on the page.
+        let frame = (10.0, 20.0, 40.0, 60.0);
+        let caster = shadow_caster(
+            ShadowKind::Curved { curvature: 50 },
+            &shape_object(&Shape::Rectangle, frame),
+            IDENTITY,
+            frame,
+            true,
+        );
+        let mut points = Vec::new();
+        path_points(&caster, IDENTITY, &mut points);
+        let highest = points.iter().map(|p| p.1).fold(f32::INFINITY, f32::min);
+        let lowest = points.iter().map(|p| p.1).fold(f32::NEG_INFINITY, f32::max);
+        assert!((highest - 5.0).abs() < 1e-3, "{highest}");
+        assert!((lowest - 80.0).abs() < 1e-3, "{lowest}");
+    }
+
+    #[test]
+    fn a_curved_shadow_bends_the_strokes_along_the_foot() {
+        let bend = |x: f32, y: f32| (x, y + 10.0 * (x / 40.0) * (1.0 - x / 40.0));
+        let points = bent_points(&[(0.0, 0.0), (40.0, 0.0)], false, &bend);
+        assert_eq!(points.len(), BEND_PIECES + 1);
+        let middle = points[BEND_PIECES / 2];
+        assert!((middle.0 - 20.0).abs() < 1e-4 && (middle.1 - 2.5).abs() < 1e-4);
+        // Closed, it comes back to the first point without repeating it.
+        let closed = bent_points(&[(0.0, 0.0), (40.0, 0.0), (20.0, 20.0)], true, &bend);
+        assert_eq!(closed.len(), 3 * BEND_PIECES);
     }
 }
