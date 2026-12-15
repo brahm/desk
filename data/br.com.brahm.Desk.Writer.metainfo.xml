@@ -810,6 +810,15 @@
     <mediatype>application/vnd.apple.pages</mediatype>
   </provides>
   <releases>
+    <release version="0.8.0~beta7" date="2026-12-15" type="development">
+      <description>
+        <p>Fixes of the seventh beta:</p>
+        <ul>
+          <li>Add Page is in the header bar, before Insert, as in the toolbar of Pages: it adds a blank page, and in a page layout document it offers the page templates</li>
+          <li>The menus of paragraph and character styles of the Format pane have the + of a new style from the selection at the top, and Update shows beside the paragraph style when the text differs from it</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.8.0~beta6" date="2026-12-15" type="development">
       <description>
         <p>A change of the sixth beta:</p>

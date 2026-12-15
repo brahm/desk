@@ -224,6 +224,9 @@ pub struct DocumentWindow {
     lock_banner: adw::Banner,
     /// The bar of Edit Page Templates, with Done (B-078).
     templates_banner: adw::Banner,
+    /// Add Page of the header bar of Desk Writer: a button, or a menu in a
+    /// page layout document (GNM-12).
+    add_page: Option<gtk::Stack>,
 }
 
 /// Reads a document, with a password when one is given (W026).
@@ -473,6 +476,7 @@ impl DocumentWindow {
             header,
             title,
             document_buttons,
+            add_page,
             insert_button,
             objects: object_buttons,
             media_button,
@@ -625,7 +629,10 @@ impl DocumentWindow {
         let nav = if let Some(slides) = &slides {
             // The navigator, the outline and the master slides of Keynote
             // (KINT-07, KINT-08, KGNM-13).
-            let nav = NavSidebar::new(&tr("Add Slide"), slides::add_slide_menu().upcast_ref());
+            let nav = NavSidebar::new(Some((
+                &tr("Add Slide"),
+                slides::add_slide_menu().upcast_ref(),
+            )));
             nav.add_page(
                 "pages",
                 &tr("Navigator"),
@@ -646,7 +653,9 @@ impl DocumentWindow {
             );
             nav
         } else {
-            let nav = NavSidebar::new(&tr("Add Page"), add_page_menu().upcast_ref());
+            // Add Page is in the header bar, as in the toolbar of Pages
+            // 15.4 (GNM-12).
+            let nav = NavSidebar::new(None);
             nav.add_page(
                 "pages",
                 &tr("Pages"),
@@ -867,6 +876,7 @@ impl DocumentWindow {
             gallery,
             lock_banner,
             templates_banner,
+            add_page,
             slides,
         });
         this.add_actions();
@@ -1920,6 +1930,15 @@ impl DocumentWindow {
         let has_templates = editor
             .as_ref()
             .is_some_and(|e| !e.page_template_names().is_empty());
+        // Screen View has no pages to add (PXV-01).
+        if let Some(add_page) = &self.add_page {
+            add_page.set_visible_child_name(if layout { "layout" } else { "words" });
+            let mut button = add_page.first_child();
+            while let Some(widget) = button {
+                widget.set_sensitive(!screen);
+                button = widget.next_sibling();
+            }
+        }
         self.enable("page-templates", has_document && layout && !visiting);
         self.enable("reapply-page-template", has_document && layout && !visiting);
         self.enable(
@@ -5013,6 +5032,11 @@ impl DocumentWindow {
         let page = self.side.visible_child_name();
         let on = shown && page.as_deref() == Some("inspector");
         formatting::set_state(&self.actions, "inspector", on.to_variant());
+        // Update of the paragraph style is worked out only while the
+        // Inspector shows.
+        if on {
+            self.show_format();
+        }
     }
 
     /// Comment, on the selection or the word at the cursor, which the
@@ -6195,33 +6219,6 @@ fn comments_page() -> adw::StatusPage {
         .description(tr("The comments of the document show here."))
         .css_classes(["compact"])
         .build()
-}
-
-/// The menu of the Add button of the navigation sidebar (GNM-12): a blank
-/// page, which in a page layout document is a page of its own, and a
-/// section break, then the page templates of a page layout document
-/// (W095).
-fn add_page_menu() -> gio::Menu {
-    let menu = gio::Menu::new();
-    menu.append(Some(&tr("_Blank Page")), Some("win.insert-page-break"));
-    menu.append(
-        Some(&tr("_Section Break")),
-        Some("win.insert-section-break"),
-    );
-    menu.append(Some(&tr("_Captured Pages…")), Some("win.captured-pages"));
-    // The page templates of a page layout document (W095).
-    let templates = gio::Menu::new();
-    templates.append(Some(&tr("Page _Templates…")), Some("win.page-templates"));
-    templates.append(
-        Some(&tr("_Reapply Page Template")),
-        Some("win.reapply-page-template"),
-    );
-    templates.append(
-        Some(&tr("_Edit Page Templates")),
-        Some("win.edit-page-templates"),
-    );
-    menu.append_section(None, &templates);
-    menu
 }
 
 /// The Format menu that Search Commands finds and the context menu

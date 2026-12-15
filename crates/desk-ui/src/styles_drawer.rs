@@ -457,12 +457,7 @@ impl StylesDrawer {
     fn add_actions(self: &Rc<Self>) {
         type StyleAction = fn(&Rc<StylesDrawer>, &TextEditor, StyleId);
         let on_style: [(&str, StyleAction); 7] = [
-            ("redefine", |this, editor, id| {
-                let result = editor.style_edit(&tr("Redefine Style"), |edit, from, to| {
-                    edit.redefine_style(id, from, to)
-                });
-                this.report(&tr("Cannot Redefine the Style"), result);
-            }),
+            ("redefine", |this, editor, id| this.redefine(editor, id)),
             ("revert", |this, editor, id| {
                 let result = editor.style_edit(&tr("Revert to Defined Style"), |edit, from, to| {
                     let list = edit
@@ -573,6 +568,16 @@ impl StylesDrawer {
             dialog.add_response("close", &tr("_Close"));
             self.present(&dialog);
         }
+    }
+
+    /// Redefines a style from the formatting at the selection: Redefine
+    /// Style from Selection of its menu, and Update of the Format pane
+    /// (STY-06).
+    pub fn redefine(&self, editor: &TextEditor, id: StyleId) {
+        let result = editor.style_edit(&tr("Redefine Style"), |edit, from, to| {
+            edit.redefine_style(id, from, to)
+        });
+        self.report(&tr("Cannot Redefine the Style"), result);
     }
 
     /// Asks for the name of a new style made from the selection, and

@@ -226,7 +226,7 @@ fn menus() -> Vec<(String, gio::MenuModel)> {
     add("Shapes", header::shape_menu());
     add("Change Markup", header::markup_menu());
     add("Chart", tables::chart_menu());
-    add("Add Page", add_page_menu());
+    add("Add Page", header::add_page_menu());
     add("Format", format_menu());
     add("Edit", edit_menu());
     add("count", crate::document_controls::count_menu());

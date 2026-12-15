@@ -12,7 +12,7 @@
 use std::rc::Rc;
 
 use adw::prelude::*;
-use desk_model::{Anchor, LineSpacing, ObjectShadow, ParaAttrs, Wrap};
+use desk_model::{Anchor, LineSpacing, ObjectShadow, ParaAttrs, StyleFamily, Wrap};
 use gtk::{gio, glib};
 
 use super::DocumentWindow;
@@ -21,8 +21,12 @@ use crate::formatting;
 use crate::tr;
 
 /// The formatting actions, which need a document.
-pub(super) const FORMAT_BAR_ACTIONS: [&str; 17] = [
+pub(super) const FORMAT_BAR_ACTIONS: [&str; 21] = [
+    "paragraph-style",
+    "new-paragraph-style",
+    "update-paragraph-style",
     "character-style",
+    "new-character-style",
     "line-spacing",
     "list-style",
     "show-inspector",
@@ -108,6 +112,49 @@ impl DocumentWindow {
             this.actions.add_action(&action);
         }
 
+        stateful(
+            self,
+            "paragraph-style",
+            (-1i32).to_variant(),
+            |this, editor, value| {
+                if let Some(style) = value
+                    .get::<i32>()
+                    .and_then(|i| this.inspector.text().paragraph_style(i))
+                {
+                    editor.set_paragraph_style(style);
+                    editor.focus();
+                }
+            },
+        );
+        // The + of the menus of paragraph and character styles of the
+        // Format pane, as in Pages 15.4 (STY-03), and Update beside the
+        // paragraph style (STY-06).
+        for (name, family) in [
+            ("new-paragraph-style", StyleFamily::Paragraph),
+            ("new-character-style", StyleFamily::Character),
+        ] {
+            let action = gio::SimpleAction::new(name, None);
+            let weak = Rc::downgrade(self);
+            action.connect_activate(move |_, _| {
+                if let Some(this) = weak.upgrade()
+                    && let Some(editor) = this.editor()
+                {
+                    this.drawer.new_style(&editor, family);
+                }
+            });
+            self.actions.add_action(&action);
+        }
+        let update = gio::SimpleAction::new("update-paragraph-style", None);
+        let weak = Rc::downgrade(self);
+        update.connect_activate(move |_, _| {
+            if let Some(this) = weak.upgrade()
+                && let Some(editor) = this.editor()
+                && let Some(style) = editor.format().style
+            {
+                this.drawer.redefine(&editor, style);
+            }
+        });
+        self.actions.add_action(&update);
         stateful(
             self,
             "character-style",
@@ -279,13 +326,24 @@ impl DocumentWindow {
     /// formatting actions in step with the selection.
     pub(super) fn show_format_states(&self, editor: &TextEditor, format: &Format) {
         let character = editor.character_style();
-        self.inspector.text().show(format, character);
+        // The overrides take a look at every paragraph of the selection:
+        // only Update of the Inspector in sight needs them.
+        let overridden =
+            format.style.is_some() && self.split.shows_sidebar() && editor.overrides().paragraph;
+        self.inspector.text().show(format, character, overridden);
         let info: Option<ObjectInfo> = editor
             .has_selected_objects()
             .then(|| editor.object_info())
             .flatten();
         let set =
             |name: &str, value: glib::Variant| formatting::set_state(&self.actions, name, value);
+        set(
+            "paragraph-style",
+            self.inspector
+                .text()
+                .paragraph_index(format.style)
+                .to_variant(),
+        );
         set(
             "character-style",
             self.inspector
