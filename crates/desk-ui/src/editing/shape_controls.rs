@@ -1,0 +1,529 @@
+// SPDX-FileCopyrightText: 2026 Desk contributors
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+//! The green controls of a selected shape (OBJ-11), as Pages 15.4 shows
+//! them: the corners of a rounded rectangle and a balloon, the head and
+//! tail of an arrow, the inner corners and the number of points of a star,
+//! the number of sides of a polygon, and the tail of a balloon. While a
+//! control is dragged the shape changes on the page; the change is one
+//! action, made when the drag ends, as the handle of a 3D object turns it.
+
+use desk_layout::PlacedObject;
+use desk_model::{Length, NodeId, ObjectKind, POLYGON_SCALE, Shape};
+use std::f32::consts::{FRAC_PI_2, PI, TAU};
+
+use super::TextEditor;
+use super::objects::find;
+
+/// The radius of a control, in pixels.
+pub(crate) const CONTROL_RADIUS: f64 = 4.0;
+
+/// How far from the middle the controls of the number of points and of
+/// sides go around, in parts of the half width and half height, as in
+/// Pages.
+const AROUND: f32 = 0.7;
+
+/// The most points of a star and sides of a polygon that the controls
+/// give, as in Pages; the Shape group of the Inspector goes further.
+const MOST_POINTS: u8 = 20;
+const MOST_SIDES: u8 = 11;
+
+/// What a control changes.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(super) enum Control {
+    /// The radius of the corners, along the top edge.
+    Radius,
+    /// The length of the head of an arrow, across, and the thickness of
+    /// its tail, up and down.
+    Arrow,
+    /// How far the inner corners of a star are from the middle.
+    Inner,
+    /// How many points a star has, by its angle around the middle.
+    Points,
+    /// How many sides a polygon has, by its angle around the middle.
+    Sides,
+    /// Where the point of the tail of a balloon is, along the bottom.
+    Tip,
+}
+
+/// A fraction as parts of [`POLYGON_SCALE`].
+fn parts(fraction: f32) -> u16 {
+    (fraction.clamp(0.0, 1.0) * POLYGON_SCALE as f32).round() as u16
+}
+
+/// A part of [`POLYGON_SCALE`] as a fraction.
+fn fraction(part: u16) -> f32 {
+    f32::from(part) / POLYGON_SCALE as f32
+}
+
+/// The angle of a control of a count around the middle: clockwise from
+/// the top, a step for each point or side past three.
+fn count_angle(count: u8, step: f32) -> f32 {
+    f32::from(count.max(3) - 3) * step
+}
+
+/// The point at an angle clockwise from the top, `AROUND` of the way out.
+fn around(angle: f32, w: f32, h: f32) -> (f32, f32) {
+    (
+        w / 2.0 * (1.0 + AROUND * angle.sin()),
+        h / 2.0 * (1.0 - AROUND * angle.cos()),
+    )
+}
+
+/// The count whose angle is nearest the point, from three up to `most`.
+fn count_at((x, y): (f32, f32), w: f32, h: f32, step: f32, most: u8) -> u8 {
+    let (dx, dy) = (x / (w / 2.0) - 1.0, y / (h / 2.0) - 1.0);
+    let angle = dx.atan2(-dy).rem_euclid(TAU);
+    (3.0 + (angle / step).round()).min(f32::from(most)) as u8
+}
+
+/// The angle of the first inner corner of a star, from the right, as the
+/// star is drawn.
+fn inner_angle(points: u8) -> f32 {
+    PI / f32::from(points.clamp(3, desk_model::MAX_SHAPE_SIDES)) - FRAC_PI_2
+}
+
+/// The controls of a shape of `w` by `h`, with where they are in its
+/// frame.
+pub(super) fn controls(shape: &Shape, w: f32, h: f32) -> Vec<(Control, (f32, f32))> {
+    let radius = |r: Length, body: f32| (r.to_pt() as f32).clamp(0.0, w.min(body) / 2.0);
+    match *shape {
+        Shape::RoundedRectangle { radius: r } => vec![(Control::Radius, (radius(r, h), 0.0))],
+        Shape::Arrow { double, head, tail } => {
+            let head = w * fraction(head).clamp(0.0, if double { 0.5 } else { 1.0 });
+            let top = (h - h * fraction(tail).min(1.0)) / 2.0;
+            let x = if double { head } else { w - head };
+            vec![(Control::Arrow, (x, top))]
+        }
+        Shape::Star { points, inner } => {
+            let a = inner_angle(points);
+            let r = fraction(inner).min(1.0);
+            vec![
+                (
+                    Control::Inner,
+                    (w / 2.0 * (1.0 + r * a.cos()), h / 2.0 * (1.0 + r * a.sin())),
+                ),
+                (
+                    Control::Points,
+                    around(count_angle(points, TAU / 18.0), w, h),
+                ),
+            ]
+        }
+        Shape::RegularPolygon { sides } => {
+            vec![(Control::Sides, around(count_angle(sides, TAU / 9.0), w, h))]
+        }
+        Shape::Balloon {
+            radius: r,
+            body,
+            tip,
+        } => {
+            let body = h * fraction(body).clamp(0.1, 1.0);
+            let mut list = vec![(Control::Radius, (radius(r, body), 0.0))];
+            if body < h {
+                list.push((Control::Tip, (w * fraction(tip).min(1.0), h)));
+            }
+            list
+        }
+        _ => Vec::new(),
+    }
+}
+
+/// The shape as a control dragged to a point of its frame leaves it.
+pub(super) fn adjusted(shape: &Shape, control: Control, at: (f32, f32), w: f32, h: f32) -> Shape {
+    let (x, y) = at;
+    let radius = |body: f32| Length::from_pt(f64::from(x.clamp(0.0, w.min(body) / 2.0)));
+    match (shape.clone(), control) {
+        (Shape::RoundedRectangle { .. }, Control::Radius) => {
+            Shape::RoundedRectangle { radius: radius(h) }
+        }
+        (Shape::Arrow { double, .. }, Control::Arrow) => {
+            let head = if double {
+                (x / w).min(0.5)
+            } else {
+                1.0 - x / w
+            };
+            Shape::Arrow {
+                double,
+                head: parts(head),
+                tail: parts(1.0 - 2.0 * y / h),
+            }
+        }
+        (Shape::Star { points, .. }, Control::Inner) => {
+            // Along the line from the middle through the inner corner, up
+            // to the edge of the polygon of its points, where the star
+            // becomes that polygon.
+            let a = inner_angle(points);
+            let (dx, dy) = (x / (w / 2.0) - 1.0, y / (h / 2.0) - 1.0);
+            let most = (PI / f32::from(points.clamp(3, desk_model::MAX_SHAPE_SIDES))).cos();
+            Shape::Star {
+                points,
+                inner: parts((dx * a.cos() + dy * a.sin()).clamp(0.0, most)),
+            }
+        }
+        (Shape::Star { inner, .. }, Control::Points) => Shape::Star {
+            points: count_at(at, w, h, TAU / 18.0, MOST_POINTS),
+            inner,
+        },
+        (Shape::RegularPolygon { .. }, Control::Sides) => Shape::RegularPolygon {
+            sides: count_at(at, w, h, TAU / 9.0, MOST_SIDES),
+        },
+        (Shape::Balloon { body, tip, .. }, Control::Radius) => Shape::Balloon {
+            radius: radius(h * fraction(body).clamp(0.1, 1.0)),
+            body,
+            tip,
+        },
+        (Shape::Balloon { radius, body, .. }, Control::Tip) => Shape::Balloon {
+            radius,
+            body,
+            tip: parts(x / w),
+        },
+        (shape, _) => shape,
+    }
+}
+
+/// A point of the frame as it is drawn, flipped as the object is, and
+/// back: flipping is its own inverse.
+fn flipped(placed: &PlacedObject, (x, y): (f32, f32)) -> (f32, f32) {
+    let o = &placed.object;
+    (
+        if o.flip_horizontal {
+            placed.width - x
+        } else {
+            x
+        },
+        if o.flip_vertical {
+            placed.height - y
+        } else {
+            y
+        },
+    )
+}
+
+/// The controls of a placed shape, with where they are on the page.
+pub(super) fn shape_controls(placed: &PlacedObject) -> Vec<(Control, (f32, f32))> {
+    let ObjectKind::Shape(shape) = &placed.object.kind else {
+        return Vec::new();
+    };
+    controls(shape, placed.width, placed.height)
+        .into_iter()
+        .map(|(control, at)| {
+            let (x, y) = flipped(placed, at);
+            (control, placed.to_page(x, y))
+        })
+        .collect()
+}
+
+/// A drag of a control of a shape.
+#[derive(Clone, Debug)]
+pub(super) struct ControlDrag {
+    id: NodeId,
+    page: usize,
+    control: Control,
+    /// The shape as it was placed when the drag started.
+    placed: PlacedObject,
+    /// The shape as the drag leaves it.
+    shape: Shape,
+}
+
+impl TextEditor {
+    /// The control under a point of a page, of the one shape selected
+    /// when it is not locked.
+    pub(super) fn control_at(&self, page: usize, x: f32, y: f32) -> Option<(NodeId, Control)> {
+        let reach = (CONTROL_RADIUS * 1.5 / self.view.scale()) as f32;
+        let state = self.state.borrow();
+        let [id] = state.objects[..] else {
+            return None;
+        };
+        let (on, placed) = find(&state.layout, id)?;
+        if on != page || placed.object.locked || state.story.is_some() {
+            return None;
+        }
+        shape_controls(placed)
+            .into_iter()
+            .find(|(_, (cx, cy))| (cx - x).hypot(cy - y) <= reach)
+            .map(|(control, _)| (id, control))
+    }
+
+    /// Starts dragging the control under a press, if there is one.
+    pub(super) fn press_shape_control(&self, page: usize, x: f32, y: f32) -> bool {
+        let Some((id, control)) = self.control_at(page, x, y) else {
+            return false;
+        };
+        let mut state = self.state.borrow_mut();
+        let Some((_, placed)) = find(&state.layout, id) else {
+            return false;
+        };
+        let ObjectKind::Shape(shape) = placed.object.kind.clone() else {
+            return false;
+        };
+        state.control_drag = Some(ControlDrag {
+            id,
+            page,
+            control,
+            placed: placed.clone(),
+            shape,
+        });
+        true
+    }
+
+    /// Changes the shape whose control is being dragged, to a point of
+    /// the area, and shows it changed. Whether a control is being dragged.
+    pub(super) fn drag_shape_control(&self, x: f64, y: f64) -> bool {
+        let Some(drag) = self.state.borrow().control_drag.clone() else {
+            return false;
+        };
+        let Some((page, px, py)) = self.view.page_at(x, y) else {
+            return true;
+        };
+        if page != drag.page {
+            return true;
+        }
+        let placed = &drag.placed;
+        let at = flipped(placed, placed.to_frame(px as f32, py as f32));
+        let ObjectKind::Shape(shape) = &placed.object.kind else {
+            return true;
+        };
+        let shape = adjusted(shape, drag.control, at, placed.width, placed.height);
+        if shape == drag.shape {
+            return true;
+        }
+        {
+            let mut state = self.state.borrow_mut();
+            for page in &mut state.layout.pages {
+                for placed in page.objects.iter_mut().filter(|o| o.object.id == drag.id) {
+                    placed.object.kind = ObjectKind::Shape(shape.clone());
+                }
+            }
+            if let Some(d) = &mut state.control_drag {
+                d.shape = shape;
+            }
+        }
+        self.show_pages();
+        self.show_objects();
+        true
+    }
+
+    /// Ends a drag of a control, changing the shape as the drag left it,
+    /// as one action.
+    pub(super) fn end_control_drag(&self) {
+        let Some(drag) = self.state.borrow_mut().control_drag.take() else {
+            return;
+        };
+        if ObjectKind::Shape(drag.shape.clone()) != drag.placed.object.kind {
+            self.change_objects("Adjust Shape", &[drag.id], |object, _| {
+                object.kind = ObjectKind::Shape(drag.shape.clone());
+            });
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use gtk::prelude::WidgetExt;
+
+    /// Where a control is, rounded to a point.
+    fn spot(shape: &Shape, control: Control) -> (i32, i32) {
+        let (_, (x, y)) = controls(shape, 100.0, 100.0)
+            .into_iter()
+            .find(|(c, _)| *c == control)
+            .unwrap();
+        (x.round() as i32, y.round() as i32)
+    }
+
+    #[test]
+    fn obj_11_the_corner_control_rounds_up_to_a_pill() {
+        let shape = Shape::RoundedRectangle {
+            radius: Length::from_points(10),
+        };
+        assert_eq!(spot(&shape, Control::Radius), (10, 0));
+        let rounder = adjusted(&shape, Control::Radius, (30.0, 4.0), 100.0, 100.0);
+        assert_eq!(
+            rounder,
+            Shape::RoundedRectangle {
+                radius: Length::from_points(30)
+            }
+        );
+        // No further than half the shorter side.
+        let Shape::RoundedRectangle { radius } =
+            adjusted(&shape, Control::Radius, (90.0, 0.0), 100.0, 60.0)
+        else {
+            unreachable!()
+        };
+        assert_eq!(radius, Length::from_points(30));
+    }
+
+    #[test]
+    fn obj_11_the_arrow_control_sets_the_head_across_and_the_tail_up_and_down() {
+        let arrow = Shape::Arrow {
+            double: false,
+            head: 4_000,
+            tail: 5_000,
+        };
+        // Where the tail meets the head.
+        assert_eq!(spot(&arrow, Control::Arrow), (60, 25));
+        assert_eq!(
+            adjusted(&arrow, Control::Arrow, (80.0, 10.0), 100.0, 100.0),
+            Shape::Arrow {
+                double: false,
+                head: 2_000,
+                tail: 8_000,
+            }
+        );
+        // A double arrow has its control on the left head, half at most.
+        let double = Shape::Arrow {
+            double: true,
+            head: 3_000,
+            tail: 5_000,
+        };
+        assert_eq!(spot(&double, Control::Arrow), (30, 25));
+        let Shape::Arrow { head, .. } =
+            adjusted(&double, Control::Arrow, (90.0, 25.0), 100.0, 100.0)
+        else {
+            unreachable!()
+        };
+        assert_eq!(head, 5_000);
+    }
+
+    #[test]
+    fn obj_11_the_star_controls_set_its_inner_corners_and_its_points() {
+        let star = Shape::Star {
+            points: 5,
+            inner: 5_000,
+        };
+        // The inner corner right of the top point.
+        let (x, y) = spot(&star, Control::Inner);
+        assert!(x > 50 && y < 50, "{x}, {y}");
+        // Dragged out, as far as the pentagon of its points.
+        let Shape::Star { points, inner } =
+            adjusted(&star, Control::Inner, (100.0, 0.0), 100.0, 100.0)
+        else {
+            unreachable!()
+        };
+        assert_eq!((points, inner), (5, 8_090));
+        // Around the middle: 20 degrees for each point past three.
+        let eight = around(count_angle(8, TAU / 18.0), 100.0, 100.0);
+        assert_eq!(
+            adjusted(&star, Control::Points, eight, 100.0, 100.0),
+            Shape::Star {
+                points: 8,
+                inner: 5_000
+            }
+        );
+        // Just left of the top it is the most, not three.
+        let Shape::Star { points, .. } =
+            adjusted(&star, Control::Points, (49.0, 0.0), 100.0, 100.0)
+        else {
+            unreachable!()
+        };
+        assert_eq!(points, MOST_POINTS);
+    }
+
+    #[test]
+    fn obj_11_the_polygon_control_goes_around_from_3_to_11_sides() {
+        let polygon = Shape::RegularPolygon { sides: 5 };
+        // 40 degrees for each side past three.
+        let seven = around(count_angle(7, TAU / 9.0), 100.0, 100.0);
+        assert_eq!(
+            adjusted(&polygon, Control::Sides, seven, 100.0, 100.0),
+            Shape::RegularPolygon { sides: 7 }
+        );
+        assert_eq!(
+            adjusted(&polygon, Control::Sides, (50.0, 10.0), 100.0, 100.0),
+            Shape::RegularPolygon { sides: 3 }
+        );
+        assert_eq!(
+            adjusted(&polygon, Control::Sides, (45.0, 10.0), 100.0, 100.0),
+            Shape::RegularPolygon { sides: MOST_SIDES }
+        );
+    }
+
+    #[test]
+    fn obj_11_a_balloon_has_its_corners_and_the_point_of_its_tail() {
+        let balloon = Shape::Balloon {
+            radius: Length::from_points(10),
+            body: 8_000,
+            tip: 2_500,
+        };
+        assert_eq!(spot(&balloon, Control::Radius), (10, 0));
+        assert_eq!(spot(&balloon, Control::Tip), (25, 100));
+        assert_eq!(
+            adjusted(&balloon, Control::Tip, (70.0, 60.0), 100.0, 100.0),
+            Shape::Balloon {
+                radius: Length::from_points(10),
+                body: 8_000,
+                tip: 7_000,
+            }
+        );
+        // The corners of the body, which is 80 points tall, round up to 40.
+        let Shape::Balloon { radius, .. } =
+            adjusted(&balloon, Control::Radius, (60.0, 0.0), 100.0, 100.0)
+        else {
+            unreachable!()
+        };
+        assert_eq!(radius, Length::from_points(40));
+        // Without a tail, no control for it.
+        let bubble = Shape::Balloon {
+            radius: Length::from_points(10),
+            body: 10_000,
+            tip: 2_500,
+        };
+        assert_eq!(controls(&bubble, 100.0, 100.0).len(), 1);
+    }
+
+    #[test]
+    fn obj_11_dragging_a_control_changes_the_shape_as_one_action() {
+        crate::with_gtk(|| {
+            let editor = TextEditor::new(
+                &crate::view::DocumentView::new(),
+                desk_model::Document::new_word_processing(),
+            );
+            editor.insert_shape(crate::editing::NewShape::Star);
+            let id = editor.selected_objects()[0];
+            let star =
+                |editor: &TextEditor| editor.document().objects().get(id).unwrap().kind.clone();
+            let before = star(&editor);
+            let (page, placed) = {
+                let state = editor.state.borrow();
+                let (page, placed) = find(&state.layout, id).unwrap();
+                (page, placed.clone())
+            };
+            let (_, (cx, cy)) = shape_controls(&placed)
+                .into_iter()
+                .find(|(c, _)| *c == Control::Points)
+                .unwrap();
+            let area = |x: f32, y: f32| {
+                editor
+                    .view
+                    .to_area(page, f64::from(x), f64::from(y))
+                    .unwrap()
+            };
+            // The open hand over the control, the closed one as it drags.
+            let (ax, ay) = area(cx, cy);
+            assert_eq!(editor.pointer_at(ax, ay), "grab");
+            assert!(editor.press_object(1, ax, ay, gtk::gdk::ModifierType::empty()));
+            editor.show_grabbing();
+            let cursor = editor.view.area().cursor().and_then(|c| c.name());
+            assert_eq!(cursor.as_deref(), Some("grabbing"));
+            // Around to 8 points.
+            let (fx, fy) = around(count_angle(8, TAU / 18.0), placed.width, placed.height);
+            let (x, y) = placed.to_page(fx, fy);
+            let (ax, ay) = area(x, y);
+            assert!(editor.drag_shape_control(ax, ay));
+            editor.end_control_drag();
+            let ObjectKind::Shape(Shape::Star { points, .. }) = star(&editor) else {
+                unreachable!()
+            };
+            assert_eq!(points, 8);
+            editor.undo();
+            assert_eq!(star(&editor), before);
+        });
+    }
+
+    #[test]
+    fn obj_11_shapes_without_settings_have_no_controls() {
+        for shape in [Shape::Rectangle, Shape::Ellipse] {
+            assert!(controls(&shape, 100.0, 100.0).is_empty());
+        }
+    }
+}
