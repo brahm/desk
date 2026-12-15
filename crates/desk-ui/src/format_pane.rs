@@ -67,9 +67,11 @@ const ALIGNMENTS: [(&str, &str, &str); 4] = [
 pub struct TextFormat {
     /// The card over the tabs, with the paragraph style.
     header: compact::Group,
-    /// The paragraph style, a menu of the styles under a heading with
-    /// the + of a new style, as in Pages 15.4 (STY-02, STY-03).
-    style_button: gtk::MenuButton,
+    /// The name on the Paragraph Style button, a menu of the styles under
+    /// a heading with the + of a new style, as in Pages 15.4 (STY-02,
+    /// STY-03). It is cut short so that a long name does not widen the
+    /// pane; the menu shows names whole.
+    style_label: gtk::Label,
     /// The paragraph styles, as the items of its menu.
     style_ids: RefCell<Vec<StyleId>>,
     style_names: RefCell<Vec<String>>,
@@ -94,9 +96,15 @@ impl TextFormat {
     /// The parts for the editor of a window.
     pub fn new() -> Rc<Self> {
         let style_menu = gio::Menu::new();
+        let style_label = gtk::Label::builder()
+            .label(tr("None"))
+            .ellipsize(gtk::pango::EllipsizeMode::End)
+            .max_width_chars(14)
+            .build();
         let style_button = gtk::MenuButton::builder()
             .menu_model(&styles_popover_menu(PARAGRAPH_HEADER, &style_menu))
-            .label(tr("None"))
+            .child(&style_label)
+            .always_show_arrow(true)
             .valign(gtk::Align::Center)
             .build();
         add_styles_header(
@@ -156,7 +164,7 @@ impl TextFormat {
 
         Rc::new(Self {
             header,
-            style_button,
+            style_label,
             style_ids: RefCell::new(Vec::new()),
             style_names: RefCell::new(Vec::new()),
             style_menu,
@@ -265,7 +273,7 @@ impl TextFormat {
         let name = usize::try_from(self.paragraph_index(format.style))
             .ok()
             .and_then(|i| self.style_names.borrow().get(i).cloned());
-        self.style_button
+        self.style_label
             .set_label(&name.unwrap_or_else(|| tr("None")));
         self.update
             .set_visible(overridden && format.style.is_some());
