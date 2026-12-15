@@ -79,9 +79,9 @@ pub(crate) fn attach(window: &gtk::Window) {
 
     // A sequence ends with its letter, which goes in the field that began
     // it, or when it is dropped.
-    // shortcut: the field does not show the accent pending while a
-    // sequence is open, only the letter it gives; upgrade when a user
-    // misses it, by drawing the preedit over the field.
+    // The field shows no accent pending while a sequence is open, only
+    // the letter it gives.
+    // shortcut: no pending accent in a field, when a user misses it
     // The end of the preedit comes just before the letter; a sequence
     // dropped, as by Escape, gives none, and ends once the key is done.
     let field_of = open.clone();
