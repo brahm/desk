@@ -5032,6 +5032,11 @@ impl DocumentWindow {
         let page = self.side.visible_child_name();
         let on = shown && page.as_deref() == Some("inspector");
         formatting::set_state(&self.actions, "inspector", on.to_variant());
+        // Update of the paragraph style is worked out only while the
+        // Inspector shows.
+        if on {
+            self.show_format();
+        }
     }
 
     /// Comment, on the selection or the word at the cursor, which the

@@ -1890,6 +1890,8 @@ def activate(action, value=None):
         parameter = "[]"
     elif isinstance(value, bool):
         parameter = f"[<{str(value).lower()}>]"
+    elif isinstance(value, int):
+        parameter = f"[<{value}>]"
     else:
         parameter = f"[<'{value}'>]"
     subprocess.run(
@@ -3053,6 +3055,31 @@ def add_page_and_new_style(work):
             wait_for("the + again", lambda: showing_named(app, "New Style from Selection")) is not None,
         )
         press("Escape")
+
+        def style_shown():
+            return next(
+                (n.get_name() for n in walk(styles) if n.get_role() == Atspi.Role.LABEL),
+                None,
+            )
+
+        before = style_shown()
+        # The items of GTK's menus have no names: the item at place 3
+        # applies its style through its action (STY-02).
+        activate("paragraph-style", 3)
+        after = wait_for("another style on the button", lambda: style_shown() != before and style_shown())
+        check(f"a style chosen in the menu shows on its button (STY-02): {before} to {after}", True)
+        subprocess.run(
+            ["xdotool", "search", "--sync", "--name", name, "windowfocus", "--sync"],
+            check=True,
+        )
+        # The paragraph of the style, alone: the page added before is a
+        # paragraph of another style.
+        press("ctrl+End", "shift+Home", "ctrl+b")
+        update = wait_for("Update beside the style", lambda: popover_button(app, "Update"))
+        check("Update shows when the text differs from its style (STY-06)", True)
+        pressed(update)
+        wait_for("Update to go away", lambda: popover_button(app, "Update") is None)
+        check("Update redefines the style from the selection (STY-06)", True)
         character = next(
             n
             for n in walk(app)
