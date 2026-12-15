@@ -12,6 +12,8 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Accents typed with dead keys work in the text fields of Desk on KDE Plasma (#412)
+* Brought the records up to date with PR 410 (#411)
 * Accents typed with dead keys work in Desk Writer on KDE Plasma (#410)
 * Bump the actions group across 1 directory with 2 updates (#347)
 
