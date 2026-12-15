@@ -105,12 +105,15 @@ pub(super) fn controls(shape: &Shape, w: f32, h: f32) -> Vec<(Control, (f32, f32
                 ),
                 (
                     Control::Points,
-                    around(count_angle(points, TAU / 18.0), w, h),
+                    around(count_angle(points.min(MOST_POINTS), TAU / 18.0), w, h),
                 ),
             ]
         }
         Shape::RegularPolygon { sides } => {
-            vec![(Control::Sides, around(count_angle(sides, TAU / 9.0), w, h))]
+            vec![(
+                Control::Sides,
+                around(count_angle(sides.min(MOST_SIDES), TAU / 9.0), w, h),
+            )]
         }
         Shape::Balloon {
             radius: r,
@@ -227,15 +230,21 @@ pub(super) struct ControlDrag {
 
 impl TextEditor {
     /// The control under a point of a page, of the one shape selected
-    /// when it is not locked.
+    /// when it is not locked and, in Screen View, is in the text, as a
+    /// handle resizes it.
     pub(super) fn control_at(&self, page: usize, x: f32, y: f32) -> Option<(NodeId, Control)> {
         let reach = (CONTROL_RADIUS * 1.5 / self.view.scale()) as f32;
+        let screen = self.screen_view();
         let state = self.state.borrow();
         let [id] = state.objects[..] else {
             return None;
         };
         let (on, placed) = find(&state.layout, id)?;
-        if on != page || placed.object.locked || state.story.is_some() {
+        if on != page
+            || placed.object.locked
+            || state.story.is_some()
+            || (screen && placed.object.anchor != desk_model::Anchor::InText)
+        {
             return None;
         }
         shape_controls(placed)
