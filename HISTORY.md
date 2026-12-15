@@ -12,8 +12,13 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Add Page sits in the header bar and the style menus have their + for a new style, as in Pages (#422)
+* Brought the records up to date with PR 420 (#423)
 * New documents without a template start with the basic paragraph styles of Pages (#420)
 * Brought the records up to date with PR 419 (#421)
+
+## Changes in nightly (2026-12-15)
+
 * Green controls change a selected shape, and a drag shows the closed hand (#419)
 * Brought the records up to date with PR 417 (#418)
 * Shapes cast curved shadows of their own outline, and the pointer shows what a press does (#417)
