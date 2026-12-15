@@ -820,6 +820,7 @@ fn load_css() {
          .desk-compact-row entry { min-height: 26px; }\n\
          .desk-osd-pill { border-radius: 999px; padding: 2px 6px; }\n\
          .desk-template { padding: 9px; }\n\
+         .desk-templates > flowboxchild { padding: 0; }\n\
          .desk-template-page { background-color: white; border-radius: 3px; \
          box-shadow: 0 1px 3px 1px color-mix(in srgb, black 20%, transparent); }\n\
          .desk-template-layout { background-image: linear-gradient(to bottom, \

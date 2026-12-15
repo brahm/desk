@@ -339,23 +339,58 @@ fn envelope(target: &str, (width, height): (f64, f64)) -> Option<desk_model::Doc
 /// The size of the page of a card, in pixels.
 const CARD: (i32, i32) = (120, 170);
 
-/// The template chooser of an empty window (INT-01, W018): the templates
-/// of Basic, then My Templates, each a card that starts a new document,
-/// and Open.
+/// How far the page of a card is from the left edge of its section: the
+/// padding of the card, `.desk-template` in the style of the app. The
+/// title, the headings and Open start there too, so that they line up with
+/// the pages under them, as in the chooser of Pages.
+const INSET: i32 = 9;
+
+/// The template chooser of an empty window (INT-01, W018): its title, the
+/// templates of Basic, Stationery and My Templates, each a card that
+/// starts a new document, in one column that starts on the left, and Open
+/// in a bar under them.
 pub(crate) struct Gallery {
-    root: gtk::Box,
+    root: adw::ToolbarView,
     mine: gtk::FlowBox,
     mine_section: gtk::Box,
     format: Option<TemplateFormat>,
 }
 
 impl Gallery {
-    /// The chooser of an app whose templates are of `format`.
-    pub fn new(format: Option<TemplateFormat>) -> Self {
-        let root = gtk::Box::builder()
+    /// The chooser of an app whose templates are of `format`, under
+    /// `title` and `description`.
+    pub fn new(title: &str, description: &str, format: Option<TemplateFormat>) -> Self {
+        let column = gtk::Box::builder()
             .orientation(gtk::Orientation::Vertical)
             .spacing(24)
+            .margin_top(24)
+            .margin_bottom(24)
+            .margin_start(12)
+            .margin_end(12)
             .build();
+        let header = gtk::Box::builder()
+            .orientation(gtk::Orientation::Vertical)
+            .spacing(6)
+            .margin_start(INSET)
+            .build();
+        header.append(
+            &gtk::Label::builder()
+                .label(title)
+                .xalign(0.0)
+                .wrap(true)
+                .css_classes(["title-1"])
+                .accessible_role(gtk::AccessibleRole::Heading)
+                .build(),
+        );
+        header.append(
+            &gtk::Label::builder()
+                .label(description)
+                .xalign(0.0)
+                .wrap(true)
+                .css_classes(["dim-label"])
+                .build(),
+        );
+        column.append(&header);
         let (basic_section, basic) = section(&tr("Basic"));
         for (target, name) in BASIC {
             let page = page();
@@ -370,7 +405,7 @@ impl Gallery {
             ));
         }
         cards_take_focus(&basic);
-        root.append(&basic_section);
+        column.append(&basic_section);
         if format.is_some() {
             let (section, cards) = section(&tr("Stationery"));
             for (target, name) in STATIONERY {
@@ -395,19 +430,41 @@ impl Gallery {
                 ));
             }
             cards_take_focus(&cards);
-            root.append(&section);
+            column.append(&section);
         }
         let (mine_section, mine) = section(&tr("My Templates"));
         mine_section.set_visible(false);
-        root.append(&mine_section);
+        column.append(&mine_section);
+        // Open stays in a bar under the templates, however many there
+        // are, and starts where the cards do.
         let open = gtk::Button::builder()
             .label(tr("_Open a Document…"))
             .use_underline(true)
             .action_name("app.open")
-            .halign(gtk::Align::Center)
+            .halign(gtk::Align::Start)
+            .margin_top(6)
+            .margin_bottom(6)
+            .margin_start(12 + INSET)
+            .margin_end(12)
             .css_classes(["pill"])
             .build();
-        root.append(&open);
+        let clamp = |child: &gtk::Widget| {
+            adw::Clamp::builder()
+                .maximum_size(1400)
+                .tightening_threshold(1000)
+                .child(child)
+                .build()
+        };
+        let scrolled = gtk::ScrolledWindow::builder()
+            .hscrollbar_policy(gtk::PolicyType::Never)
+            .vexpand(true)
+            .child(&clamp(column.upcast_ref()))
+            .build();
+        let root = adw::ToolbarView::builder()
+            .content(&scrolled)
+            .bottom_bar_style(adw::ToolbarStyle::Raised)
+            .build();
+        root.add_bottom_bar(&clamp(open.upcast_ref()));
         let gallery = Self {
             root,
             mine,
@@ -419,7 +476,7 @@ impl Gallery {
     }
 
     /// The widget of the chooser.
-    pub fn widget(&self) -> &gtk::Box {
+    pub fn widget(&self) -> &adw::ToolbarView {
         &self.root
     }
 
@@ -504,16 +561,20 @@ fn section(title: &str) -> (gtk::Box, gtk::FlowBox) {
     let label = gtk::Label::builder()
         .label(title)
         .xalign(0.0)
-        .css_classes(["heading"])
+        .margin_start(INSET)
+        .css_classes(["title-4"])
+        .accessible_role(gtk::AccessibleRole::Heading)
         .build();
+    // The cards start under the heading, not in the middle of the line.
     let cards = gtk::FlowBox::builder()
         .selection_mode(gtk::SelectionMode::None)
         .homogeneous(true)
         .column_spacing(12)
         .row_spacing(12)
         .min_children_per_line(1)
-        .max_children_per_line(5)
-        .halign(gtk::Align::Center)
+        .max_children_per_line(8)
+        .halign(gtk::Align::Start)
+        .css_classes(["desk-templates"])
         .build();
     let section = gtk::Box::builder()
         .orientation(gtk::Orientation::Vertical)
@@ -540,7 +601,11 @@ fn page() -> gtk::Box {
 fn card(name: &str, page: &gtk::Box, action: &str, target: &glib::Variant) -> gtk::Button {
     let label = gtk::Label::builder()
         .label(name)
+        .wrap(true)
+        .wrap_mode(gtk::pango::WrapMode::WordChar)
+        .lines(2)
         .ellipsize(gtk::pango::EllipsizeMode::End)
+        .justify(gtk::Justification::Center)
         .max_width_chars(14)
         .build();
     let content = gtk::Box::builder()
@@ -663,5 +728,70 @@ mod tests {
             dir.join("carta de apresentação.ott")
         );
         std::fs::remove_dir_all(&dir).unwrap();
+    }
+
+    /// The widgets under `widget`, in the order of the tree.
+    fn descendants(widget: &gtk::Widget) -> Vec<gtk::Widget> {
+        let mut all = Vec::new();
+        let mut child = widget.first_child();
+        while let Some(c) = child {
+            child = c.next_sibling();
+            all.push(c.clone());
+            all.extend(descendants(&c));
+        }
+        all
+    }
+
+    #[test]
+    fn w018_titles_headings_and_cards_of_the_chooser_line_up_on_the_left() {
+        // The cards of Basic stood in the middle of the window, away from
+        // their heading on the left (the maker, 2026-12-15).
+        crate::with_gtk(|| {
+            let _ = adw::init();
+            crate::load_css();
+            let gallery = Gallery::new("Choose a Template", "Start a new document.", None);
+            let root: gtk::Widget = gallery.widget().clone().upcast();
+            let (_, height, _, _) = root.measure(gtk::Orientation::Vertical, 1200);
+            root.size_allocate(&gtk::Allocation::new(0, 0, 1200, height), -1);
+            let left = |widget: &gtk::Widget| {
+                // The border box, as Open has the padding of a pill.
+                widget.compute_bounds(&root).unwrap().x()
+            };
+            // What shows: My Templates is hidden while it has none.
+            let all: Vec<_> = descendants(&root)
+                .into_iter()
+                .filter(|w| w.width() > 0)
+                .collect();
+            let pages: Vec<_> = all
+                .iter()
+                .filter(|w| w.has_css_class("desk-template-page"))
+                .collect();
+            let texts: Vec<_> = all
+                .iter()
+                .filter(|w| {
+                    w.is::<gtk::Label>()
+                        && (w.has_css_class("title-1")
+                            || w.has_css_class("title-4")
+                            || w.has_css_class("dim-label"))
+                })
+                .chain(all.iter().filter(|w| w.has_css_class("pill")))
+                .collect();
+            assert_eq!(pages.len(), BASIC.len());
+            assert_eq!(texts.len(), 4, "title, description, Basic and Open");
+            let edge = left(pages[0]);
+            // Not in the middle of the line of 1200 pixels.
+            assert!(edge < 300.0, "the first card starts at {edge}");
+            // Open shows however many templates there are to scroll by.
+            let open = texts.last().unwrap();
+            assert!(open.has_css_class("pill"));
+            assert!(open.ancestor(gtk::ScrolledWindow::static_type()).is_none());
+            for text in texts {
+                assert_eq!(
+                    left(text),
+                    edge,
+                    "{text:?} starts where the first card does"
+                );
+            }
+        });
     }
 }
