@@ -17,7 +17,7 @@ Updated: 2026-12-15
 - For everyone, 16.0 brings bug fixes and one feature. Keynote exports
   Keynote X (beta) in File > Export To and opens `.keyx` files. The
   format is JSON, made for agents and automation, and holds most of what
-  a presentation has. Desk leaves it out (S200, D-019).
+  a presentation has. Desk neither opens nor writes it (S200, D-047).
 - For subscribers, each app gets three topics: Use intelligence
   features, Use the assistant, and Connect external agents. The
   assistant is a sidebar that writes and changes content from a request

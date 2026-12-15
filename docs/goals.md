@@ -77,7 +77,8 @@ follows the GNOME HIG and marks it for review at each new Libadwaita
 - The other exports of iWork are out of scope by that decision and stay
   marked in the matrices: RTF, plain text, CSV and TSV, images, movie,
   animated GIF, HTML, the older Office formats (`.doc`, `.xls`, `.ppt`),
-  and the Keynote Interchange Format of Keynote 16.0 (`.keyx`).
+  and the Keynote Interchange Format of Keynote 16.0 (`.keyx`), which
+  Desk does not open either (D-047).
 - The reader of current iWork files follows the clean-room rules of D-011.
 
 ## Verification

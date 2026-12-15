@@ -5846,9 +5846,11 @@ of the subscription. *Consequences:* what was checked against 15.4
 stands, and the records that name 15.4 as the version of a check stay as
 written. The pages that state the target name 16.0. Seven rows entered
 the inventory out of scope: the assistant and the premium videos in each
-app (D-004) and `.keyx` in Desk Slides (D-019). Whether Desk Slides
-opens `.keyx` is left to the maker, since D-010 names the families of
-files Desk reads. The guide tells only what Apple wrote down, so the
+app (D-004) and `.keyx` in Desk Slides (D-019). D-010 names the
+families of files Desk reads, and `.keyx` is not one of them. Asked
+whether Desk Slides should open it, the maker kept it out (D-047): the
+format is in beta and exists for agents, which reach Desk through MCP.
+The guide tells only what Apple wrote down, so the
 places of the controls of Pages 16.0 are still being read on the screen
 of the Mac. The note [iwork-16](brain/iwork-16.md) keeps what the review
 found and how to repeat it.
