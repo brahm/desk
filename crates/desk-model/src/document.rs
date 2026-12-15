@@ -597,6 +597,51 @@ impl Document {
         document
     }
 
+    /// Gives a new document of the Blank templates the paragraph styles
+    /// of the Blank template of Pages 15.4, for the user to start from
+    /// (MOD-03, W073): Body at 11 points, as there, and Title, Subtitle,
+    /// Heading, Heading 2, Heading 3, Caption, Header & Footer and
+    /// Footnote, with its sizes, weights and spacing. Each inherits the
+    /// font of Body, so that the Default Font of the preferences reaches
+    /// them (PXV-03), and a title or a heading is followed by Body. It is
+    /// not a step of the history: it is for a document that is just made.
+    pub fn add_basic_styles(&mut self) {
+        use crate::{Capitalization, FontWeight, LineSpacing};
+        let body = self.styles.default_paragraph();
+        if let Some(Style::Paragraph(mut style)) = self.styles.get(body).cloned() {
+            style.character.font_size = Some(Length::from_pt(11.0));
+            self.styles.insert(Style::Paragraph(style));
+        }
+        // Name, size in points, bold, and whether Body follows it.
+        let basic = [
+            ("Title", 30.0, true, true),
+            ("Subtitle", 20.0, false, true),
+            ("Heading", 18.0, true, true),
+            ("Heading 2", 16.0, true, true),
+            ("Heading 3", 14.0, false, true),
+            ("Caption", 10.0, true, false),
+            ("Header & Footer", 12.0, false, false),
+            ("Footnote", 11.0, false, false),
+        ];
+        for (name, size, bold, then_body) in basic {
+            let mut style = ParagraphStyle::new(self.ids.allocate(), name);
+            style.parent = Some(body);
+            style.next = then_body.then_some(body);
+            style.character.font_size = Some(Length::from_pt(size));
+            style.character.weight = bold.then_some(FontWeight::BOLD);
+            match name {
+                "Heading 3" => {
+                    style.paragraph.line_spacing = Some(LineSpacing::Multiple { percent: 120 });
+                    style.paragraph.space_before = Some(Length::from_pt(18.0));
+                    style.paragraph.space_after = Some(Length::from_pt(2.0));
+                }
+                "Caption" => style.character.capitalization = Some(Capitalization::AllCaps),
+                _ => {}
+            }
+            self.styles.insert(Style::from(style));
+        }
+    }
+
     /// Returns a new identifier, never used before in this document.
     pub fn new_id(&mut self) -> NodeId {
         self.ids.allocate()
@@ -1587,6 +1632,90 @@ fn comment_ranges_in<'a>(
         }
     }
     ranges
+}
+
+#[cfg(test)]
+mod basic_styles_tests {
+    use super::*;
+    use crate::outline::heading_level;
+
+    /// The size and weight that a style prints with.
+    fn printed(document: &Document, name: &str) -> (f64, crate::FontWeight) {
+        let styles = document.styles();
+        let id = styles.by_name(StyleFamily::Paragraph, name).unwrap().id();
+        let format = styles.printed_character(id);
+        (format.font_size.to_pt(), format.weight)
+    }
+
+    #[test]
+    fn mod_03_a_blank_document_starts_with_basic_styles() {
+        let mut document = Document::new_word_processing();
+        assert_eq!(document.styles().len(), 1);
+        document.add_basic_styles();
+        let styles = document.styles();
+        let body = styles.default_paragraph();
+        let names: Vec<_> = styles.iter().map(|s| s.name().to_owned()).collect();
+        assert_eq!(
+            names,
+            [
+                "Body",
+                "Title",
+                "Subtitle",
+                "Heading",
+                "Heading 2",
+                "Heading 3",
+                "Caption",
+                "Header & Footer",
+                "Footnote"
+            ]
+        );
+        // As the Blank template of Pages 15.4 prints them.
+        use crate::FontWeight as W;
+        for (name, size, weight) in [
+            ("Body", 11.0, W::NORMAL),
+            ("Title", 30.0, W::BOLD),
+            ("Subtitle", 20.0, W::NORMAL),
+            ("Heading", 18.0, W::BOLD),
+            ("Heading 2", 16.0, W::BOLD),
+            ("Heading 3", 14.0, W::NORMAL),
+            ("Caption", 10.0, W::BOLD),
+            ("Header & Footer", 12.0, W::NORMAL),
+            ("Footnote", 11.0, W::NORMAL),
+        ] {
+            assert_eq!(printed(&document, name), (size, weight), "{name}");
+        }
+        for style in styles.iter().filter(|s| s.id() != body) {
+            let paragraph = styles.paragraph(style.id()).unwrap();
+            // Each takes the font of Body.
+            assert_eq!(paragraph.parent, Some(body));
+            assert_eq!(paragraph.character.font_family, None);
+            // A title or a heading is followed by Body.
+            let titled =
+                matches!(style.name(), "Title" | "Subtitle") || style.name().starts_with("Heading");
+            assert_eq!(paragraph.next.is_some(), titled, "{}", style.name());
+        }
+        // The headings are the first three levels of the outline.
+        assert_eq!(heading_level("Heading"), Some(1));
+        // New identifiers never meet those of the styles.
+        let next = document.new_id();
+        assert!(document.styles().get(next).is_none());
+    }
+
+    #[test]
+    fn mod_03_the_default_font_reaches_the_basic_styles() {
+        let mut document = Document::new_word_processing();
+        document.add_basic_styles();
+        document.set_default_font("Cantarell", Length::from_pt(12.0));
+        let styles = document.styles();
+        let title = styles
+            .by_name(StyleFamily::Paragraph, "Title")
+            .unwrap()
+            .id();
+        let format = styles.printed_character(title);
+        assert_eq!(&*format.font_family, "Cantarell");
+        // 30 pt of 11 pt become 32.5 pt of 12 pt, to the half point.
+        assert_eq!(format.font_size, Length::from_pt(32.5));
+    }
 }
 
 #[cfg(test)]
