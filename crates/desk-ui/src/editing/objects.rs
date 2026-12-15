@@ -227,6 +227,7 @@ pub(super) fn mark(page: usize, placed: &PlacedObject) -> ObjectMark {
         master: placed.object.anchor.is_master(),
         arrows: Vec::new(),
         turn: None,
+        controls: Vec::new(),
     }
 }
 
@@ -823,6 +824,7 @@ fn connection_marks(
                 master: false,
                 arrows: Vec::new(),
                 turn: None,
+                controls: Vec::new(),
             });
         }
     }
@@ -928,6 +930,7 @@ impl TextEditor {
     /// Draws the outline and the handles of the selected objects, or of
     /// where a drag puts them.
     pub(super) fn show_objects(&self) {
+        let scale = self.view.scale();
         let (marks, guides) = {
             let mut state = self.state.borrow_mut();
             let document = state.editor.document().clone();
@@ -955,6 +958,14 @@ impl TextEditor {
                                 // The handle that turns a 3D object (W116).
                                 marked.turn = super::model3d::model_handle(placed)
                                     .map(|(x, y)| (f64::from(x), f64::from(y)));
+                                // The controls of a shape (OBJ-11).
+                                if state.story.is_none() {
+                                    marked.controls =
+                                        super::shape_controls::shape_controls(placed, scale)
+                                            .into_iter()
+                                            .map(|(.., (x, y))| (f64::from(x), f64::from(y)))
+                                            .collect();
+                                }
                             }
                             marks.push(marked);
                         }
@@ -2161,9 +2172,10 @@ impl TextEditor {
 
     /// The pointer for a point of the area, by what a press there does,
     /// as `press_object` decides it: the arrow over the arrows of a
-    /// gallery and the controls of a chart, which are buttons; the grab
-    /// pointer over the handle that turns a 3D object; the resize pointer
-    /// over a handle of a selected object; the cell pointer over the
+    /// gallery and the controls of a chart, which are buttons; the open
+    /// hand over the handle that turns a 3D object and over the green
+    /// controls of a shape; the resize pointer over a handle of a
+    /// selected object; the cell pointer over the
     /// cells of a table selected alone; the move pointer over an object a
     /// press selects and drags; the text pointer over a text placeholder
     /// and the text being edited; and the arrow over an object a press
@@ -2175,7 +2187,7 @@ impl TextEditor {
         if self.gallery_arrow_at(page, px, py).is_some() {
             return Some("default");
         }
-        if self.model_turn_at(page, px, py).is_some() {
+        if self.model_turn_at(page, px, py).is_some() || self.control_at(page, px, py).is_some() {
             return Some("grab");
         }
         let reach = (REACH / self.view.scale()) as f32;
@@ -2267,6 +2279,9 @@ impl TextEditor {
             return true;
         }
         if presses == 1 && !shift && !control && self.press_model_handle(page, px, py) {
+            return true;
+        }
+        if presses == 1 && !shift && !control && self.press_shape_control(page, px, py) {
             return true;
         }
         let (mut grabbed, hit_id) = {
@@ -2482,6 +2497,15 @@ impl TextEditor {
     /// Whether a drag of objects is going on.
     pub(super) fn dragging_objects(&self) -> bool {
         self.state.borrow().object_drag.is_some()
+    }
+
+    /// Whether objects that are not locked are being moved.
+    pub(super) fn moving_objects(&self) -> bool {
+        self.state
+            .borrow()
+            .object_drag
+            .as_ref()
+            .is_some_and(|d| d.kind == DragKind::Move && !d.objects.is_empty())
     }
 
     /// Follows the pointer in a drag of objects, to a point of the area.

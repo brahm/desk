@@ -178,6 +178,8 @@ pub struct ObjectMark {
     pub arrows: Vec<(f64, f64)>,
     /// Where the handle that turns a selected 3D object is (W116).
     pub turn: Option<(f64, f64)>,
+    /// Where the green controls of a selected shape are (OBJ-11).
+    pub controls: Vec<(f64, f64)>,
 }
 
 /// A shape being drawn with the pen or having its points edited: its
@@ -1539,6 +1541,25 @@ fn draw_objects(cr: &gtk::cairo::Context, state: &State, page: usize, rect: &Pag
         cr.arc(x, y, 1.8, 0.0, std::f64::consts::TAU);
         cr.fill().ok();
         cr.set_line_width(1.0);
+    }
+    // The controls of a selected shape: green discs ringed in white, as
+    // Pages shows them (OBJ-11).
+    for mark in state.objects.iter().filter(|m| m.page == page) {
+        for &point in &mark.controls {
+            let (x, y) = at(point);
+            cr.new_sub_path();
+            cr.arc(
+                x,
+                y,
+                crate::editing::CONTROL_RADIUS,
+                0.0,
+                std::f64::consts::TAU,
+            );
+            cr.set_source_rgb(0.18, 0.76, 0.49);
+            cr.fill_preserve().ok();
+            cr.set_source_rgb(1.0, 1.0, 1.0);
+            cr.stroke().ok();
+        }
     }
     if let Some(mark) = state.path.as_ref().filter(|m| m.page == page) {
         use desk_model::PathSegment;
