@@ -124,14 +124,14 @@ its reason is in [docs/decisions.md](docs/decisions.md).
 Desk Writer came first, because the text engine is the hardest part and
 the other two apps depend on it. It has its text engine, document
 structure, writing tools, objects, tables and charts
-(<!-- parity -->274 of the 343 rows of its parity matrix have tests, 88 of them against what Pages itself laid out, all of them alike<!-- /parity -->):
-it opens ODT, Pages '09 and Word documents and saves ODT, edits and
-formats text with styles and a screen reader, checks spelling and
-grammar, lays out sections, headers, footers, notes and tables of
-contents as Pages does, places pictures, shapes, text boxes and media
-with text wrap, prints, and exports PDF, Word and EPUB, in the new
-window with its Inspector, writes from right to left and vertically, and
-is translated into 39 languages besides English. Its six phases are done
+(<!-- parity -->275 of the 343 rows of its parity matrix have tests, 88 of them against what Pages itself laid out, all of them alike<!-- /parity -->).
+It opens ODT, Pages '09 and Word documents and saves ODT. It edits and
+formats text with styles and a screen reader, and checks spelling and
+grammar. It lays out sections, headers, footers, notes and tables of
+contents as Pages does, and places pictures, shapes, text boxes and
+media with text wrap. It prints and exports PDF, Word and EPUB, in the
+new window with its Inspector. It writes from right to left and
+vertically, and is translated into 39 languages besides English. Its six phases are done
 and it is in beta (0.8.0); the [manual of Desk
 Writer](https://brahm.github.io/desk/manual/writer/) shows each feature
 with clips of the app running. Desk Tables and Desk Slides have their

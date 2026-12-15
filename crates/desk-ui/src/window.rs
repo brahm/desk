@@ -6198,6 +6198,11 @@ fn from_template(target: &str) -> Document {
         None if target == "layout" => Document::new_page_layout(),
         None => Document::new_word_processing(),
     };
+    // The Blank templates start with the basic paragraph styles; the
+    // envelopes keep only Body (MOD-03).
+    if matches!(target, "blank" | "layout") {
+        document.add_basic_styles();
+    }
     let preferences = crate::preferences::get();
     if preferences.set_default_font {
         document.set_default_font(&preferences.default_font, preferences.default_font_size);
@@ -6452,6 +6457,16 @@ mod tests {
             Ended::Overtaken
         );
         assert_eq!(writes.applied.get(), 5);
+    }
+
+    #[test]
+    fn mod_03_a_document_without_a_template_starts_with_basic_styles() {
+        let count = |target: &str| from_template(target).styles().len();
+        // Body and the eight styles of the Blank templates of Pages 15.4.
+        assert_eq!(count("blank"), 9);
+        assert_eq!(count("layout"), 9);
+        // An envelope keeps only Body.
+        assert_eq!(count("envelope-classic"), 1);
     }
 
     #[test]

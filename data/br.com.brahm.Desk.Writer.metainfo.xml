@@ -819,6 +819,14 @@
         </ul>
       </description>
     </release>
+    <release version="0.8.0~beta6" date="2026-12-15" type="development">
+      <description>
+        <p>A change of the sixth beta:</p>
+        <ul>
+          <li>A new document from the Blank or Blank Layout template starts with basic paragraph styles, as in Pages: Title, Subtitle, Heading, Heading 2, Heading 3, Body, Caption, Header &amp; Footer and Footnote</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.8.0~beta5" date="2026-12-15" type="development">
       <description>
         <p>Fixes of the fifth beta:</p>
