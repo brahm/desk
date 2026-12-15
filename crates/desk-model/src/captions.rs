@@ -135,8 +135,19 @@ impl Edit {
         if shown && captions.get(title).paragraphs.is_empty() {
             let style = self.caption_style()?;
             let name = if title { "Title" } else { "Caption" };
-            let paragraph =
-                Paragraph::from_runs(self.new_id(), style, ParaAttrs::default(), [Run::new(name)])?;
+            // Centered on the object, also where the Caption style of the
+            // document is not, as that of the Blank template (D-042).
+            let centered = self
+                .document()
+                .styles()
+                .resolve_paragraph(style, &ParaAttrs::default())
+                .alignment
+                == Alignment::Center;
+            let attrs = ParaAttrs {
+                alignment: (!centered).then_some(Alignment::Center),
+                ..ParaAttrs::default()
+            };
+            let paragraph = Paragraph::from_runs(self.new_id(), style, attrs, [Run::new(name)])?;
             captions.get_mut(title).paragraphs = Arc::from([paragraph]);
         }
         captions.get_mut(title).shown = shown;
@@ -214,6 +225,41 @@ mod tests {
             })
             .unwrap();
         (editor, id)
+    }
+
+    #[test]
+    fn w122_a_caption_stays_centered_under_the_caption_style_of_a_blank_document() {
+        // The Caption paragraph style of the Blank template is aligned to
+        // the left, as in Pages 15.4 (D-042); the title and the caption of
+        // an object are still centered on it.
+        let mut document = Document::new_word_processing();
+        document.add_basic_styles();
+        let mut editor = Editor::new(document);
+        let id = editor
+            .edit("Add", |edit| {
+                let mut shape = Object::new(
+                    edit.new_id(),
+                    ObjectKind::Shape(Shape::Rectangle),
+                    Frame::from_pt(72.0, 72.0, 144.0, 72.0),
+                );
+                shape.anchor = Anchor::Page(0);
+                let id = shape.id;
+                edit.add_object(shape)?;
+                Ok(id)
+            })
+            .unwrap();
+        for title in [false, true] {
+            editor
+                .edit("Caption", |edit| edit.show_caption(id, title, true))
+                .unwrap();
+            let document = editor.document();
+            let object = document.objects().get(id).unwrap();
+            let paragraph = &object.shown_caption(title).unwrap().paragraphs[0];
+            let format = document
+                .styles()
+                .resolve_paragraph(paragraph.style(), paragraph.attrs());
+            assert_eq!(format.alignment, Alignment::Center);
+        }
     }
 
     #[test]
