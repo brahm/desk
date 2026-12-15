@@ -4,7 +4,7 @@
 """Types accents with the dead keys of a Brazilian keyboard into Desk
 Writer on Wayland, with no input method running, as KDE Plasma starts
 by default, and reads the text back through the accessibility tree
-(W065).
+(W065), in the document and in a text field (B-111).
 
 Since GTK 4.20 the input method of GTK on Wayland leaves dead keys to an
 input method of the compositor; without one, "não" came out "nao".
@@ -23,7 +23,7 @@ import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from writer import CONVERT, FIXTURE, WRITER, app_named, check, fail, find, text_of, wait_for  # noqa: E402
+from writer import CONVERT, FIXTURE, WRITER, app_named, check, fail, find, text_of, wait_for, walk  # noqa: E402
 
 from gi.repository import Atspi  # noqa: E402
 
@@ -39,7 +39,31 @@ KEYS = [
     "-k", "space", "-s", "200", "n", "-s", "200",
     "-k", "dead_tilde", "-s", "200", "a", "-s", "200", "o", "-s", "200",
     "-k", "space", "-s", "200", "-k", "dead_acute", "-s", "200", "e",
+    # A dead key right after the letter of the last one: no pause.
+    "-k", "dead_acute", "a",
 ]
+
+# Ctrl+F, then the words in the field of the find bar (B-111). wtype
+# brings a new keyboard, which the first pause waits for.
+FIELD_KEYS = [
+    "-s", "800", "-M", "ctrl", "-k", "f", "-m", "ctrl", "-s", "800",
+    "n", "-s", "200", "-k", "dead_tilde", "-s", "200", "a", "-s", "200", "o", "-s", "200",
+    "-k", "space", "-s", "200", "-k", "dead_acute", "-s", "200", "e",
+    # A dead key right after the letter of the last one: no pause.
+    "-k", "dead_acute", "a",
+]
+
+
+def field_texts(app):
+    """The texts of the fields of the app, other than the document."""
+    texts = []
+    for node in walk(app):
+        if node.get_role() in (Atspi.Role.ENTRY, Atspi.Role.TEXT) and node.get_name() != "Letter.odt":
+            try:
+                texts.append(text_of(node))
+            except Exception:
+                continue
+    return texts
 
 
 def main():
@@ -85,13 +109,22 @@ def main():
         # Sway has no keyboard, and gives the window none, until wtype
         # brings its own: the first keys of KEYS wait for it.
         subprocess.run(["wtype", *KEYS], env=env, check=True)
-        expected = "US Letter, landscape três não é\n"
+        expected = "US Letter, landscape três não éá\n"
         deadline = time.monotonic() + 10
         while text_of(document) != expected and time.monotonic() < deadline:
             time.sleep(0.2)
         check(
             f"dead keys compose without an input method on Wayland (W065): {text_of(document)!r}",
             text_of(document) == expected,
+        )
+        subprocess.run(["wtype", *FIELD_KEYS], env=env, check=True)
+        deadline = time.monotonic() + 10
+        while "não éá" not in field_texts(app) and time.monotonic() < deadline:
+            time.sleep(0.2)
+        fields = field_texts(app)
+        check(
+            f"dead keys compose in a text field without an input method on Wayland (B-111): {fields!r}",
+            "não éá" in fields,
         )
     finally:
         # The next test starts the Writer again on the same buses: this

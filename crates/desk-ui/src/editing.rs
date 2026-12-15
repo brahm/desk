@@ -20,7 +20,6 @@ use desk_model::{
     StyleId,
 };
 use desk_render::DisplayList;
-use glib::translate::IntoGlib;
 use gtk::prelude::*;
 use gtk::{gdk, glib};
 
@@ -4518,7 +4517,7 @@ impl TextEditor {
             // one, as in KDE Plasma by default, they reach this handler
             // and the accent was lost: "não" came out "nao". They start a
             // sequence of the context that GTK used for them before.
-            if is_compose_key(key)
+            if crate::compose::is_compose_key(key)
                 && keys
                     .current_event()
                     .is_some_and(|event| this.compose.filter_keypress(&event))
@@ -5275,14 +5274,6 @@ fn vertical_arrow(key: gdk::Key) -> gdk::Key {
     }
 }
 
-/// Whether a key starts a sequence that composes a letter: a dead key,
-/// as the accents of a Brazilian keyboard, or Compose (W065).
-fn is_compose_key(key: gdk::Key) -> bool {
-    let value = key.into_glib();
-    let dead = gdk::Key::dead_grave.into_glib()..=gdk::Key::dead_longsolidusoverlay.into_glib();
-    dead.contains(&value) || key == gdk::Key::Multi_key
-}
-
 /// Whether the paragraph at a spot of the body reads from right to left
 /// (W071).
 fn rtl_at(document: &desk_model::Document, spot: Spot) -> bool {
@@ -5298,28 +5289,6 @@ fn rtl_at(document: &desk_model::Document, spot: Spot) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
-
-    #[test]
-    fn w065_dead_keys_and_compose_start_a_sequence() {
-        for key in [
-            gdk::Key::dead_acute,
-            gdk::Key::dead_tilde,
-            gdk::Key::dead_circumflex,
-            gdk::Key::dead_grave,
-            gdk::Key::dead_diaeresis,
-            gdk::Key::Multi_key,
-        ] {
-            assert!(is_compose_key(key), "{key:?}");
-        }
-        for key in [
-            gdk::Key::a,
-            gdk::Key::ccedilla,
-            gdk::Key::space,
-            gdk::Key::Return,
-        ] {
-            assert!(!is_compose_key(key), "{key:?}");
-        }
-    }
 
     #[test]
     fn w071_a_reading_goes_over_the_kanji_around_the_cursor() {

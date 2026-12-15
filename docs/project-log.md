@@ -5259,10 +5259,11 @@ dead key or Compose that reaches the document unhandled starts a
 sequence of the simple input method of GTK, the one GTK used for these
 keys before 4.20, and the keys of the sequence go to it first.
 *Consequences:* the input method of the system still goes first, so IBus
-and Fcitx work as before. The text fields of the dialogs and panes
-remain as GTK makes them: on KDE without an input method they still lose
-the accents. A UI test types on Sway without a screen and with no input
-method, so the CI installs Sway and wtype.
+and Fcitx work as before. The text fields of the dialogs and panes kept
+losing the accents at first (B-111); the same user found it in the Chart
+Data Editor, and every window now composes for its fields too, from the
+dead keys that reach it unhandled. A UI test types on Sway without a
+screen and with no input method, so the CI installs Sway and wtype.
 
 ## What changed direction, and what it cost
 

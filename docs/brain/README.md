@@ -101,6 +101,6 @@ note was last made true.
 <!-- brain:index begin -->
 | Note | Summary | Tags | Updated |
 | --- | --- | --- | --- |
-| [Dead keys on Wayland](dead-keys-on-wayland.md) | Since GTK 4.20, GTK on Wayland does not compose dead keys. With no input method running, as in KDE Plasma by default, "não" comes out "nao". The Writer composes them itself (D-041). The text fields do not yet (B-111). | input, keyboard, wayland, gtk, kde | 2026-12-14 |
+| [Dead keys on Wayland](dead-keys-on-wayland.md) | Since GTK 4.20, GTK on Wayland does not compose dead keys. With no input method running, as in KDE Plasma by default, "não" comes out "nao". Desk composes them itself, in the document and in the text fields (D-041, B-111). | input, keyboard, wayland, gtk, kde | 2026-12-14 |
 | [Glossary](glossary.md) | The words of Desk: what each means here, and the word not to use for it. | vocabulary | 2026-12-09 |
 <!-- brain:index end -->

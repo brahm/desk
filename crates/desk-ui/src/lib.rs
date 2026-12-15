@@ -27,6 +27,7 @@ mod chart_styles;
 mod color_popover;
 mod comments_page;
 mod compact;
+mod compose;
 mod contents_page;
 mod custom_format;
 mod desktop_contacts;
@@ -671,6 +672,9 @@ pub fn run(info: AppInfo, opener: Option<&'static Opener>) -> gtk::glib::ExitCod
         }
         load_css();
         add_actions(app, info, opener);
+        // The text fields compose dead keys on Wayland without an input
+        // method (B-111).
+        app.connect_window_added(|_, window| compose::attach(window));
         app.set_accels_for_action("app.quit", &["<Control>q"]);
         app.set_accels_for_action("app.new-window", &["<Control><Shift>n"]);
         app.set_accels_for_action("app.preferences", &["<Control>comma"]);

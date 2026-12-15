@@ -1,6 +1,6 @@
 # Dead keys on Wayland
 
-> Since GTK 4.20, GTK on Wayland does not compose dead keys. With no input method running, as in KDE Plasma by default, "não" comes out "nao". The Writer composes them itself (D-041). The text fields do not yet (B-111).
+> Since GTK 4.20, GTK on Wayland does not compose dead keys. With no input method running, as in KDE Plasma by default, "não" comes out "nao". Desk composes them itself, in the document and in the text fields (D-041, B-111).
 
 Tags: input, keyboard, wayland, gtk, kde
 Updated: 2026-12-14
@@ -19,9 +19,14 @@ Updated: 2026-12-14
 - The Flatpak does not avoid it: the runtime GNOME 51 has GTK 4.24.
 - A plain `GtkTextView` shows the same fault, so a report of lost
   accents on KDE is not a fault of one widget of Desk.
-- Desk Writer keeps the input method first. A dead key that it leaves
-  goes to a `GtkIMContextSimple`, which composes it as GTK did before
-  4.20 (`connect_keyboard` in `crates/desk-ui/src/editing.rs`).
+- Desk keeps the input method first. A dead key that it leaves goes to
+  a `GtkIMContextSimple`, which composes it as GTK did before 4.20. The
+  document does it in `connect_keyboard` of
+  `crates/desk-ui/src/editing.rs`; every window does it for its text
+  fields in `crates/desk-ui/src/compose.rs`, from the dead keys that
+  bubble up to the window unhandled.
+- A field shows no pending accent while a sequence is open: the letter
+  appears with its accent when the sequence ends.
 - On X11 the module `simple` composes, so the fault does not show under
   Xvfb. `tests/ui/wayland.py` reproduces it with Sway without a screen
   and wtype, which sends the dead keys through a virtual keyboard.
@@ -31,8 +36,8 @@ Updated: 2026-12-14
 
 ## Why it is so
 
-The change of GTK 4.20; the answer of Desk is D-041 (W065). What is left
-is B-111.
+The change of GTK 4.20; the answer of Desk is D-041 (W065), and B-111
+for the fields.
 
 ## Related
 
