@@ -39,6 +39,8 @@ KEYS = [
     "-k", "space", "-s", "200", "n", "-s", "200",
     "-k", "dead_tilde", "-s", "200", "a", "-s", "200", "o", "-s", "200",
     "-k", "space", "-s", "200", "-k", "dead_acute", "-s", "200", "e",
+    # A dead key right after the letter of the last one: no pause.
+    "-k", "dead_acute", "a",
 ]
 
 # Ctrl+F, then the words in the field of the find bar (B-111). wtype
@@ -47,6 +49,8 @@ FIELD_KEYS = [
     "-s", "800", "-M", "ctrl", "-k", "f", "-m", "ctrl", "-s", "800",
     "n", "-s", "200", "-k", "dead_tilde", "-s", "200", "a", "-s", "200", "o", "-s", "200",
     "-k", "space", "-s", "200", "-k", "dead_acute", "-s", "200", "e",
+    # A dead key right after the letter of the last one: no pause.
+    "-k", "dead_acute", "a",
 ]
 
 
@@ -105,7 +109,7 @@ def main():
         # Sway has no keyboard, and gives the window none, until wtype
         # brings its own: the first keys of KEYS wait for it.
         subprocess.run(["wtype", *KEYS], env=env, check=True)
-        expected = "US Letter, landscape três não é\n"
+        expected = "US Letter, landscape três não éá\n"
         deadline = time.monotonic() + 10
         while text_of(document) != expected and time.monotonic() < deadline:
             time.sleep(0.2)
@@ -115,12 +119,12 @@ def main():
         )
         subprocess.run(["wtype", *FIELD_KEYS], env=env, check=True)
         deadline = time.monotonic() + 10
-        while "não é" not in field_texts(app) and time.monotonic() < deadline:
+        while "não éá" not in field_texts(app) and time.monotonic() < deadline:
             time.sleep(0.2)
         fields = field_texts(app)
         check(
             f"dead keys compose in a text field without an input method on Wayland (B-111): {fields!r}",
-            "não é" in fields,
+            "não éá" in fields,
         )
     finally:
         # The next test starts the Writer again on the same buses: this

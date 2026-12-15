@@ -12,7 +12,7 @@
 //! first, and a dead key it leaves reaches the window, which starts a
 //! sequence of the simple input method of GTK.
 
-use std::cell::RefCell;
+use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
 use glib::translate::IntoGlib;
@@ -33,10 +33,13 @@ pub(crate) fn attach(window: &gtk::Window) {
     let compose = gtk::IMContextSimple::new();
     // The field of the sequence open, if one is.
     let open: Rc<RefCell<Option<glib::WeakRef<gtk::Widget>>>> = Rc::default();
+    // Counts the sequences begun, so that the end of one does not clear
+    // the next.
+    let begun: Rc<Cell<u64>> = Rc::default();
 
     // A dead key that no field took bubbles up to the window.
     let start = gtk::EventControllerKey::new();
-    let (context, field_of) = (compose.clone(), open.clone());
+    let (context, field_of, count) = (compose.clone(), open.clone(), begun.clone());
     start.connect_key_pressed(move |keys, key, _, _| {
         let field = keys
             .widget()
@@ -51,6 +54,7 @@ pub(crate) fn attach(window: &gtk::Window) {
             .is_some_and(|event| context.filter_keypress(&event))
         {
             *field_of.borrow_mut() = Some(field.downgrade());
+            count.set(count.get() + 1);
             return glib::Propagation::Stop;
         }
         glib::Propagation::Proceed
@@ -83,12 +87,16 @@ pub(crate) fn attach(window: &gtk::Window) {
     // the letter it gives.
     // shortcut: no pending accent in a field, when a user misses it
     // The end of the preedit comes just before the letter; a sequence
-    // dropped, as by Escape, gives none, and ends once the key is done.
+    // dropped, as by Escape, gives none, and ends once the key is done,
+    // unless a dead key typed fast already began the next.
     let field_of = open.clone();
     compose.connect_preedit_end(move |_| {
-        let field_of = field_of.clone();
+        let (field_of, count) = (field_of.clone(), begun.clone());
+        let ended = count.get();
         glib::idle_add_local_once(move || {
-            field_of.borrow_mut().take();
+            if count.get() == ended {
+                field_of.borrow_mut().take();
+            }
         });
     });
     let field_of = open.clone();
