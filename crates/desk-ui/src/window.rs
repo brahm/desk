@@ -530,37 +530,41 @@ impl DocumentWindow {
             .action_name("win.unlock-document")
             .build();
 
-        let status = adw::StatusPage::builder()
-            .icon_name(info.id)
-            .title(info.name)
-            .build();
-        if opener.is_some() {
-            // The template gallery, as the window shows when it has no
-            // document (INT-01, INT-03).
-            status.set_icon_name(None);
-            status.set_title(&tr("Choose a Template"));
-            status.set_description(Some(&tr(
-                "Start a new document, or open an OpenDocument text or a Pages document.",
-            )));
-        }
-        let gallery = opener.map(|o| Rc::new(crate::templates::Gallery::new(o.template)));
-        if let Some(gallery) = &gallery {
-            status.set_child(Some(gallery.widget()));
+        // The template gallery, as the window shows when it has no
+        // document (INT-01, INT-03), or the page of an app that opens none.
+        let gallery = opener.map(|o| {
+            Rc::new(crate::templates::Gallery::new(
+                &tr("Choose a Template"),
+                &tr("Start a new document, or open an OpenDocument text or a Pages document."),
+                o.template,
+            ))
+        });
+        let empty: gtk::Widget = if let Some(gallery) = &gallery {
+            let scrolled = gtk::ScrolledWindow::builder()
+                .hscrollbar_policy(gtk::PolicyType::Never)
+                .child(gallery.widget())
+                .build();
             // My Templates as they are now, which another window may have
             // added to.
             let shown = gallery.clone();
-            status.connect_map(move |_| shown.refresh());
+            scrolled.connect_map(move |_| shown.refresh());
+            scrolled.upcast()
         } else {
-            status.set_description(Some(&tr(
-                "This app is at an early stage of development and cannot open documents yet.",
-            )));
-        }
+            adw::StatusPage::builder()
+                .icon_name(info.id)
+                .title(info.name)
+                .description(tr(
+                    "This app is at an early stage of development and cannot open documents yet.",
+                ))
+                .build()
+                .upcast()
+        };
 
         let view = DocumentView::new();
         // The template gallery is wider than the pages need to be, and
         // must not keep the Inspector from fitting beside them (GNM-01).
         let stack = gtk::Stack::builder().hhomogeneous(false).build();
-        stack.add_named(&status, Some("empty"));
+        stack.add_named(&empty, Some("empty"));
 
         if let Some(popover) = menu_button.popover().and_downcast::<gtk::PopoverMenu>() {
             popover.add_child(&controls.go_to, "go-to-page");
