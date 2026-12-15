@@ -12,15 +12,14 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Shapes cast curved shadows of their own outline, and the pointer shows what a press does (#417)
+* Brought the records up to date with PR 415 (#416)
 * Lined up the template chooser on the left, as in Pages (#415)
 * Brought the records up to date with PR 412 (#414)
 * Accents typed with dead keys work in the text fields of Desk on KDE Plasma (#412)
 * Brought the records up to date with PR 410 (#411)
 * Accents typed with dead keys work in Desk Writer on KDE Plasma (#410)
 * Bump the actions group across 1 directory with 2 updates (#347)
-
-## Changes in nightly (2026-12-14)
-
 * Recorded the maker's answers to D-005, D-006, D-038 and D-039 (#409)
 * Updated the agent kit to version 2.0.10 (#408)
 * Updated the agent kit to version 2.0.9 (#407)
