@@ -72,7 +72,16 @@ impl GradientBar {
             let Some((x, _)) = gesture.start_point() else {
                 return;
             };
+            // The closed hand while a stop is dragged, as GNOME shows a
+            // drag.
+            this.area.set_cursor_from_name(Some("grabbing"));
             this.move_current(this.at(x + dx));
+        });
+        let weak = Rc::downgrade(&this);
+        drag.connect_drag_end(move |_, _, _| {
+            if let Some(this) = weak.upgrade() {
+                this.area.set_cursor_from_name(None);
+            }
         });
         this.area.add_controller(drag);
         let keys = gtk::EventControllerKey::new();

@@ -37,6 +37,7 @@ pub use comments::{CommentTarget, ReviewItem};
 pub use drawing::{DRAWING_WIDTHS, DrawingPick, DrawingTools};
 pub(crate) use gallery::ARROW_RADIUS as GALLERY_ARROW_RADIUS;
 pub(crate) use model3d::HANDLE_RADIUS as MODEL_HANDLE_RADIUS;
+pub(crate) use shape_controls::CONTROL_RADIUS;
 mod connections;
 mod copies;
 mod custom_formats;
@@ -57,6 +58,7 @@ mod points;
 mod printing;
 mod screen;
 mod sections;
+mod shape_controls;
 mod slider_drag;
 mod slides;
 mod speech;
@@ -526,6 +528,8 @@ struct State {
     object_drag: Option<objects::ObjectDrag>,
     /// A drag of the handle that turns a 3D object (W116).
     model_turn: Option<model3d::ModelTurn>,
+    /// A drag of a green control of a shape (OBJ-11).
+    control_drag: Option<shape_controls::ControlDrag>,
     /// The slider of an interactive chart being dragged (B-084).
     slider_drag: Option<slider_drag::SliderDrag>,
     /// The animation of a 3D model as it plays (W116).
@@ -770,6 +774,7 @@ impl TextEditor {
                 objects: Vec::new(),
                 object_drag: None,
                 model_turn: None,
+                control_drag: None,
                 slider_drag: None,
                 model_playing: None,
                 marquee: None,
@@ -4855,10 +4860,12 @@ impl TextEditor {
             let Some((x, y)) = gesture.start_point() else {
                 return;
             };
+            this.show_grabbing();
             let copying = cell_drag::copying(gesture.current_event_state());
             if this.drag_cells(dx, dy, copying)
                 || this.drag_slider(x + dx, y + dy)
                 || this.drag_model(x + dx, y + dy)
+                || this.drag_shape_control(x + dx, y + dy)
                 || this.drag_alpha(dx, dy)
                 || this.drag_drawing(dx, dy)
                 || this.drag_pen(dx, dy)
@@ -4903,6 +4910,7 @@ impl TextEditor {
             this.end_object_drag();
             this.end_slider_drag();
             this.end_model_drag();
+            this.end_control_drag();
             this.end_marquee();
             this.end_guide_drag();
             this.end_alpha_drag();
@@ -4911,9 +4919,15 @@ impl TextEditor {
             this.end_points_drag();
             this.end_connection_drag();
             this.end_item_drag();
-            let mut state = this.state.borrow_mut();
-            state.drag_from = None;
-            state.adding = false;
+            {
+                let mut state = this.state.borrow_mut();
+                state.drag_from = None;
+                state.adding = false;
+            }
+            // The pointer of what a press does where the drag ended.
+            if let Some((x, y)) = gesture.start_point() {
+                this.show_pointer(x + dx, y + dy);
+            }
         });
         self.attach(drag);
     }
@@ -4921,8 +4935,9 @@ impl TextEditor {
     /// Shows by the pointer what a press under it does, as GTK names its
     /// pointers: resize over a handle, move over a selected object, the
     /// hand over a link that a click follows, and the text pointer over
-    /// text (OBJ-33). Drawing, the pen and Instant Alpha keep their cross,
-    /// and a drag keeps the pointer it started with.
+    /// text (OBJ-33). Drawing, the pen and Instant Alpha keep their cross.
+    /// A drag keeps the pointer it started with, but for the closed hand
+    /// of `show_grabbing`, until it ends.
     fn follow_pointer(&self) {
         // Where the pointer last was, to show again what a press does
         // when the selection changes under it.
@@ -4951,6 +4966,21 @@ impl TextEditor {
                 this.show_pointer(x, y);
             }
         });
+    }
+
+    /// Shows the closed hand while something that was taken hold of is
+    /// dragged: objects being moved, a control of a shape, the handle
+    /// that turns a 3D object, or the label of a list item, as GNOME shows
+    /// a drag. Selected cells show theirs (TAB-26).
+    fn show_grabbing(&self) {
+        let grabbing = {
+            let state = self.state.borrow();
+            state.model_turn.is_some() || state.control_drag.is_some() || state.item_drag.is_some()
+        } || self.moving_objects();
+        let area = self.view.area();
+        if grabbing && area.cursor().and_then(|c| c.name()).as_deref() != Some("grabbing") {
+            area.set_cursor_from_name(Some("grabbing"));
+        }
     }
 
     /// Sets the pointer for a point of the area: see `follow_pointer`.

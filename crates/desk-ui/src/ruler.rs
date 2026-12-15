@@ -480,6 +480,11 @@ impl Ruler {
             drag.off = matches!(drag.marker, Some(Marker::Tab(_)))
                 && (y < -TEAR_OFF || y > f64::from(THICKNESS) + TEAR_OFF);
             drag.moved |= drag.off;
+            // The closed hand while a marker is dragged, as GNOME shows a
+            // drag.
+            if drag.moved && drag.marker.is_some() {
+                ruler.area.set_cursor_from_name(Some("grabbing"));
+            }
             ruler.state.borrow_mut().drag = Some(drag);
             ruler.area.queue_draw();
         });
@@ -491,6 +496,7 @@ impl Ruler {
                 let mut state = ruler.state.borrow_mut();
                 (state.drag.take(), state.format.clone())
             };
+            ruler.area.set_cursor_from_name(None);
             ruler.area.queue_draw();
             if drag.is_some_and(|d| d.guide) {
                 if let Some(editor) = edit() {
