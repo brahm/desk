@@ -6,7 +6,9 @@ in [decisions.md](decisions.md).*
 
 Desk is a free office suite for GNOME: Desk Writer, Desk Tables and Desk
 Slides. Its target is **feature parity with the current iWork**: Pages,
-Numbers and Keynote 15.4, the versions checked on a Mac on 2026-11-16.
+Numbers and Keynote 16.0, the versions on the maker's Mac since December
+2026. Until 2026-12-15 it was 15.4, the versions checked on a Mac on
+2026-11-16 (D-045).
 
 ## The rules of the target
 
@@ -21,14 +23,21 @@ Numbers and Keynote 15.4, the versions checked on a Mac on 2026-11-16.
    with AI,** is kept as in rule 2: wrap direction, split cells, the 3D
    chart scene with light, tracking of format changes, Instant Alpha, the
    Proofreader (D-003).
-4. **Features that need AI, an online service or a payment are out of
-   scope but not discarded.** They stay in the parity matrices with their
+4. **Features that need AI, an online service or a payment** are out of
+   scope but not discarded. They stay in the parity matrices with their
    mark and reason, and the architecture must not rule them out (D-004).
+   Desk has no AI of its own, and its users may still use AI on Desk.
+   External AI agents work in its documents through the Model Context
+   Protocol (MCP). In Desk, MCP needs no subscription, account or online
+   service (D-046).
 5. **Features tied to Apple platforms** (Touch ID, Handoff, AirDrop,
    Shortcuts, Apple Books) are "not applicable to GNOME"; where GNOME has
    an equivalent, the equivalent is a row of the matrix (D-005).
 6. **A new release of iWork** is a review of the inventory, not a change
-   of target in the middle of a phase (D-006).
+   of target in the middle of a phase (D-045). The review of 16.0 was made
+   on 2026-12-15. It compared every topic of the three user guides with
+   the same topic of 15.4. Nothing was removed or moved to the
+   subscription. What is new is in the inventory.
 
 ## Who Desk is for
 
@@ -58,7 +67,7 @@ follows the GNOME HIG and marks it for review at each new Libadwaita
 | --- | --- | --- |
 | Desk | ODT, ODS, ODP with the Desk extensions | ODT read and written; ODS and ODP not yet |
 | iWork '09 | `.pages`, `.numbers`, `.key` of iWork 9 | Pages only |
-| Current iWork | `.pages`, `.numbers`, `.key` of iWork 15 | None |
+| Current iWork | `.pages`, `.numbers`, `.key` of the current iWork | None |
 | Microsoft Office, current | `.docx`, `.xlsx`, `.pptx` | None |
 | LibreOffice and OpenOffice, current | ODF as they write it | ODT only |
 
@@ -67,14 +76,14 @@ follows the GNOME HIG and marks it for review at each new Libadwaita
   EPUB. It does not write iWork files.
 - The other exports of iWork are out of scope by that decision and stay
   marked in the matrices: RTF, plain text, CSV and TSV, images, movie,
-  animated GIF, HTML, and the older Office formats (`.doc`, `.xls`,
-  `.ppt`).
+  animated GIF, HTML, the older Office formats (`.doc`, `.xls`, `.ppt`),
+  and the Keynote Interchange Format of Keynote 16.0 (`.keyx`).
 - The reader of current iWork files follows the clean-room rules of D-011.
 
 ## Verification
 
 Checking has two references (D-020). Validations, interface tests and the
-documents made to compare parity are made on a Mac with iWork 15.4; the
+documents made to compare parity are made on a Mac with iWork 16.0; the
 cases made with Pages '09 for features that both versions have are redone
 there, and the old ones remain as tests of the reader of iWork '09 files.
 Features that only iWork '09 has are tested, and their parity documents

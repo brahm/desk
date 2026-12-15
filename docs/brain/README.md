@@ -103,4 +103,5 @@ note was last made true.
 | --- | --- | --- | --- |
 | [Dead keys on Wayland](dead-keys-on-wayland.md) | Since GTK 4.20, GTK on Wayland does not compose dead keys. With no input method running, as in KDE Plasma by default, "não" comes out "nao". Desk composes them itself, in the document and in the text fields (D-041, B-111). | input, keyboard, wayland, gtk, kde | 2026-12-14 |
 | [Glossary](glossary.md) | The words of Desk: what each means here, and the word not to use for it. | vocabulary | 2026-12-09 |
+| [iWork 16.0](iwork-16.md) | Pages, Numbers and Keynote 16.0 add one feature for everyone, the Keynote Interchange Format (`.keyx`). The rest of what is new needs the Apple Creator Studio subscription: the assistant, MCP for external AI agents and premium videos. Nothing of 15.4 was removed or moved to the subscription (D-045). | iwork, target, reference, mcp, keynote, numbers, pages | 2026-12-15 |
 <!-- brain:index end -->

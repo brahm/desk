@@ -8,21 +8,22 @@ refined row by row when a phase starts.
 
 ## How a phase runs
 
-1. **Start:** list the rows of the inventory in the phase, and for each one
-   the rows of the parity matrix that test it; write the missing matrix
-   rows; specify the ODF extensions the phase needs in
+1. At the start, list the rows of the inventory in the phase, and for
+   each one the rows of the parity matrix that test it. Write the missing
+   matrix rows. Specify the ODF extensions the phase needs in
    [odf-extensions.md](odf-extensions.md).
-2. **Work:** each feature comes with tests, comments by the standard of
-   [CONTRIBUTING.md](../CONTRIBUTING.md), and its row of the inventory
-   updated. Behaviour is checked against iWork 15.4 on the Mac, and against
-   iWork 9.3 on the Lion virtual machine for the features only iWork '09
-   has (D-020).
-3. **Anything left undone** gets a row in
+2. During the work, each feature comes with tests, comments by the
+   standard of [CONTRIBUTING.md](../CONTRIBUTING.md), and its row of the
+   inventory updated. Check behaviour against iWork 16.0 on the Mac. For
+   the features only iWork '09 has, check it against iWork 9.3 on the
+   Lion virtual machine (D-020).
+3. Give anything left undone a row in
    [`backlog/deferred.tsv`](backlog/README.md) in the same pull request,
-   and the owner is told.
-4. **End:** the backlog of the phase is worked, then
-   `scripts/check-backlog.py --phase NAME` and `scripts/check-all.sh` pass. A row
-   that still cannot be done moves to a named phase, with the owner told.
+   and tell the maker.
+4. At the end, work the backlog of the phase, until
+   `scripts/check-backlog.py --phase NAME` and `scripts/check-all.sh` pass.
+   A row that still cannot be done moves to a named phase, and the maker
+   is told.
 
 ## Where Desk is
 
@@ -82,24 +83,27 @@ W2 resumed the same day.
 | **RV** Code review | The code of every crate read for bugs and optimizations in six batches (D-027): panics on malformed files, data lost on the way in and out, wrong results, undo, performance, leaks in the interface, duplicated code; each fix with a regression test; the risk lints of the format libraries on in the CI (D-028) | - | 8 |
 | **K1** Project kit | The agent project kit adopted (D-035): its rules in one `AGENTS.md`, its skills, hooks, checks and records; the inventory in its columns under `docs/inventory/`; its dashboard at `/painel/` and in the owner's Artifact | - | 1 |
 | **SA** Security audit | The audits the kit runs when it is adopted (D-037): `ponytail-audit` and a standard `security-audit`, starting with the code written after RV (W3 to W6) and the file readers, each finding fixed with a test or kept in `docs/security/` | - | 3 |
-| **X1** Across the apps and 1.0 | Live links of charts and tables between documents (D-002), copy and paste among the apps, comments of the existing code brought to the standard, final parity report | - | 3 |
+| **X1** Across the apps and 1.0 | Live links of charts and tables between documents (D-002), copy and paste among the apps, comments of the existing code brought to the standard, the MCP server that lets external AI agents work in the documents of the three apps (D-046), final parity report | 3 | 7 |
 
-**Estimate: about 82 working days with the apps in sequence**, which puts
-parity in early February 2027; between 64 and 104 days depending on the file readers, which are the least known
-part. It starts from the estimate of 2026-11-16 (about 50 days at the pace
-of the first 17 days of the project) and adds what that estimate did not
-count: the change of window, the readers of current iWork and of Numbers
-and Keynote '09, the Office filters for three apps, the reference cases
+**Estimate: about 86 working days with the apps in sequence**, which puts
+parity in early February 2027. It is between 68 and 108 days depending on
+the file readers, which are the least known part. It starts from the
+estimate of 2026-11-16, about 50 days at the pace of the first 17 days
+of the project. To that it adds what the estimate did not count: the
+change of window, the readers of current iWork and of Numbers and
+Keynote '09, the Office filters for three apps, the reference cases
 redone on 15.4, and the documentation. On 24 November it gained the 8
-days of RV, the code review (5 to 10), and on 9 December the day of K1,
-the adoption of the project kit, and the 3 of SA, the security audit
-that follows it (D-037). It is an estimate, not a
-commitment, and each phase corrects it when it ends.
+days of RV, the code review (5 to 10). On 9 December it gained the day
+of K1, the adoption of the project kit, and the 3 of SA, the security
+audit that follows it (D-037). On 15 December it gained the 4 days of
+the MCP server, which entered the scope with the review of iWork 16.0
+(D-046). It is an estimate, not a commitment, and each phase corrects it
+when it ends.
 
 ## Out of scope, kept on record
 
-72 rows of the inventory are out of the phases: features that need AI, an
-online service or a payment (D-004), exports other than ODF, Microsoft
-Office, PDF and EPUB (D-019), and features tied to Apple platforms
+79 rows of the inventory are out of the phases. Some need AI, an online
+service or a payment (D-004). Some are exports other than ODF, Microsoft
+Office, PDF and EPUB (D-019). The others are tied to Apple platforms
 (D-005). They keep their rows and their reason. Taking one back in is a
 new decision in [decisions.md](decisions.md).

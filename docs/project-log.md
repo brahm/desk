@@ -5827,6 +5827,49 @@ Insert menu. *Consequences:* the items of the old + did work in the
 tests on X11; why they did nothing on the maker's computer is B-120,
 and the beta 0.8.0~beta7 tells whether Add Page works there.
 
+### The target moves to iWork 16.0, and Desk opens to AI agents (15 December)
+
+**D-045: the target version is 16.0 of Pages, Numbers and Keynote (15
+December, the maker).** *Why:* Apple published iWork 16.0 while the
+inventory of Pages was being checked against Desk Writer, and the Mac of
+the maker already runs it, so a check against 15.4 can no longer be made
+there. Asked whether to keep 15.4, the maker chose 16.0. *What changed:*
+the review that D-006 asked of a new release was made on the user guides:
+every topic of Pages (190), Numbers (174) and Keynote (179) 16.0 was
+compared with the same topic of 15.4. For everyone, 16.0 brings bug
+fixes and one feature, the Keynote Interchange Format (`.keyx`), which
+Keynote exports and opens. The rest is for subscribers of Apple Creator
+Studio: the assistant, MCP for external AI agents, premium videos of the
+Content Hub, and in Numbers a table or suggested charts made by the
+assistant. No topic left the guides and no free feature gained the mark
+of the subscription. *Consequences:* what was checked against 15.4
+stands, and the records that name 15.4 as the version of a check stay as
+written. The pages that state the target name 16.0. Seven rows entered
+the inventory out of scope: the assistant and the premium videos in each
+app (D-004) and `.keyx` in Desk Slides (D-019). Whether Desk Slides
+opens `.keyx` is left to the maker, since D-010 names the families of
+files Desk reads. The guide tells only what Apple wrote down, so the
+places of the controls of Pages 16.0 are still being read on the screen
+of the Mac. The note [iwork-16](brain/iwork-16.md) keeps what the review
+found and how to repeat it.
+
+**D-046: external AI agents work in the documents of Desk through MCP
+(15 December, the maker).** *Why:* the maker saw that iWork 16.0 has
+MCP. Desk gets no AI feature of its own (D-004), and the maker does not
+want that to keep the users of Desk from using AI on it. *What changed:*
+the MCP server entered the scope with one row for each app (W175, T197,
+S197). It follows iWork 16.0, where it is in Settings > General: off at
+first, an address to copy, each agent approved by the user the first
+time, the list of connections with Disconnect, and the changes of an
+agent undone like those of the user. In Desk it needs no subscription,
+account or online service. *Consequences:* asked for the phase, the
+maker chose X1, where the server is made once for the three apps, so T1
+stays the next phase. The plan gained 4 days, and the forecast moved from
+27 to 31 January 2027. Nothing was built in this change: the tools an
+agent gets, the transport and what the Flatpak sandbox must allow are
+specified when X1 starts, and the server is a new trust boundary for the
+security review.
+
 ## What changed direction, and what it cost
 
 | Date | Change | What was redone or set aside |
@@ -5842,6 +5885,7 @@ and the beta 0.8.0~beta7 tells whether Add Page works there.
 | 16 Nov | Portuguese to English for everything in the repository | Matrices, `docs/interface`, mockup scripts |
 | 24 Nov | Development paused after pull request 200 for a review of all the code (RV) | W2 waits; 8 days added to the plan |
 | 14 Dec | Ponytail level full to lite (D-040) | Nothing redone: the level applies to the code written from now on |
+| 15 Dec | iWork 15.4 to iWork 16.0 as the target (D-045), and MCP for external AI agents into the scope (D-046) | Nothing redone: 16.0 removed nothing of 15.4; 4 days added to the plan for the MCP server |
 
 What did not change in seventeen days: Rust, GTK and Libadwaita; ODF with
 extensions as the native format; the shared engine under three apps; the
