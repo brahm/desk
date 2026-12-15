@@ -12,6 +12,8 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Green controls change a selected shape, and a drag shows the closed hand (#419)
+* Brought the records up to date with PR 417 (#418)
 * Shapes cast curved shadows of their own outline, and the pointer shows what a press does (#417)
 * Brought the records up to date with PR 415 (#416)
 * Lined up the template chooser on the left, as in Pages (#415)
