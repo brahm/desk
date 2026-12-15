@@ -1,0 +1,57 @@
+# iWork 16.0
+
+> Pages, Numbers and Keynote 16.0 add one feature for everyone, the Keynote Interchange Format (`.keyx`). The rest of what is new needs the Apple Creator Studio subscription: the assistant, MCP for external AI agents and premium videos. Nothing of 15.4 was removed or moved to the subscription (D-045).
+
+Tags: iwork, target, reference, mcp, keynote, numbers, pages
+Updated: 2026-12-15
+
+## What we know
+
+- Apple keeps the user guide of each version online. The current one is
+  at `https://support.apple.com/guide/pages/toc`, and an older one at
+  `https://support.apple.com/guide/pages/toc/15.4/mac`, with `numbers`
+  or `keynote` in the place of `pages`. A topic keeps its id from one
+  version to the next, so two versions compare topic by topic. That is
+  how 16.0 was reviewed on 2026-12-15: 190 topics of Pages, 174 of
+  Numbers and 179 of Keynote, each against the same topic of 15.4.
+- For everyone, 16.0 brings bug fixes and one feature. Keynote exports
+  Keynote X (beta) in File > Export To and opens `.keyx` files. The
+  format is JSON, made for agents and automation, and holds most of what
+  a presentation has. Desk neither opens nor writes it (S200, D-047).
+- For subscribers, each app gets three topics: Use intelligence
+  features, Use the assistant, and Connect external agents. The
+  assistant is a sidebar that writes and changes content from a request
+  in plain language; it asks for macOS 27. In Numbers it also makes a
+  table from a description and suggests charts, from the Table and Chart
+  buttons of the toolbar. The Content Hub gets premium videos, which
+  carry a watermark without the subscription. These are out of scope
+  (W176, W177, T198, T199, S198, S199, D-004).
+- MCP in iWork 16.0 is in Settings > General. Allow external assistants
+  to connect is off at first. Copy URL gives the address an agent uses.
+  Each agent asks for approval the first time, with Touch ID or the
+  password. Show Connections lists the agents, each with Disconnect. An
+  agent has the open documents, and the user undoes its changes like
+  their own. Desk does the same with no subscription (D-046; W175, T197,
+  S197).
+- No topic left the guides and no feature that was free gained the mark
+  of the subscription. The guide of formulas and functions is still the
+  15.4 edition, so Numbers 16.0 has no new function.
+- A few names changed. Send Copy of the Share menu is now Send a Copy.
+  Show Usage Status of the menu Intelligence Features is now Show Usage,
+  with Reset Permissions beside it. The handles of Record Audio are
+  orange in Pages and green in Numbers; they were blue. The guide of
+  Pages now says the toolbar starts with the Sidebar button and the name
+  of the document, where it said the View button and the Zoom menu.
+- A guide tells only what Apple wrote down. A control that moved without
+  a line in the guide shows only on the screen of the Mac, which has
+  Pages 16.0 (7052.0.68) since December 2026.
+
+## Why it matters
+
+A new release of iWork is a review of the inventory (D-045). This note
+says how the review of 16.0 was made and what it found, so that the next
+one starts from the same comparison and not from memory.
+
+## Related
+
+- [glossary](glossary.md): the target and the two machines.

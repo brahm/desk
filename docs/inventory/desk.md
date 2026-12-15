@@ -20,8 +20,8 @@ them here: `feature` for `item`, `status_in_desk` for `status`, and
 | `id` | `W`, `T` or `S` and a number, never reused; the same ids as the reports of 2026-11-16 |
 | `area` | The area of the report the item belongs to |
 | `item` | The feature, in one sentence |
-| `in_iwork` | Whether the feature is equal, different, only in '09 or only in 15 |
-| `target` | What Desk follows: 15.4; the '09 in the form of the 15; 15.4 plus what the '09 did; equal in both; or a decision of the project |
+| `in_iwork` | Whether the feature is equal, different, only in '09, only in 15 (the current iWork up to 15.4) or only in 16 (new in 16.0) |
+| `target` | What Desk follows: 15.4; the '09 in the form of the 15; 15.4 plus what the '09 did; equal in both; 16.0 for what came with it; or a decision of the project. The target is 16.0 since D-045, and 16.0 changed nothing that the rows with 15.4 describe, so they keep it |
 | `rule` | The decision of [decisions.md](../decisions.md) that sets the target |
 | `scope` | `In`; `Out: reason` (kept on record, not built: AI, an online service or a payment, D-004; an export left out, D-019); or `Not applicable to GNOME (D-005)` and `Not applicable to this app`. Any value but `In` and `Out…` counts as not applicable |
 | `status` | For a row in scope: `Done`, `Partial`, `Started` (the engine exists, the app does not use it yet) or `Missing`. Rows out of scope keep `Out of scope` or `Not applicable`, which the dashboard does not read |

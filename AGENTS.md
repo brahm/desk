@@ -100,10 +100,11 @@ These come from the decisions of the project and hold beside the rules
 above. Where one of them is more specific, it wins. They keep the numbers
 they had before kit 2.0, so that the decisions citing them stay right.
 
-25. Target. Feature parity with Pages, Numbers and Keynote 15.4, by the
+25. Target. Feature parity with Pages, Numbers and Keynote 16.0, by the
     rules of [docs/goals.md](docs/goals.md). Features that need AI, an
     online service or a payment are out of scope: do not implement them,
-    and do not delete their rows (D-001 to D-006).
+    and do not delete their rows (D-001 to D-005, D-045). Desk has no AI
+    of its own, and external AI agents reach it through MCP (D-046).
 26. Layers ([docs/architecture.md](docs/architecture.md)): GTK only in
     `desk-ui` and the apps; the MPL crates (`desk-odf`, `desk-iwork`,
     `desk-formula`, `desk-3d`, `desk-ooxml`) depend on no other Desk

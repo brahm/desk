@@ -2,7 +2,7 @@
 # from the repository.
 
 title = "Painel do Desk"
-target = "paridade com Pages, Numbers e Keynote 15.4"      # shown as "N of M items of <target>"
+target = "paridade com Pages, Numbers e Keynote 16.0"      # shown as "N of M items of <target>"
 repo = "brahm/desk"                            # owner/name on GitHub, or "" for none
 site = "https://brahm.github.io/desk/"                                  # link in the footer, or ""
 timezone = "America/Sao_Paulo"

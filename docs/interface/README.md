@@ -6,7 +6,7 @@ components. It gives the place of every command of iWork '09, and the work
 that takes the three apps there.*
 
 The goal of Desk is feature parity with the current iWork, Pages, Numbers
-and Keynote 15.4 (D-001), and not a copy of its interface. The window
+and Keynote 16.0 (D-001, D-045), and not a copy of its interface. The window
 follows the GNOME HIG and uses the widgets of Libadwaita 1.10 (GNOME 51)
 wherever one exists (D-007). From iWork it keeps what makes someone who
 comes from it feel at home: the names, the order of things, the Inspector,
