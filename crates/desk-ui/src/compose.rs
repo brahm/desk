@@ -12,7 +12,7 @@
 //! first, and a dead key it leaves reaches the window, which starts a
 //! sequence of the simple input method of GTK.
 
-use std::cell::Cell;
+use std::cell::RefCell;
 use std::rc::Rc;
 
 use glib::translate::IntoGlib;
@@ -31,22 +31,26 @@ pub(crate) fn is_compose_key(key: gdk::Key) -> bool {
 /// method leaves.
 pub(crate) fn attach(window: &gtk::Window) {
     let compose = gtk::IMContextSimple::new();
-    let composing = Rc::new(Cell::new(false));
+    // The field of the sequence open, if one is.
+    let open: Rc<RefCell<Option<glib::WeakRef<gtk::Widget>>>> = Rc::default();
 
     // A dead key that no field took bubbles up to the window.
     let start = gtk::EventControllerKey::new();
-    let (context, open) = (compose.clone(), composing.clone());
+    let (context, field_of) = (compose.clone(), open.clone());
     start.connect_key_pressed(move |keys, key, _, _| {
-        let field = keys.widget().and_then(|w| w.root()).and_then(|r| r.focus());
-        if !is_compose_key(key) || field.as_ref().and_then(writable).is_none() {
+        let field = keys
+            .widget()
+            .and_downcast::<gtk::Window>()
+            .and_then(|w| GtkWindowExt::focus(&w));
+        let Some(field) = field.filter(|f| is_compose_key(key) && writable(f).is_some()) else {
             return glib::Propagation::Proceed;
-        }
-        context.set_client_widget(field.as_ref());
+        };
+        context.set_client_widget(Some(&field));
         if keys
             .current_event()
             .is_some_and(|event| context.filter_keypress(&event))
         {
-            open.set(true);
+            *field_of.borrow_mut() = Some(field.downgrade());
             return glib::Propagation::Stop;
         }
         glib::Propagation::Proceed
@@ -57,9 +61,11 @@ pub(crate) fn attach(window: &gtk::Window) {
     // the letter without its accent.
     let sequence = gtk::EventControllerKey::new();
     sequence.set_propagation_phase(gtk::PropagationPhase::Capture);
-    let (context, open) = (compose.clone(), composing.clone());
+    let (context, field_of) = (compose.clone(), open.clone());
     sequence.connect_key_pressed(move |keys, _, _, _| {
-        if open.get()
+        // Read before the key, whose letter clears it.
+        let composing = field_of.borrow().is_some();
+        if composing
             && keys
                 .current_event()
                 .is_some_and(|event| context.filter_keypress(&event))
@@ -71,18 +77,23 @@ pub(crate) fn attach(window: &gtk::Window) {
     });
     window.add_controller(sequence);
 
-    // A sequence ends with its letter, or when it is dropped: the focus
-    // leaving the window drops it.
+    // A sequence ends with its letter, which goes in the field that began
+    // it, or when it is dropped.
     // shortcut: the field does not show the accent pending while a
     // sequence is open, only the letter it gives; upgrade when a user
     // misses it, by drawing the preedit over the field.
-    let open = composing.clone();
-    compose.connect_preedit_end(move |_| open.set(false));
-    let open = composing.clone();
-    let weak = window.downgrade();
+    // The end of the preedit comes just before the letter; a sequence
+    // dropped, as by Escape, gives none, and ends once the key is done.
+    let field_of = open.clone();
+    compose.connect_preedit_end(move |_| {
+        let field_of = field_of.clone();
+        glib::idle_add_local_once(move || {
+            field_of.borrow_mut().take();
+        });
+    });
+    let field_of = open.clone();
     compose.connect_commit(move |_, text| {
-        open.set(false);
-        let field = weak.upgrade().and_then(|w| GtkWindowExt::focus(&w));
+        let field = field_of.borrow_mut().take().and_then(|f| f.upgrade());
         match field.as_ref().and_then(writable) {
             Some(Field::Line(editable)) => {
                 editable.delete_selection();
@@ -98,10 +109,18 @@ pub(crate) fn attach(window: &gtk::Window) {
             None => {}
         }
     });
-    let context = compose.clone();
+    // The focus moving to another widget, or leaving the window, drops
+    // the sequence.
+    let drop_sequence = move || {
+        if open.borrow_mut().take().is_some() {
+            compose.reset();
+        }
+    };
+    let drop = drop_sequence.clone();
+    window.connect_focus_widget_notify(move |_| drop());
     window.connect_is_active_notify(move |window| {
         if !window.is_active() {
-            context.reset();
+            drop_sequence();
         }
     });
 }

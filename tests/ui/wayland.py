@@ -50,16 +50,16 @@ FIELD_KEYS = [
 ]
 
 
-def field_text(app, text):
-    """The field of the app, other than the document, whose text is text."""
+def field_texts(app):
+    """The texts of the fields of the app, other than the document."""
+    texts = []
     for node in walk(app):
         if node.get_role() in (Atspi.Role.ENTRY, Atspi.Role.TEXT) and node.get_name() != "Letter.odt":
             try:
-                if text_of(node) == text:
-                    return node
+                texts.append(text_of(node))
             except Exception:
                 continue
-    return None
+    return texts
 
 
 def main():
@@ -115,13 +115,9 @@ def main():
         )
         subprocess.run(["wtype", *FIELD_KEYS], env=env, check=True)
         deadline = time.monotonic() + 10
-        while field_text(app, "não é") is None and time.monotonic() < deadline:
+        while "não é" not in field_texts(app) and time.monotonic() < deadline:
             time.sleep(0.2)
-        fields = [
-            text_of(n)
-            for n in walk(app)
-            if n.get_role() in (Atspi.Role.ENTRY, Atspi.Role.TEXT) and n.get_name() != "Letter.odt"
-        ]
+        fields = field_texts(app)
         check(
             f"dead keys compose in a text field without an input method on Wayland (B-111): {fields!r}",
             "não é" in fields,
