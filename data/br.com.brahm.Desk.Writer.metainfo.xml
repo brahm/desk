@@ -810,6 +810,15 @@
     <mediatype>application/vnd.apple.pages</mediatype>
   </provides>
   <releases>
+    <release version="0.8.0~beta4" date="2026-12-15" type="development">
+      <description>
+        <p>Fixes of the fourth beta:</p>
+        <ul>
+          <li>A shape that is not a rectangle casts a curved shadow of its own outline, not of its frame</li>
+          <li>The pointer shows what a press does: it resizes over a handle, moves over an object, selects cells over a table, follows a link, or places the cursor in text</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.8.0~beta3" date="2026-12-14" type="development">
       <description>
         <p>A fix of the fourth beta:</p>

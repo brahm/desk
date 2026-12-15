@@ -154,38 +154,38 @@ impl TextEditor {
     /// Answers a press on an arrow of the selected gallery by showing the
     /// picture before or after; returns whether the press was on one.
     pub(super) fn press_gallery_arrow(&self, page: usize, x: f32, y: f32) -> bool {
-        let reach = (ARROW_RADIUS / self.view.scale()) as f32;
-        let step = {
-            let state = self.state.borrow();
-            let [id] = state.objects[..] else {
-                return false;
-            };
-            let Some((on, placed)) = find(&state.layout, id) else {
-                return false;
-            };
-            let Some(gallery) = placed.object.gallery() else {
-                return false;
-            };
-            if on != page || placed.object.locked {
-                return false;
-            }
-            // A handle under the press is the handle's.
-            let handle_reach = (REACH / self.view.scale()) as f32;
-            if handles(placed).iter().any(|(_, (hx, hy))| {
-                (hx - x).abs() <= handle_reach && (hy - y).abs() <= handle_reach
-            }) {
-                return false;
-            }
-            gallery_arrows(placed)
-                .iter()
-                .position(|(ax, ay)| (ax - x).hypot(ay - y) <= reach)
-                .map(|arrow| stepped(gallery, arrow == 1))
-        };
-        let Some(index) = step else {
+        let Some(index) = self.gallery_arrow_at(page, x, y) else {
             return false;
         };
         self.change_gallery("Show Image", |edit, id| edit.show_gallery_image(id, index));
         true
+    }
+
+    /// The picture that an arrow of the selected gallery under a point of
+    /// a page shows, if one is there.
+    pub(super) fn gallery_arrow_at(&self, page: usize, x: f32, y: f32) -> Option<usize> {
+        let reach = (ARROW_RADIUS / self.view.scale()) as f32;
+        let state = self.state.borrow();
+        let [id] = state.objects[..] else {
+            return None;
+        };
+        let (on, placed) = find(&state.layout, id)?;
+        let gallery = placed.object.gallery()?;
+        if on != page || placed.object.locked {
+            return None;
+        }
+        // A handle under the press is the handle's.
+        let handle_reach = (REACH / self.view.scale()) as f32;
+        if handles(placed)
+            .iter()
+            .any(|(_, (hx, hy))| (hx - x).abs() <= handle_reach && (hy - y).abs() <= handle_reach)
+        {
+            return None;
+        }
+        gallery_arrows(placed)
+            .iter()
+            .position(|(ax, ay)| (ax - x).hypot(ay - y) <= reach)
+            .map(|arrow| stepped(gallery, arrow == 1))
     }
 }
 

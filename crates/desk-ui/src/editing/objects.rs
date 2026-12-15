@@ -151,6 +151,38 @@ pub(super) fn handles(placed: &PlacedObject) -> Vec<(Handle, (f32, f32))> {
         .collect()
 }
 
+/// The pointer over a handle (OBJ-33): over a handle of the frame, the
+/// resize pointer of the side or corner it moves, turned with the object
+/// to the nearest of the eight ways; over the ends and the middle of a
+/// line, which a drag puts on a point, a cross.
+pub(super) fn handle_pointer(placed: &PlacedObject, handle: Handle) -> &'static str {
+    let (ux, uy) = match handle {
+        Handle::TopLeft => (-1.0, -1.0),
+        Handle::Top => (0.0, -1.0),
+        Handle::TopRight => (1.0, -1.0),
+        Handle::Right => (1.0, 0.0),
+        Handle::BottomRight => (1.0, 1.0),
+        Handle::Bottom => (0.0, 1.0),
+        Handle::BottomLeft => (-1.0, 1.0),
+        Handle::Left => (-1.0, 0.0),
+        Handle::Start | Handle::End | Handle::Bend => return "crosshair",
+    };
+    // Turned as PlacedObject::to_page turns the frame.
+    let (sin, cos) = placed.angle().sin_cos();
+    let (dx, dy): (f32, f32) = (ux * cos + uy * sin, -ux * sin + uy * cos);
+    let eighth = (dy.atan2(dx) / std::f32::consts::FRAC_PI_4).round();
+    [
+        "e-resize",
+        "se-resize",
+        "s-resize",
+        "sw-resize",
+        "w-resize",
+        "nw-resize",
+        "n-resize",
+        "ne-resize",
+    ][eighth.rem_euclid(8.0) as usize]
+}
+
 /// The outline and the handles of a selected object.
 pub(super) fn mark(page: usize, placed: &PlacedObject) -> ObjectMark {
     let to_page = |(x, y): (f32, f32)| {
@@ -2127,6 +2159,89 @@ impl TextEditor {
         }
     }
 
+    /// The pointer for a point of the area, by what a press there does,
+    /// as `press_object` decides it: the arrow over the arrows of a
+    /// gallery and the controls of a chart, which are buttons; the grab
+    /// pointer over the handle that turns a 3D object; the resize pointer
+    /// over a handle of a selected object; the cell pointer over the
+    /// cells of a table selected alone; the move pointer over an object a
+    /// press selects and drags; the text pointer over a text placeholder
+    /// and the text being edited; and the arrow over an object a press
+    /// only selects, locked or, in Screen View, not in the text. `None`
+    /// off the objects, where the text and its links decide.
+    pub(super) fn object_pointer(&self, x: f64, y: f64) -> Option<&'static str> {
+        let (page, px, py) = self.view.page_at(x, y)?;
+        let (px, py) = (px as f32, py as f32);
+        if self.gallery_arrow_at(page, px, py).is_some() {
+            return Some("default");
+        }
+        if self.model_turn_at(page, px, py).is_some() {
+            return Some("grab");
+        }
+        let reach = (REACH / self.view.scale()) as f32;
+        let screen = self.screen_view();
+        let state = self.state.borrow();
+        let in_text = |placed: &PlacedObject| placed.object.anchor == Anchor::InText;
+        if state.story.is_none() {
+            for &id in &state.objects {
+                if let Some((p, placed)) = find(&state.layout, id)
+                    && p == page
+                    && !placed.object.locked
+                    && (!screen || in_text(placed))
+                    && let Some((handle, _)) = handles(placed)
+                        .into_iter()
+                        .find(|(_, (hx, hy))| (hx - px).abs() <= reach && (hy - py).abs() <= reach)
+                {
+                    return Some(handle_pointer(placed, handle));
+                }
+            }
+        }
+        let id = hit(&state.layout, page, px, py, reach, state.selectable)?;
+        let head = Self::main_document(&state).text_box_head(id);
+        if state.story.as_ref().map(|m| m.story) == Some(Story::TextBox(head)) {
+            return Some("text");
+        }
+        let (_, placed) = find(&state.layout, id)?;
+        let alone = state.objects == [id];
+        if !placed.object.locked {
+            let (cx, cy) = (px - placed.x, py - placed.y);
+            if let Some(controls) = placed.chart.as_ref().and_then(|c| c.drawing.controls)
+                && (controls.press(cx, cy).is_some() || controls.on_slider(cx, cy))
+            {
+                return Some("default");
+            }
+            if alone
+                && placed
+                    .table
+                    .as_ref()
+                    .and_then(|t| t.cell_at(cx, cy))
+                    .is_some()
+            {
+                return Some("cell");
+            }
+        }
+        let linked = head != id || placed.object.text_box().is_some_and(|t| t.next.is_some());
+        let selected = state.objects.contains(&id);
+        if !screen && !linked && takes_placeholder_click(&placed.object, selected) {
+            return Some("text");
+        }
+        // A press keeps a selection that holds the object, or selects the
+        // object alone, and drags what of it is not locked; in Screen
+        // View, only when all of it is in the text.
+        let moved = !placed.object.locked
+            && (!screen
+                || if selected {
+                    state
+                        .objects
+                        .iter()
+                        .filter_map(|&s| find(&state.layout, s))
+                        .all(|(_, p)| in_text(p))
+                } else {
+                    in_text(placed)
+                });
+        Some(if moved { "move" } else { "default" })
+    }
+
     /// Answers a press on the pages: on a handle of a selected object, it
     /// starts resizing or rotating it; on an object, it selects it and
     /// starts moving it. Elsewhere the objects are deselected, and the
@@ -2718,6 +2833,85 @@ mod tests {
         assert!((hx - 150.0).abs() < 0.01 && (hy - 75.0).abs() < 0.01);
         let (x, y, w, h, _) = resize(&standing, Handle::Right, (150.0, 55.0), false, false);
         assert!(near((x, y, w, h), (90.0, 90.0, 120.0, 50.0)));
+    }
+
+    #[test]
+    fn obj_33_a_handle_shows_the_way_it_resizes() {
+        let flat = placed(0, Shape::Rectangle);
+        let pointers = BOX_HANDLES.map(|h| handle_pointer(&flat, h));
+        assert_eq!(
+            pointers,
+            [
+                "nw-resize",
+                "n-resize",
+                "ne-resize",
+                "e-resize",
+                "se-resize",
+                "s-resize",
+                "sw-resize",
+                "w-resize"
+            ]
+        );
+        // Turned a quarter counterclockwise, the right handle is at the
+        // top and the top right one at the top left.
+        let standing = placed(9000, Shape::Rectangle);
+        assert_eq!(handle_pointer(&standing, Handle::Right), "n-resize");
+        assert_eq!(handle_pointer(&standing, Handle::TopRight), "nw-resize");
+        // Turned an eighth, the right handle points up and right.
+        let leaning = placed(4500, Shape::Rectangle);
+        assert_eq!(handle_pointer(&leaning, Handle::Right), "ne-resize");
+        // The ends of a line are put on a point.
+        let line = placed(0, Shape::Line { rising: false });
+        assert_eq!(handle_pointer(&line, Handle::End), "crosshair");
+    }
+
+    #[test]
+    fn obj_33_the_pointer_shows_what_a_press_does() {
+        crate::with_gtk(|| {
+            let editor = TextEditor::new(
+                &crate::view::DocumentView::new(),
+                desk_model::Document::new_word_processing(),
+            );
+            editor.insert_shape(NewShape::Star);
+            let id = editor.selected_objects()[0];
+            let (page, placed) = {
+                let state = editor.state.borrow();
+                let (page, placed) = find(&state.layout, id).unwrap();
+                (page, placed.clone())
+            };
+            let at = |(x, y): (f32, f32)| {
+                editor
+                    .view
+                    .to_area(page, f64::from(x), f64::from(y))
+                    .unwrap()
+            };
+            let pointer = |spot| {
+                let (x, y) = at(spot);
+                editor.pointer_at(x, y)
+            };
+            let corner = placed.to_page(placed.width, placed.height);
+            assert_eq!(pointer(corner), "se-resize");
+            let middle = placed.center();
+            assert_eq!(pointer(middle), "move");
+            // Not selected, a press selects it and drags it at once.
+            editor.select_objects(Vec::new());
+            assert_eq!(pointer(corner), "move");
+            assert_eq!(pointer(middle), "move");
+            // Locked, it is selected but not moved nor resized.
+            editor.select_objects(vec![id]);
+            editor.lock_objects(true);
+            assert_eq!(pointer(middle), "default");
+            // Over the text of the body, the text pointer.
+            let (lx, ly) = {
+                let state = editor.state.borrow();
+                let line = &state.layout.pages[0].lines[0];
+                (
+                    line.origin.0 + line.line.x + 1.0,
+                    (line.top() + line.bottom()) / 2.0,
+                )
+            };
+            assert_eq!(pointer((lx, ly)), "text");
+        });
     }
 
     #[test]
