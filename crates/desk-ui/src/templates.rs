@@ -347,9 +347,10 @@ const INSET: i32 = 9;
 
 /// The template chooser of an empty window (INT-01, W018): its title, the
 /// templates of Basic, Stationery and My Templates, each a card that
-/// starts a new document, and Open, in one column that starts on the left.
+/// starts a new document, in one column that starts on the left, and Open
+/// in a bar under them.
 pub(crate) struct Gallery {
-    root: adw::Clamp,
+    root: adw::ToolbarView,
     mine: gtk::FlowBox,
     mine_section: gtk::Box,
     format: Option<TemplateFormat>,
@@ -434,20 +435,36 @@ impl Gallery {
         let (mine_section, mine) = section(&tr("My Templates"));
         mine_section.set_visible(false);
         column.append(&mine_section);
+        // Open stays in a bar under the templates, however many there
+        // are, and starts where the cards do.
         let open = gtk::Button::builder()
             .label(tr("_Open a Document…"))
             .use_underline(true)
             .action_name("app.open")
             .halign(gtk::Align::Start)
-            .margin_start(INSET)
+            .margin_top(6)
+            .margin_bottom(6)
+            .margin_start(12 + INSET)
+            .margin_end(12)
             .css_classes(["pill"])
             .build();
-        column.append(&open);
-        let root = adw::Clamp::builder()
-            .maximum_size(1000)
-            .tightening_threshold(800)
-            .child(&column)
+        let clamp = |child: &gtk::Widget| {
+            adw::Clamp::builder()
+                .maximum_size(1400)
+                .tightening_threshold(1000)
+                .child(child)
+                .build()
+        };
+        let scrolled = gtk::ScrolledWindow::builder()
+            .hscrollbar_policy(gtk::PolicyType::Never)
+            .vexpand(true)
+            .child(&clamp(column.upcast_ref()))
             .build();
+        let root = adw::ToolbarView::builder()
+            .content(&scrolled)
+            .bottom_bar_style(adw::ToolbarStyle::Raised)
+            .build();
+        root.add_bottom_bar(&clamp(open.upcast_ref()));
         let gallery = Self {
             root,
             mine,
@@ -459,7 +476,7 @@ impl Gallery {
     }
 
     /// The widget of the chooser.
-    pub fn widget(&self) -> &adw::Clamp {
+    pub fn widget(&self) -> &adw::ToolbarView {
         &self.root
     }
 
@@ -584,7 +601,11 @@ fn page() -> gtk::Box {
 fn card(name: &str, page: &gtk::Box, action: &str, target: &glib::Variant) -> gtk::Button {
     let label = gtk::Label::builder()
         .label(name)
+        .wrap(true)
+        .wrap_mode(gtk::pango::WrapMode::WordChar)
+        .lines(2)
         .ellipsize(gtk::pango::EllipsizeMode::End)
+        .justify(gtk::Justification::Center)
         .max_width_chars(14)
         .build();
     let content = gtk::Box::builder()
@@ -760,6 +781,10 @@ mod tests {
             let edge = left(pages[0]);
             // Not in the middle of the line of 1200 pixels.
             assert!(edge < 300.0, "the first card starts at {edge}");
+            // Open shows however many templates there are to scroll by.
+            let open = texts.last().unwrap();
+            assert!(open.has_css_class("pill"));
+            assert!(open.ancestor(gtk::ScrolledWindow::static_type()).is_none());
             for text in texts {
                 assert_eq!(
                     left(text),

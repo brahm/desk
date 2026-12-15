@@ -540,15 +540,11 @@ impl DocumentWindow {
             ))
         });
         let empty: gtk::Widget = if let Some(gallery) = &gallery {
-            let scrolled = gtk::ScrolledWindow::builder()
-                .hscrollbar_policy(gtk::PolicyType::Never)
-                .child(gallery.widget())
-                .build();
             // My Templates as they are now, which another window may have
             // added to.
             let shown = gallery.clone();
-            scrolled.connect_map(move |_| shown.refresh());
-            scrolled.upcast()
+            gallery.widget().connect_map(move |_| shown.refresh());
+            gallery.widget().clone().upcast()
         } else {
             adw::StatusPage::builder()
                 .icon_name(info.id)
