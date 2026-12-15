@@ -1,9 +1,9 @@
 # The interface of Desk
 
-*The window of Desk Writer, Desk Tables and Desk Slides: the layout chosen
-on 2026-11-16 (M+, decision D-008), the inventory of its components, the
-place of every command of iWork '09 in it, and the work that takes the
-three apps there.*
+*The window of Desk Writer, Desk Tables and Desk Slides. It holds the
+layout chosen on 2026-11-16 (M+, decision D-008) and the inventory of its
+components. It gives the place of every command of iWork '09, and the work
+that takes the three apps there.*
 
 The goal of Desk is feature parity with the current iWork, Pages, Numbers
 and Keynote 15.4 (D-001), and not a copy of its interface. The window
@@ -28,7 +28,7 @@ the window changes.
 
 ## The decision
 
-On 2026-11-16 the target of Desk became the current iWork (D-001), and two
+On 2026-11-16 the target of Desk became the current iWork (D-001). Two
 windows were drawn for it: N, close to the toolbar of iWork 15, and M, the
 same model put where the HIG puts each thing. M+ is M with the six object
 buttons back in the header bar, so that nothing the toolbar of iWork shows
@@ -83,8 +83,8 @@ The window has the same regions in the three apps.
 
 | Region | What it holds | Widget |
 | --- | --- | --- |
-| Navigation sidebar | A pane the height of the window, on the left, with its own header. The content switcher changes what it shows, and the + button adds a page or a slide. | `AdwOverlaySplitView`, `AdwToolbarView`, `AdwSidebar` |
-| Header bar | Only what concerns the whole window. At the start, the Sidebar button, the Insert menu and the Table, Chart, Text, Shape, Media and Comment buttons. In the middle, the title, with the folder as subtitle. At the end, Open documents, Find, Inspector and the main menu. Slides also has the Play button. It is not customizable. | `AdwHeaderBar`, `GtkMenuButton` |
+| Navigation sidebar | A pane the height of the window, on the left, with its own header. The content switcher changes what it shows. The + button adds a slide, a table or a chart. Writer has no + there. | `AdwOverlaySplitView`, `AdwToolbarView`, `AdwSidebar` |
+| Header bar | Only what concerns the whole window. At the start, the Sidebar button, Add Page in Writer, the Insert menu and the Table, Chart, Text, Shape, Media and Comment buttons. In the middle, the title, with the folder as subtitle. At the end, Open documents, Find, Inspector and the main menu. Slides also has the Play button. It is not customizable. | `AdwHeaderBar`, `GtkMenuButton` |
 | Document tabs | One tab for each open document of the app, under the header bar, shown when two or more are open. | `AdwTabView`, `AdwTabBar` |
 | Formula bar | Tables only, under the header bar: active cell, Function button and the content of the cell. Cancel and Accept appear while editing. | `GtkBox`, `GtkEntry` |
 | Document | The page, the canvas of the sheet, or the slide with the presenter notes under it. The zoom control sits over a corner, and in Writer the word count over its foot. | `GtkScrolledWindow`, `GtkOverlay` and the widget of the document |
@@ -104,7 +104,7 @@ header bar. The small screen notice uses the same kind of banner.
 
 | App | Pages that the content switcher shows | What the + button adds |
 | --- | --- | --- |
-| Writer | Pages (thumbnails), Styles, Comments, Search results | A page of the template |
+| Writer | Pages (thumbnails), Table of Contents, Styles, Comments, Search results | None. Add Page is in the header bar, as in the toolbar of Pages 15.4. |
 | Tables | The tables and charts of the current sheet, Table styles, Comments, Search results, Formula list | A table or a chart; sheets are added from the bottom bar |
 | Slides | Navigator, Outline, Master slides, Comments, Search results | A slide, from a master slide |
 

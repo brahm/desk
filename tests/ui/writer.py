@@ -710,6 +710,7 @@ def main():
     gnome_window(work)
     two_level_inspector(work)
     sidebar_pages(work)
+    add_page_and_new_style(work)
     document_controls(work)
     inventory_commands(work)
     header_and_menus(work)
@@ -2760,19 +2761,16 @@ def gnome_window(work):
         document = find(app, Atspi.Role.TEXT, name)
         start = extents(document).x
         press("F9")
-        add = wait_for("the Add Page button of the sidebar", lambda: showing_named(app, "Add Page"))
-        check(
-            "F9 shows the navigation sidebar with its content button on Pages (GNM-12)",
-            showing_named(app, "Pages") is not None,
-        )
+        content = wait_for("the content button of the sidebar", lambda: showing_named(app, "Pages"))
+        check("F9 shows the navigation sidebar with its content button on Pages (GNM-12)", True)
         check(
             "the sidebar is as high as the window, beside the header bar (GNM-12)",
-            abs(extents(add).y - extents(showing_named(app, "Main Menu")).y) < 12,
+            abs(extents(content).y - extents(showing_named(app, "Main Menu")).y) < 12,
         )
         wait_for("the sidebar to push the pages", lambda: extents(document).x >= start + 150)
         check("the sidebar pushes the pages in a wide window (GNM-12)", True)
         press("F9")
-        wait_for("the sidebar to hide", lambda: showing_named(app, "Add Page") is None)
+        wait_for("the sidebar to hide", lambda: showing_named(app, "Pages") is None)
 
         subprocess.run(
             ["xdotool", "search", "--name", name, "windowsize", "640", "600"],
@@ -2790,10 +2788,10 @@ def gnome_window(work):
 
         start = extents(document).x
         press("F9")
-        wait_for("the sidebar in the narrow window", lambda: showing_named(app, "Add Page"))
+        wait_for("the sidebar in the narrow window", lambda: showing_named(app, "Pages"))
         check("below 720 px the sidebar covers the pages (GNM-01)", extents(document).x == start)
         press("F9")
-        wait_for("the sidebar to hide", lambda: showing_named(app, "Add Page") is None)
+        wait_for("the sidebar to hide", lambda: showing_named(app, "Pages") is None)
 
         pages = scroll_pane_of(document)
         press("ctrl+alt+i")
@@ -2977,6 +2975,101 @@ SIDEBAR_PAGES = (("pages", "thumbnails"), ("styles", "styles-drawer"),
 def shown_pages():
     """The pages of the sidebar whose actions say they show."""
     return [page for page, action in SIDEBAR_PAGES if action_state(action) == "true"]
+
+
+def add_page_and_new_style(work):
+    """Desk Writer has the options of Pages 15.4 where Pages has them: Add
+    Page in the header bar, as in its toolbar, and not in the sidebar
+    (GNM-12); and the + of a new style from the selection at the top of
+    the menus of paragraph and character styles of the Format pane
+    (STY-03) (W002, W011, W073)."""
+    name = "AddPage.odt"
+    letter = work / name
+    subprocess.run([str(CONVERT), str(FIXTURE), str(letter)], check=True)
+    writer = subprocess.Popen([str(WRITER), str(letter)])
+
+    def pressed(node):
+        Atspi.Action.do_action(node, 0)
+        time.sleep(0.5)
+
+    try:
+        app = wait_for("Desk Writer on the accessibility bus", lambda: app_named("desk-writer"))
+        document = wait_for("the document", lambda: find(app, Atspi.Role.TEXT, name))
+        add = wait_for("Add Page in the header bar", lambda: showing_named(app, "Add Page"))
+        check(
+            "Add Page is in the header bar, with the sidebar closed (GNM-12)",
+            extents(add).y < extents(document).y,
+        )
+        pressed(add)
+        wait_for("the new page", lambda: text_of(document).startswith("\n"))
+        check("Add Page adds a blank page to a word processing document (GNM-12)", True)
+        activate("screen-view")
+        wait_for(
+            "Add Page to turn off in Screen View",
+            lambda: not add.get_state_set().contains(Atspi.StateType.SENSITIVE),
+        )
+        check("Screen View turns Add Page off (PXV-01)", True)
+        activate("screen-view")
+        wait_for(
+            "Add Page to come back",
+            lambda: add.get_state_set().contains(Atspi.StateType.SENSITIVE),
+        )
+        activate("sidebar")
+        wait_for("the sidebar", lambda: showing_named(app, "Pages"))
+        check(
+            "the sidebar has no Add Page of its own (GNM-12)",
+            sum(1 for n in walk(app) if n.get_name() == "Add Page" and showing(n)) == 1,
+        )
+        activate("sidebar")
+
+        activate("inspector")
+        styles = wait_for(
+            "the Paragraph Style button",
+            lambda: next(
+                (
+                    n
+                    for n in walk(app)
+                    if n.get_name() == "Paragraph Style"
+                    and n.get_role() == Atspi.Role.TOGGLE_BUTTON
+                    and showing(n)
+                ),
+                None,
+            ),
+        )
+        pressed(styles)
+        new = wait_for("the + of the paragraph styles", lambda: showing_named(app, "New Style from Selection"))
+        check(
+            "the menu of paragraph styles has its heading and + (STY-03)",
+            showing_named(app, "Paragraph Styles") is not None,
+        )
+        pressed(new)
+        create = wait_for("the New Paragraph Style dialog", lambda: popover_button(app, "Create"))
+        check("+ asks for a new paragraph style (STY-03)", showing_named(app, "New Paragraph Style") is not None)
+        pressed(create)
+        wait_for("the dialog to close", lambda: popover_button(app, "Create") is None)
+        pressed(styles)
+        check(
+            "the + stays after the styles change (STY-03)",
+            wait_for("the + again", lambda: showing_named(app, "New Style from Selection")) is not None,
+        )
+        press("Escape")
+        character = next(
+            n
+            for n in walk(app)
+            if n.get_name() == "Character Style"
+            and n.get_role() == Atspi.Role.TOGGLE_BUTTON
+            and showing(n)
+        )
+        pressed(character)
+        wait_for("the + of the character styles", lambda: showing_named(app, "New Style from Selection"))
+        check(
+            "the menu of character styles has its heading and + (STY-03)",
+            showing_named(app, "Character Styles") is not None,
+        )
+        press("Escape")
+    finally:
+        writer.terminate()
+        writer.wait(timeout=10)
 
 
 def sidebar_pages(work):

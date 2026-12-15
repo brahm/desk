@@ -2,7 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 //! The header bar of window M+ (INT-11, INT-14, GNM-10): at the start,
-//! the Sidebar button, the Insert menu and the buttons of the objects; at
+//! the Sidebar button, Add Page in Desk Writer, the Insert menu and the
+//! buttons of the objects; at
 //! the end, Open Documents, Find, the Inspector and the main menu, which
 //! holds View.
 
@@ -19,6 +20,11 @@ pub(super) struct Header {
     pub title: adw::WindowTitle,
     /// What shows only with a document: the start and the end buttons.
     pub document_buttons: [gtk::Widget; 2],
+    /// Add Page of Desk Writer, as in the toolbar of Pages 15.4 (GNM-12):
+    /// a button that adds a blank page to a word processing document, and
+    /// a menu with the page templates in a page layout document. Its pages
+    /// are named `words` and `layout`.
+    pub add_page: Option<gtk::Stack>,
     /// Insert, whose menu takes the objects in a narrow window.
     pub insert_button: gtk::MenuButton,
     /// The buttons of the objects, which a narrow window leaves out.
@@ -59,6 +65,7 @@ impl Header {
             .tooltip_text(tr("Sidebar"))
             .build();
         formatting::labelled(&sidebar_button, &tr("Sidebar"));
+        let add_page = (!slides).then(add_page_button);
         let insert_label = adw::ButtonContent::builder()
             .icon_name("desk-insert-symbolic")
             .label(tr("_Insert"))
@@ -107,6 +114,9 @@ impl Header {
         ));
         let start = gtk::Box::builder().spacing(6).visible(false).build();
         start.append(&sidebar_button);
+        if let Some(add_page) = &add_page {
+            start.append(add_page);
+        }
         start.append(&insert_button);
         start.append(&objects);
         header.pack_start(&start);
@@ -162,6 +172,7 @@ impl Header {
             header,
             title,
             document_buttons: [start.upcast(), end.upcast()],
+            add_page,
             insert_button,
             objects,
             media_button,
@@ -172,6 +183,50 @@ impl Header {
             menu_button,
         }
     }
+}
+
+/// Add Page (GNM-12): a button for a word processing document, where
+/// Pages 15.4 adds a blank page at once, and a menu for a page layout
+/// document, where it also offers the page templates (W095). Section
+/// Break and Captured Pages are in Insert ▸ Break, as Pages has them in
+/// its Insert menu.
+fn add_page_button() -> gtk::Stack {
+    let label = tr("Add Page");
+    let words = gtk::Button::builder()
+        .icon_name("document-new-symbolic")
+        .action_name("win.insert-page-break")
+        .tooltip_text(&label)
+        .build();
+    formatting::labelled(&words, &label);
+    let layout = gtk::MenuButton::builder()
+        .icon_name("document-new-symbolic")
+        .menu_model(&add_page_menu())
+        .tooltip_text(&label)
+        .build();
+    formatting::labelled(&layout, &label);
+    let stack = gtk::Stack::builder().hhomogeneous(false).build();
+    stack.add_named(&words, Some("words"));
+    stack.add_named(&layout, Some("layout"));
+    stack
+}
+
+/// The menu of Add Page in a page layout document: a blank page, and the
+/// page templates (W095).
+pub(super) fn add_page_menu() -> gio::Menu {
+    let menu = gio::Menu::new();
+    menu.append(Some(&tr("_Blank Page")), Some("win.insert-page-break"));
+    let templates = gio::Menu::new();
+    templates.append(Some(&tr("Page _Templates…")), Some("win.page-templates"));
+    templates.append(
+        Some(&tr("_Reapply Page Template")),
+        Some("win.reapply-page-template"),
+    );
+    templates.append(
+        Some(&tr("_Edit Page Templates")),
+        Some("win.edit-page-templates"),
+    );
+    menu.append_section(None, &templates);
+    menu
 }
 
 /// A button that inserts an object.

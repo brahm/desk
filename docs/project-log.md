@@ -5506,6 +5506,32 @@ Data Editor, and every window now composes for its fields too, from the
 dead keys that reach it unhandled. A UI test types on Sway without a
 screen and with no input method, so the CI installs Sway and wtype.
 
+### Options where Pages has them (15 December)
+
+**D-042: Desk Writer puts its options where Pages 15.4 has them, and in
+the same form (15 December, the maker).** *Why:* the maker opened the +
+of the sidebar on the Styles page and found Blank Page, Section Break,
+Captured Pages and the page templates, not a way to make a style; and
+none of them did anything on the maker's computer. The maker asked to
+check the layout of Pages 15.4 first and to put the options of Desk in
+the same places. *What changed:* Add Page left the header of the sidebar
+for the header bar, before Insert, as in the toolbar of Pages. The menus
+of paragraph and character styles of the Format pane got a heading with
+the + of a new style from the selection, as the Paragraph Styles menu of
+Pages has, and Update shows beside the paragraph style when the text
+differs from it. *Consequences:* the sidebar of Desk Writer has no + of
+its own; Desk Tables and Desk Slides keep theirs. The Styles page of the
+sidebar keeps its own + at its foot.
+
+**D-043: Add Page is a button in a word processing document and a menu
+in a page layout one (15 December, assumed).** *Why:* Pages 15.4 adds a
+blank page at once in a word processing document and offers the page
+templates in a page layout one. *What changed:* Section Break and
+Captured Pages are only in Insert ▸ Break, where Pages has them in its
+Insert menu. *Consequences:* the items of the old + did work in the
+tests on X11; why they did nothing on the maker's computer is B-118,
+and the beta 0.8.0~beta6 tells whether Add Page works there.
+
 ## What changed direction, and what it cost
 
 | Date | Change | What was redone or set aside |

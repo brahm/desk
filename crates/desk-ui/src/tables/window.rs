@@ -257,10 +257,10 @@ impl TablesWindow {
         let items_section = adw::SidebarSection::new();
         items_section.set_menu_model(Some(&header::item_menu()));
         sidebar.append(items_section.clone());
-        let nav = NavSidebar::new(
+        let nav = NavSidebar::new(Some((
             &tr("Add Table or Chart"),
             header::add_item_menu().upcast_ref(),
-        );
+        )));
         for (name, _, title, width) in NAV_PAGES {
             let child: gtk::Widget = match name {
                 "sheets" => sidebar.clone().upcast(),

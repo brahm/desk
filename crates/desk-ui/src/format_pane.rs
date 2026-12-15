@@ -14,7 +14,7 @@
 //! ([`TextFormat::search_menus`]), and their commands as actions of the
 //! window, which the keyboard runs too.
 
-use std::cell::{Cell, RefCell};
+use std::cell::RefCell;
 use std::rc::Rc;
 
 use adw::prelude::*;
@@ -23,7 +23,7 @@ use gtk::gio;
 
 use crate::compact;
 use crate::editing::Format;
-use crate::formatting::{EditorOf, label_factory, labelled};
+use crate::formatting::labelled;
 use crate::i18n::{n_, tr};
 
 /// The line spacings of the menu, in percent of single, and their names.
@@ -67,8 +67,16 @@ const ALIGNMENTS: [(&str, &str, &str); 4] = [
 pub struct TextFormat {
     /// The card over the tabs, with the paragraph style.
     header: compact::Group,
-    styles: gtk::DropDown,
+    /// The paragraph style, a menu of the styles under a heading with
+    /// the + of a new style, as in Pages 15.4 (STY-02, STY-03).
+    style_button: gtk::MenuButton,
+    /// The paragraph styles, as the items of its menu.
     style_ids: RefCell<Vec<StyleId>>,
+    style_names: RefCell<Vec<String>>,
+    style_menu: gio::Menu,
+    /// Update, beside the paragraph style when the selection overrides it
+    /// (STY-06).
+    update: gtk::Button,
     /// The character style, a row of the Font group (STY-02).
     character_row: compact::ActionRow,
     character_button: gtk::MenuButton,
@@ -80,38 +88,52 @@ pub struct TextFormat {
     /// of Pages '09 is a popover (INT-13).
     link_group: compact::Group,
     link: gtk::MenuButton,
-    /// Set while the pane shows the formatting at the selection, so that
-    /// showing it does not change it.
-    updating: Cell<bool>,
 }
 
 impl TextFormat {
     /// The parts for the editor of a window.
-    pub fn new(editor: EditorOf) -> Rc<Self> {
-        let styles = gtk::DropDown::builder()
-            .model(&gtk::StringList::new(&[]))
-            .enable_search(true)
+    pub fn new() -> Rc<Self> {
+        let style_menu = gio::Menu::new();
+        let style_button = gtk::MenuButton::builder()
+            .menu_model(&styles_popover_menu(PARAGRAPH_HEADER, &style_menu))
+            .label(tr("None"))
             .valign(gtk::Align::Center)
-            .hexpand(true)
             .build();
-        // The button shows the name cut short, so that a long name does
-        // not widen the pane; the list shows names whole.
-        styles.set_factory(Some(&label_factory(Some(14))));
-        styles.set_list_factory(Some(&label_factory(None)));
-        labelled(&styles, &tr("Paragraph Style"));
+        add_styles_header(
+            &style_button,
+            PARAGRAPH_HEADER,
+            &tr("Paragraph Styles"),
+            "win.new-paragraph-style",
+        );
+        labelled(&style_button, &tr("Paragraph Style"));
+        let update = gtk::Button::builder()
+            .label(tr("Update"))
+            .action_name("win.update-paragraph-style")
+            .tooltip_text(tr("Redefine the Style from the Selection"))
+            .valign(gtk::Align::Center)
+            .visible(false)
+            .css_classes(["suggested-action"])
+            .build();
         let style_row = compact::ActionRow::builder()
             .title(tr("Paragraph Style"))
             .build();
-        style_row.add_suffix(&styles);
+        style_row.add_suffix(&update);
+        style_row.add_suffix(&style_button);
         let header = compact::Group::new();
         header.add(&style_row);
 
         let character_menu = gio::Menu::new();
         let character_button = gtk::MenuButton::builder()
-            .menu_model(&character_menu)
+            .menu_model(&styles_popover_menu(CHARACTER_HEADER, &character_menu))
             .label(tr("None"))
             .valign(gtk::Align::Center)
             .build();
+        add_styles_header(
+            &character_button,
+            CHARACTER_HEADER,
+            &tr("Character Styles"),
+            "win.new-character-style",
+        );
         labelled(&character_button, &tr("Character Style"));
         let character_row = compact::ActionRow::builder()
             .title(tr("Character Style"))
@@ -132,10 +154,13 @@ impl TextFormat {
         let link_group = compact::Group::builder().title(tr("Link")).build();
         link_group.add(&link_row);
 
-        let this = Rc::new(Self {
+        Rc::new(Self {
             header,
-            styles,
+            style_button,
             style_ids: RefCell::new(Vec::new()),
+            style_names: RefCell::new(Vec::new()),
+            style_menu,
+            update,
             character_row,
             character_button,
             character_ids: RefCell::new(Vec::new()),
@@ -143,25 +168,7 @@ impl TextFormat {
             character_menu,
             link_group,
             link,
-            updating: Cell::new(false),
-        });
-        let weak = Rc::downgrade(&this);
-        this.styles.connect_selected_notify(move |dropdown| {
-            let Some(this) = weak.upgrade() else { return };
-            if this.updating.get() {
-                return;
-            }
-            let id = this
-                .style_ids
-                .borrow()
-                .get(dropdown.selected() as usize)
-                .copied();
-            if let (Some(id), Some(editor)) = (id, editor()) {
-                editor.set_paragraph_style(id);
-                editor.focus();
-            }
-        });
-        this
+        })
     }
 
     /// The card with the paragraph style, over the tabs of text.
@@ -190,30 +197,32 @@ impl TextFormat {
         vec![(tr("Format"), format_menu(&self.character_menu).upcast())]
     }
 
-    /// Shows the paragraph styles of a document. Returns whether they
-    /// changed.
+    /// Shows the paragraph styles of a document in the menu of the
+    /// Paragraph Style row. Returns whether they changed.
     pub fn set_styles(&self, styles: &[(StyleId, String)]) -> bool {
         let ids: Vec<StyleId> = styles.iter().map(|(id, _)| *id).collect();
-        let model = self
-            .styles
-            .model()
-            .and_then(|m| m.downcast::<gtk::StringList>().ok());
-        let same_names = model.is_some_and(|m| {
-            m.n_items() as usize == styles.len()
-                && styles
-                    .iter()
-                    .enumerate()
-                    .all(|(i, (_, n))| m.string(i as u32).as_deref() == Some(n.as_str()))
-        });
-        if same_names && *self.style_ids.borrow() == ids {
+        let names: Vec<String> = styles.iter().map(|(_, n)| n.clone()).collect();
+        if *self.style_ids.borrow() == ids && *self.style_names.borrow() == names {
             return false;
         }
-        self.updating.set(true);
-        let names: Vec<&str> = styles.iter().map(|(_, n)| n.as_str()).collect();
-        self.styles.set_model(Some(&gtk::StringList::new(&names)));
+        fill_styles_menu(&self.style_menu, &names, "win.paragraph-style");
         *self.style_ids.borrow_mut() = ids;
-        self.updating.set(false);
+        *self.style_names.borrow_mut() = names;
         true
+    }
+
+    /// The place of a paragraph style in its menu, as the state of
+    /// `win.paragraph-style`; -1 when it is not there.
+    pub fn paragraph_index(&self, style: Option<StyleId>) -> i32 {
+        style
+            .and_then(|s| self.style_ids.borrow().iter().position(|id| *id == s))
+            .map_or(-1, |i| i as i32)
+    }
+
+    /// The paragraph style at a place of its menu.
+    pub fn paragraph_style(&self, index: i32) -> Option<StyleId> {
+        let index = usize::try_from(index).ok()?;
+        self.style_ids.borrow().get(index).copied()
     }
 
     /// Shows the character styles of a document, after none, in the menu
@@ -227,16 +236,7 @@ impl TextFormat {
         if *self.character_names.borrow() == names && *self.character_ids.borrow() == ids {
             return false;
         }
-        self.character_menu.remove_all();
-        for (index, name) in names.iter().enumerate() {
-            // Underscores would be mnemonics.
-            let item = gio::MenuItem::new(Some(&name.replace('_', "__")), None);
-            item.set_action_and_target_value(
-                Some("win.character-style"),
-                Some(&(index as i32).to_variant()),
-            );
-            self.character_menu.append_item(&item);
-        }
+        fill_styles_menu(&self.character_menu, &names, "win.character-style");
         *self.character_ids.borrow_mut() = ids;
         *self.character_names.borrow_mut() = names;
         true
@@ -259,20 +259,87 @@ impl TextFormat {
         self.character_ids.borrow().get(index).copied()
     }
 
-    /// Shows the paragraph and the character style at the selection.
-    pub fn show(&self, format: &Format, character: Option<StyleId>) {
-        self.updating.set(true);
-        let index = format
-            .style
-            .and_then(|s| self.style_ids.borrow().iter().position(|id| *id == s));
-        self.styles
-            .set_selected(index.map_or(gtk::INVALID_LIST_POSITION, |i| i as u32));
+    /// Shows the paragraph and the character style at the selection, and
+    /// Update when the selection overrides its paragraph style.
+    pub fn show(&self, format: &Format, character: Option<StyleId>, overridden: bool) {
+        let name = usize::try_from(self.paragraph_index(format.style))
+            .ok()
+            .and_then(|i| self.style_names.borrow().get(i).cloned());
+        self.style_button
+            .set_label(&name.unwrap_or_else(|| tr("None")));
+        self.update
+            .set_visible(overridden && format.style.is_some());
         let name = usize::try_from(self.character_index(character))
             .ok()
             .and_then(|i| self.character_names.borrow().get(i).cloned());
         self.character_button
             .set_label(&name.unwrap_or_else(|| tr("None")));
-        self.updating.set(false);
+    }
+}
+
+/// The id of the heading of the menu of paragraph styles.
+const PARAGRAPH_HEADER: &str = "paragraph-styles-header";
+
+/// The id of the heading of the menu of character styles.
+const CHARACTER_HEADER: &str = "character-styles-header";
+
+/// The menu of a style button: its heading, then the styles.
+fn styles_popover_menu(header: &str, styles: &gio::Menu) -> gio::Menu {
+    let menu = gio::Menu::new();
+    let heading = gio::Menu::new();
+    let item = gio::MenuItem::new(None, None);
+    item.set_attribute_value("custom", Some(&header.to_variant()));
+    heading.append_item(&item);
+    menu.append_section(None, &heading);
+    menu.append_section(None, styles);
+    menu
+}
+
+/// Puts at the top of the menu of a style button the heading that Pages
+/// 15.4 has there: the kind of style, and + to make a new one from the
+/// selection (STY-03).
+fn add_styles_header(button: &gtk::MenuButton, id: &str, title: &str, new_action: &str) {
+    let label = gtk::Label::builder()
+        .label(title)
+        .xalign(0.0)
+        .hexpand(true)
+        .css_classes(["heading"])
+        .build();
+    let add = gtk::Button::builder()
+        .icon_name("list-add-symbolic")
+        .action_name(new_action)
+        .tooltip_text(tr("New Style from Selection"))
+        .css_classes(["flat"])
+        .build();
+    labelled(&add, &tr("New Style from Selection"));
+    let heading = gtk::Box::builder().spacing(12).margin_start(6).build();
+    heading.append(&label);
+    heading.append(&add);
+    if let Some(popover) = button
+        .popover()
+        .and_then(|p| p.downcast::<gtk::PopoverMenu>().ok())
+    {
+        popover.add_child(&heading, id);
+        // A button in a menu leaves it open: the dialog of the new style
+        // takes its place.
+        let weak = popover.downgrade();
+        add.connect_clicked(move |_| {
+            if let Some(popover) = weak.upgrade() {
+                popover.popdown();
+            }
+        });
+    }
+}
+
+/// Fills a menu of styles, each a radio item of `action` whose target is
+/// its place.
+fn fill_styles_menu(menu: &gio::Menu, names: &[String], action: &str) {
+    menu.remove_all();
+    for (index, name) in names.iter().enumerate() {
+        // Underscores would be mnemonics.
+        let item = gio::MenuItem::new(Some(&name.replace('_', "__")), None);
+        item.set_action_and_target_value(Some(action), Some(&(index as i32).to_variant()));
+        menu.append_item(&item);
     }
 }
 

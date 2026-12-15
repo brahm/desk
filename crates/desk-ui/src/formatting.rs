@@ -256,7 +256,7 @@ impl Inspector {
         let placeholder = crate::page_templates_pane::PlaceholderGroup::new(editor.clone());
         let objects = crate::objects_pane::ObjectGroups::new(editor.clone(), units);
         let object_text = crate::object_text_pane::ObjectTextGroups::new(editor.clone());
-        let text = crate::format_pane::TextFormat::new(editor.clone());
+        let text = crate::format_pane::TextFormat::new();
         let text_font = crate::object_text_pane::ObjectTextGroups::new(editor.clone());
         // Lists has a group of its own in the Style tab of text.
         text_font.hide_list();

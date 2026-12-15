@@ -4,7 +4,9 @@
 //! The navigation sidebar of the window of interface B (GNM-12): a pane
 //! as high as the window, at the start, with a header bar of its own. The
 //! content button in the middle of that header bar chooses what the pane
-//! shows, and the Add button at its end adds a page, a sheet or a slide.
+//! shows, and the Add button at its end adds a slide or a table. Desk
+//! Writer has no Add button there: Pages 15.4 adds a page from its
+//! toolbar, and so does the header bar of Desk Writer.
 //!
 //! The three apps share it. Desk Writer shows five pages in it, each an
 //! entry of the content button: the page thumbnails, the table of contents
@@ -44,9 +46,9 @@ pub struct NavSidebar {
 }
 
 impl NavSidebar {
-    /// An empty sidebar whose Add button has `add_label` as its tooltip
-    /// and accessible name, and `add_menu` as its menu.
-    pub fn new(add_label: &str, add_menu: &gio::MenuModel) -> Rc<Self> {
+    /// An empty sidebar. `add` gives its Add button a tooltip and
+    /// accessible name, and a menu; without it the sidebar has none.
+    pub fn new(add: Option<(&str, &gio::MenuModel)>) -> Rc<Self> {
         let pages_menu = gio::Menu::new();
         let content_button = gtk::MenuButton::builder()
             .menu_model(&pages_menu)
@@ -55,16 +57,18 @@ impl NavSidebar {
             .build();
         // Its name is the page it shows, and its tooltip says what it does.
         content_button.set_always_show_arrow(true);
-        let add_button = gtk::MenuButton::builder()
-            .icon_name("list-add-symbolic")
-            .menu_model(add_menu)
-            .tooltip_text(add_label)
-            .build();
-        formatting::labelled(&add_button, add_label);
         let header = adw::HeaderBar::builder()
             .title_widget(&content_button)
             .build();
-        header.pack_end(&add_button);
+        if let Some((label, menu)) = add {
+            let add_button = gtk::MenuButton::builder()
+                .icon_name("list-add-symbolic")
+                .menu_model(menu)
+                .tooltip_text(label)
+                .build();
+            formatting::labelled(&add_button, label);
+            header.pack_end(&add_button);
+        }
         let stack = gtk::Stack::builder()
             .transition_type(gtk::StackTransitionType::Crossfade)
             .vhomogeneous(false)
