@@ -930,6 +930,7 @@ impl TextEditor {
     /// Draws the outline and the handles of the selected objects, or of
     /// where a drag puts them.
     pub(super) fn show_objects(&self) {
+        let scale = self.view.scale();
         let (marks, guides) = {
             let mut state = self.state.borrow_mut();
             let document = state.editor.document().clone();
@@ -959,10 +960,11 @@ impl TextEditor {
                                     .map(|(x, y)| (f64::from(x), f64::from(y)));
                                 // The controls of a shape (OBJ-11).
                                 if state.story.is_none() {
-                                    marked.controls = super::shape_controls::shape_controls(placed)
-                                        .into_iter()
-                                        .map(|(_, (x, y))| (f64::from(x), f64::from(y)))
-                                        .collect();
+                                    marked.controls =
+                                        super::shape_controls::shape_controls(placed, scale)
+                                            .into_iter()
+                                            .map(|(.., (x, y))| (f64::from(x), f64::from(y)))
+                                            .collect();
                                 }
                             }
                             marks.push(marked);

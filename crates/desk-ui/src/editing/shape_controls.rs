@@ -202,16 +202,47 @@ fn flipped(placed: &PlacedObject, (x, y): (f32, f32)) -> (f32, f32) {
     )
 }
 
-/// The controls of a placed shape, with where they are on the page.
-pub(super) fn shape_controls(placed: &PlacedObject) -> Vec<(Control, (f32, f32))> {
+/// How far a control stays from the handles of the frame, in pixels, so
+/// that both can be pressed: Pages too keeps the control of square
+/// corners off the corner.
+const CLEAR: f32 = 12.0;
+
+/// Where a control at `at` of a frame of `w` by `h` shows: moved `clear`
+/// towards the middle when it would fall on a handle of the frame.
+fn shown(at: (f32, f32), w: f32, h: f32, clear: f32) -> (f32, f32) {
+    let handles = [0.0, 0.5, 1.0]
+        .into_iter()
+        .flat_map(|u| [0.0, 0.5, 1.0].map(|v| (w * u, h * v)))
+        .filter(|&(x, y)| (x, y) != (w / 2.0, h / 2.0));
+    let on_handle = handles
+        .into_iter()
+        .any(|(x, y)| (x - at.0).hypot(y - at.1) < clear);
+    let (dx, dy) = (w / 2.0 - at.0, h / 2.0 - at.1);
+    let far = dx.hypot(dy);
+    if !on_handle || far == 0.0 {
+        return at;
+    }
+    let k = clear.min(far) / far;
+    (at.0 + dx * k, at.1 + dy * k)
+}
+
+/// A control of a placed shape: what it changes, the point of the shape
+/// it stands for, in the frame, and where it shows on the page.
+pub(super) type PlacedControl = (Control, (f32, f32), (f32, f32));
+
+/// The controls of a placed shape at a scale of the view: each with the
+/// point of the shape it stands for, and where it shows on the page.
+pub(super) fn shape_controls(placed: &PlacedObject, scale: f64) -> Vec<PlacedControl> {
     let ObjectKind::Shape(shape) = &placed.object.kind else {
         return Vec::new();
     };
-    controls(shape, placed.width, placed.height)
+    let (w, h) = (placed.width, placed.height);
+    let clear = CLEAR / scale as f32;
+    controls(shape, w, h)
         .into_iter()
         .map(|(control, at)| {
-            let (x, y) = flipped(placed, at);
-            (control, placed.to_page(x, y))
+            let (x, y) = flipped(placed, shown(at, w, h, clear));
+            (control, at, placed.to_page(x, y))
         })
         .collect()
 }
@@ -222,6 +253,9 @@ pub(super) struct ControlDrag {
     id: NodeId,
     page: usize,
     control: Control,
+    /// From the point pressed to the point of the shape the control
+    /// stands for, in the frame, so that a press changes nothing.
+    grab: (f32, f32),
     /// The shape as it was placed when the drag started.
     placed: PlacedObject,
     /// The shape as the drag leaves it.
@@ -231,9 +265,10 @@ pub(super) struct ControlDrag {
 impl TextEditor {
     /// The control under a point of a page, of the one shape selected
     /// when it is not locked and, in Screen View, is in the text, as a
-    /// handle resizes it.
-    pub(super) fn control_at(&self, page: usize, x: f32, y: f32) -> Option<(NodeId, Control)> {
-        let reach = (CONTROL_RADIUS * 1.5 / self.view.scale()) as f32;
+    /// handle resizes it; with the point of the shape it stands for.
+    fn control_under(&self, page: usize, x: f32, y: f32) -> Option<(NodeId, Control, (f32, f32))> {
+        let scale = self.view.scale();
+        let reach = (CONTROL_RADIUS * 1.5 / scale) as f32;
         let screen = self.screen_view();
         let state = self.state.borrow();
         let [id] = state.objects[..] else {
@@ -247,15 +282,21 @@ impl TextEditor {
         {
             return None;
         }
-        shape_controls(placed)
+        shape_controls(placed, scale)
             .into_iter()
-            .find(|(_, (cx, cy))| (cx - x).hypot(cy - y) <= reach)
-            .map(|(control, _)| (id, control))
+            .find(|(_, _, (cx, cy))| (cx - x).hypot(cy - y) <= reach)
+            .map(|(control, at, _)| (id, control, at))
+    }
+
+    /// The control under a point of a page: see `control_under`.
+    pub(super) fn control_at(&self, page: usize, x: f32, y: f32) -> Option<(NodeId, Control)> {
+        self.control_under(page, x, y)
+            .map(|(id, control, _)| (id, control))
     }
 
     /// Starts dragging the control under a press, if there is one.
     pub(super) fn press_shape_control(&self, page: usize, x: f32, y: f32) -> bool {
-        let Some((id, control)) = self.control_at(page, x, y) else {
+        let Some((id, control, at)) = self.control_under(page, x, y) else {
             return false;
         };
         let mut state = self.state.borrow_mut();
@@ -265,10 +306,12 @@ impl TextEditor {
         let ObjectKind::Shape(shape) = placed.object.kind.clone() else {
             return false;
         };
+        let pressed = flipped(placed, placed.to_frame(x, y));
         state.control_drag = Some(ControlDrag {
             id,
             page,
             control,
+            grab: (at.0 - pressed.0, at.1 - pressed.1),
             placed: placed.clone(),
             shape,
         });
@@ -288,7 +331,8 @@ impl TextEditor {
             return true;
         }
         let placed = &drag.placed;
-        let at = flipped(placed, placed.to_frame(px as f32, py as f32));
+        let (fx, fy) = flipped(placed, placed.to_frame(px as f32, py as f32));
+        let at = (fx + drag.grab.0, fy + drag.grab.1);
         let ObjectKind::Shape(shape) = &placed.object.kind else {
             return true;
         };
@@ -497,9 +541,9 @@ mod tests {
                 let (page, placed) = find(&state.layout, id).unwrap();
                 (page, placed.clone())
             };
-            let (_, (cx, cy)) = shape_controls(&placed)
+            let (_, _, (cx, cy)) = shape_controls(&placed, editor.view.scale())
                 .into_iter()
-                .find(|(c, _)| *c == Control::Points)
+                .find(|(c, ..)| *c == Control::Points)
                 .unwrap();
             let area = |x: f32, y: f32| {
                 editor
@@ -527,6 +571,20 @@ mod tests {
             editor.undo();
             assert_eq!(star(&editor), before);
         });
+    }
+
+    #[test]
+    fn obj_11_a_control_on_a_handle_shows_off_it() {
+        // Square corners: the control moves in from the corner handle.
+        let (x, y) = shown((0.0, 0.0), 100.0, 100.0, 12.0);
+        assert!(
+            (x - 8.49).abs() < 0.01 && (y - 8.49).abs() < 0.01,
+            "{x}, {y}"
+        );
+        // The point of a tail in the middle of the bottom moves up.
+        assert_eq!(shown((50.0, 100.0), 100.0, 100.0, 12.0), (50.0, 88.0));
+        // Elsewhere it stays.
+        assert_eq!(shown((30.0, 0.0), 100.0, 100.0, 12.0), (30.0, 0.0));
     }
 
     #[test]
