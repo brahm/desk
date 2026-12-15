@@ -1451,7 +1451,7 @@ fn object_body_item(placed: &PlacedObject) -> Item {
 /// What casts the shadow of a kind (B-098): the object itself for a drop
 /// shadow; for a contact shadow, the object as it stands on the page laid
 /// flat on the ground, its height times the sine of the angle it is seen
-/// from, its middle at its foot; for a curved shadow, its frame with its
+/// from, its middle at its foot; for a curved shadow, the object with its
 /// foot bent by the curvature, turned as the object is.
 fn shadow_caster(
     kind: ShadowKind,
@@ -1478,35 +1478,178 @@ fn shadow_caster(
             }
         }
         ShadowKind::Curved { curvature } => {
-            // The middle of the foot moves by up to half the height, and
-            // a curve whose control points move together moves its middle
-            // three quarters as far.
-            let bend = curvature as f32 / 100.0 * h / 2.0 / 0.75;
-            let foot = y + h;
+            // The middle of the foot moves down by up to half the height,
+            // less towards the sides and towards the top, so that the
+            // shadow keeps the outline of the object (a star casts a
+            // star) with its foot bent.
+            let bend = curvature as f32 / 100.0 * h / 2.0;
+            let warp = |px: f32, py: f32| {
+                let t = ((px - x) / w).clamp(0.0, 1.0);
+                let s = ((py - y) / h).clamp(0.0, 1.0);
+                if t.is_finite() && s.is_finite() {
+                    (px, py + bend * 4.0 * t * (1.0 - t) * s)
+                } else {
+                    (px, py)
+                }
+            };
+            let Item::Group { items, .. } = object else {
+                unreachable!("the object is a group")
+            };
             Item::Group {
                 transform,
                 opacity: 1.0,
-                items: vec![Item::Path {
-                    path: vec![
-                        PathOp::Move(x, y),
-                        PathOp::Line(x + w, y),
-                        PathOp::Line(x + w, foot),
-                        PathOp::Curve(
-                            x + w * 2.0 / 3.0,
-                            foot + bend,
-                            x + w / 3.0,
-                            foot + bend,
-                            x,
-                            foot,
-                        ),
-                        PathOp::Close,
-                    ],
-                    fill: Some(Paint::Color(Rgba::BLACK)),
-                    stroke: None,
-                }],
+                items: bent_items(items, IDENTITY_TRANSFORM, &warp),
             }
         }
     }
+}
+
+const IDENTITY_TRANSFORM: [f32; 6] = [1.0, 0.0, 0.0, 1.0, 0.0, 0.0];
+
+/// How many straight pieces a line or a curve is cut into before it is
+/// bent, so that a straight foot curves.
+const BEND_PIECES: usize = 16;
+
+/// Items bent by a warp of the points of the object, `m` taking them
+/// from where they are drawn to the object (OBJ-37): paths, strokes,
+/// pictures and clips are bent; glyphs and 3D objects, whose outlines
+/// cannot be, stay as they are.
+fn bent_items(items: &[Item], m: [f32; 6], warp: &impl Fn(f32, f32) -> (f32, f32)) -> Vec<Item> {
+    let at = |px: f32, py: f32| warp(m[0] * px + m[2] * py + m[4], m[1] * px + m[3] * py + m[5]);
+    let solid = |path: Vec<PathOp>| Item::Path {
+        path,
+        fill: Some(Paint::Color(Rgba::BLACK)),
+        stroke: None,
+    };
+    let rect = |(x, y, w, h): (f32, f32, f32, f32)| {
+        bent_path(&shape_path(&Shape::Rectangle, x, y, w, h), &at)
+    };
+    items
+        .iter()
+        .map(|item| match item {
+            Item::Path { path, fill, stroke } => Item::Path {
+                path: bent_path(path, &at),
+                fill: fill.clone(),
+                stroke: stroke.clone(),
+            },
+            Item::Stroke {
+                points,
+                closed,
+                width,
+                color,
+                dashes,
+            } => Item::Stroke {
+                points: points.iter().map(|&(px, py)| at(px, py)).collect(),
+                closed: *closed,
+                width: *width,
+                color: *color,
+                dashes: dashes.clone(),
+            },
+            Item::Rect {
+                x,
+                y,
+                width,
+                height,
+                ..
+            } => solid(rect((*x, *y, *width, *height))),
+            Item::Image {
+                x,
+                y,
+                width,
+                height,
+                ..
+            } => solid(rect((*x, *y, *width, *height))),
+            Item::AdjustedImage { rect: r, .. } => solid(rect(*r)),
+            Item::Clipped { rect: r, items } => Item::ClippedTo {
+                path: rect(*r),
+                items: bent_items(items, m, warp),
+            },
+            Item::ClippedTo { path, items } => Item::ClippedTo {
+                path: bent_path(path, &at),
+                items: bent_items(items, m, warp),
+            },
+            Item::Group {
+                transform,
+                opacity,
+                items,
+            } => Item::Group {
+                transform: IDENTITY_TRANSFORM,
+                opacity: *opacity,
+                items: bent_items(items, compose(m, *transform), warp),
+            },
+            other => Item::Group {
+                transform: m,
+                opacity: 1.0,
+                items: vec![other.clone()],
+            },
+        })
+        .collect()
+}
+
+/// The affine transform that applies `inner` and then `outer`.
+fn compose(outer: [f32; 6], inner: [f32; 6]) -> [f32; 6] {
+    let [a, b, c, d, e, f] = outer;
+    let [g, h, i, j, k, l] = inner;
+    [
+        a * g + c * h,
+        b * g + d * h,
+        a * i + c * j,
+        b * i + d * j,
+        a * k + c * l + e,
+        b * k + d * l + f,
+    ]
+}
+
+/// A path bent point by point by `at`, its lines and curves cut into
+/// pieces first.
+fn bent_path(path: &[PathOp], at: &impl Fn(f32, f32) -> (f32, f32)) -> Vec<PathOp> {
+    let mut out = Vec::with_capacity(path.len() * BEND_PIECES);
+    let (mut start, mut pen) = ((0.0, 0.0), (0.0, 0.0));
+    let lerp = |(ax, ay): (f32, f32), (bx, by): (f32, f32), t: f32| {
+        (ax + (bx - ax) * t, ay + (by - ay) * t)
+    };
+    let line = |out: &mut Vec<PathOp>, from: (f32, f32), to: (f32, f32)| {
+        for i in 1..=BEND_PIECES {
+            let (px, py) = lerp(from, to, i as f32 / BEND_PIECES as f32);
+            let (qx, qy) = at(px, py);
+            out.push(PathOp::Line(qx, qy));
+        }
+    };
+    for op in path {
+        match *op {
+            PathOp::Move(px, py) => {
+                let (qx, qy) = at(px, py);
+                out.push(PathOp::Move(qx, qy));
+                (start, pen) = ((px, py), (px, py));
+            }
+            PathOp::Line(px, py) => {
+                line(&mut out, pen, (px, py));
+                pen = (px, py);
+            }
+            PathOp::Curve(x1, y1, x2, y2, px, py) => {
+                // Each piece of the curve, cut by de Casteljau, keeps its
+                // own control points, bent with it.
+                let mut rest = [pen, (x1, y1), (x2, y2), (px, py)];
+                for i in 0..BEND_PIECES {
+                    let t = 1.0 / (BEND_PIECES - i) as f32;
+                    let [p0, p1, p2, p3] = rest;
+                    let (a, b, c) = (lerp(p0, p1, t), lerp(p1, p2, t), lerp(p2, p3, t));
+                    let (d, e) = (lerp(a, b, t), lerp(b, c, t));
+                    let f = lerp(d, e, t);
+                    let ((ax, ay), (dx, dy), (fx, fy)) = (at(a.0, a.1), at(d.0, d.1), at(f.0, f.1));
+                    out.push(PathOp::Curve(ax, ay, dx, dy, fx, fy));
+                    rest = [f, e, c, p3];
+                }
+                pen = (px, py);
+            }
+            PathOp::Close => {
+                line(&mut out, pen, start);
+                out.push(PathOp::Close);
+                pen = start;
+            }
+        }
+    }
+    out
 }
 
 /// A band between two rectangles, the outer one `out` beyond the frame
@@ -2437,32 +2580,84 @@ mod tests {
         );
     }
 
-    #[test]
-    fn b098_a_curved_shadow_bends_its_foot() {
-        let object = Item::Group {
+    /// The points of the paths an item draws, where they fall on the page.
+    fn path_points(item: &Item, m: [f32; 6], out: &mut Vec<(f32, f32)>) {
+        let at = |x: f32, y: f32| (m[0] * x + m[2] * y + m[4], m[1] * x + m[3] * y + m[5]);
+        match item {
+            Item::Group {
+                transform, items, ..
+            } => items
+                .iter()
+                .for_each(|i| path_points(i, compose(m, *transform), out)),
+            Item::Path { path, .. } => out.extend(path.iter().filter_map(|op| match *op {
+                PathOp::Move(x, y) | PathOp::Line(x, y) | PathOp::Curve(.., x, y) => Some(at(x, y)),
+                PathOp::Close => None,
+            })),
+            _ => {}
+        }
+    }
+
+    fn shape_object(shape: &Shape, (x, y, w, h): (f32, f32, f32, f32)) -> Item {
+        Item::Group {
             transform: IDENTITY,
             opacity: 1.0,
-            items: Vec::new(),
-        };
+            items: vec![Item::Path {
+                path: shape_path(shape, x, y, w, h),
+                fill: Some(Paint::Color(Rgba::BLACK)),
+                stroke: None,
+            }],
+        }
+    }
+
+    #[test]
+    fn b098_a_curved_shadow_bends_its_foot() {
+        let frame = (10.0, 20.0, 40.0, 60.0);
         let caster = shadow_caster(
             ShadowKind::Curved { curvature: -50 },
-            &object,
+            &shape_object(&Shape::Rectangle, frame),
             IDENTITY,
-            (10.0, 20.0, 40.0, 60.0),
+            frame,
         );
-        let Item::Group { items, .. } = caster else {
-            panic!("{caster:?}")
+        let mut points = Vec::new();
+        path_points(&caster, IDENTITY, &mut points);
+        // Its middle rises by a quarter of the height, its corners stay
+        // and its top stays straight.
+        let foot = |x: f32| {
+            points
+                .iter()
+                .filter(|p| (p.0 - x).abs() < 1e-3)
+                .map(|p| p.1)
+                .fold(f32::NEG_INFINITY, f32::max)
         };
-        let Item::Path { path, .. } = &items[0] else {
-            panic!("{items:?}")
-        };
-        // Its middle rises by a quarter of the height: the curve of the
-        // foot passes through 80 less 15 halfway along.
-        let PathOp::Curve(_, y1, _, y2, x, y) = path[3] else {
-            panic!("{path:?}")
-        };
-        let middle = 0.125 * 80.0 + 0.375 * y1 + 0.375 * y2 + 0.125 * y;
-        assert!((middle - 65.0).abs() < 1e-4, "{middle}");
-        assert_eq!((x, y), (10.0, 80.0));
+        assert!((foot(30.0) - 65.0).abs() < 1e-3, "{points:?}");
+        assert!((foot(10.0) - 80.0).abs() < 1e-3 && (foot(50.0) - 80.0).abs() < 1e-3);
+        assert!(points.iter().all(|p| p.1 >= 20.0 - 1e-3), "{points:?}");
+    }
+
+    #[test]
+    fn a_curved_shadow_keeps_the_outline_of_the_shape() {
+        // An oval casts an oval with its foot bent, not its frame: no
+        // point of the shadow reaches the corners of the frame.
+        let frame = (10.0, 20.0, 40.0, 60.0);
+        let caster = shadow_caster(
+            ShadowKind::Curved { curvature: 50 },
+            &shape_object(&Shape::Ellipse, frame),
+            IDENTITY,
+            frame,
+        );
+        let mut points = Vec::new();
+        path_points(&caster, IDENTITY, &mut points);
+        assert!(!points.is_empty());
+        for (cx, cy) in [(10.0, 20.0), (50.0, 20.0), (10.0, 80.0), (50.0, 80.0)] {
+            assert!(
+                points
+                    .iter()
+                    .all(|&(x, y)| (x - cx).abs() > 2.0 || (y - cy).abs() > 2.0),
+                "a corner of the frame at {cx}, {cy}: {points:?}"
+            );
+        }
+        // The middle of its foot falls by a quarter of the height.
+        let lowest = points.iter().map(|p| p.1).fold(f32::NEG_INFINITY, f32::max);
+        assert!((lowest - 95.0).abs() < 0.5, "{lowest}");
     }
 }

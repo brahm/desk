@@ -797,6 +797,7 @@ impl TextEditor {
         this.connect_input_method();
         this.start_blinking();
         this.show_link_addresses();
+        this.follow_pointer();
         this.view.area().grab_focus();
         this
     }
@@ -4915,6 +4916,48 @@ impl TextEditor {
             state.adding = false;
         });
         self.attach(drag);
+    }
+
+    /// Shows by the pointer what a press under it does, as GTK names its
+    /// pointers: resize over a handle, move over a selected object, the
+    /// hand over a link that a click follows, and the text pointer over
+    /// text (OBJ-33). Drawing, the pen and Instant Alpha keep their cross,
+    /// and a drag keeps the pointer it started with.
+    fn follow_pointer(&self) {
+        let motion = gtk::EventControllerMotion::new();
+        let weak = self.downgrade();
+        motion.connect_motion(move |controller, x, y| {
+            let Some(this) = weak.upgrade() else { return };
+            let held = controller.current_event_state().intersects(
+                gdk::ModifierType::BUTTON1_MASK
+                    | gdk::ModifierType::BUTTON2_MASK
+                    | gdk::ModifierType::BUTTON3_MASK,
+            );
+            if held || this.drawing_on() || this.pen_on() || this.instant_alpha_on() {
+                return;
+            }
+            let name = this.pointer_at(x, y);
+            let area = this.view.area();
+            if area.cursor().and_then(|c| c.name()).as_deref() != Some(name) {
+                area.set_cursor_from_name(Some(name));
+            }
+        });
+        self.attach(motion);
+    }
+
+    /// The name of the pointer for a point of the area: see
+    /// `follow_pointer`.
+    fn pointer_at(&self, x: f64, y: f64) -> &'static str {
+        if let Some(name) = self.object_pointer(x, y) {
+            return name;
+        }
+        let on_link = self.spot_at(x, y).is_some_and(|spot| {
+            let state = self.state.borrow();
+            let document = state.editor.document();
+            !document.text_settings().links_inactive
+                && link_at(document, spot).is_some_and(|(_, range)| range.contains(&spot.offset))
+        });
+        if on_link { "pointer" } else { "text" }
     }
 
     /// Shows the whole address of a link while the pointer is over it, as
