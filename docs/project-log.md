@@ -6220,6 +6220,22 @@ T1. *Consequences:* the scope went from 497 to 500 items and the plan
 gained 6 days by the estimate of the agent. The maker may take any of
 them out, as D-047 did for the .keyx files.
 
+**D-049: the gaps of Desk Writer are closed in a new phase, W7, before
+T1 (16 December, the maker).** *Why:* Desk Writer had no open phase, so
+the thirteen rows of the backlog and the three new items of the survey
+had gone to T1, the first phase of Desk Tables. Asked whether to open a
+phase for Desk Writer, to keep tables and charts in T1 and the rest in
+that phase, or to leave all in T1, the maker chose one phase with
+everything. *What changed:* W7 is in the roadmap after W6. B-122 to
+B-134, W178 to W180 and the fifteen rows of the matrix that waited in T1
+belong to it, and Desk Tables starts after it. *Consequences:* W7 is 23
+days by the estimate of the agent, row by row of the backlog: 6 that
+D-048 had added and 17 more. The forecast of the dashboard moved from 1
+to 9 February 2027. The work on tables made in W7 may be done again in
+part when T1 connects the cells to the table engine of Desk Tables,
+which is the cost the maker accepted for having Desk Writer at parity
+first.
+
 ## What changed direction, and what it cost
 
 | Date | Change | What was redone or set aside |
