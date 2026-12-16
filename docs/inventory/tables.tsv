@@ -2,10 +2,10 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 id	area	item	in_iwork	target	rule	scope	status	review	phase	note
 T001	3.1 Window, menus and panes	Menu bar	Different	15.4	D-001	In	Partial	the window changes (D-008)	T3	GNOME menus of interface B (NGNM-10); the Organize menu (sort, filter, categories) is missing and comes with phase 5
-T002	3.1 Window, menus and panes	Toolbar	Different	15.4	D-001	In	Done	-	B1	Header bar of interface B (NINT-07)
+T002	3.1 Window, menus and panes	Toolbar	Different	15.4	D-001	In	Done	the survey of Numbers 16.0 found no Find & Replace and no Rulers behind a button of the header bar (B-136)	B1	Header bar of interface B (NINT-07)
 T003	3.1 Window, menus and panes	Format bar	Only '09	'09, in the form of the 15	D-002	In	Done	-	B1	What the format bar of the cells held is in the Cell and Text tabs of the Format pane (NINT-08, step 2 of M+)
 T004	3.1 Window, menus and panes	Formula bar	Only '09	'09, in the form of the 15	D-002	In	Partial	the window changes (D-008)	T2	The formula bar is in the window, but the cells have no content yet (NINT-10, phase 4)
-T005	3.1 Window, menus and panes	Inspector	Different	15.4	D-001	In	Done	-	B1	Inspector with Format, Data and Document (NINT-09)
+T005	3.1 Window, menus and panes	Inspector	Different	15.4	D-001	In	Done	the survey of Numbers 16.0 found no key for the tabs of the Inspector, and the Sheet pane with the name alone (B-136)	B1	Inspector with Format, Data and Document (NINT-09)
 T006	3.1 Window, menus and panes	Sheets pane (sidebar)	Different	15.4, plus what the '09 did	D-001, D-003	In	Done	-	B1	The tables and charts of the sheet in view in the sidebar, the sheets in the switcher of the bottom bar (NINT-03, NGNM-13, step 4 of window M+)
 T007	3.1 Window, menus and panes	Styles pane (sidebar)	Different	15.4	D-001	In	Missing	the window changes (D-008)	T1	Table styles with thumbnails (phase 5)
 T008	3.1 Window, menus and panes	Instant calculations	Different	15.4	D-001	In	Partial	the window changes (D-008)	T2	Calculations in the bottom bar (NGNM-13); choosing the functions is missing and the cells have no values yet
@@ -14,11 +14,11 @@ T010	3.1 Window, menus and panes	Function Browser	Different	15.4	D-001	In	Starte
 T011	3.1 Window, menus and panes	Media Browser 🌐💲 (in 15)	Different	15.4	D-001	In	Started	the window changes (D-008)	T4	The Media popover exists in Writer; it is missing in the Tables window (NINT-14)
 T012	3.1 Window, menus and panes	Colors / Fonts window	Different	15.4	D-001	In	Started	the window changes (D-008)	T2	Fonts and colors popovers of Writer; connecting them to Tables is missing
 T013	3.1 Window, menus and panes	Document Warnings window	Different	15.4	D-001	In	Started	the window changes (D-008)	T5	Warnings banner of Writer; missing in Tables (NINT-15)
-T014	3.1 Window, menus and panes	Zoom	Different (place)	15.4	D-001	In	Done	-	B1	Zoom (NINT-04)
+T014	3.1 Window, menus and panes	Zoom	Different (place)	15.4	D-001	In	Done	the survey of Numbers 16.0 found no key for Zoom to Selection, no zoom with Ctrl and the scroll wheel, and a canvas that does not read the Default Zoom (B-136)	B1	Zoom (NINT-04)
 T015	3.1 Window, menus and panes	Full screen	Equal	Equal in both	-	In	Done	-	B1	Fullscreen in the View menu, F11 and Escape, as in Writer (NINT-06)
-T016	3.1 Window, menus and panes	Several documents	Different	15.4	D-001	In	Done	-	B1	Documents in tabs of one window, with the tab overview (AdwTabView, step 1 of M+)
+T016	3.1 Window, menus and panes	Several documents	Different	15.4	D-001	In	Done	the survey of Numbers 16.0 found no command that joins the windows in one (B-136)	B1	Documents in tabs of one window, with the tab overview (AdwTabView, step 1 of M+)
 T017	3.1 Window, menus and panes	Dark mode	Only 15	15.4	D-001	In	Done	-	B1	Light/dark style of the system
-T018	3.1 Window, menus and panes	Preferences	Equal	Equal in both	-	In	Done	-	B1	The Preferences of Writer, without what only text documents have
+T018	3.1 Window, menus and panes	Preferences	Equal	Equal in both	-	In	Done	the survey of Numbers 16.0 found no key for the Preferences, and the settings of the text ruler shown with no effect (B-136)	B1	The Preferences of Writer, without what only text documents have
 T019	3.1 Window, menus and panes	Undo/redo	Equal	Equal in both	-	In	Done	-	B1	Undo and redo (NDOC-08)
 T020	3.2 Spreadsheets, templates and files	Template chooser 🌐💲 (in 15)	Different	15.4	D-001	In	Missing	-	T5	Template chooser (phase 8)
 T021	3.2 Spreadsheets, templates and files	New spreadsheet always from the same template	Equal	Equal in both	-	In	Missing	-	T5	Default template (phase 8)
@@ -39,7 +39,7 @@ T035	3.2 Spreadsheets, templates and files	Print	Different	15.4, plus what the '
 T036	3.2 Spreadsheets, templates and files	Send 🌐 (in both)	Different	15.4	D-001	Out: AI, online or paid (D-004)	Out of scope	-	-	Send (online)
 T037	3.2 Spreadsheets, templates and files	Recent files	Equal	Equal in both	-	In	Started	-	T5	GTK recent files in Writer
 T038	3.3 Sheets and pages	Several sheets per spreadsheet	Different (place)	15.4	D-001	In	Partial	-	T1	Several sheets exist, in the switcher of the bottom bar (step 4 of window M+), as the tabs of the 15
-T039	3.3 Sheets and pages	Rename, duplicate, delete, reorder sheets	Equal	Equal in both	-	In	Done	-	done	Rename, duplicate, delete and reorder sheets (NTAB-02 to NTAB-04)
+T039	3.3 Sheets and pages	Rename, duplicate, delete, reorder sheets	Equal	Equal in both	-	In	Done	the survey of Numbers 16.0 found no cut, copy and paste of sheets (B-136)	done	Rename, duplicate, delete and reorder sheets (NTAB-02 to NTAB-04)
 T040	3.3 Sheets and pages	Tab color	Only 15	15.4	D-001	In	Missing	-	T1	Tab color
 T041	3.3 Sheets and pages	Hide sheet	Only 15	15.4	D-001	In	Missing	-	T1	Hide sheet
 T042	3.3 Sheets and pages	Sheet background	Only 15	15.4	D-001	In	Missing	-	T1	Sheet background
@@ -50,7 +50,7 @@ T046	3.3 Sheets and pages	Header and footer	Equal	Equal in both	-	In	Missing	-	T
 T047	3.3 Sheets and pages	Page numbering	Equal	Equal in both	-	In	Missing	-	T1	Page numbering
 T048	3.3 Sheets and pages	Margins	Different	15.4, plus what the '09 did	D-001, D-003	In	Missing	-	T1	Print margins
 T049	3.3 Sheets and pages	Paper size	Equal	Equal in both	-	In	Missing	-	T1	Paper size (NIMP-03)
-T050	3.4 Tables: structure	Several free tables on a sheet	Equal	Equal in both	-	In	Done	-	done	Several free tables on the sheet (NTAB-05)
+T050	3.4 Tables: structure	Several free tables on a sheet	Equal	Equal in both	-	In	Done	the survey of Numbers 16.0 found no circle at the corner of the table to select and move it (B-136)	done	Several free tables on the sheet (NTAB-05)
 T051	3.4 Tables: structure	Insert table	Different	15.4, plus what the '09 did	D-001, D-003	In	Partial	the target changed	T1	Insert table from the template (NTAB-05); ready-made formulas and styles in view are missing
 T052	3.4 Tables: structure	Reusable tables (Capture Table)	Only '09	'09, in the form of the 15	D-002	In	Missing	-	T1	Reusable tables (phase 5)
 T053	3.4 Tables: structure	Create a table from cells	Only 15	15.4	D-001	In	Missing	-	T1	Create a table by dragging cells
@@ -64,7 +64,7 @@ T060	3.4 Tables: structure	Hide and show	Equal	Equal in both	-	In	Missing	-	T1	H
 T061	3.4 Tables: structure	Resize rows and columns	Equal	Equal in both	-	In	Started	-	T1	Resize in the engine and in Writer; missing in Tables
 T062	3.4 Tables: structure	Merge cells	Equal	Equal in both	-	In	Started	-	T1	Merge in the engine and in Writer
 T063	3.4 Tables: structure	Split cells	Only '09	'09, in the form of the 15	D-002	In	Started	-	T1	Split cells in the engine and in Writer
-T064	3.4 Tables: structure	Table name	Equal	Equal in both	-	In	Done	-	done	Table name (NTAB-09)
+T064	3.4 Tables: structure	Table name	Equal	Equal in both	-	In	Done	the survey of Numbers 16.0 found the name hidden in a new table and no key that goes to it (B-136)	done	Table name (NTAB-09)
 T065	3.4 Tables: structure	Table outline, grid and cell borders	Different	15.4	D-001	In	Started	-	T1	Borders per segment in the engine; the ready-made border styles of the 15 are missing
 T066	3.4 Tables: structure	Alternating colors	Equal	Equal in both	-	In	Started	-	T1	Alternating colors in the engine and in Writer
 T067	3.4 Tables: structure	Font size of the whole table	Only 15	15.4	D-001	In	Missing	-	T1	Increase and decrease the font of the whole table
@@ -75,7 +75,7 @@ T071	3.4 Tables: structure	Table direction (bidi)	Only 15	15.4	D-001	In	Missing	
 T072	3.4 Tables: structure	Move objects when the table grows	Only '09	'09, in the form of the 15	D-002	In	Missing	-	T1	Push objects away when the table grows (NTAB-15); checked in Numbers 15.4: the 15 does not have the option
 T073	3.4 Tables: structure	Copy a table between apps	Equal	Equal in both	-	In	Started	-	T1	Copy cells as tab-separated text in Writer; copying the table between apps is missing
 T074	3.5 Cells: content, formats and controls	Type and edit in cells	Equal	Equal in both	-	In	Started	-	T2	Typing and editing cells exists in Writer; Tables does not connect the cells to the engine yet
-T075	3.5 Cells: content, formats and controls	Return key moves to the next cell	Only '09	'09, in the form of the 15	D-002	In	Started	-	T2	Return goes to the next cell in Writer; checked in Numbers 15.4: the 15 does not have the option
+T075	3.5 Cells: content, formats and controls	Return key moves to the next cell	Only '09	'09, in the form of the 15	D-002	In	Started	-	T2	Return goes to the next cell in Writer; checked in Numbers 15.4: the 15 does not have the option; in Numbers '09 it is a checkbox of the Table inspector, for each table and on at first, not a preference (Lion VM, 16 December)
 T076	3.5 Cells: content, formats and controls	Autocomplete with the values of the column	Equal	Equal in both	-	In	Started	-	T2	Suggestions from the column in Writer
 T077	3.5 Cells: content, formats and controls	Magic Fill 🤖💲	Only 15	15.4	D-001	Out: AI, online or paid (D-004)	Out of scope	-	-	Magic Fill (AI, subscription)
 T078	3.5 Cells: content, formats and controls	Autofill	Equal	Equal in both	-	In	Started	-	T2	Fill in the engine and in Writer
@@ -85,7 +85,7 @@ T081	3.5 Cells: content, formats and controls	Highlight the row and column under
 T082	3.5 Cells: content, formats and controls	Objects inside cells	Different	15.4	D-001	In	Started	-	T2	Image as cell background in the engine; shape, chart and equation are missing
 T083	3.5 Cells: content, formats and controls	Wrap text in the cell	Equal	Equal in both	-	In	Started	-	T2	Text wrap in the cell in Writer
 T084	3.5 Cells: content, formats and controls	Automatic, number, currency, percentage, date and time, duration, fraction, scientific and text formats	Equal	Equal in both	-	In	Started	-	T2	Formats in the engine and in Writer
-T085	3.5 Cells: content, formats and controls	Numeral system (bases 2 to 36, two's complement)	Only '09	'09, in the form of the 15	D-002	In	Started	-	T2	Numeral system in the engine
+T085	3.5 Cells: content, formats and controls	Numeral system (bases 2 to 36, two's complement)	Equal	Equal in both	-	In	Started	-	T2	Numeral system in the engine; Numbers 16.0 has the format too, in the Data Format menu (read on the Mac on 16 December)
 T086	3.5 Cells: content, formats and controls	Custom formats	Different	15.4, plus what the '09 did	D-001, D-003	In	Started	the target changed	T2	Custom formats in the engine; the window to manage them is missing
 T087	3.5 Cells: content, formats and controls	Full list of currencies	Equal	Equal in both	-	In	Started	-	T2	Currencies in the engine
 T088	3.5 Cells: content, formats and controls	Checkbox, slider, stepper, pop-up menu	Different	15.4	D-001	In	Missing	-	T2	Cell controls (phase 5)
@@ -106,7 +106,7 @@ T102	3.6 Sort, filter, categories and pivot tables	Table snapshot	Only 15	15.4	D
 T103	3.7 Formulas and functions	Formula editor	Different	15.4	D-001	In	Started	-	T2	Formulas in the engine and in Writer; the movable editor and the tokens of the 15 are missing
 T104	3.7 Formulas and functions	Function browser	Different	15.4	D-001	In	Started	-	T2	Function Browser in Writer, as a dialog; the 15 puts it in a sidebar
 T105	3.7 Formulas and functions	Quick formulas	Equal	Equal in both	-	In	Started	-	T2	Quick formulas in the engine
-T106	3.7 Formulas and functions	Number of functions 🌐 (in 15)	Different	15.4	D-001	In	Partial	-	T2	94 functions in the engine; the 15.4 has 355 (checked on the Mac: the 262 of the '09 and 93 new ones); STOCK, STOCKH, CURRENCYCONV and CURRENCYH fetch from the internet and stay out
+T106	3.7 Formulas and functions	Number of functions 🌐 (in 15)	Different	15.4	D-001	In	Partial	-	T2	111 functions in the engine, all of them among the 355 of Numbers 16.0 (corpus/numbers-survey.tsv has one row for each); the 15.4 has 355 (checked on the Mac: the 262 of the '09 and 93 new ones); STOCK, STOCKH, CURRENCY, CURRENCYH, CURRENCYCODE and CURRENCYCONVERT fetch from the internet and stay out
 T107	3.7 Formulas and functions	Spilling arrays	Only 15	15.4	D-001	In	Missing	-	T2	Spilling arrays
 T108	3.7 Formulas and functions	References to another table and sheet, header names, absolute references	Equal	Equal in both	-	In	Started	-	T2	References to other tables and by header name in the engine
 T109	3.7 Formulas and functions	Error indication	Equal	Equal in both	-	In	Started	-	T2	Errors in the engine
@@ -188,7 +188,7 @@ T184	3.12 Collaboration, cloud, automation and accessibility	Siri 🌐🤖	Only 
 T185	3.12 Collaboration, cloud, automation and accessibility	VoiceOver	Different	15.4	D-001	In	Started	the window changes (D-008)	T5	Screen reader of Writer in the cells; missing in Tables (NGNM-04)
 T186	3.12 Collaboration, cloud, automation and accessibility	Privacy and analytics 🌐	Only 15	15.4	D-001	Out: AI, online or paid (D-004)	Out of scope	-	-	Privacy and analytics
 T187	3.12 Collaboration, cloud, automation and accessibility	Creator Studio subscription 💲🌐	Only 15	15.4	D-001	Out: AI, online or paid (D-004)	Out of scope	-	-	Subscription
-T197	3.12 Collaboration, cloud, automation and accessibility	External AI agents through MCP 🤖 💲 (in 16)	Only 16	Project decision	D-046	In	Missing	-	X1	A server of the Model Context Protocol in Desk Tables, with no subscription, account or online service (D-046). The reference is Numbers 16.0, Settings > General: Allow external assistants to connect, off at first; Copy URL gives the address an agent uses; each agent asks the user to approve it the first time; Show Connections lists the agents, each with Disconnect; an agent works in the open documents and its changes are undone like the user's own. To be specified when the phase starts: the tools an agent gets, the transport and what the Flatpak sandbox must allow
+T197	3.12 Collaboration, cloud, automation and accessibility	External AI agents through MCP 🤖 💲 (in 16)	Only 16	Project decision	D-046	In	Missing	-	X1	A server of the Model Context Protocol in Desk Tables, with no subscription, account or online service (D-046). The reference is Numbers 16.0, Settings > General: Allow external assistants to connect, off at first; Copy URL gives the address an agent uses; each agent asks the user to approve it the first time; Show Connections lists the agents, each with Disconnect; an agent works in the open documents and its changes are undone like the user's own. To be specified when the phase starts: the tools an agent gets, the transport and what the Flatpak sandbox must allow. From the guide of Numbers 16.0 (16 December): after Allow, Numbers asks for Touch ID or the password, so Desk needs a way of its own to confirm; Disconnect takes effect at once, and the agent asks again the next time; the feature is for subscribers, and the guide names no tool, resource, prompt or transport (B-148)
 T198	3.12 Collaboration, cloud, automation and accessibility	Assistant (beta) 🤖🌐💲 (in 16)	Only 16	16.0	D-001	Out: AI, online or paid (D-004)	Out of scope	-	-	The assistant of Numbers 16.0 for subscribers of Apple Creator Studio: a sidebar that writes and changes content from a request in plain language, and Generate Table and Generate Suggested Charts in the Table and Chart buttons of the toolbar; with it, Show assistant by default in Settings > General, and Show Usage and Reset Permissions in the menu Intelligence Features
 T199	3.12 Collaboration, cloud, automation and accessibility	Premium videos of the Content Hub 🌐💲 (in 16)	Only 16	16.0	D-001	Out: AI, online or paid (D-004)	Out of scope	-	-	Videos of the Content Hub, with a watermark for those who do not subscribe (online, subscription); videos from a file stay in the row of sound and video
 T188	File compatibility (D-010, D-019)	Open Desk ODF, with the extensions	-	Project decision	D-009	In	Missing	-	T5	-
@@ -200,3 +200,4 @@ T193	File compatibility (D-010, D-019)	Save ODF with the Desk extensions	-	Proje
 T194	File compatibility (D-010, D-019)	Export to Microsoft Office	-	Project decision	D-019	In	Missing	-	T5	-
 T195	File compatibility (D-010, D-019)	Export PDF	-	Project decision	D-019	In	Missing	-	T5	-
 T196	File compatibility (D-010, D-019)	Export EPUB	-	Project decision	D-019	Not applicable to this app	Not applicable	-	-	-
+T200	3.2 Spreadsheets, templates and files	Move To (in 15)	Only 15	16.0	D-051	In	Missing	-	T5	File > Move To… moves the file of the open spreadsheet to another folder (NXVI-03). Desk renames the file from the title (T023) and has no command that moves it. Found by the survey of Numbers 16.0 (corpus/numbers-survey.tsv); Desk Writer has the same command as W180

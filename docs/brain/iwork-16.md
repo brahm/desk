@@ -3,7 +3,7 @@
 > Pages, Numbers and Keynote 16.0 add one feature for everyone, the Keynote Interchange Format (`.keyx`). The rest of what is new needs the Apple Creator Studio subscription: the assistant, MCP for external AI agents and premium videos. Nothing of 15.4 was removed or moved to the subscription (D-045).
 
 Tags: iwork, target, reference, mcp, keynote, numbers, pages
-Updated: 2026-12-15
+Updated: 2026-12-16
 
 ## What we know
 
@@ -44,7 +44,19 @@ Updated: 2026-12-15
   of the document, where it said the View button and the Zoom menu.
 - A guide tells only what Apple wrote down. A control that moved without
   a line in the guide shows only on the screen of the Mac, which has
-  Pages 16.0 (7052.0.68) since December 2026.
+  Pages and Numbers 16.0 (7052.0.68) since December 2026.
+- The screen of Numbers 16.0 showed two changes that its guide does not
+  tell. The library of shapes is in the Content Hub, which asks for an
+  account and the network. The export to Numbers '09 says it will be
+  discontinued in a later version.
+- The guide of Numbers names no tool, resource, prompt or transport of
+  its MCP server, and the section of the Settings shows to subscribers
+  alone. A Mac with no subscription cannot tell what the server exposes
+  (B-148).
+- Numbers 16.0 has 355 functions. Six of them read prices from an online
+  service and are out of scope (T106).
+  [`corpus/numbers-survey.tsv`](../../corpus/numbers-survey.tsv) has one
+  row for each, and for each menu item, control and shortcut of Numbers.
 
 ## Why it matters
 
