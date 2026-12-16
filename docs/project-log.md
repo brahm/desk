@@ -4348,6 +4348,174 @@ paragraph, and objects on a second page.
 <!-- records: begin, after fb77166 -->
 <!-- Built by scripts/records.py from the commits of main: edit the pull request, not these lines. -->
 
+### 2026-12-16
+
+#### Surveyed Pages 16.0 against Desk Writer and recorded what is missing or different (#427)
+
+_Requested by **Brahm** · [project
+thread](https://claude.ai/code/project/chan_017KF6G5hmnTDJdAwepgTSGL?thread=cmsg_017KF6G5hmnTDJdAwepgTSGL1JfAoJhU7B4WSg9nFu3aF1)_
+
+##### What this changes
+
+The maker asked for the inventory of Pages to be checked against Desk
+Writer, with nothing in scope left out. This change records the result.
+It builds nothing.
+
+The survey is `corpus/pages-survey.tsv`. It has one row for each menu
+item, control of the Format and Document panes, setting, toolbar button,
+card of the template chooser, shortcut, context menu item and handle of
+Pages 16.0. Each row says what Desk Writer has for it, the verdict, how
+that was checked and the row of the backlog that owns what is left.
+
+On 16 December the survey has 1,085 rows, 1,006 of them in scope. Desk
+Writer has 586 the same and 51 in another place. 144 differ, 153 are
+absent and 51 were not compared. Twelve differ by a recorded decision,
+10 belong to a later phase, 46 are out of scope and 32 do not apply to
+GNOME.
+
+What weighs most:
+
+- The commands of rows and columns of a table have no menu, button or
+key in Desk Writer. The table on the page has no bars and no handles,
+and a cell is edited in one line.
+- The pagination of a paragraph has no control.
+- One context menu serves every selection, where Pages has one for each
+object.
+- A right click on a page thumbnail of the sidebar ends the app. It was
+seen twice on X11 with the debug build.
+
+##### Inventory rows and decisions
+
+- Thirty rows enter the matrix, PXV-32 to PXV-61, for what the guide of
+Pages 16.0 has and the matrix lacked.
+- Thirteen rows enter the backlog, B-122 to B-134, all sent to T1 with
+the other leftovers of Desk Writer.
+- W084, W128 and W131 are marked for review. They were done, and the
+survey found their commands without a control in the interface.
+- W178, W179 and W180 are new, Missing, in T1.
+
+##### Decisions assumed
+
+D-048: smart annotations (W178), the opening of an iBooks Author book
+(W179) and File > Move To (W180) enter the scope. None needs AI, an
+online service or a payment, so the rule of the target (D-045) puts them
+in. The scope goes from 497 to 500 items, and the plan gains 6 days by
+my estimate. The maker may take any of them out, as D-047 did for the
+.keyx files.
+
+##### How it was tested
+
+- `KIT_ONLY=1 scripts/check-all.sh` passes.
+- `python3 scripts/check-prose.py --base origin/main` passes with no
+warning.
+- A script compared the survey with the other records: every row has 11
+fields, every row of the matrix, of the inventory and of the backlog
+that it cites exists, and the count in each backlog row equals the rows
+of the survey that name it.
+- The side of Desk was read in the app running under Xvfb, through the
+accessibility bus, in its code and in its tests. The side of Pages was
+read on the Mac of the maker and in the guide of Apple.
+- `cargo test -p desk-testkit --test corpus` and `--lib` pass in the
+GNOME 51 root: 6 and 14 tests. The test `the_matrix_of_the_corpus_reads`
+holds the number of rows of the matrix. It failed in the first run of
+the CI, and now expects 373 rows, 61 of them PXV.
+- `desk-parity --check-readme` passes: the README holds the number of
+rows of the matrix, and it failed in the second run of the CI until
+`--update-readme` wrote 373 there.
+
+##### Risk of merging
+
+Low. Only records change, and the count of rows in one test. The
+dashboard will show three items less as done and three more in scope.
+
+##### Left undone
+
+- B-122 to B-131: what is absent or different in tables, charts,
+objects, text, styles, structure, window, review, mail merge and
+templates. All in T1.
+- B-132: the right click that ends the app. T1.
+- B-133: 133 rows whose behaviour was not run on screen, 51 not compared
+and 82 where only the control is known to be there. T1.
+- B-134: what the survey on the Mac has not read yet. It waits for the
+Mac of the maker to be free. T1.
+- B-087 looks done on screen (minor steps and Label Angle of the axis).
+I left it open, because its own thread of work closes it.
+- The captures of Desk are in the project files and not in the
+repository.
+
+##### Records updated
+
+`corpus/pages-survey.tsv`, `corpus/matrix.tsv`,
+`docs/backlog/deferred.tsv`, `docs/inventory/writer.tsv`,
+`docs/decisions.md`, `docs/dashboard/scope.tsv`,
+`docs/dashboard/reviews.tsv`, `docs/project-log.md` and
+`docs/verification.md`. The local review covered the ten files of the
+change, with five findings fixed and one dismissed. Two of the five came
+from the automatic review: two rows of the survey named the wrong row of
+the backlog, and the titles of W178 to W180 said 16 where the three are
+in 15.4 as well. The security review found no trust boundary touched: no
+CI and no dependency changes, and the only code is the count of rows in
+one test.
+
+https://claude.ai/code/session_01NiPLVQSaa3KPsiH5DDAzfC
+
+---
+_Generated by [Claude Code](https://claude.ai/code)_
+
+---------
+
+#### Brought the records up to date with PR 425 (#426)
+
+_Requested by **Brahm** · [project
+thread](https://claude.ai/code/project/chan_017KF6G5hmnTDJdAwepgTSGL?thread=cmsg_017KF6G5hmnTDJdAwepgTSGL1JfAoJhU7B4WSg9nFu3aF1)_
+
+##### What this changes
+
+- HISTORY.md and the timeline of the project log, built from main with
+`scripts/records.py`, now hold PR 425 and PR 424. PR 425 moved the
+target of the project to iWork 16.0 and put MCP for external AI agents
+in the plan. PR 424 was the records change of PR 422, and its own line
+was still missing.
+- The automatic review of PR 425 is recorded for the dashboard in
+docs/dashboard/reviews.tsv. The record was made when PR 425 merged and
+waited for this change.
+
+##### Inventory rows and decisions
+
+None. The inventory rows W175 to W177, T197 to T199 and S197 to S200,
+and the decisions D-045, D-046 and D-047, came with PR 425. This change
+only writes down what PR 425 did.
+
+##### Decisions assumed
+
+None.
+
+##### How it was tested
+
+`KIT_ONLY=1 scripts/check-all.sh` passes on the branch.
+`scripts/review.py classify` asks for no local review, because the
+change has no line of code and touches no sensitive path. The Rust tests
+were not run here, since no code changed. The CI runs them.
+
+##### Risk of merging
+
+None that I know of. The change is three record files, and
+`scripts/records.py` wrote two of them from the history of main.
+
+##### Left undone
+
+Nothing of this change. The survey of Pages 16.0 against Desk Writer
+goes on in the same thread and comes in a pull request of its own.
+
+##### Records updated
+
+HISTORY.md, docs/project-log.md and docs/dashboard/reviews.tsv.
+
+https://claude.ai/code/session_01NiPLVQSaa3KPsiH5DDAzfC
+
+---
+_Generated by [Claude Code](https://claude.ai/code)_
+
 ### 2026-12-15
 
 #### The target moves to iWork 16.0, and MCP for external AI agents enters the plan (#425)

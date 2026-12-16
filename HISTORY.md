@@ -12,6 +12,8 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Surveyed Pages 16.0 against Desk Writer and recorded what is missing or different (#427)
+* Brought the records up to date with PR 425 (#426)
 * The target moves to iWork 16.0, and MCP for external AI agents enters the plan (#425)
 * Brought the records up to date with PR 422 (#424)
 * Add Page sits in the header bar and the style menus have their + for a new style, as in Pages (#422)
