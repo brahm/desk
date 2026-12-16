@@ -4350,6 +4350,123 @@ paragraph, and objects on a second page.
 
 ### 2026-12-16
 
+#### Surveyed Numbers 16.0 against Desk Tables and recorded what is missing or different (#437)
+
+_Requested by **Brahm** · [project thread](https://claude.ai/code/project/chan_017KF6G5hmnTDJdAwepgTSGL?thread=cmsg_017KF6G5hmnTDJdAwepgTSGL5Bc3pJhisWG3a2e4JtMyj1)_
+
+##### What this changes
+
+The survey of Numbers 16.0 against Desk Tables is in the repository,
+made before phase T1 starts. It has 1,706 rows: one for each menu item,
+control of the sidebars, setting, toolbar button, function, shortcut,
+context menu item and handle of Numbers 16.0, and one for each topic of
+its guide. Each row says what Desk Tables has for it and how that was
+checked. Nothing was built.
+
+- `corpus/numbers-survey.tsv` is new. Of its rows, 1,598 are in scope,
+  74 are out (subscription, AI or an online service) and 34 do not apply
+  to GNOME.
+- Desk Tables has no content in its cells yet, so 1,272 rows belong to a
+  later phase: 116 to T1, 487 to T2, 181 to T3, 397 to T4, 83 to T5 and
+  8 to X1.
+- Of what Desk Tables has today, 198 rows are the same and 27 are in
+  another place. Thirty-four differ, 28 are absent, 24 differ by a
+  recorded decision and 15 could not be read.
+- The matrix of Desk Tables was written from Numbers '09, and 287 rows
+  of the survey had no row in it. Eighty-one rows entered
+  `corpus/tables-matrix.tsv` for them, NXVI-01 to NXVI-81, each with the
+  phase of its row of the inventory.
+- The backlog gained B-136 to B-150, one row for each cluster of what is
+  left, in the phase that owns it.
+- The inventory gained T200 (File > Move To). The rows T002, T005, T014,
+  T016, T018, T039, T050 and T064 are marked for review, since the
+  survey found a gap in each. The notes of T075, T085, T106 and T197
+  changed.
+- The test of the matrices in `desk-testkit` counts the 262 rows and
+  asks that an NXVI row name a phase of the roadmap.
+
+What weighs most for T1: no command deletes the selected row or column,
+the table has no handles, Insert > Table makes one kind of table where
+Numbers has five, and a new sheet comes with no table.
+
+The guides of 15.4 and 16.0 differ in three topics that only 16.0 has,
+all of the subscription or of AI, and in 22 changed ones. No free
+feature was lost, and none moved to the subscription.
+
+##### Inventory rows and decisions
+
+T200 is new. The survey cites the rows T001 to T199 of
+`docs/inventory/tables.tsv`. It follows D-001 to D-005, D-011, D-019,
+D-020, D-022, D-045 and D-046.
+
+##### Decisions assumed
+
+- D-051 (assumed): File > Move To of Numbers 16.0 enters the scope as
+  T200, Missing, in T5, as D-048 did for the same command of Pages. The
+  NXVI rows take the phase of the roadmap of their row of the inventory,
+  as the PXV rows do. The scope went from 500 to 501 items.
+
+##### How it was tested
+
+- `KIT_ONLY=1 scripts/check-all.sh` passes. The CI of the pull request
+  passes whole: the formatting, Clippy, the tests, the UI tests, the
+  validation of ODF, the fuzzing and the minimum Rust version.
+- The test of the matrices (`cargo test -p desk-testkit --lib`) passes
+  with the 262 rows.
+- The Numbers side was read on the Mac of the maker (Numbers 16.0 on
+  macOS 26.7.4) and in the guides of Apple. What only Numbers '09 has
+  was read on the Lion virtual machine.
+- The Desk side was read in the app running under Xvfb, in its code and
+  in its tests. Of the rows in scope, 83 were checked on the screen, 53
+  by a test, 13 in the code and 138 by presence alone.
+- The code review found seven things: five cells of the `odf` column of
+  the new matrix rows were wrong against the schema of ODF 1.3 and one
+  row of the survey had the wrong kind of evidence, all fixed; the stale
+  counts of `corpus/README.md` went to B-150.
+- The security review found no trust boundary touched: the change is
+  data, pages and one test.
+- The automatic review of the pull request approved it with no finding.
+
+##### Risk of merging
+
+A revert undoes it. The change adds data and pages and widens one test.
+No app code changed.
+
+##### Left undone
+
+- B-136 (T1): the 52 rows that the window, the sheets and the tables of
+  Desk Tables lack or have different.
+- B-137 (T2): the 10 rows of the cells and the formulas.
+- B-138 (T3): the 11 rows of the Organize pane, the comments and the
+  help.
+- B-139 (T4): the 13 rows of the text and the objects.
+- B-140 (T5): the 3 rows of the templates.
+- B-141 (T1): rewrite from Numbers 16.0 the 18 rows of the matrix that
+  still describe Numbers '09.
+- B-142 (T1), B-143 (T2), B-144 (T3), B-145 (T4): run in Desk Tables the
+  134 rows marked same by presence alone.
+- B-146 (T1): read on a Mac the 20 rows that the survey could not read.
+  The Mac was with the survey of Pages when this one closed.
+- B-147 (T1): what is left to read in Numbers '09 on the Lion virtual
+  machine.
+- B-148 (X1): compare the MCP server tool by tool. The guide names no
+  tool, and the Mac has no subscription.
+- B-149 (T5): the maker settles the export to CSV (NIMP-10 against
+  D-019) and Send by Mail (NIMP-12 against T036).
+- B-150 (T1): rewrite `corpus/README.md` with the counts of today.
+
+##### Records updated
+
+- [x] Inventory rows and `docs/dashboard/phases.tsv` (no phase changed)
+- [x] `docs/backlog/deferred.tsv` (and `scripts/check-backlog.py`
+  passes)
+- [x] The title, one change in plain words: it becomes the line of
+  `HISTORY.md`
+- [x] This description: it becomes the entry of the project log
+  (`scripts/records.py`)
+- [x] `docs/decisions.md`, if a decision was taken or assumed
+- [ ] `docs/lessons.md`, if the maker had to correct something
+
 #### Added the 26 kinds of chart and the image to the survey of Pages 16.0 (#435)
 
 _Requested by **Brahm** · [project
@@ -4516,7 +4633,7 @@ _Generated by [Claude Code](https://claude.ai/code)_
 
 ---------
 
-#### Added the state of the menus by selection to the survey of Pages 16.0 (#433) (nightly)
+#### Added the state of the menus by selection to the survey of Pages 16.0 (#433)
 
 _Requested by **Brahm** · [project
 thread](https://claude.ai/code/project/chan_017KF6G5hmnTDJdAwepgTSGL?thread=cmsg_017KF6G5hmnTDJdAwepgTSGL1JfAoJhU7B4WSg9nFu3aF1)_
@@ -5424,7 +5541,7 @@ thread](https://claude.ai/code/project/chan_017KF6G5hmnTDJdAwepgTSGL?thread=cmsg
 ---
 _Generated by [Claude Code](https://claude.ai/code)_
 
-#### Green controls change a selected shape, and a drag shows the closed hand (#419)
+#### Green controls change a selected shape, and a drag shows the closed hand (#419) (nightly)
 
 _Requested by **Brahm** · [project
 thread](https://claude.ai/code/project/chan_017KF6G5hmnTDJdAwepgTSGL?thread=cmsg_017KF6G5hmnTDJdAwepgTSGLVx9WcttmVoWKerjGtEyBhS)_
