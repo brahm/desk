@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Added the 26 kinds of chart and the image to the survey of Pages 16.0 (#435)
 * Added the controls that show by option to the survey of Pages 16.0 (#434)
 * Added the state of the menus by selection to the survey of Pages 16.0 (#433)
 * Brought the records up to date with PR 431 (#432)
