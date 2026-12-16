@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Surveyed Numbers 16.0 against Desk Tables and recorded what is missing or different (#437)
 * Added the 26 kinds of chart and the image to the survey of Pages 16.0 (#435)
 * Added the controls that show by option to the survey of Pages 16.0 (#434)
 
