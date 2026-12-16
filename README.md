@@ -124,7 +124,7 @@ its reason is in [docs/decisions.md](docs/decisions.md).
 Desk Writer came first, because the text engine is the hardest part and
 the other two apps depend on it. It has its text engine, document
 structure, writing tools, objects, tables and charts
-(<!-- parity -->275 of the 373 rows of its parity matrix have tests, 88 of them against what Pages itself laid out, all of them alike<!-- /parity -->).
+(<!-- parity -->275 of the 374 rows of its parity matrix have tests, 88 of them against what Pages itself laid out, all of them alike<!-- /parity -->).
 It opens ODT, Pages '09 and Word documents and saves ODT. It edits and
 formats text with styles and a screen reader, and checks spelling and
 grammar. It lays out sections, headers, footers, notes and tables of

@@ -6538,6 +6538,32 @@ days before, so the forecast of the dashboard moves with them. A close
 of W7 with its backlog at zero now covers every open row of Desk
 Writer.
 
+**The state of the menus by selection joins the survey (16 December).**
+The maker asked that the survey of Pages 16.0 be made exhaustive and
+freed the Mac for it. The thread that reads Pages on the Mac went back
+to work on what its coverage page still lists. Meanwhile the state of
+the menus that the Mac had already read was compared with Desk Writer:
+107 lines for a table cell, a chart, a shape and a word selected, and
+the 135 items that Pages turns off with the pointer in the text. The
+side of Desk came from the running app, which was asked for the state
+of its 240 actions for each kind of selection. *What it found:* Desk
+turns off 18 actions with the pointer in the text and keeps the
+commands of objects, tables and editing on for any selection; Pages
+turns each off where it does not apply. Search Commands leaves out a
+command that is off, so this state is also what would make its list
+follow the selection. The submenus Select and Autofill Cells of Format
+> Table, opened on the Mac for the first time, have sixteen commands
+that Desk lacks, and View > Guides has three. The 419 items of the
+menus read again on the Mac were checked against the survey, and
+thirteen of the View menu were missing and went in. *What changed:* the
+survey went from 1,085 to 1,340 rows; the matrix has PXV-62; the row
+B-135 of the backlog owns the state of the commands, in W7; W001 is
+marked for review. *Consequences:* W7 goes from 28 to 31 days by the
+estimate of the agent. A row of the state of a command that Desk lacks
+repeats the gap of that command, so the counts of rows by area grew
+more than the work did: of the 49 new rows of tables that are absent,
+32 repeat a command that the survey already had.
+
 ## What changed direction, and what it cost
 
 | Date | Change | What was redone or set aside |
