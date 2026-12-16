@@ -35,7 +35,7 @@ PS-0009	Pages	Hide Others	Option-Cmd-H	NA	-	-	n/a	rule	-	Window management of ma
 PS-0010	Pages	Show All	-	NA	-	-	n/a	rule	-	Window management of macOS
 PS-0011	Pages	Quit Pages	Cmd-Q	In	GNM-11 W020	Ctrl+Q, listed in Keyboard Shortcuts	same	presence	B-133	GNOME apps have no Quit item (D-022); with Option, Quit and Keep Windows
 PS-0012	File	New…	Cmd-N	In	INT-01 DOC-01 W018	Main Menu > New Document (Ctrl+N, Ctrl+T)	same	presence	B-133	-
-PS-0013	File	New… with the Language menu	Option-Cmd-N	In	PXV-09 W072	-	absent	screen	B-125	The template chooser of Desk has no Language menu; the language is set afterwards with Language and Region
+PS-0013	File	New… with the Language menu	Option-Cmd-N	In	PXV-09 W072	-	absent	screen	B-131	The template chooser of Desk has no Language menu; the language is set afterwards with Language and Region
 PS-0014	File	Open…	Cmd-O	In	DOC-03 W030	Main Menu > Open… (Ctrl+O)	same	test	-	-
 PS-0015	File	Open Recent	-	In	DOC-03 W037	Main Menu > Open Recent	same	test	-	Clear Menu at its end was not looked for
 PS-0016	File	Close	Cmd-W	In	DOC-18 W020	Close (Ctrl+W), in Search Commands	same	presence	B-133	-
@@ -756,7 +756,7 @@ PS-0730	Chooser: categories	Miscellaneous: 3 free templates	-	In	INT-01	-	absent
 PS-0731	Chooser: categories	Business (19), Organization (46), Education (31): Creator Studio only	-	Out	-	-	out	rule	-	Paid templates (D-004)
 PS-0732	Keys: General	Start dictation	Fn D	NA	-	-	n/a	rule	-	Dictation of macOS (D-005)
 PS-0733	Keys: General	New document (opens the template chooser)	Cmd-N	In	DOC-01 GNM-11	Ctrl+N or Ctrl+T	same	presence	B-133	-
-PS-0734	Keys: General	Template chooser with the Language menu	Option-Cmd-N	In	PXV-09	-	absent	code	B-125	The chooser of Desk has no Language menu
+PS-0734	Keys: General	Template chooser with the Language menu	Option-Cmd-N	In	PXV-09	-	absent	code	B-131	The chooser of Desk has no Language menu
 PS-0735	Keys: General	Close the template chooser	Esc	In	INT-01	Ctrl+W closes the window	by decision	screen	-	Seen on the screen: the chooser is the empty window itself (INT-01, path E), so Esc does not close it
 PS-0736	Keys: General	Open a document	Cmd-O	In	DOC-03	Ctrl+O	same	test	-	-
 PS-0737	Keys: General	Save	Cmd-S	In	DOC-09	Ctrl+S	same	test	-	-
