@@ -397,3 +397,4 @@ PXV-58	W7	Move To	File > Move To… moves the file of the document to another fo
 PXV-59	B1	Toolbar overflow	A narrow window hides the buttons of the toolbar that do not fit and shows them from a button at its end.	Pages 16.0 (16 December)	Application	
 PXV-60	W7	Reverse the order of columns	Format > Text > Reverse Column Order runs the columns of the text from right to left.	Pages 16.0 (16 December)	Native (style:writing-mode)	
 PXV-61	W6	Reverse the direction of a table	Format > Table > Reverse Table Direction runs the columns of the table from right to left.	Pages 16.0 (16 December)	Native (style:writing-mode)	
+PXV-62	W7	Commands off where they do not apply	A command is off while it does not apply to the selection: Cut and Copy with nothing selected, Paste with an empty clipboard, the commands of objects with no object selected, Group with one object, Merge Cells with one cell, the next comment in a document with none.	Pages 16.0 (16 December)	Application	
