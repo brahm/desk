@@ -6380,6 +6380,25 @@ part when T1 connects the cells to the table engine of Desk Tables,
 which is the cost the maker accepted for having Desk Writer at parity
 first.
 
+**D-050: the nine rows that W6 left open move to W7 too (16 December,
+the maker).** *Why:* D-049 closes Desk Writer before Desk Tables starts,
+and nine open rows of the backlog that other threads of work had sent
+from W6 to T1 are gaps of Desk Writer as well. The change of D-049 moved
+only the rows of the survey, and its review named the nine as left
+behind. Asked whether they should move, the maker said yes. *What
+changed:* B-107, B-112 and B-114 to B-120 return in W7. The three open
+rows about tables that came from B1 and RV (B-032, B-054 and B-056) stay
+in T1, where the table engine is. *Consequences:* W7 goes from 23 to 28
+days by the estimate of the agent: 1 day for the tail of a balloon, 1
+for the grid of page templates and the styles shown in their own font,
+half a day each for the character extents, the pointer for turning, the
+shadow of a star, the names of the styles in the language of the user
+and the menus of list styles, and half a day for the two checks, one on
+the Mac and one on the computer of the maker. No phase counted these
+days before, so the forecast of the dashboard moves with them. A close
+of W7 with its backlog at zero now covers every open row of Desk
+Writer.
+
 ## What changed direction, and what it cost
 
 | Date | Change | What was redone or set aside |
