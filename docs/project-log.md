@@ -6009,6 +6009,49 @@ agent gets, the transport and what the Flatpak sandbox must allow are
 specified when X1 starts, and the server is a new trust boundary for the
 security review.
 
+### The survey of Pages 16.0 against Desk Writer (16 December)
+
+The maker asked for the inventory of Pages to be checked against Desk
+Writer, and then that the check leave nothing out: no screen and no
+feature in scope may be missing or behave in another way than the
+original. The survey has one row for each menu item, control of the
+Format and Document panes, setting, toolbar button, card of the template
+chooser, shortcut, context menu item and handle of Pages 16.0. The side
+of Pages was read on the Mac of the maker, in another thread of work,
+and in the guide of Apple. The side of Desk was read in the app running
+under Xvfb, driven through the accessibility bus, in its code and in its
+tests. The result is `corpus/pages-survey.tsv`. Nothing was built.
+
+On 16 December the survey has 1,085 rows, 1,006 of them in scope. Desk
+Writer has 586 the same and 51 in another place; 144 differ, 153 are
+absent, and 51 were not compared. Twelve differ by a recorded decision,
+10 belong to a later phase, 46 are out of scope and 32 do not apply to
+GNOME. Of the 637 rows that are the same or moved, a test cites the row
+of the matrix for 487, 54 were seen on screen, 13 were read in the code,
+and for 83 only the control is known to be there.
+
+What weighs most is in the tables: the commands of rows and columns have
+no menu, button or key in Desk Writer, the table on the page has no bars
+and no handles, and a cell is edited in one line. The pagination of a
+paragraph has no control. One context menu serves every selection. A
+right click on a page thumbnail of the sidebar ends the app (B-132).
+Each cluster has its row of the backlog, B-122 to B-134, sent to T1 with
+the other leftovers of Desk Writer, and each row of the survey names the
+row of the backlog that owns it. Thirty rows entered the matrix, PXV-32
+to PXV-61, for what the guide of Pages 16.0 has and the matrix lacked.
+The inventory rows W084, W128 and W131 are marked for review: they were
+done, and their commands cannot be reached in the interface.
+
+**D-048: three things of Pages 16.0 enter the scope as Missing (16
+December, assumed by the agent).** *Why:* the survey found smart
+annotations, the opening of an iBooks Author book and File > Move To in
+Pages 16.0 and in no row of the inventory. None needs AI, an online
+service or a payment, so the rule of the target (D-045) puts them in
+scope. *What changed:* the rows W178, W179 and W180 exist, Missing, in
+T1. *Consequences:* the scope went from 497 to 500 items and the plan
+gained 6 days by the estimate of the agent. The maker may take any of
+them out, as D-047 did for the .keyx files.
+
 ## What changed direction, and what it cost
 
 | Date | Change | What was redone or set aside |

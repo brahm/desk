@@ -39,6 +39,12 @@ on the Mac, and [`corpus/vm-review.tsv`](../corpus/vm-review.tsv) those
 made on the Lion virtual machine. The cases and their matrices are in
 [corpus](../corpus/README.md).
 
+The survey of Pages 16.0 against Desk Writer is
+[`corpus/pages-survey.tsv`](../corpus/pages-survey.tsv). It has one row
+for each menu item, control, setting, shortcut and handle of Pages. Each
+row says what Desk has for it and how that was checked. It also names
+the row of the backlog that owns what is left.
+
 ## Recording the result
 
 The inventory row says how the check of the item went (`note`) and its
