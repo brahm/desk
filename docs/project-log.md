@@ -6733,6 +6733,82 @@ the objects, 0.5 for the lists and 0.5 for the merge fields. A summary
 row of the first pass keeps its verdict beside the rows that now give
 its detail, so some gaps are counted twice in the number of rows.
 
+### The survey of Numbers 16.0 against Desk Tables (16 December)
+
+The maker asked for the same check for Desk Tables before phase T1
+starts, and then that the reading of Numbers leave nothing out. The
+survey has one row for each menu item, control of the Format and
+Organize sidebars, setting, toolbar button, card of the template
+chooser, function, shortcut, context menu item and handle of Numbers
+16.0, and one for each topic of its guide. The side of Numbers was read
+on the Mac of the maker, in two passes, and in the guides of Apple. What
+only Numbers '09 has was read on the Lion virtual machine, with 68
+screen captures that stay on the computer of the maker. The side of Desk
+was read in the app running under Xvfb, in its code and in its tests.
+The result is `corpus/numbers-survey.tsv`. Nothing was built.
+
+The Mac has Numbers 16.0 on macOS 26.7.4, the target of D-045. The
+guides of 15.4 and 16.0 differ in three topics that only 16.0 has, all
+of the subscription or of AI, and in 22 changed ones. No free feature
+was lost, and none moved to the subscription. Two things changed on the
+screen: the library of shapes moved to the Content Hub, which needs an
+account and the network, and the export to Numbers '09 says it will be
+discontinued.
+
+On 16 December the survey has 1,706 rows, 1,598 of them in scope. Desk
+Tables is a window with no content in its cells yet, so 1,272 rows
+belong to a later phase: 116 to T1, 487 to T2, 181 to T3, 397 to T4, 83
+to T5 and 8 to X1. Of what Desk Tables has today, 198 rows are the same
+and 27 are in another place; 34 differ and 28 are absent. Twenty-four
+differ by a recorded decision, and 15 could not be read on the screen
+of Numbers. Seventy-four rows are out of scope and 34 do not apply to
+GNOME. Numbers has 355 functions, the engine of Desk has 111 of them,
+and six read prices from an online service and stay out.
+
+The matrix of Desk Tables was written from Numbers '09, and 287 rows of
+the survey had no row in it. Eighty-one rows entered the matrix for
+them, NXVI-01 to NXVI-81, each with the phase of its row of the
+inventory: pivot tables, the quick filter, the snapshot of a table,
+donut, radar, bubble and interactive charts, paragraph styles,
+equations in LaTeX, the image gallery and the connection of external
+agents among them. Eighteen rows of the survey name a row of the matrix
+that still describes Numbers '09 where the two differ. Each cluster of
+what is left has its row of the backlog, B-136 to B-150, in the phase
+that owns it. The inventory rows T002, T005, T014, T016, T018, T039,
+T050 and T064 are marked for review: they were done, and the survey
+found a gap in each.
+
+What weighs most for T1: no command deletes the selected row or column,
+the table has no handles, Insert > Table makes one kind of table where
+Numbers has five, and a new sheet comes with no table. The canvas does
+not read the Default Zoom of the Preferences.
+
+The design of the MCP server could not be compared with what Numbers
+exposes. The guide names no tool, resource or transport, and the
+section of the Settings shows to subscribers alone. The note of T197
+gained two details from the guide, and B-148 owns the comparison in X1.
+
+The matrix plans two things that the scope leaves out: the export to
+CSV (NIMP-10, against D-019) and Send by Mail (NIMP-12, against T036).
+The survey did not pick a side. B-149 holds the question for the maker.
+
+**D-051: File > Move To of Numbers 16.0 enters the scope as Missing (16
+December, assumed by the agent).** *Why:* the survey found the command
+in Numbers 16.0 and in no row of the inventory of Desk Tables. It needs
+no AI, online service or payment, so the rule of the target (D-045)
+puts it in scope, as D-048 did for the same command of Pages. *What
+changed:* the row T200 exists, Missing, in T5. The NXVI rows of the
+matrix take the phase of the roadmap of their row of the inventory, as
+the PXV rows do. *Consequences:* the scope went from 500 to 501 items
+and the plan gained 1 day by the estimate of the agent. The maker may
+take it out.
+
+*What was left:* the Mac was with the survey of Pages when this one
+closed, so 20 rows wait to be read there (B-146), six of them known
+from the guide: the Drop Cap menu of styles, the question to save on
+closing, the menus of a group and of a style, the panes of a movie and
+of a sound. Two rows wait for the Lion virtual machine (B-147).
+
 ## What changed direction, and what it cost
 
 | Date | Change | What was redone or set aside |

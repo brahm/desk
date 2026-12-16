@@ -309,7 +309,9 @@ mod tests {
         let slides = parse(include_str!("../../../corpus/slides-matrix.tsv")).unwrap();
         let tables = parse(include_str!("../../../corpus/tables-matrix.tsv")).unwrap();
         assert_eq!(slides.len(), 181);
-        assert_eq!(tables.len(), 181);
+        // The 181 rows of the survey of Numbers '09 and the 81 that the
+        // survey of Numbers 16.0 added (NXVI-01 to NXVI-81).
+        assert_eq!(tables.len(), 262);
         let count =
             |rows: &[Row], prefix: &str| rows.iter().filter(|r| r.id.starts_with(prefix)).count();
         for (area, n) in [
@@ -345,17 +347,30 @@ mod tests {
             ("NMOD", 8),
             ("NGNM", 14),
             ("NVMI", 3),
+            ("NXVI", 81),
         ] {
             assert_eq!(count(&tables, area), n, "{area}");
         }
         let all: Vec<&Row> = writer.iter().chain(&slides).chain(&tables).collect();
+        let roadmap = include_str!("../../../docs/roadmap.md");
         for row in slides.iter().chain(&tables) {
-            let old = row.phase.as_ref().map(|p| p.old());
-            assert!(
-                old.is_none_or(|p| p.is_some_and(|p| (1..=9).contains(&p))),
-                "{}",
-                row.id
-            );
+            match &row.phase {
+                None => {}
+                Some(Phase::Old(n)) => {
+                    assert!((1..=9).contains(n), "{}", row.id);
+                    assert!(!row.id.starts_with("NXVI"), "{}", row.id);
+                }
+                // The rows written from Numbers 16.0 take a phase of the
+                // roadmap, which has to be there.
+                Some(Phase::Roadmap(id)) => {
+                    assert!(row.id.starts_with("NXVI"), "{}", row.id);
+                    assert!(
+                        roadmap.contains(&format!("| **{id}** ")),
+                        "{} names the phase {id}",
+                        row.id
+                    );
+                }
+            }
             assert!(!row.shared.is_empty(), "{}", row.id);
             for id in ids_in(&row.shared) {
                 assert!(all.iter().any(|r| r.id == id), "{} names {id}", row.id);

@@ -45,6 +45,13 @@ for each menu item, control, setting, shortcut and handle of Pages. Each
 row says what Desk has for it and how that was checked. It also names
 the row of the backlog that owns what is left.
 
+The survey of Numbers 16.0 against Desk Tables is
+[`corpus/numbers-survey.tsv`](../corpus/numbers-survey.tsv), made the
+same way. It also has one row for each function and for each topic of
+the guide of Numbers. Each row names the row of the matrix that has the
+feature, or the `NXVI` row that the survey added for it, and the phase
+of the roadmap that owns it.
+
 ## Recording the result
 
 The inventory row says how the check of the item went (`note`) and its
