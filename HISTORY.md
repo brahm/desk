@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Brought the records up to date with PR 436 (#439)
 * Added the chart data editor to the survey of Pages 16.0 (#436)
 * Brought the records up to date with PR 437 (#438)
 * Surveyed Numbers 16.0 against Desk Tables and recorded what is missing or different (#437)
