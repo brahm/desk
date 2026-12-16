@@ -12,6 +12,8 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Opened phase W7 of Desk Writer before T1 for what the survey of Pages 16.0 found (#429)
+* Brought the records up to date with PR 427 (#428)
 * Surveyed Pages 16.0 against Desk Writer and recorded what is missing or different (#427)
 * Brought the records up to date with PR 425 (#426)
 * The target moves to iWork 16.0, and MCP for external AI agents enters the plan (#425)
