@@ -1,0 +1,1110 @@
+# SPDX-FileCopyrightText: 2026 Desk contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+# The survey of Pages 16.0 against Desk Writer, of 16 December 2026: one
+# row for each menu item, control of the Format and Document panes,
+# setting, toolbar button, card of the template chooser, shortcut,
+# context menu item and handle of Pages, and what Desk Writer has for it.
+# The side of Pages was read on the Mac of the maker (Pages 16.0, build
+# 7052.0.68) and in the guide of Apple; the side of Desk in the running
+# app, in its code and in its tests. The page docs/verification.md says
+# how each is done.
+#
+# where and item name the place and the thing in Pages; keys its
+# shortcut; scope is In, Out or NA by the rules of docs/goals.md; rows
+# the rows of corpus/matrix.tsv and of the inventory it belongs to; desk
+# where it is in Desk Writer.
+# verdict: same; moved (it works, in another place); differs; absent;
+# unchecked (not compared yet); by decision (a recorded decision keeps it
+# different); planned (a later phase owns it); out; n/a.
+# evidence: screen (seen in the running app), code (read in the code),
+# test (a test cites its row of the matrix), presence (the control or
+# the command is there, and its behaviour was not run), rule (a rule of
+# the scope decides it), none.
+# backlog: the row of docs/backlog/deferred.tsv that owns what is left.
+id	where	item	keys	scope	rows	desk	verdict	evidence	backlog	note
+PS-0001	Pages	About Pages	-	In	GNM-10 W001	Main Menu > About Desk Writer	same	test	-	-
+PS-0002	Pages	Settings…	Cmd-,	In	GNM-10 W015	Main Menu > Preferences (Ctrl+,)	same	test	-	-
+PS-0003	Pages	Learn More About Apple Creator Studio	-	Out	W165	-	out	rule	-	New in 16.0
+PS-0004	Pages	Get Apple Creator Studio	-	Out	W165	-	out	rule	-	New in 16.0
+PS-0005	Pages	Provide Pages Feedback	-	NA	-	-	n/a	rule	-	Opens Apple's feedback page
+PS-0006	Pages	Privacy & Analytics	-	Out	W164	-	out	rule	-	-
+PS-0007	Pages	Services	-	NA	-	-	n/a	rule	-	Submenu of macOS
+PS-0008	Pages	Hide Pages	Cmd-H	NA	-	-	n/a	rule	-	Window management of macOS
+PS-0009	Pages	Hide Others	Option-Cmd-H	NA	-	-	n/a	rule	-	Window management of macOS
+PS-0010	Pages	Show All	-	NA	-	-	n/a	rule	-	Window management of macOS
+PS-0011	Pages	Quit Pages	Cmd-Q	In	GNM-11 W020	Ctrl+Q, listed in Keyboard Shortcuts	same	presence	B-133	GNOME apps have no Quit item (D-022); with Option, Quit and Keep Windows
+PS-0012	File	New…	Cmd-N	In	INT-01 DOC-01 W018	Main Menu > New Document (Ctrl+N, Ctrl+T)	same	presence	B-133	-
+PS-0013	File	New… with the Language menu	Option-Cmd-N	In	PXV-09 W072	-	absent	screen	B-125	The template chooser of Desk has no Language menu; the language is set afterwards with Language and Region
+PS-0014	File	Open…	Cmd-O	In	DOC-03 W030	Main Menu > Open… (Ctrl+O)	same	test	-	-
+PS-0015	File	Open Recent	-	In	DOC-03 W037	Main Menu > Open Recent	same	test	-	Clear Menu at its end was not looked for
+PS-0016	File	Close	Cmd-W	In	DOC-18 W020	Close (Ctrl+W), in Search Commands	same	presence	B-133	-
+PS-0017	File	Close All	Option-Cmd-W	In	DOC-18 W020	Close All Windows (Ctrl+Alt+W), in Search Commands	same	presence	B-133	-
+PS-0018	File	Save…	Cmd-S	In	DOC-09 DOC-11 W020	Save (Ctrl+S), in Search Commands	same	test	-	-
+PS-0019	File	Duplicate	Shift-Cmd-S	In	DOC-14 W020	Duplicate (Shift+Ctrl+D), in Search Commands	same	test	-	The key follows GNOME, where Shift+Ctrl+S is Save As (D-022)
+PS-0020	File	Save As…	Option-Shift-Cmd-S	In	DOC-09 W020	Main Menu > Save As… (Shift+Ctrl+S)	same	test	-	-
+PS-0021	File	Rename…	-	In	PXV-35 W021	Rename…, in Search Commands, and a click on the title	same	presence	B-133	No row of the matrix
+PS-0022	File	Move To…	-	In	PXV-58 W180	-	absent	screen	B-127	Moves the file to another folder from the app; no row of the matrix or of the inventory
+PS-0023	File	Revert To > Last Opened	-	In	DOC-12 W022	Revert to Last Opened, in Search Commands	same	test	-	-
+PS-0024	File	Revert To > Browse All Versions…	-	In	DOC-11 W022	Main Menu > Browse Versions…	same	test	-	-
+PS-0025	File	Share…	-	Out	W036 W158	-	out	rule	-	-
+PS-0026	File	Activity Settings…	-	Out	W158	-	out	rule	-	-
+PS-0027	File	Manage Shared Document…	-	Out	W158	-	out	rule	-	-
+PS-0028	File	Export To > PDF…	-	In	EXP-05 W173	Main Menu > Export To > PDF…	same	test	-	-
+PS-0029	File	Export To > Word…	-	In	EXP-06 W172	Main Menu > Export To > Word…	same	test	-	-
+PS-0030	File	Export To > EPUB…	-	In	EXP-09 W174	Main Menu > Export To > EPUB…	same	test	-	-
+PS-0031	File	Export To > Plain Text…	-	Out	EXP-07 W031	-	out	rule	-	D-019: Desk exports only ODF, Microsoft Office, PDF and EPUB
+PS-0032	File	Export To > Rich Text Format…	-	Out	EXP-07 W031	-	out	rule	-	D-019
+PS-0033	File	Export To > Images…	-	Out	W031	-	out	rule	-	D-019; no row of the matrix
+PS-0034	File	Export To > Pages '09…	-	Out	W031	-	out	rule	-	D-019
+PS-0035	File	Publish to Apple Books	-	Out	W033	-	out	rule	-	-
+PS-0036	File	Mail Merge…	-	In	MAL-04 W105	Document pane > Document > Mail Merge	moved	test	-	Desk has no command for it in the menus or in Search Commands
+PS-0037	File	Convert to Page Layout	-	In	INT-03 W017	Main Menu > Convert to Page Layout…	same	test	-	-
+PS-0038	File	Convert to Word Processing	-	In	INT-02 W017	Document pane > Document > Document Body	moved	test	-	The menu of Desk has no item to convert back; only the switch does it
+PS-0039	File	Reduce File Size…	-	In	OBJ-05 OBJ-20 W029	Main Menu > Reduce File Size…	same	test	-	-
+PS-0040	File	Advanced > Change File Type > Single File, Package	-	NA	W025	-	n/a	rule	-	An ODT is always a single file (W025)
+PS-0041	File	Advanced > Language & Region…	-	In	PXV-09 W072	Main Menu > Language and Region…	same	test	-	-
+PS-0042	File	Set Password… / Change Password…	-	In	DOC-08 W026	Main Menu > Set Password…, Change Password…	same	test	-	-
+PS-0043	File	Save as Template…	-	In	DOC-13 W023	Main Menu > Save as Template…	same	test	-	-
+PS-0044	File	Page Setup…	Shift-Cmd-P	In	EXP-01 W092	Document pane > Document (paper, orientation, margins)	moved	presence	B-133	Desk has no Page Setup command or dialog; Manage Custom Sizes was not found
+PS-0045	File	Print…	Cmd-P	In	EXP-03 W034	Main Menu > Print… (Ctrl+P)	same	test	-	-
+PS-0046	Edit	Undo	Cmd-Z	In	DOC-12 W016	Context menu > Undo, with the name of the change (Ctrl+Z)	same	test	-	Not listed in Search Commands
+PS-0047	Edit	Redo	Shift-Cmd-Z	In	DOC-12 W016	Context menu > Redo (Shift+Ctrl+Z, Ctrl+Y)	same	test	-	Not listed in Search Commands
+PS-0048	Edit	Cut	Cmd-X	In	TXT-04 W049	Context menu > Cut (Ctrl+X)	same	test	-	Not listed in Search Commands
+PS-0049	Edit	Copy	Cmd-C	In	TXT-04 W049	Context menu > Copy (Ctrl+C)	same	test	-	Not listed in Search Commands
+PS-0050	Edit	Paste	Cmd-V	In	TXT-04 W049	Context menu > Paste (Ctrl+V)	same	test	-	Not listed in Search Commands
+PS-0051	Edit	Paste and Match Style	Option-Shift-Cmd-V	In	TXT-04 W049	Context menu and Search Commands > Paste and Match Style (Shift+Ctrl+V)	same	test	-	-
+PS-0052	Edit	Paste Formula Results	-	In	TAB-32 W133	-	absent	screen	B-122	No row of the matrix names it
+PS-0053	Edit	Delete	-	In	TXT-04 W049	Delete key	same	test	-	No menu item in Desk
+PS-0054	Edit	Clear All	-	In	TAB-16 W128	-	absent	screen	B-122	Desk has the action table-clear-cells, but no menu, button or key reaches it
+PS-0055	Edit	Duplicate Selection	Cmd-D	In	OBJ-22 W125	Context menu and Search Commands > Duplicate (Ctrl+D)	same	test	-	-
+PS-0056	Edit	Select All	Cmd-A	In	TXT-03 W049	Context menu and Search Commands > Select All (Ctrl+A)	same	test	-	-
+PS-0057	Edit	Deselect All	Shift-Cmd-A	In	VMI-01 W049	Context menu and Search Commands > Deselect All (Shift+Ctrl+A)	same	presence	B-133	-
+PS-0058	Edit	Track Changes	-	In	REV-03 W148	Search Commands > Track Changes	same	test	-	-
+PS-0059	Edit	Accept Change	Option-Cmd-A	In	REV-06 W148	Search Commands > Accept Change; menu of the review bar	differs	screen	B-129	No key in Desk
+PS-0060	Edit	Reject Change	Option-Cmd-R	In	REV-06 W148	Search Commands > Reject Change; menu of the review bar	differs	screen	B-129	No key in Desk
+PS-0061	Edit	Remove Highlights and Comments	-	In	PXV-19 REV-08 W059	Context menu > Remove Highlights and Comments	same	test	-	Not listed in Search Commands
+PS-0062	Edit	Remove Smart Annotations	-	In	PXV-54 W178	-	absent	screen	B-124	Smart annotations are made with Apple Pencil on iPad; the Mac shows, hides and removes them. No row of the matrix or of the inventory
+PS-0063	Edit	Find > Find…	Cmd-F	In	TXT-12 W153	Find button of the header bar (Ctrl+F)	same	test	-	Not listed in Search Commands
+PS-0064	Edit	Find > Find Next	Cmd-G	In	TXT-12 W153	Ctrl+G	same	test	-	Key only
+PS-0065	Edit	Find > Find Previous	Shift-Cmd-G	In	TXT-12 W153	Shift+Ctrl+G	same	test	-	Key only
+PS-0066	Edit	Find > Hide Search Pane	-	In	TXT-13 W154	View > Search Results (Ctrl+Alt+F)	same	test	-	-
+PS-0067	Edit	Find > Use Selection for Find	Cmd-E	In	TXT-12 W153	Ctrl+E	same	test	-	Key only
+PS-0068	Edit	Find > Use Selection for Replace	-	In	TXT-12 W153	-	absent	screen	B-125	-
+PS-0069	Edit	Find > Jump to Selection	Cmd-J	In	TXT-12 W153	Ctrl+J	same	test	-	Key only
+PS-0070	Edit	Writing Tools (11 items)	-	Out	W157	-	out	rule	-	Apple Intelligence. The Writing Tools of Desk are the dictionary and the statistics of Pages '09 (INT-20)
+PS-0071	Edit	Spelling and Grammar > Show Spelling and Grammar	Cmd-:	In	TXT-10 W151	View > Spelling and Grammar (Ctrl+:)	same	test	-	-
+PS-0072	Edit	Spelling and Grammar > Check Document Now	Cmd-;	In	TXT-10 W151	Context menu > Spelling and Grammar > Check Document Now (Ctrl+;)	same	test	-	-
+PS-0073	Edit	Spelling and Grammar > Check Spelling While Typing	-	In	TXT-10 W151	Context menu > Spelling and Grammar > Check Spelling While Typing	same	test	-	-
+PS-0074	Edit	Spelling and Grammar > Check Grammar With Spelling	-	In	TXT-11 W152	Context menu > Spelling and Grammar > Check Grammar While Typing	same	test	-	-
+PS-0075	Edit	Spelling and Grammar > Correct Spelling Automatically	-	In	TXT-07 W064	Preferences > Auto-Correction > Use Spelling Suggestion	moved	test	-	Only in Preferences
+PS-0076	Edit	Substitutions > Show Substitutions	-	In	PXV-08 W062	Search Commands > Convert Quotes	same	test	-	GNOME has no Substitutions window; Convert Quotes does what it did for quotes already typed (PXV-08)
+PS-0077	Edit	Substitutions > Smart Quotes	-	In	TXT-06 W062	Preferences > Auto-Correction > Use Smart Quotes and Dashes	differs	screen	B-125	One switch for quotes and dashes together, as Settings of Pages; the menu of Pages turns each off alone
+PS-0078	Edit	Substitutions > Smart Dashes	-	In	TXT-06 W062	Preferences > Auto-Correction > Use Smart Quotes and Dashes	differs	screen	B-125	See Smart Quotes
+PS-0079	Edit	Substitutions > Smart Web and Email Links	-	In	TXT-07 W102	Preferences > Auto-Correction > Detect Email and Web Addresses	moved	test	-	Only in Preferences
+PS-0080	Edit	Substitutions > Smart Phone Number Links	-	In	TXT-07 W102	-	absent	screen	B-125	-
+PS-0081	Edit	Substitutions > Text Replacement	-	In	TXT-07 W064	Preferences > Auto-Correction > Symbol and Text Substitution	moved	test	-	Only in Preferences
+PS-0082	Edit	Transformations > Make Upper Case	-	In	PXV-05 W054	Context menu and Search Commands > Make Upper Case	same	test	-	-
+PS-0083	Edit	Transformations > Make Lower Case	-	In	PXV-05 W054	Context menu and Search Commands > Make Lower Case	same	test	-	-
+PS-0084	Edit	Transformations > Capitalize	-	In	PXV-05 W054	Context menu and Search Commands > Capitalize	same	test	-	-
+PS-0085	Edit	Transformations > Rotate to Horizontal	-	In	PXV-42 W071	-	absent	screen	B-125	Planned: numbers across the lines of vertical text, B-100 (X1)
+PS-0086	Edit	Transformations > Make Characters Full Width	-	In	PXV-43 W071	-	absent	screen	B-125	No row of the matrix; Make Characters Half Width belongs with it
+PS-0087	Edit	Speech > Start Speaking, Stop Speaking	-	NA	GNM-04 W163	-	n/a	rule	-	Speech of macOS; the screen reader of GNOME reads the text
+PS-0088	Edit	Manage Bookmark Suggestions…	-	In	EST-26 W101	Insert > Manage Bookmark Suggestions	same	presence	B-133	-
+PS-0089	Edit	EndNote Citations (submenu)	-	Out	EST-24 W103	-	out	rule	-	EndNote is a paid program
+PS-0090	Edit	AutoFill > Contact…, Passwords…, Credit Card…	-	NA	-	-	n/a	rule	-	Submenu of macOS
+PS-0091	Edit	Start Dictation…	-	Out	W068	-	out	rule	-	-
+PS-0092	Edit	Emoji & Symbols	-	In	TXT-05 W065	Insert > Special Characters… (Ctrl+.)	same	test	-	-
+PS-0093	Insert	Section	-	In	EST-16 W094	Document pane > Section > New Section	moved	test	-	Not in the Insert menu of Desk. What the item of Pages does was not opened on the Mac
+PS-0094	Insert	Page Break	Cmd-Return	In	EST-04 W090	Insert > Break > Page Break; Add Page > Blank Page	differs	screen	B-127	No key in Desk
+PS-0095	Insert	Line Break	-	In	EST-06 W090	Shift+Return	same	test	-	Key only
+PS-0096	Insert	Section Break	-	In	EST-16 W090	Insert > Break > Section Break	same	test	-	-
+PS-0097	Insert	Column Break	-	In	EST-08 W090	Insert > Break > Column Break	same	test	-	-
+PS-0098	Insert	Page Number	-	In	EST-27 W067	Insert > Field > Page Number	same	test	-	-
+PS-0099	Insert	Page Count	-	In	EST-27 W067	Insert > Field > Page Count	same	test	-	-
+PS-0100	Insert	Date & Time	-	In	EST-27 W066	Insert > Field > Date	same	test	-	-
+PS-0101	Insert	Table of Contents > Document	-	In	EST-22 W100	Insert > Table of Contents > Document	same	test	-	-
+PS-0102	Insert	Table of Contents > Section	-	In	EST-22 W100	Insert > Table of Contents > Section	same	test	-	-
+PS-0103	Insert	Table of Contents > To Next Occurrence	-	In	EST-22 W100	Insert > Table of Contents > To Next Occurrence	same	test	-	-
+PS-0104	Insert	Footnote	-	In	EST-13 W099	Insert > Footnote	same	test	-	-
+PS-0105	Insert	Table > Headers	-	In	TAB-01 W127	Table button > Basic, Plain, Blue, Green, Orange, Striped	differs	screen	B-122	Insert > Table of Desk has no kinds; the six styles of the Table button replace the four of this menu
+PS-0106	Insert	Table > Basic	-	In	TAB-01 W127	Table button > Basic	same	test	-	-
+PS-0107	Insert	Table > Plain	-	In	TAB-01 W127	Table button > Plain	same	test	-	-
+PS-0108	Insert	Table > Sums	-	In	TAB-01 TAB-32 W127	-	absent	screen	B-122	A table with a footer row that sums each column
+PS-0109	Insert	Chart > Column 2D	-	In	GRF-01 W140	Insert > Chart > Column	same	test	-	GNOME form: one list, 3D and interactive after the 2D kinds
+PS-0110	Insert	Chart > Stacked Column 2D	-	In	GRF-01 W140	Insert > Chart > Stacked Column	same	test	-	GNOME form: one list, 3D and interactive after the 2D kinds
+PS-0111	Insert	Chart > Bar 2D	-	In	GRF-01 W140	Insert > Chart > Bar	same	test	-	GNOME form: one list, 3D and interactive after the 2D kinds
+PS-0112	Insert	Chart > Stacked Bar 2D	-	In	GRF-01 W140	Insert > Chart > Stacked Bar	same	test	-	GNOME form: one list, 3D and interactive after the 2D kinds
+PS-0113	Insert	Chart > Line 2D	-	In	GRF-01 W140	Insert > Chart > Line	same	test	-	GNOME form: one list, 3D and interactive after the 2D kinds
+PS-0114	Insert	Chart > Area 2D	-	In	GRF-01 W140	Insert > Chart > Area	same	test	-	GNOME form: one list, 3D and interactive after the 2D kinds
+PS-0115	Insert	Chart > Stacked Area 2D	-	In	GRF-01 W140	Insert > Chart > Stacked Area	same	test	-	GNOME form: one list, 3D and interactive after the 2D kinds
+PS-0116	Insert	Chart > Radar 2D	-	In	GRF-01 W140	Insert > Chart > Radar	same	test	-	GNOME form: one list, 3D and interactive after the 2D kinds
+PS-0117	Insert	Chart > Pie 2D	-	In	GRF-01 W140	Insert > Chart > Pie	same	test	-	GNOME form: one list, 3D and interactive after the 2D kinds
+PS-0118	Insert	Chart > Donut 2D	-	In	GRF-01 W140	Insert > Chart > Donut	same	test	-	GNOME form: one list, 3D and interactive after the 2D kinds
+PS-0119	Insert	Chart > Scatter 2D	-	In	GRF-01 W140	Insert > Chart > Scatter	same	test	-	GNOME form: one list, 3D and interactive after the 2D kinds
+PS-0120	Insert	Chart > Bubble 2D	-	In	GRF-01 W140	Insert > Chart > Bubble	same	test	-	GNOME form: one list, 3D and interactive after the 2D kinds
+PS-0121	Insert	Chart > Mixed 2D	-	In	GRF-01 W140	Insert > Chart > Mixed	same	test	-	GNOME form: one list, 3D and interactive after the 2D kinds
+PS-0122	Insert	Chart > 2-Axis 2D	-	In	GRF-01 W140	Insert > Chart > 2-Axis	same	test	-	GNOME form: one list, 3D and interactive after the 2D kinds
+PS-0123	Insert	Chart > Column 3D	-	In	GRF-01 GRF-20 W146	Insert > Chart > Column 3D	same	test	-	-
+PS-0124	Insert	Chart > Stacked Column 3D	-	In	GRF-01 GRF-20 W146	Insert > Chart > Stacked Column 3D	same	test	-	-
+PS-0125	Insert	Chart > Bar 3D	-	In	GRF-01 GRF-20 W146	Insert > Chart > Bar 3D	same	test	-	-
+PS-0126	Insert	Chart > Stacked Bar 3D	-	In	GRF-01 GRF-20 W146	Insert > Chart > Stacked Bar 3D	same	test	-	-
+PS-0127	Insert	Chart > Line 3D	-	In	GRF-01 GRF-20 W146	Insert > Chart > Line 3D	same	test	-	-
+PS-0128	Insert	Chart > Area 3D	-	In	GRF-01 GRF-20 W146	Insert > Chart > Area 3D	same	test	-	-
+PS-0129	Insert	Chart > Stacked Area 3D	-	In	GRF-01 GRF-20 W146	Insert > Chart > Stacked Area 3D	same	test	-	-
+PS-0130	Insert	Chart > Pie 3D	-	In	GRF-01 GRF-20 W146	Insert > Chart > Pie 3D	same	test	-	-
+PS-0131	Insert	Chart > Interactive Column	-	In	PXV-29 W140	Insert > Chart > Column (interactive)	same	presence	B-133	-
+PS-0132	Insert	Chart > Interactive Bar	-	In	PXV-29 W140	Insert > Chart > Bar (interactive)	same	presence	B-133	-
+PS-0133	Insert	Chart > Interactive Scatter	-	In	PXV-29 W140	Insert > Chart > Scatter (interactive)	same	presence	B-133	-
+PS-0134	Insert	Chart > Interactive Bubble	-	In	PXV-29 W140	Insert > Chart > Bubble (interactive)	same	presence	B-133	-
+PS-0135	Insert	Text	-	In	OBJ-13 W091	Insert > Text Box; Text Box button	same	test	-	-
+PS-0136	Insert	Shape > Rectangle	-	In	OBJ-08 W112	Insert > Shape > Rectangle	same	test	-	-
+PS-0137	Insert	Shape > Rounded Rectangle	-	In	OBJ-08 W112	Insert > Shape > Rounded Rectangle	same	test	-	-
+PS-0138	Insert	Shape > Oval	-	In	OBJ-08 W112	Insert > Shape > Oval	same	test	-	-
+PS-0139	Insert	Shape > Triangle	-	In	OBJ-08 W112	Insert > Shape > Triangle	same	test	-	-
+PS-0140	Insert	Shape > Right Triangle	-	In	OBJ-08 W112	Insert > Shape > Right Triangle	same	test	-	-
+PS-0141	Insert	Shape > Arrow	-	In	OBJ-08 W112	Insert > Shape > Arrow	same	test	-	-
+PS-0142	Insert	Shape > Double Arrow	-	In	OBJ-08 W112	Insert > Shape > Double Arrow	same	test	-	-
+PS-0143	Insert	Shape > Diamond	-	In	OBJ-08 W112	Insert > Shape > Diamond	same	test	-	-
+PS-0144	Insert	Shape > Quote Bubble	-	In	OBJ-08 W112	Insert > Shape > Quote Bubble	same	test	-	-
+PS-0145	Insert	Shape > Callout	-	In	OBJ-08 W112	Insert > Shape > Callout	same	test	-	-
+PS-0146	Insert	Shape > Polygon	-	In	OBJ-08 W112	Insert > Shape > Polygon	same	test	-	-
+PS-0147	Insert	Shape > Star	-	In	OBJ-08 W112	Insert > Shape > Star	same	test	-	-
+PS-0148	Insert	Line > Line	-	In	OBJ-08 W115	Insert > Shape > Line	same	test	-	-
+PS-0149	Insert	Line > Line with Arrowhead	-	In	OBJ-08 W115	Style tab of a line > End of the Line	moved	test	-	No ready-made arrow in the menu
+PS-0150	Insert	Line > Line with Two Arrowheads	-	In	OBJ-08 W115	Style tab of a line > Start of the Line, End of the Line	moved	test	-	No ready-made arrow in the menu
+PS-0151	Insert	Line > Straight Connection Line	-	In	OBJ-31 W115	Insert > Shape > Connection Line	same	test	-	-
+PS-0152	Insert	Line > Curved Connection Line	-	In	OBJ-31 W115	-	absent	screen	B-124	Desk has one kind of connection line in the menu; no control for curved was found
+PS-0153	Insert	Line > Right Angle Connection Line	-	In	OBJ-31 W115	-	absent	screen	B-124	See Curved Connection Line
+PS-0154	Insert	Line > Draw with Pen	Option-Shift-Cmd-P	In	OBJ-09 W113	Insert > Shape > Pen	differs	screen	B-124	No key in Desk
+PS-0155	Insert	Highlight	Shift-Cmd-H	In	PXV-19 W059	Insert > Highlight (Shift+Ctrl+H)	same	test	-	-
+PS-0156	Insert	Comment	Shift-Cmd-K	In	REV-08 W149	Insert > Comment (Shift+Ctrl+K); Comment button	same	test	-	-
+PS-0157	Insert	Bookmark	Option-Cmd-B	In	EST-26 W101	Insert > Bookmark	differs	screen	B-127	No key in Desk
+PS-0158	Insert	Browse Content Hub	-	Out	W006 W177	-	out	rule	-	New in 16.0
+PS-0159	Insert	Generate Image	-	Out	W112	-	out	rule	-	New in 16.0
+PS-0160	Insert	Generate Shape	-	Out	W112	-	out	rule	-	New in 16.0
+PS-0161	Insert	Image Playground…	-	Out	W112	-	out	rule	-	New in 16.0
+PS-0162	Insert	Image Gallery	-	In	PXV-23 W111	Insert > Image Gallery	same	presence	B-133	-
+PS-0163	Insert	Web Video…	-	Out	W118	-	out	rule	-	Online (YouTube, Vimeo)
+PS-0164	Insert	Insert from iPhone > Take Photo, Scan Documents, Add Sketch	-	NA	W108	-	n/a	rule	-	Continuity Camera (D-005)
+PS-0165	Insert	Record Audio	-	In	OBJ-18 W118	Insert > Record Audio…	same	test	-	-
+PS-0166	Insert	Formula > Sum	-	In	TAB-32 W133	-	absent	screen	B-122	No quick formula commands in Writer; formulas in its tables are Partial (W133, T2)
+PS-0167	Insert	Formula > Average	-	In	TAB-32 W133	-	absent	screen	B-122	No quick formula commands in Writer; formulas in its tables are Partial (W133, T2)
+PS-0168	Insert	Formula > Minimum	-	In	TAB-32 W133	-	absent	screen	B-122	No quick formula commands in Writer; formulas in its tables are Partial (W133, T2)
+PS-0169	Insert	Formula > Maximum	-	In	TAB-32 W133	-	absent	screen	B-122	No quick formula commands in Writer; formulas in its tables are Partial (W133, T2)
+PS-0170	Insert	Formula > Count	-	In	TAB-32 W133	-	absent	screen	B-122	No quick formula commands in Writer; formulas in its tables are Partial (W133, T2)
+PS-0171	Insert	Formula > Product	-	In	TAB-32 W133	-	absent	screen	B-122	No quick formula commands in Writer; formulas in its tables are Partial (W133, T2)
+PS-0172	Insert	Formula > New Formula	-	In	TAB-32 W133	"=" typed in a cell	moved	test	-	Planned with formulas and functions (W133, T2)
+PS-0173	Insert	Equation…	Option-Cmd-E	In	PXV-22 W104	Insert > Equation… (Ctrl+Alt+E)	same	presence	B-133	-
+PS-0174	Insert	EndNote Citation	Option-Shift-Cmd-E	Out	EST-24 W103	-	out	rule	-	-
+PS-0175	Insert	Mail Merge Field > Full Name	-	In	MAL-01 MAL-09 W096	Insert > Field > Mail Merge Field > Full Name	same	test	-	-
+PS-0176	Insert	Mail Merge Field > First Name	-	In	MAL-01 MAL-09 W096	Insert > Field > Mail Merge Field > First Name	same	test	-	-
+PS-0177	Insert	Mail Merge Field > Last Name	-	In	MAL-01 MAL-09 W096	Insert > Field > Mail Merge Field > Last Name	same	test	-	-
+PS-0178	Insert	Mail Merge Field > Address (Home)	-	In	MAL-01 MAL-09 W096	Insert > Field > Mail Merge Field > Home Address	same	test	-	-
+PS-0179	Insert	Mail Merge Field > Address (Work)	-	In	MAL-01 MAL-09 W096	Insert > Field > Mail Merge Field > Work Address	same	test	-	-
+PS-0180	Insert	Mail Merge Field > Phone (Mobile)	-	In	MAL-01 MAL-09 W096	Insert > Field > Mail Merge Field > Mobile Phone	same	test	-	-
+PS-0181	Insert	Mail Merge Field > Email (Home)	-	In	MAL-01 MAL-09 W096	Insert > Field > Mail Merge Field > Home Email	same	test	-	-
+PS-0182	Insert	Mail Merge Field > Job Title	-	In	MAL-01 MAL-09 W096	Insert > Field > Mail Merge Field > Job Title	same	test	-	-
+PS-0183	Insert	Mail Merge Field > Company	-	In	MAL-01 MAL-09 W096	Insert > Field > Mail Merge Field > Company	same	test	-	-
+PS-0184	Insert	Mail Merge Field > More Fields (submenu)	-	In	MAL-09 W096	Insert > Field > Mail Merge Field > More Fields	same	test	-	-
+PS-0185	Insert	Mail Merge Field > More Fields > Name (submenu)	-	In	MAL-09 W096	Insert > Field > Mail Merge Field > More Fields: Prefix, Middle Name, Suffix, Nickname	same	test	-	-
+PS-0186	Insert	Mail Merge Field > More Fields > Address (submenu)	-	In	MAL-09 W096	Insert > Field > Mail Merge Field > More Fields: Address, Other Address, Street, City, State, ZIP, Country	same	test	-	-
+PS-0187	Insert	Mail Merge Field > More Fields > Phone (submenu)	-	In	MAL-09 W096	Insert > Field > Mail Merge Field > More Fields: Phone, Work Phone, Home Phone, Work Fax, Home Fax, Other Phone	same	test	-	-
+PS-0188	Insert	Mail Merge Field > More Fields > Email (submenu)	-	In	MAL-09 W096	Insert > Field > Mail Merge Field > More Fields: Email, Work Email, Other Email	same	test	-	-
+PS-0189	Insert	Mail Merge Field > More Fields > Job Title	-	In	MAL-09 W096	Insert > Field > Mail Merge Field > Job Title	same	test	-	-
+PS-0190	Insert	Mail Merge Field > More Fields > Department	-	In	MAL-09 W096	Insert > Field > Mail Merge Field > More Fields: Department	same	test	-	-
+PS-0191	Insert	Mail Merge Field > More Fields > Company	-	In	MAL-09 W096	Insert > Field > Mail Merge Field > Company	same	test	-	-
+PS-0192	Insert	Mail Merge Field > More Fields > URL	-	In	MAL-09 W096	Insert > Field > Mail Merge Field > More Fields: URL	same	test	-	-
+PS-0193	Insert	Mail Merge Field > More Fields > Birthday	-	In	MAL-09 W096	Insert > Field > Mail Merge Field > More Fields: Birthday	same	test	-	-
+PS-0194	Insert	Mail Merge Field > More Fields > Birthday in Alternate Calendar	-	In	MAL-09 W096	-	absent	screen	B-130	No such field in the list of Desk
+PS-0195	Insert	Mail Merge Field > More Fields > Date	-	In	MAL-09 W096	-	absent	screen	B-130	No such field in the list of Desk
+PS-0196	Insert	Mail Merge Field > More Fields > Related Name	-	In	MAL-09 W096	-	absent	screen	B-130	No such field in the list of Desk
+PS-0197	Insert	Mail Merge Field > More Fields > Social Profile	-	In	MAL-09 W096	-	absent	screen	B-130	No such field in the list of Desk
+PS-0198	Insert	Mail Merge Field > More Fields > Instant Message	-	In	MAL-09 W096	-	absent	screen	B-130	No such field in the list of Desk
+PS-0199	Insert	Choose…	Shift-Cmd-V	In	OBJ-02 W108	Insert > Choose… (Ctrl+Alt+P)	same	test	-	The key follows GNOME, where Shift+Ctrl+V pastes with the style of the place (D-022)
+PS-0200	Format	Font > Show Fonts	Cmd-T	In	INT-15 W007	Search Commands > Fonts…	differs	screen	B-128	No key in Desk (Ctrl+T is a new document, D-022)
+PS-0201	Format	Font > Bold	Cmd-B	In	FMT-01 W050	Context menu > Bold (Ctrl+B); Format pane	same	test	-	-
+PS-0202	Format	Font > Italic	Cmd-I	In	FMT-01 W050	Context menu > Italic (Ctrl+I); Format pane	same	test	-	-
+PS-0203	Format	Font > Underline	Cmd-U	In	FMT-01 W050	Context menu > Underline (Ctrl+U); Format pane	same	test	-	-
+PS-0204	Format	Font > Strikethrough	-	In	FMT-02 W050	Search Commands > Strikethrough; Format pane	same	test	-	-
+PS-0205	Format	Font > Bigger	Cmd-+	In	FMT-05 W050	-	absent	screen	B-125	Ctrl++ zooms in Desk (D-022); no command steps the font size
+PS-0206	Format	Font > Smaller	Cmd--	In	FMT-05 W050	-	absent	screen	B-125	See Bigger
+PS-0207	Format	Font > Replace Fonts…	-	In	DOC-05 W009	Document Warnings > replace a missing font	differs	screen	B-127	Desk replaces only missing fonts, from the Warnings window; Pages lists every font of the document
+PS-0208	Format	Font > Character Spacing > Tighten, Loosen, Use Default	Option-Cmd-[ and ]	In	FMT-10 W056	Style tab > Advanced Options > Character Spacing	differs	screen	B-125	A field only; no Tighten and Loosen commands or keys
+PS-0209	Format	Font > Ligature > Use Default, Use None, Use All	-	In	FMT-09 W056	Style tab > Advanced Options; Document pane > Use Ligatures	unchecked	none	B-133	The Advanced Options of Desk were not opened yet
+PS-0210	Format	Font > Baseline > Use Default, Superscript, Subscript, Raise, Lower	Ctrl-Cmd-+ and -	In	FMT-06 W055	Style tab > Advanced Options > Baseline	differs	screen	B-125	No keys for superscript and subscript in Desk
+PS-0211	Format	Font > Capitalization > None, All Caps, Small Caps, Title Case, Start Case	-	In	FMT-07 PXV-05 W054	Style tab > Advanced Options > Capitalization	same	test	-	-
+PS-0212	Format	Text > Align Left	Cmd-{	In	FMT-12 W082	Search Commands > Align Left (Ctrl+{); Format pane	same	test	-	-
+PS-0213	Format	Text > Center	Cmd-vertical bar	In	FMT-12 W082	Search Commands > Center (Ctrl+vertical bar); Format pane	same	test	-	-
+PS-0214	Format	Text > Align Right	Cmd-}	In	FMT-12 W082	Search Commands > Align Right (Ctrl+}); Format pane	same	test	-	-
+PS-0215	Format	Text > Justify	Option-Cmd-vertical bar	In	FMT-12 W082	Search Commands > Justify; Format pane	differs	screen	B-125	No key in Desk
+PS-0216	Format	Text > Auto-align Table Cell	Option-Cmd-U	In	TAB-17 W128	Table > Text tab > Alignment > Automatic	differs	screen	B-122	No command or key in Desk
+PS-0217	Format	Text > Reverse Text Direction	-	In	GNM-08 W071	Search Commands > Right to Left; Format pane	same	presence	B-133	-
+PS-0218	Format	Text > Reverse Column Order	-	In	PXV-60 W071 W089	-	absent	screen	B-125	Seen in the list of menu titles of the Mac; not opened there yet
+PS-0219	Format	Text > Increase Indent Level	Cmd-]	In	LST-02 FMT-18 W082	Tab in a list; Layout tab > Indents	differs	screen	B-125	No command; Ctrl+] is Bring Forward in Desk
+PS-0220	Format	Text > Decrease Indent Level	Cmd-[	In	LST-02 FMT-18 W082	Shift+Tab in a list; Layout tab > Indents	differs	screen	B-125	No command; Ctrl+[ is Send Backward in Desk
+PS-0221	Format	Table > Add Row Above	-	In	TAB-10 W128	-	absent	screen	B-122	Desk has the action, but no menu, button or key reaches it; the Table tab only sets how many rows
+PS-0222	Format	Table > Add Row Below	-	In	TAB-10 W128	-	absent	screen	B-122	See Add Row Above
+PS-0223	Format	Table > Add Column Before	-	In	TAB-10 W128	-	absent	screen	B-122	See Add Row Above
+PS-0224	Format	Table > Add Column After	-	In	TAB-10 W128	-	absent	screen	B-122	See Add Row Above
+PS-0225	Format	Table > Delete Row	Option-Cmd-Delete	In	TAB-11 W128	-	absent	screen	B-122	See Add Row Above; the Rows field of the Table tab removes rows from the end
+PS-0226	Format	Table > Delete Column	Ctrl-Cmd-Delete	In	TAB-11 W128	-	absent	screen	B-122	See Delete Row
+PS-0227	Format	Table > Header Rows (0 to 5, Freeze)	-	In	TAB-12 W128	Table tab > Header Rows	same	test	-	-
+PS-0228	Format	Table > Repeat Header Rows on Each Page	-	In	TAB-12 W128	Table tab > Repeat Header Rows on Each Page	same	test	-	-
+PS-0229	Format	Table > Header Columns	-	In	TAB-12 W128	Table tab > Header Columns	same	test	-	-
+PS-0230	Format	Table > Footer Rows	-	In	TAB-12 W128	Table tab > Footer Rows	same	test	-	-
+PS-0231	Format	Table > Resize Row to Fit Content	-	In	TAB-13 W128	-	absent	screen	B-122	-
+PS-0232	Format	Table > Resize Column to Fit Content	-	In	TAB-13 W128	-	absent	screen	B-122	-
+PS-0233	Format	Table > Distribute Rows Evenly	-	In	TAB-13 W128	-	absent	screen	B-122	Desk has the action, but nothing reaches it
+PS-0234	Format	Table > Distribute Columns Evenly	-	In	TAB-13 W128	-	absent	screen	B-122	Desk has the action, but nothing reaches it
+PS-0235	Format	Table > Select (submenu)	Option-Cmd-Return, Ctrl-Cmd-Return	In	TAB-07 W128	-	unchecked	none	B-133	The submenu was not opened on the Mac yet
+PS-0236	Format	Table > Autofill Cells (submenu)	Cmd-\\, Ctrl-Cmd-\\, Option-Cmd-\\	In	TAB-19 W136	Table tab > Fill (down)	differs	screen	B-122	Fill Right exists as an action that nothing reaches; the submenu was not opened on the Mac yet
+PS-0237	Format	Table > Merge Cells	Ctrl-Cmd-M	In	TAB-23 W131	Table tab > Merge	differs	screen	B-122	No key in Desk
+PS-0238	Format	Table > Unmerge Cells	Ctrl-Shift-Cmd-M	In	TAB-24 W131	-	absent	screen	B-122	Desk has the action, but no menu, button or key reaches it
+PS-0239	Format	Table > Reverse Table Direction	-	In	PXV-61 W139	Table tab > Right to Left	same	presence	B-133	-
+PS-0240	Format	Chart > Chart Type (submenu)	-	In	GRF-04 W141	Chart tab > Chart Type	same	test	-	-
+PS-0241	Format	Chart > Show Chart Data Editor	Shift-Cmd-D	In	GRF-03 GRF-05 W142	Chart tab > Chart Data	differs	screen	B-123	No key in Desk (Shift+Ctrl+D duplicates the document)
+PS-0242	Format	Chart > Show Title	-	In	GRF-07 W143	Chart tab > Title	same	test	-	-
+PS-0243	Format	Chart > Show Legend	-	In	GRF-07 W143	Chart tab > Legend	same	test	-	-
+PS-0244	Format	Chart > Show Border	-	In	GRF-07 W143	-	absent	screen	B-123	No Border control in the Chart tab of Desk
+PS-0245	Format	Chart > Show Y Axis Name	-	In	GRF-10 W143	Axis tab > Value Axis > Axis Title	same	test	-	-
+PS-0246	Format	Chart > Show Y Axis Labels	-	In	GRF-10 W143	Axis tab > Value Axis > Value Labels	same	test	-	-
+PS-0247	Format	Chart > Show Y2 Axis Name, Show Y2 Axis Title	-	In	GRF-19 W143	Axis tab	unchecked	none	B-133	Needs a 2-axis chart on both sides
+PS-0248	Format	Chart > Show X Axis Title	-	In	GRF-10 W143	Axis tab > Category Axis > Axis Title	same	test	-	-
+PS-0249	Format	Chart > Show X Axis Labels	-	In	GRF-10 W143	Axis tab > Category Axis > Category Labels	same	test	-	-
+PS-0250	Format	Chart > Show Series Names	-	In	GRF-12 W143	-	absent	screen	B-123	No Series Names control in Desk
+PS-0251	Format	Chart > Show Series Value Labels	-	In	GRF-12 W143	Series tab > Value Labels	same	test	-	-
+PS-0252	Format	Shapes and Lines > Make Editable	-	In	OBJ-10 W114	Search Commands > Make Editable	same	test	-	-
+PS-0253	Format	Shapes and Lines > Reset Text and Object Handles	-	In	VMI-04 W113	Search Commands > Reset Text and Object Handles	same	test	-	-
+PS-0254	Format	Shapes and Lines > Break Apart	-	In	PXV-27 W113	Search Commands > Break Apart	same	presence	B-133	-
+PS-0255	Format	Shapes and Lines > Save to My Shapes	-	In	OBJ-08 W113	Search Commands > Save to My Shapes…	same	test	-	-
+PS-0256	Format	Shapes and Lines > Unite Shapes	-	In	PXV-27 W113	Search Commands > Unite Shapes	same	presence	B-133	-
+PS-0257	Format	Shapes and Lines > Intersect Shapes	-	In	PXV-27 W113	Search Commands > Intersect Shapes	same	presence	B-133	-
+PS-0258	Format	Shapes and Lines > Subtract Shapes	-	In	PXV-27 W113	Search Commands > Subtract Shapes	same	presence	B-133	-
+PS-0259	Format	Shapes and Lines > Exclude Shapes	-	In	PXV-27 W113	Search Commands > Exclude Shapes	same	presence	B-133	-
+PS-0260	Format	Shapes and Lines > Make Sharp Point	-	In	OBJ-10 W114	Search Commands > Sharpen Path	differs	screen	B-124	Desk sharpens the whole path; Pages changes the selected point
+PS-0261	Format	Shapes and Lines > Make Smooth Point	-	In	OBJ-10 W114	Search Commands > Smooth Path	differs	screen	B-124	Desk smooths the whole path; Pages changes the selected point
+PS-0262	Format	Shapes and Lines > Make Bézier Point	-	In	OBJ-10 W114	-	absent	screen	B-124	-
+PS-0263	Format	Shapes and Lines > Change Line Type	-	In	OBJ-31 W115	-	absent	screen	B-124	For connection lines; not opened on the Mac yet
+PS-0264	Format	Image > Edit in Pixelmator Pro	-	Out	W112	-	out	rule	-	New in 16.0
+PS-0265	Format	Image > Edit Mask	Shift-Cmd-M	In	OBJ-04 W108	Image tab > Mask; Mask with Shape > Rectangle (Shift+Ctrl+M)	same	test	-	-
+PS-0266	Format	Image > Reset Mask	-	In	OBJ-04 W108	Search Commands > Unmask	same	test	-	-
+PS-0267	Format	Image > Mask with Shape (12 shapes)	-	In	OBJ-04 W108	Search Commands > Mask with Shape: the same twelve	same	test	-	-
+PS-0268	Format	Image > Generate from Image	-	Out	W112	-	out	rule	-	New in 16.0
+PS-0269	Format	Image > Super Resolution	-	Out	W112	-	out	rule	-	New in 16.0
+PS-0270	Format	Image > Remove Background	-	In	OBJ-06 W109	Image tab > Instant Alpha > Take Out a Color	same	test	-	D-003: the Remove Background of Pages uses AI; Instant Alpha holds
+PS-0271	Format	Image > Reset Background	-	In	OBJ-06 W109	Image tab > Restore Colors	same	test	-	-
+PS-0272	Format	Movie > Optimize for iPhone and iPad	-	In	OBJ-20 W119	Movie tab > Optimize for Phones and Tablets	moved	test	-	Seen in the strings of Desk; no movie was selected in this pass
+PS-0273	Format	Remove Watermarks	-	Out	W177	-	out	rule	-	New in 16.0: the watermark of premium content
+PS-0274	Format	Copy Style	Option-Cmd-C	In	STY-08 W076	Copy Paragraph Style (Ctrl+Alt+C), Copy Character Style (Shift+Ctrl+Alt+C)	differs	screen	B-126	Two commands in Desk, as in Pages '09; Pages 16.0 has one
+PS-0275	Format	Paste Style	Option-Cmd-V	In	STY-08 W076	Paste Style (Ctrl+Alt+V)	same	test	-	-
+PS-0276	Format	Conditional Highlighting…	-	In	TAB-21 W134	Table > Cell tab > Conditional Highlighting	moved	test	-	No command in Desk; compared with the panel of Pages in the rows of the Cell tab
+PS-0277	Format	Add Link > Webpage, Email, Phone Number, Bookmark (Page in page layout)	Cmd-K	In	EST-25 W102	Insert > Hyperlink; Arrange tab > Link for an object	differs	screen	B-127	No key in Desk
+PS-0278	Format	Edit Link	-	In	EST-25 W102	-	unchecked	none	B-133	The link popover of Desk was not opened yet
+PS-0279	Format	Remove Link	-	In	EST-25 W102	-	unchecked	none	B-133	The link popover of Desk was not opened yet
+PS-0280	Format	Phonetic Guide Text…	-	In	PXV-39 W071	Search Commands > Phonetic Guide Text…	same	presence	B-133	No row of the matrix
+PS-0281	Format	Remove Phonetic Guide Text	-	In	PXV-39 W071	Search Commands > Remove Phonetic Guide Text	same	presence	B-133	No row of the matrix
+PS-0282	Format	Reapply Page Template	-	In	PXV-20 W095	Add Page > Reapply Page Template	same	presence	B-133	-
+PS-0283	Format	Advanced > Create Style	-	In	STY-03 W080	Style tab > Style Commands > New Style from Selection	same	test	-	-
+PS-0284	Format	Advanced > Create Page Template from Current Page	-	In	PXV-20 W095	Add Page > Page Templates…	unchecked	none	B-133	The Page Templates dialog of Desk was not opened yet
+PS-0285	Format	Advanced > Define as Text Placeholder	Ctrl-Option-Cmd-T	In	INT-04 MOD-08 W024	Arrange tab > Placeholder	differs	screen	B-128	No command or key in Desk
+PS-0286	Format	Advanced > Define as Media Placeholder	Ctrl-Option-Cmd-I	In	INT-04 MOD-09 W024	Arrange tab > Placeholder	differs	screen	B-128	No command or key in Desk
+PS-0287	Format	Advanced > Set as Default Text Box Appearance	-	In	PXV-10 W081	Search Commands > Set as Default Text Box Appearance	same	test	-	-
+PS-0288	Arrange	Bring Forward	Option-Shift-Cmd-F	In	OBJ-24 W125	Search Commands > Bring Forward (Ctrl+])	same	test	-	Keys of Desk's own
+PS-0289	Arrange	Bring to Front	Shift-Cmd-F	In	OBJ-24 W125	Search Commands > Bring to Front (Shift+Ctrl+]); Arrange tab	same	test	-	Keys of Desk's own
+PS-0290	Arrange	Send Backward	Option-Shift-Cmd-B	In	OBJ-24 W125	Search Commands > Send Backward (Ctrl+[)	same	test	-	Keys of Desk's own
+PS-0291	Arrange	Send to Back	Shift-Cmd-B	In	OBJ-24 W125	Search Commands > Send to Back (Shift+Ctrl+[); Arrange tab	same	test	-	Keys of Desk's own
+PS-0292	Arrange	Align Objects > Left, Center, Right, Top, Middle, Bottom	-	In	OBJ-26 W123	Search Commands > Align Objects: the same six	same	test	-	-
+PS-0293	Arrange	Distribute Objects > Evenly	-	In	OBJ-26 W123	-	absent	screen	B-124	-
+PS-0294	Arrange	Distribute Objects > Horizontally, Vertically	-	In	OBJ-26 W123	Search Commands > Distribute Objects > Horizontally, Vertically	same	test	-	-
+PS-0295	Arrange	Flip Horizontally	-	In	OBJ-34 W126	Search Commands > Flip Horizontally; Arrange tab	same	test	-	-
+PS-0296	Arrange	Flip Vertically	-	In	OBJ-34 W126	Search Commands > Flip Vertically; Arrange tab	same	test	-	-
+PS-0297	Arrange	Lock	Cmd-L	In	OBJ-32 W125	Search Commands > Lock (Ctrl+L); Arrange tab > Locked	same	test	-	-
+PS-0298	Arrange	Unlock	Option-Cmd-L	In	OBJ-32 W125	Search Commands > Unlock (Shift+Ctrl+Alt+L)	same	test	-	-
+PS-0299	Arrange	Group	Option-Cmd-G	In	OBJ-30 W125	Search Commands > Group (Ctrl+Alt+G)	same	test	-	-
+PS-0300	Arrange	Ungroup	Option-Shift-Cmd-G	In	OBJ-30 W125	Search Commands > Ungroup (Shift+Ctrl+Alt+G)	same	test	-	-
+PS-0301	Arrange	Section Layouts > Move Object to Section Layout	-	In	EST-21 INT-05 W097	Search Commands > Move to Section Master	differs	screen	B-127	Desk keeps the name of Pages '09
+PS-0302	Arrange	Section Layouts > Make Layout Objects Selectable	-	In	EST-21 INT-05 W097	Search Commands > Make Master Objects Selectable	differs	screen	B-127	Desk keeps the name of Pages '09
+PS-0303	View	Show Tab Bar	-	In	GNM-01 W013	The tab bar shows with two documents	same	presence	B-133	AdwTabView (D-007)
+PS-0304	View	Show All Tabs	-	In	GNM-01 W013	Open Documents button of the header bar	same	presence	B-133	-
+PS-0305	View	Enter Screen View	Shift-Cmd-R	In	PXV-01 W043	View > Screen View (Shift+Ctrl+R)	same	test	-	-
+PS-0306	View	Text Size > Auto, Bigger, Smaller	Cmd-+ and -	In	PXV-01 W043	View > Text Size > Auto, Bigger, Smaller	differs	screen	B-125	No keys in Desk
+PS-0307	View	Page Thumbnails	Option-Cmd-P	In	GNM-12 INT-19 W040	View > Page Thumbnails	differs	screen	B-128	No key in Desk
+PS-0308	View	Table of Contents	-	In	PXV-02 W041	View > Table of Contents	same	presence	B-133	-
+PS-0309	View	Document Only	-	In	GNM-12 W011	Sidebar button of the header bar (F9)	same	presence	B-133	-
+PS-0310	View	Edit Page Templates	Shift-Cmd-E	In	PXV-20 W095	View > Edit Page Templates	differs	screen	B-127	No key in Desk
+PS-0311	View	Inspector > Format, Document, Hide Inspector	Option-Cmd-I	In	INT-13 W004	Inspector button (Ctrl+Alt+I), with Format and Document at its top	same	test	-	-
+PS-0312	View	Show Word Count	Shift-Cmd-W	In	DOC-20 W155	Preferences > Window > Show Word and Page Count	moved	test	-	No command or key; Shift+Ctrl+W closes the window in Desk
+PS-0313	View	Show Ruler	Cmd-R	In	INT-17 W046	View > Ruler (Ctrl+R)	same	test	-	-
+PS-0314	View	Guides (submenu)	-	In	OBJ-28 W124	-	unchecked	none	B-133	The submenu was not opened on the Mac yet; Desk has no Guides command in its menus
+PS-0315	View	Show Layout	Shift-Cmd-L	In	INT-09 W045	View > Layout (Shift+Ctrl+L)	same	test	-	-
+PS-0316	View	Show Invisibles	Shift-Cmd-I	In	INT-10 W044	View > Invisibles (Shift+Ctrl+I)	same	test	-	-
+PS-0317	View	Show Comments Pane	Shift-Cmd-T	In	REV-08 W149	View > Comments	differs	screen	B-129	No key in Desk; Shift+Ctrl+T shows the styles
+PS-0318	View	Comments & Changes (submenu)	-	In	REV-04 W148 W150	View > Change Markup, View > Author Color	unchecked	none	B-133	The submenu was not opened on the Mac yet
+PS-0319	View	Hide Smart Annotations	-	In	PXV-54 W178	-	absent	screen	B-124	See Remove Smart Annotations
+PS-0320	View	Show Activity Pane	-	Out	W158	-	out	rule	-	-
+PS-0321	View	Hide Participant Cursors	-	Out	W158	-	out	rule	-	-
+PS-0322	View	Show Content Hub	-	Out	W006	-	out	rule	-	New in 16.0
+PS-0323	View	Show Arrange Tools	-	In	OBJ-26 W123	Arrange tab > Arrange (Align, Distribute and Flip)	same	test	-	A popover in place of the floating window (D-008)
+PS-0324	View	Show Colors	Shift-Cmd-C	In	INT-16 W007	Search Commands > Colors… (Shift+Ctrl+C)	same	test	-	A popover in place of the window (D-024)
+PS-0325	View	Show Adjust Image	-	In	OBJ-07 W008	Image tab > Adjust Image…	same	test	-	-
+PS-0326	View	Show Music Browser	-	In	INT-14 W006	Media button > Music	same	test	-	-
+PS-0327	View	Show Photo and Video Browser	-	In	INT-14 W006	Media button > Photos, Movies	same	test	-	-
+PS-0328	View	Go To > Page…	Ctrl-Cmd-G	In	INT-19 W047	View > Go to Page	differs	screen	B-128	No key in Desk
+PS-0329	View	Zoom > One Page, Two Pages	-	In	INT-08 W039	View > Zoom > One Page, Two Pages	same	test	-	-
+PS-0330	View	Zoom > Zoom In	Shift-Cmd->	In	INT-07 W038	Zoom In button; Ctrl++	same	test	-	-
+PS-0331	View	Zoom > Zoom Out	Shift-Cmd-<	In	INT-07 W038	Zoom Out button; Ctrl+-	same	test	-	-
+PS-0332	View	Zoom > Actual Size	Cmd-0	In	INT-07 W038	View > Zoom > 100% (Ctrl+0)	same	test	-	-
+PS-0333	View	Zoom > Fit Width, Fit Page	-	In	INT-07 W038	View > Zoom > Fit Width, Fit Page	same	test	-	-
+PS-0334	View	Zoom > Zoom to Selection	Shift-Cmd-0	In	INT-07 W038	View > Zoom > Zoom to Selection	differs	screen	B-128	No key in Desk
+PS-0335	View	Show Warnings	-	In	INT-22 W009	View > Document Warnings	same	test	-	-
+PS-0336	View	Show Sync Status	-	Out	W159	-	out	rule	-	iCloud
+PS-0337	View	Enter Full Screen	Globe-F, Ctrl-Cmd-F	In	DOC-07 W012	View > Fullscreen (F11)	same	test	-	-
+PS-0338	View	Hide Toolbar	Option-Cmd-T	In	INT-11 W002	-	by decision	rule	-	The header bar of GNOME is not hidden or customized (INT-11)
+PS-0339	View	Customize Toolbar…	-	In	INT-11 W002	-	by decision	rule	-	See Hide Toolbar; its fifty items are in the rows of the toolbar
+PS-0340	Window	Minimize, Zoom, Fill, Center, Move & Resize, Full Screen Tile, Remove Window from Set, Bring All to Front	-	NA	-	-	n/a	rule	-	Window management of macOS; GNOME Shell does it
+PS-0341	Window	Show Previous Tab	Ctrl-Shift-Tab	In	GNM-01 W013	Ctrl+Page Up	same	presence	B-133	-
+PS-0342	Window	Show Next Tab	Ctrl-Tab	In	GNM-01 W013	Ctrl+Page Down	same	presence	B-133	-
+PS-0343	Window	Move Tab to New Window	-	In	GNM-01 W013	Drag the tab out of the window	unchecked	none	B-133	Not tried in this pass
+PS-0344	Window	Merge All Windows	-	In	GNM-01 W013	-	absent	screen	B-128	-
+PS-0345	Window	List of the open windows	-	In	GNM-01 W013	Open Documents button of the header bar	same	presence	B-133	-
+PS-0346	Help	Search field	-	In	GNM-10 W001	Main Menu > Search Commands… (Ctrl+/)	same	test	-	-
+PS-0347	Help	Pages Help	Shift-Cmd-?	In	INT-23 W001	Main Menu > Help (F1)	same	test	-	-
+PS-0348	Help	Keyboard Shortcuts	-	In	INT-21 W001	Main Menu > Keyboard Shortcuts (Ctrl+?)	same	test	-	-
+PS-0349	Help	Formulas and Functions Help	-	In	TAB-32 W133	-	absent	screen	B-122	Planned with formulas and functions (W133, T2)
+PS-0350	Help	What's New in Pages	-	In	INT-23	-	absent	screen	B-128	No row of the inventory
+PS-0351	Help	About Premium Features	-	Out	W165	-	out	rule	-	New in 16.0
+PS-0352	Help	Service and Support	-	NA	-	-	n/a	rule	-	Opens Apple's support page
+PS-0353	Text: top	Paragraph style button with the name of the current style	-	In	STY-02	Paragraph Style button, with the name of the style	same	test	-	-
+PS-0354	Text: top	Paragraph Styles popover: list with a sample of each style and a check on the current one	-	In	STY-02	Paragraph Styles popover: a list of the names with a mark on the current one	differs	screen	B-126	Seen on the screen: plain names, not drawn in the look of each style
+PS-0355	Text: top	Paragraph Styles popover: + button (new style from the selection)	-	In	STY-03	+ (New Style from Selection)	same	screen	-	Seen on the screen
+PS-0356	Text: top	Paragraph Styles popover: Update button and the asterisk on a style with overrides	-	In	STY-06	Update button beside the style when it has overrides; the menu of each style is in the Styles sidebar	unchecked	none	B-133	The Update button was seen in the dumps of the pane; the arrow of each style in the popover (Rename, Delete, Shortcut) is not there: those are in the Styles sidebar
+PS-0357	Text: top	Styles of the Blank template: Title, Subtitle, Heading, Heading 2, Heading 3, Heading Red, Body, Caption, Header & Footer, Footnote, Label, Label Dark	-	In	INT-01 STY-01	Basic styles in a blank document (PR 420, D-042)	unchecked	none	B-133	Not read in a blank document in this pass; B-117 is open for the names in the language of the user
+PS-0358	Text: top	Tabs Style, Layout, More	-	In	INT-13	Tabs Style, Layout, More	same	test	-	-
+PS-0359	Text > Style	Font family menu	-	In	INT-15	Family button, which opens the font popover (collections All Fonts, Favorites, Fixed Width, Recently Used)	same	test	-	GNOME form (INT-15)
+PS-0360	Text > Style	Typeface menu (Regular, Italic, Bold and those of the family)	-	In	INT-15	Typeface menu	same	test	-	-
+PS-0361	Text > Style	Font size field with arrows	-	In	FMT-05	Size, with − and +	same	test	-	-
+PS-0362	Text > Style	Bold, italic, underline, strikethrough buttons	-	In	FMT-01 FMT-02	Bold, Italic, Underline, Strikethrough	same	test	-	-
+PS-0363	Text > Style	Gear button, More Text Options	-	In	FMT-08	Advanced Options, which opens in the tab	same	test	-	GNOME form: an expander in place of a popover
+PS-0364	Text > Style	More Text Options: Character Spacing	-	In	FMT-10	Advanced Options > Character Spacing (%)	same	test	-	-
+PS-0365	Text > Style	More Text Options: Baseline Shift	-	In	FMT-06	Advanced Options > Baseline Shift (pt)	same	test	-	-
+PS-0366	Text > Style	More Text Options: Baseline menu (Default, Superscript, Subscript)	-	In	FMT-06	Advanced Options > Baseline: Default, Superscript, Subscript	same	test	-	-
+PS-0367	Text > Style	More Text Options: Capitalization menu (None, All Caps, Small Caps, Title Case, Start Case)	-	In	FMT-07 PXV-05	Advanced Options > Capitalization: None, All Caps, Small Caps, Title Case, Start Case	same	test	-	-
+PS-0368	Text > Style	More Text Options: Ligatures menu (Use Default, Use None, Use All)	-	In	FMT-09	Advanced Options > Ligatures: Use Default, Use None, Use All	same	test	-	-
+PS-0369	Text > Style	More Text Options: Outline checkbox	-	In	FMT-04	Characters > Outline switch	same	presence	B-133	In the tab, outside Advanced Options
+PS-0370	Text > Style	More Text Options: Shadow checkbox	-	In	FMT-03	Text Shadow switch, with color, angle, offset, blur and opacity	same	test	-	Desk keeps the settings of the shadow of Pages '09 (D-003)
+PS-0371	Text > Style	More Text Options: Text Background color	-	In	FMT-20	Advanced Options > Character Background	same	test	-	-
+PS-0372	Text > Style	Character Style menu	-	In	STY-01 STY-02	Character Styles popover, with + (New Style from Selection)	same	screen	-	Seen on the screen
+PS-0373	Text > Style	Text Color: fill type menu (Text Color, Gradient, Advanced Gradient, Image, Advanced Image)	-	In	FMT-11 PXV-04	Fill: Color Fill, Gradient Fill, Advanced Gradient Fill, Image Fill, Tinted Image Fill	same	test	-	Advanced Image is called Tinted Image Fill
+PS-0374	Text > Style	Text Color: color well and color wheel	-	In	FMT-11 INT-16	Text Color button: palette of 45 colors, From the Document, Pick a Color from the Screen, Custom…; Saved Fills > Save Fill	same	screen	-	Seen on the screen; GNOME form (INT-16)
+PS-0375	Text > Style	Alignment: left, center, right, justified	-	In	FMT-12	Align Left, Center, Align Right, Justify	same	test	-	-
+PS-0376	Text > Style	Indent buttons: decrease, increase	-	In	FMT-18 LST-02	-	absent	screen	B-125	No indent buttons and no indent commands; the Left field of the Layout tab sets the indent by value
+PS-0377	Text > Style	Spacing: menu of the kind (Lines, At Least, Exactly, Between) and value	-	In	FMT-14	Line Spacing, in lines only	differs	screen	B-125	At Least, Exactly and Between are not in the pane, and the matrix row FMT-14 asks for them
+PS-0378	Text > Style	Spacing: Before Paragraph	-	In	FMT-15	Before Paragraph	same	test	-	-
+PS-0379	Text > Style	Spacing: After Paragraph	-	In	FMT-15	After Paragraph	same	test	-	-
+PS-0380	Text > Style	Bullets & Lists: list style menu (None and the list styles)	-	In	LST-03 LST-04 STY-01	List menu: None, Text Bullets, Image Bullets, Numbers, Tiered Numbers; list styles in the Styles sidebar	differs	screen	B-125	One menu holds the kind of list; the list styles are chosen in the sidebar (Show List Styles)
+PS-0381	Text > Style	Bullets & Lists: type menu (No Bullets, Text Bullets, Image Bullets, Numbers)	-	In	LST-03 LST-04	List menu	same	test	-	-
+PS-0382	Text > Style	Bullets & Lists: Indent of the bullet and of the text	-	In	LST-02	Bullet Indent, Text Indent, Indent Level	same	test	-	Seen with an image bullet list
+PS-0383	Text > Style	Bullets & Lists: bullet character, color, size and alignment; image and its size; number format, tiered numbers, continue or start at	-	In	LST-03 LST-04 LST-05	Image, Scale with Text and Align seen with image bullets	unchecked	none	B-133	The controls of text bullets and of numbers were not read: the probe could not choose those kinds
+PS-0384	Text > Style	Drop Cap checkbox and its style menu	-	In	PXV-06	Drop Cap, Drop Cap Styles, Lines, Characters, Raised Lines, Follow the Shape, Outdent, Spacing, Background Shape, Border	same	test	-	-
+PS-0385	Text > Style (Desk only)	Right to Left button	-	In	GNM-08	Alignment row	same	presence	B-133	Pages has it in Format > Text when a right-to-left language is on
+PS-0386	Text > Style (Desk only)	Language menu	-	In	FMT-22	Characters > Language	same	test	-	Kept from Pages '09 (D-003); Pages 16 sets the language of the document in File > Advanced
+PS-0387	Text > Style (Desk only)	Emphasis Marks menu	-	In	PXV-44	Characters > Emphasis Marks: None, Dot, Sesame, Circle, Filled Circle and the same below	same	presence	B-133	Pages has them in Format > Font > Emphasis Marks for Chinese, Japanese and Korean; no matrix row
+PS-0388	Text > Layout	Columns: number	-	In	EST-07 PXV-12	Columns	same	test	-	-
+PS-0389	Text > Layout	Columns: table of the width of each column and of each gutter	-	In	EST-07	Gap Between Columns, one value	differs	screen	B-127	One gap for all the columns; the width of each column cannot be set
+PS-0390	Text > Layout	Columns: Equal column width checkbox	-	In	EST-07	Equal Column Width switch	same	test	-	What it shows when off was not probed
+PS-0391	Text > Layout	Indents: First, Left, Right	-	In	FMT-18	First Line, Left, Right	same	test	-	-
+PS-0392	Text > Layout	Tabs: Decimal Character	-	In	FMT-16	-	unchecked	none	B-133	The string Decimal Character is in Desk; it did not show for a stop aligned left
+PS-0393	Text > Layout	Tabs: Default Spacing	-	In	FMT-16	Default Tabs	same	test	-	-
+PS-0394	Text > Layout	Tabs: table with Stops, Alignment and Leader, and the + and − buttons	-	In	FMT-16	Add Tab Stop (+); each stop opens Position, Alignment (Left, Center, Right, Decimal) and Leader (None, Dots, Dashes, Line, Arrows); Remove Tab Stop	same	screen	-	Seen on the screen
+PS-0395	Text > Layout	Paragraph Borders: line style menu, color, thickness	-	In	FMT-21	Borders and Rules; Line Style (Solid, Dashed, Dotted), Line Width, Line Color	same	test	-	-
+PS-0396	Text > Layout	Paragraph Borders: four position buttons (top, bottom, left, right) and one for the outline	-	In	FMT-21	Borders and Rules: None, Rule Above, Rule Below, Rules Above and Below, Border Around	differs	screen	B-125	No rule on the left or on the right alone
+PS-0397	Text > Layout	Paragraph Borders: Border Offset	-	In	FMT-21	Offset	same	test	-	-
+PS-0398	Text > Layout	Paragraph Borders: Rounded Corners checkbox	-	In	FMT-21	-	absent	screen	B-125	-
+PS-0399	Text > Layout	Paragraph Background: color	-	In	FMT-20	Paragraph Background switch and color	same	test	-	-
+PS-0400	Text > Layout	Text Inset (text box and shape)	-	In	FMT-19	Object selected > Text tab > Inset	moved	presence	B-133	In the Text tab of the object, not in the Layout tab of its text
+PS-0401	Text > Layout (Desk only)	Layout: Before Layout, After Layout, Left Margin, Right Margin	-	In	EST-10	Layout tab	same	presence	B-133	Kept from Pages '09 (D-003)
+PS-0402	Text > More	Pagination & Breaks: Keep lines on same page	-	In	EST-05	-	absent	screen	B-127	The layout engine has it and its tests pass, but no control sets it; W084 is marked Done
+PS-0403	Text > More	Pagination & Breaks: Keep with next paragraph	-	In	EST-05	-	absent	screen	B-127	See Keep lines on same page
+PS-0404	Text > More	Pagination & Breaks: Start paragraph on a new page	-	In	EST-05	-	absent	screen	B-127	See Keep lines on same page
+PS-0405	Text > More	Pagination & Breaks: Prevent widow and orphan lines	-	In	EST-05	-	absent	screen	B-127	See Keep lines on same page
+PS-0406	Text > More	Hyphenation & Ligatures: Hyphenate paragraph (Remove paragraph hyphenation)	-	In	TXT-09	More > Hyphenate Words; context menu > Never Hyphenate	same	code	-	Code (formatting.rs): Hyphenate Words is a format of the paragraph, and Hyphenate the Document acts "in every paragraph that allows it"
+PS-0407	Text > More	Hyphenation & Ligatures: Show ligatures	-	In	FMT-09	Style > Advanced Options > Ligatures	moved	test	-	-
+PS-0408	Text > More	Following Paragraph Style menu	-	In	STY-07	Styles sidebar > menu of the style > Following Paragraph Style…	moved	test	-	-
+PS-0409	Text > More (Desk only)	Link	-	In	EST-25	More tab > Link	same	test	-	Pages has it in Format > Add Link and in the context menu
+PS-0410	Text in a shape	Vertical alignment row: top, middle, bottom	-	In	FMT-13	Object selected > Text tab > Vertical Alignment: Top, Middle, Bottom	moved	presence	B-133	A menu of the object, not a row of the text pane
+PS-0411	Pane: toggle	Format button of the toolbar opens and closes the Format pane	-	In	INT-13	Inspector button of the header bar; Format at the top of the pane	same	test	-	GNOME form (INT-13): one pane, with Format and Document as a choice at its top
+PS-0412	Pane: toggle	Document button of the toolbar opens and closes the Document pane	-	In	INT-13 EST-01	Inspector button; Document at the top of the pane	same	test	-	GNOME form (INT-13)
+PS-0413	Pane: toggle	Title of the pane names the kind of selection (Text, Page, Shape…)	-	In	INT-13	Title at the top of the pane (Text, Shape, Table, Chart, Image)	same	test	-	-
+PS-0414	Pane: toggle	Sections with a triangle collapse	-	In	INT-13	Advanced Options collapses; the groups do not	differs	screen	B-128	The groups of the pane of Desk stay open
+PS-0415	Pane: nothing selected	Text "Nothing selected. Select an object or text to format."	-	In	INT-13	Format pane shows the Text tabs (Style, Layout, More)	differs	screen	B-128	Seen on screen (z3-layout): in a document made from Blank Layout, with nothing selected, the pane shows the text controls of the style Body, which have nothing to act on
+PS-0416	Document > Document	Printer menu (Any Printer)	-	In	EXP-01	Print dialog of GTK	moved	presence	B-133	The printer is chosen when printing
+PS-0417	Document > Document	Paper size menu, with the sizes of the system (A3, A4, A5, B5, US Letter, three envelopes, JIS B5, US Legal, ROC 16K, Super B/A3, Tabloid, Tabloid Oversize)	-	In	EST-02	Paper: A4, US Letter, US Legal, Tabloid, A3, A5, JIS B5, Other Size	differs	screen	B-127	Desk has seven sizes and a custom size; the envelope sizes, B5, ROC 16K, Super B and Tabloid Oversize are not in the list
+PS-0418	Document > Document	Page Orientation: two buttons, portrait and landscape, with the size below	-	In	EST-02	Landscape switch	differs	screen	B-127	A switch in place of the two buttons, and the size of the page is not written
+PS-0419	Document > Document	Header checkbox with its distance from the top	-	In	EST-12	Headers switch and Header Margin	same	test	-	-
+PS-0420	Document > Document	Footer checkbox with its distance from the bottom	-	In	EST-12	Footers switch and Footer Margin	same	test	-	-
+PS-0421	Document > Document	Document Body checkbox (clearing it converts to page layout)	-	In	INT-02 INT-03	Document Body switch	same	test	-	ui test of INT-03
+PS-0422	Document > Document	Document Margins: Top, Bottom, Left, Right	-	In	EST-03	Top Margin, Bottom Margin, Left Page Margin, Right Page Margin	same	test	-	-
+PS-0423	Document > Document	Facing Pages checkbox	-	In	EST-11	Facing Pages switch	same	test	-	-
+PS-0424	Document > Document	Hyphenate the document checkbox	-	In	TXT-09	Hyphenate the Document switch	same	test	-	-
+PS-0425	Document > Document	Show ligatures checkbox	-	In	FMT-09	Use Ligatures switch	same	test	-	-
+PS-0426	Document > Document	Mail Merge button	-	In	MAL-04	Mail Merge group of the Document tab: Populate With, Add Merge Field, Match Fields, Preview, Merge	same	test	-	In the pane, with no sheet
+PS-0427	Document > Section	Background, with a fill sample	-	In	PXV-21	Fill: None, Color Fill, Gradient Fill, Image Fill, Tinted Image Fill, Advanced Gradient Fill; Saved Fills	same	presence	B-133	-
+PS-0428	Document > Section	Hide on the first page of the section	-	In	EST-19	Hide on First Page switch	same	test	-	-
+PS-0429	Document > Section	Match the previous section	-	In	EST-12 EST-19	-	absent	screen	B-127	No such control in the Section tab; the matrix row EST-12 names it
+PS-0430	Document > Section	Left and right pages are different (with facing pages)	-	In	EST-19	Different Left and Right Pages switch	same	test	-	-
+PS-0431	Document > Section	Page Numbering: Format menu (1, 2, 3 and the others)	-	In	EST-18	Page Number Format: 1, 2, 3; i, ii, iii; I, II, III; a, b, c; A, B, C	same	presence	B-133	-
+PS-0432	Document > Section	Page Numbering: Continue from previous section, or Start at	-	In	EST-18	Continue Page Numbers; Start Page Numbers At	same	presence	B-133	-
+PS-0433	Document > Section	Create a new section menu	-	In	EST-16	New Section > Create (a section break at the cursor)	differs	screen	B-127	A button with one choice; the options of the menu of Pages were not read on the Mac yet
+PS-0434	Document > Section	Section starts on (with facing pages)	-	In	EST-16	Section Starts On: Any Page, Left Page, Right Page	same	test	-	From the guide; not read on the Mac
+PS-0435	Document > Bookmarks	Empty state text and the Add Bookmark button	-	In	EST-26	Add Bookmark, with its explanation	same	presence	B-133	-
+PS-0436	Document > Bookmarks	List of bookmarks	-	In	EST-26	List, sorted By Page or By Name	same	presence	B-133	Not read on the Mac with bookmarks
+PS-0437	Document > Bookmarks	Bookmark suggestions by paragraph style	-	In	EST-26	Bookmark Suggestions > Styles to Suggest	same	presence	B-133	From the guide; not read on the Mac
+PS-0438	Document (Desk only)	Different First Page switch	-	In	EST-19	Section tab	same	test	-	Kept from Pages '09 (D-003)
+PS-0439	Document (Desk only)	Vertical Text switch	-	In	PXV-40	Document tab	unchecked	none	B-133	Pages sets vertical text in File > Advanced or the Document pane for some languages; not read on the Mac
+PS-0440	Document (Desk only)	Header and Footer text fields with {page}, {pages}, {date}, {file}	-	In	EST-12	Document tab > Headers and Footers	differs	screen	B-127	Pages edits the header and the footer on the page, in three fields; whether Desk also edits them on the page was not probed
+PS-0441	Document (Desk only)	Footnotes and Endnotes: Notes, Format, Numbering, Space Between Notes	-	In	EST-13 EST-15	Document tab	moved	test	-	Pages shows these in the Format pane (Footnotes tab) when a note is selected
+PS-0442	Document (Desk only)	Table of Contents: Update Now, Styles to Include, Make Page Numbers Links	-	In	EST-22 EST-23	Document tab	moved	test	-	Pages shows these in the Format pane when the table of contents is selected
+PS-0443	Document (Desk only)	Info tab: Words, Characters, Paragraphs, Sections, Graphics, Show All	-	In	DOC-20	Document pane > Info	same	test	-	Kept from Pages '09 (D-003); Pages 16 has the count at the foot of the window only
+PS-0444	Shape: tabs	Tabs Style, Text, Arrange	-	In	INT-13	Tabs Style, Text, Arrange	same	test	-	-
+PS-0445	Shape > Style	Shape Styles: grid of 6 samples a page, 2 pages, with Back and Forward	-	In	STY-02 OBJ-08	Object Styles: Basic, Blue, Green, Orange, Red Outline, Gray, and Style Commands	differs	screen	B-126	Six styles on one page; Pages shows twelve on two
+PS-0446	Shape > Style	Fill: sample and type menu (No Fill, Color Fill, Gradient Fill, Advanced Gradient Fill, Image Fill, Advanced Image Fill)	-	In	OBJ-40 OBJ-41 OBJ-42	Fill: None, Color Fill, Gradient Fill, Advanced Gradient Fill, Image Fill, Tinted Image Fill	same	test	-	Advanced Image Fill is called Tinted Image Fill
+PS-0447	Shape > Style	Fill: color well and color wheel	-	In	OBJ-40 INT-16	Fill Color button and Saved Fills	same	test	-	GNOME form (INT-16)
+PS-0448	Shape > Style	Fill: controls of the gradient (two colors, angle, direction buttons; stops and kind in the advanced one)	-	In	OBJ-41	Gradient Fill: two colors, Reverse Colors, Gradient Angle; Advanced Gradient Fill: Gradient Type (Linear, Radial), Gradient Colors with Add Color and Remove Color, Color Position, Blend Point	same	screen	-	Seen on the screen; a field for the angle, with no direction buttons
+PS-0449	Shape > Style	Fill: controls of the image fill (Choose, scale menu, tint color)	-	In	OBJ-42	Image Fill: Choose…, Image Size (Scale to Fill, Scale to Fit, Stretch, Original Size, Tile); Tinted Image Fill adds Fill Color	same	screen	-	Seen on the screen
+PS-0450	Shape > Style	Border: sample and menu (No Border, Line, Picture Frame)	-	In	OBJ-35 OBJ-36	Stroke: None, Solid, Dashed, Dotted, Chalk, Thick Brush, Chisel Pen, Dry Brush, Uneven Ink, Picture Frame	same	test	-	One menu holds the kind of line too
+PS-0451	Shape > Style	Border: line style, color and thickness	-	In	OBJ-35	Stroke, Stroke Color, Stroke Width	same	test	-	-
+PS-0452	Shape > Style	Border: picture frame styles and its scale	-	In	OBJ-36	Frame: Photo, Gallery, Classic, Metal, Tape; Frame Thickness	same	screen	-	Seen on the screen; frames of Desk's own (D-011)
+PS-0453	Shape > Style	Shadow: sample and menu (No Shadow, Drop Shadow, Contact Shadow, Curved Shadow)	-	In	OBJ-37	Shadow switch; Shadow Kind: Drop Shadow, Contact Shadow, Curved Shadow	same	screen	-	Seen on the screen; B-098 is still open for reading these from .pages files
+PS-0454	Shape > Style	Shadow: blur, offset, angle, opacity and color of the drop shadow	-	In	OBJ-37	Shadow Color, Shadow Angle, Shadow Offset, Shadow Blur, Shadow Opacity	same	test	-	-
+PS-0455	Shape > Style	Reflection checkbox, with its slider	-	In	OBJ-38	Reflection switch and Reflection Opacity	same	test	-	-
+PS-0456	Shape > Style	Opacity: slider and field	-	In	OBJ-39	Opacity (%)	same	presence	B-133	-
+PS-0457	Shape > Style	Title checkbox, with the position menu (Top, Bottom)	-	In	PXV-24	Title switch and Title Position: Top, Bottom	same	presence	B-133	-
+PS-0458	Shape > Style	Caption checkbox	-	In	PXV-24	Caption switch	same	presence	B-133	-
+PS-0459	Shape > Style (Desk only)	Shape: Star Points, Inner Radius (the values of the green dot of a parametric shape)	-	In	OBJ-11	Style tab > Shape	same	test	-	Pages sets these by dragging the green dot only
+PS-0460	Shape > Text	The whole text pane (paragraph style at the top; Style, Layout, More) with the row of vertical alignment	-	In	OBJ-12 FMT-13	A short Text tab (font, style, fill, alignment, list, spacing, Inset, Vertical Alignment, Columns); the whole text pane shows when the cursor is in the text of the shape	differs	screen	B-124	With the shape selected as an object, Desk does not show the paragraph style, Advanced Options, the Layout tab or the More tab
+PS-0461	Shape > Arrange	Object Placement: Stay on Page, Move with Text	-	In	OBJ-01	Inline with Text switch only	differs	screen	B-124	No choice between Stay on Page and Move with Text for a floating object; the matrix row OBJ-01 names Move with Text
+PS-0462	Shape > Arrange	Text Wrap menu: Automatic, Around, Above and Below, Inline with Text, None	-	In	OBJ-17	Text Wrap: Automatic, Both Sides, Largest Side, Left Side, Right Side, Above and Below, In Front of the Text, Behind the Text; Inline with Text switch	same	test	-	Desk keeps the sides of Pages '09 (D-003)
+PS-0463	Shape > Arrange	Text Fit: two buttons (rectangle, contour)	-	In	OBJ-17	Tight switch	same	test	-	-
+PS-0464	Shape > Arrange	Spacing	-	In	OBJ-17	Extra Space	same	test	-	-
+PS-0465	Shape > Arrange	Alpha	-	In	OBJ-17	Alpha, on an image	same	test	-	-
+PS-0466	Shape > Arrange	Order: Back, Front, Backward, Forward buttons	-	In	OBJ-24	Bring to Front and Send to Back buttons; Bring Forward and Send Backward in the Arrange submenu of the context menu and by key	differs	screen	B-124	Two of the four buttons are in the pane
+PS-0467	Shape > Arrange	Align menu	-	In	OBJ-26	Arrange tab > Arrange button > Align Objects (submenu)	same	screen	-	Seen on screen (z2-arrangepop): the button opens Bring to Front, Bring Forward, Send Backward, Send to Back, Align Objects, Distribute Objects, Flip Horizontally, Flip Vertically, Duplicate, Group
+PS-0468	Shape > Arrange	Distribute menu	-	In	OBJ-26	Arrange tab > Arrange button > Distribute Objects (submenu)	same	screen	-	Seen on screen (z2-arrangepop)
+PS-0469	Shape > Arrange	Size: Width, Height, Constrain proportions	-	In	OBJ-33 OBJ-29	Width, Height, Constrain Proportions	same	test	-	-
+PS-0470	Shape > Arrange	Position: X, Y	-	In	OBJ-29	X, Y	same	test	-	-
+PS-0471	Shape > Arrange	Rotate: dial, Angle field, Flip horizontal and vertical	-	In	OBJ-34	Rotate (°), Flip Horizontally, Flip Vertically	differs	screen	B-124	A field with no dial
+PS-0472	Shape > Arrange	Lock and Unlock buttons	-	In	OBJ-32	Locked switch	same	test	-	-
+PS-0473	Shape > Arrange	Group and Ungroup buttons	-	In	OBJ-30	Arrange submenu of the context menu; Ctrl+Alt+G	moved	test	-	Not in the pane
+PS-0474	Shape > Arrange (Desk only)	Link: where a click on the object goes	-	In	EST-25	Arrange tab	same	test	-	Pages has Add Link in the context menu of the object
+PS-0475	Shape > Arrange (Desk only)	Placeholder menu (None, Media) and Tag	-	In	OBJ-03 INT-04	Arrange tab	moved	test	-	Pages has these in Format > Advanced
+PS-0476	Line: tabs	Tabs Style, Arrange (no Text tab)	-	In	INT-13	Tabs Style, Text, Arrange	differs	screen	B-128	Desk shows a Text tab for a line
+PS-0477	Line > Style	Line Styles: 6 samples a page, 2 pages	-	In	STY-02	Object Styles: Basic, Thick, Dashed, Dotted, Blue, Red	differs	screen	B-126	Six styles on one page
+PS-0478	Line > Style	Stroke: menu (No Stroke, Line), pattern menu, color, thickness	-	In	OBJ-35	Stroke: Solid, Dashed, Dotted and five brushes, Picture Frame; Stroke Color; Stroke Width	same	test	-	The patterns of Pages were not read on the Mac (images only)
+PS-0479	Line > Style	Endpoints: two menus, start and end	-	In	OBJ-09	Start of the Line, End of the Line: None, Arrow, Open Arrow, Circle, Square, Bar	differs	screen	B-124	Six ends; Pages 15.4 has ten (B-105 is open for the other four)
+PS-0480	Line > Style	Shadow, Reflection, Opacity	-	In	OBJ-37 OBJ-38 OBJ-39	Shadow, Reflection, Opacity	same	test	-	-
+PS-0481	Line > Arrange	Start (X, Y) and End (X, Y) in place of Size and Position	-	In	OBJ-29	Start X, Start Y, End X, End Y, besides X, Y, Width, Height	same	test	-	-
+PS-0482	Line > Arrange	Rotate with the angle, and Flip	-	In	OBJ-34	Rotate, Flip Horizontally, Flip Vertically	same	test	-	-
+PS-0483	Line (Desk only)	Title and Caption switches on a line	-	In	PXV-24	Style tab	same	presence	B-133	Not read on the Mac for a line
+PS-0484	Text box: tabs	Tabs Style, Text, Arrange; opens on Text with the sample text selected	-	In	OBJ-13	A new text box takes the cursor and the pane shows the text pane (Style, Layout, More), with no tabs of the object; Style, Text and Arrange show when the box is selected as an object	differs	screen	B-124	In Desk the tabs of the box and the tabs of its text never show together
+PS-0485	Text box > Style	As the shape; the samples show the word Text	-	In	OBJ-13 PXV-10	Object Styles of the text box	unchecked	none	B-133	The box selected as an object was not probed
+PS-0486	Text box > Text	As the text pane, with the row of vertical alignment	-	In	FMT-13	Text tab of the object: Vertical Alignment	moved	presence	B-133	See Text in a shape
+PS-0487	Text box > Text > Layout	Text Inset between Columns and Indents	-	In	FMT-19	Text tab of the object: Inset	moved	presence	B-133	-
+PS-0488	Text box > Arrange	As the shape	-	In	OBJ-13	As the shape	same	test	-	-
+PS-0489	Equation: sheet	Edit Equation sheet: text area "Type or paste LaTeX or MathML", preview, help, Cancel, Insert	-	In	PXV-22	Insert Equation dialog: LaTeX and MathML switch, text area, live preview, Cancel, Insert	same	screen	-	Seen on screen (z-equation-dialog; z-toc.png shows the preview of x^2). No help link; the kind is chosen by a switch, Pages detects it
+PS-0490	Equation: sheet	Insert > Equation… is off while an object is selected	-	In	PXV-22	-	unchecked	none	B-133	Not probed
+PS-0491	Equation: pane	Selected equation: tabs Text and Arrange	-	In	PXV-22	Tabs Equation (Edit Equation > Edit…) and Arrange	differs	screen	B-124	Seen on screen (z5-eq-pane): no Text tab, so the size and the colour of a selected equation have no control
+PS-0492	Equation: pane	Arrange has only Object Placement and Text Wrap	-	In	PXV-22	Arrange tab as for a shape	differs	screen	B-124	Seen on screen (z5-eq-pane): the tab also offers rotation, flip, link and placeholder
+PS-0493	Image: tabs	Tabs Style, Image, Arrange	-	In	INT-13	Tabs Style, Image, Arrange	same	test	-	The image pane of Pages was not read on the Mac yet; the guide is the source of these rows
+PS-0494	Image > Style	Image Styles, Border, Shadow, Reflection, Opacity, Title and Caption	-	In	OBJ-35 OBJ-36 OBJ-37 OBJ-38 OBJ-39 PXV-24	Object Styles (Plain, Thin Border, Shadow, Reflection, Photo, Gallery), Fill, Stroke, Shadow, Reflection, Opacity, Title, Caption	same	test	-	Guide; not read on the Mac
+PS-0495	Image > Image	File name and Replace	-	In	OBJ-02	File > Replace…	differs	screen	B-124	Desk does not show the name of the file
+PS-0496	Image > Image	Edit Mask	-	In	OBJ-04	Mask switch; Arrange > Mask with Shape	same	test	-	Guide; not read on the Mac
+PS-0497	Image > Image	Instant Alpha	-	In	OBJ-06	Instant Alpha > Take Out a Color; Restore Colors	same	test	-	-
+PS-0498	Image > Image	Remove Background	-	In	OBJ-06	Instant Alpha	same	test	-	D-003: the Remove Background of Pages uses machine learning; Instant Alpha holds
+PS-0499	Image > Image	Adjustments: Exposure, Saturation, Enhance, the button of the Adjust Image window, Reset	-	In	OBJ-07	Exposure, Saturation, Enhance, Adjust Image…, Reset Image	same	test	-	-
+PS-0500	Image > Image	Description (for assistive technology)	-	In	GNM-04	Description	same	presence	B-133	-
+PS-0501	Image > Image (Desk only)	Reduce File Size button	-	In	OBJ-05	Image tab	same	test	-	Pages has it in File > Reduce File Size
+PS-0502	Image > Arrange	As the shape, with Original Size	-	In	OBJ-33	As the shape, with Original Size	same	test	-	-
+PS-0503	Adjust Image window	Histogram with the three markers of Levels; Exposure, Contrast, Saturation, Highlights, Shadows, Sharpness, De-noise, Temperature, Tint; Enhance and Reset	-	In	OBJ-07	Adjust Image dialog: Black Point, White Point, Auto Levels, Brightness, Contrast, Temperature, Tint, Sharpness	differs	screen	B-124	Seen on screen (z2-adjust): no histogram; Highlights, Shadows and De-noise are absent; Exposure and Saturation are in the pane only
+PS-0504	Image gallery > Gallery	List of the images with + to add one and an Image Description for each	-	In	PXV-23	Gallery tab: Add Images…, Image Description; "Add images with +, or drop them on the gallery"	same	screen	-	Seen on screen (z-gallery). The pane of Pages was not read on the Mac (00-cobertura); its side comes from the guide
+PS-0505	Image gallery > Gallery	Reorder the images by dragging them in the list	-	In	PXV-23	Gallery tab	unchecked	none	B-133	Not tried: the gallery of the probe had no images
+PS-0506	Image gallery > Gallery	Captions: Individual caption per image, or Same caption for all images	-	In	PXV-23	Caption for Each Image switch	same	screen	-	Seen on screen (z-gallery)
+PS-0507	Image gallery > Style	Title and Caption checkboxes, border, shadow, reflection, opacity	-	In	PXV-23 PXV-24	Style tab: Fill, Stroke, Shadow, Reflection, Opacity, Title, Caption	same	screen	-	Seen on screen (z-gallery)
+PS-0508	Image gallery > Arrange	Arrange tab as for any object	-	In	PXV-23	Arrange tab: the same controls as a shape	same	screen	-	Seen on screen (z-gallery); the gaps of the Arrange tab of a shape apply
+PS-0509	Table: tabs	Tabs Table, Cell, Text, Arrange	-	In	INT-13	Tabs Table, Cell, Text, Arrange	same	test	-	-
+PS-0510	Table > Table	Table Styles: 6 samples a page, 2 pages	-	In	PXV-14	Table Styles: Basic, Plain, Blue, Green, Orange, Striped; Copy Style, Paste Style, Create Style	differs	screen	B-122	Six styles on one page
+PS-0511	Table > Table	Table Options: Title checkbox	-	In	PXV-15	Title switch	same	test	-	-
+PS-0512	Table > Table	Table Options: Caption checkbox	-	In	PXV-24	-	absent	screen	B-124	A table of Desk has a title and no caption
+PS-0513	Table > Table	Headers & Footer: three menus (header rows, header columns, footer rows; 0 to 5)	-	In	TAB-12	Header Rows, Header Columns, Footer Rows	same	test	-	-
+PS-0514	Table > Table	Rows and Columns fields	-	In	TAB-10 TAB-11	Rows, Columns	same	test	-	-
+PS-0515	Table > Table	Table Font Size: smaller and bigger buttons	-	In	TAB-17	Table Font Size (pt)	same	test	-	A field in place of the two buttons
+PS-0516	Table > Table	Table Outline: line style, color, thickness	-	In	TAB-25	-	absent	screen	B-122	No control of the outline of the table; the Cell tab sets the borders of the selected cells
+PS-0517	Table > Table	Outline Table Title checkbox	-	In	PXV-15	Outline Table Title switch	same	test	-	-
+PS-0518	Table > Table	Gridlines: five buttons (horizontal and vertical of the body, of the header column, of the header row, of the footer row)	-	In	TAB-04 TAB-25	-	absent	screen	B-122	-
+PS-0519	Table > Table	Alternating Row Color: checkbox and color	-	In	TAB-14	Alternating Row Color switch	differs	screen	B-122	A switch with no color of its own: the color comes from the table style
+PS-0520	Table > Table	Row & Column Size: Height with a Fit button	-	In	TAB-13	-	absent	screen	B-122	No field for the height of the row; the action table-distribute-rows has no control either
+PS-0521	Table > Table	Row & Column Size: Width with a Fit button	-	In	TAB-13	-	absent	screen	B-122	No field for the width of the column
+PS-0522	Table > Table	Resize rows to fit cell contents checkbox	-	In	TAB-13	-	absent	screen	B-122	-
+PS-0523	Table > Table (Desk only)	Name	-	In	TAB-32	Table tab	same	test	-	Kept for formulas
+PS-0524	Table > Table (Desk only)	Repeat Header Rows on Each Page	-	In	TAB-12	Table tab	moved	test	-	Pages has it in the context menu of the table and in Format > Table
+PS-0525	Table > Table (Desk only)	Return Moves to Next Cell; Tab in the Last Cell (Adds a Row, Adds a Column, Goes to the First Cell)	-	In	TAB-08	Table tab	same	test	-	Kept from Pages '09 (D-003)
+PS-0526	Table > Table (Desk only)	Suggest Values of the Column	-	In	TAB-16	Table tab	moved	presence	B-133	Pages has it in Settings > General, for all the tables
+PS-0527	Table > Table (Desk only)	Right to Left	-	In	GNM-08	Table tab	moved	presence	B-133	Pages has it in Format > Table > Reverse Column Order and the direction of the table
+PS-0528	Table > Table (Desk only)	Merge, Sort, Fill buttons	-	In	TAB-23 TAB-15 TAB-19	Table tab: Merge, Sort and Fill, each one action	differs	code	B-122	Code (table_pane.rs): Merge merges the cells, Sort sorts ascending, Fill fills down; Unmerge, Sort Descending and Fill Right have no control
+PS-0529	Table > Cell	Data Format menu: Automatic, Number, Currency, Percentage, Fraction, Numeral System, Scientific, Text, Date & Time, Duration, Create Custom Format…	-	In	TAB-28 PXV-18	Data Format: Automatic, Number, Currency, Percentage, Date and Time, Duration, Fraction, Scientific, Create Custom Format…	differs	screen	B-122	Numeral System and Text are not in the menu
+PS-0530	Table > Cell	Data Format: the controls of each format (decimals, negative numbers, thousands separator, currency symbol, accounting style; date and time forms; units of the duration; accuracy of the fraction)	-	In	TAB-28	Decimals and Thousands Separator for every format; Create Custom Format…	differs	screen	B-122	Choosing Number, Currency, Date and Time, Duration or Fraction shows no control of its own in the pane: no negative style, currency symbol, accounting style, date and time forms, duration units or fraction accuracy
+PS-0531	Table > Cell	Fill	-	In	TAB-22	Cell tab: Fill switch with its colour	same	code	-	Code (table_pane.rs) and the dump of the pane
+PS-0532	Table > Cell	Border: grid of 9 buttons to choose which borders	-	In	TAB-25	Borders menu: No Borders, All Borders, Outside Borders, Inside Borders, Top, Bottom, Left, Right Border	same	test	-	A menu in place of the grid
+PS-0533	Table > Cell	Border: Border Styles menu	-	In	TAB-25	-	absent	screen	B-122	-
+PS-0534	Table > Cell	Border: line style, color, thickness	-	In	TAB-25	Border Width	differs	screen	B-122	With All Borders chosen the pane still shows only the width: no line style and no color
+PS-0535	Table > Cell	Conditional Highlighting… button	-	In	TAB-21	Conditional Highlighting: Highlight When (None, Greater Than, Less Than, Equal To, Text Contains, Date Is Before Today, Cell Is Empty) and Value	differs	screen	B-122	One rule with six tests in the pane; Pages has a pane of rules with many tests and styles
+PS-0536	Table > Cell (Desk only)	Wrap Text in Cell	-	In	TAB-20	Cell tab	moved	test	-	Pages has Wrap Text in the context menu and in Format > Table
+PS-0537	Table > Cell (Desk only)	Comment	-	In	TAB-27	Cell tab	same	test	-	-
+PS-0538	Table > Text	As the text pane	-	In	TAB-17	A short Text tab	unchecked	none	B-133	The Text tab of the table was not compared control by control
+PS-0539	Table > Arrange	As the shape; with the table inline, Text Wrap shows Inline with Text and Position, Rotate, Align and Distribute are off	-	In	TAB-03	As the shape	unchecked	none	B-133	The state of each control with the table inline was not compared
+PS-0540	Table: on the page	Round button at the top left corner (selects and moves the table)	-	In	TAB-02 TAB-07	-	absent	screen	B-122	Seen on the screen: a click on the table selects it as an object, with eight handles; there is no button
+PS-0541	Table: on the page	Bar of column letters and bar of row numbers	-	In	TAB-02 TAB-07	-	absent	screen	B-122	Seen on the screen: no bars, so no row or column can be selected, moved or given a menu from them
+PS-0542	Table: on the page	Round button at the top right (adds or removes columns by dragging)	-	In	TAB-10	Columns field of the Table tab	differs	screen	B-122	Seen on the screen: no button on the page
+PS-0543	Table: on the page	Round button at the bottom left (adds or removes rows by dragging)	-	In	TAB-10	Rows field of the Table tab	differs	screen	B-122	Seen on the screen: no button on the page
+PS-0544	Table: on the page	Three square handles to resize: right, bottom, bottom right	-	In	TAB-03	Eight handles of an object	differs	screen	B-122	Seen on the screen
+PS-0545	Table: on the page	Selected cell: outline with two round handles that extend the selection	-	In	TAB-07	The selected cell is tinted; Shift and the arrows extend the selection	differs	screen	B-122	Seen on the screen: no handles on the cell
+PS-0546	Chart: tabs	Tabs Chart, Axis, Series, Arrange (2D column)	-	In	INT-13	Tabs Chart, Axis, Series, Arrange	same	test	-	-
+PS-0547	Chart: tabs	Pie and donut: tabs Chart, Wedges (Segments), Arrange	-	In	GRF-15	Pie: Chart, Axis (empty), Arrange; donut: Chart, Axis (empty), Series, Arrange	differs	screen	B-123	No Wedges tab: Desk has Values as Percentages and, on a donut, Inner Radius. Guide; not read on the Mac
+PS-0548	Chart: on the page	Edit Chart Data button below the selected chart	-	In	GRF-03 GRF-05	Chart tab > Chart Data > Edit Data	moved	test	-	No button on the page
+PS-0549	Chart > Chart	Chart Styles: 6 samples a page, 2 pages	-	In	GRF-11	Chart Styles 1 to 6; Copy Style, Paste Style, Create Style	differs	screen	B-123	Six styles on one page
+PS-0550	Chart > Chart	Chart Options: Title	-	In	GRF-07	Title switch and Title Text	same	test	-	-
+PS-0551	Chart > Chart	Chart Options: Caption	-	In	PXV-24	-	absent	screen	B-124	-
+PS-0552	Chart > Chart	Chart Options: Border	-	In	GRF-07	-	absent	screen	B-123	Show Border is absent from the menus of Desk too
+PS-0553	Chart > Chart	Chart Options: Legend	-	In	GRF-07	Legend switch	same	test	-	-
+PS-0554	Chart > Chart	Chart Font: family, typeface, smaller and bigger buttons	-	In	GRF-08	Chart Font: Text Of (Whole Chart, Value Axis, Category Axis, each series), Font, Bold, Italic, Size	same	test	-	-
+PS-0555	Chart > Chart	Chart Colors: button with the palettes	-	In	GRF-11	Chart Colors: Default, Pastel, Gray, Gradients, Textures	same	test	-	-
+PS-0556	Chart > Chart	Rounded Corners: slider and field	-	In	PXV-30	Rounded Corners (%)	same	presence	B-133	-
+PS-0557	Chart > Chart	Rounded Corners: Outside Corners Only checkbox	-	In	PXV-30	-	unchecked	none	B-133	The string is in Desk; the control did not show with the value at zero
+PS-0558	Chart > Chart	Gaps: between bars and between sets	-	In	GRF-16	Gap Between Bars	differs	screen	B-123	One gap; no gap between sets
+PS-0559	Chart > Chart	Background & Border Style	-	In	GRF-11	-	absent	screen	B-123	No fill of the background and no border of the chart in the pane
+PS-0560	Chart > Chart	Shadow	-	In	OBJ-37	-	absent	screen	B-124	No shadow of the chart in the pane
+PS-0561	Chart > Chart	Chart Type menu, with every type	-	In	GRF-04	Chart Type: Column, Stacked Column, Bar, Stacked Bar, Line, Area, Stacked Area, Pie, Donut, Scatter, Bubble, Radar	differs	screen	B-123	Mixed and 2-Axis are not in the menu: a chart cannot be changed into them. 3D and Interactive are switches of the tab
+PS-0562	Chart > Chart	3D Scene of a 3D chart: depth, lighting style, bar shape, bevel edges, and turning the chart on the page	-	In	GRF-20	3D Scene: Rotation X, Rotation Y, Depth, Lighting (Soft, Strong, Flat), Bar Shape (Rectangle, Cylinder), Bevel Edges	same	presence	B-133	Guide; not read on the Mac. B-086 is open for the cylinders
+PS-0563	Chart > Chart	Interactive chart: Controls (Slider and Buttons, Buttons Only), Data Set Name position	-	In	PXV-29	Controls, Data Set, Data Set Name (Below, Above)	same	presence	B-133	Guide; not read on the Mac
+PS-0564	Chart > Chart	Bubble: Size by (Area, Diameter), Show Negative Bubbles; scatter and bubble: Share X Values	-	In	PXV-28 GRF-18	Bubble Size (Size by Diameter), Show Negative Bubbles, Share X Values	same	test	-	Guide; not read on the Mac
+PS-0565	Chart > Chart	Radar: grid shape and its options	-	In	PXV-28	Circular Grid	unchecked	none	B-133	Guide; not read on the Mac
+PS-0566	Chart > Axis	Selector Value (Y), Category (X)	-	In	GRF-10	Value Axis and Category Axis, one below the other	same	test	-	-
+PS-0567	Chart > Axis	Axis Options: Axis Name, Axis Line	-	In	GRF-10	Axis Title, Axis Line	same	test	-	-
+PS-0568	Chart > Axis	Axis Scale: menu (Linear, Logarithmic)	-	In	GRF-10	Scale: Linear, Logarithmic, Percentage	same	test	-	-
+PS-0569	Chart > Axis	Axis Scale: Max and Min	-	In	GRF-10	Fixed Minimum, Fixed Maximum, Minimum, Maximum	same	test	-	-
+PS-0570	Chart > Axis	Axis Scale: Major and Minor steps	-	In	GRF-10	Steps, Minor Steps	same	screen	-	Seen on the screen; B-087 says the minor steps are missing and can be closed
+PS-0571	Chart > Axis	Value Labels: format menu (Number and the other formats)	-	In	GRF-12	Value Labels switch	differs	screen	B-123	No format menu for the labels of the axis
+PS-0572	Chart > Axis	Value Labels: Decimals	-	In	GRF-12	Decimals	same	test	-	-
+PS-0573	Chart > Axis	Value Labels: negative numbers menu	-	In	GRF-12	-	absent	screen	B-123	-
+PS-0574	Chart > Axis	Value Labels: Thousands Separator	-	In	GRF-12	-	absent	screen	B-123	-
+PS-0575	Chart > Axis	Value Labels: Prefix, Suffix	-	In	GRF-12	Prefix, Suffix	same	test	-	-
+PS-0576	Chart > Axis	Value Labels: Show Minimum Value	-	In	GRF-12	Show Minimum Value	same	test	-	-
+PS-0577	Chart > Axis	Label Angle menu	-	In	GRF-10	Label Angle (°)	same	screen	-	Seen on the screen; B-087 says Label Angle is missing and can be closed
+PS-0578	Chart > Axis	Reference Lines	-	In	PXV-31	Reference Lines > Add Reference Line	same	presence	B-133	-
+PS-0579	Chart > Axis	Major Gridlines and Minor Gridlines, with their line	-	In	GRF-10	Gridlines, Minor Gridlines switches	differs	screen	B-123	No line style, color or width for the gridlines; the sections of Pages were closed when read
+PS-0580	Chart > Axis	Tick Marks menu	-	In	GRF-10	Tick Marks switch	differs	screen	B-123	On or off; Pages has a menu of positions
+PS-0581	Chart > Axis	Category (X): Axis Name, Axis Line, Category Labels, Label Angle, Gridlines, Tick Marks, Series Names	-	In	GRF-10	Category Axis: Axis Title, Axis Line, Category Labels, Label Angle, Gridlines, Tick Marks	unchecked	none	B-133	The Category part was not read on the Mac
+PS-0582	Chart > Series	Value Labels menu: None, Number, Currency, Percentage, Fraction, Scientific, Date & Time, Duration, Create Custom Format…	-	In	GRF-12	Value Labels switch; Label Position: Outside, Inside End, Middle, Inside Base	differs	screen	B-123	No format for the value labels of a series
+PS-0583	Chart > Series	Trendlines menu: None, Linear, Logarithmic, Polynomial, Power, Exponential, Moving Average	-	In	GRF-14	Trendline: the same seven	same	test	-	-
+PS-0584	Chart > Series	Trendlines: name, equation and R² value of the line	-	In	GRF-14	-	unchecked	none	B-133	Not probed with a trendline on
+PS-0585	Chart > Series	Error Bars menu: None, Positive and Negative, Positive Only, Negative Only	-	In	GRF-13	Error Bars: None, Fixed Value, Percentage, Standard Deviation, Standard Error	differs	screen	B-123	Desk chooses the kind of value; the direction of the bars is not a choice
+PS-0586	Chart > Series	Data Symbol of a line or scatter series	-	In	GRF-17 GRF-18	Data Symbol: Circle, Triangle, Square, Diamond	unchecked	none	B-133	Not read on the Mac
+PS-0587	Chart > Series (Desk only)	Series menu, to pick the series	-	In	GRF-11	Series tab	same	test	-	Pages picks the series with a click on the chart
+PS-0588	Chart > Arrange	As the shape	-	In	GRF-09	As the shape	same	test	-	-
+PS-0589	Chart Data editor	Window with the table of the data, and the buttons that plot the rows or the columns as series	-	In	GRF-03 GRF-05	Chart Data dialog: Add Row, Delete Row, Add Column, Delete Column, Series in Rows, Series in Columns, Done	same	screen	-	Seen on screen (z2-chartdata). The editor of Pages was not read on the Mac in this pass; W142 says it was checked on 15.4
+PS-0590	Chart Data editor	Drag a row or a column by its bar to reorder it; the menu of the bar deletes it	-	In	GRF-05	Delete Row and Delete Column buttons	differs	code	B-123	Code (chart_data.rs): a grid of entry fields with no bars; rows and columns are not reordered
+PS-0591	Settings: window	Three tabs: General, Rulers, Auto-Correction	-	In	GNM-11	One page of Preferences with the groups Comments and Changes, Rulers, Editing, Auto-Correction, Objects, Window	same	presence	B-133	GNOME form (W015)
+PS-0592	Settings > General	For New Documents: Show Template Chooser, or Use template, with Change Template…	-	In	DOC-02	Editing > For New Documents: Show the Template Chooser, or a template of the list (Blank, Blank Layout)	same	screen	-	Seen on screen (z3-prefs): the menu lists the templates; Pages opens its chooser with Change Template…
+PS-0593	Settings > General	Use My Card from Contacts to fill in sender information	-	In	MAL-01 MAL-02	-	absent	screen	B-130	Desk fills a sender field from the field itself; there is no setting
+PS-0594	Settings > General	Default Zoom menu	-	In	INT-07	Rulers > Default Zoom: 25% to 400% in nine steps	same	screen	-	Seen on screen (z3-prefs); the options of Pages were not read on the Mac
+PS-0595	Settings > General	Default Font: set the font and size for new Basic documents	-	In	PXV-03	Editing > Default Font	same	test	-	-
+PS-0596	Settings > General	Screen View: always create Basic documents in Screen View	-	In	PXV-01	Window > Open New Documents in Screen View	same	test	-	-
+PS-0597	Settings > General	Editing: curves default to Bézier	-	In	OBJ-09 OBJ-10	-	absent	screen	B-124	-
+PS-0598	Settings > General	Editing: show suggestions when editing table cells	-	In	TAB-16	Table tab > Suggest Values of the Column, for each table	moved	presence	B-133	-
+PS-0599	Settings > General	Invisibles: color	-	In	INT-10	Window > Invisibles Color	same	test	-	The note of W044 still says this color does not exist
+PS-0600	Settings > General	Adding Media: paste YouTube and Vimeo links as web videos	-	Out	-	-	out	rule	-	Web video is an online service (D-004)
+PS-0601	Settings > General	Adding Media: optimize media for iPhone and iPad	-	In	OBJ-20	Objects > Optimize Movies and Sounds	same	test	-	-
+PS-0602	Settings > General	Adding Media: optimize media for older devices	-	In	OBJ-20	-	absent	screen	B-124	One switch in Desk; no choice of an older format
+PS-0603	Settings > General	Touch ID: use Touch ID to open documents with a password	-	NA	-	-	n/a	rule	-	Hardware of Apple (D-005)
+PS-0604	Settings > General	Author: name used in comments and tracked changes	-	In	REV-08	Comments and Changes > Author	same	test	-	-
+PS-0605	Settings > General	Text Size of the comments (12 to 28 pt)	-	In	REV-08	-	absent	screen	B-129	-
+PS-0606	Settings > Rulers	Ruler Units menu: Points, Centimeters, Inches	-	In	FMT-17	Rulers > Ruler Units: Centimeters, Inches, Points, Picas	same	screen	-	Seen on screen (z3-prefs); Picas is one more than Pages
+PS-0607	Settings > Rulers	Show size and position when moving objects	-	In	OBJ-23	Objects > Show Size and Position When Moving Objects	same	test	-	-
+PS-0608	Settings > Rulers	Place origin at the center of the ruler	-	In	FMT-17	Rulers > Place Origin at Center	same	test	-	-
+PS-0609	Settings > Rulers	Show ruler units as a percentage	-	In	FMT-17	Rulers > Show Units as Percentage	same	test	-	-
+PS-0610	Settings > Rulers	Show the vertical ruler whenever the rulers show	-	In	FMT-17 INT-17	Rulers > Show Vertical Ruler	same	test	-	-
+PS-0611	Settings > Rulers	Alignment Guides: color	-	In	OBJ-27	Objects > Alignment Guides Color	same	test	-	-
+PS-0612	Settings > Rulers	Alignment Guides: show guides at the object center	-	In	OBJ-27	Objects > Show Guides at Object Center	same	test	-	-
+PS-0613	Settings > Rulers	Alignment Guides: show guides at the object edges	-	In	OBJ-27	Objects > Show Guides at Object Edges	same	test	-	-
+PS-0614	Settings > Rulers	Alignment Guides: haptic feedback when snapping to guides	-	NA	-	-	n/a	rule	-	Trackpad of Apple (D-005)
+PS-0615	Settings > Rulers	Page Template Guides: color	-	In	OBJ-28 PXV-20	-	absent	screen	B-124	-
+PS-0616	Settings > Auto-Correction	Spelling: correct spelling automatically	-	In	TXT-07 TXT-10	Auto-Correction > Use Spelling Suggestion	same	test	-	A misspelled word with one suggestion is corrected
+PS-0617	Settings > Auto-Correction	Spelling: capitalize words automatically	-	In	TXT-07	Auto-Correction > Fix Capitalization	same	test	-	-
+PS-0618	Settings > Auto-Correction	Spelling: Ignored Words… list	-	In	TXT-10	Spelling and Grammar sidebar: Learn, Forget	differs	screen	B-125	No list of the ignored words to edit
+PS-0619	Settings > Auto-Correction	Formatting: automatically detect lists	-	In	LST-01	Editing > Automatically Detect Lists	same	test	-	-
+PS-0620	Settings > Auto-Correction	Formatting: add links to web pages and emails automatically	-	In	EST-25 TXT-07	Auto-Correction > Detect Email and Web Addresses	same	test	-	-
+PS-0621	Settings > Auto-Correction	Formatting: add links to phone numbers automatically	-	In	EST-25	-	absent	screen	B-127	Smart Phone Number Links is absent from the menus too
+PS-0622	Settings > Auto-Correction	Formatting: apply link style automatically	-	In	EST-25	-	absent	screen	B-127	-
+PS-0623	Settings > Auto-Correction	Formatting: superscript numerical suffixes	-	In	TXT-07	Auto-Correction > Superscript Numerical Suffixes	same	test	-	-
+PS-0624	Settings > Auto-Correction	Formatting: format fractions automatically	-	In	PXV-07	Auto-Correction > Format Fractions Automatically	same	test	-	-
+PS-0625	Settings > Auto-Correction	Formatting: use smart quotes and dashes	-	In	TXT-06	Auto-Correction > Use Smart Quotes and Dashes	same	test	-	-
+PS-0626	Settings > Auto-Correction	Formatting: Double quotes menu, eight styles	-	In	PXV-08	Auto-Correction > Double Quotes: six styles	differs	screen	B-125	Seen on screen (z3-prefs): six styles against the eight of Pages
+PS-0627	Settings > Auto-Correction	Formatting: Single quotes menu, eight styles	-	In	PXV-08	Auto-Correction > Single Quotes: six styles	differs	screen	B-125	Seen on screen (z3-prefs): six styles against the eight of Pages
+PS-0628	Settings > Auto-Correction	Replacement: symbol and text substitution checkbox	-	In	TXT-07	Auto-Correction > Symbol and Text Substitution	same	test	-	-
+PS-0629	Settings > Auto-Correction	Replacement: table with Replace and With, and the + and − buttons	-	In	TXT-07	Symbol and Text Substitution, a row that expands: a switch for the table, each replacement with its switch and Remove, and a row to add one	same	code	-	Code (preferences.rs, replacements_row); the list was not opened on screen. A new one is typed as text, a space and its replacement, in one field
+PS-0630	Settings (Desk only)	Move Objects Aside as Tables Grow	-	In	TAB-09	Objects	same	test	-	Kept from Pages '09 (D-003)
+PS-0631	Settings (Desk only)	Show Word and Page Count	-	In	DOC-20	Window	moved	test	-	Pages has View > Show Word Count
+PS-0632	Settings (Desk only)	Show Document Warnings	-	In	INT-22	Window	same	test	-	Kept from Pages '09 (D-003)
+PS-0633	Settings (Desk only)	Links to the Web: what a click on a link does	-	In	EST-25	Window	same	test	-	Desk only; no matrix row names it
+PS-0634	Settings (Desk only)	Include Preview in Document	-	In	DOC-10 GNM-05	Window	same	presence	B-133	Kept from Pages '09 (D-003)
+PS-0635	Toolbar: default	Window buttons (close, minimize, zoom)	-	In	GNM-01	Close button of the header bar	same	presence	B-133	GNOME form
+PS-0636	Toolbar: default	View button, with the menu of the sidebar and the views	-	In	GNM-10 GNM-12	Sidebar button; View submenu of the Main Menu	same	test	-	GNOME form (GNM-10)
+PS-0637	Toolbar: default	Title of the document and its state (Edited); a click opens the popover to rename, tag and move	-	In	DOC-09	Title with the folder below it; Main Menu > Rename…	differs	screen	B-127	W021 says a click on the title renames; the click was not probed in this pass. Tags are of macOS (D-005)
+PS-0638	Toolbar: default	Add Page button	-	In	GNM-12	Add Page button	same	presence	B-133	-
+PS-0639	Toolbar: default	Insert button with its menu	-	In	GNM-10	Insert button with its menu	same	test	-	-
+PS-0640	Toolbar: default	Generate Image button	-	Out	-	-	out	rule	-	AI, new in 16.0 (D-004, D-045)
+PS-0641	Toolbar: default	Super Resolution button	-	Out	-	-	out	rule	-	AI upscaling, new in 16.0 (D-004, D-045)
+PS-0642	Toolbar: default	Content Hub button	-	Out	-	-	out	rule	-	Content of Creator Studio, new in 16.0 (D-004)
+PS-0643	Toolbar: default	Table button, with a popover of table styles	-	In	TAB-01 PXV-14	Table button, with the six table styles	same	test	-	-
+PS-0644	Toolbar: default	Chart button, with a popover of the 2D, 3D and Interactive kinds	-	In	GRF-01 GRF-03	Chart button, with six styles of a column chart; the kinds are in Insert > Chart	differs	screen	B-123	Seen on the screen: the popover of Desk offers styles, not kinds of chart
+PS-0645	Toolbar: default	Text button (inserts a text box)	-	In	OBJ-13	Text Box button	same	test	-	-
+PS-0646	Toolbar: default	Shape button, with the shape library	-	In	OBJ-08	Shape button: Search Shapes; Basic, Geometry, Arrows, Symbols, Nature, Objects, My Shapes; Pen, Drawing, Connection Line	same	test	-	A library of Desk's own (D-011)
+PS-0647	Toolbar: default	Media button with its menu	-	In	INT-14 OBJ-02	Media button: Media Browser with Photos, Music, Movies and Add Folder…	differs	screen	B-128	A browser of folders in place of a menu; Choose…, Image Gallery and Record Audio are in the Insert menu
+PS-0648	Toolbar: default	Comment button	-	In	REV-08	Comment button	same	test	-	-
+PS-0649	Toolbar: default	Zoom button with its menu	-	In	INT-07 GNM-13	Zoom control over the corner of the document: Zoom Out, the level with its menu, Zoom In	same	test	-	GNOME form (GNM-13)
+PS-0650	Toolbar: default	Share button	-	Out	-	-	out	rule	-	Collaboration and sharing services (D-004)
+PS-0651	Toolbar: default	Format button	-	In	INT-13	Inspector button; Format at the top of the pane	same	test	-	GNOME form (INT-13)
+PS-0652	Toolbar: default	Document button	-	In	INT-13	Inspector button; Document at the top of the pane	same	test	-	GNOME form (INT-13)
+PS-0653	Toolbar (Desk only)	Open Documents button (tabs of the window)	-	In	GNM-01	Header bar	same	presence	B-133	Desk only
+PS-0654	Toolbar (Desk only)	Find button	-	In	TXT-12	Header bar	same	test	-	Pages has Find in the View menu and as an optional toolbar item
+PS-0655	Toolbar (Desk only)	Main Menu button	-	In	GNM-10	Header bar	same	test	-	GNOME form
+PS-0656	Customize Toolbar	The sheet: drag items to the toolbar, the default set, Show Icon and Text or Icon Only	-	In	INT-11	-	by decision	rule	-	No customization of the header bar (INT-11, path A)
+PS-0657	Customize Toolbar	View, Zoom, Add Page, Insert, Table, Chart, Text, Shape, Media, Comment, Format and Document	-	In	INT-11	The fixed header bar	same	presence	B-133	See the default toolbar
+PS-0658	Customize Toolbar	Content Hub, Generate Image, Generate Shape, Super Resolution, Writing Tools, Share	-	Out	-	-	out	rule	-	AI or paid content (D-004)
+PS-0659	Customize Toolbar	Forward, Backward, Front, Back	-	In	OBJ-24	Arrange tab and Arrange submenu of the context menu; keys	same	test	-	The command exists; no button can be added (INT-11)
+PS-0660	Customize Toolbar	Flip Horizontal, Flip Vertical	-	In	OBJ-34	Arrange tab	same	test	-	-
+PS-0661	Customize Toolbar	Group, Ungroup	-	In	OBJ-30	Arrange submenu of the context menu; keys	same	test	-	-
+PS-0662	Customize Toolbar	Bigger, Smaller	-	In	FMT-05	-	absent	screen	B-125	No command steps the font size
+PS-0663	Customize Toolbar	Superscript, Subscript	-	In	FMT-06	Style > Advanced Options > Baseline	same	test	-	-
+PS-0664	Customize Toolbar	Decrease Indent, Increase Indent	-	In	FMT-18	-	absent	screen	B-125	No indent commands
+PS-0665	Customize Toolbar	Track Changes	-	In	REV-03	Edit > Track Changes, in Search Commands and the Main Menu	same	test	-	-
+PS-0666	Customize Toolbar	Copy Style, Paste Style	-	In	STY-08	Context menu; keys	same	test	-	-
+PS-0667	Customize Toolbar	Guides	-	In	OBJ-28	-	unchecked	none	B-133	The Guides menu was not opened on the Mac; Desk has no Guides command
+PS-0668	Customize Toolbar	Mask	-	In	OBJ-04	Image tab > Mask; Arrange > Mask with Shape	same	test	-	-
+PS-0669	Customize Toolbar	Remove Background	-	In	OBJ-06	Image tab > Instant Alpha	same	test	-	D-003
+PS-0670	Customize Toolbar	Lock, Unlock	-	In	OBJ-32	Arrange tab > Locked; keys	same	test	-	-
+PS-0671	Customize Toolbar	Fonts	-	In	INT-15	Family button of the pane; Format > Fonts…	same	test	-	-
+PS-0672	Customize Toolbar	Link	-	In	EST-25	More tab > Link; Insert > Hyperlink	same	test	-	-
+PS-0673	Customize Toolbar	Adjust Image	-	In	OBJ-07	Image tab > Adjust Image…	same	test	-	-
+PS-0674	Customize Toolbar	Find	-	In	TXT-12	Find button	same	test	-	-
+PS-0675	Customize Toolbar	Print	-	In	EXP-03	Main Menu > Print…	same	test	-	-
+PS-0676	Customize Toolbar	Colors	-	In	INT-16	Format > Colors… (Ctrl+Shift+C)	same	test	-	-
+PS-0677	Customize Toolbar	Mail Merge	-	In	MAL-04	Document pane > Mail Merge	same	test	-	-
+PS-0678	Customize Toolbar	Bookmarks	-	In	EST-26	Document pane > Bookmarks	same	presence	B-133	-
+PS-0679	Customize Toolbar	Screen View	-	In	PXV-01	View > Screen View (Ctrl+Shift+R)	same	test	-	-
+PS-0680	Customize Toolbar	Space, Flexible Space	-	In	INT-11	-	by decision	rule	-	No customization (INT-11)
+PS-0681	Sidebar	Page Thumbnails: numbered thumbnail of each page, the current one highlighted	-	In	GNM-12 INT-19	Sidebar > Pages	same	test	-	-
+PS-0682	Sidebar	Page Thumbnails: context menu of a thumbnail	-	In	EST-17 TXT-02	A right click on a thumbnail ends Desk Writer	differs	screen	B-132	Seen on screen twice (z6-side, z7-side; X11, debug build): Gtk warns that the popup is realized outside a window, gdk_surface_new_popup fails and the app is gone. The menu of Pages was not read on the Mac
+PS-0683	Sidebar	Table of Contents: the Edit button, with one row per paragraph style, a checkbox and two indent buttons	-	In	PXV-02 EST-23	Sidebar > Table of Contents > Edit opens Document tab > Table of Contents > Styles to Include	moved	screen	-	Seen on screen (z8-toc-edit): the list of styles is in the Document tab; the indent of each style was not seen there
+PS-0684	Sidebar	Table of Contents: Insert Table of Contents button	-	In	PXV-02 EST-22	Sidebar > Table of Contents > Insert	same	test	-	-
+PS-0685	Sidebar	Table of Contents: text of the empty state and the More Information link	-	In	PXV-02	"Paragraphs with a heading style show here."	same	presence	B-133	No link to the help
+PS-0686	Sidebar	Document Only (closes the sidebar)	-	In	GNM-12	Sidebar button; F9	same	presence	B-133	-
+PS-0687	Sidebar	Comments pane, a second column titled Comments & Changes, with a filter menu in its title	-	In	REV-08 REV-04	Sidebar > Comments, with Add Comment	unchecked	none	B-133	Not probed. the filter; not read on the Mac
+PS-0688	Sidebar (Desk only)	Styles, Search Results, Spelling and Grammar	-	In	INT-18 TXT-13 TXT-10	Sidebar	same	test	-	GNOME form (GNM-12); Pages has the styles in the pane and the other two in windows
+PS-0689	View	Show Word Count: a counter at the foot of the window, with a menu of five measures (characters without spaces, characters with spaces, words, paragraphs, pages)	-	In	DOC-20	Count over the foot of the document, with the menu Words, Characters, Characters Without Spaces, Paragraphs, Pages, and Show Statistics	same	test	-	GNOME form (GNM-13)
+PS-0690	View	Show Ruler: horizontal ruler in the unit of the settings, with the markers of the indents and the margins	-	In	INT-17	View > Ruler (Ctrl+R)	same	test	-	-
+PS-0691	View	Vertical ruler, by the setting	-	In	INT-17	Preferences > Rulers > Show Vertical Ruler	same	test	-	-
+PS-0692	View	Show Layout: gray outlines of the header (three fields), the body and the footer	-	In	INT-09	View > Layout (Ctrl+Shift+L)	unchecked	none	B-133	The three fields of the header were not probed
+PS-0693	View	Show Invisibles, in the color of the settings	-	In	INT-10	View > Invisibles (Ctrl+Shift+I)	same	test	-	-
+PS-0694	View	Screen View: text flows with no pages; chart, table and shapes stacked to the width of the window; Zoom reads Automatic; a notice says it is on; Text Size (Automatic, Bigger, Smaller)	-	In	PXV-01	View > Screen View; View > Text Size	same	test	-	ui test of PXV-01
+PS-0695	View	Zoom menu of the View menu: One Page, Two Pages, Zoom In, Zoom Out, Actual Size, Fit Width, Fit Page, Zoom to Selection	-	In	INT-07 INT-08	View > Zoom: 25% to 400%, Fit Width, Fit Page, Zoom to Selection, One Page, Two Pages	same	test	-	-
+PS-0696	View	Zoom button menu: One Page, Two Pages, 25% to 400%, Fit Width, Fit Page	-	In	INT-07	Menu of the zoom level	same	test	-	-
+PS-0697	View: windows	Arrange Tools window	-	In	OBJ-24 OBJ-26	Arrange tab of the pane	same	test	-	GNOME form (INT-13, path C: one inspector)
+PS-0698	View: windows	Colors window	-	In	INT-16	Color buttons of the pane; Ctrl+Shift+C	same	test	-	GNOME form (INT-16, path D)
+PS-0699	View: windows	Adjust Image window	-	In	OBJ-07	Image tab > Adjust Image…: Levels (Black Point, White Point, Auto Levels), Brightness, Contrast, Temperature, Tint, Sharpness	differs	screen	B-124	Seen on screen (z2-adjust): no histogram, no Exposure, Saturation, Highlights, Shadows or De-noise in the window
+PS-0700	View: windows	Music browser; Photos and Videos browser	-	In	INT-14	Media button: Media Browser with folders	differs	screen	B-128	Folders of the user in place of the libraries of the Apple apps (D-005)
+PS-0701	View: windows	Content Hub	-	Out	-	-	out	rule	-	D-004
+PS-0702	View: windows	Activity pane; Sync Status	-	Out	-	-	out	rule	-	Collaboration and iCloud (D-004)
+PS-0703	View: windows	Warnings	-	In	INT-22	See Warnings banner; View > Document Warnings	same	test	-	-
+PS-0704	Find	Find bar: field, Previous, Next, Replace, options	-	In	TXT-12	Find bar: Find, Previous, Next, Show Replace, Advanced	same	screen	-	Seen on the screen; Esc closes it
+PS-0705	Chooser: window	Window "Choose a Template", with Cancel and Create; a double click creates the document	-	In	INT-01 DOC-01	Gallery in the empty window; a click on a card creates the document	same	presence	B-133	GNOME form (INT-01, path E)
+PS-0706	Chooser: window	Sidebar of categories	-	In	INT-01	One column with a heading per category	same	presence	B-133	GNOME form (W018)
+PS-0707	Chooser: window	Language menu at the foot of the sidebar	-	In	PXV-09	-	absent	screen	B-131	Desk sets the language in Main Menu > Language and Region… after the document is made
+PS-0708	Chooser: window	All Templates, with a row per category and the Creator Studio banner	-	Out	-	-	out	rule	-	Advertising of a paid plan (D-004); the list itself is the one column of Desk
+PS-0709	Chooser: window	Premium category (235 Creator Studio templates)	-	Out	-	-	out	rule	-	Paid templates (D-004)
+PS-0710	Chooser: window	Recents category	-	In	INT-01	-	absent	screen	B-131	The chooser of Desk has no Recents; Open Recent is in the Main Menu
+PS-0711	Chooser: window	My Templates category, when the user has saved one	-	In	MOD-12 DOC-13	My Templates, when the user has saved one	unchecked	none	B-133	W018 says so; not seen on the screen in this pass (no template saved)
+PS-0712	Chooser: window	Moving the pointer over a thumbnail goes through the pages of the template	-	In	DOC-01	-	absent	code	B-131	Code (templates.rs): the cards of the chooser do not answer the pointer moving over them; DOC-01 asks for it and no test cites it
+PS-0713	Chooser: window	Context menu of a template of the user (rename, delete)	-	In	MOD-12	Rename Template and Delete Template of a card of My Templates	same	code	-	Code (window.rs, rename_template and delete_template); not opened on screen and not read on the Mac
+PS-0714	Chooser: window	Open a Document button	-	In	DOC-03	Open a Document…	same	test	-	Desk only: Pages opens from File > Open
+PS-0715	Chooser: Basic	Blank	-	In	INT-02	Blank	same	test	-	-
+PS-0716	Chooser: Basic	Blank Layout	-	In	INT-03	Blank Layout	same	test	-	-
+PS-0717	Chooser: Basic	Blank Landscape	-	In	INT-01	-	absent	screen	B-131	-
+PS-0718	Chooser: Basic	Blank Black	-	In	INT-01	-	absent	screen	B-131	-
+PS-0719	Chooser: Basic	Note Taking	-	In	INT-01	-	absent	screen	B-131	-
+PS-0720	Chooser: categories	Resumes: 10 free templates	-	In	INT-01	-	absent	screen	B-131	Desk ships no template of this kind; Apple's cannot be copied (D-011), so each would be a template of Desk's own
+PS-0721	Chooser: categories	Letters: 11 free templates	-	In	INT-01	-	absent	screen	B-131	See Resumes
+PS-0722	Chooser: categories	Reports: 13 free templates	-	In	INT-01	-	absent	screen	B-131	See Resumes
+PS-0723	Chooser: categories	Flyers (Folhetos): 2 free templates	-	In	INT-01	-	absent	screen	B-131	See Resumes
+PS-0724	Chooser: categories	Newsletters: 5 free templates	-	In	INT-01	-	absent	screen	B-131	See Resumes
+PS-0725	Chooser: categories	Cards: 9 free templates in 4 sections	-	In	INT-01	-	absent	screen	B-131	See Resumes
+PS-0726	Chooser: categories	Posters and Flyers: 15 free templates	-	In	INT-01	-	absent	screen	B-131	See Resumes
+PS-0727	Chooser: categories	Certificates: 3 free templates	-	In	INT-01	-	absent	screen	B-131	See Resumes
+PS-0728	Chooser: categories	Books: 22 free templates in 2 sections (portrait and landscape)	-	In	INT-01 EXP-09	-	absent	screen	B-131	See Resumes; the book templates are the ones made for EPUB
+PS-0729	Chooser: categories	Stationery: 12 free templates in 2 sections (envelopes and business cards)	-	In	INT-01	Stationery: Classic Envelope, Modern Envelope	differs	screen	B-131	Two envelopes of Desk's own; no business cards
+PS-0730	Chooser: categories	Miscellaneous: 3 free templates	-	In	INT-01	-	absent	screen	B-131	See Resumes
+PS-0731	Chooser: categories	Business (19), Organization (46), Education (31): Creator Studio only	-	Out	-	-	out	rule	-	Paid templates (D-004)
+PS-0732	Keys: General	Start dictation	Fn D	NA	-	-	n/a	rule	-	Dictation of macOS (D-005)
+PS-0733	Keys: General	New document (opens the template chooser)	Cmd-N	In	DOC-01 GNM-11	Ctrl+N or Ctrl+T	same	presence	B-133	-
+PS-0734	Keys: General	Template chooser with the Language menu	Option-Cmd-N	In	PXV-09	-	absent	code	B-125	The chooser of Desk has no Language menu
+PS-0735	Keys: General	Close the template chooser	Esc	In	INT-01	Ctrl+W closes the window	by decision	screen	-	Seen on the screen: the chooser is the empty window itself (INT-01, path E), so Esc does not close it
+PS-0736	Keys: General	Open a document	Cmd-O	In	DOC-03	Ctrl+O	same	test	-	-
+PS-0737	Keys: General	Save	Cmd-S	In	DOC-09	Ctrl+S	same	test	-	-
+PS-0738	Keys: General	Save As	Option-Shift-Cmd-S	In	DOC-09	Ctrl+Shift+S	same	test	-	GNOME key (D-022)
+PS-0739	Keys: General	Duplicate the document	Shift-Cmd-S	In	DOC-14	Ctrl+Shift+D	same	test	-	GNOME key (D-022)
+PS-0740	Keys: General	Print	Cmd-P	In	EXP-03	Ctrl+P	same	test	-	-
+PS-0741	Keys: General	Open the manual	Shift-Cmd-?	In	INT-23	F1	same	test	-	GNOME key (D-022)
+PS-0742	Keys: General	Close the window	Cmd-W	In	DOC-18	Ctrl+W	same	presence	B-133	-
+PS-0743	Keys: General	Close all windows	Option-Cmd-W	In	DOC-18	Ctrl+Alt+W	same	presence	B-133	-
+PS-0744	Keys: General	Minimize the window	Cmd-M	NA	-	-	n/a	rule	-	The window manager of GNOME does it (D-005)
+PS-0745	Keys: General	Minimize all windows	Option-Cmd-M	NA	-	-	n/a	rule	-	See Minimize
+PS-0746	Keys: General	Full screen	Ctrl-Cmd-F	In	DOC-07	F11	same	test	-	GNOME key (D-022)
+PS-0747	Keys: General	Enter or leave Screen View	Shift-Cmd-R	In	PXV-01	Ctrl+Shift+R	same	test	-	-
+PS-0748	Keys: General	Bigger text (Screen View)	Cmd-+	In	PXV-01	View > Text Size > Bigger	differs	code	B-125	No key in Desk: Ctrl++ zooms
+PS-0749	Keys: General	Smaller text (Screen View)	Cmd--	In	PXV-01	View > Text Size > Smaller	differs	code	B-125	No key in Desk: Ctrl+- zooms
+PS-0750	Keys: General	Zoom in	Shift-Cmd->	In	INT-07	Ctrl++ or Ctrl+=	same	test	-	GNOME key (D-022)
+PS-0751	Keys: General	Zoom out	Shift-Cmd-<	In	INT-07	Ctrl+-	same	test	-	GNOME key (D-022)
+PS-0752	Keys: General	Zoom to the selection	Shift-Cmd-0	In	INT-07	View > Zoom > Zoom to Selection	differs	code	B-128	No key in Desk
+PS-0753	Keys: General	Actual size	Cmd-0	In	INT-07	Ctrl+0	same	test	-	-
+PS-0754	Keys: General	Show or hide the ruler	Cmd-R	In	INT-17	Ctrl+R	same	test	-	-
+PS-0755	Keys: General	Page Setup	Shift-Cmd-P	In	EXP-01	Document pane > Document > Page	moved	presence	B-133	No dialog and no key: the paper and the margins are in the Document pane
+PS-0756	Keys: General	Show or hide the layout	Shift-Cmd-L	In	INT-09	Ctrl+Shift+L	same	test	-	-
+PS-0757	Keys: General	Show or hide the invisibles	Shift-Cmd-I	In	INT-10	Ctrl+Shift+I	same	test	-	-
+PS-0758	Keys: General	Choose a file to insert	Shift-Cmd-V	In	OBJ-02	Ctrl+Alt+P	same	test	-	GNOME key: Ctrl+Shift+V pastes and matches the style
+PS-0759	Keys: General	Colors window	Shift-Cmd-C	In	INT-16	Ctrl+Shift+C	same	test	-	-
+PS-0760	Keys: General	Show or hide the toolbar	Option-Cmd-T	In	INT-11	-	by decision	rule	-	The header bar of GNOME does not hide (INT-11, D-008)
+PS-0761	Keys: General	Reorder a toolbar item	Cmd-drag	In	INT-11	-	by decision	rule	-	No customization of the header bar (INT-11, path A)
+PS-0762	Keys: General	Remove a toolbar item	Cmd-drag out	In	INT-11	-	by decision	rule	-	See Reorder
+PS-0763	Keys: General	Show or hide the inspector	Option-Cmd-I	In	INT-13	Ctrl+Alt+I	same	test	-	-
+PS-0764	Keys: General	Next tab of the inspector	Ctrl-`	In	INT-13	-	absent	code	B-128	No key moves between the tabs of the pane; Tab and the arrows of GTK reach them
+PS-0765	Keys: General	Previous tab of the inspector	Ctrl-Shift-`	In	INT-13	-	absent	code	B-128	See Next tab
+PS-0766	Keys: General	Hide Pages	Cmd-H	NA	-	-	n/a	rule	-	macOS (D-005)
+PS-0767	Keys: General	Hide the other apps	Option-Cmd-H	NA	-	-	n/a	rule	-	macOS (D-005)
+PS-0768	Keys: General	Undo	Cmd-Z	In	DOC-12	Ctrl+Z	same	test	-	-
+PS-0769	Keys: General	Redo	Shift-Cmd-Z	In	DOC-12	Ctrl+Shift+Z or Ctrl+Y	same	test	-	-
+PS-0770	Keys: General	Settings	Cmd-,	In	GNM-11	Ctrl+,	same	presence	B-133	-
+PS-0771	Keys: General	Quit	Cmd-Q	In	GNM-11	Ctrl+Q	same	presence	B-133	-
+PS-0772	Keys: General	Quit and keep the windows	Option-Cmd-Q	NA	-	-	n/a	rule	-	macOS (D-005)
+PS-0773	Keys: Moving	One character left	Left	In	TXT-03	Left	same	test	-	-
+PS-0774	Keys: Moving	One character right	Right	In	TXT-03	Right	same	test	-	-
+PS-0775	Keys: Moving	One character back, any direction of writing	Ctrl-B	NA	-	-	n/a	rule	-	Emacs keys of macOS; GNOME does not have them (D-022)
+PS-0776	Keys: Moving	One character forward, any direction of writing	Ctrl-F	NA	-	-	n/a	rule	-	See Ctrl-B; Ctrl+F is Find in Desk
+PS-0777	Keys: Moving	Line above	Up	In	TXT-03	Up	same	test	-	-
+PS-0778	Keys: Moving	Line below	Down	In	TXT-03	Down	same	test	-	-
+PS-0779	Keys: Moving	Start of the current or previous word	Ctrl-Option-B	NA	-	Ctrl+Left	n/a	rule	-	Emacs key of macOS; Ctrl+Left does it
+PS-0780	Keys: Moving	Left edge of the word	Option-Left	In	TXT-03	Ctrl+Left	same	screen	-	Seen on the screen (caret read through the accessibility tree)
+PS-0781	Keys: Moving	End of the current or next word	Ctrl-Option-F	NA	-	Ctrl+Right	n/a	rule	-	Emacs key of macOS; Ctrl+Right does it
+PS-0782	Keys: Moving	Right edge of the word	Option-Right	In	TXT-03	Ctrl+Right	same	screen	-	Seen on the screen (caret read through the accessibility tree)
+PS-0783	Keys: Moving	Start of the current text area	Cmd-Up	In	TXT-03	Ctrl+Home	same	screen	-	Seen on the screen (caret read through the accessibility tree)
+PS-0784	Keys: Moving	End of the current text area	Cmd-Down	In	TXT-03	Ctrl+End	same	screen	-	Seen on the screen (caret read through the accessibility tree)
+PS-0785	Keys: Moving	Start of the paragraph	Ctrl-A or Option-Up	In	TXT-03	Ctrl+Up or Alt+Up	same	screen	-	Seen on the screen (caret read through the accessibility tree)
+PS-0786	Keys: Moving	End of the paragraph	Ctrl-E or Option-Down	In	TXT-03	Ctrl+Down	same	screen	-	Seen on the screen (caret read through the accessibility tree)
+PS-0787	Keys: Moving	Start of the line	Cmd-Left	In	TXT-03	Home	same	screen	-	Seen on the screen (caret read through the accessibility tree)
+PS-0788	Keys: Moving	End of the line	Cmd-Right	In	TXT-03	End	same	screen	-	Seen on the screen (caret read through the accessibility tree)
+PS-0789	Keys: Moving	Scroll one page up without moving the cursor	Page Up	In	INT-19	Page Up moves the cursor	by decision	screen	-	Seen on the screen: Page Up takes the cursor, as GTK text does (D-022)
+PS-0790	Keys: Moving	Scroll one page down without moving the cursor	Page Down	In	INT-19	Page Down moves the cursor	by decision	screen	-	Seen on the screen: Page Down takes the cursor, as GTK text does (D-022)
+PS-0791	Keys: Moving	Scroll one page up and move the cursor	Option-Page Up	In	INT-19	Page Up	same	screen	-	Seen on the screen (caret read through the accessibility tree)
+PS-0792	Keys: Moving	Scroll one page down and move the cursor	Ctrl-V or Option-Page Down	In	INT-19	Page Down	same	screen	-	Seen on the screen (caret read through the accessibility tree)
+PS-0793	Keys: Moving	Go to the start of the document without moving the cursor	Home	In	INT-19	-	by decision	rule	-	Home is the start of the line in GNOME (D-022); Ctrl+Home goes to the start and takes the cursor
+PS-0794	Keys: Moving	Go to the end of the document without moving the cursor	End	In	INT-19	-	by decision	rule	-	End is the end of the line in GNOME (D-022); Ctrl+End goes to the end and takes the cursor
+PS-0795	Keys: Moving	Centre the cursor in the window	Ctrl-L	NA	-	Ctrl+J	n/a	rule	-	Emacs key of macOS; Jump to the selection (Ctrl+J) shows the cursor, and Ctrl+L locks an object in Desk
+PS-0796	Keys: Moving	Go to a page	Ctrl-Cmd-G	In	INT-19	View > Navigate By, Previous Page, Next Page	differs	code	B-128	Desk has no Go to Page command that asks for the number, and no key
+PS-0797	Keys: Selecting	Select characters	drag over the text	In	TXT-03	drag	same	test	-	ui test of TXT-03
+PS-0798	Keys: Selecting	Select a word	double click	In	TXT-03	double click	same	screen	-	Seen on the screen: the double click selected the run under the pointer; ui test of TXT-03
+PS-0799	Keys: Selecting	Select a paragraph	triple click	In	TXT-03	triple click	same	screen	-	Seen on the screen (caret read through the accessibility tree)
+PS-0800	Keys: Selecting	Select all	Cmd-A	In	TXT-03	Ctrl+A	same	test	-	-
+PS-0801	Keys: Selecting	Deselect all	Shift-Cmd-A	In	VMI-01	Ctrl+Shift+A	same	presence	B-133	-
+PS-0802	Keys: Selecting	Extend the selection to another point	Shift-click	In	TXT-03	Shift+click	same	screen	-	Seen on the screen (caret read through the accessibility tree)
+PS-0803	Keys: Selecting	Extend one character right	Shift-Right	In	TXT-03	Shift+Right	same	screen	-	Seen on the screen (caret read through the accessibility tree)
+PS-0804	Keys: Selecting	Extend one character left	Shift-Left	In	TXT-03	Shift+Left	same	screen	-	Shift+Right seen on the screen; Left not pressed
+PS-0805	Keys: Selecting	Extend to the end of the word	Option-Shift-Right	In	TXT-03	Ctrl+Shift+Right	same	screen	-	Seen on the screen (caret read through the accessibility tree)
+PS-0806	Keys: Selecting	Extend to the start of the word	Option-Shift-Left	In	TXT-03	Ctrl+Shift+Left	same	screen	-	Ctrl+Shift+Right seen on the screen; Left not pressed
+PS-0807	Keys: Selecting	Extend to the end of the line	Shift-Cmd-Right	In	TXT-03	Shift+End	same	screen	-	Seen on the screen (caret read through the accessibility tree)
+PS-0808	Keys: Selecting	Extend to the start of the line	Shift-Cmd-Left	In	TXT-03	Shift+Home	same	screen	-	Seen on the screen (caret read through the accessibility tree)
+PS-0809	Keys: Selecting	Extend to the line above	Shift-Up	In	TXT-03	Shift+Up	same	screen	-	Shift+Down seen on the screen; Up not pressed
+PS-0810	Keys: Selecting	Extend to the line below	Shift-Down	In	TXT-03	Shift+Down	same	screen	-	Seen on the screen (caret read through the accessibility tree)
+PS-0811	Keys: Selecting	Extend to the start of the paragraph	Option-Shift-Up	In	TXT-03	Ctrl+Shift+Up or Alt+Shift+Up	same	screen	-	Alt+Shift+Up seen on the screen
+PS-0812	Keys: Selecting	Extend to the end of the paragraph	Option-Shift-Down	In	TXT-03	Ctrl+Shift+Down	same	screen	-	Seen on the screen (caret read through the accessibility tree)
+PS-0813	Keys: Selecting	Extend to the start of the text	Shift-Cmd-Up or Shift-Home	In	TXT-03	Ctrl+Shift+Home	same	screen	-	Seen on the screen (caret read through the accessibility tree)
+PS-0814	Keys: Selecting	Extend to the end of the text	Shift-Cmd-Down or Shift-End	In	TXT-03	Ctrl+Shift+End	same	screen	-	Seen on the screen (caret read through the accessibility tree)
+PS-0815	Keys: Selecting	Select a list item with its text	click the bullet	In	PXV-11	click the bullet	unchecked	none	B-133	The test lst_02_the_label_of_an_item_is_found_under_the_pointer finds the bullet under the pointer; the click that selects the item was not seen on screen
+PS-0816	Keys: Selecting	Move a list item with its subitems	drag the bullet	In	PXV-11	drag the bullet	same	test	-	Tests: pxv_11_a_dragged_item_moves_with_the_items_under_it and two more that cite PXV-11
+PS-0817	Keys: Formatting	Fonts window	Cmd-T	In	INT-15	Format > Fonts… and the Family button of the pane	differs	screen	B-128	Seen on the screen: Ctrl+T opens a new document in a tab. The matrix row INT-15 gives Ctrl+T to the fonts popover, which has no key
+PS-0818	Keys: Formatting	Colors window	Shift-Cmd-C	In	INT-16	Ctrl+Shift+C	same	test	-	-
+PS-0819	Keys: Formatting	Bold	Cmd-B	In	FMT-01	Ctrl+B	same	test	-	-
+PS-0820	Keys: Formatting	Italic	Cmd-I	In	FMT-01	Ctrl+I	same	test	-	-
+PS-0821	Keys: Formatting	Underline	Cmd-U	In	FMT-01	Ctrl+U	same	test	-	-
+PS-0822	Keys: Formatting	Delete the selection or the character before	Delete or Ctrl-H	In	TXT-03	Backspace	same	test	-	Ctrl+H is Replace in GNOME (D-022)
+PS-0823	Keys: Formatting	Delete the selection or the character after	Ctrl-D or Forward Delete	In	TXT-03	Delete	same	test	-	Ctrl+D duplicates an object in Desk
+PS-0824	Keys: Formatting	Delete the word before	Option-Delete	In	TXT-03	Ctrl+Backspace	same	screen	-	Seen on the screen
+PS-0825	Keys: Formatting	Delete the word after	Option-Forward Delete	In	TXT-03	Ctrl+Delete	same	screen	-	Seen on the screen
+PS-0826	Keys: Formatting	Delete to the end of the paragraph	Ctrl-K	NA	-	-	n/a	rule	-	Emacs key of macOS (D-022)
+PS-0827	Keys: Formatting	Bigger font	Cmd-+	In	FMT-05	-	absent	code	B-125	No command steps the font size; Ctrl++ zooms (D-022)
+PS-0828	Keys: Formatting	Smaller font	Cmd--	In	FMT-05	-	absent	code	B-125	See Bigger font
+PS-0829	Keys: Formatting	Tighten the character spacing	Option-Cmd-[	In	FMT-10	Style > Advanced Options > Character Spacing	differs	code	B-125	No key and no Tighten command
+PS-0830	Keys: Formatting	Loosen the character spacing	Option-Cmd-]	In	FMT-10	Style > Advanced Options > Character Spacing	differs	code	B-125	No key and no Loosen command
+PS-0831	Keys: Formatting	Superscript	Ctrl-Cmd-+	In	FMT-06	Style > Advanced Options > Baseline	differs	code	B-125	No key
+PS-0832	Keys: Formatting	Subscript	Ctrl-Cmd--	In	FMT-06	Style > Advanced Options > Baseline	differs	code	B-125	No key
+PS-0833	Keys: Formatting	Align left	Cmd-{	In	FMT-12	Ctrl+{	same	test	-	-
+PS-0834	Keys: Formatting	Center	Cmd-vertical bar	In	FMT-12	Ctrl+vertical bar	same	test	-	-
+PS-0835	Keys: Formatting	Align right	Cmd-}	In	FMT-12	Ctrl+}	same	test	-	-
+PS-0836	Keys: Formatting	Justify	Option-Cmd-vertical bar	In	FMT-12	Justify button of the pane	differs	code	B-125	No key
+PS-0837	Keys: Formatting	Decrease the indent of a block of text or a list item	Cmd-[	In	FMT-18 LST-02	-	absent	code	B-125	No Decrease Indent command; Ctrl+[ sends an object backward. The Left indent field of the Layout tab does it by value
+PS-0838	Keys: Formatting	Increase the indent of a block of text or a list item	Cmd-]	In	FMT-18 LST-02	-	absent	code	B-125	See Decrease
+PS-0839	Keys: Formatting	Lower the level of a list item	Shift-Tab	In	LST-02	Shift+Tab	same	test	-	Test: lst_02_tab_moves_items_with_their_children
+PS-0840	Keys: Formatting	Raise the level of a list item	Tab	In	LST-02	Tab	same	test	-	Test: lst_02_tab_moves_items_with_their_children
+PS-0841	Keys: Formatting	Turn text or an object into a link	Cmd-K	In	EST-25	Insert > Hyperlink; More tab > Link	differs	screen	B-127	Seen on the screen: Ctrl+K opens nothing; no key
+PS-0842	Keys: Formatting	Add a bookmark	Option-Cmd-B	In	EST-26	Insert > Bookmark	differs	code	B-127	No key: the list of accelerators in the code has none for Insert > Bookmark
+PS-0843	Keys: Formatting	Cut	Cmd-X	In	TXT-04	Ctrl+X	same	test	-	-
+PS-0844	Keys: Formatting	Copy	Cmd-C	In	TXT-04	Ctrl+C	same	test	-	-
+PS-0845	Keys: Formatting	Copy the style (paragraph, chart text)	Option-Cmd-C	In	STY-08	Ctrl+Alt+C (paragraph), Ctrl+Shift+Alt+C (character)	differs	code	B-126	Desk splits Copy Style in two commands
+PS-0846	Keys: Formatting	Paste	Cmd-V	In	TXT-04	Ctrl+V	same	test	-	-
+PS-0847	Keys: Formatting	Paste the style	Option-Cmd-V	In	STY-08	Ctrl+Alt+V	same	test	-	-
+PS-0848	Keys: Formatting	Paste and match the style of the destination	Option-Shift-Cmd-V	In	TXT-04	Ctrl+Shift+V	same	test	-	GNOME key (D-022)
+PS-0849	Keys: Formatting	Add or remove a range of the selection	Cmd-drag	In	TXT-03	-	unchecked	none	B-133	No test and no probe of a selection in several ranges
+PS-0850	Keys: Formatting	Non-breaking space	Option-Space	In	TXT-08	Insert > Special Characters…	differs	screen	B-125	Seen on the screen: Ctrl+Shift+Space types nothing; no key for it
+PS-0851	Keys: Formatting	Line break	Shift-Return	In	EST-06	Shift+Return	same	screen	-	Seen on the screen: Shift+Return puts one break character in the paragraph
+PS-0852	Keys: Formatting	Paragraph break	Return	In	TXT-03	Return	same	test	-	-
+PS-0853	Keys: Formatting	New line after the cursor	Ctrl-O	NA	-	-	n/a	rule	-	Emacs key of macOS (D-022)
+PS-0854	Keys: Formatting	Page break	Cmd-Return	In	EST-04	Insert > Break > Page Break; Ctrl+Return puts a break	unchecked	none	B-133	Seen on the screen: Ctrl+Return adds one line of text; whether it is a page break was not told apart, and the key is not in the Keyboard Shortcuts window
+PS-0855	Keys: Formatting	Special characters (Emoji and Symbols)	Ctrl-Cmd-Space	In	TXT-05	Ctrl+.	same	test	-	GNOME key (D-022)
+PS-0856	Keys: Formatting	Swap the two characters around the cursor	Ctrl-T	NA	-	-	n/a	rule	-	Emacs key of macOS (D-022)
+PS-0857	Keys: Formatting	Add an EndNote bibliography	Shift-Option-Cmd-E	Out	EST-24	-	out	rule	-	EndNote is a paid product (D-004)
+PS-0858	Keys: Formatting	Apply a paragraph, character or list style	the key given to the style	In	STY-04	Ctrl+1 to Ctrl+8, set in the menu of the style	same	test	-	GNOME form: Ctrl and a digit in place of F1 to F8
+PS-0859	Keys: Review	Delete the selection or the character before	Delete	In	TXT-03	Backspace	same	test	-	-
+PS-0860	Keys: Review	Delete the selection or the character after	Fn-Delete or Forward Delete	In	TXT-03	Delete	same	test	-	-
+PS-0861	Keys: Review	Find	Cmd-F	In	TXT-12	Ctrl+F	same	test	-	-
+PS-0862	Keys: Review	Find next	Cmd-G	In	TXT-12	Ctrl+G	same	test	-	-
+PS-0863	Keys: Review	Find previous	Shift-Cmd-G	In	TXT-12	Ctrl+Shift+G	same	test	-	-
+PS-0864	Keys: Review	Use the selection for Find	Cmd-E	In	TXT-12	Ctrl+E	same	test	-	-
+PS-0865	Keys: Review	Replace (in the Find window)	Return	In	TXT-12	Ctrl+H opens Replace	unchecked	none	B-133	Return in the replace field was not probed
+PS-0866	Keys: Review	Scroll to the selection	Cmd-J	In	TXT-12	Ctrl+J	same	test	-	-
+PS-0867	Keys: Review	Close the Find window	Esc	In	TXT-12	Esc	same	screen	-	Seen on the screen
+PS-0868	Keys: Review	Look up the word at the cursor	Ctrl-Cmd-D	Out	-	-	out	rule	-	Dictionary lookup is out of scope (W156)
+PS-0869	Keys: Review	List to complete the word	Option-Esc	NA	-	-	n/a	rule	-	Completion of macOS (D-005)
+PS-0870	Keys: Review	Check spelling and grammar	Cmd-;	In	TXT-10	Ctrl+;	same	test	-	-
+PS-0871	Keys: Review	Spelling and Grammar window	Shift-Cmd-:	In	TXT-10	Ctrl+:	same	test	-	Opens in the sidebar (GNM-12)
+PS-0872	Keys: Review	Highlight the text	Shift-Cmd-H	In	PXV-19	Ctrl+Shift+H	same	test	-	-
+PS-0873	Keys: Review	New comment on the selection	Shift-Cmd-K	In	REV-08	Ctrl+Shift+K	same	test	-	-
+PS-0874	Keys: Review	Save the comment	Cmd-Return	In	REV-08	Ctrl+Return	same	code	-	Code: comments_page.rs, Return with Control saves and Esc cancels
+PS-0875	Keys: Review	Next comment	Option-Cmd-K	In	REV-08	Ctrl+Alt+K	same	test	-	-
+PS-0876	Keys: Review	Previous comment	Option-Shift-Cmd-K	In	REV-08	Ctrl+Shift+Alt+K	same	test	-	-
+PS-0877	Keys: Review	Accept the change	Option-Cmd-A	In	REV-06	Edit > Accept Change; review bar	differs	code	B-129	No key: the list of accelerators in the code has none
+PS-0878	Keys: Review	Reject the change	Option-Cmd-R	In	REV-06	Edit > Reject Change; review bar	differs	code	B-129	No key
+PS-0879	Keys: Review	Show or hide the word count	Shift-Cmd-W	In	DOC-20	Preferences > Window > Show Word and Page Count	moved	screen	-	Seen on the screen: Ctrl+Shift+W closes the window in Desk; the count is turned on and off in Preferences
+PS-0880	Keys: Review	Enter or leave Edit Page Templates	Shift-Cmd-E	In	PXV-20	View > Edit Page Templates	differs	code	B-127	No key: the list of accelerators in the code has none
+PS-0881	Keys: Objects	Select all the objects	Cmd-A	In	OBJ-21	Ctrl+A	same	code	-	Code: select_all calls select_all_objects while an object is selected (editing.rs)
+PS-0882	Keys: Objects	Deselect all the objects	Shift-Cmd-A	In	VMI-01	Ctrl+Shift+A; Esc	same	presence	B-133	-
+PS-0883	Keys: Objects	Select by lasso (page layout); from the centre with Option	drag from an empty area	In	OBJ-21	drag from an empty place	differs	code	B-124	Code: start_marquee (editing/copies.rs) selects by a drag, in both kinds of document; nothing starts it from the centre with Alt
+PS-0884	Keys: Objects	Zoom with the scroll	Option-Cmd-scroll	In	INT-07	Ctrl+scroll	same	code	-	Code: view.rs, Control and the scroll wheel zoom (GNOME form, D-022)
+PS-0885	Keys: Objects	Add or remove objects of the selection by lasso	Cmd-drag	In	OBJ-21	Shift or Ctrl and drag	same	code	-	Code: the marquee keeps the objects selected before it with Shift or Ctrl (editing/objects.rs)
+PS-0886	Keys: Objects	Select the next or the previous object of the page	Tab, Shift-Tab	In	OBJ-21	-	absent	code	B-124	The key handler of a selected object (editing/objects.rs, object_key) has no Tab
+PS-0887	Keys: Objects	Select or deselect more objects	Cmd-click or Shift-click	In	OBJ-21	Shift+click or Ctrl+click	same	test	-	Read in the code; ui test of OBJ-21
+PS-0888	Keys: Objects	Move the selected objects	drag	In	OBJ-23	drag	same	test	-	-
+PS-0889	Keys: Objects	Move one point	arrow key	In	OBJ-23	arrow key	same	test	-	Read in the code (object_key)
+PS-0890	Keys: Objects	Move ten points	Shift-arrow key	In	OBJ-23	Shift+arrow key	same	test	-	Read in the code (object_key)
+PS-0891	Keys: Objects	Copy the style of the object	Option-Cmd-C	In	STY-08	Copy Style, of text only; Copy Style buttons of the Table and Chart tabs	differs	code	B-126	Code: copy_style takes the style of the text (editing.rs); a shape, an image or a text box has no copy of its style (z2-stylecmds shows the menu of the Style tab)
+PS-0892	Keys: Objects	Paste the style of the object	Option-Cmd-V	In	STY-08	Paste Style, of text only; Paste Style buttons of the Table and Chart tabs	differs	code	B-126	Code: see Copy the style of the object
+PS-0893	Keys: Objects	Apply a shape style without its text style	Option-click the style	In	STY-02	-	unchecked	none	B-133	Not probed
+PS-0894	Keys: Objects	Send to back	Shift-Cmd-B	In	OBJ-24	Ctrl+Shift+[	same	test	-	GNOME key (D-022)
+PS-0895	Keys: Objects	Send backward	Option-Shift-Cmd-B	In	OBJ-24	Ctrl+[	same	test	-	GNOME key (D-022)
+PS-0896	Keys: Objects	Bring to front	Shift-Cmd-F	In	OBJ-24	Ctrl+Shift+]	same	test	-	GNOME key (D-022)
+PS-0897	Keys: Objects	Bring forward	Option-Shift-Cmd-F	In	OBJ-24	Ctrl+]	same	test	-	GNOME key (D-022)
+PS-0898	Keys: Objects	Group	Option-Cmd-G	In	OBJ-30	Ctrl+Alt+G	same	test	-	-
+PS-0899	Keys: Objects	Ungroup	Option-Shift-Cmd-G	In	OBJ-30	Ctrl+Shift+Alt+G	same	test	-	-
+PS-0900	Keys: Objects	Select an object inside the group	double click	In	OBJ-30	-	absent	code	B-124	Code: a double click on a group does nothing (editing/objects.rs, press); the group must be ungrouped
+PS-0901	Keys: Objects	Next object of the group	Tab	In	OBJ-30	-	absent	code	B-124	No Tab in the key handler of objects
+PS-0902	Keys: Objects	Previous object of the group	Shift-Tab	In	OBJ-30	-	absent	code	B-124	No Tab in the key handler of objects
+PS-0903	Keys: Objects	Leave the object and select the group	Cmd-Return	In	OBJ-30	-	absent	code	B-124	Code: no object is selected inside a group
+PS-0904	Keys: Objects	Lock	Cmd-L	In	OBJ-32	Ctrl+L	same	test	-	-
+PS-0905	Keys: Objects	Unlock	Option-Cmd-L	In	OBJ-32	Ctrl+Shift+Alt+L	same	test	-	Another key
+PS-0906	Keys: Objects	Duplicate the object	Option-arrow key or Option-drag	In	OBJ-22	Alt+arrow key or Alt+drag; Ctrl+D	same	test	-	Read in the code (object_key, drag_objects)
+PS-0907	Keys: Objects	Constrain the movement to horizontal, vertical or 45 degrees	Shift-drag	In	OBJ-23	Shift+drag	same	test	-	Read in the code (drag_objects)
+PS-0908	Keys: Objects	Resize	drag a handle	In	OBJ-33	drag a handle	same	test	-	-
+PS-0909	Keys: Objects	Turn the alignment guides off while moving or resizing	Cmd-drag	In	OBJ-27	Ctrl+drag	same	test	-	Read in the code (drag_objects)
+PS-0910	Keys: Objects	Resize from the centre	Option-drag a handle	In	OBJ-33	Alt+drag a handle	same	test	-	Read in the code (resize) and its unit test
+PS-0911	Keys: Objects	Keep the proportions while resizing	Shift-drag a handle	In	OBJ-33	Shift+drag a handle	same	test	-	Read in the code (resize) and its unit test
+PS-0912	Keys: Objects	Keep the proportions from the centre	Option-Shift-drag a handle	In	OBJ-33	Alt+Shift+drag a handle	same	test	-	Read in the code (resize) and its unit test
+PS-0913	Keys: Objects	Rotate	Cmd-drag a handle	In	OBJ-34	Ctrl+drag a handle	same	test	-	Read in the code (rotate)
+PS-0914	Keys: Objects	Rotate by steps of 45 degrees	Shift while rotating	In	OBJ-34	Shift while rotating	same	test	-	Read in the code (rotate)
+PS-0915	Keys: Objects	Rotate around the opposite handle	Option-Cmd-drag a handle	In	OBJ-34	-	absent	code	B-124	Desk rotates around the centre only
+PS-0916	Keys: Objects	Rotate by steps of 45 degrees around the opposite handle	Option-Shift-Cmd-drag a handle	In	OBJ-34	-	absent	code	B-124	Desk rotates around the centre only
+PS-0917	Keys: Objects	Mask or unmask the image	Shift-Cmd-M	In	OBJ-04	Ctrl+Shift+M	same	test	-	-
+PS-0918	Keys: Objects	Hide the mask controls	Return, Enter or double click	In	OBJ-04	Image tab > Mask switch	differs	code	B-124	Code: there are no mask controls on the page
+PS-0919	Keys: Objects	Show the mask controls	double click the masked image	In	OBJ-04	Image tab > Mask switch	differs	code	B-124	Code: a double click on an image does nothing; the mask is set in the pane or by Mask with Shape
+PS-0920	Keys: Objects	Open the context menu	Ctrl-click	In	INT-21	right click, Menu key or Shift+F10	same	test	-	-
+PS-0921	Keys: Objects	Leave the text and select the object	Cmd-Return	In	OBJ-12	Esc	differs	code	B-124	Code: no key with Ctrl; Esc leaves the text of a box and selects it
+PS-0922	Keys: Objects	Choose an object to insert	Shift-Cmd-V	In	OBJ-02	Ctrl+Alt+P	same	test	-	GNOME key (D-022)
+PS-0923	Keys: Objects	Define the text as a placeholder	Ctrl-Option-Cmd-T	In	INT-04	Arrange tab > Placeholder	differs	code	B-128	No key; the command is a menu of the Arrange tab
+PS-0924	Keys: Objects	Define the image or the movie as a media placeholder	Ctrl-Option-Cmd-I	In	OBJ-03	Arrange tab > Placeholder > Media	differs	code	B-124	No key
+PS-0925	Keys: Editable shapes	Make the shape editable	double click the border of the shape	In	OBJ-10	Arrange > Make Editable	differs	code	B-124	The double click was not probed; the command is in the Arrange menu
+PS-0926	Keys: Editable shapes	Draw with the Pen	Option-Shift-Cmd-P	In	OBJ-09	Insert > Shape > Pen	differs	code	B-124	No key
+PS-0927	Keys: Editable shapes	Move a point	drag the point	In	OBJ-10	drag the point	same	test	-	Read in the code (editing/points.rs)
+PS-0928	Keys: Editable shapes	Delete a point	click the point and Delete	In	OBJ-10	click the point and Delete	same	test	-	Read in the code
+PS-0929	Keys: Editable shapes	Add a corner point	Cmd-drag the midpoint of a segment	In	OBJ-10	Alt+click the outline	differs	code	B-124	Desk adds one kind of point, with Alt and a click
+PS-0930	Keys: Editable shapes	Add a smooth point	drag the midpoint of a segment	In	OBJ-10	Alt+click the outline	differs	code	B-124	See corner point; a double click turns the corner into a curve
+PS-0931	Keys: Editable shapes	Add a Bézier point	Option-drag the midpoint of a segment	In	OBJ-10	-	absent	code	B-124	No Bézier point as a kind of its own (Make Bézier Point is absent from the menus too)
+PS-0932	Keys: Editable shapes	Change a curve point into a corner point	double click the point	In	OBJ-10	double click the point	same	test	-	Read in the code
+PS-0933	Keys: Editable shapes	Reshape the curve of a smooth point	drag the segment beside it	In	OBJ-10	-	unchecked	none	B-133	Not probed
+PS-0934	Keys: Editable shapes	Reshape the curve of a Bézier point	drag the control handle of the point	In	OBJ-10	drag the handle; Ctrl moves one handle alone	same	test	-	Read in the code
+PS-0935	Keys: Tables	Add a row above	Option-Up	In	TAB-10	-	absent	code	B-122	The action table-add-row-above exists, with no key, menu or button in Writer
+PS-0936	Keys: Tables	Add a row below	Option-Down	In	TAB-10	-	absent	code	B-122	See Add a row above
+PS-0937	Keys: Tables	Add a column to the right	Option-Right	In	TAB-10	-	absent	code	B-122	See Add a row above
+PS-0938	Keys: Tables	Add a column to the left	Option-Left	In	TAB-10	-	absent	code	B-122	See Add a row above
+PS-0939	Keys: Tables	Add a row at the end of the table	Option-Return	In	TAB-10	Tab in the last cell; Rows field of the Table tab	differs	code	B-122	Another key, by an option of the table
+PS-0940	Keys: Tables	Select a whole row or column	click the letter of the column or the number of the row	In	TAB-07	-	absent	screen	B-122	Seen on the screen: Desk has no bar of letters or numbers
+PS-0941	Keys: Tables	Select the rows of the selection	Option-Cmd-Return	In	TAB-07	-	absent	code	B-122	The key handler of cells takes no key with Ctrl or Alt (editing/tables.rs, table_key)
+PS-0942	Keys: Tables	Select the columns of the selection	Ctrl-Cmd-Return	In	TAB-07	-	absent	code	B-122	See the rows of the selection
+PS-0943	Keys: Tables	Select more rows	Shift-Up or Shift-Down	In	TAB-07	Shift+Up or Shift+Down	same	test	-	Read in the code (table_key)
+PS-0944	Keys: Tables	Select more columns	Shift-Right or Shift-Left	In	TAB-07	Shift+Right or Shift+Left	same	test	-	Read in the code (table_key)
+PS-0945	Keys: Tables	Select more cells	Shift-click	In	TAB-07	Shift+click	same	code	-	Code: press_table selects the cells up to the one pressed with Shift (editing/tables.rs)
+PS-0946	Keys: Tables	Select only the body cells of the row or column	double click the letter or the number	In	TAB-07	-	absent	screen	B-122	Seen on the screen: Desk has no bar of letters or numbers
+PS-0947	Keys: Tables	Go to the start of the next row	Tab in the last column	In	TAB-08	Tab	same	test	-	Read in the code (table_key)
+PS-0948	Keys: Tables	Cancel the reordering of rows or columns	Esc during the drag	In	TAB-03	-	unchecked	none	B-133	Not probed
+PS-0949	Keys: Tables	Select the table from a cell	Cmd-Return	In	TAB-07	Esc	differs	code	B-122	Another key
+PS-0950	Keys: Tables	Select all the content of the table	Cmd-A with a cell selected	In	TAB-07	-	unchecked	none	B-133	Not probed
+PS-0951	Keys: Tables	Delete the table or the content of the cells	Delete	In	TAB-16	Delete or Backspace	same	presence	B-133	Read in the code (table_key, object_key)
+PS-0952	Keys: Tables	Swap the content of cells	drag the cell to another	In	TAB-26	-	unchecked	none	B-133	Not probed
+PS-0953	Keys: Tables	Copy the content to another cell	Option-drag the cell	In	TAB-26	-	unchecked	none	B-133	Not probed
+PS-0954	Keys: Tables	Copy the style of the cell	Option-Cmd-C	In	STY-08	-	absent	code	B-126	Code: no key and no command for the style of a cell alone
+PS-0955	Keys: Tables	Paste the style of the cell	Option-Cmd-V	In	STY-08	-	absent	code	B-126	Code: no key and no command for the style of a cell alone
+PS-0956	Keys: Tables	Paste and match the style of the destination cell	Option-Shift-Cmd-V	In	TAB-26	-	unchecked	none	B-133	Not probed
+PS-0957	Keys: Tables	Extend the selection to a cell	Shift-click the cell	In	TAB-07	Shift+click	same	code	-	Code: press_table (editing/tables.rs)
+PS-0958	Keys: Tables	Select a cell	click (table selected) or double click (table not selected)	In	TAB-07	click on the selected table; a double click edits the cell	same	test	-	Read in the code
+PS-0959	Keys: Tables	Add or remove a cell of the selection	Cmd-click	In	TAB-07	-	absent	code	B-122	Code: press_table takes Shift only; a selection of cells is always one rectangle
+PS-0960	Keys: Tables	Start editing the cell	Return or Enter	In	TAB-16	Return or Enter	same	presence	B-133	Read in the code (table_key)
+PS-0961	Keys: Tables	Automatic alignment of the content	Option-Cmd-U	In	TAB-17	-	absent	code	B-122	No command and no key
+PS-0962	Keys: Tables	Stop editing and select the cell	Cmd-Return	In	TAB-16	Tab, arrows or Shift+Return move on; Esc closes the field	differs	code	B-122	Code: the field of the cell has no key with Ctrl (editing/tables.rs)
+PS-0963	Keys: Tables	Stop editing and select the table	Cmd-Return twice	In	TAB-16	Esc, then Esc	differs	code	B-122	Code: Esc closes the field, and Esc with cells selected selects the table
+PS-0964	Keys: Tables	Move the table one point	arrow key	In	TAB-03	arrow key, with the table selected as an object	same	test	-	Read in the code (object_key)
+PS-0965	Keys: Tables	Move the table ten points	Shift-arrow key	In	TAB-03	Shift+arrow key	same	test	-	Read in the code (object_key)
+PS-0966	Keys: Tables	Constrain the movement of the table	Shift-drag	In	TAB-03	Shift+drag	same	test	-	Read in the code (drag_objects)
+PS-0967	Keys: Tables	Resize all the columns in proportion	Shift-drag a handle of the table	In	TAB-03	-	unchecked	none	B-133	Not probed
+PS-0968	Keys: Tables	Select the cell beside	arrow key	In	TAB-08	arrow key	same	test	-	Read in the code (table_key)
+PS-0969	Keys: Tables	Extend the selection by one cell	Shift-arrow key	In	TAB-07	Shift+arrow key	same	test	-	Read in the code (table_key)
+PS-0970	Keys: Tables	Next cell	Tab	In	TAB-08	Tab	same	test	-	Read in the code (table_key)
+PS-0971	Keys: Tables	Previous cell	Shift-Tab	In	TAB-08	Shift+Tab	same	test	-	Read in the code (table_key)
+PS-0972	Keys: Tables	Insert a tab while editing text or a formula	Option-Tab	In	TAB-16	-	absent	code	B-122	Code: Tab in the field of a cell always goes to the next cell
+PS-0973	Keys: Tables	Line break inside the cell	Shift-Return	In	TAB-16	-	absent	code	B-122	Code: a cell is edited in a field of one line, and Shift+Return goes to the cell above
+PS-0974	Keys: Tables	Paragraph break inside the cell	Return	In	TAB-08	-	differs	code	B-122	Code: a cell is edited in a field of one line; Return ends the editing and goes down
+PS-0975	Keys: Tables	Open the Formula Editor	=	In	TAB-32	-	planned	rule	-	Formulas in the tables of Writer are Partial (W133, T2)
+PS-0976	Keys: Tables	Open the Formula Editor in a cell with a formula or a formatted number	double click	In	TAB-32	-	planned	rule	-	W133, T2
+PS-0977	Keys: Tables	Confirm the formula	Return or Tab	In	TAB-32	-	planned	rule	-	W133, T2
+PS-0978	Keys: Tables	Discard the formula	Esc	In	TAB-32	-	planned	rule	-	W133, T2
+PS-0979	Keys: Tables	First filled cell of the row	Option-Cmd-Left	In	TAB-08	-	absent	code	B-122	table_key takes no key with Ctrl or Alt
+PS-0980	Keys: Tables	Last filled cell of the row	Option-Cmd-Right	In	TAB-08	-	absent	code	B-122	table_key takes no key with Ctrl or Alt
+PS-0981	Keys: Tables	First filled cell of the column	Option-Cmd-Up	In	TAB-08	-	absent	code	B-122	table_key takes no key with Ctrl or Alt
+PS-0982	Keys: Tables	Last filled cell of the column	Option-Cmd-Down	In	TAB-08	-	absent	code	B-122	table_key takes no key with Ctrl or Alt
+PS-0983	Keys: Tables	Delete the selected rows	Option-Cmd-Delete	In	TAB-11	-	absent	code	B-122	The action table-delete-row exists, with no key, menu or button in Writer
+PS-0984	Keys: Tables	Delete the selected columns	Ctrl-Cmd-Delete	In	TAB-11	-	absent	code	B-122	See Delete the selected rows
+PS-0985	Keys: Tables	Select the name of the table	Shift-Tab	In	PXV-15	-	unchecked	none	B-133	Not probed
+PS-0986	Keys: Tables	Select the first cell of the selected table	Return	In	TAB-07	click a cell	differs	code	B-122	Code: object_key has no Return for a selected table; a click on a selected table selects the cell
+PS-0987	Keys: Tables	Extend the selection to the first filled cell of the row	Option-Shift-Cmd-Left	In	TAB-07	-	absent	code	B-122	table_key takes no key with Ctrl or Alt
+PS-0988	Keys: Tables	Extend the selection to the last filled cell of the row	Option-Shift-Cmd-Right	In	TAB-07	-	absent	code	B-122	table_key takes no key with Ctrl or Alt
+PS-0989	Keys: Tables	Extend the selection to the first filled cell of the column	Option-Shift-Cmd-Up	In	TAB-07	-	absent	code	B-122	table_key takes no key with Ctrl or Alt
+PS-0990	Keys: Tables	Extend the selection to the last filled cell of the column	Option-Shift-Cmd-Down	In	TAB-07	-	absent	code	B-122	table_key takes no key with Ctrl or Alt
+PS-0991	Keys: Tables	Merge cells	Ctrl-Cmd-M	In	TAB-23	Table tab > Merge	differs	code	B-122	No key
+PS-0992	Keys: Tables	Unmerge cells	Ctrl-Shift-Cmd-M	In	TAB-24	-	absent	code	B-122	The action table-unmerge-cells exists, with no key, menu or button in Writer
+PS-0993	Keys: Tables	Put or take the top border	Ctrl-Option-Cmd-Up	In	TAB-25	Cell tab > Borders	differs	code	B-122	No key
+PS-0994	Keys: Tables	Put or take the bottom border	Ctrl-Option-Cmd-Down	In	TAB-25	Cell tab > Borders	differs	code	B-122	No key
+PS-0995	Keys: Tables	Put or take the right border	Ctrl-Option-Cmd-Right	In	TAB-25	Cell tab > Borders	differs	code	B-122	No key
+PS-0996	Keys: Tables	Put or take the left border	Ctrl-Option-Cmd-Left	In	TAB-25	Cell tab > Borders	differs	code	B-122	No key
+PS-0997	Keys: Tables	Turn autofill on	Cmd-backslash	In	TAB-19	Table tab > Fill	differs	code	B-122	No key
+PS-0998	Keys: Tables	Fill from the column before	Ctrl-Cmd-backslash	In	TAB-19	Table tab > Fill	differs	code	B-122	No key
+PS-0999	Keys: Tables	Fill from the row above	Option-Cmd-backslash	In	TAB-19	Table tab > Fill	differs	code	B-122	No key
+PS-1000	Keys: Chart data	Insert an equation	Option-Cmd-E	In	PXV-22	Ctrl+Alt+E	same	presence	B-133	-
+PS-1001	Keys: Chart data	Show or hide the chart data editor	Shift-Cmd-D	In	GRF-03	Chart tab > Chart Data	differs	code	B-123	No key: Ctrl+Shift+D duplicates the document in Desk
+PS-1002	Keys: Chart data	Confirm the cell and go down	Return	In	GRF-05	Tab goes to the next field	differs	code	B-123	Code: the editor is a grid of entry fields (chart_data.rs) with no keys of its own; Return does not go down
+PS-1003	Keys: Chart data	Confirm the cell and go up	Shift-Return	In	GRF-05	-	differs	code	B-123	Code: see Confirm the cell and go down
+PS-1004	Keys: Chart data	Confirm the cell and go right	Tab	In	GRF-05	Tab	same	code	-	Code: a grid of entry fields; Tab goes to the next one (GTK)
+PS-1005	Keys: Chart data	Confirm the cell and go left	Shift-Tab	In	GRF-05	Shift+Tab	same	code	-	Code: a grid of entry fields; Shift+Tab goes to the one before (GTK)
+PS-1006	Keys: Chart data	Move one character inside the cell	Left or Right	In	GRF-05	Left or Right	same	code	-	Code: a GTK entry field
+PS-1007	Keys: Chart data	Go to the start or the end of the text of the cell	Up or Down	In	GRF-05	Home or End	differs	code	B-123	GNOME keys of a text field (D-022)
+PS-1008	Keys: Chart data	Move the legend one point	arrow key with the legend selected	In	GRF-07	-	absent	code	B-123	Code: the legend is not selected apart from the chart; its place is set by the Legend position of the Chart tab
+PS-1009	Keys: Chart data	Move the legend ten points	Shift-arrow key with the legend selected	In	GRF-07	-	absent	code	B-123	Code: see Move the legend one point
+PS-1010	Keys: Formulas	Go to a cell and select it	Option-arrow key	In	TAB-32	-	planned	rule	-	Formula editor of Writer tables: W133, T2
+PS-1011	Keys: Formulas	Grow or shrink the selected reference	Option-Shift-arrow key	In	TAB-32	-	planned	rule	-	W133, T2
+PS-1012	Keys: Formulas	Go to the first or last cell of the row or column	Option-Cmd-arrow key	In	TAB-32	-	planned	rule	-	W133, T2
+PS-1013	Keys: Formulas	Turn the selected reference into text	Option-Return	In	TAB-32	-	planned	rule	-	W133, T2
+PS-1014	Keys: Formulas	Switch absolute and relative reference	Cmd-K or Shift-Cmd-K	In	TAB-32	-	planned	rule	-	W133, T2
+PS-1015	Keys: Formulas	Switch absolute and relative of the first and last cell of a range	Option-Cmd-K or Option-Shift-Cmd-K	In	TAB-32	-	planned	rule	-	W133, T2
+PS-1016	Context: all	A context menu of its own for each kind of object	-	In	INT-21 GNM-10	One context menu for every selection: Never Hyphenate; Undo, Redo; Cut, Copy, Paste, Duplicate, Paste and Match Style, Select All, Deselect All; Highlight, Remove Highlights and Comments; Bold, Italic, Underline; Copy Paragraph Style, Copy Character Style, Paste Style; Writing Tools, Transformations, Substitutions, Spelling and Grammar, Arrange; Delete Page…	differs	screen	B-128	Seen on the screen with text, a table cell, a shape, an image and a chart: the same menu each time. Its last item is cut off at the foot of the menu, even on a screen 1400 pixels high
+PS-1017	Context: all	Continuity Camera block (Take Photo, Scan Documents, Add Sketch)	-	NA	-	-	n/a	rule	-	iPhone and iPad (D-005)
+PS-1018	Context: all	Add to Playground…	-	Out	-	-	out	rule	-	AI (D-004)
+PS-1019	Context: chart	Show Chart Data Editor	-	In	GRF-03 GRF-05	Chart tab > Chart Data > Edit Data	moved	test	-	Not in the context menu
+PS-1020	Context: chart	Bring to Front, Send to Back	-	In	OBJ-24	Context menu > Arrange	moved	test	-	One level down, in the Arrange submenu
+PS-1021	Context: chart	Align Objects, Distribute Objects (submenus)	-	In	OBJ-26	Context menu > Arrange	moved	test	-	-
+PS-1022	Context: chart	Cut, Copy, Paste, Duplicate	-	In	OBJ-22	Cut, Copy, Paste, Duplicate	same	test	-	-
+PS-1023	Context: chart	Copy as PDF	-	In	OBJ-22	-	absent	screen	B-124	-
+PS-1024	Context: chart	Show Title, Hide Legend, Show Border	-	In	GRF-07	Chart tab: Title, Legend	moved	test	-	Show Border is absent
+PS-1025	Context: text box	Bring to Front, Send to Back, Align Objects, Distribute Objects	-	In	OBJ-24 OBJ-26	Context menu > Arrange	moved	test	-	-
+PS-1026	Context: text box	Cut, Copy, Paste, Duplicate	-	In	OBJ-22	Cut, Copy, Paste, Duplicate	same	test	-	-
+PS-1027	Context: text box	Add Link (submenu)	-	In	EST-25	Arrange tab > Link	moved	test	-	Not in the context menu
+PS-1028	Context: text box	Make Editable	-	In	OBJ-10	Context menu > Arrange > Make Editable	moved	test	-	-
+PS-1029	Context: text box	Break Apart	-	In	PXV-27	Context menu > Arrange > Break Apart	moved	presence	B-133	-
+PS-1030	Context: text box	Save to My Shapes	-	In	OBJ-08	Context menu > Arrange > Save to My Shapes…	moved	test	-	-
+PS-1031	Context: shape	The same items as the text box	-	In	OBJ-08	As the text box	moved	test	-	-
+PS-1032	Context: shape point	Make Sharp Point, Make Smooth Point	-	In	OBJ-10	Arrange > Sharpen Path, Smooth Path, for all the points; a double click on a point	differs	screen	B-124	No menu on a point
+PS-1033	Context: shape point	Make Bézier Point	-	In	OBJ-10	-	absent	screen	B-124	-
+PS-1034	Context: shape point	Delete	-	In	OBJ-10	Delete key	moved	test	-	-
+PS-1035	Context: shape point	Join, Split Path, Close Path	-	In	OBJ-10	-	absent	screen	B-124	No such commands in Desk
+PS-1036	Context: shape point	Notice at the foot of the window that explains the editing of points, with a close button	-	In	OBJ-10	-	unchecked	none	B-133	Not probed
+PS-1037	Context: line	The same items as the shape	-	In	OBJ-08	As the shape	moved	test	-	-
+PS-1038	Context: table cell	Repeat Header Rows on Each Page	-	In	TAB-12	Table tab > Repeat Header Rows on Each Page	moved	test	-	-
+PS-1039	Context: table cell	Add Row Above, Add Row Below	-	In	TAB-10	-	absent	screen	B-122	The actions exist; no menu, button or key reaches them in Writer (W128 is marked Done)
+PS-1040	Context: table cell	Add Column Before, Add Column After	-	In	TAB-10	-	absent	screen	B-122	See Add Row Above
+PS-1041	Context: table cell	Delete Row, Delete Column	-	In	TAB-11	-	absent	screen	B-122	See Add Row Above; the Rows and Columns fields of the Table tab only change the count at the end
+PS-1042	Context: table cell	Merge Cells	-	In	TAB-23	Table tab > Merge	moved	test	-	-
+PS-1043	Context: table cell	Unmerge Cells	-	In	TAB-24	-	absent	screen	B-122	The action exists; nothing reaches it (W131 is marked Done)
+PS-1044	Context: table cell	Cut, Copy, Paste, Paste and Match Style	-	In	TAB-26	Cut, Copy, Paste, Paste and Match Style	same	test	-	-
+PS-1045	Context: table cell	Clear All	-	In	TAB-16	Delete key clears the cells	differs	screen	B-122	No Clear All command; the action table-clear-cells has no control
+PS-1046	Context: table cell	Wrap Text	-	In	TAB-20	Cell tab > Wrap Text in Cell	moved	test	-	-
+PS-1047	Context: column bar	Sort Ascending, Sort Descending	-	In	TAB-15	Table tab > Sort (ascending only)	differs	code	B-122	Code (table_pane.rs): the button sorts ascending; Sort Descending has no control; there is no column bar
+PS-1048	Context: column bar	Add Column Before, Add Column After, Delete Column	-	In	TAB-10 TAB-11	-	absent	screen	B-122	Desk has no column bar
+PS-1049	Context: column bar	Resize the Width to Fit the Content	-	In	TAB-13	-	absent	screen	B-122	-
+PS-1050	Context: column bar	Add Header Column Before, Add Header Column After (on a header column)	-	In	TAB-12	Table tab > Header Columns	differs	screen	B-122	By the count only
+PS-1051	Context: row bar	Add Row Above, Add Row Below, Delete Row	-	In	TAB-10 TAB-11	-	absent	screen	B-122	Desk has no row bar
+PS-1052	Context: row bar	Resize the Height to Fit the Content	-	In	TAB-13	-	absent	screen	B-122	-
+PS-1053	Context: row bar	Show Table Title; Add Header Row Above, Add Header Row Below (on a header row)	-	In	PXV-15 TAB-12	Table tab > Title; Header Rows	differs	screen	B-122	By the switch and the count only
+PS-1054	Context: table	Distribute Rows Evenly, Distribute Columns Evenly	-	In	TAB-13	-	absent	screen	B-122	The actions exist; nothing reaches them
+PS-1055	Context: table	Bring to Front, Send to Back, Align Objects, Distribute Objects, Lock, Unlock	-	In	OBJ-24 OBJ-26 OBJ-32	Context menu > Arrange; Arrange tab	moved	test	-	-
+PS-1056	Context: equation	Edit Equation…	-	In	PXV-22	Double click on the equation	differs	code	B-124	Code: a double click opens the dialog again (editing/objects.rs); the one context menu has no item for it and no command is named Edit Equation
+PS-1057	Context: equation	Cut, Copy, Paste	-	In	PXV-22	Cut, Copy, Paste	same	presence	B-133	-
+PS-1058	Context: body text	Cut, Copy, Paste	-	In	TXT-04	Cut, Copy, Paste	same	test	-	-
+PS-1059	Context: body text	Speech (submenu)	-	NA	-	-	n/a	rule	-	Speech of macOS (D-005); the screen reader of GNOME reads the text
+PS-1060	Context: body text	AutoFill (submenu)	-	NA	-	-	n/a	rule	-	Contacts and passwords of macOS (D-005)
+PS-1061	Context: body text	Look Up “word”	-	Out	-	-	out	rule	-	Dictionary lookup is out of scope (W156)
+PS-1062	Context: body text	Translate “word”	-	Out	-	-	out	rule	-	Online service of Apple (D-004)
+PS-1063	Context: body text	Add Link (submenu), with a word selected	-	In	EST-25	More tab > Link; Insert > Hyperlink	moved	test	-	Not in the context menu
+PS-1064	Context: body text	Show Writing Tools, Proofread, Rewrite	-	Out	-	-	out	rule	-	AI (D-004); the Writing Tools submenu of Desk holds the tools of Pages '09
+PS-1065	Context: body text	Services (submenu)	-	NA	-	-	n/a	rule	-	macOS (D-005)
+PS-1066	Context: body text	Change Back to “typed text”, on a word that auto-correction changed	-	In	TXT-07	-	absent	code	B-125	Code: no command undoes one correction of typing from the context menu; Undo does it right after
+PS-1067	Context: body text	Spelling suggestions on a misspelled word	-	In	TXT-10	Context menu > Spelling and Grammar	unchecked	none	B-133	Not read on the Mac and not probed
+PS-1068	Context: other	Menus of a link, highlighted text, a comment, a tracked change, the header and footer, a footnote, a list item, the table of contents, an image, a movie, audio, a group	-	In	INT-21	The one context menu of Desk	unchecked	none	B-133	Not read on the Mac yet
+PS-1069	Handles: shape	Eight square white handles on the selection outline	-	In	OBJ-33	Eight square handles	same	screen	-	Seen on the screen
+PS-1070	Handles: shape	Blue pin in the text that marks the anchor of the object	-	In	OBJ-01	-	absent	code	B-124	Code: nothing draws the anchor of an object in the text (editing/objects.rs, view.rs)
+PS-1071	Handles: shape	Green dot of a parametric shape (rounded rectangle, star, arrow, bubble, polygon)	-	In	OBJ-11	Green dots (PR 417 and PR 419); Star Points and Inner Radius in the Style tab	same	test	-	ui test of OBJ-11; not read on the Mac
+PS-1072	Handles: line	Two square handles, one at each end; no outline	-	In	OBJ-33	-	unchecked	none	B-133	Not probed
+PS-1073	Handles: chart	Eight handles and the Edit Chart Data button below	-	In	GRF-09	Eight handles; no button below	differs	screen	B-123	See Chart: on the page
+PS-1074	Handles: equation	Gray background with an outline and no handles	-	In	PXV-22	Eight handles, as any object	differs	screen	B-124	Seen on screen (z5-eq-pane-1-equation.png): the equation inserted at the cursor is drawn over the letters beside it and takes handles
+PS-1075	Handles: drawing	Drawing made on iPhone or iPad (Insert from iPhone > Add Sketch)	-	NA	PXV-26	Insert > Shape > Drawing, with the pointer or a stylus	same	presence	-	Pages on the Mac cannot make a drawing; Desk makes one with the pointer (W117, D-005). Not surveyed on the Mac
+PS-1076	Guide: documents	Converting to page layout warns that the body text and the inline objects are deleted	-	In	PXV-32 W017	Main Menu > Convert to Page Layout…; Document tab > Document Body	unchecked	none	B-133	The dialog of Desk was not read: the step of the probe failed
+PS-1077	Guide: mail merge	A merge field copied and pasted keeps its settings, also in another document	-	In	PXV-38 W105	-	unchecked	none	B-133	Not probed
+PS-1078	Guide: text	Vertical text in a text box or a shape: Turn On Vertical Text in its context menu	-	In	PXV-41 W071	-	absent	code	B-125	Code: Vertical Text is a switch of the document alone (layout_pane.rs); no command sets it for one box
+PS-1079	Guide: text	Numbered lists with the number and letter sequences of Chinese, Japanese and Korean	-	In	PXV-45 W071	-	unchecked	none	B-133	No such sequence was found in the code; the menu of number formats was not read on screen
+PS-1080	Guide: text	Standard font sizes of China mainland in the font size menu	-	In	PXV-46 W071	-	unchecked	none	B-133	Not probed with that region
+PS-1081	Guide: tables	With Option held, the pointer over a cell highlights its row and column	-	In	PXV-49 W128	-	unchecked	none	B-133	Not probed
+PS-1082	Guide: charts	Large Data Set notice in the Chart tab	-	In	PXV-50 W142	-	absent	code	B-123	Code: no such text in the chart pane
+PS-1083	Guide: charts	Summary Labels of stacked charts, with a number format	-	In	PXV-51 W143	-	absent	code	B-123	Code: no such control in the chart pane
+PS-1084	Guide: files	Open an iBooks Author book (.iba)	-	In	PXV-55 W179	-	absent	screen	B-127	No reader of that format
+PS-1085	Guide: window	Toolbar overflow: a button at the end of a narrow toolbar shows the hidden buttons	-	In	PXV-59 W002	-	unchecked	none	B-133	The narrow window was not probed
