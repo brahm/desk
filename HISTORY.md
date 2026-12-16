@@ -15,9 +15,6 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 * Surveyed Numbers 16.0 against Desk Tables and recorded what is missing or different (#437)
 * Added the 26 kinds of chart and the image to the survey of Pages 16.0 (#435)
 * Added the controls that show by option to the survey of Pages 16.0 (#434)
-
-## Changes in nightly (2026-12-16)
-
 * Added the state of the menus by selection to the survey of Pages 16.0 (#433)
 * Brought the records up to date with PR 431 (#432)
 * Moved the nine rows that W6 left open from T1 to W7 (#431)
@@ -32,6 +29,9 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 * Brought the records up to date with PR 420 (#423)
 * New documents without a template start with the basic paragraph styles of Pages (#420)
 * Brought the records up to date with PR 419 (#421)
+
+## Changes in nightly (2026-12-15)
+
 * Green controls change a selected shape, and a drag shows the closed hand (#419)
 * Brought the records up to date with PR 417 (#418)
 * Shapes cast curved shadows of their own outline, and the pointer shows what a press does (#417)
