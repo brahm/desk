@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Added the movie, the sound, the gallery and their menu state to the survey of Pages 16.0 (#440)
 * Brought the records up to date with PR 436 (#439)
 * Added the chart data editor to the survey of Pages 16.0 (#436)
 * Brought the records up to date with PR 437 (#438)
