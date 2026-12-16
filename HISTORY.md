@@ -12,6 +12,8 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Moved the nine rows that W6 left open from T1 to W7 (#431)
+* Brought the records up to date with PR 429 (#430)
 * Opened phase W7 of Desk Writer before T1 for what the survey of Pages 16.0 found (#429)
 * Brought the records up to date with PR 427 (#428)
 * Surveyed Pages 16.0 against Desk Writer and recorded what is missing or different (#427)
