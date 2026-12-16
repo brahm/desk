@@ -37,15 +37,18 @@ have a window and engines that the apps do not use yet.
 ```mermaid
 flowchart LR
     R[R · Replanning] --> B1[B1 · Common base]
-    B1 --> W1 --> W2 --> W3 --> W4 --> W5 --> W6
-    B1 --> T1 --> T2 --> T3 --> T4 --> T5
+    B1 --> W1 --> W2 --> W3 --> W4 --> W5 --> W6 --> W7
+    W7 --> T1 --> T2 --> T3 --> T4 --> T5
     B1 --> S1 --> S2 --> S3 --> S4 --> S5
-    W6 & T5 & S5 --> X1[X1 · Across the apps and 1.0]
+    W7 & T5 & S5 --> X1[X1 · Across the apps and 1.0]
     W2 -. paused for .-> RV[RV · Code review] -. back to .-> W2
 ```
 
 The three app tracks can run side by side after B1. The estimate counts
 them one after the other.
+Since 16 December, Desk Tables starts after W7 (D-049): W7 closes
+what the survey of Pages 16.0 found in Desk Writer before the next app
+begins.
 
 On 24 November the owner paused W2 after pull request 200 for **RV**, a
 review of all the code written so far for bugs and optimizations, before
@@ -70,6 +73,7 @@ W2 resumed the same day.
 | **W4** Writer: objects and charts of 15 | Shape library, combining and drawing shapes, image gallery, captions, 3D objects, audio recording, new chart types, interactive charts | 20 | 4 |
 | **W5** Writer: files | Open `.docx`, current `.pages` (D-011) and LibreOffice ODT in full; export `.docx`, PDF and EPUB from the window; print; password | 19 | 6 |
 | **W6** Writer: finish | Help, right-to-left and vertical text, accessibility pass, translations | 3 | 5 |
+| **W7** Writer: the survey of Pages 16.0 | What the survey of 16 December found absent or different in Desk Writer (B-122 to B-134, D-049): the commands, bars and handles of tables; charts, objects, text, styles and the structure of the document; a context menu for each object; settings; templates of Desk's own; the right click that ends the app; the rows not checked on screen; and smart annotations, iBooks Author books and Move To (W178 to W180) | 3 | 23 |
 | **T1** Tables: sheets and files of its own | ODS read and written; cells connected to the table, formula and chart engines; several tables on a sheet | 33 | 4 |
 | **T2** Tables: cells and formulas | Formats and cell controls, the function browser, the functions of 15.4 that need no network, arrays that spill, the formula list of '09 | 32 | 4 |
 | **T3** Tables: organize | Sort, quick and full filters, categories, pivot tables, search inside formulas | 12 | 3 |
@@ -97,8 +101,10 @@ days of RV, the code review (5 to 10). On 9 December it gained the day
 of K1, the adoption of the project kit, and the 3 of SA, the security
 audit that follows it (D-037). On 15 December it gained the 4 days of
 the MCP server, which entered the scope with the review of iWork 16.0
-(D-046). It is an estimate, not a commitment, and each phase corrects it
-when it ends.
+(D-046). On 16 December it gained the 23 days of W7: 6 for the three
+items that D-048 brought into the scope, and 17 for what the survey of
+Pages 16.0 found absent or different in Desk Writer (D-049). It is an
+estimate, not a commitment, and each phase corrects it when it ends.
 
 ## Out of scope, kept on record
 

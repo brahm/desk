@@ -368,7 +368,7 @@ PXV-29	W4	Interactive charts	An interactive column, bar, scatter or bubble chart
 PXV-30	W4	Rounded corners of charts	Rounded Corners of the Chart tab of column and bar charts, a slider and a field in percent, with Outside Corners Only.	Pages 15.4 (27 November)	Extension	
 PXV-31	W4	Reference lines	Add Reference Line in the Value axis of the Axis tab: Average, Median, Minimum, Maximum or Custom, each a line across the chart with its name and value shown or hidden.	Pages 15.4 (27 November)	Extension	
 PXV-32	W5	Converting the kind of document	File > Convert to Page Layout and Convert to Word Processing, or Document Body in the Document tab, turn one kind into the other; converting to page layout warns that the body text and the inline objects are deleted.	Pages 16.0 (16 December)	Partial: the kind of document must be marked	
-PXV-33	T1	Business cards in Stationery	The Stationery category of the chooser has business cards beside the envelopes, as templates of Desk's own (D-011).	Pages 16.0 (16 December)	Native (.ott)	
+PXV-33	W7	Business cards in Stationery	The Stationery category of the chooser has business cards beside the envelopes, as templates of Desk's own (D-011).	Pages 16.0 (16 December)	Native (.ott)	
 PXV-34	B1	Documents in tabs	Documents open as tabs of one window; a tab dragged out becomes a window, and one dragged onto another window joins it (Merge All Windows in Pages).	Pages 16.0 (16 December)	Application	
 PXV-35	W1	Rename from the window title	A click on the name of the document in the title of the window renames the file; File > Rename… does the same.	Pages 16.0 (16 December)	Application	
 PXV-36	W5	Printing an envelope	A document made from an envelope template prints on the size of the envelope, chosen in the paper sizes of the Document tab, with custom sizes.	Pages 16.0 (16 December)	Native	
@@ -376,24 +376,24 @@ PXV-37	B1	Settings window	Settings (Ctrl+comma on GNOME) with General, Rulers an
 PXV-38	W3	Copying a merge field	A merge field copied and pasted keeps its settings, also in another document.	Pages 16.0 (16 December)	Native: text:database-display	
 PXV-39	W6	Phonetic guide text	Phonetic Guide Text… puts a guide above the selected text, chosen from a list or typed; Remove Phonetic Guide Text takes it away.	Pages 16.0 (16 December)	Native (text:ruby)	
 PXV-40	W6	Vertical text of the document	Vertical Text in the Document tab runs the lines from top to bottom and from right to left; new objects take it, and inline tables become floating.	Pages 16.0 (16 December)	Native (style:writing-mode)	
-PXV-41	T1	Vertical text in a box	Turn On Vertical Text and Turn Off Vertical Text in the context menu of a text box or a shape.	Pages 16.0 (16 December)	Native (style:writing-mode)	
-PXV-42	T1	Horizontal characters in vertical text	Rotate to Horizontal, in Edit > Transformations and in the Text tab, sets two to four characters upright inside vertical text.	Pages 16.0 (16 December)	Native (style:text-combine)	
-PXV-43	T1	Full-width characters	Edit > Transformations > Make Characters Full Width and Make Characters Half Width.	Pages 16.0 (16 December)	Application	
+PXV-41	W7	Vertical text in a box	Turn On Vertical Text and Turn Off Vertical Text in the context menu of a text box or a shape.	Pages 16.0 (16 December)	Native (style:writing-mode)	
+PXV-42	W7	Horizontal characters in vertical text	Rotate to Horizontal, in Edit > Transformations and in the Text tab, sets two to four characters upright inside vertical text.	Pages 16.0 (16 December)	Native (style:text-combine)	
+PXV-43	W7	Full-width characters	Edit > Transformations > Make Characters Full Width and Make Characters Half Width.	Pages 16.0 (16 December)	Application	
 PXV-44	W6	Emphasis marks	Emphasis marks of Chinese and Japanese text in the Style tab: dots below or above, wavy underline, sesame dots.	Pages 16.0 (16 December)	Native (style:text-emphasize)	
-PXV-45	T1	Chinese, Japanese and Korean list numbers	The numbered lists offer the number and letter sequences of those languages.	Pages 16.0 (16 December)	Native (style:num-format)	
-PXV-46	T1	Standard font sizes of China mainland	With the region China mainland, the font size menu lists the standard named sizes.	Pages 16.0 (16 December)	Application	
-PXV-47	T1	Curves default to Bézier	A setting of General makes the points of a new curve Bézier points.	Pages 16.0 (16 December)	Application	
+PXV-45	W7	Chinese, Japanese and Korean list numbers	The numbered lists offer the number and letter sequences of those languages.	Pages 16.0 (16 December)	Native (style:num-format)	
+PXV-46	W7	Standard font sizes of China mainland	With the region China mainland, the font size menu lists the standard named sizes.	Pages 16.0 (16 December)	Application	
+PXV-47	W7	Curves default to Bézier	A setting of General makes the points of a new curve Bézier points.	Pages 16.0 (16 December)	Application	
 PXV-48	W1	Object styles in the Style tab	The thumbnails of the object styles at the top of the Style tab, in pages; + adds one from the selection; a held drag reorders them; the context menu has Apply Shape Style Only, Redefine Style from Selection and Delete Style.	Pages 16.0 (16 December)	Partial: default per object type	
-PXV-49	T1	Showing the row and column of a cell	With Alt held, the pointer over a cell highlights its row and its column.	Pages 16.0 (16 December)	Application	
-PXV-50	T1	Large data set notice	The Chart tab says when the chart draws a sample of a large data set.	Pages 16.0 (16 December)	Application	
-PXV-51	T1	Summary labels	Summary Labels in the Series tab of stacked charts show the total of each stack, with a number format.	Pages 16.0 (16 December)	Extension	
-PXV-52	T1	Border and background of a chart	Border in the Chart Options and Background & Border Style in the Chart tab.	Pages 16.0 (16 December)	Extension	
+PXV-49	W7	Showing the row and column of a cell	With Alt held, the pointer over a cell highlights its row and its column.	Pages 16.0 (16 December)	Application	
+PXV-50	W7	Large data set notice	The Chart tab says when the chart draws a sample of a large data set.	Pages 16.0 (16 December)	Application	
+PXV-51	W7	Summary labels	Summary Labels in the Series tab of stacked charts show the total of each stack, with a number format.	Pages 16.0 (16 December)	Extension	
+PXV-52	W7	Border and background of a chart	Border in the Chart Options and Background & Border Style in the Chart tab.	Pages 16.0 (16 December)	Extension	
 PXV-53	W1	Chart styles in the Chart tab	The thumbnails of the chart styles; + saves one; a drag orders them; the context menu has Create Style, Redefine Style from Selection and Delete Style.	Pages 16.0 (16 December)	Extension	
-PXV-54	T1	Smart annotations	The marks made on an iPad show anchored to the text of the document; View > Hide and Show Smart Annotations; Edit > Remove Smart Annotations; a click on a mark and Delete removes it. On GNOME, the pointer or a stylus draws them (D-005).	Pages 16.0 (16 December)	Extension	
-PXV-55	T1	Opening an iBooks Author book	Pages opens an .iba file as a document and saves what it cannot show to a folder.	Pages 16.0 (16 December)	Application (filter)	
+PXV-54	W7	Smart annotations	The marks made on an iPad show anchored to the text of the document; View > Hide and Show Smart Annotations; Edit > Remove Smart Annotations; a click on a mark and Delete removes it. On GNOME, the pointer or a stylus draws them (D-005).	Pages 16.0 (16 December)	Extension	
+PXV-55	W7	Opening an iBooks Author book	Pages opens an .iba file as a document and saves what it cannot show to a folder.	Pages 16.0 (16 December)	Application (filter)	
 PXV-56	W5	Reduce File Size	File > Reduce File Size scales down large images, removes the trimmed parts of movies and audio and codes movies again by a format and a quality, in this file or in a copy.	Pages 16.0 (16 December)	Application	
 PXV-57	W1	Package or single file	File > Advanced > Change File Type chooses a package or a single file. An ODF document is a single file.	Pages 16.0 (16 December)	Native	
-PXV-58	T1	Move To	File > Move To… moves the file of the document to another folder.	Pages 16.0 (16 December)	Application	
+PXV-58	W7	Move To	File > Move To… moves the file of the document to another folder.	Pages 16.0 (16 December)	Application	
 PXV-59	B1	Toolbar overflow	A narrow window hides the buttons of the toolbar that do not fit and shows them from a button at its end.	Pages 16.0 (16 December)	Application	
-PXV-60	T1	Reverse the order of columns	Format > Text > Reverse Column Order runs the columns of the text from right to left.	Pages 16.0 (16 December)	Native (style:writing-mode)	
+PXV-60	W7	Reverse the order of columns	Format > Text > Reverse Column Order runs the columns of the text from right to left.	Pages 16.0 (16 December)	Native (style:writing-mode)	
 PXV-61	W6	Reverse the direction of a table	Format > Table > Reverse Table Direction runs the columns of the table from right to left.	Pages 16.0 (16 December)	Native (style:writing-mode)	
