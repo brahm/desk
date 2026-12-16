@@ -4350,6 +4350,143 @@ paragraph, and objects on a second page.
 
 ### 2026-12-15
 
+#### The target moves to iWork 16.0, and MCP for external AI agents enters the plan (#425)
+
+_Requested by **Brahm** · [project
+thread](https://claude.ai/code/project/chan_017KF6G5hmnTDJdAwepgTSGL?thread=cmsg_017KF6G5hmnTDJdAwepgTSGL1JfAoJhU7B4WSg9nFu3aF1)_
+
+##### What this changes
+
+The target of Desk is now iWork 16.0, and an MCP server for external AI
+agents enters the plan. Nothing was built: this change writes the
+records.
+
+Apple published Pages, Numbers and Keynote 16.0 while the inventory of
+Pages was being checked against Desk Writer. The Mac of the maker
+already runs 16.0, and the maker chose it as the target. The review that
+a new release asks for was made on the user guides. Every topic of 16.0
+was compared with the same topic of 15.4: 190 topics of Pages, 174 of
+Numbers and 179 of Keynote.
+
+- For everyone, 16.0 brings bug fixes and one feature. Keynote exports
+and opens the Keynote Interchange Format (`.keyx`, beta), a JSON file
+made for agents and automation.
+- For subscribers of Apple Creator Studio, it brings the assistant, MCP
+for external AI agents, premium videos of the Content Hub, and in
+Numbers a table or suggested charts made by the assistant.
+- No topic left the guides, and no feature that was free gained the mark
+of the subscription. The guide of formulas and functions is still the
+15.4 edition, so Numbers has no new function.
+- A few names changed: Send a Copy in the Share menu, Show Usage in the
+menu Intelligence Features, and the colour of the handles of Record
+Audio. The guide of Pages now says the toolbar starts with the Sidebar
+button and the name of the document.
+
+So what was checked against 15.4 stands. The records that name 15.4 as
+the version of a check stay as written. The pages that state the target
+name 16.0: `AGENTS.md`, `docs/goals.md`, `docs/verification.md`,
+`docs/roadmap.md`, `docs/interface/README.md`, the glossary and the
+title of the dashboard.
+
+The maker saw that iWork 16.0 has MCP and asked for it in Desk. Desk
+gets no AI of its own, and its users may still use AI on Desk. The
+server follows iWork 16.0, where it is in Settings > General: off at
+first, an address to copy, each agent approved by the user the first
+time, a list of connections with Disconnect, and the changes of an agent
+undone like those of the user. In Desk it needs no subscription, account
+or online service. Asked for the phase, the maker chose X1, where the
+server is made once for the three apps.
+
+The blocks of `docs/roadmap.md`, `docs/goals.md` and
+`docs/verification.md` that changed were brought to the writing style:
+no bold labels, shorter sentences, the active voice. They say what they
+said before.
+
+##### Inventory rows and decisions
+
+- D-045 (the maker) replaces D-006: the target version is 16.0.
+- D-046 (the maker): external AI agents work in the documents of Desk
+through MCP, in phase X1.
+- D-047 (the maker): Desk Slides neither opens nor writes `.keyx`. Asked
+whether it should open the format, the maker kept it out.
+- W175, T197, S197: External AI agents through MCP, in scope, Missing,
+phase X1. The scope went from 494 to 497 items.
+- W176, T198, S198: the assistant, out of scope (D-004). W177, T199,
+S199: premium videos of the Content Hub, out of scope (D-004).
+- S200: the Keynote Interchange Format, out of scope (D-019, D-047).
+- The roadmap gives X1 three rows and 7 days where it had 3. The
+estimate goes from 82 to 86 working days, and the forecast from 27 to 31
+January 2027.
+- `docs/brain/iwork-16.md` keeps what the review found and how to repeat
+it at the next release.
+
+##### Decisions assumed
+
+None. Two things were settled within the decisions of the maker and are
+open to correction. D-045 holds for the three apps, though the question
+put to the maker named Pages. The rows of the inventory keep `15.4` in
+the column `target`, since 16.0 changed nothing that they describe; only
+the new rows say `16.0`.
+
+##### How it was tested
+
+- `KIT_ONLY=1 scripts/check-all.sh` passes: the backlog, the sources of
+the dashboard, the brain, the links and ids of the pages, the prose of
+the pages this change touches, the evidence and REUSE.
+- `scripts/review.py classify`: no local review needed, since the change
+has no line of code. Security: no trust boundary touched. The MCP server
+will be one when it is built.
+- The comparison of the guides kept the names of the icons and
+screenshots of each topic, so a change of picture shows as well as a
+change of text.
+- Not checked here: the screen of Pages 16.0. A guide tells only what
+Apple wrote down. The survey of the menus, panes and toolbar on the Mac
+is under way in the same thread, and the Mac has Pages 16.0 (7052.0.68).
+
+##### Risk of merging
+
+A two-way door: a revert puts 15.4 back as the target and takes the ten
+rows out. If it is wrong, the dashboard shows a wrong target and a
+forecast four days late. No code changes.
+
+##### Left undone
+
+- B-121, phase T1: `README.md` (two places) and `corpus/README.md` (one)
+still name 15.4 as the target. A change to those blocks must first bring
+them to the writing style, and the README is the page of the maker.
+- The design of the MCP server is for the start of X1: the tools an
+agent gets, the transport, and what the Flatpak sandbox must allow.
+- The rows of the parity matrix for what is new in Pages 16.0 come with
+the survey of Pages, in the next pull request of this thread.
+
+##### Records updated
+
+- [x] Inventory rows and `docs/dashboard/phases.tsv` (no phase changes)
+- [x] `docs/backlog/deferred.tsv` (and `scripts/check-backlog.py`
+passes)
+- [x] The title, one change in plain words
+- [x] This description
+- [x] `docs/decisions.md`
+- [ ] `docs/lessons.md`: no correction of the agent
+
+https://claude.ai/code/session_01NiPLVQSaa3KPsiH5DDAzfC
+
+---
+_Generated by [Claude Code](https://claude.ai/code)_
+
+---------
+
+#### Brought the records up to date with PR 422 (#424)
+
+##### What changed
+
+- HISTORY.md and the timeline of the project log, built from main with
+`scripts/records.py`.
+- The automatic review of PR 422, recorded for the dashboard.
+
+---
+_Generated by [Claude Code](https://claude.ai/code)_
+
 #### Add Page sits in the header bar and the style menus have their + for a new style, as in Pages (#422)
 
 _Requested by **Brahm** · [project
