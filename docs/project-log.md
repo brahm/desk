@@ -6228,7 +6228,9 @@ phase for Desk Writer, to keep tables and charts in T1 and the rest in
 that phase, or to leave all in T1, the maker chose one phase with
 everything. *What changed:* W7 is in the roadmap after W6. B-122 to
 B-134, W178 to W180 and the fifteen rows of the matrix that waited in T1
-belong to it, and Desk Tables starts after it. *Consequences:* W7 is 23
+belong to it, and Desk Tables starts after it. B-121, the pages that
+still name the old target and the old phases, goes with them.
+*Consequences:* W7 is 23
 days by the estimate of the agent, row by row of the backlog: 6 that
 D-048 had added and 17 more. The forecast of the dashboard moved from 1
 to 9 February 2027. The work on tables made in W7 may be done again in
