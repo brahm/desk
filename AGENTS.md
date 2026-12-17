@@ -146,6 +146,15 @@ they had before kit 2.0, so that the decisions citing them stay right.
     The website copy, <https://brahm.github.io/desk/painel/>, is rebuilt
     from `main` by `.github/workflows/pages.yml` (`ci/build-site.sh`).
 
+34. Reuse between the apps. A function that two or three apps have is
+    built once, in the component that
+    [`corpus/shared-functions.tsv`](corpus/shared-functions.tsv) names.
+    What an app changes enters as its profile or as an extension it
+    registers, never as a copy, and no shared code asks which app is
+    running (D-058, [docs/shared-components.md](docs/shared-components.md)).
+    A new row of the inventory is named there in the same change:
+    `corpus/inventory/shared.py --check`.
+
 ### What Desk adds to the kit
 
 - Pages of its own beside those of [docs/README.md](docs/README.md):
@@ -153,13 +162,17 @@ they had before kit 2.0, so that the decisions citing them stay right.
   [docs/odf-extensions.md](docs/odf-extensions.md),
   [docs/interface](docs/interface/README.md),
   [docs/review-rv](docs/review-rv/README.md) (the code review of phase
-  RV), [corpus](corpus/README.md) (the parity matrices the tests cite,
+  RV), [docs/shared-components.md](docs/shared-components.md) (what the
+  three apps share, and where each shared function is built),
+  [corpus](corpus/README.md) (the parity matrices the tests cite,
   and the reference cases), and
   [docs/inventory/desk.md](docs/inventory/desk.md) (the tracks and the
   columns of Desk's inventory).
 - Checks of its own: `scripts/project-checks.sh` (the Rust code and
-  the apps, skipped with `KIT_ONLY=1`, and the test of the review gate's
-  extension for `gh api`, L-001); in CI, `.github/workflows/ci.yml` and
+  the apps, skipped with `KIT_ONLY=1`; the test of the review gate's
+  extension for `gh api`, L-001; the check of the shared functions,
+  D-058; and the check that the forecast follows the roadmap, L-003);
+  in CI, `.github/workflows/ci.yml` and
   `project.yml`. The checkout of `pages.yml` keeps the whole history,
   which the dashboard reads, and `pages.yml` publishes the dashboard, so
   the kit's `dashboard.yml` stays out.

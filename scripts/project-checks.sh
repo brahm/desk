@@ -4,8 +4,8 @@
 
 # The checks of Desk's own code and apps, one step each, in the order of the
 # CI (.github/workflows/ci.yml), then the test of the review gate's
-# extension for `gh api` (docs/lessons.md, L-001). scripts/check-all.sh
-# runs them first; ci/setup-env.sh installs what they need. This file is
+# extension for `gh api` (docs/lessons.md, L-001) and the check of the
+# shared functions (D-058). scripts/check-all.sh runs them first; ci/setup-env.sh installs what they need. This file is
 # the project's: an update of the kit never replaces it.
 #
 # The fuzz targets run for FUZZ_SECONDS each, 30 by default; the CI runs
@@ -58,3 +58,13 @@ fi
 
 step 'Review gate'
 python3 scripts/test-review-gate.py
+
+# Every row in scope of the inventory is named by a function of
+# corpus/shared-functions.tsv, so that what two apps share is built once
+# (D-058), and the counts and the validation of the code are current.
+step 'Shared functions'
+python3 corpus/inventory/shared.py --check
+
+# The forecast of the dashboard counts the days of the roadmap (L-003).
+step 'Forecast follows the roadmap'
+python3 ci/check-forecast.py

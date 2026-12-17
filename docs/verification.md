@@ -61,6 +61,44 @@ What only Keynote '09 has comes from the inventory of 14 November on
 the Lion virtual machine, and the rows that the inventory did not see on
 the screen name the row of the backlog that reads them there.
 
+[`corpus/shared-functions.tsv`](../corpus/shared-functions.tsv) crosses
+the three surveys by function, and
+[`corpus/code-validation.tsv`](../corpus/code-validation.tsv) marks each
+item that has code as reusable, to adjust, to review or to refactor.
+`corpus/inventory/shared.py` writes the counts of the first and the whole
+of the second ([shared-components.md](shared-components.md)).
+
+## What the surveys left unread
+
+Some rows could not be read when the surveys were made. Each one has a
+row of the backlog, and this table says where and how it is read. The
+phase is the one that needs the answer; the reading is made when that
+phase starts.
+
+<!-- prose: ok: a table of readings, one definition per cell -->
+| Row | What is unread | Where and how | Phase |
+| --- | --- | --- | --- |
+| B-134 | The rest of Pages 16.0: the popovers and the toolbar, Reapply Page Template, an object that snaps to a guide, the guides of a page template, the pane of a web video, and the keys with no menu item | The Mac, by controlling its screen, in one session. The items shown only with Option held follow D-062, and the names of the pictograms D-063 | C1 |
+| B-157 | Keynote 16.0: the state of the menus by selection; a slide layout made, duplicated, renamed, deleted and dragged; images dragged to the navigator; the topics of the guide that did not download | The Mac, in the same session as B-134. The guide is read on help.apple.com | C1 |
+| B-158 | Keynote 16.0: the lists of stroke styles and line ends, the Adjust Image and Colors windows, the context menus of a line, an equation, a sound, a drawing and the headers of a table, hyphenation, Record Slideshow and live video | The Mac. The maker allows the microphone and the camera for the two recordings. The pointer over a handle follows D-062 | C2 |
+| B-116 | Whether Pages refuses to delete a style of its Blank template | The Mac | C3 |
+| B-161 | Keynote 16.0: the formula editor and the Functions browser on a slide, the chart data editor, the controls of a pie, a 3D and an interactive chart, a table pasted from Pages or Numbers | The Mac | C4 |
+| B-159 | Keynote 16.0: the directions of each transition and build, the build ins that share a name with a build out, the builds of a chart, an effect set on a slide layout, and 28 names of effects in English | The Mac, with the language of the system set to English for the names | S3 |
+| B-160 | Keynote 16.0: Customize Presenter Display, and two links of the Add Link popover. The slideshow on two displays and the remote control need hardware | The Mac for the first two. The guide of Keynote for the others, by D-062, until the maker connects a second display | S4 |
+| B-162 | Keynote '09: the Import Styles sheet | The Lion virtual machine | S1 |
+| B-163 | Keynote '09: a Smart Build with its editor, and the notice of an effect the graphics card cannot play. Magic Move and the direction lists do not play there, for lack of video memory | The Lion virtual machine. What it cannot play is read in the guide of Keynote '09, by D-062 | S3 |
+| B-133 | 209 rows of the survey of Pages 16.0 whose behaviour was not run in Desk Writer | Desk Writer running, row by row, in the phase of each function: 87 in C1, 35 in C2, 30 in C3, 16 in C4, 14 in C5 and 27 in W7, which closes the row | W7 |
+| B-172 | 37 items of Desk Writer with code that no row of the survey cites | A test that cites the item, or Pages 16.0 on the Mac when the item has a control there | W7 |
+| B-142, B-156 | 22 rows of the window that Numbers and Keynote 16.0 mark the same by presence alone | Desk Tables and Desk Slides running, once they share the window | C1 |
+| B-145 | 9 settings of Desk Tables that wait for text boxes and objects | Desk Tables running | C2 |
+| B-002, B-144 | The text and object features of Desk Slides, and 4 rows of Desk Tables that wait for comments and spelling | The two apps running | C3 |
+| B-143 | 115 rows of Numbers 16.0 marked the same by presence alone, most of them functions | Desk Tables running, each function against the result Numbers gives on the Mac | C4 |
+
+The MCP servers of Pages, Numbers and Keynote 16.0 are not read. They
+need a subscription the Mac of the maker does not have, and the guides
+name no tool. D-061 takes the tools of Desk from its own command
+register, and closed B-148 and B-164.
+
 ## Recording the result
 
 The inventory row says how the check of the item went (`note`) and its
