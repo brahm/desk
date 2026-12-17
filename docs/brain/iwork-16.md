@@ -53,6 +53,22 @@ Updated: 2026-12-17
   its MCP server, and the section of the Settings shows to subscribers
   alone. A Mac with no subscription cannot tell what the server exposes
   (B-148).
+- The screen of Keynote 16.0 (7052.0.68, read on 17 December) showed
+  the same two changes: the library of shapes left the Shape button for
+  the Content Hub, and the export to Keynote '09 says it will be
+  discontinued. The guide of Keynote names no tool of its MCP server
+  either (B-164). Of the 179 topics of its guide, three are new against
+  15.4, and all three are of the subscription.
+- Keynote 16.0 lists 42 transitions, 43 build ins, 42 build outs and 10
+  actions, where Keynote '09 had 27, 28, 27 and 4 in its standard set.
+  Eleven transitions that Keynote '09 called obsolete are in the list
+  again. [`corpus/keynote-survey.tsv`](../../corpus/keynote-survey.tsv)
+  has one row for each effect, with its options, and for each menu
+  item, control and shortcut of Keynote. Keynote was read in Portuguese,
+  and 28 rows mark the English name of an effect as not confirmed.
+- Desk Slides opens no file yet. Its Document pane and its Preferences
+  are those of Desk Writer, and its command search lists commands of a
+  text document (B-152, B-153).
 - Numbers 16.0 has 355 functions. Six of them read prices from an online
   service and are out of scope (T106).
   [`corpus/numbers-survey.tsv`](../../corpus/numbers-survey.tsv) has one

@@ -308,7 +308,9 @@ mod tests {
         let writer = parse(include_str!("../../../corpus/matrix.tsv")).unwrap();
         let slides = parse(include_str!("../../../corpus/slides-matrix.tsv")).unwrap();
         let tables = parse(include_str!("../../../corpus/tables-matrix.tsv")).unwrap();
-        assert_eq!(slides.len(), 181);
+        // The 181 rows of the survey of Keynote '09 and the 67 that the
+        // survey of Keynote 16.0 added (KXVI-01 to KXVI-67).
+        assert_eq!(slides.len(), 248);
         // The 181 rows of the survey of Numbers '09 and the 81 that the
         // survey of Numbers 16.0 added (NXVI-01 to NXVI-81).
         assert_eq!(tables.len(), 262);
@@ -330,6 +332,7 @@ mod tests {
             ("KMES", 21),
             ("KGNM", 15),
             ("KVMI", 5),
+            ("KXVI", 67),
         ] {
             assert_eq!(count(&slides, area), n, "{area}");
         }
@@ -352,18 +355,19 @@ mod tests {
             assert_eq!(count(&tables, area), n, "{area}");
         }
         let all: Vec<&Row> = writer.iter().chain(&slides).chain(&tables).collect();
+        let from_the_16 = |id: &str| id.starts_with("KXVI") || id.starts_with("NXVI");
         let roadmap = include_str!("../../../docs/roadmap.md");
         for row in slides.iter().chain(&tables) {
             match &row.phase {
                 None => {}
                 Some(Phase::Old(n)) => {
                     assert!((1..=9).contains(n), "{}", row.id);
-                    assert!(!row.id.starts_with("NXVI"), "{}", row.id);
+                    assert!(!from_the_16(&row.id), "{}", row.id);
                 }
-                // The rows written from Numbers 16.0 take a phase of the
-                // roadmap, which has to be there.
+                // The rows written from Keynote and Numbers 16.0 take a
+                // phase of the roadmap, which has to be there.
                 Some(Phase::Roadmap(id)) => {
-                    assert!(row.id.starts_with("NXVI"), "{}", row.id);
+                    assert!(from_the_16(&row.id), "{}", row.id);
                     assert!(
                         roadmap.contains(&format!("| **{id}** ")),
                         "{} names the phase {id}",
