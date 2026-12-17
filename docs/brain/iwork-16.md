@@ -51,13 +51,14 @@ Updated: 2026-12-17
   discontinued in a later version.
 - The guide of Numbers names no tool, resource, prompt or transport of
   its MCP server, and the section of the Settings shows to subscribers
-  alone. A Mac with no subscription cannot tell what the server exposes
-  (B-148).
+  alone. A Mac with no subscription cannot tell what the server exposes,
+  so the tools of the server of Desk come from its own command register
+  (D-061).
 - The screen of Keynote 16.0 (7052.0.68, read on 17 December) showed
   the same two changes: the library of shapes left the Shape button for
   the Content Hub, and the export to Keynote '09 says it will be
   discontinued. The guide of Keynote names no tool of its MCP server
-  either (B-164). Of the 179 topics of its guide, three are new against
+  either. Of the 179 topics of its guide, three are new against
   15.4, and all three are of the subscription.
 - Keynote 16.0 lists 42 transitions, 43 build ins, 42 build outs and 10
   actions, where Keynote '09 had 27, 28, 27 and 4 in its standard set.

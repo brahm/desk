@@ -8454,6 +8454,95 @@ layout, the shapes of the Content Hub, the rest of the context menus
 and about 25 dialogs wait for it, inside B-134, which is a row of
 W7: the description of pull request 435 says W6, and that is wrong.
 
+### One component for each function the apps share (17 December)
+
+With the three surveys done, the maker asked for the plan to be redone
+from them: find what the three apps have in common, build each common
+function once, check the code already written against the inventory,
+say how each unread row gets read, and put the shared components before
+the phases that use them. Nothing was built. The result is
+`corpus/shared-functions.tsv`, `corpus/code-validation.tsv`,
+[shared-components.md](shared-components.md) and a new
+[roadmap](roadmap.md).
+
+`corpus/inventory/shared.py` gives each of the 6,431 rows of the surveys
+its function. There are 69 functions. Fifty-nine are in the three apps:
+36 the same in all, 23 with options of an app. Ten belong to one app:
+the structure of a text document, mail merge and change tracking; the
+sheets and the Organize tools; the slides, the animation and the
+slideshow; the guide of Keynote; and what only the '09 versions have.
+
+The code was read at commit `b4aaeba`. The apps share crates and do not
+share the window. Desk Tables has a window of its own, 3,896 lines with
+a second header bar, Inspector, canvas and shortcuts window, and it
+keeps whole copies of the workbook for undo, outside the model. Desk
+Slides runs the window of Desk Writer, and ten places ask which app is
+running. The model has the container of pages alone. The text editor is
+made from the paged view. Of the 336 items that have code, 18 are right
+and reusable as they are, 181 need an adjustment that the surveys
+already listed, 58 need a review and 79 have to be refactored.
+
+**D-058: a shared function is built once.** *Decision:* what two or
+three apps have is built in a shared component; what changes from app to
+app is configuration or an extension the app registers, never a copy.
+*Why:* the maker asked for it on 17 December; Pages, Numbers and Keynote
+share 59 of 69 functions, and the plan of 16 December would have closed
+the gaps of Desk Writer in code that Desk Tables and Desk Slides then
+had to repeat or bend. *What followed:* the register of functions, and
+a check, `corpus/inventory/shared.py --check`, that fails when a row in
+scope of the inventory is named by no function. *Consequences:* a new
+item says which component does it before it is built.
+
+**D-059: an app is a profile (assumed).** *Decision:* eight components
+(Shell, Documents, Commands, Canvas, Text, Table, Chart, Files); an app
+is a profile of data and functions, as the `Opener` of Desk Writer is
+today; a document holds pages, sheets or slides, and the canvas and the
+editors work on a surface. Desk Tables leaves its own window and its
+undo by copies. *Why:* the profile already exists in small in the code,
+so it is the least new machinery; a surface is what lets one canvas
+place a shape on a page, a sheet and a slide. *What followed:* backlog
+rows B-165 to B-171, one for each thing the code has to change.
+*Consequences:* the first component phase rewrites the window before
+any gap is closed in it.
+
+**D-060: six component phases, and T4 dissolved (assumed).**
+*Decision:* C1 to C6 come between SA and W7. The rows of the inventory,
+the matrices, the surveys and the backlog whose function is shared moved
+to them: 216 rows of the inventory, 125 rows of the matrices and 44 rows
+of the backlog. W7 and the phases of Desk Tables and of Desk Slides
+keep what one app alone has.
+T4 had only shared rows and left the roadmap. *Why:* a component must
+exist before the phase that uses it, and after C1 every component is
+checked in the three apps. This amends D-049 and D-050: the gaps of Desk
+Writer are still closed before Desk Tables starts. *Consequences:* the
+estimate is 165 working days left, 206 in all, and parity moves to the
+end of May 2027. The plan of 16 December had 135 days left, but its 20
+days for each of Desk Tables and Desk Slides came from before their
+surveys, which counted 2,493 rows to build. The dashboard showed
+February 2027 because its forecast file still said 86 days while the
+phases added up to 176; that file now follows the roadmap.
+
+**D-061: the MCP tools come from the command register (assumed).**
+*Decision:* the tools of the MCP server of Desk are the commands of the
+register that C1 builds, and the servers of iWork 16.0 are not read.
+*Why:* the guides name no tool, and the Mac of the maker has no
+subscription. *What followed:* B-148 and B-164 closed.
+
+**D-062: what the screen control cannot read (assumed).** *Decision:* a
+row that cannot be read on screen is settled by the accessibility tree,
+then the guide of 16.0, then iWork '09 on the Lion virtual machine. If
+none tells the behaviour, Desk follows GNOME, or does not build the
+item. *Why:* the control of the screen cannot hold Option down with a
+menu open, a capture does not show the pointer, and two displays and a
+remote need hardware. *Consequences:* those rows stay unchecked with
+the decision as their reason, and the maker can read any of them by
+hand.
+
+**D-063: the names of the pictograms are not compared (assumed).**
+*Decision:* the about 1,000 names of the shape library of Pages 16.0
+are not listed one by one. *Why:* D-052 takes the shapes of Desk from
+free sets and from shapes of its own, so only the sixteen categories
+and their subjects are matched.
 ### The survey of Keynote 16.0 against Desk Slides (17 December)
 
 The maker asked for the same check for Desk Slides before phase S1
@@ -8550,6 +8639,7 @@ the column that says so was corrected before the merge.
 | 24 Nov | Development paused after pull request 200 for a review of all the code (RV) | W2 waits; 8 days added to the plan |
 | 14 Dec | Ponytail level full to lite (D-040) | Nothing redone: the level applies to the code written from now on |
 | 15 Dec | iWork 15.4 to iWork 16.0 as the target (D-045), and MCP for external AI agents into the scope (D-046) | Nothing redone: 16.0 removed nothing of 15.4; 4 days added to the plan for the MCP server |
+| 17 Dec | Phases by app to shared components first (D-058, D-060) | Nothing redone yet: the window of Desk Tables (3,896 lines) is to be replaced in C1; 216 rows of the inventory change phase; 30 days added to the plan |
 
 What did not change in seventeen days: Rust, GTK and Libadwaita; ODF with
 extensions as the native format; the shared engine under three apps; the
@@ -8583,6 +8673,12 @@ the project adopted the agent project kit (K1, D-035); a security audit
 of its own (SA) comes before X1. The three
 apps can advance side by side: six phases of Writer, five of Tables, five
 of Slides, and a last phase across the apps before version 1.0.
+
+On 17 December the plan was redone around what the three apps share
+(D-058, D-060). After the security audit come six phases of shared
+components, C1 to C6, and then what each app alone has: one more phase
+of Writer, four of Tables and five of Slides, and the last phase across
+the apps.
 
 Open questions that this log should close when they are answered:
 

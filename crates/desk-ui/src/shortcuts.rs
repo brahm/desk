@@ -208,7 +208,7 @@ const SLIDES: Section = (
 
 /// The dialog of Desk Slides, which opens no files yet: the sections that
 /// need a document but not a file, but for the comments, which Desk Slides
-/// has with phase S2 (S158), and the slides. Desk Slides has no guide
+/// has with phase C3 (S158), and the slides. Desk Slides has no guide
 /// yet, so no F1 either.
 pub fn slides_dialog() -> adw::ShortcutsDialog {
     let dialog = adw::ShortcutsDialog::new();

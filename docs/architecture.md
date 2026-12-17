@@ -122,13 +122,18 @@ flowchart TB
 | `desk-text`, `desk-layout`, `desk-render` | Pure functions of the model: the same document gives the same pages, on screen, in PDF and in tests. |
 | `desk-ui` | The only library that uses GTK. Widgets read the model and send edits; they hold no document state of their own. |
 
+Above the crates, the three apps share components: the shell, the
+documents, the commands, the canvas, text, the table, the chart and the
+files. [shared-components.md](shared-components.md) says what each one
+does, and how an app adds what only it has (D-058, D-059).
+
 What the target adds, each in the phase named in [roadmap.md](roadmap.md):
 
 | Addition | Where it goes |
 | --- | --- |
 | Readers of current iWork files | The module `iwa` of `desk-iwork`, under the rules of D-011: it makes the same `PagesDocument` as the reader of iWork '09, so one import reads both (W5 step 10) |
 | Readers and writers of `.docx`, `.xlsx`, `.pptx` | `desk-ooxml`, an MPL crate for OOXML packages, which writes `.docx` since W5, and filters in `desk-filters` |
-| ODS and ODP | `desk-odf` and `desk-filters`, with the sheet and slide containers of the model |
+| ODS and ODP | `desk-odf` and `desk-filters`, with the sheet and slide containers of the model (C1) |
 | Automatic saving and versions | `desk-model` snapshots, a store in `desk-filters`, the interface in `desk-ui`; replaces `recovery.rs` |
 | Document tabs, the M+ window | `desk-ui`; replaces `format_bar.rs`, `bottom_bar.rs` and the sheet list of the sidebar |
 | Live links between documents | `desk-model` (a link node with a source and a range), refreshed by `desk-filters` |

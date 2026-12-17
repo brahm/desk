@@ -674,7 +674,7 @@ impl DocumentWindow {
         // The styles that were the Styles drawer of Pages (INT-18), the
         // comments, and the search results that were its search sidebar
         // (TXT-13), as pages of the sidebar of interface B.
-        // The comments of Desk Slides come with phase S2 (S158).
+        // The comments of Desk Slides come with phase C3 (S158).
         let comments_widget: gtk::Widget = if slides.is_some() {
             comments_page().upcast()
         } else {
@@ -5041,7 +5041,7 @@ impl DocumentWindow {
 
     /// Comment, on the selection or the word at the cursor, which the
     /// Comments page of the sidebar writes, and Next and Previous Comment
-    /// (W149). Desk Slides has its comments with phase S2 (S158).
+    /// (W149). Desk Slides has its comments with phase C3 (S158).
     fn add_comment_actions(self: &Rc<Self>) {
         if self.slides.is_some() {
             return;
@@ -5900,7 +5900,7 @@ fn context_menu(slides: bool) -> ContextMenu {
     edit.append(Some(&tr("Select _All")), Some("win.select-all"));
     edit.append(Some(&tr("_Deselect All")), Some("win.deselect-all"));
     menu.append_section(None, &edit);
-    // Desk Slides has its comments with phase S2 (S158).
+    // Desk Slides has its comments with phase C3 (S158).
     if !slides {
         let comments = gio::Menu::new();
         comments.append(Some(&tr("_Highlight")), Some("win.insert-highlight"));
@@ -6211,7 +6211,7 @@ fn from_template(target: &str) -> Document {
 }
 
 /// The Comments page of the sidebar of Desk Slides, whose comments come
-/// with phase S2 of the roadmap (S158), so it says there are none.
+/// with phase C3 of the roadmap (S158), so it says there are none.
 fn comments_page() -> adw::StatusPage {
     adw::StatusPage::builder()
         .icon_name("desk-comment-symbolic")
