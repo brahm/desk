@@ -52,6 +52,15 @@ the guide of Numbers. Each row names the row of the matrix that has the
 feature, or the `NXVI` row that the survey added for it, and the phase
 of the roadmap that owns it.
 
+The survey of Keynote 16.0 against Desk Slides is
+[`corpus/keynote-survey.tsv`](../corpus/keynote-survey.tsv), made the
+same way. It also has one row for each transition, build and action,
+for each key of the slideshow and for each topic of the guide of
+Keynote. Its `KXVI` rows are what it added to the matrix of Desk Slides.
+What only Keynote '09 has comes from the inventory of 14 November on
+the Lion virtual machine, and the rows that the inventory did not see on
+the screen name the row of the backlog that reads them there.
+
 ## Recording the result
 
 The inventory row says how the check of the item went (`note`) and its

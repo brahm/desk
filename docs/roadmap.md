@@ -79,10 +79,10 @@ W2 resumed the same day.
 | **T3** Tables: organize | Sort, quick and full filters, categories, pivot tables, search inside formulas | 12 | 3 |
 | **T4** Tables: charts, text and objects | Chart types and styles of 15, and the text and object features shared with Writer | 52 | 4 |
 | **T5** Tables: files and print | Open `.xlsx`, `.numbers` of '09 and current; export `.xlsx`, PDF and CSV (D-053); print view; templates | 26 | 5 |
-| **S1** Slides: presentations and themes | ODP read and written; themes, masters and layouts; the check of what Slides inherits from Writer (B-002); views | 35 | 4 |
+| **S1** Slides: presentations and themes | ODP read and written; themes, masters and layouts; the check of what Slides inherits from Writer (B-002); views | 36 | 4 |
 | **S2** Slides: text, objects, media | The text, object, sound and video features, shared with Writer and new in 15 | 58 | 3 |
 | **S3** Slides: animation | The transition and build engine, Magic Move, the effects of '09 kept by D-003 | 9 | 5 |
-| **S4** Slides: presenting | Play full screen and in a window, presenter display, rehearsal, recording, links and kiosk options | 11 | 3 |
+| **S4** Slides: presenting | Play full screen and in a window, presenter display, rehearsal, recording, links and kiosk options | 12 | 3 |
 | **S5** Slides: tables, charts, files, print | Tables and charts on slides; open `.pptx`, `.key` of '09 and current; export `.pptx` and PDF; handouts | 25 | 5 |
 | **RV** Code review | The code of every crate read for bugs and optimizations in six batches (D-027): panics on malformed files, data lost on the way in and out, wrong results, undo, performance, leaks in the interface, duplicated code; each fix with a regression test; the risk lints of the format libraries on in the CI (D-028) | - | 8 |
 | **K1** Project kit | The agent project kit adopted (D-035): its rules in one `AGENTS.md`, its skills, hooks, checks and records; the inventory in its columns under `docs/inventory/`; its dashboard at `/painel/` and in the owner's Artifact | - | 1 |
