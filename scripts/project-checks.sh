@@ -5,7 +5,8 @@
 # The checks of Desk's own code and apps, one step each, in the order of the
 # CI (.github/workflows/ci.yml), then the test of the review gate's
 # extension for `gh api` (docs/lessons.md, L-001) and the check of the
-# shared functions (D-058). scripts/check-all.sh runs them first; ci/setup-env.sh installs what they need. This file is
+# shared functions (D-058), and the prose of the commit messages (L-004).
+# scripts/check-all.sh runs them first; ci/setup-env.sh installs what they need. This file is
 # the project's: an update of the kit never replaces it.
 #
 # The fuzz targets run for FUZZ_SECONDS each, 30 by default; the CI runs
@@ -69,3 +70,13 @@ python3 corpus/inventory/shared.py --check
 # The forecast of the dashboard counts the days of the roadmap (L-003).
 step 'Forecast follows the roadmap'
 python3 ci/check-forecast.py
+
+# The CI reads the commit messages of a pull request without their
+# trailers (checks.yml), so this step reads them the same way (L-004).
+if git rev-parse --quiet --verify origin/main >/dev/null \
+    && [ -n "$(git log --no-merges --format=%h origin/main..HEAD)" ]; then
+    step 'Prose of the commit messages'
+    git log --no-merges --format='%B' origin/main..HEAD \
+        | grep -v -E '^(Co-Authored-By|Claude-Session|Signed-off-by): ' \
+        | python3 scripts/check-prose.py --stdin 'the commit messages'
+fi

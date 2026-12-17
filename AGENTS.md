@@ -171,7 +171,8 @@ they had before kit 2.0, so that the decisions citing them stay right.
 - Checks of its own: `scripts/project-checks.sh` (the Rust code and
   the apps, skipped with `KIT_ONLY=1`; the test of the review gate's
   extension for `gh api`, L-001; the check of the shared functions,
-  D-058; and the check that the forecast follows the roadmap, L-003);
+  D-058; the check that the forecast follows the roadmap, L-003; and
+  the prose of the commit messages of the branch, L-004);
   in CI, `.github/workflows/ci.yml` and
   `project.yml`. The checkout of `pages.yml` keeps the whole history,
   which the dashboard reads, and `pages.yml` publishes the dashboard, so
