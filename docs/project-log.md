@@ -4350,6 +4350,144 @@ paragraph, and objects on a second page.
 
 ### 2026-12-17
 
+#### Recorded the maker's decisions on CSV and sending, and read the last nine rows of Numbers 16.0 on the Mac (#447)
+
+_Requested by **Brahm** · [project thread](https://claude.ai/code/project/chan_017KF6G5hmnTDJdAwepgTSGL?thread=cmsg_017KF6G5hmnTDJdAwepgTSGL5Bc3pJhisWG3a2e4JtMyj1)_
+
+##### What this changes
+
+The maker answered the two questions that the survey of Numbers 16.0
+left for them, and the Mac read the nine rows that B-146 kept. Nothing
+was built.
+
+- Desk Tables exports CSV, and Desk Tables alone (D-053, which amends
+  D-019). NIMP-10 has the two ways of the dialog of Numbers 16.0: a file
+  for each table, or the tables in a single file. The goals and the
+  roadmap say it.
+- Sending by email stays out (D-054). The rows of the three matrices
+  that still planned it are marked out of scope: NIMP-12, EXP-12 and
+  KEXP-08.
+- The maker agreed with Move To in Desk Tables, so D-051 is no longer
+  an assumed decision.
+- The second page of the table, chart and shape styles has a + in its
+  first free place, which adds the style of what is selected. For a
+  chart it asks first whether to use all the series styles or those of
+  the visible series.
+- The Record Audio panel shows the time and a waveform while it
+  records, and then Edit, Play and Insert. Edit opens a sheet where two
+  handles trim the recording.
+- With Japanese in the system, the Text tab gains Vertical Text, and
+  Edit > Transformations gains Rotate to Horizontal and Full Width
+  Characters. With Hebrew, the sheet pane gains Reverse Sheet Direction.
+  The three menu items of direction, Table Direction in the Table tab
+  and a direction button in the Text tab show when Numbers is reopened.
+- `corpus/numbers-survey.tsv` goes from 1,738 to 1,746 rows. One row is
+  unchecked, where six were: the MCP server of Numbers (B-148). Seven
+  NXVI rows of the matrix say what the screen showed.
+
+##### Inventory rows and decisions
+
+- D-053 and D-054 are decisions of the maker, of 17 December. D-019
+  says that D-053 amends it, and D-051 that the maker confirmed it.
+- T033 says that CSV is in for Desk Tables. No row is added: its note
+  already planned CSV in T5, so the scope stays at 501 items and no day
+  is added.
+- The rows of the survey that changed cite T033, T036, T044, T068,
+  T071, T079, T127, T148, T165 and T169.
+
+##### Decisions assumed
+
+- D-055: Desk has one command, Paste and Match Style, where Numbers
+  has that command and, with Option held, Paste and Preserve Style. The
+  two gave the same result in the seven cases tried on the Mac. If a
+  case tells them apart, the question opens again.
+
+##### How it was tested
+
+- `KIT_ONLY=1 scripts/check-all.sh` passes.
+- The test of the matrices (`cargo test -p desk-testkit --lib`) passes,
+  and `desk-parity --check-readme` passes.
+- The side of Numbers was read on the Mac of the maker by controlling
+  its screen (docs/verification.md). The maker let the reading use the
+  microphone and add Hebrew and Japanese to the languages of the
+  system. The two languages were taken out when it ended, and the test
+  spreadsheets were closed without saving.
+- The code review covered the 11 files and found four things, all
+  fixed: a note of the survey that merged two cases, a brain note that
+  said more than the screen showed, and two points of wording.
+- The security review found no trust boundary in the change. One note
+  for T5: the specification of the export to CSV has to say what
+  happens to a cell whose text starts like a formula, since other
+  spreadsheets run it when they open the file.
+
+##### Risk of merging
+
+A revert undoes it. The change is data and prose; no code reads the
+survey. EXP-12 and KEXP-08 belong to the matrices of Desk Writer and
+Desk Slides: the inventory already had sending out there (W036, S176).
+
+##### Left undone
+
+- The dragging of a style to another place is recorded from the guide.
+  On the screen a style lifted and went back to its place in three
+  drops. The rows stay planned in T1 (T068) and T4 (T127, T169).
+- Format > Text > Reverse Text Direction was run once, on Latin text of
+  a reversed table, where what it changed could not be told. The row
+  stays planned in T4 (T148).
+- B-147 (T1): two rows wait for the Lion virtual machine.
+- B-148 (X1): the MCP server of Numbers, which needs a subscription.
+
+##### Records updated
+
+- [x] Inventory rows and `docs/dashboard/phases.tsv`: the note of T033; no phase changes
+- [x] `docs/backlog/deferred.tsv` (and `scripts/check-backlog.py` passes): B-146 and B-149 are closed
+- [x] The title, one change in plain words: it becomes the line of `HISTORY.md`
+- [x] This description: it becomes the entry of the project log (`scripts/records.py`)
+- [x] `docs/decisions.md`, if a decision was taken or assumed: D-053, D-054 and D-055, with D-019 and D-051
+- [ ] `docs/lessons.md`, if the maker had to correct something: none
+
+#### Brought the records up to date with pull requests 444 and 445 (#446)
+
+_Requested by **Brahm** · [project thread](https://claude.ai/code/project/chan_017KF6G5hmnTDJdAwepgTSGL?thread=cmsg_017KF6G5hmnTDJdAwepgTSGL5Bc3pJhisWG3a2e4JtMyj1)_
+
+##### What this changes
+
+`HISTORY.md` and the timeline of the project log gain the entries of
+pull requests 444 and 445. `scripts/records.py` wrote both from the
+commits of main. `docs/dashboard/reviews.tsv` gains the automatic
+review of pull request 445, which had no finding.
+
+##### Inventory rows and decisions
+
+None. The rows of the survey and of the backlog came with pull request
+445.
+
+##### Decisions assumed
+
+None.
+
+##### How it was tested
+
+- `KIT_ONLY=1 scripts/check-all.sh` passes. No code changed, so the
+  checks of the Rust code were not run here.
+
+##### Risk of merging
+
+A revert undoes it. Two pages built by a script and one row of a
+register change.
+
+##### Left undone
+
+Nothing.
+
+##### Records updated
+
+- [x] The title, one change in plain words: it becomes the line of `HISTORY.md`
+- [x] This description: it becomes the entry of the project log (`scripts/records.py`)
+
+---
+_Generated by [Claude Code](https://claude.ai/code)_
+
 #### Read on the Mac the rows that the survey of Numbers 16.0 had left (#445)
 
 _Requested by **Brahm** · [project thread](https://claude.ai/code/project/chan_017KF6G5hmnTDJdAwepgTSGL?thread=cmsg_017KF6G5hmnTDJdAwepgTSGL5Bc3pJhisWG3a2e4JtMyj1)_

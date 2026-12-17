@@ -12,6 +12,8 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Recorded the maker's decisions on CSV and sending, and read the last nine rows of Numbers 16.0 on the Mac (#447)
+* Brought the records up to date with pull requests 444 and 445 (#446)
 * Read on the Mac the rows that the survey of Numbers 16.0 had left (#445)
 * Added the mixed selections, the token menus, My Shapes and the page templates to the survey of Pages 16.0 (#444)
 * Recorded where the shapes of the library come from (D-052) (#443)
