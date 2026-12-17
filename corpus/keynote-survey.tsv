@@ -12,7 +12,9 @@
 # Keynote 16.0 no longer has and Desk keeps (D-002), taken from the
 # inventory of Keynote '09 on the Lion virtual machine of 14 November.
 # The side of Desk was read in the running app, in its code and in its
-# tests. The page docs/verification.md says how each is done.
+# tests. The page docs/verification.md says how each is done. The
+# shortcuts are those of the list of the guide of 15.4: the topic of
+# the guide of 16.0 was not downloaded when the survey closed (B-157).
 #
 # where and item name the place and the thing in Keynote; keys its
 # shortcut; scope is In, Out or NA by the rules of docs/goals.md; rows
@@ -75,7 +77,7 @@ KS-0040	File	Set Password… / Change Password…	-	In	KDOC-14 S028	mapped	S1	-	
 KS-0041	File	Change Theme…	-	In	KSLD-09 KMES-21 S021	mapped	S1	-	planned	rule	-	-
 KS-0042	File	Save Theme…	-	In	KDOC-10 KMES-20 S022	mapped	S1	-	planned	rule	-	-
 KS-0043	File	Print…	Cmd-P	In	KEXP-01 S166	mapped	S5	-	planned	rule	-	-
-KS-0044	Edit	Undo	Cmd-Z	In	KDOC-13 S016	mapped	B1	Context menu > Undo, with the name of the change (Ctrl+Z)	same	test	-	-
+KS-0044	Edit	Undo	Cmd-Z	In	KDOC-13 S016	mapped	B1	Context menu > Undo, with the name of the change (Ctrl+Z)	same	code	-	The tests of the slides undo each change (ksld_06, ksld_15); no test cites KDOC-13
 KS-0045	Edit	Redo	Shift-Cmd-Z	In	KDOC-13 S016	mapped	B1	Context menu > Redo (Shift+Ctrl+Z)	same	screen	-	-
 KS-0046	Edit	Cut	Cmd-X	In	KSLD-03 S048	mapped	S1	Context menu > Cut (Ctrl+X)	planned	rule	-	-
 KS-0047	Edit	Copy	Cmd-C	In	KSLD-03 S048	mapped	S1	Context menu > Copy (Ctrl+C)	planned	rule	-	-
@@ -269,7 +271,7 @@ KS-0234	View	Zoom > Actual Size	Cmd-0	In	KINT-06 S044	mapped	done	View > Zoom > 
 KS-0235	View	Zoom > Fit Slide	Option-Cmd-0	In	KINT-06 KVMI-04 S044	mapped	done	View > Zoom > Fit Page	differs	screen	B-152	The names are those of Desk Writer: Fit Width, Fit Page, One Page and Two Pages show for a slide; no key
 KS-0236	View	Zoom > Auto-Center	-	In	KINT-06 KXVI-10 S041	added	S1	View > Zoom > Auto-Center	planned	rule	-	-
 KS-0237	View	Zoom > Zoom to Selection	Shift-Cmd-0	In	KINT-06 S044	mapped	done	View > Zoom > Zoom to Selection	differs	screen	B-152	No key in Desk Slides
-KS-0238	View	Zoom > Fit to Content	Option-Shift-Cmd-0	In	KXVI-10 S041	added	S1	View > Zoom > Zoom to Fit Content	planned	rule	-	-
+KS-0238	View	Zoom > Zoom to Fit Content	Option-Shift-Cmd-0	In	KXVI-10 S041	added	S1	View > Zoom > Zoom to Fit Content	planned	rule	-	-
 KS-0239	View	Show Warnings	-	In	KINT-16 S010	mapped	B1	View > Document Warnings	same	presence	B-156	-
 KS-0240	View	Show Sync Status	-	Out	S180	-	-	-	out	rule	-	-
 KS-0241	View	Enter Full Screen	Globe-F	In	KINT-10 S012	mapped	B1	View > Fullscreen (F11)	same	presence	B-156	-
@@ -695,7 +697,7 @@ KS-0660	Views	Object List: the pointer over a row shows a lock; the rows have no
 KS-0661	Views	Presenter Notes: a field under the slide	Shift-Cmd-P	In	KSLD-15 S042	mapped	done	View > Presenter Notes: a field under the slide	same	test	-	-
 KS-0662	Views	Presenter Notes: the button Generate Presenter Notes	-	Out	S043	-	-	-	out	rule	-	-
 KS-0663	Views	Rulers: horizontal and vertical, in points	Cmd-R	In	KOBJ-04 S045	mapped	S1	View > Ruler (Ctrl+R); Preferences > Rulers > Show Vertical Ruler	planned	rule	-	-
-KS-0664	Views	The work area around the slide: Fit to Content shows the objects that lie off the slide, and Auto-Center keeps the slide in the middle	-	In	KXVI-10 S041	added	S1	-	planned	rule	-	-
+KS-0664	Views	The work area around the slide: Zoom to Fit Content shows the objects that lie off the slide, and Auto-Center keeps the slide in the middle	-	In	KXVI-10 S041	added	S1	-	planned	rule	-	-
 KS-0665	Views	Dark mode follows the system	-	In	KGNM-01 S014	mapped	B1	The style of the system, as every Libadwaita app	same	presence	B-156	-
 KS-0666	Views	Several presentations open as windows or as tabs of one window	-	In	KINT-05 KGNM-01 S013	mapped	B1	Tabs in one window, with Open Documents, and New Window	same	screen	-	-
 KS-0667	Views	The bottom of the window has no bar: the size of the thumbnails is at the foot of the Light Table alone	-	In	KGNM-14 S011	mapped	B1	No bottom bar; the zoom control lies over the corner of the slide	same	screen	-	-
@@ -895,7 +897,7 @@ KS-0860	Guide: basics	Open or close a presentation	-	In	KDOC-03 KDOC-04 KDOC-16 
 KS-0861	Guide: basics	Save and name a presentation	-	In	KDOC-06 KXVI-03 S023 S024 S193	added	S1 S5	-	planned	rule	-	-
 KS-0862	Guide: basics	Find a presentation; Delete a presentation; Transfer presentations with the Finder	-	NA	-	-	-	-	n/a	rule	-	Done in the Finder and Spotlight; GNOME Files and the search of GNOME do it (KGNM-06)
 KS-0863	Guide: basics	Print a presentation	-	In	KEXP-01 S166	mapped	S5	-	planned	rule	-	-
-KS-0864	Guide: basics	Undo or redo changes	-	In	KDOC-13 S016	mapped	B1	Ctrl+Z and Shift+Ctrl+Z, with the name of the change in the context menu	same	test	-	-
+KS-0864	Guide: basics	Undo or redo changes	-	In	KDOC-13 S016	mapped	B1	Ctrl+Z and Shift+Ctrl+Z, with the name of the change in the context menu	same	code	-	-
 KS-0865	Guide: basics	Show or hide sidebars	-	In	KINT-14 S004	mapped	B1	The Inspector button of the header bar, with the levels Format, Animation and Document	same	presence	B-156	-
 KS-0866	Guide: basics	Quick navigation	-	In	KINT-11 S047	mapped	done	The Navigator page of the sidebar, and Previous, Next, First and Last Slide in the command search	same	presence	B-156	The commands of Desk have no keys yet; the keys are rows of the shortcuts
 KS-0867	Guide: basics	Change the working view	-	In	KINT-07 KINT-08 KINT-09 KINT-10 S039	mapped	S1	-	planned	rule	-	-
@@ -1082,7 +1084,7 @@ KS-1047	Keys: General	Enter or exit Edit Slide Layouts view	Shift-Cmd-E	In	KMES-
 KS-1048	Keys: General	Add a new slide layout (from Edit Slide Layouts view)	Shift-Cmd-N	In	KMES-03 S054	mapped	S1	-	planned	rule	-	-
 KS-1049	Keys: General	Hide Keynote	Cmd-H	NA	-	-	-	-	n/a	rule	-	Window management of macOS
 KS-1050	Keys: General	Hide other windows	Option-Cmd-H	NA	-	-	-	-	n/a	rule	-	Window management of macOS
-KS-1051	Keys: General	Undo the last action	Cmd-Z	In	KDOC-13 S016	mapped	B1	Ctrl+Z	same	test	-	-
+KS-1051	Keys: General	Undo the last action	Cmd-Z	In	KDOC-13 S016	mapped	B1	Ctrl+Z	same	code	-	-
 KS-1052	Keys: General	Redo the last action	Shift-Cmd-Z	In	KDOC-13 S016	mapped	B1	Shift+Ctrl+Z	same	screen	-	-
 KS-1053	Keys: General	Quit Keynote	Cmd-Q	In	KGNM-11 S001	mapped	B1	Ctrl+Q	same	presence	B-156	-
 KS-1054	Keys: General	Quit Keynote and keep windows open	Option-Cmd-Q	NA	-	-	-	-	n/a	rule	-	Window management of macOS
