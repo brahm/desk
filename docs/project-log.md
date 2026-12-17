@@ -7601,6 +7601,34 @@ closed, so 20 rows wait to be read there (B-146), six of them known
 from the guide: the Drop Cap menu of styles, the question to save on
 closing, the menus of a group and of a style, the panes of a movie and
 of a sound. Two rows wait for the Lion virtual machine (B-147).
+
+**The Mac reads what was left of Numbers (17 December).** The survey
+made a new spreadsheet on the Mac with a test movie, a test sound and
+shapes of its own, and read 11 of the 20 rows that B-146 kept. They are
+the panes of a movie and of a sound, their context menus and that of a
+group, the menus of a table, chart, shape and movie style, Drop Cap
+with its styles and options, the popover of a link in its four kinds,
+Reduce File Size with media, Move Tab to New Window and the question
+that a spreadsheet never saved asks when it closes. *What it found:*
+Drop Cap shows for the text of a shape, and not for a text box that
+grows with its text. A sound joins no group, and its pane has no size
+and no rotation. Desk has nothing for Move Tab to New Window: its tab
+view answers no request for a new window, so a tab goes to another
+window of the app and to no new one. Desk Tables saves no document
+yet, so it closes a tab with no question. Paste and Preserve Style
+gave the same text as Paste and Match Style in the one case tried,
+a linked word of a shape pasted into a text box, so what it keeps is
+still open. *What changed:* the survey went from 1,706 to 1,738 rows,
+and a row now keeps its id from one reading to the next. Six rows are
+unchecked, where 15 were. B-146 goes from 20 to 9 rows: Paste and
+Preserve Style, the second page of the styles with its + and the
+dragging of a style, the Record Audio panel after a recording, and the
+commands that need another language in the system. B-136 goes from 52
+to 53 rows with the tab that moves to a new window. The matrix rows
+NXVI-05 and NXVI-61 say what the screen showed. *Consequences:* none
+for the plan: no row of the inventory and no phase changed. The test
+spreadsheet was closed without saving.
+
 **The 26 kinds of chart and the image join the survey (16 December).**
 The Mac wrote the Format pane of every kind of chart of Pages 16.0,
 2D, 3D and interactive, with the parts of a chart that a click
