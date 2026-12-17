@@ -59,8 +59,22 @@ Updated: 2026-12-17
   row for each, and for each menu item, control and shortcut of Numbers.
 - In Numbers 16.0, Drop Cap shows for the text of a shape and not for a
   text box that grows with its text. A sound joins no group. Paste and
-  Preserve Style is the Option form of Paste and Match Style, and what
-  it keeps was not seen (B-146).
+  Preserve Style is the Option form of Paste and Match Style, and it
+  gave the same result as that command in seven cases, so Desk has one
+  command for the two (D-055).
+- Numbers shows some commands only when the system has a language of
+  their kind. With Japanese: Vertical Text, Rotate to Horizontal, Full
+  Width Characters. With Hebrew: the direction of a sheet, of a table
+  and of a text. Vertical Text, the two items of Edit > Transformations
+  and the Reverse Sheet Direction button of the sheet pane show as soon
+  as the language is added. The three menu items of direction, Table
+  Direction in the Table tab and the direction button of the Text tab
+  show when Numbers is reopened. The list of the menus that
+  the accessibility of macOS gives has these items even when they are
+  hidden, so it does not tell whether they show: the open menu does.
+- On the Mac a click with Option held, or Option and Return on the item
+  under the pointer, chooses the Option form of a menu item. File >
+  Duplicate, which then gives Save As, is a safe way to check it.
 - A reading on the Mac that needs a movie or a sound uses the test media
   that the survey made, never a file of the maker. In the background
   the Mac refuses the menu items that touch the clipboard, and a

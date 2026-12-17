@@ -59,7 +59,7 @@ NS-0025	File	Activity Settings…	-	Out	T180	-	-	-	out	rule	-	-
 NS-0026	File	Manage Shared Spreadsheet…	-	Out	T180	-	-	-	out	rule	-	-
 NS-0027	File	Export To > PDF…	-	In	NIMP-08 T195	mapped	T5	-	planned	rule	-	-
 NS-0028	File	Export To > Excel…	-	In	NIMP-09 T194	mapped	T5	-	planned	rule	-	-
-NS-0029	File	Export To > CSV…	-	Out	NIMP-10 T033	differs	-	-	out	rule	B-149	D-019 leaves the export to CSV out, and NIMP-10 and the note of T033 still plan it for phase 7: the maker decides
+NS-0029	File	Export To > CSV…	-	In	NIMP-10 T033	mapped	T5	-	planned	rule	-	In the scope of Desk Tables by D-053: the maker said on 17 December that a spreadsheet exports CSV
 NS-0030	File	Export To > TSV…	-	Out	T033	-	-	-	out	rule	-	D-019
 NS-0031	File	Export To > Numbers '09…	-	Out	T033	-	-	-	out	rule	-	D-019; the dialog of 16.0 says this export will be discontinued in a later version of Numbers
 NS-0032	File	Save as Template…	-	In	NDOC-12 NMOD-08 T025	mapped	T5	-	planned	rule	-	-
@@ -76,7 +76,7 @@ NS-0042	Edit	Copy	Cmd-C	In	NCEL-10 T079	mapped	T2	-	planned	rule	-	-
 NS-0043	Edit	Copy Snapshot	-	In	NXVI-43 T102	added	T3	-	planned	rule	-	Pastes a new table with the values and no formulas, named after the source with Snapshot; it is not a picture
 NS-0044	Edit	Paste	Cmd-V	In	NCEL-10 T079	mapped	T2	-	planned	rule	-	-
 NS-0045	Edit	Paste and Match Style	Option-Shift-Cmd-V	In	NEST-04 T079	mapped	T2	-	planned	rule	-	-
-NS-0046	Edit	Paste and Preserve Style	-	In	NEST-04 T079	mapped	T2	-	planned	rule	B-146	Shows in place of Paste and Match Style with Option held. Run on 17 December with a linked word of a shape pasted into a text box: Paste kept the link and its character style and took the font, the size and the colour of the paragraph it went to; Paste and Match Style and Paste and Preserve Style both gave plain text of that paragraph, so what Preserve keeps that Match drops was not seen
+NS-0046	Edit	Paste and Preserve Style	-	In	NEST-04 T079	mapped	T2	-	planned	rule	-	Shows in place of Paste and Match Style with Option held. Run on 17 December in seven cases, and it gave what Paste and Match Style gives in each. A linked word of a shape into a text box: plain text of the paragraph, where Paste kept the link. A cell with text and a fill into empty cells: the text with no fill, where Paste brought the fill. A cell with a currency format, bold text and a fill into empty cells: the value and its currency format, with no bold and no fill, where Paste brought the two. The same cell into cells with a fill: the value and its format, and the fill of the cell it went to. A cell with a currency format into cells with a percent format: the currency format, from the three commands. A header cell into body cells: plain text from the three commands. A paragraph whose style was redefined, into a text box of another spreadsheet: the three took the definition of that spreadsheet. That Option chose the other command was checked with File > Duplicate, which gave Save As. Desk has one command for the two (D-055)
 NS-0047	Edit	Paste Formula Results	Shift-Cmd-V	In	NFOR-13 T079	mapped	T2	-	planned	rule	-	-
 NS-0048	Edit	Delete	-	In	NCEL-01 T080	mapped	T2	-	planned	rule	-	-
 NS-0049	Edit	Clear All	-	In	NCEL-01 T080	mapped	T2	-	planned	rule	-	-
@@ -106,7 +106,7 @@ NS-0072	Edit	Substitutions > Smart Web and Email Links	-	In	NOBJ-06 T154	mapped	
 NS-0073	Edit	Substitutions > Smart Phone Number Links	-	In	NXVI-66 T154	added	T4	-	planned	rule	-	-
 NS-0074	Edit	Substitutions > Text Replacement	-	In	NOBJ-07 T145	mapped	T4	Preferences > Auto-Correction > Symbol and Text Substitution	moved	screen	B-139	Only in Preferences
 NS-0075	Edit	Transformations > Make Upper Case, Make Lower Case, Capitalize	-	In	NOBJ-03 T135	mapped	T4	-	planned	rule	-	-
-NS-0076	Edit	Transformations > Rotate to Horizontal, Full Width Characters	-	In	NXVI-63 T148	added	T4	-	unchecked	none	B-146	Hidden in the open menu: they show with a Chinese, Japanese or Korean language in the system, which the Mac of the survey does not have
+NS-0076	Edit	Transformations > Rotate to Horizontal, Full Width Characters	-	In	NXVI-63 T148	added	T4	-	planned	rule	-	Read on 17 December with Hebrew and Japanese added to the languages of the system: the two show at the end of the submenu at once, with Numbers open. Full Width Characters is on with text selected and turns its letters and spaces into their full-width forms; it is off when the selection is full width already, and only Undo takes it back. Rotate to Horizontal is on with characters of a vertical text selected, sets them upright side by side in the line, and is off once applied
 NS-0077	Edit	Speech > Start Speaking, Stop Speaking	-	NA	T185	-	-	-	n/a	rule	-	Speech of macOS; the screen reader of GNOME reads the text
 NS-0078	Edit	AutoFill > Contact…, Passwords…, Credit Card…	-	NA	-	-	-	-	n/a	rule	-	Submenu of macOS
 NS-0079	Edit	Start Dictation…	-	Out	T150	-	-	-	out	rule	-	-
@@ -177,7 +177,7 @@ NS-0143	Table	Insert Current Time	Ctrl-Shift-Cmd-T	In	NXVI-22 T074	added	T2	-	pl
 NS-0144	Table	Merge Cells	Ctrl-Cmd-M	In	NCEL-08 T062	mapped	T1	Format pane > Cell > Merge Cells, a row that does nothing yet	planned	rule	-	-
 NS-0145	Table	Unmerge Cells	Ctrl-Shift-Cmd-M	In	NCEL-08 T062	mapped	T1	-	planned	rule	-	-
 NS-0146	Table	Transpose Rows and Columns	-	In	NXVI-12 T059	added	T1	-	planned	rule	-	-
-NS-0147	Table	Reverse Table Direction	-	In	NGNM-08 NXVI-13 T071	added	T1	-	unchecked	none	B-146	Hidden in the open menu: it shows with a language that runs from right to left in the system
+NS-0147	Table	Reverse Table Direction	-	In	NGNM-08 NXVI-13 T071	added	T1	-	planned	rule	-	Read on 17 December with Hebrew and Japanese added to the languages of the system: it shows after Transpose Rows and Columns once Numbers is reopened. The columns then run from right to left, the header column and the numbers of the rows go to the right, and the table keeps its place on the sheet
 NS-0148	Table	Wrap Text	-	In	NCEL-05 T083	mapped	T2	Format pane > Cell > Wrap Text in Cell, a row that does nothing yet	planned	rule	-	-
 NS-0149	Organize	Apply Sort Rules	Shift-Cmd-R	In	NTAB-24 T096	mapped	T3	-	planned	rule	-	-
 NS-0150	Organize	Show Sort Options	-	In	NTAB-24 T009 T096	mapped	T3	Inspector > Data > Sort, inactive	planned	rule	-	-
@@ -216,13 +216,13 @@ NS-0182	Format	Font > Baseline > Use Default, Superscript, Subscript, Raise, Low
 NS-0183	Format	Font > Capitalization > None, All Caps, Small Caps, Title Case, Start Case	-	In	NOBJ-03 T135	mapped	T4	-	planned	rule	-	-
 NS-0184	Format	Text > Align Left, Center, Align Right, Justify	Cmd-{, Cmd-|, Cmd-}, Option-Cmd-|	In	NCEL-02 NOBJ-03 T140	mapped	T4	Format pane > Text > Alignment > Horizontal, four buttons	planned	rule	-	The keys were not read on the screen: they are those of the guide
 NS-0185	Format	Text > Auto-Align Table Cell	Option-Cmd-U	In	NCEL-02 T140	mapped	T4	Format pane > Text > Alignment has four buttons	differs	screen	B-139	No fifth button for the automatic alignment of a cell (text left, numbers right)
-NS-0186	Format	Text > Reverse Text Direction	-	In	NGNM-08 T148	mapped	T4	-	unchecked	none	B-146	Hidden in the open menu: it shows with a language that runs from right to left in the system
+NS-0186	Format	Text > Reverse Text Direction	-	In	NGNM-08 T148	mapped	T4	-	planned	rule	-	Read on 17 December with Hebrew and Japanese added to the languages of the system: it shows between the alignments and the indents once Numbers is reopened. It was run once, on a cell with Latin text of a table already reversed, where what it changed could not be told; the button of the Text tab has its own row
 NS-0187	Format	Text > Increase Indent Level, Decrease Indent Level	Cmd-], Cmd-[	In	NOBJ-04 T141	mapped	T4	-	planned	rule	-	-
 NS-0188	Format	Sheet > Rename…	-	In	NTAB-04 T039	mapped	done	Context menu of the sheet > Rename…; Inspector > Document > Sheet > Name	same	test	-	-
 NS-0189	Format	Sheet > Duplicate	-	In	NTAB-02 T039	mapped	done	Context menu of the sheet > Duplicate; the + of the bottom bar > Duplicate Sheet	same	test	-	-
 NS-0190	Format	Sheet > Show Sheet Options	-	In	NINT-09 T005	mapped	B1	Inspector > Document > Sheet	moved	screen	B-136	It holds the name alone
 NS-0191	Format	Sheet > Tab Color (no colour and six colours)	-	In	NXVI-07 T040	added	T1	-	planned	rule	-	-
-NS-0192	Format	Sheet > Reverse Sheet Direction	-	In	NGNM-08 NXVI-10 T044	added	T1	-	unchecked	none	B-146	Hidden in the open menu: it shows with a language that runs from right to left in the system
+NS-0192	Format	Sheet > Reverse Sheet Direction	-	In	NGNM-08 NXVI-10 T044	added	T1	-	planned	rule	-	Read on 17 December with Hebrew and Japanese added to the languages of the system: it shows between the colours of the tab and Hide once Numbers is reopened; the button of the sheet pane shows at once. Every table of the sheet then runs its columns from right to left, with the header column at the right and the text of the cells aligned to the right, and the other objects keep their place
 NS-0193	Format	Sheet > Hide the sheet	-	In	NXVI-08 T041	added	T1	-	planned	rule	-	Inactive with one sheet
 NS-0194	Format	Sheet > Unhide (submenu with the hidden sheets)	-	In	NXVI-08 T041	added	T1	-	planned	rule	-	-
 NS-0195	Format	Chart > Chart Type (the 26 kinds)	-	In	NGRF-10 T116	mapped	T4	-	planned	rule	-	-
@@ -251,7 +251,7 @@ NS-0217	Format	Conditional Highlighting…	-	In	NCEL-06 T090	mapped	T2	-	planned
 NS-0218	Format	Add Link > Webpage, Email, Phone Number, Sheet	Cmd-K	In	NOBJ-06 NXVI-65 T093 T154	added	T2 T4	-	planned	rule	-	NOBJ-06 has the webpage and the email; the key was not read on the screen
 NS-0219	Format	Edit Link	Cmd-K	In	NOBJ-06 T154	mapped	T4	-	planned	rule	-	Takes the place of Add Link when the selection has a link, and opens the popover of the link; Remove Link is the item after it
 NS-0220	Format	Remove Link	-	In	NOBJ-06 T154	mapped	T4	-	planned	rule	-	-
-NS-0221	Format	Phonetic Guide Text…	-	In	NXVI-64 T148	added	T4	-	planned	rule	-	-
+NS-0221	Format	Phonetic Guide Text…	-	In	NXVI-64 T148	added	T4	-	planned	rule	-	Run on 17 December with Japanese among the languages of the system, on the text of a cell: a popover with a field that holds the reading proposed, a list of four readings (hiragana, katakana, the text itself and one in what looks like bopomofo) and Remove Phonetic Guide Text. The guide shows in small type over the text
 NS-0222	Format	Remove Phonetic Guide Text	-	In	NXVI-64 T148	added	T4	-	planned	rule	-	-
 NS-0223	Format	Advanced > Create Table Style	-	In	NEST-06 T068	mapped	T1	-	planned	rule	-	-
 NS-0224	Format	Advanced > Define as Text Placeholder	Ctrl-Option-Cmd-T	In	NXVI-80 T026	added	T5	-	planned	rule	-	-
@@ -383,6 +383,7 @@ NS-0349	Format: Table	Table Outline: Outline table title checkbox	-	In	NXVI-16 T
 NS-0350	Format: Table	Gridlines: five buttons (body rows, body columns, header rows, header columns, footer rows)	-	In	NXVI-17 T065	added	T1	-	planned	rule	-	-
 NS-0351	Format: Table	Alternating Row Color: checkbox and colour	-	In	NTAB-22 T066	mapped	T1	-	planned	rule	-	-
 NS-0352	Format: Table	Row & Column Size: Height and Width fields, each with Fit	-	In	NTAB-21 T061	mapped	T1	-	planned	rule	-	-
+NS-1746	Format: Table	Table Direction: two buttons, left to right and right to left	-	In	NGNM-08 NXVI-13 T071	added	T1	-	planned	rule	-	Read on 17 December with Hebrew and Japanese added to the languages of the system: it shows at the foot of the Table tab once Numbers is reopened, and does what Table > Reverse Table Direction does
 NS-0353	Format: Table	A pivot table: no menus of headers and footer, the counts of rows and columns are read only	-	In	NXVI-42 T101	added	T3	-	planned	rule	-	-
 NS-0354	Format: Cell	Data Format menu: Automatic	-	In	NCEL-12 NCEL-13 T084	mapped	T2	Format pane > Cell > Data Format > Format shows Number on a new cell	differs	screen	B-137	A new cell of Numbers is Automatic; the menu of Desk lists Automatic, Number, Currency, Percentage, Checkbox, Date and Time, Duration, Fraction, Scientific, Text and More Formats, and did not open in this pass
 NS-0355	Format: Cell	Data Format menu: Number, Currency, Percentage	-	In	NCEL-14 T084	mapped	T2	In the Format menu of the Cell tab, which changes nothing yet	planned	rule	-	-
@@ -453,6 +454,7 @@ NS-0419	Format: Text (cell)	Character Style menu	-	In	NXVI-58 T139	added	T4	-	pl
 NS-0420	Format: Text (cell)	Text Color: Text Color, Gradient Fill, Advanced Gradient Fill, Image Fill, Advanced Image Fill	-	In	NOBJ-03 NXVI-59 T134	added	T4	Format pane > Text > Text Color, inactive	planned	rule	-	-
 NS-0421	Format: Text (cell)	Horizontal alignment: left, centre, right, justified	-	In	NCEL-02 T140	mapped	T4	Format pane > Text > Alignment > Horizontal, four buttons, inactive	planned	rule	-	-
 NS-0422	Format: Text (cell)	Horizontal alignment: automatic for the cell (text left, numbers right)	-	In	NCEL-02 T140	mapped	T4	-	absent	screen	B-139	No fifth button in Desk
+NS-1747	Format: Text (cell)	Text direction: a button at the end of the row of the alignments	-	In	NGNM-08 T148	mapped	T4	-	planned	rule	-	Read on 17 December with Hebrew and Japanese added to the languages of the system: it shows once Numbers is reopened, in the Text tab of a cell. A click on it left the style of the cell marked as changed, with Update
 NS-0423	Format: Text (cell)	Indent: two buttons	-	In	NOBJ-04 T140	mapped	T4	-	planned	rule	-	-
 NS-0424	Format: Text (cell)	Vertical alignment: top, middle, bottom	-	In	NCEL-02 T140	mapped	T4	-	planned	rule	-	No vertical alignment in the Text tab of Desk
 NS-0425	Format: Text (cell)	Wrap text in cell checkbox	-	In	NCEL-05 T083	mapped	T2	Format pane > Cell > Cells > Wrap Text in Cell, which does nothing yet	planned	rule	-	Numbers has it in the Text tab; Desk in the Cell tab
@@ -475,6 +477,7 @@ NS-0441	Sheet pane	Tab Color	-	In	NXVI-07 T040	added	T1	-	planned	rule	-	-
 NS-0442	Sheet pane	Duplicate Sheet button	-	In	NTAB-02 T039	mapped	done	Context menu of the sheet > Duplicate; the + of the bottom bar > Duplicate Sheet	moved	test	B-136	-
 NS-0443	Sheet pane	Hide Sheet button	-	In	NXVI-08 T041	added	T1	-	planned	rule	-	-
 NS-0444	Sheet pane	Delete Sheet button	-	In	NTAB-02 T039	mapped	done	Context menu of the sheet > Delete	moved	test	B-136	-
+NS-1748	Sheet pane	Reverse Sheet Direction: a label with a button	-	In	NGNM-08 NXVI-10 T044	added	T1	-	planned	rule	-	Read on 17 December with Hebrew and Japanese added to the languages of the system: it shows at once, with Numbers open, and the arrows of the button turn when the sheet is reversed
 NS-0445	Format: Chart	Chart Styles: 6 thumbnails a page, 2 pages	-	In	NXVI-48 T127	added	T4	-	planned	rule	-	-
 NS-0446	Format: Chart	Chart Options: Title, Legend, Border	-	In	NGRF-11 T121 T131	mapped	T4	-	planned	rule	-	-
 NS-0447	Format: Chart	Chart Options: Caption	-	In	NXVI-76 T168	added	T4	-	planned	rule	-	-
@@ -603,6 +606,7 @@ NS-0554	Format: Text (shape or text box)	Layout: Text Inset	-	In	NOBJ-02 T140	ma
 NS-0555	Format: Text (shape or text box)	Layout: Indents (First, Left, Right)	-	In	NOBJ-03 T140	mapped	T4	-	planned	rule	-	-
 NS-0556	Format: Text (shape or text box)	Layout: Tabs (Decimal Character; Default Spacing; the table of Stops, Alignment and Leader; + and −)	-	In	NOBJ-03 T140	mapped	T4	-	planned	rule	-	-
 NS-0557	Format: Text (shape or text box)	Layout: Paragraph Borders (line, colour, width; four positions and the box), Border Offset, Rounded Corners, Paragraph Background	-	In	NXVI-60 T140	added	T4	-	planned	rule	-	-
+NS-1749	Format: Text (shape or text box)	Vertical Text checkbox	-	In	NXVI-63 T148	added	T4	-	planned	rule	-	Read on 17 December with Hebrew and Japanese added to the languages of the system: it shows in the Text tab of a text box at once, with Numbers open. Checked, the box stands upright, its text runs from top to bottom with the Latin letters on their side, and the buttons of the alignments change to those of a vertical line
 NS-0558	Format: line	The tabs are Style and Arrange	-	In	NOBJ-12 T162	mapped	T4	-	planned	rule	-	-
 NS-0559	Format: line	Style: Line Styles, 6 a page, 2 pages	-	In	NXVI-77 T169	added	T4	-	planned	rule	-	-
 NS-0560	Format: line	Style: Stroke (No Stroke or Line; the line style; colour; width; Endpoints, one menu for each end)	-	In	NOBJ-13 T162 T166	mapped	T4	-	planned	rule	-	-
@@ -620,8 +624,11 @@ NS-0571	Adjust Image window	Exposure, Contrast, Saturation	-	In	NOBJ-09 T157	map
 NS-0572	Adjust Image window	Highlights, Shadows, Sharpness, De-noise	-	In	NOBJ-09 T157	mapped	T4	-	planned	rule	-	-
 NS-0573	Adjust Image window	Temperature, Tint	-	In	NOBJ-09 T157	mapped	T4	-	planned	rule	-	-
 NS-0574	Adjust Image window	Enhance and Reset	-	In	NOBJ-09 T157	mapped	T4	-	planned	rule	-	-
-NS-0575	Insert > Record Audio	A floating panel named Record Audio at the foot of the sheet, with a close button and the red record button	-	In	NXVI-71 T165	added	T4	-	planned	rule	-	Nothing was recorded: the survey does not use the microphone of the maker
-NS-0576	Insert > Record Audio	The panel after a recording: play, trim, Insert	-	In	NXVI-71 T165	added	T4	-	unchecked	none	B-146	Not read, for the same reason
+NS-0575	Insert > Record Audio	A floating panel named Record Audio at the foot of the sheet, with a close button and the red record button	-	In	NXVI-71 T165	added	T4	-	planned	rule	-	Read again on 17 December with the microphone; macOS asked nothing before the recording started
+NS-1750	Insert > Record Audio	While it records: the time beside the name of the panel, a waveform that grows with a playhead, and a stop button in place of the record button	-	In	NXVI-71 T165	added	T4	-	planned	rule	-	Read on 17 December
+NS-0576	Insert > Record Audio	The panel after a recording: play, trim, Insert	-	In	NXVI-71 T165	added	T4	-	planned	rule	-	Read on 17 December after a recording of seven seconds: Edit at the top, the waveform, Play, the record button and Insert. The trimming is in the sheet that Edit opens
+NS-1751	Insert > Record Audio	Edit: the Edit Recording sheet, with the waveform between two trim handles and the times of the two ends, Play, the record button, Trim, Delete and OK	-	In	NXVI-71 T165	added	T4	-	planned	rule	-	Read on 17 December; Trim and Delete were not run
+NS-1752	Insert > Record Audio	Insert puts an audio object on the sheet, named Audio Recording, an m4a file; its Audio tab has File Info, Controls, Volume, Repeat, an Edit Recording button and Description	-	In	NOBJ-11 NXVI-71 T165	added	T4	-	planned	rule	-	Read on 17 December
 NS-0577	Tables: the kinds and their sizes	A new sheet comes with one table of the kind Headers, of 10 rows by 5 columns	-	In	NTAB-02 NTAB-05 T038 T051	mapped	T1	The + of the bottom bar > Blank Sheet makes a sheet with no table	differs	screen	B-136	Numbers puts a table on each new sheet
 NS-0578	Tables: the kinds and their sizes	The table of the Blank template has 22 rows and 7 columns, with its title showing	-	In	NTAB-05 NMOD-05 T021 T051	mapped	T5 T1	A new document has one table of 45 rows by 13 columns, with its name hidden	differs	screen	B-140	-
 NS-0579	Tables: the kinds and their sizes	Headers & Footer: each of the three menus goes from 0 to 5	-	In	NTAB-19 T054	mapped	T1	-	planned	rule	-	A count of header columns that leaves no body column is inactive
@@ -1233,12 +1240,13 @@ NS-1727	Context menu: shape, text, image	Movie, audio and group: Take Photo, Sca
 NS-1728	Context menu: a style thumbnail	Table style: Apply Table Style; Clear Overrides and Apply Style	-	In	NEST-02 T068	mapped	T1	-	planned	rule	-	Read on the Mac on 17 December
 NS-1182	Context menu: a style thumbnail	Table style: Create Style from Image, which makes a style with the colours of an image; an image dragged to the styles does the same	-	In	NEST-06 T068	differs	T1	-	planned	rule	B-141	The item was read on the screen and not run; NEST-06 makes a style from the table alone
 NS-1183	Context menu: a style thumbnail	Table style: Redefine Style from Selection; Delete Style	-	In	NEST-03 NEST-06 T068	mapped	T1	-	planned	rule	-	Read on the Mac on 17 December
-NS-1184	Context menu: a style thumbnail	The + after the last table style adds the style of the table selected; a style is dragged to another place or page	-	In	NEST-06 T068	mapped	T1	-	planned	rule	B-146	From the guide of Numbers 16.0; the second page of the styles was not opened on the screen
+NS-1184	Context menu: a style thumbnail	The + after the last table style adds the style of the table selected; a style is dragged to another place or page	-	In	NEST-06 T068	mapped	T1	-	planned	rule	-	The + was read on 17 December: the second page of the styles has it in the first free place, with five empty places after it; a click adds the thumbnail at once and the + moves to the next place. The dragging is from the guide of Numbers 16.0: on the screen a style pressed and held lifted and followed the pointer, and in three drops the others made no room and it went back to its place
 NS-1729	Context menu: a style thumbnail	Chart style: Apply Chart Style; Redefine Style from Selection; Create Style from Image; Delete Style	-	In	NXVI-48 T127	added	T4	-	planned	rule	-	Read on the Mac on 17 December
-NS-1730	Context menu: a style thumbnail	Chart style: the + after the last style; dragging to reorder	-	In	NXVI-48 T127	added	T4	-	planned	rule	B-146	From the guide of Numbers 16.0; the second page of the styles was not opened on the screen
+NS-1730	Context menu: a style thumbnail	Chart style: the + after the last style; dragging to reorder	-	In	NXVI-48 T127	added	T4	-	planned	rule	-	The + was read on 17 December, on the second page of the styles, and it asks a question first, which has its own row. The dragging is from the guide of Numbers 16.0, and was tried on a table style alone
+NS-1753	Context menu: a style thumbnail	Chart style: the + asks Define chart style using, with All series styles and Only visible series styles, then Cancel and OK	-	In	NXVI-48 T127	added	T4	-	planned	rule	-	Read on 17 December on a column chart: the two choices showed the counts (6) and (1), the first was chosen, and OK added the thumbnail
 NS-1731	Context menu: a style thumbnail	Object style, on a shape: a first item that applies the style of the shape with its default text; Apply Shape Style Only; Redefine Style from Selection; Create Style from Image; Delete Style	-	In	NXVI-77 T169	added	T4	-	planned	rule	-	Read on the Mac on 17 December
 NS-1732	Context menu: a style thumbnail	Object style, on a movie: Apply Movie Style; Redefine Style from Selection; Delete Style	-	In	NOBJ-11 NXVI-77 T165 T169	added	T4	-	planned	rule	-	Read on the Mac on 17 December
-NS-1733	Context menu: a style thumbnail	Object style: the + after the last style; dragging to reorder	-	In	NXVI-77 T169	added	T4	-	planned	rule	B-146	From the guide of Numbers 16.0; the second page of the styles was not opened on the screen
+NS-1733	Context menu: a style thumbnail	Object style: the + after the last style; dragging to reorder	-	In	NXVI-77 T169	added	T4	-	planned	rule	-	The + was read on 17 December with a shape selected, on the second page of the styles: a click adds the thumbnail at once. The dragging is from the guide of Numbers 16.0, and was tried on a table style alone
 NS-1734	Link popover	A click on a text link, or on the round arrow badge at the lower right corner of an object with a link, opens a popover with the address, Edit and Open Link	-	In	NOBJ-06 NXVI-65 T154	added	T4	-	planned	rule	-	Read on the Mac on 17 December
 NS-1735	Link popover	Edit, and Add Link, show the popover of the link: Display (a text link alone), the Link menu (Webpage, Email, Phone Number, Sheet) and Remove	-	In	NOBJ-06 NXVI-65 T154	added	T4	-	planned	rule	-	Read on the Mac on 17 December
 NS-1736	Link popover	Webpage: Address; Open Link	-	In	NOBJ-06 NXVI-65 T154	added	T4	-	planned	rule	-	Read on the Mac on 17 December
@@ -1264,7 +1272,7 @@ NS-1201	Export Your Spreadsheet	PDF: Advanced Options > Accessibility menu (Defa
 NS-1202	Export Your Spreadsheet	PDF: Print Setup button	-	In	NIMP-01 T035	mapped	T5	-	planned	rule	-	-
 NS-1203	Export Your Spreadsheet	Excel: Excel Worksheets, One per sheet or One per table, with Include a summary worksheet	-	In	NIMP-09 T194	differs	T5	-	planned	rule	B-141	NIMP-09 makes one worksheet for each table; 16.0 offers one for each sheet too
 NS-1204	Export Your Spreadsheet	Excel: Require password to open	-	In	NIMP-09 T194	mapped	T5	-	planned	rule	-	-
-NS-1205	Export Your Spreadsheet	CSV: Create a file for each table or Combine tables into a single file; Include table names; Text Encoding	-	Out	NIMP-10 T033	differs	-	-	out	rule	B-149	D-019 leaves the export to CSV out, and NIMP-10 and the note of T033 still plan it: the maker decides
+NS-1205	Export Your Spreadsheet	CSV: Create a file for each table or Combine tables into a single file; Include table names; Text Encoding	-	In	NIMP-10 T033	mapped	T5	-	planned	rule	-	In the scope of Desk Tables by D-053; NIMP-10 now has the two ways of the dialog of 16.0
 NS-1206	Export Your Spreadsheet	TSV: the options of CSV	-	Out	T033	-	-	-	out	rule	-	D-019
 NS-1207	Export Your Spreadsheet	Numbers '09: Require password to open, and the notice that this export will be discontinued in a later version of Numbers	-	Out	T033	-	-	-	out	rule	-	D-019
 NS-1208	Print view	File > Print… turns the window into the print view: the pages at the left and Print Setup at the right	-	In	NINT-05 NIMP-01 T035	mapped	T5	-	planned	rule	-	-
@@ -1428,7 +1436,7 @@ NS-1362	Guide: review and files	Check spelling	-	In	NOBJ-07 T177	mapped	T3	-	pla
 NS-1363	Guide: review and files	Set author name and comment color	-	In	NXVI-29 T175	added	T3	-	planned	rule	-	-
 NS-1364	Guide: review and files	Highlight text	-	In	NXVI-62 T143	added	T4	-	planned	rule	-	-
 NS-1365	Guide: review and files	Add and print comments	-	In	NCEL-11 NXVI-28 T092 T174	added	T2 T3	-	planned	rule	-	-
-NS-1366	Guide: review and files	Send a spreadsheet	-	Out	NIMP-12 T036	differs	-	-	out	rule	B-149	T036 leaves sending out (D-004), and NIMP-12 still plans Send by Mail through the email portal for phase 7, as EXP-12 does in Desk Writer: the maker decides
+NS-1366	Guide: review and files	Send a spreadsheet	-	Out	T036	-	-	-	out	rule	-	Sending stays out (D-004), as the maker said again on 17 December (D-054); NIMP-12 is marked out of scope
 NS-1367	Guide: review and files	Intro to collaboration; Invite others to collaborate; Collaborate on a shared spreadsheet; See the latest activity in a shared spreadsheet; Change a shared spreadsheet's settings; Stop sharing a spreadsheet; Shared folders and collaboration; Use Box to collaborate	-	Out	T180	-	-	-	out	rule	-	-
 NS-1368	Guide: review and files	Use iCloud with Numbers; Transfer spreadsheets with AirDrop; Transfer spreadsheets with Handoff	-	Out	T181	-	-	-	out	rule	-	-
 NS-1369	Guide: review and files	Transfer spreadsheets with the Finder	-	NA	-	-	-	-	n/a	rule	-	Files of an iPhone in the Finder (D-005)
@@ -1764,7 +1772,7 @@ NS-1698	Only in Numbers '09	View > Show Print View, Show Layout	-	In	NINT-05 NIM
 NS-1699	Only in Numbers '09	View > New Inspector	-	In	NINT-09 T005	mapped	B1	One Inspector in the window	by decision	rule	-	Numbers '09 opens several Inspector windows; Numbers 16.0 and Desk have one pane (D-008)
 NS-1700	Only in Numbers '09	View > Show Document Warnings	-	In	NINT-15 T012	mapped	T2	-	planned	rule	-	Numbers 16.0 shows the warnings in a sheet when the file opens
 NS-1701	Only in Numbers '09	View > Show Media Browser, Show Colors, Show Adjust Image	-	In	NINT-14 T011 T157	mapped	T4	-	planned	rule	-	In Numbers 16.0 the Media button of the toolbar and the Image tab hold them
-NS-1702	Only in Numbers '09	Share > Send via Mail > Numbers, Excel, PDF	-	Out	NIMP-12 T036	differs	-	-	out	rule	B-149	T036 leaves sending out (D-004), and NIMP-12 still plans it: the maker decides
+NS-1702	Only in Numbers '09	Share > Send via Mail > Numbers, Excel, PDF	-	Out	T036	-	-	-	out	rule	-	Sending stays out (D-004, D-054); NIMP-12 is marked out of scope
 NS-1703	Only in Numbers '09	Insert > Table > Sums Checklist, the sixth kind of table	-	In	NTAB-05 T051	mapped	T1	-	planned	rule	-	Numbers 16.0 has five kinds: Headers, Basic, Plain, Sums and Checklist
 NS-1704	Only in Numbers '09	Edit > Find > Use Selection for Find, Jump to Selection	Cmd-E, Cmd-J	In	NOBJ-08 T173	mapped	T3	-	planned	rule	-	Not in the Find submenu of Numbers 16.0
 NS-1705	Only in Numbers '09	Format > Shape > Smooth Path, Sharpen Path	-	In	NOBJ-10 T161	mapped	T4	-	planned	rule	-	Numbers 16.0 makes each point smooth, sharp or Bézier with Format > Shapes and Lines

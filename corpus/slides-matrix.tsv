@@ -151,7 +151,7 @@ KEXP-04	8	Export PowerPoint	Share > Export > PPT. Bulleted text may be lost, and
 KEXP-05	8	Export PDF	Export > PDF, with the print options, for reading on screen and without margins. For printing, the guide recommends Print > Save as PDF. Hyperlinks stay active.	253–254	EXP-05	Application	
 KEXP-06	8	Export images	JPEG (with quality), PNG or TIFF, of all slides or a range, and optionally one image per build stage. The files come out numbered (name.001, name.002).	254	Keynote only	Application	
 KEXP-07	8	Export HTML	All slides or a selection, an optional image per build stage, links to the first, previous and next slide, and the format and quality of the images.	254–255	Keynote only	Application	
-KEXP-08	8	Send by email	Share > Send via Email attaches a Keynote, PowerPoint or PDF version in Mail. Documents with a password go protected, and PDF and PowerPoint have no password.	260–261	EXP-12	Application	
+KEXP-08	-	Send by email	Share > Send via Email attaches a Keynote, PowerPoint or PDF version in Mail. Documents with a password go protected, and PDF and PowerPoint have no password.	260–261	EXP-12	Out of scope: sending is left out (D-004, D-054)	
 KEXP-09	-	YouTube, iDVD, iPhoto, iWeb, iTunes, iPod and GarageBand	Sending directly as a video or an album, with recorded or fixed timing and optional audio. The video itself is covered by KEXP-03.	255–260	EXP-13	Out of scope: Apple programs and services	
 KEXP-10	-	iChat Theater	Showing the presentation in an iChat video chat.	260	Keynote only	Out of scope: iChat discontinued	
 KEXP-11	-	iWork.com (beta)	Publishing for viewing in the browser, without recorded narration, self-playing and some effects.	261–265	EXP-11	Out of scope: service shut down	
