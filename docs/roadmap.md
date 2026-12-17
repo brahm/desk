@@ -78,7 +78,7 @@ W2 resumed the same day.
 | **T2** Tables: cells and formulas | Formats and cell controls, the function browser, the functions of 15.4 that need no network, arrays that spill, the formula list of '09 | 32 | 4 |
 | **T3** Tables: organize | Sort, quick and full filters, categories, pivot tables, search inside formulas | 12 | 3 |
 | **T4** Tables: charts, text and objects | Chart types and styles of 15, and the text and object features shared with Writer | 52 | 4 |
-| **T5** Tables: files and print | Open `.xlsx`, `.numbers` of '09 and current; export `.xlsx` and PDF; print view; templates | 26 | 5 |
+| **T5** Tables: files and print | Open `.xlsx`, `.numbers` of '09 and current; export `.xlsx`, PDF and CSV (D-053); print view; templates | 26 | 5 |
 | **S1** Slides: presentations and themes | ODP read and written; themes, masters and layouts; the check of what Slides inherits from Writer (B-002); views | 35 | 4 |
 | **S2** Slides: text, objects, media | The text, object, sound and video features, shared with Writer and new in 15 | 58 | 3 |
 | **S3** Slides: animation | The transition and build engine, Magic Move, the effects of '09 kept by D-003 | 9 | 5 |

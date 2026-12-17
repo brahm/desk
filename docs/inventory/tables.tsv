@@ -33,7 +33,7 @@ T029	3.2 Spreadsheets, templates and files	Lock spreadsheet	Different	15.4	D-001
 T030	3.2 Spreadsheets, templates and files	Document information (author, title, keywords, comments)	Only '09	'09, in the form of the 15	D-002	In	Missing	-	T5	Information for search (NDOC-13, phase 1)
 T031	3.2 Spreadsheets, templates and files	Reduce file size	Different	15.4	D-001	In	Started	-	T5	Reduce media exists in Writer
 T032	3.2 Spreadsheets, templates and files	Open and import	Different	15.4, plus what the '09 did	D-001, D-003	In	Missing	-	T5	Open ODS, Numbers '09, Excel, CSV (phases 1 and 7)
-T033	3.2 Spreadsheets, templates and files	Export	Different	15.4	D-001	In	Missing	D-019	T5	D-019: only ODF, Microsoft Office, PDF and EPUB. Export PDF, Excel, CSV (phase 7)
+T033	3.2 Spreadsheets, templates and files	Export	Different	15.4	D-001	In	Missing	D-019	T5	D-019: only ODF, Microsoft Office, PDF and EPUB, and CSV in Desk Tables alone (D-053). Export PDF, Excel, CSV (phase 7)
 T034	3.2 Spreadsheets, templates and files	Address Book data	Only '09	'09, in the form of the 15	D-002	In	Missing	-	T5	GNOME Contacts in tables (NCON, phase 8)
 T035	3.2 Spreadsheets, templates and files	Print	Different	15.4, plus what the '09 did	D-001, D-003	In	Missing	-	T5	Print and Print Preview (phase 7)
 T036	3.2 Spreadsheets, templates and files	Send 🌐 (in both)	Different	15.4	D-001	Out: AI, online or paid (D-004)	Out of scope	-	-	Send (online)

@@ -7885,6 +7885,44 @@ NXVI-05 and NXVI-61 say what the screen showed. *Consequences:* none
 for the plan: no row of the inventory and no phase changed. The test
 spreadsheet was closed without saving.
 
+**The maker settles CSV and sending, and the Mac reads the last nine
+rows of Numbers (17 December).** The maker answered the two questions
+of B-149. He also asked for B-146 to reach zero before T1, because what
+it reads serves the other apps of Desk too. *Decisions:* Desk Tables
+exports CSV, and Desk Tables alone, because the market expects it of a
+spreadsheet (D-053, which amends D-019). Sending by email stays out
+(D-054), and the matrix rows that still planned it are marked out of
+scope: NIMP-12, EXP-12 and KEXP-08. The maker agreed with Move To in
+Desk Tables, so D-051 is no longer an assumed decision. *How it was
+read:* the maker let the survey use the microphone and add Hebrew and
+Japanese to the languages of the system. The two languages were taken
+out when the reading ended. *What it found:* the second page of the
+table, chart and shape styles has a + in its first free place, which
+adds the style of what is selected. For a chart it asks first whether
+to use all the series styles or those of the visible series. The
+Record Audio panel shows the time and a waveform while it records, and
+then Edit, Play and Insert. Edit opens a sheet where two handles trim
+the recording. With Japanese, the Text tab gains Vertical Text, and
+Edit > Transformations gains Rotate to Horizontal and Full Width
+Characters, all at once. With Hebrew, the sheet pane gains Reverse
+Sheet Direction at once. Table > Reverse Table Direction, Format >
+Text > Reverse Text Direction and Format > Sheet > Reverse Sheet
+Direction show when Numbers is reopened, with Table Direction in the
+Table tab and a direction button in the Text tab. A reversed sheet
+mirrors its tables and leaves the other objects where they are. Paste
+and Preserve Style gave what Paste and Match Style gives in seven
+cases, in cells and in text. *What the agent assumed:* Desk has one
+command for the two (D-055), until a case tells them apart. *What
+changed:* the survey went from 1,738 to 1,746 rows. One row is
+unchecked, where six were: the MCP server of Numbers (B-148). B-146
+and B-149 are closed. NIMP-10 has the two ways of the CSV dialog of
+16.0, and seven NXVI rows say what the screen showed. *Consequences:*
+no item and no day is added, since T033 already planned CSV in T5.
+*What is left:* the dragging of a style to another place is recorded
+from the guide. On the screen a style lifted and went back to its
+place in three drops. Two rows wait for the Lion virtual machine
+(B-147).
+
 **The 26 kinds of chart and the image join the survey (16 December).**
 The Mac wrote the Format pane of every kind of chart of Pages 16.0,
 2D, 3D and interactive, with the parts of a chart that a click
