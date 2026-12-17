@@ -1,11 +1,12 @@
 # SPDX-FileCopyrightText: 2026 Desk contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
-# The survey of Numbers 16.0 against Desk Tables, of 16 December 2026:
-# one row for each menu item, control of the Format and Organize
-# sidebars, setting, toolbar button, card of the template chooser,
-# function, shortcut, context menu item and handle of Numbers, one for
-# each topic of its guide, and what Desk Tables has for it. The side of
+# The survey of Numbers 16.0 against Desk Tables, of 16 and 17
+# December 2026: one row for each menu item, control of the Format and
+# Organize sidebars, setting, toolbar button, card of the template
+# chooser, function, shortcut, context menu item and handle of Numbers,
+# one for each topic of its guide, and what Desk Tables has for it. A
+# row keeps its id from one reading to the next. The side of
 # Numbers was read on the Mac of the maker (Numbers 16.0, build
 # 7052.0.68) and in the guides of Apple; the rows under "Only in
 # Numbers '09" are what Numbers 16.0 no longer has and Desk keeps
@@ -75,7 +76,7 @@ NS-0042	Edit	Copy	Cmd-C	In	NCEL-10 T079	mapped	T2	-	planned	rule	-	-
 NS-0043	Edit	Copy Snapshot	-	In	NXVI-43 T102	added	T3	-	planned	rule	-	Pastes a new table with the values and no formulas, named after the source with Snapshot; it is not a picture
 NS-0044	Edit	Paste	Cmd-V	In	NCEL-10 T079	mapped	T2	-	planned	rule	-	-
 NS-0045	Edit	Paste and Match Style	Option-Shift-Cmd-V	In	NEST-04 T079	mapped	T2	-	planned	rule	-	-
-NS-0046	Edit	Paste and Preserve Style	-	In	NEST-04 T079	mapped	T2	-	unchecked	none	B-146	Shows in place of Paste and Match Style with Option held; seen by the accessibility bus, and what it pastes was not run
+NS-0046	Edit	Paste and Preserve Style	-	In	NEST-04 T079	mapped	T2	-	planned	rule	B-146	Shows in place of Paste and Match Style with Option held. Run on 17 December with a linked word of a shape pasted into a text box: Paste kept the link and its character style and took the font, the size and the colour of the paragraph it went to; Paste and Match Style and Paste and Preserve Style both gave plain text of that paragraph, so what Preserve keeps that Match drops was not seen
 NS-0047	Edit	Paste Formula Results	Shift-Cmd-V	In	NFOR-13 T079	mapped	T2	-	planned	rule	-	-
 NS-0048	Edit	Delete	-	In	NCEL-01 T080	mapped	T2	-	planned	rule	-	-
 NS-0049	Edit	Clear All	-	In	NCEL-01 T080	mapped	T2	-	planned	rule	-	-
@@ -248,7 +249,7 @@ NS-0215	Format	Copy Style	Option-Cmd-C	In	NTAB-10 NEST-04 T069	mapped	T1	Format 
 NS-0216	Format	Paste Style	Option-Cmd-V	In	NTAB-10 NEST-04 T069	mapped	T1	Format pane > Cell > More Cell Options > Paste Style, inactive	planned	rule	-	-
 NS-0217	Format	Conditional Highlighting…	-	In	NCEL-06 T090	mapped	T2	-	planned	rule	-	-
 NS-0218	Format	Add Link > Webpage, Email, Phone Number, Sheet	Cmd-K	In	NOBJ-06 NXVI-65 T093 T154	added	T2 T4	-	planned	rule	-	NOBJ-06 has the webpage and the email; the key was not read on the screen
-NS-0219	Format	Edit Link	-	In	NOBJ-06 T154	mapped	T4	-	unchecked	none	B-146	Takes the place of Add Link when the selection has a link; seen by the accessibility bus, and its popover was not opened
+NS-0219	Format	Edit Link	Cmd-K	In	NOBJ-06 T154	mapped	T4	-	planned	rule	-	Takes the place of Add Link when the selection has a link, and opens the popover of the link; Remove Link is the item after it
 NS-0220	Format	Remove Link	-	In	NOBJ-06 T154	mapped	T4	-	planned	rule	-	-
 NS-0221	Format	Phonetic Guide Text…	-	In	NXVI-64 T148	added	T4	-	planned	rule	-	-
 NS-0222	Format	Remove Phonetic Guide Text	-	In	NXVI-64 T148	added	T4	-	planned	rule	-	-
@@ -303,7 +304,7 @@ NS-0270	Window	Show First Sheet	Option-Cmd-{	In	NXVI-11 T038	added	T1	-	planned	
 NS-0271	Window	Show Last Sheet	Option-Cmd-}	In	NXVI-11 T038	added	T1	-	planned	rule	-	-
 NS-0272	Window	Show Previous Tab	Ctrl-Shift-Tab	In	NGNM-11 T016	mapped	B1	Ctrl+Page Up, Shift+Ctrl+Tab	same	presence	B-142	Listed in Keyboard Shortcuts; not run
 NS-0273	Window	Show Next Tab	Ctrl-Tab	In	NGNM-11 T016	mapped	B1	Ctrl+Page Down, Ctrl+Tab	same	presence	B-142	Listed in Keyboard Shortcuts; not run
-NS-0274	Window	Move Tab to New Window	-	In	NGNM-01 T016	mapped	B1	Drag the tab out of the window	unchecked	none	B-146	Not tried in this pass
+NS-0274	Window	Move Tab to New Window	-	In	NGNM-01 T016	mapped	B1	-	absent	code	B-136	In Numbers the tab in sight becomes a window of its own, with no tab bar; the item is inactive with one tab. Desk answers no create-window of its AdwTabView (crates/desk-ui/src/tabs.rs): a tab goes to another window of the app, and to no new one
 NS-0275	Window	Merge All Windows	-	In	NGNM-01 T016	mapped	B1	-	absent	screen	B-136	No command joins the windows in one (the same gap as in Desk Writer, B-127)
 NS-0276	Window	The list of the open windows	-	In	NGNM-01 T016	mapped	B1	The Open Documents button shows the tabs of the window	moved	screen	B-136	The windows are those of GNOME Shell
 NS-0277	Help	Search	-	In	NGNM-10 T001	mapped	T3	Main Menu > Search Commands… (Ctrl+/)	moved	test	B-138	Finds a command and runs it; it does not search the help
@@ -573,7 +574,18 @@ NS-0540	Format: equation	Arrange tab	-	In	NOBJ-12 T172	mapped	T4	-	planned	rule	
 NS-0541	Format: image gallery	The object says to drag images to it and has a button that adds one	-	In	NXVI-68 T158	added	T4	-	planned	rule	-	-
 NS-0542	Format: image gallery	Gallery: Appearance (Title; Caption, one for each image or the same for all); the list Images	-	In	NXVI-68 T158	added	T4	-	planned	rule	-	-
 NS-0543	Format: image gallery	Arrange tab	-	In	NOBJ-12 T172	mapped	T4	-	planned	rule	-	-
-NS-0544	Format: movie, audio, web video	The panes of a movie and of a sound	-	In	NOBJ-11 T165	mapped	T4	-	unchecked	none	B-146	The pane needs a file or an address and was not read; it is that of Pages 16.0
+NS-1707	Format: movie, audio, web video	Movie: the tabs Style, Movie and Arrange	-	In	NOBJ-11 T165	mapped	T4	-	planned	rule	-	Read on the Mac on 17 December, with a test movie and a test sound that the survey made
+NS-1708	Format: movie, audio, web video	Movie > Style: Movie Styles, six thumbnails a page in two pages	-	In	NOBJ-11 NXVI-77 T165 T169	added	T4	-	planned	rule	-	Read on the Mac on 17 December, with a test movie and a test sound that the survey made
+NS-1709	Format: movie, audio, web video	Movie > Style: Border (a colour and the menu No Border, Line, Picture Frame); Shadow; Reflection; Opacity	-	In	NOBJ-11 NOBJ-13 T165 T166	mapped	T4	-	planned	rule	-	Read on the Mac on 17 December, with a test movie and a test sound that the survey made
+NS-1710	Format: movie, audio, web video	Movie > Style: Title, with the menu of its place, and Caption	-	In	NOBJ-11 NXVI-76 T165 T168	added	T4	-	planned	rule	-	Read on the Mac on 17 December, with a test movie and a test sound that the survey made
+NS-1711	Format: movie, audio, web video	Movie > Movie: File Info, with the name of the file and a folder button that replaces it	-	In	NOBJ-11 T165	mapped	T4	-	planned	rule	-	Read on the Mac on 17 December, with a test movie and a test sound that the survey made
+NS-1712	Format: movie, audio, web video	Movie > Movie: Controls (rewind, play, fast forward); Volume, a slider	-	In	NOBJ-11 T165	mapped	T4	-	planned	rule	-	Read on the Mac on 17 December, with a test movie and a test sound that the survey made
+NS-1713	Format: movie, audio, web video	Movie > Movie: Edit Movie, closed at first: Trim, a bar with two ends and the start and end times to the thousandth of a second; Poster Frame, a slider with its time	-	In	NOBJ-11 T165	mapped	T4	-	planned	rule	-	Read on the Mac on 17 December, with a test movie and a test sound that the survey made
+NS-1714	Format: movie, audio, web video	Movie > Movie: Repeat (None, Loop, Loop Back and Forth); Description, a text area	-	In	NOBJ-11 T165	mapped	T4	-	planned	rule	-	Read on the Mac on 17 December, with a test movie and a test sound that the survey made
+NS-1715	Format: movie, audio, web video	Movie > Arrange: as a shape, with Original Size	-	In	NOBJ-11 NOBJ-12 T165 T172	mapped	T4	-	planned	rule	-	Read on the Mac on 17 December, with a test movie and a test sound that the survey made
+NS-1716	Format: movie, audio, web video	Audio: the tabs Audio and Arrange, and no Style tab; the sound shows as a round dark button with a speaker	-	In	NOBJ-11 T165	mapped	T4	-	planned	rule	-	Read on the Mac on 17 December, with a test movie and a test sound that the survey made
+NS-1717	Format: movie, audio, web video	Audio > Audio: File Info; Controls; Volume; Edit Audio with Trim and no Poster Frame; Repeat (None, Loop, Loop Back and Forth); Description	-	In	NOBJ-11 T165	mapped	T4	-	planned	rule	-	Read on the Mac on 17 December, with a test movie and a test sound that the survey made
+NS-1718	Format: movie, audio, web video	Audio > Arrange: Back, Front, Backward, Forward; Align; Distribute; Position; Lock and Unlock; no Size, no Rotate and no Group, and a sound selected with another object leaves Group inactive	-	In	NOBJ-11 NOBJ-12 T165 T172	mapped	T4	-	planned	rule	-	Read on the Mac on 17 December, with a test movie and a test sound that the survey made
 NS-0545	Format: movie, audio, web video	The pane of a web video	-	Out	T165	-	-	-	out	rule	-	Online (YouTube, Vimeo)
 NS-0546	Format: movie, audio, web video	The pane of a drawing	-	NA	T164	-	-	-	n/a	rule	-	A drawing comes from an iPhone or iPad (D-005); T164 keeps the freehand drawing with the pointer
 NS-0547	Format: Text (shape or text box)	Paragraph Styles popover with +: Title, Subtitle, Heading, Heading Red, Body, Caption and more, down to Label	-	In	NXVI-58 T139	added	T4	-	planned	rule	-	-
@@ -581,7 +593,11 @@ NS-0548	Format: Text (shape or text box)	Character Styles popover with +: None, 
 NS-0549	Format: Text (shape or text box)	Spacing open: the menu Lines, At Least, Exactly, Between, with its value; Before Paragraph; After Paragraph	-	In	NOBJ-03 T140	mapped	T4	-	planned	rule	-	-
 NS-0550	Format: Text (shape or text box)	Bullets & Lists: List Styles popover with +: None, Bullet, Image, Lettered, Numbered	-	In	NOBJ-04 NXVI-58 T139 T141	added	T4	-	planned	rule	-	-
 NS-0551	Format: Text (shape or text box)	Bullets & Lists: the menu No Bullets, Text Bullets, Image Bullets, Numbers; Indent of the bullet and of the text	-	In	NOBJ-04 T141	mapped	T4	-	planned	rule	-	-
-NS-0552	Format: Text (shape or text box)	Drop Cap: the checkbox and the menu of styles	-	In	NXVI-61 T143	added	T4	-	unchecked	none	B-146	The menu of styles shows drawings and could not be opened: a window of another app covered it, and the second pass stopped before the retry
+NS-0552	Format: Text (shape or text box)	Drop Cap: the checkbox and the menu of styles	-	In	NXVI-61 T143	added	T4	-	planned	rule	-	Shows for the text of a shape; a text box that grows with its text did not show it
+NS-1719	Format: Text (shape or text box)	Drop Cap Styles popover: six ready styles in the first page (a light letter over three lines, a small raised one, a large heavy one, two heavy ones of two lines, a white letter on a dark box), and a second page of six empty places, the first with +	-	In	NXVI-61 T143	added	T4	-	planned	rule	-	-
+NS-1720	Format: Text (shape or text box)	Drop Cap on: Lines and Characters, each a field with a stepper, and the Options button	-	In	NXVI-61 T143	added	T4	-	planned	rule	-	-
+NS-1721	Format: Text (shape or text box)	Drop Cap Options: Lines Above; Text Wrap, two buttons (straight beside the letter, or around its shape); Extra Spacing in points; Outdent, a slider and a field in percent	-	In	NXVI-61 T143	added	T4	-	planned	rule	-	-
+NS-1722	Format: Text (shape or text box)	Drop Cap Options: Background Shape, a checkbox with a colour; checked, it shows Border (a menu, None at first), Character Scale and Corner Radius, two sliders in percent	-	In	NXVI-61 T143	added	T4	-	planned	rule	-	-
 NS-0553	Format: Text (shape or text box)	Layout: Columns (the count; the table of number, column width and gutter; Equal column width)	-	In	NOBJ-02 T142	mapped	T4	-	planned	rule	-	-
 NS-0554	Format: Text (shape or text box)	Layout: Text Inset	-	In	NOBJ-02 T140	mapped	T4	-	planned	rule	-	-
 NS-0555	Format: Text (shape or text box)	Layout: Indents (First, Left, Right)	-	In	NOBJ-03 T140	mapped	T4	-	planned	rule	-	-
@@ -1209,13 +1225,27 @@ NS-1176	Context menu: shape, text, image	Image: Remove Background, Reset Backgro
 NS-1177	Context menu: shape, text, image	Image: Remove Watermarks; Edit in Pixelmator Pro; Generate from Image; Super Resolution	-	Out	T159 T199	-	-	-	out	rule	-	-
 NS-1178	Context menu: shape, text, image	Equation: the items of an image, with Edit Equation… and no Edit Mask	-	In	NOBJ-14 NXVI-67 T153	added	T4	-	planned	rule	-	-
 NS-1179	Context menu: shape, text, image	Image gallery: Bring to Front, Send to Back; Align; Distribute; Cut, Copy, Paste, Duplicate, Lock	-	In	NXVI-68 T158	added	T4	-	planned	rule	-	-
-NS-1180	Context menu: shape, text, image	Movie, audio and group: their context menus were not read	-	In	NOBJ-11 NOBJ-12 T165 T172	mapped	T4	-	unchecked	none	B-146	The survey inserts no file of the maker and does not use the microphone; the group menu was left for the turn on the Mac
-NS-1181	Context menu: a style thumbnail	Table style: Clear Overrides and Apply Style	-	In	NEST-02 T068	mapped	T1	-	planned	rule	B-146	From the guide of Numbers 16.0; the menu of a style was not opened on the screen
-NS-1182	Context menu: a style thumbnail	Table style: Create Style from Image, which makes a style with the colours of an image; an image dragged to the styles does the same	-	In	NEST-06 T068	differs	T1	-	planned	rule	B-146 B-141	From the guide; NEST-06 makes a style from the table alone
-NS-1183	Context menu: a style thumbnail	Table style: Redefine Style from Selection; Delete Style	-	In	NEST-03 NEST-06 T068	mapped	T1	-	planned	rule	B-146	From the guide of Numbers 16.0; the menu of a style was not opened on the screen
-NS-1184	Context menu: a style thumbnail	The + after the last table style adds the style of the table selected; a style is dragged to another place or page	-	In	NEST-06 T068	mapped	T1	-	planned	rule	B-146	From the guide of Numbers 16.0; the menu of a style was not opened on the screen
-NS-1185	Context menu: a style thumbnail	Chart style: Create Style from Image; Redefine Style from Selection; Delete Style; the + after the last style; dragging to reorder	-	In	NXVI-48 T127	added	T4	-	planned	rule	B-146	From the guide of Numbers 16.0; the menu of a style was not opened on the screen
-NS-1186	Context menu: a style thumbnail	Object style: Apply Shape Style Only; Redefine Style from Selection; Delete Style; the + after the last style; dragging to reorder	-	In	NXVI-77 T169	added	T4	-	planned	rule	B-146	From the guide of Numbers 16.0; the menu of a style was not opened on the screen
+NS-1723	Context menu: shape, text, image	Movie: Bring to Front (inactive when it was read), Send to Back; Align Objects; Distribute Objects; Cut, Copy, Paste, Duplicate, Lock; Replace > Choose File	-	In	NOBJ-11 NOBJ-12 T165 T172	mapped	T4	-	planned	rule	-	Read on the Mac on 17 December; the menu of a movie has no Add Link
+NS-1724	Context menu: shape, text, image	Movie: Replace > Search Content Hub	-	Out	T011 T199	-	-	-	out	rule	-	New in 16.0
+NS-1725	Context menu: shape, text, image	Audio: the items of a movie, with no Replace	-	In	NOBJ-11 NOBJ-12 T165 T172	mapped	T4	-	planned	rule	-	Read on the Mac on 17 December
+NS-1726	Context menu: shape, text, image	Group: Group (inactive), Ungroup; Bring to Front, Send to Back; Align Objects; Distribute Objects; Cut, Copy, Paste, Duplicate, Lock; Add Link > Webpage, Email, Phone Number, Sheet	-	In	NOBJ-12 NOBJ-06 NXVI-65 T154 T172	added	T4	-	planned	rule	-	Read on the Mac on 17 December
+NS-1727	Context menu: shape, text, image	Movie, audio and group: Take Photo, Scan Documents, Add Sketch under the name of an iPhone	-	NA	-	-	-	-	n/a	rule	-	Continuity Camera (D-005)
+NS-1728	Context menu: a style thumbnail	Table style: Apply Table Style; Clear Overrides and Apply Style	-	In	NEST-02 T068	mapped	T1	-	planned	rule	-	Read on the Mac on 17 December
+NS-1182	Context menu: a style thumbnail	Table style: Create Style from Image, which makes a style with the colours of an image; an image dragged to the styles does the same	-	In	NEST-06 T068	differs	T1	-	planned	rule	B-141	The item was read on the screen and not run; NEST-06 makes a style from the table alone
+NS-1183	Context menu: a style thumbnail	Table style: Redefine Style from Selection; Delete Style	-	In	NEST-03 NEST-06 T068	mapped	T1	-	planned	rule	-	Read on the Mac on 17 December
+NS-1184	Context menu: a style thumbnail	The + after the last table style adds the style of the table selected; a style is dragged to another place or page	-	In	NEST-06 T068	mapped	T1	-	planned	rule	B-146	From the guide of Numbers 16.0; the second page of the styles was not opened on the screen
+NS-1729	Context menu: a style thumbnail	Chart style: Apply Chart Style; Redefine Style from Selection; Create Style from Image; Delete Style	-	In	NXVI-48 T127	added	T4	-	planned	rule	-	Read on the Mac on 17 December
+NS-1730	Context menu: a style thumbnail	Chart style: the + after the last style; dragging to reorder	-	In	NXVI-48 T127	added	T4	-	planned	rule	B-146	From the guide of Numbers 16.0; the second page of the styles was not opened on the screen
+NS-1731	Context menu: a style thumbnail	Object style, on a shape: a first item that applies the style of the shape with its default text; Apply Shape Style Only; Redefine Style from Selection; Create Style from Image; Delete Style	-	In	NXVI-77 T169	added	T4	-	planned	rule	-	Read on the Mac on 17 December
+NS-1732	Context menu: a style thumbnail	Object style, on a movie: Apply Movie Style; Redefine Style from Selection; Delete Style	-	In	NOBJ-11 NXVI-77 T165 T169	added	T4	-	planned	rule	-	Read on the Mac on 17 December
+NS-1733	Context menu: a style thumbnail	Object style: the + after the last style; dragging to reorder	-	In	NXVI-77 T169	added	T4	-	planned	rule	B-146	From the guide of Numbers 16.0; the second page of the styles was not opened on the screen
+NS-1734	Link popover	A click on a text link, or on the round arrow badge at the lower right corner of an object with a link, opens a popover with the address, Edit and Open Link	-	In	NOBJ-06 NXVI-65 T154	added	T4	-	planned	rule	-	Read on the Mac on 17 December
+NS-1735	Link popover	Edit, and Add Link, show the popover of the link: Display (a text link alone), the Link menu (Webpage, Email, Phone Number, Sheet) and Remove	-	In	NOBJ-06 NXVI-65 T154	added	T4	-	planned	rule	-	Read on the Mac on 17 December
+NS-1736	Link popover	Webpage: Address; Open Link	-	In	NOBJ-06 NXVI-65 T154	added	T4	-	planned	rule	-	Read on the Mac on 17 December
+NS-1737	Link popover	Email: To; Subject, optional; Compose Email	-	In	NOBJ-06 NXVI-65 T154	added	T4	-	planned	rule	-	Read on the Mac on 17 December
+NS-1738	Link popover	Phone Number: Number; Call	-	In	NOBJ-06 NXVI-65 T154	added	T4	-	planned	rule	-	Read on the Mac on 17 December
+NS-1739	Link popover	Sheet: the Sheet menu, with the sheets of the spreadsheet; Go to Sheet	-	In	NOBJ-06 NXVI-65 T154	added	T4	-	planned	rule	-	Read on the Mac on 17 December
+NS-1740	Link popover	A text link takes the character style Link, underlined	-	In	NOBJ-06 NXVI-58 T139 T154	added	T4	-	planned	rule	-	Read on the Mac on 17 December
 NS-1187	Comments	Insert > Comment opens a balloon beside the cell: the name of the author in the colour of the author, the text and Done	-	In	NCEL-11 T092 T174	mapped	T2 T3	-	planned	rule	-	Sidebar > Comments is there, with the empty state No Comments
 NS-1188	Comments	The cell with a comment has a marker at its corner	-	In	NCEL-11 T092 T174	mapped	T2 T3	-	planned	rule	-	Sidebar > Comments is there, with the empty state No Comments
 NS-1189	Comments	The balloon of a saved comment: author; the time, with the menu Edit Comment and Delete Comment; the text; Reply; Delete; previous and next arrows	-	In	NCEL-11 T092 T174	mapped	T2 T3	-	planned	rule	-	Sidebar > Comments is there, with the empty state No Comments
@@ -1259,9 +1289,12 @@ NS-1226	File dialogs	Save as Template…: Add to Template Chooser, Save…, Canc
 NS-1227	File dialogs	Advanced > Language & Region…: Language menu, Region menu, a sample of date, time, number and currency, Cancel, OK	-	In	NXVI-04 T149	added	T4	-	planned	rule	-	-
 NS-1228	File dialogs	Rename…, Move To… and Share… on a spreadsheet never saved open the save sheet: Save As, Tags, Where, Cancel, Save	-	In	NDOC-07 NXVI-02 NXVI-03 T022 T023 T200	added	T5	-	planned	rule	-	-
 NS-1229	File dialogs	Reduce File Size… with no media: an alert says the size cannot be reduced	-	In	NXVI-05 T031	added	T5	-	planned	rule	-	-
-NS-1230	File dialogs	Reduce File Size… with media: the choices of images, movies and audio, Reduce This File or Reduce a Copy	-	In	NXVI-05 T031	added	T5	-	unchecked	none	B-146	Not read on the screen: the survey inserts no file of the maker; the options are those of the guide
+NS-1741	File dialogs	Reduce File Size… with media: a line with the current and the estimated size; General: Scale down and convert images, Remove trimmed parts of movies and audio, both checked	-	In	NXVI-05 T031	added	T5	-	planned	rule	-	Read on the Mac on 17 December, and cancelled
+NS-1742	File dialogs	Reduce File Size… with media: Movie Format (Highest compatibility (H.264) at first, High efficiency (HEVC), Preserve original format); Movie Quality (4K, 1080p at first, Low Quality, Smaller File); a notice on HEVC and older devices with More Info…	-	In	NOBJ-11 NXVI-05 T031 T165	added	T5 T4	-	planned	rule	-	-
+NS-1743	File dialogs	Reduce File Size… with media: Reduce This File; Cancel; Reduce a Copy, the default	-	In	NXVI-05 T031	added	T5	-	planned	rule	-	-
 NS-1231	File dialogs	Revert To > Browse All Versions…	-	In	NDOC-10 T024	mapped	T5	-	planned	rule	-	A spreadsheet never saved shows no versions
-NS-1232	File dialogs	Close with changes not saved: the question to save	-	In	NDOC-07 NGNM-03 T022	mapped	T5	-	unchecked	none	B-146	Not read: the maker closed the test spreadsheet; to be read when the survey closes its own
+NS-1744	File dialogs	Close with changes not saved: a spreadsheet never saved asks Do you want to keep this new document?, with Save As, Tags and Where, and the buttons Delete, Cancel and Save	-	In	NDOC-07 NGNM-03 T022	mapped	T5	-	planned	rule	-	Read on the Mac on 17 December. Desk Tables saves no document yet and closes the tab at once (ask_close in crates/desk-ui/src/tables/window.rs)
+NS-1745	File dialogs	Close: a new spreadsheet with no change closes with no question	-	In	NDOC-07 NGNM-03 T022	mapped	T5	-	planned	rule	-	-
 NS-1233	File dialogs	The Share sheet and Activity Settings	-	Out	T180	-	-	-	out	rule	-	-
 NS-1234	File dialogs	Open…: the file dialog of the system	-	In	NDOC-04 T032	mapped	T5	-	planned	rule	-	GNOME has its own (GtkFileDialog)
 NS-1235	File dialogs	The Colors window and the Fonts window of macOS	Shift-Cmd-C, Cmd-T	In	NINT-14 T012	mapped	T2	-	planned	rule	-	Desk uses the colour and font dialogs of GTK
@@ -1377,7 +1410,7 @@ NS-1344	Guide: objects	Save a shape to the shapes library	-	In	NXVI-73 T160	adde
 NS-1345	Guide: objects	Add 3D objects	-	In	NXVI-75 T163	added	T4	-	planned	rule	-	-
 NS-1346	Guide: objects	Add lines and arrows	-	In	NOBJ-10 NOBJ-12 T162	mapped	T4	-	planned	rule	-	-
 NS-1347	Guide: objects	Animate, share, or save drawings	-	NA	T164	-	-	-	n/a	rule	-	Drawings come from an iPhone or iPad (D-005); T164 keeps the freehand drawing with the pointer
-NS-1348	Guide: objects	Add video and audio; Edit video and audio	-	In	NOBJ-11 T165	mapped	T4	-	unchecked	none	B-146	The panes of a movie and of a sound were not read on the screen: the survey inserts no file of the maker
+NS-1348	Guide: objects	Add video and audio; Edit video and audio	-	In	NOBJ-11 T165	mapped	T4	-	planned	rule	-	-
 NS-1349	Guide: objects	Record audio	-	In	NXVI-71 T165	added	T4	-	planned	rule	-	-
 NS-1350	Guide: objects	Set movie and image formats	-	In	NOBJ-11 T165	mapped	T4	-	planned	rule	-	-
 NS-1351	Guide: objects	Use rulers	-	In	NXVI-79 T171	added	T4	-	planned	rule	-	-

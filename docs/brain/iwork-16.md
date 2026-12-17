@@ -3,7 +3,7 @@
 > Pages, Numbers and Keynote 16.0 add one feature for everyone, the Keynote Interchange Format (`.keyx`). The rest of what is new needs the Apple Creator Studio subscription: the assistant, MCP for external AI agents and premium videos. Nothing of 15.4 was removed or moved to the subscription (D-045).
 
 Tags: iwork, target, reference, mcp, keynote, numbers, pages
-Updated: 2026-12-16
+Updated: 2026-12-17
 
 ## What we know
 
@@ -57,6 +57,14 @@ Updated: 2026-12-16
   service and are out of scope (T106).
   [`corpus/numbers-survey.tsv`](../../corpus/numbers-survey.tsv) has one
   row for each, and for each menu item, control and shortcut of Numbers.
+- In Numbers 16.0, Drop Cap shows for the text of a shape and not for a
+  text box that grows with its text. A sound joins no group. Paste and
+  Preserve Style is the Option form of Paste and Match Style, and what
+  it keeps was not seen (B-146).
+- A reading on the Mac that needs a movie or a sound uses the test media
+  that the survey made, never a file of the maker. In the background
+  the Mac refuses the menu items that touch the clipboard, and a
+  context menu or a file panel needs the whole screen.
 
 ## Why it matters
 
