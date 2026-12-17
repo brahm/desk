@@ -8,10 +8,9 @@ Updated: 2026-12-17
 ## What we know
 
 - The machine has Pages 4.3, Numbers 2.3 and Keynote 5.3, in English.
-  It runs under QEMU on the maker's PC, off when nobody uses it. A
-  session on that PC starts it, captures its screen and sends it keys
-  and clicks. The scripts are in the folder `desk-vm/lion-ui`, beside
-  the repository.
+  It runs under QEMU on the maker's PC. A session on that PC starts it,
+  captures its screen and sends it keys and clicks. Its files are in
+  the folder `desk-vm/lion-ui` of that PC.
 - Started with `QEMU_EXTRA="-snapshot"`, QEMU drops every write when
   the machine is turned off. Test documents, test contacts and the list
   of Open Recent go with it, so nothing has to be removed by hand. The
@@ -21,8 +20,8 @@ Updated: 2026-12-17
   and in the matrix.
 - The machine has no printer. The margins that Use Printer Margins
   shows there are those of Any Printer with US Letter.
-- On Lion, an iWork '09 app saves its document by itself when another
-  app comes to the front. A check that needs an unsaved change, such
+- On Lion, Numbers 2.3 saves its document by itself when another app
+  comes to the front. A check that needs an unsaved change, such
   as the refresh of a linked chart, has to look at the change before
   the other app is brought forward.
 - A chart copied just after a save made by a script kept a link to a
