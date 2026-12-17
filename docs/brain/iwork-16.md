@@ -65,9 +65,11 @@ Updated: 2026-12-17
 - Numbers shows some commands only when the system has a language of
   their kind. With Japanese: Vertical Text, Rotate to Horizontal, Full
   Width Characters. With Hebrew: the direction of a sheet, of a table
-  and of a text. The controls of the Format sidebar and the items of
-  Edit > Transformations show as soon as the language is added, and the
-  other menu items when Numbers is reopened. The list of the menus that
+  and of a text. Vertical Text, the two items of Edit > Transformations
+  and the Reverse Sheet Direction button of the sheet pane show as soon
+  as the language is added. The three menu items of direction, Table
+  Direction in the Table tab and the direction button of the Text tab
+  show when Numbers is reopened. The list of the menus that
   the accessibility of macOS gives has these items even when they are
   hidden, so it does not tell whether they show: the open menu does.
 - On the Mac a click with Option held, or Option and Return on the item

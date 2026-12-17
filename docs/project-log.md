@@ -7887,8 +7887,8 @@ spreadsheet was closed without saving.
 
 **The maker settles CSV and sending, and the Mac reads the last nine
 rows of Numbers (17 December).** The maker answered the two questions
-of B-149. He also asked for B-146 to reach zero before T1, because what
-it reads serves the other apps of Desk too. *Decisions:* Desk Tables
+of B-149, and asked for B-146 to reach zero before T1, because what it
+reads serves the other apps of Desk too. *Decisions:* Desk Tables
 exports CSV, and Desk Tables alone, because the market expects it of a
 spreadsheet (D-053, which amends D-019). Sending by email stays out
 (D-054), and the matrix rows that still planned it are marked out of

@@ -71,10 +71,10 @@ follows the GNOME HIG and marks it for review at each new Libadwaita
 | Microsoft Office, current | `.docx`, `.xlsx`, `.pptx` | None |
 | LibreOffice and OpenOffice, current | ODF as they write it | ODT only |
 
-- Desk exports to four targets only (D-019): ODF as LibreOffice and
+- Desk exports to four targets (D-019): ODF as LibreOffice and
   OpenOffice read it, Microsoft Office (`.docx`, `.xlsx`, `.pptx`), PDF and
   EPUB. It does not write iWork files.
-- Desk Tables also exports CSV, because the market expects it of a
+- Desk Tables exports CSV as well, because the market expects it of a
   spreadsheet (D-053). The other two apps do not.
 - The other exports of iWork are out of scope by D-019 and stay
   marked in the matrices: RTF, plain text, TSV, images, movie,
