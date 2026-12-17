@@ -35,7 +35,7 @@ S031	3.2 Documents, themes and files	Reduce file size	Different	15.4	D-001	In	St
 S032	3.2 Documents, themes and files	Open formats	Different	15.4	D-001	In	Missing	-	S1	Open ODP, Keynote '09 and PowerPoint (phases 1 and 8)
 S033	3.2 Documents, themes and files	Language and region per presentation	Only 15	15.4	D-001	In	Missing	-	S1	Language per presentation
 S034	3.2 Documents, themes and files	Recent files	Equal	Equal in both	-	In	Started	-	S1	GTK recent files
-S201	3.2 Documents, themes and files	Move To (in 15)	Only 15	16.0	D-056	In	Missing	-	S1	File > Move To… moves the file of the open presentation to another folder and keeps it open (KXVI-04). Desk renames the file from the title (S024) and has no command that moves it. Found by the survey of Keynote 16.0 (corpus/keynote-survey.tsv); Desk Writer has the same command as W180 and Desk Tables as T200
+S201	3.2 Documents, themes and files	Move To (in 15)	Only 15	16.0	D-057	In	Missing	-	S1	File > Move To… moves the file of the open presentation to another folder and keeps it open (KXVI-04). Desk renames the file from the title (S024) and has no command that moves it. Found by the survey of Keynote 16.0 (corpus/keynote-survey.tsv); Desk Writer has the same command as W180 and Desk Tables as T200
 S035	3.2 Documents, themes and files	New presentation from the Dock icon	Only 15	15.4	D-001	Not applicable to GNOME (D-005)	Not applicable	-	-	The Dock icon belongs to macOS
 S036	3.3 View and navigation	Slide navigator	Equal	Equal in both	-	In	Done	-	done	Slide navigator (KINT-07, KSLD-04)
 S037	3.3 View and navigation	Outline	Equal	Equal in both	-	In	Done	-	done	Outline (KINT-08)
@@ -159,7 +159,7 @@ S154	3.13 Presenting	Several presenters 🌐	Only 15	15.4	D-001	Out: AI, online 
 S155	3.13 Presenting	Present on FaceTime 🌐	Different	15.4	D-001	Out: AI, online or paid (D-004)	Out of scope	-	-	FaceTime (online)
 S156	3.13 Presenting	Touch Bar	Only 15	15.4	D-001	Not applicable to GNOME (D-005)	Not applicable	-	-	The Touch Bar is Apple hardware
 S157	3.13 Presenting	Pointer during the presentation	Equal	Equal in both	-	In	Missing	the window changes (D-008)	S4	Pointer during the presentation (phase 6)
-S202	3.13 Presenting	Links on text and objects (in both)	Different	16.0, plus what the '09 did	D-056	In	Missing	-	S4	A text, a shape, an image or another object becomes a link to a slide, a web page, an email message or a phone number, and a presentation can advance by links alone (KLNK-01 to KLNK-08). The matrix had the rows and the roadmap puts the links in S4, and the inventory lacked the item. Found by the survey of Keynote 16.0 (corpus/keynote-survey.tsv)
+S202	3.13 Presenting	Links on text and objects (in both)	Different	16.0, plus what the '09 did	D-057	In	Missing	-	S4	A text, a shape, an image or another object becomes a link to a slide, a web page, an email message or a phone number, and a presentation can advance by links alone (KLNK-01 to KLNK-08). The matrix had the rows and the roadmap puts the links in S4, and the inventory lacked the item. Found by the survey of Keynote 16.0 (corpus/keynote-survey.tsv)
 S158	3.14 Review and writing tools	Comments	Different	15.4	D-001	In	Missing	the window changes (D-008)	S2	Comments (phase 8)
 S159	3.14 Review and writing tools	Author name and color	Only 15	15.4	D-001	In	Missing	the window changes (D-008)	S2	Author name and color
 S160	3.14 Review and writing tools	Review highlight	Only 15	15.4	D-001	In	Missing	the window changes (D-008)	S2	Review highlight
