@@ -4350,6 +4350,184 @@ paragraph, and objects on a second page.
 
 ### 2026-12-17
 
+#### Surveyed Keynote 16.0 against Desk Slides and recorded what is missing or different (#450)
+
+_Requested by **Brahm** · [project thread](https://claude.ai/code/project/chan_017KF6G5hmnTDJdAwepgTSGL?thread=cmsg_017KF6G5hmnTDJdAwepgTSGL95uPiqB2cMdq6z4uHa7KKa)_
+
+##### What this changes
+
+The survey of Keynote 16.0 against Desk Slides is in the repository,
+made before phase S1 starts. It has 1,399 rows: one for each menu item,
+control of the sidebars, transition, build, action, setting, toolbar
+button, key of the slideshow, shortcut, context menu item and dialog of
+Keynote 16.0, and one for each topic of its guide. Each row says what
+Desk Slides has for it and how that was checked. Nothing was built.
+
+- `corpus/keynote-survey.tsv` is new. Of its rows, 1,280 are in scope,
+  85 are out (subscription, AI, an online service or an export that
+  D-019 leaves out) and 34 do not apply to GNOME.
+- Desk Slides opens no file and has no themes, animation or slideshow
+  yet, so 1,145 rows belong to a later phase: 187 to S1, 424 to S2, 194
+  to S3, 119 to S4, 212 to S5 and 9 to X1.
+- Of what Desk Slides has today, 57 rows are the same and 10 are in
+  another place. Fourteen differ, 11 are absent, 18 differ by a recorded
+  decision and 25 could not be read.
+- The matrix of Desk Slides was written from Keynote '09, and 377 rows
+  of the survey had no row in it. Sixty-seven rows entered
+  `corpus/slides-matrix.tsv` for them, KXVI-01 to KXVI-67, each with the
+  phase of its row of the inventory.
+- The rows KEXP-03, KEXP-06 and KEXP-07 of the matrix (the export of a
+  movie, of images and of HTML) still planned what D-019 leaves out.
+  They are marked out of scope, as S169, S171 and S172 already were.
+- The backlog gained B-152 to B-164, one row for each cluster of what is
+  left, in the phase that owns it.
+- The inventory gained S201 (File > Move To) and S202 (links on text and
+  objects, which the matrix and the roadmap had and the inventory
+  lacked). The rows S001, S004, S013, S042, S044 and S047 are marked for
+  review, since the survey found a gap in each. The notes of S015 and
+  S197 changed.
+- The test of the matrices in `desk-testkit` counts the 248 rows and
+  asks that a KXVI row name a phase of the roadmap.
+
+What weighs most for S1: the Document level of the Inspector of a
+presentation shows the pane of Desk Writer, the Preferences are those of
+Desk Writer, and the command search lists commands of a text document.
+Desk Slides has no Go To > Slide and no key for the next and the
+previous slide.
+
+The guides of 15.4 and 16.0 differ in three topics that only 16.0 has,
+all of the subscription or of AI. In the 80 topics whose text was
+compared, the new sentences are about the subscription, the Content Hub
+and the Keynote Interchange Format. No free feature was lost, and none
+moved to the subscription. The screen showed two changes that the guide
+does not tell: the library of shapes left the Shape button for the
+Content Hub, and the export to Keynote '09 says it will be discontinued.
+
+The design of the MCP of Desk (S197) has every point of the topic
+Connect external agents to Keynote. The guide names no tool of the
+server, so the tools could not be compared (B-164).
+
+##### Inventory rows and decisions
+
+S201 and S202 are new. The survey cites the rows S001 to S202 of
+`docs/inventory/slides.tsv`. It follows D-001 to D-005, D-011, D-019,
+D-020, D-022, D-045, D-046, D-047, D-052 and D-054.
+
+##### Decisions assumed
+
+- D-057 (assumed): File > Move To of Keynote 16.0 enters the scope as
+  S201, Missing, in S1, as D-048 and D-051 did for the same command of
+  Pages and Numbers. The links enter the inventory as S202, Missing, in
+  S4, where the roadmap had them. The KXVI rows take the phase of the
+  roadmap of their row of the inventory. KEXP-03, KEXP-06 and KEXP-07
+  are marked out of scope by D-019. The Help of Desk Slides waits for
+  S5. The scope went from 501 to 503 items.
+
+##### How it was tested
+
+- Of `scripts/check-all.sh`, the checks of the kit pass, and so do the
+  formatting, Clippy, the tests, the documentation, the dependency
+  rules, the minimum Rust version and the translations. The UI tests
+  run in the CI of the pull request.
+- The test of the matrices (`cargo test -p desk-testkit --lib`) passes
+  with the 248 rows.
+- The Keynote side was read on the Mac of the maker (Keynote 16.0,
+  build 7052.0.68) by control of its screen, and in the guides of Apple.
+  What only Keynote '09 has comes from the inventory of 14 November on
+  the Lion virtual machine. Nothing was read again there.
+- The Desk side was read in the app running under Xvfb, in its code and
+  in its tests. Of the rows in scope, 59 were checked on the screen, 8
+  by a test, 9 in the code and 16 by presence alone.
+- The code review found six things, all fixed: four cells of the `odf`
+  column of the new matrix rows were wrong or loose against ODF 1.3;
+  seven sentences of the new rows said more than the screen or the guide
+  showed; three rows had the wrong kind of evidence; the header did not
+  say that the shortcuts come from the list of 15.4; one name was
+  translated from the Portuguese; and S202 gave the wrong target.
+- The security review found no trust boundary touched: the change is
+  data, pages and one test.
+
+##### Risk of merging
+
+A revert undoes it. The change adds data and pages and widens one test.
+No app code changed.
+
+##### Left undone
+
+- B-152 (S1): the 30 rows that the window and the views of Desk Slides
+  lack or have different.
+- B-153 (S4): Desk Slides has the Preferences of Desk Writer.
+- B-154 (S5): Desk Slides has no Help.
+- B-155 (S1): rewrite from Keynote 16.0 the rows of the matrix that
+  still describe Keynote '09, and give the old rows the phases S1 to S5.
+- B-156 (S1): run in Desk Slides the 16 rows marked same by presence
+  alone.
+- B-157 (S1), B-158 (S2), B-159 (S3), B-160 (S4), B-161 (S5): read on a
+  Mac the 24 rows that the survey could not read. Among them: the state
+  of the menus by selection, the options of each direction menu, the
+  context menus of a line, an equation, a sound and a drawing, Customize
+  Presenter Display, the slideshow on two displays, the chart data
+  editor, and the text of the 99 topics of the guide that Apple did not
+  let download.
+- B-162 (S1), B-163 (S3): read in Keynote '09 on the Lion virtual
+  machine the Import Styles sheet, a Smart Build inserted and the notice
+  of an effect that cannot play.
+- B-164 (X1): compare the MCP server tool by tool. The guide names no
+  tool, and the Mac has no subscription.
+- The English name of an effect is marked as not confirmed in 28 rows:
+  Keynote was read in Portuguese (B-159).
+
+##### Records updated
+
+- [x] Inventory rows and `docs/dashboard/phases.tsv` (no phase changed)
+- [x] `docs/backlog/deferred.tsv` (and `scripts/check-backlog.py`
+  passes)
+- [x] The title, one change in plain words: it becomes the line of
+  `HISTORY.md`
+- [x] This description: it becomes the entry of the project log
+  (`scripts/records.py`)
+- [x] `docs/decisions.md`, if a decision was taken or assumed
+- [ ] `docs/lessons.md`, if the maker had to correct something
+
+#### Brought the records up to date with pull request 449 (#451)
+
+_Requested by **Brahm** · [project thread](https://claude.ai/code/project/chan_017KF6G5hmnTDJdAwepgTSGL?thread=cmsg_017KF6G5hmnTDJdAwepgTSGL5Bc3pJhisWG3a2e4JtMyj1)_
+
+##### What this changes
+
+`HISTORY.md` and the timeline of the project log gain the entries of
+pull requests 448 and 449. `scripts/records.py` wrote both from the
+commits of main. `docs/dashboard/reviews.tsv` gains the automatic
+review of pull request 449, which had no finding.
+
+##### Inventory rows and decisions
+
+None. The rows of the survey and of the backlog came with pull request
+449.
+
+##### Decisions assumed
+
+None.
+
+##### How it was tested
+
+- `KIT_ONLY=1 scripts/check-all.sh` passes. No code changed, so the
+  checks of the Rust code were not run here.
+
+##### Risk of merging
+
+A revert undoes it. Two pages built by a script and one row of a
+register change.
+
+##### Left undone
+
+Nothing.
+
+##### Records updated
+
+- [x] The title, one change in plain words: it becomes the line of `HISTORY.md`
+- [x] This description: it becomes the entry of the project log (`scripts/records.py`)
+
 #### Read on the Lion virtual machine what the survey of Numbers had left for it (#449)
 
 _Requested by **Brahm** · [project thread](https://claude.ai/code/project/chan_017KF6G5hmnTDJdAwepgTSGL?thread=cmsg_017KF6G5hmnTDJdAwepgTSGL5Bc3pJhisWG3a2e4JtMyj1)_
@@ -4796,7 +4974,7 @@ _Generated by [Claude Code](https://claude.ai/code)_
 
 ---------
 
-#### Recorded where the shapes of the library come from (D-052) (#443)
+#### Recorded where the shapes of the library come from (D-052) (#443) (nightly)
 
 _Requested by **Brahm** · [project
 thread](https://claude.ai/code/project/chan_017KF6G5hmnTDJdAwepgTSGL?thread=cmsg_017KF6G5hmnTDJdAwepgTSGL1JfAoJhU7B4WSg9nFu3aF1)_
@@ -5664,7 +5842,7 @@ _Generated by [Claude Code](https://claude.ai/code)_
 
 ---------
 
-#### Added the state of the menus by selection to the survey of Pages 16.0 (#433) (nightly)
+#### Added the state of the menus by selection to the survey of Pages 16.0 (#433)
 
 _Requested by **Brahm** · [project
 thread](https://claude.ai/code/project/chan_017KF6G5hmnTDJdAwepgTSGL?thread=cmsg_017KF6G5hmnTDJdAwepgTSGL1JfAoJhU7B4WSg9nFu3aF1)_
@@ -8275,6 +8453,86 @@ audio, image gallery and web video, the Document pane of a page
 layout, the shapes of the Content Hub, the rest of the context menus
 and about 25 dialogs wait for it, inside B-134, which is a row of
 W7: the description of pull request 435 says W6, and that is wrong.
+
+### The survey of Keynote 16.0 against Desk Slides (17 December)
+
+The maker asked for the same check for Desk Slides before phase S1
+starts: every screen and every feature of Keynote, with nothing left
+as a loose note. The survey has one row for each menu item, control of
+the sidebars, transition, build, action, setting, toolbar button, key
+of the slideshow, shortcut, context menu item and dialog of Keynote
+16.0, and one for each topic of its guide. The side of Keynote was read
+on the Mac of the maker, by control of its screen, and in the guides of
+Apple. The side of Desk was read in the app running under Xvfb, in its
+code and in its tests. The result is `corpus/keynote-survey.tsv`.
+Nothing was built.
+
+The Mac has Keynote 16.0 on macOS 26.7.4, the target of D-045, without
+the subscription. The guide of 16.0 has 179 topics and that of 15.4 has
+176. The three new ones are of the subscription or of AI. Apple limited
+the downloads, so the text of 80 topics was compared sentence by
+sentence and that of 99 was not (B-157). In the 80, the new sentences
+are about the subscription, the Content Hub and the Keynote Interchange
+Format. No free feature was lost, and none moved to the subscription.
+The screen showed the two changes that Numbers had shown: the library
+of shapes moved to the Content Hub, and the export to Keynote '09 says
+it will be discontinued.
+
+The survey has 1,399 rows, 1,280 of them in scope. Desk Slides opens no
+file and has no themes, animation or slideshow yet, so 1,145 rows
+belong to a later phase: 187 to S1, 424 to S2, 194 to S3, 119 to S4,
+212 to S5 and 9 to X1. Of what Desk Slides has today, 57 rows are the
+same and 10 are in another place; 14 differ and 11 are absent. Eighteen
+differ by a recorded decision, and 25 could not be read. Eighty-five
+rows are out of scope and 34 do not apply to GNOME.
+
+The matrix of Desk Slides was written from Keynote '09, and 377 rows of
+the survey had no row in it. Sixty-seven rows entered the matrix for
+them, KXVI-01 to KXVI-67, each with the phase of its row of the
+inventory. Each cluster of what is left has its row of the backlog,
+B-152 to B-164, in the phase that owns it: five in S1, one in S2, two
+in S3, two in S4, two in S5 and one in X1. The inventory rows S001,
+S004, S013, S042, S044 and S047 are marked for review, since the survey
+found a gap in each.
+
+What weighs most for S1: the Document level of the Inspector of a
+presentation shows the pane of Desk Writer, the Preferences are those
+of Desk Writer, and the command search lists commands of a text
+document. Desk Slides has no Go To > Slide and no key for the next and
+the previous slide.
+
+**Decision (D-057, assumed).** File > Move To enters the scope of Desk
+Slides as S201, in S1. The links on text and objects enter the
+inventory as S202, in S4. The KXVI rows take the phase of their row of
+the inventory. The rows KEXP-03, KEXP-06 and KEXP-07 of the matrix (the
+export of a movie, of images and of HTML) are marked out of scope. The
+Help of Desk Slides waits for S5. *Why:* Move To needs no AI, online
+service or payment, and Desk Writer and Desk Tables took the same
+command in (D-048, D-051). The matrix and the roadmap already had the
+links, and the inventory had no item for them. D-019 leaves the three
+exports out, and the inventory already said so. *What followed:* the
+scope went from 501 to 503 items, with one day more in the forecast,
+and S1 and S4 gained one item each. *Consequences:* the maker may take
+S201 out or move the Help. The decision was first numbered D-056: pull
+request 449 took that number on main while this one was open, and it
+was renumbered before the merge.
+
+**The design of the MCP (S197).** It has every point of the topic
+Connect external agents to Keynote. The guide names no tool of the
+server and the Mac has no subscription, so the tools could not be
+compared (B-164, in X1). Keynote disconnects an agent at once, and the
+note of S197 now says that Desk needs its own way to confirm.
+
+**What was left.** The reading had to stop once, when the maker
+interrupted the control of the screen, and the screen was shared with
+the survey of Numbers for part of the day. Twenty-five rows could not
+be read and are in B-157 to B-161, by phase. What only Keynote '09 has
+came from the inventory of 14 November and was not opened again on the
+Lion machine: three rows wait for it (B-162, B-163). The names of the
+effects were read in Portuguese, and 28 rows mark an English name as
+not confirmed. The automatic review of the pull request found that the
+three export rows had lost their phase and still read as planned, and
+the column that says so was corrected before the merge.
 
 ## What changed direction, and what it cost
 

@@ -12,12 +12,17 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Surveyed Keynote 16.0 against Desk Slides and recorded what is missing or different (#450)
+* Brought the records up to date with pull request 449 (#451)
 * Read on the Lion virtual machine what the survey of Numbers had left for it (#449)
 * Brought the records up to date with pull request 447 (#448)
 * Recorded the maker's decisions on CSV and sending, and read the last nine rows of Numbers 16.0 on the Mac (#447)
 * Brought the records up to date with pull requests 444 and 445 (#446)
 * Read on the Mac the rows that the survey of Numbers 16.0 had left (#445)
 * Added the mixed selections, the token menus, My Shapes and the page templates to the survey of Pages 16.0 (#444)
+
+## Changes in nightly (2026-12-17)
+
 * Recorded where the shapes of the library come from (D-052) (#443)
 * Added the page layout document, the formula editor, the custom format and the shapes of the Content Hub to the survey of Pages 16.0 (#442)
 * Added the dialogs, the popovers, the footnote and the table of contents to the survey of Pages 16.0 (#441)
@@ -28,9 +33,6 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 * Surveyed Numbers 16.0 against Desk Tables and recorded what is missing or different (#437)
 * Added the 26 kinds of chart and the image to the survey of Pages 16.0 (#435)
 * Added the controls that show by option to the survey of Pages 16.0 (#434)
-
-## Changes in nightly (2026-12-16)
-
 * Added the state of the menus by selection to the survey of Pages 16.0 (#433)
 * Brought the records up to date with PR 431 (#432)
 * Moved the nine rows that W6 left open from T1 to W7 (#431)
