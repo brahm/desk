@@ -4350,6 +4350,133 @@ paragraph, and objects on a second page.
 
 ### 2026-12-17
 
+#### Read on the Lion virtual machine what the survey of Numbers had left for it (#449)
+
+_Requested by **Brahm** · [project thread](https://claude.ai/code/project/chan_017KF6G5hmnTDJdAwepgTSGL?thread=cmsg_017KF6G5hmnTDJdAwepgTSGL5Bc3pJhisWG3a2e4JtMyj1)_
+
+##### What this changes
+
+The maker freed the PC, and the Lion virtual machine read what the
+survey of Numbers had left for it (B-147): two rows, and three things
+that had no row. Nothing was built.
+
+- Use Printer Margins is a checkbox of the Sheet inspector, off at
+  first. On, the four margins show those of the printer and cannot be
+  edited, and the distances of the header and of the footer stay. Off,
+  the margins typed before come back.
+- A card of the Address Book dropped on a table fills a row when the
+  headers have the names of its fields, in any order and in any case.
+  The row is the first after the last row with data. A table with no
+  such header stays as it was, and a new table is made. A group makes a
+  row for each member.
+- A vCard file dragged from the Finder was not read as a contact,
+  though the guide says it is. The new table of a card was made at the
+  top left of the sheet each time, over the table that was there.
+- The refresh of a chart linked in Pages reads the file of the
+  spreadsheet as saved and shows no message. Unlink asks nothing and
+  can be undone. The data editor of a linked chart has Update Data.
+- Format > Font has Tracking where Numbers 16.0 has Character Spacing.
+  Format > Chart has the 19 kinds of chart and a submenu for each axis.
+- `corpus/numbers-survey.tsv` goes from 1,746 to 1,769 rows. The matrix
+  rows NCON-02, NCON-03, NIMP-06 and NGRF-09 say what the machine
+  showed.
+- A new note of the brain, `docs/brain/lion-vm.md`, says how the
+  machine is started so that it writes nothing to its disk.
+
+##### Inventory rows and decisions
+
+- No row of the inventory and no phase changes. The 23 new rows of the
+  survey cite T034 (T5), T045 to T048 (T1), and T116, T120, T121, T127
+  and T135 to T137 (T4).
+
+##### Decisions assumed
+
+- D-056: where the machine and the guide of Numbers '09 differ about
+  contacts dropped on a sheet, Desk Tables follows the guide and the
+  place of the drop. A vCard file adds its contacts, and the new table
+  is made where the card is dropped.
+
+##### How it was tested
+
+- `KIT_ONLY=1 scripts/check-all.sh` passes.
+- The test of the matrices (`cargo test -p desk-testkit --lib`) passes,
+  and `desk-parity --check-readme` passes.
+- The side of Numbers '09 was read in Numbers 2.3 and Pages 4.3 on the
+  Lion virtual machine, on the PC of the maker (docs/verification.md).
+  The machine was started with no writes to its disk, so the test
+  contacts and the test documents went away when it was turned off. The
+  105 captures stay on that PC, outside the repository (D-011).
+- The code review covered the 7 files and found three things, all
+  fixed: a row that said less than the reading about the refresh, two
+  notes that said Not in Numbers 16.0 of things it has elsewhere, and a
+  note of the brain that said more than was seen.
+- The security review found no trust boundary in the change. One note
+  for T5: with D-056 a vCard file is input from outside, so the
+  specification of the contacts has to say what a broken or very large
+  file does.
+
+##### Risk of merging
+
+A revert undoes it. The change is data and prose; no code reads the
+survey.
+
+##### Left undone
+
+- Four things were not seen, and the notes of their rows say so:
+  several cards selected together (T034, T5), Tracking > Use Default
+  when it is active (T137, T4), the margins of a real printer (T048,
+  T1), and the refresh on a system that does not save by itself (T120,
+  T4).
+- B-148 (X1): the MCP server of Numbers, which needs a subscription.
+
+##### Records updated
+
+- [x] Inventory rows and `docs/dashboard/phases.tsv`: none changes
+- [x] `docs/backlog/deferred.tsv` (and `scripts/check-backlog.py` passes): B-147 is closed
+- [x] The title, one change in plain words: it becomes the line of `HISTORY.md`
+- [x] This description: it becomes the entry of the project log (`scripts/records.py`)
+- [x] `docs/decisions.md`, if a decision was taken or assumed: D-056
+- [ ] `docs/lessons.md`, if the maker had to correct something: none
+
+#### Brought the records up to date with pull request 447 (#448)
+
+_Requested by **Brahm** · [project thread](https://claude.ai/code/project/chan_017KF6G5hmnTDJdAwepgTSGL?thread=cmsg_017KF6G5hmnTDJdAwepgTSGL5Bc3pJhisWG3a2e4JtMyj1)_
+
+##### What this changes
+
+`HISTORY.md` and the timeline of the project log gain the entries of
+pull requests 446 and 447. `scripts/records.py` wrote both from the
+commits of main. `docs/dashboard/reviews.tsv` gains the automatic
+review of pull request 447, which had no finding.
+
+##### Inventory rows and decisions
+
+None. The rows of the survey and of the backlog came with pull request
+447.
+
+##### Decisions assumed
+
+None.
+
+##### How it was tested
+
+- `KIT_ONLY=1 scripts/check-all.sh` passes. No code changed, so the
+  checks of the Rust code were not run here.
+
+##### Risk of merging
+
+A revert undoes it. Two pages built by a script and one row of a
+register change.
+
+##### Left undone
+
+Nothing.
+
+##### Records updated
+
+- [x] The title, one change in plain words: it becomes the line of `HISTORY.md`
+- [x] This description: it becomes the entry of the project log (`scripts/records.py`)
+
 #### Recorded the maker's decisions on CSV and sending, and read the last nine rows of Numbers 16.0 on the Mac (#447)
 
 _Requested by **Brahm** · [project thread](https://claude.ai/code/project/chan_017KF6G5hmnTDJdAwepgTSGL?thread=cmsg_017KF6G5hmnTDJdAwepgTSGL5Bc3pJhisWG3a2e4JtMyj1)_
