@@ -73,7 +73,7 @@ W2 resumed the same day.
 | **W4** Writer: objects and charts of 15 | Shape library, combining and drawing shapes, image gallery, captions, 3D objects, audio recording, new chart types, interactive charts | 20 | 4 |
 | **W5** Writer: files | Open `.docx`, current `.pages` (D-011) and LibreOffice ODT in full; export `.docx`, PDF and EPUB from the window; print; password | 19 | 6 |
 | **W6** Writer: finish | Help, right-to-left and vertical text, accessibility pass, translations | 3 | 5 |
-| **W7** Writer: the survey of Pages 16.0 | What the survey of 16 December found absent or different in Desk Writer (B-122 to B-134, D-049): the commands, bars and handles of tables; charts, objects, text, styles and the structure of the document; a context menu for each object; settings; templates of Desk's own; the right click that ends the app; the rows not checked on screen; smart annotations, iBooks Author books and Move To (W178 to W180); the nine rows that W6 left open (B-107, B-112, B-114 to B-120, D-050); the commands turned off where they do not apply (B-135); and the export, print and page setup dialogs (B-151) | 3 | 61 |
+| **W7** Writer: the survey of Pages 16.0 | What the survey of 16 December found absent or different in Desk Writer (B-122 to B-134, D-049): the commands, bars and handles of tables; charts, objects, text, styles and the structure of the document; a context menu for each object; settings; templates of Desk's own; the right click that ends the app; the rows not checked on screen; smart annotations, iBooks Author books and Move To (W178 to W180); the nine rows that W6 left open (B-107, B-112, B-114 to B-120, D-050); the commands turned off where they do not apply (B-135); and the export, print and page setup dialogs (B-151) | 3 | 71 |
 | **T1** Tables: sheets and files of its own | ODS read and written; cells connected to the table, formula and chart engines; several tables on a sheet | 33 | 4 |
 | **T2** Tables: cells and formulas | Formats and cell controls, the function browser, the functions of 15.4 that need no network, arrays that spill, the formula list of '09 | 32 | 4 |
 | **T3** Tables: organize | Sort, quick and full filters, categories, pivot tables, search inside formulas | 12 | 3 |
@@ -101,7 +101,7 @@ days of RV, the code review (5 to 10). On 9 December it gained the day
 of K1, the adoption of the project kit, and the 3 of SA, the security
 audit that follows it (D-037). On 15 December it gained the 4 days of
 the MCP server, which entered the scope with the review of iWork 16.0
-(D-046). On 16 and 17 December it gained the 61 days of W7: 6 for the three
+(D-046). On 16 and 17 December it gained the 71 days of W7: 6 for the three
 items that D-048 brought into the scope, 17 for what the survey of
 Pages 16.0 found absent or different in Desk Writer (D-049), 5 for
 the nine rows that W6 had left open (D-050), 3 for what the state
@@ -110,9 +110,10 @@ that the panes show by option, 4 for the 26 kinds of chart, 3 for
 the movie, the sound and the image gallery, 1 for the state of the
 menus with those objects selected, 5 for the dialogs and popovers,
 5 for the footnote, the table of contents, the comments sidebar
-and the group, and 8 for the page layout document, the equation on
+and the group, 8 for the page layout document, the equation on
 the page, the threads of text boxes and the state of the menus with
-tables. It is an
+tables, and 10 for the custom format of cells, the Replace Fonts
+sheet and the shape library by category. It is an
 estimate, not a commitment, and each phase corrects it when it ends.
 
 ## Out of scope, kept on record
