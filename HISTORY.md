@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Recorded where the shapes of the library come from (D-052) (#443)
 * Added the page layout document, the formula editor, the custom format and the shapes of the Content Hub to the survey of Pages 16.0 (#442)
 * Added the dialogs, the popovers, the footnote and the table of contents to the survey of Pages 16.0 (#441)
 * Added the movie, the sound, the gallery and their menu state to the survey of Pages 16.0 (#440)
