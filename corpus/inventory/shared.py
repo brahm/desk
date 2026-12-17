@@ -115,7 +115,7 @@ rule('text.links', r'^(Popover: Link|Link popover|Context: link)|Add Link|Edit L
 rule('text.substitutions', r'^(Settings( >|:) Auto-Correction|Window: Substitutions)|\|\| Substitutions')
 rule('text.spelling', r'^Window: Spelling|Spelling and Grammar')
 rule('text.find', r'^(Find|Window: Find)|\|\| Find > ')
-rule('text.menu', r'\|\| (Text > |Transformations|Emoji|Phonetic|Highlight|Date & Time|Line Break|Insert \|\| Text$)|Writing Tools|Dictation|Speech')
+rule('text.menu', r'\|\| (Text > |Transformations|Emoji|Phonetic|Highlight|Date & Time|Line Break)|Writing Tools|Dictation|Speech')
 rule('review.comments', r'^(Comments|Popover: Comment|Sidebar: Comments|Keys: (Review|Find, comments|Finding and reviewing)|Guide: review)|Comment')
 rule('docs.chooser', r'^(Chooser|Template chooser|Theme chooser|Alert: Save as Template|Save Theme)|Save as Template|Save Theme')
 rule('docs.export', r'^(Sheet: Export|Export)|Export To')
@@ -168,7 +168,7 @@ def state(row):
 
 def named(rows, wanted):
     """The first three rows of the survey in a state, by id and item."""
-    found = [f"{row_id} {text[:70]}" for _, state, _, row_id, text in rows if state == wanted]
+    found = [f"{row_id} {text[:70]}" for _, standing, _, row_id, text in rows if standing == wanted]
     more = f'; and {len(found) - 3} more' if len(found) > 3 else ''
     return '; '.join(found[:3]) + more
 
@@ -208,16 +208,16 @@ def mark_of(item, function, counts, rows):
 
 def validation(table, cited, of_function):
     """The lines of corpus/code-validation.tsv, and the items no function names."""
-    named = collections.defaultdict(list)
+    functions_of = collections.defaultdict(list)
     for function in table:
         for item_id in ITEM.findall(function['inventory']):
-            named[item_id].append(function)
+            functions_of[item_id].append(function)
     lines, loose = [], []
     for track, app in TRACKS:
         for item in read(INVENTORY / f'{track}.tsv'):
             if item['scope'] != 'In':
                 continue
-            functions = named.get(item['id'])
+            functions = functions_of.get(item['id'])
             if not functions:
                 loose.append(item['id'])
                 continue
@@ -228,7 +228,7 @@ def validation(table, cited, of_function):
             function = max(functions, key=lambda f: sum(row[0] == f['key'] for row in rows))
             counts = collections.Counter(row[1] for row in rows)
             mark, why = mark_of(item, function, counts, rows)
-            backlog = {b for _, state, text, _, _ in rows if state in ('gap', 'check')
+            backlog = {b for _, standing, text, _, _ in rows if standing in ('gap', 'check')
                        for b in BACKLOG.findall(text)}
             if mark == 'refactor' or item['status'] == 'Started':
                 backlog.update(BACKLOG.findall(function['why']) or of_function[function['key']])

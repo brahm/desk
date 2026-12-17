@@ -87,7 +87,7 @@ S082	3.6 Styles	Character styles	Only 15	15.4	D-001	In	Started	-	C3	Character st
 S083	3.6 Styles	List styles	Only 15	15.4	D-001	In	Started	-	C3	List styles of Writer
 S084	3.6 Styles	F1–F8 shortcuts for styles	Only 15	15.4	D-001	In	Started	-	C3	Style shortcuts of Writer
 S085	3.6 Styles	Copy and paste style	Equal	Equal in both	-	In	Started	-	C3	Copy and paste style of Writer
-S086	3.6 Styles	Object, table and chart styles	Only 15	15.4	D-001	In	Started	-	C3	Object styles of Writer; table and chart are missing
+S086	3.6 Styles	Object, table and chart styles	Only 15	15.4	D-001	In	Started	-	C2	Object styles of Writer; table and chart are missing
 S087	3.6 Styles	Default text box	Different	15.4	D-001	In	Missing	-	C3	Default text box per presentation
 S088	3.7 Paragraph, lists and columns	Alignment, line and paragraph spacing, inset margin	Equal	Equal in both	-	In	Started	-	C3	Paragraph of Writer
 S089	3.7 Paragraph, lists and columns	Tabs and indents	Different	15.4	D-001	In	Started	-	C3	Tabs and indents of Writer

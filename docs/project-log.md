@@ -8331,7 +8331,8 @@ any gap is closed in it.
 *Decision:* C1 to C6 come between SA and W7. The rows of the inventory,
 the matrices, the surveys and the backlog whose function is shared moved
 to them: 216 rows of the inventory, 125 rows of the matrices and 44 rows
-of the backlog. W7, T1 to T5 and S1 to S5 keep what one app alone has.
+of the backlog. W7 and the phases of Desk Tables and of Desk Slides
+keep what one app alone has.
 T4 had only shared rows and left the roadmap. *Why:* a component must
 exist before the phase that uses it, and after C1 every component is
 checked in the three apps. This amends D-049 and D-050: the gaps of Desk

@@ -219,7 +219,7 @@ KS-0182	Format	Edit Link	Cmd-K	In	KLNK-01 S202	mapped	C3	-	planned	rule	-	Takes 
 KS-0183	Format	Remove Link	-	In	KLNK-01 S202	mapped	C3	-	planned	rule	-	-
 KS-0184	Format	Phonetic Guide Text…, Remove Phonetic Guide Text	-	In	KXVI-27 S080	added	C3	Phonetic Guide Text… and Remove Phonetic Guide Text, in Search Commands	planned	rule	-	Read in the guide; the menu shows them with Chinese, Japanese or Korean in the system
 KS-0185	Format	Reapply Slide Layout to Slide	-	In	KSLD-10 KMES-02 S055	mapped	S1	-	planned	rule	-	-
-KS-0186	Format	Advanced > Create Style	-	In	KXVI-30 S086	added	C3	-	planned	rule	-	The name follows the object selected
+KS-0186	Format	Advanced > Create Style	-	In	KXVI-30 S086	added	C2	-	planned	rule	-	The name follows the object selected
 KS-0187	Format	Advanced > Define as Text Placeholder	Ctrl-Option-Cmd-T	In	KMES-07 S057	mapped	S1	-	planned	rule	-	-
 KS-0188	Format	Advanced > Define as Media Placeholder	Ctrl-Option-Cmd-I	In	KMES-08 S057	mapped	S1	-	planned	rule	-	-
 KS-0189	Format	Advanced > Set as Default Text Box Appearance	-	In	KMES-14 S087	mapped	C3	Objects > Set as Default Text Box Appearance, in Search Commands	planned	rule	-	-
@@ -348,14 +348,14 @@ KS-0311	Format: text	Layout: Paragraph Background	-	In	KXVI-28 S090	added	C3	-	p
 KS-0312	Format: text	Shrink Text to Fit, for the placeholders of title and body	-	In	KTXT-03 S065	mapped	S2	-	planned	rule	-	Read in the guide; the box read on the screen was a free text box
 KS-0313	Format: text	Drop Cap, for the text of a shape	-	In	KXVI-24 S072	added	C3	Text tab > More > Drop Cap, with Drop Cap Styles	planned	rule	-	Read in the guide of 16.0 (Add drop caps); in Numbers 16.0 it shows for the text of a shape and not for a text box that grows with its text
 KS-0314	Format: text box	A new text box takes the paragraph style Body and grows with its text	-	In	KTXT-05 S087	mapped	C3	The Text Box button puts a box of 300 points on the slide	planned	rule	-	-
-KS-0315	Format: text box	Style tab: Shape Styles, six a page on two pages	-	In	KXVI-30 S086	added	C3	-	planned	rule	-	-
+KS-0315	Format: text box	Style tab: Shape Styles, six a page on two pages	-	In	KXVI-30 S086	added	C2	-	planned	rule	-	-
 KS-0316	Format: text box	Style tab: Fill, Border, Shadow, Reflection, Opacity	-	In	KOBJ-01 S106 S107	mapped	C2	-	planned	rule	-	-
 KS-0317	Format: text box	Arrange tab: Back, Front, Backward, Forward	-	In	KOBJ-04 S111	mapped	C2	-	planned	rule	-	-
 KS-0318	Format: text box	Arrange tab: Align and Distribute	-	In	KOBJ-04 S110	mapped	C2	-	planned	rule	-	-
 KS-0319	Format: text box	Arrange tab: Size (Width, Height, Constrain proportions) and Position (X, Y)	-	In	KOBJ-04 S110 S112	mapped	C2	-	planned	rule	-	-
 KS-0320	Format: text box	Arrange tab: Rotate, with the wheel, Angle and the two Flip buttons	-	In	KOBJ-04 S112	mapped	C2	-	planned	rule	-	-
 KS-0321	Format: text box	Arrange tab: Lock, Unlock, Group, Ungroup	-	In	KOBJ-04 S111	mapped	C2	-	planned	rule	-	-
-KS-0322	Format: shape	Style: Shape Styles, six a page on two pages	-	In	KXVI-30 S086	added	C3	-	planned	rule	-	-
+KS-0322	Format: shape	Style: Shape Styles, six a page on two pages	-	In	KXVI-30 S086	added	C2	-	planned	rule	-	-
 KS-0323	Format: shape	Style: Fill, with No Fill, Color Fill, Gradient Fill, Advanced Gradient Fill, Image Fill, Advanced Image Fill	-	In	KOBJ-01 KXVI-16 S107	added	C2	-	planned	rule	-	-
 KS-0324	Format: shape	Style: Advanced Gradient Fill has a bar of colour stops, linear or radial, a button that reverses it and Angle	-	In	KXVI-16 S107	added	C2	-	planned	rule	-	-
 KS-0325	Format: shape	Style: Border, with No Border, Line and Picture Frame; a line has a stroke style, a colour and a width	-	In	KOBJ-01 KOBJ-10 S106	mapped	C2	-	planned	rule	-	-
@@ -365,7 +365,7 @@ KS-0328	Format: shape	Style: Title, with its place (Top), and Caption	-	In	KXVI-
 KS-0329	Format: shape	Text: the same as the text box	-	In	KTXT-06 S088	mapped	C3	-	planned	rule	-	-
 KS-0330	Format: shape	Arrange: the same as the text box, and the controls of the shape (a star has Points, 5, and Radius, 38%)	-	In	KOBJ-04 KOBJ-01 S110 S101	mapped	C2	-	planned	rule	-	-
 KS-0331	Format: connection line	The tabs Style and Arrange	-	In	KXVI-39 S103	added	C2	-	planned	rule	-	-
-KS-0332	Format: connection line	Style: Line Styles, six a page on two pages	-	In	KXVI-30 S086	added	C3	-	planned	rule	-	-
+KS-0332	Format: connection line	Style: Line Styles, six a page on two pages	-	In	KXVI-30 S086	added	C2	-	planned	rule	-	-
 KS-0333	Format: connection line	Style: Stroke, with No Stroke and Line, a stroke style, a colour, a width (2 pt) and Endpoints at the start and at the end	-	In	KOBJ-01 S103	mapped	C2	-	planned	rule	-	-
 KS-0334	Format: connection line	Style: Shadow, Reflection, Opacity	-	In	KOBJ-01 S106	mapped	C2	-	planned	rule	-	-
 KS-0335	Format: connection line	Arrange: Start (X, Y) and End (X, Y)	-	In	KOBJ-04 S110	mapped	C2	-	planned	rule	-	-
@@ -379,7 +379,7 @@ KS-0342	Format: equation	Style: Border, Shadow, Reflection, Opacity	-	In	KOBJ-01
 KS-0343	Format: equation	Style: Title and Caption	-	In	KXVI-45 KXVI-43 S108 S113	added	C2	-	planned	rule	-	-
 KS-0344	Format: equation	Arrange: the same as the shape	-	In	KOBJ-04 KXVI-45 S110 S113	added	C2	-	planned	rule	-	Not opened for the equation
 KS-0345	Format: image	The tabs Style, Image and Arrange	-	In	KOBJ-01 S095	mapped	C2	-	planned	rule	-	-
-KS-0346	Format: image	Style: Image Styles, six a page on two pages	-	In	KXVI-30 S086	added	C3	-	planned	rule	-	-
+KS-0346	Format: image	Style: Image Styles, six a page on two pages	-	In	KXVI-30 S086	added	C2	-	planned	rule	-	-
 KS-0347	Format: image	Style: Border, Shadow, Reflection, Opacity	-	In	KOBJ-01 KOBJ-10 S106	mapped	C2	-	planned	rule	-	-
 KS-0348	Format: image	Style: Title, with its place, and Caption	-	In	KXVI-43 S108	added	C2	-	planned	rule	-	-
 KS-0349	Format: image	Image: File Info with the name of the file and Replace	-	In	KOBJ-01 S095	mapped	C2	-	planned	rule	-	-
@@ -400,7 +400,7 @@ KS-0363	Format: image gallery	Gallery: Image Description	-	In	KXVI-32 KXVI-33 S0
 KS-0364	Format: image gallery	Arrange: Back, Front, Backward, Forward; Align; Distribute; Size; Position; Lock; Group; Rotate is inactive	-	In	KOBJ-04 KXVI-32 S098 S110	added	C2	-	planned	rule	-	-
 KS-0365	Format: image gallery	On the slide: the placeholder that reads Drag images here, and the media button at its corner	-	In	KXVI-32 S098	added	C2	-	planned	rule	-	-
 KS-0366	Format: movie	The tabs Style, Movie and Arrange	-	In	KOBJ-09 KOBJ-11 S114	mapped	C2	-	planned	rule	-	-
-KS-0367	Format: movie	Style: Movie Styles, six a page on two pages	-	In	KXVI-30 S086	added	C3	-	planned	rule	-	-
+KS-0367	Format: movie	Style: Movie Styles, six a page on two pages	-	In	KXVI-30 S086	added	C2	-	planned	rule	-	-
 KS-0368	Format: movie	Style: Border, Shadow, Reflection, Opacity	-	In	KOBJ-10 S106 S114	mapped	C2	-	planned	rule	-	-
 KS-0369	Format: movie	Style: Title and Caption	-	In	KXVI-43 S108	added	C2	-	planned	rule	-	-
 KS-0370	Format: movie	Movie: File Info with the name of the file and Replace	-	In	KOBJ-09 KOBJ-11 S114	mapped	C2	-	planned	rule	-	-
@@ -421,7 +421,7 @@ KS-0384	Format: audio	Audio: Play audio across slides	-	In	KXVI-46 S115 S114	add
 KS-0385	Format: audio	Audio: Description	-	In	KXVI-33 S115 S095	added	C2	-	planned	rule	-	-
 KS-0386	Format: audio	On the slide: a speaker icon, which the slideshow does not show	-	In	KOBJ-06 S115	mapped	C2	-	planned	rule	-	-
 KS-0387	Format: table	The tabs Table, Cell, Text and Arrange	-	In	KTAB-06 S122	mapped	C4	-	planned	rule	-	-
-KS-0388	Format: table	Table: Table Styles, six a page on two pages	-	In	KXVI-30 S086	added	C3	-	planned	rule	-	-
+KS-0388	Format: table	Table: Table Styles, six a page on two pages	-	In	KXVI-30 S086	added	C2	-	planned	rule	-	-
 KS-0389	Format: table	Table: Table Options, with Title and Caption	-	In	KXVI-50 KXVI-43 S128 S108	added	C4 C2	-	planned	rule	-	-
 KS-0390	Format: table	Table: Headers & Footer, with header rows, header columns and footer rows	-	In	KTAB-04 S123	mapped	C4	-	planned	rule	-	-
 KS-0391	Format: table	Table: Rows and Columns, two counters	-	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
@@ -666,7 +666,7 @@ KS-0629	Toolbar	Play	-	In	KAPR-05 S147	mapped	S4	The Play button of the header b
 KS-0630	Toolbar	Add Slide: a popover with the 17 layouts of the theme	-	In	KSLD-01 KINT-03 S048 S054	mapped	S1	The + of the sidebar > Blank Slide	planned	rule	-	-
 KS-0631	Toolbar	Generate Slides, Generate Notes, Clean Up, Generate Image, Generate Shape, Super Resolution	-	Out	S019 S043 S062 S099	-	-	-	out	rule	-	AI of Apple Creator Studio (D-004)
 KS-0632	Toolbar	Content Hub	-	Out	S006 S199	-	-	-	out	rule	-	-
-KS-0633	Toolbar	Table: a popover with four styles a page on six pages	-	In	KTAB-01 KXVI-30 S122 S086	added	C4 C3	The Table button puts a table with no popover of styles	planned	rule	-	-
+KS-0633	Toolbar	Table: a popover with four styles a page on six pages	-	In	KTAB-01 KXVI-30 S122 S086	added	C4 C2	The Table button puts a table with no popover of styles	planned	rule	-	-
 KS-0634	Toolbar	Chart: a popover with the tabs 2D, 3D and Interactive, on six pages of colours	-	In	KGRF-01 KXVI-58 S129 S133	added	C5	The Chart button opens Chart Style 1 to Chart Style 6	planned	rule	-	-
 KS-0635	Toolbar	Text	-	In	KTXT-05 S087	mapped	C3	The Text Box button	planned	rule	-	-
 KS-0636	Toolbar	Shape: Text, a line, a curve, nine basic shapes (rounded square, circle, triangle, pentagon, square, diamond, capsule, parallelogram, arrow) and Draw with Pen	-	In	KOBJ-01 KXVI-37 S101	added	C2	The Shape button: Search Shapes, Categories, twelve shapes, Line, Pen, Drawing and Connection Line	planned	rule	-	-
@@ -956,7 +956,7 @@ KS-0919	Guide: position and style of objects	Fill shapes and text boxes with col
 KS-0920	Guide: position and style of objects	Add a border to an object	-	In	KOBJ-01 S106	mapped	C2	-	planned	rule	-	-
 KS-0921	Guide: position and style of objects	Add a caption or title	-	In	KXVI-43 S108	added	C2	-	planned	rule	-	-
 KS-0922	Guide: position and style of objects	Add a reflection or shadow	-	In	KOBJ-01 KXVI-42 S106	added	C2	-	planned	rule	-	-
-KS-0923	Guide: position and style of objects	Use object styles	-	In	KXVI-30 S086	added	C3	-	planned	rule	-	-
+KS-0923	Guide: position and style of objects	Use object styles	-	In	KXVI-30 S086	added	C2	-	planned	rule	-	-
 KS-0924	Guide: position and style of objects	Resize, rotate, and flip objects	-	In	KOBJ-01 S112	mapped	C2	-	planned	rule	-	-
 KS-0925	Guide: position and style of objects	Move and edit objects using the object list	-	In	KXVI-09 S040	added	S1	-	planned	rule	-	-
 KS-0926	Guide: position and style of objects	Add linked objects to make your presentation interactive	-	In	KLNK-01 KLNK-04 KLNK-07 S202	mapped	C3	-	planned	rule	-	-
@@ -995,7 +995,7 @@ KS-0958	Guide: tables	Merge or unmerge cells	-	In	KTAB-05 S124	mapped	C4	-	plann
 KS-0959	Guide: tables	Change the look of table text	-	In	KTAB-06 S125	mapped	C4	-	planned	rule	-	-
 KS-0960	Guide: tables	Show, hide, or edit a table title	-	In	KXVI-50 S128	added	C4	-	planned	rule	-	-
 KS-0961	Guide: tables	Change table gridlines and colors	-	In	KTAB-06 S123	mapped	C4	-	planned	rule	-	-
-KS-0962	Guide: tables	Use table styles	-	In	KTAB-06 KMES-16 S086	mapped	C3	-	planned	rule	-	-
+KS-0962	Guide: tables	Use table styles	-	In	KTAB-06 KMES-16 S086	mapped	C2	-	planned	rule	-	-
 KS-0963	Guide: tables	Resize, move, or lock a table	-	In	KTAB-06 S128	mapped	C4	-	planned	rule	-	-
 KS-0964	Guide: tables	Add and edit cell content	-	In	KTAB-05 S123 S127	mapped	C4	-	planned	rule	-	-
 KS-0965	Guide: tables	Format dates, currency, and more; Create a custom cell format	-	In	KTAB-09 S125	mapped	C4	-	planned	rule	-	-

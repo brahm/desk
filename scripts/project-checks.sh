@@ -63,6 +63,7 @@ python3 scripts/test-review-gate.py
 # corpus/shared-functions.tsv, so that what two apps share is built once
 # (D-058), and the counts and the validation of the code are current.
 step 'Shared functions'
+python3 corpus/inventory/test_shared.py
 python3 corpus/inventory/shared.py --check
 
 # The forecast of the dashboard counts the days of the roadmap (L-003).

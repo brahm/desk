@@ -20,7 +20,9 @@ Updated: 2026-12-17
   phase, the column is made again from them. The survey of Pages has no
   such column.
 - A matrix row added by a survey of 16.0 (`PXV`, `NXVI`, `KXVI`) names a
-  phase of the roadmap: the phase most of its inventory rows have. A
+  phase of the roadmap: the phase most of its inventory rows have. Two
+  rows that no row of a survey cites were set by hand, PXV-33 and
+  PXV-47. A
   test of `desk-testkit` fails when a matrix row names a phase the
   roadmap table lacks. The older rows keep the numbers of the plan
   before 2026-11-16.

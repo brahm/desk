@@ -160,7 +160,8 @@ the survey cites), beside the rows that the surveys opened.
 6. C6 shares what the file filters convert, once C2 to C5 settled what
    the files must hold.
 
-W7, T1 to T5 and S1 to S5 then build what one app alone has. A component
+W7, the four phases of Desk Tables and the five of Desk Slides then
+build what one app alone has. A component
 phase closes when its functions pass in the three apps, each checked
 against its own iWork app as [verification.md](verification.md) says.
 
