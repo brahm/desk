@@ -4350,6 +4350,148 @@ paragraph, and objects on a second page.
 
 ### 2026-12-17
 
+#### Added the page layout document, the formula editor, the custom format and the shapes of the Content Hub to the survey of Pages 16.0 (#442)
+
+_Requested by **Brahm** · [project
+thread](https://claude.ai/code/project/chan_017KF6G5hmnTDJdAwepgTSGL?thread=cmsg_017KF6G5hmnTDJdAwepgTSGL1JfAoJhU7B4WSg9nFu3aF1)_
+
+##### What this changes
+
+The survey of Pages 16.0 against Desk Writer (`corpus/pages-survey.tsv`)
+goes from 2,126 to 2,639 rows. Nothing was built: the task validates and
+plans.
+
+The first part, 395 rows (PS-2127 to PS-2521), is the state of each menu
+item with a text box, a line, an equation on the page, a whole table, a
+table row and a table column selected, with nothing selected in a page
+layout document, and while a page template is edited. The side of Pages
+was read on the Mac of the maker. The side of Desk is the state of the
+240 actions of the window, read from the running app in the same state.
+
+What it found:
+
+- In 94 rows a command of Desk stays on where Pages turns it off: the
+order, the lock, the group and the flip with a table or with nothing
+selected, the breaks, the fields and the notes of text in a page layout
+document, and Merge Cells with a row or a column.
+- 60 rows repeat the commands of rows and columns that Desk has as
+actions with no menu, button or key.
+
+The second part, 68 rows (PS-2522 to PS-2589), is the page layout
+document, the equation on the page and the linked text boxes.
+
+- A page layout document of Desk has no Page pane. With nothing selected
+the Format pane stays that of text, and the Document pane keeps its four
+tabs, with sections, notes and bookmarks.
+- A converted document shows no vertical ruler and has no page template,
+where Pages gives it Blank. The Add Page button opens a menu, where
+Pages adds the page at once.
+- While a page template is edited, the thumbnail has a number and no
+name, and the page keeps its background and its zoom.
+- An equation has no Style tab: no size, colour, border, shadow,
+reflection, opacity, title or caption. It always enters in the line of
+the cursor.
+- A text box whose text does not fit shows no clipping mark. The menu of
+a thread has Layout Order as one command, where Pages has a submenu of
+places.
+
+The third part, 50 rows (PS-2590 to PS-2639), is the formula editor of a
+table cell, the sheet of the custom format, the Replace Fonts sheet and
+the Shapes tab of the Content Hub. The Mac read them late on 16
+December, and Desk Writer was driven on 17 December (screenshots
+`b11-*`). From the Content Hub only names and counts were read, and no
+shape was copied (D-011).
+
+- A formula is typed in a plain field over the cell, with no bar, no
+completion of the name of a function, no tokens and no reference by a
+click. The Function Browser is a dialog with no menu item in Writer.
+These 10 rows are marked planned, since formulas in the tables of Writer
+are row W133 of phase T2.
+- A custom format has one pattern in text. It has no rules by condition,
+its pieces have no menu and cannot be dragged, and the date and time has
+eight of the fourteen pieces.
+- Desk replaces only a missing font, from the Warnings window. Pages
+lists every font of the document in one sheet.
+- The shape library of Desk has 57 shapes in six categories. The Content
+Hub has sixteen categories that add up to 1,112 shapes. Desk has none of
+the twelve solids, no suggestions, and eleven categories of pictograms
+are missing.
+
+Eight older rows change. PS-2037 (Document Color) and PS-2084 (the
+footnote over a selected word) go from unchecked to same, since the Mac
+read what Pages does. PS-1457 goes from unchecked to moved. PS-0284 and
+PS-1076 go from unchecked to ready, since the Page Templates dialog and
+the alert of the conversion were seen. PS-0490 goes from unchecked to
+differs. PS-0682 and PS-1071 get a new note.
+
+##### Inventory rows and decisions
+
+No new row of the inventory. The backlog rows carry the new counts:
+B-122 241, B-124 152, B-126 18, B-127 85, B-128 37, B-133 196 and B-135
+269. B-134 says what the Mac has still to read. Three lines of the scope
+ledger under D-049.
+
+##### Decisions assumed
+
+W7 goes from 53 to 71 days by my estimate: 7 for the page layout
+document, the equation on the page and the threads of text boxes, 1 for
+the new cases of commands to turn off, and 10 for the custom format, the
+Replace Fonts sheet and the shape library. The 10 days count on shapes
+that come from a set under a free licence. Where the shapes come from is
+for the maker to decide, and the estimate changes with the answer. The
+maker can correct all of it.
+
+##### How it was tested
+
+`KIT_ONLY=1 scripts/check-all.sh` passes. The prose check has no
+failure. A script compared the counts in the backlog with those of the
+survey, and they are equal; the ids run in sequence, every row with a
+gap has its backlog row, and every id of the matrix and of the inventory
+cited exists. The result of the local review is in
+`docs/dashboard/reviews.tsv`. Security: no trust boundary touched, since
+the change is records only.
+
+##### Risk of merging
+
+Low. No code changes.
+
+##### Left undone
+
+All of it stays in W7.
+
+- A right click on a page thumbnail ended Desk Writer a third time
+(B-132), so the context menus of the thumbnails were not read in Desk
+(B-133).
+- The states of the text box and of the line in Desk come from the
+reading of 16 December.
+- The table of Desk was not the table of five rows and four columns of
+the Mac, and its cells were empty.
+- Document Body was not turned back on in Desk, and Blank Page was not
+chosen.
+- The Mac did not read a document with two page templates, nor the start
+of a thread of text boxes.
+- The formula editor is not planned in W7: its rows stay with W133 in
+T2, as the ten rows of its keys already did.
+- The Mac did not read the names of about 1,000 pictograms of the
+Content Hub, its search, the menus of four kinds of token of the custom
+format, nor where a shape saved to My Shapes shows (B-133).
+- The rest of the survey on the Mac stays under B-134: the rest of the
+toolbar and of the popovers, the alternates of the menus with Option
+held, and the state of the menus with several objects of different
+kinds.
+
+##### Records updated
+
+`corpus/pages-survey.tsv`, `docs/backlog/deferred.tsv`,
+`docs/roadmap.md`, `docs/dashboard/scope.tsv`,
+`docs/dashboard/reviews.tsv`, and `HISTORY.md` and `docs/project-log.md`
+with the entry of pull request 441.
+
+---
+_Generated by [Claude Code](https://claude.ai/code)_
+
+---------
+
 #### Added the dialogs, the popovers, the footnote and the table of contents to the survey of Pages 16.0 (#441)
 
 _Requested by **Brahm** · [project
