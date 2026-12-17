@@ -8023,6 +8023,40 @@ NXVI-05 and NXVI-61 say what the screen showed. *Consequences:* none
 for the plan: no row of the inventory and no phase changed. The test
 spreadsheet was closed without saving.
 
+**The Lion machine reads what was left of Numbers '09 (17 December).**
+The maker freed the PC, and the survey read the two rows of B-147 and
+the three things that had no row, in Numbers 2.3 and Pages 4.3. The
+machine was started so that it wrote nothing to its disk, and it is as
+it was. *What it found:* Use Printer Margins is a checkbox of the
+Sheet inspector, off at first. On, the four margins show those of the
+printer and cannot be edited, and the distances of the header and of
+the footer stay. Off, the margins typed before come back. A card of
+the Address Book dropped on a table fills a row when the headers have
+the names of its fields, in any order and in any case. The row is the
+first after the last row with data, whatever row is under the pointer.
+A table with no such header stays as it was, and a new table is made.
+A group makes a row for each member. A vCard file dragged from the
+Finder was not read as a contact, though the guide says it is. The new
+table of a card was made at the top left of the sheet each time, over
+the table that was there. The refresh of a chart linked in Pages reads
+the file of the spreadsheet as saved and says nothing. Unlink asks
+nothing and can be undone. The data editor of a linked chart has
+Update Data. Format > Font has Tracking where Numbers 16.0 has
+Character Spacing, and Format > Chart has the 19 kinds of chart and a
+submenu for each axis. *What the agent assumed:* where the machine and
+the guide differ, Desk follows the guide and the place of the drop: a
+vCard file adds its contacts, and the new table is made where the card
+is dropped (D-056). *What changed:* the survey went from 1,746 to
+1,769 rows. The matrix rows NCON-02, NCON-03, NIMP-06 and NGRF-09 say
+what the machine showed. B-147 is closed, and a note of the brain says
+how the machine is started. *Consequences:* none for the plan. The 23
+new rows belong to items that T1, T4 and T5 already had. *What is
+left:* four things were not seen and are said in the notes of their
+rows: several cards selected together, Tracking > Use Default when it
+is active, the margins of a real printer, and the refresh on a system
+that does not save by itself. One row of the survey is unchecked, the
+MCP server of Numbers (B-148).
+
 **The maker settles CSV and sending, and the Mac reads the last nine
 rows of Numbers (17 December).** The maker answered the two questions
 of B-149, and asked for B-146 to reach zero before T1, because what it
