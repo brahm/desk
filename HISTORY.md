@@ -12,6 +12,8 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Read on the Lion virtual machine what the survey of Numbers had left for it (#449)
+* Brought the records up to date with pull request 447 (#448)
 * Recorded the maker's decisions on CSV and sending, and read the last nine rows of Numbers 16.0 on the Mac (#447)
 * Brought the records up to date with pull requests 444 and 445 (#446)
 * Read on the Mac the rows that the survey of Numbers 16.0 had left (#445)
