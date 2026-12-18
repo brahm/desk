@@ -596,6 +596,9 @@ impl Reader<'_> {
                 .unwrap_or_default();
             self.doc.defaults = (run, para);
         }
+        // Word keeps the first style of an id; a file that repeats one id
+        // thousands of times must not make thousands of styles to name.
+        let mut ids = std::collections::HashSet::new();
         for style in root.children_named("w:style") {
             let kind = match style.attr("w:type") {
                 Some("paragraph") => StyleKind::Paragraph,
@@ -605,6 +608,9 @@ impl Reader<'_> {
             let Some(id) = style.attr("w:styleId") else {
                 continue;
             };
+            if !ids.insert(id) {
+                continue;
+            }
             self.doc.styles.push(Style {
                 id: id.to_owned(),
                 name: style.val("w:name").unwrap_or(id).to_owned(),
@@ -942,6 +948,21 @@ impl Reader<'_> {
             return Some(*index);
         }
         let root = self.package.xml(target).ok().flatten()?;
+        // The part is taken as read before its content is: a section inside
+        // it may name the part itself, or a part that names it back, and
+        // following that would read without end.
+        let list = if footer {
+            &mut self.doc.footers
+        } else {
+            &mut self.doc.headers
+        };
+        list.push(Vec::new());
+        let index = list.len() - 1;
+        if footer {
+            self.footers.insert(target.to_owned(), index);
+        } else {
+            self.headers.insert(target.to_owned(), index);
+        }
         let saved = std::mem::replace(&mut self.rels, self.package.rels(target));
         let content = self.blocks(&root);
         self.rels = saved;
@@ -950,13 +971,7 @@ impl Reader<'_> {
         } else {
             &mut self.doc.headers
         };
-        list.push(content);
-        let index = list.len() - 1;
-        if footer {
-            self.footers.insert(target.to_owned(), index);
-        } else {
-            self.headers.insert(target.to_owned(), index);
-        }
+        list[index] = content;
         Some(index)
     }
 
