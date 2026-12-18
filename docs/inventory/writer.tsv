@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Desk contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
 id	area	item	in_iwork	target	rule	scope	status	review	phase	note
-W001	3.1 Window, menus and panes	Menu bar	Different	15.4	D-001	In	Done	the survey of Pages 16.0 found that the commands stay on where they do not apply (B-135)	B1	GNOME menus (Insert, the main menu with View, the More menu) and command search (GNM-10); sharing stays out because it is online
+W001	3.1 Window, menus and panes	Menu bar	Different	15.4	D-001	In	Done	the survey of Pages 16.0 found that the commands stay on where they do not apply (B-135)	B1	GNOME menus (Insert, the main menu with View, the More menu) and command search (GNM-10); sharing stays out because it is online; the command register is specified in docs/specs/B-168-command-register.md
 W002	3.1 Window, menus and panes	Toolbar	Different	15.4	D-001	In	Done	-	B1	Header bar of interface B with the insert buttons and the Inspector button together (INT-11); Add Page before Insert, as in the toolbar of Pages 15.4 (GNM-12)
 W003	3.1 Window, menus and panes	Format bar	Only '09	'09, in the form of the 15	D-002	In	Done	-	B1	What the format bar held is in the Format pane of the Inspector (INT-12, step 2 of M+)
 W004	3.1 Window, menus and panes	Inspector	Different	15.4	D-001	In	Done	-	B1	A single Inspector, in the right sidebar, in two levels, that changes with the selection (INT-13)

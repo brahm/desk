@@ -1173,7 +1173,7 @@ def _scenes():
                 n += 1
         elif app == 'tables':
             for name in ('categories', 'sort', 'filter'):
-                add(app, n, f'organize-{name}', f'{nm} P · Organize, {name}',
+                add(app, n, f'organize-{name}', f'{nm} P · Data, {name}',
                     w(app, level=ORGANIZE, tab=name), tall=True)
                 n += 1
             add(app, n, 'sheet', f'{nm} P · Sheet', w(app, level=SHEET), tall=True)
