@@ -12,6 +12,8 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Ran the security and code audits of phase SA and fixed nine findings in the file readers (#461)
+* Specified three more parts of phase C1 while the audit runs (#460)
 * Brought the records up to date with pull requests 456 and 457 (#459)
 * Wrote the plan of phase C1 and the specification of the shared window (#457)
 * Brought the README to the plan of 17 December and the approved mockups (#456)

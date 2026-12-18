@@ -13,14 +13,24 @@ use std::path::Path;
 use desk_ui::gtk::glib;
 use desk_ui::i18n::{n_, tr};
 use desk_ui::{
-    AppInfo, Document, ExportPictures, Fragment, Object, ObjectsFormat, OpenError, Opened, Opener,
-    Protection,
+    AppInfo, ContainerKind, Document, ExportPictures, Fragment, Object, ObjectsFormat, OpenError,
+    Opened, Opener, Profile, Protection,
 };
 
 const APP: AppInfo = AppInfo {
     id: "br.com.brahm.Desk.Writer",
     name: "Desk Writer",
     version: env!("CARGO_PKG_VERSION"),
+};
+
+/// What the shared window reads to be the window of Desk Writer.
+static PROFILE: Profile = Profile {
+    info: APP,
+    container: ContainerKind::Pages,
+    files: Some(&OPENER),
+    guide: true,
+    // ⇧⌘H in Pages 15.4 (PXV-19).
+    keys: &[("win.insert-highlight", &["<Control><Shift>h"])],
 };
 
 /// The documents that Desk Writer opens.
@@ -253,7 +263,7 @@ fn open(path: &Path, password: Option<&str>) -> Result<Opened, OpenError> {
 }
 
 fn main() -> glib::ExitCode {
-    desk_ui::run(APP, Some(&OPENER))
+    desk_ui::run(&PROFILE)
 }
 
 #[cfg(test)]
@@ -404,6 +414,17 @@ mod tests {
     #[test]
     fn app_id_is_valid() {
         assert!(gio::Application::id_is_valid(super::APP.id));
+    }
+
+    #[test]
+    fn int_23_the_profile_has_a_guide_when_one_is_installed_under_its_id() {
+        // F1 and Help open the guide that ci/update-help.sh installs under
+        // the id of the app (INT-23, D-016, B-165 AC-1).
+        let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+        let script = std::fs::read_to_string(root.join("ci/update-help.sh")).unwrap();
+        let installed = script.contains(&format!("app={}\n", super::APP.id));
+        assert_eq!(super::PROFILE.guide, installed);
+        assert!(root.join("help/C/index.page").is_file());
     }
 
     #[test]

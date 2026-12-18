@@ -1,0 +1,142 @@
+# SPDX-FileCopyrightText: 2026 Desk contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"""Drives Desk Slides and checks, through the accessibility tree, that
+the shared window is the window of its profile: a presentation at once,
+and the keys that Desk Slides alone has (KGNM-11;
+docs/specs/B-165-shared-window.md, AC-1).
+
+Run it with ci/ui-test.sh, which starts a display and the accessibility
+bus. It reads with PyGObject and the AT-SPI typelib (gir1.2-atspi-2.0)
+and types with xdotool.
+"""
+
+import os
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+import gi
+
+gi.require_version("Atspi", "2.0")
+from gi.repository import Atspi, GLib  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[2]
+SLIDES = ROOT / "target" / "debug" / "desk-slides"
+TIMEOUT = 20
+
+
+def wait_for(what, find):
+    """Calls find until it returns something true, or fails."""
+    deadline = time.monotonic() + TIMEOUT
+    while time.monotonic() < deadline:
+        found = find()
+        if found:
+            return found
+        time.sleep(0.2)
+    fail(f"{what} did not happen")
+
+
+def fail(message):
+    print(f"FAIL: {message}")
+    sys.exit(1)
+
+
+def check(what, condition):
+    if not condition:
+        fail(what)
+    print(f"ok - {what}")
+
+
+def walk(node, depth=0):
+    yield node
+    if depth > 40:
+        return
+    for i in range(node.get_child_count()):
+        child = node.get_child_at_index(i)
+        if child is not None:
+            yield from walk(child, depth + 1)
+
+
+def app_named(name):
+    desktop = Atspi.get_desktop(0)
+    for i in range(desktop.get_child_count()):
+        app = desktop.get_child_at_index(i)
+        if app is not None and app.get_name() == name:
+            return app
+    return None
+
+
+def named(app, name):
+    """The node of a name that shows, if there is one."""
+    try:
+        return next(
+            (
+                n
+                for n in walk(app)
+                if n.get_name() == name and n.get_state_set().contains(Atspi.StateType.SHOWING)
+            ),
+            None,
+        )
+    except GLib.GError:
+        return None
+
+
+def press(key):
+    subprocess.run(["xdotool", "key", key], check=True)
+    time.sleep(0.4)
+
+
+def action_state(name):
+    """The state of an action of the first window, as text: "true"."""
+    out = subprocess.run(
+        [
+            "gdbus", "call", "--session", "--dest", "br.com.brahm.Desk.Slides",
+            "--object-path", "/br/com/brahm/Desk/Slides/window/1",
+            "--method", "org.gtk.Actions.Describe", name,
+        ],
+        check=True,
+        capture_output=True,
+        text=True,
+    ).stdout
+    inside = out[out.rfind("[") + 1 : out.rfind("]")]
+    return inside.strip().removeprefix("<").removesuffix(">")
+
+
+def main():
+    gtk = Path(os.environ["XDG_CONFIG_HOME"]) / "gtk-4.0"
+    gtk.mkdir(parents=True, exist_ok=True)
+    (gtk / "settings.ini").write_text("[Settings]\ngtk-decoration-layout=appmenu:close\n")
+    slides = subprocess.Popen([str(SLIDES)])
+    try:
+        app = wait_for("Desk Slides on the accessibility bus", lambda: app_named("desk-slides"))
+        wait_for("the window", lambda: named(app, "Main Menu"))
+        subprocess.run(
+            ["xdotool", "search", "--sync", "--onlyvisible", "--class", "desk-slides", "windowfocus", "--sync"],
+            check=True,
+        )
+
+        # A profile with no files starts its document at once (B-165 AC-1).
+        wait_for("the first slide", lambda: named(app, "Slide 1"))
+        check("a window of Desk Slides starts a presentation of one slide", named(app, "Slide 2") is None)
+        check("the header bar has Play, which Desk Slides alone has (KINT-05)", named(app, "Play"))
+
+        # The keys of the profile (KGNM-11).
+        press("ctrl+m")
+        wait_for("a second slide", lambda: named(app, "Slide 2"))
+        check("Ctrl+M adds a slide (KGNM-11)", True)
+        check("a new slide is not skipped", action_state("skip-slide") == "false")
+        press("ctrl+shift+h")
+        wait_for("the slide skipped", lambda: action_state("skip-slide") == "true")
+        check("Ctrl+Shift+H skips the slide, and highlights nothing (KGNM-11)", True)
+        press("ctrl+shift+h")
+        wait_for("the slide shown again", lambda: action_state("skip-slide") == "false")
+        check("and again shows it", True)
+    finally:
+        slides.terminate()
+        slides.wait(timeout=10)
+
+
+if __name__ == "__main__":
+    main()

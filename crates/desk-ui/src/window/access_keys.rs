@@ -13,6 +13,7 @@ use gtk::gio;
 use desk_model::Field;
 
 use super::*;
+use crate::AppInfo;
 use crate::i18n::{in_language, languages, tr};
 
 /// The key of a label: the letter after its underline, lower case, or
@@ -65,17 +66,13 @@ fn levels(model: &gio::MenuModel, go_to: &str) -> Vec<Vec<String>> {
 /// The kinds of document Desk Writer opens, for its Open Recent.
 const WRITER_OPENS: header::Filters = &[("Word Documents", &["docx"])];
 
-const WRITER: AppInfo = AppInfo {
-    id: "br.com.brahm.Desk.Writer",
-    name: "Desk Writer",
-    version: "0",
+/// A profile as that of Desk Writer, whose main menu has Help.
+const WRITER: Profile = Profile {
+    guide: true,
+    ..crate::profile::tests::profile("Desk Writer", crate::ContainerKind::Pages)
 };
 
-const SLIDES: AppInfo = AppInfo {
-    id: "br.com.brahm.Desk.Slides",
-    name: "Desk Slides",
-    version: "0",
-};
+const SLIDES: Profile = crate::profile::tests::profile("Desk Slides", crate::ContainerKind::Slides);
 
 const TABLES: AppInfo = AppInfo {
     id: "br.com.brahm.Desk.Tables",
@@ -162,11 +159,11 @@ fn menus() -> Vec<(String, gio::MenuModel)> {
             } else {
                 header::view_menu(&navigation)
             };
-            let info = if slides { SLIDES } else { WRITER };
+            let profile = if slides { &SLIDES } else { &WRITER };
             for opens in [None, Some(WRITER_OPENS)] {
                 add(
                     &format!("{app} main menu ({kind:?})"),
-                    header::main_menu(info, opens, &view),
+                    header::main_menu(profile, opens, &view),
                 );
             }
         }
