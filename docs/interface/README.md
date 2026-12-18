@@ -103,11 +103,15 @@ header bar. The small screen notice uses the same kind of banner.
 
 ### The navigation sidebar
 
-| App | Pages that the content switcher shows | What the + button adds |
-| --- | --- | --- |
-| Writer | Pages (thumbnails), Table of Contents, Styles, Comments, Search results | None. Add Page is in the header bar, as in the toolbar of Pages 15.4. |
-| Tables | The tables and charts of the current sheet, Table styles, Comments, Search results, Formula list | A table or a chart; sheets are added from the bottom bar |
-| Slides | Navigator, Outline, Master slides, Comments, Search results | A slide, from a master slide |
+| App | Pages that the content switcher shows |
+| --- | --- |
+| Writer | Pages (thumbnails), Table of Contents, Styles, Comments, Search results |
+| Tables | The tables and charts of the current sheet, Table styles, Comments, Search results, Formula list |
+| Slides | Navigator, Outline, Slide layouts (D-071), Comments, Search results |
+
+The sidebar has no + button (D-066). Add Page and Add Slide are in the
+header bar, a sheet is added from the bottom bar of Tables, and a table
+or a chart from its button.
 
 F9 shows and hides the sidebar. The Styles page is what Pages had in the
 styles drawer, and Search results is the search sidebar of Pages. The
@@ -130,8 +134,8 @@ tab switcher goes away.
 | Format | Chart | Chart, Axis, Series, Arrange |
 | Format (Slides) | Nothing | Slide: layout, appearance and background |
 | Data (Tables) | Table | Categories, Sort, Filter (D-067) |
-| Animation (Slides) | Object | Build In, Action, Build Out |
-| Animation (Slides) | Nothing | Transition of the slide |
+| Animate (Slides) | Object | Build In, Action, Build Out |
+| Animate (Slides) | Nothing | Transition of the slide |
 | Document (Writer) | Any | Document, Section, Bookmarks, Info |
 | Sheet (Tables) | Any | The sheet: its name, background and printing, and the counts of the document |
 | Document (Slides) | Any | Document, Audio (D-068) |
@@ -297,32 +301,32 @@ tab view of the three apps.
 
 ## HIG practices that the window follows
 
-- **Header bar.** Only what concerns the whole window. Icon buttons have a
+- Header bar: only what concerns the whole window. Icon buttons have a
   tooltip and an accessible name, and the label shows where the icon alone
   is not enough, as in Insert.
-- **Menus.** The main menu is at the end of the header bar and ends in
+- Menus: the main menu is at the end of the header bar and ends in
   Preferences, Keyboard shortcuts, Help and About. Submenus have one level.
-- **Sidebar and utility pane.** Navigation is on the left. The Inspector is
+- Sidebar and utility pane: navigation is on the left. The Inspector is
   a utility pane on the right, which does not navigate, it only shows what
   the selection has.
-- **View switchers.** Short labels, nouns, of similar length: Format, Data,
-  Animation, Document.
-- **One level of tabs per window.** The document tabs are the only tabs at
+- View switchers: short labels, nouns, of similar length: Format, Data,
+  Animate, Document.
+- One level of tabs per window: the document tabs are the only tabs at
   the top; the sheets of Tables are a switcher in the bottom bar.
-- **Boxed lists.** The properties use the rows of Libadwaita, and the
+- Boxed lists: the properties use the rows of Libadwaita, and the
   switches have their label on the row.
-- **Small popovers.** Fonts, Colors, shapes, media, stroke and opacity
+- Small popovers: Fonts, Colors, shapes, media, stroke and opacity
   open attached to their button or row. What iWork opened in floating
   windows stays inside the window.
-- **Notices of the right weight.** A banner for what affects the document,
+- Notices of the right weight: a banner for what affects the document,
   a toast for what needs no answer, and the alert dialog of GNOME where a
   choice is needed.
-- **A window that adapts.** A minimum screen of 1280 × 720 with a notice
-  below it; breakpoints for half a screen and smaller windows (720 and
-  520 px); dark style and high contrast.
-- **Keyboard.** The standard GNOME shortcuts come first, and every command
+- A window that adapts: a minimum screen of 1280 × 720 with a notice
+  below it; breakpoints for half a screen and smaller windows (720, 520
+  and 400 px); dark style and high contrast.
+- Keyboard: the standard GNOME shortcuts come first, and every command
   shows in the shortcuts dialog and in Search Commands.
-- **Interface text.** Sentence case and the terms of the GNOME glossary:
+- Interface text: sentence case and the terms of the GNOME glossary:
   Find, View, Format, Lock, Outline, Sheet. The names of iWork stay when
   they do not conflict: Inspector, Navigator, Light Table, Instant Alpha.
   The Brazilian Portuguese translation follows the same rules.
