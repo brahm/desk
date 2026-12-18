@@ -9016,6 +9016,49 @@ not confirmed. The automatic review of the pull request found that the
 three export rows had lost their phase and still read as planned, and
 the column that says so was corrected before the merge.
 
+### The audits of phase SA (18 December)
+
+The maker chose to run phase SA before C1, so that what the audits find
+to delete, merge or split enters C1. Two audits read the code written
+after review RV (W3 to W6) and the file readers, at commit 622ffab.
+
+`ponytail-audit` wrote 20 findings to `docs/audits/2026-12-18.md`. Two
+are of high rating. An ODT object that Desk cannot read is dropped
+without a line in the import log, and the autosave then writes the file
+without it (B-194, C1). The calculation of a table evaluates the whole
+table at every layout and fails on a long running total (B-206, C4).
+Most of the rest is code to merge or split in C1, C3 and C6, each with
+its row, B-194 to B-217.
+
+The standard `security-audit` ran 26 of its 30 agents in sandboxes with
+no network. It confirmed ten findings, all of files made to make Desk do
+far more work than their size, or to change what it opens. A DOCX header
+that names itself overflowed the stack. A USDZ file of 766 bytes asked
+for gigabytes. An ODT of 66 KB copied one picture of 64 MB into each of
+2,000 frames. Nine were fixed in the phase, each with a test that failed
+first. The tenth, the layout of a line with tabs in a tiny font, goes to
+C3 (B-184). Four leads need a check on a real machine (B-185 to B-188),
+and five units that the second critic added were not hunted (B-189 to
+B-193). The run is recorded as incomplete for that reason. The full
+report is a private page of the maker. The register in `docs/security`
+keeps only the class, the folder and the severity.
+
+**D-072: a stream in the clear is dropped from a package with a password
+(assumed).** *Decision:* after the password opens a package, Desk keeps
+only the streams the manifest lists as encrypted, and the hint.
+*Why:* whoever can change the file but does not know the password could
+put text beside the encrypted streams, and Desk opened it as the
+owner's. Refusing the whole file would also have worked; dropping keeps
+the owner's text readable. *Consequences:* the fixtures of LibreOffice
+still open.
+
+**D-073: text pasted as HTML is at least 1 pt (assumed).** *Decision:*
+a size under 1 pt in pasted HTML is read as 1 pt. *Why:* such text
+cannot be read, and at 0 pt one line held every word of the paragraph,
+which the layout measured again for each word. *Consequences:* files of
+ODF and Word keep their sizes, and the layout itself is fixed in C3
+(B-184).
+
 ## What changed direction, and what it cost
 
 | Date | Change | What was redone or set aside |

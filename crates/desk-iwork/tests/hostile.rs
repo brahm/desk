@@ -17,8 +17,8 @@ fn s008_one_table_model_named_many_times_is_bounded() {
     let model = format!(
         r#"<sf:tabular-info><sf:tabular-model sfa:ID="m"><sf:grid><sf:columns>{columns}</sf:columns><sf:rows>{rows}</sf:rows><sf:datasource/></sf:grid></sf:tabular-model></sf:tabular-info>"#
     );
-    let named = r#"<sf:tabular-info><sf:tabular-model sfa:IDREF="m"/></sf:tabular-info>"#
-        .repeat(1000);
+    let named =
+        r#"<sf:tabular-info><sf:tabular-model sfa:IDREF="m"/></sf:tabular-info>"#.repeat(1000);
     let index = format!(
         r#"<?xml version="1.0"?><sl:document xmlns:sl="http://developer.apple.com/namespaces/sl" xmlns:sf="http://developer.apple.com/namespaces/sf" xmlns:sfa="http://developer.apple.com/namespaces/sfa"><sl:drawables><sl:page-group sl:page="1">{model}{named}</sl:page-group></sl:drawables></sl:document>"#
     );

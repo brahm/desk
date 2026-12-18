@@ -834,8 +834,7 @@ mod tests {
     /// S-013: a size too small to read is taken as 1 pt.
     #[test]
     fn s013_a_font_size_under_one_point_is_one_point() {
-        let fragment =
-            super::read_html("<span style=\"font-size:0.0001pt\">a</span>").unwrap();
+        let fragment = super::read_html("<span style=\"font-size:0.0001pt\">a</span>").unwrap();
         let size = fragment.paragraphs[0].runs[0].2.font_size;
         assert_eq!(size, Some(desk_model::Length::from_pt(1.0)));
     }

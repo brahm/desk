@@ -6430,7 +6430,8 @@ fn s005_frames_that_show_one_picture_share_it() {
         let stored = zip::write::SimpleFileOptions::default()
             .compression_method(zip::CompressionMethod::Stored);
         zip.start_file("mimetype", stored).unwrap();
-        zip.write_all(b"application/vnd.oasis.opendocument.text").unwrap();
+        zip.write_all(b"application/vnd.oasis.opendocument.text")
+            .unwrap();
         zip.start_file("content.xml", stored).unwrap();
         zip.write_all(content.as_bytes()).unwrap();
         zip.start_file("Pictures/a.png", stored).unwrap();

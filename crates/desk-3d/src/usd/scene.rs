@@ -150,7 +150,9 @@ impl Composer<'_> {
         out.type_name.clone_from(&prim.type_name);
         out.active = prim.active;
         for (name, attribute) in &prim.attributes {
-            self.value_bytes = self.value_bytes.saturating_add(name.len() + weight(attribute));
+            self.value_bytes = self
+                .value_bytes
+                .saturating_add(name.len() + weight(attribute));
             if self.value_bytes > limits::VALUE_BYTES {
                 return Err(Error::TooLarge);
             }

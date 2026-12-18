@@ -162,7 +162,11 @@ fn one_line(line: &str) -> Vec<u8> {
 fn stream(package: &[u8], name: &str) -> Vec<u8> {
     let mut archive = zip::ZipArchive::new(Cursor::new(package)).unwrap();
     let mut data = Vec::new();
-    archive.by_name(name).unwrap().read_to_end(&mut data).unwrap();
+    archive
+        .by_name(name)
+        .unwrap()
+        .read_to_end(&mut data)
+        .unwrap();
     data
 }
 
@@ -181,8 +185,8 @@ fn s009_a_stream_in_the_clear_does_not_open_as_the_owners() {
     let manifest = format!("{}{}", &manifest[..start], &manifest[end..]);
     let mut archive = zip::ZipArchive::new(Cursor::new(victim.as_slice())).unwrap();
     let mut out = zip::ZipWriter::new(Cursor::new(Vec::new()));
-    let stored = zip::write::SimpleFileOptions::default()
-        .compression_method(zip::CompressionMethod::Stored);
+    let stored =
+        zip::write::SimpleFileOptions::default().compression_method(zip::CompressionMethod::Stored);
     for i in 0..archive.len() {
         let mut file = archive.by_index(i).unwrap();
         let name = file.name().unwrap().to_string();
@@ -202,6 +206,10 @@ fn s009_a_stream_in_the_clear_does_not_open_as_the_owners() {
         .ok()
         .and_then(|clear| read_odt(&clear).ok());
     if let Some(document) = opened {
-        assert!(!text(&document).contains("Injected text"), "{}", text(&document));
+        assert!(
+            !text(&document).contains("Injected text"),
+            "{}",
+            text(&document)
+        );
     }
 }

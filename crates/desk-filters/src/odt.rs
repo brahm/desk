@@ -1165,12 +1165,13 @@ fn list_levels(style: &odf::ListStyle, pictures: &[(String, Vec<u8>)]) -> [ListL
                 raise,
                 ..
             } => {
-                let picture = pictures
-                    .iter()
-                    .find(|(path, _)| path == href)
-                    .and_then(|(path, bytes)| {
-                        crate::picture::picture_of(path, bytes, crate::picture::MAX_SIDE)
-                    });
+                let picture =
+                    pictures
+                        .iter()
+                        .find(|(path, _)| path == href)
+                        .and_then(|(path, bytes)| {
+                            crate::picture::picture_of(path, bytes, crate::picture::MAX_SIDE)
+                        });
                 // A picture of its own height does not scale with the
                 // text; without the picture, a bullet takes its place.
                 let level = match picture {

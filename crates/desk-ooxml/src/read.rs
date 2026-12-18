@@ -971,7 +971,9 @@ impl Reader<'_> {
         } else {
             &mut self.doc.headers
         };
-        list[index] = content;
+        if let Some(slot) = list.get_mut(index) {
+            *slot = content;
+        }
         Some(index)
     }
 

@@ -40,11 +40,30 @@ fn read(bytes: Vec<u8>) -> Result<desk_ooxml::WordDocument, String> {
 #[test]
 fn s012_a_header_that_names_itself_is_read_once() {
     let bytes = package(&[
-        ("_rels/.rels", rels("r1", "officeDocument", "word/document.xml")),
-        ("word/document.xml", format!(r#"<w:document {W}><w:body><w:p/><w:sectPr><w:headerReference w:type="default" r:id="h"/></w:sectPr></w:body></w:document>"#)),
-        ("word/_rels/document.xml.rels", rels("h", "header", "header1.xml")),
-        ("word/header1.xml", format!(r#"<w:hdr {W}><w:p><w:pPr><w:sectPr><w:headerReference w:type="default" r:id="h"/></w:sectPr></w:pPr></w:p></w:hdr>"#)),
-        ("word/_rels/header1.xml.rels", rels("h", "header", "header1.xml")),
+        (
+            "_rels/.rels",
+            rels("r1", "officeDocument", "word/document.xml"),
+        ),
+        (
+            "word/document.xml",
+            format!(
+                r#"<w:document {W}><w:body><w:p/><w:sectPr><w:headerReference w:type="default" r:id="h"/></w:sectPr></w:body></w:document>"#
+            ),
+        ),
+        (
+            "word/_rels/document.xml.rels",
+            rels("h", "header", "header1.xml"),
+        ),
+        (
+            "word/header1.xml",
+            format!(
+                r#"<w:hdr {W}><w:p><w:pPr><w:sectPr><w:headerReference w:type="default" r:id="h"/></w:sectPr></w:pPr></w:p></w:hdr>"#
+            ),
+        ),
+        (
+            "word/_rels/header1.xml.rels",
+            rels("h", "header", "header1.xml"),
+        ),
     ]);
     let doc = read(bytes).expect("the document reads");
     assert_eq!(doc.headers.len(), 1);
@@ -52,15 +71,36 @@ fn s012_a_header_that_names_itself_is_read_once() {
 
 #[test]
 fn s012_two_footers_that_name_each_other_are_read_once_each() {
-    let footer = |n: &str| format!(r#"<w:ftr {W}><w:p><w:pPr><w:sectPr><w:footerReference w:type="default" r:id="f"/></w:sectPr></w:pPr><w:r><w:t>{n}</w:t></w:r></w:p></w:ftr>"#);
+    let footer = |n: &str| {
+        format!(
+            r#"<w:ftr {W}><w:p><w:pPr><w:sectPr><w:footerReference w:type="default" r:id="f"/></w:sectPr></w:pPr><w:r><w:t>{n}</w:t></w:r></w:p></w:ftr>"#
+        )
+    };
     let bytes = package(&[
-        ("_rels/.rels", rels("r1", "officeDocument", "word/document.xml")),
-        ("word/document.xml", format!(r#"<w:document {W}><w:body><w:p/><w:sectPr><w:footerReference w:type="default" r:id="f"/></w:sectPr></w:body></w:document>"#)),
-        ("word/_rels/document.xml.rels", rels("f", "footer", "footer1.xml")),
+        (
+            "_rels/.rels",
+            rels("r1", "officeDocument", "word/document.xml"),
+        ),
+        (
+            "word/document.xml",
+            format!(
+                r#"<w:document {W}><w:body><w:p/><w:sectPr><w:footerReference w:type="default" r:id="f"/></w:sectPr></w:body></w:document>"#
+            ),
+        ),
+        (
+            "word/_rels/document.xml.rels",
+            rels("f", "footer", "footer1.xml"),
+        ),
         ("word/footer1.xml", footer("one")),
-        ("word/_rels/footer1.xml.rels", rels("f", "footer", "footer2.xml")),
+        (
+            "word/_rels/footer1.xml.rels",
+            rels("f", "footer", "footer2.xml"),
+        ),
         ("word/footer2.xml", footer("two")),
-        ("word/_rels/footer2.xml.rels", rels("f", "footer", "footer1.xml")),
+        (
+            "word/_rels/footer2.xml.rels",
+            rels("f", "footer", "footer1.xml"),
+        ),
     ]);
     let doc = read(bytes).expect("the document reads");
     assert_eq!(doc.footers.len(), 2);
@@ -74,9 +114,18 @@ fn s004_a_style_id_repeated_thousands_of_times_is_kept_once() {
     }
     styles.push_str(r#"<w:style w:type="paragraph" w:styleId="b"/></w:styles>"#);
     let bytes = package(&[
-        ("_rels/.rels", rels("r1", "officeDocument", "word/document.xml")),
-        ("word/document.xml", format!(r#"<w:document {W}><w:body><w:p/></w:body></w:document>"#)),
-        ("word/_rels/document.xml.rels", rels("s", "styles", "styles.xml")),
+        (
+            "_rels/.rels",
+            rels("r1", "officeDocument", "word/document.xml"),
+        ),
+        (
+            "word/document.xml",
+            format!(r#"<w:document {W}><w:body><w:p/></w:body></w:document>"#),
+        ),
+        (
+            "word/_rels/document.xml.rels",
+            rels("s", "styles", "styles.xml"),
+        ),
         ("word/styles.xml", styles),
     ]);
     let doc = read(bytes).expect("the document reads");
