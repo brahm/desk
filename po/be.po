@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Desk\n"
 "Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
-"POT-Creation-Date: 2026-12-15 19:26+0000\n"
+"POT-Creation-Date: 2026-12-18 09:12+0000\n"
 "PO-Revision-Date: 2026-12-01 06:00+0000\n"
 "Last-Translator: Claude (machine translation, to be reviewed)\n"
 "Language-Team: Belarusian\n"
@@ -27,7 +27,7 @@ msgstr "Група"
 #: crates/desk-ui/src/access.rs:41 crates/desk-ui/src/inspector.rs:74
 #: crates/desk-ui/src/objects_pane.rs:307
 #: crates/desk-ui/src/tables/header.rs:57
-#: crates/desk-ui/src/window/header.rs:99
+#: crates/desk-ui/src/window/header.rs:100
 msgid "Text Box"
 msgstr "Тэкставае поле"
 
@@ -135,7 +135,7 @@ msgstr "Верхні калонтытул"
 msgid "_Position"
 msgstr "_Размяшчэнне"
 
-#: crates/desk-ui/src/auto_numbers.rs:55 crates/desk-ui/src/format_pane.rs:403
+#: crates/desk-ui/src/auto_numbers.rs:55 crates/desk-ui/src/format_pane.rs:411
 msgid "_Alignment"
 msgstr "_Выраўноўванне"
 
@@ -197,16 +197,16 @@ msgstr "Усяго дакумента"
 #: crates/desk-ui/src/styles_drawer.rs:829
 #: crates/desk-ui/src/styles_drawer.rs:902
 #: crates/desk-ui/src/tables/window.rs:802 crates/desk-ui/src/thumbnails.rs:578
-#: crates/desk-ui/src/window.rs:2089 crates/desk-ui/src/window.rs:2168
-#: crates/desk-ui/src/window.rs:2216 crates/desk-ui/src/window.rs:2381
-#: crates/desk-ui/src/window.rs:2525 crates/desk-ui/src/window.rs:2564
-#: crates/desk-ui/src/window.rs:2616 crates/desk-ui/src/window.rs:2733
-#: crates/desk-ui/src/window.rs:2792 crates/desk-ui/src/window.rs:3166
+#: crates/desk-ui/src/window.rs:2081 crates/desk-ui/src/window.rs:2160
+#: crates/desk-ui/src/window.rs:2208 crates/desk-ui/src/window.rs:2377
+#: crates/desk-ui/src/window.rs:2521 crates/desk-ui/src/window.rs:2560
+#: crates/desk-ui/src/window.rs:2612 crates/desk-ui/src/window.rs:2729
+#: crates/desk-ui/src/window.rs:2788 crates/desk-ui/src/window.rs:3164
 #: crates/desk-ui/src/window.rs:3306 crates/desk-ui/src/window.rs:3571
 #: crates/desk-ui/src/window.rs:3817 crates/desk-ui/src/window.rs:3864
-#: crates/desk-ui/src/window.rs:5293
-#: crates/desk-ui/src/window/format_actions.rs:437
-#: crates/desk-ui/src/window/format_actions.rs:484
+#: crates/desk-ui/src/window.rs:5302
+#: crates/desk-ui/src/window/format_actions.rs:439
+#: crates/desk-ui/src/window/format_actions.rs:486
 #: crates/desk-ui/src/window/objects.rs:430
 msgid "_Cancel"
 msgstr "_Скасаваць"
@@ -216,7 +216,7 @@ msgstr "_Скасаваць"
 #: crates/desk-ui/src/equation_editor.rs:123
 #: crates/desk-ui/src/record_dialog.rs:226
 #: crates/desk-ui/src/tables/header.rs:43
-#: crates/desk-ui/src/window/header.rs:71
+#: crates/desk-ui/src/window/header.rs:72
 msgid "_Insert"
 msgstr "Ус_тавіць"
 
@@ -283,8 +283,8 @@ msgstr ""
 "Захапіце раздзел пры курсоры, каб зноў уставіць яго старонкі ў гэты дакумент."
 
 #: crates/desk-ui/src/captured_pages.rs:30
-#: crates/desk-ui/src/page_templates.rs:32 crates/desk-ui/src/window.rs:2557
-#: crates/desk-ui/src/window.rs:2726
+#: crates/desk-ui/src/page_templates.rs:32 crates/desk-ui/src/window.rs:2553
+#: crates/desk-ui/src/window.rs:2722
 msgid "_Name"
 msgstr "_Назва"
 
@@ -295,8 +295,8 @@ msgstr "Захоплена"
 #: crates/desk-ui/src/captured_pages.rs:45
 #: crates/desk-ui/src/function_browser.rs:139
 #: crates/desk-ui/src/tables/header.rs:49
-#: crates/desk-ui/src/tables/window.rs:1221 crates/desk-ui/src/window.rs:4090
-#: crates/desk-ui/src/window/header.rs:77
+#: crates/desk-ui/src/tables/window.rs:1221 crates/desk-ui/src/window.rs:4094
+#: crates/desk-ui/src/window/header.rs:78
 msgid "Insert"
 msgstr "Уставіць"
 
@@ -305,18 +305,18 @@ msgstr "Уставіць"
 #: crates/desk-ui/src/page_templates.rs:69
 #: crates/desk-ui/src/page_templates.rs:73
 #: crates/desk-ui/src/tables/window.rs:982 crates/desk-ui/src/undo_names.rs:44
-#: crates/desk-ui/src/window.rs:5983
+#: crates/desk-ui/src/window.rs:5992
 msgid "Delete"
 msgstr "Выдаліць"
 
 #: crates/desk-ui/src/captured_pages.rs:78 crates/desk-ui/src/export.rs:388
-#: crates/desk-ui/src/lib.rs:185 crates/desk-ui/src/page_templates.rs:106
+#: crates/desk-ui/src/lib.rs:179 crates/desk-ui/src/page_templates.rs:106
 #: crates/desk-ui/src/replace_file.rs:96
 #: crates/desk-ui/src/styles_drawer.rs:568
-#: crates/desk-ui/src/tables/window.rs:240 crates/desk-ui/src/window.rs:515
-#: crates/desk-ui/src/window.rs:2236 crates/desk-ui/src/window.rs:3466
-#: crates/desk-ui/src/window.rs:4821
-#: crates/desk-ui/src/window/format_actions.rs:459
+#: crates/desk-ui/src/tables/window.rs:240 crates/desk-ui/src/window.rs:508
+#: crates/desk-ui/src/window.rs:2228 crates/desk-ui/src/window.rs:3466
+#: crates/desk-ui/src/window.rs:4825
+#: crates/desk-ui/src/window/format_actions.rs:461
 msgid "_Close"
 msgstr "_Закрыць"
 
@@ -541,9 +541,9 @@ msgstr "Тэкстуры"
 #: crates/desk-ui/src/color_popover.rs:160 crates/desk-ui/src/effects.rs:85
 #: crates/desk-ui/src/effects.rs:109 crates/desk-ui/src/effects.rs:177
 #: crates/desk-ui/src/export.rs:256 crates/desk-ui/src/fonts.rs:187
-#: crates/desk-ui/src/format_pane.rs:39 crates/desk-ui/src/format_pane.rs:99
-#: crates/desk-ui/src/format_pane.rs:128 crates/desk-ui/src/format_pane.rs:234
-#: crates/desk-ui/src/format_pane.rs:269 crates/desk-ui/src/format_pane.rs:276
+#: crates/desk-ui/src/format_pane.rs:39 crates/desk-ui/src/format_pane.rs:100
+#: crates/desk-ui/src/format_pane.rs:136 crates/desk-ui/src/format_pane.rs:242
+#: crates/desk-ui/src/format_pane.rs:277 crates/desk-ui/src/format_pane.rs:284
 #: crates/desk-ui/src/graphic_pane.rs:94 crates/desk-ui/src/graphic_pane.rs:122
 #: crates/desk-ui/src/graphic_pane.rs:124 crates/desk-ui/src/links_pane.rs:375
 #: crates/desk-ui/src/lists_pane.rs:59 crates/desk-ui/src/mail_merge.rs:144
@@ -713,8 +713,8 @@ msgstr "Змяніць даныя"
 #: crates/desk-ui/src/formatting.rs:471 crates/desk-ui/src/inspector.rs:80
 #: crates/desk-ui/src/tables/header.rs:54
 #: crates/desk-ui/src/tables/inspector.rs:401
-#: crates/desk-ui/src/window/header.rs:93
-#: crates/desk-ui/src/window/header.rs:95
+#: crates/desk-ui/src/window/header.rs:94
+#: crates/desk-ui/src/window/header.rs:96
 msgid "Chart"
 msgstr "Дыяграма"
 
@@ -970,7 +970,7 @@ msgstr "Значэнне"
 #: crates/desk-ui/src/tables/inspector.rs:161
 #: crates/desk-ui/src/tables/inspector.rs:244
 #: crates/desk-ui/src/tables/window.rs:800
-#: crates/desk-ui/src/window/format_actions.rs:431
+#: crates/desk-ui/src/window/format_actions.rs:433
 #: crates/desk-ui/src/window/objects.rs:428
 #: crates/desk-ui/src/window/rename.rs:40
 msgid "Name"
@@ -1099,43 +1099,43 @@ msgstr "Стыль дыяграмы {number}"
 #: crates/desk-ui/src/color_popover.rs:43
 #: crates/desk-ui/src/object_styles_pane.rs:34
 #: crates/desk-ui/src/table_styles.rs:22 crates/desk-ui/src/tables/window.rs:69
-#: crates/desk-ui/src/window/header.rs:489
+#: crates/desk-ui/src/window/header.rs:490
 msgid "Blue"
 msgstr "Сіні"
 
 #: crates/desk-ui/src/color_popover.rs:47
 #: crates/desk-ui/src/object_styles_pane.rs:35
 #: crates/desk-ui/src/table_styles.rs:23
-#: crates/desk-ui/src/window/header.rs:488
+#: crates/desk-ui/src/window/header.rs:489
 msgid "Green"
 msgstr "Зялёны"
 
 #: crates/desk-ui/src/color_popover.rs:51
 #: crates/desk-ui/src/object_styles_pane.rs:45
-#: crates/desk-ui/src/window/header.rs:487
+#: crates/desk-ui/src/window/header.rs:488
 msgid "Yellow"
 msgstr "Жоўты"
 
 #: crates/desk-ui/src/color_popover.rs:55
 #: crates/desk-ui/src/object_styles_pane.rs:36
 #: crates/desk-ui/src/table_styles.rs:24
-#: crates/desk-ui/src/window/header.rs:493
+#: crates/desk-ui/src/window/header.rs:494
 msgid "Orange"
 msgstr "Аранжавы"
 
 #: crates/desk-ui/src/color_popover.rs:59
 #: crates/desk-ui/src/object_styles_pane.rs:42
-#: crates/desk-ui/src/window/header.rs:494
+#: crates/desk-ui/src/window/header.rs:495
 msgid "Red"
 msgstr "Чырвоны"
 
 #: crates/desk-ui/src/color_popover.rs:63
-#: crates/desk-ui/src/window/header.rs:491
+#: crates/desk-ui/src/window/header.rs:492
 msgid "Purple"
 msgstr "Фіялетавы"
 
 #: crates/desk-ui/src/color_popover.rs:67
-#: crates/desk-ui/src/window/header.rs:495
+#: crates/desk-ui/src/window/header.rs:496
 msgid "Brown"
 msgstr "Карычневы"
 
@@ -1177,17 +1177,17 @@ msgstr "Учора ў {time}"
 #: crates/desk-ui/src/document_controls.rs:153
 #: crates/desk-ui/src/editing/speech.rs:26 crates/desk-ui/src/table_pane.rs:333
 #: crates/desk-ui/src/tables/header.rs:62 crates/desk-ui/src/undo_names.rs:203
-#: crates/desk-ui/src/window/header.rs:112
+#: crates/desk-ui/src/window/header.rs:113
 msgid "Comment"
 msgstr "Каментарый"
 
 #: crates/desk-ui/src/comments_page.rs:184 crates/desk-ui/src/shortcuts.rs:156
-#: crates/desk-ui/src/tables/window.rs:54 crates/desk-ui/src/window.rs:685
+#: crates/desk-ui/src/tables/window.rs:54 crates/desk-ui/src/window.rs:678
 msgid "Comments"
 msgstr "Каментарыі"
 
 #: crates/desk-ui/src/comments_page.rs:188 crates/desk-ui/src/review_bar.rs:171
-#: crates/desk-ui/src/tables/window.rs:270 crates/desk-ui/src/window.rs:6208
+#: crates/desk-ui/src/tables/window.rs:270 crates/desk-ui/src/window.rs:6222
 msgid "No Comments"
 msgstr "Няма каментарыяў"
 
@@ -1196,12 +1196,12 @@ msgid "Select text and choose Comment to add one."
 msgstr "Вылучыце тэкст і выберыце «Каментарый», каб дадаць яго."
 
 #: crates/desk-ui/src/comments_page.rs:207
-#: crates/desk-ui/src/window/header.rs:564
+#: crates/desk-ui/src/window/header.rs:565
 msgid "Previous Comment"
 msgstr "Папярэдні каментарый"
 
 #: crates/desk-ui/src/comments_page.rs:209
-#: crates/desk-ui/src/window/header.rs:563
+#: crates/desk-ui/src/window/header.rs:564
 msgid "Next Comment"
 msgstr "Наступны каментарый"
 
@@ -1251,7 +1251,7 @@ msgid "Comment by {author}"
 msgstr "Каментарый: {author}"
 
 #: crates/desk-ui/src/comments_page.rs:608
-#: crates/desk-ui/src/drawing_bar.rs:121 crates/desk-ui/src/window.rs:527
+#: crates/desk-ui/src/drawing_bar.rs:121 crates/desk-ui/src/window.rs:520
 msgid "_Done"
 msgstr "_Гатова"
 
@@ -1263,7 +1263,7 @@ msgstr "Невядомы аўтар"
 msgid "Highlight"
 msgstr "Вылучэнне колерам"
 
-#: crates/desk-ui/src/compact.rs:42 crates/desk-ui/src/compact.rs:1240
+#: crates/desk-ui/src/compact.rs:42 crates/desk-ui/src/compact.rs:1230
 #: crates/desk-ui/src/preferences.rs:77
 msgid "pt"
 msgstr "пт"
@@ -1284,12 +1284,12 @@ msgstr "пк"
 msgid "s"
 msgstr "с"
 
-#: crates/desk-ui/src/compact.rs:1251 crates/desk-ui/src/table_pane.rs:370
+#: crates/desk-ui/src/compact.rs:1241 crates/desk-ui/src/table_pane.rs:370
 msgid "Points; 0 for that of the table"
 msgstr "Пункты; 0 — як у табліцы"
 
 #: crates/desk-ui/src/contents_page.rs:100 crates/desk-ui/src/links_pane.rs:654
-#: crates/desk-ui/src/undo_names.rs:241 crates/desk-ui/src/window.rs:667
+#: crates/desk-ui/src/undo_names.rs:241 crates/desk-ui/src/window.rs:660
 msgid "Table of Contents"
 msgstr "Змест"
 
@@ -1444,9 +1444,9 @@ msgid "Create Custom Format"
 msgstr "Стварыць свой фармат"
 
 #: crates/desk-ui/src/custom_format.rs:117
-#: crates/desk-ui/src/format_pane.rs:197 crates/desk-ui/src/inspector.rs:276
+#: crates/desk-ui/src/format_pane.rs:205 crates/desk-ui/src/inspector.rs:276
 #: crates/desk-ui/src/notes_pane.rs:142 crates/desk-ui/src/tables/bars.rs:63
-#: crates/desk-ui/src/tables/inspector.rs:141 crates/desk-ui/src/window.rs:4092
+#: crates/desk-ui/src/tables/inspector.rs:141 crates/desk-ui/src/window.rs:4096
 msgid "Format"
 msgstr "Фармат"
 
@@ -1477,7 +1477,7 @@ msgstr "Перамясціць угару"
 msgid "Move Down"
 msgstr "Перамясціць уніз"
 
-#: crates/desk-ui/src/custom_format.rs:271 crates/desk-ui/src/window.rs:2119
+#: crates/desk-ui/src/custom_format.rs:271 crates/desk-ui/src/window.rs:2111
 msgid "_OK"
 msgstr "_OK"
 
@@ -1498,7 +1498,7 @@ msgstr "Ячэйкі, якія выкарыстоўваюць «{name}», атр
 #: crates/desk-ui/src/tables/header.rs:265
 #: crates/desk-ui/src/tables/header.rs:288 crates/desk-ui/src/templates.rs:516
 #: crates/desk-ui/src/thumbnails.rs:579 crates/desk-ui/src/thumbnails.rs:693
-#: crates/desk-ui/src/window.rs:2793 crates/desk-ui/src/window.rs:3572
+#: crates/desk-ui/src/window.rs:2789 crates/desk-ui/src/window.rs:3572
 msgid "_Delete"
 msgstr "В_ыдаліць"
 
@@ -1579,8 +1579,8 @@ msgid "Note"
 msgstr "Зноска"
 
 #: crates/desk-ui/src/document_controls.rs:154
-#: crates/desk-ui/src/format_pane.rs:145 crates/desk-ui/src/format_pane.rs:148
-#: crates/desk-ui/src/format_pane.rs:150 crates/desk-ui/src/format_pane.rs:154
+#: crates/desk-ui/src/format_pane.rs:153 crates/desk-ui/src/format_pane.rs:156
+#: crates/desk-ui/src/format_pane.rs:158 crates/desk-ui/src/format_pane.rs:162
 #: crates/desk-ui/src/formatting.rs:967 crates/desk-ui/src/formatting.rs:970
 #: crates/desk-ui/src/formatting.rs:973 crates/desk-ui/src/formatting.rs:977
 #: crates/desk-ui/src/undo_names.rs:219
@@ -1595,7 +1595,7 @@ msgid "Bookmark"
 msgstr "Закладка"
 
 #: crates/desk-ui/src/document_controls.rs:156
-#: crates/desk-ui/src/format_pane.rs:108 crates/desk-ui/src/format_pane.rs:118
+#: crates/desk-ui/src/format_pane.rs:116 crates/desk-ui/src/format_pane.rs:126
 #: crates/desk-ui/src/styles_drawer.rs:593 crates/desk-ui/src/undo_names.rs:140
 msgid "Paragraph Style"
 msgstr "Стыль абзаца"
@@ -1685,7 +1685,7 @@ msgid "Navigate _By"
 msgstr "Пера_ходзіць па"
 
 #: crates/desk-ui/src/document_controls.rs:241
-#: crates/desk-ui/src/window.rs:6337
+#: crates/desk-ui/src/window.rs:6351
 msgid "Show _Statistics"
 msgstr "_Паказаць статыстыку"
 
@@ -1741,7 +1741,7 @@ msgid "Go to Slide"
 msgstr "Перайсці да слайда"
 
 #: crates/desk-ui/src/document_controls.rs:406
-#: crates/desk-ui/src/window/access_keys.rs:136
+#: crates/desk-ui/src/window/access_keys.rs:133
 msgid "_Go to Slide"
 msgstr "Перайсці _да слайда"
 
@@ -1750,7 +1750,7 @@ msgid "Go to Page"
 msgstr "Перайсці да старонкі"
 
 #: crates/desk-ui/src/document_controls.rs:408
-#: crates/desk-ui/src/window/access_keys.rs:138
+#: crates/desk-ui/src/window/access_keys.rs:135
 msgid "_Go to Page"
 msgstr "Перайсці _да старонкі"
 
@@ -1996,8 +1996,8 @@ msgstr "Адкрываць _адразу"
 #: crates/desk-ui/src/editing/comments.rs:1628
 #: crates/desk-ui/src/inspector.rs:73 crates/desk-ui/src/shape_pane.rs:153
 #: crates/desk-ui/src/tables/header.rs:60 crates/desk-ui/src/undo_names.rs:153
-#: crates/desk-ui/src/window/header.rs:105
-#: crates/desk-ui/src/window/header.rs:107
+#: crates/desk-ui/src/window/header.rs:106
+#: crates/desk-ui/src/window/header.rs:108
 msgid "Shape"
 msgstr "Фігура"
 
@@ -2083,8 +2083,8 @@ msgstr "Стыль табліцы {number}"
 #: crates/desk-ui/src/tables/window.rs:867
 #: crates/desk-ui/src/tables/window.rs:949
 #: crates/desk-ui/src/tables/window.rs:1223
-#: crates/desk-ui/src/window/header.rs:87
-#: crates/desk-ui/src/window/header.rs:89
+#: crates/desk-ui/src/window/header.rs:88
+#: crates/desk-ui/src/window/header.rs:90
 msgid "Table"
 msgstr "Табліца"
 
@@ -2502,7 +2502,7 @@ msgstr "Фіксаваны макет"
 msgid "Reflowable"
 msgstr "Плаўны"
 
-#: crates/desk-ui/src/export.rs:272 crates/desk-ui/src/window/header.rs:440
+#: crates/desk-ui/src/export.rs:272 crates/desk-ui/src/window/header.rs:441
 msgid "_Layout"
 msgstr "М_акет"
 
@@ -2554,7 +2554,7 @@ msgstr "Кніга EPUB"
 msgid "Word document"
 msgstr "Дакумент Word"
 
-#: crates/desk-ui/src/export.rs:445 crates/desk-ui/src/window.rs:2520
+#: crates/desk-ui/src/export.rs:445 crates/desk-ui/src/window.rs:2516
 msgid "Save as Template"
 msgstr "Захаваць як шаблон"
 
@@ -2562,17 +2562,17 @@ msgstr "Захаваць як шаблон"
 msgid "Export to Word"
 msgstr "Экспарт у Word"
 
-#: crates/desk-ui/src/export.rs:777 crates/desk-ui/src/window.rs:3161
+#: crates/desk-ui/src/export.rs:777 crates/desk-ui/src/window.rs:3159
 msgid "Replace {name}?"
 msgstr "Замяніць {name}?"
 
-#: crates/desk-ui/src/export.rs:779 crates/desk-ui/src/window.rs:3163
+#: crates/desk-ui/src/export.rs:779 crates/desk-ui/src/window.rs:3161
 msgid ""
 "A file with this name already exists. Replacing it overwrites its contents."
 msgstr "Файл з такой назвай ужо існуе. Замена перазапіша яго змесціва."
 
 #: crates/desk-ui/src/export.rs:783 crates/desk-ui/src/find.rs:254
-#: crates/desk-ui/src/window.rs:2617 crates/desk-ui/src/window.rs:3167
+#: crates/desk-ui/src/window.rs:2613 crates/desk-ui/src/window.rs:3165
 msgid "_Replace"
 msgstr "_Замяніць"
 
@@ -2749,8 +2749,8 @@ msgstr "Выберыце выяву для заліўкі"
 #: crates/desk-ui/src/find.rs:203 crates/desk-ui/src/find.rs:210
 #: crates/desk-ui/src/tables/header.rs:95
 #: crates/desk-ui/src/tables/header.rs:97
-#: crates/desk-ui/src/window/header.rs:150
-#: crates/desk-ui/src/window/header.rs:152
+#: crates/desk-ui/src/window/header.rs:151
+#: crates/desk-ui/src/window/header.rs:153
 msgid "Find"
 msgstr "Знайсці"
 
@@ -2832,7 +2832,7 @@ msgid "Recent Searches"
 msgstr "Нядаўнія пошукі"
 
 #: crates/desk-ui/src/find.rs:630 crates/desk-ui/src/tables/window.rs:55
-#: crates/desk-ui/src/window.rs:691
+#: crates/desk-ui/src/window.rs:684
 msgid "Search Results"
 msgstr "Вынікі пошуку"
 
@@ -3156,140 +3156,140 @@ msgstr "Па правым краі"
 msgid "Justify"
 msgstr "Па шырыні"
 
-#: crates/desk-ui/src/format_pane.rs:105
+#: crates/desk-ui/src/format_pane.rs:113
 #: crates/desk-ui/src/styles_drawer.rs:185
 #: crates/desk-ui/src/styles_drawer.rs:196 crates/desk-ui/src/window.rs:3228
 msgid "Paragraph Styles"
 msgstr "Стылі абзацаў"
 
-#: crates/desk-ui/src/format_pane.rs:110
+#: crates/desk-ui/src/format_pane.rs:118
 msgid "Update"
 msgstr "Абнавіць"
 
-#: crates/desk-ui/src/format_pane.rs:112
+#: crates/desk-ui/src/format_pane.rs:120
 msgid "Redefine the Style from the Selection"
 msgstr "Перавызначыць стыль паводле вылучэння"
 
-#: crates/desk-ui/src/format_pane.rs:134
+#: crates/desk-ui/src/format_pane.rs:142
 #: crates/desk-ui/src/styles_drawer.rs:198
 #: crates/desk-ui/src/styles_drawer.rs:209 crates/desk-ui/src/window.rs:3229
 msgid "Character Styles"
 msgstr "Стылі сімвалаў"
 
-#: crates/desk-ui/src/format_pane.rs:137 crates/desk-ui/src/format_pane.rs:139
+#: crates/desk-ui/src/format_pane.rs:145 crates/desk-ui/src/format_pane.rs:147
 #: crates/desk-ui/src/styles_drawer.rs:594 crates/desk-ui/src/undo_names.rs:29
 msgid "Character Style"
 msgstr "Стыль сімвалаў"
 
-#: crates/desk-ui/src/format_pane.rs:151
+#: crates/desk-ui/src/format_pane.rs:159
 msgid "A web page, an email or a bookmark"
 msgstr "Вэб-старонка, электронны ліст або закладка"
 
-#: crates/desk-ui/src/format_pane.rs:311 crates/desk-ui/src/format_pane.rs:314
+#: crates/desk-ui/src/format_pane.rs:319 crates/desk-ui/src/format_pane.rs:322
 msgid "New Style from Selection"
 msgstr "Новы стыль з вылучэння"
 
-#: crates/desk-ui/src/format_pane.rs:378
+#: crates/desk-ui/src/format_pane.rs:386
 msgid "C_haracter Style"
 msgstr "С_тыль сімвалаў"
 
-#: crates/desk-ui/src/format_pane.rs:379
+#: crates/desk-ui/src/format_pane.rs:387
 msgid "_Strikethrough"
 msgstr "_Перакрэсліванне"
 
-#: crates/desk-ui/src/format_pane.rs:382
+#: crates/desk-ui/src/format_pane.rs:390
 msgid "1 Column"
 msgstr "1 слупок"
 
-#: crates/desk-ui/src/format_pane.rs:383
+#: crates/desk-ui/src/format_pane.rs:391
 msgid "2 Columns"
 msgstr "2 слупкі"
 
-#: crates/desk-ui/src/format_pane.rs:384
+#: crates/desk-ui/src/format_pane.rs:392
 msgid "3 Columns"
 msgstr "3 слупкі"
 
-#: crates/desk-ui/src/format_pane.rs:385
+#: crates/desk-ui/src/format_pane.rs:393
 msgid "4 Columns"
 msgstr "4 слупкі"
 
-#: crates/desk-ui/src/format_pane.rs:391
+#: crates/desk-ui/src/format_pane.rs:399
 msgid "Col_umns"
 msgstr "С_лупкі"
 
-#: crates/desk-ui/src/format_pane.rs:401
+#: crates/desk-ui/src/format_pane.rs:409
 msgid "_Right to Left"
 msgstr "_Справа налева"
 
-#: crates/desk-ui/src/format_pane.rs:404
+#: crates/desk-ui/src/format_pane.rs:412
 msgid "_Line Spacing"
 msgstr "_Міжрадковы інтэрвал"
 
-#: crates/desk-ui/src/format_pane.rs:405
+#: crates/desk-ui/src/format_pane.rs:413
 msgid "L_ist"
 msgstr "Сп_іс"
 
-#: crates/desk-ui/src/format_pane.rs:420 crates/desk-ui/src/format_pane.rs:447
-#: crates/desk-ui/src/format_pane.rs:450 crates/desk-ui/src/formatting.rs:339
-#: crates/desk-ui/src/window.rs:4093
+#: crates/desk-ui/src/format_pane.rs:428 crates/desk-ui/src/format_pane.rs:455
+#: crates/desk-ui/src/format_pane.rs:458 crates/desk-ui/src/formatting.rs:339
+#: crates/desk-ui/src/window.rs:4097
 msgid "Arrange"
 msgstr "Упарадкаваць"
 
-#: crates/desk-ui/src/format_pane.rs:429
+#: crates/desk-ui/src/format_pane.rs:437
 msgid "Bring to Front"
 msgstr "На пярэдні план"
 
-#: crates/desk-ui/src/format_pane.rs:431
+#: crates/desk-ui/src/format_pane.rs:439
 msgid "Send to Back"
 msgstr "На задні план"
 
-#: crates/desk-ui/src/format_pane.rs:441
+#: crates/desk-ui/src/format_pane.rs:449
 msgid "Order"
 msgstr "Парадак"
 
-#: crates/desk-ui/src/format_pane.rs:452
+#: crates/desk-ui/src/format_pane.rs:460
 msgid "Align, Distribute and Flip"
 msgstr "Выраўноўванне, размеркаванне і адлюстраванне"
 
-#: crates/desk-ui/src/format_pane.rs:464
+#: crates/desk-ui/src/format_pane.rs:472
 msgid "_Instant Alpha"
 msgstr "_Імгненная альфа"
 
-#: crates/desk-ui/src/format_pane.rs:465
+#: crates/desk-ui/src/format_pane.rs:473
 #: crates/desk-ui/src/window/objects.rs:603
 msgid "Un_mask"
 msgstr "Зняц_ь маску"
 
-#: crates/desk-ui/src/format_pane.rs:469
+#: crates/desk-ui/src/format_pane.rs:477
 #: crates/desk-ui/src/window/objects.rs:627
 msgctxt "Arrange"
 msgid "Dupl_icate"
 msgstr "_Дубляваць"
 
-#: crates/desk-ui/src/format_pane.rs:472
+#: crates/desk-ui/src/format_pane.rs:480
 #: crates/desk-ui/src/window/objects.rs:632
 msgid "_Lock"
 msgstr "За_мацаваць"
 
-#: crates/desk-ui/src/format_pane.rs:473
+#: crates/desk-ui/src/format_pane.rs:481
 #: crates/desk-ui/src/window/objects.rs:633
 msgid "U_nlock"
 msgstr "Адма_цаваць"
 
-#: crates/desk-ui/src/format_pane.rs:477
+#: crates/desk-ui/src/format_pane.rs:485
 msgid "Reapply _Defaults to Selection"
 msgstr "Аднавіць _прадвызначаныя значэнні вылучанага"
 
-#: crates/desk-ui/src/format_pane.rs:481
+#: crates/desk-ui/src/format_pane.rs:489
 #: crates/desk-ui/src/object_styles_pane.rs:88
 msgid "Set as Default _Text Box Appearance"
 msgstr "Зрабіць выглядам _тэкставага поля па змаўчанні"
 
-#: crates/desk-ui/src/format_pane.rs:485
+#: crates/desk-ui/src/format_pane.rs:493
 msgid "Show Co_nnection Lines"
 msgstr "Паказваць злучальныя _лініі"
 
-#: crates/desk-ui/src/format_pane.rs:496
+#: crates/desk-ui/src/format_pane.rs:504
 msgid "_Wrap"
 msgstr "_Абцяканне"
 
@@ -3371,8 +3371,8 @@ msgstr "Яшчэ"
 #: crates/desk-ui/src/formatting.rs:399
 #: crates/desk-ui/src/page_templates_pane.rs:30
 #: crates/desk-ui/src/tables/header.rs:61 crates/desk-ui/src/undo_names.rs:224
-#: crates/desk-ui/src/window/header.rs:82
-#: crates/desk-ui/src/window/header.rs:84
+#: crates/desk-ui/src/window/header.rs:83
+#: crates/desk-ui/src/window/header.rs:85
 msgid "Media"
 msgstr "Медыя"
 
@@ -3698,8 +3698,8 @@ msgstr "Гук"
 msgid "3D Object"
 msgstr "3D-аб’ект"
 
-#: crates/desk-ui/src/inspector.rs:85 crates/desk-ui/src/window.rs:704
-#: crates/desk-ui/src/window.rs:4101 crates/desk-ui/src/window/slides.rs:345
+#: crates/desk-ui/src/inspector.rs:85 crates/desk-ui/src/window.rs:697
+#: crates/desk-ui/src/window.rs:4105 crates/desk-ui/src/window/slides.rs:345
 msgid "Slide"
 msgstr "Слайд"
 
@@ -4028,7 +4028,7 @@ msgid "Time"
 msgstr "Час"
 
 #: crates/desk-ui/src/language_region.rs:316
-#: crates/desk-ui/src/window/format_actions.rs:485
+#: crates/desk-ui/src/window/format_actions.rs:487
 msgid "_Apply"
 msgstr "_Ужыць"
 
@@ -4226,16 +4226,16 @@ msgstr "Унутранае поле"
 msgid "Outside Margin"
 msgstr "Знешняе поле"
 
-#: crates/desk-ui/src/lib.rs:180
+#: crates/desk-ui/src/lib.rs:174
 msgid "Cannot Open Help"
 msgstr "Не ўдаецца адкрыць даведку"
 
-#: crates/desk-ui/src/lib.rs:182
+#: crates/desk-ui/src/lib.rs:176
 msgid "The help browser of the desktop, Yelp, is needed to read the guide."
 msgstr ""
 "Каб чытаць кіраўніцтва, патрэбна праграма даведкі працоўнага асяроддзя, Yelp."
 
-#: crates/desk-ui/src/lib.rs:632
+#: crates/desk-ui/src/lib.rs:620
 msgid ""
 "The font {requested} is not installed, so {used} is used, which has the same "
 "metrics."
@@ -4243,7 +4243,7 @@ msgstr ""
 "Шрыфт {requested} не ўсталяваны, таму выкарыстоўваецца {used} з тымі ж "
 "метрыкамі."
 
-#: crates/desk-ui/src/lib.rs:635
+#: crates/desk-ui/src/lib.rs:623
 msgid ""
 "The font {requested} is not installed, so {used} is used, which looks alike; "
 "lines may break elsewhere."
@@ -4251,7 +4251,7 @@ msgstr ""
 "Шрыфт {requested} не ўсталяваны, таму выкарыстоўваецца падобны {used}; радкі "
 "могуць пераносіцца ў іншых месцах."
 
-#: crates/desk-ui/src/lib.rs:638
+#: crates/desk-ui/src/lib.rs:626
 msgid ""
 "The font {requested} is not installed, so {used} is used; lines may break "
 "elsewhere."
@@ -4259,40 +4259,40 @@ msgstr ""
 "Шрыфт {requested} не ўсталяваны, таму выкарыстоўваецца {used}; радкі могуць "
 "пераносіцца ў іншых месцах."
 
-#: crates/desk-ui/src/lib.rs:970 crates/desk-ui/src/tables/window.rs:463
-#: crates/desk-ui/src/window.rs:1385 crates/desk-ui/src/window.rs:3054
-#: crates/desk-ui/src/window.rs:4162
+#: crates/desk-ui/src/lib.rs:963 crates/desk-ui/src/tables/window.rs:463
+#: crates/desk-ui/src/window.rs:1377 crates/desk-ui/src/window.rs:3050
+#: crates/desk-ui/src/window.rs:4166
 msgid "Untitled"
 msgstr "Без назвы"
 
-#: crates/desk-ui/src/lib.rs:973
+#: crates/desk-ui/src/lib.rs:966
 msgid "Recover Unsaved Changes?"
 msgstr "Аднавіць незахаваныя змены?"
 
-#: crates/desk-ui/src/lib.rs:979
+#: crates/desk-ui/src/lib.rs:972
 msgid ""
 "{app} closed unexpectedly. The changes to this document were kept: {names}."
 msgstr "{app} нечакана закрылася. Змены гэтага дакумента захаваны: {names}."
 
-#: crates/desk-ui/src/lib.rs:981
+#: crates/desk-ui/src/lib.rs:974
 msgid ""
 "{app} closed unexpectedly. The changes to these documents were kept: {names}."
 msgstr "{app} нечакана закрылася. Змены гэтых дакументаў захаваны: {names}."
 
-#: crates/desk-ui/src/lib.rs:987 crates/desk-ui/src/window.rs:3818
+#: crates/desk-ui/src/lib.rs:980 crates/desk-ui/src/window.rs:3818
 #: crates/desk-ui/src/window.rs:3865
 msgid "_Discard"
 msgstr "Ад_кінуць"
 
-#: crates/desk-ui/src/lib.rs:988
+#: crates/desk-ui/src/lib.rs:981
 msgid "_Recover"
 msgstr "_Аднавіць"
 
-#: crates/desk-ui/src/lib.rs:1023
+#: crates/desk-ui/src/lib.rs:1016
 msgid "Open a Document"
 msgstr "Адкрыць дакумент"
 
-#: crates/desk-ui/src/lib.rs:1045
+#: crates/desk-ui/src/lib.rs:1038
 msgid "All Documents"
 msgstr "Усе дакументы"
 
@@ -4867,7 +4867,7 @@ msgstr "Скінуць паварот"
 msgid "Or drag the handle in the middle to turn it"
 msgstr "Або перацягніце маркер пасярэдзіне, каб павярнуць"
 
-#: crates/desk-ui/src/model_pane.rs:81 crates/desk-ui/src/window.rs:711
+#: crates/desk-ui/src/model_pane.rs:81 crates/desk-ui/src/window.rs:704
 msgid "Animation"
 msgstr "Анімацыя"
 
@@ -5214,7 +5214,7 @@ msgid "Topic, level {n}"
 msgstr "Тэма, узровень {n}"
 
 #: crates/desk-ui/src/outline_view.rs:734 crates/desk-ui/src/preferences.rs:871
-#: crates/desk-ui/src/shape_library.rs:53 crates/desk-ui/src/window.rs:4098
+#: crates/desk-ui/src/shape_library.rs:53 crates/desk-ui/src/window.rs:4102
 msgid "Objects"
 msgstr "Аб’екты"
 
@@ -5243,7 +5243,7 @@ msgid "Template of the current page"
 msgstr "Шаблон бягучай старонкі"
 
 #: crates/desk-ui/src/page_templates.rs:57 crates/desk-ui/src/undo_names.rs:71
-#: crates/desk-ui/src/window/header.rs:194
+#: crates/desk-ui/src/window/header.rs:195
 msgid "Add Page"
 msgstr "Дадаць старонку"
 
@@ -5479,7 +5479,7 @@ msgid "The levels, the sharpness and all the adjustments"
 msgstr "Узроўні, рэзкасць і ўся карэкцыя"
 
 #: crates/desk-ui/src/picture_pane.rs:158 crates/desk-ui/src/undo_names.rs:234
-#: crates/desk-ui/src/window.rs:2124
+#: crates/desk-ui/src/window.rs:2116
 msgid "Reduce File Size"
 msgstr "Паменшыць памер файла"
 
@@ -5872,7 +5872,7 @@ msgstr "Замяніць відэа або гук"
 msgid "Replace the 3D Object"
 msgstr "Замяніць 3D-аб’ект"
 
-#: crates/desk-ui/src/replace_file.rs:89 crates/desk-ui/src/window.rs:1491
+#: crates/desk-ui/src/replace_file.rs:89 crates/desk-ui/src/window.rs:1483
 #: crates/desk-ui/src/window/objects.rs:283
 #: crates/desk-ui/src/window/objects.rs:316
 msgid "Cannot open {name}"
@@ -5896,17 +5896,17 @@ msgid "Comments & Changes"
 msgstr "Каментарыі і змены"
 
 #: crates/desk-ui/src/review_bar.rs:75 crates/desk-ui/src/tables/header.rs:216
-#: crates/desk-ui/src/window/header.rs:561
+#: crates/desk-ui/src/window/header.rs:562
 #: crates/desk-ui/src/window/slides.rs:294
 msgid "Co_mment"
 msgstr "_Каментарый"
 
-#: crates/desk-ui/src/review_bar.rs:80 crates/desk-ui/src/window.rs:5901
-#: crates/desk-ui/src/window/header.rs:562
+#: crates/desk-ui/src/review_bar.rs:80 crates/desk-ui/src/window.rs:5910
+#: crates/desk-ui/src/window/header.rs:563
 msgid "_Highlight"
 msgstr "Вылу_чыць колерам"
 
-#: crates/desk-ui/src/review_bar.rs:87 crates/desk-ui/src/window.rs:6265
+#: crates/desk-ui/src/review_bar.rs:87 crates/desk-ui/src/window.rs:6279
 msgid "_Track Changes"
 msgstr "_Адсочваць змены"
 
@@ -5964,11 +5964,11 @@ msgstr "_Прыняць змену"
 msgid "Re_ject Change"
 msgstr "_Адхіліць змену"
 
-#: crates/desk-ui/src/review_bar.rs:192 crates/desk-ui/src/window.rs:5295
+#: crates/desk-ui/src/review_bar.rs:192 crates/desk-ui/src/window.rs:5304
 msgid "_Accept All Changes"
 msgstr "Прыняць _усе змены"
 
-#: crates/desk-ui/src/review_bar.rs:196 crates/desk-ui/src/window.rs:5294
+#: crates/desk-ui/src/review_bar.rs:196 crates/desk-ui/src/window.rs:5303
 msgid "_Reject All Changes"
 msgstr "Адхіліць усе _змены"
 
@@ -6135,7 +6135,7 @@ msgid "speech talk balloon"
 msgstr "мова размова воблачка"
 
 #: crates/desk-ui/src/shape_library.rs:253
-#: crates/desk-ui/src/window/header.rs:622
+#: crates/desk-ui/src/window/header.rs:623
 msgid "_Line"
 msgstr "_Лінія"
 
@@ -6528,19 +6528,19 @@ msgid "Categories"
 msgstr "Катэгорыі"
 
 #: crates/desk-ui/src/shape_popover.rs:103
-#: crates/desk-ui/src/window/header.rs:628
+#: crates/desk-ui/src/window/header.rs:629
 msgid "Pe_n"
 msgstr "_Ручка"
 
 #: crates/desk-ui/src/shape_popover.rs:104
-#: crates/desk-ui/src/window/header.rs:525
-#: crates/desk-ui/src/window/header.rs:610
-#: crates/desk-ui/src/window/header.rs:629
+#: crates/desk-ui/src/window/header.rs:526
+#: crates/desk-ui/src/window/header.rs:611
+#: crates/desk-ui/src/window/header.rs:630
 msgid "Dra_wing"
 msgstr "Мал_юнак"
 
 #: crates/desk-ui/src/shape_popover.rs:105
-#: crates/desk-ui/src/window/header.rs:630
+#: crates/desk-ui/src/window/header.rs:631
 msgid "Connection L_ine"
 msgstr "Зл_учальная лінія"
 
@@ -6565,7 +6565,7 @@ msgstr "Дакументы"
 msgid "Open a document"
 msgstr "Адкрыць дакумент"
 
-#: crates/desk-ui/src/shortcuts.rs:19 crates/desk-ui/src/window.rs:2487
+#: crates/desk-ui/src/shortcuts.rs:19 crates/desk-ui/src/window.rs:2483
 msgid "Save"
 msgstr "Захаваць"
 
@@ -6739,8 +6739,8 @@ msgstr "Экранны выгляд"
 #: crates/desk-ui/src/shortcuts.rs:100 crates/desk-ui/src/tables/header.rs:89
 #: crates/desk-ui/src/tables/header.rs:91
 #: crates/desk-ui/src/tables/shortcuts.rs:85
-#: crates/desk-ui/src/window/header.rs:145
-#: crates/desk-ui/src/window/header.rs:147
+#: crates/desk-ui/src/window/header.rs:146
+#: crates/desk-ui/src/window/header.rs:148
 msgid "Inspector"
 msgstr "Інспектар"
 
@@ -6890,7 +6890,7 @@ msgstr "Папярэдні каментарый"
 
 #: crates/desk-ui/src/shortcuts.rs:169
 #: crates/desk-ui/src/tables/shortcuts.rs:73
-#: crates/desk-ui/src/tables/window.rs:1219 crates/desk-ui/src/window.rs:4089
+#: crates/desk-ui/src/tables/window.rs:1219 crates/desk-ui/src/window.rs:4093
 msgid "View"
 msgstr "Выгляд"
 
@@ -7006,7 +7006,7 @@ msgid "(Delete)"
 msgstr "(Выдаліць)"
 
 #: crates/desk-ui/src/styles_drawer.rs:183 crates/desk-ui/src/undo_names.rs:157
-#: crates/desk-ui/src/window.rs:671
+#: crates/desk-ui/src/window.rs:664
 msgid "Styles"
 msgstr "Стылі"
 
@@ -7028,7 +7028,7 @@ msgid "New _List Style from Selection…"
 msgstr "_Новы стыль спіса з вылучанага…"
 
 #: crates/desk-ui/src/styles_drawer.rs:263
-#: crates/desk-ui/src/window/header.rs:338
+#: crates/desk-ui/src/window/header.rs:339
 msgid "_Import Styles…"
 msgstr "_Імпартаваць стылі…"
 
@@ -7065,12 +7065,12 @@ msgid "Cannot Set the Shortcut"
 msgstr "Не ўдаецца задаць спалучэнне клавіш"
 
 #: crates/desk-ui/src/styles_drawer.rs:560
-#: crates/desk-ui/src/window/format_actions.rs:452
+#: crates/desk-ui/src/window/format_actions.rs:454
 msgid "A style needs a name."
 msgstr "Стылю патрэбна назва."
 
 #: crates/desk-ui/src/styles_drawer.rs:563
-#: crates/desk-ui/src/window/format_actions.rs:454
+#: crates/desk-ui/src/window/format_actions.rs:456
 msgid "Another style is already named “{name}”."
 msgstr "Іншы стыль ужо называецца «{name}»."
 
@@ -7116,14 +7116,14 @@ msgstr "Не ўдаецца стварыць стыль"
 
 #: crates/desk-ui/src/styles_drawer.rs:684
 #: crates/desk-ui/src/styles_drawer.rs:705 crates/desk-ui/src/undo_names.rs:145
-#: crates/desk-ui/src/window/format_actions.rs:425
-#: crates/desk-ui/src/window/format_actions.rs:458
+#: crates/desk-ui/src/window/format_actions.rs:427
+#: crates/desk-ui/src/window/format_actions.rs:460
 msgid "Rename Style"
 msgstr "Перайменаваць стыль"
 
 #: crates/desk-ui/src/styles_drawer.rs:693
-#: crates/desk-ui/src/tables/window.rs:803 crates/desk-ui/src/window.rs:2734
-#: crates/desk-ui/src/window/format_actions.rs:438
+#: crates/desk-ui/src/tables/window.rs:803 crates/desk-ui/src/window.rs:2730
+#: crates/desk-ui/src/window/format_actions.rs:440
 #: crates/desk-ui/src/window/objects.rs:391
 #: crates/desk-ui/src/window/rename.rs:42
 msgid "_Rename"
@@ -7139,7 +7139,7 @@ msgstr "Не ўдаецца перайменаваць стыль"
 msgid "Cannot Delete the Style"
 msgstr "Не ўдаецца выдаліць стыль"
 
-#: crates/desk-ui/src/styles_drawer.rs:741 crates/desk-ui/src/window.rs:2789
+#: crates/desk-ui/src/styles_drawer.rs:741 crates/desk-ui/src/window.rs:2785
 msgid "Delete “{name}”?"
 msgstr "Выдаліць «{name}»?"
 
@@ -7151,7 +7151,7 @@ msgstr ""
 "Стыль, які вы хочаце выдаліць, выкарыстоўваецца ў дакуменце. Выберыце стыль "
 "для замены."
 
-#: crates/desk-ui/src/styles_drawer.rs:779 crates/desk-ui/src/window.rs:2611
+#: crates/desk-ui/src/styles_drawer.rs:779 crates/desk-ui/src/window.rs:2607
 msgid "Replace “{name}”?"
 msgstr "Замяніць «{name}»?"
 
@@ -7679,9 +7679,9 @@ msgstr "{name}, радкоў: {rows}, слупкоў: {columns}"
 #: crates/desk-ui/src/tables/header.rs:38
 #: crates/desk-ui/src/tables/header.rs:40
 #: crates/desk-ui/src/tables/header.rs:178
-#: crates/desk-ui/src/window/header.rs:65
-#: crates/desk-ui/src/window/header.rs:67
-#: crates/desk-ui/src/window/header.rs:476
+#: crates/desk-ui/src/window/header.rs:66
+#: crates/desk-ui/src/window/header.rs:68
+#: crates/desk-ui/src/window/header.rs:477
 #: crates/desk-ui/src/window/slides.rs:271
 msgid "Sidebar"
 msgstr "Бакавая панэль"
@@ -7690,57 +7690,57 @@ msgstr "Бакавая панэль"
 #: crates/desk-ui/src/tables/header.rs:84
 #: crates/desk-ui/src/tables/window.rs:1217
 #: crates/desk-ui/src/tables/window.rs:1218 crates/desk-ui/src/window.rs:4085
-#: crates/desk-ui/src/window.rs:4088 crates/desk-ui/src/window/header.rs:129
-#: crates/desk-ui/src/window/header.rs:140
+#: crates/desk-ui/src/window.rs:4092 crates/desk-ui/src/window/header.rs:130
+#: crates/desk-ui/src/window/header.rs:141
 msgid "Main Menu"
 msgstr "Галоўнае меню"
 
 #: crates/desk-ui/src/tables/header.rs:103
 #: crates/desk-ui/src/tables/header.rs:105
-#: crates/desk-ui/src/window/header.rs:158
-#: crates/desk-ui/src/window/header.rs:160
+#: crates/desk-ui/src/window/header.rs:159
+#: crates/desk-ui/src/window/header.rs:161
 msgid "Open Documents"
 msgstr "Адкрытыя дакументы"
 
 #: crates/desk-ui/src/tables/header.rs:126
-#: crates/desk-ui/src/window/header.rs:253
+#: crates/desk-ui/src/window/header.rs:254
 msgid "_New Document"
 msgstr "_Новы дакумент"
 
 #: crates/desk-ui/src/tables/header.rs:127
 #: crates/desk-ui/src/tables/header.rs:258
-#: crates/desk-ui/src/window/header.rs:334
+#: crates/desk-ui/src/window/header.rs:335
 msgid "_Duplicate"
 msgstr "_Дубляваць"
 
 #: crates/desk-ui/src/tables/header.rs:131
-#: crates/desk-ui/src/window/header.rs:305
+#: crates/desk-ui/src/window/header.rs:306
 msgid "_View"
 msgstr "_Выгляд"
 
 #: crates/desk-ui/src/tables/header.rs:134
-#: crates/desk-ui/src/window/header.rs:308
+#: crates/desk-ui/src/window/header.rs:309
 msgid "Search _Commands…"
 msgstr "П_ошук каманд…"
 
 #: crates/desk-ui/src/tables/header.rs:137
-#: crates/desk-ui/src/window/header.rs:311
+#: crates/desk-ui/src/window/header.rs:312
 msgid "_Preferences"
 msgstr "Па_раметры"
 
 #: crates/desk-ui/src/tables/header.rs:138
-#: crates/desk-ui/src/window/header.rs:312
+#: crates/desk-ui/src/window/header.rs:313
 msgid "_Keyboard Shortcuts"
 msgstr "_Спалучэнні клавіш"
 
 #: crates/desk-ui/src/tables/header.rs:140
-#: crates/desk-ui/src/window/header.rs:318
+#: crates/desk-ui/src/window/header.rs:319
 msgid "_About {app}"
 msgstr "_Пра {app}"
 
 #: crates/desk-ui/src/tables/header.rs:151
-#: crates/desk-ui/src/window/header.rs:257
-#: crates/desk-ui/src/window/header.rs:331
+#: crates/desk-ui/src/window/header.rs:258
+#: crates/desk-ui/src/window/header.rs:332
 msgid "_New Window"
 msgstr "Новае _акно"
 
@@ -7753,7 +7753,7 @@ msgid "_Redo"
 msgstr "Па_ўтарыць"
 
 #: crates/desk-ui/src/tables/header.rs:154 crates/desk-ui/src/window.rs:3271
-#: crates/desk-ui/src/window.rs:5896 crates/desk-ui/src/window.rs:6261
+#: crates/desk-ui/src/window.rs:5905 crates/desk-ui/src/window.rs:6275
 msgid "_Deselect All"
 msgstr "Зняць в_ылучэнне"
 
@@ -7766,17 +7766,17 @@ msgid "_Next Sheet"
 msgstr "_Наступны аркуш"
 
 #: crates/desk-ui/src/tables/header.rs:157
-#: crates/desk-ui/src/window/header.rs:340
+#: crates/desk-ui/src/window/header.rs:341
 msgid "C_lose"
 msgstr "_Закрыць"
 
 #: crates/desk-ui/src/tables/header.rs:158
-#: crates/desk-ui/src/window/header.rs:341
+#: crates/desk-ui/src/window/header.rs:342
 msgid "Close _Window"
 msgstr "Закрыць _акно"
 
 #: crates/desk-ui/src/tables/header.rs:159
-#: crates/desk-ui/src/window/header.rs:342
+#: crates/desk-ui/src/window/header.rs:343
 msgid "Close _All Windows"
 msgstr "Закрыць _усе вокны"
 
@@ -7789,13 +7789,13 @@ msgid "_Table Styles"
 msgstr "_Стылі табліц"
 
 #: crates/desk-ui/src/tables/header.rs:169
-#: crates/desk-ui/src/window/header.rs:435
+#: crates/desk-ui/src/window/header.rs:436
 #: crates/desk-ui/src/window/slides.rs:253
 msgid "_Comments"
 msgstr "_Каментарыі"
 
 #: crates/desk-ui/src/tables/header.rs:170
-#: crates/desk-ui/src/window/header.rs:436
+#: crates/desk-ui/src/window/header.rs:437
 #: crates/desk-ui/src/window/slides.rs:254
 msgid "Search _Results"
 msgstr "_Вынікі пошуку"
@@ -7809,45 +7809,45 @@ msgid "For_mula Bar"
 msgstr "Радок _формул"
 
 #: crates/desk-ui/src/tables/header.rs:175
-#: crates/desk-ui/src/window/header.rs:470
+#: crates/desk-ui/src/window/header.rs:471
 #: crates/desk-ui/src/window/slides.rs:265
 msgid "_Fullscreen"
 msgstr "П_оўны экран"
 
 #: crates/desk-ui/src/tables/header.rs:176
-#: crates/desk-ui/src/window/header.rs:472
+#: crates/desk-ui/src/window/header.rs:473
 #: crates/desk-ui/src/window/slides.rs:267
 msgid "_Zoom"
 msgstr "Маш_таб"
 
 #: crates/desk-ui/src/tables/header.rs:208
 #: crates/desk-ui/src/tables/header.rs:247
-#: crates/desk-ui/src/window/header.rs:510
+#: crates/desk-ui/src/window/header.rs:511
 #: crates/desk-ui/src/window/slides.rs:286
 msgid "_Table"
 msgstr "Таб_ліца"
 
 #: crates/desk-ui/src/tables/header.rs:209
 #: crates/desk-ui/src/tables/header.rs:248
-#: crates/desk-ui/src/window/header.rs:511
+#: crates/desk-ui/src/window/header.rs:512
 #: crates/desk-ui/src/window/slides.rs:287
 msgid "C_hart"
 msgstr "_Дыяграма"
 
 #: crates/desk-ui/src/tables/header.rs:210
-#: crates/desk-ui/src/window/header.rs:512
+#: crates/desk-ui/src/window/header.rs:513
 #: crates/desk-ui/src/window/slides.rs:288
 msgid "Te_xt Box"
 msgstr "_Тэкставае поле"
 
 #: crates/desk-ui/src/tables/header.rs:211
-#: crates/desk-ui/src/window/header.rs:513
+#: crates/desk-ui/src/window/header.rs:514
 #: crates/desk-ui/src/window/slides.rs:289
 msgid "S_hape"
 msgstr "_Фігура"
 
 #: crates/desk-ui/src/tables/header.rs:213
-#: crates/desk-ui/src/window/header.rs:515
+#: crates/desk-ui/src/window/header.rs:516
 #: crates/desk-ui/src/window/slides.rs:291
 msgid "_Image, Movie or Sound…"
 msgstr "_Выява, відэа або гук…"
@@ -7885,7 +7885,7 @@ msgid "_Duplicate Sheet"
 msgstr "_Дубляваць аркуш"
 
 #: crates/desk-ui/src/tables/header.rs:257
-#: crates/desk-ui/src/window/header.rs:335
+#: crates/desk-ui/src/window/header.rs:336
 msgid "Re_name…"
 msgstr "_Перайменаваць…"
 
@@ -8075,12 +8075,12 @@ msgid "Blue Fill"
 msgstr "Сіняя заліўка"
 
 #: crates/desk-ui/src/tables/window.rs:230
-#: crates/desk-ui/src/tables/window.rs:234 crates/desk-ui/src/window.rs:493
-#: crates/desk-ui/src/window.rs:497
+#: crates/desk-ui/src/tables/window.rs:234 crates/desk-ui/src/window.rs:486
+#: crates/desk-ui/src/window.rs:490
 msgid "Leave Fullscreen"
 msgstr "Выйсці з поўнаэкраннага рэжыму"
 
-#: crates/desk-ui/src/tables/window.rs:238 crates/desk-ui/src/window.rs:513
+#: crates/desk-ui/src/tables/window.rs:238 crates/desk-ui/src/window.rs:506
 msgid ""
 "The screen is smaller than 1280 × 720, so parts of the window might not fit"
 msgstr "Экран меншы за 1280 × 720, таму часткі акна могуць не змясціцца"
@@ -8275,16 +8275,16 @@ msgstr[0] "{n} раздзел і ўсе яго старонкі будуць в�
 msgstr[1] "{n} раздзелы і ўсе іх старонкі будуць выдалены."
 msgstr[2] "{n} раздзелаў і ўсе іх старонкі будуць выдалены."
 
-#: crates/desk-ui/src/thumbnails.rs:689 crates/desk-ui/src/window.rs:5887
+#: crates/desk-ui/src/thumbnails.rs:689 crates/desk-ui/src/window.rs:5896
 msgid "Cu_t"
 msgstr "_Выразаць"
 
 #: crates/desk-ui/src/thumbnails.rs:690 crates/desk-ui/src/warnings.rs:82
-#: crates/desk-ui/src/window.rs:5888
+#: crates/desk-ui/src/window.rs:5897
 msgid "_Copy"
 msgstr "_Капіяваць"
 
-#: crates/desk-ui/src/thumbnails.rs:691 crates/desk-ui/src/window.rs:5889
+#: crates/desk-ui/src/thumbnails.rs:691 crates/desk-ui/src/window.rs:5898
 msgid "_Paste"
 msgstr "Уставі_ць"
 
@@ -8292,8 +8292,8 @@ msgstr "Уставі_ць"
 msgid "D_uplicate"
 msgstr "_Дубляваць"
 
-#: crates/desk-ui/src/thumbnails.rs:695 crates/desk-ui/src/window.rs:5895
-#: crates/desk-ui/src/window.rs:6260
+#: crates/desk-ui/src/thumbnails.rs:695 crates/desk-ui/src/window.rs:5904
+#: crates/desk-ui/src/window.rs:6274
 msgid "Select _All"
 msgstr "Вылучыць _усё"
 
@@ -8305,8 +8305,8 @@ msgstr "Даданне звязанага тэкставага поля"
 msgid "Add to Thread"
 msgstr "Даданне ў ланцужок"
 
-#: crates/desk-ui/src/undo_names.rs:24 crates/desk-ui/src/window.rs:501
-#: crates/desk-ui/src/window.rs:503 crates/desk-ui/src/window.rs:507
+#: crates/desk-ui/src/undo_names.rs:24 crates/desk-ui/src/window.rs:494
+#: crates/desk-ui/src/window.rs:496 crates/desk-ui/src/window.rs:500
 msgid "Background"
 msgstr "Фон"
 
@@ -8616,11 +8616,11 @@ msgstr "Прыпыненне адсочвання"
 msgid "Turn Off Tracking"
 msgstr "Выключэнне адсочвання"
 
-#: crates/desk-ui/src/undo_names.rs:184 crates/desk-ui/src/window.rs:6266
+#: crates/desk-ui/src/undo_names.rs:184 crates/desk-ui/src/window.rs:6280
 msgid "Accept Change"
 msgstr "Прыняцце змены"
 
-#: crates/desk-ui/src/undo_names.rs:185 crates/desk-ui/src/window.rs:6267
+#: crates/desk-ui/src/undo_names.rs:185 crates/desk-ui/src/window.rs:6281
 msgid "Reject Change"
 msgstr "Адхіленне змены"
 
@@ -8632,11 +8632,11 @@ msgstr "Прыняцце змен"
 msgid "Reject Changes"
 msgstr "Адхіленне змен"
 
-#: crates/desk-ui/src/undo_names.rs:188 crates/desk-ui/src/window.rs:6269
+#: crates/desk-ui/src/undo_names.rs:188 crates/desk-ui/src/window.rs:6283
 msgid "Accept All Changes"
 msgstr "Прыняцце ўсіх змен"
 
-#: crates/desk-ui/src/undo_names.rs:189 crates/desk-ui/src/window.rs:6273
+#: crates/desk-ui/src/undo_names.rs:189 crates/desk-ui/src/window.rs:6287
 msgid "Reject All Changes"
 msgstr "Адхіленне ўсіх змен"
 
@@ -8840,68 +8840,68 @@ msgstr "{document} адкрыты з гэтымі зменамі. Захаван
 msgid "Document Warnings"
 msgstr "Папярэджанні дакумента"
 
-#: crates/desk-ui/src/window.rs:519
+#: crates/desk-ui/src/window.rs:512
 msgid "Some of the document might not show as it was made"
 msgstr "Частка дакумента можа выглядаць не так, як была створана"
 
-#: crates/desk-ui/src/window.rs:520
+#: crates/desk-ui/src/window.rs:513
 msgid "_See Warnings"
 msgstr "_Паказаць папярэджанні"
 
-#: crates/desk-ui/src/window.rs:526
+#: crates/desk-ui/src/window.rs:519
 msgid "Edit Page Template"
 msgstr "Змяніць шаблон старонкі"
 
-#: crates/desk-ui/src/window.rs:532
+#: crates/desk-ui/src/window.rs:525
 msgid "This document is locked"
 msgstr "Гэты дакумент заблакіраваны"
 
-#: crates/desk-ui/src/window.rs:533
+#: crates/desk-ui/src/window.rs:526
 msgid "_Unlock"
 msgstr "_Разблакіраваць"
 
-#: crates/desk-ui/src/window.rs:541
+#: crates/desk-ui/src/window.rs:534
 msgid "Choose a Template"
 msgstr "Выберыце шаблон"
 
-#: crates/desk-ui/src/window.rs:542
+#: crates/desk-ui/src/window.rs:535
 msgid "Start a new document, or open an OpenDocument text or a Pages document."
 msgstr ""
 "Стварыце новы дакумент або адкрыйце тэкст OpenDocument ці дакумент Pages."
 
-#: crates/desk-ui/src/window.rs:557
+#: crates/desk-ui/src/window.rs:550
 msgid ""
 "This app is at an early stage of development and cannot open documents yet."
 msgstr ""
 "Гэта праграма на ранняй стадыі распрацоўкі і пакуль не можа адкрываць "
 "дакументы."
 
-#: crates/desk-ui/src/window.rs:633
+#: crates/desk-ui/src/window.rs:626
 msgid "Add Slide"
 msgstr "Дадаць слайд"
 
-#: crates/desk-ui/src/window.rs:638
+#: crates/desk-ui/src/window.rs:631
 msgid "Navigator"
 msgstr "Навігатар"
 
-#: crates/desk-ui/src/window.rs:644 crates/desk-ui/src/window/slides.rs:388
+#: crates/desk-ui/src/window.rs:637 crates/desk-ui/src/window/slides.rs:388
 msgctxt "slides"
 msgid "Outline"
 msgstr "Структура"
 
-#: crates/desk-ui/src/window.rs:650
+#: crates/desk-ui/src/window.rs:643
 msgid "Master Slides"
 msgstr "Майстар-слайды"
 
-#: crates/desk-ui/src/window.rs:661 crates/desk-ui/src/writing_tools.rs:85
+#: crates/desk-ui/src/window.rs:654 crates/desk-ui/src/writing_tools.rs:85
 msgid "Pages"
 msgstr "Старонкі"
 
-#: crates/desk-ui/src/window.rs:1222
+#: crates/desk-ui/src/window.rs:1214
 msgid "Cannot Keep the Original of {name}"
 msgstr "Не ўдаецца захаваць арыгінал {name}"
 
-#: crates/desk-ui/src/window.rs:1224
+#: crates/desk-ui/src/window.rs:1216
 msgid ""
 "Desk could not keep a copy of the file as it was opened, so it will not save "
 "over the file on its own. Choose Save to save the changes in a file."
@@ -8910,25 +8910,25 @@ msgstr ""
 "таму сам не будзе перазапісваць файл. Выберыце «Захаваць», каб захаваць "
 "змены ў файл."
 
-#: crates/desk-ui/src/window.rs:1287
+#: crates/desk-ui/src/window.rs:1279
 msgid "The save stopped before it ended."
 msgstr "Захаванне спынілася, не завяршыўшыся."
 
-#: crates/desk-ui/src/window.rs:1324 crates/desk-ui/src/window.rs:2293
-#: crates/desk-ui/src/window.rs:2316 crates/desk-ui/src/window.rs:2645
-#: crates/desk-ui/src/window.rs:2678 crates/desk-ui/src/window.rs:2830
+#: crates/desk-ui/src/window.rs:1316 crates/desk-ui/src/window.rs:2285
+#: crates/desk-ui/src/window.rs:2308 crates/desk-ui/src/window.rs:2641
+#: crates/desk-ui/src/window.rs:2674 crates/desk-ui/src/window.rs:2826
 msgid "Cannot save {name}"
 msgstr "Не ўдаецца захаваць {name}"
 
-#: crates/desk-ui/src/window.rs:1966
+#: crates/desk-ui/src/window.rs:1958
 msgid "Edit Page Template: {name}"
 msgstr "Змена шаблона старонкі: {name}"
 
-#: crates/desk-ui/src/window.rs:2084
+#: crates/desk-ui/src/window.rs:2076
 msgid "Convert to Page Layout?"
 msgstr "Пераўтварыць у макет старонак?"
 
-#: crates/desk-ui/src/window.rs:2086
+#: crates/desk-ui/src/window.rs:2078
 msgid ""
 "The text of the body and the objects in its lines are removed. Objects that "
 "move with the text stay where they are, fixed on their pages."
@@ -8936,77 +8936,77 @@ msgstr ""
 "Асноўны тэкст і аб’екты ў яго радках выдаляюцца. Аб’екты, якія рухаюцца з "
 "тэкстам, застаюцца на месцы, замацаваныя на сваіх старонках."
 
-#: crates/desk-ui/src/window.rs:2090
+#: crates/desk-ui/src/window.rs:2082
 msgid "_Convert"
 msgstr "_Пераўтварыць"
 
-#: crates/desk-ui/src/window.rs:2114
+#: crates/desk-ui/src/window.rs:2106
 msgid "Nothing to Reduce"
 msgstr "Няма чаго памяншаць"
 
-#: crates/desk-ui/src/window.rs:2116
+#: crates/desk-ui/src/window.rs:2108
 msgid ""
 "The document has no images, movies or audio whose file size can be reduced."
 msgstr ""
 "У дакуменце няма выяў, відэа або гуку, памер файла якіх можна паменшыць."
 
-#: crates/desk-ui/src/window.rs:2126
+#: crates/desk-ui/src/window.rs:2118
 msgid "Images, movies and audio are made smaller; Undo brings them back."
 msgstr "Выявы, відэа і гук памяншаюцца; «Адрабіць» вяртае іх."
 
-#: crates/desk-ui/src/window.rs:2134
+#: crates/desk-ui/src/window.rs:2126
 msgid "Reduce Large _Images"
 msgstr "Паменшыць вялікія _выявы"
 
-#: crates/desk-ui/src/window.rs:2135
+#: crates/desk-ui/src/window.rs:2127
 msgid "No larger than they show on the page"
 msgstr "Не большыя, чым яны паказаны на старонцы"
 
-#: crates/desk-ui/src/window.rs:2141
+#: crates/desk-ui/src/window.rs:2133
 msgid "Remove _Trimmed Portions of Movies and Audio"
 msgstr "Выдаліць _абрэзаныя часткі відэа і гуку"
 
-#: crates/desk-ui/src/window.rs:2147
+#: crates/desk-ui/src/window.rs:2139
 msgid "HD 1080p"
 msgstr "HD 1080p"
 
-#: crates/desk-ui/src/window.rs:2147
+#: crates/desk-ui/src/window.rs:2139
 msgid "HD 720p"
 msgstr "HD 720p"
 
-#: crates/desk-ui/src/window.rs:2147
+#: crates/desk-ui/src/window.rs:2139
 msgid "Keep Current"
 msgstr "Пакінуць бягучую"
 
-#: crates/desk-ui/src/window.rs:2151
+#: crates/desk-ui/src/window.rs:2143
 msgid "_Movie Quality"
 msgstr "_Якасць відэа"
 
-#: crates/desk-ui/src/window.rs:2157
+#: crates/desk-ui/src/window.rs:2149
 msgid "Convert to _HEVC When Possible"
 msgstr "Пераўтвараць у _HEVC, калі магчыма"
 
-#: crates/desk-ui/src/window.rs:2158
+#: crates/desk-ui/src/window.rs:2150
 msgid "Smaller movies, which older devices may not play"
 msgstr "Меншыя відэа, якія старыя прылады могуць не прайграць"
 
-#: crates/desk-ui/src/window.rs:2169
+#: crates/desk-ui/src/window.rs:2161
 msgid "_Reduce"
 msgstr "_Паменшыць"
 
-#: crates/desk-ui/src/window.rs:2196
+#: crates/desk-ui/src/window.rs:2188
 msgid "Nothing could be made smaller"
 msgstr "Нічога не ўдалося паменшыць"
 
-#: crates/desk-ui/src/window.rs:2198
+#: crates/desk-ui/src/window.rs:2190
 msgid "File size reduced"
 msgstr "Памер файла паменшаны"
 
-#: crates/desk-ui/src/window.rs:2211
+#: crates/desk-ui/src/window.rs:2203
 msgid "Edit Page Templates?"
 msgstr "Змяніць шаблоны старонак?"
 
-#: crates/desk-ui/src/window.rs:2213
+#: crates/desk-ui/src/window.rs:2205
 msgid ""
 "A change to a page template changes every page that uses it; the pages keep "
 "what their placeholders hold. Click Done when you finish."
@@ -9015,15 +9015,19 @@ msgstr ""
 "старонкі захоўваюць змесціва сваіх запаўняльнікаў. Націсніце «Гатова», калі "
 "скончыце."
 
-#: crates/desk-ui/src/window.rs:2217
+#: crates/desk-ui/src/window.rs:2209
 msgid "_Edit Templates"
 msgstr "_Змяніць шаблоны"
 
-#: crates/desk-ui/src/window.rs:2376
+#: crates/desk-ui/src/window.rs:2356
+msgid "Cannot Keep the Version"
+msgstr "Не ўдаецца захаваць версію"
+
+#: crates/desk-ui/src/window.rs:2372
 msgid "Save Over “{name}”?"
 msgstr "Перазапісаць «{name}»?"
 
-#: crates/desk-ui/src/window.rs:2378
+#: crates/desk-ui/src/window.rs:2374
 msgid ""
 "Desk did not read everything in this file, as Document Warnings lists. "
 "Saving over it leaves out what Desk did not read. The file as it was opened "
@@ -9033,95 +9037,95 @@ msgstr ""
 "Пры перазапісе тое, што Desk не прачытаў, будзе страчана. Файл у тым "
 "выглядзе, у якім ён быў адкрыты, застаецца сярод яго версій."
 
-#: crates/desk-ui/src/window.rs:2382 crates/desk-ui/src/window.rs:3867
+#: crates/desk-ui/src/window.rs:2378 crates/desk-ui/src/window.rs:3867
 msgid "Save as _New File"
 msgstr "Захаваць як _новы файл"
 
-#: crates/desk-ui/src/window.rs:2383 crates/desk-ui/src/window.rs:3866
+#: crates/desk-ui/src/window.rs:2379 crates/desk-ui/src/window.rs:3866
 msgid "Save _Over"
 msgstr "_Перазапісаць"
 
-#: crates/desk-ui/src/window.rs:2447
+#: crates/desk-ui/src/window.rs:2443
 msgid "Cannot Keep the Changes"
 msgstr "Не ўдаецца захаваць змены"
 
-#: crates/desk-ui/src/window.rs:2503
+#: crates/desk-ui/src/window.rs:2499
 msgid "Save a Copy"
 msgstr "Захаваць копію"
 
-#: crates/desk-ui/src/window.rs:2522
+#: crates/desk-ui/src/window.rs:2518
 msgid "Add the template to the template chooser, or save it as a file."
 msgstr "Дадайце шаблон у выбар шаблонаў або захавайце яго як файл."
 
-#: crates/desk-ui/src/window.rs:2526
+#: crates/desk-ui/src/window.rs:2522
 msgid "_Save…"
 msgstr "_Захаваць…"
 
-#: crates/desk-ui/src/window.rs:2527
+#: crates/desk-ui/src/window.rs:2523
 msgid "_Add to Template Chooser"
 msgstr "_Дадаць у выбар шаблонаў"
 
-#: crates/desk-ui/src/window.rs:2547
+#: crates/desk-ui/src/window.rs:2543
 msgid "Add to Template Chooser"
 msgstr "Дадаць у выбар шаблонаў"
 
-#: crates/desk-ui/src/window.rs:2549
+#: crates/desk-ui/src/window.rs:2545
 msgid "The template shows in My Templates of the template chooser."
 msgstr "Шаблон з’явіцца ў Маіх шаблонах выбару шаблонаў."
 
-#: crates/desk-ui/src/window.rs:2565
+#: crates/desk-ui/src/window.rs:2561
 msgid "_Add"
 msgstr "_Дадаць"
 
-#: crates/desk-ui/src/window.rs:2613
+#: crates/desk-ui/src/window.rs:2609
 msgid "My Templates has a template of this name. Replacing it writes over it."
 msgstr "У Маіх шаблонах ужо ёсць шаблон з такой назвай. Замена перазапіша яго."
 
-#: crates/desk-ui/src/window.rs:2643
+#: crates/desk-ui/src/window.rs:2639
 msgid "Added “{name}” to My Templates"
 msgstr "«{name}» дададзены ў Мае шаблоны"
 
-#: crates/desk-ui/src/window.rs:2675
+#: crates/desk-ui/src/window.rs:2671
 msgid "Saved {name}"
 msgstr "{name} захаваны"
 
-#: crates/desk-ui/src/window.rs:2695
+#: crates/desk-ui/src/window.rs:2691
 msgid "There is no document."
 msgstr "Няма дакумента."
 
-#: crates/desk-ui/src/window.rs:2718
+#: crates/desk-ui/src/window.rs:2714
 msgid "Rename Template"
 msgstr "Перайменаваць шаблон"
 
-#: crates/desk-ui/src/window.rs:2719
+#: crates/desk-ui/src/window.rs:2715
 msgid "Rename “{name}” in My Templates."
 msgstr "Перайменуйце «{name}» у Маіх шаблонах."
 
-#: crates/desk-ui/src/window.rs:2765 crates/desk-ui/src/window.rs:2769
+#: crates/desk-ui/src/window.rs:2761 crates/desk-ui/src/window.rs:2765
 msgid "Cannot rename {name}"
 msgstr "Не ўдаецца перайменаваць {name}"
 
-#: crates/desk-ui/src/window.rs:2766
+#: crates/desk-ui/src/window.rs:2762
 msgid "My Templates has a template of this name."
 msgstr "У Маіх шаблонах ужо ёсць шаблон з такой назвай."
 
-#: crates/desk-ui/src/window.rs:2790
+#: crates/desk-ui/src/window.rs:2786
 msgid "The template goes to the trash."
 msgstr "Шаблон перамяшчаецца ў сметніцу."
 
-#: crates/desk-ui/src/window.rs:2806
+#: crates/desk-ui/src/window.rs:2802
 msgid "Cannot delete {name}"
 msgstr "Не ўдаецца выдаліць {name}"
 
-#: crates/desk-ui/src/window.rs:2821
+#: crates/desk-ui/src/window.rs:2817
 msgid "{name} (Final)"
 msgstr "{name} (канчатковы)"
 
-#: crates/desk-ui/src/window.rs:2822
+#: crates/desk-ui/src/window.rs:2818
 msgid "Save a Copy as Final"
 msgstr "Захаваць копію як канчатковую"
 
-#: crates/desk-ui/src/window.rs:2831
+#: crates/desk-ui/src/window.rs:2827
 msgid ""
 "A copy as final cannot replace the document it is made from. Choose another "
 "name or folder."
@@ -9129,21 +9133,21 @@ msgstr ""
 "Канчатковая копія не можа замяніць дакумент, з якога створана. Выберыце "
 "іншую назву або папку."
 
-#: crates/desk-ui/src/window.rs:2866 crates/desk-ui/src/window.rs:2901
-#: crates/desk-ui/src/window.rs:2959
+#: crates/desk-ui/src/window.rs:2862 crates/desk-ui/src/window.rs:2897
+#: crates/desk-ui/src/window.rs:2955
 msgid "Exported {name}"
 msgstr "{name} экспартаваны"
 
-#: crates/desk-ui/src/window.rs:2869 crates/desk-ui/src/window.rs:2904
-#: crates/desk-ui/src/window.rs:2962
+#: crates/desk-ui/src/window.rs:2865 crates/desk-ui/src/window.rs:2900
+#: crates/desk-ui/src/window.rs:2958
 msgid "Cannot export {name}"
 msgstr "Не ўдаецца экспартаваць {name}"
 
-#: crates/desk-ui/src/window.rs:2978
+#: crates/desk-ui/src/window.rs:2974
 msgid "Cannot print the document"
 msgstr "Не ўдаецца надрукаваць дакумент"
 
-#: crates/desk-ui/src/window.rs:3058
+#: crates/desk-ui/src/window.rs:3054
 msgid "{name} (recovered)"
 msgstr "{name} (адноўлены)"
 
@@ -9233,7 +9237,7 @@ msgstr ""
 "У «{name}» ёсць незахаваныя змены. Незахаваныя змены будуць незваротна "
 "страчаны."
 
-#: crates/desk-ui/src/window.rs:3819 crates/desk-ui/src/window/header.rs:332
+#: crates/desk-ui/src/window.rs:3819 crates/desk-ui/src/window/header.rs:333
 #: crates/desk-ui/src/window/objects.rs:349
 msgid "_Save"
 msgstr "_Захаваць"
@@ -9248,217 +9252,217 @@ msgstr ""
 "пералічваюць Папярэджанні дакумента: пры перазапісе тое, што Desk не "
 "прачытаў, будзе страчана, а захаванне ў новы файл пакіне гэты файл як ёсць."
 
-#: crates/desk-ui/src/window.rs:4091
+#: crates/desk-ui/src/window.rs:4095
 msgid "Edit"
 msgstr "Рэдагаванне"
 
-#: crates/desk-ui/src/window.rs:4818
+#: crates/desk-ui/src/window.rs:4822
 msgid "No Card of Your Own"
 msgstr "Няма вашай карткі"
 
-#: crates/desk-ui/src/window.rs:4819
+#: crates/desk-ui/src/window.rs:4823
 msgid "Contacts has no card with your name."
 msgstr "У Кантактах няма карткі з вашым імем."
 
-#: crates/desk-ui/src/window.rs:5288
+#: crates/desk-ui/src/window.rs:5297
 msgid "Turn Off Change Tracking"
 msgstr "Выключыць адсочванне змен"
 
-#: crates/desk-ui/src/window.rs:5290
+#: crates/desk-ui/src/window.rs:5299
 msgid "To turn off change tracking, you must accept or reject all changes."
 msgstr "Каб выключыць адсочванне змен, трэба прыняць або адхіліць усе змены."
 
-#: crates/desk-ui/src/window.rs:5890
+#: crates/desk-ui/src/window.rs:5899
 msgid "Dupl_icate"
 msgstr "_Дубляваць"
 
-#: crates/desk-ui/src/window.rs:5892 crates/desk-ui/src/window.rs:6235
+#: crates/desk-ui/src/window.rs:5901 crates/desk-ui/src/window.rs:6249
 msgid "Paste and _Match Style"
 msgstr "Уставіць з _бягучым стылем"
 
-#: crates/desk-ui/src/window.rs:5903
+#: crates/desk-ui/src/window.rs:5912
 msgid "_Remove Highlights and Comments"
 msgstr "Прыбраць вылучэнні кол_ерам і каментарыі"
 
-#: crates/desk-ui/src/window.rs:5909
+#: crates/desk-ui/src/window.rs:5918
 msgid "_Bold"
 msgstr "_Тоўсты"
 
-#: crates/desk-ui/src/window.rs:5910
+#: crates/desk-ui/src/window.rs:5919
 msgid "_Italic"
 msgstr "Ку_рсіў"
 
-#: crates/desk-ui/src/window.rs:5911
+#: crates/desk-ui/src/window.rs:5920
 msgid "_Underline"
 msgstr "Падкр_эслены"
 
-#: crates/desk-ui/src/window.rs:5915 crates/desk-ui/src/window.rs:6226
+#: crates/desk-ui/src/window.rs:5924 crates/desk-ui/src/window.rs:6240
 msgid "Copy _Paragraph Style"
 msgstr "Капіява_ць стыль абзаца"
 
-#: crates/desk-ui/src/window.rs:5919 crates/desk-ui/src/window.rs:6230
+#: crates/desk-ui/src/window.rs:5928 crates/desk-ui/src/window.rs:6244
 msgid "Copy C_haracter Style"
 msgstr "Капі_яваць стыль сімвалаў"
 
-#: crates/desk-ui/src/window.rs:5922 crates/desk-ui/src/window.rs:6233
+#: crates/desk-ui/src/window.rs:5931 crates/desk-ui/src/window.rs:6247
 msgid "Paste Sty_le"
 msgstr "Уставіц_ь стыль"
 
-#: crates/desk-ui/src/window.rs:5925
+#: crates/desk-ui/src/window.rs:5934
 msgid "_Writing Tools"
 msgstr "_Інструменты пісьма"
 
-#: crates/desk-ui/src/window.rs:5926
+#: crates/desk-ui/src/window.rs:5935
 msgid "T_ransformations"
 msgstr "П_ераўтварэнні"
 
-#: crates/desk-ui/src/window.rs:5927
+#: crates/desk-ui/src/window.rs:5936
 msgid "Su_bstitutions"
 msgstr "_Замены"
 
-#: crates/desk-ui/src/window.rs:5928 crates/desk-ui/src/window/header.rs:437
+#: crates/desk-ui/src/window.rs:5937 crates/desk-ui/src/window/header.rs:438
 #: crates/desk-ui/src/window/slides.rs:255
 msgid "Spe_lling and Grammar"
 msgstr "Правапіс і _граматыка"
 
-#: crates/desk-ui/src/window.rs:5929
+#: crates/desk-ui/src/window.rs:5938
 msgid "_Arrange"
 msgstr "_Упарадкаваць"
 
-#: crates/desk-ui/src/window.rs:5932
+#: crates/desk-ui/src/window.rs:5941
 msgid "Delete _Page…"
 msgstr "Выдалі_ць старонку…"
 
-#: crates/desk-ui/src/window.rs:5979
+#: crates/desk-ui/src/window.rs:5988
 msgid "No Guesses Found"
 msgstr "Варыянтаў не знойдзена"
 
-#: crates/desk-ui/src/window.rs:6003
+#: crates/desk-ui/src/window.rs:6012
 msgid "_Ignore Spelling"
 msgstr "П_рапусціць слова"
 
-#: crates/desk-ui/src/window.rs:6004
+#: crates/desk-ui/src/window.rs:6013
 msgid "_Learn Spelling"
 msgstr "Запомніц_ь слова"
 
-#: crates/desk-ui/src/window.rs:6011
+#: crates/desk-ui/src/window.rs:6020
 msgid "Never _Hyphenate"
 msgstr "_Ніколі не пераносіць"
 
-#: crates/desk-ui/src/window.rs:6013
+#: crates/desk-ui/src/window.rs:6022
 msgid "Allow _Hyphenation"
 msgstr "Дазв_оліць пераносы"
 
-#: crates/desk-ui/src/window.rs:6092
+#: crates/desk-ui/src/window.rs:6101
 msgid "Number _Format"
 msgstr "_Фармат нумара"
 
-#: crates/desk-ui/src/window.rs:6110
+#: crates/desk-ui/src/window.rs:6119
 msgid "Date and Time _Format"
 msgstr "_Фармат даты і часу"
 
-#: crates/desk-ui/src/window.rs:6112
+#: crates/desk-ui/src/window.rs:6121
 msgid "_Automatically Update on Open"
 msgstr "Абнаўляць _пры адкрыцці"
 
-#: crates/desk-ui/src/window.rs:6122
+#: crates/desk-ui/src/window.rs:6131
 msgid "Show _Directory Path"
 msgstr "Паказваць _шлях да папкі"
 
-#: crates/desk-ui/src/window.rs:6126
+#: crates/desk-ui/src/window.rs:6135
 msgid "Always Show File_name Extension"
 msgstr "Заўсёды паказваць пашырэнне _файла"
 
-#: crates/desk-ui/src/window.rs:6143
+#: crates/desk-ui/src/window.rs:6152
 msgid "Change _Field"
 msgstr "Змяніць по_ле"
 
-#: crates/desk-ui/src/window.rs:6145
+#: crates/desk-ui/src/window.rs:6154
 msgid "Use as _Sender Field"
 msgstr "Выкарыстоўваць як _поле адпраўніка"
 
-#: crates/desk-ui/src/window.rs:6150
+#: crates/desk-ui/src/window.rs:6159
 msgid "Fill With _My Card"
 msgstr "Запоўніць _маёй карткай"
 
-#: crates/desk-ui/src/window.rs:6156
+#: crates/desk-ui/src/window.rs:6165
 msgid "Single _Line Address"
 msgstr "Адра_с у адзін радок"
 
-#: crates/desk-ui/src/window.rs:6185
+#: crates/desk-ui/src/window.rs:6194
 msgid "{name} copy"
 msgstr "{name} копія"
 
-#: crates/desk-ui/src/window.rs:6209
+#: crates/desk-ui/src/window.rs:6223
 msgid "The comments of the document show here."
 msgstr "Тут паказваюцца каментарыі дакумента."
 
-#: crates/desk-ui/src/window.rs:6218
+#: crates/desk-ui/src/window.rs:6232
 msgid "_Fonts…"
 msgstr "_Шрыфты…"
 
-#: crates/desk-ui/src/window.rs:6219
+#: crates/desk-ui/src/window.rs:6233
 msgid "_Colors…"
 msgstr "_Колеры…"
 
-#: crates/desk-ui/src/window.rs:6221 crates/desk-ui/src/window/header.rs:592
+#: crates/desk-ui/src/window.rs:6235 crates/desk-ui/src/window/header.rs:593
 #: crates/desk-ui/src/window/slides.rs:311
 msgid "Special _Characters…"
 msgstr "Спецыяльныя _сімвалы…"
 
-#: crates/desk-ui/src/window.rs:6241
+#: crates/desk-ui/src/window.rs:6255
 msgid "P_honetic Guide Text…"
 msgstr "_Фанетычныя падказкі…"
 
-#: crates/desk-ui/src/window.rs:6245
+#: crates/desk-ui/src/window.rs:6259
 msgid "_Remove Phonetic Guide Text"
 msgstr "В_ыдаліць фанетычныя падказкі"
 
-#: crates/desk-ui/src/window.rs:6276
+#: crates/desk-ui/src/window.rs:6290
 msgid "Save a Copy as Final…"
 msgstr "Захаваць копію як канчатковую…"
 
-#: crates/desk-ui/src/window.rs:6289
+#: crates/desk-ui/src/window.rs:6303
 msgid "Convert _Quotes"
 msgstr "Пераўтварыць _двукоссі"
 
-#: crates/desk-ui/src/window.rs:6298
+#: crates/desk-ui/src/window.rs:6312
 msgid "Make _Upper Case"
 msgstr "Усе вялікія _літары"
 
-#: crates/desk-ui/src/window.rs:6299
+#: crates/desk-ui/src/window.rs:6313
 msgid "Make _Lower Case"
 msgstr "Усе _малыя літары"
 
-#: crates/desk-ui/src/window.rs:6300
+#: crates/desk-ui/src/window.rs:6314
 msgid "_Capitalize"
 msgstr "Кожнае слова з _вялікай літары"
 
-#: crates/desk-ui/src/window.rs:6308
+#: crates/desk-ui/src/window.rs:6322
 msgid "Show _Spelling and Grammar"
 msgstr "Паказаць _правапіс і граматыку"
 
-#: crates/desk-ui/src/window.rs:6311
+#: crates/desk-ui/src/window.rs:6325
 msgid "_Check Document Now"
 msgstr "Праверыць _дакумент зараз"
 
-#: crates/desk-ui/src/window.rs:6314
+#: crates/desk-ui/src/window.rs:6328
 msgid "Check Spelling While _Typing"
 msgstr "Правяраць правапіс пры _уводзе"
 
-#: crates/desk-ui/src/window.rs:6318
+#: crates/desk-ui/src/window.rs:6332
 msgid "Check _Grammar While Typing"
 msgstr "Правяраць _граматыку пры ўводзе"
 
-#: crates/desk-ui/src/window.rs:6329
+#: crates/desk-ui/src/window.rs:6343
 msgid "Look Up in _Dictionary and Thesaurus"
 msgstr "Шукаць _у слоўніку і тэзаўрусе"
 
-#: crates/desk-ui/src/window.rs:6332
+#: crates/desk-ui/src/window.rs:6346
 msgid "Search the _Web"
 msgstr "Шукаць у _сеціве"
 
-#: crates/desk-ui/src/window.rs:6334
+#: crates/desk-ui/src/window.rs:6348
 msgid "Search in Wi_kipedia"
 msgstr "Шукаць у _Вікіпедыі"
 
@@ -9478,327 +9482,327 @@ msgstr "Каманды"
 msgid "No Commands Found"
 msgstr "Каманды не знойдзены"
 
-#: crates/desk-ui/src/window/format_actions.rs:477
+#: crates/desk-ui/src/window/format_actions.rs:479
 msgid "Phonetic Guide Text"
 msgstr "Фанетычныя падказкі"
 
-#: crates/desk-ui/src/window/format_actions.rs:482
+#: crates/desk-ui/src/window/format_actions.rs:484
 msgid "Reading"
 msgstr "Чытанне"
 
-#: crates/desk-ui/src/window/header.rs:217
+#: crates/desk-ui/src/window/header.rs:218
 msgid "_Blank Page"
 msgstr "_Пустая старонка"
 
-#: crates/desk-ui/src/window/header.rs:219
+#: crates/desk-ui/src/window/header.rs:220
 msgid "Page _Templates…"
 msgstr "_Шаблоны старонак…"
 
-#: crates/desk-ui/src/window/header.rs:221
+#: crates/desk-ui/src/window/header.rs:222
 msgid "_Reapply Page Template"
 msgstr "_Ужыць шаблон старонкі зноў"
 
-#: crates/desk-ui/src/window/header.rs:225
+#: crates/desk-ui/src/window/header.rs:226
 msgid "_Edit Page Templates"
 msgstr "З_мяніць шаблоны старонак"
 
-#: crates/desk-ui/src/window/header.rs:254
+#: crates/desk-ui/src/window/header.rs:255
 msgid "_Open…"
 msgstr "_Адкрыць…"
 
-#: crates/desk-ui/src/window/header.rs:255
+#: crates/desk-ui/src/window/header.rs:256
 msgid "Open _Recent"
 msgstr "Нядаўн_ія"
 
-#: crates/desk-ui/src/window/header.rs:262
+#: crates/desk-ui/src/window/header.rs:263
 msgid "Save _As…"
 msgstr "Захаваць _як…"
 
-#: crates/desk-ui/src/window/header.rs:264
+#: crates/desk-ui/src/window/header.rs:265
 msgid "Save as _Template…"
 msgstr "Захаваць як _шаблон…"
 
-#: crates/desk-ui/src/window/header.rs:269
+#: crates/desk-ui/src/window/header.rs:270
 msgid "_Browse Versions…"
 msgstr "Пра_глядзець версіі…"
 
-#: crates/desk-ui/src/window/header.rs:271
+#: crates/desk-ui/src/window/header.rs:272
 msgid "_PDF…"
 msgstr "_PDF…"
 
-#: crates/desk-ui/src/window/header.rs:272
+#: crates/desk-ui/src/window/header.rs:273
 msgid "_Word…"
 msgstr "_Word…"
 
-#: crates/desk-ui/src/window/header.rs:273
+#: crates/desk-ui/src/window/header.rs:274
 msgid "_EPUB…"
 msgstr "_EPUB…"
 
-#: crates/desk-ui/src/window/header.rs:274
+#: crates/desk-ui/src/window/header.rs:275
 msgid "_Export To"
 msgstr "_Экспарт у"
 
-#: crates/desk-ui/src/window/header.rs:275
+#: crates/desk-ui/src/window/header.rs:276
 msgid "_Print…"
 msgstr "_Друк…"
 
-#: crates/desk-ui/src/window/header.rs:279
+#: crates/desk-ui/src/window/header.rs:280
 msgid "Set Pass_word…"
 msgstr "Задац_ь пароль…"
 
-#: crates/desk-ui/src/window/header.rs:280
+#: crates/desk-ui/src/window/header.rs:281
 msgid "Change Pass_word…"
 msgstr "Змяні_ць пароль…"
 
-#: crates/desk-ui/src/window/header.rs:286
+#: crates/desk-ui/src/window/header.rs:287
 msgid "_Lock Document"
 msgstr "_Заблакіраваць дакумент"
 
-#: crates/desk-ui/src/window/header.rs:288
+#: crates/desk-ui/src/window/header.rs:289
 msgid "_Language and Region…"
 msgstr "_Мова і рэгіён…"
 
-#: crates/desk-ui/src/window/header.rs:293
+#: crates/desk-ui/src/window/header.rs:294
 msgid "Convert to Page _Layout…"
 msgstr "Пераўтварыць у _макет старонак…"
 
-#: crates/desk-ui/src/window/header.rs:299
+#: crates/desk-ui/src/window/header.rs:300
 msgid "Reduce File _Size…"
 msgstr "Паменшыць памер _файла…"
 
-#: crates/desk-ui/src/window/header.rs:315
+#: crates/desk-ui/src/window/header.rs:316
 msgid "_Help"
 msgstr "Дав_едка"
 
-#: crates/desk-ui/src/window/header.rs:333
+#: crates/desk-ui/src/window/header.rs:334
 msgid "Save a _Copy…"
 msgstr "Захаваць _копію…"
 
-#: crates/desk-ui/src/window/header.rs:336
+#: crates/desk-ui/src/window/header.rs:337
 msgid "Revert to _Last Opened"
 msgstr "Вярнуцца да _апошняга адкрытага"
 
-#: crates/desk-ui/src/window/header.rs:337
+#: crates/desk-ui/src/window/header.rs:338
 msgid "Document _Info"
 msgstr "_Звесткі пра дакумент"
 
-#: crates/desk-ui/src/window/header.rs:415
+#: crates/desk-ui/src/window/header.rs:416
 msgid "_Markup"
 msgstr "_Разметка"
 
-#: crates/desk-ui/src/window/header.rs:416
+#: crates/desk-ui/src/window/header.rs:417
 msgid "Markup _Without Deletions"
 msgstr "Разметка _без выдаленняў"
 
-#: crates/desk-ui/src/window/header.rs:417
+#: crates/desk-ui/src/window/header.rs:418
 msgid "_Final"
 msgstr "Ка_нчатковы выгляд"
 
-#: crates/desk-ui/src/window/header.rs:432
+#: crates/desk-ui/src/window/header.rs:433
 msgid "Page _Thumbnails"
 msgstr "_Мініяцюры старонак"
 
-#: crates/desk-ui/src/window/header.rs:433
+#: crates/desk-ui/src/window/header.rs:434
 msgid "Table of C_ontents"
 msgstr "_Змест"
 
-#: crates/desk-ui/src/window/header.rs:434
+#: crates/desk-ui/src/window/header.rs:435
 msgid "_Styles"
 msgstr "_Стылі"
 
-#: crates/desk-ui/src/window/header.rs:439
+#: crates/desk-ui/src/window/header.rs:440
 #: crates/desk-ui/src/window/slides.rs:260
 msgid "_Ruler"
 msgstr "_Лінейка"
 
-#: crates/desk-ui/src/window/header.rs:441
+#: crates/desk-ui/src/window/header.rs:442
 #: crates/desk-ui/src/window/slides.rs:261
 msgid "_Invisibles"
 msgstr "_Нябачныя сімвалы"
 
-#: crates/desk-ui/src/window/header.rs:444
+#: crates/desk-ui/src/window/header.rs:445
 msgid "Edit Page _Templates"
 msgstr "Змяніць _шаблоны старонак"
 
-#: crates/desk-ui/src/window/header.rs:448
+#: crates/desk-ui/src/window/header.rs:449
 #: crates/desk-ui/src/window/slides.rs:263
 msgid "Document _Warnings"
 msgstr "Папярэджанн_і дакумента"
 
-#: crates/desk-ui/src/window/header.rs:457
+#: crates/desk-ui/src/window/header.rs:458
 msgid "_Author Color"
 msgstr "Колер а_ўтара"
 
-#: crates/desk-ui/src/window/header.rs:460
+#: crates/desk-ui/src/window/header.rs:461
 msgid "Change _Markup"
 msgstr "Разм_етка змен"
 
-#: crates/desk-ui/src/window/header.rs:462
+#: crates/desk-ui/src/window/header.rs:463
 msgid "As _Outline"
 msgstr "_Як структура"
 
-#: crates/desk-ui/src/window/header.rs:464
+#: crates/desk-ui/src/window/header.rs:465
 msgid "Scr_een View"
 msgstr "_Экранны выгляд"
 
-#: crates/desk-ui/src/window/header.rs:466
+#: crates/desk-ui/src/window/header.rs:467
 msgid "_Auto"
 msgstr "_Аўтаматычна"
 
-#: crates/desk-ui/src/window/header.rs:467
+#: crates/desk-ui/src/window/header.rs:468
 msgid "_Bigger"
 msgstr "_Большы"
 
-#: crates/desk-ui/src/window/header.rs:468
+#: crates/desk-ui/src/window/header.rs:469
 msgid "_Smaller"
 msgstr "_Меншы"
 
-#: crates/desk-ui/src/window/header.rs:469
+#: crates/desk-ui/src/window/header.rs:470
 msgid "Te_xt Size"
 msgstr "_Памер тэксту"
 
-#: crates/desk-ui/src/window/header.rs:490
+#: crates/desk-ui/src/window/header.rs:491
 msgid "Pink"
 msgstr "Ружовы"
 
-#: crates/desk-ui/src/window/header.rs:492
+#: crates/desk-ui/src/window/header.rs:493
 msgid "Teal"
 msgstr "Сінезялёны"
 
-#: crates/desk-ui/src/window/header.rs:496
+#: crates/desk-ui/src/window/header.rs:497
 msgid "Gray Blue"
 msgstr "Шэра-сіні"
 
-#: crates/desk-ui/src/window/header.rs:518
-#: crates/desk-ui/src/window/header.rs:601
+#: crates/desk-ui/src/window/header.rs:519
+#: crates/desk-ui/src/window/header.rs:602
 msgid "3D _Object…"
 msgstr "_3D-аб’ект…"
 
-#: crates/desk-ui/src/window/header.rs:520
-#: crates/desk-ui/src/window/header.rs:602
+#: crates/desk-ui/src/window/header.rs:521
+#: crates/desk-ui/src/window/header.rs:603
 msgid "Record _Audio…"
 msgstr "Зап_ісаць гук…"
 
-#: crates/desk-ui/src/window/header.rs:522
-#: crates/desk-ui/src/window/header.rs:605
+#: crates/desk-ui/src/window/header.rs:523
+#: crates/desk-ui/src/window/header.rs:606
 msgid "Image _Gallery"
 msgstr "Гал_ерэя выяў"
 
-#: crates/desk-ui/src/window/header.rs:529
+#: crates/desk-ui/src/window/header.rs:530
 msgid "_Page Break"
 msgstr "Разрыў _старонкі"
 
-#: crates/desk-ui/src/window/header.rs:530
+#: crates/desk-ui/src/window/header.rs:531
 msgid "_Column Break"
 msgstr "Р_азрыў слупка"
 
-#: crates/desk-ui/src/window/header.rs:531
+#: crates/desk-ui/src/window/header.rs:532
 msgid "_Layout Break"
 msgstr "Разрыў _макета"
 
-#: crates/desk-ui/src/window/header.rs:533
+#: crates/desk-ui/src/window/header.rs:534
 msgid "_Section Break"
 msgstr "_Разрыў раздзела"
 
-#: crates/desk-ui/src/window/header.rs:536
+#: crates/desk-ui/src/window/header.rs:537
 msgid "_Captured Pages…"
 msgstr "_Захопленыя старонкі…"
 
-#: crates/desk-ui/src/window/header.rs:539
+#: crates/desk-ui/src/window/header.rs:540
 msgid "_Auto Page Numbers…"
 msgstr "_Аўтаматычныя нумары старонак…"
 
-#: crates/desk-ui/src/window/header.rs:542
+#: crates/desk-ui/src/window/header.rs:543
 msgid "Page _Number"
 msgstr "Нумар _старонкі"
 
-#: crates/desk-ui/src/window/header.rs:543
+#: crates/desk-ui/src/window/header.rs:544
 msgid "Page Co_unt"
 msgstr "_Колькасць старонак"
 
-#: crates/desk-ui/src/window/header.rs:544
+#: crates/desk-ui/src/window/header.rs:545
 #: crates/desk-ui/src/window/slides.rs:303
 msgid "_Date"
 msgstr "_Дата"
 
-#: crates/desk-ui/src/window/header.rs:545
+#: crates/desk-ui/src/window/header.rs:546
 #: crates/desk-ui/src/window/slides.rs:304
 msgid "_File Name"
 msgstr "_Назва файла"
 
-#: crates/desk-ui/src/window/header.rs:548
+#: crates/desk-ui/src/window/header.rs:549
 msgid "_Mail Merge Field"
 msgstr "Поле _зліцця"
 
-#: crates/desk-ui/src/window/header.rs:552
+#: crates/desk-ui/src/window/header.rs:553
 msgid "_Break"
 msgstr "_Разрыў"
 
-#: crates/desk-ui/src/window/header.rs:553
+#: crates/desk-ui/src/window/header.rs:554
 #: crates/desk-ui/src/window/slides.rs:306
 msgid "_Field"
 msgstr "П_оле"
 
-#: crates/desk-ui/src/window/header.rs:556
+#: crates/desk-ui/src/window/header.rs:557
 msgid "Foot_note"
 msgstr "З_носка"
 
-#: crates/desk-ui/src/window/header.rs:557
+#: crates/desk-ui/src/window/header.rs:558
 msgid "Ne_xt Note"
 msgstr "Нас_тупная зноска"
 
-#: crates/desk-ui/src/window/header.rs:558
+#: crates/desk-ui/src/window/header.rs:559
 msgid "Pre_vious Note"
 msgstr "_Папярэдняя зноска"
 
-#: crates/desk-ui/src/window/header.rs:570
+#: crates/desk-ui/src/window/header.rs:571
 msgid "_Document"
 msgstr "_Дакумент"
 
-#: crates/desk-ui/src/window/header.rs:571
+#: crates/desk-ui/src/window/header.rs:572
 msgid "_Section"
 msgstr "_Раздзел"
 
-#: crates/desk-ui/src/window/header.rs:572
+#: crates/desk-ui/src/window/header.rs:573
 msgid "To _Next Occurrence"
 msgstr "Да _наступнага ўваходжання"
 
-#: crates/desk-ui/src/window/header.rs:576
+#: crates/desk-ui/src/window/header.rs:577
 msgid "_Table of Contents"
 msgstr "З_мест"
 
-#: crates/desk-ui/src/window/header.rs:578
+#: crates/desk-ui/src/window/header.rs:579
 msgid "Update Table of C_ontents"
 msgstr "_Абнавіць змест"
 
-#: crates/desk-ui/src/window/header.rs:581
+#: crates/desk-ui/src/window/header.rs:582
 msgid "_Bookmark"
 msgstr "_Закладка"
 
-#: crates/desk-ui/src/window/header.rs:585
+#: crates/desk-ui/src/window/header.rs:586
 msgid "Manage Bookmark _Suggestions"
 msgstr "Кіравац_ь прапановамі закладак"
 
-#: crates/desk-ui/src/window/header.rs:588
+#: crates/desk-ui/src/window/header.rs:589
 #: crates/desk-ui/src/window/slides.rs:307
 msgid "_Hyperlink"
 msgstr "_Гіперспасылка"
 
-#: crates/desk-ui/src/window/header.rs:596
+#: crates/desk-ui/src/window/header.rs:597
 #: crates/desk-ui/src/window/slides.rs:315
 msgid "Add _Linked Text Box"
 msgstr "Дада_ць звязанае тэкставае поле"
 
-#: crates/desk-ui/src/window/header.rs:599
+#: crates/desk-ui/src/window/header.rs:600
 #: crates/desk-ui/src/window/slides.rs:318
 msgid "C_hoose…"
 msgstr "Вы_браць…"
 
-#: crates/desk-ui/src/window/header.rs:608
+#: crates/desk-ui/src/window/header.rs:609
 msgid "_Equation…"
 msgstr "Форм_ула…"
 
-#: crates/desk-ui/src/window/header.rs:645
+#: crates/desk-ui/src/window/header.rs:646
 msgid "Choose _File…"
 msgstr "Выбраць _файл…"
 
@@ -10200,23 +10204,23 @@ msgstr "Сімвалы без прабелаў"
 msgid "Selection"
 msgstr "Вылучанае"
 
-#: crates/desk-writer/src/main.rs:29 crates/desk-writer/src/main.rs:34
+#: crates/desk-writer/src/main.rs:39 crates/desk-writer/src/main.rs:44
 msgid "OpenDocument Text"
 msgstr "Тэкст OpenDocument"
 
-#: crates/desk-writer/src/main.rs:30
+#: crates/desk-writer/src/main.rs:40
 msgid "Pages Documents"
 msgstr "Дакументы Pages"
 
-#: crates/desk-writer/src/main.rs:31
+#: crates/desk-writer/src/main.rs:41
 msgid "Word Documents"
 msgstr "Дакументы Word"
 
-#: crates/desk-writer/src/main.rs:51
+#: crates/desk-writer/src/main.rs:61
 msgid "OpenDocument Text Template"
 msgstr "Шаблон тэксту OpenDocument"
 
-#: crates/desk-writer/src/main.rs:250
+#: crates/desk-writer/src/main.rs:260
 msgid ""
 "Desk Writer opens OpenDocument texts (.odt), Pages documents (.pages) and "
 "Word documents (.docx)."

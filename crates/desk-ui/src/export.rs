@@ -887,17 +887,26 @@ pub fn print(
             *sheets_of.borrow_mut() = made;
         });
     }
-    let painter = Rc::new(RefCell::new(desk_render::Painter::new().ok()));
+    let painter = Rc::new(RefCell::new(desk_render::Painter::new()));
+    // Why a page could not be painted. The job ends there, and the window
+    // says why, so that no blank page is printed in its place.
+    let unpainted: Rc<RefCell<Option<String>>> = Rc::default();
     {
         let sheets_of = sheets_of.clone();
-        operation.connect_draw_page(move |_, context, index| {
+        let unpainted = unpainted.clone();
+        operation.connect_draw_page(move |operation, context, index| {
             let sheets = sheets_of.borrow();
-            let mut painter = painter.borrow_mut();
-            let (Some(sheet), Some(painter)) = (
-                usize::try_from(index).ok().and_then(|i| sheets.get(i)),
-                painter.as_mut(),
-            ) else {
+            let Some(sheet) = usize::try_from(index).ok().and_then(|i| sheets.get(i)) else {
                 return;
+            };
+            let mut painter = painter.borrow_mut();
+            let painter = match painter.as_mut() {
+                Ok(painter) => painter,
+                Err(error) => {
+                    unpainted.borrow_mut().get_or_insert(error.to_string());
+                    operation.cancel();
+                    return;
+                }
             };
             let cr = context.cairo_context();
             // The sheet fitted on the paper the printer has, which is the
@@ -914,17 +923,23 @@ pub fn print(
                 );
                 cr.scale(fit, fit);
             }
-            let _ = painter.paint(&cr, sheet);
+            let painted = painter.paint(&cr, sheet);
             cr.restore().ok();
+            if let Err(error) = painted {
+                unpainted.borrow_mut().get_or_insert(error.to_string());
+                operation.cancel();
+            }
         });
     }
     // The window stays usable while the job is made and sent.
     operation.set_allow_async(true);
     operation.connect_done(move |operation, result| {
-        if result == gtk::PrintOperationResult::Error {
-            let error = operation
+        let error = (result == gtk::PrintOperationResult::Error).then(|| {
+            operation
                 .error()
-                .map_or_else(String::new, |e| e.to_string());
+                .map_or_else(String::new, |e| e.to_string())
+        });
+        if let Some(error) = print_failure(error, unpainted.take()) {
             failed(error);
         }
     });
@@ -934,12 +949,28 @@ pub fn print(
     }
 }
 
+/// What a print job that ended has to tell: the error of the job itself,
+/// or else why one of its pages could not be painted.
+fn print_failure(job: Option<String>, unpainted: Option<String>) -> Option<String> {
+    job.or(unpainted)
+}
+
 #[cfg(test)]
 mod tests {
     use desk_model::Document;
 
     use super::*;
     use crate::text_nav::Spot;
+
+    #[test]
+    fn b199_a_page_that_cannot_be_painted_fails_the_print_job() {
+        let page = || Some("cannot paint".to_owned());
+        assert_eq!(print_failure(None, None), None);
+        assert_eq!(print_failure(None, page()), page());
+        // The error of the job itself comes first.
+        let job = || Some("no printer".to_owned());
+        assert_eq!(print_failure(job(), page()), job());
+    }
 
     /// The text of a PDF, by `pdftotext` of Poppler, which the CI has.
     fn text_of(pdf: &[u8]) -> String {

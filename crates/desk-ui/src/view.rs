@@ -713,16 +713,6 @@ impl DocumentView {
         ))
     }
 
-    /// Where a point of a page falls in the part of the view in sight, in
-    /// pixels from its top left corner.
-    pub fn to_visible(&self, page: usize, x: f64, y: f64) -> Option<(f64, f64)> {
-        let (ax, ay) = self.to_area(page, x, y)?;
-        Some((
-            ax - self.scrolled.hadjustment().value(),
-            ay - self.scrolled.vadjustment().value(),
-        ))
-    }
-
     /// How many pixels one point of a page takes at this zoom.
     pub fn scale(&self) -> f64 {
         self.zoom() * PIXELS_PER_POINT

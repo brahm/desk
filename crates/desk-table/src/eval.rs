@@ -497,21 +497,6 @@ impl<T: CellText> Table<T> {
         }
         style
     }
-
-    /// The cells whose rules of conditional formatting are the same as
-    /// those of a cell: "Select all cells with the same rules" (TAB-21).
-    pub fn same_rules(&self, row: u32, col: u32) -> Vec<(u32, u32)> {
-        let rules = &self.cell(row, col).rules;
-        let mut out = Vec::new();
-        for r in 0..self.rows() {
-            for c in 0..self.cols() {
-                if &self.cell(r, c).rules == rules {
-                    out.push((r, c));
-                }
-            }
-        }
-        out
-    }
 }
 
 #[cfg(test)]

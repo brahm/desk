@@ -2346,11 +2346,22 @@ impl DocumentWindow {
             Some(path) if self.autosaves() => {
                 let saved = self.autosave();
                 if saved {
-                    let _ = crate::versions::Store::for_document(&path).keep(
+                    // The document is saved, and Save asks for a version
+                    // of it too, so one that cannot be kept is told. It is
+                    // logged as well: a Save that closes the last tab takes
+                    // the alert away with the window.
+                    if let Err(error) = crate::versions::Store::for_document(&path).keep(
                         &path,
                         crate::versions::Kind::Saved,
                         crate::versions::now(),
-                    );
+                    ) {
+                        glib::g_warning!(
+                            "desk",
+                            "cannot keep a version of {}: {error}",
+                            path.display()
+                        );
+                        self.alert(&tr("Cannot Keep the Version"), &error.to_string());
+                    }
                     self.drop_draft();
                     remember_recent(&path);
                 }
@@ -6623,7 +6634,15 @@ fn keep_hourly_version(path: &Path) {
         .latest()
         .is_none_or(|v| now - v.time >= crate::versions::HOURLY_SECONDS)
     {
-        let _ = store.keep(path, crate::versions::Kind::Automatic, now);
+        // An hourly version is kept without being asked for, so one that
+        // cannot be kept is logged, and the document is still written.
+        if let Err(error) = store.keep(path, crate::versions::Kind::Automatic, now) {
+            glib::g_warning!(
+                "desk",
+                "cannot keep a version of {}: {error}",
+                path.display()
+            );
+        }
     }
     store.thin(now, crate::versions::local_offset());
 }
