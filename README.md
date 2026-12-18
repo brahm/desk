@@ -31,23 +31,26 @@ on its job without giving up the power that real work needs.
 - **Desk Slides**, for presentations with themes, transitions, builds and
   a presenter display.
 
-The three apps will share the window below, proposal M+ of
-[`docs/interface/proposals`](docs/interface/proposals/README.md) (D-008).
-These are mockups drawn with the real GTK 4 and Libadwaita widgets at
-1280 × 720, the smallest screen Desk is made for.
+The three apps share one window: the same header bar, sidebar, Inspector,
+menus and dialogs, with a profile that adds what each app needs (D-059).
+The pictures below are three of the 171 mockups that the maker approved
+on 17 December 2026 as the reference for what is built (D-064). They are
+real GTK 4.24 and Libadwaita 1.10 windows at 1280 × 720, the smallest
+screen Desk is made for. Every screen of the three apps, and every pane of
+the Inspector, is in [`docs/mockups`](docs/mockups/README.md).
 
 <p align="center">
-  <img src="docs/interface/proposals/writer-m-plus.png" alt="Desk Writer: page thumbnails in the sidebar, a report with a picture and a table, document tabs, and the Format pane open on the text style" width="800">
+  <img src="docs/mockups/writer/01-window.webp" alt="Desk Writer: page thumbnails in the sidebar, a report with a picture and a table, document tabs, and the Inspector open on the text style" width="800">
   <br><em>Desk Writer</em>
 </p>
 
 <p align="center">
-  <img src="docs/interface/proposals/tables-m-plus.png" alt="Desk Tables: a sheet with a table of expenses and a chart, the formula bar, and the sheet switcher at the bottom" width="800">
+  <img src="docs/mockups/tables/01-window.webp" alt="Desk Tables: the list of tables in the sidebar, a table of expenses with a column selected, the formula bar, the sheet tabs and instant calculations at the bottom, and the Inspector open on the table" width="800">
   <br><em>Desk Tables</em>
 </p>
 
 <p align="center">
-  <img src="docs/interface/proposals/slides-m-plus.png" alt="Desk Slides: the slide navigator in the sidebar, a slide with a picture selected, presenter notes below and the Play button in the header bar" width="800">
+  <img src="docs/mockups/slides/01-window.webp" alt="Desk Slides: the slide navigator in the sidebar, a slide with a picture, presenter notes below, the Play button in the header bar, and the Inspector open on the slide layout" width="800">
   <br><em>Desk Slides</em>
 </p>
 
@@ -69,55 +72,81 @@ which broke compatibility with my files and took away several unique and
 very useful features that I used every day. Today's Pages, Keynote and
 Numbers have brought many of them back, some of them behind a paywall.
 
-**Desk is not a clone of iWork.** iWork is the yardstick for what a simple
+Desk is not a clone of iWork. iWork is the yardstick for what a simple
 and capable office suite can do, not a blueprint to copy. The goal is an
 office suite with simpler, focused apps, perfectly integrated with GNOME.
 Desk Tables does not try to be a business intelligence tool or a database,
 for example. The precise target, feature by feature, is in
-[docs/goals.md](docs/goals.md): the features of the current Pages, Numbers
-and Keynote (15.4), keeping what iWork '09 did and the newer versions lost,
+[docs/goals.md](docs/goals.md): the features of Pages, Numbers
+and Keynote 16.0, keeping what iWork '09 did and the newer versions lost,
 and leaving out what needs AI, an online service or a payment.
 
 ## Architecture
 
-The decisions that shape all of Desk. The full picture, with diagrams, is
+These decisions shape all of Desk. The full picture, with diagrams, is
 in [docs/architecture.md](docs/architecture.md), and every decision with
 its reason is in [docs/decisions.md](docs/decisions.md).
 
-- **The engine is apart from the interface.** The document model, text
-  shaping, pagination, rendering, formulas, charts and file formats are
-  Rust crates with no GTK at all. Only `desk-ui` and the three apps use
-  GTK 4 and Libadwaita, and the CI enforces it (`ci/check-deps.sh`). That
-  is how `desk-convert` turns documents into PDF from the command line, and
-  how other projects can reuse the engine.
-- **File format libraries anyone can use.** `desk-odf`, `desk-iwork`,
-  `desk-ooxml`, `desk-3d` and `desk-formula` depend on no other Desk crate and are licensed under
-  MPL-2.0, so that other programs can read and write the same files. The
-  apps are GPL-3.0-or-later.
-- **One document model, one way to change it.** The three apps share
-  `desk-model`, so an object copied from one to another stays the same
-  object. Every change is an operation with an inverse, which gives undo,
-  and layout is a pure function of the model: the same document gives the
-  same pages on screen, in PDF and in the tests.
-- **OpenDocument first.** Documents are standard ODF; where ODF has no
-  place for a feature, Desk adds a `desk:` extension documented in
-  [docs/odf-extensions.md](docs/odf-extensions.md) (D-009). Files of iWork
-  '09, current iWork and Microsoft Office come in through `desk-filters`,
-  the only place where a format meets the model, and every import reports
-  what it could not keep.
-- **Native GNOME.** A Libadwaita widget wherever one exists; where none
-  does, Desk builds one that follows the HIG and reviews it at each new
-  Libadwaita (D-007). Spelling, printing, fonts, file dialogs and the
-  screen reader come from the platform.
-- **Flatpak on GNOME 51, and nothing online.** Desk ships as a Flatpak on
-  the GNOME 51 runtime, with GTK 4.24 and Libadwaita 1.10 (D-013). It has
-  no server and no account (D-004).
-- **Measured, not guessed.** Every feature is a row of
-  [`docs/inventory`](docs/inventory/README.md) with its phase and
-  tests, and the output is compared with documents made by iWork itself:
-  15.4 on a Mac, and 9.3 on a virtual machine for what only iWork '09 has
-  (D-020). UI tests drive the apps through the accessibility tree, as a
-  screen reader does.
+### An engine apart from the interface
+
+The document model, text shaping, pagination, rendering, formulas, charts
+and file formats are Rust crates with no GTK at all. Only `desk-ui` and
+the three apps use GTK 4 and Libadwaita, and the CI enforces it
+(`ci/check-deps.sh`). That is how `desk-convert` turns documents into PDF
+from the command line, and how other projects can reuse the engine.
+
+### File format libraries anyone can use
+
+`desk-odf`, `desk-iwork`, `desk-ooxml`, `desk-3d` and `desk-formula`
+depend on no other Desk crate. They are licensed under MPL-2.0, so that
+other programs can read and write the same files. The apps are
+GPL-3.0-or-later.
+
+### Built once for the three apps
+
+A function that two or three apps have is built once, in a shared
+component, and each app takes it from there (D-058). What an app changes
+enters as its profile or as an extension it registers, never as a copy.
+[`docs/shared-components.md`](docs/shared-components.md) says what each
+component does, and
+[`corpus/shared-functions.tsv`](corpus/shared-functions.tsv) names the
+component of every function.
+
+### One document model, one way to change it
+
+The three apps share `desk-model`, so an object copied from one to another
+stays the same object. Every change is an operation with an inverse, which
+gives undo. Layout is a pure function of the model: the same document
+gives the same pages on screen, in PDF and in the tests.
+
+### OpenDocument first
+
+Documents are standard ODF. Where ODF has no place for a feature, Desk
+adds a `desk:` extension documented in
+[docs/odf-extensions.md](docs/odf-extensions.md) (D-009). Files of iWork
+'09, current iWork and Microsoft Office come in through `desk-filters`,
+the only place where a format meets the model, and every import reports
+what it could not keep.
+
+### Native GNOME
+
+Desk uses a Libadwaita widget wherever one exists. Where none does, it
+builds one that follows the HIG and reviews it at each new Libadwaita
+(D-007). Spelling, printing, fonts, file dialogs and the screen reader
+come from the platform.
+
+### Flatpak on GNOME 51, and nothing online
+
+Desk ships as a Flatpak on the GNOME 51 runtime, with GTK 4.24 and
+Libadwaita 1.10 (D-013). It has no server and no account (D-004).
+
+### Measured, not guessed
+
+Every feature is a row of [`docs/inventory`](docs/inventory/README.md)
+with its phase and tests. The output is compared with documents made by
+iWork itself: 16.0 on a Mac, and 9.3 on a virtual machine for what only
+iWork '09 has (D-020, D-045). UI tests drive the apps through the
+accessibility tree, as a screen reader does.
 
 ## Where Desk is
 
@@ -131,18 +160,20 @@ grammar. It lays out sections, headers, footers, notes and tables of
 contents as Pages does, and places pictures, shapes, text boxes and
 media with text wrap. It prints and exports PDF, Word and EPUB, in the
 new window with its Inspector. It writes from right to left and
-vertically, and is translated into 39 languages besides English. Its six phases are done
-and it is in beta (0.8.0); the [manual of Desk
+vertically, and is translated into 39 languages besides English. Its
+first six phases are done and it is in beta (0.8.0); the [manual of Desk
 Writer](https://brahm.github.io/desk/manual/writer/) shows each feature
 with clips of the app running. Desk Tables and Desk Slides have their
 window and engines for tables, formulas, charts and animation that the
-apps do not use yet.
+apps do not use yet. In December 2026 the three apps were compared row by
+row with Pages, Numbers and Keynote 16.0, and what they lack is in the
+plan.
 
 Desk is built by Wagner Brahm working with Claude, Anthropic's AI, with
 the engineering rigor expected of any team: every change goes through
 review and a CI that checks formatting, lints, tests, licenses and the
-dependency rules. On 16 November 2026 the project was replanned for its
-new goals. The
+dependency rules. On 17 December 2026 the plan changed so that what the
+three apps share is built once, before the work of each app. The
 [progress dashboard](https://brahm.github.io/desk/painel/) (in Portuguese)
 shows every feature, phase, open item and the forecast, regenerated from
 this repository on each change, and [HISTORY.md](HISTORY.md) lists what is
@@ -152,24 +183,24 @@ being done.
 
 The full plan is [docs/roadmap.md](docs/roadmap.md). In short:
 
-1. **Common base (B1):** the M+ window in the three apps, documents in
-   tabs, automatic saving with versions, and the reference documents
-   remade on the current iWork.
-2. **Desk Writer (W1 to W6):** the behaviour of the current Pages,
-   comments and change tracking, page templates and mail merge, new
-   objects and charts, `.docx` and current `.pages` files, printing and
-   export.
-3. **Desk Tables (T1 to T5):** ODS, cells and formulas, sorting, filters,
-   categories and pivot tables, charts, `.xlsx` and `.numbers` files.
-4. **Desk Slides (S1 to S5):** ODP, themes and masters, text and media,
-   transitions and builds, presenting, `.pptx` and `.key` files.
-5. **Across the apps and 1.0 (X1):** charts and tables linked between
-   documents, copy and paste among the apps, and the final parity report.
+| Phases | What they deliver |
+| --- | --- |
+| SA | A security audit of the code, whose findings feed C1 |
+| C1 | One window for the three apps, the command register, and the life of a document: new, open, save, versions, export and print |
+| C2 | One canvas for pages, sheets and slides, with shapes, images, media and the shape library |
+| C3 | One text editor wherever text is, with styles, lists, spelling, Find and Replace and comments |
+| C4 | The table object of the three apps, with data formats, conditional highlighting and the functions of Numbers 16.0 |
+| C5 | The 26 kinds of chart, with their panes and data editor |
+| C6 | The files of ODF, iWork and Microsoft Office, converted once for the three apps |
+| W7 | What only Desk Writer has: sections, page templates, the table of contents, mail merge and the review bar |
+| T1 to T5 | What only Desk Tables has: sheets, organizing data, pivot tables, and `.xlsx`, `.numbers` and CSV files |
+| S1 to S5 | What only Desk Slides has: themes and slide layouts, animation, presenting, and `.pptx` and `.key` files |
+| X1 | Charts and tables linked between documents, copy and paste among the apps, the MCP server for external AI agents, and the final parity report |
 
-After B1 the three app tracks can run side by side. Counted one after the
-other, the forecast is feature parity near the end of January 2027, between
-10 January and 15 February. It is an estimate, not a commitment, and each
-phase corrects it when it ends.
+The shared phases C1 to C6 run one after the other. After them the three
+app tracks can run side by side. Counted one after the other, the forecast
+is feature parity in June 2027, between May and August. It is an estimate,
+not a commitment, and each phase corrects it when it ends.
 
 ## Install
 
