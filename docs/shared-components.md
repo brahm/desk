@@ -73,7 +73,7 @@ names:
 
 A component reads the profile and asks nothing else. The Inspector, for
 example, shows the levels the profile lists: Format and Document in
-Writer; Format, Organize and Sheet in Tables; Format, Animate and
+Writer; Format, Data and Sheet in Tables (D-067); Format, Animate and
 Document in Slides. The code of the Inspector is one.
 
 An extension is code that only one app has and that plugs into a shared

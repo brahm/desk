@@ -161,6 +161,8 @@ they had before kit 2.0, so that the decisions citing them stay right.
   [docs/phases](docs/phases) (the plan of each phase when it starts),
   [docs/odf-extensions.md](docs/odf-extensions.md),
   [docs/interface](docs/interface/README.md),
+  [docs/mockups](docs/mockups/README.md) (the approved picture of each
+  screen, the visual reference of what is built, D-064),
   [docs/review-rv](docs/review-rv/README.md) (the code review of phase
   RV), [docs/shared-components.md](docs/shared-components.md) (what the
   three apps share, and where each shared function is built),
@@ -171,7 +173,8 @@ they had before kit 2.0, so that the decisions citing them stay right.
 - Checks of its own: `scripts/project-checks.sh` (the Rust code and
   the apps, skipped with `KIT_ONLY=1`; the test of the review gate's
   extension for `gh api`, L-001; the check of the shared functions,
-  D-058; the check that the forecast follows the roadmap, L-003; and
+  D-058; the check that the forecast follows the roadmap, L-003;
+  the check of the approved mockups, D-064; and
   the prose of the commit messages of the branch, L-004);
   in CI, `.github/workflows/ci.yml` and
   `project.yml`. The checkout of `pages.yml` keeps the whole history,

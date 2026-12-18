@@ -18,6 +18,7 @@ the selection.
 | [`proposals/`](proposals/README.md) | The three windows drawn for the current iWork target (N, M and M+), with the comparison that led to M+. |
 | [`components.tsv`](components.tsv) | The 101 components of window M+, one per row: the widget that draws it, what it does, what it was in iWork '09 and is in iWork today, its shortcut and its state in Desk today. It is the inventory of what to build. |
 | [`iwork09-to-desk.tsv`](iwork09-to-desk.tsv) | The 933 commands, buttons, inspectors and windows of Pages 4.3, Numbers 2.3 and Keynote 5.3, read on the reference virtual machine, each with its place in window M+. |
+| [`../mockups/`](../mockups/README.md) | The mockups of the plan of 17 December 2026, which the maker approved (D-064): the picture of every screen and of every pane of the three apps, and what each changes. They are the visual reference of what is built. |
 | [`mockups/`](mockups) | The code that draws the mockups with the real GTK and Libadwaita, the catalogue the inventory comes from, and the Portuguese text of the mockups for the site. |
 | [`iwork_map.py`](iwork_map.py) | The rules that take each item of iWork '09 to its place in Desk. |
 
@@ -83,12 +84,12 @@ The window has the same regions in the three apps.
 
 | Region | What it holds | Widget |
 | --- | --- | --- |
-| Navigation sidebar | A pane the height of the window, on the left, with its own header. The content switcher changes what it shows. The + button adds a slide, a table or a chart. Writer has no + there. | `AdwOverlaySplitView`, `AdwToolbarView`, `AdwSidebar` |
-| Header bar | Only what concerns the whole window. At the start, the Sidebar button, Add Page in Writer, the Insert menu and the Table, Chart, Text, Shape, Media and Comment buttons. In the middle, the title, with the folder as subtitle. At the end, Open documents, Find, Inspector and the main menu. Slides also has the Play button. It is not customizable. | `AdwHeaderBar`, `GtkMenuButton` |
+| Navigation sidebar | A pane the height of the window, on the left, with its own header. The content switcher changes what it shows. It has no + button in any app (D-066): Add Page and Add Slide are in the header bar, a sheet is added in the bottom bar of Tables, and a table or a chart with its button. | `AdwOverlaySplitView`, `AdwToolbarView`, `AdwSidebar` |
+| Header bar | Only what concerns the whole window. At the start, the Sidebar button, Add Page in Writer or Add Slide in Slides, the Insert menu and the Table, Chart, Text, Shape, Media and Comment buttons. In the middle, the title, with the folder as subtitle. At the end, Open documents, Find, Inspector and the main menu. Slides also has the Play button. It is not customizable. | `AdwHeaderBar`, `GtkMenuButton` |
 | Document tabs | One tab for each open document of the app, under the header bar, shown when two or more are open. | `AdwTabView`, `AdwTabBar` |
 | Formula bar | Tables only, under the header bar: active cell, Function button and the content of the cell. Cancel and Accept appear while editing. | `GtkBox`, `GtkEntry` |
 | Document | The page, the canvas of the sheet, or the slide with the presenter notes under it. The zoom control sits over a corner, and in Writer the word count over its foot. | `GtkScrolledWindow`, `GtkOverlay` and the widget of the document |
-| Inspector | A utility pane on the right, only one, which shows what the selection has: 332 px, and 404 px when the tabs of an object or a table need it. | `AdwOverlaySplitView`, `AdwToggleGroup`, `AdwInlineViewSwitcher`, `AdwPreferencesGroup` |
+| Inspector | A utility pane on the right, only one, which shows what the selection has: 332 px for text, 372 px with the tabs of an object, and 404 px when four tabs or three levels need it (D-065). | `AdwOverlaySplitView`, `AdwToggleGroup`, `AdwInlineViewSwitcher`, `AdwPreferencesGroup` |
 | Bottom bar | Tables only: the + button and the sheet switcher at the start, the instant calculations at the end. | `GtkBox` with the `toolbar` class, `AdwToggleGroup` |
 
 There is no format bar: what it held in iWork '09 and in interface B is in
@@ -102,11 +103,15 @@ header bar. The small screen notice uses the same kind of banner.
 
 ### The navigation sidebar
 
-| App | Pages that the content switcher shows | What the + button adds |
-| --- | --- | --- |
-| Writer | Pages (thumbnails), Table of Contents, Styles, Comments, Search results | None. Add Page is in the header bar, as in the toolbar of Pages 15.4. |
-| Tables | The tables and charts of the current sheet, Table styles, Comments, Search results, Formula list | A table or a chart; sheets are added from the bottom bar |
-| Slides | Navigator, Outline, Master slides, Comments, Search results | A slide, from a master slide |
+| App | Pages that the content switcher shows |
+| --- | --- |
+| Writer | Pages (thumbnails), Table of Contents, Styles, Comments, Search results |
+| Tables | The tables and charts of the current sheet, Table styles, Comments, Search results, Formula list |
+| Slides | Navigator, Outline, Slide layouts (D-071), Comments, Search results |
+
+The sidebar has no + button (D-066). Add Page and Add Slide are in the
+header bar, a sheet is added from the bottom bar of Tables, and a table
+or a chart from its button.
 
 F9 shows and hides the sidebar. The Styles page is what Pages had in the
 styles drawer, and Search results is the search sidebar of Pages. The
@@ -128,12 +133,12 @@ tab switcher goes away.
 | Format | Table | Table, Cell, Text, Arrange |
 | Format | Chart | Chart, Axis, Series, Arrange |
 | Format (Slides) | Nothing | Slide: layout, appearance and background |
-| Data (Tables) | Table | Sort, Filter, Categories |
-| Animation (Slides) | Object | Build In, Action, Build Out |
-| Animation (Slides) | Nothing | Transition of the slide |
-| Document (Writer) | Any | Document, Section, Info |
-| Document (Tables) | Any | Sheet, Info |
-| Document (Slides) | Any | Document, Audio, Info |
+| Data (Tables) | Table | Categories, Sort, Filter (D-067) |
+| Animate (Slides) | Object | Build In, Action, Build Out |
+| Animate (Slides) | Nothing | Transition of the slide |
+| Document (Writer) | Any | Document, Section, Bookmarks, Info |
+| Sheet (Tables) | Any | The sheet: its name, background and printing, and the counts of the document |
+| Document (Slides) | Any | Document, Audio (D-068) |
 
 The ten inspectors of iWork '09 fit in these tabs: Text became Style,
 Layout and More; Graphic became Style; Metrics and Wrap became Arrange;
@@ -195,6 +200,7 @@ not of phones:
 | --- | --- |
 | Below 720 px | The navigation sidebar becomes an overlay, the object buttons go into the Insert menu, and Open documents leaves the header bar (the tabs remain) |
 | Below 520 px | The Inspector becomes an overlay too: it closes and comes back over the document |
+| Below 400 px | Find leaves the header bar for the main menu and its shortcut, and Add Page or Add Slide becomes the first row of Insert, so the window reaches 360 px (D-070) |
 
 They are `AdwBreakpoint`s of the window. There is no phone layout and no
 bottom sheet: below 520 px the window stays usable, without being
@@ -295,32 +301,32 @@ tab view of the three apps.
 
 ## HIG practices that the window follows
 
-- **Header bar.** Only what concerns the whole window. Icon buttons have a
+- Header bar: only what concerns the whole window. Icon buttons have a
   tooltip and an accessible name, and the label shows where the icon alone
   is not enough, as in Insert.
-- **Menus.** The main menu is at the end of the header bar and ends in
+- Menus: the main menu is at the end of the header bar and ends in
   Preferences, Keyboard shortcuts, Help and About. Submenus have one level.
-- **Sidebar and utility pane.** Navigation is on the left. The Inspector is
+- Sidebar and utility pane: navigation is on the left. The Inspector is
   a utility pane on the right, which does not navigate, it only shows what
   the selection has.
-- **View switchers.** Short labels, nouns, of similar length: Format, Data,
-  Animation, Document.
-- **One level of tabs per window.** The document tabs are the only tabs at
+- View switchers: short labels, nouns, of similar length: Format, Data,
+  Animate, Document.
+- One level of tabs per window: the document tabs are the only tabs at
   the top; the sheets of Tables are a switcher in the bottom bar.
-- **Boxed lists.** The properties use the rows of Libadwaita, and the
+- Boxed lists: the properties use the rows of Libadwaita, and the
   switches have their label on the row.
-- **Small popovers.** Fonts, Colors, shapes, media, stroke and opacity
+- Small popovers: Fonts, Colors, shapes, media, stroke and opacity
   open attached to their button or row. What iWork opened in floating
   windows stays inside the window.
-- **Notices of the right weight.** A banner for what affects the document,
+- Notices of the right weight: a banner for what affects the document,
   a toast for what needs no answer, and the alert dialog of GNOME where a
   choice is needed.
-- **A window that adapts.** A minimum screen of 1280 × 720 with a notice
-  below it; breakpoints for half a screen and smaller windows (720 and
-  520 px); dark style and high contrast.
-- **Keyboard.** The standard GNOME shortcuts come first, and every command
+- A window that adapts: a minimum screen of 1280 × 720 with a notice
+  below it; breakpoints for half a screen and smaller windows (720, 520
+  and 400 px); dark style and high contrast.
+- Keyboard: the standard GNOME shortcuts come first, and every command
   shows in the shortcuts dialog and in Search Commands.
-- **Interface text.** Sentence case and the terms of the GNOME glossary:
+- Interface text: sentence case and the terms of the GNOME glossary:
   Find, View, Format, Lock, Outline, Sheet. The names of iWork stay when
   they do not conflict: Inspector, Navigator, Light Table, Instant Alpha.
   The Brazilian Portuguese translation follows the same rules.
@@ -481,6 +487,17 @@ The scenes are written in English. `DESK_MOCKUP_LANG=pt` draws them in
 Brazilian Portuguese with [`mockups/pt_BR.tsv`](mockups/pt_BR.tsv), for the
 Portuguese page of the site, which is a translation and so stays under the
 exception of D-018.
+
+The scenes of the plan (`writer-p`, `tables-p` and `slides-p`, drawn by
+`plan.py`) are the ones the maker approved (D-064). Their pictures are kept
+in [`docs/mockups`](../mockups/README.md). After one is drawn again and
+approved, `store.py` stores it there:
+
+```sh
+DESK_MOCKUP_SCREEN=3200x5700x24 docs/interface/mockups/run.sh out writer-p tables-p slides-p
+python3 docs/interface/mockups/store.py docs/interface/mockups/out
+python3 docs/interface/mockups/store.py --check
+```
 
 Each piece drawn has an id, and `inventory.py` refuses a scene that has a
 piece with no row in `catalog.txt`. So a mockup cannot gain a control that

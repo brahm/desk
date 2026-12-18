@@ -21,7 +21,7 @@ def main():
         import translate
         translate.install('pt_BR.tsv')
     scenes = []
-    for mod in ('writer', 'tables', 'slides', 'extras', 'proposals'):
+    for mod in ('writer', 'tables', 'slides', 'extras', 'proposals', 'plan'):
         try:
             m = importlib.import_module(mod)
         except ModuleNotFoundError as e:

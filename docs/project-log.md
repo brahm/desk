@@ -4348,7 +4348,102 @@ paragraph, and objects on a second page.
 <!-- records: begin, after fb77166 -->
 <!-- Built by scripts/records.py from the commits of main: edit the pull request, not these lines. -->
 
+### 2026-12-18
+
+#### Stored the approved mockups of the plan as the visual reference of the interface (#455)
+
+_Requested by **Brahm** · [project thread](https://claude.ai/code/project/chan_017KF6G5hmnTDJdAwepgTSGL?thread=cmsg_017KF6G5hmnTDJdAwepgTSGLNMDUCj1gUAdRAPXXaPFUo7)_
+
+##### What this changes
+
+The maker approved the mockups of the plan on 17 December 2026. This stores the approved version of each screen in `docs/mockups` and records the approval, so that the mockups are the visual reference of the interface that phases C1 to X1 build.
+
+- `docs/mockups` holds 171 screens of Desk Writer, Desk Tables and Desk Slides and 64 whole panes of the Inspector, as WebP without loss (19 MB). `screens.tsv` says what each picture changes, and `changes.tsv` gives each change its reason, its items and its phase.
+- `docs/interface/mockups/plan.py` and `panes.py` draw the window once, from one shell and the profile of each app. `store.py` stores the pictures and checks them against the two lists.
+- `scripts/project-checks.sh` runs that check.
+- No code of the apps changes.
+
+##### Inventory rows and decisions
+
+- D-064: the approved mockups are the visual reference of what is built.
+- D-065 to D-069, the five choices of the maker: the rows of Libadwaita in the Inspector, at 332, 372 or 404 px; Add Slide in the header bar and no + in any sidebar; the second level of Desk Tables is named Data; the Document level of Desk Slides has Document and Audio alone; the chooser stays one page now, and the list of categories comes with the templates of B-131 in W7.
+- The changes cite the rows of the plan they draw: SF-01 to SF-53 of `corpus/shared-functions.tsv` and B-122 to B-169 of the backlog.
+
+##### Decisions assumed
+
+- D-070, assumed: below 400 px Find leaves the header bar for the main menu, and the Add button of the profile becomes the first row of Insert. The window then reaches 360 px.
+- D-071, assumed: Desk Slides says slide layouts, as Keynote 16.0 does, and no longer master slides.
+
+##### How it was tested
+
+- `python3 docs/interface/mockups/store.py --check`: 171 screens, 235 pictures, 63 changes.
+- `KIT_ONLY=1 scripts/check-all.sh` passed. The checks of the Rust code were not run here: no Rust file changes, and the CI runs them.
+- A stored WebP was compared with its PNG pixel by pixel: equal.
+- Code review: five findings, all fixed in the generator. The Inspector was drawn 372 px wide where D-065 named two widths. A popover was moved in the picture and not in the list of components. The toggles of the narrow windows showed the wrong state. The Add row of D-070 was missing from Insert. The Comments and the Search pages of Desk Tables and Desk Slides showed the content of Desk Writer. Ten pictures the maker had approved were drawn again, and three new ones show Insert at 360 px.
+- Security review: no trust boundary touched. The generator draws from constants, and the new check reads files of the repository and writes nothing.
+- No check on the Mac or on the Lion virtual machine: nothing was built. Each screen is checked there when it is built.
+
+##### Risk of merging
+
+A revert undoes it. The change adds pictures, lists, records and one check. The repository grows by 19 MB, which a revert does not take back from its history.
+
+##### Left undone
+
+- B-173, phase C1: the header bar of Desk Writer and Desk Slides clips its buttons in a narrow window.
+- B-174, phase C1: a right click on a thumbnail of the navigator ends Desk Slides.
+- B-175, phase W7: the Table of contents page says the document has no heading.
+- B-176, phase C1: the zoom menu of Desk Slides opens black.
+- B-177, phase T1: the cell cursor of Desk Tables does not use the accent colour.
+- B-178, phase C1: the warnings of GTK when the apps start.
+- B-179, phase S1: rename master slides to slide layouts in Desk Slides.
+- B-180, phase C1: build the frame of the Inspector once, with the rows of Libadwaita.
+- B-181, phase C1: the scenes the mockups lack (the dark style, high contrast, the submenus of the main menu).
+- B-182, phase C2: draw what B-122 to B-126 add to each pane before the pane is built.
+
+##### Records updated
+
+- [x] Inventory rows and `docs/dashboard/phases.tsv` (no row changes: no phase started)
+- [x] `docs/backlog/deferred.tsv` (and `scripts/check-backlog.py` passes)
+- [x] The title, one change in plain words: it becomes the line of `HISTORY.md`
+- [x] This description: it becomes the entry of the project log (`scripts/records.py`)
+- [x] `docs/decisions.md`, if a decision was taken or assumed
+- [ ] `docs/lessons.md`, if the maker had to correct something
+
 ### 2026-12-17
+
+#### Brought the records up to date with pull request 453 (#454)
+
+_Requested by **Brahm** · [project thread](https://claude.ai/code/project/chan_017KF6G5hmnTDJdAwepgTSGL?thread=cmsg_017KF6G5hmnTDJdAwepgTSGLHWJxxicSsAEnacbv6ysisE)_
+
+##### What this changes
+
+`HISTORY.md` and the timeline of the project log gain the entries of
+pull requests 452 and 453. `scripts/records.py` wrote both from the
+commits of main.
+
+`docs/dashboard/reviews.tsv` gains the automatic review of pull request
+453, which covered its 29 files and ended with no open finding.
+
+##### Inventory rows and decisions
+
+None. The plan, the rows it moved and D-058 to D-063 came with pull
+request 453.
+
+##### Decisions assumed
+
+None.
+
+##### How it was tested
+
+- `KIT_ONLY=1 scripts/check-all.sh` passes. No code changed, so the
+  checks of the Rust code were not run here.
+- `python3 scripts/records.py --check` says the records are up to date.
+- `python3 scripts/review.py classify` says no local review is needed:
+  no line of code changed and nothing sensitive.
+
+##### Left undone
+
+Nothing.
 
 #### Replanned Desk around the components the three apps share, with six component phases before the phases of each app (#453)
 
@@ -8783,6 +8878,64 @@ hand.
 are not listed one by one. *Why:* D-052 takes the shapes of Desk from
 free sets and from shapes of its own, so only the sixteen categories
 and their subjects are matched.
+
+**D-064: the mockups of the plan are the visual reference.**
+*Decision:* the maker approved, on 17 December, the mockups that draw
+the window of the three apps from one shell and three profiles.
+`docs/mockups` keeps the picture of each screen and of each pane, and
+what each changes. A built screen is captured and compared with its
+mockup. *Why:* the plan of D-058 and D-059 said what the apps share, and
+not how the shared window looks. The maker asked to see it before any of
+it was built. *What followed:* the seven failures seen in the apps of 17
+December became B-173 to B-178, and what the mockups leave out became
+B-181 and B-182. *Consequences:* a difference between a built screen and
+its mockup is fixed or becomes a row of the backlog, and a mockup changes
+only with the maker.
+
+**D-065: the Inspector uses the rows of Libadwaita.** *Decision:* the
+panes of the Inspector use the groups and the rows of Libadwaita, and the
+compact rows of W1 to W6 go away as each pane becomes a shared component.
+*Why:* D-007 and window M+ ask for the native widgets, and the compact
+rows had no decision; the maker chose between the two on the mockups. The
+Inspector of Desk Tables already used the rows of Libadwaita.
+*Consequences:* a pane is about 40 % taller and scrolls more; B-180 builds
+the frame of the Inspector once in C1. The mockups draw it 332, 372 or
+404 px wide, after the tabs of the selection, as window M+ did.
+
+**D-066: Add Slide in the header bar, and no + in the sidebar.**
+*Decision:* Add Slide sits before Insert, where D-043 put Add Page, and
+the sidebar has no + in any app. *Why:* it is where Keynote has the
+button, and the sidebar becomes the same in the three apps. The text of
+window M+ still said that the + of the sidebar added a slide, a table or
+a chart; `docs/interface/README.md` now follows the decision.
+
+**D-067: the second level of the Inspector of Desk Tables is Data.**
+*Decision:* the level is named Data, with the tabs Categories, Sort and
+Filter. *Why:* Numbers names it Organize, and in Portuguese that is also
+the name of the Arrange tab, so one pane would have two of them. *What
+followed:* `docs/shared-components.md` and SF-05 said Organize and now
+say Data.
+
+**D-068: no Info tab in the Document level of Desk Slides.**
+*Decision:* the level has Document and Audio alone. *Why:* Keynote 16.0
+has no such tab, and the properties of the file stay in the command
+search.
+
+**D-069: the chooser stays one page for now.** *Decision:* the list of
+categories of Pages comes with the templates, from B-131 in W7 on. *Why:*
+an app has two to five templates today, and the list would be empty.
+
+**D-070: a third breakpoint, at 400 px (assumed).** *Decision:* under
+400 px Find goes to the main menu and the Add button of the profile to
+Insert. *Why:* with every button the header bar of Desk Slides needs 439
+px and that of Desk Writer 376 px, and a window of GNOME is expected to
+reach 360 px. *Consequences:* B-173 builds it with the two breakpoints
+the window already had on paper.
+
+**D-071: slide layouts, not master slides (assumed).** *Decision:* Desk
+Slides takes the name of Keynote 16.0. *Why:* the target is iWork 16.0
+(D-045), and the mockups in Portuguese already said so. *What followed:*
+B-179 renames them in the app, in S1.
 ### The survey of Keynote 16.0 against Desk Slides (17 December)
 
 The maker asked for the same check for Desk Slides before phase S1
