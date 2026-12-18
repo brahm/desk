@@ -4,11 +4,11 @@
 //! W026 and DOC-08: packages with a password to open, as LibreOffice
 //! writes them and as Desk does.
 
-use std::io::{Cursor, Read};
+use std::io::{Cursor, Read, Write};
 
 use desk_odf::{
     OdfError, Paragraph, Span, TextDocument, decrypt_package, encrypt_package, is_encrypted,
-    password_hint, read_odt, write_odt_with_thumbnail,
+    password_hint, read_odt, write_odt, write_odt_with_thumbnail,
 };
 
 fn fixture(name: &str) -> Vec<u8> {
@@ -145,4 +145,63 @@ fn doc_08_an_encryption_not_known_is_said() {
         decrypt_package(&bytes, "x"),
         Err(OdfError::UnknownEncryption(_))
     ));
+}
+
+fn one_line(line: &str) -> Vec<u8> {
+    let mut document = TextDocument::default();
+    document.body.push(Paragraph {
+        spans: vec![Span {
+            text: line.into(),
+            ..Span::default()
+        }],
+        ..Paragraph::default()
+    });
+    write_odt(&document).unwrap()
+}
+
+fn stream(package: &[u8], name: &str) -> Vec<u8> {
+    let mut archive = zip::ZipArchive::new(Cursor::new(package)).unwrap();
+    let mut data = Vec::new();
+    archive.by_name(name).unwrap().read_to_end(&mut data).unwrap();
+    data
+}
+
+/// S-007: whoever can change a package with a password, but does not
+/// know it, must not be able to put text in the clear beside the
+/// encrypted streams and have it opened as the owner's.
+#[test]
+fn s007_a_stream_in_the_clear_does_not_open_as_the_owners() {
+    let victim = encrypt_package(&one_line("Owner text"), "s3cret", None).unwrap();
+    let manifest = String::from_utf8(stream(&victim, "META-INF/manifest.xml")).unwrap();
+    // The entry of content.xml without its encryption.
+    let at = manifest.find("full-path=\"content.xml\"").unwrap();
+    let start = at + manifest[at..].find("<manifest:encryption-data").unwrap();
+    let close = "</manifest:encryption-data>";
+    let end = start + manifest[start..].find(close).unwrap() + close.len();
+    let manifest = format!("{}{}", &manifest[..start], &manifest[end..]);
+    let mut archive = zip::ZipArchive::new(Cursor::new(victim.as_slice())).unwrap();
+    let mut out = zip::ZipWriter::new(Cursor::new(Vec::new()));
+    let stored = zip::write::SimpleFileOptions::default()
+        .compression_method(zip::CompressionMethod::Stored);
+    for i in 0..archive.len() {
+        let mut file = archive.by_index(i).unwrap();
+        let name = file.name().unwrap().to_string();
+        let mut data = Vec::new();
+        file.read_to_end(&mut data).unwrap();
+        if name == "content.xml" {
+            data = stream(&one_line("Injected text"), "content.xml");
+        }
+        if name == "META-INF/manifest.xml" {
+            data = manifest.clone().into_bytes();
+        }
+        out.start_file(name, stored).unwrap();
+        out.write_all(&data).unwrap();
+    }
+    let tampered = out.finish().unwrap().into_inner();
+    let opened = decrypt_package(&tampered, "s3cret")
+        .ok()
+        .and_then(|clear| read_odt(&clear).ok());
+    if let Some(document) = opened {
+        assert!(!text(&document).contains("Injected text"), "{}", text(&document));
+    }
 }

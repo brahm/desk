@@ -411,6 +411,13 @@ pub fn decrypt_package(bytes: &[u8], password: &str) -> Result<Vec<u8>, OdfError
             zip.write_all(clear_manifest(&root).as_bytes())?;
             continue;
         }
+        // A stream in the clear beside encrypted ones is not the owner's:
+        // anyone could have put it there without the password. Only the
+        // hint is kept, which is shown before the password is asked.
+        let listed = entries.iter().any(|e| e.path == name);
+        if !listed && name != PASSWORD_HINT {
+            continue;
+        }
         let data = read(&mut archive, &name, budget)?;
         budget = budget.saturating_sub(data.len() as u64);
         let plain = match entries.iter().find(|e| e.path == name) {
