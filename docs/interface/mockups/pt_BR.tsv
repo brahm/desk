@@ -860,3 +860,647 @@ landscape.jpg	paisagem.jpg
 lines	lin.	
 opening.ogg	abertura.ogg	
 The document “Annual report 2026” has changes that were not saved. If you do not save, they will be lost.	O documento “Relatório anual 2026” tem alterações que não foram salvas. Se você não salvar, elas serão perdidas.	
+# The scenes of plan.py (version P).
+Organize	Organizar	plan
+Slide layouts	Layouts de slide	plan
+an OpenDocument text or a Pages document	um texto OpenDocument ou um documento do Pages	plan
+an OpenDocument spreadsheet or a Numbers spreadsheet	uma planilha OpenDocument ou uma planilha do Numbers	plan
+an OpenDocument presentation or a Keynote presentation	uma apresentação OpenDocument ou uma apresentação do Keynote	plan
+1   Launch plan\n\n2   Where we are\n        •  Three capitals in the first wave\n        •  Local partners for delivery\n\n3   Audience and channels\n        •  Three capitals in the first wave\n        •  Local partners for delivery\n        •  Campaign on radio and networks\n\n4   Calendar\n\n5   Budget\n\n6   Risks	1   Plano de lançamento\n\n2   Onde estamos\n        •  Três capitais na primeira onda\n        •  Parceiros locais para a entrega\n\n3   Público e canais\n        •  Três capitais na primeira onda\n        •  Parceiros locais para a entrega\n        •  Campanha em rádio e redes\n\n4   Calendário\n\n5   Orçamento\n\n6   Riscos	plan
+This document is locked	Este documento está bloqueado	plan
+Choose a Template	Escolha um modelo	plan
+Choose a Theme	Escolha um tema	plan
+Sheets and cells	Planilhas e células	plan
+Slides	Slides	plan
+Rich text…	Texto formatado…	plan
+New Window	Nova janela	plan
+Rename…	Renomear…	plan
+Move To…	Mover para…	plan
+Browse Versions…	Explorar versões…	plan
+Cut	Recortar	plan
+Copy	Copiar	plan
+Paste	Colar	plan
+Paste and Match Style	Colar e igualar estilo	plan
+Look Up	Pesquisar	plan
+Add Link…	Adicionar link…	plan
+Add Bookmark	Adicionar marcador	plan
+Add Comment	Adicionar comentário	plan
+Delete	Apagar	plan
+Bring to Front	Trazer para a frente	plan
+Bring Forward	Avançar	plan
+Send Backward	Recuar	plan
+Send to Back	Enviar para trás	plan
+Copy Style	Copiar estilo	plan
+Paste Style	Colar estilo	plan
+Edit Mask	Editar máscara	plan
+Replace Image…	Substituir imagem…	plan
+Save to My Shapes…	Salvar em Minhas formas…	plan
+Paste Formula Results	Colar resultados da fórmula	plan
+Clear	Limpar	plan
+Add Row Above	Adicionar linha acima	plan
+Add Row Below	Adicionar linha abaixo	plan
+Delete Row	Apagar linha	plan
+Add Column Before	Adicionar coluna antes	plan
+Add Column After	Adicionar coluna depois	plan
+Delete Column	Apagar coluna	plan
+Merge Cells	Mesclar células	plan
+Sort Ascending	Ordenar em ordem crescente	plan
+Sort Descending	Ordenar em ordem decrescente	plan
+Show Highlighting Rules…	Mostrar regras de destaque…	plan
+New Slide	Novo slide	plan
+Skip Slide	Pular slide	plan
+Edit Slide Layout	Editar layout de slide	plan
+Insert formula	Inserir fórmula	plan
+Page 6	Página 6	plan
+Page 7	Página 7	plan
+Page 9	Página 9	plan
+Today, 10:42	Hoje, 10:42	plan
+Check this number with finance.	Conferir este número com o financeiro.	plan
+Yesterday	Ontem	plan
+Deleted: “of the year”	Apagado: “do ano”	plan
+12 December	12 de dezembro	plan
+The photo needs a caption.	A foto precisa de legenda.	plan
+Add comment	Adicionar comentário	plan
+Bookmarks	Marcadores	plan
+Suggestions	Sugestões	plan
+Blank landscape	Em branco (paisagem)	plan
+Blank layout	Layout em branco	plan
+Classic envelope	Envelope clássico	plan
+Modern envelope	Envelope moderno	plan
+Letter	Carta	plan
+Report	Relatório	plan
+Résumé	Currículo	plan
+Newsletter	Boletim	plan
+Flyer	Folheto	plan
+Table and chart	Tabela e gráfico	plan
+Checklist	Lista de tarefas	plan
+Budget	Orçamento	plan
+Invoice	Fatura	plan
+Schedule	Agenda	plan
+White	Branco	plan
+Black	Preto	plan
+Gradient	Gradiente	plan
+Paper	Papel	plan
+Classic	Clássico	plan
+Modern	Moderno	plan
+Open a Document…	Abrir um documento…	plan
+Open 	Abrir 	plan
+Windows	Janelas	plan
+Plain text	Texto simples	plan
+Rich text	Texto formatado	plan
+Images	Imagens	plan
+Save…	Salvar…	plan
+Paragraph styles	Estilos de parágrafo	plan
+New style from the selection	Novo estilo a partir da seleção	plan
+Heading	Cabeçalho	plan
+Heading 2	Cabeçalho 2	plan
+Body*	Corpo*	plan
+Caption	Legenda	plan
+Header and footer	Cabeçalho e rodapé	plan
+Guides	Guias	plan
+Comments and changes	Comentários e alterações	plan
+Screen view	Visualização de tela	plan
+Document warnings	Avisos do documento	plan
+Export To	Exportar para	plan
+Zoom to selection	Zoom na seleção	plan
+Straight	Reta	plan
+Arrow	Seta	plan
+Connection line	Linha de conexão	plan
+Equation…	Equação…	plan
+Image gallery	Galeria de imagens	plan
+Web video…	Vídeo da web…	plan
+Record audio…	Gravar áudio…	plan
+Spelling	Ortografia	plan
+Substitutions	Substituições	plan
+Paragraph Style	Estilo de parágrafo	plan
+Align Objects	Alinhar objetos	plan
+Distribute Objects	Distribuir objetos	plan
+Autofill Cells	Preencher células automaticamente	plan
+Slide Layout	Layout de slide	plan
+Sort and filter	Ordenar e filtrar	plan
+The cost of logistics fell	O custo de logística caiu	plan
+…after the change of carrier…	…depois da troca de transportadora…	plan
+the cost per order	o custo por pedido	plan
+…and the cost per order went…	…e o custo por pedido foi…	plan
+Cost by region	Custo por região	plan
+Table “Regions”, cell A1	Tabela “Regiões”, célula A1	plan
+Choose the styles of the table of contents	Escolher os estilos do sumário	plan
+Insert the table of contents in the text	Inserir o sumário no texto	plan
+Character styles	Estilos de caractere	plan
+List styles	Estilos de lista	plan
+New table style from the selection	Novo estilo de tabela a partir da seleção	plan
+Add slide layout	Adicionar layout de slide	plan
+Done	Concluído	plan
+Leave the slide layouts	Sair dos layouts de slide	plan
+Results of the year	Resultados do ano	plan
+People	Pessoas	plan
+Regions	Regiões	plan
+Plans for 2027	Planos para 2027	plan
+Channels	Canais	plan
+Add bookmark	Adicionar marcador	plan
+Styles to suggest	Estilos a sugerir	plan
+A link to a bookmark suggests the paragraphs of these styles.	Um link para um marcador sugere os parágrafos destes estilos.	plan
+Title, Heading	Título, Cabeçalho	plan
+Page setup	Configurar página	plan
+Delete sheet	Apagar planilha	plan
+A4, landscape, 100 %	A4, paisagem, 100 %	plan
+Word processing	Processamento de texto	plan
+Page layout	Layout de página	plan
+Spreadsheets	Planilhas	plan
+Presentations	Apresentações	plan
+Letters	Cartas	plan
+Envelopes	Envelopes	plan
+Reports	Relatórios	plan
+Résumés	Currículos	plan
+Newsletters	Boletins	plan
+Flyers	Folhetos	plan
+Cards	Cartões	plan
+Basic	Básico	plan
+Personal finance	Finanças pessoais	plan
+Business	Negócios	plan
+Education	Educação	plan
+Minimal	Minimalista	plan
+Bold	Vívido	plan.TEMPLATES
+Editorial	Editorial	plan
+For new 	Para novos 	plan
+documents	documentos	plan
+spreadsheets	planilhas	plan
+presentations	apresentações	plan
+When creating one	Ao criar	plan
+Show the template chooser	Mostrar o seletor de modelos	plan
+Use a template	Usar um modelo	plan
+Curves default to Bézier	Curvas Bézier por padrão	plan
+Show size and position when moving objects	Mostrar tamanho e posição ao mover objetos	plan
+Show word count	Mostrar a contagem de palavras	plan
+Use header names as labels	Usar nomes dos cabeçalhos como etiquetas	plan
+Show suggestions when editing cells	Mostrar sugestões ao editar células	plan
+Show slide layouts when adding a slide	Mostrar os layouts ao adicionar um slide	plan
+Text size	Tamanho do texto	plan
+Small	Pequeno	plan
+Medium	Médio	plan
+Large	Grande	plan
+View	Visualização	plan.settings_dialog
+Default zoom	Zoom padrão	plan
+Automatic	Automático	plan
+Invisibles	Invisíveis	plan
+Blue	Azul	plan
+Gray	Cinza	plan
+Red	Vermelho	plan
+Show units as percentage	Mostrar unidades em porcentagem	plan
+Place origin at center of ruler	Origem no centro da régua	plan
+Show vertical ruler	Mostrar régua vertical	plan
+Show guides at object center	Mostrar guias no centro do objeto	plan
+Show guides at object edges	Mostrar guias nas bordas do objeto	plan
+Show guides for relative sizing	Mostrar guias de tamanho relativo	plan
+Show guides for relative spacing	Mostrar guias de espaçamento relativo	plan
+Correct spelling automatically	Corrigir ortografia automaticamente	plan
+Capitalize words automatically	Iniciar palavras com maiúscula automaticamente	plan
+Ignored words	Palavras ignoradas	plan
+12 words	12 palavras	plan
+Formatting	Formatação	plan
+Use smart quotes and dashes	Usar aspas e travessões inteligentes	plan
+Double quotes	Aspas duplas	plan
+Automatically detect lists	Detectar listas automaticamente	plan
+Make links of web pages and emails	Criar links de páginas da web e e-mails	plan
+Make links of phone numbers	Criar links de números de telefone	plan
+Apply link style	Aplicar estilo de link	plan
+Superscript numerical suffixes	Sufixos numéricos sobrescritos	plan
+Replacement	Substituição	plan
+Symbol and text substitution	Substituição de símbolos e texto	plan
+Replacements	Substituições	plan
+Slideshow	Apresentação	plan
+Playing	Reprodução	plan
+Exiting	Saída	plan
+Scale slideshow to fit the display	Ajustar a apresentação à tela	plan
+Play movies and sounds across slides	Reproduzir filmes e sons ao longo dos slides	plan
+Show the pointer only on a link or a movie	Mostrar o ponteiro só sobre um link ou um filme	plan
+Pointer	Ponteiro	plan
+Hide when idle	Ocultar quando parado	plan
+Always show	Mostrar sempre	plan
+Require a password to exit	Exigir senha para sair	plan
+Exit after the last slide	Sair depois do último slide	plan
+Presenter display	Tela do apresentador	plan
+Show on	Mostrar em	plan
+Second display	Segunda tela	plan
+This display	Esta tela	plan
+Show the presenter notes	Mostrar as notas do apresentador	plan
+New document	Novo documento	plan
+New window	Nova janela	plan
+Close the document	Fechar o documento	plan
+Next document	Próximo documento	plan
+Keyboard shortcuts	Atalhos de teclado	plan
+Quit	Sair	plan
+Find and replace	Buscar e substituir	plan
+Find and Replace	Buscar e substituir	plan
+Replace and Find	Substituir e buscar	plan
+Page break	Quebra de página	plan
+Next sheet	Próxima planilha	plan
+Edit the cell	Editar a célula	plan
+Add row below	Adicionar linha abaixo	plan
+Add row above	Adicionar linha acima	plan
+Add column after	Adicionar coluna depois	plan
+Delete row	Apagar linha	plan
+Header rows	Linhas de cabeçalho	plan
+Sort rows ascending	Ordenar linhas em ordem crescente	plan
+New slide	Novo slide	plan
+Skip slide	Pular slide	plan
+Edit slide layout	Editar layout de slide	plan
+Go to slide…	Ir para o slide…	plan
+Play from this slide	Reproduzir a partir deste slide	plan
+Image quality	Qualidade da imagem	plan
+Good	Boa	plan
+Better	Melhor	plan
+Best	Ótima	plan
+Include comments	Incluir comentários	plan
+Include smart annotations	Incluir anotações inteligentes	plan
+Require a password to open	Exigir senha para abrir	plan
+Layout	Layout	plan
+One page per sheet	Uma página por planilha	plan
+One page per table	Uma página por tabela	plan
+One slide per page	Um slide por página	plan
+Handout	Folheto	plan
+Include presenter notes	Incluir as notas do apresentador	plan
+Print each stage of builds	Imprimir cada etapa das composições	plan
+” has no file yet. If you do not save, the changes are lost.	” ainda não tem arquivo. Se você não salvar, as alterações se perdem.	plan
+Formula	Fórmula	plan
+New formula	Nova fórmula	plan
+Bullet	Marcador	plan
+1  Launch plan	1  Plano de lançamento	plan
+2  Where we are	2  Onde estamos	plan
+3 bullets	3 tópicos	plan
+3  Audience and channels	3  Público e canais	plan
+4  Calendar	4  Calendário	plan
+5  Budget	5  Orçamento	plan
+6  Risks	6  Riscos	plan
+4 bullets	4 tópicos	plan
+Check spelling	Verificar ortografia	plan
+Correct automatically	Corrigir automaticamente	plan
+Smart dashes	Travessões inteligentes	plan
+Links	Links	plan
+Bigger	Maior	plan
+Evenly	Uniformemente	plan
+Fill down	Preencher para baixo	plan
+Fill right	Preencher para a direita	plan
+Fill up	Preencher para cima	plan
+Fill left	Preencher para a esquerda	plan
+Photo	Foto	plan
+Add category	Adicionar categoria	plan
+Sort by page	Ordenar por página	plan
+Sort by date	Ordenar por data	plan
+All authors	Todos os autores	plan
+Sort bookmarks	Ordenar marcadores	plan
+(c) → ©, 1/2 → ½, …	(c) → ©, 1/2 → ½, …	plan
+Captured pages…	Páginas capturadas…	plan
+Show	Mostrar	plan
+Standard (4:3)	Padrão (4:3)	plan
+Wide (16:9)	Panorâmico (16:9)	plan
+Month	Mês	plan
+By page	Por página	plan
+By name	Por nome	plan
+Fixed expenses	Despesas fixas	plan
+Rates	Taxas	plan
+Title and bullets	Título e marcadores	plan
+Title, bullets and photo	Título, marcadores e foto	plan
+Stationery	Papelaria	plan
+Start a new document or open 	Comece um novo documento ou abra 	plan
+Start a new spreadsheet or open 	Comece uma nova planilha ou abra 	plan
+Start a new presentation or open 	Comece uma nova apresentação ou abra 	plan
+Save as Template…	Salvar como modelo…	plan
+Set Password…	Definir senha…	plan
+Lock Document	Bloquear documento	plan
+Language and Region…	Idioma e região…	plan
+Convert to Page Layout…	Converter em layout de página…	plan
+Reduce File Size…	Reduzir tamanho do arquivo…	plan
+Spelling and grammar	Ortografia e gramática	plan
+Edit page templates	Editar modelos de página	plan
+Author color	Cor do autor	plan
+Yellow	Amarelo	plan
+Green	Verde	plan
+Pink	Rosa	plan
+Change markup	Marcação de alterações	plan
+Markup	Marcação	plan
+Markup without deletions	Marcação sem apagamentos	plan
+Final	Final	plan
+As outline	Como estrutura de tópicos	plan
+Auto	Automático	plan
+Sort and filter tools	Ferramentas de ordenação e filtro	plan
+Object list	Lista de objetos	plan
+-1 for automatic	-1 para automático	panes
+0 for automatic	0 para automático	panes
+A section break at the cursor	Uma quebra de seção no cursor	panes
+A web page, an email or a bookmark	Uma página da web, um e-mail ou um marcador	panes
+Above and Below	Acima e abaixo	panes
+Above the first line of the text	Acima da primeira linha do texto	panes
+Add	Adicionar	panes
+Add Bookmark	Adicionar marcador	panes
+Add Bookmark marks the selection, or the word at the cursor. An empty name takes a bookmark away.	Adicionar marcador marca a seleção, ou a palavra no cursor. Um nome vazio remove o marcador.	panes
+Add Merge Field	Adicionar campo de mesclagem	panes
+Add Reference Line	Adicionar linha de referência	panes
+Add Tab Stop	Adicionar tabulação	panes
+Adds a Row	Adiciona uma linha	panes
+Adjust Image…	Ajustar imagem…	panes
+Advanced Options	Opções avançadas	panes
+After Layout	Depois do layout	panes
+After Paragraph	Depois do parágrafo	panes
+Align Left	Alinhar à esquerda	panes
+Align Right	Alinhar à direita	panes
+Align, Distribute and Flip	Alinhar, distribuir e espelhar	panes
+Alignment	Alinhamento	panes
+Alpha	Alfa	panes
+Alternating Row Color	Cor alternada nas linhas	panes
+Another file, in the same place	Outro arquivo, no mesmo lugar	panes
+Any Page	Qualquer página	panes
+Arrange	Organizar	panes
+Automatic	Automático	panes
+Axis Line	Linha do eixo	panes
+Axis Title	Título do eixo	panes
+Background Shape	Forma de fundo	panes
+Background Shape: Color	Forma de fundo: Cor	panes
+Background and Borders	Fundo e bordas	panes
+Basic	Básico	panes
+Before Layout	Antes do layout	panes
+Before Paragraph	Antes do parágrafo	panes
+Blue	Azul	panes
+Bold	Negrito	panes
+Bookmark Suggestions	Sugestões de marcadores	panes
+Bookmarks	Marcadores	panes
+Border	Borda	panes
+Border Style	Estilo da borda	panes
+Border Width	Espessura da borda	panes
+Border: Color	Borda: Cor	panes
+Borders	Bordas	panes
+Borders and Rules	Bordas e filetes	panes
+Both Sides	Dos dois lados	panes
+Bottom Margin	Margem inferior	panes
+Bring Forward	Avançar	panes
+Bring to Front	Trazer para a frente	panes
+Bullets & Numbering	Marcadores e numeração	panes
+By Page	Por página	panes
+Caption	Legenda	panes
+Category Axis	Eixo de categorias	panes
+Category Labels	Rótulos das categorias	panes
+Cell	Célula	panes
+Cell Text	Texto da célula	panes
+Center	Centralizar	panes
+Character Style	Estilo de caractere	panes
+Characters	Caracteres	panes
+Chart	Gráfico	panes
+Chart Colors	Cores do gráfico	panes
+Chart Data	Dados do gráfico	panes
+Chart Font	Fonte do gráfico	panes
+Chart Styles	Estilos de gráfico	panes
+Chart Type	Tipo de gráfico	panes
+Choose	Escolher	panes
+Click a color in the picture, and drag to take out more or less	Clique numa cor da imagem e arraste para retirar mais ou menos	panes
+Color Fill	Preenchimento de cor	panes
+Column	Coluna	panes
+Columns	Colunas	panes
+Comment	Comentário	panes
+Conditional Highlighting	Realce condicional	panes
+Constrain Proportions	Manter proporções	panes
+Continue Page Numbers	Continuar a numeração	panes
+Copy Style	Copiar estilo	panes
+Corner Radius	Raio dos cantos	panes
+Create	Criar	panes
+Create Style	Criar estilo	panes
+Dashed	Tracejada	panes
+Data Format	Formato dos dados	panes
+Decimals	Casas decimais	panes
+Default	Padrão	panes
+Default Tabs	Tabulação padrão	panes
+Description	Descrição	panes
+Different First Page	Primeira página diferente	panes
+Different Left and Right Pages	Páginas da esquerda e da direita diferentes	panes
+Document	Documento	panes
+Document Body	Corpo do documento	panes
+Dotted	Pontilhada	panes
+Drop Cap	Capitular	panes
+Drop Cap Styles	Estilos de capitular	panes
+Edit Data	Editar dados	panes
+Emphasis Marks	Marcas de ênfase	panes
+End of the Line	Fim da linha	panes
+Enhance	Realçar	panes
+Equal Column Width	Colunas de largura igual	panes
+Error Bars	Barras de erro	panes
+Exposure	Exposição	panes
+Extra Space	Espaço extra	panes
+Facing Pages	Páginas espelhadas	panes
+Family	Família	panes
+File	Arquivo	panes
+Fill	Preenchimento	panes
+Fill Color	Cor do preenchimento	panes
+First Line	Primeira linha	panes
+Fixed Maximum	Máximo fixo	panes
+Fixed Minimum	Mínimo fixo	panes
+Flip	Espelhar	panes
+Flip Horizontally	Espelhar horizontalmente	panes
+Flip Vertically	Espelhar verticalmente	panes
+Follow the Shape	Seguir a forma	panes
+Font	Fonte	panes
+Font Family	Família da fonte	panes
+Footer	Rodapé	panes
+Footer Margin	Margem do rodapé	panes
+Footer Rows	Linhas de rodapé	panes
+Footers	Rodapés	panes
+Footnotes	Notas de rodapé	panes
+Footnotes and Endnotes	Notas de rodapé e notas finais	panes
+Format	Formato	panes
+Gallery	Galeria	panes
+Gap Between Bars	Espaço entre barras	panes
+Gap Between Columns	Medianiz entre colunas	panes
+Graphic	Gráfico	panes
+Graphics	Gráficos	panes
+Gray	Cinza	panes
+Green	Verde	panes
+Gridlines	Linhas de grade	panes
+Group	Agrupar	panes
+Header	Cabeçalho	panes
+Header Columns	Colunas de cabeçalho	panes
+Header Margin	Margem do cabeçalho	panes
+Header Rows	Linhas de cabeçalho	panes
+Headers	Cabeçalhos	panes
+Headers and Footers	Cabeçalhos e rodapés	panes
+Headings, once a table is inserted	Títulos, quando um sumário for inserido	panes
+Height	Altura	panes
+Hide on First Page	Ocultar na primeira página	panes
+Highlight When	Realçar quando	panes
+How opaque the picture must be for the text to go around it, in percent	Quão opaca a imagem precisa ser para o texto contorná-la, em porcentagem	panes
+Hyphenate Words	Hifenizar palavras	panes
+Hyphenate the Document	Hifenizar o documento	panes
+Hyphenation	Hifenização	panes
+Image	Imagem	panes
+Indents	Recuos	panes
+Inline with Text	Na linha do texto	panes
+Inner Radius	Raio interno	panes
+Inside Margin	Margem interna	panes
+Instant Alpha	Alfa instantâneo	panes
+Interactive Chart	Gráfico interativo	panes
+Italic	Itálico	panes
+Justify	Justificar	panes
+Label Angle	Ângulo dos rótulos	panes
+Label Position	Posição dos rótulos	panes
+Landscape	Paisagem	panes
+Language	Idioma	panes
+Left	Esquerda	panes
+Left Margin	Margem esquerda	panes
+Left Page Margin	Margem esquerda da página	panes
+Legend	Legenda	panes
+Letter Size	Tamanho das letras	panes
+Line Color	Cor da linha	panes
+Line Color: Color	Cor da linha: Cor	panes
+Line Spacing	Espaçamento entre linhas	panes
+Line Style	Estilo da linha	panes
+Line Width	Espessura da linha	panes
+Lines	Linhas	panes
+List	Lista	panes
+Locked	Travado	panes
+Mail Merge	Mala direta	panes
+Make Page Numbers Links	Números de página como links	panes
+Mask	Máscara	panes
+Match Fields	Corresponder campos	panes
+Match…	Corresponder…	panes
+Maximum	Máximo	panes
+Merge	Mesclar	panes
+Metrics	Métricas	panes
+Middle	Meio	panes
+Minimum	Mínimo	panes
+Minor Gridlines	Linhas de grade secundárias	panes
+Minor Steps	Divisões menores	panes
+Move with Text	Mover com o texto	panes
+Name	Nome	panes
+New Section	Nova seção	panes
+No Borders	Sem bordas	panes
+No Fill	Sem Preenchimento	panes
+No style	Sem estilo	panes
+None	Nenhum	panes
+Notes	Notas	panes
+Numbering	Numeração	panes
+Object Styles	Estilos de objeto	panes
+Offset	Distância	panes
+Opacity	Opacidade	panes
+Orange	Laranja	panes
+Order	Ordem	panes
+Original Size	Tamanho original	panes
+Outdent	Recuo para fora	panes
+Outline	Contorno	panes
+Outline Table Title	Contornar título da tabela	panes
+Outside	Externo	panes
+Page	Página	panes
+Page Number Format	Formato da numeração de páginas	panes
+Paper	Papel	panes
+Paragraph Background	Fundo do parágrafo	panes
+Paragraph Background: Color	Fundo do parágrafo: Cor	panes
+Paragraph Style	Estilo de parágrafo	panes
+Paragraphs	Parágrafos	panes
+Paste Style	Colar estilo	panes
+Photo	Foto	panes
+Placeholder	Marcador de posição	panes
+Placement	Posicionamento	panes
+Points; 0 for that of the table	Pontos; 0 para o da tabela	panes
+Populate With	Preencher com	panes
+Portuguese (Brazil)	Português (Brasil)	panes
+Prefix	Prefixo	panes
+Preview	Pré-visualização	panes
+Raised Lines	Linhas elevadas	panes
+Red	Vermelho	panes
+Red Outline	Contorno vermelho	panes
+Reduce File Size	Reduzir tamanho do arquivo	panes
+Reference Lines	Linhas de referência	panes
+Reflection	Reflexo	panes
+Regular	Normal	panes
+Repeat Header Rows on Each Page	Repetir cabeçalho em cada página	panes
+Replace…	Substituir…	panes
+Reset Image	Redefinir imagem	panes
+Restore Colors	Restaurar cores	panes
+Return Moves to Next Cell	Return vai para a próxima célula	panes
+Right	Direita	panes
+Right Margin	Margem direita	panes
+Right Page Margin	Margem direita da página	panes
+Right to Left	Da direita para a esquerda	panes
+Rotate	Girar	panes
+Rounded Corners	Cantos Arredondados	panes
+Rows	Linhas	panes
+Rows and Columns	Linhas e colunas	panes
+Saturation	Saturação	panes
+Saved Fills	Preenchimentos Salvos	panes
+Scale	Escala	panes
+Section	Seção	panes
+Section Starts On	A seção começa em	panes
+Sections	Seções	panes
+Send Backward	Recuar	panes
+Send to Back	Enviar para trás	panes
+Series	Séries	panes
+Shadow	Sombra	panes
+Shadow Angle	Ângulo da sombra	panes
+Shadow Blur	Desfoque da sombra	panes
+Shadow Offset	Deslocamento da sombra	panes
+Shadow Opacity	Opacidade da sombra	panes
+Shape	Forma	panes
+Show All	Mostrar tudo	panes
+Show Minimum Value	Mostrar valor mínimo	panes
+Single	Simples	panes
+Size	Tamanho	panes
+Solid	Contínua	panes
+Sort	Ordenar	panes
+Space Between Notes	Espaço entre notas	panes
+Spacing	Espaçamento	panes
+Star Points	Pontas	panes
+Start Page Numbers At	Começar a numeração em	panes
+Start of the Line	Início da linha	panes
+Statistics	Estatísticas	panes
+Steps	Divisões	panes
+Strikethrough	Tachado	panes
+Stroke	Traço	panes
+Stroke Color	Cor do traço	panes
+Stroke Width	Espessura do traço	panes
+Style	Estilo	panes
+Style Commands	Comandos de estilo	panes
+Styles to Include	Estilos a incluir	panes
+Styles to Suggest	Estilos a sugerir	panes
+Suffix	Sufixo	panes
+Suggest Values of the Column	Sugerir valores da coluna	panes
+Tab Stops	Tabulações	panes
+Tab in the Last Cell	Tab na última célula	panes
+Table	Tabela	panes
+Table Font Size	Tamanho da fonte da tabela	panes
+Table Styles	Estilos de tabela	panes
+Table of Contents	Sumário	panes
+Tag	Etiqueta	panes
+Take Out a Color	Retirar uma cor	panes
+Text Box	Caixa de texto	panes
+Text Color	Cor do texto	panes
+Text Of	Texto de	panes
+Text Shadow	Sombra do texto	panes
+Text Shadow: Color	Sombra do texto: Cor	panes
+The size the picture was made at	O tamanho com que a imagem foi feita	panes
+Thick	Grosso	panes
+Thin Border	Borda fina	panes
+Thousands Separator	Separador de milhares	panes
+Tick Marks	Marcas de escala	panes
+Tight	Justo	panes
+Title	Título	panes
+Title Text	Texto do título	panes
+Top	Topo	panes
+Top Margin	Margem superior	panes
+Trendline	Linha de tendência	panes
+Type	Tipo	panes
+Underline	Sublinhado	panes
+Ungroup	Desagrupar	panes
+Update Now	Atualizar agora	panes
+Use Ligatures	Usar ligaduras	panes
+Value	Valor	panes
+Value Axis	Eixo de valores	panes
+Value Labels	Rótulos dos valores	panes
+Vertical Alignment	Alinhamento vertical	panes
+Vertical Text	Texto vertical	panes
+Where a click on the object goes	Aonde um clique no objeto leva	panes
+Whole Chart	Gráfico inteiro	panes
+Width	Largura	panes
+Words	Palavras	panes
+Wrap	Ajuste	panes
+Wrap Text in Cell	Quebrar texto na célula	panes
+Spreadsheet	Planilha eletrônica	plan
+Slide layout	Layout de slide	plan
+From the slide layout	Do layout de slide	plan
+Region 1	Região 1	panes
+Basic (default)	Básico (padrão)	panes

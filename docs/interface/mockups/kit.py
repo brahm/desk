@@ -175,6 +175,9 @@ def capture(win, path):
     snap.scale(SCALE, SCALE)
     Gtk.WidgetPaintable.new(win).snapshot(snap, w, h)
     for pop, x, y in _popovers(win):
+        # a popover that would leave the window slides back into it, as it does at the edge of a screen
+        x = max(0, min(x, w - pop.get_width()))
+        y = max(0, min(y, h - pop.get_height()))
         snap.save()
         snap.translate(Graphene.Point().init(x, y))
         Gtk.WidgetPaintable.new(pop).snapshot(snap, pop.get_width(), pop.get_height())

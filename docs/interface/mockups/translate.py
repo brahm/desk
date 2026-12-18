@@ -27,7 +27,7 @@ import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-MODULES = ('writer', 'tables', 'slides', 'parts', 'shell', 'canvas', 'extras', 'proposals')
+MODULES = ('writer', 'tables', 'slides', 'parts', 'shell', 'canvas', 'extras', 'proposals', 'plan', 'panes')
 
 # A number written the English way: 2,400, 3,474.83, +11.7%, 125%.
 _NUMBER = re.compile(r'^[+-]?(\d{1,3}(,\d{3})+|\d+)(\.\d+)?%?$')

@@ -379,7 +379,7 @@ def row_popover(group_cid, title, build):
         stack = [widget]
         while stack:
             w = stack.pop()
-            if isinstance(w, Adw.PreferencesRow) and w.get_title() == title:
+            if isinstance(w, Adw.PreferencesRow) and w.get_title().casefold() == title.casefold():
                 pop = build()
                 pop.set_parent(w)
                 pop.set_position(Gtk.PositionType.LEFT)
