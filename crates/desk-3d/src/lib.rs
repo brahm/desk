@@ -72,9 +72,9 @@ pub mod limits {
     pub const DEPTH: usize = 200;
     /// The most keys of the animation of a scene, in all its tracks.
     pub const ANIMATION_KEYS: usize = 1_000_000;
-    /// The most bytes of the values of attributes that the prims of a
-    /// scene copy, with those references bring: a reference may bring the
-    /// same large value to many prims.
+    /// The most bytes of the values of attributes and the targets of
+    /// relationships that the prims of a scene copy, with those references
+    /// bring: a reference may bring the same large value to many prims.
     pub const VALUE_BYTES: usize = 512 * 1024 * 1024;
 }
 

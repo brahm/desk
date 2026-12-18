@@ -163,14 +163,10 @@ fn w116_compressed_arrays_quaternions_and_samples_in_time() {
     assert!(sphere.positions.iter().any(|p| close(*p, [0.0, -1.0, 0.0])));
 }
 
-/// S-002: a reference that brings a large value, nested so that each
-/// level brings the one below many times, is refused before it fills the
-/// memory: 80 KB of text made gigabytes.
-#[test]
-fn s002_references_that_copy_a_large_value_many_times_are_refused() {
-    let mut text = String::from("#usda 1.0\ndef \"A\" {\n    string[] t = [");
-    text.push_str(&vec!["\"x\""; 20_000].join(","));
-    text.push_str("]\n}\n");
+/// A layer whose prim `A` holds `large`, nested so that each of four
+/// levels brings the one below sixteen times.
+fn nested(large: &str) -> String {
+    let mut text = format!("#usda 1.0\ndef \"A\" {{\n    {large}\n}}\n");
     let mut previous = "A".to_owned();
     for level in 1..=4 {
         let name = format!("L{level}");
@@ -183,8 +179,22 @@ fn s002_references_that_copy_a_large_value_many_times_are_refused() {
         text.push_str("}\n");
         previous = name;
     }
-    assert_eq!(
-        desk_3d::read_layer(text.as_bytes()).err(),
-        Some(Error::TooLarge)
-    );
+    text
+}
+
+/// S-002: a reference that brings a large value, nested so that each
+/// level brings the one below many times, is refused before it fills the
+/// memory: 80 KB of text made gigabytes. A relationship with many
+/// targets is a large value too.
+#[test]
+fn s002_references_that_copy_a_large_value_many_times_are_refused() {
+    let strings = format!("string[] t = [{}]", vec!["\"x\""; 20_000].join(","));
+    let targets: Vec<String> = (0..20_000).map(|i| format!("</x{i}>")).collect();
+    let relationship = format!("rel r = [{}]", targets.join(","));
+    for large in [strings, relationship] {
+        assert_eq!(
+            desk_3d::read_layer(nested(&large).as_bytes()).err(),
+            Some(Error::TooLarge)
+        );
+    }
 }

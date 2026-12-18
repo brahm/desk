@@ -9049,8 +9049,10 @@ only the streams the manifest lists as encrypted, and the hint.
 *Why:* whoever can change the file but does not know the password could
 put text beside the encrypted streams, and Desk opened it as the
 owner's. Refusing the whole file would also have worked; dropping keeps
-the owner's text readable. *Consequences:* the fixtures of LibreOffice
-still open.
+what the owner encrypted. *Consequences:* a file whose own text was
+replaced in the clear no longer opens, since its text is gone. The
+fixtures of LibreOffice still open, and streams that other suites keep
+in the clear, as signatures, are dropped too.
 
 **D-073: text pasted as HTML is at least 1 pt (assumed).** *Decision:*
 a size under 1 pt in pasted HTML is read as 1 pt. *Why:* such text

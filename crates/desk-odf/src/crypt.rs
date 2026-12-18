@@ -449,7 +449,8 @@ pub fn decrypt_package(bytes: &[u8], password: &str) -> Result<Vec<u8>, OdfError
 }
 
 /// The manifest of a package in the clear: the same entries, without
-/// their encryption.
+/// their encryption, and without the streams that were in the clear,
+/// which [`decrypt_package`] leaves out.
 fn clear_manifest(root: &Element) -> String {
     let mut w = crate::xml::Writer::new();
     w.start("manifest:manifest")
@@ -459,6 +460,11 @@ fn clear_manifest(root: &Element) -> String {
         let Some(path) = entry.attr(MANIFEST, "full-path") else {
             continue;
         };
+        let folder = path == "/" || path.ends_with('/');
+        let encrypted = entry.child(MANIFEST, "encryption-data").is_some();
+        if !folder && !encrypted && path != PASSWORD_HINT {
+            continue;
+        }
         w.start("manifest:file-entry")
             .attr("manifest:full-path", path)
             .attr_opt("manifest:version", entry.attr(MANIFEST, "version"))

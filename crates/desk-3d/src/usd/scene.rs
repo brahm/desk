@@ -110,7 +110,7 @@ struct Composer<'a> {
     files: &'a mut dyn Files,
     layers: HashMap<String, Option<Rc<Layer>>>,
     prims: usize,
-    /// The bytes of the values of attributes copied so far.
+    /// The bytes of the values and targets copied so far.
     value_bytes: usize,
 }
 
@@ -166,6 +166,11 @@ impl Composer<'_> {
             out.attributes.insert(name.clone(), attribute);
         }
         for (name, targets) in &prim.relationships {
+            let bytes: usize = targets.iter().map(|t| t.len() + 24).sum();
+            self.value_bytes = self.value_bytes.saturating_add(name.len() + bytes);
+            if self.value_bytes > limits::VALUE_BYTES {
+                return Err(Error::TooLarge);
+            }
             let targets = targets.iter().map(|t| absolute(path, t)).collect();
             out.relationships.insert(name.clone(), targets);
         }
@@ -216,6 +221,7 @@ fn weight(attribute: &Attribute) -> usize {
         Value::Text(s) | Value::Asset(s) => s.len(),
         Value::Tuple(v) => v.len() * 8,
         Value::Texts(v) => v.iter().map(|s| s.len() + 24).sum(),
+        Value::Matrix(_) => 128,
         Value::Matrices(v) => v.len() * 128,
         _ => 16,
     };
