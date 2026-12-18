@@ -4350,6 +4350,246 @@ paragraph, and objects on a second page.
 
 ### 2026-12-17
 
+#### Replanned Desk around the components the three apps share, with six component phases before the phases of each app (#453)
+
+_Requested by **Brahm** · [project thread](https://claude.ai/code/project/chan_017KF6G5hmnTDJdAwepgTSGL?thread=cmsg_017KF6G5hmnTDJdAwepgTSGLHWJxxicSsAEnacbv6ysisE)_
+
+##### What this changes
+
+The plan of Desk is redone around what Desk Writer, Desk Tables and Desk
+Slides share. Each shared function is built once, in a component that
+comes before the phases that use it (D-058). Nothing was built: this
+change is the plan and its records.
+
+- `corpus/shared-functions.tsv` crosses the 6,431 rows of the three
+  surveys by function. There are 69 functions. Fifty-nine are in the
+  three apps: 36 the same in all, and 23 with options of an app, which
+  the table describes. Ten belong to one app.
+- `docs/shared-components.md` is the architecture of the reuse. It has
+  eight components: Shell, Documents, Commands, Canvas, Text, Table,
+  Chart and Files. An app is a profile of data and functions, and what
+  only it has plugs in as an extension. The canvas and the editors work
+  on a surface, which is a page, a sheet or a slide.
+- `corpus/code-validation.tsv` marks the 336 items that have code. 18
+  are right and reusable as they are. 181 need an adjustment, 58 a
+  review, and 79 have to be refactored. Each row gives the reason and
+  the row of the backlog that carries the work.
+- The roadmap gains six component phases, C1 to C6, between SA and W7.
+  T4 is dissolved: every row it had is shared.
+- `corpus/inventory/shared.py` writes the counts and the validation, and
+  its `--check` runs in `scripts/project-checks.sh`. It fails when a row
+  in scope of the inventory is named by no function.
+
+What the code showed, at commit `b4aaeba`: the apps share crates and not
+the window. Desk Tables has a window of its own, 3,896 lines, and keeps
+whole copies of the workbook for undo, outside the model. Desk Slides
+runs the window of Desk Writer, and ten places ask which app is running.
+The model has the container of pages alone, and the text editor is made
+from the paged view.
+
+The estimate is 165 working days left, 206 in all, which puts parity at
+the end of May 2027. The plan of 16 December had 135 days left. Its 20
+days for each of Desk Tables and Desk Slides came from before their
+surveys, which counted 2,493 rows to build. The dashboard showed
+February 2027 because `forecast.tsv` still said 86 days while the phases
+added up to 176. The file now follows the roadmap, and
+`ci/check-forecast.py` fails when the two differ (L-003).
+
+The CI refused the first push of this pull request for the prose of its
+commit messages, which the local checks did not read.
+`scripts/project-checks.sh` now reads them the way `checks.yml` does
+(L-004).
+
+##### Inventory rows and decisions
+
+No row enters or leaves the scope. 216 rows of the inventory change
+phase:
+
+- S1 to C1 (13): S017, S020, S023 to S026, S028 to S031, S033 and S034, S201.
+- S1 to C2 (2): S045 and S046.
+- S1 to S5 (1): S032.
+- S2 to C2 (22): S086, S095 to S098, S101 to S115, S118, S121.
+- S2 to C3 (32): S063 and S064, S066 to S070, S072 to S076, S080 to S085, S087 to S094, S158 to S163.
+- S4 to C3 (1): S202.
+- S5 to C1 (2): S188, S193.
+- S5 to C4 (7): S122 to S128.
+- S5 to C5 (6): S129 to S134.
+- T1 to C4 (20): T007, T051, T053 to T058, T061 to T063, T065 to T073.
+- T1 to T2 (3): T052, T059 and T060.
+- T2 to C3 (3): T012, T092 and T093.
+- T2 to C4 (27): T010, T074 to T076, T078 to T090, T103 to T109, T114 and T115, W133.
+- T3 to C1 (1): T001.
+- T3 to C3 (4): T173 to T175, T177.
+- T3 to C4 (1): T095.
+- T4 to C2 (19): T011, T153, T155 to T158, T160 to T172.
+- T4 to C3 (18): T132 to T137, T139 to T149, T154.
+- T4 to C5 (15): T116 to T119, T121 to T131.
+- T4 to X1 (1): T120.
+- T5 to C1 (17): T013, T020 to T031, T037, T188, T193, T200.
+- W7 to C1 (1): W180.
+
+125 rows of the matrices change phase, each to the phase most of its
+inventory rows have:
+
+- S1 to C1 (7): KXVI-01 to KXVI-07.
+- S1 to C2 (1): KXVI-11.
+- S2 to C2 (19): KXVI-16, KXVI-30, KXVI-32 to KXVI-47, KXVI-49.
+- S2 to C3 (16): KXVI-12 to KXVI-14, KXVI-17 to KXVI-29.
+- S4 to C3 (1): KXVI-31.
+- S5 to C4 (2): KXVI-50 and KXVI-51.
+- S5 to C5 (7): KXVI-52 to KXVI-58.
+- T1 to C4 (6): NXVI-13, NXVI-15 to NXVI-17, NXVI-20 and NXVI-21.
+- T1 to T2 (1): NXVI-12.
+- T2 to C4 (9): NXVI-18 and NXVI-19, NXVI-22 to NXVI-24, NXVI-26 and NXVI-27, NXVI-44 and NXVI-45.
+- T3 to C3 (2): NXVI-28 and NXVI-29.
+- T4 to C2 (14): NXVI-14, NXVI-67 to NXVI-79.
+- T4 to C3 (10): NXVI-04, NXVI-58 to NXVI-66.
+- T4 to C5 (12): NXVI-46 to NXVI-57.
+- T5 to C1 (5): NXVI-01 to NXVI-03, NXVI-05, NXVI-80.
+- W7 to C1 (2): PXV-58, PXV-62.
+- W7 to C2 (1): PXV-47.
+- W7 to C3 (6): PXV-41 to PXV-43, PXV-45 and PXV-46, PXV-60.
+- W7 to C4 (1): PXV-49.
+- W7 to C5 (3): PXV-50 to PXV-52.
+
+The `phase` column of the surveys of Numbers and Keynote was made again
+from the inventory: 1,352 and 698 rows. Five comments of `desk-ui` that
+named phase S2 for the comments of Desk Slides now name C3.
+
+D-058 is the instruction of the maker of 17 December: a shared function
+is built once, and what an app changes is configuration or an extension.
+
+##### Decisions assumed
+
+- D-059: the eight components, the profile of an app, the three
+  containers and the surface. Desk Tables leaves its own window and its
+  undo by copies.
+- D-060: the phases C1 to C6, T4 dissolved, SA first, and the estimate.
+  It amends D-049 and D-050: the gaps of Desk Writer are still closed
+  before Desk Tables starts, in C1 to C5 and W7. B-032, B-054 and B-056,
+  which D-050 kept in T1 with the table engine, follow that engine to C4.
+- D-061: the tools of the MCP server come from the command register of
+  Desk. The servers of iWork 16.0 are not read, and B-148 and B-164
+  close.
+- D-062: a row the screen control cannot read is settled by the
+  accessibility tree, then the guide, then iWork '09. If none tells,
+  Desk follows GNOME or does not build it. It covers the items shown
+  with Option held, the pointer over a handle, two displays and the
+  remote.
+- D-063: the names of the about 1,000 pictograms of Pages are not
+  compared one by one.
+
+##### How it was tested
+
+- `KIT_ONLY=1 scripts/check-all.sh` passes, with the two new steps.
+- `corpus/inventory/test_shared.py` has 16 tests of the state of a row,
+  of the rules and of the marks.
+- `ci/check-forecast.py` was run against the old 86 days and failed.
+- The check of the commit messages failed on the branch as it was, and
+  passes with the commits that followed.
+- A script compared every data file with `main`: the surveys, the
+  matrices and the inventory changed in their phase column alone.
+- The local code review covered the 29 files and found six points: five
+  fixed and one dismissed. The security review found that the change
+  touches one boundary, the CI, where two scripts of the repository now
+  run with read permission and no secret; it has no finding. Its second
+  pass was made by the same agent, so it was not independent.
+- Not run here: the Rust tests, since this machine lacks the GTK
+  libraries. The test of the matrices was mirrored in Python, and the CI
+  runs the real one.
+
+##### Risk of merging
+
+A revert undoes it: it changes records, two checks and five comments.
+If the plan is wrong, the next phase starts from the wrong list, and the
+maker can still replace D-059 to D-063 before C1 starts.
+
+##### Left undone
+
+44 rows of the backlog move to the component phases:
+
+- S1 to C1 (3): B-152, B-156, B-157.
+- S1 to C3 (1): B-002.
+- S2 to C2 (1): B-158.
+- S4 to C1 (1): B-153.
+- S5 to C4 (1): B-161.
+- T1 to C1 (2): B-142, B-150.
+- T1 to C4 (4): B-032, B-054, B-056, B-141.
+- T2 to C4 (6): B-015, B-031, B-035, B-042, B-137, B-143.
+- T3 to C3 (1): B-144.
+- T4 to C2 (2): B-036, B-145.
+- T4 to C3 (1): B-139.
+- T4 to C5 (1): B-017.
+- T5 to C1 (1): B-037.
+- W7 to C1 (7): B-120, B-121, B-128, B-132, B-134, B-135, B-151.
+- W7 to C2 (5): B-107, B-112, B-114, B-115, B-124.
+- W7 to C3 (5): B-116, B-117, B-119, B-125, B-126.
+- W7 to C4 (1): B-122.
+- W7 to C5 (1): B-123.
+
+Eight rows are new: B-165 (one window from the profiles, C1), B-166 (the
+containers and the surface, C1), B-167 (the edits of Desk Tables as
+operations, C1), B-168 (the command register, C1), B-169 (text and
+comments on any surface, C3), B-170 (objects on sheets and slides, C2),
+B-171 (the shared conversions of the filters, C6) and B-172 (37 items of
+Desk Writer that no row of the survey cites, W7).
+
+`docs/verification.md` says where and how each unread row of the surveys
+is read, and in which phase. `corpus/README.md` still lacks the new
+files and the counts of today; B-150 carries that, now in C1.
+
+The estimate of each phase is the agent's, from the rows the surveys
+counted. Nothing measured it.
+
+##### Records updated
+
+- [x] Inventory rows and `docs/dashboard/phases.tsv`
+- [x] `docs/backlog/deferred.tsv` (and `scripts/check-backlog.py` passes)
+- [x] The title, one change in plain words: it becomes the line of `HISTORY.md`
+- [x] This description: it becomes the entry of the project log (`scripts/records.py`)
+- [x] `docs/decisions.md`, if a decision was taken or assumed
+- [x] `docs/lessons.md`, if the maker had to correct something
+
+#### Brought the records up to date with pull request 450 (#452)
+
+_Requested by **Brahm** · [project thread](https://claude.ai/code/project/chan_017KF6G5hmnTDJdAwepgTSGL?thread=cmsg_017KF6G5hmnTDJdAwepgTSGL95uPiqB2cMdq6z4uHa7KKa)_
+
+##### What this changes
+
+`HISTORY.md` and the timeline of the project log gain the entries of
+pull requests 450 and 451. `scripts/records.py` wrote both from the
+commits of main. The nightly tag moved to 17 December, so the heading
+of the nightly in `HISTORY.md` moved with it.
+
+The part of the project log that tells the decisions gains the survey
+of Keynote 16.0 against Desk Slides: what was read and how, the
+numbers, D-057 with its reason and what followed, the design of the
+MCP, and what was left with its backlog rows.
+
+`docs/dashboard/reviews.tsv` gains the automatic review of pull request
+450, which ended with no open finding.
+
+##### Inventory rows and decisions
+
+None. The rows of the survey, of the matrix and of the backlog, and
+D-057, came with pull request 450.
+
+##### Decisions assumed
+
+None.
+
+##### How it was tested
+
+- `KIT_ONLY=1 scripts/check-all.sh` passes. No code changed, so the
+  checks of the Rust code were not run here.
+- `python3 scripts/records.py --check` says the records are up to date.
+- `python3 scripts/review.py classify` says no local review is needed:
+  no line of code changed and nothing sensitive.
+
+##### Left undone
+
+Nothing.
+
 #### Surveyed Keynote 16.0 against Desk Slides and recorded what is missing or different (#450)
 
 _Requested by **Brahm** · [project thread](https://claude.ai/code/project/chan_017KF6G5hmnTDJdAwepgTSGL?thread=cmsg_017KF6G5hmnTDJdAwepgTSGL95uPiqB2cMdq6z4uHa7KKa)_
