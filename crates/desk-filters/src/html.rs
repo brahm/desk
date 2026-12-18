@@ -815,10 +815,10 @@ fn decode(text: &str) -> String {
 
 #[cfg(test)]
 mod tests {
-    /// S-010: text made of `<`, of `&`, or of blank lines in `pre` is read
+    /// S-006: text made of `<`, of `&`, or of blank lines in `pre` is read
     /// in time that grows with it, not with its square.
     #[test]
-    fn s010_html_is_read_in_linear_time() {
+    fn s006_html_is_read_in_linear_time() {
         let n = 262_144;
         for html in [
             "<".repeat(n),
@@ -831,9 +831,9 @@ mod tests {
         }
     }
 
-    /// S-011: a size too small to read is taken as 1 pt.
+    /// S-013: a size too small to read is taken as 1 pt.
     #[test]
-    fn s011_a_font_size_under_one_point_is_one_point() {
+    fn s013_a_font_size_under_one_point_is_one_point() {
         let fragment =
             super::read_html("<span style=\"font-size:0.0001pt\">a</span>").unwrap();
         let size = fragment.paragraphs[0].runs[0].2.font_size;

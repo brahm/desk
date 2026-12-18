@@ -38,7 +38,7 @@ fn read(bytes: Vec<u8>) -> Result<desk_ooxml::WordDocument, String> {
 }
 
 #[test]
-fn s002_a_header_that_names_itself_is_read_once() {
+fn s012_a_header_that_names_itself_is_read_once() {
     let bytes = package(&[
         ("_rels/.rels", rels("r1", "officeDocument", "word/document.xml")),
         ("word/document.xml", format!(r#"<w:document {W}><w:body><w:p/><w:sectPr><w:headerReference w:type="default" r:id="h"/></w:sectPr></w:body></w:document>"#)),
@@ -51,7 +51,7 @@ fn s002_a_header_that_names_itself_is_read_once() {
 }
 
 #[test]
-fn s002_two_footers_that_name_each_other_are_read_once_each() {
+fn s012_two_footers_that_name_each_other_are_read_once_each() {
     let footer = |n: &str| format!(r#"<w:ftr {W}><w:p><w:pPr><w:sectPr><w:footerReference w:type="default" r:id="f"/></w:sectPr></w:pPr><w:r><w:t>{n}</w:t></w:r></w:p></w:ftr>"#);
     let bytes = package(&[
         ("_rels/.rels", rels("r1", "officeDocument", "word/document.xml")),
@@ -67,7 +67,7 @@ fn s002_two_footers_that_name_each_other_are_read_once_each() {
 }
 
 #[test]
-fn s005_a_style_id_repeated_thousands_of_times_is_kept_once() {
+fn s004_a_style_id_repeated_thousands_of_times_is_kept_once() {
     let mut styles = format!(r#"<w:styles {W}>"#);
     for _ in 0..20_000 {
         styles.push_str(r#"<w:style w:type="paragraph" w:styleId="a"/>"#);

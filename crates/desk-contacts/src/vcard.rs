@@ -397,10 +397,10 @@ mod tests {
 
     const ANA: &str = "BEGIN:VCARD\r\nVERSION:3.0\r\nN:Souza;Ana;Maria;Dra.;\r\nFN:Dra. Ana Maria Souza\r\nORG:Desk Ltda.;Engenharia\r\nTITLE:Diretora\r\nTEL;TYPE=WORK,VOICE:+55 11 3000-0000\r\nTEL;TYPE=CELL:+55 11 90000-0000\r\nTEL;TYPE=WORK,FAX:+55 11 3000-0001\r\nEMAIL;TYPE=HOME:ana@example.org\r\nitem1.EMAIL;TYPE=WORK;TYPE=pref:ana@desk.example\r\nADR;TYPE=WORK:;Sala 4;Av. Paulista\\, 1000;São Paulo;SP;01310-100;Brasil\r\nNOTE:Prefere ser chamada\r\n  de Ana.\r\nBDAY:1980-04-02\r\nEND:VCARD\r\n";
 
-    /// S-009: a line of quoted printable text folded many times is read
+    /// S-003: a line of quoted printable text folded many times is read
     /// in time that grows with the file, not with its square.
     #[test]
-    fn s009_folded_quoted_printable_is_read_once() {
+    fn s003_folded_quoted_printable_is_read_once() {
         let mut text = String::from("NOTE;ENCODING=QUOTED-PRINTABLE:");
         text.push_str(&"a=\n".repeat(320_000));
         let started = std::time::Instant::now();

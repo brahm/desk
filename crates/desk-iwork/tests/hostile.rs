@@ -6,11 +6,11 @@
 
 use desk_iwork::pages::{DrawableKind, parse_pages};
 
-/// S-013: one model of a table that a thousand objects name is not read
+/// S-008: one model of a table that a thousand objects name is not read
 /// as a thousand full tables: the cells of all the tables of a document
 /// are counted together.
 #[test]
-fn s013_one_table_model_named_many_times_is_bounded() {
+fn s008_one_table_model_named_many_times_is_bounded() {
     let side = 316;
     let columns = "<sf:grid-column/>".repeat(side);
     let rows = "<sf:grid-row/>".repeat(side);

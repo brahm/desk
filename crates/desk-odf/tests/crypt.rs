@@ -166,11 +166,11 @@ fn stream(package: &[u8], name: &str) -> Vec<u8> {
     data
 }
 
-/// S-007: whoever can change a package with a password, but does not
+/// S-009: whoever can change a package with a password, but does not
 /// know it, must not be able to put text in the clear beside the
 /// encrypted streams and have it opened as the owner's.
 #[test]
-fn s007_a_stream_in_the_clear_does_not_open_as_the_owners() {
+fn s009_a_stream_in_the_clear_does_not_open_as_the_owners() {
     let victim = encrypt_package(&one_line("Owner text"), "s3cret", None).unwrap();
     let manifest = String::from_utf8(stream(&victim, "META-INF/manifest.xml")).unwrap();
     // The entry of content.xml without its encryption.

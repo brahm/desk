@@ -6413,11 +6413,11 @@ fn doc_17_a_locked_document_stays_locked_in_its_file() {
     assert!(!desk_filters::read_odt(&bytes).unwrap().is_locked());
 }
 
-/// S-014: a picture that many frames of a file show is read once and
+/// S-005: a picture that many frames of a file show is read once and
 /// shared by them: a file of 66 KB made each of 2,000 frames copy a
 /// picture of 64 MB.
 #[test]
-fn s014_frames_that_show_one_picture_share_it() {
+fn s005_frames_that_show_one_picture_share_it() {
     use std::io::Write;
     let frame = r#"<draw:frame text:anchor-type="paragraph" svg:x="1cm" svg:y="1cm" svg:width="1cm" svg:height="1cm"><draw:image xlink:href="Pictures/a.png"/></draw:frame>"#;
     let content = format!(
