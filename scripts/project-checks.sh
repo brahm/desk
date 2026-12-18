@@ -67,6 +67,11 @@ step 'Shared functions'
 python3 corpus/inventory/test_shared.py
 python3 corpus/inventory/shared.py --check
 
+# Every approved mockup of docs/mockups has its row of screens.tsv, and
+# every change a row names is in changes.tsv (D-064).
+step 'Approved mockups'
+python3 docs/interface/mockups/store.py --check
+
 # The forecast of the dashboard counts the days of the roadmap (L-003).
 step 'Forecast follows the roadmap'
 python3 ci/check-forecast.py

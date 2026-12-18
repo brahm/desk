@@ -1,0 +1,171 @@
+# SPDX-FileCopyrightText: 2026 Desk contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+picture	app	screen	size	pane	changes
+writer/01-window.webp	writer	The window	1280x720	-	one-window add-page sidebar-no-add inspector-rows
+writer/10-format-text-style.webp	writer	Format, text, style	1280x720	panes/writer-format-text-style.webp	inspector-rows style-menu text-additions text-more whole-pane
+writer/11-format-text-layout.webp	writer	Format, text, layout	1280x720	panes/writer-format-text-layout.webp	inspector-rows whole-pane text-additions
+writer/12-format-text-more.webp	writer	Format, text, more	1280x720	panes/writer-format-text-more.webp	inspector-rows whole-pane text-more
+writer/13-format-shape-style.webp	writer	Format, shape, style	1280x720	panes/writer-format-shape-style.webp	object-styles inspector-rows whole-pane
+writer/14-format-shape-text.webp	writer	Format, shape, text	1280x720	panes/writer-format-shape-text.webp	inspector-rows whole-pane text-additions
+writer/15-format-shape-arrange.webp	writer	Format, shape, arrange	1280x720	panes/writer-format-shape-arrange.webp	object-arrange whole-pane
+writer/16-format-image-style.webp	writer	Format, image, style	1280x720	panes/writer-format-image-style.webp	object-styles inspector-rows whole-pane
+writer/17-format-image-image.webp	writer	Format, image, image	1280x720	panes/writer-format-image-image.webp	image whole-pane
+writer/18-format-image-arrange.webp	writer	Format, image, arrange	1280x720	panes/writer-format-image-arrange.webp	object-arrange inspector-rows whole-pane
+writer/19-format-table-table.webp	writer	Format, table, table	1280x720	panes/writer-format-table-table.webp	table-pane whole-pane
+writer/20-format-table-cell.webp	writer	Format, table, cell	1280x720	panes/writer-format-table-cell.webp	table-cell whole-pane
+writer/21-format-table-text.webp	writer	Format, table, text	1280x720	panes/writer-format-table-text.webp	inspector-rows whole-pane text-additions
+writer/22-format-table-arrange.webp	writer	Format, table, arrange	1280x720	panes/writer-format-table-arrange.webp	object-arrange inspector-rows whole-pane
+writer/23-format-chart-chart.webp	writer	Format, chart, chart	1280x720	panes/writer-format-chart-chart.webp	chart whole-pane
+writer/24-format-chart-axis.webp	writer	Format, chart, axis	1280x720	panes/writer-format-chart-axis.webp	chart inspector-rows whole-pane
+writer/25-format-chart-series.webp	writer	Format, chart, series	1280x720	panes/writer-format-chart-series.webp	chart inspector-rows whole-pane
+writer/26-format-chart-arrange.webp	writer	Format, chart, arrange	1280x720	panes/writer-format-chart-arrange.webp	object-arrange inspector-rows whole-pane
+writer/40-document-doc.webp	writer	Document, doc	1280x720	panes/writer-document-doc.webp	writer-document whole-pane
+writer/41-document-section.webp	writer	Document, section	1280x720	panes/writer-document-section.webp	writer-document whole-pane
+writer/42-document-bookmarks.webp	writer	Document, bookmarks	1280x720	panes/writer-document-bookmarks.webp	writer-document inspector-rows whole-pane
+writer/43-document-info.webp	writer	Document, info	1280x720	panes/writer-document-info.webp	writer-document inspector-rows whole-pane
+writer/50-sidebar-pages.webp	writer	Sidebar, Pages	1280x720	-	sidebar-no-add thumbnail-menu
+writer/51-sidebar-contents.webp	writer	Sidebar, Table of contents	1280x720	-	contents
+writer/52-sidebar-styles.webp	writer	Sidebar, Styles	1280x720	-	sidebar-styles
+writer/53-sidebar-comments.webp	writer	Sidebar, Comments	1280x720	-	comments
+writer/54-sidebar-search.webp	writer	Sidebar, Search results	1280x720	-	find-sidebar
+writer/56-sidebar-switcher.webp	writer	Sidebar content	1280x720	-	sidebar-no-add
+writer/60-menu-main.webp	writer	Main menu	1280x720	-	main-menu
+writer/61-menu-insert.webp	writer	Insert	1280x720	-	insert-menu
+writer/62-popover-table.webp	writer	Table	1280x720	-	object-popovers
+writer/63-popover-chart.webp	writer	Chart	1280x720	-	object-popovers
+writer/64-popover-shape.webp	writer	Shape	1280x720	-	object-popovers
+writer/65-popover-media.webp	writer	Media	1280x720	-	object-popovers
+writer/66-menu-context.webp	writer	Context menu	1280x720	-	context-menu
+writer/67-popover-styles.webp	writer	Paragraph styles	1280x720	-	style-menu
+writer/68-popover-fonts.webp	writer	Fonts	1280x720	-	inspector-rows
+writer/69-popover-colors.webp	writer	Colors	1280x720	-	inspector-rows
+writer/70-find.webp	writer	Find	1280x720	-	find
+writer/71-find-replace.webp	writer	Find and Replace	1280x720	-	find
+writer/72-notices.webp	writer	Notices	1024x600	-	notices
+writer/73-open-documents.webp	writer	Open documents	1280x720	-	open-documents
+writer/80-chooser.webp	writer	Template chooser	1280x720	-	chooser chooser-recents
+writer/81-settings-general.webp	writer	Settings, General	1280x720	-	settings settings-profile
+writer/82-settings-rulers.webp	writer	Settings, Rulers	1280x720	-	settings
+writer/83-settings-auto.webp	writer	Settings, Auto-Correction	1280x720	-	settings
+writer/85-shortcuts.webp	writer	Keyboard Shortcuts	1280x720	-	shortcuts
+writer/86-commands.webp	writer	Search Commands	1280x720	-	commands
+writer/87-export.webp	writer	Export	1280x720	-	export
+writer/88-close.webp	writer	Closing a new document	1280x720	-	close
+writer/90-narrow-640.webp	writer	640 px	640x720	-	narrow
+writer/91-narrow-640-sidebar.webp	writer	640 px, sidebar	640x720	-	narrow
+writer/92-narrow-500.webp	writer	500 px	500x720	-	narrow
+writer/93-narrow-500-inspector.webp	writer	500 px, Inspector	500x720	-	narrow
+writer/94-narrow-360.webp	writer	360 px	360x640	-	narrow-360
+tables/01-window.webp	tables	The window	1280x720	-	one-window tables-formula object-buttons tables-category tables-formula-bar tables-levels sidebar-no-add tables-sidebar tables-sheet-bar tables-cursor
+tables/10-format-table-table.webp	tables	Format, table, table	1280x720	panes/tables-format-table-table.webp	table-pane tables-objects inspector-rows whole-pane
+tables/11-format-table-cell.webp	tables	Format, table, cell	1280x720	panes/tables-format-table-cell.webp	table-cell whole-pane
+tables/12-format-table-text.webp	tables	Format, table, text	1280x720	panes/tables-format-table-text.webp	inspector-rows text-tables text-more whole-pane
+tables/13-format-table-arrange.webp	tables	Format, table, arrange	1280x720	panes/tables-format-table-arrange.webp	object-arrange inspector-rows whole-pane
+tables/14-format-chart-chart.webp	tables	Format, chart, chart	1280x720	panes/tables-format-chart-chart.webp	chart tables-objects whole-pane
+tables/15-format-chart-axis.webp	tables	Format, chart, axis	1280x720	panes/tables-format-chart-axis.webp	chart inspector-rows whole-pane
+tables/16-format-chart-series.webp	tables	Format, chart, series	1280x720	panes/tables-format-chart-series.webp	chart inspector-rows whole-pane
+tables/17-format-chart-arrange.webp	tables	Format, chart, arrange	1280x720	panes/tables-format-chart-arrange.webp	object-arrange inspector-rows whole-pane
+tables/18-format-shape-style.webp	tables	Format, shape, style	1280x720	panes/tables-format-shape-style.webp	tables-objects object-styles whole-pane
+tables/19-format-shape-text.webp	tables	Format, shape, text	1280x720	panes/tables-format-shape-text.webp	inspector-rows whole-pane text-additions
+tables/20-format-shape-arrange.webp	tables	Format, shape, arrange	1280x720	panes/tables-format-shape-arrange.webp	object-arrange tables-objects whole-pane
+tables/21-format-image-style.webp	tables	Format, image, style	1280x720	panes/tables-format-image-style.webp	object-styles inspector-rows whole-pane
+tables/22-format-image-image.webp	tables	Format, image, image	1280x720	panes/tables-format-image-image.webp	image tables-objects whole-pane
+tables/23-format-image-arrange.webp	tables	Format, image, arrange	1280x720	panes/tables-format-image-arrange.webp	object-arrange inspector-rows whole-pane
+tables/24-format-text-style.webp	tables	Format, text, style	1280x720	panes/tables-format-text-style.webp	inspector-rows whole-pane text-additions
+tables/25-format-text-layout.webp	tables	Format, text, layout	1280x720	panes/tables-format-text-layout.webp	inspector-rows whole-pane text-additions
+tables/40-organize-categories.webp	tables	Organize, categories	1280x720	panes/tables-organize-categories.webp	tables-levels tables-data
+tables/41-organize-sort.webp	tables	Organize, sort	1280x720	panes/tables-organize-sort.webp	tables-data
+tables/42-organize-filter.webp	tables	Organize, filter	1280x720	panes/tables-organize-filter.webp	tables-data
+tables/43-sheet.webp	tables	Sheet	1280x720	panes/tables-sheet.webp	tables-levels tables-sheet
+tables/50-sidebar-objects.webp	tables	Sidebar, Tables and charts	1280x720	-	sidebar-no-add tables-sidebar
+tables/51-sidebar-table-styles.webp	tables	Sidebar, Table styles	1280x720	-	tables-sidebar
+tables/52-sidebar-comments.webp	tables	Sidebar, Comments	1280x720	-	comments
+tables/53-sidebar-search.webp	tables	Sidebar, Search results	1280x720	-	find-sidebar
+tables/54-sidebar-formulas.webp	tables	Sidebar, Formula list	1280x720	-	tables-sidebar
+tables/56-sidebar-switcher.webp	tables	Sidebar content	1280x720	-	sidebar-no-add
+tables/60-menu-main.webp	tables	Main menu	1280x720	-	main-menu
+tables/61-menu-insert.webp	tables	Insert	1280x720	-	insert-menu
+tables/62-popover-table.webp	tables	Table	1280x720	-	object-popovers
+tables/63-popover-chart.webp	tables	Chart	1280x720	-	object-popovers
+tables/64-popover-shape.webp	tables	Shape	1280x720	-	object-popovers object-buttons
+tables/65-popover-media.webp	tables	Media	1280x720	-	object-popovers
+tables/66-menu-context.webp	tables	Context menu	1280x720	-	context-menu
+tables/67-menu-formula.webp	tables	Formula	1280x720	-	tables-formula tables-category
+tables/68-menu-category.webp	tables	Add category	1280x720	-	tables-category
+tables/70-find.webp	tables	Find	1280x720	-	find
+tables/71-find-replace.webp	tables	Find and Replace	1280x720	-	find
+tables/72-notices.webp	tables	Notices	1024x600	-	notices
+tables/73-open-documents.webp	tables	Open documents	1280x720	-	open-documents
+tables/80-chooser.webp	tables	Template chooser	1280x720	-	chooser tables-chooser
+tables/81-settings-general.webp	tables	Settings, General	1280x720	-	settings settings-profile
+tables/82-settings-rulers.webp	tables	Settings, Rulers	1280x720	-	settings
+tables/83-settings-auto.webp	tables	Settings, Auto-Correction	1280x720	-	settings
+tables/85-shortcuts.webp	tables	Keyboard Shortcuts	1280x720	-	shortcuts
+tables/86-commands.webp	tables	Search Commands	1280x720	-	commands
+tables/87-export.webp	tables	Export	1280x720	-	export
+tables/88-close.webp	tables	Closing a new document	1280x720	-	close
+tables/90-narrow-640.webp	tables	640 px	640x720	-	narrow
+tables/91-narrow-640-sidebar.webp	tables	640 px, sidebar	640x720	-	narrow
+tables/92-narrow-500.webp	tables	500 px	500x720	-	narrow
+tables/93-narrow-500-inspector.webp	tables	500 px, Inspector	500x720	-	narrow
+tables/94-narrow-360.webp	tables	360 px	360x640	-	narrow-360
+slides/01-window.webp	slides	The window	1280x720	-	one-window add-slide sidebar-no-add slides-play slides-levels slides-slide object-buttons slides-zoom
+slides/10-format-slide-slide.webp	slides	Format, slide, slide	1280x720	panes/slides-format-slide-slide.webp	slides-slide slides-levels
+slides/11-format-text-style.webp	slides	Format, text, style	1280x720	panes/slides-format-text-style.webp	inspector-rows text-more text-slides whole-pane
+slides/12-format-text-layout.webp	slides	Format, text, layout	1280x720	panes/slides-format-text-layout.webp	inspector-rows whole-pane text-additions
+slides/13-format-shape-style.webp	slides	Format, shape, style	1280x720	panes/slides-format-shape-style.webp	object-styles inspector-rows whole-pane
+slides/14-format-shape-text.webp	slides	Format, shape, text	1280x720	panes/slides-format-shape-text.webp	inspector-rows whole-pane text-additions
+slides/15-format-shape-arrange.webp	slides	Format, shape, arrange	1280x720	panes/slides-format-shape-arrange.webp	object-arrange whole-pane
+slides/16-format-image-style.webp	slides	Format, image, style	1280x720	panes/slides-format-image-style.webp	object-styles inspector-rows whole-pane
+slides/17-format-image-image.webp	slides	Format, image, image	1280x720	panes/slides-format-image-image.webp	image whole-pane
+slides/18-format-image-arrange.webp	slides	Format, image, arrange	1280x720	panes/slides-format-image-arrange.webp	object-arrange inspector-rows whole-pane
+slides/19-format-table-table.webp	slides	Format, table, table	1280x720	panes/slides-format-table-table.webp	table-pane whole-pane
+slides/20-format-table-cell.webp	slides	Format, table, cell	1280x720	panes/slides-format-table-cell.webp	table-cell whole-pane
+slides/21-format-table-text.webp	slides	Format, table, text	1280x720	panes/slides-format-table-text.webp	inspector-rows whole-pane text-additions
+slides/22-format-table-arrange.webp	slides	Format, table, arrange	1280x720	panes/slides-format-table-arrange.webp	object-arrange inspector-rows whole-pane
+slides/23-format-chart-chart.webp	slides	Format, chart, chart	1280x720	panes/slides-format-chart-chart.webp	chart whole-pane
+slides/24-format-chart-axis.webp	slides	Format, chart, axis	1280x720	panes/slides-format-chart-axis.webp	chart inspector-rows whole-pane
+slides/25-format-chart-series.webp	slides	Format, chart, series	1280x720	panes/slides-format-chart-series.webp	chart inspector-rows whole-pane
+slides/26-format-chart-arrange.webp	slides	Format, chart, arrange	1280x720	panes/slides-format-chart-arrange.webp	object-arrange inspector-rows whole-pane
+slides/40-animate-transition.webp	slides	Animate, transition	1280x720	panes/slides-animate-transition.webp	slides-levels slides-animate
+slides/41-animate-build-in.webp	slides	Animate, build-in	1280x720	panes/slides-animate-build-in.webp	slides-animate
+slides/42-animate-action.webp	slides	Animate, action	1280x720	panes/slides-animate-action.webp	slides-animate
+slides/43-animate-build-out.webp	slides	Animate, build-out	1280x720	panes/slides-animate-build-out.webp	slides-animate
+slides/44-document-show.webp	slides	Document	1280x720	panes/slides-document-show.webp	slides-document
+slides/45-document-audio.webp	slides	Document, audio	1280x720	panes/slides-document-audio.webp	slides-document
+slides/50-sidebar-navigator.webp	slides	Sidebar, Navigator	1280x720	-	add-slide sidebar-no-add thumbnail-menu
+slides/51-sidebar-outline.webp	slides	Sidebar, Outline	1280x720	-	slides-views
+slides/52-sidebar-layouts.webp	slides	Sidebar, Slide layouts	1280x720	-	slides-layouts
+slides/53-sidebar-comments.webp	slides	Sidebar, Comments	1280x720	-	comments
+slides/54-sidebar-search.webp	slides	Sidebar, Search results	1280x720	-	find-sidebar
+slides/56-sidebar-switcher.webp	slides	Sidebar content	1280x720	-	sidebar-no-add
+slides/60-menu-main.webp	slides	Main menu	1280x720	-	main-menu
+slides/61-menu-insert.webp	slides	Insert	1280x720	-	insert-menu
+slides/62-popover-table.webp	slides	Table	1280x720	-	object-popovers
+slides/63-popover-chart.webp	slides	Chart	1280x720	-	object-popovers
+slides/64-popover-shape.webp	slides	Shape	1280x720	-	object-popovers
+slides/65-popover-media.webp	slides	Media	1280x720	-	object-popovers
+slides/66-menu-context.webp	slides	Context menu	1280x720	-	context-menu
+slides/67-popover-add-slide.webp	slides	Add slide	1280x720	-	add-slide slides-play
+slides/68-menu-play.webp	slides	Play	1280x720	-	slides-play
+slides/69-menu-context-slide.webp	slides	Context menu of a slide	1280x720	-	context-menu thumbnail-menu
+slides/70-find.webp	slides	Find	1280x720	-	find
+slides/71-find-replace.webp	slides	Find and Replace	1280x720	-	find
+slides/72-notices.webp	slides	Notices	1024x600	-	notices
+slides/73-open-documents.webp	slides	Open documents	1280x720	-	open-documents
+slides/74-light-table.webp	slides	Light table	1280x720	-	slides-views
+slides/75-outline.webp	slides	Outline	1280x720	-	slides-views
+slides/80-chooser.webp	slides	Template chooser	1280x720	-	chooser chooser-slides slides-chooser
+slides/81-settings-general.webp	slides	Settings, General	1280x720	-	settings settings-profile
+slides/82-settings-rulers.webp	slides	Settings, Rulers	1280x720	-	settings
+slides/83-settings-auto.webp	slides	Settings, Auto-Correction	1280x720	-	settings
+slides/84-settings-slideshow.webp	slides	Settings, Slideshow	1280x720	-	settings slides-settings
+slides/85-shortcuts.webp	slides	Keyboard Shortcuts	1280x720	-	shortcuts
+slides/86-commands.webp	slides	Search Commands	1280x720	-	commands
+slides/87-export.webp	slides	Export	1280x720	-	export
+slides/88-close.webp	slides	Closing a new document	1280x720	-	close
+slides/90-narrow-640.webp	slides	640 px	640x720	-	narrow
+slides/91-narrow-640-sidebar.webp	slides	640 px, sidebar	640x720	-	narrow
+slides/92-narrow-500.webp	slides	500 px	500x720	-	narrow
+slides/93-narrow-500-inspector.webp	slides	500 px, Inspector	500x720	-	narrow
+slides/94-narrow-360.webp	slides	360 px	360x640	-	narrow-360
