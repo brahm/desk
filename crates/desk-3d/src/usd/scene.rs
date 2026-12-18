@@ -110,6 +110,8 @@ struct Composer<'a> {
     files: &'a mut dyn Files,
     layers: HashMap<String, Option<Rc<Layer>>>,
     prims: usize,
+    /// The bytes of the values and targets copied so far.
+    value_bytes: usize,
 }
 
 impl Composer<'_> {
@@ -148,6 +150,12 @@ impl Composer<'_> {
         out.type_name.clone_from(&prim.type_name);
         out.active = prim.active;
         for (name, attribute) in &prim.attributes {
+            self.value_bytes = self
+                .value_bytes
+                .saturating_add(name.len() + weight(attribute));
+            if self.value_bytes > limits::VALUE_BYTES {
+                return Err(Error::TooLarge);
+            }
             let mut attribute = attribute.clone();
             if let Some(Value::Asset(asset)) = &attribute.value {
                 attribute.value = Some(Value::Asset(resolve(file, asset)));
@@ -158,6 +166,11 @@ impl Composer<'_> {
             out.attributes.insert(name.clone(), attribute);
         }
         for (name, targets) in &prim.relationships {
+            let bytes: usize = targets.iter().map(|t| t.len() + 24).sum();
+            self.value_bytes = self.value_bytes.saturating_add(name.len() + bytes);
+            if self.value_bytes > limits::VALUE_BYTES {
+                return Err(Error::TooLarge);
+            }
             let targets = targets.iter().map(|t| absolute(path, t)).collect();
             out.relationships.insert(name.clone(), targets);
         }
@@ -199,6 +212,24 @@ impl Composer<'_> {
         }
         Ok(out)
     }
+}
+
+/// About how many bytes a copy of an attribute takes; arrays that are
+/// shared cost little, since a copy shares them.
+fn weight(attribute: &Attribute) -> usize {
+    let value = |value: &Value| match value {
+        Value::Text(s) | Value::Asset(s) => s.len(),
+        Value::Tuple(v) => v.len() * 8,
+        Value::Texts(v) => v.iter().map(|s| s.len() + 24).sum(),
+        Value::Matrix(_) => 128,
+        Value::Matrices(v) => v.len() * 128,
+        _ => 16,
+    };
+    let samples: usize = attribute.samples.iter().map(|(_, v)| 8 + value(v)).sum();
+    64 + attribute.value.as_ref().map_or(0, value)
+        + attribute.interpolation.as_ref().map_or(0, String::len)
+        + attribute.connection.as_ref().map_or(0, String::len)
+        + samples
 }
 
 /// Moves the paths of the relationships and connections of a tree from
@@ -1011,6 +1042,7 @@ pub(crate) fn build(root: &str, files: &mut dyn Files) -> Result<Scene> {
         files,
         layers: HashMap::new(),
         prims: 0,
+        value_bytes: 0,
     };
     let Some(layer) = composer.layer(root)? else {
         return Err(crate::malformed("no root layer"));

@@ -64,6 +64,9 @@ pub fn parse(text: &str) -> Vec<Card> {
 /// printable text that ends in `=`, as vCard 2.1 folds them.
 fn unfold(text: &str) -> Vec<String> {
     let mut lines: Vec<String> = Vec::new();
+    // Whether the logical line is of quoted printable text, which its
+    // head says once and for all, and whether it goes on after `=`.
+    let mut quoted = false;
     let mut soft = false;
     for raw in text.split('\n') {
         let raw = raw.strip_suffix('\r').unwrap_or(raw);
@@ -71,7 +74,7 @@ fn unfold(text: &str) -> Vec<String> {
             if soft {
                 last.pop();
                 last.push_str(raw);
-                soft = last.ends_with('=') && quoted_printable(last);
+                soft = quoted && last.ends_with('=');
                 continue;
             }
             if let Some(rest) = raw.strip_prefix([' ', '\t']) {
@@ -79,17 +82,18 @@ fn unfold(text: &str) -> Vec<String> {
                 continue;
             }
         }
+        quoted = quoted_printable(raw);
+        soft = quoted && raw.ends_with('=');
         lines.push(raw.to_owned());
-        let last = lines.last().map(String::as_str).unwrap_or_default();
-        soft = last.ends_with('=') && quoted_printable(last);
     }
     lines
 }
 
-/// Whether a line is of quoted printable text.
+/// Whether a line is of quoted printable text. A line without `:` is no
+/// property, and its text is never read again.
 fn quoted_printable(line: &str) -> bool {
-    let head = line.split(':').next().unwrap_or_default();
-    head.to_ascii_uppercase().contains("QUOTED-PRINTABLE")
+    line.split_once(':')
+        .is_some_and(|(head, _)| head.to_ascii_uppercase().contains("QUOTED-PRINTABLE"))
 }
 
 /// A line read as a property, or none when it has no name.
@@ -392,6 +396,23 @@ mod tests {
     use super::*;
 
     const ANA: &str = "BEGIN:VCARD\r\nVERSION:3.0\r\nN:Souza;Ana;Maria;Dra.;\r\nFN:Dra. Ana Maria Souza\r\nORG:Desk Ltda.;Engenharia\r\nTITLE:Diretora\r\nTEL;TYPE=WORK,VOICE:+55 11 3000-0000\r\nTEL;TYPE=CELL:+55 11 90000-0000\r\nTEL;TYPE=WORK,FAX:+55 11 3000-0001\r\nEMAIL;TYPE=HOME:ana@example.org\r\nitem1.EMAIL;TYPE=WORK;TYPE=pref:ana@desk.example\r\nADR;TYPE=WORK:;Sala 4;Av. Paulista\\, 1000;São Paulo;SP;01310-100;Brasil\r\nNOTE:Prefere ser chamada\r\n  de Ana.\r\nBDAY:1980-04-02\r\nEND:VCARD\r\n";
+
+    /// S-003: a line of quoted printable text folded many times is read
+    /// in time that grows with the file, not with its square.
+    #[test]
+    fn s003_folded_quoted_printable_is_read_once() {
+        let mut text = String::from("NOTE;ENCODING=QUOTED-PRINTABLE:");
+        text.push_str(&"a=\n".repeat(320_000));
+        let started = std::time::Instant::now();
+        let lines = unfold(&text);
+        assert_eq!(lines.len(), 1);
+        assert!(started.elapsed().as_secs() < 5, "{:?}", started.elapsed());
+        let mut text = String::from("QUOTED-PRINTABLE=\n");
+        text.push_str(&"a=\n".repeat(320_000));
+        let started = std::time::Instant::now();
+        unfold(&text);
+        assert!(started.elapsed().as_secs() < 5, "{:?}", started.elapsed());
+    }
 
     #[test]
     fn mal_04_the_groups_of_a_card_are_its_categories() {

@@ -6412,3 +6412,41 @@ fn doc_17_a_locked_document_stays_locked_in_its_file() {
     let bytes = desk_filters::write_odt(&document).unwrap();
     assert!(!desk_filters::read_odt(&bytes).unwrap().is_locked());
 }
+
+/// S-005: a picture that many frames of a file show is read once and
+/// shared by them: a file of 66 KB made each of 2,000 frames copy a
+/// picture of 64 MB.
+#[test]
+fn s005_frames_that_show_one_picture_share_it() {
+    use std::io::Write;
+    let frame = r#"<draw:frame text:anchor-type="paragraph" svg:x="1cm" svg:y="1cm" svg:width="1cm" svg:height="1cm"><draw:image xlink:href="Pictures/a.png"/></draw:frame>"#;
+    let content = format!(
+        r#"<?xml version="1.0" encoding="UTF-8"?><office:document-content xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" xmlns:draw="urn:oasis:names:tc:opendocument:xmlns:drawing:1.0" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0" office:version="1.3"><office:body><office:text><text:p>{}</text:p></office:text></office:body></office:document-content>"#,
+        frame.repeat(50)
+    );
+    let mut bytes = Vec::new();
+    {
+        let mut zip = zip::ZipWriter::new(std::io::Cursor::new(&mut bytes));
+        let stored = zip::write::SimpleFileOptions::default()
+            .compression_method(zip::CompressionMethod::Stored);
+        zip.start_file("mimetype", stored).unwrap();
+        zip.write_all(b"application/vnd.oasis.opendocument.text")
+            .unwrap();
+        zip.start_file("content.xml", stored).unwrap();
+        zip.write_all(content.as_bytes()).unwrap();
+        zip.start_file("Pictures/a.png", stored).unwrap();
+        zip.write_all(&pixel_png()).unwrap();
+        zip.finish().unwrap();
+    }
+    let document = read_odt(&bytes).unwrap();
+    let shown: Vec<*const u8> = document
+        .objects()
+        .iter()
+        .filter_map(|o| match &o.kind {
+            desk_model::ObjectKind::Image(picture) => Some(picture.data().as_ptr()),
+            _ => None,
+        })
+        .collect();
+    assert_eq!(shown.len(), 50);
+    assert!(shown.iter().all(|p| *p == shown[0]));
+}

@@ -23,7 +23,13 @@ pub(crate) struct Ids<'a> {
     /// What the reader of the floating objects and their text has spent,
     /// apart, so that objects that spend it all leave the body whole.
     objects: std::rc::Rc<Spent>,
+    /// The cells of the tables read so far, in the whole document: one
+    /// model of a table that many objects name is read for each.
+    cells: std::cell::Cell<usize>,
 }
+
+/// The most cells of all the tables of a document together.
+pub(crate) const MAX_DOCUMENT_CELLS: usize = 1 << 20;
 
 impl<'a> Ids<'a> {
     /// Indexes every element with an ID under `root`.
@@ -46,7 +52,20 @@ impl<'a> Ids<'a> {
             map: ids,
             text: std::rc::Rc::default(),
             objects: std::rc::Rc::default(),
+            cells: std::cell::Cell::new(0),
         }
+    }
+
+    /// Takes `n` cells of tables from what the document may read. False
+    /// when that would pass [`MAX_DOCUMENT_CELLS`], and the table is left
+    /// out.
+    pub fn take_cells(&self, n: usize) -> bool {
+        let taken = self.cells.get().saturating_add(n);
+        if taken > MAX_DOCUMENT_CELLS {
+            return false;
+        }
+        self.cells.set(taken);
+        true
     }
 
     /// A guard for a reader of the text of this document. Every such

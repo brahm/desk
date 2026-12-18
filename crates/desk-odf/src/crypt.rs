@@ -411,6 +411,13 @@ pub fn decrypt_package(bytes: &[u8], password: &str) -> Result<Vec<u8>, OdfError
             zip.write_all(clear_manifest(&root).as_bytes())?;
             continue;
         }
+        // A stream in the clear beside encrypted ones is not the owner's:
+        // anyone could have put it there without the password. Only the
+        // hint is kept, which is shown before the password is asked.
+        let listed = entries.iter().any(|e| e.path == name);
+        if !listed && name != PASSWORD_HINT {
+            continue;
+        }
         let data = read(&mut archive, &name, budget)?;
         budget = budget.saturating_sub(data.len() as u64);
         let plain = match entries.iter().find(|e| e.path == name) {
@@ -442,7 +449,8 @@ pub fn decrypt_package(bytes: &[u8], password: &str) -> Result<Vec<u8>, OdfError
 }
 
 /// The manifest of a package in the clear: the same entries, without
-/// their encryption.
+/// their encryption, and without the streams that were in the clear,
+/// which [`decrypt_package`] leaves out.
 fn clear_manifest(root: &Element) -> String {
     let mut w = crate::xml::Writer::new();
     w.start("manifest:manifest")
@@ -452,6 +460,11 @@ fn clear_manifest(root: &Element) -> String {
         let Some(path) = entry.attr(MANIFEST, "full-path") else {
             continue;
         };
+        let folder = path == "/" || path.ends_with('/');
+        let encrypted = entry.child(MANIFEST, "encryption-data").is_some();
+        if !folder && !encrypted && path != PASSWORD_HINT {
+            continue;
+        }
         w.start("manifest:file-entry")
             .attr("manifest:full-path", path)
             .attr_opt("manifest:version", entry.attr(MANIFEST, "version"))

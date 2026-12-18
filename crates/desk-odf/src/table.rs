@@ -164,8 +164,11 @@ pub(crate) fn read_table(e: &Element, paragraph: &dyn Fn(&Element) -> Paragraph)
         .map(|r| r.cells.len())
         .max()
         .unwrap_or(0)
-        .max(1);
-    table.columns.truncate(used.max(table.header_columns));
+        .max(1)
+        // Header columns are cells of every row even when no row fills
+        // them, so the budget below pays for them too.
+        .max(table.header_columns);
+    table.columns.truncate(used);
     while table.columns.len() < used {
         table.columns.push(TableColumn::default());
     }
@@ -187,6 +190,12 @@ pub(crate) fn read_table(e: &Element, paragraph: &dyn Fn(&Element) -> Paragraph)
     }
     table.rows.truncate(kept);
     table.header_rows = table.header_rows.min(kept);
+    // A table the budget left without rows keeps no width either: the
+    // model still makes one row of it.
+    if kept == 0 {
+        table.columns.truncate(1);
+    }
+    table.header_columns = table.header_columns.min(table.columns.len());
     table
 }
 
