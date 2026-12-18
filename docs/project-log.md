@@ -9215,7 +9215,7 @@ B-193). The run is recorded as incomplete for that reason. The full
 report is a private page of the maker. The register in `docs/security`
 keeps only the class, the folder and the severity.
 
-**D-072: a stream in the clear is dropped from a package with a password
+**D-073: a stream in the clear is dropped from a package with a password
 (assumed).** *Decision:* after the password opens a package, Desk keeps
 only the streams the manifest lists as encrypted, and the hint.
 *Why:* whoever can change the file but does not know the password could
@@ -9226,7 +9226,7 @@ replaced in the clear no longer opens, since its text is gone. The
 fixtures of LibreOffice still open, and streams that other suites keep
 in the clear, as signatures, are dropped too.
 
-**D-073: text pasted as HTML is at least 1 pt (assumed).** *Decision:*
+**D-074: text pasted as HTML is at least 1 pt (assumed).** *Decision:*
 a size under 1 pt in pasted HTML is read as 1 pt. *Why:* such text
 cannot be read, and at 0 pt one line held every word of the paragraph,
 which the layout measured again for each word. *Consequences:* files of
