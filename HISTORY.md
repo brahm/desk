@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Wrote the plan of phase C1 and the specification of the shared window (#457)
 * Brought the README to the plan of 17 December and the approved mockups (#456)
 * Stored the approved mockups of the plan as the visual reference of the interface (#455)
 * Brought the records up to date with pull request 453 (#454)
@@ -25,6 +26,9 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 * Brought the records up to date with pull requests 444 and 445 (#446)
 * Read on the Mac the rows that the survey of Numbers 16.0 had left (#445)
 * Added the mixed selections, the token menus, My Shapes and the page templates to the survey of Pages 16.0 (#444)
+
+## Changes in nightly (2026-12-17)
+
 * Recorded where the shapes of the library come from (D-052) (#443)
 * Added the page layout document, the formula editor, the custom format and the shapes of the Content Hub to the survey of Pages 16.0 (#442)
 * Added the dialogs, the popovers, the footnote and the table of contents to the survey of Pages 16.0 (#441)
