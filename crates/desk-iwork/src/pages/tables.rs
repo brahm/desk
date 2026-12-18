@@ -284,7 +284,11 @@ pub(super) fn read(ids: &Ids<'_>, styles: &Styles<'_>, element: &Element) -> Opt
         .take(MAX_LINES)
         .map(|r| number(r, "height").unwrap_or(18.0).max(1.0))
         .collect();
-    if widths.is_empty() || heights.is_empty() || widths.len() * heights.len() > MAX_GRID {
+    if widths.is_empty()
+        || heights.is_empty()
+        || widths.len() * heights.len() > MAX_GRID
+        || !ids.take_cells(widths.len() * heights.len())
+    {
         return None;
     }
     let mut table = Table {
