@@ -27,6 +27,49 @@ fn fits(width: u32, height: u32) -> bool {
     width > 0 && height > 0 && u64::from(width) * u64::from(height) <= MAX_PIXELS
 }
 
+thread_local! {
+    /// The pictures of the package being imported, each read once by its
+    /// path and largest side, while a [`ReadOnce`] lives.
+    static READ: std::cell::RefCell<Option<ReadPictures>> =
+        const { std::cell::RefCell::new(None) };
+}
+
+type ReadPictures = std::collections::HashMap<(String, u32), Option<Picture>>;
+
+/// While it lives, [`picture_of`] reads each picture of a package once:
+/// a picture that a thousand frames show is decoded and kept once, and
+/// the frames share it, where a file of a few kilobytes made each frame
+/// copy a picture of 64 MB.
+pub(crate) struct ReadOnce(Option<ReadPictures>);
+
+impl ReadOnce {
+    pub(crate) fn new() -> Self {
+        Self(READ.with(|read| read.replace(Some(ReadPictures::new()))))
+    }
+}
+
+impl Drop for ReadOnce {
+    fn drop(&mut self) {
+        READ.with(|read| *read.borrow_mut() = self.0.take());
+    }
+}
+
+/// The picture at `path` of a package, from its `bytes`, scaled as
+/// [`picture_within`] scales it; read once while a [`ReadOnce`] lives.
+pub(crate) fn picture_of(path: &str, bytes: &[u8], max_side: u32) -> Option<Picture> {
+    let key = (path.to_owned(), max_side);
+    if let Some(known) = READ.with(|read| read.borrow().as_ref()?.get(&key).cloned()) {
+        return known;
+    }
+    let picture = picture_within(bytes, max_side);
+    READ.with(|read| {
+        if let Some(read) = read.borrow_mut().as_mut() {
+            read.insert(key, picture.clone());
+        }
+    });
+    picture
+}
+
 /// A picture from the bytes of a PNG or TIFF file, or `None` when they are
 /// neither or cannot be read.
 pub fn picture(bytes: &[u8]) -> Option<Picture> {

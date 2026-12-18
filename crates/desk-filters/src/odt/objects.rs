@@ -931,7 +931,7 @@ fn kind(
                     .pictures
                     .iter()
                     .find(|(p, _)| p.strip_prefix("./").unwrap_or(p) == path)
-                    .and_then(|(_, bytes)| crate::picture::picture_within(bytes, MAX_SIDE))
+                    .and_then(|(p, bytes)| crate::picture::picture_of(p, bytes, MAX_SIDE))
             };
             // The second picture stands for the first when Desk cannot
             // read that one (W108).
@@ -957,7 +957,7 @@ fn kind(
                     .pictures
                     .iter()
                     .find(|(p, _)| p.strip_prefix("./").unwrap_or(p) == path)
-                    .and_then(|(_, bytes)| crate::picture::picture_within(bytes, MAX_SIDE))
+                    .and_then(|(p, bytes)| crate::picture::picture_of(p, bytes, MAX_SIDE))
                 else {
                     continue;
                 };
@@ -1023,10 +1023,9 @@ fn kind(
             else {
                 return Ok(None);
             };
-            media.poster = poster
-                .as_deref()
-                .and_then(file)
-                .and_then(|bytes| crate::picture::picture_within(bytes, MAX_SIDE));
+            media.poster = poster.as_deref().and_then(|path| {
+                file(path).and_then(|bytes| crate::picture::picture_of(path, bytes, MAX_SIDE))
+            });
             let param = |name: &str| {
                 params
                     .iter()
@@ -1364,7 +1363,7 @@ pub(super) fn fill_picture(source: &odf::TextDocument, name: &str) -> Option<des
         .pictures
         .iter()
         .find(|(p, _)| p.strip_prefix("./").unwrap_or(p) == path)
-        .and_then(|(_, bytes)| crate::picture::picture_within(bytes, MAX_SIDE))
+        .and_then(|(p, bytes)| crate::picture::picture_of(p, bytes, MAX_SIDE))
 }
 
 /// The look of an object or an object style from its graphic

@@ -1168,7 +1168,9 @@ fn list_levels(style: &odf::ListStyle, pictures: &[(String, Vec<u8>)]) -> [ListL
                 let picture = pictures
                     .iter()
                     .find(|(path, _)| path == href)
-                    .and_then(|(_, bytes)| crate::picture::picture(bytes));
+                    .and_then(|(path, bytes)| {
+                        crate::picture::picture_of(path, bytes, crate::picture::MAX_SIDE)
+                    });
                 // A picture of its own height does not scale with the
                 // text; without the picture, a bullet takes its place.
                 let level = match picture {
@@ -1400,6 +1402,7 @@ fn odf_list_style(
 
 /// Builds a document from an ODF text document.
 pub fn import(source: &odf::TextDocument) -> Result<Document, FilterError> {
+    let _read_once = crate::picture::ReadOnce::new();
     // A page layout document has no body: the empty paragraphs that give
     // other programs its pages are left out (INT-03).
     if let Some(pages) = source.text_settings.layout_pages {
