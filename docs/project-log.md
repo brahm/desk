@@ -4350,6 +4350,39 @@ paragraph, and objects on a second page.
 
 ### 2026-12-18
 
+#### Brought the records up to date with pull requests 456 and 457 (#459)
+
+_Requested by **Brahm** · [project thread](https://claude.ai/code/project/chan_017KF6G5hmnTDJdAwepgTSGL?thread=cmsg_017KF6G5hmnTDJdAwepgTSGLNMDUCj1gUAdRAPXXaPFUo7)_
+
+##### What this changes
+
+`HISTORY.md` and the timeline of the project log gain the entries of pull requests 456 and 457. `scripts/records.py` wrote both from the commits of main.
+
+`docs/dashboard/reviews.tsv` gains the automatic reviews of the two pull requests. Both ended with no open finding.
+
+The plan of phase C1 names B-183 where it named B-121. Pull request 456 closed B-121 and moved `corpus/README.md` to B-183.
+
+##### Inventory rows and decisions
+
+None.
+
+##### Decisions assumed
+
+None.
+
+##### How it was tested
+
+- `KIT_ONLY=1 scripts/check-all.sh` passes. No code changed, so the checks of the Rust code were not run here.
+- `python3 scripts/review.py classify` says no local review is needed: no line of code changed and nothing sensitive.
+
+##### Risk of merging
+
+A revert undoes it. Only records change.
+
+##### Left undone
+
+Nothing.
+
 #### Wrote the plan of phase C1 and the specification of the shared window (#457)
 
 _Requested by **Brahm** · [project thread](https://claude.ai/code/project/chan_017KF6G5hmnTDJdAwepgTSGL?thread=cmsg_017KF6G5hmnTDJdAwepgTSGLNMDUCj1gUAdRAPXXaPFUo7)_
@@ -9054,6 +9087,27 @@ the window already had on paper.
 Slides takes the name of Keynote 16.0. *Why:* the target is iWork 16.0
 (D-045), and the mockups in Portuguese already said so. *What followed:*
 B-179 renames them in the app, in S1.
+
+**The audit comes before C1 (18 December).** *Decision:* the maker chose
+to run phase SA before any of C1 is built, as the roadmap orders them.
+*Why:* what the audit finds to delete, merge or split goes into C1, and a
+window built first would be changed twice. *What followed:* while SA ran,
+the plan of C1 (`docs/phases/C1.md`) and four pages of `docs/specs` were
+written: the shared window, Desk Tables in it, the command register, and
+the containers of sheets and slides with the surface. They hold 65
+acceptance criteria, each one a sentence a test can check.
+*Consequences:* nothing of the interface is built yet, and no screen was
+compared with its mockup.
+
+**D-072: Search Commands shows a command that is off (assumed).**
+*Decision:* a command that does not apply to the selection shows dimmed
+in Search Commands, after those that apply, and Enter does not run it.
+Today the search leaves it out. *Why:* the approved mockups say that the
+search shows each command with its state, and a context menu already
+shows such a command dimmed. A user learns that the command exists.
+*Consequences:* the command register of C1 (B-168) gives the search the
+rule of each command. How the menu search of Pages 16.0 shows such a
+command was not read on the Mac, which this session could not reach.
 ### The survey of Keynote 16.0 against Desk Slides (17 December)
 
 The maker asked for the same check for Desk Slides before phase S1

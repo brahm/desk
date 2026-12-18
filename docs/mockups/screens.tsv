@@ -74,9 +74,9 @@ tables/22-format-image-image.webp	tables	Format, image, image	1280x720	panes/tab
 tables/23-format-image-arrange.webp	tables	Format, image, arrange	1280x720	panes/tables-format-image-arrange.webp	object-arrange inspector-rows whole-pane
 tables/24-format-text-style.webp	tables	Format, text, style	1280x720	panes/tables-format-text-style.webp	inspector-rows whole-pane text-additions
 tables/25-format-text-layout.webp	tables	Format, text, layout	1280x720	panes/tables-format-text-layout.webp	inspector-rows whole-pane text-additions
-tables/40-organize-categories.webp	tables	Organize, categories	1280x720	panes/tables-organize-categories.webp	tables-levels tables-data
-tables/41-organize-sort.webp	tables	Organize, sort	1280x720	panes/tables-organize-sort.webp	tables-data
-tables/42-organize-filter.webp	tables	Organize, filter	1280x720	panes/tables-organize-filter.webp	tables-data
+tables/40-organize-categories.webp	tables	Data, categories	1280x720	panes/tables-organize-categories.webp	tables-levels tables-data
+tables/41-organize-sort.webp	tables	Data, sort	1280x720	panes/tables-organize-sort.webp	tables-data
+tables/42-organize-filter.webp	tables	Data, filter	1280x720	panes/tables-organize-filter.webp	tables-data
 tables/43-sheet.webp	tables	Sheet	1280x720	panes/tables-sheet.webp	tables-levels tables-sheet
 tables/50-sidebar-objects.webp	tables	Sidebar, Tables and charts	1280x720	-	sidebar-no-add tables-sidebar
 tables/51-sidebar-table-styles.webp	tables	Sidebar, Table styles	1280x720	-	tables-sidebar
