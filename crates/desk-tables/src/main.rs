@@ -15,8 +15,9 @@ const APP: AppInfo = AppInfo {
     version: env!("CARGO_PKG_VERSION"),
 };
 
-/// What the shared window reads to be the window of Desk Tables. Its
-/// keys are still set by its own window (B-165).
+/// What the shared window reads to be the window of Desk Tables.
+// TODO(B-165): its keys are still set by its own window, until part 5 of
+// phase C1.
 static PROFILE: Profile = Profile {
     info: APP,
     container: ContainerKind::Sheets,
