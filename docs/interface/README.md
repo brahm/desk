@@ -89,7 +89,7 @@ The window has the same regions in the three apps.
 | Document tabs | One tab for each open document of the app, under the header bar, shown when two or more are open. | `AdwTabView`, `AdwTabBar` |
 | Formula bar | Tables only, under the header bar: active cell, Function button and the content of the cell. Cancel and Accept appear while editing. | `GtkBox`, `GtkEntry` |
 | Document | The page, the canvas of the sheet, or the slide with the presenter notes under it. The zoom control sits over a corner, and in Writer the word count over its foot. | `GtkScrolledWindow`, `GtkOverlay` and the widget of the document |
-| Inspector | A utility pane on the right, only one, which shows what the selection has: 332 px, and 404 px when the tabs of an object or a table need it. | `AdwOverlaySplitView`, `AdwToggleGroup`, `AdwInlineViewSwitcher`, `AdwPreferencesGroup` |
+| Inspector | A utility pane on the right, only one, which shows what the selection has: 332 px for text, 372 px with the tabs of an object, and 404 px when four tabs or three levels need it (D-065). | `AdwOverlaySplitView`, `AdwToggleGroup`, `AdwInlineViewSwitcher`, `AdwPreferencesGroup` |
 | Bottom bar | Tables only: the + button and the sheet switcher at the start, the instant calculations at the end. | `GtkBox` with the `toolbar` class, `AdwToggleGroup` |
 
 There is no format bar: what it held in iWork '09 and in interface B is in

@@ -52,6 +52,14 @@ PROFILES = {
         'count': '26,171 words',
         'kinds': 'an OpenDocument text or a Pages document',
         'export': ['PDF…', 'Word…', 'EPUB…'],
+        'comments': ('Sort by page', [('Page 6', [('Ana Souza', 'Today, 10:42', 'Check this number with finance.', '#f6d32d'),
+                                                  ('Rui Lima', 'Yesterday', 'Deleted: “of the year”', '#99c1f1')]),
+                                      ('Page 7', [('Ana Souza', '12 December', 'The photo needs a caption.', '#f6d32d')])]),
+        'results': [('Page 6', None, 'heading'),
+                    ('The cost of logistics fell', '…after the change of carrier…', None),
+                    ('the cost per order', '…and the cost per order went…', None),
+                    ('Page 9', None, 'heading'),
+                    ('Cost by region', 'Table “Regions”, cell A1', None)],
         'views': [['Ruler', 'Guides', 'Layout', 'Invisibles', 'Word count', 'Edit page templates',
                    'Document warnings', ('Author color', [['Yellow', 'Green', 'Blue', 'Pink']]),
                    ('Change markup', [['Markup', 'Markup without deletions', 'Final']])],
@@ -67,6 +75,14 @@ PROFILES = {
         'count': None,
         'kinds': 'an OpenDocument spreadsheet or a Numbers spreadsheet',
         'export': ['PDF…', 'Excel…', 'CSV…'],
+        'comments': ('Sort by sheet', [('Expenses', [('Ana Souza', 'Today, 10:42', 'F2: check this number with finance.', '#f6d32d'),
+                                                     ('Rui Lima', 'Yesterday', 'B7: marketing rose in March.', '#99c1f1')]),
+                                       ('Income', [('Ana Souza', '12 December', 'C1: this column needs a unit.', '#f6d32d')])]),
+        'results': [('Expenses', None, 'heading'),
+                    ('Cost of transport', 'Table “Fixed expenses”, cell A6', None),
+                    ('Fixed cost by month', 'Chart, title', None),
+                    ('Income', None, 'heading'),
+                    ('Cost by region', 'Table “Regions”, cell A1', None)],
         'views': [['Formula bar', 'Sort and filter tools', 'Rulers', 'Guides', 'Document warnings']],
     },
     'slides': {
@@ -78,6 +94,14 @@ PROFILES = {
         'count': None,
         'kinds': 'an OpenDocument presentation or a Keynote presentation',
         'export': ['PDF…', 'PowerPoint…'],
+        'comments': ('Sort by slide', [('Slide 3', [('Ana Souza', 'Today, 10:42', 'Check this number with finance.', '#f6d32d'),
+                                                    ('Rui Lima', 'Yesterday', 'A shorter title here.', '#99c1f1')]),
+                                       ('Slide 5', [('Ana Souza', '12 December', 'The photo needs a caption.', '#f6d32d')])]),
+        'results': [('Slide 2', None, 'heading'),
+                    ('The cost of logistics fell', '…after the change of carrier…', None),
+                    ('the cost per order', 'Presenter notes', None),
+                    ('Slide 5', None, 'heading'),
+                    ('Cost by region', 'Table, cell A1', None)],
         'views': [['Slide only', 'Light table', 'Presenter notes', 'Object list', 'Build order'],
                   ['Go to slide…', 'Previous slide', 'Next slide', 'First slide', 'Last slide'],
                   ['Rulers', 'Guides', 'Invisibles', 'Document warnings']],
@@ -120,9 +144,10 @@ def view_sections(app):
     return [side] + p['views'] + [['Fullscreen', zoom]]
 
 
-def insert_menu(app, objects=False):
+def insert_menu(app, objects=False, add=False):
     """What Insert holds besides the object buttons; with `objects`, in a
-    window below 720 px, the six objects too."""
+    window below 720 px, the six objects too; with `add`, below 400 px, the
+    Add button of the profile as its first row (D-070)."""
     obj = ['Table', 'Chart', 'Text box', 'Shape', 'Image, movie or sound…', 'Comment']
     line = ('Line', [['Straight', 'Arrow', 'Connection line']])
     if app == 'writer':
@@ -145,7 +170,11 @@ def insert_menu(app, objects=False):
                 [('Formula', [['Sum', 'Average', 'Minimum', 'Maximum', 'Count', 'Product']]), line,
                  'Equation…', 'Image gallery', 'Web video…', 'Record audio…'],
                 ['Special characters…', 'Choose…']]
-    return menu_model(*(([obj] if objects else []) + rest))
+    first = []
+    if add and PROFILES[app]['add']:
+        first = [[PROFILES[app]['add'][1]]]
+        rest[0] = [r for r in rest[0] if r != 'Slide']      # Add slide stands for it
+    return menu_model(*(first + ([obj] if objects else []) + rest))
 
 
 CONTEXT_MENUS = {
@@ -210,7 +239,7 @@ def header(app, narrow=None, find=False, sidebar=True, inspector=True):
     hb.set_title_widget(tag(Adw.WindowTitle(title=parts.APPS[app]['doc'], subtitle='Documents'),
                             'head.title'))
     hb.pack_start(icon_button('sidebar-show', 'Sidebar', 'head.sidebar', toggle=True,
-                              active=sidebar and not narrow))
+                              active=sidebar))
     if p['add'] and narrow != 'tiny':    # under 400 px the profile's Add is the first row of Insert
         icon, tip = p['add']
         if app == 'slides':
@@ -220,7 +249,7 @@ def header(app, narrow=None, find=False, sidebar=True, inspector=True):
             hb.pack_start(icon_button(icon, tip, 'head.add'))
     if narrow:
         hb.pack_start(menu_button(icon='desk-insert', tip='Insert menu', cid='head.insert', arrow=False,
-                                  menu=insert_menu(app, objects=True)))
+                                  menu=insert_menu(app, objects=True, add=narrow == 'tiny')))
     else:
         hb.pack_start(menu_button(icon='desk-insert', text='Insert', tip='Insert menu',
                                   cid='head.insert', arrow=False, menu=insert_menu(app)))
@@ -307,9 +336,11 @@ def _foot(*buttons):
     return bar
 
 
-def comments_page():
-    """The comments of the document as cards, grouped by page, sheet or
-    slide, with the tracked changes in Writer."""
+def comments_page(app):
+    """The comments of the document as cards, grouped by the page, the
+    sheet or the slide, as the profile says, with the tracked changes in
+    Writer."""
+    by, groups = PROFILES[app]['comments']
     def card(author, when, text, color):
         dot = kit.color_box(color, 'swatch')
         dot.set_valign(Gtk.Align.START)
@@ -321,29 +352,23 @@ def comments_page():
         inner = vbox(box, margin_start=6, margin_end=6)
         box.set_margin_top(4)
         return inner
-    body = vbox(label('Page 6', 'heading', 'dimmed', 'tiny', margin_start=12, margin_top=10),
-                card('Ana Souza', 'Today, 10:42', 'Check this number with finance.', '#f6d32d'),
-                card('Rui Lima', 'Yesterday', 'Deleted: “of the year”', '#99c1f1'),
-                label('Page 7', 'heading', 'dimmed', 'tiny', margin_start=12, margin_top=10),
-                card('Ana Souza', '12 December', 'The photo needs a caption.', '#f6d32d'))
+    body = vbox(*[w for where, cards in groups
+                  for w in [label(where, 'heading', 'dimmed', 'tiny', margin_start=12, margin_top=10)]
+                  + [card(*c) for c in cards]])
     sw = Gtk.ScrolledWindow(child=body, hscrollbar_policy=Gtk.PolicyType.NEVER, vexpand=True)
     foot = _foot(text_button('Add comment', None, 'side.comments.add', hexpand=True),
                  menu_button(icon='view-more', tip='Sort and filter', cid='side.comments.filter',
-                             menu=menu_model(['Sort by page', 'Sort by date'],
+                             menu=menu_model([by, 'Sort by date'],
                                              [{'title': 'Show'}, 'All authors', 'Ana Souza', 'Rui Lima'])))
     return tag(shell.toolbar_view(sw, bottom=[foot]), 'side.comments')
 
 
-def search_page():
+def search_page(app):
     entry = Gtk.SearchEntry(text='cost', margin_start=8, margin_end=8, margin_top=6)
     opts = hbox(Gtk.CheckButton(label='Match case'), Gtk.CheckButton(label='Whole words'),
                 spacing=4, margin_start=8)
     classes(opts, 'tiny')
-    res = _rows([('Page 6', None, 'heading'),
-                 ('The cost of logistics fell', '…after the change of carrier…', None),
-                 ('the cost per order', '…and the cost per order went…', None),
-                 ('Page 9', None, 'heading'),
-                 ('Cost by region', 'Table “Regions”, cell A1', None)], 'side.search.results', 1)
+    res = _rows(PROFILES[app]['results'], 'side.search.results', 1)
     return tag(vbox(tag(entry, 'side.search.field'), opts, res, spacing=4), 'side.search')
 
 
@@ -381,9 +406,9 @@ def sidebar_content(app, mode):
                                  active=True))
         return shell.toolbar_view(st, bottom=[foot])
     if mode == 'Comments':
-        return comments_page()
+        return comments_page(app)
     if mode == 'Search results':
-        return search_page()
+        return search_page(app)
     if mode == 'Table styles':
         flow = Gtk.FlowBox(max_children_per_line=2, min_children_per_line=2, row_spacing=8, column_spacing=8,
                            selection_mode=Gtk.SelectionMode.NONE, margin_top=10, margin_start=10,
@@ -626,7 +651,9 @@ def inspector(app, level, context, tab=None):
 
 
 def inspector_width(app, level, context):
-    """332 px, and 404 px when the names of the levels or four tabs need it."""
+    """332 px for text in Writer, 372 px with the tabs of an object and in
+    Slides, and 404 px when the names of three levels or four tabs need it
+    (D-065)."""
     if app == 'tables' or context in ('table', 'chart') or (app == 'writer' and level == DOCUMENT):
         return 404
     if app == 'slides' or level == DOCUMENT or context != 'text':
@@ -726,6 +753,8 @@ def window(win, app, level=FORMAT, context=None, tab=None, mode=None, find=None,
     proposals._css()
     context = context or {'writer': 'text', 'tables': 'table', 'slides': 'slide'}[app]
     small = narrow in ('small', 'small-insp', 'tiny')
+    side_shown = side and (not narrow or narrow == 'half-side')
+    insp_shown = insp and (not small or narrow == 'small-insp')
     doc = document_area(app, context, narrow, view)
     width = min(inspector_width(app, level, context), 332) if narrow else inspector_width(app, level, context)
     old, shell.INSPECTOR_W = shell.INSPECTOR_W, width
@@ -734,9 +763,10 @@ def window(win, app, level=FORMAT, context=None, tab=None, mode=None, find=None,
     finally:
         shell.INSPECTOR_W = old
     body = shell.split(pane, doc, width, Gtk.PackType.END, collapsed=small,
-                       show=insp and (not small or narrow == 'small-insp'))
+                       show=insp_shown)
     view_, tab_bar = proposals.document_tabs(app, proposals.OTHER_DOCS[app], body)
-    tops = [header(app, narrow=narrow, find=find, sidebar=side, inspector=insp),
+    # the two toggles of the header bar are pressed while their pane shows
+    tops = [header(app, narrow=narrow, find=find, sidebar=side_shown, inspector=insp_shown),
             tab_bar if tabs else None]
     if find:
         tops.append(find_bar(replace=find == 'replace'))
@@ -748,7 +778,7 @@ def window(win, app, level=FORMAT, context=None, tab=None, mode=None, find=None,
     bottom = [sheets_bar(bool(narrow))] if app == 'tables' else []
     content = shell.toolbar_view(view_, top=tops, bottom=bottom)
     win.set_content(shell.split(sidebar(app, mode), content, shell.SIDEBAR_W, collapsed=bool(narrow),
-                                show=side and (not narrow or narrow == 'half-side')))
+                                show=side_shown))
 
 
 # ----------------------------------------------------- chooser and dialogs
@@ -1216,6 +1246,8 @@ def _scenes():
         add(app, 93, 'narrow-500-inspector', f'{nm} P · 500 px, Inspector', w(app, narrow='small-insp'),
             size=(500, 720))
         add(app, 94, 'narrow-360', f'{nm} P · 360 px', w(app, narrow='tiny'), size=(360, 640))
+        add(app, 95, 'narrow-360-insert', f'{nm} P · 360 px, Insert', w(app, narrow='tiny'), popup('head.insert'),
+            size=(360, 640))
     return out
 
 

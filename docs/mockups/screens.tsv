@@ -56,6 +56,7 @@ writer/91-narrow-640-sidebar.webp	writer	640 px, sidebar	640x720	-	narrow
 writer/92-narrow-500.webp	writer	500 px	500x720	-	narrow
 writer/93-narrow-500-inspector.webp	writer	500 px, Inspector	500x720	-	narrow
 writer/94-narrow-360.webp	writer	360 px	360x640	-	narrow-360
+writer/95-narrow-360-insert.webp	writer	360 px, Insert	360x640	-	narrow-360 insert-menu
 tables/01-window.webp	tables	The window	1280x720	-	one-window tables-formula object-buttons tables-category tables-formula-bar tables-levels sidebar-no-add tables-sidebar tables-sheet-bar tables-cursor
 tables/10-format-table-table.webp	tables	Format, table, table	1280x720	panes/tables-format-table-table.webp	table-pane tables-objects inspector-rows whole-pane
 tables/11-format-table-cell.webp	tables	Format, table, cell	1280x720	panes/tables-format-table-cell.webp	table-cell whole-pane
@@ -109,6 +110,7 @@ tables/91-narrow-640-sidebar.webp	tables	640 px, sidebar	640x720	-	narrow
 tables/92-narrow-500.webp	tables	500 px	500x720	-	narrow
 tables/93-narrow-500-inspector.webp	tables	500 px, Inspector	500x720	-	narrow
 tables/94-narrow-360.webp	tables	360 px	360x640	-	narrow-360
+tables/95-narrow-360-insert.webp	tables	360 px, Insert	360x640	-	narrow-360 insert-menu
 slides/01-window.webp	slides	The window	1280x720	-	one-window add-slide sidebar-no-add slides-play slides-levels slides-slide object-buttons slides-zoom
 slides/10-format-slide-slide.webp	slides	Format, slide, slide	1280x720	panes/slides-format-slide-slide.webp	slides-slide slides-levels
 slides/11-format-text-style.webp	slides	Format, text, style	1280x720	panes/slides-format-text-style.webp	inspector-rows text-more text-slides whole-pane
@@ -169,3 +171,4 @@ slides/91-narrow-640-sidebar.webp	slides	640 px, sidebar	640x720	-	narrow
 slides/92-narrow-500.webp	slides	500 px	500x720	-	narrow
 slides/93-narrow-500-inspector.webp	slides	500 px, Inspector	500x720	-	narrow
 slides/94-narrow-360.webp	slides	360 px	360x640	-	narrow-360
+slides/95-narrow-360-insert.webp	slides	360 px, Insert	360x640	-	narrow-360 insert-menu

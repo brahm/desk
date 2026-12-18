@@ -8838,7 +8838,8 @@ compact rows of W1 to W6 go away as each pane becomes a shared component.
 rows had no decision; the maker chose between the two on the mockups. The
 Inspector of Desk Tables already used the rows of Libadwaita.
 *Consequences:* a pane is about 40 % taller and scrolls more; B-180 builds
-the frame of the Inspector once in C1.
+the frame of the Inspector once in C1. The mockups draw it 332, 372 or
+404 px wide, after the tabs of the selection, as window M+ did.
 
 **D-066: Add Slide in the header bar, and no + in the sidebar.**
 *Decision:* Add Slide sits before Insert, where D-043 put Add Page, and
