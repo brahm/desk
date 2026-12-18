@@ -1,4 +1,4 @@
 # SPDX-FileCopyrightText: 2026 Desk contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
 date	moment	profile	scope	commit	covered	units	confirmed	needs_validation	rejected	status	validated	report
-2026-12-18	phase SA	standard	paths	622ffabde5f6	24	29	10	4	2	incomplete	yes	https://claude.ai/artifact/E5QRq28KLwAt16uYXiQ8s6
+2026-12-18	phase SA	standard	full	622ffabde5f6	24	29	10	4	2	incomplete	yes	https://claude.ai/artifact/E5QRq28KLwAt16uYXiQ8s6

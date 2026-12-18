@@ -4350,6 +4350,193 @@ paragraph, and objects on a second page.
 
 ### 2026-12-18
 
+#### Ran the security and code audits of phase SA and fixed nine findings in the file readers (#461)
+
+_Requested by **Brahm** · [project
+thread](https://claude.ai/code/project/chan_017KF6G5hmnTDJdAwepgTSGL?thread=cmsg_017KF6G5hmnTDJdAwepgTSGLVL9T4yfzis1bh9FAKppfKy)_
+
+##### What this changes
+
+Phase SA ran its two audits on the code written after review RV and on
+the file readers. Nine of the ten findings of the security audit are
+fixed, each with a test that failed first. The rest of what the audits
+found is in the backlog, for the phase that should take it.
+
+- The security audit (standard profile, 26 of its 30 agents, sandboxes
+with no network) confirmed ten findings, S-002 to S-013, all in the
+readers of files. Four leads need validation, S-007, S-010, S-014 and
+S-015. Two candidates were rejected. The run is recorded as incomplete:
+five units that the second critic added were not hunted. The register in
+`docs/security` keeps only the class, the folder and the severity; the
+full report is a private page of the maker.
+- Fixed: a DOCX header or footer that names itself is read once (S-012,
+desk-ooxml). A style id repeated thousands of times is kept once, as
+Word does (S-004). Nested USD references stop at a budget of the bytes
+they copy, values and relationship targets (S-002, desk-3d). An ODT
+picture that many frames show is decoded once and shared (S-005,
+desk-filters). ODF header columns count against the cell budget of the
+document (S-011, desk-odf). The tables of a Pages '09 file share one
+cell budget (S-008, desk-iwork). Streams in the clear beside encrypted
+ones are dropped from a package with a password, with their manifest
+lines (S-009, desk-odf). A folded vCard line of quoted printable text is
+read in linear time (S-003). HTML made of `<`, `&` or blank lines in
+`pre` is read in linear time (S-006).
+- Mitigated: text pasted as HTML takes at least 1 pt (S-013). The layout
+of a line with tabs in a tiny font stays quadratic for files of ODF and
+Word, and goes to C3 (B-184).
+- The ponytail audit is in `docs/audits/2026-12-18.md`: 20 findings, two
+of high rating. An ODT object that Desk cannot read is dropped without a
+line in the import log, and the autosave writes the file without it
+(B-194, C1). The calculation of a table evaluates the whole table at
+every layout (B-206, C4).
+- B-108 is done. Phase SA stays in progress until B-109 and B-110, which
+change `scripts/review.py`, a path of the maker in CODEOWNERS; they come
+in the next pull request.
+
+##### Inventory rows and decisions
+
+- B-108 (the audits of the adoption of the kit, D-037).
+- D-073 and D-074, assumed, below.
+
+##### Decisions assumed
+
+- D-073, assumed: after the password opens a package, Desk keeps only
+the streams the manifest lists as encrypted, and the hint. A stream in
+the clear is dropped with its manifest line, so the text an outsider put
+there is never shown as the owner's. A file whose own text was replaced
+in the clear no longer opens.
+- D-074, assumed: a font size under 1 pt in pasted HTML is read as 1 pt.
+Files of ODF and Word keep their sizes.
+
+##### How it was tested
+
+- A test for each fix, each run first against the code before it and
+seen to fail: `crates/desk-ooxml/tests/hostile.rs`,
+`crates/desk-odf/tests/hostile.rs`,
+`crates/desk-iwork/tests/hostile.rs`, the new cases of
+`crates/desk-odf/tests/crypt.rs`, `crates/desk-3d/tests/usdz.rs` and
+`crates/desk-filters/tests/odt.rs`, and the unit tests of `vcard.rs` and
+`html.rs`.
+- `scripts/check-all.sh` whole, under Xvfb, in an Ubuntu 26.10 tree with
+GTK 4.24 and Libadwaita 1.10, the system of the CI.
+- Local review with `/code-review` (medium): four findings. The USD
+budget did not count relationship targets nor matrices, and the clear
+manifest listed the dropped streams; all three were fixed. The IWA
+reader of tables has no document cell budget; it is older than this
+change and is B-189. `/security-review`: the change only tightens the
+readers of files; no finding.
+- Each record of the security audit was checked by a fresh verifier
+against the source; all 16 stand.
+
+##### Risk of merging
+
+A revert undoes it. Files that reach a new budget now open without the
+part past it, or not at all (USD). A package with a password and streams
+in the clear loses those streams.
+
+##### Left undone
+
+- S-013, the layout of a line with tabs in a tiny font: B-184, C3.
+- The four leads to validate: B-185 (C6), B-186 (C6), B-187 (C1), B-188
+(C2).
+- The five units of the security audit not hunted: B-189 (C6), B-190
+(C2), B-191 (C6), B-192 (C1), B-193 (C1).
+- The findings of the ponytail audit: B-194 to B-201 (C1), B-202, B-208,
+B-209 (C3), B-203 to B-205, B-216 (C2), B-206, B-207 (C4), B-210 to
+B-214 (C6), B-215 (W7), B-217 (C5).
+- For the maker: one MPL crate for the XML trees and zip helpers of the
+format crates crosses rule 26; B-106 (references to other tables) is in
+X1 and the audit proposes C4.
+- B-109 and B-110: the next pull request.
+
+##### Records updated
+
+- [x] Inventory rows and `docs/dashboard/phases.tsv`
+- [x] `docs/backlog/deferred.tsv` (and `scripts/check-backlog.py`
+passes)
+- [x] The title, one change in plain words: it becomes the line of
+`HISTORY.md`
+- [x] This description: it becomes the entry of the project log
+(`scripts/records.py`)
+- [x] `docs/decisions.md`, if a decision was taken or assumed
+- [ ] `docs/lessons.md`, if the maker had to correct something
+
+https://claude.ai/code/session_01NiPLVPkxLjzDTyKgwXaepL
+
+---
+_Generated by [Claude Code](https://claude.ai/code)_
+
+---------
+
+#### Specified three more parts of phase C1 while the audit runs (#460)
+
+##### What this changes
+
+The maker chose to run phase SA before C1 is built. This change builds
+nothing. It writes what parts 5, 7, 8 and 9 of C1 must do, so that the
+work starts from criteria a test can check.
+
+- `docs/specs/B-165-tables-in-the-shared-window.md`: Desk Tables in the
+  shared window, 16 criteria. Its own window of 3,896 lines goes away,
+  and the app keeps the canvas of the sheet, the formula bar and the bar
+  of the sheets, in its own crate.
+- `docs/specs/B-168-command-register.md`: the command register and the
+  commands by selection, 13 criteria. One test reads the 1,488 rows of
+  menu states of the survey of Pages 16.0.
+- `docs/specs/B-166-containers-and-surfaces.md`: the containers of
+  sheets and of slides in `desk-model`, the surface, and the edits of
+  Desk Tables as operations with an inverse, 17 criteria.
+- `docs/phases/C1.md` links the four pages of specifications, and names
+  the phase of each tool of the header bar of Desk Tables.
+- The three screens of the Data level are named Data in
+  `docs/mockups/screens.tsv` and in the generator (D-067). They still
+  said Organize. The pictures do not change.
+
+##### Inventory rows and decisions
+
+- Rows W001, T001, S001, T019, T038 and S036 link their page in the
+  note.
+- Backlog rows B-165, B-166, B-167, B-168 and B-135 stay open: C1 builds
+  them.
+- D-058, D-059, D-064, D-066, D-067.
+
+##### Decisions assumed
+
+- D-072: Search Commands shows a command that is off for the selection,
+  dimmed, after those that are on, and Enter does not run it. Today the
+  search leaves it out. The mockups say that the search shows the state
+  of each command.
+
+##### How it was tested
+
+- `KIT_ONLY=1 scripts/check-all.sh`: all checks passed. The Rust checks
+  did not run here, and this change touches no Rust.
+- `python3 scripts/check-prose.py --base origin/main`: 0 failures, 1
+  warning, on steps of `docs/phases/C1.md` written before this change.
+- `python3 docs/interface/mockups/store.py --check`: 171 screens, 235
+  pictures, 63 changes.
+- `python3 scripts/review.py classify`: no local review needed.
+
+##### Risk of merging
+
+Low. Documentation, three notes of the inventory and one title in the
+generator of the mockups. No picture was drawn again.
+
+##### Left undone
+
+- Nothing of C1 is built: it waits for phase SA, as the maker chose on
+  18 December.
+- Parts 6 and 10 to 13 of C1 have no page of specification yet. Each
+  gets its page when it starts, in C1.
+- How the menu search of Pages 16.0 shows a command that is off was not
+  read on the Mac, which this session could not reach. D-072 says so.
+
+##### Records updated
+
+- `docs/decisions.md` (D-072), `docs/project-log.md` (the choice of the
+  maker and D-072), `HISTORY.md` and the timeline of the log for pull
+  request 459, `docs/dashboard/reviews.tsv`.
+
 #### Brought the records up to date with pull requests 456 and 457 (#459)
 
 _Requested by **Brahm** · [project thread](https://claude.ai/code/project/chan_017KF6G5hmnTDJdAwepgTSGL?thread=cmsg_017KF6G5hmnTDJdAwepgTSGLNMDUCj1gUAdRAPXXaPFUo7)_
@@ -5460,7 +5647,7 @@ _Generated by [Claude Code](https://claude.ai/code)_
 
 ---------
 
-#### Recorded where the shapes of the library come from (D-052) (#443) (nightly)
+#### Recorded where the shapes of the library come from (D-052) (#443)
 
 _Requested by **Brahm** · [project
 thread](https://claude.ai/code/project/chan_017KF6G5hmnTDJdAwepgTSGL?thread=cmsg_017KF6G5hmnTDJdAwepgTSGL1JfAoJhU7B4WSg9nFu3aF1)_
