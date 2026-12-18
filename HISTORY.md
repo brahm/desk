@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Brought the records up to date with pull request 453 (#454)
 * Replanned Desk around the components the three apps share, with six component phases before the phases of each app (#453)
 * Brought the records up to date with pull request 450 (#452)
 * Surveyed Keynote 16.0 against Desk Slides and recorded what is missing or different (#450)

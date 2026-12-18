@@ -11,6 +11,7 @@ result. "It looks right" is not a check.
 | iWork '09 (9.3) | The features only iWork '09 has, kept by D-002 and D-003, and their parity documents | The Lion virtual machine with screen capture, built for this |
 | OpenDocument 1.3 | What Desk writes, against the schemas; every `desk:` extension is defined in [odf-extensions.md](odf-extensions.md) | CI (`ci/validate-odf.sh`, `ci/check-extensions.py`) |
 | The GNOME HIG and Libadwaita | The window and its components, where GNOME and iWork differ (D-022) | By reading, and the UI tests through the accessibility tree (`ci/ui-test.sh`) |
+| The approved mockups, [docs/mockups](mockups/README.md) (D-064) | How each screen and each pane of the three apps looks: a built screen is captured at the size of its mockup and compared with it, and a difference is fixed or becomes a row of the backlog | Under Xvfb with the libraries of GNOME 51 (`desk-gnome-51`) |
 
 When two references disagree, the decisions say which one wins: GNOME over
 iWork for the interface and shortcuts (D-022), 16.0 over '09 where both

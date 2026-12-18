@@ -102,6 +102,16 @@ def find(cid):
     raise KeyError(cid)
 
 
+def _popover_place(native, win):
+    """Where a popover is drawn in the window. One that would leave the
+    window slides back into it, as it does at the edge of a screen; the
+    picture and the places of its pieces both use this."""
+    surf = native.get_surface()
+    x = max(0, min(surf.get_position_x(), win.get_width() - native.get_width()))
+    y = max(0, min(surf.get_position_y(), win.get_height() - native.get_height()))
+    return x, y
+
+
 def collect(win):
     """Places of the tagged widgets that are on screen, in reading order."""
     items = []
@@ -119,8 +129,8 @@ def collect(win):
             surf = root.get_surface() if hasattr(root, 'get_surface') else None
             native = widget.get_native()
             ok, nb = widget.compute_bounds(native)
-            s = native.get_surface()
-            x, y = s.get_position_x() + nb.get_x(), s.get_position_y() + nb.get_y()
+            px, py = _popover_place(native, win)
+            x, y = px + nb.get_x(), py + nb.get_y()
             w, h = nb.get_width(), nb.get_height()
         if region is not None:
             rx, ry, rw, rh = region
@@ -162,10 +172,7 @@ def _popovers(win):
             child = child.get_next_sibling()
     walk(win)
     out = []
-    for pop in found:
-        surf = pop.get_native().get_surface()
-        out.append((pop, surf.get_position_x(), surf.get_position_y()))
-    return out
+    return [(pop, *_popover_place(pop.get_native(), win)) for pop in found]
 
 
 def capture(win, path):

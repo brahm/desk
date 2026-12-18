@@ -18,6 +18,7 @@ the selection.
 | [`proposals/`](proposals/README.md) | The three windows drawn for the current iWork target (N, M and M+), with the comparison that led to M+. |
 | [`components.tsv`](components.tsv) | The 101 components of window M+, one per row: the widget that draws it, what it does, what it was in iWork '09 and is in iWork today, its shortcut and its state in Desk today. It is the inventory of what to build. |
 | [`iwork09-to-desk.tsv`](iwork09-to-desk.tsv) | The 933 commands, buttons, inspectors and windows of Pages 4.3, Numbers 2.3 and Keynote 5.3, read on the reference virtual machine, each with its place in window M+. |
+| [`../mockups/`](../mockups/README.md) | The mockups of the plan of 17 December 2026, which the maker approved (D-064): the picture of every screen and of every pane of the three apps, and what each changes. They are the visual reference of what is built. |
 | [`mockups/`](mockups) | The code that draws the mockups with the real GTK and Libadwaita, the catalogue the inventory comes from, and the Portuguese text of the mockups for the site. |
 | [`iwork_map.py`](iwork_map.py) | The rules that take each item of iWork '09 to its place in Desk. |
 
@@ -83,12 +84,12 @@ The window has the same regions in the three apps.
 
 | Region | What it holds | Widget |
 | --- | --- | --- |
-| Navigation sidebar | A pane the height of the window, on the left, with its own header. The content switcher changes what it shows. The + button adds a slide, a table or a chart. Writer has no + there. | `AdwOverlaySplitView`, `AdwToolbarView`, `AdwSidebar` |
-| Header bar | Only what concerns the whole window. At the start, the Sidebar button, Add Page in Writer, the Insert menu and the Table, Chart, Text, Shape, Media and Comment buttons. In the middle, the title, with the folder as subtitle. At the end, Open documents, Find, Inspector and the main menu. Slides also has the Play button. It is not customizable. | `AdwHeaderBar`, `GtkMenuButton` |
+| Navigation sidebar | A pane the height of the window, on the left, with its own header. The content switcher changes what it shows. It has no + button in any app (D-066): Add Page and Add Slide are in the header bar, a sheet is added in the bottom bar of Tables, and a table or a chart with its button. | `AdwOverlaySplitView`, `AdwToolbarView`, `AdwSidebar` |
+| Header bar | Only what concerns the whole window. At the start, the Sidebar button, Add Page in Writer or Add Slide in Slides, the Insert menu and the Table, Chart, Text, Shape, Media and Comment buttons. In the middle, the title, with the folder as subtitle. At the end, Open documents, Find, Inspector and the main menu. Slides also has the Play button. It is not customizable. | `AdwHeaderBar`, `GtkMenuButton` |
 | Document tabs | One tab for each open document of the app, under the header bar, shown when two or more are open. | `AdwTabView`, `AdwTabBar` |
 | Formula bar | Tables only, under the header bar: active cell, Function button and the content of the cell. Cancel and Accept appear while editing. | `GtkBox`, `GtkEntry` |
 | Document | The page, the canvas of the sheet, or the slide with the presenter notes under it. The zoom control sits over a corner, and in Writer the word count over its foot. | `GtkScrolledWindow`, `GtkOverlay` and the widget of the document |
-| Inspector | A utility pane on the right, only one, which shows what the selection has: 332 px, and 404 px when the tabs of an object or a table need it. | `AdwOverlaySplitView`, `AdwToggleGroup`, `AdwInlineViewSwitcher`, `AdwPreferencesGroup` |
+| Inspector | A utility pane on the right, only one, which shows what the selection has: 332 px for text, 372 px with the tabs of an object, and 404 px when four tabs or three levels need it (D-065). | `AdwOverlaySplitView`, `AdwToggleGroup`, `AdwInlineViewSwitcher`, `AdwPreferencesGroup` |
 | Bottom bar | Tables only: the + button and the sheet switcher at the start, the instant calculations at the end. | `GtkBox` with the `toolbar` class, `AdwToggleGroup` |
 
 There is no format bar: what it held in iWork '09 and in interface B is in
@@ -128,12 +129,12 @@ tab switcher goes away.
 | Format | Table | Table, Cell, Text, Arrange |
 | Format | Chart | Chart, Axis, Series, Arrange |
 | Format (Slides) | Nothing | Slide: layout, appearance and background |
-| Data (Tables) | Table | Sort, Filter, Categories |
+| Data (Tables) | Table | Categories, Sort, Filter (D-067) |
 | Animation (Slides) | Object | Build In, Action, Build Out |
 | Animation (Slides) | Nothing | Transition of the slide |
-| Document (Writer) | Any | Document, Section, Info |
-| Document (Tables) | Any | Sheet, Info |
-| Document (Slides) | Any | Document, Audio, Info |
+| Document (Writer) | Any | Document, Section, Bookmarks, Info |
+| Sheet (Tables) | Any | The sheet: its name, background and printing, and the counts of the document |
+| Document (Slides) | Any | Document, Audio (D-068) |
 
 The ten inspectors of iWork '09 fit in these tabs: Text became Style,
 Layout and More; Graphic became Style; Metrics and Wrap became Arrange;
@@ -195,6 +196,7 @@ not of phones:
 | --- | --- |
 | Below 720 px | The navigation sidebar becomes an overlay, the object buttons go into the Insert menu, and Open documents leaves the header bar (the tabs remain) |
 | Below 520 px | The Inspector becomes an overlay too: it closes and comes back over the document |
+| Below 400 px | Find leaves the header bar for the main menu and its shortcut, and Add Page or Add Slide becomes the first row of Insert, so the window reaches 360 px (D-070) |
 
 They are `AdwBreakpoint`s of the window. There is no phone layout and no
 bottom sheet: below 520 px the window stays usable, without being
@@ -481,6 +483,17 @@ The scenes are written in English. `DESK_MOCKUP_LANG=pt` draws them in
 Brazilian Portuguese with [`mockups/pt_BR.tsv`](mockups/pt_BR.tsv), for the
 Portuguese page of the site, which is a translation and so stays under the
 exception of D-018.
+
+The scenes of the plan (`writer-p`, `tables-p` and `slides-p`, drawn by
+`plan.py`) are the ones the maker approved (D-064). Their pictures are kept
+in [`docs/mockups`](../mockups/README.md). After one is drawn again and
+approved, `store.py` stores it there:
+
+```sh
+DESK_MOCKUP_SCREEN=3200x5700x24 docs/interface/mockups/run.sh out writer-p tables-p slides-p
+python3 docs/interface/mockups/store.py docs/interface/mockups/out
+python3 docs/interface/mockups/store.py --check
+```
 
 Each piece drawn has an id, and `inventory.py` refuses a scene that has a
 piece with no row in `catalog.txt`. So a mockup cannot gain a control that
