@@ -162,3 +162,29 @@ fn w116_compressed_arrays_quaternions_and_samples_in_time() {
     );
     assert!(sphere.positions.iter().any(|p| close(*p, [0.0, -1.0, 0.0])));
 }
+
+/// S-012: a reference that brings a large value, nested so that each
+/// level brings the one below many times, is refused before it fills the
+/// memory: 80 KB of text made gigabytes.
+#[test]
+fn s012_references_that_copy_a_large_value_many_times_are_refused() {
+    let mut text = String::from("#usda 1.0\ndef \"A\" {\n    string[] t = [");
+    text.push_str(&vec!["\"x\""; 20_000].join(","));
+    text.push_str("]\n}\n");
+    let mut previous = "A".to_owned();
+    for level in 1..=4 {
+        let name = format!("L{level}");
+        text.push_str(&format!("def \"{name}\" {{\n"));
+        for child in 0..16 {
+            text.push_str(&format!(
+                "    def \"c{child}\" ( references = </{previous}> ) {{}}\n"
+            ));
+        }
+        text.push_str("}\n");
+        previous = name;
+    }
+    assert_eq!(
+        desk_3d::read_layer(text.as_bytes()).err(),
+        Some(Error::TooLarge)
+    );
+}
