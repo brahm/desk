@@ -6,12 +6,14 @@
 # through the accessibility tree, on a virtual display with its own
 # session and accessibility buses. It needs Xvfb, xdotool, D-Bus, AT-SPI
 # and PyGObject, and Sway and wtype for the test on Wayland, which
-# ci/setup-env.sh installs.
+# ci/setup-env.sh installs. With the names of tests, as `slides writer`,
+# it runs those alone.
 
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-cargo build --locked --quiet --package desk-writer --package desk-tables --package desk-convert
+cargo build --locked --quiet --package desk-writer --package desk-tables --package desk-slides \
+    --package desk-convert
 
 # A Python of the system whose PyGObject reads the AT-SPI typelib.
 python=
@@ -41,12 +43,17 @@ export XDG_CONFIG_HOME XDG_DATA_HOME
 XDG_CONFIG_HOME=$(mktemp -d)
 XDG_DATA_HOME=$(mktemp -d)
 
+tests=tests/ui/*.py
+if [[ $# -gt 0 ]]; then
+    tests=$(printf 'tests/ui/%s.py ' "$@")
+fi
+
 xvfb-run --auto-servernum --server-args='-screen 0 1280x900x24' \
     dbus-run-session -- bash -c "
         '$launcher' --launch-immediately &
         sleep 1
         status=0
-        for test in tests/ui/*.py; do
+        for test in $tests; do
             echo \"==> \$test\"
             '$python' -I \"\$test\" || status=1
         done

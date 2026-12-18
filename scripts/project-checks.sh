@@ -68,6 +68,11 @@ step 'Shared functions'
 python3 corpus/inventory/test_shared.py
 python3 corpus/inventory/shared.py --check
 
+# The shared window reads the profile of an app and never asks which app
+# is running (D-058, rule 34; docs/specs/B-165-shared-window.md, AC-2).
+step 'No app named in desk-ui'
+python3 ci/check-app-names.py
+
 # Every approved mockup of docs/mockups has its row of screens.tsv, and
 # every change a row names is in changes.tsv (D-064).
 step 'Approved mockups'

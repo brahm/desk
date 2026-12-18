@@ -10,7 +10,7 @@
 use adw::prelude::*;
 use gtk::gio;
 
-use crate::AppInfo;
+use crate::Profile;
 use crate::formatting;
 use crate::i18n::tr;
 
@@ -44,9 +44,10 @@ pub(super) struct Header {
 }
 
 impl Header {
-    pub fn new(info: AppInfo, opens: Option<Filters>, navigation: &gio::Menu) -> Self {
-        let title = adw::WindowTitle::new(info.name, "");
-        let slides = crate::is_slides(info);
+    pub fn new(profile: &Profile, navigation: &gio::Menu) -> Self {
+        let opens = profile.files.map(|o| o.filters);
+        let title = adw::WindowTitle::new(profile.info.name, "");
+        let slides = profile.presents();
         let (view, insert) = if slides {
             (
                 super::slides::view_menu(navigation),
@@ -121,7 +122,7 @@ impl Header {
         start.append(&objects);
         header.pack_start(&start);
 
-        let main = main_menu(info, opens, &view);
+        let main = main_menu(profile, opens, &view);
         let menu_button = gtk::MenuButton::builder()
             .icon_name("open-menu-symbolic")
             .menu_model(&main)
@@ -246,7 +247,7 @@ fn object_button(icon: &str, label: &str, action: &str) -> gtk::Button {
 /// saves itself, and its versions are browsed from here (D-001, DOC-11);
 /// Ctrl+S keeps a version. `opens` holds the kinds of document the app
 /// opens, when it opens documents.
-pub(super) fn main_menu(info: AppInfo, opens: Option<Filters>, view: &gio::Menu) -> gio::Menu {
+pub(super) fn main_menu(profile: &Profile, opens: Option<Filters>, view: &gio::Menu) -> gio::Menu {
     let menu = gio::Menu::new();
     let file = gio::Menu::new();
     if let Some(filters) = opens {
@@ -311,11 +312,11 @@ pub(super) fn main_menu(info: AppInfo, opens: Option<Filters>, view: &gio::Menu)
     help.append(Some(&tr("_Preferences")), Some("app.preferences"));
     help.append(Some(&tr("_Keyboard Shortcuts")), Some("win.shortcuts"));
     // The guide, in Yelp, as GNOME apps have it (INT-23, D-016).
-    if crate::has_help(info) {
+    if profile.guide {
         help.append(Some(&tr("_Help")), Some("app.help"));
     }
     help.append(
-        Some(&tr("_About {app}").replace("{app}", info.name)),
+        Some(&tr("_About {app}").replace("{app}", profile.info.name)),
         Some("app.about"),
     );
     menu.append_section(None, &help);
@@ -684,13 +685,9 @@ mod tests {
         // Open Recent reads the recent files of GTK, which needs a display.
         let found = crate::with_gtk(|| {
             const OPENS: Filters = &[("Word Documents", &["docx"])];
-            let info = crate::AppInfo {
-                id: "br.com.brahm.Desk.Writer",
-                name: "Desk Writer",
-                version: "0",
-            };
-            let main = main_menu(info, Some(OPENS), &gio::Menu::new());
-            let none = main_menu(info, None, &gio::Menu::new());
+            let profile = crate::profile::tests::profile("Desk", crate::ContainerKind::Pages);
+            let main = main_menu(&profile, Some(OPENS), &gio::Menu::new());
+            let none = main_menu(&profile, None, &gio::Menu::new());
             (recent_in(&main).is_some(), recent_in(&none).is_none())
         });
         match found {

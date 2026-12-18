@@ -9295,6 +9295,28 @@ shows such a command dimmed. A user learns that the command exists.
 *Consequences:* the command register of C1 (B-168) gives the search the
 rule of each command. How the menu search of Pages 16.0 shows such a
 command was not read on the Mac, which this session could not reach.
+
+**C1 starts with the profile (18 December).** *What was done:* phase SA
+ended, and the first part of C1 was built. An app now starts with
+`desk_ui::run(profile)`. The profile is static data that each app
+writes in its `main`: its id and name, the container of its documents
+(pages, sheets or slides), how it opens and saves, whether it has a
+guide, and the keys of the commands it alone has. `is_slides` and
+`has_help`, which found the app by the end of its id, are gone, and so
+is `run_tables`. *Decision:* a field enters the profile in the part that
+first reads it, not all at once. *Why:* a field nobody reads yet cannot
+be tested, and the plan already names where each one comes. *Decision:*
+the shared code may ask what the documents hold, pages, sheets or
+slides, and never which app runs. *Why:* the presenter notes belong to
+a presentation, whichever app shows one (D-059). *What followed:*
+`ci/check-app-names.py` fails when the shared code names an app outside
+its tests, as a step of the project checks. Desk Slides gained its
+first test through the accessibility tree, for the keys that moved to
+its profile. The plan of C1 took the eleven rows that the audit left
+for it. *Consequences:* no screen changes yet. Desk Tables still opens
+its own window, from inside `run`, until part 5. B-165 and B-195 stay
+open: the window still has 20 checks of the slides to move to the
+profile in parts 2 to 4.
 ### The survey of Keynote 16.0 against Desk Slides (17 December)
 
 The maker asked for the same check for Desk Slides before phase S1
