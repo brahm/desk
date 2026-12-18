@@ -6,8 +6,8 @@
 //! Desk Slides aims at feature parity and document compatibility with
 //! Keynote '09, and saves documents as ODF presentations.
 
-use desk_ui::AppInfo;
 use desk_ui::gtk::glib;
+use desk_ui::{AppInfo, ContainerKind, Profile};
 
 const APP: AppInfo = AppInfo {
     id: "br.com.brahm.Desk.Slides",
@@ -15,8 +15,24 @@ const APP: AppInfo = AppInfo {
     version: env!("CARGO_PKG_VERSION"),
 };
 
+/// What the shared window reads to be the window of Desk Slides. It
+/// opens and saves no file yet, so a window starts a presentation.
+static PROFILE: Profile = Profile {
+    info: APP,
+    container: ContainerKind::Slides,
+    files: None,
+    guide: false,
+    // The shortcuts approved on 14/11/2026: Ctrl+M for a new slide,
+    // Ctrl+Shift+H to skip it and F5 to play (KGNM-11).
+    keys: &[
+        ("win.new-slide", &["<Control>m"]),
+        ("win.skip-slide", &["<Control><Shift>h"]),
+        ("win.play", &["F5"]),
+    ],
+};
+
 fn main() -> glib::ExitCode {
-    desk_ui::run(APP, None)
+    desk_ui::run(&PROFILE)
 }
 
 #[cfg(test)]
@@ -26,6 +42,16 @@ mod tests {
     #[test]
     fn app_id_is_valid() {
         assert!(gio::Application::id_is_valid(super::APP.id));
+    }
+
+    #[test]
+    fn int_23_the_profile_has_a_guide_when_one_is_installed_under_its_id() {
+        // F1 and Help open the guide that ci/update-help.sh installs under
+        // the id of the app (INT-23, D-016, B-165 AC-1).
+        let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+        let script = std::fs::read_to_string(root.join("ci/update-help.sh")).unwrap();
+        let installed = script.contains(&format!("app={}\n", super::APP.id));
+        assert_eq!(super::PROFILE.guide, installed);
     }
 
     #[test]

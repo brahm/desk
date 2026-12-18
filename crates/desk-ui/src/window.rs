@@ -34,7 +34,7 @@ use crate::styles_drawer::StylesDrawer;
 use crate::tabs::{Frame, FramePage};
 use crate::view::DocumentView;
 use crate::writing_tools::{self, Lookup};
-use crate::{AppInfo, OpenError, Opener, Protection};
+use crate::{OpenError, Opener, Profile, Protection};
 
 pub(crate) use objects::OBJECT_ACCELS;
 pub(crate) use tables::TABLE_ACCELS;
@@ -102,7 +102,8 @@ pub struct DocumentWindow {
     /// The actions of the document (`win.`), which the window answers
     /// while its tab is in sight (see tabs.rs).
     actions: gio::SimpleActionGroup,
-    info: AppInfo,
+    /// The profile of the app, with its `files` beside it.
+    profile: &'static Profile,
     opener: Option<&'static Opener>,
     title: adw::WindowTitle,
     toolbar_view: adw::ToolbarView,
@@ -432,33 +433,25 @@ impl DocumentWindow {
 
     /// A new, empty document in a tab of the window in front, or in a new
     /// window when the app has none.
-    pub fn new(app: &adw::Application, info: AppInfo, opener: Option<&'static Opener>) -> Rc<Self> {
-        let frame = Frame::active(app).unwrap_or_else(|| Self::new_frame(app, info, opener));
-        Self::new_in(&frame, info, opener)
+    pub fn new(app: &adw::Application, profile: &'static Profile) -> Rc<Self> {
+        let frame = Frame::active(app).unwrap_or_else(|| Self::new_frame(app, profile));
+        Self::new_in(&frame, profile)
     }
 
     /// A new, empty document in a new window (New Window).
-    pub fn new_window(
-        app: &adw::Application,
-        info: AppInfo,
-        opener: Option<&'static Opener>,
-    ) -> Rc<Self> {
-        let frame = Self::new_frame(app, info, opener);
-        Self::new_in(&frame, info, opener)
+    pub fn new_window(app: &adw::Application, profile: &'static Profile) -> Rc<Self> {
+        let frame = Self::new_frame(app, profile);
+        Self::new_in(&frame, profile)
     }
 
     /// A new window of the app, whose overview opens a new document.
-    fn new_frame(
-        app: &adw::Application,
-        info: AppInfo,
-        opener: Option<&'static Opener>,
-    ) -> Rc<Frame> {
-        let frame = Frame::new(app, info.name);
+    fn new_frame(app: &adw::Application, profile: &'static Profile) -> Rc<Frame> {
+        let frame = Frame::new(app, profile.info.name);
         let weak = Rc::downgrade(&frame);
         frame.set_new_tab(move || {
             let frame = weak.upgrade()?;
-            let document = Self::new_in(&frame, info, opener);
-            if opener.is_some() {
+            let document = Self::new_in(&frame, profile);
+            if profile.files.is_some() {
                 document.new_as_preferred();
             }
             document.tab.get().cloned()
@@ -467,11 +460,12 @@ impl DocumentWindow {
     }
 
     /// A new, empty document in a new tab of `frame`.
-    fn new_in(frame: &Rc<Frame>, info: AppInfo, opener: Option<&'static Opener>) -> Rc<Self> {
-        let is_slides = crate::is_slides(info);
+    fn new_in(frame: &Rc<Frame>, profile: &'static Profile) -> Rc<Self> {
+        let (info, opener) = (profile.info, profile.files);
+        let presents = profile.presents();
         // The controls over the document, and Go to Page in the View menu
         // (step 3 of M+).
-        let controls = crate::document_controls::Controls::new_for(is_slides);
+        let controls = crate::document_controls::Controls::new_for(presents);
         let header::Header {
             header,
             title,
@@ -485,7 +479,7 @@ impl DocumentWindow {
             shape_button,
             find_toggle,
             menu_button,
-        } = header::Header::new(info, opener.map(|o| o.filters), &controls.navigation);
+        } = header::Header::new(profile, &controls.navigation);
         let shape_library = crate::shape_popover::ShapePopover::new();
         shape_button.set_popover(Some(shape_library.popover()));
         let leave_fullscreen = gtk::Button::builder()
@@ -594,7 +588,7 @@ impl DocumentWindow {
         pages.attach(view.widget(), 1, 1, 1, 1);
         // Desk Slides has the presenter notes under the slide, and the
         // light table in its place (KINT-05, KINT-09).
-        let slides = is_slides.then(|| slides::Slides::new(editor_of()));
+        let slides = presents.then(|| slides::Slides::new(editor_of()));
         let toasts = adw::ToastOverlay::new();
         if let Some(slides) = &slides {
             let column = gtk::Box::builder()
@@ -741,7 +735,7 @@ impl DocumentWindow {
         // The bar of comments and changes, under the header bar as the
         // bars of iWork are in window M+ (REV-02, D-008).
         let review_bar = crate::review_bar::ReviewBar::new();
-        if !is_slides {
+        if !presents {
             toolbar_view.add_top_bar(review_bar.widget());
         }
         let drawing_bar = crate::drawing_bar::DrawingBar::new(editor_of());
@@ -795,7 +789,7 @@ impl DocumentWindow {
                 // The buttons of the objects go into the Insert menu
                 // (INT-11).
                 breakpoint.add_setter(&object_buttons, "visible", Some(&false.to_value()));
-                let menu = if is_slides {
+                let menu = if presents {
                     slides::insert_menu(true)
                 } else {
                     header::insert_menu(true)
@@ -816,7 +810,7 @@ impl DocumentWindow {
             root,
             tab: std::cell::OnceCell::new(),
             actions: gio::SimpleActionGroup::new(),
-            info,
+            profile,
             opener,
             title,
             toolbar_view,
@@ -1012,7 +1006,7 @@ impl DocumentWindow {
             let shortcuts = gio::SimpleAction::new("shortcuts", None);
             shortcuts.connect_activate(move |_, _| {
                 if let Some(window) = weak.upgrade().map(|this| this.window()) {
-                    if is_slides {
+                    if presents {
                         crate::shortcuts::slides_dialog().present(Some(&window));
                     } else {
                         crate::shortcuts::dialog(opens).present(Some(&window));
@@ -1046,7 +1040,7 @@ impl DocumentWindow {
         }
         // A window of Desk Slides starts a presentation at once, until the
         // theme chooser comes in phase 3.
-        if is_slides && opener.is_none() {
+        if presents && opener.is_none() {
             this.show_new_presentation();
         }
         WINDOWS.with(|w| w.borrow_mut().push(this.clone()));
@@ -3387,7 +3381,7 @@ impl DocumentWindow {
                 ) else {
                     return;
                 };
-                let window = Self::new(&app, self.info, Some(opener));
+                let window = Self::new(&app, self.profile);
                 window.show();
                 // The bookmark is found once the document opens, after
                 // its password when it has one.
@@ -3432,7 +3426,7 @@ impl DocumentWindow {
                 || self.name.borrow().clone(),
                 |s| s.to_string_lossy().into_owned(),
             );
-        let copy = DocumentWindow::new(&app, self.info, self.opener);
+        let copy = DocumentWindow::new(&app, self.profile);
         // A duplicate keeps the password, as in Pages (W026).
         *copy.protection.borrow_mut() = self.protection.borrow().clone();
         copy.load_untitled(editor.document(), copy_name(&stem));
@@ -3453,7 +3447,7 @@ impl DocumentWindow {
         };
         match crate::mail_merge::merged(&editor) {
             Ok(merged) => {
-                let window = DocumentWindow::new(&app, self.info, self.opener);
+                let window = DocumentWindow::new(&app, self.profile);
                 window.load_untitled(merged, tr("Merged Document"));
                 window.view.set_zoom(self.view.zoom());
                 window.window().present();
@@ -3771,7 +3765,7 @@ impl DocumentWindow {
             Rc::new(move |password| crate::open_document(opener, &path, password)),
             known,
             Box::new(move |this, shown, protection| {
-                let copy = DocumentWindow::new(&app, this.info, this.opener);
+                let copy = DocumentWindow::new(&app, this.profile);
                 // The copy keeps the password of the version (W026).
                 *copy.protection.borrow_mut() = protection;
                 copy.load_untitled(shown.document, name);
@@ -4083,7 +4077,11 @@ impl DocumentWindow {
             let mut menus: Vec<(String, gio::MenuModel)> = [
                 (
                     tr("Main Menu"),
-                    header::main_menu(this.info, this.opener.map(|o| o.filters), &gio::Menu::new()),
+                    header::main_menu(
+                        this.profile,
+                        this.opener.map(|o| o.filters),
+                        &gio::Menu::new(),
+                    ),
                 ),
                 (tr("Main Menu"), header::more_commands(opens)),
                 (tr("View"), view),

@@ -77,6 +77,7 @@ mod page_templates_pane;
 mod password;
 mod picture_pane;
 mod preferences;
+mod profile;
 mod properties;
 mod record_dialog;
 mod recorder;
@@ -137,13 +138,6 @@ pub struct AppInfo {
     pub version: &'static str,
 }
 
-/// Whether an app has a guide in Mallard, installed under its id, which
-/// F1 and Help in the main menu open in Yelp (INT-23, D-016). Desk Writer
-/// has one; the guides of the other apps come with their own phases.
-pub(crate) fn has_help(info: AppInfo) -> bool {
-    info.id.ends_with(".Writer")
-}
-
 /// Opens the guide of an app, at its first page, in the help browser of
 /// the desktop; a desktop without one says so.
 ///
@@ -185,12 +179,6 @@ fn show_help(app: &adw::Application, info: AppInfo) {
         dialog.add_response("close", &tr("_Close"));
         dialog.present(parent.as_ref());
     });
-}
-
-/// Whether an app is Desk Slides, whose window shows presentations
-/// (KINT-05).
-pub(crate) fn is_slides(info: AppInfo) -> bool {
-    info.id.ends_with(".Slides")
 }
 
 /// A document that an app read, and what the reading left out.
@@ -643,11 +631,17 @@ pub fn substitution(choice: &FontChoice) -> String {
         .replace("{used}", &choice.used)
 }
 
-pub use tables::run as run_tables;
+pub use profile::{ContainerKind, Keys, Profile};
 
-/// Runs the app until its last window closes, and returns its exit code.
-/// An app that opens documents passes how it does.
-pub fn run(info: AppInfo, opener: Option<&'static Opener>) -> gtk::glib::ExitCode {
+/// Runs the app of `profile` until its last window closes, and returns
+/// its exit code (B-165 AC-1).
+pub fn run(profile: &'static Profile) -> gtk::glib::ExitCode {
+    let (info, opener) = (profile.info, profile.files);
+    // TODO(B-165): Desk Tables has a window of its own until part 5 of
+    // phase C1 gives the shared window its sheets.
+    if profile.container == ContainerKind::Sheets {
+        return tables::run(info);
+    }
     register_icons();
     if let Some(format) = opener.and_then(|o| o.objects) {
         let _ = OBJECTS_FORMAT.set(format);
@@ -671,7 +665,7 @@ pub fn run(info: AppInfo, opener: Option<&'static Opener>) -> gtk::glib::ExitCod
             gtk::Widget::set_default_direction(gtk::TextDirection::Rtl);
         }
         load_css();
-        add_actions(app, info, opener);
+        add_actions(app, profile);
         // The text fields compose dead keys on Wayland without an input
         // method (B-111).
         app.connect_window_added(|_, window| compose::attach(window));
@@ -695,21 +689,15 @@ pub fn run(info: AppInfo, opener: Option<&'static Opener>) -> gtk::glib::ExitCod
             app.set_accels_for_action("win.properties", &["<Alt>Return"]);
         }
         app.set_accels_for_action("win.fullscreen", &["F11"]);
-        if is_slides(info) {
-            // The shortcuts of Desk Slides approved on 14/11/2026: Ctrl+M
-            // for a new slide, Ctrl+Shift+H to skip it and F5 to play
-            // (KGNM-11). Ctrl+N starts a presentation too, until it can
-            // be saved.
-            app.set_accels_for_action("win.new-slide", &["<Control>m"]);
-            app.set_accels_for_action("win.skip-slide", &["<Control><Shift>h"]);
-            app.set_accels_for_action("win.play", &["F5"]);
-            if opener.is_none() {
-                app.set_accels_for_action("app.new-tab", &["<Control>n", "<Control>t"]);
-            }
-        } else {
-            // ⇧⌘H in Pages 15.4 (PXV-19); Desk Slides has Ctrl+Shift+H
-            // for Skip Slide.
-            app.set_accels_for_action("win.insert-highlight", &["<Control><Shift>h"]);
+        if opener.is_none() {
+            // An app that saves no file yet starts a new document in a
+            // tab with Ctrl+N and Ctrl+T.
+            app.set_accels_for_action("app.new-tab", &["<Control>n", "<Control>t"]);
+        }
+        // The keys of what the app alone has: Ctrl+Shift+H is Highlight
+        // in one app (PXV-19) and Skip Slide in another (KGNM-11).
+        for (action, keys) in profile.keys {
+            app.set_accels_for_action(action, keys);
         }
         for (action, keys) in [
             ("win.bold", &["<Control>b"][..]),
@@ -770,9 +758,9 @@ pub fn run(info: AppInfo, opener: Option<&'static Opener>) -> gtk::glib::ExitCod
         app.set_accels_for_action("win.special-characters", &["<Control>period"]);
     });
     app.connect_activate(move |app| {
-        let window = DocumentWindow::new(app, info, opener);
+        let window = DocumentWindow::new(app, profile);
         window.show();
-        offer_recovery(app, info, opener, &window);
+        offer_recovery(app, profile, &window);
     });
     // Files opened from outside: by double click, from the recent files or
     // by dropping them on the icon of the app (DOC-03).
@@ -780,11 +768,11 @@ pub fn run(info: AppInfo, opener: Option<&'static Opener>) -> gtk::glib::ExitCod
         let Some(opener) = opener else { return };
         for file in files {
             if let Some(path) = file.path() {
-                open_in_window(app, info, opener, &path);
+                open_in_window(app, profile, opener, &path);
             }
         }
         if let Some(window) = DocumentWindow::last() {
-            offer_recovery(app, info, Some(opener), &window);
+            offer_recovery(app, profile, &window);
         }
     });
 
@@ -835,9 +823,13 @@ fn load_css() {
 }
 
 /// Opens a document in an empty window, or in a new one.
-fn open_in_window(app: &adw::Application, info: AppInfo, opener: &'static Opener, path: &Path) {
-    let window = DocumentWindow::find_empty()
-        .unwrap_or_else(|| DocumentWindow::new(app, info, Some(opener)));
+fn open_in_window(
+    app: &adw::Application,
+    profile: &'static Profile,
+    opener: &'static Opener,
+    path: &Path,
+) {
+    let window = DocumentWindow::find_empty().unwrap_or_else(|| DocumentWindow::new(app, profile));
     window.show();
     window.load(opener, path);
 }
@@ -862,7 +854,8 @@ fn register_icons() {
     });
 }
 
-fn add_actions(app: &adw::Application, info: AppInfo, opener: Option<&'static Opener>) {
+fn add_actions(app: &adw::Application, profile: &'static Profile) {
+    let (info, opener) = (profile.info, profile.files);
     let about = gio::ActionEntry::builder("about")
         .activate(move |app: &adw::Application, _, _| show_about(app, info))
         .build();
@@ -881,14 +874,14 @@ fn add_actions(app: &adw::Application, info: AppInfo, opener: Option<&'static Op
         .build();
     let new_window = gio::ActionEntry::builder("new-window")
         .activate(move |app: &adw::Application, _, _| {
-            DocumentWindow::new_window(app, info, opener).show();
+            DocumentWindow::new_window(app, profile).show();
         })
         .build();
     // A new document in a tab of the window in front: Desk Slides, until
     // it opens files, starts a presentation in it.
     let new_tab = gio::ActionEntry::builder("new-tab")
         .activate(move |app: &adw::Application, _, _| {
-            DocumentWindow::new(app, info, opener).show();
+            DocumentWindow::new(app, profile).show();
         })
         .build();
     // Ctrl+N starts a document from the template of the preference For
@@ -896,7 +889,7 @@ fn add_actions(app: &adw::Application, info: AppInfo, opener: Option<&'static Op
     // chooser; a new window shows the chooser (INT-01, W019).
     let new_document = gio::ActionEntry::builder("new-document")
         .activate(move |app: &adw::Application, _, _| {
-            let window = DocumentWindow::new(app, info, opener);
+            let window = DocumentWindow::new(app, profile);
             window.new_as_preferred();
             window.show();
         })
@@ -908,7 +901,7 @@ fn add_actions(app: &adw::Application, info: AppInfo, opener: Option<&'static Op
             }
         })
         .build();
-    if has_help(info) {
+    if profile.guide {
         let help = gio::ActionEntry::builder("help")
             .activate(move |app: &adw::Application, _, _| show_help(app, info))
             .build();
@@ -926,7 +919,7 @@ fn add_actions(app: &adw::Application, info: AppInfo, opener: Option<&'static Op
     ]);
     if let Some(opener) = opener {
         let open = gio::ActionEntry::builder("open")
-            .activate(move |app: &adw::Application, _, _| show_open_dialog(app, info, opener))
+            .activate(move |app: &adw::Application, _, _| show_open_dialog(app, profile, opener))
             .build();
         // Open Recent in the main menu names a document by its URI.
         let open_recent = gio::ActionEntry::builder("open-recent")
@@ -936,7 +929,7 @@ fn add_actions(app: &adw::Application, info: AppInfo, opener: Option<&'static Op
                     .and_then(|u| u.get::<String>())
                     .and_then(|u| gio::File::for_uri(&u).path())
                 {
-                    open_in_window(app, info, opener, &path);
+                    open_in_window(app, profile, opener, &path);
                 }
             })
             .build();
@@ -953,11 +946,11 @@ thread_local! {
 /// Recover opens each in a window as a new document, Discard drops them.
 fn offer_recovery(
     app: &adw::Application,
-    info: AppInfo,
-    opener: Option<&'static Opener>,
+    profile: &'static Profile,
     over: &std::rc::Rc<DocumentWindow>,
 ) {
-    if opener.is_none() || RECOVERY_OFFERED.with(|o| o.replace(true)) {
+    let info = profile.info;
+    if profile.files.is_none() || RECOVERY_OFFERED.with(|o| o.replace(true)) {
         return;
     }
     let drafts = recovery::leftovers();
@@ -1006,7 +999,7 @@ fn offer_recovery(
                 let window = if first.is_empty() {
                     first.clone()
                 } else {
-                    DocumentWindow::new(&app, info, opener)
+                    DocumentWindow::new(&app, profile)
                 };
                 if window.recover(draft) {
                     window.show();
@@ -1017,7 +1010,7 @@ fn offer_recovery(
 }
 
 /// The Open dialog, through the file chooser portal in Flatpak (DOC-03).
-fn show_open_dialog(app: &adw::Application, info: AppInfo, opener: &'static Opener) {
+fn show_open_dialog(app: &adw::Application, profile: &'static Profile, opener: &'static Opener) {
     let (filters, all) = document_filters(opener);
     let dialog = gtk::FileDialog::builder()
         .title(tr("Open a Document"))
@@ -1031,7 +1024,7 @@ fn show_open_dialog(app: &adw::Application, info: AppInfo, opener: &'static Open
         let Ok(files) = result else { return };
         for file in files.iter::<gio::File>().flatten() {
             if let Some(path) = file.path() {
-                open_in_window(&app, info, opener, &path);
+                open_in_window(&app, profile, opener, &path);
             }
         }
     });
@@ -1117,26 +1110,6 @@ pub(crate) fn with_gtk<R: Send + 'static>(
 #[cfg(test)]
 mod tests {
     use super::*;
-
-    #[test]
-    fn int_23_writer_has_its_guide_under_its_id() {
-        let writer = AppInfo {
-            id: "br.com.brahm.Desk.Writer",
-            name: "Desk Writer",
-            version: "0",
-        };
-        let slides = AppInfo {
-            id: "br.com.brahm.Desk.Slides",
-            ..writer
-        };
-        assert!(has_help(writer));
-        assert!(!has_help(slides));
-        // The guide is installed under the id that help: names.
-        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
-        assert!(root.join("help/C/index.page").is_file());
-        let script = std::fs::read_to_string(root.join("ci/update-help.sh")).unwrap();
-        assert!(script.contains(&format!("app={}\n", writer.id)));
-    }
 
     #[test]
     fn a_file_is_written_whole_without_following_links() {
