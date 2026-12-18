@@ -28,7 +28,6 @@ pub enum ContainerKind {
 pub type Keys = (&'static str, &'static [&'static str]);
 
 /// What the shared window needs to know about an app.
-#[derive(Clone, Copy)]
 pub struct Profile {
     /// The id, the name and the version of the app.
     pub info: AppInfo,

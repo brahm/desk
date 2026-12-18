@@ -102,9 +102,8 @@ pub struct DocumentWindow {
     /// The actions of the document (`win.`), which the window answers
     /// while its tab is in sight (see tabs.rs).
     actions: gio::SimpleActionGroup,
-    /// The profile of the app, with its `files` beside it.
+    /// The profile of the app: what it is, and how it opens and saves.
     profile: &'static Profile,
-    opener: Option<&'static Opener>,
     title: adw::WindowTitle,
     toolbar_view: adw::ToolbarView,
     header: adw::HeaderBar,
@@ -811,7 +810,6 @@ impl DocumentWindow {
             tab: std::cell::OnceCell::new(),
             actions: gio::SimpleActionGroup::new(),
             profile,
-            opener,
             title,
             toolbar_view,
             header,
@@ -1063,7 +1061,7 @@ impl DocumentWindow {
     /// DOC-02): from a template, or none, leaving the template chooser
     /// in sight.
     pub fn new_as_preferred(self: &Rc<Self>) {
-        let Some(opener) = self.opener else {
+        let Some(opener) = self.profile.files else {
             self.new_from_blank();
             return;
         };
@@ -1140,7 +1138,7 @@ impl DocumentWindow {
     /// that saves itself loses nothing (DOC-11).
     fn needs_saving(&self) -> bool {
         // Desk Slides saves presentations with phase 1 of its plan.
-        self.opener.is_some()
+        self.profile.files.is_some()
             && !self.autosaves()
             && self
                 .editor()
@@ -1157,7 +1155,7 @@ impl DocumentWindow {
 
     /// How the document is saved now.
     fn route(&self) -> SaveRoute {
-        let in_place = self.opener.is_some()
+        let in_place = self.profile.files.is_some()
             && self
                 .path
                 .borrow()
@@ -1240,7 +1238,7 @@ impl DocumentWindow {
         let Some(path) = self.path.borrow().clone() else {
             return;
         };
-        let (Some(opener), Some(editor)) = (self.opener, self.editor()) else {
+        let (Some(opener), Some(editor)) = (self.profile.files, self.editor()) else {
             return;
         };
         if !self.autosaves() || !editor.is_modified() {
@@ -1876,7 +1874,7 @@ impl DocumentWindow {
         // A password is set, or changed and removed, in an app that saves
         // documents (W026); a locked document takes no Undo or Redo
         // (W027).
-        let saves = has_document && self.opener.is_some();
+        let saves = has_document && self.profile.files.is_some();
         let protected = self.protection.borrow().is_some();
         self.enable("set-password", saves && !protected);
         self.enable("change-password", saves && protected);
@@ -1890,16 +1888,16 @@ impl DocumentWindow {
         // Only an app that saves templates saves one (W023).
         self.enable(
             "save-as-template",
-            has_document && self.opener.is_some_and(|o| o.template.is_some()),
+            has_document && self.profile.files.is_some_and(|o| o.template.is_some()),
         );
         // Only an app that writes Word documents exports to Word.
         self.enable(
             "export-word",
-            has_document && self.opener.is_some_and(|o| o.word.is_some()),
+            has_document && self.profile.files.is_some_and(|o| o.word.is_some()),
         );
         self.enable(
             "export-epub",
-            has_document && self.opener.is_some_and(|o| o.epub.is_some()),
+            has_document && self.profile.files.is_some_and(|o| o.epub.is_some()),
         );
         // Paste Style is off until a style is copied, as in Pages.
         let copied = COPIED_STYLE.with(|c| c.borrow().is_some());
@@ -2234,7 +2232,7 @@ impl DocumentWindow {
     /// Whether a file can be saved over as it is: one of the kind the app
     /// saves. Another, such as a Pages document, is saved as a new file.
     fn saves_in_place(&self, path: &Path) -> bool {
-        self.opener.is_some_and(|opener| {
+        self.profile.files.is_some_and(|opener| {
             path.extension()
                 .and_then(|e| e.to_str())
                 .is_some_and(|e| e.eq_ignore_ascii_case(opener.saves.1))
@@ -2267,7 +2265,7 @@ impl DocumentWindow {
     /// Writes the document as [`Self::write_document`] does, with the
     /// writes on other threads already waited for.
     fn write_held(&self, path: &Path, named: &Path, as_final: bool) -> bool {
-        let (Some(opener), Some(editor)) = (self.opener, self.editor()) else {
+        let (Some(opener), Some(editor)) = (self.profile.files, self.editor()) else {
             return false;
         };
         let Some((document, preview)) = self.copy_to_save(&editor, named, as_final) else {
@@ -2507,7 +2505,7 @@ impl DocumentWindow {
     /// Templates of the template chooser, or saves it as a template file,
     /// as Pages 15.4 asks.
     fn save_as_template(self: &Rc<Self>) {
-        let Some(format) = self.opener.and_then(|o| o.template) else {
+        let Some(format) = self.profile.files.and_then(|o| o.template) else {
             return;
         };
         let dialog = adw::AlertDialog::new(
@@ -2870,7 +2868,7 @@ impl DocumentWindow {
 
     /// Exports the document as a Word document (W172, EXP-06).
     fn export_word(self: &Rc<Self>) {
-        let Some(write) = self.opener.and_then(|o| o.word) else {
+        let Some(write) = self.profile.files.and_then(|o| o.word) else {
             return;
         };
         let folder = self
@@ -2906,7 +2904,7 @@ impl DocumentWindow {
     /// Asks how and where to export the document as an EPUB book, and
     /// writes it there (W032, W174, EXP-09).
     fn export_epub(self: &Rc<Self>) {
-        let Some(write) = self.opener.and_then(|o| o.epub) else {
+        let Some(write) = self.profile.files.and_then(|o| o.epub) else {
             return;
         };
         let Some(editor) = self.editor() else { return };
@@ -2990,7 +2988,7 @@ impl DocumentWindow {
     /// Writes the recovery draft of the document, when it has changes
     /// that are not saved nor in the draft yet.
     fn keep_draft(&self) {
-        let (Some(opener), Some(editor)) = (self.opener, self.editor()) else {
+        let (Some(opener), Some(editor)) = (self.profile.files, self.editor()) else {
             return;
         };
         // A document that saves itself needs no draft (DOC-11).
@@ -3040,7 +3038,7 @@ impl DocumentWindow {
     /// Shows a document that a recovery draft kept, as a new document
     /// with the name it had.
     pub fn recover(self: &Rc<Self>, draft: &crate::recovery::Draft) -> bool {
-        let Some(opener) = self.opener else {
+        let Some(opener) = self.profile.files else {
             return false;
         };
         let name = draft.name();
@@ -3112,7 +3110,9 @@ impl DocumentWindow {
         named: Option<&str>,
         chosen: impl FnOnce(Option<PathBuf>) + 'static,
     ) {
-        let Some(opener) = self.opener else { return };
+        let Some(opener) = self.profile.files else {
+            return;
+        };
         let (kind, extension) = opener.saves;
         let filter = gtk::FileFilter::new();
         filter.set_name(Some(&tr(kind)));
@@ -3176,7 +3176,9 @@ impl DocumentWindow {
     /// this one, and whether they replace the styles with their names
     /// (STY-10).
     fn import_styles(self: &Rc<Self>) {
-        let Some(opener) = self.opener else { return };
+        let Some(opener) = self.profile.files else {
+            return;
+        };
         let (filters, all) = crate::document_filters(opener);
         let dialog = gtk::FileDialog::builder()
             .title(tr("Import Styles"))
@@ -3374,7 +3376,7 @@ impl DocumentWindow {
             Some(window) => window,
             None => {
                 let (Some(opener), Some(app)) = (
-                    self.opener,
+                    self.profile.files,
                     self.window()
                         .application()
                         .and_then(|a| a.downcast::<adw::Application>().ok()),
@@ -3585,7 +3587,7 @@ impl DocumentWindow {
     /// ▸ Last Opened of iWork 15 (DOC-11, DOC-12). Nothing is lost: what
     /// the document holds now is kept as a version first.
     fn revert(self: &Rc<Self>) {
-        let (Some(opener), Some(path)) = (self.opener, self.path.borrow().clone()) else {
+        let (Some(opener), Some(path)) = (self.profile.files, self.path.borrow().clone()) else {
             return;
         };
         // Changes not saved yet are saved first, which keeps the file as
@@ -3646,7 +3648,7 @@ impl DocumentWindow {
     /// Puts an older version in place of the document, keeping what the
     /// document holds now as a version first (DOC-11).
     pub(crate) fn restore(self: &Rc<Self>, version: &crate::versions::Version) {
-        let (Some(opener), Some(path)) = (self.opener, self.path.borrow().clone()) else {
+        let (Some(opener), Some(path)) = (self.profile.files, self.path.borrow().clone()) else {
             return;
         };
         // A file read with losses is not saved over (D-031): its changes
@@ -3751,7 +3753,7 @@ impl DocumentWindow {
         name: String,
     ) {
         let (Some(opener), Some(app)) = (
-            self.opener,
+            self.profile.files,
             self.window()
                 .application()
                 .and_then(|a| a.downcast::<adw::Application>().ok()),
@@ -4062,7 +4064,7 @@ impl DocumentWindow {
         let weak = Rc::downgrade(self);
         search.connect_activate(move |_, _| {
             let Some(this) = weak.upgrade() else { return };
-            let opens = this.opener.is_some();
+            let opens = this.profile.files.is_some();
             let (view, insert) = if this.slides.is_some() {
                 (
                     slides::view_menu(&this.controls.navigation),
@@ -4079,7 +4081,7 @@ impl DocumentWindow {
                     tr("Main Menu"),
                     header::main_menu(
                         this.profile,
-                        this.opener.map(|o| o.filters),
+                        this.profile.files.map(|o| o.filters),
                         &gio::Menu::new(),
                     ),
                 ),
@@ -4164,7 +4166,7 @@ impl DocumentWindow {
         // one, and Rename and Delete, each naming the file of the template.
         let path_actions: [(&str, PathAction); 3] = [
             ("new-from-file", |this, path| {
-                if let Some(opener) = this.opener {
+                if let Some(opener) = this.profile.files {
                     this.load(opener, &path);
                 }
             }),
