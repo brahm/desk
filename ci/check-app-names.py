@@ -34,7 +34,8 @@ TEST_MODULE = re.compile(r'#\[cfg\(test\)\]\s*\n\s*(?:pub(?:\([a-z]+\))? )?mod (
 
 
 def shared_code(text):
-    """The lines of a file outside its test modules, with their numbers."""
+    """The lines of a file with their numbers, up to its first inline test
+    module: the files of desk-ui keep their tests last."""
     cut = len(text)
     for found in TEST_MODULE.finditer(text):
         if found.group(2) == '{':
