@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Desk contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
 id	area	item	in_iwork	target	rule	scope	status	review	phase	note
-T001	3.1 Window, menus and panes	Menu bar	Different	15.4	D-001	In	Partial	the window changes (D-008)	C1	GNOME menus of interface B (NGNM-10); the Organize menu (sort, filter, categories) is missing and comes with phase 5; the shared window is specified in docs/specs/B-165-shared-window.md
+T001	3.1 Window, menus and panes	Menu bar	Different	15.4	D-001	In	Partial	the window changes (D-008)	C1	GNOME menus of interface B (NGNM-10); the Organize menu (sort, filter, categories) is missing and comes with phase 5; the shared window is specified in docs/specs/B-165-shared-window.md; Desk Tables in it in docs/specs/B-165-tables-in-the-shared-window.md, and the command register in docs/specs/B-168-command-register.md
 T002	3.1 Window, menus and panes	Toolbar	Different	15.4	D-001	In	Done	the survey of Numbers 16.0 found no Find & Replace and no Rulers behind a button of the header bar (B-136)	B1	Header bar of interface B (NINT-07)
 T003	3.1 Window, menus and panes	Format bar	Only '09	'09, in the form of the 15	D-002	In	Done	-	B1	What the format bar of the cells held is in the Cell and Text tabs of the Format pane (NINT-08, step 2 of M+)
 T004	3.1 Window, menus and panes	Formula bar	Only '09	'09, in the form of the 15	D-002	In	Partial	the window changes (D-008)	T2	The formula bar is in the window, but the cells have no content yet (NINT-10, phase 4)
@@ -19,7 +19,7 @@ T015	3.1 Window, menus and panes	Full screen	Equal	Equal in both	-	In	Done	-	B1	
 T016	3.1 Window, menus and panes	Several documents	Different	15.4	D-001	In	Done	the survey of Numbers 16.0 found no command that joins the windows in one (B-136)	B1	Documents in tabs of one window, with the tab overview (AdwTabView, step 1 of M+)
 T017	3.1 Window, menus and panes	Dark mode	Only 15	15.4	D-001	In	Done	-	B1	Light/dark style of the system
 T018	3.1 Window, menus and panes	Preferences	Equal	Equal in both	-	In	Done	the survey of Numbers 16.0 found no key for the Preferences, and the settings of the text ruler shown with no effect (B-136)	B1	The Preferences of Writer, without what only text documents have
-T019	3.1 Window, menus and panes	Undo/redo	Equal	Equal in both	-	In	Done	-	B1	Undo and redo (NDOC-08)
+T019	3.1 Window, menus and panes	Undo/redo	Equal	Equal in both	-	In	Done	-	B1	Undo and redo (NDOC-08); the edits as operations of the model are specified in docs/specs/B-166-containers-and-surfaces.md
 T020	3.2 Spreadsheets, templates and files	Template chooser 🌐💲 (in 15)	Different	15.4	D-001	In	Missing	-	C1	Template chooser (phase 8)
 T021	3.2 Spreadsheets, templates and files	New spreadsheet always from the same template	Equal	Equal in both	-	In	Missing	-	C1	Default template (phase 8)
 T022	3.2 Spreadsheets, templates and files	Save	Different	15.4	D-001	In	Missing	-	C1	Tables does not save or open files yet (NDOC-07; ODS belongs to phase 1)
@@ -38,7 +38,7 @@ T034	3.2 Spreadsheets, templates and files	Address Book data	Only '09	'09, in th
 T035	3.2 Spreadsheets, templates and files	Print	Different	15.4, plus what the '09 did	D-001, D-003	In	Missing	-	T5	Print and Print Preview (phase 7)
 T036	3.2 Spreadsheets, templates and files	Send 🌐 (in both)	Different	15.4	D-001	Out: AI, online or paid (D-004)	Out of scope	-	-	Send (online)
 T037	3.2 Spreadsheets, templates and files	Recent files	Equal	Equal in both	-	In	Started	-	C1	GTK recent files in Writer
-T038	3.3 Sheets and pages	Several sheets per spreadsheet	Different (place)	15.4	D-001	In	Partial	-	T1	Several sheets exist, in the switcher of the bottom bar (step 4 of window M+), as the tabs of the 15
+T038	3.3 Sheets and pages	Several sheets per spreadsheet	Different (place)	15.4	D-001	In	Partial	-	T1	Several sheets exist, in the switcher of the bottom bar (step 4 of window M+), as the tabs of the 15; the container of sheets is specified in docs/specs/B-166-containers-and-surfaces.md
 T039	3.3 Sheets and pages	Rename, duplicate, delete, reorder sheets	Equal	Equal in both	-	In	Done	the survey of Numbers 16.0 found no cut, copy and paste of sheets (B-136)	done	Rename, duplicate, delete and reorder sheets (NTAB-02 to NTAB-04)
 T040	3.3 Sheets and pages	Tab color	Only 15	15.4	D-001	In	Missing	-	T1	Tab color
 T041	3.3 Sheets and pages	Hide sheet	Only 15	15.4	D-001	In	Missing	-	T1	Hide sheet

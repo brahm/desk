@@ -12,6 +12,9 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Brought the records up to date with pull requests 456 and 457 (#459)
+* Wrote the plan of phase C1 and the specification of the shared window (#457)
+* Brought the README to the plan of 17 December and the approved mockups (#456)
 * Stored the approved mockups of the plan as the visual reference of the interface (#455)
 * Brought the records up to date with pull request 453 (#454)
 * Replanned Desk around the components the three apps share, with six component phases before the phases of each app (#453)
