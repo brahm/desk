@@ -337,14 +337,22 @@ fn parse(html: &str) -> Vec<Para> {
     let mut skip: Option<String> = None;
     let mut preformatted = 0usize;
     let mut rest = html;
+    // Once no `>` is left, every `<` after is text: looking again for
+    // each would read the rest of the text once per `<`.
+    let mut no_close = false;
     while !rest.is_empty() {
         if let Some(after) = rest.strip_prefix("<!--") {
             rest = after.find("-->").map_or("", |end| &after[end + 3..]);
             continue;
         }
-        if rest.starts_with('<')
-            && let Some(end) = rest.find('>')
-        {
+        let close = if rest.starts_with('<') && !no_close {
+            let close = rest.find('>');
+            no_close = close.is_none();
+            close
+        } else {
+            None
+        };
+        if let Some(end) = close {
             let tag = &rest[1..end];
             rest = &rest[end + 1..];
             let closing = tag.starts_with('/');
@@ -458,9 +466,12 @@ fn parse(html: &str) -> Vec<Para> {
     while out.len() > 1 && out.last().is_some_and(|p| p.runs.is_empty()) {
         out.pop();
     }
-    while out.len() > 1 && out.first().is_some_and(|p| p.runs.is_empty()) {
-        out.remove(0);
-    }
+    let blank = out
+        .iter()
+        .take(out.len() - 1)
+        .take_while(|p| p.runs.is_empty())
+        .count();
+    out.drain(..blank);
     out
 }
 
@@ -698,7 +709,9 @@ fn size(value: &str) -> Option<Length> {
             .or_else(|| number("rem").map(|em| em * 12.0))
             .or_else(|| number("%").map(|p| p * 0.12))
     })?;
-    (points.is_finite() && points > 0.0).then(|| Length::from_pt(points.min(1638.0)))
+    // Text under 1 pt cannot be read, and at 0 pt the layout of a line
+    // with tabs is measured again for each word.
+    (points.is_finite() && points > 0.0).then(|| Length::from_pt(points.clamp(1.0, 1638.0)))
 }
 
 /// A color of HTML or CSS: `#rgb`, `#rrggbb`, `rgb(r, g, b)` or a few
@@ -755,7 +768,8 @@ fn decode(text: &str) -> String {
     while let Some(at) = rest.find('&') {
         out.push_str(&rest[..at]);
         rest = &rest[at..];
-        let end = rest.find(';').filter(|&e| e <= 10);
+        // A reference is short: the `;` is looked for in its first bytes.
+        let end = rest.bytes().take(11).position(|b| b == b';');
         let decoded = end.and_then(|end| {
             let name = &rest[1..end];
             let c = match name {
@@ -801,6 +815,31 @@ fn decode(text: &str) -> String {
 
 #[cfg(test)]
 mod tests {
+    /// S-010: text made of `<`, of `&`, or of blank lines in `pre` is read
+    /// in time that grows with it, not with its square.
+    #[test]
+    fn s010_html_is_read_in_linear_time() {
+        let n = 262_144;
+        for html in [
+            "<".repeat(n),
+            "&".repeat(n),
+            format!("<pre>{}</pre>x", " \n".repeat(n / 2)),
+        ] {
+            let started = std::time::Instant::now();
+            super::read_html(&html).unwrap();
+            assert!(started.elapsed().as_secs() < 5, "{:?}", started.elapsed());
+        }
+    }
+
+    /// S-011: a size too small to read is taken as 1 pt.
+    #[test]
+    fn s011_a_font_size_under_one_point_is_one_point() {
+        let fragment =
+            super::read_html("<span style=\"font-size:0.0001pt\">a</span>").unwrap();
+        let size = fragment.paragraphs[0].runs[0].2.font_size;
+        assert_eq!(size, Some(desk_model::Length::from_pt(1.0)));
+    }
+
     use super::*;
 
     fn runs(fragment: &Fragment) -> Vec<Vec<(String, CharAttrs)>> {
