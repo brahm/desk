@@ -9511,6 +9511,14 @@ the next save. *Consequences:* the interface has one new sentence,
 the screens changes. No test runs a print job yet: the rule that picks
 the message has a unit test, and B-219 asks for the test of the job in
 part 12 of C1, with export and print.
+
+**The maker confirms the plan (19 December).** The maker agreed with
+every recommendation of the replan. D-059 to D-063 are no longer
+assumed decisions: the profile of each app on eight shared components,
+the phases C1 to C6 with the estimate of 206 days, the MCP tools taken
+from the command register, the order of sources for what the screen
+cannot read, and the shape names left out of the comparison. Nothing of
+the plan or of the code changes.
 ### The survey of Keynote 16.0 against Desk Slides (17 December)
 
 The maker asked for the same check for Desk Slides before phase S1
