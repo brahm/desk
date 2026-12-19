@@ -3026,7 +3026,7 @@ def add_page_and_new_style(work):
         )
         activate("sidebar")
 
-        activate("inspector")
+        activate("show-inspector")
         styles = wait_for(
             "the Paragraph Style button",
             lambda: next(

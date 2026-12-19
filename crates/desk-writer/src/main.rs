@@ -13,8 +13,8 @@ use std::path::Path;
 use desk_ui::gtk::glib;
 use desk_ui::i18n::{n_, tr};
 use desk_ui::{
-    AppInfo, ContainerKind, Document, ExportPictures, Fragment, Object, ObjectsFormat, OpenError,
-    Opened, Opener, Profile, Protection,
+    AppInfo, ContainerKind, Document, ExportPictures, Fragment, Level, Object, ObjectsFormat,
+    OpenError, Opened, Opener, Profile, Protection,
 };
 
 const APP: AppInfo = AppInfo {
@@ -31,6 +31,7 @@ static PROFILE: Profile = Profile {
     guide: true,
     // ⇧⌘H in Pages 15.4 (PXV-19).
     keys: &[("win.insert-highlight", &["<Control><Shift>h"])],
+    levels: &[Level::Format, Level::Document],
 };
 
 /// The documents that Desk Writer opens.

@@ -631,6 +631,7 @@ pub fn substitution(choice: &FontChoice) -> String {
         .replace("{used}", &choice.used)
 }
 
+pub use inspector::Level;
 pub use profile::{ContainerKind, Keys, Profile};
 
 /// Runs the app of `profile` until its last window closes, and returns

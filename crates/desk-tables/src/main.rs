@@ -7,7 +7,7 @@
 //! Numbers '09, and saves documents as ODF spreadsheets.
 
 use desk_ui::gtk::glib;
-use desk_ui::{AppInfo, ContainerKind, Profile};
+use desk_ui::{AppInfo, ContainerKind, Level, Profile};
 
 const APP: AppInfo = AppInfo {
     id: "br.com.brahm.Desk.Tables",
@@ -24,6 +24,8 @@ static PROFILE: Profile = Profile {
     files: None,
     guide: false,
     keys: &[],
+    // Desk Tables keeps a window of its own until part 5 of C1.
+    levels: &[Level::Format, Level::Data, Level::Sheet],
 };
 
 fn main() -> glib::ExitCode {
