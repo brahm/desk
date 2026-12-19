@@ -135,7 +135,8 @@ impl Tabs {
             .stack(&stack)
             .homogeneous(true)
             .css_classes(["flat", "desk-inspector-tabs"])
-            // A title cut short says nothing: the Inspector widens first.
+            // A title cut short says nothing: the Inspector widens first,
+            // except in a window narrower than 400 px (shrink_tabs_in).
             .can_shrink(false)
             .margin_start(12)
             .margin_end(12)
@@ -371,6 +372,14 @@ impl Levels {
     }
 
     /// The widget to put at the side of the window.
+    /// Lets the titles of the tabs shrink while `breakpoint` applies: in
+    /// a window too narrow for the Inspector to widen (B-173).
+    pub fn shrink_tabs_in(&self, breakpoint: &adw::Breakpoint) {
+        for tabs in [&self.format, &self.document] {
+            breakpoint.add_setter(&tabs.switcher, "can-shrink", Some(&true.to_value()));
+        }
+    }
+
     pub fn widget(&self) -> &gtk::Box {
         &self.root
     }

@@ -194,8 +194,21 @@ pub(super) fn animation_page() -> gtk::ScrolledWindow {
         .build()
 }
 
-/// The menu of the Add button of the sidebar (KGNM-13): a new slide. The
-/// master slides of the theme join it in phase 3.
+/// Add Slide, in the header bar before Insert, as in the toolbar of
+/// Keynote (KGNM-13, D-066). Its menu is a new slide; the slide layouts
+/// join it in phase S1 (S054).
+pub(super) fn add_slide_button() -> gtk::MenuButton {
+    let label = tr("Add Slide");
+    let button = gtk::MenuButton::builder()
+        .icon_name("list-add-symbolic")
+        .menu_model(&add_slide_menu())
+        .tooltip_text(&label)
+        .build();
+    formatting::labelled(&button, &label);
+    button
+}
+
+/// The menu of Add Slide: a new slide.
 pub(super) fn add_slide_menu() -> gio::Menu {
     let menu = gio::Menu::new();
     menu.append(Some(&tr("_Blank Slide")), Some("win.new-slide"));
@@ -278,9 +291,16 @@ pub(super) fn view_menu(navigation: &gio::Menu) -> gio::Menu {
 
 /// The Insert menu of Desk Slides (KGNM-10): a new slide, the fields that
 /// a slide can show, links and special characters; with `objects`, the
-/// objects too, as a window narrower than 720 px shows them.
-pub(super) fn insert_menu(objects: bool) -> gio::Menu {
+/// objects too, as a window narrower than 720 px shows them; with `add`,
+/// New Slide first, as a window narrower than 400 px has no Add Slide
+/// (D-070).
+pub(super) fn insert_menu(objects: bool, add: bool) -> gio::Menu {
     let menu = gio::Menu::new();
+    let slides = gio::Menu::new();
+    slides.append(Some(&tr("_New Slide")), Some("win.new-slide"));
+    if add {
+        menu.append_section(None, &slides);
+    }
     if objects {
         let items = gio::Menu::new();
         items.append(Some(&tr("_Table")), Some("win.insert-table"));
@@ -294,9 +314,9 @@ pub(super) fn insert_menu(objects: bool) -> gio::Menu {
         items.append(Some(&tr("Co_mment")), Some("win.insert-comment"));
         menu.append_section(None, &items);
     }
-    let slides = gio::Menu::new();
-    slides.append(Some(&tr("_New Slide")), Some("win.new-slide"));
-    menu.append_section(None, &slides);
+    if !add {
+        menu.append_section(None, &slides);
+    }
     let fields = gio::Menu::new();
     fields.append(Some(&tr("Slide _Number")), Some("win.insert-page-number"));
     fields.append(Some(&tr("Slide Co_unt")), Some("win.insert-page-count"));

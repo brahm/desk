@@ -108,10 +108,7 @@ impl ReviewBar {
         tracking.append(&switch);
         tracking.append(&actions);
         bar.append(&tracking);
-        let revealer = gtk::Revealer::builder()
-            .child(&bar)
-            .transition_type(gtk::RevealerTransitionType::SlideDown)
-            .build();
+        let revealer = crate::formatting::bar_revealer(&bar);
         Self {
             revealer,
             label,

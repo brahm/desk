@@ -124,11 +124,7 @@ impl DrawingBar {
             .build();
         done.add_css_class("suggested-action");
         bar.append(&done);
-        let revealer = gtk::Revealer::builder()
-            .child(&bar)
-            .transition_type(gtk::RevealerTransitionType::SlideDown)
-            .reveal_child(false)
-            .build();
+        let revealer = crate::formatting::bar_revealer(&bar);
         let this = Rc::new(Self {
             revealer,
             picks,
