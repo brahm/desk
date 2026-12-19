@@ -792,14 +792,15 @@ fn load_css() {
     provider.load_from_string(
         // The colors are the named ones of Adwaita, which follow the
         // accent, the dark style and high contrast. The section chosen in
-        // the thumbnails has a thin outline and no fill, as in Pages
+        // the thumbnails has an outline and no fill, as in Pages
         // (EST-17), in the accent color in place of its yellow. The
         // controls over the document are pills of the osd style (GNM-13).
         ".desk-document { background-color: color-mix(in srgb, var(--window-fg-color) 10%, transparent); }\n\
          .desk-ruler { background-color: var(--headerbar-bg-color); \
          box-shadow: inset 0 -1px color-mix(in srgb, var(--window-fg-color) 15%, transparent); }\n\
-         .desk-thumb-section { padding: 6px; border: 1px solid transparent; }\n\
+         .desk-thumb-section { padding: 2px; border: 2px solid transparent; border-radius: 5px; }\n\
          .desk-thumb-section.selected { border-color: var(--accent-color); }\n\
+         .desk-thumb-page { background-color: white; box-shadow: 1px 1.5px rgba(0, 0, 0, 0.12); }\n\
          .desk-compact-group { padding-top: 3px; padding-bottom: 3px; }\n\
          .desk-compact-row { min-height: 30px; }\n\
          .desk-inspector-tabs toggle { padding: 0 4px; min-width: 0; }\n\

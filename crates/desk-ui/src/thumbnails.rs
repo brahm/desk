@@ -22,8 +22,12 @@ use crate::formatting::EditorOf;
 use crate::i18n::{tr, trn};
 use crate::view::DocumentView;
 
-/// The width of a page, in pixels.
-const WIDTH: u32 = 120;
+/// The longer side of a page, of a page in a spread and of a slide, in
+/// pixels: a page of A4 about 80 px wide and a slide 132 px wide, as the
+/// mockups of the sidebar draw them.
+const WIDTH: u32 = 112;
+const SPREAD_PAGE_WIDTH: u32 = 58;
+const SLIDE_WIDTH: u32 = 132;
 
 /// A page as its thumbnail shows it: what it draws, its picture and
 /// whether the picture shows it yet (B-059).
@@ -192,8 +196,14 @@ impl Thumbnails {
                 .map(|p| (p.width.to_bits(), p.height.to_bits()))
                 .collect(),
         };
-        // A spread takes the width of one page alone.
-        let width = if shape.facing { WIDTH / 2 - 2 } else { WIDTH };
+        // A spread takes the width of a little more than one page alone.
+        let width = if presentation {
+            SLIDE_WIDTH
+        } else if shape.facing {
+            SPREAD_PAGE_WIDTH
+        } else {
+            WIDTH
+        };
         // The same frames and rows: only the pages that changed are drawn
         // again (B-059).
         if self.shape.borrow().as_ref() == Some(&shape) && self.thumbs.borrow().len() == pages.len()
@@ -234,7 +244,7 @@ impl Thumbnails {
             }
             let picture = gtk::Picture::builder()
                 .can_shrink(false)
-                .css_classes(["card"])
+                .css_classes(["desk-thumb-page"])
                 .halign(gtk::Align::Center)
                 .build();
             // Its size before it is drawn, so that the list does not move
@@ -256,23 +266,42 @@ impl Thumbnails {
             let number = (index + 1).to_string();
             let label = gtk::Label::builder()
                 .label(&number)
-                .css_classes(["caption"])
+                .css_classes(["caption", "dim-label", "numeric"])
                 .build();
+            // A page has its number under it, a slide at its start, as the
+            // mockups of the sidebar draw them (50-sidebar-pages,
+            // 50-sidebar-navigator).
             let item = gtk::Box::builder()
                 .accessible_role(gtk::AccessibleRole::Group)
-                .orientation(gtk::Orientation::Vertical)
+                .orientation(if presentation {
+                    gtk::Orientation::Horizontal
+                } else {
+                    gtk::Orientation::Vertical
+                })
                 .spacing(4)
+                // At the width of its page: a picture given more room
+                // grows with it.
+                .halign(gtk::Align::Center)
                 .build();
-            item.append(&picture);
-            item.append(&label);
+            if presentation {
+                label.set_xalign(1.0);
+                label.set_width_chars(2);
+                label.set_valign(gtk::Align::Start);
+                item.append(&label);
+                item.append(&picture);
+            } else {
+                item.append(&picture);
+                item.append(&label);
+            }
             // The navigator of Desk Slides names slides, and dims those
             // that the presentation skips (KINT-07, KSLD-06).
             let name = if presentation {
                 let name = tr("Slide {n}").replace("{n}", &number);
                 if shape.skipped[index] {
                     picture.set_opacity(0.4);
-                    label.set_label(&tr("{n}, skipped").replace("{n}", &number));
-                    tr("{slide}, skipped").replace("{slide}", &name)
+                    let skipped = tr("{slide}, skipped").replace("{slide}", &name);
+                    item.set_tooltip_text(Some(&skipped));
+                    skipped
                 } else {
                     name
                 }
@@ -432,7 +461,11 @@ impl Thumbnails {
             let (Some(this), Some(target)) = (weak.upgrade(), target.upgrade()) else {
                 return false;
             };
-            if value.get::<String>().ok().as_deref() != Some("desk-sections") {
+            // Only the thumbnails of this app drag the sections selected
+            // (B-192).
+            if drop.current_drop().and_then(|d| d.drag()).is_none()
+                || value.get::<String>().ok().as_deref() != Some("desk-sections")
+            {
                 return false;
             }
             // Before the section, or after it, by the half dropped on.
@@ -659,6 +692,16 @@ impl Thumbnails {
                 gdk::Key::v if control => "paste",
                 gdk::Key::d if control => "duplicate",
                 gdk::Key::a if control => "select-all",
+                // The menu of the thumbnails, as a right click opens it
+                // (AC-14 of B-165).
+                gdk::Key::Menu => {
+                    this.popup_menu(None);
+                    return glib::Propagation::Stop;
+                }
+                gdk::Key::F10 if modifiers.contains(gdk::ModifierType::SHIFT_MASK) => {
+                    this.popup_menu(None);
+                    return glib::Propagation::Stop;
+                }
                 _ => return glib::Propagation::Proceed,
             };
             let _ = this.root.activate_action(&format!("thumbs.{action}"), None);
@@ -668,31 +711,74 @@ impl Thumbnails {
     }
 
     fn connect_menu(self: &Rc<Self>) {
-        let menu = thumbnails_menu();
-        let popover = gtk::PopoverMenu::from_model(Some(&menu));
-        popover.set_parent(&self.list);
-        popover.set_has_arrow(false);
         let click = gtk::GestureClick::builder()
             .button(gdk::BUTTON_SECONDARY)
             .build();
-        click.connect_pressed(move |_, _, x, y| {
-            popover.set_pointing_to(Some(&gdk::Rectangle::new(x as i32, y as i32, 1, 1)));
-            popover.popup();
+        let weak = Rc::downgrade(self);
+        click.connect_pressed(move |gesture, _, x, y| {
+            let Some(this) = weak.upgrade() else { return };
+            let at = gtk::graphene::Point::new(x as f32, y as f32);
+            if let Some(at) = this.list.compute_point(&this.root, &at) {
+                this.popup_menu(Some((at.x(), at.y())));
+            }
+            gesture.set_state(gtk::EventSequenceState::Claimed);
         });
         self.list.add_controller(click);
     }
+
+    /// Opens the menu of the thumbnails at a point of the scrolled list,
+    /// or under the first selected section. The menu hangs from the
+    /// scrolled window, never from the list, whose children are taken
+    /// away each time the thumbnails are drawn again: a menu taken with
+    /// them had no window to open in, and the app ended (B-132, B-174).
+    fn popup_menu(&self, at: Option<(f32, f32)>) {
+        let at = at.or_else(|| {
+            let selected = self.selected.borrow();
+            let frames = self.frames.borrow();
+            let frame = frames
+                .iter()
+                .find(|(section, _)| selected.contains(section))
+                .or(frames.first())?;
+            let bounds = frame.1.compute_bounds(&self.root)?;
+            Some((
+                bounds.x() + bounds.width() / 2.0,
+                bounds.y() + bounds.height() / 2.0,
+            ))
+        });
+        let Some((x, y)) = at else { return };
+        let presentation = self.shape.borrow().as_ref().is_some_and(|s| s.presentation);
+        let popover = gtk::PopoverMenu::from_model(Some(&thumbnails_menu(presentation)));
+        popover.set_parent(&self.root);
+        popover.set_has_arrow(false);
+        popover.set_pointing_to(Some(&gdk::Rectangle::new(x as i32, y as i32, 1, 1)));
+        popover.connect_closed(|popover| {
+            // After the action of the item chosen has run.
+            let popover = popover.clone();
+            glib::idle_add_local_once(move || popover.unparent());
+        });
+        popover.popup();
+    }
 }
 
-/// The context menu of the thumbnails of slides.
-pub(crate) fn thumbnails_menu() -> gio::Menu {
+/// The context menu of the thumbnails: of pages, or of slides with New
+/// Slide and Skip Slide, as the mockup `slides/69-menu-context-slide`
+/// draws it.
+pub(crate) fn thumbnails_menu(presentation: bool) -> gio::Menu {
     let menu = gio::Menu::new();
-    menu.append(Some(&tr("Cu_t")), Some("thumbs.cut"));
-    menu.append(Some(&tr("_Copy")), Some("thumbs.copy"));
-    menu.append(Some(&tr("_Paste")), Some("thumbs.paste"));
-    menu.append(Some(&tr("D_uplicate")), Some("thumbs.duplicate"));
-    menu.append(Some(&tr("_Delete")), Some("thumbs.delete"));
-    let all = gio::Menu::new();
-    all.append(Some(&tr("Select _All")), Some("thumbs.select-all"));
-    menu.append_section(None, &all);
+    let edit = gio::Menu::new();
+    edit.append(Some(&tr("Cu_t")), Some("thumbs.cut"));
+    edit.append(Some(&tr("_Copy")), Some("thumbs.copy"));
+    edit.append(Some(&tr("_Paste")), Some("thumbs.paste"));
+    edit.append(Some(&tr("D_uplicate")), Some("thumbs.duplicate"));
+    edit.append(Some(&tr("_Delete")), Some("thumbs.delete"));
+    menu.append_section(None, &edit);
+    let more = gio::Menu::new();
+    if presentation {
+        more.append(Some(&tr("_New Slide")), Some("win.new-slide"));
+        more.append(Some(&tr("_Skip Slide")), Some("win.skip-slide"));
+    } else {
+        more.append(Some(&tr("Select _All")), Some("thumbs.select-all"));
+    }
+    menu.append_section(None, &more);
     menu
 }

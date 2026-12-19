@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Built the header bar of the shared window by the profile, down to 360 px (B-173, B-176) (#465)
 * Deleted the code nothing uses and stopped dropping two errors (B-199) (#464)
 * Started phase C1: each app gives the shared window a profile (#463)
 * Ran the security and code audits of phase SA and fixed nine findings in the file readers (#461)

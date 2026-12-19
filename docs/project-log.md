@@ -4350,6 +4350,129 @@ paragraph, and objects on a second page.
 
 ### 2026-12-19
 
+#### Built the header bar of the shared window by the profile, down to 360 px (B-173, B-176) (#465)
+
+##### What this changes
+
+Part 2 of phase C1: the header bar of the shared window, as screen
+`01-window` and the narrow screens of the approved mockups draw it
+(B-165, AC-5 to AC-12).
+
+- The Add button comes from the profile: Add Page for a document of
+  pages, Add Slide for a presentation, none for a spreadsheet. Add Slide
+  leaves the header of the sidebar for the header bar, before Insert, so
+  the header of the sidebar has its switcher alone in both apps (D-066).
+- The window follows three breakpoints. Below 720 px the sidebar covers
+  the pages, the six object buttons go into Insert, Open Documents leaves
+  and Insert keeps its icon alone. Below 520 px the Inspector covers the
+  pages too. Below 400 px Find leaves for the main menu and Ctrl+F, Add
+  Page or Add Slide becomes the first row of Insert, and the tabs of the
+  Inspector may shrink, so the window reaches 360 px (D-070).
+- A pane that would cover the pages hides when the window narrows and
+  comes back as it was when there is room, so its button is never
+  pressed over a hidden pane (AC-10).
+- The window could not go below about 925 px because hidden bars kept
+  their width: the review bar, the drawing bar and the four banners now
+  scroll sideways instead of holding the window wide (B-173).
+- The zoom and count menus open from a popover outside the dark pill, so
+  they look like menus (B-176). Desk Slides has the shared zoom menu,
+  with Fit Slide in place of Fit Width and Fit Page (AC-11).
+- `ci/compare-mockup.py` captures a built screen beside its mockup, at
+  the size of `docs/mockups/screens.tsv`, as the mockups were drawn. It
+  writes outside the repository.
+- The two new strings, "_Fit Slide" and "_Find…", are translated in the
+  39 languages.
+
+##### The screens against their mockups
+
+Captured with `ci/compare-mockup.py`, in Desk Writer with
+`corpus/fixtures/odf/plain.odt` and in Desk Slides with a new
+presentation.
+
+| Screen | Header bar | What still differs, and where it went |
+| --- | --- | --- |
+| `writer/01-window`, `slides/01-window` | Same buttons, same order | The Inspector opens hidden (B-223, C1 part 4); the sidebar pages and the Inspector panes are parts 3 and 4 |
+| `*/90-narrow-640`, `*/91-narrow-640-sidebar` | Same | The page or slide is not fitted again (B-222, C2) |
+| `*/92-narrow-500`, `*/93-narrow-500-inspector` | Same | B-222 |
+| `*/94-narrow-360`, `*/95-narrow-360-insert` | Same, in English and in Brazilian Portuguese | Play of Desk Slides stays a split button (B-221, S4) |
+| `slides/67-popover-add-slide` | Add Slide in place | The menu has Blank Slide alone: the slide layouts come in S1 (B-220) |
+| Zoom menu of Desk Slides | Opens as a menu, with Fit Slide | None |
+
+The screens of Desk Tables wait for part 5, which brings it into the
+shared window.
+
+##### Inventory rows and decisions
+
+B-173 and B-176 are done. D-066 and D-070 are built. B-220 to B-223 are
+new. No inventory row changes its state.
+
+##### Decisions assumed
+
+- The Add button follows the container of the profile instead of a field
+  `add` of its own: pages add a page, slides add a slide, and a sheet is
+  added in the bar of sheets. `docs/phases/C1.md` says so.
+- Find shows in the main menu only while the header bar has no room for
+  it, so the main menu of a wide window stays as its mockup
+  (`60-menu-main`). Where no letter of the word is free in the main menu
+  of a language, the item has no access key (17 languages), as two items
+  sharing a key would break GNM-09.
+- The zoom entries of Desk Slides follow AC-11 (Fit Slide) where the
+  View menu of the mockups still lists Fit width and Fit page.
+
+##### How it was tested
+
+- `cargo fmt --all --check` and `cargo clippy --workspace --all-targets
+  --locked -- --deny warnings` are clean.
+- `cargo test --locked --workspace` on a display: 1684 tests pass, with
+  the new `b176_the_zoom_menu_opens_outside_the_dark_pill`, and the
+  access keys of the Insert menu at each width (GNM-09).
+- `ci/ui-test.sh`: the 349 checks of the five UI tests pass, with the new
+  `tests/ui/narrow.py`. It drives Desk Writer and Desk Slides at 1280,
+  640, 500 and 360 px and checks the buttons shown and left out, the
+  sidebar and its button (AC-10), that no button is cut off, Find in the
+  main menu at 360 px, and the window in Brazilian Portuguese at 360 px.
+  After the last fix (the sidebar kept when the window widens) the
+  narrow and Slides tests ran again and pass; the CI runs all of them.
+- The new unit test and `tests/ui/narrow.py` fail on the code of `main`:
+  the menu sits inside the dark pill, and Desk Writer at 640 px still
+  shows the objects.
+- `ci/update-translations.sh --check`: 39 languages, 2381 translated
+  messages each.
+- `KIT_ONLY=1 scripts/check-all.sh` passes.
+- Local code review: 59 of 59 files, five findings, all fixed: the menu
+  of Add Page in Insert shared access keys in 39 languages, Find was not
+  in the main menu under 400 px, the INT-11 test still expected Open
+  Documents, a sidebar opened in a narrow window closed when it widened,
+  and the comparison page did not escape its title.
+- Security review: no trust boundary touched. The window code reads no
+  input; `ci/compare-mockup.py` is a local tool that runs its commands
+  without a shell and writes outside the repository.
+
+##### Risk of merging
+
+Medium. The breakpoints change what every window shows below 720 px,
+and the sidebars now hide themselves as the window narrows. The UI tests
+drive both apps at each width, and the CI runs them again.
+
+##### Left undone
+
+- B-220, phase S1: the slide layouts in the menu of Add Slide.
+- B-221, phase S4: Play as a plain button under 400 px.
+- B-222, phase C2: fitting the page or the slide again when the window
+  narrows.
+- B-223, phase C1 (part 4): a new document opens with the Inspector
+  showing.
+- Nothing was read on the Mac or on the Lion virtual machine: this
+  session has no access to them. The header bar against Pages and
+  Keynote 16.0 (SF-03, SF-05) stays with part 13.
+
+##### Records updated
+
+`docs/backlog/deferred.tsv` (B-173 and B-176 done, B-220 to B-223 new),
+`docs/phases/C1.md`, `docs/inventory/legacy.txt`, and the records of pull
+request 464 in `HISTORY.md`, the log timeline and
+`docs/dashboard/reviews.tsv`.
+
 #### Deleted the code nothing uses and stopped dropping two errors (B-199) (#464)
 
 ##### What this changes

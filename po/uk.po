@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Desk\n"
 "Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
-"POT-Creation-Date: 2026-12-19 17:24+0000\n"
+"POT-Creation-Date: 2026-12-19 18:41+0000\n"
 "PO-Revision-Date: 2026-12-01 06:00+0000\n"
 "Last-Translator: Claude (machine translation, to be reviewed)\n"
 "Language-Team: Ukrainian\n"
@@ -196,7 +196,7 @@ msgstr "Увесь документ"
 #: crates/desk-ui/src/styles_drawer.rs:692
 #: crates/desk-ui/src/styles_drawer.rs:829
 #: crates/desk-ui/src/styles_drawer.rs:902
-#: crates/desk-ui/src/tables/window.rs:802 crates/desk-ui/src/thumbnails.rs:578
+#: crates/desk-ui/src/tables/window.rs:802 crates/desk-ui/src/thumbnails.rs:611
 #: crates/desk-ui/src/window.rs:2122 crates/desk-ui/src/window.rs:2201
 #: crates/desk-ui/src/window.rs:2249 crates/desk-ui/src/window.rs:2425
 #: crates/desk-ui/src/window.rs:2569 crates/desk-ui/src/window.rs:2608
@@ -1499,7 +1499,7 @@ msgstr "Комірки, що використовують «{name}», отрим
 #: crates/desk-ui/src/shape_popover.rs:303
 #: crates/desk-ui/src/tables/header.rs:265
 #: crates/desk-ui/src/tables/header.rs:288 crates/desk-ui/src/templates.rs:516
-#: crates/desk-ui/src/thumbnails.rs:579 crates/desk-ui/src/thumbnails.rs:693
+#: crates/desk-ui/src/thumbnails.rs:612 crates/desk-ui/src/thumbnails.rs:773
 #: crates/desk-ui/src/window.rs:2837 crates/desk-ui/src/window.rs:3620
 msgid "_Delete"
 msgstr "Вилу_чити"
@@ -2849,7 +2849,7 @@ msgstr[0] "{n} збіг"
 msgstr[1] "{n} збіги"
 msgstr[2] "{n} збігів"
 
-#: crates/desk-ui/src/find.rs:783 crates/desk-ui/src/thumbnails.rs:280
+#: crates/desk-ui/src/find.rs:783 crates/desk-ui/src/thumbnails.rs:309
 msgid "Page {n}"
 msgstr "Сторінка {n}"
 
@@ -4264,40 +4264,40 @@ msgstr ""
 "Шрифт {requested} не встановлено, тому використано {used}; рядки можуть "
 "розриватися в інших місцях."
 
-#: crates/desk-ui/src/lib.rs:963 crates/desk-ui/src/tables/window.rs:463
+#: crates/desk-ui/src/lib.rs:964 crates/desk-ui/src/tables/window.rs:463
 #: crates/desk-ui/src/window.rs:1418 crates/desk-ui/src/window.rs:3098
 #: crates/desk-ui/src/window.rs:4229
 msgid "Untitled"
 msgstr "Без назви"
 
-#: crates/desk-ui/src/lib.rs:966
+#: crates/desk-ui/src/lib.rs:967
 msgid "Recover Unsaved Changes?"
 msgstr "Відновити незбережені зміни?"
 
-#: crates/desk-ui/src/lib.rs:972
+#: crates/desk-ui/src/lib.rs:973
 msgid ""
 "{app} closed unexpectedly. The changes to this document were kept: {names}."
 msgstr "{app} неочікувано закрився. Зміни цього документа збережено: {names}."
 
-#: crates/desk-ui/src/lib.rs:974
+#: crates/desk-ui/src/lib.rs:975
 msgid ""
 "{app} closed unexpectedly. The changes to these documents were kept: {names}."
 msgstr "{app} неочікувано закрився. Зміни в цих документах збережено: {names}."
 
-#: crates/desk-ui/src/lib.rs:980 crates/desk-ui/src/window.rs:3866
+#: crates/desk-ui/src/lib.rs:981 crates/desk-ui/src/window.rs:3866
 #: crates/desk-ui/src/window.rs:3913
 msgid "_Discard"
 msgstr "Від_кинути"
 
-#: crates/desk-ui/src/lib.rs:981
+#: crates/desk-ui/src/lib.rs:982
 msgid "_Recover"
 msgstr "_Відновити"
 
-#: crates/desk-ui/src/lib.rs:1016
+#: crates/desk-ui/src/lib.rs:1017
 msgid "Open a Document"
 msgstr "Відкрити документ"
 
-#: crates/desk-ui/src/lib.rs:1038
+#: crates/desk-ui/src/lib.rs:1039
 msgid "All Documents"
 msgstr "Усі документи"
 
@@ -5218,7 +5218,7 @@ msgstr "Показати або сховати підтеми"
 msgid "Topic, level {n}"
 msgstr "Тема, рівень {n}"
 
-#: crates/desk-ui/src/outline_view.rs:734 crates/desk-ui/src/preferences.rs:871
+#: crates/desk-ui/src/outline_view.rs:733 crates/desk-ui/src/preferences.rs:871
 #: crates/desk-ui/src/shape_library.rs:53 crates/desk-ui/src/window.rs:4165
 msgid "Objects"
 msgstr "Об’єкти"
@@ -8234,71 +8234,76 @@ msgstr "Параметри шаблону"
 msgid "Options of {name}"
 msgstr "Параметри: {name}"
 
-#: crates/desk-ui/src/thumbnails.rs:106
+#: crates/desk-ui/src/thumbnails.rs:110
 msgid "Page Thumbnails"
 msgstr "Мініатюри сторінок"
 
-#: crates/desk-ui/src/thumbnails.rs:271 crates/desk-ui/src/window/slides.rs:510
-#: crates/desk-ui/src/window/slides.rs:803
+#: crates/desk-ui/src/thumbnails.rs:299 crates/desk-ui/src/window/slides.rs:510
+#: crates/desk-ui/src/window/slides.rs:814
 msgid "Slide {n}"
 msgstr "Слайд {n}"
 
-#: crates/desk-ui/src/thumbnails.rs:274
-msgid "{n}, skipped"
-msgstr "{n}, пропущено"
-
-#: crates/desk-ui/src/thumbnails.rs:275 crates/desk-ui/src/window/slides.rs:805
+#: crates/desk-ui/src/thumbnails.rs:302 crates/desk-ui/src/window/slides.rs:816
 msgid "{slide}, skipped"
 msgstr "{slide}, пропущено"
 
-#: crates/desk-ui/src/thumbnails.rs:547 crates/desk-ui/src/window.rs:3606
+#: crates/desk-ui/src/thumbnails.rs:580 crates/desk-ui/src/window.rs:3606
 msgid "Delete Page?"
 msgstr "Вилучити сторінку?"
 
-#: crates/desk-ui/src/thumbnails.rs:549 crates/desk-ui/src/window.rs:3612
+#: crates/desk-ui/src/thumbnails.rs:582 crates/desk-ui/src/window.rs:3612
 msgid "Delete Pages?"
 msgstr "Вилучити сторінки?"
 
-#: crates/desk-ui/src/thumbnails.rs:552
+#: crates/desk-ui/src/thumbnails.rs:585
 msgid "The page and all its objects will be deleted."
 msgid_plural "The {n} pages and all their objects will be deleted."
 msgstr[0] "{n} сторінку та всі її об’єкти буде вилучено."
 msgstr[1] "{n} сторінки та всі їхні об’єкти буде вилучено."
 msgstr[2] "{n} сторінок і всі їхні об’єкти буде вилучено."
 
-#: crates/desk-ui/src/thumbnails.rs:563
+#: crates/desk-ui/src/thumbnails.rs:596
 msgid "Delete Section?"
 msgstr "Вилучити розділ?"
 
-#: crates/desk-ui/src/thumbnails.rs:565
+#: crates/desk-ui/src/thumbnails.rs:598
 msgid "Delete Sections?"
 msgstr "Вилучити розділи?"
 
-#: crates/desk-ui/src/thumbnails.rs:568
+#: crates/desk-ui/src/thumbnails.rs:601
 msgid "The section and all its pages will be deleted."
 msgid_plural "The {n} sections and all their pages will be deleted."
 msgstr[0] "{n} розділ і всі його сторінки буде вилучено."
 msgstr[1] "{n} розділи та всі їхні сторінки буде вилучено."
 msgstr[2] "{n} розділів і всі їхні сторінки буде вилучено."
 
-#: crates/desk-ui/src/thumbnails.rs:689 crates/desk-ui/src/window.rs:5959
+#: crates/desk-ui/src/thumbnails.rs:769 crates/desk-ui/src/window.rs:5959
 msgid "Cu_t"
 msgstr "_Вирізати"
 
-#: crates/desk-ui/src/thumbnails.rs:690 crates/desk-ui/src/warnings.rs:82
+#: crates/desk-ui/src/thumbnails.rs:770 crates/desk-ui/src/warnings.rs:82
 #: crates/desk-ui/src/window.rs:5960
 msgid "_Copy"
 msgstr "Копі_ювати"
 
-#: crates/desk-ui/src/thumbnails.rs:691 crates/desk-ui/src/window.rs:5961
+#: crates/desk-ui/src/thumbnails.rs:771 crates/desk-ui/src/window.rs:5961
 msgid "_Paste"
 msgstr "Вст_авити"
 
-#: crates/desk-ui/src/thumbnails.rs:692
+#: crates/desk-ui/src/thumbnails.rs:772
 msgid "D_uplicate"
 msgstr "_Дублювати"
 
-#: crates/desk-ui/src/thumbnails.rs:695 crates/desk-ui/src/window.rs:5967
+#: crates/desk-ui/src/thumbnails.rs:777 crates/desk-ui/src/window/slides.rs:300
+#: crates/desk-ui/src/window/slides.rs:348
+msgid "_New Slide"
+msgstr "_Новий слайд"
+
+#: crates/desk-ui/src/thumbnails.rs:778 crates/desk-ui/src/window/slides.rs:353
+msgid "_Skip Slide"
+msgstr "_Пропустити слайд"
+
+#: crates/desk-ui/src/thumbnails.rs:780 crates/desk-ui/src/window.rs:5967
 #: crates/desk-ui/src/window.rs:6337
 msgid "Select _All"
 msgstr "Виділити в_се"
@@ -10074,11 +10079,6 @@ msgstr "_Світловий стіл"
 msgid "Presenter _Notes"
 msgstr "Нотатки _доповідача"
 
-#: crates/desk-ui/src/window/slides.rs:300
-#: crates/desk-ui/src/window/slides.rs:348
-msgid "_New Slide"
-msgstr "_Новий слайд"
-
 #: crates/desk-ui/src/window/slides.rs:321
 msgid "Slide _Number"
 msgstr "_Номер слайда"
@@ -10094,10 +10094,6 @@ msgstr "_Дублювати слайд"
 #: crates/desk-ui/src/window/slides.rs:350
 msgid "_Delete Slide"
 msgstr "_Вилучити слайд"
-
-#: crates/desk-ui/src/window/slides.rs:353
-msgid "_Skip Slide"
-msgstr "_Пропустити слайд"
 
 #: crates/desk-ui/src/window/slides.rs:367
 msgid "Master Slide"
@@ -10132,11 +10128,11 @@ msgstr "Слайд без назви"
 msgid "Light Table"
 msgstr "Світловий стіл"
 
-#: crates/desk-ui/src/window/slides.rs:721
+#: crates/desk-ui/src/window/slides.rs:734
 msgid "Skipped"
 msgstr "Пропущено"
 
-#: crates/desk-ui/src/window/slides.rs:834
+#: crates/desk-ui/src/window/slides.rs:845
 msgid "Untitled Presentation"
 msgstr "Презентація без назви"
 
@@ -10318,6 +10314,9 @@ msgid_plural "Left out {what}, in {n} paragraphs."
 msgstr[0] "Пропущено {what}, в {n} абзаці."
 msgstr[1] "Пропущено {what}, в {n} абзацах."
 msgstr[2] "Пропущено {what}, в {n} абзацах."
+
+#~ msgid "{n}, skipped"
+#~ msgstr "{n}, пропущено"
 
 #~ msgid "{author}, {date}"
 #~ msgstr "{author}, {date}"

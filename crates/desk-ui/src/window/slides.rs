@@ -603,9 +603,22 @@ impl LightTable {
             if let Some(child) = this.flow.child_at_pos(x as i32, y as i32) {
                 this.flow.select_child(&child);
             }
+            // The menu hangs from the scrolled window: the flow takes its
+            // children away each time the slides change (B-174).
+            let Some(at) = this
+                .flow
+                .compute_point(&this.root, &gtk::graphene::Point::new(x as f32, y as f32))
+            else {
+                return;
+            };
             let popover = gtk::PopoverMenu::from_model(Some(&slide_menu()));
-            popover.set_parent(&this.flow);
-            popover.set_pointing_to(Some(&gdk::Rectangle::new(x as i32, y as i32, 1, 1)));
+            popover.set_parent(&this.root);
+            popover.set_pointing_to(Some(&gdk::Rectangle::new(
+                at.x() as i32,
+                at.y() as i32,
+                1,
+                1,
+            )));
             popover.set_has_arrow(false);
             popover.connect_closed(|popover| {
                 let popover = popover.clone();
@@ -768,10 +781,8 @@ impl LightTable {
             let (Some(this), Some(target)) = (weak.upgrade(), target.upgrade()) else {
                 return false;
             };
-            let Some(from) = value
-                .get::<String>()
-                .ok()
-                .and_then(|v| v.strip_prefix("desk-slide:")?.parse::<usize>().ok())
+            let slides = this.flow.observe_children().n_items() as usize;
+            let Some(from) = crate::formatting::dragged_index(drop, value, "desk-slide:", slides)
             else {
                 return false;
             };
