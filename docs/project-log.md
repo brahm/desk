@@ -9657,7 +9657,7 @@ thousands of parent styles took a minute. A movie of 8 KB that gives its
 tables twice made Reduce Media ask for 3 GB. Saving large outlines to My
 Shapes made a file that My Shapes no longer read. One lead needs a check
 on the maker's machine: how many movies Reduce File Size re-encodes at
-once (B-220, C2). The run is complete: 30 of 30 units, and a fresh agent
+once (B-224, C2). The run is complete: 30 of 30 units, and a fresh agent
 checked every record.
 
 The code review and the security review of the fixes found ways around

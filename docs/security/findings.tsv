@@ -17,7 +17,7 @@ S-013	confirmed	low	Resource and file handling	crates/desk-filters/src	2026-12-1
 S-014	needs_validation	-	Resource and file handling	crates/desk-ui/src	2026-12-18	audit 2026-12-18	B-187	open	-	2ffbcbd8b5ba
 S-015	needs_validation	-	Resource and file handling	crates/desk-ui/src	2026-12-18	audit 2026-12-18	B-188	open	-	eff8fa467e20
 S-016	confirmed	low	Resource and file handling	crates/desk-model/src	2026-12-19	audit 2026-12-19	-	fixed	2026-12-19 SA pull request 2	a7a396d1d39e
-S-017	needs_validation	-	Resource and file handling	crates/desk-ui/src/editing	2026-12-19	audit 2026-12-19	B-220	open	-	3cc4a73a905e
+S-017	needs_validation	-	Resource and file handling	crates/desk-ui/src/editing	2026-12-19	audit 2026-12-19	B-224	open	-	3cc4a73a905e
 S-018	confirmed	low	Resource and file handling	crates/desk-filters/src	2026-12-19	audit 2026-12-19	-	fixed	2026-12-19 SA pull request 2	fbdb2afdba66
 S-019	confirmed	low	Resource and file handling	crates/desk-filters/src	2026-12-19	audit 2026-12-19	-	fixed	2026-12-19 SA pull request 2	38a9fc066817
 S-020	confirmed	low	Resource and file handling	crates/desk-filters/src	2026-12-19	audit 2026-12-19	-	fixed	2026-12-19 SA pull request 2	50b5934590fe
