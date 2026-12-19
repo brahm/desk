@@ -18,6 +18,10 @@ use crate::format::{CharAttrs, CharFormat, ParaAttrs, ParaFormat, TabStops};
 use crate::id::NodeId;
 use crate::list::ListStyle;
 
+/// The most styles in the chain of a style, the style itself and its
+/// parents: the filter of ODF stops its own walks at the same depth.
+const MAX_STYLE_DEPTH: usize = 64;
+
 /// The identifier of a style. Styles are nodes, so a style keeps its
 /// identifier when it is renamed.
 pub type StyleId = NodeId;
@@ -285,13 +289,27 @@ impl Styles {
     /// A name that no style of the family has: the name itself, or the
     /// name followed by the first free number from 2, as "Body 2".
     pub fn unique_name(&self, family: StyleFamily, name: &str) -> String {
-        if self.by_name(family, name).is_none() {
+        // One pass over the styles: a document may hold thousands that
+        // share one name (S-024).
+        let mut plain = false;
+        let mut taken = std::collections::HashSet::new();
+        for style in self.iter().filter(|style| style.family() == family) {
+            if style.name() == name {
+                plain = true;
+            } else if let Some(n) = style
+                .name()
+                .strip_prefix(name)
+                .and_then(|rest| rest.strip_prefix(' '))
+                .and_then(|n| n.parse::<u64>().ok())
+            {
+                taken.insert(n);
+            }
+        }
+        if !plain {
             return name.to_owned();
         }
-        (2..)
-            .map(|n| format!("{name} {n}"))
-            .find(|candidate| self.by_name(family, candidate).is_none())
-            .expect("a free number")
+        let n = (2..).find(|n| !taken.contains(n)).expect("a free number");
+        format!("{name} {n}")
     }
 
     /// All styles, in the order of their identifiers.
@@ -363,6 +381,11 @@ impl Styles {
             if steps > self.styles.len() {
                 return Err(ModelError::StyleCycle(id));
             }
+            // Each look of the style walks its parents: a document must
+            // not make that walk as long as its thousands of styles (S-023).
+            if steps >= MAX_STYLE_DEPTH {
+                return Err(ModelError::StyleTooDeep(id));
+            }
             parent = self.get(current).and_then(Style::parent);
         }
         Ok(())
@@ -394,8 +417,9 @@ impl Styles {
             let style = current?;
             steps += 1;
             // Cycles are refused when styles change; the bound only keeps a
-            // bug from looping forever.
-            current = if steps > self.styles.len() {
+            // bug from looping forever. A style given a new parent may leave
+            // those under it deeper than a style may be: they stop there.
+            current = if steps > self.styles.len() || steps >= MAX_STYLE_DEPTH {
                 None
             } else {
                 style.parent().and_then(|parent| self.get(parent))

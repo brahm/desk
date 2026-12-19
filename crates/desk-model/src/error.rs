@@ -29,6 +29,8 @@ pub enum ModelError {
     },
     /// The change would make a style inherit from itself.
     StyleCycle(StyleId),
+    /// The style would have more parents above it than a style may have.
+    StyleTooDeep(StyleId),
     /// The style cannot be removed while text or other styles use it.
     StyleInUse(StyleId),
     /// The default paragraph style cannot be removed.
@@ -82,6 +84,7 @@ impl fmt::Display for ModelError {
                 write!(f, "style {style} is not a {expected:?} style")
             }
             Self::StyleCycle(id) => write!(f, "style {id} would inherit from itself"),
+            Self::StyleTooDeep(id) => write!(f, "style {id} would have too many parents"),
             Self::StyleInUse(id) => write!(f, "style {id} is in use"),
             Self::DefaultStyle => write!(f, "the default paragraph style cannot be removed"),
             Self::DuplicateStyleName(name) => write!(f, "a style is already named {name:?}"),

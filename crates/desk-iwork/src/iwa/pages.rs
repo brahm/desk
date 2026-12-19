@@ -135,6 +135,8 @@ pub fn read_with(
         depth: 0,
         in_object: 0,
         budget: objects::MAX_OBJECTS,
+        cells: 0,
+        cell_text: tables::MAX_CELL_TEXT,
         skipped: Vec::new(),
         listed: Vec::new(),
         sections: Vec::new(),
@@ -487,6 +489,12 @@ struct Reader<'a> {
     /// How many more objects may be read, against a document whose
     /// groups name the same objects again and again.
     budget: usize,
+    /// How many cells the tables read so far hold, against a document
+    /// that places one table again and again (S-022).
+    cells: usize,
+    /// How many more bytes of text the cells of tables may hold, against
+    /// cells that all name one long text (S-021).
+    cell_text: usize,
     /// What was left out, by the names that the reader of Pages '09
     /// gives it, and how many times.
     skipped: Vec<(String, usize)>,

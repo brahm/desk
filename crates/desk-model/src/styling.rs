@@ -1638,7 +1638,11 @@ impl Edit {
                 // flat attributes.
                 match self.put(with_parent) {
                     Ok(()) => continue,
-                    Err(ModelError::StyleCycle(_) | ModelError::WrongStyleFamily { .. }) => {}
+                    Err(
+                        ModelError::StyleCycle(_)
+                        | ModelError::StyleTooDeep(_)
+                        | ModelError::WrongStyleFamily { .. },
+                    ) => {}
                     Err(error) => return Err(error),
                 }
             }

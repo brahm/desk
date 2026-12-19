@@ -94,7 +94,7 @@ Its reports are in [`review-rv/`](review-rv/README.md).
 | **W6** Writer: finish | Help, right-to-left and vertical text, accessibility pass, translations | 3 | 5 |
 | **RV** Code review | The code of every crate read for bugs and optimizations in six batches (D-027): panics on malformed files, data lost on the way in and out, wrong results, undo, performance, leaks in the interface, duplicated code; each fix with a regression test; the risk lints of the format libraries on in the CI (D-028) | - | 8 |
 | **K1** Project kit | The agent project kit adopted (D-035): its rules in one `AGENTS.md`, its skills, hooks, checks and records; the inventory in its columns under `docs/inventory/`; its dashboard at `/painel/` and in the owner's Artifact | - | 1 |
-| **SA** Security audit | The audits the kit runs when it is adopted (D-037): `ponytail-audit` and a standard `security-audit`, starting with the code written after RV (W3 to W6) and the file readers, each finding fixed with a test or kept in `docs/security/`. What it finds to delete, merge or split goes to C1 | - | 3 |
+| **SA** Security audit | The audits the kit runs when it is adopted (D-037): `ponytail-audit` and a standard `security-audit`, starting with the code written after RV (W3 to W6) and the file readers, each finding fixed with a test or kept in `docs/security/`. What it finds to delete, merge or split goes to C1. It took 2 days | - | 2 |
 | **C1** Shared: shell, documents and commands | One window for the three apps, made from the profile of each (B-165). The containers of sheets and slides in the model, and one surface for the canvas (B-166). The edits of Desk Tables as operations with an inverse (B-167). The command register, which feeds the menus, the context menus, the keys and Search Commands, and turns a command off where it does not apply (B-168, B-135). The life of a document in the three apps: new from the chooser, open, save in ODS and ODP of Desk's own, versions, Move To, Export To, print, password. Settings, Help, the dialogs and the popovers. What the surveys found in the window of each app (B-128, B-151, B-152, B-153) | 34 | 28 |
 | **C2** Shared: canvas and objects | Objects on a page, a sheet and a slide, drawn and edited by one canvas (B-170): select, move, resize, rotate and arrange; guides and rulers; shapes, lines, images, the image gallery, movies, sound and equations; the shape library by category with My Shapes (D-052); groups and objects of different kinds selected together; the accessibility tree of the canvas (B-107). What the survey of Pages found in the objects (B-124) | 43 | 24 |
 | **C3** Shared: text and comments | The text editor wherever text is: a body, a text box, a shape, a cell (B-169). Fonts, paragraph, character and list styles, lists, substitutions, spelling, Find and Replace, links, and comments held by text, a cell or an object. What the surveys found in text and styles (B-125, B-126, B-139) | 58 | 10 |
@@ -115,9 +115,9 @@ Its reports are in [`review-rv/`](review-rv/README.md).
 
 ## The estimate
 
-**About 206 working days in all, 165 of them left on 2026-12-17**, with
+**About 205 working days in all, 162 of them left on 2026-12-19**, with
 the apps in sequence. That puts parity at the end of May 2027. It is
-between 175 and 258 days in all. The file readers and the animation
+between 174 and 257 days in all. The file readers and the animation
 engine are the least known parts. It is an estimate of the agent, not a
 commitment, and each phase corrects it when it ends.
 
@@ -133,7 +133,7 @@ those rows, and it builds what the apps share once.
 | 9 | W7, what only Desk Writer has |
 | 17 | T1, T2, T3 and T5, what only Desk Tables has. They were 20 |
 | 32 | S1 to S5, what only Desk Slides has. They were 20: the survey of Keynote counted 181 rows of animation and 104 of the slideshow, and the engine of `desk-anim` is not started |
-| 10 | SA and X1, as before |
+| 9 | SA and X1. SA took 2 of its 3 days, on 18 and 19 December |
 
 Built app by app, at the rate W7 priced the rows of Pages, the 2,493
 rows of Numbers and Keynote would take about 140 days in place of the
@@ -142,7 +142,7 @@ the agent from one rate, and nothing measured it.
 
 How the estimate got here: 86 days on 16 November; 8 more for RV on 24
 November; 1 for K1 and 3 for SA on 9 December; 4 for the MCP server on
-15 December (D-046); and 85 for W7 on 16 and 17 December, which the
+15 December (D-046); and 85 for W7 on 16 and 17 December; 1 fewer when SA ended on 19 December, which the
 [project log](project-log.md) breaks down entry by entry. The dashboard
 kept 86 days as the plan while the phases already added up to 176, so
 its forecast of February 2027 was stale. `docs/dashboard/forecast.tsv`

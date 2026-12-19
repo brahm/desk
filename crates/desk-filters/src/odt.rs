@@ -1084,13 +1084,44 @@ fn paragraph_properties(a: &ParaAttrs, rtl: bool) -> odf::ParagraphProperties {
     p
 }
 
+/// An ODF document being read, with its styles found by name: every
+/// paragraph and span walks up the parents of its style, and a document
+/// may hold thousands of styles (S-020).
+struct Source<'a> {
+    document: &'a odf::TextDocument,
+    by_name: HashMap<(odf::Family, &'a str), &'a odf::Style>,
+}
+
+impl<'a> Source<'a> {
+    fn new(document: &'a odf::TextDocument) -> Self {
+        // The first of a name wins, among the automatic styles first, as
+        // in `TextDocument::style`.
+        let by_name = document
+            .styles
+            .iter()
+            .rev()
+            .chain(document.automatic_styles.iter().rev())
+            .map(|s| ((s.family, s.name.as_str()), s))
+            .collect();
+        Self { document, by_name }
+    }
+
+    fn style(&self, family: odf::Family, name: &str) -> Option<&'a odf::Style> {
+        self.by_name.get(&(family, name)).copied()
+    }
+}
+
+impl std::ops::Deref for Source<'_> {
+    type Target = odf::TextDocument;
+
+    fn deref(&self) -> &odf::TextDocument {
+        self.document
+    }
+}
+
 /// The font size that a style of an ODF document sets, itself or through
 /// its parents, in points.
-fn odf_font_size(
-    source: &odf::TextDocument,
-    family: odf::Family,
-    name: Option<&str>,
-) -> Option<f64> {
+fn odf_font_size(source: &Source<'_>, family: odf::Family, name: Option<&str>) -> Option<f64> {
     let mut name = name;
     // The chain is short; the bound keeps a cycle from looping forever.
     for _ in 0..64 {
@@ -1106,7 +1137,7 @@ fn odf_font_size(
 /// Whether a paragraph style of ODF runs from right to left, by its own
 /// `style:writing-mode` or that of the styles it inherits from, then the
 /// default style (W071).
-fn odf_rtl(source: &odf::TextDocument, name: Option<&str>) -> bool {
+fn odf_rtl(source: &Source<'_>, name: Option<&str>) -> bool {
     let rtl = |mode: odf::WritingMode| mode == odf::WritingMode::RlTb;
     let mut name = name;
     for _ in 0..64 {
@@ -1131,7 +1162,7 @@ fn inherit_direction(attrs: &mut ParaAttrs, p: &odf::ParagraphProperties, inheri
 }
 
 /// The size of the text of the default style of an ODF document.
-fn odf_default_size(source: &odf::TextDocument) -> f64 {
+fn odf_default_size(source: &Source<'_>) -> f64 {
     odf_font_size(source, odf::Family::Paragraph, Some(DEFAULT_STYLE))
         .or(source.default_style.text.font_size.map(|s| s.0))
         .unwrap_or(CharFormat::default().font_size.to_pt())
@@ -1542,6 +1573,7 @@ fn export_captures(document: &Document) -> Vec<Vec<u8>> {
 
 /// A word processing document from its ODF.
 fn import_text(source: &odf::TextDocument) -> Result<Document, FilterError> {
+    let source = &Source::new(source);
     let mut document = Document::new_word_processing();
     let default = document.styles().default_paragraph();
 
@@ -1559,6 +1591,7 @@ fn import_text(source: &odf::TextDocument) -> Result<Document, FilterError> {
     if standard.is_none() {
         used_names.insert((odf::Family::Paragraph, DEFAULT_NAME.to_owned()));
     }
+    let mut next_number: HashMap<(odf::Family, &str), usize> = HashMap::new();
     for style in &source.styles {
         let id = if Some(style) == standard {
             default
@@ -1567,10 +1600,14 @@ fn import_text(source: &odf::TextDocument) -> Result<Document, FilterError> {
         };
         ids.insert((style.family, style.name.as_str()), id);
         let mut name = style.shown_name().to_owned();
-        let mut n = 2;
+        // The next number to try for a shown name, so that thousands of
+        // styles of one name do not try every number again (S-019).
+        let n = next_number
+            .entry((style.family, style.shown_name()))
+            .or_insert(2);
         while !used_names.insert((style.family, name.clone())) {
             name = format!("{} {n}", style.shown_name());
-            n += 1;
+            *n += 1;
         }
         names.insert(id, name);
     }
@@ -2160,6 +2197,7 @@ fn import_text(source: &odf::TextDocument) -> Result<Document, FilterError> {
         },
         ..odf::TextDocument::default()
     };
+    let styled = Source::new(&styled);
     // What fills the pages of each section (W098).
     let mut backgrounds = vec![(None, first_master)];
     for (id, name) in &section_pages {
@@ -2648,7 +2686,7 @@ fn odf_note_settings(settings: NoteSettings) -> odf::TextSettings {
 /// file.
 #[allow(clippy::too_many_arguments)]
 fn import_tracked(
-    source: &odf::TextDocument,
+    source: &Source<'_>,
     regions: &[odf::ChangedRegion],
     document: &mut Document,
     ids: &HashMap<(odf::Family, &str), StyleId>,
@@ -3027,7 +3065,7 @@ fn own_master_page<'a>(
 /// id.
 #[allow(clippy::too_many_arguments)]
 fn import_note(
-    source: &odf::TextDocument,
+    source: &Source<'_>,
     document: &mut Document,
     ids: &HashMap<(odf::Family, &str), StyleId>,
     default: StyleId,
@@ -3394,7 +3432,7 @@ type TakenIds = HashMap<(String, usize), NodeId>;
 /// default style, with the list style it sets among `lists`; none for a
 /// name that the file does not have.
 fn paragraph_format(
-    source: &odf::TextDocument,
+    source: &Source<'_>,
     ids: &HashMap<(odf::Family, &str), StyleId>,
     lists: &HashMap<&str, StyleId>,
     default: StyleId,
@@ -3429,7 +3467,7 @@ fn paragraph_format(
 /// a common style, or an automatic one over its parent, in text of the
 /// size `size` around it; none for a name that the file does not have.
 fn span_format(
-    source: &odf::TextDocument,
+    source: &Source<'_>,
     ids: &HashMap<(odf::Family, &str), StyleId>,
     name: &str,
     size: f64,
@@ -3451,7 +3489,7 @@ fn span_format(
 
 #[allow(clippy::too_many_arguments)]
 fn import_paragraph(
-    source: &odf::TextDocument,
+    source: &Source<'_>,
     document: &mut Document,
     ids: &HashMap<(odf::Family, &str), StyleId>,
     default: StyleId,

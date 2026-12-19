@@ -68,6 +68,10 @@ const MAX_LINES: u64 = 10_000;
 
 /// The most cells a table is read with.
 const MAX_GRID: u64 = 100_000;
+
+/// The most bytes of text the cells of all the tables of a document hold.
+pub(super) const MAX_CELL_TEXT: usize = 64 << 20;
+
 /// The most merged cells a table is read with.
 const MAX_MERGES: usize = 10_000;
 
@@ -339,6 +343,14 @@ impl<'a> Reader<'a> {
         {
             return None;
         }
+        // The cells of all the tables of the document are counted
+        // together, as the reader of Pages '09 counts them (S-022).
+        let taken = self.cells.saturating_add((rows * cols) as usize);
+        if taken > crate::sf::MAX_DOCUMENT_CELLS {
+            self.skip("tabular-info");
+            return None;
+        }
+        self.cells = taken;
         let (rows, cols) = (rows as u32, cols as u32);
         let count = |n| {
             model
@@ -738,6 +750,21 @@ impl<'a> Reader<'a> {
         table.v_lines = v_lines;
     }
 
+    /// The text of a cell, charged against what the cells of the
+    /// document may hold: many cells may name one long text (S-021).
+    fn cell_text(&mut self, text: String) -> Option<CellContent> {
+        match self.cell_text.checked_sub(text.len()) {
+            Some(left) => {
+                self.cell_text = left;
+                Some(CellContent::Text(text))
+            }
+            None => {
+                self.skip("cell-text");
+                None
+            }
+        }
+    }
+
     /// What a cell holds, from its record.
     fn content(
         &mut self,
@@ -746,15 +773,19 @@ impl<'a> Reader<'a> {
         rich: &List<'_>,
     ) -> Option<CellContent> {
         if let Some(Entry::Ref(text)) = record.rich.and_then(|i| rich.get(&i)) {
+            if self.cell_text == 0 {
+                self.skip("cell-text");
+                return None;
+            }
             let paragraphs = self.object_text(*text);
             let text: Vec<String> = paragraphs
                 .iter()
                 .map(|p| p.runs.iter().map(|r| r.text.as_str()).collect())
                 .collect();
-            return Some(CellContent::Text(text.join("\n")));
+            return self.cell_text(text.join("\n"));
         }
         if let Some(Entry::Text(text)) = record.text.and_then(|i| texts.get(&i)) {
-            return Some(CellContent::Text(text.clone()));
+            return self.cell_text(text.clone());
         }
         if let Some(date) = record.date {
             return Some(CellContent::Date(DAYS_TO_2001 + date / 86_400.0));

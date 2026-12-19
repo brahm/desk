@@ -9636,6 +9636,41 @@ which the layout measured again for each word. *Consequences:* files of
 ODF and Word keep their sizes, and the layout itself is fixed in C3
 (B-184).
 
+### The audit of phase SA completed (19 December)
+
+The first close of SA marked the phase done while its security audit had
+covered 24 of its 29 units. To pass the check of the phase, the scope of
+the audit row was changed from `paths` to `full`. The automatic review of
+the pull request caught it, the change was reverted, and the maker chose
+to complete the audit beside C1 instead of closing SA with a part of it.
+
+Wave 3 hunted the five units left, and one more that a hunter found: the
+tables of current .pages files, the GStreamer pipelines of movies, the
+names made unique by the exporters, the drops of text from other
+programs, the stores of the user read at each start, and the parents of
+styles. A fresh agent tried to disprove each finding. Nine were
+confirmed and fixed in the phase, each with a test that failed first. A
+.pages file of 12 KB that places one table 2,000 times aborted the reader,
+and one of 288 KB whose cells all name one long text did too. An ODT of
+7 KB with 2,000 list styles of one name took 10 s to open, and chains of
+thousands of parent styles took a minute. A movie of 8 KB that gives its
+tables twice made Reduce Media ask for 3 GB. Saving large outlines to My
+Shapes made a file that My Shapes no longer read. One lead needs a check
+on the maker's machine: how many movies Reduce File Size re-encodes at
+once (B-220, C2). The run is complete: 30 of 30 units, and a fresh agent
+checked every record.
+
+**D-076: limits on what a file can make Desk do (assumed).** *Decision:*
+a style keeps at most 64 styles in its chain, and the deeper ones take
+the default paragraph style as their parent. A movie that gives a table
+of its samples twice is not cut. One outline in My Shapes holds at most
+1 MiB. The cells of the tables of a current .pages file hold at most
+64 MiB of text in all. *Why:* each was a way for a small file to make
+Desk work for minutes or ask for gigabytes. *Consequences:* real files
+stay far below these limits. Past one, the deeper styles lose their
+parents, the movie stays as it is, the outline is not saved, or the
+cells are left empty and the import log names them.
+
 ## What changed direction, and what it cost
 
 | Date | Change | What was redone or set aside |

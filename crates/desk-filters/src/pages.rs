@@ -855,6 +855,7 @@ impl<'a> Importer<'a> {
             })
             .copied();
         let mut used: HashSet<(Family, String)> = HashSet::new();
+        let mut next_number: HashMap<(Family, String), usize> = HashMap::new();
         let mut order = Vec::new();
         for style in &named {
             let ident = style.ident.clone().unwrap_or_default();
@@ -868,10 +869,12 @@ impl<'a> Importer<'a> {
             };
             let base = style.name.clone().unwrap_or_default();
             let mut name = base.clone();
-            let mut n = 2;
+            // The next number to try for a name, so that thousands of
+            // styles of one name do not try every number again (S-019).
+            let n = next_number.entry((style.family, base.clone())).or_insert(2);
             while !used.insert((style.family, name.clone())) {
                 name = format!("{base} {n}");
-                n += 1;
+                *n += 1;
             }
             self.ids.insert((style.family, ident), id);
             order.push((*style, id, name));
