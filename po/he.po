@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Desk\n"
 "Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
-"POT-Creation-Date: 2026-12-19 17:24+0000\n"
+"POT-Creation-Date: 2026-12-19 18:41+0000\n"
 "PO-Revision-Date: 2026-12-01 06:00+0000\n"
 "Last-Translator: Claude (machine translation, to be reviewed)\n"
 "Language-Team: Hebrew\n"
@@ -195,7 +195,7 @@ msgstr "כל המסמך"
 #: crates/desk-ui/src/styles_drawer.rs:692
 #: crates/desk-ui/src/styles_drawer.rs:829
 #: crates/desk-ui/src/styles_drawer.rs:902
-#: crates/desk-ui/src/tables/window.rs:802 crates/desk-ui/src/thumbnails.rs:578
+#: crates/desk-ui/src/tables/window.rs:802 crates/desk-ui/src/thumbnails.rs:611
 #: crates/desk-ui/src/window.rs:2122 crates/desk-ui/src/window.rs:2201
 #: crates/desk-ui/src/window.rs:2249 crates/desk-ui/src/window.rs:2425
 #: crates/desk-ui/src/window.rs:2569 crates/desk-ui/src/window.rs:2608
@@ -1495,7 +1495,7 @@ msgstr "התאים שמשתמשים ב„{name}” יקבלו את הפורמט 
 #: crates/desk-ui/src/shape_popover.rs:303
 #: crates/desk-ui/src/tables/header.rs:265
 #: crates/desk-ui/src/tables/header.rs:288 crates/desk-ui/src/templates.rs:516
-#: crates/desk-ui/src/thumbnails.rs:579 crates/desk-ui/src/thumbnails.rs:693
+#: crates/desk-ui/src/thumbnails.rs:612 crates/desk-ui/src/thumbnails.rs:773
 #: crates/desk-ui/src/window.rs:2837 crates/desk-ui/src/window.rs:3620
 msgid "_Delete"
 msgstr "מחיקה (_D)"
@@ -2831,7 +2831,7 @@ msgid_plural "{n} matches"
 msgstr[0] "התאמה אחת"
 msgstr[1] "{n} התאמות"
 
-#: crates/desk-ui/src/find.rs:783 crates/desk-ui/src/thumbnails.rs:280
+#: crates/desk-ui/src/find.rs:783 crates/desk-ui/src/thumbnails.rs:309
 msgid "Page {n}"
 msgstr "עמוד {n}"
 
@@ -4242,40 +4242,40 @@ msgstr ""
 "הגופן {requested} אינו מותקן, ולכן נעשה שימוש ב־{used}; שורות עשויות להישבר "
 "במקום אחר."
 
-#: crates/desk-ui/src/lib.rs:963 crates/desk-ui/src/tables/window.rs:463
+#: crates/desk-ui/src/lib.rs:964 crates/desk-ui/src/tables/window.rs:463
 #: crates/desk-ui/src/window.rs:1418 crates/desk-ui/src/window.rs:3098
 #: crates/desk-ui/src/window.rs:4229
 msgid "Untitled"
 msgstr "ללא שם"
 
-#: crates/desk-ui/src/lib.rs:966
+#: crates/desk-ui/src/lib.rs:967
 msgid "Recover Unsaved Changes?"
 msgstr "לשחזר שינויים שלא נשמרו?"
 
-#: crates/desk-ui/src/lib.rs:972
+#: crates/desk-ui/src/lib.rs:973
 msgid ""
 "{app} closed unexpectedly. The changes to this document were kept: {names}."
 msgstr "{app} נסגר באופן בלתי צפוי. השינויים במסמך הזה נשמרו: {names}."
 
-#: crates/desk-ui/src/lib.rs:974
+#: crates/desk-ui/src/lib.rs:975
 msgid ""
 "{app} closed unexpectedly. The changes to these documents were kept: {names}."
 msgstr "{app} נסגר באופן בלתי צפוי. השינויים במסמכים האלה נשמרו: {names}."
 
-#: crates/desk-ui/src/lib.rs:980 crates/desk-ui/src/window.rs:3866
+#: crates/desk-ui/src/lib.rs:981 crates/desk-ui/src/window.rs:3866
 #: crates/desk-ui/src/window.rs:3913
 msgid "_Discard"
 msgstr "השלכה (_D)"
 
-#: crates/desk-ui/src/lib.rs:981
+#: crates/desk-ui/src/lib.rs:982
 msgid "_Recover"
 msgstr "שחזור (_R)"
 
-#: crates/desk-ui/src/lib.rs:1016
+#: crates/desk-ui/src/lib.rs:1017
 msgid "Open a Document"
 msgstr "פתיחת מסמך"
 
-#: crates/desk-ui/src/lib.rs:1038
+#: crates/desk-ui/src/lib.rs:1039
 msgid "All Documents"
 msgstr "כל המסמכים"
 
@@ -5191,7 +5191,7 @@ msgstr "הצגה או הסתרה של תתי־הנושאים"
 msgid "Topic, level {n}"
 msgstr "נושא, רמה {n}"
 
-#: crates/desk-ui/src/outline_view.rs:734 crates/desk-ui/src/preferences.rs:871
+#: crates/desk-ui/src/outline_view.rs:733 crates/desk-ui/src/preferences.rs:871
 #: crates/desk-ui/src/shape_library.rs:53 crates/desk-ui/src/window.rs:4165
 msgid "Objects"
 msgstr "עצמים"
@@ -8193,69 +8193,74 @@ msgstr "אפשרויות התבנית"
 msgid "Options of {name}"
 msgstr "אפשרויות של „{name}”"
 
-#: crates/desk-ui/src/thumbnails.rs:106
+#: crates/desk-ui/src/thumbnails.rs:110
 msgid "Page Thumbnails"
 msgstr "תמונות ממוזערות של העמודים"
 
-#: crates/desk-ui/src/thumbnails.rs:271 crates/desk-ui/src/window/slides.rs:510
-#: crates/desk-ui/src/window/slides.rs:803
+#: crates/desk-ui/src/thumbnails.rs:299 crates/desk-ui/src/window/slides.rs:510
+#: crates/desk-ui/src/window/slides.rs:814
 msgid "Slide {n}"
 msgstr "שקופית {n}"
 
-#: crates/desk-ui/src/thumbnails.rs:274
-msgid "{n}, skipped"
-msgstr "{n}, מדולגת"
-
-#: crates/desk-ui/src/thumbnails.rs:275 crates/desk-ui/src/window/slides.rs:805
+#: crates/desk-ui/src/thumbnails.rs:302 crates/desk-ui/src/window/slides.rs:816
 msgid "{slide}, skipped"
 msgstr "{slide}, מדולגת"
 
-#: crates/desk-ui/src/thumbnails.rs:547 crates/desk-ui/src/window.rs:3606
+#: crates/desk-ui/src/thumbnails.rs:580 crates/desk-ui/src/window.rs:3606
 msgid "Delete Page?"
 msgstr "למחוק את העמוד?"
 
-#: crates/desk-ui/src/thumbnails.rs:549 crates/desk-ui/src/window.rs:3612
+#: crates/desk-ui/src/thumbnails.rs:582 crates/desk-ui/src/window.rs:3612
 msgid "Delete Pages?"
 msgstr "למחוק את העמודים?"
 
-#: crates/desk-ui/src/thumbnails.rs:552
+#: crates/desk-ui/src/thumbnails.rs:585
 msgid "The page and all its objects will be deleted."
 msgid_plural "The {n} pages and all their objects will be deleted."
 msgstr[0] "העמוד וכל העצמים שבו יימחקו."
 msgstr[1] "{n} העמודים וכל העצמים שבהם יימחקו."
 
-#: crates/desk-ui/src/thumbnails.rs:563
+#: crates/desk-ui/src/thumbnails.rs:596
 msgid "Delete Section?"
 msgstr "למחוק את המקטע?"
 
-#: crates/desk-ui/src/thumbnails.rs:565
+#: crates/desk-ui/src/thumbnails.rs:598
 msgid "Delete Sections?"
 msgstr "למחוק את המקטעים?"
 
-#: crates/desk-ui/src/thumbnails.rs:568
+#: crates/desk-ui/src/thumbnails.rs:601
 msgid "The section and all its pages will be deleted."
 msgid_plural "The {n} sections and all their pages will be deleted."
 msgstr[0] "המקטע וכל העמודים שבו יימחקו."
 msgstr[1] "{n} המקטעים וכל העמודים שבהם יימחקו."
 
-#: crates/desk-ui/src/thumbnails.rs:689 crates/desk-ui/src/window.rs:5959
+#: crates/desk-ui/src/thumbnails.rs:769 crates/desk-ui/src/window.rs:5959
 msgid "Cu_t"
 msgstr "גזירה (_T)"
 
-#: crates/desk-ui/src/thumbnails.rs:690 crates/desk-ui/src/warnings.rs:82
+#: crates/desk-ui/src/thumbnails.rs:770 crates/desk-ui/src/warnings.rs:82
 #: crates/desk-ui/src/window.rs:5960
 msgid "_Copy"
 msgstr "העתקה (_C)"
 
-#: crates/desk-ui/src/thumbnails.rs:691 crates/desk-ui/src/window.rs:5961
+#: crates/desk-ui/src/thumbnails.rs:771 crates/desk-ui/src/window.rs:5961
 msgid "_Paste"
 msgstr "הדבקה (_P)"
 
-#: crates/desk-ui/src/thumbnails.rs:692
+#: crates/desk-ui/src/thumbnails.rs:772
 msgid "D_uplicate"
 msgstr "שכפול (_U)"
 
-#: crates/desk-ui/src/thumbnails.rs:695 crates/desk-ui/src/window.rs:5967
+#: crates/desk-ui/src/thumbnails.rs:777 crates/desk-ui/src/window/slides.rs:300
+#: crates/desk-ui/src/window/slides.rs:348
+msgid "_New Slide"
+msgstr "שקופית חדשה (_N)"
+
+#: crates/desk-ui/src/thumbnails.rs:778 crates/desk-ui/src/window/slides.rs:353
+msgid "_Skip Slide"
+msgstr "דילוג על השקופית (_S)"
+
+#: crates/desk-ui/src/thumbnails.rs:780 crates/desk-ui/src/window.rs:5967
 #: crates/desk-ui/src/window.rs:6337
 msgid "Select _All"
 msgstr "בחירת הכול (_A)"
@@ -10023,11 +10028,6 @@ msgstr "שולחן אור (_T)"
 msgid "Presenter _Notes"
 msgstr "הערות המציג (_N)"
 
-#: crates/desk-ui/src/window/slides.rs:300
-#: crates/desk-ui/src/window/slides.rs:348
-msgid "_New Slide"
-msgstr "שקופית חדשה (_N)"
-
 #: crates/desk-ui/src/window/slides.rs:321
 msgid "Slide _Number"
 msgstr "מספר השקופית (_N)"
@@ -10043,10 +10043,6 @@ msgstr "שכפול השקופית (_D)"
 #: crates/desk-ui/src/window/slides.rs:350
 msgid "_Delete Slide"
 msgstr "מחיקת השקופית (_D)"
-
-#: crates/desk-ui/src/window/slides.rs:353
-msgid "_Skip Slide"
-msgstr "דילוג על השקופית (_S)"
 
 #: crates/desk-ui/src/window/slides.rs:367
 msgid "Master Slide"
@@ -10081,11 +10077,11 @@ msgstr "שקופית ללא כותרת"
 msgid "Light Table"
 msgstr "שולחן אור"
 
-#: crates/desk-ui/src/window/slides.rs:721
+#: crates/desk-ui/src/window/slides.rs:734
 msgid "Skipped"
 msgstr "מדולגת"
 
-#: crates/desk-ui/src/window/slides.rs:834
+#: crates/desk-ui/src/window/slides.rs:845
 msgid "Untitled Presentation"
 msgstr "מצגת ללא שם"
 
@@ -10266,6 +10262,9 @@ msgid "Left out {what}, in {n} paragraph."
 msgid_plural "Left out {what}, in {n} paragraphs."
 msgstr[0] "הושמט: {what}, בפסקה אחת."
 msgstr[1] "הושמט: {what}, ב־{n} פסקאות."
+
+#~ msgid "{n}, skipped"
+#~ msgstr "{n}, מדולגת"
 
 #~ msgid "{author}, {date}"
 #~ msgstr "{author}, {date}"

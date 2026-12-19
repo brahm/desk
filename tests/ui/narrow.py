@@ -186,18 +186,19 @@ def run(name, binary, add, page, args):
                 f"{name} at {width} px leaves out {', '.join(hidden) or 'nothing'}",
                 not any(button in buttons for button in hidden),
             )
+            # The Sidebar button is pressed exactly while the sidebar shows
+            # (AC-10). GTK 4 gives a toggle button the state PRESSED, not
+            # CHECKED (L-005).
+            toggle = next(
+                n for n in walk(app)
+                if n.get_name() == "Sidebar" and n.get_role() == Atspi.Role.TOGGLE_BUTTON
+            )
+            shown = page in header_buttons(app)
+            pressed = toggle.get_state_set().contains(Atspi.StateType.PRESSED)
+            check(f"{name} at {width} px presses Sidebar exactly while the sidebar shows (AC-10)", shown == pressed)
             if width < 720:
-                # A pane that would cover the pages waits for its button,
-                # and the button says so (AC-10).
-                toggle = next(
-                    n for n in walk(app)
-                    if n.get_name() == "Sidebar" and n.get_role() == Atspi.Role.TOGGLE_BUTTON
-                )
-                check(
-                    f"{name} at {width} px hides the sidebar, and its button is not pressed (AC-10)",
-                    page not in header_buttons(app)
-                    and not toggle.get_state_set().contains(Atspi.StateType.CHECKED),
-                )
+                # A pane that would cover the pages waits for its button.
+                check(f"{name} at {width} px hides the sidebar", not shown)
             check_not_cut(name, app, window, width)
             # Find stays in the main menu once it leaves the header bar:
             # the menu has one item more at 360 px than at 1280 px.

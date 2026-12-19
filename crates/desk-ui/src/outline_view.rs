@@ -686,14 +686,13 @@ impl OutlineView {
         let drop = gtk::DropTarget::new(glib::Type::STRING, gdk::DragAction::MOVE);
         let weak = Rc::downgrade(self);
         let target = line.downgrade();
-        drop.connect_drop(move |_, value, _, y| {
+        drop.connect_drop(move |drop, value, _, y| {
             let (Some(this), Some(target)) = (weak.upgrade(), target.upgrade()) else {
                 return false;
             };
-            let Some(from) = value.get::<String>().ok().and_then(|v| {
-                v.strip_prefix("desk-topic:")
-                    .and_then(|n| n.parse::<usize>().ok())
-            }) else {
+            let lines = this.views.borrow().len();
+            let Some(from) = crate::formatting::dragged_index(drop, value, "desk-topic:", lines)
+            else {
                 return false;
             };
             let Some(editor) = (this.editor)() else {
