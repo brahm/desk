@@ -46,14 +46,14 @@ files = {
     (review.KIT_FILES, 'head'): 'scripts/a.py\tid-a\nscripts/evil.py\tid-evil\n',
 }
 review.shown = lambda path, ref=None: files.get((path, ref), '')
-check('kit_files with a raised version', review.kit_files('base', 'head'), {'scripts/a.py': 'id-a'})
+check('kit_files with a raised version', review.kit_files('base'), {'scripts/a.py': 'id-a'})
 
 
 def classify(rows, conf=None, kit=None, blobs=None):
     """classify() on numstat rows, with the settings and the kit given."""
     review.git = lambda *args, check=True: 'merge' if args[0] == 'merge-base' else '\0'.join(rows) + '\0'
     review.settings = lambda: conf or {}
-    review.kit_files = lambda merge, head=None: kit or {}
+    review.kit_files = lambda merge: kit or {}
     review.blob = lambda path, head=None: (blobs or {}).get(path, 'other')
     return review.classify('base', 'head')
 
