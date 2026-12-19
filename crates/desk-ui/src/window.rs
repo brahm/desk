@@ -1618,10 +1618,22 @@ impl DocumentWindow {
         let first = self.stack.visible_child_name().as_deref() == Some("empty");
         self.stack.set_visible_child_name("document");
         // The first document of a window opens with the Inspector, as in
-        // iWork, unless it would cover the pages (B-223).
-        if first && !self.split.is_collapsed() {
-            self.actions
-                .change_action_state("inspector", &true.to_variant());
+        // iWork, unless it would cover the pages (B-223). It waits for the
+        // first frame with a width: Libadwaita divides by the width of the
+        // sidebar to animate it, which is 0 while a window that has just
+        // mapped is not laid out, and would place the pages at a width of
+        // about minus two billion pixels.
+        if first {
+            let actions = self.actions.clone();
+            self.split.add_tick_callback(move |split, _| {
+                if split.width() == 0 {
+                    return glib::ControlFlow::Continue;
+                }
+                if !split.is_collapsed() {
+                    actions.change_action_state("inspector", &true.to_variant());
+                }
+                glib::ControlFlow::Break
+            });
         }
         // A document saved as an outline opens as one (DOC-16).
         if self.action_state("outline") {

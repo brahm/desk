@@ -165,7 +165,8 @@ def resize(window, width):
 
 
 def drive(name, binary, args, expected_levels, title, widths, counts, record):
-    process = subprocess.Popen([str(binary), *args])
+    log = tempfile.TemporaryFile(mode="w+")
+    process = subprocess.Popen([str(binary), *args], stderr=log)
     try:
         app = wait_for(f"{name} on the accessibility bus", lambda: app_named(binary.name))
         window = subprocess.run(
@@ -229,6 +230,9 @@ def drive(name, binary, args, expected_levels, title, widths, counts, record):
     finally:
         process.terminate()
         process.wait(timeout=10)
+    log.seek(0)
+    warnings = [line for line in log if "attempt to allocate" in line]
+    check(f"{name} opens its document with the Inspector without a broken layout (B-223)", not warnings)
 
 
 def chooser_alone():
