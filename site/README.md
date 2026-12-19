@@ -31,7 +31,7 @@ that says which:
 
 - an approved proposal, from [docs/mockups](../docs/mockups), the
   window Desk will have (D-064). They are drawn in English only, so the
-  Portuguese pages show them in English (B-227);
+  Portuguese pages show them in English (B-231);
 - the app as it runs today, a still of a clip of the manual, from
   `docs/wiki/clips/`, in the language of the page.
 
@@ -61,7 +61,7 @@ The manuals live in the GitHub wiki, written in
 [docs/wiki](../docs/wiki/README.md) with their clips. The old address of
 the manual of Desk Writer on this site, `manual/writer/`, now sends the
 reader to it. Until `docs/wiki` is copied to the wiki, the site links to
-the pages in the repository (B-226).
+the pages in the repository (B-230).
 
 ## Translations
 

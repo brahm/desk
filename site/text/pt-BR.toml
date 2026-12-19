@@ -10,7 +10,7 @@ lang = "pt-BR"
 name = "Português (Brasil)"
 months = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"]
 date = "{day} de {month} de {year}"
-# TODO(B-226): the pages of the wiki, once docs/wiki is copied to it.
+# TODO(B-230): the pages of the wiki, once docs/wiki is copied to it.
 wiki = "https://github.com/brahm/desk/blob/main/docs/wiki/Inicio.md"
 manual = "https://github.com/brahm/desk/blob/main/docs/wiki/Manual-do-Writer.md"
 redirect = "O manual do Desk Writer agora fica na wiki do projeto."

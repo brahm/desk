@@ -9903,7 +9903,7 @@ cells are left empty and the import log names them.
 
 The website still named iWork 15.4 as the target, the phases before the
 shared components, a forecast of the end of January 2027 and the window
-of the old mockups (B-225). The maker asked for it again from scratch,
+of the old mockups (B-229). The maker asked for it again from scratch,
 with the look of the pages of GNOME apps, and chose among three
 directions, each drawn for the suite page and an app page, on a desktop
 and a phone, in light and dark.
@@ -9931,9 +9931,9 @@ wiki. *Why:* the maker asked for the wiki, and a copy in the repository
 keeps the review of every change. *Consequences:* the old address of
 the manual on the site sends the reader to it. This session cannot push
 to the wiki, and the workflow that copies it waits for the maker, so the
-site links to the pages in the repository until then (B-226). The
+site links to the pages in the repository until then (B-230). The
 approved mockups exist in English only, so the pages in Portuguese show
-them in English (B-227).
+them in English (B-231).
 
 ## What changed direction, and what it cost
 
