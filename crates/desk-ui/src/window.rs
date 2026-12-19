@@ -6465,9 +6465,10 @@ fn warn_small_screen(window: &adw::ApplicationWindow, banner: &adw::Banner) {
 }
 
 /// Hides the sidebar of `split` while it would cover the pages, until its
-/// button shows it, and shows it again as it was once there is room
-/// (B-173). A setter of each breakpoint would not do: the bin applies the
-/// next breakpoint before it takes the last one back.
+/// button shows it, and shows it again once there is room if it showed
+/// before or was opened meanwhile (B-173). A setter of each breakpoint
+/// would not do: the bin applies the next breakpoint before it takes the
+/// last one back.
 fn hide_when_collapsed(split: &adw::OverlaySplitView) {
     let shown = Rc::new(Cell::new(false));
     split.connect_collapsed_notify(move |split| {
@@ -6475,7 +6476,7 @@ fn hide_when_collapsed(split: &adw::OverlaySplitView) {
             shown.set(split.shows_sidebar());
             split.set_show_sidebar(false);
         } else {
-            split.set_show_sidebar(shown.get());
+            split.set_show_sidebar(shown.get() || split.shows_sidebar());
         }
     });
 }

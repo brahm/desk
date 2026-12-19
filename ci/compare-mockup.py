@@ -24,6 +24,7 @@ It needs what ci/ui-test.sh needs, and the apps built (cargo build).
 
 import argparse
 import csv
+import html
 import os
 import shutil
 import struct
@@ -194,7 +195,8 @@ def compare(args, mockup, width, height):
         process.wait(timeout=10)
     shutil.copyfile(mockup, out / "mockup.webp")
     lang = "" if args.lang == "en" else f" ({args.lang})"
-    (out / "index.html").write_text(PAGE.format(name=args.screen, lang=lang), encoding="utf-8")
+    page = PAGE.format(name=html.escape(args.screen), lang=html.escape(lang))
+    (out / "index.html").write_text(page, encoding="utf-8")
     print(out)
 
 
