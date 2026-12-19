@@ -218,7 +218,11 @@ fn menus() -> Vec<(String, gio::MenuModel)> {
     add("Slides Add Slide", slides::add_slide_menu());
     add("Slides Play", slides::play_menu());
     add("Slides slide", slides::slide_menu());
-    add("Slides thumbnails", crate::thumbnails::thumbnails_menu());
+    add("Page thumbnails", crate::thumbnails::thumbnails_menu(false));
+    add(
+        "Slides thumbnails",
+        crate::thumbnails::thumbnails_menu(true),
+    );
     add("Arrange", objects::arrange_menu());
     add("Shapes", header::shape_menu());
     add("Change Markup", header::markup_menu());

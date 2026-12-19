@@ -1013,6 +1013,27 @@ pub fn labelled(widget: &impl IsA<gtk::Accessible>, label: &str) {
     widget.update_property(&[gtk::accessible::Property::Label(label)]);
 }
 
+/// The item that a drag of this app names as `prefix` and its number,
+/// as `desk-slide:3`, if it is one of the `count` items there are: none
+/// for a drag from another app, whose text may say anything (B-192).
+pub(crate) fn dragged_index(
+    drop: &gtk::DropTarget,
+    value: &glib::Value,
+    prefix: &str,
+    count: usize,
+) -> Option<usize> {
+    drop.current_drop()?.drag()?;
+    index_named(&value.get::<String>().ok()?, prefix, count)
+}
+
+/// The number after `prefix` in `text`, if it is below `count`.
+fn index_named(text: &str, prefix: &str, count: usize) -> Option<usize> {
+    text.strip_prefix(prefix)?
+        .parse::<usize>()
+        .ok()
+        .filter(|&index| index < count)
+}
+
 /// A bar under the header bar, hidden until it slides down. Its content
 /// scrolls sideways in a window narrower than it, so that a bar, shown
 /// or not, never makes the window wider (B-173).
@@ -1089,6 +1110,20 @@ pub(crate) fn label_factory(chars: Option<i32>) -> gtk::SignalListItemFactory {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn b192_a_drag_names_only_an_item_that_exists() {
+        assert_eq!(index_named("desk-slide:2", "desk-slide:", 3), Some(2));
+        assert_eq!(index_named("desk-slide:3", "desk-slide:", 3), None);
+        assert_eq!(
+            index_named("desk-slide:18446744073709551616", "desk-slide:", 3),
+            None
+        );
+        assert_eq!(index_named("desk-slide:-1", "desk-slide:", 3), None);
+        assert_eq!(index_named("desk-slide: 1", "desk-slide:", 3), None);
+        assert_eq!(index_named("desk-topic:1", "desk-slide:", 3), None);
+        assert_eq!(index_named("1", "desk-slide:", 3), None);
+    }
 
     #[test]
     fn colors_go_to_gdk_and_back() {

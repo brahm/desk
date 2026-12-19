@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Desk\n"
 "Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
-"POT-Creation-Date: 2026-12-19 17:24+0000\n"
+"POT-Creation-Date: 2026-12-19 18:41+0000\n"
 "PO-Revision-Date: 2026-11-02 00:54+0000\n"
 "Last-Translator: Desk contributors\n"
 "Language-Team: Brazilian Portuguese\n"
@@ -194,7 +194,7 @@ msgstr "Documento inteiro"
 #: crates/desk-ui/src/styles_drawer.rs:692
 #: crates/desk-ui/src/styles_drawer.rs:829
 #: crates/desk-ui/src/styles_drawer.rs:902
-#: crates/desk-ui/src/tables/window.rs:802 crates/desk-ui/src/thumbnails.rs:578
+#: crates/desk-ui/src/tables/window.rs:802 crates/desk-ui/src/thumbnails.rs:611
 #: crates/desk-ui/src/window.rs:2122 crates/desk-ui/src/window.rs:2201
 #: crates/desk-ui/src/window.rs:2249 crates/desk-ui/src/window.rs:2425
 #: crates/desk-ui/src/window.rs:2569 crates/desk-ui/src/window.rs:2608
@@ -1496,7 +1496,7 @@ msgstr "As células que usam “{name}” passarão a ter o formato Automático.
 #: crates/desk-ui/src/shape_popover.rs:303
 #: crates/desk-ui/src/tables/header.rs:265
 #: crates/desk-ui/src/tables/header.rs:288 crates/desk-ui/src/templates.rs:516
-#: crates/desk-ui/src/thumbnails.rs:579 crates/desk-ui/src/thumbnails.rs:693
+#: crates/desk-ui/src/thumbnails.rs:612 crates/desk-ui/src/thumbnails.rs:773
 #: crates/desk-ui/src/window.rs:2837 crates/desk-ui/src/window.rs:3620
 msgid "_Delete"
 msgstr "E_xcluir"
@@ -2838,7 +2838,7 @@ msgid_plural "{n} matches"
 msgstr[0] "{n} ocorrência"
 msgstr[1] "{n} ocorrências"
 
-#: crates/desk-ui/src/find.rs:783 crates/desk-ui/src/thumbnails.rs:280
+#: crates/desk-ui/src/find.rs:783 crates/desk-ui/src/thumbnails.rs:309
 msgid "Page {n}"
 msgstr "Página {n}"
 
@@ -4254,44 +4254,44 @@ msgstr ""
 "A fonte {requested} não está instalada, então é usada a {used}; as linhas "
 "podem quebrar em outros pontos."
 
-#: crates/desk-ui/src/lib.rs:963 crates/desk-ui/src/tables/window.rs:463
+#: crates/desk-ui/src/lib.rs:964 crates/desk-ui/src/tables/window.rs:463
 #: crates/desk-ui/src/window.rs:1418 crates/desk-ui/src/window.rs:3098
 #: crates/desk-ui/src/window.rs:4229
 msgid "Untitled"
 msgstr "Sem título"
 
-#: crates/desk-ui/src/lib.rs:966
+#: crates/desk-ui/src/lib.rs:967
 msgid "Recover Unsaved Changes?"
 msgstr "Recuperar alterações não salvas?"
 
-#: crates/desk-ui/src/lib.rs:972
+#: crates/desk-ui/src/lib.rs:973
 msgid ""
 "{app} closed unexpectedly. The changes to this document were kept: {names}."
 msgstr ""
 "{app} fechou inesperadamente. As alterações deste documento foram mantidas: "
 "{names}."
 
-#: crates/desk-ui/src/lib.rs:974
+#: crates/desk-ui/src/lib.rs:975
 msgid ""
 "{app} closed unexpectedly. The changes to these documents were kept: {names}."
 msgstr ""
 "{app} fechou inesperadamente. As alterações destes documentos foram "
 "mantidas: {names}."
 
-#: crates/desk-ui/src/lib.rs:980 crates/desk-ui/src/window.rs:3866
+#: crates/desk-ui/src/lib.rs:981 crates/desk-ui/src/window.rs:3866
 #: crates/desk-ui/src/window.rs:3913
 msgid "_Discard"
 msgstr "_Descartar"
 
-#: crates/desk-ui/src/lib.rs:981
+#: crates/desk-ui/src/lib.rs:982
 msgid "_Recover"
 msgstr "_Recuperar"
 
-#: crates/desk-ui/src/lib.rs:1016
+#: crates/desk-ui/src/lib.rs:1017
 msgid "Open a Document"
 msgstr "Abrir um documento"
 
-#: crates/desk-ui/src/lib.rs:1038
+#: crates/desk-ui/src/lib.rs:1039
 msgid "All Documents"
 msgstr "Todos os documentos"
 
@@ -5213,7 +5213,7 @@ msgstr "Mostrar ou ocultar os subtópicos"
 msgid "Topic, level {n}"
 msgstr "Tópico, nível {n}"
 
-#: crates/desk-ui/src/outline_view.rs:734 crates/desk-ui/src/preferences.rs:871
+#: crates/desk-ui/src/outline_view.rs:733 crates/desk-ui/src/preferences.rs:871
 #: crates/desk-ui/src/shape_library.rs:53 crates/desk-ui/src/window.rs:4165
 msgid "Objects"
 msgstr "Objetos"
@@ -8230,69 +8230,74 @@ msgstr "Opções do Modelo"
 msgid "Options of {name}"
 msgstr "Opções de “{name}”"
 
-#: crates/desk-ui/src/thumbnails.rs:106
+#: crates/desk-ui/src/thumbnails.rs:110
 msgid "Page Thumbnails"
 msgstr "Miniaturas das páginas"
 
-#: crates/desk-ui/src/thumbnails.rs:271 crates/desk-ui/src/window/slides.rs:510
-#: crates/desk-ui/src/window/slides.rs:803
+#: crates/desk-ui/src/thumbnails.rs:299 crates/desk-ui/src/window/slides.rs:510
+#: crates/desk-ui/src/window/slides.rs:814
 msgid "Slide {n}"
 msgstr "Slide {n}"
 
-#: crates/desk-ui/src/thumbnails.rs:274
-msgid "{n}, skipped"
-msgstr "{n}, pulado"
-
-#: crates/desk-ui/src/thumbnails.rs:275 crates/desk-ui/src/window/slides.rs:805
+#: crates/desk-ui/src/thumbnails.rs:302 crates/desk-ui/src/window/slides.rs:816
 msgid "{slide}, skipped"
 msgstr "{slide}, pulado"
 
-#: crates/desk-ui/src/thumbnails.rs:547 crates/desk-ui/src/window.rs:3606
+#: crates/desk-ui/src/thumbnails.rs:580 crates/desk-ui/src/window.rs:3606
 msgid "Delete Page?"
 msgstr "Excluir a página?"
 
-#: crates/desk-ui/src/thumbnails.rs:549 crates/desk-ui/src/window.rs:3612
+#: crates/desk-ui/src/thumbnails.rs:582 crates/desk-ui/src/window.rs:3612
 msgid "Delete Pages?"
 msgstr "Excluir as páginas?"
 
-#: crates/desk-ui/src/thumbnails.rs:552
+#: crates/desk-ui/src/thumbnails.rs:585
 msgid "The page and all its objects will be deleted."
 msgid_plural "The {n} pages and all their objects will be deleted."
 msgstr[0] "A página e todos os seus objetos serão excluídos."
 msgstr[1] "As {n} páginas e todos os seus objetos serão excluídos."
 
-#: crates/desk-ui/src/thumbnails.rs:563
+#: crates/desk-ui/src/thumbnails.rs:596
 msgid "Delete Section?"
 msgstr "Excluir a seção?"
 
-#: crates/desk-ui/src/thumbnails.rs:565
+#: crates/desk-ui/src/thumbnails.rs:598
 msgid "Delete Sections?"
 msgstr "Excluir as seções?"
 
-#: crates/desk-ui/src/thumbnails.rs:568
+#: crates/desk-ui/src/thumbnails.rs:601
 msgid "The section and all its pages will be deleted."
 msgid_plural "The {n} sections and all their pages will be deleted."
 msgstr[0] "A seção e todas as suas páginas serão excluídas."
 msgstr[1] "As {n} seções e todas as suas páginas serão excluídas."
 
-#: crates/desk-ui/src/thumbnails.rs:689 crates/desk-ui/src/window.rs:5959
+#: crates/desk-ui/src/thumbnails.rs:769 crates/desk-ui/src/window.rs:5959
 msgid "Cu_t"
 msgstr "Re_cortar"
 
-#: crates/desk-ui/src/thumbnails.rs:690 crates/desk-ui/src/warnings.rs:82
+#: crates/desk-ui/src/thumbnails.rs:770 crates/desk-ui/src/warnings.rs:82
 #: crates/desk-ui/src/window.rs:5960
 msgid "_Copy"
 msgstr "Co_piar"
 
-#: crates/desk-ui/src/thumbnails.rs:691 crates/desk-ui/src/window.rs:5961
+#: crates/desk-ui/src/thumbnails.rs:771 crates/desk-ui/src/window.rs:5961
 msgid "_Paste"
 msgstr "Cola_r"
 
-#: crates/desk-ui/src/thumbnails.rs:692
+#: crates/desk-ui/src/thumbnails.rs:772
 msgid "D_uplicate"
 msgstr "D_uplicar"
 
-#: crates/desk-ui/src/thumbnails.rs:695 crates/desk-ui/src/window.rs:5967
+#: crates/desk-ui/src/thumbnails.rs:777 crates/desk-ui/src/window/slides.rs:300
+#: crates/desk-ui/src/window/slides.rs:348
+msgid "_New Slide"
+msgstr "_Novo slide"
+
+#: crates/desk-ui/src/thumbnails.rs:778 crates/desk-ui/src/window/slides.rs:353
+msgid "_Skip Slide"
+msgstr "Pu_lar slide"
+
+#: crates/desk-ui/src/thumbnails.rs:780 crates/desk-ui/src/window.rs:5967
 #: crates/desk-ui/src/window.rs:6337
 msgid "Select _All"
 msgstr "Selecio_nar tudo"
@@ -10082,11 +10087,6 @@ msgstr "_Mesa de luz"
 msgid "Presenter _Notes"
 msgstr "_Notas do apresentador"
 
-#: crates/desk-ui/src/window/slides.rs:300
-#: crates/desk-ui/src/window/slides.rs:348
-msgid "_New Slide"
-msgstr "_Novo slide"
-
 #: crates/desk-ui/src/window/slides.rs:321
 msgid "Slide _Number"
 msgstr "_Número do slide"
@@ -10102,10 +10102,6 @@ msgstr "_Duplicar slide"
 #: crates/desk-ui/src/window/slides.rs:350
 msgid "_Delete Slide"
 msgstr "_Apagar slide"
-
-#: crates/desk-ui/src/window/slides.rs:353
-msgid "_Skip Slide"
-msgstr "_Pular slide"
 
 #: crates/desk-ui/src/window/slides.rs:367
 msgid "Master Slide"
@@ -10140,11 +10136,11 @@ msgstr "Slide sem título"
 msgid "Light Table"
 msgstr "Mesa de luz"
 
-#: crates/desk-ui/src/window/slides.rs:721
+#: crates/desk-ui/src/window/slides.rs:734
 msgid "Skipped"
 msgstr "Pulado"
 
-#: crates/desk-ui/src/window/slides.rs:834
+#: crates/desk-ui/src/window/slides.rs:845
 msgid "Untitled Presentation"
 msgstr "Apresentação sem título"
 
@@ -10325,6 +10321,9 @@ msgid "Left out {what}, in {n} paragraph."
 msgid_plural "Left out {what}, in {n} paragraphs."
 msgstr[0] "Não importado: {what}, em {n} parágrafo."
 msgstr[1] "Não importado: {what}, em {n} parágrafos."
+
+#~ msgid "{n}, skipped"
+#~ msgstr "{n}, pulado"
 
 #~ msgid "{author}, {date}"
 #~ msgstr "{author}, {date}"
