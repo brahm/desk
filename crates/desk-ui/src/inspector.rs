@@ -87,6 +87,52 @@ impl Context {
     }
 }
 
+/// A level of the first row of the Inspector. The profile of an app lists
+/// its levels in their order (AC-15 of B-165).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Level {
+    /// The tabs of what is selected.
+    Format,
+    /// The builds of an object and the transition of a slide (KINT-14).
+    Animate,
+    /// The categories, the sort and the filter of a table (D-067).
+    Data,
+    /// The sheet shown.
+    Sheet,
+    /// The document as a whole.
+    Document,
+}
+
+impl Level {
+    /// The name of its page.
+    pub(crate) fn name(self) -> &'static str {
+        match self {
+            Self::Format => FORMAT,
+            Self::Animate => "animate",
+            Self::Data => "data",
+            Self::Sheet => "sheet",
+            Self::Document => DOCUMENT,
+        }
+    }
+
+    /// Its title, a short noun or verb as in iWork 16.0.
+    pub(crate) fn title(self) -> String {
+        tr(match self {
+            Self::Format => n_("Format"),
+            Self::Animate => n_("Animate"),
+            Self::Data => n_("Data"),
+            Self::Sheet => n_("Sheet"),
+            Self::Document => n_("Document"),
+        })
+    }
+}
+
+/// The widths of the pane that the mockups draw (D-065): for the tabs of
+/// text, for the tabs of an object or for three levels, and for four tabs.
+const NARROW: i32 = 332;
+const WIDE: i32 = 372;
+const WIDEST: i32 = 404;
+
 /// A tab: its name, its untranslated title and its groups.
 pub struct Tab {
     pub name: &'static str,
@@ -255,6 +301,8 @@ pub struct Levels {
     context: Cell<Option<Context>>,
     /// The tab last chosen for each kind of selection.
     chosen: RefCell<HashMap<Context, String>>,
+    /// Called when the pane needs another width.
+    resized: RefCell<Option<Rc<dyn Fn()>>>,
 }
 
 /// The name of the first level of the Inspector that shows the format.
@@ -274,8 +322,13 @@ impl Levels {
             .margin_start(12)
             .margin_end(12)
             .build();
-        for (name, label) in [(FORMAT, n_("Format")), (DOCUMENT, n_("Document"))] {
-            level.add(adw::Toggle::builder().name(name).label(tr(label)).build());
+        for level_of in [Level::Format, Level::Document] {
+            level.add(
+                adw::Toggle::builder()
+                    .name(level_of.name())
+                    .label(level_of.title())
+                    .build(),
+            );
         }
         let title = gtk::Label::builder()
             .xalign(0.0)
@@ -300,8 +353,11 @@ impl Levels {
         format_box.append(&title);
         format_box.append(&header);
         format_box.append(&format.root);
+        // Each level as wide as it needs: Format for text fits the narrow
+        // pane, though the four tabs of Document do not (AC-17).
         let levels = gtk::Stack::builder()
             .transition_type(gtk::StackTransitionType::Crossfade)
+            .hhomogeneous(false)
             .vexpand(true)
             .build();
         levels.add_named(&format_box, Some(FORMAT));
@@ -333,6 +389,13 @@ impl Levels {
             contexts: RefCell::new(contexts),
             context: Cell::new(None),
             chosen: RefCell::new(HashMap::new()),
+            resized: RefCell::new(None),
+        });
+        let weak = Rc::downgrade(&this);
+        this.level.connect_active_name_notify(move |_| {
+            if let Some(this) = weak.upgrade() {
+                this.resized();
+            }
         });
         // The tab chosen is kept for the next selection of the same kind.
         let weak = Rc::downgrade(&this);
@@ -404,6 +467,43 @@ impl Levels {
         let tabs = contexts.get(&context).map_or(&[][..], Vec::as_slice);
         let chosen = self.chosen.borrow().get(&context).cloned();
         self.format.set(tabs, chosen.as_deref());
+        drop(contexts);
+        self.resized();
+    }
+
+    /// The width of the pane for the level and the tabs that show, as the
+    /// mockups draw it (D-065): narrow for the tabs of text, the widest
+    /// for four tabs or more, and wide otherwise and with three levels.
+    pub fn width(&self) -> i32 {
+        let level = self.level();
+        let tabs = match level.as_deref() {
+            Some(FORMAT) => self.format.shown.borrow().len(),
+            Some(DOCUMENT) => self.document.shown.borrow().len(),
+            _ => 0,
+        };
+        let text = level.as_deref() == Some(FORMAT) && self.context.get() == Some(Context::Text);
+        let width = match (tabs, text) {
+            (4.., _) => WIDEST,
+            (_, true) => NARROW,
+            _ => WIDE,
+        };
+        if self.level.n_toggles() >= 3 {
+            width.max(WIDE)
+        } else {
+            width
+        }
+    }
+
+    /// Calls `f` when the pane needs another [`width`](Self::width).
+    pub fn connect_resized(&self, f: impl Fn() + 'static) {
+        *self.resized.borrow_mut() = Some(Rc::new(f));
+    }
+
+    fn resized(&self) {
+        let f = self.resized.borrow().clone();
+        if let Some(f) = f {
+            f();
+        }
     }
 
     /// Puts `header` between the title and the tabs while a kind of
@@ -432,9 +532,10 @@ impl Levels {
         self.contexts.borrow_mut().insert(context, tabs);
     }
 
-    /// Adds a level of an app before Document, such as Animation in
+    /// Adds a level of an app before Document, such as Animate in
     /// Desk Slides (KINT-14).
-    pub fn add_level(&self, name: &str, label: &str, child: &impl IsA<gtk::Widget>) {
+    pub fn add_level(&self, level: Level, child: &impl IsA<gtk::Widget>) {
+        let (name, label) = (level.name(), level.title());
         let Some(levels) = self.root.last_child().and_downcast::<gtk::Stack>() else {
             return;
         };
@@ -444,7 +545,7 @@ impl Levels {
             self.level.remove(document);
         }
         self.level
-            .add(adw::Toggle::builder().name(name).label(label).build());
+            .add(adw::Toggle::builder().name(name).label(&label).build());
         if let Some(document) = document {
             self.level.add(document);
         }

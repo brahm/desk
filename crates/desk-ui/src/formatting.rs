@@ -769,10 +769,20 @@ impl Inspector {
         });
     }
 
-    /// Adds a level of an app before Document, such as Animation in
+    /// Adds a level of an app before Document, such as Animate in
     /// Desk Slides (KINT-14).
-    pub fn add_level(&self, name: &str, label: &str, child: &impl IsA<gtk::Widget>) {
-        self.levels.add_level(name, label, child);
+    pub fn add_level(&self, level: crate::inspector::Level, child: &impl IsA<gtk::Widget>) {
+        self.levels.add_level(level, child);
+    }
+
+    /// The width of the pane for what it shows (AC-17).
+    pub fn width(&self) -> i32 {
+        self.levels.width()
+    }
+
+    /// Calls `f` when the pane needs another width.
+    pub fn connect_resized(&self, f: impl Fn() + 'static) {
+        self.levels.connect_resized(f);
     }
 
     /// Shows a level: "format" or "document".
@@ -1110,6 +1120,58 @@ pub(crate) fn label_factory(chars: Option<i32>) -> gtk::SignalListItemFactory {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// AC-17 of B-165: the Inspector is as wide as the mockups draw it,
+    /// and what each level and selection shows fits in that width.
+    #[test]
+    fn ac_17_each_level_and_selection_fits_its_width() {
+        use crate::inspector::{Context, DOCUMENT, FORMAT};
+        crate::with_gtk(|| {
+            let _ = adw::init();
+            crate::load_css();
+            let inspector = Inspector::new(Rc::new(|| None));
+            let root: gtk::Widget = inspector.root.clone().upcast();
+            let mut widths = Vec::new();
+            for level in [FORMAT, DOCUMENT] {
+                inspector.levels.show_level(level);
+                for context in [
+                    Context::Text,
+                    Context::Image,
+                    Context::Shape,
+                    Context::TextBox,
+                    Context::Movie,
+                    Context::Sound,
+                    Context::Group,
+                    Context::Table,
+                    Context::Chart,
+                    Context::Equation,
+                    Context::Gallery,
+                    Context::Drawing,
+                    Context::Model,
+                ] {
+                    inspector.levels.show(context);
+                    let width = inspector.levels.width();
+                    let (min, ..) = root.measure(gtk::Orientation::Horizontal, -1);
+                    assert!(
+                        min <= width,
+                        "{level} {context:?} needs {min} px of {width}"
+                    );
+                    widths.push((level, context, width));
+                }
+            }
+            let width = |level, context| {
+                widths
+                    .iter()
+                    .find(|w| w.0 == level && w.1 == context)
+                    .map(|w| w.2)
+            };
+            assert_eq!(width(FORMAT, Context::Text), Some(332));
+            assert_eq!(width(FORMAT, Context::Image), Some(372));
+            assert_eq!(width(FORMAT, Context::Table), Some(404));
+            assert_eq!(width(FORMAT, Context::Chart), Some(404));
+            assert_eq!(width(DOCUMENT, Context::Text), Some(404));
+        });
+    }
 
     #[test]
     fn b192_a_drag_names_only_an_item_that_exists() {
