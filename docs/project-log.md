@@ -9660,9 +9660,18 @@ on the maker's machine: how many movies Reduce File Size re-encodes at
 once (B-220, C2). The run is complete: 30 of 30 units, and a fresh agent
 checked every record.
 
+The code review and the security review of the fixes found ways around
+four of the new limits. An agent that did not write the fixes then
+reviewed them again and found five more points. A table that many
+models named was read once for each. A chain of 2,000 styles in a Pages
+'09 file took more than five minutes to open, because the stylesheet
+looked at every style for each parent. One fix had made a named style
+bold under a bold parent. Each was fixed with a test that failed first.
+
 **D-076: limits on what a file can make Desk do (assumed).** *Decision:*
 a style keeps at most 64 styles in its chain, and the deeper ones take
-the default paragraph style as their parent. A movie that gives a table
+the default paragraph style as their parent, with what they inherited
+from the 64 nearest as their own. A movie that gives a table
 of its samples twice is not cut. One outline in My Shapes holds at most
 1 MiB. The cells of the tables of a current .pages file hold at most
 64 MiB of text in all. *Why:* each was a way for a small file to make
