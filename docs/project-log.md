@@ -4350,6 +4350,63 @@ paragraph, and objects on a second page.
 
 ### 2026-12-19
 
+#### Took the unit of a size from its row, not from its translated hint (B-200) (#472)
+
+##### What this changes
+
+A spin row of the Inspector shows the symbol of its unit after the value,
+as the fields of Pages do. It found that unit by reading its translated
+hint back into English, so a row that measures no unit took one from its
+translation: Dots showed "pt" in Catalan, Spanish and French, and Power
+showed "°" in Serbian. Each row now names its unit (`compact::Unit`:
+a length in the units of the preferences, points, percent, degrees or
+seconds), and the hint only explains it, as the tooltip and the
+description for a screen reader. `i18n::english_of`, which only this
+reading used, is gone.
+
+It also carries the records of pull request 470 (HISTORY.md, the project
+log and the review register).
+
+##### Inventory rows and decisions
+
+B-200 is done. No new decision.
+
+##### Decisions assumed
+
+None.
+
+##### How it was tested
+
+- `b200_a_subtitle_is_never_read_as_a_unit` sets Dots, Power, Scatter
+  and Leader as subtitles in every language and checks that each shows
+  as written. It failed first on the old code ("ca Dots": "pt" where
+  "Punts" was expected).
+- `a_unit_shows_as_its_symbol_in_every_language` now checks the symbol
+  and the tooltip of each unit in every language; where the hint is the
+  symbol itself, as Korean has for seconds, there is no tooltip.
+- `cargo fmt --check`, `cargo clippy --workspace --all-targets -D warnings`,
+  and `cargo test --workspace`: 1,706 passed.
+- `ci/ui-test.sh`: all 394 checks passed.
+- Local review: 22 of 22 files, no findings. Security review: no trust
+  boundary touched; the change shows labels and reads no input from
+  outside.
+
+##### Risk of merging
+
+Low. 49 calls changed from `set_subtitle` to `set_unit` with the unit
+they had shown; a row whose subtitle is not a unit keeps `set_subtitle`.
+The text size of a table cell, "Points; 0 for that of the table", stays
+a sentence, as before.
+
+##### Left undone
+
+Nothing of B-200.
+
+##### Records updated
+
+`docs/backlog/deferred.tsv` (B-200 done), `docs/dashboard/reviews.tsv`,
+and the records of pull request 470.
+
 #### Built the frame of the Inspector by the profile and the mockups (B-180, B-223) (#470)
 
 ##### What this changes

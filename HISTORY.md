@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Took the unit of a size from its row, not from its translated hint (B-200) (#472)
 * Built the frame of the Inspector by the profile and the mockups (B-180, B-223) (#470)
 * Brought the records up to date with pull requests 466 to 468 (#469)
 * Rebuilt the website for the new plan, in the style the maker chose, and moved the Writer manual to the wiki source (#468)
