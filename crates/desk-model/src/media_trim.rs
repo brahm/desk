@@ -679,7 +679,22 @@ impl<'a> Track<'a> {
         let kept = self.kept_samples();
         let n = kept.len() as u32;
         let mut out = Vec::new();
+        // The tables built again from all the samples kept: a file that
+        // gives one twice is refused, as each copy would be built again
+        // (S-016). Other boxes may come more than once.
+        const REBUILT: [&[u8; 4]; 7] = [
+            b"stts", b"ctts", b"stss", b"stsc", b"stsz", b"stco", b"co64",
+        ];
+        let mut seen = [false; REBUILT.len()];
         for a in &self.stbl {
+            if let Some(seen) = REBUILT
+                .iter()
+                .position(|k| **k == a.kind)
+                .and_then(|i| seen.get_mut(i))
+                && std::mem::replace(seen, true)
+            {
+                return None;
+            }
             match &a.kind {
                 b"stsd" => out.extend(atom(b"stsd", a.body)),
                 b"stts" => {
@@ -852,6 +867,7 @@ fn mp4(data: &[u8], cut: &Cut) -> Option<Kept> {
 /// A track with its samples cut, its edits gone and its durations new.
 fn trak(body: &[u8], track: &Track, offset: u64, movie_scale: u64) -> Option<Vec<u8>> {
     let duration = track.duration();
+    let mut rebuilt = false;
     let mut out = Vec::new();
     for a in atoms(body)? {
         match &a.kind {
@@ -872,6 +888,11 @@ fn trak(body: &[u8], track: &Track, offset: u64, movie_scale: u64) -> Option<Vec
                             let mut minf = Vec::new();
                             for i in atoms(m.body)? {
                                 if &i.kind == b"stbl" {
+                                    // One sample table to a track, in
+                                    // whatever boxes it is (S-016).
+                                    if std::mem::replace(&mut rebuilt, true) {
+                                        return None;
+                                    }
                                     minf.extend(track.stbl(offset)?);
                                 } else {
                                     minf.extend(atom(&i.kind, i.body));
@@ -1029,7 +1050,8 @@ mod tests {
     }
 
     /// A track of `count` samples of four bytes, `delta` long at
-    /// `scale` a second, in chunks of two at `chunks`.
+    /// `scale` a second, in chunks of two at `chunks`, with `extra` boxes
+    /// at the end of its sample table and of its media information.
     fn track(
         id: u32,
         scale: u32,
@@ -1037,6 +1059,7 @@ mod tests {
         delta: u32,
         keys: Option<&[u32]>,
         chunks: &[u32],
+        extra: (&[u8], &[u8]),
     ) -> Vec<u8> {
         let mut tkhd = vec![0, 0, 0, 1];
         tkhd.extend([0; 8]);
@@ -1077,11 +1100,13 @@ mod tests {
         stbl.extend(full_atom(b"stsc", &stsc));
         stbl.extend(full_atom(b"stsz", &stsz));
         stbl.extend(full_atom(b"stco", &stco));
+        stbl.extend(extra.0);
         let mut dref = 1u32.to_be_bytes().to_vec();
         dref.extend(atom(b"url ", &[0, 0, 0, 1]));
         let minf = [
             atom(b"dinf", &full_atom(b"dref", &dref)),
             atom(b"stbl", &stbl),
+            extra.1.to_vec(),
         ]
         .concat();
         let mdia = [atom(b"mdhd", &mdhd), atom(b"minf", &minf)].concat();
@@ -1098,6 +1123,11 @@ mod tests {
     /// seconds, with a key frame every fifth, and a sound track of twenty
     /// samples a second. Each sample begins with its track and number.
     fn movie() -> Vec<u8> {
+        movie_with((&[], &[]))
+    }
+
+    /// [`movie`], with `extra` boxes in the tables of its video track.
+    fn movie_with(extra: (&[u8], &[u8])) -> Vec<u8> {
         let mut mvhd = vec![0; 12];
         mvhd.extend(600u32.to_be_bytes());
         mvhd.extend(1800u32.to_be_bytes());
@@ -1109,8 +1139,8 @@ mod tests {
                 b"moov",
                 &[
                     atom(b"mvhd", &mvhd),
-                    track(1, 600, 30, 60, Some(keys), video),
-                    track(2, 1000, 60, 50, None, sound),
+                    track(1, 600, 30, 60, Some(keys), video, extra),
+                    track(2, 1000, 60, 50, None, sound, (&[], &[])),
                 ]
                 .concat(),
             )
@@ -1186,6 +1216,58 @@ mod tests {
         assert!(media.reduced().is_none());
         assert_eq!(scaled(u64::MAX, 600, 1), u64::MAX);
         assert_eq!(millis(u64::MAX, 1), u32::MAX);
+    }
+
+    /// Adds `more` bytes to the sizes of the boxes that hold the box at
+    /// `at`, as when a box was put right after it.
+    fn grow_parents(data: &mut [u8], at: usize, more: usize) {
+        let mut i = 0;
+        while i < at {
+            let len = u32::from_be_bytes(data[i..i + 4].try_into().unwrap()) as usize;
+            if i + len > at {
+                data[i..i + 4].copy_from_slice(&((len + more) as u32).to_be_bytes());
+                i += 8;
+            } else {
+                i += len;
+            }
+        }
+    }
+
+    #[test]
+    fn s016_a_movie_that_gives_its_tables_twice_is_not_cut() {
+        // Each copy of a table was rebuilt from all the samples kept: a
+        // few kilobytes of empty copies asked for gigabytes.
+        let stsz = atom(b"stsz", &[]);
+        let stbl = atom(b"stbl", &[]);
+        let minf = atom(b"minf", &stbl);
+        let mdia = atom(b"mdia", &minf);
+        for extra in [(&stsz[..], &[][..]), (&[][..], &stbl[..])] {
+            let mut media = Media::from_bytes(movie_with(extra)).unwrap();
+            media.start = 1_000;
+            assert!(media.reduced().is_none());
+        }
+        // A second table in boxes of its own, in the media or the track.
+        // The same movie with a free box of that size there is cut, so
+        // it is the second table that is refused.
+        for (at, again) in [(b"minf", &minf), (b"mdia", &mdia)] {
+            let free = atom(b"free", &vec![0; again.len() - 8]);
+            for (spliced, cut) in [(again, false), (&free, true)] {
+                let mut data = movie();
+                let i = data.windows(4).position(|w| w == at).unwrap() - 4;
+                let len = u32::from_be_bytes(data[i..i + 4].try_into().unwrap()) as usize;
+                data.splice(i + len..i + len, spliced.iter().copied());
+                grow_parents(&mut data, i, spliced.len());
+                let mut media = Media::from_bytes(data).unwrap();
+                media.start = 1_000;
+                let name = String::from_utf8_lossy(at);
+                assert_eq!(media.reduced().is_some(), cut, "{name}");
+            }
+        }
+        // Boxes that are not rebuilt may come more than once.
+        let groups = [atom(b"sbgp", &[0; 8]), atom(b"sbgp", &[0; 8])].concat();
+        let mut media = Media::from_bytes(movie_with((&groups, &[]))).unwrap();
+        media.start = 1_000;
+        assert!(media.reduced().is_some());
     }
 
     #[test]

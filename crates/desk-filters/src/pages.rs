@@ -24,9 +24,9 @@ use desk_iwork::sf::{
 use desk_model::{
     Alignment, Baseline, BorderSides, BorderStyle, Capitalization, CharAttrs, CharFormat,
     CharacterStyle, Document, FontWeight, LINE_BREAK, LIST_LEVELS, Language, Length, Ligatures,
-    LineColor, LineSpacing, LineStyle, ListLabel, ListLevel, ListStyle, Metadata, NumberFormat, Op,
-    PageSetup, ParaAttrs, ParaBorder, ParaFormat, Paragraph, ParagraphStyle, Rgba, Run, Shadow,
-    StyleId, TabAlignment, TabLeader, TabStop, TabStops, TextSettings,
+    LineColor, LineSpacing, LineStyle, ListLabel, ListLevel, ListStyle, Metadata, ModelError,
+    NumberFormat, Op, PageSetup, ParaAttrs, ParaBorder, ParaFormat, Paragraph, ParagraphStyle,
+    Rgba, Run, Shadow, StyleId, TabAlignment, TabLeader, TabStop, TabStops, TextSettings,
 };
 use desk_model::{Columns, Layout, MAX_COLUMNS, PARTS, Section, SectionStart, Start};
 use desk_model::{Field, FontFeature, FontFeatures, MarginKind, MarginPages, MarginPlace};
@@ -673,6 +673,12 @@ struct Importer<'a> {
     /// The model list style of each list style met, by its object ID or
     /// identifier; `None` for those without labels.
     lists: HashMap<String, Option<StyleId>>,
+    /// The model list styles by their levels, the first of each, the
+    /// names they hold and the next number to try for a name, so that
+    /// each list style is placed in one look (S-024).
+    list_levels: HashMap<[ListLevel; LIST_LEVELS], StyleId>,
+    list_names: HashSet<String>,
+    list_next: HashMap<String, usize>,
     body: StyleId,
     /// The ids of the notes, in the order the body refers to them, and
     /// how many references have been read.
@@ -800,6 +806,14 @@ impl<'a> Importer<'a> {
     ) -> Result<Self, FilterError> {
         let document = Document::new_word_processing();
         let body = document.styles().default_paragraph();
+        let mut list_levels = HashMap::new();
+        let mut list_names = HashSet::new();
+        for style in document.styles().iter() {
+            if let desk_model::Style::List(list) = style {
+                list_names.insert(list.name.to_string());
+                list_levels.entry((*list.levels).clone()).or_insert(list.id);
+            }
+        }
         let mut importer = Self {
             sheet,
             pictures,
@@ -807,6 +821,9 @@ impl<'a> Importer<'a> {
             document,
             ids: HashMap::new(),
             lists: HashMap::new(),
+            list_levels,
+            list_names,
+            list_next: HashMap::new(),
             body,
             notes: Vec::new(),
             references: 0,
@@ -855,6 +872,7 @@ impl<'a> Importer<'a> {
             })
             .copied();
         let mut used: HashSet<(Family, String)> = HashSet::new();
+        let mut next_number: HashMap<(Family, String), usize> = HashMap::new();
         let mut order = Vec::new();
         for style in &named {
             let ident = style.ident.clone().unwrap_or_default();
@@ -868,10 +886,12 @@ impl<'a> Importer<'a> {
             };
             let base = style.name.clone().unwrap_or_default();
             let mut name = base.clone();
-            let mut n = 2;
+            // The next number to try for a name, so that thousands of
+            // styles of one name do not try every number again (S-019).
+            let n = next_number.entry((style.family, base.clone())).or_insert(2);
             while !used.insert((style.family, name.clone())) {
                 name = format!("{base} {n}");
-                n += 1;
+                *n += 1;
             }
             self.ids.insert((style.family, ident), id);
             order.push((*style, id, name));
@@ -981,45 +1001,63 @@ impl<'a> Importer<'a> {
                 }
                 continue;
             }
-            let (mut paragraph, mut character) = merged(&[style], 1);
-            if parent.is_none() && style.family == Family::Paragraph {
-                // Every property set, from the defaults of Pages.
-                let mut full: ParaAttrs = pages_paragraph_defaults().into();
-                full.merge(&paragraph);
-                paragraph = full;
-                let mut full: CharAttrs = CharFormat::default().into();
-                full.merge(&character);
-                character = full;
-            }
-            paragraph.first_line_indent =
-                first_line_indent(chain, 1).or(paragraph.first_line_indent);
-            paragraph.border = para_border(chain, 1).or(paragraph.border);
-            match style.family {
-                Family::Paragraph => {
-                    let parent = if *id == self.body {
-                        None
-                    } else {
-                        parent.or(Some(self.body))
-                    };
-                    self.document.put_style(ParagraphStyle {
-                        id: *id,
-                        name: name.as_str().into(),
-                        shortcut: None,
-                        parent,
-                        next: None,
-                        paragraph,
-                        character,
-                    })?;
+            // A style deeper than the model holds (D-076) takes its whole
+            // chain as its own and hangs from the body (S-023).
+            for deep in [false, true] {
+                let (parent, own) = if deep {
+                    (None, chain.len())
+                } else {
+                    (parent, 1)
+                };
+                // Only the style's own attributes when it keeps its
+                // parent, as `merged` reads bold from what follows them.
+                let one = [*style];
+                let own_chain: &[&IworkStyle] = if deep { chain } else { &one };
+                let (mut paragraph, mut character) = merged(own_chain, own);
+                if parent.is_none() && style.family == Family::Paragraph {
+                    // Every property set, from the defaults of Pages.
+                    let mut full: ParaAttrs = pages_paragraph_defaults().into();
+                    full.merge(&paragraph);
+                    paragraph = full;
+                    let mut full: CharAttrs = CharFormat::default().into();
+                    full.merge(&character);
+                    character = full;
                 }
-                Family::Layout | Family::Section => {}
-                Family::Character => {
-                    self.document.put_style(CharacterStyle {
+                paragraph.first_line_indent =
+                    first_line_indent(chain, own).or(paragraph.first_line_indent);
+                paragraph.border = para_border(chain, own).or(paragraph.border);
+                let put = match style.family {
+                    Family::Paragraph => {
+                        let parent = if *id == self.body {
+                            None
+                        } else {
+                            parent.or(Some(self.body))
+                        };
+                        self.document.put_style(ParagraphStyle {
+                            id: *id,
+                            name: name.as_str().into(),
+                            shortcut: None,
+                            parent,
+                            next: None,
+                            paragraph,
+                            character,
+                        })
+                    }
+                    Family::Layout | Family::Section => Ok(()),
+                    Family::Character => self.document.put_style(CharacterStyle {
                         id: *id,
                         name: name.as_str().into(),
                         shortcut: None,
                         parent: parent.filter(|_| style.parent.as_deref() != Some(NULL_CHARACTER)),
-                        character: merged(&[style], 1).1,
-                    })?;
+                        character: merged(own_chain, own).1,
+                    }),
+                };
+                match put {
+                    Err(ModelError::StyleTooDeep(_)) if !deep => {}
+                    put => {
+                        put?;
+                        break;
+                    }
                 }
             }
         }
@@ -1077,11 +1115,7 @@ impl<'a> Importer<'a> {
         let found = if levels.iter().all(|l| !l.label.is_some()) {
             None
         } else {
-            let styles = self.document.styles();
-            let same = styles
-                .iter()
-                .find(|s| matches!(s, desk_model::Style::List(l) if *l.levels == levels))
-                .map(desk_model::Style::id);
+            let same = self.list_levels.get(&levels).copied();
             match same {
                 Some(id) if style.name.is_none() => Some(id),
                 _ => {
@@ -1095,8 +1129,14 @@ impl<'a> Importer<'a> {
                                 .find_map(|s| s.name.clone())
                         })
                         .unwrap_or_else(|| "List".to_owned());
-                    let name = styles.unique_name(desk_model::StyleFamily::List, &base);
+                    let mut name = base.clone();
+                    let n = self.list_next.entry(base.clone()).or_insert(2);
+                    while !self.list_names.insert(name.clone()) {
+                        name = format!("{base} {n}");
+                        *n += 1;
+                    }
                     let id = self.document.new_id();
+                    self.list_levels.entry(levels.clone()).or_insert(id);
                     self.document.put_style(ListStyle {
                         id,
                         name: name.as_str().into(),

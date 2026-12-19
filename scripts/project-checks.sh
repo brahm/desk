@@ -59,6 +59,7 @@ fi
 
 step 'Review gate'
 python3 scripts/test-review-gate.py
+python3 scripts/test-review.py
 
 # Every row in scope of the inventory is named by a function of
 # corpus/shared-functions.tsv, so that what two apps share is built once

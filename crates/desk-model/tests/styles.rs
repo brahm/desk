@@ -940,3 +940,47 @@ fn sty_06_reverting_drops_character_styles_in_the_whole_paragraph() {
         );
     }
 }
+
+#[test]
+fn s023_a_copied_character_style_looks_as_it_resolves() {
+    // A style given a new parent may leave those under it deeper than a
+    // style may be (D-076); Paste Style takes what the text shows, the
+    // chain to that depth, not the whole chain.
+    let (mut editor, _) = editor();
+    let (a, b) = (at(&editor, 0, 0), at(&editor, 0, 3));
+    let leaf = editor
+        .edit("Setup", |edit| {
+            // Two chains of 63 styles, the first italic at its top.
+            let mut ends = Vec::new();
+            for (name, italic) in [("Top", true), ("Low", false)] {
+                let mut root = CharacterStyle::new(edit.new_id(), name);
+                root.character.italic = italic.then_some(true);
+                let mut parent = root.id;
+                edit.apply(desk_model::Op::PutStyle {
+                    style: root.clone().into(),
+                })?;
+                for i in 1..63 {
+                    let id = edit.new_id();
+                    let mut style = CharacterStyle::new(id, &format!("{name} {i}"));
+                    style.parent = Some(parent);
+                    edit.apply(desk_model::Op::PutStyle {
+                        style: style.into(),
+                    })?;
+                    parent = id;
+                }
+                ends.push((root, parent));
+            }
+            // The second hangs from the first: its last style is 126 deep.
+            let (mut low, leaf) = ends.pop().unwrap();
+            low.parent = Some(ends[0].1);
+            edit.apply(desk_model::Op::PutStyle { style: low.into() })?;
+            edit.set_character_style(a, b, Some(leaf))?;
+            Ok(leaf)
+        })
+        .unwrap();
+    let shown = look(&editor, 0, 0).italic;
+    let copied = editor.document().copy_style(a).unwrap();
+    let character = copied.character.unwrap();
+    assert_eq!(character.id, leaf);
+    assert_eq!(character.character.italic.unwrap_or(false), shown);
+}

@@ -345,20 +345,14 @@ def shown(path, ref=None):
     return (ROOT / path).read_text(encoding='utf-8') if (ROOT / path).is_file() else ''
 
 
-def kit_files(merge, head=None):
+def kit_files(merge):
     """The files of the kit and their git ids, as the last update of the kit copied them.
 
-    The list is the base's, unless the change is itself an update of the kit
-    to a newer version (docs/kit.md): a change cannot vouch for its own files
-    by rewriting the list alone."""
-    version = re.compile(r'^\| Kit version \| (\S+) \|$', re.M)
-
-    def number(ref):
-        m = version.search(shown('docs/kit.md', ref))
-        return tuple(int(n) for n in re.findall(r'\d+', m.group(1))) if m else ()
-    after = number(head)
-    update = bool(after) and after > number(merge)
-    text = shown(KIT_FILES, head) if update else shown(KIT_FILES, merge)
+    The list is always the base's: a change cannot vouch for its own files
+    by rewriting the list, not even with a newer version line in
+    docs/kit.md (S-001). An update of the kit is reviewed as any change
+    until it is merged."""
+    text = shown(KIT_FILES, merge)
     return dict(line.split('\t', 1) for line in text.splitlines() if '\t' in line and not line.startswith('#'))
 
 
@@ -370,8 +364,7 @@ def classify(base, head=None, ci_review=None):
     A file of the kit that is still byte for byte what its update copied
     (docs/kit-files.tsv) was reviewed where the kit is made: it counts
     neither in the lines nor as a sensitive path, when the automatic review
-    of the pull request reads it. The list is the base's unless the change
-    updates the kit to a newer version (kit_files)."""
+    of the pull request reads it. The list is always the base's (kit_files)."""
     merge = git('merge-base', base, head or 'HEAD').strip()
     rows = git('diff', '--numstat', '--no-renames', '-z', merge, *([head] if head else []),
                '--', '.', *NOT_REVIEWED).split('\0')
@@ -384,7 +377,7 @@ def classify(base, head=None, ci_review=None):
         if isinstance(conf.get('sensitive_paths'), list) else []
     lines, code, reasons, from_kit = 0, [], [], []
     # Only the automatic review of the pull request, which reads every file, may stand in for this one.
-    kit = kit_files(merge, head) if ci_review else {}
+    kit = kit_files(merge) if ci_review else {}
     for row in rows:
         added, _, deleted_path = row.partition('\t')
         deleted, _, path = deleted_path.partition('\t')
@@ -396,7 +389,9 @@ def classify(base, head=None, ci_review=None):
         name = path.rsplit('/', 1)[-1]
         if not any(fnmatch.fnmatch(name, g) for g in PROSE):
             code.append(path)
-            lines += int(added) + int(deleted) if added.isdigit() and deleted.isdigit() else 0
+            # A binary file has no lines, but it is changed code all the
+            # same: it counts as one, so that a partial run never passes it (S-001).
+            lines += int(added) + int(deleted) if added.isdigit() and deleted.isdigit() else 1
         hit = next((g for g in sensitive if matches(path, g)), None)
         if hit:
             reasons.append(f'{path} is a sensitive path ({hit})')

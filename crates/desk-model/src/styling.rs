@@ -148,15 +148,13 @@ impl Document {
         let styles = self.styles();
         let style = styles.character(id)?;
         let mut character = CharAttrs::default();
-        let mut chain = vec![style];
-        while let Some(parent) = chain.last().and_then(|s| s.parent)
-            && let Some(parent) = styles.character(parent)
-            && chain.len() <= styles.len()
-        {
-            chain.push(parent);
-        }
+        // The chain as the text resolves it, to the depth a style may
+        // have (S-023).
+        let chain: Vec<_> = styles.chain(id).collect();
         for style in chain.iter().rev() {
-            character.merge(&style.character);
+            if let Style::Character(style) = style {
+                character.merge(&style.character);
+            }
         }
         Some(CharacterStyle {
             parent: None,
@@ -1638,7 +1636,11 @@ impl Edit {
                 // flat attributes.
                 match self.put(with_parent) {
                     Ok(()) => continue,
-                    Err(ModelError::StyleCycle(_) | ModelError::WrongStyleFamily { .. }) => {}
+                    Err(
+                        ModelError::StyleCycle(_)
+                        | ModelError::StyleTooDeep(_)
+                        | ModelError::WrongStyleFamily { .. },
+                    ) => {}
                     Err(error) => return Err(error),
                 }
             }

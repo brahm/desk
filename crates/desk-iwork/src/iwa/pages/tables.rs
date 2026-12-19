@@ -30,6 +30,7 @@
 //! 2, and its stroke, 3).
 
 use std::collections::HashMap;
+use std::rc::Rc;
 
 use super::Reader;
 use crate::iwa::proto::Message;
@@ -68,6 +69,10 @@ const MAX_LINES: u64 = 10_000;
 
 /// The most cells a table is read with.
 const MAX_GRID: u64 = 100_000;
+
+/// The most bytes of text the cells of all the tables of a document hold.
+pub(super) const MAX_CELL_TEXT: usize = 64 << 20;
+
 /// The most merged cells a table is read with.
 const MAX_MERGES: usize = 10_000;
 
@@ -81,7 +86,7 @@ const COLUMN: f64 = 98.0;
 const DAYS_TO_2001: f64 = 36_892.0;
 
 /// What a list holds: its entries by index.
-type List<'a> = HashMap<u32, Entry<'a>>;
+pub(super) type List<'a> = HashMap<u32, Entry<'a>>;
 
 /// The cell style and the paragraph style that a cell names.
 type Styles = (Option<u64>, Option<u64>);
@@ -97,7 +102,7 @@ struct Looks {
 }
 
 /// An entry of a list.
-enum Entry<'a> {
+pub(super) enum Entry<'a> {
     Text(String),
     Ref(u64),
     Formula(Message<'a>),
@@ -282,10 +287,24 @@ fn offsets(offsets: &[u8], length: usize, factor: usize, cols: u32) -> Vec<(u32,
 
 impl<'a> Reader<'a> {
     /// A list of what the cells hold.
-    fn list(&self, id: Option<u64>) -> List<'a> {
+    fn list(&mut self, id: Option<u64>) -> Rc<List<'a>> {
+        let Some(id) = id else {
+            return Rc::default();
+        };
+        // Many tables may name one list: it is read once (S-022).
+        if let Some(list) = self.lists.get(&id) {
+            return Rc::clone(list);
+        }
+        let list = Rc::new(self.read_list(id));
+        self.lists.insert(id, Rc::clone(&list));
+        list
+    }
+
+    /// The entries of a list of a table.
+    fn read_list(&self, id: u64) -> List<'a> {
         let mut list = List::new();
         let archive: &'a crate::iwa::archive::Archive = self.archive;
-        let Some(message) = id.and_then(|id| archive.get_of(id, table::LIST)) else {
+        let Some(message) = archive.get_of(id, table::LIST) else {
             return list;
         };
         let kind = message.uint(1);
@@ -328,7 +347,31 @@ impl<'a> Reader<'a> {
 
     /// The table of an object of type 6000.
     pub(super) fn table(&mut self, info: Message<'_>) -> Option<Table> {
-        let model = self.archive.get_of(info.reference(2)?, table::MODEL)?;
+        let id = info.reference(2)?;
+        // A table placed again costs what it took the first time, and
+        // is not read again (S-022).
+        if let Some(&(_, cells, text)) = self.tables.get(&id) {
+            let taken = self.cells.saturating_add(cells);
+            if taken > crate::sf::MAX_DOCUMENT_CELLS {
+                self.skip("tabular-info");
+                return None;
+            }
+            if text > 0 && !self.charge_text(text) {
+                return None;
+            }
+            self.cells = taken;
+            return self.tables.get(&id).map(|(table, _, _)| table.clone());
+        }
+        let (cells, text) = (self.cells, self.cell_text);
+        let table = self.read_table(id)?;
+        let taken = (self.cells - cells, text - self.cell_text);
+        self.tables.insert(id, (table.clone(), taken.0, taken.1));
+        Some(table)
+    }
+
+    /// The table of a model, read.
+    fn read_table(&mut self, id: u64) -> Option<Table> {
+        let model = self.archive.get_of(id, table::MODEL)?;
         let rows = model.uint(6)?;
         let cols = model.uint(7)?;
         if rows == 0
@@ -339,6 +382,14 @@ impl<'a> Reader<'a> {
         {
             return None;
         }
+        // The cells of all the tables of the document are counted
+        // together, as the reader of Pages '09 counts them (S-022).
+        let taken = self.cells.saturating_add((rows * cols) as usize);
+        if taken > crate::sf::MAX_DOCUMENT_CELLS {
+            self.skip("tabular-info");
+            return None;
+        }
+        self.cells = taken;
         let (rows, cols) = (rows as u32, cols as u32);
         let count = |n| {
             model
@@ -738,6 +789,24 @@ impl<'a> Reader<'a> {
         table.v_lines = v_lines;
     }
 
+    /// Charges `len` bytes of cell text against what the cells of the
+    /// document may hold, since many cells may name one long text
+    /// (S-021). The first refusal spends the rest of the budget, so
+    /// the cells after it cost no work.
+    fn charge_text(&mut self, len: usize) -> bool {
+        match self.cell_text.checked_sub(len) {
+            Some(left) if self.cell_text > 0 => {
+                self.cell_text = left;
+                true
+            }
+            _ => {
+                self.cell_text = 0;
+                self.skip("cell-text");
+                false
+            }
+        }
+    }
+
     /// What a cell holds, from its record.
     fn content(
         &mut self,
@@ -746,15 +815,24 @@ impl<'a> Reader<'a> {
         rich: &List<'_>,
     ) -> Option<CellContent> {
         if let Some(Entry::Ref(text)) = record.rich.and_then(|i| rich.get(&i)) {
+            if self.cell_text == 0 {
+                self.skip("cell-text");
+                return None;
+            }
             let paragraphs = self.object_text(*text);
             let text: Vec<String> = paragraphs
                 .iter()
                 .map(|p| p.runs.iter().map(|r| r.text.as_str()).collect())
                 .collect();
-            return Some(CellContent::Text(text.join("\n")));
+            let text = text.join("\n");
+            return self
+                .charge_text(text.len())
+                .then_some(CellContent::Text(text));
         }
         if let Some(Entry::Text(text)) = record.text.and_then(|i| texts.get(&i)) {
-            return Some(CellContent::Text(text.clone()));
+            return self
+                .charge_text(text.len())
+                .then(|| CellContent::Text(text.clone()));
         }
         if let Some(date) = record.date {
             return Some(CellContent::Date(DAYS_TO_2001 + date / 86_400.0));

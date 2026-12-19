@@ -467,6 +467,11 @@ struct Exporter<'a> {
     page_marks: HashMap<NodeId, String>,
     /// The names of bookmarks in Word, by their names in Desk.
     bookmark_names: HashMap<String, String>,
+    /// The Word names of the bookmarks given so far.
+    bookmark_words: HashSet<String>,
+    /// The last number added to a name already given, for the whole
+    /// document.
+    bookmark_next: usize,
     /// The names of bookmarks in Word that have started.
     bookmarks_started: HashSet<String>,
     /// The objects anchored to each paragraph, by its identifier.
@@ -900,10 +905,13 @@ impl<'a> Exporter<'a> {
         }
         let base: String = base.chars().take(40).collect();
         let mut word = base.clone();
-        let mut n = 1;
-        while self.bookmark_names.values().any(|w| *w == word) {
-            n += 1;
-            let suffix = format!("_{n}");
+        // The names given so far, and one number for the whole document
+        // that only grows, so that thousands of names alike in their first
+        // 40 characters, or cut to one stem with their number, do not each
+        // try every number again (S-018).
+        while !self.bookmark_words.insert(word.clone()) {
+            self.bookmark_next += 1;
+            let suffix = format!("_{}", self.bookmark_next);
             word = base.chars().take(40 - suffix.len()).collect::<String>() + &suffix;
         }
         self.bookmark_names.insert(name.to_owned(), word.clone());
@@ -1785,6 +1793,8 @@ fn export(document: &Document, extras: &DocxExtras) -> w::WordDocument {
         next_bookmark: 0,
         page_marks: HashMap::new(),
         bookmark_names: HashMap::new(),
+        bookmark_words: HashSet::new(),
+        bookmark_next: 1,
         bookmarks_started: HashSet::new(),
         anchored: HashMap::new(),
         object_comments: HashMap::new(),
