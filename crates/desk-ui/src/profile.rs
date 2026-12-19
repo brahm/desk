@@ -42,7 +42,10 @@ pub struct Profile {
     pub guide: bool,
     /// The keys of the commands that only this app has.
     pub keys: &'static [Keys],
-    /// The levels of its Inspector, in their order (AC-15).
+    /// The levels of its Inspector, in their order (AC-15). The window
+    /// builds Format and Document for every app and Animate where this
+    /// lists it; Data and Sheet are read when Desk Tables moves into the
+    /// shared window, part 5 of C1.
     pub levels: &'static [Level],
 }
 
