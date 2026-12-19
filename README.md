@@ -277,7 +277,6 @@ The code is one Cargo workspace, with one crate per directory in
 | `desk-formula` | Formula parser, dependency graph and functions |
 | `desk-chart` | Chart model and drawing |
 | `desk-math` | Equations: LaTeX to MathML, and the layout of MathML |
-| `desk-anim` | Slide transitions and builds |
 | `desk-contacts` | Contacts for merge fields |
 | `desk-odf` | OpenDocument package reader and writer, with the Desk extensions |
 | `desk-iwork` | Reader for iWork '09 documents and for those of the current Pages |

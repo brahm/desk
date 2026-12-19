@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Started phase C1: each app gives the shared window a profile (#463)
 * Ran the security and code audits of phase SA and fixed nine findings in the file readers (#461)
 * Specified three more parts of phase C1 while the audit runs (#460)
 * Brought the records up to date with pull requests 456 and 457 (#459)

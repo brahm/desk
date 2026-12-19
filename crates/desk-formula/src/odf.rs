@@ -4,7 +4,7 @@
 //! Formulas in OpenFormula, the syntax of formulas in ODF, as
 //! `of:=SUM([.A1:.B2];3)`.
 
-use crate::parse::{Expr, Formula, ParseError};
+use crate::parse::{Formula, ParseError};
 
 impl Formula {
     /// The formula in OpenFormula, with the `of:` namespace prefix.
@@ -163,13 +163,6 @@ impl Formula {
             }
         }
         Self::parse(&out)
-    }
-}
-
-impl Expr {
-    /// Whether the expression is only a number, as a cell with a constant.
-    pub fn is_constant(&self) -> bool {
-        matches!(self, Self::Number(_) | Self::Text(_) | Self::Bool(_))
     }
 }
 

@@ -481,11 +481,6 @@ impl SpinRow {
             .update_property(&[gtk::accessible::Property::Description(subtitle)]);
     }
 
-    /// Sets the title and gives the spin button the same name.
-    pub fn set_title_and_name(&self, title: &str) {
-        self.set_title(title);
-    }
-
     /// The spin button.
     pub fn spin(&self) -> &gtk::SpinButton {
         &self.spin
@@ -712,11 +707,6 @@ impl ComboRowBuilder {
     /// How a choice is named, for the search.
     pub fn expression(mut self, expression: impl AsRef<gtk::Expression>) -> Self {
         self.expression = Some(expression.as_ref().clone());
-        self
-    }
-
-    /// Kept for the API of Libadwaita; the drop-down shows the names.
-    pub fn use_subtitle(self, _use: bool) -> Self {
         self
     }
 

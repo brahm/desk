@@ -4350,6 +4350,97 @@ paragraph, and objects on a second page.
 
 ### 2026-12-18
 
+#### Started phase C1: each app gives the shared window a profile (#463)
+
+##### What this changes
+
+Phase SA ended, and this is the first part of phase C1 (B-165): each
+app gives the shared window a profile. No screen changes.
+
+- `crates/desk-ui/src/profile.rs`: `Profile` holds the info of the app,
+  the container of its documents (pages, sheets or slides), how it
+  opens and saves files, whether it has a guide, and the keys of the
+  commands it alone has.
+- An app starts with `desk_ui::run(&PROFILE)`. `run_tables` is gone,
+  and so are `is_slides` and `has_help`, which found the app by the end
+  of its id. The window, the header bar and the main menu read the
+  profile.
+- Each app keeps its own keys in its profile: Highlight in Desk Writer,
+  and New Slide, Skip Slide and Play in Desk Slides.
+- `ci/check-app-names.py` fails when the shared code of `desk-ui` names
+  an app outside its tests. It is a step of
+  `scripts/project-checks.sh`.
+- `tests/ui/slides.py` is the first test of the window of Desk Slides.
+  `ci/ui-test.sh` builds Desk Slides, and runs the tests it is given by
+  name.
+- The plan of C1 has the eleven rows that the audit of phase SA left
+  for it, each in the part that takes it. C1 is in progress in
+  `docs/dashboard/phases.tsv`.
+
+##### Inventory rows and decisions
+
+- B-165, criteria AC-1 to AC-3 of `docs/specs/B-165-shared-window.md`.
+  The row stays open: parts 2 to 5 follow.
+- B-195, of the audit: the app is no longer found by the end of its
+  id. The row stays open for the 20 checks of the slides in the window.
+- D-058, D-059, rule 34.
+
+##### Decisions assumed
+
+None that needs a number. Two of the how, in the log:
+
+- A field enters `Profile` in the part that first reads it.
+- The shared code may ask what the documents hold (pages, sheets or
+  slides), and never which app runs.
+
+##### How it was tested
+
+- `cargo fmt --all --check` and `cargo clippy --workspace --all-targets
+  --locked -- --deny warnings`: clean.
+- `cargo test` of `desk-ui`, `desk-writer`, `desk-tables` and
+  `desk-slides`: 338, 9, 3 and 3 tests pass.
+- `ci/ui-test.sh`: the tests of Desk Tables, of Wayland and of Desk
+  Writer pass with no change to them (AC-3), 299 checks. The new test
+  of Desk Slides passes, 6 checks.
+- `python3 ci/check-app-names.py`: no app named. It tests itself at
+  each run.
+- `KIT_ONLY=1 scripts/check-all.sh`: all checks passed. The whole
+  `scripts/project-checks.sh` did not run here: the fuzzing, the ODF
+  validation, the minimum Rust version and `cargo deny` are left to
+  the CI.
+- Code review (`open-code-review`): 15 of 15 files, 4 findings. Three
+  fixed: no test of the keys that moved (medium), the opener kept
+  twice (low), a derive nothing used (low). One dismissed, with its
+  reason in the record.
+- Security review: no trust boundary touched. The profile is static
+  data of each app, and the new script reads files of the repository.
+
+##### Risk of merging
+
+Low to medium. The change is wide in `window.rs`, but each line swaps
+one value for the same value read from the profile. The UI tests of
+the three apps pass.
+
+##### Left undone
+
+- Desk Tables still opens its own window, from inside `run`, and the
+  new check leaves `crates/desk-ui/src/tables` out. Both end in part 5
+  of C1 (B-165).
+- AC-4 of the specification (a profile with no Add button, no tools,
+  one page or one level) comes with parts 2 to 4, which build those
+  fields.
+- B-199, the unused code the audit listed, is not in this change. It
+  comes next, in C1.
+- No screen was compared with its mockup, and nothing was validated on
+  the Mac: this part changes no screen.
+- Phase SA is still marked in progress: its last pull request, 462,
+  waits for the maker.
+
+##### Records updated
+
+- `docs/phases/C1.md`, `docs/project-log.md`, `HISTORY.md`,
+  `docs/dashboard/phases.tsv`, `docs/dashboard/reviews.tsv`.
+
 #### Ran the security and code audits of phase SA and fixed nine findings in the file readers (#461)
 
 _Requested by **Brahm** · [project
@@ -9317,6 +9408,28 @@ for it. *Consequences:* no screen changes yet. Desk Tables still opens
 its own window, from inside `run`, until part 5. B-165 and B-195 stay
 open: the window still has 20 checks of the slides to move to the
 profile in parts 2 to 4.
+
+**The cleanup the audit asked for (18 December).** *What was done:* the
+second pull request of C1 closes B-199, the row of the audit of phase SA
+for the code nothing uses and for two errors that were dropped. Ten
+functions without a caller are deleted, in `desk-ui`, `desk-chart`,
+`desk-formula`, `desk-table` and `desk-text`. A page that cannot be
+painted now ends the print job, and the window shows why. Before, the
+job printed a blank page in its place and said nothing. Save shows an
+alert when the version of the document cannot be kept. *Decision
+(D-075, assumed):* the crate `desk-anim` is deleted until phase S3
+builds the engine of transitions and builds. *Why:* it held one comment
+and no code, the audit listed it among what nothing uses, and an empty
+crate in the workspace reads as work that was started. The architecture
+keeps the name as the place of the engine. *Decision:* a version that
+cannot be kept is told with an alert at Save, and only logged when the
+hourly version is kept. *Why:* the user who presses Save asked for the
+version, and nobody asked for the hourly one, which is tried again at
+the next save. *Consequences:* the interface has one new sentence,
+"Cannot Keep the Version", translated in the 39 languages. Nothing of
+the screens changes. No test runs a print job yet: the rule that picks
+the message has a unit test, and B-219 asks for the test of the job in
+part 12 of C1, with export and print.
 ### The survey of Keynote 16.0 against Desk Slides (17 December)
 
 The maker asked for the same check for Desk Slides before phase S1
