@@ -1,16 +1,49 @@
 # Website
 
 The project website, published on GitHub Pages at
-<https://brahm.github.io/desk/>. It is plain HTML and CSS, with no
-build tool; the only scripts are the filter of the progress dashboard
-and `manual.js`, below.
+<https://brahm.github.io/desk/>. It has one page for the suite, one page
+for each app, the roadmap and the decisions that shape Desk, in English
+at the root and in Brazilian Portuguese under `pt-BR/`. The maker chose
+its look on 19 December 2026 (direction A, D-077): the suite page and the
+app pages follow the visual language of the pages of GNOME apps, with
+Desk's own words, icons and colours, and say that Desk is an independent
+project.
 
-`ci/build-site.sh` assembles it in `target/site`, copying the logo and
-the app icons from [data](../data), and the English mockups of the
-chosen window (M+, D-008) from
-[docs/interface/proposals](../docs/interface/proposals), so that they
-have one source. Open
-`target/site/index.html` in a browser to see it. The
+## How it is made
+
+[build.py](build.py) writes the pages. The words come from
+[text/en.toml](text/en.toml) and [text/pt-BR.toml](text/pt-BR.toml),
+which have the same keys; the figures come from the records, through the
+functions of [scripts/dashboard.py](../scripts/dashboard.py), so that a
+page says what `main` says on the day it is built:
+
+- the features done, from the inventory, in total and per app;
+- the state of each stage, from `docs/dashboard/phases.tsv`;
+- the forecast of parity and the days left per stage, from the roadmap;
+- the number of decisions, from `docs/decisions.md`.
+
+The text of a stage names the phases it groups, so a phase added to the
+roadmap needs a line in `[phases]` and a place in `[[roadmap.stages]]`,
+in both files; `build.py` stops if a section of the English file is missing from another.
+
+The screenshots of an app page are of two kinds, and each carries a label
+that says which:
+
+- an approved proposal, from [docs/mockups](../docs/mockups), the
+  window Desk will have (D-064). They are drawn in English only, so the
+  Portuguese pages show them in English (B-231);
+- the app as it runs today, a still of a clip of the manual, from
+  `docs/wiki/clips/`, in the language of the page.
+
+[style.css](style.css) is the whole style, light and dark, and
+[site.js](site.js) moves the carousel of screenshots; without it the
+carousel still scrolls. [img/pattern.svg](img/pattern.svg) is the
+pattern of the app banners, drawn for this site.
+
+`ci/build-site.sh` assembles the site in `target/site`: it runs
+`build.py`, copies the style, the script, the logo and the app icons from
+[data](../data), so that they have one source, and generates the progress
+dashboard. Open `target/site/index.html` in a browser to see it. The
 [Website workflow](../.github/workflows/pages.yml) builds it on every
 pull request that touches it and publishes it from `main`.
 
@@ -22,60 +55,23 @@ so the published page is rebuilt whenever one of them changes on `main`.
 It is in Portuguese, and has a script that filters the list of
 features. See [docs/dashboard](../docs/dashboard/README.md).
 
-## The manual of Desk Writer
+## The manuals
 
-`manual/writer/index.html` (and `pt-BR/manual/writer/index.html`) is the
-manual of Desk Writer, modelled on the chapters of the Pages '09 user
-guide: an overview, then one chapter per feature, and an appendix of
-keyboard shortcuts. Its clips, in `manual/writer/clips/` and
-`pt-BR/manual/writer/clips/`, are short MP4 videos with a WebP poster,
-recorded from the running app, not drawn, by
-[ci/manual/record.sh](../ci/manual/record.sh):
-
-```sh
-desk-gnome-51 ci/manual/record.sh            # every clip, in English and Portuguese
-desk-gnome-51 ci/manual/record.sh --lang pt table chart
-```
-
-It builds the release `desk-writer`, opens the sample newsletter that
-[ci/manual/sample.py](../ci/manual/sample.py) writes, and drives the app
-in an X server of 1280×720 through its actions, the keyboard and the
-accessibility tree, the way the UI tests do. The pointer is drawn on the
-frames afterwards, at the positions the recorder moved it to, because
-the X server shows no cursor theme. Recording needs `xvfb-run`,
-`xdotool`, `xsetroot`, `ffmpeg`, Python's `numpy` and GObject
-introspection, the `pt_BR.UTF-8` locale, and the Adwaita Sans, Inter and
-Liberation fonts. Record the clips again when the window changes, in both
-languages, as with the mockups.
-
-`manual.js` plays a clip while it is on the screen and pauses it when
-it leaves, and does nothing when the reader asks for reduced motion;
-without it the clips still play from their controls.
+The manuals live in the GitHub wiki, written in
+[docs/wiki](../docs/wiki/README.md) with their clips. The old address of
+the manual of Desk Writer on this site, `manual/writer/`, now sends the
+reader to it. Until `docs/wiki` is copied to the wiki, the site links to
+the pages in the repository (B-230).
 
 ## Translations
 
-The page is written in English at the root, and each translation is a
-copy in a directory named by its language code, as GNOME names its
-translations: `pt-BR/index.html` for Brazilian Portuguese. Pages in a
-directory reach the shared files with `../`. When you add a language:
-
-- add it to the language menu in the header bar of every page, with
-  `hreflang` and `lang`, and `aria-current="page"` on the page's own;
-- add it to the `<link rel="alternate" hreflang="...">` list in the head
-  of every page, where `x-default` stays English.
-
-A translation shows the mockups of the window in its own language, in
-an `img/` directory of its own (`pt-BR/img/writer-m-mais.png` and the
-like), which the build copies with the page. They are drawn by the
-mockup scripts with `DESK_MOCKUP_LANG=pt` (see
-[docs/interface/mockups/run.sh](../docs/interface/mockups/run.sh)). Like
-the Portuguese page, they are content for users and fall under the
-exception of decision D-018, which keeps the repository in English but
-keeps the Portuguese translation of the apps and of the site. When the mockups change, draw them again in both languages.
-
-Those two lists are where a later step can pick the language of the
-browser, and where they can be generated once the page moves to a
-gettext template for every language that GNOME supports.
+English is at the root, and each translation is a directory named by its
+language code, as GNOME names its translations. To add a language, copy
+`text/en.toml` to `text/CODE.toml`, translate it, and add the code to
+`LANGS` in `build.py`. The pages of a translation are content for users
+and fall under the exception of decision D-018, which keeps the
+repository in English but keeps the Portuguese translation of the apps
+and of the site.
 
 ## Sharing the site with the Flatpak repository
 

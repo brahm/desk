@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Rebuilt the website for the new plan, in the style the maker chose, and moved the Writer manual to the wiki source (#468)
 * Built the sidebar of the shared window by the mockups (B-132, B-174, B-192) (#467)
 * Recorded that the maker confirmed D-059 to D-063 (#466)
 * Completed the security audit of phase SA and fixed what it found (#462)

@@ -1,0 +1,338 @@
+# SPDX-FileCopyrightText: 2026 Desk contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+# The words of the website in Brazilian Portuguese. site/build.py reads
+# this file and en.toml, which has the same keys. A text may hold a link
+# written as [words](address) and code written as `words`; everything
+# else is plain text. {name} is a figure or an address the page fills in.
+
+lang = "pt-BR"
+name = "Português (Brasil)"
+months = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"]
+date = "{day} de {month} de {year}"
+# TODO(B-230): the pages of the wiki, once docs/wiki is copied to it.
+wiki = "https://github.com/brahm/desk/blob/main/docs/wiki/Inicio.md"
+manual = "https://github.com/brahm/desk/blob/main/docs/wiki/Manual-do-Writer.md"
+redirect = "O manual do Desk Writer agora fica na wiki do projeto."
+
+[nav]
+pages = "Páginas"
+menu = "Menu"
+roadmap = "Roteiro"
+decisions = "Decisões"
+manual = "Manual"
+progress = "Andamento"
+language = "Idioma: Português (Brasil)"
+other = "English"
+
+[footer]
+project = "O projeto Desk"
+source = "Código-fonte"
+wiki = "Manual (wiki)"
+languages = "Este site existe em dois idiomas"
+independent = "O Desk é um projeto independente de Wagner Brahm, com Claude. Não é um projeto oficial do GNOME nem do GNOME Circle, e não tem relação com a Apple. iWork, Pages, Numbers e Keynote são marcas da Apple Inc. GNOME é marca da GNOME Foundation."
+licence = "Aplicativos em GPL-3.0-or-later; bibliotecas de formato de arquivo em MPL-2.0."
+
+[chips]
+today = "Como roda hoje"
+proposal = "Proposta aprovada"
+beta = "Em beta"
+building = "Em construção"
+done = "Já existe"
+planned = "Planejado"
+stage_done = "Feito"
+stage_now = "Em andamento"
+stage_next = "A seguir"
+stage_later = "Depois"
+
+[home]
+title = "Desk, a suíte de escritório para o GNOME"
+description = "Desk é uma suíte de escritório livre para o GNOME, com processador de texto, planilha e apresentações, em Rust, GTK 4 e Libadwaita."
+headline = "Escreva, calcule e apresente."
+lead = "O Desk é uma suíte de escritório livre para o GNOME: três aplicativos simples e focados, que funcionam como um só, entre si e com o resto do seu desktop."
+apps_title = "Três aplicativos"
+apps_intro = "Um processador de texto, uma planilha e um programa de apresentações, com a mesma janela e o mesmo jeito de fazer as coisas. O que você aprende em um serve nos outros."
+parts_title = "Feito uma vez, usado nos três"
+parts_intro = "O Pages, o Numbers e o Keynote têm quase tudo em comum, e o Desk também. Cada função que dois ou três aplicativos têm é construída uma vez só, numa peça que os três usam. Veja como no [roteiro](roadmap/)."
+how_title = "Como o Desk é feito"
+install = "Instalar o Writer beta"
+roadmap_title = "Roteiro"
+roadmap_intro = "{done} de {total} recursos prontos. A previsão de chegar à paridade com o Pages, o Numbers e o Keynote 16 é {date}. É uma estimativa, corrigida ao fim de cada etapa."
+roadmap_more = "Ver o roteiro completo"
+
+[[home.principles]]
+name = "Em casa no GNOME"
+text = "Widgets da Libadwaita e as diretrizes de interface do GNOME. Ortografia, impressão, fontes, seletores de arquivo e leitor de tela vêm da plataforma."
+
+[[home.principles]]
+name = "OpenDocument primeiro"
+text = "Os documentos são ODF padrão. Arquivos do iWork e do Microsoft Office abrem por filtros que avisam o que não conseguiram manter."
+
+[[home.principles]]
+name = "Sem IA, conta ou assinatura"
+text = "Tudo funciona offline. O Desk não tem IA própria. Quem quiser usar um agente de IA externo vai poder ligá-lo ao Desk pelo protocolo MCP, sem serviço online."
+
+[[home.principles]]
+name = "Temas e modelos próprios"
+text = "Nada é tirado do software da Apple. Os modelos, as formas e os temas do Desk são feitos do zero ou vêm de coleções livres."
+
+[[home.principles]]
+name = "Medido, não chutado"
+text = "Cada recurso é uma linha de um inventário, com sua etapa e seus testes, e o resultado é comparado com o Pages, o Numbers e o Keynote 16."
+
+[parts]
+window = ["Janela", "Abas de documentos, barra de título, barra lateral e o painel Formato"]
+documents = ["Documentos", "Novo, abrir, salvar com versões, modelos, exportar, imprimir e senha"]
+commands = ["Comandos", "Cada comando escrito uma vez: menus, atalhos e a busca de comandos"]
+canvas = ["Tela e objetos", "Formas, imagens, mídia e grupos, com guias e réguas"]
+text = ["Texto", "O mesmo editor no corpo, numa caixa, numa forma ou numa célula"]
+table = ["Tabela", "Linhas, colunas, formatos de dados, fórmulas e funções"]
+chart = ["Gráficos", "Os 26 tipos de gráfico, com seus estilos e dados"]
+files = ["Arquivos", "OpenDocument, iWork e Microsoft Office, lidos uma vez para os três"]
+
+[app]
+install = "Instalar a versão beta"
+not_yet = "Ainda não tem versão para instalar. Acompanhe o andamento abaixo."
+involve = "Participe"
+interface = "Conheça a interface"
+previous = "Captura anterior"
+next = "Próxima captura"
+shots_note = "As capturas marcadas como proposta aprovada mostram a janela que o Desk vai ter, desenhada com os widgets reais do GTK 4 e da Libadwaita. As outras mostram o aplicativo como ele roda hoje. As propostas ainda estão só em inglês."
+items = "O que já existe e o que vem"
+status = "Estado do projeto"
+status_count = "de {total} recursos do {app} prontos"
+status_now = "Agora"
+status_next = "A seguir"
+status_date = "Previsão de paridade da suíte"
+status_date_text = "{date}, uma estimativa corrigida ao fim de cada etapa"
+status_link = "Abrir o painel de andamento"
+who = "Quem faz"
+role = "Mantenedor"
+who_text = "Com Claude, a IA da Anthropic, que escreve o código. Cada mudança passa por revisão e por testes antes de entrar."
+more = "Mais informações"
+keywords = "Palavras-chave"
+terminal = "Instalar pelo terminal"
+terminal_note = "Ou abra o [desk-writer-beta.flatpakref]({root}desk-writer-beta.flatpakref) para instalar pelo GNOME Software. É uma versão de testes: guarde uma cópia dos documentos que abrir com ela. Para a versão feita toda noite a partir do código mais recente, use `//nightly` ou o [desk-writer-nightly.flatpakref]({root}desk-writer-nightly.flatpakref)."
+others = "Os outros aplicativos"
+row_install = ["Instalar o aplicativo", "A versão beta, como Flatpak no repositório do próprio Desk."]
+row_follow = ["Acompanhar o andamento", "Cada recurso, etapa e previsão, atualizados a cada mudança."]
+row_code = ["Contribuir com código", "O código está no GitHub, em Rust, com testes antes de cada mudança."]
+row_issue = ["Dar retorno", "Conte um problema ou peça um recurso que você usa todo dia."]
+row_translate = ["Ajudar a traduzir", "O Desk Writer fala {languages} idiomas. Revise o seu, ou acrescente outro."]
+row_files = ["Enviar documentos do iWork", "Arquivos do Pages, do Numbers e do Keynote ajudam a testar a compatibilidade."]
+row_manual = ["Manual", "O manual, na wiki do projeto."]
+row_version = ["Versão", "Beta, com versões noturnas."]
+row_formats = ["Formatos"]
+row_licence = ["Licença", "GPL-3.0-or-later."]
+row_screen = ["Tela", "1280 × 720 ou maior: computador, notebook ou tablet deitado."]
+
+[writer]
+name = "Desk Writer"
+summary = "Texto e diagramação no mesmo aplicativo"
+description = [
+  "Do trabalho de faculdade ao folheto da padaria. Estilos, seções e colunas, notas de rodapé, sumário, e imagens e formas com o texto correndo em volta.",
+  "O Writer junta o processador de texto e a diagramação de página. Ele salva em OpenDocument, abre os seus arquivos do Word e do Pages, antigos e novos, e exporta PDF, Word e EPUB.",
+]
+formats = "ODF; abre Word e Pages; exporta PDF, Word e EPUB."
+keywords = ["ProcessadorDeTexto", "Diagramação", "OpenDocument", "GNOME", "Libadwaita", "Rust", "Word", "Pages"]
+items = [
+  ["Texto, estilos e estrutura do documento", "done"],
+  ["Comentários e controle de alterações", "done"],
+  ["Modelos de página e mala direta", "done"],
+  ["Formas, imagens, mídia, tabelas e gráficos", "done"],
+  ["Abrir ODT, Word e Pages; exportar PDF, Word e EPUB", "done"],
+  ["A nova janela, igual nos três aplicativos", "proposal"],
+  ["Biblioteca de formas por categoria", "planned"],
+  ["Modelos próprios do Desk", "planned"],
+]
+shots = [
+  ["today:shape", "Um boletim com uma forma que o texto contorna, e o painel Formato"],
+  ["today:styles", "Os estilos de parágrafo na barra lateral"],
+  ["today:track-changes", "O controle de alterações"],
+  ["proposal:writer/01-window", "A nova janela"],
+  ["proposal:writer/10-format-text-style", "O painel Formato do texto"],
+  ["proposal:writer/80-chooser", "A escolha de modelos"],
+]
+
+[tables]
+name = "Desk Tables"
+summary = "Planilhas diagramadas como uma página"
+description = [
+  "Várias tabelas e gráficos soltos em cada folha, fórmulas fáceis de ler e gráficos bonitos.",
+  "O Tables é para organizar e calcular, sem querer ser uma ferramenta de BI ou um banco de dados. Ele vai salvar em OpenDocument, abrir arquivos do Excel e do Numbers, e exportar Excel, PDF e CSV.",
+]
+formats = "ODF; vai abrir Excel e Numbers; vai exportar Excel, PDF e CSV."
+keywords = ["Planilha", "Fórmulas", "Gráficos", "OpenDocument", "GNOME", "Libadwaita", "Rust", "Excel", "Numbers"]
+items = [
+  ["Motores de tabelas, fórmulas e gráficos, que o Tables vai usar", "done"],
+  ["A nova janela, com folhas e o painel Formato", "proposal"],
+  ["Várias tabelas e gráficos numa folha", "planned"],
+  ["Ordenar, filtrar, categorias e tabelas dinâmicas", "planned"],
+  ["Abrir Excel e Numbers; exportar Excel, PDF e CSV", "planned"],
+]
+shots = [
+  ["proposal:tables/01-window", "A janela, com uma tabela de despesas"],
+  ["proposal:tables/43-sheet", "O painel da folha"],
+  ["proposal:tables/40-organize-categories", "Categorias no painel Organizar"],
+  ["proposal:tables/14-format-chart-chart", "O painel Formato de um gráfico"],
+]
+
+[slides]
+name = "Desk Slides"
+summary = "Apresentações que prendem a plateia"
+description = [
+  "Temas, transições e animações que fazem a plateia esquecer o celular, e uma tela do apresentador com as suas notas e o próximo slide.",
+  "O Slides vai salvar em OpenDocument, abrir arquivos do PowerPoint e do Keynote, e exportar PowerPoint e PDF.",
+]
+formats = "ODF; vai abrir PowerPoint e Keynote; vai exportar PowerPoint e PDF."
+keywords = ["Apresentações", "Slides", "Animações", "OpenDocument", "GNOME", "Libadwaita", "Rust", "PowerPoint", "Keynote"]
+items = [
+  ["Motores de texto, tabelas e gráficos, que o Slides vai usar", "done"],
+  ["A nova janela, com o navegador de slides", "proposal"],
+  ["Temas, leiautes de slide e fundos", "planned"],
+  ["Transições, animações e Magic Move", "planned"],
+  ["Apresentar em tela cheia, com a tela do apresentador", "planned"],
+  ["Abrir PowerPoint e Keynote; exportar PowerPoint e PDF", "planned"],
+]
+shots = [
+  ["proposal:slides/01-window", "A janela, com o navegador de slides"],
+  ["proposal:slides/40-animate-transition", "As transições no painel Animação"],
+  ["proposal:slides/74-light-table", "A mesa de luz"],
+  ["proposal:slides/68-menu-play", "O menu Reproduzir"],
+]
+
+[phases]
+R = "Replanejamento"
+B1 = "Base comum"
+W1 = "Writer: texto e estilos"
+W2 = "Writer: revisão"
+W3 = "Writer: estrutura e modelos"
+W4 = "Writer: objetos e gráficos"
+W5 = "Writer: arquivos"
+W6 = "Writer: acabamento"
+RV = "Revisão do código"
+K1 = "Kit do projeto"
+SA = "Auditoria de segurança"
+C1 = "Janela, documentos e comandos"
+C2 = "Tela e objetos"
+C3 = "Texto e comentários"
+C4 = "A tabela"
+C5 = "Gráficos"
+C6 = "Arquivos de outras suítes"
+W7 = "O que só o Writer tem"
+T1 = "Folhas"
+T2 = "Células que só o Tables tem"
+T3 = "Organizar"
+T5 = "Arquivos e impressão do Tables"
+S1 = "Slides e temas"
+S2 = "Mídia que só o Slides tem"
+S3 = "Animação"
+S4 = "Apresentar"
+S5 = "Arquivos e impressão do Slides"
+X1 = "Entre os aplicativos, e a versão 1.0"
+
+[roadmap]
+title = "Roteiro"
+description = "O plano do Desk até a paridade com o Pages, o Numbers e o Keynote 16, etapa por etapa."
+intro = "{done} de {total} recursos prontos. A previsão de chegar à paridade com o Pages, o Numbers e o Keynote 16 é {date}, entre {low} e {high}. É uma estimativa, corrigida ao fim de cada etapa, e o [painel de andamento]({painel}) mostra cada recurso."
+stages_title = "As etapas"
+how_title = "Como o Desk é montado"
+how_intro = "Das 69 funções que os três aplicativos têm, 59 são as mesmas nos três ou quase. Por isso o Desk constrói cada uma uma vez, numa peça compartilhada, e cada aplicativo só acrescenta o que é dele. É por isso que as peças compartilhadas vêm antes do que é de cada aplicativo."
+layer_apps = "O que só cada aplicativo tem"
+layer_parts = "Oito peças compartilhadas"
+layer_engine = "O motor, sem nada de interface"
+engine = "Modelo de documento, composição de texto, fórmulas e formatos de arquivo"
+apps_writer = "seções, notas, sumário, mala direta"
+apps_tables = "folhas, filtros, tabelas dinâmicas"
+apps_slides = "temas, animações, apresentação"
+days_title = "Onde vão os dias de trabalho que faltam"
+days_intro = "Os dias estimados das etapas que ainda não terminaram."
+days_unit = "dias"
+days_shared = "Peças compartilhadas"
+days_writer = "Só do Writer"
+days_tables = "Só do Tables"
+days_slides = "Só do Slides"
+days_other = "Entre os aplicativos, e a versão 1.0"
+target_title = "O alvo"
+target = "O Desk se mede pelos recursos do Pages, do Numbers e do Keynote 16. Ele mantém o que o iWork '09 fazia e as versões novas perderam, e deixa de fora o que precisa de IA, de serviço online ou de pagamento. As [decisões](decisions/) dizem o que entra e o que fica de fora."
+
+[[roadmap.stages]]
+name = "Base comum e Desk Writer beta"
+text = "A janela dos três aplicativos, o motor de texto e as seis etapas do Writer, terminadas em 3 de dezembro de 2026. Depois, uma revisão de todo o código."
+phases = ["R", "B1", "W1", "W2", "W3", "W4", "W5", "W6", "RV", "K1"]
+
+[[roadmap.stages]]
+name = "Auditoria de segurança"
+text = "Uma revisão de segurança de todo o código e dos leitores de arquivo, antes de o Desk crescer."
+phases = ["SA"]
+
+[[roadmap.stages]]
+name = "As peças que os três compartilham"
+text = "Seis etapas, uma sobre a outra, que constroem uma vez o que os três aplicativos têm em comum."
+phases = ["C1", "C2", "C3", "C4", "C5", "C6"]
+
+[[roadmap.stages]]
+name = "O que só cada aplicativo tem"
+text = "Estrutura de documento e mala direta no Writer; folhas, filtros e tabelas dinâmicas no Tables; temas, animações e apresentação no Slides. Os três podem andar lado a lado."
+phases = ["W7", "T1", "T2", "T3", "T5", "S1", "S2", "S3", "S4", "S5"]
+
+[[roadmap.stages]]
+name = "Entre os aplicativos, e a versão 1.0"
+text = "Tabelas e gráficos ligados entre documentos, copiar e colar entre os três, e o servidor MCP que deixa agentes de IA externos trabalharem nos documentos."
+phases = ["X1"]
+
+[decisions]
+title = "Decisões"
+description = "As escolhas que dão forma ao Desk, cada uma com o seu porquê."
+intro = "Estas são as escolhas que mais dão forma ao Desk. Cada uma tem um número, e o [registro completo](https://github.com/brahm/desk/blob/main/docs/decisions.md), em inglês, tem o texto inteiro e as outras {count} decisões."
+
+[[decisions.groups]]
+title = "O alvo"
+[[decisions.groups.items]]
+ids = ["D-045", "D-001"]
+text = "O Desk se mede pelo Pages, pelo Numbers e pelo Keynote 16. Onde o iWork '09 e o atual fazem a mesma coisa, vale o jeito do atual."
+[[decisions.groups.items]]
+ids = ["D-002", "D-003"]
+text = "O que só o iWork '09 tinha, ou o que as versões novas perderam, fica, no jeito do iWork atual."
+[[decisions.groups.items]]
+ids = ["D-022"]
+text = "O Desk é feito para quem usa o GNOME. Quando o jeito do GNOME e o do iWork não combinam, vale o do GNOME."
+
+[[decisions.groups]]
+title = "O que fica de fora"
+[[decisions.groups.items]]
+ids = ["D-004"]
+text = "Recursos que precisam de IA, de serviço online ou de pagamento ficam de fora. Eles continuam registrados, marcados."
+[[decisions.groups.items]]
+ids = ["D-046", "D-061"]
+text = "O Desk não tem IA própria, mas não impede quem quer usar uma: agentes externos vão trabalhar nos documentos pelo protocolo MCP, sem conta e sem serviço online."
+[[decisions.groups.items]]
+ids = ["D-005"]
+text = "O que é preso às plataformas da Apple só entra quando o GNOME tem um equivalente, e então usa o do GNOME."
+[[decisions.groups.items]]
+ids = ["D-011", "D-052"]
+text = "Nada é extraído do software da Apple. Modelos, temas, fontes e imagens da Apple nunca entram no projeto; as formas vêm de coleções livres ou são desenhadas do zero."
+[[decisions.groups.items]]
+ids = ["D-047"]
+text = "O Slides não abre nem grava o formato de intercâmbio do Keynote 16, feito para automação; os agentes chegam pelo MCP."
+
+[[decisions.groups]]
+title = "Como o Desk é construído"
+[[decisions.groups.items]]
+ids = ["D-058", "D-059"]
+text = "O que dois ou três aplicativos têm é feito uma vez, numa peça compartilhada. Cada aplicativo é um perfil que diz o que acrescenta."
+[[decisions.groups.items]]
+ids = ["D-009"]
+text = "O formato é OpenDocument. Quando o ODF não tem lugar para um recurso, o Desk acrescenta uma extensão documentada que outros programas podem ignorar."
+[[decisions.groups.items]]
+ids = ["D-010", "D-019", "D-053"]
+text = "O Desk abre arquivos do iWork, do Microsoft Office e do LibreOffice. Ele exporta ODF, Microsoft Office, PDF e EPUB, e o Tables também exporta CSV."
+[[decisions.groups.items]]
+ids = ["D-064"]
+text = "Cada tela tem uma maquete aprovada antes de ser construída, e a tela pronta é comparada com ela."
+[[decisions.groups.items]]
+ids = ["D-020"]
+text = "Cada recurso é conferido no iWork 16, num Mac. O que só o iWork '09 tinha é conferido numa máquina virtual com ele."
+[[decisions.groups.items]]
+ids = ["D-029", "D-036"]
+text = "Toda mudança passa por revisão de código e de segurança, e pelos testes, antes de entrar."

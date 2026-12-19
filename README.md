@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="https://brahm.github.io/desk/">Website</a> ·
-  <a href="https://brahm.github.io/desk/manual/writer/">Writer manual</a> ·
+  <a href="docs/wiki/Writer-Manual.md">Writer manual</a> ·
   <a href="https://brahm.github.io/desk/painel/">Progress dashboard</a> ·
   <a href="https://github.com/brahm/desk/issues">Report a bug or ask for a feature</a>
 </p>
@@ -162,7 +162,7 @@ media with text wrap. It prints and exports PDF, Word and EPUB, in the
 new window with its Inspector. It writes from right to left and
 vertically, and is translated into 39 languages besides English. Its
 first six phases are done and it is in beta (0.8.0); the [manual of Desk
-Writer](https://brahm.github.io/desk/manual/writer/) shows each feature
+Writer](docs/wiki/Writer-Manual.md), written for the wiki, shows each feature
 with clips of the app running. Desk Tables and Desk Slides have their
 window and engines for tables, formulas, charts and animation that the
 apps do not use yet. In December 2026 the three apps were compared row by
@@ -363,10 +363,11 @@ will support, and when.
 
 ## Website
 
-The website at <https://brahm.github.io/desk/> lives in [site](site),
-with the [manual of Desk Writer](https://brahm.github.io/desk/manual/writer/),
-whose clips [ci/manual](ci/manual) records from the running app, and shares GitHub Pages with the Flatpak repository; see
-[site/README.md](site/README.md).
+The website at <https://brahm.github.io/desk/> is generated from
+[site](site) and the records of the plan, and shares GitHub Pages with the
+Flatpak repository; see [site/README.md](site/README.md). The manuals are
+written in [docs/wiki](docs/wiki), the source of the GitHub wiki, with
+clips that [ci/manual](ci/manual) records from the running app.
 
 ## License
 

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".09">
+<!-- Desk's own pattern: pages, tables, charts and slides, drawn for this site. -->
+<path d="M18 14h26l10 10v34H18z M44 14v10h10 M26 34h20 M26 42h20 M26 50h12"/>
+<path d="M92 20h40v30H92z M92 30h40 M92 40h40 M105 20v30 M118 20v30"/>
+<path d="M170 56V30 M182 56V18 M194 56V40 M164 56h38"/>
+<path d="M20 100h44v28H20z M42 128v10 M32 138h20 M28 108l8 8 8-6 10 10"/>
+<circle cx="112" cy="112" r="16"/><path d="M112 96v16h16"/>
+<path d="M168 98l30 30 M162 126l8-2 26-26-6-6-26 26z"/>
+<path d="M22 178h36 M22 188h36 M22 198h24 M22 168h20"/>
+<path d="M96 166h32v40H96z M104 176h16 M104 186h16"/>
+<path d="M168 180a14 14 0 1 0 28 0a14 14 0 1 0-28 0z M182 166v28"/>
+</svg>

@@ -2,7 +2,7 @@
 # SPDX-FileCopyrightText: 2026 Desk contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
 
-# Records the clips of the manual of Desk Writer (site/manual/writer) from
+# Records the clips of the manual of Desk Writer (docs/wiki/clips) from
 # the real app: builds it, then runs ci/manual/record.py in a display of
 # 1280 × 720 with the language of the clips. It needs what ci/ui-test.sh
 # needs, FFmpeg with libx264 and libwebp, the fonts Adwaita Sans, Inter
