@@ -687,25 +687,23 @@ impl DocumentWindow {
             SEARCH_WIDTH,
             search_sidebar.widget(),
         );
-        if slides.is_some() {
-            // The Slide tab of the Format pane when nothing is selected
-            // (KINT-13), and the Animation level of the Inspector
-            // (KINT-14).
-            if let Some(slides) = &slides {
-                inspector.add_context(
-                    crate::inspector::Context::Slide,
-                    vec![crate::inspector::Tab::new(
-                        "slide",
-                        n_("Slide"),
-                        &[&slides.slide_group],
-                    )],
-                );
-            }
-            inspector.add_level(
-                slides::ANIMATION,
-                &tr("Animation"),
-                &slides::animation_page(),
+        // The Slide tab of the Format pane when nothing is selected
+        // (KINT-13).
+        if let Some(slides) = &slides {
+            inspector.add_context(
+                crate::inspector::Context::Slide,
+                vec![crate::inspector::Tab::new(
+                    "slide",
+                    n_("Slide"),
+                    &[&slides.slide_group],
+                )],
             );
+        }
+        // The levels of the profile between Format and Document. Animate
+        // shows a status page until phase S3 builds it (KINT-14, AC-19);
+        // Data and Sheet come with Desk Tables in part 5 of C1.
+        if profile.levels.contains(&crate::inspector::Level::Animate) {
+            inspector.add_level(crate::inspector::Level::Animate, &slides::animation_page());
         }
         let side = gtk::Stack::builder()
             .transition_type(gtk::StackTransitionType::Crossfade)
@@ -1617,7 +1615,26 @@ impl DocumentWindow {
         editor.set_show_layout(self.action_state("show-layout"));
         let screen = self.action_state("screen-view");
         *self.editor.borrow_mut() = Some(editor);
+        let first = self.stack.visible_child_name().as_deref() == Some("empty");
         self.stack.set_visible_child_name("document");
+        // The first document of a window opens with the Inspector, as in
+        // iWork, unless it would cover the pages (B-223). It waits for the
+        // first frame with a width: Libadwaita divides by the width of the
+        // sidebar to animate it, which is 0 while a window that has just
+        // mapped is not laid out, and would place the pages at a width of
+        // about minus two billion pixels.
+        if first {
+            let actions = self.actions.clone();
+            self.split.add_tick_callback(move |split, _| {
+                if split.width() == 0 {
+                    return glib::ControlFlow::Continue;
+                }
+                if !split.is_collapsed() {
+                    actions.change_action_state("inspector", &true.to_variant());
+                }
+                glib::ControlFlow::Break
+            });
+        }
         // A document saved as an outline opens as one (DOC-16).
         if self.action_state("outline") {
             self.show_outline(true);
@@ -5065,6 +5082,36 @@ impl DocumentWindow {
                 this.sync_side();
             }
         });
+        // The Inspector takes the width of what it shows, and the
+        // narrowest below 720 px, where it covers the pages (AC-17).
+        let weak = Rc::downgrade(self);
+        self.inspector.connect_resized(move || {
+            if let Some(this) = weak.upgrade() {
+                this.fit_side();
+            }
+        });
+        let weak = Rc::downgrade(self);
+        self.nav_split.connect_collapsed_notify(move |_| {
+            if let Some(this) = weak.upgrade() {
+                this.fit_side();
+            }
+        });
+    }
+
+    /// Gives the right sidebar the width of the level and the tabs of the
+    /// Inspector, or the narrowest below 720 px and while it shows another
+    /// page, such as Spelling. Libadwaita never gives the sidebar less
+    /// than its minimum, so a language whose titles do not fit widens the
+    /// pane past this width instead of cutting them (D-080, B-232).
+    fn fit_side(&self) {
+        let inspector = self.side.visible_child_name().as_deref() == Some("inspector");
+        let width = if inspector && !self.nav_split.is_collapsed() {
+            f64::from(self.inspector.width())
+        } else {
+            INSPECTOR_WIDTH
+        };
+        self.split.set_min_sidebar_width(width);
+        self.split.set_max_sidebar_width(width);
     }
 
     /// Shows `page` in the right sidebar, or hides the sidebar if it shows
@@ -5089,6 +5136,7 @@ impl DocumentWindow {
         } else if self.side.visible_child_name().as_deref() == Some(page) {
             self.split.set_show_sidebar(false);
         }
+        self.fit_side();
         self.sync_side();
     }
 

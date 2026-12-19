@@ -596,9 +596,12 @@ impl ChartGroups {
         series.add(&error_value);
 
         let style_holder = gtk::Box::new(gtk::Orientation::Vertical, 0);
+        // One under the other, as the mockup of the pane draws them: side
+        // by side they made the Inspector wider than its 404 px (AC-17 of
+        // B-165).
         let style_buttons = gtk::Box::builder()
-            .spacing(6)
-            .homogeneous(true)
+            .orientation(gtk::Orientation::Vertical)
+            .css_classes(["linked"])
             .margin_top(6)
             .build();
         let style_button = |label: &str| {

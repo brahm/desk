@@ -63,10 +63,6 @@ const LIGHT_TABLE_SIZES: (f64, f64, f64) = (120.0, 360.0, 200.0);
 /// document, in milliseconds.
 const NOTES_DELAY: u64 = 600;
 
-/// The name of the level of the Inspector with the builds and the
-/// transitions (KINT-14).
-pub(super) const ANIMATION: &str = "animation";
-
 /// What Desk Slides adds to the window.
 pub(super) struct Slides {
     /// The presenter notes under the slide (KINT-05, KSLD-15).
