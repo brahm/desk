@@ -280,7 +280,7 @@ def main():
         )
 
         # Bold is in the Font group of the Format pane (step 2 of M+).
-        press("ctrl+alt+i")
+        show_inspector(app, True)
         bold = wait_for(
             "the Bold button of the Format pane",
             lambda: next(
@@ -301,7 +301,7 @@ def main():
         press("ctrl+z")
         wait_for("Bold to turn off", lambda: not bold.get_state_set().contains(Atspi.StateType.PRESSED))
         check("Undo takes Bold back", True)
-        press("ctrl+alt+i")
+        show_inspector(app, False)
 
         press("End", "ctrl+z")
         wait_for(
@@ -363,7 +363,7 @@ def main():
 
         # The Inspector shows the list (LST-02) and the effects of the text
         # (FMT-10, FMT-21).
-        press("ctrl+alt+i")
+        show_inspector(app, True)
         wait_for("the list in the Inspector", lambda: showing(find_named(app, "Indent Level")))
         check("the Inspector shows the level of the item", True)
         # Alt+Shift+Right indents the item alone, as Option-Tab does in
@@ -421,7 +421,7 @@ def main():
         check("the Inspector shows the headers and footers (EST-01)", True)
         check("the Inspector shows how notes show (EST-13)", True)
         check("the Inspector shows the table of contents and links (EST-23, EST-25)", True)
-        press("ctrl+alt+i")
+        show_inspector(app, False)
 
         # The Fonts popover has its effects and typography (INT-15,
         # FMT-08); it has no shortcut of its own (D-024).
@@ -1003,6 +1003,9 @@ def objects_on_the_page(work):
             ["xdotool", "search", "--sync", "--name", "Objects.odt", "windowfocus", "--sync"],
             check=True,
         )
+        # Measured with the Inspector closed: the first document opens
+        # with it (B-223).
+        show_inspector(app, False)
         geometry = subprocess.run(
             ["xdotool", "search", "--name", "Objects.odt", "getwindowgeometry", "--shell"],
             capture_output=True,
@@ -1079,6 +1082,9 @@ def text_box_on_the_page(work):
             ["xdotool", "search", "--sync", "--name", "Box.odt", "windowfocus", "--sync"],
             check=True,
         )
+        # Measured with the Inspector closed: the first document opens
+        # with it (B-223).
+        show_inspector(app, False)
         geometry = subprocess.run(
             ["xdotool", "search", "--name", "Box.odt", "getwindowgeometry", "--shell"],
             capture_output=True,
@@ -1144,6 +1150,9 @@ def text_in_a_shape(work):
             ["xdotool", "search", "--sync", "--name", "Shape.odt", "windowfocus", "--sync"],
             check=True,
         )
+        # Measured with the Inspector closed: the first document opens
+        # with it (B-223).
+        show_inspector(app, False)
         geometry = subprocess.run(
             ["xdotool", "search", "--name", "Shape.odt", "getwindowgeometry", "--shell"],
             capture_output=True,
@@ -1255,7 +1264,7 @@ def open_with_a_shape(work, name, shape=SHAPE, extra=None):
             check=True,
         ).stdout
         window = dict(line.split("=", 1) for line in geometry.split() if "=" in line)
-        press("ctrl+alt+i")
+        show_inspector(app, True)
         click(
             int(window["X"]) + int(window["WIDTH"]) // 3,
             int(window["Y"]) + int(window["HEIGHT"]) * 3 // 4,
@@ -1582,6 +1591,17 @@ LEVELS = ("Format", "Document")
 TABS = ("Style", "Layout", "More", "Image", "Text", "Media", "Arrange", "Document",
         "Section", "Info", "Table", "Cell", "Chart", "Axis", "Series",
         "Equation")
+
+
+def show_inspector(app, on):
+    """Shows or hides the Inspector with its key, Ctrl+Alt+I, when it is
+    not so: the first document of a window opens with it (B-223)."""
+    def shows():
+        return bool(toggles_named(app, ("Format",)))
+
+    if shows() != on:
+        press("ctrl+alt+i")
+        wait_for("the Inspector to show" if on else "the Inspector to hide", lambda: shows() == on)
 
 
 def toggles_named(app, names, role=Atspi.Role.RADIO_BUTTON):
@@ -2743,12 +2763,12 @@ def gnome_window(work):
         check("Ctrl+H shows Find & Replace with the replacement (TXT-12)", True)
         press("Escape")
 
-        press("ctrl+alt+i")
+        show_inspector(app, True)
         check(
             "the Inspector sets the language of the text (TXT-10)",
             wait_for("the language", lambda: inspector_node(app, "Language")) is not None,
         )
-        press("ctrl+alt+i")
+        show_inspector(app, False)
 
         activate("fonts")
         wait_for("the Fonts popover", lambda: showing_named(app, "Favorites"))
@@ -2757,7 +2777,7 @@ def gnome_window(work):
         # The popover opens on the Family row of the Format pane, which
         # stays open after it (step 2 of M+).
         check("win.fonts opens the Format pane", inspector_node(app, "Font Family") is not None)
-        press("ctrl+alt+i")
+        show_inspector(app, False)
         wait_for("the Inspector to close", lambda: inspector_node(app, "Font Family") is None)
 
         document = find(app, Atspi.Role.TEXT, name)
@@ -2796,7 +2816,7 @@ def gnome_window(work):
         wait_for("the sidebar to hide", lambda: showing_named(app, "Pages") is None)
 
         pages = scroll_pane_of(document)
-        press("ctrl+alt+i")
+        show_inspector(app, True)
         language = wait_for("the Inspector", lambda: inspector_node(app, "Language"))
         check(
             "at 640 px, half of a 1280 × 720 screen, the Inspector sits beside the pages (GNM-01)",
@@ -2808,13 +2828,13 @@ def gnome_window(work):
         )
         # Below 520 px the Inspector closes, and comes back over the pages.
         wait_for("the Inspector to close below 520 px", lambda: inspector_node(app, "Language") is None)
-        press("ctrl+alt+i")
+        show_inspector(app, True)
         language = wait_for("the Inspector over the pages", lambda: inspector_node(app, "Language"))
         check(
             "below 520 px the Inspector covers the pages (GNM-01)",
             right_of(pages) > extents(language).x,
         )
-        press("ctrl+alt+i")
+        show_inspector(app, False)
     finally:
         writer.terminate()
         writer.wait(timeout=10)
@@ -3354,7 +3374,7 @@ def format_pane(work):
             check=True,
         )
         check("there is no format bar (INT-12)", showing_named(app, "More Formatting") is None)
-        press("ctrl+alt+i")
+        show_inspector(app, True)
         wait_for("the Format pane of text", lambda: showing_named(app, "Paragraph Style"))
         missing = [b for b in TEXT_PANE if showing_named(app, b) is None]
         check(
@@ -3381,8 +3401,7 @@ def format_pane(work):
 
     writer, app, letter = open_with_a_shape(work, "PaneShape.odt")
     try:
-        if showing_named(app, "Document") is None:
-            press("ctrl+alt+i")
+        show_inspector(app, True)
         activate("inspector-tab", "arrange")
         wait_for("the Arrange tab", lambda: showing_named(app, "Bring to Front"))
         missing = [b for b in ARRANGE_PANE if showing_named(app, b) is None]
@@ -4010,7 +4029,7 @@ def mail_merge(work):
             lambda: text_of(document) == "US Letter, landscapeFirst Name\n",
         )
         check("a merge field without data shows its name (MAL-01, MAL-07)", True)
-        press("ctrl+alt+i")
+        show_inspector(app, True)
         activate("inspector-tab", "document")
         wait_for("Mail Merge", lambda: showing_named(app, "Populate With"))
         check(
@@ -4090,7 +4109,7 @@ def contacts_of_the_desktop(work):
         # name the system gives the person, when it gives one.
         own = GLib.get_real_name() not in ("", "Unknown")
         sender = "Desk & Co." if own else "Company"
-        press("ctrl+alt+i")
+        show_inspector(app, True)
         activate("inspector-tab", "document")
         wait_for("Mail Merge", lambda: showing_named(app, "Populate With"))
         check(
