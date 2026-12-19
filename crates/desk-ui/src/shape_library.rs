@@ -982,6 +982,9 @@ const HEADER: &str = "# Desk My Shapes 1";
 /// The most shapes My Shapes keeps, and the largest file it reads.
 pub(crate) const MAX_SAVED: usize = 1_000;
 const MAX_FILE: u64 = 16 * 1024 * 1024;
+/// The longest outline of one shape: what is written must still be read,
+/// and a path of a document may have a hundred thousand points (S-025).
+const MAX_PATH: usize = (MAX_FILE / 16) as usize;
 
 /// Where My Shapes are kept.
 pub(crate) fn saved_path() -> PathBuf {
@@ -1063,6 +1066,11 @@ fn write_lines(file: &Path, lines: &[Line]) -> std::io::Result<()> {
         }
         text.push('\n');
     }
+    // A file over MAX_FILE would not be read again, and every shape in it
+    // would be lost from view (S-025).
+    if text.len() as u64 > MAX_FILE {
+        return Err(std::io::ErrorKind::FileTooLarge.into());
+    }
     // Written beside it first, so that a failure leaves the old file; by
     // a name of this process, so that two never write the same one.
     let mut part = file.as_os_str().to_owned();
@@ -1087,7 +1095,7 @@ fn clean_name(name: &str) -> String {
 pub(crate) enum SaveError {
     /// It is a line, or its outline cannot be kept.
     Unsupported,
-    /// My Shapes holds as many as it keeps.
+    /// My Shapes holds as many as it keeps, or as much as its file holds.
     Full,
     /// Its file cannot be read or written.
     File(std::io::Error),
@@ -1102,7 +1110,9 @@ pub(crate) fn add_saved(
     size: (f64, f64),
     flip: (bool, bool),
 ) -> Result<Saved, SaveError> {
-    let path = path_of_shape(shape, size.0, size.1, flip).ok_or(SaveError::Unsupported)?;
+    let path = path_of_shape(shape, size.0, size.1, flip)
+        .filter(|path| path.len() <= MAX_PATH)
+        .ok_or(SaveError::Unsupported)?;
     let mut lines = read_lines(file).map_err(SaveError::File)?;
     let saved: Vec<&Saved> = lines
         .iter()
@@ -1129,7 +1139,10 @@ pub(crate) fn add_saved(
         path,
     };
     lines.push(Line::Shape(shape.clone()));
-    write_lines(file, &lines).map_err(SaveError::File)?;
+    write_lines(file, &lines).map_err(|error| match error.kind() {
+        std::io::ErrorKind::FileTooLarge => SaveError::Full,
+        _ => SaveError::File(error),
+    })?;
     Ok(shape)
 }
 
@@ -1334,6 +1347,54 @@ mod tests {
         };
         assert_eq!(points.len(), 4);
         assert!(points[0].before.is_some());
+    }
+
+    /// S-025: the outlines of a document's shapes saved to My Shapes
+    /// never make a file it cannot read again, which hid every shape.
+    #[test]
+    fn s025_my_shapes_never_grow_past_what_they_read() {
+        let folder =
+            std::env::temp_dir().join(format!("desk-my-shapes-s025-{}", std::process::id()));
+        let file = folder.join("my-shapes.txt");
+        let _ = std::fs::remove_dir_all(&folder);
+        let none = (false, false);
+        let mine = add_saved(&file, "Mine", &Shape::Ellipse, (60.0, 30.0), none).unwrap();
+        // A path of a document, with points far apart in a large frame.
+        let path = |count: i64| Shape::Path {
+            points: (0..count)
+                .map(|i| PathPoint {
+                    at: ((i * 7919 % 10_000) as i32, (i * 104_729 % 10_000) as i32),
+                    before: Some(((i * 31 % 10_000) as i32, 5)),
+                    after: Some((7, (i * 17 % 10_000) as i32)),
+                })
+                .collect(),
+            closed: false,
+        };
+        let size = (999_999.0, 999_998.0);
+        assert!(matches!(
+            add_saved(&file, "Large", &path(99_000), size, none),
+            Err(SaveError::Unsupported)
+        ));
+        // Outlines just under the limit of one fill the file, and then
+        // are refused.
+        let near = path(20_000);
+        assert!(path_of_shape(&near, size.0, size.1, none).unwrap().len() <= MAX_PATH);
+        let mut refused = false;
+        for _ in 0..20 {
+            match add_saved(&file, "Near", &near, size, none) {
+                Ok(_) => {}
+                Err(SaveError::Full) => {
+                    refused = true;
+                    break;
+                }
+                Err(error) => panic!("{error:?}"),
+            }
+        }
+        assert!(refused);
+        assert!(std::fs::metadata(&file).unwrap().len() <= MAX_FILE);
+        assert!(read_saved(&file).iter().any(|s| s.id == mine.id));
+        assert!(delete_saved(&file, mine.id));
+        let _ = std::fs::remove_dir_all(&folder);
     }
 
     #[test]

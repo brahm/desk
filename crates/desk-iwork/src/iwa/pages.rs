@@ -135,6 +135,10 @@ pub fn read_with(
         depth: 0,
         in_object: 0,
         budget: objects::MAX_OBJECTS,
+        cells: 0,
+        cell_text: tables::MAX_CELL_TEXT,
+        tables: std::collections::HashMap::new(),
+        lists: std::collections::HashMap::new(),
         skipped: Vec::new(),
         listed: Vec::new(),
         sections: Vec::new(),
@@ -212,10 +216,7 @@ fn stylesheet(archive: &Archive) -> Stylesheet {
         .into_iter()
         .filter_map(|id| Some(list_style(id, archive.get_of(id, kind::LIST_STYLE)?)))
         .collect();
-    Stylesheet {
-        styles,
-        list_styles,
-    }
+    Stylesheet::new(styles, list_styles)
 }
 
 /// The bullet of a level whose bullet is a picture the reader cannot
@@ -487,6 +488,17 @@ struct Reader<'a> {
     /// How many more objects may be read, against a document whose
     /// groups name the same objects again and again.
     budget: usize,
+    /// How many cells the tables read so far hold, against a document
+    /// that places one table again and again (S-022).
+    cells: usize,
+    /// How many more bytes of text the cells of tables may hold, against
+    /// cells that all name one long text (S-021).
+    cell_text: usize,
+    /// Each table read, by its model, with the cells and the bytes of
+    /// text it took: a table placed again is not read again (S-022).
+    tables: std::collections::HashMap<u64, (crate::pages::Table, usize, usize)>,
+    /// Each list of a table read, by its object (S-022).
+    lists: std::collections::HashMap<u64, std::rc::Rc<tables::List<'a>>>,
     /// What was left out, by the names that the reader of Pages '09
     /// gives it, and how many times.
     skipped: Vec<(String, usize)>,
