@@ -87,7 +87,7 @@ impl MediaGroup {
         let seconds = |title: String| {
             let row = compact::SpinRow::with_range(0.0, LONGEST, 0.1);
             row.set_title(&title);
-            row.set_subtitle(&tr("Seconds"));
+            row.set_unit(compact::Unit::Seconds, &tr("Seconds"));
             row.set_digits(1);
             row
         };
@@ -102,7 +102,7 @@ impl MediaGroup {
             .build();
         let volume = compact::SpinRow::with_range(0.0, 100.0, 5.0);
         volume.set_title(&tr("Volume"));
-        volume.set_subtitle(&tr("Percent"));
+        volume.set_unit(compact::Unit::Percent, &tr("Percent"));
         let play = gtk::Button::builder()
             .icon_name("media-playback-start-symbolic")
             .tooltip_text(tr("Play"))

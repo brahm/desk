@@ -170,7 +170,7 @@ impl FillRows {
         let (fill_color_row, fill_color, fill_colors) = color_row(&tr("Fill Color"));
         let (gradient_end_row, gradient_end, _) = color_row(&tr("Gradient End Color"));
         let gradient_angle = spin(&tr("Gradient Angle"), 0.0, 359.0, 1.0);
-        gradient_angle.set_subtitle(&tr("Degrees, counterclockwise"));
+        gradient_angle.set_unit(compact::Unit::Degrees, &tr("Degrees, counterclockwise"));
         let gradient_kind = combo(&tr("Gradient Type"), &[tr("Linear"), tr("Radial")]);
         let gradient_bar = GradientBar::new();
         let gradient_colors_row = compact::ActionRow::builder()
@@ -235,13 +235,16 @@ impl FillRows {
             .build();
         saved_row.add_suffix(&saved_button);
         let stop_position = spin(&tr("Color Position"), 0.0, 100.0, 1.0);
-        stop_position.set_subtitle(&tr("Percent"));
+        stop_position.set_unit(compact::Unit::Percent, &tr("Percent"));
         let stop_blend = spin(&tr("Blend Point"), 1.0, 99.0, 1.0);
-        stop_blend.set_subtitle(&tr("Percent of the way to the next color"));
+        stop_blend.set_unit(
+            compact::Unit::Percent,
+            &tr("Percent of the way to the next color"),
+        );
         let center_x = spin(&tr("Horizontal Center"), 0.0, 100.0, 1.0);
-        center_x.set_subtitle(&tr("Percent"));
+        center_x.set_unit(compact::Unit::Percent, &tr("Percent"));
         let center_y = spin(&tr("Vertical Center"), 0.0, 100.0, 1.0);
-        center_y.set_subtitle(&tr("Percent"));
+        center_y.set_unit(compact::Unit::Percent, &tr("Percent"));
         let this = Rc::new(Self {
             kinds: kinds.to_vec(),
             fill,

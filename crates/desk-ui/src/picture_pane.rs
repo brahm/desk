@@ -113,11 +113,11 @@ impl PictureGroup {
             .model(&gtk::StringList::new(&names))
             .build();
         let scale = spin(&tr("Picture Size"), 1.0, 1000.0);
-        scale.set_subtitle(&tr("Percent of the frame"));
+        scale.set_unit(compact::Unit::Percent, &tr("Percent of the frame"));
         let left = spin(&tr("Picture Left"), -10_000.0, 10_000.0);
-        left.set_subtitle(&tr("Points from the frame"));
+        left.set_unit(compact::Unit::Points, &tr("Points from the frame"));
         let top = spin(&tr("Picture Top"), -10_000.0, 10_000.0);
-        top.set_subtitle(&tr("Points from the frame"));
+        top.set_unit(compact::Unit::Points, &tr("Points from the frame"));
         let alpha = gtk::ToggleButton::builder()
             .label(tr("Take Out a Color"))
             .valign(gtk::Align::Center)

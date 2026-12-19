@@ -255,7 +255,7 @@ impl TableGroups {
         let repeat_headers = switch(n_("Repeat Header Rows on Each Page"));
         let alternating = switch(n_("Alternating Row Color"));
         let font_size = spin(n_("Table Font Size"), 6.0, 96.0);
-        font_size.set_subtitle(&tr("Points"));
+        font_size.set_unit(compact::Unit::Points, &tr("Points"));
         let return_moves = switch(n_("Return Moves to Next Cell"));
         let autocomplete = switch(n_("Suggest Values of the Column"));
         // The first column on the right (W139).
@@ -326,7 +326,7 @@ impl TableGroups {
             .collect();
         let borders = combo(n_("Borders"), &border_names);
         let border_width = spin(n_("Border Width"), 0.0, 20.0);
-        border_width.set_subtitle(&tr("Points"));
+        border_width.set_unit(compact::Unit::Points, &tr("Points"));
         border_width.set_digits(1);
         let border_color = color_button();
         border_width.add_suffix(&border_color);

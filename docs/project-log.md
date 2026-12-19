@@ -4350,6 +4350,135 @@ paragraph, and objects on a second page.
 
 ### 2026-12-19
 
+#### Built the frame of the Inspector by the profile and the mockups (B-180, B-223) (#470)
+
+##### What this changes
+
+Part 4 of phase C1: the frame of the Inspector (B-165, AC-15 to AC-19).
+
+- The profile of each app lists the levels of its Inspector (AC-15):
+  Format and Document in Desk Writer; Format, Animate and Document in
+  Desk Slides; Format, Data and Sheet in Desk Tables, which reads them
+  when it moves to the shared window in part 5. The window builds the
+  levels from that list, and no longer asks whether the app is Desk
+  Slides.
+- The second level of Desk Slides is named Animate, as in Keynote 16.0
+  and the mockups, in place of Animation. It shows its status page until
+  phase S3 builds it (AC-19). The 39 translations have the new word.
+- The Inspector has the width of its mockup (AC-17, D-065): 332 px for
+  the tabs of text, 404 px for four tabs (a table, a chart, the Document
+  level of Desk Writer), and 372 px for the tabs of an object and
+  wherever the profile has three levels. Below 720 px it is 332 px.
+  Before, every level was 361 px wide in English: the stack of levels
+  took the width of its widest page, the four tabs of Document.
+- The style buttons of a table and of a chart (Copy Style, Paste Style,
+  Create Style) go one under the other, as the mockup of the pane draws
+  them. Side by side they made the Inspector 417 px wide.
+- The first document of a window opens with the Inspector showing, as
+  the approved mockups and iWork 16.0 do (B-223). The template chooser
+  still shows no Inspector.
+- The title that names the selection and the tabs of each selection stay
+  as they were (AC-16). Every tab keeps the controls it had (AC-18): a
+  new UI test counts them and compares them with the counts recorded
+  before the change, in `tests/ui/inspector.json`.
+
+##### The screens against their mockups
+
+| Screen | Result | What still differs, and where it went |
+| --- | --- | --- |
+| `writer/01-window` | The Inspector shows with the first document, 332 px wide, with Format and Document, the title Text and the tabs Style, Layout and More | The rows inside the panes come with C2 to C5 (D-065); the paragraph style row is C3 |
+| `writer/40-document-doc` | 404 px wide, with Document, Section, Bookmarks and Info | The rows, C2 to C5 |
+| `slides/01-window` | 372 px wide, with Format, Animate and Document, the title Slide | The Slide tab is built in S1 |
+| `slides/40-animate-transition` | Animate is 372 px wide and shows its status page (AC-19) | The transition and the builds, and the title of the selection over them, are phase S3 |
+| The Document level of Desk Slides | 404 px, with the four tabs of Desk Writer | The mockup has Document and Audio in 372 px (D-068): B-152, part 13 of C1 |
+
+##### Inventory rows and decisions
+
+B-180 and B-223 are done. B-232 and B-233 are new. D-080 is new.
+
+##### Decisions assumed
+
+- D-080: the first document of each window or tab of Desk Writer and
+  Desk Slides opens with the Inspector showing, a new document and one
+  opened alike. The template chooser shows none, and below 520 px it
+  stays closed, where it would cover the pages. Why: the mockups
+  draw it open, and iWork 16.0 opens with it. The width follows the rule
+  by which the mockups were drawn, written in
+  `docs/interface/mockups/plan.py`: what the level and the selection
+  show decides it, never the app. A language whose tab titles do not fit
+  widens the pane, since a title is never cut short (B-173). What
+  follows: the pane changes width when the selection changes kind, as
+  in the mockups.
+- The groups of Libadwaita that part 4 names in `docs/phases/C1.md`
+  come with each pane when C2 to C5 write it again by its mockup, as
+  "What C1 does not do" in the same page says. The groups of today
+  already draw as cards in the style of Adwaita.
+
+##### How it was tested
+
+- `cargo fmt --check`, and Clippy with no warning.
+- The tests of the workspace under Xvfb: 1,705 passed, none failed.
+  `ac_17_each_level_and_selection_fits_its_width` is new. It failed
+  first at 361 px for text and at 417 px for a table.
+- `ci/ui-test.sh`: the seven UI tests passed, 391 checks, and the test
+  of Desk Writer again after its fix, 259 checks with the test on Wayland. The new
+  `tests/ui/inspector.py` has 27. It failed first on the width of text,
+  on the Inspector hidden at start, and on the Inspector beside the
+  template chooser while I built this.
+- `ci/update-translations.sh --check`: 39 languages, 2,381 messages each.
+- `ci/compare-mockup.py` on the four screens of the table above.
+- Local review: 58 of 58 files, 8 findings: seven fixed, and one of
+  the automatic review dismissed. It read the pane as held at its width
+  in every language; Libadwaita never gives a sidebar less than its
+  minimum (a probe kept a 450 px child at 450 px under a maximum of
+  404), so longer titles widen it as D-080 says, and the comment of
+  `fit_side` now says so. Security review:
+  no trust boundary touched; the change lays out widgets and reads no
+  input from outside.
+
+##### Risk of merging
+
+The CI found one defect, now fixed: a document opened from the command
+line set the Inspector to show after its window mapped and before it had
+a width. Libadwaita divides the velocity of its animation by the width
+of the sidebar, 0 there, so the pages were laid out at about minus two
+billion pixels while it ran, and the UI test of Desk Writer failed at
+the zoom and the count. The window now shows the Inspector on its first
+frame with a width, and `tests/ui/inspector.py` reads the warnings of
+each app, a check that failed first. The whole UI suite passes here, 394
+checks, with no such warning.
+
+Low. The panes keep their controls, which the new UI test counts. The
+Inspector now opens with the first document, so the UI test of Desk
+Writer, which pressed Ctrl+Alt+I to show it and measured some clicks
+with it closed, failed in the CI at the Bold button. A helper now shows
+or hides the Inspector only when it is not so already, and the clicks
+on the page are measured with it closed, as before.
+
+##### Left undone
+
+- B-233, phase C2: each pane of the Inspector is rewritten with the
+  groups and rows of Libadwaita its mockup draws (D-065), with the phase
+  of its app, C2 to C5. This pull request builds the frame only.
+- B-232, phase C2: in some languages the Inspector is wider than its
+  mockup, since their tab titles and labels are longer. Format of text
+  needs up to 352 px in German, Russian, Dutch and Polish; a table or a
+  chart up to 415 px in German, Italian and Dutch; Document 436 px in
+  Spanish and Italian.
+- The Document level of Desk Slides still has the four tabs of Desk
+  Writer, so it is 404 px wide where the mockup draws 372 px with
+  Document and Audio (D-068). That is B-152, part 13 of C1.
+- B-200, the unit of a size taken from its value, is the next pull
+  request of part 4.
+- Nothing was checked on the Mac or on the Lion virtual machine: this
+  session has no access to them.
+
+##### Records updated
+
+`docs/backlog/deferred.tsv` (B-180 and B-223 done, B-232 and B-233 new),
+`docs/decisions.md` (D-080), and the records of pull requests 467 to 469 in
+`HISTORY.md`, the log timeline and `docs/dashboard/reviews.tsv`.
+
 #### Brought the records up to date with pull requests 466 to 468 (#469)
 
 _Requested by **Brahm** · [project

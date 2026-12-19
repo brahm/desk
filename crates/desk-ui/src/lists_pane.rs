@@ -257,13 +257,13 @@ impl ListsGroup {
         text_indent.set_title(&tr("Text Indent"));
         let size = compact::SpinRow::with_range(1.0, MAX_SIZE, 1.0);
         size.set_title(&tr("Size"));
-        size.set_subtitle(&tr("Percent"));
+        size.set_unit(compact::Unit::Percent, &tr("Percent"));
         let scale = compact::SwitchRow::builder()
             .title(tr("Scale with Text"))
             .build();
         let raise = compact::SpinRow::with_range(-100.0, 100.0, 0.5);
         raise.set_title(&tr("Align"));
-        raise.set_subtitle(&tr("Points above the baseline"));
+        raise.set_unit(compact::Unit::Points, &tr("Points above the baseline"));
         raise.set_digits(1);
         let color = ColorRow::new(&tr("Label Color"), desk_model::Rgba::BLACK);
         for row in [
