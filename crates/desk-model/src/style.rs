@@ -410,7 +410,7 @@ impl Styles {
     }
 
     /// The chain of a style, from the style itself up to its root.
-    fn chain(&self, id: StyleId) -> impl Iterator<Item = &Style> {
+    pub(crate) fn chain(&self, id: StyleId) -> impl Iterator<Item = &Style> {
         let mut current = self.get(id);
         let mut steps = 0;
         std::iter::from_fn(move || {

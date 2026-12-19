@@ -12,11 +12,16 @@ const NS: &str = r#"xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1
 /// An ODF text document with `styles` in `office:styles` and `body` in
 /// its text.
 fn odt(styles: &str, body: &str) -> Vec<u8> {
+    odt_with("", styles, body)
+}
+
+/// An ODF text document with `automatic` styles in its content too.
+fn odt_with(automatic: &str, styles: &str, body: &str) -> Vec<u8> {
     let styles = format!(
         r#"<?xml version="1.0" encoding="UTF-8"?><office:document-styles {NS}><office:styles>{styles}</office:styles></office:document-styles>"#
     );
     let content = format!(
-        r#"<?xml version="1.0" encoding="UTF-8"?><office:document-content {NS}><office:body><office:text>{body}</office:text></office:body></office:document-content>"#
+        r#"<?xml version="1.0" encoding="UTF-8"?><office:document-content {NS}><office:automatic-styles>{automatic}</office:automatic-styles><office:body><office:text>{body}</office:text></office:body></office:document-content>"#
     );
     let mut bytes = Vec::new();
     let mut zip = zip::ZipWriter::new(std::io::Cursor::new(&mut bytes));
@@ -58,6 +63,29 @@ fn s024_list_styles_of_one_name_open_in_time() {
         .count();
     assert!(lists >= 1500, "{lists}");
     assert!(took < Duration::from_secs(5), "{took:?}");
+}
+
+/// S-024: list styles that differ in their labels are each placed in
+/// one look, not compared with every list style before them.
+#[test]
+fn s024_many_list_styles_open_in_linear_time() {
+    let lists = |n: u32| {
+        let styles: String = (0..n)
+            .map(|i| {
+                let bullet = char::from_u32(0x4E00 + i).unwrap();
+                format!(
+                    r#"<text:list-style style:name="L{i}" style:display-name="L"><text:list-level-style-bullet text:level="1" text:bullet-char="{bullet}"/></text:list-style>"#
+                )
+            })
+            .collect();
+        reading(&odt(&styles, "<text:p>x</text:p>")).1
+    };
+    let few = lists(800);
+    let many = lists(8000);
+    assert!(
+        many < few * 30 + Duration::from_secs(1),
+        "{many:?} against {few:?}"
+    );
 }
 
 /// S-019: styles that share one shown name take the next free number
@@ -169,5 +197,59 @@ fn s018_bookmarks_alike_in_word_export_in_time() {
     assert!(
         alike < apart * 2 + Duration::from_secs(1),
         "{alike:?} against {apart:?}"
+    );
+}
+
+/// S-018: bookmarks of different bases whose numbered names share one
+/// stem take one number each, without trying every number again.
+#[test]
+fn s018_bookmarks_of_one_stem_in_word_export_in_time() {
+    let bookmarks = |name: &dyn Fn(usize) -> String| {
+        let marks: String = (0..1500)
+            .flat_map(|i| [name(i), name(i) + "x"])
+            .map(|name| {
+                format!(
+                    r#"<text:bookmark-start text:name="{name}"/>x<text:bookmark-end text:name="{name}"/>"#
+                )
+            })
+            .collect();
+        let (document, _) = reading(&odt("", &format!("<text:p>{marks}</text:p>")));
+        let started = Instant::now();
+        desk_filters::write_docx(&document, &desk_filters::DocxExtras::default()).unwrap();
+        started.elapsed()
+    };
+    // Each name is 40 characters with one letter of its own at the end,
+    // so the name with an "x" after it is cut to the same 40.
+    let stem = "A".repeat(39);
+    let alike = bookmarks(&|i| format!("{stem}{}", char::from_u32(0x4E00 + i as u32).unwrap()));
+    let apart = bookmarks(&|i| format!("B{i}"));
+    assert!(
+        alike < apart * 2 + Duration::from_secs(1),
+        "{alike:?} against {apart:?}"
+    );
+}
+
+/// S-020: each paragraph finds its automatic style in one look, not in a
+/// walk over every automatic style.
+#[test]
+fn s020_many_automatic_styles_open_in_linear_time() {
+    let paragraphs = |n: usize| {
+        let automatic: String = (0..n)
+            .map(|i| {
+                format!(
+                    r#"<style:style style:name="P{i}" style:family="paragraph"><style:paragraph-properties fo:margin-left="{i}pt"/></style:style>"#
+                )
+            })
+            .collect();
+        let body: String = (0..n)
+            .map(|i| format!(r#"<text:p text:style-name="P{i}">x</text:p>"#))
+            .collect();
+        reading(&odt_with(&automatic, "", &body)).1
+    };
+    let few = paragraphs(1000);
+    let many = paragraphs(10000);
+    assert!(
+        many < few * 30 + Duration::from_secs(1),
+        "{many:?} against {few:?}"
     );
 }

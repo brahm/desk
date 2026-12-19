@@ -137,6 +137,7 @@ pub fn read_with(
         budget: objects::MAX_OBJECTS,
         cells: 0,
         cell_text: tables::MAX_CELL_TEXT,
+        tables: std::collections::HashMap::new(),
         skipped: Vec::new(),
         listed: Vec::new(),
         sections: Vec::new(),
@@ -495,6 +496,9 @@ struct Reader<'a> {
     /// How many more bytes of text the cells of tables may hold, against
     /// cells that all name one long text (S-021).
     cell_text: usize,
+    /// Each table read, by its model, with the cells and the bytes of
+    /// text it took: a table placed again is not read again (S-022).
+    tables: std::collections::HashMap<u64, (crate::pages::Table, usize, usize)>,
     /// What was left out, by the names that the reader of Pages '09
     /// gives it, and how many times.
     skipped: Vec<(String, usize)>,

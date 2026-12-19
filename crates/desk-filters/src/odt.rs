@@ -1090,6 +1090,7 @@ fn paragraph_properties(a: &ParaAttrs, rtl: bool) -> odf::ParagraphProperties {
 struct Source<'a> {
     document: &'a odf::TextDocument,
     by_name: HashMap<(odf::Family, &'a str), &'a odf::Style>,
+    automatic: HashMap<(odf::Family, &'a str), &'a odf::Style>,
 }
 
 impl<'a> Source<'a> {
@@ -1103,7 +1104,22 @@ impl<'a> Source<'a> {
             .chain(document.automatic_styles.iter().rev())
             .map(|s| ((s.family, s.name.as_str()), s))
             .collect();
-        Self { document, by_name }
+        let automatic = document
+            .automatic_styles
+            .iter()
+            .rev()
+            .map(|s| ((s.family, s.name.as_str()), s))
+            .collect();
+        Self {
+            document,
+            by_name,
+            automatic,
+        }
+    }
+
+    /// The automatic style of a name, the first one, in one look (S-020).
+    fn automatic(&self, family: odf::Family, name: &str) -> Option<&'a odf::Style> {
+        self.automatic.get(&(family, name)).copied()
     }
 
     fn style(&self, family: odf::Family, name: &str) -> Option<&'a odf::Style> {
@@ -1640,6 +1656,15 @@ fn import_text(source: &odf::TextDocument) -> Result<Document, FilterError> {
         .filter_map(|m| m.style_override.as_deref())
         .filter(|name| !own.contains(name))
         .collect();
+    // The list styles by their levels, the first of each, and the names
+    // they hold, so that each style is placed in one look (S-024).
+    let mut by_levels: HashMap<[ListLevel; LIST_LEVELS], StyleId> = HashMap::new();
+    for style in document.styles().iter() {
+        if let Style::List(list) = style {
+            used_names.insert((odf::Family::List, list.name.to_string()));
+            by_levels.entry((*list.levels).clone()).or_insert(list.id);
+        }
+    }
     for (automatic, style) in source.list_styles.iter().map(|s| (false, s)).chain(
         source
             .automatic_list_styles
@@ -1651,11 +1676,7 @@ fn import_text(source: &odf::TextDocument) -> Result<Document, FilterError> {
         if levels.iter().all(|l| !l.label.is_some()) {
             continue;
         }
-        let same = document
-            .styles()
-            .iter()
-            .find(|s| matches!(s, Style::List(l) if *l.levels == levels))
-            .map(Style::id);
+        let same = by_levels.get(&levels).copied();
         let id = match same {
             Some(id) if automatic => id,
             _ => {
@@ -1664,10 +1685,16 @@ fn import_text(source: &odf::TextDocument) -> Result<Document, FilterError> {
                 } else {
                     style.shown_name()
                 };
-                let name = document
-                    .styles()
-                    .unique_name(desk_model::StyleFamily::List, base);
+                // The next number to try for a name, as for the other
+                // styles: thousands of list styles may share one (S-024).
+                let mut name = base.to_owned();
+                let n = next_number.entry((odf::Family::List, base)).or_insert(2);
+                while !used_names.insert((odf::Family::List, name.clone())) {
+                    name = format!("{base} {n}");
+                    *n += 1;
+                }
                 let id = document.new_id();
+                by_levels.entry(levels.clone()).or_insert(id);
                 document.put_style(ListStyle {
                     id,
                     name: name.as_str().into(),
@@ -1872,12 +1899,7 @@ fn import_text(source: &odf::TextDocument) -> Result<Document, FilterError> {
         .body
         .first()
         .and_then(|p| p.style.as_deref())
-        .and_then(|name| {
-            source
-                .automatic_styles
-                .iter()
-                .find(|s| s.family == odf::Family::Paragraph && s.name == name)
-        })
+        .and_then(|name| source.automatic(odf::Family::Paragraph, name))
         .and_then(|s| s.master_page.as_deref())
         .and_then(|name| source.masters.iter().find(|(n, _)| n == name))
         .map_or(master, |(_, page)| page);
@@ -1959,12 +1981,10 @@ fn import_text(source: &odf::TextDocument) -> Result<Document, FilterError> {
             )?;
         }
         // The section or layout that starts here.
-        let own = paragraph.style.as_deref().and_then(|name| {
-            source
-                .automatic_styles
-                .iter()
-                .find(|s| s.family == odf::Family::Paragraph && s.name == name)
-        });
+        let own = paragraph
+            .style
+            .as_deref()
+            .and_then(|name| source.automatic(odf::Family::Paragraph, name));
         let page_number = own.and_then(|s| s.properties.paragraph.page_number);
         // A master page other than the one of the first section gives the
         // section headers and footers of its own (EST-16).
@@ -2097,12 +2117,11 @@ fn import_text(source: &odf::TextDocument) -> Result<Document, FilterError> {
             }
         }
         // The list style that the automatic style of the paragraph sets.
-        if let Some(automatic) = paragraph.style.as_deref().and_then(|name| {
-            source
-                .automatic_styles
-                .iter()
-                .find(|s| s.family == odf::Family::Paragraph && s.name == name)
-        }) && let Some(own) = list_of(&automatic.list_style)
+        if let Some(automatic) = paragraph
+            .style
+            .as_deref()
+            .and_then(|name| source.automatic(odf::Family::Paragraph, name))
+            && let Some(own) = list_of(&automatic.list_style)
         {
             let attrs = ParaAttrs {
                 list_style: Some(own),
@@ -2758,12 +2777,7 @@ fn import_tracked(
                 let page_number = paragraph
                     .style
                     .as_deref()
-                    .and_then(|name| {
-                        source
-                            .automatic_styles
-                            .iter()
-                            .find(|s| s.family == odf::Family::Paragraph && s.name == name)
-                    })
+                    .and_then(|name| source.automatic(odf::Family::Paragraph, name))
                     .and_then(|s| s.properties.paragraph.page_number)
                     .flatten();
                 let restart = |layout: Layout| {
@@ -3043,17 +3057,12 @@ impl ListRestarts {
 /// The master page that an ODF paragraph of the body starts, through its
 /// automatic style, when it has headers and footers of its own: not one
 /// that matches the page before (W098).
-fn own_master_page<'a>(
-    source: &'a odf::TextDocument,
-    paragraph: &odf::Paragraph,
-) -> Option<&'a str> {
+fn own_master_page<'a>(source: &Source<'a>, paragraph: &odf::Paragraph) -> Option<&'a str> {
     let name = paragraph.style.as_deref()?;
-    let style = source
-        .automatic_styles
-        .iter()
-        .find(|s| s.family == odf::Family::Paragraph && s.name == name)?;
+    let style = source.automatic(odf::Family::Paragraph, name)?;
     let master = style.master_page.as_deref()?;
     source
+        .document
         .masters
         .iter()
         .find(|(n, m)| n == master && !m.match_previous)
@@ -3441,10 +3450,7 @@ fn paragraph_format(
     if let Some(&id) = ids.get(&(odf::Family::Paragraph, name)) {
         return Some((id, ParaAttrs::default()));
     }
-    let automatic = source
-        .automatic_styles
-        .iter()
-        .find(|s| s.family == odf::Family::Paragraph && s.name == name)?;
+    let automatic = source.automatic(odf::Family::Paragraph, name)?;
     let style = automatic
         .parent
         .as_deref()
@@ -3475,10 +3481,7 @@ fn span_format(
     if let Some(&id) = ids.get(&(odf::Family::Text, name)) {
         return Some((Some(id), CharAttrs::default()));
     }
-    let automatic = source
-        .automatic_styles
-        .iter()
-        .find(|s| s.family == odf::Family::Text && s.name == name)?;
+    let automatic = source.automatic(odf::Family::Text, name)?;
     let style = automatic
         .parent
         .as_deref()
@@ -3509,11 +3512,7 @@ fn import_paragraph(
     if let Some(name) = &paragraph.style {
         if let Some(&id) = ids.get(&(odf::Family::Paragraph, name.as_str())) {
             style = id;
-        } else if let Some(automatic) = source
-            .automatic_styles
-            .iter()
-            .find(|s| s.family == odf::Family::Paragraph && &s.name == name)
-        {
+        } else if let Some(automatic) = source.automatic(odf::Family::Paragraph, name) {
             style = automatic
                 .parent
                 .as_deref()

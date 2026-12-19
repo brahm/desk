@@ -129,3 +129,42 @@ fn s021_cells_naming_one_long_text_are_bounded() {
         .sum();
     assert!(bytes > 0 && bytes <= 64 << 20, "{bytes} bytes of text");
 }
+
+/// S-022: a table placed again is not read again: placing a small table
+/// with a long list of texts a thousand times costs about what placing
+/// it once does, times the cells it holds.
+#[test]
+fn s022_a_table_placed_again_is_not_read_again() {
+    let mut list = Writer::new().uint(1, 1);
+    for i in 0..50_000 {
+        list = list.message(3, &Writer::new().uint(1, i).string(3, "x"));
+    }
+    let grid = Writer::new().reference(4, 6);
+    let reading = |times| {
+        let started = std::time::Instant::now();
+        let document = iwa(vec![
+            (1, 10000, Writer::new().reference(3, 2)),
+            (2, 10010, placed(times, 3)),
+            (3, 6000, Writer::new().reference(2, 4)),
+            (
+                4,
+                6001,
+                Writer::new().uint(6, 1).uint(7, 1).message(4, &grid),
+            ),
+            (6, 6005, list.clone()),
+        ]);
+        let tables = document
+            .drawables
+            .iter()
+            .filter(|d| matches!(d.kind, DrawableKind::Table(_)))
+            .count();
+        assert_eq!(tables, times);
+        started.elapsed()
+    };
+    let once = reading(1);
+    let many = reading(1000);
+    assert!(
+        many < once * 20 + std::time::Duration::from_secs(1),
+        "{many:?} against {once:?}"
+    );
+}

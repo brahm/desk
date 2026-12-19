@@ -990,14 +990,18 @@ impl Stylesheet {
         // of the stylesheet.
         // In document order, the stylesheet's own before its parents'.
         let mut list_styles: Vec<ListStyle> = Vec::new();
+        // Those with an object ID met so far, in one look each (S-024).
+        let mut seen: std::collections::HashSet<(String, Option<String>)> =
+            std::collections::HashSet::new();
         let mut stack: Vec<&Element> = sheets.into_iter().rev().collect();
         while let Some(current) = stack.pop() {
             if current.name.is(SF, "liststyle") {
                 let style = ListStyle::read(ids, current);
-                if !list_styles
-                    .iter()
-                    .any(|s| s.id.is_some() && s.id == style.id && s.ident == style.ident)
-                {
+                let new = match &style.id {
+                    Some(id) => seen.insert((id.clone(), style.ident.clone())),
+                    None => true,
+                };
+                if new {
                     list_styles.push(style);
                 }
             }
