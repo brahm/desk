@@ -4348,6 +4348,87 @@ paragraph, and objects on a second page.
 <!-- records: begin, after fb77166 -->
 <!-- Built by scripts/records.py from the commits of main: edit the pull request, not these lines. -->
 
+### 2026-12-19
+
+#### Deleted the code nothing uses and stopped dropping two errors (B-199) (#464)
+
+##### What this changes
+
+The audit of phase SA found ten functions without a caller, an empty
+crate and two places that dropped an error. This is its row B-199, the
+second pull request of phase C1. No screen changes.
+
+- It deletes the ten functions: `to_visible` of the view,
+  `set_title_and_name` and `use_subtitle` of the compact rows,
+  `delete_row`, `move_row` and `move_col` of the chart data, `from_code`
+  and `is_constant` of the formulas, `same_rules` of the tables and
+  `new_in_list` of the text.
+- It deletes the crate `desk-anim`, which held one comment and no code.
+- A page that cannot be painted now ends the print job, and the window
+  shows why. Before, the job printed a blank page in its place.
+- Save shows an alert, "Cannot Keep the Version", when it cannot keep
+  the version of the document. The document is saved all the same. The
+  hourly version logs the same error.
+- The 39 languages have the new heading. The other lines that change in
+  `po` are the places of the strings in the code.
+
+##### Inventory rows and decisions
+
+B-199 is done. No inventory row changes its state. D-075 is new.
+
+##### Decisions assumed
+
+- D-075: the crate `desk-anim` is deleted until phase S3 builds the
+  engine of transitions and builds. An empty crate in the workspace
+  reads as work that was started. The architecture keeps the name as the
+  place of the engine.
+- A version that cannot be kept shows an alert at Save and only a line
+  of the log for the hourly version. The user asked for the first one,
+  and the second is tried again at the next save.
+
+##### How it was tested
+
+- `cargo fmt --all --check` and `cargo clippy --workspace --all-targets
+  --locked -- --deny warnings` are clean.
+- `cargo test --locked --workspace`: 1683 tests pass, with the new
+  `b199_a_page_that_cannot_be_painted_fails_the_print_job`.
+- `ci/update-translations.sh --check`: 39 languages, each with 2379
+  translated messages and none fuzzy.
+- `ci/ui-test.sh`: the 305 checks of Desk Tables, Wayland, Desk Slides
+  and Desk Writer pass. They ran on the build before the line that logs
+  the error at Save, and the CI runs them again.
+- `KIT_ONLY=1 scripts/check-all.sh`, `ci/check-deps.sh` and
+  `corpus/inventory/shared.py --check` pass.
+- Local code review: 59 of 59 files, three findings. A Save that closes
+  the last tab took the alert away with the window, so the error is
+  logged too (fixed). Two comments cited the closed row (fixed). No test
+  runs a print job (B-219).
+- Security review: no trust boundary touched. The change deletes code,
+  reports two errors and adds no input, parser or dependency.
+
+##### Risk of merging
+
+Low. The deleted functions had no caller in the workspace, and the
+compiler confirms it. The two error paths only run when painting or
+keeping a version fails.
+
+##### Left undone
+
+- B-219, phase C1 (part 12, export and print): a test that runs a print
+  job to a file, and one whose page cannot be painted. Print has no test
+  that runs the job, so the new path has only the unit test of the
+  message it shows.
+- The print job with a page that fails was not run by hand, and nothing
+  was read on the Mac: this change has no screen to compare.
+
+##### Records updated
+
+`docs/backlog/deferred.tsv` (B-199 done, B-219 new), `docs/decisions.md`
+(D-075), `docs/project-log.md`, `docs/phases/C1.md`,
+`docs/architecture.md`, `docs/roadmap.md`, `README.md`,
+`corpus/shared-functions.tsv`, and the records of pull request 463 in
+`HISTORY.md`, the log timeline and `docs/dashboard/reviews.tsv`.
+
 ### 2026-12-18
 
 #### Started phase C1: each app gives the shared window a profile (#463)

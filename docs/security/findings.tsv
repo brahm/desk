@@ -1,18 +1,18 @@
 # SPDX-FileCopyrightText: 2026 Desk contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
 id	verdict	severity	class	where	found	source	backlog	status	closed	fingerprint
-S-001	confirmed	low	review gate bypass	scripts/review.py	2026-12-13	security-review of PR 407	B-110	open	-	-
-S-002	confirmed	medium	Resource and file handling	crates/desk-filters/src/odt	2026-12-18	audit 2026-12-18	-	fixed	2026-12-18 phase SA	3cc29d470d4c
-S-003	confirmed	low	Resource and file handling	crates/desk-ui/src/editing	2026-12-18	audit 2026-12-18	-	fixed	2026-12-18 phase SA	e0676bbdb0f5
-S-004	confirmed	medium	Resource and file handling	crates/desk-filters/src	2026-12-18	audit 2026-12-18	-	fixed	2026-12-18 phase SA	9a6d2e8b22db
-S-005	confirmed	medium	Resource and file handling	crates/desk-odf/src	2026-12-18	audit 2026-12-18	-	fixed	2026-12-18 phase SA	4827b3ea95e9
-S-006	confirmed	low	Resource and file handling	crates/desk-ui/src	2026-12-18	audit 2026-12-18	-	fixed	2026-12-18 phase SA	61a1aefa33c6
+S-001	confirmed	low	review gate bypass	scripts/review.py	2026-12-13	security-review of PR 407	B-110	fixed	2026-12-18 SA pull request 2	-
+S-002	confirmed	medium	Resource and file handling	crates/desk-filters/src/odt	2026-12-18	audit 2026-12-18	-	fixed	2026-12-18 PR 461	3cc29d470d4c
+S-003	confirmed	low	Resource and file handling	crates/desk-ui/src/editing	2026-12-18	audit 2026-12-18	-	fixed	2026-12-18 PR 461	e0676bbdb0f5
+S-004	confirmed	medium	Resource and file handling	crates/desk-filters/src	2026-12-18	audit 2026-12-18	-	fixed	2026-12-18 PR 461	9a6d2e8b22db
+S-005	confirmed	medium	Resource and file handling	crates/desk-odf/src	2026-12-18	audit 2026-12-18	-	fixed	2026-12-18 PR 461	4827b3ea95e9
+S-006	confirmed	low	Resource and file handling	crates/desk-ui/src	2026-12-18	audit 2026-12-18	-	fixed	2026-12-18 PR 461	61a1aefa33c6
 S-007	needs_validation	-	Resource and file handling	crates/desk-iwork/src	2026-12-18	audit 2026-12-18	B-185	open	-	22f4e46562da
-S-008	confirmed	medium	Resource and file handling	crates/desk-iwork/src	2026-12-18	audit 2026-12-18	-	fixed	2026-12-18 phase SA	dcbd9aa0f8d7
-S-009	confirmed	low	Cryptography and secrets	crates/desk-writer/src	2026-12-18	audit 2026-12-18	-	fixed	2026-12-18 phase SA	a6e931948caa
+S-008	confirmed	medium	Resource and file handling	crates/desk-iwork/src	2026-12-18	audit 2026-12-18	-	fixed	2026-12-18 PR 461	dcbd9aa0f8d7
+S-009	confirmed	low	Cryptography and secrets	crates/desk-writer/src	2026-12-18	audit 2026-12-18	-	fixed	2026-12-18 PR 461	a6e931948caa
 S-010	needs_validation	-	Resource and file handling	crates/desk-odf/src	2026-12-18	audit 2026-12-18	B-186	open	-	19fa63182897
-S-011	confirmed	medium	Resource and file handling	crates/desk-odf/src	2026-12-18	audit 2026-12-18	-	fixed	2026-12-18 phase SA	f737e6f66571
-S-012	confirmed	medium	Resource and file handling	crates/desk-filters/src	2026-12-18	audit 2026-12-18	-	fixed	2026-12-18 phase SA	db44d221addd
+S-011	confirmed	medium	Resource and file handling	crates/desk-odf/src	2026-12-18	audit 2026-12-18	-	fixed	2026-12-18 PR 461	f737e6f66571
+S-012	confirmed	medium	Resource and file handling	crates/desk-filters/src	2026-12-18	audit 2026-12-18	-	fixed	2026-12-18 PR 461	db44d221addd
 S-013	confirmed	low	Resource and file handling	crates/desk-filters/src	2026-12-18	audit 2026-12-18	B-184	open	-	3dc412c645c6
 S-014	needs_validation	-	Resource and file handling	crates/desk-ui/src	2026-12-18	audit 2026-12-18	B-187	open	-	2ffbcbd8b5ba
 S-015	needs_validation	-	Resource and file handling	crates/desk-ui/src	2026-12-18	audit 2026-12-18	B-188	open	-	eff8fa467e20
