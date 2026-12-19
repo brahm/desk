@@ -9680,6 +9680,42 @@ stay far below these limits. Past one, the deeper styles lose their
 parents, the movie stays as it is, the outline is not saved, or the
 cells are left empty and the import log names them.
 
+### The website brought to the new plan (19 December)
+
+The website still named iWork 15.4 as the target, the phases before the
+shared components, a forecast of the end of January 2027 and the window
+of the old mockups (B-225). The maker asked for it again from scratch,
+with the look of the pages of GNOME apps, and chose among three
+directions, each drawn for the suite page and an app page, on a desktop
+and a phone, in light and dark.
+
+**D-077: direction A for the website.** *Decision:* a suite page in
+bands, like the page of GNOME Circle, and app pages with a banner in the
+colour of the app, like apps.gnome.org, each with the state of the
+project of its app as a section of the page, not as a sidebar. *Why:* the
+maker chose it after seeing the three directions, and asked for the
+state of the project of direction C inside it. *Consequences:* the words,
+the icons and the colours are Desk's own, and the footer of every page
+says that Desk is not a project of GNOME or of GNOME Circle.
+
+**D-078: the website is generated (assumed).** *Decision:* `site/build.py`
+writes every page from the words of `site/text/` and the figures of the
+records, read through `scripts/dashboard.py`. *Why:* the old pages stated
+figures, dates and phases by hand, and they were out of date the day
+the plan changed. *Consequences:* the count of features, the stages, the
+forecast and the days left follow `main` at each publication; a new
+phase needs a line in both files of words.
+
+**D-079: the manuals in the GitHub wiki (assumed).** *Decision:* the
+manuals are written in `docs/wiki`, with their clips, and copied to the
+wiki. *Why:* the maker asked for the wiki, and a copy in the repository
+keeps the review of every change. *Consequences:* the old address of
+the manual on the site sends the reader to it. This session cannot push
+to the wiki, and the workflow that copies it waits for the maker, so the
+site links to the pages in the repository until then (B-226). The
+approved mockups exist in English only, so the pages in Portuguese show
+them in English (B-227).
+
 ## What changed direction, and what it cost
 
 | Date | Change | What was redone or set aside |

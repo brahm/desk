@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Desk contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
 
-"""Records the clips of the manual of Desk Writer on the website: each
+"""Records the clips of the manual of Desk Writer in the wiki: each
 clip runs the real app, drives it with the pointer and the keyboard as a
 person would, and records the screen with FFmpeg into an MP4 and a poster
 frame. Nothing is drawn by hand.
@@ -38,7 +38,7 @@ from gi.repository import Atspi, GLib  # noqa: E402
 WRITER = ROOT / "target" / "release" / "desk-writer"
 WIDTH, HEIGHT = 1280, 720
 # Where the clips go, per language, as the site lays out its translations.
-OUT = {"en": ROOT / "site" / "manual" / "writer" / "clips", "pt": ROOT / "site" / "pt-BR" / "manual" / "writer" / "clips"}
+OUT = {"en": ROOT / "docs" / "wiki" / "clips" / "en" / "writer", "pt": ROOT / "docs" / "wiki" / "clips" / "pt-BR" / "writer"}
 
 # The names of the controls, in the language of each clip.
 NAMES = {
@@ -405,7 +405,7 @@ POINTER_START = (WIDTH // 2, HEIGHT // 2)
 
 @contextlib.contextmanager
 def recording(clip, lead=0.6, tail=1.4):
-    """Records the screen into site/…/clips/<clip>.mp4 while the block
+    """Records the screen into docs/wiki/clips/…/<clip>.mp4 while the block
     runs, with the pointer drawn where it went, then takes the poster
     frame from its last moment."""
     global POINTER_START

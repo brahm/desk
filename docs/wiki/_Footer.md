@@ -1,0 +1,1 @@
+The clips are recorded from the apps running on GNOME by [the scripts in the repository](https://github.com/brahm/desk/tree/main/ci/manual). Desk is an independent project, not affiliated with Apple or with the GNOME Foundation. iWork, Pages, Numbers and Keynote are trademarks of Apple Inc. GNOME is a trademark of the GNOME Foundation.

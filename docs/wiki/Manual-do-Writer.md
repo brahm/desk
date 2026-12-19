@@ -1,0 +1,528 @@
+Processador de texto e diagramação no mesmo aplicativo
+
+Para o Desk Writer 0.8, o beta
+
+## Conteúdo
+
+- [Bem-vindo ao Desk Writer](#bem-vindo-ao-desk-writer)
+- [Ferramentas e técnicas](#ferramentas-e-técnicas)
+- [Criar, abrir e salvar](#criar-abrir-e-salvar)
+- [Páginas e partes do documento](#páginas-e-partes-do-documento)
+- [Revisar e corrigir](#revisar-e-corrigir)
+- [Trabalhar com texto](#trabalhar-com-texto)
+- [Trabalhar com estilos](#trabalhar-com-estilos)
+- [Parágrafos, listas e colunas](#parágrafos-listas-e-colunas)
+- [Imagens, formas e outros objetos](#imagens-formas-e-outros-objetos)
+- [Tabelas](#tabelas)
+- [Gráficos](#gráficos)
+- [Mala direta](#mala-direta)
+- [Imprimir e exportar](#imprimir-e-exportar)
+- [Modelos seus](#modelos-seus)
+- [Idiomas e acessibilidade](#idiomas-e-acessibilidade)
+- [Atalhos de teclado](#atalhos-de-teclado)
+
+## Bem-vindo ao Desk Writer
+
+O que é o Desk Writer, e como este manual está organizado.
+
+O Desk Writer é o processador de texto do Desk, a suíte de escritório para o GNOME. O que quer que você escreva, do trabalho da escola ou de uma carta ao folheto de uma padaria ou a um livro, você começa de um modelo ou de uma página em branco, digita e dá ao texto e às páginas a aparência que quiser com os estilos e o Inspetor. Imagens, formas, tabelas e gráficos ficam no texto ou soltos na página, e o texto corre em volta deles.
+
+O Desk Writer faz dois tipos de documento:
+
+- **Documentos de processamento de texto**, para texto que corre de página em página: cartas, relatórios, trabalhos, livros. As páginas aparecem conforme você digita.
+- **Documentos de layout de página**, para composições em que você coloca cada bloco: folhetos, cartazes, boletins, cartões. O texto fica em caixas de texto que você pode encadear, para que ele passe de uma para a outra.
+
+O Desk Writer salva em OpenDocument (`.odt`), o formato padrão que o LibreOffice e outros programas também leem. Ele abre documentos do Word (`.docx`) e do Pages, do Pages '09 ao atual, e exporta PDF, Word e EPUB. Funciona sem conta e sem internet, e nada nele exige assinatura.
+
+Este manual segue a ordem do guia do usuário do Pages '09, com o qual muita gente aprendeu: o primeiro capítulo apresenta a janela, os seguintes acompanham o trabalho num documento, da primeira página à impressão e à exportação, e cada capítulo passa pelos seus recursos um a um. Os clipes foram gravados do próprio Desk Writer, rodando no GNOME. Clique numa imagem para ver o seu clipe.
+
+> O Desk Writer tem um guia mais curto embutido: pressione <kbd>F1</kbd> ou escolha *Menu principal › Ajuda*. Para ver todos os atalhos de teclado, pressione <kbd>Ctrl</kbd>+<kbd>?</kbd>.
+
+## Ferramentas e técnicas
+
+A janela e as ferramentas que você usa em todo documento.
+
+### A janela
+
+Cada documento abre numa aba de uma janela. A janela tem quatro partes:
+
+- **A barra de cabeçalho**, no alto. À esquerda ficam o botão *Barra lateral*, o menu *Inserir* e os botões que adicionam objetos: *Tabela*, *Gráfico*, *Caixa de texto*, *Forma*, *Mídia* e *Comentário*. No meio ficam o nome do documento e a sua pasta. À direita ficam *Documentos abertos*, *Buscar*, o botão *Inspetor* e o *Menu principal*.
+- **A barra lateral**, à esquerda, que mostra as miniaturas das páginas, o sumário, os estilos, os comentários ou os resultados da busca.
+- **O Inspetor**, à direita, que reúne toda a formatação. A sua página *Formato* muda com o que está selecionado (texto, uma imagem, uma forma, uma tabela, um gráfico) e a página *Documento* tem os ajustes do documento inteiro.
+- **A página**, com a contagem de palavras e o zoom sobre a sua borda de baixo.
+
+O Desk é feito para telas de 1280 × 720 pixels ou maiores. Numa tela menor a janela abre mesmo assim, com um aviso de que partes dela podem não caber.
+
+### O Inspetor
+
+Onde o Pages '09 tinha uma barra de formatação, uma janela de Fontes, uma de Cores e uma janela do Inspetor, o Desk Writer reúne tudo num Inspetor ao lado da página, como o Pages atual. Pressione *Inspetor* na barra de cabeçalho, ou <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>I</kbd>, para mostrá-lo ou ocultá-lo.
+
+- Com texto selecionado, *Formato* tem a aba *Estilo* (estilo de parágrafo, fonte, alinhamento, espaçamento, listas), a aba *Layout* (recuos, tabulações, bordas, colunas) e a aba *Mais* (paginação, hifenização, idioma).
+- Com um objeto selecionado, ele tem as abas desse objeto: *Imagem*, *Texto* e *Organizar* para uma imagem; *Tabela*, *Célula*, *Texto* e *Organizar* para uma tabela; *Gráfico*, *Eixo*, *Séries* e *Organizar* para um gráfico.
+- *Documento* tem as abas *Documento*, *Seção*, *Marcadores* e *Info*.
+
+### Ver o documento
+
+O zoom fica embaixo, à direita da página: *Diminuir zoom*, a porcentagem, que abre um menu de tamanhos, e *Aumentar zoom*. O menu *Visualização*, no Menu principal, tem o resto:
+
+- **Uma ou duas páginas** lado a lado.
+- **Miniaturas das páginas** e o **Sumário** na barra lateral (<kbd>F9</kbd> mostra a barra lateral). Arraste uma miniatura para mover a sua seção; clique num título do sumário para ir até ele. O sumário acompanha os títulos enquanto você os digita.
+- **Visualização de Tela** (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd>), que mostra o texto num fluxo só, da largura da janela, para ler e escrever sem as páginas; *Tamanho do Texto* aumenta ou diminui a letra, e um aviso diz o que ela esconde.
+- **Estrutura de tópicos**, que mostra o documento pelos seus títulos, para mover partes inteiras para cima e para baixo.
+- **Invisíveis** (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd>), as marcas de espaços, tabulações, quebras e parágrafos; o **Layout** (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd>), as linhas das margens, colunas e caixas; e a **Régua** (<kbd>Ctrl</kbd>+<kbd>R</kbd>).
+- **Tela cheia** com <kbd>F11</kbd>.
+
+[<img src="clips/pt-BR/writer/views.webp" width="640" alt="As miniaturas das páginas na barra lateral, o zoom e a Visualização de Tela." />](clips/pt-BR/writer/views.mp4)  
+*As miniaturas das páginas na barra lateral, o zoom e a Visualização de Tela.*
+
+Para ir a algum lugar de um documento longo, use *Ir para a página*, no menu Visualização, ou *Navegar por*, que anda por página, seção, título, comentário, alteração, marcador ou resultado da busca.
+
+### Buscar os comandos
+
+Todo comando do Desk Writer pode ser encontrado pelo nome. Pressione <kbd>Ctrl</kbd>+<kbd>/</kbd>, digite algumas letras do que quer fazer e pressione <kbd>Enter</kbd> para executar o comando escolhido. É o jeito mais rápido de chegar a um comando cujo lugar você não lembra.
+
+[<img src="clips/pt-BR/writer/command-search.webp" width="640" alt="Um título passado para maiúsculas pela busca de comandos." />](clips/pt-BR/writer/command-search.mp4)  
+*Um título passado para maiúsculas pela busca de comandos.*
+
+### Avisos e preferências
+
+Quando um documento abre com algo que o Desk Writer não conseguiu manter, como uma fonte que você não tem, uma faixa avisa. *Ver avisos* lista cada problema e deixa você escolher uma fonte para pôr no lugar da que falta.
+
+*Menu principal › Preferências* (<kbd>Ctrl</kbd>+<kbd>,</kbd>) tem os ajustes que valem para os seus documentos: o modelo dos documentos novos, o seu nome de autor, as unidades das réguas, a fonte padrão e as correções feitas enquanto você digita (aspas e travessões inteligentes, frações, a lista de substituições).
+
+O Desk Writer segue o estilo claro ou escuro do GNOME. Os seus documentos continuam em papel branco nos dois.
+
+## Criar, abrir e salvar
+
+Os modelos, os arquivos que o Desk Writer abre e como ele guarda o seu trabalho.
+
+### Criar um documento
+
+Quando o Desk Writer abre sem documento, ele mostra o seletor de modelos. *Básico* tem *Em branco*, para um documento de processamento de texto, e *Layout em branco*, para um de layout de página; *Papelaria* tem envelopes do tamanho usado na sua região; *Meus Modelos* tem os modelos que você salvou.
+
+#### Para começar um documento novo
+
+1.  Pressione <kbd>Ctrl</kbd>+<kbd>N</kbd>, ou escolha *Menu principal › Novo documento*.
+2.  Clique duas vezes num modelo. O documento abre numa aba nova, pronto para digitar.
+
+[<img src="clips/pt-BR/writer/new-document.webp" width="640" alt="O seletor de modelos, Em branco, e as primeiras palavras." />](clips/pt-BR/writer/new-document.mp4)  
+*O seletor de modelos, Em branco, e as primeiras palavras.*
+
+> Para pular o seletor, escolha um modelo em *Para Novos Documentos*, nas Preferências. <kbd>Ctrl</kbd>+<kbd>N</kbd> passa a começar direto dele.
+
+### Abrir um documento
+
+Pressione <kbd>Ctrl</kbd>+<kbd>O</kbd>, ou escolha *Menu principal › Abrir recente* para um documento que você usou há pouco. Você também pode abrir um documento pelo Arquivos, ou soltá-lo na janela. O Desk Writer abre:
+
+- texto OpenDocument (`.odt`), do Desk, do LibreOffice e de outros, e modelos OpenDocument (`.ott`);
+- documentos do Word (`.docx`);
+- documentos do Pages, tanto os do Pages '09 quanto os do Pages atual.
+
+Um documento do Pages ou do Word abre como um documento novo, sem título, para que o arquivo dele fique como estava. O que não pôde ser mantido aparece nos avisos.
+
+### Vários documentos
+
+Cada documento tem uma aba. <kbd>Ctrl</kbd>+<kbd>Page Up</kbd> e <kbd>Ctrl</kbd>+<kbd>Page Down</kbd> vão para o anterior e o próximo, <kbd>Alt</kbd>+<kbd>1</kbd> a <kbd>Alt</kbd>+<kbd>9</kbd> para os nove primeiros, e *Documentos abertos*, na barra de cabeçalho, mostra todos lado a lado. Arraste uma aba para fora da janela para dar a ela uma janela própria.
+
+### Salvar, e as versões de um documento
+
+Pressione <kbd>Ctrl</kbd>+<kbd>S</kbd> para salvar. Na primeira vez, o Desk Writer pede um nome e uma pasta. A partir daí ele salva sozinho enquanto você trabalha, e por isso fechar um documento nunca pergunta se é para salvar.
+
+O Desk Writer guarda versões: o documento como estava quando você o abriu, e como estava a cada vez que você pressionou <kbd>Ctrl</kbd>+<kbd>S</kbd>.
+
+#### Para voltar a uma versão anterior
+
+1.  Escolha *Menu principal › Navegar pelas versões*.
+2.  Escolha uma versão. *Restaurar* faz dela o documento de novo; abri-la como cópia deixa você aproveitar partes dela.
+
+Para renomear um documento, clique no nome dele na barra de cabeçalho. *Salvar como* (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>) salva em outro lugar, e *Duplicar* (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd>) abre uma cópia. Um documento novo que você ainda não salvou guarda um rascunho de recuperação, para não se perder se o aplicativo fechar.
+
+### Proteger um documento
+
+- *Menu principal › Definir Senha* pede a senha toda vez que o documento abre, com uma dica para ajudar a lembrá-la. Sem a senha, o documento não pode ser aberto, nem pelo Desk Writer nem pelo LibreOffice. *Alterar Senha* troca ou remove a senha.
+- *Menu principal › Bloquear Documento* impede mudanças no documento até que você o libere pela faixa no alto da janela.
+
+### Informações do documento
+
+A aba *Info* da página Documento do Inspetor (<kbd>Alt</kbd>+<kbd>Enter</kbd>) tem o título, o autor, as palavras-chave e os comentários do documento, e conta as suas palavras, caracteres, parágrafos e páginas. A contagem de palavras também fica sempre embaixo da página: clique nela para escolher o que ela conta, ou selecione um trecho para contar só a seleção.
+
+## Páginas e partes do documento
+
+Papel e margens, seções, cabeçalhos e rodapés, notas e sumário.
+
+### Papel, orientação e margens
+
+A aba *Documento* da página Documento do Inspetor define o papel, paisagem ou retrato, as quatro margens e *Páginas espelhadas*, que dá às páginas da esquerda e da direita margens e cabeçalhos espelhados, como num livro. Ela também liga e desliga cabeçalhos e rodapés, define a hifenização e as ligaduras do documento inteiro e transforma um documento de processamento de texto num de layout de página (*Corpo do documento*).
+
+[<img src="clips/pt-BR/writer/document.webp" width="640" alt="A aba Documento: a página virada em paisagem e de volta, e depois as páginas espelhadas." />](clips/pt-BR/writer/document.mp4)  
+*A aba Documento: a página virada em paisagem e de volta, e depois as páginas espelhadas.*
+
+### Quebras
+
+*Inserir › Quebra* tem quebra de página, de coluna, de linha (também <kbd>Shift</kbd>+<kbd>Enter</kbd>), de seção e de layout. Para não deixar um parágrafo se dividir, ou para mantê-lo com o seguinte, use as opções de paginação da aba *Mais*; elas também controlam as viúvas e órfãs, as linhas sozinhas no alto ou no pé da página.
+
+### Seções
+
+Uma seção é uma parte do documento com ajustes de página próprios: as suas colunas, cabeçalhos e rodapés, números de página e fundo de página. Um capítulo costuma ser uma seção.
+
+#### Para começar uma seção nova
+
+1.  Ponha o cursor onde a seção deve começar.
+2.  Escolha *Inserir › Quebra › Quebra de seção*.
+3.  Na aba *Seção* da página Documento, defina as colunas, se ela começa numa página da direita, os números de página (continuando ou recomeçando) e se a primeira página esconde o cabeçalho e o rodapé.
+
+Nas miniaturas das páginas, as páginas de uma seção ficam agrupadas: arraste-as para mover a seção inteira, ou use o menu de uma miniatura para duplicá-la ou apagá-la.
+
+### Cabeçalhos, rodapés e números de página
+
+Ligue *Cabeçalhos* ou *Rodapés* na aba Documento e clique no cabeçalho ou no rodapé, na página, para digitar nele. Um cabeçalho tem três campos, à esquerda, no meio e à direita. *Inserir › Campo › Número da página*, *Total de páginas* e *Data e hora* põem campos que se atualizam sozinhos. *Inserir › Números de página automáticos* coloca os números para você.
+
+### Notas de rodapé e notas finais
+
+*Inserir › Nota de rodapé* põe uma marca no cursor e uma nota no pé da página. Na aba Documento, em *Notas*, escolha notas de rodapé, notas finais no fim do documento ou no fim de cada seção, o formato das marcas (números, algarismos romanos, letras ou símbolos), se recomeçam em cada página ou seção, e o espaço entre elas. Clique numa marca para ir à nota, e no número da nota para voltar.
+
+### Modelos de página e objetos mestres
+
+Num documento de layout de página, um modelo de página é uma página que você reutiliza: os seus marcadores de posição de texto e de mídia, o seu fundo e os seus objetos. *Adicionar página*, na barra de cabeçalho, adiciona uma página a partir de um modelo, e a aba *Seção* troca o modelo de uma página ou o aplica de novo. *Editar modelos de página* abre os modelos para mudanças.
+
+Em qualquer documento, um objeto levado para o layout da seção, como um logotipo ou uma marca-d'água, aparece em todas as páginas da seção, atrás do texto. A aba *Seção* também define o fundo das páginas: uma cor, um degradê ou uma imagem.
+
+### Sumário
+
+*Inserir › Sumário* lista os títulos do documento, da sua seção, ou até o próximo sumário. Na página Documento, *Estilos a incluir* escolhe quais estilos de parágrafo ele lista, e *Números de página como links* transforma as suas entradas em links. Ele se atualiza enquanto você escreve; *Atualizar agora* o atualiza na hora.
+
+### Marcadores e links
+
+Um marcador dá nome a um lugar do documento. Adicione um com *Inserir › Marcador*; a aba *Marcadores* lista todos. *Inserir › Link* transforma o texto ou o objeto selecionado num link para uma página da web, um e-mail, um telefone, outro documento, um marcador ou, num documento de layout de página, uma página.
+
+## Revisar e corrigir
+
+Comentários, realces e alterações controladas, para trabalhar num documento com outras pessoas.
+
+### Comentários
+
+#### Para adicionar um comentário
+
+1.  Selecione um trecho, um objeto ou uma célula de tabela.
+2.  Pressione *Comentário* na barra de cabeçalho, ou <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd>.
+3.  Digite o comentário.
+
+[<img src="clips/pt-BR/writer/comments.webp" width="640" alt="Um comentário sobre uma palavra selecionada." />](clips/pt-BR/writer/comments.mp4)  
+*Um comentário sobre uma palavra selecionada.*
+
+Os comentários aparecem na margem e na página *Comentários* da barra lateral, onde podem ser respondidos, e assim um comentário vira uma conversa. <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>K</kbd> vai ao próximo comentário. Um realce (*Inserir › Realce*, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>H</kbd>) marca o texto sem comentário; digite nele para transformá-lo num.
+
+### Controlar alterações
+
+Com o controle de alterações ligado, o que você digita e apaga fica guardado como alteração, na cor do seu autor, até alguém aceitá-la ou rejeitá-la. Funciona no texto do corpo, nas notas, nos cabeçalhos, nos rodapés, nas caixas de texto e nas formas.
+
+#### Para controlar as alterações
+
+1.  Abra a barra de comentários e alterações pelo menu Visualização e ligue *Registrar alterações*.
+2.  Edite o documento. As inserções ficam sublinhadas e as exclusões riscadas, com uma barra na margem.
+3.  Para decidir sobre as alterações, selecione uma e use o menu *Ações do controle de alterações* para aceitá-la ou rejeitá-la, ou todas. *Anterior* e *Próximo* percorrem os comentários e as alterações na ordem das páginas.
+
+[<img src="clips/pt-BR/writer/track-changes.webp" width="640" alt="Uma inserção e uma exclusão registradas como alterações." />](clips/pt-BR/writer/track-changes.mp4)  
+*Uma inserção e uma exclusão registradas como alterações.*
+
+### O seu nome e a sua cor
+
+Os seus comentários e alterações levam o nome definido em *Autor*, em *Preferências › Geral*. *Visualização › Cor do Autor* escolhe a cor em que eles aparecem, uma por documento, para que as alterações de cada pessoa se distingam.
+
+## Trabalhar com texto
+
+As fontes e a sua aparência, as ajudas de digitação, buscar e substituir, e a ortografia.
+
+### Selecionar texto
+
+Arraste sobre o texto, ou clique duas vezes numa palavra e três vezes num parágrafo. Segure <kbd>Shift</kbd> com as setas para selecionar pelo teclado, e <kbd>Ctrl</kbd> enquanto arrasta para juntar outro trecho à seleção, e assim formatar palavras em lugares diferentes de uma vez.
+
+### Fonte, tamanho e estilo
+
+Selecione o texto e use o grupo *Fonte* da aba *Estilo*: *Família* abre o seletor de fontes, com as suas coleções e uma prévia; *Tipo* escolhe o peso e a largura; *Tamanho* define o tamanho em pontos; e os quatro botões deixam o texto em **negrito** (<kbd>Ctrl</kbd>+<kbd>B</kbd>), *itálico* (<kbd>Ctrl</kbd>+<kbd>I</kbd>), sublinhado (<kbd>Ctrl</kbd>+<kbd>U</kbd>) ou tachado.
+
+[<img src="clips/pt-BR/writer/format-text.webp" width="640" alt="Palavras em negrito e itálico, e um título centralizado, pelo Inspetor." />](clips/pt-BR/writer/format-text.mp4)  
+*Palavras em negrito e itálico, e um título centralizado, pelo Inspetor.*
+
+### Cor e preenchimentos
+
+*Preenchimento* dá ao texto uma cor, um degradê que atravessa toda a seleção, um degradê avançado de várias cores, ou uma imagem. *Preenchimentos Salvos* guarda os preenchimentos que você usa sempre. Em *Opções avançadas* ficam a cor de fundo dos caracteres, o contorno das letras, a sombra do texto, e a linha de base, o espaçamento entre caracteres, as ligaduras e as maiúsculas.
+
+Em maiúsculas há *Todas maiúsculas*, *Versalete*, *Iniciais nas palavras principais* (que deixa as palavras curtas de ligação em minúsculas) e *Iniciais em todas as palavras*. Ao contrário de digitar o texto de novo, pode ser desligado e deixa as letras como você as digitou.
+
+### Capitulares
+
+Ligue *Capitular* na aba Estilo para que as primeiras letras de um parágrafo fiquem da altura de várias linhas. *Estilos de capitular* tem aparências prontas, e você pode definir o número de linhas e de letras, erguê-la acima da primeira linha, dar a ela uma forma de fundo e uma borda, e fazer o texto seguir o seu contorno.
+
+### Ajudas de digitação
+
+- Aspas e travessões inteligentes. As aspas retas viram as aspas curvas do seu idioma enquanto você digita, e dois hifens viram um travessão. As Preferências definem quais aspas usar.
+- Frações automáticas. Com *Formatar frações automaticamente* ligado, 1/2 vira ½.
+- Substituição de texto. Uma lista nas Preferências troca o que você digita, como (c) por ©.
+- Caracteres especiais. <kbd>Ctrl</kbd>+<kbd>.</kbd> abre o seletor de emojis e símbolos do GNOME.
+- Campos. *Inserir › Campo* adiciona a data e a hora, o número e o total de páginas, o nome do arquivo e campos de mala direta.
+- Equações. *Inserir › Equação* (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>E</kbd>) aceita LaTeX ou MathML com prévia ao vivo; a equação fica na linha, no tamanho e na cor do texto.
+
+### Buscar e substituir
+
+Pressione <kbd>Ctrl</kbd>+<kbd>F</kbd> para buscar texto: os resultados se destacam enquanto você digita, e <kbd>Ctrl</kbd>+<kbd>G</kbd> vai ao próximo. <kbd>Ctrl</kbd>+<kbd>H</kbd> mostra o campo de substituição. *Avançado* diferencia palavras inteiras e maiúsculas, e também busca e troca estilos de parágrafo e de caractere. <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F</kbd> lista todos os resultados na barra lateral.
+
+[<img src="clips/pt-BR/writer/find-replace.webp" width="640" alt="Todas as ocorrências de uma palavra trocadas de uma vez." />](clips/pt-BR/writer/find-replace.mp4)  
+*Todas as ocorrências de uma palavra trocadas de uma vez.*
+
+### Ortografia e gramática
+
+As palavras com erro ficam sublinhadas enquanto você digita, no idioma do texto. Clique com o botão direito numa delas para escolher uma correção, aprender a palavra ou ignorá-la, ou pressione <kbd>Ctrl</kbd>+<kbd>;</kbd> para ir à próxima. *Ortografia e gramática* (<kbd>Ctrl</kbd>+<kbd>:</kbd>) verifica também a gramática. O menu de uma palavra também a procura no dicionário.
+
+### Hifenização
+
+A hifenização é definida para o documento inteiro na aba Documento, e desligada para parágrafos isolados na aba Mais. Uma palavra que você nunca quer ver partida pode ser marcada pelo seu menu.
+
+## Trabalhar com estilos
+
+Uma mudança num estilo muda todos os parágrafos que o têm.
+
+Um estilo é um conjunto de formatação com nome. Os estilos de parágrafo dão a sua aparência a parágrafos inteiros (um título, o corpo do texto, uma legenda), os de caractere a palavras dentro de um parágrafo (uma ênfase, um nome), e os de lista aos marcadores e recuos das listas. Usar estilos mantém o documento coerente, monta o sumário e deixa você mudar toda a aparência de uma vez.
+
+### Aplicar um estilo
+
+Escolha um estilo em *Estilo de parágrafo*, no alto da aba Estilo, ou mostre os estilos na barra lateral com <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd> e clique num deles. As teclas <kbd>Ctrl</kbd>+<kbd>1</kbd> a <kbd>Ctrl</kbd>+<kbd>8</kbd> aplicam os estilos que você atribuir a elas.
+
+[<img src="clips/pt-BR/writer/styles.webp" width="640" alt="Um título novo e o seu texto, com os estilos da barra lateral." />](clips/pt-BR/writer/styles.mp4)  
+*Um título novo e o seu texto, com os estilos da barra lateral.*
+
+### Mudar um estilo
+
+Quando você muda a aparência de um parágrafo que tem um estilo, o estilo mostra que foi alterado. *Atualizar estilo* leva a mudança para o estilo, e todos os seus parágrafos a acompanham; *Reverter para estilo definido* desfaz a mudança. O menu de um estilo na barra lateral o renomeia, apaga, dá a ele um atalho ou cria um novo a partir da seleção. Os botões no pé da barra lateral mostram os estilos de caractere e de lista, e os estilos em uso.
+
+### Copiar uma aparência
+
+Para dar a aparência de um trecho a outro, selecione-o e pressione <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>C</kbd> (parágrafo) ou <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>C</kbd> (caractere), depois selecione o outro trecho e pressione <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>V</kbd>. *Importar estilos*, no menu dos estilos, traz os estilos de outro documento para este.
+
+### Estilos de objeto, de tabela e de gráfico
+
+Formas, caixas de texto, imagens, tabelas e gráficos também têm estilos, mostrados no alto das suas abas no Inspetor. Clique num para aplicá-lo, e *Criar estilo* cria um a partir do objeto selecionado. Para caixas de texto, *Definir como aparência padrão da caixa de texto* dá às caixas de texto novas do documento a aparência da selecionada.
+
+## Parágrafos, listas e colunas
+
+Alinhamento, espaçamento, tabulações e bordas, listas de todo tipo, e colunas.
+
+### Alinhamento, espaçamento e recuos
+
+O grupo *Alinhamento* da aba Estilo alinha os parágrafos à esquerda, ao centro ou à direita, ou os justifica; o botão ao lado define a direção do parágrafo, da direita para a esquerda ou da esquerda para a direita. *Espaçamento* define o espaço entre linhas e o espaço antes e depois. A aba *Layout* tem os recuos, as tabulações, e as bordas, os filetes e o fundo dos parágrafos. Você também pode arrastar os recuos e as tabulações na régua.
+
+### Listas
+
+Comece uma linha com um número e um ponto, uma letra ou um hífen e digite um espaço: o Desk Writer a transforma numa lista. <kbd>Tab</kbd> e <kbd>Shift</kbd>+<kbd>Tab</kbd> no começo de um item o movem um nível para dentro ou para fora, e <kbd>Enter</kbd> num item vazio termina a lista.
+
+[<img src="clips/pt-BR/writer/lists.webp" width="640" alt="Uma lista numerada digitada como texto, com um segundo nível." />](clips/pt-BR/writer/lists.mp4)  
+*Uma lista numerada digitada como texto, com um segundo nível.*
+
+*Marcadores e numeração*, na aba Estilo, escolhe o tipo de lista: marcadores de texto, marcadores de imagem, números ou letras, ou números em níveis, como 1.1 e 1.2, para documentos jurídicos. Na Estrutura de tópicos, ou arrastando o marcador de um item no texto, você move um item com os seus subitens.
+
+### Colunas
+
+A aba *Layout* define o número de colunas, a sua largura e o espaço entre elas, para a seção ou só para os parágrafos selecionados. As colunas de parágrafos selecionados ficam equilibradas quando há texto depois delas. *Inserir › Quebra › Quebra de coluna* leva o texto depois do cursor para a próxima coluna.
+
+### Caixas de texto e texto encadeado
+
+*Caixa de texto*, na barra de cabeçalho, adiciona uma caixa de texto que você coloca onde quiser. Para fazer o texto passar de uma caixa a outra, selecione uma caixa e clique no círculo da sua borda, depois clique na próxima caixa: as caixas de um encadeamento mostram a sua ordem, e o texto corre por elas conforme cresce.
+
+## Imagens, formas e outros objetos
+
+Imagens, formas, desenhos, som, filmes e objetos 3D, e como o texto corre em volta deles.
+
+Os objetos ou ficam soltos na página, onde você os arrasta e o texto corre em volta, ou ficam na linha do texto e andam com ele. Na aba *Organizar*, *Na linha do texto*, em *Ajuste do texto*, escolhe a segunda forma.
+
+### Formas
+
+*Forma*, na barra de cabeçalho, abre a biblioteca de formas, por categoria e com busca. As formas que você salva vão para *Minhas Formas*. No mesmo lugar, *Caneta* desenha uma forma sua ponto a ponto, *Desenho* desenha à mão livre e *Linha de conexão* liga dois objetos com uma linha que os acompanha.
+
+[<img src="clips/pt-BR/writer/shape.webp" width="640" alt="Uma estrela da biblioteca, arrastada para o texto, que a contorna, e com outro estilo." />](clips/pt-BR/writer/shape.mp4)  
+*Uma estrela da biblioteca, arrastada para o texto, que a contorna, e com outro estilo.*
+
+Clique duas vezes numa forma para digitar texto nela. Os seus pontos podem ser editados com *Tornar editável*, e várias formas combinadas com *Unir*, *Interseção*, *Subtrair* e *Excluir*. A aba *Estilo* define o preenchimento (cor, degradê ou imagem), o traço, com as linhas artísticas do Pages, a sombra, o reflexo e a opacidade.
+
+### Imagens
+
+*Mídia*, na barra de cabeçalho, ou <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>P</kbd>, adiciona uma imagem, um filme ou um som. Você também pode soltar um arquivo na página. O Desk Writer aceita PNG, JPEG, GIF, TIFF, HEIC, SVG (mantido como vetor) e PDF.
+
+- Ajustar. A aba *Imagem* tem *Exposição*, *Saturação* e *Realçar*; *Ajustar imagem* acrescenta os níveis com o histograma, o contraste, a temperatura e a nitidez.
+- Máscara. *Máscara* (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd>) recorta uma imagem, num retângulo ou em qualquer forma.
+- Alfa instantâneo. Arraste sobre uma cor da imagem para deixá-la transparente, como o céu atrás de um prédio.
+- Descrição. Digite o que a imagem mostra, para quem usa um leitor de tela. Ela é mantida quando você salva e exporta.
+- Galeria de imagens. *Inserir › Galeria de imagens* reúne várias imagens num lugar só, com setas para passar por elas e uma legenda para cada uma.
+
+### Som, filmes e objetos 3D
+
+Filmes e sons tocam no documento. A aba *Mídia* os corta com alças, escolhe o quadro de pôster e os repete; *Gravar Áudio* grava pelo seu microfone. Um objeto 3D (USDZ, glTF ou OBJ) pode ser girado com o ponteiro e toca a sua animação.
+
+### Ajuste do texto
+
+Na aba *Organizar*, *Ajuste do texto* escolhe como o texto corre em volta de um objeto solto: *Automático* põe o texto dos dois lados de um objeto estreito e acima e abaixo de um largo; você também pode escolher um lado, os dois lados, acima e abaixo, ou nenhum, definir o espaço em volta do objeto e fazer o texto seguir o seu contorno ou a sua caixa.
+
+### Organizar objetos
+
+- Arraste um objeto para movê-lo, e as suas alças para mudar o tamanho; segure <kbd>Shift</kbd> para manter as proporções. As setas o deslocam aos poucos.
+- Guias aparecem enquanto você arrasta, para alinhar os objetos com a página e entre si. Arraste a partir da régua para criar uma guia sua.
+- A aba *Organizar* define o tamanho e a posição exatos, a rotação e o espelhamento; ela alinha e distribui vários objetos.
+- Traga um objeto para a frente ou mande-o para trás com <kbd>Ctrl</kbd>+<kbd>\]</kbd> e <kbd>Ctrl</kbd>+<kbd>\[</kbd>; agrupe objetos com <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>G</kbd> e trave um com <kbd>Ctrl</kbd>+<kbd>L</kbd> para que não seja movido sem querer.
+- Qualquer objeto pode ter um título e uma legenda, definidos na sua aba Estilo e editados na página.
+
+## Tabelas
+
+Tabelas de texto e números, com fórmulas, ordenação e realce condicional.
+
+### Adicionar uma tabela
+
+#### Para adicionar uma tabela
+
+1.  Pressione *Tabela* na barra de cabeçalho.
+2.  Clique num dos estilos de tabela. A tabela é adicionada com a primeira célula pronta para digitar.
+3.  Digite, e pressione <kbd>Tab</kbd> para ir à próxima célula. No fim da última linha, <kbd>Tab</kbd> adiciona uma linha.
+
+[<img src="clips/pt-BR/writer/table.webp" width="640" alt="Uma tabela de um estilo, com uma fórmula que multiplica duas células." />](clips/pt-BR/writer/table.mp4)  
+*Uma tabela de um estilo, com uma fórmula que multiplica duas células.*
+
+Para fazer uma tabela nova com parte de outra, selecione as células e arraste-as para fora, na página; segure <kbd>Alt</kbd> enquanto as arrasta dentro de uma tabela para copiá-las.
+
+### Linhas, colunas e células
+
+A aba *Tabela* define o número de linhas de cabeçalho, de colunas de cabeçalho e de linhas de rodapé, repete o cabeçalho em cada página, alterna a cor das linhas, mostra o título da tabela e a vira da direita para a esquerda. <kbd>Alt</kbd> com uma seta adiciona uma linha ou coluna daquele lado. Mescle as células selecionadas, ou divida-as, pelo menu das células. *Travar* impede mudanças numa tabela.
+
+### Formatos das células
+
+A aba *Célula* define o formato dos números: número, moeda, porcentagem, fração, científico, data e hora, duração, ou um formato personalizado seu, além das bordas e do preenchimento das células. *Realce condicional* colore as células pelo valor, como os números negativos em vermelho.
+
+### Fórmulas
+
+Uma célula que começa com <kbd>=</kbd> tem uma fórmula. Clique em outras células para incluí-las, ou digite os seus nomes, como `B2`. O navegador de funções (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F3</kbd>) lista as funções por categoria, com a sua ajuda. Arraste a alça de uma célula para preencher as células ao lado, e use *Ordenar* para pôr as linhas em ordem por uma coluna.
+
+## Gráficos
+
+Gráficos a partir dos seus dados, em duas e três dimensões.
+
+#### Para adicionar um gráfico
+
+1.  Pressione *Gráfico* na barra de cabeçalho e clique num estilo de gráfico.
+2.  Escolha o tipo de gráfico em *Tipo de gráfico*, na aba Gráfico.
+3.  Pressione *Editar dados* para digitar os dados do gráfico na sua própria tabela.
+
+[<img src="clips/pt-BR/writer/chart.webp" width="640" alt="Um gráfico adicionado pela barra de cabeçalho, depois com outros estilos de gráfico." />](clips/pt-BR/writer/chart.mp4)  
+*Um gráfico adicionado pela barra de cabeçalho, depois com outros estilos de gráfico.*
+
+O Desk Writer desenha gráficos de colunas, barras, linhas, áreas, pizza, rosca, dispersão, bolhas e radar, empilhados ou não, em 2D e 3D, e gráficos interativos que passam pelos seus dados com um controle deslizante. As abas do Inspetor definem o resto:
+
+- *Gráfico*: o estilo, o título, a legenda, as cores, o espaço entre as barras, os cantos arredondados e, nos gráficos 3D, a luz, o ângulo e o chanfro.
+- *Eixo*: a escala, as linhas de grade e as marcas, o formato dos números com prefixo e sufixo, e linhas de referência para a média, a mediana ou um valor.
+- *Séries*: os rótulos dos valores, as barras de erro e as linhas de tendência de cada série.
+
+## Mala direta
+
+Uma carta, um envelope ou uma etiqueta para cada pessoa de uma lista.
+
+#### Para mesclar um documento com uma lista
+
+1.  Ponha um campo para cada dado onde ele deve ficar, com *Inserir › Campo › Campo de mala direta*: o nome, o endereço ou qualquer coluna da sua lista. Os campos do remetente trazem os seus próprios dados.
+2.  Na aba Documento, em *Mala direta*, escolha a fonte: uma planilha, ou um grupo dos seus contatos do GNOME.
+3.  Ligue *Pré-visualização* para ver os dados de cada registro no documento, com setas para passar de um a outro.
+4.  Pressione *Mesclar*. Um documento novo traz uma cópia para cada registro, pronta para imprimir ou exportar.
+
+Os envelopes de *Papelaria*, no seletor de modelos, já vêm com os campos do remetente e do destinatário no lugar.
+
+## Imprimir e exportar
+
+Papel, PDF, Word e EPUB.
+
+### Imprimir
+
+Escolha *Menu principal › Imprimir* (<kbd>Ctrl</kbd>+<kbd>P</kbd>). O diálogo de impressão do GNOME abre no papel do documento, com uma aba própria que escolhe se os comentários e os fundos de página são impressos.
+
+### Exportar
+
+Abra *Menu principal › Exportar para* e escolha o formato:
+
+- **PDF**, para um documento que aparece igual em qualquer lugar. Escolha a qualidade das imagens, se inclui os comentários e uma senha para abri-lo. Os links, os marcadores e o sumário viram links do PDF, e os títulos o seu índice.
+- **Word**, para quem usa o Microsoft Word, com senha se você quiser. Formas e caixas de texto continuam editáveis onde o Word as tem.
+- **EPUB**, para um livro que os leitores digitais ajustam às suas telas, ou com layout fixo, que mantém as páginas. Defina o título, o autor, a capa e o idioma.
+
+[<img src="clips/pt-BR/writer/export.webp" width="640" alt="Exportar para › PDF pelo Menu principal, com as suas opções." />](clips/pt-BR/writer/export.mp4)  
+*Exportar para › PDF pelo Menu principal, com as suas opções.*
+
+### Reduzir o tamanho de um documento
+
+Um documento com muitas imagens e filmes pode ficar grande. *Menu principal › Reduzir tamanho do arquivo* diminui as imagens grandes, tira as partes de filmes e sons cortados que não tocam e pode codificar os filmes de novo em 1080p ou 720p.
+
+### Mudar o tipo de documento
+
+*Menu principal › Converter em layout de página* transforma um documento de processamento de texto num de layout de página, com o texto em caixas de texto; *Corpo do documento*, na aba Documento, faz o caminho de volta.
+
+## Modelos seus
+
+Comece os seus documentos pelos seus próprios desenhos.
+
+#### Para criar um modelo
+
+1.  Faça um documento com os estilos, as páginas e os objetos que todo documento novo deve ter.
+2.  Para marcar onde as pessoas digitam ou soltam as suas imagens, selecione uma caixa de texto, uma forma ou uma imagem e ligue *Marcador de posição* na sua aba. Um clique num marcador de posição de texto seleciona todo o seu texto, e digitar o substitui.
+3.  Escolha *Menu principal › Salvar como Modelo*. Adicione-o a *Meus Modelos*, onde o seletor de modelos o mostra, ou salve-o como arquivo `.ott` para compartilhar.
+
+No seletor de modelos, o menu de um modelo seu o renomeia ou o apaga. Nas Preferências, *Para Novos Documentos* pode começar todo documento novo por ele.
+
+## Idiomas e acessibilidade
+
+Escrever em qualquer idioma, e usar o Desk Writer com um leitor de tela ou só com o teclado.
+
+### Idioma e região
+
+*Menu principal › Idioma e Região* define o idioma e a região do documento, que decidem como se escrevem datas, horas, números e valores, com uma prévia. O *Idioma* do texto, na aba Estilo, define o dicionário que o verifica. A interface do Desk Writer está traduzida para 40 idiomas e segue o idioma do seu desktop.
+
+### Da direita para a esquerda
+
+Para árabe, hebraico, persa e outros idiomas escritos da direita para a esquerda, selecione os parágrafos e pressione *Da direita para a esquerda*, ao lado dos alinhamentos. As listas passam a ter os marcadores à direita, e as setas andam no sentido da leitura. Uma tabela cuja primeira coluna fica à direita se define com *Da direita para a esquerda* na sua aba Tabela. Nesses idiomas a própria janela fica espelhada.
+
+### Texto vertical, guias fonéticos e marcas de ênfase
+
+Para chinês, japonês e coreano escritos em colunas, ligue *Texto vertical* na aba Documento: as linhas correm de cima para baixo e da direita da página para a esquerda. Para mostrar acima de uma palavra como ela se lê, selecione-a e escolha *Texto de guia fonético* na busca de comandos. *Marcas de ênfase*, na aba Estilo, põe um ponto, um gergelim ou um círculo junto a cada caractere.
+
+### Leitor de tela e teclado
+
+O Desk Writer funciona com o Orca, o leitor de tela do GNOME. O Orca lê o texto, as células das tabelas e os objetos selecionados com as suas descrições, e anuncia os comentários e as alterações controladas com os seus autores quando o cursor entra neles. Todo controle da janela tem nome.
+
+Todo comando pode ser alcançado pelo teclado: <kbd>F10</kbd> abre o Menu principal, <kbd>Ctrl</kbd>+<kbd>/</kbd> busca os comandos, <kbd>Shift</kbd>+<kbd>F10</kbd> abre o menu do texto ou do objeto, e <kbd>Ctrl</kbd>+<kbd>?</kbd> lista os atalhos.
+
+## Atalhos de teclado
+
+As teclas das tarefas mais comuns. O Desk Writer segue os atalhos do GNOME onde eles diferem dos do iWork.
+
+| Teclas | Ação |
+|---|---|
+| <kbd>Ctrl</kbd>+<kbd>N</kbd>                                                             | Novo documento                            |
+| <kbd>Ctrl</kbd>+<kbd>O</kbd>                                                             | Abrir um documento                        |
+| <kbd>Ctrl</kbd>+<kbd>S</kbd>                                                             | Salvar, e guardar uma versão              |
+| <kbd>Ctrl</kbd>+<kbd>P</kbd>                                                             | Imprimir                                  |
+| <kbd>Ctrl</kbd>+<kbd>W</kbd>                                                             | Fechar o documento                        |
+| <kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> | Desfazer e refazer, com o nome da mudança |
+| <kbd>Ctrl</kbd>+<kbd>B</kbd> <kbd>I</kbd> <kbd>U</kbd>                           | Negrito, itálico, sublinhado              |
+| <kbd>Ctrl</kbd>+<kbd>1</kbd> … <kbd>8</kbd>                                          | Aplicar o estilo da tecla                 |
+| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>C</kbd> / <kbd>V</kbd>                       | Copiar e colar um estilo de parágrafo     |
+| <kbd>Ctrl</kbd>+<kbd>F</kbd> / <kbd>Ctrl</kbd>+<kbd>H</kbd>                      | Buscar, e substituir                      |
+| <kbd>Ctrl</kbd>+<kbd>G</kbd>                                                             | Buscar o próximo                          |
+| <kbd>Ctrl</kbd>+<kbd>;</kbd>                                                             | Próxima palavra com erro                  |
+| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd>                                        | Adicionar um comentário                   |
+| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>H</kbd>                                        | Realce                                    |
+| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>P</kbd>                                          | Escolher uma imagem, um filme ou um som   |
+| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>E</kbd>                                          | Inserir uma equação                       |
+| <kbd>Ctrl</kbd>+<kbd>.</kbd>                                                             | Emojis e caracteres especiais             |
+| <kbd>Shift</kbd>+<kbd>Enter</kbd>                                                        | Quebra de linha                           |
+| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>I</kbd>                                          | Mostrar ou ocultar o Inspetor             |
+| <kbd>F9</kbd>                                                                                | Mostrar ou ocultar a barra lateral        |
+| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd>                                        | Mostrar os estilos na barra lateral       |
+| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd>                                        | Visualização de Tela                      |
+| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd>                                        | Mostrar os invisíveis                     |
+| <kbd>F11</kbd>                                                                               | Tela cheia                                |
+| <kbd>Ctrl</kbd>+<kbd>/</kbd>                                                             | Buscar os comandos                        |
+| <kbd>Ctrl</kbd>+<kbd>?</kbd>                                                             | Todos os atalhos de teclado               |
+| <kbd>F1</kbd>                                                                                | Ajuda                                     |
+
+[Voltar ao início da wiki](Inicio.md)
