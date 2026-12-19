@@ -12,15 +12,13 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Brought the records up to date with pull requests 466 to 468 (#469)
 * Rebuilt the website for the new plan, in the style the maker chose, and moved the Writer manual to the wiki source (#468)
 * Built the sidebar of the shared window by the mockups (B-132, B-174, B-192) (#467)
 * Recorded that the maker confirmed D-059 to D-063 (#466)
 * Completed the security audit of phase SA and fixed what it found (#462)
 * Built the header bar of the shared window by the profile, down to 360 px (B-173, B-176) (#465)
 * Deleted the code nothing uses and stopped dropping two errors (B-199) (#464)
-
-## Changes in nightly (2026-12-18)
-
 * Started phase C1: each app gives the shared window a profile (#463)
 * Ran the security and code audits of phase SA and fixed nine findings in the file readers (#461)
 * Specified three more parts of phase C1 while the audit runs (#460)
@@ -39,6 +37,9 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 * Brought the records up to date with pull requests 444 and 445 (#446)
 * Read on the Mac the rows that the survey of Numbers 16.0 had left (#445)
 * Added the mixed selections, the token menus, My Shapes and the page templates to the survey of Pages 16.0 (#444)
+
+## Changes in nightly (2026-12-17)
+
 * Recorded where the shapes of the library come from (D-052) (#443)
 * Added the page layout document, the formula editor, the custom format and the shapes of the Content Hub to the survey of Pages 16.0 (#442)
 * Added the dialogs, the popovers, the footnote and the table of contents to the survey of Pages 16.0 (#441)
