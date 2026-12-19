@@ -196,7 +196,7 @@ impl Thumbnails {
                 .map(|p| (p.width.to_bits(), p.height.to_bits()))
                 .collect(),
         };
-        // A spread takes the width of a little more than one page alone.
+        // A spread of two pages is about as wide as a page alone.
         let width = if presentation {
             SLIDE_WIDTH
         } else if shape.facing {
