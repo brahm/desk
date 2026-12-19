@@ -2934,10 +2934,12 @@ def header_and_menus(work):
         )
         wait_for("the objects to leave the header bar", lambda: showing_named(app, "Table") is None)
         time.sleep(1)
-        missing = [b for b in HEADER if showing_named(app, b) is None]
+        # Open Documents leaves with them (B-165 AC-7, mockup 90-narrow-640).
+        missing = [b for b in HEADER if b != "Open Documents" and showing_named(app, b) is None]
         check(
-            "below 720 px the header bar keeps Insert and leaves out the objects (INT-11)",
-            not missing,
+            "below 720 px the header bar keeps Insert and leaves out the objects "
+            "and Open Documents (INT-11, AC-7)",
+            not missing and showing_named(app, "Open Documents") is None,
         )
     finally:
         writer.terminate()

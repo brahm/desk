@@ -2,17 +2,17 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 //! The header bar of window M+ (INT-11, INT-14, GNM-10): at the start,
-//! the Sidebar button, Add Page in Desk Writer, the Insert menu and the
-//! buttons of the objects; at
-//! the end, Open Documents, Find, the Inspector and the main menu, which
-//! holds View.
+//! the Sidebar button, the Add button of the profile, the Insert menu and
+//! the buttons of the objects; at the end, Open Documents, the tools of
+//! the profile, Find, the Inspector and the main menu, which holds View
+//! (B-165, AC-5).
 
 use adw::prelude::*;
 use gtk::gio;
 
-use crate::Profile;
 use crate::formatting;
 use crate::i18n::tr;
+use crate::{ContainerKind, Profile};
 
 /// The parts of the header bar that the window changes later.
 pub(super) struct Header {
@@ -20,13 +20,18 @@ pub(super) struct Header {
     pub title: adw::WindowTitle,
     /// What shows only with a document: the start and the end buttons.
     pub document_buttons: [gtk::Widget; 2],
-    /// Add Page of Desk Writer, as in the toolbar of Pages 15.4 (GNM-12):
-    /// a button that adds a blank page to a word processing document, and
-    /// a menu with the page templates in a page layout document. Its pages
-    /// are named `words` and `layout`.
+    /// The Add button of the profile, before Insert, which a window
+    /// narrower than 400 px moves into Insert (D-070).
+    pub add: Option<gtk::Widget>,
+    /// Add Page of a document of pages, as in the toolbar of Pages 15.4
+    /// (GNM-12): a button that adds a blank page to a word processing
+    /// document, and a menu with the page templates in a page layout
+    /// document. Its pages are named `words` and `layout`.
     pub add_page: Option<gtk::Stack>,
     /// Insert, whose menu takes the objects in a narrow window.
     pub insert_button: gtk::MenuButton,
+    /// Open Documents, which a narrow window leaves out.
+    pub overview_button: gtk::Button,
     /// The buttons of the objects, which a narrow window leaves out.
     pub objects: gtk::Box,
     /// Media, whose popover holds the Media Browser (INT-14).
@@ -51,10 +56,10 @@ impl Header {
         let (view, insert) = if slides {
             (
                 super::slides::view_menu(navigation),
-                super::slides::insert_menu(false),
+                super::slides::insert_menu(false, false),
             )
         } else {
-            (view_menu(navigation), insert_menu(false))
+            (view_menu(navigation), insert_menu(false, false))
         };
         let header = adw::HeaderBar::builder().title_widget(&title).build();
 
@@ -66,7 +71,14 @@ impl Header {
             .tooltip_text(tr("Sidebar"))
             .build();
         formatting::labelled(&sidebar_button, &tr("Sidebar"));
-        let add_page = (!slides).then(add_page_button);
+        // Add Page for pages, Add Slide for slides (D-066). Sheets get
+        // theirs in the bar of sheets.
+        let add_page = (profile.container == ContainerKind::Pages).then(add_page_button);
+        let add: Option<gtk::Widget> = match profile.container {
+            ContainerKind::Pages => add_page.clone().map(Cast::upcast),
+            ContainerKind::Slides => Some(super::slides::add_slide_button().upcast()),
+            ContainerKind::Sheets => None,
+        };
         let insert_label = adw::ButtonContent::builder()
             .icon_name("desk-insert-symbolic")
             .label(tr("_Insert"))
@@ -77,6 +89,8 @@ impl Header {
             .menu_model(&insert)
             .tooltip_text(tr("Insert"))
             .build();
+        // Its name stays when a narrow window leaves the label out.
+        formatting::labelled(&insert_button, &tr("Insert"));
         let objects = gtk::Box::builder().spacing(6).build();
         let media_button = gtk::MenuButton::builder()
             .icon_name("desk-media-symbolic")
@@ -115,8 +129,8 @@ impl Header {
         ));
         let start = gtk::Box::builder().spacing(6).visible(false).build();
         start.append(&sidebar_button);
-        if let Some(add_page) = &add_page {
-            start.append(add_page);
+        if let Some(add) = &add {
+            start.append(add);
         }
         start.append(&insert_button);
         start.append(&objects);
@@ -173,8 +187,10 @@ impl Header {
             header,
             title,
             document_buttons: [start.upcast(), end.upcast()],
+            add,
             add_page,
             insert_button,
+            overview_button,
             objects,
             media_button,
             table_button,
@@ -201,7 +217,7 @@ fn add_page_button() -> gtk::Stack {
     formatting::labelled(&words, &label);
     let layout = gtk::MenuButton::builder()
         .icon_name("document-new-symbolic")
-        .menu_model(&add_page_menu())
+        .menu_model(&add_page_menu(false))
         .tooltip_text(&label)
         .build();
     formatting::labelled(&layout, &label);
@@ -212,20 +228,23 @@ fn add_page_button() -> gtk::Stack {
 }
 
 /// The menu of Add Page in a page layout document: a blank page, and the
-/// page templates (W095).
-pub(super) fn add_page_menu() -> gio::Menu {
+/// page templates (W095). With `hidden`, a template command that does not
+/// apply is left out, as Insert holds the menu in any document.
+pub(super) fn add_page_menu(hidden: bool) -> gio::Menu {
     let menu = gio::Menu::new();
     menu.append(Some(&tr("_Blank Page")), Some("win.insert-page-break"));
     let templates = gio::Menu::new();
-    templates.append(Some(&tr("Page _Templates…")), Some("win.page-templates"));
-    templates.append(
-        Some(&tr("_Reapply Page Template")),
-        Some("win.reapply-page-template"),
-    );
-    templates.append(
-        Some(&tr("_Edit Page Templates")),
-        Some("win.edit-page-templates"),
-    );
+    for (label, action) in [
+        (tr("Page _Templates…"), "win.page-templates"),
+        (tr("_Reapply Page Template"), "win.reapply-page-template"),
+        (tr("_Edit Page Templates"), "win.edit-page-templates"),
+    ] {
+        let item = gio::MenuItem::new(Some(&label), Some(action));
+        if hidden {
+            item.set_attribute_value("hidden-when", Some(&"action-disabled".to_variant()));
+        }
+        templates.append_item(&item);
+    }
     menu.append_section(None, &templates);
     menu
 }
@@ -306,6 +325,10 @@ pub(super) fn main_menu(profile: &Profile, opens: Option<Filters>, view: &gio::M
     shown.append_submenu(Some(&tr("_View")), view);
     menu.append_section(None, &shown);
     let commands = gio::Menu::new();
+    // Find, while the header bar has no room for it (D-070).
+    let find = gio::MenuItem::new(Some(&tr("_Find…")), Some("win.find-in-menu"));
+    find.set_attribute_value("hidden-when", Some(&"action-disabled".to_variant()));
+    commands.append_item(&find);
     commands.append(Some(&tr("Search _Commands…")), Some("win.command-search"));
     menu.append_section(None, &commands);
     let help = gio::Menu::new();
@@ -503,9 +526,17 @@ pub(crate) fn author_color_name(color: desk_model::AuthorColor) -> String {
 /// tables of contents, links and bookmarks (EST-04, EST-08, EST-09,
 /// EST-13, EST-15, EST-16, EST-22, EST-25, EST-26, EST-27) and comments
 /// (W149); with `objects`, the objects too, as a window narrower than
-/// 720 px shows them.
-pub(super) fn insert_menu(objects: bool) -> gio::Menu {
+/// 720 px shows them; with `add`, Add Page and its menu first, as a
+/// window narrower than 400 px has no Add Page button (D-070).
+pub(super) fn insert_menu(objects: bool, add: bool) -> gio::Menu {
     let menu = gio::Menu::new();
+    if add {
+        // One row, as the button it stands for, with the menu of the
+        // button under it.
+        let first = gio::Menu::new();
+        first.append_submenu(Some(&tr("Add Page")), &add_page_menu(true));
+        menu.append_section(None, &first);
+    }
     if objects {
         let items = gio::Menu::new();
         items.append(Some(&tr("_Table")), Some("win.insert-table"));

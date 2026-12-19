@@ -693,6 +693,11 @@ impl Inspector {
         &self.root
     }
 
+    /// Lets the titles of the tabs shrink while `breakpoint` applies.
+    pub fn shrink_tabs_in(&self, breakpoint: &adw::Breakpoint) {
+        self.levels.shrink_tabs_in(breakpoint);
+    }
+
     /// The paragraph and character styles and the link of text.
     pub fn text(&self) -> &Rc<crate::format_pane::TextFormat> {
         &self.text
@@ -1006,6 +1011,29 @@ fn link_popover(groups: &[&compact::Group]) -> gtk::Popover {
 /// Names a button that shows only an icon, for screen readers.
 pub fn labelled(widget: &impl IsA<gtk::Accessible>, label: &str) {
     widget.update_property(&[gtk::accessible::Property::Label(label)]);
+}
+
+/// A bar under the header bar, hidden until it slides down. Its content
+/// scrolls sideways in a window narrower than it, so that a bar, shown
+/// or not, never makes the window wider (B-173).
+pub fn bar_revealer(bar: &impl IsA<gtk::Widget>) -> gtk::Revealer {
+    gtk::Revealer::builder()
+        .child(&sideways(bar))
+        .transition_type(gtk::RevealerTransitionType::SlideDown)
+        .build()
+}
+
+/// `child` in a frame that is as wide as it when there is room, and that
+/// scrolls it sideways when there is not: a bar or a banner under the
+/// header bar then never makes the window wider than 360 px (B-173).
+pub fn sideways(child: &impl IsA<gtk::Widget>) -> gtk::ScrolledWindow {
+    gtk::ScrolledWindow::builder()
+        .child(child)
+        .hscrollbar_policy(gtk::PolicyType::External)
+        .vscrollbar_policy(gtk::PolicyType::Never)
+        .propagate_natural_width(true)
+        .propagate_natural_height(true)
+        .build()
 }
 
 /// The value of a boolean action's state.

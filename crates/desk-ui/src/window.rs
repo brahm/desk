@@ -79,6 +79,9 @@ const NAV_PAGES: [(&str, &str); 5] = [
 /// take half of one.
 const OVERLAY_SIDEBAR: f64 = 720.0;
 const OVERLAY_INSPECTOR: f64 = 520.0;
+/// The width below which the header bar has room for neither Find nor the
+/// Add button of the profile, down to 360 px (D-070).
+const HEADER_TINY: f64 = 400.0;
 
 /// What an action of the window does.
 /// An action of a window on a file that its target names.
@@ -469,8 +472,10 @@ impl DocumentWindow {
             header,
             title,
             document_buttons,
+            add,
             add_page,
             insert_button,
+            overview_button,
             objects: object_buttons,
             media_button,
             table_button,
@@ -619,13 +624,12 @@ impl DocumentWindow {
             .build();
         bubble_popover.set_parent(view.area());
         let change_bubble = crate::change_bubble::ChangeBubbleView::new(&view);
+        // The header of the sidebar has its content switcher alone: Add
+        // Page and Add Slide are in the header bar (D-066).
         let nav = if let Some(slides) = &slides {
             // The navigator, the outline and the master slides of Keynote
             // (KINT-07, KINT-08, KGNM-13).
-            let nav = NavSidebar::new(Some((
-                &tr("Add Slide"),
-                slides::add_slide_menu().upcast_ref(),
-            )));
+            let nav = NavSidebar::new(None);
             nav.add_page(
                 "pages",
                 &tr("Navigator"),
@@ -646,8 +650,6 @@ impl DocumentWindow {
             );
             nav
         } else {
-            // Add Page is in the header bar, as in the toolbar of Pages
-            // 15.4 (GNM-12).
             let nav = NavSidebar::new(None);
             nav.add_page(
                 "pages",
@@ -713,9 +715,16 @@ impl DocumentWindow {
         // The zoom and the count float over the document (GNM-13).
         let document_overlay = gtk::Overlay::builder().child(&stack).build();
         controls.attach(&document_overlay);
+        // In a window narrower than the Inspector, it scrolls sideways
+        // (HEADER_TINY), so that the window can still reach 360 px.
+        let side_scroller = gtk::ScrolledWindow::builder()
+            .child(&side)
+            .hscrollbar_policy(gtk::PolicyType::Never)
+            .vscrollbar_policy(gtk::PolicyType::Never)
+            .build();
         let split = adw::OverlaySplitView::builder()
             .content(&document_overlay)
-            .sidebar(&side)
+            .sidebar(&side_scroller)
             .min_sidebar_width(INSPECTOR_WIDTH)
             .max_sidebar_width(INSPECTOR_WIDTH)
             .sidebar_position(gtk::PackType::End)
@@ -739,10 +748,14 @@ impl DocumentWindow {
         }
         let drawing_bar = crate::drawing_bar::DrawingBar::new(editor_of());
         toolbar_view.add_top_bar(drawing_bar.widget());
-        toolbar_view.add_top_bar(&screen_banner);
-        toolbar_view.add_top_bar(&warnings_banner);
-        toolbar_view.add_top_bar(&lock_banner);
-        toolbar_view.add_top_bar(&templates_banner);
+        for banner in [
+            &screen_banner,
+            &warnings_banner,
+            &lock_banner,
+            &templates_banner,
+        ] {
+            toolbar_view.add_top_bar(&formatting::sideways(banner));
+        }
         let find = FindWindow::new(editor_of(), search.clone());
         toolbar_view.add_top_bar(find.widget());
         toolbar_view.set_content(Some(&split));
@@ -766,41 +779,69 @@ impl DocumentWindow {
 
         // The breakpoints belong to the tab, which is as wide as the window.
         // Of the breakpoints that match, the bin applies the one added
-        // last, so each one sets what the wider ones set too. Below 720,
-        // as when the window takes half of a screen
+        // last, so each one sets what the wider ones set too (B-165, AC-7
+        // to AC-9). Below 720, as when the window takes half of a screen
         // of 1280 × 720, the smallest Desk supports, the sidebars cover the
-        // pages instead of pushing them; below 520 the Inspector covers
-        // them too, so that the pages keep some room (GNM-01).
+        // pages instead of pushing them, and the header bar keeps the
+        // buttons that matter most: the objects go into Insert. Below 520
+        // the Inspector covers the pages too, so that they keep some room
+        // (GNM-01). Below 400, Find stays in the main menu and on Ctrl+F,
+        // and the Add button of the profile goes into Insert (D-070).
+        let insert_icon = gtk::Image::from_icon_name("desk-insert-symbolic");
         let mut breakpoints = Vec::new();
-        for (width, collapsed) in [
-            (OVERLAY_SIDEBAR, &[&nav_split][..]),
-            (OVERLAY_INSPECTOR, &[&nav_split, &split][..]),
-        ] {
+        for width in [OVERLAY_SIDEBAR, OVERLAY_INSPECTOR, HEADER_TINY] {
             let breakpoint = adw::Breakpoint::new(adw::BreakpointCondition::new_length(
                 adw::BreakpointConditionLengthType::MaxWidth,
                 width,
                 adw::LengthUnit::Sp,
             ));
+            let hide = |widget: &gtk::Widget| {
+                breakpoint.add_setter(widget, "visible", Some(&false.to_value()));
+            };
+            let mut collapsed = vec![&nav_split];
+            if width <= OVERLAY_INSPECTOR {
+                collapsed.push(&split);
+            }
             for split in collapsed {
-                breakpoint.add_setter(*split, "collapsed", Some(&true.to_value()));
+                breakpoint.add_setter(split, "collapsed", Some(&true.to_value()));
             }
-            if width == OVERLAY_SIDEBAR {
-                // The buttons of the objects go into the Insert menu
-                // (INT-11).
-                breakpoint.add_setter(&object_buttons, "visible", Some(&false.to_value()));
-                let menu = if presents {
-                    slides::insert_menu(true)
-                } else {
-                    header::insert_menu(true)
-                };
-                breakpoint.add_setter(&insert_button, "menu-model", Some(&menu.to_value()));
-                // The count goes over the zoom, at the end.
-                controls.stack_in(&breakpoint);
+            hide(object_buttons.upcast_ref());
+            hide(overview_button.upcast_ref());
+            // Insert keeps its icon alone, flat as the buttons beside it.
+            breakpoint.add_setter(&insert_button, "child", Some(&insert_icon.to_value()));
+            breakpoint.add_setter(
+                &insert_button,
+                "css-classes",
+                Some(&["image-button"].to_value()),
+            );
+            let tiny = width <= HEADER_TINY;
+            if tiny {
+                inspector.shrink_tabs_in(&breakpoint);
+                breakpoint.add_setter(
+                    &side_scroller,
+                    "hscrollbar-policy",
+                    Some(&gtk::PolicyType::Automatic.to_value()),
+                );
+                hide(find_toggle.upcast_ref());
+                if let Some(add) = &add {
+                    hide(add);
+                }
             }
+            let menu = if presents {
+                slides::insert_menu(true, tiny)
+            } else {
+                header::insert_menu(true, tiny)
+            };
+            breakpoint.add_setter(&insert_button, "menu-model", Some(&menu.to_value()));
+            // The count goes over the zoom, at the end.
+            controls.stack_in(&breakpoint);
             breakpoints.push(breakpoint);
         }
         for breakpoint in breakpoints {
             root.add_breakpoint(breakpoint);
+        }
+        for split in [&nav_split, &split] {
+            hide_when_collapsed(split);
         }
 
         let this = Rc::new(Self {
@@ -3999,6 +4040,21 @@ impl DocumentWindow {
                 }
             }
         });
+        // Under 400 px Find leaves the header bar for the main menu
+        // (D-070): its item there is on exactly while the button is hidden.
+        let in_menu = gio::SimpleAction::new("find-in-menu", None);
+        find_toggle
+            .bind_property("visible", &in_menu, "enabled")
+            .invert_boolean()
+            .sync_create()
+            .build();
+        let weak = Rc::downgrade(self);
+        in_menu.connect_activate(move |_, _| {
+            if let Some(this) = weak.upgrade() {
+                this.actions.activate_action("find", None);
+            }
+        });
+        self.actions.add_action(&in_menu);
 
         // The table styles of the document, drawn again each time the
         // popover of the Table button opens; a click inserts a table of
@@ -4079,12 +4135,12 @@ impl DocumentWindow {
             let (view, insert) = if this.slides.is_some() {
                 (
                     slides::view_menu(&this.controls.navigation),
-                    slides::insert_menu(true),
+                    slides::insert_menu(true, false),
                 )
             } else {
                 (
                     header::view_menu(&this.controls.navigation),
-                    header::insert_menu(true),
+                    header::insert_menu(true, false),
                 )
             };
             let mut menus: Vec<(String, gio::MenuModel)> = [
@@ -6404,6 +6460,23 @@ fn warn_small_screen(window: &adw::ApplicationWindow, banner: &adw::Banner) {
             if header::is_small_screen(area.width(), area.height()) {
                 banner.set_revealed(true);
             }
+        }
+    });
+}
+
+/// Hides the sidebar of `split` while it would cover the pages, until its
+/// button shows it, and shows it again once there is room if it showed
+/// before or was opened meanwhile (B-173). A setter of each breakpoint
+/// would not do: the bin applies the next breakpoint before it takes the
+/// last one back.
+fn hide_when_collapsed(split: &adw::OverlaySplitView) {
+    let shown = Rc::new(Cell::new(false));
+    split.connect_collapsed_notify(move |split| {
+        if split.is_collapsed() {
+            shown.set(split.shows_sidebar());
+            split.set_show_sidebar(false);
+        } else {
+            split.set_show_sidebar(shown.get() || split.shows_sidebar());
         }
     });
 }
