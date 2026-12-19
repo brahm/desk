@@ -255,11 +255,18 @@ pub fn zoom_menu(slides: bool) -> gio::Menu {
         levels.append_item(&item);
     }
     menu.append_section(None, &levels);
+    // A slide is seen whole: it fits the view, where a page fits its
+    // width or its height (B-165, AC-11).
+    let fits = if slides {
+        vec![(tr("_Fit Slide"), "fit-page")]
+    } else {
+        vec![
+            (tr("Fit _Width"), "fit-width"),
+            (tr("Fit _Page"), "fit-page"),
+        ]
+    };
     let fit = gio::Menu::new();
-    for (label, target) in [
-        (tr("Fit _Width"), "fit-width"),
-        (tr("Fit _Page"), "fit-page"),
-    ] {
+    for (label, target) in fits {
         let item = gio::MenuItem::new(Some(&label), None);
         item.set_action_and_target_value(Some("win.zoom"), Some(&target.to_variant()));
         fit.append_item(&item);
@@ -278,13 +285,16 @@ pub fn zoom_menu(slides: bool) -> gio::Menu {
         to.append(Some(&tr("_Auto-Center")), Some("win.auto-center"));
     }
     menu.append_section(None, &to);
-    let layout = gio::Menu::new();
-    for (label, target) in [(tr("_One Page"), "one"), (tr("_Two Pages"), "two")] {
-        let item = gio::MenuItem::new(Some(&label), None);
-        item.set_action_and_target_value(Some("win.page-layout"), Some(&target.to_variant()));
-        layout.append_item(&item);
+    // Pages side by side; slides show one at a time.
+    if !slides {
+        let layout = gio::Menu::new();
+        for (label, target) in [(tr("_One Page"), "one"), (tr("_Two Pages"), "two")] {
+            let item = gio::MenuItem::new(Some(&label), None);
+            item.set_action_and_target_value(Some("win.page-layout"), Some(&target.to_variant()));
+            layout.append_item(&item);
+        }
+        menu.append_section(None, &layout);
     }
-    menu.append_section(None, &layout);
     menu
 }
 
@@ -302,10 +312,47 @@ fn pill(halign: gtk::Align) -> gtk::Box {
         .build()
 }
 
+/// A button of a pill that opens `menu`, with `child` on it. The menu
+/// opens beside the pill and not inside it, so that it has the look of a
+/// menu: Adwaita draws a popover inside an osd dark (B-176).
+fn pill_menu_button(child: &impl IsA<gtk::Widget>, menu: &gio::Menu, label: &str) -> gtk::Button {
+    let button = gtk::Button::builder()
+        .child(child)
+        .tooltip_text(label)
+        .css_classes(["flat"])
+        .build();
+    button.update_property(&[gtk::accessible::Property::HasPopup(true)]);
+    let popover = gtk::PopoverMenu::builder()
+        .menu_model(menu)
+        .position(gtk::PositionType::Top)
+        .build();
+    button.connect_clicked(move |button| {
+        // The pill floats in an overlay, which holds the menu too.
+        let Some(holder) = button.ancestor(gtk::Overlay::static_type()) else {
+            return;
+        };
+        if popover.parent().as_ref() != Some(&holder) {
+            popover.unparent();
+            popover.set_parent(&holder);
+        }
+        let Some(bounds) = button.compute_bounds(&holder) else {
+            return;
+        };
+        popover.set_pointing_to(Some(&gtk::gdk::Rectangle::new(
+            bounds.x() as i32,
+            bounds.y() as i32,
+            bounds.width() as i32,
+            bounds.height() as i32,
+        )));
+        popover.popup();
+    });
+    button
+}
+
 /// The zoom in a pill over the end corner of a document, between Zoom
 /// Out and Zoom In, with `menu` on the percentage (INT-07, NINT-04): the
 /// pill, the button of the percentage, and the three parts.
-pub fn zoom_pill(menu: &gio::Menu) -> (gtk::Box, gtk::MenuButton, [gtk::Widget; 3]) {
+pub fn zoom_pill(menu: &gio::Menu) -> (gtk::Box, gtk::Button, [gtk::Widget; 3]) {
     let zoom_out = gtk::Button::builder()
         .icon_name("zoom-out-symbolic")
         .action_name("win.zoom")
@@ -325,13 +372,7 @@ pub fn zoom_pill(menu: &gio::Menu) -> (gtk::Box, gtk::MenuButton, [gtk::Widget; 
         .label(geometry::zoom_label(geometry::DEFAULT_ZOOM))
         .css_classes(["numeric"])
         .build();
-    let zoom = gtk::MenuButton::builder()
-        .child(&zoom_label)
-        .menu_model(menu)
-        .direction(gtk::ArrowType::Up)
-        .tooltip_text(tr("Zoom"))
-        .css_classes(["flat"])
-        .build();
+    let zoom = pill_menu_button(&zoom_label, menu, &tr("Zoom"));
     let pill = pill(gtk::Align::End);
     pill.append(&zoom_out);
     pill.append(&zoom);
@@ -341,7 +382,7 @@ pub fn zoom_pill(menu: &gio::Menu) -> (gtk::Box, gtk::MenuButton, [gtk::Widget; 
 }
 
 /// Shows a zoom on the button of its percentage.
-pub fn show_zoom(button: &gtk::MenuButton, zoom: f64) {
+pub fn show_zoom(button: &gtk::Button, zoom: f64) {
     if let Some(label) = button.child().and_downcast::<gtk::Label>() {
         let text = geometry::zoom_label(zoom);
         label.set_label(&text);
@@ -352,11 +393,11 @@ pub fn show_zoom(button: &gtk::MenuButton, zoom: f64) {
 /// The controls over the document.
 pub struct Controls {
     /// The zoom, between Zoom Out and Zoom In, over the end corner.
-    pub zoom: gtk::MenuButton,
+    pub zoom: gtk::Button,
     zoom_pill: gtk::Box,
     zoom_parts: [gtk::Widget; 3],
     /// The count, over the foot of the document.
-    pub count: gtk::MenuButton,
+    pub count: gtk::Button,
     count_pill: gtk::Box,
     /// Go to Page, the item `go-to-page` of the View menu.
     pub go_to: gtk::Box,
@@ -385,13 +426,7 @@ impl Controls {
             .ellipsize(gtk::pango::EllipsizeMode::End)
             .css_classes(["numeric"])
             .build();
-        let count = gtk::MenuButton::builder()
-            .child(&count_label)
-            .menu_model(&count_menu())
-            .direction(gtk::ArrowType::Up)
-            .tooltip_text(tr("Word Count"))
-            .css_classes(["flat"])
-            .build();
+        let count = pill_menu_button(&count_label, &count_menu(), &tr("Word Count"));
         let count_pill = pill(gtk::Align::Center);
         count_pill.append(&count);
         count_pill.set_visible(false);
@@ -603,5 +638,49 @@ mod tests {
         assert_eq!(ends.n_items(), 2);
         let slides = navigation_menu(true, &steps);
         assert_eq!(slides.n_items(), 3);
+    }
+
+    #[test]
+    fn b176_the_zoom_menu_opens_outside_the_dark_pill() {
+        // Adwaita draws a popover inside an osd dark, so the menu of the
+        // percentage must hang from the overlay that holds the pill.
+        fn check() -> Vec<bool> {
+            let (pill, zoom, _) = zoom_pill(&gio::Menu::new());
+            let overlay = gtk::Overlay::new();
+            overlay.add_overlay(&pill);
+            // The menu pops up from a window that is shown.
+            let window = gtk::Window::builder().child(&overlay).build();
+            window.present();
+            // Before B-176 the percentage was a gtk::MenuButton, whose
+            // popover sits inside it from the start.
+            if let Some(button) = zoom.dynamic_cast_ref::<gtk::Button>() {
+                button.emit_clicked();
+            }
+            let mut dark = Vec::new();
+            let mut todo = vec![overlay.upcast::<gtk::Widget>()];
+            while let Some(widget) = todo.pop() {
+                if widget.is::<gtk::PopoverMenu>() {
+                    let mut up = widget.parent();
+                    let mut in_osd = false;
+                    while let Some(parent) = up {
+                        in_osd |= parent.has_css_class("osd");
+                        up = parent.parent();
+                    }
+                    dark.push(in_osd);
+                }
+                let mut child = widget.first_child();
+                while let Some(c) = child {
+                    child = c.next_sibling();
+                    todo.push(c);
+                }
+            }
+            window.destroy();
+            dark
+        }
+        let Some(dark) = crate::with_gtk(check) else {
+            assert!(std::env::var_os("CI").is_none(), "no display in CI");
+            return;
+        };
+        assert_eq!(dark, [false], "one menu, outside the osd pill");
     }
 }

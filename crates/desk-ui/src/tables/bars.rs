@@ -329,7 +329,7 @@ fn calculation_names() -> [String; 5] {
 pub(super) struct BottomBar {
     pub bar: gtk::ActionBar,
     /// The zoom, in its pill over the sheet.
-    pub zoom: gtk::MenuButton,
+    pub zoom: gtk::Button,
     pub zoom_pill: gtk::Box,
     /// The sheets, one toggle each, named by their index.
     pub sheets: adw::ToggleGroup,

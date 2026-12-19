@@ -167,13 +167,13 @@ fn menus() -> Vec<(String, gio::MenuModel)> {
                 );
             }
         }
-        for objects in [false, true] {
+        for (objects, adds) in [(false, false), (true, false), (true, true)] {
             add(
                 &format!("{app} Insert"),
                 if slides {
-                    slides::insert_menu(objects)
+                    slides::insert_menu(objects, adds)
                 } else {
-                    header::insert_menu(objects)
+                    header::insert_menu(objects, adds)
                 },
             );
         }
@@ -223,7 +223,7 @@ fn menus() -> Vec<(String, gio::MenuModel)> {
     add("Shapes", header::shape_menu());
     add("Change Markup", header::markup_menu());
     add("Chart", tables::chart_menu());
-    add("Add Page", header::add_page_menu());
+    add("Add Page", header::add_page_menu(false));
     add("Format", format_menu());
     add("Edit", edit_menu());
     add("count", crate::document_controls::count_menu());
