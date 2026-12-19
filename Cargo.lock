@@ -408,10 +408,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "desk-anim"
-version = "0.1.0"
-
-[[package]]
 name = "desk-chart"
 version = "0.1.0"
 dependencies = [

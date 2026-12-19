@@ -132,7 +132,7 @@ those rows, and it builds what the apps share once.
 | 97 | C1 to C6. They hold 76 of the 85 days that W7 had for Desk Writer, and 21 more make each component serve the three apps |
 | 9 | W7, what only Desk Writer has |
 | 17 | T1, T2, T3 and T5, what only Desk Tables has. They were 20 |
-| 32 | S1 to S5, what only Desk Slides has. They were 20: the survey of Keynote counted 181 rows of animation and 104 of the slideshow, and `desk-anim` is a stub |
+| 32 | S1 to S5, what only Desk Slides has. They were 20: the survey of Keynote counted 181 rows of animation and 104 of the slideshow, and the engine of `desk-anim` is not started |
 | 8 | SA and X1. SA took 1 of its 3 days, on 18 December |
 
 Built app by app, at the rate W7 priced the rows of Pages, the 2,493

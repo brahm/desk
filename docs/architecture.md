@@ -86,7 +86,6 @@ flowchart TB
         chart[desk-chart]
         math[desk-math]
         table[desk-table]
-        anim[desk-anim]
         lang[desk-lang<br>spelling, hyphenation]
         contacts[desk-contacts<br>sources of mail merge]
     end
@@ -100,7 +99,6 @@ flowchart TB
     end
     writer & tables & slides --> ui & filters
     contacts --> model & odf
-    slides --> anim
     ui --> render & layout & text & model & lang & contacts
     convert --> filters & render & layout
     testkit --> filters & render & layout
@@ -110,8 +108,7 @@ flowchart TB
     model --> chart & table & three
     render --> three
     chart --> table --> formula
-    anim --> model
-    filters --> model & odf & ooxml & iwork & anim & chart & table & formula & three
+    filters --> model & odf & ooxml & iwork & chart & table & formula & three
 ```
 
 | Layer | Rule |
@@ -137,7 +134,7 @@ What the target adds, each in the phase named in [roadmap.md](roadmap.md):
 | Automatic saving and versions | `desk-model` snapshots, a store in `desk-filters`, the interface in `desk-ui`; replaces `recovery.rs` |
 | Document tabs, the M+ window | `desk-ui`; replaces `format_bar.rs`, `bottom_bar.rs` and the sheet list of the sidebar |
 | Live links between documents | `desk-model` (a link node with a source and a range), refreshed by `desk-filters` |
-| Transition and build engine | `desk-anim`, today a stub |
+| Transition and build engine | `desk-anim`, a crate that phase S3 creates (D-075) |
 
 ## 4. Document model
 

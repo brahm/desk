@@ -223,14 +223,6 @@ impl ChartData {
         }
     }
 
-    /// Deletes a row.
-    pub fn delete_row(&mut self, at: usize) {
-        if at < self.rows.len() {
-            self.rows.remove(at);
-            self.values.remove(at);
-        }
-    }
-
     /// Deletes a column.
     pub fn delete_col(&mut self, at: usize) {
         if at < self.cols.len() {
@@ -238,31 +230,6 @@ impl ChartData {
             for row in &mut self.values {
                 if at < row.len() {
                     row.remove(at);
-                }
-            }
-        }
-    }
-
-    /// Moves a row to another place, as dragging it in the Data Editor
-    /// does (GRF-03).
-    pub fn move_row(&mut self, from: usize, to: usize) {
-        if from < self.rows.len() && to < self.rows.len() {
-            let name = self.rows.remove(from);
-            let row = self.values.remove(from);
-            self.rows.insert(to, name);
-            self.values.insert(to, row);
-        }
-    }
-
-    /// Moves a column to another place.
-    pub fn move_col(&mut self, from: usize, to: usize) {
-        if from < self.cols.len() && to < self.cols.len() {
-            let name = self.cols.remove(from);
-            self.cols.insert(to, name);
-            for row in &mut self.values {
-                if from < row.len() && to < row.len() {
-                    let v = row.remove(from);
-                    row.insert(to, v);
                 }
             }
         }

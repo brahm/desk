@@ -73,21 +73,6 @@ impl ErrorKind {
             Self::Syntax => "#ERROR!",
         }
     }
-
-    /// The error from its code, as [`ErrorKind::code`] writes it.
-    pub fn from_code(code: &str) -> Option<Self> {
-        Some(match code.to_ascii_uppercase().as_str() {
-            "#DIV/0!" => Self::DivisionByZero,
-            "#VALUE!" => Self::Value,
-            "#REF!" => Self::Reference,
-            "#NAME?" => Self::Name,
-            "#NUM!" => Self::Number,
-            "#N/A" => Self::NotAvailable,
-            "#CIRC!" => Self::Circular,
-            "#ERROR!" => Self::Syntax,
-            _ => return None,
-        })
-    }
 }
 
 impl fmt::Display for ErrorKind {

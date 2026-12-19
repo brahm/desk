@@ -9408,6 +9408,28 @@ for it. *Consequences:* no screen changes yet. Desk Tables still opens
 its own window, from inside `run`, until part 5. B-165 and B-195 stay
 open: the window still has 20 checks of the slides to move to the
 profile in parts 2 to 4.
+
+**The cleanup the audit asked for (18 December).** *What was done:* the
+second pull request of C1 closes B-199, the row of the audit of phase SA
+for the code nothing uses and for two errors that were dropped. Ten
+functions without a caller are deleted, in `desk-ui`, `desk-chart`,
+`desk-formula`, `desk-table` and `desk-text`. A page that cannot be
+painted now ends the print job, and the window shows why. Before, the
+job printed a blank page in its place and said nothing. Save shows an
+alert when the version of the document cannot be kept. *Decision
+(D-075, assumed):* the crate `desk-anim` is deleted until phase S3
+builds the engine of transitions and builds. *Why:* it held one comment
+and no code, the audit listed it among what nothing uses, and an empty
+crate in the workspace reads as work that was started. The architecture
+keeps the name as the place of the engine. *Decision:* a version that
+cannot be kept is told with an alert at Save, and only logged when the
+hourly version is kept. *Why:* the user who presses Save asked for the
+version, and nobody asked for the hourly one, which is tried again at
+the next save. *Consequences:* the interface has one new sentence,
+"Cannot Keep the Version", translated in the 39 languages. Nothing of
+the screens changes. No test runs a print job yet: the rule that picks
+the message has a unit test, and B-219 asks for the test of the job in
+part 12 of C1, with export and print.
 ### The survey of Keynote 16.0 against Desk Slides (17 December)
 
 The maker asked for the same check for Desk Slides before phase S1

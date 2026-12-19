@@ -341,12 +341,6 @@ impl ParagraphText {
         self.joined
     }
 
-    /// Prepares a paragraph of a document that is an item of a list, as
-    /// [`Styles::list_items`] numbers them, or not in a list with `None`.
-    pub fn new_in_list(styles: &Styles, paragraph: &Paragraph, item: Option<&ListItem>) -> Self {
-        Self::new_in_document(styles, &TextSettings::default(), paragraph, item)
-    }
-
     /// Prepares a paragraph of a document, with the settings of its text,
     /// as an item of a list or not in a list with `None`.
     pub fn new_in_document(
