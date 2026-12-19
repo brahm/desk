@@ -5087,8 +5087,8 @@ impl DocumentWindow {
     }
 
     /// Gives the right sidebar the width of the level and the tabs of the
-    /// Inspector, or the narrowest while it covers the pages or shows
-    /// another page.
+    /// Inspector, or the narrowest below 720 px and while it shows another
+    /// page, such as Spelling.
     fn fit_side(&self) {
         let inspector = self.side.visible_child_name().as_deref() == Some("inspector");
         let width = if inspector && !self.nav_split.is_collapsed() {

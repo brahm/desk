@@ -226,7 +226,6 @@ def drive(name, binary, args, expected_levels, title, widths, counts, record):
             press(levels(app)[0])
             resize(window, 700)
             check(f"the Inspector of {name} is 332 px wide below 720 px (AC-17)", pane_box(app)[2] == 332)
-        return process, app
     finally:
         process.terminate()
         process.wait(timeout=10)
