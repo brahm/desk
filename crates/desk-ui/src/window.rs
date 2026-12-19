@@ -5088,7 +5088,9 @@ impl DocumentWindow {
 
     /// Gives the right sidebar the width of the level and the tabs of the
     /// Inspector, or the narrowest below 720 px and while it shows another
-    /// page, such as Spelling.
+    /// page, such as Spelling. Libadwaita never gives the sidebar less
+    /// than its minimum, so a language whose titles do not fit widens the
+    /// pane past this width instead of cutting them (D-080, B-232).
     fn fit_side(&self) {
         let inspector = self.side.visible_child_name().as_deref() == Some("inspector");
         let width = if inspector && !self.nav_split.is_collapsed() {
