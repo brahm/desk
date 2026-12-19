@@ -43,19 +43,28 @@ impl ModelGroup {
         ));
         let yaw = compact::SpinRow::with_range(-180.0, 180.0, 5.0);
         yaw.set_title(&tr("Turn"));
-        yaw.set_subtitle(&tr("Degrees about the vertical axis"));
+        yaw.set_unit(
+            compact::Unit::Degrees,
+            &tr("Degrees about the vertical axis"),
+        );
         yaw.set_digits(1);
         group.add(&yaw);
         let most = f64::from(MAX_PITCH) / 100.0;
         let pitch = compact::SpinRow::with_range(-most, most, 5.0);
         pitch.set_title(&tr("Tip"));
-        pitch.set_subtitle(&tr("Degrees about the horizontal axis"));
+        pitch.set_unit(
+            compact::Unit::Degrees,
+            &tr("Degrees about the horizontal axis"),
+        );
         pitch.set_digits(1);
         group.add(&pitch);
         // Z-Axis of the 3D Object tab of Pages 15.4.
         let roll = compact::SpinRow::with_range(-180.0, 180.0, 5.0);
         roll.set_title(&tr("Roll"));
-        roll.set_subtitle(&tr("Degrees about the axis toward you"));
+        roll.set_unit(
+            compact::Unit::Degrees,
+            &tr("Degrees about the axis toward you"),
+        );
         roll.set_digits(1);
         group.add(&roll);
         let reset = gtk::Button::builder()

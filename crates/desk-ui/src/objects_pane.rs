@@ -208,7 +208,7 @@ impl ObjectGroups {
             .title(tr("Constrain Proportions"))
             .build();
         let rotation = spin(&tr("Rotate"), 0.0, 359.0);
-        rotation.set_subtitle(&tr("Degrees, counterclockwise"));
+        rotation.set_unit(compact::Unit::Degrees, &tr("Degrees, counterclockwise"));
         rotation.set_wrap(true);
         let flips = gtk::Box::builder()
             .spacing(6)

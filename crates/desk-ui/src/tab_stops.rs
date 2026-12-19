@@ -78,7 +78,7 @@ pub fn set_units(row: &compact::SpinRow, units: Units, min_points: f64, max_poin
     adjustment.set_step_increment(units.step());
     adjustment.set_page_increment(units.step() * 10.0);
     row.set_digits(units.digits());
-    row.set_subtitle(&units.name());
+    row.set_unit(compact::Unit::Length(units), &units.name());
 }
 
 /// The rows of one stop.

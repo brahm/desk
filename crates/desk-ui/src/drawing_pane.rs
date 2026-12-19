@@ -58,7 +58,7 @@ impl DrawingGroup {
             0.1,
         );
         duration.set_title(&tr("Duration"));
-        duration.set_subtitle(&tr("Seconds"));
+        duration.set_unit(compact::Unit::Seconds, &tr("Seconds"));
         duration.set_digits(1);
         group.add(&duration);
         let repeat = compact::SwitchRow::builder()

@@ -96,10 +96,16 @@ fn changed(shape: &Shape, setting: Setting, value: f64) -> Shape {
 
 impl ShapeGroup {
     pub fn new(editor: EditorOf) -> Rc<Self> {
-        let row = |title: String, subtitle: String, min: f64, max: f64, digits: u32| {
+        let row = |title: String,
+                   unit: Option<(compact::Unit, String)>,
+                   min: f64,
+                   max: f64,
+                   digits: u32| {
             let row = compact::SpinRow::with_range(min, max, 1.0);
             row.set_title(&title);
-            row.set_subtitle(&subtitle);
+            if let Some((unit, hint)) = unit {
+                row.set_unit(unit, &hint);
+            }
             row.set_digits(digits);
             row
         };
@@ -107,39 +113,51 @@ impl ShapeGroup {
         let rows = vec![
             (
                 Setting::Radius,
-                row(tr("Corner Radius"), tr("Points"), 0.0, 1000.0, 1),
+                row(
+                    tr("Corner Radius"),
+                    Some((compact::Unit::Points, tr("Points"))),
+                    0.0,
+                    1000.0,
+                    1,
+                ),
             ),
-            (
-                Setting::Points,
-                row(tr("Star Points"), String::new(), 3.0, sides, 0),
-            ),
+            (Setting::Points, row(tr("Star Points"), None, 3.0, sides, 0)),
             (
                 Setting::Inner,
                 row(
                     tr("Inner Radius"),
-                    tr("Percent of the outer radius"),
+                    Some((compact::Unit::Percent, tr("Percent of the outer radius"))),
+                    0.0,
+                    100.0,
+                    0,
+                ),
+            ),
+            (Setting::Sides, row(tr("Sides"), None, 3.0, sides, 0)),
+            (
+                Setting::Head,
+                row(
+                    tr("Arrow Head"),
+                    Some((compact::Unit::Percent, tr("Percent of the width"))),
                     0.0,
                     100.0,
                     0,
                 ),
             ),
             (
-                Setting::Sides,
-                row(tr("Sides"), String::new(), 3.0, sides, 0),
-            ),
-            (
-                Setting::Head,
-                row(tr("Arrow Head"), tr("Percent of the width"), 0.0, 100.0, 0),
-            ),
-            (
                 Setting::Tail,
-                row(tr("Arrow Tail"), tr("Percent of the height"), 0.0, 100.0, 0),
+                row(
+                    tr("Arrow Tail"),
+                    Some((compact::Unit::Percent, tr("Percent of the height"))),
+                    0.0,
+                    100.0,
+                    0,
+                ),
             ),
             (
                 Setting::TailPosition,
                 row(
                     tr("Tail Position"),
-                    tr("Percent of the width"),
+                    Some((compact::Unit::Percent, tr("Percent of the width"))),
                     0.0,
                     100.0,
                     0,
@@ -147,7 +165,13 @@ impl ShapeGroup {
             ),
             (
                 Setting::TailLength,
-                row(tr("Tail Length"), tr("Percent of the height"), 0.0, 90.0, 0),
+                row(
+                    tr("Tail Length"),
+                    Some((compact::Unit::Percent, tr("Percent of the height"))),
+                    0.0,
+                    90.0,
+                    0,
+                ),
             ),
         ];
         let group = compact::Group::builder().title(tr("Shape")).build();

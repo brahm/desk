@@ -62,22 +62,25 @@ impl DropCapGroup {
             .subtitle(tr("The text beside the letters follows their outline"))
             .build();
         let outdent = spin(&tr("Outdent"), 0.0, 200.0);
-        outdent.set_subtitle(&tr("Percent of the width of the letters, in the margin"));
+        outdent.set_unit(
+            compact::Unit::Percent,
+            &tr("Percent of the width of the letters, in the margin"),
+        );
         let spacing = spin(&tr("Spacing"), 0.0, 1000.0);
-        spacing.set_subtitle(&tr("Points"));
+        spacing.set_unit(compact::Unit::Points, &tr("Points"));
         let start = DropCapShape::default();
         let shape = ColorRow::new(&tr("Background Shape"), start.fill);
         let border = ColorRow::new(&tr("Border"), start.border_color);
         let border_width = spin(&tr("Border Width"), 0.0, 20.0);
-        border_width.set_subtitle(&tr("Points"));
+        border_width.set_unit(compact::Unit::Points, &tr("Points"));
         let border_style = compact::ComboRow::builder()
             .title(tr("Border Style"))
             .model(&string_list(BorderStyle::ALL.map(style_name)))
             .build();
         let scale = spin(&tr("Letter Size"), 10.0, 100.0);
-        scale.set_subtitle(&tr("Percent of the shape"));
+        scale.set_unit(compact::Unit::Percent, &tr("Percent of the shape"));
         let radius = spin(&tr("Corner Radius"), 0.0, 100.0);
-        radius.set_subtitle(&tr("Percent"));
+        radius.set_unit(compact::Unit::Percent, &tr("Percent"));
         // The styles of drop caps, in the header (PXV-06).
         let styles = crate::drop_cap_styles::StylesButton::new(editor.clone());
         let group = compact::Group::builder()
