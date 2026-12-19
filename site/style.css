@@ -92,7 +92,7 @@ pre { margin: 0; background: var(--fill); border-radius: 12px; padding: 14px 16p
 .dots { list-style: disc; padding-left: 22px; display: grid; gap: 10px; color: rgba(255, 255, 255, .92); }
 .dots h3 { color: #fff; font-size: inherit; font-weight: 800; }
 .dots p { margin: 0; }
-.slate a { color: #c9d0ff; }
+.slate a:not(.apply) { color: #c9d0ff; }
 .cta { text-align: center; margin-top: 48px; }
 .apply { display: inline-flex; align-items: center; justify-content: center; min-height: 80px; padding: 0 56px; border-radius: 999px; font-weight: 800; font-size: 24px;
   color: #fff; text-decoration: none; background: linear-gradient(180deg, #5a73ee, #3646b4); box-shadow: 0 6px 16px rgba(10, 10, 40, .35); }

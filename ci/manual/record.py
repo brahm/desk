@@ -37,7 +37,7 @@ from gi.repository import Atspi, GLib  # noqa: E402
 
 WRITER = ROOT / "target" / "release" / "desk-writer"
 WIDTH, HEIGHT = 1280, 720
-# Where the clips go, per language, as the site lays out its translations.
+# Where the clips go, per language: the wiki source, docs/wiki/clips.
 OUT = {"en": ROOT / "docs" / "wiki" / "clips" / "en" / "writer", "pt": ROOT / "docs" / "wiki" / "clips" / "pt-BR" / "writer"}
 
 # The names of the controls, in the language of each clip.

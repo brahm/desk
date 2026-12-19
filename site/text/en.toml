@@ -100,7 +100,7 @@ next = "Next screenshot"
 shots_note = "The screenshots marked as an approved proposal show the window Desk will have, drawn with the real widgets of GTK 4 and Libadwaita. The others show the app as it runs today."
 items = "What exists and what is coming"
 status = "State of the project"
-status_count = "{done} of {total} features of {app} done"
+status_count = "of {total} features of {app} done"
 status_now = "Now"
 status_next = "Next"
 status_date = "Forecast for the parity of the suite"
@@ -118,7 +118,7 @@ row_install = ["Install the app", "The beta, as a Flatpak in the repository of D
 row_follow = ["Follow the progress", "Each feature, stage and forecast, updated with each change."]
 row_code = ["Contribute code", "The code is on GitHub, in Rust, with tests before each change."]
 row_issue = ["Give feedback", "Report a problem or ask for a feature you use every day."]
-row_translate = ["Help translate", "In English and Brazilian Portuguese today. Add your language."]
+row_translate = ["Help translate", "Desk Writer speaks {languages} languages. Review yours, or add a new one."]
 row_files = ["Send iWork documents", "Files from Pages, Numbers and Keynote help test compatibility."]
 row_manual = ["Manual", "The manual, on the wiki of the project."]
 row_version = ["Version", "Beta, with nightly builds."]
@@ -202,6 +202,16 @@ shots = [
 ]
 
 [phases]
+R = "Replanning"
+B1 = "Common base"
+W1 = "Writer: text and styles"
+W2 = "Writer: review"
+W3 = "Writer: structure and templates"
+W4 = "Writer: objects and charts"
+W5 = "Writer: files"
+W6 = "Writer: finish"
+RV = "Code review"
+K1 = "Project kit"
 SA = "Security audit"
 C1 = "Window, documents and commands"
 C2 = "Canvas and objects"
@@ -242,7 +252,7 @@ days_shared = "Shared parts"
 days_writer = "Writer only"
 days_tables = "Tables only"
 days_slides = "Slides only"
-days_other = "Audit and version 1.0"
+days_other = "Across the apps, and version 1.0"
 target_title = "The target"
 target = "Desk measures itself by the features of Pages, Numbers and Keynote 16. It keeps what iWork '09 did and the newer versions lost, and leaves out what needs AI, an online service or a payment. The [decisions](decisions/) say what is in and what is out."
 

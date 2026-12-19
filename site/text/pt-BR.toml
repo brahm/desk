@@ -100,7 +100,7 @@ next = "Próxima captura"
 shots_note = "As capturas marcadas como proposta aprovada mostram a janela que o Desk vai ter, desenhada com os widgets reais do GTK 4 e da Libadwaita. As outras mostram o aplicativo como ele roda hoje. As propostas ainda estão só em inglês."
 items = "O que já existe e o que vem"
 status = "Estado do projeto"
-status_count = "{done} de {total} recursos do {app} prontos"
+status_count = "de {total} recursos do {app} prontos"
 status_now = "Agora"
 status_next = "A seguir"
 status_date = "Previsão de paridade da suíte"
@@ -118,7 +118,7 @@ row_install = ["Instalar o aplicativo", "A versão beta, como Flatpak no reposit
 row_follow = ["Acompanhar o andamento", "Cada recurso, etapa e previsão, atualizados a cada mudança."]
 row_code = ["Contribuir com código", "O código está no GitHub, em Rust, com testes antes de cada mudança."]
 row_issue = ["Dar retorno", "Conte um problema ou peça um recurso que você usa todo dia."]
-row_translate = ["Ajudar a traduzir", "Hoje em inglês e português do Brasil. Acrescente o seu idioma."]
+row_translate = ["Ajudar a traduzir", "O Desk Writer fala {languages} idiomas. Revise o seu, ou acrescente outro."]
 row_files = ["Enviar documentos do iWork", "Arquivos do Pages, do Numbers e do Keynote ajudam a testar a compatibilidade."]
 row_manual = ["Manual", "O manual, na wiki do projeto."]
 row_version = ["Versão", "Beta, com versões noturnas."]
@@ -202,6 +202,16 @@ shots = [
 ]
 
 [phases]
+R = "Replanejamento"
+B1 = "Base comum"
+W1 = "Writer: texto e estilos"
+W2 = "Writer: revisão"
+W3 = "Writer: estrutura e modelos"
+W4 = "Writer: objetos e gráficos"
+W5 = "Writer: arquivos"
+W6 = "Writer: acabamento"
+RV = "Revisão do código"
+K1 = "Kit do projeto"
 SA = "Auditoria de segurança"
 C1 = "Janela, documentos e comandos"
 C2 = "Tela e objetos"
@@ -242,7 +252,7 @@ days_shared = "Peças compartilhadas"
 days_writer = "Só do Writer"
 days_tables = "Só do Tables"
 days_slides = "Só do Slides"
-days_other = "Auditoria e versão 1.0"
+days_other = "Entre os aplicativos, e a versão 1.0"
 target_title = "O alvo"
 target = "O Desk se mede pelos recursos do Pages, do Numbers e do Keynote 16. Ele mantém o que o iWork '09 fazia e as versões novas perderam, e deixa de fora o que precisa de IA, de serviço online ou de pagamento. As [decisões](decisions/) dizem o que entra e o que fica de fora."
 

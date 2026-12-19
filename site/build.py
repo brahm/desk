@@ -37,7 +37,7 @@ REPO = 'https://github.com/brahm/desk'
 # The parts of the suite page, in the order of docs/shared-components.md,
 # each with the symbolic icon drawn for it below.
 PARTS = ['window', 'documents', 'commands', 'canvas', 'text', 'table', 'chart', 'files']
-SHARED = ['C1', 'C2', 'C3', 'C4', 'C5', 'C6']
+SHARED = ['C1', 'C2', 'C3', 'C4', 'C5', 'C6']      # the phases of the shared parts (docs/roadmap.md)
 
 
 def load_dashboard():
@@ -62,6 +62,9 @@ def facts(today):
         'order': [p['id'] for p in phases],
         'forecast': d.forecast(phases, today)['now'],
         'decisions': len(d.load_decisions()),
+        # English and the languages of po/LINGUAS, one code per line.
+        'languages': 1 + sum(1 for line in (ROOT / 'po' / 'LINGUAS').read_text(encoding='utf-8').splitlines()
+                             if line.strip() and not line.startswith('#')),
     }
 
 
@@ -224,8 +227,8 @@ def page(out, t, path, here, title, description, body, cls=''):
 # ------------------------------------------------------------------ the stages
 
 def stage_state(f, ids):
-    states = [f['phases'][i]['status'] for i in ids if i in f['phases']]
-    if states and all(s == 'done' for s in states):
+    states = [f['phases'][i]['status'] for i in ids]
+    if all(s == 'done' for s in states):
         return 'done'
     if any(s in ('in-progress', 'paused') for s in states):
         return 'now'
@@ -257,10 +260,9 @@ def stages(t, f, base, detail):
     return f'<ol class="road">{"".join(out)}</ol>'
 
 
-def now_and_next(t, f, app):
+def now_and_next(f, app):
     """The stages an app is in now and the one that comes next, by the order of the roadmap."""
-    mine = [f['phases'][i] for i in f['order'] if i in t['phases']
-            and f['phases'][i]['track'] in ('-', app)]
+    mine = [f['phases'][i] for i in f['order'] if f['phases'][i]['track'] in ('-', app)]
     now = [p for p in mine if p['status'] in ('in-progress', 'paused')]
     later = [p for p in mine if p['status'] == 'not-started']
     return now, (later[0] if later else None)
@@ -321,14 +323,14 @@ def status(t, f, a, base):
     s = t['app']
     done, total = f['app'][a]
     share = round(100 * done / total) if total else 0
-    now, nxt = now_and_next(t, f, a)
+    now, nxt = now_and_next(f, a)
     now_text = ', '.join(t['phases'][p['id']] for p in now) or '-'
     fc = f['forecast']
     entries = [('now', [s['status_now'], now_text])]
     if nxt:
         entries.append(('next', [s['status_next'], t['phases'][nxt['id']]]))
     entries.append(('date', [s['status_date'], s['status_date_text'].format(date=day(t, fc['likely']))]))
-    return (f'<div class="status"><p class="count"><span class="n">{done}</span> {esc(s["status_count"].format(done="", total=total, app=t[a]["name"]).lstrip())}</p>'
+    return (f'<div class="status"><p class="count"><span class="n">{done}</span> {esc(s["status_count"].format(total=total, app=t[a]["name"]))}</p>'
             f'<div class="meter" role="img" aria-label="{share}%"><i style="width:{share}%"></i></div>'
             f'{rows(t, base, [(k, None, w) for k, w in entries])}'
             f'<p class="more"><a href="{painel(t, base)}">{esc(s["status_link"])}</a></p></div>')
@@ -347,7 +349,7 @@ def app_page(out, t, f, a):
         act = f'<div class="acts"><p>{esc(s["not_yet"])}</p>{state}</div>'
         involve = [('follow', painel(t, base), s['row_follow'])]
     involve += [('code', REPO, s['row_code']), ('issue', f'{REPO}/issues', s['row_issue']),
-                ('translate', f'{REPO}/tree/main/po', s['row_translate'])]
+                ('translate', f'{REPO}/tree/main/po', [s['row_translate'][0], s['row_translate'][1].format(languages=f['languages'])])]
     if a != 'writer':
         involve.append(('files', f'{REPO}/issues', s['row_files']))
     kinds = {'done': ('ok', t['chips']['done']), 'proposal': ('prop', t['chips']['proposal']), 'planned': ('plan', t['chips']['planned'])}
@@ -390,9 +392,12 @@ def roadmap(out, t, f):
     apps = ''.join(f'<li class="{a}"><img src="{asset(t, base)}img/{a}.svg" alt="" width="40" height="40"><span class="t">{esc(t[a]["name"].split()[-1])}</span>'
                    f'<span>{esc(r["apps_" + a])}</span></li>' for a in APPS)
     parts = ''.join(f'<li><span class="ic">{icon(ICONS[p])}</span>{esc(t["parts"][p][0])}</li>' for p in PARTS)
-    groups = {'shared': SHARED, 'writer': ['W7'], 'tables': ['T1', 'T2', 'T3', 'T5'],
-              'slides': ['S1', 'S2', 'S3', 'S4', 'S5'], 'other': ['SA', 'X1']}
-    left = {g: sum(f['phases'][i]['days'] or 0 for i in ids if f['phases'][i]['status'] != 'done') for g, ids in groups.items()}
+    # Each phase not done counts for its app, for the shared parts, or for the rest.
+    left = dict.fromkeys(['shared', *APPS, 'other'], 0)
+    for p in f['phases'].values():
+        if p['status'] != 'done':
+            g = p['track'] if p['track'] in APPS else 'shared' if p['id'] in SHARED else 'other'
+            left[g] += p['days'] or 0
     top = max(left.values()) or 1
     bars = ''.join(f'<li><span class="l">{esc(r["days_" + g])}</span><span class="b {g}" style="width:{100 * n / top:.0f}%"></span>'
                    f'<span class="d">{n} {esc(r["days_unit"])}</span></li>' for g, n in sorted(left.items(), key=lambda kv: -kv[1]))
@@ -444,6 +449,7 @@ def main():
     for t in texts.values():
         for missing in sorted(set(texts[LANGS[0]]) - set(t)):
             sys.exit(f'site/text/{t["lang"]}.toml has no "{missing}"')
+        check_phases(t, f)
         suite(out, t, f)
         for a in APPS:
             app_page(out, t, f, a)
@@ -451,6 +457,17 @@ def main():
         decisions(out, t, f)
         redirect(out, t)
         copy_shots(out, t)
+
+
+def check_phases(t, f):
+    """Stops when a phase of the roadmap has no name in a language, or no stage, or once a stage names one that is gone."""
+    staged = [i for s in t['roadmap']['stages'] for i in s['phases']]
+    for i in f['order']:
+        if i not in t['phases'] or staged.count(i) != 1:
+            sys.exit(f'site/text/{t["lang"]}.toml: phase {i} needs a name in [phases] and one place in [[roadmap.stages]]')
+    for i in staged:
+        if i not in f['phases']:
+            sys.exit(f'site/text/{t["lang"]}.toml: [[roadmap.stages]] names {i}, which docs/dashboard/phases.tsv does not have')
 
 
 def copy_shots(out, t):
