@@ -1,0 +1,338 @@
+# SPDX-FileCopyrightText: 2026 Desk contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+# The words of the website in English. site/build.py reads this file and
+# pt-BR.toml, which has the same keys. A text may hold a link written as
+# [words](address) and code written as `words`; everything else is plain
+# text. {name} is a figure or an address the page fills in.
+
+lang = "en"
+name = "English"
+months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+date = "{day} {month} {year}"
+# TODO(B-230): the pages of the wiki, once docs/wiki is copied to it.
+wiki = "https://github.com/brahm/desk/blob/main/docs/wiki/Home.md"
+manual = "https://github.com/brahm/desk/blob/main/docs/wiki/Writer-Manual.md"
+redirect = "The manual of Desk Writer has moved to the wiki of the project."
+
+[nav]
+pages = "Pages"
+menu = "Menu"
+roadmap = "Roadmap"
+decisions = "Decisions"
+manual = "Manual"
+progress = "Progress"
+language = "Language: English"
+other = "Português (Brasil)"
+
+[footer]
+project = "The Desk project"
+source = "Source code"
+wiki = "Manual (wiki)"
+languages = "This site is in two languages"
+independent = "Desk is an independent project by Wagner Brahm, with Claude. It is not an official project of GNOME or of GNOME Circle, and it is not affiliated with Apple. iWork, Pages, Numbers and Keynote are trademarks of Apple Inc. GNOME is a trademark of the GNOME Foundation."
+licence = "Apps under GPL-3.0-or-later; file format libraries under MPL-2.0."
+
+[chips]
+today = "As it runs today"
+proposal = "Approved proposal"
+beta = "In beta"
+building = "In the works"
+done = "Exists"
+planned = "Planned"
+stage_done = "Done"
+stage_now = "In progress"
+stage_next = "Next"
+stage_later = "Later"
+
+[home]
+title = "Desk, the office suite for GNOME"
+description = "Desk is a free office suite for GNOME, with a word processor, a spreadsheet and presentations, in Rust, GTK 4 and Libadwaita."
+headline = "Write, calculate and present."
+lead = "Desk is a free office suite for GNOME: three simple, focused apps that work as one, with each other and with the rest of your desktop."
+apps_title = "Three apps"
+apps_intro = "A word processor, a spreadsheet and a presentation app, with the same window and the same way of doing things. What you learn in one works in the others."
+parts_title = "Built once, used in all three"
+parts_intro = "Pages, Numbers and Keynote have almost everything in common, and so does Desk. Each function that two or three apps have is built only once, in a part the three use. The [roadmap](roadmap/) shows how."
+how_title = "How Desk is made"
+install = "Install the Writer beta"
+roadmap_title = "Roadmap"
+roadmap_intro = "{done} of {total} features done. Parity with Pages, Numbers and Keynote 16 is forecast for {date}. It is an estimate, corrected at the end of each stage."
+roadmap_more = "See the whole roadmap"
+
+[[home.principles]]
+name = "At home on GNOME"
+text = "Libadwaita widgets and the GNOME interface guidelines. Spelling, printing, fonts, file choosers and the screen reader come from the platform."
+
+[[home.principles]]
+name = "OpenDocument first"
+text = "Documents are standard ODF. Files from iWork and Microsoft Office open through filters that tell you what they could not keep."
+
+[[home.principles]]
+name = "No AI, account or subscription"
+text = "Everything works offline. Desk has no AI of its own. If you want to use an external AI agent, you will be able to connect it to Desk through the MCP protocol, with no online service."
+
+[[home.principles]]
+name = "Themes and templates of its own"
+text = "Nothing is taken from Apple software. The templates, shapes and themes of Desk are made from scratch or come from free collections."
+
+[[home.principles]]
+name = "Measured, not guessed"
+text = "Each feature is a row of an inventory, with its stage and its tests, and the result is compared with Pages, Numbers and Keynote 16."
+
+[parts]
+window = ["Window", "Document tabs, header bar, sidebar and the Format pane"]
+documents = ["Documents", "New, open, save with versions, templates, export, print and password"]
+commands = ["Commands", "Each command written once: menus, shortcuts and command search"]
+canvas = ["Canvas and objects", "Shapes, images, media and groups, with guides and rulers"]
+text = ["Text", "The same editor in the body, a text box, a shape or a cell"]
+table = ["Table", "Rows, columns, data formats, formulas and functions"]
+chart = ["Charts", "The 26 kinds of chart, with their styles and data"]
+files = ["Files", "OpenDocument, iWork and Microsoft Office, read once for all three"]
+
+[app]
+install = "Install the beta"
+not_yet = "There is no version to install yet. Follow the progress below."
+involve = "Get involved"
+interface = "Explore the interface"
+previous = "Previous screenshot"
+next = "Next screenshot"
+shots_note = "The screenshots marked as an approved proposal show the window Desk will have, drawn with the real widgets of GTK 4 and Libadwaita. The others show the app as it runs today."
+items = "What exists and what is coming"
+status = "State of the project"
+status_count = "of {total} features of {app} done"
+status_now = "Now"
+status_next = "Next"
+status_date = "Forecast for the parity of the suite"
+status_date_text = "{date}, an estimate corrected at the end of each stage"
+status_link = "Open the progress dashboard"
+who = "Who makes it"
+role = "Maintainer"
+who_text = "With Claude, the AI of Anthropic, which writes the code. Each change goes through review and tests before it goes in."
+more = "More information"
+keywords = "Keywords"
+terminal = "Install from the terminal"
+terminal_note = "Or open [desk-writer-beta.flatpakref]({root}desk-writer-beta.flatpakref) to install it with GNOME Software. It is a test version: keep a copy of the documents you open with it. For the version built every night from the latest code, use `//nightly` or [desk-writer-nightly.flatpakref]({root}desk-writer-nightly.flatpakref)."
+others = "The other apps"
+row_install = ["Install the app", "The beta, as a Flatpak in the repository of Desk itself."]
+row_follow = ["Follow the progress", "Each feature, stage and forecast, updated with each change."]
+row_code = ["Contribute code", "The code is on GitHub, in Rust, with tests before each change."]
+row_issue = ["Give feedback", "Report a problem or ask for a feature you use every day."]
+row_translate = ["Help translate", "Desk Writer speaks {languages} languages. Review yours, or add a new one."]
+row_files = ["Send iWork documents", "Files from Pages, Numbers and Keynote help test compatibility."]
+row_manual = ["Manual", "The manual, on the wiki of the project."]
+row_version = ["Version", "Beta, with nightly builds."]
+row_formats = ["Formats"]
+row_licence = ["Licence", "GPL-3.0-or-later."]
+row_screen = ["Screen", "1280 × 720 or larger: a desktop, a laptop or a tablet in landscape."]
+
+[writer]
+name = "Desk Writer"
+summary = "Text and page layout in the same app"
+description = [
+  "From a term paper to the bakery's leaflet. Styles, sections and columns, footnotes, a table of contents, and images and shapes with the text flowing around them.",
+  "Writer brings word processing and page layout together. It saves in OpenDocument, opens your Word and Pages files, old and new, and exports PDF, Word and EPUB.",
+]
+formats = "ODF; opens Word and Pages; exports PDF, Word and EPUB."
+keywords = ["WordProcessor", "PageLayout", "OpenDocument", "GNOME", "Libadwaita", "Rust", "Word", "Pages"]
+items = [
+  ["Text, styles and the structure of the document", "done"],
+  ["Comments and change tracking", "done"],
+  ["Page templates and mail merge", "done"],
+  ["Shapes, images, media, tables and charts", "done"],
+  ["Open ODT, Word and Pages; export PDF, Word and EPUB", "done"],
+  ["The new window, the same in the three apps", "proposal"],
+  ["Shape library by category", "planned"],
+  ["Templates of Desk's own", "planned"],
+]
+shots = [
+  ["today:shape", "A newsletter with a shape the text flows around, and the Format pane"],
+  ["today:styles", "The paragraph styles in the sidebar"],
+  ["today:track-changes", "Change tracking"],
+  ["proposal:writer/01-window", "The new window"],
+  ["proposal:writer/10-format-text-style", "The Format pane of the text"],
+  ["proposal:writer/80-chooser", "The template chooser"],
+]
+
+[tables]
+name = "Desk Tables"
+summary = "Spreadsheets laid out like a page"
+description = [
+  "Several tables and charts placed freely on each sheet, formulas that are easy to read and charts that look good.",
+  "Tables is for organizing and calculating, without trying to be a BI tool or a database. It will save in OpenDocument, open Excel and Numbers files, and export Excel, PDF and CSV.",
+]
+formats = "ODF; will open Excel and Numbers; will export Excel, PDF and CSV."
+keywords = ["Spreadsheet", "Formulas", "Charts", "OpenDocument", "GNOME", "Libadwaita", "Rust", "Excel", "Numbers"]
+items = [
+  ["The table, formula and chart engines that Tables will use", "done"],
+  ["The new window, with sheets and the Format pane", "proposal"],
+  ["Several tables and charts on a sheet", "planned"],
+  ["Sort, filter, categories and pivot tables", "planned"],
+  ["Open Excel and Numbers; export Excel, PDF and CSV", "planned"],
+]
+shots = [
+  ["proposal:tables/01-window", "The window, with a table of expenses"],
+  ["proposal:tables/43-sheet", "The sheet pane"],
+  ["proposal:tables/40-organize-categories", "Categories in the Organize pane"],
+  ["proposal:tables/14-format-chart-chart", "The Format pane of a chart"],
+]
+
+[slides]
+name = "Desk Slides"
+summary = "Presentations that hold the audience"
+description = [
+  "Themes, transitions and animations that make the audience forget their phones, and a presenter display with your notes and the next slide.",
+  "Slides will save in OpenDocument, open PowerPoint and Keynote files, and export PowerPoint and PDF.",
+]
+formats = "ODF; will open PowerPoint and Keynote; will export PowerPoint and PDF."
+keywords = ["Presentations", "Slides", "Animation", "OpenDocument", "GNOME", "Libadwaita", "Rust", "PowerPoint", "Keynote"]
+items = [
+  ["The text, table and chart engines that Slides will use", "done"],
+  ["The new window, with the slide navigator", "proposal"],
+  ["Themes, slide layouts and backgrounds", "planned"],
+  ["Transitions, builds and Magic Move", "planned"],
+  ["Play full screen, with the presenter display", "planned"],
+  ["Open PowerPoint and Keynote; export PowerPoint and PDF", "planned"],
+]
+shots = [
+  ["proposal:slides/01-window", "The window, with the slide navigator"],
+  ["proposal:slides/40-animate-transition", "Transitions in the Animate pane"],
+  ["proposal:slides/74-light-table", "The light table"],
+  ["proposal:slides/68-menu-play", "The Play menu"],
+]
+
+[phases]
+R = "Replanning"
+B1 = "Common base"
+W1 = "Writer: text and styles"
+W2 = "Writer: review"
+W3 = "Writer: structure and templates"
+W4 = "Writer: objects and charts"
+W5 = "Writer: files"
+W6 = "Writer: finish"
+RV = "Code review"
+K1 = "Project kit"
+SA = "Security audit"
+C1 = "Window, documents and commands"
+C2 = "Canvas and objects"
+C3 = "Text and comments"
+C4 = "The table"
+C5 = "Charts"
+C6 = "Files of other suites"
+W7 = "What only Writer has"
+T1 = "Sheets"
+T2 = "Cells only Tables has"
+T3 = "Organize"
+T5 = "Files and printing of Tables"
+S1 = "Slides and themes"
+S2 = "Media only Slides has"
+S3 = "Animation"
+S4 = "Presenting"
+S5 = "Files and printing of Slides"
+X1 = "Across the apps, and version 1.0"
+
+[roadmap]
+title = "Roadmap"
+description = "The plan of Desk up to parity with Pages, Numbers and Keynote 16, stage by stage."
+intro = "{done} of {total} features done. Parity with Pages, Numbers and Keynote 16 is forecast for {date}, between {low} and {high}. It is an estimate, corrected at the end of each stage, and the [progress dashboard]({painel}) shows each feature."
+stages_title = "The stages"
+how_title = "How Desk is put together"
+how_intro = "Of the 69 functions the three apps have, 59 are the same or nearly the same in all three. So Desk builds each one once, in a shared part, and each app adds only what is its own. That is why the shared parts come before what belongs to each app."
+layer_apps = "What only each app has"
+layer_parts = "Eight shared parts"
+layer_engine = "The engine, with no interface"
+engine = "Document model, text layout, formulas and file formats"
+apps_writer = "sections, notes, contents, mail merge"
+apps_tables = "sheets, filters, pivot tables"
+apps_slides = "themes, animation, presenting"
+days_title = "Where the remaining days of work go"
+days_intro = "The estimated days of the stages that have not ended."
+days_unit = "days"
+days_shared = "Shared parts"
+days_writer = "Writer only"
+days_tables = "Tables only"
+days_slides = "Slides only"
+days_other = "Across the apps, and version 1.0"
+target_title = "The target"
+target = "Desk measures itself by the features of Pages, Numbers and Keynote 16. It keeps what iWork '09 did and the newer versions lost, and leaves out what needs AI, an online service or a payment. The [decisions](decisions/) say what is in and what is out."
+
+[[roadmap.stages]]
+name = "Common base and the Desk Writer beta"
+text = "The window of the three apps, the text engine and the six stages of Writer, finished on 3 December 2026. Then a review of all the code."
+phases = ["R", "B1", "W1", "W2", "W3", "W4", "W5", "W6", "RV", "K1"]
+
+[[roadmap.stages]]
+name = "Security audit"
+text = "A security review of all the code and of the file readers, before Desk grows."
+phases = ["SA"]
+
+[[roadmap.stages]]
+name = "The parts the three share"
+text = "Six stages, each on the one before, that build once what the three apps have in common."
+phases = ["C1", "C2", "C3", "C4", "C5", "C6"]
+
+[[roadmap.stages]]
+name = "What only each app has"
+text = "Document structure and mail merge in Writer; sheets, filters and pivot tables in Tables; themes, animation and presenting in Slides. The three can move side by side."
+phases = ["W7", "T1", "T2", "T3", "T5", "S1", "S2", "S3", "S4", "S5"]
+
+[[roadmap.stages]]
+name = "Across the apps, and version 1.0"
+text = "Tables and charts linked between documents, copy and paste among the three, and the MCP server that lets external AI agents work in the documents."
+phases = ["X1"]
+
+[decisions]
+title = "Decisions"
+description = "The choices that shape Desk, each with its reason."
+intro = "These are the choices that shape Desk the most. Each has a number, and the [full record](https://github.com/brahm/desk/blob/main/docs/decisions.md) has the whole text and the other {count} decisions."
+
+[[decisions.groups]]
+title = "The target"
+[[decisions.groups.items]]
+ids = ["D-045", "D-001"]
+text = "Desk measures itself by Pages, Numbers and Keynote 16. Where iWork '09 and the current iWork do the same thing, the way of the current one wins."
+[[decisions.groups.items]]
+ids = ["D-002", "D-003"]
+text = "What only iWork '09 had, or what the newer versions lost, stays, in the way of the current iWork."
+[[decisions.groups.items]]
+ids = ["D-022"]
+text = "Desk is made for people who use GNOME. Where the GNOME way and the iWork way differ, GNOME wins."
+
+[[decisions.groups]]
+title = "What stays out"
+[[decisions.groups.items]]
+ids = ["D-004"]
+text = "Features that need AI, an online service or a payment stay out. They are still on record, marked."
+[[decisions.groups.items]]
+ids = ["D-046", "D-061"]
+text = "Desk has no AI of its own, and it does not stop those who want to use one: external agents will work in the documents through the MCP protocol, with no account and no online service."
+[[decisions.groups.items]]
+ids = ["D-005"]
+text = "What is tied to Apple platforms enters only when GNOME has an equivalent, and then it uses the GNOME one."
+[[decisions.groups.items]]
+ids = ["D-011", "D-052"]
+text = "Nothing is extracted from Apple software. Apple templates, themes, fonts and images never enter the project; the shapes come from free collections or are drawn from scratch."
+[[decisions.groups.items]]
+ids = ["D-047"]
+text = "Slides neither opens nor writes the interchange format of Keynote 16, made for automation; agents come in through MCP."
+
+[[decisions.groups]]
+title = "How Desk is built"
+[[decisions.groups.items]]
+ids = ["D-058", "D-059"]
+text = "What two or three apps have is built once, in a shared part. Each app is a profile that says what it adds."
+[[decisions.groups.items]]
+ids = ["D-009"]
+text = "The format is OpenDocument. Where ODF has no place for a feature, Desk adds a documented extension that other programs can ignore."
+[[decisions.groups.items]]
+ids = ["D-010", "D-019", "D-053"]
+text = "Desk opens files from iWork, Microsoft Office and LibreOffice. It exports ODF, Microsoft Office, PDF and EPUB, and Tables also exports CSV."
+[[decisions.groups.items]]
+ids = ["D-064"]
+text = "Each screen has an approved mockup before it is built, and the finished screen is compared with it."
+[[decisions.groups.items]]
+ids = ["D-020"]
+text = "Each feature is checked against iWork 16 on a Mac. What only iWork '09 had is checked on a virtual machine that runs it."
+[[decisions.groups.items]]
+ids = ["D-029", "D-036"]
+text = "Every change goes through a code review, a security review and the tests before it goes in."
