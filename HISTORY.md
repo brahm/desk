@@ -12,6 +12,8 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Built the sidebar of the shared window by the mockups (B-132, B-174, B-192) (#467)
+* Recorded that the maker confirmed D-059 to D-063 (#466)
 * Completed the security audit of phase SA and fixed what it found (#462)
 * Built the header bar of the shared window by the profile, down to 360 px (B-173, B-176) (#465)
 * Deleted the code nothing uses and stopped dropping two errors (B-199) (#464)

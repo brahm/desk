@@ -4350,6 +4350,138 @@ paragraph, and objects on a second page.
 
 ### 2026-12-19
 
+#### Built the sidebar of the shared window by the mockups (B-132, B-174, B-192) (#467)
+
+##### What this changes
+
+Part 3 of phase C1: the sidebar of the shared window (B-165, AC-13 and
+AC-14).
+
+- A right click on a page or slide thumbnail no longer ends the app
+  (B-132, B-174). The menu hung from the list of thumbnails, and the list
+  takes all its children away each time it draws the thumbnails again,
+  the menu with them. The menu then had no window to open in. It now
+  hangs from the scrolled window around the list. The Light Table of Desk
+  Slides had the same fault and the same fix.
+- The Menu key and Shift+F10 open the menu of the thumbnails too (AC-14).
+- The menu of a slide has New Slide and Skip Slide, as the mockup
+  `slides/69-menu-context-slide` draws it. Select All stays in the menu
+  of pages, which has no mockup.
+- The thumbnails have the size and the look of the mockups: a page
+  about 80 px wide with its number under it, a slide 132 px wide with
+  its number at its start, square corners and a light shadow, and an
+  accent outline around the section chosen. A page thumbnail grew to the
+  width of the sidebar before; it now keeps the width of its page.
+- A skipped slide keeps its picture dimmed and says "skipped" in its
+  name and its tooltip, as the number stands alone at the start of the
+  row.
+- A drop of topics, slides or sections takes only a drag of this app,
+  and only the number of an item that exists (B-192). Before, text
+  dragged from another app that read `desk-slide:999` was taken as a
+  slide.
+- The UI test of AC-10 in `tests/ui/narrow.py` read the state CHECKED,
+  which GTK 4 never gives a toggle button, so it could not fail. It now
+  reads PRESSED and checks both ways at each width (L-005).
+- In 12 languages, New Slide or Skip Slide moved its access key, which
+  it shared with another item of the same menu (GNM-09).
+
+##### The screens against their mockups
+
+| Screen | Result | What still differs, and where it went |
+| --- | --- | --- |
+| `writer/50-sidebar-pages` | Switcher alone, no +; thumbnails of the size, the shadow and the outline of the mockup | The thumbnails blur on a screen of scale 2 (B-228, C2) |
+| `slides/50-sidebar-navigator` | Same, with the number at the start of each slide | B-228 |
+| `slides/69-menu-context-slide` | Cut, Copy, Paste, Duplicate, Delete, New Slide and Skip Slide | Slide Layout and Edit Slide Layout (B-225, S1), Transition (B-226, S3), Add Comment (B-227, C1 part 8) |
+| `writer/56-sidebar-switcher`, `slides/56-sidebar-switcher` | The pages of each profile, in the order of the mockups (AC-13) | Master Slides is still the name of Slide layouts (D-071, S1) |
+
+##### Inventory rows and decisions
+
+B-132 and B-174 are done. B-192 was closed by the audit of SA (no finding); this change hardens the drops anyway, and its row says so. B-225 to B-228 are new. L-005 is new. No
+inventory row changes its state.
+
+##### Decisions assumed
+
+- A skipped slide shows its number alone, with "skipped" in its name for
+  the screen reader and in its tooltip: the label "3, skipped" does not
+  fit beside a thumbnail of 132 px in a sidebar of 196 px.
+- The menu of pages keeps Select All, which the mockups do not draw: no
+  mockup shows that menu.
+
+##### How it was tested
+
+- `cargo fmt --check`, and Clippy with no warning.
+- The tests of the workspace under Xvfb: 1,685 passed, none failed.
+  `b192_a_drag_names_only_an_item_that_exists` is new.
+- `ci/ui-test.sh`: the six UI tests passed (narrow, sidebar, slides,
+  tables, wayland, writer). `tests/ui/sidebar.py` is new. It failed first
+  on the old code, where the right click ended Desk Writer.
+- With CHECKED put back, `tests/ui/narrow.py` fails at "presses Sidebar
+  exactly while the sidebar shows (AC-10)": the guard of L-005 works.
+- The GNM-09 access-key tests (45 of 45), `ci/update-translations.sh
+  --check` (39 languages) and `KIT_ONLY=1 scripts/check-all.sh`.
+- `ci/compare-mockup.py` on the four screens of the table above.
+- Local review: 53 of 53 files, 3 findings, all fixed. Security review:
+  the change touches one boundary, a drop from another app, and narrows
+  it. No finding.
+
+##### Risk of merging
+
+Low. The menus open from another parent, the thumbnails are smaller,
+and the drops refuse what they could not use. The UI tests drive the
+three menus and the sidebar of both apps.
+
+##### Left undone
+
+- B-225, phase S1: Slide Layout and Edit Slide Layout in the menu of a
+  slide.
+- B-226, phase S3: Transition in the menu of a slide.
+- B-227, phase C1 (part 8): Add Comment in the menu of a slide.
+- B-228, phase C2: thumbnails sharp on a screen of scale 2.
+- Nothing was read on the Mac or on the Lion virtual machine: this
+  session has no access to them.
+
+##### Records updated
+
+`docs/backlog/deferred.tsv` (B-132, B-174 and B-192 done, B-225 to B-228
+new), `docs/lessons.md` (L-005), `docs/phases/C1.md`, and the records of
+pull request 465 in `HISTORY.md`, the log timeline and
+`docs/dashboard/reviews.tsv`.
+
+#### Recorded that the maker confirmed D-059 to D-063 (#466)
+
+_Requested by **Brahm** · [project thread](https://claude.ai/code/project/chan_017KF6G5hmnTDJdAwepgTSGL?thread=cmsg_017KF6G5hmnTDJdAwepgTSGLHWJxxicSsAEnacbv6ysisE)_
+
+##### What this changes
+
+The maker agreed on 19 December with every recommendation of the replan
+of pull request 453. In `docs/decisions.md`, D-059 to D-063 now end with
+"Confirmed by the maker on 2026-12-19" and have the status Current, as
+D-051 did when the maker confirmed it. The decisions part of the project
+log gains a paragraph that says so.
+
+##### Inventory rows and decisions
+
+No new decision. D-059 (the profile of each app on eight shared
+components), D-060 (phases C1 to C6 and the estimate), D-061 (MCP tools
+from the command register), D-062 (the order of sources for what the
+screen cannot read) and D-063 (shape names not compared) stop being
+assumed.
+
+##### Decisions assumed
+
+None.
+
+##### How it was tested
+
+- `KIT_ONLY=1 scripts/check-all.sh` passes. No code changed.
+- `python3 scripts/review.py classify` says no local review is needed.
+
+##### Left undone
+
+`HISTORY.md` and the timeline of the project log lag behind main by pull
+requests 460 to 465, which other threads merged. This change leaves them
+for the records pull request of those threads.
+
 #### Completed the security audit of phase SA and fixed what it found (#462)
 
 _Requested by **Brahm** · [project
