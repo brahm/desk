@@ -1247,15 +1247,21 @@ mod tests {
             assert!(media.reduced().is_none());
         }
         // A second table in boxes of its own, in the media or the track.
+        // The same movie with a free box of that size there is cut, so
+        // it is the second table that is refused.
         for (at, again) in [(b"minf", &minf), (b"mdia", &mdia)] {
-            let mut data = movie();
-            let i = data.windows(4).position(|w| w == at).unwrap() - 4;
-            let len = u32::from_be_bytes(data[i..i + 4].try_into().unwrap()) as usize;
-            data.splice(i + len..i + len, again.iter().copied());
-            grow_parents(&mut data, i, again.len());
-            let mut media = Media::from_bytes(data).unwrap();
-            media.start = 1_000;
-            assert!(media.reduced().is_none(), "{}", String::from_utf8_lossy(at));
+            let free = atom(b"free", &vec![0; again.len() - 8]);
+            for (spliced, cut) in [(again, false), (&free, true)] {
+                let mut data = movie();
+                let i = data.windows(4).position(|w| w == at).unwrap() - 4;
+                let len = u32::from_be_bytes(data[i..i + 4].try_into().unwrap()) as usize;
+                data.splice(i + len..i + len, spliced.iter().copied());
+                grow_parents(&mut data, i, spliced.len());
+                let mut media = Media::from_bytes(data).unwrap();
+                media.start = 1_000;
+                let name = String::from_utf8_lossy(at);
+                assert_eq!(media.reduced().is_some(), cut, "{name}");
+            }
         }
         // Boxes that are not rebuilt may come more than once.
         let groups = [atom(b"sbgp", &[0; 8]), atom(b"sbgp", &[0; 8])].concat();

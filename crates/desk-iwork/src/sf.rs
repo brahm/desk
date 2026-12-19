@@ -962,7 +962,26 @@ pub struct Stylesheet {
     /// The list styles, named and anonymous, wherever they are: in the
     /// stylesheet or inside the styles that name them.
     pub list_styles: Vec<ListStyle>,
+    /// Where each style is, made at the first look, so that each look
+    /// takes one step and not a walk over every style (S-023, S-024).
+    /// The styles do not change once a look was made.
+    index: std::sync::OnceLock<Index>,
 }
+
+/// The first style of each key, by its place in the stylesheet.
+#[derive(Clone, Debug, Default, PartialEq)]
+struct Index {
+    by_family: HashMap<(Family, String), usize>,
+    by_ident: HashMap<String, usize>,
+    by_id: HashMap<String, usize>,
+    lists_by_id: HashMap<String, usize>,
+    named_lists: HashMap<String, usize>,
+    lists: HashMap<String, usize>,
+}
+
+/// How many styles a chain of styles holds at most, the style itself
+/// and its ancestors: as many as the model keeps (D-076).
+const MAX_ANCESTRY: usize = 64;
 
 /// How many parent stylesheets are followed, so that a cycle ends.
 const MAX_PARENTS: usize = 16;
@@ -1011,27 +1030,62 @@ impl Stylesheet {
         Self {
             styles,
             list_styles,
+            index: std::sync::OnceLock::new(),
         }
     }
 
-    /// A list style by object ID, or else by identifier.
+    /// A stylesheet of these styles and list styles.
+    pub fn new(styles: Vec<Style>, list_styles: Vec<ListStyle>) -> Self {
+        Self {
+            styles,
+            list_styles,
+            index: std::sync::OnceLock::new(),
+        }
+    }
+
+    fn index(&self) -> &Index {
+        self.index.get_or_init(|| {
+            let mut index = Index::default();
+            for (i, style) in self.styles.iter().enumerate() {
+                if let Some(ident) = &style.ident {
+                    index
+                        .by_family
+                        .entry((style.family, ident.clone()))
+                        .or_insert(i);
+                    index.by_ident.entry(ident.clone()).or_insert(i);
+                }
+                if let Some(id) = &style.id {
+                    index.by_id.entry(id.clone()).or_insert(i);
+                }
+            }
+            for (i, style) in self.list_styles.iter().enumerate() {
+                if let Some(id) = &style.id {
+                    index.lists_by_id.entry(id.clone()).or_insert(i);
+                }
+                if let Some(ident) = &style.ident {
+                    if style.name.is_some() {
+                        index.named_lists.entry(ident.clone()).or_insert(i);
+                    }
+                    index.lists.entry(ident.clone()).or_insert(i);
+                }
+            }
+            index
+        })
+    }
+
+    /// A list style by object ID, or else by identifier: a named one
+    /// first.
     pub fn list_style(&self, id: Option<&str>, ident: Option<&str>) -> Option<&ListStyle> {
-        id.and_then(|id| {
-            self.list_styles
-                .iter()
-                .find(|s| s.id.as_deref() == Some(id))
-        })
-        .or_else(|| {
-            let ident = ident?;
-            self.list_styles
-                .iter()
-                .find(|s| s.ident.as_deref() == Some(ident) && s.name.is_some())
-                .or_else(|| {
-                    self.list_styles
-                        .iter()
-                        .find(|s| s.ident.as_deref() == Some(ident))
-                })
-        })
+        let index = self.index();
+        id.and_then(|id| index.lists_by_id.get(id))
+            .or_else(|| {
+                let ident = ident?;
+                index
+                    .named_lists
+                    .get(ident)
+                    .or_else(|| index.lists.get(ident))
+            })
+            .and_then(|&i| self.list_styles.get(i))
     }
 
     /// A list style and its ancestors, nearest first.
@@ -1053,29 +1107,29 @@ impl Stylesheet {
     /// The style that text refers to by `sf:style`: by identifier, or
     /// else by object ID.
     pub fn find(&self, reference: &str) -> Option<&Style> {
-        self.styles
-            .iter()
-            .find(|s| s.ident.as_deref() == Some(reference))
-            .or_else(|| {
-                self.styles
-                    .iter()
-                    .find(|s| s.id.as_deref() == Some(reference))
-            })
+        let index = self.index();
+        index
+            .by_ident
+            .get(reference)
+            .or_else(|| index.by_id.get(reference))
+            .and_then(|&i| self.styles.get(i))
     }
 
     /// The parent of a style, of the same family.
     pub fn parent(&self, style: &Style) -> Option<&Style> {
         let parent = style.parent.as_deref()?;
-        self.styles
-            .iter()
-            .find(|s| s.family == style.family && s.ident.as_deref() == Some(parent))
+        self.index()
+            .by_family
+            .get(&(style.family, parent.to_owned()))
+            .and_then(|&i| self.styles.get(i))
     }
 
-    /// A style and its ancestors, nearest first. A cycle ends the chain.
+    /// A style and its ancestors, nearest first, at most as many as the
+    /// model keeps. A cycle ends the chain.
     pub fn ancestry<'a>(&'a self, style: &'a Style) -> Vec<&'a Style> {
         let mut chain = vec![style];
         while let Some(parent) = chain.last().and_then(|s| self.parent(s)) {
-            if chain.iter().any(|s| std::ptr::eq(*s, parent)) {
+            if chain.len() >= MAX_ANCESTRY || chain.iter().any(|s| std::ptr::eq(*s, parent)) {
                 break;
             }
             chain.push(parent);

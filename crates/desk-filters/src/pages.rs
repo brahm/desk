@@ -1009,7 +1009,11 @@ impl<'a> Importer<'a> {
                 } else {
                     (parent, 1)
                 };
-                let (mut paragraph, mut character) = merged(chain, own);
+                // Only the style's own attributes when it keeps its
+                // parent, as `merged` reads bold from what follows them.
+                let one = [*style];
+                let own_chain: &[&IworkStyle] = if deep { chain } else { &one };
+                let (mut paragraph, mut character) = merged(own_chain, own);
                 if parent.is_none() && style.family == Family::Paragraph {
                     // Every property set, from the defaults of Pages.
                     let mut full: ParaAttrs = pages_paragraph_defaults().into();
@@ -1045,7 +1049,7 @@ impl<'a> Importer<'a> {
                         name: name.as_str().into(),
                         shortcut: None,
                         parent: parent.filter(|_| style.parent.as_deref() != Some(NULL_CHARACTER)),
-                        character: merged(chain, own).1,
+                        character: merged(own_chain, own).1,
                     }),
                 };
                 match put {

@@ -168,3 +168,45 @@ fn s022_a_table_placed_again_is_not_read_again() {
         "{many:?} against {once:?}"
     );
 }
+
+/// S-022: tables of their own that all name one long list of texts read
+/// that list once.
+#[test]
+fn s022_tables_that_share_a_list_read_it_once() {
+    let mut list = Writer::new().uint(1, 1);
+    for i in 0..50_000 {
+        list = list.message(3, &Writer::new().uint(1, i).string(3, "x"));
+    }
+    let grid = Writer::new().reference(4, 2);
+    let reading = |tables: u64| {
+        let started = std::time::Instant::now();
+        let mut page = Writer::new().uint(1, 0);
+        let mut objects = vec![(2, 6005, list.clone())];
+        for t in 0..tables {
+            let (info, model) = (10 + 2 * t, 11 + 2 * t);
+            page = page.message(4, &Writer::new().reference(1, info));
+            objects.push((info, 6000, Writer::new().reference(2, model)));
+            objects.push((
+                model,
+                6001,
+                Writer::new().uint(6, 1).uint(7, 1).message(4, &grid),
+            ));
+        }
+        objects.push((1, 10000, Writer::new().reference(3, 3)));
+        objects.push((3, 10010, Writer::new().message(1, &page)));
+        let document = iwa(objects);
+        let read = document
+            .drawables
+            .iter()
+            .filter(|d| matches!(d.kind, DrawableKind::Table(_)))
+            .count();
+        assert_eq!(read as u64, tables);
+        started.elapsed()
+    };
+    let once = reading(1);
+    let many = reading(1000);
+    assert!(
+        many < once * 20 + std::time::Duration::from_secs(1),
+        "{many:?} against {once:?}"
+    );
+}

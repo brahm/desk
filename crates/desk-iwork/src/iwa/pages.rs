@@ -138,6 +138,7 @@ pub fn read_with(
         cells: 0,
         cell_text: tables::MAX_CELL_TEXT,
         tables: std::collections::HashMap::new(),
+        lists: std::collections::HashMap::new(),
         skipped: Vec::new(),
         listed: Vec::new(),
         sections: Vec::new(),
@@ -215,10 +216,7 @@ fn stylesheet(archive: &Archive) -> Stylesheet {
         .into_iter()
         .filter_map(|id| Some(list_style(id, archive.get_of(id, kind::LIST_STYLE)?)))
         .collect();
-    Stylesheet {
-        styles,
-        list_styles,
-    }
+    Stylesheet::new(styles, list_styles)
 }
 
 /// The bullet of a level whose bullet is a picture the reader cannot
@@ -499,6 +497,8 @@ struct Reader<'a> {
     /// Each table read, by its model, with the cells and the bytes of
     /// text it took: a table placed again is not read again (S-022).
     tables: std::collections::HashMap<u64, (crate::pages::Table, usize, usize)>,
+    /// Each list of a table read, by its object (S-022).
+    lists: std::collections::HashMap<u64, std::rc::Rc<tables::List<'a>>>,
     /// What was left out, by the names that the reader of Pages '09
     /// gives it, and how many times.
     skipped: Vec<(String, usize)>,

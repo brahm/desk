@@ -288,18 +288,19 @@ fn doc_22_many_style_cycles_are_cut_in_one_pass() {
 fn s023_a_chain_of_styles_deeper_than_the_model_holds_still_opens() {
     // The model refuses a style with more than 64 parents (D-076); the
     // styles below that depth hang from the body and keep what they
-    // inherited, instead of failing the file.
+    // inherited from the 64 nearest, instead of failing the file. The
+    // fiftieth styles set a size and bold, 49 styles above the last.
     let mut styles = String::from(
-        r#"<sf:paragraphstyle sf:name="Body" sf:ident="p0"><sf:property-map/></sf:paragraphstyle><sf:characterstyle sf:name="C0" sf:ident="c0"><sf:property-map><sf:bold><sf:number sfa:number="1" sfa:type="c"/></sf:bold></sf:property-map></sf:characterstyle>"#,
+        r#"<sf:paragraphstyle sf:name="Body" sf:ident="p0"><sf:property-map/></sf:paragraphstyle><sf:characterstyle sf:name="C0" sf:ident="c0"><sf:property-map/></sf:characterstyle>"#,
     );
     for i in 1..100 {
-        let size = if i == 1 {
-            number("fontSize", "30", "f")
+        let (size, bold) = if i == 50 {
+            (number("fontSize", "30", "f"), number("bold", "1", "c"))
         } else {
-            String::new()
+            (String::new(), String::new())
         };
         styles.push_str(&format!(
-            r#"<sf:paragraphstyle sf:name="P{i}" sf:ident="p{i}" sf:parent-ident="p{}"><sf:property-map>{size}</sf:property-map></sf:paragraphstyle><sf:characterstyle sf:name="C{i}" sf:ident="c{i}" sf:parent-ident="c{}"><sf:property-map/></sf:characterstyle>"#,
+            r#"<sf:paragraphstyle sf:name="P{i}" sf:ident="p{i}" sf:parent-ident="p{}"><sf:property-map>{size}</sf:property-map></sf:paragraphstyle><sf:characterstyle sf:name="C{i}" sf:ident="c{i}" sf:parent-ident="c{}"><sf:property-map>{bold}</sf:property-map></sf:characterstyle>"#,
             i - 1,
             i - 1
         ));
@@ -319,9 +320,54 @@ fn s023_a_chain_of_styles_deeper_than_the_model_holds_still_opens() {
         let style = Some(id(StyleFamily::Character, name));
         styles.resolve_character(body, style, &Default::default())
     };
-    assert_eq!(character("C99"), character("C1"));
+    assert_eq!(character("C99"), character("C50"));
     let plain = styles.resolve_character(body, None, &Default::default());
     assert_ne!(character("C99"), plain);
+}
+
+#[test]
+fn doc_22_a_named_style_that_picks_a_face_keeps_it_under_a_bold_parent() {
+    // A named style keeps its parent, so its own face is what it sets:
+    // the bold of the parent is not carried onto it, as the deep styles
+    // of S-023 do (review of the SA fixes).
+    let styles = r#"<sf:paragraphstyle sf:name="Body" sf:ident="p0"><sf:property-map/></sf:paragraphstyle><sf:characterstyle sf:name="Strong" sf:ident="c0"><sf:property-map><sf:bold><sf:number sfa:number="1" sfa:type="c"/></sf:bold></sf:property-map></sf:characterstyle><sf:characterstyle sf:name="Plain" sf:ident="c1" sf:parent-ident="c0"><sf:property-map><sf:fontName><sf:string sfa:string="LiberationSans"/></sf:fontName></sf:property-map></sf:characterstyle>"#;
+    let body = r#"<sf:p sf:style="p0"><sf:span sf:style="c1">x</sf:span></sf:p>"#;
+    let document = read_pages(index(styles, "", body).as_bytes()).unwrap();
+    let styles = document.styles();
+    let plain = styles
+        .by_name(StyleFamily::Character, "Plain")
+        .unwrap()
+        .id();
+    let body = styles.by_name(StyleFamily::Paragraph, "Body").unwrap().id();
+    let look = styles.resolve_character(body, Some(plain), &Default::default());
+    assert!(!look.weight.is_bold());
+}
+
+#[test]
+fn s023_a_long_chain_of_pages_styles_opens_in_linear_time() {
+    // Each style followed its whole chain, and each step looked at every
+    // style: a chain of thousands took hours (review of the SA fixes).
+    let chain = |n: usize| {
+        let mut styles = String::from(
+            r#"<sf:paragraphstyle sf:name="Body" sf:ident="p0"><sf:property-map/></sf:paragraphstyle>"#,
+        );
+        for i in 1..n {
+            styles.push_str(&format!(
+                r#"<sf:paragraphstyle sf:name="P{i}" sf:ident="p{i}" sf:parent-ident="p{}"><sf:property-map/></sf:paragraphstyle>"#,
+                i - 1
+            ));
+        }
+        let body = format!(r#"<sf:p sf:style="p{}">x</sf:p>"#, n - 1);
+        let start = std::time::Instant::now();
+        read_pages(index(&styles, "", &body).as_bytes()).unwrap();
+        start.elapsed()
+    };
+    let few = chain(200);
+    let many = chain(2000);
+    assert!(
+        many < few * 30 + std::time::Duration::from_secs(1),
+        "{many:?} against {few:?}"
+    );
 }
 
 #[test]

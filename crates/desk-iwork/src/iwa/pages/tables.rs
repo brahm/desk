@@ -30,6 +30,7 @@
 //! 2, and its stroke, 3).
 
 use std::collections::HashMap;
+use std::rc::Rc;
 
 use super::Reader;
 use crate::iwa::proto::Message;
@@ -85,7 +86,7 @@ const COLUMN: f64 = 98.0;
 const DAYS_TO_2001: f64 = 36_892.0;
 
 /// What a list holds: its entries by index.
-type List<'a> = HashMap<u32, Entry<'a>>;
+pub(super) type List<'a> = HashMap<u32, Entry<'a>>;
 
 /// The cell style and the paragraph style that a cell names.
 type Styles = (Option<u64>, Option<u64>);
@@ -101,7 +102,7 @@ struct Looks {
 }
 
 /// An entry of a list.
-enum Entry<'a> {
+pub(super) enum Entry<'a> {
     Text(String),
     Ref(u64),
     Formula(Message<'a>),
@@ -286,10 +287,24 @@ fn offsets(offsets: &[u8], length: usize, factor: usize, cols: u32) -> Vec<(u32,
 
 impl<'a> Reader<'a> {
     /// A list of what the cells hold.
-    fn list(&self, id: Option<u64>) -> List<'a> {
+    fn list(&mut self, id: Option<u64>) -> Rc<List<'a>> {
+        let Some(id) = id else {
+            return Rc::default();
+        };
+        // Many tables may name one list: it is read once (S-022).
+        if let Some(list) = self.lists.get(&id) {
+            return Rc::clone(list);
+        }
+        let list = Rc::new(self.read_list(id));
+        self.lists.insert(id, Rc::clone(&list));
+        list
+    }
+
+    /// The entries of a list of a table.
+    fn read_list(&self, id: u64) -> List<'a> {
         let mut list = List::new();
         let archive: &'a crate::iwa::archive::Archive = self.archive;
-        let Some(message) = id.and_then(|id| archive.get_of(id, table::LIST)) else {
+        let Some(message) = archive.get_of(id, table::LIST) else {
             return list;
         };
         let kind = message.uint(1);
