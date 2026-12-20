@@ -79,7 +79,7 @@ The register is built in steps, each a pull request.
 | 1 | The register, the keys and the Keyboard Shortcuts dialog. Its sections are those of D-084. | AC-2, AC-5, AC-6, AC-1 but the menus, the name of iWork and the selection |
 | 2 | The menus and Search Commands, by D-085. The context menus by kind wait for step 3. | AC-1 but the selection, AC-3, AC-4 but the context menus, AC-7, AC-8 |
 | 3 | Part 8, first step: the state, the rules (D-086), and the commands that turn off with the pointer in the text, a word selected, nothing selected in a page layout document and a page template being edited. | AC-1 the selection, AC-9, AC-10, AC-11 for those four |
-| 4 | The objects by kind: shapes, lines, images, masks, galleries, movies, sounds, charts, equations, groups, and several together. | AC-11 for those |
+| 4 | The objects by kind: shapes, lines, images, masks, galleries, movies, sounds, charts, equations, groups, and several together, by D-087. The commands Desk lacks for them (the chart items, Remove Background, the placeholders) wait for the phase of their function. | AC-11 for those |
 | 5 | The tables, their cells, rows and columns. | AC-11 for those |
 | 6 | The context menus by kind of selection. | AC-4 the context menus, AC-12, AC-13 |
 
@@ -111,6 +111,9 @@ The register is built in steps, each a pull request.
 - D-086, assumed: the rules are a closed list over the state, and the
   window turns an action on only when what it wanted and the rule both
   hold.
+- D-087, assumed: the commands of objects turn off by the kind, the
+  number and the place of the objects selected; the order commands turn
+  off where Arrange would move nothing.
 - D-085, assumed: the menus take their labels from the register, a place
   may label a command by the place, and Search Commands shows the path
   of the command in Desk and matches the start of each word.
