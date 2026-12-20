@@ -810,7 +810,7 @@ msgstr "Пераносіць тэкст у _ячэйцы"
 
 #: crates/desk-tables/src/main.rs:152
 msgid "_Merge Cells"
-msgstr "_Аб’яднаць ячэйкі"
+msgstr "Аб’яднаць ячэ_йкі"
 
 #: crates/desk-tables/src/main.rs:153
 msgid "_Copy Style"
@@ -2166,7 +2166,7 @@ msgstr "Уставіць"
 
 #: crates/desk-ui/src/commands.rs:447 crates/desk-ui/src/commands.rs:982
 msgid "_Paste"
-msgstr "Уставі_ць"
+msgstr "Ус_тавіць"
 
 #: crates/desk-ui/src/commands.rs:451
 msgid "Paste and match style"
@@ -2372,7 +2372,7 @@ msgstr "Разгрупаваць"
 
 #: crates/desk-ui/src/commands.rs:693
 msgid "_Ungroup"
-msgstr "_Разгрупаваць"
+msgstr "Р_азгрупаваць"
 
 #: crates/desk-ui/src/commands.rs:694
 msgid "Lock"
@@ -2716,7 +2716,7 @@ msgstr ""
 
 #: crates/desk-ui/src/commands.rs:846
 msgid "_Hyperlink"
-msgstr "_Гіперспасылка"
+msgstr "Гіперспас_ылка"
 
 #: crates/desk-ui/src/commands.rs:847
 msgid "Add _Linked Text Box"
@@ -2824,7 +2824,7 @@ msgstr "Ад_люстраваць па вертыкалі"
 
 #: crates/desk-ui/src/commands.rs:873
 msgid "Make _Editable"
-msgstr "Зр_абіць рэдагавальным"
+msgstr "Зрабіць р_эдагавальным"
 
 #: crates/desk-ui/src/commands.rs:874
 msgid "Smoo_th Path"
@@ -2894,11 +2894,11 @@ msgstr "Варыянтаў не знойдзена"
 
 #: crates/desk-ui/src/commands.rs:900
 msgid "_Automatically Update on Open"
-msgstr "Абнаўляць _пры адкрыцці"
+msgstr "Абнаўл_яць пры адкрыцці"
 
 #: crates/desk-ui/src/commands.rs:901
 msgid "Show _Directory Path"
-msgstr "Паказваць _шлях да папкі"
+msgstr "Паказваць шля_х да папкі"
 
 #: crates/desk-ui/src/commands.rs:904
 msgid "Always Show File_name Extension"
@@ -2906,7 +2906,7 @@ msgstr "Заўсёды паказваць пашырэнне _файла"
 
 #: crates/desk-ui/src/commands.rs:906
 msgid "Use as _Sender Field"
-msgstr "Выкарыстоўваць як _поле адпраўніка"
+msgstr "Выкарыстоўваць _як поле адпраўніка"
 
 #: crates/desk-ui/src/commands.rs:907
 msgid "Fill With _My Card"
@@ -3002,7 +3002,7 @@ msgstr "_Справа налева"
 
 #: crates/desk-ui/src/commands.rs:942
 msgid "_Instant Alpha"
-msgstr "_Імгненная альфа"
+msgstr "Імгненна_я альфа"
 
 #: crates/desk-ui/src/commands.rs:943
 msgid "Reapply _Defaults to Selection"
@@ -3166,7 +3166,7 @@ msgstr "_Пра {app}"
 
 #: crates/desk-ui/src/commands.rs:1005
 msgid "_Align Objects"
-msgstr "_Выраўнаваць аб’екты"
+msgstr "Вы_раўнаваць аб’екты"
 
 #: crates/desk-ui/src/commands.rs:1006
 msgid "Mask with S_hape"
@@ -9926,9 +9926,6 @@ msgstr "Каб выключыць адсочванне змен, трэба пр
 msgid "_Writing Tools"
 msgstr "_Інструменты пісьма"
 
-#: crates/desk-ui/src/window.rs:6195
-msgid "T_ransformations"
-msgstr "П_ераўтварэнні"
 
 #: crates/desk-ui/src/window.rs:6196
 msgid "Su_bstitutions"
@@ -10538,3 +10535,19 @@ msgstr[2] "Прапушчана: {what}, у {n} абзацах."
 
 #~ msgid "{author}, {date}"
 #~ msgstr "{author}, {date}"
+
+#: crates/desk-ui/src/window.rs
+msgid "_Font"
+msgstr "_Шрыфт"
+
+#: crates/desk-ui/src/window.rs
+msgid "_Look Up"
+msgstr ""
+
+#: crates/desk-ui/src/window.rs
+msgid "Add _Link…"
+msgstr ""
+
+#: crates/desk-ui/src/window.rs
+msgid "Add _Bookmark"
+msgstr ""

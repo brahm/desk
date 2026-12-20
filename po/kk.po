@@ -2169,7 +2169,7 @@ msgstr "Кірістіріп, стильге сәйкестендіру"
 
 #: crates/desk-ui/src/commands.rs:456
 msgid "Paste and _Match Style"
-msgstr "Кірістірі_п, стильге сәйкестендіру"
+msgstr "Кірістіріп, стильге с_әйкестендіру"
 
 #: crates/desk-ui/src/commands.rs:459
 msgid "Select all"
@@ -2327,7 +2327,7 @@ msgstr "Алдыңғы жоспарға шығару"
 
 #: crates/desk-ui/src/commands.rs:653
 msgid "Bring to _Front"
-msgstr "А_лдыңғы жоспарға шығару"
+msgstr "Алдыңғы жоспа_рға шығару"
 
 #: crates/desk-ui/src/commands.rs:656
 msgid "Bring forward"
@@ -2367,7 +2367,7 @@ msgstr "Топтан шығару"
 
 #: crates/desk-ui/src/commands.rs:693
 msgid "_Ungroup"
-msgstr "_Топтан шығару"
+msgstr "Топтан шы_ғару"
 
 #: crates/desk-ui/src/commands.rs:694
 msgid "Lock"
@@ -2383,7 +2383,7 @@ msgstr "Құлыптан босату"
 
 #: crates/desk-ui/src/commands.rs:702
 msgid "U_nlock"
-msgstr "_Құлыптан босату"
+msgstr "Құлып_тан босату"
 
 #: crates/desk-ui/src/commands.rs:704
 msgid "Nudge the selected objects"
@@ -2711,7 +2711,7 @@ msgstr ""
 
 #: crates/desk-ui/src/commands.rs:846
 msgid "_Hyperlink"
-msgstr "_Гиперсілтеме"
+msgstr "Г_иперсілтеме"
 
 #: crates/desk-ui/src/commands.rs:847
 msgid "Add _Linked Text Box"
@@ -2929,11 +2929,11 @@ msgstr "_Өзгерістерді бақылау"
 
 #: crates/desk-ui/src/commands.rs:916
 msgid "Acc_ept Change"
-msgstr "Ө_згерісті қабылдау"
+msgstr "Өзге_рісті қабылдау"
 
 #: crates/desk-ui/src/commands.rs:917
 msgid "Re_ject Change"
-msgstr "Өзгерісті _қабылдамау"
+msgstr "Өзгерісті қабыл_дамау"
 
 #: crates/desk-ui/src/commands.rs:918 crates/desk-ui/src/window.rs:5574
 msgid "_Accept All Changes"
@@ -2997,7 +2997,7 @@ msgstr "_Оңнан солға"
 
 #: crates/desk-ui/src/commands.rs:942
 msgid "_Instant Alpha"
-msgstr "_Лезде мөлдірлік"
+msgstr "Лезде мөлд_ірлік"
 
 #: crates/desk-ui/src/commands.rs:943
 msgid "Reapply _Defaults to Selection"
@@ -3294,7 +3294,7 @@ msgstr "Біреуін қосу үшін мәтінді белгілеп, «Тү
 
 #: crates/desk-ui/src/comments_page.rs:223
 msgid "_Add Comment"
-msgstr "_Түсіндірме қосу"
+msgstr "Түсіндірм_е қосу"
 
 #: crates/desk-ui/src/comments_page.rs:226
 msgid "Comment on the selection, or on the word at the cursor"
@@ -9416,7 +9416,7 @@ msgstr "Бо_лдырмау: {action}"
 
 #: crates/desk-ui/src/undo_names.rs:340
 msgid "_Undo"
-msgstr "Бол_дырмау"
+msgstr "Болд_ырмау"
 
 #. Translators: as for "_Undo {action}".
 #: crates/desk-ui/src/undo_names.rs:348
@@ -9897,9 +9897,6 @@ msgstr ""
 msgid "_Writing Tools"
 msgstr "Жазу қ_ұралдары"
 
-#: crates/desk-ui/src/window.rs:6195
-msgid "T_ransformations"
-msgstr "Т_үрлендірулер"
 
 #: crates/desk-ui/src/window.rs:6196
 msgid "Su_bstitutions"
@@ -10508,3 +10505,19 @@ msgstr[0] "Алынып тасталды: {what}, {n} абзацта."
 
 #~ msgid "{author}, {date}"
 #~ msgstr "{author}, {date}"
+
+#: crates/desk-ui/src/window.rs
+msgid "_Font"
+msgstr "Қарі_п"
+
+#: crates/desk-ui/src/window.rs
+msgid "_Look Up"
+msgstr ""
+
+#: crates/desk-ui/src/window.rs
+msgid "Add _Link…"
+msgstr ""
+
+#: crates/desk-ui/src/window.rs
+msgid "Add _Bookmark"
+msgstr ""

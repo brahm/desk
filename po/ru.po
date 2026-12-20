@@ -2167,7 +2167,7 @@ msgstr "Вставить"
 
 #: crates/desk-ui/src/commands.rs:447 crates/desk-ui/src/commands.rs:982
 msgid "_Paste"
-msgstr "Вст_авить"
+msgstr "_Вставить"
 
 #: crates/desk-ui/src/commands.rs:451
 msgid "Paste and match style"
@@ -2341,7 +2341,7 @@ msgstr "Переместить вперёд"
 
 #: crates/desk-ui/src/commands.rs:661
 msgid "Bring _Forward"
-msgstr "Переместить _вперёд"
+msgstr "_Переместить вперёд"
 
 #: crates/desk-ui/src/commands.rs:664
 msgid "Send backward"
@@ -2833,7 +2833,7 @@ msgstr "_Сгладить контур"
 
 #: crates/desk-ui/src/commands.rs:875
 msgid "Sha_rpen Path"
-msgstr "Заострить _контур"
+msgstr "Заост_рить контур"
 
 #: crates/desk-ui/src/commands.rs:878
 msgid "_Reset Text and Object Handles"
@@ -2866,7 +2866,7 @@ msgstr "П_ереместить на страницу"
 
 #: crates/desk-ui/src/commands.rs:888
 msgid "Make Background Objects _Selectable"
-msgstr "Сделат_ь фоновые объекты выделяемыми"
+msgstr "Сделать фоновые объе_кты выделяемыми"
 
 #: crates/desk-ui/src/commands.rs:892
 msgid "Make Master _Objects Selectable"
@@ -2903,11 +2903,11 @@ msgstr "Показывать _путь к папке"
 
 #: crates/desk-ui/src/commands.rs:904
 msgid "Always Show File_name Extension"
-msgstr "Всег_да показывать расширение файла"
+msgstr "Всегда показывать расширение фай_ла"
 
 #: crates/desk-ui/src/commands.rs:906
 msgid "Use as _Sender Field"
-msgstr "Использовать как поле _отправителя"
+msgstr "Испо_льзовать как поле отправителя"
 
 #: crates/desk-ui/src/commands.rs:907
 msgid "Fill With _My Card"
@@ -2915,7 +2915,7 @@ msgstr "Заполнит_ь моей карточкой"
 
 #: crates/desk-ui/src/commands.rs:908
 msgid "Single _Line Address"
-msgstr "Адрес _в одну строку"
+msgstr "Адрес в од_ну строку"
 
 #: crates/desk-ui/src/commands.rs:909
 msgid "_Fonts…"
@@ -2935,7 +2935,7 @@ msgstr "_Отслеживать изменения"
 
 #: crates/desk-ui/src/commands.rs:916
 msgid "Acc_ept Change"
-msgstr "_Принять изменение"
+msgstr "Прин_ять изменение"
 
 #: crates/desk-ui/src/commands.rs:917
 msgid "Re_ject Change"
@@ -3003,7 +3003,7 @@ msgstr "Сп_рава налево"
 
 #: crates/desk-ui/src/commands.rs:942
 msgid "_Instant Alpha"
-msgstr "_Мгновенная альфа"
+msgstr "Мгновенная а_льфа"
 
 #: crates/desk-ui/src/commands.rs:943
 msgid "Reapply _Defaults to Selection"
@@ -3131,11 +3131,11 @@ msgstr "Исключить фигуры"
 
 #: crates/desk-ui/src/commands.rs:992
 msgid "_Ignore Spelling"
-msgstr "Пропустить _слово"
+msgstr "Проп_устить слово"
 
 #: crates/desk-ui/src/commands.rs:993
 msgid "_Learn Spelling"
-msgstr "Запомнить сло_во"
+msgstr "Запом_нить слово"
 
 #: crates/desk-ui/src/commands.rs:994
 msgid "Never _Hyphenate"
@@ -3167,7 +3167,7 @@ msgstr "О про_грамме {app}"
 
 #: crates/desk-ui/src/commands.rs:1005
 msgid "_Align Objects"
-msgstr "В_ыровнять объекты"
+msgstr "Выровнят_ь объекты"
 
 #: crates/desk-ui/src/commands.rs:1006
 msgid "Mask with S_hape"
@@ -9939,9 +9939,6 @@ msgstr ""
 msgid "_Writing Tools"
 msgstr "И_нструменты письма"
 
-#: crates/desk-ui/src/window.rs:6195
-msgid "T_ransformations"
-msgstr "Прео_бразования"
 
 #: crates/desk-ui/src/window.rs:6196
 msgid "Su_bstitutions"
@@ -10141,7 +10138,7 @@ msgstr "По _низу"
 
 #: crates/desk-ui/src/window/objects.rs:558
 msgid "_Distribute Objects"
-msgstr "_Распределить объекты"
+msgstr "Распределить об_ъекты"
 
 #: crates/desk-ui/src/window/rename.rs:61
 msgid "Rename"
@@ -10553,3 +10550,19 @@ msgstr[2] "Пропущено: {what}, в {n} абзацах."
 
 #~ msgid "{author}, {date}"
 #~ msgstr "{author}, {date}"
+
+#: crates/desk-ui/src/window.rs
+msgid "_Font"
+msgstr "Шри_фт"
+
+#: crates/desk-ui/src/window.rs
+msgid "_Look Up"
+msgstr ""
+
+#: crates/desk-ui/src/window.rs
+msgid "Add _Link…"
+msgstr ""
+
+#: crates/desk-ui/src/window.rs
+msgid "Add _Bookmark"
+msgstr ""

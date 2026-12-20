@@ -2302,7 +2302,7 @@ msgstr "Провери _документ сада"
 
 #: crates/desk-ui/src/commands.rs:617
 msgid "Dupl_icate"
-msgstr "_Удвостручи"
+msgstr "Удвостру_чи"
 
 #: crates/desk-ui/src/commands.rs:622
 msgid "Choose an image, movie or sound"
@@ -2391,7 +2391,7 @@ msgstr "Откључај"
 
 #: crates/desk-ui/src/commands.rs:702
 msgid "U_nlock"
-msgstr "От_кључај"
+msgstr "Отк_ључај"
 
 #: crates/desk-ui/src/commands.rs:704
 msgid "Nudge the selected objects"
@@ -2823,7 +2823,7 @@ msgstr "Превр_ни водоравно"
 
 #: crates/desk-ui/src/commands.rs:872
 msgid "Flip _Vertically"
-msgstr "_Преврни усправно"
+msgstr "Преврни _усправно"
 
 #: crates/desk-ui/src/commands.rs:873
 msgid "Make _Editable"
@@ -2901,7 +2901,7 @@ msgstr "_Самостално ажурирај при отварању"
 
 #: crates/desk-ui/src/commands.rs:901
 msgid "Show _Directory Path"
-msgstr "Прикажи путању _фасцикле"
+msgstr "Прик_ажи путању фасцикле"
 
 #: crates/desk-ui/src/commands.rs:904
 msgid "Always Show File_name Extension"
@@ -2937,11 +2937,11 @@ msgstr "_Прати измене"
 
 #: crates/desk-ui/src/commands.rs:916
 msgid "Acc_ept Change"
-msgstr "_Прихвати измену"
+msgstr "П_рихвати измену"
 
 #: crates/desk-ui/src/commands.rs:917
 msgid "Re_ject Change"
-msgstr "О_дбиј измену"
+msgstr "Одбиј измен_у"
 
 #: crates/desk-ui/src/commands.rs:918 crates/desk-ui/src/window.rs:5574
 msgid "_Accept All Changes"
@@ -3302,7 +3302,7 @@ msgstr "Изаберите текст и одаберите „Коментар�
 
 #: crates/desk-ui/src/comments_page.rs:223
 msgid "_Add Comment"
-msgstr "_Додај коментар"
+msgstr "Д_одај коментар"
 
 #: crates/desk-ui/src/comments_page.rs:226
 msgid "Comment on the selection, or on the word at the cursor"
@@ -9935,9 +9935,6 @@ msgstr ""
 msgid "_Writing Tools"
 msgstr "Алати за писа_ње"
 
-#: crates/desk-ui/src/window.rs:6195
-msgid "T_ransformations"
-msgstr "Пр_еобликовања"
 
 #: crates/desk-ui/src/window.rs:6196
 msgid "Su_bstitutions"
@@ -10546,3 +10543,19 @@ msgstr[3] "Изостављено: {what}, у {n} пасусу."
 
 #~ msgid "{author}, {date}"
 #~ msgstr "{author}, {date}"
+
+#: crates/desk-ui/src/window.rs
+msgid "_Font"
+msgstr "_Фонт"
+
+#: crates/desk-ui/src/window.rs
+msgid "_Look Up"
+msgstr ""
+
+#: crates/desk-ui/src/window.rs
+msgid "Add _Link…"
+msgstr ""
+
+#: crates/desk-ui/src/window.rs
+msgid "Add _Bookmark"
+msgstr ""

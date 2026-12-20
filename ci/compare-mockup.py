@@ -11,7 +11,8 @@ The screen is a row of docs/mockups/screens.tsv, which gives its picture
 and its size. The app runs as the mockups were drawn: GNOME 51, the Cairo
 renderer and scale 2, on a display of its own. Each --do runs in order
 before the capture: `key:F9` types a key with xdotool, `click:640,30`
-clicks a point of the window in logical pixels, and `action:win.inspector`
+clicks a point of the window in logical pixels, `right-click:640,300`
+clicks it with the secondary button, and `action:win.inspector`
 activates an action of the window.
 
 The capture, a copy of the mockup and a page that shows the two side by
@@ -176,9 +177,10 @@ def compare(args, mockup, width, height):
             kind, _, what = step.partition(":")
             if kind == "key":
                 run("xdotool", "key", what)
-            elif kind == "click":
+            elif kind in ("click", "right-click"):
                 x, _, y = what.partition(",")
-                run("xdotool", "mousemove", str(int(x) * SCALE), str(int(y) * SCALE), "click", "1")
+                button = "1" if kind == "click" else "3"
+                run("xdotool", "mousemove", str(int(x) * SCALE), str(int(y) * SCALE), "click", button)
             elif kind == "action":
                 group, _, action = what.partition(".")
                 path = "/" + IDS[app].replace(".", "/") + ("/window/1" if group == "win" else "")
@@ -187,7 +189,7 @@ def compare(args, mockup, width, height):
                     "--method", "org.gtk.Actions.Activate", action, "[]", "{}",
                 )
             else:
-                sys.exit(f"--do {step}: key:KEY, click:X,Y or action:NAME")
+                sys.exit(f"--do {step}: key:KEY, click:X,Y, right-click:X,Y or action:NAME")
             time.sleep(1.0)
         capture(out / "built.png", width * SCALE, height * SCALE)
     finally:
@@ -206,7 +208,7 @@ def main():
     parser.add_argument("--out", default="/tmp/desk-compare", help="where the captures go")
     parser.add_argument("--lang", default="en", help="the language of the app, as pt_BR")
     parser.add_argument("--open", help="a document to open")
-    parser.add_argument("--do", action="append", default=[], help="key:KEY, click:X,Y or action:NAME, in order")
+    parser.add_argument("--do", action="append", default=[], help="key:KEY, click:X,Y, right-click:X,Y or action:NAME, in order")
     args = parser.parse_args()
     mockup, width, height = screen_row(args.screen)
     if Path(args.out).resolve().is_relative_to(ROOT):

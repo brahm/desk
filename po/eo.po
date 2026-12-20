@@ -2164,7 +2164,7 @@ msgstr "Alglui"
 
 #: crates/desk-ui/src/commands.rs:447 crates/desk-ui/src/commands.rs:982
 msgid "_Paste"
-msgstr "_Alglui"
+msgstr "Alglu_i"
 
 #: crates/desk-ui/src/commands.rs:451
 msgid "Paste and match style"
@@ -2378,7 +2378,7 @@ msgstr "Ŝlosi"
 
 #: crates/desk-ui/src/commands.rs:694
 msgid "_Lock"
-msgstr "Ŝ_losi"
+msgstr "_Ŝlosi"
 
 #: crates/desk-ui/src/commands.rs:697
 msgid "Unlock"
@@ -2609,7 +2609,7 @@ msgstr "_3D-objekto…"
 
 #: crates/desk-ui/src/commands.rs:823
 msgid "Record _Audio…"
-msgstr "Re_gistri sonon…"
+msgstr "Reg_istri sonon…"
 
 #: crates/desk-ui/src/commands.rs:824
 msgid "Image _Gallery"
@@ -2702,7 +2702,7 @@ msgstr "Ĝisdatigi la _enhavtabelon"
 
 #: crates/desk-ui/src/commands.rs:841
 msgid "_Bookmark"
-msgstr "_Legosigno"
+msgstr "Le_gosigno"
 
 #: crates/desk-ui/src/commands.rs:844
 msgid "Manage Bookmark _Suggestions"
@@ -2822,7 +2822,7 @@ msgstr "Speguli _vertikale"
 
 #: crates/desk-ui/src/commands.rs:873
 msgid "Make _Editable"
-msgstr "Fari _redaktebla"
+msgstr "_Fari redaktebla"
 
 #: crates/desk-ui/src/commands.rs:874
 msgid "Smoo_th Path"
@@ -2892,7 +2892,7 @@ msgstr "Neniu diveno trovita"
 
 #: crates/desk-ui/src/commands.rs:900
 msgid "_Automatically Update on Open"
-msgstr "Aŭt_omate ĝisdatigi ĉe malfermo"
+msgstr "Aŭtomate ĝisdatigi _ĉe malfermo"
 
 #: crates/desk-ui/src/commands.rs:901
 msgid "Show _Directory Path"
@@ -2936,7 +2936,7 @@ msgstr "Ak_cepti la ŝanĝon"
 
 #: crates/desk-ui/src/commands.rs:917
 msgid "Re_ject Change"
-msgstr "_Rifuzi la ŝanĝon"
+msgstr "Rifuzi la _ŝanĝon"
 
 #: crates/desk-ui/src/commands.rs:918 crates/desk-ui/src/window.rs:5574
 msgid "_Accept All Changes"
@@ -3000,7 +3000,7 @@ msgstr "De _dekstre maldekstren"
 
 #: crates/desk-ui/src/commands.rs:942
 msgid "_Instant Alpha"
-msgstr "T_uja alfo"
+msgstr "Tu_ja alfo"
 
 #: crates/desk-ui/src/commands.rs:943
 msgid "Reapply _Defaults to Selection"
@@ -3164,11 +3164,11 @@ msgstr "_Pri {app}"
 
 #: crates/desk-ui/src/commands.rs:1005
 msgid "_Align Objects"
-msgstr "Ĝisrandigi _objektojn"
+msgstr "_Ĝisrandigi objektojn"
 
 #: crates/desk-ui/src/commands.rs:1006
 msgid "Mask with S_hape"
-msgstr "Maski per _formo"
+msgstr "Maski per f_ormo"
 
 #: crates/desk-ui/src/commands.rs:1007
 msgid "_Author Color"
@@ -3237,7 +3237,7 @@ msgstr "Formato _de la nombro"
 
 #: crates/desk-ui/src/commands.rs:1023
 msgid "Date and Time _Format"
-msgstr "Formato de dato kaj _horo"
+msgstr "_Formato de dato kaj horo"
 
 #: crates/desk-ui/src/commands.rs:1024
 msgid "Change _Field"
@@ -9934,9 +9934,6 @@ msgstr ""
 msgid "_Writing Tools"
 msgstr "Skribilo_j"
 
-#: crates/desk-ui/src/window.rs:6195
-msgid "T_ransformations"
-msgstr "T_ransformoj"
 
 #: crates/desk-ui/src/window.rs:6196
 msgid "Su_bstitutions"
@@ -10549,3 +10546,19 @@ msgstr[1] "Forlasis {what}, en {n} alineoj."
 
 #~ msgid "{author}, {date}"
 #~ msgstr "{author}, {date}"
+
+#: crates/desk-ui/src/window.rs
+msgid "_Font"
+msgstr "Tipar_o"
+
+#: crates/desk-ui/src/window.rs
+msgid "_Look Up"
+msgstr ""
+
+#: crates/desk-ui/src/window.rs
+msgid "Add _Link…"
+msgstr ""
+
+#: crates/desk-ui/src/window.rs
+msgid "Add _Bookmark"
+msgstr ""

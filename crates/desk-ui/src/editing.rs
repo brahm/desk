@@ -985,6 +985,10 @@ impl TextEditor {
     }
 
     /// The name of the change that Undo takes back, if any (DOC-12).
+    // TODO(B-248): the context menu no longer shows it, as mockup 66
+    // draws; the place of the named Undo in Desk Writer and Desk Slides
+    // is open, and until then only the tests read it.
+    #[cfg_attr(not(test), allow(dead_code))]
     pub fn undo_name(&self) -> Option<String> {
         let state = self.state.borrow();
         let main = state.story.as_ref().and_then(|m| m.main.undo_name());
@@ -996,6 +1000,8 @@ impl TextEditor {
     }
 
     /// The name of the change that Redo brings back, if any.
+    // TODO(B-248): as undo_name; no test reads it either.
+    #[allow(dead_code)]
     pub fn redo_name(&self) -> Option<String> {
         let state = self.state.borrow();
         state
@@ -3184,6 +3190,23 @@ impl TextEditor {
             anchor: Spot::new(index, mistake.range.start),
             focus: Spot::new(index, mistake.range.end),
         });
+    }
+
+    /// The foot of the cursor on the area, where the context menu that a
+    /// key opens points, as GtkTextView puts it; None when the cursor is
+    /// not drawn, as on a selected object.
+    pub fn caret_on_area(&self) -> Option<(f64, f64)> {
+        if self.has_selected_objects() {
+            return None;
+        }
+        let caret = {
+            let state = self.state.borrow();
+            text_nav::caret(&state.layout, state.selection.focus)?
+        };
+        let (x, y, _, h) =
+            self.view
+                .to_area_rect(caret.page, (caret.x, caret.top), (caret.x, caret.bottom))?;
+        Some((x, y + h))
     }
 
     /// The mistake that the selection is, if it is one.

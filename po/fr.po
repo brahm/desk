@@ -2144,7 +2144,7 @@ msgstr "Rétablir"
 
 #: crates/desk-ui/src/commands.rs:445 crates/desk-ui/src/commands.rs:980
 msgid "Cu_t"
-msgstr "Coupe_r"
+msgstr "_Couper"
 
 #: crates/desk-ui/src/commands.rs:445 crates/desk-ui/src/undo_names.rs:204
 msgid "Cut"
@@ -2165,7 +2165,7 @@ msgstr "Coller"
 
 #: crates/desk-ui/src/commands.rs:447 crates/desk-ui/src/commands.rs:982
 msgid "_Paste"
-msgstr "Co_ller"
+msgstr "C_oller"
 
 #: crates/desk-ui/src/commands.rs:451
 msgid "Paste and match style"
@@ -2173,7 +2173,7 @@ msgstr "Coller en adaptant le style"
 
 #: crates/desk-ui/src/commands.rs:456
 msgid "Paste and _Match Style"
-msgstr "_Coller en adaptant le style"
+msgstr "Coller en _adaptant le style"
 
 #: crates/desk-ui/src/commands.rs:459
 msgid "Select all"
@@ -2347,7 +2347,7 @@ msgstr "Reculer"
 
 #: crates/desk-ui/src/commands.rs:669
 msgid "Send _Backward"
-msgstr "Re_culer"
+msgstr "_Reculer"
 
 #: crates/desk-ui/src/commands.rs:672
 msgid "Send to back"
@@ -2355,7 +2355,7 @@ msgstr "Mettre à l’arrière-plan"
 
 #: crates/desk-ui/src/commands.rs:677
 msgid "Send to Bac_k"
-msgstr "Mettre à l’arrière-pla_n"
+msgstr "Mettre à l’arri_ère-plan"
 
 #: crates/desk-ui/src/commands.rs:680 crates/desk-ui/src/undo_names.rs:265
 msgid "Group"
@@ -2703,7 +2703,7 @@ msgstr "Mettre à _jour la table des matières"
 
 #: crates/desk-ui/src/commands.rs:841
 msgid "_Bookmark"
-msgstr "_Signet"
+msgstr "Sig_net"
 
 #: crates/desk-ui/src/commands.rs:844
 msgid "Manage Bookmark _Suggestions"
@@ -2715,7 +2715,7 @@ msgstr ""
 
 #: crates/desk-ui/src/commands.rs:846
 msgid "_Hyperlink"
-msgstr "Lien _hypertexte"
+msgstr "Lien h_ypertexte"
 
 #: crates/desk-ui/src/commands.rs:847
 msgid "Add _Linked Text Box"
@@ -2819,15 +2819,15 @@ msgstr "Retourner _horizontalement"
 
 #: crates/desk-ui/src/commands.rs:872
 msgid "Flip _Vertically"
-msgstr "Reto_urner verticalement"
+msgstr "Retourner vert_icalement"
 
 #: crates/desk-ui/src/commands.rs:873
 msgid "Make _Editable"
-msgstr "_Rendre modifiable"
+msgstr "Re_ndre modifiable"
 
 #: crates/desk-ui/src/commands.rs:874
 msgid "Smoo_th Path"
-msgstr "Li_sser le tracé"
+msgstr "Lisser le trac_é"
 
 #: crates/desk-ui/src/commands.rs:875
 msgid "Sha_rpen Path"
@@ -2913,7 +2913,7 @@ msgstr "Remplir avec ma _fiche"
 
 #: crates/desk-ui/src/commands.rs:908
 msgid "Single _Line Address"
-msgstr "_Adresse sur une seule ligne"
+msgstr "A_dresse sur une seule ligne"
 
 #: crates/desk-ui/src/commands.rs:909
 msgid "_Fonts…"
@@ -2933,7 +2933,7 @@ msgstr "_Suivi des modifications"
 
 #: crates/desk-ui/src/commands.rs:916
 msgid "Acc_ept Change"
-msgstr "Acc_epter la modification"
+msgstr "Accepter la _modification"
 
 #: crates/desk-ui/src/commands.rs:917
 msgid "Re_ject Change"
@@ -3001,7 +3001,7 @@ msgstr "De _droite à gauche"
 
 #: crates/desk-ui/src/commands.rs:942
 msgid "_Instant Alpha"
-msgstr "_Alpha instantané"
+msgstr "Alpha instantan_é"
 
 #: crates/desk-ui/src/commands.rs:943
 msgid "Reapply _Defaults to Selection"
@@ -3129,7 +3129,7 @@ msgstr "Exclure les formes"
 
 #: crates/desk-ui/src/commands.rs:992
 msgid "_Ignore Spelling"
-msgstr "_Ignorer l’orthographe"
+msgstr "Igno_rer l’orthographe"
 
 #: crates/desk-ui/src/commands.rs:993
 msgid "_Learn Spelling"
@@ -3137,7 +3137,7 @@ msgstr "Apprendre l’ort_hographe"
 
 #: crates/desk-ui/src/commands.rs:994
 msgid "Never _Hyphenate"
-msgstr "Ne _jamais couper"
+msgstr "N_e jamais couper"
 
 #: crates/desk-ui/src/commands.rs:995
 msgid "Allow _Hyphenation"
@@ -3165,7 +3165,7 @@ msgstr "À propo_s de {app}"
 
 #: crates/desk-ui/src/commands.rs:1005
 msgid "_Align Objects"
-msgstr "Aligner les o_bjets"
+msgstr "Aligner le_s objets"
 
 #: crates/desk-ui/src/commands.rs:1006
 msgid "Mask with S_hape"
@@ -3242,7 +3242,7 @@ msgstr "_Format de la date et de l’heure"
 
 #: crates/desk-ui/src/commands.rs:1024
 msgid "Change _Field"
-msgstr "Changer le cha_mp"
+msgstr "Chan_ger le champ"
 
 #: crates/desk-ui/src/commands.rs:1025
 msgid "_Sender Field"
@@ -3298,7 +3298,7 @@ msgstr "Sélectionnez du texte et choisissez Commentaire pour en ajouter un."
 
 #: crates/desk-ui/src/comments_page.rs:223
 msgid "_Add Comment"
-msgstr "_Ajouter un commentaire"
+msgstr "Ajouter _un commentaire"
 
 #: crates/desk-ui/src/comments_page.rs:226
 msgid "Comment on the selection, or on the word at the cursor"
@@ -9947,9 +9947,6 @@ msgstr ""
 msgid "_Writing Tools"
 msgstr "_Outils d’écriture"
 
-#: crates/desk-ui/src/window.rs:6195
-msgid "T_ransformations"
-msgstr "Tran_sformations"
 
 #: crates/desk-ui/src/window.rs:6196
 msgid "Su_bstitutions"
@@ -10150,7 +10147,7 @@ msgstr "_Bas"
 
 #: crates/desk-ui/src/window/objects.rs:558
 msgid "_Distribute Objects"
-msgstr "Répartir _les objets"
+msgstr "Répartir les o_bjets"
 
 #: crates/desk-ui/src/window/rename.rs:61
 msgid "Rename"
@@ -10568,3 +10565,19 @@ msgstr[1] "Laissé de côté : {what}, dans {n} paragraphes."
 
 #~ msgid "{author}, {date}"
 #~ msgstr "{author}, {date}"
+
+#: crates/desk-ui/src/window.rs
+msgid "_Font"
+msgstr "Pol_ice"
+
+#: crates/desk-ui/src/window.rs
+msgid "_Look Up"
+msgstr ""
+
+#: crates/desk-ui/src/window.rs
+msgid "Add _Link…"
+msgstr ""
+
+#: crates/desk-ui/src/window.rs
+msgid "Add _Bookmark"
+msgstr ""

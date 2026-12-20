@@ -809,7 +809,7 @@ msgstr "_Ajustar el texto en la celda"
 
 #: crates/desk-tables/src/main.rs:152
 msgid "_Merge Cells"
-msgstr "C_ombinar celdas"
+msgstr "Combinar ce_ldas"
 
 #: crates/desk-tables/src/main.rs:153
 msgid "_Copy Style"
@@ -2173,7 +2173,7 @@ msgstr "Pegar y adaptar al estilo"
 
 #: crates/desk-ui/src/commands.rs:456
 msgid "Paste and _Match Style"
-msgstr "Pegar y _adaptar al estilo"
+msgstr "Pegar y adaptar al est_ilo"
 
 #: crates/desk-ui/src/commands.rs:459
 msgid "Select all"
@@ -2864,11 +2864,11 @@ msgstr "Mover a la _página"
 
 #: crates/desk-ui/src/commands.rs:888
 msgid "Make Background Objects _Selectable"
-msgstr "Hacer _seleccionables los objetos de fondo"
+msgstr "Hacer seleccionables los _objetos de fondo"
 
 #: crates/desk-ui/src/commands.rs:892
 msgid "Make Master _Objects Selectable"
-msgstr "Hacer seleccionables los _objetos maestros"
+msgstr "Hacer seleccionables _los objetos maestros"
 
 #: crates/desk-ui/src/commands.rs:894
 #, fuzzy
@@ -2937,7 +2937,7 @@ msgstr "Acep_tar cambio"
 
 #: crates/desk-ui/src/commands.rs:917
 msgid "Re_ject Change"
-msgstr "Rec_hazar cambio"
+msgstr "Recha_zar cambio"
 
 #: crates/desk-ui/src/commands.rs:918 crates/desk-ui/src/window.rs:5574
 msgid "_Accept All Changes"
@@ -3001,7 +3001,7 @@ msgstr "De _derecha a izquierda"
 
 #: crates/desk-ui/src/commands.rs:942
 msgid "_Instant Alpha"
-msgstr "A_lfa instantáneo"
+msgstr "Alfa _instantáneo"
 
 #: crates/desk-ui/src/commands.rs:943
 msgid "Reapply _Defaults to Selection"
@@ -3129,7 +3129,7 @@ msgstr "Excluir formas"
 
 #: crates/desk-ui/src/commands.rs:992
 msgid "_Ignore Spelling"
-msgstr "_Ignorar ortografía"
+msgstr "Ignorar ortograf_ía"
 
 #: crates/desk-ui/src/commands.rs:993
 msgid "_Learn Spelling"
@@ -3165,11 +3165,11 @@ msgstr "_Acerca de {app}"
 
 #: crates/desk-ui/src/commands.rs:1005
 msgid "_Align Objects"
-msgstr "A_linear objetos"
+msgstr "Alinear objeto_s"
 
 #: crates/desk-ui/src/commands.rs:1006
 msgid "Mask with S_hape"
-msgstr "Máscara _con forma"
+msgstr "M_áscara con forma"
 
 #: crates/desk-ui/src/commands.rs:1007
 msgid "_Author Color"
@@ -3218,7 +3218,7 @@ msgstr "_Estilo de carácter"
 
 #: crates/desk-ui/src/commands.rs:1018
 msgid "L_ist"
-msgstr "L_ista"
+msgstr "Li_sta"
 
 #: crates/desk-ui/src/commands.rs:1019
 msgid "_Line Spacing"
@@ -3242,7 +3242,7 @@ msgstr "_Formato de fecha y hora"
 
 #: crates/desk-ui/src/commands.rs:1024
 msgid "Change _Field"
-msgstr "Cam_biar campo"
+msgstr "Cambia_r campo"
 
 #: crates/desk-ui/src/commands.rs:1025
 msgid "_Sender Field"
@@ -9939,9 +9939,6 @@ msgstr ""
 msgid "_Writing Tools"
 msgstr "_Herramientas de escritura"
 
-#: crates/desk-ui/src/window.rs:6195
-msgid "T_ransformations"
-msgstr "T_ransformaciones"
 
 #: crates/desk-ui/src/window.rs:6196
 msgid "Su_bstitutions"
@@ -10556,3 +10553,19 @@ msgstr[1] "Se omitió: {what}, en {n} párrafos."
 
 #~ msgid "{author}, {date}"
 #~ msgstr "{author}, {date}"
+
+#: crates/desk-ui/src/window.rs
+msgid "_Font"
+msgstr "Tipo _de letra"
+
+#: crates/desk-ui/src/window.rs
+msgid "_Look Up"
+msgstr ""
+
+#: crates/desk-ui/src/window.rs
+msgid "Add _Link…"
+msgstr ""
+
+#: crates/desk-ui/src/window.rs
+msgid "Add _Bookmark"
+msgstr ""

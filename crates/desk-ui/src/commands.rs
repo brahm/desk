@@ -128,6 +128,9 @@ pub struct State {
     pub merged: bool,
     /// The document has a merge field of a recipient.
     pub merge_fields: bool,
+    /// The text at the selection sets attributes over its character
+    /// style, or over none.
+    pub text_overrides: bool,
 }
 
 /// What must hold for a command to run, over the [`State`] (B-168 AC-9).
@@ -206,6 +209,9 @@ pub enum When {
     NoTemplates,
     /// The document has a merge field of a recipient: Mail Merge.
     MergeFields,
+    /// The text sets attributes over its character style: the + of
+    /// Character Styles, which has nothing to keep otherwise.
+    TextOverrides,
 }
 
 impl When {
@@ -243,6 +249,7 @@ impl When {
             When::Phonetic => state.phonetic,
             When::NoTemplates => !state.templates,
             When::MergeFields => state.merge_fields,
+            When::TextOverrides => state.text_overrides,
         }
     }
 }
@@ -1236,6 +1243,8 @@ pub const SHARED: &[Command] = &[
     Command::menu("win.page-templates", n_("Page _Templates…")),
     Command::menu("win.reapply-page-template", n_("_Reapply Page Template")),
     Command::menu("win.mail-merge", n_("_Mail Merge…")).when(When::MergeFields),
+    Command::menu("win.new-character-style", n_("_New Style from Selection"))
+        .when(When::TextOverrides),
     Command::menu("app.about", n_("_About {app}")),
     // The commands of an action with a parameter: the items of the menus
     // are its values, under its label, or named by what they go to.
@@ -1897,6 +1906,7 @@ mod tests {
             "insert-merge-field",
             "insert-sender-field",
             "new-object-style",
+            "new-character-style",
         ] {
             assert!(rules.contains_key(action), "{action} has no rule");
         }

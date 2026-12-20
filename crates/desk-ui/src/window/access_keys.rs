@@ -27,22 +27,9 @@ const WRITER: Profile = Profile {
 
 const SLIDES: Profile = crate::profile::tests::profile("Desk Slides", crate::ContainerKind::Slides);
 
-/// The states of Undo and Redo: with the name of a change or without.
-const HISTORY: [(Option<&str>, Option<&str>); 4] = [
-    (None, None),
-    (Some("Typing"), None),
-    (None, Some("Typing")),
-    (Some("Typing"), Some("Typing")),
-];
-
 /// The context menu of text with its sections filled as one state of the
 /// text at the cursor fills them.
-fn context(
-    slides: bool,
-    hyphenate: Option<bool>,
-    field: Option<&Field>,
-    (undo, redo): (Option<&str>, Option<&str>),
-) -> gio::Menu {
+fn context(slides: bool, hyphenate: Option<bool>, field: Option<&Field>) -> gio::Menu {
     let menu = context_menu(slides);
     // A misspelled word with a guess.
     menu.guesses.append_item(&commands::item("win.none"));
@@ -61,15 +48,10 @@ fn context(
             &|_, _| {},
         );
     }
-    let name = |n: Option<&str>| n.map(tr);
-    menu.undo.append(
-        Some(&crate::undo_names::undo_label(name(undo).as_deref())),
-        Some("win.undo"),
-    );
-    menu.undo.append(
-        Some(&crate::undo_names::redo_label(name(redo).as_deref())),
-        Some("win.redo"),
-    );
+    menu.change
+        .append_item(&commands::item("win.accept-change"));
+    menu.change
+        .append_item(&commands::item("win.reject-change"));
     menu.menu
 }
 
@@ -157,13 +139,26 @@ fn menus() -> Vec<(String, gio::MenuModel)> {
         ];
         for hyphenate in [None, Some(true), Some(false)] {
             for field in &fields {
-                for history in HISTORY {
-                    add(
-                        &format!("{app} context menu ({hyphenate:?}, {field:?}, {history:?})"),
-                        context(slides, hyphenate, field.as_ref(), history),
-                    );
-                }
+                add(
+                    &format!("{app} context menu ({hyphenate:?}, {field:?})"),
+                    context(slides, hyphenate, field.as_ref()),
+                );
             }
+        }
+        // The menus of the other kinds of selection, with every section.
+        let every = crate::commands::State {
+            shapes: 1,
+            images: 1,
+            text_box: true,
+            ..Default::default()
+        };
+        let kinds: [(&str, &dyn Fn() -> gio::Menu); 3] = [
+            ("cells", &|| cells_menu(slides)),
+            ("objects", &|| objects_menu(&every)),
+            ("page", &|| page_menu(slides)),
+        ];
+        for (kind, menu) in kinds {
+            add(&format!("{app} context menu of {kind}"), menu());
         }
     }
     add("Slides Add Slide", slides::add_slide_menu());
@@ -248,6 +243,12 @@ fn by_function() -> Vec<(String, Vec<String>)> {
 const MENU_PARTS: &[&str] = &[
     "context_menu",
     "fill_undo",
+    "fill_change",
+    "cells_menu",
+    "objects_menu",
+    "page_menu",
+    "placing_menu",
+    "mask_menu",
     "fill_guesses",
     "fill_hyphenation",
     "spelling_items",
@@ -504,5 +505,49 @@ fn b168_ac3_every_action_of_the_menus_is_in_the_register() {
         missing.is_empty(),
         "not in the register:\n{}",
         missing.join("\n")
+    );
+}
+
+#[test]
+fn b245_no_menu_has_two_submenus_of_one_label() {
+    // A popover names each submenu by its label, so the second of two
+    // submenus called alike opens the first (B-245).
+    fn submenus(model: &gio::MenuModel, out: &mut Vec<String>) {
+        for i in 0..model.n_items() {
+            if let Some(section) = model.item_link(i, "section") {
+                submenus(&section, out);
+            }
+            if let Some(submenu) = model.item_link(i, "submenu") {
+                if let Some(label) = model
+                    .item_attribute_value(i, "label", Some(glib::VariantTy::STRING))
+                    .and_then(|v| v.get::<String>())
+                {
+                    out.push(label);
+                }
+                submenus(&submenu, out);
+            }
+        }
+    }
+    let twice = crate::with_gtk(|| {
+        let mut twice = Vec::new();
+        for (name, menu) in menus() {
+            let mut labels = Vec::new();
+            submenus(&menu, &mut labels);
+            labels.sort();
+            for pair in labels.windows(2).filter(|p| p[0] == p[1]) {
+                twice.push(format!("{name}: {}", pair[0]));
+            }
+        }
+        twice
+    });
+    let Some(mut twice) = twice else {
+        assert!(std::env::var_os("CI").is_none(), "no display in CI");
+        return;
+    };
+    twice.dedup();
+    assert!(
+        twice.is_empty(),
+        "two submenus of one label:\n{}",
+        twice.join("\n")
     );
 }

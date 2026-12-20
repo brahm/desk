@@ -2159,7 +2159,7 @@ msgstr "Kopieren"
 #: crates/desk-ui/src/commands.rs:446 crates/desk-ui/src/commands.rs:981
 #: crates/desk-ui/src/warnings.rs:82
 msgid "_Copy"
-msgstr "_Kopieren"
+msgstr "K_opieren"
 
 #: crates/desk-ui/src/commands.rs:447 crates/desk-ui/src/undo_names.rs:141
 msgid "Paste"
@@ -2199,7 +2199,7 @@ msgstr "Sonderzeichen"
 
 #: crates/desk-ui/src/commands.rs:480
 msgid "Special _Characters…"
-msgstr "S_onderzeichen …"
+msgstr "So_nderzeichen …"
 
 #: crates/desk-ui/src/commands.rs:481
 #, fuzzy
@@ -2280,7 +2280,7 @@ msgstr "Stil einsetzen"
 
 #: crates/desk-ui/src/commands.rs:579
 msgid "Paste Sty_le"
-msgstr "Stil ei_nsetzen"
+msgstr "S_til einsetzen"
 
 #: crates/desk-ui/src/commands.rs:581
 msgid "Apply the style of the key"
@@ -2308,7 +2308,7 @@ msgstr "Ein Bild, einen Film oder einen Ton wählen"
 
 #: crates/desk-ui/src/commands.rs:627 crates/desk-ui/src/window/header.rs:285
 msgid "_Image, Movie or Sound…"
-msgstr "_Bild, Film oder Ton …"
+msgstr "Bild, Film _oder Ton …"
 
 #: crates/desk-ui/src/commands.rs:628 crates/desk-ui/src/fill_rows.rs:163
 msgid "Choose…"
@@ -2341,7 +2341,7 @@ msgstr "Eine Ebene nach vorne"
 
 #: crates/desk-ui/src/commands.rs:661
 msgid "Bring _Forward"
-msgstr "Eine _Ebene nach vorne"
+msgstr "Eine Ebene na_ch vorne"
 
 #: crates/desk-ui/src/commands.rs:664
 msgid "Send backward"
@@ -2357,7 +2357,7 @@ msgstr "Ganz nach hinten"
 
 #: crates/desk-ui/src/commands.rs:677
 msgid "Send to Bac_k"
-msgstr "In den _Hintergrund"
+msgstr "In den Hin_tergrund"
 
 #: crates/desk-ui/src/commands.rs:680 crates/desk-ui/src/undo_names.rs:265
 msgid "Group"
@@ -2365,7 +2365,7 @@ msgstr "Gruppieren"
 
 #: crates/desk-ui/src/commands.rs:685
 msgid "_Group"
-msgstr "_Gruppieren"
+msgstr "Gru_ppieren"
 
 #: crates/desk-ui/src/commands.rs:688 crates/desk-ui/src/undo_names.rs:284
 msgid "Ungroup"
@@ -2373,7 +2373,7 @@ msgstr "Gruppierung aufheben"
 
 #: crates/desk-ui/src/commands.rs:693
 msgid "_Ungroup"
-msgstr "Gr_uppierung aufheben"
+msgstr "_Gruppierung aufheben"
 
 #: crates/desk-ui/src/commands.rs:694
 msgid "Lock"
@@ -2381,7 +2381,7 @@ msgstr "Sperren"
 
 #: crates/desk-ui/src/commands.rs:694
 msgid "_Lock"
-msgstr "S_perren"
+msgstr "Spe_rren"
 
 #: crates/desk-ui/src/commands.rs:697
 msgid "Unlock"
@@ -2483,7 +2483,7 @@ msgstr "Neue Folie"
 
 #: crates/desk-ui/src/commands.rs:781
 msgid "_New Slide"
-msgstr "_Neue Folie"
+msgstr "Neue Fol_ie"
 
 #: crates/desk-ui/src/commands.rs:784
 #, fuzzy
@@ -2689,7 +2689,7 @@ msgstr "Date_iname"
 
 #: crates/desk-ui/src/commands.rs:837
 msgid "Foot_note"
-msgstr "Fuß_note"
+msgstr "Fu_ßnote"
 
 #: crates/desk-ui/src/commands.rs:838
 msgid "Ne_xt Note"
@@ -2833,7 +2833,7 @@ msgstr "Pfad g_lätten"
 
 #: crates/desk-ui/src/commands.rs:875
 msgid "Sha_rpen Path"
-msgstr "Pfad s_chärfen"
+msgstr "Pfad sch_ärfen"
 
 #: crates/desk-ui/src/commands.rs:878
 msgid "_Reset Text and Object Handles"
@@ -2853,7 +2853,7 @@ msgstr "In „Meine Formen“ speichern …"
 
 #: crates/desk-ui/src/commands.rs:883
 msgid "Move to Section _Master"
-msgstr "Zum Abschnittsmas_ter bewegen"
+msgstr "Zu_m Abschnittsmaster bewegen"
 
 #: crates/desk-ui/src/commands.rs:884
 #, fuzzy
@@ -2879,7 +2879,7 @@ msgstr "Master_objekte auswählbar machen"
 
 #: crates/desk-ui/src/commands.rs:896 crates/desk-ui/src/review_bar.rs:81
 msgid "_Highlight"
-msgstr "He_rvorheben"
+msgstr "Hervorhe_ben"
 
 #: crates/desk-ui/src/commands.rs:897
 msgid "_Remove Highlights and Comments"
@@ -2899,7 +2899,7 @@ msgstr "Beim Öffnen _automatisch aktualisieren"
 
 #: crates/desk-ui/src/commands.rs:901
 msgid "Show _Directory Path"
-msgstr "Verzeichnisp_fad anzeigen"
+msgstr "Verzeichnispfad _anzeigen"
 
 #: crates/desk-ui/src/commands.rs:904
 msgid "Always Show File_name Extension"
@@ -2915,7 +2915,7 @@ msgstr "_Mit meiner Karte füllen"
 
 #: crates/desk-ui/src/commands.rs:908
 msgid "Single _Line Address"
-msgstr "Adresse i_n einer Zeile"
+msgstr "Adresse in einer Zei_le"
 
 #: crates/desk-ui/src/commands.rs:909
 msgid "_Fonts…"
@@ -2935,11 +2935,11 @@ msgstr "Änderungen _nachverfolgen"
 
 #: crates/desk-ui/src/commands.rs:916
 msgid "Acc_ept Change"
-msgstr "Änderung _annehmen"
+msgstr "Än_derung annehmen"
 
 #: crates/desk-ui/src/commands.rs:917
 msgid "Re_ject Change"
-msgstr "Änderung ab_lehnen"
+msgstr "_Änderung ablehnen"
 
 #: crates/desk-ui/src/commands.rs:918 crates/desk-ui/src/window.rs:5574
 msgid "_Accept All Changes"
@@ -3135,7 +3135,7 @@ msgstr "Rechtschreibung _ignorieren"
 
 #: crates/desk-ui/src/commands.rs:993
 msgid "_Learn Spelling"
-msgstr "Rechtschreibu_ng lernen"
+msgstr "Rechtschreibung _lernen"
 
 #: crates/desk-ui/src/commands.rs:994
 msgid "Never _Hyphenate"
@@ -9963,9 +9963,6 @@ msgstr ""
 msgid "_Writing Tools"
 msgstr "Schreib_werkzeuge"
 
-#: crates/desk-ui/src/window.rs:6195
-msgid "T_ransformations"
-msgstr "Transf_ormationen"
 
 #: crates/desk-ui/src/window.rs:6196
 msgid "Su_bstitutions"
@@ -10167,7 +10164,7 @@ msgstr "_Unten"
 
 #: crates/desk-ui/src/window/objects.rs:558
 msgid "_Distribute Objects"
-msgstr "Objekte ve_rteilen"
+msgstr "Ob_jekte verteilen"
 
 #: crates/desk-ui/src/window/rename.rs:61
 msgid "Rename"
@@ -10588,3 +10585,19 @@ msgstr[1] "Ausgelassen: {what}, in {n} Absätzen."
 
 #~ msgid "{author}, {date}"
 #~ msgstr "{author}, {date}"
+
+#: crates/desk-ui/src/window.rs
+msgid "_Font"
+msgstr "Schri_ft"
+
+#: crates/desk-ui/src/window.rs
+msgid "_Look Up"
+msgstr ""
+
+#: crates/desk-ui/src/window.rs
+msgid "Add _Link…"
+msgstr ""
+
+#: crates/desk-ui/src/window.rs
+msgid "Add _Bookmark"
+msgstr ""

@@ -2389,7 +2389,7 @@ msgstr "Odblokuj"
 
 #: crates/desk-ui/src/commands.rs:702
 msgid "U_nlock"
-msgstr "Odblok_uj"
+msgstr "Odbloku_j"
 
 #: crates/desk-ui/src/commands.rs:704
 msgid "Nudge the selected objects"
@@ -2705,7 +2705,7 @@ msgstr "Aktualizuj spis treś_ci"
 
 #: crates/desk-ui/src/commands.rs:841
 msgid "_Bookmark"
-msgstr "Zakła_dka"
+msgstr "Zak_ładka"
 
 #: crates/desk-ui/src/commands.rs:844
 msgid "Manage Bookmark _Suggestions"
@@ -2717,7 +2717,7 @@ msgstr ""
 
 #: crates/desk-ui/src/commands.rs:846
 msgid "_Hyperlink"
-msgstr "_Hiperłącze"
+msgstr "Hiperł_ącze"
 
 #: crates/desk-ui/src/commands.rs:847
 msgid "Add _Linked Text Box"
@@ -2825,7 +2825,7 @@ msgstr "Odwróć w p_ionie"
 
 #: crates/desk-ui/src/commands.rs:873
 msgid "Make _Editable"
-msgstr "Umożliwij _edycję"
+msgstr "Umożliwij edycj_ę"
 
 #: crates/desk-ui/src/commands.rs:874
 msgid "Smoo_th Path"
@@ -2853,7 +2853,7 @@ msgstr "Zapisz w Moich kształtach…"
 
 #: crates/desk-ui/src/commands.rs:883
 msgid "Move to Section _Master"
-msgstr "Przenieś do wzorca sekc_ji"
+msgstr "Przenie_ś do wzorca sekcji"
 
 #: crates/desk-ui/src/commands.rs:884
 #, fuzzy
@@ -2899,15 +2899,15 @@ msgstr "Aktuali_zuj przy otwieraniu"
 
 #: crates/desk-ui/src/commands.rs:901
 msgid "Show _Directory Path"
-msgstr "P_okaż ścieżkę katalogu"
+msgstr "Pokaż ścieżkę _katalogu"
 
 #: crates/desk-ui/src/commands.rs:904
 msgid "Always Show File_name Extension"
-msgstr "Z_awsze pokazuj rozszerzenie nazwy pliku"
+msgstr "_Zawsze pokazuj rozszerzenie nazwy pliku"
 
 #: crates/desk-ui/src/commands.rs:906
 msgid "Use as _Sender Field"
-msgstr "Użyj j_ako pola nadawcy"
+msgstr "U_żyj jako pola nadawcy"
 
 #: crates/desk-ui/src/commands.rs:907
 msgid "Fill With _My Card"
@@ -2935,7 +2935,7 @@ msgstr "Ś_ledź zmiany"
 
 #: crates/desk-ui/src/commands.rs:916
 msgid "Acc_ept Change"
-msgstr "_Akceptuj zmianę"
+msgstr "Akceptuj zmian_ę"
 
 #: crates/desk-ui/src/commands.rs:917
 msgid "Re_ject Change"
@@ -3139,11 +3139,11 @@ msgstr "Doda_j do słownika"
 
 #: crates/desk-ui/src/commands.rs:994
 msgid "Never _Hyphenate"
-msgstr "Nigdy nie dzie_l"
+msgstr "Nigdy nie _dziel"
 
 #: crates/desk-ui/src/commands.rs:995
 msgid "Allow _Hyphenation"
-msgstr "Pozwó_l dzielić"
+msgstr "Pozw_ól dzielić"
 
 #: crates/desk-ui/src/commands.rs:996
 msgid "Set Pass_word…"
@@ -3300,7 +3300,7 @@ msgstr "Zaznacz tekst i wybierz Komentarz, aby go dodać."
 
 #: crates/desk-ui/src/comments_page.rs:223
 msgid "_Add Comment"
-msgstr "_Dodaj komentarz"
+msgstr "Dodaj kome_ntarz"
 
 #: crates/desk-ui/src/comments_page.rs:226
 msgid "Comment on the selection, or on the word at the cursor"
@@ -9936,9 +9936,6 @@ msgstr ""
 msgid "_Writing Tools"
 msgstr "Na_rzędzia pisania"
 
-#: crates/desk-ui/src/window.rs:6195
-msgid "T_ransformations"
-msgstr "Przekształce_nia"
 
 #: crates/desk-ui/src/window.rs:6196
 msgid "Su_bstitutions"
@@ -10138,7 +10135,7 @@ msgstr "Do _dołu"
 
 #: crates/desk-ui/src/window/objects.rs:558
 msgid "_Distribute Objects"
-msgstr "Rozłóż o_biekty"
+msgstr "Rozłó_ż obiekty"
 
 #: crates/desk-ui/src/window/rename.rs:61
 msgid "Rename"
@@ -10550,3 +10547,19 @@ msgstr[2] "Pominięto {what}, w {n} akapitach."
 
 #~ msgid "{author}, {date}"
 #~ msgstr "{author}, {date}"
+
+#: crates/desk-ui/src/window.rs
+msgid "_Font"
+msgstr "Czcionk_a"
+
+#: crates/desk-ui/src/window.rs
+msgid "_Look Up"
+msgstr ""
+
+#: crates/desk-ui/src/window.rs
+msgid "Add _Link…"
+msgstr ""
+
+#: crates/desk-ui/src/window.rs
+msgid "Add _Bookmark"
+msgstr ""

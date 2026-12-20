@@ -80,7 +80,7 @@ phase starts.
 | Row | What is unread | Where and how | Phase |
 | --- | --- | --- | --- |
 | B-134 | The rest of Pages 16.0: the pane of a web video | The Mac, by controlling its screen. The items shown only with Option held follow D-062, the names of the pictograms D-063, and the keys with no menu item come from the guide | C1 |
-| B-157 | Keynote 16.0: the state of the menus with a movie selected; the topics of the guide that did not download | The Mac, in the same session as B-134. The guide is read on help.apple.com | C1 |
+| B-157 | Keynote 16.0: the state of the menus with a movie selected | The Mac, in the same session as B-134 | C1 |
 | B-158 | Keynote 16.0: the lists of stroke styles and line ends, the Adjust Image and Colors windows, the context menus of a line, an equation, a sound, a drawing and the headers of a table, hyphenation, Record Slideshow and live video | The Mac. The maker allows the microphone and the camera for the two recordings. The pointer over a handle follows D-062 | C2 |
 | B-116 | Whether Pages refuses to delete a style of its Blank template | The Mac | C3 |
 | B-161 | Keynote 16.0: the formula editor and the Functions browser on a slide, the chart data editor, the controls of a pie, a 3D and an interactive chart, a table pasted from Pages or Numbers | The Mac | C4 |

@@ -2165,7 +2165,7 @@ msgstr "Enganxa"
 
 #: crates/desk-ui/src/commands.rs:447 crates/desk-ui/src/commands.rs:982
 msgid "_Paste"
-msgstr "E_nganxa"
+msgstr "Engan_xa"
 
 #: crates/desk-ui/src/commands.rs:451
 msgid "Paste and match style"
@@ -2173,7 +2173,7 @@ msgstr "Enganxa i adapta a l’estil"
 
 #: crates/desk-ui/src/commands.rs:456
 msgid "Paste and _Match Style"
-msgstr "Engan_xa i adapta a l’estil"
+msgstr "E_nganxa i adapta a l’estil"
 
 #: crates/desk-ui/src/commands.rs:459
 msgid "Select all"
@@ -2347,7 +2347,7 @@ msgstr "Envia enrere"
 
 #: crates/desk-ui/src/commands.rs:669
 msgid "Send _Backward"
-msgstr "Envia en_rere"
+msgstr "Envi_a enrere"
 
 #: crates/desk-ui/src/commands.rs:672
 msgid "Send to back"
@@ -2355,7 +2355,7 @@ msgstr "Envia al fons"
 
 #: crates/desk-ui/src/commands.rs:677
 msgid "Send to Bac_k"
-msgstr "Envia a_l fons"
+msgstr "Envia al fon_s"
 
 #: crates/desk-ui/src/commands.rs:680 crates/desk-ui/src/undo_names.rs:265
 msgid "Group"
@@ -2827,7 +2827,7 @@ msgstr "Fes _editable"
 
 #: crates/desk-ui/src/commands.rs:874
 msgid "Smoo_th Path"
-msgstr "Su_avitza el camí"
+msgstr "Suavitza el cam_í"
 
 #: crates/desk-ui/src/commands.rs:875
 msgid "Sha_rpen Path"
@@ -2839,7 +2839,7 @@ msgstr "Restablei_x les nanses del text i dels objectes"
 
 #: crates/desk-ui/src/commands.rs:880
 msgid "Un_mask"
-msgstr "_Treu la màscara"
+msgstr "Treu la m_àscara"
 
 #: crates/desk-ui/src/commands.rs:881 crates/desk-ui/src/undo_names.rs:115
 msgid "Break Apart"
@@ -2864,7 +2864,7 @@ msgstr "_Mou a la pàgina"
 
 #: crates/desk-ui/src/commands.rs:888
 msgid "Make Background Objects _Selectable"
-msgstr "Fes _seleccionables els objectes de fons"
+msgstr "Fes seleccionables els objec_tes de fons"
 
 #: crates/desk-ui/src/commands.rs:892
 msgid "Make Master _Objects Selectable"
@@ -2893,7 +2893,7 @@ msgstr "No s’han trobat suggeriments"
 
 #: crates/desk-ui/src/commands.rs:900
 msgid "_Automatically Update on Open"
-msgstr "_Actualitza automàticament en obrir"
+msgstr "Actualitza auto_màticament en obrir"
 
 #: crates/desk-ui/src/commands.rs:901
 msgid "Show _Directory Path"
@@ -2937,7 +2937,7 @@ msgstr "Acc_epta el canvi"
 
 #: crates/desk-ui/src/commands.rs:917
 msgid "Re_ject Change"
-msgstr "Re_butja el canvi"
+msgstr "Rebut_ja el canvi"
 
 #: crates/desk-ui/src/commands.rs:918 crates/desk-ui/src/window.rs:5574
 msgid "_Accept All Changes"
@@ -9453,7 +9453,7 @@ msgstr "_Desfés: {action}"
 
 #: crates/desk-ui/src/undo_names.rs:340
 msgid "_Undo"
-msgstr "_Desfés"
+msgstr "Desf_és"
 
 #. Translators: as for "_Undo {action}".
 #: crates/desk-ui/src/undo_names.rs:348
@@ -9949,13 +9949,10 @@ msgstr ""
 msgid "_Writing Tools"
 msgstr "Eines d’es_criptura"
 
-#: crates/desk-ui/src/window.rs:6195
-msgid "T_ransformations"
-msgstr "T_ransformacions"
 
 #: crates/desk-ui/src/window.rs:6196
 msgid "Su_bstitutions"
-msgstr "Su_bstitucions"
+msgstr "Substitu_cions"
 
 #: crates/desk-ui/src/window.rs:6198
 msgid "_Arrange"
@@ -10569,3 +10566,27 @@ msgstr[1] "S’ha omès: {what}, en {n} paràgrafs."
 
 #~ msgid "{author}, {date}"
 #~ msgstr "{author}, {date}"
+
+#: crates/desk-ui/src/window.rs
+msgid "_Font"
+msgstr "Ti_pus de lletra"
+
+#: crates/desk-ui/src/window.rs
+msgid "_Look Up"
+msgstr ""
+
+#: crates/desk-ui/src/commands.rs
+msgid "Autofill _Down"
+msgstr "Emplena cap a_vall"
+
+#: crates/desk-ui/src/commands.rs
+msgid "Autofill _Right"
+msgstr "_Emplena cap a la dreta"
+
+#: crates/desk-ui/src/window.rs
+msgid "Add _Link…"
+msgstr ""
+
+#: crates/desk-ui/src/window.rs
+msgid "Add _Bookmark"
+msgstr ""

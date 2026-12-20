@@ -2167,7 +2167,7 @@ msgstr "Вставити"
 
 #: crates/desk-ui/src/commands.rs:447 crates/desk-ui/src/commands.rs:982
 msgid "_Paste"
-msgstr "Вст_авити"
+msgstr "В_ставити"
 
 #: crates/desk-ui/src/commands.rs:451
 msgid "Paste and match style"
@@ -2183,7 +2183,7 @@ msgstr "Виділити все"
 
 #: crates/desk-ui/src/commands.rs:464 crates/desk-ui/src/commands.rs:985
 msgid "Select _All"
-msgstr "Виділити в_се"
+msgstr "Виді_лити все"
 
 #: crates/desk-ui/src/commands.rs:467
 msgid "Deselect all"
@@ -2821,11 +2821,11 @@ msgstr "Віддзеркалити по _горизонталі"
 
 #: crates/desk-ui/src/commands.rs:872
 msgid "Flip _Vertically"
-msgstr "Віддзеркалити по _вертикалі"
+msgstr "Віддзеркал_ити по вертикалі"
 
 #: crates/desk-ui/src/commands.rs:873
 msgid "Make _Editable"
-msgstr "Зроб_ити редагованим"
+msgstr "Зро_бити редагованим"
 
 #: crates/desk-ui/src/commands.rs:874
 msgid "Smoo_th Path"
@@ -2899,7 +2899,7 @@ msgstr "Автоматично _оновлювати при відкритті"
 
 #: crates/desk-ui/src/commands.rs:901
 msgid "Show _Directory Path"
-msgstr "Показувати _шлях до теки"
+msgstr "П_оказувати шлях до теки"
 
 #: crates/desk-ui/src/commands.rs:904
 msgid "Always Show File_name Extension"
@@ -2935,7 +2935,7 @@ msgstr "В_ідстежувати зміни"
 
 #: crates/desk-ui/src/commands.rs:916
 msgid "Acc_ept Change"
-msgstr "_Прийняти зміну"
+msgstr "Прий_няти зміну"
 
 #: crates/desk-ui/src/commands.rs:917
 msgid "Re_ject Change"
@@ -3003,7 +3003,7 @@ msgstr "_Справа наліво"
 
 #: crates/desk-ui/src/commands.rs:942
 msgid "_Instant Alpha"
-msgstr "М_иттєва альфа"
+msgstr "Миттєва ал_ьфа"
 
 #: crates/desk-ui/src/commands.rs:943
 msgid "Reapply _Defaults to Selection"
@@ -9921,9 +9921,6 @@ msgstr "Щоб вимкнути відстеження змін, треба пр
 msgid "_Writing Tools"
 msgstr "_Інструменти письма"
 
-#: crates/desk-ui/src/window.rs:6195
-msgid "T_ransformations"
-msgstr "Пере_творення"
 
 #: crates/desk-ui/src/window.rs:6196
 msgid "Su_bstitutions"
@@ -10532,3 +10529,19 @@ msgstr[2] "Пропущено {what}, в {n} абзацах."
 
 #~ msgid "{author}, {date}"
 #~ msgstr "{author}, {date}"
+
+#: crates/desk-ui/src/window.rs
+msgid "_Font"
+msgstr "_Шрифт"
+
+#: crates/desk-ui/src/window.rs
+msgid "_Look Up"
+msgstr ""
+
+#: crates/desk-ui/src/window.rs
+msgid "Add _Link…"
+msgstr ""
+
+#: crates/desk-ui/src/window.rs
+msgid "Add _Bookmark"
+msgstr ""

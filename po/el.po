@@ -810,7 +810,7 @@ msgstr "Αναδίπλωση _κειμένου στο κελί"
 
 #: crates/desk-tables/src/main.rs:152
 msgid "_Merge Cells"
-msgstr "_Συγχώνευση κελιών"
+msgstr "Συγχ_ώνευση κελιών"
 
 #: crates/desk-tables/src/main.rs:153
 msgid "_Copy Style"
@@ -2158,7 +2158,7 @@ msgstr "Αντιγραφή"
 #: crates/desk-ui/src/commands.rs:446 crates/desk-ui/src/commands.rs:981
 #: crates/desk-ui/src/warnings.rs:82
 msgid "_Copy"
-msgstr "Αν_τιγραφή"
+msgstr "Αντιγραφ_ή"
 
 #: crates/desk-ui/src/commands.rs:447 crates/desk-ui/src/undo_names.rs:141
 msgid "Paste"
@@ -2348,7 +2348,7 @@ msgstr "Μεταφορά ένα επίπεδο πίσω"
 
 #: crates/desk-ui/src/commands.rs:669
 msgid "Send _Backward"
-msgstr "Μεταφορά ένα επίπεδο _πίσω"
+msgstr "Μεταφορά _ένα επίπεδο πίσω"
 
 #: crates/desk-ui/src/commands.rs:672
 msgid "Send to back"
@@ -2388,7 +2388,7 @@ msgstr "Ξεκλείδωμα"
 
 #: crates/desk-ui/src/commands.rs:702
 msgid "U_nlock"
-msgstr "Ξε_κλείδωμα"
+msgstr "Ξ_εκλείδωμα"
 
 #: crates/desk-ui/src/commands.rs:704
 msgid "Nudge the selected objects"
@@ -2704,7 +2704,7 @@ msgstr "Ε_νημέρωση πίνακα περιεχομένων"
 
 #: crates/desk-ui/src/commands.rs:841
 msgid "_Bookmark"
-msgstr "_Σελιδοδείκτης"
+msgstr "Σελιδοδείκτη_ς"
 
 #: crates/desk-ui/src/commands.rs:844
 msgid "Manage Bookmark _Suggestions"
@@ -2716,7 +2716,7 @@ msgstr ""
 
 #: crates/desk-ui/src/commands.rs:846
 msgid "_Hyperlink"
-msgstr "Υπερσύνδεσ_μος"
+msgstr "Υπερσ_ύνδεσμος"
 
 #: crates/desk-ui/src/commands.rs:847
 msgid "Add _Linked Text Box"
@@ -2824,7 +2824,7 @@ msgstr "Κατακόρυφη α_ναστροφή"
 
 #: crates/desk-ui/src/commands.rs:873
 msgid "Make _Editable"
-msgstr "Μετατ_ροπή σε επεξεργάσιμο"
+msgstr "Μετατρο_πή σε επεξεργάσιμο"
 
 #: crates/desk-ui/src/commands.rs:874
 msgid "Smoo_th Path"
@@ -2861,7 +2861,7 @@ msgstr "Μετακίνηση στο υπόδειγμα της ενότητας"
 
 #: crates/desk-ui/src/commands.rs:885
 msgid "Move to _Page"
-msgstr "Μ_ετακίνηση στη σελίδα"
+msgstr "Μετα_κίνηση στη σελίδα"
 
 #: crates/desk-ui/src/commands.rs:888
 msgid "Make Background Objects _Selectable"
@@ -2938,7 +2938,7 @@ msgstr "Απ_οδοχή αλλαγής"
 
 #: crates/desk-ui/src/commands.rs:917
 msgid "Re_ject Change"
-msgstr "Απόρρι_ψη αλλαγής"
+msgstr "Απόρρ_ιψη αλλαγής"
 
 #: crates/desk-ui/src/commands.rs:918 crates/desk-ui/src/window.rs:5574
 msgid "_Accept All Changes"
@@ -3002,7 +3002,7 @@ msgstr "Από _δεξιά προς τα αριστερά"
 
 #: crates/desk-ui/src/commands.rs:942
 msgid "_Instant Alpha"
-msgstr "_Στιγμιαίο άλφα"
+msgstr "Στιγμιαίο _άλφα"
 
 #: crates/desk-ui/src/commands.rs:943
 msgid "Reapply _Defaults to Selection"
@@ -3130,7 +3130,7 @@ msgstr "Αποκλεισμός σχημάτων"
 
 #: crates/desk-ui/src/commands.rs:992
 msgid "_Ignore Spelling"
-msgstr "Α_γνόηση ορθογραφίας"
+msgstr "Αγν_όηση ορθογραφίας"
 
 #: crates/desk-ui/src/commands.rs:993
 msgid "_Learn Spelling"
@@ -3299,7 +3299,7 @@ msgstr "Επιλέξτε κείμενο και διαλέξτε Σχόλιο γ�
 
 #: crates/desk-ui/src/comments_page.rs:223
 msgid "_Add Comment"
-msgstr "_Προσθήκη σχολίου"
+msgstr "Προσθήκη σχο_λίου"
 
 #: crates/desk-ui/src/comments_page.rs:226
 msgid "Comment on the selection, or on the word at the cursor"
@@ -9959,9 +9959,6 @@ msgstr ""
 msgid "_Writing Tools"
 msgstr "Εργα_λεία γραφής"
 
-#: crates/desk-ui/src/window.rs:6195
-msgid "T_ransformations"
-msgstr "Μ_ετασχηματισμοί"
 
 #: crates/desk-ui/src/window.rs:6196
 msgid "Su_bstitutions"
@@ -10580,3 +10577,19 @@ msgstr[1] "Παραλείφθηκαν: {what}, σε {n} παραγράφους."
 
 #~ msgid "{author}, {date}"
 #~ msgstr "{author}, {date}"
+
+#: crates/desk-ui/src/window.rs
+msgid "_Font"
+msgstr "_Γραμματοσειρά"
+
+#: crates/desk-ui/src/window.rs
+msgid "_Look Up"
+msgstr ""
+
+#: crates/desk-ui/src/window.rs
+msgid "Add _Link…"
+msgstr ""
+
+#: crates/desk-ui/src/window.rs
+msgid "Add _Bookmark"
+msgstr ""

@@ -9884,9 +9884,6 @@ msgstr "परिवर्तन ट्रैकिंग बंद करने
 msgid "_Writing Tools"
 msgstr "लेखन उपकरण (_W)"
 
-#: crates/desk-ui/src/window.rs:6195
-msgid "T_ransformations"
-msgstr "रूपांतरण (_R)"
 
 #: crates/desk-ui/src/window.rs:6196
 msgid "Su_bstitutions"
@@ -10490,3 +10487,19 @@ msgstr[1] "छोड़ा गया: {what}, {n} अनुच्छेदों
 
 #~ msgid "{author}, {date}"
 #~ msgstr "{author}, {date}"
+
+#: crates/desk-ui/src/window.rs
+msgid "_Font"
+msgstr "_फ़ॉन्ट"
+
+#: crates/desk-ui/src/window.rs
+msgid "_Look Up"
+msgstr ""
+
+#: crates/desk-ui/src/window.rs
+msgid "Add _Link…"
+msgstr ""
+
+#: crates/desk-ui/src/window.rs
+msgid "Add _Bookmark"
+msgstr ""

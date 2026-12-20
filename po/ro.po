@@ -2146,7 +2146,7 @@ msgstr "Refă"
 
 #: crates/desk-ui/src/commands.rs:445 crates/desk-ui/src/commands.rs:980
 msgid "Cu_t"
-msgstr "_Taie"
+msgstr "T_aie"
 
 #: crates/desk-ui/src/commands.rs:445 crates/desk-ui/src/undo_names.rs:204
 msgid "Cut"
@@ -2159,7 +2159,7 @@ msgstr "Copiază"
 #: crates/desk-ui/src/commands.rs:446 crates/desk-ui/src/commands.rs:981
 #: crates/desk-ui/src/warnings.rs:82
 msgid "_Copy"
-msgstr "_Copiază"
+msgstr "Copiaz_ă"
 
 #: crates/desk-ui/src/commands.rs:447 crates/desk-ui/src/undo_names.rs:141
 msgid "Paste"
@@ -2175,7 +2175,7 @@ msgstr "Lipește și potrivește stilul"
 
 #: crates/desk-ui/src/commands.rs:456
 msgid "Paste and _Match Style"
-msgstr "_Lipește și potrivește stilul"
+msgstr "Lipește _și potrivește stilul"
 
 #: crates/desk-ui/src/commands.rs:459
 msgid "Select all"
@@ -2333,7 +2333,7 @@ msgstr "Adu în față"
 
 #: crates/desk-ui/src/commands.rs:653
 msgid "Bring to _Front"
-msgstr "Ad_u în față"
+msgstr "Adu în fa_ță"
 
 #: crates/desk-ui/src/commands.rs:656
 msgid "Bring forward"
@@ -2341,7 +2341,7 @@ msgstr "Adu mai în față"
 
 #: crates/desk-ui/src/commands.rs:661
 msgid "Bring _Forward"
-msgstr "Ad_u mai în față"
+msgstr "Adu mai în fa_ță"
 
 #: crates/desk-ui/src/commands.rs:664
 msgid "Send backward"
@@ -2357,7 +2357,7 @@ msgstr "Trimite în spate"
 
 #: crates/desk-ui/src/commands.rs:677
 msgid "Send to Bac_k"
-msgstr "_Trimite în spate"
+msgstr "Trimite _în spate"
 
 #: crates/desk-ui/src/commands.rs:680 crates/desk-ui/src/undo_names.rs:265
 msgid "Group"
@@ -2895,7 +2895,7 @@ msgstr "Nu s-au găsit sugestii"
 
 #: crates/desk-ui/src/commands.rs:900
 msgid "_Automatically Update on Open"
-msgstr "Actualizează automat la desc_hidere"
+msgstr "Actualizează automat la de_schidere"
 
 #: crates/desk-ui/src/commands.rs:901
 msgid "Show _Directory Path"
@@ -2903,7 +2903,7 @@ msgstr "Arată calea _dosarului"
 
 #: crates/desk-ui/src/commands.rs:904
 msgid "Always Show File_name Extension"
-msgstr "Arată întotdeauna extensia numelui de _fișier"
+msgstr "Arată _întotdeauna extensia numelui de fișier"
 
 #: crates/desk-ui/src/commands.rs:906
 msgid "Use as _Sender Field"
@@ -2911,7 +2911,7 @@ msgstr "Folosește drept câmp de e_xpeditor"
 
 #: crates/desk-ui/src/commands.rs:907
 msgid "Fill With _My Card"
-msgstr "Completează cu _fișa mea"
+msgstr "_Completează cu fișa mea"
 
 #: crates/desk-ui/src/commands.rs:908
 msgid "Single _Line Address"
@@ -2939,7 +2939,7 @@ msgstr "Acc_eptă modificarea"
 
 #: crates/desk-ui/src/commands.rs:917
 msgid "Re_ject Change"
-msgstr "_Respinge modificarea"
+msgstr "Respin_ge modificarea"
 
 #: crates/desk-ui/src/commands.rs:918 crates/desk-ui/src/window.rs:5574
 msgid "_Accept All Changes"
@@ -3167,7 +3167,7 @@ msgstr "_Despre {app}"
 
 #: crates/desk-ui/src/commands.rs:1005
 msgid "_Align Objects"
-msgstr "_Aliniază obiectele"
+msgstr "Aliniază obiec_tele"
 
 #: crates/desk-ui/src/commands.rs:1006
 msgid "Mask with S_hape"
@@ -3244,7 +3244,7 @@ msgstr "_Format de dată și oră"
 
 #: crates/desk-ui/src/commands.rs:1024
 msgid "Change _Field"
-msgstr "Sc_himbă câmpul"
+msgstr "Schimbă c_âmpul"
 
 #: crates/desk-ui/src/commands.rs:1025
 msgid "_Sender Field"
@@ -3300,7 +3300,7 @@ msgstr "Selectați text și alegeți Comentariu pentru a adăuga unul."
 
 #: crates/desk-ui/src/comments_page.rs:223
 msgid "_Add Comment"
-msgstr "_Adaugă comentariu"
+msgstr "Adaugă comen_tariu"
 
 #: crates/desk-ui/src/comments_page.rs:226
 msgid "Comment on the selection, or on the word at the cursor"
@@ -9955,9 +9955,6 @@ msgstr ""
 msgid "_Writing Tools"
 msgstr "Instru_mente de scriere"
 
-#: crates/desk-ui/src/window.rs:6195
-msgid "T_ransformations"
-msgstr "T_ransformări"
 
 #: crates/desk-ui/src/window.rs:6196
 msgid "Su_bstitutions"
@@ -10571,3 +10568,19 @@ msgstr[2] "Omis: {what}, în {n} de paragrafe."
 
 #~ msgid "{author}, {date}"
 #~ msgstr "{author}, {date}"
+
+#: crates/desk-ui/src/window.rs
+msgid "_Font"
+msgstr "_Font"
+
+#: crates/desk-ui/src/window.rs
+msgid "_Look Up"
+msgstr ""
+
+#: crates/desk-ui/src/window.rs
+msgid "Add _Link…"
+msgstr ""
+
+#: crates/desk-ui/src/window.rs
+msgid "Add _Bookmark"
+msgstr ""

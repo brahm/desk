@@ -4350,6 +4350,42 @@ paragraph, and objects on a second page.
 
 ### 2026-12-20
 
+#### Tried the scroll zoom of Desk Slides (KS-1158) (#488)
+
+##### What this changes
+
+The maker asked for the open readings to be done without waiting for them. The Mac is offline, so this one was tried here: the zoom with Ctrl and the scroll wheel in Desk Slides. Keynote 16.0 zooms with Option-Cmd-scroll; the GNOME form is Ctrl and the wheel (D-022). The view that the three apps share already had it, and Desk Slides had not been tried.
+
+- `tests/ui/slides.py` puts the pointer on the slide, zooms in with Ctrl and the wheel up, out with Ctrl and the wheel down, and checks that the wheel alone does not zoom. It reads the zoom from the label of the window.
+- KS-1158 is now same, with a test.
+- B-157 keeps two rows: the menus with a movie selected (KS-0275, on the Mac) and the text of the guide topics (KS-1012).
+
+##### Inventory rows and decisions
+
+KS-1158, KINT-06, S044; B-157; D-022.
+
+##### Decisions assumed
+
+None.
+
+##### How it was tested
+
+- `ci/ui-test.sh slides`: all checks pass, the new one included.
+- `KIT_ONLY=1 scripts/check-all.sh`, `corpus/inventory/shared.py --check` and `desk-parity --check-readme` pass.
+
+##### Risk of merging
+
+Low. A UI test and records.
+
+##### Left undone
+
+- B-157 (C1): the menus of Keynote with a movie selected wait for the Mac. The guide topics are being read from support.apple.com; Apple lets one page through about each minute, so that comparison comes in a later pull request.
+- B-134 (C1): the web video pane of Pages waits for the Mac.
+
+##### Records updated
+
+`corpus/keynote-survey.tsv`, `docs/backlog/deferred.tsv`, `docs/verification.md`, `corpus/code-validation.tsv`; the records of #487.
+
 #### Turned Mail Merge, its fields and New Style from Selection off as Pages does (B-135, D-090) (#487)
 
 _Requested by **Brahm** · [project

@@ -2158,7 +2158,7 @@ msgstr "Kopírovat"
 #: crates/desk-ui/src/commands.rs:446 crates/desk-ui/src/commands.rs:981
 #: crates/desk-ui/src/warnings.rs:82
 msgid "_Copy"
-msgstr "_Kopírovat"
+msgstr "Kop_írovat"
 
 #: crates/desk-ui/src/commands.rs:447 crates/desk-ui/src/undo_names.rs:141
 msgid "Paste"
@@ -2166,7 +2166,7 @@ msgstr "Vložit"
 
 #: crates/desk-ui/src/commands.rs:447 crates/desk-ui/src/commands.rs:982
 msgid "_Paste"
-msgstr "V_ložit"
+msgstr "Vlo_žit"
 
 #: crates/desk-ui/src/commands.rs:451
 msgid "Paste and match style"
@@ -2704,7 +2704,7 @@ msgstr "Akt_ualizovat obsah"
 
 #: crates/desk-ui/src/commands.rs:841
 msgid "_Bookmark"
-msgstr "_Záložka"
+msgstr "Z_áložka"
 
 #: crates/desk-ui/src/commands.rs:844
 msgid "Manage Bookmark _Suggestions"
@@ -2836,7 +2836,7 @@ msgstr "Zostřit _cestu"
 
 #: crates/desk-ui/src/commands.rs:878
 msgid "_Reset Text and Object Handles"
-msgstr "O_bnovit úchyty textu a objektu"
+msgstr "Obnovit ú_chyty textu a objektu"
 
 #: crates/desk-ui/src/commands.rs:880
 msgid "Un_mask"
@@ -2898,7 +2898,7 @@ msgstr "_Automaticky aktualizovat při otevření"
 
 #: crates/desk-ui/src/commands.rs:901
 msgid "Show _Directory Path"
-msgstr "Zo_brazit cestu ke složce"
+msgstr "Zobrazit cestu _ke složce"
 
 #: crates/desk-ui/src/commands.rs:904
 msgid "Always Show File_name Extension"
@@ -2914,7 +2914,7 @@ msgstr "V_yplnit mou vizitkou"
 
 #: crates/desk-ui/src/commands.rs:908
 msgid "Single _Line Address"
-msgstr "Adresa na jedn_om řádku"
+msgstr "Adresa na jednom řádk_u"
 
 #: crates/desk-ui/src/commands.rs:909
 msgid "_Fonts…"
@@ -2934,7 +2934,7 @@ msgstr "Sledova_t změny"
 
 #: crates/desk-ui/src/commands.rs:916
 msgid "Acc_ept Change"
-msgstr "_Přijmout změnu"
+msgstr "Přijmou_t změnu"
 
 #: crates/desk-ui/src/commands.rs:917
 msgid "Re_ject Change"
@@ -3134,7 +3134,7 @@ msgstr "_Ignorovat pravopis"
 
 #: crates/desk-ui/src/commands.rs:993
 msgid "_Learn Spelling"
-msgstr "Naučit prav_opis"
+msgstr "Nau_čit pravopis"
 
 #: crates/desk-ui/src/commands.rs:994
 msgid "Never _Hyphenate"
@@ -3166,7 +3166,7 @@ msgstr "O _aplikaci {app}"
 
 #: crates/desk-ui/src/commands.rs:1005
 msgid "_Align Objects"
-msgstr "_Zarovnat objekty"
+msgstr "Zarovnat o_bjekty"
 
 #: crates/desk-ui/src/commands.rs:1006
 msgid "Mask with S_hape"
@@ -9919,13 +9919,10 @@ msgstr ""
 msgid "_Writing Tools"
 msgstr "Nástroj_e pro psaní"
 
-#: crates/desk-ui/src/window.rs:6195
-msgid "T_ransformations"
-msgstr "Transforma_ce"
 
 #: crates/desk-ui/src/window.rs:6196
 msgid "Su_bstitutions"
-msgstr "Na_hrazování"
+msgstr "Nah_razování"
 
 #: crates/desk-ui/src/window.rs:6198
 msgid "_Arrange"
@@ -10529,3 +10526,19 @@ msgstr[2] "Vynecháno: {what}, v {n} odstavcích."
 
 #~ msgid "{author}, {date}"
 #~ msgstr "{author}, {date}"
+
+#: crates/desk-ui/src/window.rs
+msgid "_Font"
+msgstr "Pís_mo"
+
+#: crates/desk-ui/src/window.rs
+msgid "_Look Up"
+msgstr ""
+
+#: crates/desk-ui/src/window.rs
+msgid "Add _Link…"
+msgstr ""
+
+#: crates/desk-ui/src/window.rs
+msgid "Add _Bookmark"
+msgstr ""

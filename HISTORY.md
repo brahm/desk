@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Tried the scroll zoom of Desk Slides (KS-1158) (#488)
 * Turned Mail Merge, its fields and New Style from Selection off as Pages does (B-135, D-090) (#487)
 * Recorded the readings of iWork 16.0 on the Mac of 20 December (B-134, B-157, B-135) (#486)
 * Recorded the readings of Keynote '09 on the Lion VM and took Import Styles out of scope (B-163, D-089, L-006) (#485)

@@ -2101,7 +2101,7 @@ msgstr "Ortografía e gramática"
 
 #: crates/desk-ui/src/commands.rs:410 crates/desk-ui/src/window.rs:6197
 msgid "Spe_lling and Grammar"
-msgstr "_Ortografía e gramática"
+msgstr "Ortograf_ía e gramática"
 
 #: crates/desk-ui/src/commands.rs:411
 #, fuzzy
@@ -2156,7 +2156,7 @@ msgstr "Copiar"
 #: crates/desk-ui/src/commands.rs:446 crates/desk-ui/src/commands.rs:981
 #: crates/desk-ui/src/warnings.rs:82
 msgid "_Copy"
-msgstr "_Copiar"
+msgstr "Copi_ar"
 
 #: crates/desk-ui/src/commands.rs:447 crates/desk-ui/src/undo_names.rs:141
 msgid "Paste"
@@ -2196,7 +2196,7 @@ msgstr "Caracteres especiais"
 
 #: crates/desk-ui/src/commands.rs:480
 msgid "Special _Characters…"
-msgstr "_Caracteres especiais…"
+msgstr "Ca_racteres especiais…"
 
 #: crates/desk-ui/src/commands.rs:481
 #, fuzzy
@@ -2241,7 +2241,7 @@ msgstr "_Negra"
 
 #: crates/desk-ui/src/commands.rs:526
 msgid "_Italic"
-msgstr "Curs_iva"
+msgstr "Cursiv_a"
 
 #: crates/desk-ui/src/commands.rs:534
 msgid "_Underline"
@@ -2269,7 +2269,7 @@ msgstr "Copiar o estilo de carácter"
 
 #: crates/desk-ui/src/commands.rs:571
 msgid "Copy C_haracter Style"
-msgstr "Copia_r o estilo de carácter"
+msgstr "Copiar o _estilo de carácter"
 
 #: crates/desk-ui/src/commands.rs:574
 msgid "Paste style"
@@ -2330,7 +2330,7 @@ msgstr "Traer á fronte"
 
 #: crates/desk-ui/src/commands.rs:653
 msgid "Bring to _Front"
-msgstr "Traer á _fronte"
+msgstr "Traer á fr_onte"
 
 #: crates/desk-ui/src/commands.rs:656
 msgid "Bring forward"
@@ -2346,7 +2346,7 @@ msgstr "Enviar cara atrás"
 
 #: crates/desk-ui/src/commands.rs:669
 msgid "Send _Backward"
-msgstr "Enviar cara a_trás"
+msgstr "Enviar cara atr_ás"
 
 #: crates/desk-ui/src/commands.rs:672
 msgid "Send to back"
@@ -2714,7 +2714,7 @@ msgstr ""
 
 #: crates/desk-ui/src/commands.rs:846
 msgid "_Hyperlink"
-msgstr "_Hiperligazón"
+msgstr "Hiperligaz_ón"
 
 #: crates/desk-ui/src/commands.rs:847
 msgid "Add _Linked Text Box"
@@ -2794,7 +2794,7 @@ msgstr "Editar as notas do presentador"
 #: crates/desk-ui/src/commands.rs:863 crates/desk-ui/src/commands.rs:1009
 #: crates/desk-ui/src/window/header.rs:267
 msgid "C_hart"
-msgstr "G_ráfica"
+msgstr "Grá_fica"
 
 #: crates/desk-ui/src/commands.rs:864
 msgid "_Duplicate Slide"
@@ -2822,7 +2822,7 @@ msgstr "Voltear _verticalmente"
 
 #: crates/desk-ui/src/commands.rs:873
 msgid "Make _Editable"
-msgstr "F_acer editable"
+msgstr "_Facer editable"
 
 #: crates/desk-ui/src/commands.rs:874
 msgid "Smoo_th Path"
@@ -2867,7 +2867,7 @@ msgstr "Facer _seleccionables os obxectos de fondo"
 
 #: crates/desk-ui/src/commands.rs:892
 msgid "Make Master _Objects Selectable"
-msgstr "Facer seleccionables os _obxectos mestres"
+msgstr "Facer seleccionables os obxec_tos mestres"
 
 #: crates/desk-ui/src/commands.rs:894
 #, fuzzy
@@ -2876,7 +2876,7 @@ msgstr "Facer seleccionables os _obxectos mestres"
 
 #: crates/desk-ui/src/commands.rs:896 crates/desk-ui/src/review_bar.rs:81
 msgid "_Highlight"
-msgstr "_Realce"
+msgstr "Real_ce"
 
 #: crates/desk-ui/src/commands.rs:897
 msgid "_Remove Highlights and Comments"
@@ -2896,7 +2896,7 @@ msgstr "Act_ualizar automaticamente ao abrir"
 
 #: crates/desk-ui/src/commands.rs:901
 msgid "Show _Directory Path"
-msgstr "_Mostrar a ruta do cartafol"
+msgstr "Mostrar a r_uta do cartafol"
 
 #: crates/desk-ui/src/commands.rs:904
 msgid "Always Show File_name Extension"
@@ -2932,11 +2932,11 @@ msgstr "Co_ntrolar os cambios"
 
 #: crates/desk-ui/src/commands.rs:916
 msgid "Acc_ept Change"
-msgstr "Acep_tar o cambio"
+msgstr "Aceptar _o cambio"
 
 #: crates/desk-ui/src/commands.rs:917
 msgid "Re_ject Change"
-msgstr "Re_xeitar o cambio"
+msgstr "R_exeitar o cambio"
 
 #: crates/desk-ui/src/commands.rs:918 crates/desk-ui/src/window.rs:5574
 msgid "_Accept All Changes"
@@ -3132,7 +3132,7 @@ msgstr "_Ignorar a ortografía"
 
 #: crates/desk-ui/src/commands.rs:993
 msgid "_Learn Spelling"
-msgstr "Aprender a _ortografía"
+msgstr "Aprender a ortograf_ía"
 
 #: crates/desk-ui/src/commands.rs:994
 msgid "Never _Hyphenate"
@@ -3164,7 +3164,7 @@ msgstr "_Sobre {app}"
 
 #: crates/desk-ui/src/commands.rs:1005
 msgid "_Align Objects"
-msgstr "A_liñar os obxectos"
+msgstr "Ali_ñar os obxectos"
 
 #: crates/desk-ui/src/commands.rs:1006
 msgid "Mask with S_hape"
@@ -3233,7 +3233,7 @@ msgstr "Suxestións"
 
 #: crates/desk-ui/src/commands.rs:1022
 msgid "Number _Format"
-msgstr "For_mato do número"
+msgstr "Formato _do número"
 
 #: crates/desk-ui/src/commands.rs:1023
 msgid "Date and Time _Format"
@@ -3241,7 +3241,7 @@ msgstr "Formato da data e a _hora"
 
 #: crates/desk-ui/src/commands.rs:1024
 msgid "Change _Field"
-msgstr "Ca_mbiar o campo"
+msgstr "Cambia_r o campo"
 
 #: crates/desk-ui/src/commands.rs:1025
 msgid "_Sender Field"
@@ -3297,7 +3297,7 @@ msgstr "Seleccione texto e escolla Comentario para engadir un."
 
 #: crates/desk-ui/src/comments_page.rs:223
 msgid "_Add Comment"
-msgstr "_Engadir un comentario"
+msgstr "Engadir un _comentario"
 
 #: crates/desk-ui/src/comments_page.rs:226
 msgid "Comment on the selection, or on the word at the cursor"
@@ -9933,13 +9933,10 @@ msgstr ""
 msgid "_Writing Tools"
 msgstr "Ferramentas de _escritura"
 
-#: crates/desk-ui/src/window.rs:6195
-msgid "T_ransformations"
-msgstr "Trans_formacións"
 
 #: crates/desk-ui/src/window.rs:6196
 msgid "Su_bstitutions"
-msgstr "Su_bstitucións"
+msgstr "Substitució_ns"
 
 #: crates/desk-ui/src/window.rs:6198
 msgid "_Arrange"
@@ -10058,7 +10055,7 @@ msgstr "_Ata a seguinte aparición"
 #: crates/desk-ui/src/window/header.rs:698
 #: crates/desk-ui/src/window/slides.rs:329
 msgid "C_hoose…"
-msgstr "Escolle_r…"
+msgstr "Es_coller…"
 
 #: crates/desk-ui/src/window/header.rs:741
 msgid "Choose _File…"
@@ -10553,3 +10550,19 @@ msgstr[1] "Omitiuse: {what}, en {n} parágrafos."
 
 #~ msgid "{author}, {date}"
 #~ msgstr "{author}, {date}"
+
+#: crates/desk-ui/src/window.rs
+msgid "_Font"
+msgstr "Tipo _de letra"
+
+#: crates/desk-ui/src/window.rs
+msgid "_Look Up"
+msgstr ""
+
+#: crates/desk-ui/src/window.rs
+msgid "Add _Link…"
+msgstr ""
+
+#: crates/desk-ui/src/window.rs
+msgid "Add _Bookmark"
+msgstr ""

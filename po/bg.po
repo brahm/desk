@@ -808,7 +808,7 @@ msgstr "Пренасяне на _текста в клетката"
 
 #: crates/desk-tables/src/main.rs:152
 msgid "_Merge Cells"
-msgstr "_Сливане на клетките"
+msgstr "Слив_ане на клетките"
 
 #: crates/desk-tables/src/main.rs:153
 msgid "_Copy Style"
@@ -2386,7 +2386,7 @@ msgstr "Отключване"
 
 #: crates/desk-ui/src/commands.rs:702
 msgid "U_nlock"
-msgstr "От_ключване"
+msgstr "Откл_ючване"
 
 #: crates/desk-ui/src/commands.rs:704
 msgid "Nudge the selected objects"
@@ -2822,7 +2822,7 @@ msgstr "_Вертикално обръщане"
 
 #: crates/desk-ui/src/commands.rs:873
 msgid "Make _Editable"
-msgstr "Превръщане в _редактируемо"
+msgstr "Превр_ъщане в редактируемо"
 
 #: crates/desk-ui/src/commands.rs:874
 msgid "Smoo_th Path"
@@ -2863,7 +2863,7 @@ msgstr "Преместване в _страницата"
 
 #: crates/desk-ui/src/commands.rs:888
 msgid "Make Background Objects _Selectable"
-msgstr "Фоновите обекти да могат да се _избират"
+msgstr "Фоновите обе_кти да могат да се избират"
 
 #: crates/desk-ui/src/commands.rs:892
 msgid "Make Master _Objects Selectable"
@@ -2932,11 +2932,11 @@ msgstr "_Проследяване на промените"
 
 #: crates/desk-ui/src/commands.rs:916
 msgid "Acc_ept Change"
-msgstr "_Приемане на промяната"
+msgstr "Прием_ане на промяната"
 
 #: crates/desk-ui/src/commands.rs:917
 msgid "Re_ject Change"
-msgstr "От_хвърляне на промяната"
+msgstr "О_тхвърляне на промяната"
 
 #: crates/desk-ui/src/commands.rs:918 crates/desk-ui/src/window.rs:5574
 msgid "_Accept All Changes"
@@ -3000,7 +3000,7 @@ msgstr "От _дясно наляво"
 
 #: crates/desk-ui/src/commands.rs:942
 msgid "_Instant Alpha"
-msgstr "Моментална _прозрачност"
+msgstr "Моментална прозра_чност"
 
 #: crates/desk-ui/src/commands.rs:943
 msgid "Reapply _Defaults to Selection"
@@ -3132,7 +3132,7 @@ msgstr "Пренебрегване _на правописа"
 
 #: crates/desk-ui/src/commands.rs:993
 msgid "_Learn Spelling"
-msgstr "Н_аучаване на правописа"
+msgstr "На_учаване на правописа"
 
 #: crates/desk-ui/src/commands.rs:994
 msgid "Never _Hyphenate"
@@ -3140,7 +3140,7 @@ msgstr "Без сричк_опренасяне"
 
 #: crates/desk-ui/src/commands.rs:995
 msgid "Allow _Hyphenation"
-msgstr "Разре_шаване на сричкопренасянето"
+msgstr "Разрешаване на сричк_опренасянето"
 
 #: crates/desk-ui/src/commands.rs:996
 msgid "Set Pass_word…"
@@ -3164,7 +3164,7 @@ msgstr "О_тносно {app}"
 
 #: crates/desk-ui/src/commands.rs:1005
 msgid "_Align Objects"
-msgstr "_Подравняване на обектите"
+msgstr "Подравняване на обект_ите"
 
 #: crates/desk-ui/src/commands.rs:1006
 msgid "Mask with S_hape"
@@ -3241,7 +3241,7 @@ msgstr "_Формат на датата и часа"
 
 #: crates/desk-ui/src/commands.rs:1024
 msgid "Change _Field"
-msgstr "Про_мяна на полето"
+msgstr "Промяна на по_лето"
 
 #: crates/desk-ui/src/commands.rs:1025
 msgid "_Sender Field"
@@ -9924,9 +9924,6 @@ msgstr ""
 msgid "_Writing Tools"
 msgstr "Инс_трументи за писане"
 
-#: crates/desk-ui/src/window.rs:6195
-msgid "T_ransformations"
-msgstr "_Преобразувания"
 
 #: crates/desk-ui/src/window.rs:6196
 msgid "Su_bstitutions"
@@ -10534,3 +10531,19 @@ msgstr[1] "Изпуснато: {what}, в {n} абзаца."
 
 #~ msgid "{author}, {date}"
 #~ msgstr "{author}, {date}"
+
+#: crates/desk-ui/src/window.rs
+msgid "_Font"
+msgstr "_Шрифт"
+
+#: crates/desk-ui/src/window.rs
+msgid "_Look Up"
+msgstr ""
+
+#: crates/desk-ui/src/window.rs
+msgid "Add _Link…"
+msgstr ""
+
+#: crates/desk-ui/src/window.rs
+msgid "Add _Bookmark"
+msgstr ""

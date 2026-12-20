@@ -2143,7 +2143,7 @@ msgstr "Opnieuw"
 
 #: crates/desk-ui/src/commands.rs:445 crates/desk-ui/src/commands.rs:980
 msgid "Cu_t"
-msgstr "_Knippen"
+msgstr "K_nippen"
 
 #: crates/desk-ui/src/commands.rs:445 crates/desk-ui/src/undo_names.rs:204
 msgid "Cut"
@@ -2156,7 +2156,7 @@ msgstr "Kopiëren"
 #: crates/desk-ui/src/commands.rs:446 crates/desk-ui/src/commands.rs:981
 #: crates/desk-ui/src/warnings.rs:82
 msgid "_Copy"
-msgstr "Kopiëre_n"
+msgstr "Kopi_ëren"
 
 #: crates/desk-ui/src/commands.rs:447 crates/desk-ui/src/undo_names.rs:141
 msgid "Paste"
@@ -2354,7 +2354,7 @@ msgstr "Naar achtergrond"
 
 #: crates/desk-ui/src/commands.rs:677
 msgid "Send to Bac_k"
-msgstr "_Naar achtergrond"
+msgstr "Naa_r achtergrond"
 
 #: crates/desk-ui/src/commands.rs:680 crates/desk-ui/src/undo_names.rs:265
 msgid "Group"
@@ -2386,7 +2386,7 @@ msgstr "Ontgrendelen"
 
 #: crates/desk-ui/src/commands.rs:702
 msgid "U_nlock"
-msgstr "_Ontgrendelen"
+msgstr "On_tgrendelen"
 
 #: crates/desk-ui/src/commands.rs:704
 msgid "Nudge the selected objects"
@@ -2814,7 +2814,7 @@ msgstr "_Verticaal"
 
 #: crates/desk-ui/src/commands.rs:871
 msgid "Flip _Horizontally"
-msgstr "_Horizontaal spiegelen"
+msgstr "Hori_zontaal spiegelen"
 
 #: crates/desk-ui/src/commands.rs:872
 msgid "Flip _Vertically"
@@ -2830,11 +2830,11 @@ msgstr "_Pad gladmaken"
 
 #: crates/desk-ui/src/commands.rs:875
 msgid "Sha_rpen Path"
-msgstr "Pad ve_rscherpen"
+msgstr "Pad versc_herpen"
 
 #: crates/desk-ui/src/commands.rs:878
 msgid "_Reset Text and Object Handles"
-msgstr "Tekst- en objectg_repen herstellen"
+msgstr "Tekst- en objectgrepen _herstellen"
 
 #: crates/desk-ui/src/commands.rs:880
 msgid "Un_mask"
@@ -2850,7 +2850,7 @@ msgstr "Opslaan in Mijn vormen…"
 
 #: crates/desk-ui/src/commands.rs:883
 msgid "Move to Section _Master"
-msgstr "Naar se_ctiemodel verplaatsen"
+msgstr "Naar sectie_model verplaatsen"
 
 #: crates/desk-ui/src/commands.rs:884
 #, fuzzy
@@ -2859,7 +2859,7 @@ msgstr "Naar sectiemodel verplaatsen"
 
 #: crates/desk-ui/src/commands.rs:885
 msgid "Move to _Page"
-msgstr "Naar pagina verplaa_tsen"
+msgstr "_Naar pagina verplaatsen"
 
 #: crates/desk-ui/src/commands.rs:888
 msgid "Make Background Objects _Selectable"
@@ -2892,7 +2892,7 @@ msgstr "Geen suggesties gevonden"
 
 #: crates/desk-ui/src/commands.rs:900
 msgid "_Automatically Update on Open"
-msgstr "Automatisch _bijwerken bij openen"
+msgstr "Au_tomatisch bijwerken bij openen"
 
 #: crates/desk-ui/src/commands.rs:901
 msgid "Show _Directory Path"
@@ -2900,11 +2900,11 @@ msgstr "_Mappad tonen"
 
 #: crates/desk-ui/src/commands.rs:904
 msgid "Always Show File_name Extension"
-msgstr "_Bestandsextensie altijd tonen"
+msgstr "Bestandse_xtensie altijd tonen"
 
 #: crates/desk-ui/src/commands.rs:906
 msgid "Use as _Sender Field"
-msgstr "_Gebruiken als afzenderveld"
+msgstr "Gebruiken als afzen_derveld"
 
 #: crates/desk-ui/src/commands.rs:907
 msgid "Fill With _My Card"
@@ -2932,7 +2932,7 @@ msgstr "_Wijzigingen bijhouden"
 
 #: crates/desk-ui/src/commands.rs:916
 msgid "Acc_ept Change"
-msgstr "Wijziging acc_epteren"
+msgstr "Wijziging a_ccepteren"
 
 #: crates/desk-ui/src/commands.rs:917
 msgid "Re_ject Change"
@@ -3008,7 +3008,7 @@ msgstr "Stan_daarden opnieuw toepassen op selectie"
 
 #: crates/desk-ui/src/commands.rs:946
 msgid "Set as Default _Text Box Appearance"
-msgstr "Instellen als standaardweergave van _tekstvak"
+msgstr "Instellen als standaard_weergave van tekstvak"
 
 #: crates/desk-ui/src/commands.rs:948
 msgid "Show Co_nnection Lines"
@@ -3128,7 +3128,7 @@ msgstr "Vormen uitsluiten"
 
 #: crates/desk-ui/src/commands.rs:992
 msgid "_Ignore Spelling"
-msgstr "Spell_ing negeren"
+msgstr "Spellin_g negeren"
 
 #: crates/desk-ui/src/commands.rs:993
 msgid "_Learn Spelling"
@@ -3164,7 +3164,7 @@ msgstr "O_ver {app}"
 
 #: crates/desk-ui/src/commands.rs:1005
 msgid "_Align Objects"
-msgstr "Objecten _uitlijnen"
+msgstr "Obje_cten uitlijnen"
 
 #: crates/desk-ui/src/commands.rs:1006
 msgid "Mask with S_hape"
@@ -3233,7 +3233,7 @@ msgstr "Suggesties"
 
 #: crates/desk-ui/src/commands.rs:1022
 msgid "Number _Format"
-msgstr "_Getalopmaak"
+msgstr "Getalop_maak"
 
 #: crates/desk-ui/src/commands.rs:1023
 msgid "Date and Time _Format"
@@ -9948,9 +9948,6 @@ msgstr ""
 msgid "_Writing Tools"
 msgstr "Sc_hrijfhulpmiddelen"
 
-#: crates/desk-ui/src/window.rs:6195
-msgid "T_ransformations"
-msgstr "T_ransformaties"
 
 #: crates/desk-ui/src/window.rs:6196
 msgid "Su_bstitutions"
@@ -10569,3 +10566,19 @@ msgstr[1] "Weggelaten: {what}, in {n} alinea’s."
 
 #~ msgid "{author}, {date}"
 #~ msgstr "{author}, {date}"
+
+#: crates/desk-ui/src/window.rs
+msgid "_Font"
+msgstr "Lette_rtype"
+
+#: crates/desk-ui/src/window.rs
+msgid "_Look Up"
+msgstr ""
+
+#: crates/desk-ui/src/window.rs
+msgid "Add _Link…"
+msgstr ""
+
+#: crates/desk-ui/src/window.rs
+msgid "Add _Bookmark"
+msgstr ""

@@ -45,6 +45,13 @@ pub const COMMON_FIELDS: [&str; 9] = [
 /// of a field: the common ones, then the others under More Fields, as
 /// Pages 15.4 has them, Name shown as its Full Name.
 pub fn contact_items(menu: &gio::Menu, action: &str) {
+    contact_items_under(menu, action, &tr("_More Fields"));
+}
+
+/// [`contact_items`], with the others under `more`. A popover names its
+/// submenus by their labels, so a second More Fields in one menu takes
+/// another access key to open its own fields (B-245).
+fn contact_items_under(menu: &gio::Menu, action: &str, more: &str) {
     let item = |menu: &gio::Menu, name: &str| {
         let label = if name == "Name" {
             tr("Full Name")
@@ -65,7 +72,7 @@ pub fn contact_items(menu: &gio::Menu, action: &str) {
     {
         item(&others, name);
     }
-    menu.append_submenu(Some(&tr("_More Fields")), &others);
+    menu.append_submenu(Some(more), &others);
 }
 
 /// The records of a source: those of a file, read now, or the contacts
@@ -176,7 +183,7 @@ pub fn insert_menu() -> gio::Menu {
     contact_items(&recipients, "win.insert-merge-field");
     menu.append_section(None, &recipients);
     let sender = gio::Menu::new();
-    contact_items(&sender, "win.insert-sender-field");
+    contact_items_under(&sender, "win.insert-sender-field", &tr("More _Fields"));
     menu.append_submenu(Some(&commands::label("win.insert-sender-field")), &sender);
     menu
 }

@@ -531,14 +531,9 @@ fn named_shape(value: &str) -> NewShape {
     }
 }
 
-/// The Arrange menu of Pages (OBJ-04, OBJ-24, OBJ-26, OBJ-30, OBJ-32,
-/// OBJ-34).
-pub(crate) fn arrange_menu() -> gio::Menu {
-    let layers = gio::Menu::new();
-    layers.append_item(&commands::item("win.bring-to-front"));
-    layers.append_item(&commands::item("win.bring-forward"));
-    layers.append_item(&commands::item("win.send-backward"));
-    layers.append_item(&commands::item("win.send-to-back"));
+/// Align Objects and Distribute Objects, of Arrange and of the context
+/// menu of objects.
+pub(crate) fn placing_menu() -> gio::Menu {
     let align = gio::Menu::new();
     for (label, value) in [
         (tr("_Left"), "left"),
@@ -556,6 +551,30 @@ pub(crate) fn arrange_menu() -> gio::Menu {
     let placing = gio::Menu::new();
     placing.append_submenu(Some(&commands::label("win.align-objects")), &align);
     placing.append_submenu(Some(&tr("_Distribute Objects")), &distribute);
+    placing
+}
+
+/// The shapes of Mask with Shape (OBJ-04).
+pub(crate) fn mask_menu() -> gio::Menu {
+    let masks = gio::Menu::new();
+    for (label, value) in shape_names() {
+        masks.append(
+            Some(&label),
+            Some(&format!("win.mask-with-shape('{value}')")),
+        );
+    }
+    masks
+}
+
+/// The Arrange menu of Pages (OBJ-04, OBJ-24, OBJ-26, OBJ-30, OBJ-32,
+/// OBJ-34).
+pub(crate) fn arrange_menu() -> gio::Menu {
+    let layers = gio::Menu::new();
+    layers.append_item(&commands::item("win.bring-to-front"));
+    layers.append_item(&commands::item("win.bring-forward"));
+    layers.append_item(&commands::item("win.send-backward"));
+    layers.append_item(&commands::item("win.send-to-back"));
+    let placing = placing_menu();
     placing.append_item(&commands::item("win.flip-horizontal"));
     placing.append_item(&commands::item("win.flip-vertical"));
     let shape = gio::Menu::new();
@@ -564,14 +583,7 @@ pub(crate) fn arrange_menu() -> gio::Menu {
     shape.append_item(&commands::item("win.sharpen-path"));
     shape.append_item(&commands::item("win.reset-text-handles"));
     // Mask with Shape and Unmask for the selected picture (OBJ-04).
-    let masks = gio::Menu::new();
-    for (label, value) in shape_names() {
-        masks.append(
-            Some(&label),
-            Some(&format!("win.mask-with-shape('{value}')")),
-        );
-    }
-    shape.append_submenu(Some(&commands::label("win.mask-with-shape")), &masks);
+    shape.append_submenu(Some(&commands::label("win.mask-with-shape")), &mask_menu());
     shape.append_item(&commands::item("win.unmask"));
     // Format > Shapes and Lines of Pages 15.4 (W113).
     let combine = gio::Menu::new();

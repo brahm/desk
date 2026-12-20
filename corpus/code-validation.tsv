@@ -35,8 +35,8 @@ W012	pages	Done	done	SF-02	Shell	1	0	0	0	reusable	Every row of the survey that c
 W013	pages	Done	B1	SF-02	Shell	0	1	9	0	adjust	Differ or are absent: PS-0344 Merge All Windows.	B-128 B-133	Several documents
 W014	pages	Done	B1	SF-02	Shell	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Dark mode
 W015	pages	Done	B1	SF-06	Shell	2	0	0	0	refactor	One dialog switched by a flag. Desk Slides shows the settings of Desk Writer (B-153). The pages and rows of each app come from its profile (B-165). Five rows of Pages are absent (B-128).	B-128 B-153 B-165	Preferences
-W016	pages	Done	B1	SF-09	Commands	13	0	0	0	refactor	Desk Tables changes its document outside desk-model, against the rule that every change is an operation with an inverse (docs/architecture.md, section 3; B-167, B-168).	B-167 B-168	Undo/redo
-W017	pages	Done	W5	SF-59	Writer	11	5	3	0	adjust	Differ or are absent: PS-2454 Convert to Word Processing (on); PS-2538 After Convert: the vertical ruler shows; PS-2539 After Convert: the Format pane with nothing selected has the title Pag; and 2 more.	B-128 B-133	Two kinds of document
+W016	pages	Done	B1	SF-09	Commands	0	13	0	0	refactor	Desk Tables changes its document outside desk-model, against the rule that every change is an operation with an inverse (docs/architecture.md, section 3; B-167, B-168).	B-167 B-168 B-248	Undo/redo
+W017	pages	Done	W5	SF-59	Writer	10	6	3	0	adjust	Differ or are absent: PS-2454 Convert to Word Processing (on); PS-2538 After Convert: the vertical ruler shows; PS-2539 After Convert: the Format pane with nothing selected has the title Pag; and 3 more.	B-128 B-133 B-248	Two kinds of document
 W018	pages	Done	W5	SF-14	Documents	3	0	1	0	refactor	Twenty rows of Pages differ or are absent (B-131). The chooser takes the categories and the templates of the app (B-166).	B-131 B-133 B-166	Template chooser 🌐💲 (in 15)
 W019	pages	Done	W5	SF-14	Documents	0	0	0	0	refactor	Twenty rows of Pages differ or are absent (B-131). The chooser takes the categories and the templates of the app (B-166).	B-131 B-166	New document always from the same template
 W020	pages	Done	B1	SF-13	Documents	10	1	3	0	refactor	Complete for Desk Writer, which gives its Opener. Desk Slides runs with no Opener and Desk Tables has no Document, so neither saves. The same code serves them once each gives its formats (B-166).	B-127 B-133 B-166	Save
@@ -71,7 +71,7 @@ W050	pages	Done	done	SF-34	Text	4	2	0	0	adjust	Differ or are absent: PS-0205 Fon
 W051	pages	Done	W1	SF-38	Text	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Default font
 W052	pages	Done	done	SF-35	Text	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Text color
 W053	pages	Done	done	SF-35	Text	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Outline and shadow
-W054	pages	Done	W1	SF-44	Text	11	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Capitalization
+W054	pages	Done	W1	SF-44	Text	7	4	0	0	adjust	Differ or are absent: PS-1706 Transformations (submenu, on); PS-2286 Transformations (submenu, on); PS-2661 Transformations (submenu, on); and 1 more.	B-248	Capitalization
 W055	pages	Done	done	SF-35	Text	0	1	0	0	adjust	Differ or are absent: PS-0210 Font > Baseline > Use Default, Superscript, Subscript, Raise, Lower.	B-125	Superscript/subscript, baseline shift
 W056	pages	Done	done	SF-35	Text	1	1	0	0	adjust	Differ or are absent: PS-0208 Font > Character Spacing > Tighten, Loosen, Use Default.	B-125	Character spacing and ligatures
 W058	pages	Done	done	SF-35	Text	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Character and paragraph background color
@@ -93,7 +93,7 @@ W076	pages	Done	done	SF-39	Text	36	7	2	0	adjust	Differ or are absent: PS-0274 Co
 W077	pages	Done	done	SF-39	Text	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Import styles from another document
 W078	pages	Done	done	SF-39	Text	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Find and replace styles
 W079	pages	Done	done	SF-39	Text	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Show only the styles in use
-W080	pages	Done	done	SF-21	Canvas	7	1	0	0	adjust	Differ or are absent: PS-3267 Character Styles popover: the + is off until the selection differs fro.	B-135	Object, table and chart styles
+W080	pages	Done	done	SF-21	Canvas	8	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Object, table and chart styles
 W081	pages	Done	W1	SF-39	Text	8	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Default text box style
 W082	pages	Done	done	SF-35	Text	8	11	0	0	adjust	Differ or are absent: PS-0215 Text > Justify; PS-0219 Text > Increase Indent Level; PS-0220 Text > Decrease Indent Level; and 8 more.	B-125 B-135	Alignment, line and paragraph spacing, indents
 W083	pages	Done	done	SF-35	Text	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Tabs
@@ -276,7 +276,7 @@ T172	numbers	Started	C2	SF-20	Canvas	1	0	0	71	refactor	It works on a page, which
 T173	numbers	Started	C3	SF-42	Text	0	0	0	22	reusable	The app does not use it yet, so it takes the mark of its function. One row of Pages differs.	B-125	Find and replace
 T177	numbers	Started	C3	SF-41	Text	2	0	2	7	reusable	The app does not use it yet, so it takes the mark of its function. Two rows of Pages differ.	B-125 B-144	Spelling and grammar
 T185	numbers	Started	T5	SF-69	Canvas	0	0	0	1	adjust	The app does not use it yet, so it takes the mark of its function. The canvas answers the text of the page without the extents of its characters, and Desk Writer ends when an assistive tool asks for them (B-107). The canvas of Desk Tables has no tree of its own.	B-107	VoiceOver
-S001	keynote	Done	B1	SF-10	Commands	5	5	12	4	adjust	Differ or are absent: KS-0261 Keynote Help; KS-0264 What's New in Keynote; KS-0276 No menu of Keynote has the commands of a text document; and 2 more.	B-152 B-154 B-156 B-157 B-247	Menu bar
+S001	keynote	Done	B1	SF-10	Commands	6	5	11	4	adjust	Differ or are absent: KS-0261 Keynote Help; KS-0264 What's New in Keynote; KS-0276 No menu of Keynote has the commands of a text document; and 2 more.	B-152 B-154 B-156 B-157 B-247	Menu bar
 S002	keynote	Done	B1	SF-03	Shell	13	0	0	1	refactor	Two header bars. One header takes the buttons of the app from its profile (B-165).	B-165	Toolbar
 S003	keynote	Done	B1	SF-05	Shell	2	0	0	1	refactor	The sidebar is shared. The Inspector is written twice, and that of Desk Slides shows the Document pane of Desk Writer (B-152). One Inspector takes its levels from the profile (B-165).	B-152 B-165	Format bar
 S004	keynote	Done	B1	SF-05	Shell	5	5	1	2	refactor	The sidebar is shared. The Inspector is written twice, and that of Desk Slides shows the Document pane of Desk Writer (B-152). One Inspector takes its levels from the profile (B-165).	B-152 B-156 B-165	Inspector

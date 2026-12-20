@@ -9878,9 +9878,6 @@ msgstr "ਤਬਦੀਲੀ ਟਰੈਕਿੰਗ ਬੰਦ ਕਰਨ ਲਈ, ਤ
 msgid "_Writing Tools"
 msgstr "ਲਿਖਣ ਸੰਦ (_W)"
 
-#: crates/desk-ui/src/window.rs:6195
-msgid "T_ransformations"
-msgstr "ਰੂਪਾਂਤਰਣ (_R)"
 
 #: crates/desk-ui/src/window.rs:6196
 msgid "Su_bstitutions"
@@ -10483,3 +10480,19 @@ msgstr[1] "{what} ਛੱਡੇ ਗਏ, {n} ਪੈਰਿਆਂ ਵਿੱਚ।"
 
 #~ msgid "{author}, {date}"
 #~ msgstr "{author}, {date}"
+
+#: crates/desk-ui/src/window.rs
+msgid "_Font"
+msgstr "_ਫ਼ੌਂਟ"
+
+#: crates/desk-ui/src/window.rs
+msgid "_Look Up"
+msgstr ""
+
+#: crates/desk-ui/src/window.rs
+msgid "Add _Link…"
+msgstr ""
+
+#: crates/desk-ui/src/window.rs
+msgid "Add _Bookmark"
+msgstr ""
