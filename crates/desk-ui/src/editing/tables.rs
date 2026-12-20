@@ -1464,6 +1464,24 @@ mod tests {
                 crate::commands::When::FillDown.holds(&state)
             };
             assert_eq!((fill_down(false), fill_down(true)), (true, false));
+            // Autofill Right copies the first column of the cells in the
+            // same way (review of #484).
+            let fill_right = |away: bool| {
+                let editor = TextEditor::new(
+                    &crate::view::DocumentView::new(),
+                    desk_model::Document::new_word_processing(),
+                );
+                editor.insert_table();
+                assert!(editor.paste_in_cells("5"));
+                if away {
+                    editor.table_key(gdk::Key::Right, gdk::ModifierType::empty());
+                }
+                editor.table_key(gdk::Key::Right, shift);
+                let mut state = crate::commands::State::default();
+                editor.selected_cell_state(&mut state);
+                crate::commands::When::FillRight.holds(&state)
+            };
+            assert_eq!((fill_right(false), fill_right(true)), (true, false));
         });
     }
 

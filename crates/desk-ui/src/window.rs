@@ -2247,6 +2247,7 @@ impl DocumentWindow {
             pages: editor.page_count(),
             templates: editor.editing_page_templates(),
             phonetic: text && editor.phonetic_guide().is_some(),
+            merge_fields: editor.has_merge_fields(),
             ..state
         })
     }

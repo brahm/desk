@@ -188,3 +188,27 @@ fn mal_04_the_notes_of_each_letter_have_its_data() {
     notes.sort();
     assert_eq!(notes, ["To Ana", "To Bruno"]);
 }
+
+#[test]
+fn pxv_62_mail_merge_needs_a_merge_field_of_a_recipient() {
+    // Pages 16.0 turns Mail Merge on once the document has a merge field
+    // (read on the Mac on 20 December 2026, PS-1195).
+    assert!(letter().has_merge_fields());
+    assert!(!Document::new_word_processing().has_merge_fields());
+    let mut editor = Editor::new(letter());
+    editor
+        .edit("Sender alone", |edit| {
+            edit.map_fields(&|field| match field {
+                Field::Merge { sender: false, .. } => Some(Field::Merge {
+                    name: "Company".into(),
+                    sender: true,
+                    single_line: false,
+                    shown: None,
+                    origin: None,
+                }),
+                _ => None,
+            })
+        })
+        .unwrap();
+    assert!(!editor.document().has_merge_fields());
+}
