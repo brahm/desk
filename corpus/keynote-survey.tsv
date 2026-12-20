@@ -1191,7 +1191,7 @@ KS-1154	Keys: Objects	Show or hide the object list	Shift-Cmd-L	In	KXVI-09 S040	a
 KS-1155	Keys: Objects	Select all objects	Select one object, then press Cmd-A	In	KOBJ-04 S110	mapped	C2	-	planned	rule	-	-
 KS-1156	Keys: Objects	Deselect all objects	Select one object, then press Shift-Cmd-A	In	KOBJ-04 S110	mapped	C2	-	planned	rule	-	-
 KS-1157	Keys: Objects	Select objects by dragging	Drag from a blank part of the slide around objects. Option-drag to select objects outward from the starting point	In	KOBJ-04 S110	mapped	C2	-	planned	rule	-	-
-KS-1158	Keys: Objects	Scroll zoom	For Magic Mouse or a trackpad. Option-Cmd-scroll	In	KINT-06 S044	mapped	done	-	unchecked	none	B-157	Not tried in Desk Slides
+KS-1158	Keys: Objects	Scroll zoom	For Magic Mouse or a trackpad. Option-Cmd-scroll	In	KINT-06 S044	mapped	done	Ctrl+scroll (the form of GNOME, D-022), in the view that the three apps share	same	test	-	tests/ui/slides.py zooms the slide in and out with Ctrl and the wheel, and the wheel alone scrolls; tried on 20 December 2026
 KS-1159	Keys: Objects	Add or remove objects from the selection	Cmd-drag	In	KOBJ-04 S110	mapped	C2	-	planned	rule	-	-
 KS-1160	Keys: Objects	Select the next object on the slide	Tab	In	KOBJ-04 S110	mapped	C2	-	planned	rule	-	-
 KS-1161	Keys: Objects	Select the previous object on the slide	Shift-Tab	In	KOBJ-04 S110	mapped	C2	-	planned	rule	-	-

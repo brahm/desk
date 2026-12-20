@@ -299,7 +299,7 @@ S037	keynote	Done	done	SF-64	Slides	2	0	0	2	reusable	Every row of the survey tha
 S038	keynote	Done	done	SF-64	Slides	2	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Slide only
 S039	keynote	Partial	S1	SF-64	Slides	0	0	0	13	review	No row of the survey cites it as seen to work.	-	Light table
 S042	keynote	Done	done	SF-64	Slides	2	1	0	0	adjust	Differ or are absent: KS-0213 Show Presenter Notes / Hide Presenter Notes.	B-152	Presenter notes
-S044	keynote	Done	done	SF-04	Shell	7	4	1	0	refactor	The zoom menu and the View menu are written twice. The views of each app become entries of its profile (B-165).	B-152 B-157 B-165	Zoom
+S044	keynote	Done	done	SF-04	Shell	8	4	0	0	refactor	The zoom menu and the View menu are written twice. The views of each app become entries of its profile (B-165).	B-152 B-165	Zoom
 S045	keynote	Started	C2	SF-20	Canvas	0	0	0	8	refactor	It works on a page, which serves Desk Slides. A sheet has no page: the canvas of Desk Tables (tables/canvas.rs) draws outlines and edits nothing. 21 rows of Pages differ or are absent (B-124, B-170).	B-124 B-170	Rulers
 S046	keynote	Started	C2	SF-20	Canvas	0	0	0	11	refactor	It works on a page, which serves Desk Slides. A sheet has no page: the canvas of Desk Tables (tables/canvas.rs) draws outlines and edits nothing. 21 rows of Pages differ or are absent (B-124, B-170).	B-124 B-170	Alignment guides
 S047	keynote	Done	done	SF-64	Slides	4	6	1	0	adjust	Differ or are absent: KS-0124 Go To > Slide…; KS-1074 Move to the next slide; KS-1075 Move to the previous slide; and 3 more.	B-152 B-155 B-156	Go to slide
