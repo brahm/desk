@@ -138,6 +138,12 @@ impl TextEditor {
         });
     }
 
+    /// Whether the document has a merge field of a recipient, which
+    /// Mail Merge needs.
+    pub fn has_merge_fields(&self) -> bool {
+        self.state.borrow().editor.document().has_merge_fields()
+    }
+
     /// The names of the merge fields of a recipient in the document, in
     /// order and once each (B-080).
     pub fn merge_field_names(&self) -> Vec<String> {

@@ -4350,6 +4350,57 @@ paragraph, and objects on a second page.
 
 ### 2026-12-20
 
+#### Recorded the readings of iWork 16.0 on the Mac of 20 December (B-134, B-157, B-135) (#486)
+
+##### What this changes
+
+The maker asked for the readings on the maker's Mac. They were made on 20 December 2026 in Pages and Keynote 16.0, in Portuguese, with new blank documents and test content only. Captures and notes stay on the Mac (`~/Documents/readings-2026-12-20`).
+
+Pages (B-135, B-134):
+- File > Mail Merge… is on only once the document has a merge field. The fields of Insert > Mail Merge Field need the cursor in the text or text selected; the submenu stays on. Desk differs on both, and the rows stay with B-135 (PS-1195, PS-2453, PS-3264, PS-3265).
+- Format > Advanced > Create Style makes the style of an object alone: it reads Create Shape Style with a shape and is off with text. Desk's equivalent, New Style from Selection of the Style tab of an object, is already off with text, so PS-1189, PS-1285 and PS-2435 are now the same. With two objects Desk takes the first one, so PS-2956 and PS-3140 stay with B-135.
+- The + of Character Styles is off until the selection differs from its style; Desk has it on (PS-3267, B-135).
+- A guide dragged onto a page template shows on the pages made from it; Desk has none (PS-3269, B-124).
+- Objects snap to a guide (PS-3272, same, with its test).
+- Reapply Page Template puts the objects of the template back in place and keeps the text typed in a text box of the template. Desk keeps the text of placeholders alone, so it loses the rest (PS-3270, new B-246 in W7). It turned on once an object of the template was moved on the page, which explains the B-135 rows where Pages had it off.
+- The keys with no menu item come from the guide of 16.0, which the survey already has: Help > Keyboard Shortcuts opens the Tips app.
+
+Keynote (B-157):
+- The state of the menus with a line, a shape, text in a box, a table cell, a chart, an image and nothing selected (KS-1400 to KS-1406). Comparing them with Desk Slides is new B-247, in C1.
+- The slide layouts made, duplicated, renamed, dragged and deleted, with the alert, the context menu and the sheet for a layout in use (KS-0293, KS-1407 to KS-1409).
+- Images dragged from the Finder to the navigator make one slide each, with the image outside the placeholders (KS-1395).
+
+##### Inventory rows and decisions
+
+- New backlog rows: B-246 (W7) and B-247 (C1).
+- B-124 has one more row (211). B-133 goes to 207 rows. B-134 is down to the pane of a web video. B-157 is down to a movie selected, the scroll zoom in Desk Slides and the guide topics.
+
+##### Decisions assumed
+
+None.
+
+##### How it was tested
+
+- `KIT_ONLY=1 scripts/check-all.sh` passes.
+- `cargo test -p desk-ui --lib b168_ac11` passes against the new rows.
+- `corpus/inventory/shared.py --check` passes, with one pattern added so that the style popovers map to text.styles.
+
+##### Risk of merging
+
+Low: records, and one pattern of the script that maps the survey rows.
+
+##### Left undone
+
+- The pane of a web video of Pages 16.0 (B-134, C1).
+- The menus of Keynote with a movie selected, the scroll zoom of Desk Slides and the guide topics (B-157, C1).
+- The rules for Mail Merge, its fields and the + of Character Styles (B-135, C1): they come with part 8 of C1.
+- Reapply Page Template keeping typed text (B-246, W7).
+- The comparison of the Keynote menus with Desk Slides (B-247, C1).
+
+##### Records updated
+
+`corpus/pages-survey.tsv`, `corpus/keynote-survey.tsv`, `corpus/code-validation.tsv`, `corpus/shared-functions.tsv`, `corpus/inventory/shared.py`, `docs/backlog/deferred.tsv`, `docs/verification.md`, `docs/brain/iwork-16.md`, `docs/brain/README.md`, and the records of pull request 485 (`HISTORY.md`, `docs/project-log.md`, `docs/dashboard/reviews.tsv`).
+
 #### Recorded the readings of Keynote '09 on the Lion VM and took Import Styles out of scope (B-163, D-089, L-006) (#485)
 
 ##### What this changes

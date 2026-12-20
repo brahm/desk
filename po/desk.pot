@@ -3224,6 +3224,10 @@ msgstr ""
 msgid "_Mail Merge Field"
 msgstr ""
 
+#: crates/desk-ui/src/commands.rs
+msgid "_Mail Merge…"
+msgstr ""
+
 #: crates/desk-ui/src/commands.rs:1027 crates/desk-ui/src/mail_merge.rs:247
 #: crates/desk-ui/src/undo_names.rs:143
 msgid "Populate With"

@@ -126,6 +126,8 @@ pub struct State {
     pub fill_right: bool,
     /// The cells selected are one merged cell.
     pub merged: bool,
+    /// The document has a merge field of a recipient.
+    pub merge_fields: bool,
 }
 
 /// What must hold for a command to run, over the [`State`] (B-168 AC-9).
@@ -179,6 +181,9 @@ pub enum When {
     /// Cells of more than one column, the first holding something, are
     /// selected: Autofill Right.
     FillRight,
+    /// One object is selected: New Style from Selection, as Create Style
+    /// of Pages makes the style of one object.
+    One,
     /// Two objects or more are selected: Group.
     Objects,
     /// A group is selected: Ungroup.
@@ -199,6 +204,8 @@ pub enum When {
     /// The page templates are not being edited: Image Gallery and Record
     /// Audio, which a template does not take.
     NoTemplates,
+    /// The document has a merge field of a recipient: Mail Merge.
+    MergeFields,
 }
 
 impl When {
@@ -225,6 +232,7 @@ impl When {
             When::Merge => state.merged || ((state.rows > 1 || state.columns > 1) && !state.whole),
             When::FillDown => state.rows > 1 && state.fill_down,
             When::FillRight => state.columns > 1 && state.fill_right,
+            When::One => state.objects == 1,
             When::Objects => state.objects > 1,
             When::Group => state.groups > 0,
             When::Unlocked => state.objects > state.locked + state.inline,
@@ -234,6 +242,7 @@ impl When {
             When::Pages => state.pages > 1,
             When::Phonetic => state.phonetic,
             When::NoTemplates => !state.templates,
+            When::MergeFields => state.merge_fields,
         }
     }
 }
@@ -1186,7 +1195,7 @@ pub const SHARED: &[Command] = &[
         "win.update-object-style",
         n_("_Update Style from Selection"),
     ),
-    Command::menu("win.new-object-style", n_("_New Style from Selection")),
+    Command::menu("win.new-object-style", n_("_New Style from Selection")).when(When::One),
     Command::menu("win.default-object-style", n_("Define as _Default Style")),
     Command::menu("win.rename-object-style", n_("_Rename Style…")),
     Command::menu("win.delete-object-style", n_("De_lete Style")),
@@ -1226,6 +1235,7 @@ pub const SHARED: &[Command] = &[
     Command::menu("win.change-password", n_("Change Pass_word…")),
     Command::menu("win.page-templates", n_("Page _Templates…")),
     Command::menu("win.reapply-page-template", n_("_Reapply Page Template")),
+    Command::menu("win.mail-merge", n_("_Mail Merge…")).when(When::MergeFields),
     Command::menu("app.about", n_("_About {app}")),
     // The commands of an action with a parameter: the items of the menus
     // are its values, under its label, or named by what they go to.
@@ -1251,8 +1261,8 @@ pub const SHARED: &[Command] = &[
     Command::menu("win.field-number-format", n_("Number _Format")),
     Command::menu("win.field-date-format", n_("Date and Time _Format")),
     Command::menu("win.field-merge-name", n_("Change _Field")),
-    Command::menu("win.insert-sender-field", n_("_Sender Field")),
-    Command::menu("win.insert-merge-field", n_("_Mail Merge Field")),
+    Command::menu("win.insert-sender-field", n_("_Sender Field")).when(When::InText),
+    Command::menu("win.insert-merge-field", n_("_Mail Merge Field")).when(When::InText),
     Command::menu("merge.source", n_("Populate With")),
     Command::menu("styles.shortcut", n_("_Shortcut")),
 ];
@@ -1870,8 +1880,26 @@ mod tests {
             "Bookmark" => "insert-bookmark",
             "Table of Contents > Document and Section" => "insert-toc-in",
             "Set as Default Text Box Appearance" => "default-text-box",
+            "Mail Merge…" => "mail-merge",
+            "Mail Merge Field > the fields" => "insert-merge-field",
+            "Create Style" | "Create Shape Style" => "new-object-style",
             _ => return None,
         })
+    }
+
+    #[test]
+    fn b168_ac9_mail_merge_its_fields_and_create_style_have_rules() {
+        // Read on the Mac on 20 December 2026 (PS-1195, PS-3264, PS-2956):
+        // b168_ac11 checks each against the rows of the survey.
+        let rules = crate::profile::tests::profile("Pages", ContainerKind::Pages).rules();
+        for action in [
+            "mail-merge",
+            "insert-merge-field",
+            "insert-sender-field",
+            "new-object-style",
+        ] {
+            assert!(rules.contains_key(action), "{action} has no rule");
+        }
     }
 
     #[test]

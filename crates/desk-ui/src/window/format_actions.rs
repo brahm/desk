@@ -393,13 +393,9 @@ impl DocumentWindow {
                 current.is_some() && styles.is_some_and(|s| s.styles.len() > 1),
             ),
         ] {
-            if let Some(action) = self
-                .window()
-                .lookup_action(name)
-                .and_then(|a| a.downcast::<gio::SimpleAction>().ok())
-            {
-                action.set_enabled(on);
-            }
+            // Through the rules: New Style from Selection also needs one
+            // object (D-090).
+            self.enable(name, on);
         }
     }
 

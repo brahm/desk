@@ -11,7 +11,7 @@
 
 use std::sync::Arc;
 
-use crate::{Document, Edit, Editor, Field, ModelError};
+use crate::{Document, Edit, Editor, Field, MarginPlace, ModelError, Paragraph};
 
 /// Where the data of a mail merge come from.
 #[derive(Clone, Debug, PartialEq, Eq, Hash)]
@@ -77,6 +77,41 @@ fn filled(field: &Field, value: MergeValue<'_>) -> Option<Field> {
         shown: Some(datum),
         origin: origin.clone(),
     })
+}
+
+impl Document {
+    /// Whether a merge field of a recipient is in the document, in the
+    /// body, the headers and footers, the notes or the text of objects:
+    /// Mail Merge of Pages 16.0 turns on only then (PXV-62). A sender
+    /// field alone has nothing to merge.
+    // shortcut: walks the document at each change of the selection, which
+    // stays fast for documents of some thousand paragraphs; keep the answer
+    // with the version of the document if a profile shows the walk.
+    pub fn has_merge_fields(&self) -> bool {
+        let recipient = |paragraph: &Paragraph| {
+            paragraph.runs().any(|run| {
+                matches!(
+                    &run.attrs.field,
+                    Some(Some(Field::Merge { sender: false, .. }))
+                )
+            })
+        };
+        self.body().iter().any(recipient)
+            || self.all_headers_footers().iter().any(|(_, margins)| {
+                MarginPlace::ALL
+                    .iter()
+                    .any(|place| margins.get(*place).iter().any(recipient))
+            })
+            || self
+                .notes()
+                .iter()
+                .any(|note| note.paragraphs.iter().any(recipient))
+            || self.objects().iter().any(|object| {
+                object
+                    .text_box()
+                    .is_some_and(|text| text.paragraphs.iter().any(recipient))
+            })
+    }
 }
 
 impl Edit {

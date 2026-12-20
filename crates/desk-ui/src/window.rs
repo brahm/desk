@@ -2247,6 +2247,7 @@ impl DocumentWindow {
             pages: editor.page_count(),
             templates: editor.editing_page_templates(),
             phonetic: text && editor.phonetic_guide().is_some(),
+            merge_fields: editor.has_merge_fields(),
             ..state
         })
     }
@@ -6913,6 +6914,52 @@ mod tests {
         });
         match found {
             Some(found) => assert_eq!(found, (false, false, true)),
+            None => assert!(std::env::var_os("CI").is_none(), "no display in CI"),
+        }
+    }
+
+    #[test]
+    fn b168_ac10_new_style_from_selection_stays_off_with_two_objects() {
+        // Create Style of Pages 16.0 makes the style of one object, so it
+        // is off with two (PS-2956); the panes turned the action on again
+        // after the rules, from the first object (review of #487).
+        const PAGES: Profile = crate::profile::tests::profile("Pages", crate::ContainerKind::Pages);
+        let found = crate::with_gtk(|| {
+            let _ = adw::init();
+            let app = adw::Application::builder()
+                .application_id("br.com.brahm.Desk.NewStyleRuleTest")
+                .flags(gio::ApplicationFlags::NON_UNIQUE)
+                .build();
+            let _ = app.register(gio::Cancellable::NONE);
+            let document = DocumentWindow::new_window(&app, &PAGES);
+            document.new_from_blank();
+            let editor = document.editor().expect("a document");
+            // The action of the window, which the menus and the panes run.
+            let on = || {
+                (
+                    document.actions.is_action_enabled("new-object-style"),
+                    document
+                        .window()
+                        .lookup_action("new-object-style")
+                        .is_some_and(|a| a.is_enabled()),
+                )
+            };
+            editor.insert_shape(crate::editing::NewShape::Rectangle);
+            let first = editor.selected_objects();
+            document.apply_rules();
+            document.show_format();
+            let one = on();
+            editor.insert_shape(crate::editing::NewShape::Rectangle);
+            let both = [first, editor.selected_objects()].concat();
+            editor.select_objects(both);
+            document.apply_rules();
+            document.show_format();
+            let two = on();
+            document.window().destroy();
+            (one, two)
+        });
+        match found {
+            Some(found) => assert_eq!(found, ((true, true), (false, false))),
             None => assert!(std::env::var_os("CI").is_none(), "no display in CI"),
         }
     }
