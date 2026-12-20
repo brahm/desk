@@ -2906,14 +2906,28 @@ def header_and_menus(work):
         press("ctrl+slash")
         wait_for("the command search", lambda: showing_named(app, "Search Commands"))
         type_text("save as")
-        wait_for("Save As in the search", lambda: showing_named(app, "Save As…"))
+        # By its name in the register (D-085).
+        wait_for("Save As in the search", lambda: showing_named(app, "Save As"))
         check("Search Commands finds the commands of the main menu (GNM-10)", True)
+        # A command that is off shows dimmed, and Enter does not run it
+        # (B-168 AC-8, D-072): a new document has no password to change.
+        press("ctrl+a")
+        type_text("change password")
+        change = wait_for(
+            "Change Password in the search", lambda: showing_named(app, "Change Password…")
+        )
+        press("Return")
+        check(
+            "a command that is off shows dimmed and does not run (B-168 AC-8)",
+            not change.get_state_set().contains(Atspi.StateType.SENSITIVE)
+            and showing_named(app, "Search Commands") is not None,
+        )
         press("ctrl+a")
         type_text("page break")
-        wait_for("Page Break in the search", lambda: showing_named(app, "Page Break"))
+        wait_for("Insert page break in the search", lambda: showing_named(app, "Insert page break"))
         check(
             "Search Commands finds what is in submenus, and says where (GNM-10)",
-            showing_named(app, "Save As…") is None,
+            showing_named(app, "Save As") is None,
         )
         press("Return")
         wait_for("the command search to close", lambda: showing_named(app, "Search Commands") is None)

@@ -45,13 +45,13 @@ fn context(
 ) -> gio::Menu {
     let menu = context_menu(slides);
     // A misspelled word with a guess.
-    menu.guesses.append(Some("guess"), Some("win.none"));
-    for (label, action) in spelling_items() {
-        menu.guesses.append(Some(&label), Some(action));
+    menu.guesses.append_item(&commands::item("win.none"));
+    for item in spelling_items() {
+        menu.guesses.append_item(&item);
     }
     if let Some(never) = hyphenate {
-        let (label, action) = hyphenation_item(never);
-        menu.hyphenation.append(Some(&label), Some(action));
+        menu.hyphenation
+            .append_item(&hyphenation_item(never, "word"));
     }
     if let Some(field) = field {
         field_items(
@@ -180,7 +180,6 @@ fn menus() -> Vec<(String, gio::MenuModel)> {
     add("Chart", tables::chart_menu());
     add("Add Page", header::add_page_menu(false));
     add("Format", format_menu());
-    add("Edit", edit_menu());
     add("count", crate::document_controls::count_menu());
     add("review bar", crate::review_bar::actions_menu());
     add("mail merge Insert", crate::mail_merge::insert_menu());
@@ -471,5 +470,39 @@ fn items_have_keys_of_their_own() {
         "{} keys shared:\n{}",
         failures.len(),
         failures.join("\n")
+    );
+}
+
+#[test]
+fn b168_ac3_every_action_of_the_menus_is_in_the_register() {
+    let missing = crate::with_gtk(|| {
+        let mut missing = Vec::new();
+        // The menus Search Commands alone reads, which show no keys.
+        let search: [(String, gio::MenuModel); 2] = [
+            ("Edit".to_owned(), edit_menu().upcast()),
+            ("more".to_owned(), header::more_commands(true).upcast()),
+        ];
+        for (name, menu) in menus().into_iter().chain(search) {
+            let profile = if name.starts_with("Slides") {
+                &SLIDES
+            } else {
+                &WRITER
+            };
+            for action in crate::commands::unregistered(profile, &menu) {
+                missing.push(format!("{name}: {action}"));
+            }
+        }
+        missing
+    });
+    let Some(mut missing) = missing else {
+        assert!(std::env::var_os("CI").is_none(), "no display in CI");
+        return;
+    };
+    missing.sort();
+    missing.dedup();
+    assert!(
+        missing.is_empty(),
+        "not in the register:\n{}",
+        missing.join("\n")
     );
 }

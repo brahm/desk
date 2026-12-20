@@ -14,6 +14,7 @@
 //! level of the Inspector. Play, the master slides, transitions and builds
 //! have their places here and work in later phases of Desk Slides.
 
+use crate::commands;
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 use std::time::Duration;
@@ -207,7 +208,7 @@ pub(super) fn add_slide_button() -> gtk::MenuButton {
 /// The menu of Add Slide: a new slide.
 pub(super) fn add_slide_menu() -> gio::Menu {
     let menu = gio::Menu::new();
-    menu.append(Some(&tr("_Blank Slide")), Some("win.new-slide"));
+    menu.append_item(&commands::item_as("win.new-slide", &tr("_Blank Slide")));
     menu
 }
 
@@ -217,22 +218,16 @@ pub(super) fn add_slide_menu() -> gio::Menu {
 pub(super) fn play_menu() -> gio::Menu {
     let menu = gio::Menu::new();
     let play = gio::Menu::new();
-    play.append(Some(&tr("Play from _Start")), Some("win.play"));
-    play.append(
-        Some(&tr("Play from _This Slide")),
-        Some("win.play-from-slide"),
-    );
+    play.append_item(&commands::item("win.play"));
+    play.append_item(&commands::item("win.play-from-slide"));
     menu.append_section(None, &play);
     let rehearse = gio::Menu::new();
-    rehearse.append(Some(&tr("_Rehearse Slideshow")), Some("win.rehearse"));
-    rehearse.append(Some(&tr("Re_cord Slideshow…")), Some("win.record"));
+    rehearse.append_item(&commands::item("win.rehearse"));
+    rehearse.append_item(&commands::item("win.record"));
     menu.append_section(None, &rehearse);
     let screens = gio::Menu::new();
-    screens.append(
-        Some(&tr("_Presenter Display")),
-        Some("win.presenter-display"),
-    );
-    screens.append(Some(&tr("Play in a _Window")), Some("win.play-in-window"));
+    screens.append_item(&commands::item("win.presenter-display"));
+    screens.append_item(&commands::item("win.play-in-window"));
     menu.append_section(None, &screens);
     menu
 }
@@ -256,24 +251,24 @@ pub(super) fn play_button() -> adw::SplitButton {
 /// window shows, and the zoom.
 pub(super) fn view_menu(navigation: &gio::Menu) -> gio::Menu {
     let panes = gio::Menu::new();
-    panes.append(Some(&tr("_Navigator")), Some("win.thumbnails"));
-    panes.append(Some(&tr("_Outline")), Some("win.slide-outline"));
-    panes.append(Some(&tr("_Master Slides")), Some("win.masters"));
-    panes.append(Some(&tr("_Comments")), Some("win.comments"));
-    panes.append(Some(&tr("Search _Results")), Some("win.search"));
-    panes.append(Some(&tr("Spe_lling and Grammar")), Some("win.spelling"));
+    panes.append_item(&commands::item_as("win.thumbnails", &tr("_Navigator")));
+    panes.append_item(&commands::item("win.slide-outline"));
+    panes.append_item(&commands::item("win.masters"));
+    panes.append_item(&commands::item("win.comments"));
+    panes.append_item(&commands::item("win.search"));
+    panes.append_item(&commands::item("win.spelling"));
     let slides = gio::Menu::new();
-    slides.append(Some(&tr("Light _Table")), Some("win.light-table"));
-    slides.append(Some(&tr("Presenter _Notes")), Some("win.presenter-notes"));
+    slides.append_item(&commands::item("win.light-table"));
+    slides.append_item(&commands::item("win.presenter-notes"));
     let document = gio::Menu::new();
-    document.append(Some(&tr("_Ruler")), Some("win.ruler"));
-    document.append(Some(&tr("_Invisibles")), Some("win.invisibles"));
+    document.append_item(&commands::item("win.ruler"));
+    document.append_item(&commands::item("win.invisibles"));
     // Show Warnings, as the View menu of Keynote 15.4 has it (S010).
-    document.append(Some(&tr("Document _Warnings")), Some("win.warnings"));
+    document.append_item(&commands::item("win.warnings"));
     let window = gio::Menu::new();
-    window.append(Some(&tr("_Fullscreen")), Some("win.fullscreen"));
+    window.append_item(&commands::item("win.fullscreen"));
     window.append_submenu(
-        Some(&tr("_Zoom")),
+        Some(&commands::label("win.zoom")),
         &crate::document_controls::zoom_menu(crate::ContainerKind::Slides),
     );
     let menu = gio::Menu::new();
@@ -293,45 +288,45 @@ pub(super) fn view_menu(navigation: &gio::Menu) -> gio::Menu {
 pub(super) fn insert_menu(objects: bool, add: bool) -> gio::Menu {
     let menu = gio::Menu::new();
     let slides = gio::Menu::new();
-    slides.append(Some(&tr("_New Slide")), Some("win.new-slide"));
+    slides.append_item(&commands::item("win.new-slide"));
     if add {
         menu.append_section(None, &slides);
     }
     if objects {
         let items = gio::Menu::new();
-        items.append(Some(&tr("_Table")), Some("win.insert-table"));
-        items.append(Some(&tr("C_hart")), Some("win.insert-chart"));
-        items.append(Some(&tr("Te_xt Box")), Some("win.insert-text-box"));
-        items.append_submenu(Some(&tr("S_hape")), &super::header::shape_menu());
-        items.append(
-            Some(&tr("_Image, Movie or Sound…")),
-            Some("win.insert-picture"),
+        items.append_item(&commands::item("win.insert-table"));
+        items.append_item(&commands::item("win.insert-chart"));
+        items.append_item(&commands::item("win.insert-text-box"));
+        items.append_submenu(
+            Some(&commands::label("win.insert-shape")),
+            &super::header::shape_menu(),
         );
-        items.append(Some(&tr("Co_mment")), Some("win.insert-comment"));
+        items.append_item(&commands::item("win.insert-picture"));
+        items.append_item(&commands::item("win.insert-comment"));
         menu.append_section(None, &items);
     }
     if !add {
         menu.append_section(None, &slides);
     }
     let fields = gio::Menu::new();
-    fields.append(Some(&tr("Slide _Number")), Some("win.insert-page-number"));
-    fields.append(Some(&tr("Slide Co_unt")), Some("win.insert-page-count"));
-    fields.append(Some(&tr("_Date")), Some("win.insert-date"));
-    fields.append(Some(&tr("_File Name")), Some("win.insert-file-name"));
+    fields.append_item(&commands::item_as(
+        "win.insert-page-number",
+        &tr("Slide _Number"),
+    ));
+    fields.append_item(&commands::item_as(
+        "win.insert-page-count",
+        &tr("Slide Co_unt"),
+    ));
+    fields.append_item(&commands::item("win.insert-date"));
+    fields.append_item(&commands::item("win.insert-file-name"));
     let inserts = gio::Menu::new();
     inserts.append_submenu(Some(&tr("_Field")), &fields);
-    inserts.append(Some(&tr("_Hyperlink")), Some("win.insert-link"));
+    inserts.append_item(&commands::item("win.insert-link"));
     menu.append_section(None, &inserts);
     let other = gio::Menu::new();
-    other.append(
-        Some(&tr("Special _Characters…")),
-        Some("win.special-characters"),
-    );
-    other.append(
-        Some(&tr("Add _Linked Text Box")),
-        Some("win.add-linked-text-box"),
-    );
-    other.append(Some(&tr("C_hoose…")), Some("win.insert-picture"));
+    other.append_item(&commands::item("win.special-characters"));
+    other.append_item(&commands::item("win.add-linked-text-box"));
+    other.append_item(&commands::item_as("win.insert-picture", &tr("C_hoose…")));
     menu.append_section(None, &other);
     menu
 }
@@ -341,12 +336,12 @@ pub(super) fn insert_menu(objects: bool, add: bool) -> gio::Menu {
 pub(super) fn slide_menu() -> gio::Menu {
     let menu = gio::Menu::new();
     let add = gio::Menu::new();
-    add.append(Some(&tr("_New Slide")), Some("win.new-slide"));
-    add.append(Some(&tr("_Duplicate Slide")), Some("win.duplicate-slide"));
-    add.append(Some(&tr("_Delete Slide")), Some("win.delete-slide"));
+    add.append_item(&commands::item("win.new-slide"));
+    add.append_item(&commands::item("win.duplicate-slide"));
+    add.append_item(&commands::item("win.delete-slide"));
     menu.append_section(None, &add);
     let skip = gio::Menu::new();
-    skip.append(Some(&tr("_Skip Slide")), Some("win.skip-slide"));
+    skip.append_item(&commands::item("win.skip-slide"));
     menu.append_section(None, &skip);
     menu
 }

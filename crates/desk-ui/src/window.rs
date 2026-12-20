@@ -11,6 +11,7 @@
 //! Below 720 px, as in half of the smallest screen Desk supports, the
 //! sidebar covers the pages instead of pushing them (GNM-01).
 
+use crate::commands;
 use std::cell::{Cell, RefCell};
 use std::path::{Path, PathBuf};
 use std::rc::{Rc, Weak};
@@ -2186,8 +2187,10 @@ impl DocumentWindow {
         if self.area_actions.iter().any(|own| own == name) {
             return;
         }
+        // The action of the document, which the stand-in of the window
+        // follows (tabs.rs): the menus of the tab answer to the document.
         if let Some(action) = self
-            .window()
+            .actions
             .lookup_action(name)
             .and_then(|a| a.downcast::<gio::SimpleAction>().ok())
         {
@@ -4302,38 +4305,45 @@ impl DocumentWindow {
             };
             let (view, insert) =
                 header::menus(this.profile, &this.controls.navigation, true, false, &own);
-            let mut menus: Vec<(String, gio::MenuModel)> = [
-                (
-                    tr("Main Menu"),
-                    header::with_section(
-                        header::main_menu(
-                            this.profile,
-                            this.profile.files.map(|o| o.filters),
-                            &gio::Menu::new(),
-                        ),
-                        own(crate::app_area::Menu::Main),
-                    ),
-                ),
-                (tr("Main Menu"), header::more_commands(opens)),
-                (tr("View"), view),
-                (tr("Insert"), insert),
-                (tr("Edit"), edit_menu()),
-                (tr("Format"), format_menu()),
-                (tr("Arrange"), objects::arrange_menu()),
-            ]
-            .into_iter()
-            .map(|(name, menu)| (name, menu.upcast()))
-            .chain(this.inspector.text().search_menus())
-            .chain([(tr("Objects"), crate::format_pane::object_menu().upcast())])
-            .collect();
+            // In the order of the menus of iWork, as screen */86-commands
+            // lists them: Insert, Slide and Play, View, then the rest.
+            let mut menus: Vec<(String, gio::MenuModel)> = vec![(tr("Insert"), insert.upcast())];
             if this.slides.is_some() {
                 menus.push((tr("Slide"), slides::slide_menu().upcast()));
+                menus.push((tr("Play"), slides::play_menu().upcast()));
             }
+            menus.push((tr("View"), view.upcast()));
             // The menus of what an area alone shows, such as a sheet.
             if let Some(more) = own(crate::app_area::Menu::Search) {
                 menus.push((this.profile.info.name.to_owned(), more));
             }
-            command_search::present(&this.window(), this.actions.upcast_ref(), &menus);
+            let main = header::with_section(
+                header::main_menu(
+                    this.profile,
+                    this.profile.files.map(|o| o.filters),
+                    &gio::Menu::new(),
+                ),
+                own(crate::app_area::Menu::Main),
+            );
+            menus.extend(
+                [
+                    (tr("Main Menu"), main),
+                    (tr("Main Menu"), header::more_commands(opens)),
+                    (tr("Edit"), edit_menu()),
+                    (tr("Format"), format_menu()),
+                    (tr("Arrange"), objects::arrange_menu()),
+                ]
+                .into_iter()
+                .map(|(name, menu)| (name, menu.upcast())),
+            );
+            menus.extend(this.inspector.text().search_menus());
+            menus.push((tr("Objects"), crate::format_pane::object_menu().upcast()));
+            command_search::present(
+                &this.window(),
+                this.actions.upcast_ref(),
+                this.profile,
+                &menus,
+            );
         });
         self.actions.add_action(&search);
     }
@@ -6155,42 +6165,30 @@ fn context_menu(slides: bool) -> ContextMenu {
     let undo = gio::Menu::new();
     menu.append_section(None, &undo);
     let edit = gio::Menu::new();
-    edit.append(Some(&tr("Cu_t")), Some("win.cut"));
-    edit.append(Some(&tr("_Copy")), Some("win.copy"));
-    edit.append(Some(&tr("_Paste")), Some("win.paste"));
-    edit.append(Some(&tr("Dupl_icate")), Some("win.duplicate-objects"));
-    edit.append(
-        Some(&tr("Paste and _Match Style")),
-        Some("win.paste-match-style"),
-    );
-    edit.append(Some(&tr("Select _All")), Some("win.select-all"));
-    edit.append(Some(&tr("_Deselect All")), Some("win.deselect-all"));
+    edit.append_item(&commands::item("win.cut"));
+    edit.append_item(&commands::item("win.copy"));
+    edit.append_item(&commands::item("win.paste"));
+    edit.append_item(&commands::item("win.duplicate-objects"));
+    edit.append_item(&commands::item("win.paste-match-style"));
+    edit.append_item(&commands::item("win.select-all"));
+    edit.append_item(&commands::item("win.deselect-all"));
     menu.append_section(None, &edit);
     // Desk Slides has its comments with phase C3 (S158).
     if !slides {
         let comments = gio::Menu::new();
-        comments.append(Some(&tr("_Highlight")), Some("win.insert-highlight"));
-        comments.append(
-            Some(&tr("_Remove Highlights and Comments")),
-            Some("win.remove-comments"),
-        );
+        comments.append_item(&commands::item("win.insert-highlight"));
+        comments.append_item(&commands::item("win.remove-comments"));
         menu.append_section(None, &comments);
     }
     let format = gio::Menu::new();
-    format.append(Some(&tr("_Bold")), Some("win.bold"));
-    format.append(Some(&tr("_Italic")), Some("win.italic"));
-    format.append(Some(&tr("_Underline")), Some("win.underline"));
+    format.append_item(&commands::item("win.bold"));
+    format.append_item(&commands::item("win.italic"));
+    format.append_item(&commands::item("win.underline"));
     menu.append_section(None, &format);
     let style = gio::Menu::new();
-    style.append(
-        Some(&tr("Copy _Paragraph Style")),
-        Some("win.copy-paragraph-style"),
-    );
-    style.append(
-        Some(&tr("Copy C_haracter Style")),
-        Some("win.copy-character-style"),
-    );
-    style.append(Some(&tr("Paste Sty_le")), Some("win.paste-style"));
+    style.append_item(&commands::item("win.copy-paragraph-style"));
+    style.append_item(&commands::item("win.copy-character-style"));
+    style.append_item(&commands::item("win.paste-style"));
     menu.append_section(None, &style);
     let tools = gio::Menu::new();
     tools.append_submenu(Some(&tr("_Writing Tools")), &writing_tools_menu());
@@ -6200,7 +6198,7 @@ fn context_menu(slides: bool) -> ContextMenu {
     tools.append_submenu(Some(&tr("_Arrange")), &objects::arrange_menu());
     menu.append_section(None, &tools);
     let page = gio::Menu::new();
-    page.append(Some(&tr("Delete _Page…")), Some("win.delete-page"));
+    page.append_item(&commands::item("win.delete-page"));
     menu.append_section(None, &page);
     ContextMenu {
         menu,
@@ -6247,7 +6245,7 @@ fn fill_guesses(menu: &gio::Menu, found: Option<(crate::spelling::Mistake, Strin
     }
     let guesses = mistake.suggestions(&text);
     if guesses.is_empty() {
-        menu.append(Some(&tr("No Guesses Found")), Some("win.none"));
+        menu.append_item(&commands::item("win.none"));
     }
     for guess in guesses.iter().take(6) {
         let label = if guess.is_empty() {
@@ -6261,28 +6259,31 @@ fn fill_guesses(menu: &gio::Menu, found: Option<(crate::spelling::Mistake, Strin
         menu.append_item(&item);
     }
     if let MistakeKind::Spelling { .. } = mistake.kind {
-        for (label, action) in spelling_items() {
-            menu.append(Some(&label), Some(action));
+        for item in spelling_items() {
+            menu.append_item(&item);
         }
     }
 }
 
 /// The items of the context menu for a misspelled word, after its
 /// guesses.
-fn spelling_items() -> [(String, &'static str); 2] {
+fn spelling_items() -> [gio::MenuItem; 2] {
     [
-        (tr("_Ignore Spelling"), "win.ignore-spelling"),
-        (tr("_Learn Spelling"), "win.learn-spelling"),
+        commands::item("win.ignore-spelling"),
+        commands::item("win.learn-spelling"),
     ]
 }
 
-/// The item of the context menu that hyphenates a word never, or again.
-fn hyphenation_item(never: bool) -> (String, &'static str) {
-    if never {
-        (tr("Never _Hyphenate"), "win.never-hyphenate")
+/// The item of the context menu that hyphenates `word` never, or again.
+fn hyphenation_item(never: bool, word: &str) -> gio::MenuItem {
+    let action = if never {
+        "win.never-hyphenate"
     } else {
-        (tr("Allow _Hyphenation"), "win.allow-hyphenation")
-    }
+        "win.allow-hyphenation"
+    };
+    let item = commands::item(action);
+    item.set_action_and_target_value(Some(action), Some(&word.to_variant()));
+    item
 }
 
 /// Fills the section of the context menu with Never Hyphenate, or Allow
@@ -6298,10 +6299,7 @@ fn fill_hyphenation(menu: &gio::Menu, editor: Option<&TextEditor>) {
     if !settings.hyphenation {
         return;
     }
-    let (label, action) = hyphenation_item(settings.may_hyphenate(&word));
-    let item = gio::MenuItem::new(Some(&label), None);
-    item.set_action_and_target_value(Some(action), Some(&word.to_variant()));
-    menu.append_item(&item);
+    menu.append_item(&hyphenation_item(settings.may_hyphenate(&word), &word));
 }
 
 /// The window that holds a widget now: a tab can move to another window,
@@ -6360,7 +6358,7 @@ fn field_items(
                 );
                 formats.append_item(&item);
             }
-            menu.append_submenu(Some(&tr("Number _Format")), &formats);
+            menu.append_submenu(Some(&commands::label("win.field-number-format")), &formats);
         }
         Field::DateTime {
             pattern, update, ..
@@ -6378,25 +6376,16 @@ fn field_items(
                 );
                 formats.append_item(&item);
             }
-            menu.append_submenu(Some(&tr("Date and Time _Format")), &formats);
-            menu.append(
-                Some(&tr("_Automatically Update on Open")),
-                Some("win.field-date-update"),
-            );
+            menu.append_submenu(Some(&commands::label("win.field-date-format")), &formats);
+            menu.append_item(&commands::item("win.field-date-update"));
         }
         Field::FileName {
             path, extension, ..
         } => {
             state("field-file-path", path.to_variant());
             state("field-file-extension", extension.to_variant());
-            menu.append(
-                Some(&tr("Show _Directory Path")),
-                Some("win.field-file-path"),
-            );
-            menu.append(
-                Some(&tr("Always Show File_name Extension")),
-                Some("win.field-file-extension"),
-            );
+            menu.append_item(&commands::item("win.field-file-path"));
+            menu.append_item(&commands::item("win.field-file-extension"));
         }
         // The menu of a merge field of Pages 15.4 (MAL-08): another field,
         // Use as Sender Field, and an address on one line.
@@ -6411,22 +6400,13 @@ fn field_items(
             // The fields in the order of the other menus of fields.
             let names = gio::Menu::new();
             crate::mail_merge::contact_items(&names, "win.field-merge-name");
-            menu.append_submenu(Some(&tr("Change _Field")), &names);
-            menu.append(
-                Some(&tr("Use as _Sender Field")),
-                Some("win.field-merge-sender"),
-            );
+            menu.append_submenu(Some(&commands::label("win.field-merge-name")), &names);
+            menu.append_item(&commands::item("win.field-merge-sender"));
             if *sender {
-                menu.append(
-                    Some(&tr("Fill With _My Card")),
-                    Some("win.field-merge-own-card"),
-                );
+                menu.append_item(&commands::item("win.field-merge-own-card"));
             }
             if desk_contacts::canonical(name).is_some_and(|n| n.ends_with("Address")) {
-                menu.append(
-                    Some(&tr("Single _Line Address")),
-                    Some("win.field-merge-single-line"),
-                );
+                menu.append_item(&commands::item("win.field-merge-single-line"));
             }
         }
         Field::NoteMark { .. } | Field::PageOf { .. } | Field::ObjectMark { .. } => {}
@@ -6491,36 +6471,18 @@ fn comments_page() -> adw::StatusPage {
 /// shows: fonts, colors and styles.
 pub(crate) fn format_menu() -> gio::Menu {
     let fonts = gio::Menu::new();
-    fonts.append(Some(&tr("_Fonts…")), Some("win.fonts"));
-    fonts.append(Some(&tr("_Colors…")), Some("win.colors"));
-    fonts.append(
-        Some(&tr("Special _Characters…")),
-        Some("win.special-characters"),
-    );
+    fonts.append_item(&commands::item("win.fonts"));
+    fonts.append_item(&commands::item("win.colors"));
+    fonts.append_item(&commands::item("win.special-characters"));
     let styles = gio::Menu::new();
-    styles.append(
-        Some(&tr("Copy _Paragraph Style")),
-        Some("win.copy-paragraph-style"),
-    );
-    styles.append(
-        Some(&tr("Copy C_haracter Style")),
-        Some("win.copy-character-style"),
-    );
-    styles.append(Some(&tr("Paste Sty_le")), Some("win.paste-style"));
-    styles.append(
-        Some(&tr("Paste and _Match Style")),
-        Some("win.paste-match-style"),
-    );
+    styles.append_item(&commands::item("win.copy-paragraph-style"));
+    styles.append_item(&commands::item("win.copy-character-style"));
+    styles.append_item(&commands::item("win.paste-style"));
+    styles.append_item(&commands::item("win.paste-match-style"));
     // Format > Phonetic Guide Text… of Pages 15.4 (W071).
     let guide = gio::Menu::new();
-    guide.append(
-        Some(&tr("P_honetic Guide Text…")),
-        Some("win.phonetic-guide"),
-    );
-    guide.append(
-        Some(&tr("_Remove Phonetic Guide Text")),
-        Some("win.remove-phonetic-guide"),
-    );
+    guide.append_item(&commands::item("win.phonetic-guide"));
+    guide.append_item(&commands::item("win.remove-phonetic-guide"));
     let menu = gio::Menu::new();
     menu.append_section(None, &fonts);
     menu.append_section(None, &styles);
@@ -6533,23 +6495,17 @@ pub(crate) fn format_menu() -> gio::Menu {
 /// and converting quotes (PXV-08).
 pub(crate) fn edit_menu() -> gio::Menu {
     let menu = gio::Menu::new();
-    menu.append(Some(&tr("Select _All")), Some("win.select-all"));
-    menu.append(Some(&tr("_Deselect All")), Some("win.deselect-all"));
+    menu.append_item(&commands::item("win.select-all"));
+    menu.append_item(&commands::item("win.deselect-all"));
     // Edit > Track Changes of Pages 15.4, which turns tracking off too
     // (REV-03).
     let tracking = gio::Menu::new();
-    tracking.append(Some(&tr("_Track Changes")), Some("win.track-changes"));
-    tracking.append(Some(&tr("Accept Change")), Some("win.accept-change"));
-    tracking.append(Some(&tr("Reject Change")), Some("win.reject-change"));
-    tracking.append(
-        Some(&tr("Accept All Changes")),
-        Some("win.accept-all-changes"),
-    );
-    tracking.append(
-        Some(&tr("Reject All Changes")),
-        Some("win.reject-all-changes"),
-    );
-    tracking.append(Some(&tr("Save a Copy as Final…")), Some("win.save-final"));
+    tracking.append_item(&commands::item("win.track-changes"));
+    tracking.append_item(&commands::item("win.accept-change"));
+    tracking.append_item(&commands::item("win.reject-change"));
+    tracking.append_item(&commands::item("win.accept-all-changes"));
+    tracking.append_item(&commands::item("win.reject-all-changes"));
+    tracking.append_item(&commands::item("win.save-final"));
     menu.append_section(None, &tracking);
     menu.append_section(None, &transformations_menu());
     menu.append_section(None, &substitutions_menu());
@@ -6562,7 +6518,7 @@ pub(crate) fn edit_menu() -> gio::Menu {
 /// selected.
 fn substitutions_menu() -> gio::Menu {
     let menu = gio::Menu::new();
-    menu.append(Some(&tr("Convert _Quotes")), Some("win.convert-quotes"));
+    menu.append_item(&commands::item("win.convert-quotes"));
     menu
 }
 
@@ -6571,29 +6527,24 @@ fn substitutions_menu() -> gio::Menu {
 /// the command search.
 fn transformations_menu() -> gio::Menu {
     let menu = gio::Menu::new();
-    menu.append(Some(&tr("Make _Upper Case")), Some("win.make-upper-case"));
-    menu.append(Some(&tr("Make _Lower Case")), Some("win.make-lower-case"));
-    menu.append(Some(&tr("_Capitalize")), Some("win.capitalize"));
+    menu.append_item(&commands::item("win.make-upper-case"));
+    menu.append_item(&commands::item("win.make-lower-case"));
+    menu.append_item(&commands::item("win.capitalize"));
     menu
 }
 
 /// Spelling and Grammar, in the context menu (TXT-10, TXT-11).
 fn spelling_menu() -> gio::Menu {
     let menu = gio::Menu::new();
-    menu.append(
-        Some(&tr("Show _Spelling and Grammar")),
-        Some("win.spelling"),
-    );
-    menu.append(Some(&tr("_Check Document Now")), Some("win.check-spelling"));
+    // Show Spelling and Grammar, as the submenu of Pages names it.
+    menu.append_item(&commands::item_as(
+        "win.spelling",
+        &tr("Show _Spelling and Grammar"),
+    ));
+    menu.append_item(&commands::item("win.check-spelling"));
     let typing = gio::Menu::new();
-    typing.append(
-        Some(&tr("Check Spelling While _Typing")),
-        Some("win.check-spelling-while-typing"),
-    );
-    typing.append(
-        Some(&tr("Check _Grammar While Typing")),
-        Some("win.proofread-while-typing"),
-    );
+    typing.append_item(&commands::item("win.check-spelling-while-typing"));
+    typing.append_item(&commands::item("win.proofread-while-typing"));
     menu.append_section(None, &typing);
     menu
 }
@@ -6601,16 +6552,10 @@ fn spelling_menu() -> gio::Menu {
 /// The Writing Tools of the context menu (INT-20).
 fn writing_tools_menu() -> gio::Menu {
     let menu = gio::Menu::new();
-    menu.append(
-        Some(&tr("Look Up in _Dictionary and Thesaurus")),
-        Some("win.look-up-dictionary"),
-    );
-    menu.append(Some(&tr("Search the _Web")), Some("win.look-up-web"));
-    menu.append(
-        Some(&tr("Search in Wi_kipedia")),
-        Some("win.look-up-wikipedia"),
-    );
-    menu.append(Some(&tr("Show _Statistics")), Some("win.statistics"));
+    menu.append_item(&commands::item("win.look-up-dictionary"));
+    menu.append_item(&commands::item("win.look-up-web"));
+    menu.append_item(&commands::item("win.look-up-wikipedia"));
+    menu.append_item(&commands::item("win.statistics"));
     menu
 }
 
@@ -6827,6 +6772,40 @@ mod tests {
             with_extension(PathBuf::from("/d/Report.pages"), "odt"),
             PathBuf::from("/d/Report.pages.odt")
         );
+    }
+
+    #[test]
+    fn w026_a_command_the_document_turns_off_stays_off_in_its_window() {
+        // The main menu of a new document showed Set Password and Change
+        // Password together: the document turned off the stand-in of the
+        // window, and its tab, routed after, turned it on again from the
+        // action of the document.
+        const PAGES: Profile = crate::profile::tests::profile("Pages", crate::ContainerKind::Pages);
+        let found = crate::with_gtk(|| {
+            let _ = adw::init();
+            let app = adw::Application::builder()
+                .application_id("br.com.brahm.Desk.WindowTest")
+                .flags(gio::ApplicationFlags::NON_UNIQUE)
+                .build();
+            let _ = app.register(gio::Cancellable::NONE);
+            let document = DocumentWindow::new_window(&app, &PAGES);
+            document.new_from_blank();
+            let on = |name: &str| {
+                let stand_in = document.window().lookup_action(name);
+                (
+                    document.actions.is_action_enabled(name),
+                    stand_in.is_some_and(|a| a.is_enabled()),
+                )
+            };
+            // A profile with no files saves nothing, so takes no password.
+            let found = [on("set-password"), on("change-password")];
+            document.window().destroy();
+            found
+        });
+        match found {
+            Some(found) => assert_eq!(found, [(false, false); 2]),
+            None => assert!(std::env::var_os("CI").is_none(), "no display in CI"),
+        }
     }
 }
 

@@ -10,6 +10,7 @@
 //! and the menu of the thumbnails, and dragged to another place, or copied
 //! there with Ctrl.
 
+use crate::commands;
 use std::cell::{Cell, RefCell};
 use std::rc::{Rc, Weak};
 use std::time::Duration;
@@ -766,18 +767,18 @@ impl Thumbnails {
 pub(crate) fn thumbnails_menu(presentation: bool) -> gio::Menu {
     let menu = gio::Menu::new();
     let edit = gio::Menu::new();
-    edit.append(Some(&tr("Cu_t")), Some("thumbs.cut"));
-    edit.append(Some(&tr("_Copy")), Some("thumbs.copy"));
-    edit.append(Some(&tr("_Paste")), Some("thumbs.paste"));
-    edit.append(Some(&tr("D_uplicate")), Some("thumbs.duplicate"));
-    edit.append(Some(&tr("_Delete")), Some("thumbs.delete"));
+    edit.append_item(&commands::item("thumbs.cut"));
+    edit.append_item(&commands::item("thumbs.copy"));
+    edit.append_item(&commands::item("thumbs.paste"));
+    edit.append_item(&commands::item("thumbs.duplicate"));
+    edit.append_item(&commands::item("thumbs.delete"));
     menu.append_section(None, &edit);
     let more = gio::Menu::new();
     if presentation {
-        more.append(Some(&tr("_New Slide")), Some("win.new-slide"));
-        more.append(Some(&tr("_Skip Slide")), Some("win.skip-slide"));
+        more.append_item(&commands::item("win.new-slide"));
+        more.append_item(&commands::item("win.skip-slide"));
     } else {
-        more.append(Some(&tr("Select _All")), Some("thumbs.select-all"));
+        more.append_item(&commands::item("thumbs.select-all"));
     }
     menu.append_section(None, &more);
     menu

@@ -18,6 +18,8 @@ use gtk::gio;
 
 use desk_ui::i18n::{tr, trn};
 
+use crate::PROFILE;
+
 /// What the format bar of the cells held in interface B (NINT-08), as the
 /// Cell and Text tabs of the Format pane of window M+ (step 2): the data
 /// format, the decimals, the fill, the borders, wrapping and merging in
@@ -231,19 +233,16 @@ pub(crate) fn data_format_menu() -> gio::Menu {
 pub(crate) fn more_menu() -> gio::Menu {
     let menu = gio::Menu::new();
     let cells = gio::Menu::new();
-    cells.append(Some(&tr("_Wrap Text in Cell")), Some("cell.wrap"));
-    cells.append(Some(&tr("_Merge Cells")), Some("cell.merge"));
+    cells.append_item(&PROFILE.item("cell.wrap"));
+    cells.append_item(&PROFILE.item("cell.merge"));
     menu.append_section(None, &cells);
     let style = gio::Menu::new();
-    style.append(Some(&tr("_Copy Style")), Some("cell.copy-style"));
-    style.append(Some(&tr("_Paste Style")), Some("cell.paste-style"));
+    style.append_item(&PROFILE.item("cell.copy-style"));
+    style.append_item(&PROFILE.item("cell.paste-style"));
     menu.append_section(None, &style);
     let table = gio::Menu::new();
-    table.append(Some(&tr("Show Table _Name")), Some("win.show-table-name"));
-    table.append(
-        Some(&tr("Show in _Inspector")),
-        Some("win.show-in-inspector"),
-    );
+    table.append_item(&PROFILE.item("win.show-table-name"));
+    table.append_item(&PROFILE.item("win.show-in-inspector"));
     menu.append_section(None, &table);
     menu
 }
@@ -267,7 +266,7 @@ pub(crate) fn function_menu() -> gio::Menu {
     }
     menu.append_section(None, &common);
     let more = gio::Menu::new();
-    more.append(Some(&tr("More _Functions…")), Some("cell.function-browser"));
+    more.append_item(&PROFILE.item("cell.function-browser"));
     menu.append_section(None, &more);
     menu
 }

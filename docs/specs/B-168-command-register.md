@@ -21,8 +21,8 @@ server of X1 offers the same commands (D-061).
 The register:
 
 - AC-1. A command has one entry: its id, its name, the name iWork 16.0
-  gives it when that differs, its keys, the menus it is in, and what must
-  be selected for it to apply.
+  gives it when that differs, its keys, its label in the menus, and what
+  must be selected for it to apply. The menus hold where it is (D-085).
 - AC-2. The shared commands are entered by `desk-ui`, and each app adds
   its own through its profile. Two commands with one id fail a test.
 - AC-3. Every action a menu, a button or a key runs is in the register. A
@@ -77,8 +77,8 @@ The register is built in steps, each a pull request.
 | Step | What it builds | Criteria |
 |---|---|---|
 | 1 | The register, the keys and the Keyboard Shortcuts dialog. Its sections are those of D-084. | AC-2, AC-5, AC-6, AC-1 but the menus, the name of iWork and the selection |
-| 2 | The menus and Search Commands. | AC-1, AC-3, AC-4, AC-7, AC-8 |
-| 3 | Part 8: the selection, the commands that turn off, and the context menus. | AC-9 to AC-13 |
+| 2 | The menus and Search Commands, by D-085. The context menus by kind wait for step 3. | AC-1 but the selection, AC-3, AC-4 but the context menus, AC-7, AC-8 |
+| 3 | Part 8: the selection, the commands that turn off, and the context menus. | AC-1 the selection, AC-4 the context menus, AC-9 to AC-13 |
 
 ## Out of this item
 
@@ -105,6 +105,9 @@ The register is built in steps, each a pull request.
 ## Assumptions
 
 - D-072, assumed: Search Commands shows a command that is off, dimmed.
+- D-085, assumed: the menus take their labels from the register, a place
+  may label a command by the place, and Search Commands shows the path
+  of the command in Desk and matches the start of each word.
 - The rule of a command is code and not text: a function over the
   summary of AC-9. The MCP server of X1 reads the same summary.
 

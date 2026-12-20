@@ -14,6 +14,7 @@
 //! ([`TextFormat::search_menus`]), and their commands as actions of the
 //! window, which the keyboard runs too.
 
+use crate::commands;
 use std::cell::RefCell;
 use std::rc::Rc;
 
@@ -383,8 +384,11 @@ pub(crate) fn list_menu() -> gio::Menu {
 pub(crate) fn format_menu(character_menu: &gio::Menu) -> gio::Menu {
     let menu = gio::Menu::new();
     let character = gio::Menu::new();
-    character.append_submenu(Some(&tr("C_haracter Style")), character_menu);
-    character.append(Some(&tr("_Strikethrough")), Some("win.strikethrough"));
+    character.append_submenu(
+        Some(&commands::label("win.character-style")),
+        character_menu,
+    );
+    character.append_item(&commands::item("win.strikethrough"));
     let columns = gio::Menu::new();
     for (count, label) in [
         (1, n_("1 Column")),
@@ -396,7 +400,7 @@ pub(crate) fn format_menu(character_menu: &gio::Menu) -> gio::Menu {
         item.set_action_and_target_value(Some("win.columns"), Some(&count.to_variant()));
         columns.append_item(&item);
     }
-    character.append_submenu(Some(&tr("Col_umns")), &columns);
+    character.append_submenu(Some(&commands::label("win.columns")), &columns);
     menu.append_section(None, &character);
     let paragraph = gio::Menu::new();
     let alignment = gio::Menu::new();
@@ -406,11 +410,14 @@ pub(crate) fn format_menu(character_menu: &gio::Menu) -> gio::Menu {
         alignment.append_item(&item);
     }
     let direction = gio::Menu::new();
-    direction.append(Some(&tr("_Right to Left")), Some("win.text-direction"));
+    direction.append_item(&commands::item("win.text-direction"));
     alignment.append_section(None, &direction);
-    paragraph.append_submenu(Some(&tr("_Alignment")), &alignment);
-    paragraph.append_submenu(Some(&tr("_Line Spacing")), &line_spacing_menu());
-    paragraph.append_submenu(Some(&tr("L_ist")), &list_menu());
+    paragraph.append_submenu(Some(&commands::label("win.align")), &alignment);
+    paragraph.append_submenu(
+        Some(&commands::label("win.line-spacing")),
+        &line_spacing_menu(),
+    );
+    paragraph.append_submenu(Some(&commands::label("win.list-style")), &list_menu());
     menu.append_section(None, &paragraph);
     let format = crate::window::format_menu();
     for i in 0..format.n_items() {
@@ -469,30 +476,21 @@ pub(crate) fn arrange_group() -> compact::Group {
 pub(crate) fn object_menu() -> gio::Menu {
     let menu = gio::Menu::new();
     let picture = gio::Menu::new();
-    picture.append(Some(&tr("_Instant Alpha")), Some("win.instant-alpha"));
-    picture.append(Some(&tr("Un_mask")), Some("win.unmask"));
+    picture.append_item(&commands::item("win.instant-alpha"));
+    picture.append_item(&commands::item("win.unmask"));
     menu.append_section(None, &picture);
     let copy = gio::Menu::new();
     copy.append(
         Some(&crate::i18n::trc("Arrange", "Dupl_icate")),
         Some("win.duplicate-objects"),
     );
-    copy.append(Some(&tr("_Lock")), Some("win.lock"));
-    copy.append(Some(&tr("U_nlock")), Some("win.unlock"));
+    copy.append_item(&commands::item("win.lock"));
+    copy.append_item(&commands::item("win.unlock"));
     menu.append_section(None, &copy);
     let defaults = gio::Menu::new();
-    defaults.append(
-        Some(&tr("Reapply _Defaults to Selection")),
-        Some("win.reapply-defaults"),
-    );
-    defaults.append(
-        Some(&tr("Set as Default _Text Box Appearance")),
-        Some("win.default-text-box"),
-    );
-    defaults.append(
-        Some(&tr("Show Co_nnection Lines")),
-        Some("win.connection-lines"),
-    );
+    defaults.append_item(&commands::item("win.reapply-defaults"));
+    defaults.append_item(&commands::item("win.default-text-box"));
+    defaults.append_item(&commands::item("win.connection-lines"));
     menu.append_section(None, &defaults);
     let wraps = gio::Menu::new();
     for (target, name) in WRAPS {
@@ -501,7 +499,7 @@ pub(crate) fn object_menu() -> gio::Menu {
         wraps.append_item(&item);
     }
     let wrap = gio::Menu::new();
-    wrap.append_submenu(Some(&tr("_Wrap")), &wraps);
+    wrap.append_submenu(Some(&commands::label("win.object-wrap")), &wraps);
     menu.append_section(None, &wrap);
     menu
 }
