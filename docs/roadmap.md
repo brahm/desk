@@ -106,7 +106,7 @@ Its reports are in [`review-rv/`](review-rv/README.md).
 | **T2** Tables: cells only Tables has | Transpose, hide and show, the actual value of a cell, instant calculations, and the formula list of Numbers '09 | 10 | 2 |
 | **T3** Tables: organize | Sort, quick and full filters, categories, pivot tables, search inside formulas (B-030, B-138) | 8 | 6 |
 | **T5** Tables: files and print | Open `.xlsx`, `.numbers` of '09 and current; export `.xlsx`, PDF and CSV (D-053); print view; templates (B-140) | 11 | 5 |
-| **S1** Slides: slides and themes | The slide navigator, layouts and themes; the views (light table, outline, slide only); the object list; dynamic backgrounds | 20 | 6 |
+| **S1** Slides: slides and themes | The slide navigator, layouts and themes; the views (light table, outline, slide only); the object list; dynamic backgrounds | 19 | 6 |
 | **S2** Slides: media only Slides has | The soundtrack, the narration of the whole presentation, live video, and text that shrinks to fit | 4 | 2 |
 | **S3** Slides: animation | The transition and build engine, Magic Move, actions, the effects of '09 kept by D-003 (B-018, B-033) | 10 | 12 |
 | **S4** Slides: presenting | Play full screen and in a window, presenter display, rehearsal, recording, the links that move through a slideshow, kiosk options (B-034) | 12 | 7 |
