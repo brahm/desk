@@ -12,6 +12,8 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Hosted Desk Tables in the shared window, with the menus of a sheet (B-165, D-081) (#476)
+* Brought the records up to date with pull requests 471 to 473 (#475)
 * Pointed the manual links of the site at the wiki, now that it holds docs/wiki (#473)
 * Copied docs/wiki to the GitHub wiki with a workflow, and rebuilt the site when a mockup or a clip changes (#471)
 * Took the unit of a size from its row, not from its translated hint (B-200) (#472)
