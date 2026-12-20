@@ -723,12 +723,14 @@ fn later(title: &str, active: bool) -> adw::SwitchRow {
 }
 
 /// A choice that shows what the mockup draws for a function Desk does not
-/// have yet: off, and not to be changed (B-153 AC-7, D-082).
-fn later_choice(title: &str, choices: &[String]) -> adw::ComboRow {
+/// have yet, with the first of `choices` chosen unless `selected` says
+/// otherwise: off, and not to be changed (B-153 AC-7, D-082).
+fn later_choice(title: &str, choices: &[String], selected: u32) -> adw::ComboRow {
     let names: Vec<&str> = choices.iter().map(String::as_str).collect();
     adw::ComboRow::builder()
         .title(title)
         .model(&gtk::StringList::new(&names))
+        .selected(selected)
         .sensitive(false)
         .build()
 }
@@ -805,6 +807,7 @@ fn general_page(
             new.add(&later_choice(
                 &tr("When Creating One"),
                 &[tr("Show the Template Chooser"), tr("Use a Template")],
+                0,
             ));
             let template = adw::ActionRow::builder()
                 .title(tr("Template"))
@@ -864,7 +867,8 @@ fn general_page(
     // TODO(B-128): the text of the comments takes no size of its own yet.
     comments.add(&later_choice(
         &tr("Text Size"),
-        &[tr("Medium"), tr("Small"), tr("Large")],
+        &[tr("Small"), tr("Medium"), tr("Large")],
+        1,
     ));
     page.add(&comments);
     let view = group(&tr("View"));
@@ -949,6 +953,7 @@ fn slideshow_page() -> adw::PreferencesPage {
     playing.add(&later_choice(
         &tr("Pointer"),
         &[tr("Hide When Idle"), tr("Always Show")],
+        0,
     ));
     page.add(&playing);
     let exiting = group(&tr("Exiting"));
@@ -959,6 +964,7 @@ fn slideshow_page() -> adw::PreferencesPage {
     presenter.add(&later_choice(
         &tr("Show On"),
         &[tr("Second Display"), tr("This Display")],
+        0,
     ));
     presenter.add(&later(&tr("Show the Presenter Notes"), true));
     page.add(&presenter);

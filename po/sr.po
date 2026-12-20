@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Desk\n"
 "Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
-"POT-Creation-Date: 2026-12-20 03:41+0000\n"
+"POT-Creation-Date: 2026-12-20 04:02+0000\n"
 "PO-Revision-Date: 2026-12-01 06:00+0000\n"
 "Last-Translator: Claude (machine translation, to be reviewed)\n"
 "Language-Team: Serbian\n"
@@ -313,12 +313,12 @@ msgstr "Споји ћелије"
 #: crates/desk-tables/src/bars.rs:115 crates/desk-tables/src/bars.rs:136
 #: crates/desk-ui/src/chart_pane.rs:411
 #: crates/desk-ui/src/object_text_pane.rs:96
-#: crates/desk-ui/src/preferences.rs:1314 crates/desk-ui/src/table_pane.rs:364
+#: crates/desk-ui/src/preferences.rs:1320 crates/desk-ui/src/table_pane.rs:364
 msgid "Font"
 msgstr "Фонт"
 
 #: crates/desk-tables/src/bars.rs:120 crates/desk-ui/src/fonts.rs:306
-#: crates/desk-ui/src/preferences.rs:1319 crates/desk-ui/src/undo_names.rs:211
+#: crates/desk-ui/src/preferences.rs:1325 crates/desk-ui/src/undo_names.rs:211
 msgid "Font Size"
 msgstr "Величина фонта"
 
@@ -879,7 +879,7 @@ msgstr "Први до девети документ"
 msgid "Next or previous document"
 msgstr "Следећи или претходни документ"
 
-#: crates/desk-tables/src/shortcuts.rs:47 crates/desk-ui/src/preferences.rs:819
+#: crates/desk-tables/src/shortcuts.rs:47 crates/desk-ui/src/preferences.rs:822
 #: crates/desk-ui/src/shortcuts.rs:49
 msgid "Editing"
 msgstr "Уређивање"
@@ -948,7 +948,7 @@ msgstr "Изабери табелу, па ништа"
 msgid "Context menu"
 msgstr "Приручни мени"
 
-#: crates/desk-tables/src/shortcuts.rs:77 crates/desk-ui/src/preferences.rs:870
+#: crates/desk-tables/src/shortcuts.rs:77 crates/desk-ui/src/preferences.rs:874
 #: crates/desk-ui/src/shortcuts.rs:169 crates/desk-ui/src/window.rs:4322
 msgid "View"
 msgstr "Приказ"
@@ -2569,7 +2569,7 @@ msgstr "Алати за цртање"
 
 #: crates/desk-ui/src/drawing_bar.rs:97 crates/desk-ui/src/drawing_bar.rs:99
 #: crates/desk-ui/src/effects.rs:218 crates/desk-ui/src/effects.rs:228
-#: crates/desk-ui/src/fill_rows.rs:718 crates/desk-ui/src/preferences.rs:1024
+#: crates/desk-ui/src/fill_rows.rs:718 crates/desk-ui/src/preferences.rs:1030
 msgid "Color"
 msgstr "Боја"
 
@@ -3693,7 +3693,7 @@ msgstr "Лаган курзив"
 msgid "Regular"
 msgstr "Обичан"
 
-#: crates/desk-ui/src/fonts.rs:172 crates/desk-ui/src/preferences.rs:867
+#: crates/desk-ui/src/fonts.rs:172 crates/desk-ui/src/preferences.rs:870
 msgid "Medium"
 msgstr "Средњи"
 
@@ -4213,8 +4213,8 @@ msgid "Show"
 msgstr "Прикажи"
 
 #: crates/desk-ui/src/gallery_pane.rs:268
-#: crates/desk-ui/src/preferences.rs:1468
-#: crates/desk-ui/src/preferences.rs:1472
+#: crates/desk-ui/src/preferences.rs:1474
+#: crates/desk-ui/src/preferences.rs:1478
 msgid "Remove"
 msgstr "Уклони"
 
@@ -6219,370 +6219,370 @@ msgstr "Отвори одмах"
 msgid "Never Open"
 msgstr "Никад не отварај"
 
-#: crates/desk-ui/src/preferences.rs:768 crates/desk-ui/src/shortcuts.rs:41
+#: crates/desk-ui/src/preferences.rs:770 crates/desk-ui/src/shortcuts.rs:41
 msgid "Preferences"
 msgstr "Поставке"
 
-#: crates/desk-ui/src/preferences.rs:787
+#: crates/desk-ui/src/preferences.rs:789
 msgid "General"
 msgstr "Опште"
 
-#: crates/desk-ui/src/preferences.rs:799
+#: crates/desk-ui/src/preferences.rs:801
 #, fuzzy
 msgid "For New Spreadsheets"
 msgstr "Табеларни прорачуни"
 
-#: crates/desk-ui/src/preferences.rs:800
+#: crates/desk-ui/src/preferences.rs:802
 #, fuzzy
 msgid "For New Presentations"
 msgstr "Веза презентације"
 
-#: crates/desk-ui/src/preferences.rs:806 crates/desk-ui/src/preferences.rs:1190
+#: crates/desk-ui/src/preferences.rs:808 crates/desk-ui/src/preferences.rs:1196
 msgid "When Creating One"
 msgstr ""
 
-#: crates/desk-ui/src/preferences.rs:807 crates/desk-ui/src/preferences.rs:1192
+#: crates/desk-ui/src/preferences.rs:809 crates/desk-ui/src/preferences.rs:1198
 #: crates/desk-ui/src/templates.rs:177
 msgid "Show the Template Chooser"
 msgstr "Прикажи бирач шаблона"
 
-#: crates/desk-ui/src/preferences.rs:807 crates/desk-ui/src/preferences.rs:1193
+#: crates/desk-ui/src/preferences.rs:809 crates/desk-ui/src/preferences.rs:1199
 #, fuzzy
 msgid "Use a Template"
 msgstr "Одаберите шаблон"
 
-#: crates/desk-ui/src/preferences.rs:810 crates/desk-ui/src/preferences.rs:1198
-#: crates/desk-ui/src/preferences.rs:1237
+#: crates/desk-ui/src/preferences.rs:813 crates/desk-ui/src/preferences.rs:1204
+#: crates/desk-ui/src/preferences.rs:1243
 #, fuzzy
 msgid "Template"
 msgstr "Шаблони"
 
-#: crates/desk-ui/src/preferences.rs:811 crates/desk-ui/src/preferences.rs:1213
+#: crates/desk-ui/src/preferences.rs:814 crates/desk-ui/src/preferences.rs:1219
 #: crates/desk-ui/src/templates.rs:207 crates/desk-ui/src/window/slides.rs:363
 msgid "Blank"
 msgstr "Празно"
 
-#: crates/desk-ui/src/preferences.rs:821
+#: crates/desk-ui/src/preferences.rs:824
 msgid "Show Size and Position When Moving Objects"
 msgstr "Прикажи величину и положај при померању објеката"
 
-#: crates/desk-ui/src/preferences.rs:827
+#: crates/desk-ui/src/preferences.rs:830
 msgid "Curves Default to Bézier"
 msgstr ""
 
-#: crates/desk-ui/src/preferences.rs:830
+#: crates/desk-ui/src/preferences.rs:833
 #, fuzzy
 msgid "Show Word Count"
 msgstr "Број речи"
 
-#: crates/desk-ui/src/preferences.rs:838
+#: crates/desk-ui/src/preferences.rs:841
 msgid "Use Header Names as Labels"
 msgstr ""
 
-#: crates/desk-ui/src/preferences.rs:842
+#: crates/desk-ui/src/preferences.rs:845
 #, fuzzy
 msgid "Show Suggestions When Editing Cells"
 msgstr "Прикажи величину и положај при померању објеката"
 
-#: crates/desk-ui/src/preferences.rs:846
+#: crates/desk-ui/src/preferences.rs:849
 msgid "Show Slide Layouts When Adding a Slide"
 msgstr ""
 
-#: crates/desk-ui/src/preferences.rs:850
+#: crates/desk-ui/src/preferences.rs:853
 msgid "Move Objects Aside as Tables Grow"
 msgstr "Помери објекте у страну кад табеле расту"
 
-#: crates/desk-ui/src/preferences.rs:851
+#: crates/desk-ui/src/preferences.rs:854
 msgid "Rows and columns added to a table push the objects beside and under it"
 msgstr "Редови и колоне додати табели гурају објекте поред и испод ње"
 
-#: crates/desk-ui/src/preferences.rs:857
+#: crates/desk-ui/src/preferences.rs:860
 msgid "Optimize Movies and Sounds"
 msgstr "Оптимизуј филмове и звуке"
 
-#: crates/desk-ui/src/preferences.rs:858
+#: crates/desk-ui/src/preferences.rs:861
 msgid ""
 "Makes them smaller as they are inserted, as phones and tablets play them"
 msgstr "Смањује их при убацивању, како их телефони и таблети пуштају"
 
-#: crates/desk-ui/src/preferences.rs:866
+#: crates/desk-ui/src/preferences.rs:869
 #, fuzzy
 msgid "Text Size"
 msgstr "_Величина текста"
 
-#: crates/desk-ui/src/preferences.rs:867
+#: crates/desk-ui/src/preferences.rs:870
 msgid "Large"
 msgstr ""
 
-#: crates/desk-ui/src/preferences.rs:867
+#: crates/desk-ui/src/preferences.rs:870
 #, fuzzy
 msgid "Small"
 msgstr "_Мање"
 
-#: crates/desk-ui/src/preferences.rs:874
+#: crates/desk-ui/src/preferences.rs:878
 #, fuzzy
 msgid "Invisibles"
 msgstr "_Невидљиви знакови"
 
-#: crates/desk-ui/src/preferences.rs:882
+#: crates/desk-ui/src/preferences.rs:886
 msgid "Open New Documents in Screen View"
 msgstr "Отварај нове документе у екранском приказу"
 
-#: crates/desk-ui/src/preferences.rs:883
+#: crates/desk-ui/src/preferences.rs:887
 msgid "The text flows to the width of the window, without pages"
 msgstr "Текст тече по ширини прозора, без страна"
 
-#: crates/desk-ui/src/preferences.rs:889
+#: crates/desk-ui/src/preferences.rs:893
 msgid "Show Document Warnings"
 msgstr "Прикажи упозорења документа"
 
-#: crates/desk-ui/src/preferences.rs:890
+#: crates/desk-ui/src/preferences.rs:894
 msgid "When a document opens with problems"
 msgstr "Кад се документ отвори с проблемима"
 
-#: crates/desk-ui/src/preferences.rs:896
+#: crates/desk-ui/src/preferences.rs:900
 msgid "Include Preview in Document"
 msgstr "Укључи преглед у документ"
 
-#: crates/desk-ui/src/preferences.rs:897
+#: crates/desk-ui/src/preferences.rs:901
 msgid "A picture of the first page, which file managers show"
 msgstr "Слика прве стране, коју приказују управници датотека"
 
-#: crates/desk-ui/src/preferences.rs:913
+#: crates/desk-ui/src/preferences.rs:917
 msgid "Default Zoom"
 msgstr "Подразумевано увеличање"
 
-#: crates/desk-ui/src/preferences.rs:938
+#: crates/desk-ui/src/preferences.rs:942
 #, fuzzy
 msgid "Slideshow"
 msgstr "Слајдови"
 
-#: crates/desk-ui/src/preferences.rs:942
+#: crates/desk-ui/src/preferences.rs:946
 #, fuzzy
 msgid "Playing"
 msgstr "Пусти"
 
-#: crates/desk-ui/src/preferences.rs:943
+#: crates/desk-ui/src/preferences.rs:947
 msgid "Scale Slideshow to Fit the Display"
 msgstr ""
 
-#: crates/desk-ui/src/preferences.rs:944
+#: crates/desk-ui/src/preferences.rs:948
 #, fuzzy
 msgid "Play Movies and Sounds Across Slides"
 msgstr "Филмови и звуци"
 
-#: crates/desk-ui/src/preferences.rs:946
-msgid "Show the Pointer Only on a Link or a Movie"
-msgstr ""
-
 #: crates/desk-ui/src/preferences.rs:950
-#, fuzzy
-msgid "Pointer"
-msgstr "Тачке"
-
-#: crates/desk-ui/src/preferences.rs:951
-msgid "Always Show"
-msgstr ""
-
-#: crates/desk-ui/src/preferences.rs:951
-msgid "Hide When Idle"
+msgid "Show the Pointer Only on a Link or a Movie"
 msgstr ""
 
 #: crates/desk-ui/src/preferences.rs:954
 #, fuzzy
+msgid "Pointer"
+msgstr "Тачке"
+
+#: crates/desk-ui/src/preferences.rs:955
+msgid "Always Show"
+msgstr ""
+
+#: crates/desk-ui/src/preferences.rs:955
+msgid "Hide When Idle"
+msgstr ""
+
+#: crates/desk-ui/src/preferences.rs:959
+#, fuzzy
 msgid "Exiting"
 msgstr "Уређивање"
 
-#: crates/desk-ui/src/preferences.rs:955
+#: crates/desk-ui/src/preferences.rs:960
 #, fuzzy
 msgid "Require a Password to Exit"
 msgstr "_Тражи лозинку за отварање"
 
-#: crates/desk-ui/src/preferences.rs:956
+#: crates/desk-ui/src/preferences.rs:961
 #, fuzzy
 msgid "Exit After the Last Slide"
 msgstr "Иде на последњи слајд"
 
-#: crates/desk-ui/src/preferences.rs:958
+#: crates/desk-ui/src/preferences.rs:963
 #, fuzzy
 msgid "Presenter Display"
 msgstr "_Приказ за излагача"
 
-#: crates/desk-ui/src/preferences.rs:960
+#: crates/desk-ui/src/preferences.rs:965
 #, fuzzy
 msgid "Show On"
 msgstr "Приказана"
 
-#: crates/desk-ui/src/preferences.rs:961
+#: crates/desk-ui/src/preferences.rs:966
 #, fuzzy
 msgid "Second Display"
 msgstr "Секунде"
 
-#: crates/desk-ui/src/preferences.rs:961
+#: crates/desk-ui/src/preferences.rs:966
 #, fuzzy
 msgid "This Display"
 msgstr "_Приказ за излагача"
 
-#: crates/desk-ui/src/preferences.rs:963
+#: crates/desk-ui/src/preferences.rs:969
 #, fuzzy
 msgid "Show the Presenter Notes"
 msgstr "Уређивање белешки излагача"
 
-#: crates/desk-ui/src/preferences.rs:972
+#: crates/desk-ui/src/preferences.rs:978
 msgid "Rulers"
 msgstr "Лењири"
 
-#: crates/desk-ui/src/preferences.rs:977
+#: crates/desk-ui/src/preferences.rs:983
 msgid "Ruler Units"
 msgstr "Јединице лењира"
 
-#: crates/desk-ui/src/preferences.rs:999
+#: crates/desk-ui/src/preferences.rs:1005
 #, fuzzy
 msgid "Units"
 msgstr "Спајање"
 
-#: crates/desk-ui/src/preferences.rs:1002
+#: crates/desk-ui/src/preferences.rs:1008
 msgid "Show Units as Percentage"
 msgstr "Прикажи јединице као проценат"
 
-#: crates/desk-ui/src/preferences.rs:1008
+#: crates/desk-ui/src/preferences.rs:1014
 #, fuzzy
 msgid "Place Origin at Center of Ruler"
 msgstr "Постави исходиште у средиште"
 
-#: crates/desk-ui/src/preferences.rs:1015
+#: crates/desk-ui/src/preferences.rs:1021
 msgid "Show Vertical Ruler"
 msgstr "Прикажи усправни лењир"
 
-#: crates/desk-ui/src/preferences.rs:1022
+#: crates/desk-ui/src/preferences.rs:1028
 #, fuzzy
 msgid "Alignment Guides"
 msgstr "Боја вођица поравнања"
 
-#: crates/desk-ui/src/preferences.rs:1030
+#: crates/desk-ui/src/preferences.rs:1036
 msgid "Show Guides at Object Center"
 msgstr "Прикажи вођице у средишту објекта"
 
-#: crates/desk-ui/src/preferences.rs:1036
+#: crates/desk-ui/src/preferences.rs:1042
 msgid "Show Guides at Object Edges"
 msgstr "Прикажи вођице на ивицама објекта"
 
-#: crates/desk-ui/src/preferences.rs:1042
+#: crates/desk-ui/src/preferences.rs:1048
 msgid "Show Guides for Relative Sizing"
 msgstr ""
 
-#: crates/desk-ui/src/preferences.rs:1043
+#: crates/desk-ui/src/preferences.rs:1049
 msgid "Show Guides for Relative Spacing"
 msgstr ""
 
-#: crates/desk-ui/src/preferences.rs:1055
+#: crates/desk-ui/src/preferences.rs:1061
 msgid "Auto-Correction"
 msgstr "Самоисправка"
 
-#: crates/desk-ui/src/preferences.rs:1059
+#: crates/desk-ui/src/preferences.rs:1065
 #, fuzzy
 msgid "Spelling"
 msgstr "Нау_чи правопис"
 
-#: crates/desk-ui/src/preferences.rs:1061
+#: crates/desk-ui/src/preferences.rs:1067
 #, fuzzy
 msgid "Correct Spelling Automatically"
 msgstr "Самостално форматирај разломке"
 
-#: crates/desk-ui/src/preferences.rs:1067
+#: crates/desk-ui/src/preferences.rs:1073
 #, fuzzy
 msgid "Capitalize Words Automatically"
 msgstr "Самостално форматирај разломке"
 
-#: crates/desk-ui/src/preferences.rs:1074
+#: crates/desk-ui/src/preferences.rs:1080
 #, fuzzy
 msgid "Ignored Words"
 msgstr "Целе речи"
 
-#: crates/desk-ui/src/preferences.rs:1079 crates/desk-ui/src/shortcuts.rs:89
+#: crates/desk-ui/src/preferences.rs:1085 crates/desk-ui/src/shortcuts.rs:89
 msgid "Formatting"
 msgstr "Форматирање"
 
-#: crates/desk-ui/src/preferences.rs:1081
+#: crates/desk-ui/src/preferences.rs:1087
 msgid "Use Smart Quotes and Dashes"
 msgstr "Паметни наводници и цртице"
 
-#: crates/desk-ui/src/preferences.rs:1087
+#: crates/desk-ui/src/preferences.rs:1093
 msgid "Double Quotes"
 msgstr "Двоструки наводници"
 
-#: crates/desk-ui/src/preferences.rs:1093
+#: crates/desk-ui/src/preferences.rs:1099
 msgid "Single Quotes"
 msgstr "Једноструки наводници"
 
-#: crates/desk-ui/src/preferences.rs:1099
+#: crates/desk-ui/src/preferences.rs:1105
 msgid "Automatically Detect Lists"
 msgstr "Самостално препознај спискове"
 
-#: crates/desk-ui/src/preferences.rs:1105
+#: crates/desk-ui/src/preferences.rs:1111
 msgid "Make Links of Web Pages and Emails"
 msgstr ""
 
-#: crates/desk-ui/src/preferences.rs:1111
+#: crates/desk-ui/src/preferences.rs:1117
 #, fuzzy
 msgid "Make Links of Phone Numbers"
 msgstr "Број телефона"
 
-#: crates/desk-ui/src/preferences.rs:1112
+#: crates/desk-ui/src/preferences.rs:1118
 #, fuzzy
 msgid "Apply Link Style"
 msgstr "Стил линије"
 
-#: crates/desk-ui/src/preferences.rs:1114
+#: crates/desk-ui/src/preferences.rs:1120
 msgid "Superscript Numerical Suffixes"
 msgstr "Наставци редних бројева као експонент"
 
-#: crates/desk-ui/src/preferences.rs:1120
+#: crates/desk-ui/src/preferences.rs:1126
 msgid "Format Fractions Automatically"
 msgstr "Самостално форматирај разломке"
 
-#: crates/desk-ui/src/preferences.rs:1121
+#: crates/desk-ui/src/preferences.rs:1127
 msgid "1/2 becomes ½, where there is such a character"
 msgstr "1/2 постаје ½, где постоји такав знак"
 
-#: crates/desk-ui/src/preferences.rs:1126
+#: crates/desk-ui/src/preferences.rs:1132
 #, fuzzy
 msgid "Replacement"
 msgstr "Замена фонта"
 
-#: crates/desk-ui/src/preferences.rs:1128
+#: crates/desk-ui/src/preferences.rs:1134
 msgid "Symbol and Text Substitution"
 msgstr "Замена симбола и текста"
 
-#: crates/desk-ui/src/preferences.rs:1153
+#: crates/desk-ui/src/preferences.rs:1159
 msgid "Author"
 msgstr "Аутор"
 
-#: crates/desk-ui/src/preferences.rs:1175
+#: crates/desk-ui/src/preferences.rs:1181
 msgid "Comments and Changes"
 msgstr "Коментари и измене"
 
-#: crates/desk-ui/src/preferences.rs:1267
+#: crates/desk-ui/src/preferences.rs:1273
 msgid "For New Documents"
 msgstr "За нове документе"
 
-#: crates/desk-ui/src/preferences.rs:1291
+#: crates/desk-ui/src/preferences.rs:1297
 msgid "Default Font"
 msgstr "Подразумевани фонт"
 
-#: crates/desk-ui/src/preferences.rs:1292
+#: crates/desk-ui/src/preferences.rs:1298
 msgid "Of new documents from the Blank templates"
 msgstr "Нових докумената из празних шаблона"
 
-#: crates/desk-ui/src/preferences.rs:1338
+#: crates/desk-ui/src/preferences.rs:1344
 msgid "Choose at the First Link"
 msgstr "Одабери при првој вези"
 
-#: crates/desk-ui/src/preferences.rs:1341
+#: crates/desk-ui/src/preferences.rs:1347
 msgid "Links to the Web"
 msgstr "Везе ка вебу"
 
-#: crates/desk-ui/src/preferences.rs:1343
+#: crates/desk-ui/src/preferences.rs:1349
 msgid ""
 "What a click on a link of a document does. Links to other documents always "
 "open"
@@ -6590,13 +6590,13 @@ msgstr ""
 "Шта ради клик на везу у документу. Везе ка другим документима се увек "
 "отварају"
 
-#: crates/desk-ui/src/preferences.rs:1397
-#: crates/desk-ui/src/preferences.rs:1422
+#: crates/desk-ui/src/preferences.rs:1403
+#: crates/desk-ui/src/preferences.rs:1428
 #, fuzzy
 msgid "Replacements"
 msgstr "Замена фонта"
 
-#: crates/desk-ui/src/preferences.rs:1487
+#: crates/desk-ui/src/preferences.rs:1493
 msgid "Add: text, a space and its replacement"
 msgstr "Додај: текст, размак и његову замену"
 
