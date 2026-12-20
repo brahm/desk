@@ -13,6 +13,7 @@
 //! are the contacts of the desktop, which the Preview and Merge also ask
 //! for the person's own card, for the sender fields.
 
+use crate::commands;
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
@@ -176,7 +177,7 @@ pub fn insert_menu() -> gio::Menu {
     menu.append_section(None, &recipients);
     let sender = gio::Menu::new();
     contact_items(&sender, "win.insert-sender-field");
-    menu.append_submenu(Some(&tr("_Sender Field")), &sender);
+    menu.append_submenu(Some(&commands::label("win.insert-sender-field")), &sender);
     menu
 }
 
@@ -580,7 +581,7 @@ impl MailMergeGroup {
         menu.append_section(None, &recipients);
         let sender = gio::Menu::new();
         field_items(&sender, &names, true);
-        menu.append_submenu(Some(&tr("_Sender Field")), &sender);
+        menu.append_submenu(Some(&commands::label("win.insert-sender-field")), &sender);
         menu
     }
 

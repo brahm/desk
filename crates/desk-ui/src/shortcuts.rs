@@ -10,7 +10,7 @@ use crate::i18n::{n_, tr};
 use crate::profile::Profile;
 
 /// The title of a section of the dialog.
-fn title(section: Section, profile: &Profile) -> &'static str {
+pub(crate) fn title(section: Section, profile: &Profile) -> &'static str {
     match section {
         Section::Windows => n_("Windows"),
         Section::Panes => n_("Panes"),

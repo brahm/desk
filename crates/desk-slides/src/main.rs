@@ -6,9 +6,7 @@
 //! Desk Slides aims at feature parity and document compatibility with
 //! Keynote '09, and saves documents as ODF presentations.
 
-use desk_ui::commands::{Command, Needs, Section};
 use desk_ui::gtk::glib;
-use desk_ui::i18n::n_;
 use desk_ui::{AppInfo, ContainerKind, Level, Profile, Setting};
 
 const APP: AppInfo = AppInfo {
@@ -24,31 +22,7 @@ static PROFILE: Profile = Profile {
     container: ContainerKind::Slides,
     files: None,
     guide: false,
-    // The shortcuts approved on 14/11/2026: Ctrl+M for a new slide,
-    // Ctrl+Shift+H to skip it and F5 to play (KGNM-11).
-    commands: &[
-        Command::run(
-            "win.new-slide",
-            n_("New slide"),
-            &["<Control>m"],
-            Section::Container,
-            Needs::Nothing,
-        ),
-        Command::run(
-            "win.skip-slide",
-            n_("Skip the slide"),
-            &["<Control><Shift>h"],
-            Section::Container,
-            Needs::Nothing,
-        ),
-        Command::run(
-            "win.play",
-            n_("Play the presentation"),
-            &["F5"],
-            Section::Container,
-            Needs::Nothing,
-        ),
-    ],
+    commands: &[],
     levels: &[Level::Format, Level::Animate, Level::Document],
     area: None,
     settings: &[

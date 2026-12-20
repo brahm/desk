@@ -9,6 +9,7 @@
 //! position, are in the View menu (INT-19); the arrows of the bar went
 //! with it, and their keys stay.
 
+use crate::commands;
 use adw::prelude::*;
 use desk_model::Statistics;
 use gtk::gio;
@@ -201,19 +202,16 @@ pub(crate) fn navigation_menu(slides: bool, steps: &gio::Menu) -> gio::Menu {
     menu.append_section(None, steps);
     if slides {
         let ends = gio::Menu::new();
-        ends.append(Some(&tr("_First Slide")), Some("win.go-to-slide('first')"));
-        ends.append(Some(&tr("_Last Slide")), Some("win.go-to-slide('last')"));
+        ends.append_item(&commands::item("win.go-to-slide('first')"));
+        ends.append_item(&commands::item("win.go-to-slide('last')"));
         menu.append_section(None, &ends);
         return menu;
     }
     // First Page and Last Page, as the Go To menu of Pages 15.4 has them
     // (B-028).
     let ends = gio::Menu::new();
-    ends.append(
-        Some(&tr("_First Page")),
-        Some("win.go-to-page-end('first')"),
-    );
-    ends.append(Some(&tr("_Last Page")), Some("win.go-to-page-end('last')"));
+    ends.append_item(&commands::item("win.go-to-page-end('first')"));
+    ends.append_item(&commands::item("win.go-to-page-end('last')"));
     menu.append_section(None, &ends);
     let by = gio::Menu::new();
     for kind in Navigate::ALL {
@@ -222,7 +220,7 @@ pub(crate) fn navigation_menu(slides: bool, steps: &gio::Menu) -> gio::Menu {
         by.append_item(&item);
     }
     let submenu = gio::Menu::new();
-    submenu.append_submenu(Some(&tr("Navigate _By")), &by);
+    submenu.append_submenu(Some(&commands::label("win.navigate-by")), &by);
     menu.append_section(None, &submenu);
     menu
 }
@@ -238,7 +236,7 @@ pub(crate) fn count_menu() -> gio::Menu {
     }
     menu.append_section(None, &kinds);
     let statistics = gio::Menu::new();
-    statistics.append(Some(&tr("Show _Statistics")), Some("win.statistics"));
+    statistics.append_item(&commands::item("win.statistics"));
     menu.append_section(None, &statistics);
     menu
 }
@@ -278,26 +276,17 @@ pub fn zoom_menu(container: crate::ContainerKind) -> gio::Menu {
         menu.append_section(None, &fit);
     }
     let to = gio::Menu::new();
-    to.append(
-        Some(&tr("Zoom to _Selection")),
-        Some("win.zoom('selection')"),
-    );
+    to.append_item(&commands::item("win.zoom('selection')"));
     if slides {
-        to.append(
-            Some(&tr("Zoom to Fit _Content")),
-            Some("win.zoom('content')"),
-        );
-        to.append(Some(&tr("_Auto-Center")), Some("win.auto-center"));
+        to.append_item(&commands::item("win.zoom('content')"));
+        to.append_item(&commands::item("win.auto-center"));
     }
     menu.append_section(None, &to);
     // Pages side by side; slides show one at a time.
     if container == Pages {
         let layout = gio::Menu::new();
-        for (label, target) in [(tr("_One Page"), "one"), (tr("_Two Pages"), "two")] {
-            let item = gio::MenuItem::new(Some(&label), None);
-            item.set_action_and_target_value(Some("win.page-layout"), Some(&target.to_variant()));
-            layout.append_item(&item);
-        }
+        layout.append_item(&commands::item("win.page-layout('one')"));
+        layout.append_item(&commands::item("win.page-layout('two')"));
         menu.append_section(None, &layout);
     }
     menu

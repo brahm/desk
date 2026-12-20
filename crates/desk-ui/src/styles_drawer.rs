@@ -10,6 +10,7 @@
 //! renames, deletes it and gives it a shortcut, Ctrl and a digit from 1
 //! to 8 (STY-02 to STY-09).
 
+use crate::commands;
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
@@ -247,20 +248,11 @@ impl StylesDrawer {
         // The bar at the bottom: new styles, and whether character styles
         // show.
         let new_menu = gio::Menu::new();
-        new_menu.append(
-            Some(&tr("New _Paragraph Style from Selection…")),
-            Some("styles.new-paragraph"),
-        );
-        new_menu.append(
-            Some(&tr("New _Character Style from Selection…")),
-            Some("styles.new-character"),
-        );
-        new_menu.append(
-            Some(&tr("New _List Style from Selection…")),
-            Some("styles.new-list"),
-        );
+        new_menu.append_item(&commands::item("styles.new-paragraph"));
+        new_menu.append_item(&commands::item("styles.new-character"));
+        new_menu.append_item(&commands::item("styles.new-list"));
         let import = gio::Menu::new();
-        import.append(Some(&tr("_Import Styles…")), Some("win.import-styles"));
+        import.append_item(&commands::item("win.import-styles"));
         new_menu.append_section(None, &import);
         let add = gtk::MenuButton::builder()
             .icon_name("list-add-symbolic")
@@ -1099,13 +1091,10 @@ fn holder(list: &gtk::ListBox) -> gtk::Box {
 pub(crate) fn style_menu() -> gio::Menu {
     let menu = gio::Menu::new();
     let change = gio::Menu::new();
-    change.append(
-        Some(&tr("Re_define Style from Selection")),
-        Some("styles.redefine"),
-    );
-    change.append(Some(&tr("Re_vert to Defined Style")), Some("styles.revert"));
-    change.append(Some(&tr("_Select All Uses")), Some("styles.select-uses"));
-    change.append(Some(&tr("Re_place All Uses…")), Some("styles.replace-uses"));
+    change.append_item(&commands::item("styles.redefine"));
+    change.append_item(&commands::item("styles.revert"));
+    change.append_item(&commands::item("styles.select-uses"));
+    change.append_item(&commands::item("styles.replace-uses"));
     menu.append_section(None, &change);
     let shortcut = gio::Menu::new();
     let item = gio::MenuItem::new(Some(&tr("None")), None);
@@ -1120,15 +1109,12 @@ pub(crate) fn style_menu() -> gio::Menu {
         shortcut.append_item(&item);
     }
     let keys = gio::Menu::new();
-    keys.append(
-        Some(&tr("_Following Paragraph Style…")),
-        Some("styles.next-style"),
-    );
-    keys.append_submenu(Some(&tr("_Shortcut")), &shortcut);
+    keys.append_item(&commands::item("styles.next-style"));
+    keys.append_submenu(Some(&commands::label("styles.shortcut")), &shortcut);
     menu.append_section(None, &keys);
     let manage = gio::Menu::new();
-    manage.append(Some(&tr("_Rename Style…")), Some("styles.rename"));
-    manage.append(Some(&tr("_Delete Style…")), Some("styles.delete"));
+    manage.append_item(&commands::item("styles.rename"));
+    manage.append_item(&commands::item("styles.delete"));
     menu.append_section(None, &manage);
     menu
 }

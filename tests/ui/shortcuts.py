@@ -30,13 +30,13 @@ TIMEOUT = 20
 APPS = [
     ("desk-writer", ["Windows", "Panes", "Text", "Objects", "Pages"],
      ["Save", "Bold", "Group", "Show ruler", "Highlight the selection", "Help"],
-     ["Add a row above", "New slide"]),
+     ["Add row above", "New slide"]),
     ("desk-tables", ["Windows", "Panes", "Text", "Objects", "Sheets and Tables"],
-     ["Show the formula list", "Add a row above", "Next sheet", "Undo"],
+     ["Show the formula list", "Add row above", "Next sheet", "Undo"],
      ["Bold", "Save", "Highlight the selection", "New slide"]),
     ("desk-slides", ["Windows", "Panes", "Text", "Objects", "Slides"],
-     ["New slide", "Skip the slide", "Bold", "Group"],
-     ["Save", "Next comment", "Add a row above", "Highlight the selection"]),
+     ["New slide", "Skip slide", "Bold", "Group"],
+     ["Save", "Next comment", "Add row above", "Highlight the selection"]),
 ]
 
 

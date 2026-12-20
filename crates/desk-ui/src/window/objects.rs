@@ -5,6 +5,7 @@
 //! the Arrange menu of Pages, for the selected objects (OBJ-04, OBJ-08,
 //! OBJ-13, OBJ-24 to OBJ-26, OBJ-30 to OBJ-34, EST-21).
 
+use crate::commands;
 use std::rc::Rc;
 
 use adw::prelude::*;
@@ -534,10 +535,10 @@ fn named_shape(value: &str) -> NewShape {
 /// OBJ-34).
 pub(crate) fn arrange_menu() -> gio::Menu {
     let layers = gio::Menu::new();
-    layers.append(Some(&tr("Bring to _Front")), Some("win.bring-to-front"));
-    layers.append(Some(&tr("Bring _Forward")), Some("win.bring-forward"));
-    layers.append(Some(&tr("Send _Backward")), Some("win.send-backward"));
-    layers.append(Some(&tr("Send to Bac_k")), Some("win.send-to-back"));
+    layers.append_item(&commands::item("win.bring-to-front"));
+    layers.append_item(&commands::item("win.bring-forward"));
+    layers.append_item(&commands::item("win.send-backward"));
+    layers.append_item(&commands::item("win.send-to-back"));
     let align = gio::Menu::new();
     for (label, value) in [
         (tr("_Left"), "left"),
@@ -550,27 +551,18 @@ pub(crate) fn arrange_menu() -> gio::Menu {
         align.append(Some(&label), Some(&format!("win.align-objects('{value}')")));
     }
     let distribute = gio::Menu::new();
-    distribute.append(
-        Some(&tr("_Horizontally")),
-        Some("win.distribute-objects('horizontally')"),
-    );
-    distribute.append(
-        Some(&tr("_Vertically")),
-        Some("win.distribute-objects('vertically')"),
-    );
+    distribute.append_item(&commands::item("win.distribute-objects('horizontally')"));
+    distribute.append_item(&commands::item("win.distribute-objects('vertically')"));
     let placing = gio::Menu::new();
-    placing.append_submenu(Some(&tr("_Align Objects")), &align);
+    placing.append_submenu(Some(&commands::label("win.align-objects")), &align);
     placing.append_submenu(Some(&tr("_Distribute Objects")), &distribute);
-    placing.append(Some(&tr("Flip _Horizontally")), Some("win.flip-horizontal"));
-    placing.append(Some(&tr("Flip _Vertically")), Some("win.flip-vertical"));
+    placing.append_item(&commands::item("win.flip-horizontal"));
+    placing.append_item(&commands::item("win.flip-vertical"));
     let shape = gio::Menu::new();
-    shape.append(Some(&tr("Make _Editable")), Some("win.make-editable"));
-    shape.append(Some(&tr("Smoo_th Path")), Some("win.smooth-path"));
-    shape.append(Some(&tr("Sha_rpen Path")), Some("win.sharpen-path"));
-    shape.append(
-        Some(&tr("_Reset Text and Object Handles")),
-        Some("win.reset-text-handles"),
-    );
+    shape.append_item(&commands::item("win.make-editable"));
+    shape.append_item(&commands::item("win.smooth-path"));
+    shape.append_item(&commands::item("win.sharpen-path"));
+    shape.append_item(&commands::item("win.reset-text-handles"));
     // Mask with Shape and Unmask for the selected picture (OBJ-04).
     let masks = gio::Menu::new();
     for (label, value) in shape_names() {
@@ -579,53 +571,33 @@ pub(crate) fn arrange_menu() -> gio::Menu {
             Some(&format!("win.mask-with-shape('{value}')")),
         );
     }
-    shape.append_submenu(Some(&tr("Mask with S_hape")), &masks);
-    shape.append(Some(&tr("Un_mask")), Some("win.unmask"));
+    shape.append_submenu(Some(&commands::label("win.mask-with-shape")), &masks);
+    shape.append_item(&commands::item("win.unmask"));
     // Format > Shapes and Lines of Pages 15.4 (W113).
     let combine = gio::Menu::new();
-    for (label, value) in [
-        // Without mnemonics: every letter of them is taken in the menu.
-        (tr("Unite Shapes"), "unite"),
-        (tr("Intersect Shapes"), "intersect"),
-        (tr("Subtract Shapes"), "subtract"),
-        (tr("Exclude Shapes"), "exclude"),
-    ] {
-        combine.append(
-            Some(&label),
-            Some(&format!("win.combine-shapes('{value}')")),
-        );
+    // Without mnemonics: every letter of them is taken in the menu.
+    for value in ["unite", "intersect", "subtract", "exclude"] {
+        combine.append_item(&commands::item(&format!("win.combine-shapes('{value}')")));
     }
-    combine.append(Some(&tr("Break Apart")), Some("win.break-apart"));
-    combine.append(
-        Some(&tr("Save to My Shapes…")),
-        Some("win.save-to-my-shapes"),
-    );
+    combine.append_item(&commands::item("win.break-apart"));
+    combine.append_item(&commands::item("win.save-to-my-shapes"));
     shape.append_section(None, &combine);
     let grouping = gio::Menu::new();
     // A copy a little lower and to the right (OBJ-22).
-    grouping.append(
-        Some(&trc("Arrange", "Dupl_icate")),
-        Some("win.duplicate-objects"),
-    );
-    grouping.append(Some(&tr("_Group")), Some("win.group"));
-    grouping.append(Some(&tr("_Ungroup")), Some("win.ungroup"));
-    grouping.append(Some(&tr("_Lock")), Some("win.lock"));
-    grouping.append(Some(&tr("U_nlock")), Some("win.unlock"));
+    grouping.append_item(&commands::item_as(
+        "win.duplicate-objects",
+        &trc("Arrange", "Dupl_icate"),
+    ));
+    grouping.append_item(&commands::item("win.group"));
+    grouping.append_item(&commands::item("win.ungroup"));
+    grouping.append_item(&commands::item("win.lock"));
+    grouping.append_item(&commands::item("win.unlock"));
     // The masters of the sections and the background (EST-21, OBJ-25).
     let masters = gio::Menu::new();
-    masters.append(
-        Some(&tr("Move to Section _Master")),
-        Some("win.move-to-master"),
-    );
-    masters.append(Some(&tr("Move to _Page")), Some("win.move-to-page"));
-    masters.append(
-        Some(&tr("Make Background Objects _Selectable")),
-        Some("win.background-selectable"),
-    );
-    masters.append(
-        Some(&tr("Make Master _Objects Selectable")),
-        Some("win.masters-selectable"),
-    );
+    masters.append_item(&commands::item("win.move-to-master"));
+    masters.append_item(&commands::item("win.move-to-page"));
+    masters.append_item(&commands::item("win.background-selectable"));
+    masters.append_item(&commands::item("win.masters-selectable"));
     let menu = gio::Menu::new();
     menu.append_section(None, &layers);
     menu.append_section(None, &placing);

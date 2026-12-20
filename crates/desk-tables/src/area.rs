@@ -157,6 +157,23 @@ pub(crate) struct SheetsArea {
 }
 
 impl SheetsArea {
+    /// What Search Commands finds of a sheet besides the View and the
+    /// Insert menus: the sheets, and the menus of a sheet, of an item and
+    /// of a table.
+    pub(crate) fn search_menu() -> gio::Menu {
+        let all = gio::Menu::new();
+        for section in [
+            menus::go_to_sheet(),
+            menus::add_sheet_menu(),
+            menus::sheet_menu(),
+            menus::item_menu(),
+            menus::table_menu(&gio::Menu::new()),
+        ] {
+            all.append_section(None, &section);
+        }
+        all
+    }
+
     /// A new document, from the Blank template.
     pub(crate) fn blank() -> Rc<dyn AppArea> {
         static STYLE: std::sync::Once = std::sync::Once::new();
@@ -1106,19 +1123,7 @@ impl AppArea for SheetsArea {
             Menu::Main => return None,
             Menu::View => menus::view_section(),
             Menu::Insert => menus::insert_section(),
-            Menu::Search => {
-                let all = gio::Menu::new();
-                for section in [
-                    menus::go_to_sheet(),
-                    menus::add_sheet_menu(),
-                    menus::sheet_menu(),
-                    menus::item_menu(),
-                    menus::table_menu(&gio::Menu::new()),
-                ] {
-                    all.append_section(None, &section);
-                }
-                all
-            }
+            Menu::Search => Self::search_menu(),
         };
         Some(model.upcast())
     }

@@ -13,6 +13,7 @@
 //! and Turn Off Tracking. It shows while the document has comments or
 //! changes, or tracks them.
 
+use crate::commands;
 use adw::prelude::*;
 use gtk::gio;
 
@@ -181,22 +182,16 @@ pub fn position_label(
 pub(crate) fn actions_menu() -> gio::Menu {
     let menu = gio::Menu::new();
     let one = gio::Menu::new();
-    one.append(Some(&tr("Acc_ept Change")), Some("win.accept-change"));
-    one.append(Some(&tr("Re_ject Change")), Some("win.reject-change"));
+    one.append_item(&commands::item("win.accept-change"));
+    one.append_item(&commands::item("win.reject-change"));
     menu.append_section(None, &one);
     let all = gio::Menu::new();
-    all.append(
-        Some(&tr("_Accept All Changes")),
-        Some("win.accept-all-changes"),
-    );
-    all.append(
-        Some(&tr("_Reject All Changes")),
-        Some("win.reject-all-changes"),
-    );
+    all.append_item(&commands::item("win.accept-all-changes"));
+    all.append_item(&commands::item("win.reject-all-changes"));
     menu.append_section(None, &all);
     // Save a Copy as Final of the action menu of Pages '09 (REV-07).
     let copy = gio::Menu::new();
-    copy.append(Some(&tr("_Save a Copy as Final…")), Some("win.save-final"));
+    copy.append_item(&commands::item("win.save-final"));
     menu.append_section(None, &copy);
     let colors = gio::Menu::new();
     for color in desk_model::AuthorColor::ALL {
@@ -210,7 +205,10 @@ pub(crate) fn actions_menu() -> gio::Menu {
     author.append_submenu(Some(&tr("Author _Color")), &colors);
     menu.append_section(None, &author);
     let off = gio::Menu::new();
-    off.append(Some(&tr("Turn _Off Tracking")), Some("win.track-changes"));
+    off.append_item(&commands::item_as(
+        "win.track-changes",
+        &tr("Turn _Off Tracking"),
+    ));
     menu.append_section(None, &off);
     menu
 }

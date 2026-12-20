@@ -7,6 +7,7 @@
 //! the profile, Find, the Inspector and the main menu, which holds View
 //! (B-165, AC-5).
 
+use crate::commands;
 use adw::prelude::*;
 use gtk::gio;
 
@@ -223,7 +224,7 @@ pub(super) fn menus(
         ContainerKind::Sheets => {
             let view = with_section(gio::Menu::new(), area(Menu::View));
             let window = gio::Menu::new();
-            window.append(Some(&tr("_Fullscreen")), Some("win.fullscreen"));
+            window.append_item(&commands::item("win.fullscreen"));
             view.append_section(None, &window);
             let insert = gio::Menu::new();
             if objects {
@@ -323,14 +324,18 @@ fn add_page_button() -> gtk::Stack {
 /// apply is left out, as Insert holds the menu in any document.
 pub(super) fn add_page_menu(hidden: bool) -> gio::Menu {
     let menu = gio::Menu::new();
-    menu.append(Some(&tr("_Blank Page")), Some("win.insert-page-break"));
+    menu.append_item(&commands::item_as(
+        "win.insert-page-break",
+        &tr("_Blank Page"),
+    ));
     let templates = gio::Menu::new();
-    for (label, action) in [
-        (tr("Page _Templates…"), "win.page-templates"),
-        (tr("_Reapply Page Template"), "win.reapply-page-template"),
-        (tr("_Edit Page Templates"), "win.edit-page-templates"),
+    for item in [
+        commands::item("win.page-templates"),
+        commands::item("win.reapply-page-template"),
+        // Its access key in the View menu is taken here by Reapply in
+        // some languages.
+        commands::item_as("win.edit-page-templates", &tr("_Edit Page Templates")),
     ] {
-        let item = gio::MenuItem::new(Some(&label), Some(action));
         if hidden {
             item.set_attribute_value("hidden-when", Some(&"action-disabled".to_variant()));
         }
@@ -371,76 +376,61 @@ pub(super) fn main_menu(profile: &Profile, opens: Option<Filters>, view: &gio::M
     let menu = gio::Menu::new();
     let file = gio::Menu::new();
     if let Some(filters) = opens {
-        file.append(Some(&tr("_New Document")), Some("app.new-document"));
-        file.append(Some(&tr("_Open…")), Some("app.open"));
+        file.append_item(&commands::item("app.new-document"));
+        file.append_item(&commands::item("app.open"));
         file.append_submenu(Some(&tr("Open _Recent")), &recent_menu(filters));
     } else {
-        file.append(Some(&tr("_New Window")), Some("app.new-window"));
+        file.append_item(&commands::item("app.new-window"));
     }
     menu.append_section(None, &file);
     if opens.is_some() {
         let save = gio::Menu::new();
-        save.append(Some(&tr("Save _As…")), Some("win.save-as"));
-        let template = gio::MenuItem::new(
-            Some(&tr("Save as _Template…")),
-            Some("win.save-as-template"),
-        );
+        save.append_item(&commands::item("win.save-as"));
+        let template = commands::item("win.save-as-template");
         template.set_attribute_value("hidden-when", Some(&"action-disabled".to_variant()));
         save.append_item(&template);
-        save.append(Some(&tr("_Browse Versions…")), Some("win.versions"));
+        save.append_item(&commands::item("win.versions"));
         let export = gio::Menu::new();
-        export.append(Some(&tr("_PDF…")), Some("win.export-pdf"));
-        export.append(Some(&tr("_Word…")), Some("win.export-word"));
-        export.append(Some(&tr("_EPUB…")), Some("win.export-epub"));
+        export.append_item(&commands::item("win.export-pdf"));
+        export.append_item(&commands::item("win.export-word"));
+        export.append_item(&commands::item("win.export-epub"));
         save.append_submenu(Some(&tr("_Export To")), &export);
-        save.append(Some(&tr("_Print…")), Some("win.print"));
+        save.append_item(&commands::item("win.print"));
         // Set Password or Change Password, whichever the document takes
         // (W026), and Lock (W027).
-        for (label, action) in [
-            (tr("Set Pass_word…"), "win.set-password"),
-            (tr("Change Pass_word…"), "win.change-password"),
-        ] {
-            let item = gio::MenuItem::new(Some(&label), Some(action));
+        for action in ["win.set-password", "win.change-password"] {
+            let item = commands::item(action);
             item.set_attribute_value("hidden-when", Some(&"action-disabled".to_variant()));
             save.append_item(&item);
         }
-        save.append(Some(&tr("_Lock Document")), Some("win.lock-document"));
-        save.append(
-            Some(&tr("_Language and Region…")),
-            Some("win.language-region"),
-        );
+        save.append_item(&commands::item("win.lock-document"));
+        save.append_item(&commands::item("win.language-region"));
         // Convert to Page Layout, for a word processing document (W017).
-        let convert = gio::MenuItem::new(
-            Some(&tr("Convert to Page _Layout…")),
-            Some("win.convert-to-page-layout"),
-        );
+        let convert = commands::item("win.convert-to-page-layout");
         convert.set_attribute_value("hidden-when", Some(&"action-disabled".to_variant()));
         save.append_item(&convert);
-        save.append(
-            Some(&tr("Reduce File _Size…")),
-            Some("win.reduce-file-size"),
-        );
+        save.append_item(&commands::item("win.reduce-file-size"));
         menu.append_section(None, &save);
     }
     let shown = gio::Menu::new();
     shown.append_submenu(Some(&tr("_View")), view);
     menu.append_section(None, &shown);
-    let commands = gio::Menu::new();
+    let search = gio::Menu::new();
     // Find, while the header bar has no room for it (D-070).
-    let find = gio::MenuItem::new(Some(&tr("_Find…")), Some("win.find-in-menu"));
+    let find = commands::item("win.find-in-menu");
     find.set_attribute_value("hidden-when", Some(&"action-disabled".to_variant()));
-    commands.append_item(&find);
-    commands.append(Some(&tr("Search _Commands…")), Some("win.command-search"));
-    menu.append_section(None, &commands);
+    search.append_item(&find);
+    search.append_item(&commands::item("win.command-search"));
+    menu.append_section(None, &search);
     let help = gio::Menu::new();
-    help.append(Some(&tr("_Preferences")), Some("app.preferences"));
-    help.append(Some(&tr("_Keyboard Shortcuts")), Some("win.shortcuts"));
+    help.append_item(&commands::item("app.preferences"));
+    help.append_item(&commands::item("win.shortcuts"));
     // The guide, in Yelp, as GNOME apps have it (INT-23, D-016).
     if profile.guide {
-        help.append(Some(&tr("_Help")), Some("app.help"));
+        help.append_item(&commands::item("app.help"));
     }
     help.append(
-        Some(&tr("_About {app}").replace("{app}", profile.info.name)),
+        Some(&commands::label("app.about").replace("{app}", profile.info.name)),
         Some("app.about"),
     );
     menu.append_section(None, &help);
@@ -453,18 +443,18 @@ pub(super) fn main_menu(profile: &Profile, opens: Option<Filters>, view: &gio::M
 pub(super) fn more_commands(opens: bool) -> gio::Menu {
     let menu = gio::Menu::new();
     if opens {
-        menu.append(Some(&tr("_New Window")), Some("app.new-window"));
-        menu.append(Some(&tr("_Save")), Some("win.save"));
-        menu.append(Some(&tr("Save a _Copy…")), Some("win.save-copy"));
-        menu.append(Some(&tr("_Duplicate")), Some("win.duplicate"));
-        menu.append(Some(&tr("Re_name…")), Some("win.rename"));
-        menu.append(Some(&tr("Revert to _Last Opened")), Some("win.revert"));
-        menu.append(Some(&tr("Document _Info")), Some("win.properties"));
-        menu.append(Some(&tr("_Import Styles…")), Some("win.import-styles"));
+        menu.append_item(&commands::item("app.new-window"));
+        menu.append_item(&commands::item("win.save"));
+        menu.append_item(&commands::item("win.save-copy"));
+        menu.append_item(&commands::item("win.duplicate"));
+        menu.append_item(&commands::item("win.rename"));
+        menu.append_item(&commands::item("win.revert"));
+        menu.append_item(&commands::item("win.properties"));
+        menu.append_item(&commands::item("win.import-styles"));
     }
-    menu.append(Some(&tr("C_lose")), Some("win.close"));
-    menu.append(Some(&tr("Close _Window")), Some("window.close"));
-    menu.append(Some(&tr("Close _All Windows")), Some("app.close-all"));
+    menu.append_item(&commands::item("win.close"));
+    menu.append_item(&commands::item("window.close"));
+    menu.append_item(&commands::item("app.close-all"));
     menu
 }
 
@@ -554,23 +544,20 @@ pub(crate) fn markup_menu() -> gio::Menu {
 /// and the places to go to (INT-19).
 pub(super) fn view_menu(navigation: &gio::Menu) -> gio::Menu {
     let panes = gio::Menu::new();
-    panes.append(Some(&tr("Page _Thumbnails")), Some("win.thumbnails"));
-    panes.append(Some(&tr("Table of C_ontents")), Some("win.contents"));
-    panes.append(Some(&tr("_Styles")), Some("win.styles-drawer"));
-    panes.append(Some(&tr("_Comments")), Some("win.comments"));
-    panes.append(Some(&tr("Search _Results")), Some("win.search"));
-    panes.append(Some(&tr("Spe_lling and Grammar")), Some("win.spelling"));
+    panes.append_item(&commands::item("win.thumbnails"));
+    panes.append_item(&commands::item("win.contents"));
+    panes.append_item(&commands::item("win.styles-drawer"));
+    panes.append_item(&commands::item("win.comments"));
+    panes.append_item(&commands::item("win.search"));
+    panes.append_item(&commands::item("win.spelling"));
     let document = gio::Menu::new();
-    document.append(Some(&tr("_Ruler")), Some("win.ruler"));
-    document.append(Some(&tr("_Layout")), Some("win.show-layout"));
-    document.append(Some(&tr("_Invisibles")), Some("win.invisibles"));
+    document.append_item(&commands::item("win.ruler"));
+    document.append_item(&commands::item("win.show-layout"));
+    document.append_item(&commands::item("win.invisibles"));
     // Edit Page Templates of a page layout document (B-078).
-    document.append(
-        Some(&tr("Edit Page _Templates")),
-        Some("win.edit-page-templates"),
-    );
+    document.append_item(&commands::item("win.edit-page-templates"));
     // Show Warnings, as the View menu of Pages 15.4 has it (W009).
-    document.append(Some(&tr("Document _Warnings")), Some("win.warnings"));
+    document.append_item(&commands::item("win.warnings"));
     // Author Color, as View > Comments & Changes of Pages 15.4 (W150).
     let colors = gio::Menu::new();
     for color in desk_model::AuthorColor::ALL {
@@ -579,22 +566,22 @@ pub(super) fn view_menu(navigation: &gio::Menu) -> gio::Menu {
             Some(&format!("win.author-color('{}')", color.key())),
         );
     }
-    document.append_submenu(Some(&tr("_Author Color")), &colors);
+    document.append_submenu(Some(&commands::label("win.author-color")), &colors);
     // How tracked changes show, as the review toolbar of Pages 15.4
     // (REV-04).
-    document.append_submenu(Some(&tr("Change _Markup")), &markup_menu());
+    document.append_submenu(Some(&commands::label("win.markup")), &markup_menu());
     let window = gio::Menu::new();
-    window.append(Some(&tr("As _Outline")), Some("win.outline"));
+    window.append_item(&commands::item("win.outline"));
     // Screen View, and the size of its text (PXV-01).
-    window.append(Some(&tr("Scr_een View")), Some("win.screen-view"));
+    window.append_item(&commands::item("win.screen-view"));
     let text_size = gio::Menu::new();
-    text_size.append(Some(&tr("_Auto")), Some("win.text-size('auto')"));
-    text_size.append(Some(&tr("_Bigger")), Some("win.text-size('bigger')"));
-    text_size.append(Some(&tr("_Smaller")), Some("win.text-size('smaller')"));
+    text_size.append_item(&commands::item("win.text-size('auto')"));
+    text_size.append_item(&commands::item("win.text-size('bigger')"));
+    text_size.append_item(&commands::item("win.text-size('smaller')"));
     window.append_submenu(Some(&tr("Te_xt Size")), &text_size);
-    window.append(Some(&tr("_Fullscreen")), Some("win.fullscreen"));
+    window.append_item(&commands::item("win.fullscreen"));
     window.append_submenu(
-        Some(&tr("_Zoom")),
+        Some(&commands::label("win.zoom")),
         &crate::document_controls::zoom_menu(ContainerKind::Pages),
     );
     let menu = gio::Menu::new();
@@ -640,45 +627,36 @@ pub(super) fn insert_menu(objects: bool, add: bool) -> gio::Menu {
     }
     if objects {
         let items = gio::Menu::new();
-        items.append(Some(&tr("_Table")), Some("win.insert-table"));
-        items.append_submenu(Some(&tr("C_hart")), &super::tables::chart_menu());
-        items.append(Some(&tr("Te_xt Box")), Some("win.insert-text-box"));
-        items.append_submenu(Some(&tr("S_hape")), &shape_menu());
-        items.append(
-            Some(&tr("_Image, Movie or Sound…")),
-            Some("win.insert-picture"),
+        items.append_item(&commands::item("win.insert-table"));
+        items.append_submenu(
+            Some(&commands::label("win.insert-chart-kind")),
+            &super::tables::chart_menu(),
         );
-        items.append(Some(&tr("3D _Object…")), Some("win.insert-model"));
+        items.append_item(&commands::item("win.insert-text-box"));
+        items.append_submenu(Some(&commands::label("win.insert-shape")), &shape_menu());
+        items.append_item(&commands::item("win.insert-picture"));
+        items.append_item(&commands::item("win.insert-model"));
         // Insert > Record Audio of Pages 15.4 (W118).
-        items.append(Some(&tr("Record _Audio…")), Some("win.record-audio"));
-        items.append(
-            Some(&tr("Image _Gallery")),
-            Some("win.insert-image-gallery"),
-        );
-        items.append(Some(&tr("Dra_wing")), Some("win.insert-drawing"));
+        items.append_item(&commands::item("win.record-audio"));
+        items.append_item(&commands::item("win.insert-image-gallery"));
+        items.append_item(&commands::item("win.insert-drawing"));
         menu.append_section(None, &items);
     }
     let breaks = gio::Menu::new();
-    breaks.append(Some(&tr("_Page Break")), Some("win.insert-page-break"));
-    breaks.append(Some(&tr("_Column Break")), Some("win.insert-column-break"));
-    breaks.append(Some(&tr("_Layout Break")), Some("win.insert-layout-break"));
-    breaks.append(
-        Some(&tr("_Section Break")),
-        Some("win.insert-section-break"),
-    );
-    breaks.append(Some(&tr("_Captured Pages…")), Some("win.captured-pages"));
+    breaks.append_item(&commands::item("win.insert-page-break"));
+    breaks.append_item(&commands::item("win.insert-column-break"));
+    breaks.append_item(&commands::item("win.insert-layout-break"));
+    breaks.append_item(&commands::item("win.insert-section-break"));
+    breaks.append_item(&commands::item("win.captured-pages"));
     let fields = gio::Menu::new();
-    fields.append(
-        Some(&tr("_Auto Page Numbers…")),
-        Some("win.insert-auto-page-numbers"),
-    );
-    fields.append(Some(&tr("Page _Number")), Some("win.insert-page-number"));
-    fields.append(Some(&tr("Page Co_unt")), Some("win.insert-page-count"));
-    fields.append(Some(&tr("_Date")), Some("win.insert-date"));
-    fields.append(Some(&tr("_File Name")), Some("win.insert-file-name"));
+    fields.append_item(&commands::item("win.insert-auto-page-numbers"));
+    fields.append_item(&commands::item("win.insert-page-number"));
+    fields.append_item(&commands::item("win.insert-page-count"));
+    fields.append_item(&commands::item("win.insert-date"));
+    fields.append_item(&commands::item("win.insert-file-name"));
     // Insert ▸ Mail Merge Field of Pages 15.4 (MAL-07).
     fields.append_submenu(
-        Some(&tr("_Mail Merge Field")),
+        Some(&commands::label("win.insert-merge-field")),
         &crate::mail_merge::insert_menu(),
     );
     let inserts = gio::Menu::new();
@@ -686,15 +664,15 @@ pub(super) fn insert_menu(objects: bool, add: bool) -> gio::Menu {
     inserts.append_submenu(Some(&tr("_Field")), &fields);
     menu.append_section(None, &inserts);
     let notes = gio::Menu::new();
-    notes.append(Some(&tr("Foot_note")), Some("win.insert-note"));
-    notes.append(Some(&tr("Ne_xt Note")), Some("win.next-note"));
-    notes.append(Some(&tr("Pre_vious Note")), Some("win.previous-note"));
+    notes.append_item(&commands::item("win.insert-note"));
+    notes.append_item(&commands::item("win.next-note"));
+    notes.append_item(&commands::item("win.previous-note"));
     menu.append_section(None, &notes);
     let comments = gio::Menu::new();
-    comments.append(Some(&tr("Co_mment")), Some("win.insert-comment"));
-    comments.append(Some(&tr("_Highlight")), Some("win.insert-highlight"));
-    comments.append(Some(&tr("Next Comment")), Some("win.next-comment"));
-    comments.append(Some(&tr("Previous Comment")), Some("win.previous-comment"));
+    comments.append_item(&commands::item("win.insert-comment"));
+    comments.append_item(&commands::item("win.insert-highlight"));
+    comments.append_item(&commands::item("win.next-comment"));
+    comments.append_item(&commands::item("win.previous-comment"));
     menu.append_section(None, &comments);
     let structure = gio::Menu::new();
     // What the table lists, as in Pages 15.4 (W100).
@@ -706,41 +684,26 @@ pub(super) fn insert_menu(objects: bool, add: bool) -> gio::Menu {
     ] {
         tocs.append(Some(&name), Some(&format!("win.insert-toc-in::{scope}")));
     }
-    structure.append_submenu(Some(&tr("_Table of Contents")), &tocs);
-    structure.append(
-        Some(&tr("Update Table of C_ontents")),
-        Some("win.update-toc"),
-    );
-    structure.append(Some(&tr("_Bookmark")), Some("win.insert-bookmark"));
+    structure.append_submenu(Some(&commands::label("win.insert-toc-in")), &tocs);
+    structure.append_item(&commands::item("win.update-toc"));
+    structure.append_item(&commands::item("win.insert-bookmark"));
     // Edit > Manage Bookmark Suggestions of Pages 15.4, in the Bookmarks
     // tab of the Document pane (W101).
-    structure.append(
-        Some(&tr("Manage Bookmark _Suggestions")),
-        Some("win.inspector-tab::bookmarks"),
-    );
-    structure.append(Some(&tr("_Hyperlink")), Some("win.insert-link"));
+    structure.append_item(&commands::item("win.inspector-tab::bookmarks"));
+    structure.append_item(&commands::item("win.insert-link"));
     menu.append_section(None, &structure);
     let other = gio::Menu::new();
-    other.append(
-        Some(&tr("Special _Characters…")),
-        Some("win.special-characters"),
-    );
-    other.append(
-        Some(&tr("Add _Linked Text Box")),
-        Some("win.add-linked-text-box"),
-    );
-    other.append(Some(&tr("C_hoose…")), Some("win.insert-picture"));
+    other.append_item(&commands::item("win.special-characters"));
+    other.append_item(&commands::item("win.add-linked-text-box"));
+    other.append_item(&commands::item_as("win.insert-picture", &tr("C_hoose…")));
     // A 3D model from a file (W116).
-    other.append(Some(&tr("3D _Object…")), Some("win.insert-model"));
-    other.append(Some(&tr("Record _Audio…")), Some("win.record-audio"));
+    other.append_item(&commands::item("win.insert-model"));
+    other.append_item(&commands::item("win.record-audio"));
     // Insert > Image Gallery of Pages 15.4 (W111).
-    other.append(
-        Some(&tr("Image _Gallery")),
-        Some("win.insert-image-gallery"),
-    );
-    other.append(Some(&tr("_Equation…")), Some("win.insert-equation"));
+    other.append_item(&commands::item("win.insert-image-gallery"));
+    other.append_item(&commands::item("win.insert-equation"));
     // Insert > Drawing of Pages 15.4 (W117).
-    other.append(Some(&tr("Dra_wing")), Some("win.insert-drawing"));
+    other.append_item(&commands::item("win.insert-drawing"));
     menu.append_section(None, &other);
     menu
 }
@@ -758,9 +721,9 @@ pub(super) fn shape_menu() -> gio::Menu {
     }
     menu.append_section(None, &shapes);
     let drawn = gio::Menu::new();
-    drawn.append(Some(&tr("Pe_n")), Some("win.draw-with-pen"));
-    drawn.append(Some(&tr("Dra_wing")), Some("win.insert-drawing"));
-    drawn.append(Some(&tr("Connection L_ine")), Some("win.insert-connection"));
+    drawn.append_item(&commands::item("win.draw-with-pen"));
+    drawn.append_item(&commands::item("win.insert-drawing"));
+    drawn.append_item(&commands::item("win.insert-connection"));
     menu.append_section(None, &drawn);
     menu
 }

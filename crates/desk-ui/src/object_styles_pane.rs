@@ -11,6 +11,7 @@
 //! and the commands the other actions of the window, so that the popover,
 //! the Inspector, the keyboard and the command search do the same.
 
+use crate::commands;
 use std::cell::RefCell;
 use std::rc::Rc;
 
@@ -72,26 +73,14 @@ pub fn style_of_target(target: &str) -> Option<desk_model::StyleId> {
 pub fn commands_menu() -> gio::Menu {
     let menu = gio::Menu::new();
     let style = gio::Menu::new();
-    style.append(
-        Some(&tr("_Update Style from Selection")),
-        Some("win.update-object-style"),
-    );
-    style.append(
-        Some(&tr("_New Style from Selection")),
-        Some("win.new-object-style"),
-    );
-    style.append(
-        Some(&tr("Define as _Default Style")),
-        Some("win.default-object-style"),
-    );
-    style.append(
-        Some(&tr("Set as Default _Text Box Appearance")),
-        Some("win.default-text-box"),
-    );
+    style.append_item(&commands::item("win.update-object-style"));
+    style.append_item(&commands::item("win.new-object-style"));
+    style.append_item(&commands::item("win.default-object-style"));
+    style.append_item(&commands::item("win.default-text-box"));
     menu.append_section(None, &style);
     let manage = gio::Menu::new();
-    manage.append(Some(&tr("_Rename Style…")), Some("win.rename-object-style"));
-    manage.append(Some(&tr("De_lete Style")), Some("win.delete-object-style"));
+    manage.append_item(&commands::item("win.rename-object-style"));
+    manage.append_item(&commands::item("win.delete-object-style"));
     menu.append_section(None, &manage);
     menu
 }

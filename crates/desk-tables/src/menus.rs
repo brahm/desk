@@ -11,12 +11,14 @@ use gtk::gio;
 
 use desk_ui::i18n::tr;
 
+use crate::PROFILE;
+
 /// The sheet before and after the one shown, which the command search
 /// finds by name and the keys of Numbers 15.4 reach.
 pub(crate) fn go_to_sheet() -> gio::Menu {
     let menu = gio::Menu::new();
-    menu.append(Some(&tr("_Previous Sheet")), Some("win.previous-sheet"));
-    menu.append(Some(&tr("_Next Sheet")), Some("win.next-sheet"));
+    menu.append_item(&PROFILE.item("win.previous-sheet"));
+    menu.append_item(&PROFILE.item("win.next-sheet"));
     menu
 }
 
@@ -24,13 +26,13 @@ pub(crate) fn go_to_sheet() -> gio::Menu {
 /// Tables, the formula bar and the zoom. The window adds Fullscreen.
 pub(crate) fn view_section() -> gio::Menu {
     let panes = gio::Menu::new();
-    panes.append(Some(&tr("S_heets")), Some("win.sheets"));
-    panes.append(Some(&tr("_Table Styles")), Some("win.table-styles"));
-    panes.append(Some(&tr("_Comments")), Some("win.comments"));
-    panes.append(Some(&tr("Search _Results")), Some("win.search"));
-    panes.append(Some(&tr("Formula _List")), Some("win.formula-list"));
+    panes.append_item(&PROFILE.item("win.sheets"));
+    panes.append_item(&PROFILE.item("win.table-styles"));
+    panes.append_item(&PROFILE.item("win.comments"));
+    panes.append_item(&PROFILE.item("win.search"));
+    panes.append_item(&PROFILE.item("win.formula-list"));
     let bars = gio::Menu::new();
-    bars.append(Some(&tr("For_mula Bar")), Some("win.formula-bar"));
+    bars.append_item(&PROFILE.item("win.formula-bar"));
     bars.append_submenu(
         Some(&tr("_Zoom")),
         &desk_ui::zoom_menu(desk_ui::ContainerKind::Sheets),
@@ -46,16 +48,19 @@ pub(crate) fn view_section() -> gio::Menu {
 pub(crate) fn insert_section() -> gio::Menu {
     let menu = gio::Menu::new();
     let sheet = gio::Menu::new();
-    sheet.append(Some(&tr("_Sheet")), Some("win.add-sheet"));
+    sheet.append_item(&PROFILE.item("win.add-sheet"));
     menu.append_section(None, &sheet);
     let table = gio::Menu::new();
-    table.append(Some(&tr("Row _Above")), Some("win.add-row-above"));
-    table.append(Some(&tr("Row _Below")), Some("win.add-row-below"));
-    table.append(Some(&tr("Column B_efore")), Some("win.add-column-before"));
-    table.append(Some(&tr("Column A_fter")), Some("win.add-column-after"));
+    table.append_item(&PROFILE.item_as("win.add-row-above", &tr("Row _Above")));
+    table.append_item(&PROFILE.item_as("win.add-row-below", &tr("Row _Below")));
+    table.append_item(&PROFILE.item_as("win.add-column-before", &tr("Column B_efore")));
+    table.append_item(&PROFILE.item_as("win.add-column-after", &tr("Column A_fter")));
     menu.append_section(None, &table);
     let other = gio::Menu::new();
-    other.append_submenu(Some(&tr("_Function")), &crate::bars::function_menu());
+    other.append_submenu(
+        Some(&PROFILE.label("cell.function")),
+        &crate::bars::function_menu(),
+    );
     menu.append_section(None, &other);
     menu
 }
@@ -64,8 +69,8 @@ pub(crate) fn insert_section() -> gio::Menu {
 /// the one shown (NTAB-02).
 pub(crate) fn add_sheet_menu() -> gio::Menu {
     let menu = gio::Menu::new();
-    menu.append(Some(&tr("_Blank Sheet")), Some("win.add-sheet"));
-    menu.append(Some(&tr("_Duplicate Sheet")), Some("win.duplicate-sheet"));
+    menu.append_item(&PROFILE.item_as("win.add-sheet", &tr("_Blank Sheet")));
+    menu.append_item(&PROFILE.item("win.duplicate-sheet"));
     menu
 }
 
@@ -74,15 +79,15 @@ pub(crate) fn add_sheet_menu() -> gio::Menu {
 pub(crate) fn sheet_menu() -> gio::Menu {
     let menu = gio::Menu::new();
     let edit = gio::Menu::new();
-    edit.append(Some(&tr("Re_name…")), Some("win.rename-sheet"));
-    edit.append(Some(&tr("_Duplicate")), Some("win.duplicate-sheet"));
+    edit.append_item(&PROFILE.item("win.rename-sheet"));
+    edit.append_item(&PROFILE.item_as("win.duplicate-sheet", &tr("_Duplicate")));
     menu.append_section(None, &edit);
     let order = gio::Menu::new();
-    order.append(Some(&tr("Move _Left")), Some("win.move-sheet('up')"));
-    order.append(Some(&tr("Move _Right")), Some("win.move-sheet('down')"));
+    order.append_item(&PROFILE.item("win.move-sheet('up')"));
+    order.append_item(&PROFILE.item("win.move-sheet('down')"));
     menu.append_section(None, &order);
     let delete = gio::Menu::new();
-    delete.append(Some(&tr("_Delete")), Some("win.delete-sheet"));
+    delete.append_item(&PROFILE.item("win.delete-sheet"));
     menu.append_section(None, &delete);
     menu
 }
@@ -91,21 +96,15 @@ pub(crate) fn sheet_menu() -> gio::Menu {
 pub(crate) fn item_menu() -> gio::Menu {
     let menu = gio::Menu::new();
     let order = gio::Menu::new();
-    order.append(Some(&tr("Move _Up")), Some("win.move-item('up')"));
-    order.append(Some(&tr("Move Do_wn")), Some("win.move-item('down')"));
+    order.append_item(&PROFILE.item("win.move-item('up')"));
+    order.append_item(&PROFILE.item("win.move-item('down')"));
     menu.append_section(None, &order);
     let sheet = gio::Menu::new();
-    sheet.append(
-        Some(&tr("Move to the _Previous Sheet")),
-        Some("win.move-item('previous-sheet')"),
-    );
-    sheet.append(
-        Some(&tr("Move to the _Next Sheet")),
-        Some("win.move-item('next-sheet')"),
-    );
+    sheet.append_item(&PROFILE.item("win.move-item('previous-sheet')"));
+    sheet.append_item(&PROFILE.item("win.move-item('next-sheet')"));
     menu.append_section(None, &sheet);
     let delete = gio::Menu::new();
-    delete.append(Some(&tr("_Delete")), Some("win.delete-item"));
+    delete.append_item(&PROFILE.item("win.delete-item"));
     menu.append_section(None, &delete);
     menu
 }
@@ -128,21 +127,15 @@ pub(crate) fn table_menu(history: &gio::Menu) -> gio::Menu {
     }
     menu.append_section(None, history);
     let rows = gio::Menu::new();
-    rows.append(Some(&tr("Add Row _Above")), Some("win.add-row-above"));
-    rows.append(Some(&tr("Add Row _Below")), Some("win.add-row-below"));
-    rows.append(
-        Some(&tr("Add Column B_efore")),
-        Some("win.add-column-before"),
-    );
-    rows.append(Some(&tr("Add Column A_fter")), Some("win.add-column-after"));
+    rows.append_item(&PROFILE.item("win.add-row-above"));
+    rows.append_item(&PROFILE.item("win.add-row-below"));
+    rows.append_item(&PROFILE.item("win.add-column-before"));
+    rows.append_item(&PROFILE.item("win.add-column-after"));
     menu.append_section(None, &rows);
     let table = gio::Menu::new();
-    table.append(Some(&tr("Show Table _Name")), Some("win.show-table-name"));
-    table.append(
-        Some(&tr("Show in _Inspector")),
-        Some("win.show-in-inspector"),
-    );
-    table.append(Some(&tr("_Delete Table")), Some("win.delete-item"));
+    table.append_item(&PROFILE.item("win.show-table-name"));
+    table.append_item(&PROFILE.item("win.show-in-inspector"));
+    table.append_item(&PROFILE.item_as("win.delete-item", &tr("_Delete Table")));
     menu.append_section(None, &table);
     menu
 }
@@ -196,6 +189,28 @@ mod tests {
             "{} keys shared:\n{}",
             found.len(),
             found.join("\n")
+        );
+    }
+
+    #[test]
+    fn b168_ac3_every_action_of_the_menus_is_in_the_register() {
+        let search = crate::area::SheetsArea::search_menu().upcast();
+        let mut missing: Vec<String> = all()
+            .into_iter()
+            .map(|(name, menu, _)| (name, menu))
+            .chain([("search".to_owned(), search)])
+            .flat_map(|(name, menu)| {
+                desk_ui::commands::unregistered(&crate::PROFILE, &menu)
+                    .into_iter()
+                    .map(move |action| format!("{name}: {action}"))
+            })
+            .collect();
+        missing.sort();
+        missing.dedup();
+        assert!(
+            missing.is_empty(),
+            "not in the register:\n{}",
+            missing.join("\n")
         );
     }
 

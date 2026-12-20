@@ -35,14 +35,16 @@ const COMMANDS: &[Command] = &[
         &["<Control><Shift>f"],
         Section::Panes,
         Needs::Nothing,
-    ),
+    )
+    .label(n_("Formula _List")),
     Command::run(
         "win.table-styles",
         n_("Show the table styles in the sidebar"),
         &["<Control><Shift>t"],
         Section::Panes,
         Needs::Nothing,
-    ),
+    )
+    .label(n_("_Table Styles")),
     Command::keys(
         n_("Delete the table selected"),
         &["Delete"],
@@ -61,14 +63,16 @@ const COMMANDS: &[Command] = &[
         &["<Alt>Page_Up"],
         Section::Container,
         Needs::Nothing,
-    ),
+    )
+    .label(n_("_Previous Sheet")),
     Command::run(
         "win.next-sheet",
         n_("Next sheet"),
         &["<Alt>Page_Down"],
         Section::Container,
         Needs::Nothing,
-    ),
+    )
+    .label(n_("_Next Sheet")),
     Command::keys(
         n_("Move to another cell"),
         &["Left", "Right", "Up", "Down"],
@@ -95,32 +99,64 @@ const COMMANDS: &[Command] = &[
     ),
     Command::run(
         "win.add-row-above",
-        n_("Add a row above"),
+        n_("Add row above"),
         &["<Alt>Up"],
         Section::Container,
         Needs::Nothing,
-    ),
+    )
+    .label(n_("Add Row _Above")),
     Command::run(
         "win.add-row-below",
-        n_("Add a row below"),
+        n_("Add row below"),
         &["<Alt>Down"],
         Section::Container,
         Needs::Nothing,
-    ),
+    )
+    .label(n_("Add Row _Below")),
     Command::run(
         "win.add-column-before",
-        n_("Add a column before"),
+        n_("Add column before"),
         &["<Alt>Left"],
         Section::Container,
         Needs::Nothing,
-    ),
+    )
+    .label(n_("Add Column B_efore")),
     Command::run(
         "win.add-column-after",
-        n_("Add a column after"),
+        n_("Add column after"),
         &["<Alt>Right"],
         Section::Container,
         Needs::Nothing,
+    )
+    .label(n_("Add Column A_fter")),
+    // The commands of the menus with no key.
+    Command::menu("win.sheets", n_("S_heets")),
+    Command::menu("win.formula-bar", n_("For_mula Bar")),
+    Command::menu("win.add-sheet", n_("_Sheet")),
+    Command::menu("win.duplicate-sheet", n_("_Duplicate Sheet")),
+    Command::menu("win.rename-sheet", n_("Re_name…")),
+    Command::menu("win.move-sheet('up')", n_("Move _Left")),
+    Command::menu("win.move-sheet('down')", n_("Move _Right")),
+    Command::menu("win.delete-sheet", n_("_Delete")),
+    Command::menu("win.move-item('up')", n_("Move _Up")),
+    Command::menu("win.move-item('down')", n_("Move Do_wn")),
+    Command::menu(
+        "win.move-item('previous-sheet')",
+        n_("Move to the _Previous Sheet"),
     ),
+    Command::menu("win.move-item('next-sheet')", n_("Move to the _Next Sheet")),
+    Command::menu("win.delete-item", n_("_Delete")),
+    Command::menu("win.show-table-name", n_("Show Table _Name")),
+    Command::menu("win.show-in-inspector", n_("Show in _Inspector")),
+    Command::menu("cell.wrap", n_("_Wrap Text in Cell")),
+    Command::menu("cell.merge", n_("_Merge Cells")),
+    Command::menu("cell.copy-style", n_("_Copy Style")),
+    Command::menu("cell.paste-style", n_("_Paste Style")),
+    Command::menu("cell.function-browser", n_("More _Functions…")),
+    // The commands of an action with a parameter, whose values name the
+    // items of the menus.
+    Command::menu("cell.data-format", n_("Data Format")),
+    Command::menu("cell.function", n_("_Function")),
 ];
 
 /// What the shared window reads to be the window of Desk Tables.

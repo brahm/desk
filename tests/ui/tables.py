@@ -392,7 +392,7 @@ def main():
 
         # Ctrl+? shows the shortcuts of Desk Tables (NINT-16).
         press("ctrl+question")
-        wait_for("the shortcuts", lambda: showing_named(app, "Add a row above"))
+        wait_for("the shortcuts", lambda: showing_named(app, "Add row above"))
         check("Ctrl+? shows the shortcuts, Alt and the arrows among them (NINT-16)", True)
         press("Escape")
 
