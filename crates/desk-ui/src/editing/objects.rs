@@ -899,20 +899,55 @@ impl TextEditor {
         self.state.borrow().objects.clone()
     }
 
-    /// The groups and the locked objects among those selected, which
-    /// Ungroup and Unlock need (B-168 AC-9).
-    pub fn selected_groups_and_locked(&self) -> (usize, usize) {
+    /// What the rules of the commands read of the objects selected
+    /// (B-168 AC-9): how many, of which kinds, and whether the order of
+    /// the objects lets them pass others, as Arrange does.
+    pub fn selected_object_state(&self, into: &mut crate::commands::State) {
+        use desk_model::{Anchor, ObjectKind, Shape};
         let state = self.state.borrow();
         let objects = state.editor.document().objects();
-        state.objects.iter().filter_map(|&id| objects.get(id)).fold(
-            (0, 0),
-            |(groups, locked), o| {
-                (
-                    groups + usize::from(matches!(o.kind, desk_model::ObjectKind::Group(_))),
-                    locked + usize::from(o.locked),
-                )
-            },
-        )
+        let selected: Vec<_> = state
+            .objects
+            .iter()
+            .filter_map(|&id| objects.get(id))
+            .collect();
+        into.objects = selected.len();
+        if selected.is_empty() {
+            return;
+        }
+        for o in &selected {
+            let count = |yes: bool| usize::from(yes);
+            into.groups += count(matches!(o.kind, ObjectKind::Group(_)));
+            into.locked += count(o.locked);
+            into.inline += count(!o.locked && o.anchor == Anchor::InText);
+            into.text_box |= selected.len() == 1 && matches!(o.kind, ObjectKind::TextBox(_));
+            match &o.kind {
+                ObjectKind::Shape(shape) if !shape.is_line() => {
+                    into.shapes += 1;
+                    into.compound += count(matches!(shape, Shape::Compound(p) if p.len() > 1));
+                    into.flippable += 1;
+                }
+                ObjectKind::Image(_) => {
+                    into.images += 1;
+                    into.masked +=
+                        count(o.picture.mask.is_some() || o.picture.mask_shape.is_some());
+                    into.flippable += 1;
+                }
+                ObjectKind::Media(media) => into.flippable += count(!media.is_sound()),
+                ObjectKind::Chart(_) | ObjectKind::Table(_) | ObjectKind::Gallery(_) => {}
+                _ => into.flippable += 1,
+            }
+        }
+        // Arrange moves the unlocked objects selected past the others,
+        // but those in the text, which have no place in the order.
+        let chosen: std::collections::HashSet<NodeId> = state.objects.iter().copied().collect();
+        let order: Vec<bool> = objects
+            .iter()
+            .filter(|o| o.anchor != Anchor::InText)
+            .map(|o| !o.locked && chosen.contains(&o.id))
+            .collect();
+        into.front = !order.windows(2).any(|w| w[0] && !w[1]);
+        into.back = !order.windows(2).any(|w| !w[0] && w[1]);
     }
 
     /// Whether objects are selected, rather than text.

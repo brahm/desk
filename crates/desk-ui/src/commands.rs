@@ -92,6 +92,24 @@ pub struct State {
     pub phonetic: bool,
     /// The selected object is a text box.
     pub text_box: bool,
+    /// The shapes among the objects selected, not counting lines.
+    pub shapes: usize,
+    /// The shapes of several parts among them.
+    pub compound: usize,
+    /// The images among them, and the masked images.
+    pub images: usize,
+    /// The masked images among them.
+    pub masked: usize,
+    /// The objects among them that can be flipped: not charts, tables,
+    /// image galleries or sounds.
+    pub flippable: usize,
+    /// The objects among them in a line of the text and not locked,
+    /// which cannot be locked.
+    pub inline: usize,
+    /// No object that the selection could pass is in front of it.
+    pub front: bool,
+    /// No object that the selection could pass is behind it.
+    pub back: bool,
 }
 
 /// What must hold for a command to run, over the [`State`] (B-168 AC-9).
@@ -105,7 +123,7 @@ pub enum When {
     Text,
     /// The cursor is in text: the breaks, the fields, the notes.
     InText,
-    /// The cursor is in text, or an object is selected: Comment.
+    /// The cursor is in text, or one object is selected: Comment.
     Anchor,
     /// The clipboard holds something: Paste.
     Clipboard,
@@ -113,11 +131,34 @@ pub enum When {
     Object,
     /// A text box is selected: Set as Default Text Box Appearance.
     TextBox,
+    /// No object is selected and the page templates are not being
+    /// edited: Section Break.
+    Break,
+    /// An object could pass one in front of it: Bring Forward.
+    Forward,
+    /// An object could pass one behind it: Send Backward.
+    Backward,
+    /// An object that can be flipped is selected.
+    Flip,
+    /// One shape and nothing else is selected: Make Editable.
+    Shape,
+    /// Two shapes or more and nothing else are selected: Unite Shapes.
+    Shapes,
+    /// Shapes and nothing else are selected: Reset Text and Object
+    /// Handles.
+    OnlyShapes,
+    /// A shape of several parts is selected: Break Apart.
+    Compound,
+    /// One image and nothing else is selected: Mask with Shape.
+    Image,
+    /// A masked image is selected: Unmask.
+    Masked,
     /// Two objects or more are selected: Group.
     Objects,
     /// A group is selected: Ungroup.
     Group,
-    /// An object that is not locked is selected: Lock.
+    /// An object that is not locked and not in a line of the text is
+    /// selected: Lock.
     Unlocked,
     /// A locked object is selected: Unlock.
     Locked,
@@ -141,13 +182,23 @@ impl When {
             When::Selection => state.text || state.objects > 0,
             When::Text => state.text,
             When::InText => state.in_text,
-            When::Anchor => state.in_text || state.objects > 0,
+            When::Anchor => state.in_text || state.objects == 1,
             When::Clipboard => state.clipboard,
             When::Object => state.objects > 0,
             When::TextBox => state.text_box,
+            When::Break => state.objects == 0 && !state.templates,
+            When::Forward => state.objects > 0 && !state.front,
+            When::Backward => state.objects > 0 && !state.back,
+            When::Flip => state.flippable > 0,
+            When::Shape => state.objects == 1 && state.shapes == 1,
+            When::Shapes => state.shapes > 1 && state.shapes == state.objects,
+            When::OnlyShapes => state.shapes > 0 && state.shapes == state.objects,
+            When::Compound => state.compound > 0,
+            When::Image => state.objects == 1 && state.images == 1,
+            When::Masked => state.masked > 0,
             When::Objects => state.objects > 1,
             When::Group => state.groups > 0,
-            When::Unlocked => state.objects > state.locked,
+            When::Unlocked => state.objects > state.locked + state.inline,
             When::Locked => state.locked > 0,
             When::Change => state.change,
             When::Comments => state.comments,
@@ -763,7 +814,7 @@ pub const SHARED: &[Command] = &[
         Objects,
         Pages,
     )
-    .when(When::Object),
+    .when(When::Image),
     Command::run(
         "win.bring-to-front",
         n_("Bring to front"),
@@ -772,7 +823,7 @@ pub const SHARED: &[Command] = &[
         Pages,
     )
     .label(n_("Bring to _Front"))
-    .when(When::Object),
+    .when(When::Forward),
     Command::run(
         "win.bring-forward",
         n_("Bring forward"),
@@ -781,7 +832,7 @@ pub const SHARED: &[Command] = &[
         Pages,
     )
     .label(n_("Bring _Forward"))
-    .when(When::Object),
+    .when(When::Forward),
     Command::run(
         "win.send-backward",
         n_("Send backward"),
@@ -790,7 +841,7 @@ pub const SHARED: &[Command] = &[
         Pages,
     )
     .label(n_("Send _Backward"))
-    .when(When::Object),
+    .when(When::Backward),
     Command::run(
         "win.send-to-back",
         n_("Send to back"),
@@ -799,7 +850,7 @@ pub const SHARED: &[Command] = &[
         Pages,
     )
     .label(n_("Send to Bac_k"))
-    .when(When::Object),
+    .when(When::Backward),
     Command::run(
         "win.group",
         n_("Group"),
@@ -962,7 +1013,8 @@ pub const SHARED: &[Command] = &[
         .when(When::InText),
     Command::menu("win.insert-layout-break", n_("_Layout Break")).named(n_("Insert layout break")),
     Command::menu("win.insert-section-break", n_("_Section Break"))
-        .named(n_("Insert section break")),
+        .named(n_("Insert section break"))
+        .when(When::Break),
     Command::menu("win.captured-pages", n_("_Captured Pages…")),
     Command::menu("win.insert-auto-page-numbers", n_("_Auto Page Numbers…")),
     Command::menu("win.insert-page-number", n_("Page _Number")).when(When::InText),
@@ -975,7 +1027,7 @@ pub const SHARED: &[Command] = &[
     Command::menu("win.next-note", n_("Ne_xt Note")),
     Command::menu("win.previous-note", n_("Pre_vious Note")),
     Command::menu("win.update-toc", n_("Update Table of C_ontents")),
-    Command::menu("win.insert-bookmark", n_("_Bookmark")),
+    Command::menu("win.insert-bookmark", n_("_Bookmark")).when(When::InText),
     Command::menu(
         "win.inspector-tab::bookmarks",
         n_("Manage Bookmark _Suggestions"),
@@ -1008,19 +1060,19 @@ pub const SHARED: &[Command] = &[
     )
     .when(When::Object),
     Command::menu("win.distribute-objects('vertically')", n_("_Vertically")).when(When::Object),
-    Command::menu("win.flip-horizontal", n_("Flip _Horizontally")).when(When::Object),
-    Command::menu("win.flip-vertical", n_("Flip _Vertically")).when(When::Object),
-    Command::menu("win.make-editable", n_("Make _Editable")).when(When::Object),
-    Command::menu("win.smooth-path", n_("Smoo_th Path")).when(When::Object),
-    Command::menu("win.sharpen-path", n_("Sha_rpen Path")).when(When::Object),
+    Command::menu("win.flip-horizontal", n_("Flip _Horizontally")).when(When::Flip),
+    Command::menu("win.flip-vertical", n_("Flip _Vertically")).when(When::Flip),
+    Command::menu("win.make-editable", n_("Make _Editable")).when(When::Shape),
+    Command::menu("win.smooth-path", n_("Smoo_th Path")).when(When::Shape),
+    Command::menu("win.sharpen-path", n_("Sha_rpen Path")).when(When::Shape),
     Command::menu(
         "win.reset-text-handles",
         n_("_Reset Text and Object Handles"),
     )
-    .when(When::Object),
-    Command::menu("win.unmask", n_("Un_mask")).when(When::Object),
-    Command::menu("win.break-apart", n_("Break Apart")).when(When::Object),
-    Command::menu("win.save-to-my-shapes", n_("Save to My Shapes…")).when(When::Object),
+    .when(When::OnlyShapes),
+    Command::menu("win.unmask", n_("Un_mask")).when(When::Masked),
+    Command::menu("win.break-apart", n_("Break Apart")).when(When::Compound),
+    Command::menu("win.save-to-my-shapes", n_("Save to My Shapes…")).when(When::Shape),
     Command::menu("win.move-to-master", n_("Move to Section _Master"))
         .iwork(n_("Move Object to Section Layout"))
         .when(When::Object),
@@ -1129,10 +1181,10 @@ pub const SHARED: &[Command] = &[
     Command::menu("thumbs.select-all", n_("Select _All")),
     Command::menu("win.page-layout('one')", n_("_One Page")),
     Command::menu("win.page-layout('two')", n_("_Two Pages")),
-    Command::menu("win.combine-shapes('unite')", n_("Unite Shapes")).when(When::Objects),
-    Command::menu("win.combine-shapes('intersect')", n_("Intersect Shapes")).when(When::Objects),
-    Command::menu("win.combine-shapes('subtract')", n_("Subtract Shapes")).when(When::Objects),
-    Command::menu("win.combine-shapes('exclude')", n_("Exclude Shapes")).when(When::Objects),
+    Command::menu("win.combine-shapes('unite')", n_("Unite Shapes")).when(When::Shapes),
+    Command::menu("win.combine-shapes('intersect')", n_("Intersect Shapes")).when(When::Shapes),
+    Command::menu("win.combine-shapes('subtract')", n_("Subtract Shapes")).when(When::Shapes),
+    Command::menu("win.combine-shapes('exclude')", n_("Exclude Shapes")).when(When::Shapes),
     Command::menu("win.ignore-spelling", n_("_Ignore Spelling")),
     Command::menu("win.learn-spelling", n_("_Learn Spelling")),
     Command::menu("win.never-hyphenate", n_("Never _Hyphenate")),
@@ -1147,12 +1199,12 @@ pub const SHARED: &[Command] = &[
     Command::menu("win.zoom", n_("_Zoom")),
     Command::menu("win.align", n_("_Alignment")),
     Command::menu("win.align-objects", n_("_Align Objects")).when(When::Object),
-    Command::menu("win.mask-with-shape", n_("Mask with S_hape")).when(When::Object),
+    Command::menu("win.mask-with-shape", n_("Mask with S_hape")).when(When::Image),
     Command::menu("win.author-color", n_("_Author Color")),
     Command::menu("win.markup", n_("Change _Markup")),
     Command::menu("win.insert-chart-kind", n_("C_hart")),
     Command::menu("win.insert-shape", n_("S_hape")),
-    Command::menu("win.insert-toc-in", n_("_Table of Contents")),
+    Command::menu("win.insert-toc-in", n_("_Table of Contents")).when(When::InText),
     Command::menu("win.navigate", n_("Previous or Next Place")),
     Command::menu("win.navigate-by", n_("Navigate _By")),
     Command::menu("win.count", n_("Word Count")),
@@ -1570,6 +1622,125 @@ mod tests {
                 templates: true,
                 ..one
             },
+            _ => surveyed_objects(selection, one)?,
+        })
+    }
+
+    /// The state with the objects of the survey selected, in the documents
+    /// it read them in: each alone on its page, the inline ones in a line
+    /// of the body, and the ones selected together in the order they were
+    /// added.
+    fn surveyed_objects(selection: &str, one: State) -> Option<State> {
+        let object = State {
+            objects: 1,
+            front: true,
+            back: true,
+            ..one
+        };
+        let inline = State {
+            inline: 1,
+            ..object
+        };
+        Some(match selection {
+            "a shape selected" => State {
+                shapes: 1,
+                flippable: 1,
+                ..object
+            },
+            "a line selected" | "a text box selected" => State {
+                flippable: 1,
+                text_box: selection == "a text box selected",
+                ..object
+            },
+            "a group selected" => State {
+                groups: 1,
+                flippable: 1,
+                back: false,
+                ..object
+            },
+            "a chart selected" | "an image gallery selected" => State {
+                back: false,
+                ..object
+            },
+            "a masked image selected" => State {
+                images: 1,
+                masked: 1,
+                flippable: 1,
+                front: false,
+                back: false,
+                ..object
+            },
+            "a movie inline with text selected" => State {
+                flippable: 1,
+                ..inline
+            },
+            "a sound inline with text selected" => inline,
+            "a movie on the page selected" => State {
+                flippable: 1,
+                ..object
+            },
+            "an equation on the page selected" => State {
+                flippable: 1,
+                back: false,
+                ..object
+            },
+            "two shapes selected" => State {
+                objects: 2,
+                shapes: 2,
+                flippable: 2,
+                back: false,
+                ..object
+            },
+            "a shape and an image selected" => State {
+                objects: 2,
+                shapes: 1,
+                images: 1,
+                flippable: 2,
+                back: false,
+                ..object
+            },
+            "a shape and an image gallery selected" => State {
+                objects: 2,
+                shapes: 1,
+                flippable: 1,
+                back: false,
+                ..object
+            },
+            "a shape and a chart selected" => State {
+                objects: 2,
+                shapes: 1,
+                flippable: 1,
+                front: false,
+                back: false,
+                ..object
+            },
+            "an image and a chart selected" | "an image and a table selected" => State {
+                objects: 2,
+                images: 1,
+                flippable: 1,
+                front: false,
+                back: false,
+                ..object
+            },
+            "a table and a chart selected" => State {
+                objects: 2,
+                front: false,
+                ..object
+            },
+            "a table, a chart and a shape selected" => State {
+                objects: 3,
+                shapes: 1,
+                flippable: 1,
+                front: false,
+                ..object
+            },
+            "a table, a chart, a shape and an image gallery selected with Select All" => State {
+                objects: 4,
+                shapes: 1,
+                flippable: 1,
+                ..object
+            },
+            "an object selected" => object,
             _ => return None,
         })
     }
@@ -1638,6 +1809,9 @@ mod tests {
             "Image Gallery" => "insert-image-gallery",
             "Record Audio" => "record-audio",
             "Copy Style" => "copy-paragraph-style",
+            "Section Break" => "insert-section-break",
+            "Bookmark" => "insert-bookmark",
+            "Table of Contents > Document and Section" => "insert-toc-in",
             "Set as Default Text Box Appearance" => "default-text-box",
             _ => return None,
         })
@@ -1683,6 +1857,11 @@ mod tests {
             let Some(&when) = rules.get(action) else {
                 continue;
             };
+            // A row that another item of the backlog owns differs for a
+            // reason of its own, a feature Desk lacks or has otherwise.
+            if !["B-135", "-"].contains(&backlog) {
+                continue;
+            }
             checked += 1;
             if when.holds(&state) != on {
                 wrong.push(format!("{id}: {name} {on} with {selection}, {when:?}"));

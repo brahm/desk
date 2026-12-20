@@ -4350,7 +4350,50 @@ paragraph, and objects on a second page.
 
 ### 2026-12-20
 
-#### Built the menus and Search Commands from the command register (B-168, D-085) (#481)
+#### Turned commands off by what is selected, as Pages does with text and with nothing selected (B-168, B-135, D-086) (#482)
+
+##### What this changes
+
+Part 8 of phase C1, first step: commands turn off where they do not apply, as the menus of Pages 16.0 do, with the pointer in the text, a word selected, nothing selected in a page layout document and a page template being edited (B-135, B-168).
+
+- `commands::State` sums up what a rule can need: whether the cursor is in text, whether text is selected, the objects selected with their groups and locked ones, whether the clipboard holds something, whether the document has comments or changes, a change at the selection, its pages, whether the page templates are being edited, and phonetic guide text in the selection.
+- `commands::When` is the closed list of rules over it, and a command of the register takes one with `.when(...)`. Cut and Copy need a selection, Paste a clipboard that is not empty, the case commands, Highlight and the links selected text, the breaks, fields, notes and Copy Style the cursor in text, the commands of objects an object, Group two, Ungroup a group, Lock an object not locked and Unlock a locked one, Accept and Reject a change at the selection, the next and previous comment a comment or a change, First and Last Page more than one page, and Image Gallery and Record Audio a document whose templates are not being edited.
+- The window turns an action on only when what it wanted and the rule both hold. It applies the rules at each change of the selection, of the document and of the clipboard, so a command is off in the menus, Search Commands, the buttons and its key at once. Cells selected count as text until the step of the tables.
+- `commands::problems` now also fails when one action has two different rules.
+- 89 rows of `corpus/pages-survey.tsv` move from B-135 to same.
+
+##### Inventory rows and decisions
+
+- B-168, `docs/specs/B-168-command-register.md`: AC-1 the selection, AC-9, AC-10, and AC-11 for the four kinds of selection above. The spec now lists the steps of part 8: the objects by kind, the tables, and the context menus come next.
+- B-135: 89 of its 433 rows are done; it stays open for the rest.
+- D-086 (assumed), below.
+
+##### Decisions assumed
+
+- D-086. A command turns off through one rule of a closed list over a summary of the state. The window keeps what it wanted for each action and the rule apart, and turns the action on when both hold. Page Break stays on with nothing selected in a page layout document, as Add Page > Blank Page runs it there, and its row stays with B-135. Mail Merge and Create Style, whose reason the survey does not give, stay with B-135 until they are read on the Mac. Next Page, Previous Page and Go to Page… stay too: Next and Previous are the navigation by the kind chosen, and Go to Page is a field, not an action.
+
+##### How it was tested
+
+- New unit test `b168_ac11_the_rules_turn_commands_on_and_off_as_pages_does` reads the rows of the survey for the four kinds of selection, finds the command of each item, and checks that its rule gives on or off as Pages does: 100 rows, no difference, and none of them still with B-135.
+- New `b168_ac10_a_command_turns_on_and_off_with_the_selection`: in a new document Cut and Lock are off, and Cut turns on once text is selected. `b168_ac2_a_command_entered_twice_or_a_key_of_two_fails` now covers two rules for one action.
+- `cargo fmt`, `cargo clippy -D warnings`, `cargo test --workspace`, and `ci/ui-test.sh`: 448 checks pass. After the review the rules are read once for each window and cells selected count as text; after those changes the unit tests of `desk-ui` and the apps ran again, and `ci/ui-test.sh shortcuts writer tables` passed its 329 checks. `KIT_ONLY=1 scripts/check-all.sh` and `desk-parity --check-readme` pass.
+- The automatic review of this pull request found that Set as Default Text Box Appearance turned on for a shape when the clipboard changed. The command now has a rule of its own, a text box selected, and the format states no longer switch it apart from the rules. New test `b168_ac10_default_text_box_stays_off_for_a_shape_when_the_rules_run_again` failed first; clippy and the 346 unit tests of `desk-ui` pass after the fix.
+
+##### Risk of merging
+
+Medium. Many commands that were always on now turn off, as in Pages: a test or a habit that ran one of them with nothing selected meets it off. The whole UI suite passes. Not compared with Pages 16.0 on the Mac: the session cannot reach it.
+
+##### Left undone
+
+- The other 344 rows of B-135 (C1): the objects by kind, the tables and cells, and the rows of D-086.
+- The context menus by kind (C1, step 6 of B-168).
+- The handler of the clipboard stays connected after its document closes, and does nothing then: marked as a shortcut in the code.
+
+##### Records updated
+
+`docs/decisions.md` (D-086), `docs/specs/B-168-command-register.md`, `corpus/pages-survey.tsv`, `corpus/code-validation.tsv`, and the records of pull request 481.
+
+#### Built the menus and Search Commands from the command register (B-168, D-085) (#481) (nightly)
 
 ##### What this changes
 
@@ -5516,7 +5559,7 @@ keeping a version fails.
 
 ### 2026-12-18
 
-#### Started phase C1: each app gives the shared window a profile (#463) (nightly)
+#### Started phase C1: each app gives the shared window a profile (#463)
 
 ##### What this changes
 

@@ -12,6 +12,10 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Turned commands off by what is selected, as Pages does with text and with nothing selected (B-168, B-135, D-086) (#482)
+
+## Changes in nightly (2026-12-20)
+
 * Built the menus and Search Commands from the command register (B-168, D-085) (#481)
 * Wrote each command once in a register, and made the keys and the Keyboard Shortcuts dialog from it (B-168, D-084) (#480)
 * Listed the ignored words, sized the text of comments and added Automatic zoom in the Preferences (B-128, D-083) (#479)
@@ -30,9 +34,6 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 * Completed the security audit of phase SA and fixed what it found (#462)
 * Built the header bar of the shared window by the profile, down to 360 px (B-173, B-176) (#465)
 * Deleted the code nothing uses and stopped dropping two errors (B-199) (#464)
-
-## Changes in nightly (2026-12-18)
-
 * Started phase C1: each app gives the shared window a profile (#463)
 * Ran the security and code audits of phase SA and fixed nine findings in the file readers (#461)
 * Specified three more parts of phase C1 while the audit runs (#460)

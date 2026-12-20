@@ -2233,27 +2233,21 @@ impl DocumentWindow {
         // Cells selected are text too, in their table, until the table
         // has rules of its own (step 5 of B-168).
         let cells = editor.selected_cells().is_some();
-        let objects = editor.selected_objects().len();
-        let (groups, locked) = editor.selected_groups_and_locked();
-        let text = cells || (objects == 0 && !editor.selection().is_empty());
+        let mut state = commands::State::default();
+        editor.selected_object_state(&mut state);
+        let text = cells || (state.objects == 0 && !editor.selection().is_empty());
         let formats = self.window().clipboard().formats();
         Some(commands::State {
             in_text: cells
-                || (objects == 0 && (!editor.is_page_layout() || editor.story().is_some())),
+                || (state.objects == 0 && (!editor.is_page_layout() || editor.story().is_some())),
             text,
-            objects,
-            groups,
-            locked,
             clipboard: !formats.mime_types().is_empty() || !formats.types().is_empty(),
             comments: editor.review_position().1 > 0,
             change: !editor.changes_at_selection().is_empty(),
             pages: editor.page_count(),
             templates: editor.editing_page_templates(),
             phonetic: text && editor.phonetic_guide().is_some(),
-            text_box: objects > 0
-                && editor
-                    .object_info()
-                    .is_some_and(|i| matches!(i.object.kind, desk_model::ObjectKind::TextBox(_))),
+            ..state
         })
     }
 
@@ -6919,6 +6913,55 @@ mod tests {
         });
         match found {
             Some(found) => assert_eq!(found, (false, false, true)),
+            None => assert!(std::env::var_os("CI").is_none(), "no display in CI"),
+        }
+    }
+
+    #[test]
+    fn b168_ac10_the_order_commands_follow_the_place_of_the_object() {
+        // With two shapes, Bring Forward is off for the one in front and
+        // Send Backward for the one behind, as in Pages 16.0, where Arrange
+        // would move nothing (PS-1859, PS-2176).
+        const PAGES: Profile = crate::profile::tests::profile("Pages", crate::ContainerKind::Pages);
+        let found = crate::with_gtk(|| {
+            let _ = adw::init();
+            let app = adw::Application::builder()
+                .application_id("br.com.brahm.Desk.OrderRuleTest")
+                .flags(gio::ApplicationFlags::NON_UNIQUE)
+                .build();
+            let _ = app.register(gio::Cancellable::NONE);
+            let document = DocumentWindow::new_window(&app, &PAGES);
+            document.new_from_blank();
+            let editor = document.editor().expect("a document");
+            let on = |name: &str| document.actions.is_action_enabled(name);
+            let order = || {
+                (
+                    on("bring-forward"),
+                    on("send-backward"),
+                    on("combine-shapes"),
+                )
+            };
+            editor.insert_shape(crate::editing::NewShape::Rectangle);
+            let back = editor.selected_objects();
+            editor.insert_shape(crate::editing::NewShape::Ellipse);
+            let ahead = editor.selected_objects();
+            let front = order();
+            editor.select_objects(back.clone());
+            let behind = order();
+            editor.select_objects([back, ahead].concat());
+            let both = order();
+            document.window().destroy();
+            (front, behind, both)
+        });
+        match found {
+            Some(found) => assert_eq!(
+                found,
+                (
+                    (false, true, false),
+                    (true, false, false),
+                    (false, false, true)
+                )
+            ),
             None => assert!(std::env::var_os("CI").is_none(), "no display in CI"),
         }
     }
