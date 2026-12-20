@@ -10,9 +10,8 @@ lang = "en"
 name = "English"
 months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 date = "{day} {month} {year}"
-# TODO(B-230): the pages of the wiki, once docs/wiki is copied to it.
-wiki = "https://github.com/brahm/desk/blob/main/docs/wiki/Home.md"
-manual = "https://github.com/brahm/desk/blob/main/docs/wiki/Writer-Manual.md"
+wiki = "https://github.com/brahm/desk/wiki/Home"
+manual = "https://github.com/brahm/desk/wiki/Writer-Manual"
 redirect = "The manual of Desk Writer has moved to the wiki of the project."
 
 [nav]

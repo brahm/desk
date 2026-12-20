@@ -1,0 +1,56 @@
+name: Wiki
+
+# Copies docs/wiki, the source of the manuals, to the GitHub wiki of the
+# repository (D-079). The wiki is written only here: a change made on the
+# wiki itself is replaced at the next copy. A link to another page names
+# its file in the repository (Writer-Manual.md), and the wiki names the
+# page without the .md, so the copy drops it.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - docs/wiki/**
+      - .github/workflows/wiki.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write     # the wiki is a git repository of its own, written with this token
+
+concurrency:
+  group: wiki
+  cancel-in-progress: false
+
+jobs:
+  copy:
+    name: Copy docs/wiki to the wiki
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # The wiki needs a first page made on GitHub before it can be cloned.
+      - name: Clone the wiki
+        env:
+          TOKEN: ${{ github.token }}
+        run: git clone --depth 1 "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.wiki.git" "$RUNNER_TEMP/wiki"
+      - name: Copy the pages and the clips
+        run: |
+          wiki=$RUNNER_TEMP/wiki
+          find "$wiki" -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -r docs/wiki/. "$wiki/"
+          rm "$wiki/README.md"
+          for page in "$wiki"/*.md; do
+            sed -E -i 's/\]\(([A-Za-z0-9_-]+)\.md(#[^)]*)?\)/](\1\2)/g' "$page"
+          done
+      - name: Publish
+        working-directory: ${{ runner.temp }}/wiki
+        run: |
+          git add -A
+          if git diff --cached --quiet; then
+            echo "The wiki is up to date"
+            exit 0
+          fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Copied docs/wiki at ${GITHUB_SHA::7}"
+          git push -q origin HEAD
