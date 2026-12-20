@@ -77,6 +77,52 @@ mod tests {
     }
 
     #[test]
+    fn ngnm_11_every_shortcut_is_one_gtk_knows() {
+        for (action, keys) in super::KEYS {
+            assert!(gio::Action::parse_detailed_name(action).is_ok(), "{action}");
+            for key in *keys {
+                // The modifiers, then a key that GDK knows by name.
+                for modifier in key.split('>').filter(|m| m.starts_with('<')) {
+                    assert!(["<Control", "<Shift", "<Alt"].contains(&modifier), "{key}");
+                }
+                let name = key.rsplit('>').next().unwrap();
+                assert!(desk_ui::gtk::gdk::Key::from_name(name).is_some(), "{key}");
+            }
+        }
+    }
+
+    #[test]
+    fn nint_07_the_shortcuts_decided_for_tables_are_set() {
+        let keys = |action: &str| {
+            super::KEYS
+                .iter()
+                .find(|(a, _)| *a == action)
+                .map(|(_, k)| k.to_vec())
+                .unwrap_or_default()
+        };
+        // Decided on 2026-11-14 and approved again on 2026-11-15. The keys
+        // the shared window sets, Ctrl+/ for the command search, F9 for the
+        // sidebar, Ctrl+Alt+I for the Inspector and Ctrl+Alt+F for the
+        // search results, are pressed by tests/ui/tables.py (B-165 AC-11).
+        assert_eq!(keys("win.formula-list"), ["<Control><Shift>f"]);
+        assert_eq!(keys("win.table-styles"), ["<Control><Shift>t"]);
+        assert_eq!(keys("win.add-row-above"), ["<Alt>Up"]);
+        assert_eq!(keys("win.add-row-below"), ["<Alt>Down"]);
+        assert_eq!(keys("win.add-column-before"), ["<Alt>Left"]);
+        assert_eq!(keys("win.add-column-after"), ["<Alt>Right"]);
+        // No two actions of the app share a key; the shared window takes a
+        // key of the app from any command of its own (desk_ui::run).
+        let mut all: Vec<&str> = super::KEYS
+            .iter()
+            .flat_map(|(_, k)| k.iter().copied())
+            .collect();
+        all.sort_unstable();
+        let count = all.len();
+        all.dedup();
+        assert_eq!(all.len(), count);
+    }
+
+    #[test]
     fn app_has_its_icons() {
         assert!(desk_ui::has_icon(super::APP.id));
         assert!(desk_ui::has_icon(&format!("{}-symbolic", super::APP.id)));

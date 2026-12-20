@@ -789,6 +789,9 @@ pub fn run(profile: &'static Profile) -> gtk::glib::ExitCode {
 fn set_profile_keys(app: &adw::Application, keys: &[Keys]) {
     for (action, accels) in keys {
         for accel in *accels {
+            // GTK gives the keys back in its own spelling, so two names of
+            // one key are compared parsed.
+            let key = gtk::accelerator_parse(*accel);
             for other in app.actions_for_accel(accel) {
                 if other == *action {
                     continue;
@@ -796,7 +799,7 @@ fn set_profile_keys(app: &adw::Application, keys: &[Keys]) {
                 let kept: Vec<String> = app
                     .accels_for_action(&other)
                     .iter()
-                    .filter(|a| a.as_str() != *accel)
+                    .filter(|a| gtk::accelerator_parse(a.as_str()) != key)
                     .map(ToString::to_string)
                     .collect();
                 let kept: Vec<&str> = kept.iter().map(String::as_str).collect();
@@ -1137,6 +1140,34 @@ pub(crate) fn with_gtk<R: Send + 'static>(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn nint_07_a_key_of_the_app_leaves_the_command_of_the_pages_that_had_it() {
+        // Ctrl+Shift+T is the styles of Desk Writer and the table styles of
+        // Desk Tables: one key, one command (B-165 AC-11).
+        let found = with_gtk(|| {
+            let app = adw::Application::new(None::<&str>, gio::ApplicationFlags::NON_UNIQUE);
+            app.set_accels_for_action("win.styles-drawer", &["<Control><Shift>t", "<Alt>s"]);
+            set_profile_keys(&app, &[("win.table-styles", &["<Control><Shift>t"])]);
+            (
+                app.actions_for_accel("<Control><Shift>t")
+                    .iter()
+                    .map(ToString::to_string)
+                    .collect::<Vec<_>>(),
+                app.accels_for_action("win.styles-drawer")
+                    .iter()
+                    .map(ToString::to_string)
+                    .collect::<Vec<_>>(),
+            )
+        });
+        match found {
+            Some((with_key, styles)) => {
+                assert_eq!(with_key, ["win.table-styles"]);
+                assert_eq!(styles, ["<Alt>s"]);
+            }
+            None => assert!(std::env::var_os("CI").is_none(), "no display in CI"),
+        }
+    }
 
     #[test]
     fn a_file_is_written_whole_without_following_links() {
