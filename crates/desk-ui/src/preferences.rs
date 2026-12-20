@@ -16,7 +16,7 @@ use gtk::glib;
 
 use desk_model::{AutoCorrect, QuoteStyle, Quotes, Replacement, Rgba};
 
-use crate::i18n::tr;
+use crate::i18n::{tr, trn};
 
 /// The units of the rulers and of lengths in the Inspector (FMT-17).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -196,7 +196,8 @@ pub struct Preferences {
     /// (TXT-07, EST-25). As in Pages, it belongs to the computer, not to
     /// the document.
     pub detect_links: bool,
-    /// The zoom of a new window, in percent (INT-07): 125, as in Pages.
+    /// The zoom of a new window, in percent (INT-07): 125, as in Pages;
+    /// [`AUTOMATIC_ZOOM`] for the zoom that fits the width of the window.
     pub zoom: u32,
     /// The color of the invisible characters (INT-10).
     pub invisibles_color: Rgba,
@@ -258,7 +259,24 @@ pub struct Preferences {
     /// the author's name changed, which show under the current name, as
     /// in Pages 15.4 (B-066).
     pub former_authors: Vec<String>,
+    /// The size of the text of the comments, one of [`COMMENT_SIZES`]
+    /// (REV-08).
+    pub comment_size: u32,
 }
+
+/// The zoom that fits the width of the window, which Default Zoom calls
+/// Automatic, as in Pages 16.0 (INT-07).
+pub const AUTOMATIC_ZOOM: u32 = 0;
+
+/// The sizes of the text of the comments, which Text Size offers: those
+/// of Pages 16.0, read on the Mac on 16 December 2026 (REV-08). Pages
+/// counts them in the points of the Mac, which are the pixels of GTK.
+pub const COMMENT_SIZES: [u32; 9] = [12, 13, 14, 15, 16, 18, 22, 24, 28];
+
+/// The size of the text of the comments until it is changed: the one
+/// nearest the body text of GNOME, 11 points or 14.7 pixels, so that the
+/// comments keep the look of the rest of the window (D-083).
+pub const COMMENT_SIZE: u32 = 15;
 
 /// The color of invisible characters until it is changed: the blue of
 /// Pages, #2E88EB.
@@ -324,6 +342,7 @@ impl Default for Preferences {
             open_links: None,
             author: String::new(),
             former_authors: Vec::new(),
+            comment_size: COMMENT_SIZE,
         }
     }
 }
@@ -391,7 +410,17 @@ impl Preferences {
             editing("accept-single-suggestion", out.accept_single_suggestion);
         out.detect_links = editing("detect-links", out.detect_links);
         if let Ok(zoom) = file.integer(RULERS, "zoom") {
-            out.zoom = zoom.clamp(10, 1000) as u32;
+            out.zoom = if zoom == AUTOMATIC_ZOOM as i32 {
+                AUTOMATIC_ZOOM
+            } else {
+                zoom.clamp(10, 1000) as u32
+            };
+        }
+        if let Ok(size) = file.integer(EDITING, "comment-size")
+            && let Ok(size) = u32::try_from(size)
+            && COMMENT_SIZES.contains(&size)
+        {
+            out.comment_size = size;
         }
         if let Some(color) = file
             .string(WINDOW, "invisibles-color")
@@ -527,6 +556,7 @@ impl Preferences {
         } else {
             file.set_string(EDITING, "former-authors", &self.former_authors.join("\n"));
         }
+        file.set_integer(EDITING, "comment-size", self.comment_size as i32);
         file.set_boolean(WINDOW, "show-warnings", self.show_warnings);
         file.set_boolean(WINDOW, "screen-view", self.screen_view);
         // As a list of the key file: names, each ended by a semicolon.
@@ -626,11 +656,16 @@ pub fn set(preferences: Preferences) {
     if let Err(error) = file.save_to_file(&path) {
         glib::g_warning!("desk", "Cannot save the preferences: {error}");
     }
+    notify(&preferences);
+}
+
+/// Tells every listener, as when the preferences change.
+fn notify(preferences: &Preferences) {
     // The listeners may read the preferences, so they run without the
     // borrow.
     let listeners = with_store(|s| std::mem::take(&mut s.listeners));
     for listener in &listeners {
-        listener(&preferences);
+        listener(preferences);
     }
     with_store(|s| {
         let added = std::mem::replace(&mut s.listeners, listeners);
@@ -726,13 +761,10 @@ fn later(title: &str, active: bool) -> adw::SwitchRow {
 /// have yet, with the first of `choices` chosen unless `selected` says
 /// otherwise: off, and not to be changed (B-153 AC-7, D-082).
 fn later_choice(title: &str, choices: &[String], selected: u32) -> adw::ComboRow {
-    let names: Vec<&str> = choices.iter().map(String::as_str).collect();
-    adw::ComboRow::builder()
-        .title(title)
-        .model(&gtk::StringList::new(&names))
-        .selected(selected)
-        .sensitive(false)
-        .build()
+    let row = choice_row(title, choices);
+    row.set_selected(selected);
+    row.set_sensitive(false);
+    row
 }
 
 /// A button of a color, kept in the preferences by `set`.
@@ -864,12 +896,7 @@ fn general_page(
     ));
     page.add(&editing);
     let comments = author_group();
-    // TODO(B-128): the text of the comments takes no size of its own yet.
-    comments.add(&later_choice(
-        &tr("Text Size"),
-        &[tr("Small"), tr("Medium"), tr("Large")],
-        1,
-    ));
+    comments.add(&comment_size_row(current));
     page.add(&comments);
     let view = group(&tr("View"));
     view.add(&zoom_row(current));
@@ -908,29 +935,65 @@ fn general_page(
 
 /// Default Zoom: the zoom of a new window.
 fn zoom_row(current: &Preferences) -> adw::ComboRow {
-    let zooms: Vec<String> = crate::geometry::ZOOM_LEVELS
-        .iter()
-        .map(|z| crate::geometry::zoom_label(*z))
-        .collect();
-    // TODO(B-128): Automatic, which fits the width of the window.
-    let row = adw::ComboRow::builder()
-        .title(tr("Default Zoom"))
-        .model(&gtk::StringList::new(
-            &zooms.iter().map(String::as_str).collect::<Vec<_>>(),
-        ))
-        .selected(
+    // Automatic first, then the levels, in percent.
+    let zooms: Vec<u32> = std::iter::once(AUTOMATIC_ZOOM)
+        .chain(
             crate::geometry::ZOOM_LEVELS
                 .iter()
-                .position(|z| (z * 100.0).round() as u32 == current.zoom)
-                .unwrap_or(3) as u32,
+                .map(|z| (z * 100.0).round() as u32),
         )
-        .build();
-    row.connect_selected_notify(|row| {
-        if let Some(level) = crate::geometry::ZOOM_LEVELS.get(row.selected() as usize) {
-            change(|p| p.zoom = (level * 100.0).round() as u32);
+        .collect();
+    let names: Vec<String> = zooms
+        .iter()
+        .map(|&z| {
+            if z == AUTOMATIC_ZOOM {
+                tr("Automatic")
+            } else {
+                crate::geometry::zoom_label(f64::from(z) / 100.0)
+            }
+        })
+        .collect();
+    let row = choice_row(&tr("Default Zoom"), &names);
+    // A zoom the list lacks, written by hand, shows as 100%, as before.
+    let at = |zoom: u32| zooms.iter().position(|&z| z == zoom);
+    row.set_selected(at(current.zoom).or_else(|| at(100)).unwrap_or(0) as u32);
+    row.connect_selected_notify(move |row| {
+        if let Some(&zoom) = zooms.get(row.selected() as usize) {
+            change(|p| p.zoom = zoom);
         }
     });
     row
+}
+
+/// Text Size: the size of the text of the comments, in the sidebar and
+/// on the page (REV-08).
+fn comment_size_row(current: &Preferences) -> adw::ComboRow {
+    let names: Vec<String> = COMMENT_SIZES
+        .iter()
+        .map(|size| format!("{size} {}", tr("pt")))
+        .collect();
+    let row = choice_row(&tr("Text Size"), &names);
+    row.set_selected(
+        COMMENT_SIZES
+            .iter()
+            .position(|&size| size == current.comment_size)
+            .unwrap_or(0) as u32,
+    );
+    row.connect_selected_notify(|row| {
+        if let Some(&size) = COMMENT_SIZES.get(row.selected() as usize) {
+            change(|p| p.comment_size = size);
+        }
+    });
+    row
+}
+
+/// A combo row of `choices`.
+fn choice_row(title: &str, choices: &[String]) -> adw::ComboRow {
+    let names: Vec<&str> = choices.iter().map(String::as_str).collect();
+    adw::ComboRow::builder()
+        .title(title)
+        .model(&gtk::StringList::new(&names))
+        .build()
 }
 
 /// Slideshow, in Desk Slides: how a presentation plays
@@ -1075,12 +1138,7 @@ fn auto_correction_page(
         current.autocorrect.capitalization,
         |p, on| p.autocorrect.capitalization = on,
     ));
-    // TODO(B-128): the list of the words that Ignore and Learn Spelling kept.
-    let ignored = adw::ActionRow::builder()
-        .title(tr("Ignored Words"))
-        .sensitive(false)
-        .build();
-    spelling.add(&ignored);
+    spelling.add(&ignored_words_row(dialog));
     page.add(&spelling);
     let formatting = group(&tr("Formatting"));
     formatting.add(&switch(
@@ -1438,6 +1496,100 @@ fn replacements_row(dialog: &adw::PreferencesDialog) -> adw::ActionRow {
     row
 }
 
+/// Ignored Words: the words that Learn Spelling and Ignore Spelling
+/// kept, on a subpage where a word is added or forgotten, as the sheet of
+/// Pages 16.0 has them (TXT-10).
+fn ignored_words_row(dialog: &adw::PreferencesDialog) -> adw::ActionRow {
+    let row = adw::ActionRow::builder()
+        .title(tr("Ignored Words"))
+        .css_classes(["property"])
+        .activatable(true)
+        .build();
+    row.add_suffix(&gtk::Image::from_icon_name("go-next-symbolic"));
+    let count = |row: &adw::ActionRow| {
+        let n = crate::spelling::kept().len();
+        row.set_subtitle(
+            &trn("{n} word", "{n} words", n as u64)
+                .replace("{n}", &crate::document_controls::grouped(n)),
+        );
+    };
+    count(&row);
+    row.connect_activated(glib::clone!(
+        #[weak]
+        dialog,
+        move |row| {
+            let list = adw::PreferencesGroup::new();
+            let rows = Rc::new(RefCell::new(Vec::new()));
+            fill_ignored_words(&list, &rows);
+            let page = subpage(&tr("Ignored Words"), &list);
+            let row = row.downgrade();
+            page.connect_hidden(move |_| {
+                if let Some(row) = row.upgrade() {
+                    count(&row);
+                }
+            });
+            dialog.push_subpage(&page);
+        }
+    ));
+    row
+}
+
+/// Shows the kept words as they are now, then the row that adds one.
+fn fill_ignored_words(list: &adw::PreferencesGroup, rows: &Rc<RefCell<Vec<gtk::Widget>>>) {
+    for row in rows.borrow_mut().drain(..) {
+        list.remove(&row);
+    }
+    let again = |list: &adw::PreferencesGroup, rows: &Rc<RefCell<Vec<gtk::Widget>>>| {
+        let (list, rows) = (list.downgrade(), Rc::downgrade(rows));
+        move || {
+            let (list, rows) = (list.clone(), rows.clone());
+            glib::idle_add_local_once(move || {
+                if let (Some(list), Some(rows)) = (list.upgrade(), rows.upgrade()) {
+                    fill_ignored_words(&list, &rows);
+                }
+            });
+            // The open documents mark the word again, or no more.
+            notify(&get());
+        }
+    };
+    for word in crate::spelling::kept() {
+        let row = adw::ActionRow::builder()
+            .title(&word)
+            .use_markup(false)
+            .build();
+        let remove = gtk::Button::builder()
+            .icon_name("user-trash-symbolic")
+            .tooltip_text(tr("Remove"))
+            .valign(gtk::Align::Center)
+            .css_classes(["flat"])
+            .build();
+        crate::formatting::labelled(&remove, &tr("Remove"));
+        let refill = again(list, rows);
+        remove.connect_clicked(move |_| {
+            crate::spelling::forget(&word);
+            refill();
+        });
+        row.add_suffix(&remove);
+        list.add(&row);
+        rows.borrow_mut().push(row.upcast());
+    }
+    let add = adw::EntryRow::builder()
+        .title(tr("Add a Word"))
+        .show_apply_button(true)
+        .build();
+    let refill = again(list, rows);
+    add.connect_apply(move |entry| {
+        let word = entry.text();
+        let word = word.trim();
+        if !word.is_empty() && !word.contains(char::is_whitespace) {
+            crate::spelling::learn(word);
+            refill();
+        }
+    });
+    list.add(&add);
+    rows.borrow_mut().push(add.upcast());
+}
+
 /// Shows the replacements as the table has them now, then the row that
 /// adds one.
 fn fill_replacements(list: &adw::PreferencesGroup, rows: &Rc<RefCell<Vec<gtk::Widget>>>) {
@@ -1513,6 +1665,33 @@ mod tests {
     use super::*;
 
     #[test]
+    fn rev_08_the_comments_keep_a_size_of_those_of_pages() {
+        let file = glib::KeyFile::new();
+        assert_eq!(Preferences::read(&file).comment_size, COMMENT_SIZE);
+        file.set_integer(EDITING, "comment-size", 18);
+        assert_eq!(Preferences::read(&file).comment_size, 18);
+        // A size that Text Size does not offer keeps the default.
+        for size in [17, 0, -12, 1000] {
+            file.set_integer(EDITING, "comment-size", size);
+            assert_eq!(Preferences::read(&file).comment_size, COMMENT_SIZE);
+        }
+    }
+
+    #[test]
+    fn int_07_automatic_zoom_is_kept() {
+        let file = glib::KeyFile::new();
+        let automatic = Preferences {
+            zoom: AUTOMATIC_ZOOM,
+            ..Preferences::default()
+        };
+        automatic.write(&file);
+        assert_eq!(Preferences::read(&file).zoom, AUTOMATIC_ZOOM);
+        // A zoom below the smallest is still made the smallest.
+        file.set_integer(RULERS, "zoom", 3);
+        assert_eq!(Preferences::read(&file).zoom, 10);
+    }
+
+    #[test]
     fn fmt_17_preferences_go_to_a_key_file_and_back() {
         let preferences = Preferences {
             units: Units::Picas,
@@ -1567,6 +1746,7 @@ mod tests {
             open_links: Some(OpenLinks::Never),
             author: "Ana Souza".into(),
             former_authors: vec!["Ana".into(), "Silva; Ana".into()],
+            comment_size: 22,
         };
         let file = glib::KeyFile::new();
         preferences.write(&file);

@@ -670,6 +670,7 @@ pub fn run(profile: &'static Profile) -> gtk::glib::ExitCode {
             gtk::Widget::set_default_direction(gtk::TextDirection::Rtl);
         }
         load_css();
+        load_comment_css();
         add_actions(app, profile);
         // The text fields compose dead keys on Wayland without an input
         // method (B-111).
@@ -851,6 +852,34 @@ fn load_css() {
         &provider,
         gtk::STYLE_PROVIDER_PRIORITY_APPLICATION,
     );
+}
+
+/// The size of the text of the comments, in the sidebar and on the page,
+/// which Text Size of the Preferences sets (REV-08).
+fn load_comment_css() {
+    let Some(display) = gtk::gdk::Display::default() else {
+        return;
+    };
+    let provider = gtk::CssProvider::new();
+    provider.load_from_string(&comment_css(preferences::get().comment_size));
+    gtk::style_context_add_provider_for_display(
+        &display,
+        &provider,
+        gtk::STYLE_PROVIDER_PRIORITY_APPLICATION,
+    );
+    let shown = std::cell::Cell::new(preferences::get().comment_size);
+    preferences::connect_changed(move |p| {
+        if shown.replace(p.comment_size) != p.comment_size {
+            provider.load_from_string(&comment_css(p.comment_size));
+        }
+    });
+}
+
+/// The style that gives the comments `size` points of the Mac, which are
+/// pixels in GTK; the captions and headings of a card keep their
+/// proportion to it.
+fn comment_css(size: u32) -> String {
+    format!(".desk-comments, .desk-comment-bubble {{ font-size: {size}px; }}")
 }
 
 /// Opens a document in an empty window, or in a new one.
@@ -1165,6 +1194,38 @@ mod tests {
             Some((with_key, styles)) => {
                 assert_eq!(with_key, ["win.table-styles"]);
                 assert_eq!(styles, ["<Alt>s"]);
+            }
+            None => assert!(std::env::var_os("CI").is_none(), "no display in CI"),
+        }
+    }
+
+    #[test]
+    fn rev_08_the_comments_take_the_size_of_text_size() {
+        // In the sidebar and in the bubble on the page alike.
+        let sizes = with_gtk(|| {
+            let display = gtk::gdk::Display::default().expect("a display");
+            let provider = gtk::CssProvider::new();
+            provider.load_from_string(&comment_css(22));
+            gtk::style_context_add_provider_for_display(
+                &display,
+                &provider,
+                gtk::STYLE_PROVIDER_PRIORITY_APPLICATION,
+            );
+            let sizes = ["desk-comments", "desk-comment-bubble", "other"].map(|class| {
+                let label = gtk::Label::new(Some("A comment"));
+                let list = gtk::Box::builder().css_classes([class]).build();
+                list.append(&label);
+                let font = label.pango_context().font_description().expect("a font");
+                (font.is_size_absolute(), font.size() / gtk::pango::SCALE)
+            });
+            gtk::style_context_remove_provider_for_display(&display, &provider);
+            sizes
+        });
+        match sizes {
+            Some(sizes) => {
+                assert_eq!(sizes[0], (true, 22));
+                assert_eq!(sizes[1], (true, 22));
+                assert_ne!(sizes[2].1, 22);
             }
             None => assert!(std::env::var_os("CI").is_none(), "no display in CI"),
         }

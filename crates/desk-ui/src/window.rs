@@ -1003,7 +1003,11 @@ impl DocumentWindow {
         this.show_rulers();
         {
             let current = preferences::get();
-            this.view.set_zoom(f64::from(current.zoom) / 100.0);
+            if current.zoom == preferences::AUTOMATIC_ZOOM {
+                this.view.set_fit(Some(geometry::Fit::Width));
+            } else {
+                this.view.set_zoom(f64::from(current.zoom) / 100.0);
+            }
             this.controls.show_zoom(this.view.zoom());
             this.show_window_preferences(&current);
         }

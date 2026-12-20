@@ -630,7 +630,7 @@ PS-0601	Settings > General	Adding Media: optimize media for iPhone and iPad	-	In
 PS-0602	Settings > General	Adding Media: optimize media for older devices	-	In	OBJ-20	-	absent	screen	B-124	One switch in Desk; no choice of an older format
 PS-0603	Settings > General	Touch ID: use Touch ID to open documents with a password	-	NA	-	-	n/a	rule	-	Hardware of Apple (D-005)
 PS-0604	Settings > General	Author: name used in comments and tracked changes	-	In	REV-08	Comments and Changes > Author	same	test	-	-
-PS-0605	Settings > General	Text Size of the comments (12 to 28 pt)	-	In	REV-08	-	absent	screen	B-129	Read on the Mac on 16 December: 12, 13, 14, 15, 16, 18, 22, 24 and 28 points
+PS-0605	Settings > General	Text Size of the comments (12 to 28 pt)	-	In	REV-08	Preferences > General > Comments and Changes > Text Size	same	test	-	The nine sizes of Pages, read on the Mac on 16 December: 12, 13, 14, 15, 16, 18, 22, 24 and 28 points, as pixels of GTK (D-083)
 PS-0606	Settings > Rulers	Ruler Units menu: Points, Centimeters, Inches	-	In	FMT-17	Rulers > Ruler Units: Centimeters, Inches, Points, Picas	same	screen	-	Seen on screen (z3-prefs); Picas is one more than Pages
 PS-0607	Settings > Rulers	Show size and position when moving objects	-	In	OBJ-23	Objects > Show Size and Position When Moving Objects	same	test	-	-
 PS-0608	Settings > Rulers	Place origin at the center of the ruler	-	In	FMT-17	Rulers > Place Origin at Center	same	test	-	-
@@ -643,7 +643,7 @@ PS-0614	Settings > Rulers	Alignment Guides: haptic feedback when snapping to gui
 PS-0615	Settings > Rulers	Page Template Guides: color	-	In	OBJ-28 PXV-20	-	absent	screen	B-124	-
 PS-0616	Settings > Auto-Correction	Spelling: correct spelling automatically	-	In	TXT-07 TXT-10	Auto-Correction > Use Spelling Suggestion	same	test	-	A misspelled word with one suggestion is corrected
 PS-0617	Settings > Auto-Correction	Spelling: capitalize words automatically	-	In	TXT-07	Auto-Correction > Fix Capitalization	same	test	-	-
-PS-0618	Settings > Auto-Correction	Spelling: Ignored Words… list	-	In	TXT-10	Spelling and Grammar sidebar: Learn, Forget	differs	screen	B-125	No list of the ignored words to edit: Learn and Forget change it one word at a time. The sheet of Pages, read on 16 December, is a table of one column that sorts, with + and − and OK
+PS-0618	Settings > Auto-Correction	Spelling: Ignored Words… list	-	In	TXT-10	Preferences > Auto-Correction > Ignored Words: a subpage that lists the words in order, with Add a Word and Remove	same	test	-	The sheet of Pages, read on 16 December, is a table of one column that sorts, with + and − and OK; Desk lists the words on a subpage of the Preferences, as GNOME does
 PS-0619	Settings > Auto-Correction	Formatting: automatically detect lists	-	In	LST-01	Editing > Automatically Detect Lists	same	test	-	-
 PS-0620	Settings > Auto-Correction	Formatting: add links to web pages and emails automatically	-	In	EST-25 TXT-07	Auto-Correction > Detect Email and Web Addresses	same	test	-	-
 PS-0621	Settings > Auto-Correction	Formatting: add links to phone numbers automatically	-	In	EST-25	-	absent	screen	B-127	Smart Phone Number Links is absent from the menus too
@@ -1405,7 +1405,7 @@ PS-1376	Text > Style > Drop Cap	Options: Corner Radius slider	-	In	PXV-06 W060	C
 PS-1377	Text > Style > Drop Cap (Desk only)	Menu of a saved drop cap style: Apply, Redefine Style from Selection, Delete Style	-	In	PXV-06 W060	Menu of a style in Drop Cap Styles	unchecked	none	B-133	The menu of a saved style of Pages was not opened on the Mac
 PS-1378	Chooser: window	No search field	-	In	INT-01 W018	No search field	same	code	-	Code (templates.rs); read on the Mac on 16 December
 PS-1379	Chooser: window	A secondary click on a template of Apple opens no menu	-	In	INT-01 W018	The cards that come with Desk have no menu	same	code	-	Code (templates.rs): only a card of My Templates has the Rename and Delete button
-PS-1380	Settings > General	Default Zoom: Automatic	-	In	INT-07 W015	-	absent	code	B-128	Code (geometry.rs, ZOOM_LEVELS): the nine fixed levels only; Automatic was the choice found on the Mac
+PS-1380	Settings > General	Default Zoom: Automatic	-	In	INT-07 W015	Preferences > General > View > Default Zoom: Automatic, which fits the width of the window	same	test	-	Automatic was the choice found on the Mac
 PS-1381	Text > Style > Text Color	Gradient: two color wells, each with a sample and the color wheel	-	In	PXV-04 FMT-11	Gradient Fill: Fill Color, Gradient End Color	same	code	-	Code (fill_rows.rs)
 PS-1382	Text > Style > Text Color	Gradient: button that swaps the two colors	-	In	PXV-04	Reverse Colors	same	code	-	Code (fill_rows.rs)
 PS-1383	Text > Style > Text Color	Gradient: Angle with a dial, two direction buttons (Down, Right) and a field	-	In	PXV-04	Gradient Angle, a field in degrees	differs	code	B-125	Code (fill_rows.rs): a field only; no dial and no direction buttons

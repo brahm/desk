@@ -748,7 +748,7 @@ KS-0711	Settings: Rulers	Slide Layout Guides: the colour	-	In	KMES-13 S046	mappe
 KS-0712	Settings: Remote	Keynote Remote: Enable, and the list of the paired devices (iPhone, iPad, Apple Watch)	-	In	KAPR-12 S153	mapped	S4	-	planned	rule	-	The app of the remote is of Apple; S153 keeps a remote over the local network
 KS-0713	Settings: Auto-Correction	Spelling: Correct spelling automatically	-	In	KTXT-10 S162	mapped	C3	Preferences > Auto-Correction > Use Spelling Suggestion	planned	rule	-	-
 KS-0714	Settings: Auto-Correction	Spelling: Capitalize words automatically	-	In	KTXT-10 S162	mapped	C3	Preferences > Auto-Correction > Fix Capitalization	planned	rule	-	-
-KS-0715	Settings: Auto-Correction	Spelling: Ignored Words…	-	In	KTXT-09 S161	mapped	C3	-	planned	rule	-	-
+KS-0715	Settings: Auto-Correction	Spelling: Ignored Words…	-	In	KTXT-09 S161	mapped	C3	Preferences > Auto-Correction > Ignored Words, on a subpage with Add a Word and Remove	same	test	-	The shared Preferences, as in Desk Writer
 KS-0716	Settings: Auto-Correction	Formatting: Automatically detect lists	-	In	KTXT-04 KTXT-10 S091	mapped	C3	Preferences > Editing > Automatically Detect Lists	planned	rule	-	-
 KS-0717	Settings: Auto-Correction	Formatting: Automatically detect web and email links	-	In	KLNK-02 KTXT-10 S162	mapped	C3	Preferences > Auto-Correction > Detect Email and Web Addresses	planned	rule	-	-
 KS-0718	Settings: Auto-Correction	Formatting: Automatically detect phone number links	-	In	KXVI-31 S162 S202	added	C3	-	planned	rule	-	-

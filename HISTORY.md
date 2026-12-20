@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Built the Preferences of the three apps by the mockups, with what each profile adds (B-153, D-082) (#478)
 * Brought the records up to date with pull request 476, and fixed the check of Ctrl+Tab in Desk Tables (#477)
 * Hosted Desk Tables in the shared window, with the menus of a sheet (B-165, D-081) (#476)
 * Brought the records up to date with pull requests 471 to 473 (#475)
