@@ -4,7 +4,9 @@
 """Types accents with the dead keys of a Brazilian keyboard into Desk
 Writer on Wayland, with no input method running, as KDE Plasma starts
 by default, and reads the text back through the accessibility tree
-(W065), in the document and in a text field (B-111).
+(W065), in the document and in a text field (B-111). Then puts Desk
+Tables in full screen with F11 and back (B-165 AC-11): the display of
+the other tests has no window manager to do it.
 
 Since GTK 4.20 the input method of GTK on Wayland leaves dead keys to an
 input method of the compositor; without one, "não" came out "nao".
@@ -23,6 +25,7 @@ import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from tables import TABLES, showing_named  # noqa: E402
 from writer import CONVERT, FIXTURE, WRITER, app_named, check, fail, find, text_of, wait_for, walk  # noqa: E402
 
 from gi.repository import Atspi  # noqa: E402
@@ -66,13 +69,14 @@ def field_texts(app):
     return texts
 
 
-def main():
+def start_sway(work):
+    """Starts Sway without a screen in `work`, and gives the environment
+    of a Wayland client of it, with Sway's process."""
     for tool in ("sway", "wtype"):
         if shutil.which(tool) is None:
             fail(f"{tool} is missing (ci/setup-env.sh installs it)")
-    work = Path(tempfile.mkdtemp(prefix="desk-wayland-"))
     runtime = work / "runtime"
-    runtime.mkdir(mode=0o700)
+    runtime.mkdir(mode=0o700, parents=True)
     config = work / "sway.conf"
     config.write_text("output HEADLESS-1 resolution 1280x900\n")
     env = dict(
@@ -84,22 +88,39 @@ def main():
         XKB_DEFAULT_LAYOUT="br",
     )
     env.pop("DISPLAY", None)
-    letter = work / "Letter.odt"
-    subprocess.run([str(CONVERT), str(FIXTURE), str(letter)], check=True)
     log = work / "sway.log"
     sway = subprocess.Popen(["sway", "-c", str(config)], env=env, stderr=log.open("w"))
+    socket = next(runtime.glob("wayland-*[0-9]"), None)
+    deadline = time.monotonic() + 20
+    while socket is None and sway.poll() is None and time.monotonic() < deadline:
+        time.sleep(0.1)
+        socket = next(runtime.glob("wayland-*[0-9]"), None)
+    if socket is None:
+        sway.terminate()
+        fail(f"Sway did not start:\n{log.read_text()}")
+    env.update(WAYLAND_DISPLAY=socket.name, GDK_BACKEND="wayland")
+    # No input method: GTK takes its own of Wayland.
+    env.pop("GTK_IM_MODULE", None)
+    return env, sway
+
+
+def stop(*processes):
+    """Ends the processes: the next test starts the apps again on the same
+    buses, so these must be gone first."""
+    for process in processes:
+        if process is not None:
+            process.terminate()
+            process.wait(timeout=10)
+
+
+def dead_keys(work):
+    """Dead keys compose in Desk Writer without an input method (W065,
+    B-111)."""
+    env, sway = start_sway(work)
+    letter = work / "Letter.odt"
+    subprocess.run([str(CONVERT), str(FIXTURE), str(letter)], check=True)
     writer = None
     try:
-        socket = next(runtime.glob("wayland-*[0-9]"), None)
-        deadline = time.monotonic() + 20
-        while socket is None and sway.poll() is None and time.monotonic() < deadline:
-            time.sleep(0.1)
-            socket = next(runtime.glob("wayland-*[0-9]"), None)
-        if socket is None:
-            fail(f"Sway did not start:\n{log.read_text()}")
-        env.update(WAYLAND_DISPLAY=socket.name, GDK_BACKEND="wayland")
-        # No input method: GTK takes its own of Wayland.
-        env.pop("GTK_IM_MODULE", None)
         writer = subprocess.Popen([str(WRITER), str(letter)], env=env)
         app = wait_for("Desk Writer on the accessibility bus", lambda: app_named("desk-writer"))
         document = wait_for(
@@ -127,12 +148,38 @@ def main():
             "não éá" in fields,
         )
     finally:
-        # The next test starts the Writer again on the same buses: this
-        # one must be gone first.
-        for process in (writer, sway):
-            if process is not None:
-                process.terminate()
-                process.wait(timeout=10)
+        stop(writer, sway)
+
+
+def full_screen(work):
+    """F11 puts a window of Desk Tables in full screen and back (B-165
+    AC-11). The display of the other tests has no window manager to make
+    a window full screen; Sway does."""
+    env, sway = start_sway(work)
+    tables = None
+    try:
+        tables = subprocess.Popen([str(TABLES)], env=env)
+        app = wait_for("Desk Tables on the accessibility bus", lambda: app_named("desk-tables"))
+        wait_for("its window", lambda: showing_named(app, "Main Menu"))
+        # The first pause gives Sway time to give the window the keyboard
+        # of wtype, as in dead_keys.
+        subprocess.run(["wtype", "-s", "800", "-k", "F11"], env=env, check=True)
+        wait_for("full screen", lambda: showing_named(app, "Leave Fullscreen"))
+        wait_for("the header bar to hide", lambda: showing_named(app, "Main Menu") is None)
+        check("F11 puts Desk Tables in full screen (B-165 AC-11)", True)
+        subprocess.run(["wtype", "-s", "300", "-k", "F11"], env=env, check=True)
+        wait_for("the window again", lambda: showing_named(app, "Main Menu"))
+        check("and F11 again leaves it (B-165 AC-11)", showing_named(app, "Leave Fullscreen") is None)
+    finally:
+        stop(tables, sway)
+
+
+def main():
+    work = Path(tempfile.mkdtemp(prefix="desk-wayland-"))
+    try:
+        dead_keys(work / "writer")
+        full_screen(work / "tables")
+    finally:
         shutil.rmtree(work, ignore_errors=True)
 
 

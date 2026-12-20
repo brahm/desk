@@ -10,7 +10,9 @@
 //! so a function the apps share is built once. The fields come with the
 //! part of phase C1 that reads them (docs/phases/C1.md).
 
+use crate::app_area::NewArea;
 use crate::inspector::Level;
+use crate::shortcuts::Section;
 use crate::{AppInfo, Opener};
 
 /// What the documents of an app hold: the surface that its canvas shows.
@@ -42,11 +44,17 @@ pub struct Profile {
     pub guide: bool,
     /// The keys of the commands that only this app has.
     pub keys: &'static [Keys],
-    /// The levels of its Inspector, in their order (AC-15). The window
-    /// builds Format and Document for every app and Animate where this
-    /// lists it; Data and Sheet are read when Desk Tables moves into the
-    /// shared window, part 5 of C1.
+    /// The levels of its Inspector, in their order (AC-15). The frame
+    /// has Format and Document, and Animate where this lists it; the
+    /// area of the app brings the panes of the others.
     pub levels: &'static [Level],
+    /// The document area of an app that draws its own documents, such as
+    /// the sheets of Desk Tables; none for the pages of the text editor
+    /// (B-165 AC-2).
+    pub area: Option<NewArea>,
+    /// The sections of its Keyboard Shortcuts dialog; empty for the ones
+    /// of the text editor (B-165 AC-11).
+    pub shortcuts: &'static [Section],
 }
 
 impl Profile {
@@ -77,6 +85,8 @@ pub(crate) mod tests {
                 ContainerKind::Slides => &[Level::Format, Level::Animate, Level::Document],
                 _ => &[Level::Format, Level::Document],
             },
+            area: None,
+            shortcuts: &[],
         }
     }
 

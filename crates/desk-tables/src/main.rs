@@ -6,8 +6,15 @@
 //! Desk Tables aims at feature parity and document compatibility with
 //! Numbers '09, and saves documents as ODF spreadsheets.
 
+mod area;
+mod bars;
+mod canvas;
+mod inspector;
+mod menus;
+mod shortcuts;
+
 use desk_ui::gtk::glib;
-use desk_ui::{AppInfo, ContainerKind, Level, Profile};
+use desk_ui::{AppInfo, ContainerKind, Keys, Level, Profile};
 
 const APP: AppInfo = AppInfo {
     id: "br.com.brahm.Desk.Tables",
@@ -15,17 +22,35 @@ const APP: AppInfo = AppInfo {
     version: env!("CARGO_PKG_VERSION"),
 };
 
+/// The keys of the commands that only Desk Tables has, as decided for
+/// interface B on 2026-11-14: Alt and the arrows add rows and columns,
+/// Ctrl+Shift+F shows the formula list, and Ctrl+Shift+T the table styles.
+/// Ctrl+PageUp and Ctrl+PageDown switch the document tabs, as in GNOME,
+/// so the sheets take Alt (D-023).
+const KEYS: &[Keys] = &[
+    ("win.formula-list", &["<Control><Shift>f"]),
+    ("win.table-styles", &["<Control><Shift>t"]),
+    ("win.add-row-above", &["<Alt>Up"]),
+    ("win.add-row-below", &["<Alt>Down"]),
+    ("win.add-column-before", &["<Alt>Left"]),
+    ("win.add-column-after", &["<Alt>Right"]),
+    ("win.previous-sheet", &["<Alt>Page_Up"]),
+    ("win.next-sheet", &["<Alt>Page_Down"]),
+    // Duplicate, which the shared window binds only in an app that saves
+    // its documents to files.
+    ("win.duplicate", &["<Control><Shift>d"]),
+];
+
 /// What the shared window reads to be the window of Desk Tables.
-// TODO(B-165): its keys are still set by its own window, until part 5 of
-// phase C1.
 static PROFILE: Profile = Profile {
     info: APP,
     container: ContainerKind::Sheets,
     files: None,
     guide: false,
-    keys: &[],
-    // Desk Tables keeps a window of its own until part 5 of C1.
+    keys: KEYS,
     levels: &[Level::Format, Level::Data, Level::Sheet],
+    area: Some(area::SheetsArea::blank),
+    shortcuts: shortcuts::SECTIONS,
 };
 
 fn main() -> glib::ExitCode {

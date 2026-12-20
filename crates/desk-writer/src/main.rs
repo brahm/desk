@@ -32,6 +32,8 @@ static PROFILE: Profile = Profile {
     // ⇧⌘H in Pages 15.4 (PXV-19).
     keys: &[("win.insert-highlight", &["<Control><Shift>h"])],
     levels: &[Level::Format, Level::Document],
+    area: None,
+    shortcuts: &[],
 };
 
 /// The documents that Desk Writer opens.

@@ -671,17 +671,13 @@ fn switch(
     row
 }
 
-/// Shows the preferences over a window.
-pub fn show(parent: &impl IsA<gtk::Widget>) {
-    show_for(parent, false);
-}
-
-/// Shows the preferences over a window of Desk Tables, or, when `tables`
-/// is false, of Desk Writer and Desk Slides. Desk Tables leaves out what
-/// only text documents have: automatic lists, the word count and the
-/// color of invisibles (T018, as the Settings of Numbers 15.4 have
-/// General, Rulers and Auto-Correction).
-pub fn show_for(parent: &impl IsA<gtk::Widget>, tables: bool) {
+/// Shows the preferences over a window of the app of `profile`. An app
+/// whose documents are sheets leaves out what only text documents have:
+/// automatic lists, the word count and the color of invisibles (T018, as
+/// the Settings of Numbers 15.4 have General, Rulers and Auto-Correction;
+/// B-165 AC-12).
+pub fn show_for(parent: &impl IsA<gtk::Widget>, profile: &crate::Profile) {
+    let tables = profile.container == crate::ContainerKind::Sheets;
     let current = get();
     let units = adw::ComboRow::builder()
         .title(tr("Ruler Units"))

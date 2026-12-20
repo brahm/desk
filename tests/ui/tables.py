@@ -15,6 +15,7 @@ and types with xdotool.
 import os
 import subprocess
 import sys
+import tempfile
 import time
 from pathlib import Path
 
@@ -32,6 +33,10 @@ TITLE = "Untitled"
 # The buttons of the header bar of interface B, by their names (NINT-07).
 HEADER = ("Sidebar", "Insert", "Find", "Inspector", "Open Documents", "Main Menu")
 OBJECTS = ("Table", "Chart", "Text Box", "Shape", "Media", "Comment")
+# The key symbols of the function keys the test presses.
+FUNCTION_KEYS = {"F9": 0xFFC6, "F10": 0xFFC7, "shift+F10": 0xFFC7, "F11": 0xFFC8}
+# The switcher of the pages of the sidebar, named after the page shown.
+SIDEBAR = "Tables and Charts"
 
 
 def wait_for(what, find):
@@ -93,10 +98,15 @@ def extents(node):
 
 def press(*keys):
     for key in keys:
-        if key == "F9":
+        if key in FUNCTION_KEYS:
             # The xdotool of Ubuntu 26.10 sends a function key with Alt;
-            # AT-SPI sends it plain.
-            Atspi.generate_keyboard_event(0xFFC6, None, Atspi.KeySynthType.SYM)
+            # AT-SPI sends it plain, with Shift locked for the time of it.
+            shift = key.startswith("shift+")
+            if shift:
+                Atspi.generate_keyboard_event(1, None, Atspi.KeySynthType.LOCKMODIFIERS)
+            Atspi.generate_keyboard_event(FUNCTION_KEYS[key], None, Atspi.KeySynthType.SYM)
+            if shift:
+                Atspi.generate_keyboard_event(1, None, Atspi.KeySynthType.UNLOCKMODIFIERS)
         else:
             subprocess.run(["xdotool", "key", key], check=True)
         time.sleep(0.08)
@@ -175,7 +185,9 @@ def main():
     gtk = Path(os.environ["XDG_CONFIG_HOME"]) / "gtk-4.0"
     gtk.mkdir(parents=True, exist_ok=True)
     (gtk / "settings.ini").write_text("[Settings]\ngtk-decoration-layout=appmenu:close\n")
-    tables = subprocess.Popen([str(TABLES)])
+    # What GTK warns of, read once the windows have closed.
+    errors = tempfile.TemporaryFile()
+    tables = subprocess.Popen([str(TABLES)], stderr=errors)
     try:
         app = wait_for("Desk Tables on the accessibility bus", lambda: app_named("desk-tables"))
         subprocess.run(
@@ -213,11 +225,14 @@ def main():
         # NGNM-12, step 4 of M+).
         check("the sidebar shows the table of the sheet in view (NINT-03)", showing_named(app, "Table 1"))
         check("under the name of the sheet (NINT-03)", showing_named(app, "In “Sheet 1”"))
-        add = showing_named(app, "Add Table or Chart")
+        # Its header has the switcher of its pages alone, named after the
+        # page shown (B-165 AC-6).
+        content = showing_named(app, SIDEBAR)
         check(
             "the sidebar is as high as the window, beside the header bar (NGNM-12)",
-            add and abs(extents(add).y - extents(showing_named(app, "Main Menu")).y) < 12,
+            content and abs(extents(content).y - extents(showing_named(app, "Main Menu")).y) < 12,
         )
+        check("and has no button to add a table or a chart (B-165 AC-6)", showing_named(app, "Add Table or Chart") is None)
 
         # The first cell of the table has the focus, and the arrows move it
         # (NTAB-07).
@@ -231,6 +246,16 @@ def main():
         )
         press("Right")
         wait_for("B1 in the formula bar", lambda: showing_named(app, "B1"))
+        # Tab, Shift+Tab and Return move as in Numbers (B-165 AC-11).
+        press("Tab")
+        wait_for("C1 in the formula bar", lambda: showing_named(app, "C1"))
+        press("shift+Tab")
+        wait_for("B1 again", lambda: showing_named(app, "B1"))
+        press("Return")
+        wait_for("B2 in the formula bar", lambda: showing_named(app, "B2"))
+        check("Tab, Shift+Tab and Return move to the next cell of the row or the column (NTAB-07)", True)
+        press("Up")
+        wait_for("B1 once more", lambda: showing_named(app, "B1"))
         press("shift+Down", "shift+Down")
         wait_for("a range in the formula bar", lambda: showing_named(app, "B1:B3"))
         check("Shift and the arrows select a range of cells (NTAB-07)", showing_named(app, "3 cells"))
@@ -247,21 +272,47 @@ def main():
         press("alt+Up")
         wait_for("a row added above", lambda: showing_named(app, "B2:B4"))
         check("Alt+Up adds a row above, and the cells move down with it (NTAB-06)", table_size(app) == (47, 14))
-        press("ctrl+z", "ctrl+z", "ctrl+z")
+        press("alt+Left")
+        wait_for("a column added before", lambda: table_size(app) == (47, 15))
+        check("Alt+Left adds a column before (NTAB-06)", True)
+        press("ctrl+z", "ctrl+z", "ctrl+z", "ctrl+z")
         wait_for("the rows back", lambda: table_size(app) == (45, 13))
-        check("Ctrl+Z takes the rows and the column back (NDOC-08)", showing_named(app, "B1:B3"))
+        check("Ctrl+Z takes the rows and the columns back (NDOC-08)", showing_named(app, "B1:B3"))
+        press("ctrl+shift+z")
+        wait_for("a row again", lambda: table_size(app) == (46, 13))
+        check("Ctrl+Shift+Z brings a change back (NDOC-08)", True)
+        press("ctrl+z")
+        wait_for("the row back", lambda: table_size(app) == (45, 13))
 
-        # The levels of the Inspector: Format, Data and Document, and the
-        # name of the table in Format (NINT-09).
-        press("ctrl+alt+i")
+        # Menu and Shift+F10 open the context menu of the table (NINT-16).
+        for key in ("Menu", "shift+F10"):
+            press(key)
+            wait_for(f"the context menu by {key}", lambda: menus(app))
+            press("Escape")
+            wait_for("the context menu to close", lambda: not menus(app))
+        check("Menu and Shift+F10 open the context menu of the table (NINT-16)", True)
+
+        # The levels of the Inspector: Format, Data and Sheet, and the name
+        # of the table in Format (NINT-09, B-165 AC-9).
+        # It opens with the document, as in iWork (B-223), and Ctrl+Alt+I
+        # hides it and shows it.
         wait_for("the Inspector", lambda: showing_named(app, "Show Table Name"))
-        for level in ("Format", "Data", "Document"):
+        press("ctrl+alt+i")
+        wait_for("the Inspector to hide", lambda: showing_named(app, "Show Table Name") is None)
+        press("ctrl+alt+i")
+        wait_for("the Inspector back", lambda: showing_named(app, "Show Table Name"))
+        check("the Inspector opens with the document, and Ctrl+Alt+I hides and shows it (B-223)", True)
+        for level in ("Format", "Data", "Sheet"):
             check(f"the Inspector has the level {level} (NINT-09)", showing_named(app, level))
         check(
             "the Format pane of a table has the tabs Cell and Text, with what the format bar had (NINT-08)",
             showing_named(app, "Cell") and showing_named(app, "Text"),
         )
         press("ctrl+alt+i")
+
+        press("ctrl+shift+a")
+        wait_for("nothing selected", lambda: showing_named(app, "B1:B3") is None)
+        check("Ctrl+Shift+A selects nothing (B-165 AC-11)", showing_named(app, "3 cells") is None)
 
         # Sheets are added, shown, renamed and deleted (NTAB-02, NTAB-04).
         activate("add-sheet")
@@ -320,16 +371,18 @@ def main():
         wait_for("the table styles", lambda: showing_named(app, "Basic (No Grid)"))
         check("Ctrl+Shift+T shows the table styles (NINT-02)", True)
         press("F9")
-        wait_for("the sidebar to hide", lambda: showing_named(app, "Add Table or Chart") is None)
+        wait_for("the sidebar to hide", lambda: showing_named(app, "Table Styles") is None)
         check("F9 hides the sidebar (NGNM-12)", action_state("sidebar") == "false")
         press("F9")
-        wait_for("the sidebar back", lambda: showing_named(app, "Add Table or Chart"))
+        wait_for("the sidebar back", lambda: showing_named(app, "Table Styles"))
 
         # Ctrl+/ searches the commands (NGNM-10).
         press("ctrl+slash")
         wait_for("the command search", lambda: showing_named(app, "Search Commands"))
-        type_text("blank sheet")
-        wait_for("Blank Sheet in the search", lambda: showing_named(app, "Blank Sheet"))
+        # Insert › Sheet, the first command that adds a sheet (B-165 AC-10).
+        type_text("insert sheet")
+        wait_for("the commands found", lambda: showing_named(app, "Commands"))
+        time.sleep(0.5)
         press("Return")
         wait_for("the command search to close", lambda: showing_named(app, "Search Commands") is None)
         wait_for("the sheet it added", lambda: sheet_in_view(app) == "Sheet 1 (2 of 4)")
@@ -347,18 +400,171 @@ def main():
         press("ctrl+0")
         wait_for("the zoom back", lambda: showing_named(app, "100 %") or showing_named(app, "100%"))
         check("Ctrl++ and Ctrl+0 zoom the sheet (NINT-04)", True)
+        press("ctrl+minus")
+        wait_for("the zoom out", lambda: showing_named(app, "75 %") or showing_named(app, "75%"))
+        press("ctrl+0")
+        wait_for("the zoom back again", lambda: showing_named(app, "100 %") or showing_named(app, "100%"))
+        check("Ctrl+- zooms out (NINT-04)", True)
+
+        # The keys of the shared window that the shortcuts window of Desk
+        # Tables lists (B-165 AC-11).
+        press("ctrl+alt+f")
+        wait_for("the search results", lambda: action_state("search") == "true")
+        check("Ctrl+Alt+F shows the search results in the sidebar (B-165 AC-11)", True)
+        # F11 is pressed in tests/ui/wayland.py, under Sway: this display
+        # has no window manager to make a window full screen.
+        press("F10")
+        wait_for("the main menu", lambda: main_menu_open(app))
+        press("Escape")
+        wait_for("the main menu to close", lambda: not main_menu_open(app))
+        check("F10 opens the main menu (B-165 AC-11)", True)
 
         # A narrow window (NGNM-01).
         resize(640, 600)
         wait_for("the objects to leave the header bar", lambda: showing_named(app, "Chart") is None)
         # The breakpoint rebuilds the Insert button, so its buttons come
         # back a moment after the objects leave.
-        wait_for("the header bar to settle", lambda: all(showing_named(app, b) for b in HEADER))
-        missing = [b for b in HEADER if showing_named(app, b) is None]
-        check("below 720 px the header bar keeps Insert and leaves out the objects (NGNM-01)", not missing)
+        # Open Documents leaves too, as in the shared window (D-070).
+        narrow = [b for b in HEADER if b != "Open Documents"]
+        wait_for("the header bar to settle", lambda: all(showing_named(app, b) for b in narrow))
+        check(
+            "below 720 px the header bar keeps Insert and leaves out the objects (NGNM-01, D-070)",
+            showing_named(app, "Open Documents") is None,
+        )
+        resize(1280, 800)
+        window_keys(app, tables)
+        errors.seek(0)
+        warnings = errors.read().decode(errors="replace")
+        if "still has children left" in warnings:
+            fail(f"a widget was left behind when a document closed:\n{warnings}")
+        check("a document and a window close with no widget left behind (B-165)", True)
     finally:
-        tables.terminate()
-        tables.wait(timeout=10)
+        if tables.poll() is None:
+            tables.terminate()
+            tables.wait(timeout=10)
+    # Ctrl+Q quits, in an app started again.
+    tables = subprocess.Popen([str(TABLES)])
+    try:
+        app = wait_for("Desk Tables again", lambda: app_named("desk-tables"))
+        wait_for("its window", lambda: showing_named(app, "Main Menu"))
+        subprocess.run(
+            ["xdotool", "search", "--sync", "--name", TITLE, "windowfocus", "--sync"],
+            check=True,
+        )
+        press("ctrl+q")
+        tables.wait(timeout=TIMEOUT)
+        check("Ctrl+Q quits (B-165 AC-11)", True)
+    finally:
+        if tables.poll() is None:
+            tables.terminate()
+            tables.wait(timeout=10)
+
+
+def window_keys(app, tables):
+    """The keys of the documents and of the windows that the shortcuts
+    window of Desk Tables lists, each pressed (B-165 AC-11). Close All
+    comes last, as the app ends with its windows."""
+    # The tabs all read "Untitled": each document is told by the sheet it
+    # shows.
+    marks = [sheet_in_view(app)]
+    press("ctrl+t")
+    wait_for("a second document", lambda: len(document_tabs(app)) == 2)
+    marks.append(wait_for("its sheet", lambda: sheet_in_view(app) == "Sheet 1 (1 of 1)" and sheet_in_view(app)))
+    press("ctrl+n")
+    wait_for("a third document", lambda: len(document_tabs(app)) == 3)
+    activate("add-sheet")
+    marks.append(wait_for("a sheet more", lambda: sheet_in_view(app) == "Sheet 2 (2 of 2)" and sheet_in_view(app)))
+    if len(set(marks)) != 3:
+        fail(f"the documents show the same sheet: {marks}")
+
+    def selected_tab(app):
+        """The place of the document shown, from 0."""
+        shown = sheet_in_view(app)
+        return marks.index(shown) if shown in marks else None
+
+    check("Ctrl+T and Ctrl+N open a new document in a tab (D-024)", selected_tab(app) == 2)
+    press("ctrl+Page_Up")
+    wait_for("the tab before", lambda: selected_tab(app) == 1)
+    press("ctrl+Page_Down")
+    wait_for("the tab after", lambda: selected_tab(app) == 2)
+    check("Ctrl+Page Up and Ctrl+Page Down show the document before and after (D-023)", True)
+    press("ctrl+Tab")
+    wait_for("the next tab, round to the first", lambda: selected_tab(app) == 0)
+    press("ctrl+shift+Tab")
+    wait_for("the previous tab, round to the last", lambda: selected_tab(app) == 2)
+    check("Ctrl+Tab and Ctrl+Shift+Tab show the next and the previous document", True)
+    press("alt+1")
+    wait_for("the first tab", lambda: selected_tab(app) == 0)
+    press("alt+3")
+    wait_for("the third tab", lambda: selected_tab(app) == 2)
+    check("Alt and a number from 1 to 9 show that document", True)
+    press("ctrl+w")
+    wait_for("the tab to close", lambda: len(document_tabs(app)) == 2)
+    check("Ctrl+W closes the document (D-023)", True)
+    press("ctrl+shift+d")
+    wait_for("the copy", lambda: len(document_tabs(app)) == 3)
+    check("Ctrl+Shift+D opens a copy of the document beside it (DOC-14)", True)
+    windows = len(frames(app))
+    press("ctrl+shift+n")
+    wait_for("a new window", lambda: len(frames(app)) == windows + 1)
+    check("Ctrl+Shift+N opens a new window", True)
+    focus()
+    press("ctrl+shift+w")
+    wait_for("a window to close", lambda: len(frames(app)) == windows)
+    check("Ctrl+Shift+W closes the window", True)
+    focus()
+    press("ctrl+alt+w")
+    wait_for("the app to end", lambda: tables.poll() is not None)
+    check("Ctrl+Alt+W closes every window", True)
+
+
+def focus():
+    """Gives the keyboard to a window of Desk Tables: the display has no
+    window manager to give it when a window closes."""
+    subprocess.run(
+        ["xdotool", "search", "--sync", "--name", TITLE, "windowfocus", "--sync"],
+        check=True,
+    )
+
+
+def document_tabs(app):
+    """The tabs of the documents of the window in focus that show: none
+    while it has one document, as the tab bar hides then."""
+    try:
+        return [n for n in walk(app) if n.get_role() == Atspi.Role.PAGE_TAB and showing(n) and TITLE in (n.get_name() or "")]
+    except GLib.GError:
+        return []
+
+
+def frames(app):
+    """The windows of the app that show."""
+    try:
+        return [n for n in walk(app, 38) if n.get_role() == Atspi.Role.FRAME and showing(n)]
+    except GLib.GError:
+        return []
+
+
+def main_menu_open(app):
+    """Whether the main menu shows: its button is pressed, or its menu is
+    in the tree."""
+    pressed = (Atspi.StateType.CHECKED, Atspi.StateType.PRESSED, Atspi.StateType.EXPANDED)
+    try:
+        return any(
+            n.get_name() == "Main Menu"
+            and showing(n)
+            and (n.get_role() == Atspi.Role.MENU or any(n.get_state_set().contains(p) for p in pressed))
+            for n in walk(app)
+        )
+    except GLib.GError:
+        return False
+
+
+def menus(app):
+    """The menus that show, as a popover menu is one."""
+    try:
+        return [n for n in walk(app) if n.get_role() == Atspi.Role.MENU and showing(n) and n.get_name() != "Main Menu"]
+    except GLib.GError:
+        return []
 
 
 if __name__ == "__main__":

@@ -303,6 +303,9 @@ pub struct Levels {
     chosen: RefCell<HashMap<Context, String>>,
     /// Called when the pane needs another width.
     resized: RefCell<Option<Rc<dyn Fn()>>>,
+    /// The levels whose pane the app brings, such as those of Desk Tables
+    /// (B-165 AC-9), whose tabs the frame does not count.
+    own: RefCell<Vec<&'static str>>,
 }
 
 /// The name of the first level of the Inspector that shows the format.
@@ -390,6 +393,7 @@ impl Levels {
             context: Cell::new(None),
             chosen: RefCell::new(HashMap::new()),
             resized: RefCell::new(None),
+            own: RefCell::new(Vec::new()),
         });
         let weak = Rc::downgrade(&this);
         this.level.connect_active_name_notify(move |_| {
@@ -476,6 +480,13 @@ impl Levels {
     /// for four tabs or more, and wide otherwise and with three levels.
     pub fn width(&self) -> i32 {
         let level = self.level();
+        // A pane the app brings is drawn at the widest (B-165 AC-9).
+        if level
+            .as_deref()
+            .is_some_and(|name| self.own.borrow().contains(&name))
+        {
+            return WIDEST;
+        }
         let tabs = match level.as_deref() {
             Some(FORMAT) => self.format.shown.borrow().len(),
             Some(DOCUMENT) => self.document.shown.borrow().len(),
@@ -540,12 +551,53 @@ impl Levels {
             return;
         };
         levels.add_named(child, Some(name));
+        self.add_toggle(name, &label);
+    }
+
+    /// Puts the pane an app brings in a level: in place of the one of the
+    /// frame for Format and Document, else as [`add_level`](Self::add_level)
+    /// does (B-165 AC-9).
+    pub fn set_own_level(&self, level: Level, child: &impl IsA<gtk::Widget>) {
+        let name = level.name();
+        let Some(levels) = self.root.last_child().and_downcast::<gtk::Stack>() else {
+            return;
+        };
+        self.own.borrow_mut().push(name);
+        if let Some(old) = levels.child_by_name(name) {
+            levels.remove(&old);
+            levels.add_named(child, Some(name));
+            if self.level().as_deref() == Some(name) {
+                levels.set_visible_child_name(name);
+            }
+        } else {
+            self.add_level(level, child);
+        }
+    }
+
+    /// Leaves out the levels of the frame that `levels`, the levels of the
+    /// profile, does not list (AC-15), and shows the first.
+    pub fn keep_levels(&self, levels: &[Level]) {
+        for name in [FORMAT, DOCUMENT] {
+            if levels.iter().any(|level| level.name() == name) {
+                continue;
+            }
+            if let Some(toggle) = self.level.toggle_by_name(name) {
+                self.level.remove(&toggle);
+            }
+        }
+        if let Some(first) = levels.first() {
+            self.show_level(first.name());
+        }
+    }
+
+    /// Adds the toggle of a level before that of Document.
+    fn add_toggle(&self, name: &str, label: &str) {
         let document = self.level.toggle_by_name(DOCUMENT);
         if let Some(document) = &document {
             self.level.remove(document);
         }
         self.level
-            .add(adw::Toggle::builder().name(name).label(&label).build());
+            .add(adw::Toggle::builder().name(name).label(label).build());
         if let Some(document) = document {
             self.level.add(document);
         }

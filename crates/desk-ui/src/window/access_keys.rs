@@ -13,55 +13,8 @@ use gtk::gio;
 use desk_model::Field;
 
 use super::*;
-use crate::AppInfo;
 use crate::i18n::{in_language, languages, tr};
-
-/// The key of a label: the letter after its underline, lower case, or
-/// none.
-fn key(label: &str) -> Option<char> {
-    let mut chars = label.chars();
-    while let Some(c) = chars.next() {
-        if c == '_' {
-            match chars.next() {
-                Some('_') => continue,
-                Some(k) => return k.to_lowercase().next(),
-                None => return None,
-            }
-        }
-    }
-    None
-}
-
-/// The labels GTK shows together, for each level of a menu: a section
-/// is part of the level it is in, and a submenu is a level of its own.
-/// The field Go to Page, a widget of the menu, has the label `go_to`.
-fn levels(model: &gio::MenuModel, go_to: &str) -> Vec<Vec<String>> {
-    fn walk(model: &gio::MenuModel, level: usize, go_to: &str, out: &mut Vec<Vec<String>>) {
-        for i in 0..model.n_items() {
-            let custom = model
-                .item_attribute_value(i, "custom", Some(glib::VariantTy::STRING))
-                .and_then(|v| v.get::<String>());
-            let label = model
-                .item_attribute_value(i, "label", Some(glib::VariantTy::STRING))
-                .and_then(|v| v.get::<String>())
-                .or_else(|| (custom.as_deref() == Some("go-to-page")).then(|| go_to.to_owned()));
-            if let Some(label) = &label {
-                out[level].push(label.clone());
-            }
-            if let Some(section) = model.item_link(i, "section") {
-                walk(&section, level, go_to, out);
-            }
-            if let Some(submenu) = model.item_link(i, "submenu") {
-                out.push(Vec::new());
-                let at = out.len() - 1;
-                walk(&submenu, at, go_to, out);
-            }
-        }
-    }
-    let mut out = vec![Vec::new()];
-    walk(model, 0, go_to, &mut out);
-    out
-}
+use crate::menu_keys::{key, levels, shared};
 
 /// The kinds of document Desk Writer opens, for its Open Recent.
 const WRITER_OPENS: header::Filters = &[("Word Documents", &["docx"])];
@@ -73,12 +26,6 @@ const WRITER: Profile = Profile {
 };
 
 const SLIDES: Profile = crate::profile::tests::profile("Desk Slides", crate::ContainerKind::Slides);
-
-const TABLES: AppInfo = AppInfo {
-    id: "br.com.brahm.Desk.Tables",
-    name: "Desk Tables",
-    version: "0",
-};
 
 /// The states of Undo and Redo: with the name of a change or without.
 const HISTORY: [(Option<&str>, Option<&str>); 4] = [
@@ -179,7 +126,11 @@ fn menus() -> Vec<(String, gio::MenuModel)> {
         }
         add(
             &format!("{app} zoom"),
-            crate::document_controls::zoom_menu(slides),
+            crate::document_controls::zoom_menu(if slides {
+                crate::ContainerKind::Slides
+            } else {
+                crate::ContainerKind::Pages
+            }),
         );
         let fields = [
             None,
@@ -246,25 +197,6 @@ fn menus() -> Vec<(String, gio::MenuModel)> {
         crate::format_pane::format_menu(&gio::Menu::new()),
     );
     add("object", crate::format_pane::object_menu());
-    use crate::tables::{bars, header as sheet};
-    add("Tables main menu", sheet::main_menu(TABLES));
-    add("Tables View", sheet::view_menu());
-    add("Tables zoom", sheet::zoom_menu());
-    for objects in [false, true] {
-        add("Tables Insert", sheet::insert_menu(objects));
-    }
-    add("Tables Add Sheet", sheet::add_sheet_menu());
-    add("Tables add item", sheet::add_item_menu());
-    add("Tables sheet", sheet::sheet_menu());
-    add("Tables item", sheet::item_menu());
-    for (undo, redo) in HISTORY {
-        let history = gio::Menu::new();
-        sheet::fill_history(&history, undo, redo);
-        add("Tables table", sheet::table_menu(&history));
-    }
-    add("Tables data format", bars::data_format_menu());
-    add("Tables more", bars::more_menu());
-    add("Tables functions", bars::function_menu());
     out
 }
 
@@ -273,7 +205,9 @@ fn menus() -> Vec<(String, gio::MenuModel)> {
 /// rows of a dialog, a bar or a pane. As English messages, by function.
 fn by_function() -> Vec<(String, Vec<String>)> {
     let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("src");
-    let mut paths = vec![root];
+    // The bars and panes of the area of Desk Tables too (B-165 AC-2).
+    let tables = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../desk-tables/src");
+    let mut paths = vec![root, tables];
     let mut out = Vec::new();
     while let Some(path) = paths.pop() {
         if path.is_dir() {
@@ -418,23 +352,6 @@ fn messages(text: &str) -> Vec<String> {
         }
     }
     out
-}
-
-/// Two labels of one level whose keys are alike in a language and differ
-/// in English.
-fn shared(english: &[String], translated: &[String]) -> Vec<String> {
-    let mut found = Vec::new();
-    for (i, (a, ta)) in english.iter().zip(translated).enumerate() {
-        for (b, tb) in english.iter().zip(translated).skip(i + 1) {
-            let (Some(ka), Some(kb)) = (key(ta), key(tb)) else {
-                continue;
-            };
-            if ka == kb && key(a) != key(b) {
-                found.push(format!("{ta:?} and {tb:?}"));
-            }
-        }
-    }
-    found
 }
 
 #[test]

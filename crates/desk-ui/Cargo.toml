@@ -21,6 +21,11 @@ unicode-segmentation.workspace = true
 gtk.workspace = true
 gstreamer.workspace = true
 
+[features]
+# The checks an app runs in its tests on what it adds to the window, such
+# as the access keys of its menus in every language (GNM-09).
+testing = []
+
 [build-dependencies]
 glib-build-tools.workspace = true
 

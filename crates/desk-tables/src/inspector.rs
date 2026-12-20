@@ -1,11 +1,11 @@
 // SPDX-FileCopyrightText: 2026 Desk contributors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! The Inspector of Desk Tables (NINT-09): one utility pane at the end of
-//! the window, with three levels. Format has the tabs of what is selected,
-//! with a title that says what it is; Data has what Numbers called
-//! Reorganize (sort, filter and categories); Document has the sheet and
-//! the information of the document, as decided on 2026-11-14.
+//! The panes of the Inspector of Desk Tables (NINT-09), which the shared
+//! frame of the Inspector shows at its levels (B-165 AC-9, D-067). Format
+//! has the tabs of what is selected, with a title that says what it is;
+//! Data has what Numbers called Reorganize (sort, filter and categories);
+//! Sheet has the sheet and the information of the document.
 
 use std::cell::Cell;
 use std::rc::Rc;
@@ -13,18 +13,11 @@ use std::rc::Rc;
 use adw::prelude::*;
 use desk_model::workbook::{Grid, ItemKind, Sheet, SheetItem, Workbook};
 
-use crate::i18n::{n_, tr, trc};
-
-/// The name of the level of the format.
-pub(super) const FORMAT: &str = "format";
-/// The name of the level of sorting, filtering and categories.
-pub(super) const DATA: &str = "data";
-/// The name of the level of the document.
-pub(super) const DOCUMENT: &str = "document";
+use desk_ui::i18n::{n_, tr, trc};
 
 /// A change that the Inspector asks of the window.
 #[derive(Clone, Debug, PartialEq)]
-pub(super) enum Change {
+pub(crate) enum Change {
     /// The name of the item selected.
     ItemName(String),
     /// Whether the name of the table shows over it.
@@ -98,10 +91,12 @@ fn spin_row(title: &str, lower: f64, upper: f64) -> adw::SpinRow {
         .build()
 }
 
-/// The Inspector of a window.
-pub(super) struct Inspector {
-    root: gtk::Box,
-    level: adw::ToggleGroup,
+/// The panes of the Inspector of a document.
+pub(crate) struct Inspector {
+    /// The panes of Format, Data and Sheet.
+    format: gtk::Box,
+    data: gtk::Box,
+    sheet: gtk::Widget,
     title: gtk::Label,
     /// Says that nothing is selected that Format sets.
     nothing: gtk::Label,
@@ -114,8 +109,6 @@ pub(super) struct Inspector {
     footer_rows: adw::SpinRow,
     rows: adw::SpinRow,
     columns: adw::SpinRow,
-    /// The tabs of Data, which need a table.
-    data: gtk::Box,
     data_note: gtk::Label,
     sheet_name: adw::EntryRow,
     sheets: adw::ActionRow,
@@ -129,22 +122,6 @@ pub(super) struct Inspector {
 impl Inspector {
     pub fn new(changed: impl Fn(Change) + 'static) -> Rc<Self> {
         let changed: Changed = Rc::new(changed);
-        let level = adw::ToggleGroup::builder()
-            .homogeneous(true)
-            .css_classes(["round"])
-            .margin_top(8)
-            .margin_bottom(4)
-            .margin_start(12)
-            .margin_end(12)
-            .build();
-        for (name, label) in [
-            (FORMAT, n_("Format")),
-            (DATA, n_("Data")),
-            (DOCUMENT, n_("Document")),
-        ] {
-            level.add(adw::Toggle::builder().name(name).label(tr(label)).build());
-        }
-
         // Format: the title of the selection and its tabs.
         let title = gtk::Label::builder()
             .xalign(0.0)
@@ -189,7 +166,7 @@ impl Inspector {
         table_page.append(&size);
         // Cell and Text hold what the format bar of the cells had in
         // interface B (step 2 of window M+).
-        let cells = super::bars::CellPanes::new();
+        let cells = crate::bars::CellPanes::new();
         let (table, _) = tabs(&[
             ("table", n_("Table"), table_page.upcast()),
             ("cell", n_("Cell"), cells.cell.upcast()),
@@ -239,7 +216,7 @@ impl Inspector {
         data.append(&data_note);
         data.append(&data_tabs);
 
-        // Document: the sheet and the information.
+        // Sheet: the sheet and the information of the document.
         let sheet_name = adw::EntryRow::builder()
             .title(tr("Name"))
             .show_apply_button(true)
@@ -269,32 +246,10 @@ impl Inspector {
             ("info", n_("Info"), info_page.upcast()),
         ]);
 
-        let levels = gtk::Stack::builder()
-            .transition_type(gtk::StackTransitionType::Crossfade)
-            .vexpand(true)
-            .build();
-        levels.add_named(&format, Some(FORMAT));
-        levels.add_named(&data, Some(DATA));
-        levels.add_named(&document, Some(DOCUMENT));
-        level.set_active_name(Some(FORMAT));
-        {
-            let levels = levels.downgrade();
-            level.connect_active_name_notify(move |level| {
-                if let (Some(levels), Some(name)) = (levels.upgrade(), level.active_name()) {
-                    levels.set_visible_child_name(&name);
-                }
-            });
-        }
-        let root = gtk::Box::builder()
-            .orientation(gtk::Orientation::Vertical)
-            .width_request(332)
-            .build();
-        root.append(&level);
-        root.append(&levels);
-
         let this = Rc::new(Self {
-            root,
-            level,
+            format,
+            data,
+            sheet: document.upcast(),
             title,
             nothing,
             table,
@@ -305,7 +260,6 @@ impl Inspector {
             footer_rows,
             rows,
             columns,
-            data,
             data_note,
             sheet_name,
             sheets,
@@ -379,14 +333,13 @@ impl Inspector {
         }
     }
 
-    /// The widget to put at the side of the window.
-    pub fn widget(&self) -> &gtk::Box {
-        &self.root
-    }
-
-    /// Shows a level: [`FORMAT`], [`DATA`] or [`DOCUMENT`].
-    pub fn show_level(&self, name: &str) {
-        self.level.set_active_name(Some(name));
+    /// The panes, at the levels of the profile.
+    pub fn levels(&self) -> Vec<(desk_ui::Level, gtk::Widget)> {
+        vec![
+            (desk_ui::Level::Format, self.format.clone().upcast()),
+            (desk_ui::Level::Data, self.data.clone().upcast()),
+            (desk_ui::Level::Sheet, self.sheet.clone()),
+        ]
     }
 
     /// Shows what the document and the selection have.
@@ -426,7 +379,7 @@ impl Inspector {
             (&self.tables, tables),
             (&self.charts, charts),
         ] {
-            row.set_subtitle(&crate::document_controls::grouped(n));
+            row.set_subtitle(&desk_ui::grouped(n));
         }
         self.updating.set(false);
     }

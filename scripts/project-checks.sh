@@ -73,6 +73,12 @@ python3 corpus/inventory/shared.py --check
 step 'No app named in desk-ui'
 python3 ci/check-app-names.py
 
+# The frame of the window is built once, in desk-ui; an app brings its
+# area through its profile (docs/specs/B-165-tables-in-the-shared-window.md,
+# AC-3).
+step 'Only desk-ui builds the window'
+python3 ci/check-app-frame.py
+
 # Every approved mockup of docs/mockups has its row of screens.tsv, and
 # every change a row names is in changes.tsv (D-064).
 step 'Approved mockups'

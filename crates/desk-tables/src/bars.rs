@@ -16,8 +16,7 @@
 use adw::prelude::*;
 use gtk::gio;
 
-use crate::formatting;
-use crate::i18n::{tr, trn};
+use desk_ui::i18n::{tr, trn};
 
 /// What the format bar of the cells held in interface B (NINT-08), as the
 /// Cell and Text tabs of the Format pane of window M+ (step 2): the data
@@ -42,7 +41,7 @@ impl CellPanes {
             .menu_model(&data_format_menu())
             .valign(gtk::Align::Center)
             .build();
-        formatting::labelled(&format, &tr("Data Format"));
+        desk_ui::labelled(&format, &tr("Data Format"));
         let decimals = gtk::Box::builder()
             .css_classes(["linked"])
             .valign(gtk::Align::Center)
@@ -79,7 +78,7 @@ impl CellPanes {
             .valign(gtk::Align::Center)
             .css_classes(["flat"])
             .build();
-        formatting::labelled(&more, &tr("More Cell Options"));
+        desk_ui::labelled(&more, &tr("More Cell Options"));
         let cells = adw::PreferencesGroup::builder()
             .title(tr("Cells"))
             .header_suffix(&more)
@@ -94,7 +93,7 @@ impl CellPanes {
                 .css_classes(["flat"])
                 .build();
             go.set_detailed_action_name(action);
-            formatting::labelled(&go, &title);
+            desk_ui::labelled(&go, &title);
             let line = adw::ActionRow::builder()
                 .title(title)
                 .activatable_widget(&go)
@@ -113,12 +112,12 @@ impl CellPanes {
             .valign(gtk::Align::Center)
             .sensitive(false)
             .build();
-        formatting::labelled(&font, &tr("Font"));
+        desk_ui::labelled(&font, &tr("Font"));
         let size = gtk::SpinButton::with_range(1.0, 999.0, 1.0);
         size.set_value(10.0);
         size.set_sensitive(false);
         size.set_valign(gtk::Align::Center);
-        formatting::labelled(&size, &tr("Font Size"));
+        desk_ui::labelled(&size, &tr("Font Size"));
         let styles = gtk::Box::builder()
             .css_classes(["linked"])
             .valign(gtk::Align::Center)
@@ -192,7 +191,7 @@ fn button(icon: &str, label: &str, action: &str) -> gtk::Button {
         .valign(gtk::Align::Center)
         .build();
     button.set_detailed_action_name(action);
-    formatting::labelled(&button, label);
+    desk_ui::labelled(&button, label);
     button
 }
 
@@ -288,7 +287,7 @@ impl FormulaBar {
             .css_classes(["toolbar", "desk-formula-bar"])
             .accessible_role(gtk::AccessibleRole::Toolbar)
             .build();
-        formatting::labelled(&bar, &tr("Formula Bar"));
+        desk_ui::labelled(&bar, &tr("Formula Bar"));
         let reference = gtk::Label::builder()
             .width_chars(6)
             .xalign(0.0)
@@ -302,10 +301,10 @@ impl FormulaBar {
             .menu_model(&function_menu())
             .tooltip_text(tr("Function"))
             .build();
-        formatting::labelled(&function, &tr("Function"));
+        desk_ui::labelled(&function, &tr("Function"));
         bar.append(&function);
         let entry = gtk::Entry::builder().hexpand(true).sensitive(false).build();
-        formatting::labelled(&entry, &tr("Cell Content"));
+        desk_ui::labelled(&entry, &tr("Cell Content"));
         bar.append(&entry);
         Self { bar, reference }
     }
@@ -313,7 +312,7 @@ impl FormulaBar {
     /// Names the cell in focus, or nothing.
     pub fn show_reference(&self, name: &str) {
         self.reference.set_label(name);
-        formatting::labelled(&self.reference, name);
+        desk_ui::labelled(&self.reference, name);
     }
 }
 
@@ -341,22 +340,22 @@ pub(super) struct BottomBar {
 impl BottomBar {
     pub fn new() -> Self {
         let bar = gtk::ActionBar::new();
-        let (zoom_pill, zoom, _) = crate::document_controls::zoom_pill(&super::header::zoom_menu());
+        let (zoom_pill, zoom, _) = desk_ui::zoom_pill(&desk_ui::zoom_menu(desk_ui::ContainerKind::Sheets));
         let add = gtk::MenuButton::builder()
             .icon_name("list-add-symbolic")
-            .menu_model(&super::header::add_sheet_menu())
+            .menu_model(&crate::menus::add_sheet_menu())
             .direction(gtk::ArrowType::Up)
             .tooltip_text(tr("Add Sheet"))
             .css_classes(["flat"])
             .build();
-        formatting::labelled(&add, &tr("Add Sheet"));
+        desk_ui::labelled(&add, &tr("Add Sheet"));
         bar.pack_start(&add);
         let sheets = adw::ToggleGroup::builder()
             .can_shrink(true)
             .homogeneous(false)
             .halign(gtk::Align::Start)
             .build();
-        formatting::labelled(sheets.upcast_ref::<gtk::Widget>(), &tr("Sheets"));
+        desk_ui::labelled(sheets.upcast_ref::<gtk::Widget>(), &tr("Sheets"));
         let scroller = gtk::ScrolledWindow::builder()
             .child(&sheets)
             .hscrollbar_policy(gtk::PolicyType::External)
@@ -370,7 +369,7 @@ impl BottomBar {
             .sensitive(false)
             .accessible_role(gtk::AccessibleRole::Group)
             .build();
-        formatting::labelled(&calculations, &tr("Instant Calculations"));
+        desk_ui::labelled(&calculations, &tr("Instant Calculations"));
         for name in calculation_names() {
             let chip = gtk::Box::builder()
                 .spacing(5)
@@ -454,8 +453,7 @@ pub(super) fn position_label(name: &str, index: usize, count: usize) -> String {
 
 /// "6 células".
 pub(super) fn cells_label(cells: u64) -> String {
-    trn("{n} cell", "{n} cells", cells)
-        .replace("{n}", &crate::document_controls::grouped(cells as usize))
+    trn("{n} cell", "{n} cells", cells).replace("{n}", &desk_ui::grouped(cells as usize))
 }
 
 #[cfg(test)]
