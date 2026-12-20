@@ -384,7 +384,9 @@ impl SheetsArea {
         menu.set_parent(&self.bottom.sheets);
         // The switcher keeps no child of its own when it goes.
         let child = menu.clone();
-        self.bottom.sheets.connect_destroy(move |_| child.unparent());
+        self.bottom
+            .sheets
+            .connect_destroy(move |_| child.unparent());
         menu.set_has_arrow(false);
         menu.set_position(gtk::PositionType::Top);
         let click = gtk::GestureClick::builder()

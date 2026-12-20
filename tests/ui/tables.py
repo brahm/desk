@@ -215,7 +215,9 @@ def main():
             "the bottom bar has the button that adds a sheet and the switcher of the sheets (step 4 of M+)",
             showing_named(app, "Add Sheet") and showing_named(app, "Sheets"),
         )
-        zoom = showing_named(app, "Zoom In")
+        zooms = [n for n in walk(app) if n.get_name() == "Zoom In" and showing(n)]
+        check("one zoom shows: the window adds none over the area (B-165 AC-5)", len(zooms) == 1)
+        zoom = zooms[0]
         check(
             "the zoom floats over the sheet, above the bottom bar (NINT-04, step 4 of M+)",
             zoom and extents(zoom).y + extents(zoom).height <= extents(showing_named(app, "Add Sheet")).y,
@@ -488,6 +490,9 @@ def window_keys(app, tables):
     press("ctrl+Page_Down")
     wait_for("the tab after", lambda: selected_tab(app) == 2)
     check("Ctrl+Page Up and Ctrl+Page Down show the document before and after (D-023)", True)
+    # The document shown takes the focus a moment after its tab: a key
+    # pressed sooner can reach the one that left.
+    time.sleep(1)
     press("ctrl+Tab")
     wait_for("the next tab, round to the first", lambda: selected_tab(app) == 0)
     press("ctrl+shift+Tab")

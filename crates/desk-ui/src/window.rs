@@ -1109,8 +1109,9 @@ impl DocumentWindow {
             let weak = Rc::downgrade(&this);
             this.stack.connect_visible_child_name_notify(move |stack| {
                 let document = stack.visible_child_name().as_deref() != Some("empty");
+                // An area brings its own controls over its document.
                 if let Some(this) = weak.upgrade() {
-                    this.controls.set_shown(document);
+                    this.controls.set_shown(document && this.area.is_none());
                 }
                 for button in &document_buttons {
                     button.set_visible(document);

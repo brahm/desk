@@ -31,7 +31,10 @@ pub(crate) fn view_section() -> gio::Menu {
     panes.append(Some(&tr("Formula _List")), Some("win.formula-list"));
     let bars = gio::Menu::new();
     bars.append(Some(&tr("For_mula Bar")), Some("win.formula-bar"));
-    bars.append_submenu(Some(&tr("_Zoom")), &desk_ui::zoom_menu(desk_ui::ContainerKind::Sheets));
+    bars.append_submenu(
+        Some(&tr("_Zoom")),
+        &desk_ui::zoom_menu(desk_ui::ContainerKind::Sheets),
+    );
     let menu = gio::Menu::new();
     menu.append_section(Some(&tr("Sidebar")), &panes);
     menu.append_section(None, &bars);

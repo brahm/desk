@@ -182,9 +182,9 @@ const SECTIONS: &[Section] = &[
 /// documents leaves out what needs one.
 pub fn dialog(opens: bool, own: &[Section]) -> adw::ShortcutsDialog {
     let dialog = adw::ShortcutsDialog::new();
-    // shortcut: a profile with sections of its own lists the keys of the
-    // window too; upgrade when the dialog is made from the register of
-    // commands, in part 7 of phase C1 (B-235).
+    // A profile with sections of its own lists the keys of the window too
+    // (B-168, part 7 of phase C1).
+    // shortcut: the keys of the window are written twice, when the register of commands makes the dialog
     let sections = if own.is_empty() { SECTIONS } else { own };
     for (title, needs_document, shortcuts) in sections {
         if *needs_document && !opens {

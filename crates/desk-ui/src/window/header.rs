@@ -99,7 +99,7 @@ impl Header {
         let shape_button = menu_button("desk-shape-symbolic", &tr("Shape"));
         if profile.container == ContainerKind::Sheets {
             // The objects of a sheet go in at once, until the galleries
-            // of the buttons come to sheets (B-234).
+            // of the buttons come to sheets with the objects (B-170).
             for (icon, name, _, action) in sheet_objects() {
                 objects.append(&object_button(icon, &name, action));
             }
@@ -240,7 +240,8 @@ pub(super) fn menus(
 
 /// The objects of a sheet, as Insert holds them in a narrow window and the
 /// buttons of the header bar in a wide one: each inserts its object at
-/// once, until the galleries of the buttons come to sheets (B-234).
+/// once, until the galleries of the buttons come to sheets with the
+/// objects (B-170).
 fn object_items() -> gio::Menu {
     let items = gio::Menu::new();
     for (_, _, label, action) in sheet_objects() {
@@ -253,8 +254,18 @@ fn object_items() -> gio::Menu {
 /// label in Insert, and its action.
 fn sheet_objects() -> [(&'static str, String, String, &'static str); 6] {
     [
-        ("desk-table-symbolic", tr("Table"), tr("_Table"), "win.insert-table"),
-        ("desk-chart-symbolic", tr("Chart"), tr("C_hart"), "win.insert-chart"),
+        (
+            "desk-table-symbolic",
+            tr("Table"),
+            tr("_Table"),
+            "win.insert-table",
+        ),
+        (
+            "desk-chart-symbolic",
+            tr("Chart"),
+            tr("C_hart"),
+            "win.insert-chart",
+        ),
         (
             "desk-textbox-symbolic",
             tr("Text Box"),

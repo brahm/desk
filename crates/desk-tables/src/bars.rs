@@ -340,7 +340,8 @@ pub(super) struct BottomBar {
 impl BottomBar {
     pub fn new() -> Self {
         let bar = gtk::ActionBar::new();
-        let (zoom_pill, zoom, _) = desk_ui::zoom_pill(&desk_ui::zoom_menu(desk_ui::ContainerKind::Sheets));
+        let (zoom_pill, zoom, _) =
+            desk_ui::zoom_pill(&desk_ui::zoom_menu(desk_ui::ContainerKind::Sheets));
         let add = gtk::MenuButton::builder()
             .icon_name("list-add-symbolic")
             .menu_model(&crate::menus::add_sheet_menu())
