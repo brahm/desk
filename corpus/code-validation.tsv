@@ -93,7 +93,7 @@ W076	pages	Done	done	SF-39	Text	36	7	2	0	adjust	Differ or are absent: PS-0274 Co
 W077	pages	Done	done	SF-39	Text	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Import styles from another document
 W078	pages	Done	done	SF-39	Text	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Find and replace styles
 W079	pages	Done	done	SF-39	Text	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Show only the styles in use
-W080	pages	Done	done	SF-21	Canvas	1	4	1	0	adjust	Differ or are absent: PS-1285 Create Style (off: the Mac survey gives no reason); PS-2435 Create Style (off); PS-2956 Create Style (off); and 1 more.	B-133 B-135	Object, table and chart styles
+W080	pages	Done	done	SF-21	Canvas	5	3	0	0	adjust	Differ or are absent: PS-2956 Create Style (off); PS-3140 Create Style (off); PS-3267 Character Styles popover: the + is off until the selection differs fro.	B-135	Object, table and chart styles
 W081	pages	Done	W1	SF-39	Text	8	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Default text box style
 W082	pages	Done	done	SF-35	Text	8	11	0	0	adjust	Differ or are absent: PS-0215 Text > Justify; PS-0219 Text > Increase Indent Level; PS-0220 Text > Decrease Indent Level; and 8 more.	B-125 B-135	Alignment, line and paragraph spacing, indents
 W083	pages	Done	done	SF-35	Text	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Tabs
@@ -108,8 +108,8 @@ W091	pages	Done	done	SF-59	Writer	12	8	2	0	adjust	Differ or are absent: PS-2582 
 W092	pages	Done	done	SF-59	Writer	3	3	1	0	adjust	Differ or are absent: PS-1988 Scale field, 100 at first, with arrows; PS-2560 Page Orientation: two buttons and the size under them (20.99 × 29.70 c; PS-2562 Header and Footer Margins: Top 1.25 cm, Bottom 1.5 cm, Left 2 cm, Righ.	B-127 B-133 B-151	Size, orientation, margins
 W093	pages	Done	done	SF-59	Writer	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Facing pages
 W094	pages	Done	W3	SF-59	Writer	4	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Sections
-W095	pages	Done	W3	SF-59	Writer	25	21	3	0	adjust	Differ or are absent: PS-0310 Edit Page Templates; PS-2505 Reapply Page Template (off); PS-2541 Page Template button: the thumbnail and the name of the template in us; and 18 more.	B-127 B-133 B-135	Page templates
-W096	pages	Done	W3	SF-59	Writer	27	21	0	0	adjust	Differ or are absent: PS-0194 Mail Merge Field > More Fields > Birthday in Alternate Calendar; PS-0195 Mail Merge Field > More Fields > Date; PS-0196 Mail Merge Field > More Fields > Related Name; and 18 more.	B-127 B-130	Header and footer
+W095	pages	Done	W3	SF-59	Writer	27	23	2	0	adjust	Differ or are absent: PS-0282 Reapply Page Template; PS-0310 Edit Page Templates; PS-2505 Reapply Page Template (off); and 20 more.	B-127 B-133 B-135 B-246	Page templates
+W096	pages	Done	W3	SF-59	Writer	28	23	0	0	adjust	Differ or are absent: PS-0194 Mail Merge Field > More Fields > Birthday in Alternate Calendar; PS-0195 Mail Merge Field > More Fields > Date; PS-0196 Mail Merge Field > More Fields > Related Name; and 20 more.	B-127 B-130 B-135	Header and footer
 W097	pages	Done	done	SF-59	Writer	3	21	0	0	adjust	Differ or are absent: PS-0301 Section Layouts > Move Object to Section Layout; PS-0302 Section Layouts > Make Layout Objects Selectable; PS-1146 Section Layouts (submenu, on); and 18 more.	B-127	Master / section layout objects (watermark)
 W098	pages	Done	W3	SF-59	Writer	1	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Page background and border
 W099	pages	Done	done	SF-59	Writer	13	2	0	0	adjust	Differ or are absent: PS-2083 Insert > Footnote puts the superscript mark in the text, makes the not; PS-2118 With the cursor in the text of a note: Cut and Copy (off), Paste.	B-127	Footnotes and endnotes
@@ -135,7 +135,7 @@ W120	pages	Done	done	SF-21	Canvas	0	0	0	0	review	No row of the survey cites it a
 W121	pages	Done	W4	SF-21	Canvas	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Fill
 W122	pages	Done	W4	SF-21	Canvas	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Object caption and title
 W123	pages	Done	done	SF-31	Canvas	66	4	1	0	adjust	Differ or are absent: PS-0293 Distribute Objects > Evenly; PS-1308 Evenly (off: no object is selected); PS-3102 Evenly (on); and 1 more.	B-124 B-133	Exact position, align and distribute
-W124	pages	Done	W4	SF-20	Canvas	4	7	0	0	refactor	It works on a page, which serves Desk Slides. A sheet has no page: the canvas of Desk Tables (tables/canvas.rs) draws outlines and edits nothing. 21 rows of Pages differ or are absent (B-124, B-170).	B-124 B-170	Alignment guides
+W124	pages	Done	W4	SF-20	Canvas	5	8	0	0	refactor	It works on a page, which serves Desk Slides. A sheet has no page: the canvas of Desk Tables (tables/canvas.rs) draws outlines and edits nothing. 21 rows of Pages differ or are absent (B-124, B-170).	B-124 B-170	Alignment guides
 W125	pages	Done	done	SF-20	Canvas	180	21	2	0	refactor	It works on a page, which serves Desk Slides. A sheet has no page: the canvas of Desk Tables (tables/canvas.rs) draws outlines and edits nothing. 21 rows of Pages differ or are absent (B-124, B-170).	B-124 B-133 B-170	Layers, group, lock
 W126	pages	Done	done	SF-20	Canvas	42	0	0	0	refactor	It works on a page, which serves Desk Slides. A sheet has no page: the canvas of Desk Tables (tables/canvas.rs) draws outlines and edits nothing. 21 rows of Pages differ or are absent (B-124, B-170).	B-124 B-170	Resize, rotate, flip
 W127	pages	Done	done	SF-46	Table	7	2	0	0	adjust	Differ or are absent: PS-0105 Table > Headers; PS-0108 Table > Sums.	B-122	Insert table
@@ -235,7 +235,7 @@ T105	numbers	Started	C4	SF-53	Table	0	1	0	4	adjust	The app does not use it yet, 
 T106	numbers	Partial	C4	SF-54	Table	0	0	111	241	review	Not run on screen: NS-0748 DATE; NS-0749 DATEDIF; NS-0751 DAY; and 108 more.	B-143	Number of functions 🌐 (in 15)
 T108	numbers	Started	C4	SF-53	Table	0	1	0	7	adjust	The app does not use it yet, so it takes the mark of its function. No app of Desk edits a formula in the cell (B-031, B-122).	B-031 B-122 B-137	References to another table and sheet, header names, absolute references
 T109	numbers	Started	C4	SF-53	Table	0	0	0	2	adjust	The app does not use it yet, so it takes the mark of its function. No app of Desk edits a formula in the cell (B-031, B-122).	B-031 B-122	Error indication
-T110	numbers	Started	T2	SF-67	Tables and Slides	0	0	0	1	review	The engine is there and the app does not use it, so no row of the survey could be run.	B-143 B-157 B-158 B-159 B-160 B-161	Warning for a formula that points to an empty cell
+T110	numbers	Started	T2	SF-67	Tables and Slides	0	0	0	1	review	The engine is there and the app does not use it, so no row of the survey could be run.	B-143 B-158 B-159 B-160 B-161	Warning for a formula that points to an empty cell
 T111	numbers	Partial	T2	SF-67	Tables and Slides	0	0	1	0	review	Not run on screen: NS-1685 View > Show Formula List: a pane under the sheet with Find & Replace… .	B-143	Formula List
 T115	numbers	Started	C4	SF-54	Table	0	0	0	3	adjust	The app does not use it yet, so it takes the mark of its function. The engine has 111 of the 355 (B-042, B-143).	B-042 B-143	Function help
 T116	numbers	Started	C5	SF-55	Chart	0	0	0	27	review	The engine is there and the app does not use it, so no row of the survey could be run.	B-133	Types
@@ -276,7 +276,7 @@ T172	numbers	Started	C2	SF-20	Canvas	1	0	0	71	refactor	It works on a page, which
 T173	numbers	Started	C3	SF-42	Text	0	0	0	22	reusable	The app does not use it yet, so it takes the mark of its function. One row of Pages differs.	B-125	Find and replace
 T177	numbers	Started	C3	SF-41	Text	2	0	2	7	reusable	The app does not use it yet, so it takes the mark of its function. Two rows of Pages differ.	B-125 B-144	Spelling and grammar
 T185	numbers	Started	T5	SF-69	Canvas	0	0	0	1	adjust	The app does not use it yet, so it takes the mark of its function. The canvas answers the text of the page without the extents of its characters, and Desk Writer ends when an assistive tool asks for them (B-107). The canvas of Desk Tables has no tree of its own.	B-107	VoiceOver
-S001	keynote	Done	B1	SF-10	Commands	5	5	5	4	adjust	Differ or are absent: KS-0261 Keynote Help; KS-0264 What's New in Keynote; KS-0276 No menu of Keynote has the commands of a text document; and 2 more.	B-152 B-154 B-156 B-157	Menu bar
+S001	keynote	Done	B1	SF-10	Commands	5	5	12	4	adjust	Differ or are absent: KS-0261 Keynote Help; KS-0264 What's New in Keynote; KS-0276 No menu of Keynote has the commands of a text document; and 2 more.	B-152 B-154 B-156 B-157 B-247	Menu bar
 S002	keynote	Done	B1	SF-03	Shell	13	0	0	1	refactor	Two header bars. One header takes the buttons of the app from its profile (B-165).	B-165	Toolbar
 S003	keynote	Done	B1	SF-05	Shell	2	0	0	1	refactor	The sidebar is shared. The Inspector is written twice, and that of Desk Slides shows the Document pane of Desk Writer (B-152). One Inspector takes its levels from the profile (B-165).	B-152 B-165	Format bar
 S004	keynote	Done	B1	SF-05	Shell	5	5	1	2	refactor	The sidebar is shared. The Inspector is written twice, and that of Desk Slides shows the Document pane of Desk Writer (B-152). One Inspector takes its levels from the profile (B-165).	B-152 B-156 B-165	Inspector
@@ -303,7 +303,7 @@ S044	keynote	Done	done	SF-04	Shell	7	4	1	0	refactor	The zoom menu and the View m
 S045	keynote	Started	C2	SF-20	Canvas	0	0	0	8	refactor	It works on a page, which serves Desk Slides. A sheet has no page: the canvas of Desk Tables (tables/canvas.rs) draws outlines and edits nothing. 21 rows of Pages differ or are absent (B-124, B-170).	B-124 B-170	Rulers
 S046	keynote	Started	C2	SF-20	Canvas	0	0	0	11	refactor	It works on a page, which serves Desk Slides. A sheet has no page: the canvas of Desk Tables (tables/canvas.rs) draws outlines and edits nothing. 21 rows of Pages differ or are absent (B-124, B-170).	B-124 B-170	Alignment guides
 S047	keynote	Done	done	SF-64	Slides	4	6	1	0	adjust	Differ or are absent: KS-0124 Go To > Slide…; KS-1074 Move to the next slide; KS-1075 Move to the previous slide; and 3 more.	B-152 B-155 B-156	Go to slide
-S048	keynote	Partial	S1	SF-64	Slides	2	0	2	37	review	Not run on screen: KS-0275 The state of the menus with a text, a shape, an image, a table cell, a; KS-1395 Images dragged from the file manager to the slide navigator or the lig.	B-157	Add, duplicate, delete slides
+S048	keynote	Partial	S1	SF-64	Slides	2	0	1	38	review	Not run on screen: KS-0275 The state of the menus with a text, a shape, an image, a table cell, a.	B-157	Add, duplicate, delete slides
 S049	keynote	Partial	S1	SF-64	Slides	4	0	0	1	reusable	Every row of the survey that cites it was seen to work.	-	Skip slide
 S051	keynote	Partial	S1	SF-64	Slides	0	0	0	3	review	No row of the survey cites it as seen to work.	-	Slide size
 S063	keynote	Started	C3	SF-34	Text	0	0	0	42	adjust	The app does not use it yet, so it takes the mark of its function. 15 rows of Pages differ or are absent (B-125).	B-125	Text selection
