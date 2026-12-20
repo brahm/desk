@@ -6357,6 +6357,10 @@ msgstr ""
 msgid "_More Fields"
 msgstr ""
 
+#: crates/desk-ui/src/mail_merge.rs:186
+msgid "More _Fields"
+msgstr ""
+
 #: crates/desk-ui/src/mail_merge.rs:116
 msgid "Choose where the data come from first."
 msgstr ""
@@ -9791,21 +9795,12 @@ msgstr ""
 msgid "To turn off change tracking, you must accept or reject all changes."
 msgstr ""
 
-#: crates/desk-ui/src/window.rs:6194
-msgid "_Writing Tools"
-msgstr ""
 
-#: crates/desk-ui/src/window.rs:6195
-msgid "T_ransformations"
-msgstr ""
 
 #: crates/desk-ui/src/window.rs:6196
 msgid "Su_bstitutions"
 msgstr ""
 
-#: crates/desk-ui/src/window.rs:6198
-msgid "_Arrange"
-msgstr ""
 
 #: crates/desk-ui/src/window.rs:6436
 msgid "{name} copy"
@@ -10277,3 +10272,19 @@ msgid "Left out {what}, in {n} paragraph."
 msgid_plural "Left out {what}, in {n} paragraphs."
 msgstr[0] ""
 msgstr[1] ""
+
+#: crates/desk-ui/src/window.rs
+msgid "_Look Up"
+msgstr ""
+
+#: crates/desk-ui/src/window.rs
+msgid "_Font"
+msgstr ""
+
+#: crates/desk-ui/src/window.rs
+msgid "Add _Link…"
+msgstr ""
+
+#: crates/desk-ui/src/window.rs
+msgid "Add _Bookmark"
+msgstr ""

@@ -843,7 +843,7 @@ msgstr "Rad _over"
 
 #: crates/desk-tables/src/menus.rs:55
 msgid "Row _Below"
-msgstr "_Rad under"
+msgstr "Ra_d under"
 
 #: crates/desk-tables/src/menus.rs:56
 msgid "Column B_efore"
@@ -2143,7 +2143,7 @@ msgstr "Gjer om"
 
 #: crates/desk-ui/src/commands.rs:445 crates/desk-ui/src/commands.rs:980
 msgid "Cu_t"
-msgstr "Kl_ypp ut"
+msgstr "Klypp _ut"
 
 #: crates/desk-ui/src/commands.rs:445 crates/desk-ui/src/undo_names.rs:204
 msgid "Cut"
@@ -2164,7 +2164,7 @@ msgstr "Lim inn"
 
 #: crates/desk-ui/src/commands.rs:447 crates/desk-ui/src/commands.rs:982
 msgid "_Paste"
-msgstr "_Lim inn"
+msgstr "Lim _inn"
 
 #: crates/desk-ui/src/commands.rs:451
 msgid "Paste and match style"
@@ -2305,7 +2305,7 @@ msgstr "Vel eit bilete, ein film eller ein lyd"
 
 #: crates/desk-ui/src/commands.rs:627 crates/desk-ui/src/window/header.rs:285
 msgid "_Image, Movie or Sound…"
-msgstr "_Bilete, film eller lyd…"
+msgstr "Bilete, film elle_r lyd…"
 
 #: crates/desk-ui/src/commands.rs:628 crates/desk-ui/src/fill_rows.rs:163
 msgid "Choose…"
@@ -2362,7 +2362,7 @@ msgstr "Grupper"
 
 #: crates/desk-ui/src/commands.rs:685
 msgid "_Group"
-msgstr "_Grupper"
+msgstr "Gru_pper"
 
 #: crates/desk-ui/src/commands.rs:688 crates/desk-ui/src/undo_names.rs:284
 msgid "Ungroup"
@@ -2370,7 +2370,7 @@ msgstr "Del opp gruppe"
 
 #: crates/desk-ui/src/commands.rs:693
 msgid "_Ungroup"
-msgstr "D_el opp gruppe"
+msgstr "Del _opp gruppe"
 
 #: crates/desk-ui/src/commands.rs:694
 msgid "Lock"
@@ -2386,7 +2386,7 @@ msgstr "Lås opp"
 
 #: crates/desk-ui/src/commands.rs:702
 msgid "U_nlock"
-msgstr "Lås _opp"
+msgstr "L_ås opp"
 
 #: crates/desk-ui/src/commands.rs:704
 msgid "Nudge the selected objects"
@@ -2694,7 +2694,7 @@ msgstr "Ne_ste note"
 
 #: crates/desk-ui/src/commands.rs:839
 msgid "Pre_vious Note"
-msgstr "Fø_rre note"
+msgstr "F_ørre note"
 
 #: crates/desk-ui/src/commands.rs:840
 msgid "Update Table of C_ontents"
@@ -2702,11 +2702,11 @@ msgstr "Opp_dater innhaldsliste"
 
 #: crates/desk-ui/src/commands.rs:841
 msgid "_Bookmark"
-msgstr "Bo_kmerke"
+msgstr "B_okmerke"
 
 #: crates/desk-ui/src/commands.rs:844
 msgid "Manage Bookmark _Suggestions"
-msgstr "Handsam b_okmerkeforslag"
+msgstr "Handsam _bokmerkeforslag"
 
 #: crates/desk-ui/src/commands.rs:846
 msgid "Add Link…"
@@ -2818,7 +2818,7 @@ msgstr "Spegelvend _vassrett"
 
 #: crates/desk-ui/src/commands.rs:872
 msgid "Flip _Vertically"
-msgstr "S_pegelvend loddrett"
+msgstr "Sp_egelvend loddrett"
 
 #: crates/desk-ui/src/commands.rs:873
 msgid "Make _Editable"
@@ -2838,7 +2838,7 @@ msgstr "Tilba_kestill tekst- og objekthandtak"
 
 #: crates/desk-ui/src/commands.rs:880
 msgid "Un_mask"
-msgstr "Fjer_n maske"
+msgstr "Fjern _maske"
 
 #: crates/desk-ui/src/commands.rs:881 crates/desk-ui/src/undo_names.rs:115
 msgid "Break Apart"
@@ -2863,7 +2863,7 @@ msgstr "Flytt t_il side"
 
 #: crates/desk-ui/src/commands.rs:888
 msgid "Make Background Objects _Selectable"
-msgstr "Gjer bakgrunnsobjekt _merkbare"
+msgstr "Gjer bakgru_nnsobjekt merkbare"
 
 #: crates/desk-ui/src/commands.rs:892
 msgid "Make Master _Objects Selectable"
@@ -2904,7 +2904,7 @@ msgstr "Vis alltid fil_etternamn"
 
 #: crates/desk-ui/src/commands.rs:906
 msgid "Use as _Sender Field"
-msgstr "_Bruk som avsendarfelt"
+msgstr "Bruk s_om avsendarfelt"
 
 #: crates/desk-ui/src/commands.rs:907
 msgid "Fill With _My Card"
@@ -2932,7 +2932,7 @@ msgstr "S_por endringar"
 
 #: crates/desk-ui/src/commands.rs:916
 msgid "Acc_ept Change"
-msgstr "_Godta endring"
+msgstr "Godta end_ring"
 
 #: crates/desk-ui/src/commands.rs:917
 msgid "Re_ject Change"
@@ -3000,7 +3000,7 @@ msgstr "_Høgre mot venstre"
 
 #: crates/desk-ui/src/commands.rs:942
 msgid "_Instant Alpha"
-msgstr "_Augneblinkeleg alfa"
+msgstr "Aug_neblinkeleg alfa"
 
 #: crates/desk-ui/src/commands.rs:943
 msgid "Reapply _Defaults to Selection"
@@ -3128,7 +3128,7 @@ msgstr "Ekskluder figurar"
 
 #: crates/desk-ui/src/commands.rs:992
 msgid "_Ignore Spelling"
-msgstr "_Ignorer staving"
+msgstr "Ignorer st_aving"
 
 #: crates/desk-ui/src/commands.rs:993
 msgid "_Learn Spelling"
@@ -3136,11 +3136,11 @@ msgstr "Lær _staving"
 
 #: crates/desk-ui/src/commands.rs:994
 msgid "Never _Hyphenate"
-msgstr "Aldri _orddel"
+msgstr "Al_dri orddel"
 
 #: crates/desk-ui/src/commands.rs:995
 msgid "Allow _Hyphenation"
-msgstr "Tillat _orddeling"
+msgstr "Tillat or_ddeling"
 
 #: crates/desk-ui/src/commands.rs:996
 msgid "Set Pass_word…"
@@ -3297,7 +3297,7 @@ msgstr "Merk tekst og vel Kommentar for å leggja til ein."
 
 #: crates/desk-ui/src/comments_page.rs:223
 msgid "_Add Comment"
-msgstr "_Legg til kommentar"
+msgstr "Le_gg til kommentar"
 
 #: crates/desk-ui/src/comments_page.rs:226
 msgid "Comment on the selection, or on the word at the cursor"
@@ -9926,13 +9926,10 @@ msgstr ""
 msgid "_Writing Tools"
 msgstr "Skri_veverktøy"
 
-#: crates/desk-ui/src/window.rs:6195
-msgid "T_ransformations"
-msgstr "T_ransformasjonar"
 
 #: crates/desk-ui/src/window.rs:6196
 msgid "Su_bstitutions"
-msgstr "_Utbytingar"
+msgstr "Utb_ytingar"
 
 #: crates/desk-ui/src/window.rs:6198
 msgid "_Arrange"
@@ -10543,3 +10540,19 @@ msgstr[1] "Utelét {what}, i {n} avsnitt."
 
 #~ msgid "{author}, {date}"
 #~ msgstr "{author}, {date}"
+
+#: crates/desk-ui/src/window.rs
+msgid "_Font"
+msgstr "Skri_ft"
+
+#: crates/desk-ui/src/window.rs
+msgid "_Look Up"
+msgstr ""
+
+#: crates/desk-ui/src/window.rs
+msgid "Add _Link…"
+msgstr ""
+
+#: crates/desk-ui/src/window.rs
+msgid "Add _Bookmark"
+msgstr ""

@@ -808,7 +808,7 @@ msgstr "_Radbryt text i cell"
 
 #: crates/desk-tables/src/main.rs:152
 msgid "_Merge Cells"
-msgstr "_Slå ihop celler"
+msgstr "Sl_å ihop celler"
 
 #: crates/desk-tables/src/main.rs:153
 msgid "_Copy Style"
@@ -2143,7 +2143,7 @@ msgstr "Gör om"
 
 #: crates/desk-ui/src/commands.rs:445 crates/desk-ui/src/commands.rs:980
 msgid "Cu_t"
-msgstr "K_lipp ut"
+msgstr "Kli_pp ut"
 
 #: crates/desk-ui/src/commands.rs:445 crates/desk-ui/src/undo_names.rs:204
 msgid "Cut"
@@ -2156,7 +2156,7 @@ msgstr "Kopiera"
 #: crates/desk-ui/src/commands.rs:446 crates/desk-ui/src/commands.rs:981
 #: crates/desk-ui/src/warnings.rs:82
 msgid "_Copy"
-msgstr "K_opiera"
+msgstr "_Kopiera"
 
 #: crates/desk-ui/src/commands.rs:447 crates/desk-ui/src/undo_names.rs:141
 msgid "Paste"
@@ -2172,7 +2172,7 @@ msgstr "Klistra in och matcha stil"
 
 #: crates/desk-ui/src/commands.rs:456
 msgid "Paste and _Match Style"
-msgstr "Klistra in oc_h matcha stil"
+msgstr "Klistra in och _matcha stil"
 
 #: crates/desk-ui/src/commands.rs:459
 msgid "Select all"
@@ -2297,7 +2297,7 @@ msgstr "_Kontrollera dokumentet nu"
 
 #: crates/desk-ui/src/commands.rs:617
 msgid "Dupl_icate"
-msgstr "Du_plicera"
+msgstr "Dupli_cera"
 
 #: crates/desk-ui/src/commands.rs:622
 msgid "Choose an image, movie or sound"
@@ -2330,7 +2330,7 @@ msgstr "Lägg längst fram"
 
 #: crates/desk-ui/src/commands.rs:653
 msgid "Bring to _Front"
-msgstr "Lägg lä_ngst fram"
+msgstr "L_ägg längst fram"
 
 #: crates/desk-ui/src/commands.rs:656
 msgid "Bring forward"
@@ -2386,7 +2386,7 @@ msgstr "Lås upp"
 
 #: crates/desk-ui/src/commands.rs:702
 msgid "U_nlock"
-msgstr "Lå_s upp"
+msgstr "L_ås upp"
 
 #: crates/desk-ui/src/commands.rs:704
 msgid "Nudge the selected objects"
@@ -2892,11 +2892,11 @@ msgstr "Inga gissningar hittades"
 
 #: crates/desk-ui/src/commands.rs:900
 msgid "_Automatically Update on Open"
-msgstr "Uppdatera _automatiskt vid öppning"
+msgstr "Upp_datera automatiskt vid öppning"
 
 #: crates/desk-ui/src/commands.rs:901
 msgid "Show _Directory Path"
-msgstr "Visa _katalogsökväg"
+msgstr "Visa katalogsökv_äg"
 
 #: crates/desk-ui/src/commands.rs:904
 msgid "Always Show File_name Extension"
@@ -3000,7 +3000,7 @@ msgstr "_Höger till vänster"
 
 #: crates/desk-ui/src/commands.rs:942
 msgid "_Instant Alpha"
-msgstr "_Direktalfa"
+msgstr "D_irektalfa"
 
 #: crates/desk-ui/src/commands.rs:943
 msgid "Reapply _Defaults to Selection"
@@ -3136,11 +3136,11 @@ msgstr "Lä_r in stavning"
 
 #: crates/desk-ui/src/commands.rs:994
 msgid "Never _Hyphenate"
-msgstr "A_vstava aldrig"
+msgstr "_Avstava aldrig"
 
 #: crates/desk-ui/src/commands.rs:995
 msgid "Allow _Hyphenation"
-msgstr "Tillåt a_vstavning"
+msgstr "Till_åt avstavning"
 
 #: crates/desk-ui/src/commands.rs:996
 msgid "Set Pass_word…"
@@ -3297,7 +3297,7 @@ msgstr "Markera text och välj Kommentar för att lägga till en."
 
 #: crates/desk-ui/src/comments_page.rs:223
 msgid "_Add Comment"
-msgstr "_Lägg till kommentar"
+msgstr "Lägg till komm_entar"
 
 #: crates/desk-ui/src/comments_page.rs:226
 msgid "Comment on the selection, or on the word at the cursor"
@@ -9916,9 +9916,6 @@ msgstr ""
 msgid "_Writing Tools"
 msgstr "Skrivverkt_yg"
 
-#: crates/desk-ui/src/window.rs:6195
-msgid "T_ransformations"
-msgstr "Omvandlin_gar"
 
 #: crates/desk-ui/src/window.rs:6196
 msgid "Su_bstitutions"
@@ -10527,3 +10524,19 @@ msgstr[1] "Utelämnade {what}, i {n} stycken."
 
 #~ msgid "{author}, {date}"
 #~ msgstr "{author}, {date}"
+
+#: crates/desk-ui/src/window.rs
+msgid "_Font"
+msgstr "T_ypsnitt"
+
+#: crates/desk-ui/src/window.rs
+msgid "_Look Up"
+msgstr ""
+
+#: crates/desk-ui/src/window.rs
+msgid "Add _Link…"
+msgstr ""
+
+#: crates/desk-ui/src/window.rs
+msgid "Add _Bookmark"
+msgstr ""

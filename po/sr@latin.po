@@ -2169,7 +2169,7 @@ msgstr "Nalepi"
 
 #: crates/desk-ui/src/commands.rs:447 crates/desk-ui/src/commands.rs:982
 msgid "_Paste"
-msgstr "Na_lepi"
+msgstr "_Nalepi"
 
 #: crates/desk-ui/src/commands.rs:451
 msgid "Paste and match style"
@@ -2177,7 +2177,7 @@ msgstr "Nalepi i uskladi stil"
 
 #: crates/desk-ui/src/commands.rs:456
 msgid "Paste and _Match Style"
-msgstr "_Nalepi i uskladi stil"
+msgstr "Nalepi i uskladi s_til"
 
 #: crates/desk-ui/src/commands.rs:459
 msgid "Select all"
@@ -2359,7 +2359,7 @@ msgstr "Pošalji pozadi"
 
 #: crates/desk-ui/src/commands.rs:677
 msgid "Send to Bac_k"
-msgstr "_Pošalji pozadi"
+msgstr "Po_šalji pozadi"
 
 #: crates/desk-ui/src/commands.rs:680 crates/desk-ui/src/undo_names.rs:265
 msgid "Group"
@@ -2391,7 +2391,7 @@ msgstr "Otključaj"
 
 #: crates/desk-ui/src/commands.rs:702
 msgid "U_nlock"
-msgstr "Ot_ključaj"
+msgstr "Otklju_čaj"
 
 #: crates/desk-ui/src/commands.rs:704
 msgid "Nudge the selected objects"
@@ -2485,7 +2485,7 @@ msgstr "Novi slajd"
 
 #: crates/desk-ui/src/commands.rs:781
 msgid "_New Slide"
-msgstr "_Novi slajd"
+msgstr "Novi _slajd"
 
 #: crates/desk-ui/src/commands.rs:784
 #, fuzzy
@@ -2823,11 +2823,11 @@ msgstr "P_revrni vodoravno"
 
 #: crates/desk-ui/src/commands.rs:872
 msgid "Flip _Vertically"
-msgstr "Pre_vrni uspravno"
+msgstr "Prevrni uspravn_o"
 
 #: crates/desk-ui/src/commands.rs:873
 msgid "Make _Editable"
-msgstr "_Omogući uređivanje"
+msgstr "Omogu_ći uređivanje"
 
 #: crates/desk-ui/src/commands.rs:874
 msgid "Smoo_th Path"
@@ -2901,7 +2901,7 @@ msgstr "_Samostalno ažuriraj pri otvaranju"
 
 #: crates/desk-ui/src/commands.rs:901
 msgid "Show _Directory Path"
-msgstr "Prikaži putanju _fascikle"
+msgstr "Prik_aži putanju fascikle"
 
 #: crates/desk-ui/src/commands.rs:904
 msgid "Always Show File_name Extension"
@@ -2913,7 +2913,7 @@ msgstr "Kori_sti kao polje pošiljaoca"
 
 #: crates/desk-ui/src/commands.rs:907
 msgid "Fill With _My Card"
-msgstr "Popu_ni mojom karticom"
+msgstr "Popuni mojom _karticom"
 
 #: crates/desk-ui/src/commands.rs:908
 msgid "Single _Line Address"
@@ -2925,7 +2925,7 @@ msgstr "_Fontovi…"
 
 #: crates/desk-ui/src/commands.rs:910
 msgid "P_honetic Guide Text…"
-msgstr "_Tekst fonetskog vodiča…"
+msgstr "Tekst fonetskog vod_iča…"
 
 #: crates/desk-ui/src/commands.rs:913
 msgid "_Remove Phonetic Guide Text"
@@ -2937,7 +2937,7 @@ msgstr "Pr_ati izmene"
 
 #: crates/desk-ui/src/commands.rs:916
 msgid "Acc_ept Change"
-msgstr "_Prihvati izmenu"
+msgstr "Prihvati izmen_u"
 
 #: crates/desk-ui/src/commands.rs:917
 msgid "Re_ject Change"
@@ -3005,7 +3005,7 @@ msgstr "_Zdesna nalevo"
 
 #: crates/desk-ui/src/commands.rs:942
 msgid "_Instant Alpha"
-msgstr "_Trenutna providnost"
+msgstr "Tren_utna providnost"
 
 #: crates/desk-ui/src/commands.rs:943
 msgid "Reapply _Defaults to Selection"
@@ -3137,15 +3137,15 @@ msgstr "_Zanemari pravopis"
 
 #: crates/desk-ui/src/commands.rs:993
 msgid "_Learn Spelling"
-msgstr "N_auči pravopis"
+msgstr "Nau_či pravopis"
 
 #: crates/desk-ui/src/commands.rs:994
 msgid "Never _Hyphenate"
-msgstr "Nika_d ne rastavljaj"
+msgstr "Nikad ne rasta_vljaj"
 
 #: crates/desk-ui/src/commands.rs:995
 msgid "Allow _Hyphenation"
-msgstr "_Dozvoli rastavljanje"
+msgstr "Dozvoli _rastavljanje"
 
 #: crates/desk-ui/src/commands.rs:996
 msgid "Set Pass_word…"
@@ -3169,7 +3169,7 @@ msgstr "O pro_gramu {app}"
 
 #: crates/desk-ui/src/commands.rs:1005
 msgid "_Align Objects"
-msgstr "Poravna_j objekte"
+msgstr "Poravnaj obje_kte"
 
 #: crates/desk-ui/src/commands.rs:1006
 msgid "Mask with S_hape"
@@ -3218,7 +3218,7 @@ msgstr "Stil pasusa"
 
 #: crates/desk-ui/src/commands.rs:1017
 msgid "C_haracter Style"
-msgstr "S_til znakova"
+msgstr "Sti_l znakova"
 
 #: crates/desk-ui/src/commands.rs:1018
 msgid "L_ist"
@@ -3302,7 +3302,7 @@ msgstr "Izaberite tekst i odaberite „Komentar“ da biste ga dodali."
 
 #: crates/desk-ui/src/comments_page.rs:223
 msgid "_Add Comment"
-msgstr "_Dodaj komentar"
+msgstr "D_odaj komentar"
 
 #: crates/desk-ui/src/comments_page.rs:226
 msgid "Comment on the selection, or on the word at the cursor"
@@ -7857,7 +7857,7 @@ msgstr[3] "{n} komentar"
 
 #: crates/desk-ui/src/review_bar.rs:205
 msgid "Author _Color"
-msgstr "_Boja autora"
+msgstr "Boja _autora"
 
 #: crates/desk-ui/src/review_bar.rs:210
 msgid "Turn _Off Tracking"
@@ -9937,9 +9937,6 @@ msgstr ""
 msgid "_Writing Tools"
 msgstr "Ala_ti za pisanje"
 
-#: crates/desk-ui/src/window.rs:6195
-msgid "T_ransformations"
-msgstr "_Preoblikovanja"
 
 #: crates/desk-ui/src/window.rs:6196
 msgid "Su_bstitutions"
@@ -10549,3 +10546,19 @@ msgstr[3] "Izostavljeno: {what}, u {n} pasusu."
 
 #~ msgid "{author}, {date}"
 #~ msgstr "{author}, {date}"
+
+#: crates/desk-ui/src/window.rs
+msgid "_Font"
+msgstr "_Font"
+
+#: crates/desk-ui/src/window.rs
+msgid "_Look Up"
+msgstr ""
+
+#: crates/desk-ui/src/window.rs
+msgid "Add _Link…"
+msgstr ""
+
+#: crates/desk-ui/src/window.rs
+msgid "Add _Bookmark"
+msgstr ""

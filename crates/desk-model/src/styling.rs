@@ -123,6 +123,9 @@ pub struct Overrides {
     pub character: bool,
     /// Whether a list item has a level of its own over its list style.
     pub list: bool,
+    /// Whether text sets attributes over its character style, or over
+    /// none: what a new character style from the selection would keep.
+    pub text: bool,
 }
 
 impl Document {
@@ -345,6 +348,7 @@ impl Document {
             .is_empty();
             let mut look = |style: Option<StyleId>, attrs: &CharAttrs| {
                 if !attrs.without_field().is_empty() {
+                    overrides.text = true;
                     if style.is_some() {
                         overrides.character = true;
                     } else {

@@ -240,6 +240,9 @@ pub struct DocumentWindow {
     /// What is selected and what the document has, which the rules of the
     /// commands read; none without a document of pages.
     command_state: Cell<Option<commands::State>>,
+    /// The context menu of the document area, whose menu follows what
+    /// is selected when it opens (B-168 AC-12).
+    context_popover: RefCell<Option<gtk::PopoverMenu>>,
     /// The rules of the commands of the app, by action.
     rules: std::collections::HashMap<String, commands::When>,
     /// The pages of the navigation sidebar, and the actions that show
@@ -994,6 +997,7 @@ impl DocumentWindow {
                 .collect(),
             wanted: RefCell::default(),
             command_state: Cell::new(None),
+            context_popover: RefCell::new(None),
             rules: profile.rules(),
             area,
             nav_pages,
@@ -2248,6 +2252,9 @@ impl DocumentWindow {
             templates: editor.editing_page_templates(),
             phonetic: text && editor.phonetic_guide().is_some(),
             merge_fields: editor.has_merge_fields(),
+            // shortcut: reads every run of the selection, linear, keep a
+            // flag of the edits once a long selection makes typing slow.
+            text_overrides: state.objects == 0 && editor.overrides().text,
             ..state
         })
     }
@@ -6067,15 +6074,8 @@ impl DocumentWindow {
 
     /// A menu of the document at the pointer, on a secondary click or the
     /// Menu key (INT-21).
-    fn connect_context_menu(&self) {
-        let ContextMenu {
-            menu,
-            guesses,
-            hyphenation,
-            field,
-            undo,
-        } = context_menu(self.slides.is_some());
-        let popover = gtk::PopoverMenu::from_model(Some(&menu));
+    fn connect_context_menu(self: &Rc<Self>) {
+        let popover = gtk::PopoverMenu::from_model(None::<&gio::MenuModel>);
         popover.set_parent(self.view.area());
         let child = popover.clone();
         self.view.area().connect_destroy(move |_| child.unparent());
@@ -6085,40 +6085,31 @@ impl DocumentWindow {
         let click = gtk::GestureClick::builder()
             .button(gdk::BUTTON_SECONDARY)
             .build();
-        let menu_popover = popover.downgrade();
-        let editor = self.editor.clone();
-        let menu_guesses = guesses.clone();
-        let menu_hyphenation = hyphenation.clone();
-        let menu_field = field.clone();
-        let menu_undo = undo.clone();
-        let area = self.view.area().downgrade();
+        let weak = Rc::downgrade(self);
         click.connect_pressed(move |gesture, _, x, y| {
-            if let Some(popover) = menu_popover.upgrade() {
-                gesture.set_state(gtk::EventSequenceState::Claimed);
-                let editor = editor.borrow().clone();
-                fill_guesses(
-                    &menu_guesses,
-                    editor.as_ref().and_then(|e| e.mistake_at(x, y)),
-                );
-                fill_hyphenation(&menu_hyphenation, editor.as_ref());
-                fill_undo(&menu_undo, editor.as_ref());
-                if let Some(editor) = &editor {
-                    editor.select_field_at(x, y);
-                }
-                if let Some(window) = area.upgrade().as_ref().and_then(window_of) {
-                    fill_field(&menu_field, &window, editor.as_ref());
-                }
-                popover.set_pointing_to(Some(&gdk::Rectangle::new(x as i32, y as i32, 1, 1)));
-                popover.popup();
+            let Some(this) = weak.upgrade() else {
+                return;
+            };
+            gesture.set_state(gtk::EventSequenceState::Claimed);
+            let editor = this.editor();
+            // What the click lands on is selected first, as in Pages.
+            if let Some(editor) = &editor
+                && !editor.select_object_at(x, y)
+            {
+                editor.select_field_at(x, y);
             }
+            let mistake = editor.as_ref().and_then(|e| e.mistake_at(x, y));
+            this.open_context_menu(mistake, (x, y));
         });
         self.view.area().add_controller(click);
 
         let keys = gtk::EventControllerKey::new();
-        let menu_popover = popover.downgrade();
-        let area = self.view.area().downgrade();
-        let editor = self.editor.clone();
+        let weak = Rc::downgrade(self);
         keys.connect_key_pressed(move |_, key, keycode, modifiers| {
+            let Some(this) = weak.upgrade() else {
+                return glib::Propagation::Proceed;
+            };
+            let editor = this.editor();
             // The shortcuts of styles: Ctrl+1 to Ctrl+8 in place of F1 to
             // F8 of Pages, with Shift to drop the formatting set over the
             // style in place of Option, since GNOME keeps F1 for Help and
@@ -6127,7 +6118,7 @@ impl DocumentWindow {
             let shift = control | gdk::ModifierType::SHIFT_MASK;
             if (modifiers == control || modifiers == shift)
                 && let Some(n) = style_key(key, keycode)
-                && let Some(editor) = editor.borrow().clone()
+                && let Some(editor) = &editor
                 && let Some(style) = editor.styles().by_shortcut(n).map(desk_model::Style::id)
             {
                 editor.apply_style(style, modifiers == shift);
@@ -6135,36 +6126,67 @@ impl DocumentWindow {
             }
             let menu_key = key == gdk::Key::Menu
                 || (key == gdk::Key::F10 && modifiers == gdk::ModifierType::SHIFT_MASK);
-            if let (true, Some(popover), Some(area)) =
-                (menu_key, menu_popover.upgrade(), area.upgrade())
-            {
-                let current = editor.borrow().clone();
-                let preferences = preferences::get();
-                fill_guesses(
-                    &guesses,
-                    current.as_ref().and_then(|e| {
-                        e.selected_mistake(preferences.check_spelling, preferences.proofread)
-                    }),
-                );
-                fill_hyphenation(&hyphenation, current.as_ref());
-                fill_undo(&undo, current.as_ref());
-                if let Some(window) = window_of(&area) {
-                    fill_field(&field, &window, current.as_ref());
-                }
-                // At the middle of the visible area.
-                let (width, height) = (area.width() / 2, area.height() / 3);
-                popover.set_pointing_to(Some(&gdk::Rectangle::new(width, height, 1, 1)));
-                popover.popup();
-                return glib::Propagation::Stop;
+            if !menu_key {
+                return glib::Propagation::Proceed;
             }
-            glib::Propagation::Proceed
+            let preferences = preferences::get();
+            let mistake = editor.as_ref().and_then(|e| {
+                e.selected_mistake(preferences.check_spelling, preferences.proofread)
+            });
+            // At the cursor when it is in sight, or at the middle of the
+            // visible area.
+            let area = this.view.area();
+            let (width, height) = (f64::from(area.width()), f64::from(area.height()));
+            let at = editor
+                .as_ref()
+                .and_then(|e| e.caret_on_area())
+                .filter(|&(x, y)| (0.0..=width).contains(&x) && (0.0..=height).contains(&y))
+                .unwrap_or((width / 2.0, height / 3.0));
+            this.open_context_menu(mistake, at);
+            glib::Propagation::Stop
         });
         self.view.area().add_controller(keys);
+        *self.context_popover.borrow_mut() = Some(popover);
+    }
+
+    /// Opens at `(x, y)` the context menu of what is selected, filled for
+    /// it (B-168 AC-12).
+    fn open_context_menu(
+        &self,
+        mistake: Option<(crate::spelling::Mistake, String)>,
+        (x, y): (f64, f64),
+    ) {
+        let Some(popover) = self.context_popover.borrow().clone() else {
+            return;
+        };
+        self.apply_rules();
+        let editor = self.editor();
+        let state = self.command_state.get().unwrap_or_default();
+        let cells = editor
+            .as_ref()
+            .is_some_and(|e| e.selected_cells().is_some());
+        let slides = self.slides.is_some();
+        let menu = match ContextKind::of(&state, cells) {
+            ContextKind::Text => {
+                let menu = context_menu(slides);
+                fill_guesses(&menu.guesses, mistake);
+                fill_hyphenation(&menu.hyphenation, editor.as_ref());
+                fill_change(&menu.change, editor.as_ref());
+                if let Some(window) = window_of(self.view.area()) {
+                    fill_field(&menu.field, &window, editor.as_ref());
+                }
+                menu.menu
+            }
+            ContextKind::Cells => cells_menu(slides),
+            ContextKind::Objects => objects_menu(&state),
+            ContextKind::Page => page_menu(slides),
+        };
+        popover.set_menu_model(Some(&menu));
+        popover.set_pointing_to(Some(&gdk::Rectangle::new(x as i32, y as i32, 1, 1)));
+        popover.popup();
     }
 }
 
-/// Fills the section of the context menu with Undo and Redo, named by the
-/// changes they take back and bring back, as in Pages (DOC-12).
 impl FramePage for DocumentWindow {
     fn actions(&self) -> gio::ActionGroup {
         self.actions.clone().upcast()
@@ -6223,9 +6245,39 @@ fn when_shown<W: IsA<gtk::Widget> + Clone>(widget: &W, f: impl FnOnce(&W) + 'sta
     handler.set(Some(id));
 }
 
-/// The context menu of text, with its sections that are filled as it
-/// opens: the guesses of a mistake, hyphenation, the field at the cursor,
-/// and Undo and Redo.
+/// The kinds of selection that have a context menu of their own, as in
+/// Pages (B-168 AC-12, SF-33).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum ContextKind {
+    /// The cursor or a selection in text.
+    Text,
+    /// Cells of a table.
+    Cells,
+    /// One object or more.
+    Objects,
+    /// A page or a slide with nothing on it selected.
+    Page,
+}
+
+impl ContextKind {
+    /// The kind of what is selected.
+    fn of(state: &commands::State, cells: bool) -> Self {
+        if state.objects > 0 {
+            ContextKind::Objects
+        } else if cells {
+            ContextKind::Cells
+        } else if state.in_text {
+            ContextKind::Text
+        } else {
+            ContextKind::Page
+        }
+    }
+}
+
+/// The context menu of text, as screen `66-menu-context` draws it, with
+/// the sections that are filled as it opens: the guesses of a mistake,
+/// hyphenation, the field at the cursor, and the tracked change at the
+/// selection.
 fn context_menu(slides: bool) -> ContextMenu {
     let menu = gio::Menu::new();
     // The guesses for a misspelled word or a mistake, filled when the
@@ -6238,52 +6290,49 @@ fn context_menu(slides: bool) -> ContextMenu {
     // The format of the field at the cursor (EST-27).
     let field = gio::Menu::new();
     menu.append_section(None, &field);
-    // Undo and Redo, with the name of the change, filled when the menu
-    // opens (DOC-12).
-    let undo = gio::Menu::new();
-    menu.append_section(None, &undo);
+    // Accept and Reject on a tracked change (PS-2121).
+    let change = gio::Menu::new();
+    menu.append_section(None, &change);
     let edit = gio::Menu::new();
     edit.append_item(&commands::item("win.cut"));
     edit.append_item(&commands::item("win.copy"));
     edit.append_item(&commands::item("win.paste"));
-    edit.append_item(&commands::item("win.duplicate-objects"));
     edit.append_item(&commands::item("win.paste-match-style"));
-    edit.append_item(&commands::item("win.select-all"));
-    edit.append_item(&commands::item("win.deselect-all"));
     menu.append_section(None, &edit);
-    // Desk Slides has its comments with phase C3 (S158).
-    if !slides {
-        let comments = gio::Menu::new();
-        comments.append_item(&commands::item("win.insert-highlight"));
-        comments.append_item(&commands::item("win.remove-comments"));
-        menu.append_section(None, &comments);
-    }
-    let format = gio::Menu::new();
-    format.append_item(&commands::item("win.bold"));
-    format.append_item(&commands::item("win.italic"));
-    format.append_item(&commands::item("win.underline"));
-    menu.append_section(None, &format);
-    let style = gio::Menu::new();
-    style.append_item(&commands::item("win.copy-paragraph-style"));
-    style.append_item(&commands::item("win.copy-character-style"));
-    style.append_item(&commands::item("win.paste-style"));
-    menu.append_section(None, &style);
     let tools = gio::Menu::new();
-    tools.append_submenu(Some(&tr("_Writing Tools")), &writing_tools_menu());
-    tools.append_submenu(Some(&tr("T_ransformations")), &transformations_menu());
-    tools.append_submenu(Some(&tr("Su_bstitutions")), &substitutions_menu());
+    tools.append_submenu(Some(&tr("_Look Up")), &writing_tools_menu());
     tools.append_submenu(Some(&tr("Spe_lling and Grammar")), &spelling_menu());
-    tools.append_submenu(Some(&tr("_Arrange")), &objects::arrange_menu());
+    tools.append_submenu(Some(&tr("Su_bstitutions")), &substitutions_menu());
     menu.append_section(None, &tools);
-    let page = gio::Menu::new();
-    page.append_item(&commands::item("win.delete-page"));
-    menu.append_section(None, &page);
+    let add = gio::Menu::new();
+    // Named as the menu of Pages names them, and as mockup 66 draws them.
+    add.append_item(&commands::item_as("win.insert-link", &tr("Add _Link…")));
+    // Desk Slides has its bookmarks and comments with phase C3 (S158).
+    if !slides {
+        add.append_item(&commands::item_as(
+            "win.insert-bookmark",
+            &tr("Add _Bookmark"),
+        ));
+        add.append_item(&commands::item_as(
+            "win.insert-comment",
+            &tr("_Add Comment"),
+        ));
+    }
+    menu.append_section(None, &add);
+    let font = gio::Menu::new();
+    font.append_item(&commands::item("win.bold"));
+    font.append_item(&commands::item("win.italic"));
+    font.append_item(&commands::item("win.underline"));
+    font.append_item(&commands::item("win.strikethrough"));
+    let format = gio::Menu::new();
+    format.append_submenu(Some(&tr("_Font")), &font);
+    menu.append_section(None, &format);
     ContextMenu {
         menu,
         guesses,
         hyphenation,
         field,
-        undo,
+        change,
     }
 }
 
@@ -6293,21 +6342,111 @@ struct ContextMenu {
     guesses: gio::Menu,
     hyphenation: gio::Menu,
     field: gio::Menu,
-    undo: gio::Menu,
+    change: gio::Menu,
 }
 
-fn fill_undo(menu: &gio::Menu, editor: Option<&TextEditor>) {
+/// Fills the section of the context menu with Accept and Reject Change
+/// when a tracked change is at the selection, or empties it.
+fn fill_change(menu: &gio::Menu, editor: Option<&TextEditor>) {
     menu.remove_all();
-    let undo = editor.and_then(TextEditor::undo_name);
-    let redo = editor.and_then(TextEditor::redo_name);
-    menu.append(
-        Some(&crate::undo_names::undo_label(undo.as_deref())),
-        Some("win.undo"),
-    );
-    menu.append(
-        Some(&crate::undo_names::redo_label(redo.as_deref())),
-        Some("win.redo"),
-    );
+    if editor.is_some_and(|e| !e.changes_at_selection().is_empty()) {
+        menu.append_item(&commands::item("win.accept-change"));
+        menu.append_item(&commands::item("win.reject-change"));
+    }
+}
+
+/// The context menu of cells of a table, as screen `66-menu-context` of
+/// Desk Tables draws it, with what tables in text have (PS-1038 to
+/// PS-1046): the rows and columns come with B-122.
+fn cells_menu(slides: bool) -> gio::Menu {
+    let edit = gio::Menu::new();
+    edit.append_item(&commands::item("win.cut"));
+    edit.append_item(&commands::item("win.copy"));
+    edit.append_item(&commands::item("win.paste"));
+    edit.append_item(&commands::item("win.paste-match-style"));
+    let cells = gio::Menu::new();
+    cells.append_item(&commands::item("win.table-merge-cells"));
+    cells.append_item(&commands::item("win.table-fill-down"));
+    cells.append_item(&commands::item("win.table-fill-right"));
+    let menu = gio::Menu::new();
+    menu.append_section(None, &edit);
+    menu.append_section(None, &cells);
+    if !slides {
+        let comment = gio::Menu::new();
+        comment.append_item(&commands::item_as(
+            "win.insert-comment",
+            &tr("_Add Comment"),
+        ));
+        menu.append_section(None, &comment);
+    }
+    menu
+}
+
+/// The context menu of objects, as screen `66-menu-context` of Desk
+/// Slides draws it, with the sections of the kinds selected: shapes,
+/// lines and text boxes, and images (PS-1016 to PS-1037, PS-1588 to
+/// PS-1650, PS-2067 to PS-2077, PS-2580).
+fn objects_menu(state: &commands::State) -> gio::Menu {
+    let edit = gio::Menu::new();
+    edit.append_item(&commands::item("win.cut"));
+    edit.append_item(&commands::item("win.copy"));
+    edit.append_item(&commands::item("win.paste"));
+    edit.append_item(&commands::item("win.duplicate-objects"));
+    let grouping = gio::Menu::new();
+    // Lock or Unlock, whichever applies, as Pages shows one of them.
+    for action in ["win.lock", "win.unlock"] {
+        let item = commands::item(action);
+        item.set_attribute_value("hidden-when", Some(&"action-disabled".to_variant()));
+        grouping.append_item(&item);
+    }
+    grouping.append_item(&commands::item("win.group"));
+    grouping.append_item(&commands::item("win.ungroup"));
+    let layers = gio::Menu::new();
+    layers.append_item(&commands::item("win.bring-to-front"));
+    layers.append_item(&commands::item("win.bring-forward"));
+    layers.append_item(&commands::item("win.send-backward"));
+    layers.append_item(&commands::item("win.send-to-back"));
+    let placing = objects::placing_menu();
+    let link = gio::Menu::new();
+    link.append_item(&commands::item_as("win.insert-link", &tr("Add _Link…")));
+    let menu = gio::Menu::new();
+    for section in [&edit, &grouping, &layers, &placing, &link] {
+        menu.append_section(None, section);
+    }
+    if state.shapes > 0 || state.text_box {
+        let shape = gio::Menu::new();
+        shape.append_item(&commands::item("win.make-editable"));
+        shape.append_item(&commands::item("win.break-apart"));
+        shape.append_item(&commands::item("win.save-to-my-shapes"));
+        menu.append_section(None, &shape);
+    }
+    if state.images > 0 {
+        let image = gio::Menu::new();
+        image.append_submenu(
+            Some(&commands::label("win.mask-with-shape")),
+            &objects::mask_menu(),
+        );
+        image.append_item(&commands::item("win.unmask"));
+        image.append_item(&commands::item("win.instant-alpha"));
+        menu.append_section(None, &image);
+    }
+    menu
+}
+
+/// The context menu of a page or a slide with nothing selected on it:
+/// Paste and Select All, and Delete Page in a page layout document.
+fn page_menu(slides: bool) -> gio::Menu {
+    let edit = gio::Menu::new();
+    edit.append_item(&commands::item("win.paste"));
+    edit.append_item(&commands::item("win.select-all"));
+    let menu = gio::Menu::new();
+    menu.append_section(None, &edit);
+    if !slides {
+        let page = gio::Menu::new();
+        page.append_item(&commands::item("win.delete-page"));
+        menu.append_section(None, &page);
+    }
+    menu
 }
 
 /// Fills the section of the context menu with the guesses for a mistake,
@@ -6545,8 +6684,7 @@ fn comments_page() -> adw::StatusPage {
         .build()
 }
 
-/// The Format menu that Search Commands finds and the context menu
-/// shows: fonts, colors and styles.
+/// The Format menu that Search Commands finds: fonts, colors and styles.
 pub(crate) fn format_menu() -> gio::Menu {
     let fonts = gio::Menu::new();
     fonts.append_item(&commands::item("win.fonts"));
@@ -6568,13 +6706,14 @@ pub(crate) fn format_menu() -> gio::Menu {
     menu
 }
 
-/// Select All and Deselect All, for the command search (VMI-01), the
-/// tracking of changes (REV-03), the transformations of the case (W054)
-/// and converting quotes (PXV-08).
+/// Select All and Deselect All, for the command search (VMI-01), Remove
+/// Highlights and Comments (W059), the tracking of changes (REV-03), the
+/// transformations of the case (W054) and converting quotes (PXV-08).
 pub(crate) fn edit_menu() -> gio::Menu {
     let menu = gio::Menu::new();
     menu.append_item(&commands::item("win.select-all"));
     menu.append_item(&commands::item("win.deselect-all"));
+    menu.append_item(&commands::item("win.remove-comments"));
     // Edit > Track Changes of Pages 15.4, which turns tracking off too
     // (REV-03).
     let tracking = gio::Menu::new();
@@ -6960,6 +7099,100 @@ mod tests {
         });
         match found {
             Some(found) => assert_eq!(found, ((true, true), (false, false))),
+            None => assert!(std::env::var_os("CI").is_none(), "no display in CI"),
+        }
+    }
+
+    /// The actions of a menu and of its sections and submenus.
+    fn actions_of(menu: &gio::MenuModel) -> Vec<String> {
+        let mut found = Vec::new();
+        for i in 0..menu.n_items() {
+            if let Some(action) = menu.item_attribute_value(i, "action", None) {
+                found.extend(action.str().map(str::to_owned));
+            }
+            for link in ["section", "submenu"] {
+                if let Some(inner) = menu.item_link(i, link) {
+                    found.extend(actions_of(&inner));
+                }
+            }
+        }
+        found
+    }
+
+    #[test]
+    fn b168_ac13_each_kind_of_selection_has_its_context_menu() {
+        // What is selected picks the menu: objects before cells, and
+        // cells before text.
+        let state = |objects, in_text| commands::State {
+            objects,
+            in_text,
+            ..Default::default()
+        };
+        assert_eq!(ContextKind::of(&state(1, true), true), ContextKind::Objects);
+        assert_eq!(ContextKind::of(&state(0, true), true), ContextKind::Cells);
+        assert_eq!(ContextKind::of(&state(0, true), false), ContextKind::Text);
+        assert_eq!(ContextKind::of(&state(0, false), false), ContextKind::Page);
+        // Each menu holds what applies to its kind, as mockup 66 draws.
+        let has = |menu: &gio::Menu, action: &str| {
+            actions_of(menu.upcast_ref()).iter().any(|a| a == action)
+        };
+        let text = context_menu(false).menu;
+        assert!(has(&text, "win.paste-match-style") && has(&text, "win.insert-comment"));
+        assert!(!has(&text, "win.undo") && !has(&text, "win.duplicate-objects"));
+        let cells = cells_menu(false);
+        assert!(has(&cells, "win.table-merge-cells") && has(&cells, "win.cut"));
+        let shapes = commands::State {
+            shapes: 1,
+            ..Default::default()
+        };
+        let objects = objects_menu(&shapes);
+        assert!(has(&objects, "win.duplicate-objects") && has(&objects, "win.bring-to-front"));
+        assert!(has(&objects, "win.make-editable") && !has(&objects, "win.unmask"));
+        let page = page_menu(false);
+        assert!(has(&page, "win.select-all") && !has(&page, "win.cut"));
+        // Desk Slides has no comments on text until phase C3 (S158).
+        assert!(!has(&context_menu(true).menu, "win.insert-comment"));
+    }
+
+    #[test]
+    fn b168_ac10_the_plus_of_character_styles_needs_text_over_its_style() {
+        // The + of Character Styles of Pages 16.0 is off until the text
+        // differs from its character style (PS-3267).
+        const PAGES: Profile = crate::profile::tests::profile("Pages", crate::ContainerKind::Pages);
+        let found = crate::with_gtk(|| {
+            let _ = adw::init();
+            let app = adw::Application::builder()
+                .application_id("br.com.brahm.Desk.CharacterStyleRuleTest")
+                .flags(gio::ApplicationFlags::NON_UNIQUE)
+                .build();
+            let _ = app.register(gio::Cancellable::NONE);
+            let document = DocumentWindow::new_window(&app, &PAGES);
+            document.new_from_blank();
+            let editor = document.editor().expect("a document");
+            let on = || {
+                document.apply_rules();
+                document.show_format();
+                document
+                    .window()
+                    .lookup_action("new-character-style")
+                    .is_some_and(|a| a.is_enabled())
+            };
+            editor.replace_selection("Typing", "one two");
+            editor.select_all();
+            let plain = on();
+            editor.set_character_attrs(
+                "Italic",
+                &desk_model::CharAttrs {
+                    italic: Some(true),
+                    ..desk_model::CharAttrs::default()
+                },
+            );
+            let italic = on();
+            document.window().destroy();
+            (plain, italic)
+        });
+        match found {
+            Some(found) => assert_eq!(found, (false, true)),
             None => assert!(std::env::var_os("CI").is_none(), "no display in CI"),
         }
     }

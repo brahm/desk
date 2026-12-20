@@ -807,7 +807,7 @@ msgstr "_Lilit Teks di Sel"
 
 #: crates/desk-tables/src/main.rs:152
 msgid "_Merge Cells"
-msgstr "_Gabungkan Sel"
+msgstr "Gabung_kan Sel"
 
 #: crates/desk-tables/src/main.rs:153
 msgid "_Copy Style"
@@ -2140,7 +2140,7 @@ msgstr "Ulangi"
 
 #: crates/desk-ui/src/commands.rs:445 crates/desk-ui/src/commands.rs:980
 msgid "Cu_t"
-msgstr "Po_tong"
+msgstr "P_otong"
 
 #: crates/desk-ui/src/commands.rs:445 crates/desk-ui/src/undo_names.rs:204
 msgid "Cut"
@@ -2359,7 +2359,7 @@ msgstr "Grupkan"
 
 #: crates/desk-ui/src/commands.rs:685
 msgid "_Group"
-msgstr "_Grupkan"
+msgstr "G_rupkan"
 
 #: crates/desk-ui/src/commands.rs:688 crates/desk-ui/src/undo_names.rs:284
 msgid "Ungroup"
@@ -2367,7 +2367,7 @@ msgstr "Pisahkan grup"
 
 #: crates/desk-ui/src/commands.rs:693
 msgid "_Ungroup"
-msgstr "_Pisahkan Grup"
+msgstr "Pisahkan _Grup"
 
 #: crates/desk-ui/src/commands.rs:694
 msgid "Lock"
@@ -2443,7 +2443,7 @@ msgstr "Komentari pilihan atau kata"
 #: crates/desk-ui/src/commands.rs:753 crates/desk-ui/src/review_bar.rs:76
 #: crates/desk-ui/src/window/header.rs:291
 msgid "Co_mment"
-msgstr "Ko_mentar"
+msgstr "Komenta_r"
 
 #: crates/desk-ui/src/commands.rs:756
 msgid "Next comment"
@@ -2691,7 +2691,7 @@ msgstr "Catatan Berikutn_ya"
 
 #: crates/desk-ui/src/commands.rs:839
 msgid "Pre_vious Note"
-msgstr "Catatan _Sebelumnya"
+msgstr "Catatan Sebelu_mnya"
 
 #: crates/desk-ui/src/commands.rs:840
 msgid "Update Table of C_ontents"
@@ -2819,7 +2819,7 @@ msgstr "Balik _Vertikal"
 
 #: crates/desk-ui/src/commands.rs:873
 msgid "Make _Editable"
-msgstr "J_adikan Dapat Disunting"
+msgstr "Jadikan _Dapat Disunting"
 
 #: crates/desk-ui/src/commands.rs:874
 msgid "Smoo_th Path"
@@ -2827,15 +2827,15 @@ msgstr "_Haluskan Jalur"
 
 #: crates/desk-ui/src/commands.rs:875
 msgid "Sha_rpen Path"
-msgstr "_Tajamkan Jalur"
+msgstr "Tajamka_n Jalur"
 
 #: crates/desk-ui/src/commands.rs:878
 msgid "_Reset Text and Object Handles"
-msgstr "Atur Ulang Pegangan _Teks dan Objek"
+msgstr "Atur Ula_ng Pegangan Teks dan Objek"
 
 #: crates/desk-ui/src/commands.rs:880
 msgid "Un_mask"
-msgstr "_Lepas Masker"
+msgstr "Lep_as Masker"
 
 #: crates/desk-ui/src/commands.rs:881 crates/desk-ui/src/undo_names.rs:115
 msgid "Break Apart"
@@ -2856,7 +2856,7 @@ msgstr "Pindahkan ke Master Bagian"
 
 #: crates/desk-ui/src/commands.rs:885
 msgid "Move to _Page"
-msgstr "Pi_ndahkan ke Halaman"
+msgstr "_Pindahkan ke Halaman"
 
 #: crates/desk-ui/src/commands.rs:888
 msgid "Make Background Objects _Selectable"
@@ -2873,7 +2873,7 @@ msgstr "Jadikan _Objek Induk Dapat Dipilih"
 
 #: crates/desk-ui/src/commands.rs:896 crates/desk-ui/src/review_bar.rs:81
 msgid "_Highlight"
-msgstr "So_rot"
+msgstr "_Sorot"
 
 #: crates/desk-ui/src/commands.rs:897
 msgid "_Remove Highlights and Comments"
@@ -2901,7 +2901,7 @@ msgstr "Selalu Tampil_kan Ekstensi Nama Berkas"
 
 #: crates/desk-ui/src/commands.rs:906
 msgid "Use as _Sender Field"
-msgstr "Gunakan s_ebagai Kolom Isian Pengirim"
+msgstr "Gun_akan sebagai Kolom Isian Pengirim"
 
 #: crates/desk-ui/src/commands.rs:907
 msgid "Fill With _My Card"
@@ -2909,7 +2909,7 @@ msgstr "Isi _dengan Kartu Saya"
 
 #: crates/desk-ui/src/commands.rs:908
 msgid "Single _Line Address"
-msgstr "Alamat _Satu Baris"
+msgstr "Alamat Satu Ba_ris"
 
 #: crates/desk-ui/src/commands.rs:909
 msgid "_Fonts…"
@@ -2929,11 +2929,11 @@ msgstr "_Lacak Perubahan"
 
 #: crates/desk-ui/src/commands.rs:916
 msgid "Acc_ept Change"
-msgstr "_Terima Perubahan"
+msgstr "Terima Perubaha_n"
 
 #: crates/desk-ui/src/commands.rs:917
 msgid "Re_ject Change"
-msgstr "T_olak Perubahan"
+msgstr "Tolak Per_ubahan"
 
 #: crates/desk-ui/src/commands.rs:918 crates/desk-ui/src/window.rs:5574
 msgid "_Accept All Changes"
@@ -2997,7 +2997,7 @@ msgstr "K_anan ke Kiri"
 
 #: crates/desk-ui/src/commands.rs:942
 msgid "_Instant Alpha"
-msgstr "_Alfa Instan"
+msgstr "Al_fa Instan"
 
 #: crates/desk-ui/src/commands.rs:943
 msgid "Reapply _Defaults to Selection"
@@ -3133,7 +3133,7 @@ msgstr "Pela_jari Ejaan"
 
 #: crates/desk-ui/src/commands.rs:994
 msgid "Never _Hyphenate"
-msgstr "Jangan Pe_rnah Penggal"
+msgstr "Jangan Perna_h Penggal"
 
 #: crates/desk-ui/src/commands.rs:995
 msgid "Allow _Hyphenation"
@@ -3161,7 +3161,7 @@ msgstr "Tentan_g {app}"
 
 #: crates/desk-ui/src/commands.rs:1005
 msgid "_Align Objects"
-msgstr "_Ratakan Objek"
+msgstr "Ra_takan Objek"
 
 #: crates/desk-ui/src/commands.rs:1006
 msgid "Mask with S_hape"
@@ -9433,7 +9433,7 @@ msgstr "U_langi {Action}"
 
 #: crates/desk-ui/src/undo_names.rs:349
 msgid "_Redo"
-msgstr "U_langi"
+msgstr "Ula_ngi"
 
 #: crates/desk-ui/src/warnings.rs:40
 msgid "_Replace…"
@@ -9910,9 +9910,6 @@ msgstr ""
 msgid "_Writing Tools"
 msgstr "Alat _Menulis"
 
-#: crates/desk-ui/src/window.rs:6195
-msgid "T_ransformations"
-msgstr "Transf_ormasi"
 
 #: crates/desk-ui/src/window.rs:6196
 msgid "Su_bstitutions"
@@ -10521,3 +10518,19 @@ msgstr[0] "Dihilangkan: {what}, di {n} paragraf."
 
 #~ msgid "{author}, {date}"
 #~ msgstr "{author}, {date}"
+
+#: crates/desk-ui/src/window.rs
+msgid "_Font"
+msgstr "_Fon"
+
+#: crates/desk-ui/src/window.rs
+msgid "_Look Up"
+msgstr "Ca_ri"
+
+#: crates/desk-ui/src/window.rs
+msgid "Add _Link…"
+msgstr ""
+
+#: crates/desk-ui/src/window.rs
+msgid "Add _Bookmark"
+msgstr ""

@@ -9880,9 +9880,6 @@ msgstr "변경 내용 추적을 끄려면 모든 변경을 수락하거나 거�
 msgid "_Writing Tools"
 msgstr "쓰기 도구(_W)"
 
-#: crates/desk-ui/src/window.rs:6195
-msgid "T_ransformations"
-msgstr "변환(_R)"
 
 #: crates/desk-ui/src/window.rs:6196
 msgid "Su_bstitutions"
@@ -10487,3 +10484,19 @@ msgstr[0] "{what} 생략, 문단 {n}개."
 
 #~ msgid "{author}, {date}"
 #~ msgstr "{author}, {date}"
+
+#: crates/desk-ui/src/window.rs
+msgid "_Font"
+msgstr "_글꼴"
+
+#: crates/desk-ui/src/window.rs
+msgid "_Look Up"
+msgstr ""
+
+#: crates/desk-ui/src/window.rs
+msgid "Add _Link…"
+msgstr ""
+
+#: crates/desk-ui/src/window.rs
+msgid "Add _Bookmark"
+msgstr ""

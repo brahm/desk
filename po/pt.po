@@ -2101,7 +2101,7 @@ msgstr "Ortografia e gramática"
 
 #: crates/desk-ui/src/commands.rs:410 crates/desk-ui/src/window.rs:6197
 msgid "Spe_lling and Grammar"
-msgstr "Ortogra_fia e gramática"
+msgstr "Ortografia e gram_ática"
 
 #: crates/desk-ui/src/commands.rs:411
 #, fuzzy
@@ -2164,7 +2164,7 @@ msgstr "Colar"
 
 #: crates/desk-ui/src/commands.rs:447 crates/desk-ui/src/commands.rs:982
 msgid "_Paste"
-msgstr "Cola_r"
+msgstr "_Colar"
 
 #: crates/desk-ui/src/commands.rs:451
 msgid "Paste and match style"
@@ -2180,7 +2180,7 @@ msgstr "Selecionar tudo"
 
 #: crates/desk-ui/src/commands.rs:464 crates/desk-ui/src/commands.rs:985
 msgid "Select _All"
-msgstr "Sele_cionar tudo"
+msgstr "Selecionar tu_do"
 
 #: crates/desk-ui/src/commands.rs:467
 msgid "Deselect all"
@@ -2338,7 +2338,7 @@ msgstr "Trazer uma camada para a frente"
 
 #: crates/desk-ui/src/commands.rs:661
 msgid "Bring _Forward"
-msgstr "Trazer uma _camada para a frente"
+msgstr "Trazer uma camada para a _frente"
 
 #: crates/desk-ui/src/commands.rs:664
 msgid "Send backward"
@@ -2346,7 +2346,7 @@ msgstr "Enviar uma camada para trás"
 
 #: crates/desk-ui/src/commands.rs:669
 msgid "Send _Backward"
-msgstr "_Enviar uma camada para trás"
+msgstr "Enviar uma camada para tr_ás"
 
 #: crates/desk-ui/src/commands.rs:672
 msgid "Send to back"
@@ -2354,7 +2354,7 @@ msgstr "Enviar para trás"
 
 #: crates/desk-ui/src/commands.rs:677
 msgid "Send to Bac_k"
-msgstr "Enviar para _trás"
+msgstr "Envia_r para trás"
 
 #: crates/desk-ui/src/commands.rs:680 crates/desk-ui/src/undo_names.rs:265
 msgid "Group"
@@ -2702,7 +2702,7 @@ msgstr "Atuali_zar índice"
 
 #: crates/desk-ui/src/commands.rs:841
 msgid "_Bookmark"
-msgstr "_Marcador"
+msgstr "Marca_dor"
 
 #: crates/desk-ui/src/commands.rs:844
 msgid "Manage Bookmark _Suggestions"
@@ -2838,7 +2838,7 @@ msgstr "Repor te_xto e pegas do objeto"
 
 #: crates/desk-ui/src/commands.rs:880
 msgid "Un_mask"
-msgstr "_Remover máscara"
+msgstr "Remover má_scara"
 
 #: crates/desk-ui/src/commands.rs:881 crates/desk-ui/src/undo_names.rs:115
 msgid "Break Apart"
@@ -2932,7 +2932,7 @@ msgstr "C_ontrolar alterações"
 
 #: crates/desk-ui/src/commands.rs:916
 msgid "Acc_ept Change"
-msgstr "Ace_itar alteração"
+msgstr "Aceitar altera_ção"
 
 #: crates/desk-ui/src/commands.rs:917
 msgid "Re_ject Change"
@@ -3000,7 +3000,7 @@ msgstr "_Da direita para a esquerda"
 
 #: crates/desk-ui/src/commands.rs:942
 msgid "_Instant Alpha"
-msgstr "Al_fa instantâneo"
+msgstr "Alfa instant_âneo"
 
 #: crates/desk-ui/src/commands.rs:943
 msgid "Reapply _Defaults to Selection"
@@ -3128,19 +3128,19 @@ msgstr "Excluir formas"
 
 #: crates/desk-ui/src/commands.rs:992
 msgid "_Ignore Spelling"
-msgstr "_Ignorar ortografia"
+msgstr "Igno_rar ortografia"
 
 #: crates/desk-ui/src/commands.rs:993
 msgid "_Learn Spelling"
-msgstr "Aprender ortogra_fia"
+msgstr "Aprender orto_grafia"
 
 #: crates/desk-ui/src/commands.rs:994
 msgid "Never _Hyphenate"
-msgstr "Nunc_a hifenizar"
+msgstr "Nunca h_ifenizar"
 
 #: crates/desk-ui/src/commands.rs:995
 msgid "Allow _Hyphenation"
-msgstr "Permitir hifeniz_ação"
+msgstr "Permitir _hifenização"
 
 #: crates/desk-ui/src/commands.rs:996
 msgid "Set Pass_word…"
@@ -3184,7 +3184,7 @@ msgstr "_Forma"
 
 #: crates/desk-ui/src/commands.rs:1011
 msgid "_Table of Contents"
-msgstr "Ín_dice"
+msgstr "_Índice"
 
 #: crates/desk-ui/src/commands.rs:1012
 #, fuzzy
@@ -9937,9 +9937,6 @@ msgstr ""
 msgid "_Writing Tools"
 msgstr "Ferramenta_s de escrita"
 
-#: crates/desk-ui/src/window.rs:6195
-msgid "T_ransformations"
-msgstr "Transformaçõ_es"
 
 #: crates/desk-ui/src/window.rs:6196
 msgid "Su_bstitutions"
@@ -10554,3 +10551,19 @@ msgstr[1] "Não importado: {what}, em {n} parágrafos."
 
 #~ msgid "{author}, {date}"
 #~ msgstr "{author}, {date}"
+
+#: crates/desk-ui/src/window.rs
+msgid "_Font"
+msgstr "_Fonte"
+
+#: crates/desk-ui/src/window.rs
+msgid "_Look Up"
+msgstr ""
+
+#: crates/desk-ui/src/window.rs
+msgid "Add _Link…"
+msgstr ""
+
+#: crates/desk-ui/src/window.rs
+msgid "Add _Bookmark"
+msgstr ""

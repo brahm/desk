@@ -810,7 +810,7 @@ msgstr "Zalamovať _text v bunke"
 
 #: crates/desk-tables/src/main.rs:152
 msgid "_Merge Cells"
-msgstr "_Zlúčiť bunky"
+msgstr "Zlú_čiť bunky"
 
 #: crates/desk-tables/src/main.rs:153
 msgid "_Copy Style"
@@ -2146,7 +2146,7 @@ msgstr "Znova"
 
 #: crates/desk-ui/src/commands.rs:445 crates/desk-ui/src/commands.rs:980
 msgid "Cu_t"
-msgstr "Vystri_hnúť"
+msgstr "Vystrihn_úť"
 
 #: crates/desk-ui/src/commands.rs:445 crates/desk-ui/src/undo_names.rs:204
 msgid "Cut"
@@ -2349,7 +2349,7 @@ msgstr "Presunúť dozadu"
 
 #: crates/desk-ui/src/commands.rs:669
 msgid "Send _Backward"
-msgstr "Presunúť do_zadu"
+msgstr "_Presunúť dozadu"
 
 #: crates/desk-ui/src/commands.rs:672
 msgid "Send to back"
@@ -2357,7 +2357,7 @@ msgstr "Presunúť do pozadia"
 
 #: crates/desk-ui/src/commands.rs:677
 msgid "Send to Bac_k"
-msgstr "Pr_esunúť do pozadia"
+msgstr "Presunúť d_o pozadia"
 
 #: crates/desk-ui/src/commands.rs:680 crates/desk-ui/src/undo_names.rs:265
 msgid "Group"
@@ -2365,7 +2365,7 @@ msgstr "Zoskupiť"
 
 #: crates/desk-ui/src/commands.rs:685
 msgid "_Group"
-msgstr "Zos_kupiť"
+msgstr "Zoskupi_ť"
 
 #: crates/desk-ui/src/commands.rs:688 crates/desk-ui/src/undo_names.rs:284
 msgid "Ungroup"
@@ -2705,7 +2705,7 @@ msgstr "Aktualizovať _obsah"
 
 #: crates/desk-ui/src/commands.rs:841
 msgid "_Bookmark"
-msgstr "_Záložka"
+msgstr "Zálo_žka"
 
 #: crates/desk-ui/src/commands.rs:844
 msgid "Manage Bookmark _Suggestions"
@@ -2821,15 +2821,15 @@ msgstr "Prevrátiť _vodorovne"
 
 #: crates/desk-ui/src/commands.rs:872
 msgid "Flip _Vertically"
-msgstr "_Prevrátiť zvislo"
+msgstr "Prevr_átiť zvislo"
 
 #: crates/desk-ui/src/commands.rs:873
 msgid "Make _Editable"
-msgstr "_Sprístupniť úpravy"
+msgstr "Spr_ístupniť úpravy"
 
 #: crates/desk-ui/src/commands.rs:874
 msgid "Smoo_th Path"
-msgstr "V_yhladiť cestu"
+msgstr "Vyhladiť c_estu"
 
 #: crates/desk-ui/src/commands.rs:875
 msgid "Sha_rpen Path"
@@ -2899,15 +2899,15 @@ msgstr "Auto_maticky aktualizovať pri otvorení"
 
 #: crates/desk-ui/src/commands.rs:901
 msgid "Show _Directory Path"
-msgstr "Zo_braziť cestu k priečinku"
+msgstr "_Zobraziť cestu k priečinku"
 
 #: crates/desk-ui/src/commands.rs:904
 msgid "Always Show File_name Extension"
-msgstr "Vždy zobraziť _príponu názvu súboru"
+msgstr "Vždy zobraziť prípon_u názvu súboru"
 
 #: crates/desk-ui/src/commands.rs:906
 msgid "Use as _Sender Field"
-msgstr "_Použiť ako pole odosielateľa"
+msgstr "Po_užiť ako pole odosielateľa"
 
 #: crates/desk-ui/src/commands.rs:907
 msgid "Fill With _My Card"
@@ -2935,7 +2935,7 @@ msgstr "_Sledovať zmeny"
 
 #: crates/desk-ui/src/commands.rs:916
 msgid "Acc_ept Change"
-msgstr "_Prijať zmenu"
+msgstr "Prij_ať zmenu"
 
 #: crates/desk-ui/src/commands.rs:917
 msgid "Re_ject Change"
@@ -3003,7 +3003,7 @@ msgstr "_Sprava doľava"
 
 #: crates/desk-ui/src/commands.rs:942
 msgid "_Instant Alpha"
-msgstr "O_kamžitá priehľadnosť"
+msgstr "Okamžitá prieh_ľadnosť"
 
 #: crates/desk-ui/src/commands.rs:943
 msgid "Reapply _Defaults to Selection"
@@ -3139,11 +3139,11 @@ msgstr "Naučiť sa p_ravopis"
 
 #: crates/desk-ui/src/commands.rs:994
 msgid "Never _Hyphenate"
-msgstr "Nikdy nede_liť"
+msgstr "Nikd_y nedeliť"
 
 #: crates/desk-ui/src/commands.rs:995
 msgid "Allow _Hyphenation"
-msgstr "Povo_liť delenie"
+msgstr "Po_voliť delenie"
 
 #: crates/desk-ui/src/commands.rs:996
 msgid "Set Pass_word…"
@@ -3167,7 +3167,7 @@ msgstr "O _aplikácii {app}"
 
 #: crates/desk-ui/src/commands.rs:1005
 msgid "_Align Objects"
-msgstr "Zarovnať _objekty"
+msgstr "Zarovnať objekt_y"
 
 #: crates/desk-ui/src/commands.rs:1006
 msgid "Mask with S_hape"
@@ -3300,7 +3300,7 @@ msgstr "Komentár pridáte tak, že vyberiete text a zvolíte Komentár."
 
 #: crates/desk-ui/src/comments_page.rs:223
 msgid "_Add Comment"
-msgstr "_Pridať komentár"
+msgstr "Pridať koment_ár"
 
 #: crates/desk-ui/src/comments_page.rs:226
 msgid "Comment on the selection, or on the word at the cursor"
@@ -9925,9 +9925,6 @@ msgstr ""
 msgid "_Writing Tools"
 msgstr "Nástro_je na písanie"
 
-#: crates/desk-ui/src/window.rs:6195
-msgid "T_ransformations"
-msgstr "Transformá_cie"
 
 #: crates/desk-ui/src/window.rs:6196
 msgid "Su_bstitutions"
@@ -10538,3 +10535,19 @@ msgstr[2] "Vynechané: {what}, v {n} odsekoch."
 
 #~ msgid "{author}, {date}"
 #~ msgstr "{author}, {date}"
+
+#: crates/desk-ui/src/window.rs
+msgid "_Font"
+msgstr "_Písmo"
+
+#: crates/desk-ui/src/window.rs
+msgid "_Look Up"
+msgstr ""
+
+#: crates/desk-ui/src/window.rs
+msgid "Add _Link…"
+msgstr ""
+
+#: crates/desk-ui/src/window.rs
+msgid "Add _Bookmark"
+msgstr ""

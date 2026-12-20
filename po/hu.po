@@ -2166,7 +2166,7 @@ msgstr "Beillesztés"
 
 #: crates/desk-ui/src/commands.rs:447 crates/desk-ui/src/commands.rs:982
 msgid "_Paste"
-msgstr "_Beillesztés"
+msgstr "Beilleszt_és"
 
 #: crates/desk-ui/src/commands.rs:451
 msgid "Paste and match style"
@@ -2174,7 +2174,7 @@ msgstr "Beillesztés stílusillesztéssel"
 
 #: crates/desk-ui/src/commands.rs:456
 msgid "Paste and _Match Style"
-msgstr "Bei_llesztés stílusillesztéssel"
+msgstr "Beillesztés st_ílusillesztéssel"
 
 #: crates/desk-ui/src/commands.rs:459
 msgid "Select all"
@@ -2332,7 +2332,7 @@ msgstr "Előrehozás legfelülre"
 
 #: crates/desk-ui/src/commands.rs:653
 msgid "Bring to _Front"
-msgstr "Előrehozás _legfelülre"
+msgstr "Előrehoz_ás legfelülre"
 
 #: crates/desk-ui/src/commands.rs:656
 msgid "Bring forward"
@@ -2340,7 +2340,7 @@ msgstr "Előrehozás"
 
 #: crates/desk-ui/src/commands.rs:661
 msgid "Bring _Forward"
-msgstr "E_lőrehozás"
+msgstr "Előrehoz_ás"
 
 #: crates/desk-ui/src/commands.rs:664
 msgid "Send backward"
@@ -2824,7 +2824,7 @@ msgstr "Tük_rözés függőlegesen"
 
 #: crates/desk-ui/src/commands.rs:873
 msgid "Make _Editable"
-msgstr "Sz_erkeszthetővé tétel"
+msgstr "Szerkeszthet_ővé tétel"
 
 #: crates/desk-ui/src/commands.rs:874
 msgid "Smoo_th Path"
@@ -2878,7 +2878,7 @@ msgstr "Mi_ntaobjektumok kijelölhetővé tétele"
 
 #: crates/desk-ui/src/commands.rs:896 crates/desk-ui/src/review_bar.rs:81
 msgid "_Highlight"
-msgstr "Ki_emelés"
+msgstr "K_iemelés"
 
 #: crates/desk-ui/src/commands.rs:897
 msgid "_Remove Highlights and Comments"
@@ -2910,7 +2910,7 @@ msgstr "Hasz_nálat feladómezőként"
 
 #: crates/desk-ui/src/commands.rs:907
 msgid "Fill With _My Card"
-msgstr "Kitö_ltés a saját névjegyemmel"
+msgstr "Kitöltés a sa_ját névjegyemmel"
 
 #: crates/desk-ui/src/commands.rs:908
 msgid "Single _Line Address"
@@ -2938,7 +2938,7 @@ msgstr "Mó_dosítás elfogadása"
 
 #: crates/desk-ui/src/commands.rs:917
 msgid "Re_ject Change"
-msgstr "Módosítás e_lutasítása"
+msgstr "Módosít_ás elutasítása"
 
 #: crates/desk-ui/src/commands.rs:918 crates/desk-ui/src/window.rs:5574
 msgid "_Accept All Changes"
@@ -2994,7 +2994,7 @@ msgstr "St_atisztika megjelenítése"
 
 #: crates/desk-ui/src/commands.rs:940
 msgid "_Strikethrough"
-msgstr "Á_thúzás"
+msgstr "Áth_úzás"
 
 #: crates/desk-ui/src/commands.rs:941
 msgid "_Right to Left"
@@ -3166,11 +3166,11 @@ msgstr "A(z) {app} névjeg_ye"
 
 #: crates/desk-ui/src/commands.rs:1005
 msgid "_Align Objects"
-msgstr "Objektumok _igazítása"
+msgstr "Obj_ektumok igazítása"
 
 #: crates/desk-ui/src/commands.rs:1006
 msgid "Mask with S_hape"
-msgstr "Maszkolás _alakzattal"
+msgstr "Masz_kolás alakzattal"
 
 #: crates/desk-ui/src/commands.rs:1007
 msgid "_Author Color"
@@ -3300,7 +3300,7 @@ msgstr ""
 
 #: crates/desk-ui/src/comments_page.rs:223
 msgid "_Add Comment"
-msgstr "Megjegyzés _hozzáadása"
+msgstr "Megjegyzés hozzá_adása"
 
 #: crates/desk-ui/src/comments_page.rs:226
 msgid "Comment on the selection, or on the word at the cursor"
@@ -9449,7 +9449,7 @@ msgstr "_Visszavonás: {action}"
 
 #: crates/desk-ui/src/undo_names.rs:340
 msgid "_Undo"
-msgstr "V_isszavonás"
+msgstr "_Visszavonás"
 
 #. Translators: as for "_Undo {action}".
 #: crates/desk-ui/src/undo_names.rs:348
@@ -9940,9 +9940,6 @@ msgstr ""
 msgid "_Writing Tools"
 msgstr "Í_róeszközök"
 
-#: crates/desk-ui/src/window.rs:6195
-msgid "T_ransformations"
-msgstr "Átalakítá_sok"
 
 #: crates/desk-ui/src/window.rs:6196
 msgid "Su_bstitutions"
@@ -10554,3 +10551,19 @@ msgstr[1] "Kihagyva: {what}, {n} bekezdésben."
 
 #~ msgid "{author}, {date}"
 #~ msgstr "{author}, {date}"
+
+#: crates/desk-ui/src/window.rs
+msgid "_Font"
+msgstr "Be_tűkészlet"
+
+#: crates/desk-ui/src/window.rs
+msgid "_Look Up"
+msgstr ""
+
+#: crates/desk-ui/src/window.rs
+msgid "Add _Link…"
+msgstr ""
+
+#: crates/desk-ui/src/window.rs
+msgid "Add _Bookmark"
+msgstr ""

@@ -9875,9 +9875,6 @@ msgstr "כדי לכבות את המעקב אחר שינויים, יש לקבל �
 msgid "_Writing Tools"
 msgstr "כלי כתיבה (_W)"
 
-#: crates/desk-ui/src/window.rs:6195
-msgid "T_ransformations"
-msgstr "המרות (_R)"
 
 #: crates/desk-ui/src/window.rs:6196
 msgid "Su_bstitutions"
@@ -10480,3 +10477,19 @@ msgstr[1] "הושמט: {what}, ב־{n} פסקאות."
 
 #~ msgid "{author}, {date}"
 #~ msgstr "{author}, {date}"
+
+#: crates/desk-ui/src/window.rs
+msgid "_Font"
+msgstr "_גופן"
+
+#: crates/desk-ui/src/window.rs
+msgid "_Look Up"
+msgstr ""
+
+#: crates/desk-ui/src/window.rs
+msgid "Add _Link…"
+msgstr ""
+
+#: crates/desk-ui/src/window.rs
+msgid "Add _Bookmark"
+msgstr ""

@@ -984,3 +984,53 @@ fn s023_a_copied_character_style_looks_as_it_resolves() {
     assert_eq!(character.id, leaf);
     assert_eq!(character.character.italic.unwrap_or(false), shown);
 }
+
+#[test]
+fn sty_03_text_over_its_character_style_turns_on_the_plus_of_character_styles() {
+    // Read on the Mac on 20 December 2026 (PS-3267): the + of Character
+    // Styles is off until the text differs from its character style, or
+    // from none.
+    let (mut editor, _) = editor();
+    let (a, b) = (at(&editor, 0, 4), at(&editor, 0, 7));
+    assert!(!editor.document().overrides(a, b).unwrap().text);
+    editor
+        .edit("Format", |edit| {
+            edit.set_paragraph_attrs(
+                a,
+                a,
+                &ParaAttrs {
+                    alignment: Some(Alignment::Left),
+                    ..ParaAttrs::default()
+                },
+            )
+        })
+        .unwrap();
+    assert!(!editor.document().overrides(a, b).unwrap().text);
+    editor
+        .edit("Format", |edit| edit.set_character_attrs(a, b, &italic()))
+        .unwrap();
+    assert!(editor.document().overrides(a, b).unwrap().text);
+    let inside = at(&editor, 0, 5);
+    assert!(editor.document().overrides(inside, inside).unwrap().text);
+    let (c, d) = (at(&editor, 0, 8), at(&editor, 0, 13));
+    editor
+        .edit("Style", |edit| {
+            edit.new_character_style("Slanted", italic(), c, d, true)
+                .map(|_| ())
+        })
+        .unwrap();
+    assert!(!editor.document().overrides(c, d).unwrap().text);
+    editor
+        .edit("Format", |edit| {
+            edit.set_character_attrs(
+                c,
+                d,
+                &CharAttrs {
+                    weight: Some(FontWeight::BOLD),
+                    ..CharAttrs::default()
+                },
+            )
+        })
+        .unwrap();
+    assert!(editor.document().overrides(c, d).unwrap().text);
+}

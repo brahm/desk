@@ -956,6 +956,38 @@ impl TextEditor {
         !self.state.borrow().objects.is_empty()
     }
 
+    /// Answers a right click: the object under the pointer is selected,
+    /// unless it is among the objects selected already, and a click away
+    /// from them goes back to the text, as in Pages. Whether an object is
+    /// under the pointer (B-168 AC-12).
+    pub fn select_object_at(&self, x: f64, y: f64) -> bool {
+        // In the text of a box, a header or a note, the click stays in
+        // that text.
+        if self.story().is_some() {
+            return false;
+        }
+        let hit_id = self.view.page_at(x, y).and_then(|(page, px, py)| {
+            let state = self.state.borrow();
+            let reach = (REACH / self.view.scale()) as f32;
+            hit(
+                &state.layout,
+                page,
+                px as f32,
+                py as f32,
+                reach,
+                state.selectable,
+            )
+        });
+        let selected = self.selected_objects();
+        match hit_id {
+            Some(id) if selected.contains(&id) => {}
+            Some(id) => self.select_objects(vec![id]),
+            None if !selected.is_empty() => self.select_objects(Vec::new()),
+            None => {}
+        }
+        hit_id.is_some()
+    }
+
     /// Selects objects, or none to go back to the text.
     pub fn select_objects(&self, ids: Vec<NodeId>) {
         {
@@ -2817,6 +2849,10 @@ impl TextEditor {
                     self.edit_text_box(id, page, None);
                 }
             }
+            // The window opens the context menu with Menu and Shift+F10
+            // (B-168 AC-12).
+            gdk::Key::Menu => return false,
+            gdk::Key::F10 if modifiers == gdk::ModifierType::SHIFT_MASK => return false,
             // Other keys do nothing while objects are selected, rather
             // than typing in the text that is not in sight.
             _ => return !modifiers.contains(gdk::ModifierType::CONTROL_MASK),
@@ -2939,6 +2975,24 @@ mod tests {
         // The ends of a line are put on a point.
         let line = placed(0, Shape::Line { rising: false });
         assert_eq!(handle_pointer(&line, Handle::End), "crosshair");
+    }
+
+    #[test]
+    fn b168_ac12_the_menu_keys_reach_the_window_with_objects_selected() {
+        crate::with_gtk(|| {
+            let editor = TextEditor::new(
+                &crate::view::DocumentView::new(),
+                desk_model::Document::new_word_processing(),
+            );
+            editor.insert_shape(NewShape::Star);
+            assert!(editor.has_selected_objects());
+            // The window opens the context menu with them, so the objects
+            // leave them alone; other keys still do nothing.
+            let none = gdk::ModifierType::empty();
+            assert!(!editor.object_key(gdk::Key::Menu, none));
+            assert!(!editor.object_key(gdk::Key::F10, gdk::ModifierType::SHIFT_MASK));
+            assert!(editor.object_key(gdk::Key::a, none));
+        });
     }
 
     #[test]

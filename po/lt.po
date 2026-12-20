@@ -2106,7 +2106,7 @@ msgstr "Rašyba ir gramatika"
 
 #: crates/desk-ui/src/commands.rs:410 crates/desk-ui/src/window.rs:6197
 msgid "Spe_lling and Grammar"
-msgstr "Rašy_ba ir gramatika"
+msgstr "Ra_šyba ir gramatika"
 
 #: crates/desk-ui/src/commands.rs:411
 #, fuzzy
@@ -2148,7 +2148,7 @@ msgstr "Pakartoti"
 
 #: crates/desk-ui/src/commands.rs:445 crates/desk-ui/src/commands.rs:980
 msgid "Cu_t"
-msgstr "Iški_rpti"
+msgstr "_Iškirpti"
 
 #: crates/desk-ui/src/commands.rs:445 crates/desk-ui/src/undo_names.rs:204
 msgid "Cut"
@@ -2169,7 +2169,7 @@ msgstr "Įdėti"
 
 #: crates/desk-ui/src/commands.rs:447 crates/desk-ui/src/commands.rs:982
 msgid "_Paste"
-msgstr "Įdėt_i"
+msgstr "_Įdėti"
 
 #: crates/desk-ui/src/commands.rs:451
 msgid "Paste and match style"
@@ -2375,7 +2375,7 @@ msgstr "Išgrupuoti"
 
 #: crates/desk-ui/src/commands.rs:693
 msgid "_Ungroup"
-msgstr "_Išgrupuoti"
+msgstr "Išgr_upuoti"
 
 #: crates/desk-ui/src/commands.rs:694
 msgid "Lock"
@@ -2383,7 +2383,7 @@ msgstr "Užrakinti"
 
 #: crates/desk-ui/src/commands.rs:694
 msgid "_Lock"
-msgstr "_Užrakinti"
+msgstr "U_žrakinti"
 
 #: crates/desk-ui/src/commands.rs:697
 msgid "Unlock"
@@ -2391,7 +2391,7 @@ msgstr "Atrakinti"
 
 #: crates/desk-ui/src/commands.rs:702
 msgid "U_nlock"
-msgstr "_Atrakinti"
+msgstr "Atra_kinti"
 
 #: crates/desk-ui/src/commands.rs:704
 msgid "Nudge the selected objects"
@@ -2707,7 +2707,7 @@ msgstr "Atnau_jinti turinį"
 
 #: crates/desk-ui/src/commands.rs:841
 msgid "_Bookmark"
-msgstr "Žyme_lė"
+msgstr "_Žymelė"
 
 #: crates/desk-ui/src/commands.rs:844
 msgid "Manage Bookmark _Suggestions"
@@ -2827,11 +2827,11 @@ msgstr "Apversti _vertikaliai"
 
 #: crates/desk-ui/src/commands.rs:873
 msgid "Make _Editable"
-msgstr "_Leisti taisyti"
+msgstr "Leisti t_aisyti"
 
 #: crates/desk-ui/src/commands.rs:874
 msgid "Smoo_th Path"
-msgstr "Išl_yginti kontūrą"
+msgstr "Išlyginti kont_ūrą"
 
 #: crates/desk-ui/src/commands.rs:875
 msgid "Sha_rpen Path"
@@ -2843,7 +2843,7 @@ msgstr "Atstatyti _teksto ir objektų rankenėles"
 
 #: crates/desk-ui/src/commands.rs:880
 msgid "Un_mask"
-msgstr "Nuimti _kaukę"
+msgstr "Nuimti kauk_ę"
 
 #: crates/desk-ui/src/commands.rs:881 crates/desk-ui/src/undo_names.rs:115
 msgid "Break Apart"
@@ -2855,7 +2855,7 @@ msgstr "Įrašyti į „Mano formos“…"
 
 #: crates/desk-ui/src/commands.rs:883
 msgid "Move to Section _Master"
-msgstr "Per_kelti į sekcijos ruošinį"
+msgstr "Perkelti į sekcijos ruo_šinį"
 
 #: crates/desk-ui/src/commands.rs:884
 #, fuzzy
@@ -2937,7 +2937,7 @@ msgstr "_Sekti keitimus"
 
 #: crates/desk-ui/src/commands.rs:916
 msgid "Acc_ept Change"
-msgstr "_Priimti keitimą"
+msgstr "Priimti keitim_ą"
 
 #: crates/desk-ui/src/commands.rs:917
 msgid "Re_ject Change"
@@ -3005,7 +3005,7 @@ msgstr "_Iš dešinės į kairę"
 
 #: crates/desk-ui/src/commands.rs:942
 msgid "_Instant Alpha"
-msgstr "_Greitoji alfa"
+msgstr "Gr_eitoji alfa"
 
 #: crates/desk-ui/src/commands.rs:943
 msgid "Reapply _Defaults to Selection"
@@ -3145,7 +3145,7 @@ msgstr "Niekada _nekelti"
 
 #: crates/desk-ui/src/commands.rs:995
 msgid "Allow _Hyphenation"
-msgstr "_Leisti kelti"
+msgstr "Leisti _kelti"
 
 #: crates/desk-ui/src/commands.rs:996
 msgid "Set Pass_word…"
@@ -3169,7 +3169,7 @@ msgstr "_Apie {app}"
 
 #: crates/desk-ui/src/commands.rs:1005
 msgid "_Align Objects"
-msgstr "Lygiuoti ob_jektus"
+msgstr "L_ygiuoti objektus"
 
 #: crates/desk-ui/src/commands.rs:1006
 msgid "Mask with S_hape"
@@ -3302,7 +3302,7 @@ msgstr "Pažymėkite tekstą ir pasirinkite „Komentaras“, kad jį pridėtum�
 
 #: crates/desk-ui/src/comments_page.rs:223
 msgid "_Add Comment"
-msgstr "_Pridėti komentarą"
+msgstr "Prid_ėti komentarą"
 
 #: crates/desk-ui/src/comments_page.rs:226
 msgid "Comment on the selection, or on the word at the cursor"
@@ -3640,7 +3640,7 @@ msgstr "Žymelė"
 
 #: crates/desk-ui/src/document_controls.rs:165
 msgid "_Next Slide"
-msgstr "_Kita skaidrė"
+msgstr "Kita skaidr_ė"
 
 #: crates/desk-ui/src/document_controls.rs:165
 msgid "_Previous Slide"
@@ -9931,9 +9931,6 @@ msgstr ""
 msgid "_Writing Tools"
 msgstr "R_ašymo įrankiai"
 
-#: crates/desk-ui/src/window.rs:6195
-msgid "T_ransformations"
-msgstr "Transforma_cijos"
 
 #: crates/desk-ui/src/window.rs:6196
 msgid "Su_bstitutions"
@@ -10545,3 +10542,19 @@ msgstr[2] "Praleista: {what}, pastraipų: {n}."
 
 #~ msgid "{author}, {date}"
 #~ msgstr "{author}, {date}"
+
+#: crates/desk-ui/src/window.rs
+msgid "_Font"
+msgstr "Š_riftas"
+
+#: crates/desk-ui/src/window.rs
+msgid "_Look Up"
+msgstr ""
+
+#: crates/desk-ui/src/window.rs
+msgid "Add _Link…"
+msgstr ""
+
+#: crates/desk-ui/src/window.rs
+msgid "Add _Bookmark"
+msgstr ""

@@ -2167,7 +2167,7 @@ msgstr "Ielīmēt"
 
 #: crates/desk-ui/src/commands.rs:447 crates/desk-ui/src/commands.rs:982
 msgid "_Paste"
-msgstr "Ie_līmēt"
+msgstr "Ielī_mēt"
 
 #: crates/desk-ui/src/commands.rs:451
 msgid "Paste and match style"
@@ -2357,7 +2357,7 @@ msgstr "Novietot fonā"
 
 #: crates/desk-ui/src/commands.rs:677
 msgid "Send to Bac_k"
-msgstr "Novietot _fonā"
+msgstr "N_ovietot fonā"
 
 #: crates/desk-ui/src/commands.rs:680 crates/desk-ui/src/undo_names.rs:265
 msgid "Group"
@@ -2381,7 +2381,7 @@ msgstr "Slēgt"
 
 #: crates/desk-ui/src/commands.rs:694
 msgid "_Lock"
-msgstr "_Slēgt"
+msgstr "Sl_ēgt"
 
 #: crates/desk-ui/src/commands.rs:697
 msgid "Unlock"
@@ -2705,7 +2705,7 @@ msgstr "Atjaunināt satura _rādītāju"
 
 #: crates/desk-ui/src/commands.rs:841
 msgid "_Bookmark"
-msgstr "Grā_matzīme"
+msgstr "Gr_āmatzīme"
 
 #: crates/desk-ui/src/commands.rs:844
 msgid "Manage Bookmark _Suggestions"
@@ -2841,7 +2841,7 @@ msgstr "Atiestatīt _teksta un objektu turus"
 
 #: crates/desk-ui/src/commands.rs:880
 msgid "Un_mask"
-msgstr "Noņemt mas_ku"
+msgstr "No_ņemt masku"
 
 #: crates/desk-ui/src/commands.rs:881 crates/desk-ui/src/undo_names.rs:115
 msgid "Break Apart"
@@ -2866,7 +2866,7 @@ msgstr "Pārvietot u_z lappusi"
 
 #: crates/desk-ui/src/commands.rs:888
 msgid "Make Background Objects _Selectable"
-msgstr "Padarīt fona _objektus atlasāmus"
+msgstr "Padarīt _fona objektus atlasāmus"
 
 #: crates/desk-ui/src/commands.rs:892
 msgid "Make Master _Objects Selectable"
@@ -2903,7 +2903,7 @@ msgstr "Rādīt d_irektorijas ceļu"
 
 #: crates/desk-ui/src/commands.rs:904
 msgid "Always Show File_name Extension"
-msgstr "Vien_mēr rādīt datnes nosaukuma paplašinājumu"
+msgstr "Vienmēr rādīt datnes nosaukuma papla_šinājumu"
 
 #: crates/desk-ui/src/commands.rs:906
 msgid "Use as _Sender Field"
@@ -2939,7 +2939,7 @@ msgstr "_Pieņemt izmaiņu"
 
 #: crates/desk-ui/src/commands.rs:917
 msgid "Re_ject Change"
-msgstr "_Noraidīt izmaiņu"
+msgstr "Noraid_īt izmaiņu"
 
 #: crates/desk-ui/src/commands.rs:918 crates/desk-ui/src/window.rs:5574
 msgid "_Accept All Changes"
@@ -3131,7 +3131,7 @@ msgstr "Izslēgt figūras"
 
 #: crates/desk-ui/src/commands.rs:992
 msgid "_Ignore Spelling"
-msgstr "Ignorēt pareizrakstī_bu"
+msgstr "Ignorēt pareizrakstīb_u"
 
 #: crates/desk-ui/src/commands.rs:993
 msgid "_Learn Spelling"
@@ -3167,11 +3167,11 @@ msgstr "_Par {app}"
 
 #: crates/desk-ui/src/commands.rs:1005
 msgid "_Align Objects"
-msgstr "_Līdzināt objektus"
+msgstr "L_īdzināt objektus"
 
 #: crates/desk-ui/src/commands.rs:1006
 msgid "Mask with S_hape"
-msgstr "_Maskēt ar figūru"
+msgstr "Maskēt ar fig_ūru"
 
 #: crates/desk-ui/src/commands.rs:1007
 msgid "_Author Color"
@@ -3244,7 +3244,7 @@ msgstr "Datuma un laika _formāts"
 
 #: crates/desk-ui/src/commands.rs:1024
 msgid "Change _Field"
-msgstr "_Mainīt lauku"
+msgstr "Mainī_t lauku"
 
 #: crates/desk-ui/src/commands.rs:1025
 msgid "_Sender Field"
@@ -3300,7 +3300,7 @@ msgstr "Atlasiet tekstu un izvēlieties „Komentārs“, lai to pievienotu."
 
 #: crates/desk-ui/src/comments_page.rs:223
 msgid "_Add Comment"
-msgstr "_Pievienot komentāru"
+msgstr "Pievienot koment_āru"
 
 #: crates/desk-ui/src/comments_page.rs:226
 msgid "Comment on the selection, or on the word at the cursor"
@@ -9925,9 +9925,6 @@ msgstr ""
 msgid "_Writing Tools"
 msgstr "_Rakstīšanas rīki"
 
-#: crates/desk-ui/src/window.rs:6195
-msgid "T_ransformations"
-msgstr "Pār_veidojumi"
 
 #: crates/desk-ui/src/window.rs:6196
 msgid "Su_bstitutions"
@@ -10539,3 +10536,19 @@ msgstr[2] "Izlaists: {what}, {n} rindkopās."
 
 #~ msgid "{author}, {date}"
 #~ msgstr "{author}, {date}"
+
+#: crates/desk-ui/src/window.rs
+msgid "_Font"
+msgstr "_Fonts"
+
+#: crates/desk-ui/src/window.rs
+msgid "_Look Up"
+msgstr ""
+
+#: crates/desk-ui/src/window.rs
+msgid "Add _Link…"
+msgstr ""
+
+#: crates/desk-ui/src/window.rs
+msgid "Add _Bookmark"
+msgstr ""

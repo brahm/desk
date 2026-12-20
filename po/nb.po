@@ -2362,7 +2362,7 @@ msgstr "Grupper"
 
 #: crates/desk-ui/src/commands.rs:685
 msgid "_Group"
-msgstr "Gr_upper"
+msgstr "_Grupper"
 
 #: crates/desk-ui/src/commands.rs:688 crates/desk-ui/src/undo_names.rs:284
 msgid "Ungroup"
@@ -2370,7 +2370,7 @@ msgstr "Del opp gruppe"
 
 #: crates/desk-ui/src/commands.rs:693
 msgid "_Ungroup"
-msgstr "Del opp _gruppe"
+msgstr "Del _opp gruppe"
 
 #: crates/desk-ui/src/commands.rs:694
 msgid "Lock"
@@ -2386,7 +2386,7 @@ msgstr "Lås opp"
 
 #: crates/desk-ui/src/commands.rs:702
 msgid "U_nlock"
-msgstr "Lås _opp"
+msgstr "L_ås opp"
 
 #: crates/desk-ui/src/commands.rs:704
 msgid "Nudge the selected objects"
@@ -2814,11 +2814,11 @@ msgstr "_Loddrett"
 
 #: crates/desk-ui/src/commands.rs:871
 msgid "Flip _Horizontally"
-msgstr "Speilvend _vannrett"
+msgstr "Speilvend v_annrett"
 
 #: crates/desk-ui/src/commands.rs:872
 msgid "Flip _Vertically"
-msgstr "S_peilvend loddrett"
+msgstr "Speil_vend loddrett"
 
 #: crates/desk-ui/src/commands.rs:873
 msgid "Make _Editable"
@@ -2826,7 +2826,7 @@ msgstr "Gjør r_edigerbar"
 
 #: crates/desk-ui/src/commands.rs:874
 msgid "Smoo_th Path"
-msgstr "G_latt bane"
+msgstr "Glatt ba_ne"
 
 #: crates/desk-ui/src/commands.rs:875
 msgid "Sha_rpen Path"
@@ -2838,7 +2838,7 @@ msgstr "Tilba_kestill tekst- og objekthåndtak"
 
 #: crates/desk-ui/src/commands.rs:880
 msgid "Un_mask"
-msgstr "Fjer_n maske"
+msgstr "Fjern _maske"
 
 #: crates/desk-ui/src/commands.rs:881 crates/desk-ui/src/undo_names.rs:115
 msgid "Break Apart"
@@ -2863,7 +2863,7 @@ msgstr "Flytt _til side"
 
 #: crates/desk-ui/src/commands.rs:888
 msgid "Make Background Objects _Selectable"
-msgstr "Gjør bakgrunnsobjekter _merkbare"
+msgstr "Gj_ør bakgrunnsobjekter merkbare"
 
 #: crates/desk-ui/src/commands.rs:892
 msgid "Make Master _Objects Selectable"
@@ -2896,7 +2896,7 @@ msgstr "Oppda_ter automatisk ved åpning"
 
 #: crates/desk-ui/src/commands.rs:901
 msgid "Show _Directory Path"
-msgstr "Vis _katalogsti"
+msgstr "Vis k_atalogsti"
 
 #: crates/desk-ui/src/commands.rs:904
 msgid "Always Show File_name Extension"
@@ -2904,7 +2904,7 @@ msgstr "Vis all_tid filetternavn"
 
 #: crates/desk-ui/src/commands.rs:906
 msgid "Use as _Sender Field"
-msgstr "_Bruk som avsenderfelt"
+msgstr "Bruk som avse_nderfelt"
 
 #: crates/desk-ui/src/commands.rs:907
 msgid "Fill With _My Card"
@@ -2932,7 +2932,7 @@ msgstr "S_por endringer"
 
 #: crates/desk-ui/src/commands.rs:916
 msgid "Acc_ept Change"
-msgstr "_Godta endring"
+msgstr "Go_dta endring"
 
 #: crates/desk-ui/src/commands.rs:917
 msgid "Re_ject Change"
@@ -3000,7 +3000,7 @@ msgstr "_Høyre mot venstre"
 
 #: crates/desk-ui/src/commands.rs:942
 msgid "_Instant Alpha"
-msgstr "Øyeblikkelig _alfa"
+msgstr "_Øyeblikkelig alfa"
 
 #: crates/desk-ui/src/commands.rs:943
 msgid "Reapply _Defaults to Selection"
@@ -3128,7 +3128,7 @@ msgstr "Ekskluder figurer"
 
 #: crates/desk-ui/src/commands.rs:992
 msgid "_Ignore Spelling"
-msgstr "Ignorer sta_ving"
+msgstr "Igno_rer staving"
 
 #: crates/desk-ui/src/commands.rs:993
 msgid "_Learn Spelling"
@@ -3237,7 +3237,7 @@ msgstr "_Tallformat"
 
 #: crates/desk-ui/src/commands.rs:1023
 msgid "Date and Time _Format"
-msgstr "Format for dato og _klokkeslett"
+msgstr "_Format for dato og klokkeslett"
 
 #: crates/desk-ui/src/commands.rs:1024
 msgid "Change _Field"
@@ -3297,7 +3297,7 @@ msgstr "Merk tekst og velg Kommentar for å legge til en."
 
 #: crates/desk-ui/src/comments_page.rs:223
 msgid "_Add Comment"
-msgstr "_Legg til kommentar"
+msgstr "Le_gg til kommentar"
 
 #: crates/desk-ui/src/comments_page.rs:226
 msgid "Comment on the selection, or on the word at the cursor"
@@ -9922,9 +9922,6 @@ msgstr ""
 msgid "_Writing Tools"
 msgstr "Skriveverktø_y"
 
-#: crates/desk-ui/src/window.rs:6195
-msgid "T_ransformations"
-msgstr "Transformas_joner"
 
 #: crates/desk-ui/src/window.rs:6196
 msgid "Su_bstitutions"
@@ -10532,3 +10529,19 @@ msgstr[1] "Utelot {what}, i {n} avsnitt."
 
 #~ msgid "{author}, {date}"
 #~ msgstr "{author}, {date}"
+
+#: crates/desk-ui/src/window.rs
+msgid "_Font"
+msgstr "Skri_ft"
+
+#: crates/desk-ui/src/window.rs
+msgid "_Look Up"
+msgstr ""
+
+#: crates/desk-ui/src/window.rs
+msgid "Add _Link…"
+msgstr ""
+
+#: crates/desk-ui/src/window.rs
+msgid "Add _Bookmark"
+msgstr ""

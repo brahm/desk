@@ -2092,7 +2092,7 @@ msgstr "Ortografia e gramática"
 
 #: crates/desk-ui/src/commands.rs:410 crates/desk-ui/src/window.rs:6197
 msgid "Spe_lling and Grammar"
-msgstr "Ortogra_fia e gramática"
+msgstr "Ortografia e gram_ática"
 
 #: crates/desk-ui/src/commands.rs:411
 msgid "Show Spelling and Grammar"
@@ -2153,7 +2153,7 @@ msgstr "Colar"
 
 #: crates/desk-ui/src/commands.rs:447 crates/desk-ui/src/commands.rs:982
 msgid "_Paste"
-msgstr "Cola_r"
+msgstr "Col_ar"
 
 #: crates/desk-ui/src/commands.rs:451
 msgid "Paste and match style"
@@ -2333,7 +2333,7 @@ msgstr "Enviar uma camada para trás"
 
 #: crates/desk-ui/src/commands.rs:669
 msgid "Send _Backward"
-msgstr "Enviar uma ca_mada para trás"
+msgstr "Enviar uma camada para tr_ás"
 
 #: crates/desk-ui/src/commands.rs:672
 msgid "Send to back"
@@ -2799,15 +2799,15 @@ msgstr "Suavi_zar caminho"
 
 #: crates/desk-ui/src/commands.rs:875
 msgid "Sha_rpen Path"
-msgstr "Aguçar caminh_o"
+msgstr "Aguçar _caminho"
 
 #: crates/desk-ui/src/commands.rs:878
 msgid "_Reset Text and Object Handles"
-msgstr "Redefinir texto e alças do _objeto"
+msgstr "Redefinir texto e al_ças do objeto"
 
 #: crates/desk-ui/src/commands.rs:880
 msgid "Un_mask"
-msgstr "Remover má_scara"
+msgstr "Remover _máscara"
 
 #: crates/desk-ui/src/commands.rs:1099
 msgid "Autofill _Down"
@@ -2875,7 +2875,7 @@ msgstr "Mos_trar caminho da pasta"
 
 #: crates/desk-ui/src/commands.rs:904
 msgid "Always Show File_name Extension"
-msgstr "Sempre _mostrar a extensão do arquivo"
+msgstr "Sempre mostrar a extensão _do arquivo"
 
 #: crates/desk-ui/src/commands.rs:906
 msgid "Use as _Sender Field"
@@ -3103,7 +3103,7 @@ msgstr "Excluir formas"
 
 #: crates/desk-ui/src/commands.rs:992
 msgid "_Ignore Spelling"
-msgstr "_Ignorar ortografia"
+msgstr "I_gnorar ortografia"
 
 #: crates/desk-ui/src/commands.rs:993
 msgid "_Learn Spelling"
@@ -3139,11 +3139,11 @@ msgstr "_Sobre o {app}"
 
 #: crates/desk-ui/src/commands.rs:1005
 msgid "_Align Objects"
-msgstr "_Alinhar objetos"
+msgstr "Alinhar o_bjetos"
 
 #: crates/desk-ui/src/commands.rs:1006
 msgid "Mask with S_hape"
-msgstr "Máscara _com forma"
+msgstr "Máscara c_om forma"
 
 #: crates/desk-ui/src/commands.rs:1007
 msgid "_Author Color"
@@ -3207,15 +3207,15 @@ msgstr "Sugestões"
 
 #: crates/desk-ui/src/commands.rs:1022
 msgid "Number _Format"
-msgstr "For_mato do número"
+msgstr "Forma_to do número"
 
 #: crates/desk-ui/src/commands.rs:1023
 msgid "Date and Time _Format"
-msgstr "For_mato de data e hora"
+msgstr "Formato _de data e hora"
 
 #: crates/desk-ui/src/commands.rs:1024
 msgid "Change _Field"
-msgstr "Trocar ca_mpo"
+msgstr "_Trocar campo"
 
 #: crates/desk-ui/src/commands.rs:1025
 msgid "_Sender Field"
@@ -3275,7 +3275,7 @@ msgstr "Selecione um texto e escolha Comentário para adicionar um."
 
 #: crates/desk-ui/src/comments_page.rs:223
 msgid "_Add Comment"
-msgstr "_Adicionar comentário"
+msgstr "Adiciona_r comentário"
 
 #: crates/desk-ui/src/comments_page.rs:226
 msgid "Comment on the selection, or on the word at the cursor"
@@ -6385,6 +6385,10 @@ msgstr "Nome Completo"
 #: crates/desk-ui/src/mail_merge.rs:68
 msgid "_More Fields"
 msgstr "_Mais Campos"
+
+#: crates/desk-ui/src/mail_merge.rs:186
+msgid "More _Fields"
+msgstr "Mais _campos"
 
 #: crates/desk-ui/src/mail_merge.rs:116
 msgid "Choose where the data come from first."
@@ -9868,21 +9872,12 @@ msgstr ""
 "Para desativar o controle de alterações, é preciso aceitar ou rejeitar todas "
 "as alterações."
 
-#: crates/desk-ui/src/window.rs:6194
-msgid "_Writing Tools"
-msgstr "Ferramentas _de escrita"
 
-#: crates/desk-ui/src/window.rs:6195
-msgid "T_ransformations"
-msgstr "Tr_ansformações"
 
 #: crates/desk-ui/src/window.rs:6196
 msgid "Su_bstitutions"
 msgstr "Su_bstituições"
 
-#: crates/desk-ui/src/window.rs:6198
-msgid "_Arrange"
-msgstr "Orga_nizar"
 
 #: crates/desk-ui/src/window.rs:6436
 msgid "{name} copy"
@@ -10655,3 +10650,19 @@ msgstr[1] "Não importado: {what}, em {n} parágrafos."
 
 #~ msgid "Show as _Outline"
 #~ msgstr "Mostrar como _estrutura de tópicos"
+
+#: crates/desk-ui/src/window.rs
+msgid "_Look Up"
+msgstr "Pes_quisar"
+
+#: crates/desk-ui/src/window.rs
+msgid "_Font"
+msgstr "_Fonte"
+
+#: crates/desk-ui/src/window.rs
+msgid "Add _Link…"
+msgstr "Adicionar _link…"
+
+#: crates/desk-ui/src/window.rs
+msgid "Add _Bookmark"
+msgstr "Adicionar _marcador"
