@@ -934,7 +934,8 @@ impl TextEditor {
                     into.flippable += 1;
                 }
                 ObjectKind::Media(media) => into.flippable += count(!media.is_sound()),
-                ObjectKind::Chart(_) | ObjectKind::Table(_) | ObjectKind::Gallery(_) => {}
+                ObjectKind::Table(_) => into.tables += 1,
+                ObjectKind::Chart(_) | ObjectKind::Gallery(_) => {}
                 _ => into.flippable += 1,
             }
         }

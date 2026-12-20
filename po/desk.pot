@@ -2808,6 +2808,14 @@ msgstr ""
 msgid "Un_mask"
 msgstr ""
 
+#: crates/desk-ui/src/commands.rs:1099
+msgid "Autofill _Down"
+msgstr ""
+
+#: crates/desk-ui/src/commands.rs:1100
+msgid "Autofill _Right"
+msgstr ""
+
 #: crates/desk-ui/src/commands.rs:881 crates/desk-ui/src/undo_names.rs:115
 msgid "Break Apart"
 msgstr ""

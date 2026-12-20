@@ -110,6 +110,22 @@ pub struct State {
     pub front: bool,
     /// No object that the selection could pass is behind it.
     pub back: bool,
+    /// The tables among the objects selected.
+    pub tables: usize,
+    /// The rows and the columns of the cells selected, none without.
+    pub rows: u32,
+    /// See `rows`.
+    pub columns: u32,
+    /// The cells selected take a whole row or a whole column.
+    pub whole: bool,
+    /// A cell of the first row of the cells selected holds something,
+    /// which Autofill Down copies.
+    pub fill_down: bool,
+    /// A cell of their first column holds something, which Autofill
+    /// Right copies.
+    pub fill_right: bool,
+    /// The cells selected are one merged cell.
+    pub merged: bool,
 }
 
 /// What must hold for a command to run, over the [`State`] (B-168 AC-9).
@@ -123,7 +139,8 @@ pub enum When {
     Text,
     /// The cursor is in text: the breaks, the fields, the notes.
     InText,
-    /// The cursor is in text, or one object is selected: Comment.
+    /// The cursor is in text, or one object but a table is selected:
+    /// Comment.
     Anchor,
     /// The clipboard holds something: Paste.
     Clipboard,
@@ -153,6 +170,15 @@ pub enum When {
     Image,
     /// A masked image is selected: Unmask.
     Masked,
+    /// Cells less than a whole row or column, more than one, or one
+    /// merged cell are selected: Merge Cells, which unmerges that cell.
+    Merge,
+    /// Cells of more than one row, the first holding something, are
+    /// selected: Autofill Down.
+    FillDown,
+    /// Cells of more than one column, the first holding something, are
+    /// selected: Autofill Right.
+    FillRight,
     /// Two objects or more are selected: Group.
     Objects,
     /// A group is selected: Ungroup.
@@ -182,7 +208,7 @@ impl When {
             When::Selection => state.text || state.objects > 0,
             When::Text => state.text,
             When::InText => state.in_text,
-            When::Anchor => state.in_text || state.objects == 1,
+            When::Anchor => state.in_text || (state.objects == 1 && state.tables == 0),
             When::Clipboard => state.clipboard,
             When::Object => state.objects > 0,
             When::TextBox => state.text_box,
@@ -196,6 +222,9 @@ impl When {
             When::Compound => state.compound > 0,
             When::Image => state.objects == 1 && state.images == 1,
             When::Masked => state.masked > 0,
+            When::Merge => state.merged || ((state.rows > 1 || state.columns > 1) && !state.whole),
+            When::FillDown => state.rows > 1 && state.fill_down,
+            When::FillRight => state.columns > 1 && state.fill_right,
             When::Objects => state.objects > 1,
             When::Group => state.groups > 0,
             When::Unlocked => state.objects > state.locked + state.inline,
@@ -1071,6 +1100,10 @@ pub const SHARED: &[Command] = &[
     )
     .when(When::OnlyShapes),
     Command::menu("win.unmask", n_("Un_mask")).when(When::Masked),
+    // Format > Table of Pages 16.0, which the Table pane runs today.
+    Command::menu("win.table-merge-cells", n_("_Merge Cells")).when(When::Merge),
+    Command::menu("win.table-fill-down", n_("Autofill _Down")).when(When::FillDown),
+    Command::menu("win.table-fill-right", n_("Autofill _Right")).when(When::FillRight),
     Command::menu("win.break-apart", n_("Break Apart")).when(When::Compound),
     Command::menu("win.save-to-my-shapes", n_("Save to My Shapes…")).when(When::Shape),
     Command::menu("win.move-to-master", n_("Move to Section _Master"))
@@ -1741,6 +1774,27 @@ mod tests {
                 ..object
             },
             "an object selected" => object,
+            "a whole table selected" => State {
+                tables: 1,
+                back: false,
+                ..object
+            },
+            "a table cell selected" | "a table column selected" | "a table row selected" => {
+                let (rows, columns) = match selection {
+                    "a table cell selected" => (1, 1),
+                    "a table column selected" => (5, 1),
+                    _ => (1, 5),
+                };
+                State {
+                    tables: 1,
+                    in_text: true,
+                    text: true,
+                    rows,
+                    columns,
+                    whole: rows * columns > 1,
+                    ..object
+                }
+            }
             _ => return None,
         })
     }
@@ -1809,6 +1863,9 @@ mod tests {
             "Image Gallery" => "insert-image-gallery",
             "Record Audio" => "record-audio",
             "Copy Style" => "copy-paragraph-style",
+            "Merge Cells" => "table-merge-cells",
+            "Autofill Down" => "table-fill-down",
+            "Autofill Right" => "table-fill-right",
             "Section Break" => "insert-section-break",
             "Bookmark" => "insert-bookmark",
             "Table of Contents > Document and Section" => "insert-toc-in",
@@ -1846,7 +1903,7 @@ mod tests {
             let Some((name, said)) = item.split_once(" (") else {
                 continue;
             };
-            let on = match said.split([',', ':', ')']).next() {
+            let on = match said.split([' ', ',', ':', ')']).next() {
                 Some("on") => true,
                 Some("off") => false,
                 _ => continue,
@@ -1857,9 +1914,12 @@ mod tests {
             let Some(&when) = rules.get(action) else {
                 continue;
             };
-            // A row that another item of the backlog owns differs for a
-            // reason of its own, a feature Desk lacks or has otherwise.
-            if !["B-135", "-"].contains(&backlog) {
+            // With objects, a row that another item of the backlog owns
+            // differs for a reason of its own, a feature Desk lacks or has
+            // otherwise; with text, every row is checked.
+            if !["B-135", "-"].contains(&backlog)
+                && surveyed_objects(selection, State::default()).is_some()
+            {
                 continue;
             }
             checked += 1;
