@@ -104,6 +104,20 @@ def action_state(name):
     return inside.strip().removeprefix("<").removesuffix(">")
 
 
+def zoom_shown(app):
+    """The zoom that the window shows, in percent: 48 for "48%"."""
+    try:
+        for node in walk(app):
+            name = node.get_name() or ""
+            if name.endswith("%") and name[:-1].strip().isdigit():
+                if node.get_state_set().contains(Atspi.StateType.SHOWING):
+                    return int(name[:-1])
+    except GLib.GError:
+        # A node that went away as the tree was read: read it again.
+        pass
+    return 0
+
+
 def main():
     gtk = Path(os.environ["XDG_CONFIG_HOME"]) / "gtk-4.0"
     gtk.mkdir(parents=True, exist_ok=True)
@@ -133,6 +147,27 @@ def main():
         press("ctrl+shift+h")
         wait_for("the slide shown again", lambda: action_state("skip-slide") == "false")
         check("and again shows it", True)
+
+        # Control and the scroll wheel zoom the slide: the form of GNOME
+        # (D-022) of Option-Cmd-scroll in Keynote (KS-1158).
+        before = zoom_shown(app)
+        window = subprocess.run(
+            ["xdotool", "search", "--onlyvisible", "--class", "desk-slides"],
+            check=True,
+            capture_output=True,
+            text=True,
+        ).stdout.split()[0]
+        subprocess.run(["xdotool", "mousemove", "--window", window, "640", "400"], check=True)
+        subprocess.run(["xdotool", "keydown", "ctrl", "click", "4", "keyup", "ctrl"], check=True)
+        bigger = wait_for("the zoom in", lambda: zoom_shown(app) > before and zoom_shown(app))
+        subprocess.run(["xdotool", "keydown", "ctrl", "click", "5", "keyup", "ctrl"], check=True)
+        smaller = wait_for("the zoom out", lambda: zoom_shown(app) < bigger and zoom_shown(app))
+        subprocess.run(["xdotool", "click", "5"], check=True)
+        time.sleep(0.5)
+        check(
+            "Control and the scroll wheel zoom the slide in and out, and the wheel alone does not (KINT-06)",
+            zoom_shown(app) == smaller,
+        )
     finally:
         slides.terminate()
         slides.wait(timeout=10)
