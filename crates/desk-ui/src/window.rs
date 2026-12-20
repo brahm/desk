@@ -37,9 +37,6 @@ use crate::view::DocumentView;
 use crate::writing_tools::{self, Lookup};
 use crate::{OpenError, Opener, Profile, Protection};
 
-pub(crate) use objects::OBJECT_ACCELS;
-pub(crate) use tables::TABLE_ACCELS;
-
 #[cfg(test)]
 mod access_keys;
 pub(crate) mod command_search;
@@ -1128,15 +1125,10 @@ impl DocumentWindow {
             // The window is looked up when the action runs, as the tab
             // may have moved to another (third review of RV batch 5).
             let weak = Rc::downgrade(&this);
-            let opens = opener.is_some();
             let shortcuts = gio::SimpleAction::new("shortcuts", None);
             shortcuts.connect_activate(move |_, _| {
                 if let Some(window) = weak.upgrade().map(|this| this.window()) {
-                    if presents {
-                        crate::shortcuts::slides_dialog().present(Some(&window));
-                    } else {
-                        crate::shortcuts::dialog(opens, profile.shortcuts).present(Some(&window));
-                    }
+                    crate::shortcuts::dialog(profile).present(Some(&window));
                 }
             });
             this.actions.add_action(&shortcuts);

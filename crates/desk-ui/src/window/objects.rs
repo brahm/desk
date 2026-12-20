@@ -67,26 +67,6 @@ pub(super) const OBJECT_ACTIONS: [&str; 47] = [
     "reset-text-handles",
 ];
 
-/// The keys of the Arrange menu.
-pub(crate) const OBJECT_ACCELS: [(&str, &[&str]); 12] = [
-    // Insert > Equation of Pages 15.4, Option-Command-E (W104).
-    ("win.insert-equation", &["<Control><Alt>e"]),
-    ("win.duplicate-objects", &["<Control>d"]),
-    // Ctrl+Shift+V is Paste Special in GNOME, so Choose… of Pages moves
-    // to Ctrl+Alt+P, for picture.
-    ("win.insert-picture", &["<Control><Alt>p"]),
-    // Mask of Pages masks with a rectangle (OBJ-04).
-    ("win.mask-with-shape('rectangle')", &["<Control><Shift>m"]),
-    ("win.bring-to-front", &["<Control><Shift>bracketright"]),
-    ("win.bring-forward", &["<Control>bracketright"]),
-    ("win.send-backward", &["<Control>bracketleft"]),
-    ("win.send-to-back", &["<Control><Shift>bracketleft"]),
-    ("win.group", &["<Control><Alt>g"]),
-    ("win.ungroup", &["<Control><Shift><Alt>g"]),
-    ("win.lock", &["<Control>l"]),
-    ("win.unlock", &["<Control><Shift><Alt>l"]),
-];
-
 /// What an action does to the editor.
 type EditorAction = fn(&TextEditor);
 /// What an action with a choice does to the editor.

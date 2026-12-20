@@ -6,7 +6,9 @@
 //! Desk Slides aims at feature parity and document compatibility with
 //! Keynote '09, and saves documents as ODF presentations.
 
+use desk_ui::commands::{Command, Needs, Section};
 use desk_ui::gtk::glib;
+use desk_ui::i18n::n_;
 use desk_ui::{AppInfo, ContainerKind, Level, Profile, Setting};
 
 const APP: AppInfo = AppInfo {
@@ -24,14 +26,31 @@ static PROFILE: Profile = Profile {
     guide: false,
     // The shortcuts approved on 14/11/2026: Ctrl+M for a new slide,
     // Ctrl+Shift+H to skip it and F5 to play (KGNM-11).
-    keys: &[
-        ("win.new-slide", &["<Control>m"]),
-        ("win.skip-slide", &["<Control><Shift>h"]),
-        ("win.play", &["F5"]),
+    commands: &[
+        Command::run(
+            "win.new-slide",
+            n_("New slide"),
+            &["<Control>m"],
+            Section::Container,
+            Needs::Nothing,
+        ),
+        Command::run(
+            "win.skip-slide",
+            n_("Skip the slide"),
+            &["<Control><Shift>h"],
+            Section::Container,
+            Needs::Nothing,
+        ),
+        Command::run(
+            "win.play",
+            n_("Play the presentation"),
+            &["F5"],
+            Section::Container,
+            Needs::Nothing,
+        ),
     ],
     levels: &[Level::Format, Level::Animate, Level::Document],
     area: None,
-    shortcuts: &[],
     settings: &[
         Setting::NewPresentations,
         Setting::SlideLayouts,
@@ -61,6 +80,14 @@ mod tests {
         let script = std::fs::read_to_string(root.join("ci/update-help.sh")).unwrap();
         let installed = script.contains(&format!("app={}\n", super::APP.id));
         assert_eq!(super::PROFILE.guide, installed);
+    }
+
+    #[test]
+    fn b168_ac5_the_register_of_the_app_has_one_command_for_each_key() {
+        assert_eq!(
+            desk_ui::commands::problems(&super::PROFILE),
+            Vec::<String>::new()
+        );
     }
 
     #[test]

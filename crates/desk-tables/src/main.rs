@@ -11,10 +11,11 @@ mod bars;
 mod canvas;
 mod inspector;
 mod menus;
-mod shortcuts;
 
+use desk_ui::commands::{Command, Needs, Section};
 use desk_ui::gtk::glib;
-use desk_ui::{AppInfo, ContainerKind, Keys, Level, Profile, Setting};
+use desk_ui::i18n::n_;
+use desk_ui::{AppInfo, ContainerKind, Level, Profile, Setting};
 
 const APP: AppInfo = AppInfo {
     id: "br.com.brahm.Desk.Tables",
@@ -22,23 +23,104 @@ const APP: AppInfo = AppInfo {
     version: env!("CARGO_PKG_VERSION"),
 };
 
-/// The keys of the commands that only Desk Tables has, as decided for
+/// The commands that only Desk Tables has, with the keys decided for
 /// interface B on 2026-11-14: Alt and the arrows add rows and columns,
 /// Ctrl+Shift+F shows the formula list, and Ctrl+Shift+T the table styles.
 /// Ctrl+PageUp and Ctrl+PageDown switch the document tabs, as in GNOME,
 /// so the sheets take Alt (D-023).
-const KEYS: &[Keys] = &[
-    ("win.formula-list", &["<Control><Shift>f"]),
-    ("win.table-styles", &["<Control><Shift>t"]),
-    ("win.add-row-above", &["<Alt>Up"]),
-    ("win.add-row-below", &["<Alt>Down"]),
-    ("win.add-column-before", &["<Alt>Left"]),
-    ("win.add-column-after", &["<Alt>Right"]),
-    ("win.previous-sheet", &["<Alt>Page_Up"]),
-    ("win.next-sheet", &["<Alt>Page_Down"]),
-    // Duplicate, which the shared window binds only in an app that saves
-    // its documents to files.
-    ("win.duplicate", &["<Control><Shift>d"]),
+const COMMANDS: &[Command] = &[
+    Command::run(
+        "win.formula-list",
+        n_("Show the formula list"),
+        &["<Control><Shift>f"],
+        Section::Panes,
+        Needs::Nothing,
+    ),
+    Command::run(
+        "win.table-styles",
+        n_("Show the table styles in the sidebar"),
+        &["<Control><Shift>t"],
+        Section::Panes,
+        Needs::Nothing,
+    ),
+    Command::keys(
+        n_("Delete the table selected"),
+        &["Delete"],
+        Section::Objects,
+        Needs::Nothing,
+    ),
+    Command::keys(
+        n_("Select the table, then nothing"),
+        &["Escape"],
+        Section::Objects,
+        Needs::Nothing,
+    ),
+    Command::run(
+        "win.previous-sheet",
+        n_("Previous sheet"),
+        &["<Alt>Page_Up"],
+        Section::Container,
+        Needs::Nothing,
+    ),
+    Command::run(
+        "win.next-sheet",
+        n_("Next sheet"),
+        &["<Alt>Page_Down"],
+        Section::Container,
+        Needs::Nothing,
+    ),
+    Command::keys(
+        n_("Move to another cell"),
+        &["Left", "Right", "Up", "Down"],
+        Section::Container,
+        Needs::Nothing,
+    ),
+    Command::keys(
+        n_("Next or previous cell in the row"),
+        &["Tab", "<Shift>Tab"],
+        Section::Container,
+        Needs::Nothing,
+    ),
+    Command::keys(
+        n_("Next cell in the column"),
+        &["Return"],
+        Section::Container,
+        Needs::Nothing,
+    ),
+    Command::keys(
+        n_("Select cells"),
+        &["<Shift>Left", "<Shift>Right", "<Shift>Up", "<Shift>Down"],
+        Section::Container,
+        Needs::Nothing,
+    ),
+    Command::run(
+        "win.add-row-above",
+        n_("Add a row above"),
+        &["<Alt>Up"],
+        Section::Container,
+        Needs::Nothing,
+    ),
+    Command::run(
+        "win.add-row-below",
+        n_("Add a row below"),
+        &["<Alt>Down"],
+        Section::Container,
+        Needs::Nothing,
+    ),
+    Command::run(
+        "win.add-column-before",
+        n_("Add a column before"),
+        &["<Alt>Left"],
+        Section::Container,
+        Needs::Nothing,
+    ),
+    Command::run(
+        "win.add-column-after",
+        n_("Add a column after"),
+        &["<Alt>Right"],
+        Section::Container,
+        Needs::Nothing,
+    ),
 ];
 
 /// What the shared window reads to be the window of Desk Tables.
@@ -47,10 +129,9 @@ static PROFILE: Profile = Profile {
     container: ContainerKind::Sheets,
     files: None,
     guide: false,
-    keys: KEYS,
+    commands: COMMANDS,
     levels: &[Level::Format, Level::Data, Level::Sheet],
     area: Some(area::SheetsArea::blank),
-    shortcuts: shortcuts::SECTIONS,
     settings: &[
         Setting::NewSpreadsheets,
         Setting::HeaderNamesAsLabels,
@@ -82,27 +163,23 @@ mod tests {
     }
 
     #[test]
-    fn ngnm_11_every_shortcut_is_one_gtk_knows() {
-        for (action, keys) in super::KEYS {
-            assert!(gio::Action::parse_detailed_name(action).is_ok(), "{action}");
-            for key in *keys {
-                // The modifiers, then a key that GDK knows by name.
-                for modifier in key.split('>').filter(|m| m.starts_with('<')) {
-                    assert!(["<Control", "<Shift", "<Alt"].contains(&modifier), "{key}");
-                }
-                let name = key.rsplit('>').next().unwrap();
-                assert!(desk_ui::gtk::gdk::Key::from_name(name).is_some(), "{key}");
-            }
-        }
+    fn ngnm_11_the_register_of_the_app_has_one_command_for_each_key() {
+        // Each action once, each key one that GTK knows, and no two
+        // commands of the app with one key; a key of the app takes the key
+        // of a shared command (B-168 AC-2, AC-5).
+        assert_eq!(
+            desk_ui::commands::problems(&super::PROFILE),
+            Vec::<String>::new()
+        );
     }
 
     #[test]
     fn nint_07_the_shortcuts_decided_for_tables_are_set() {
         let keys = |action: &str| {
-            super::KEYS
+            super::COMMANDS
                 .iter()
-                .find(|(a, _)| *a == action)
-                .map(|(_, k)| k.to_vec())
+                .find(|c| c.action == Some(action))
+                .map(|c| c.keys.to_vec())
                 .unwrap_or_default()
         };
         // Decided on 2026-11-14 and approved again on 2026-11-15. The keys
@@ -115,16 +192,6 @@ mod tests {
         assert_eq!(keys("win.add-row-below"), ["<Alt>Down"]);
         assert_eq!(keys("win.add-column-before"), ["<Alt>Left"]);
         assert_eq!(keys("win.add-column-after"), ["<Alt>Right"]);
-        // No two actions of the app share a key; the shared window takes a
-        // key of the app from any command of its own (desk_ui::run).
-        let mut all: Vec<&str> = super::KEYS
-            .iter()
-            .flat_map(|(_, k)| k.iter().copied())
-            .collect();
-        all.sort_unstable();
-        let count = all.len();
-        all.dedup();
-        assert_eq!(all.len(), count);
     }
 
     #[test]
