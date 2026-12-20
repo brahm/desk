@@ -2230,11 +2230,11 @@ impl DocumentWindow {
     /// (B-168 AC-9).
     fn command_state(&self) -> Option<commands::State> {
         let editor = self.editor()?;
-        // Cells selected are text too, in their table, until the table
-        // has rules of its own (step 5 of B-168).
+        // Cells selected are text too, for the rules of the text.
         let cells = editor.selected_cells().is_some();
         let mut state = commands::State::default();
         editor.selected_object_state(&mut state);
+        editor.selected_cell_state(&mut state);
         let text = cells || (state.objects == 0 && !editor.selection().is_empty());
         let formats = self.window().clipboard().formats();
         Some(commands::State {

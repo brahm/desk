@@ -2809,6 +2809,14 @@ msgstr "Redefinir texto e alças do _objeto"
 msgid "Un_mask"
 msgstr "Remover má_scara"
 
+#: crates/desk-ui/src/commands.rs:1099
+msgid "Autofill _Down"
+msgstr "Preencher automaticamente para _baixo"
+
+#: crates/desk-ui/src/commands.rs:1100
+msgid "Autofill _Right"
+msgstr "Preencher automaticamente para a _direita"
+
 #: crates/desk-ui/src/commands.rs:881 crates/desk-ui/src/undo_names.rs:115
 msgid "Break Apart"
 msgstr "Separar"

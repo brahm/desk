@@ -20,7 +20,7 @@
 # backlog: the rows of docs/backlog/deferred.tsv that carry the work; - when
 # nothing is left to do, or when the phase of the item has not run yet.
 id	survey	status	phase	function	component	ok	gap	check	planned	mark	why	backlog	item
-W001	pages	Done	B1	SF-07	Shell	4	1	0	0	refactor	Two Keyboard Shortcuts dialogs. Desk Tables and Desk Slides have no Help (B-138, B-154, B-165, B-168).	B-135 B-138 B-154 B-165 B-168	Menu bar
+W001	pages	Done	B1	SF-07	Shell	5	0	0	0	refactor	Two Keyboard Shortcuts dialogs. Desk Tables and Desk Slides have no Help (B-138, B-154, B-165, B-168).	B-138 B-154 B-165 B-168	Menu bar
 W002	pages	Done	B1	SF-03	Shell	2	0	1	0	refactor	Two header bars. One header takes the buttons of the app from its profile (B-165).	B-133 B-165	Toolbar
 W003	pages	Done	B1	SF-05	Shell	0	0	0	0	refactor	The sidebar is shared. The Inspector is written twice, and that of Desk Slides shows the Document pane of Desk Writer (B-152). One Inspector takes its levels from the profile (B-165).	B-152 B-165	Format bar
 W004	pages	Done	B1	SF-05	Shell	1	4	0	0	refactor	The sidebar is shared. The Inspector is written twice, and that of Desk Slides shows the Document pane of Desk Writer (B-152). One Inspector takes its levels from the profile (B-165).	B-128 B-152 B-165	Inspector
@@ -66,7 +66,7 @@ W045	pages	Done	done	SF-04	Shell	1	0	0	0	refactor	The zoom menu and the View men
 W046	pages	Done	done	SF-04	Shell	1	0	0	0	refactor	The zoom menu and the View menu are written twice. The views of each app become entries of its profile (B-165).	B-165	Rulers
 W047	pages	Done	W1	SF-59	Writer	6	4	0	0	adjust	Differ or are absent: PS-0328 Go To > Page…; PS-1318 Next Page (off: the document has one page); PS-1319 Previous Page (off: the document has one page); and 1 more.	B-128 B-135	Go to page
 W048	pages	Done	W1	SF-59	Writer	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Step through items (page, section, comment, change, bookmark, match)
-W049	pages	Done	done	SF-34	Text	54	2	2	0	adjust	Differ or are absent: PS-2269 Paste (off); PS-2270 Paste and Match Style (off).	B-133 B-135	Text selection
+W049	pages	Done	done	SF-34	Text	56	0	2	0	review	Not run on screen: PS-0057 Deselect All; PS-3263 Paste and Preserve Style, a hidden item beside Paste and Match Style.	B-133	Text selection
 W050	pages	Done	done	SF-34	Text	4	2	0	0	adjust	Differ or are absent: PS-0205 Font > Bigger; PS-0206 Font > Smaller.	B-125	Font, size, bold, italic, underline, strikethrough
 W051	pages	Done	W1	SF-38	Text	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Default font
 W052	pages	Done	done	SF-35	Text	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Text color
@@ -75,26 +75,26 @@ W054	pages	Done	W1	SF-44	Text	11	0	0	0	reusable	Every row of the survey that cit
 W055	pages	Done	done	SF-35	Text	0	1	0	0	adjust	Differ or are absent: PS-0210 Font > Baseline > Use Default, Superscript, Subscript, Raise, Lower.	B-125	Superscript/subscript, baseline shift
 W056	pages	Done	done	SF-35	Text	1	1	0	0	adjust	Differ or are absent: PS-0208 Font > Character Spacing > Tighten, Loosen, Use Default.	B-125	Character spacing and ligatures
 W058	pages	Done	done	SF-35	Text	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Character and paragraph background color
-W059	pages	Done	W2	SF-45	Text	14	2	1	0	refactor	A comment is held by a place in the text. It needs a cell and an object as anchors. Ten rows of Pages differ or are absent (B-129, B-169).	B-129 B-133 B-135 B-169	Review highlight
+W059	pages	Done	W2	SF-45	Text	16	0	1	0	refactor	A comment is held by a place in the text. It needs a cell and an object as anchors. Ten rows of Pages differ or are absent (B-129, B-169).	B-129 B-133 B-169	Review highlight
 W060	pages	Done	done	SF-37	Text	12	1	1	0	adjust	Differ or are absent: PS-1373 Options: Border menu of line styles (None, solid, square dots, dashes,.	B-125 B-133	Drop cap
 W061	pages	Done	W1	SF-40	Text	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Automatic fractions
 W062	pages	Done	W1	SF-40	Text	7	3	0	0	adjust	Differ or are absent: PS-0077 Substitutions > Smart Quotes; PS-0078 Substitutions > Smart Dashes; PS-2027 Two menus of quote styles, each with eight styles, double and single.	B-125	Smart quotes and dashes
 W063	pages	Done	done	SF-35	Text	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Hyphenation
 W064	pages	Done	W1	SF-40	Text	2	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Text replacement
 W065	pages	Done	done	SF-44	Text	5	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Special characters, accents, emoji
-W066	pages	Done	done	SF-44	Text	8	5	0	0	adjust	Differ or are absent: PS-2043 Insert puts the date of today in the long form; a click on the field o; PS-2044 Format menu with seven forms, shown with the date of the field; PS-2045 Set Date & Time: Set to Now, and a calendar with fields for the date a; and 2 more.	B-127 B-135	Date and time
-W067	pages	Done	done	SF-59	Writer	12	2	0	0	adjust	Differ or are absent: PS-2298 Page Number (off); PS-2299 Page Count (off).	B-135	Page number and page count
-W071	pages	Done	W6	SF-44	Text	37	8	5	0	adjust	Differ or are absent: PS-0085 Transformations > Rotate to Horizontal; PS-0086 Transformations > Make Characters Full Width; PS-0218 Text > Reverse Column Order; and 5 more.	B-125 B-133 B-135	Languages: bidirectional, vertical, phonetic guide, CJK emphasis
+W066	pages	Done	done	SF-44	Text	9	4	0	0	adjust	Differ or are absent: PS-2043 Insert puts the date of today in the long form; a click on the field o; PS-2044 Format menu with seven forms, shown with the date of the field; PS-2045 Set Date & Time: Set to Now, and a calendar with fields for the date a; and 1 more.	B-127	Date and time
+W067	pages	Done	done	SF-59	Writer	14	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Page number and page count
+W071	pages	Done	W6	SF-44	Text	39	6	5	0	adjust	Differ or are absent: PS-0085 Transformations > Rotate to Horizontal; PS-0086 Transformations > Make Characters Full Width; PS-0218 Text > Reverse Column Order; and 3 more.	B-125 B-133	Languages: bidirectional, vertical, phonetic guide, CJK emphasis
 W072	pages	Done	W1	SF-19	Documents	3	3	0	0	adjust	Differ or are absent: PS-0013 New… with the Language menu; PS-2003 Language, a menu with System and 33 languages; PS-2004 Region menu: off with System; with a language, the regions of that lan.	B-125 B-131	Formatting by document language
 W073	pages	Done	W1	SF-39	Text	6	1	0	0	adjust	Differ or are absent: PS-1341 List Styles popover: None, Bullet, Bullet Big, Image, Lettered, Number.	B-125	Paragraph, character and list styles
 W074	pages	Done	done	SF-39	Text	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Show and update overrides
 W075	pages	Done	done	SF-39	Text	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Shortcuts for styles
-W076	pages	Done	done	SF-39	Text	35	8	2	0	adjust	Differ or are absent: PS-0274 Copy Style; PS-1170 Copy Style (on); PS-1662 Copy Style (on); and 5 more.	B-126 B-133 B-135	Copy and paste style
+W076	pages	Done	done	SF-39	Text	36	7	2	0	adjust	Differ or are absent: PS-0274 Copy Style; PS-1170 Copy Style (on); PS-1662 Copy Style (on); and 4 more.	B-126 B-133	Copy and paste style
 W077	pages	Done	done	SF-39	Text	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Import styles from another document
 W078	pages	Done	done	SF-39	Text	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Find and replace styles
 W079	pages	Done	done	SF-39	Text	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Show only the styles in use
 W080	pages	Done	done	SF-21	Canvas	1	4	1	0	adjust	Differ or are absent: PS-1285 Create Style (off: the Mac survey gives no reason); PS-2435 Create Style (off); PS-2956 Create Style (off); and 1 more.	B-133 B-135	Object, table and chart styles
-W081	pages	Done	W1	SF-39	Text	7	1	0	0	adjust	Differ or are absent: PS-1169 Set as Default Text Box Appearance (off for a shape).	B-135	Default text box style
+W081	pages	Done	W1	SF-39	Text	8	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Default text box style
 W082	pages	Done	done	SF-35	Text	8	11	0	0	adjust	Differ or are absent: PS-0215 Text > Justify; PS-0219 Text > Increase Indent Level; PS-0220 Text > Decrease Indent Level; and 8 more.	B-125 B-135	Alignment, line and paragraph spacing, indents
 W083	pages	Done	done	SF-35	Text	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Tabs
 W084	pages	Done	done	SF-35	Text	0	0	0	0	review	The inventory asks for a second look: the survey of Pages 16.0 found no control for it in the interface (B-125).	B-172	Pagination (keep together, keep with next, new page, widows/orphans)
@@ -103,7 +103,7 @@ W086	pages	Done	done	SF-36	Text	0	0	0	0	review	No row of the survey cites it as 
 W087	pages	Done	done	SF-36	Text	13	3	0	0	adjust	Differ or are absent: PS-1348 No Bullets: Indent of the bullet and of the text; PS-1350 Text Bullets: Bullet field with a menu of eleven characters, which tak; PS-1354 Image Bullets: Current Image well, which opens a grid of 61 pictures.	B-125	Text bullets, image bullets, numbers, tiered numbers
 W088	pages	Done	done	SF-36	Text	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Reorder list items by dragging
 W089	pages	Done	done	SF-35	Text	0	1	0	0	adjust	Differ or are absent: PS-0218 Text > Reverse Column Order.	B-125	Columns
-W090	pages	Done	done	SF-59	Writer	17	8	1	0	adjust	Differ or are absent: PS-0094 Page Break; PS-1714 Page Break (off); PS-1788 Page Break (off); and 5 more.	B-127 B-133 B-135	Column, line, page and section breaks
+W090	pages	Done	done	SF-59	Writer	19	6	1	0	adjust	Differ or are absent: PS-0094 Page Break; PS-1714 Page Break (off); PS-1788 Page Break (off); and 3 more.	B-127 B-133 B-135	Column, line, page and section breaks
 W091	pages	Done	done	SF-59	Writer	12	8	2	0	adjust	Differ or are absent: PS-2582 The selected box has its eight handles, and the other boxes of the thr; PS-2583 The last box shows the clipping indicator (a square with +) at the mid; PS-2584 Menu of the circle: the threads of the document, each with a dot of it; and 5 more.	B-124 B-133	Linked text boxes
 W092	pages	Done	done	SF-59	Writer	3	3	1	0	adjust	Differ or are absent: PS-1988 Scale field, 100 at first, with arrows; PS-2560 Page Orientation: two buttons and the size under them (20.99 × 29.70 c; PS-2562 Header and Footer Margins: Top 1.25 cm, Bottom 1.5 cm, Left 2 cm, Righ.	B-127 B-133 B-151	Size, orientation, margins
 W093	pages	Done	done	SF-59	Writer	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Facing pages
@@ -112,9 +112,9 @@ W095	pages	Done	W3	SF-59	Writer	25	21	3	0	adjust	Differ or are absent: PS-0310 E
 W096	pages	Done	W3	SF-59	Writer	27	21	0	0	adjust	Differ or are absent: PS-0194 Mail Merge Field > More Fields > Birthday in Alternate Calendar; PS-0195 Mail Merge Field > More Fields > Date; PS-0196 Mail Merge Field > More Fields > Related Name; and 18 more.	B-127 B-130	Header and footer
 W097	pages	Done	done	SF-59	Writer	3	21	0	0	adjust	Differ or are absent: PS-0301 Section Layouts > Move Object to Section Layout; PS-0302 Section Layouts > Make Layout Objects Selectable; PS-1146 Section Layouts (submenu, on); and 18 more.	B-127	Master / section layout objects (watermark)
 W098	pages	Done	W3	SF-59	Writer	1	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Page background and border
-W099	pages	Done	done	SF-59	Writer	12	3	0	0	adjust	Differ or are absent: PS-2083 Insert > Footnote puts the superscript mark in the text, makes the not; PS-2118 With the cursor in the text of a note: Cut and Copy (off), Paste; PS-2302 Footnote (off).	B-127 B-135	Footnotes and endnotes
+W099	pages	Done	done	SF-59	Writer	13	2	0	0	adjust	Differ or are absent: PS-2083 Insert > Footnote puts the superscript mark in the text, makes the not; PS-2118 With the cursor in the text of a note: Cut and Copy (off), Paste.	B-127	Footnotes and endnotes
 W100	pages	Done	W3	SF-59	Writer	11	4	2	0	adjust	Differ or are absent: PS-2106 Customize Styles shows the table Paragraph Styles: one row for each st; PS-2107 A click on an entry selects all the entries of its style and shows the; PS-2108 Text tab of the table: font, colour, alignment, spacing, indents and t; and 1 more.	B-127 B-133	Inserted table of contents
-W101	pages	Done	W3	SF-59	Writer	5	4	6	0	adjust	Differ or are absent: PS-0157 Bookmark; PS-2085 A table of two columns, Bookmarks and Page, sorted by a click on its h; PS-2087 Context menu of a row: Go to Link (off with no link to the bookmark); and 1 more.	B-127 B-133 B-135	Bookmarks
+W101	pages	Done	W3	SF-59	Writer	6	3	6	0	adjust	Differ or are absent: PS-0157 Bookmark; PS-2085 A table of two columns, Bookmarks and Page, sorted by a click on its h; PS-2087 Context menu of a row: Go to Link (off with no link to the bookmark).	B-127 B-133	Bookmarks
 W102	pages	Done	W3	SF-43	Text	12	24	26	0	adjust	Differ or are absent: PS-0080 Substitutions > Smart Phone Number Links; PS-0277 Add Link > Webpage, Email, Phone Number, Bookmark (Page in page layout; PS-1172 Add Link (submenu, on); and 21 more.	B-125 B-127 B-133	Links
 W104	pages	Done	W3	SF-29	Canvas	8	9	1	0	adjust	Differ or are absent: PS-2320 Equation… (off); PS-2522 Insert > Equation… with nothing selected makes the equation an object ; PS-2523 Tabs Style and Arrange; and 6 more.	B-124 B-133 B-135	Equations 🧩 (in '09)
 W105	pages	Done	W3	SF-60	Writer	8	5	2	0	adjust	Differ or are absent: PS-1195 Mail Merge… (off: the Mac survey gives no reason); PS-2007 File > Mail Merge… is off until the document has a merge field; PS-2011 Menu of a row: Full Name, First Name, Last Name, Address (Home), Addre; and 2 more.	B-130 B-133 B-135	Mail merge
@@ -136,18 +136,18 @@ W121	pages	Done	W4	SF-21	Canvas	0	0	0	0	review	No row of the survey cites it as 
 W122	pages	Done	W4	SF-21	Canvas	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Object caption and title
 W123	pages	Done	done	SF-31	Canvas	66	4	1	0	adjust	Differ or are absent: PS-0293 Distribute Objects > Evenly; PS-1308 Evenly (off: no object is selected); PS-3102 Evenly (on); and 1 more.	B-124 B-133	Exact position, align and distribute
 W124	pages	Done	W4	SF-20	Canvas	4	7	0	0	refactor	It works on a page, which serves Desk Slides. A sheet has no page: the canvas of Desk Tables (tables/canvas.rs) draws outlines and edits nothing. 21 rows of Pages differ or are absent (B-124, B-170).	B-124 B-170	Alignment guides
-W125	pages	Done	done	SF-20	Canvas	174	27	2	0	refactor	It works on a page, which serves Desk Slides. A sheet has no page: the canvas of Desk Tables (tables/canvas.rs) draws outlines and edits nothing. 21 rows of Pages differ or are absent (B-124, B-170).	B-124 B-133 B-135 B-170	Layers, group, lock
-W126	pages	Done	done	SF-20	Canvas	38	4	0	0	refactor	It works on a page, which serves Desk Slides. A sheet has no page: the canvas of Desk Tables (tables/canvas.rs) draws outlines and edits nothing. 21 rows of Pages differ or are absent (B-124, B-170).	B-124 B-135 B-170	Resize, rotate, flip
+W125	pages	Done	done	SF-20	Canvas	180	21	2	0	refactor	It works on a page, which serves Desk Slides. A sheet has no page: the canvas of Desk Tables (tables/canvas.rs) draws outlines and edits nothing. 21 rows of Pages differ or are absent (B-124, B-170).	B-124 B-133 B-170	Layers, group, lock
+W126	pages	Done	done	SF-20	Canvas	42	0	0	0	refactor	It works on a page, which serves Desk Slides. A sheet has no page: the canvas of Desk Tables (tables/canvas.rs) draws outlines and edits nothing. 21 rows of Pages differ or are absent (B-124, B-170).	B-124 B-170	Resize, rotate, flip
 W127	pages	Done	done	SF-46	Table	7	2	0	0	adjust	Differ or are absent: PS-0105 Table > Headers; PS-0108 Table > Sums.	B-122	Insert table
 W128	pages	Done	done	SF-47	Table	35	130	8	0	adjust	Differ or are absent: PS-0054 Clear All; PS-0216 Text > Auto-align Table Cell; PS-0221 Table > Add Row Above; and 127 more.	B-122 B-133 B-135	Rows, columns, headers, footers, repeat header
 W129	pages	Done	done	SF-47	Table	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Convert text to table
 W130	pages	Done	done	SF-47	Table	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Create a table from cells
-W131	pages	Done	W1	SF-47	Table	1	17	0	0	adjust	Differ or are absent: PS-0237 Table > Merge Cells; PS-0238 Table > Unmerge Cells; PS-1119 Merge Cells (off with one cell); and 14 more.	B-122 B-135	Merge and split cells
+W131	pages	Done	W1	SF-47	Table	8	10	0	0	adjust	Differ or are absent: PS-0237 Table > Merge Cells; PS-0238 Table > Unmerge Cells; PS-1120 Unmerge Cells (off: the cell is not merged); and 7 more.	B-122	Merge and split cells
 W132	pages	Done	done	SF-51	Table	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Cell formats
 W133	pages	Partial	C4	SF-53	Table	5	25	0	10	adjust	Differ or are absent: PS-0052 Paste Formula Results; PS-0166 Formula > Sum; PS-0167 Formula > Average; and 22 more.	B-122	Formulas and functions 🌐 (in 15)
 W134	pages	Done	done	SF-52	Table	19	3	0	0	adjust	Differ or are absent: PS-2766 Conditional Highlighting… (off); PS-2841 Conditional Highlighting… (off); PS-3041 Conditional Highlighting… (off).	B-135	Conditional highlighting
 W135	pages	Done	done	SF-50	Table	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Sort
-W136	pages	Done	done	SF-47	Table	0	22	0	0	adjust	Differ or are absent: PS-0236 Table > Autofill Cells (submenu); PS-1111 Autofill Cells (submenu, on); PS-1112 Autofill (on); and 19 more.	B-122 B-135	Autofill and autocomplete
+W136	pages	Done	done	SF-47	Table	2	20	0	0	adjust	Differ or are absent: PS-0236 Table > Autofill Cells (submenu); PS-1111 Autofill Cells (submenu, on); PS-1112 Autofill (on); and 17 more.	B-122	Autofill and autocomplete
 W137	pages	Done	done	SF-46	Table	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Alternating colors
 W138	pages	Done	done	SF-46	Table	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Table title
 W139	pages	Done	W6	SF-46	Table	0	0	1	0	review	Not run on screen: PS-0239 Table > Reverse Table Direction.	B-133	Table direction (bidi)
@@ -159,8 +159,8 @@ W144	pages	Done	W4	SF-56	Chart	0	0	0	0	review	The inventory asks for a second lo
 W145	pages	Done	W4	SF-56	Chart	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Rounded corners, 3D bevel, donut hole
 W146	pages	Done	W4	SF-56	Chart	8	0	0	0	review	The inventory asks for a second look: the target changed; the window changes (D-008).	B-172	3D scene (light, angle)
 W147	pages	Done	done	SF-56	Chart	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Chart styles
-W148	pages	Partial	W2	SF-61	Writer	27	9	2	0	adjust	Differ or are absent: PS-0059 Accept Change; PS-0060 Reject Change; PS-1333 Hide Comments (reads Show Comments while they are hidden); and 6 more.	B-129 B-133 B-135	Change tracking
-W149	pages	Partial	W2	SF-45	Text	10	6	1	0	refactor	A comment is held by a place in the text. It needs a cell and an object as anchors. Ten rows of Pages differ or are absent (B-129, B-169).	B-129 B-133 B-135 B-169	Comments
+W148	pages	Partial	W2	SF-61	Writer	29	7	2	0	adjust	Differ or are absent: PS-0059 Accept Change; PS-0060 Reject Change; PS-1333 Hide Comments (reads Show Comments while they are hidden); and 4 more.	B-129 B-133	Change tracking
+W149	pages	Partial	W2	SF-45	Text	11	5	1	0	refactor	A comment is held by a place in the text. It needs a cell and an object as anchors. Ten rows of Pages differ or are absent (B-129, B-169).	B-129 B-133 B-169	Comments
 W150	pages	Done	W2	SF-45	Text	6	0	0	0	refactor	A comment is held by a place in the text. It needs a cell and an object as anchors. Ten rows of Pages differ or are absent (B-129, B-169).	B-129 B-169	Author name and color
 W151	pages	Done	W2	SF-41	Text	10	2	0	0	adjust	Differ or are absent: PS-2024 Guess button; PS-2025 A menu of the language: Automatic by Language and the dictionaries of .	B-125	Spelling and grammar check
 W152	pages	Done	W2	SF-41	Text	1	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Proofreader (the app's style and grammar review) 🤖 (in 15)

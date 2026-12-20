@@ -120,6 +120,39 @@ impl TextEditor {
         (state.objects == [cells.id] && !locked).then_some(cells)
     }
 
+    /// What the rules of the commands read of the cells selected (B-168
+    /// AC-9): the rows and the columns of the area, whether it takes a
+    /// whole row or column, whether it is one merged cell, and whether its
+    /// first row and its first column hold something to fill with.
+    pub fn selected_cell_state(&self, into: &mut crate::commands::State) {
+        let Some(cells) = self.selected_cells() else {
+            return;
+        };
+        let state = self.state.borrow();
+        let Some(ObjectKind::Table(table)) = state
+            .editor
+            .document()
+            .objects()
+            .get(cells.id)
+            .map(|o| &o.kind)
+        else {
+            return;
+        };
+        let area = cells.area(table);
+        into.rows = area.rows;
+        into.columns = area.cols;
+        into.whole = area.rows == table.rows() || area.cols == table.cols();
+        into.merged = table.merge_at(area.row, area.col) == Some(area);
+        let holds = |row, col| {
+            !matches!(
+                table.cell(row, col).content,
+                desk_model::table::Content::Empty
+            )
+        };
+        into.fill_down = (area.col..area.col_end()).any(|col| holds(area.row, col));
+        into.fill_right = (area.row..area.row_end()).any(|row| holds(row, area.col));
+    }
+
     /// Whether the selected object is locked: a locked table or chart is
     /// moved, resized and edited only once unlocked (PXV-16).
     pub fn selection_locked(&self) -> bool {
@@ -1361,6 +1394,77 @@ mod tests {
         );
         preferences.smart_quotes = false;
         assert_eq!(correct_in_cell("a", '\'', &preferences), None);
+    }
+
+    #[test]
+    fn b168_ac9_the_rules_read_the_cells_selected() {
+        // Merge Cells and Autofill read the area of the cells selected,
+        // whether it takes a whole column, and whether it holds something
+        // (D-088).
+        crate::with_gtk(|| {
+            let editor = TextEditor::new(
+                &crate::view::DocumentView::new(),
+                desk_model::Document::new_word_processing(),
+            );
+            editor.insert_table();
+            let read = |editor: &TextEditor| {
+                let mut state = crate::commands::State::default();
+                editor.selected_cell_state(&mut state);
+                (state.rows, state.columns, state.whole, state.fill_down)
+            };
+            let first = read(&editor);
+            // From the header row, down to the last row.
+            assert!(editor.table_key(gdk::Key::Up, gdk::ModifierType::empty()));
+            let shift = gdk::ModifierType::SHIFT_MASK;
+            assert!(editor.table_key(gdk::Key::Down, shift));
+            let two = read(&editor);
+            for _ in 0..3 {
+                editor.table_key(gdk::Key::Down, shift);
+            }
+            let column = read(&editor);
+            assert_eq!(
+                (first, two, column),
+                (
+                    (1, 1, false, false),
+                    (2, 1, false, false),
+                    (5, 1, true, false)
+                )
+            );
+            // A merged cell that takes a whole row keeps Merge Cells on,
+            // which then unmerges it (review of #484).
+            let editor = TextEditor::new(
+                &crate::view::DocumentView::new(),
+                desk_model::Document::new_word_processing(),
+            );
+            editor.insert_table();
+            for _ in 0..3 {
+                editor.table_key(gdk::Key::Right, shift);
+            }
+            assert_eq!(read(&editor), (1, 4, true, false));
+            editor.merge_cells();
+            let mut state = crate::commands::State::default();
+            editor.selected_cell_state(&mut state);
+            assert!(crate::commands::When::Merge.holds(&state), "{state:?}");
+            // Autofill Down copies the first row of the cells, so it is on
+            // when that row holds something, and off when only a row below
+            // does, which it would empty (review of #484).
+            let fill_down = |up: bool| {
+                let editor = TextEditor::new(
+                    &crate::view::DocumentView::new(),
+                    desk_model::Document::new_word_processing(),
+                );
+                editor.insert_table();
+                assert!(editor.paste_in_cells("5"));
+                if up {
+                    editor.table_key(gdk::Key::Up, gdk::ModifierType::empty());
+                }
+                editor.table_key(gdk::Key::Down, shift);
+                let mut state = crate::commands::State::default();
+                editor.selected_cell_state(&mut state);
+                crate::commands::When::FillDown.holds(&state)
+            };
+            assert_eq!((fill_down(false), fill_down(true)), (true, false));
+        });
     }
 
     #[test]
