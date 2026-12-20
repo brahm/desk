@@ -4350,6 +4350,40 @@ paragraph, and objects on a second page.
 
 ### 2026-12-20
 
+#### Brought the records up to date with pull request 476, and fixed the check of Ctrl+Tab in Desk Tables (#477)
+
+##### What this changes
+
+- HISTORY.md and the timeline of docs/project-log.md, built by `scripts/records.py` from main, now list pull requests 475 and 476.
+- `docs/dashboard/reviews.tsv` records the automatic review of pull request 476: approved, with no finding open, 8 of 14 files read and four changes of behaviour listed (the window of Desk Tables, its keys and menus, a window with an area of its own, and the new check of the frame of the window).
+- The dashboard, written from main after the merge, gives 156 of 503 items done, 134 rows of the backlog open and a forecast of 30 May 2027.
+
+- `tests/ui/tables.py`: the check of Ctrl+Tab failed in CI, on main too since pull request 476. It read the sheet of the first document right after the window was resized, before the sheet showed, so that document had no mark and the check could not see the tab it came back to. The mark is read once the sheet shows, and the wait of a second before Ctrl+Tab, which guessed at another cause, is gone. The failure was caught on a loaded machine (1 run in 15) with the check printing what it saw.
+
+##### Inventory rows and decisions
+
+None. B-165 stays open for parts 6 to 13 of phase C1.
+
+##### Decisions assumed
+
+None.
+
+##### How it was tested
+
+- `python3 scripts/records.py --check` and `KIT_ONLY=1 scripts/check-all.sh` pass.
+
+##### Risk of merging
+
+Low: records, and one check of a UI test. Under load the check passed 4 runs in 4 after the fix.
+
+##### Left undone
+
+Nothing.
+
+##### Records updated
+
+HISTORY.md, docs/project-log.md, docs/dashboard/reviews.tsv (the local review of this change: 3 files, no finding).
+
 #### Hosted Desk Tables in the shared window, with the menus of a sheet (B-165, D-081) (#476)
 
 ##### What this changes
