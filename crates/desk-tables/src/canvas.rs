@@ -15,8 +15,8 @@ use adw::prelude::*;
 use desk_model::workbook::{COLUMN_WIDTH, Grid, ItemKind, ROW_HEIGHT, Sheet, SheetItem};
 use gtk::{gdk, glib};
 
-use crate::geometry::PIXELS_PER_POINT;
-use crate::i18n::tr;
+use desk_ui::geometry::PIXELS_PER_POINT;
+use desk_ui::i18n::tr;
 
 /// The room around the items of a sheet, in points.
 const MARGIN: f64 = 18.0;
@@ -143,7 +143,7 @@ impl Canvas {
             scroller,
             sheet: RefCell::new(Sheet::empty("")),
             selection: Cell::new(Selection::None),
-            zoom: Cell::new(crate::geometry::DEFAULT_ZOOM),
+            zoom: Cell::new(desk_ui::geometry::DEFAULT_ZOOM),
             selected: RefCell::new(None),
             context_menu: RefCell::new(None),
         });
@@ -251,7 +251,7 @@ impl Canvas {
     /// Selection, B-027).
     pub fn zoom_to_selection(&self) -> Option<f64> {
         let (x0, y0, x1, y1) = self.selection_box()?;
-        let zoom = crate::geometry::fit_box(
+        let zoom = desk_ui::geometry::fit_box(
             x1 - x0,
             y1 - y0,
             f64::from(self.scroller.width()),

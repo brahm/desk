@@ -55,6 +55,9 @@ impl DocumentWindow {
         let popover = gtk::Popover::builder().child(&row).build();
         popover.set_default_widget(Some(&button));
         popover.set_parent(&self.title);
+        // The title keeps no child of its own when it goes.
+        let child = popover.clone();
+        self.title.connect_destroy(move |_| child.unparent());
         self.title.set_tooltip_text(Some(&tr("Rename")));
 
         let open = {

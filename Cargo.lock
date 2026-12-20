@@ -582,7 +582,10 @@ dependencies = [
 name = "desk-tables"
 version = "0.1.0"
 dependencies = [
+ "desk-model",
  "desk-ui",
+ "gtk4",
+ "libadwaita",
 ]
 
 [[package]]

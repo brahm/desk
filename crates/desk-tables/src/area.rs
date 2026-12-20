@@ -1,13 +1,14 @@
 // SPDX-FileCopyrightText: 2026 Desk contributors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! A window of Desk Tables (NINT-02): the navigation sidebar as high as the
-//! window at the start, with the tables and charts of the sheet shown
-//! (NINT-03, NGNM-12, step 4 of window M+); the header bar; the formula
-//! bar; the canvas of the sheet, with the zoom over it; the Inspector at
-//! the end, whose Format pane holds what the format bar of interface B had
-//! (step 2 of window M+); and the bottom bar, with the sheet switcher. Below 720 px the sidebar covers the canvas, and below 520
-//! px the Inspector does too (NGNM-01).
+//! The document area of Desk Tables in the shared window (B-165, NINT-02):
+//! the formula bar, the canvas of the sheet with the zoom over it, and the
+//! bar of the sheets, with the sheet switcher and the instant calculations
+//! (NINT-04, NGNM-13). It brings to the window the pages of the sidebar,
+//! with the tables and charts of the sheet shown (NINT-03, NGNM-12), the
+//! panes of the levels Format, Data and Sheet of the Inspector (D-067),
+//! and its commands; the window has the header bar, the sidebar, the frame
+//! of the Inspector, the menus and the keys.
 
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
@@ -16,34 +17,28 @@ use adw::prelude::*;
 use desk_model::workbook::{FIRST_TABLE_ORIGIN, Grid, ItemKind, SheetError, SheetItem, Workbook};
 use gtk::{gio, glib};
 
-use super::bars::{BottomBar, FormulaBar};
-use super::canvas::{self, Canvas, Selection};
-use super::header::{self, Header};
-use super::inspector::{self, Change, Inspector};
-use crate::AppInfo;
-use crate::formatting;
-use crate::geometry;
-use crate::i18n::{n_, tr};
-use crate::nav_sidebar::{self, NavSidebar};
+use desk_ui::app_area::{AppArea, Host, Menu, SidebarPage};
+use desk_ui::geometry;
+use desk_ui::i18n::{n_, tr};
 
-/// The width of the Inspector, in pixels, as in the mockups of interface B.
-const INSPECTOR_WIDTH: f64 = 332.0;
-/// The widths below which the window changes, in pixels (NGNM-01).
-const OVERLAY_SIDEBAR: f64 = 720.0;
-const OVERLAY_INSPECTOR: f64 = 520.0;
+use crate::bars::{BottomBar, FormulaBar};
+use crate::canvas::{self, Canvas, Selection};
+use crate::inspector::{Change, Inspector};
+use crate::menus;
+
 /// The width of the sidebar while it shows the search results.
 const SEARCH_WIDTH: f64 = 260.0;
 /// The width of the sidebar while it shows the table styles.
 const STYLES_WIDTH: f64 = 220.0;
 
 /// The pages of the navigation sidebar, the actions that show them, and
-/// their titles and widths.
+/// their titles and widths (B-165 AC-6).
 const NAV_PAGES: [(&str, &str, &str, f64); 5] = [
     (
         "sheets",
         "sheets",
         n_("Tables and Charts"),
-        nav_sidebar::WIDTH,
+        desk_ui::SIDEBAR_WIDTH,
     ),
     (
         "table-styles",
@@ -51,7 +46,12 @@ const NAV_PAGES: [(&str, &str, &str, f64); 5] = [
         n_("Table Styles"),
         STYLES_WIDTH,
     ),
-    ("comments", "comments", n_("Comments"), nav_sidebar::WIDTH),
+    (
+        "comments",
+        "comments",
+        n_("Comments"),
+        desk_ui::SIDEBAR_WIDTH,
+    ),
     ("search", "search", n_("Search Results"), SEARCH_WIDTH),
     ("formulas", "formula-list", n_("Formula List"), SEARCH_WIDTH),
 ];
@@ -86,7 +86,7 @@ const NEW_TABLE: Grid = Grid {
 const NEW_TABLE_GAP: f64 = 36.0;
 
 /// What an action of the window does.
-type WindowAction = fn(&Rc<TablesWindow>);
+type AreaAction = fn(&Rc<SheetsArea>);
 
 /// The most steps the undo history of Desk Tables keeps. Each holds a
 /// whole copy of the workbook, so fewer than the steps of the text
@@ -121,20 +121,16 @@ enum MenuTarget {
     Item(usize),
 }
 
-/// A window and its document.
-pub(super) struct TablesWindow {
-    /// The window that holds the tab of the document.
-    frame: RefCell<Rc<crate::tabs::Frame>>,
-    /// The controllers and handlers it put on that window, which move
-    /// with the tab.
-    on_window: crate::tabs::WindowBindings,
-    /// The tab of the document, with its own breakpoints.
-    root: adw::BreakpointBin,
-    tab: std::cell::OnceCell<adw::TabPage>,
-    /// The actions of the document (`win.`).
+/// A document of Desk Tables and what shows it.
+pub(crate) struct SheetsArea {
+    /// The bars and the canvas, under the header bar of the window.
+    root: gtk::Box,
+    /// The commands of the document, which the window answers as `win.`.
     actions: gio::SimpleActionGroup,
-    info: AppInfo,
-    title: adw::WindowTitle,
+    /// What the window does for the area, once it holds it.
+    host: RefCell<Option<Host>>,
+    /// The pages of the sidebar: name, action, title, width and child.
+    pages: Vec<(&'static str, &'static str, String, f64, gtk::Widget)>,
     book: RefCell<Workbook>,
     /// The sheet shown.
     current: Cell<usize>,
@@ -143,9 +139,6 @@ pub(super) struct TablesWindow {
     redo: RefCell<Vec<Snapshot>>,
     /// Whether the document changed since it was made.
     modified: Cell<bool>,
-    nav: Rc<NavSidebar>,
-    nav_split: adw::OverlaySplitView,
-    split: adw::OverlaySplitView,
     /// The sheets and the items of the sheet shown (NINT-03).
     sidebar: adw::Sidebar,
     items_section: adw::SidebarSection,
@@ -163,84 +156,16 @@ pub(super) struct TablesWindow {
     history: gio::Menu,
 }
 
-thread_local! {
-    /// The open windows, which live until they close.
-    static WINDOWS: RefCell<Vec<Rc<TablesWindow>>> = const { RefCell::new(Vec::new()) };
-    /// Whether the size of the screen was checked, which happens for the
-    /// first window only (NGNM-14).
-    static SCREEN_CHECKED: Cell<bool> = const { Cell::new(false) };
-}
-
-impl TablesWindow {
-    /// The window that holds the tab of the document now.
-    fn frame(&self) -> Rc<crate::tabs::Frame> {
-        self.frame.borrow().clone()
+impl SheetsArea {
+    /// A new document, from the Blank template.
+    pub(crate) fn blank() -> Rc<dyn AppArea> {
+        static STYLE: std::sync::Once = std::sync::Once::new();
+        STYLE.call_once(load_css);
+        Self::with_book(Workbook::blank(&tr("Sheet"), &tr("Table")))
     }
 
-    /// The GTK window that holds the tab of the document now.
-    fn window(&self) -> adw::ApplicationWindow {
-        self.frame.borrow().window().clone()
-    }
-
-    /// Adds a controller to the window that holds the tab, which moves
-    /// with the tab to another window.
-    fn add_window_controller(&self, controller: impl IsA<gtk::EventController>) {
-        self.on_window.add_controller(&self.window(), controller);
-    }
-
-    /// A new window with a document of the Blank template.
-    /// A new document in a tab of the window in front, or in a new window
-    /// when the app has none.
-    pub fn new(app: &adw::Application, info: AppInfo) -> Rc<Self> {
-        let frame = crate::tabs::Frame::active(app).unwrap_or_else(|| Self::new_frame(app, info));
-        Self::new_in(&frame, info)
-    }
-
-    /// A new document in a new window (New Window).
-    pub fn new_window(app: &adw::Application, info: AppInfo) -> Rc<Self> {
-        let frame = Self::new_frame(app, info);
-        Self::new_in(&frame, info)
-    }
-
-    fn new_frame(app: &adw::Application, info: AppInfo) -> Rc<crate::tabs::Frame> {
-        let frame = crate::tabs::Frame::new(app, info.name);
-        let weak = Rc::downgrade(&frame);
-        frame.set_new_tab(move || {
-            let frame = weak.upgrade()?;
-            Self::new_in(&frame, info).tab.get().cloned()
-        });
-        frame
-    }
-
-    /// A new document, from the Blank template, in a new tab of `frame`.
-    fn new_in(frame: &Rc<crate::tabs::Frame>, info: AppInfo) -> Rc<Self> {
-        Self::with_book(frame, info, Workbook::blank(&tr("Sheet"), &tr("Table")))
-    }
-
-    /// A new tab of `frame` with a document.
-    fn with_book(frame: &Rc<crate::tabs::Frame>, info: AppInfo, book: Workbook) -> Rc<Self> {
-        let Header {
-            header,
-            title,
-            insert_button,
-            objects,
-        } = Header::new(info);
-        let leave_fullscreen = gtk::Button::builder()
-            .icon_name("view-restore-symbolic")
-            .tooltip_text(tr("Leave Fullscreen"))
-            .action_name("win.fullscreen")
-            .visible(false)
-            .build();
-        formatting::labelled(&leave_fullscreen, &tr("Leave Fullscreen"));
-        header.pack_end(&leave_fullscreen);
-        let screen_banner = adw::Banner::builder()
-            .title(tr(
-                "The screen is smaller than 1280 × 720, so parts of the window might not fit",
-            ))
-            .button_label(tr("_Close"))
-            .build();
-        screen_banner.connect_button_clicked(|banner| banner.set_revealed(false));
-
+    /// A document that holds `book`.
+    fn with_book(book: Workbook) -> Rc<Self> {
         let formula = FormulaBar::new();
         let formula_revealer = gtk::Revealer::builder()
             .child(&formula.bar)
@@ -249,40 +174,39 @@ impl TablesWindow {
         let canvas = Canvas::new();
         let bottom = BottomBar::new();
 
-        // The sheets, and the tables and charts of the sheet shown.
-        let sidebar = adw::Sidebar::new();
         // In window M+ the sheets are in the switcher of the bottom bar,
         // and the sidebar lists the tables and charts of the sheet in sight
-        // (NGNM-12, NINT-03).
+        // (NGNM-12, NINT-03). Its header has the content switcher alone: a
+        // table or a chart is added from the header bar (D-066, AC-7).
+        let sidebar = adw::Sidebar::new();
         let items_section = adw::SidebarSection::new();
-        items_section.set_menu_model(Some(&header::item_menu()));
+        items_section.set_menu_model(Some(&menus::item_menu()));
         sidebar.append(items_section.clone());
-        let nav = NavSidebar::new(Some((
-            &tr("Add Table or Chart"),
-            header::add_item_menu().upcast_ref(),
-        )));
-        for (name, _, title, width) in NAV_PAGES {
-            let child: gtk::Widget = match name {
-                "sheets" => sidebar.clone().upcast(),
-                "table-styles" => table_styles_page().upcast(),
-                "comments" => empty_page(
-                    "desk-comment-symbolic",
-                    &tr("No Comments"),
-                    &tr("Comments on the cells and the objects of the sheets show here."),
-                ),
-                "search" => empty_page(
-                    "edit-find-symbolic",
-                    &tr("No Results"),
-                    &tr("What a search finds in the sheets shows here."),
-                ),
-                _ => empty_page(
-                    "desk-function-symbolic",
-                    &tr("No Formulas"),
-                    &tr("The formulas of the document show here, with their results."),
-                ),
-            };
-            nav.add_page(name, &tr(title), width, &child);
-        }
+        let pages = NAV_PAGES
+            .into_iter()
+            .map(|(name, action, title, width)| {
+                let child: gtk::Widget = match name {
+                    "sheets" => sidebar.clone().upcast(),
+                    "table-styles" => table_styles_page().upcast(),
+                    "comments" => empty_page(
+                        "desk-comment-symbolic",
+                        &tr("No Comments"),
+                        &tr("Comments on the cells and the objects of the sheets show here."),
+                    ),
+                    "search" => empty_page(
+                        "edit-find-symbolic",
+                        &tr("No Results"),
+                        &tr("What a search finds in the sheets shows here."),
+                    ),
+                    _ => empty_page(
+                        "desk-function-symbolic",
+                        &tr("No Formulas"),
+                        &tr("The formulas of the document show here, with their results."),
+                    ),
+                };
+                (name, action, tr(title), width, child)
+            })
+            .collect();
 
         let inspector_slot: Rc<RefCell<Option<std::rc::Weak<Self>>>> = Rc::new(RefCell::new(None));
         let inspector = {
@@ -295,99 +219,39 @@ impl TablesWindow {
             })
         };
         // The zoom floats over the sheet (NINT-04).
-        let canvas_overlay = gtk::Overlay::builder().child(canvas.widget()).build();
+        let canvas_overlay = gtk::Overlay::builder()
+            .child(canvas.widget())
+            .vexpand(true)
+            .build();
         canvas_overlay.add_overlay(&bottom.zoom_pill);
-        let split = adw::OverlaySplitView::builder()
-            .content(&canvas_overlay)
-            .sidebar(inspector.widget())
-            .min_sidebar_width(INSPECTOR_WIDTH)
-            .max_sidebar_width(INSPECTOR_WIDTH)
-            .sidebar_position(gtk::PackType::End)
-            .show_sidebar(false)
+        let root = gtk::Box::builder()
+            .orientation(gtk::Orientation::Vertical)
             .build();
-        let toolbar_view = adw::ToolbarView::new();
-        toolbar_view.add_top_bar(&header);
-        // The tabs of the open documents, once two are open.
-        toolbar_view.add_top_bar(
-            &adw::TabBar::builder()
-                .view(frame.view())
-                .autohide(true)
-                .build(),
-        );
-        toolbar_view.add_top_bar(&screen_banner);
-        toolbar_view.add_top_bar(&formula_revealer);
-        toolbar_view.set_content(Some(&split));
-        toolbar_view.add_bottom_bar(&bottom.bar);
-        let nav_split = adw::OverlaySplitView::builder()
-            .content(&toolbar_view)
-            .sidebar(nav.widget())
-            .sidebar_position(gtk::PackType::Start)
-            .min_sidebar_width(nav_sidebar::WIDTH)
-            .max_sidebar_width(nav_sidebar::WIDTH)
-            .show_sidebar(true)
-            .build();
-        let root = adw::BreakpointBin::builder()
-            .child(&nav_split)
-            .width_request(360)
-            .height_request(294)
-            .build();
-
-        // The breakpoints belong to the tab. Of the breakpoints that match,
-        // the bin applies the one added
-        // last, so each one sets what the wider ones set too (NGNM-01).
-        let mut breakpoints = Vec::new();
-        for (width, collapsed) in [
-            (OVERLAY_SIDEBAR, &[&nav_split][..]),
-            (OVERLAY_INSPECTOR, &[&nav_split, &split][..]),
-        ] {
-            let breakpoint = adw::Breakpoint::new(adw::BreakpointCondition::new_length(
-                adw::BreakpointConditionLengthType::MaxWidth,
-                width,
-                adw::LengthUnit::Sp,
-            ));
-            for split in collapsed {
-                breakpoint.add_setter(*split, "collapsed", Some(&true.to_value()));
-            }
-            if width <= OVERLAY_SIDEBAR {
-                // The buttons of the objects go into the Insert menu.
-                breakpoint.add_setter(&objects, "visible", Some(&false.to_value()));
-                breakpoint.add_setter(
-                    &insert_button,
-                    "menu-model",
-                    Some(&header::insert_menu(true).to_value()),
-                );
-            }
-            breakpoints.push(breakpoint);
-        }
-        for breakpoint in breakpoints {
-            root.add_breakpoint(breakpoint);
-        }
+        root.append(&formula_revealer);
+        root.append(&canvas_overlay);
+        root.append(&bottom.bar);
 
         let history = gio::Menu::new();
         let context_menu = gtk::PopoverMenu::builder()
-            .menu_model(&header::table_menu(&history))
+            .menu_model(&menus::table_menu(&history))
             .has_arrow(false)
             .halign(gtk::Align::Start)
             .build();
         context_menu.set_parent(canvas.area());
+        let child = context_menu.clone();
+        canvas.area().connect_destroy(move |_| child.unparent());
 
         let this = Rc::new(Self {
-            frame: RefCell::new(frame.clone()),
-            on_window: crate::tabs::WindowBindings::default(),
             root,
-            tab: std::cell::OnceCell::new(),
             actions: gio::SimpleActionGroup::new(),
-            info,
-            title,
+            host: RefCell::new(None),
+            pages,
             book: RefCell::new(book),
             current: Cell::new(0),
             selection: Cell::new(Selection::None),
             undo: RefCell::new(Vec::new()),
             redo: RefCell::new(Vec::new()),
             modified: Cell::new(false),
-            nav,
-            nav_split,
-            split,
             sidebar,
             items_section,
             menu_target: Cell::new(None),
@@ -404,8 +268,6 @@ impl TablesWindow {
         this.add_actions();
         this.connect_sidebar();
         this.connect_canvas();
-        this.connect_fullscreen(&leave_fullscreen);
-        warn_small_screen(&this.window(), &screen_banner);
         this.refresh();
         // The first table of a new document has the focus, in its first
         // cell, ready to type in, as in Numbers.
@@ -421,21 +283,7 @@ impl TablesWindow {
                 focus: (0, 0),
             });
         }
-        this.canvas.focus();
-        WINDOWS.with(|w| w.borrow_mut().push(this.clone()));
-        let tab = frame.add(&this.root, this.clone());
-        this.tab.set(tab).ok();
-        this.refresh();
-        this.canvas.focus();
         this
-    }
-
-    /// Brings the tab of the document and its window to the front.
-    pub fn show(&self) {
-        if let Some(tab) = self.tab.get() {
-            self.frame().view().set_selected_page(tab);
-        }
-        self.window().present();
     }
 
     /// Shows the document, the sheet and the selection everywhere.
@@ -460,19 +308,13 @@ impl TablesWindow {
             _ => String::new(),
         };
         self.formula.show_reference(&reference);
-        let name = tr("Untitled");
-        self.title.set_title(&name);
-        self.title.set_subtitle(&if self.modified.get() {
-            tr("Edited")
-        } else {
-            String::new()
-        });
-        if let Some(tab) = self.tab.get() {
-            tab.set_title(&name);
-            tab.set_tooltip(&name);
-        }
         drop(book);
         self.update_actions();
+        // The window shows whether the document has changes.
+        let changed = self.host.borrow().as_ref().map(|host| host.changed.clone());
+        if let Some(changed) = changed {
+            changed();
+        }
     }
 
     /// Fills the sidebar: the sheets, then the items of the sheet shown
@@ -538,8 +380,13 @@ impl TablesWindow {
             }
         });
         // A secondary click on a sheet opens its menu (NINT-16).
-        let menu = gtk::PopoverMenu::from_model(Some(&header::sheet_menu()));
+        let menu = gtk::PopoverMenu::from_model(Some(&menus::sheet_menu()));
         menu.set_parent(&self.bottom.sheets);
+        // The switcher keeps no child of its own when it goes.
+        let child = menu.clone();
+        self.bottom
+            .sheets
+            .connect_destroy(move |_| child.unparent());
         menu.set_has_arrow(false);
         menu.set_position(gtk::PositionType::Top);
         let click = gtk::GestureClick::builder()
@@ -602,7 +449,7 @@ impl TablesWindow {
             if let Some(this) = weak.upgrade() {
                 let name =
                     |stack: &RefCell<Vec<Snapshot>>| stack.borrow().last().map(|s| s.name.clone());
-                header::fill_history(
+                menus::fill_history(
                     &this.history,
                     name(&this.undo).as_deref(),
                     name(&this.redo).as_deref(),
@@ -685,7 +532,7 @@ impl TablesWindow {
                 true
             }
             Err(_) => {
-                self.window().error_bell();
+                self.root.error_bell();
                 false
             }
         }
@@ -797,7 +644,7 @@ impl TablesWindow {
             .text(&name)
             .activates_default(true)
             .build();
-        formatting::labelled(&entry, &tr("Name"));
+        desk_ui::labelled(&entry, &tr("Name"));
         dialog.set_extra_child(Some(&entry));
         dialog.add_response("cancel", &tr("_Cancel"));
         dialog.add_response("rename", &tr("_Rename"));
@@ -806,15 +653,11 @@ impl TablesWindow {
         dialog.set_close_response("cancel");
         let weak = Rc::downgrade(self);
         let field = entry.clone();
-        dialog.choose(
-            Some(&self.window()),
-            gio::Cancellable::NONE,
-            move |response| {
-                if let (Some(this), "rename") = (weak.upgrade(), response.as_str()) {
-                    this.rename_sheet(index, &field.text());
-                }
-            },
-        );
+        dialog.choose(Some(&self.root), gio::Cancellable::NONE, move |response| {
+            if let (Some(this), "rename") = (weak.upgrade(), response.as_str()) {
+                this.rename_sheet(index, &field.text());
+            }
+        });
         entry.grab_focus();
     }
 
@@ -934,7 +777,7 @@ impl TablesWindow {
                 action.set_enabled(enabled);
             }
         }
-        formatting::set_state(
+        desk_ui::set_state(
             &self.actions,
             "show-table-name",
             item.is_some_and(|i| i.name_shown).to_variant(),
@@ -942,7 +785,7 @@ impl TablesWindow {
     }
 
     fn add_actions(self: &Rc<Self>) {
-        let simple: [(&str, WindowAction); 17] = [
+        let simple: [(&str, AreaAction); 16] = [
             ("undo", |this| this.undo()),
             ("redo", |this| this.redo()),
             ("add-sheet", |this| {
@@ -1002,14 +845,10 @@ impl TablesWindow {
             ("next-sheet", |this| this.show_sheet(this.current.get() + 1)),
             ("deselect-all", |this| this.select(Selection::None)),
             ("show-in-inspector", |this| {
-                this.split.set_show_sidebar(true);
-                this.inspector.show_level(inspector::FORMAT);
-            }),
-            ("duplicate", |this| {
-                // A copy without a title, opened beside the original
-                // (NDOC-11).
-                let copy = Self::with_book(&this.frame(), this.info, this.book.borrow().clone());
-                copy.show();
+                let show = this.host.borrow().as_ref().map(|h| h.show_level.clone());
+                if let Some(show) = show {
+                    show(desk_ui::Level::Format);
+                }
             }),
         ];
         for (name, f) in simple {
@@ -1038,7 +877,7 @@ impl TablesWindow {
                 Some(index + 1)
             };
             let Some(to) = to else {
-                this.window().error_bell();
+                this.root.error_bell();
                 return;
             };
             this.change(&tr("Move Sheet"), |book, current, selection| {
@@ -1117,9 +956,9 @@ impl TablesWindow {
                 "selection" => {
                     match this.canvas.zoom_to_selection() {
                         Some(zoom) => {
-                            crate::document_controls::show_zoom(&this.bottom.zoom, zoom);
+                            desk_ui::show_zoom(&this.bottom.zoom, zoom);
                         }
-                        None => this.window().error_bell(),
+                        None => this.root.error_bell(),
                     }
                     return;
                 }
@@ -1128,195 +967,22 @@ impl TablesWindow {
                 level => level.parse().unwrap_or(geometry::DEFAULT_ZOOM),
             };
             this.canvas.set_zoom(level);
-            crate::document_controls::show_zoom(&this.bottom.zoom, level);
+            desk_ui::show_zoom(&this.bottom.zoom, level);
         });
         self.actions.add_action(&zoom);
 
-        // The bars and the panes the window shows.
-        for (name, initial) in [
-            ("sidebar", true),
-            ("inspector", false),
-            ("formula-bar", true),
-        ] {
-            let action = gio::SimpleAction::new_stateful(name, None, &initial.to_variant());
-            let weak = Rc::downgrade(self);
-            action.connect_change_state(move |action, value| {
-                let (Some(this), Some(on)) = (weak.upgrade(), value.and_then(|v| v.get::<bool>()))
-                else {
-                    return;
-                };
-                action.set_state(&on.to_variant());
-                match action.name().as_str() {
-                    "sidebar" => this.nav_split.set_show_sidebar(on),
-                    "inspector" => this.split.set_show_sidebar(on),
-                    _ => this.formula_revealer.set_reveal_child(on),
-                }
-            });
-            self.actions.add_action(&action);
-        }
-        // The panes follow the split views, which a narrow window closes.
+        // The formula bar, which View shows and hides (AC-5).
+        let formula_bar = gio::SimpleAction::new_stateful("formula-bar", None, &true.to_variant());
         let weak = Rc::downgrade(self);
-        self.nav_split.connect_show_sidebar_notify(move |split| {
-            if let Some(this) = weak.upgrade() {
-                formatting::set_state(&this.actions, "sidebar", split.shows_sidebar().to_variant());
-                this.sync_nav();
-            }
-        });
-        let weak = Rc::downgrade(self);
-        self.split.connect_show_sidebar_notify(move |split| {
-            if let Some(this) = weak.upgrade() {
-                formatting::set_state(
-                    &this.actions,
-                    "inspector",
-                    split.shows_sidebar().to_variant(),
-                );
-            }
-        });
-
-        // The pages of the sidebar: the sheets, the table styles, the
-        // comments, the search results and the formula list.
-        for (page, name, _, _) in NAV_PAGES {
-            let action = gio::SimpleAction::new_stateful(name, None, &false.to_variant());
-            let weak = Rc::downgrade(self);
-            action.connect_change_state(move |_, value| {
-                let (Some(this), Some(on)) = (weak.upgrade(), value.and_then(|v| v.get::<bool>()))
-                else {
-                    return;
-                };
-                if on {
-                    this.nav.set_page(page);
-                    this.nav_split.set_show_sidebar(true);
-                } else if this.nav.page() == page {
-                    this.nav_split.set_show_sidebar(false);
-                }
-                this.sync_nav();
-            });
-            self.actions.add_action(&action);
-        }
-        let weak = Rc::downgrade(self);
-        self.nav.connect_page_changed(move |_| {
-            if let Some(this) = weak.upgrade() {
-                this.sync_nav();
-            }
-        });
-
-        let shortcuts = gio::SimpleAction::new("shortcuts", None);
-        let weak = Rc::downgrade(self);
-        shortcuts.connect_activate(move |_, _| {
-            if let Some(window) = weak.upgrade().map(|this| this.window()) {
-                super::shortcuts::dialog().present(Some(&window));
-            }
-        });
-        self.actions.add_action(&shortcuts);
-
-        let search = gio::SimpleAction::new("command-search", None);
-        let weak = Rc::downgrade(self);
-        search.connect_activate(move |_, _| {
-            let Some(this) = weak.upgrade() else { return };
-            let menus: Vec<(String, gio::MenuModel)> = [
-                (tr("Main Menu"), header::main_menu(this.info)),
-                (tr("Main Menu"), header::more_commands()),
-                (tr("View"), header::view_menu()),
-                (tr("Add Sheet"), header::add_sheet_menu()),
-                (tr("Insert"), header::insert_menu(true)),
-                (tr("Sheet"), header::sheet_menu()),
-                (tr("Table"), header::table_menu(&gio::Menu::new())),
-            ]
-            .into_iter()
-            .map(|(name, menu)| (name, menu.upcast()))
-            .collect();
-            crate::window::command_search::present(
-                &this.window(),
-                this.actions.upcast_ref(),
-                &menus,
-            );
-        });
-        self.actions.add_action(&search);
-        self.sync_nav();
-    }
-
-    /// Sets the states of the actions of the sidebar pages, and the width
-    /// of the sidebar, from the page it shows.
-    fn sync_nav(&self) {
-        let shown = self.nav_split.shows_sidebar();
-        let page = self.nav.page();
-        for (name, action, _, _) in NAV_PAGES {
-            formatting::set_state(&self.actions, action, (shown && page == name).to_variant());
-        }
-        let width = self.nav.width(&page);
-        self.nav_split.set_min_sidebar_width(width);
-        self.nav_split.set_max_sidebar_width(width);
-    }
-
-    /// Full screen (NINT-06): F11 goes in and out, and so does Escape out
-    /// of it. The sidebar and the Inspector hide, and come back after.
-    fn connect_fullscreen(self: &Rc<Self>, leave: &gtk::Button) {
-        // Ctrl+W closes the tab of the document.
-        let close = gio::SimpleAction::new("close", None);
-        let weak = Rc::downgrade(self);
-        close.connect_activate(move |_, _| {
-            if let Some(this) = weak.upgrade() {
-                this.frame().close(&this.root);
-            }
-        });
-        self.actions.add_action(&close);
-        let overview = gio::SimpleAction::new("tab-overview", None);
-        let weak = Rc::downgrade(self);
-        overview.connect_activate(move |_, _| {
-            if let Some(this) = weak.upgrade() {
-                this.frame().show_overview();
-            }
-        });
-        self.actions.add_action(&overview);
-        let action = gio::SimpleAction::new_stateful("fullscreen", None, &false.to_variant());
-        let weak = Rc::downgrade(self);
-        action.connect_change_state(move |action, value| {
+        formula_bar.connect_change_state(move |action, value| {
             let (Some(this), Some(on)) = (weak.upgrade(), value.and_then(|v| v.get::<bool>()))
             else {
                 return;
             };
             action.set_state(&on.to_variant());
-            this.window().set_fullscreened(on);
+            this.formula_revealer.set_reveal_child(on);
         });
-        self.actions.add_action(&action);
-        let leave = leave.downgrade();
-        let weak = Rc::downgrade(self);
-        let before = Rc::new(Cell::new(false));
-        self.on_window
-            .connect(&self.window(), "fullscreened", move |window| {
-                let Some(this) = weak.upgrade() else { return };
-                let on = window.is_fullscreen();
-                formatting::set_state(window, "fullscreen", on.to_variant());
-                if let Some(leave) = leave.upgrade() {
-                    leave.set_visible(on);
-                }
-                if on {
-                    before.set(this.nav_split.shows_sidebar());
-                    this.nav_split.set_show_sidebar(false);
-                } else if before.get() {
-                    this.nav_split.set_show_sidebar(true);
-                }
-            });
-        let escape = gtk::ShortcutController::new();
-        escape.set_scope(gtk::ShortcutScope::Managed);
-        let weak = Rc::downgrade(self);
-        escape.add_shortcut(gtk::Shortcut::new(
-            gtk::ShortcutTrigger::parse_string("Escape"),
-            Some(gtk::CallbackAction::new(move |_, _| {
-                match weak
-                    .upgrade()
-                    .map(|this| this.window())
-                    .filter(gtk::prelude::GtkWindowExt::is_fullscreen)
-                {
-                    Some(window) => {
-                        window.unfullscreen();
-                        glib::Propagation::Stop
-                    }
-                    None => glib::Propagation::Proceed,
-                }
-            })),
-        ));
-        self.add_window_controller(escape);
+        self.actions.add_action(&formula_bar);
     }
 }
 
@@ -1360,6 +1026,25 @@ fn clamped(selection: Selection, grid: &Grid) -> Selection {
     }
 }
 
+/// The style of the parts that only Desk Tables has: the instant
+/// calculations at the bottom, as chips.
+fn load_css() {
+    let Some(display) = gtk::gdk::Display::default() else {
+        return;
+    };
+    let provider = gtk::CssProvider::new();
+    provider.load_from_string(
+        ".desk-calc-chip { padding: 2px 8px; border-radius: 99px; \
+         background-color: color-mix(in srgb, var(--window-fg-color) 8%, transparent); }\n\
+         .desk-formula-bar entry { font-family: monospace; }",
+    );
+    gtk::style_context_add_provider_for_display(
+        &display,
+        &provider,
+        gtk::STYLE_PROVIDER_PRIORITY_APPLICATION,
+    );
+}
+
 /// A page of the sidebar with nothing in it yet.
 fn empty_page(icon: &str, title: &str, description: &str) -> gtk::Widget {
     adw::StatusPage::builder()
@@ -1378,7 +1063,7 @@ fn table_styles_page() -> gtk::ScrolledWindow {
         .selection_mode(gtk::SelectionMode::None)
         .css_classes(["navigation-sidebar"])
         .build();
-    formatting::labelled(&list, &tr("Table Styles"));
+    desk_ui::labelled(&list, &tr("Table Styles"));
     for style in TABLE_STYLES {
         let row = adw::ActionRow::builder()
             .title(tr(style))
@@ -1393,49 +1078,74 @@ fn table_styles_page() -> gtk::ScrolledWindow {
         .build()
 }
 
-/// Says once, over the first window, that the screen is smaller than Desk
-/// asks for (NGNM-14).
-fn warn_small_screen(window: &adw::ApplicationWindow, banner: &adw::Banner) {
-    let banner = banner.downgrade();
-    window.connect_map(move |window| {
-        if SCREEN_CHECKED.with(|c| c.replace(true)) {
-            return;
-        }
-        let monitor = window
-            .surface()
-            .and_then(|surface| WidgetExt::display(window).monitor_at_surface(&surface));
-        if let (Some(monitor), Some(banner)) = (monitor, banner.upgrade()) {
-            let area = monitor.geometry();
-            if header::is_small_screen(area.width(), area.height()) {
-                banner.set_revealed(true);
+impl AppArea for SheetsArea {
+    fn widget(&self) -> gtk::Widget {
+        self.root.clone().upcast()
+    }
+
+    fn sidebar_pages(&self) -> Vec<SidebarPage> {
+        self.pages
+            .iter()
+            .map(|(name, action, title, width, child)| SidebarPage {
+                name,
+                action,
+                title: title.clone(),
+                width: *width,
+                child: child.clone(),
+            })
+            .collect()
+    }
+
+    fn levels(&self) -> Vec<(desk_ui::Level, gtk::Widget)> {
+        self.inspector.levels()
+    }
+
+    fn menu(&self, menu: Menu) -> Option<gio::MenuModel> {
+        let model = match menu {
+            // The main menu of Numbers 15.4 has nothing of a sheet.
+            Menu::Main => return None,
+            Menu::View => menus::view_section(),
+            Menu::Insert => menus::insert_section(),
+            Menu::Search => {
+                let all = gio::Menu::new();
+                for section in [
+                    menus::go_to_sheet(),
+                    menus::add_sheet_menu(),
+                    menus::sheet_menu(),
+                    menus::item_menu(),
+                    menus::table_menu(&gio::Menu::new()),
+                ] {
+                    all.append_section(None, &section);
+                }
+                all
             }
-        }
-    });
-}
-
-impl crate::tabs::FramePage for TablesWindow {
-    fn actions(&self) -> gio::ActionGroup {
-        self.actions.clone().upcast()
+        };
+        Some(model.upcast())
     }
 
-    fn moved_to(&self, frame: &Rc<crate::tabs::Frame>) {
-        // What is on the window goes with the tab to its new one.
-        let old = self.window();
-        *self.frame.borrow_mut() = frame.clone();
-        self.on_window.move_to(&old, &self.window());
+    fn actions(&self) -> Vec<gio::SimpleAction> {
+        self.actions
+            .list_actions()
+            .iter()
+            .filter_map(|name| self.actions.lookup_action(name).and_downcast())
+            .collect()
     }
 
-    /// Desk Tables does not save documents yet, so a tab closes at once.
-    fn ask_close(self: Rc<Self>, done: Box<dyn FnOnce(bool)>) {
-        done(true);
+    fn connect(&self, host: Host) {
+        *self.host.borrow_mut() = Some(host);
     }
 
-    fn closed(&self) {
-        let _ = WINDOWS.try_with(|w| {
-            if let Ok(mut w) = w.try_borrow_mut() {
-                w.retain(|o| !std::ptr::eq(Rc::as_ptr(o), self));
-            }
-        });
+    fn is_modified(&self) -> bool {
+        self.modified.get()
+    }
+
+    fn duplicate(&self) -> Rc<dyn AppArea> {
+        // A copy without a title (NDOC-11).
+        Self::with_book(self.book.borrow().clone())
+    }
+
+    fn focus(&self) {
+        self.canvas.focus();
     }
 }
 

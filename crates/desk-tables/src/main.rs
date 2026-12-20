@@ -6,8 +6,15 @@
 //! Desk Tables aims at feature parity and document compatibility with
 //! Numbers '09, and saves documents as ODF spreadsheets.
 
+mod area;
+mod bars;
+mod canvas;
+mod inspector;
+mod menus;
+mod shortcuts;
+
 use desk_ui::gtk::glib;
-use desk_ui::{AppInfo, ContainerKind, Level, Profile};
+use desk_ui::{AppInfo, ContainerKind, Keys, Level, Profile};
 
 const APP: AppInfo = AppInfo {
     id: "br.com.brahm.Desk.Tables",
@@ -15,17 +22,35 @@ const APP: AppInfo = AppInfo {
     version: env!("CARGO_PKG_VERSION"),
 };
 
+/// The keys of the commands that only Desk Tables has, as decided for
+/// interface B on 2026-11-14: Alt and the arrows add rows and columns,
+/// Ctrl+Shift+F shows the formula list, and Ctrl+Shift+T the table styles.
+/// Ctrl+PageUp and Ctrl+PageDown switch the document tabs, as in GNOME,
+/// so the sheets take Alt (D-023).
+const KEYS: &[Keys] = &[
+    ("win.formula-list", &["<Control><Shift>f"]),
+    ("win.table-styles", &["<Control><Shift>t"]),
+    ("win.add-row-above", &["<Alt>Up"]),
+    ("win.add-row-below", &["<Alt>Down"]),
+    ("win.add-column-before", &["<Alt>Left"]),
+    ("win.add-column-after", &["<Alt>Right"]),
+    ("win.previous-sheet", &["<Alt>Page_Up"]),
+    ("win.next-sheet", &["<Alt>Page_Down"]),
+    // Duplicate, which the shared window binds only in an app that saves
+    // its documents to files.
+    ("win.duplicate", &["<Control><Shift>d"]),
+];
+
 /// What the shared window reads to be the window of Desk Tables.
-// TODO(B-165): its keys are still set by its own window, until part 5 of
-// phase C1.
 static PROFILE: Profile = Profile {
     info: APP,
     container: ContainerKind::Sheets,
     files: None,
     guide: false,
-    keys: &[],
-    // Desk Tables keeps a window of its own until part 5 of C1.
+    keys: KEYS,
     levels: &[Level::Format, Level::Data, Level::Sheet],
+    area: Some(area::SheetsArea::blank),
+    shortcuts: shortcuts::SECTIONS,
 };
 
 fn main() -> glib::ExitCode {
@@ -49,6 +74,52 @@ mod tests {
         let script = std::fs::read_to_string(root.join("ci/update-help.sh")).unwrap();
         let installed = script.contains(&format!("app={}\n", super::APP.id));
         assert_eq!(super::PROFILE.guide, installed);
+    }
+
+    #[test]
+    fn ngnm_11_every_shortcut_is_one_gtk_knows() {
+        for (action, keys) in super::KEYS {
+            assert!(gio::Action::parse_detailed_name(action).is_ok(), "{action}");
+            for key in *keys {
+                // The modifiers, then a key that GDK knows by name.
+                for modifier in key.split('>').filter(|m| m.starts_with('<')) {
+                    assert!(["<Control", "<Shift", "<Alt"].contains(&modifier), "{key}");
+                }
+                let name = key.rsplit('>').next().unwrap();
+                assert!(desk_ui::gtk::gdk::Key::from_name(name).is_some(), "{key}");
+            }
+        }
+    }
+
+    #[test]
+    fn nint_07_the_shortcuts_decided_for_tables_are_set() {
+        let keys = |action: &str| {
+            super::KEYS
+                .iter()
+                .find(|(a, _)| *a == action)
+                .map(|(_, k)| k.to_vec())
+                .unwrap_or_default()
+        };
+        // Decided on 2026-11-14 and approved again on 2026-11-15. The keys
+        // the shared window sets, Ctrl+/ for the command search, F9 for the
+        // sidebar, Ctrl+Alt+I for the Inspector and Ctrl+Alt+F for the
+        // search results, are pressed by tests/ui/tables.py (B-165 AC-11).
+        assert_eq!(keys("win.formula-list"), ["<Control><Shift>f"]);
+        assert_eq!(keys("win.table-styles"), ["<Control><Shift>t"]);
+        assert_eq!(keys("win.add-row-above"), ["<Alt>Up"]);
+        assert_eq!(keys("win.add-row-below"), ["<Alt>Down"]);
+        assert_eq!(keys("win.add-column-before"), ["<Alt>Left"]);
+        assert_eq!(keys("win.add-column-after"), ["<Alt>Right"]);
+        // No two actions of the app share a key; the shared window takes a
+        // key of the app from any command of its own (desk_ui::run).
+        let mut all: Vec<&str> = super::KEYS
+            .iter()
+            .flat_map(|(_, k)| k.iter().copied())
+            .collect();
+        all.sort_unstable();
+        let count = all.len();
+        all.dedup();
+        assert_eq!(all.len(), count);
     }
 
     #[test]

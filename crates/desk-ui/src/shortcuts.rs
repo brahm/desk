@@ -7,7 +7,7 @@ use crate::i18n::{n_, tr};
 
 /// A section: its title, whether it needs a document, and each shortcut's
 /// keys as GTK writes accelerators, with what it does.
-type Section = (&'static str, bool, &'static [(&'static str, &'static str)]);
+pub type Section = (&'static str, bool, &'static [(&'static str, &'static str)]);
 
 /// The shortcuts, by section.
 const SECTIONS: &[Section] = &[
@@ -177,11 +177,16 @@ const SECTIONS: &[Section] = &[
     ),
 ];
 
-/// The Keyboard Shortcuts dialog, for `win.shortcuts`. An app that opens
-/// no documents leaves out what needs one.
-pub fn dialog(opens: bool) -> adw::ShortcutsDialog {
+/// The Keyboard Shortcuts dialog, for `win.shortcuts`, with the sections
+/// of the profile when it has its own (B-165 AC-11). An app that opens no
+/// documents leaves out what needs one.
+pub fn dialog(opens: bool, own: &[Section]) -> adw::ShortcutsDialog {
     let dialog = adw::ShortcutsDialog::new();
-    for (title, needs_document, shortcuts) in SECTIONS {
+    // A profile with sections of its own lists the keys of the window too
+    // (B-168, part 7 of phase C1).
+    // shortcut: the keys of the window are written twice, when the register of commands makes the dialog
+    let sections = if own.is_empty() { SECTIONS } else { own };
+    for (title, needs_document, shortcuts) in sections {
         if *needs_document && !opens {
             continue;
         }

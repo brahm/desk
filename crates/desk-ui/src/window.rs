@@ -20,6 +20,7 @@ use adw::prelude::*;
 use desk_model::{CharAttrs, Document, Field, LineStyle, ParaAttrs};
 use gtk::{gdk, gio, glib};
 
+use crate::app_area::AppArea;
 use crate::editing::{BreakKind, FieldKind, TextEditor};
 use crate::find::{self, FindWindow, Search, SearchSidebar};
 use crate::fonts::FontsSlot;
@@ -230,6 +231,40 @@ pub struct DocumentWindow {
     /// Add Page of the header bar of Desk Writer: a button, or a menu in a
     /// page layout document (GNM-12).
     add_page: Option<gtk::Stack>,
+    /// The document area of an app that draws its own documents, which
+    /// shows instead of the pages (B-165 AC-2).
+    area: Option<Rc<dyn AppArea>>,
+    /// The actions the area brings, which the window leaves to it.
+    area_actions: Vec<String>,
+    /// The pages of the navigation sidebar, and the actions that show
+    /// them.
+    nav_pages: Vec<(&'static str, &'static str)>,
+}
+
+/// The menus of the header bar of a window of `profile`, with what its
+/// area adds, for the check of their access keys (GNM-09, B-165 AC-10):
+/// the main menu with View, and Insert as each width of the window shows
+/// it. Each comes with the label of the field Go to Page.
+pub fn window_menus(
+    profile: &'static Profile,
+    area: &dyn Fn(crate::app_area::Menu) -> Option<gio::MenuModel>,
+) -> Vec<(String, gio::MenuModel, String)> {
+    use crate::app_area::Menu;
+    let steps = gio::Menu::new();
+    crate::document_controls::fill_steps(&steps, false, crate::editing::Navigate::Page);
+    let navigation = crate::document_controls::navigation_menu(false, &steps);
+    let (view, _) = header::menus(profile, &navigation, false, false, area);
+    let main = header::with_section(
+        header::main_menu(profile, profile.files.map(|o| o.filters), &view),
+        area(Menu::Main),
+    );
+    let go_to = tr("_Go to Page");
+    let mut out = vec![("main menu".to_owned(), main.upcast(), go_to.clone())];
+    for (objects, tiny) in [(false, false), (true, false), (true, true)] {
+        let (_, insert) = header::menus(profile, &navigation, objects, tiny, area);
+        out.push(("Insert".to_owned(), insert.upcast(), go_to.clone()));
+    }
+    out
 }
 
 /// Reads a document, with a password when one is given (W026).
@@ -463,6 +498,16 @@ impl DocumentWindow {
 
     /// A new, empty document in a new tab of `frame`.
     fn new_in(frame: &Rc<Frame>, profile: &'static Profile) -> Rc<Self> {
+        Self::with_area(frame, profile, profile.area.map(|new| new()))
+    }
+
+    /// A new tab of `frame`, with the document area of the app when it
+    /// brings one.
+    fn with_area(
+        frame: &Rc<Frame>,
+        profile: &'static Profile,
+        area: Option<Rc<dyn AppArea>>,
+    ) -> Rc<Self> {
         let (info, opener) = (profile.info, profile.files);
         let presents = profile.presents();
         // The controls over the document, and Go to Page in the View menu
@@ -483,7 +528,9 @@ impl DocumentWindow {
             shape_button,
             find_toggle,
             menu_button,
-        } = header::Header::new(profile, &controls.navigation);
+        } = header::Header::new(profile, &controls.navigation, &|menu| {
+            area.as_ref().and_then(|area| area.menu(menu))
+        });
         let shape_library = crate::shape_popover::ShapePopover::new();
         shape_button.set_popover(Some(shape_library.popover()));
         let leave_fullscreen = gtk::Button::builder()
@@ -594,7 +641,9 @@ impl DocumentWindow {
         // light table in its place (KINT-05, KINT-09).
         let slides = presents.then(|| slides::Slides::new(editor_of()));
         let toasts = adw::ToastOverlay::new();
-        if let Some(slides) = &slides {
+        if let Some(area) = &area {
+            stack.add_named(&area.widget(), Some("document"));
+        } else if let Some(slides) = &slides {
             let column = gtk::Box::builder()
                 .orientation(gtk::Orientation::Vertical)
                 .build();
@@ -623,10 +672,15 @@ impl DocumentWindow {
             .css_classes(["desk-comment-popover"])
             .build();
         bubble_popover.set_parent(view.area());
+        // The pages keep no child of their own when they go.
+        let child = bubble_popover.clone();
+        view.area().connect_destroy(move |_| child.unparent());
         let change_bubble = crate::change_bubble::ChangeBubbleView::new(&view);
         // The header of the sidebar has its content switcher alone: Add
         // Page and Add Slide are in the header bar (D-066).
-        let nav = if let Some(slides) = &slides {
+        let nav = if area.is_some() {
+            NavSidebar::new(None)
+        } else if let Some(slides) = &slides {
             // The navigator, the outline and the master slides of Keynote
             // (KINT-07, KINT-08, KGNM-13).
             let nav = NavSidebar::new(None);
@@ -675,18 +729,31 @@ impl DocumentWindow {
         } else {
             comments.widget().clone().upcast()
         };
-        nav.add_page(
-            "comments",
-            &tr("Comments"),
-            nav_sidebar::WIDTH,
-            &comments_widget,
-        );
-        nav.add_page(
-            "search",
-            &tr("Search Results"),
-            SEARCH_WIDTH,
-            search_sidebar.widget(),
-        );
+        let mut nav_pages: Vec<(&'static str, &'static str)> = if slides.is_some() {
+            slides::NAV_PAGES.to_vec()
+        } else {
+            NAV_PAGES.to_vec()
+        };
+        if let Some(area) = &area {
+            nav_pages.clear();
+            for page in area.sidebar_pages() {
+                nav.add_page(page.name, &page.title, page.width, &page.child);
+                nav_pages.push((page.name, page.action));
+            }
+        } else {
+            nav.add_page(
+                "comments",
+                &tr("Comments"),
+                nav_sidebar::WIDTH,
+                &comments_widget,
+            );
+            nav.add_page(
+                "search",
+                &tr("Search Results"),
+                SEARCH_WIDTH,
+                search_sidebar.widget(),
+            );
+        }
         // The Slide tab of the Format pane when nothing is selected
         // (KINT-13).
         if let Some(slides) = &slides {
@@ -704,6 +771,13 @@ impl DocumentWindow {
         // Data and Sheet come with Desk Tables in part 5 of C1.
         if profile.levels.contains(&crate::inspector::Level::Animate) {
             inspector.add_level(crate::inspector::Level::Animate, &slides::animation_page());
+        }
+        // The panes an area brings (B-165 AC-9).
+        if let Some(area) = &area {
+            for (level, pane) in area.levels() {
+                inspector.set_own_level(level, &pane);
+            }
+            inspector.keep_levels(profile.levels);
         }
         let side = gtk::Stack::builder()
             .transition_type(gtk::StackTransitionType::Crossfade)
@@ -825,11 +899,9 @@ impl DocumentWindow {
                     hide(add);
                 }
             }
-            let menu = if presents {
-                slides::insert_menu(true, tiny)
-            } else {
-                header::insert_menu(true, tiny)
-            };
+            let (_, menu) = header::menus(profile, &controls.navigation, true, tiny, &|menu| {
+                area.as_ref().and_then(|area| area.menu(menu))
+            });
             breakpoint.add_setter(&insert_button, "menu-model", Some(&menu.to_value()));
             // The count goes over the zoom, at the end.
             controls.stack_in(&breakpoint);
@@ -842,6 +914,7 @@ impl DocumentWindow {
             hide_when_collapsed(split);
         }
 
+        let own_actions = area.as_ref().map(|area| area.actions()).unwrap_or_default();
         let this = Rc::new(Self {
             frame: RefCell::new(frame.clone()),
             on_window: crate::tabs::WindowBindings::default(),
@@ -909,8 +982,19 @@ impl DocumentWindow {
             templates_banner,
             add_page,
             slides,
+            area_actions: own_actions
+                .iter()
+                .map(|action| action.name().to_string())
+                .collect(),
+            area,
+            nav_pages,
         });
         this.add_actions();
+        // The commands of the area, in place of those of the pages of the
+        // same name, such as Undo and Table.
+        for action in &own_actions {
+            this.actions.add_action(action);
+        }
         this.add_text_format_actions();
         this.connect_header(&find_toggle);
         this.add_rename();
@@ -1025,8 +1109,9 @@ impl DocumentWindow {
             let weak = Rc::downgrade(&this);
             this.stack.connect_visible_child_name_notify(move |stack| {
                 let document = stack.visible_child_name().as_deref() != Some("empty");
+                // An area brings its own controls over its document.
                 if let Some(this) = weak.upgrade() {
-                    this.controls.set_shown(document);
+                    this.controls.set_shown(document && this.area.is_none());
                 }
                 for button in &document_buttons {
                     button.set_visible(document);
@@ -1046,7 +1131,7 @@ impl DocumentWindow {
                     if presents {
                         crate::shortcuts::slides_dialog().present(Some(&window));
                     } else {
-                        crate::shortcuts::dialog(opens).present(Some(&window));
+                        crate::shortcuts::dialog(opens, profile.shortcuts).present(Some(&window));
                     }
                 }
             });
@@ -1084,6 +1169,8 @@ impl DocumentWindow {
         let tab = frame.add(&this.root, this.clone());
         this.tab.set(tab).ok();
         this.show_title(info.name);
+        // An area shows its document at once, with its title on the tab.
+        this.connect_area();
         this
     }
 
@@ -1146,7 +1233,7 @@ impl DocumentWindow {
 
     /// Whether the window shows no document.
     pub fn is_empty(&self) -> bool {
-        self.editor.borrow().is_none() && !self.asking.get()
+        self.editor.borrow().is_none() && self.area.is_none() && !self.asking.get()
     }
 
     /// An open window that shows no document, if any.
@@ -1568,6 +1655,59 @@ impl DocumentWindow {
         }
     }
 
+    /// Gives the area what the window does for it, and shows it: the
+    /// document of an area is there from the start (B-165).
+    fn connect_area(self: &Rc<Self>) {
+        let Some(area) = &self.area else { return };
+        let weak = Rc::downgrade(self);
+        let show_level = Rc::new(move |level: crate::inspector::Level| {
+            if let Some(this) = weak.upgrade() {
+                this.actions
+                    .change_action_state("inspector", &true.to_variant());
+                this.inspector.show_level(level.name());
+            }
+        });
+        let weak = Rc::downgrade(self);
+        let changed = Rc::new(move || {
+            if let Some(this) = weak.upgrade() {
+                this.refresh();
+            }
+        });
+        area.connect(crate::app_area::Host {
+            show_level,
+            changed,
+        });
+        self.stack.set_visible_child_name("document");
+        self.open_inspector();
+        self.refresh();
+        area.focus();
+    }
+
+    /// Opens the Inspector with the first document of a window, as in
+    /// iWork, unless it would cover the pages (B-223). It waits for the
+    /// first frame with a width: Libadwaita divides by the width of the
+    /// sidebar to animate it, which is 0 while a window that has just
+    /// mapped is not laid out, and would place the pages at a width of
+    /// about minus two billion pixels.
+    fn open_inspector(&self) {
+        let actions = self.actions.clone();
+        // An area opens with its sidebar too, as the mockups of Desk Tables
+        // draw it (tables/01-window).
+        let nav = self.area.is_some().then(|| self.nav_split.clone());
+        self.split.add_tick_callback(move |split, _| {
+            if split.width() == 0 {
+                return glib::ControlFlow::Continue;
+            }
+            if !split.is_collapsed() {
+                actions.change_action_state("inspector", &true.to_variant());
+            }
+            if nav.as_ref().is_some_and(|nav| !nav.is_collapsed()) {
+                actions.change_action_state("sidebar", &true.to_variant());
+            }
+            glib::ControlFlow::Break
+        });
+    }
+
     fn show_document(self: &Rc<Self>, document: Document) {
         if let Some(view) = document.view() {
             self.show_view(view);
@@ -1617,23 +1757,8 @@ impl DocumentWindow {
         *self.editor.borrow_mut() = Some(editor);
         let first = self.stack.visible_child_name().as_deref() == Some("empty");
         self.stack.set_visible_child_name("document");
-        // The first document of a window opens with the Inspector, as in
-        // iWork, unless it would cover the pages (B-223). It waits for the
-        // first frame with a width: Libadwaita divides by the width of the
-        // sidebar to animate it, which is 0 while a window that has just
-        // mapped is not laid out, and would place the pages at a width of
-        // about minus two billion pixels.
         if first {
-            let actions = self.actions.clone();
-            self.split.add_tick_callback(move |split, _| {
-                if split.width() == 0 {
-                    return glib::ControlFlow::Continue;
-                }
-                if !split.is_collapsed() {
-                    actions.change_action_state("inspector", &true.to_variant());
-                }
-                glib::ControlFlow::Break
-            });
+            self.open_inspector();
         }
         // A document saved as an outline opens as one (DOC-16).
         if self.action_state("outline") {
@@ -1827,12 +1952,8 @@ impl DocumentWindow {
 
     /// The pages of the navigation sidebar, and the actions that show
     /// them.
-    fn nav_pages(&self) -> &'static [(&'static str, &'static str)] {
-        if self.slides.is_some() {
-            &slides::NAV_PAGES
-        } else {
-            &NAV_PAGES
-        }
+    fn nav_pages(&self) -> &[(&'static str, &'static str)] {
+        &self.nav_pages
     }
 
     /// Shows the number of pages after Go to Page (INT-19).
@@ -1891,6 +2012,13 @@ impl DocumentWindow {
             );
             self.show_count();
             self.show_position();
+        } else if let Some(area) = &self.area {
+            // A document of an area has no file yet (B-165).
+            let name = tr("Untitled");
+            let edited = if area.is_modified() { "• " } else { "" };
+            self.title.set_title(&format!("{edited}{name}"));
+            self.title.set_subtitle("");
+            self.show_title(&format!("{edited}{name}"));
         }
         self.show_review_bar();
         // A dialog over the window keeps the keys of editing, such as
@@ -1927,6 +2055,17 @@ impl DocumentWindow {
         if self.slides.is_some() {
             for action in slides::ACTIONS {
                 self.enable(action, has_document);
+            }
+        }
+        // Around an area, the panes, full screen and Duplicate work; the
+        // commands of the pages wait for their part of C1.
+        if self.area.is_some() {
+            let shell = ["sidebar", "inspector", "fullscreen", "duplicate"];
+            for action in shell
+                .into_iter()
+                .chain(self.nav_pages.iter().map(|&(_, action)| action))
+            {
+                self.enable(action, free);
             }
         }
         // A password is set, or changed and removed, in an app that saves
@@ -2047,6 +2186,10 @@ impl DocumentWindow {
     }
 
     fn enable(&self, name: &str, enabled: bool) {
+        // The area turns its own commands on and off.
+        if self.area_actions.iter().any(|own| own == name) {
+            return;
+        }
         if let Some(action) = self
             .window()
             .lookup_action(name)
@@ -3480,6 +3623,13 @@ impl DocumentWindow {
 
     /// Opens a copy of the document, untitled, in a new window (DOC-14).
     fn duplicate(&self) {
+        // A copy of the document of an area opens in a new tab beside it,
+        // without a title (NDOC-11).
+        if let Some(area) = &self.area {
+            let copy = Self::with_area(&self.frame(), self.profile, Some(area.duplicate()));
+            copy.show();
+            return;
+        }
         let (Some(editor), Some(app)) = (
             self.editor(),
             self.window()
@@ -4149,24 +4299,23 @@ impl DocumentWindow {
         search.connect_activate(move |_, _| {
             let Some(this) = weak.upgrade() else { return };
             let opens = this.profile.files.is_some();
-            let (view, insert) = if this.slides.is_some() {
-                (
-                    slides::view_menu(&this.controls.navigation),
-                    slides::insert_menu(true, false),
-                )
-            } else {
-                (
-                    header::view_menu(&this.controls.navigation),
-                    header::insert_menu(true, false),
-                )
+            let own = |menu| {
+                this.area
+                    .as_ref()
+                    .and_then(|area: &Rc<dyn AppArea>| area.menu(menu))
             };
+            let (view, insert) =
+                header::menus(this.profile, &this.controls.navigation, true, false, &own);
             let mut menus: Vec<(String, gio::MenuModel)> = [
                 (
                     tr("Main Menu"),
-                    header::main_menu(
-                        this.profile,
-                        this.profile.files.map(|o| o.filters),
-                        &gio::Menu::new(),
+                    header::with_section(
+                        header::main_menu(
+                            this.profile,
+                            this.profile.files.map(|o| o.filters),
+                            &gio::Menu::new(),
+                        ),
+                        own(crate::app_area::Menu::Main),
                     ),
                 ),
                 (tr("Main Menu"), header::more_commands(opens)),
@@ -4183,6 +4332,10 @@ impl DocumentWindow {
             .collect();
             if this.slides.is_some() {
                 menus.push((tr("Slide"), slides::slide_menu().upcast()));
+            }
+            // The menus of what an area alone shows, such as a sheet.
+            if let Some(more) = own(crate::app_area::Menu::Search) {
+                menus.push((this.profile.info.name.to_owned(), more));
             }
             command_search::present(&this.window(), this.actions.upcast_ref(), &menus);
         });
@@ -5840,6 +5993,8 @@ impl DocumentWindow {
         } = context_menu(self.slides.is_some());
         let popover = gtk::PopoverMenu::from_model(Some(&menu));
         popover.set_parent(self.view.area());
+        let child = popover.clone();
+        self.view.area().connect_destroy(move |_| child.unparent());
         popover.set_has_arrow(false);
         popover.set_halign(gtk::Align::Start);
 

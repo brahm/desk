@@ -778,6 +778,16 @@ impl Inspector {
         self.levels.add_level(level, child);
     }
 
+    /// Puts the pane an app brings in a level (B-165 AC-9).
+    pub fn set_own_level(&self, level: crate::inspector::Level, child: &impl IsA<gtk::Widget>) {
+        self.levels.set_own_level(level, child);
+    }
+
+    /// Leaves out the levels of the frame the profile does not list.
+    pub fn keep_levels(&self, levels: &[crate::inspector::Level]) {
+        self.levels.keep_levels(levels);
+    }
+
     /// The width of the pane for what it shows (AC-17).
     pub fn width(&self) -> i32 {
         self.levels.width()

@@ -12,6 +12,9 @@
 //! Warnings window, but cannot edit it yet.
 
 pub use adw;
+pub mod app_area;
+#[cfg(any(test, feature = "testing"))]
+pub mod menu_keys;
 pub use gtk;
 
 mod access;
@@ -89,14 +92,13 @@ mod saved_fills;
 mod shape_library;
 mod shape_pane;
 mod shape_popover;
-mod shortcuts;
+pub mod shortcuts;
 mod spelling;
 mod spelling_window;
 mod styles_drawer;
 mod tab_stops;
 mod table_pane;
 mod table_styles;
-mod tables;
 mod tabs;
 mod templates;
 pub mod text_nav;
@@ -633,16 +635,17 @@ pub fn substitution(choice: &FontChoice) -> String {
 
 pub use inspector::Level;
 pub use profile::{ContainerKind, Keys, Profile};
+// What the document area of an app builds with (B-165 AC-2).
+pub use document_controls::{grouped, show_zoom, zoom_menu, zoom_pill};
+pub use formatting::{labelled, set_state};
+pub use nav_sidebar::WIDTH as SIDEBAR_WIDTH;
+pub use undo_names::{redo_label, undo_label};
+pub use window::window_menus;
 
 /// Runs the app of `profile` until its last window closes, and returns
 /// its exit code (B-165 AC-1).
 pub fn run(profile: &'static Profile) -> gtk::glib::ExitCode {
     let (info, opener) = (profile.info, profile.files);
-    // TODO(B-165): Desk Tables has a window of its own until part 5 of
-    // phase C1 gives the shared window its sheets.
-    if profile.container == ContainerKind::Sheets {
-        return tables::run(info);
-    }
     register_icons();
     if let Some(format) = opener.and_then(|o| o.objects) {
         let _ = OBJECTS_FORMAT.set(format);
@@ -694,11 +697,6 @@ pub fn run(profile: &'static Profile) -> gtk::glib::ExitCode {
             // An app that saves no file yet starts a new document in a
             // tab with Ctrl+N and Ctrl+T.
             app.set_accels_for_action("app.new-tab", &["<Control>n", "<Control>t"]);
-        }
-        // The keys of what the app alone has: Ctrl+Shift+H is Highlight
-        // in one app (PXV-19) and Skip Slide in another (KGNM-11).
-        for (action, keys) in profile.keys {
-            app.set_accels_for_action(action, keys);
         }
         for (action, keys) in [
             ("win.bold", &["<Control>b"][..]),
@@ -757,6 +755,7 @@ pub fn run(profile: &'static Profile) -> gtk::glib::ExitCode {
         app.set_accels_for_action("win.select-all", &["<Control>a"]);
         app.set_accels_for_action("win.deselect-all", &["<Control><Shift>a"]);
         app.set_accels_for_action("win.special-characters", &["<Control>period"]);
+        set_profile_keys(app, profile.keys);
     });
     app.connect_activate(move |app| {
         let window = DocumentWindow::new(app, profile);
@@ -780,6 +779,35 @@ pub fn run(profile: &'static Profile) -> gtk::glib::ExitCode {
     // The files written for playing movies and sounds go with the app.
     app.connect_shutdown(|_| media::clean_up());
     app.run()
+}
+
+/// Sets the keys of what the app alone has: Ctrl+Shift+H is Highlight in
+/// one app (PXV-19) and Skip Slide in another (KGNM-11). A key of the app
+/// is taken from a command of the pages that had it, such as Ctrl+Shift+T,
+/// the styles of Desk Writer and the table styles of Desk Tables (B-165
+/// AC-11).
+fn set_profile_keys(app: &adw::Application, keys: &[Keys]) {
+    for (action, accels) in keys {
+        for accel in *accels {
+            // GTK gives the keys back in its own spelling, so two names of
+            // one key are compared parsed.
+            let key = gtk::accelerator_parse(*accel);
+            for other in app.actions_for_accel(accel) {
+                if other == *action {
+                    continue;
+                }
+                let kept: Vec<String> = app
+                    .accels_for_action(&other)
+                    .iter()
+                    .filter(|a| gtk::accelerator_parse(a.as_str()) != key)
+                    .map(ToString::to_string)
+                    .collect();
+                let kept: Vec<&str> = kept.iter().map(String::as_str).collect();
+                app.set_accels_for_action(&other, &kept);
+            }
+        }
+        app.set_accels_for_action(action, accels);
+    }
 }
 
 /// The style of the document area: the pages stand out on a darker
@@ -899,7 +927,7 @@ fn add_actions(app: &adw::Application, profile: &'static Profile) {
     let preferences = gio::ActionEntry::builder("preferences")
         .activate(move |app: &adw::Application, _, _| {
             if let Some(window) = app.active_window() {
-                preferences::show(&window);
+                preferences::show_for(&window, profile);
             }
         })
         .build();
@@ -1112,6 +1140,34 @@ pub(crate) fn with_gtk<R: Send + 'static>(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn nint_07_a_key_of_the_app_leaves_the_command_of_the_pages_that_had_it() {
+        // Ctrl+Shift+T is the styles of Desk Writer and the table styles of
+        // Desk Tables: one key, one command (B-165 AC-11).
+        let found = with_gtk(|| {
+            let app = adw::Application::new(None::<&str>, gio::ApplicationFlags::NON_UNIQUE);
+            app.set_accels_for_action("win.styles-drawer", &["<Control><Shift>t", "<Alt>s"]);
+            set_profile_keys(&app, &[("win.table-styles", &["<Control><Shift>t"])]);
+            (
+                app.actions_for_accel("<Control><Shift>t")
+                    .iter()
+                    .map(ToString::to_string)
+                    .collect::<Vec<_>>(),
+                app.accels_for_action("win.styles-drawer")
+                    .iter()
+                    .map(ToString::to_string)
+                    .collect::<Vec<_>>(),
+            )
+        });
+        match found {
+            Some((with_key, styles)) => {
+                assert_eq!(with_key, ["win.table-styles"]);
+                assert_eq!(styles, ["<Alt>s"]);
+            }
+            None => assert!(std::env::var_os("CI").is_none(), "no display in CI"),
+        }
+    }
 
     #[test]
     fn a_file_is_written_whole_without_following_links() {

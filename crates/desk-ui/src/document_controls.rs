@@ -243,10 +243,13 @@ pub(crate) fn count_menu() -> gio::Menu {
     menu
 }
 
-/// The zoom menu, at the bottom and in the View menu (INT-07), with Zoom
-/// to Selection; in Desk Slides also Zoom to Fit Content and Auto-Center,
-/// as Keynote 15.4 has them (B-027).
-pub fn zoom_menu(slides: bool) -> gio::Menu {
+/// The zoom menu of a container, at the bottom and in the View menu
+/// (INT-07, NINT-04), with Zoom to Selection; for slides also Zoom to Fit
+/// Content and Auto-Center, as Keynote 15.4 has them (B-027). A sheet
+/// has no page to fit.
+pub fn zoom_menu(container: crate::ContainerKind) -> gio::Menu {
+    use crate::ContainerKind::{Pages, Sheets, Slides};
+    let slides = container == Slides;
     let menu = gio::Menu::new();
     let levels = gio::Menu::new();
     for level in geometry::ZOOM_LEVELS {
@@ -257,21 +260,23 @@ pub fn zoom_menu(slides: bool) -> gio::Menu {
     menu.append_section(None, &levels);
     // A slide is seen whole: it fits the view, where a page fits its
     // width or its height (B-165, AC-11).
-    let fits = if slides {
-        vec![(tr("_Fit Slide"), "fit-page")]
-    } else {
-        vec![
+    let fits = match container {
+        Slides => vec![(tr("_Fit Slide"), "fit-page")],
+        Pages => vec![
             (tr("Fit _Width"), "fit-width"),
             (tr("Fit _Page"), "fit-page"),
-        ]
+        ],
+        Sheets => Vec::new(),
     };
-    let fit = gio::Menu::new();
-    for (label, target) in fits {
-        let item = gio::MenuItem::new(Some(&label), None);
-        item.set_action_and_target_value(Some("win.zoom"), Some(&target.to_variant()));
-        fit.append_item(&item);
+    if !fits.is_empty() {
+        let fit = gio::Menu::new();
+        for (label, target) in fits {
+            let item = gio::MenuItem::new(Some(&label), None);
+            item.set_action_and_target_value(Some("win.zoom"), Some(&target.to_variant()));
+            fit.append_item(&item);
+        }
+        menu.append_section(None, &fit);
     }
-    menu.append_section(None, &fit);
     let to = gio::Menu::new();
     to.append(
         Some(&tr("Zoom to _Selection")),
@@ -286,7 +291,7 @@ pub fn zoom_menu(slides: bool) -> gio::Menu {
     }
     menu.append_section(None, &to);
     // Pages side by side; slides show one at a time.
-    if !slides {
+    if container == Pages {
         let layout = gio::Menu::new();
         for (label, target) in [(tr("_One Page"), "one"), (tr("_Two Pages"), "two")] {
             let item = gio::MenuItem::new(Some(&label), None);
@@ -419,7 +424,11 @@ impl Controls {
     /// The controls of Desk Writer, or with `slides` those of Desk Slides,
     /// which have no count and go to slides (KGNM-14).
     pub fn new_for(slides: bool) -> Self {
-        let (zoom_pill, zoom, zoom_parts) = zoom_pill(&zoom_menu(slides));
+        let (zoom_pill, zoom, zoom_parts) = zoom_pill(&zoom_menu(if slides {
+            crate::ContainerKind::Slides
+        } else {
+            crate::ContainerKind::Pages
+        }));
         zoom_pill.set_visible(false);
 
         let count_label = gtk::Label::builder()

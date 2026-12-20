@@ -274,7 +274,7 @@ pub(super) fn view_menu(navigation: &gio::Menu) -> gio::Menu {
     window.append(Some(&tr("_Fullscreen")), Some("win.fullscreen"));
     window.append_submenu(
         Some(&tr("_Zoom")),
-        &crate::document_controls::zoom_menu(true),
+        &crate::document_controls::zoom_menu(crate::ContainerKind::Slides),
     );
     let menu = gio::Menu::new();
     menu.append_section(Some(&tr("Sidebar")), &panes);

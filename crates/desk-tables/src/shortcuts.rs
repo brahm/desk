@@ -1,18 +1,19 @@
 // SPDX-FileCopyrightText: 2026 Desk contributors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! The Keyboard Shortcuts dialog of Desk Tables (NINT-16), with the
-//! shortcuts of interface B that are only of Desk Tables.
+//! The sections of the Keyboard Shortcuts dialog of Desk Tables
+//! (NINT-16), which the shared dialog shows from its profile (B-165
+//! AC-11), with the shortcuts of interface B that are only of Desk Tables.
 
-use crate::i18n::{n_, tr};
+use desk_ui::i18n::n_;
+use desk_ui::shortcuts::Section;
 
-/// A section: its title, and each shortcut's keys as GTK writes
-/// accelerators, with what it does.
-type Section = (&'static str, &'static [(&'static str, &'static str)]);
-
-const SECTIONS: &[Section] = &[
+/// The sections, each with its title, and each shortcut's keys as GTK
+/// writes accelerators, with what it does.
+pub(crate) const SECTIONS: &[Section] = &[
     (
         n_("Windows"),
+        false,
         &[
             ("<Control>n <Control>t", n_("New document")),
             ("<Control><Shift>n", n_("New window")),
@@ -29,6 +30,7 @@ const SECTIONS: &[Section] = &[
     ),
     (
         n_("Documents"),
+        false,
         &[
             (
                 "<Control>Page_Up <Control>Page_Down",
@@ -43,6 +45,7 @@ const SECTIONS: &[Section] = &[
     ),
     (
         n_("Editing"),
+        false,
         &[
             ("<Control>z", n_("Undo")),
             ("<Control><Shift>z", n_("Redo")),
@@ -52,6 +55,7 @@ const SECTIONS: &[Section] = &[
     ),
     (
         n_("Sheets and Tables"),
+        false,
         &[
             ("<Alt>Page_Up <Alt>Page_Down", n_("Previous or next sheet")),
             ("Left Right Up Down", n_("Move to another cell")),
@@ -71,6 +75,7 @@ const SECTIONS: &[Section] = &[
     ),
     (
         n_("View"),
+        false,
         &[
             ("F9", n_("Show the sidebar")),
             (
@@ -90,26 +95,13 @@ const SECTIONS: &[Section] = &[
     ),
 ];
 
-/// The Keyboard Shortcuts dialog, for `win.shortcuts`.
-pub(super) fn dialog() -> adw::ShortcutsDialog {
-    let dialog = adw::ShortcutsDialog::new();
-    for (title, shortcuts) in SECTIONS {
-        let section = adw::ShortcutsSection::new(Some(&tr(title)));
-        for (keys, what) in *shortcuts {
-            section.add(adw::ShortcutsItem::new(&tr(what), keys));
-        }
-        dialog.add(section);
-    }
-    dialog
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
 
     #[test]
     fn nint_16_every_shortcut_names_keys_gdk_knows() {
-        for (_, shortcuts) in SECTIONS {
+        for (_, _, shortcuts) in SECTIONS {
             for (keys, _) in *shortcuts {
                 for key in keys.split(' ') {
                     let name = key.rsplit('>').next().unwrap();
@@ -124,9 +116,9 @@ mod tests {
         // Each shortcut of the window that the dialog should show is in it.
         let listed: Vec<&str> = SECTIONS
             .iter()
-            .flat_map(|(_, s)| s.iter().flat_map(|(keys, _)| keys.split(' ')))
+            .flat_map(|(_, _, s)| s.iter().flat_map(|(keys, _)| keys.split(' ')))
             .collect();
-        for (_, keys) in super::super::ACCELS {
+        for (_, keys) in crate::KEYS {
             let key = keys[0];
             if ["<Control>equal", "<Control>y"].contains(&key) {
                 continue;

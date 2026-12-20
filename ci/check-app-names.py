@@ -18,10 +18,6 @@ import sys
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'crates', 'desk-ui', 'src')
 
-# TODO(B-165): the window that Desk Tables has of its own goes away in
-# part 5 of phase C1, and this exception with it.
-EXEMPT = ('tables/',)
-
 # The id or the name of an app in a string, a question about the id, and
 # a function named after an app.
 NAMES = re.compile(
@@ -68,7 +64,7 @@ def problems(root):
         for name in sorted(names):
             path = os.path.normpath(os.path.join(folder, name))
             relative = os.path.relpath(path, root)
-            if not name.endswith('.rs') or path in skip or relative.startswith(EXEMPT):
+            if not name.endswith('.rs') or path in skip:
                 continue
             with open(path, encoding='utf-8') as f:
                 for number, line in shared_code(f.read()):

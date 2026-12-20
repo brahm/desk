@@ -230,7 +230,7 @@ fn choose(languages: &[&str]) -> Option<&'static Catalog> {
 }
 
 fn current() -> Option<&'static Catalog> {
-    #[cfg(test)]
+    #[cfg(any(test, feature = "testing"))]
     if let Some(catalog) = TEST_CATALOG.with(std::cell::Cell::get) {
         return catalog;
     }
@@ -250,7 +250,7 @@ fn lookup(catalog: Option<&'static Catalog>, key: &str) -> Option<&'static [&'st
         .map(|i| messages[i].1)
 }
 
-#[cfg(test)]
+#[cfg(any(test, feature = "testing"))]
 thread_local! {
     /// The catalog a test runs in, in place of the language of the system.
     static TEST_CATALOG: std::cell::Cell<Option<Option<&'static Catalog>>> =
@@ -259,8 +259,8 @@ thread_local! {
 
 /// Runs a test with the interface in a language, or in English for
 /// `None`, on this thread.
-#[cfg(test)]
-pub(crate) fn in_language<T>(language: Option<&str>, f: impl FnOnce() -> T) -> T {
+#[cfg(any(test, feature = "testing"))]
+pub fn in_language<T>(language: Option<&str>, f: impl FnOnce() -> T) -> T {
     /// Puts back the language the thread had, also when `f` panics.
     struct Back(Option<Option<&'static Catalog>>);
     impl Drop for Back {
@@ -274,8 +274,8 @@ pub(crate) fn in_language<T>(language: Option<&str>, f: impl FnOnce() -> T) -> T
 }
 
 /// The languages Desk has a catalog of.
-#[cfg(test)]
-pub(crate) fn languages() -> Vec<&'static str> {
+#[cfg(any(test, feature = "testing"))]
+pub fn languages() -> Vec<&'static str> {
     CATALOGS.iter().map(|c| c.language).collect()
 }
 

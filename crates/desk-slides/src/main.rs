@@ -30,6 +30,8 @@ static PROFILE: Profile = Profile {
         ("win.play", &["F5"]),
     ],
     levels: &[Level::Format, Level::Animate, Level::Document],
+    area: None,
+    shortcuts: &[],
 };
 
 fn main() -> glib::ExitCode {

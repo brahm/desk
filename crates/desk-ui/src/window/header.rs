@@ -10,6 +10,7 @@
 use adw::prelude::*;
 use gtk::gio;
 
+use crate::app_area::Menu;
 use crate::formatting;
 use crate::i18n::tr;
 use crate::{ContainerKind, Profile};
@@ -49,18 +50,17 @@ pub(super) struct Header {
 }
 
 impl Header {
-    pub fn new(profile: &Profile, navigation: &gio::Menu) -> Self {
+    /// The header bar of `profile`, with what the area of the app adds to
+    /// the menus (B-165 AC-10).
+    pub fn new(
+        profile: &Profile,
+        navigation: &gio::Menu,
+        area: &dyn Fn(Menu) -> Option<gio::MenuModel>,
+    ) -> Self {
         let opens = profile.files.map(|o| o.filters);
         let title = adw::WindowTitle::new(profile.info.name, "");
         let slides = profile.presents();
-        let (view, insert) = if slides {
-            (
-                super::slides::view_menu(navigation),
-                super::slides::insert_menu(false, false),
-            )
-        } else {
-            (view_menu(navigation), insert_menu(false, false))
-        };
+        let (view, insert) = menus(profile, navigation, false, false, area);
         let header = adw::HeaderBar::builder().title_widget(&title).build();
 
         // The Sidebar button shows the navigation sidebar (F9). In window
@@ -92,41 +92,33 @@ impl Header {
         // Its name stays when a narrow window leaves the label out.
         formatting::labelled(&insert_button, &tr("Insert"));
         let objects = gtk::Box::builder().spacing(6).build();
-        let media_button = gtk::MenuButton::builder()
-            .icon_name("desk-media-symbolic")
-            .tooltip_text(tr("Media"))
-            .build();
-        formatting::labelled(&media_button, &tr("Media"));
-        let table_button = gtk::MenuButton::builder()
-            .icon_name("desk-table-symbolic")
-            .tooltip_text(tr("Table"))
-            .build();
-        formatting::labelled(&table_button, &tr("Table"));
-        objects.append(&table_button);
-        let chart_button = gtk::MenuButton::builder()
-            .icon_name("desk-chart-symbolic")
-            .tooltip_text(tr("Chart"))
-            .build();
-        formatting::labelled(&chart_button, &tr("Chart"));
-        objects.append(&chart_button);
-        objects.append(&object_button(
-            "desk-textbox-symbolic",
-            &tr("Text Box"),
-            "win.insert-text-box",
-        ));
+        let media_button = menu_button("desk-media-symbolic", &tr("Media"));
+        let table_button = menu_button("desk-table-symbolic", &tr("Table"));
+        let chart_button = menu_button("desk-chart-symbolic", &tr("Chart"));
         // Its popover is the shape library (W113).
-        let shape_button = gtk::MenuButton::builder()
-            .icon_name("desk-shape-symbolic")
-            .tooltip_text(tr("Shape"))
-            .build();
-        formatting::labelled(&shape_button, &tr("Shape"));
-        objects.append(&shape_button);
-        objects.append(&media_button);
-        objects.append(&object_button(
-            "desk-comment-symbolic",
-            &tr("Comment"),
-            "win.insert-comment",
-        ));
+        let shape_button = menu_button("desk-shape-symbolic", &tr("Shape"));
+        if profile.container == ContainerKind::Sheets {
+            // The objects of a sheet go in at once, until the galleries
+            // of the buttons come to sheets with the objects (B-170).
+            for (icon, name, _, action) in sheet_objects() {
+                objects.append(&object_button(icon, &name, action));
+            }
+        } else {
+            objects.append(&table_button);
+            objects.append(&chart_button);
+            objects.append(&object_button(
+                "desk-textbox-symbolic",
+                &tr("Text Box"),
+                "win.insert-text-box",
+            ));
+            objects.append(&shape_button);
+            objects.append(&media_button);
+            objects.append(&object_button(
+                "desk-comment-symbolic",
+                &tr("Comment"),
+                "win.insert-comment",
+            ));
+        }
         let start = gtk::Box::builder().spacing(6).visible(false).build();
         start.append(&sidebar_button);
         if let Some(add) = &add {
@@ -136,7 +128,7 @@ impl Header {
         start.append(&objects);
         header.pack_start(&start);
 
-        let main = main_menu(profile, opens, &view);
+        let main = with_section(main_menu(profile, opens, &view), area(Menu::Main));
         let menu_button = gtk::MenuButton::builder()
             .icon_name("open-menu-symbolic")
             .menu_model(&main)
@@ -202,6 +194,105 @@ impl Header {
     }
 }
 
+/// `menu`, with the section an area adds at its end (B-165 AC-10).
+pub(super) fn with_section(menu: gio::Menu, section: Option<gio::MenuModel>) -> gio::Menu {
+    if let Some(section) = section {
+        menu.append_section(None, &section);
+    }
+    menu
+}
+
+/// The View and the Insert menus of a window of `profile`, with what its
+/// area adds (B-165 AC-10). With `objects`, Insert holds the objects, as a
+/// window narrower than 720 px shows them; with `tiny`, the Add button
+/// too. A sheet holds no text, so a container of sheets gets none of the
+/// entries of text: its area brings what a sheet has.
+pub(super) fn menus(
+    profile: &Profile,
+    navigation: &gio::Menu,
+    objects: bool,
+    tiny: bool,
+    area: &dyn Fn(Menu) -> Option<gio::MenuModel>,
+) -> (gio::Menu, gio::Menu) {
+    let (view, insert) = match profile.container {
+        ContainerKind::Pages => (view_menu(navigation), insert_menu(objects, tiny)),
+        ContainerKind::Slides => (
+            super::slides::view_menu(navigation),
+            super::slides::insert_menu(objects, tiny),
+        ),
+        ContainerKind::Sheets => {
+            let view = with_section(gio::Menu::new(), area(Menu::View));
+            let window = gio::Menu::new();
+            window.append(Some(&tr("_Fullscreen")), Some("win.fullscreen"));
+            view.append_section(None, &window);
+            let insert = gio::Menu::new();
+            if objects {
+                insert.append_section(None, &object_items());
+            }
+            return (view, with_section(insert, area(Menu::Insert)));
+        }
+    };
+    (
+        with_section(view, area(Menu::View)),
+        with_section(insert, area(Menu::Insert)),
+    )
+}
+
+/// The objects of a sheet, as Insert holds them in a narrow window and the
+/// buttons of the header bar in a wide one: each inserts its object at
+/// once, until the galleries of the buttons come to sheets with the
+/// objects (B-170).
+fn object_items() -> gio::Menu {
+    let items = gio::Menu::new();
+    for (_, _, label, action) in sheet_objects() {
+        items.append(Some(&label), Some(action));
+    }
+    items
+}
+
+/// The objects of a sheet: the icon and the name of each button, its
+/// label in Insert, and its action.
+fn sheet_objects() -> [(&'static str, String, String, &'static str); 6] {
+    [
+        (
+            "desk-table-symbolic",
+            tr("Table"),
+            tr("_Table"),
+            "win.insert-table",
+        ),
+        (
+            "desk-chart-symbolic",
+            tr("Chart"),
+            tr("C_hart"),
+            "win.insert-chart",
+        ),
+        (
+            "desk-textbox-symbolic",
+            tr("Text Box"),
+            tr("Te_xt Box"),
+            "win.insert-text-box",
+        ),
+        (
+            "desk-shape-symbolic",
+            tr("Shape"),
+            tr("S_hape"),
+            "win.insert-shape::rectangle",
+        ),
+        (
+            "desk-media-symbolic",
+            tr("Media"),
+            tr("_Image, Movie or Sound…"),
+            "win.insert-picture",
+        ),
+        (
+            "desk-comment-symbolic",
+            tr("Comment"),
+            tr("Co_mment"),
+            "win.insert-comment",
+        ),
+    ]
+}
+
 /// Add Page (GNM-12): a button for a word processing document, where
 /// Pages 15.4 adds a blank page at once, and a menu for a page layout
 /// document, where it also offers the page templates (W095). Section
@@ -249,13 +340,23 @@ pub(super) fn add_page_menu(hidden: bool) -> gio::Menu {
     menu
 }
 
-/// A button that inserts an object.
+/// A button of an object whose popover the window fills.
+fn menu_button(icon: &str, label: &str) -> gtk::MenuButton {
+    let button = gtk::MenuButton::builder()
+        .icon_name(icon)
+        .tooltip_text(label)
+        .build();
+    formatting::labelled(&button, label);
+    button
+}
+
+/// A button that inserts an object, by the detailed name of its action.
 fn object_button(icon: &str, label: &str, action: &str) -> gtk::Button {
     let button = gtk::Button::builder()
         .icon_name(icon)
-        .action_name(action)
         .tooltip_text(label)
         .build();
+    button.set_detailed_action_name(action);
     formatting::labelled(&button, label);
     button
 }
@@ -494,7 +595,7 @@ pub(super) fn view_menu(navigation: &gio::Menu) -> gio::Menu {
     window.append(Some(&tr("_Fullscreen")), Some("win.fullscreen"));
     window.append_submenu(
         Some(&tr("_Zoom")),
-        &crate::document_controls::zoom_menu(false),
+        &crate::document_controls::zoom_menu(ContainerKind::Pages),
     );
     let menu = gio::Menu::new();
     menu.append_section(Some(&tr("Sidebar")), &panes);
