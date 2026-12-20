@@ -66,7 +66,7 @@ mod tests {
     }
 
     #[test]
-    fn b168_ac6_the_dialog_lists_the_register_in_the_sections_of_the_mockup() {
+    fn int_21_b168_ac6_the_dialog_lists_the_register_in_the_sections_of_the_mockup() {
         let pages = names(ContainerKind::Pages);
         let titles: Vec<&str> = pages.iter().map(|(t, _)| *t).collect();
         assert_eq!(titles, ["Windows", "Panes", "Text", "Objects", "Pages"]);
