@@ -14,7 +14,7 @@ use desk_ui::gtk::glib;
 use desk_ui::i18n::{n_, tr};
 use desk_ui::{
     AppInfo, ContainerKind, Document, ExportPictures, Fragment, Level, Object, ObjectsFormat,
-    OpenError, Opened, Opener, Profile, Protection,
+    OpenError, Opened, Opener, Profile, Protection, Setting,
 };
 
 const APP: AppInfo = AppInfo {
@@ -34,6 +34,15 @@ static PROFILE: Profile = Profile {
     levels: &[Level::Format, Level::Document],
     area: None,
     shortcuts: &[],
+    settings: &[
+        Setting::NewDocuments,
+        Setting::DefaultFont,
+        Setting::WordCount,
+        Setting::MoveObjectsAside,
+        Setting::VerticalRuler,
+        Setting::InvisiblesColor,
+        Setting::ScreenView,
+    ],
 };
 
 /// The documents that Desk Writer opens.

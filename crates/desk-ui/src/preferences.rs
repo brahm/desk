@@ -671,14 +671,308 @@ fn switch(
     row
 }
 
-/// Shows the preferences over a window of the app of `profile`. An app
-/// whose documents are sheets leaves out what only text documents have:
-/// automatic lists, the word count and the color of invisibles (T018, as
-/// the Settings of Numbers 15.4 have General, Rulers and Auto-Correction;
-/// B-165 AC-12).
+/// A row or a page of the Preferences that only some apps have: an app
+/// lists them in its profile, and the dialog puts each in its place
+/// (B-153 AC-1).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Setting {
+    /// For New Documents: the template chooser or a template, for the
+    /// templates of Desk Writer.
+    NewDocuments,
+    /// For New Spreadsheets, off until New goes through the chooser in
+    /// Desk Tables.
+    NewSpreadsheets,
+    /// For New Presentations, off until New goes through the chooser in
+    /// Desk Slides.
+    NewPresentations,
+    /// The font and size of new documents of the Blank templates.
+    DefaultFont,
+    /// The count at the bottom of the window.
+    WordCount,
+    /// Tables that push the objects beside and under them aside.
+    MoveObjectsAside,
+    /// Header names used as labels in formulas, off until C4.
+    HeaderNamesAsLabels,
+    /// Suggestions while a cell is edited, off until C4.
+    CellSuggestions,
+    /// The slide layouts offered by Add Slide, off until S1.
+    SlideLayouts,
+    /// The vertical ruler beside the horizontal one.
+    VerticalRuler,
+    /// The color of the invisible characters.
+    InvisiblesColor,
+    /// Screen View for new documents.
+    ScreenView,
+    /// The Slideshow page, off until S4.
+    Slideshow,
+}
+
+/// A group of rows under `title`.
+fn group(title: &str) -> adw::PreferencesGroup {
+    adw::PreferencesGroup::builder().title(title).build()
+}
+
+/// A switch that shows what the mockup draws for a function Desk does
+/// not have yet: off, and not to be changed (B-153 AC-7, D-082).
+fn later(title: &str, active: bool) -> adw::SwitchRow {
+    adw::SwitchRow::builder()
+        .title(title)
+        .active(active)
+        .sensitive(false)
+        .build()
+}
+
+/// A choice that shows what the mockup draws for a function Desk does not
+/// have yet: off, and not to be changed (B-153 AC-7, D-082).
+fn later_choice(title: &str, choices: &[String]) -> adw::ComboRow {
+    let names: Vec<&str> = choices.iter().map(String::as_str).collect();
+    adw::ComboRow::builder()
+        .title(title)
+        .model(&gtk::StringList::new(&names))
+        .sensitive(false)
+        .build()
+}
+
+/// A button of a color, kept in the preferences by `set`.
+fn color_row(
+    title: &str,
+    subtitle: &str,
+    color: Rgba,
+    set: impl Fn(&mut Preferences, Rgba) + 'static,
+) -> adw::ActionRow {
+    let button = gtk::ColorDialogButton::builder()
+        .dialog(&gtk::ColorDialog::new())
+        .rgba(&crate::formatting::to_gdk(color))
+        .valign(gtk::Align::Center)
+        .build();
+    button.connect_rgba_notify(move |button| {
+        let color = crate::formatting::from_gdk(&button.rgba());
+        change(|p| set(p, color));
+    });
+    let row = adw::ActionRow::builder().title(title).build();
+    if !subtitle.is_empty() {
+        row.set_subtitle(subtitle);
+    }
+    row.add_suffix(&button);
+    row.set_activatable_widget(Some(&button));
+    row
+}
+
+/// Shows the Preferences over a window of the app of `profile`: the pages
+/// General, Rulers and Auto-Correction of the mockups, with the rows and
+/// the pages the profile adds (B-153, D-082).
 pub fn show_for(parent: &impl IsA<gtk::Widget>, profile: &crate::Profile) {
-    let tables = profile.container == crate::ContainerKind::Sheets;
+    let has = |setting| profile.settings.contains(&setting);
     let current = get();
+    let dialog = adw::PreferencesDialog::builder()
+        .title(tr("Preferences"))
+        .build();
+    dialog.add(&general_page(&dialog, &has, &current));
+    if has(Setting::Slideshow) {
+        dialog.add(&slideshow_page());
+    }
+    dialog.add(&rulers_page(&has, &current));
+    dialog.add(&auto_correction_page(&dialog, &current));
+    dialog.present(Some(parent));
+}
+
+/// General: what new documents start from, editing, comments and the
+/// view (`*/81-settings-general`).
+fn general_page(
+    dialog: &adw::PreferencesDialog,
+    has: &dyn Fn(Setting) -> bool,
+    current: &Preferences,
+) -> adw::PreferencesPage {
+    let page = adw::PreferencesPage::builder()
+        .title(tr("General"))
+        .icon_name("emblem-system-symbolic")
+        .name("general")
+        .build();
+    if has(Setting::NewDocuments) {
+        let new = new_documents_group(dialog, current);
+        if has(Setting::DefaultFont) {
+            new.add(&default_font_row(current));
+        }
+        page.add(&new);
+    }
+    for (setting, title) in [
+        (Setting::NewSpreadsheets, tr("For New Spreadsheets")),
+        (Setting::NewPresentations, tr("For New Presentations")),
+    ] {
+        if has(setting) {
+            // TODO(B-243): New goes through the chooser in this app.
+            let new = group(&title);
+            new.add(&later_choice(
+                &tr("When Creating One"),
+                &[tr("Show the Template Chooser"), tr("Use a Template")],
+            ));
+            let template = adw::ActionRow::builder()
+                .title(tr("Template"))
+                .subtitle(tr("Blank"))
+                .css_classes(["property"])
+                .sensitive(false)
+                .build();
+            new.add(&template);
+            page.add(&new);
+        }
+    }
+    let editing = group(&tr("Editing"));
+    editing.add(&switch(
+        &tr("Show Size and Position When Moving Objects"),
+        "",
+        current.show_size_and_position,
+        |p, on| p.show_size_and_position = on,
+    ));
+    // TODO(B-238): no tool draws curves yet.
+    editing.add(&later(&tr("Curves Default to Bézier"), false));
+    if has(Setting::WordCount) {
+        editing.add(&switch(
+            &tr("Show Word Count"),
+            "",
+            current.show_counts,
+            |p, on| p.show_counts = on,
+        ));
+    }
+    if has(Setting::HeaderNamesAsLabels) {
+        // TODO(B-240): the formula editor of the table object.
+        editing.add(&later(&tr("Use Header Names as Labels"), true));
+    }
+    if has(Setting::CellSuggestions) {
+        // TODO(B-240): the editing of a cell of the table object.
+        editing.add(&later(&tr("Show Suggestions When Editing Cells"), true));
+    }
+    if has(Setting::SlideLayouts) {
+        // TODO(B-241): Add Slide offers a blank slide alone.
+        editing.add(&later(&tr("Show Slide Layouts When Adding a Slide"), true));
+    }
+    if has(Setting::MoveObjectsAside) {
+        editing.add(&switch(
+            &tr("Move Objects Aside as Tables Grow"),
+            &tr("Rows and columns added to a table push the objects beside and under it"),
+            current.move_objects_aside,
+            |p, on| p.move_objects_aside = on,
+        ));
+    }
+    editing.add(&switch(
+        &tr("Optimize Movies and Sounds"),
+        &tr("Makes them smaller as they are inserted, as phones and tablets play them"),
+        current.optimize_media,
+        |p, on| p.optimize_media = on,
+    ));
+    page.add(&editing);
+    let comments = author_group();
+    // TODO(B-128): the text of the comments takes no size of its own yet.
+    comments.add(&later_choice(
+        &tr("Text Size"),
+        &[tr("Medium"), tr("Small"), tr("Large")],
+    ));
+    page.add(&comments);
+    let view = group(&tr("View"));
+    view.add(&zoom_row(current));
+    if has(Setting::InvisiblesColor) {
+        view.add(&color_row(
+            &tr("Invisibles"),
+            "",
+            current.invisibles_color,
+            |p, color| p.invisibles_color = color,
+        ));
+    }
+    if has(Setting::ScreenView) {
+        view.add(&switch(
+            &tr("Open New Documents in Screen View"),
+            &tr("The text flows to the width of the window, without pages"),
+            current.screen_view,
+            |p, on| p.screen_view = on,
+        ));
+    }
+    view.add(&switch(
+        &tr("Show Document Warnings"),
+        &tr("When a document opens with problems"),
+        current.show_warnings,
+        |p, on| p.show_warnings = on,
+    ));
+    view.add(&open_links_row(current.open_links));
+    view.add(&switch(
+        &tr("Include Preview in Document"),
+        &tr("A picture of the first page, which file managers show"),
+        current.include_preview,
+        |p, on| p.include_preview = on,
+    ));
+    page.add(&view);
+    page
+}
+
+/// Default Zoom: the zoom of a new window.
+fn zoom_row(current: &Preferences) -> adw::ComboRow {
+    let zooms: Vec<String> = crate::geometry::ZOOM_LEVELS
+        .iter()
+        .map(|z| crate::geometry::zoom_label(*z))
+        .collect();
+    // TODO(B-128): Automatic, which fits the width of the window.
+    let row = adw::ComboRow::builder()
+        .title(tr("Default Zoom"))
+        .model(&gtk::StringList::new(
+            &zooms.iter().map(String::as_str).collect::<Vec<_>>(),
+        ))
+        .selected(
+            crate::geometry::ZOOM_LEVELS
+                .iter()
+                .position(|z| (z * 100.0).round() as u32 == current.zoom)
+                .unwrap_or(3) as u32,
+        )
+        .build();
+    row.connect_selected_notify(|row| {
+        if let Some(level) = crate::geometry::ZOOM_LEVELS.get(row.selected() as usize) {
+            change(|p| p.zoom = (level * 100.0).round() as u32);
+        }
+    });
+    row
+}
+
+/// Slideshow, in Desk Slides: how a presentation plays
+/// (`slides/84-settings-slideshow`). Its rows are off until the
+/// slideshow reads them.
+fn slideshow_page() -> adw::PreferencesPage {
+    // TODO(B-242): keep each setting, and let the slideshow read it.
+    let page = adw::PreferencesPage::builder()
+        .title(tr("Slideshow"))
+        .icon_name("media-playback-start-symbolic")
+        .name("slideshow")
+        .build();
+    let playing = group(&tr("Playing"));
+    playing.add(&later(&tr("Scale Slideshow to Fit the Display"), true));
+    playing.add(&later(&tr("Play Movies and Sounds Across Slides"), true));
+    playing.add(&later(
+        &tr("Show the Pointer Only on a Link or a Movie"),
+        true,
+    ));
+    playing.add(&later_choice(
+        &tr("Pointer"),
+        &[tr("Hide When Idle"), tr("Always Show")],
+    ));
+    page.add(&playing);
+    let exiting = group(&tr("Exiting"));
+    exiting.add(&later(&tr("Require a Password to Exit"), false));
+    exiting.add(&later(&tr("Exit After the Last Slide"), true));
+    page.add(&exiting);
+    let presenter = group(&tr("Presenter Display"));
+    presenter.add(&later_choice(
+        &tr("Show On"),
+        &[tr("Second Display"), tr("This Display")],
+    ));
+    presenter.add(&later(&tr("Show the Presenter Notes"), true));
+    page.add(&presenter);
+    page
+}
+
+/// Rulers: the units and the alignment guides
+/// (`*/82-settings-rulers`).
+fn rulers_page(has: &dyn Fn(Setting) -> bool, current: &Preferences) -> adw::PreferencesPage {
+    let page = adw::PreferencesPage::builder()
+        .title(tr("Rulers"))
+        .icon_name("desk-ruler-symbolic")
+        .name("rulers")
+        .build();
     let units = adw::ComboRow::builder()
         .title(tr("Ruler Units"))
         .model(&gtk::StringList::new(
@@ -702,235 +996,143 @@ pub fn show_for(parent: &impl IsA<gtk::Widget>, profile: &crate::Profile) {
             .unwrap_or(Units::Centimeters);
         change(|p| p.units = units);
     });
-    let rulers = adw::PreferencesGroup::builder()
-        .title(tr("Rulers"))
-        .description(tr("For every document"))
-        .build();
+    let rulers = group(&tr("Units"));
     rulers.add(&units);
     rulers.add(&switch(
         &tr("Show Units as Percentage"),
-        &tr("Rulers count in percentages of the width of the text"),
+        "",
         current.percent,
         |p, on| p.percent = on,
     ));
     rulers.add(&switch(
-        &tr("Place Origin at Center"),
-        &tr("Rulers count from the middle of the text"),
+        &tr("Place Origin at Center of Ruler"),
+        "",
         current.center_origin,
         |p, on| p.center_origin = on,
     ));
-    rulers.add(&switch(
-        &tr("Show Vertical Ruler"),
-        &tr("Along with the horizontal ruler"),
-        current.vertical_ruler,
-        |p, on| p.vertical_ruler = on,
-    ));
-    let zooms: Vec<String> = crate::geometry::ZOOM_LEVELS
-        .iter()
-        .map(|z| crate::geometry::zoom_label(*z))
-        .collect();
-    let zoom = adw::ComboRow::builder()
-        .title(tr("Default Zoom"))
-        .subtitle(tr("Of new windows"))
-        .model(&gtk::StringList::new(
-            &zooms.iter().map(String::as_str).collect::<Vec<_>>(),
-        ))
-        .selected(
-            crate::geometry::ZOOM_LEVELS
-                .iter()
-                .position(|z| (z * 100.0).round() as u32 == current.zoom)
-                .unwrap_or(3) as u32,
-        )
-        .build();
-    zoom.connect_selected_notify(|row| {
-        if let Some(level) = crate::geometry::ZOOM_LEVELS.get(row.selected() as usize) {
-            change(|p| p.zoom = (level * 100.0).round() as u32);
-        }
-    });
-    rulers.add(&zoom);
-    let editing = adw::PreferencesGroup::builder()
-        .title(tr("Editing"))
-        .build();
-    editing.add(&switch(
-        &tr("Automatically Detect Lists"),
-        &tr("“1.”, “a.”, “I.”, “•”, “-” or “*” and a space start a list on Return"),
-        current.automatic_lists,
-        |p, on| p.automatic_lists = on,
-    ));
-    if !tables {
-        editing.add(&new_documents_row(&current));
-        editing.add(&default_font_row(&current));
+    if has(Setting::VerticalRuler) {
+        rulers.add(&switch(
+            &tr("Show Vertical Ruler"),
+            "",
+            current.vertical_ruler,
+            |p, on| p.vertical_ruler = on,
+        ));
     }
-    let correction = adw::PreferencesGroup::builder()
+    page.add(&rulers);
+    let guides = group(&tr("Alignment Guides"));
+    guides.add(&color_row(
+        &tr("Color"),
+        "",
+        current.guide_color,
+        |p, color| p.guide_color = color,
+    ));
+    guides.add(&switch(
+        &tr("Show Guides at Object Center"),
+        "",
+        current.guides_at_center,
+        |p, on| p.guides_at_center = on,
+    ));
+    guides.add(&switch(
+        &tr("Show Guides at Object Edges"),
+        "",
+        current.guides_at_edges,
+        |p, on| p.guides_at_edges = on,
+    ));
+    // TODO(B-238): the guides snap to centers and edges alone.
+    guides.add(&later(&tr("Show Guides for Relative Sizing"), true));
+    guides.add(&later(&tr("Show Guides for Relative Spacing"), true));
+    page.add(&guides);
+    page
+}
+
+/// Auto-Correction: spelling, formatting and the replacements
+/// (`*/83-settings-auto`).
+fn auto_correction_page(
+    dialog: &adw::PreferencesDialog,
+    current: &Preferences,
+) -> adw::PreferencesPage {
+    let page = adw::PreferencesPage::builder()
         .title(tr("Auto-Correction"))
-        .description(tr("While typing, in every document"))
+        .icon_name("tools-check-spelling-symbolic")
+        .name("auto-correction")
         .build();
-    correction.add(&switch(
+    let spelling = group(&tr("Spelling"));
+    spelling.add(&switch(
+        &tr("Correct Spelling Automatically"),
+        "",
+        current.accept_single_suggestion,
+        |p, on| p.accept_single_suggestion = on,
+    ));
+    spelling.add(&switch(
+        &tr("Capitalize Words Automatically"),
+        "",
+        current.autocorrect.capitalization,
+        |p, on| p.autocorrect.capitalization = on,
+    ));
+    // TODO(B-128): the list of the words that Ignore and Learn Spelling kept.
+    let ignored = adw::ActionRow::builder()
+        .title(tr("Ignored Words"))
+        .sensitive(false)
+        .build();
+    spelling.add(&ignored);
+    page.add(&spelling);
+    let formatting = group(&tr("Formatting"));
+    formatting.add(&switch(
         &tr("Use Smart Quotes and Dashes"),
-        &tr("Straight quotes become curly quotes, and two hyphens a dash"),
+        "",
         current.smart_quotes,
         |p, on| p.smart_quotes = on,
     ));
-    correction.add(&quotes_row(
+    formatting.add(&quotes_row(
         &tr("Double Quotes"),
         &Quotes::DOUBLE,
         current.quotes.double,
         |p, q| p.quotes.double = q,
     ));
-    correction.add(&quotes_row(
+    formatting.add(&quotes_row(
         &tr("Single Quotes"),
         &Quotes::SINGLE,
         current.quotes.single,
         |p, q| p.quotes.single = q,
     ));
-    correction.add(&switch(
-        &tr("Fix Capitalization"),
-        &tr("Sentences start with a capital"),
-        current.autocorrect.capitalization,
-        |p, on| p.autocorrect.capitalization = on,
+    formatting.add(&switch(
+        &tr("Automatically Detect Lists"),
+        "",
+        current.automatic_lists,
+        |p, on| p.automatic_lists = on,
     ));
-    correction.add(&switch(
+    formatting.add(&switch(
+        &tr("Make Links of Web Pages and Emails"),
+        "",
+        current.detect_links,
+        |p, on| p.detect_links = on,
+    ));
+    // TODO(B-239): the links of the text editor.
+    formatting.add(&later(&tr("Make Links of Phone Numbers"), false));
+    formatting.add(&later(&tr("Apply Link Style"), true));
+    formatting.add(&switch(
         &tr("Superscript Numerical Suffixes"),
-        &tr("As in 1st and 2nd"),
+        "",
         current.autocorrect.ordinals,
         |p, on| p.autocorrect.ordinals = on,
     ));
-    correction.add(&switch(
+    formatting.add(&switch(
         &tr("Format Fractions Automatically"),
         &tr("1/2 becomes ½, where there is such a character"),
         current.autocorrect.fractions,
         |p, on| p.autocorrect.fractions = on,
     ));
-    correction.add(&switch(
-        &tr("Detect Email and Web Addresses"),
-        &tr("They become links as they are typed"),
-        current.detect_links,
-        |p, on| p.detect_links = on,
+    page.add(&formatting);
+    let replacement = group(&tr("Replacement"));
+    replacement.add(&switch(
+        &tr("Symbol and Text Substitution"),
+        "",
+        current.autocorrect.replace,
+        |p, on| p.autocorrect.replace = on,
     ));
-    correction.add(&switch(
-        &tr("Use Spelling Suggestion"),
-        &tr("A misspelled word with one suggestion is corrected"),
-        current.accept_single_suggestion,
-        |p, on| p.accept_single_suggestion = on,
-    ));
-    correction.add(&replacements_row(&current.autocorrect));
-    let window = adw::PreferencesGroup::builder().title(tr("Window")).build();
-    if !tables {
-        window.add(&switch(
-            &tr("Show Word and Page Count"),
-            &tr("At the bottom of the window"),
-            current.show_counts,
-            |p, on| p.show_counts = on,
-        ));
-    }
-    window.add(&switch(
-        &tr("Show Document Warnings"),
-        &tr("When a document opens with problems"),
-        current.show_warnings,
-        |p, on| p.show_warnings = on,
-    ));
-    if !tables {
-        window.add(&switch(
-            &tr("Open New Documents in Screen View"),
-            &tr("The text flows to the width of the window, without pages"),
-            current.screen_view,
-            |p, on| p.screen_view = on,
-        ));
-    }
-    let color = gtk::ColorDialogButton::builder()
-        .dialog(&gtk::ColorDialog::new())
-        .rgba(&crate::formatting::to_gdk(current.invisibles_color))
-        .valign(gtk::Align::Center)
-        .build();
-    color.connect_rgba_notify(|button| {
-        let color = crate::formatting::from_gdk(&button.rgba());
-        change(|p| p.invisibles_color = color);
-    });
-    let invisibles = adw::ActionRow::builder()
-        .title(tr("Invisibles Color"))
-        .subtitle(tr("Of spaces, tabs and breaks when they are shown"))
-        .build();
-    invisibles.add_suffix(&color);
-    invisibles.set_activatable_widget(Some(&color));
-    if !tables {
-        window.add(&invisibles);
-    }
-    window.add(&open_links_row(current.open_links));
-    window.add(&switch(
-        &tr("Include Preview in Document"),
-        &tr("A picture of the first page, which file managers show"),
-        current.include_preview,
-        |p, on| p.include_preview = on,
-    ));
-    // As the General pane of Pages lays out its alignment guides.
-    let objects = adw::PreferencesGroup::builder()
-        .title(tr("Objects"))
-        .build();
-    let guide_button = gtk::ColorDialogButton::builder()
-        .dialog(&gtk::ColorDialog::new())
-        .rgba(&crate::formatting::to_gdk(current.guide_color))
-        .valign(gtk::Align::Center)
-        .build();
-    guide_button.connect_rgba_notify(|button| {
-        let color = crate::formatting::from_gdk(&button.rgba());
-        change(|p| p.guide_color = color);
-    });
-    let guides = adw::ActionRow::builder()
-        .title(tr("Alignment Guides Color"))
-        .subtitle(tr("Of the guides that show while objects are dragged"))
-        .build();
-    guides.add_suffix(&guide_button);
-    guides.set_activatable_widget(Some(&guide_button));
-    objects.add(&guides);
-    objects.add(&switch(
-        &tr("Show Guides at Object Center"),
-        &tr("A dragged object snaps to the middles of the page and of other objects"),
-        current.guides_at_center,
-        |p, on| p.guides_at_center = on,
-    ));
-    objects.add(&switch(
-        &tr("Show Guides at Object Edges"),
-        &tr("A dragged object snaps to the edges of the page, its margins and other objects"),
-        current.guides_at_edges,
-        |p, on| p.guides_at_edges = on,
-    ));
-    objects.add(&switch(
-        &tr("Show Size and Position When Moving Objects"),
-        &tr("Next to the pointer, while an object is dragged"),
-        current.show_size_and_position,
-        |p, on| p.show_size_and_position = on,
-    ));
-    objects.add(&switch(
-        &tr("Optimize Movies and Sounds"),
-        &tr("Makes them smaller as they are inserted, as phones and tablets play them"),
-        current.optimize_media,
-        |p, on| p.optimize_media = on,
-    ));
-    if !tables {
-        objects.add(&switch(
-            &tr("Move Objects Aside as Tables Grow"),
-            &tr("Rows and columns added to a table push the objects beside and under it"),
-            current.move_objects_aside,
-            |p, on| p.move_objects_aside = on,
-        ));
-    }
-    let page = adw::PreferencesPage::builder()
-        .title(tr("General"))
-        .icon_name("preferences-system-symbolic")
-        .build();
-    page.add(&author_group());
-    page.add(&rulers);
-    if !tables {
-        page.add(&editing);
-    }
-    page.add(&correction);
-    page.add(&objects);
-    page.add(&window);
-    let dialog = adw::PreferencesDialog::builder()
-        .title(tr("Preferences"))
-        .build();
-    dialog.add(&page);
-    dialog.present(Some(parent));
+    replacement.add(&replacements_row(dialog));
+    page.add(&replacement);
+    page
 }
 
 /// The earlier names of the author once their name changes from `before`
@@ -970,40 +1172,115 @@ fn author_group() -> adw::PreferencesGroup {
     };
     row.connect_apply(keep);
     row.connect_unmap(keep);
-    let group = adw::PreferencesGroup::builder()
-        .title(tr("Comments and Changes"))
-        .description(tr("The name used for comments and tracked changes"))
-        .build();
+    let group = group(&tr("Comments and Changes"));
     group.add(&row);
     group
 }
 
-/// For New Documents: what Ctrl+N starts a document from, the template
-/// chooser or a template, as the General settings of Pages 15.4 have it
-/// (W019, DOC-02).
-fn new_documents_row(current: &Preferences) -> adw::ComboRow {
+/// For New Documents: whether Ctrl+N shows the template chooser or starts
+/// from a template, and which, as the General settings of Pages 16.0 have
+/// it (W019, DOC-02, `writer/81-settings-general`).
+fn new_documents_group(
+    dialog: &adw::PreferencesDialog,
+    current: &Preferences,
+) -> adw::PreferencesGroup {
     use crate::templates::NewDocuments;
-    let choices = NewDocuments::choices("ott");
     let now = NewDocuments::from_key(&current.new_documents);
-    let names: Vec<&str> = choices.iter().map(|(_, name)| name.as_str()).collect();
-    let row = adw::ComboRow::builder()
-        .title(tr("For New Documents"))
-        .subtitle(tr("What Ctrl+N starts from"))
-        .model(&gtk::StringList::new(&names))
-        .selected(
-            choices
-                .iter()
-                .position(|(choice, _)| *choice == now)
-                .unwrap_or(1) as u32,
-        )
+    let when = adw::ComboRow::builder()
+        .title(tr("When Creating One"))
+        .model(&gtk::StringList::new(&[
+            &tr("Show the Template Chooser"),
+            &tr("Use a Template"),
+        ]))
+        .selected(u32::from(now != NewDocuments::Chooser))
         .build();
-    row.connect_selected_notify(move |row| {
-        if let Some((choice, _)) = choices.get(row.selected() as usize) {
-            let key = choice.key();
+    let template = adw::ActionRow::builder()
+        .title(tr("Template"))
+        .css_classes(["property"])
+        .activatable(true)
+        .sensitive(now != NewDocuments::Chooser)
+        .build();
+    template.add_suffix(&gtk::Image::from_icon_name("go-next-symbolic"));
+    // The template that Use a Template takes: the one chosen, or Blank.
+    let chosen = Rc::new(RefCell::new(match now {
+        NewDocuments::Chooser => NewDocuments::Basic("blank"),
+        other => other,
+    }));
+    let name_of = |choice: &NewDocuments| {
+        NewDocuments::choices("ott")
+            .into_iter()
+            .find(|(c, _)| c == choice)
+            .map_or_else(|| tr("Blank"), |(_, name)| name)
+    };
+    template.set_subtitle(&name_of(&chosen.borrow()));
+    when.connect_selected_notify(glib::clone!(
+        #[weak]
+        template,
+        #[strong]
+        chosen,
+        move |row| {
+            let use_template = row.selected() == 1;
+            template.set_sensitive(use_template);
+            let key = if use_template {
+                chosen.borrow().key()
+            } else {
+                NewDocuments::Chooser.key()
+            };
             change(|p| p.new_documents = key);
         }
-    });
-    row
+    ));
+    template.connect_activated(glib::clone!(
+        #[weak]
+        dialog,
+        move |row| {
+            let list = adw::PreferencesGroup::new();
+            let page = subpage(&tr("Template"), &list);
+            for (choice, name) in NewDocuments::choices("ott")
+                .into_iter()
+                .filter(|(c, _)| *c != NewDocuments::Chooser)
+            {
+                let item = adw::ActionRow::builder()
+                    .title(&name)
+                    .use_markup(false)
+                    .activatable(true)
+                    .build();
+                if choice == *chosen.borrow() {
+                    item.add_suffix(&gtk::Image::from_icon_name("object-select-symbolic"));
+                }
+                let (row, chosen, dialog) = (row.downgrade(), chosen.clone(), dialog.downgrade());
+                item.connect_activated(move |_| {
+                    let key = choice.key();
+                    change(|p| p.new_documents = key);
+                    if let Some(row) = row.upgrade() {
+                        row.set_subtitle(&name);
+                    }
+                    *chosen.borrow_mut() = choice.clone();
+                    if let Some(dialog) = dialog.upgrade() {
+                        dialog.pop_subpage();
+                    }
+                });
+                list.add(&item);
+            }
+            dialog.push_subpage(&page);
+        }
+    ));
+    let group = group(&tr("For New Documents"));
+    group.add(&when);
+    group.add(&template);
+    group
+}
+
+/// A subpage of the dialog under `title`, with `content` in it.
+fn subpage(title: &str, content: &adw::PreferencesGroup) -> adw::NavigationPage {
+    let page = adw::PreferencesPage::new();
+    page.add(content);
+    let view = adw::ToolbarView::new();
+    view.add_top_bar(&adw::HeaderBar::new());
+    view.set_content(Some(&page));
+    adw::NavigationPage::builder()
+        .title(title)
+        .child(&view)
+        .build()
 }
 
 /// Default Font: whether new documents of the Blank templates take a font
@@ -1112,38 +1389,62 @@ fn quotes_row(
     row
 }
 
-/// The table of replacements: a switch for the table, and each
-/// replacement with its own switch, which can be removed, and a row to
-/// add one (TXT-07).
-fn replacements_row(current: &AutoCorrect) -> adw::ExpanderRow {
-    let expander = adw::ExpanderRow::builder()
-        .title(tr("Symbol and Text Substitution"))
-        .subtitle(tr("Such as “(c)” for “©”, when typed as a word"))
-        .show_enable_switch(true)
-        .enable_expansion(current.replace)
+/// Replacements: a row that opens the table of replacements on a
+/// subpage, each with its own switch, which can be removed, and a row to
+/// add one (TXT-07, `*/83-settings-auto`).
+fn replacements_row(dialog: &adw::PreferencesDialog) -> adw::ActionRow {
+    let row = adw::ActionRow::builder()
+        .title(tr("Replacements"))
+        .css_classes(["property"])
+        .activatable(true)
         .build();
-    expander.connect_enable_expansion_notify(|row| {
-        let on = row.enables_expansion();
-        change(|p| p.autocorrect.replace = on);
-    });
-    let rows = Rc::new(RefCell::new(Vec::new()));
-    fill_replacements(&expander, &rows);
-    expander
+    row.add_suffix(&gtk::Image::from_icon_name("go-next-symbolic"));
+    let summary = |row: &adw::ActionRow| {
+        let table = get().autocorrect.replacements;
+        let mut names: Vec<String> = table
+            .iter()
+            .take(2)
+            .map(|r| format!("{} \u{2192} {}", r.from, r.to))
+            .collect();
+        if table.len() > 2 {
+            names.push("…".into());
+        }
+        row.set_subtitle(&names.join(", "));
+    };
+    summary(&row);
+    row.connect_activated(glib::clone!(
+        #[weak]
+        dialog,
+        move |row| {
+            let list = adw::PreferencesGroup::new();
+            let rows = Rc::new(RefCell::new(Vec::new()));
+            fill_replacements(&list, &rows);
+            let page = subpage(&tr("Replacements"), &list);
+            let row = row.downgrade();
+            page.connect_hidden(move |_| {
+                if let Some(row) = row.upgrade() {
+                    summary(&row);
+                }
+            });
+            dialog.push_subpage(&page);
+        }
+    ));
+    row
 }
 
 /// Shows the replacements as the table has them now, then the row that
 /// adds one.
-fn fill_replacements(expander: &adw::ExpanderRow, rows: &Rc<RefCell<Vec<gtk::Widget>>>) {
+fn fill_replacements(list: &adw::PreferencesGroup, rows: &Rc<RefCell<Vec<gtk::Widget>>>) {
     for row in rows.borrow_mut().drain(..) {
-        expander.remove(&row);
+        list.remove(&row);
     }
-    let again = |expander: &adw::ExpanderRow, rows: &Rc<RefCell<Vec<gtk::Widget>>>| {
-        let (expander, rows) = (expander.downgrade(), Rc::downgrade(rows));
+    let again = |list: &adw::PreferencesGroup, rows: &Rc<RefCell<Vec<gtk::Widget>>>| {
+        let (list, rows) = (list.downgrade(), Rc::downgrade(rows));
         move || {
-            let (expander, rows) = (expander.clone(), rows.clone());
+            let (list, rows) = (list.clone(), rows.clone());
             glib::idle_add_local_once(move || {
-                if let (Some(expander), Some(rows)) = (expander.upgrade(), rows.upgrade()) {
-                    fill_replacements(&expander, &rows);
+                if let (Some(list), Some(rows)) = (list.upgrade(), rows.upgrade()) {
+                    fill_replacements(&list, &rows);
                 }
             });
         }
@@ -1169,7 +1470,7 @@ fn fill_replacements(expander: &adw::ExpanderRow, rows: &Rc<RefCell<Vec<gtk::Wid
             .css_classes(["flat"])
             .build();
         crate::formatting::labelled(&remove, &tr("Remove"));
-        let refill = again(expander, rows);
+        let refill = again(list, rows);
         remove.connect_clicked(move |_| {
             change(|p| {
                 if index < p.autocorrect.replacements.len() {
@@ -1179,14 +1480,14 @@ fn fill_replacements(expander: &adw::ExpanderRow, rows: &Rc<RefCell<Vec<gtk::Wid
             refill();
         });
         row.add_prefix(&remove);
-        expander.add_row(&row);
+        list.add(&row);
         rows.borrow_mut().push(row.upcast());
     }
     let add = adw::EntryRow::builder()
         .title(tr("Add: text, a space and its replacement"))
         .show_apply_button(true)
         .build();
-    let refill = again(expander, rows);
+    let refill = again(list, rows);
     add.connect_apply(move |entry| {
         let text = entry.text();
         if let Some((from, to)) = text.trim().split_once(char::is_whitespace)
@@ -1197,7 +1498,7 @@ fn fill_replacements(expander: &adw::ExpanderRow, rows: &Rc<RefCell<Vec<gtk::Wid
             refill();
         }
     });
-    expander.add_row(&add);
+    list.add(&add);
     rows.borrow_mut().push(add.upcast());
 }
 

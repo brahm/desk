@@ -634,6 +634,7 @@ pub fn substitution(choice: &FontChoice) -> String {
 }
 
 pub use inspector::Level;
+pub use preferences::Setting;
 pub use profile::{ContainerKind, Keys, Profile};
 // What the document area of an app builds with (B-165 AC-2).
 pub use document_controls::{grouped, show_zoom, zoom_menu, zoom_pill};
