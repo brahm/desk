@@ -4350,6 +4350,64 @@ paragraph, and objects on a second page.
 
 ### 2026-12-20
 
+#### Built the Preferences of the three apps by the mockups, with what each profile adds (B-153, D-082) (#478)
+
+##### What this changes
+
+Part 6 of phase C1, first step: the Preferences of the three apps, by the mockups `*/81-settings-general` to `*/83-settings-auto` and `slides/84-settings-slideshow`.
+
+- One `AdwPreferencesDialog` with the pages General, Rulers and Auto-Correction, and Slideshow in Desk Slides. The rows and the pages that only one app has come from its profile (`Profile.settings`, a list of `desk_ui::Setting`), so no code asks which app is running, and Desk Slides no longer shows the settings of Desk Writer (B-153).
+- General: For New Documents (When Creating One, and Template, which opens the list of templates on a subpage), Editing, Comments and Changes, and View. Rulers: Units and Alignment Guides. Auto-Correction: Spelling, Formatting and Replacement, whose table opens on a subpage.
+- Each row of today keeps its setting and what it does, under the name of the mockup where the mockup has one. The rows the mockups leave out stay in the group of their kind. The rows whose function Desk does not have yet show off and cite their backlog row, with its phase (D-082).
+- The rows the mockups draw lose their subtitles, as the mockups have none. The Rulers page has the ruler icon of the mockups, now among the icons of the app.
+- Brazilian Portuguese has every new string.
+- The spec of part 6 is `docs/specs/B-153-settings-and-help.md`. The shortcuts window moves to part 7, which feeds it from the register of commands, as the mockup `*/85-shortcuts` draws it: built now, its lists would be written by hand a third time.
+- The records of pull request 477 (HISTORY.md, the project log, the automatic review).
+
+##### Inventory rows and decisions
+
+- B-153 (Desk Slides gets its own Preferences), SF-06, against `docs/specs/B-153-settings-and-help.md` AC-1 to AC-7, AC-9 and AC-11. AC-8 (Ignored Words, the text size of comments, Automatic zoom) is the next step of part 6.
+- D-082 (assumed): what the Preferences do where the mockups say nothing.
+
+##### Decisions assumed
+
+- D-082. A row of today that the mockup leaves out stays, so that no setting is lost: Default Font, Screen View and Move Objects Aside in Desk Writer; Single Quotes, Format Fractions, Show Document Warnings, Links to the Web, Include Preview and Optimize Movies and Sounds. A row the mockup draws whose function comes later shows off, as the items of the Play menu of Desk Slides are off until S4.
+- The dialog keeps the name Preferences, as GNOME apps name it (D-022); the mockups call the screen Settings. The rows keep the header capitalization of the GNOME HIG, as D-081 did for the sidebar; the mockups write them in sentence case.
+- The Invisibles row keeps the color button of today, which takes any color; the mockup draws a list of three.
+
+##### How it was tested
+
+- `cargo fmt`, `cargo clippy -D warnings`, `cargo test --workspace` and `ci/ui-test.sh`: 436 UI checks pass.
+- New `tests/ui/settings.py`: in each app it opens the Preferences, reads the pages and the rows of each by the accessibility tree, checks that the rows of later phases are off and that the rows of the other apps stay out, chooses a template on the subpage and finds it kept, and opens the table of replacements.
+- `ci/compare-mockup.py` for the five screens of the settings: the pages, the groups and the rows match. The differences left are the rows D-082 keeps, the subtitle and the arrow of Ignored Words (next step of part 6), and the values the mockups show (an author's name, guides at the edges on).
+- `KIT_ONLY=1 scripts/check-all.sh` and `ci/update-translations.sh --check` pass.
+
+##### Risk of merging
+
+Medium. Every row of the Preferences moved, in the three apps; each setting keeps its key in the preferences file, so nothing set before is lost. Not compared with the Settings of Pages, Numbers and Keynote 16.0 on the Mac: the session cannot reach it.
+
+##### Left undone
+
+- Moved to later phases, each a row the dialog shows off:
+  - B-238 (C2): Curves Default to Bézier, Show Guides for Relative Sizing and Show Guides for Relative Spacing.
+  - B-239 (C3): Make Links of Phone Numbers and Apply Link Style.
+  - B-240 (C4): Use Header Names as Labels and Show Suggestions When Editing Cells.
+  - B-241 (S1): Show Slide Layouts When Adding a Slide.
+  - B-242 (S4): the rows of the Slideshow page.
+- Left for later parts of C1:
+  - B-243 (C1, part 10): For New Spreadsheets and For New Presentations.
+  - B-244 (C1): the new strings in the 43 languages besides Brazilian Portuguese.
+  - B-128 (C1, next step of part 6): Ignored Words, Text Size and Automatic zoom.
+- B-128 no longer lists Curves Default to Bézier, the links of phone numbers and Apply Link Style, which moved to B-238 and B-239.
+- The shortcuts window: part 7 (B-168), as above.
+
+##### Records updated
+
+`docs/decisions.md` (D-082), `docs/backlog/deferred.tsv` (B-238 to B-244, B-128, B-153), `docs/phases/C1.md`, `docs/specs/B-153-settings-and-help.md`, `po/`, `docs/dashboard/reviews.tsv`, and the records of pull request 477.
+
+---
+_Generated by [Claude Code](https://claude.ai/code)_
+
 #### Brought the records up to date with pull request 476, and fixed the check of Ctrl+Tab in Desk Tables (#477)
 
 ##### What this changes

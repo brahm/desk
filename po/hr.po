@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Desk\n"
 "Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
-"POT-Creation-Date: 2026-12-20 04:02+0000\n"
+"POT-Creation-Date: 2026-12-20 04:32+0000\n"
 "PO-Revision-Date: 2026-12-01 06:00+0000\n"
 "Last-Translator: Claude (machine translation, to be reviewed)\n"
 "Language-Team: Croatian\n"
@@ -108,7 +108,7 @@ msgid "Table"
 msgstr "Tablica"
 
 #: crates/desk-tables/src/area.rs:193 crates/desk-ui/src/comments_page.rs:188
-#: crates/desk-ui/src/review_bar.rs:168 crates/desk-ui/src/window.rs:6488
+#: crates/desk-ui/src/review_bar.rs:168 crates/desk-ui/src/window.rs:6492
 msgid "No Comments"
 msgstr "Nema komentara"
 
@@ -177,14 +177,14 @@ msgstr "Naziv"
 #: crates/desk-ui/src/styles_drawer.rs:692
 #: crates/desk-ui/src/styles_drawer.rs:829
 #: crates/desk-ui/src/styles_drawer.rs:902 crates/desk-ui/src/thumbnails.rs:611
-#: crates/desk-ui/src/window.rs:2282 crates/desk-ui/src/window.rs:2361
-#: crates/desk-ui/src/window.rs:2409 crates/desk-ui/src/window.rs:2585
-#: crates/desk-ui/src/window.rs:2729 crates/desk-ui/src/window.rs:2768
-#: crates/desk-ui/src/window.rs:2820 crates/desk-ui/src/window.rs:2937
-#: crates/desk-ui/src/window.rs:2996 crates/desk-ui/src/window.rs:3372
-#: crates/desk-ui/src/window.rs:3514 crates/desk-ui/src/window.rs:3786
-#: crates/desk-ui/src/window.rs:4032 crates/desk-ui/src/window.rs:4079
-#: crates/desk-ui/src/window.rs:5566
+#: crates/desk-ui/src/window.rs:2286 crates/desk-ui/src/window.rs:2365
+#: crates/desk-ui/src/window.rs:2413 crates/desk-ui/src/window.rs:2589
+#: crates/desk-ui/src/window.rs:2733 crates/desk-ui/src/window.rs:2772
+#: crates/desk-ui/src/window.rs:2824 crates/desk-ui/src/window.rs:2941
+#: crates/desk-ui/src/window.rs:3000 crates/desk-ui/src/window.rs:3376
+#: crates/desk-ui/src/window.rs:3518 crates/desk-ui/src/window.rs:3790
+#: crates/desk-ui/src/window.rs:4036 crates/desk-ui/src/window.rs:4083
+#: crates/desk-ui/src/window.rs:5570
 #: crates/desk-ui/src/window/format_actions.rs:439
 #: crates/desk-ui/src/window/format_actions.rs:486
 #: crates/desk-ui/src/window/objects.rs:430
@@ -192,7 +192,7 @@ msgid "_Cancel"
 msgstr "_Odustani"
 
 #: crates/desk-tables/src/area.rs:650 crates/desk-ui/src/styles_drawer.rs:693
-#: crates/desk-ui/src/window.rs:2938
+#: crates/desk-ui/src/window.rs:2942
 #: crates/desk-ui/src/window/format_actions.rs:440
 #: crates/desk-ui/src/window/objects.rs:391
 #: crates/desk-ui/src/window/rename.rs:42
@@ -240,7 +240,7 @@ msgstr "Izbriši list"
 #: crates/desk-ui/src/custom_format.rs:262 crates/desk-ui/src/fill_rows.rs:504
 #: crates/desk-ui/src/page_templates.rs:69
 #: crates/desk-ui/src/page_templates.rs:73 crates/desk-ui/src/undo_names.rs:44
-#: crates/desk-ui/src/window.rs:6258
+#: crates/desk-ui/src/window.rs:6262
 msgid "Delete"
 msgstr "Izbriši"
 
@@ -273,7 +273,7 @@ msgstr "Više decimala"
 
 #: crates/desk-tables/src/bars.rs:62 crates/desk-ui/src/custom_format.rs:117
 #: crates/desk-ui/src/format_pane.rs:205 crates/desk-ui/src/inspector.rs:121
-#: crates/desk-ui/src/notes_pane.rs:142 crates/desk-ui/src/window.rs:4325
+#: crates/desk-ui/src/notes_pane.rs:142 crates/desk-ui/src/window.rs:4329
 msgid "Format"
 msgstr "Format"
 
@@ -313,12 +313,12 @@ msgstr "Spoji ćelije"
 #: crates/desk-tables/src/bars.rs:115 crates/desk-tables/src/bars.rs:136
 #: crates/desk-ui/src/chart_pane.rs:411
 #: crates/desk-ui/src/object_text_pane.rs:96
-#: crates/desk-ui/src/preferences.rs:1320 crates/desk-ui/src/table_pane.rs:364
+#: crates/desk-ui/src/preferences.rs:1376 crates/desk-ui/src/table_pane.rs:364
 msgid "Font"
 msgstr "Font"
 
 #: crates/desk-tables/src/bars.rs:120 crates/desk-ui/src/fonts.rs:306
-#: crates/desk-ui/src/preferences.rs:1325 crates/desk-ui/src/undo_names.rs:211
+#: crates/desk-ui/src/preferences.rs:1381 crates/desk-ui/src/undo_names.rs:211
 msgid "Font Size"
 msgstr "Veličina fonta"
 
@@ -772,7 +772,7 @@ msgstr "Pomakni _desno"
 #: crates/desk-ui/src/custom_format.rs:305
 #: crates/desk-ui/src/shape_popover.rs:303 crates/desk-ui/src/templates.rs:516
 #: crates/desk-ui/src/thumbnails.rs:612 crates/desk-ui/src/thumbnails.rs:773
-#: crates/desk-ui/src/window.rs:2997 crates/desk-ui/src/window.rs:3787
+#: crates/desk-ui/src/window.rs:3001 crates/desk-ui/src/window.rs:3791
 msgid "_Delete"
 msgstr "_Izbriši"
 
@@ -878,7 +878,7 @@ msgstr "Prvi do deveti dokument"
 msgid "Next or previous document"
 msgstr "Sljedeći ili prethodni dokument"
 
-#: crates/desk-tables/src/shortcuts.rs:47 crates/desk-ui/src/preferences.rs:822
+#: crates/desk-tables/src/shortcuts.rs:47 crates/desk-ui/src/preferences.rs:854
 #: crates/desk-ui/src/shortcuts.rs:49
 msgid "Editing"
 msgstr "Uređivanje"
@@ -947,8 +947,8 @@ msgstr "Odaberi tablicu, zatim ništa"
 msgid "Context menu"
 msgstr "Kontekstni izbornik"
 
-#: crates/desk-tables/src/shortcuts.rs:77 crates/desk-ui/src/preferences.rs:874
-#: crates/desk-ui/src/shortcuts.rs:169 crates/desk-ui/src/window.rs:4322
+#: crates/desk-tables/src/shortcuts.rs:77 crates/desk-ui/src/preferences.rs:901
+#: crates/desk-ui/src/shortcuts.rs:169 crates/desk-ui/src/window.rs:4326
 msgid "View"
 msgstr "Prikaz"
 
@@ -1205,8 +1205,8 @@ msgstr ""
 "umetnuli u ovaj dokument."
 
 #: crates/desk-ui/src/captured_pages.rs:30
-#: crates/desk-ui/src/page_templates.rs:32 crates/desk-ui/src/window.rs:2761
-#: crates/desk-ui/src/window.rs:2930
+#: crates/desk-ui/src/page_templates.rs:32 crates/desk-ui/src/window.rs:2765
+#: crates/desk-ui/src/window.rs:2934
 msgid "_Name"
 msgstr "N_aziv"
 
@@ -1215,7 +1215,7 @@ msgid "Captured"
 msgstr "Snimljeno"
 
 #: crates/desk-ui/src/captured_pages.rs:45
-#: crates/desk-ui/src/function_browser.rs:139 crates/desk-ui/src/window.rs:4323
+#: crates/desk-ui/src/function_browser.rs:139 crates/desk-ui/src/window.rs:4327
 #: crates/desk-ui/src/window/header.rs:90
 #: crates/desk-ui/src/window/header.rs:93
 msgid "Insert"
@@ -1225,8 +1225,8 @@ msgstr "Umetni"
 #: crates/desk-ui/src/lib.rs:181 crates/desk-ui/src/page_templates.rs:106
 #: crates/desk-ui/src/replace_file.rs:96
 #: crates/desk-ui/src/styles_drawer.rs:568 crates/desk-ui/src/window.rs:560
-#: crates/desk-ui/src/window.rs:2429 crates/desk-ui/src/window.rs:3681
-#: crates/desk-ui/src/window.rs:5058
+#: crates/desk-ui/src/window.rs:2433 crates/desk-ui/src/window.rs:3685
+#: crates/desk-ui/src/window.rs:5062
 #: crates/desk-ui/src/window/format_actions.rs:461
 msgid "_Close"
 msgstr "_Zatvori"
@@ -2092,6 +2092,7 @@ msgid "Highlight"
 msgstr "Isticanje"
 
 #: crates/desk-ui/src/compact.rs:55 crates/desk-ui/src/preferences.rs:77
+#: crates/desk-ui/src/preferences.rs:971
 msgid "pt"
 msgstr "pt"
 
@@ -2261,7 +2262,7 @@ msgstr "Pomakni gore"
 msgid "Move Down"
 msgstr "Pomakni dolje"
 
-#: crates/desk-ui/src/custom_format.rs:271 crates/desk-ui/src/window.rs:2312
+#: crates/desk-ui/src/custom_format.rs:271 crates/desk-ui/src/window.rs:2316
 msgid "_OK"
 msgstr "_U redu"
 
@@ -2303,6 +2304,7 @@ msgid ","
 msgstr "."
 
 #: crates/desk-ui/src/document_controls.rs:135
+#: crates/desk-ui/src/preferences.rs:1510
 msgid "{n} word"
 msgid_plural "{n} words"
 msgstr[0] "{n} riječ"
@@ -2460,7 +2462,7 @@ msgid "Navigate _By"
 msgstr "Kretanje _po"
 
 #: crates/desk-ui/src/document_controls.rs:241
-#: crates/desk-ui/src/window.rs:6617
+#: crates/desk-ui/src/window.rs:6621
 msgid "Show _Statistics"
 msgstr "Prikaži _statistiku"
 
@@ -2562,7 +2564,7 @@ msgstr "Alati za crtanje"
 
 #: crates/desk-ui/src/drawing_bar.rs:97 crates/desk-ui/src/drawing_bar.rs:99
 #: crates/desk-ui/src/effects.rs:218 crates/desk-ui/src/effects.rs:228
-#: crates/desk-ui/src/fill_rows.rs:718 crates/desk-ui/src/preferences.rs:1030
+#: crates/desk-ui/src/fill_rows.rs:718 crates/desk-ui/src/preferences.rs:1091
 msgid "Color"
 msgstr "Boja"
 
@@ -3306,7 +3308,7 @@ msgstr "EPUB knjiga"
 msgid "Word document"
 msgstr "Word dokument"
 
-#: crates/desk-ui/src/export.rs:445 crates/desk-ui/src/window.rs:2724
+#: crates/desk-ui/src/export.rs:445 crates/desk-ui/src/window.rs:2728
 msgid "Save as Template"
 msgstr "Spremi kao predložak"
 
@@ -3314,18 +3316,18 @@ msgstr "Spremi kao predložak"
 msgid "Export to Word"
 msgstr "Izvezi u Word"
 
-#: crates/desk-ui/src/export.rs:777 crates/desk-ui/src/window.rs:3367
+#: crates/desk-ui/src/export.rs:777 crates/desk-ui/src/window.rs:3371
 msgid "Replace {name}?"
 msgstr "Zamijeniti {name}?"
 
-#: crates/desk-ui/src/export.rs:779 crates/desk-ui/src/window.rs:3369
+#: crates/desk-ui/src/export.rs:779 crates/desk-ui/src/window.rs:3373
 msgid ""
 "A file with this name already exists. Replacing it overwrites its contents."
 msgstr ""
 "Datoteka s ovim nazivom već postoji. Zamjenom se prepisuje njezin sadržaj."
 
 #: crates/desk-ui/src/export.rs:783 crates/desk-ui/src/find.rs:254
-#: crates/desk-ui/src/window.rs:2821 crates/desk-ui/src/window.rs:3373
+#: crates/desk-ui/src/window.rs:2825 crates/desk-ui/src/window.rs:3377
 msgid "_Replace"
 msgstr "_Zamijeni"
 
@@ -3684,7 +3686,7 @@ msgstr "Svijetli kurziv"
 msgid "Regular"
 msgstr "Obični"
 
-#: crates/desk-ui/src/fonts.rs:172 crates/desk-ui/src/preferences.rs:870
+#: crates/desk-ui/src/fonts.rs:172
 msgid "Medium"
 msgstr "Srednji"
 
@@ -3823,7 +3825,8 @@ msgid "Tiered Numbers"
 msgstr "Višerazinski brojevi"
 
 #: crates/desk-ui/src/format_pane.rs:47 crates/desk-ui/src/objects_pane.rs:256
-#: crates/desk-ui/src/table_pane.rs:27 crates/desk-ui/src/table_pane.rs:374
+#: crates/desk-ui/src/preferences.rs:950 crates/desk-ui/src/table_pane.rs:27
+#: crates/desk-ui/src/table_pane.rs:374
 msgid "Automatic"
 msgstr "Automatski"
 
@@ -3857,7 +3860,7 @@ msgstr "Iza teksta"
 
 #: crates/desk-ui/src/format_pane.rs:113
 #: crates/desk-ui/src/styles_drawer.rs:185
-#: crates/desk-ui/src/styles_drawer.rs:196 crates/desk-ui/src/window.rs:3436
+#: crates/desk-ui/src/styles_drawer.rs:196 crates/desk-ui/src/window.rs:3440
 msgid "Paragraph Styles"
 msgstr "Stilovi odlomaka"
 
@@ -3871,7 +3874,7 @@ msgstr "Ponovno definiraj stil prema odabiru"
 
 #: crates/desk-ui/src/format_pane.rs:142
 #: crates/desk-ui/src/styles_drawer.rs:198
-#: crates/desk-ui/src/styles_drawer.rs:209 crates/desk-ui/src/window.rs:3437
+#: crates/desk-ui/src/styles_drawer.rs:209 crates/desk-ui/src/window.rs:3441
 msgid "Character Styles"
 msgstr "Stilovi znakova"
 
@@ -3930,7 +3933,7 @@ msgstr "_Popis"
 
 #: crates/desk-ui/src/format_pane.rs:428 crates/desk-ui/src/format_pane.rs:455
 #: crates/desk-ui/src/format_pane.rs:458 crates/desk-ui/src/formatting.rs:342
-#: crates/desk-ui/src/window.rs:4326
+#: crates/desk-ui/src/window.rs:4330
 msgid "Arrange"
 msgstr "Raspored"
 
@@ -4205,8 +4208,10 @@ msgid "Show"
 msgstr "Prikaži"
 
 #: crates/desk-ui/src/gallery_pane.rs:268
-#: crates/desk-ui/src/preferences.rs:1474
-#: crates/desk-ui/src/preferences.rs:1478
+#: crates/desk-ui/src/preferences.rs:1560
+#: crates/desk-ui/src/preferences.rs:1564
+#: crates/desk-ui/src/preferences.rs:1624
+#: crates/desk-ui/src/preferences.rs:1628
 msgid "Remove"
 msgstr "Ukloni"
 
@@ -4392,7 +4397,7 @@ msgid "3D Object"
 msgstr "3D objekt"
 
 #: crates/desk-ui/src/inspector.rs:85 crates/desk-ui/src/window.rs:764
-#: crates/desk-ui/src/window.rs:4334 crates/desk-ui/src/window/slides.rs:361
+#: crates/desk-ui/src/window.rs:4338 crates/desk-ui/src/window/slides.rs:361
 msgid "Slide"
 msgstr "Slajd"
 
@@ -4958,42 +4963,42 @@ msgstr ""
 "Font {requested} nije instaliran pa se koristi {used}; retci se mogu "
 "prelomiti drugdje."
 
-#: crates/desk-ui/src/lib.rs:994 crates/desk-ui/src/window.rs:1503
-#: crates/desk-ui/src/window.rs:2017 crates/desk-ui/src/window.rs:3258
-#: crates/desk-ui/src/window.rs:4399
+#: crates/desk-ui/src/lib.rs:1023 crates/desk-ui/src/window.rs:1507
+#: crates/desk-ui/src/window.rs:2021 crates/desk-ui/src/window.rs:3262
+#: crates/desk-ui/src/window.rs:4403
 msgid "Untitled"
 msgstr "Bez naslova"
 
-#: crates/desk-ui/src/lib.rs:997
+#: crates/desk-ui/src/lib.rs:1026
 msgid "Recover Unsaved Changes?"
 msgstr "Vratiti nespremljene promjene?"
 
-#: crates/desk-ui/src/lib.rs:1003
+#: crates/desk-ui/src/lib.rs:1032
 msgid ""
 "{app} closed unexpectedly. The changes to this document were kept: {names}."
 msgstr ""
 "{app} se neočekivano zatvorio. Promjene ovog dokumenta su sačuvane: {names}."
 
-#: crates/desk-ui/src/lib.rs:1005
+#: crates/desk-ui/src/lib.rs:1034
 msgid ""
 "{app} closed unexpectedly. The changes to these documents were kept: {names}."
 msgstr ""
 "{app} se neočekivano zatvorio. Promjene ovih dokumenata su sačuvane: {names}."
 
-#: crates/desk-ui/src/lib.rs:1011 crates/desk-ui/src/window.rs:4033
-#: crates/desk-ui/src/window.rs:4080
+#: crates/desk-ui/src/lib.rs:1040 crates/desk-ui/src/window.rs:4037
+#: crates/desk-ui/src/window.rs:4084
 msgid "_Discard"
 msgstr "O_dbaci"
 
-#: crates/desk-ui/src/lib.rs:1012
+#: crates/desk-ui/src/lib.rs:1041
 msgid "_Recover"
 msgstr "_Vrati"
 
-#: crates/desk-ui/src/lib.rs:1047
+#: crates/desk-ui/src/lib.rs:1076
 msgid "Open a Document"
 msgstr "Otvori dokument"
 
-#: crates/desk-ui/src/lib.rs:1069
+#: crates/desk-ui/src/lib.rs:1098
 msgid "All Documents"
 msgstr "Svi dokumenti"
 
@@ -5899,7 +5904,7 @@ msgid "Topic, level {n}"
 msgstr "Tema, razina {n}"
 
 #: crates/desk-ui/src/outline_view.rs:733
-#: crates/desk-ui/src/shape_library.rs:53 crates/desk-ui/src/window.rs:4331
+#: crates/desk-ui/src/shape_library.rs:53 crates/desk-ui/src/window.rs:4335
 msgid "Objects"
 msgstr "Objekti"
 
@@ -6168,7 +6173,7 @@ msgid "The levels, the sharpness and all the adjustments"
 msgstr "Razine, oštrina i sve prilagodbe"
 
 #: crates/desk-ui/src/picture_pane.rs:158 crates/desk-ui/src/undo_names.rs:234
-#: crates/desk-ui/src/window.rs:2317
+#: crates/desk-ui/src/window.rs:2321
 msgid "Reduce File Size"
 msgstr "Smanji veličinu datoteke"
 
@@ -6216,371 +6221,357 @@ msgstr "Otvori odmah"
 msgid "Never Open"
 msgstr "Nikad ne otvaraj"
 
-#: crates/desk-ui/src/preferences.rs:770 crates/desk-ui/src/shortcuts.rs:41
+#: crates/desk-ui/src/preferences.rs:802 crates/desk-ui/src/shortcuts.rs:41
 msgid "Preferences"
 msgstr "Postavke"
 
-#: crates/desk-ui/src/preferences.rs:789
+#: crates/desk-ui/src/preferences.rs:821
 msgid "General"
 msgstr "Općenito"
 
-#: crates/desk-ui/src/preferences.rs:801
+#: crates/desk-ui/src/preferences.rs:833
 #, fuzzy
 msgid "For New Spreadsheets"
 msgstr "Proračunske tablice"
 
-#: crates/desk-ui/src/preferences.rs:802
+#: crates/desk-ui/src/preferences.rs:834
 #, fuzzy
 msgid "For New Presentations"
 msgstr "Poveznica prezentacije"
 
-#: crates/desk-ui/src/preferences.rs:808 crates/desk-ui/src/preferences.rs:1196
+#: crates/desk-ui/src/preferences.rs:840 crates/desk-ui/src/preferences.rs:1252
 msgid "When Creating One"
 msgstr ""
 
-#: crates/desk-ui/src/preferences.rs:809 crates/desk-ui/src/preferences.rs:1198
+#: crates/desk-ui/src/preferences.rs:841 crates/desk-ui/src/preferences.rs:1254
 #: crates/desk-ui/src/templates.rs:177
 msgid "Show the Template Chooser"
 msgstr "Prikaži birač predložaka"
 
-#: crates/desk-ui/src/preferences.rs:809 crates/desk-ui/src/preferences.rs:1199
+#: crates/desk-ui/src/preferences.rs:841 crates/desk-ui/src/preferences.rs:1255
 #, fuzzy
 msgid "Use a Template"
 msgstr "Odaberite predložak"
 
-#: crates/desk-ui/src/preferences.rs:813 crates/desk-ui/src/preferences.rs:1204
-#: crates/desk-ui/src/preferences.rs:1243
+#: crates/desk-ui/src/preferences.rs:845 crates/desk-ui/src/preferences.rs:1260
+#: crates/desk-ui/src/preferences.rs:1299
 #, fuzzy
 msgid "Template"
 msgstr "Predlošci"
 
-#: crates/desk-ui/src/preferences.rs:814 crates/desk-ui/src/preferences.rs:1219
+#: crates/desk-ui/src/preferences.rs:846 crates/desk-ui/src/preferences.rs:1275
 #: crates/desk-ui/src/templates.rs:207 crates/desk-ui/src/window/slides.rs:363
 msgid "Blank"
 msgstr "Prazno"
 
-#: crates/desk-ui/src/preferences.rs:824
+#: crates/desk-ui/src/preferences.rs:856
 msgid "Show Size and Position When Moving Objects"
 msgstr "Prikaži veličinu i položaj pri pomicanju objekata"
 
-#: crates/desk-ui/src/preferences.rs:830
+#: crates/desk-ui/src/preferences.rs:862
 msgid "Curves Default to Bézier"
 msgstr ""
 
-#: crates/desk-ui/src/preferences.rs:833
+#: crates/desk-ui/src/preferences.rs:865
 #, fuzzy
 msgid "Show Word Count"
 msgstr "Broj riječi"
 
-#: crates/desk-ui/src/preferences.rs:841
+#: crates/desk-ui/src/preferences.rs:873
 msgid "Use Header Names as Labels"
 msgstr ""
 
-#: crates/desk-ui/src/preferences.rs:845
+#: crates/desk-ui/src/preferences.rs:877
 #, fuzzy
 msgid "Show Suggestions When Editing Cells"
 msgstr "Prikaži veličinu i položaj pri pomicanju objekata"
 
-#: crates/desk-ui/src/preferences.rs:849
+#: crates/desk-ui/src/preferences.rs:881
 msgid "Show Slide Layouts When Adding a Slide"
 msgstr ""
 
-#: crates/desk-ui/src/preferences.rs:853
+#: crates/desk-ui/src/preferences.rs:885
 msgid "Move Objects Aside as Tables Grow"
 msgstr "Pomiči objekte u stranu kad tablice rastu"
 
-#: crates/desk-ui/src/preferences.rs:854
+#: crates/desk-ui/src/preferences.rs:886
 msgid "Rows and columns added to a table push the objects beside and under it"
 msgstr "Retci i stupci dodani u tablicu guraju objekte pokraj nje i ispod nje"
 
-#: crates/desk-ui/src/preferences.rs:860
+#: crates/desk-ui/src/preferences.rs:892
 msgid "Optimize Movies and Sounds"
 msgstr "Optimiziraj filmove i zvukove"
 
-#: crates/desk-ui/src/preferences.rs:861
+#: crates/desk-ui/src/preferences.rs:893
 msgid ""
 "Makes them smaller as they are inserted, as phones and tablets play them"
 msgstr ""
 "Smanjuje ih pri umetanju, tako da ih telefoni i tableti mogu reproducirati"
 
-#: crates/desk-ui/src/preferences.rs:869
-#, fuzzy
-msgid "Text Size"
-msgstr "Veličina _teksta"
-
-#: crates/desk-ui/src/preferences.rs:870
-msgid "Large"
-msgstr ""
-
-#: crates/desk-ui/src/preferences.rs:870
-#, fuzzy
-msgid "Small"
-msgstr "_Manji"
-
-#: crates/desk-ui/src/preferences.rs:878
+#: crates/desk-ui/src/preferences.rs:905
 #, fuzzy
 msgid "Invisibles"
 msgstr "Nevidljivi zn_akovi"
 
-#: crates/desk-ui/src/preferences.rs:886
+#: crates/desk-ui/src/preferences.rs:913
 msgid "Open New Documents in Screen View"
 msgstr "Otvaraj nove dokumente u prikazu zaslona"
 
-#: crates/desk-ui/src/preferences.rs:887
+#: crates/desk-ui/src/preferences.rs:914
 msgid "The text flows to the width of the window, without pages"
 msgstr "Tekst teče u širini prozora, bez stranica"
 
-#: crates/desk-ui/src/preferences.rs:893
+#: crates/desk-ui/src/preferences.rs:920
 msgid "Show Document Warnings"
 msgstr "Prikaži upozorenja dokumenta"
 
-#: crates/desk-ui/src/preferences.rs:894
+#: crates/desk-ui/src/preferences.rs:921
 msgid "When a document opens with problems"
 msgstr "Kad se dokument otvori s problemima"
 
-#: crates/desk-ui/src/preferences.rs:900
+#: crates/desk-ui/src/preferences.rs:927
 msgid "Include Preview in Document"
 msgstr "Uključi pregled u dokument"
 
-#: crates/desk-ui/src/preferences.rs:901
+#: crates/desk-ui/src/preferences.rs:928
 msgid "A picture of the first page, which file managers show"
 msgstr "Slika prve stranice, koju prikazuju upravitelji datoteka"
 
-#: crates/desk-ui/src/preferences.rs:917
+#: crates/desk-ui/src/preferences.rs:956
 msgid "Default Zoom"
 msgstr "Zadano zumiranje"
 
-#: crates/desk-ui/src/preferences.rs:942
+#: crates/desk-ui/src/preferences.rs:973
+#, fuzzy
+msgid "Text Size"
+msgstr "Veličina _teksta"
+
+#: crates/desk-ui/src/preferences.rs:1003
 #, fuzzy
 msgid "Slideshow"
 msgstr "Slajdovi"
 
-#: crates/desk-ui/src/preferences.rs:946
+#: crates/desk-ui/src/preferences.rs:1007
 #, fuzzy
 msgid "Playing"
 msgstr "Reproduciraj"
 
-#: crates/desk-ui/src/preferences.rs:947
+#: crates/desk-ui/src/preferences.rs:1008
 msgid "Scale Slideshow to Fit the Display"
 msgstr ""
 
-#: crates/desk-ui/src/preferences.rs:948
+#: crates/desk-ui/src/preferences.rs:1009
 #, fuzzy
 msgid "Play Movies and Sounds Across Slides"
 msgstr "Filmovi i zvukovi"
 
-#: crates/desk-ui/src/preferences.rs:950
+#: crates/desk-ui/src/preferences.rs:1011
 msgid "Show the Pointer Only on a Link or a Movie"
 msgstr ""
 
-#: crates/desk-ui/src/preferences.rs:954
+#: crates/desk-ui/src/preferences.rs:1015
 #, fuzzy
 msgid "Pointer"
 msgstr "Točke"
 
-#: crates/desk-ui/src/preferences.rs:955
+#: crates/desk-ui/src/preferences.rs:1016
 msgid "Always Show"
 msgstr ""
 
-#: crates/desk-ui/src/preferences.rs:955
+#: crates/desk-ui/src/preferences.rs:1016
 msgid "Hide When Idle"
 msgstr ""
 
-#: crates/desk-ui/src/preferences.rs:959
+#: crates/desk-ui/src/preferences.rs:1020
 #, fuzzy
 msgid "Exiting"
 msgstr "Uređivanje"
 
-#: crates/desk-ui/src/preferences.rs:960
+#: crates/desk-ui/src/preferences.rs:1021
 #, fuzzy
 msgid "Require a Password to Exit"
 msgstr "Traži _lozinku za otvaranje"
 
-#: crates/desk-ui/src/preferences.rs:961
+#: crates/desk-ui/src/preferences.rs:1022
 #, fuzzy
 msgid "Exit After the Last Slide"
 msgstr "Ide na zadnji slajd"
 
-#: crates/desk-ui/src/preferences.rs:963
+#: crates/desk-ui/src/preferences.rs:1024
 #, fuzzy
 msgid "Presenter Display"
 msgstr "Zaslon _izlagača"
 
-#: crates/desk-ui/src/preferences.rs:965
+#: crates/desk-ui/src/preferences.rs:1026
 #, fuzzy
 msgid "Show On"
 msgstr "Prikazana"
 
-#: crates/desk-ui/src/preferences.rs:966
+#: crates/desk-ui/src/preferences.rs:1027
 #, fuzzy
 msgid "Second Display"
 msgstr "Sekunde"
 
-#: crates/desk-ui/src/preferences.rs:966
+#: crates/desk-ui/src/preferences.rs:1027
 #, fuzzy
 msgid "This Display"
 msgstr "Zaslon _izlagača"
 
-#: crates/desk-ui/src/preferences.rs:969
+#: crates/desk-ui/src/preferences.rs:1030
 #, fuzzy
 msgid "Show the Presenter Notes"
 msgstr "Uredi bilješke izlagača"
 
-#: crates/desk-ui/src/preferences.rs:978
+#: crates/desk-ui/src/preferences.rs:1039
 msgid "Rulers"
 msgstr "Ravnala"
 
-#: crates/desk-ui/src/preferences.rs:983
+#: crates/desk-ui/src/preferences.rs:1044
 msgid "Ruler Units"
 msgstr "Jedinice ravnala"
 
-#: crates/desk-ui/src/preferences.rs:1005
+#: crates/desk-ui/src/preferences.rs:1066
 #, fuzzy
 msgid "Units"
 msgstr "Ujedini"
 
-#: crates/desk-ui/src/preferences.rs:1008
+#: crates/desk-ui/src/preferences.rs:1069
 msgid "Show Units as Percentage"
 msgstr "Prikaži jedinice kao postotak"
 
-#: crates/desk-ui/src/preferences.rs:1014
+#: crates/desk-ui/src/preferences.rs:1075
 #, fuzzy
 msgid "Place Origin at Center of Ruler"
 msgstr "Ishodište u središtu"
 
-#: crates/desk-ui/src/preferences.rs:1021
+#: crates/desk-ui/src/preferences.rs:1082
 msgid "Show Vertical Ruler"
 msgstr "Prikaži okomito ravnalo"
 
-#: crates/desk-ui/src/preferences.rs:1028
+#: crates/desk-ui/src/preferences.rs:1089
 #, fuzzy
 msgid "Alignment Guides"
 msgstr "Boja vodilica poravnanja"
 
-#: crates/desk-ui/src/preferences.rs:1036
+#: crates/desk-ui/src/preferences.rs:1097
 msgid "Show Guides at Object Center"
 msgstr "Prikaži vodilice u središtu objekta"
 
-#: crates/desk-ui/src/preferences.rs:1042
+#: crates/desk-ui/src/preferences.rs:1103
 msgid "Show Guides at Object Edges"
 msgstr "Prikaži vodilice na rubovima objekta"
 
-#: crates/desk-ui/src/preferences.rs:1048
+#: crates/desk-ui/src/preferences.rs:1109
 msgid "Show Guides for Relative Sizing"
 msgstr ""
 
-#: crates/desk-ui/src/preferences.rs:1049
+#: crates/desk-ui/src/preferences.rs:1110
 msgid "Show Guides for Relative Spacing"
 msgstr ""
 
-#: crates/desk-ui/src/preferences.rs:1061
+#: crates/desk-ui/src/preferences.rs:1122
 msgid "Auto-Correction"
 msgstr "Automatsko ispravljanje"
 
-#: crates/desk-ui/src/preferences.rs:1065
+#: crates/desk-ui/src/preferences.rs:1126
 #, fuzzy
 msgid "Spelling"
 msgstr "N_auči pravopis"
 
-#: crates/desk-ui/src/preferences.rs:1067
+#: crates/desk-ui/src/preferences.rs:1128
 #, fuzzy
 msgid "Correct Spelling Automatically"
 msgstr "Automatski oblikuj razlomke"
 
-#: crates/desk-ui/src/preferences.rs:1073
+#: crates/desk-ui/src/preferences.rs:1134
 #, fuzzy
 msgid "Capitalize Words Automatically"
 msgstr "Automatski oblikuj razlomke"
 
-#: crates/desk-ui/src/preferences.rs:1080
-#, fuzzy
-msgid "Ignored Words"
-msgstr "Cijele riječi"
-
-#: crates/desk-ui/src/preferences.rs:1085 crates/desk-ui/src/shortcuts.rs:89
+#: crates/desk-ui/src/preferences.rs:1141 crates/desk-ui/src/shortcuts.rs:89
 msgid "Formatting"
 msgstr "Oblikovanje"
 
-#: crates/desk-ui/src/preferences.rs:1087
+#: crates/desk-ui/src/preferences.rs:1143
 msgid "Use Smart Quotes and Dashes"
 msgstr "Koristi pametne navodnike i crtice"
 
-#: crates/desk-ui/src/preferences.rs:1093
+#: crates/desk-ui/src/preferences.rs:1149
 msgid "Double Quotes"
 msgstr "Dvostruki navodnici"
 
-#: crates/desk-ui/src/preferences.rs:1099
+#: crates/desk-ui/src/preferences.rs:1155
 msgid "Single Quotes"
 msgstr "Jednostruki navodnici"
 
-#: crates/desk-ui/src/preferences.rs:1105
+#: crates/desk-ui/src/preferences.rs:1161
 msgid "Automatically Detect Lists"
 msgstr "Automatski prepoznaj popise"
 
-#: crates/desk-ui/src/preferences.rs:1111
+#: crates/desk-ui/src/preferences.rs:1167
 msgid "Make Links of Web Pages and Emails"
 msgstr ""
 
-#: crates/desk-ui/src/preferences.rs:1117
+#: crates/desk-ui/src/preferences.rs:1173
 #, fuzzy
 msgid "Make Links of Phone Numbers"
 msgstr "Telefonski broj"
 
-#: crates/desk-ui/src/preferences.rs:1118
+#: crates/desk-ui/src/preferences.rs:1174
 #, fuzzy
 msgid "Apply Link Style"
 msgstr "Stil linije"
 
-#: crates/desk-ui/src/preferences.rs:1120
+#: crates/desk-ui/src/preferences.rs:1176
 msgid "Superscript Numerical Suffixes"
 msgstr "Brojčani sufiksi u eksponentu"
 
-#: crates/desk-ui/src/preferences.rs:1126
+#: crates/desk-ui/src/preferences.rs:1182
 msgid "Format Fractions Automatically"
 msgstr "Automatski oblikuj razlomke"
 
-#: crates/desk-ui/src/preferences.rs:1127
+#: crates/desk-ui/src/preferences.rs:1183
 msgid "1/2 becomes ½, where there is such a character"
 msgstr "1/2 postaje ½, gdje takav znak postoji"
 
-#: crates/desk-ui/src/preferences.rs:1132
+#: crates/desk-ui/src/preferences.rs:1188
 #, fuzzy
 msgid "Replacement"
 msgstr "Zamijeni font"
 
-#: crates/desk-ui/src/preferences.rs:1134
+#: crates/desk-ui/src/preferences.rs:1190
 msgid "Symbol and Text Substitution"
 msgstr "Zamjena simbola i teksta"
 
-#: crates/desk-ui/src/preferences.rs:1159
+#: crates/desk-ui/src/preferences.rs:1215
 msgid "Author"
 msgstr "Autor"
 
-#: crates/desk-ui/src/preferences.rs:1181
+#: crates/desk-ui/src/preferences.rs:1237
 msgid "Comments and Changes"
 msgstr "Komentari i promjene"
 
-#: crates/desk-ui/src/preferences.rs:1273
+#: crates/desk-ui/src/preferences.rs:1329
 msgid "For New Documents"
 msgstr "Za nove dokumente"
 
-#: crates/desk-ui/src/preferences.rs:1297
+#: crates/desk-ui/src/preferences.rs:1353
 msgid "Default Font"
 msgstr "Zadani font"
 
-#: crates/desk-ui/src/preferences.rs:1298
+#: crates/desk-ui/src/preferences.rs:1354
 msgid "Of new documents from the Blank templates"
 msgstr "Novih dokumenata iz praznih predložaka"
 
-#: crates/desk-ui/src/preferences.rs:1344
+#: crates/desk-ui/src/preferences.rs:1400
 msgid "Choose at the First Link"
 msgstr "Odaberi pri prvoj poveznici"
 
-#: crates/desk-ui/src/preferences.rs:1347
+#: crates/desk-ui/src/preferences.rs:1403
 msgid "Links to the Web"
 msgstr "Poveznice prema webu"
 
-#: crates/desk-ui/src/preferences.rs:1349
+#: crates/desk-ui/src/preferences.rs:1405
 msgid ""
 "What a click on a link of a document does. Links to other documents always "
 "open"
@@ -6588,13 +6579,24 @@ msgstr ""
 "Što čini klik na poveznicu u dokumentu. Poveznice na druge dokumente uvijek "
 "se otvaraju"
 
-#: crates/desk-ui/src/preferences.rs:1403
-#: crates/desk-ui/src/preferences.rs:1428
+#: crates/desk-ui/src/preferences.rs:1459
+#: crates/desk-ui/src/preferences.rs:1484
 #, fuzzy
 msgid "Replacements"
 msgstr "Zamijeni font"
 
-#: crates/desk-ui/src/preferences.rs:1493
+#: crates/desk-ui/src/preferences.rs:1502
+#: crates/desk-ui/src/preferences.rs:1522
+#, fuzzy
+msgid "Ignored Words"
+msgstr "Cijele riječi"
+
+#: crates/desk-ui/src/preferences.rs:1575
+#, fuzzy
+msgid "Add a Word"
+msgstr "Dodaj mapu"
+
+#: crates/desk-ui/src/preferences.rs:1643
 msgid "Add: text, a space and its replacement"
 msgstr "Dodaj: tekst, razmak i njegovu zamjenu"
 
@@ -6671,7 +6673,7 @@ msgstr "Zamijeni film ili zvuk"
 msgid "Replace the 3D Object"
 msgstr "Zamijeni 3D objekt"
 
-#: crates/desk-ui/src/replace_file.rs:89 crates/desk-ui/src/window.rs:1609
+#: crates/desk-ui/src/replace_file.rs:89 crates/desk-ui/src/window.rs:1613
 #: crates/desk-ui/src/window/objects.rs:283
 #: crates/desk-ui/src/window/objects.rs:316
 msgid "Cannot open {name}"
@@ -6700,12 +6702,12 @@ msgstr "Komentari i promjene"
 msgid "Co_mment"
 msgstr "_Komentar"
 
-#: crates/desk-ui/src/review_bar.rs:80 crates/desk-ui/src/window.rs:6176
+#: crates/desk-ui/src/review_bar.rs:80 crates/desk-ui/src/window.rs:6180
 #: crates/desk-ui/src/window/header.rs:695
 msgid "_Highlight"
 msgstr "_Isticanje"
 
-#: crates/desk-ui/src/review_bar.rs:87 crates/desk-ui/src/window.rs:6545
+#: crates/desk-ui/src/review_bar.rs:87 crates/desk-ui/src/window.rs:6549
 msgid "_Track Changes"
 msgstr "Pr_ati promjene"
 
@@ -6763,11 +6765,11 @@ msgstr "_Prihvati promjenu"
 msgid "Re_ject Change"
 msgstr "_Odbij promjenu"
 
-#: crates/desk-ui/src/review_bar.rs:189 crates/desk-ui/src/window.rs:5568
+#: crates/desk-ui/src/review_bar.rs:189 crates/desk-ui/src/window.rs:5572
 msgid "_Accept All Changes"
 msgstr "Prihvati _sve promjene"
 
-#: crates/desk-ui/src/review_bar.rs:193 crates/desk-ui/src/window.rs:5567
+#: crates/desk-ui/src/review_bar.rs:193 crates/desk-ui/src/window.rs:5571
 msgid "_Reject All Changes"
 msgstr "Odbij s_ve promjene"
 
@@ -7354,7 +7356,7 @@ msgstr "_Preimenuj…"
 msgid "Open a document"
 msgstr "Otvori dokument"
 
-#: crates/desk-ui/src/shortcuts.rs:19 crates/desk-ui/src/window.rs:2691
+#: crates/desk-ui/src/shortcuts.rs:19 crates/desk-ui/src/window.rs:2695
 msgid "Save"
 msgstr "Spremi"
 
@@ -7682,7 +7684,7 @@ msgid "Styles"
 msgstr "Stilovi"
 
 #: crates/desk-ui/src/styles_drawer.rs:216
-#: crates/desk-ui/src/styles_drawer.rs:227 crates/desk-ui/src/window.rs:3438
+#: crates/desk-ui/src/styles_drawer.rs:227 crates/desk-ui/src/window.rs:3442
 msgid "List Styles"
 msgstr "Stilovi popisa"
 
@@ -7802,7 +7804,7 @@ msgstr "Nije moguće preimenovati stil"
 msgid "Cannot Delete the Style"
 msgstr "Nije moguće izbrisati stil"
 
-#: crates/desk-ui/src/styles_drawer.rs:741 crates/desk-ui/src/window.rs:2993
+#: crates/desk-ui/src/styles_drawer.rs:741 crates/desk-ui/src/window.rs:2997
 msgid "Delete “{name}”?"
 msgstr "Izbrisati „{name}“?"
 
@@ -7814,7 +7816,7 @@ msgstr ""
 "Stil koji želite izbrisati koristi se u dokumentu. Odaberite stil koji će ga "
 "zamijeniti."
 
-#: crates/desk-ui/src/styles_drawer.rs:779 crates/desk-ui/src/window.rs:2815
+#: crates/desk-ui/src/styles_drawer.rs:779 crates/desk-ui/src/window.rs:2819
 msgid "Replace “{name}”?"
 msgstr "Zamijeniti „{name}“?"
 
@@ -8145,11 +8147,11 @@ msgstr "Slajd {n}"
 msgid "{slide}, skipped"
 msgstr "{slide}, preskočen"
 
-#: crates/desk-ui/src/thumbnails.rs:580 crates/desk-ui/src/window.rs:3773
+#: crates/desk-ui/src/thumbnails.rs:580 crates/desk-ui/src/window.rs:3777
 msgid "Delete Page?"
 msgstr "Izbrisati stranicu?"
 
-#: crates/desk-ui/src/thumbnails.rs:582 crates/desk-ui/src/window.rs:3779
+#: crates/desk-ui/src/thumbnails.rs:582 crates/desk-ui/src/window.rs:3783
 msgid "Delete Pages?"
 msgstr "Izbrisati stranice?"
 
@@ -8175,16 +8177,16 @@ msgstr[0] "{n} odjeljak i sve njegove stranice bit će izbrisani."
 msgstr[1] "{n} odjeljka i sve njihove stranice bit će izbrisani."
 msgstr[2] "{n} odjeljaka i sve njihove stranice bit će izbrisani."
 
-#: crates/desk-ui/src/thumbnails.rs:769 crates/desk-ui/src/window.rs:6162
+#: crates/desk-ui/src/thumbnails.rs:769 crates/desk-ui/src/window.rs:6166
 msgid "Cu_t"
 msgstr "Iz_reži"
 
 #: crates/desk-ui/src/thumbnails.rs:770 crates/desk-ui/src/warnings.rs:82
-#: crates/desk-ui/src/window.rs:6163
+#: crates/desk-ui/src/window.rs:6167
 msgid "_Copy"
 msgstr "_Kopiraj"
 
-#: crates/desk-ui/src/thumbnails.rs:771 crates/desk-ui/src/window.rs:6164
+#: crates/desk-ui/src/thumbnails.rs:771 crates/desk-ui/src/window.rs:6168
 msgid "_Paste"
 msgstr "Zali_jepi"
 
@@ -8201,8 +8203,8 @@ msgstr "_Novi slajd"
 msgid "_Skip Slide"
 msgstr "_Preskoči slajd"
 
-#: crates/desk-ui/src/thumbnails.rs:780 crates/desk-ui/src/window.rs:6170
-#: crates/desk-ui/src/window.rs:6540
+#: crates/desk-ui/src/thumbnails.rs:780 crates/desk-ui/src/window.rs:6174
+#: crates/desk-ui/src/window.rs:6544
 msgid "Select _All"
 msgstr "Odaberi _sve"
 
@@ -8347,8 +8349,8 @@ msgstr "Polje"
 msgid "Guides"
 msgstr "Vodilice"
 
-#: crates/desk-ui/src/undo_names.rs:89 crates/desk-ui/src/window.rs:3396
-#: crates/desk-ui/src/window.rs:3425 crates/desk-ui/src/window.rs:3544
+#: crates/desk-ui/src/undo_names.rs:89 crates/desk-ui/src/window.rs:3400
+#: crates/desk-ui/src/window.rs:3429 crates/desk-ui/src/window.rs:3548
 msgid "Import Styles"
 msgstr "Uvezi stilove"
 
@@ -8525,11 +8527,11 @@ msgstr "Pauziraj praćenje"
 msgid "Turn Off Tracking"
 msgstr "Isključi praćenje"
 
-#: crates/desk-ui/src/undo_names.rs:184 crates/desk-ui/src/window.rs:6546
+#: crates/desk-ui/src/undo_names.rs:184 crates/desk-ui/src/window.rs:6550
 msgid "Accept Change"
 msgstr "Prihvati promjenu"
 
-#: crates/desk-ui/src/undo_names.rs:185 crates/desk-ui/src/window.rs:6547
+#: crates/desk-ui/src/undo_names.rs:185 crates/desk-ui/src/window.rs:6551
 msgid "Reject Change"
 msgstr "Odbij promjenu"
 
@@ -8541,11 +8543,11 @@ msgstr "Prihvati promjene"
 msgid "Reject Changes"
 msgstr "Odbij promjene"
 
-#: crates/desk-ui/src/undo_names.rs:188 crates/desk-ui/src/window.rs:6549
+#: crates/desk-ui/src/undo_names.rs:188 crates/desk-ui/src/window.rs:6553
 msgid "Accept All Changes"
 msgstr "Prihvati sve promjene"
 
-#: crates/desk-ui/src/undo_names.rs:189 crates/desk-ui/src/window.rs:6553
+#: crates/desk-ui/src/undo_names.rs:189 crates/desk-ui/src/window.rs:6557
 msgid "Reject All Changes"
 msgstr "Odbij sve promjene"
 
@@ -8818,11 +8820,11 @@ msgstr "Glavni slajdovi"
 msgid "Pages"
 msgstr "Stranice"
 
-#: crates/desk-ui/src/window.rs:1340
+#: crates/desk-ui/src/window.rs:1344
 msgid "Cannot Keep the Original of {name}"
 msgstr "Nije moguće sačuvati izvornik datoteke {name}"
 
-#: crates/desk-ui/src/window.rs:1342
+#: crates/desk-ui/src/window.rs:1346
 msgid ""
 "Desk could not keep a copy of the file as it was opened, so it will not save "
 "over the file on its own. Choose Save to save the changes in a file."
@@ -8830,25 +8832,25 @@ msgstr ""
 "Desk nije mogao sačuvati kopiju datoteke kakva je bila pri otvaranju pa je "
 "neće sam prepisati. Odaberite Spremi kako biste promjene spremili u datoteku."
 
-#: crates/desk-ui/src/window.rs:1405
+#: crates/desk-ui/src/window.rs:1409
 msgid "The save stopped before it ended."
 msgstr "Spremanje je stalo prije završetka."
 
-#: crates/desk-ui/src/window.rs:1442 crates/desk-ui/src/window.rs:2486
-#: crates/desk-ui/src/window.rs:2509 crates/desk-ui/src/window.rs:2849
-#: crates/desk-ui/src/window.rs:2882 crates/desk-ui/src/window.rs:3034
+#: crates/desk-ui/src/window.rs:1446 crates/desk-ui/src/window.rs:2490
+#: crates/desk-ui/src/window.rs:2513 crates/desk-ui/src/window.rs:2853
+#: crates/desk-ui/src/window.rs:2886 crates/desk-ui/src/window.rs:3038
 msgid "Cannot save {name}"
 msgstr "Nije moguće spremiti {name}"
 
-#: crates/desk-ui/src/window.rs:2155
+#: crates/desk-ui/src/window.rs:2159
 msgid "Edit Page Template: {name}"
 msgstr "Uredi predložak stranice: {name}"
 
-#: crates/desk-ui/src/window.rs:2277
+#: crates/desk-ui/src/window.rs:2281
 msgid "Convert to Page Layout?"
 msgstr "Pretvoriti u raspored stranice?"
 
-#: crates/desk-ui/src/window.rs:2279
+#: crates/desk-ui/src/window.rs:2283
 msgid ""
 "The text of the body and the objects in its lines are removed. Objects that "
 "move with the text stay where they are, fixed on their pages."
@@ -8856,78 +8858,78 @@ msgstr ""
 "Tekst tijela i objekti u njegovim retcima se uklanjaju. Objekti koji se "
 "pomiču s tekstom ostaju gdje jesu, pričvršćeni na svoje stranice."
 
-#: crates/desk-ui/src/window.rs:2283
+#: crates/desk-ui/src/window.rs:2287
 msgid "_Convert"
 msgstr "_Pretvori"
 
-#: crates/desk-ui/src/window.rs:2307
+#: crates/desk-ui/src/window.rs:2311
 msgid "Nothing to Reduce"
 msgstr "Nema ničega za smanjiti"
 
-#: crates/desk-ui/src/window.rs:2309
+#: crates/desk-ui/src/window.rs:2313
 msgid ""
 "The document has no images, movies or audio whose file size can be reduced."
 msgstr ""
 "Dokument nema slika, filmova ni zvuka čija se veličina datoteke može "
 "smanjiti."
 
-#: crates/desk-ui/src/window.rs:2319
+#: crates/desk-ui/src/window.rs:2323
 msgid "Images, movies and audio are made smaller; Undo brings them back."
 msgstr "Slike, filmovi i zvuk se smanjuju; Poništi ih vraća."
 
-#: crates/desk-ui/src/window.rs:2327
+#: crates/desk-ui/src/window.rs:2331
 msgid "Reduce Large _Images"
 msgstr "Smanji _velike slike"
 
-#: crates/desk-ui/src/window.rs:2328
+#: crates/desk-ui/src/window.rs:2332
 msgid "No larger than they show on the page"
 msgstr "Ne veće nego što se prikazuju na stranici"
 
-#: crates/desk-ui/src/window.rs:2334
+#: crates/desk-ui/src/window.rs:2338
 msgid "Remove _Trimmed Portions of Movies and Audio"
 msgstr "Ukloni odrezane _dijelove filmova i zvuka"
 
-#: crates/desk-ui/src/window.rs:2340
+#: crates/desk-ui/src/window.rs:2344
 msgid "HD 1080p"
 msgstr "HD 1080p"
 
-#: crates/desk-ui/src/window.rs:2340
+#: crates/desk-ui/src/window.rs:2344
 msgid "HD 720p"
 msgstr "HD 720p"
 
-#: crates/desk-ui/src/window.rs:2340
+#: crates/desk-ui/src/window.rs:2344
 msgid "Keep Current"
 msgstr "Zadrži trenutnu"
 
-#: crates/desk-ui/src/window.rs:2344
+#: crates/desk-ui/src/window.rs:2348
 msgid "_Movie Quality"
 msgstr "_Kvaliteta filmova"
 
-#: crates/desk-ui/src/window.rs:2350
+#: crates/desk-ui/src/window.rs:2354
 msgid "Convert to _HEVC When Possible"
 msgstr "Pretvori u _HEVC kad je moguće"
 
-#: crates/desk-ui/src/window.rs:2351
+#: crates/desk-ui/src/window.rs:2355
 msgid "Smaller movies, which older devices may not play"
 msgstr "Manji filmovi, koje stariji uređaji možda neće reproducirati"
 
-#: crates/desk-ui/src/window.rs:2362
+#: crates/desk-ui/src/window.rs:2366
 msgid "_Reduce"
 msgstr "_Smanji"
 
-#: crates/desk-ui/src/window.rs:2389
+#: crates/desk-ui/src/window.rs:2393
 msgid "Nothing could be made smaller"
 msgstr "Ništa se nije moglo smanjiti"
 
-#: crates/desk-ui/src/window.rs:2391
+#: crates/desk-ui/src/window.rs:2395
 msgid "File size reduced"
 msgstr "Veličina datoteke smanjena"
 
-#: crates/desk-ui/src/window.rs:2404
+#: crates/desk-ui/src/window.rs:2408
 msgid "Edit Page Templates?"
 msgstr "Urediti predloške stranica?"
 
-#: crates/desk-ui/src/window.rs:2406
+#: crates/desk-ui/src/window.rs:2410
 msgid ""
 "A change to a page template changes every page that uses it; the pages keep "
 "what their placeholders hold. Click Done when you finish."
@@ -8935,19 +8937,19 @@ msgstr ""
 "Promjena predloška stranice mijenja svaku stranicu koja ga koristi; stranice "
 "zadržavaju sadržaj svojih rezerviranih mjesta. Kliknite Gotovo kad završite."
 
-#: crates/desk-ui/src/window.rs:2410
+#: crates/desk-ui/src/window.rs:2414
 msgid "_Edit Templates"
 msgstr "_Uredi predloške"
 
-#: crates/desk-ui/src/window.rs:2564
+#: crates/desk-ui/src/window.rs:2568
 msgid "Cannot Keep the Version"
 msgstr "Nije moguće sačuvati inačicu"
 
-#: crates/desk-ui/src/window.rs:2580
+#: crates/desk-ui/src/window.rs:2584
 msgid "Save Over “{name}”?"
 msgstr "Spremiti preko „{name}“?"
 
-#: crates/desk-ui/src/window.rs:2582
+#: crates/desk-ui/src/window.rs:2586
 msgid ""
 "Desk did not read everything in this file, as Document Warnings lists. "
 "Saving over it leaves out what Desk did not read. The file as it was opened "
@@ -8957,95 +8959,95 @@ msgstr ""
 "Spremanje preko nje izostavlja ono što Desk nije pročitao. Datoteka kakva je "
 "bila pri otvaranju ostaje među njezinim inačicama."
 
-#: crates/desk-ui/src/window.rs:2586 crates/desk-ui/src/window.rs:4082
+#: crates/desk-ui/src/window.rs:2590 crates/desk-ui/src/window.rs:4086
 msgid "Save as _New File"
 msgstr "Spremi kao _novu datoteku"
 
-#: crates/desk-ui/src/window.rs:2587 crates/desk-ui/src/window.rs:4081
+#: crates/desk-ui/src/window.rs:2591 crates/desk-ui/src/window.rs:4085
 msgid "Save _Over"
 msgstr "Spremi _preko"
 
-#: crates/desk-ui/src/window.rs:2651
+#: crates/desk-ui/src/window.rs:2655
 msgid "Cannot Keep the Changes"
 msgstr "Nije moguće sačuvati promjene"
 
-#: crates/desk-ui/src/window.rs:2707
+#: crates/desk-ui/src/window.rs:2711
 msgid "Save a Copy"
 msgstr "Spremi kopiju"
 
-#: crates/desk-ui/src/window.rs:2726
+#: crates/desk-ui/src/window.rs:2730
 msgid "Add the template to the template chooser, or save it as a file."
 msgstr "Dodajte predložak u birač predložaka ili ga spremite kao datoteku."
 
-#: crates/desk-ui/src/window.rs:2730
+#: crates/desk-ui/src/window.rs:2734
 msgid "_Save…"
 msgstr "_Spremi…"
 
-#: crates/desk-ui/src/window.rs:2731
+#: crates/desk-ui/src/window.rs:2735
 msgid "_Add to Template Chooser"
 msgstr "_Dodaj u birač predložaka"
 
-#: crates/desk-ui/src/window.rs:2751
+#: crates/desk-ui/src/window.rs:2755
 msgid "Add to Template Chooser"
 msgstr "Dodaj u birač predložaka"
 
-#: crates/desk-ui/src/window.rs:2753
+#: crates/desk-ui/src/window.rs:2757
 msgid "The template shows in My Templates of the template chooser."
 msgstr "Predložak se prikazuje u Mojim predlošcima birača predložaka."
 
-#: crates/desk-ui/src/window.rs:2769
+#: crates/desk-ui/src/window.rs:2773
 msgid "_Add"
 msgstr "_Dodaj"
 
-#: crates/desk-ui/src/window.rs:2817
+#: crates/desk-ui/src/window.rs:2821
 msgid "My Templates has a template of this name. Replacing it writes over it."
 msgstr "Moji predlošci imaju predložak s ovim nazivom. Zamjena ga prepisuje."
 
-#: crates/desk-ui/src/window.rs:2847
+#: crates/desk-ui/src/window.rs:2851
 msgid "Added “{name}” to My Templates"
 msgstr "„{name}“ dodan u Moje predloške"
 
-#: crates/desk-ui/src/window.rs:2879
+#: crates/desk-ui/src/window.rs:2883
 msgid "Saved {name}"
 msgstr "Spremljeno: {name}"
 
-#: crates/desk-ui/src/window.rs:2899
+#: crates/desk-ui/src/window.rs:2903
 msgid "There is no document."
 msgstr "Nema dokumenta."
 
-#: crates/desk-ui/src/window.rs:2922
+#: crates/desk-ui/src/window.rs:2926
 msgid "Rename Template"
 msgstr "Preimenuj predložak"
 
-#: crates/desk-ui/src/window.rs:2923
+#: crates/desk-ui/src/window.rs:2927
 msgid "Rename “{name}” in My Templates."
 msgstr "Preimenujte „{name}“ u Mojim predlošcima."
 
-#: crates/desk-ui/src/window.rs:2969 crates/desk-ui/src/window.rs:2973
+#: crates/desk-ui/src/window.rs:2973 crates/desk-ui/src/window.rs:2977
 msgid "Cannot rename {name}"
 msgstr "Nije moguće preimenovati {name}"
 
-#: crates/desk-ui/src/window.rs:2970
+#: crates/desk-ui/src/window.rs:2974
 msgid "My Templates has a template of this name."
 msgstr "Moji predlošci imaju predložak s ovim nazivom."
 
-#: crates/desk-ui/src/window.rs:2994
+#: crates/desk-ui/src/window.rs:2998
 msgid "The template goes to the trash."
 msgstr "Predložak ide u smeće."
 
-#: crates/desk-ui/src/window.rs:3010
+#: crates/desk-ui/src/window.rs:3014
 msgid "Cannot delete {name}"
 msgstr "Nije moguće izbrisati {name}"
 
-#: crates/desk-ui/src/window.rs:3025
+#: crates/desk-ui/src/window.rs:3029
 msgid "{name} (Final)"
 msgstr "{name} (konačno)"
 
-#: crates/desk-ui/src/window.rs:3026
+#: crates/desk-ui/src/window.rs:3030
 msgid "Save a Copy as Final"
 msgstr "Spremi kopiju kao konačnu"
 
-#: crates/desk-ui/src/window.rs:3035
+#: crates/desk-ui/src/window.rs:3039
 msgid ""
 "A copy as final cannot replace the document it is made from. Choose another "
 "name or folder."
@@ -9053,108 +9055,108 @@ msgstr ""
 "Konačna kopija ne može zamijeniti dokument iz kojeg je napravljena. "
 "Odaberite drugi naziv ili mapu."
 
-#: crates/desk-ui/src/window.rs:3070 crates/desk-ui/src/window.rs:3105
-#: crates/desk-ui/src/window.rs:3163
+#: crates/desk-ui/src/window.rs:3074 crates/desk-ui/src/window.rs:3109
+#: crates/desk-ui/src/window.rs:3167
 msgid "Exported {name}"
 msgstr "Izvezeno: {name}"
 
-#: crates/desk-ui/src/window.rs:3073 crates/desk-ui/src/window.rs:3108
-#: crates/desk-ui/src/window.rs:3166
+#: crates/desk-ui/src/window.rs:3077 crates/desk-ui/src/window.rs:3112
+#: crates/desk-ui/src/window.rs:3170
 msgid "Cannot export {name}"
 msgstr "Nije moguće izvesti {name}"
 
-#: crates/desk-ui/src/window.rs:3182
+#: crates/desk-ui/src/window.rs:3186
 msgid "Cannot print the document"
 msgstr "Nije moguće ispisati dokument"
 
-#: crates/desk-ui/src/window.rs:3262
+#: crates/desk-ui/src/window.rs:3266
 msgid "{name} (recovered)"
 msgstr "{name} (vraćeno)"
 
-#: crates/desk-ui/src/window.rs:3426
+#: crates/desk-ui/src/window.rs:3430
 msgid "Choose the styles of “{name}” to import."
 msgstr "Odaberite stilove iz „{name}“ za uvoz."
 
-#: crates/desk-ui/src/window.rs:3475
+#: crates/desk-ui/src/window.rs:3479
 msgid "_Select All"
 msgstr "Odaberi _sve"
 
-#: crates/desk-ui/src/window.rs:3479 crates/desk-ui/src/window.rs:6171
-#: crates/desk-ui/src/window.rs:6541
+#: crates/desk-ui/src/window.rs:3483 crates/desk-ui/src/window.rs:6175
+#: crates/desk-ui/src/window.rs:6545
 msgid "_Deselect All"
 msgstr "Poništi oda_bir"
 
-#: crates/desk-ui/src/window.rs:3498
+#: crates/desk-ui/src/window.rs:3502
 msgid "Replace Duplicates"
 msgstr "Zamijeni duplikate"
 
-#: crates/desk-ui/src/window.rs:3499
+#: crates/desk-ui/src/window.rs:3503
 msgid "Styles with the same names take the imported ones"
 msgstr "Stilovi istih naziva dobivaju uvezene"
 
-#: crates/desk-ui/src/window.rs:3515
+#: crates/desk-ui/src/window.rs:3519
 msgid "_Import"
 msgstr "_Uvezi"
 
-#: crates/desk-ui/src/window.rs:3547
+#: crates/desk-ui/src/window.rs:3551
 msgid "Cannot Import the Styles"
 msgstr "Nije moguće uvesti stilove"
 
-#: crates/desk-ui/src/window.rs:3576
+#: crates/desk-ui/src/window.rs:3580
 msgid "Cannot Follow Link"
 msgstr "Nije moguće slijediti poveznicu"
 
-#: crates/desk-ui/src/window.rs:3577
+#: crates/desk-ui/src/window.rs:3581
 msgid "Save this document first: the link names a file from its folder."
 msgstr ""
 "Najprije spremite ovaj dokument: poveznica navodi datoteku iz njegove mape."
 
-#: crates/desk-ui/src/window.rs:3672
+#: crates/desk-ui/src/window.rs:3676
 msgid "Merged Document"
 msgstr "Spojeni dokument"
 
-#: crates/desk-ui/src/window.rs:3678
+#: crates/desk-ui/src/window.rs:3682
 msgid "Cannot Merge"
 msgstr "Nije moguće spojiti"
 
-#: crates/desk-ui/src/window.rs:3733
+#: crates/desk-ui/src/window.rs:3737
 msgid "Some content is hidden in Screen View"
 msgstr "Dio sadržaja skriven je u prikazu zaslona"
 
-#: crates/desk-ui/src/window.rs:3735
+#: crates/desk-ui/src/window.rs:3739
 msgid "Screen View is on"
 msgstr "Prikaz zaslona je uključen"
 
-#: crates/desk-ui/src/window.rs:3741
+#: crates/desk-ui/src/window.rs:3745
 msgid "Screen View is off"
 msgstr "Prikaz zaslona je isključen"
 
-#: crates/desk-ui/src/window.rs:3774
+#: crates/desk-ui/src/window.rs:3778
 msgid "Everything on page {n} will be deleted."
 msgstr "Sve na stranici {n} bit će izbrisano."
 
-#: crates/desk-ui/src/window.rs:3780
+#: crates/desk-ui/src/window.rs:3784
 msgid "Pages {first} to {last}, the section of this page, will be deleted."
 msgstr ""
 "Stranice od {first} do {last}, odjeljak ove stranice, bit će izbrisane."
 
-#: crates/desk-ui/src/window.rs:3844
+#: crates/desk-ui/src/window.rs:3848
 msgid "Cannot Revert"
 msgstr "Nije moguće vratiti"
 
-#: crates/desk-ui/src/window.rs:3845
+#: crates/desk-ui/src/window.rs:3849
 msgid "The version of the document as it was opened is no longer kept."
 msgstr "Inačica dokumenta kakva je bila pri otvaranju više se ne čuva."
 
-#: crates/desk-ui/src/window.rs:3932 crates/desk-ui/src/window.rs:3963
+#: crates/desk-ui/src/window.rs:3936 crates/desk-ui/src/window.rs:3967
 msgid "Cannot Restore the Version"
 msgstr "Nije moguće vratiti inačicu"
 
-#: crates/desk-ui/src/window.rs:4026 crates/desk-ui/src/window.rs:4073
+#: crates/desk-ui/src/window.rs:4030 crates/desk-ui/src/window.rs:4077
 msgid "Save Changes?"
 msgstr "Spremiti promjene?"
 
-#: crates/desk-ui/src/window.rs:4028
+#: crates/desk-ui/src/window.rs:4032
 msgid ""
 "“{name}” contains unsaved changes. Changes which are not saved will be "
 "permanently lost."
@@ -9162,12 +9164,12 @@ msgstr ""
 "„{name}“ sadrži nespremljene promjene. Promjene koje nisu spremljene trajno "
 "će se izgubiti."
 
-#: crates/desk-ui/src/window.rs:4034 crates/desk-ui/src/window/header.rs:457
+#: crates/desk-ui/src/window.rs:4038 crates/desk-ui/src/window/header.rs:457
 #: crates/desk-ui/src/window/objects.rs:349
 msgid "_Save"
 msgstr "_Spremi"
 
-#: crates/desk-ui/src/window.rs:4075
+#: crates/desk-ui/src/window.rs:4079
 msgid ""
 "“{name}” contains unsaved changes. Desk did not read everything in this "
 "file, as Document Warnings lists: saving over it leaves out what Desk did "
@@ -9178,225 +9180,225 @@ msgstr ""
 "ono što Desk nije pročitao, a spremanje kao nove datoteke ostavlja datoteku "
 "kakva jest."
 
-#: crates/desk-ui/src/window.rs:4311 crates/desk-ui/src/window.rs:4321
+#: crates/desk-ui/src/window.rs:4315 crates/desk-ui/src/window.rs:4325
 #: crates/desk-ui/src/window/header.rs:136
 #: crates/desk-ui/src/window/header.rs:147
 msgid "Main Menu"
 msgstr "Glavni izbornik"
 
-#: crates/desk-ui/src/window.rs:4324
+#: crates/desk-ui/src/window.rs:4328
 msgid "Edit"
 msgstr "Uredi"
 
-#: crates/desk-ui/src/window.rs:5055
+#: crates/desk-ui/src/window.rs:5059
 msgid "No Card of Your Own"
 msgstr "Nema vlastite kartice"
 
-#: crates/desk-ui/src/window.rs:5056
+#: crates/desk-ui/src/window.rs:5060
 msgid "Contacts has no card with your name."
 msgstr "Kontakti nemaju karticu s vašim imenom."
 
-#: crates/desk-ui/src/window.rs:5561
+#: crates/desk-ui/src/window.rs:5565
 msgid "Turn Off Change Tracking"
 msgstr "Isključi praćenje promjena"
 
-#: crates/desk-ui/src/window.rs:5563
+#: crates/desk-ui/src/window.rs:5567
 msgid "To turn off change tracking, you must accept or reject all changes."
 msgstr ""
 "Da biste isključili praćenje promjena, morate prihvatiti ili odbiti sve "
 "promjene."
 
-#: crates/desk-ui/src/window.rs:6165
+#: crates/desk-ui/src/window.rs:6169
 msgid "Dupl_icate"
 msgstr "U_dvostruči"
 
-#: crates/desk-ui/src/window.rs:6167 crates/desk-ui/src/window.rs:6515
+#: crates/desk-ui/src/window.rs:6171 crates/desk-ui/src/window.rs:6519
 msgid "Paste and _Match Style"
 msgstr "Za_lijepi i uskladi stil"
 
-#: crates/desk-ui/src/window.rs:6178
+#: crates/desk-ui/src/window.rs:6182
 msgid "_Remove Highlights and Comments"
 msgstr "_Ukloni isticanja i komentare"
 
-#: crates/desk-ui/src/window.rs:6184
+#: crates/desk-ui/src/window.rs:6188
 msgid "_Bold"
 msgstr "Pod_ebljano"
 
-#: crates/desk-ui/src/window.rs:6185
+#: crates/desk-ui/src/window.rs:6189
 msgid "_Italic"
 msgstr "Kur_ziv"
 
-#: crates/desk-ui/src/window.rs:6186
+#: crates/desk-ui/src/window.rs:6190
 msgid "_Underline"
 msgstr "Podcr_tano"
 
-#: crates/desk-ui/src/window.rs:6190 crates/desk-ui/src/window.rs:6506
+#: crates/desk-ui/src/window.rs:6194 crates/desk-ui/src/window.rs:6510
 msgid "Copy _Paragraph Style"
 msgstr "Kopira_j stil odlomka"
 
-#: crates/desk-ui/src/window.rs:6194 crates/desk-ui/src/window.rs:6510
+#: crates/desk-ui/src/window.rs:6198 crates/desk-ui/src/window.rs:6514
 msgid "Copy C_haracter Style"
 msgstr "Kop_iraj stil znakova"
 
-#: crates/desk-ui/src/window.rs:6197 crates/desk-ui/src/window.rs:6513
+#: crates/desk-ui/src/window.rs:6201 crates/desk-ui/src/window.rs:6517
 msgid "Paste Sty_le"
 msgstr "Z_alijepi stil"
 
-#: crates/desk-ui/src/window.rs:6200
+#: crates/desk-ui/src/window.rs:6204
 msgid "_Writing Tools"
 msgstr "Alati za _pisanje"
 
-#: crates/desk-ui/src/window.rs:6201
+#: crates/desk-ui/src/window.rs:6205
 msgid "T_ransformations"
 msgstr "Pret_vorbe"
 
-#: crates/desk-ui/src/window.rs:6202
+#: crates/desk-ui/src/window.rs:6206
 msgid "Su_bstitutions"
 msgstr "Zamj_ene"
 
-#: crates/desk-ui/src/window.rs:6203 crates/desk-ui/src/window/header.rs:562
+#: crates/desk-ui/src/window.rs:6207 crates/desk-ui/src/window/header.rs:562
 #: crates/desk-ui/src/window/slides.rs:264
 msgid "Spe_lling and Grammar"
 msgstr "Pravopis i _gramatika"
 
-#: crates/desk-ui/src/window.rs:6204
+#: crates/desk-ui/src/window.rs:6208
 msgid "_Arrange"
 msgstr "Ra_spored"
 
-#: crates/desk-ui/src/window.rs:6207
+#: crates/desk-ui/src/window.rs:6211
 msgid "Delete _Page…"
 msgstr "Izbriši strani_cu…"
 
-#: crates/desk-ui/src/window.rs:6254
+#: crates/desk-ui/src/window.rs:6258
 msgid "No Guesses Found"
 msgstr "Nema prijedloga"
 
-#: crates/desk-ui/src/window.rs:6278
+#: crates/desk-ui/src/window.rs:6282
 msgid "_Ignore Spelling"
 msgstr "_Zanemari pravopis"
 
-#: crates/desk-ui/src/window.rs:6279
+#: crates/desk-ui/src/window.rs:6283
 msgid "_Learn Spelling"
 msgstr "N_auči pravopis"
 
-#: crates/desk-ui/src/window.rs:6286
+#: crates/desk-ui/src/window.rs:6290
 msgid "Never _Hyphenate"
 msgstr "N_ikad ne rastavljaj"
 
-#: crates/desk-ui/src/window.rs:6288
+#: crates/desk-ui/src/window.rs:6292
 msgid "Allow _Hyphenation"
 msgstr "Dopust_i rastavljanje"
 
-#: crates/desk-ui/src/window.rs:6367
+#: crates/desk-ui/src/window.rs:6371
 msgid "Number _Format"
 msgstr "_Format broja"
 
-#: crates/desk-ui/src/window.rs:6385
+#: crates/desk-ui/src/window.rs:6389
 msgid "Date and Time _Format"
 msgstr "_Format datuma i vremena"
 
-#: crates/desk-ui/src/window.rs:6387
+#: crates/desk-ui/src/window.rs:6391
 msgid "_Automatically Update on Open"
 msgstr "Auto_matski ažuriraj pri otvaranju"
 
-#: crates/desk-ui/src/window.rs:6397
+#: crates/desk-ui/src/window.rs:6401
 msgid "Show _Directory Path"
 msgstr "Prikaži putanju _mape"
 
-#: crates/desk-ui/src/window.rs:6401
+#: crates/desk-ui/src/window.rs:6405
 msgid "Always Show File_name Extension"
 msgstr "Uvijek prikaži _nastavak naziva datoteke"
 
-#: crates/desk-ui/src/window.rs:6418
+#: crates/desk-ui/src/window.rs:6422
 msgid "Change _Field"
 msgstr "Promije_ni polje"
 
-#: crates/desk-ui/src/window.rs:6420
+#: crates/desk-ui/src/window.rs:6424
 msgid "Use as _Sender Field"
 msgstr "K_oristi kao polje pošiljatelja"
 
-#: crates/desk-ui/src/window.rs:6425
+#: crates/desk-ui/src/window.rs:6429
 msgid "Fill With _My Card"
 msgstr "Ispuni _mojom karticom"
 
-#: crates/desk-ui/src/window.rs:6431
+#: crates/desk-ui/src/window.rs:6435
 msgid "Single _Line Address"
 msgstr "_Adresa u jednom retku"
 
-#: crates/desk-ui/src/window.rs:6460
+#: crates/desk-ui/src/window.rs:6464
 msgid "{name} copy"
 msgstr "Kopija {name}"
 
-#: crates/desk-ui/src/window.rs:6489
+#: crates/desk-ui/src/window.rs:6493
 msgid "The comments of the document show here."
 msgstr "Ovdje se prikazuju komentari dokumenta."
 
-#: crates/desk-ui/src/window.rs:6498
+#: crates/desk-ui/src/window.rs:6502
 msgid "_Fonts…"
 msgstr "Fo_ntovi…"
 
-#: crates/desk-ui/src/window.rs:6499
+#: crates/desk-ui/src/window.rs:6503
 msgid "_Colors…"
 msgstr "_Boje…"
 
-#: crates/desk-ui/src/window.rs:6501 crates/desk-ui/src/window/header.rs:725
+#: crates/desk-ui/src/window.rs:6505 crates/desk-ui/src/window/header.rs:725
 #: crates/desk-ui/src/window/slides.rs:327
 msgid "Special _Characters…"
 msgstr "Pose_bni znakovi…"
 
-#: crates/desk-ui/src/window.rs:6521
+#: crates/desk-ui/src/window.rs:6525
 msgid "P_honetic Guide Text…"
 msgstr "Tekst _fonetskog vodiča…"
 
-#: crates/desk-ui/src/window.rs:6525
+#: crates/desk-ui/src/window.rs:6529
 msgid "_Remove Phonetic Guide Text"
 msgstr "Ukloni tekst fonetskog _vodiča"
 
-#: crates/desk-ui/src/window.rs:6556
+#: crates/desk-ui/src/window.rs:6560
 msgid "Save a Copy as Final…"
 msgstr "Spremi kopiju kao konačnu…"
 
-#: crates/desk-ui/src/window.rs:6569
+#: crates/desk-ui/src/window.rs:6573
 msgid "Convert _Quotes"
 msgstr "Pretvori _navodnike"
 
-#: crates/desk-ui/src/window.rs:6578
+#: crates/desk-ui/src/window.rs:6582
 msgid "Make _Upper Case"
 msgstr "Pretvori u _velika slova"
 
-#: crates/desk-ui/src/window.rs:6579
+#: crates/desk-ui/src/window.rs:6583
 msgid "Make _Lower Case"
 msgstr "Pretvori u _mala slova"
 
-#: crates/desk-ui/src/window.rs:6580
+#: crates/desk-ui/src/window.rs:6584
 msgid "_Capitalize"
 msgstr "Velika _početna slova"
 
-#: crates/desk-ui/src/window.rs:6588
+#: crates/desk-ui/src/window.rs:6592
 msgid "Show _Spelling and Grammar"
 msgstr "Prikaži pravopis _i gramatiku"
 
-#: crates/desk-ui/src/window.rs:6591
+#: crates/desk-ui/src/window.rs:6595
 msgid "_Check Document Now"
 msgstr "_Provjeri dokument sada"
 
-#: crates/desk-ui/src/window.rs:6594
+#: crates/desk-ui/src/window.rs:6598
 msgid "Check Spelling While _Typing"
 msgstr "Provjeravaj pravopis tijekom _tipkanja"
 
-#: crates/desk-ui/src/window.rs:6598
+#: crates/desk-ui/src/window.rs:6602
 msgid "Check _Grammar While Typing"
 msgstr "Provjeravaj _gramatiku tijekom tipkanja"
 
-#: crates/desk-ui/src/window.rs:6609
+#: crates/desk-ui/src/window.rs:6613
 msgid "Look Up in _Dictionary and Thesaurus"
 msgstr "Potraži u _rječniku i tezaurusu"
 
-#: crates/desk-ui/src/window.rs:6612
+#: crates/desk-ui/src/window.rs:6616
 msgid "Search the _Web"
 msgstr "Traži na _webu"
 
-#: crates/desk-ui/src/window.rs:6614
+#: crates/desk-ui/src/window.rs:6618
 msgid "Search in Wi_kipedia"
 msgstr "Traži na Wi_kipediji"
 
@@ -10328,6 +10330,10 @@ msgid_plural "Left out {what}, in {n} paragraphs."
 msgstr[0] "Izostavljeno: {what}, u {n} odlomku."
 msgstr[1] "Izostavljeno: {what}, u {n} odlomka."
 msgstr[2] "Izostavljeno: {what}, u {n} odlomaka."
+
+#, fuzzy
+#~ msgid "Small"
+#~ msgstr "_Manji"
 
 #~ msgid "For every document"
 #~ msgstr "Za svaki dokument"
