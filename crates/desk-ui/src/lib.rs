@@ -710,7 +710,7 @@ fn set_keys(app: &adw::Application, profile: &Profile) {
     let actions = |commands: &'static [commands::Command]| {
         commands
             .iter()
-            .filter(|c| profile.has(c.needs))
+            .filter(|c| profile.binds(c.needs))
             .filter_map(|c| Some((c.action?, c.keys)))
             .collect::<Vec<_>>()
     };

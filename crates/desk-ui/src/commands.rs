@@ -672,6 +672,14 @@ impl Profile {
         }
     }
 
+    /// Whether the keys of a command that needs `needs` are set in the
+    /// app. The actions of the pages are in every window, an app with an
+    /// area of its own included, so their keys stay set there as they
+    /// were; the dialog alone leaves them out.
+    pub(crate) fn binds(&self, needs: Needs) -> bool {
+        matches!(needs, Pages | Comments) || self.has(needs)
+    }
+
     /// The commands of the app: the shared ones it has, then its own.
     pub(crate) fn commands(&self) -> impl Iterator<Item = &'static Command> + '_ {
         SHARED
@@ -727,9 +735,22 @@ pub fn problems(profile: &Profile) -> Vec<String> {
                 out.push(format!("{key} of {} is not a key", command.name));
             }
         }
-        for key in kept(command) {
-            if let Some(other) = commands[..i].iter().find(|c| kept(c).contains(&key)) {
-                out.push(format!("one key runs {} and {}", other.name, command.name));
+    }
+    // The keys the dialog lists, and the keys set as accelerators.
+    let bound: Vec<&Command> = SHARED
+        .iter()
+        .chain(profile.commands)
+        .filter(|c| c.action.is_some() && profile.binds(c.needs))
+        .collect();
+    for list in [&commands, &bound] {
+        for (i, command) in list.iter().enumerate() {
+            for key in kept(command) {
+                if let Some(other) = list[..i].iter().find(|c| kept(c).contains(&key)) {
+                    let clash = format!("one key runs {} and {}", other.name, command.name);
+                    if !out.contains(&clash) {
+                        out.push(clash);
+                    }
+                }
             }
         }
     }
