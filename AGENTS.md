@@ -130,6 +130,8 @@ they had before kit 2.0, so that the decisions citing them stay right.
     made on the maker's Mac with the current iWork, by controlling its
     screen; features only iWork '09 has are checked on the Lion virtual
     machine (D-020). [docs/verification.md](docs/verification.md) says how.
+    A reading on either machine is of what the screen shows: it never
+    opens the resources of an app or adds a file to it (D-011, L-006).
 32. Reviews and merges. Every pull request is reviewed with
     `/code-review` and `/security-review` (D-029) as the
     `open-code-review` and `security-review` skills say, and the result is

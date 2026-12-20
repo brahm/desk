@@ -3,7 +3,7 @@
 > iWork '09 runs in a virtual machine with OS X Lion 10.7.5 on the maker's PC. It is the reference for what only iWork '09 has (D-020). Start it so that it writes nothing to its disk, and a reading leaves it as it was.
 
 Tags: reference, iwork-09, lion, vm, numbers, pages
-Updated: 2026-12-17
+Updated: 2026-12-20
 
 ## What we know
 
@@ -18,6 +18,12 @@ Updated: 2026-12-17
 - Captures and raw notes of a reading stay on that PC, outside the
   repository (D-011). The repository gets what was read, in the survey
   and in the matrix.
+- A reading is of what the screen shows. It does not open the resources
+  of an app, read its classes or settings, or add a file to it to reach
+  something hidden (D-011). What no menu, key or control reaches is
+  reported as not reachable. The reading of 20 December 2026 added a
+  file to Keynote on the VM to open the Import Styles sheet; none of what
+  it read that way is in the repository.
 - The machine has no printer. The margins that Use Printer Margins
   shows there are those of Any Printer with US Letter.
 - On Lion, Numbers 2.3 saves its document by itself when another app
