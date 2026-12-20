@@ -82,10 +82,13 @@ The Preferences dialog:
   - For New Spreadsheets and For New Presentations: part 10 of C1, which
     makes New go through the chooser in the three apps.
 - AC-8. Ignored Words lists the words that Ignore and Learn Spelling
-  kept, on a subpage, each with a button that forgets it. Text Size sets
-  the size of the text of the comments in the sidebar and on the page.
-  Default Zoom gains Automatic, which fits the width of the window (the
-  three rows of B-128 in the settings).
+  kept, in order, on a subpage, each with a button that forgets it, and
+  a row that adds a word, as the sheet of Pages has + and −. Its
+  subtitle counts the words. Text Size offers the nine sizes of Pages,
+  12 to 28 points, where the mockup draws Small, Medium and Large, and
+  sets the size of the text of the comments in the sidebar and on the
+  page (D-083). Default Zoom gains Automatic, first, which fits the
+  width of the window (the three rows of B-128 in the settings).
 - AC-9. The dialog keeps the title Preferences, and the main menu item
   Preferences, as GNOME apps name them (D-022). The mockups call the
   screen Settings.

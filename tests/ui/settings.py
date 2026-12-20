@@ -28,7 +28,7 @@ TIMEOUT = 20
 # The rows every app has, by page; those that show off come after a "-".
 GENERAL = [
     "Show Size and Position When Moving Objects", "-Curves Default to Bézier",
-    "Optimize Movies and Sounds", "Author", "-Text Size", "Default Zoom",
+    "Optimize Movies and Sounds", "Author", "Text Size", "Default Zoom",
     "Show Document Warnings", "Links to the Web", "Include Preview in Document",
 ]
 RULERS = [
@@ -37,12 +37,14 @@ RULERS = [
     "-Show Guides for Relative Sizing", "-Show Guides for Relative Spacing",
 ]
 AUTO = [
-    "Correct Spelling Automatically", "Capitalize Words Automatically", "-Ignored Words",
+    "Correct Spelling Automatically", "Capitalize Words Automatically", "Ignored Words",
     "Use Smart Quotes and Dashes", "Double Quotes", "Single Quotes",
     "Automatically Detect Lists", "Make Links of Web Pages and Emails",
     "-Make Links of Phone Numbers", "-Apply Link Style", "Superscript Numerical Suffixes",
     "Format Fractions Automatically", "Symbol and Text Substitution", "Replacements",
 ]
+
+LEARNED = "Desklearned"
 
 # Each app: its binary, its pages in their order, and the rows its profile
 # adds to each page, and those it leaves out.
@@ -184,6 +186,18 @@ def subpages(window, preferences, buttons):
     check("a template chosen on the subpage is kept for new documents (AC-2)",
           wait_for("the preference", lambda: "=layout" in config.read_text() if config.exists() else False))
     Atspi.Action.do_action(buttons[-1], 0)
+    ignored = wait_for("the Ignored Words row", lambda: named(preferences, "Ignored Words", Atspi.Role.LIST_ITEM))
+    click(window, ignored)
+    word = wait_for("the learned word", lambda: named(preferences, LEARNED, Atspi.Role.LIST_ITEM))
+    check("Ignored Words lists the words Learn Spelling kept (AC-8)", word is not None)
+    remove = wait_for("its Remove button", lambda: next(
+        (n for n in walk(word) if n.get_role() == Atspi.Role.BUTTON and n.get_name() == "Remove"), None))
+    Atspi.Action.do_action(remove, 0)
+    words = Path(os.environ["XDG_CONFIG_HOME"]) / "desk" / "words.txt"
+    check("a word removed there is forgotten (AC-8)",
+          wait_for("the word forgotten", lambda: LEARNED not in words.read_text()))
+    back = wait_for("the Back button", lambda: named(preferences, "Back", Atspi.Role.BUTTON))
+    Atspi.Action.do_action(back, 0)
     replacements = wait_for("the Replacements row", lambda: named(preferences, "Replacements", Atspi.Role.LIST_ITEM))
     # It is the last row of the page: the wheel brings it into the window.
     box = Atspi.Component.get_extents(preferences, Atspi.CoordType.WINDOW)
@@ -198,6 +212,11 @@ def subpages(window, preferences, buttons):
 
 
 def main():
+    # A word Learn Spelling kept, which Ignored Words lists.
+    words = Path(os.environ["XDG_CONFIG_HOME"]) / "desk" / "words.txt"
+    words.parent.mkdir(parents=True, exist_ok=True)
+    with words.open("a") as file:
+        file.write(f"{LEARNED}\n")
     for binary, pages, adds, absent in APPS:
         process = subprocess.Popen([str(ROOT / "target" / "debug" / binary)])
         try:

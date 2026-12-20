@@ -140,15 +140,26 @@ pub fn learn(word: &str) {
     });
 }
 
-/// Makes Desk forget a word it learned (Forget Spelling).
+/// Makes Desk forget a word it learned or ignored (Forget Spelling, and
+/// the list of Ignored Words in the Preferences).
 pub fn forget(word: &str) {
     with_words(|w| {
         let learned = w.learned.get_or_insert_with(BTreeSet::new);
         if learned.remove(word) {
             save(learned);
         }
+        w.ignored.remove(word);
         w.cache.clear();
     });
+}
+
+/// The words that Learn Spelling and Ignore Spelling kept, in order.
+pub fn kept() -> Vec<String> {
+    with_words(|w| {
+        let mut words: BTreeSet<String> = w.learned.clone().unwrap_or_default();
+        words.extend(w.ignored.iter().cloned());
+        words.into_iter().collect()
+    })
 }
 
 /// Takes a word as right until the app quits (Ignore Spelling).
@@ -312,6 +323,17 @@ pub fn mistakes(
 mod tests {
     use super::*;
     use desk_model::{CharAttrs, Document, Editor, Language};
+
+    #[test]
+    fn txt_10_ignored_words_are_listed_and_forgotten() {
+        // A word no file of learned words has.
+        let word = "zqxwvkept";
+        assert!(!kept().contains(&word.to_owned()));
+        ignore(word);
+        assert!(kept().contains(&word.to_owned()));
+        forget(word);
+        assert!(!kept().contains(&word.to_owned()));
+    }
 
     #[test]
     fn txt_11_the_proofreader_marks_mistakes_with_their_fixes() {
