@@ -4350,6 +4350,90 @@ paragraph, and objects on a second page.
 
 ### 2026-12-20
 
+#### Recorded the readings of Keynote '09 on the Lion VM and took Import Styles out of scope (B-163, D-089, L-006) (#485)
+
+##### What this changes
+
+The maker asked for the readings on the Lion virtual machine. They were made on 20 December 2026 in Keynote 5.3, with the machine started so that it writes nothing to its disk. Captures and raw notes stay on the maker's PC (D-011).
+
+- KS-1370, the Smart Build, was read on the screen. Its row now says what the box on the slide, the floating editor, the Build inspector and the Build Order drawer show. The animation was not seen, as the machine has no OpenGL.
+- KS-1368, the notice of an effect the graphics card cannot play, was not seen. On the machine Keynote lists every effect as playable, and Play Slideshow shows an alert about video memory and plays nothing. B-163 now asks for the notice on a Mac with iWork '09.
+- KS-1376, the Import Styles sheet: no menu, key or control of Keynote 5.3 as sold opens it. The maker chose to take it out of scope (D-089): S061, KXVI-66 and KS-1376 are out of scope with that reason, B-162 is dropped, and S1 goes from 20 rows to 19.
+- To reach that sheet, the reading added a file to Keynote on the machine. That goes beyond reading the screen. Nothing read that way is in the repository. Rule 31 of AGENTS.md and `docs/brain/lion-vm.md` now say that a reading is of what the screen shows (L-006).
+
+##### Inventory rows and decisions
+
+- B-163: the Smart Build part is done; the notice stays open, in S3.
+- D-089, the maker's: the Import Styles sheet is out of scope. S061, KXVI-66, KS-1376 out; B-162 dropped.
+- L-006, guarded by rule 31.
+
+##### Decisions assumed
+
+None.
+
+##### How it was tested
+
+- `KIT_ONLY=1 scripts/check-all.sh` passes. No code changed.
+
+##### Risk of merging
+
+None: records only.
+
+##### Left undone
+
+- The notice of an effect that cannot play (B-163, S3) needs a Mac with iWork '09.
+
+##### Records updated
+
+`docs/decisions.md` (D-089), `corpus/keynote-survey.tsv`, `corpus/slides-matrix.tsv`, `docs/inventory/slides.tsv`, `docs/roadmap.md`, `docs/verification.md`, `docs/dashboard/scope.tsv`, `docs/backlog/deferred.tsv` (B-162, B-163), `docs/brain/lion-vm.md`, `docs/brain/README.md`, `docs/lessons.md` (L-006), `AGENTS.md`, `docs/dashboard/reviews.tsv`.
+
+#### Turned the commands of table cells off by the cells selected, as Pages does (B-168, B-135, D-088) (#484)
+
+##### What this changes
+
+Part 8 of phase C1, third step: the commands of the cells of a table turn off by the cells selected, as the menus of Pages 16.0 do (B-135, B-168 step 5).
+
+- `commands::State` now holds the tables among the objects selected, and the rows and columns of the cells selected. It also says whether those cells take a whole row or column, and whether one of them holds something. `TextEditor::selected_cell_state` fills it.
+- Merge Cells, Autofill Down and Autofill Right enter the register. Merge Cells needs more than one cell and less than a whole row or column. Autofill Down needs more than one row and something in the first, which it copies, and Autofill Right the same with columns. Search Commands now lists them, and the Merge and Fill buttons of the Table pane follow the same rules.
+- Comment turns off with a whole table selected.
+- The test of the survey reads the four kinds of selection of a table. It also reads the rows whose reason follows the word on or off, such as "off with one cell", which it skipped before. As the automatic review of #483 asked, it now skips the rows another item owns only for the selections of objects and tables.
+- 38 rows of `corpus/pages-survey.tsv` move from B-135 to same, and one goes to B-124.
+
+##### Inventory rows and decisions
+
+- B-168, `docs/specs/B-168-command-register.md`: AC-11 for the tables, step 5 of the spec.
+- B-135: 51 rows stay open, below.
+- B-124 takes PS-1142, Lock for a chart that moves with the text, by D-087.
+- D-088 (assumed), below.
+
+##### Decisions assumed
+
+- D-088. Merge Cells needs more than one cell and less than a whole row or column, as Pages turns it off with one cell and with a row or a column selected. A merged cell selected alone keeps it on, as Desk then unmerges it. Autofill needs more than one row or column, with something in the first, which it copies, as Pages turns it off with one cell and with empty cells. Comment turns off with a whole table, as Pages does.
+
+##### How it was tested
+
+- `b168_ac11_the_rules_turn_commands_on_and_off_as_pages_does` now checks 29 kinds of selection.
+- New `b168_ac9_the_rules_read_the_cells_selected`: one cell, two cells of a column, and the whole column of a new table give the rows, the columns and whether they take the whole column.
+- `cargo fmt`, `cargo clippy -D warnings` on the workspace, the unit tests of `desk-ui` (348) and the apps, and `ci/ui-test.sh`: 448 checks pass. After the review the rule of Merge Cells was rewritten to avoid an overflow; clippy and the tests of B-168 ran again. `KIT_ONLY=1 scripts/check-all.sh` and `ci/update-translations.sh --check` pass.
+- The automatic review of this pull request found that a merged cell taking a whole row or column turned Merge Cells off, so it could not be unmerged. Merge Cells now stays on for one merged cell, and `b168_ac9_the_rules_read_the_cells_selected` merges a whole row and reads the rule; it failed before the fix. Clippy and the 348 unit tests of `desk-ui` pass after it.
+- It also found that Autofill turned on when any cell held something, though it copies the first row or column, so with that row empty it emptied the cells below. The rules now read the first row for Autofill Down and the first column for Autofill Right, and the same test fills down from a filled row and from an empty one; it failed before the fix. The unit tests of `desk-ui` and `ci/ui-test.sh shortcuts writer` ran again after it.
+- Security review: the change reads the document and the selection in memory. No trust boundary is touched.
+
+##### Risk of merging
+
+Low. The Fill button of the Table pane now turns off with one cell or with empty cells, where it did nothing before.
+
+##### Left undone
+
+- 51 rows of B-135 stay in C1. They are commands Desk does not have yet, or does not have in its menus: the chart items, Remove Background, the placeholders, Reapply Page Template, Create Style, Mail Merge, Go To, the alignment of text with objects, Conditional Highlighting and Repeat Header Rows with objects, Equation with a table, and Page Break, which the Add Page button shares.
+- The other commands of Format > Table are absent from Desk's menus (B-122, C4).
+- The context menus by kind stay in C1 (step 6 of B-168).
+- Not validated on the Mac.
+
+##### Records updated
+
+`corpus/pages-survey.tsv`, `corpus/code-validation.tsv`, `docs/backlog/deferred.tsv` (B-124), `docs/decisions.md` (D-088), `docs/specs/B-168-command-register.md`, `po/desk.pot`, `po/pt_BR.po`, `docs/dashboard/reviews.tsv`.
+
 #### Turned the commands of objects off by their kind, number and place, as Pages does (B-168, B-135, D-087) (#483)
 
 ##### What this changes

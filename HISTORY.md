@@ -12,6 +12,8 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Recorded the readings of Keynote '09 on the Lion VM and took Import Styles out of scope (B-163, D-089, L-006) (#485)
+* Turned the commands of table cells off by the cells selected, as Pages does (B-168, B-135, D-088) (#484)
 * Turned the commands of objects off by their kind, number and place, as Pages does (B-168, B-135, D-087) (#483)
 * Turned commands off by what is selected, as Pages does with text and with nothing selected (B-168, B-135, D-086) (#482)
 

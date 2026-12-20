@@ -79,15 +79,15 @@ phase starts.
 <!-- prose: ok: a table of readings, one definition per cell -->
 | Row | What is unread | Where and how | Phase |
 | --- | --- | --- | --- |
-| B-134 | The rest of Pages 16.0: the popovers and the toolbar, Reapply Page Template, an object that snaps to a guide, the guides of a page template, the pane of a web video, and the keys with no menu item | The Mac, by controlling its screen, in one session. The items shown only with Option held follow D-062, and the names of the pictograms D-063 | C1 |
-| B-157 | Keynote 16.0: the state of the menus by selection; a slide layout made, duplicated, renamed, deleted and dragged; images dragged to the navigator; the topics of the guide that did not download | The Mac, in the same session as B-134. The guide is read on help.apple.com | C1 |
+| B-134 | The rest of Pages 16.0: the pane of a web video | The Mac, by controlling its screen. The items shown only with Option held follow D-062, the names of the pictograms D-063, and the keys with no menu item come from the guide | C1 |
+| B-157 | Keynote 16.0: the state of the menus with a movie selected; the topics of the guide that did not download; the zoom with the scroll wheel in Desk Slides | The Mac, in the same session as B-134. The guide is read on help.apple.com | C1 |
 | B-158 | Keynote 16.0: the lists of stroke styles and line ends, the Adjust Image and Colors windows, the context menus of a line, an equation, a sound, a drawing and the headers of a table, hyphenation, Record Slideshow and live video | The Mac. The maker allows the microphone and the camera for the two recordings. The pointer over a handle follows D-062 | C2 |
 | B-116 | Whether Pages refuses to delete a style of its Blank template | The Mac | C3 |
 | B-161 | Keynote 16.0: the formula editor and the Functions browser on a slide, the chart data editor, the controls of a pie, a 3D and an interactive chart, a table pasted from Pages or Numbers | The Mac | C4 |
 | B-159 | Keynote 16.0: the directions of each transition and build, the build ins that share a name with a build out, the builds of a chart, an effect set on a slide layout, and 28 names of effects in English | The Mac, with the language of the system set to English for the names | S3 |
 | B-160 | Keynote 16.0: Customize Presenter Display, and two links of the Add Link popover. The slideshow on two displays and the remote control need hardware | The Mac for the first two. The guide of Keynote for the others, by D-062, until the maker connects a second display | S4 |
 | B-163 | Keynote '09: the notice of an effect the graphics card cannot play. The Lion virtual machine shows a VRAM alert instead, and plays no effect | A Mac with Keynote '09; until then the guide of Keynote '09, by D-062 | S3 |
-| B-133 | 209 rows of the survey of Pages 16.0 whose behaviour was not run in Desk Writer | Desk Writer running, row by row, in the phase of each function: 87 in C1, 35 in C2, 30 in C3, 16 in C4, 14 in C5 and 27 in W7, which closes the row | W7 |
+| B-133 | 207 rows of the survey of Pages 16.0 whose behaviour was not run in Desk Writer | Desk Writer running, row by row, in the phase of each function: 86 in C1, 35 in C2, 30 in C3, 16 in C4, 14 in C5 and 26 in W7, which closes the row | W7 |
 | B-172 | 37 items of Desk Writer with code that no row of the survey cites | A test that cites the item, or Pages 16.0 on the Mac when the item has a control there | W7 |
 | B-142, B-156 | 22 rows of the window that Numbers and Keynote 16.0 mark the same by presence alone | Desk Tables and Desk Slides running, once they share the window | C1 |
 | B-145 | 9 settings of Desk Tables that wait for text boxes and objects | Desk Tables running | C2 |

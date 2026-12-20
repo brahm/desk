@@ -3,7 +3,7 @@
 > Pages, Numbers and Keynote 16.0 add one feature for everyone, the Keynote Interchange Format (`.keyx`). The rest of what is new needs the Apple Creator Studio subscription: the assistant, MCP for external AI agents and premium videos. Nothing of 15.4 was removed or moved to the subscription (D-045).
 
 Tags: iwork, target, reference, mcp, keynote, numbers, pages
-Updated: 2026-12-17
+Updated: 2026-12-20
 
 ## What we know
 
@@ -96,6 +96,19 @@ Updated: 2026-12-17
   that the survey made, never a file of the maker. In the background
   the Mac refuses the menu items that touch the clipboard, and a
   context menu or a file panel needs the whole screen.
+- The first time Pages or Keynote 16.0 opens on the Mac, it shows What's
+  New with one button, Continue, which agrees to the licence of the app.
+  Only the maker presses it: accepting terms is theirs.
+- The state of a menu item, on or off, shows only in the open menu, so a
+  reading of menu states needs the whole screen. Help > Keyboard
+  Shortcuts opens the Tips app, not a window of Pages; the keys come from
+  the guide of 16.0 instead (D-062).
+- On 20 December 2026 the menus of Keynote were read for seven kinds of
+  selection, the slide layouts made and deleted, and images dragged to
+  the navigator; in Pages, Mail Merge and Create Style, the guides of a
+  page template and Reapply Page Template (PS-3264 to PS-3273, KS-1400
+  to KS-1409). Captures and notes stay on the Mac, in
+  ~/Documents/readings-2026-12-20.
 
 ## Why it matters
 
