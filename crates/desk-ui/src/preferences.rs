@@ -954,7 +954,9 @@ fn zoom_row(current: &Preferences) -> adw::ComboRow {
         })
         .collect();
     let row = choice_row(&tr("Default Zoom"), &names);
-    row.set_selected(zooms.iter().position(|&z| z == current.zoom).unwrap_or(0) as u32);
+    // A zoom the list lacks, written by hand, shows as 100%, as before.
+    let at = |zoom: u32| zooms.iter().position(|&z| z == zoom);
+    row.set_selected(at(current.zoom).or_else(|| at(100)).unwrap_or(0) as u32);
     row.connect_selected_notify(move |row| {
         if let Some(&zoom) = zooms.get(row.selected() as usize) {
             change(|p| p.zoom = zoom);

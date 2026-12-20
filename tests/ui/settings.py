@@ -3,8 +3,9 @@
 
 """Opens the Preferences of Desk Writer, Desk Tables and Desk Slides and
 reads their pages and rows (docs/specs/B-153-settings-and-help.md, AC-1 to
-AC-7): the pages of the mockups and of the profile, the rows of each, and
-the rows whose function comes in a later phase, which show off.
+AC-8): the pages of the mockups and of the profile, the rows of each, the
+rows whose function comes in a later phase, which show off, and the lists
+of Template, Ignored Words and Replacements.
 
 Run it with ci/ui-test.sh, which starts a display and the accessibility
 bus. It reads with PyGObject and the AT-SPI typelib (gir1.2-atspi-2.0)
