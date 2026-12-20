@@ -62,7 +62,7 @@ S057	3.4 Slides, layouts and masters	Text and media placeholders	Different	15.4	
 S058	3.4 Slides, layouts and masters	Object placeholder (table, chart)	Different	15.4	D-001	In	Missing	-	S1	Object placeholder (phase 3)
 S059	3.4 Slides, layouts and masters	Layers between slide and master	Equal	Equal in both	-	In	Missing	-	S1	Layers between slide and master (phase 3)
 S060	3.4 Slides, layouts and masters	Defaults per master and per theme	Different	15.4, plus what the '09 did	D-001, D-003	In	Missing	-	S1	Defaults per master and per theme (phases 3 and 7)
-S061	3.4 Slides, layouts and masters	Import object styles from another theme	Only '09	'09, in the form of the 15	D-002	In	Missing	-	S1	Import styles from another theme (phase 3)
+S061	3.4 Slides, layouts and masters	Import object styles from another theme	Only '09	'09, in the form of the 15	D-002	Out: no menu of Keynote '09 opens it (D-089)	Out of scope	-	-	Import styles from another theme (phase 3)
 S062	3.4 Slides, layouts and masters	Slide Clean Up 🤖🌐💲	Only 15	15.4	D-001	Out: AI, online or paid (D-004)	Out of scope	-	-	Slide Clean Up (AI)
 S063	3.5 Text and characters	Text selection	Different	15.4	D-001	In	Started	-	C3	Discontinuous selection of Writer
 S064	3.5 Text and characters	Font, size, bold, italic, underline, strikethrough	Different (place)	15.4	D-001	In	Started	-	C3	Formatting of Writer
