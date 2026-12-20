@@ -386,16 +386,45 @@ impl FontsWindow {
             .set_subtitle(&tr("Otherwise the color of the text"));
         let background = ColorRow::new(&tr("Paragraph Background"), Rgba::rgb(255, 255, 117));
         let shadow = compact::SwitchRow::builder().title(tr("Shadow")).build();
-        let spin = |title: String, subtitle: String, min: f64, max: f64, step: f64| {
-            let row = compact::SpinRow::with_range(min, max, step);
-            row.set_title(&title);
-            row.set_subtitle(&subtitle);
-            row
-        };
-        let opacity = spin(tr("Shadow Opacity"), tr("Percent"), 0.0, 100.0, 1.0);
-        let blur = spin(tr("Shadow Blur"), tr("Points"), 0.0, 100.0, 1.0);
-        let offset = spin(tr("Shadow Offset"), tr("Points"), 0.0, 100.0, 1.0);
-        let angle = spin(tr("Shadow Angle"), tr("Degrees"), 0.0, 359.0, 1.0);
+        let spin =
+            |title: String, unit: compact::Unit, hint: String, min: f64, max: f64, step: f64| {
+                let row = compact::SpinRow::with_range(min, max, step);
+                row.set_title(&title);
+                row.set_unit(unit, &hint);
+                row
+            };
+        let opacity = spin(
+            tr("Shadow Opacity"),
+            compact::Unit::Percent,
+            tr("Percent"),
+            0.0,
+            100.0,
+            1.0,
+        );
+        let blur = spin(
+            tr("Shadow Blur"),
+            compact::Unit::Points,
+            tr("Points"),
+            0.0,
+            100.0,
+            1.0,
+        );
+        let offset = spin(
+            tr("Shadow Offset"),
+            compact::Unit::Points,
+            tr("Points"),
+            0.0,
+            100.0,
+            1.0,
+        );
+        let angle = spin(
+            tr("Shadow Angle"),
+            compact::Unit::Degrees,
+            tr("Degrees"),
+            0.0,
+            359.0,
+            1.0,
+        );
         angle.set_wrap(true);
         let effects = compact::Group::builder().title(tr("Effects")).build();
         effects.add(&underline_color.row);

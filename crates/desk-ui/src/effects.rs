@@ -322,7 +322,7 @@ impl Effects {
     pub fn new(editor: EditorOf) -> Rc<Self> {
         let tracking = compact::SpinRow::with_range(-50.0, 500.0, 1.0);
         tracking.set_title(&tr("Character Spacing"));
-        tracking.set_subtitle(&tr("Percent"));
+        tracking.set_unit(compact::Unit::Percent, &tr("Percent"));
         let ligatures = compact::ComboRow::builder()
             .title(tr("Ligatures"))
             .model(&string_list(LIGATURES.map(ligatures_name)))
@@ -333,7 +333,7 @@ impl Effects {
             .build();
         let baseline_shift = compact::SpinRow::with_range(-1000.0, 1000.0, 0.5);
         baseline_shift.set_title(&tr("Baseline Shift"));
-        baseline_shift.set_subtitle(&tr("Points"));
+        baseline_shift.set_unit(compact::Unit::Points, &tr("Points"));
         baseline_shift.set_digits(1);
         let capitalization = compact::ComboRow::builder()
             .title(tr("Capitalization"))
@@ -372,14 +372,14 @@ impl Effects {
             .build();
         let width = compact::SpinRow::with_range(0.25, 20.0, 0.25);
         width.set_title(&tr("Line Width"));
-        width.set_subtitle(&tr("Points"));
+        width.set_unit(compact::Unit::Points, &tr("Points"));
         width.set_digits(2);
         let color = ColorRow::new(&tr("Line Color"), Rgba::BLACK);
         // The line always has a color: the switch only says it.
         color.switch.set_visible(false);
         let offset = compact::SpinRow::with_range(0.0, 100.0, 1.0);
         offset.set_title(&tr("Offset"));
-        offset.set_subtitle(&tr("Points from the text"));
+        offset.set_unit(compact::Unit::Points, &tr("Points from the text"));
         offset.set_digits(1);
         let paragraph = compact::Group::builder()
             .title(tr("Background and Borders"))
@@ -392,16 +392,36 @@ impl Effects {
         paragraph.add(&offset);
 
         let shadow = ColorRow::new(&tr("Text Shadow"), Rgba::BLACK);
-        let spin = |title: String, max: f64, subtitle: String| {
+        let spin = |title: String, max: f64, unit: compact::Unit, hint: String| {
             let row = compact::SpinRow::with_range(0.0, max, 1.0);
             row.set_title(&title);
-            row.set_subtitle(&subtitle);
+            row.set_unit(unit, &hint);
             row
         };
-        let shadow_angle = spin(tr("Shadow Angle"), 359.0, tr("Degrees, counterclockwise"));
-        let shadow_offset = spin(tr("Shadow Offset"), 100.0, tr("Points"));
-        let shadow_blur = spin(tr("Shadow Blur"), 100.0, tr("Points"));
-        let shadow_opacity = spin(tr("Shadow Opacity"), 100.0, tr("Percent"));
+        let shadow_angle = spin(
+            tr("Shadow Angle"),
+            359.0,
+            compact::Unit::Degrees,
+            tr("Degrees, counterclockwise"),
+        );
+        let shadow_offset = spin(
+            tr("Shadow Offset"),
+            100.0,
+            compact::Unit::Points,
+            tr("Points"),
+        );
+        let shadow_blur = spin(
+            tr("Shadow Blur"),
+            100.0,
+            compact::Unit::Points,
+            tr("Points"),
+        );
+        let shadow_opacity = spin(
+            tr("Shadow Opacity"),
+            100.0,
+            compact::Unit::Percent,
+            tr("Percent"),
+        );
         let shadow_group = compact::Group::builder().title(tr("Text Shadow")).build();
         shadow_group.add(&shadow.row);
         for row in [&shadow_angle, &shadow_offset, &shadow_blur, &shadow_opacity] {

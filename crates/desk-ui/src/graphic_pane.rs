@@ -132,11 +132,11 @@ impl GraphicGroup {
             .collect();
         let frame_style = combo(&tr("Frame"), &frames);
         let frame_scale = spin(&tr("Frame Thickness"), 10.0, 400.0, 5.0);
-        frame_scale.set_subtitle(&tr("Percent"));
+        frame_scale.set_unit(compact::Unit::Percent, &tr("Percent"));
         let (stroke_color_row, stroke_color, stroke_colors) = color_row(&tr("Stroke Color"));
         let stroke_width = spin(&tr("Stroke Width"), 0.5, 100.0, 0.5);
         stroke_width.set_digits(1);
-        stroke_width.set_subtitle(&tr("Points"));
+        stroke_width.set_unit(compact::Unit::Points, &tr("Points"));
         let ends: Vec<String> = LINE_ENDS.iter().map(|e| line_end_name(*e)).collect();
         let start = combo(&tr("Start of the Line"), &ends);
         let end = combo(&tr("End of the Line"), &ends);
@@ -146,26 +146,26 @@ impl GraphicGroup {
             &[tr("Drop Shadow"), tr("Contact Shadow"), tr("Curved Shadow")],
         );
         let shadow_perspective = spin(&tr("Shadow Perspective"), 0.0, 90.0, 1.0);
-        shadow_perspective.set_subtitle(&tr("Degrees"));
+        shadow_perspective.set_unit(compact::Unit::Degrees, &tr("Degrees"));
         let shadow_curvature = spin(&tr("Shadow Curvature"), -100.0, 100.0, 1.0);
-        shadow_curvature.set_subtitle(&tr("Percent"));
+        shadow_curvature.set_unit(compact::Unit::Percent, &tr("Percent"));
         let (shadow_color_row, shadow_color, shadow_colors) = color_row(&tr("Shadow Color"));
         let shadow_angle = spin(&tr("Shadow Angle"), 0.0, 359.0, 1.0);
-        shadow_angle.set_subtitle(&tr("Degrees, counterclockwise"));
+        shadow_angle.set_unit(compact::Unit::Degrees, &tr("Degrees, counterclockwise"));
         let shadow_offset = spin(&tr("Shadow Offset"), 0.0, 100.0, 1.0);
-        shadow_offset.set_subtitle(&tr("Points"));
+        shadow_offset.set_unit(compact::Unit::Points, &tr("Points"));
         let shadow_blur = spin(&tr("Shadow Blur"), 0.0, 100.0, 1.0);
-        shadow_blur.set_subtitle(&tr("Points"));
+        shadow_blur.set_unit(compact::Unit::Points, &tr("Points"));
         let shadow_opacity = spin(&tr("Shadow Opacity"), 0.0, 100.0, 1.0);
-        shadow_opacity.set_subtitle(&tr("Percent"));
+        shadow_opacity.set_unit(compact::Unit::Percent, &tr("Percent"));
         // A reflection below the object, as in Pages (OBJ-38).
         let reflection = compact::SwitchRow::builder()
             .title(tr("Reflection"))
             .build();
         let reflection_opacity = spin(&tr("Reflection Opacity"), 0.0, 100.0, 1.0);
-        reflection_opacity.set_subtitle(&tr("Percent"));
+        reflection_opacity.set_unit(compact::Unit::Percent, &tr("Percent"));
         let opacity = spin(&tr("Opacity"), 0.0, 100.0, 1.0);
-        opacity.set_subtitle(&tr("Percent"));
+        opacity.set_unit(compact::Unit::Percent, &tr("Percent"));
         // A title and a caption of its own, as in Pages 15.4 (W122).
         let title = compact::SwitchRow::builder().title(tr("Title")).build();
         let title_position = combo(&tr("Title Position"), &[tr("Top"), tr("Bottom")]);

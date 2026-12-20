@@ -116,7 +116,7 @@ impl ObjectTextGroups {
 
         let size = compact::SpinRow::with_range(1.0, MAX_FONT_SIZE, 1.0);
         size.set_title(&tr("Size"));
-        size.set_subtitle(&tr("Points"));
+        size.set_unit(compact::Unit::Points, &tr("Points"));
         size.set_digits(0);
         font.add(&size);
 

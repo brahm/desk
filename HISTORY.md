@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Built the frame of the Inspector by the profile and the mockups (B-180, B-223) (#470)
 * Brought the records up to date with pull requests 466 to 468 (#469)
 * Rebuilt the website for the new plan, in the style the maker chose, and moved the Writer manual to the wiki source (#468)
 * Built the sidebar of the shared window by the mockups (B-132, B-174, B-192) (#467)

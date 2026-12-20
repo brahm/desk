@@ -237,8 +237,11 @@ impl Inspector {
             row
         };
         let line_spacing = row(&tr("Line Spacing"), &tr("Lines"), 0.5, 10.0, 0.1, 1);
-        let before = row(&tr("Before Paragraph"), &tr("Points"), 0.0, 1584.0, 1.0, 0);
-        let after = row(&tr("After Paragraph"), &tr("Points"), 0.0, 1584.0, 1.0, 0);
+        let before = row(&tr("Before Paragraph"), "", 0.0, 1584.0, 1.0, 0);
+        let after = row(&tr("After Paragraph"), "", 0.0, 1584.0, 1.0, 0);
+        for row in [&before, &after] {
+            row.set_unit(compact::Unit::Points, &tr("Points"));
+        }
         let units = preferences::get().units;
         let first_line = row(&tr("First Line"), "", 0.0, 1.0, 1.0, 0);
         let left = row(&tr("Left"), "", 0.0, 1.0, 1.0, 0);

@@ -329,18 +329,18 @@ impl ChartGroups {
         let legend = switch(n_("Legend"));
         let colors = combo(n_("Chart Colors"), &COLLECTIONS);
         let gap = spin(n_("Gap Between Bars"), 0.0, 500.0, 5.0);
-        gap.set_subtitle(&tr("Percent"));
+        gap.set_unit(compact::Unit::Percent, &tr("Percent"));
         let percentages = switch(n_("Values as Percentages"));
         // The shapes of Pages 15.4 (W141, W142, W145).
         let inner_radius = spin(n_("Inner Radius"), 0.0, 95.0, 5.0);
-        inner_radius.set_subtitle(&tr("Percent"));
+        inner_radius.set_unit(compact::Unit::Percent, &tr("Percent"));
         let corners = spin(n_("Rounded Corners"), 0.0, 50.0, 5.0);
-        corners.set_subtitle(&tr("Percent"));
+        corners.set_unit(compact::Unit::Percent, &tr("Percent"));
         let outside_corners = switch(n_("Outside Corners Only"));
         let share_x = switch(n_("Share X Values"));
         let radar_circular = switch(n_("Circular Grid"));
         let bubble_scale = spin(n_("Bubble Size"), 10.0, 300.0, 10.0);
-        bubble_scale.set_subtitle(&tr("Percent"));
+        bubble_scale.set_unit(compact::Unit::Percent, &tr("Percent"));
         let by_diameter = switch(n_("Size by Diameter"));
         let negative_bubbles = switch(n_("Show Negative Bubbles"));
         let edit = gtk::Button::builder()
@@ -372,16 +372,16 @@ impl ChartGroups {
         chart.add(&radar_circular);
         chart.add(&three_d);
         let depth = spin(n_("Depth"), 10.0, 400.0, 10.0);
-        depth.set_subtitle(&tr("Percent"));
+        depth.set_unit(compact::Unit::Percent, &tr("Percent"));
         let lighting = combo(n_("Lighting"), &[n_("Soft"), n_("Strong"), n_("Flat")]);
         let bevel = switch(n_("Bevel Edges"));
         let bar_shape = combo(n_("Bar Shape"), &[n_("Rectangle"), n_("Cylinder")]);
         // The angles the chart is seen from, as Rotation X and Y of Pages
         // 15.4, within those that Desk draws.
         let rotation_x = spin(n_("Rotation X"), 0.0, 45.0, 1.0);
-        rotation_x.set_subtitle(&tr("Degrees, seen from above"));
+        rotation_x.set_unit(compact::Unit::Degrees, &tr("Degrees, seen from above"));
         let rotation_y = spin(n_("Rotation Y"), -45.0, 45.0, 1.0);
-        rotation_y.set_subtitle(&tr("Degrees, seen from the side"));
+        rotation_y.set_unit(compact::Unit::Degrees, &tr("Degrees, seen from the side"));
         let scene = compact::Group::builder().title(tr("3D Scene")).build();
         scene.add(&depth);
         scene.add(&rotation_x);
@@ -414,7 +414,7 @@ impl ChartGroups {
         font_row.add_suffix(&text_italic);
         font_row.add_suffix(&text_color);
         let text_size = spin(n_("Size"), 1.0, 400.0, 1.0);
-        text_size.set_subtitle(&tr("Points"));
+        text_size.set_unit(compact::Unit::Points, &tr("Points"));
         let text_reset = gtk::Button::builder()
             .label(tr("Use Chart Font"))
             .margin_top(6)
@@ -470,7 +470,7 @@ impl ChartGroups {
         let minor_gridlines = switch(n_("Minor Gridlines"));
         let minor_steps = spin(n_("Minor Steps"), 1.0, 9.0, 1.0);
         let label_angle = spin(n_("Label Angle"), -90.0, 90.0, 15.0);
-        label_angle.set_subtitle(&tr("Degrees, counterclockwise"));
+        label_angle.set_unit(compact::Unit::Degrees, &tr("Degrees, counterclockwise"));
         let ticks = switch(n_("Tick Marks"));
         let prefix = compact::EntryRow::builder().title(tr("Prefix")).build();
         let suffix = compact::EntryRow::builder().title(tr("Suffix")).build();
@@ -501,7 +501,7 @@ impl ChartGroups {
         let category_line = switch(n_("Axis Line"));
         let category_ticks = switch(n_("Tick Marks"));
         let category_angle = spin(n_("Label Angle"), -90.0, 90.0, 15.0);
-        category_angle.set_subtitle(&tr("Degrees, counterclockwise"));
+        category_angle.set_unit(compact::Unit::Degrees, &tr("Degrees, counterclockwise"));
         let category_axis = compact::Group::builder().title(tr("Category Axis")).build();
         category_axis.add(&category_title);
         category_axis.add(&category_line);
