@@ -4350,6 +4350,77 @@ paragraph, and objects on a second page.
 
 ### 2026-12-20
 
+#### Hosted Desk Tables in the shared window, with the menus of a sheet (B-165, D-081) (#476)
+
+##### What this changes
+
+Part 5 of phase C1: Desk Tables runs in the shared window, and `crates/desk-ui/src/tables` is gone.
+
+- An app that draws its own documents names an **area** in its profile (`desk_ui::app_area`). The area gives the window its document, its pages of the sidebar, the panes of the Inspector levels the frame does not have, its sections of View, Insert and Search Commands, its actions and the sections of its shortcuts dialog. Desk Writer and Desk Slides have none.
+- The canvas, the formula bar and the bar of the sheets of Desk Tables moved to `crates/desk-tables` as its area. The header bar, the main menu, the Inspector frame (Format, Data, Sheet), the zoom menu, the Settings and the shortcuts dialog are the shared ones.
+- A container of sheets gets none of the entries of text of the shared View and Insert menus, as `tables/60-menu-main` and `tables/61-menu-insert` draw them. Previous Sheet and Next Sheet are reached by their keys and Search Commands.
+- The shared zoom menu takes the container: a sheet has levels and Zoom to Selection, and no page to fit.
+- A new step of `scripts/project-checks.sh`, `ci/check-app-frame.py`, fails when a crate other than `desk-ui` builds a header bar, a split view, the frame of the Inspector or the sidebar, a main menu, a zoom menu or a shortcuts window (AC-3). `ci/check-app-names.py` no longer leaves the folder of Desk Tables out.
+- Fixed on the way: the window's own zoom and count showed over the area (two zoom pills); the title stayed "Desk Tables"; Ctrl+Shift+D did nothing in Desk Tables; closing a document left its menus parented, and GTK warned of it in every app.
+- A key that a profile gives to its own command now leaves the command of the pages that had it, whatever the spelling: GTK gives the keys back as `<Shift><Control>t`, so Ctrl+Shift+T stayed on the styles of Desk Writer too. The tests of the keys of Desk Tables, which left with its old window, came back over its profile.
+
+##### Inventory rows and decisions
+
+- B-165 (part 5 of C1), against `docs/specs/B-165-tables-in-the-shared-window.md` AC-1 to AC-16. B-165 stays open for parts 6 to 13.
+- T001: its note says Desk Tables runs in the shared window.
+- D-081 (assumed): the area of an app, and the menus of a sheet.
+- New backlog rows, each a difference with the mockups: B-234 (C2, the objects of Insert), B-235 (C3, the entries of text of Insert), B-236 (C4, Formula and Rows and Columns as submenus), B-237 (T5, the entries of a file in the main menu).
+
+##### Decisions assumed
+
+- D-081. AC-10 says the profile adds Previous Sheet and Next Sheet; the main menu of `tables/60-menu-main` has neither, so they are keys and commands of Search Commands, as before.
+- A window with an area opens with its sidebar, as `tables/01-window` draws it.
+- The switcher of the sidebar reads "Tables and Charts", in the header capitalization of the GNOME HIG (D-022); the mockup draws "Tables and charts".
+- The keys of the window are listed by the profile of Desk Tables too, until the register of part 7 makes the dialog (`shortcut:` in `shortcuts.rs`, B-168).
+
+##### How it was tested
+
+- `cargo fmt`, `cargo clippy -D warnings`, `cargo test --workspace` and `ci/ui-test.sh`: 417 UI checks pass. `KIT_ONLY=1 scripts/check-all.sh`, `ci/check-deps.sh` and `ci/update-translations.sh --check` pass.
+- `tests/ui/tables.py` presses each key of the shortcuts dialog of Desk Tables (AC-11), and F11 is pressed under Sway in `tests/ui/wayland.py`, as the display of the other tests has no window manager. The check of the warnings of the app and the check of one zoom each failed first.
+- Tests changed (AC-14): `tables.py` (the sidebar has no +, the level is Sheet, the Inspector opens with the document, Open Documents leaves under 720 px as in the other apps, Search Commands finds Insert › Sheet), `wayland.py` (F11), and the access-key test of the menus of Desk Tables, now in `crates/desk-tables/src/menus.rs`.
+- `ci/compare-mockup.py tables/01-window`: the layout matches. The differences are the rows of `docs/mockups/changes.tsv` with their phases (the Σ, Add Category and Pivot Table buttons, the object buttons, the Table pane, the cell cursor) and B-234 to B-237. The capture does not show popover menus, so the menus were checked by their models and the access-key test.
+
+##### Risk of merging
+
+Medium. The shared window changed in the menus, the controls over the document and the popovers of the pages; the UI tests of the three apps pass. Not checked on the Mac against Numbers 16.0 yet.
+
+##### Left undone
+
+- B-234 (C2), B-235 (C3), B-236 (C4), B-237 (T5): what the mockups of the menus draw and a sheet cannot do yet.
+- The comparison with Numbers 16.0 on the Mac (SF-03, SF-05), as for parts 2 to 4: the session has no access to the device.
+
+##### Records updated
+
+`docs/decisions.md` (D-081), `docs/backlog/deferred.tsv`, `docs/inventory/tables.tsv`, `docs/phases/C1.md`, `po/`, and the records of pull request 472 (HISTORY.md, the project log).
+
+---
+_Generated by [Claude Code](https://claude.ai/code)_
+
+#### Brought the records up to date with pull requests 471 to 473 (#475)
+
+_Requested by **Brahm** · [project
+thread](https://claude.ai/code/project/chan_017KF6G5hmnTDJdAwepgTSGL?thread=cmsg_017KF6G5hmnTDJdAwepgTSGLJ1SiRvbU8suS4yfvmx5i1Z)_
+
+##### What this changes
+
+HISTORY.md and the timeline of docs/project-log.md now include pull
+requests 471, 472 and 473. `scripts/records.py` built both from main. No
+code changed.
+
+##### Left undone
+
+Nothing new. B-231 (the pt-BR mockups) stays open in phase C1.
+
+---
+_Generated by [Claude Code](https://claude.ai/code)_
+
+---------
+
 #### Pointed the manual links of the site at the wiki, now that it holds docs/wiki (#473)
 
 _Requested by **Brahm** · [project
@@ -5210,7 +5281,7 @@ keeping a version fails.
 
 ### 2026-12-18
 
-#### Started phase C1: each app gives the shared window a profile (#463) (nightly)
+#### Started phase C1: each app gives the shared window a profile (#463)
 
 ##### What this changes
 
@@ -6598,7 +6669,7 @@ _Generated by [Claude Code](https://claude.ai/code)_
 
 ---------
 
-#### Recorded where the shapes of the library come from (D-052) (#443)
+#### Recorded where the shapes of the library come from (D-052) (#443) (nightly)
 
 _Requested by **Brahm** · [project
 thread](https://claude.ai/code/project/chan_017KF6G5hmnTDJdAwepgTSGL?thread=cmsg_017KF6G5hmnTDJdAwepgTSGL1JfAoJhU7B4WSg9nFu3aF1)_
