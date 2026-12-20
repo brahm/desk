@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Recorded the readings of iWork 16.0 on the Mac of 20 December (B-134, B-157, B-135) (#486)
 * Recorded the readings of Keynote '09 on the Lion VM and took Import Styles out of scope (B-163, D-089, L-006) (#485)
 * Turned the commands of table cells off by the cells selected, as Pages does (B-168, B-135, D-088) (#484)
 * Turned the commands of objects off by their kind, number and place, as Pages does (B-168, B-135, D-087) (#483)
