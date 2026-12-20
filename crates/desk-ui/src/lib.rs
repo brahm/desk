@@ -28,6 +28,7 @@ mod chart_data;
 mod chart_pane;
 mod chart_styles;
 mod color_popover;
+pub mod commands;
 mod comments_page;
 mod compact;
 mod compose;
@@ -635,7 +636,7 @@ pub fn substitution(choice: &FontChoice) -> String {
 
 pub use inspector::Level;
 pub use preferences::Setting;
-pub use profile::{ContainerKind, Keys, Profile};
+pub use profile::{ContainerKind, Profile};
 // What the document area of an app builds with (B-165 AC-2).
 pub use document_controls::{grouped, show_zoom, zoom_menu, zoom_pill};
 pub use formatting::{labelled, set_state};
@@ -675,89 +676,7 @@ pub fn run(profile: &'static Profile) -> gtk::glib::ExitCode {
         // The text fields compose dead keys on Wayland without an input
         // method (B-111).
         app.connect_window_added(|_, window| compose::attach(window));
-        app.set_accels_for_action("app.quit", &["<Control>q"]);
-        app.set_accels_for_action("app.new-window", &["<Control><Shift>n"]);
-        app.set_accels_for_action("app.preferences", &["<Control>comma"]);
-        app.set_accels_for_action("win.ruler", &["<Control>r"]);
-        // Ctrl+W closes the tab and Ctrl+Shift+W the window, as in GNOME.
-        app.set_accels_for_action("win.close", &["<Control>w"]);
-        app.set_accels_for_action("window.close", &["<Control><Shift>w"]);
-        app.set_accels_for_action("app.close-all", &["<Control><Alt>w"]);
-        if opener.is_some() {
-            app.set_accels_for_action("app.open", &["<Control>o"]);
-            // Ctrl+T is a new tab in GNOME (D-024), and documents open in
-            // tabs.
-            app.set_accels_for_action("app.new-document", &["<Control>n", "<Control>t"]);
-            app.set_accels_for_action("win.save", &["<Control>s"]);
-            app.set_accels_for_action("win.save-as", &["<Control><Shift>s"]);
-            app.set_accels_for_action("win.print", &["<Control>p"]);
-            app.set_accels_for_action("win.duplicate", &["<Control><Shift>d"]);
-            app.set_accels_for_action("win.properties", &["<Alt>Return"]);
-        }
-        app.set_accels_for_action("win.fullscreen", &["F11"]);
-        if opener.is_none() {
-            // An app that saves no file yet starts a new document in a
-            // tab with Ctrl+N and Ctrl+T.
-            app.set_accels_for_action("app.new-tab", &["<Control>n", "<Control>t"]);
-        }
-        for (action, keys) in [
-            ("win.bold", &["<Control>b"][..]),
-            ("win.italic", &["<Control>i"]),
-            ("win.underline", &["<Control>u"]),
-            ("win.align('left')", &["<Control>braceleft"]),
-            ("win.align('center')", &["<Control>bar"]),
-            ("win.align('right')", &["<Control>braceright"]),
-            ("win.invisibles", &["<Control><Shift>i"]),
-            ("win.show-layout", &["<Control><Shift>l"]),
-            ("win.screen-view", &["<Control><Shift>r"]),
-            ("win.styles-drawer", &["<Control><Shift>t"]),
-            ("win.copy-paragraph-style", &["<Control><Alt>c"]),
-            ("win.copy-character-style", &["<Control><Shift><Alt>c"]),
-            ("win.paste-style", &["<Control><Alt>v"]),
-            // Ctrl+Shift+V is Paste Special in GNOME.
-            (
-                "win.paste-match-style",
-                &["<Control><Shift>v", "<Control><Shift><Alt>v"],
-            ),
-            ("win.inspector", &["<Control><Alt>i"]),
-            ("win.sidebar", &["F9"]),
-            ("win.find", &["<Control>f"]),
-            ("win.find-replace", &["<Control>h"]),
-            ("win.find-next", &["<Control>g"]),
-            ("win.find-previous", &["<Control><Shift>g"]),
-            ("win.use-selection-for-find", &["<Control>e"]),
-            ("win.jump-to-selection", &["<Control>j"]),
-            ("win.search", &["<Control><Alt>f"]),
-            ("win.colors", &["<Control><Shift>c"]),
-            ("win.check-spelling", &["<Control>semicolon"]),
-            ("win.spelling", &["<Control>colon"]),
-            ("win.shortcuts", &["<Control>question"]),
-            ("win.command-search", &["<Control>slash"]),
-            // ⇧⌘K, ⌥⌘K and ⇧⌥⌘K in Pages 15.4 (W149).
-            ("win.insert-comment", &["<Control><Shift>k"]),
-            ("win.next-comment", &["<Control><Alt>k"]),
-            ("win.previous-comment", &["<Control><Shift><Alt>k"]),
-        ] {
-            app.set_accels_for_action(action, keys);
-        }
-        for (action, keys) in window::OBJECT_ACCELS {
-            app.set_accels_for_action(action, keys);
-        }
-        for (action, keys) in window::TABLE_ACCELS {
-            app.set_accels_for_action(action, keys);
-        }
-        app.set_accels_for_action("win.zoom('in')", &["<Control>plus", "<Control>equal"]);
-        app.set_accels_for_action("win.zoom('out')", &["<Control>minus"]);
-        app.set_accels_for_action("win.zoom('1')", &["<Control>0"]);
-        app.set_accels_for_action("win.undo", &["<Control>z"]);
-        app.set_accels_for_action("win.redo", &["<Control><Shift>z", "<Control>y"]);
-        app.set_accels_for_action("win.cut", &["<Control>x"]);
-        app.set_accels_for_action("win.copy", &["<Control>c"]);
-        app.set_accels_for_action("win.paste", &["<Control>v"]);
-        app.set_accels_for_action("win.select-all", &["<Control>a"]);
-        app.set_accels_for_action("win.deselect-all", &["<Control><Shift>a"]);
-        app.set_accels_for_action("win.special-characters", &["<Control>period"]);
-        set_profile_keys(app, profile.keys);
+        set_keys(app, profile);
     });
     app.connect_activate(move |app| {
         let window = DocumentWindow::new(app, profile);
@@ -783,12 +702,25 @@ pub fn run(profile: &'static Profile) -> gtk::glib::ExitCode {
     app.run()
 }
 
-/// Sets the keys of what the app alone has: Ctrl+Shift+H is Highlight in
-/// one app (PXV-19) and Skip Slide in another (KGNM-11). A key of the app
-/// is taken from a command of the pages that had it, such as Ctrl+Shift+T,
-/// the styles of Desk Writer and the table styles of Desk Tables (B-165
-/// AC-11).
-fn set_profile_keys(app: &adw::Application, keys: &[Keys]) {
+/// Sets the keys of the commands of the register (B-168 AC-5): the
+/// shared ones, then those of the app. A key of the app is taken from a
+/// command of the pages that had it, such as Ctrl+Shift+T, the styles of
+/// Desk Writer and the table styles of Desk Tables (B-165 AC-11).
+fn set_keys(app: &adw::Application, profile: &Profile) {
+    let actions = |commands: &'static [commands::Command]| {
+        commands
+            .iter()
+            .filter(|c| profile.has(c.needs))
+            .filter_map(|c| Some((c.action?, c.keys)))
+            .collect::<Vec<_>>()
+    };
+    for (action, keys) in actions(commands::SHARED) {
+        app.set_accels_for_action(action, keys);
+    }
+    set_profile_keys(app, &actions(profile.commands));
+}
+
+fn set_profile_keys(app: &adw::Application, keys: &[(&str, &[&str])]) {
     for (action, accels) in keys {
         for accel in *accels {
             // GTK gives the keys back in its own spelling, so two names of
@@ -966,7 +898,6 @@ fn add_actions(app: &adw::Application, profile: &'static Profile) {
             .activate(move |app: &adw::Application, _, _| show_help(app, info))
             .build();
         app.add_action_entries([help]);
-        app.set_accels_for_action("app.help", &["F1"]);
     }
     app.add_action_entries([
         about,

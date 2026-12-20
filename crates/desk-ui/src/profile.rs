@@ -11,9 +11,9 @@
 //! part of phase C1 that reads them (docs/phases/C1.md).
 
 use crate::app_area::NewArea;
+use crate::commands::Command;
 use crate::inspector::Level;
 use crate::preferences::Setting;
-use crate::shortcuts::Section;
 use crate::{AppInfo, Opener};
 
 /// What the documents of an app hold: the surface that its canvas shows.
@@ -27,10 +27,6 @@ pub enum ContainerKind {
     Slides,
 }
 
-/// A command of the app and the keys that run it, as GTK writes them:
-/// `("win.play", &["F5"])`.
-pub type Keys = (&'static str, &'static [&'static str]);
-
 /// What the shared window needs to know about an app.
 pub struct Profile {
     /// The id, the name and the version of the app.
@@ -43,8 +39,10 @@ pub struct Profile {
     /// Whether it has a guide in Mallard, installed under its id, which
     /// F1 and Help in the main menu open in Yelp (INT-23, D-016).
     pub guide: bool,
-    /// The keys of the commands that only this app has.
-    pub keys: &'static [Keys],
+    /// The commands that only this app has, after those of
+    /// `commands::SHARED` (B-168). A key of one of them takes the key from
+    /// a shared command.
+    pub commands: &'static [Command],
     /// The levels of its Inspector, in their order (AC-15). The frame
     /// has Format and Document, and Animate where this lists it; the
     /// area of the app brings the panes of the others.
@@ -53,9 +51,6 @@ pub struct Profile {
     /// the sheets of Desk Tables; none for the pages of the text editor
     /// (B-165 AC-2).
     pub area: Option<NewArea>,
-    /// The sections of its Keyboard Shortcuts dialog; empty for the ones
-    /// of the text editor (B-165 AC-11).
-    pub shortcuts: &'static [Section],
     /// The rows and the pages of the Preferences that only this app has
     /// (B-153 AC-1).
     pub settings: &'static [Setting],
@@ -84,13 +79,12 @@ pub(crate) mod tests {
             container,
             files: None,
             guide: false,
-            keys: &[],
+            commands: &[],
             levels: match container {
                 ContainerKind::Slides => &[Level::Format, Level::Animate, Level::Document],
                 _ => &[Level::Format, Level::Document],
             },
             area: None,
-            shortcuts: &[],
             settings: &[],
         }
     }

@@ -40,11 +40,6 @@ pub(super) const TABLE_ACTIONS: [&str; 20] = [
     "function-browser",
 ];
 
-/// The keys of the table commands. Those of Numbers for rows and
-/// columns, with Alt and the arrows, move objects in Desk.
-pub(crate) const TABLE_ACCELS: [(&str, &[&str]); 1] =
-    [("win.function-browser", &["<Control><Shift>F3"])];
-
 /// The kind of chart a name of the Insert menu stands for.
 pub(crate) fn chart_kind(name: &str) -> (ChartKind, bool) {
     let three_d = name.ends_with("-3d");

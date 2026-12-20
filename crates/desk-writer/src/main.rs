@@ -10,6 +10,7 @@ mod warnings;
 
 use std::path::Path;
 
+use desk_ui::commands::{Command, Needs, Section};
 use desk_ui::gtk::glib;
 use desk_ui::i18n::{n_, tr};
 use desk_ui::{
@@ -30,10 +31,15 @@ static PROFILE: Profile = Profile {
     files: Some(&OPENER),
     guide: true,
     // ⇧⌘H in Pages 15.4 (PXV-19).
-    keys: &[("win.insert-highlight", &["<Control><Shift>h"])],
+    commands: &[Command::run(
+        "win.insert-highlight",
+        n_("Highlight the selection"),
+        &["<Control><Shift>h"],
+        Section::Container,
+        Needs::Comments,
+    )],
     levels: &[Level::Format, Level::Document],
     area: None,
-    shortcuts: &[],
     settings: &[
         Setting::NewDocuments,
         Setting::DefaultFont,
@@ -437,6 +443,14 @@ mod tests {
         let installed = script.contains(&format!("app={}\n", super::APP.id));
         assert_eq!(super::PROFILE.guide, installed);
         assert!(root.join("help/C/index.page").is_file());
+    }
+
+    #[test]
+    fn b168_ac5_the_register_of_the_app_has_one_command_for_each_key() {
+        assert_eq!(
+            desk_ui::commands::problems(&super::PROFILE),
+            Vec::<String>::new()
+        );
     }
 
     #[test]

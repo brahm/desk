@@ -70,6 +70,16 @@ Commands by selection:
 - AC-13. With nothing registered for a kind of selection, no context
   menu opens.
 
+## Steps
+
+The register is built in steps, each a pull request.
+
+| Step | What it builds | Criteria |
+|---|---|---|
+| 1 | The register, the keys and the Keyboard Shortcuts dialog. Its sections are those of D-084. | AC-2, AC-5, AC-6, AC-1 but the menus, the name of iWork and the selection |
+| 2 | The menus and Search Commands. | AC-1, AC-3, AC-4, AC-7, AC-8 |
+| 3 | Part 8: the selection, the commands that turn off, and the context menus. | AC-9 to AC-13 |
+
 ## Out of this item
 
 - The commands themselves keep the behaviour they have. A command that
