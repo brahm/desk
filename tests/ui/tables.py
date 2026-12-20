@@ -468,7 +468,9 @@ def window_keys(app, tables):
     comes last, as the app ends with its windows."""
     # The tabs all read "Untitled": each document is told by the sheet it
     # shows.
-    marks = [sheet_in_view(app)]
+    # Read once the switcher shows again after the window was resized: read
+    # sooner it gave None, and the first document could not be told.
+    marks = [wait_for("the sheet in view", lambda: sheet_in_view(app))]
     press("ctrl+t")
     wait_for("a second document", lambda: len(document_tabs(app)) == 2)
     marks.append(wait_for("its sheet", lambda: sheet_in_view(app) == "Sheet 1 (1 of 1)" and sheet_in_view(app)))
@@ -490,9 +492,6 @@ def window_keys(app, tables):
     press("ctrl+Page_Down")
     wait_for("the tab after", lambda: selected_tab(app) == 2)
     check("Ctrl+Page Up and Ctrl+Page Down show the document before and after (D-023)", True)
-    # The document shown takes the focus a moment after its tab: a key
-    # pressed sooner can reach the one that left.
-    time.sleep(1)
     press("ctrl+Tab")
     wait_for("the next tab, round to the first", lambda: selected_tab(app) == 0)
     press("ctrl+shift+Tab")
