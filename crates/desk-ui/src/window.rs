@@ -234,6 +234,14 @@ pub struct DocumentWindow {
     area: Option<Rc<dyn AppArea>>,
     /// The actions the area brings, which the window leaves to it.
     area_actions: Vec<String>,
+    /// Whether each action that the window turned on or off should be
+    /// on, before the rule of its command (B-168 AC-10).
+    wanted: RefCell<std::collections::HashMap<String, bool>>,
+    /// What is selected and what the document has, which the rules of the
+    /// commands read; none without a document of pages.
+    command_state: Cell<Option<commands::State>>,
+    /// The rules of the commands of the app, by action.
+    rules: std::collections::HashMap<String, commands::When>,
     /// The pages of the navigation sidebar, and the actions that show
     /// them.
     nav_pages: Vec<(&'static str, &'static str)>,
@@ -984,6 +992,9 @@ impl DocumentWindow {
                 .iter()
                 .map(|action| action.name().to_string())
                 .collect(),
+            wanted: RefCell::default(),
+            command_state: Cell::new(None),
+            rules: profile.rules(),
             area,
             nav_pages,
         });
@@ -1738,6 +1749,7 @@ impl DocumentWindow {
         let weak = Rc::downgrade(self);
         editor.connect_selection_changed(move || {
             if let Some(this) = weak.upgrade() {
+                this.apply_rules();
                 this.show_format();
                 this.show_count();
                 this.show_review_bar();
@@ -2180,6 +2192,7 @@ impl DocumentWindow {
             self.enable(action, has_document && !screen);
         }
         self.controls.go_to.set_sensitive(!screen);
+        self.apply_rules();
     }
 
     fn enable(&self, name: &str, enabled: bool) {
@@ -2187,14 +2200,73 @@ impl DocumentWindow {
         if self.area_actions.iter().any(|own| own == name) {
             return;
         }
-        // The action of the document, which the stand-in of the window
-        // follows (tabs.rs): the menus of the tab answer to the document.
+        self.wanted.borrow_mut().insert(name.to_owned(), enabled);
+        self.set_enabled(name, enabled && self.allows(name));
+    }
+
+    /// Turns the action of the document on or off, which the stand-in of
+    /// the window follows (tabs.rs): the menus of the tab answer to the
+    /// document.
+    fn set_enabled(&self, name: &str, enabled: bool) {
         if let Some(action) = self
             .actions
             .lookup_action(name)
             .and_then(|a| a.downcast::<gio::SimpleAction>().ok())
         {
             action.set_enabled(enabled);
+        }
+    }
+
+    /// Whether the rule of the command of `name` holds for what is
+    /// selected now (B-168 AC-10).
+    fn allows(&self, name: &str) -> bool {
+        match (self.command_state.get(), self.rules.get(name)) {
+            (Some(state), Some(when)) => when.holds(&state),
+            _ => true,
+        }
+    }
+
+    /// What the rules of the commands read, from the document in sight
+    /// (B-168 AC-9).
+    fn command_state(&self) -> Option<commands::State> {
+        let editor = self.editor()?;
+        // Cells selected are text too, in their table, until the table
+        // has rules of its own (step 5 of B-168).
+        let cells = editor.selected_cells().is_some();
+        let objects = editor.selected_objects().len();
+        let (groups, locked) = editor.selected_groups_and_locked();
+        let text = cells || (objects == 0 && !editor.selection().is_empty());
+        let formats = self.window().clipboard().formats();
+        Some(commands::State {
+            in_text: cells
+                || (objects == 0 && (!editor.is_page_layout() || editor.story().is_some())),
+            text,
+            objects,
+            groups,
+            locked,
+            clipboard: !formats.mime_types().is_empty() || !formats.types().is_empty(),
+            comments: editor.review_position().1 > 0,
+            change: !editor.changes_at_selection().is_empty(),
+            pages: editor.page_count(),
+            templates: editor.editing_page_templates(),
+            phonetic: text && editor.phonetic_guide().is_some(),
+            text_box: objects > 0
+                && editor
+                    .object_info()
+                    .is_some_and(|i| matches!(i.object.kind, desk_model::ObjectKind::TextBox(_))),
+        })
+    }
+
+    /// Turns each command with a rule on or off by what is selected now,
+    /// in every place that shows it (B-168 AC-10).
+    fn apply_rules(&self) {
+        self.command_state.set(self.command_state());
+        for name in self.rules.keys() {
+            if self.area_actions.contains(name) {
+                continue;
+            }
+            let wanted = self.wanted.borrow().get(name).copied().unwrap_or(true);
+            self.set_enabled(name, wanted && self.allows(name));
         }
     }
 
@@ -4349,6 +4421,17 @@ impl DocumentWindow {
     }
 
     fn add_actions(self: &Rc<Self>) {
+        // Paste turns on and off with what the clipboard holds (B-168
+        // AC-10).
+        // shortcut: the handler outlives its document, when documents open by the thousand
+        if let Some(display) = gdk::Display::default() {
+            let weak = Rc::downgrade(self);
+            display.clipboard().connect_changed(move |_| {
+                if let Some(this) = weak.upgrade() {
+                    this.apply_rules();
+                }
+            });
+        }
         let simple: [(&str, WindowAction); 24] = [
             ("warnings", |this| this.show_warnings()),
             ("set-password", Self::choose_password),
@@ -6772,6 +6855,72 @@ mod tests {
             with_extension(PathBuf::from("/d/Report.pages"), "odt"),
             PathBuf::from("/d/Report.pages.odt")
         );
+    }
+
+    #[test]
+    fn b168_ac10_a_command_turns_on_and_off_with_the_selection() {
+        // Cut is off with the pointer in the text, as in Pages 16.0, and on
+        // once text is selected; Lock is off with no object (PS-1198,
+        // PS-1296).
+        const PAGES: Profile = crate::profile::tests::profile("Pages", crate::ContainerKind::Pages);
+        let found = crate::with_gtk(|| {
+            let _ = adw::init();
+            let app = adw::Application::builder()
+                .application_id("br.com.brahm.Desk.RulesTest")
+                .flags(gio::ApplicationFlags::NON_UNIQUE)
+                .build();
+            let _ = app.register(gio::Cancellable::NONE);
+            let document = DocumentWindow::new_window(&app, &PAGES);
+            document.new_from_blank();
+            let editor = document.editor().expect("a document");
+            let on = |name: &str| document.actions.is_action_enabled(name);
+            let before = (on("cut"), on("lock"));
+            editor.replace_selection("Typing", "Some words");
+            editor.select_all();
+            let after = (on("cut"), on("lock"));
+            document.window().destroy();
+            (before, after)
+        });
+        match found {
+            Some(found) => assert_eq!(found, ((false, false), (true, false))),
+            None => assert!(std::env::var_os("CI").is_none(), "no display in CI"),
+        }
+    }
+
+    #[test]
+    fn b168_ac10_default_text_box_stays_off_for_a_shape_when_the_rules_run_again() {
+        // Set as Default Text Box Appearance is off with a shape selected,
+        // as in Pages 16.0; a change of the clipboard ran the rules again
+        // and turned it on, since the rule asked only for an object.
+        const PAGES: Profile = crate::profile::tests::profile("Pages", crate::ContainerKind::Pages);
+        let found = crate::with_gtk(|| {
+            let _ = adw::init();
+            let app = adw::Application::builder()
+                .application_id("br.com.brahm.Desk.TextBoxRuleTest")
+                .flags(gio::ApplicationFlags::NON_UNIQUE)
+                .build();
+            let _ = app.register(gio::Cancellable::NONE);
+            let document = DocumentWindow::new_window(&app, &PAGES);
+            document.new_from_blank();
+            let editor = document.editor().expect("a document");
+            let on = || document.actions.is_action_enabled("default-text-box");
+            editor.insert_shape(crate::editing::NewShape::Rectangle);
+            let shape = on();
+            document.apply_rules();
+            let again = on();
+            editor.insert_shape(crate::editing::NewShape::TextBox);
+            // A new text box is edited at once: select it as an object.
+            if let Some(desk_model::Story::TextBox(id)) = editor.story() {
+                editor.select_objects(vec![id]);
+            }
+            let text_box = on();
+            document.window().destroy();
+            (shape, again, text_box)
+        });
+        match found {
+            Some(found) => assert_eq!(found, (false, false, true)),
+            None => assert!(std::env::var_os("CI").is_none(), "no display in CI"),
+        }
     }
 
     #[test]

@@ -387,11 +387,6 @@ impl DocumentWindow {
             ),
             ("new-object-style", has_styles && !locked),
             ("default-object-style", has_styles),
-            (
-                "default-text-box",
-                info.as_ref()
-                    .is_some_and(|i| matches!(i.object.kind, desk_model::ObjectKind::TextBox(_))),
-            ),
             ("rename-object-style", current.is_some()),
             (
                 "delete-object-style",

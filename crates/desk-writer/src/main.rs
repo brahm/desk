@@ -10,7 +10,7 @@ mod warnings;
 
 use std::path::Path;
 
-use desk_ui::commands::{Command, Needs, Section};
+use desk_ui::commands::{Command, Needs, Section, When};
 use desk_ui::gtk::glib;
 use desk_ui::i18n::{n_, tr};
 use desk_ui::{
@@ -37,7 +37,8 @@ static PROFILE: Profile = Profile {
         &["<Control><Shift>h"],
         Section::Container,
         Needs::Comments,
-    )],
+    )
+    .when(When::Text)],
     levels: &[Level::Format, Level::Document],
     area: None,
     settings: &[
