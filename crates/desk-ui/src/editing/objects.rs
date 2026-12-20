@@ -899,6 +899,22 @@ impl TextEditor {
         self.state.borrow().objects.clone()
     }
 
+    /// The groups and the locked objects among those selected, which
+    /// Ungroup and Unlock need (B-168 AC-9).
+    pub fn selected_groups_and_locked(&self) -> (usize, usize) {
+        let state = self.state.borrow();
+        let objects = state.editor.document().objects();
+        state.objects.iter().filter_map(|&id| objects.get(id)).fold(
+            (0, 0),
+            |(groups, locked), o| {
+                (
+                    groups + usize::from(matches!(o.kind, desk_model::ObjectKind::Group(_))),
+                    locked + usize::from(o.locked),
+                )
+            },
+        )
+    }
+
     /// Whether objects are selected, rather than text.
     pub fn has_selected_objects(&self) -> bool {
         !self.state.borrow().objects.is_empty()

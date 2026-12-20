@@ -4350,6 +4350,54 @@ paragraph, and objects on a second page.
 
 ### 2026-12-20
 
+#### Built the menus and Search Commands from the command register (B-168, D-085) (#481)
+
+##### What this changes
+
+Part 7 of phase C1, second step: the menus and Search Commands are made from the register of commands (B-168).
+
+- A command of the register now has its label in the menus, with its access key, and the name iWork 16.0 gives it when that differs. `Command::menu` enters a command of the menus that has no key. The main menu, the View and Insert menus, the Edit, Format and Arrange menus, the context menu of text and the menus of the panes take their labels from the register through `commands::item`, and Desk Tables through `PROFILE.item`. A place may still label a command by the place (`item_as`), as Blank Page in Add Page.
+- New Slide, Skip Slide and Play move to the shared register, on for a container of slides. Skip Slide is now named "Skip slide", and the four Add commands of Desk Tables "Add row above" and so on, as `*/86-commands` draws them.
+- Search Commands lists the commands of the menus in the order of `*/86-commands` (Insert, Slide and Play, View, then the rest), by their name in the register or else their label, with the whole path of menus. It then lists the commands with a key that no menu holds, such as Bold, under their section of the Keyboard Shortcuts dialog. It finds a command by the name iWork gives it, as Settings finds Preferences. Each word of the search must start a word of the command, so "row" finds Add Row Above and not Arrow. Names show as text, not markup, so Find & Replace shows. The dialog is 380 pixels high, as the mockup.
+- A command the document turns off now stays off in the menus of its tab. `DocumentWindow::enable` turned off the stand-in of the window, and the tab, which answers to the actions of the document, kept them on; routing the tab turned the stand-in on again. So the main menu of a new document showed Set Password and Change Password together, and Search Commands could not dim a command that is off. It now turns off the action of the document, which the stand-in follows.
+- The Edit menu, which only Search Commands reads, leaves the check of access keys: its items never show together.
+- Brazilian Portuguese has the new strings.
+
+##### Inventory rows and decisions
+
+- B-168, `docs/specs/B-168-command-register.md`: AC-1 but the selection, AC-3, AC-4 but the context menus by kind, AC-7 and AC-8. B-168 stays open for part 8 (step 3).
+- W026: Set Password and Change Password, one at a time.
+- D-085 (assumed), below.
+
+##### Decisions assumed
+
+- D-085. The menus take the label of each command from the register, and the menus hold where it is, so the register does not list the menus of a command. A place may label a command by the place, as the mockups do. A command of an app takes over the shared command with its action. Search Commands shows the path of the command in Desk: Page Break shows under Insert › Break where `writer/86-commands` draws Insert, and Add Row Above under Insert where `tables/86-commands` draws Table. The commands of a pane alone (the styles, the slide thumbnails, the cells) stay out of the search, as their pane is not in sight.
+
+##### How it was tested
+
+- New unit tests: `w026_a_command_the_document_turns_off_stays_off_in_its_window` (failed before the fix of `enable`), `b168_ac7_a_name_shows_as_it_is_written` (failed before `use_markup(false)`), `b168_ac7_the_search_finds_by_the_name_of_iwork_in_any_order`, `b168_ac7_the_search_lists_the_commands_with_a_key_that_no_menu_holds`, and `b168_ac3_every_action_of_the_menus_is_in_the_register` in `desk-ui` and in Desk Tables, which walks every menu of the window, the context menus included.
+- `tests/ui/writer.py`: Search Commands shows Change Password dimmed in a new document, and Enter does not run it (AC-8). `tests/ui/shortcuts.py` and `tests/ui/tables.py` use the new names.
+- `ci/compare-mockup.py` for `*/86-commands` of the three apps, `writer/60-menu-main`, `writer/61-menu-insert` and `slides/61-menu-insert`. The names, the order, the height, the search by the start of a word and the Play menu were fixed from them. What still differs is listed under Left undone.
+- `cargo fmt`, `cargo clippy -D warnings`, `cargo test --workspace` and `ci/ui-test.sh` pass: `writer.py` was run again with `shortcuts.py` after its Save As check took the name of the register, 267 checks. `KIT_ONLY=1 scripts/check-all.sh`, `ci/update-translations.sh --check`, `desk-parity --check-readme` and `msgfmt --check` on pt_BR pass.
+- `writer.py` run alone, in an X server of its own, loses the ã it types at its start, on `main` too. It passes after another script, as in CI. Not changed here.
+
+##### Risk of merging
+
+Medium. The fix of `enable` makes every command that `refresh` turns off really off in the menus and the keys of the tab, which it had not been since documents became tabs (M+ step 1). The whole UI suite passes with it. The labels of many menus now come from one place, and a few changed to match: Accept Change and Reject Change have access keys, and Spelling and Grammar is one label. Not compared with Pages, Numbers and Keynote 16.0 on the Mac: the session cannot reach it.
+
+##### Left undone
+
+- Ctrl+Return for Page Break, which `writer/86-commands` shows: B-127 (C1).
+- Delete Row, Header Rows and Sort Rows Ascending of `tables/86-commands`: B-136 and the rows of the survey of Numbers (C4).
+- Edit Slide Layout and Go to Slide of `slides/86-commands`: B-225 (C1) and B-152 (S1).
+- Sender Field › More Fields of the Mail Merge Field menu opens the More Fields of the recipient: GTK names a submenu by its label. It predates this change: B-245 (C1).
+- Part 8 (C1): what each command needs selected, and the context menus by kind.
+- The new strings in the 43 languages besides Brazilian Portuguese: B-244 (C1).
+
+##### Records updated
+
+`docs/decisions.md` (D-085), `docs/specs/B-168-command-register.md`, `docs/phases/C1.md`, `docs/backlog/deferred.tsv` (B-245), `po/`, and the records of pull request 480.
+
 #### Wrote each command once in a register, and made the keys and the Keyboard Shortcuts dialog from it (B-168, D-084) (#480)
 
 ##### What this changes

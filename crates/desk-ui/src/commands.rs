@@ -62,6 +62,102 @@ pub enum Needs {
     Slides,
 }
 
+/// What is selected, and what the document has, that a command can need
+/// (B-168 AC-9). The window makes it from the document in sight each time
+/// the selection or the document changes.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct State {
+    /// The cursor is in text: in the body, or in a text box, a header or
+    /// a note being edited.
+    pub in_text: bool,
+    /// Text is selected.
+    pub text: bool,
+    /// The objects selected.
+    pub objects: usize,
+    /// The groups among them.
+    pub groups: usize,
+    /// The locked ones among them.
+    pub locked: usize,
+    /// The clipboard holds something to paste.
+    pub clipboard: bool,
+    /// The document has comments or tracked changes.
+    pub comments: bool,
+    /// A tracked change is at the selection.
+    pub change: bool,
+    /// The pages of the document.
+    pub pages: u32,
+    /// The page templates are being edited as pages.
+    pub templates: bool,
+    /// The selected text has phonetic guide text.
+    pub phonetic: bool,
+    /// The selected object is a text box.
+    pub text_box: bool,
+}
+
+/// What must hold for a command to run, over the [`State`] (B-168 AC-9).
+/// The rows of the survey of Pages 16.0 whose place starts with "Menu
+/// state" are the reference (AC-11).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum When {
+    /// Text or objects are selected: Cut and Copy.
+    Selection,
+    /// Text is selected: the case commands, Highlight, the links.
+    Text,
+    /// The cursor is in text: the breaks, the fields, the notes.
+    InText,
+    /// The cursor is in text, or an object is selected: Comment.
+    Anchor,
+    /// The clipboard holds something: Paste.
+    Clipboard,
+    /// An object is selected.
+    Object,
+    /// A text box is selected: Set as Default Text Box Appearance.
+    TextBox,
+    /// Two objects or more are selected: Group.
+    Objects,
+    /// A group is selected: Ungroup.
+    Group,
+    /// An object that is not locked is selected: Lock.
+    Unlocked,
+    /// A locked object is selected: Unlock.
+    Locked,
+    /// A tracked change is at the selection: Accept and Reject Change.
+    Change,
+    /// The document has comments or changes to go to.
+    Comments,
+    /// The document has more than one page to go to.
+    Pages,
+    /// The selected text has phonetic guide text to remove.
+    Phonetic,
+    /// The page templates are not being edited: Image Gallery and Record
+    /// Audio, which a template does not take.
+    NoTemplates,
+}
+
+impl When {
+    /// Whether it holds in `state`.
+    pub fn holds(self, state: &State) -> bool {
+        match self {
+            When::Selection => state.text || state.objects > 0,
+            When::Text => state.text,
+            When::InText => state.in_text,
+            When::Anchor => state.in_text || state.objects > 0,
+            When::Clipboard => state.clipboard,
+            When::Object => state.objects > 0,
+            When::TextBox => state.text_box,
+            When::Objects => state.objects > 1,
+            When::Group => state.groups > 0,
+            When::Unlocked => state.objects > state.locked,
+            When::Locked => state.locked > 0,
+            When::Change => state.change,
+            When::Comments => state.comments,
+            When::Pages => state.pages > 1,
+            When::Phonetic => state.phonetic,
+            When::NoTemplates => !state.templates,
+        }
+    }
+}
+
 /// A command.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Command {
@@ -83,6 +179,8 @@ pub struct Command {
     pub section: Section,
     /// What the app must have for it.
     pub needs: Needs,
+    /// What must hold for it to run; none when nothing selected matters.
+    pub when: Option<When>,
 }
 
 impl Command {
@@ -102,6 +200,7 @@ impl Command {
             keys,
             section,
             needs,
+            when: None,
         }
     }
 
@@ -115,6 +214,7 @@ impl Command {
             keys: &[],
             section: Section::Windows,
             needs: Needs::Nothing,
+            when: None,
         }
     }
 
@@ -130,6 +230,14 @@ impl Command {
     /// when its label alone does not say it, as Page Break under Break.
     pub const fn named(self, name: &'static str) -> Self {
         Self { name, ..self }
+    }
+
+    /// The command, on only when `when` holds (B-168 AC-10).
+    pub const fn when(self, when: When) -> Self {
+        Self {
+            when: Some(when),
+            ..self
+        }
     }
 
     /// The command, with the name iWork 16.0 gives it.
@@ -163,6 +271,7 @@ impl Command {
             keys,
             section,
             needs,
+            when: None,
         }
     }
 }
@@ -384,7 +493,8 @@ pub const SHARED: &[Command] = &[
         &["<Control>e"],
         Panes,
         Pages,
-    ),
+    )
+    .when(When::Text),
     Command::run(
         "win.jump-to-selection",
         n_("Jump to the selection"),
@@ -442,9 +552,15 @@ pub const SHARED: &[Command] = &[
         Text,
         Nothing,
     ),
-    Command::run("win.cut", n_("Cut"), &["<Control>x"], Text, Pages).label(n_("Cu_t")),
-    Command::run("win.copy", n_("Copy"), &["<Control>c"], Text, Pages).label(n_("_Copy")),
-    Command::run("win.paste", n_("Paste"), &["<Control>v"], Text, Pages).label(n_("_Paste")),
+    Command::run("win.cut", n_("Cut"), &["<Control>x"], Text, Pages)
+        .label(n_("Cu_t"))
+        .when(When::Selection),
+    Command::run("win.copy", n_("Copy"), &["<Control>c"], Text, Pages)
+        .label(n_("_Copy"))
+        .when(When::Selection),
+    Command::run("win.paste", n_("Paste"), &["<Control>v"], Text, Pages)
+        .label(n_("_Paste"))
+        .when(When::Clipboard),
     // Ctrl+Shift+V is Paste Special in GNOME.
     Command::run(
         "win.paste-match-style",
@@ -453,7 +569,8 @@ pub const SHARED: &[Command] = &[
         Text,
         Pages,
     )
-    .label(n_("Paste and _Match Style")),
+    .label(n_("Paste and _Match Style"))
+    .when(When::Clipboard),
     Command::run(
         "win.select-all",
         n_("Select all"),
@@ -560,7 +677,8 @@ pub const SHARED: &[Command] = &[
         Text,
         Pages,
     )
-    .label(n_("Copy _Paragraph Style")),
+    .label(n_("Copy _Paragraph Style"))
+    .when(When::InText),
     Command::run(
         "win.copy-character-style",
         n_("Copy character style"),
@@ -568,7 +686,8 @@ pub const SHARED: &[Command] = &[
         Text,
         Pages,
     )
-    .label(n_("Copy C_haracter Style")),
+    .label(n_("Copy C_haracter Style"))
+    .when(When::InText),
     Command::run(
         "win.paste-style",
         n_("Paste style"),
@@ -614,7 +733,8 @@ pub const SHARED: &[Command] = &[
         Objects,
         Pages,
     )
-    .label(n_("Dupl_icate")),
+    .label(n_("Dupl_icate"))
+    .when(When::Object),
     // Ctrl+Shift+V is Paste Special in GNOME, so Choose… of Pages moves to
     // Ctrl+Alt+P, for picture.
     Command::run(
@@ -642,7 +762,8 @@ pub const SHARED: &[Command] = &[
         &["<Control><Shift>m"],
         Objects,
         Pages,
-    ),
+    )
+    .when(When::Object),
     Command::run(
         "win.bring-to-front",
         n_("Bring to front"),
@@ -650,7 +771,8 @@ pub const SHARED: &[Command] = &[
         Objects,
         Pages,
     )
-    .label(n_("Bring to _Front")),
+    .label(n_("Bring to _Front"))
+    .when(When::Object),
     Command::run(
         "win.bring-forward",
         n_("Bring forward"),
@@ -658,7 +780,8 @@ pub const SHARED: &[Command] = &[
         Objects,
         Pages,
     )
-    .label(n_("Bring _Forward")),
+    .label(n_("Bring _Forward"))
+    .when(When::Object),
     Command::run(
         "win.send-backward",
         n_("Send backward"),
@@ -666,7 +789,8 @@ pub const SHARED: &[Command] = &[
         Objects,
         Pages,
     )
-    .label(n_("Send _Backward")),
+    .label(n_("Send _Backward"))
+    .when(When::Object),
     Command::run(
         "win.send-to-back",
         n_("Send to back"),
@@ -674,7 +798,8 @@ pub const SHARED: &[Command] = &[
         Objects,
         Pages,
     )
-    .label(n_("Send to Bac_k")),
+    .label(n_("Send to Bac_k"))
+    .when(When::Object),
     Command::run(
         "win.group",
         n_("Group"),
@@ -682,7 +807,8 @@ pub const SHARED: &[Command] = &[
         Objects,
         Pages,
     )
-    .label(n_("_Group")),
+    .label(n_("_Group"))
+    .when(When::Objects),
     Command::run(
         "win.ungroup",
         n_("Ungroup"),
@@ -690,8 +816,11 @@ pub const SHARED: &[Command] = &[
         Objects,
         Pages,
     )
-    .label(n_("_Ungroup")),
-    Command::run("win.lock", n_("Lock"), &["<Control>l"], Objects, Pages).label(n_("_Lock")),
+    .label(n_("_Ungroup"))
+    .when(When::Group),
+    Command::run("win.lock", n_("Lock"), &["<Control>l"], Objects, Pages)
+        .label(n_("_Lock"))
+        .when(When::Unlocked),
     Command::run(
         "win.unlock",
         n_("Unlock"),
@@ -699,7 +828,8 @@ pub const SHARED: &[Command] = &[
         Objects,
         Pages,
     )
-    .label(n_("U_nlock")),
+    .label(n_("U_nlock"))
+    .when(When::Locked),
     Command::keys(
         n_("Nudge the selected objects"),
         &["Left", "Right", "Up", "Down"],
@@ -750,7 +880,8 @@ pub const SHARED: &[Command] = &[
         Container,
         Comments,
     )
-    .label(n_("Co_mment")),
+    .label(n_("Co_mment"))
+    .when(When::Anchor),
     Command::run(
         "win.next-comment",
         n_("Next comment"),
@@ -759,7 +890,8 @@ pub const SHARED: &[Command] = &[
         Comments,
     )
     .label(n_("Next Comment"))
-    .iwork(n_("Show Next Comment or Change")),
+    .iwork(n_("Show Next Comment or Change"))
+    .when(When::Comments),
     Command::run(
         "win.previous-comment",
         n_("Previous comment"),
@@ -768,7 +900,8 @@ pub const SHARED: &[Command] = &[
         Comments,
     )
     .label(n_("Previous Comment"))
-    .iwork(n_("Show Previous Comment or Change")),
+    .iwork(n_("Show Previous Comment or Change"))
+    .when(When::Comments),
     // The shortcuts approved on 14/11/2026: Ctrl+M for a new slide,
     // Ctrl+Shift+H to skip it and F5 to play (KGNM-11).
     Command::run(
@@ -820,21 +953,25 @@ pub const SHARED: &[Command] = &[
     Command::menu("win.insert-table", n_("_Table")),
     Command::menu("win.insert-text-box", n_("Te_xt Box")),
     Command::menu("win.insert-model", n_("3D _Object…")),
-    Command::menu("win.record-audio", n_("Record _Audio…")),
-    Command::menu("win.insert-image-gallery", n_("Image _Gallery")),
+    Command::menu("win.record-audio", n_("Record _Audio…")).when(When::NoTemplates),
+    Command::menu("win.insert-image-gallery", n_("Image _Gallery")).when(When::NoTemplates),
     Command::menu("win.insert-drawing", n_("Dra_wing")),
     Command::menu("win.insert-page-break", n_("_Page Break")).named(n_("Insert page break")),
-    Command::menu("win.insert-column-break", n_("_Column Break")).named(n_("Insert column break")),
+    Command::menu("win.insert-column-break", n_("_Column Break"))
+        .named(n_("Insert column break"))
+        .when(When::InText),
     Command::menu("win.insert-layout-break", n_("_Layout Break")).named(n_("Insert layout break")),
     Command::menu("win.insert-section-break", n_("_Section Break"))
         .named(n_("Insert section break")),
     Command::menu("win.captured-pages", n_("_Captured Pages…")),
     Command::menu("win.insert-auto-page-numbers", n_("_Auto Page Numbers…")),
-    Command::menu("win.insert-page-number", n_("Page _Number")),
-    Command::menu("win.insert-page-count", n_("Page Co_unt")),
-    Command::menu("win.insert-date", n_("_Date")).iwork(n_("Date & Time")),
+    Command::menu("win.insert-page-number", n_("Page _Number")).when(When::InText),
+    Command::menu("win.insert-page-count", n_("Page Co_unt")).when(When::InText),
+    Command::menu("win.insert-date", n_("_Date"))
+        .iwork(n_("Date & Time"))
+        .when(When::InText),
     Command::menu("win.insert-file-name", n_("_File Name")),
-    Command::menu("win.insert-note", n_("Foot_note")),
+    Command::menu("win.insert-note", n_("Foot_note")).when(When::InText),
     Command::menu("win.next-note", n_("Ne_xt Note")),
     Command::menu("win.previous-note", n_("Pre_vious Note")),
     Command::menu("win.update-toc", n_("Update Table of C_ontents")),
@@ -843,7 +980,9 @@ pub const SHARED: &[Command] = &[
         "win.inspector-tab::bookmarks",
         n_("Manage Bookmark _Suggestions"),
     ),
-    Command::menu("win.insert-link", n_("_Hyperlink")).iwork(n_("Add Link…")),
+    Command::menu("win.insert-link", n_("_Hyperlink"))
+        .iwork(n_("Add Link…"))
+        .when(When::Text),
     Command::menu("win.add-linked-text-box", n_("Add _Linked Text Box")),
     Command::menu("win.draw-with-pen", n_("Pe_n")).iwork(n_("Draw with Pen")),
     Command::menu("win.insert-connection", n_("Connection L_ine"))
@@ -866,22 +1005,25 @@ pub const SHARED: &[Command] = &[
     Command::menu(
         "win.distribute-objects('horizontally')",
         n_("_Horizontally"),
-    ),
-    Command::menu("win.distribute-objects('vertically')", n_("_Vertically")),
-    Command::menu("win.flip-horizontal", n_("Flip _Horizontally")),
-    Command::menu("win.flip-vertical", n_("Flip _Vertically")),
-    Command::menu("win.make-editable", n_("Make _Editable")),
-    Command::menu("win.smooth-path", n_("Smoo_th Path")),
-    Command::menu("win.sharpen-path", n_("Sha_rpen Path")),
+    )
+    .when(When::Object),
+    Command::menu("win.distribute-objects('vertically')", n_("_Vertically")).when(When::Object),
+    Command::menu("win.flip-horizontal", n_("Flip _Horizontally")).when(When::Object),
+    Command::menu("win.flip-vertical", n_("Flip _Vertically")).when(When::Object),
+    Command::menu("win.make-editable", n_("Make _Editable")).when(When::Object),
+    Command::menu("win.smooth-path", n_("Smoo_th Path")).when(When::Object),
+    Command::menu("win.sharpen-path", n_("Sha_rpen Path")).when(When::Object),
     Command::menu(
         "win.reset-text-handles",
         n_("_Reset Text and Object Handles"),
-    ),
-    Command::menu("win.unmask", n_("Un_mask")),
-    Command::menu("win.break-apart", n_("Break Apart")),
-    Command::menu("win.save-to-my-shapes", n_("Save to My Shapes…")),
+    )
+    .when(When::Object),
+    Command::menu("win.unmask", n_("Un_mask")).when(When::Object),
+    Command::menu("win.break-apart", n_("Break Apart")).when(When::Object),
+    Command::menu("win.save-to-my-shapes", n_("Save to My Shapes…")).when(When::Object),
     Command::menu("win.move-to-master", n_("Move to Section _Master"))
-        .iwork(n_("Move Object to Section Layout")),
+        .iwork(n_("Move Object to Section Layout"))
+        .when(When::Object),
     Command::menu("win.move-to-page", n_("Move to _Page")),
     Command::menu(
         "win.background-selectable",
@@ -893,8 +1035,8 @@ pub const SHARED: &[Command] = &[
     )
     .iwork(n_("Make Layout Objects Selectable")),
     // Desk Writer gives Highlight its key.
-    Command::menu("win.insert-highlight", n_("_Highlight")),
-    Command::menu("win.remove-comments", n_("_Remove Highlights and Comments")),
+    Command::menu("win.insert-highlight", n_("_Highlight")).when(When::Text),
+    Command::menu("win.remove-comments", n_("_Remove Highlights and Comments")).when(When::Text),
     Command::menu("win.delete-page", n_("Delete _Page…")),
     Command::menu("win.none", n_("No Guesses Found")),
     Command::menu("win.field-date-update", n_("_Automatically Update on Open")),
@@ -907,21 +1049,22 @@ pub const SHARED: &[Command] = &[
     Command::menu("win.field-merge-own-card", n_("Fill With _My Card")),
     Command::menu("win.field-merge-single-line", n_("Single _Line Address")),
     Command::menu("win.fonts", n_("_Fonts…")),
-    Command::menu("win.phonetic-guide", n_("P_honetic Guide Text…")),
+    Command::menu("win.phonetic-guide", n_("P_honetic Guide Text…")).when(When::Text),
     Command::menu(
         "win.remove-phonetic-guide",
         n_("_Remove Phonetic Guide Text"),
-    ),
+    )
+    .when(When::Phonetic),
     Command::menu("win.track-changes", n_("_Track Changes")),
-    Command::menu("win.accept-change", n_("Acc_ept Change")),
-    Command::menu("win.reject-change", n_("Re_ject Change")),
+    Command::menu("win.accept-change", n_("Acc_ept Change")).when(When::Change),
+    Command::menu("win.reject-change", n_("Re_ject Change")).when(When::Change),
     Command::menu("win.accept-all-changes", n_("_Accept All Changes")),
     Command::menu("win.reject-all-changes", n_("_Reject All Changes")),
     Command::menu("win.save-final", n_("_Save a Copy as Final…")),
     Command::menu("win.convert-quotes", n_("Convert _Quotes")),
-    Command::menu("win.make-upper-case", n_("Make _Upper Case")),
-    Command::menu("win.make-lower-case", n_("Make _Lower Case")),
-    Command::menu("win.capitalize", n_("_Capitalize")),
+    Command::menu("win.make-upper-case", n_("Make _Upper Case")).when(When::Text),
+    Command::menu("win.make-lower-case", n_("Make _Lower Case")).when(When::Text),
+    Command::menu("win.capitalize", n_("_Capitalize")).when(When::Text),
     Command::menu(
         "win.check-spelling-while-typing",
         n_("Check Spelling While _Typing"),
@@ -944,12 +1087,13 @@ pub const SHARED: &[Command] = &[
     Command::menu(
         "win.default-text-box",
         n_("Set as Default _Text Box Appearance"),
-    ),
+    )
+    .when(When::TextBox),
     Command::menu("win.connection-lines", n_("Show Co_nnection Lines")),
     Command::menu("win.go-to-slide('first')", n_("_First Slide")),
     Command::menu("win.go-to-slide('last')", n_("_Last Slide")),
-    Command::menu("win.go-to-page-end('first')", n_("_First Page")),
-    Command::menu("win.go-to-page-end('last')", n_("_Last Page")),
+    Command::menu("win.go-to-page-end('first')", n_("_First Page")).when(When::Pages),
+    Command::menu("win.go-to-page-end('last')", n_("_Last Page")).when(When::Pages),
     Command::menu("win.zoom('selection')", n_("Zoom to _Selection")),
     Command::menu("win.zoom('content')", n_("Zoom to Fit _Content")),
     Command::menu("win.auto-center", n_("_Auto-Center")),
@@ -985,10 +1129,10 @@ pub const SHARED: &[Command] = &[
     Command::menu("thumbs.select-all", n_("Select _All")),
     Command::menu("win.page-layout('one')", n_("_One Page")),
     Command::menu("win.page-layout('two')", n_("_Two Pages")),
-    Command::menu("win.combine-shapes('unite')", n_("Unite Shapes")),
-    Command::menu("win.combine-shapes('intersect')", n_("Intersect Shapes")),
-    Command::menu("win.combine-shapes('subtract')", n_("Subtract Shapes")),
-    Command::menu("win.combine-shapes('exclude')", n_("Exclude Shapes")),
+    Command::menu("win.combine-shapes('unite')", n_("Unite Shapes")).when(When::Objects),
+    Command::menu("win.combine-shapes('intersect')", n_("Intersect Shapes")).when(When::Objects),
+    Command::menu("win.combine-shapes('subtract')", n_("Subtract Shapes")).when(When::Objects),
+    Command::menu("win.combine-shapes('exclude')", n_("Exclude Shapes")).when(When::Objects),
     Command::menu("win.ignore-spelling", n_("_Ignore Spelling")),
     Command::menu("win.learn-spelling", n_("_Learn Spelling")),
     Command::menu("win.never-hyphenate", n_("Never _Hyphenate")),
@@ -1002,8 +1146,8 @@ pub const SHARED: &[Command] = &[
     // are its values, under its label, or named by what they go to.
     Command::menu("win.zoom", n_("_Zoom")),
     Command::menu("win.align", n_("_Alignment")),
-    Command::menu("win.align-objects", n_("_Align Objects")),
-    Command::menu("win.mask-with-shape", n_("Mask with S_hape")),
+    Command::menu("win.align-objects", n_("_Align Objects")).when(When::Object),
+    Command::menu("win.mask-with-shape", n_("Mask with S_hape")).when(When::Object),
     Command::menu("win.author-color", n_("_Author Color")),
     Command::menu("win.markup", n_("Change _Markup")),
     Command::menu("win.insert-chart-kind", n_("C_hart")),
@@ -1113,6 +1257,24 @@ impl Profile {
             "{action} is not in the register"
         );
         gio::MenuItem::new(Some(label), Some(action))
+    }
+
+    /// The rules of the actions of the window, by the name of the action
+    /// without its prefix: that of a command of the app that runs it, with
+    /// any value (B-168 AC-10).
+    pub fn rules(&self) -> std::collections::HashMap<String, When> {
+        let mut out = std::collections::HashMap::new();
+        for command in self.commands() {
+            if let Some(when) = command.when
+                && let Some((action, _)) = command
+                    .action
+                    .and_then(|a| gio::Action::parse_detailed_name(a).ok())
+                && let Some(name) = action.strip_prefix("win.")
+            {
+                out.entry(name.to_owned()).or_insert(when);
+            }
+        }
+        out
     }
 
     /// The title of the section of what its documents hold.
@@ -1239,6 +1401,20 @@ pub fn problems(profile: &Profile) -> Vec<String> {
             if commands[..i].iter().any(|c| c.action == Some(action)) {
                 out.push(format!("{action} is in the register twice"));
             }
+            // One action is on or off by one rule, whatever its value.
+            let name = |a: &str| {
+                gtk::gio::Action::parse_detailed_name(a)
+                    .ok()
+                    .map(|(n, _)| n)
+            };
+            if command.when.is_some()
+                && commands[..i].iter().any(|c| {
+                    c.when.is_some_and(|w| Some(w) != command.when)
+                        && c.action.and_then(name) == name(action)
+                })
+            {
+                out.push(format!("{action} has two rules"));
+            }
         }
         for key in command.keys {
             if parse(key).is_none() {
@@ -1330,6 +1506,10 @@ mod tests {
             Section::Text,
             Needs::Nothing,
         )];
+        static TWO_RULES: &[Command] = &[
+            Command::menu("win.value('a')", "A").when(When::Text),
+            Command::menu("win.value('b')", "B").when(When::Object),
+        ];
         static ONE_KEY: &[Command] = &[
             Command::run(
                 "win.one",
@@ -1363,7 +1543,154 @@ mod tests {
             ["win.again is in the register twice"]
         );
         assert!(problems(&with(OVER)).is_empty());
+        assert_eq!(problems(&with(TWO_RULES)), ["win.value('b') has two rules"]);
         assert_eq!(problems(&with(ONE_KEY)), ["one key runs One and Two"]);
         assert!(problems(&with(TAKES)).is_empty());
+    }
+
+    /// The kinds of selection of the survey of Pages 16.0 that the rules
+    /// answer, as the state the window makes for each.
+    fn surveyed(selection: &str) -> Option<State> {
+        let one = State {
+            pages: 1,
+            ..State::default()
+        };
+        Some(match selection {
+            "the pointer in the text" => State {
+                in_text: true,
+                ..one
+            },
+            "a word selected" => State {
+                in_text: true,
+                text: true,
+                ..one
+            },
+            "nothing selected in a page layout document" => one,
+            "a page template being edited" => State {
+                templates: true,
+                ..one
+            },
+            _ => return None,
+        })
+    }
+
+    /// The action of the window that an item of a menu of Pages runs, by
+    /// the item and the menu it is in.
+    fn surveyed_action(menu: &str, item: &str) -> Option<&'static str> {
+        if menu.ends_with("Add Link") {
+            return Some("insert-link");
+        }
+        if menu.ends_with("Align Objects") {
+            return Some("align-objects");
+        }
+        if menu.ends_with("Distribute Objects") {
+            return ["Horizontally", "Vertically"]
+                .contains(&item)
+                .then_some("distribute-objects");
+        }
+        Some(match item {
+            "Cut" => "cut",
+            "Copy" => "copy",
+            "Paste" => "paste",
+            "Paste and Match Style" => "paste-match-style",
+            "Duplicate Selection" => "duplicate-objects",
+            "Accept Change" => "accept-change",
+            "Reject Change" => "reject-change",
+            "Remove Highlights and Comments" => "remove-comments",
+            "Use Selection for Find" => "use-selection-for-find",
+            "Make Upper Case" => "make-upper-case",
+            "Make Lower Case" => "make-lower-case",
+            "Capitalize" => "capitalize",
+            "Highlight" => "insert-highlight",
+            "Comment" => "insert-comment",
+            "Make Editable" => "make-editable",
+            "Reset Text and Object Handles" => "reset-text-handles",
+            "Break Apart" => "break-apart",
+            "Save to My Shapes" => "save-to-my-shapes",
+            "Unite Shapes" | "Intersect Shapes" | "Subtract Shapes" | "Exclude Shapes" => {
+                "combine-shapes"
+            }
+            "Make Sharp Point" => "sharpen-path",
+            "Make Smooth Point" => "smooth-path",
+            "Edit Mask" => "mask-with-shape",
+            "Reset Mask" => "unmask",
+            "Phonetic Guide Text…" => "phonetic-guide",
+            "Remove Phonetic Guide Text" => "remove-phonetic-guide",
+            "Bring Forward" => "bring-forward",
+            "Bring to Front" => "bring-to-front",
+            "Send Backward" => "send-backward",
+            "Send to Back" => "send-to-back",
+            "Flip Horizontally" => "flip-horizontal",
+            "Flip Vertically" => "flip-vertical",
+            "Lock" => "lock",
+            "Unlock" => "unlock",
+            "Group" => "group",
+            "Ungroup" => "ungroup",
+            "Move Object to Section Layout" | "Move Objects to Section Layout" => "move-to-master",
+            "Show Next Comment or Change" => "next-comment",
+            "Show Previous Comment or Change" => "previous-comment",
+            "First Page" | "Last Page" => "go-to-page-end",
+            "Column Break" => "insert-column-break",
+            "Page Number" => "insert-page-number",
+            "Page Count" => "insert-page-count",
+            "Date & Time" => "insert-date",
+            "Footnote" => "insert-note",
+            "Image Gallery" => "insert-image-gallery",
+            "Record Audio" => "record-audio",
+            "Copy Style" => "copy-paragraph-style",
+            "Set as Default Text Box Appearance" => "default-text-box",
+            _ => return None,
+        })
+    }
+
+    #[test]
+    fn b168_ac11_the_rules_turn_commands_on_and_off_as_pages_does() {
+        // Each row of the state of the menus of Pages 16.0 for a kind of
+        // selection the rules answer, whose item runs a command with a
+        // rule, says whether the item is on or off; the rule says the
+        // same, and B-135 no longer owns the row (PXV-62).
+        let rules = crate::profile::tests::profile("Pages", ContainerKind::Pages).rules();
+        let survey = std::fs::read_to_string(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../corpus/pages-survey.tsv"
+        ))
+        .unwrap();
+        let mut checked = 0;
+        let mut wrong = Vec::new();
+        for line in survey.lines().filter(|l| l.starts_with("PS-")) {
+            let row: Vec<&str> = line.split('\t').collect();
+            let (id, place, item, scope, backlog) = (row[0], row[1], row[2], row[4], row[9]);
+            let Some(rest) = place.strip_prefix("Menu state with ") else {
+                continue;
+            };
+            let Some((selection, menu)) = rest.split_once(": ") else {
+                continue;
+            };
+            let (Some(state), "In") = (surveyed(selection), scope) else {
+                continue;
+            };
+            let Some((name, said)) = item.split_once(" (") else {
+                continue;
+            };
+            let on = match said.split([',', ':', ')']).next() {
+                Some("on") => true,
+                Some("off") => false,
+                _ => continue,
+            };
+            let Some(action) = surveyed_action(menu, name) else {
+                continue;
+            };
+            let Some(&when) = rules.get(action) else {
+                continue;
+            };
+            checked += 1;
+            if when.holds(&state) != on {
+                wrong.push(format!("{id}: {name} {on} with {selection}, {when:?}"));
+            } else if backlog == "B-135" {
+                wrong.push(format!("{id} is answered, and B-135 still owns it"));
+            }
+        }
+        assert_eq!(wrong, Vec::<String>::new());
+        assert!(checked >= 100, "{checked}");
     }
 }
