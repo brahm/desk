@@ -4350,6 +4350,51 @@ paragraph, and objects on a second page.
 
 ### 2026-12-20
 
+#### Turned the commands of objects off by their kind, number and place, as Pages does (B-168, B-135, D-087) (#483)
+
+##### What this changes
+
+Part 8 of phase C1, second step: the commands of objects turn off by the kind, the number and the place of the objects selected, as the menus of Pages 16.0 do (B-135, B-168 step 4).
+
+- `commands::State` now counts, among the objects selected, the shapes, the shapes of several parts, the images and the masked ones, those that can be flipped, and those in a line of the text. It also says whether the selection could pass an object in front of it or behind it in the order of the document.
+- `TextEditor::selected_object_state` fills that part of the state in one pass, and stops at once when no object is selected.
+- New rules: Bring Forward and Bring to Front need an object in front to pass, Send Backward and Send to Back one behind. Flip needs an object that can be flipped. Unite, Intersect, Subtract and Exclude need two shapes and nothing else, Reset Text and Object Handles shapes and nothing else. Make Editable, Save to My Shapes, Make Sharp Point and Make Smooth Point need one shape. Break Apart needs a shape of several parts, Mask with Shape one image, Unmask a masked image. Lock turns off for an object in a line of the text, Comment needs the cursor in text or one object, and Section Break, Bookmark and the table of contents turn off with an object selected.
+- The test of the survey now reads 21 more kinds of selection. A row that another item of the backlog owns is left to that item.
+- 247 rows of `corpus/pages-survey.tsv` move from B-135 to same. Ten rows go to B-124, below.
+
+##### Inventory rows and decisions
+
+- B-168, `docs/specs/B-168-command-register.md`: AC-11 for the objects by kind, step 4 of the spec.
+- B-135: 89 rows stay open, for the tables (step 5), the commands Desk lacks (the chart items, Remove Background, the placeholders, the alignment of text with objects) and Page Break.
+- B-124 takes ten rows, where Desk does less than Pages for a reason of its own: Make Editable and Save to My Shapes take one shape, Make Sharp Point and Make Smooth Point change the whole path, and Lock stays on for an object that moves with the text.
+- D-087 (assumed), below.
+
+##### Decisions assumed
+
+- D-087. An order command turns off where Arrange would move nothing, over the order of the whole document, as Desk's Arrange works. Lock turns off only for an object in a line of the text. Pages turns it off for an object that moves with the text too, but Desk has no Move with Text or Stay on Page to choose until B-124, so an imported object anchored to a paragraph could not be locked at all. Make Editable and Save to My Shapes need one shape, as Desk does them for one. Page Break keeps no rule, as the Add Page button runs it with an object selected.
+
+##### How it was tested
+
+- `b168_ac11_the_rules_turn_commands_on_and_off_as_pages_does` now checks 25 kinds of selection: every row with a rule gives on or off as Pages does, and none still with B-135.
+- New `b168_ac10_the_order_commands_follow_the_place_of_the_object`: with two shapes, Bring Forward is off for the front one, Send Backward for the back one, and the combining commands turn on with both.
+- `cargo fmt`, `cargo clippy -D warnings` on the workspace, the unit tests of `desk-ui` (347) and the apps, and `ci/ui-test.sh`: 448 checks pass. After the review, Lock and the order were changed; the unit tests and `ci/ui-test.sh shortcuts writer slides` ran again. `KIT_ONLY=1 scripts/check-all.sh` passes.
+- Security review: the change reads the document and the selection in memory. No trust boundary is touched.
+
+##### Risk of merging
+
+Low. A command turns off only where it would do nothing or where Pages turns it off. The order commands read the order of the whole document, so with an object on another page in front, Bring Forward stays on, as Desk's Arrange moves past it.
+
+##### Left undone
+
+- 89 rows of B-135 stay in C1: the tables (step 5 of B-168), and the commands Desk lacks, which come with the phase of their function.
+- Ten rows go to B-124 (C2): Lock for objects that move with the text, Make Editable and Save to My Shapes with two shapes, and Make Sharp Point and Make Smooth Point without editing points.
+- The context menus by kind stay in C1 (step 6 of B-168).
+- Not validated on the Mac.
+
+##### Records updated
+
+`corpus/pages-survey.tsv`, `corpus/code-validation.tsv`, `docs/backlog/deferred.tsv` (B-124), `docs/decisions.md` (D-087), `docs/specs/B-168-command-register.md`, `docs/dashboard/reviews.tsv`.
+
 #### Turned commands off by what is selected, as Pages does with text and with nothing selected (B-168, B-135, D-086) (#482)
 
 ##### What this changes

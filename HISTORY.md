@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Turned the commands of objects off by their kind, number and place, as Pages does (B-168, B-135, D-087) (#483)
 * Turned commands off by what is selected, as Pages does with text and with nothing selected (B-168, B-135, D-086) (#482)
 
 ## Changes in nightly (2026-12-20)
