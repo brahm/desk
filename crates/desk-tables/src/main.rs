@@ -14,7 +14,7 @@ mod menus;
 mod shortcuts;
 
 use desk_ui::gtk::glib;
-use desk_ui::{AppInfo, ContainerKind, Keys, Level, Profile};
+use desk_ui::{AppInfo, ContainerKind, Keys, Level, Profile, Setting};
 
 const APP: AppInfo = AppInfo {
     id: "br.com.brahm.Desk.Tables",
@@ -51,6 +51,11 @@ static PROFILE: Profile = Profile {
     levels: &[Level::Format, Level::Data, Level::Sheet],
     area: Some(area::SheetsArea::blank),
     shortcuts: shortcuts::SECTIONS,
+    settings: &[
+        Setting::NewSpreadsheets,
+        Setting::HeaderNamesAsLabels,
+        Setting::CellSuggestions,
+    ],
 };
 
 fn main() -> glib::ExitCode {

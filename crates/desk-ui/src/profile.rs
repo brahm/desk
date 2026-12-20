@@ -12,6 +12,7 @@
 
 use crate::app_area::NewArea;
 use crate::inspector::Level;
+use crate::preferences::Setting;
 use crate::shortcuts::Section;
 use crate::{AppInfo, Opener};
 
@@ -55,6 +56,9 @@ pub struct Profile {
     /// The sections of its Keyboard Shortcuts dialog; empty for the ones
     /// of the text editor (B-165 AC-11).
     pub shortcuts: &'static [Section],
+    /// The rows and the pages of the Preferences that only this app has
+    /// (B-153 AC-1).
+    pub settings: &'static [Setting],
 }
 
 impl Profile {
@@ -87,6 +91,7 @@ pub(crate) mod tests {
             },
             area: None,
             shortcuts: &[],
+            settings: &[],
         }
     }
 
