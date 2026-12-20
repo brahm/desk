@@ -60,8 +60,8 @@ features. See [docs/dashboard](../docs/dashboard/README.md).
 The manuals live in the GitHub wiki, written in
 [docs/wiki](../docs/wiki/README.md) with their clips. The old address of
 the manual of Desk Writer on this site, `manual/writer/`, now sends the
-reader to it. Until `docs/wiki` is copied to the wiki, the site links to
-the pages in the repository (B-230).
+reader to it. The Wiki workflow copies `docs/wiki` to the wiki on each
+push to `main` that changes it.
 
 ## Translations
 
