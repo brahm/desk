@@ -197,11 +197,12 @@ impl Document {
     }
 
     /// Checks that the document has the place an object is anchored to: a
-    /// sheet of its own in a spreadsheet, and anything but a sheet in
-    /// another document.
+    /// sheet of its own or the text of another object in a spreadsheet,
+    /// and anything but a sheet in another document.
     pub(crate) fn check_anchor(&self, object: &Object) -> Result<(), ModelError> {
         match (object.anchor, self.is_spreadsheet()) {
             (Anchor::Sheet(sheet), true) => self.sheet_index(sheet).map(drop),
+            (Anchor::InText, true) => Ok(()),
             (Anchor::Sheet(_), false) | (_, true) => Err(ModelError::WrongAnchor(object.id)),
             (_, false) => Ok(()),
         }
@@ -268,7 +269,7 @@ impl Edit {
             index: index + 1,
             sheet: new,
         })?;
-        let objects: Vec<Object> = self
+        let mut objects: Vec<Object> = self
             .document()
             .sheet_objects(id)
             .into_iter()
@@ -277,6 +278,9 @@ impl Edit {
                 ..o.clone()
             })
             .collect();
+        // With the objects in their texts and cells (W106).
+        let nested = self.document().objects_in_texts_of(&objects);
+        objects.extend(nested);
         self.add_copies(&objects)?;
         Ok(copy)
     }
@@ -299,12 +303,15 @@ impl Edit {
             .into_iter()
             .cloned()
             .collect();
+        let inner = crate::objects_in_texts(&on_it);
         for object in on_it {
             if let ObjectKind::TextBox(text) = &object.kind {
                 self.unlink_text_box(object.id, text)?;
             }
             self.remove_object(object.id)?;
         }
+        // And those in their texts and cells, which nothing holds now.
+        self.remove_unmarked_objects(&inner)?;
         self.apply(Op::RemoveSheet { sheet: id })
     }
 
@@ -454,10 +461,15 @@ impl Edit {
         objects: &[Object],
     ) -> Result<Vec<NodeId>, ModelError> {
         let anchor = self.document().surface_anchor(surface)?;
+        // Those in the texts of others keep their place there (W106).
         let objects: Vec<Object> = objects
             .iter()
             .map(|o| Object {
-                anchor,
+                anchor: if o.anchor == Anchor::InText {
+                    Anchor::InText
+                } else {
+                    anchor
+                },
                 ..o.clone()
             })
             .collect();
@@ -714,6 +726,66 @@ mod tests {
             .unwrap();
         assert_eq!(editor.document().sheets().unwrap().len(), 2);
         assert!(editor.document().sheet_objects(second).is_empty());
+        editor.undo().unwrap();
+        assert_eq!(editor.document(), &before);
+    }
+
+    #[test]
+    fn b166_ac9_objects_in_the_cells_of_a_table_go_with_its_sheet() {
+        let mut editor = spreadsheet();
+        let first = first_sheet(&editor);
+        let table = editor.document().sheet_objects(first)[0].id;
+        let shape = editor
+            .edit("Put in a cell", |edit| {
+                let id = edit.new_id();
+                let mut shape = rectangle(id, 0.0);
+                shape.anchor = Anchor::Sheet(first);
+                edit.add_object(shape)?;
+                edit.put_object_in_cell(id, table, (1, 1))?;
+                Ok(id)
+            })
+            .unwrap();
+        assert_eq!(
+            editor.document().cell_object_marks().get(&shape),
+            Some(&(table, (1, 1)))
+        );
+        assert_eq!(editor.document().sheet_objects(first).len(), 1);
+        let in_cell = |editor: &Editor, sheet: NodeId| {
+            let document = editor.document();
+            let table = document.sheet_objects(sheet)[0].id;
+            document
+                .cell_object_marks()
+                .into_iter()
+                .filter(|(_, (holder, _))| *holder == table)
+                .map(|(id, _)| id)
+                .collect::<Vec<_>>()
+        };
+        let copy = editor
+            .edit("Duplicate", |edit| edit.duplicate_sheet(first, "(cópia)"))
+            .unwrap();
+        let copied = in_cell(&editor, copy);
+        assert_eq!(copied.len(), 1);
+        assert_ne!(copied[0], shape);
+        let other = editor
+            .edit("Add", |edit| edit.add_sheet(None, "Planilha", "Tabela"))
+            .unwrap();
+        let given: Vec<Object> = [table, shape]
+            .iter()
+            .map(|&id| editor.document().objects().get(id).unwrap().clone())
+            .collect();
+        let pasted = editor
+            .edit("Paste", |edit| {
+                edit.paste_objects_on(Surface::Sheet(other), &given)
+            })
+            .unwrap();
+        assert_eq!(pasted.len(), 1);
+        assert_eq!(editor.document().sheet_objects(other).len(), 2);
+        let before = editor.document().clone();
+        let count = before.objects().len();
+        editor
+            .edit("Delete", |edit| edit.delete_sheet(copy))
+            .unwrap();
+        assert_eq!(editor.document().objects().len(), count - 2);
         editor.undo().unwrap();
         assert_eq!(editor.document(), &before);
     }
