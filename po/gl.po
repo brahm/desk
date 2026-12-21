@@ -776,7 +776,7 @@ msgstr "_Mover á dereita"
 #: crates/desk-ui/src/thumbnails.rs:613 crates/desk-ui/src/window.rs:2996
 #: crates/desk-ui/src/window.rs:3786
 msgid "_Delete"
-msgstr "_Eliminar"
+msgstr "Elimina_r"
 
 #: crates/desk-tables/src/main.rs:141
 msgid "Move _Up"
@@ -7765,6 +7765,9 @@ msgstr "Substituír…"
 msgid "Another file, in the same place"
 msgstr "Outro ficheiro, no mesmo lugar"
 
+msgid "Replace _Image…"
+msgstr "_Substituír a imaxe…"
+
 #: crates/desk-ui/src/replace_file.rs:63
 msgid "Replace the Image"
 msgstr "Substituír a imaxe"
@@ -8401,7 +8404,7 @@ msgstr "Non se atoparon formas"
 
 #: crates/desk-ui/src/shape_popover.rs:299 crates/desk-ui/src/templates.rs:515
 msgid "_Rename…"
-msgstr "_Renomear…"
+msgstr "Ren_omear…"
 
 #: crates/desk-ui/src/shortcuts.rs:15
 msgid "Windows"

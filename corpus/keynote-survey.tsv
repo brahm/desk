@@ -822,7 +822,7 @@ KS-0785	Context menu: text box and shape	Add to Playground…	-	Out	S100	-	-	-	o
 KS-0786	Context menu: image	The items of order, alignment and editing of the shape	-	In	KOBJ-04 S110 S111	mapped	C2	Context menu > Arrange	planned	rule	-	-
 KS-0787	Context menu: image	Add Link (submenu)	-	In	KLNK-01 S202	mapped	C3	-	planned	rule	-	-
 KS-0788	Context menu: image	Reapply Slide Layout to Object	-	In	KMES-02 S055	mapped	S1	-	planned	rule	-	-
-KS-0789	Context menu: image	Edit Mask, Reset Mask, Replace (submenu)	-	In	KOBJ-01 S095	mapped	C2	-	planned	rule	-	-
+KS-0789	Context menu: image	Edit Mask, Reset Mask, Replace (submenu)	-	In	KOBJ-01 S095	mapped	C2	-	planned	rule	-	Replace Image… is in the context menu of objects of Desk Slides since B-248; Edit Mask and Reset Mask come with this row
 KS-0790	Context menu: image	Remove Watermarks	-	Out	S199	-	-	-	out	rule	-	-
 KS-0791	Context menu: image	Edit in Pixelmator Pro, Generate from Image, Super Resolution	-	Out	S099	-	-	-	out	rule	-	-
 KS-0792	Context menu: image	Remove Background, Reset Background	-	In	KOBJ-01 S096	mapped	C2	-	planned	rule	-	-

@@ -760,7 +760,7 @@ msgstr "_Bikoiztu orria"
 
 #: crates/desk-tables/src/main.rs:137 crates/desk-ui/src/commands.rs:808
 msgid "Re_name…"
-msgstr "_Aldatu izena…"
+msgstr "Aldat_u izena…"
 
 #: crates/desk-tables/src/main.rs:138
 msgid "Move _Left"
@@ -776,7 +776,7 @@ msgstr "Eraman _eskuinera"
 #: crates/desk-ui/src/thumbnails.rs:613 crates/desk-ui/src/window.rs:2996
 #: crates/desk-ui/src/window.rs:3786
 msgid "_Delete"
-msgstr "E_zabatu"
+msgstr "Ez_abatu"
 
 #: crates/desk-tables/src/main.rs:141
 msgid "Move _Up"
@@ -788,7 +788,7 @@ msgstr "Eraman _behera"
 
 #: crates/desk-tables/src/main.rs:145
 msgid "Move to the _Previous Sheet"
-msgstr "Eraman _aurreko orrira"
+msgstr "_Eraman aurreko orrira"
 
 #: crates/desk-tables/src/main.rs:147
 msgid "Move to the _Next Sheet"
@@ -7775,6 +7775,9 @@ msgstr "Ordeztu…"
 msgid "Another file, in the same place"
 msgstr "Beste fitxategi bat, leku berean"
 
+msgid "Replace _Image…"
+msgstr "O_rdeztu irudia…"
+
 #: crates/desk-ui/src/replace_file.rs:63
 msgid "Replace the Image"
 msgstr "Ordeztu irudia"
@@ -8410,7 +8413,7 @@ msgstr "Ez da formarik aurkitu"
 
 #: crates/desk-ui/src/shape_popover.rs:299 crates/desk-ui/src/templates.rs:515
 msgid "_Rename…"
-msgstr "_Aldatu izena…"
+msgstr "Alda_tu izena…"
 
 #: crates/desk-ui/src/shortcuts.rs:15
 msgid "Windows"

@@ -7733,6 +7733,9 @@ msgstr "החלפה…"
 msgid "Another file, in the same place"
 msgstr "קובץ אחר, באותו מקום"
 
+msgid "Replace _Image…"
+msgstr "_החלפת התמונה…"
+
 #: crates/desk-ui/src/replace_file.rs:63
 msgid "Replace the Image"
 msgstr "החלפת התמונה"

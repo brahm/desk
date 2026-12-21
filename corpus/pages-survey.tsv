@@ -1618,7 +1618,7 @@ PS-1589	Context: image	Cut, Copy, Paste, Duplicate	-	In	OBJ-22	Cut, Copy, Paste,
 PS-1590	Context: image	Lock	-	In	OBJ-32	Arrange tab > Locked; Search Commands > Lock	moved	test	-	Not in the context menu
 PS-1591	Context: image	Add Link: Webpage, Email, Phone Number, Bookmark	-	In	EST-25	Arrange tab > Link	differs	screen	B-127	Not in the context menu, and no link to a phone number
 PS-1592	Context: image	Edit Mask; Reset Mask (off with the mask unchanged)	-	In	OBJ-04	Image tab > Mask; Search Commands > Unmask	moved	test	-	Not in the context menu
-PS-1593	Context: image	Replace > Choose File	-	In	OBJ-02	File > Replace…	moved	test	-	Not in the context menu
+PS-1593	Context: image	Replace > Choose File	-	In	OBJ-02	Replace Image… of the context menu of objects; File > Replace… of the Image tab	same	test	-	The item of mockup 66 (b248_the_context_menus_have_what_mockups_66_draw), which opens the same chooser as the Image tab
 PS-1594	Context: image	Replace > Search Content Hub	-	Out	-	-	out	rule	-	Content online of 16.0 (D-004)
 PS-1595	Context: image	Remove Watermarks (off)	-	In	OBJ-02	-	unchecked	none	B-133	The item was off on the Mac and was not tried: what it does is not known yet
 PS-1596	Context: image	Remove Background; Reset Background (off)	-	In	OBJ-06	Image tab > Instant Alpha > Take Out a Color; Restore Colors	moved	test	-	Not in the context menu

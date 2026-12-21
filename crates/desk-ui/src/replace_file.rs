@@ -38,8 +38,9 @@ pub fn row(editor: EditorOf, replaced: Replaced) -> crate::compact::ActionRow {
 }
 
 /// Asks for the file, and replaces the file of the selected object with
-/// it; says so when it cannot be read.
-fn choose(widget: &gtk::Button, editor: EditorOf, replaced: Replaced) {
+/// it; says so when it cannot be read. Replace Image… of the context menu
+/// of an image runs it too, from the window.
+pub(crate) fn choose(widget: &impl IsA<gtk::Widget>, editor: EditorOf, replaced: Replaced) {
     let filters = match replaced {
         Replaced::Picture => crate::bullet_pictures::document_picture_filters(false),
         Replaced::Media => {

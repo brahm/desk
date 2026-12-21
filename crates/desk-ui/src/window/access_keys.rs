@@ -30,7 +30,7 @@ const SLIDES: Profile = crate::profile::tests::profile("Desk Slides", crate::Con
 /// The context menu of text with its sections filled as one state of the
 /// text at the cursor fills them.
 fn context(slides: bool, hyphenate: Option<bool>, field: Option<&Field>) -> gio::Menu {
-    let menu = context_menu(slides);
+    let menu = context_menu(slides, &gio::Menu::new());
     // A misspelled word with a guess.
     menu.guesses.append_item(&commands::item("win.none"));
     for item in spelling_items() {

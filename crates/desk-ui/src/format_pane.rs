@@ -206,6 +206,12 @@ impl TextFormat {
         vec![(tr("Format"), format_menu(&self.character_menu).upcast())]
     }
 
+    /// The menu of the paragraph styles of the document, which the
+    /// context menu of text shows too (B-248).
+    pub fn styles_menu(&self) -> gio::Menu {
+        self.style_menu.clone()
+    }
+
     /// Shows the paragraph styles of a document in the menu of the
     /// Paragraph Style row. Returns whether they changed.
     pub fn set_styles(&self, styles: &[(StyleId, String)]) -> bool {

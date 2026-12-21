@@ -2379,7 +2379,7 @@ msgstr "Bloquear"
 
 #: crates/desk-ui/src/commands.rs:694
 msgid "_Lock"
-msgstr "_Bloquear"
+msgstr "Blo_quear"
 
 #: crates/desk-ui/src/commands.rs:697
 msgid "Unlock"
@@ -2823,7 +2823,7 @@ msgstr "Voltear _verticalmente"
 
 #: crates/desk-ui/src/commands.rs:873
 msgid "Make _Editable"
-msgstr "Hacer _editable"
+msgstr "Hacer edita_ble"
 
 #: crates/desk-ui/src/commands.rs:874
 msgid "Smoo_th Path"
@@ -2839,7 +2839,7 @@ msgstr "_Restablecer el texto y los tiradores del objeto"
 
 #: crates/desk-ui/src/commands.rs:880
 msgid "Un_mask"
-msgstr "_Quitar máscara"
+msgstr "Quitar _máscara"
 
 #: crates/desk-ui/src/commands.rs:881 crates/desk-ui/src/undo_names.rs:115
 msgid "Break Apart"
@@ -7769,6 +7769,9 @@ msgstr "Reemplazar…"
 #: crates/desk-ui/src/replace_file.rs:33
 msgid "Another file, in the same place"
 msgstr "Otro archivo, en el mismo lugar"
+
+msgid "Replace _Image…"
+msgstr "_Reemplazar la imagen…"
 
 #: crates/desk-ui/src/replace_file.rs:63
 msgid "Replace the Image"

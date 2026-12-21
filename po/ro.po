@@ -2365,7 +2365,7 @@ msgstr "Grupează"
 
 #: crates/desk-ui/src/commands.rs:685
 msgid "_Group"
-msgstr "_Grupează"
+msgstr "Gr_upează"
 
 #: crates/desk-ui/src/commands.rs:688 crates/desk-ui/src/undo_names.rs:284
 msgid "Ungroup"
@@ -7784,6 +7784,9 @@ msgstr "Înlocuiește…"
 #: crates/desk-ui/src/replace_file.rs:33
 msgid "Another file, in the same place"
 msgstr "Alt fișier, în același loc"
+
+msgid "Replace _Image…"
+msgstr "Înl_ocuiește imaginea…"
 
 #: crates/desk-ui/src/replace_file.rs:63
 msgid "Replace the Image"

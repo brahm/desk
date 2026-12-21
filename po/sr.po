@@ -7771,6 +7771,9 @@ msgstr "Замени…"
 msgid "Another file, in the same place"
 msgstr "Друга датотека, на истом месту"
 
+msgid "Replace _Image…"
+msgstr "Замен_и слику…"
+
 #: crates/desk-ui/src/replace_file.rs:63
 msgid "Replace the Image"
 msgstr "Замени слику"

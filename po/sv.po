@@ -2822,7 +2822,7 @@ msgstr "Vänd _vertikalt"
 
 #: crates/desk-ui/src/commands.rs:873
 msgid "Make _Editable"
-msgstr "Gör _redigerbar"
+msgstr "G_ör redigerbar"
 
 #: crates/desk-ui/src/commands.rs:874
 msgid "Smoo_th Path"
@@ -7756,6 +7756,9 @@ msgstr "Ersätt…"
 #: crates/desk-ui/src/replace_file.rs:33
 msgid "Another file, in the same place"
 msgstr "En annan fil, på samma plats"
+
+msgid "Replace _Image…"
+msgstr "Ersätt bilde_n…"
 
 #: crates/desk-ui/src/replace_file.rs:63
 msgid "Replace the Image"

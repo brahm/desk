@@ -7767,6 +7767,9 @@ msgstr "Aizstāt…"
 msgid "Another file, in the same place"
 msgstr "Ar citu datni, tajā pašā vietā"
 
+msgid "Replace _Image…"
+msgstr "Aizstāt attēl_u…"
+
 #: crates/desk-ui/src/replace_file.rs:63
 msgid "Replace the Image"
 msgstr "Aizstāt attēlu"

@@ -7777,6 +7777,9 @@ msgstr "Reemplaça…"
 msgid "Another file, in the same place"
 msgstr "Un altre fitxer, al mateix lloc"
 
+msgid "Replace _Image…"
+msgstr "_Reemplaça la imatge…"
+
 #: crates/desk-ui/src/replace_file.rs:63
 msgid "Replace the Image"
 msgstr "Reemplaça la imatge"

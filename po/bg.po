@@ -776,7 +776,7 @@ msgstr "П_реместване надясно"
 #: crates/desk-ui/src/thumbnails.rs:613 crates/desk-ui/src/window.rs:2996
 #: crates/desk-ui/src/window.rs:3786
 msgid "_Delete"
-msgstr "И_зтриване"
+msgstr "Изтриван_е"
 
 #: crates/desk-tables/src/main.rs:141
 msgid "Move _Up"
@@ -7762,6 +7762,9 @@ msgstr "Замяна…"
 #: crates/desk-ui/src/replace_file.rs:33
 msgid "Another file, in the same place"
 msgstr "Друг файл, на същото място"
+
+msgid "Replace _Image…"
+msgstr "Замяна на изо_бражението…"
 
 #: crates/desk-ui/src/replace_file.rs:63
 msgid "Replace the Image"
