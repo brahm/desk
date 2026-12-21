@@ -146,6 +146,78 @@ impl Document {
         document
     }
 
+    /// Makes a spreadsheet of a document that a reader built as text, of
+    /// the sheets `names`, in order (SF-13). An object anchored to page
+    /// `n` goes on sheet `n`; the other objects go away. A name that is
+    /// empty, or that an earlier sheet has, becomes `stem` with the first
+    /// free number, and so does the one sheet of a spreadsheet without
+    /// names.
+    pub fn into_spreadsheet(mut self, names: &[String], stem: &str) -> Self {
+        let mut sheets: imbl::Vector<Sheet> = imbl::Vector::new();
+        // The names taken, as `same_name` compares them, and the next
+        // number to try after the stem: a file may hold thousands of
+        // sheets, all without a name.
+        let key = |name: &str| name.trim().to_lowercase();
+        let mut taken = std::collections::HashSet::new();
+        let mut next = 1u32;
+        for name in names
+            .iter()
+            .map(String::as_str)
+            .chain(names.is_empty().then_some(""))
+        {
+            let name = match checked_name(name) {
+                Ok(name) if !taken.contains(&key(name)) => name.to_owned(),
+                _ => loop {
+                    let name = format!("{stem} {next}");
+                    next += 1;
+                    if !taken.contains(&key(&name)) {
+                        break name;
+                    }
+                },
+            };
+            taken.insert(key(&name));
+            let id = self.new_id();
+            sheets.push_back(Sheet { id, name });
+        }
+        let mut objects = Objects::default();
+        for object in self.objects().iter() {
+            if let Anchor::Page(page) = object.anchor
+                && let Some(sheet) = sheets.get(page as usize)
+            {
+                let mut object = object.clone();
+                object.anchor = Anchor::Sheet(sheet.id);
+                objects.insert(objects.len(), object);
+            }
+        }
+        self.container = Container::Sheets(Sheets { sheets, objects });
+        self
+    }
+
+    /// Puts `table` on the sheet `sheet`, at `index` among the objects
+    /// from back to front, or in front of them all past their end, with
+    /// its top left corner at `(x, y)` in points, and returns its
+    /// identifier. Its size is that of its columns and rows.
+    pub fn place_table(
+        &mut self,
+        sheet: NodeId,
+        table: crate::Table,
+        (x, y): (f64, f64),
+        index: usize,
+    ) -> Result<NodeId, ModelError> {
+        self.sheet_index(sheet)?;
+        let (w, h) = table_size(&table);
+        let id = self.new_id();
+        let mut object = Object::new(
+            id,
+            ObjectKind::Table(Arc::new(table)),
+            Frame::from_pt(x, y, w, h),
+        );
+        object.anchor = Anchor::Sheet(sheet);
+        let index = index.min(self.objects().len());
+        self.apply(Op::InsertObject { index, object })?;
+        Ok(id)
+    }
+
     /// Whether the document is a spreadsheet.
     pub fn is_spreadsheet(&self) -> bool {
         matches!(self.container, Container::Sheets(_))
@@ -793,6 +865,76 @@ mod tests {
             ObjectKind::Shape(Shape::Rectangle),
             Frame::from_pt(x, 20.0, 100.0, 50.0),
         )
+    }
+
+    #[test]
+    fn sf13_ac3_a_text_read_by_a_reader_becomes_a_spreadsheet() {
+        let mut text = Document::new_word_processing();
+        let (a, b, c) = (text.new_id(), text.new_id(), text.new_id());
+        for (index, (id, page)) in [(a, 0), (b, 2), (c, 1)].into_iter().enumerate() {
+            let mut object = rectangle(id, 10.0);
+            object.anchor = Anchor::Page(page);
+            text.apply(Op::InsertObject { index, object }).unwrap();
+        }
+        let names = ["Costs".to_owned(), String::new(), "costs".to_owned()];
+        let mut sheets = text.into_spreadsheet(&names, "Sheet");
+        let found: Vec<(String, Vec<NodeId>)> = sheets
+            .sheets()
+            .unwrap()
+            .iter()
+            .map(|s| {
+                (
+                    s.name.clone(),
+                    sheets.sheet_objects(s.id).iter().map(|o| o.id).collect(),
+                )
+            })
+            .collect();
+        // An empty name and a name taken whatever its case get the stem.
+        assert_eq!(
+            found,
+            [
+                ("Costs".to_owned(), vec![a]),
+                ("Sheet 1".to_owned(), vec![c]),
+                ("Sheet 2".to_owned(), vec![b]),
+            ]
+        );
+        // A table goes at its place among the objects, with the size of
+        // its cells.
+        let first = sheets.sheets().unwrap()[0].id;
+        let mut table = crate::Table::new(2, 3);
+        table.set_width(0, 50_000);
+        let id = sheets.place_table(first, table, (5.0, 6.0), 1).unwrap();
+        assert_eq!(sheets.objects().index_of(id), Some(1));
+        let frame = sheets.objects().get(id).unwrap().frame;
+        assert_eq!(
+            (frame.x, frame.y),
+            (Length::from_pt(5.0), Length::from_pt(6.0))
+        );
+        assert_eq!(
+            sheets.place_table(a, crate::Table::new(1, 1), (0.0, 0.0), 0),
+            Err(ModelError::UnknownSheet(a))
+        );
+        // No names: one sheet.
+        let one = Document::new_word_processing().into_spreadsheet(&[], "Sheet");
+        assert_eq!(one.sheets().unwrap().len(), 1);
+        // Thousands of sheets without a name, or of one name, each get
+        // the next number, as fast as they come.
+        let blank = vec![String::new(); 5_000];
+        let same = vec!["Sheet 3".to_owned(); 5_000];
+        let many =
+            Document::new_word_processing().into_spreadsheet(&[blank, same].concat(), "Sheet");
+        let names: Vec<&str> = many
+            .sheets()
+            .unwrap()
+            .iter()
+            .map(|s| s.name.as_str())
+            .collect();
+        assert_eq!(names.len(), 10_000);
+        assert_eq!(names[..3], ["Sheet 1", "Sheet 2", "Sheet 3"]);
+        // A name taken goes to the next free number.
+        assert_eq!(names[5_000], "Sheet 5001");
+        let unique: std::collections::HashSet<&str> = names.iter().copied().collect();
+        assert_eq!(unique.len(), 10_000);
     }
 
     #[test]

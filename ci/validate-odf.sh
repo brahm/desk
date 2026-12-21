@@ -57,8 +57,10 @@ done
 status=0
 count=0
 extended=0
-for file in "$out"/files/*.odt; do
-    dir=$out/unpacked/$(basename "$file" .odt)
+for file in "$out"/files/*.odt "$out"/files/*.ods; do
+    [[ -e $file ]] || continue
+    name=$(basename "$file")
+    dir=$out/unpacked/${name%.*}
     mkdir -p "$dir"
     unzip -q -o "$file" -d "$dir"
     # -i: the ODF schemas are not compatible with DTD ID types, as the

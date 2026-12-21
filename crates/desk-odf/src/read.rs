@@ -146,6 +146,17 @@ pub fn read_streams(
         // document does not find are counted there, as left out.
         left_out(text, true, &mut document.skipped);
     }
+    if let Some(spreadsheet) = content
+        .child(OFFICE, "body")
+        .and_then(|body| body.child(OFFICE, "spreadsheet"))
+    {
+        let (sheets, ranges, left_out) = crate::sheet::read_spreadsheet(spreadsheet, &paragraph);
+        document.sheets = Some(sheets);
+        document.named_ranges = ranges;
+        if left_out > 0 {
+            document.skipped.push(("table".to_owned(), left_out));
+        }
+    }
     if let Some(masters) = styles
         .as_ref()
         .and_then(|s| s.child(OFFICE, "master-styles"))

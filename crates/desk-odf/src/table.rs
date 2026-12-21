@@ -427,10 +427,22 @@ pub(crate) fn write_table(
     table: &Table,
     paragraph: &dyn Fn(&mut Writer, &Paragraph),
 ) {
+    write_table_with(w, table, paragraph, &|_| {});
+}
+
+/// Writes a `table:table` with what `first` writes before its columns,
+/// as the `table:shapes` of a sheet.
+pub(crate) fn write_table_with(
+    w: &mut Writer,
+    table: &Table,
+    paragraph: &dyn Fn(&mut Writer, &Paragraph),
+    first: &dyn Fn(&mut Writer),
+) {
     w.start("table:table");
     w.attr_opt("table:name", table.name.as_deref());
     w.attr_opt("table:style-name", table.style.as_deref());
     w.attr_opt("desk:table", table.desk.as_deref());
+    first(w);
     let header_columns = table.header_columns.min(table.columns.len());
     for (i, column) in table.columns.iter().enumerate() {
         if i == 0 && header_columns > 0 {

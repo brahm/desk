@@ -1,0 +1,303 @@
+// SPDX-FileCopyrightText: 2026 Desk contributors
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+//! Spreadsheets saved as ODS and read back (SF-13).
+
+use std::sync::Arc;
+
+use desk_chart::{Chart, ChartKind};
+use desk_filters::{read_ods, read_odt, write_ods_with_thumbnail, write_odt};
+use desk_model::{Anchor, Document, Editor, Frame, NodeId, Object, ObjectKind, Shape};
+use desk_odf as odf;
+use desk_table::{Content, Locale};
+
+/// A spreadsheet of two sheets: the first with two tables, the second
+/// with a table, a chart and a shape in front of the table.
+fn spreadsheet() -> Document {
+    let mut editor = Editor::new(Document::new_spreadsheet("Sheet", "Table"));
+    let first = editor.document().sheets().unwrap()[0].id;
+    let id = |editor: &Editor, sheet: NodeId| editor.document().sheet_objects(sheet)[0].id;
+    let table = id(&editor, first);
+    editor
+        .edit("Fill", |edit| {
+            edit.rename_table(table, "Costs")?;
+            edit.add_sheet(Some(first), "Sheet", "Table")?;
+            edit.insert_table(first, "Table", 3, 2)
+        })
+        .unwrap();
+    let second = editor.document().sheets().unwrap()[1].id;
+    let mut document = editor.document().clone();
+    // Values, a formula and a merged cell in the first table.
+    let object = document.objects().get(table).unwrap().clone();
+    let ObjectKind::Table(cells) = &object.kind else {
+        unreachable!()
+    };
+    let mut cells = desk_model::Table::clone(cells);
+    let locale = Locale::en_us();
+    cells.type_text(1, 1, "12.5", &locale);
+    cells.type_text(2, 1, "7", &locale);
+    cells.type_text(1, 0, "Rent", &locale);
+    cells.set_content(3, 1, Content::Formula("=SUM(B2:B3)".into()));
+    let mut object = object.clone();
+    object.kind = ObjectKind::Table(Arc::new(cells));
+    document
+        .apply(desk_model::Op::ReplaceObject { object })
+        .unwrap();
+    let mut editor = Editor::new(document);
+    editor
+        .edit("Objects", |edit| {
+            let mut chart = Object::new(
+                edit.new_id(),
+                ObjectKind::Chart(Arc::new(Chart::new(ChartKind::Bar))),
+                Frame::from_pt(400.0, 40.0, 300.0, 200.0),
+            );
+            chart.anchor = Anchor::Sheet(second);
+            edit.add_object(chart)?;
+            let mut shape = Object::new(
+                edit.new_id(),
+                ObjectKind::Shape(Shape::Rectangle),
+                Frame::from_pt(50.0, 60.0, 100.0, 40.0),
+            );
+            shape.anchor = Anchor::Sheet(second);
+            edit.add_object(shape)
+        })
+        .unwrap();
+    editor.document().clone()
+}
+
+/// An object of a sheet, by kind, place and size, with its table.
+type Kept = (String, Frame, Option<desk_model::Table>);
+
+/// What a spreadsheet holds that saving keeps: each sheet by name, with
+/// its objects in order.
+fn content(document: &Document) -> Vec<(String, Vec<Kept>)> {
+    document
+        .sheets()
+        .unwrap()
+        .iter()
+        .map(|sheet| {
+            let objects = document
+                .sheet_objects(sheet.id)
+                .iter()
+                .map(|o| {
+                    let (kind, table) = match &o.kind {
+                        ObjectKind::Table(t) => ("table", Some(desk_model::Table::clone(t))),
+                        ObjectKind::Chart(_) => ("chart", None),
+                        ObjectKind::Shape(_) => ("shape", None),
+                        _ => ("other", None),
+                    };
+                    (kind.to_owned(), o.frame, table)
+                })
+                .collect();
+            (sheet.name.clone(), objects)
+        })
+        .collect()
+}
+
+/// Keeps a written file for ci/validate-odf.sh, which validates it against
+/// the ODF schemas, when `DESK_ODF_OUT` names a directory.
+fn keep(name: &str, bytes: &[u8]) {
+    if let Some(dir) = std::env::var_os("DESK_ODF_OUT") {
+        std::fs::write(std::path::Path::new(&dir).join(name), bytes).unwrap();
+    }
+}
+
+#[test]
+fn sf13_ac1_a_spreadsheet_comes_back_as_it_was_saved() {
+    let document = spreadsheet();
+    let bytes = write_ods_with_thumbnail(&document, None).unwrap();
+    keep("spreadsheet.ods", &bytes);
+    // A sheet with nothing on it is still a grid of one cell.
+    let mut empty = Editor::new(Document::new_spreadsheet("Sheet", "Table"));
+    let sheet = empty.document().sheets().unwrap()[0].id;
+    let table = empty.document().sheet_objects(sheet)[0].id;
+    empty
+        .edit("Delete", |edit| edit.delete_objects(&[table]))
+        .unwrap();
+    let blank = write_ods_with_thumbnail(empty.document(), None).unwrap();
+    keep("empty-sheet.ods", &blank);
+    let read = read_ods(&blank, "Sheet", "Table").unwrap();
+    assert!(read.sheet_objects(read.sheets().unwrap()[0].id).is_empty());
+    let read = read_ods(&bytes, "Sheet", "Table").unwrap();
+    assert!(read.is_spreadsheet());
+    assert_eq!(content(&read), content(&document));
+    // The objects keep their order, from back to front, across sheets.
+    let kinds = |d: &Document| -> Vec<String> {
+        d.objects()
+            .iter()
+            .map(|o| format!("{:?}", std::mem::discriminant(&o.kind)))
+            .collect()
+    };
+    assert_eq!(kinds(&read), kinds(&document));
+    // Saved again and read, it is still the same.
+    let again = write_ods_with_thumbnail(&read, None).unwrap();
+    assert_eq!(
+        content(&read_ods(&again, "Sheet", "Table").unwrap()),
+        content(&document)
+    );
+}
+
+#[test]
+fn sf13_ac2_other_programs_read_a_grid_with_named_tables() {
+    let document = spreadsheet();
+    let bytes = write_ods_with_thumbnail(&document, None).unwrap();
+    let source = odf::read_ods_document(&bytes).unwrap();
+    // Each sheet is a table:table, as the mail merge reads it.
+    let sheets = odf::read_ods(&bytes).unwrap();
+    let names: Vec<&str> = sheets.iter().map(|s| s.name.as_str()).collect();
+    assert_eq!(names, ["Sheet 1", "Sheet 2"]);
+    // The first table, then an empty row, then the second.
+    let first = &sheets[0];
+    assert_eq!(first.rows[1][..2], ["Rent".to_owned(), "12.5".to_owned()]);
+    assert_eq!(first.rows[3][1], "19.5");
+    let ranges: Vec<(String, String)> = source
+        .named_ranges
+        .iter()
+        .map(|r| (r.name.clone(), r.address()))
+        .collect();
+    assert_eq!(
+        ranges,
+        [
+            // In the order of the objects, from back to front.
+            ("Costs".to_owned(), "$'Sheet 1'.$A$1:.$M$45".to_owned()),
+            ("Table 1".to_owned(), "$'Sheet 2'.$A$1:.$M$45".to_owned()),
+            // The first free name on its sheet.
+            ("Table 1".to_owned(), "$'Sheet 1'.$A$47:.$B$49".to_owned()),
+        ]
+    );
+    // The chart and the shape are shapes of the second sheet.
+    let shapes = &source.sheets.as_ref().unwrap()[1].shapes;
+    assert_eq!(shapes.len(), 2);
+    assert!(shapes.iter().all(|s| s.anchor.is_none()));
+}
+
+#[test]
+fn sf13_ac3_a_sheet_of_another_program_becomes_one_table() {
+    // The content of a spreadsheet as another program writes it: a used
+    // area, and empty rows and cells repeated to the end of the sheet.
+    let content = r#"<?xml version="1.0" encoding="UTF-8"?>
+<office:document-content xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:table="urn:oasis:names:tc:opendocument:xmlns:table:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" office:version="1.3">
+<office:body><office:spreadsheet>
+<table:table table:name="Data">
+<table:table-column table:number-columns-repeated="1024"/>
+<table:table-row><table:table-cell office:value-type="string"><text:p>Item</text:p></table:table-cell><table:table-cell office:value-type="float" office:value="3"><text:p>3</text:p></table:table-cell><table:table-cell table:number-columns-repeated="1022"/></table:table-row>
+<table:table-row table:number-rows-repeated="1048575"><table:table-cell table:number-columns-repeated="1024"/></table:table-row>
+</table:table>
+<table:table table:name="Empty"><table:table-row><table:table-cell/></table:table-row></table:table>
+</office:spreadsheet></office:body></office:document-content>"#;
+    let source = odf::read_streams(content, None, None).unwrap();
+    let document = desk_filters::odt::import_spreadsheet(&source, "Sheet", "Table").unwrap();
+    // Each sheet, with the rows, the columns and the name of its tables.
+    type Tables = Vec<(u32, u32, String)>;
+    let found = |d: &Document| -> Vec<(String, Tables)> {
+        d.sheets()
+            .unwrap()
+            .iter()
+            .map(|s| {
+                let tables = d
+                    .sheet_objects(s.id)
+                    .iter()
+                    .filter_map(|o| match &o.kind {
+                        ObjectKind::Table(t) => Some((t.rows(), t.cols(), t.name.clone())),
+                        _ => None,
+                    })
+                    .collect();
+                (s.name.clone(), tables)
+            })
+            .collect()
+    };
+    assert_eq!(
+        found(&document),
+        [
+            ("Data".to_owned(), vec![(1, 2, "Table 1".to_owned())]),
+            ("Empty".to_owned(), vec![]),
+        ]
+    );
+    let table = document.sheet_objects(document.sheets().unwrap()[0].id)[0];
+    let (x, y) = desk_model::FIRST_TABLE_ORIGIN;
+    assert_eq!(table.frame.x.to_pt(), x);
+    assert_eq!(table.frame.y.to_pt(), y);
+}
+
+#[test]
+fn sf13_ac6_a_text_document_and_a_spreadsheet_are_not_mixed() {
+    let sheets = write_ods_with_thumbnail(&spreadsheet(), None).unwrap();
+    assert!(read_odt(&sheets).is_err());
+    let text = write_odt(&Document::new_word_processing()).unwrap();
+    assert!(read_ods(&text, "Sheet", "Table").is_err());
+}
+
+#[test]
+fn sf13_ac1_ac8_a_password_and_the_most_sheets() {
+    let document = spreadsheet();
+    let bytes = write_ods_with_thumbnail(&document, None).unwrap();
+    let locked = odf::encrypt_package(&bytes, "secret", None).unwrap();
+    assert!(matches!(
+        read_ods(&locked, "Sheet", "Table"),
+        Err(desk_filters::FilterError::Odf(odf::OdfError::Encrypted))
+    ));
+    let open = odf::decrypt_package(&locked, "secret").unwrap();
+    assert_eq!(
+        content(&read_ods(&open, "Sheet", "Table").unwrap()),
+        content(&document)
+    );
+    // Sheets past the most read are left out, and said so.
+    let many = "<table:table/>".repeat(odf::MAX_SHEETS + 2);
+    let content = format!(
+        r#"<office:document-content xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:table="urn:oasis:names:tc:opendocument:xmlns:table:1.0"><office:body><office:spreadsheet>{many}</office:spreadsheet></office:body></office:document-content>"#
+    );
+    let source = odf::read_streams(&content, None, None).unwrap();
+    assert_eq!(source.sheets.as_ref().unwrap().len(), odf::MAX_SHEETS);
+    assert_eq!(source.skipped, [("table".to_owned(), 2)]);
+}
+
+#[test]
+fn sf13_ac8_what_desk_writes_imports_and_writes_the_same() {
+    // The rule of the fuzzing of the readers, on a spreadsheet: a document
+    // imported once exports, and imports and exports again the same.
+    let cycle = |document: &Document| {
+        let written = odf::write_streams(&desk_filters::odt::export(document));
+        let read = odf::read_streams(&written.content, Some(&written.styles), Some(&written.meta))
+            .unwrap();
+        let again = desk_filters::odt::import_spreadsheet(&read, "Sheet", "Table").unwrap();
+        (written, again)
+    };
+    let (_, imported) = cycle(&spreadsheet());
+    let (written, again) = cycle(&imported);
+    let (rewritten, _) = cycle(&again);
+    assert!(rewritten.content == written.content, "content.xml changed");
+    assert!(rewritten.styles == written.styles, "styles.xml changed");
+}
+
+#[test]
+fn sf13_ac8_many_ranges_over_one_grid_copy_it_within_the_budget() {
+    // A grid of 100 by 100 cells, and 200 tables of Desk over all of it.
+    let row = format!(
+        "<table:table-row>{}</table:table-row>",
+        r#"<table:table-cell office:value-type="float" office:value="1"/>"#.repeat(100)
+    );
+    let range = r#"<table:named-range table:name="T" table:cell-range-address="$'S'.$A$1:.$CV$100" desk:table="x"/>"#;
+    let content = format!(
+        r#"<office:document-content xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:table="urn:oasis:names:tc:opendocument:xmlns:table:1.0" xmlns:desk="https://brahm.com.br/ns/desk/1.0"><office:body><office:spreadsheet><table:table table:name="S">{}</table:table><table:named-expressions>{}</table:named-expressions></office:spreadsheet></office:body></office:document-content>"#,
+        row.repeat(100),
+        range.repeat(200)
+    );
+    let source = odf::read_streams(&content, None, None).unwrap();
+    assert_eq!(source.named_ranges.len(), 200);
+    let document = desk_filters::odt::import_spreadsheet(&source, "Sheet", "Table").unwrap();
+    // As many as the cells of a document pay for.
+    assert_eq!(document.objects().len(), odf::MAX_DOCUMENT_CELLS / 10_000);
+}
+
+#[test]
+fn sf13_ac2_a_range_finds_its_sheet_by_the_name_in_the_file() {
+    // Two sheets whose names differ only in case: the document renames the
+    // second, and the table of its range stays on it.
+    let content = r#"<office:document-content xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:table="urn:oasis:names:tc:opendocument:xmlns:table:1.0" xmlns:desk="https://brahm.com.br/ns/desk/1.0"><office:body><office:spreadsheet><table:table table:name="Data"><table:table-row><table:table-cell/></table:table-row></table:table><table:table table:name="data"><table:table-row><table:table-cell office:value-type="float" office:value="7"/></table:table-row></table:table><table:named-expressions><table:named-range table:name="T" table:cell-range-address="$'data'.$A$1:.$A$1" desk:table="x"/></table:named-expressions></office:spreadsheet></office:body></office:document-content>"#;
+    let source = odf::read_streams(content, None, None).unwrap();
+    let document = desk_filters::odt::import_spreadsheet(&source, "Sheet", "Table").unwrap();
+    let sheets = document.sheets().unwrap();
+    assert_ne!(sheets[1].name, "data");
+    assert!(document.sheet_objects(sheets[0].id).is_empty());
+    assert_eq!(document.sheet_objects(sheets[1].id).len(), 1);
+}

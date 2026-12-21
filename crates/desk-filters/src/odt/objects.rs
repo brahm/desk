@@ -3789,6 +3789,14 @@ pub(super) fn export_objects(exporter: &mut Exporter<'_>, out: &mut odf::TextDoc
     let stray: Vec<String> = placeholders.into_keys().collect();
     drop_placeholders(out.body.iter_mut(), &stray);
     for (z, object) in floating {
+        if let Anchor::Sheet(sheet) = object.anchor {
+            super::sheets::export_object(exporter, out, object, sheet, z, |exporter| {
+                let mut drawn = exporter.object(object, "page", None, 0.0);
+                nested.fill(exporter, &mut drawn);
+                exporter.captioned(object, drawn)
+            });
+            continue;
+        }
         let at = match object.anchor {
             Anchor::Paragraph(id) => indexes.get(&id).copied(),
             Anchor::Page(_) | Anchor::InText | Anchor::Master(..) | Anchor::Sheet(_) => None,

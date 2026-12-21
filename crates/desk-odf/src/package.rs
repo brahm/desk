@@ -49,14 +49,38 @@ fn stream(
 /// A package encrypted with a password gives [`OdfError::Encrypted`]:
 /// [`crate::decrypt_package`] opens it with the password first.
 pub fn read_odt(bytes: &[u8]) -> Result<TextDocument, OdfError> {
+    let document = read_package(bytes, [MEDIA_TYPE, TEMPLATE_MEDIA_TYPE])?;
+    if document.sheets.is_some() {
+        return Err(OdfError::WrongType(crate::SPREADSHEET_TYPE.to_owned()));
+    }
+    Ok(document)
+}
+
+/// Reads a spreadsheet (ODS) whole from the bytes of its package, as
+/// [`read_odt`] reads a text document (SF-13).
+pub fn read_ods_document(bytes: &[u8]) -> Result<TextDocument, OdfError> {
+    let document = read_package(bytes, [crate::SPREADSHEET_TYPE, SPREADSHEET_TEMPLATE_TYPE])?;
+    if document.sheets.is_none() {
+        return Err(OdfError::Missing("office:spreadsheet"));
+    }
+    Ok(document)
+}
+
+/// The media type of a spreadsheet template (`.ots`).
+pub const SPREADSHEET_TEMPLATE_TYPE: &str =
+    "application/vnd.oasis.opendocument.spreadsheet-template";
+
+/// Reads a document whose `mimetype`, when it has one, is one of
+/// `media_types`: a document and its template, which reads as a
+/// document.
+fn read_package(bytes: &[u8], media_types: [&str; 2]) -> Result<TextDocument, OdfError> {
     let mut archive = ZipArchive::new(Cursor::new(bytes))?;
     if crate::crypt::is_encrypted(bytes) {
         return Err(OdfError::Encrypted);
     }
     if let Some(media_type) = stream(&mut archive, "mimetype")? {
         let media_type = media_type.trim();
-        // A template reads as a document.
-        if media_type != MEDIA_TYPE && media_type != TEMPLATE_MEDIA_TYPE {
+        if !media_types.contains(&media_type) {
             return Err(OdfError::WrongType(media_type.to_owned()));
         }
     }
@@ -99,6 +123,7 @@ pub fn read_odt(bytes: &[u8]) -> Result<TextDocument, OdfError> {
                 .iter()
                 .chain(document.page_templates.iter().flat_map(|t| &t.objects))
                 .chain(document.body.iter().flat_map(|p| p.all_objects()))
+                .chain(document.sheets.iter().flatten().flat_map(|s| &s.shapes))
                 .chain(
                     std::iter::once(&document.master)
                         .chain(document.masters.iter().map(|(_, m)| m))
@@ -213,6 +238,24 @@ pub fn write_odt_with_thumbnail(
     write_package(document, thumbnail, MEDIA_TYPE)
 }
 
+/// Writes a spreadsheet (ODS), whose body is its `sheets`, with a preview
+/// of its first sheet (SF-13).
+pub fn write_ods_with_thumbnail(
+    document: &TextDocument,
+    thumbnail: Option<&[u8]>,
+) -> Result<Vec<u8>, OdfError> {
+    write_package(document, thumbnail, crate::SPREADSHEET_TYPE)
+}
+
+/// Writes a spreadsheet template (OTS), as [`write_ods_with_thumbnail`]
+/// writes a spreadsheet (SF-14).
+pub fn write_ots_with_thumbnail(
+    document: &TextDocument,
+    thumbnail: Option<&[u8]>,
+) -> Result<Vec<u8>, OdfError> {
+    write_package(document, thumbnail, SPREADSHEET_TEMPLATE_TYPE)
+}
+
 /// Writes a text template (OTT) with a preview of its first page, as
 /// [`write_odt_with_thumbnail`] writes a document (DOC-13).
 pub fn write_ott_with_thumbnail(
@@ -222,12 +265,15 @@ pub fn write_ott_with_thumbnail(
     write_package(document, thumbnail, TEMPLATE_MEDIA_TYPE)
 }
 
-/// Whether a package is a text template, by its `mimetype`.
+/// Whether a package is a template of text or of a spreadsheet, by its
+/// `mimetype`.
 pub fn is_template(bytes: &[u8]) -> bool {
     ZipArchive::new(Cursor::new(bytes))
         .ok()
         .and_then(|mut archive| stream(&mut archive, "mimetype").ok().flatten())
-        .is_some_and(|media_type| media_type.trim() == TEMPLATE_MEDIA_TYPE)
+        .is_some_and(|media_type| {
+            [TEMPLATE_MEDIA_TYPE, SPREADSHEET_TEMPLATE_TYPE].contains(&media_type.trim())
+        })
 }
 
 /// The preview of the first page that a package keeps, a PNG image.
