@@ -1125,13 +1125,7 @@ impl TextEditor {
         match result {
             Ok(selected) => {
                 if self.state.borrow().editor.recorded() > depth {
-                    {
-                        let mut state = self.state.borrow_mut();
-                        let action = state.next_action;
-                        state.next_action += 1;
-                        state.undo.push((selection, selection, action));
-                        state.redo.clear();
-                    }
+                    self.state.borrow_mut().record(selection, selection);
                     if let Some(selected) = selected {
                         self.state.borrow_mut().objects = selected;
                     }
@@ -1508,11 +1502,7 @@ impl TextEditor {
             return;
         }
         if self.state.borrow().editor.recorded() > depth {
-            let mut state = self.state.borrow_mut();
-            let action = state.next_action;
-            state.next_action += 1;
-            state.undo.push((selection, selection, action));
-            state.redo.clear();
+            self.state.borrow_mut().record(selection, selection);
         }
         self.after_change(selection);
     }
@@ -2045,10 +2035,7 @@ impl TextEditor {
     pub(super) fn select_new_object(&self, selection: super::Selection, id: NodeId) {
         {
             let mut state = self.state.borrow_mut();
-            let action = state.next_action;
-            state.next_action += 1;
-            state.undo.push((selection, selection, action));
-            state.redo.clear();
+            state.record(selection, selection);
             state.objects = vec![id];
         }
         self.after_change(selection);
@@ -2241,10 +2228,7 @@ impl TextEditor {
             Ok(Some(id)) => {
                 {
                     let mut state = self.state.borrow_mut();
-                    let action = state.next_action;
-                    state.next_action += 1;
-                    state.undo.push((selection, selection, action));
-                    state.redo.clear();
+                    state.record(selection, selection);
                     state.objects = vec![id];
                 }
                 self.after_change(selection);

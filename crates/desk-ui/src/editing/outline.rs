@@ -154,11 +154,7 @@ impl TextEditor {
             Ok((spot, joined)) => {
                 let after = Selection::cursor(spot);
                 if !joined && self.state.borrow().editor.recorded() > recorded {
-                    let mut state = self.state.borrow_mut();
-                    let action = state.next_action;
-                    state.next_action += 1;
-                    state.undo.push((before, after, action));
-                    state.redo.clear();
+                    self.state.borrow_mut().record(before, after);
                 }
                 self.after_change(after);
                 self.state.borrow_mut().typing = true;

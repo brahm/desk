@@ -670,10 +670,7 @@ impl TextEditor {
         state.spelling_scope = None;
         if state.editor.recorded() > mode.depth {
             // The whole visit is one action of the body.
-            let action = state.next_action;
-            state.next_action += 1;
-            state.undo.push((mode.body, mode.body, action));
-            state.redo.clear();
+            state.record(mode.body, mode.body);
         }
         Some(mode.body)
     }
