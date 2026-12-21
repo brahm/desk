@@ -195,13 +195,7 @@ impl TextEditor {
         match result {
             Ok(value) => {
                 if self.state.borrow().editor.recorded() > depth {
-                    {
-                        let mut state = self.state.borrow_mut();
-                        let action = state.next_action;
-                        state.next_action += 1;
-                        state.undo.push((selection, selection, action));
-                        state.redo.clear();
-                    }
+                    self.state.borrow_mut().record(selection, selection);
                     self.after_change(selection);
                 }
                 Some(value)

@@ -375,10 +375,7 @@ impl TextEditor {
             Ok(ids) if self.state.borrow().editor.recorded() > depth => {
                 {
                     let mut state = self.state.borrow_mut();
-                    let action = state.next_action;
-                    state.next_action += 1;
-                    state.undo.push((selection, selection, action));
-                    state.redo.clear();
+                    state.record(selection, selection);
                     state.objects = ids;
                 }
                 self.after_change(selection);

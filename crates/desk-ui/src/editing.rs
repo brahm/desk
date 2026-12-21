@@ -562,6 +562,17 @@ struct State {
 }
 
 impl State {
+    /// Records an action that entered the history of the editor: the
+    /// selection before it and after it, which Undo and Redo put back,
+    /// under the number of the next action. Nothing can be redone after a
+    /// new action (B-196).
+    fn record(&mut self, before: Selection, after: Selection) {
+        let action = self.next_action;
+        self.next_action += 1;
+        self.undo.push((before, after, action));
+        self.redo.clear();
+    }
+
     /// Lays out a document as the view shows it: as pages, or in Screen
     /// View.
     fn lay_out(&self, document: &Document) -> DocumentLayout {
@@ -2989,13 +3000,7 @@ impl TextEditor {
                     self.state.borrow().editor.document(),
                     Spot::new(moved.start, 0),
                 );
-                {
-                    let mut state = self.state.borrow_mut();
-                    let action = state.next_action;
-                    state.next_action += 1;
-                    state.undo.push((selection, after, action));
-                    state.redo.clear();
-                }
+                self.state.borrow_mut().record(selection, after);
                 self.after_change(after);
             }
             Err(error) => glib::g_warning!("desk", "cannot move: {error}"),
@@ -3025,13 +3030,7 @@ impl TextEditor {
         match result {
             Ok(Some(spot)) => {
                 let after = Selection::cursor(spot);
-                {
-                    let mut state = self.state.borrow_mut();
-                    let action = state.next_action;
-                    state.next_action += 1;
-                    state.undo.push((before, after, action));
-                    state.redo.clear();
-                }
+                self.state.borrow_mut().record(before, after);
                 self.after_change(after);
             }
             Ok(None) => {}
@@ -4276,13 +4275,7 @@ impl TextEditor {
             // Formatting that was there already changes nothing.
             Ok(()) if self.state.borrow().editor.recorded() == depth => {}
             Ok(()) => {
-                {
-                    let mut state = self.state.borrow_mut();
-                    let action = state.next_action;
-                    state.next_action += 1;
-                    state.undo.push((selection, selection, action));
-                    state.redo.clear();
-                }
+                self.state.borrow_mut().record(selection, selection);
                 self.after_change(selection);
             }
             Err(error) => return Err(error),
