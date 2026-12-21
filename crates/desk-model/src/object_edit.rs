@@ -937,10 +937,7 @@ impl Edit {
             templates.insert(at, None);
         })?;
         setup.layout_pages = Some(pages.saturating_add(1));
-        self.change_slides(|slides| {
-            let at = (after as usize + 1).min(slides.len());
-            slides.insert(at, crate::Slide::default());
-        })?;
+        self.insert_slide(after as usize + 1)?;
         // Links to the pages after it follow them (B-079).
         self.renumber_page_links(|p| Some(if p > after { p + 1 } else { p }))?;
         self.set_page_setup(setup)
@@ -986,11 +983,7 @@ impl Edit {
             }
         })?;
         setup.layout_pages = Some(pages - 1);
-        self.change_slides(|slides| {
-            if (page as usize) < slides.len() {
-                slides.remove(page as usize);
-            }
-        })?;
+        self.remove_slide(page as usize)?;
         // Links to the page go with it, and those to the pages after it
         // follow them (B-079).
         self.renumber_page_links(|p| match p.cmp(&page) {
@@ -1047,14 +1040,7 @@ impl Edit {
             }
             self.replace_object(object)?;
         }
-        self.change_slides(|slides| {
-            let old = slides.clone();
-            for (new, &from) in order.iter().enumerate() {
-                if let (Some(slot), Some(slide)) = (slides.get_mut(new), old.get(from as usize)) {
-                    *slot = slide.clone();
-                }
-            }
-        })?;
+        self.order_slides(&order)?;
         self.change_page_template_pages(|templates| {
             let old = templates.clone();
             for (new, &from) in order.iter().enumerate() {
@@ -1118,13 +1104,12 @@ impl Edit {
             })
         };
         self.renumber_page_links(shifted)?;
-        self.change_slides(|slides| {
-            let at = (before as usize).min(slides.len());
-            for (i, page) in (0..clip.pages.len()).enumerate() {
-                let slide = clip.slides.get(page).cloned().unwrap_or_default();
-                slides.insert(at + i, slide);
+        for i in 0..clip.pages.len() {
+            match clip.slides.get(i) {
+                Some(slide) => self.insert_slide_copy(before as usize + i, slide)?,
+                None => self.insert_slide(before as usize + i)?,
             }
-        })?;
+        }
         self.set_page_setup(setup)?;
         // The objects keep the template objects they copy only where
         // their page has that template here: pages from another document
@@ -1271,15 +1256,11 @@ impl crate::Document {
                     .collect()
             })
             .collect();
-        let slides = self
-            .fitted_slides()
-            .map(|all| {
-                (0..count)
-                    .filter(|p| pages.contains(p))
-                    .map(|p| all.get(p as usize).cloned().unwrap_or_default())
-                    .collect()
-            })
-            .unwrap_or_default();
+        let slides = (0..count)
+            .filter(|p| pages.contains(p))
+            .filter_map(|p| self.slide(p))
+            .cloned()
+            .collect();
         let templates = (0..count)
             .filter(|p| pages.contains(p))
             .map(|p| self.page_templates().of_page(p).cloned())

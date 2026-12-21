@@ -165,10 +165,22 @@ pub enum Op {
         /// The settings.
         settings: TextSettings,
     },
-    /// Sets the slides of a presentation, or makes the document another
-    /// kind with none (KSLD-06, KSLD-15).
-    SetSlides {
-        /// The slides.
-        slides: Option<imbl::Vector<crate::Slide>>,
+    /// Puts a slide in the list of a presentation, at an index.
+    InsertSlide {
+        /// Where, from 0.
+        index: usize,
+        /// The slide.
+        slide: crate::Slide,
+    },
+    /// Takes a slide out of the list of a presentation.
+    RemoveSlide {
+        /// The slide.
+        slide: NodeId,
+    },
+    /// Replaces a slide with another with the same identifier, as when
+    /// its notes change or it is skipped (KSLD-06, KSLD-15).
+    ReplaceSlide {
+        /// The slide.
+        slide: crate::Slide,
     },
 }
