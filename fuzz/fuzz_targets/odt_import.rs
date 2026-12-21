@@ -13,7 +13,9 @@ use desk_odf::{read_streams, write_streams};
 use libfuzzer_sys::fuzz_target;
 
 /// The document of the streams read: a spreadsheet, or a text.
-fn imported(source: &desk_odf::TextDocument) -> Result<desk_model::Document, desk_filters::FilterError> {
+fn imported(
+    source: &desk_odf::TextDocument,
+) -> Result<desk_model::Document, desk_filters::FilterError> {
     if source.sheets.is_some() {
         import_spreadsheet(source, "Sheet", "Table")
     } else {

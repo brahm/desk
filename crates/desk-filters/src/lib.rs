@@ -36,7 +36,7 @@ pub use docx_read::{read_docx, read_docx_logged};
 pub use epub::{EpubCover, EpubExtras, EpubLayout, EpubOptions, write_epub};
 pub use log::ImportLog;
 pub use odt::{
-    FilterError, read_ods, read_odt, read_odt_logged, write_ods_with_thumbnail, write_odt,
-    write_odt_with_thumbnail, write_ots_with_thumbnail, write_ott_with_thumbnail,
+    FilterError, read_ods, read_ods_logged, read_odt, read_odt_logged, write_ods_with_thumbnail,
+    write_odt, write_odt_with_thumbnail, write_ots_with_thumbnail, write_ott_with_thumbnail,
 };
 pub use pages::{read_pages, read_pages_at, read_pages_at_logged, read_pages_logged};

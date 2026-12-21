@@ -121,12 +121,14 @@ pub(super) fn shapes_on_pages(source: &odf::TextDocument) -> odf::TextDocument {
 /// Puts on the sheets of `document` the tables of `source`: those of Desk
 /// from its named ranges, or, in a file of another program, the cells each
 /// sheet uses as one table at its top left, called `table` and a number,
-/// as Numbers opens a spreadsheet of Excel.
+/// as Numbers opens a spreadsheet of Excel. Gives the number of cells
+/// with content that no table took: those another program added outside
+/// the tables of Desk, and those past the cells a document holds.
 pub(super) fn import_tables(
     source: &odf::TextDocument,
     document: &mut Document,
     table: &str,
-) -> Result<(), super::FilterError> {
+) -> Result<usize, super::FilterError> {
     let sheets: Vec<(NodeId, String)> = document
         .sheets()
         .map(|s| s.iter().map(|s| (s.id, s.name.clone())).collect())
@@ -154,7 +156,7 @@ pub(super) fn import_tables(
             let (x, y) = desk_model::FIRST_TABLE_ORIGIN;
             document.place_table(*sheet, built, (x, y), usize::MAX)?;
         }
-        return Ok(());
+        return Ok(0);
     }
     let mut ranges: Vec<&odf::NamedRange> = source
         .named_ranges
@@ -166,6 +168,11 @@ pub(super) fn import_tables(
     // document pay for: many ranges over one large grid would otherwise
     // copy it many times.
     let mut cells_left = odf::MAX_DOCUMENT_CELLS;
+    // The columns each table took, by sheet and row, from first to last.
+    let mut taken: Vec<Vec<Vec<(usize, usize)>>> = grids
+        .iter()
+        .map(|b| vec![Vec::new(); b.grid.rows.len()])
+        .collect();
     for range in ranges {
         // By the name of the sheet in the file, which the document may
         // have changed to keep the names apart.
@@ -179,19 +186,23 @@ pub(super) fn import_tables(
             continue;
         };
         let rows = part_of(&body.grid.rows, range.start.0, range.end.0);
-        let (first, columns) = (
-            range.start.1 as usize,
-            (range.end.1 - range.start.1) as usize + 1,
-        );
-        let cost = rows
+        // The table has a cell for each row and column of the range that
+        // the grid has, even when the row has no cell there.
+        let (first, last) = (range.start.1, range.end.1);
+        let width = rows
             .iter()
-            .map(|r| r.cells.len().saturating_sub(first).min(columns))
-            .sum::<usize>()
-            .max(1);
-        let Some(left) = cells_left.checked_sub(cost) else {
+            .map(|r| part_of(&r.cells, first, last).len())
+            .chain([part_of(&body.grid.columns, first, last).len(), 1])
+            .max()
+            .unwrap_or(1);
+        let Some(left) = cells_left.checked_sub(rows.len().max(1) * width) else {
             break;
         };
         cells_left = left;
+        let top = range.start.0 as usize;
+        for row in taken[index].iter_mut().skip(top).take(rows.len()) {
+            row.push((first as usize, last as usize));
+        }
         let part = odf::Table {
             name: Some(range.name.clone()),
             desk: range.desk.clone(),
@@ -210,7 +221,32 @@ pub(super) fn import_tables(
         let z = range.z_index.map_or(usize::MAX, |z| z as usize);
         document.place_table(*sheet, built, (x, y), z)?;
     }
-    Ok(())
+    Ok(grids
+        .iter()
+        .zip(&mut taken)
+        .flat_map(|(body, taken)| body.grid.rows.iter().zip(taken))
+        .map(|(row, taken)| {
+            // The spans of the row, sorted and joined where they meet.
+            taken.sort_unstable();
+            let mut spans: Vec<(usize, usize)> = Vec::new();
+            for &(start, last) in taken.iter() {
+                match spans.last_mut() {
+                    Some(span) if start <= span.1.saturating_add(1) => span.1 = span.1.max(last),
+                    _ => spans.push((start, last)),
+                }
+            }
+            let mut spans = spans.into_iter().peekable();
+            row.cells
+                .iter()
+                .enumerate()
+                .filter(|&(column, cell)| {
+                    while spans.next_if(|&(_, last)| last < column).is_some() {}
+                    let taken = spans.peek().is_some_and(|&(start, _)| start <= column);
+                    !taken && !empty_cell(cell)
+                })
+                .count()
+        })
+        .sum())
 }
 
 /// The items from `first` to `last` of the rows or the cells of a grid,

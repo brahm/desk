@@ -301,3 +301,49 @@ fn sf13_ac2_a_range_finds_its_sheet_by_the_name_in_the_file() {
     assert!(document.sheet_objects(sheets[0].id).is_empty());
     assert_eq!(document.sheet_objects(sheets[1].id).len(), 1);
 }
+
+#[test]
+fn sf13_ac8_ranges_past_the_used_columns_pay_for_their_tables() {
+    // A column of 10,000 values, and many tables of Desk over the column
+    // after it, where the grid has no cell.
+    let row = r#"<table:table-row><table:table-cell office:value-type="float" office:value="1"/></table:table-row>"#;
+    let range = r#"<table:named-range table:name="T" table:cell-range-address="$'S'.$B$1:.$B$10000" desk:table="x"/>"#;
+    let content = format!(
+        r#"<office:document-content xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:table="urn:oasis:names:tc:opendocument:xmlns:table:1.0" xmlns:desk="https://brahm.com.br/ns/desk/1.0"><office:body><office:spreadsheet><table:table table:name="S">{}</table:table><table:named-expressions>{}</table:named-expressions></office:spreadsheet></office:body></office:document-content>"#,
+        row.repeat(10_000),
+        range.repeat(1_000)
+    );
+    let source = odf::read_streams(&content, None, None).unwrap();
+    let document = desk_filters::odt::import_spreadsheet(&source, "Sheet", "Table").unwrap();
+    assert!(document.objects().len() <= odf::MAX_DOCUMENT_CELLS / 10_000);
+}
+
+#[test]
+fn sf13_ac7_cells_outside_the_tables_are_said_to_be_left_out() {
+    // A table of Desk over A1:B2, and two values another program typed
+    // beside it and below it.
+    let content = r#"<office:document-content xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:table="urn:oasis:names:tc:opendocument:xmlns:table:1.0" xmlns:desk="https://brahm.com.br/ns/desk/1.0"><office:body><office:spreadsheet><table:table table:name="S"><table:table-row><table:table-cell office:value-type="float" office:value="1"/><table:table-cell/><table:table-cell office:value-type="float" office:value="2"/></table:table-row><table:table-row><table:table-cell/></table:table-row><table:table-row><table:table-cell office:value-type="float" office:value="3"/></table:table-row></table:table><table:named-expressions><table:named-range table:name="T" table:cell-range-address="$'S'.$A$1:.$B$2" desk:table="x"/></table:named-expressions></office:spreadsheet></office:body></office:document-content>"#;
+    let source = odf::read_streams(content, None, None).unwrap();
+    let mut file = Vec::new();
+    {
+        use std::io::Write;
+        let mut zip = zip::ZipWriter::new(std::io::Cursor::new(&mut file));
+        let stored = zip::write::SimpleFileOptions::default()
+            .compression_method(zip::CompressionMethod::Stored);
+        zip.start_file("mimetype", stored).unwrap();
+        zip.write_all(odf::SPREADSHEET_TYPE.as_bytes()).unwrap();
+        zip.start_file("content.xml", stored).unwrap();
+        zip.write_all(content.as_bytes()).unwrap();
+        zip.finish().unwrap();
+    }
+    assert!(source.sheets.is_some());
+    let (_, log) = desk_filters::read_ods_logged(&file, "Sheet", "Table").unwrap();
+    let cells = log
+        .entries()
+        .iter()
+        .find(|e| {
+            e.warning == desk_filters::log::Warning::Content(desk_filters::log::Content::Cells)
+        })
+        .map(|e| e.count);
+    assert_eq!(cells, Some(2));
+}

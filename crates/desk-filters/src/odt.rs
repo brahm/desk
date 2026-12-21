@@ -163,6 +163,28 @@ pub fn read_ods(bytes: &[u8], sheet: &str, table: &str) -> Result<Document, Filt
     import_spreadsheet(&odf::read_ods_document(bytes)?, sheet, table)
 }
 
+/// Reads an ODS file into a spreadsheet, as [`read_ods`], with what was
+/// left out: the sheets past the most read, and the cells with content
+/// that no table took (INT-22).
+pub fn read_ods_logged(
+    bytes: &[u8],
+    sheet: &str,
+    table: &str,
+) -> Result<(Document, ImportLog), FilterError> {
+    let source = odf::read_ods_document(bytes)?;
+    let mut log = ImportLog::default();
+    for (element, count) in &source.skipped {
+        let content = match element.as_str() {
+            "table" => Content::Sheets,
+            other => Content::Other(other.to_owned()),
+        };
+        log.add(Warning::Content(content), *count);
+    }
+    let (document, cells) = spreadsheet(&source, sheet, table)?;
+    log.add(Warning::Content(Content::Cells), cells);
+    Ok((document, log))
+}
+
 /// Makes a spreadsheet of what an ODS file holds: its styles and objects
 /// as in ODT, and its sheets.
 pub fn import_spreadsheet(
@@ -170,6 +192,16 @@ pub fn import_spreadsheet(
     sheet: &str,
     table: &str,
 ) -> Result<Document, FilterError> {
+    Ok(spreadsheet(source, sheet, table)?.0)
+}
+
+/// [`import_spreadsheet`], with the number of cells with content that no
+/// table took.
+fn spreadsheet(
+    source: &odf::TextDocument,
+    sheet: &str,
+    table: &str,
+) -> Result<(Document, usize), FilterError> {
     let _read_once = crate::picture::ReadOnce::new();
     let names: Vec<String> = source
         .sheets
@@ -179,8 +211,8 @@ pub fn import_spreadsheet(
         .collect();
     let text = sheets::shapes_on_pages(source);
     let mut document = import_text(&text)?.into_spreadsheet(&names, sheet);
-    sheets::import_tables(source, &mut document, table)?;
-    Ok(document)
+    let left_out = sheets::import_tables(source, &mut document, table)?;
+    Ok((document, left_out))
 }
 
 /// Writes a spreadsheet as ODS with a preview of its first sheet, a PNG
