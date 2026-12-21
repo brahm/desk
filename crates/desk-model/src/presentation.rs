@@ -3,26 +3,54 @@
 
 //! The slides of a presentation of Desk Slides.
 //!
-//! A presentation is, for now, a page layout document whose pages are its
-//! slides, with what each slide has besides its objects: the presenter
-//! notes (KSLD-15) and whether the slide is skipped when the
-//! presentation plays (KSLD-06). The slides move, go and come with their
-//! pages, so the notes of a slide stay with it. Master slides, themes,
-//! transitions and builds come in later phases of Desk Slides.
+//! A presentation is a document whose container is its slides (D-059).
+//! Each slide has a stable identifier and what it has besides its
+//! objects: the presenter notes (KSLD-15) and whether the slide is
+//! skipped when the presentation plays (KSLD-06). The slides move, go and
+//! come with their objects, so the notes of a slide stay with it. Master
+//! slides, themes, transitions and builds come in later phases of Desk
+//! Slides.
 
-use crate::document::{Container, Document, PageSetup};
+use crate::document::{Container, Document, PageSetup, PagedFlow};
 use crate::error::ModelError;
+use crate::id::NodeId;
 use crate::op::Op;
 use crate::transaction::Edit;
 use crate::units::Length;
 
 /// What a slide has besides the objects on it.
-#[derive(Clone, Debug, Default, PartialEq, Eq, Hash)]
+#[derive(Clone, Debug, PartialEq, Eq, Hash)]
 pub struct Slide {
+    /// The identifier, which stays when the slide moves.
+    pub id: NodeId,
     /// The presenter notes, as plain text (KSLD-15).
     pub notes: String,
     /// Whether the presentation skips the slide when it plays (KSLD-06).
     pub skipped: bool,
+}
+
+impl Slide {
+    /// A slide with no notes, which the presentation plays.
+    pub fn new(id: NodeId) -> Self {
+        Self {
+            id,
+            notes: String::new(),
+            skipped: false,
+        }
+    }
+}
+
+/// The container of a presentation: its slides, in order, at the size of
+/// the presentation.
+// The flow keeps the objects of each slide on the page of its index, and
+// the size of the slides.
+// shortcut: a slide is drawn as a page of a page layout flow, until one canvas draws a slide (B-170, C2)
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Presentation {
+    /// The pages the slides are drawn on, one for each slide.
+    pub(crate) pages: PagedFlow,
+    /// The slides, in order.
+    pub(crate) slides: imbl::Vector<Slide>,
 }
 
 /// The text of a slide as an outline shows it (KINT-08).
@@ -45,8 +73,7 @@ impl Document {
     /// Makes a presentation of one blank slide of the default size.
     pub fn new_presentation() -> Self {
         let mut document = Self::new_page_layout();
-        let Container::Pages(flow) = &mut document.container;
-        flow.page = PageSetup {
+        document.flow_mut().page = PageSetup {
             margin_top: Length::ZERO,
             margin_bottom: Length::ZERO,
             margin_left: Length::ZERO,
@@ -67,24 +94,33 @@ impl Document {
             style.character.font_size = Some(Length::from_points(BODY_SIZE));
             document.styles.insert(crate::style::Style::from(style));
         }
-        document.slides = Some(imbl::vector![Slide::default()]);
+        let first = Slide::new(document.new_id());
+        document.container = match document.container {
+            Container::Pages(pages) => Container::Slides(Presentation {
+                pages,
+                slides: imbl::vector![first],
+            }),
+            other => other,
+        };
         document
     }
 
     /// Whether the document is a presentation.
     pub fn is_presentation(&self) -> bool {
-        self.slides.is_some()
+        matches!(self.container, Container::Slides(_))
     }
 
-    /// The slides of a presentation, one for each page, in order; none
-    /// for another document.
+    /// The slides of a presentation, in order; none for another document.
     pub fn slides(&self) -> Option<&imbl::Vector<Slide>> {
-        self.slides.as_ref()
+        match &self.container {
+            Container::Slides(presentation) => Some(&presentation.slides),
+            Container::Pages(_) => None,
+        }
     }
 
     /// A slide of a presentation, by index.
     pub fn slide(&self, index: u32) -> Option<&Slide> {
-        self.slides.as_ref()?.get(index as usize)
+        self.slides()?.get(index as usize)
     }
 
     /// The topics of each slide, as the Outline of Keynote shows them
@@ -117,62 +153,124 @@ impl Document {
             .collect()
     }
 
-    /// The slides of a presentation as they would be if every page had
-    /// one: missing ones are blank, extra ones go.
-    pub(crate) fn fitted_slides(&self) -> Option<imbl::Vector<Slide>> {
-        let mut slides = self.slides.clone()?;
-        let count = self.page_setup().layout_pages.unwrap_or(1) as usize;
-        while slides.len() < count {
-            slides.push_back(Slide::default());
+    /// The slides of a presentation, to change; an error for another
+    /// document.
+    pub(crate) fn slides_mut(&mut self) -> Result<&mut imbl::Vector<Slide>, ModelError> {
+        match &mut self.container {
+            Container::Slides(presentation) => Ok(&mut presentation.slides),
+            Container::Pages(_) => Err(ModelError::NotAPresentation),
         }
-        slides.truncate(count);
-        Some(slides)
+    }
+
+    /// The place of a slide in the list, by identifier.
+    pub(crate) fn slide_index(&self, id: NodeId) -> Result<usize, ModelError> {
+        let slides = self.slides().ok_or(ModelError::NotAPresentation)?;
+        slides
+            .iter()
+            .position(|s| s.id == id)
+            .ok_or(ModelError::UnknownSlide(id))
     }
 }
 
 impl Edit {
-    /// Sets the slides of a presentation. A document that is not a
-    /// presentation is left as it is.
-    pub(crate) fn set_slides(&mut self, slides: imbl::Vector<Slide>) -> Result<(), ModelError> {
-        if !self.document().is_presentation() || self.document().slides() == Some(&slides) {
+    /// Puts a new slide, with no notes, at `index` of the list of a
+    /// presentation. Another document is left as it is.
+    pub(crate) fn insert_slide(&mut self, index: usize) -> Result<(), ModelError> {
+        let Some(len) = self.document().slides().map(imbl::Vector::len) else {
             return Ok(());
-        }
-        self.apply(Op::SetSlides {
-            slides: Some(slides),
+        };
+        let slide = Slide::new(self.new_id());
+        self.apply(Op::InsertSlide {
+            index: index.min(len),
+            slide,
         })
     }
 
-    /// Changes the slides with `f`, starting from one for each page.
-    pub(crate) fn change_slides(
+    /// Puts a copy of `slide`, with an identifier of its own, at `index`
+    /// of the list of a presentation. Another document is left as it is.
+    pub(crate) fn insert_slide_copy(
         &mut self,
-        f: impl FnOnce(&mut imbl::Vector<Slide>),
+        index: usize,
+        slide: &Slide,
     ) -> Result<(), ModelError> {
-        let Some(mut slides) = self.document().fitted_slides() else {
+        let Some(len) = self.document().slides().map(imbl::Vector::len) else {
             return Ok(());
         };
-        f(&mut slides);
-        self.set_slides(slides)
+        let slide = Slide {
+            id: self.new_id(),
+            ..slide.clone()
+        };
+        self.apply(Op::InsertSlide {
+            index: index.min(len),
+            slide,
+        })
+    }
+
+    /// Takes the slide at `index` out of a presentation. Another
+    /// document, or an index past the end, is left as it is.
+    pub(crate) fn remove_slide(&mut self, index: usize) -> Result<(), ModelError> {
+        match self.document().slides().and_then(|s| s.get(index)) {
+            Some(slide) => {
+                let slide = slide.id;
+                self.apply(Op::RemoveSlide { slide })
+            }
+            None => Ok(()),
+        }
+    }
+
+    /// Puts the slides of a presentation in a new order: `order` gives,
+    /// for each place, the index the slide had. Another document is left
+    /// as it is.
+    pub(crate) fn order_slides(&mut self, order: &[u32]) -> Result<(), ModelError> {
+        let Some(slides) = self.document().slides() else {
+            return Ok(());
+        };
+        let wanted: Vec<NodeId> = order
+            .iter()
+            .filter_map(|&i| slides.get(i as usize).map(|s| s.id))
+            .collect();
+        for (place, id) in wanted.into_iter().enumerate() {
+            let at = self.document().slide_index(id)?;
+            if at != place {
+                let slide = self.document().slides().and_then(|s| s.get(at)).cloned();
+                if let Some(slide) = slide {
+                    self.apply(Op::RemoveSlide { slide: id })?;
+                    self.apply(Op::InsertSlide {
+                        index: place,
+                        slide,
+                    })?;
+                }
+            }
+        }
+        Ok(())
+    }
+
+    /// Changes the slide at `index` with `f`. Another document, or an
+    /// index past the end, is left as it is.
+    fn change_slide(&mut self, index: u32, f: impl FnOnce(&mut Slide)) -> Result<(), ModelError> {
+        let Some(old) = self.document().slide(index) else {
+            return Ok(());
+        };
+        let mut slide = old.clone();
+        f(&mut slide);
+        if &slide == old {
+            return Ok(());
+        }
+        self.apply(Op::ReplaceSlide { slide })
     }
 
     /// Sets the presenter notes of a slide (KSLD-15).
     pub fn set_slide_notes(&mut self, index: u32, notes: &str) -> Result<(), ModelError> {
-        self.change_slides(|slides| {
-            if let Some(slide) = slides.get_mut(index as usize) {
-                slide.notes = notes.to_owned();
-            }
-        })
+        self.change_slide(index, |slide| notes.clone_into(&mut slide.notes))
     }
 
     /// Skips slides when the presentation plays, or stops skipping them
     /// (KSLD-06).
     pub fn set_slides_skipped(&mut self, indices: &[u32], skipped: bool) -> Result<(), ModelError> {
-        self.change_slides(|slides| {
-            for &index in indices {
-                if let Some(slide) = slides.get_mut(index as usize) {
-                    slide.skipped = skipped;
-                }
-            }
-        })
+        for &index in indices {
+            self.change_slide(index, |slide| slide.skipped = skipped)?;
+        }
+        Ok(())
     }
 }
 
@@ -322,6 +420,74 @@ mod tests {
         assert_eq!(topics[0], Topics::default());
         assert_eq!(topics[1].title, "Plan");
         assert_eq!(topics[1].lines, ["Three cities", "Partners"]);
+    }
+
+    #[test]
+    fn b166_ac4_a_slide_keeps_its_identifier_when_it_moves() {
+        let mut editor = three_slides();
+        let ids = |editor: &Editor| -> Vec<NodeId> {
+            editor
+                .document()
+                .slides()
+                .unwrap()
+                .iter()
+                .map(|s| s.id)
+                .collect()
+        };
+        let before = ids(&editor);
+        assert_eq!(
+            before
+                .iter()
+                .collect::<std::collections::HashSet<_>>()
+                .len(),
+            3
+        );
+        editor
+            .edit("Move", |edit| edit.move_layout_pages(&[0], 3).map(drop))
+            .unwrap();
+        assert_eq!(ids(&editor), [before[1], before[2], before[0]]);
+        editor
+            .edit("Duplicate", |edit| {
+                edit.duplicate_layout_pages(&[0]).map(drop)
+            })
+            .unwrap();
+        let after = ids(&editor);
+        assert_eq!(after.len(), 4);
+        assert!(
+            !before.contains(&after[1]),
+            "a copy has an identifier of its own"
+        );
+        editor.undo().unwrap();
+        editor.undo().unwrap();
+        assert_eq!(ids(&editor), before);
+    }
+
+    #[test]
+    fn b166_ac17_an_unknown_slide_is_an_error_that_changes_nothing() {
+        let mut editor = three_slides();
+        let before = editor.document().clone();
+        let nobody = NodeId::new(u64::MAX).unwrap();
+        for op in [
+            Op::RemoveSlide { slide: nobody },
+            Op::ReplaceSlide {
+                slide: Slide::new(nobody),
+            },
+            Op::InsertSlide {
+                index: 9,
+                slide: Slide::new(nobody),
+            },
+        ] {
+            let result = editor.edit("Wrong", |edit| edit.apply(op));
+            assert!(result.is_err());
+            assert_eq!(editor.document(), &before);
+        }
+        let first = before.slides().unwrap()[0].clone();
+        let mut pages = Editor::new(Document::new_page_layout());
+        assert_eq!(
+            pages.edit("Wrong", |edit| edit
+                .apply(Op::ReplaceSlide { slide: first })),
+            Err(ModelError::NotAPresentation)
+        );
     }
 
     #[test]

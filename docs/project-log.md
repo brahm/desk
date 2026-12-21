@@ -4350,6 +4350,47 @@ paragraph, and objects on a second page.
 
 ### 2026-12-21
 
+#### Named the change that Undo takes back in Search Commands (B-248) (#494)
+
+##### What this changes
+
+Search Commands now lists Undo and Redo with the name of the change, as Undo Typing. Pages shows that name in Edit > Undo. GNOME has no Edit menu, and the context menus have no Undo (D-091), so the maker chose Search Commands as its place (D-093). The two TODO(B-248) notes in `editing.rs` go away with this change.
+
+This also carries the records of pull request 493.
+
+##### Inventory rows and decisions
+
+- B-248 is done.
+- DOC-12, PS-0046: the 18 rows of `corpus/pages-survey.tsv` that waited on B-248 are now "by decision", citing D-091 and D-093.
+- D-093 (current): the name of the change shows in Search Commands. Chosen by the maker on 21 December 2026.
+
+##### Decisions assumed
+
+- D-092: a context menu taller than the screen scrolls, as every GTK popover does, and keeps the items that mockups 66 draw. On a screen of 720 logical pixels, the text menu of Desk Writer reaches Font and Paragraph Style by scrolling.
+
+##### How it was tested
+
+- New test `b248_search_commands_name_the_change_undo_takes_back`: it reads `_Undo` and `_Redo` before typing, and `_Undo Typing` and `_Redo` after.
+- desk-ui: 357 tests pass.
+- Workspace clippy with `-D warnings` and fmt pass.
+- `KIT_ONLY=1 scripts/check-all.sh`, `shared.py --check`, `desk-parity --check-readme` and `update-translations.sh --check` pass.
+- Local review: 8 of 8 files, no finding. Security: no trust boundary touched.
+
+##### Risk of merging
+
+Low. The change adds one section to the menus that Search Commands reads when it opens.
+
+##### Left undone
+
+None. Items moved earlier by B-248:
+- Edit Mask: B-124, phase C2.
+- Copy Style and Paste Style of objects: B-126, phase C3.
+- Add Comment of objects in Desk Slides: B-227, phase C3.
+
+##### Records updated
+
+`docs/decisions.md`, `docs/backlog/deferred.tsv`, `corpus/pages-survey.tsv`, `corpus/code-validation.tsv`, `docs/dashboard/reviews.tsv`, plus HISTORY.md and the project log for pull request 493.
+
 #### Gave the context menus Delete, Replace Image, one Look Up and the paragraph styles (B-248) (#493)
 
 ##### What this changes

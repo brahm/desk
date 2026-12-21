@@ -465,8 +465,9 @@ pub enum Container {
     /// Desk Writer: a paged flow of text, with objects on its pages. Page
     /// layout documents come later in this phase.
     Pages(PagedFlow),
-    // Desk Tables adds sheets, and Desk Slides adds slides and master
-    // slides, as further variants.
+    /// Desk Slides: the slides of a presentation (KAPR-04).
+    Slides(crate::Presentation),
+    // Desk Tables adds sheets as a further variant.
 }
 
 /// Counts of the text of a document or a selection (DOC-20). Pages and
@@ -522,9 +523,6 @@ pub struct Document {
     pub(crate) object_styles: crate::ObjectStyles,
     pub(crate) table_styles: crate::TableStyles,
     pub(crate) container: Container,
-    /// The slides of a presentation, one for each page; none for other
-    /// documents.
-    pub(crate) slides: Option<imbl::Vector<crate::Slide>>,
 }
 
 impl PartialEq for Document {
@@ -537,7 +535,6 @@ impl PartialEq for Document {
             && self.object_styles == other.object_styles
             && self.table_styles == other.table_styles
             && self.container == other.container
-            && self.slides == other.slides
     }
 }
 
@@ -584,7 +581,6 @@ impl Document {
                 changes: crate::Changes::default(),
                 objects: Objects::default(),
             }),
-            slides: None,
         }
     }
 
@@ -592,8 +588,7 @@ impl Document {
     /// (INT-03).
     pub fn new_page_layout() -> Self {
         let mut document = Self::new_word_processing();
-        let Container::Pages(flow) = &mut document.container;
-        flow.page.layout_pages = Some(1);
+        document.flow_mut().page.layout_pages = Some(1);
         document
     }
 
@@ -764,31 +759,39 @@ impl Document {
         &self.container
     }
 
-    /// The body text.
-    pub fn body(&self) -> &TextFlow {
+    /// The flow of the pages: those of a document of Desk Writer, or the
+    /// pages that the slides of a presentation are drawn on.
+    pub(crate) fn flow(&self) -> &PagedFlow {
         match &self.container {
-            Container::Pages(flow) => &flow.body,
+            Container::Pages(flow) => flow,
+            Container::Slides(presentation) => &presentation.pages,
         }
     }
 
-    pub(crate) fn body_mut(&mut self) -> &mut TextFlow {
+    pub(crate) fn flow_mut(&mut self) -> &mut PagedFlow {
         match &mut self.container {
-            Container::Pages(flow) => &mut flow.body,
+            Container::Pages(flow) => flow,
+            Container::Slides(presentation) => &mut presentation.pages,
         }
+    }
+
+    /// The body text.
+    pub fn body(&self) -> &TextFlow {
+        &self.flow().body
+    }
+
+    pub(crate) fn body_mut(&mut self) -> &mut TextFlow {
+        &mut self.flow_mut().body
     }
 
     /// The page setup.
     pub fn page_setup(&self) -> &PageSetup {
-        match &self.container {
-            Container::Pages(flow) => &flow.page,
-        }
+        &self.flow().page
     }
 
     /// The headers and footers of the first section.
     pub fn headers_footers(&self) -> &HeadersFooters {
-        match &self.container {
-            Container::Pages(flow) => &flow.margins,
-        }
+        &self.flow().margins
     }
 
     /// The headers and footers of a section, by the paragraph that starts
@@ -797,30 +800,31 @@ impl Document {
     pub fn section_headers_footers(&self, section: Option<NodeId>) -> &HeadersFooters {
         static EMPTY: std::sync::LazyLock<HeadersFooters> =
             std::sync::LazyLock::new(HeadersFooters::default);
-        match (&self.container, section) {
-            (Container::Pages(flow), None) => &flow.margins,
-            (Container::Pages(flow), Some(id)) => flow.section_margins.get(&id).unwrap_or(&EMPTY),
+        let flow = self.flow();
+        match section {
+            None => &flow.margins,
+            Some(id) => flow.section_margins.get(&id).unwrap_or(&EMPTY),
         }
     }
 
     /// What fills the pages of a section, by the paragraph that starts
     /// it, or of the first section with none; none for no fill (W098).
     pub fn section_background(&self, section: Option<NodeId>) -> Option<&crate::object::Fill> {
-        let Container::Pages(flow) = &self.container;
+        let flow = self.flow();
         flow.backgrounds.get(&section)
     }
 
     /// The pages captured to insert again, in the order they were first
     /// captured (EST-20).
     pub fn captured_pages(&self) -> &imbl::Vector<crate::CapturedPages> {
-        let Container::Pages(flow) = &self.container;
+        let flow = self.flow();
         &flow.captures
     }
 
     /// Every section that has a background, the first one as none, with
     /// what fills its pages.
     pub fn section_backgrounds(&self) -> Vec<(Option<NodeId>, &crate::object::Fill)> {
-        let Container::Pages(flow) = &self.container;
+        let flow = self.flow();
         flow.backgrounds.iter().map(|(id, f)| (*id, f)).collect()
     }
 
@@ -834,7 +838,7 @@ impl Document {
     /// Every section that has headers and footers of its own, the first
     /// one as none, with them.
     pub fn all_headers_footers(&self) -> Vec<(Option<NodeId>, &HeadersFooters)> {
-        let Container::Pages(flow) = &self.container;
+        let flow = self.flow();
         std::iter::once((None, &flow.margins))
             .chain(flow.section_margins.iter().map(|(id, m)| (Some(*id), m)))
             .collect()
@@ -872,23 +876,17 @@ impl Document {
 
     /// The notes.
     pub fn notes(&self) -> &Notes {
-        match &self.container {
-            Container::Pages(flow) => &flow.notes,
-        }
+        &self.flow().notes
     }
 
     /// The comments on the text (W149).
     pub fn comments(&self) -> &Comments {
-        match &self.container {
-            Container::Pages(flow) => &flow.comments,
-        }
+        &self.flow().comments
     }
 
     /// The tracked changes of the text (W148).
     pub fn changes(&self) -> &crate::Changes {
-        match &self.container {
-            Container::Pages(flow) => &flow.changes,
-        }
+        &self.flow().changes
     }
 
     /// The pieces of the body that tracked changes cover, in its order
@@ -1089,9 +1087,7 @@ impl Document {
 
     /// The objects on the pages, from back to front.
     pub fn objects(&self) -> &Objects {
-        match &self.container {
-            Container::Pages(flow) => &flow.objects,
-        }
+        &self.flow().objects
     }
 
     /// Checks the styles of an object's text and that none of its
@@ -1397,7 +1393,7 @@ impl Document {
                 Ok(Op::PutStyle { style: old })
             }
             Op::SetPageSetup { page } => {
-                let Container::Pages(flow) = &mut self.container;
+                let flow = self.flow_mut();
                 let old = std::mem::replace(&mut flow.page, page);
                 Ok(Op::SetPageSetup { page: old })
             }
@@ -1415,7 +1411,7 @@ impl Document {
                 for paragraph in &paragraphs {
                     self.ids.observe(paragraph.id());
                 }
-                let Container::Pages(flow) = &mut self.container;
+                let flow = self.flow_mut();
                 let old = match section {
                     None => flow.margins.replace(place, paragraphs),
                     Some(id) => {
@@ -1437,12 +1433,12 @@ impl Document {
                 })
             }
             Op::SetPageTemplates { templates } => {
-                let Container::Pages(flow) = &mut self.container;
+                let flow = self.flow_mut();
                 let old = std::mem::replace(&mut flow.page_templates, templates);
                 Ok(Op::SetPageTemplates { templates: old })
             }
             Op::SetCapturedPages { captures } => {
-                let Container::Pages(flow) = &mut self.container;
+                let flow = self.flow_mut();
                 let old = std::mem::replace(&mut flow.captures, captures);
                 Ok(Op::SetCapturedPages { captures: old })
             }
@@ -1452,7 +1448,7 @@ impl Document {
                 {
                     return Err(ModelError::UnknownParagraph(id));
                 }
-                let Container::Pages(flow) = &mut self.container;
+                let flow = self.flow_mut();
                 let old = match fill {
                     Some(fill) => flow.backgrounds.insert(section, fill),
                     None => flow.backgrounds.remove(&section),
@@ -1475,7 +1471,7 @@ impl Document {
                         self.ids.observe(paragraph.id());
                     }
                 }
-                let Container::Pages(flow) = &mut self.container;
+                let flow = self.flow_mut();
                 let old: Option<Note> = flow.notes.replace(id, note);
                 Ok(Op::SetNote { id, note: old })
             }
@@ -1486,7 +1482,7 @@ impl Document {
                     }
                     self.ids.observe(id);
                 }
-                let Container::Pages(flow) = &mut self.container;
+                let flow = self.flow_mut();
                 let old: Option<Comment> = flow.comments.replace(id, comment);
                 Ok(Op::SetComment { id, comment: old })
             }
@@ -1497,7 +1493,7 @@ impl Document {
                     }
                     self.ids.observe(id);
                 }
-                let Container::Pages(flow) = &mut self.container;
+                let flow = self.flow_mut();
                 let old = flow.changes.replace(id, change);
                 Ok(Op::SetChange { id, change: old })
             }
@@ -1511,7 +1507,7 @@ impl Document {
                     self.ids.observe(id);
                 }
                 let id = object.id;
-                let Container::Pages(flow) = &mut self.container;
+                let flow = self.flow_mut();
                 flow.objects.insert(index, object);
                 Ok(Op::RemoveObject { object: id })
             }
@@ -1520,7 +1516,7 @@ impl Document {
                     .objects()
                     .index_of(object)
                     .ok_or(ModelError::UnknownObject(object))?;
-                let Container::Pages(flow) = &mut self.container;
+                let flow = self.flow_mut();
                 let object = flow.objects.remove(index);
                 Ok(Op::InsertObject { index, object })
             }
@@ -1534,7 +1530,7 @@ impl Document {
                 for id in object.ids() {
                     self.ids.observe(id);
                 }
-                let Container::Pages(flow) = &mut self.container;
+                let flow = self.flow_mut();
                 let old = flow.objects.set(index, object);
                 Ok(Op::ReplaceObject { object: old })
             }
@@ -1546,9 +1542,31 @@ impl Document {
                 let old = std::mem::replace(&mut self.text_settings, settings);
                 Ok(Op::SetTextSettings { settings: old })
             }
-            Op::SetSlides { slides } => {
-                let old = std::mem::replace(&mut self.slides, slides);
-                Ok(Op::SetSlides { slides: old })
+            Op::InsertSlide { index, slide } => {
+                let len = self.slides().ok_or(ModelError::NotAPresentation)?.len();
+                if index > len {
+                    return Err(ModelError::IndexOutOfBounds { index, len });
+                }
+                if self
+                    .slides()
+                    .is_some_and(|s| s.iter().any(|s| s.id == slide.id))
+                {
+                    return Err(ModelError::DuplicateId(slide.id));
+                }
+                self.ids.observe(slide.id);
+                let id = slide.id;
+                self.slides_mut()?.insert(index, slide);
+                Ok(Op::RemoveSlide { slide: id })
+            }
+            Op::RemoveSlide { slide } => {
+                let index = self.slide_index(slide)?;
+                let slide = self.slides_mut()?.remove(index);
+                Ok(Op::InsertSlide { index, slide })
+            }
+            Op::ReplaceSlide { slide } => {
+                let index = self.slide_index(slide.id)?;
+                let old = self.slides_mut()?.set(index, slide);
+                Ok(Op::ReplaceSlide { slide: old })
             }
         }
     }

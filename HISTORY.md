@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Named the change that Undo takes back in Search Commands (B-248) (#494)
 * Gave the context menus Delete, Replace Image, one Look Up and the paragraph styles (B-248) (#493)
 * Checked the menus of Desk Slides against the readings of Keynote (B-247, B-250) (#492)
 * Recorded the readings of the web video and the movie on the Mac (B-134, B-157) (#491)

@@ -72,6 +72,10 @@ pub enum ModelError {
     TableOfContentsNextToAnother,
     /// The document is locked against editing (W027).
     Locked,
+    /// The change is of slides, and the document is not a presentation.
+    NotAPresentation,
+    /// No slide has the identifier.
+    UnknownSlide(NodeId),
 }
 
 impl fmt::Display for ModelError {
@@ -108,6 +112,8 @@ impl fmt::Display for ModelError {
                 write!(f, "a table of contents there would join the one next to it")
             }
             Self::Locked => write!(f, "the document is locked"),
+            Self::NotAPresentation => write!(f, "the document is not a presentation"),
+            Self::UnknownSlide(id) => write!(f, "no slide has the identifier {id}"),
         }
     }
 }

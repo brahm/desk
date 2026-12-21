@@ -94,8 +94,7 @@ impl PageTemplates {
 impl Document {
     /// The page templates and the template of each page (W095).
     pub fn page_templates(&self) -> &PageTemplates {
-        let crate::document::Container::Pages(flow) = &self.container;
-        &flow.page_templates
+        &self.flow().page_templates
     }
 
     /// A copy of a page layout document whose pages are its page
