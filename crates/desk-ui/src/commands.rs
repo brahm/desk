@@ -184,6 +184,10 @@ pub enum When {
     /// Cells of more than one column, the first holding something, are
     /// selected: Autofill Right.
     FillRight,
+    /// Cells of a table are selected, or the cursor is in one: the
+    /// commands of rows, columns and cells. Off elsewhere, so that Option
+    /// and an arrow copy a selected object, as in Pages (OBJ-22).
+    Cells,
     /// One object is selected: New Style from Selection, as Create Style
     /// of Pages makes the style of one object.
     One,
@@ -238,6 +242,7 @@ impl When {
             When::Merge => state.merged || ((state.rows > 1 || state.columns > 1) && !state.whole),
             When::FillDown => state.rows > 1 && state.fill_down,
             When::FillRight => state.columns > 1 && state.fill_right,
+            When::Cells => state.rows > 0,
             When::One => state.objects == 1,
             When::Objects => state.objects > 1,
             When::Group => state.groups > 0,
@@ -1126,44 +1131,51 @@ pub const SHARED: &[Command] = &[
     Command::menu("win.unmask", n_("Un_mask")).when(When::Masked),
     // Format > Table of Pages 16.0, which the Table pane runs today.
     // Option and an arrow add a row or a column in Pages, Numbers and
-    // Keynote 16.0 (NS-0112 to NS-0115).
+    // Keynote 16.0 (NS-0112 to NS-0115). A table is an object in the
+    // three apps, so the shortcuts list them with the objects.
     Command::run(
         "win.table-add-row-above",
         n_("Add row above"),
         &["<Alt>Up"],
-        Container,
+        Objects,
         Nothing,
     )
-    .label(n_("Add Row _Above")),
+    .label(n_("Add Row _Above"))
+    .when(When::Cells),
     Command::run(
         "win.table-add-row-below",
         n_("Add row below"),
         &["<Alt>Down"],
-        Container,
+        Objects,
         Nothing,
     )
-    .label(n_("Add Row _Below")),
-    Command::menu("win.table-delete-row", n_("_Delete Row")),
+    .label(n_("Add Row _Below"))
+    .when(When::Cells),
+    Command::menu("win.table-delete-row", n_("_Delete Row")).when(When::Cells),
     Command::run(
         "win.table-add-column-before",
         n_("Add column before"),
         &["<Alt>Left"],
-        Container,
+        Objects,
         Nothing,
     )
-    .label(n_("Add Column B_efore")),
+    .label(n_("Add Column B_efore"))
+    .when(When::Cells),
     Command::run(
         "win.table-add-column-after",
         n_("Add column after"),
         &["<Alt>Right"],
-        Container,
+        Objects,
         Nothing,
     )
-    .label(n_("Add Column A_fter")),
-    Command::menu("win.table-delete-column", n_("Delete Co_lumn")),
-    Command::menu("win.table-clear-cells", n_("C_lear")).iwork(n_("Clear All")),
-    Command::menu("win.table-sort-ascending", n_("Sort _Ascending")),
-    Command::menu("win.table-sort-descending", n_("Sort _Descending")),
+    .label(n_("Add Column A_fter"))
+    .when(When::Cells),
+    Command::menu("win.table-delete-column", n_("Delete Co_lumn")).when(When::Cells),
+    Command::menu("win.table-clear-cells", n_("C_lear"))
+        .iwork(n_("Clear All"))
+        .when(When::Cells),
+    Command::menu("win.table-sort-ascending", n_("Sort _Ascending")).when(When::Cells),
+    Command::menu("win.table-sort-descending", n_("Sort _Descending")).when(When::Cells),
     Command::menu("win.table-merge-cells", n_("_Merge Cells")).when(When::Merge),
     Command::menu("win.table-fill-down", n_("Autofill _Down")).when(When::FillDown),
     Command::menu("win.table-fill-right", n_("Autofill _Right")).when(When::FillRight),
@@ -1941,6 +1953,38 @@ mod tests {
             "Create Style" | "Create Shape Style" => "new-object-style",
             _ => return None,
         })
+    }
+
+    #[test]
+    fn b249_ac3_rows_and_columns_need_cells_and_leave_alt_to_objects() {
+        // With a shape selected, Option and an arrow copy it (OBJ-22): the
+        // commands of rows and columns, which have those keys, are off.
+        let rules = crate::profile::tests::profile("Pages", ContainerKind::Pages).rules();
+        let shape = State {
+            objects: 1,
+            shapes: 1,
+            ..State::default()
+        };
+        let cell = State {
+            in_text: true,
+            rows: 1,
+            columns: 1,
+            ..State::default()
+        };
+        for action in [
+            "table-add-row-above",
+            "table-add-row-below",
+            "table-add-column-before",
+            "table-add-column-after",
+            "table-delete-row",
+            "table-delete-column",
+            "table-clear-cells",
+            "table-sort-ascending",
+            "table-sort-descending",
+        ] {
+            assert!(!rules[action].holds(&shape), "{action} with a shape");
+            assert!(rules[action].holds(&cell), "{action} in a cell");
+        }
     }
 
     #[test]

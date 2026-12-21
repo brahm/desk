@@ -29,14 +29,15 @@ TIMEOUT = 20
 # commands it lists and those it does not.
 APPS = [
     ("desk-writer", ["Windows", "Panes", "Text", "Objects", "Pages"],
-     ["Save", "Bold", "Group", "Show ruler", "Highlight the selection", "Help"],
-     ["Add row above", "New slide"]),
+     ["Save", "Bold", "Group", "Show ruler", "Highlight the selection", "Help",
+      "Add row above"],
+     ["New slide"]),
     ("desk-tables", ["Windows", "Panes", "Text", "Objects", "Sheets and Tables"],
      ["Show the formula list", "Add row above", "Next sheet", "Undo"],
      ["Bold", "Save", "Highlight the selection", "New slide"]),
     ("desk-slides", ["Windows", "Panes", "Text", "Objects", "Slides"],
-     ["New slide", "Skip slide", "Bold", "Group"],
-     ["Save", "Next comment", "Add row above", "Highlight the selection"]),
+     ["New slide", "Skip slide", "Bold", "Group", "Add row above"],
+     ["Save", "Next comment", "Highlight the selection"]),
 ]
 
 
