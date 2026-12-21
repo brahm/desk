@@ -85,6 +85,40 @@ type AreaAction = fn(&Rc<SheetsArea>);
 /// with the document (NDOC-08).
 type Place = (usize, Selection);
 
+/// The place of before each action that Undo takes back, and of before
+/// each that Redo brings back, one for each action of the history of the
+/// editor, in its order.
+#[derive(Debug, Default)]
+struct Places {
+    undo: Vec<Place>,
+    redo: Vec<Place>,
+}
+
+impl Places {
+    /// An action entered the history from `was`; the editor keeps
+    /// `depth` actions, forgetting the oldest past its limit.
+    fn entered(&mut self, was: Place, depth: usize) {
+        self.undo.push(was);
+        let extra = self.undo.len().saturating_sub(depth);
+        self.undo.drain(..extra);
+        self.redo.clear();
+    }
+
+    /// The editor took an action back while `now` was shown; the place
+    /// to show.
+    fn undone(&mut self, now: Place) -> Place {
+        self.redo.push(now);
+        self.undo.pop().unwrap_or(now)
+    }
+
+    /// The editor brought an action back while `now` was shown; the
+    /// place to show.
+    fn redone(&mut self, now: Place) -> Place {
+        self.undo.push(now);
+        self.redo.pop().unwrap_or(now)
+    }
+}
+
 /// What the menu of the sidebar was opened on.
 #[derive(Clone, Copy, Debug, PartialEq)]
 enum MenuTarget {
@@ -107,11 +141,8 @@ pub(crate) struct SheetsArea {
     /// The sheet shown.
     current: Cell<usize>,
     selection: Cell<Selection>,
-    /// The place of before each action that Undo takes back, and of
-    /// before each that Redo brings back, in the order of the history of
-    /// the editor.
-    undo: RefCell<Vec<Place>>,
-    redo: RefCell<Vec<Place>>,
+    /// Where each action of the history was made.
+    places: RefCell<Places>,
     /// Whether the document changed since it was made.
     modified: Cell<bool>,
     /// The sheets and the items of the sheet shown (NINT-03).
@@ -241,8 +272,7 @@ impl SheetsArea {
             editor: RefCell::new(Editor::new(document)),
             current: Cell::new(0),
             selection: Cell::new(Selection::None),
-            undo: RefCell::new(Vec::new()),
-            redo: RefCell::new(Vec::new()),
+            places: RefCell::new(Places::default()),
             modified: Cell::new(false),
             sidebar,
             items_section,
@@ -542,12 +572,7 @@ impl SheetsArea {
                 // A change that changes nothing, as a name given again, is
                 // not a step of the history.
                 if entered {
-                    let mut undo = self.undo.borrow_mut();
-                    undo.push(was);
-                    // The editor forgets its oldest actions past its limit.
-                    let extra = undo.len().saturating_sub(depth);
-                    undo.drain(..extra);
-                    self.redo.borrow_mut().clear();
+                    self.places.borrow_mut().entered(was, depth);
                     self.modified.set(true);
                 }
                 self.refresh();
@@ -565,8 +590,7 @@ impl SheetsArea {
             return;
         }
         let now = (self.current.get(), self.selection.get());
-        self.redo.borrow_mut().push(now);
-        let place = self.undo.borrow_mut().pop().unwrap_or(now);
+        let place = self.places.borrow_mut().undone(now);
         self.restore(place);
     }
 
@@ -575,8 +599,7 @@ impl SheetsArea {
             return;
         }
         let now = (self.current.get(), self.selection.get());
-        self.undo.borrow_mut().push(now);
-        let place = self.redo.borrow_mut().pop().unwrap_or(now);
+        let place = self.places.borrow_mut().redone(now);
         self.restore(place);
     }
 
@@ -1146,6 +1169,37 @@ mod tests {
                 focus: (2, 2)
             }
         );
+    }
+
+    #[test]
+    fn b167_ac14_undo_shows_the_place_of_its_own_action_past_the_limit() {
+        // Each rename is made with the sheet of its number shown; Undo
+        // must bring back that sheet, also once the editor forgot the
+        // oldest actions.
+        let mut editor = Editor::new(Document::new_spreadsheet("Sheet", "Table"));
+        let sheet = editor.document().sheets().unwrap()[0].id;
+        let mut places = Places::default();
+        let steps = desk_model::MAX_UNDO + 5;
+        for step in 0..steps {
+            editor
+                .edit("Rename Sheet", |edit| {
+                    edit.rename_sheet(sheet, &format!("Sheet {step}"))
+                })
+                .unwrap();
+            places.entered((step, Selection::None), editor.undo_depth());
+        }
+        // No more places than the actions the editor keeps.
+        assert_eq!(places.undo.len(), editor.undo_depth());
+        let mut now = (steps, Selection::None);
+        let mut undone = 0;
+        while editor.undo().unwrap() {
+            undone += 1;
+            now = places.undone(now);
+            assert_eq!(now, (steps - undone, Selection::None));
+        }
+        assert_eq!(undone, desk_model::MAX_UNDO);
+        assert!(editor.redo().unwrap());
+        assert_eq!(places.redone(now), (now.0 + 1, Selection::None));
     }
 
     #[test]

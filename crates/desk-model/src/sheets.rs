@@ -615,7 +615,8 @@ impl Edit {
             }
         }
         object.anchor = Anchor::Sheet(sheet);
-        // At the front, so last in the list of the sheet.
+        // At the end of the list of objects, so last in the list of the
+        // sheet, and drawn in front.
         self.apply(Op::RemoveObject { object: id })?;
         let index = self.document().objects().len();
         self.apply(Op::InsertObject { index, object })
