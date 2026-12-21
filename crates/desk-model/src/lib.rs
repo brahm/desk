@@ -100,7 +100,7 @@ mod pixel_outline;
 mod presentation;
 mod section;
 mod shape_path;
-mod sheets;
+pub mod sheets;
 mod story;
 mod style;
 mod styling;
@@ -109,7 +109,6 @@ mod text;
 mod toc;
 mod transaction;
 mod units;
-pub mod workbook;
 
 pub use arrange::{CapturedPages, SectionsClip};
 pub use author::{AuthorColor, AuthorPalette};
@@ -173,7 +172,7 @@ pub use pixel_outline::{pixel_outline, pixel_outlines};
 pub use presentation::{Presentation, SLIDE_SIZE, Slide, Topics};
 pub use section::{Columns, Layout, MAX_COLUMNS, PARTS, Section, SectionStart, Start};
 pub use shape_path::PathSegment;
-pub use sheets::{Sheet, Sheets, Surface, SurfaceKind};
+pub use sheets::{Outline, Sheet, Sheets, Surface, SurfaceKind};
 pub use story::Story;
 pub use style::{
     CharacterStyle, ParagraphStyle, Style, StyleFamily, StyleId, Styles, screen_font_size,

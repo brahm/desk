@@ -11,6 +11,7 @@ mod bars;
 mod canvas;
 mod inspector;
 mod menus;
+mod view;
 
 use desk_ui::commands::{Command, Needs, Section};
 use desk_ui::gtk::glib;

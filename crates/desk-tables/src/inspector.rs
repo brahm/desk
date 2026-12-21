@@ -11,7 +11,9 @@ use std::cell::Cell;
 use std::rc::Rc;
 
 use adw::prelude::*;
-use desk_model::workbook::{Grid, ItemKind, Sheet, SheetItem, Workbook};
+use desk_model::sheets::Outline;
+
+use crate::view::{ItemKind, Sheet, SheetItem};
 
 use desk_ui::i18n::{n_, tr, trc};
 
@@ -23,7 +25,7 @@ pub(crate) enum Change {
     /// Whether the name of the table shows over it.
     NameShown(bool),
     /// The outline of the grid of the table.
-    Grid(Grid),
+    Grid(Outline),
     /// The name of the sheet shown.
     SheetName(String),
 }
@@ -322,9 +324,9 @@ impl Inspector {
     }
 
     /// The grid that the spin rows set.
-    fn grid(&self) -> Grid {
+    fn grid(&self) -> Outline {
         let value = |row: &adw::SpinRow| row.value().round() as u32;
-        Grid {
+        Outline {
             rows: value(&self.rows),
             columns: value(&self.columns),
             header_rows: value(&self.header_rows),
@@ -343,7 +345,7 @@ impl Inspector {
     }
 
     /// Shows what the document and the selection have.
-    pub fn show(&self, book: &Workbook, sheet: &Sheet, item: Option<&SheetItem>) {
+    pub fn show(&self, counts: (usize, usize, usize), sheet: &Sheet, item: Option<&SheetItem>) {
         self.updating.set(true);
         let grid = match item.map(|i| &i.kind) {
             Some(ItemKind::Table(grid)) => Some(*grid),
@@ -373,9 +375,9 @@ impl Inspector {
         if !self.sheet_name.has_focus() || self.sheet_name.text() != sheet.name {
             self.sheet_name.set_text(&sheet.name);
         }
-        let (tables, charts) = book.counts();
+        let (sheets, tables, charts) = counts;
         for (row, n) in [
-            (&self.sheets, book.len()),
+            (&self.sheets, sheets),
             (&self.tables, tables),
             (&self.charts, charts),
         ] {
