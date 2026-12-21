@@ -608,7 +608,7 @@ pub(crate) fn floating(document: &Document, system: &mut TextSystem) -> Arc<Vec<
                         .get(&object.id)
                         .and_then(|at| indexes.get(&at.paragraph))
                         .map_or(Place::Page(0), |&i| Place::Paragraph(i)),
-                    Anchor::Master(..) => Place::Page(0),
+                    Anchor::Master(..) | Anchor::Sheet(_) => Place::Page(0),
                 },
             })
             .collect(),

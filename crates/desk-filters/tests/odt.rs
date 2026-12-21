@@ -2271,6 +2271,7 @@ fn objects(document: &Document) -> Vec<String> {
             desk_model::Anchor::Page(page) => format!("page {page}"),
             desk_model::Anchor::InText => "in the text".to_owned(),
             desk_model::Anchor::Master(..) => "on the master".to_owned(),
+            desk_model::Anchor::Sheet(_) => "on a sheet".to_owned(),
         };
         let kind = match &o.kind {
             desk_model::ObjectKind::TextBox(t) => format!(

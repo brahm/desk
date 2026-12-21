@@ -73,7 +73,7 @@ impl Document {
     /// Makes a presentation of one blank slide of the default size.
     pub fn new_presentation() -> Self {
         let mut document = Self::new_page_layout();
-        document.flow_mut().page = PageSetup {
+        let slide = PageSetup {
             margin_top: Length::ZERO,
             margin_bottom: Length::ZERO,
             margin_left: Length::ZERO,
@@ -86,6 +86,9 @@ impl Document {
                 Length::from_points(SLIDE_SIZE.1),
             )
         };
+        if let Ok(flow) = document.flow_mut() {
+            flow.page = slide;
+        }
         // Text on a slide is read from across a room: until the themes
         // come, in phase 3, it starts at 36 pt, the size of the body text
         // of the White theme of Keynote.
@@ -114,7 +117,7 @@ impl Document {
     pub fn slides(&self) -> Option<&imbl::Vector<Slide>> {
         match &self.container {
             Container::Slides(presentation) => Some(&presentation.slides),
-            Container::Pages(_) => None,
+            Container::Pages(_) | Container::Sheets(_) => None,
         }
     }
 
@@ -158,7 +161,7 @@ impl Document {
     pub(crate) fn slides_mut(&mut self) -> Result<&mut imbl::Vector<Slide>, ModelError> {
         match &mut self.container {
             Container::Slides(presentation) => Ok(&mut presentation.slides),
-            Container::Pages(_) => Err(ModelError::NotAPresentation),
+            Container::Pages(_) | Container::Sheets(_) => Err(ModelError::NotAPresentation),
         }
     }
 

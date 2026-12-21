@@ -467,7 +467,9 @@ pub enum Container {
     Pages(PagedFlow),
     /// Desk Slides: the slides of a presentation (KAPR-04).
     Slides(crate::Presentation),
-    // Desk Tables adds sheets as a further variant.
+    /// Desk Tables: sheets, with their tables, charts and other objects
+    /// (NTAB-01).
+    Sheets(crate::Sheets),
 }
 
 /// Counts of the text of a document or a selection (DOC-20). Pages and
@@ -588,7 +590,9 @@ impl Document {
     /// (INT-03).
     pub fn new_page_layout() -> Self {
         let mut document = Self::new_word_processing();
-        document.flow_mut().page.layout_pages = Some(1);
+        if let Ok(flow) = document.flow_mut() {
+            flow.page.layout_pages = Some(1);
+        }
         document
     }
 
@@ -762,16 +766,37 @@ impl Document {
     /// The flow of the pages: those of a document of Desk Writer, or the
     /// pages that the slides of a presentation are drawn on.
     pub(crate) fn flow(&self) -> &PagedFlow {
+        // A document of sheets has no pages: what reads them sees an
+        // empty flow, of one empty paragraph and no objects.
+        static NO_PAGES: std::sync::LazyLock<PagedFlow> = std::sync::LazyLock::new(|| {
+            let id = NodeId::new(u64::MAX).expect("not zero");
+            let style = StyleId::new(u64::MAX).expect("not zero");
+            PagedFlow {
+                page: PageSetup::default(),
+                body: TextFlow::new(Paragraph::new(id, style)),
+                margins: HeadersFooters::default(),
+                section_margins: imbl::OrdMap::new(),
+                backgrounds: imbl::OrdMap::new(),
+                captures: imbl::Vector::new(),
+                page_templates: crate::PageTemplates::default(),
+                notes: Notes::default(),
+                comments: Comments::default(),
+                changes: crate::Changes::default(),
+                objects: Objects::default(),
+            }
+        });
         match &self.container {
             Container::Pages(flow) => flow,
             Container::Slides(presentation) => &presentation.pages,
+            Container::Sheets(_) => &NO_PAGES,
         }
     }
 
-    pub(crate) fn flow_mut(&mut self) -> &mut PagedFlow {
+    pub(crate) fn flow_mut(&mut self) -> Result<&mut PagedFlow, ModelError> {
         match &mut self.container {
-            Container::Pages(flow) => flow,
-            Container::Slides(presentation) => &mut presentation.pages,
+            Container::Pages(flow) => Ok(flow),
+            Container::Slides(presentation) => Ok(&mut presentation.pages),
+            Container::Sheets(_) => Err(ModelError::NoPages),
         }
     }
 
@@ -780,8 +805,8 @@ impl Document {
         &self.flow().body
     }
 
-    pub(crate) fn body_mut(&mut self) -> &mut TextFlow {
-        &mut self.flow_mut().body
+    pub(crate) fn body_mut(&mut self) -> Result<&mut TextFlow, ModelError> {
+        Ok(&mut self.flow_mut()?.body)
     }
 
     /// The page setup.
@@ -1087,7 +1112,18 @@ impl Document {
 
     /// The objects on the pages, from back to front.
     pub fn objects(&self) -> &Objects {
-        &self.flow().objects
+        match &self.container {
+            Container::Sheets(sheets) => &sheets.objects,
+            _ => &self.flow().objects,
+        }
+    }
+
+    fn objects_mut(&mut self) -> Result<&mut Objects, ModelError> {
+        match &mut self.container {
+            Container::Pages(flow) => Ok(&mut flow.objects),
+            Container::Slides(presentation) => Ok(&mut presentation.pages.objects),
+            Container::Sheets(sheets) => Ok(&mut sheets.objects),
+        }
     }
 
     /// Checks the styles of an object's text and that none of its
@@ -1099,6 +1135,7 @@ impl Document {
             self.check_list_style(paragraph.attrs())?;
             self.check_runs_styles(paragraph.runs())?;
         }
+        self.check_anchor(object)?;
         let ids = object.ids();
         let mut seen = std::collections::HashSet::new();
         let kept: std::collections::HashSet<NodeId> = replacing
@@ -1303,7 +1340,7 @@ impl Document {
                 let inserted = runs.iter().map(|run| run.len()).sum::<usize>();
                 let start = range.start;
                 let removed = self
-                    .body_mut()
+                    .body_mut()?
                     .paragraph_mut(paragraph)?
                     .replace(range, runs)?;
                 Ok(Op::ReplaceText {
@@ -1318,12 +1355,12 @@ impl Document {
                 self.check_list_style(paragraph.attrs())?;
                 self.check_runs_styles(paragraph.runs())?;
                 let id = paragraph.id();
-                self.body_mut().insert(index, paragraph)?;
+                self.body_mut()?.insert(index, paragraph)?;
                 self.ids.observe(id);
                 Ok(Op::RemoveParagraph { paragraph: id })
             }
             Op::RemoveParagraph { paragraph } => {
-                let (index, paragraph) = self.body_mut().remove(paragraph)?;
+                let (index, paragraph) = self.body_mut()?.remove(paragraph)?;
                 Ok(Op::InsertParagraph { index, paragraph })
             }
             Op::SetParagraphFormat {
@@ -1334,7 +1371,7 @@ impl Document {
                 self.styles.check_family(style, StyleFamily::Paragraph)?;
                 self.check_list_style(&attrs)?;
                 let (style, attrs) = self
-                    .body_mut()
+                    .body_mut()?
                     .paragraph_mut(paragraph)?
                     .set_format(style, attrs);
                 Ok(Op::SetParagraphFormat {
@@ -1393,7 +1430,7 @@ impl Document {
                 Ok(Op::PutStyle { style: old })
             }
             Op::SetPageSetup { page } => {
-                let flow = self.flow_mut();
+                let flow = self.flow_mut()?;
                 let old = std::mem::replace(&mut flow.page, page);
                 Ok(Op::SetPageSetup { page: old })
             }
@@ -1411,7 +1448,7 @@ impl Document {
                 for paragraph in &paragraphs {
                     self.ids.observe(paragraph.id());
                 }
-                let flow = self.flow_mut();
+                let flow = self.flow_mut()?;
                 let old = match section {
                     None => flow.margins.replace(place, paragraphs),
                     Some(id) => {
@@ -1433,12 +1470,12 @@ impl Document {
                 })
             }
             Op::SetPageTemplates { templates } => {
-                let flow = self.flow_mut();
+                let flow = self.flow_mut()?;
                 let old = std::mem::replace(&mut flow.page_templates, templates);
                 Ok(Op::SetPageTemplates { templates: old })
             }
             Op::SetCapturedPages { captures } => {
-                let flow = self.flow_mut();
+                let flow = self.flow_mut()?;
                 let old = std::mem::replace(&mut flow.captures, captures);
                 Ok(Op::SetCapturedPages { captures: old })
             }
@@ -1448,7 +1485,7 @@ impl Document {
                 {
                     return Err(ModelError::UnknownParagraph(id));
                 }
-                let flow = self.flow_mut();
+                let flow = self.flow_mut()?;
                 let old = match fill {
                     Some(fill) => flow.backgrounds.insert(section, fill),
                     None => flow.backgrounds.remove(&section),
@@ -1471,7 +1508,7 @@ impl Document {
                         self.ids.observe(paragraph.id());
                     }
                 }
-                let flow = self.flow_mut();
+                let flow = self.flow_mut()?;
                 let old: Option<Note> = flow.notes.replace(id, note);
                 Ok(Op::SetNote { id, note: old })
             }
@@ -1482,7 +1519,7 @@ impl Document {
                     }
                     self.ids.observe(id);
                 }
-                let flow = self.flow_mut();
+                let flow = self.flow_mut()?;
                 let old: Option<Comment> = flow.comments.replace(id, comment);
                 Ok(Op::SetComment { id, comment: old })
             }
@@ -1493,7 +1530,7 @@ impl Document {
                     }
                     self.ids.observe(id);
                 }
-                let flow = self.flow_mut();
+                let flow = self.flow_mut()?;
                 let old = flow.changes.replace(id, change);
                 Ok(Op::SetChange { id, change: old })
             }
@@ -1507,8 +1544,7 @@ impl Document {
                     self.ids.observe(id);
                 }
                 let id = object.id;
-                let flow = self.flow_mut();
-                flow.objects.insert(index, object);
+                self.objects_mut()?.insert(index, object);
                 Ok(Op::RemoveObject { object: id })
             }
             Op::RemoveObject { object } => {
@@ -1516,8 +1552,7 @@ impl Document {
                     .objects()
                     .index_of(object)
                     .ok_or(ModelError::UnknownObject(object))?;
-                let flow = self.flow_mut();
-                let object = flow.objects.remove(index);
+                let object = self.objects_mut()?.remove(index);
                 Ok(Op::InsertObject { index, object })
             }
             Op::ReplaceObject { object } => {
@@ -1530,8 +1565,7 @@ impl Document {
                 for id in object.ids() {
                     self.ids.observe(id);
                 }
-                let flow = self.flow_mut();
-                let old = flow.objects.set(index, object);
+                let old = self.objects_mut()?.set(index, object);
                 Ok(Op::ReplaceObject { object: old })
             }
             Op::SetMetadata { metadata } => {
@@ -1541,6 +1575,48 @@ impl Document {
             Op::SetTextSettings { settings } => {
                 let old = std::mem::replace(&mut self.text_settings, settings);
                 Ok(Op::SetTextSettings { settings: old })
+            }
+            Op::InsertSheet { index, sheet } => {
+                let len = self.sheets().ok_or(ModelError::NotASpreadsheet)?.len();
+                if index > len {
+                    return Err(ModelError::IndexOutOfBounds { index, len });
+                }
+                if self.sheet_index(sheet.id).is_ok() {
+                    return Err(ModelError::DuplicateId(sheet.id));
+                }
+                self.check_sheet(&sheet)?;
+                self.ids.observe(sheet.id);
+                let id = sheet.id;
+                self.sheets_mut()?.insert(index, sheet);
+                Ok(Op::RemoveSheet { sheet: id })
+            }
+            Op::RemoveSheet { sheet } => {
+                let index = self.sheet_index(sheet)?;
+                if self.sheets().map_or(0, imbl::Vector::len) == 1 {
+                    return Err(ModelError::LastSheet);
+                }
+                if !self.sheet_objects(sheet).is_empty() {
+                    return Err(ModelError::SheetNotEmpty(sheet));
+                }
+                let sheet = self.sheets_mut()?.remove(index);
+                Ok(Op::InsertSheet { index, sheet })
+            }
+            Op::ReplaceSheet { sheet } => {
+                let index = self.sheet_index(sheet.id)?;
+                self.check_sheet(&sheet)?;
+                let old = self.sheets_mut()?.set(index, sheet);
+                Ok(Op::ReplaceSheet { sheet: old })
+            }
+            Op::MoveSheet { sheet, to } => {
+                let from = self.sheet_index(sheet)?;
+                let len = self.sheets().map_or(0, imbl::Vector::len);
+                if to >= len {
+                    return Err(ModelError::IndexOutOfBounds { index: to, len });
+                }
+                let sheets = self.sheets_mut()?;
+                let moved = sheets.remove(from);
+                sheets.insert(to, moved);
+                Ok(Op::MoveSheet { sheet, to: from })
             }
             Op::InsertSlide { index, slide } => {
                 let len = self.slides().ok_or(ModelError::NotAPresentation)?.len();

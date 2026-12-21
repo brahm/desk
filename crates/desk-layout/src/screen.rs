@@ -250,7 +250,7 @@ fn screen_document_with(document: &Document, width: f64, zoom: f64, fits: &Fits)
                 continue;
             }
             Anchor::Paragraph(id) => index_of(id),
-            Anchor::Page(_) | Anchor::Master(..) => None,
+            Anchor::Page(_) | Anchor::Master(..) | Anchor::Sheet(_) => None,
         };
         let Some(after) = after else {
             apply(&mut screen, Op::RemoveObject { object: object.id });

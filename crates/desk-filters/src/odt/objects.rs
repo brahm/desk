@@ -1553,7 +1553,8 @@ fn import_one(
                 y += top;
             }
         }
-        Anchor::InText | Anchor::Master(..) => {}
+        // A sheet is not on a page: the model keeps none in a text document.
+        Anchor::InText | Anchor::Master(..) | Anchor::Sheet(_) => {}
         Anchor::Paragraph(_) => {
             // From the edge of the paper, or from the margin.
             if !h_rel.starts_with("page") || h_rel.starts_with("page-content") {
@@ -2093,7 +2094,7 @@ fn moved_from(document: &Document, moved: &desk_model::Moved) -> Option<String> 
             let index = document.body().iter().position(|p| p.id() == id)?;
             format!("paragraph {index}")
         }
-        Anchor::InText | Anchor::Master(..) => return None,
+        Anchor::InText | Anchor::Master(..) | Anchor::Sheet(_) => return None,
     };
     let f = moved.frame;
     Some(format!(
@@ -3790,7 +3791,7 @@ pub(super) fn export_objects(exporter: &mut Exporter<'_>, out: &mut odf::TextDoc
     for (z, object) in floating {
         let at = match object.anchor {
             Anchor::Paragraph(id) => indexes.get(&id).copied(),
-            Anchor::Page(_) | Anchor::InText | Anchor::Master(..) => None,
+            Anchor::Page(_) | Anchor::InText | Anchor::Master(..) | Anchor::Sheet(_) => None,
         };
         let mut drawn = match (object.anchor, at) {
             (Anchor::Paragraph(_), Some(_)) => exporter.object(object, "paragraph", None, left),
@@ -3798,7 +3799,7 @@ pub(super) fn export_objects(exporter: &mut Exporter<'_>, out: &mut odf::TextDoc
             (Anchor::Paragraph(_) | Anchor::InText, None) => {
                 exporter.object(object, "page", Some(0), 0.0)
             }
-            (Anchor::InText | Anchor::Master(..), _) => continue,
+            (Anchor::InText | Anchor::Master(..) | Anchor::Sheet(_), _) => continue,
         };
         drawn.z_index = Some(z as u32);
         nested.fill(exporter, &mut drawn);

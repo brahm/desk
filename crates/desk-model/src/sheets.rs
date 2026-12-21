@@ -1,0 +1,851 @@
+// SPDX-FileCopyrightText: 2026 Desk contributors
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+//! The sheets of a spreadsheet of Desk Tables (NTAB-01 to NTAB-04).
+//!
+//! A spreadsheet is a document whose container is its sheets (D-059).
+//! Each sheet has a stable identifier and a name that no other sheet has,
+//! whatever the case. Its tables, charts and other objects are the objects
+//! of the document anchored to it ([`Anchor::Sheet`]), so inserting,
+//! removing and replacing them are the same operations as on a page or a
+//! slide. The order in which they are among the objects of the sheet is
+//! the order in which the sidebar lists them, and their frames are where
+//! they are on the sheet, so the one does not move the other (NTAB-03).
+//!
+//! The names that new sheets and tables take are made from a stem that
+//! the caller passes in its language, such as "Planilha" or "Tabela", so
+//! that the model knows nothing of translations.
+
+use std::sync::Arc;
+
+use crate::document::{Container, Document};
+use crate::error::ModelError;
+use crate::id::NodeId;
+use crate::object::{Anchor, Frame, Object, ObjectKind, Objects};
+use crate::op::Op;
+use crate::transaction::Edit;
+use crate::units::Length;
+
+/// The width of a column of a new table on a sheet, in points: an inch,
+/// as in Numbers '09.
+pub const COLUMN_WIDTH: f64 = 72.0;
+/// The height of a row of a new table on a sheet, in points: a fifth of
+/// an inch, as in Numbers '09.
+pub const ROW_HEIGHT: f64 = 14.4;
+/// Where the first table of a new sheet is, from the top left corner of
+/// the sheet, in points.
+pub const FIRST_TABLE_ORIGIN: (f64, f64) = (36.0, 36.0);
+/// The rows and the columns of the table of a new sheet, as the Blank
+/// template of Numbers '09 has it, with one header row and one header
+/// column.
+pub const BLANK_TABLE: (u32, u32) = (45, 13);
+
+/// A sheet: a named canvas of tables, charts and other objects
+/// (NTAB-01, NTAB-04).
+#[derive(Clone, Debug, PartialEq, Eq, Hash)]
+pub struct Sheet {
+    /// The identifier, which stays when the sheet moves or is renamed.
+    pub id: NodeId,
+    /// The name, unique in the document whatever its case ("Planilha 1").
+    pub name: String,
+}
+
+/// The container of a spreadsheet: its sheets, in order, never fewer
+/// than one, and the objects on them.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Sheets {
+    /// The sheets, in order.
+    pub(crate) sheets: imbl::Vector<Sheet>,
+    /// The objects of all the sheets, each anchored to its own, from
+    /// back to front.
+    pub(crate) objects: Objects,
+}
+
+/// The name without the spaces around it, unless nothing is left.
+pub(crate) fn checked_name(name: &str) -> Result<&str, ModelError> {
+    let name = name.trim();
+    if name.is_empty() {
+        Err(ModelError::EmptyName)
+    } else {
+        Ok(name)
+    }
+}
+
+/// Whether two names are the same name, whatever their case.
+pub(crate) fn same_name(a: &str, b: &str) -> bool {
+    a.trim().to_lowercase() == b.trim().to_lowercase()
+}
+
+/// `stem` and the lowest number from `start` that none of `taken` is.
+pub(crate) fn first_free<'a>(
+    stem: &str,
+    start: u32,
+    taken: impl Iterator<Item = &'a str> + Clone,
+) -> String {
+    (start..)
+        .map(|n| format!("{stem} {n}"))
+        .find(|name| !taken.clone().any(|t| same_name(t, name)))
+        .unwrap_or_else(|| stem.to_owned())
+}
+
+/// The table of a new sheet, called `name`, at the top left of the
+/// sheet `sheet` (NTAB-01, NTAB-02).
+fn blank_table(id: NodeId, sheet: NodeId, name: &str) -> Object {
+    let (rows, columns) = BLANK_TABLE;
+    let mut table = crate::Table::new(rows, columns);
+    table.name = name.to_owned();
+    // Thousandths of a point.
+    let height = (ROW_HEIGHT * 1000.0).round() as u32;
+    let width = (COLUMN_WIDTH * 1000.0).round() as u32;
+    for row in 0..rows {
+        table.set_height(row, height);
+    }
+    for column in 0..columns {
+        table.set_width(column, width);
+    }
+    let (x, y) = FIRST_TABLE_ORIGIN;
+    let frame = Frame::from_pt(
+        x,
+        y,
+        f64::from(columns) * COLUMN_WIDTH,
+        f64::from(rows) * ROW_HEIGHT,
+    );
+    let mut object = Object::new(id, ObjectKind::Table(Arc::new(table)), frame);
+    object.anchor = Anchor::Sheet(sheet);
+    object
+}
+
+impl Document {
+    /// Makes a spreadsheet as the Blank template starts it: one sheet,
+    /// called `sheet` and the number 1, with a table called `table` and
+    /// the number 1, of 13 columns and 45 rows, whose name is hidden
+    /// (NTAB-01).
+    pub fn new_spreadsheet(sheet: &str, table: &str) -> Self {
+        let mut document = Self::new_word_processing();
+        let first = Sheet {
+            id: document.new_id(),
+            name: format!("{sheet} 1"),
+        };
+        let table = blank_table(document.new_id(), first.id, &format!("{table} 1"));
+        let mut objects = Objects::default();
+        objects.insert(0, table);
+        document.container = Container::Sheets(Sheets {
+            sheets: imbl::vector![first],
+            objects,
+        });
+        document
+    }
+
+    /// Whether the document is a spreadsheet.
+    pub fn is_spreadsheet(&self) -> bool {
+        matches!(self.container, Container::Sheets(_))
+    }
+
+    /// The sheets of a spreadsheet, in order; none for another document.
+    pub fn sheets(&self) -> Option<&imbl::Vector<Sheet>> {
+        match &self.container {
+            Container::Sheets(sheets) => Some(&sheets.sheets),
+            Container::Pages(_) | Container::Slides(_) => None,
+        }
+    }
+
+    /// The place of a sheet in the list, by identifier.
+    pub fn sheet_index(&self, id: NodeId) -> Result<usize, ModelError> {
+        let sheets = self.sheets().ok_or(ModelError::NotASpreadsheet)?;
+        sheets
+            .iter()
+            .position(|s| s.id == id)
+            .ok_or(ModelError::UnknownSheet(id))
+    }
+
+    /// A sheet, by identifier.
+    pub fn sheet(&self, id: NodeId) -> Result<&Sheet, ModelError> {
+        let index = self.sheet_index(id)?;
+        self.sheets()
+            .and_then(|s| s.get(index))
+            .ok_or(ModelError::UnknownSheet(id))
+    }
+
+    /// The objects of a sheet, in the order that the sidebar lists them,
+    /// which is from back to front.
+    pub fn sheet_objects(&self, id: NodeId) -> Vec<&Object> {
+        self.objects()
+            .iter()
+            .filter(|o| o.anchor == Anchor::Sheet(id))
+            .collect()
+    }
+
+    pub(crate) fn sheets_mut(&mut self) -> Result<&mut imbl::Vector<Sheet>, ModelError> {
+        match &mut self.container {
+            Container::Sheets(sheets) => Ok(&mut sheets.sheets),
+            Container::Pages(_) | Container::Slides(_) => Err(ModelError::NotASpreadsheet),
+        }
+    }
+
+    /// Checks that a sheet may be in the list beside the others: a
+    /// spreadsheet, a name, and one that no other sheet has.
+    pub(crate) fn check_sheet(&self, sheet: &Sheet) -> Result<(), ModelError> {
+        let sheets = self.sheets().ok_or(ModelError::NotASpreadsheet)?;
+        let name = checked_name(&sheet.name)?;
+        if sheets
+            .iter()
+            .any(|s| s.id != sheet.id && same_name(&s.name, name))
+        {
+            return Err(ModelError::NameTaken(name.to_owned()));
+        }
+        Ok(())
+    }
+
+    /// Checks that the document has the place an object is anchored to: a
+    /// sheet of its own in a spreadsheet, and anything but a sheet in
+    /// another document.
+    pub(crate) fn check_anchor(&self, object: &Object) -> Result<(), ModelError> {
+        match (object.anchor, self.is_spreadsheet()) {
+            (Anchor::Sheet(sheet), true) => self.sheet_index(sheet).map(drop),
+            (Anchor::Sheet(_), false) | (_, true) => Err(ModelError::WrongAnchor(object.id)),
+            (_, false) => Ok(()),
+        }
+    }
+}
+
+impl Edit {
+    /// `stem` and the lowest number from 1 that no sheet is called, as
+    /// "Planilha 2".
+    fn new_sheet_name(&self, stem: &str) -> String {
+        let sheets = self.document().sheets().cloned().unwrap_or_default();
+        first_free(stem, 1, sheets.iter().map(|s| s.name.as_str()))
+    }
+
+    /// Adds a sheet after the sheet `after`, or at the end, with a table
+    /// as the template has on a new sheet (NTAB-02), and returns its
+    /// identifier. The sheet is called `sheet` with the first free
+    /// number, and the table `table` 1.
+    pub fn add_sheet(
+        &mut self,
+        after: Option<NodeId>,
+        sheet: &str,
+        table: &str,
+    ) -> Result<NodeId, ModelError> {
+        let len = self
+            .document()
+            .sheets()
+            .ok_or(ModelError::NotASpreadsheet)?
+            .len();
+        let index = match after {
+            Some(after) => self.document().sheet_index(after)? + 1,
+            None => len,
+        };
+        let new = Sheet {
+            id: self.new_id(),
+            name: self.new_sheet_name(sheet),
+        };
+        let id = new.id;
+        self.apply(Op::InsertSheet { index, sheet: new })?;
+        let table = blank_table(self.new_id(), id, &format!("{table} 1"));
+        self.add_object(table)?;
+        Ok(id)
+    }
+
+    /// Puts a copy of a sheet right after it, with copies of all it holds
+    /// (NTAB-02), and returns the identifier of the copy. The copy is
+    /// called as the sheet, with `copy` and a number when that is taken,
+    /// as in "Despesas (cópia)" or "Despesas (cópia) 2".
+    pub fn duplicate_sheet(&mut self, id: NodeId, copy: &str) -> Result<NodeId, ModelError> {
+        let index = self.document().sheet_index(id)?;
+        let sheets = self.document().sheets().cloned().unwrap_or_default();
+        let base = format!("{} {copy}", self.document().sheet(id)?.name);
+        let name = if sheets.iter().any(|s| same_name(&s.name, &base)) {
+            first_free(&base, 2, sheets.iter().map(|s| s.name.as_str()))
+        } else {
+            base
+        };
+        let new = Sheet {
+            id: self.new_id(),
+            name,
+        };
+        let copy = new.id;
+        self.apply(Op::InsertSheet {
+            index: index + 1,
+            sheet: new,
+        })?;
+        let objects: Vec<Object> = self
+            .document()
+            .sheet_objects(id)
+            .into_iter()
+            .map(|o| Object {
+                anchor: Anchor::Sheet(copy),
+                ..o.clone()
+            })
+            .collect();
+        self.add_copies(&objects)?;
+        Ok(copy)
+    }
+
+    /// Deletes a sheet with what it holds (NTAB-02), unless it is the
+    /// only one.
+    pub fn delete_sheet(&mut self, id: NodeId) -> Result<(), ModelError> {
+        let count = self
+            .document()
+            .sheets()
+            .ok_or(ModelError::NotASpreadsheet)?
+            .len();
+        self.document().sheet_index(id)?;
+        if count == 1 {
+            return Err(ModelError::LastSheet);
+        }
+        let on_it: Vec<Object> = self
+            .document()
+            .sheet_objects(id)
+            .into_iter()
+            .cloned()
+            .collect();
+        for object in on_it {
+            if let ObjectKind::TextBox(text) = &object.kind {
+                self.unlink_text_box(object.id, text)?;
+            }
+            self.remove_object(object.id)?;
+        }
+        self.apply(Op::RemoveSheet { sheet: id })
+    }
+
+    /// Renames a sheet (NTAB-04). Names are unique in the document,
+    /// whatever their case, and the spaces around them go.
+    pub fn rename_sheet(&mut self, id: NodeId, name: &str) -> Result<(), ModelError> {
+        let name = checked_name(name)?;
+        let old = self.document().sheet(id)?;
+        if old.name == name {
+            return Ok(());
+        }
+        let sheet = Sheet {
+            id,
+            name: name.to_owned(),
+        };
+        self.apply(Op::ReplaceSheet { sheet })
+    }
+
+    /// Moves a sheet so that it lands at `to` in the list, with what it
+    /// holds (NTAB-03).
+    pub fn move_sheet(&mut self, id: NodeId, to: usize) -> Result<(), ModelError> {
+        let from = self.document().sheet_index(id)?;
+        if from == to {
+            return Ok(());
+        }
+        self.apply(Op::MoveSheet { sheet: id, to })
+    }
+}
+
+/// A place that objects are on: a page, a sheet or a slide (D-059).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub enum Surface {
+    /// A page of a document of Desk Writer, by its index from 0.
+    Page(u32),
+    /// A sheet of Desk Tables, by its identifier.
+    Sheet(NodeId),
+    /// A slide of Desk Slides, by its identifier.
+    Slide(NodeId),
+}
+
+/// What a surface is.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub enum SurfaceKind {
+    /// A page.
+    Page,
+    /// A sheet.
+    Sheet,
+    /// A slide.
+    Slide,
+}
+
+impl Surface {
+    /// What the surface is.
+    pub fn kind(self) -> SurfaceKind {
+        match self {
+            Self::Page(_) => SurfaceKind::Page,
+            Self::Sheet(_) => SurfaceKind::Sheet,
+            Self::Slide(_) => SurfaceKind::Slide,
+        }
+    }
+}
+
+impl Document {
+    /// The surfaces of the document, in order: its sheets, its slides, or
+    /// the pages of a page layout document. The pages of a word
+    /// processing document come from its layout, so none is listed.
+    pub fn surfaces(&self) -> Vec<Surface> {
+        match &self.container {
+            Container::Sheets(sheets) => {
+                sheets.sheets.iter().map(|s| Surface::Sheet(s.id)).collect()
+            }
+            Container::Slides(presentation) => presentation
+                .slides
+                .iter()
+                .map(|s| Surface::Slide(s.id))
+                .collect(),
+            Container::Pages(flow) => (0..flow.page.layout_pages.unwrap_or(0))
+                .map(Surface::Page)
+                .collect(),
+        }
+    }
+
+    /// The anchor of the objects fixed on a surface.
+    pub fn surface_anchor(&self, surface: Surface) -> Result<Anchor, ModelError> {
+        match surface {
+            Surface::Page(page) => match &self.container {
+                Container::Pages(flow) => match flow.page.layout_pages {
+                    Some(count) if page >= count => Err(ModelError::IndexOutOfBounds {
+                        index: page as usize,
+                        len: count as usize,
+                    }),
+                    _ => Ok(Anchor::Page(page)),
+                },
+                _ => Err(ModelError::NoPages),
+            },
+            Surface::Sheet(id) => self.sheet_index(id).map(|_| Anchor::Sheet(id)),
+            Surface::Slide(id) => {
+                let index = self.slide_index(id)?;
+                Ok(Anchor::Page(u32::try_from(index).unwrap_or(u32::MAX)))
+            }
+        }
+    }
+
+    /// The objects fixed on a surface, from back to front. Those of a page
+    /// are those fixed on it, not those that move with the text, whose
+    /// page only the layout knows.
+    pub fn surface_objects(&self, surface: Surface) -> Result<Vec<&Object>, ModelError> {
+        let anchor = self.surface_anchor(surface)?;
+        Ok(self
+            .objects()
+            .iter()
+            .filter(|o| o.anchor == anchor)
+            .collect())
+    }
+
+    /// The width and the height of a surface. A page has the size of the
+    /// page setup, and a slide that of the presentation. A sheet has no
+    /// size: it gives the room that its objects take from its top left
+    /// corner.
+    pub fn surface_size(&self, surface: Surface) -> Result<(Length, Length), ModelError> {
+        let objects = self.surface_objects(surface)?;
+        if surface.kind() != SurfaceKind::Sheet {
+            let page = self.page_setup();
+            return Ok((page.width, page.height));
+        }
+        Ok(objects
+            .iter()
+            .fold((Length::ZERO, Length::ZERO), |(w, h), o| {
+                (
+                    w.max(o.frame.x + o.frame.width),
+                    h.max(o.frame.y + o.frame.height),
+                )
+            }))
+    }
+}
+
+impl Edit {
+    /// Puts copies of objects on a surface, with identifiers of their own,
+    /// in front of the others there, and returns those identifiers in the
+    /// same order. Each copy is the object it copies, but for its
+    /// identifiers and for what it is anchored to: objects copied from a
+    /// page, a sheet or a slide land on any of the three alike, where
+    /// their frames put them from the top left corner (D-059).
+    pub fn paste_objects_on(
+        &mut self,
+        surface: Surface,
+        objects: &[Object],
+    ) -> Result<Vec<NodeId>, ModelError> {
+        let anchor = self.document().surface_anchor(surface)?;
+        let objects: Vec<Object> = objects
+            .iter()
+            .map(|o| Object {
+                anchor,
+                ..o.clone()
+            })
+            .collect();
+        self.add_copies(&objects)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::{Editor, Shape};
+    use proptest::prelude::*;
+
+    fn spreadsheet() -> Editor {
+        Editor::new(Document::new_spreadsheet("Planilha", "Tabela"))
+    }
+
+    fn names(editor: &Editor) -> Vec<String> {
+        let sheets = editor.document().sheets().unwrap();
+        sheets.iter().map(|s| s.name.clone()).collect()
+    }
+
+    fn first_sheet(editor: &Editor) -> NodeId {
+        editor.document().sheets().unwrap()[0].id
+    }
+
+    fn rectangle(id: NodeId, x: f64) -> Object {
+        Object::new(
+            id,
+            ObjectKind::Shape(Shape::Rectangle),
+            Frame::from_pt(x, 20.0, 100.0, 50.0),
+        )
+    }
+
+    #[test]
+    fn b166_ac1_three_containers_share_what_is_not_content() {
+        let sheets = Document::new_spreadsheet("Planilha", "Tabela");
+        let slides = Document::new_presentation();
+        let pages = Document::new_word_processing();
+        assert!(sheets.is_spreadsheet() && !sheets.is_presentation());
+        assert!(slides.is_presentation() && !slides.is_spreadsheet());
+        assert!(sheets.slides().is_none() && pages.sheets().is_none());
+        assert_eq!(sheets.table_styles(), pages.table_styles());
+        assert_eq!(sheets.object_styles(), pages.object_styles());
+        assert_eq!(sheets.metadata(), pages.metadata());
+        // A spreadsheet has no pages to change.
+        let mut editor = spreadsheet();
+        let paragraph = editor.document().body().get(0).unwrap().id();
+        assert_eq!(
+            editor.edit("Type", |edit| edit.apply(Op::ReplaceText {
+                paragraph,
+                range: 0..0,
+                runs: vec![crate::Run::new("x")],
+            })),
+            Err(ModelError::NoPages)
+        );
+    }
+
+    #[test]
+    fn b166_ac2_names_are_unique_and_the_last_sheet_stays() {
+        let mut editor = spreadsheet();
+        let first = first_sheet(&editor);
+        assert_eq!(
+            editor.edit("Delete", |edit| edit.delete_sheet(first)),
+            Err(ModelError::LastSheet)
+        );
+        let second = editor
+            .edit("Add", |edit| edit.add_sheet(None, "Planilha", "Tabela"))
+            .unwrap();
+        assert_eq!(names(&editor), ["Planilha 1", "Planilha 2"]);
+        let before = editor.document().clone();
+        for (name, error) in [
+            ("  ", ModelError::EmptyName),
+            ("planilha 1", ModelError::NameTaken("planilha 1".into())),
+        ] {
+            assert_eq!(
+                editor.edit("Rename", |edit| edit.rename_sheet(second, name)),
+                Err(error)
+            );
+            assert_eq!(editor.document(), &before);
+        }
+        // A sheet may take its own name in another case, and the spaces
+        // around a name go.
+        editor
+            .edit("Rename", |edit| {
+                edit.rename_sheet(first, "PLANILHA 1")?;
+                edit.rename_sheet(second, " Receitas ")
+            })
+            .unwrap();
+        assert_eq!(names(&editor), ["PLANILHA 1", "Receitas"]);
+        editor
+            .edit("Move", |edit| edit.move_sheet(second, 0))
+            .unwrap();
+        assert_eq!(names(&editor), ["Receitas", "PLANILHA 1"]);
+        assert_eq!(editor.document().sheet_index(second), Ok(0));
+    }
+
+    #[test]
+    fn b166_ac2_the_list_of_a_sheet_is_apart_from_where_its_objects_are() {
+        let mut editor = spreadsheet();
+        let sheet = first_sheet(&editor);
+        let id = editor
+            .edit("Add", |edit| {
+                let id = edit.new_id();
+                let mut shape = rectangle(id, 500.0);
+                shape.anchor = Anchor::Sheet(sheet);
+                edit.add_object(shape)?;
+                Ok(id)
+            })
+            .unwrap();
+        let frame = editor.document().objects().get(id).unwrap().frame;
+        editor
+            .edit("Back", |edit| edit.layer_objects(&[id], crate::Layer::Back))
+            .unwrap();
+        let listed = editor.document().sheet_objects(sheet);
+        assert_eq!(listed[0].id, id);
+        assert_eq!(listed[0].frame, frame);
+    }
+
+    #[test]
+    fn b166_ac3_a_new_sheet_has_a_table_of_13_columns_and_45_rows() {
+        let document = Document::new_spreadsheet("Planilha", "Tabela");
+        let sheet = document.sheets().unwrap()[0].clone();
+        assert_eq!(sheet.name, "Planilha 1");
+        let objects = document.sheet_objects(sheet.id);
+        assert_eq!(objects.len(), 1);
+        let ObjectKind::Table(table) = &objects[0].kind else {
+            panic!("a table");
+        };
+        assert_eq!(table.name, "Tabela 1");
+        assert!(!table.options.show_name);
+        assert_eq!((table.rows(), table.cols()), (45, 13));
+        assert_eq!((table.header_rows(), table.header_cols()), (1, 1));
+        assert_eq!(
+            objects[0].frame,
+            Frame::from_pt(36.0, 36.0, 13.0 * COLUMN_WIDTH, 45.0 * ROW_HEIGHT)
+        );
+    }
+
+    #[test]
+    fn b166_ac7_each_surface_gives_its_kind_size_and_objects() {
+        let slides = Document::new_presentation();
+        let slide = slides.surfaces()[0];
+        assert_eq!(slide.kind(), SurfaceKind::Slide);
+        assert_eq!(
+            slides.surface_size(slide),
+            Ok((Length::from_points(1024), Length::from_points(768)))
+        );
+        let pages = Document::new_page_layout();
+        assert_eq!(pages.surfaces(), [Surface::Page(0)]);
+        let page = pages.page_setup();
+        assert_eq!(
+            pages.surface_size(Surface::Page(0)),
+            Ok((page.width, page.height))
+        );
+        assert!(Document::new_word_processing().surfaces().is_empty());
+        let sheets = Document::new_spreadsheet("Planilha", "Tabela");
+        let sheet = sheets.surfaces()[0];
+        assert_eq!(sheet.kind(), SurfaceKind::Sheet);
+        assert_eq!(sheets.surface_objects(sheet).unwrap().len(), 1);
+        assert_eq!(
+            sheets.surface_size(sheet),
+            Ok((
+                Length::from_pt(36.0 + 13.0 * COLUMN_WIDTH),
+                Length::from_pt(36.0 + 45.0 * ROW_HEIGHT)
+            ))
+        );
+    }
+
+    /// An editor of each kind, and a surface of it.
+    fn each_surface() -> Vec<(Editor, Surface)> {
+        let sheets = spreadsheet();
+        let sheet = sheets.document().surfaces()[0];
+        let slides = Editor::new(Document::new_presentation());
+        let slide = slides.document().surfaces()[0];
+        let pages = Editor::new(Document::new_page_layout());
+        vec![(pages, Surface::Page(0)), (sheets, sheet), (slides, slide)]
+    }
+
+    #[test]
+    fn b166_ac8_objects_go_in_and_out_of_each_surface_alike() {
+        for (mut editor, surface) in each_surface() {
+            let before = editor.document().clone();
+            let anchor = before.surface_anchor(surface).unwrap();
+            let id = editor
+                .edit("Insert", |edit| {
+                    let id = edit.new_id();
+                    let mut shape = rectangle(id, 10.0);
+                    shape.anchor = anchor;
+                    let index = edit.document().objects().len();
+                    edit.apply(Op::InsertObject {
+                        index,
+                        object: shape,
+                    })?;
+                    Ok(id)
+                })
+                .unwrap();
+            let mut moved = editor.document().objects().get(id).unwrap().clone();
+            moved.frame.x = Length::from_pt(300.0);
+            editor
+                .edit("Move", |edit| {
+                    edit.apply(Op::ReplaceObject { object: moved })
+                })
+                .unwrap();
+            let on = editor.document().surface_objects(surface).unwrap();
+            assert_eq!(on.last().unwrap().frame.x, Length::from_pt(300.0));
+            editor
+                .edit("Delete", |edit| edit.apply(Op::RemoveObject { object: id }))
+                .unwrap();
+            assert_eq!(editor.document(), &before);
+            editor.undo().unwrap();
+            editor.undo().unwrap();
+            editor.undo().unwrap();
+            assert_eq!(editor.document(), &before, "{surface:?}");
+        }
+    }
+
+    #[test]
+    fn b166_ac9_objects_stay_with_their_sheet_and_go_with_it() {
+        let mut editor = spreadsheet();
+        let first = first_sheet(&editor);
+        let table = editor.document().sheet_objects(first)[0].clone();
+        let second = editor
+            .edit("Add", |edit| edit.add_sheet(None, "Planilha", "Tabela"))
+            .unwrap();
+        editor
+            .edit("Move", |edit| edit.move_sheet(first, 1))
+            .unwrap();
+        assert_eq!(editor.document().sheet_objects(first), [&table]);
+        let copy = editor
+            .edit("Duplicate", |edit| edit.duplicate_sheet(first, "(cópia)"))
+            .unwrap();
+        assert_eq!(
+            names(&editor),
+            ["Planilha 2", "Planilha 1", "Planilha 1 (cópia)"]
+        );
+        let copied = editor.document().sheet_objects(copy)[0].clone();
+        assert_ne!(copied.id, table.id);
+        assert_eq!(
+            Object {
+                id: table.id,
+                anchor: table.anchor,
+                origin: table.origin,
+                ..copied
+            },
+            Object {
+                origin: table.origin,
+                ..editor.document().objects().get(table.id).unwrap().clone()
+            }
+        );
+        let before = editor.document().clone();
+        editor
+            .edit("Delete", |edit| edit.delete_sheet(second))
+            .unwrap();
+        assert_eq!(editor.document().sheets().unwrap().len(), 2);
+        assert!(editor.document().sheet_objects(second).is_empty());
+        editor.undo().unwrap();
+        assert_eq!(editor.document(), &before);
+    }
+
+    #[test]
+    fn b166_ac10_an_object_pasted_on_another_surface_is_the_same_object() {
+        let mut pages = Editor::new(Document::new_page_layout());
+        let id = pages
+            .edit("Add", |edit| {
+                let id = edit.new_id();
+                let mut shape = rectangle(id, 40.0);
+                shape.anchor = Anchor::Page(0);
+                edit.add_object(shape)?;
+                Ok(id)
+            })
+            .unwrap();
+        let source = pages.document().objects().get(id).unwrap().clone();
+        for (mut editor, surface) in each_surface() {
+            let pasted = editor
+                .edit("Paste", |edit| {
+                    edit.paste_objects_on(surface, std::slice::from_ref(&source))
+                })
+                .unwrap();
+            let document = editor.document();
+            let copy = document.objects().get(pasted[0]).unwrap();
+            assert_eq!(copy.anchor, document.surface_anchor(surface).unwrap());
+            assert_eq!(
+                Object {
+                    id: source.id,
+                    anchor: source.anchor,
+                    origin: source.origin,
+                    ..copy.clone()
+                },
+                source
+            );
+        }
+    }
+
+    #[test]
+    fn b166_ac17_an_unknown_sheet_or_a_wrong_anchor_changes_nothing() {
+        let mut editor = spreadsheet();
+        let before = editor.document().clone();
+        let nobody = NodeId::new(u64::MAX - 1).unwrap();
+        let sheet = Sheet {
+            id: nobody,
+            name: "X".into(),
+        };
+        let mut on_page = rectangle(nobody, 0.0);
+        on_page.anchor = Anchor::Page(0);
+        let mut on_nothing = rectangle(nobody, 0.0);
+        on_nothing.anchor = Anchor::Sheet(nobody);
+        for op in [
+            Op::RemoveSheet { sheet: nobody },
+            Op::ReplaceSheet {
+                sheet: sheet.clone(),
+            },
+            Op::MoveSheet {
+                sheet: nobody,
+                to: 0,
+            },
+            Op::InsertSheet { index: 7, sheet },
+            Op::InsertObject {
+                index: 0,
+                object: on_page,
+            },
+            Op::InsertObject {
+                index: 0,
+                object: on_nothing.clone(),
+            },
+        ] {
+            assert!(editor.edit("Wrong", |edit| edit.apply(op)).is_err());
+            assert_eq!(editor.document(), &before);
+        }
+        for result in [
+            editor.edit("Wrong", |edit| edit.rename_sheet(nobody, "Y")),
+            editor.edit("Wrong", |edit| edit.delete_sheet(nobody)),
+            editor.edit("Wrong", |edit| edit.move_sheet(nobody, 0)),
+            editor.edit("Wrong", |edit| edit.duplicate_sheet(nobody, "c").map(drop)),
+        ] {
+            assert_eq!(result, Err(ModelError::UnknownSheet(nobody)));
+            assert_eq!(editor.document(), &before);
+        }
+        let mut pages = Editor::new(Document::new_page_layout());
+        let result = pages.edit("Wrong", |edit| edit.add_object(on_nothing));
+        assert_eq!(result, Err(ModelError::WrongAnchor(nobody)));
+    }
+
+    /// A change that the property test makes, by numbers it draws.
+    fn act(edit: &mut Edit, surface: Surface, what: u8, n: usize) -> Result<(), ModelError> {
+        let objects: Vec<NodeId> = edit
+            .document()
+            .surface_objects(surface)?
+            .iter()
+            .map(|o| o.id)
+            .collect();
+        let pick = (!objects.is_empty()).then(|| objects[n % objects.len()]);
+        match (what % 4, pick) {
+            (1, Some(id)) => edit.remove_object(id),
+            (2, Some(id)) => {
+                let mut object = edit.document().objects().get(id).cloned();
+                if let Some(object) = &mut object {
+                    object.frame.y = Length::from_pt(n as f64);
+                }
+                object.map_or(Ok(()), |o| edit.replace_object(o))
+            }
+            (3, Some(id)) => edit.layer_objects(&[id], crate::Layer::Back),
+            _ => {
+                let id = edit.new_id();
+                let mut shape = rectangle(id, n as f64);
+                shape.anchor = edit.document().surface_anchor(surface)?;
+                edit.add_object(shape)
+            }
+        }
+    }
+
+    proptest! {
+        #[test]
+        fn b166_ac8_ac9_a_run_of_changes_undone_gives_back_the_document(
+            steps in proptest::collection::vec((any::<u8>(), 0usize..50), 1..25),
+        ) {
+            for (mut editor, surface) in each_surface() {
+                let before = editor.document().clone();
+                let mut done = 0;
+                for (i, &(what, n)) in steps.iter().enumerate() {
+                    editor.edit(format!("Step {i}"), |edit| act(edit, surface, what, n)).unwrap();
+                    done += 1;
+                }
+                for _ in 0..done {
+                    let _ = editor.undo();
+                }
+                prop_assert_eq!(editor.document(), &before);
+            }
+        }
+    }
+}
