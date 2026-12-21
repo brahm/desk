@@ -26,3 +26,5 @@ S-022	confirmed	medium	Resource and file handling	crates/desk-iwork/src/iwa/page
 S-023	confirmed	low	Resource and file handling	crates/desk-model/src	2026-12-19	audit 2026-12-19	-	fixed	2026-12-19 SA pull request 2	fd3b26c80156
 S-024	confirmed	medium	Resource and file handling	crates/desk-model/src	2026-12-19	audit 2026-12-19	-	fixed	2026-12-19 SA pull request 2	24a1083a3f98
 S-025	confirmed	low	Resource and file handling	crates/desk-ui/src	2026-12-19	audit 2026-12-19	-	fixed	2026-12-19 SA pull request 2	b80e667e370b
+S-026	confirmed	medium	resource exhaustion	crates/desk-filters/src/odt/sheets.rs	2026-12-21	security-review	-	fixed	2026-12-21 500	-
+S-027	confirmed	medium	resource exhaustion	crates/desk-model/src/sheets.rs	2026-12-21	security-review	-	fixed	2026-12-21 500	-

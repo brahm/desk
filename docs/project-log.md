@@ -4350,6 +4350,63 @@ paragraph, and objects on a second page.
 
 ### 2026-12-21
 
+#### Gave Desk Tables the context menu of its mockup (B-249, D-094) (#499)
+
+##### What this changes
+
+The right click, the Menu key and Shift+F10 on the canvas of Desk Tables now open the menu of mockup `tables/66-menu-context`. It depends on the selection.
+
+- Cells open the menu of cells. One function of `desk-ui`, `cells_menu`, builds it for the three apps. What an app changes comes from a new `CellsMenu` in its profile: the item after Paste, Show Highlighting Rules… and Add Comment. The function does not ask which app runs.
+- A table or a chart selected whole opens the menu the sidebar has for it. With nothing selected, the menu of the sheet opens.
+- Undo, Redo, Show Table Name, Show in Inspector and Delete Table leave the menu. Each is still in its key, in Search Commands, in the Inspector or in the menu of the table bar. Search Commands now names the change of an area as it names one of the text (D-093).
+
+The commands of rows and columns moved from Desk Tables into the shared register, with their keys Alt and an arrow. They need cells selected, or the cursor in a cell, through a new rule, `When::Cells`. With an object selected, Alt and an arrow still copy it (OBJ-22). The shortcuts window of each app lists them with the objects. Delete Row, Delete Column, Clear and the two sorts joined them as menu commands. So the menu of cells of Desk Writer and Desk Slides gains them too. This closes part of B-122 early: its row now names only what is still missing.
+
+The new labels have translations and access keys in the 39 languages. The obsolete "_Delete Table" string left the catalogue.
+
+##### Inventory rows and decisions
+
+- B-249, closed. Spec: `docs/specs/B-249-tables-context-menu.md`.
+- D-094 (assumed): the context menu of Desk Tables follows its mockup 66, as D-091 has the other two follow theirs.
+- Numbers survey NS-1112 to NS-1125 now point to this menu. Pages survey PS-1039, PS-1040 and PS-1041 are "same", and PS-1045 is "by decision" (Clear, D-094).
+- B-122 narrowed.
+
+##### Decisions assumed
+
+D-094, above. The menus of a table or chart and of the sheet are those the sidebar already has, so nothing new is drawn for them.
+
+##### How it is checked
+
+- `desk-ui`: `b249_ac2_one_menu_of_cells_with_what_each_profile_adds` reads the menu of each profile, and `ndoc_08_search_commands_name_the_change_of_an_area` reads the named Undo.
+- `desk-tables`: `b249_ac1_ac5_each_selection_opens_its_context_menu` reads the menu of each kind of selection, in order.
+- `ci/ui-test.sh tables` passes: it opens the menu with the Menu key and Shift+F10. `ci/ui-test.sh shortcuts` passes for the three apps.
+- `b249_ac3_rows_and_columns_need_cells_and_leave_alt_to_objects` checks the rule. The first CI run caught the bug it covers: Alt and an arrow added a column in Writer with a shape selected. The UI test of Writer that checks the copy (OBJ-22) does not get that far on this machine, on main too, so CI is its check.
+- clippy with `-D warnings` and the tests of `desk-ui`, `desk-tables`, `desk-writer` and `desk-slides` pass. So do `ci/update-translations.sh --check` and `KIT_ONLY=1 scripts/check-all.sh`.
+- Screen: `ci/compare-mockup.py tables/66-menu-context` captured the menu over cells. The order and sections match. The differences are known: GTK shows the keys beside the items, as in the other menus; the menu opens below the pointer and scrolls (D-092); the items whose command comes later show off, as AC-4 says.
+
+##### Risk of merging
+
+Low. The menu of cells of Desk Writer and Desk Slides gains items that their windows already ran. Some existing access keys of Add Row and Add Column changed in the translations to avoid clashes.
+
+##### Left undone
+
+Items of the menu that show off until their rows land:
+
+- cut, copy and paste of cells and Paste Formula Results: T079, C4;
+- Clear: T080, C4;
+- Delete Row and Delete Column: T057, C4;
+- Merge Cells: T062, C4;
+- Autofill: T078, C4;
+- the sorts: T095, C4;
+- Show Highlighting Rules: T090, C4;
+- Add Comment: T092, C3.
+
+The items of Numbers 16.0 that the mockup does not draw keep their rows: NS-1112 (C4), NS-1115, NS-1116, NS-1117 and NS-1121 (T3), NS-1118 (D-088) and NS-1122 (C4).
+
+##### Records updated
+
+`docs/decisions.md`, `docs/backlog/deferred.tsv`, the spec, `corpus/numbers-survey.tsv`, `corpus/pages-survey.tsv` and `docs/dashboard/reviews.tsv`.
+
 #### Recorded an action for Undo in one place (B-196) (#498)
 
 ##### What this changes

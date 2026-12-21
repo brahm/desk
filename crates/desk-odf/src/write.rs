@@ -77,7 +77,13 @@ pub fn write_streams(document: &TextDocument) -> Streams {
         write_section_style(&mut w, style);
     }
     w.end();
-    w.start("office:body").start("office:text");
+    w.start("office:body");
+    if let Some(sheets) = &document.sheets {
+        crate::sheet::write_spreadsheet(&mut w, sheets, &document.named_ranges, &write_paragraph);
+        w.end().end();
+        return finish_streams(document, &fonts, w.finish());
+    }
+    w.start("office:text");
     // Sections and tables of contents are numbered through the text and
     // the paragraphs that deletions took, so that their names differ.
     let mut names = Names::default();
@@ -88,11 +94,14 @@ pub fn write_streams(document: &TextDocument) -> Streams {
     write_page_templates(&mut w, &document.page_templates);
     write_body(&mut w, &document.body, &document.toc_levels, &mut names);
     w.end().end().end();
-    let content = w.finish();
+    finish_streams(document, &fonts, w.finish())
+}
 
+/// The streams of a document whose `content.xml` is `content`.
+fn finish_streams(document: &TextDocument, fonts: &BTreeSet<&str>, content: String) -> Streams {
     let mut w = Writer::new();
     root(&mut w, "office:document-styles");
-    font_faces(&mut w, &fonts);
+    font_faces(&mut w, fonts);
     w.start("office:styles");
     w.start("style:default-style")
         .attr("style:family", "paragraph");

@@ -316,6 +316,19 @@ fn cell_has_content(c: &Element) -> bool {
     c.attr(TABLE, "style-name").is_some() || holds_data(c)
 }
 
+/// How many rows the rows of a table as written hold that have data, each
+/// as often as it repeats, in its groups and headers too.
+pub(crate) fn rows_with_data(e: &Element) -> usize {
+    e.elements()
+        .map(|child| match child.name.local.as_str() {
+            _ if child.name.ns != TABLE => 0,
+            "table-row" if row_has_content(child) => count(child, "number-rows-repeated"),
+            "table-rows" | "table-row-group" | "table-header-rows" => rows_with_data(child),
+            _ => 0,
+        })
+        .fold(0, usize::saturating_add)
+}
+
 /// Whether a row as written holds data. A style alone does not count:
 /// spreadsheets fill the sheet with rows of styled empty cells when a
 /// whole column is formatted, and such a row would keep every filler row
@@ -427,10 +440,22 @@ pub(crate) fn write_table(
     table: &Table,
     paragraph: &dyn Fn(&mut Writer, &Paragraph),
 ) {
+    write_table_with(w, table, paragraph, &|_| {});
+}
+
+/// Writes a `table:table` with what `first` writes before its columns,
+/// as the `table:shapes` of a sheet.
+pub(crate) fn write_table_with(
+    w: &mut Writer,
+    table: &Table,
+    paragraph: &dyn Fn(&mut Writer, &Paragraph),
+    first: &dyn Fn(&mut Writer),
+) {
     w.start("table:table");
     w.attr_opt("table:name", table.name.as_deref());
     w.attr_opt("table:style-name", table.style.as_deref());
     w.attr_opt("desk:table", table.desk.as_deref());
+    first(w);
     let header_columns = table.header_columns.min(table.columns.len());
     for (i, column) in table.columns.iter().enumerate() {
         if i == 0 && header_columns > 0 {

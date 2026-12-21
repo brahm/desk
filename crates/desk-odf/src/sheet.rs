@@ -283,3 +283,310 @@ mod tests {
         assert!(read_ods(b"not a zip").is_err());
     }
 }
+
+/// A sheet of a spreadsheet that Desk reads and writes whole: its grid of
+/// cells and the objects drawn on it.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct SheetBody {
+    /// The `table:table` of the sheet, whose name is that of the sheet.
+    pub grid: crate::table::Table,
+    /// The objects of its `table:shapes`, from back to front.
+    pub shapes: Vec<crate::draw::DrawObject>,
+}
+
+/// A `table:named-range`: a range of cells of one sheet, with a name.
+/// Desk names each of its tables so, and keeps in `desk:` attributes what
+/// only it has of the table (odf-extensions.md).
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct NamedRange {
+    /// `table:name`.
+    pub name: String,
+    /// The name of the sheet.
+    pub sheet: String,
+    /// The first row and column of the range, from 0.
+    pub start: (u32, u32),
+    /// The last row and column of the range, from 0.
+    pub end: (u32, u32),
+    /// `desk:table`: the table of Desk, as on a `table:table`.
+    pub desk: Option<String>,
+    /// `desk:x` and `desk:y`: where the table is on the sheet.
+    pub at: Option<(crate::Length, crate::Length)>,
+    /// `desk:z-index`: its place among the objects of the sheet, from
+    /// back to front.
+    pub z_index: Option<u32>,
+}
+
+/// The letters of a column from 0, as `A`, `Z` and `AA`.
+fn column_letters(mut column: u32) -> String {
+    let mut letters = Vec::new();
+    loop {
+        letters.push(b'A' + (column % 26) as u8);
+        if column < 26 {
+            break;
+        }
+        column = column / 26 - 1;
+    }
+    letters.reverse();
+    String::from_utf8(letters).unwrap_or_default()
+}
+
+/// The sheet name of an address, quoted, with its quotes doubled.
+fn quoted(sheet: &str) -> String {
+    format!("'{}'", sheet.replace('\'', "''"))
+}
+
+impl NamedRange {
+    /// `table:cell-range-address`, as `$'Sheet 1'.$A$1:.$C$5`.
+    pub fn address(&self) -> String {
+        format!(
+            "${}.${}${}:.${}${}",
+            quoted(&self.sheet),
+            column_letters(self.start.1),
+            self.start.0 + 1,
+            column_letters(self.end.1),
+            self.end.0 + 1,
+        )
+    }
+
+    /// `table:base-cell-address`, the first cell, as `$'Sheet 1'.$A$1`.
+    fn base(&self) -> String {
+        format!(
+            "${}.${}${}",
+            quoted(&self.sheet),
+            column_letters(self.start.1),
+            self.start.0 + 1,
+        )
+    }
+}
+
+/// The sheet, row and column of a cell address, as `$'Sheet 1'.$A$1`,
+/// `Sheet1.B2` or `.C5`, which then has the sheet `sheet`.
+fn cell_address(text: &str, sheet: &str) -> Option<(String, u32, u32)> {
+    let text = text.trim();
+    let (name, cell) = match text.strip_prefix('$').unwrap_or(text) {
+        quoted if quoted.starts_with('\'') => {
+            // A quote is written twice inside a quoted name.
+            let mut name = String::new();
+            let mut rest = quoted[1..].char_indices().peekable();
+            let mut end = None;
+            while let Some((i, c)) = rest.next() {
+                if c == '\'' {
+                    if rest.peek().is_some_and(|(_, n)| *n == '\'') {
+                        rest.next();
+                        name.push('\'');
+                        continue;
+                    }
+                    end = Some(i + 2);
+                    break;
+                }
+                name.push(c);
+            }
+            (name, quoted.get(end?..)?.strip_prefix('.')?)
+        }
+        plain => {
+            let (name, cell) = plain.rsplit_once('.')?;
+            let name = if name.is_empty() { sheet } else { name };
+            (name.to_owned(), cell)
+        }
+    };
+    let cell = cell.replace('$', "");
+    let split = cell.find(|c: char| c.is_ascii_digit())?;
+    let (letters, digits) = cell.split_at(split);
+    if letters.is_empty() || letters.len() > 3 || !letters.chars().all(|c| c.is_ascii_uppercase()) {
+        return None;
+    }
+    let column = letters
+        .bytes()
+        .fold(0u32, |n, b| n * 26 + u32::from(b - b'A') + 1)
+        - 1;
+    let row = digits.parse::<u32>().ok()?.checked_sub(1)?;
+    Some((name, row, column))
+}
+
+/// Reads a `table:named-range`, or none when its address is not one of
+/// a range of cells of one sheet.
+fn named_range(e: &Element) -> Option<NamedRange> {
+    let name = e.attr(TABLE, "name")?.to_owned();
+    let address = e.attr(TABLE, "cell-range-address")?;
+    let (first, last) = address.split_once(':').unwrap_or((address, address));
+    let (sheet, start_row, start_column) = cell_address(first, "")?;
+    let (end_sheet, end_row, end_column) = cell_address(last, &sheet)?;
+    if sheet.is_empty() || end_sheet != sheet || end_row < start_row || end_column < start_column {
+        return None;
+    }
+    let length = |local| {
+        e.attr(crate::ns::DESK, local)
+            .and_then(crate::Length::parse)
+    };
+    Some(NamedRange {
+        name,
+        sheet,
+        start: (start_row, start_column),
+        end: (end_row, end_column),
+        desk: e.attr(crate::ns::DESK, "table").map(str::to_owned),
+        at: length("x").zip(length("y")),
+        z_index: e
+            .attr(crate::ns::DESK, "z-index")
+            .and_then(|z| z.parse().ok()),
+    })
+}
+
+/// The most sheets read, as many as LibreOffice opens: the sheets after
+/// them are left out, and counted as left out.
+pub const MAX_SHEETS: usize = 10_000;
+
+/// What the sheets of a spreadsheet left out.
+#[derive(Default)]
+pub(crate) struct LeftOut {
+    /// The sheets past [`MAX_SHEETS`].
+    pub sheets: usize,
+    /// The rows with data past those a table reads, or past the cells
+    /// a document reads.
+    pub rows: usize,
+}
+
+/// Reads the sheets and the named ranges of the `office:spreadsheet` of a
+/// document, and what they left out. `paragraph` reads the paragraphs of
+/// a cell or a shape.
+pub(crate) fn read_spreadsheet(
+    e: &Element,
+    paragraph: &dyn Fn(&Element) -> crate::text::Paragraph,
+) -> (Vec<SheetBody>, Vec<NamedRange>, LeftOut) {
+    let mut left_out = LeftOut {
+        sheets: e
+            .children_named(TABLE, "table")
+            .count()
+            .saturating_sub(MAX_SHEETS),
+        rows: 0,
+    };
+    let sheets = e
+        .children_named(TABLE, "table")
+        .take(MAX_SHEETS)
+        .map(|table| {
+            let grid = crate::table::read_table(table, paragraph);
+            let kept = grid
+                .rows
+                .iter()
+                .filter(|r| {
+                    r.cells.iter().any(|c| {
+                        c.value.is_some() || !c.paragraphs.is_empty() || !c.annotations.is_empty()
+                    })
+                })
+                .count();
+            left_out.rows += crate::table::rows_with_data(table).saturating_sub(kept);
+            (grid, table)
+        })
+        .map(|(grid, table)| SheetBody {
+            grid,
+            shapes: table
+                .child(TABLE, "shapes")
+                .map(|shapes| {
+                    shapes
+                        .elements()
+                        .filter_map(|o| crate::draw::draw_object(o, paragraph))
+                        .collect()
+                })
+                .unwrap_or_default(),
+        })
+        .collect();
+    let ranges = e
+        .child(TABLE, "named-expressions")
+        .map(|n| {
+            n.children_named(TABLE, "named-range")
+                .filter_map(named_range)
+                .collect()
+        })
+        .unwrap_or_default();
+    (sheets, ranges, left_out)
+}
+
+/// Writes the sheets and the named ranges of a spreadsheet as its
+/// `office:spreadsheet`.
+pub(crate) fn write_spreadsheet(
+    w: &mut crate::xml::Writer,
+    sheets: &[SheetBody],
+    ranges: &[NamedRange],
+    paragraph: &dyn Fn(&mut crate::xml::Writer, &crate::text::Paragraph),
+) {
+    w.start("office:spreadsheet");
+    for sheet in sheets {
+        // ODF has a sheet hold one column and one row at least.
+        let mut grid = std::borrow::Cow::Borrowed(&sheet.grid);
+        if grid.columns.is_empty() || grid.rows.is_empty() {
+            let grid = grid.to_mut();
+            grid.columns
+                .resize_with(grid.columns.len().max(1), Default::default);
+            if grid.rows.is_empty() {
+                grid.rows.push(crate::table::TableRow {
+                    style: None,
+                    cells: vec![crate::table::TableCell::default()],
+                });
+            }
+        }
+        crate::table::write_table_with(w, &grid, paragraph, &|w| {
+            if sheet.shapes.is_empty() {
+                return;
+            }
+            w.start("table:shapes");
+            for object in &sheet.shapes {
+                crate::draw::write_draw_object(w, object, paragraph);
+            }
+            w.end();
+        });
+    }
+    if !ranges.is_empty() {
+        w.start("table:named-expressions");
+        for range in ranges {
+            w.start("table:named-range")
+                .attr("table:name", &range.name)
+                .attr("table:base-cell-address", &range.base())
+                .attr("table:cell-range-address", &range.address());
+            w.attr_opt("desk:table", range.desk.as_deref());
+            if let Some((x, y)) = range.at {
+                w.attr("desk:x", &x.to_string())
+                    .attr("desk:y", &y.to_string());
+            }
+            if let Some(z) = range.z_index {
+                w.attr("desk:z-index", &z.to_string());
+            }
+            w.end();
+        }
+        w.end();
+    }
+    w.end();
+}
+
+#[cfg(test)]
+mod body_tests {
+    use super::*;
+
+    #[test]
+    fn sf13_ac2_addresses_of_named_ranges() {
+        let range = NamedRange {
+            name: "Table 1".into(),
+            sheet: "Rob's sheet".into(),
+            start: (0, 0),
+            end: (44, 27),
+            ..NamedRange::default()
+        };
+        assert_eq!(range.address(), "$'Rob''s sheet'.$A$1:.$AB$45");
+        assert_eq!(range.base(), "$'Rob''s sheet'.$A$1");
+        let (first, last) = range
+            .address()
+            .split_once(':')
+            .map(|(a, b)| (a.to_owned(), b.to_owned()))
+            .unwrap();
+        assert_eq!(cell_address(&first, ""), Some(("Rob's sheet".into(), 0, 0)));
+        assert_eq!(
+            cell_address(&last, "Rob's sheet"),
+            Some(("Rob's sheet".into(), 44, 27))
+        );
+        assert_eq!(cell_address("Sheet1.B2", ""), Some(("Sheet1".into(), 1, 1)));
+        assert_eq!(column_letters(701), "ZZ");
+        assert_eq!(column_letters(702), "AAA");
+        // Not a cell: no row, a row 0, or no sheet.
+        assert_eq!(cell_address("$'A'.$B", ""), None);
+        assert_eq!(cell_address("$'A'.$B$0", ""), None);
+        assert_eq!(cell_address("'unclosed.$A$1", ""), None);
+    }
+}

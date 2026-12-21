@@ -29,6 +29,9 @@ pub fn describe(entry: &Entry) -> String {
                     tr("tracked changes of formatting, which are kept as accepted")
                 }
                 Content::UnreadObjects => tr("objects such as charts and embedded documents"),
+                Content::Sheets => tr("sheets past the first 10,000"),
+                Content::Rows => tr("rows of a sheet past the first 10,000"),
+                Content::Cells => tr("cells outside the tables"),
                 Content::Other(name) => tr("content of the kind “{name}”").replace("{name}", name),
             };
             n(tr("Left out {what} ({n}).")).replace("{what}", &what)

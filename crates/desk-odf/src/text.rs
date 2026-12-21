@@ -89,6 +89,12 @@ pub struct TextDocument {
     /// The drawing objects outside any paragraph, as those anchored to
     /// pages, written before the first paragraph.
     pub page_objects: Vec<crate::draw::DrawObject>,
+    /// The sheets of a spreadsheet (ODS), in order, which its body holds
+    /// in place of text; none for a text document.
+    pub sheets: Option<Vec<crate::sheet::SheetBody>>,
+    /// The named ranges of a spreadsheet, of its
+    /// `table:named-expressions`.
+    pub named_ranges: Vec<crate::sheet::NamedRange>,
     /// The page templates of a page layout document, in
     /// `desk:page-templates` (W095, odf-extensions.md).
     pub page_templates: Vec<PageTemplate>,

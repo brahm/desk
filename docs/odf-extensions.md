@@ -8,24 +8,26 @@ what exists today, and what the new target still needs.
 
 ## Rules
 
-1. **Standard first.** A feature uses the ODF element or attribute when
-   one exists, even an awkward one. An extension is the last resort.
-2. **Extended conforming documents.** With every `desk:` element and
-   attribute removed, the document validates against the ODF 1.3 schema
-   (ODF part 3, section 3.17). `ci/validate-odf.sh` checks this with
+1. Standard first. A feature uses the ODF element or attribute when one
+   exists, even an awkward one. An extension is the last resort.
+2. Extended conforming documents. Remove every `desk:` element and
+   attribute, and the document validates against the ODF 1.3 schema
+   (ODF part 3, section 3.17). `ci/validate-odf.sh` checks it with
    `ci/strip-extensions.py`.
-3. **A reader that ignores the extensions still shows the document.** The
-   standard part carries the closest thing ODF can say (a picture with its
-   mask also stores the cropped fallback, a pivot table also stores its
-   computed cells), so LibreOffice opens the file with a sensible result.
-4. **Desk never drops what it does not understand.** Foreign elements of
-   other producers are kept on a round trip where the model allows it and
-   listed in the import warnings where it does not.
-5. **Each extension is documented here before it is merged**, with the
-   feature (inventory id), the element it sits on, its values and its
-   fallback. The reader and the writer cite this page in their comments.
-6. **The namespace is versioned.** A change that an older Desk would
-   misread gets a new name, not a new meaning for an old one.
+3. A reader that ignores the extensions still shows the document. The
+   standard part carries the closest thing ODF can say. A picture with
+   its mask also stores the cropped fallback. A pivot table also stores
+   its computed cells. So LibreOffice opens the file with a sensible
+   result.
+4. Desk never drops what it does not understand. Foreign elements of
+   other producers are kept on a round trip where the model allows it.
+   Where it does not, the import warnings list them.
+5. Each extension is written down here before it is merged. Its entry
+   gives the feature (inventory id), the element it sits on, its values
+   and its fallback. The reader and the writer cite this page in their
+   comments.
+6. The namespace is versioned. A change that an older Desk would misread
+   gets a new name, not a new meaning for an old one.
 
 ## Extensions that exist today
 
@@ -572,6 +574,33 @@ document.
   not in the JSON: each is a `draw:frame` anchored `as-char`, in a
   `text:p` of its own after the text of the `table:table-cell`, as ODF
   1.3 holds them, and Desk reads them from there into the cell.
+- **Versioning:** as for `desk:chart`.
+
+### The tables of a sheet (`table:named-range`)
+
+#### `desk:table`, `desk:x`, `desk:y` and `desk:z-index`
+
+<!-- prose: ok: the labels Feature, On, Value, Fallback and Versioning are the form of every entry of this page -->
+- **Feature:** several free tables on a sheet of Desk Tables, each with
+  its name, its place on the sheet and all that `desk:table` keeps of it
+  (SF-13).
+<!-- prose: ok: the labels Feature, On, Value, Fallback and Versioning are the form of every entry of this page -->
+- **On:** a `table:named-range` of the `table:named-expressions` of the
+  `office:spreadsheet`, one for each table, with the name of the table.
+<!-- prose: ok: the labels Feature, On, Value, Fallback and Versioning are the form of every entry of this page -->
+- **Value:** `desk:table`, the table as on a `table:table` (above).
+  `desk:x` and `desk:y`, lengths: where the top left corner of the table
+  is on the sheet. `desk:z-index`, a whole number from 0: the place of
+  the table among the objects of the document, from back to front, as
+  `draw:z-index` gives that of the shapes of the sheet.
+<!-- prose: ok: the labels Feature, On, Value, Fallback and Versioning are the form of every entry of this page -->
+- **Fallback:** the cells of the tables in the grid of their sheet, one
+  table below the other with an empty row between two of them, and the
+  named range of each over its cells. Other programs show and compute
+  those cells. A file with no `desk:table` on its named ranges is read as
+  one of another program: the cells each sheet uses become one table at
+  the top left of the sheet.
+<!-- prose: ok: the labels Feature, On, Value, Fallback and Versioning are the form of every entry of this page -->
 - **Versioning:** as for `desk:chart`.
 
 ### Text: paragraphs and characters (`style:text-properties`)
@@ -1270,7 +1299,7 @@ specified here, by the rules above, in the phase that implements it.
 | Placeholder text and media placeholders | All | ODF has a placeholder field for text only | Ordinary content |
 | Replies of comments in Tables and Slides | Tables, Slides | ODF 1.3 annotations have no reply relation; Writer uses `desk:parent-name` (above) | Flat annotations, in order |
 | Tracking of format and table-cell changes | Writer | ODF tracks insertions, deletions and some format changes only | The changes ODF can express |
-| Several free tables on a sheet, each with its name, headers and footers | Tables | An ODF sheet is one grid | Each table as a range of the sheet, as today in `desk:table` |
+| Several free tables on a sheet, each with its name, headers and footers | Tables | An ODF sheet is one grid | Each table as a named range of the sheet, with `desk:table` (above, SF-13) |
 | Categories (grouped rows with summaries) | Tables | ODF has outline groups and subtotals, not categories | Outline groups and subtotal rows |
 | Pivot tables as iWork models them | Tables | ODF data pilot tables differ in options | An ODF data pilot table, plus the computed cells |
 | Cell controls: checkbox, slider, stepper, pop-up, star rating | Tables | ODF has form controls, not cell formats of this kind | The value, with a validation list where one applies |

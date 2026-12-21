@@ -35,6 +35,7 @@ use crate::sections;
 mod changes;
 mod comments;
 pub(crate) mod objects;
+mod sheets;
 pub(crate) mod tables;
 
 /// The ODF name of the default paragraph style.
@@ -153,6 +154,86 @@ pub fn write_odt_with_thumbnail(
     // The formulas of all the tables of the document share one budget.
     let _work = desk_table::share_work();
     Ok(odf::write_odt_with_thumbnail(&export(document), thumbnail)?)
+}
+
+/// Reads an ODS file into a spreadsheet (SF-13). The cells that a sheet
+/// of another program uses become a table called `table` and a number;
+/// a sheet without a name is called `sheet` and a number.
+pub fn read_ods(bytes: &[u8], sheet: &str, table: &str) -> Result<Document, FilterError> {
+    import_spreadsheet(&odf::read_ods_document(bytes)?, sheet, table)
+}
+
+/// Reads an ODS file into a spreadsheet, as [`read_ods`], with what was
+/// left out: the sheets past the most read, and the cells with content
+/// that no table took (INT-22).
+pub fn read_ods_logged(
+    bytes: &[u8],
+    sheet: &str,
+    table: &str,
+) -> Result<(Document, ImportLog), FilterError> {
+    let source = odf::read_ods_document(bytes)?;
+    let mut log = ImportLog::default();
+    for (element, count) in &source.skipped {
+        let content = match element.as_str() {
+            "table" => Content::Sheets,
+            "table-row" => Content::Rows,
+            other => Content::Other(other.to_owned()),
+        };
+        log.add(Warning::Content(content), *count);
+    }
+    let (document, cells) = spreadsheet(&source, sheet, table)?;
+    log.add(Warning::Content(Content::Cells), cells);
+    Ok((document, log))
+}
+
+/// Makes a spreadsheet of what an ODS file holds: its styles and objects
+/// as in ODT, and its sheets.
+pub fn import_spreadsheet(
+    source: &odf::TextDocument,
+    sheet: &str,
+    table: &str,
+) -> Result<Document, FilterError> {
+    Ok(spreadsheet(source, sheet, table)?.0)
+}
+
+/// [`import_spreadsheet`], with the number of cells with content that no
+/// table took.
+fn spreadsheet(
+    source: &odf::TextDocument,
+    sheet: &str,
+    table: &str,
+) -> Result<(Document, usize), FilterError> {
+    let _read_once = crate::picture::ReadOnce::new();
+    let names: Vec<String> = source
+        .sheets
+        .iter()
+        .flatten()
+        .map(|s| s.grid.name.clone().unwrap_or_default())
+        .collect();
+    let text = sheets::shapes_on_pages(source);
+    let mut document = import_text(&text)?.into_spreadsheet(&names, sheet);
+    let left_out = sheets::import_tables(source, &mut document, table)?;
+    Ok((document, left_out))
+}
+
+/// Writes a spreadsheet as ODS with a preview of its first sheet, a PNG
+/// image (SF-13).
+pub fn write_ods_with_thumbnail(
+    document: &Document,
+    thumbnail: Option<&[u8]>,
+) -> Result<Vec<u8>, FilterError> {
+    let _work = desk_table::share_work();
+    Ok(odf::write_ods_with_thumbnail(&export(document), thumbnail)?)
+}
+
+/// Writes a spreadsheet as an ODS template (`.ots`), as
+/// [`write_ods_with_thumbnail`] writes a spreadsheet (SF-14).
+pub fn write_ots_with_thumbnail(
+    document: &Document,
+    thumbnail: Option<&[u8]>,
+) -> Result<Vec<u8>, FilterError> {
+    let _work = desk_table::share_work();
+    Ok(odf::write_ots_with_thumbnail(&export(document), thumbnail)?)
 }
 
 /// Writes a document as an ODT template (`.ott`) with a preview of its
@@ -4703,7 +4784,12 @@ pub fn export(document: &Document) -> odf::TextDocument {
     // own, by the paragraph that starts each (EST-16).
     let masters = section_masters(document);
     let mut with_master: Vec<(usize, String)> = Vec::new();
-    for (index, (paragraph, item)) in document.body().iter().zip(&items).enumerate() {
+    // A spreadsheet has no text: its body is its sheets (SF-13).
+    let text = (!document.is_spreadsheet())
+        .then(|| document.body().iter())
+        .into_iter()
+        .flatten();
+    for (index, (paragraph, item)) in text.zip(&items).enumerate() {
         let start = paragraph
             .attrs()
             .start
@@ -5070,6 +5156,7 @@ pub fn export(document: &Document) -> odf::TextDocument {
         automatic.push(own);
         paragraph.style = Some(name);
     }
+    out.sheets = sheets::bodies(document);
     objects::export_objects(
         &mut objects::Exporter {
             document,
