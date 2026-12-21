@@ -7265,6 +7265,7 @@ mod tests {
             "bring-to-front",
         ];
         const NOT_ONE: [&str; 3] = ["unlock", "group", "ungroup"];
+        const ORDER: [&str; 4] = ["cut", "copy", "send-backward", "send-to-back"];
         let found = crate::with_gtk(|| {
             let _ = adw::init();
             let app = adw::Application::builder()
@@ -7283,6 +7284,13 @@ mod tests {
                     .collect()
             };
             let nothing = read(&["copy-paragraph-style", "cut", "copy"]);
+            // The text box first, so that it stays at the back.
+            editor.insert_shape(crate::editing::NewShape::TextBox);
+            editor.replace_selection("Typing", "x");
+            let Some(desk_model::Story::TextBox(text_box)) = editor.story() else {
+                panic!("the new text box is not being edited");
+            };
+            let in_box = read(&ORDER);
             editor.insert_shape(crate::editing::NewShape::Rectangle);
             let shape = editor.selected_objects();
             editor.insert_shape(crate::editing::NewShape::Line);
@@ -7303,13 +7311,16 @@ mod tests {
             let cell = read(&["flip-horizontal", "flip-vertical"]);
             editor.insert_chart(desk_model::chart::ChartKind::Column);
             let chart = read(&["flip-horizontal", "flip-vertical"]);
-            editor.insert_shape(crate::editing::NewShape::TextBox);
-            editor.replace_selection("Typing", "x");
-            let in_box = read(&["cut", "copy", "send-backward", "send-to-back"]);
+            // The box selected as an object, behind all the others.
+            editor.select_objects(vec![text_box]);
+            let at_back = read(&ORDER);
             document.window().destroy();
-            (nothing, line, behind, image, movie, cell, chart, in_box)
+            (
+                nothing, line, behind, image, movie, cell, chart, in_box, at_back,
+            )
         });
-        let Some((nothing, line, behind, image, movie, cell, chart, in_box)) = found else {
+        let Some((nothing, line, behind, image, movie, cell, chart, in_box, at_back)) = found
+        else {
             assert!(std::env::var_os("CI").is_none(), "no display in CI");
             return;
         };
@@ -7327,9 +7338,12 @@ mod tests {
         assert_eq!(movie, in_front);
         // KS-1403 and KS-1404: a table cell and a chart are not flipped.
         assert_eq!((cell, chart), (vec![false; 2], vec![false; 2]));
-        // KS-1402: text in a box with no text selected: Cut, Copy and the
-        // order commands are off.
+        // KS-1402: text in a box at the back, with no text selected: Cut,
+        // Copy, Send Backward and Send to Back are off.
         assert_eq!(in_box, [false; 4]);
+        // The same box selected: the order commands that would move it
+        // back are off for the place it has, not for the editing.
+        assert_eq!(at_back, [true, true, false, false]);
     }
 
     #[test]
