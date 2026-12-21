@@ -165,6 +165,33 @@ pub enum Op {
         /// The settings.
         settings: TextSettings,
     },
+    /// Puts a sheet in the list of a spreadsheet, at an index (NTAB-02).
+    InsertSheet {
+        /// Where, from 0.
+        index: usize,
+        /// The sheet.
+        sheet: crate::Sheet,
+    },
+    /// Takes a sheet that holds no objects out of the list of a
+    /// spreadsheet, unless it is the only one (NTAB-02).
+    RemoveSheet {
+        /// The sheet.
+        sheet: NodeId,
+    },
+    /// Replaces a sheet with another with the same identifier, as when it
+    /// is renamed (NTAB-04).
+    ReplaceSheet {
+        /// The sheet.
+        sheet: crate::Sheet,
+    },
+    /// Moves a sheet in the list of a spreadsheet, with what it holds
+    /// (NTAB-03).
+    MoveSheet {
+        /// The sheet.
+        sheet: NodeId,
+        /// Where it lands, from 0.
+        to: usize,
+    },
     /// Puts a slide in the list of a presentation, at an index.
     InsertSlide {
         /// Where, from 0.

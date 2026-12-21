@@ -307,7 +307,9 @@ impl Document {
                 // Identifiers are unique in a story.
                 let _ = flow.insert(index, paragraph);
             }
-            *document.body_mut() = flow;
+            if let Ok(body) = document.body_mut() {
+                *body = flow;
+            }
         }
         document
     }

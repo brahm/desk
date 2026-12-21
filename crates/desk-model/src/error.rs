@@ -76,6 +76,25 @@ pub enum ModelError {
     NotAPresentation,
     /// No slide has the identifier.
     UnknownSlide(NodeId),
+    /// The change is of pages or of their text, and the document has
+    /// sheets.
+    NoPages,
+    /// The change is of sheets, and the document is not a spreadsheet.
+    NotASpreadsheet,
+    /// No sheet has the identifier.
+    UnknownSheet(NodeId),
+    /// The object is anchored to a place that the document does not
+    /// have: a sheet in a document of pages, or a page in one of sheets.
+    WrongAnchor(NodeId),
+    /// A name with nothing but spaces (NTAB-04).
+    EmptyName,
+    /// Another sheet, or another table of the sheet, has the name,
+    /// whatever its case (NTAB-04, NTAB-09).
+    NameTaken(String),
+    /// The only sheet of a document cannot be deleted (NTAB-02).
+    LastSheet,
+    /// A sheet that still holds objects cannot be taken out.
+    SheetNotEmpty(NodeId),
 }
 
 impl fmt::Display for ModelError {
@@ -114,6 +133,19 @@ impl fmt::Display for ModelError {
             Self::Locked => write!(f, "the document is locked"),
             Self::NotAPresentation => write!(f, "the document is not a presentation"),
             Self::UnknownSlide(id) => write!(f, "no slide has the identifier {id}"),
+            Self::NoPages => write!(f, "the document has sheets, not pages"),
+            Self::NotASpreadsheet => write!(f, "the document is not a spreadsheet"),
+            Self::UnknownSheet(id) => write!(f, "no sheet has the identifier {id}"),
+            Self::WrongAnchor(id) => {
+                write!(
+                    f,
+                    "the object {id} is anchored where the document has no place"
+                )
+            }
+            Self::EmptyName => write!(f, "the name is empty"),
+            Self::NameTaken(name) => write!(f, "the name {name} is taken"),
+            Self::LastSheet => write!(f, "a document keeps at least one sheet"),
+            Self::SheetNotEmpty(id) => write!(f, "the sheet {id} still holds objects"),
         }
     }
 }

@@ -908,6 +908,9 @@ pub enum Anchor {
     /// around it, and it is selected only when master objects are made
     /// selectable.
     Master(Option<NodeId>, crate::MarginPages),
+    /// On a sheet of Desk Tables, by its identifier: the frame is
+    /// measured from the top left corner of the sheet (D-059).
+    Sheet(NodeId),
 }
 
 impl Anchor {
