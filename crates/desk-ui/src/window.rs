@@ -7247,6 +7247,92 @@ mod tests {
     }
 
     #[test]
+    fn b247_the_menus_of_desk_slides_turn_on_and_off_as_keynote_does() {
+        // What Keynote 16.0 showed on the Mac on 20 and 21 December 2026
+        // for each kind of selection, for the items Desk Slides has
+        // (KS-1400 to KS-1406, KS-1410).
+        const SLIDES: Profile =
+            crate::profile::tests::profile("Slides", crate::ContainerKind::Slides);
+        const OBJECT: [&str; 9] = [
+            "cut",
+            "copy",
+            "flip-horizontal",
+            "flip-vertical",
+            "lock",
+            "align-objects",
+            "distribute-objects",
+            "bring-forward",
+            "bring-to-front",
+        ];
+        const NOT_ONE: [&str; 3] = ["unlock", "group", "ungroup"];
+        let found = crate::with_gtk(|| {
+            let _ = adw::init();
+            let app = adw::Application::builder()
+                .application_id("br.com.brahm.Desk.KeynoteMenuStateTest")
+                .flags(gio::ApplicationFlags::NON_UNIQUE)
+                .build();
+            let _ = app.register(gio::Cancellable::NONE);
+            // The window starts a presentation at once.
+            let document = DocumentWindow::new_window(&app, &SLIDES);
+            let editor = document.editor().expect("a presentation");
+            let read = |names: &[&str]| -> Vec<bool> {
+                document.apply_rules();
+                names
+                    .iter()
+                    .map(|name| document.actions.is_action_enabled(name))
+                    .collect()
+            };
+            let nothing = read(&["copy-paragraph-style", "cut", "copy"]);
+            editor.insert_shape(crate::editing::NewShape::Rectangle);
+            let shape = editor.selected_objects();
+            editor.insert_shape(crate::editing::NewShape::Line);
+            let line = (read(&OBJECT), read(&NOT_ONE));
+            editor.select_objects(shape);
+            let behind = (read(&OBJECT), read(&NOT_ONE));
+            let surface =
+                gtk::cairo::ImageSurface::create(gtk::cairo::Format::ARgb32, 30, 20).unwrap();
+            let mut png = Vec::new();
+            surface.write_to_png(&mut png).unwrap();
+            editor.insert_picture_at(desk_model::Picture::from_png(png).unwrap(), None);
+            let image = (read(&OBJECT), read(&NOT_ONE));
+            let mut mov = vec![0, 0, 0, 20];
+            mov.extend(b"ftypqt  \0\0\0\0qt  moov");
+            editor.insert_media(desk_model::Media::from_bytes(mov).unwrap(), None);
+            let movie = read(&OBJECT);
+            editor.insert_table();
+            let cell = read(&["flip-horizontal", "flip-vertical"]);
+            editor.insert_chart(desk_model::chart::ChartKind::Column);
+            let chart = read(&["flip-horizontal", "flip-vertical"]);
+            editor.insert_shape(crate::editing::NewShape::TextBox);
+            editor.replace_selection("Typing", "x");
+            let in_box = read(&["cut", "copy", "send-backward", "send-to-back"]);
+            document.window().destroy();
+            (nothing, line, behind, image, movie, cell, chart, in_box)
+        });
+        let Some((nothing, line, behind, image, movie, cell, chart, in_box)) = found else {
+            assert!(std::env::var_os("CI").is_none(), "no display in CI");
+            return;
+        };
+        // KS-1406: Copy Style is off with nothing selected, as Cut and Copy.
+        assert_eq!(nothing, [false; 3]);
+        // KS-1400: a line in front of the others; Arrange cannot move it
+        // forward, and Unlock, Group and Ungroup are off.
+        let in_front = [true, true, true, true, true, true, true, false, false];
+        assert_eq!(line, (in_front.to_vec(), vec![false; 3]));
+        // KS-1401: a shape with the line in front of it.
+        assert_eq!(behind, (vec![true; 9], vec![false; 3]));
+        // KS-1405: an image, as a shape, here in front.
+        assert_eq!(image, (in_front.to_vec(), vec![false; 3]));
+        // KS-1410: a movie in front: the flips and Lock are on.
+        assert_eq!(movie, in_front);
+        // KS-1403 and KS-1404: a table cell and a chart are not flipped.
+        assert_eq!((cell, chart), (vec![false; 2], vec![false; 2]));
+        // KS-1402: text in a box with no text selected: Cut, Copy and the
+        // order commands are off.
+        assert_eq!(in_box, [false; 4]);
+    }
+
+    #[test]
     fn w026_a_command_the_document_turns_off_stays_off_in_its_window() {
         // The main menu of a new document showed Set Password and Change
         // Password together: the document turned off the stand-in of the
