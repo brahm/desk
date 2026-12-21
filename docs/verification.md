@@ -79,7 +79,6 @@ phase starts.
 <!-- prose: ok: a table of readings, one definition per cell -->
 | Row | What is unread | Where and how | Phase |
 | --- | --- | --- | --- |
-| B-250 | Keynote 16.0: Paste and Paste and Match Style with a movie selected, with a shape copied, with text copied and with nothing copied | The Mac | C1 |
 | B-158 | Keynote 16.0: the lists of stroke styles and line ends, the Adjust Image and Colors windows, the context menus of a line, an equation, a sound, a drawing and the headers of a table, hyphenation, Record Slideshow and live video | The Mac. The maker allows the microphone and the camera for the two recordings. The pointer over a handle follows D-062 | C2 |
 | B-116 | Whether Pages refuses to delete a style of its Blank template | The Mac | C3 |
 | B-161 | Keynote 16.0: the formula editor and the Functions browser on a slide, the chart data editor, the controls of a pie, a 3D and an interactive chart, a table pasted from Pages or Numbers | The Mac | C4 |

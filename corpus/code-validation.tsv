@@ -276,7 +276,7 @@ T172	numbers	Started	C2	SF-20	Canvas	1	0	0	71	refactor	It works on a page, which
 T173	numbers	Started	C3	SF-42	Text	0	0	0	22	reusable	The app does not use it yet, so it takes the mark of its function. One row of Pages differs.	B-125	Find and replace
 T177	numbers	Started	C3	SF-41	Text	2	0	2	7	reusable	The app does not use it yet, so it takes the mark of its function. Two rows of Pages differ.	B-125 B-144	Spelling and grammar
 T185	numbers	Started	T5	SF-69	Canvas	0	0	0	1	adjust	The app does not use it yet, so it takes the mark of its function. The canvas answers the text of the page without the extents of its characters, and Desk Writer ends when an assistive tool asks for them (B-107). The canvas of Desk Tables has no tree of its own.	B-107	VoiceOver
-S001	keynote	Done	B1	SF-10	Commands	13	5	5	4	adjust	Differ or are absent: KS-0261 Keynote Help; KS-0264 What's New in Keynote; KS-0276 No menu of Keynote has the commands of a text document; and 2 more.	B-152 B-154 B-156 B-250	Menu bar
+S001	keynote	Done	B1	SF-10	Commands	15	5	3	4	adjust	Differ or are absent: KS-0261 Keynote Help; KS-0264 What's New in Keynote; KS-0276 No menu of Keynote has the commands of a text document; and 2 more.	B-152 B-154 B-156	Menu bar
 S002	keynote	Done	B1	SF-03	Shell	13	0	0	1	refactor	Two header bars. One header takes the buttons of the app from its profile (B-165).	B-165	Toolbar
 S003	keynote	Done	B1	SF-05	Shell	2	0	0	1	refactor	The sidebar is shared. The Inspector is written twice, and that of Desk Slides shows the Document pane of Desk Writer (B-152). One Inspector takes its levels from the profile (B-165).	B-152 B-165	Format bar
 S004	keynote	Done	B1	SF-05	Shell	5	5	1	2	refactor	The sidebar is shared. The Inspector is written twice, and that of Desk Slides shows the Document pane of Desk Writer (B-152). One Inspector takes its levels from the profile (B-165).	B-152 B-156 B-165	Inspector
@@ -303,7 +303,7 @@ S044	keynote	Done	done	SF-04	Shell	8	4	0	0	refactor	The zoom menu and the View m
 S045	keynote	Started	C2	SF-20	Canvas	0	0	0	8	refactor	It works on a page, which serves Desk Slides. A sheet has no page: the canvas of Desk Tables (tables/canvas.rs) draws outlines and edits nothing. 21 rows of Pages differ or are absent (B-124, B-170).	B-124 B-170	Rulers
 S046	keynote	Started	C2	SF-20	Canvas	0	0	0	11	refactor	It works on a page, which serves Desk Slides. A sheet has no page: the canvas of Desk Tables (tables/canvas.rs) draws outlines and edits nothing. 21 rows of Pages differ or are absent (B-124, B-170).	B-124 B-170	Alignment guides
 S047	keynote	Done	done	SF-64	Slides	4	6	1	0	adjust	Differ or are absent: KS-0124 Go To > Slide…; KS-1074 Move to the next slide; KS-1075 Move to the previous slide; and 3 more.	B-152 B-155 B-156	Go to slide
-S048	keynote	Partial	S1	SF-64	Slides	2	0	1	38	review	Not run on screen: KS-0275 The state of the menus with a text, a shape, an image, a table cell, a.	B-250	Add, duplicate, delete slides
+S048	keynote	Partial	S1	SF-64	Slides	3	0	0	38	reusable	Every row of the survey that cites it was seen to work.	-	Add, duplicate, delete slides
 S049	keynote	Partial	S1	SF-64	Slides	4	0	0	1	reusable	Every row of the survey that cites it was seen to work.	-	Skip slide
 S051	keynote	Partial	S1	SF-64	Slides	0	0	0	3	review	No row of the survey cites it as seen to work.	-	Slide size
 S063	keynote	Started	C3	SF-34	Text	0	0	0	42	adjust	The app does not use it yet, so it takes the mark of its function. 15 rows of Pages differ or are absent (B-125).	B-125	Text selection
