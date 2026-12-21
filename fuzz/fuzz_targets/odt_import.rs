@@ -4,20 +4,24 @@
 //! The mapping from ODF to the document model, with the XML streams as
 //! input as in `odt_streams`: style cycles, dangling references and odd
 //! values must not panic, and a document imported once must export and
-//! import again. A spreadsheet goes through the reader of ODS (SF-13).
+//! import again. A spreadsheet goes through the reader of ODS and a
+//! presentation through that of ODP (SF-13).
 
 #![no_main]
 
-use desk_filters::odt::{export, import, import_spreadsheet};
+use desk_filters::odt::{export, import, import_presentation, import_spreadsheet};
 use desk_odf::{read_streams, write_streams};
 use libfuzzer_sys::fuzz_target;
 
-/// The document of the streams read: a spreadsheet, or a text.
+/// The document of the streams read: a spreadsheet, a presentation, or a
+/// text.
 fn imported(
     source: &desk_odf::TextDocument,
 ) -> Result<desk_model::Document, desk_filters::FilterError> {
     if source.sheets.is_some() {
         import_spreadsheet(source, "Sheet", "Table")
+    } else if source.slides.is_some() {
+        import_presentation(source)
     } else {
         import(source)
     }

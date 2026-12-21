@@ -57,7 +57,7 @@ done
 status=0
 count=0
 extended=0
-for file in "$out"/files/*.odt "$out"/files/*.ods; do
+for file in "$out"/files/*.odt "$out"/files/*.ods "$out"/files/*.odp; do
     [[ -e $file ]] || continue
     name=$(basename "$file")
     dir=$out/unpacked/${name%.*}

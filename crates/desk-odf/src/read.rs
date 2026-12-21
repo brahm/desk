@@ -146,6 +146,24 @@ pub fn read_streams(
         // document does not find are counted there, as left out.
         left_out(text, true, &mut document.skipped);
     }
+    if let Some(presentation) = content
+        .child(OFFICE, "body")
+        .and_then(|body| body.child(OFFICE, "presentation"))
+    {
+        let hidden = content
+            .child(OFFICE, "automatic-styles")
+            .map(crate::slides::hidden_styles)
+            .unwrap_or_default();
+        let (slides, left_out) = crate::slides::read_presentation(
+            presentation,
+            &|style| hidden.contains(style),
+            &paragraph,
+        );
+        document.slides = Some(slides);
+        if left_out > 0 {
+            document.skipped.push(("page".to_owned(), left_out));
+        }
+    }
     if let Some(spreadsheet) = content
         .child(OFFICE, "body")
         .and_then(|body| body.child(OFFICE, "spreadsheet"))

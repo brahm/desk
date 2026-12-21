@@ -36,6 +36,7 @@ mod changes;
 mod comments;
 pub(crate) mod objects;
 mod sheets;
+mod slides;
 pub(crate) mod tables;
 
 /// The ODF name of the default paragraph style.
@@ -214,6 +215,38 @@ fn spreadsheet(
     let mut document = import_text(&text)?.into_spreadsheet(&names, sheet);
     let left_out = sheets::import_tables(source, &mut document, table)?;
     Ok((document, left_out))
+}
+
+/// Reads an ODP file into a presentation (SF-13).
+pub fn read_odp(bytes: &[u8]) -> Result<Document, FilterError> {
+    import_presentation(&odf::read_odp_document(bytes)?)
+}
+
+/// Makes a presentation of what an ODP file holds: its styles and objects
+/// as in ODT, and its slides, each a page of a page layout document.
+pub fn import_presentation(source: &odf::TextDocument) -> Result<Document, FilterError> {
+    let slides = slides::slides_of(source);
+    Ok(import(&slides::as_pages(source))?.into_presentation(&slides))
+}
+
+/// Writes a presentation as ODP with a preview of its first slide, a PNG
+/// image (SF-13).
+pub fn write_odp_with_thumbnail(
+    document: &Document,
+    thumbnail: Option<&[u8]>,
+) -> Result<Vec<u8>, FilterError> {
+    let _work = desk_table::share_work();
+    Ok(odf::write_odp_with_thumbnail(&export(document), thumbnail)?)
+}
+
+/// Writes a presentation as an ODP template (`.otp`), as
+/// [`write_odp_with_thumbnail`] writes a presentation (SF-14).
+pub fn write_otp_with_thumbnail(
+    document: &Document,
+    thumbnail: Option<&[u8]>,
+) -> Result<Vec<u8>, FilterError> {
+    let _work = desk_table::share_work();
+    Ok(odf::write_otp_with_thumbnail(&export(document), thumbnail)?)
 }
 
 /// Writes a spreadsheet as ODS with a preview of its first sheet, a PNG
@@ -4784,8 +4817,9 @@ pub fn export(document: &Document) -> odf::TextDocument {
     // own, by the paragraph that starts each (EST-16).
     let masters = section_masters(document);
     let mut with_master: Vec<(usize, String)> = Vec::new();
-    // A spreadsheet has no text: its body is its sheets (SF-13).
-    let text = (!document.is_spreadsheet())
+    // A spreadsheet and a presentation have no text: their body is their
+    // sheets or their slides (SF-13).
+    let text = (!document.is_spreadsheet() && !document.is_presentation())
         .then(|| document.body().iter())
         .into_iter()
         .flatten();
@@ -5157,6 +5191,7 @@ pub fn export(document: &Document) -> odf::TextDocument {
         paragraph.style = Some(name);
     }
     out.sheets = sheets::bodies(document);
+    out.slides = slides::bodies(document);
     objects::export_objects(
         &mut objects::Exporter {
             document,
@@ -5174,7 +5209,12 @@ pub fn export(document: &Document) -> odf::TextDocument {
         },
         &mut out,
     );
-    if let Some(pages) = document.page_setup().layout_pages {
+    // A presentation keeps its pages as slides, not as page breaks.
+    if let Some(pages) = document
+        .page_setup()
+        .layout_pages
+        .filter(|_| out.slides.is_none())
+    {
         page_layout_body(&mut out, &mut automatic, pages);
     }
     out.automatic_styles = automatic;

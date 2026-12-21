@@ -53,6 +53,9 @@ pub fn read_odt(bytes: &[u8]) -> Result<TextDocument, OdfError> {
     if document.sheets.is_some() {
         return Err(OdfError::WrongType(crate::SPREADSHEET_TYPE.to_owned()));
     }
+    if document.slides.is_some() {
+        return Err(OdfError::WrongType(crate::PRESENTATION_TYPE.to_owned()));
+    }
     Ok(document)
 }
 
@@ -60,10 +63,41 @@ pub fn read_odt(bytes: &[u8]) -> Result<TextDocument, OdfError> {
 /// [`read_odt`] reads a text document (SF-13).
 pub fn read_ods_document(bytes: &[u8]) -> Result<TextDocument, OdfError> {
     let document = read_package(bytes, [crate::SPREADSHEET_TYPE, SPREADSHEET_TEMPLATE_TYPE])?;
-    if document.sheets.is_none() {
+    if document.sheets.is_none() || document.slides.is_some() {
         return Err(OdfError::Missing("office:spreadsheet"));
     }
     Ok(document)
+}
+
+/// Reads a presentation (ODP) whole from the bytes of its package, as
+/// [`read_odt`] reads a text document (SF-13).
+pub fn read_odp_document(bytes: &[u8]) -> Result<TextDocument, OdfError> {
+    let document = read_package(
+        bytes,
+        [crate::PRESENTATION_TYPE, crate::PRESENTATION_TEMPLATE_TYPE],
+    )?;
+    if document.slides.is_none() {
+        return Err(OdfError::Missing("office:presentation"));
+    }
+    Ok(document)
+}
+
+/// Writes a presentation (ODP), whose body is its `slides`, with a
+/// preview of its first slide (SF-13).
+pub fn write_odp_with_thumbnail(
+    document: &TextDocument,
+    thumbnail: Option<&[u8]>,
+) -> Result<Vec<u8>, OdfError> {
+    write_package(document, thumbnail, crate::PRESENTATION_TYPE)
+}
+
+/// Writes a presentation template (OTP), as [`write_odp_with_thumbnail`]
+/// writes a presentation (SF-14).
+pub fn write_otp_with_thumbnail(
+    document: &TextDocument,
+    thumbnail: Option<&[u8]>,
+) -> Result<Vec<u8>, OdfError> {
+    write_package(document, thumbnail, crate::PRESENTATION_TEMPLATE_TYPE)
 }
 
 /// The media type of a spreadsheet template (`.ots`).
@@ -124,6 +158,7 @@ fn read_package(bytes: &[u8], media_types: [&str; 2]) -> Result<TextDocument, Od
                 .chain(document.page_templates.iter().flat_map(|t| &t.objects))
                 .chain(document.body.iter().flat_map(|p| p.all_objects()))
                 .chain(document.sheets.iter().flatten().flat_map(|s| &s.shapes))
+                .chain(document.slides.iter().flatten().flat_map(|s| &s.shapes))
                 .chain(
                     std::iter::once(&document.master)
                         .chain(document.masters.iter().map(|(_, m)| m))
@@ -265,14 +300,19 @@ pub fn write_ott_with_thumbnail(
     write_package(document, thumbnail, TEMPLATE_MEDIA_TYPE)
 }
 
-/// Whether a package is a template of text or of a spreadsheet, by its
-/// `mimetype`.
+/// Whether a package is a template of text, of a spreadsheet or of a
+/// presentation, by its `mimetype`.
 pub fn is_template(bytes: &[u8]) -> bool {
     ZipArchive::new(Cursor::new(bytes))
         .ok()
         .and_then(|mut archive| stream(&mut archive, "mimetype").ok().flatten())
         .is_some_and(|media_type| {
-            [TEMPLATE_MEDIA_TYPE, SPREADSHEET_TEMPLATE_TYPE].contains(&media_type.trim())
+            [
+                TEMPLATE_MEDIA_TYPE,
+                SPREADSHEET_TEMPLATE_TYPE,
+                crate::PRESENTATION_TEMPLATE_TYPE,
+            ]
+            .contains(&media_type.trim())
         })
 }
 
