@@ -1,5 +1,5 @@
 // SPDX-FileCopyrightText: 2026 Desk contributors
-// SPDX-License-Identifier: MPL-2.0
+// SPDX-License-Identifier: GPL-3.0-or-later
 
 //! The sheets of a spreadsheet in ODS (SF-13). The styles, the objects,
 //! the tables and the charts are written and read as in ODT; what differs
