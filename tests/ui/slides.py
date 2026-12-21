@@ -231,7 +231,7 @@ def opens_and_saves():
             return content.count("<draw:page ") == 3 and "Thanks" in content
 
         wait_for("the saved presentation", saved)
-        check("Save writes the presentation to its file, with its notes (SF-13 AC-4, AC-9)", True)
+        check("Save writes the presentation to its file, with its notes (S023, S026, SF-13 AC-4, AC-9)", True)
         with zipfile.ZipFile(talk) as package:
             check("the saved file is a presentation", package.read("mimetype").decode() == FOREIGN_ODP["mimetype"])
     finally:

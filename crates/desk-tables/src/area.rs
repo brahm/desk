@@ -285,16 +285,20 @@ impl SheetsArea {
         this.connect_sidebar();
         this.connect_canvas();
         this.refresh();
-        // The first table of a new document has the focus, in its first
-        // cell, ready to type in, as in Numbers.
-        if !this.sheet(0).items.is_empty() {
-            this.select(Selection::Cells {
+        this.select_first_cell();
+        this
+    }
+
+    /// Gives the focus to the first table of the first sheet, in its
+    /// first cell, ready to type in, as Numbers does with a new document.
+    fn select_first_cell(&self) {
+        if !self.sheet(0).items.is_empty() {
+            self.select(Selection::Cells {
                 item: 0,
                 anchor: (0, 0),
                 focus: (0, 0),
             });
         }
-        this
     }
 
     /// The sheet at `index` of the document, as the view shows it; an
@@ -566,7 +570,7 @@ impl SheetsArea {
                 // not a step of the history.
                 if entered {
                     self.places.borrow_mut().entered(was, depth);
-                    self.modified.set(true);
+                    self.edited();
                 }
                 self.refresh();
                 true
@@ -600,8 +604,18 @@ impl SheetsArea {
     fn restore(&self, (current, selection): Place) {
         self.current.set(current);
         self.selection.set(selection);
-        self.modified.set(true);
+        self.edited();
         self.refresh();
+    }
+
+    /// The document has changes that are not saved, and the window is to
+    /// save them.
+    fn edited(&self) {
+        self.modified.set(true);
+        let edited = self.host.borrow().as_ref().map(|host| host.edited.clone());
+        if let Some(edited) = edited {
+            edited();
+        }
     }
 
     /// Applies what the Inspector asks.
@@ -1143,6 +1157,30 @@ impl AppArea for SheetsArea {
     fn duplicate(&self) -> Rc<dyn AppArea> {
         // A copy without a title (NDOC-11).
         Self::with_document(self.editor.borrow().snapshot())
+    }
+
+    fn document(&self) -> Document {
+        self.editor.borrow().snapshot()
+    }
+
+    fn show_document(&self, document: Document) {
+        *self.editor.borrow_mut() = Editor::new(document);
+        *self.places.borrow_mut() = Places::default();
+        self.current.set(0);
+        self.selection.set(Selection::None);
+        self.modified.set(false);
+        self.refresh();
+        self.select_first_cell();
+    }
+
+    fn mark_saved(&self) {
+        self.modified.set(false);
+        self.refresh();
+    }
+
+    fn mark_changed(&self) {
+        self.edited();
+        self.refresh();
     }
 
     fn focus(&self) {

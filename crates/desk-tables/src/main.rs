@@ -13,10 +13,16 @@ mod inspector;
 mod menus;
 mod view;
 
+use std::path::Path;
+
+use desk_filters::files::{self, Format};
 use desk_ui::commands::{Command, Needs, Section};
 use desk_ui::gtk::glib;
-use desk_ui::i18n::n_;
-use desk_ui::{AppInfo, CellsMenu, ContainerKind, Level, Profile, Setting};
+use desk_ui::i18n::{n_, tr};
+use desk_ui::{
+    AppInfo, CellsMenu, ContainerKind, Document, Level, OpenError, Opened, Opener, Profile,
+    Protection, Setting,
+};
 
 const APP: AppInfo = AppInfo {
     id: "br.com.brahm.Desk.Tables",
@@ -135,11 +141,46 @@ const COMMANDS: &[Command] = &[
     Command::menu("cell.function", n_("_Function")),
 ];
 
+/// The files of Desk Tables: OpenDocument spreadsheets (SF-13).
+const OPENER: Opener = Opener {
+    filters: &[(n_("OpenDocument Spreadsheet"), &["ods", "ots"])],
+    open,
+    saves: (n_("OpenDocument Spreadsheet"), "ods"),
+    save,
+    objects: None,
+    word: None,
+    epub: None,
+    template: None,
+};
+
+/// Reads an OpenDocument spreadsheet. The sheets and the tables of a file
+/// of another program get the names a new spreadsheet gives.
+fn open(path: &Path, password: Option<&str>) -> Result<Opened, OpenError> {
+    match Format::of(path) {
+        Some(format @ (Format::Ods | Format::Ots)) => {
+            files::read(path, format, password, (&tr("Sheet"), &tr("Table")))
+        }
+        _ => Err(OpenError::Failed(tr(
+            "Desk Tables opens OpenDocument spreadsheets (.ods).",
+        ))),
+    }
+}
+
+/// Writes a spreadsheet as an OpenDocument spreadsheet, with its preview,
+/// or encrypted with its password and no preview (W026).
+fn save(
+    document: &Document,
+    thumbnail: Option<&[u8]>,
+    protection: Option<&Protection>,
+) -> Result<Vec<u8>, String> {
+    files::write(document, Format::Ods, thumbnail, protection)
+}
+
 /// What the shared window reads to be the window of Desk Tables.
 static PROFILE: Profile = Profile {
     info: APP,
     container: ContainerKind::Sheets,
-    files: None,
+    files: Some(&OPENER),
     guide: false,
     commands: COMMANDS,
     levels: &[Level::Format, Level::Data, Level::Sheet],

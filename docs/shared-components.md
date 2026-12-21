@@ -60,7 +60,7 @@ Numbers '09 and Keynote '09 have.
 ## How an app differs: its profile
 
 An app is a profile and a short `main`. The profile is static data and
-functions, as the `Opener` that Desk Writer gives `desk-ui` today. It
+functions, as the `Opener` that each app gives `desk-ui`. It
 names:
 
 - the container of its documents: pages, sheets or slides;

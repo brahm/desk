@@ -10,6 +10,7 @@ publish.workspace = true
 
 [dependencies]
 adw.workspace = true
+desk-filters.workspace = true
 desk-model.workspace = true
 desk-ui.workspace = true
 gtk.workspace = true
