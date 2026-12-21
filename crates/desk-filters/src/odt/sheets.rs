@@ -173,7 +173,9 @@ pub(super) fn import_tables(
         .iter()
         .map(|b| vec![Vec::new(); b.grid.rows.len()])
         .collect();
-    for range in ranges {
+    // At most as many tables as sheets: each is an object of the document
+    // and an edit of its own, whatever its size.
+    for range in ranges.into_iter().take(odf::MAX_SHEETS) {
         // By the name of the sheet in the file, which the document may
         // have changed to keep the names apart.
         let Some(index) = grids

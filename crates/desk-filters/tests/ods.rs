@@ -347,3 +347,20 @@ fn sf13_ac7_cells_outside_the_tables_are_said_to_be_left_out() {
         .map(|e| e.count);
     assert_eq!(cells, Some(2));
 }
+
+#[test]
+fn sf13_ac8_many_small_ranges_pay_for_their_tables() {
+    // Twenty thousand tables of Desk of one cell each.
+    let range = r#"<table:named-range table:name="T" table:cell-range-address="$'S'.$A$1:.$A$1" desk:table="x"/>"#;
+    let content = format!(
+        r#"<office:document-content xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:table="urn:oasis:names:tc:opendocument:xmlns:table:1.0" xmlns:desk="https://brahm.com.br/ns/desk/1.0"><office:body><office:spreadsheet><table:table table:name="S"><table:table-row><table:table-cell/></table:table-row></table:table><table:named-expressions>{}</table:named-expressions></office:spreadsheet></office:body></office:document-content>"#,
+        range.repeat(20_000)
+    );
+    let source = odf::read_streams(&content, None, None).unwrap();
+    let document = desk_filters::odt::import_spreadsheet(&source, "Sheet", "Table").unwrap();
+    assert!(
+        document.objects().len() <= 10_000,
+        "{} tables",
+        document.objects().len()
+    );
+}
