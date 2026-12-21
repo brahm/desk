@@ -4350,6 +4350,58 @@ paragraph, and objects on a second page.
 
 ### 2026-12-21
 
+#### Gave the context menus Delete, Replace Image, one Look Up and the paragraph styles (B-248) (#493)
+
+##### What this changes
+
+The context menus get what mockups 66 draw and the command register already had the means for (B-248).
+
+- The context menu of objects has Delete, after Duplicate, in Desk Writer and Desk Slides. It does what the Delete key does, and it is off with no object.
+- The context menu of an image has Replace Image…, which opens the same chooser as Replace in the Image tab. It is on with one image selected.
+- The context menu of text has one Look Up, the dictionary, where it had a submenu. Search the Web and Search in Wikipedia stay in Search Commands, under Edit.
+- The context menu of text lists the paragraph styles of the document under Paragraph Style, from the same menu as the Text tab.
+- The new label and Delete took other access keys where they clashed with another item of the same menu. The key solver placed them in all 40 languages, and pt_BR has "Substituir _imagem…".
+- The records of pull request 492 come along: HISTORY.md and the project log.
+
+What B-248 still asked moved to the rows that build it:
+
+- Copy Style and Paste Style of objects go to B-126 (C3), which gives objects the copy of their style.
+- Edit Mask goes to B-124 (C2), with the bar of the mask.
+- Add Comment of objects in Desk Slides goes to B-227 (C3), with the comments of Desk Slides (S158).
+
+B-248 stays open in C1 for two items: where Undo shows the name of the change, and the text menu that scrolls on a screen of 720 logical pixels.
+
+##### Inventory rows and decisions
+
+W001, S001. B-248 narrowed. B-124, B-126 and B-227 take the parts above. D-091 (follow mockups 66) covers the single Look Up.
+
+##### Decisions assumed
+
+None.
+
+##### How it was tested
+
+- New test `b248_the_context_menus_have_what_mockups_66_draw`: Look Up and Paragraph Style in the text menu, Web and Wikipedia in the Edit menu of Search Commands, Delete for any object, Replace Image… for an image alone, and the rules of both commands.
+- `cargo test` of desk-ui (356 tests), desk-slides, desk-writer and desk-tables: pass. The access-key tests (GNM-09) pass in every language.
+- `cargo fmt --check` and `cargo clippy --workspace --all-targets -D warnings`: clean. `ci/update-translations.sh --check`, `KIT_ONLY=1 scripts/check-all.sh`, `shared.py --check` and `desk-parity --check-readme`: pass.
+- Screens captured with `ci/compare-mockup.py` against writer/66 and slides/66: Look Up is one item, and Delete follows Duplicate. Paragraph Style is under Font and scrolls into view on the 720 px screen, as B-248 records.
+- Local review recorded: 54 of 54 files, no findings. Security: the only input is the file the user picks in the chooser that Replace of the Image tab already uses; no new reader.
+
+##### Risk of merging
+
+Low. Two new commands that call code the Delete key and the Image tab already run, and two changes of menus.
+
+##### Left undone
+
+- B-248 (C1): the named Undo and the scroll of the text menu on a screen of 720 px.
+- Copy Style and Paste Style of objects: B-126, C3.
+- Edit Mask: B-124, C2.
+- Add Comment of objects in Desk Slides: B-227, C3.
+
+##### Records updated
+
+docs/backlog/deferred.tsv (B-124, B-126, B-227, B-248), corpus/pages-survey.tsv (PS-1593), corpus/keynote-survey.tsv (KS-0789), docs/dashboard/reviews.tsv, po/, HISTORY.md, docs/project-log.md.
+
 #### Checked the menus of Desk Slides against the readings of Keynote (B-247, B-250) (#492)
 
 ##### What this changes

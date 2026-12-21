@@ -985,10 +985,6 @@ impl TextEditor {
     }
 
     /// The name of the change that Undo takes back, if any (DOC-12).
-    // TODO(B-248): the context menu no longer shows it, as mockup 66
-    // draws; the place of the named Undo in Desk Writer and Desk Slides
-    // is open, and until then only the tests read it.
-    #[cfg_attr(not(test), allow(dead_code))]
     pub fn undo_name(&self) -> Option<String> {
         let state = self.state.borrow();
         let main = state.story.as_ref().and_then(|m| m.main.undo_name());
@@ -1000,8 +996,6 @@ impl TextEditor {
     }
 
     /// The name of the change that Redo brings back, if any.
-    // TODO(B-248): as undo_name; no test reads it either.
-    #[allow(dead_code)]
     pub fn redo_name(&self) -> Option<String> {
         let state = self.state.borrow();
         state

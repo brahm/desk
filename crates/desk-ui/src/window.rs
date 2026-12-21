@@ -4403,6 +4403,7 @@ impl DocumentWindow {
                 [
                     (tr("Main Menu"), main),
                     (tr("Main Menu"), header::more_commands(opens)),
+                    (tr("Edit"), undo_menu(this.editor().as_ref())),
                     (tr("Edit"), edit_menu()),
                     (tr("Format"), format_menu()),
                     (tr("Arrange"), objects::arrange_menu()),
@@ -6715,6 +6716,24 @@ pub(crate) fn format_menu() -> gio::Menu {
     menu
 }
 
+/// Undo and Redo with the name of the change, as Edit of Pages shows
+/// them (DOC-12), for the command search: GNOME has no Edit menu, and the
+/// context menus have no Undo (D-091, B-248).
+fn undo_menu(editor: Option<&TextEditor>) -> gio::Menu {
+    let menu = gio::Menu::new();
+    let undo = editor.and_then(TextEditor::undo_name);
+    let redo = editor.and_then(TextEditor::redo_name);
+    menu.append_item(&commands::item_as(
+        "win.undo",
+        &crate::undo_label(undo.as_deref()),
+    ));
+    menu.append_item(&commands::item_as(
+        "win.redo",
+        &crate::redo_label(redo.as_deref()),
+    ));
+    menu
+}
+
 /// Select All and Deselect All, for the command search (VMI-01), Remove
 /// Highlights and Comments (W059), the tracking of changes (REV-03), the
 /// transformations of the case (W054), converting quotes (PXV-08) and
@@ -7200,6 +7219,44 @@ mod tests {
         let on = |action: &str, state: &commands::State| rules[action].holds(state);
         assert!(on("delete-objects", &shape) && !on("delete-objects", &Default::default()));
         assert!(on("replace-image", &image) && !on("replace-image", &shape));
+    }
+
+    #[test]
+    fn b248_search_commands_name_the_change_undo_takes_back() {
+        // Pages names the change in Edit > Undo (DOC-12, PS-0046); Desk
+        // has no Edit menu, so Search Commands names it.
+        const PAGES: Profile = crate::profile::tests::profile("Pages", crate::ContainerKind::Pages);
+        let found = crate::with_gtk(|| {
+            let _ = adw::init();
+            let app = adw::Application::builder()
+                .application_id("br.com.brahm.Desk.NamedUndoTest")
+                .flags(gio::ApplicationFlags::NON_UNIQUE)
+                .build();
+            let _ = app.register(gio::Cancellable::NONE);
+            let document = DocumentWindow::new_window(&app, &PAGES);
+            document.new_from_blank();
+            let editor = document.editor().expect("a document");
+            let labels = |menu: gio::Menu| -> Vec<String> {
+                (0..menu.n_items())
+                    .filter_map(|i| {
+                        menu.item_attribute_value(i, "label", Some(glib::VariantTy::STRING))
+                            .and_then(|v| v.get::<String>())
+                    })
+                    .collect()
+            };
+            let before = labels(undo_menu(Some(&editor)));
+            editor.replace_selection("Typing", "x");
+            let typed = labels(undo_menu(Some(&editor)));
+            document.window().destroy();
+            (before, typed)
+        });
+        match found {
+            Some((before, typed)) => {
+                assert_eq!(before, ["_Undo", "_Redo"]);
+                assert_eq!(typed, ["_Undo Typing", "_Redo"]);
+            }
+            None => assert!(std::env::var_os("CI").is_none(), "no display in CI"),
+        }
     }
 
     #[test]
