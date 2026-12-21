@@ -4348,7 +4348,130 @@ paragraph, and objects on a second page.
 <!-- records: begin, after fb77166 -->
 <!-- Built by scripts/records.py from the commits of main: edit the pull request, not these lines. -->
 
+### 2026-12-21
+
+#### Recorded the readings of the web video and the movie on the Mac (B-134, B-157) (#491)
+
+##### What this changes
+
+The last readings that the surveys of Pages and Keynote 16.0 left for the Mac, made on 21 December 2026 by controlling its screen, in Portuguese.
+
+- Pages, a web video: the pane (Web Video and Arrange, no Style tab), its context menu and the state of the menus (PS-3274 to PS-3277). A web video is an online service, so all four rows are out of scope (D-004). PS-1651 gains what the sheet shows while the video loads.
+- Keynote, a movie: the state of the menus (KS-1410), the context menu (KS-0795 gains Lock and the items of the iPhone, which are out) and the pane (KS-0366, as KS-0367 to KS-0376 list it). The test movie was made on the Mac, from no file of the owner.
+- Neither context menu has Undo or Redo, as D-091 has it in Desk.
+
+##### Inventory rows and decisions
+
+W118, S001. B-134 and B-157 done; B-247 now covers the movie too.
+
+##### Decisions assumed
+
+None.
+
+##### How it was tested
+
+`KIT_ONLY=1 scripts/check-all.sh`, `corpus/inventory/shared.py --check` and `desk-parity --check-readme` pass. No code changed.
+
+##### Risk of merging
+
+None: survey and backlog records.
+
+##### Left undone
+
+- B-247 (C1): compare the state of the menus of Desk Slides with what Keynote showed, now with the movie (KS-1410).
+- Not read, on purpose: File > Open Recent, which shows the owner's file names, and a few third-level submenus listed in the reading.
+
+##### Records updated
+
+corpus/pages-survey.tsv, corpus/keynote-survey.tsv, docs/backlog/deferred.tsv, docs/verification.md, corpus/shared-functions.tsv and corpus/code-validation.tsv (counts).
+
+#### Recorded that the maker confirmed D-091 (#490)
+
+##### What this changes
+
+The maker chose on 20 December 2026 to follow mockups 66 and leave Undo and Redo out of the context menu. D-091 moves from assumed to confirmed. B-248 no longer waits on that answer and keeps the question of where the named Undo shows.
+
+##### Inventory rows and decisions
+
+W001, S001. D-091, B-248.
+
+##### Decisions assumed
+
+None.
+
+##### How it was tested
+
+`KIT_ONLY=1 scripts/check-all.sh` passes. No code changed.
+
+##### Risk of merging
+
+None: two records change.
+
+##### Left undone
+
+B-248 (C1): where the name of the change of Undo shows, and the items of mockups 66 that Desk lacks.
+
+##### Records updated
+
+docs/decisions.md, docs/backlog/deferred.tsv.
+
 ### 2026-12-20
+
+#### Gave each kind of selection its context menu (B-168, D-091) (#489)
+
+##### What this changes
+
+Part 8 of C1, commands by selection, step 6 of B-168.
+
+- The context menu of Desk Writer and Desk Slides has one form for each kind of selection, as mockups `*/66-menu-context` draw: text, cells of a table, objects, and a page or slide with nothing selected.
+- A right click selects the object under the pointer first, or leaves the objects for the text when it lands away from them.
+- The Menu key and Shift+F10 open the menu at the cursor, as GtkTextView does. They now work with objects selected: the keys of the objects took them before (test `b168_ac12_the_menu_keys_reach_the_window_with_objects_selected`, which failed first).
+- The text menu names its items as the mockup does: Add Link…, Add Bookmark, Add Comment, and Font as a submenu. Undo, Redo, Transformations, Highlight, the styles and the Arrange submenu leave it (D-091). Remove Highlights and Comments goes to the Edit list of Search Commands, as Pages has it in Edit.
+- The objects menu shows Lock or Unlock, whichever applies. The flips stay in the Arrange tab.
+- Character Styles turns its + on only when text sets attributes over its style (PS-3267).
+- The submenu of the sender fields is More _Fields, one access key apart from the More Fields of the recipient, so each opens its own fields (B-245).
+- The guide of Keynote 16.0 was compared with 15.4 through its search index on help.apple.com (KS-1012). B-157 now waits for the Mac on one row, the menus with a movie selected.
+- `ci/compare-mockup.py` takes `right-click:X,Y`.
+
+##### The built screens against mockups 66
+
+| Screen | What matches | What differs, and where it went |
+| --- | --- | --- |
+| writer/66 | Cut, Copy, Paste, Paste and Match Style; Look Up, Spelling and Grammar, Substitutions; Add Link…, Add Bookmark, Add Comment; Font | Paragraph Style is missing, and Look Up is a submenu (B-248). Never Hyphenate shows on a word that can break, as in Pages. At 720 logical pixels the menu is taller than GTK lets a popover be, so Font scrolls into view (B-248). The shortcuts show beside the items, as GNOME menus show them. |
+| slides/66 | Cut, Copy, Paste, Duplicate; Lock, Group, Ungroup; the four orders; Align Objects, Distribute Objects; Add Link… | Delete, Copy Style, Paste Style, Edit Mask, Replace Image and Add Comment are missing (B-248). Make Editable, Break Apart and Save to My Shapes show for shapes and text boxes, as in Pages (PS-2580). |
+| tables/66 | - | Desk Tables keeps its own menu until its cells move to the shared surface (B-249). |
+
+##### Inventory rows and decisions
+
+W001, S001, T001. B-168 (step 6), SF-33, B-128 (its context-menu part), B-245 closed, B-157 narrowed. D-091 assumed.
+
+##### Decisions assumed
+
+- D-091: the context menus follow mockups 66, without Undo and Redo. The maker was asked whether Undo stays in the menu. If it stays, the Undo section comes back and that part of B-248 closes.
+
+##### How it was tested
+
+- `cargo test` of desk-ui, desk-tables, desk-slides, desk-writer and desk-model: all pass. New: `b168_ac13_each_kind_of_selection_has_its_context_menu`, `b168_ac12_the_menu_keys_reach_the_window_with_objects_selected`, `b168_ac10_the_plus_of_character_styles_needs_text_over_its_style`, `sty_03_text_over_its_character_style_turns_on_the_plus_of_character_styles`, `b245_no_menu_has_two_submenus_of_one_label` (the last three failed first).
+- The two access-key tests (GNM-09) pass in every language; the keys of about 40 translations moved so that no two items shown together share one.
+- `cargo clippy -D warnings`, `cargo fmt --check`, `ci/update-translations.sh --check`, `KIT_ONLY=1 scripts/check-all.sh`, `corpus/inventory/shared.py --check`, `desk-parity --check-readme`.
+- `ci/ui-test.sh slides` passes. `ci/ui-test.sh writer` was not run here: it fails at its typing step in this container.
+- Captures of writer/66, slides/66 and tables/66 with `ci/compare-mockup.py`, read against the mockups (table above).
+- Review: `open-code-review` found two issues, both fixed (the Menu key with objects selected, and the menu pointing at a cursor out of sight). `security-review`: no trust boundary touched.
+
+##### Risk of merging
+
+Low. The menus change for every right click in Desk Writer and Desk Slides. Undo and Redo keep their keys, but no menu shows the name of the change until B-248 is settled.
+
+##### Left undone
+
+- B-248 (C1): Paragraph Style, Delete, Copy Style and Paste Style of objects, Edit Mask, Replace Image, Add Comment in Desk Slides, where the named Undo shows, and the height of the menu on a 720-pixel screen.
+- B-249 (C1): the context menu of Desk Tables as tables/66 draws.
+- B-227 (C1): Add Comment in the menu of a slide in the navigator.
+- B-157 (C1): the menus of Keynote with a movie selected, on the Mac.
+
+##### Records updated
+
+docs/decisions.md (D-091), docs/backlog/deferred.tsv (B-128, B-157, B-245, B-248, B-249), corpus/pages-survey.tsv, corpus/keynote-survey.tsv (KS-1012), docs/verification.md, docs/dashboard/reviews.tsv, and the records of pull request 488.
 
 #### Tried the scroll zoom of Desk Slides (KS-1158) (#488)
 
