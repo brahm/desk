@@ -4350,6 +4350,52 @@ paragraph, and objects on a second page.
 
 ### 2026-12-21
 
+#### Made each edit of Desk Tables an operation of desk-model (B-167, B-201) (#497)
+
+##### What this changes
+
+This is part 9c of phase C1. The window of Desk Tables now holds an `Editor` of desk-model on a document of sheets, which pull request 496 added.
+
+- Each edit is one action of the `Editor`: Add Sheet, Duplicate Sheet, Delete Sheet, Rename Sheet, Move Sheet, Insert Table, Change Table, Rename Table, Show Table Name, Move and Delete.
+- New `Edit` methods in `sheets.rs` do the table edits: `insert_table`, `rename_table`, `show_table_name`, `set_table_outline`, `add_table_line`, `move_in_sheet` and `move_to_sheet`. `Outline` says how many rows, columns, headers and footers a table shows.
+- Undo and Redo are those of the `Editor`. The menu names the action. Undo still brings back the sheet shown and the selection of before.
+- An action holds what changed, not a copy of the workbook. The limit of 100 whole copies in the window is gone. The `Editor` keeps its own limit of 1,000 actions, the one Desk Pages has.
+- `workbook.rs` and its `Grid` are gone. A table on a sheet is the table of desk-table. Its size comes from its own row heights and column widths (B-201).
+- A new `view.rs` in desk-tables reads what the canvas, the sidebar and the Inspector show from the document.
+
+##### Inventory rows and decisions
+
+- T019 (B-167), T038 and S036 (B-166), and B-201 of the audits of phase SA.
+- D-059 (one surface for the three apps). Spec: `docs/specs/B-166-containers-and-surfaces.md`, AC-11 to AC-16.
+
+##### Decisions assumed
+
+None new.
+
+##### How it was tested
+
+- The tests of `workbook.rs` were moved to `sheets.rs` on the container of sheets: `ntab_01`, `ntab_02` (two), `ntab_03` (two), `ntab_05`, `ntab_06` and `ntab_09`.
+- New tests: `b167_ac13` applies each action and its inverse and compares the documents, `b167_ac15` checks that a rename is one `ReplaceSheet` operation, and `b167_ac16` checks that refused edits enter no history.
+- The test `the_undo_history_of_tables_is_bounded` was removed. It checked the window's limit of 100 copies, which AC-12 removes. The limit of the `Editor` has its own tests in desk-model.
+- `cargo test` of desk-model and desk-tables under xvfb passes. Workspace clippy with `-D warnings` and fmt pass.
+- `ci/ui-test.sh tables` passed locally (62 checks) on this code before the fix of pull request 496 was added under it. CI runs it again.
+- Local review and security review: see `docs/dashboard/reviews.tsv`. No finding. No trust boundary is touched.
+
+##### Risk of merging
+
+One behaviour changes on purpose. Rename Table, Show Table Name or Change Table with the value the table already has used to ring the error bell. Now it does nothing and enters no history.
+
+##### Left undone
+
+- The files of Desk Tables (ODS, versions, recent files) are part 10 of C1.
+- One canvas for a page, a sheet and a slide is B-170, in phase C2.
+- B-196 (one place that records an action for Undo in desk-ui) comes in the next pull request.
+
+##### Records updated
+
+- `docs/backlog/deferred.tsv`: B-166, B-167 and B-201 done.
+- The records of pull request 496: `HISTORY.md`, `docs/project-log.md` and `docs/dashboard/reviews.tsv`.
+
 #### Gave spreadsheets a container of sheets and the three a surface (B-166) (#496)
 
 ##### What this changes
