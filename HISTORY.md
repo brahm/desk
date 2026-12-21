@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Gave Desk Tables the context menu of its mockup (B-249, D-094) (#499)
 * Recorded an action for Undo in one place (B-196) (#498)
 * Made each edit of Desk Tables an operation of desk-model (B-167, B-201) (#497)
 * Gave spreadsheets a container of sheets and the three a surface (B-166) (#496)
