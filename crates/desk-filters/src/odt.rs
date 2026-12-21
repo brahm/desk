@@ -111,10 +111,26 @@ pub fn read_odt(bytes: &[u8]) -> Result<Document, FilterError> {
 
 /// Reads an ODT file into a document, with what was left out (INT-22).
 pub fn read_odt_logged(bytes: &[u8]) -> Result<(Document, ImportLog), FilterError> {
-    let source = odf::read_odt(bytes)?;
+    logged(&odf::read_odt(bytes)?, import)
+}
+
+/// Reads an ODP file into a presentation, with what was left out (SF-13).
+pub fn read_odp_logged(bytes: &[u8]) -> Result<(Document, ImportLog), FilterError> {
+    logged(&odf::read_odp_document(bytes)?, import_presentation)
+}
+
+/// Imports the streams read with `import`, and logs what was left out.
+fn logged(
+    source: &odf::TextDocument,
+    import: impl FnOnce(&odf::TextDocument) -> Result<Document, FilterError>,
+) -> Result<(Document, ImportLog), FilterError> {
     let mut log = ImportLog::default();
     for (element, count) in &source.skipped {
         let content = match element.as_str() {
+            // The tables left out of a spreadsheet are its sheets.
+            "table" if source.sheets.is_some() => Content::Sheets,
+            "table-row" => Content::Rows,
+            "page" if source.slides.is_some() => Content::Slides,
             "table" => Content::Tables,
             "annotation" => Content::Comments,
             "changed-region" => Content::AcceptedChanges,
@@ -123,7 +139,7 @@ pub fn read_odt_logged(bytes: &[u8]) -> Result<(Document, ImportLog), FilterErro
         };
         log.add(Warning::Content(content), *count);
     }
-    let document = import(&source)?;
+    let document = import(source)?;
     // Changes whose marks no text that Desk reads has, as in tables, are
     // left out as accepted.
     // The pieces of one change are regions of their own (B-073).
@@ -165,24 +181,19 @@ pub fn read_ods(bytes: &[u8], sheet: &str, table: &str) -> Result<Document, Filt
 }
 
 /// Reads an ODS file into a spreadsheet, as [`read_ods`], with what was
-/// left out: the sheets past the most read, and the cells with content
-/// that no table took (INT-22).
+/// left out: the sheets past the most read, the rows past those a table
+/// reads, and the cells with content that no table took (INT-22).
 pub fn read_ods_logged(
     bytes: &[u8],
     sheet: &str,
     table: &str,
 ) -> Result<(Document, ImportLog), FilterError> {
-    let source = odf::read_ods_document(bytes)?;
-    let mut log = ImportLog::default();
-    for (element, count) in &source.skipped {
-        let content = match element.as_str() {
-            "table" => Content::Sheets,
-            "table-row" => Content::Rows,
-            other => Content::Other(other.to_owned()),
-        };
-        log.add(Warning::Content(content), *count);
-    }
-    let (document, cells) = spreadsheet(&source, sheet, table)?;
+    let mut cells = 0;
+    let (document, mut log) = logged(&odf::read_ods_document(bytes)?, |source| {
+        let (document, left_out) = spreadsheet(source, sheet, table)?;
+        cells = left_out;
+        Ok(document)
+    })?;
     log.add(Warning::Content(Content::Cells), cells);
     Ok((document, log))
 }

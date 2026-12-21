@@ -1,11 +1,11 @@
 // SPDX-FileCopyrightText: 2026 Desk contributors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! What an import of Pages or ODT left out, in the language of the interface, as
-//! the Warnings window lists it (INT-22).
+//! What an import left out, in the language of the interface, as the
+//! Warnings window lists it (INT-22). The three apps describe it alike.
 
-use desk_filters::log::{Content, Entry, Formatting, Warning};
-use desk_ui::i18n::{tr, trn};
+use crate::i18n::{tr, trn};
+use desk_model::import_log::{Content, Entry, Formatting, Warning};
 
 /// A warning of an import, as a sentence.
 pub fn describe(entry: &Entry) -> String {
@@ -32,6 +32,7 @@ pub fn describe(entry: &Entry) -> String {
                 Content::Sheets => tr("sheets past the first 10,000"),
                 Content::Rows => tr("rows of a sheet past the first 10,000"),
                 Content::Cells => tr("cells outside the tables"),
+                Content::Slides => tr("slides past the first 10,000"),
                 Content::Other(name) => tr("content of the kind “{name}”").replace("{name}", name),
             };
             n(tr("Left out {what} ({n}).")).replace("{what}", &what)

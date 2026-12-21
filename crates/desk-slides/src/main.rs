@@ -6,8 +6,15 @@
 //! Desk Slides aims at feature parity and document compatibility with
 //! Keynote '09, and saves documents as ODF presentations.
 
+use std::path::Path;
+
+use desk_filters::files::{self, Format};
 use desk_ui::gtk::glib;
-use desk_ui::{AppInfo, CellsMenu, ContainerKind, Level, Profile, Setting};
+use desk_ui::i18n::{n_, tr};
+use desk_ui::{
+    AppInfo, CellsMenu, ContainerKind, Document, Level, OpenError, Opened, Opener, Profile,
+    Protection, Setting,
+};
 
 const APP: AppInfo = AppInfo {
     id: "br.com.brahm.Desk.Slides",
@@ -15,12 +22,45 @@ const APP: AppInfo = AppInfo {
     version: env!("CARGO_PKG_VERSION"),
 };
 
-/// What the shared window reads to be the window of Desk Slides. It
-/// opens and saves no file yet, so a window starts a presentation.
+/// The files of Desk Slides: OpenDocument presentations (SF-13).
+const OPENER: Opener = Opener {
+    filters: &[(n_("OpenDocument Presentation"), &["odp", "otp"])],
+    open,
+    saves: (n_("OpenDocument Presentation"), "odp"),
+    save,
+    objects: None,
+    word: None,
+    epub: None,
+    template: None,
+};
+
+/// Reads an OpenDocument presentation.
+fn open(path: &Path, password: Option<&str>) -> Result<Opened, OpenError> {
+    match Format::of(path) {
+        Some(format @ (Format::Odp | Format::Otp)) => {
+            files::read(path, format, password, (&tr("Sheet"), &tr("Table")))
+        }
+        _ => Err(OpenError::Failed(tr(
+            "Desk Slides opens OpenDocument presentations (.odp).",
+        ))),
+    }
+}
+
+/// Writes a presentation as an OpenDocument presentation, with its
+/// preview, or encrypted with its password and no preview (W026).
+fn save(
+    document: &Document,
+    thumbnail: Option<&[u8]>,
+    protection: Option<&Protection>,
+) -> Result<Vec<u8>, String> {
+    files::write(document, Format::Odp, thumbnail, protection)
+}
+
+/// What the shared window reads to be the window of Desk Slides.
 static PROFILE: Profile = Profile {
     info: APP,
     container: ContainerKind::Slides,
-    files: None,
+    files: Some(&OPENER),
     guide: false,
     commands: &[],
     levels: &[Level::Format, Level::Animate, Level::Document],

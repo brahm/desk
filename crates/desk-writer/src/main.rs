@@ -6,10 +6,9 @@
 //! Desk Writer aims at feature parity and document compatibility with Pages
 //! '09, and saves documents as ODF text documents.
 
-mod warnings;
-
 use std::path::Path;
 
+use desk_filters::files::{self, Format};
 use desk_ui::commands::{Command, Needs, Section, When};
 use desk_ui::gtk::glib;
 use desk_ui::i18n::{n_, tr};
@@ -93,14 +92,7 @@ fn save_template(
     thumbnail: Option<&[u8]>,
     protection: Option<&Protection>,
 ) -> Result<Vec<u8>, String> {
-    let Some(protection) = protection else {
-        return desk_filters::write_ott_with_thumbnail(document, thumbnail)
-            .map_err(|e| e.to_string());
-    };
-    let bytes =
-        desk_filters::write_ott_with_thumbnail(document, None).map_err(|e| e.to_string())?;
-    let hint = Some(protection.hint.trim()).filter(|h| !h.is_empty());
-    desk_filters::encrypt_package(&bytes, &protection.password, hint).map_err(|e| e.to_string())
+    files::write(document, Format::Ott, thumbnail, protection)
 }
 
 /// Writes a document as an EPUB book (W032, W174).
@@ -206,76 +198,20 @@ fn save(
     thumbnail: Option<&[u8]>,
     protection: Option<&Protection>,
 ) -> Result<Vec<u8>, String> {
-    let Some(protection) = protection else {
-        return desk_filters::write_odt_with_thumbnail(document, thumbnail)
-            .map_err(|e| e.to_string());
-    };
-    let bytes = desk_filters::write_odt(document).map_err(|e| e.to_string())?;
-    let hint = Some(protection.hint.trim()).filter(|h| !h.is_empty());
-    desk_filters::encrypt_package(&bytes, &protection.password, hint).map_err(|e| e.to_string())
+    files::write(document, Format::Odt, thumbnail, protection)
 }
 
-/// The bytes of an OpenDocument text in the clear, decrypted with the
-/// password when it has one (W026, DOC-08).
-fn clear_odt(bytes: Vec<u8>, password: Option<&str>) -> Result<Vec<u8>, OpenError> {
-    if !desk_filters::is_encrypted(&bytes) {
-        return Ok(bytes);
-    }
-    let hint = desk_filters::password_hint(&bytes);
-    let Some(password) = password else {
-        return Err(OpenError::Password { hint, wrong: false });
-    };
-    match desk_filters::decrypt_package(&bytes, password) {
-        Ok(clear) => Ok(clear),
-        Err(desk_filters::OdfError::WrongPassword) => {
-            Err(OpenError::Password { hint, wrong: true })
-        }
-        Err(error) => Err(OpenError::Failed(error.to_string())),
-    }
-}
-
-/// Reads an OpenDocument text or a Pages '09 document.
+/// Reads an OpenDocument text, a Pages '09 document or a Word document
+/// (W170).
 fn open(path: &Path, password: Option<&str>) -> Result<Opened, OpenError> {
-    let extension = path
-        .extension()
-        .and_then(|e| e.to_str())
-        .map(str::to_ascii_lowercase);
-    match extension.as_deref() {
-        Some("odt" | "ott") => {
-            let bytes = std::fs::read(path).map_err(|e| e.to_string())?;
-            // A template opens as a new document (DOC-13), whatever its
-            // name ends in.
-            let template = desk_filters::is_template(&bytes);
-            let bytes = clear_odt(bytes, password)?;
-            let (document, log) =
-                desk_filters::read_odt_logged(&bytes).map_err(|e| e.to_string())?;
-            Ok(Opened {
-                document,
-                warnings: log.entries().iter().map(warnings::describe).collect(),
-                template,
-            })
-        }
-        Some(extension @ ("pages" | "template")) => {
-            let (document, log) =
-                desk_filters::read_pages_at_logged(path).map_err(|e| e.to_string())?;
-            Ok(Opened {
-                document,
-                warnings: log.entries().iter().map(warnings::describe).collect(),
-                // A template of Pages '09.
-                template: extension == "template",
-            })
-        }
-        // Word documents (W170).
-        Some("docx") => {
-            let bytes = std::fs::read(path).map_err(|e| e.to_string())?;
-            let (document, log) =
-                desk_filters::read_docx_logged(&bytes).map_err(|e| e.to_string())?;
-            Ok(Opened {
-                document,
-                warnings: log.entries().iter().map(warnings::describe).collect(),
-                template: false,
-            })
-        }
+    match Format::of(path) {
+        Some(
+            format @ (Format::Odt
+            | Format::Ott
+            | Format::Pages
+            | Format::PagesTemplate
+            | Format::Docx),
+        ) => files::read(path, format, password, (&tr("Sheet"), &tr("Table"))),
         _ => Err(OpenError::Failed(tr(
             "Desk Writer opens OpenDocument texts (.odt), Pages documents (.pages) and Word documents (.docx).",
         ))),
@@ -302,10 +238,11 @@ mod tests {
         assert_eq!(saved.statistics().words, opened.document.statistics().words);
         // Everything in it is read now; the tracked changes of another
         // fixture are still left out, and the window says so.
-        assert!(opened.warnings.is_empty(), "{:?}", opened.warnings);
+        assert!(opened.log.is_empty(), "{:?}", opened.log.entries());
         let lossy = super::open(&dir.join("rev-01-04-tracked-changes.pages"), None).unwrap();
-        assert!(!lossy.warnings.is_empty());
-        assert!(lossy.warnings[0].starts_with("Left out"));
+        assert!(!lossy.log.is_empty());
+        let first = desk_ui::import_warnings::describe(&lossy.log.entries()[0]);
+        assert!(first.starts_with("Left out"));
         assert!(super::open(&dir.join("manifest.tsv"), None).is_err());
     }
 
@@ -325,7 +262,7 @@ mod tests {
         std::fs::write(&path, bytes).unwrap();
         let opened = super::open(&path, None).unwrap();
         assert_eq!(opened.document.body().get(0).unwrap().text(), "Olá, Word");
-        assert!(opened.warnings.is_empty(), "{:?}", opened.warnings);
+        assert!(opened.log.is_empty(), "{:?}", opened.log.entries());
         // A file that is not a Word document says so.
         std::fs::write(&path, b"not a package").unwrap();
         assert!(super::open(&path, None).is_err());

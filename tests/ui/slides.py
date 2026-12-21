@@ -14,7 +14,9 @@ and types with xdotool.
 import os
 import subprocess
 import sys
+import tempfile
 import time
+import zipfile
 from pathlib import Path
 
 import gi
@@ -168,6 +170,70 @@ def main():
             "Control and the scroll wheel zoom the slide in and out, and the wheel alone does not (KINT-06)",
             zoom_shown(app) == smaller,
         )
+    finally:
+        slides.terminate()
+        slides.wait(timeout=10)
+    opens_and_saves()
+
+
+# A presentation of another program, as LibreOffice writes one: two pages,
+# the second with notes.
+FOREIGN_ODP = {
+    "mimetype": "application/vnd.oasis.opendocument.presentation",
+    "META-INF/manifest.xml": (
+        '<manifest:manifest xmlns:manifest="urn:oasis:names:tc:opendocument:xmlns:manifest:1.0" manifest:version="1.3">'
+        '<manifest:file-entry manifest:full-path="/" manifest:media-type="application/vnd.oasis.opendocument.presentation"/>'
+        '<manifest:file-entry manifest:full-path="content.xml" manifest:media-type="text/xml"/>'
+        "</manifest:manifest>"
+    ),
+    "content.xml": (
+        '<office:document-content xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" '
+        'xmlns:draw="urn:oasis:names:tc:opendocument:xmlns:drawing:1.0" '
+        'xmlns:presentation="urn:oasis:names:tc:opendocument:xmlns:presentation:1.0" '
+        'xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" office:version="1.3">'
+        '<office:body><office:presentation>'
+        '<draw:page draw:name="page1" draw:master-page-name="Default"/>'
+        '<draw:page draw:name="page2" draw:master-page-name="Default"><presentation:notes>'
+        '<draw:frame presentation:class="notes"><draw:text-box><text:p>Thanks</text:p></draw:text-box></draw:frame>'
+        "</presentation:notes></draw:page>"
+        "</office:presentation></office:body></office:document-content>"
+    ),
+}
+
+
+def opens_and_saves():
+    """Opens a presentation of another program, adds a slide, and saves it
+    (SF-13 AC-5, AC-9)."""
+    work = Path(tempfile.mkdtemp())
+    talk = work / "Talk.odp"
+    with zipfile.ZipFile(talk, "w") as package:
+        for name, data in FOREIGN_ODP.items():
+            package.writestr(name, data, zipfile.ZIP_STORED if name == "mimetype" else zipfile.ZIP_DEFLATED)
+    slides = subprocess.Popen([str(SLIDES), str(talk)])
+    try:
+        app = wait_for("Desk Slides with a file", lambda: app_named("desk-slides"))
+        wait_for("its second slide", lambda: named(app, "Slide 2"))
+        check("Desk Slides opens a presentation of another program with its pages as slides (SF-13 AC-5, AC-9)", True)
+        subprocess.run(
+            ["xdotool", "search", "--sync", "--onlyvisible", "--name", "Talk", "windowfocus", "--sync"],
+            check=True,
+        )
+        press("ctrl+m")
+        wait_for("a third slide", lambda: named(app, "Slide 3"))
+        press("ctrl+s")
+
+        def saved():
+            try:
+                with zipfile.ZipFile(talk) as package:
+                    content = package.read("content.xml").decode()
+            except (zipfile.BadZipFile, KeyError, OSError):
+                return False
+            return content.count("<draw:page ") == 3 and "Thanks" in content
+
+        wait_for("the saved presentation", saved)
+        check("Save writes the presentation to its file, with its notes (SF-13 AC-4, AC-9)", True)
+        with zipfile.ZipFile(talk) as package:
+            check("the saved file is a presentation", package.read("mimetype").decode() == FOREIGN_ODP["mimetype"])
     finally:
         slides.terminate()
         slides.wait(timeout=10)

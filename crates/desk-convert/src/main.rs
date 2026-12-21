@@ -11,13 +11,16 @@ use std::ffi::OsString;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
+use desk_filters::files::{self, Format, OpenError};
+
 const USAGE: &str = "\
 Usage: desk-convert <INPUT> <OUTPUT>
 
 Converts INPUT to the format that the file name extension of OUTPUT names.
-Reads OpenDocument text (.odt) and Pages '09 documents (.pages,
-a package folder or a flat file), and writes PDF (.pdf) or OpenDocument
-text (.odt).
+Reads OpenDocument texts, spreadsheets and presentations (.odt, .ods,
+.odp and their templates), Pages '09 documents (.pages, a package folder
+or a flat file) and Word documents (.docx). Writes OpenDocument files of
+the same kind, or PDF (.pdf) of a text.
 
 Options:
   -h, --help     Print this help
@@ -56,70 +59,44 @@ fn parse_args(args: impl IntoIterator<Item = OsString>) -> Result<Command, Strin
     }
 }
 
-/// The format a file name extension names.
-#[derive(Debug, PartialEq, Eq)]
-enum Format {
-    Odt,
-    Pages,
-    Pdf,
-}
-
-fn format_of(path: &Path) -> Option<Format> {
-    let extension = path.extension()?.to_str()?.to_ascii_lowercase();
-    match extension.as_str() {
-        "odt" | "ott" => Some(Format::Odt),
-        // A template is a document that Pages opens as a copy.
-        "pages" | "template" => Some(Format::Pages),
-        "pdf" => Some(Format::Pdf),
-        _ => None,
-    }
+/// Whether `path` names a PDF file.
+fn is_pdf(path: &Path) -> bool {
+    path.extension()
+        .and_then(|e| e.to_str())
+        .is_some_and(|e| e.eq_ignore_ascii_case("pdf"))
 }
 
 fn convert(input: &Path, output: &Path) -> Result<(), String> {
     let read = |e: &dyn std::fmt::Display| format!("cannot read {}: {e}", input.display());
-    let document = match format_of(input) {
-        Some(Format::Odt) => {
-            let bytes = std::fs::read(input).map_err(|e| read(&e))?;
-            desk_filters::read_odt(&bytes).map_err(|e| read(&e))?
-        }
-        Some(Format::Pages) => {
-            let (document, log) =
-                desk_filters::read_pages_at_logged(input).map_err(|e| read(&e))?;
-            for entry in log.entries() {
-                eprintln!("desk-convert: warning: {entry}");
-            }
-            document
-        }
-        _ => {
-            return Err(format!(
-                "cannot read {}: only .odt and .pages files are read so far",
-                input.display()
-            ));
-        }
-    };
-    let written = || format!("cannot write {}", output.display());
-    match format_of(output) {
-        Some(Format::Odt) => {
-            let bytes =
-                desk_filters::write_odt(&document).map_err(|e| format!("{}: {e}", written()))?;
-            std::fs::write(output, bytes).map_err(|e| format!("{}: {e}", written()))
-        }
-        Some(Format::Pdf) => {
-            let mut system = desk_text::TextSystem::new();
-            let layout = desk_layout::paginate_view(&document, &mut system);
-            for choice in system.substitutions() {
-                eprintln!("desk-convert: warning: {}", substitution(&choice));
-            }
-            let pages = desk_render::DisplayList::pages(&layout);
-            desk_render::Painter::new()
-                .and_then(|mut painter| painter.write_pdf(&pages, document.metadata(), output))
-                .map_err(|e| format!("{}: {e}", written()))
-        }
-        Some(Format::Pages) | None => Err(format!(
-            "{}: only .pdf and .odt files are written",
-            written()
-        )),
+    let format = Format::of(input)
+        .ok_or_else(|| read(&"the files read are OpenDocument, Pages and Word files"))?;
+    let opened = files::read(input, format, None, ("Sheet", "Table")).map_err(|e| match e {
+        OpenError::Failed(message) => read(&message),
+        OpenError::Password { .. } => read(&"it takes a password"),
+    })?;
+    for entry in opened.log.entries() {
+        eprintln!("desk-convert: warning: {entry}");
     }
+    let document = opened.document;
+    let written = |e: &dyn std::fmt::Display| format!("cannot write {}: {e}", output.display());
+    if is_pdf(output) {
+        if document.is_spreadsheet() || document.is_presentation() {
+            return Err(written(&"only text documents are written as PDF so far"));
+        }
+        let mut system = desk_text::TextSystem::new();
+        let layout = desk_layout::paginate_view(&document, &mut system);
+        for choice in system.substitutions() {
+            eprintln!("desk-convert: warning: {}", substitution(&choice));
+        }
+        let pages = desk_render::DisplayList::pages(&layout);
+        return desk_render::Painter::new()
+            .and_then(|mut painter| painter.write_pdf(&pages, document.metadata(), output))
+            .map_err(|e| written(&e));
+    }
+    let format = Format::of(output)
+        .ok_or_else(|| written(&"the files written are OpenDocument and PDF files"))?;
+    let bytes = files::write(&document, format, None, None).map_err(|e| written(&e))?;
+    std::fs::write(output, bytes).map_err(|e| written(&e))
 }
 
 /// A font substitution, in one sentence (DOC-05).
@@ -212,11 +189,24 @@ mod tests {
 
     #[test]
     fn formats_come_from_the_extension() {
-        assert_eq!(format_of(Path::new("a.ODT")), Some(Format::Odt));
-        assert_eq!(format_of(Path::new("dir.pdf/a.pdf")), Some(Format::Pdf));
-        assert_eq!(format_of(Path::new("a.pages")), Some(Format::Pages));
-        assert_eq!(format_of(Path::new("a.numbers")), None);
-        assert_eq!(format_of(Path::new("pdf")), None);
+        assert_eq!(Format::of(Path::new("a.ODT")), Some(Format::Odt));
+        assert!(is_pdf(Path::new("dir.pdf/a.pdf")));
+        assert_eq!(Format::of(Path::new("a.pages")), Some(Format::Pages));
+        assert_eq!(Format::of(Path::new("a.numbers")), None);
+        assert!(!is_pdf(Path::new("pdf")));
+    }
+
+    #[test]
+    fn b198_a_template_is_written_as_a_template() {
+        let dir = std::env::temp_dir().join(format!("desk-b198-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let input = dir.join("letter.odt");
+        let document = desk_model::Document::new_word_processing();
+        std::fs::write(&input, desk_filters::write_odt(&document).unwrap()).unwrap();
+        let output = dir.join("letter.OTT");
+        convert(&input, &output).unwrap();
+        assert!(desk_filters::is_template(&std::fs::read(&output).unwrap()));
+        std::fs::remove_dir_all(&dir).unwrap();
     }
 
     #[test]
