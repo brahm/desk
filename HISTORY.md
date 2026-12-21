@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Gave spreadsheets a container of sheets and the three a surface (B-166) (#496)
 * Gave presentations a container of slides in desk-model (B-166) (#495)
 * Named the change that Undo takes back in Search Commands (B-248) (#494)
 * Gave the context menus Delete, Replace Image, one Look Up and the paragraph styles (B-248) (#493)
