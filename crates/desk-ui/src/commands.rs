@@ -831,6 +831,14 @@ pub const SHARED: &[Command] = &[
     )
     .label(n_("Dupl_icate"))
     .when(When::Object),
+    // Delete and Replace Image… of the context menu of objects, as
+    // mockups 66 draw it (B-248).
+    Command::run("win.delete-objects", "", &[], Objects, Pages)
+        .label(n_("_Delete"))
+        .when(When::Object),
+    Command::run("win.replace-image", "", &[], Objects, Pages)
+        .label(n_("Replace _Image…"))
+        .when(When::Image),
     // Ctrl+Shift+V is Paste Special in GNOME, so Choose… of Pages moves to
     // Ctrl+Alt+P, for picture.
     Command::run(

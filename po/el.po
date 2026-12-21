@@ -7787,6 +7787,9 @@ msgstr "Αντικατάσταση…"
 msgid "Another file, in the same place"
 msgstr "Άλλο αρχείο, στην ίδια θέση"
 
+msgid "Replace _Image…"
+msgstr "Α_ντικατάσταση της εικόνας…"
+
 #: crates/desk-ui/src/replace_file.rs:63
 msgid "Replace the Image"
 msgstr "Αντικατάσταση της εικόνας"

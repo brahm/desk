@@ -7735,6 +7735,9 @@ msgstr "바꾸기…"
 msgid "Another file, in the same place"
 msgstr "같은 위치에 다른 파일"
 
+msgid "Replace _Image…"
+msgstr "_이미지 바꾸기…"
+
 #: crates/desk-ui/src/replace_file.rs:63
 msgid "Replace the Image"
 msgstr "이미지 바꾸기"

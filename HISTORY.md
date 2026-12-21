@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Checked the menus of Desk Slides against the readings of Keynote (B-247, B-250) (#492)
 * Recorded the readings of the web video and the movie on the Mac (B-134, B-157) (#491)
 * Recorded that the maker confirmed D-091 (#490)
 * Gave each kind of selection its context menu (B-168, D-091) (#489)

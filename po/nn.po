@@ -2378,7 +2378,7 @@ msgstr "Lås"
 
 #: crates/desk-ui/src/commands.rs:694
 msgid "_Lock"
-msgstr "Lå_s"
+msgstr "_Lås"
 
 #: crates/desk-ui/src/commands.rs:697
 msgid "Unlock"
@@ -2826,7 +2826,7 @@ msgstr "Gjer _redigerbar"
 
 #: crates/desk-ui/src/commands.rs:874
 msgid "Smoo_th Path"
-msgstr "G_latt bane"
+msgstr "_Glatt bane"
 
 #: crates/desk-ui/src/commands.rs:875
 msgid "Sha_rpen Path"
@@ -7763,6 +7763,9 @@ msgstr "Byt ut…"
 #: crates/desk-ui/src/replace_file.rs:33
 msgid "Another file, in the same place"
 msgstr "Ei anna fil, på same staden"
+
+msgid "Replace _Image…"
+msgstr "Byt ut bil_etet…"
 
 #: crates/desk-ui/src/replace_file.rs:63
 msgid "Replace the Image"

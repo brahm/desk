@@ -7732,6 +7732,9 @@ msgstr "ਬਦਲੋ…"
 msgid "Another file, in the same place"
 msgstr "ਕੋਈ ਹੋਰ ਫ਼ਾਈਲ, ਉਸੇ ਥਾਂ"
 
+msgid "Replace _Image…"
+msgstr "_ਚਿੱਤਰ ਬਦਲੋ…"
+
 #: crates/desk-ui/src/replace_file.rs:63
 msgid "Replace the Image"
 msgstr "ਚਿੱਤਰ ਬਦਲੋ"

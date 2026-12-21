@@ -7746,6 +7746,9 @@ msgstr "جایگزینی…"
 msgid "Another file, in the same place"
 msgstr "پروندهٔ دیگری، در همان جا"
 
+msgid "Replace _Image…"
+msgstr "_جایگزینی تصویر…"
+
 #: crates/desk-ui/src/replace_file.rs:63
 msgid "Replace the Image"
 msgstr "جایگزینی تصویر"

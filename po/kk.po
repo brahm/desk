@@ -3161,7 +3161,7 @@ msgstr "{app} ту_ралы"
 
 #: crates/desk-ui/src/commands.rs:1005
 msgid "_Align Objects"
-msgstr "Ны_сандарды туралау"
+msgstr "Нысандарды тура_лау"
 
 #: crates/desk-ui/src/commands.rs:1006
 msgid "Mask with S_hape"
@@ -7742,6 +7742,9 @@ msgstr "Алмастыру…"
 #: crates/desk-ui/src/replace_file.rs:33
 msgid "Another file, in the same place"
 msgstr "Сол орындағы басқа файл"
+
+msgid "Replace _Image…"
+msgstr "_Суретті алмастыру…"
 
 #: crates/desk-ui/src/replace_file.rs:63
 msgid "Replace the Image"

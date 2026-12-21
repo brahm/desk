@@ -4350,6 +4350,48 @@ paragraph, and objects on a second page.
 
 ### 2026-12-21
 
+#### Checked the menus of Desk Slides against the readings of Keynote (B-247, B-250) (#492)
+
+##### What this changes
+
+Keynote 16.0 showed on the Mac, on 20 and 21 December 2026, which menu items are on and off for each kind of selection (KS-1400 to KS-1406, KS-1410). This compares Desk Slides with those readings.
+
+- A new test of the window, `b247_the_menus_of_desk_slides_turn_on_and_off_as_keynote_does`, starts a presentation and selects nothing, a line, a shape behind the line, an image, a movie, a table cell, a chart and text in a box. For each one it reads the items Desk Slides has: Cut, Copy, Copy Style, the flips, Lock, Unlock, Group, Ungroup, Align, Distribute and the four order commands.
+- Every item already turns on and off as Keynote did, so no rule changed.
+- The survey rows KS-1400 to KS-1406, KS-1410 and KS-0275 are now the same, checked by the test.
+- Paste with a movie selected was read again on the Mac (B-250). With a shape, a word or a file copied, Keynote turns on Paste, Paste and Match Style and Paste Formula Results, as Desk Slides does whenever the clipboard holds something. The first reading came from a clipboard that Paste did not take, so no rule changes.
+- The automatic review found that the text box of KS-1402 sat in front of the others. It now comes first, at the back, and the test also reads it selected as an object.
+- B-227, Add Comment in the menu of a slide, moves from C1 to C3: Desk Slides has no comments until S158 in C3, and Keynote 16.0 has no Add Comment in that menu (KS-0769 to KS-0775).
+- The items Desk Slides does not have yet come with their own rows of the survey, in their phases: Delete, Clear All, Select Parent, Line Break, Column Break, Highlight, Equation, Copy Style of objects, Copy and Paste Animation, Conditional Highlighting, Remove Link, Reapply Slide Layout, Paste Formula Results and Optimize for iPhone and iPad. Each of those rows now points to the readings, so the phase that builds it gives it the same state.
+- The records of pull request 491 come along: HISTORY.md, the project log, and the note of SF-12 and of the head of the Keynote survey, which still said that the guide waited on B-157.
+
+##### Inventory rows and decisions
+
+S001, S158. B-247 and B-250 done. B-227 moved from C1 to C3.
+
+##### Decisions assumed
+
+None.
+
+##### How it was tested
+
+- `xvfb-run -a cargo test -p desk-ui --lib b247`: passes.
+- `cargo fmt --all -- --check` and `cargo clippy -p desk-ui --all-targets -- -D warnings`: clean.
+- `KIT_ONLY=1 scripts/check-all.sh`, `corpus/inventory/shared.py --check` and `desk-parity --check-readme`: pass.
+- Local review recorded: 9 of 9 files; the one finding of the automatic review is fixed. No trust boundary is touched: a test and records.
+
+##### Risk of merging
+
+Low. The change adds a test and edits records; no code of the apps changes.
+
+##### Left undone
+
+- B-227 moved from C1 to C3, with the comments of Desk Slides.
+
+##### Records updated
+
+docs/backlog/deferred.tsv (B-247 and B-250 done, B-227 to C3), docs/phases/C1.md, corpus/keynote-survey.tsv, corpus/code-validation.tsv, corpus/shared-functions.tsv, docs/verification.md, docs/dashboard/reviews.tsv, HISTORY.md, docs/project-log.md.
+
 #### Recorded the readings of the web video and the movie on the Mac (B-134, B-157) (#491)
 
 ##### What this changes

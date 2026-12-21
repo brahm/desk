@@ -6168,7 +6168,7 @@ impl DocumentWindow {
         let slides = self.slides.is_some();
         let menu = match ContextKind::of(&state, cells) {
             ContextKind::Text => {
-                let menu = context_menu(slides);
+                let menu = context_menu(slides, &self.inspector.text().styles_menu());
                 fill_guesses(&menu.guesses, mistake);
                 fill_hyphenation(&menu.hyphenation, editor.as_ref());
                 fill_change(&menu.change, editor.as_ref());
@@ -6278,7 +6278,7 @@ impl ContextKind {
 /// the sections that are filled as it opens: the guesses of a mistake,
 /// hyphenation, the field at the cursor, and the tracked change at the
 /// selection.
-fn context_menu(slides: bool) -> ContextMenu {
+fn context_menu(slides: bool, styles: &gio::Menu) -> ContextMenu {
     let menu = gio::Menu::new();
     // The guesses for a misspelled word or a mistake, filled when the
     // menu opens on one (TXT-10, TXT-11).
@@ -6300,7 +6300,12 @@ fn context_menu(slides: bool) -> ContextMenu {
     edit.append_item(&commands::item("win.paste-match-style"));
     menu.append_section(None, &edit);
     let tools = gio::Menu::new();
-    tools.append_submenu(Some(&tr("_Look Up")), &writing_tools_menu());
+    // One Look Up, as mockup 66 draws it: the dictionary. The Web and
+    // Wikipedia stay in Search Commands, with Edit (B-248).
+    tools.append_item(&commands::item_as(
+        "win.look-up-dictionary",
+        &tr("_Look Up"),
+    ));
     tools.append_submenu(Some(&tr("Spe_lling and Grammar")), &spelling_menu());
     tools.append_submenu(Some(&tr("Su_bstitutions")), &substitutions_menu());
     menu.append_section(None, &tools);
@@ -6326,6 +6331,8 @@ fn context_menu(slides: bool) -> ContextMenu {
     font.append_item(&commands::item("win.strikethrough"));
     let format = gio::Menu::new();
     format.append_submenu(Some(&tr("_Font")), &font);
+    // The paragraph styles of the document, as the Text tab lists them.
+    format.append_submenu(Some(&commands::label("win.paragraph-style")), styles);
     menu.append_section(None, &format);
     ContextMenu {
         menu,
@@ -6392,6 +6399,7 @@ fn objects_menu(state: &commands::State) -> gio::Menu {
     edit.append_item(&commands::item("win.copy"));
     edit.append_item(&commands::item("win.paste"));
     edit.append_item(&commands::item("win.duplicate-objects"));
+    edit.append_item(&commands::item("win.delete-objects"));
     let grouping = gio::Menu::new();
     // Lock or Unlock, whichever applies, as Pages shows one of them.
     for action in ["win.lock", "win.unlock"] {
@@ -6428,6 +6436,7 @@ fn objects_menu(state: &commands::State) -> gio::Menu {
         );
         image.append_item(&commands::item("win.unmask"));
         image.append_item(&commands::item("win.instant-alpha"));
+        image.append_item(&commands::item("win.replace-image"));
         menu.append_section(None, &image);
     }
     menu
@@ -6708,7 +6717,8 @@ pub(crate) fn format_menu() -> gio::Menu {
 
 /// Select All and Deselect All, for the command search (VMI-01), Remove
 /// Highlights and Comments (W059), the tracking of changes (REV-03), the
-/// transformations of the case (W054) and converting quotes (PXV-08).
+/// transformations of the case (W054), converting quotes (PXV-08) and
+/// the Writing Tools of Look Up (INT-20).
 pub(crate) fn edit_menu() -> gio::Menu {
     let menu = gio::Menu::new();
     menu.append_item(&commands::item("win.select-all"));
@@ -6726,6 +6736,7 @@ pub(crate) fn edit_menu() -> gio::Menu {
     menu.append_section(None, &tracking);
     menu.append_section(None, &transformations_menu());
     menu.append_section(None, &substitutions_menu());
+    menu.append_section(None, &writing_tools_menu());
     menu
 }
 
@@ -6766,7 +6777,7 @@ fn spelling_menu() -> gio::Menu {
     menu
 }
 
-/// The Writing Tools of the context menu (INT-20).
+/// The Writing Tools of Look Up (INT-20), in Search Commands.
 fn writing_tools_menu() -> gio::Menu {
     let menu = gio::Menu::new();
     menu.append_item(&commands::item("win.look-up-dictionary"));
@@ -7136,7 +7147,7 @@ mod tests {
         let has = |menu: &gio::Menu, action: &str| {
             actions_of(menu.upcast_ref()).iter().any(|a| a == action)
         };
-        let text = context_menu(false).menu;
+        let text = context_menu(false, &gio::Menu::new()).menu;
         assert!(has(&text, "win.paste-match-style") && has(&text, "win.insert-comment"));
         assert!(!has(&text, "win.undo") && !has(&text, "win.duplicate-objects"));
         let cells = cells_menu(false);
@@ -7151,7 +7162,44 @@ mod tests {
         let page = page_menu(false);
         assert!(has(&page, "win.select-all") && !has(&page, "win.cut"));
         // Desk Slides has no comments on text until phase C3 (S158).
-        assert!(!has(&context_menu(true).menu, "win.insert-comment"));
+        assert!(!has(
+            &context_menu(true, &gio::Menu::new()).menu,
+            "win.insert-comment"
+        ));
+    }
+
+    #[test]
+    fn b248_the_context_menus_have_what_mockups_66_draw() {
+        let has = |menu: &gio::Menu, action: &str| {
+            actions_of(menu.upcast_ref()).iter().any(|a| a == action)
+        };
+        // Text: one Look Up, and the paragraph styles of the document.
+        let styles = gio::Menu::new();
+        styles.append(Some("Body"), Some("win.paragraph-style(0)"));
+        let text = context_menu(false, &styles).menu;
+        assert!(has(&text, "win.look-up-dictionary") && has(&text, "win.paragraph-style"));
+        assert!(!has(&text, "win.look-up-web") && !has(&text, "win.look-up-wikipedia"));
+        assert!(has(&edit_menu(), "win.look-up-web") && has(&edit_menu(), "win.look-up-wikipedia"));
+        // Objects: Delete for any, Replace Image… for an image alone.
+        let shape = commands::State {
+            objects: 1,
+            shapes: 1,
+            ..Default::default()
+        };
+        let image = commands::State {
+            objects: 1,
+            images: 1,
+            ..Default::default()
+        };
+        assert!(has(&objects_menu(&shape), "win.delete-objects"));
+        assert!(!has(&objects_menu(&shape), "win.replace-image"));
+        assert!(has(&objects_menu(&image), "win.replace-image"));
+        // Their rules: Delete with an object, Replace Image… with one image.
+        const PAGES: Profile = crate::profile::tests::profile("Pages", crate::ContainerKind::Pages);
+        let rules = PAGES.rules();
+        let on = |action: &str, state: &commands::State| rules[action].holds(state);
+        assert!(on("delete-objects", &shape) && !on("delete-objects", &Default::default()));
+        assert!(on("replace-image", &image) && !on("replace-image", &shape));
     }
 
     #[test]

@@ -776,7 +776,7 @@ msgstr "Naar _rechts"
 #: crates/desk-ui/src/thumbnails.rs:613 crates/desk-ui/src/window.rs:2996
 #: crates/desk-ui/src/window.rs:3786
 msgid "_Delete"
-msgstr "Verwij_deren"
+msgstr "Ver_wijderen"
 
 #: crates/desk-tables/src/main.rs:141
 msgid "Move _Up"
@@ -7778,6 +7778,9 @@ msgstr "Vervangen…"
 msgid "Another file, in the same place"
 msgstr "Een ander bestand, op dezelfde plek"
 
+msgid "Replace _Image…"
+msgstr "_De afbeelding vervangen…"
+
 #: crates/desk-ui/src/replace_file.rs:63
 msgid "Replace the Image"
 msgstr "De afbeelding vervangen"
@@ -10147,7 +10150,7 @@ msgstr "_Onder"
 
 #: crates/desk-ui/src/window/objects.rs:558
 msgid "_Distribute Objects"
-msgstr "Objecten ver_delen"
+msgstr "_Objecten verdelen"
 
 #: crates/desk-ui/src/window/rename.rs:61
 msgid "Rename"

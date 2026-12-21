@@ -7738,6 +7738,9 @@ msgstr "बदलें…"
 msgid "Another file, in the same place"
 msgstr "उसी स्थान पर, दूसरी फ़ाइल"
 
+msgid "Replace _Image…"
+msgstr "_चित्र बदलें…"
+
 #: crates/desk-ui/src/replace_file.rs:63
 msgid "Replace the Image"
 msgstr "चित्र बदलें"

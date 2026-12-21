@@ -2378,7 +2378,7 @@ msgstr "Lås"
 
 #: crates/desk-ui/src/commands.rs:694
 msgid "_Lock"
-msgstr "Lå_s"
+msgstr "_Lås"
 
 #: crates/desk-ui/src/commands.rs:697
 msgid "Unlock"
@@ -7761,6 +7761,9 @@ msgstr "Erstatt…"
 #: crates/desk-ui/src/replace_file.rs:33
 msgid "Another file, in the same place"
 msgstr "En annen fil, på samme sted"
+
+msgid "Replace _Image…"
+msgstr "Erstatt bil_det…"
 
 #: crates/desk-ui/src/replace_file.rs:63
 msgid "Replace the Image"

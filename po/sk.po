@@ -7766,6 +7766,9 @@ msgstr "Nahradiť…"
 msgid "Another file, in the same place"
 msgstr "Iný súbor, na rovnakom mieste"
 
+msgid "Replace _Image…"
+msgstr "Nahradiť obr_ázok…"
+
 #: crates/desk-ui/src/replace_file.rs:63
 msgid "Replace the Image"
 msgstr "Nahradiť obrázok"

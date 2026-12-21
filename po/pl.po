@@ -778,7 +778,7 @@ msgstr "Przesuń w p_rawo"
 #: crates/desk-ui/src/thumbnails.rs:613 crates/desk-ui/src/window.rs:2996
 #: crates/desk-ui/src/window.rs:3786
 msgid "_Delete"
-msgstr "U_suń"
+msgstr "Usu_ń"
 
 #: crates/desk-tables/src/main.rs:141
 msgid "Move _Up"
@@ -7771,6 +7771,9 @@ msgstr "Zastąp…"
 #: crates/desk-ui/src/replace_file.rs:33
 msgid "Another file, in the same place"
 msgstr "Innym plikiem, w tym samym miejscu"
+
+msgid "Replace _Image…"
+msgstr "Zastąp _obraz…"
 
 #: crates/desk-ui/src/replace_file.rs:63
 msgid "Replace the Image"

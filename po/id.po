@@ -7752,6 +7752,9 @@ msgstr "Ganti…"
 msgid "Another file, in the same place"
 msgstr "Berkas lain, di tempat yang sama"
 
+msgid "Replace _Image…"
+msgstr "Ga_nti Gambar…"
+
 #: crates/desk-ui/src/replace_file.rs:63
 msgid "Replace the Image"
 msgstr "Ganti Gambar"
