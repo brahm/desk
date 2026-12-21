@@ -12,7 +12,9 @@ use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
 use adw::prelude::*;
-use desk_model::workbook::{COLUMN_WIDTH, Grid, ItemKind, ROW_HEIGHT, Sheet, SheetItem};
+use desk_model::sheets::{COLUMN_WIDTH, Outline, ROW_HEIGHT};
+
+use crate::view::{ItemKind, Sheet, SheetItem};
 use gtk::{gdk, glib};
 
 use desk_ui::geometry::PIXELS_PER_POINT;
@@ -141,7 +143,7 @@ impl Canvas {
         let this = Rc::new(Self {
             area,
             scroller,
-            sheet: RefCell::new(Sheet::empty("")),
+            sheet: RefCell::new(Sheet::default()),
             selection: Cell::new(Selection::None),
             zoom: Cell::new(desk_ui::geometry::DEFAULT_ZOOM),
             selected: RefCell::new(None),
@@ -481,7 +483,7 @@ impl Canvas {
     }
 
     /// The grid of a table on the sheet.
-    fn grid(&self, item: usize) -> Option<Grid> {
+    fn grid(&self, item: usize) -> Option<Outline> {
         match self.sheet.borrow().items.get(item)?.kind {
             ItemKind::Table(grid) => Some(grid),
             ItemKind::Chart => None,
@@ -563,12 +565,12 @@ fn set_color(cr: &gtk::cairo::Context, color: &gdk::RGBA, alpha: f64) {
 fn draw_table(
     cr: &gtk::cairo::Context,
     item: &SheetItem,
-    grid: &Grid,
+    grid: &Outline,
     selection: Option<Selection>,
     accent: &gdk::RGBA,
 ) {
     let (left, top) = item.origin;
-    let (width, height) = grid.size();
+    let (width, height) = item.size();
     let with_cells = selection.and_then(Selection::range);
     // The name over the table, and over its tabs while they show (NTAB-09).
     if item.name_shown {
@@ -674,13 +676,13 @@ fn draw_table(
 fn draw_tabs(
     cr: &gtk::cairo::Context,
     item: &SheetItem,
-    grid: &Grid,
+    grid: &Outline,
     first: CellAt,
     last: CellAt,
     accent: &gdk::RGBA,
 ) {
     let (left, top) = item.origin;
-    let (width, height) = grid.size();
+    let (width, height) = item.size();
     cr.set_source_rgb(0.93, 0.93, 0.94);
     cr.rectangle(left, top - TAB, width, TAB);
     cr.rectangle(left - TAB * 1.5, top, TAB * 1.5, height);

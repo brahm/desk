@@ -14,7 +14,8 @@ use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
 use adw::prelude::*;
-use desk_model::workbook::{FIRST_TABLE_ORIGIN, Grid, ItemKind, SheetError, SheetItem, Workbook};
+use desk_model::sheets::Outline;
+use desk_model::{Document, Edit, Editor, ModelError, NodeId};
 use gtk::{gio, glib};
 
 use desk_ui::app_area::{AppArea, Host, Menu, SidebarPage};
@@ -25,6 +26,7 @@ use crate::bars::{BottomBar, FormulaBar};
 use crate::canvas::{self, Canvas, Selection};
 use crate::inspector::{Change, Inspector};
 use crate::menus;
+use crate::view::{self, ItemKind, Sheet, SheetItem};
 
 /// The width of the sidebar while it shows the search results.
 const SEARCH_WIDTH: f64 = 260.0;
@@ -74,45 +76,14 @@ const TABLE_STYLES: [&str; 10] = [
 /// The table that the Table button puts on a sheet: the first of the
 /// tables of the Blank template, Headers, of 5 columns by 10 rows with a
 /// header row and a header column (NTAB-05).
-const NEW_TABLE: Grid = Grid {
-    rows: 10,
-    columns: 5,
-    header_rows: 1,
-    header_columns: 1,
-    footer_rows: 0,
-};
-
-/// The space between a new table and what is above it, in points.
-const NEW_TABLE_GAP: f64 = 36.0;
+const NEW_TABLE: (u32, u32) = (10, 5);
 
 /// What an action of the window does.
 type AreaAction = fn(&Rc<SheetsArea>);
 
-/// The most steps the undo history of Desk Tables keeps. Each holds a
-/// whole copy of the workbook, so fewer than the steps of the text
-/// editor, which each hold what changed (B-054).
-const MAX_UNDO: usize = 100;
-
-/// Adds a step to an undo history, leaving out the oldest past
-/// [`MAX_UNDO`]: the history grew without end, a whole copy of the
-/// workbook a step (review RV, batch 5).
-fn push_capped<T>(history: &mut Vec<T>, step: T) {
-    history.push(step);
-    if history.len() > MAX_UNDO {
-        let extra = history.len() - MAX_UNDO;
-        history.drain(..extra);
-    }
-}
-
-/// The state of the document that undo brings back.
-#[derive(Clone)]
-struct Snapshot {
-    /// The name of the change, for the menus.
-    name: String,
-    book: Workbook,
-    current: usize,
-    selection: Selection,
-}
+/// The sheet shown and the selection, which Undo and Redo bring back
+/// with the document (NDOC-08).
+type Place = (usize, Selection);
 
 /// What the menu of the sidebar was opened on.
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -131,12 +102,16 @@ pub(crate) struct SheetsArea {
     host: RefCell<Option<Host>>,
     /// The pages of the sidebar: name, action, title, width and child.
     pages: Vec<(&'static str, &'static str, String, f64, gtk::Widget)>,
-    book: RefCell<Workbook>,
+    /// The document, and the history of its actions (B-167).
+    editor: RefCell<Editor>,
     /// The sheet shown.
     current: Cell<usize>,
     selection: Cell<Selection>,
-    undo: RefCell<Vec<Snapshot>>,
-    redo: RefCell<Vec<Snapshot>>,
+    /// The place of before each action that Undo takes back, and of
+    /// before each that Redo brings back, in the order of the history of
+    /// the editor.
+    undo: RefCell<Vec<Place>>,
+    redo: RefCell<Vec<Place>>,
     /// Whether the document changed since it was made.
     modified: Cell<bool>,
     /// The sheets and the items of the sheet shown (NINT-03).
@@ -178,11 +153,11 @@ impl SheetsArea {
     pub(crate) fn blank() -> Rc<dyn AppArea> {
         static STYLE: std::sync::Once = std::sync::Once::new();
         STYLE.call_once(load_css);
-        Self::with_book(Workbook::blank(&tr("Sheet"), &tr("Table")))
+        Self::with_document(Document::new_spreadsheet(&tr("Sheet"), &tr("Table")))
     }
 
-    /// A document that holds `book`.
-    fn with_book(book: Workbook) -> Rc<Self> {
+    /// An area that shows `document`.
+    fn with_document(document: Document) -> Rc<Self> {
         let formula = FormulaBar::new();
         let formula_revealer = gtk::Revealer::builder()
             .child(&formula.bar)
@@ -263,7 +238,7 @@ impl SheetsArea {
             actions: gio::SimpleActionGroup::new(),
             host: RefCell::new(None),
             pages,
-            book: RefCell::new(book),
+            editor: RefCell::new(Editor::new(document)),
             current: Cell::new(0),
             selection: Cell::new(Selection::None),
             undo: RefCell::new(Vec::new()),
@@ -288,12 +263,7 @@ impl SheetsArea {
         this.refresh();
         // The first table of a new document has the focus, in its first
         // cell, ready to type in, as in Numbers.
-        if this
-            .book
-            .borrow()
-            .sheet(0)
-            .is_some_and(|s| !s.items.is_empty())
-        {
+        if !this.sheet(0).items.is_empty() {
             this.select(Selection::Cells {
                 item: 0,
                 anchor: (0, 0),
@@ -303,17 +273,36 @@ impl SheetsArea {
         this
     }
 
+    /// The sheet at `index` of the document, as the view shows it; an
+    /// empty one past the last.
+    fn sheet(&self, index: usize) -> Sheet {
+        let editor = self.editor.borrow();
+        let document = editor.document();
+        document
+            .sheets()
+            .and_then(|sheets| sheets.get(index))
+            .map(|s| Sheet::of(document, s.id))
+            .unwrap_or_default()
+    }
+
+    /// How many sheets the document has.
+    fn sheet_count(&self) -> usize {
+        let editor = self.editor.borrow();
+        editor.document().sheets().map_or(0, |s| s.len())
+    }
+
     /// Shows the document, the sheet and the selection everywhere.
     fn refresh(&self) {
-        let book = self.book.borrow();
-        let current = self.current.get().min(book.len() - 1);
+        let count = self.sheet_count();
+        let current = self.current.get().min(count.saturating_sub(1));
         self.current.set(current);
-        let sheet = book.sheet(current).expect("the sheet shown exists");
+        let sheet = self.sheet(current);
         let selection = self.selection.get();
         let item = selection.item().and_then(|i| sheet.items.get(i));
-        self.canvas.show(sheet, selection);
-        self.fill_sidebar(&book, current);
-        self.inspector.show(&book, sheet, item);
+        self.canvas.show(&sheet, selection);
+        self.fill_sidebar(current, &sheet);
+        self.inspector
+            .show(view::counts(self.editor.borrow().document()), &sheet, item);
         self.bottom.show_count(selection.cells());
         // The cell in focus, or the table, in the formula bar.
         let reference = match (selection, item) {
@@ -325,7 +314,6 @@ impl SheetsArea {
             _ => String::new(),
         };
         self.formula.show_reference(&reference);
-        drop(book);
         self.update_actions();
         // The window shows whether the document has changes.
         let changed = self.host.borrow().as_ref().map(|host| host.changed.clone());
@@ -336,16 +324,17 @@ impl SheetsArea {
 
     /// Fills the sidebar: the sheets, then the items of the sheet shown
     /// under its name (NINT-03).
-    fn fill_sidebar(&self, book: &Workbook, current: usize) {
+    fn fill_sidebar(&self, current: usize, sheet: &Sheet) {
         self.filling.set(true);
-        let names: Vec<String> = book
+        let names: Vec<String> = self
+            .editor
+            .borrow()
+            .document()
             .sheets()
-            .iter()
-            .map(|sheet| sheet.name.clone())
-            .collect();
+            .map(|sheets| sheets.iter().map(|s| s.name.clone()).collect())
+            .unwrap_or_default();
         self.bottom.show_sheets(&names, current);
         self.items_section.remove_all();
-        let sheet = book.sheet(current).expect("the sheet shown exists");
         self.items_section
             .set_title(Some(&tr("In “{sheet}”").replace("{sheet}", &sheet.name)));
         for item in &sheet.items {
@@ -464,13 +453,9 @@ impl SheetsArea {
         let weak = Rc::downgrade(self);
         self.canvas.connect_context_menu(move |x, y| {
             if let Some(this) = weak.upgrade() {
-                let name =
-                    |stack: &RefCell<Vec<Snapshot>>| stack.borrow().last().map(|s| s.name.clone());
-                menus::fill_history(
-                    &this.history,
-                    name(&this.undo).as_deref(),
-                    name(&this.redo).as_deref(),
-                );
+                let editor = this.editor.borrow();
+                menus::fill_history(&this.history, editor.undo_name(), editor.redo_name());
+                drop(editor);
                 this.context_menu
                     .set_pointing_to(Some(&gtk::gdk::Rectangle::new(x as i32, y as i32, 1, 1)));
                 this.context_menu.popup();
@@ -480,7 +465,7 @@ impl SheetsArea {
 
     /// Shows the sheet at `index`, with nothing selected on it.
     fn show_sheet(&self, index: usize) {
-        if index >= self.book.borrow().len() {
+        if index >= self.sheet_count() {
             return;
         }
         self.current.set(index);
@@ -512,36 +497,56 @@ impl SheetsArea {
         }
     }
 
-    /// Changes the document as one step that undo takes back (NDOC-08).
-    /// The change returns the sheet to show and the selection, or why it
-    /// could not be made, which leaves the document as it was.
+    /// The identifier of the sheet at `index`.
+    fn sheet_id(&self, index: usize) -> Option<NodeId> {
+        let editor = self.editor.borrow();
+        editor.document().sheets()?.get(index).map(|s| s.id)
+    }
+
+    /// The identifier of the item selected on the sheet shown; none, with
+    /// the error bell, when nothing is.
+    fn selected_item(&self) -> Option<NodeId> {
+        let item = self.item_id(self.current.get(), self.selection.get().item());
+        if item.is_none() {
+            self.root.error_bell();
+        }
+        item
+    }
+
+    /// The identifier of the item at `index` of the sheet at `sheet`.
+    fn item_id(&self, sheet: usize, index: Option<usize>) -> Option<NodeId> {
+        self.sheet(sheet).items.get(index?).map(|i| i.id)
+    }
+
+    /// Changes the document as one action that undo takes back (NDOC-08,
+    /// B-167). The change returns the sheet to show and the selection, or
+    /// why it could not be made, which leaves the document as it was and
+    /// enters no history.
     fn change(
         &self,
         name: &str,
-        f: impl FnOnce(&mut Workbook, usize, Selection) -> Result<(usize, Selection), SheetError>,
+        f: impl FnOnce(&mut Edit, usize, Selection) -> Result<(usize, Selection), ModelError>,
     ) -> bool {
-        let (was_current, was_selection) = (self.current.get(), self.selection.get());
-        // One copy of the workbook: the one changed; the one before goes
-        // to the undo history as it is (review RV, batch 5).
-        let mut book = self.book.borrow().clone();
-        match f(&mut book, was_current, was_selection) {
-            Ok((current, selection)) => {
-                // A change that changes nothing, as a name given again, is
-                // not a step of the history.
-                let same = *self.book.borrow() == book;
+        let was = (self.current.get(), self.selection.get());
+        let result = {
+            let mut editor = self.editor.borrow_mut();
+            let recorded = editor.recorded();
+            editor
+                .edit(name, |edit| f(edit, was.0, was.1))
+                .map(|place| (place, editor.recorded() > recorded, editor.undo_depth()))
+        };
+        match result {
+            Ok(((current, selection), entered, depth)) => {
                 self.current.set(current);
                 self.selection.set(selection);
-                if !same {
-                    let before = std::mem::replace(&mut *self.book.borrow_mut(), book);
-                    push_capped(
-                        &mut self.undo.borrow_mut(),
-                        Snapshot {
-                            name: name.to_owned(),
-                            book: before,
-                            current: was_current,
-                            selection: was_selection,
-                        },
-                    );
+                // A change that changes nothing, as a name given again, is
+                // not a step of the history.
+                if entered {
+                    let mut undo = self.undo.borrow_mut();
+                    undo.push(was);
+                    // The editor forgets its oldest actions past its limit.
+                    let extra = undo.len().saturating_sub(depth);
+                    undo.drain(..extra);
                     self.redo.borrow_mut().clear();
                     self.modified.set(true);
                 }
@@ -555,39 +560,32 @@ impl SheetsArea {
         }
     }
 
-    fn snapshot(&self, name: &str) -> Snapshot {
-        Snapshot {
-            name: name.to_owned(),
-            book: self.book.borrow().clone(),
-            current: self.current.get(),
-            selection: self.selection.get(),
-        }
-    }
-
-    fn restore(&self, snapshot: Snapshot) {
-        *self.book.borrow_mut() = snapshot.book;
-        self.current.set(snapshot.current);
-        self.selection.set(snapshot.selection);
-        self.modified.set(true);
-        self.refresh();
-    }
-
     fn undo(&self) {
-        let Some(snapshot) = self.undo.borrow_mut().pop() else {
+        if !matches!(self.editor.borrow_mut().undo(), Ok(true)) {
             return;
-        };
-        let now = self.snapshot(&snapshot.name);
+        }
+        let now = (self.current.get(), self.selection.get());
         self.redo.borrow_mut().push(now);
-        self.restore(snapshot);
+        let place = self.undo.borrow_mut().pop().unwrap_or(now);
+        self.restore(place);
     }
 
     fn redo(&self) {
-        let Some(snapshot) = self.redo.borrow_mut().pop() else {
+        if !matches!(self.editor.borrow_mut().redo(), Ok(true)) {
             return;
-        };
-        let now = self.snapshot(&snapshot.name);
-        push_capped(&mut self.undo.borrow_mut(), now);
-        self.restore(snapshot);
+        }
+        let now = (self.current.get(), self.selection.get());
+        self.undo.borrow_mut().push(now);
+        let place = self.redo.borrow_mut().pop().unwrap_or(now);
+        self.restore(place);
+    }
+
+    /// Shows a sheet and a selection that undo or redo brings back.
+    fn restore(&self, (current, selection): Place) {
+        self.current.set(current);
+        self.selection.set(selection);
+        self.modified.set(true);
+        self.refresh();
     }
 
     /// Applies what the Inspector asks.
@@ -598,26 +596,21 @@ impl SheetsArea {
                 self.rename_sheet(index, &name);
             }
             Change::ItemName(name) => {
-                self.change(&tr("Rename Table"), |book, current, selection| {
-                    let item = selection.item().ok_or(SheetError::OutOfRange)?;
-                    book.sheet_mut(current)
-                        .ok_or(SheetError::OutOfRange)?
-                        .rename_item(item, &name)?;
+                let Some(item) = self.selected_item() else {
+                    return;
+                };
+                self.change(&tr("Rename Table"), |edit, current, selection| {
+                    edit.rename_table(item, &name)?;
                     Ok((current, selection))
                 });
             }
             Change::NameShown(shown) => self.set_name_shown(shown),
             Change::Grid(grid) => {
-                self.change(&tr("Change Table"), |book, current, selection| {
-                    let item = item_mut(book, current, selection.item())?;
-                    let ItemKind::Table(old) = &mut item.kind else {
-                        return Err(SheetError::OutOfRange);
-                    };
-                    if *old == grid {
-                        return Err(SheetError::OutOfRange);
-                    }
-                    *old = fitted(grid);
-                    let grid = *old;
+                let Some(item) = self.selected_item() else {
+                    return;
+                };
+                self.change(&tr("Change Table"), |edit, current, selection| {
+                    let grid = edit.set_table_outline(item, grid)?;
                     Ok((current, clamped(selection, &grid)))
                 });
             }
@@ -625,37 +618,31 @@ impl SheetsArea {
     }
 
     fn rename_sheet(&self, index: usize, name: &str) {
-        if self
-            .book
-            .borrow()
-            .sheet(index)
-            .is_some_and(|s| s.name == name.trim())
-        {
+        let Some(sheet) = self.sheet_id(index) else {
             return;
-        }
-        let selection = self.selection.get();
-        self.change(&tr("Rename Sheet"), |book, current, _| {
-            book.rename_sheet(index, name)?;
+        };
+        self.change(&tr("Rename Sheet"), |edit, current, selection| {
+            edit.rename_sheet(sheet, name)?;
             Ok((current, selection))
         });
     }
 
     fn set_name_shown(&self, shown: bool) {
-        self.change(&tr("Show Table Name"), |book, current, selection| {
-            let item = item_mut(book, current, selection.item())?;
-            if item.name_shown == shown {
-                return Err(SheetError::OutOfRange);
-            }
-            item.name_shown = shown;
+        let Some(item) = self.selected_item() else {
+            return;
+        };
+        self.change(&tr("Show Table Name"), |edit, current, selection| {
+            edit.show_table_name(item, shown)?;
             Ok((current, selection))
         });
     }
 
     /// Asks for a new name of a sheet, in a dialog (NTAB-04).
     fn ask_sheet_name(self: &Rc<Self>, index: usize) {
-        let Some(name) = self.book.borrow().sheet(index).map(|s| s.name.clone()) else {
+        if index >= self.sheet_count() {
             return;
-        };
+        }
+        let name = self.sheet(index).name;
         let dialog = adw::AlertDialog::new(Some(&tr("Rename Sheet")), None);
         let entry = gtk::Entry::builder()
             .text(&name)
@@ -687,25 +674,22 @@ impl SheetsArea {
             (false, false) => tr("Add Column Before"),
             (false, true) => tr("Add Column After"),
         };
-        self.change(&name, |book, current, selection| {
-            let Selection::Cells {
-                item,
-                anchor,
-                focus,
-            } = selection
-            else {
-                return Err(SheetError::OutOfRange);
-            };
-            let entry = item_mut(book, current, Some(item))?;
-            let ItemKind::Table(grid) = &mut entry.kind else {
-                return Err(SheetError::OutOfRange);
-            };
+        let Selection::Cells {
+            item,
+            anchor,
+            focus,
+        } = self.selection.get()
+        else {
+            self.root.error_bell();
+            return;
+        };
+        let Some(id) = self.item_id(self.current.get(), Some(item)) else {
+            return;
+        };
+        self.change(&name, |edit, current, selection| {
+            let line = if row { focus.0 } else { focus.1 };
+            edit.add_table_line(id, row, line + u32::from(after))?;
             let shift = |(r, c): (u32, u32)| if row { (r + 1, c) } else { (r, c + 1) };
-            if row {
-                grid.rows += 1;
-            } else {
-                grid.columns += 1;
-            }
             // The cells move with what was in them: a line added before the
             // cell in focus pushes it on.
             let selection = if after {
@@ -725,28 +709,18 @@ impl SheetsArea {
     /// selects its first cell (NTAB-05).
     fn insert_table(&self) {
         let stem = tr("Table");
-        self.change(&tr("Insert Table"), |book, current, _| {
-            let sheet = book.sheet_mut(current).ok_or(SheetError::OutOfRange)?;
-            let name = (1..)
-                .map(|n| format!("{stem} {n}"))
-                .find(|name| {
-                    !sheet
-                        .items
-                        .iter()
-                        .any(|i| i.name.to_lowercase() == name.to_lowercase())
-                })
-                .expect("some number is free");
-            let top = if sheet.items.is_empty() {
-                FIRST_TABLE_ORIGIN.1
-            } else {
-                sheet.extent().1 + NEW_TABLE_GAP
-            };
-            sheet.items.push(SheetItem::table(
-                &name,
-                NEW_TABLE,
-                (FIRST_TABLE_ORIGIN.0, top),
-            ));
-            let item = sheet.items.len() - 1;
+        let Some(sheet) = self.sheet_id(self.current.get()) else {
+            return;
+        };
+        self.change(&tr("Insert Table"), |edit, current, _| {
+            let (rows, columns) = NEW_TABLE;
+            let id = edit.insert_table(sheet, &stem, rows, columns)?;
+            let item = edit
+                .document()
+                .sheet_objects(sheet)
+                .iter()
+                .position(|o| o.id == id)
+                .unwrap_or(0);
             Ok((
                 current,
                 Selection::Cells {
@@ -765,20 +739,19 @@ impl SheetsArea {
     /// Sets which actions can run, and the states that follow the
     /// selection.
     fn update_actions(&self) {
-        let book = self.book.borrow();
+        let count = self.sheet_count();
         let current = self.current.get();
         let selection = self.selection.get();
-        let item = book
-            .sheet(current)
-            .and_then(|s| selection.item().and_then(|i| s.items.get(i)));
+        let sheet = self.sheet(current);
+        let item = selection.item().and_then(|i| sheet.items.get(i));
         let cells = matches!(selection, Selection::Cells { .. });
         let table = item.is_some_and(SheetItem::is_table);
         for (name, enabled) in [
-            ("undo", !self.undo.borrow().is_empty()),
-            ("redo", !self.redo.borrow().is_empty()),
-            ("delete-sheet", book.len() > 1),
+            ("undo", self.editor.borrow().undo_name().is_some()),
+            ("redo", self.editor.borrow().redo_name().is_some()),
+            ("delete-sheet", count > 1),
             ("previous-sheet", current > 0),
-            ("next-sheet", current + 1 < book.len()),
+            ("next-sheet", current + 1 < count),
             ("add-row-above", cells),
             ("add-row-below", cells),
             ("add-column-before", cells),
@@ -807,25 +780,32 @@ impl SheetsArea {
             ("redo", |this| this.redo()),
             ("add-sheet", |this| {
                 let (sheet, table) = (tr("Sheet"), tr("Table"));
-                this.change(&tr("Add Sheet"), |book, current, _| {
-                    let index = book.add_sheet(Some(current), &sheet, &table);
-                    Ok((index, Selection::None))
+                let after = this.sheet_id(this.current.get());
+                this.change(&tr("Add Sheet"), |edit, _, _| {
+                    let id = edit.add_sheet(after, &sheet, &table)?;
+                    Ok((edit.document().sheet_index(id)?, Selection::None))
                 });
             }),
             ("duplicate-sheet", |this| {
-                let index = this.target_sheet();
+                let Some(sheet) = this.sheet_id(this.target_sheet()) else {
+                    return;
+                };
                 let copy = tr("(copy)");
-                this.change(&tr("Duplicate Sheet"), |book, _, _| {
-                    let index = book.duplicate_sheet(index, &copy)?;
-                    Ok((index, Selection::None))
+                this.change(&tr("Duplicate Sheet"), |edit, _, _| {
+                    let id = edit.duplicate_sheet(sheet, &copy)?;
+                    Ok((edit.document().sheet_index(id)?, Selection::None))
                 });
             }),
             ("delete-sheet", |this| {
                 let index = this.target_sheet();
-                this.change(&tr("Delete Sheet"), |book, current, selection| {
-                    book.delete_sheet(index)?;
+                let Some(sheet) = this.sheet_id(index) else {
+                    return;
+                };
+                this.change(&tr("Delete Sheet"), |edit, current, selection| {
+                    edit.delete_sheet(sheet)?;
+                    let left = edit.document().sheets().map_or(1, |s| s.len());
                     if index == current {
-                        Ok((index.min(book.len() - 1), Selection::None))
+                        Ok((index.min(left - 1), Selection::None))
                     } else {
                         Ok((current - usize::from(index < current), selection))
                     }
@@ -836,15 +816,11 @@ impl SheetsArea {
                 this.ask_sheet_name(index);
             }),
             ("delete-item", |this| {
-                let Some(index) = this.target_item() else {
+                let Some(item) = this.item_id(this.current.get(), this.target_item()) else {
                     return;
                 };
-                this.change(&tr("Delete"), |book, current, _| {
-                    let sheet = book.sheet_mut(current).ok_or(SheetError::OutOfRange)?;
-                    if index >= sheet.items.len() {
-                        return Err(SheetError::OutOfRange);
-                    }
-                    sheet.items.remove(index);
+                this.change(&tr("Delete"), |edit, current, _| {
+                    edit.delete_objects(&[item])?;
                     Ok((current, Selection::None))
                 });
             }),
@@ -897,8 +873,15 @@ impl SheetsArea {
                 this.root.error_bell();
                 return;
             };
-            this.change(&tr("Move Sheet"), |book, current, selection| {
-                book.move_sheet(index, to)?;
+            let Some(sheet) = this.sheet_id(index) else {
+                return;
+            };
+            if to >= this.sheet_count() {
+                this.root.error_bell();
+                return;
+            }
+            this.change(&tr("Move Sheet"), |edit, current, selection| {
+                edit.move_sheet(sheet, to)?;
                 // The sheet shown stays shown, wherever it went.
                 let current = if current == index {
                     to
@@ -924,27 +907,33 @@ impl SheetsArea {
             let Some(index) = this.target_item() else {
                 return;
             };
-            this.change(&tr("Move"), |book, current, _| match way.as_str() {
-                "up" | "down" => {
-                    let to = if way == "up" {
-                        index.checked_sub(1).ok_or(SheetError::OutOfRange)?
-                    } else {
-                        index + 1
-                    };
-                    book.sheet_mut(current)
-                        .ok_or(SheetError::OutOfRange)?
-                        .move_item(index, to)?;
-                    Ok((current, Selection::Item(to)))
+            let current = this.current.get();
+            let Some(item) = this.item_id(current, Some(index)) else {
+                return;
+            };
+            let target = match way.as_str() {
+                "up" => index.checked_sub(1).map(|to| (current, to)),
+                "down" => Some((current, index + 1)),
+                "previous-sheet" => current.checked_sub(1).map(|to| (to, 0)),
+                _ => Some((current + 1, 0)),
+            };
+            let Some((sheet, to)) = target else {
+                this.root.error_bell();
+                return;
+            };
+            let Some(sheet_id) = this.sheet_id(sheet) else {
+                this.root.error_bell();
+                return;
+            };
+            this.change(&tr("Move"), |edit, _, _| {
+                if sheet == current {
+                    edit.move_in_sheet(item, to)?;
+                } else {
+                    edit.move_to_sheet(item, sheet_id)?;
                 }
-                _ => {
-                    let to = if way == "previous-sheet" {
-                        current.checked_sub(1).ok_or(SheetError::OutOfRange)?
-                    } else {
-                        current + 1
-                    };
-                    let moved = book.move_item_to_sheet(current, index, to)?;
-                    Ok((to, Selection::Item(moved)))
-                }
+                let listed = edit.document().sheet_objects(sheet_id);
+                let at = listed.iter().position(|o| o.id == item).unwrap_or(0);
+                Ok((sheet, Selection::Item(at)))
             });
         });
         self.actions.add_action(&move_item);
@@ -1003,31 +992,8 @@ impl SheetsArea {
     }
 }
 
-/// The item of the sheet `current` at `index`, to change.
-fn item_mut(
-    book: &mut Workbook,
-    current: usize,
-    index: Option<usize>,
-) -> Result<&mut SheetItem, SheetError> {
-    book.sheet_mut(current)
-        .and_then(|sheet| sheet.items.get_mut(index?))
-        .ok_or(SheetError::OutOfRange)
-}
-
-/// A grid whose headers and footers fit in it, with a body row and a body
-/// column left.
-fn fitted(mut grid: Grid) -> Grid {
-    grid.rows = grid.rows.max(1);
-    grid.columns = grid.columns.max(1);
-    grid.header_columns = grid.header_columns.min(grid.columns - 1).min(5);
-    let rows = grid.rows - 1;
-    grid.header_rows = grid.header_rows.min(rows).min(5);
-    grid.footer_rows = grid.footer_rows.min(rows - grid.header_rows).min(5);
-    grid
-}
-
 /// A selection of cells that stays inside a grid that shrank.
-fn clamped(selection: Selection, grid: &Grid) -> Selection {
+fn clamped(selection: Selection, grid: &Outline) -> Selection {
     let clamp = |(row, column): (u32, u32)| (row.min(grid.rows - 1), column.min(grid.columns - 1));
     match selection {
         Selection::Cells {
@@ -1146,7 +1112,7 @@ impl AppArea for SheetsArea {
 
     fn duplicate(&self) -> Rc<dyn AppArea> {
         // A copy without a title (NDOC-11).
-        Self::with_book(self.book.borrow().clone())
+        Self::with_document(self.editor.borrow().snapshot())
     }
 
     fn focus(&self) {
@@ -1159,47 +1125,18 @@ mod tests {
     use super::*;
 
     #[test]
-    fn the_undo_history_of_tables_is_bounded() {
-        let mut history = Vec::new();
-        for step in 0..MAX_UNDO + 50 {
-            push_capped(&mut history, step);
-        }
-        assert_eq!(history.len(), MAX_UNDO);
-        assert_eq!(history.first(), Some(&50));
-        assert_eq!(history.last(), Some(&(MAX_UNDO + 49)));
-    }
-
-    #[test]
-    fn ntab_06_headers_and_footers_fit_in_the_table() {
-        let grid = fitted(Grid {
-            rows: 3,
-            columns: 2,
-            header_rows: 5,
-            header_columns: 5,
-            footer_rows: 5,
-        });
-        assert_eq!((grid.header_rows, grid.footer_rows), (2, 0));
-        assert_eq!(grid.header_columns, 1);
-        let grid = fitted(Grid {
-            rows: 0,
-            columns: 0,
-            ..Grid::BLANK
-        });
-        assert_eq!((grid.rows, grid.columns), (1, 1));
-        assert_eq!((grid.header_rows, grid.header_columns), (0, 0));
-    }
-
-    #[test]
     fn ntab_06_the_selection_stays_in_a_table_that_shrinks() {
         let selection = Selection::Cells {
             item: 0,
             anchor: (9, 4),
             focus: (2, 2),
         };
-        let grid = Grid {
+        let grid = Outline {
             rows: 5,
             columns: 3,
-            ..NEW_TABLE
+            header_rows: 1,
+            header_columns: 1,
+            footer_rows: 0,
         };
         assert_eq!(
             clamped(selection, &grid),
@@ -1213,8 +1150,7 @@ mod tests {
 
     #[test]
     fn ntab_05_the_new_table_is_the_first_of_the_template() {
-        assert_eq!((NEW_TABLE.columns, NEW_TABLE.rows), (5, 10));
-        assert_eq!((NEW_TABLE.header_rows, NEW_TABLE.header_columns), (1, 1));
+        assert_eq!(NEW_TABLE, (10, 5));
         assert_eq!(TABLE_STYLES.len(), 10);
     }
 }

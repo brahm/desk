@@ -88,31 +88,41 @@ pub(crate) fn first_free<'a>(
         .unwrap_or_else(|| stem.to_owned())
 }
 
-/// The table of a new sheet, called `name`, at the top left of the
-/// sheet `sheet` (NTAB-01, NTAB-02).
-fn blank_table(id: NodeId, sheet: NodeId, name: &str) -> Object {
-    let (rows, columns) = BLANK_TABLE;
+/// A table of `rows` by `columns` on the sheet `sheet`, called `name`,
+/// with its top left corner at `origin`, in points. It has one header
+/// row and one header column, and the sizes of the cells of Numbers '09.
+fn sheet_table(
+    id: NodeId,
+    sheet: NodeId,
+    name: &str,
+    (rows, columns): (u32, u32),
+    (x, y): (f64, f64),
+) -> Object {
     let mut table = crate::Table::new(rows, columns);
     table.name = name.to_owned();
     // Thousandths of a point.
     let height = (ROW_HEIGHT * 1000.0).round() as u32;
     let width = (COLUMN_WIDTH * 1000.0).round() as u32;
-    for row in 0..rows {
+    for row in 0..table.rows() {
         table.set_height(row, height);
     }
-    for column in 0..columns {
+    for column in 0..table.cols() {
         table.set_width(column, width);
     }
-    let (x, y) = FIRST_TABLE_ORIGIN;
-    let frame = Frame::from_pt(
-        x,
-        y,
-        f64::from(columns) * COLUMN_WIDTH,
-        f64::from(rows) * ROW_HEIGHT,
+    let (w, h) = table_size(&table);
+    let mut object = Object::new(
+        id,
+        ObjectKind::Table(Arc::new(table)),
+        Frame::from_pt(x, y, w, h),
     );
-    let mut object = Object::new(id, ObjectKind::Table(Arc::new(table)), frame);
     object.anchor = Anchor::Sheet(sheet);
     object
+}
+
+/// The table of a new sheet, called `name`, at the top left of the
+/// sheet `sheet` (NTAB-01, NTAB-02).
+fn blank_table(id: NodeId, sheet: NodeId, name: &str) -> Object {
+    sheet_table(id, sheet, name, BLANK_TABLE, FIRST_TABLE_ORIGIN)
 }
 
 impl Document {
@@ -338,6 +348,286 @@ impl Edit {
             return Ok(());
         }
         self.apply(Op::MoveSheet { sheet: id, to })
+    }
+}
+
+/// The space between a new table and what is above it, in points.
+pub const NEW_TABLE_GAP: f64 = 36.0;
+
+/// What a table shows of its rows and columns: how many there are, and
+/// how many of them are headers and footers (NTAB-06, NTAB-09).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Outline {
+    /// Rows, headers and footers included.
+    pub rows: u32,
+    /// Columns, headers included.
+    pub columns: u32,
+    /// Header rows at the top, 0 to 5.
+    pub header_rows: u32,
+    /// Header columns at the start, 0 to 5.
+    pub header_columns: u32,
+    /// Footer rows at the bottom, 0 to 5.
+    pub footer_rows: u32,
+}
+
+impl Outline {
+    /// The outline of a table.
+    pub fn of(table: &crate::Table) -> Self {
+        Self {
+            rows: table.rows(),
+            columns: table.cols(),
+            header_rows: table.header_rows(),
+            header_columns: table.header_cols(),
+            footer_rows: table.footer_rows(),
+        }
+    }
+
+    /// The outline with its headers and footers fitted in it, with a body
+    /// row and a body column left.
+    pub fn fitted(mut self) -> Self {
+        self.rows = self.rows.max(1);
+        self.columns = self.columns.max(1);
+        self.header_columns = self.header_columns.min(self.columns - 1).min(5);
+        let rows = self.rows - 1;
+        self.header_rows = self.header_rows.min(rows).min(5);
+        self.footer_rows = self.footer_rows.min(rows - self.header_rows).min(5);
+        self
+    }
+}
+
+/// The width and the height of a table, in points: those of its columns
+/// and rows (B-201).
+fn table_size(table: &crate::Table) -> (f64, f64) {
+    let height: u64 = (0..table.rows()).map(|r| u64::from(table.height(r))).sum();
+    (
+        f64::from(table.total_width()) / 1000.0,
+        height as f64 / 1000.0,
+    )
+}
+
+impl Edit {
+    /// The object of a sheet, and the sheet, by identifier.
+    fn sheet_object(&self, id: NodeId) -> Result<(Object, NodeId), ModelError> {
+        let object = self
+            .document()
+            .objects()
+            .get(id)
+            .cloned()
+            .ok_or(ModelError::UnknownObject(id))?;
+        match object.anchor {
+            Anchor::Sheet(sheet) => Ok((object, sheet)),
+            _ => Err(ModelError::WrongAnchor(id)),
+        }
+    }
+
+    /// The table of an object of a sheet, to change with `f`, and the
+    /// object with it changed.
+    fn change_table(
+        &mut self,
+        id: NodeId,
+        f: impl FnOnce(&mut crate::Table) -> Result<(), ModelError>,
+    ) -> Result<(), ModelError> {
+        let (mut object, _) = self.sheet_object(id)?;
+        let ObjectKind::Table(table) = &object.kind else {
+            return Err(ModelError::NotATable(id));
+        };
+        let mut table = crate::Table::clone(table);
+        f(&mut table)?;
+        object.kind = ObjectKind::Table(Arc::new(table));
+        self.replace_object(object)
+    }
+
+    /// Puts a new table of `rows` by `columns`, with one header row and
+    /// one header column, on a sheet, at its left and under what is
+    /// there, and returns its identifier (NTAB-05). It is called `stem`
+    /// with the first number that no table of the sheet has.
+    pub fn insert_table(
+        &mut self,
+        sheet: NodeId,
+        stem: &str,
+        rows: u32,
+        columns: u32,
+    ) -> Result<NodeId, ModelError> {
+        self.document().sheet_index(sheet)?;
+        let on_it = self.document().sheet_objects(sheet);
+        let name = first_free(stem, 1, on_it.iter().map(|o| object_name(o)));
+        let top = if on_it.is_empty() {
+            FIRST_TABLE_ORIGIN.1
+        } else {
+            self.document()
+                .surface_size(Surface::Sheet(sheet))?
+                .1
+                .to_pt()
+                + NEW_TABLE_GAP
+        };
+        let id = self.new_id();
+        let object = sheet_table(
+            id,
+            sheet,
+            &name,
+            (rows, columns),
+            (FIRST_TABLE_ORIGIN.0, top),
+        );
+        self.add_object(object)?;
+        Ok(id)
+    }
+
+    /// Renames a table of a sheet (NTAB-09). Names of the tables and
+    /// charts of a sheet are unique on it, whatever their case.
+    pub fn rename_table(&mut self, id: NodeId, name: &str) -> Result<(), ModelError> {
+        let name = checked_name(name)?;
+        let (_, sheet) = self.sheet_object(id)?;
+        if self
+            .document()
+            .sheet_objects(sheet)
+            .iter()
+            .any(|o| o.id != id && same_name(object_name(o), name))
+        {
+            return Err(ModelError::NameTaken(name.to_owned()));
+        }
+        self.change_table(id, |table| {
+            name.clone_into(&mut table.name);
+            Ok(())
+        })
+    }
+
+    /// Shows or hides the name of a table over it (NTAB-09).
+    pub fn show_table_name(&mut self, id: NodeId, shown: bool) -> Result<(), ModelError> {
+        self.change_table(id, |table| {
+            table.options.show_name = shown;
+            Ok(())
+        })
+    }
+
+    /// Gives a table of a sheet another outline, fitted, adding and
+    /// taking rows at the bottom and columns at the right, and returns
+    /// the outline it took (NTAB-06).
+    pub fn set_table_outline(
+        &mut self,
+        id: NodeId,
+        outline: Outline,
+    ) -> Result<Outline, ModelError> {
+        let outline = outline.fitted();
+        let fail = |_| ModelError::NotATable(id);
+        self.change_table(id, |table| {
+            // The headers and the footers first go, so that no count is
+            // more than the rows left.
+            table.set_footer_rows(0).map_err(fail)?;
+            table.set_header_rows(0).map_err(fail)?;
+            table.set_header_cols(0).map_err(fail)?;
+            let (rows, columns) = (table.rows(), table.cols());
+            if outline.rows > rows {
+                table.insert_rows(rows, outline.rows - rows).map_err(fail)?;
+            } else if outline.rows < rows {
+                table
+                    .delete_rows(outline.rows, rows - outline.rows)
+                    .map_err(fail)?;
+            }
+            if outline.columns > columns {
+                table
+                    .insert_cols(columns, outline.columns - columns)
+                    .map_err(fail)?;
+            } else if outline.columns < columns {
+                table
+                    .delete_cols(outline.columns, columns - outline.columns)
+                    .map_err(fail)?;
+            }
+            table.set_header_rows(outline.header_rows).map_err(fail)?;
+            table
+                .set_header_cols(outline.header_columns)
+                .map_err(fail)?;
+            table.set_footer_rows(outline.footer_rows).map_err(fail)
+        })?;
+        self.fit_frame(id)?;
+        Ok(outline)
+    }
+
+    /// Adds a row or a column to a table of a sheet, before the one at
+    /// `at` (NTAB-06).
+    pub fn add_table_line(&mut self, id: NodeId, row: bool, at: u32) -> Result<(), ModelError> {
+        let fail = |_| ModelError::NotATable(id);
+        self.change_table(id, |table| {
+            if row {
+                table.insert_rows(at, 1).map_err(fail)
+            } else {
+                table.insert_cols(at, 1).map_err(fail)
+            }
+        })?;
+        self.fit_frame(id)
+    }
+
+    /// Gives a table of a sheet the frame of its rows and columns, as the
+    /// sheet draws them.
+    fn fit_frame(&mut self, id: NodeId) -> Result<(), ModelError> {
+        let (mut object, _) = self.sheet_object(id)?;
+        if let ObjectKind::Table(table) = &object.kind {
+            let (width, height) = table_size(table);
+            object.frame.width = Length::from_pt(width);
+            object.frame.height = Length::from_pt(height);
+        }
+        self.replace_object(object)
+    }
+
+    /// Moves an object of a sheet so that it lands at `to` in the list of
+    /// the sheet, without moving it on the sheet (NTAB-03).
+    pub fn move_in_sheet(&mut self, id: NodeId, to: usize) -> Result<(), ModelError> {
+        let (object, sheet) = self.sheet_object(id)?;
+        let listed: Vec<NodeId> = self
+            .document()
+            .sheet_objects(sheet)
+            .iter()
+            .map(|o| o.id)
+            .collect();
+        let Some(target) = listed.get(to).copied() else {
+            return Err(ModelError::IndexOutOfBounds {
+                index: to,
+                len: listed.len(),
+            });
+        };
+        if target == id {
+            return Ok(());
+        }
+        // Taken out, it goes in at the place of the object it lands on:
+        // after it when it moves down, as that one moved back by one, and
+        // before it when it moves up.
+        let index = self.document().objects().index_of(target).unwrap_or(0);
+        self.apply(Op::RemoveObject { object: id })?;
+        self.apply(Op::InsertObject { index, object })
+    }
+
+    /// Moves an object of a sheet to the end of the list of another
+    /// sheet, where it keeps its place on the sheet (NTAB-03). A name
+    /// taken there gets the first free number after it.
+    pub fn move_to_sheet(&mut self, id: NodeId, sheet: NodeId) -> Result<(), ModelError> {
+        let (mut object, from) = self.sheet_object(id)?;
+        self.document().sheet_index(sheet)?;
+        if from == sheet {
+            return Ok(());
+        }
+        let name = object_name(&object).to_owned();
+        let there = self.document().sheet_objects(sheet);
+        if there.iter().any(|o| same_name(object_name(o), &name)) {
+            let free = first_free(&name, 2, there.iter().map(|o| object_name(o)));
+            if let ObjectKind::Table(table) = &object.kind {
+                let mut table = crate::Table::clone(table);
+                table.name = free;
+                object.kind = ObjectKind::Table(Arc::new(table));
+            }
+        }
+        object.anchor = Anchor::Sheet(sheet);
+        // At the front, so last in the list of the sheet.
+        self.apply(Op::RemoveObject { object: id })?;
+        let index = self.document().objects().len();
+        self.apply(Op::InsertObject { index, object })
+    }
+}
+
+/// The name of an object of a sheet as the sidebar lists it: that of a
+/// table, or empty.
+pub fn object_name(object: &Object) -> &str {
+    match &object.kind {
+        ObjectKind::Table(table) => &table.name,
+        _ => "",
     }
 }
 
@@ -871,6 +1161,310 @@ mod tests {
         let mut pages = Editor::new(Document::new_page_layout());
         let result = pages.edit("Wrong", |edit| edit.add_object(on_nothing));
         assert_eq!(result, Err(ModelError::WrongAnchor(nobody)));
+    }
+
+    fn table_names(editor: &Editor, sheet: NodeId) -> Vec<String> {
+        let document = editor.document();
+        document
+            .sheet_objects(sheet)
+            .iter()
+            .map(|o| object_name(o).to_owned())
+            .collect()
+    }
+
+    #[test]
+    fn ntab_01_the_blank_template_has_a_sheet_with_a_table() {
+        let editor = spreadsheet();
+        assert_eq!(names(&editor), ["Planilha 1"]);
+        assert_eq!(table_names(&editor, first_sheet(&editor)), ["Tabela 1"]);
+    }
+
+    #[test]
+    fn ntab_02_a_new_sheet_takes_the_first_free_number_and_a_table() {
+        let mut editor = spreadsheet();
+        let first = first_sheet(&editor);
+        editor
+            .edit("Add", |edit| {
+                edit.add_sheet(None, "Planilha", "Tabela")?;
+                edit.rename_sheet(first, "Resumo")?;
+                // Planilha 1 is free again, and the sheet goes after the
+                // one it is added after.
+                edit.add_sheet(Some(first), "Planilha", "Tabela")
+            })
+            .unwrap();
+        assert_eq!(names(&editor), ["Resumo", "Planilha 1", "Planilha 2"]);
+        let second = editor.document().sheets().unwrap()[1].id;
+        assert_eq!(table_names(&editor, second), ["Tabela 1"]);
+    }
+
+    #[test]
+    fn ntab_02_a_copy_holds_what_the_sheet_holds_and_names_itself() {
+        let mut editor = spreadsheet();
+        let first = first_sheet(&editor);
+        editor
+            .edit("Copy", |edit| {
+                edit.rename_sheet(first, "Despesas")?;
+                edit.duplicate_sheet(first, "(cópia)")?;
+                edit.duplicate_sheet(first, "(cópia)")
+            })
+            .unwrap();
+        assert_eq!(
+            names(&editor),
+            ["Despesas", "Despesas (cópia) 2", "Despesas (cópia)"]
+        );
+        let copy = editor.document().sheets().unwrap()[1].id;
+        assert_eq!(table_names(&editor, copy), ["Tabela 1"]);
+    }
+
+    #[test]
+    fn ntab_03_items_move_in_the_list_only() {
+        let mut editor = spreadsheet();
+        let sheet = first_sheet(&editor);
+        let taxes = editor
+            .edit("Insert", |edit| {
+                let id = edit.insert_table(sheet, "Tabela", 10, 5)?;
+                edit.rename_table(id, "Taxas")?;
+                Ok(id)
+            })
+            .unwrap();
+        let frames: Vec<Frame> = editor
+            .document()
+            .sheet_objects(sheet)
+            .iter()
+            .map(|o| o.frame)
+            .collect();
+        editor
+            .edit("Move", |edit| edit.move_in_sheet(taxes, 0))
+            .unwrap();
+        assert_eq!(table_names(&editor, sheet), ["Taxas", "Tabela 1"]);
+        let objects = editor.document().sheet_objects(sheet);
+        assert_eq!((objects[0].frame, objects[1].frame), (frames[1], frames[0]));
+        editor
+            .edit("Move", |edit| edit.move_in_sheet(taxes, 1))
+            .unwrap();
+        assert_eq!(table_names(&editor, sheet), ["Tabela 1", "Taxas"]);
+    }
+
+    #[test]
+    fn ntab_03_an_item_moves_to_another_sheet_with_a_free_name() {
+        let mut editor = spreadsheet();
+        let first = first_sheet(&editor);
+        let table = editor.document().sheet_objects(first)[0].clone();
+        let second = editor
+            .edit("Add", |edit| edit.add_sheet(None, "Planilha", "Tabela"))
+            .unwrap();
+        editor
+            .edit("Move", |edit| edit.move_to_sheet(table.id, second))
+            .unwrap();
+        assert!(editor.document().sheet_objects(first).is_empty());
+        assert_eq!(table_names(&editor, second), ["Tabela 1", "Tabela 1 2"]);
+        let moved = editor.document().objects().get(table.id).unwrap();
+        assert_eq!(moved.frame, table.frame);
+    }
+
+    #[test]
+    fn ntab_05_a_new_table_goes_under_what_is_on_the_sheet() {
+        let mut editor = spreadsheet();
+        let sheet = first_sheet(&editor);
+        let id = editor
+            .edit("Insert", |edit| edit.insert_table(sheet, "Tabela", 10, 5))
+            .unwrap();
+        let object = editor.document().objects().get(id).unwrap();
+        assert_eq!(object_name(object), "Tabela 2");
+        assert_eq!(
+            object.frame,
+            Frame::from_pt(
+                36.0,
+                36.0 + 45.0 * ROW_HEIGHT + NEW_TABLE_GAP,
+                5.0 * COLUMN_WIDTH,
+                10.0 * ROW_HEIGHT
+            )
+        );
+    }
+
+    #[test]
+    fn ntab_06_an_outline_fits_its_headers_and_footers() {
+        let grid = Outline {
+            rows: 3,
+            columns: 2,
+            header_rows: 5,
+            header_columns: 5,
+            footer_rows: 5,
+        }
+        .fitted();
+        assert_eq!((grid.header_rows, grid.footer_rows), (2, 0));
+        assert_eq!(grid.header_columns, 1);
+        let mut editor = spreadsheet();
+        let id = editor.document().sheet_objects(first_sheet(&editor))[0].id;
+        let took = editor
+            .edit("Change", |edit| {
+                edit.set_table_outline(
+                    id,
+                    Outline {
+                        rows: 0,
+                        columns: 0,
+                        header_rows: 1,
+                        header_columns: 1,
+                        footer_rows: 0,
+                    },
+                )
+            })
+            .unwrap();
+        assert_eq!((took.rows, took.columns), (1, 1));
+        assert_eq!((took.header_rows, took.header_columns), (0, 0));
+        editor
+            .edit("Add", |edit| {
+                edit.add_table_line(id, true, 0)?;
+                edit.add_table_line(id, false, 1)
+            })
+            .unwrap();
+        let object = editor.document().objects().get(id).unwrap();
+        let ObjectKind::Table(table) = &object.kind else {
+            panic!("a table");
+        };
+        assert_eq!((table.rows(), table.cols()), (2, 2));
+        assert_eq!(object.frame.width, Length::from_pt(2.0 * COLUMN_WIDTH));
+    }
+
+    #[test]
+    fn ntab_09_table_names_are_unique_on_a_sheet() {
+        let mut editor = spreadsheet();
+        let sheet = first_sheet(&editor);
+        let second = editor
+            .edit("Insert", |edit| edit.insert_table(sheet, "Tabela", 10, 5))
+            .unwrap();
+        assert_eq!(
+            editor.edit("Rename", |edit| edit.rename_table(second, "tabela 1")),
+            Err(ModelError::NameTaken("tabela 1".into()))
+        );
+        editor
+            .edit("Rename", |edit| {
+                edit.rename_table(second, " Taxas ")?;
+                edit.show_table_name(second, true)
+            })
+            .unwrap();
+        let object = editor.document().objects().get(second).unwrap();
+        let ObjectKind::Table(table) = &object.kind else {
+            panic!("a table");
+        };
+        assert_eq!(table.name, "Taxas");
+        assert!(table.options.show_name);
+    }
+
+    #[test]
+    fn b167_ac13_each_edit_of_tables_and_its_undo_give_back_the_document() {
+        let mut editor = spreadsheet();
+        let first = first_sheet(&editor);
+        let table = editor.document().sheet_objects(first)[0].id;
+        let second = editor
+            .edit("Add Sheet", |edit| {
+                edit.add_sheet(None, "Planilha", "Tabela")
+            })
+            .unwrap();
+        type Action = Box<dyn Fn(&mut Edit) -> Result<(), ModelError>>;
+        let outline = Outline {
+            rows: 4,
+            columns: 3,
+            header_rows: 1,
+            header_columns: 0,
+            footer_rows: 1,
+        };
+        let actions: Vec<(&str, Action)> = vec![
+            (
+                "Add Sheet",
+                Box::new(move |e| e.add_sheet(Some(first), "Planilha", "Tabela").map(drop)),
+            ),
+            (
+                "Duplicate Sheet",
+                Box::new(move |e| e.duplicate_sheet(first, "(cópia)").map(drop)),
+            ),
+            ("Delete Sheet", Box::new(move |e| e.delete_sheet(second))),
+            (
+                "Rename Sheet",
+                Box::new(move |e| e.rename_sheet(first, "Resumo")),
+            ),
+            ("Move Sheet", Box::new(move |e| e.move_sheet(first, 1))),
+            (
+                "Insert Table",
+                Box::new(move |e| e.insert_table(first, "Tabela", 10, 5).map(drop)),
+            ),
+            (
+                "Change Table",
+                Box::new(move |e| e.set_table_outline(table, outline).map(drop)),
+            ),
+            (
+                "Add Row Above",
+                Box::new(move |e| e.add_table_line(table, true, 0)),
+            ),
+            (
+                "Rename Table",
+                Box::new(move |e| e.rename_table(table, "Taxas")),
+            ),
+            (
+                "Show Table Name",
+                Box::new(move |e| e.show_table_name(table, true)),
+            ),
+            ("Move", Box::new(move |e| e.move_to_sheet(table, second))),
+            ("Delete", Box::new(move |e| e.remove_object(table))),
+        ];
+        for (name, action) in actions {
+            let before = editor.document().clone();
+            editor.edit(name, |edit| action(edit)).unwrap();
+            assert_ne!(editor.document(), &before, "{name} changes the document");
+            assert_eq!(editor.undo_name(), Some(name));
+            editor.undo().unwrap();
+            assert_eq!(editor.document(), &before, "{name} is undone");
+        }
+    }
+
+    #[test]
+    fn b167_ac15_an_action_holds_what_changed() {
+        let mut document = Document::new_spreadsheet("Planilha", "Tabela");
+        let sheet = document.sheets().unwrap()[0].id;
+        let (_, transaction) = document
+            .transact("Rename Sheet", |edit| edit.rename_sheet(sheet, "Resumo"))
+            .unwrap();
+        assert_eq!(
+            transaction.ops(),
+            [Op::ReplaceSheet {
+                sheet: Sheet {
+                    id: sheet,
+                    name: "Resumo".into(),
+                },
+            }]
+        );
+    }
+
+    #[test]
+    fn b167_ac16_a_refused_edit_enters_no_history() {
+        let mut editor = spreadsheet();
+        let first = first_sheet(&editor);
+        let second = editor
+            .edit("Add", |edit| edit.add_sheet(None, "Planilha", "Tabela"))
+            .unwrap();
+        editor
+            .edit("Delete", |edit| edit.delete_sheet(second))
+            .unwrap();
+        let depth = editor.undo_depth();
+        let before = editor.document().clone();
+        for result in [
+            editor.edit("Rename", |edit| edit.rename_sheet(first, "   ")),
+            editor.edit("Delete", |edit| edit.delete_sheet(first)),
+        ] {
+            assert!(result.is_err());
+        }
+        editor
+            .edit("Add", |edit| edit.add_sheet(None, "Planilha", "Tabela"))
+            .unwrap();
+        let third = editor.document().sheets().unwrap()[1].id;
+        assert!(
+            editor
+                .edit("Rename", |edit| edit.rename_sheet(third, "planilha 1"))
+                .is_err()
+        );
+        editor.undo().unwrap();
+        assert_eq!(editor.undo_depth(), depth);
+        assert_eq!(editor.document(), &before);
     }
 
     /// A change that the property test makes, by numbers it draws.

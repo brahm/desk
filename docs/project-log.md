@@ -4350,6 +4350,61 @@ paragraph, and objects on a second page.
 
 ### 2026-12-21
 
+#### Gave spreadsheets a container of sheets and the three a surface (B-166) (#496)
+
+##### What this changes
+
+This is the second pull request of part 9 of C1 (`docs/specs/B-166-containers-and-surfaces.md`).
+
+A spreadsheet is now a document whose container is its sheets. The new module is `desk-model/src/sheets.rs`.
+
+- `Document::new_spreadsheet` makes one sheet with one table. The table is the table object of Desk Writer, 13 columns by 45 rows, with one header row and one header column.
+- A sheet has a stable identifier and a name. No other sheet may have the same name, in any case.
+- The objects of a sheet are objects of the document with a new anchor, `Anchor::Sheet(id)`. So `InsertObject`, `RemoveObject` and `ReplaceObject` work the same way on a page, a sheet and a slide.
+- `check_object` refuses an object anchored to a sheet in a document of pages, and an object anchored to a page in a spreadsheet.
+- Four new operations, each with its inverse: `InsertSheet`, `RemoveSheet`, `ReplaceSheet` and `MoveSheet`.
+- New `Edit` actions: add, duplicate, delete, rename and move a sheet.
+  - Deleting a sheet removes its objects first, and Undo brings them back.
+  - A copy of a sheet gets copies of its objects, each with an identifier of its own.
+- `Surface` is a page, a sheet or a slide. It gives its kind, its size and its objects. A sheet has no fixed size: its size is the room its objects take.
+- `Edit::paste_objects_on` pastes copies of objects on any surface. Only the identifier and the anchor change.
+- A spreadsheet has no pages. Reading its body gives one empty paragraph. Writing to its pages or its text returns `ModelError::NoPages`.
+
+Desk Tables does not use this container yet. The next pull request moves its window onto it.
+
+##### Inventory rows and decisions
+
+- B-166 (T038, S036): this covers AC-1 to AC-3, AC-7 to AC-10 and AC-17. The row closes with the next pull request, when Desk Tables reads its sheets from the container (AC-11).
+- D-059.
+
+##### Decisions assumed
+
+None. The objects of a sheet are kept the same way as those of a page, through their anchor. This is how the change is built, not a decision for the maker.
+
+##### How it was tested
+
+- New tests in `sheets.rs`: `b166_ac1`, `b166_ac2` (two tests), `b166_ac3`, `b166_ac7`, `b166_ac8`, `b166_ac9`, `b166_ac10` and `b166_ac17`.
+- A property test, `b166_ac8_ac9_a_run_of_changes_undone_gives_back_the_document`, applies up to 24 random object changes on a page, a sheet and a slide. It then undoes them all and checks that the document is the same as before.
+- `cargo test --workspace` under xvfb passes. Workspace clippy with `-D warnings` and fmt pass.
+- AC-6 asks that the tests of the other crates pass with no change. One test of `desk-filters` changed by one line: its helper that prints an anchor now needs a case for the new variant. What the test checks did not change.
+- The automatic review found one medium bug: a spreadsheet refused an object anchored in text, so an object in a cell or a text box could not be on a sheet. It is fixed. A spreadsheet now takes those objects, and Duplicate Sheet, Delete Sheet and a paste on a surface carry them with their holders. The new test `b166_ac9_objects_in_the_cells_of_a_table_go_with_its_sheet` failed first, with `WrongAnchor`, and passes now.
+- Local review and security review: see the record in `docs/dashboard/reviews.tsv`.
+
+##### Risk of merging
+
+Low. A new `Anchor` variant reaches `desk-layout` and `desk-filters`. There it is handled like a master object, and the model never gives one to a document of pages.
+
+##### Left undone
+
+These follow in part 9 of C1:
+- B-167: Desk Tables moves onto this container.
+- B-201: the second table model of `workbook.rs` goes.
+- B-196: Undo records an action in one place.
+
+##### Records updated
+
+`docs/dashboard/reviews.tsv`, plus the records of pull request 495.
+
 #### Gave presentations a container of slides in desk-model (B-166) (#495)
 
 ##### What this changes
