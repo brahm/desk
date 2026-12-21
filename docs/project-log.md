@@ -4350,6 +4350,42 @@ paragraph, and objects on a second page.
 
 ### 2026-12-21
 
+#### Recorded an action for Undo in one place (B-196) (#498)
+
+##### What this changes
+
+This is part 9d of phase C1, the last of part 9.
+
+- In desk-ui, 15 copies of the same few lines recorded an action for Undo. They took the next number, pushed the selections and cleared Redo. Now one method does it, `State::record(before, after)`, and each place calls it (B-196).
+- It also carries the two low points of the automatic review of pull request 497. The window of Desk Tables pairs each action of the `Editor` with the sheet and the selection of before it. That pairing is now a small type, `Places`, with a test. The comment of `move_to_sheet` now says the end of the list of objects, as the code does.
+
+##### Inventory rows and decisions
+
+- B-196, from the audits of phase SA. B-167 (spec `docs/specs/B-166-containers-and-surfaces.md`, AC-14) for the test of Desk Tables.
+
+##### Decisions assumed
+
+None.
+
+##### How it was tested
+
+- The new test `b167_ac14_undo_shows_the_place_of_its_own_action_past_the_limit` runs 1,005 renames, five more than the `Editor` keeps. It undoes them all and checks that each Undo shows the sheet of its own action. It also checks that the window keeps no more places than the `Editor` keeps actions, and that Redo after it shows the right one.
+- `cargo test` of desk-ui, desk-tables, desk-writer and desk-slides under xvfb passes. Workspace clippy with `-D warnings` and fmt pass.
+- Local review and security review: see `docs/dashboard/reviews.tsv`. No finding. No trust boundary is touched.
+
+##### Risk of merging
+
+Low. The desk-ui change only moves lines into one method, and nothing behaves differently. The compiler checks that no borrow of the state outlives the calls.
+
+##### Left undone
+
+Nothing of part 9. Next come B-249, the context menu of Desk Tables, and then parts 10 to 13 of C1.
+
+##### Records updated
+
+- `docs/backlog/deferred.tsv`: B-196 done.
+- The records of pull request 497: `HISTORY.md`, `docs/project-log.md` and `docs/dashboard/reviews.tsv`.
+
 #### Made each edit of Desk Tables an operation of desk-model (B-167, B-201) (#497)
 
 ##### What this changes

@@ -861,9 +861,6 @@ msgstr "Orri _hutsa"
 msgid "_Duplicate"
 msgstr "B_ikoiztu"
 
-#: crates/desk-tables/src/menus.rs:138
-msgid "_Delete Table"
-msgstr "Ezabatu _taula"
 
 #: crates/desk-ui/src/access.rs:38 crates/desk-ui/src/inspector.rs:78
 msgctxt "inspector title"
@@ -10582,3 +10579,39 @@ msgstr ""
 #: crates/desk-ui/src/window.rs
 msgid "Add _Bookmark"
 msgstr ""
+
+#: crates/desk-ui/src/commands.rs:1146
+msgid "_Delete Row"
+msgstr "_Ezabatu errenkada"
+
+#: crates/desk-ui/src/commands.rs:1163
+msgid "Delete Co_lumn"
+msgstr "Eza_batu zutabea"
+
+#: crates/desk-ui/src/commands.rs:1164
+msgid "C_lear"
+msgstr "Ga_rbitu"
+
+#: crates/desk-ui/src/commands.rs:1164
+msgid "Clear All"
+msgstr "Garbitu dena"
+
+#: crates/desk-ui/src/commands.rs:1165
+msgid "Sort _Ascending"
+msgstr "Ordenatu _goranzko ordenan"
+
+#: crates/desk-ui/src/commands.rs:1166
+msgid "Sort _Descending"
+msgstr "Or_denatu beheranzko ordenan"
+
+#: crates/desk-tables/src/main.rs:104
+msgid "Paste _Formula Results"
+msgstr "Itsatsi _formulen emaitzak"
+
+#: crates/desk-tables/src/main.rs:107
+msgid "Show _Highlighting Rules…"
+msgstr "Erakutsi _nabarmentze-arauak…"
+
+#: crates/desk-ui/src/window.rs:6421
+msgid "Auto_fill Cells"
+msgstr "Bete ge_laxkak automatikoki"

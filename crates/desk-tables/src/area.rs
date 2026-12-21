@@ -158,14 +158,12 @@ pub(crate) struct SheetsArea {
     bottom: BottomBar,
     inspector: Rc<Inspector>,
     context_menu: gtk::PopoverMenu,
-    /// The Undo and Redo of the context menu, named before it opens.
-    history: gio::Menu,
 }
 
 impl SheetsArea {
     /// What Search Commands finds of a sheet besides the View and the
-    /// Insert menus: the sheets, and the menus of a sheet, of an item and
-    /// of a table.
+    /// Insert menus: the sheets, and the menus of a sheet and of an item.
+    /// Those of cells are the shared ones (B-249).
     pub(crate) fn search_menu() -> gio::Menu {
         let all = gio::Menu::new();
         for section in [
@@ -173,7 +171,6 @@ impl SheetsArea {
             menus::add_sheet_menu(),
             menus::sheet_menu(),
             menus::item_menu(),
-            menus::table_menu(&gio::Menu::new()),
         ] {
             all.append_section(None, &section);
         }
@@ -254,9 +251,7 @@ impl SheetsArea {
         root.append(&canvas_overlay);
         root.append(&bottom.bar);
 
-        let history = gio::Menu::new();
         let context_menu = gtk::PopoverMenu::builder()
-            .menu_model(&menus::table_menu(&history))
             .has_arrow(false)
             .halign(gtk::Align::Start)
             .build();
@@ -284,7 +279,6 @@ impl SheetsArea {
             bottom,
             inspector,
             context_menu,
-            history,
         });
         *inspector_slot.borrow_mut() = Some(Rc::downgrade(&this));
         this.add_actions();
@@ -483,9 +477,8 @@ impl SheetsArea {
         let weak = Rc::downgrade(self);
         self.canvas.connect_context_menu(move |x, y| {
             if let Some(this) = weak.upgrade() {
-                let editor = this.editor.borrow();
-                menus::fill_history(&this.history, editor.undo_name(), editor.redo_name());
-                drop(editor);
+                let menu = context_menu(this.selection.get());
+                this.context_menu.set_menu_model(Some(&menu));
                 this.context_menu
                     .set_pointing_to(Some(&gtk::gdk::Rectangle::new(x as i32, y as i32, 1, 1)));
                 this.context_menu.popup();
@@ -775,10 +768,10 @@ impl SheetsArea {
             ("delete-sheet", count > 1),
             ("previous-sheet", current > 0),
             ("next-sheet", current + 1 < count),
-            ("add-row-above", cells),
-            ("add-row-below", cells),
-            ("add-column-before", cells),
-            ("add-column-after", cells),
+            ("table-add-row-above", cells),
+            ("table-add-row-below", cells),
+            ("table-add-column-before", cells),
+            ("table-add-column-after", cells),
             ("show-table-name", table),
             ("deselect-all", selection != Selection::None),
         ] {
@@ -848,10 +841,12 @@ impl SheetsArea {
                 });
             }),
             ("insert-table", |this| this.insert_table()),
-            ("add-row-above", |this| this.add_line(true, false)),
-            ("add-row-below", |this| this.add_line(true, true)),
-            ("add-column-before", |this| this.add_line(false, false)),
-            ("add-column-after", |this| this.add_line(false, true)),
+            ("table-add-row-above", |this| this.add_line(true, false)),
+            ("table-add-row-below", |this| this.add_line(true, true)),
+            ("table-add-column-before", |this| {
+                this.add_line(false, false)
+            }),
+            ("table-add-column-after", |this| this.add_line(false, true)),
             ("previous-sheet", |this| {
                 let current = this.current.get();
                 if current > 0 {
@@ -1015,6 +1010,18 @@ impl SheetsArea {
     }
 }
 
+/// The context menu of what is selected, as mockup tables/66 draws that
+/// of cells (B-249): a table or a chart alone has the menu of the
+/// sidebar, and the sheet with nothing selected that of its tab. Their
+/// commands run on the selection and on the sheet shown.
+fn context_menu(selection: Selection) -> gio::Menu {
+    match selection {
+        Selection::Cells { .. } => desk_ui::cells_menu(&crate::PROFILE),
+        Selection::Item(_) => menus::item_menu(),
+        Selection::None => menus::sheet_menu(),
+    }
+}
+
 /// A selection of cells that stays inside a grid that shrank.
 fn clamped(selection: Selection, grid: &Outline) -> Selection {
     let clamp = |(row, column): (u32, u32)| (row.min(grid.rows - 1), column.min(grid.columns - 1));
@@ -1141,6 +1148,14 @@ impl AppArea for SheetsArea {
     fn focus(&self) {
         self.canvas.focus();
     }
+
+    fn history(&self) -> (Option<String>, Option<String>) {
+        let editor = self.editor.borrow();
+        (
+            editor.undo_name().map(str::to_owned),
+            editor.redo_name().map(str::to_owned),
+        )
+    }
 }
 
 #[cfg(test)]
@@ -1200,6 +1215,60 @@ mod tests {
         assert_eq!(undone, desk_model::MAX_UNDO);
         assert!(editor.redo().unwrap());
         assert_eq!(places.redone(now), (now.0 + 1, Selection::None));
+    }
+
+    #[test]
+    fn b249_ac1_ac5_each_selection_opens_its_context_menu() {
+        // The actions of a menu, its sections and its submenus, in order.
+        fn actions(menu: &gio::MenuModel) -> Vec<String> {
+            let mut out = Vec::new();
+            for i in 0..menu.n_items() {
+                if let Some(action) = menu
+                    .item_attribute_value(i, "action", Some(glib::VariantTy::STRING))
+                    .and_then(|v| v.get::<String>())
+                {
+                    out.push(action);
+                }
+                for link in ["section", "submenu"] {
+                    if let Some(inner) = menu.item_link(i, link) {
+                        out.extend(actions(&inner));
+                    }
+                }
+            }
+            out
+        }
+        let cells = Selection::Cells {
+            item: 0,
+            anchor: (0, 0),
+            focus: (0, 0),
+        };
+        assert_eq!(
+            actions(context_menu(cells).upcast_ref()),
+            [
+                "win.cut",
+                "win.copy",
+                "win.paste",
+                "win.paste-formula-results",
+                "win.table-clear-cells",
+                "win.table-add-row-above",
+                "win.table-add-row-below",
+                "win.table-delete-row",
+                "win.table-add-column-before",
+                "win.table-add-column-after",
+                "win.table-delete-column",
+                "win.table-merge-cells",
+                "win.table-fill-down",
+                "win.table-fill-right",
+                "win.table-sort-ascending",
+                "win.table-sort-descending",
+                "win.show-highlighting-rules",
+                "win.insert-comment",
+            ]
+        );
+        let item = actions(context_menu(Selection::Item(0)).upcast_ref());
+        assert_eq!(item, actions(menus::item_menu().upcast_ref()));
+        let sheet = actions(context_menu(Selection::None).upcast_ref());
+        assert_eq!(sheet, actions(menus::sheet_menu().upcast_ref()));
     }
 
     #[test]

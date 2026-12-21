@@ -724,7 +724,7 @@ msgstr "Sor hozzáadása alá"
 
 #: crates/desk-tables/src/main.rs:115
 msgid "Add Row _Below"
-msgstr "Sor hozzáadása _alá"
+msgstr "_Sor hozzáadása alá"
 
 #: crates/desk-tables/src/main.rs:118
 #, fuzzy
@@ -733,7 +733,7 @@ msgstr "Oszlop hozzáadása elé"
 
 #: crates/desk-tables/src/main.rs:123
 msgid "Add Column B_efore"
-msgstr "Oszlop hozzáadása _elé"
+msgstr "Oszlop _hozzáadása elé"
 
 #: crates/desk-tables/src/main.rs:126
 #, fuzzy
@@ -863,9 +863,6 @@ msgstr "Üres _munkalap"
 msgid "_Duplicate"
 msgstr "K_ettőzés"
 
-#: crates/desk-tables/src/menus.rs:138
-msgid "_Delete Table"
-msgstr "Táblázat _törlése"
 
 #: crates/desk-ui/src/access.rs:38 crates/desk-ui/src/inspector.rs:78
 msgctxt "inspector title"
@@ -10570,3 +10567,39 @@ msgstr ""
 #: crates/desk-ui/src/window.rs
 msgid "Add _Bookmark"
 msgstr ""
+
+#: crates/desk-ui/src/commands.rs:1146
+msgid "_Delete Row"
+msgstr "Sor _törlése"
+
+#: crates/desk-ui/src/commands.rs:1163
+msgid "Delete Co_lumn"
+msgstr "Os_zlop törlése"
+
+#: crates/desk-ui/src/commands.rs:1164
+msgid "C_lear"
+msgstr "_Kiürítés"
+
+#: crates/desk-ui/src/commands.rs:1164
+msgid "Clear All"
+msgstr "Az összes törlése"
+
+#: crates/desk-ui/src/commands.rs:1165
+msgid "Sort _Ascending"
+msgstr "_Rendezés növekvő sorrendbe"
+
+#: crates/desk-ui/src/commands.rs:1166
+msgid "Sort _Descending"
+msgstr "Rendezés _csökkenő sorrendbe"
+
+#: crates/desk-tables/src/main.rs:104
+msgid "Paste _Formula Results"
+msgstr "Képletek eredményének _beillesztése"
+
+#: crates/desk-tables/src/main.rs:107
+msgid "Show _Highlighting Rules…"
+msgstr "K_iemelési szabályok megjelenítése…"
+
+#: crates/desk-ui/src/window.rs:6421
+msgid "Auto_fill Cells"
+msgstr "Ce_llák automatikus kitöltése"

@@ -734,7 +734,7 @@ msgstr "Dodaj stolpec pred"
 
 #: crates/desk-tables/src/main.rs:123
 msgid "Add Column B_efore"
-msgstr "_Dodaj stolpec pred"
+msgstr "Dodaj _stolpec pred"
 
 #: crates/desk-tables/src/main.rs:126
 #, fuzzy
@@ -743,7 +743,7 @@ msgstr "Dodaj stolpec za"
 
 #: crates/desk-tables/src/main.rs:131
 msgid "Add Column A_fter"
-msgstr "Dodaj _stolpec za"
+msgstr "Dodaj stolpec _za"
 
 #: crates/desk-tables/src/main.rs:133
 msgid "S_heets"
@@ -864,9 +864,6 @@ msgstr "Prazen _list"
 msgid "_Duplicate"
 msgstr "Pod_voji"
 
-#: crates/desk-tables/src/menus.rs:138
-msgid "_Delete Table"
-msgstr "_Izbriši tabelo"
 
 #: crates/desk-ui/src/access.rs:38 crates/desk-ui/src/inspector.rs:78
 msgctxt "inspector title"
@@ -10582,3 +10579,39 @@ msgstr ""
 #: crates/desk-ui/src/window.rs
 msgid "Add _Bookmark"
 msgstr ""
+
+#: crates/desk-ui/src/commands.rs:1146
+msgid "_Delete Row"
+msgstr "Izbriši _vrstico"
+
+#: crates/desk-ui/src/commands.rs:1163
+msgid "Delete Co_lumn"
+msgstr "Iz_briši stolpec"
+
+#: crates/desk-ui/src/commands.rs:1164
+msgid "C_lear"
+msgstr "P_očisti"
+
+#: crates/desk-ui/src/commands.rs:1164
+msgid "Clear All"
+msgstr "Počisti vse"
+
+#: crates/desk-ui/src/commands.rs:1165
+msgid "Sort _Ascending"
+msgstr "_Razvrsti naraščajoče"
+
+#: crates/desk-ui/src/commands.rs:1166
+msgid "Sort _Descending"
+msgstr "R_azvrsti padajoče"
+
+#: crates/desk-tables/src/main.rs:104
+msgid "Paste _Formula Results"
+msgstr "Prilepi rezultate _formul"
+
+#: crates/desk-tables/src/main.rs:107
+msgid "Show _Highlighting Rules…"
+msgstr "Pokaži pravi_la poudarjanja…"
+
+#: crates/desk-ui/src/window.rs:6421
+msgid "Auto_fill Cells"
+msgstr "Samodejno _zapolni celice"

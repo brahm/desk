@@ -14,8 +14,8 @@ use desk_ui::commands::{Command, Needs, Section, When};
 use desk_ui::gtk::glib;
 use desk_ui::i18n::{n_, tr};
 use desk_ui::{
-    AppInfo, ContainerKind, Document, ExportPictures, Fragment, Level, Object, ObjectsFormat,
-    OpenError, Opened, Opener, Profile, Protection, Setting,
+    AppInfo, CellsMenu, ContainerKind, Document, ExportPictures, Fragment, Level, Object,
+    ObjectsFormat, OpenError, Opened, Opener, Profile, Protection, Setting,
 };
 
 const APP: AppInfo = AppInfo {
@@ -50,6 +50,7 @@ static PROFILE: Profile = Profile {
         Setting::InvisiblesColor,
         Setting::ScreenView,
     ],
+    cells: CellsMenu::TEXT,
 };
 
 /// The documents that Desk Writer opens.

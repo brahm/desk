@@ -7,7 +7,7 @@
 //! Keynote '09, and saves documents as ODF presentations.
 
 use desk_ui::gtk::glib;
-use desk_ui::{AppInfo, ContainerKind, Level, Profile, Setting};
+use desk_ui::{AppInfo, CellsMenu, ContainerKind, Level, Profile, Setting};
 
 const APP: AppInfo = AppInfo {
     id: "br.com.brahm.Desk.Slides",
@@ -31,6 +31,10 @@ static PROFILE: Profile = Profile {
         Setting::VerticalRuler,
         Setting::Slideshow,
     ],
+    cells: CellsMenu {
+        comments: false,
+        ..CellsMenu::TEXT
+    },
 };
 
 fn main() -> glib::ExitCode {

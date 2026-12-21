@@ -80,6 +80,10 @@ pub trait AppArea {
 
     /// Gives the keyboard to the document.
     fn focus(&self);
+
+    /// The names of the changes that Undo takes back and Redo brings
+    /// back, which Search Commands shows (D-093).
+    fn history(&self) -> (Option<String>, Option<String>);
 }
 
 /// Makes the area of a new document.

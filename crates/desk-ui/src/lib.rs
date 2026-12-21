@@ -636,13 +636,13 @@ pub fn substitution(choice: &FontChoice) -> String {
 
 pub use inspector::Level;
 pub use preferences::Setting;
-pub use profile::{ContainerKind, Profile};
+pub use profile::{CellsMenu, ContainerKind, Profile};
 // What the document area of an app builds with (B-165 AC-2).
 pub use document_controls::{grouped, show_zoom, zoom_menu, zoom_pill};
 pub use formatting::{labelled, set_state};
 pub use nav_sidebar::WIDTH as SIDEBAR_WIDTH;
 pub use undo_names::{redo_label, undo_label};
-pub use window::window_menus;
+pub use window::{cells_menu, window_menus};
 
 /// Runs the app of `profile` until its last window closes, and returns
 /// its exit code (B-165 AC-1).

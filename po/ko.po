@@ -860,9 +860,6 @@ msgstr "빈 시트(_B)"
 msgid "_Duplicate"
 msgstr "복제(_D)"
 
-#: crates/desk-tables/src/menus.rs:138
-msgid "_Delete Table"
-msgstr "표 삭제(_D)"
 
 #: crates/desk-ui/src/access.rs:38 crates/desk-ui/src/inspector.rs:78
 msgctxt "inspector title"
@@ -10503,3 +10500,39 @@ msgstr ""
 #: crates/desk-ui/src/window.rs
 msgid "Add _Bookmark"
 msgstr ""
+
+#: crates/desk-ui/src/commands.rs:1146
+msgid "_Delete Row"
+msgstr "행 삭제(_D)"
+
+#: crates/desk-ui/src/commands.rs:1163
+msgid "Delete Co_lumn"
+msgstr "열 삭제(_L)"
+
+#: crates/desk-ui/src/commands.rs:1164
+msgid "C_lear"
+msgstr "비우기(_L)"
+
+#: crates/desk-ui/src/commands.rs:1164
+msgid "Clear All"
+msgstr "모두 지우기"
+
+#: crates/desk-ui/src/commands.rs:1165
+msgid "Sort _Ascending"
+msgstr "오름차순 정렬(_A)"
+
+#: crates/desk-ui/src/commands.rs:1166
+msgid "Sort _Descending"
+msgstr "내림차순 정렬(_D)"
+
+#: crates/desk-tables/src/main.rs:104
+msgid "Paste _Formula Results"
+msgstr "수식 결과 붙여넣기(_F)"
+
+#: crates/desk-tables/src/main.rs:107
+msgid "Show _Highlighting Rules…"
+msgstr "강조 규칙 보기…(_H)"
+
+#: crates/desk-ui/src/window.rs:6421
+msgid "Auto_fill Cells"
+msgstr "셀 자동 채우기(_F)"

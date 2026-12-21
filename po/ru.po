@@ -742,7 +742,7 @@ msgstr "Добавить столбец после"
 
 #: crates/desk-tables/src/main.rs:131
 msgid "Add Column A_fter"
-msgstr "Добавить столбец п_осле"
+msgstr "До_бавить столбец после"
 
 #: crates/desk-tables/src/main.rs:133
 msgid "S_heets"
@@ -863,9 +863,6 @@ msgstr "_Пустой лист"
 msgid "_Duplicate"
 msgstr "_Дублировать"
 
-#: crates/desk-tables/src/menus.rs:138
-msgid "_Delete Table"
-msgstr "_Удалить таблицу"
 
 #: crates/desk-ui/src/access.rs:38 crates/desk-ui/src/inspector.rs:78
 msgctxt "inspector title"
@@ -10569,3 +10566,39 @@ msgstr ""
 #: crates/desk-ui/src/window.rs
 msgid "Add _Bookmark"
 msgstr ""
+
+#: crates/desk-ui/src/commands.rs:1146
+msgid "_Delete Row"
+msgstr "_Удалить строку"
+
+#: crates/desk-ui/src/commands.rs:1163
+msgid "Delete Co_lumn"
+msgstr "Уд_алить столбец"
+
+#: crates/desk-ui/src/commands.rs:1164
+msgid "C_lear"
+msgstr "О_чистить"
+
+#: crates/desk-ui/src/commands.rs:1164
+msgid "Clear All"
+msgstr "Очистить всё"
+
+#: crates/desk-ui/src/commands.rs:1165
+msgid "Sort _Ascending"
+msgstr "Со_ртировать по возрастанию"
+
+#: crates/desk-ui/src/commands.rs:1166
+msgid "Sort _Descending"
+msgstr "Сортировать по _убыванию"
+
+#: crates/desk-tables/src/main.rs:104
+msgid "Paste _Formula Results"
+msgstr "Вставить результаты _формул"
+
+#: crates/desk-tables/src/main.rs:107
+msgid "Show _Highlighting Rules…"
+msgstr "Пока_зать правила выделения…"
+
+#: crates/desk-ui/src/window.rs:6421
+msgid "Auto_fill Cells"
+msgstr "Автозаполнение _ячеек"
