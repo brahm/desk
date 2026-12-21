@@ -4350,6 +4350,52 @@ paragraph, and objects on a second page.
 
 ### 2026-12-21
 
+#### Gave presentations a container of slides in desk-model (B-166) (#495)
+
+##### What this changes
+
+This is the first of three pull requests of part 9 of C1 (`docs/specs/B-166-containers-and-surfaces.md`).
+
+A presentation is now a document whose container is its slides (D-059). `Container` has a `Slides` variant, and each `Slide` has a stable identifier, its presenter notes and whether it is skipped.
+
+`Document` no longer keeps a list of slides beside its container, and `Op::SetSlides` is gone. Three operations replace it, each with its inverse: `InsertSlide`, `RemoveSlide` and `ReplaceSlide`. Adding, deleting, moving and pasting pages call them in the same transaction, so Undo still takes the whole action back in one step.
+
+An operation that names an unknown slide returns `ModelError::UnknownSlide` and changes nothing. A slide operation on a document that is not a presentation returns `NotAPresentation`.
+
+Each slide is still drawn as the page with the same index of a page layout flow. This is marked as a `shortcut:` until one canvas draws a slide (B-170, C2), which the spec allows.
+
+This also carries the records of pull request 494.
+
+##### Inventory rows and decisions
+
+- B-166 (T038, S036) is still open: this covers AC-4, AC-5, AC-6, AC-11 and the slides part of AC-17. Sheets and the surface come next.
+- D-059.
+
+##### Decisions assumed
+
+None.
+
+##### How it was tested
+
+- New tests `b166_ac4_a_slide_keeps_its_identifier_when_it_moves` and `b166_ac17_an_unknown_slide_is_an_error_that_changes_nothing`.
+- The presentation tests that already existed pass without changes: KAPR-04, KSLD-06, KSLD-15 and KINT-08.
+- `cargo test --workspace` under xvfb passes: no test failed, the UI tests of Desk Slides included.
+- Workspace clippy with `-D warnings` and fmt pass.
+- `KIT_ONLY=1 scripts/check-all.sh` passes.
+- Local review: 9 of 9 files. There was one low finding, dismissed: InsertSlide checks only that no other slide has the identifier. Security review: no trust boundary touched, and presentations are not read from files yet.
+
+##### Risk of merging
+
+Low. The change is inside `desk-model`, and only the model matches on `Container`.
+
+##### Left undone
+
+The rest of B-166 (the container of sheets and the surface) and B-167 (the edits of Desk Tables as operations) follow in the next two pull requests of part 9 of C1.
+
+##### Records updated
+
+`docs/dashboard/reviews.tsv`, plus HISTORY.md and the project log for pull request 494.
+
 #### Named the change that Undo takes back in Search Commands (B-248) (#494)
 
 ##### What this changes
