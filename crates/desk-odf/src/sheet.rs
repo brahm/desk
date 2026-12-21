@@ -435,22 +435,49 @@ fn named_range(e: &Element) -> Option<NamedRange> {
 /// them are left out, and counted as left out.
 pub const MAX_SHEETS: usize = 10_000;
 
+/// What the sheets of a spreadsheet left out.
+#[derive(Default)]
+pub(crate) struct LeftOut {
+    /// The sheets past [`MAX_SHEETS`].
+    pub sheets: usize,
+    /// The rows with data past those a table reads, or past the cells
+    /// a document reads.
+    pub rows: usize,
+}
+
 /// Reads the sheets and the named ranges of the `office:spreadsheet` of a
-/// document, and how many sheets past [`MAX_SHEETS`] were left out.
-/// `paragraph` reads the paragraphs of a cell or a shape.
+/// document, and what they left out. `paragraph` reads the paragraphs of
+/// a cell or a shape.
 pub(crate) fn read_spreadsheet(
     e: &Element,
     paragraph: &dyn Fn(&Element) -> crate::text::Paragraph,
-) -> (Vec<SheetBody>, Vec<NamedRange>, usize) {
-    let left_out = e
-        .children_named(TABLE, "table")
-        .count()
-        .saturating_sub(MAX_SHEETS);
+) -> (Vec<SheetBody>, Vec<NamedRange>, LeftOut) {
+    let mut left_out = LeftOut {
+        sheets: e
+            .children_named(TABLE, "table")
+            .count()
+            .saturating_sub(MAX_SHEETS),
+        rows: 0,
+    };
     let sheets = e
         .children_named(TABLE, "table")
         .take(MAX_SHEETS)
-        .map(|table| SheetBody {
-            grid: crate::table::read_table(table, paragraph),
+        .map(|table| {
+            let grid = crate::table::read_table(table, paragraph);
+            let kept = grid
+                .rows
+                .iter()
+                .filter(|r| {
+                    r.cells.iter().any(|c| {
+                        c.value.is_some() || !c.paragraphs.is_empty() || !c.annotations.is_empty()
+                    })
+                })
+                .count();
+            left_out.rows += crate::table::rows_with_data(table).saturating_sub(kept);
+            (grid, table)
+        })
+        .map(|(grid, table)| SheetBody {
+            grid,
             shapes: table
                 .child(TABLE, "shapes")
                 .map(|shapes| {

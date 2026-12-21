@@ -176,6 +176,7 @@ pub fn read_ods_logged(
     for (element, count) in &source.skipped {
         let content = match element.as_str() {
             "table" => Content::Sheets,
+            "table-row" => Content::Rows,
             other => Content::Other(other.to_owned()),
         };
         log.add(Warning::Content(content), *count);

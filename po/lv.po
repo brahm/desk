@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Desk\n"
 "Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
-"POT-Creation-Date: 2026-12-21 20:43+0000\n"
+"POT-Creation-Date: 2026-12-21 21:14+0000\n"
 "PO-Revision-Date: 2026-12-01 06:00+0000\n"
 "Last-Translator: Claude (machine translation, to be reviewed)\n"
 "Language-Team: Latvian\n"
@@ -10392,7 +10392,7 @@ msgstr ""
 "Desk Writer atver OpenDocument tekstus (.odt), Pages dokumentus (.pages) un "
 "Word dokumentus (.docx)."
 
-#: crates/desk-writer/src/warnings.rs:17 crates/desk-writer/src/warnings.rs:74
+#: crates/desk-writer/src/warnings.rs:17 crates/desk-writer/src/warnings.rs:75
 msgid "headers"
 msgstr "galvenes"
 
@@ -10449,38 +10449,42 @@ msgid "sheets past the first 10,000"
 msgstr "lapas pēc pirmajām 10 000"
 
 #: crates/desk-writer/src/warnings.rs:33
+msgid "rows of a sheet past the first 10,000"
+msgstr "lapas rindas pēc pirmajām 10 000"
+
+#: crates/desk-writer/src/warnings.rs:34
 msgid "cells outside the tables"
 msgstr "šūnas ārpus tabulām"
 
-#: crates/desk-writer/src/warnings.rs:34
+#: crates/desk-writer/src/warnings.rs:35
 msgid "content of the kind “{name}”"
 msgstr "„{name}“ veida saturs"
 
-#: crates/desk-writer/src/warnings.rs:36
+#: crates/desk-writer/src/warnings.rs:37
 msgid "Left out {what} ({n})."
 msgstr "Izlaists: {what} ({n})."
 
-#: crates/desk-writer/src/warnings.rs:40
+#: crates/desk-writer/src/warnings.rs:41
 msgid "image bullets, which are drawn as text bullets"
 msgstr "attēlu aizzīmes, kas tiek zīmētas kā teksta aizzīmes"
 
-#: crates/desk-writer/src/warnings.rs:41
+#: crates/desk-writer/src/warnings.rs:42
 msgid "lines under or through words only"
 msgstr "līnijas tikai zem vārdiem vai cauri vārdiem"
 
-#: crates/desk-writer/src/warnings.rs:42
+#: crates/desk-writer/src/warnings.rs:43
 msgid "drop caps"
 msgstr "iniciāļi"
 
-#: crates/desk-writer/src/warnings.rs:43
+#: crates/desk-writer/src/warnings.rs:44
 msgid "hidden text, which is shown"
 msgstr "slēpts teksts, kas tiek rādīts"
 
-#: crates/desk-writer/src/warnings.rs:44
+#: crates/desk-writer/src/warnings.rs:45
 msgid "font features"
 msgstr "fonta iespējas"
 
-#: crates/desk-writer/src/warnings.rs:47
+#: crates/desk-writer/src/warnings.rs:48
 msgid "Left out {what}, in {n} paragraph."
 msgid_plural "Left out {what}, in {n} paragraphs."
 msgstr[0] "Izlaists: {what}, {n} rindkopā."

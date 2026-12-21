@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Desk\n"
 "Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
-"POT-Creation-Date: 2026-12-21 20:43+0000\n"
+"POT-Creation-Date: 2026-12-21 21:14+0000\n"
 "PO-Revision-Date: 2026-12-01 06:00+0000\n"
 "Last-Translator: Claude (machine translation, to be reviewed)\n"
 "Language-Team: Lithuanian\n"
@@ -10398,7 +10398,7 @@ msgstr ""
 "Desk Writer atveria OpenDocument tekstus (.odt), Pages dokumentus (.pages) "
 "ir Word dokumentus (.docx)."
 
-#: crates/desk-writer/src/warnings.rs:17 crates/desk-writer/src/warnings.rs:74
+#: crates/desk-writer/src/warnings.rs:17 crates/desk-writer/src/warnings.rs:75
 msgid "headers"
 msgstr "puslapinės antraštės"
 
@@ -10455,38 +10455,42 @@ msgid "sheets past the first 10,000"
 msgstr "lapai po pirmųjų 10 000"
 
 #: crates/desk-writer/src/warnings.rs:33
+msgid "rows of a sheet past the first 10,000"
+msgstr "lapo eilutės po pirmųjų 10 000"
+
+#: crates/desk-writer/src/warnings.rs:34
 msgid "cells outside the tables"
 msgstr "langeliai už lentelių ribų"
 
-#: crates/desk-writer/src/warnings.rs:34
+#: crates/desk-writer/src/warnings.rs:35
 msgid "content of the kind “{name}”"
 msgstr "„{name}“ rūšies turinys"
 
-#: crates/desk-writer/src/warnings.rs:36
+#: crates/desk-writer/src/warnings.rs:37
 msgid "Left out {what} ({n})."
 msgstr "Praleista: {what} ({n})."
 
-#: crates/desk-writer/src/warnings.rs:40
+#: crates/desk-writer/src/warnings.rs:41
 msgid "image bullets, which are drawn as text bullets"
 msgstr "paveikslėlių ženklai, kurie piešiami kaip teksto ženklai"
 
-#: crates/desk-writer/src/warnings.rs:41
+#: crates/desk-writer/src/warnings.rs:42
 msgid "lines under or through words only"
 msgstr "linijos tik po žodžiais ar per žodžius"
 
-#: crates/desk-writer/src/warnings.rs:42
+#: crates/desk-writer/src/warnings.rs:43
 msgid "drop caps"
 msgstr "inicialai"
 
-#: crates/desk-writer/src/warnings.rs:43
+#: crates/desk-writer/src/warnings.rs:44
 msgid "hidden text, which is shown"
 msgstr "paslėptas tekstas, kuris rodomas"
 
-#: crates/desk-writer/src/warnings.rs:44
+#: crates/desk-writer/src/warnings.rs:45
 msgid "font features"
 msgstr "šrifto ypatybės"
 
-#: crates/desk-writer/src/warnings.rs:47
+#: crates/desk-writer/src/warnings.rs:48
 msgid "Left out {what}, in {n} paragraph."
 msgid_plural "Left out {what}, in {n} paragraphs."
 msgstr[0] "Praleista: {what}, {n} pastraipoje."

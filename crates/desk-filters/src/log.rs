@@ -44,6 +44,8 @@ pub enum Content {
     UnreadObjects,
     /// Sheets past the most a spreadsheet opens with (SF-13).
     Sheets,
+    /// Rows of a sheet with data past the most a table reads (SF-13).
+    Rows,
     /// Cells of a sheet with content outside the tables of Desk, which
     /// another program added (SF-13).
     Cells,
@@ -136,6 +138,7 @@ impl fmt::Display for Content {
             }
             Self::UnreadObjects => f.write_str("objects such as charts and embedded documents"),
             Self::Sheets => f.write_str("sheets past the first 10,000"),
+            Self::Rows => f.write_str("rows of a sheet past the first 10,000"),
             Self::Cells => f.write_str("cells outside the tables"),
             Self::Other(name) => write!(f, "content of the kind \u{201c}{name}\u{201d}"),
         }

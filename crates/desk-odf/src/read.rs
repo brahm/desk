@@ -153,8 +153,10 @@ pub fn read_streams(
         let (sheets, ranges, left_out) = crate::sheet::read_spreadsheet(spreadsheet, &paragraph);
         document.sheets = Some(sheets);
         document.named_ranges = ranges;
-        if left_out > 0 {
-            document.skipped.push(("table".to_owned(), left_out));
+        for (element, count) in [("table", left_out.sheets), ("table-row", left_out.rows)] {
+            if count > 0 {
+                document.skipped.push((element.to_owned(), count));
+            }
         }
     }
     if let Some(masters) = styles

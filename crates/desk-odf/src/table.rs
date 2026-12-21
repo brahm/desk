@@ -316,6 +316,19 @@ fn cell_has_content(c: &Element) -> bool {
     c.attr(TABLE, "style-name").is_some() || holds_data(c)
 }
 
+/// How many rows the rows of a table as written hold that have data, each
+/// as often as it repeats, in its groups and headers too.
+pub(crate) fn rows_with_data(e: &Element) -> usize {
+    e.elements()
+        .map(|child| match child.name.local.as_str() {
+            _ if child.name.ns != TABLE => 0,
+            "table-row" if row_has_content(child) => count(child, "number-rows-repeated"),
+            "table-rows" | "table-row-group" | "table-header-rows" => rows_with_data(child),
+            _ => 0,
+        })
+        .fold(0, usize::saturating_add)
+}
+
 /// Whether a row as written holds data. A style alone does not count:
 /// spreadsheets fill the sheet with rows of styled empty cells when a
 /// whole column is formatted, and such a row would keep every filler row

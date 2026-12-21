@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Desk\n"
 "Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
-"POT-Creation-Date: 2026-12-21 20:43+0000\n"
+"POT-Creation-Date: 2026-12-21 21:14+0000\n"
 "PO-Revision-Date: 2026-12-01 06:00+0000\n"
 "Last-Translator: Claude (machine translation, to be reviewed)\n"
 "Language-Team: German\n"
@@ -10436,7 +10436,7 @@ msgstr ""
 "Desk Writer öffnet OpenDocument-Texte (.odt), Pages-Dokumente (.pages) und "
 "Word-Dokumente (.docx)."
 
-#: crates/desk-writer/src/warnings.rs:17 crates/desk-writer/src/warnings.rs:74
+#: crates/desk-writer/src/warnings.rs:17 crates/desk-writer/src/warnings.rs:75
 msgid "headers"
 msgstr "Kopfzeilen"
 
@@ -10493,39 +10493,43 @@ msgid "sheets past the first 10,000"
 msgstr "Blätter nach den ersten 10.000"
 
 #: crates/desk-writer/src/warnings.rs:33
+msgid "rows of a sheet past the first 10,000"
+msgstr "Zeilen eines Blatts nach den ersten 10.000"
+
+#: crates/desk-writer/src/warnings.rs:34
 msgid "cells outside the tables"
 msgstr "Zellen außerhalb der Tabellen"
 
-#: crates/desk-writer/src/warnings.rs:34
+#: crates/desk-writer/src/warnings.rs:35
 msgid "content of the kind “{name}”"
 msgstr "Inhalt der Art „{name}“"
 
-#: crates/desk-writer/src/warnings.rs:36
+#: crates/desk-writer/src/warnings.rs:37
 msgid "Left out {what} ({n})."
 msgstr "Ausgelassen: {what} ({n})."
 
-#: crates/desk-writer/src/warnings.rs:40
+#: crates/desk-writer/src/warnings.rs:41
 msgid "image bullets, which are drawn as text bullets"
 msgstr ""
 "Bildaufzählungszeichen, die als Textaufzählungszeichen gezeichnet werden"
 
-#: crates/desk-writer/src/warnings.rs:41
+#: crates/desk-writer/src/warnings.rs:42
 msgid "lines under or through words only"
 msgstr "Linien nur unter oder durch Wörter"
 
-#: crates/desk-writer/src/warnings.rs:42
+#: crates/desk-writer/src/warnings.rs:43
 msgid "drop caps"
 msgstr "Initialen"
 
-#: crates/desk-writer/src/warnings.rs:43
+#: crates/desk-writer/src/warnings.rs:44
 msgid "hidden text, which is shown"
 msgstr "ausgeblendeter Text, der angezeigt wird"
 
-#: crates/desk-writer/src/warnings.rs:44
+#: crates/desk-writer/src/warnings.rs:45
 msgid "font features"
 msgstr "Schriftmerkmale"
 
-#: crates/desk-writer/src/warnings.rs:47
+#: crates/desk-writer/src/warnings.rs:48
 msgid "Left out {what}, in {n} paragraph."
 msgid_plural "Left out {what}, in {n} paragraphs."
 msgstr[0] "Ausgelassen: {what}, in {n} Absatz."

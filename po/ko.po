@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Desk\n"
 "Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
-"POT-Creation-Date: 2026-12-21 20:43+0000\n"
+"POT-Creation-Date: 2026-12-21 21:14+0000\n"
 "PO-Revision-Date: 2026-12-01 06:00+0000\n"
 "Last-Translator: Claude (machine translation, to be reviewed)\n"
 "Language-Team: Korean\n"
@@ -10345,7 +10345,7 @@ msgstr ""
 "Desk Writer는 OpenDocument 텍스트(.odt), Pages 문서(.pages), Word 문서(.docx)"
 "를 엽니다."
 
-#: crates/desk-writer/src/warnings.rs:17 crates/desk-writer/src/warnings.rs:74
+#: crates/desk-writer/src/warnings.rs:17 crates/desk-writer/src/warnings.rs:75
 msgid "headers"
 msgstr "머리글"
 
@@ -10402,38 +10402,42 @@ msgid "sheets past the first 10,000"
 msgstr "처음 10,000개 이후의 시트"
 
 #: crates/desk-writer/src/warnings.rs:33
+msgid "rows of a sheet past the first 10,000"
+msgstr "시트의 처음 10,000개 이후의 행"
+
+#: crates/desk-writer/src/warnings.rs:34
 msgid "cells outside the tables"
 msgstr "표 밖의 셀"
 
-#: crates/desk-writer/src/warnings.rs:34
+#: crates/desk-writer/src/warnings.rs:35
 msgid "content of the kind “{name}”"
 msgstr "“{name}” 종류의 내용"
 
-#: crates/desk-writer/src/warnings.rs:36
+#: crates/desk-writer/src/warnings.rs:37
 msgid "Left out {what} ({n})."
 msgstr "{what} 생략({n})."
 
-#: crates/desk-writer/src/warnings.rs:40
+#: crates/desk-writer/src/warnings.rs:41
 msgid "image bullets, which are drawn as text bullets"
 msgstr "이미지 글머리 기호, 텍스트 글머리 기호로 그림"
 
-#: crates/desk-writer/src/warnings.rs:41
+#: crates/desk-writer/src/warnings.rs:42
 msgid "lines under or through words only"
 msgstr "단어에만 그은 밑줄이나 취소선"
 
-#: crates/desk-writer/src/warnings.rs:42
+#: crates/desk-writer/src/warnings.rs:43
 msgid "drop caps"
 msgstr "드롭 캡"
 
-#: crates/desk-writer/src/warnings.rs:43
+#: crates/desk-writer/src/warnings.rs:44
 msgid "hidden text, which is shown"
 msgstr "숨긴 텍스트, 표시됨"
 
-#: crates/desk-writer/src/warnings.rs:44
+#: crates/desk-writer/src/warnings.rs:45
 msgid "font features"
 msgstr "글꼴 기능"
 
-#: crates/desk-writer/src/warnings.rs:47
+#: crates/desk-writer/src/warnings.rs:48
 msgid "Left out {what}, in {n} paragraph."
 msgid_plural "Left out {what}, in {n} paragraphs."
 msgstr[0] "{what} 생략, 문단 {n}개."

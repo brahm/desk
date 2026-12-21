@@ -318,34 +318,51 @@ fn sf13_ac8_ranges_past_the_used_columns_pay_for_their_tables() {
     assert!(document.objects().len() <= odf::MAX_DOCUMENT_CELLS / 10_000);
 }
 
+/// An ODS package of `content`, as another program writes one.
+fn package(content: &str) -> Vec<u8> {
+    use std::io::Write;
+    let mut file = Vec::new();
+    let mut zip = zip::ZipWriter::new(std::io::Cursor::new(&mut file));
+    let stored =
+        zip::write::SimpleFileOptions::default().compression_method(zip::CompressionMethod::Stored);
+    zip.start_file("mimetype", stored).unwrap();
+    zip.write_all(odf::SPREADSHEET_TYPE.as_bytes()).unwrap();
+    zip.start_file("content.xml", stored).unwrap();
+    zip.write_all(content.as_bytes()).unwrap();
+    zip.finish().unwrap();
+    file
+}
+
+/// How many of `content` the log of a read says were left out.
+fn left_out(log: &desk_filters::ImportLog, content: desk_filters::log::Content) -> Option<usize> {
+    let warning = desk_filters::log::Warning::Content(content);
+    log.entries()
+        .iter()
+        .find(|e| e.warning == warning)
+        .map(|e| e.count)
+}
+
+#[test]
+fn sf13_ac8_rows_past_the_most_read_are_said_to_be_left_out() {
+    let row = r#"<table:table-row><table:table-cell office:value-type="float" office:value="1"/></table:table-row>"#;
+    let content = format!(
+        r#"<office:document-content xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:table="urn:oasis:names:tc:opendocument:xmlns:table:1.0"><office:body><office:spreadsheet><table:table table:name="S">{}<table:table-row table:number-rows-repeated="1000"><table:table-cell office:value-type="float" office:value="2"/></table:table-row></table:table></office:spreadsheet></office:body></office:document-content>"#,
+        row.repeat(odf::MAX_ROWS + 500)
+    );
+    let (_, log) = desk_filters::read_ods_logged(&package(&content), "Sheet", "Table").unwrap();
+    assert_eq!(
+        left_out(&log, desk_filters::log::Content::Rows),
+        Some(1_500)
+    );
+}
+
 #[test]
 fn sf13_ac7_cells_outside_the_tables_are_said_to_be_left_out() {
     // A table of Desk over A1:B2, and two values another program typed
     // beside it and below it.
     let content = r#"<office:document-content xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:table="urn:oasis:names:tc:opendocument:xmlns:table:1.0" xmlns:desk="https://brahm.com.br/ns/desk/1.0"><office:body><office:spreadsheet><table:table table:name="S"><table:table-row><table:table-cell office:value-type="float" office:value="1"/><table:table-cell/><table:table-cell office:value-type="float" office:value="2"/></table:table-row><table:table-row><table:table-cell/></table:table-row><table:table-row><table:table-cell office:value-type="float" office:value="3"/></table:table-row></table:table><table:named-expressions><table:named-range table:name="T" table:cell-range-address="$'S'.$A$1:.$B$2" desk:table="x"/></table:named-expressions></office:spreadsheet></office:body></office:document-content>"#;
-    let source = odf::read_streams(content, None, None).unwrap();
-    let mut file = Vec::new();
-    {
-        use std::io::Write;
-        let mut zip = zip::ZipWriter::new(std::io::Cursor::new(&mut file));
-        let stored = zip::write::SimpleFileOptions::default()
-            .compression_method(zip::CompressionMethod::Stored);
-        zip.start_file("mimetype", stored).unwrap();
-        zip.write_all(odf::SPREADSHEET_TYPE.as_bytes()).unwrap();
-        zip.start_file("content.xml", stored).unwrap();
-        zip.write_all(content.as_bytes()).unwrap();
-        zip.finish().unwrap();
-    }
-    assert!(source.sheets.is_some());
-    let (_, log) = desk_filters::read_ods_logged(&file, "Sheet", "Table").unwrap();
-    let cells = log
-        .entries()
-        .iter()
-        .find(|e| {
-            e.warning == desk_filters::log::Warning::Content(desk_filters::log::Content::Cells)
-        })
-        .map(|e| e.count);
-    assert_eq!(cells, Some(2));
+    let (_, log) = desk_filters::read_ods_logged(&package(content), "Sheet", "Table").unwrap();
+    assert_eq!(left_out(&log, desk_filters::log::Content::Cells), Some(2));
 }
 
 #[test]
