@@ -16,7 +16,7 @@ mod view;
 use desk_ui::commands::{Command, Needs, Section};
 use desk_ui::gtk::glib;
 use desk_ui::i18n::n_;
-use desk_ui::{AppInfo, ContainerKind, Level, Profile, Setting};
+use desk_ui::{AppInfo, CellsMenu, ContainerKind, Level, Profile, Setting};
 
 const APP: AppInfo = AppInfo {
     id: "br.com.brahm.Desk.Tables",
@@ -98,39 +98,14 @@ const COMMANDS: &[Command] = &[
         Section::Container,
         Needs::Nothing,
     ),
-    Command::run(
-        "win.add-row-above",
-        n_("Add row above"),
-        &["<Alt>Up"],
-        Section::Container,
-        Needs::Nothing,
-    )
-    .label(n_("Add Row _Above")),
-    Command::run(
-        "win.add-row-below",
-        n_("Add row below"),
-        &["<Alt>Down"],
-        Section::Container,
-        Needs::Nothing,
-    )
-    .label(n_("Add Row _Below")),
-    Command::run(
-        "win.add-column-before",
-        n_("Add column before"),
-        &["<Alt>Left"],
-        Section::Container,
-        Needs::Nothing,
-    )
-    .label(n_("Add Column B_efore")),
-    Command::run(
-        "win.add-column-after",
-        n_("Add column after"),
-        &["<Alt>Right"],
-        Section::Container,
-        Needs::Nothing,
-    )
-    .label(n_("Add Column A_fter")),
     // The commands of the menus with no key.
+    // The item after Paste in the menu of cells, as mockup tables/66
+    // draws it (B-249).
+    Command::menu("win.paste-formula-results", n_("Paste _Formula Results")),
+    Command::menu(
+        "win.show-highlighting-rules",
+        n_("Show _Highlighting Rules…"),
+    ),
     Command::menu("win.sheets", n_("S_heets")),
     Command::menu("win.formula-bar", n_("For_mula Bar")),
     Command::menu("win.add-sheet", n_("_Sheet")),
@@ -174,6 +149,11 @@ static PROFILE: Profile = Profile {
         Setting::HeaderNamesAsLabels,
         Setting::CellSuggestions,
     ],
+    cells: CellsMenu {
+        paste: "win.paste-formula-results",
+        highlighting: true,
+        comments: true,
+    },
 };
 
 fn main() -> glib::ExitCode {
@@ -213,9 +193,8 @@ mod tests {
     #[test]
     fn nint_07_the_shortcuts_decided_for_tables_are_set() {
         let keys = |action: &str| {
-            super::COMMANDS
-                .iter()
-                .find(|c| c.action == Some(action))
+            super::PROFILE
+                .command(action)
                 .map(|c| c.keys.to_vec())
                 .unwrap_or_default()
         };
@@ -225,10 +204,10 @@ mod tests {
         // search results, are pressed by tests/ui/tables.py (B-165 AC-11).
         assert_eq!(keys("win.formula-list"), ["<Control><Shift>f"]);
         assert_eq!(keys("win.table-styles"), ["<Control><Shift>t"]);
-        assert_eq!(keys("win.add-row-above"), ["<Alt>Up"]);
-        assert_eq!(keys("win.add-row-below"), ["<Alt>Down"]);
-        assert_eq!(keys("win.add-column-before"), ["<Alt>Left"]);
-        assert_eq!(keys("win.add-column-after"), ["<Alt>Right"]);
+        assert_eq!(keys("win.table-add-row-above"), ["<Alt>Up"]);
+        assert_eq!(keys("win.table-add-row-below"), ["<Alt>Down"]);
+        assert_eq!(keys("win.table-add-column-before"), ["<Alt>Left"]);
+        assert_eq!(keys("win.table-add-column-after"), ["<Alt>Right"]);
     }
 
     #[test]

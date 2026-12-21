@@ -6,7 +6,6 @@
 //! menus of a sheet, of a table or a chart in the sidebar, and of a table
 //! on the canvas (NINT-16).
 
-use adw::prelude::*;
 use gtk::gio;
 
 use desk_ui::i18n::tr;
@@ -51,10 +50,10 @@ pub(crate) fn insert_section() -> gio::Menu {
     sheet.append_item(&PROFILE.item("win.add-sheet"));
     menu.append_section(None, &sheet);
     let table = gio::Menu::new();
-    table.append_item(&PROFILE.item_as("win.add-row-above", &tr("Row _Above")));
-    table.append_item(&PROFILE.item_as("win.add-row-below", &tr("Row _Below")));
-    table.append_item(&PROFILE.item_as("win.add-column-before", &tr("Column B_efore")));
-    table.append_item(&PROFILE.item_as("win.add-column-after", &tr("Column A_fter")));
+    table.append_item(&PROFILE.item_as("win.table-add-row-above", &tr("Row _Above")));
+    table.append_item(&PROFILE.item_as("win.table-add-row-below", &tr("Row _Below")));
+    table.append_item(&PROFILE.item_as("win.table-add-column-before", &tr("Column B_efore")));
+    table.append_item(&PROFILE.item_as("win.table-add-column-after", &tr("Column A_fter")));
     menu.append_section(None, &table);
     let other = gio::Menu::new();
     other.append_submenu(
@@ -109,40 +108,10 @@ pub(crate) fn item_menu() -> gio::Menu {
     menu
 }
 
-/// Fills `history` with Undo and Redo, each with the name of the change
-/// it takes back or brings back, as Numbers 15.4 shows it (NDOC-08).
-pub(crate) fn fill_history(history: &gio::Menu, undo: Option<&str>, redo: Option<&str>) {
-    history.remove_all();
-    history.append(Some(&desk_ui::undo_label(undo)), Some("win.undo"));
-    history.append(Some(&desk_ui::redo_label(redo)), Some("win.redo"));
-}
-
-/// The context menu of a table on the canvas (NINT-16): undo, the rows
-/// and columns, and the table itself. `history` is the section of Undo
-/// and Redo, which the window fills before the menu opens.
-pub(crate) fn table_menu(history: &gio::Menu) -> gio::Menu {
-    let menu = gio::Menu::new();
-    if history.n_items() == 0 {
-        fill_history(history, None, None);
-    }
-    menu.append_section(None, history);
-    let rows = gio::Menu::new();
-    rows.append_item(&PROFILE.item("win.add-row-above"));
-    rows.append_item(&PROFILE.item("win.add-row-below"));
-    rows.append_item(&PROFILE.item("win.add-column-before"));
-    rows.append_item(&PROFILE.item("win.add-column-after"));
-    menu.append_section(None, &rows);
-    let table = gio::Menu::new();
-    table.append_item(&PROFILE.item("win.show-table-name"));
-    table.append_item(&PROFILE.item("win.show-in-inspector"));
-    table.append_item(&PROFILE.item_as("win.delete-item", &tr("_Delete Table")));
-    menu.append_section(None, &table);
-    menu
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
+    use adw::prelude::*;
 
     /// The menus of a window of Desk Tables, with what it adds, and its
     /// own: each menu that GTK shows together, with the label of the
@@ -163,16 +132,7 @@ mod tests {
         add("Add Sheet", add_sheet_menu());
         add("sheet", sheet_menu());
         add("item", item_menu());
-        for (undo, redo) in [
-            (None, None),
-            (Some("Typing"), None),
-            (None, Some("Typing")),
-            (Some("Typing"), Some("Typing")),
-        ] {
-            let history = gio::Menu::new();
-            fill_history(&history, undo, redo);
-            add("table", table_menu(&history));
-        }
+        add("cells", desk_ui::cells_menu(&crate::PROFILE));
         add("data format", crate::bars::data_format_menu());
         add("more", crate::bars::more_menu());
         add("functions", crate::bars::function_menu());
@@ -212,24 +172,5 @@ mod tests {
             "not in the register:\n{}",
             missing.join("\n")
         );
-    }
-
-    #[test]
-    fn ndoc_08_undo_and_redo_name_the_change() {
-        let history = gio::Menu::new();
-        fill_history(&history, Some("Rename Table"), None);
-        let label = |index| {
-            history
-                .item_attribute_value(index, "label", None)
-                .and_then(|v| v.get::<String>())
-                .unwrap_or_default()
-        };
-        assert_eq!(label(0), "_Undo Rename Table");
-        assert_eq!(label(1), "_Redo");
-        // Filling again replaces the two items.
-        fill_history(&history, None, Some("Typing"));
-        assert_eq!(history.n_items(), 2);
-        assert_eq!(label(0), "_Undo");
-        assert_eq!(label(1), "_Redo Typing");
     }
 }

@@ -724,7 +724,7 @@ msgstr "Adaugă un rând dedesubt"
 
 #: crates/desk-tables/src/main.rs:115
 msgid "Add Row _Below"
-msgstr "_Adaugă rând dedesubt"
+msgstr "Adaugă _rând dedesubt"
 
 #: crates/desk-tables/src/main.rs:118
 #, fuzzy
@@ -863,9 +863,6 @@ msgstr "Foaie _goală"
 msgid "_Duplicate"
 msgstr "Du_plică"
 
-#: crates/desk-tables/src/menus.rs:138
-msgid "_Delete Table"
-msgstr "Ș_terge tabelul"
 
 #: crates/desk-ui/src/access.rs:38 crates/desk-ui/src/inspector.rs:78
 msgctxt "inspector title"
@@ -10587,3 +10584,39 @@ msgstr ""
 #: crates/desk-ui/src/window.rs
 msgid "Add _Bookmark"
 msgstr ""
+
+#: crates/desk-ui/src/commands.rs:1146
+msgid "_Delete Row"
+msgstr "Șt_erge rândul"
+
+#: crates/desk-ui/src/commands.rs:1163
+msgid "Delete Co_lumn"
+msgstr "Șter_ge coloana"
+
+#: crates/desk-ui/src/commands.rs:1164
+msgid "C_lear"
+msgstr "_Golire"
+
+#: crates/desk-ui/src/commands.rs:1164
+msgid "Clear All"
+msgstr "Golește tot"
+
+#: crates/desk-ui/src/commands.rs:1165
+msgid "Sort _Ascending"
+msgstr "_Sortează crescător"
+
+#: crates/desk-ui/src/commands.rs:1166
+msgid "Sort _Descending"
+msgstr "S_ortează descrescător"
+
+#: crates/desk-tables/src/main.rs:104
+msgid "Paste _Formula Results"
+msgstr "_Lipește rezultatele formulelor"
+
+#: crates/desk-tables/src/main.rs:107
+msgid "Show _Highlighting Rules…"
+msgstr "Arată reg_ulile de evidențiere…"
+
+#: crates/desk-ui/src/window.rs:6421
+msgid "Auto_fill Cells"
+msgstr "_Completează automat celulele"

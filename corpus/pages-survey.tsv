@@ -1064,13 +1064,13 @@ PS-1035	Context: shape point	Join, Split Path, Close Path	-	In	OBJ-10	-	absent	s
 PS-1036	Context: shape point	Notice at the foot of the window that explains the editing of points, with a close button	-	In	OBJ-10	-	unchecked	none	B-133	Not probed
 PS-1037	Context: line	The same items as the shape	-	In	OBJ-08	As the shape	moved	test	-	-
 PS-1038	Context: table cell	Repeat Header Rows on Each Page	-	In	TAB-12	Table tab > Repeat Header Rows on Each Page	moved	test	-	-
-PS-1039	Context: table cell	Add Row Above, Add Row Below	-	In	TAB-10	-	absent	screen	B-122	The actions exist; no menu, button or key reaches them in Writer (W128 is marked Done)
-PS-1040	Context: table cell	Add Column Before, Add Column After	-	In	TAB-10	-	absent	screen	B-122	See Add Row Above
-PS-1041	Context: table cell	Delete Row, Delete Column	-	In	TAB-11	-	absent	screen	B-122	See Add Row Above; the Rows and Columns fields of the Table tab only change the count at the end
+PS-1039	Context: table cell	Add Row Above, Add Row Below	-	In	TAB-10	Context menu > Add Row Above, Add Row Below (Alt+Up, Alt+Down)	same	test	-	The menu of cells shared by the three apps reaches the actions, with the keys of Pages (B-249, D-094)
+PS-1040	Context: table cell	Add Column Before, Add Column After	-	In	TAB-10	Context menu > Add Column Before, Add Column After (Alt+Left, Alt+Right)	same	test	-	See Add Row Above
+PS-1041	Context: table cell	Delete Row, Delete Column	-	In	TAB-11	Context menu > Delete Row, Delete Column	same	test	-	See Add Row Above; the Rows and Columns fields of the Table tab only change the count at the end
 PS-1042	Context: table cell	Merge Cells	-	In	TAB-23	Table tab > Merge	moved	test	-	-
 PS-1043	Context: table cell	Unmerge Cells	-	In	TAB-24	-	absent	screen	B-122	The action exists; nothing reaches it (W131 is marked Done)
 PS-1044	Context: table cell	Cut, Copy, Paste, Paste and Match Style	-	In	TAB-26	Cut, Copy, Paste, Paste and Match Style	same	test	-	-
-PS-1045	Context: table cell	Clear All	-	In	TAB-16	Delete key clears the cells	differs	screen	B-122	No Clear All command; the action table-clear-cells has no control
+PS-1045	Context: table cell	Clear All	-	In	TAB-16	Context menu > Clear	by decision	test	-	Named Clear, as mockup tables/66 names it (D-094); Search Commands finds Clear All too
 PS-1046	Context: table cell	Wrap Text	-	In	TAB-20	Cell tab > Wrap Text in Cell	moved	test	-	-
 PS-1047	Context: column bar	Sort Ascending, Sort Descending	-	In	TAB-15	Table tab > Sort (ascending only)	differs	code	B-122	Code (table_pane.rs): the button sorts ascending; Sort Descending has no control; there is no column bar
 PS-1048	Context: column bar	Add Column Before, Add Column After, Delete Column	-	In	TAB-10 TAB-11	-	absent	screen	B-122	Desk has no column bar

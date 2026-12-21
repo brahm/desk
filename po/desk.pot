@@ -855,9 +855,6 @@ msgstr ""
 msgid "_Duplicate"
 msgstr ""
 
-#: crates/desk-tables/src/menus.rs:138
-msgid "_Delete Table"
-msgstr ""
 
 #: crates/desk-ui/src/access.rs:38 crates/desk-ui/src/inspector.rs:78
 msgctxt "inspector title"
@@ -10291,4 +10288,40 @@ msgstr ""
 
 #: crates/desk-ui/src/window.rs
 msgid "Add _Bookmark"
+msgstr ""
+
+#: crates/desk-ui/src/commands.rs:1146
+msgid "_Delete Row"
+msgstr ""
+
+#: crates/desk-ui/src/commands.rs:1163
+msgid "Delete Co_lumn"
+msgstr ""
+
+#: crates/desk-ui/src/commands.rs:1164
+msgid "C_lear"
+msgstr ""
+
+#: crates/desk-ui/src/commands.rs:1164
+msgid "Clear All"
+msgstr ""
+
+#: crates/desk-ui/src/commands.rs:1165
+msgid "Sort _Ascending"
+msgstr ""
+
+#: crates/desk-ui/src/commands.rs:1166
+msgid "Sort _Descending"
+msgstr ""
+
+#: crates/desk-tables/src/main.rs:104
+msgid "Paste _Formula Results"
+msgstr ""
+
+#: crates/desk-tables/src/main.rs:107
+msgid "Show _Highlighting Rules…"
+msgstr ""
+
+#: crates/desk-ui/src/window.rs:6421
+msgid "Auto_fill Cells"
 msgstr ""

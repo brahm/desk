@@ -732,7 +732,7 @@ msgstr "Añadir una columna antes"
 
 #: crates/desk-tables/src/main.rs:123
 msgid "Add Column B_efore"
-msgstr "Añadir columna _antes"
+msgstr "A_ñadir columna antes"
 
 #: crates/desk-tables/src/main.rs:126
 #, fuzzy
@@ -741,7 +741,7 @@ msgstr "Añadir una columna después"
 
 #: crates/desk-tables/src/main.rs:131
 msgid "Add Column A_fter"
-msgstr "Añadir _columna después"
+msgstr "Añadi_r columna después"
 
 #: crates/desk-tables/src/main.rs:133
 msgid "S_heets"
@@ -862,9 +862,6 @@ msgstr "Hoja en _blanco"
 msgid "_Duplicate"
 msgstr "_Duplicar"
 
-#: crates/desk-tables/src/menus.rs:138
-msgid "_Delete Table"
-msgstr "Eliminar _tabla"
 
 #: crates/desk-ui/src/access.rs:38 crates/desk-ui/src/inspector.rs:78
 msgctxt "inspector title"
@@ -10572,3 +10569,39 @@ msgstr ""
 #: crates/desk-ui/src/window.rs
 msgid "Add _Bookmark"
 msgstr ""
+
+#: crates/desk-ui/src/commands.rs:1146
+msgid "_Delete Row"
+msgstr "Eliminar _fila"
+
+#: crates/desk-ui/src/commands.rs:1163
+msgid "Delete Co_lumn"
+msgstr "Eli_minar columna"
+
+#: crates/desk-ui/src/commands.rs:1164
+msgid "C_lear"
+msgstr "_Vaciar"
+
+#: crates/desk-ui/src/commands.rs:1164
+msgid "Clear All"
+msgstr "Borrar todo"
+
+#: crates/desk-ui/src/commands.rs:1165
+msgid "Sort _Ascending"
+msgstr "Ordenar de forma _ascendente"
+
+#: crates/desk-ui/src/commands.rs:1166
+msgid "Sort _Descending"
+msgstr "Ordenar de _forma descendente"
+
+#: crates/desk-tables/src/main.rs:104
+msgid "Paste _Formula Results"
+msgstr "Pegar _resultados de fórmulas"
+
+#: crates/desk-tables/src/main.rs:107
+msgid "Show _Highlighting Rules…"
+msgstr "Mo_strar reglas de resaltado…"
+
+#: crates/desk-ui/src/window.rs:6421
+msgid "Auto_fill Cells"
+msgstr "A_utorrellenar celdas"

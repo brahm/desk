@@ -54,6 +54,33 @@ pub struct Profile {
     /// The rows and the pages of the Preferences that only this app has
     /// (B-153 AC-1).
     pub settings: &'static [Setting],
+    /// What its menu of cells has beside what the three apps share
+    /// (B-249).
+    pub cells: CellsMenu,
+}
+
+/// What the context menu of cells of an app has beside what the three
+/// apps share, as mockup `tables/66-menu-context` draws it (B-249).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct CellsMenu {
+    /// The item after Paste: Paste and Match Style, as Pages has it
+    /// (PS-1044), or Paste Formula Results, as the mockup draws.
+    pub paste: &'static str,
+    /// Whether it has Show Highlighting Rules… after the sorts.
+    pub highlighting: bool,
+    /// Whether it has Add Comment: Desk Slides has comments on text with
+    /// phase C3 (S158).
+    pub comments: bool,
+}
+
+impl CellsMenu {
+    /// The menu of cells of an app whose documents are text: Paste and
+    /// Match Style, and comments.
+    pub const TEXT: Self = Self {
+        paste: "win.paste-match-style",
+        highlighting: false,
+        comments: true,
+    };
 }
 
 impl Profile {
@@ -86,6 +113,10 @@ pub(crate) mod tests {
             },
             area: None,
             settings: &[],
+            cells: CellsMenu {
+                comments: !matches!(container, ContainerKind::Slides),
+                ..CellsMenu::TEXT
+            },
         }
     }
 

@@ -4403,7 +4403,7 @@ impl DocumentWindow {
                 [
                     (tr("Main Menu"), main),
                     (tr("Main Menu"), header::more_commands(opens)),
-                    (tr("Edit"), undo_menu(this.editor().as_ref())),
+                    (tr("Edit"), undo_menu(this.history())),
                     (tr("Edit"), edit_menu()),
                     (tr("Format"), format_menu()),
                     (tr("Arrange"), objects::arrange_menu()),
@@ -6150,6 +6150,19 @@ impl DocumentWindow {
         *self.context_popover.borrow_mut() = Some(popover);
     }
 
+    /// The names of the changes that Undo takes back and Redo brings
+    /// back: those of the text editor, or of the area of the app (D-093).
+    fn history(&self) -> (Option<String>, Option<String>) {
+        if let Some(area) = &self.area {
+            return area.history();
+        }
+        let editor = self.editor();
+        (
+            editor.as_ref().and_then(TextEditor::undo_name),
+            editor.as_ref().and_then(TextEditor::redo_name),
+        )
+    }
+
     /// Opens at `(x, y)` the context menu of what is selected, filled for
     /// it (B-168 AC-12).
     fn open_context_menu(
@@ -6178,7 +6191,7 @@ impl DocumentWindow {
                 }
                 menu.menu
             }
-            ContextKind::Cells => cells_menu(slides),
+            ContextKind::Cells => cells_menu(self.profile),
             ContextKind::Objects => objects_menu(&state),
             ContextKind::Page => page_menu(slides),
         };
@@ -6363,28 +6376,60 @@ fn fill_change(menu: &gio::Menu, editor: Option<&TextEditor>) {
     }
 }
 
-/// The context menu of cells of a table, as screen `66-menu-context` of
-/// Desk Tables draws it, with what tables in text have (PS-1038 to
-/// PS-1046): the rows and columns come with B-122.
-fn cells_menu(slides: bool) -> gio::Menu {
-    let edit = gio::Menu::new();
-    edit.append_item(&commands::item("win.cut"));
-    edit.append_item(&commands::item("win.copy"));
-    edit.append_item(&commands::item("win.paste"));
-    edit.append_item(&commands::item("win.paste-match-style"));
-    let cells = gio::Menu::new();
-    cells.append_item(&commands::item("win.table-merge-cells"));
-    cells.append_item(&commands::item("win.table-fill-down"));
-    cells.append_item(&commands::item("win.table-fill-right"));
+/// The context menu of cells of a table in the three apps, as screen
+/// `66-menu-context` of Desk Tables draws it, with what the profile of the
+/// app adds (B-249, PS-1038 to PS-1046). An item whose command the app
+/// does not have yet shows off.
+pub fn cells_menu(profile: &Profile) -> gio::Menu {
+    let own = profile.cells;
+    let section = |actions: &[&str]| {
+        let section = gio::Menu::new();
+        for action in actions {
+            section.append_item(&profile.item(action));
+        }
+        section
+    };
     let menu = gio::Menu::new();
-    menu.append_section(None, &edit);
+    menu.append_section(
+        None,
+        &section(&[
+            "win.cut",
+            "win.copy",
+            "win.paste",
+            own.paste,
+            "win.table-clear-cells",
+        ]),
+    );
+    menu.append_section(
+        None,
+        &section(&[
+            "win.table-add-row-above",
+            "win.table-add-row-below",
+            "win.table-delete-row",
+        ]),
+    );
+    menu.append_section(
+        None,
+        &section(&[
+            "win.table-add-column-before",
+            "win.table-add-column-after",
+            "win.table-delete-column",
+        ]),
+    );
+    let cells = section(&["win.table-merge-cells"]);
+    cells.append_submenu(
+        Some(&tr("Auto_fill Cells")),
+        &section(&["win.table-fill-down", "win.table-fill-right"]),
+    );
     menu.append_section(None, &cells);
-    if !slides {
+    let mut sort = vec!["win.table-sort-ascending", "win.table-sort-descending"];
+    if own.highlighting {
+        sort.push("win.show-highlighting-rules");
+    }
+    menu.append_section(None, &section(&sort));
+    if own.comments {
         let comment = gio::Menu::new();
-        comment.append_item(&commands::item_as(
-            "win.insert-comment",
-            &tr("_Add Comment"),
-        ));
+        comment.append_item(&profile.item_as("win.insert-comment", &tr("_Add Comment")));
         menu.append_section(None, &comment);
     }
     menu
@@ -6719,10 +6764,8 @@ pub(crate) fn format_menu() -> gio::Menu {
 /// Undo and Redo with the name of the change, as Edit of Pages shows
 /// them (DOC-12), for the command search: GNOME has no Edit menu, and the
 /// context menus have no Undo (D-091, B-248).
-fn undo_menu(editor: Option<&TextEditor>) -> gio::Menu {
+fn undo_menu((undo, redo): (Option<String>, Option<String>)) -> gio::Menu {
     let menu = gio::Menu::new();
-    let undo = editor.and_then(TextEditor::undo_name);
-    let redo = editor.and_then(TextEditor::redo_name);
     menu.append_item(&commands::item_as(
         "win.undo",
         &crate::undo_label(undo.as_deref()),
@@ -7169,7 +7212,8 @@ mod tests {
         let text = context_menu(false, &gio::Menu::new()).menu;
         assert!(has(&text, "win.paste-match-style") && has(&text, "win.insert-comment"));
         assert!(!has(&text, "win.undo") && !has(&text, "win.duplicate-objects"));
-        let cells = cells_menu(false);
+        const PAGES: Profile = crate::profile::tests::profile("Pages", crate::ContainerKind::Pages);
+        let cells = cells_menu(&PAGES);
         assert!(has(&cells, "win.table-merge-cells") && has(&cells, "win.cut"));
         let shapes = commands::State {
             shapes: 1,
@@ -7222,6 +7266,48 @@ mod tests {
     }
 
     #[test]
+    fn ndoc_08_search_commands_name_the_change_of_an_area() {
+        // Desk Tables names its changes, as Numbers does in Edit > Undo;
+        // the window reads them from its area (B-249, D-093).
+        let menu = undo_menu((Some("Rename Table".to_owned()), None));
+        let label = |i| {
+            menu.item_attribute_value(i, "label", Some(glib::VariantTy::STRING))
+                .and_then(|v| v.get::<String>())
+        };
+        assert_eq!(label(0).as_deref(), Some("_Undo Rename Table"));
+        assert_eq!(label(1).as_deref(), Some("_Redo"));
+    }
+
+    #[test]
+    fn b249_ac2_one_menu_of_cells_with_what_each_profile_adds() {
+        let has = |menu: &gio::Menu, action: &str| {
+            actions_of(menu.upcast_ref()).iter().any(|a| a == action)
+        };
+        const PAGES: Profile = crate::profile::tests::profile("Pages", crate::ContainerKind::Pages);
+        const SLIDES: Profile =
+            crate::profile::tests::profile("Slides", crate::ContainerKind::Slides);
+        let pages = cells_menu(&PAGES);
+        let slides = cells_menu(&SLIDES);
+        for menu in [&pages, &slides] {
+            assert!(has(menu, "win.paste-match-style") && has(menu, "win.table-add-row-above"));
+            assert!(has(menu, "win.table-fill-down") && has(menu, "win.table-sort-descending"));
+            assert!(!has(menu, "win.show-highlighting-rules"));
+        }
+        // Desk Slides has comments with phase C3 (S158).
+        assert!(has(&pages, "win.insert-comment") && !has(&slides, "win.insert-comment"));
+        // Every item is a command of the register, and the keys of rows
+        // and columns are those of iWork (NS-0112 to NS-0115). The tables
+        // of text reach the rows, the columns and Clear by it (PS-1039,
+        // PS-1040, PS-1041, PS-1045), as those of a sheet do (NS-1113).
+        assert!(commands::unregistered(&PAGES, pages.upcast_ref()).is_empty());
+        assert!(commands::problems(&PAGES).is_empty());
+        assert_eq!(
+            PAGES.command("win.table-add-row-above").map(|c| c.keys),
+            Some(&["<Alt>Up"][..])
+        );
+    }
+
+    #[test]
     fn b248_search_commands_name_the_change_undo_takes_back() {
         // Pages names the change in Edit > Undo (DOC-12, PS-0046); Desk
         // has no Edit menu, so Search Commands names it.
@@ -7244,9 +7330,9 @@ mod tests {
                     })
                     .collect()
             };
-            let before = labels(undo_menu(Some(&editor)));
+            let before = labels(undo_menu(document.history()));
             editor.replace_selection("Typing", "x");
-            let typed = labels(undo_menu(Some(&editor)));
+            let typed = labels(undo_menu(document.history()));
             document.window().destroy();
             (before, typed)
         });

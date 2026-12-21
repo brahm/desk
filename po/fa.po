@@ -861,9 +861,6 @@ msgstr "برگهٔ خالی (_B)"
 msgid "_Duplicate"
 msgstr "تکثیر (_D)"
 
-#: crates/desk-tables/src/menus.rs:138
-msgid "_Delete Table"
-msgstr "حذف جدول (_D)"
 
 #: crates/desk-ui/src/access.rs:38 crates/desk-ui/src/inspector.rs:78
 msgctxt "inspector title"
@@ -10524,3 +10521,39 @@ msgstr ""
 #: crates/desk-ui/src/window.rs
 msgid "Add _Bookmark"
 msgstr ""
+
+#: crates/desk-ui/src/commands.rs:1146
+msgid "_Delete Row"
+msgstr "حذف ردیف (_D)"
+
+#: crates/desk-ui/src/commands.rs:1163
+msgid "Delete Co_lumn"
+msgstr "حذف ستون (_L)"
+
+#: crates/desk-ui/src/commands.rs:1164
+msgid "C_lear"
+msgstr "پاک‌سازی (_L)"
+
+#: crates/desk-ui/src/commands.rs:1164
+msgid "Clear All"
+msgstr "پاک کردن همه"
+
+#: crates/desk-ui/src/commands.rs:1165
+msgid "Sort _Ascending"
+msgstr "مرتب‌سازی صعودی (_A)"
+
+#: crates/desk-ui/src/commands.rs:1166
+msgid "Sort _Descending"
+msgstr "مرتب‌سازی نزولی (_D)"
+
+#: crates/desk-tables/src/main.rs:104
+msgid "Paste _Formula Results"
+msgstr "چسباندن نتایج فرمول‌ها (_F)"
+
+#: crates/desk-tables/src/main.rs:107
+msgid "Show _Highlighting Rules…"
+msgstr "نمایش قواعد برجسته‌سازی… (_H)"
+
+#: crates/desk-ui/src/window.rs:6421
+msgid "Auto_fill Cells"
+msgstr "پر کردن خودکار خانه‌ها (_F)"

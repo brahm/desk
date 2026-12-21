@@ -739,7 +739,7 @@ msgstr "Tambah kolom sesudah"
 
 #: crates/desk-tables/src/main.rs:131
 msgid "Add Column A_fter"
-msgstr "Tambah _Kolom Sesudah"
+msgstr "Tambah Kolom _Sesudah"
 
 #: crates/desk-tables/src/main.rs:133
 msgid "S_heets"
@@ -860,9 +860,6 @@ msgstr "Lembar _Kosong"
 msgid "_Duplicate"
 msgstr "_Duplikat"
 
-#: crates/desk-tables/src/menus.rs:138
-msgid "_Delete Table"
-msgstr "_Hapus Tabel"
 
 #: crates/desk-ui/src/access.rs:38 crates/desk-ui/src/inspector.rs:78
 msgctxt "inspector title"
@@ -10537,3 +10534,39 @@ msgstr ""
 #: crates/desk-ui/src/window.rs
 msgid "Add _Bookmark"
 msgstr ""
+
+#: crates/desk-ui/src/commands.rs:1146
+msgid "_Delete Row"
+msgstr "_Hapus Baris"
+
+#: crates/desk-ui/src/commands.rs:1163
+msgid "Delete Co_lumn"
+msgstr "Hap_us Kolom"
+
+#: crates/desk-ui/src/commands.rs:1164
+msgid "C_lear"
+msgstr "Koso_ngkan"
+
+#: crates/desk-ui/src/commands.rs:1164
+msgid "Clear All"
+msgstr "Bersihkan Semua"
+
+#: crates/desk-ui/src/commands.rs:1165
+msgid "Sort _Ascending"
+msgstr "U_rutkan Menaik"
+
+#: crates/desk-ui/src/commands.rs:1166
+msgid "Sort _Descending"
+msgstr "Urutkan M_enurun"
+
+#: crates/desk-tables/src/main.rs:104
+msgid "Paste _Formula Results"
+msgstr "Tempe_l Hasil Rumus"
+
+#: crates/desk-tables/src/main.rs:107
+msgid "Show _Highlighting Rules…"
+msgstr "Tampilkan Aturan Pen_yorotan…"
+
+#: crates/desk-ui/src/window.rs:6421
+msgid "Auto_fill Cells"
+msgstr "Isi Otomatis _Sel"

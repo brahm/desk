@@ -1125,6 +1125,45 @@ pub const SHARED: &[Command] = &[
     .when(When::OnlyShapes),
     Command::menu("win.unmask", n_("Un_mask")).when(When::Masked),
     // Format > Table of Pages 16.0, which the Table pane runs today.
+    // Option and an arrow add a row or a column in Pages, Numbers and
+    // Keynote 16.0 (NS-0112 to NS-0115).
+    Command::run(
+        "win.table-add-row-above",
+        n_("Add row above"),
+        &["<Alt>Up"],
+        Container,
+        Nothing,
+    )
+    .label(n_("Add Row _Above")),
+    Command::run(
+        "win.table-add-row-below",
+        n_("Add row below"),
+        &["<Alt>Down"],
+        Container,
+        Nothing,
+    )
+    .label(n_("Add Row _Below")),
+    Command::menu("win.table-delete-row", n_("_Delete Row")),
+    Command::run(
+        "win.table-add-column-before",
+        n_("Add column before"),
+        &["<Alt>Left"],
+        Container,
+        Nothing,
+    )
+    .label(n_("Add Column B_efore")),
+    Command::run(
+        "win.table-add-column-after",
+        n_("Add column after"),
+        &["<Alt>Right"],
+        Container,
+        Nothing,
+    )
+    .label(n_("Add Column A_fter")),
+    Command::menu("win.table-delete-column", n_("Delete Co_lumn")),
+    Command::menu("win.table-clear-cells", n_("C_lear")).iwork(n_("Clear All")),
+    Command::menu("win.table-sort-ascending", n_("Sort _Ascending")),
+    Command::menu("win.table-sort-descending", n_("Sort _Descending")),
     Command::menu("win.table-merge-cells", n_("_Merge Cells")).when(When::Merge),
     Command::menu("win.table-fill-down", n_("Autofill _Down")).when(When::FillDown),
     Command::menu("win.table-fill-right", n_("Autofill _Right")).when(When::FillRight),

@@ -724,7 +724,7 @@ msgstr "Προσθήκη γραμμής κάτω"
 
 #: crates/desk-tables/src/main.rs:115
 msgid "Add Row _Below"
-msgstr "Προσθήκη γραμμής _κάτω"
+msgstr "Προσθήκη _γραμμής κάτω"
 
 #: crates/desk-tables/src/main.rs:118
 #, fuzzy
@@ -733,7 +733,7 @@ msgstr "Προσθήκη στήλης πριν"
 
 #: crates/desk-tables/src/main.rs:123
 msgid "Add Column B_efore"
-msgstr "Προσθήκη _στήλης πριν"
+msgstr "Π_ροσθήκη στήλης πριν"
 
 #: crates/desk-tables/src/main.rs:126
 #, fuzzy
@@ -863,9 +863,6 @@ msgstr "_Κενό φύλλο"
 msgid "_Duplicate"
 msgstr "_Διπλότυπο"
 
-#: crates/desk-tables/src/menus.rs:138
-msgid "_Delete Table"
-msgstr "_Διαγραφή πίνακα"
 
 #: crates/desk-ui/src/access.rs:38 crates/desk-ui/src/inspector.rs:78
 msgctxt "inspector title"
@@ -10596,3 +10593,39 @@ msgstr ""
 #: crates/desk-ui/src/window.rs
 msgid "Add _Bookmark"
 msgstr ""
+
+#: crates/desk-ui/src/commands.rs:1146
+msgid "_Delete Row"
+msgstr "_Διαγραφή γραμμής"
+
+#: crates/desk-ui/src/commands.rs:1163
+msgid "Delete Co_lumn"
+msgstr "Δ_ιαγραφή στήλης"
+
+#: crates/desk-ui/src/commands.rs:1164
+msgid "C_lear"
+msgstr "_Εκκαθάριση"
+
+#: crates/desk-ui/src/commands.rs:1164
+msgid "Clear All"
+msgstr "Εκκαθάριση όλων"
+
+#: crates/desk-ui/src/commands.rs:1165
+msgid "Sort _Ascending"
+msgstr "_Ταξινόμηση με αύξουσα σειρά"
+
+#: crates/desk-ui/src/commands.rs:1166
+msgid "Sort _Descending"
+msgstr "Ταξινόμηση με _φθίνουσα σειρά"
+
+#: crates/desk-tables/src/main.rs:104
+msgid "Paste _Formula Results"
+msgstr "Επικόλληση _αποτελεσμάτων τύπων"
+
+#: crates/desk-tables/src/main.rs:107
+msgid "Show _Highlighting Rules…"
+msgstr "Εμφ_άνιση κανόνων επισήμανσης…"
+
+#: crates/desk-ui/src/window.rs:6421
+msgid "Auto_fill Cells"
+msgstr "_Αυτόματη συμπλήρωση κελιών"

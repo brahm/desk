@@ -732,7 +732,7 @@ msgstr "Apondre una colomna abans"
 
 #: crates/desk-tables/src/main.rs:123
 msgid "Add Column B_efore"
-msgstr "Apondre una colomna _abans"
+msgstr "Apondre _una colomna abans"
 
 #: crates/desk-tables/src/main.rs:126
 #, fuzzy
@@ -741,7 +741,7 @@ msgstr "Apondre una colomna aprèp"
 
 #: crates/desk-tables/src/main.rs:131
 msgid "Add Column A_fter"
-msgstr "Apondre una colomna a_prèp"
+msgstr "Apondre una _colomna aprèp"
 
 #: crates/desk-tables/src/main.rs:133
 msgid "S_heets"
@@ -862,9 +862,6 @@ msgstr "Fuèlh _void"
 msgid "_Duplicate"
 msgstr "_Duplicar"
 
-#: crates/desk-tables/src/menus.rs:138
-msgid "_Delete Table"
-msgstr "_Suprimir la taula"
 
 #: crates/desk-ui/src/access.rs:38 crates/desk-ui/src/inspector.rs:78
 msgctxt "inspector title"
@@ -10581,3 +10578,39 @@ msgstr ""
 #: crates/desk-ui/src/window.rs
 msgid "Add _Bookmark"
 msgstr ""
+
+#: crates/desk-ui/src/commands.rs:1146
+msgid "_Delete Row"
+msgstr "_Suprimir la linha"
+
+#: crates/desk-ui/src/commands.rs:1163
+msgid "Delete Co_lumn"
+msgstr "Sup_rimir la colomna"
+
+#: crates/desk-ui/src/commands.rs:1164
+msgid "C_lear"
+msgstr "Escafa_r"
+
+#: crates/desk-ui/src/commands.rs:1164
+msgid "Clear All"
+msgstr "Escafar tot"
+
+#: crates/desk-ui/src/commands.rs:1165
+msgid "Sort _Ascending"
+msgstr "_Triar per òrdre creissent"
+
+#: crates/desk-ui/src/commands.rs:1166
+msgid "Sort _Descending"
+msgstr "Triar per _òrdre descreissent"
+
+#: crates/desk-tables/src/main.rs:104
+msgid "Paste _Formula Results"
+msgstr "Pe_gar los resultats de las formulas"
+
+#: crates/desk-tables/src/main.rs:107
+msgid "Show _Highlighting Rules…"
+msgstr "_Mostrar las règlas de subrebrilhança…"
+
+#: crates/desk-ui/src/window.rs:6421
+msgid "Auto_fill Cells"
+msgstr "Emplenar automaticament las _cèlas"

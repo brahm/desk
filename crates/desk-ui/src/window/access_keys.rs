@@ -153,7 +153,16 @@ fn menus() -> Vec<(String, gio::MenuModel)> {
             ..Default::default()
         };
         let kinds: [(&str, &dyn Fn() -> gio::Menu); 3] = [
-            ("cells", &|| cells_menu(slides)),
+            ("cells", &|| {
+                cells_menu(&crate::profile::tests::profile(
+                    "App",
+                    if slides {
+                        crate::ContainerKind::Slides
+                    } else {
+                        crate::ContainerKind::Pages
+                    },
+                ))
+            }),
             ("objects", &|| objects_menu(&every)),
             ("page", &|| page_menu(slides)),
         ];
