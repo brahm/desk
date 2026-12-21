@@ -12,6 +12,9 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Recorded the readings of the web video and the movie on the Mac (B-134, B-157) (#491)
+* Recorded that the maker confirmed D-091 (#490)
+* Gave each kind of selection its context menu (B-168, D-091) (#489)
 * Tried the scroll zoom of Desk Slides (KS-1158) (#488)
 * Turned Mail Merge, its fields and New Style from Selection off as Pages does (B-135, D-090) (#487)
 * Recorded the readings of iWork 16.0 on the Mac of 20 December (B-134, B-157, B-135) (#486)
