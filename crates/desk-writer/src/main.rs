@@ -62,6 +62,7 @@ static PROFILE: Profile = Profile {
         Setting::InvisiblesColor,
         Setting::ScreenView,
     ],
+    comments: true,
     cells: CellsMenu::TEXT,
 };
 

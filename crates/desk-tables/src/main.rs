@@ -219,10 +219,10 @@ static PROFILE: Profile = Profile {
         Setting::HeaderNamesAsLabels,
         Setting::CellSuggestions,
     ],
+    comments: true,
     cells: CellsMenu {
         paste: "win.paste-formula-results",
         highlighting: true,
-        comments: true,
     },
 };
 

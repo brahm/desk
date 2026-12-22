@@ -23,20 +23,12 @@ use adw::prelude::*;
 use gtk::{gdk, gio, glib};
 
 use super::DocumentWindow;
+use crate::app_area::SidebarPage;
 use crate::editing::TextEditor;
+use crate::find::SearchSidebar;
 use crate::formatting::{self, EditorOf};
 use crate::i18n::{tr, trc};
-
-/// The pages of the navigation sidebar of Desk Slides, and the actions
-/// that show them (KGNM-13): the navigator takes the actions of the page
-/// thumbnails of Desk Writer.
-pub(super) const NAV_PAGES: [(&str, &str); 5] = [
-    ("pages", "thumbnails"),
-    ("topics", "slide-outline"),
-    ("masters", "masters"),
-    ("comments", "comments"),
-    ("search", "search"),
-];
+use crate::nav_sidebar;
 
 /// The actions of Desk Slides that need a presentation.
 pub(super) const ACTIONS: [&str; 11] = [
@@ -54,7 +46,7 @@ pub(super) const ACTIONS: [&str; 11] = [
 ];
 
 /// The width of the outline in the sidebar, in pixels.
-pub(super) const TOPICS_WIDTH: f64 = 248.0;
+const TOPICS_WIDTH: f64 = 248.0;
 
 /// The width of a slide on the light table, in pixels: the smallest, the
 /// largest and the first (KINT-09).
@@ -89,6 +81,50 @@ pub(super) struct Slides {
 }
 
 impl Slides {
+    /// The pages of the navigation sidebar of a presentation: the
+    /// navigator, the outline and the master slides of Keynote (KINT-07,
+    /// KINT-08, KGNM-13), the comments and the search results.
+    pub fn sidebar_pages(
+        &self,
+        thumbnails: &crate::thumbnails::Thumbnails,
+        search: &SearchSidebar,
+    ) -> Vec<SidebarPage> {
+        let width = nav_sidebar::WIDTH;
+        vec![
+            // The navigator takes the action of the page thumbnails of
+            // Desk Writer.
+            SidebarPage {
+                name: "pages",
+                action: "thumbnails",
+                title: tr("Navigator"),
+                width,
+                child: thumbnails.widget().clone().upcast(),
+            },
+            SidebarPage {
+                name: "topics",
+                action: "slide-outline",
+                title: trc("slides", "Outline"),
+                width: TOPICS_WIDTH,
+                child: self.topics.widget().clone().upcast(),
+            },
+            SidebarPage {
+                name: "masters",
+                action: "masters",
+                title: tr("Master Slides"),
+                width,
+                child: masters_page().upcast(),
+            },
+            SidebarPage {
+                name: "comments",
+                action: "comments",
+                title: tr("Comments"),
+                width,
+                child: comments_page().upcast(),
+            },
+            super::search_page(search),
+        ]
+    }
+
     pub fn new(editor: EditorOf) -> Rc<Self> {
         let notes = gtk::TextView::builder()
             .wrap_mode(gtk::WrapMode::WordChar)
@@ -161,7 +197,7 @@ impl Slides {
 
 /// The page of the Masters of the navigation sidebar. The master slides
 /// come with the themes, in phase 3 of Desk Slides, so it says so.
-pub(super) fn masters_page() -> adw::StatusPage {
+fn masters_page() -> adw::StatusPage {
     adw::StatusPage::builder()
         .icon_name("desk-slide-layout-symbolic")
         .title(tr("No Master Slides"))
@@ -191,6 +227,17 @@ pub(super) fn document_page() -> gtk::ScrolledWindow {
         &tr("No Document Settings Yet"),
         &tr("The theme, the size of the slides and the settings of the slideshow show here."),
     )
+}
+
+/// The Comments page of the sidebar of Desk Slides, whose comments come
+/// with phase C3 of the roadmap (S158), so it says there are none.
+fn comments_page() -> adw::StatusPage {
+    adw::StatusPage::builder()
+        .icon_name("desk-comment-symbolic")
+        .title(tr("No Comments"))
+        .description(tr("The comments of the document show here."))
+        .css_classes(["compact"])
+        .build()
 }
 
 /// The page of a level whose controls a later phase of Desk Slides builds.
@@ -1094,7 +1141,7 @@ impl DocumentWindow {
     /// Shows the Slide tab of the Format pane when nothing is selected
     /// (KINT-13).
     pub(super) fn show_slide_format(&self, editor: &TextEditor) {
-        if self.slides.is_none() {
+        if !self.profile.presents() {
             return;
         }
         if editor.nothing_selected() {
@@ -1119,14 +1166,24 @@ mod tests {
 
     #[test]
     fn kgnm_13_the_sidebar_has_the_pages_of_slides() {
-        let names: Vec<&str> = NAV_PAGES.iter().map(|(name, _)| *name).collect();
-        assert_eq!(names, ["pages", "topics", "masters", "comments", "search"]);
-        for (_, action) in NAV_PAGES {
-            assert!(
-                ["thumbnails", "comments", "search"].contains(&action) || ACTIONS.contains(&action),
-                "{action}"
-            );
-        }
+        crate::with_gtk(|| {
+            let _ = adw::init();
+            let none = || -> EditorOf { Rc::new(|| None) };
+            let slides = Slides::new(none());
+            let view = crate::DocumentView::new();
+            let thumbnails = crate::thumbnails::Thumbnails::new(&view, none());
+            let search = SearchSidebar::new(none(), Rc::default());
+            let pages = slides.sidebar_pages(&thumbnails, &search);
+            let names: Vec<&str> = pages.iter().map(|page| page.name).collect();
+            assert_eq!(names, ["pages", "topics", "masters", "comments", "search"]);
+            for SidebarPage { action, .. } in pages {
+                assert!(
+                    ["thumbnails", "comments", "search"].contains(&action)
+                        || ACTIONS.contains(&action),
+                    "{action}"
+                );
+            }
+        });
     }
 
     #[test]

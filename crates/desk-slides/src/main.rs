@@ -119,10 +119,8 @@ static PROFILE: Profile = Profile {
         Setting::VerticalRuler,
         Setting::Slideshow,
     ],
-    cells: CellsMenu {
-        comments: false,
-        ..CellsMenu::TEXT
-    },
+    comments: false,
+    cells: CellsMenu::TEXT,
 };
 
 fn main() -> glib::ExitCode {

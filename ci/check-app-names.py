@@ -18,13 +18,15 @@ import sys
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'crates', 'desk-ui', 'src')
 
-# The id or the name of an app in a string, a question about the id, and
-# a function named after an app.
+# The id or the name of an app in a string, a question about the id, a
+# function named after an app, and a question about the part that only one
+# app has (B-195).
 NAMES = re.compile(
     r'Desk\.(Writer|Tables|Slides)'
     r'|"[^"]*Desk (Writer|Tables|Slides)'
     r'|\.id\s*\.\s*(ends_with|starts_with|contains)\s*\('
     r'|\b(is|run|for)_(writer|tables|slides)\s*\('
+    r'|\bslides\.is_(some|none)\s*\('
 )
 TEST_MODULE = re.compile(r'#\[cfg\(test\)\]\s*\n\s*(?:pub(?:\([a-z]+\))? )?mod (\w+)\s*([;{])')
 
@@ -80,9 +82,11 @@ def self_test():
         'let name = "Desk Writer";',
         'id: "br.com.brahm.Desk.Tables",',
         'pub use tables::run as run_tables; run_tables(info)',
+        'if self.slides.is_some() {',
     ]
     passed = [
         'if profile.presents() {',
+        'if let Some(slides) = &self.slides {',
         'let slides = presents.then(|| slides::Slides::new(editor_of()));',
         '// Desk Slides has the presenter notes under the slide.',
         'profile.container == ContainerKind::Sheets',
