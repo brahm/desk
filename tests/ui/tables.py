@@ -25,6 +25,9 @@ import gi
 gi.require_version("Atspi", "2.0")
 from gi.repository import Atspi, GLib  # noqa: E402
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from helpers.chooser import press_card, start_blank  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[2]
 TABLES = ROOT / "target" / "debug" / "desk-tables"
 TIMEOUT = 20
@@ -197,10 +200,14 @@ def main():
     try:
         app = wait_for("Desk Tables on the accessibility bus", lambda: app_named("desk-tables"))
         subprocess.run(
-            ["xdotool", "search", "--sync", "--name", TITLE, "windowfocus", "--sync"],
+            ["xdotool", "search", "--sync", "--onlyvisible", "--class", "desk-tables", "windowfocus", "--sync"],
             check=True,
         )
         wait_for("the window", lambda: showing_named(app, "Main Menu"))
+        check("Desk Tables opens with the template chooser (T020, SF-13 AC-12)", showing_named(app, "Choose a Template"))
+        check("and shows no sheet until one is chosen", showing_named(app, "Formula Bar") is None)
+        press_card(walk(app), "Blank")
+        wait_for("a spreadsheet from Blank", lambda: showing_named(app, "Formula Bar"))
 
         # The window of interface B (NINT-02, NINT-07).
         missing = [b for b in HEADER + OBJECTS if showing_named(app, b) is None]
@@ -454,6 +461,7 @@ def main():
     tables = subprocess.Popen([str(TABLES)])
     try:
         app = wait_for("Desk Tables again", lambda: app_named("desk-tables"))
+        start_blank("Tables")
         wait_for("its window", lambda: showing_named(app, "Main Menu"))
         subprocess.run(
             ["xdotool", "search", "--sync", "--name", TITLE, "windowfocus", "--sync"],
@@ -614,7 +622,10 @@ def window_keys(app, tables):
     windows = len(frames(app))
     press("ctrl+shift+n")
     wait_for("a new window", lambda: len(frames(app)) == windows + 1)
-    check("Ctrl+Shift+N opens a new window", True)
+    wait_for("its chooser", lambda: showing_named(app, "Choose a Template"))
+    check("Ctrl+Shift+N opens a new window, with the template chooser (SF-13 AC-12)", True)
+    press_card(walk(app), "Blank")
+    wait_for("its spreadsheet", lambda: showing_named(app, "Choose a Template") is None)
     focus()
     press("ctrl+shift+w")
     # Each document of the window has no file, so each asks in turn

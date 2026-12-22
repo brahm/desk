@@ -11,8 +11,8 @@ use std::sync::Arc;
 use adw::prelude::*;
 use gtk::{gio, glib};
 
-use crate::TemplateFormat;
 use crate::i18n::{n_, tr};
+use crate::{Look, StartTemplate, TemplateFormat, TemplateSection};
 
 /// The folder of My Templates: `desk/templates` in the data folder of the
 /// user, inside the sandbox in Flatpak.
@@ -142,24 +142,36 @@ pub(crate) fn remove(path: &Path) -> Result<(), String> {
 pub(crate) enum NewDocuments {
     /// None: the template chooser shows.
     Chooser,
-    /// A template of Basic, by its action target: `blank` or `layout`.
+    /// A template of Basic, by its action target, as `blank`.
     Basic(&'static str),
     /// A template of My Templates, by its name.
     Mine(String),
 }
 
 impl NewDocuments {
-    /// What the key of the preferences says, Blank for a key it does not
-    /// know.
-    pub fn from_key(key: &str) -> Self {
-        match key {
-            "chooser" => Self::Chooser,
-            "layout" => Self::Basic("layout"),
-            _ => match key.strip_prefix("mine:") {
-                Some(name) if !name.is_empty() => Self::Mine(name.to_owned()),
-                _ => Self::Basic("blank"),
-            },
+    /// What the key of the preferences says for an app with the templates
+    /// `sections`: Blank for a key it does not know.
+    pub fn from_key(key: &str, sections: &[TemplateSection]) -> Self {
+        if key == "chooser" {
+            return Self::Chooser;
         }
+        match key.strip_prefix("mine:") {
+            Some(name) if !name.is_empty() => Self::Mine(name.to_owned()),
+            _ => Self::Basic(
+                basic(sections)
+                    .iter()
+                    .find(|t| t.target == key)
+                    .map_or("blank", |t| t.target),
+            ),
+        }
+    }
+
+    /// What the preferences say for the templates of `format`.
+    pub fn of(format: &TemplateFormat) -> Self {
+        Self::from_key(
+            crate::preferences::get().new_from(format.extension),
+            format.sections,
+        )
     }
 
     /// The key of the preferences.
@@ -173,15 +185,15 @@ impl NewDocuments {
 
     /// The choices of the preference: the chooser, Basic, then My
     /// Templates, each with its name.
-    pub fn choices(extension: &str) -> Vec<(Self, String)> {
+    pub fn choices(format: &TemplateFormat) -> Vec<(Self, String)> {
         let mut choices = vec![(Self::Chooser, tr("Show the Template Chooser"))];
         choices.extend(
-            BASIC
+            basic(format.sections)
                 .iter()
-                .map(|(target, name)| (Self::Basic(target), tr(name))),
+                .map(|t| (Self::Basic(t.target), tr(t.name))),
         );
         choices.extend(
-            list_in(&folder(), extension)
+            list_in(&folder(), format.extension)
                 .into_iter()
                 .map(|t| (Self::Mine(t.name.clone()), t.name)),
         );
@@ -189,29 +201,79 @@ impl NewDocuments {
     }
 }
 
-/// Makes For New Documents follow a template of My Templates that was
-/// renamed `new`, or deleted when none, back to Blank.
-pub(crate) fn renamed_in_preferences(old: &str, new: Option<&str>) {
+/// The templates of the section Basic, the first of an app.
+fn basic(sections: &[TemplateSection]) -> &'static [StartTemplate] {
+    sections.first().map_or(&[], |s| s.templates)
+}
+
+/// Makes For New Documents follow a template of My Templates, of the
+/// files with `extension`, that was renamed `new`, or deleted when none,
+/// back to Blank.
+pub(crate) fn renamed_in_preferences(extension: &str, old: &str, new: Option<&str>) {
     let named = NewDocuments::Mine(old.to_owned()).key();
-    if crate::preferences::get().new_documents == named {
+    if crate::preferences::get().new_from(extension) == named {
         let key = new.map_or_else(
             || NewDocuments::Basic("blank").key(),
             |new| NewDocuments::Mine(new.to_owned()).key(),
         );
-        crate::preferences::change(|p| p.new_documents = key);
+        crate::preferences::change(|p| p.set_new_from(extension, key));
     }
 }
 
-/// The templates of Basic, for both kinds of document: their action
-/// targets and names.
-const BASIC: [(&str, &str); 2] = [("blank", n_("Blank")), ("layout", n_("Blank Layout"))];
-
-/// The templates of Stationery, drawn for Desk (W035): their action
-/// targets and names.
-pub(crate) const STATIONERY: [(&str, &str); 2] = [
-    ("envelope-classic", n_("Classic Envelope")),
-    ("envelope-modern", n_("Modern Envelope")),
+/// The templates of texts: Basic, for both kinds of document, and
+/// Stationery, drawn for Desk (W035).
+pub const TEXT_TEMPLATES: &[TemplateSection] = &[
+    TemplateSection {
+        title: n_("Basic"),
+        templates: &[
+            StartTemplate {
+                target: "blank",
+                name: n_("Blank"),
+                look: Look::Page,
+            },
+            StartTemplate {
+                target: "layout",
+                name: n_("Blank Layout"),
+                look: Look::Layout,
+            },
+        ],
+    },
+    TemplateSection {
+        title: n_("Stationery"),
+        templates: &[
+            StartTemplate {
+                target: "envelope-classic",
+                name: n_("Classic Envelope"),
+                look: Look::Picture,
+            },
+            StartTemplate {
+                target: "envelope-modern",
+                name: n_("Modern Envelope"),
+                look: Look::Picture,
+            },
+        ],
+    },
 ];
+
+/// A new text from one of [`TEXT_TEMPLATES`], in the Default Font of the
+/// preferences when it is set (PXV-03).
+pub fn new_text(target: &str) -> desk_model::Document {
+    let mut document = match stationery(target) {
+        Some(envelope) => envelope,
+        None if target == "layout" => desk_model::Document::new_page_layout(),
+        None => desk_model::Document::new_word_processing(),
+    };
+    // The Blank templates start with the basic paragraph styles; the
+    // envelopes keep only Body (MOD-03).
+    if matches!(target, "blank" | "layout") {
+        document.add_basic_styles();
+    }
+    let preferences = crate::preferences::get();
+    if preferences.set_default_font {
+        document.set_default_font(&preferences.default_font, preferences.default_font_size);
+    }
+    document
+}
 
 /// The size of an envelope, in points: the No. 10 of North America
 /// where its paper is Letter, the DL of ISO 269 elsewhere.
@@ -336,8 +398,16 @@ fn envelope(target: &str, (width, height): (f64, f64)) -> Option<desk_model::Doc
     Some(document)
 }
 
-/// The size of the page of a card, in pixels.
-const CARD: (i32, i32) = (120, 170);
+/// The width and the height of the page of a card, in pixels.
+fn card_size(look: Look) -> (i32, i32) {
+    match look {
+        Look::Page | Look::Layout => (120, 170),
+        // An envelope lies on its side.
+        Look::Picture => (120, 60),
+        Look::Table => (150, 105),
+        Look::Slide => (168, 95),
+    }
+}
 
 /// How far the page of a card is from the left edge of its section: the
 /// padding of the card, `.desk-template` in the style of the app. The
@@ -346,20 +416,19 @@ const CARD: (i32, i32) = (120, 170);
 const INSET: i32 = 9;
 
 /// The template chooser of an empty window (INT-01, W018): its title, the
-/// templates of Basic, Stationery and My Templates, each a card that
-/// starts a new document, in one column that starts on the left, and Open
-/// in a bar under them.
+/// sections of the app and My Templates, each template a card that starts
+/// a new document, in one column that starts on the left, and Open in a
+/// bar under them.
 pub(crate) struct Gallery {
     root: adw::ToolbarView,
     mine: gtk::FlowBox,
     mine_section: gtk::Box,
-    format: Option<TemplateFormat>,
+    format: TemplateFormat,
 }
 
 impl Gallery {
-    /// The chooser of an app whose templates are of `format`, under
-    /// `title` and `description`.
-    pub fn new(title: &str, description: &str, format: Option<TemplateFormat>) -> Self {
+    /// The chooser of an app whose templates are of `format`.
+    pub fn new(format: TemplateFormat) -> Self {
         let column = gtk::Box::builder()
             .orientation(gtk::Orientation::Vertical)
             .spacing(24)
@@ -375,7 +444,7 @@ impl Gallery {
             .build();
         header.append(
             &gtk::Label::builder()
-                .label(title)
+                .label(tr(format.title))
                 .xalign(0.0)
                 .wrap(true)
                 .css_classes(["title-1"])
@@ -384,49 +453,27 @@ impl Gallery {
         );
         header.append(
             &gtk::Label::builder()
-                .label(description)
+                .label(tr(format.about))
                 .xalign(0.0)
                 .wrap(true)
                 .css_classes(["dim-label"])
                 .build(),
         );
         column.append(&header);
-        let (basic_section, basic) = section(&tr("Basic"));
-        for (target, name) in BASIC {
-            let page = page();
-            if target == "layout" {
-                page.add_css_class("desk-template-layout");
-            }
-            basic.append(&card(
-                &tr(name),
-                &page,
-                "win.new-from-template",
-                &target.to_variant(),
-            ));
-        }
-        cards_take_focus(&basic);
-        column.append(&basic_section);
-        if format.is_some() {
-            let (section, cards) = section(&tr("Stationery"));
-            for (target, name) in STATIONERY {
-                let page = page();
-                if let Some(preview) = stationery(target).and_then(|d| preview_of(&d)) {
-                    let picture = gtk::Picture::builder()
-                        .paintable(&preview)
-                        .content_fit(gtk::ContentFit::Contain)
-                        .hexpand(true)
-                        .vexpand(true)
-                        .build();
-                    page.append(&picture);
-                    // An envelope lies on its side.
-                    page.set_height_request(CARD.0 * 11 / 22);
-                    page.set_valign(gtk::Align::Center);
+        for TemplateSection { title, templates } in format.sections {
+            let (section, cards) = section(&tr(title));
+            for template in *templates {
+                let page = page(template.look);
+                if template.look == Look::Picture
+                    && let Some(preview) = preview_of(&(format.start)(template.target))
+                {
+                    page.append(&picture(&preview));
                 }
                 cards.append(&card(
-                    &tr(name),
+                    &tr(template.name),
                     &page,
                     "win.new-from-template",
-                    &target.to_variant(),
+                    &template.target.to_variant(),
                 ));
             }
             cards_take_focus(&cards);
@@ -462,7 +509,7 @@ impl Gallery {
             .build();
         let root = adw::ToolbarView::builder()
             .content(&scrolled)
-            .bottom_bar_style(adw::ToolbarStyle::Raised)
+            .bottom_bar_style(adw::ToolbarStyle::Flat)
             .build();
         root.add_bottom_bar(&clamp(open.upcast_ref()));
         let gallery = Self {
@@ -483,7 +530,11 @@ impl Gallery {
     /// Lists My Templates again, as they are in their folder now.
     pub fn refresh(&self) {
         self.mine.remove_all();
-        let Some(format) = self.format else { return };
+        let format = self.format;
+        // One of My Templates without a picture is drawn as Blank is.
+        let look = basic(format.sections)
+            .first()
+            .map_or(Look::Page, |t| t.look);
         let templates = list_in(&folder(), format.extension);
         self.mine_section.set_visible(!templates.is_empty());
         for template in templates {
@@ -491,17 +542,12 @@ impl Gallery {
                 continue;
             };
             let target = target.to_variant();
-            let page = page();
             let preview = (format.thumbnail)(&template.path)
                 .and_then(|png| gtk::gdk::Texture::from_bytes(&glib::Bytes::from_owned(png)).ok());
+            let page = page(look);
             if let Some(preview) = preview {
-                let picture = gtk::Picture::builder()
-                    .paintable(&preview)
-                    .content_fit(gtk::ContentFit::Contain)
-                    .hexpand(true)
-                    .vexpand(true)
-                    .build();
-                page.append(&picture);
+                page.remove_css_class("desk-template-table");
+                page.append(&picture(&preview));
             }
             let button = card(&template.name, &page, "win.new-from-file", &target);
             // Rename and Delete, on a button of the card, which the
@@ -551,7 +597,7 @@ fn preview_of(document: &desk_model::Document) -> Option<gtk::gdk::Texture> {
     let pages = desk_render::DisplayList::pages(&crate::lay_out(document));
     let first = pages.first()?;
     let png = desk_render::Painter::new()
-        .and_then(|mut painter| painter.thumbnail_png(first, 2 * CARD.0 as u32))
+        .and_then(|mut painter| painter.thumbnail_png(first, 2 * card_size(Look::Page).0 as u32))
         .ok()?;
     gtk::gdk::Texture::from_bytes(&glib::Bytes::from_owned(png)).ok()
 }
@@ -562,7 +608,7 @@ fn section(title: &str) -> (gtk::Box, gtk::FlowBox) {
         .label(title)
         .xalign(0.0)
         .margin_start(INSET)
-        .css_classes(["title-4"])
+        .css_classes(["heading"])
         .accessible_role(gtk::AccessibleRole::Heading)
         .build();
     // The cards start under the heading, not in the middle of the line.
@@ -578,7 +624,7 @@ fn section(title: &str) -> (gtk::Box, gtk::FlowBox) {
         .build();
     let section = gtk::Box::builder()
         .orientation(gtk::Orientation::Vertical)
-        .spacing(12)
+        .spacing(3)
         .build();
     section.append(&label);
     section.append(&cards);
@@ -586,13 +632,31 @@ fn section(title: &str) -> (gtk::Box, gtk::FlowBox) {
     (section, cards)
 }
 
-/// The page of a card, white like paper.
-fn page() -> gtk::Box {
-    gtk::Box::builder()
-        .width_request(CARD.0)
-        .height_request(CARD.1)
+/// The page of a card, white like paper, as `look` says.
+fn page(look: Look) -> gtk::Box {
+    let (width, height) = card_size(look);
+    let page = gtk::Box::builder()
+        .width_request(width)
+        .height_request(height)
         .overflow(gtk::Overflow::Hidden)
         .css_classes(["desk-template-page"])
+        .build();
+    match look {
+        Look::Layout => page.add_css_class("desk-template-layout"),
+        Look::Table => page.add_css_class("desk-template-table"),
+        Look::Picture => page.set_valign(gtk::Align::Center),
+        Look::Page | Look::Slide => {}
+    }
+    page
+}
+
+/// A picture that fills the page of a card.
+fn picture(preview: &gtk::gdk::Texture) -> gtk::Picture {
+    gtk::Picture::builder()
+        .paintable(preview)
+        .content_fit(gtk::ContentFit::Contain)
+        .hexpand(true)
+        .vexpand(true)
         .build()
 }
 
@@ -668,21 +732,21 @@ mod tests {
 
     #[test]
     fn doc_02_the_preference_names_what_new_documents_start_from() {
+        let from_key = |key: &str| NewDocuments::from_key(key, TEXT_TEMPLATES);
         for choice in [
             NewDocuments::Chooser,
             NewDocuments::Basic("blank"),
             NewDocuments::Basic("layout"),
             NewDocuments::Mine("Carta: nova".into()),
         ] {
-            assert_eq!(NewDocuments::from_key(&choice.key()), choice);
+            assert_eq!(from_key(&choice.key()), choice);
         }
-        assert_eq!(NewDocuments::from_key(""), NewDocuments::Basic("blank"));
+        for key in ["", "mine:", "other"] {
+            assert_eq!(from_key(key), NewDocuments::Basic("blank"), "{key:?}");
+        }
+        // An app without a template of that name starts from Blank.
         assert_eq!(
-            NewDocuments::from_key("mine:"),
-            NewDocuments::Basic("blank")
-        );
-        assert_eq!(
-            NewDocuments::from_key("other"),
+            NewDocuments::from_key("layout", &[]),
             NewDocuments::Basic("blank")
         );
     }
@@ -749,7 +813,17 @@ mod tests {
         crate::with_gtk(|| {
             let _ = adw::init();
             crate::load_css();
-            let gallery = Gallery::new("Choose a Template", "Start a new document.", None);
+            let gallery = Gallery::new(TemplateFormat {
+                name: "OpenDocument Text Template",
+                extension: "desk-test",
+                media_type: "",
+                save: |_, _, _| Err(String::new()),
+                thumbnail: |_| None,
+                title: "Choose a Template",
+                about: "Start a new document.",
+                sections: &TEXT_TEMPLATES[..1],
+                start: new_text,
+            });
             let root: gtk::Widget = gallery.widget().clone().upcast();
             let (_, height, _, _) = root.measure(gtk::Orientation::Vertical, 1200);
             root.size_allocate(&gtk::Allocation::new(0, 0, 1200, height), -1);
@@ -771,12 +845,12 @@ mod tests {
                 .filter(|w| {
                     w.is::<gtk::Label>()
                         && (w.has_css_class("title-1")
-                            || w.has_css_class("title-4")
+                            || w.has_css_class("heading")
                             || w.has_css_class("dim-label"))
                 })
                 .chain(all.iter().filter(|w| w.has_css_class("pill")))
                 .collect();
-            assert_eq!(pages.len(), BASIC.len());
+            assert_eq!(pages.len(), basic(TEXT_TEMPLATES).len());
             assert_eq!(texts.len(), 4, "title, description, Basic and Open");
             let edge = left(pages[0]);
             // Not in the middle of the line of 1200 pixels.

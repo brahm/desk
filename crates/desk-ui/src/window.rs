@@ -232,8 +232,12 @@ pub struct DocumentWindow {
     /// The document area of an app that draws its own documents, which
     /// shows instead of the pages (B-165 AC-2).
     area: Option<Rc<dyn AppArea>>,
-    /// The actions the area brings, which the window leaves to it.
-    area_actions: Vec<String>,
+    /// Whether the area shows a document, not while the template chooser
+    /// is in its place.
+    area_shown: Cell<bool>,
+    /// The actions the area brings, which the window leaves to it once
+    /// the area shows.
+    area_actions: RefCell<Vec<String>>,
     /// Whether each action that the window turned on or off should be
     /// on, before the rule of its command (B-168 AC-10).
     wanted: RefCell<std::collections::HashMap<String, bool>>,
@@ -505,13 +509,18 @@ impl DocumentWindow {
         frame
     }
 
-    /// A new, empty document in a new tab of `frame`.
+    /// A new tab of `frame`, with the template chooser of the app, or a
+    /// new document when it has none.
     fn new_in(frame: &Rc<Frame>, profile: &'static Profile) -> Rc<Self> {
-        Self::with_area(frame, profile, profile.area.map(|new| new()))
+        let this = Self::with_area(frame, profile, profile.area.map(|new| new()));
+        if profile.files.is_none_or(|o| o.template.is_none()) {
+            this.show_area();
+        }
+        this
     }
 
     /// A new tab of `frame`, with the document area of the app when it
-    /// brings one.
+    /// brings one, which shows once it has its document.
     fn with_area(
         frame: &Rc<Frame>,
         profile: &'static Profile,
@@ -591,13 +600,9 @@ impl DocumentWindow {
         // The template gallery, as the window shows when it has no
         // document (INT-01, INT-03), or the page of an app that has no
         // templates.
-        let gallery = opener.filter(|o| o.template.is_some()).map(|o| {
-            Rc::new(crate::templates::Gallery::new(
-                &tr("Choose a Template"),
-                &tr("Start a new document, or open an OpenDocument text or a Pages document."),
-                o.template,
-            ))
-        });
+        let gallery = opener
+            .and_then(|o| o.template)
+            .map(|format| Rc::new(crate::templates::Gallery::new(format)));
         let empty: gtk::Widget = if let Some(gallery) = &gallery {
             // My Templates as they are now, which another window may have
             // added to.
@@ -652,7 +657,7 @@ impl DocumentWindow {
         let slides = presents.then(|| slides::Slides::new(editor_of()));
         let toasts = adw::ToastOverlay::new();
         if let Some(area) = &area {
-            stack.add_named(&area.widget(), Some("document"));
+            toasts.set_child(Some(&area.widget()));
         } else if let Some(slides) = &slides {
             let column = gtk::Box::builder()
                 .orientation(gtk::Orientation::Vertical)
@@ -660,13 +665,13 @@ impl DocumentWindow {
             pages.set_vexpand(true);
             column.append(&pages);
             column.append(&slides.notes_revealer);
-            stack.add_named(&column, Some("document"));
+            toasts.set_child(Some(&column));
             stack.add_named(slides.light_table.widget(), Some("light-table"));
             controls.add_to_zoom(&slides.size);
         } else {
             toasts.set_child(Some(&pages));
-            stack.add_named(&toasts, Some("document"));
         }
+        stack.add_named(&toasts, Some("document"));
         // The document as an outline (TXT-14).
         let outline = crate::outline_view::OutlineView::new(editor_of());
         stack.add_named(outline.widget(), Some("outline"));
@@ -924,7 +929,6 @@ impl DocumentWindow {
             hide_when_collapsed(split);
         }
 
-        let own_actions = area.as_ref().map(|area| area.actions()).unwrap_or_default();
         let this = Rc::new(Self {
             frame: RefCell::new(frame.clone()),
             on_window: crate::tabs::WindowBindings::default(),
@@ -992,23 +996,16 @@ impl DocumentWindow {
             templates_banner,
             add_page,
             slides,
-            area_actions: own_actions
-                .iter()
-                .map(|action| action.name().to_string())
-                .collect(),
+            area_actions: RefCell::default(),
             wanted: RefCell::default(),
             command_state: Cell::new(None),
             context_popover: RefCell::new(None),
             rules: profile.rules(),
             area,
+            area_shown: Cell::new(false),
             nav_pages,
         });
         this.add_actions();
-        // The commands of the area, in place of those of the pages of the
-        // same name, such as Undo and Table.
-        for action in &own_actions {
-            this.actions.add_action(action);
-        }
         this.add_text_format_actions();
         this.connect_header(&find_toggle);
         this.add_rename();
@@ -1173,8 +1170,8 @@ impl DocumentWindow {
                     });
                 });
         }
-        // A window of Desk Slides starts a presentation at once while it
-        // has no theme chooser, which comes with its templates (SF-13).
+        // A window of slides starts a presentation at once when its app has
+        // no templates, and so no chooser.
         if presents && opener.is_none_or(|o| o.template.is_none()) {
             this.show_new_presentation();
         }
@@ -1182,7 +1179,6 @@ impl DocumentWindow {
         let tab = frame.add(&this.root, this.clone());
         this.tab.set(tab).ok();
         this.show_title(info.name);
-        // An area shows its document at once, with its title on the tab.
         this.connect_area();
         this
     }
@@ -1200,16 +1196,16 @@ impl DocumentWindow {
     /// DOC-02): from a template, or none, leaving the template chooser
     /// in sight.
     pub fn new_as_preferred(self: &Rc<Self>) {
-        // An app without templates has no chooser: a window of Desk Slides
-        // or of an area has started its document already, and another app
-        // starts from Blank.
-        let Some(opener) = self.profile.files.filter(|o| o.template.is_some()) else {
+        // An app without templates has no chooser: a window of slides or of
+        // an area has started its document already, and another app starts
+        // from Blank.
+        let Some((opener, format)) = self.profile.files.and_then(|o| Some((o, o.template?))) else {
             if self.held().is_none() {
                 self.new_from_blank();
             }
             return;
         };
-        match crate::templates::NewDocuments::from_key(&preferences::get().new_documents) {
+        match crate::templates::NewDocuments::of(&format) {
             crate::templates::NewDocuments::Chooser => {}
             crate::templates::NewDocuments::Basic(target) => {
                 gio::prelude::ActionGroupExt::activate_action(
@@ -1219,10 +1215,13 @@ impl DocumentWindow {
                 );
             }
             crate::templates::NewDocuments::Mine(name) => {
-                match opener.template.and_then(|format| {
-                    crate::templates::path_in(&crate::templates::folder(), &name, format.extension)
-                        .filter(|path| path.is_file())
-                }) {
+                match crate::templates::path_in(
+                    &crate::templates::folder(),
+                    &name,
+                    format.extension,
+                )
+                .filter(|path| path.is_file())
+                {
                     Some(path) => self.load(opener, &path),
                     // A template that is gone gives Blank, as Preferences
                     // then shows.
@@ -1251,7 +1250,7 @@ impl DocumentWindow {
 
     /// Whether the window shows no document.
     pub fn is_empty(&self) -> bool {
-        self.editor.borrow().is_none() && self.area.is_none() && !self.asking.get()
+        self.held().is_none() && !self.asking.get()
     }
 
     /// An open window that shows no document, if any.
@@ -1273,7 +1272,13 @@ impl DocumentWindow {
     fn held(&self) -> Option<Held> {
         self.editor()
             .map(Held::Text)
-            .or_else(|| self.area.clone().map(Held::Area))
+            .or_else(|| self.shown_area().cloned().map(Held::Area))
+    }
+
+    /// The area of the app, once it shows a document in place of the
+    /// template chooser.
+    fn shown_area(&self) -> Option<&Rc<dyn AppArea>> {
+        self.area.as_ref().filter(|_| self.area_shown.get())
     }
 
     /// The file of the document as fields of the file name show it: its
@@ -1533,7 +1538,7 @@ impl DocumentWindow {
                         // A template opens as a new document, with no file
                         // (DOC-13).
                         this.lossy_pending.set(false);
-                        this.load_untitled(shown.document, tr("Untitled"));
+                        this.load_untitled(shown.document, this.untitled());
                     } else {
                         // What Desk did not read is not written over
                         // without asking (D-031).
@@ -1642,6 +1647,15 @@ impl DocumentWindow {
         self.alert(&tr("Cannot open {name}").replace("{name}", name), message);
     }
 
+    /// The name of a new document until it has a file.
+    fn untitled(&self) -> String {
+        if self.slides.is_some() {
+            tr("Untitled Presentation")
+        } else {
+            tr("Untitled")
+        }
+    }
+
     /// Shows a document that has no file yet, such as a duplicate.
     fn load_untitled(self: &Rc<Self>, document: Document, name: String) {
         *self.path.borrow_mut() = None;
@@ -1692,10 +1706,6 @@ impl DocumentWindow {
     /// document of an area is there from the start (B-165).
     fn connect_area(self: &Rc<Self>) {
         let Some(area) = &self.area else { return };
-        // A new document of an area is untitled until it has a file.
-        if self.name.borrow().is_empty() {
-            *self.name.borrow_mut() = tr("Untitled");
-        }
         let weak = Rc::downgrade(self);
         let show_level = Rc::new(move |level: crate::inspector::Level| {
             if let Some(this) = weak.upgrade() {
@@ -1723,8 +1733,26 @@ impl DocumentWindow {
             changed,
             edited,
         });
-        self.stack.set_visible_child_name("document");
-        self.open_inspector();
+    }
+
+    /// Shows the document of the area of the app, in place of the template
+    /// chooser when it was in sight.
+    fn show_area(&self) {
+        let Some(area) = &self.area else { return };
+        // A new document of an area is untitled until it has a file.
+        if self.name.borrow().is_empty() {
+            *self.name.borrow_mut() = self.untitled();
+        }
+        if !self.area_shown.replace(true) {
+            // Its commands, in place of those of the pages of the same
+            // name, such as Undo.
+            for action in area.actions() {
+                self.area_actions.borrow_mut().push(action.name().into());
+                self.actions.add_action(&action);
+            }
+            self.stack.set_visible_child_name("document");
+            self.open_inspector();
+        }
         self.refresh();
         area.focus();
     }
@@ -1758,7 +1786,7 @@ impl DocumentWindow {
         // An area shows the document itself (SF-13 AC-9).
         if let Some(area) = &self.area {
             area.show_document(document);
-            self.refresh();
+            self.show_area();
             return;
         }
         if let Some(view) = document.view() {
@@ -2065,7 +2093,7 @@ impl DocumentWindow {
             );
             self.show_count();
             self.show_position();
-        } else if self.area.is_some() {
+        } else if self.shown_area().is_some() {
             let edited = if self.needs_saving() { "• " } else { "" };
             self.title.set_title(&format!("{edited}{name}"));
             self.title
@@ -2112,7 +2140,7 @@ impl DocumentWindow {
         // Around an area, the panes, full screen and Duplicate work, and
         // the document is saved when the app has files (SF-13 AC-9); the
         // commands of the pages wait for their part of C1.
-        if self.area.is_some() {
+        if self.shown_area().is_some() {
             let shell = ["sidebar", "inspector", "fullscreen", "duplicate"];
             let files = ["save", "save-as", "save-copy", "rename"]
                 .into_iter()
@@ -2128,7 +2156,7 @@ impl DocumentWindow {
         // A password is set, or changed and removed, in an app that saves
         // documents (W026); a locked document takes no Undo or Redo
         // (W027).
-        let saves = (has_document || self.area.is_some() && free) && self.profile.files.is_some();
+        let saves = self.held().is_some() && free && self.profile.files.is_some();
         let protected = self.protection.borrow().is_some();
         self.enable("set-password", saves && !protected);
         self.enable("change-password", saves && protected);
@@ -2143,7 +2171,7 @@ impl DocumentWindow {
         // Only an app that saves templates saves one (W023).
         self.enable(
             "save-as-template",
-            has_document && self.profile.files.is_some_and(|o| o.template.is_some()),
+            saves && self.profile.files.is_some_and(|o| o.template.is_some()),
         );
         // Only an app that writes Word documents exports to Word.
         self.enable(
@@ -2246,7 +2274,7 @@ impl DocumentWindow {
 
     fn enable(&self, name: &str, enabled: bool) {
         // The area turns its own commands on and off.
-        if self.area_actions.iter().any(|own| own == name) {
+        if self.area_actions.borrow().iter().any(|own| own == name) {
             return;
         }
         self.wanted.borrow_mut().insert(name.to_owned(), enabled);
@@ -2309,7 +2337,7 @@ impl DocumentWindow {
     fn apply_rules(&self) {
         self.command_state.set(self.command_state());
         for name in self.rules.keys() {
-            if self.area_actions.contains(name) {
+            if self.area_actions.borrow().contains(name) {
                 continue;
             }
             let wanted = self.wanted.borrow().get(name).copied().unwrap_or(true);
@@ -3021,6 +3049,11 @@ impl DocumentWindow {
         format: crate::TemplateFormat,
         path: &Path,
     ) -> Result<Vec<u8>, String> {
+        // An area has no preview of its file yet (B-251).
+        if let Some(area) = self.shown_area() {
+            let protection = self.protection.borrow().clone();
+            return (format.save)(&area.document(), None, protection.as_ref());
+        }
         let editor = self.editor().ok_or_else(|| tr("There is no document."))?;
         let pages = editor.saved_pages();
         let mut document = crate::fields::saved(editor.document(), &path.to_string_lossy());
@@ -3086,8 +3119,11 @@ impl DocumentWindow {
             match crate::templates::rename(&path, &new) {
                 Ok(renamed) => {
                     // For New Documents follows the template it names.
-                    if let Some(stem) = renamed.file_stem().and_then(|s| s.to_str()) {
-                        crate::templates::renamed_in_preferences(&old, Some(stem));
+                    if let (Some(stem), Some(extension)) = (
+                        renamed.file_stem().and_then(|s| s.to_str()),
+                        extension(&renamed),
+                    ) {
+                        crate::templates::renamed_in_preferences(extension, &old, Some(stem));
                     }
                 }
                 Err(error) if error.kind() == std::io::ErrorKind::AlreadyExists => this.alert(
@@ -3130,7 +3166,11 @@ impl DocumentWindow {
                 return;
             }
             match crate::templates::remove(&path) {
-                Ok(()) => crate::templates::renamed_in_preferences(&name, None),
+                Ok(()) => {
+                    if let Some(extension) = extension(&path) {
+                        crate::templates::renamed_in_preferences(extension, &name, None);
+                    }
+                }
                 Err(error) => {
                     this.alert(&tr("Cannot delete {name}").replace("{name}", &name), &error);
                 }
@@ -3427,7 +3467,7 @@ impl DocumentWindow {
             editor.set_file_name(&self.file());
             editor.refresh_fields();
             editor.mark_saved();
-        } else if let Some(area) = &self.area {
+        } else if let Some(area) = self.shown_area() {
             area.mark_saved();
         }
         remember_recent(path);
@@ -3752,11 +3792,11 @@ impl DocumentWindow {
     fn duplicate(&self) {
         // A copy of the document of an area opens in a new tab beside it,
         // without a title (NDOC-11).
-        if let Some(area) = &self.area {
+        if let Some(area) = self.shown_area() {
             let copy = Self::with_area(&self.frame(), self.profile, Some(area.duplicate()));
             // A duplicate keeps the password (W026).
             *copy.protection.borrow_mut() = self.protection.borrow().clone();
-            copy.refresh();
+            copy.show_area();
             copy.show();
             return;
         }
@@ -4545,7 +4585,9 @@ impl DocumentWindow {
             let (Some(this), Some(target)) = (weak.upgrade(), target.and_then(|t| t.str())) else {
                 return;
             };
-            this.load_untitled(from_template(target), tr("Untitled"));
+            let format = this.profile.files.and_then(|o| o.template);
+            let start = format.map_or(crate::new_text as fn(&str) -> Document, |f| f.start);
+            this.load_untitled(start(target), this.untitled());
         });
         self.actions.add_action(&template);
         // My Templates of the chooser (W018, W023): a new document from
@@ -6210,7 +6252,7 @@ impl DocumentWindow {
     /// The names of the changes that Undo takes back and Redo brings
     /// back: those of the text editor, or of the area of the app (D-093).
     fn history(&self) -> (Option<String>, Option<String>) {
-        if let Some(area) = &self.area {
+        if let Some(area) = self.shown_area() {
             return area.history();
         }
         let editor = self.editor();
@@ -6759,30 +6801,15 @@ fn style_key(key: gdk::Key, keycode: u32) -> Option<u8> {
     })
 }
 
+/// The extension of the file `path`.
+fn extension(path: &Path) -> Option<&str> {
+    path.extension().and_then(|e| e.to_str())
+}
+
 /// The name of an untitled copy of a document, as Duplicate gives it
 /// (DOC-14).
 fn copy_name(name: &str) -> String {
     tr("{name} copy").replace("{name}", name)
-}
-
-/// A new document from a template of the gallery, in the Default Font of
-/// the preferences when it is set (PXV-03).
-fn from_template(target: &str) -> Document {
-    let mut document = match crate::templates::stationery(target) {
-        Some(envelope) => envelope,
-        None if target == "layout" => Document::new_page_layout(),
-        None => Document::new_word_processing(),
-    };
-    // The Blank templates start with the basic paragraph styles; the
-    // envelopes keep only Body (MOD-03).
-    if matches!(target, "blank" | "layout") {
-        document.add_basic_styles();
-    }
-    let preferences = crate::preferences::get();
-    if preferences.set_default_font {
-        document.set_default_font(&preferences.default_font, preferences.default_font_size);
-    }
-    document
 }
 
 /// The Comments page of the sidebar of Desk Slides, whose comments come
@@ -7036,7 +7063,7 @@ mod tests {
 
     #[test]
     fn mod_03_a_document_without_a_template_starts_with_basic_styles() {
-        let count = |target: &str| from_template(target).styles().len();
+        let count = |target: &str| crate::new_text(target).styles().len();
         // Body and the eight styles of the Blank templates of Pages 15.4.
         assert_eq!(count("blank"), 9);
         assert_eq!(count("layout"), 9);

@@ -24,6 +24,9 @@ import gi
 gi.require_version("Atspi", "2.0")
 from gi.repository import Atspi, GLib  # noqa: E402
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from helpers.chooser import press_card  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[2]
 SLIDES = ROOT / "target" / "debug" / "desk-slides"
 TIMEOUT = 20
@@ -133,7 +136,8 @@ def main():
             check=True,
         )
 
-        # A profile with no files starts its document at once (B-165 AC-1).
+        check("Desk Slides opens with the chooser of themes (S017, SF-13 AC-12)", named(app, "Choose a Theme"))
+        press_card(walk(app), "White")
         wait_for("the first slide", lambda: named(app, "Slide 1"))
         check("a window of Desk Slides starts a presentation of one slide", named(app, "Slide 2") is None)
         check("the header bar has Play, which Desk Slides alone has (KINT-05)", named(app, "Play"))

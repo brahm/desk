@@ -57,11 +57,11 @@ APPS = [
         "Rulers": ["Show Vertical Ruler"],
     }, ["Use Header Names as Labels", "Show Slide Layouts When Adding a Slide"]),
     ("desk-tables", ["General", "Rulers", "Auto-Correction"], {
-        "General": ["-When Creating One", "-Template", "-Use Header Names as Labels",
+        "General": ["When Creating One", "Template", "-Use Header Names as Labels",
                     "-Show Suggestions When Editing Cells"],
     }, ["Show Word Count", "Show Vertical Ruler", "Invisibles", "Default Font"]),
     ("desk-slides", ["General", "Slideshow", "Rulers", "Auto-Correction"], {
-        "General": ["-When Creating One", "-Template", "-Show Slide Layouts When Adding a Slide"],
+        "General": ["When Creating One", "Template", "-Show Slide Layouts When Adding a Slide"],
         "Slideshow": ["-Scale Slideshow to Fit the Display", "-Play Movies and Sounds Across Slides",
                       "-Show the Pointer Only on a Link or a Movie", "-Pointer",
                       "-Require a Password to Exit", "-Exit After the Last Slide", "-Show On",

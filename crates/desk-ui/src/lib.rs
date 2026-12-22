@@ -233,6 +233,49 @@ pub struct TemplateFormat {
     /// The preview of the first page that the template file keeps, a PNG
     /// image, read without the rest of the file.
     pub thumbnail: fn(&Path) -> Option<Vec<u8>>,
+    /// The title of the chooser.
+    pub title: &'static str,
+    /// The line under it, which names the formats the app opens.
+    pub about: &'static str,
+    /// The sections of the templates of the app, the first one Basic,
+    /// whose first template Ctrl+N starts from until the preference says
+    /// otherwise (SF-13 AC-12).
+    pub sections: &'static [TemplateSection],
+    /// Makes a new document from one of them, by its target.
+    pub start: fn(&str) -> Document,
+}
+
+/// A section of the template chooser: its title and its templates.
+pub struct TemplateSection {
+    /// Its title.
+    pub title: &'static str,
+    /// Its templates, in the order of their cards.
+    pub templates: &'static [StartTemplate],
+}
+
+/// A template that comes with an app.
+pub struct StartTemplate {
+    /// What `win.new-from-template` and the preference call it.
+    pub target: &'static str,
+    /// The name under its card.
+    pub name: &'static str,
+    /// How its card is drawn.
+    pub look: Look,
+}
+
+/// How the card of a template is drawn.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Look {
+    /// A blank page.
+    Page,
+    /// A page with a band across it, for a page layout.
+    Layout,
+    /// A picture of the first page, for a sheet of paper on its side.
+    Picture,
+    /// The rows of a table.
+    Table,
+    /// A blank slide.
+    Slide,
 }
 
 /// Writes a document as an EPUB book, as it was asked for, with pictures
@@ -592,6 +635,7 @@ pub fn substitution(choice: &FontChoice) -> String {
 pub use inspector::Level;
 pub use preferences::Setting;
 pub use profile::{CellsMenu, ContainerKind, Profile};
+pub use templates::{TEXT_TEMPLATES, new_text};
 // What the document area of an app builds with (B-165 AC-2).
 pub use document_controls::{grouped, show_zoom, zoom_menu, zoom_pill};
 pub use formatting::{labelled, set_state};
@@ -732,7 +776,10 @@ fn load_css() {
          box-shadow: 0 1px 3px 1px color-mix(in srgb, black 20%, transparent); }\n\
          .desk-template-layout { background-image: linear-gradient(to bottom, \
          transparent 18px, color-mix(in srgb, var(--accent-bg-color) 25%, transparent) 18px, \
-         color-mix(in srgb, var(--accent-bg-color) 25%, transparent) 80px, transparent 80px); }",
+         color-mix(in srgb, var(--accent-bg-color) 25%, transparent) 80px, transparent 80px); }\n\
+         .desk-template-table { background-image: linear-gradient(to bottom, #3d5471 17px, \
+         transparent 17px), repeating-linear-gradient(to bottom, transparent 2.3px, \
+         #ecf0f4 2.3px 17px, transparent 17px 29.3px); }",
     );
     gtk::style_context_add_provider_for_display(
         &display,

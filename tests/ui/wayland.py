@@ -26,6 +26,7 @@ import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from helpers.chooser import start_blank  # noqa: E402
 from tables import TABLES, showing_named  # noqa: E402
 from writer import CONVERT, FIXTURE, WRITER, app_named, check, fail, find, text_of, wait_for, walk  # noqa: E402
 
@@ -180,6 +181,7 @@ def full_screen(work):
         tables = subprocess.Popen([str(TABLES)], env=env)
         app = wait_for("Desk Tables on the accessibility bus", lambda: app_named("desk-tables"))
         wait_for("its window", lambda: showing_named(app, "Main Menu"))
+        start_blank("Tables")
         # The first pause gives Sway time to give the window the keyboard
         # of wtype, as in dead_keys.
         subprocess.run(["wtype", "-s", "800", "-k", "F11"], env=env, check=True)

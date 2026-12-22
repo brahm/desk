@@ -82,6 +82,10 @@ const OPENER: Opener = Opener {
         media_type: desk_filters::TEMPLATE_MEDIA_TYPE,
         save: save_template,
         thumbnail: desk_filters::thumbnail_at,
+        title: n_("Choose a Template"),
+        about: n_("Start a new document, or open an OpenDocument text or a Pages document."),
+        sections: desk_ui::TEXT_TEMPLATES,
+        start: desk_ui::new_text,
     }),
 };
 

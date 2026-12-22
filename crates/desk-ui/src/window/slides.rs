@@ -828,13 +828,10 @@ impl DocumentWindow {
         }
     }
 
-    /// Shows a new presentation, as a new window of Desk Slides does
-    /// until the theme chooser comes, in phase 3 (KDOC-01).
+    /// Shows a new presentation, as a new window of slides does without a
+    /// theme chooser (KDOC-01).
     pub(super) fn show_new_presentation(self: &Rc<Self>) {
-        self.load_untitled(
-            desk_model::Document::new_presentation(),
-            tr("Untitled Presentation"),
-        );
+        self.load_untitled(desk_model::Document::new_presentation(), self.untitled());
     }
 
     /// The actions of Desk Slides (KINT-05 to KINT-13), and Ctrl+M,
@@ -1019,6 +1016,8 @@ impl DocumentWindow {
                 this.show_slide();
             }
         });
+        // Off until there is a presentation, not in the theme chooser.
+        self.refresh();
     }
 
     /// Puts the notes of the field into the document.

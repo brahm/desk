@@ -25,6 +25,9 @@ import gi
 gi.require_version("Atspi", "2.0")
 from gi.repository import Atspi, GLib  # noqa: E402
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from helpers.chooser import start_blank  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[2]
 DOCUMENT = ROOT / "corpus" / "fixtures" / "odf" / "plain.odt"
 TIMEOUT = 20
@@ -145,6 +148,8 @@ def start(name, binary, args, env=None):
     window."""
     process = subprocess.Popen([str(binary), *args], env=env)
     app = wait_for(f"{name} on the accessibility bus", lambda: app_named(binary.name))
+    if not args:
+        start_blank(name.split()[1])
     wait_for(f"the header bar of {name}", lambda: len(header_buttons(app)) >= 4)
     window = subprocess.run(
         ["xdotool", "search", "--sync", "--onlyvisible", "--class", binary.name],

@@ -4350,6 +4350,61 @@ paragraph, and objects on a second page.
 
 ### 2026-12-22
 
+#### Gave Desk Tables its files, through the area of its window (SF-13) (#503)
+
+##### What this changes
+
+Desk Tables opens and saves OpenDocument spreadsheets, with the same code of the window as Desk Writer and Desk Slides.
+
+- The area of an app gives the window its document, shows a document opened or put back, and marks it saved. The window holds a text or an area, and treats both the same way to save.
+- Desk Tables gets Open, the automatic saving, Save As, Rename, the versions, Revert, the recovery draft, the recent files and the password.
+- A new document of Desk Tables has no file, so closing it asks to save, as in Desk Writer (DOC-18).
+- An area tells the window of an edit apart from a move of the selection. Only an edit starts the automatic save.
+
+This is the fourth of the five pull requests of part 10 of C1 (`docs/specs/SF-13-life-of-a-document.md`).
+
+##### Inventory rows and decisions
+
+- SF-13, AC-9 to AC-11 for Desk Tables.
+- T022 and T027 (Desk Tables) and S023 and S026 (Desk Slides), done: saving, in one file.
+- B-251, new, for phase T1.
+
+##### Decisions assumed
+
+None.
+
+##### How it was tested
+
+- `tests/ui/tables.py` opens a spreadsheet of another program, adds a sheet, saves, and reads the file. It then adds one more sheet and goes from sheet to sheet, and the file has the change two seconds later. This last check failed first. The test also turns Revert on with a change, sets a password, reads that the file is encrypted, and makes a copy that keeps the password. The checks of Revert and of the copy failed first. The whole test passes.
+- The 14 tests of `desk-tables` and the 362 of `desk-ui` pass, and clippy with `-D warnings` is clean.
+- `tests/ui/shortcuts.py` now asks that Desk Tables list Save.
+- `tests/ui/wayland.py` failed once in the CI and here. The window was in full screen, but the test looked for a button that slides away with the header bar at once. It now asks Sway. It passed six runs of six, two of them with the machine loaded; the old check missed the button in 10 runs of 12.
+- Local review of every file, and a security review. The file read from disk is the trust boundary. Its reader is the one of #500, with its limits, and the password takes the same path as in Desk Writer. The findings:
+  - Medium, fixed: looking through the sheets after an edit put the automatic save off for as long as it lasted.
+  - Medium, fixed: the copy that Duplicate makes of a spreadsheet lost its password.
+  - Low, fixed: Revert stayed off until the first automatic save.
+  - Medium, fixed: Ctrl+T in Desk Tables put a blank text in the new spreadsheet.
+  - Medium, fixed: the test of F11 on Wayland failed when the machine was slow.
+  - Low, deferred to B-251: a large spreadsheet is written on the thread of the window.
+- The two new sentences are translated in the 39 languages.
+- Not checked: Rename, the versions and the recent files of Desk Tables have no interface test of their own. They run the same code as Desk Writer. The next pull request adds those tests, with the rows T023, T024, T037, S024, S025 and S034.
+- Not checked on this machine: the interface test of Desk Writer, which fails early here for a reason of the environment. The CI runs it.
+
+##### Risk of merging
+
+Medium. The window of Desk Writer saves through the same changed functions. Its tests pass.
+
+##### Left undone
+
+- Desk Tables does not draw the content of the cells yet. It reads, keeps and saves what a file has, and shows the cells empty until phase T2 (T004).
+- Writing a spreadsheet on another thread, and the preview in its file: B-251, moved to phase T1.
+- Lock of a spreadsheet (T029) stays missing, in C1.
+- The chooser and the templates of the three apps (AC-12 to AC-14): the next pull request, in C1.
+
+##### Records updated
+
+`docs/inventory`, `docs/backlog/deferred.tsv` (B-251), `corpus/shared-functions.tsv`, `corpus/code-validation.tsv`, `docs/shared-components.md`, `docs/dashboard/reviews.tsv`, `po/`, and the records of #502.
+
 #### Kept the formats of the files once, and gave Desk Slides its files (SF-13, B-198) (#502)
 
 ##### What this changes
