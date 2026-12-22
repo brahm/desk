@@ -4350,6 +4350,54 @@ paragraph, and objects on a second page.
 
 ### 2026-12-22
 
+#### Gave Export To and Open Recent of each app what the mockups draw (B-181) (#522)
+
+The submenus of the main menu were compared with the mockups in the three apps. What differed is fixed here, or has the row of its phase already.
+
+- Export To of Desk Tables lists PDF, Excel and CSV, and that of Desk Slides lists PDF and PowerPoint. Both listed Word and EPUB. A format that the app does not write yet is off.
+- Open Recent ends with Clear List. With no recent document it opened an empty menu.
+- The View menu of Desk Tables has Document Warnings. The command worked, but no menu had it. The first page of the sidebar has there the name it has in the sidebar, Tables and Charts.
+- The same menu has a line between the pages of the sidebar and the formula bar, and Zoom beside Fullscreen, as in the other two apps.
+- `ci/compare-mockup.py --style` captures a window in the dark style or in high contrast.
+
+- `tests/ui/wayland.py` has a pointer. It clicks Add Page and an item of a menu inside a menu in Desk Writer, and both work on Wayland.
+
+The new texts are translated into the 39 languages.
+
+##### Inventory rows and decisions
+
+- W037, T037 and S034: Clear List of Open Recent.
+- T013: Document Warnings is in the menu that the inventory says.
+- PS-0015: the note of the survey says what Clear List does.
+- B-120 closes. The items of a menu of the sidebar did nothing on the computer of Brahm. That menu is gone since D-066, and why it failed was not found. The controls that took its place work with a pointer on Wayland, in Sway. GNOME Shell was not tried.
+- B-181 stays open for the 15 pictures that Brahm approved, which the next pull request adds.
+
+##### Decisions assumed
+
+- D-105: Clear List takes the documents of the kinds the app opens out of the recent files of the desktop, those of other apps included, because GNOME keeps one list for all of them. The files stay where they are.
+
+##### How it was tested
+
+- `tests/ui/files.py` runs Clear List in the three apps, and checks that the document leaves the list and that its file stays.
+- Three unit tests check the formats of Export To, the sections that an app adds to a menu, and Document Warnings in Desk Tables.
+- The unit tests of the four crates of the apps pass, with Clippy at `-D warnings`. The tests `files`, `tables`, `keeps`, `windows` and `rows` of the interface pass here. The CI runs all of them.
+- The access keys of the new items pass the `gnm_09` tests in every language.
+- The new test of the pointer passed five times in a row.
+- Local review of every file, with no finding.
+
+##### Risk of merging
+
+Low. Clear List cannot be undone, as in iWork, and it touches only the list.
+
+##### Left undone
+
+- The exports to Excel and CSV come in phase T5 (B-237), and the export to PowerPoint in S5 (S168).
+- The commands that the View menu of iWork has and Desk does not, such as Guides, keep their rows of the surveys in the phases that build them.
+
+##### Records updated
+
+`docs/decisions.md`, the survey of Pages, and the records of the pull request before.
+
 #### Showed the approved mockups in Portuguese on the site (B-231) (#521)
 
 The pages of the site in Portuguese show the window of Desk in Portuguese. They showed the eleven pictures of the approved mockups in English.

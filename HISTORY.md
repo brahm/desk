@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Gave Export To and Open Recent of each app what the mockups draw (B-181) (#522)
 * Showed the approved mockups in Portuguese on the site (B-231) (#521)
 * Translated the strings of phase C1 into the 38 languages (B-244) (#520)
 * Merged an update of the kit from the template the project has (B-218) (#519)
