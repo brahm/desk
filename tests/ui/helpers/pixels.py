@@ -22,7 +22,12 @@ def colors(window, x, y, width, height):
     x11.XDestroyImage.argtypes = [ctypes.c_void_p]
     x11.XCloseDisplay.argtypes = [ctypes.c_void_p]
     display = x11.XOpenDisplay(None)
+    if not display:
+        raise RuntimeError("no X display to read the colors of a window from")
     image = x11.XGetImage(display, int(window), x, y, width, height, ALL_PLANES, Z_PIXMAP)
+    if not image:
+        x11.XCloseDisplay(display)
+        raise RuntimeError(f"cannot read {width}x{height} at {x},{y} of the window {window}")
     try:
         return [[x11.XGetPixel(image, i, j) & 0xFFFFFF for i in range(width)] for j in range(height)]
     finally:
