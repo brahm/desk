@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Desk Slides shows one slide at a time (#527)
 * Started phase C2: its plan, and a screen reader no longer ends Desk Writer (#526)
 * Closed phase C1: the shell, the documents and the commands (#525)
 * Fixed what the two audits of phase C1 found (D-037) (#524)

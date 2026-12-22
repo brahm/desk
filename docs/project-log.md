@@ -4350,6 +4350,48 @@ paragraph, and objects on a second page.
 
 ### 2026-12-22
 
+#### Desk Slides shows one slide at a time (#527)
+
+##### What this changes
+
+Desk Slides shows one slide at a time, the one chosen in the navigator, as Keynote 16.0 does. It was a column of pages, and with two slides in view the commands could act on the wrong one.
+
+- Last Slide reaches the last slide at every zoom. Skip Slide, the presenter notes, the Slide tab, Insert and Paste act on the slide shown.
+- The scroll wheel moves a slide larger than the window, and no longer goes to another slide.
+- The navigator frames the slide shown, as the mockup draws it, and scrolls to it. A screen reader finds a list with that slide selected.
+- A new, copied, pasted or moved slide shows. Undo and Redo show the slide that they changed, and an object selected on another slide shows its slide.
+- In a window made narrow, the slide fits again and stays in the middle. Before, it kept its place in the wide window and part of it was cut.
+- The zoom floats over the slide, above the presenter notes, as in the mockups. It covered the notes.
+
+##### Inventory rows and decisions
+
+- B-263 and B-222 are done, and KS-0866 of the survey of Keynote is the same.
+- `docs/specs/B-170-one-surface.md` is the specification of the canvas of C2. The sheet of Desk Tables joins it in a later pull request (B-170).
+
+##### Decisions assumed
+
+- D-111: a zoom that fits the window goes below 25%, the smallest of the menu, down to 5%.
+
+##### How it was tested
+
+- Unit tests: `s001_one_slide_shows_at_a_time`, `s048_a_slide_copied_or_moved_shows`, `s001_undo_and_a_selection_show_their_slide`, `s001_a_page_alone_is_in_the_middle` and `int_07_fit_width_and_fit_page`. The tests of `desk-ui`, `desk-tables`, `desk-slides` and `desk-writer` pass.
+- `tests/ui/slides.py` runs the commands at a zoom where three slides fit, and makes the window narrow, low and large again. Both parts failed on the code before.
+- `sidebar.py` looks for list items, the new role of the thumbnails. `exports.py` hides the sidebar before it checks that Print offers no selection, since the slide shown is now always selected.
+- The window was compared with mockup `slides/50-sidebar-navigator`, and seen at six sizes.
+
+##### Risk of merging
+
+Medium. Every action of Desk Slides goes through the canvas. Desk Writer and Desk Tables keep theirs, and share the change of when the zoom follows the window.
+
+##### Left undone
+
+- The keys of the navigator, such as Up and Down, stay in S1 (KS-1295 to KS-1307).
+- The sheet of Desk Tables on the same canvas is the next part of C2 (B-170).
+
+##### Records updated
+
+`docs/specs/B-170-one-surface.md`, `docs/specs/SF-15-export-and-print.md`, the backlog, `docs/decisions.md`, the survey of Keynote, and the records of the pull request before.
+
 #### Started phase C2: its plan, and a screen reader no longer ends Desk Writer (#526)
 
 Phase C2, the canvas and the objects, starts.
