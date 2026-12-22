@@ -4350,6 +4350,54 @@ paragraph, and objects on a second page.
 
 ### 2026-12-22
 
+#### Gave a page layout document its own Inspector, and the fonts their looks (B-128) (#516)
+
+##### What this changes
+
+The last rows that the survey of Pages 16.0 left open in the window of Desk Writer. `docs/specs/B-128-page-layout-and-fonts.md` has the acceptance criteria.
+
+- With nothing selected in a page layout document, the Inspector shows the page: its template, its fill and its page numbers. The Document level has the tabs Document and Info alone.
+- The main menu has Convert to Word Processing, where a document of text has Convert to Page Layout. Both rulers show after a conversion.
+- A line has the tabs Style and Arrange. It had a Text tab that did nothing.
+- The Fonts popover writes each family in its own font. It has a collection for the language of the system, and Manage Fonts… opens the Fonts app of GNOME where it is installed.
+- The About dialog of Desk Writer has What's New.
+
+Three defects of the Fonts popover came out of it, all fixed:
+
+- Tab went through every name of a list before the next list.
+- The search had no name for a screen reader.
+- The lists cut the names of the collections and the typefaces.
+
+##### Inventory rows and decisions
+
+- B-128 closes: no row of the survey of Pages is left on it. Of its last 14 rows, nine are built and five are by decision.
+
+##### Decisions assumed
+
+- D-103: what stays different from Pages. The groups of the pane stay open and the Media button opens a browser of folders, as the approved mockups draw them. Dialogs have no help button, as in GNOME. The Fonts popover has none of the lists of Apple fonts.
+
+##### How it was tested
+
+- `tests/ui/windows.py` runs the page layout document, the fonts by the keyboard and What's New in Desk Writer.
+- Three new unit tests. The unit tests of `desk-ui`, `desk-tables`, `desk-slides` and `desk-writer` pass, with Clippy at `-D warnings`. The documentation builds without warnings.
+- The tests `windows`, `rows`, `inspector`, `narrow`, `settings`, `files`, `slides`, `tables` and `keeps` of the interface pass here. The CI runs all of them.
+- The Fonts popover was captured and read beside mockup writer/68.
+- Local review of every file: one finding of medium severity and three of low, all fixed. The change touches no trust boundary.
+- Not checked: Manage Fonts…, as the environment of the tests does not have the Fonts app. The Mac was not connected.
+
+##### Risk of merging
+
+Low. The groups of the Inspector move between its levels when the kind of document changes, which a unit test runs both ways.
+
+##### Left undone
+
+- B-127, phase W7: the thumbnails in the menu of page templates, the header and the footer of one page, and the pane of a template being edited.
+- What's New of Desk Slides (B-154, S5) and of Desk Tables (B-138, T3).
+
+##### Records updated
+
+The survey of Pages, `corpus/code-validation.tsv`, `docs/backlog/deferred.tsv`, `docs/decisions.md`, `docs/phases/C1.md`, `docs/specs/SF-15-export-and-print.md`, and the records of the pull request before.
+
 #### Moved tabs between windows, and gave the views their keys (B-128, B-152) (#515)
 
 ##### What this changes
