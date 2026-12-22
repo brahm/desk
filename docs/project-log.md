@@ -4350,6 +4350,51 @@ paragraph, and objects on a second page.
 
 ### 2026-12-22
 
+#### Tagged the PDF for screen readers (SF-15, B-151) (#512)
+
+##### What this changes
+
+- The PDF of Export To now says what each part of a page is: headings, paragraphs, lists, tables of contents, tables with their headers and merged cells, notes, text boxes and pictures. Pictures carry their Description, and equations their LaTeX. The file says the language of the document.
+- Advanced Options of the PDF tab has Accessibility, closed at first, with the three choices of Pages 16.0. On tags everything. Default leaves out the cells of tables of 10,000 cells or more. Off tags nothing.
+- The order of reading is the text of a page, its notes, its objects from top to bottom, and then the comments printed beside it. A paragraph over two pages is one element.
+- Headers, footers, backgrounds and shapes alone are marked as decoration, which a screen reader skips.
+- The script of the translations refuses a phrase that goes on in the next line of the code. Such a phrase was read with its indent, and the app never found its translation.
+
+The display list keeps the elements only when a PDF asks for them, so the pages on the screen are drawn as before. Cairo writes the elements, and `crates/desk-render/src/tags.rs` adds what Cairo cannot write.
+
+##### Inventory rows and decisions
+
+- W173 (PS-1966): the last row of the Export dialog that B-151 kept. B-151 is done.
+- SF-15, AC-10 of `docs/specs/SF-15-export-and-print.md`. With this, part 12 of C1 is built.
+
+##### Decisions assumed
+
+- D-100: which elements a tagged PDF has, in which order they are read, and what is decoration.
+
+##### How it was tested
+
+- `crates/desk-render/tests/tagged.rs` exports documents and reads the elements back with Poppler: text, lists in lists, tables, linked boxes, groups, notes, links, comments, a picture that is a PDF, and a file with a password.
+- A test of the tab checks the three choices, and `tests/ui/exports.py` exports a tagged PDF from Desk Writer.
+- The tests of `desk-render`, `desk-ui`, `desk-tables`, `desk-slides` and `desk-writer` pass, with Clippy at `-D warnings`.
+- Local review of every file, and a security review of what goes into the PDF.
+- The review found two defects, both fixed: a picture in a line of text was read after all the text (medium), and a phrase of the code continued on another line was never translated (low).
+- The three new phrases are translated in the 39 languages, by Claude. No speaker of them has read the translations.
+- Not checked: a screen reader reading the PDF, and a validator of PDF/UA. Neither is on this machine.
+- Not checked: the Mac was not connected for this change.
+
+##### Risk of merging
+
+Medium. Every PDF of Export To is tagged now, unless Accessibility is Off, so its content is written in another way. Print, the EPUB and the screen do not change.
+
+##### Left undone
+
+- B-262, in part 13 of C1: read on the Mac which elements Pages 16.0 writes, and in which order.
+- In a text box that is half seen through, all the text is one element. Cairo takes no marks inside what it fades as one.
+
+##### Records updated
+
+`docs/specs/SF-15-export-and-print.md`, `docs/backlog/deferred.tsv`, `docs/decisions.md`, `docs/phases/C1.md`, the survey of Pages and `corpus/code-validation.tsv`, `docs/inventory/legacy.txt`, both manuals of Desk Writer, `po/`, and the records of the pull request before.
+
 #### Printed the pages selected in the sidebar, and showed the tab of the document again (SF-16) (#511)
 
 ##### What this changes
