@@ -197,10 +197,10 @@ class Scene:
     """One picture: a window, and what to do with it before the shot."""
 
     def __init__(self, sid, title, build, app='', version='', size=(1280, 720), after=None,
-                 dark=False, note=''):
+                 dark=False, contrast=False, note=''):
         self.sid, self.title, self.build = sid, title, build
         self.app, self.version, self.size = app, version, size
-        self.after, self.dark, self.note = after, dark, note
+        self.after, self.dark, self.contrast, self.note = after, dark, contrast, note
 
 
 def run(scenes, outdir, only=None):
@@ -222,6 +222,8 @@ def run(scenes, outdir, only=None):
         reset_tags()
         Adw.StyleManager.get_default().set_color_scheme(
             Adw.ColorScheme.FORCE_DARK if scene.dark else Adw.ColorScheme.FORCE_LIGHT)
+        # Libadwaita has no call for it: it follows the setting of the desktop
+        Gio.Settings.new('org.gnome.desktop.a11y.interface').set_boolean('high-contrast', scene.contrast)
         win = Adw.ApplicationWindow(application=app, default_width=scene.size[0],
                                     default_height=scene.size[1], title=scene.title)
         tag(win, 'window')
@@ -251,7 +253,7 @@ def run(scenes, outdir, only=None):
         w, h = capture(win, png)
         items = collect(win)
         data = {'id': scene.sid, 'title': scene.title, 'app': scene.app, 'version': scene.version,
-                'dark': scene.dark, 'note': scene.note, 'width': w, 'height': h, 'scale': SCALE,
+                'dark': scene.dark, 'contrast': scene.contrast, 'note': scene.note, 'width': w, 'height': h, 'scale': SCALE,
                 'items': items, 'hidden': hidden(items)}
         with open(os.path.join(outdir, scene.sid + '.json'), 'w') as f:
             json.dump(data, f, ensure_ascii=False, indent=1)

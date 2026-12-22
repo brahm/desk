@@ -38,6 +38,10 @@ ORGANIZE, SHEET, ANIMATE = shell.DATA, 'Sheet', 'Animate'
 
 # ---------------------------------------------------------------- profiles
 
+# The submenus of View that the three apps have, and its two last items.
+GUIDES = ('Guides', [['Show Guides'], ['Clear All Guides']])
+WHOLE = ['Fullscreen', ('Zoom', [['Zoom In', 'Zoom Out', 'Actual Size'], ['Zoom to Selection']])]
+
 # What an app tells the shell. The keys are the list of
 # docs/shared-components.md: the container, the buttons of the header bar,
 # the pages of the sidebar, the levels of the Inspector, the views, the
@@ -60,11 +64,14 @@ PROFILES = {
                     ('the cost per order', '…and the cost per order went…', None),
                     ('Page 9', None, 'heading'),
                     ('Cost by region', 'Table “Regions”, cell A1', None)],
-        'views': [['Ruler', 'Guides', 'Layout', 'Invisibles', 'Word count', 'Edit page templates',
-                   'Document warnings', ('Author color', [['Yellow', 'Green', 'Blue', 'Pink']]),
-                   ('Change markup', [['Markup', 'Markup without deletions', 'Final']])],
-                  ['As outline', 'Screen view', ('Text size', [['Auto', 'Bigger', 'Smaller']]), 'Two pages'],
-                  ['Go to page…']],
+        'recent': ['Annual report 2026', 'March minutes', 'Sales proposal'],
+        'pages': ['Page Thumbnails', 'Table of Contents', 'Styles', 'Comments', 'Search Results'],
+        'views': [['Ruler', GUIDES, 'Layout', 'Invisibles', 'Edit Page Templates', 'Document Warnings',
+                   ('Author Color', [['Yellow', 'Green', 'Blue', 'Pink']]),
+                   ('Change Markup', [['Markup', 'Markup Without Deletions', 'Final']])],
+                  ['As Outline', 'Screen View', ('Text Size', [['Auto', 'Bigger', 'Smaller']])] + WHOLE,
+                  ['Go to Page…', 'Previous Page', 'Next Page', 'First Page', 'Last Page',
+                   ('Navigate By', [['Page', 'Section', 'Heading']])]],
     },
     'tables': {
         'surface': 'sheet',
@@ -83,7 +90,10 @@ PROFILES = {
                     ('Fixed cost by month', 'Chart, title', None),
                     ('Income', None, 'heading'),
                     ('Cost by region', 'Table “Regions”, cell A1', None)],
-        'views': [['Formula bar', 'Sort and filter tools', 'Rulers', 'Guides', 'Document warnings']],
+        'recent': ['Budget 2027', 'Cash flow'],
+        'pages': ['Tables and Charts', 'Table Styles', 'Comments', 'Search Results', 'Formula List'],
+        'views': [['Formula Bar', 'Ruler', GUIDES, 'Document Warnings',
+                   ('Author Color', [['Yellow', 'Green', 'Blue', 'Pink']])], WHOLE],
     },
     'slides': {
         'surface': 'slide',
@@ -102,9 +112,12 @@ PROFILES = {
                     ('the cost per order', 'Presenter notes', None),
                     ('Slide 5', None, 'heading'),
                     ('Cost by region', 'Table, cell A1', None)],
-        'views': [['Slide only', 'Light table', 'Presenter notes', 'Object list', 'Build order'],
-                  ['Go to slide…', 'Previous slide', 'Next slide', 'First slide', 'Last slide'],
-                  ['Rulers', 'Guides', 'Invisibles', 'Document warnings']],
+        'recent': ['Launch plan', 'Sales meeting'],
+        'pages': ['Navigator', 'Outline', 'Slide Layouts', 'Comments', 'Search Results'],
+        'views': [['Light Table', 'Presenter Notes', 'Object List', 'Build Order'],
+                  ['Go to Slide…', 'Previous Slide', 'Next Slide', 'First Slide', 'Last Slide'],
+                  ['Ruler', GUIDES, 'Document Warnings', ('Author Color', [['Yellow', 'Green', 'Blue', 'Pink']])],
+                  WHOLE],
     },
 }
 
@@ -122,7 +135,7 @@ def main_menu(app):
     the command search finds."""
     p = PROFILES[app]
     name = parts.APPS[app]['name']
-    recent = ('Open Recent', [['Annual report 2026', 'March minutes', 'Proposal'], ['Clear list']])
+    recent = ('Open Recent', [p['recent'], ['Clear List']])
     files = ['Save As…', 'Save as Template…', 'Browse Versions…', ('Export To', [p['export']]), 'Print…',
              'Set Password…', 'Lock Document', 'Language and Region…']
     if app == 'writer':
@@ -135,13 +148,10 @@ def main_menu(app):
 
 
 def view_sections(app):
-    """The View menu: the pages of the sidebar, what the window shows, and
-    the zoom. The frame is one and the entries are of the profile (SF-04)."""
+    """The View menu: the pages of the sidebar, and what the window shows,
+    of the profile, up to the zoom (SF-04)."""
     p = PROFILES[app]
-    zoom = ('Zoom', [['Zoom in', 'Zoom out', 'Actual size'], ['Fit width', 'Fit page'],
-                     ['Zoom to selection']])
-    side = [{'title': 'Sidebar'}] + p['modes'] + ['Spelling and grammar']
-    return [side] + p['views'] + [['Fullscreen', zoom]]
+    return [[{'title': 'Sidebar'}] + p['pages'] + ['Spelling and Grammar']] + p['views']
 
 
 def insert_menu(app, objects=False, add=False):
@@ -1135,6 +1145,15 @@ def w(app, **kw):
     return lambda win: window(win, app, **kw)
 
 
+def submenu(item):
+    """Open the main menu at one of its submenus."""
+    def after(win):
+        button = kit.find('head.menu')
+        button.popup()
+        button.get_popover().set_property('visible-submenu', item)
+    return after
+
+
 # The file names of the sidebar scenes, which the translation must not reach.
 SIDE_SLUGS = {'writer': 'pages contents styles comments search',
               'tables': 'objects table-styles comments search formulas',
@@ -1144,8 +1163,8 @@ SIDE_SLUGS = {'writer': 'pages contents styles comments search',
 def _scenes():
     out = []
 
-    def add(app, n, name, title, build, after=None, size=(1280, 720), tall=False):
-        out.append(Scene(f'{app}-p-{n:02d}-{name}', title, build, app, 'P', size=size, after=after))
+    def add(app, n, name, title, build, after=None, size=(1280, 720), tall=False, **look):
+        out.append(Scene(f'{app}-p-{n:02d}-{name}', title, build, app, 'P', size=size, after=after, **look))
         if tall:
             # the same window, high enough to show the whole pane, for the library of components
             out.append(Scene(f'{app}-p-{100 + n}-tall-{name}', f'{title}, the whole pane', build,
@@ -1155,6 +1174,8 @@ def _scenes():
     for app, nm in names.items():
         p = PROFILES[app]
         add(app, 1, 'window', f'{nm} P · the window', w(app))
+        add(app, 2, 'window-dark', f'{nm} P · the window, dark style', w(app), dark=True)
+        add(app, 3, 'window-contrast', f'{nm} P · the window, high contrast', w(app), contrast=True)
         # the Inspector: each level and each tab
         contexts = {'writer': ['text', 'shape', 'image', 'table', 'chart'],
                     'tables': ['table', 'chart', 'shape', 'image', 'text'],
@@ -1193,6 +1214,9 @@ def _scenes():
         add(app, 56, 'sidebar-switcher', f'{nm} P · sidebar content', w(app), popup('side.mode'))
         # the menus and the popovers
         add(app, 60, 'menu-main', f'{nm} P · main menu', w(app), popup('head.menu'))
+        for i, (slug, item) in enumerate([('view', 'View'), ('export', 'Export To'), ('recent', 'Open Recent')]):
+            add(app, 57 + i, f'menu-main-{slug}', f'{nm} P · main menu, {item}', w(app), submenu(item),
+                size=(1280, 960) if slug == 'view' else (1280, 720))
         add(app, 61, 'menu-insert', f'{nm} P · Insert', w(app), popup('head.insert'))
         add(app, 62, 'popover-table', f'{nm} P · Table', w(app), popup('head.insert.table'))
         add(app, 63, 'popover-chart', f'{nm} P · Chart', w(app), popup('head.insert.chart'))

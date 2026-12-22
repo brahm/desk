@@ -1,8 +1,10 @@
 # The mockups of the plan
 
 *The approved picture of every screen of Desk Writer, Desk Tables and Desk
-Slides. The maker approved them on 17 December 2026 (D-064). They are the
-visual reference of what phases C1 to C6 and the phases of each app build.*
+Slides. The maker approved them on 17 December 2026 (D-064), and the dark
+style, high contrast and the submenus of the main menu on 22 December
+(D-106). They are the visual reference of what phases C1 to C6 and the
+phases of each app build.*
 
 The plan of 17 December builds once every function that two or three apps
 share (D-058). These mockups draw the window that way: one shell, and a
@@ -86,8 +88,6 @@ decision that records it.
 
 ## What they leave out
 
-- The dark style, high contrast, and the submenus of the main menu
-  (View, Export To, Open Recent) have no scene yet (B-181).
 - A pane shows every control of today and only the main additions of the
   plan. The rest of what B-122 to B-126 add is drawn before each pane is
   built (B-182).
