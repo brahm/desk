@@ -4350,6 +4350,49 @@ paragraph, and objects on a second page.
 
 ### 2026-12-22
 
+#### Closed phase C1: the shell, the documents and the commands (#525)
+
+Phase C1 is closed. The three apps have one window, one way to open, save, export and print a document, and one register of commands.
+
+- The phase took 5 of its 28 days, from 18 to 22 December. The estimate goes from 205 to 182 working days, 134 of them left, and the forecast of parity to early May 2027. The days of the next phases stay as they were.
+- The commands Next and Previous Tab of the Inspector turn off when the pane has a single tab, as in Pages.
+- Reduce File Size makes a movie of Low Quality at 568 by 320 pixels, where it made 1280 by 720. HEVC does not list Low Quality.
+- `docs/phases/C1.md` says how the phase ended, and lists the open rows that it leaves to later phases.
+
+##### Inventory rows and decisions
+
+- S017 moves to S1, for the themes Black and Gradient and the size of the slide.
+- T020 moves to T5, for the template Table and Chart.
+- T001 moves to T3, for the Organize menu.
+- B-262 and B-258 are done: the readings of Pages 16.0 on the Mac.
+- B-268 enters the backlog, in C2: Reduce File Size keeps the choices of the last time.
+- B-124, in C2, gains four differences in the context menus of images, movies and sounds.
+
+##### Decisions assumed
+
+- D-109, in the place of D-100: the elements of a tagged PDF stay as they were. Pages writes the same kinds. Where it leaves out what a screen reader needs, Desk follows PDF/UA.
+- D-110, in the place of D-098: Low Quality makes a movie of at most 568 by 320 pixels, and HEVC does not have it.
+
+##### How it was tested
+
+- `scripts/check-backlog.py --phase C1` and `scripts/security.py check --phase C1` pass, with the checks of the records.
+- The two audits that close the phase came in the pull request before.
+- Pages 16.0 was read on the Mac, with a test document and a test movie: a PDF with each choice of Accessibility, twelve context menus, the menu of the Inspector in five states, and Reduce File Size.
+- `int_13_the_next_tab_goes_around_the_level_in_sight`, `ps_1993_hevc_has_no_low_quality`, `ks_0840_the_estimate_follows_the_quality_of_the_movies` and `w029_movies_are_made_as_large_and_as_fine_as_the_quality_asks` run the two changes, and `tests/ui/windows.py` the commands in the three apps.
+- Not read on the Mac: a table of 10,000 cells or more in a PDF, a copy in 4K or in HEVC, and the tabs of the Inspector with the cursor in a footnote.
+
+##### Risk of merging
+
+Low. Two commands turn off in more cases, and a reduced movie of Low Quality is smaller than before.
+
+##### Left undone
+
+- What moved to later phases is in the table at the end of `docs/phases/C1.md`.
+
+##### Records updated
+
+`docs/dashboard/phases.tsv`, `docs/dashboard/forecast.tsv`, `docs/roadmap.md`, `docs/phases/C1.md`, the inventory, the backlog, `docs/decisions.md`, the specifications SF-15 and SF-17, the surveys, and the records of the pull request before.
+
 #### Fixed what the two audits of phase C1 found (D-037) (#524)
 
 The two audits that close phase C1 read what the phase wrote. This change fixes what they found. `docs/audits/2026-12-22.md` lists it.
