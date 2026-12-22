@@ -119,8 +119,22 @@ pub struct TextDocument {
     /// (`annotation`), tracked changes of formatting (`changed-region`)
     /// and drawing
     /// objects that Desk does not read, as charts and embedded objects
-    /// (`object`).
+    /// (`object`). The pages captured that cannot be read are `capture`.
     pub skipped: Vec<(String, usize)>,
+    /// The links to pictures, movies and sounds that the reader got no
+    /// file for, in the order of the links, each with the reason.
+    pub unread: Vec<(String, Unread)>,
+}
+
+/// Why the reader has no file for a link of the document.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Unread {
+    /// The package has no such file.
+    Missing,
+    /// The file is larger than [`crate::package::MAX_STREAM`].
+    TooLarge,
+    /// The link leaves the package, which is never followed.
+    Outside,
 }
 
 /// The configuration of the footnotes or the endnotes of a document

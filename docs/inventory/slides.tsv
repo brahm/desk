@@ -10,7 +10,7 @@ S006	3.1 Window, menus and panes	Media Browser 🌐💲 (in 15)	Different	15.4	D
 S007	3.1 Window, menus and panes	Colors and Fonts windows	Different	15.4	D-001	In	Done	-	B1	The font pop-ups and the color well of the Text tab of Writer
 S008	3.1 Window, menus and panes	Adjust Image window	Different	15.4	D-001	In	Done	-	B1	Adjust Image in the Image tab of the Inspector, as in Writer
 S009	3.1 Window, menus and panes	Arrange tools	Different	15.4	D-001	In	Done	-	B1	Arrange in the Arrange tab of the Inspector, as in Writer
-S010	3.1 Window, menus and panes	Document warnings	Different	15.4	D-001	In	Done	-	B1	Document Warnings in the View menu; the warnings come with the files (S5)
+S010	3.1 Window, menus and panes	Document warnings	Different	15.4	D-001	In	Done	-	B1	Document Warnings, in the main menu, lists what a file of another program lost and the fonts the system lacks, each with Replace; behind the banner of Desk Writer (KINT-16, SF-17 AC-6 and AC-7)
 S011	3.1 Window, menus and panes	Bottom border	Different	15.4	D-001	In	Done	-	B1	Zoom over the slide; Go to Slide in the View menu, and the presenter notes from the View menu (KGNM-14, step 3 of M+)
 S012	3.1 Window, menus and panes	Full screen	Equal	Equal in both	-	In	Done	-	B1	Full screen and slide only (KINT-10)
 S013	3.1 Window, menus and panes	Several documents	Different	15.4	D-001	In	Done	the survey of Keynote 16.0 found no command that moves a tab to a new window or joins the windows in one (B-152)	B1	Documents in tabs of one window, with the tab overview (AdwTabView, step 1 of M+)

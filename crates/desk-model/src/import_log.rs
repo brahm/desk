@@ -51,8 +51,27 @@ pub enum Content {
     Cells,
     /// Slides past the most a presentation opens with (SF-13).
     Slides,
+    /// A picture, a movie or a sound, by its name in the file.
+    File(String, FileProblem),
+    /// Pictures, movies and sounds past the first ones, which are named.
+    MoreFiles,
+    /// Pages captured to insert again (EST-20).
+    Captures,
     /// Content of another kind, by the name the source gives it.
     Other(String),
+}
+
+/// Why an import could not open a file inside another one.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub enum FileProblem {
+    /// Desk does not open its format.
+    Format,
+    /// Its format is one that Desk opens, and it does not open.
+    Damaged,
+    /// The document links to it and does not have it.
+    Missing,
+    /// The document links to it in another place, which Desk never reads.
+    Outside,
 }
 
 /// Formatting that an import left out.
@@ -143,8 +162,22 @@ impl fmt::Display for Content {
             Self::Rows => f.write_str("rows of a sheet past the first 10,000"),
             Self::Cells => f.write_str("cells outside the tables"),
             Self::Slides => f.write_str("slides past the first 10,000"),
+            Self::File(name, problem) => write!(f, "\u{201c}{name}\u{201d}, {problem}"),
+            Self::MoreFiles => f.write_str("other pictures, movies and sounds"),
+            Self::Captures => f.write_str("pages captured to insert again"),
             Self::Other(name) => write!(f, "content of the kind \u{201c}{name}\u{201d}"),
         }
+    }
+}
+
+impl fmt::Display for FileProblem {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str(match self {
+            Self::Format => "in a format that Desk does not open",
+            Self::Damaged => "which is damaged or too large",
+            Self::Missing => "which is not in the file",
+            Self::Outside => "which is outside the file",
+        })
     }
 }
 

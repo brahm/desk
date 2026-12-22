@@ -78,8 +78,8 @@ pub struct Fragment {
     /// The notes whose marks the text holds, which a paste copies as
     /// notes of their own (EST-13).
     pub notes: Vec<crate::Note>,
-    /// The objects in the text whose marks the text holds, which a paste
-    /// copies as objects of their own (OBJ-01).
+    /// The objects in the text whose marks the text holds, and those in
+    /// their texts, which a paste copies as objects of their own (OBJ-01).
     pub objects: Vec<crate::Object>,
 }
 
@@ -97,6 +97,18 @@ pub struct FragmentParagraph {
 }
 
 impl Fragment {
+    /// The objects whose marks are in its text.
+    fn marked(&self) -> Vec<NodeId> {
+        self.paragraphs
+            .iter()
+            .flat_map(|p| &p.runs)
+            .filter_map(|(_, _, attrs)| match attrs.field {
+                Some(Some(crate::Field::ObjectMark { object })) => Some(object),
+                _ => None,
+            })
+            .collect()
+    }
+
     /// The text, with a line feed between paragraphs.
     pub fn text(&self) -> String {
         self.paragraphs
@@ -281,21 +293,15 @@ impl Document {
                 _ => None,
             })
             .collect();
-        let objects = paragraphs
-            .iter()
-            .flat_map(|p: &FragmentParagraph| &p.runs)
-            .filter_map(|(_, _, attrs)| match attrs.field.clone().flatten() {
-                Some(crate::Field::ObjectMark { object }) => self.objects().get(object).cloned(),
-                _ => None,
-            })
-            .collect();
-        Ok(Fragment {
+        let mut fragment = Fragment {
             paragraphs,
             whole_start: start.offset == 0,
             lists,
             notes,
-            objects,
-        })
+            objects: Vec::new(),
+        };
+        fragment.objects = self.marked_objects(&fragment.marked());
+        Ok(fragment)
     }
 
     /// The text that uses a style: whole paragraphs for a paragraph style,
@@ -1086,12 +1092,40 @@ impl Edit {
             style.character.font_family = Some(to.clone());
             self.put(style)?;
         }
-        let (start, end) = (self.document().start(), self.document().end());
-        self.map_runs(start, end, |run| {
+        let replace = |run: &mut crate::text::Run| {
             if matches(&run.attrs.font_family) {
                 run.attrs.font_family = Some(to.clone());
             }
-        })
+        };
+        let (start, end) = (self.document().start(), self.document().end());
+        self.map_runs(start, end, replace)?;
+        // And beside the body: the texts, the tables and the charts of the
+        // objects, in groups too, and the headers, footers, notes and
+        // captions.
+        let replaced = |p: &Paragraph| {
+            let runs = p.runs().cloned().map(|mut run| {
+                replace(&mut run);
+                run
+            });
+            Paragraph::from_runs(p.id(), p.style(), p.attrs().clone(), runs)
+                .unwrap_or_else(|_| p.clone())
+        };
+        let objects: Vec<crate::Object> = self.document().objects().iter().cloned().collect();
+        for object in objects {
+            let mut new = object.map_paragraphs(&replaced);
+            new.replace_data_font(&|font| font.eq_ignore_ascii_case(from), &to);
+            if new != object {
+                self.replace_object(new)?;
+            }
+        }
+        for story in self.document().stories() {
+            let paragraphs = self.document().story_paragraphs(story);
+            let new: Vec<Paragraph> = paragraphs.iter().map(replaced).collect();
+            if new != paragraphs {
+                self.set_story(story, new)?;
+            }
+        }
+        Ok(())
     }
 
     /// Pastes text copied with its styles into a document that keeps no
@@ -1208,12 +1242,7 @@ impl Edit {
         }
         // And each object in the text, a copy of the one it was copied
         // with (OBJ-01).
-        let mut objects: HashMap<NodeId, NodeId> = HashMap::new();
-        for object in &fragment.objects {
-            let copy = self.renumbered_object(object)?;
-            objects.insert(object.id, copy.id);
-            self.add_object(copy)?;
-        }
+        let objects = self.copy_marked_objects(&fragment.marked(), &fragment.objects)?;
         let mut position = at;
         // Tracked, the text pasted is an insertion (W148).
         let insertion = if self.tracking() {

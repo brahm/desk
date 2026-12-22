@@ -1169,10 +1169,13 @@ kept by D-003, are each a text document of their own in the package, at
 `Desk/Captures/1.odt`, `Desk/Captures/2.odt` and on, listed in the
 manifest with the media type of a text document. Each holds the styles
 of the document, an empty first section and the sections captured after
-it, which keep their headers and footers as sections of their own, and
-its `dc:title` is the name they go by. A package keeps at most 64. Desk reads them in the order of their numbers, with the
-styles of the document of the same names; other programs leave them
-out, and a package whose captured pages are lost still opens.
+it, which keep the objects in their text, and their headers and footers
+as sections of their own, and its `dc:title` is the name they go by. Its
+pictures are its own: one may have the path of another picture in the
+document. A package keeps at most 64. Desk reads them in the order of
+their numbers, with the styles of the document of the same names; other
+programs leave them out, and a package whose captured pages are lost
+still opens.
 
 ### Hint of the password (`Desk/PasswordHint.txt`)
 

@@ -1418,19 +1418,6 @@ impl TextEditor {
         true
     }
 
-    /// Replaces a font family with another one in the whole document, as
-    /// one action of the history (INT-22).
-    pub fn replace_font(&self, from: &str, to: &str) {
-        let before = self.selection();
-        let result = self
-            .state
-            .borrow_mut()
-            .editor
-            .edit("Replace Font", |edit| edit.replace_font_family(from, to))
-            .map(|()| Some(before.focus));
-        self.finish_edit(before, result);
-    }
-
     /// Replaces the selection with text copied with its styles.
     fn paste_fragment(&self, fragment: &desk_model::Fragment) {
         let before = self.selection();
@@ -1819,6 +1806,8 @@ impl TextEditor {
     /// Changes the document as a whole, as one action of the history
     /// called `name`.
     pub(crate) fn edit_document(&self, name: &str, change: crate::app_area::DocumentChange) {
+        // Not of the header or the text box that the cursor is in.
+        self.leave_story(None);
         self.format_edit(name, change);
     }
 

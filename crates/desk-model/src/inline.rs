@@ -161,6 +161,20 @@ impl Document {
         }
         out
     }
+
+    /// The objects of some marks, and those in their texts, each once, to
+    /// copy them with the text that holds the marks.
+    pub(crate) fn marked_objects(&self, marks: &[NodeId]) -> Vec<Object> {
+        let mut seen = std::collections::HashSet::new();
+        let mut out: Vec<Object> = marks
+            .iter()
+            .filter(|id| seen.insert(**id))
+            .filter_map(|id| self.objects().get(*id).cloned())
+            .collect();
+        let inner = self.objects_in_texts_of(&out);
+        out.extend(inner);
+        out
+    }
 }
 
 impl Edit {

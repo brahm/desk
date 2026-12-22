@@ -892,6 +892,47 @@ mod tests {
     }
 
     #[test]
+    fn int_22_a_font_is_replaced_in_the_body_from_inside_a_header() {
+        use desk_model::{CharAttrs, Paragraph};
+        crate::with_gtk(|| {
+            let header = Story::Margin {
+                section: None,
+                place: MarginPlace::new(MarginKind::Header, MarginPages::Default),
+            };
+            let mut document = Document::new_word_processing();
+            let mut setup = *document.page_setup();
+            setup.headers = true;
+            document
+                .transact("Setup", |edit| {
+                    edit.set_page_setup(setup)?;
+                    let start = edit.document().start();
+                    let end = edit.insert_text(start, "Body")?;
+                    let palatino = CharAttrs {
+                        font_family: Some("Palatino".into()),
+                        ..CharAttrs::default()
+                    };
+                    edit.set_character_attrs(start, end, &palatino)?;
+                    let style = edit.document().styles().default_paragraph();
+                    let line = [desk_model::Run::new("Head")];
+                    let line =
+                        Paragraph::from_runs(edit.new_id(), style, Default::default(), line)?;
+                    edit.set_story(header, vec![line])
+                })
+                .unwrap();
+            let view = crate::view::DocumentView::new();
+            let text = crate::editing::TextEditor::new(&view, document);
+            text.enter_story(header, 0, None);
+            text.edit_document(
+                "Replace Font",
+                Box::new(|edit| edit.replace_font_family("Palatino", "TeX Gyre Pagella")),
+            );
+            let document = text.document();
+            let run = document.body().get(0).unwrap().runs().next().unwrap();
+            assert_eq!(run.attrs.font_family.as_deref(), Some("TeX Gyre Pagella"));
+        });
+    }
+
+    #[test]
     fn w122_a_click_on_a_caption_edits_it_in_its_place() {
         use desk_model::{Anchor, Frame, Object, Shape};
         let mut editor = Editor::new(Document::new_word_processing());

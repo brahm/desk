@@ -938,6 +938,11 @@ fn kind(
             let Some(picture) = read(href).or_else(|| fallback.as_deref().and_then(read)) else {
                 return Ok(None);
             };
+            if let Some(fallback) = fallback {
+                for path in [href, fallback] {
+                    crate::picture::note_stands_for(path, &picture);
+                }
+            }
             ObjectKind::Image(picture)
         }
         odf::DrawKind::Gallery {
@@ -1021,6 +1026,9 @@ fn kind(
             }
             let Some(mut media) = file(href).and_then(|bytes| Media::from_bytes(bytes.clone()))
             else {
+                if file(href).is_some() {
+                    crate::picture::note_unread(href);
+                }
                 return Ok(None);
             };
             media.poster = poster.as_deref().and_then(|path| {

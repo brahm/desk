@@ -2352,10 +2352,18 @@ impl DocumentWindow {
             let Some(this) = weak.upgrade() else {
                 return false;
             };
-            let Some(editor) = this.editor() else {
+            let Some(held) = this.held() else {
                 return false;
             };
-            editor.replace_font(from, to);
+            if held.is_locked() {
+                this.window().error_bell();
+                return false;
+            }
+            let (old, new) = (from.to_owned(), to.to_owned());
+            held.edit(
+                "Replace Font",
+                Box::new(move |edit| edit.replace_font_family(&old, &new)),
+            );
             this.warnings
                 .borrow_mut()
                 .retain(|w| w.font.as_deref() != Some(from));
