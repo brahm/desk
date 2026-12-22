@@ -4350,6 +4350,57 @@ paragraph, and objects on a second page.
 
 ### 2026-12-22
 
+#### Kept the formats of the files once, and gave Desk Slides its files (SF-13, B-198) (#502)
+
+##### What this changes
+
+Desk Slides opens and saves OpenDocument presentations. The table of file formats, which Desk Writer and `desk-convert` each had, is now kept once.
+
+- `desk-filters::files` names each format by the extension of the file, reads it with its password, and writes it. A document is written only in the formats of its kind.
+- Desk Slides gives the shared window its `Opener` for `.odp` and `.otp`. It gets Open, the automatic saving, Save As, the versions, Revert, the recent files, the password and the question to save on closing.
+- `desk-convert` reads the OpenDocument files of the three kinds, `.pages` and `.docx`. It writes OpenDocument of the same kind, or PDF of a text. A `.ott` it writes has the media type of a template, which was the bug of B-198.
+- The import log and the types `Opened`, `OpenError` and `Protection` move to `desk-model`, and the sentences of the Warnings window to `desk-ui`. `desk-ui` still does not depend on `desk-filters`.
+- An app without templates shows no template chooser, and starts from a blank document of its own kind.
+
+This is the third of the pull requests of part 10 of C1 (`docs/specs/SF-13-life-of-a-document.md`). The spec now lists five, as the files of Desk Tables need a change of their own in the window.
+
+##### Inventory rows and decisions
+
+- SF-13, AC-9 to AC-11 for Desk Slides.
+- B-198, closed.
+
+##### Decisions assumed
+
+None.
+
+##### How it was tested
+
+- `b198_a_template_is_written_as_a_template` in `desk-convert`, which failed first.
+- `sf13_ac9_a_new_document_of_an_app_without_templates_is_of_its_kind` in `desk-ui`, which failed first.
+- Three tests in `desk-filters::files`: the formats by their extensions, a document written only in the formats of its kind, and the password asked for and checked.
+- `tests/ui/slides.py` opens a presentation of another program, adds a slide, saves, and reads the file: three slides, the notes and the media type. The whole test passes.
+- The tests of the workspace pass, and clippy with `-D warnings` is clean.
+- `KIT_ONLY=1 scripts/check-all.sh` passes.
+- Local review on 59 of 59 files, and a security review. The file read from disk is the trust boundary. The readers are the same, the password stays out of `Debug`, and an encrypted file keeps no preview. The findings:
+  - High, fixed: Ctrl+N and Ctrl+T in Desk Slides replaced the new presentation with a text from the Blank of Desk Writer.
+  - Medium, fixed: `tests/ui/shortcuts.py` still expected Desk Slides to have no Save, which the CI showed. It now asks for it.
+  - Low, dismissed: the message for a document of another kind is not translated. No app reaches it, as each saves only its own kind.
+- The three new sentences are translated in the 39 languages.
+- Not checked on this machine: the interface test of Desk Writer, which fails early here for a reason of the environment. The CI runs it.
+
+##### Risk of merging
+
+Medium. Desk Writer now opens and saves through the shared table. Its tests pass, and it writes the same formats as before.
+
+##### Left undone
+
+- The files of Desk Tables: the next pull request, already written (SF-13 part 4).
+- The chooser and the templates of Desk Tables and Desk Slides: SF-13 part 5, also in C1.
+
+##### Records updated
+
+`docs/backlog/deferred.tsv` (B-198), `docs/specs/SF-13-life-of-a-document.md`, `docs/dashboard/reviews.tsv`, `po/`, and the records of #501.
+
 #### Saved and read presentations as ODP (SF-13) (#501)
 
 ##### What this changes
