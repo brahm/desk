@@ -554,6 +554,8 @@ pub(crate) mod tests {
             optimized_size(3840, 2160, Some((1920.0, 1080.0))),
             (1920, 1080)
         );
+        // Low Quality, as Pages 16.0 made a movie of 3840 by 2160 (D-110).
+        assert_eq!(optimized_size(3840, 2160, Some((568.0, 320.0))), (568, 320));
         assert_eq!(Quality::PHONE.kilobits(1280, 720), 2500);
         let hevc = Quality {
             largest: Some((1920.0, 1080.0)),

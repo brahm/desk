@@ -821,6 +821,11 @@ impl Inspector {
         self.levels.set_document_page(page);
     }
 
+    /// Whether the level in sight has more than one tab.
+    pub fn has_other_tabs(&self) -> bool {
+        self.levels.has_other_tabs()
+    }
+
     /// Shows the next tab of the level in sight, or the one before.
     /// Whether it has other tabs.
     pub fn step_tab(&self, forward: bool) -> bool {

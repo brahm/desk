@@ -278,6 +278,7 @@ impl DocumentWindow {
         self.inspector.connect_resized(move || {
             if let Some(this) = weak.upgrade() {
                 this.fit_side();
+                this.sync_inspector_tabs();
             }
         });
         let weak = Rc::downgrade(self);

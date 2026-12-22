@@ -716,16 +716,19 @@ impl Levels {
         false
     }
 
-    /// Shows the next tab of the level in sight, or the one before, going
-    /// around at the ends. The tabs may be those of a pane the app brings.
-    /// Whether the level has other tabs.
-    pub fn step_tab(&self, forward: bool) -> bool {
+    /// The tabs of the level in sight, which may be those of a pane the
+    /// app brings.
+    fn tabs_in_sight(&self) -> Option<adw::ViewStack> {
         fn tabs_in(widget: &gtk::Widget) -> Option<adw::ViewStack> {
-            if !widget.is_child_visible() || !widget.is_visible() {
+            if !widget.get_visible() {
                 return None;
             }
             if let Some(stack) = widget.downcast_ref::<adw::ViewStack>() {
                 return Some(stack.clone());
+            }
+            // What a stack still fades out is no longer in sight.
+            if let Some(stack) = widget.downcast_ref::<gtk::Stack>() {
+                return stack.visible_child().as_ref().and_then(tabs_in);
             }
             let mut child = widget.first_child();
             while let Some(widget) = child {
@@ -736,7 +739,19 @@ impl Levels {
             }
             None
         }
-        let Some(stack) = self.root.last_child().and_then(|w| tabs_in(&w)) else {
+        self.root.last_child().as_ref().and_then(tabs_in)
+    }
+
+    /// Whether the level in sight has more than one tab.
+    pub fn has_other_tabs(&self) -> bool {
+        self.tabs_in_sight()
+            .is_some_and(|stack| stack.pages().n_items() > 1)
+    }
+
+    /// Shows the next tab of the level in sight, or the one before, going
+    /// around at the ends. Whether the level has other tabs.
+    pub fn step_tab(&self, forward: bool) -> bool {
+        let Some(stack) = self.tabs_in_sight() else {
             return false;
         };
         let pages = stack.pages();
@@ -818,9 +833,16 @@ mod tests {
             assert!(levels.step_tab(true));
             assert_eq!(levels.document.visible().as_deref(), Some("section"));
             assert_eq!(levels.format.visible().as_deref(), Some("more"));
-            // A level without tabs has no other to show.
+            // A level with one tab, or with none, has no other to show, so
+            // the two commands are off (PS-1313, PS-1314).
+            assert!(levels.has_other_tabs());
             levels.set_document_page(&gtk::Label::new(None));
-            assert!(!levels.step_tab(true));
+            assert!(!levels.has_other_tabs() && !levels.step_tab(true));
+            levels.show_level(FORMAT);
+            assert!(levels.has_other_tabs());
+            levels.add_context(Context::Slide, tabs(&["slide"]));
+            levels.show(Context::Slide);
+            assert!(!levels.has_other_tabs() && !levels.step_tab(true));
             assert!(!levels.show_tab("section"));
         });
     }

@@ -79,9 +79,8 @@ Language and Region, Reduce File Size and Document Warnings.
   tab (`writer/43-document-info`) draws the statistics alone, so the
   dialog leaves the picture as it was approved (D-096).
 - Reduce File Size has the choices of iWork 16.0 in the rows of
-  Libadwaita, as no approved picture draws it. The Mac was not connected
-  to read what Low Quality makes of a movie, which is taken as 720p
-  (D-098, B-258).
+  Libadwaita, as no approved picture draws it. Low Quality is 568 by 320
+  pixels, as read on the Mac, and HEVC does not list it (D-110).
 - A movie or a sound of any document stays in memory, and not only that
   of a document with a password (D-097).
 

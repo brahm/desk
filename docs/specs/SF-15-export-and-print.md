@@ -99,7 +99,8 @@ The PDF for a screen reader:
 
 - The password has no hint, and the languages and the categories are those
   that Desk names, not those of Pages (D-099).
-- What a tagged PDF has, in which order, and what is decoration (D-100).
+- What a tagged PDF has, in which order, and what is decoration (D-109, after the
+  reading of Pages 16.0 on 22 December 2026).
 
 ## Questions for the maker
 

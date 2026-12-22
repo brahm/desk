@@ -386,8 +386,8 @@ struct Rows {
 }
 
 /// The movie qualities, as Pages 16.0 lists them, with the size that they
-/// allow.
-const QUALITIES: [(f64, f64); 3] = [(3840.0, 2160.0), (1920.0, 1080.0), (1280.0, 720.0)];
+/// allow. The last, Low Quality, is of H.264 alone (D-110).
+const QUALITIES: [(f64, f64); 3] = [(3840.0, 2160.0), (1920.0, 1080.0), (568.0, 320.0)];
 
 impl Rows {
     fn new() -> Self {
@@ -429,6 +429,24 @@ impl Rows {
             format: combo(&tr("Movie _Format"), &formats),
             quality,
             hevc,
+        }
+    }
+
+    /// Lists the qualities of the format chosen: HEVC has no Low Quality,
+    /// and the 1080p of the first time takes its place.
+    fn show_qualities(&self) {
+        let Some(names) = self.quality.model().and_downcast::<gtk::StringList>() else {
+            return;
+        };
+        let low = QUALITIES.len() as u32 - 1;
+        let listed = names.n_items() > low;
+        if self.hevc_chosen() && listed {
+            if self.quality.selected() == low {
+                self.quality.set_selected(1);
+            }
+            names.remove(low);
+        } else if !self.hevc_chosen() && !listed {
+            names.append(&tr("Low Quality, Smaller File"));
         }
     }
 
@@ -520,6 +538,7 @@ pub fn ask(
         let (rows, weights) = (Rc::downgrade(&rows), weights.clone());
         Rc::new(move || {
             let Some(rows) = rows.upgrade() else { return };
+            rows.show_qualities();
             let reduction = rows.reduction();
             rows.quality.set_sensitive(reduction.movies.is_some());
             notice.set_visible(rows.hevc_chosen());
@@ -844,6 +863,34 @@ mod tests {
     }
 
     #[test]
+    fn ps_1993_hevc_has_no_low_quality() {
+        crate::with_gtk(|| {
+            let _ = adw::init();
+            let rows = Rows {
+                hevc: true,
+                ..Rows::new()
+            };
+            let formats = ["H.264", "HEVC", "Original"];
+            rows.format.set_model(Some(&gtk::StringList::new(&formats)));
+            let listed = || rows.quality.model().unwrap().n_items();
+            rows.show_qualities();
+            assert_eq!((listed(), rows.quality.selected()), (3, 1));
+            rows.quality.set_selected(2);
+            assert_eq!(
+                rows.reduction().movies.unwrap().largest,
+                Some((568.0, 320.0))
+            );
+            rows.format.set_selected(1);
+            rows.show_qualities();
+            assert_eq!((listed(), rows.quality.selected()), (2, 1));
+            assert!(rows.reduction().movies.unwrap().hevc);
+            rows.format.set_selected(0);
+            rows.show_qualities();
+            assert_eq!((listed(), rows.quality.selected()), (3, 1));
+        });
+    }
+
+    #[test]
     fn ks_0840_the_estimate_follows_the_quality_of_the_movies() {
         let clip = Clip {
             bytes: 12_000_000,
@@ -856,8 +903,8 @@ mod tests {
                 hevc: false,
             }))
         });
-        // 8,000 and 5,000 and 2,500 kilobits a second, and the sound.
-        assert_eq!([uhd, hd, low], [8_128_000, 5_128_000, 2_628_000]);
+        // 8,000 and 5,000 and 1,200 kilobits a second, and the sound.
+        assert_eq!([uhd, hd, low], [8_128_000, 5_128_000, 1_328_000]);
         assert_eq!(clip.coded(None), 12_000_000);
         // One that would not be a quarter smaller stays, as a sound does.
         let small = Clip {
