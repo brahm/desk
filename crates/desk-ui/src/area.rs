@@ -6,12 +6,27 @@
 //! text interface of GTK.
 
 use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 
 use gtk::glib;
 use gtk::prelude::*;
 use gtk::subclass::prelude::*;
 
 use crate::access::{self, AccessText, Unit};
+
+/// What the editor of the document answers a screen reader or a
+/// magnifier: where the text is on the screen, and the cursor it asks for
+/// (B-107). Offsets count characters of the text, and places are pixels
+/// of the widget.
+pub trait AccessPlaces {
+    /// The rectangle around the text between two offsets.
+    fn extents(&self, start: u32, end: u32) -> Option<gtk::graphene::Rect>;
+    /// The offset of the text at a point.
+    fn offset(&self, x: f64, y: f64) -> Option<u32>;
+    /// Selects the text between two offsets, with the cursor at the
+    /// second.
+    fn select(&self, from: u32, to: u32) -> bool;
+}
 
 mod imp {
     use super::*;
@@ -21,6 +36,13 @@ mod imp {
         pub text: RefCell<AccessText>,
         pub caret: Cell<u32>,
         pub selection: Cell<Option<(u32, u32)>>,
+        pub places: RefCell<Option<Rc<dyn AccessPlaces>>>,
+    }
+
+    impl DocumentArea {
+        fn places(&self) -> Option<Rc<dyn AccessPlaces>> {
+            self.places.borrow().clone()
+        }
     }
 
     #[glib::object_subclass]
@@ -99,6 +121,28 @@ mod imp {
         fn default_attributes(&self) -> Vec<(glib::GString, glib::GString)> {
             Vec::new()
         }
+
+        // GTK has nothing of its own for the four below, and the app ends
+        // when one is asked for and is not here (B-107).
+        fn extents(&self, start: u32, end: u32) -> Option<gtk::graphene::Rect> {
+            self.places()?.extents(start, end)
+        }
+
+        fn offset(&self, point: &gtk::graphene::Point) -> Option<u32> {
+            self.places()?
+                .offset(f64::from(point.x()), f64::from(point.y()))
+        }
+
+        fn set_caret_position(&self, position: u32) -> bool {
+            self.places().is_some_and(|p| p.select(position, position))
+        }
+
+        fn set_selection(&self, selection: usize, range: gtk::AccessibleTextRange) -> bool {
+            let end = |n: usize| u32::try_from(n).unwrap_or(u32::MAX);
+            let start = end(range.start());
+            let to = end(range.start().saturating_add(range.length()));
+            selection == 0 && self.places().is_some_and(|p| p.select(start, to))
+        }
     }
 }
 
@@ -116,6 +160,11 @@ impl Default for DocumentArea {
 }
 
 impl DocumentArea {
+    /// Asks `places` where the text is on the screen from now on.
+    pub fn set_places(&self, places: Rc<dyn AccessPlaces>) {
+        self.imp().places.replace(Some(places));
+    }
+
     /// Gives screen readers the text as it is now, and tells them what
     /// changed.
     pub fn set_text(&self, text: AccessText) {

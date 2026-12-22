@@ -300,6 +300,37 @@ def writer_window():
         check("Ctrl+Q ends the app, asking about the document (PS-0011, PS-0771)", True)
 
 
+def text_on_the_screen():
+    """A screen reader and a magnifier ask Desk Writer where the text is,
+    and move the cursor (B-107)."""
+    with App("Writer") as app:
+        start_blank("Writer")
+        wait_for("a new document", lambda: app.shown("0 words"))
+        app.focus()
+        type_text("Harbour boats")
+        document = wait_for("the text", lambda: next(
+            (n for n in walk(app.tree) if n.get_name() == "Untitled" and n.get_role() == Atspi.Role.TEXT
+             and Atspi.Text.get_character_count(n) == len("Harbour boats") + 1), None))
+        text, window = Atspi.Text, Atspi.CoordType.WINDOW
+        first, last = (text.get_character_extents(document, at, window) for at in (0, 12))
+        check("each character says where it is on the screen (W163)",
+              first.width > 0 and first.height > 0 and last.x > first.x and last.y == first.y)
+        word = text.get_range_extents(document, 0, 7, window)
+        check("and so does a word", word.x == first.x and first.width < word.width < last.x - first.x)
+        middle = text.get_character_extents(document, 8, window)
+        check("a point gives the character that is there",
+              text.get_offset_at_point(document, middle.x + 1, middle.y + middle.height // 2, window) == 8)
+        end = text.get_character_extents(document, 13, window)
+        check("the end of a paragraph has a place too", end.x >= last.x + last.width - 1 and end.height > 0)
+        text.set_caret_offset(document, 3)
+        wait_for("the cursor to move", lambda: text.get_caret_offset(document) == 3)
+        text.set_selection(document, 0, 8, 13)
+        wait_for("the word selected", lambda: text.get_n_selections(document) == 1)
+        chosen = text.get_selection(document, 0)
+        check("the screen reader moves the cursor and selects text", (chosen.start_offset, chosen.end_offset) == (8, 13))
+        check("and Desk Writer goes on", app.process.poll() is None)
+
+
 def slides_window():
     """The main menu, and Undo and Redo, of Desk Slides."""
     with App("Slides") as app:
@@ -338,6 +369,7 @@ def main():
     try:
         dark_style()
         writer_window()
+        text_on_the_screen()
         my_templates()
         writer_views(work)
         slides_window()
