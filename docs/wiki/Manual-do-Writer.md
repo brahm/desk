@@ -436,7 +436,7 @@ Papel, PDF, Word e EPUB.
 
 ### Imprimir
 
-Escolha *Menu principal › Imprimir* (<kbd>Ctrl</kbd>+<kbd>P</kbd>). O diálogo de impressão do GNOME abre no papel do documento, com uma aba própria que escolhe se os comentários e os fundos de página são impressos.
+Escolha *Menu principal › Imprimir* (<kbd>Ctrl</kbd>+<kbd>P</kbd>). O diálogo de impressão do GNOME abre no papel do documento, com uma aba própria que escolhe se os comentários e os fundos de página são impressos. Para imprimir só algumas páginas, selecione-as na barra lateral e escolha *Seleção*.
 
 ### Exportar
 

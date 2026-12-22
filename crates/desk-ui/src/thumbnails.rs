@@ -541,6 +541,19 @@ impl Thumbnails {
         }
     }
 
+    /// The pages selected, from 0: none while the thumbnails do not show.
+    pub fn selected_pages(&self) -> Vec<usize> {
+        let Some(editor) = (self.editor)().filter(|_| self.shown.get()) else {
+            return Vec::new();
+        };
+        let selected = self.selected.borrow();
+        let sections = editor.page_sections().into_iter().enumerate();
+        sections
+            .filter(|(_, section)| selected.contains(section))
+            .map(|(page, _)| page)
+            .collect()
+    }
+
     fn selection(&self) -> Vec<usize> {
         let mut selected = self.selected.borrow().clone();
         selected.sort_unstable();

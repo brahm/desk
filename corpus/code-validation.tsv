@@ -52,7 +52,7 @@ W029	pages	Done	W5	SF-18	Documents	8	0	0	0	reusable	Every row of the survey that
 W030	pages	Partial	W5	SF-68	Files	2	0	0	0	refactor	The conversions that every app needs are inside the modules of the formats of Desk Writer. They move to modules of their own, and the filters of spreadsheets and presentations add their container alone (B-171).	B-171	Open formats
 W031	pages	Done	W5	SF-15	Documents	0	0	0	0	review	The inventory asks for a second look: D-019.	B-172	Export
 W032	pages	Done	W5	SF-15	Documents	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	ePub
-W034	pages	Done	W5	SF-16	Documents	7	1	0	0	adjust	Differ or are absent: PS-1982 Pages: Selection, the pages selected in the sidebar.	B-151	Print
+W034	pages	Done	W5	SF-16	Documents	8	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Print
 W035	pages	Done	W5	SF-14	Documents	0	0	0	0	refactor	The chooser, My Templates and the setting of New take the sections and the format of the app (SF-13 AC-12 to AC-14). Twenty rows of Pages differ or are absent (B-131); the templates come with W7, T5 (B-253) and S1 (B-252).	B-131 B-252 B-253	Envelopes
 W037	pages	Done	done	SF-13	Documents	2	0	0	0	refactor	The three apps give their Opener over the formats of desk-filters::files (SF-13): ODT, ODS and ODP.	B-127 B-131 B-133 B-142 B-154 B-156	Recent files
 W038	pages	Done	done	SF-04	Shell	4	1	1	0	refactor	The zoom menu and the View menu are written twice. The views of each app become entries of its profile (B-165).	B-128 B-133 B-165	Zoom
@@ -105,7 +105,7 @@ W088	pages	Done	done	SF-36	Text	0	0	0	0	review	No row of the survey cites it as 
 W089	pages	Done	done	SF-35	Text	0	1	0	0	adjust	Differ or are absent: PS-0218 Text > Reverse Column Order.	B-125	Columns
 W090	pages	Done	done	SF-59	Writer	19	6	1	0	adjust	Differ or are absent: PS-0094 Page Break; PS-1714 Page Break (off); PS-1788 Page Break (off); and 3 more.	B-127 B-133 B-135	Column, line, page and section breaks
 W091	pages	Done	done	SF-59	Writer	12	8	2	0	adjust	Differ or are absent: PS-2582 The selected box has its eight handles, and the other boxes of the thr; PS-2583 The last box shows the clipping indicator (a square with +) at the mid; PS-2584 Menu of the circle: the threads of the document, each with a dot of it; and 5 more.	B-124 B-133	Linked text boxes
-W092	pages	Done	done	SF-59	Writer	3	3	1	0	adjust	Differ or are absent: PS-1988 Scale field, 100 at first, with arrows; PS-2560 Page Orientation: two buttons and the size under them (20.99 × 29.70 c; PS-2562 Header and Footer Margins: Top 1.25 cm, Bottom 1.5 cm, Left 2 cm, Righ.	B-127 B-133 B-151	Size, orientation, margins
+W092	pages	Done	done	SF-59	Writer	4	2	1	0	adjust	Differ or are absent: PS-2560 Page Orientation: two buttons and the size under them (20.99 × 29.70 c; PS-2562 Header and Footer Margins: Top 1.25 cm, Bottom 1.5 cm, Left 2 cm, Righ.	B-127 B-133	Size, orientation, margins
 W093	pages	Done	done	SF-59	Writer	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Facing pages
 W094	pages	Done	W3	SF-59	Writer	4	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Sections
 W095	pages	Done	W3	SF-59	Writer	27	23	2	0	adjust	Differ or are absent: PS-0282 Reapply Page Template; PS-0310 Edit Page Templates; PS-2505 Reapply Page Template (off); and 20 more.	B-127 B-133 B-135 B-246	Page templates

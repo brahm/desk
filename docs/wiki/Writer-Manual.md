@@ -436,7 +436,7 @@ Paper, PDF, Word and EPUB.
 
 ### Printing
 
-Choose *Main Menu › Print* (<kbd>Ctrl</kbd>+<kbd>P</kbd>). The print dialog of GNOME opens on the paper of the document, with a tab of its own that chooses whether to print the comments and the page backgrounds.
+Choose *Main Menu › Print* (<kbd>Ctrl</kbd>+<kbd>P</kbd>). The print dialog of GNOME opens on the paper of the document, with a tab of its own that chooses whether to print the comments and the page backgrounds. To print only some pages, select them in the sidebar and choose *Selection*.
 
 ### Exporting
 
