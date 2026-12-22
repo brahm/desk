@@ -19,6 +19,11 @@ import tempfile
 import zipfile
 from pathlib import Path
 
+import gi
+
+gi.require_version("Atspi", "2.0")
+from gi.repository import Atspi  # noqa: E402
+
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from helpers.chooser import press_card  # noqa: E402
 from slides import FOREIGN_ODP  # noqa: E402
@@ -27,6 +32,8 @@ from tables import FOREIGN_ODS, app_named, check, press, showing_named, type_tex
 ROOT = Path(__file__).resolve().parents[2]
 DATA = Path(os.environ["XDG_DATA_HOME"])
 PREFERENCES = Path(os.environ["XDG_CONFIG_HOME"]) / "desk" / "preferences.ini"
+
+PLAIN = ROOT / "corpus" / "fixtures" / "odf" / "plain.odt"
 
 # Each app: its name, the files of a document of another program, the
 # extensions of its documents and its templates, the element of a sheet or
@@ -57,6 +64,32 @@ def versions():
     return sorted(p.stem.split("-", 2)[2] for p in found if p.is_file())
 
 
+def activate(name, action):
+    """Runs the action `action` of the first window of Desk `name`."""
+    subprocess.run(
+        [
+            "gdbus", "call", "--session", "--dest", f"br.com.brahm.Desk.{name}",
+            "--object-path", f"/br/com/brahm/Desk/{name}/window/1",
+            "--method", "org.gtk.Actions.Activate", action, "[]", "{}",
+        ],
+        check=True, capture_output=True,
+    )
+
+
+def is_on(name, action):
+    """Whether the first window of Desk `name` has the action `action`,
+    turned on: the bus gives an error for one it does not have."""
+    told = subprocess.run(
+        [
+            "gdbus", "call", "--session", "--dest", f"br.com.brahm.Desk.{name}",
+            "--object-path", f"/br/com/brahm/Desk/{name}/window/1",
+            "--method", "org.gtk.Actions.Describe", action,
+        ],
+        capture_output=True, text=True,
+    )
+    return told.stdout.startswith("((true,")
+
+
 def life_of_a_file(work, app_row):
     name, files, extension, template, element, add, preference, rows = app_row
     recent, older, rename, save_as, chooser, preferred = rows
@@ -67,29 +100,6 @@ def life_of_a_file(work, app_row):
         for part, data in files.items():
             package.writestr(part, data, zipfile.ZIP_STORED if part == "mimetype" else zipfile.ZIP_DEFLATED)
     before = parts(path, element)
-
-    def activate(action):
-        subprocess.run(
-            [
-                "gdbus", "call", "--session", "--dest", f"br.com.brahm.Desk.{name}",
-                "--object-path", f"/br/com/brahm/Desk/{name}/window/1",
-                "--method", "org.gtk.Actions.Activate", action, "[]", "{}",
-            ],
-            check=True, capture_output=True,
-        )
-
-    def is_on(action):
-        """Whether the window has the action `action`, turned on: the bus
-        gives an error for one it does not have."""
-        told = subprocess.run(
-            [
-                "gdbus", "call", "--session", "--dest", f"br.com.brahm.Desk.{name}",
-                "--object-path", f"/br/com/brahm/Desk/{name}/window/1",
-                "--method", "org.gtk.Actions.Describe", action,
-            ],
-            capture_output=True, text=True,
-        )
-        return told.stdout.startswith("((true,")
 
     def start(*arguments):
         process = subprocess.Popen([str(ROOT / "target" / "debug" / binary), *arguments])
@@ -113,11 +123,11 @@ def life_of_a_file(work, app_row):
         wait_for("the recent files", lambda: listed.exists() and path.as_uri() in listed.read_text())
         check(f"a file that Desk {name} opens is among the recent files ({recent})", True)
 
-        activate(add)
+        activate(name, add)
         wait_for("the file to save itself", lambda: parts(path, element) == before + 1)
         press("ctrl+s")
         wait_for("a version kept", lambda: versions() == ["opened", "saved"])
-        activate("versions")
+        activate(name, "versions")
         wait_for("the versions", lambda: showing_named(app, "When the document was opened"))
         # The oldest is the last: the file as it was opened.
         restore = [n for n in walk(app) if n.get_name() == "Restore" and n.get_role_name() == "button"]
@@ -125,7 +135,7 @@ def life_of_a_file(work, app_row):
         wait_for("the file as it was opened", lambda: parts(path, element) == before)
         check(f"Browse Versions of Desk {name} puts an older version back ({older}, DOC-11)", True)
 
-        activate("rename")
+        activate(name, "rename")
         wait_for("the field of the name", lambda: showing_named(app, "Name"))
         type_text("Journey")
         press("Return")
@@ -133,9 +143,9 @@ def life_of_a_file(work, app_row):
         wait_for("the new name", lambda: renamed.is_file() and not path.exists())
         check(f"Rename of Desk {name} renames the file ({rename})", True)
 
-        activate(add)
+        activate(name, add)
         wait_for("the renamed file to save itself", lambda: parts(renamed, element) == before + 1)
-        activate("save-as-template")
+        activate(name, "save-as-template")
         wait_for("Save as Template", lambda: showing_named(app, "Save as Template"))
         press("Return")
         wait_for("the name of the template", lambda: showing_named(app, "Add to Template Chooser"))
@@ -163,11 +173,11 @@ def life_of_a_file(work, app_row):
     PREFERENCES.write_text(f"[window]\n{preference}=mine:Journey\n")
     process, app = start()
     try:
-        on = [action for action in (add, "undo", "save-as-template") if is_on(action)]
+        on = [action for action in (add, "undo", "save-as-template") if is_on(name, action)]
         check(f"the commands of a document of Desk {name} are off in the chooser ({chooser}): {on or 'all'}", not on)
         press("ctrl+n")
         wait_for("a new document from the template chosen", lambda: made(app))
-        wait_for("the commands of the document", lambda: is_on(add) and is_on("save-as-template"))
+        wait_for("the commands of the document", lambda: is_on(name, add) and is_on(name, "save-as-template"))
         check(f"Ctrl+N of Desk {name} starts from the template of its preference ({preferred}, SF-13 AC-14)", True)
     finally:
         process.terminate()
@@ -175,11 +185,48 @@ def life_of_a_file(work, app_row):
         PREFERENCES.unlink()
 
 
+def takes_a_password(name, path, row):
+    """Set Password encrypts the file, and the app goes on with it.
+    tests/ui/tables.py has the same for Desk Tables."""
+    binary = f"desk-{name.lower()}"
+
+    def encrypted():
+        try:
+            with zipfile.ZipFile(path) as package:
+                return "encryption-data" in package.read("META-INF/manifest.xml").decode()
+        except (zipfile.BadZipFile, KeyError, OSError):
+            return False
+
+    process = subprocess.Popen([str(ROOT / "target" / "debug" / binary), str(path)])
+    try:
+        app = wait_for(f"Desk {name}", lambda: app_named(binary))
+        wait_for("its document", lambda: is_on(name, "set-password"))
+        activate(name, "set-password")
+        # What is typed before the field has the keyboard is lost.
+        wait_for("the field of the password", lambda: any(
+            n.get_name() == "Password" and n.get_state_set().contains(Atspi.StateType.FOCUSED) for n in walk(app)))
+        type_text("azul")
+        press("alt+v")
+        type_text("azul")
+        press("Return")
+        wait_for("the encrypted file", encrypted)
+        check(f"a document of Desk {name} takes a password, and its file is encrypted ({row})", process.poll() is None)
+    finally:
+        process.kill()
+        process.wait()
+
+
 def main():
     work = Path(tempfile.mkdtemp(prefix="desk-files-"))
     try:
         for row in APPS:
             life_of_a_file(work, row)
+        presentation = work / "Plain.odp"
+        with zipfile.ZipFile(presentation, "w") as package:
+            for part, data in FOREIGN_ODP.items():
+                package.writestr(part, data)
+        takes_a_password("Slides", presentation, "S028")
+        takes_a_password("Writer", Path(shutil.copy(PLAIN, work)), "W026")
     finally:
         shutil.rmtree(work, ignore_errors=True)
 

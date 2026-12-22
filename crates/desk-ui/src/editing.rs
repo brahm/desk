@@ -897,9 +897,12 @@ impl TextEditor {
     /// Notes that something outside the history changed, as the password
     /// of the document (W026), so that it is saved.
     pub fn note_changed_outside(&self) {
-        let mut state = self.state.borrow_mut();
-        state.changed_outside = true;
-        state.outside_changes += 1;
+        {
+            // Let go before the callbacks, which read the state.
+            let mut state = self.state.borrow_mut();
+            state.changed_outside = true;
+            state.outside_changes += 1;
+        }
         self.changed();
     }
 
