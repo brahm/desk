@@ -44,6 +44,7 @@ mod editing;
 mod effects;
 mod equation_editor;
 mod export;
+mod export_dialog;
 mod eyedropper;
 mod fields;
 mod fill_rows;
@@ -298,6 +299,8 @@ pub struct EpubSettings {
     /// Whether each page of the book is a page of the document, rather
     /// than text that flows.
     pub fixed: bool,
+    /// Whether a reader shows the pages of a fixed layout two by two.
+    pub two_pages: bool,
     /// The category of the book, empty for none.
     pub category: String,
     /// Its language, as a BCP 47 tag.

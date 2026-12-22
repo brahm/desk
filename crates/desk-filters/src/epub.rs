@@ -64,6 +64,8 @@ pub struct EpubOptions {
     pub cover: EpubCover,
     /// How its text flows.
     pub layout: EpubLayout,
+    /// Whether a reader shows the pages of a fixed layout two by two.
+    pub two_pages: bool,
     /// Its category, as "Fiction"; empty for none.
     pub category: String,
     /// Its language, as a BCP 47 tag; empty for that of the document.
@@ -1441,9 +1443,15 @@ impl<'a> Book<'a> {
             escape(self.extras.modified)
         );
         if fixed {
-            opf.push_str(
+            let _ = writeln!(
+                opf,
                 "<meta property=\"rendition:layout\">pre-paginated</meta>\n\
-                 <meta property=\"rendition:spread\">none</meta>\n",
+                 <meta property=\"rendition:spread\">{}</meta>",
+                if self.options.two_pages {
+                    "both"
+                } else {
+                    "none"
+                }
             );
         }
         opf.push_str("</metadata>\n<manifest>\n");

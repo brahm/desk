@@ -3239,133 +3239,85 @@ impl DocumentWindow {
         });
     }
 
-    /// Asks how and where to export the document as a PDF, and writes it
-    /// there (W031, W173, EXP-05).
-    fn export_pdf(self: &Rc<Self>) {
+    /// Opens the Export dialog in the tab of the format whose files end in
+    /// `extension`, and writes the file where it was asked (SF-15): PDF in
+    /// the three apps, and Word and EPUB in the app that writes them.
+    fn export(self: &Rc<Self>, extension: &str) {
+        use crate::export_dialog::{self, Format};
         let Some(editor) = self.editor() else { return };
-        let has_comments = !editor.document().comments().is_empty();
+        let window = self.window();
+        let window: &gtk::Window = window.upcast_ref();
         let folder = self
             .path
             .borrow()
             .as_deref()
             .and_then(Path::parent)
             .map(Path::to_owned);
-        let stem = self.stem();
+        let mut formats = vec![Format::pdf(!editor.document().comments().is_empty())];
+        if let Some(write) = self.profile.files.and_then(|o| o.word) {
+            formats.push(Format::word(write));
+        }
+        if let Some(write) = self.profile.files.and_then(|o| o.epub) {
+            let defaults = self.epub_defaults(&editor);
+            formats.push(Format::epub(window, folder.as_deref(), &defaults, write));
+        }
         let weak = Rc::downgrade(self);
-        crate::export::ask_pdf(
-            self.window().upcast_ref(),
-            has_comments,
+        export_dialog::present(
+            window,
+            formats,
+            extension,
             folder.as_deref(),
-            &stem,
-            move |options, password, path| {
+            &self.stem(),
+            move |write, path| {
                 let Some(this) = weak.upgrade() else { return };
                 let Some(editor) = this.editor() else { return };
-                let written = crate::export::pdf_bytes(&editor, options, password.as_deref())
-                    .and_then(|bytes| std::fs::write(&path, bytes).map_err(|e| e.to_string()));
+                let name = display_name(&path);
+                let written = write(&editor).and_then(|bytes| {
+                    crate::write_replacing(&path, &bytes).map_err(|e| e.to_string())
+                });
                 match written {
                     Ok(()) => this.toasts.add_toast(adw::Toast::new(
-                        &tr("Exported {name}").replace("{name}", &display_name(&path)),
+                        &tr("Exported {name}").replace("{name}", &name),
                     )),
-                    Err(error) => this.alert(
-                        &tr("Cannot export {name}").replace("{name}", &display_name(&path)),
-                        &error,
-                    ),
+                    Err(error) => {
+                        this.alert(&tr("Cannot export {name}").replace("{name}", &name), &error);
+                    }
                 }
             },
         );
     }
 
-    /// Exports the document as a Word document (W172, EXP-06).
-    fn export_word(self: &Rc<Self>) {
-        let Some(write) = self.profile.files.and_then(|o| o.word) else {
-            return;
-        };
-        let folder = self
-            .path
-            .borrow()
-            .as_deref()
-            .and_then(Path::parent)
-            .map(Path::to_owned);
-        let stem = self.stem();
-        let weak = Rc::downgrade(self);
-        crate::export::ask_word(
-            self.window().upcast_ref(),
-            folder.as_deref(),
-            &stem,
-            move |password, path| {
-                let Some(this) = weak.upgrade() else { return };
-                let Some(editor) = this.editor() else { return };
-                let written = crate::export::docx_bytes(&editor, write, password.as_deref())
-                    .and_then(|bytes| std::fs::write(&path, bytes).map_err(|e| e.to_string()));
-                match written {
-                    Ok(()) => this.toasts.add_toast(adw::Toast::new(
-                        &tr("Exported {name}").replace("{name}", &display_name(&path)),
-                    )),
-                    Err(error) => this.alert(
-                        &tr("Cannot export {name}").replace("{name}", &display_name(&path)),
-                        &error,
-                    ),
-                }
-            },
-        );
-    }
-
-    /// Asks how and where to export the document as an EPUB book, and
-    /// writes it there (W032, W174, EXP-09).
-    fn export_epub(self: &Rc<Self>) {
-        let Some(write) = self.profile.files.and_then(|o| o.epub) else {
-            return;
-        };
-        let Some(editor) = self.editor() else { return };
+    /// What the document gives the EPUB tab of the Export dialog (EXP-09).
+    fn epub_defaults(&self, editor: &TextEditor) -> crate::export_dialog::EpubDefaults {
         let document = editor.document();
         let metadata = document.metadata();
-        let stem = self.stem();
-        let defaults = crate::export::EpubDefaults {
-            title: if metadata.title.trim().is_empty() {
-                stem.clone()
+        let title = metadata.title.trim();
+        let author = metadata.author.trim();
+        let mut language = document.language().tag().to_owned();
+        if language == "und" {
+            crate::language_region::system_language()
+                .tag()
+                .clone_into(&mut language);
+        }
+        crate::export_dialog::EpubDefaults {
+            title: if title.is_empty() {
+                self.stem()
             } else {
-                metadata.title.trim().to_owned()
+                title.to_owned()
             },
-            author: if metadata.author.trim().is_empty() {
+            author: if author.is_empty() {
                 glib::real_name().to_string_lossy().into_owned()
             } else {
-                metadata.author.trim().to_owned()
+                author.to_owned()
             },
-            language: {
-                let tag = document.language().tag().to_owned();
-                if tag == "und" { String::new() } else { tag }
+            language: if language == "und" {
+                String::new()
+            } else {
+                language
             },
             page_layout: editor.is_page_layout(),
             has_toc: !document.text_settings().toc.levels.is_empty(),
-        };
-        let folder = self
-            .path
-            .borrow()
-            .as_deref()
-            .and_then(Path::parent)
-            .map(Path::to_owned);
-        let weak = Rc::downgrade(self);
-        crate::export::ask_epub(
-            self.window().upcast_ref(),
-            defaults,
-            folder.as_deref(),
-            &stem,
-            move |settings, path| {
-                let Some(this) = weak.upgrade() else { return };
-                let Some(editor) = this.editor() else { return };
-                let written = crate::export::epub_bytes(&editor, &settings, write)
-                    .and_then(|bytes| std::fs::write(&path, bytes).map_err(|e| e.to_string()));
-                match written {
-                    Ok(()) => this.toasts.add_toast(adw::Toast::new(
-                        &tr("Exported {name}").replace("{name}", &display_name(&path)),
-                    )),
-                    Err(error) => this.alert(
-                        &tr("Cannot export {name}").replace("{name}", &display_name(&path)),
-                        &error,
-                    ),
-                }
-            },
-        );
+        }
     }
 
     /// Prints the document with the print dialog of GNOME (W034,
@@ -4585,9 +4537,9 @@ impl DocumentWindow {
             ("save-copy", Self::save_copy),
             ("move-to", Self::move_to_folder),
             ("save-final", Self::save_final),
-            ("export-pdf", Self::export_pdf),
-            ("export-word", Self::export_word),
-            ("export-epub", Self::export_epub),
+            ("export-pdf", |this| this.export("pdf")),
+            ("export-word", |this| this.export("docx")),
+            ("export-epub", |this| this.export("epub")),
             ("print", Self::print),
             ("duplicate", |this| this.duplicate()),
             ("revert", Self::revert),

@@ -440,18 +440,18 @@ Escolha *Menu principal › Imprimir* (<kbd>Ctrl</kbd>+<kbd>P</kbd>). O diálogo
 
 ### Exportar
 
-Abra *Menu principal › Exportar para* e escolha o formato:
+Abra *Menu principal › Exportar para* e escolha o formato. A janela tem uma aba para cada um, então ainda dá para trocar ali:
 
 - **PDF**, para um documento que aparece igual em qualquer lugar. Escolha a qualidade das imagens, se inclui os comentários e uma senha para abri-lo. Os links, os marcadores e o sumário viram links do PDF, e os títulos o seu índice.
 - **Word**, para quem usa o Microsoft Word, com senha se você quiser. Formas e caixas de texto continuam editáveis onde o Word as tem.
-- **EPUB**, para um livro que os leitores digitais ajustam às suas telas, ou com layout fixo, que mantém as páginas. Defina o título, o autor, a capa e o idioma.
+- **EPUB**, para um livro que os leitores digitais ajustam às suas telas, ou com layout fixo, que mantém as páginas. Defina o título, o autor, a capa, a categoria e o idioma.
 
 [<img src="clips/pt-BR/writer/export.webp" width="640" alt="Exportar para › PDF pelo Menu principal, com as suas opções." />](clips/pt-BR/writer/export.mp4)  
 *Exportar para › PDF pelo Menu principal, com as suas opções.*
 
 ### Reduzir o tamanho de um documento
 
-Um documento com muitas imagens e filmes pode ficar grande. *Menu principal › Reduzir tamanho do arquivo* diminui as imagens grandes, tira as partes de filmes e sons cortados que não tocam e pode codificar os filmes de novo em 1080p ou 720p.
+Um documento com muitas imagens e filmes pode ficar grande. *Menu principal › Reduzir tamanho do arquivo* diminui as imagens grandes, tira as partes de filmes e sons cortados que não tocam e codifica os filmes de novo no tamanho que você escolher. Ele mostra o tamanho que o arquivo vai ter, e pode reduzir uma cópia em vez do original.
 
 ### Mudar o tipo de documento
 
