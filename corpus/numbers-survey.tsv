@@ -52,7 +52,7 @@ NS-0018	File	Save…	Cmd-S	In	NDOC-07 T022	mapped	C1	-	planned	rule	-	-
 NS-0019	File	Save As…	Option-Shift-Cmd-S	In	NDOC-07 T022	mapped	C1	-	planned	rule	-	-
 NS-0020	File	Duplicate	Shift-Cmd-S	In	NDOC-11 T016	mapped	B1	Main Menu > Duplicate (Shift+Ctrl+D)	same	screen	-	The key follows GNOME, where Shift+Ctrl+S is Save As (D-022)
 NS-0021	File	Rename…	-	In	NXVI-02 T023	added	C1	-	planned	rule	-	-
-NS-0022	File	Move To…	-	In	NXVI-03 T200	added	C1	-	planned	rule	-	-
+NS-0022	File	Move To…	-	In	NXVI-03 T200	added	C1	Move To…, in Search Commands	same	test	-	With the file chooser of GNOME (NXVI-03)
 NS-0023	File	Revert To > Last Opened, Browse All Versions…	-	In	NDOC-08 NDOC-10 T024	mapped	C1	-	planned	rule	-	A spreadsheet never saved shows No Document
 NS-0024	File	Share…	-	Out	T180	-	-	-	out	rule	-	-
 NS-0025	File	Activity Settings…	-	Out	T180	-	-	-	out	rule	-	-

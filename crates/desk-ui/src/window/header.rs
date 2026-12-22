@@ -448,6 +448,7 @@ pub(super) fn more_commands(opens: bool) -> gio::Menu {
         menu.append_item(&commands::item("win.save-copy"));
         menu.append_item(&commands::item("win.duplicate"));
         menu.append_item(&commands::item("win.rename"));
+        menu.append_item(&commands::item("win.move-to"));
         menu.append_item(&commands::item("win.revert"));
         menu.append_item(&commands::item("win.properties"));
         menu.append_item(&commands::item("win.import-styles"));

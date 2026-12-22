@@ -1502,10 +1502,16 @@ CHOOSE = "Choose an Image, Movie, Sound or 3D Object"
 def choose_file(app, path):
     """Asks Insert, Choose… for a file and picks it in the dialog."""
     press("Escape", "ctrl+alt+p")
+    pick(app, CHOOSE, "Open", path)
+
+
+def pick(app, title, accept, path):
+    """Picks `path` in the file dialog of GTK called `title`, whose button
+    is called `accept`."""
     wait_for(
-        "the dialog that chooses an image",
+        f"the dialog {title}",
         lambda: next(
-            (n for n in walk(app) if n.get_name() == CHOOSE and showing(n)),
+            (n for n in walk(app) if n.get_name() == title and showing(n)),
             None,
         ),
     )
@@ -1531,7 +1537,7 @@ def choose_file(app, path):
     # The dialog takes the keyboard from the display, which has no window
     # manager to give it.
     subprocess.run(
-        ["xdotool", "search", "--sync", "--name", CHOOSE, "windowfocus", "--sync"],
+        ["xdotool", "search", "--sync", "--name", title, "windowfocus", "--sync"],
         check=True,
     )
     press("ctrl+l")
@@ -1540,13 +1546,13 @@ def choose_file(app, path):
     wait_for("the path in the dialog", lambda: text_of(entry) == str(path))
 
     def open_button():
-        # Open of the dialog, and not of the window; Return would search
+        # The button of the dialog, and not of the window; Return would search
         # the recent files when the dialog shows them.
         try:
             for n in walk(app):
-                if n.get_role() == Atspi.Role.PUSH_BUTTON and n.get_name() == "Open":
+                if n.get_role() == Atspi.Role.PUSH_BUTTON and n.get_name() == accept:
                     up = n.get_parent()
-                    while up is not None and up.get_name() != CHOOSE:
+                    while up is not None and up.get_name() != title:
                         up = up.get_parent()
                     if up is not None:
                         return n
@@ -1556,10 +1562,10 @@ def choose_file(app, path):
 
     def opened():
         # On a slow machine the dialog can still be checking the path it
-        # was given, and then it lets a click on Open go; a person would
+        # was given, and then it lets a click on it go; a person would
         # click again, and so does the test until the dialog closes.
         try:
-            if not any(n.get_name() == CHOOSE and showing(n) for n in walk(app)):
+            if not any(n.get_name() == title and showing(n) for n in walk(app)):
                 return True
         except GLib.GError:
             return False
@@ -1569,8 +1575,8 @@ def choose_file(app, path):
         time.sleep(1)
         return False
 
-    wait_for("the Open button of the dialog", open_button)
-    wait_for("the dialog to open the file", opened)
+    wait_for(f"the {accept} button of the dialog", open_button)
+    wait_for("the dialog to take the path", opened)
 
 
 def showing_named(app, name):

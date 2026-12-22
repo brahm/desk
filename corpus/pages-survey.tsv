@@ -47,7 +47,7 @@ PS-0018	File	Save…	Cmd-S	In	DOC-09 DOC-11 W020	Save (Ctrl+S), in Search Comman
 PS-0019	File	Duplicate	Shift-Cmd-S	In	DOC-14 W020	Duplicate (Shift+Ctrl+D), in Search Commands	same	test	-	The key follows GNOME, where Shift+Ctrl+S is Save As (D-022)
 PS-0020	File	Save As…	Option-Shift-Cmd-S	In	DOC-09 W020	Main Menu > Save As… (Shift+Ctrl+S)	same	test	-	-
 PS-0021	File	Rename…	-	In	PXV-35 W021	Rename…, in Search Commands, and a click on the title	same	presence	B-133	No row of the matrix
-PS-0022	File	Move To…	-	In	PXV-58 W180	-	absent	screen	B-127	Moves the file to another folder from the app; no row of the matrix or of the inventory
+PS-0022	File	Move To…	-	In	PXV-58 W180	Move To…, in Search Commands	same	test	-	With the file chooser of GNOME (PXV-58)
 PS-0023	File	Revert To > Last Opened	-	In	DOC-12 W022	Revert to Last Opened, in Search Commands	same	test	-	-
 PS-0024	File	Revert To > Browse All Versions…	-	In	DOC-11 W022	Main Menu > Browse Versions…	same	test	-	-
 PS-0025	File	Share…	-	Out	W036 W158	-	out	rule	-	-
@@ -2472,7 +2472,7 @@ PS-2443	Menu state with nothing selected in a page layout document: File	Close (
 PS-2444	Menu state with nothing selected in a page layout document: File	Save… (on)	Cmd-S	In	DOC-09 DOC-11 W020	Save (Ctrl+S), in Search Commands	same	screen	-	Seen on 17 December: the action save is on
 PS-2445	Menu state with nothing selected in a page layout document: File	Duplicate (on)	Shift-Cmd-S	In	DOC-14 W020	Duplicate (Shift+Ctrl+D), in Search Commands	same	screen	-	Seen on 17 December: the action duplicate is on
 PS-2446	Menu state with nothing selected in a page layout document: File	Rename… (on)	-	In	PXV-35 W021	Rename…, in Search Commands, and a click on the title	same	screen	-	Seen on 17 December: the action rename is on
-PS-2447	Menu state with nothing selected in a page layout document: File	Move To… (on)	-	In	PXV-58 W180	-	absent	screen	B-127	No command of Desk for it
+PS-2447	Menu state with nothing selected in a page layout document: File	Move To… (on)	-	In	PXV-58 W180	Move To…, in Search Commands	same	test	-	On in every document, as Pages has it
 PS-2448	Menu state with nothing selected in a page layout document: File	Revert To (submenu, on)	-	In	DOC-12 W022	Revert to Last Opened, in Search Commands	same	screen	-	Seen on 17 December: the action revert is on
 PS-2449	Menu state with nothing selected in a page layout document: File	Share… (on)	-	Out	W036 W158	-	out	rule	-	The row of the menu says why
 PS-2450	Menu state with nothing selected in a page layout document: File	Activity Settings… (off)	-	Out	W158	-	out	rule	-	The row of the menu says why

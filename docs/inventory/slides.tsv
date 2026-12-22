@@ -35,7 +35,7 @@ S031	3.2 Documents, themes and files	Reduce file size	Different	15.4	D-001	In	St
 S032	3.2 Documents, themes and files	Open formats	Different	15.4	D-001	In	Missing	-	S5	Open ODP, Keynote '09 and PowerPoint (phases 1 and 8)
 S033	3.2 Documents, themes and files	Language and region per presentation	Only 15	15.4	D-001	In	Missing	-	C1	Language per presentation
 S034	3.2 Documents, themes and files	Recent files	Equal	Equal in both	-	In	Done	-	C1	Open Recent through the GTK RecentManager, with the presentations alone
-S201	3.2 Documents, themes and files	Move To (in 15)	Only 15	16.0	D-057	In	Missing	-	C1	File > Move To… moves the file of the open presentation to another folder and keeps it open (KXVI-04). Desk renames the file from the title (S024) and has no command that moves it. Found by the survey of Keynote 16.0 (corpus/keynote-survey.tsv); Desk Writer has the same command as W180 and Desk Tables as T200
+S201	3.2 Documents, themes and files	Move To (in 15)	Only 15	16.0	D-057	In	Done	-	C1	Move To, in Search Commands, with the file chooser of GNOME: it moves the file with its versions, to another disk too, and never over a file; a document never saved is saved (KXVI-04)
 S035	3.2 Documents, themes and files	New presentation from the Dock icon	Only 15	15.4	D-001	Not applicable to GNOME (D-005)	Not applicable	-	-	The Dock icon belongs to macOS
 S036	3.3 View and navigation	Slide navigator	Equal	Equal in both	-	In	Done	-	done	Slide navigator (KINT-07, KSLD-04); the container of slides is specified in docs/specs/B-166-containers-and-surfaces.md
 S037	3.3 View and navigation	Outline	Equal	Equal in both	-	In	Done	-	done	Outline (KINT-08)
