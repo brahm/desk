@@ -4,16 +4,17 @@
 //! Recording sound from the microphone, as Insert > Record Audio of Pages
 //! 15.4 does (W118), by GStreamer, which plays movies and sounds through
 //! GTK already. The sound is written as WAVE, which Reduce Media cuts, in
-//! the cache of the user until it goes into the document.
+//! memory until it goes into the document (B-187).
 
 use std::cell::{Cell, RefCell};
-use std::path::PathBuf;
 use std::rc::Rc;
 use std::time::{Duration, Instant};
 
 use gstreamer as gst;
 use gstreamer::prelude::*;
 use gtk::glib;
+
+use crate::media::MemoryFile;
 
 /// Where the sound comes from: the microphone that the desktop chose.
 pub const MICROPHONE: &str = "autoaudiosrc";
@@ -48,7 +49,7 @@ type Recorded = Result<Vec<u8>, String>;
 /// A recording.
 pub struct Recorder {
     pipeline: gst::Element,
-    path: PathBuf,
+    file: MemoryFile,
     started: Instant,
     stopping: Cell<bool>,
     finished: Cell<bool>,
@@ -77,13 +78,7 @@ impl Recorder {
     /// [`MICROPHONE`], telling `told` how loud it is and when it is done.
     pub fn start(source: &str, told: impl Fn(Event) + 'static) -> Result<Rc<Self>, String> {
         gst::init().map_err(|e| e.to_string())?;
-        let dir = glib::user_cache_dir().join("desk").join("media");
-        std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
-        let path = dir.join(format!(
-            "recording-{}-{}.wav",
-            std::process::id(),
-            glib::monotonic_time()
-        ));
+        let file = MemoryFile::new().map_err(|e| e.to_string())?;
         let description = format!(
             "{source} ! audioconvert ! audioresample \
              ! audio/x-raw,format=S16LE,rate={RATE},channels=1 \
@@ -95,10 +90,10 @@ impl Recorder {
             .downcast_ref::<gst::Bin>()
             .and_then(|bin| bin.by_name("sink"))
             .ok_or("no file to write")?;
-        sink.set_property("location", path.to_string_lossy().as_ref());
+        sink.set_property("location", file.path().to_string_lossy().as_ref());
         let this = Rc::new(Self {
             pipeline,
-            path,
+            file,
             started: Instant::now(),
             stopping: Cell::new(false),
             finished: Cell::new(false),
@@ -137,7 +132,6 @@ impl Recorder {
         this.watch.replace(Some(watch));
         if this.pipeline.set_state(gst::State::Playing).is_err() {
             let _ = this.pipeline.set_state(gst::State::Null);
-            let _ = std::fs::remove_file(&this.path);
             return Err("the microphone cannot be opened".into());
         }
         Ok(this)
@@ -183,9 +177,7 @@ impl Recorder {
         }
         let _ = self.pipeline.set_state(gst::State::Null);
         self.watch.replace(None);
-        let read = std::fs::read(&self.path);
-        let _ = std::fs::remove_file(&self.path);
-        let result = match (error, read) {
+        let result = match (error, self.file.read()) {
             (Some(error), _) => Err(error),
             (None, Ok(mut bytes)) => {
                 sized(&mut bytes);
@@ -222,7 +214,6 @@ impl Drop for Recorder {
     fn drop(&mut self) {
         if !self.finished.get() {
             let _ = self.pipeline.set_state(gst::State::Null);
-            let _ = std::fs::remove_file(&self.path);
         }
     }
 }

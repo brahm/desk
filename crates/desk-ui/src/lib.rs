@@ -87,6 +87,7 @@ mod properties;
 mod record_dialog;
 mod recorder;
 mod recovery;
+mod reduce;
 mod replace_file;
 mod review_bar;
 mod ruler;
@@ -669,6 +670,7 @@ pub fn run(profile: &'static Profile) -> gtk::glib::ExitCode {
         if i18n::interface_is_rtl() {
             gtk::Widget::set_default_direction(gtk::TextDirection::Rtl);
         }
+        media::remove_old_files(&gtk::glib::user_cache_dir());
         load_css();
         load_comment_css();
         add_actions(app, profile);
@@ -696,8 +698,6 @@ pub fn run(profile: &'static Profile) -> gtk::glib::ExitCode {
         }
     });
 
-    // The files written for playing movies and sounds go with the app.
-    app.connect_shutdown(|_| media::clean_up());
     app.run()
 }
 

@@ -31,7 +31,7 @@ S027	3.2 Documents, themes and files	Copy media into the document	Equal	Equal in
 S028	3.2 Documents, themes and files	Password	Different	15.4	D-001	In	Done	-	C1	Set, change and remove the password to open, with its hint, from the main menu, as in Desk Writer; the file opens again only with it (SF-17 AC-1)
 S029	3.2 Documents, themes and files	Lock presentation	Different	15.4	D-001	In	Done	-	C1	Lock Document and Unlock, kept in the file; an edit rings the bell while it is locked (SF-17 AC-2)
 S030	3.2 Documents, themes and files	Spotlight metadata (author, title, keywords, comments)	Only '09	'09, in the form of the 15	D-002	In	Done	-	C1	Document Info, in Search Commands: the title, the author, the keywords and the comments, changed as one step of Undo and kept in the ODP (KDOC-11, SF-17 AC-3)
-S031	3.2 Documents, themes and files	Reduce file size	Different	15.4	D-001	In	Started	-	C1	Reduce media of Writer
+S031	3.2 Documents, themes and files	Reduce file size	Different	15.4	D-001	In	Done	-	C1	Reduce File Size of the three apps (crates/desk-ui/src/reduce.rs): the size now and the one estimated, images, trimmed parts, movie format and quality, in this file or in a copy (KXVI-06, SF-17 AC-5)
 S032	3.2 Documents, themes and files	Open formats	Different	15.4	D-001	In	Missing	-	S5	Open ODP, Keynote '09 and PowerPoint (phases 1 and 8)
 S033	3.2 Documents, themes and files	Language and region per presentation	Only 15	15.4	D-001	In	Done	-	C1	Language and Region, in the main menu, kept in the ODP (KXVI-05, SF-17 AC-4)
 S034	3.2 Documents, themes and files	Recent files	Equal	Equal in both	-	In	Done	-	C1	Open Recent through the GTK RecentManager, with the presentations alone

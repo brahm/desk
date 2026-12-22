@@ -8,7 +8,6 @@
 //! smaller at least.
 
 use std::cell::RefCell;
-use std::path::{Path, PathBuf};
 use std::rc::Rc;
 use std::sync::{Arc, Mutex};
 
@@ -16,7 +15,8 @@ use desk_model::{Media, MediaFormat};
 use gstreamer as gst;
 use gstreamer::prelude::*;
 use gtk::glib;
-use gtk::prelude::FileExt;
+
+use crate::media::MemoryFile;
 
 /// How a movie is coded again: as large as it may be, in pixels, the
 /// long side and the short side, or as large as it is; and in HEVC, when
@@ -49,6 +49,18 @@ impl Quality {
         };
         // HEVC keeps the same pictures in about two thirds.
         if self.hevc { base * 2 / 3 } else { base }
+    }
+
+    /// The bytes that a movie of `size` pixels and `length` milliseconds
+    /// takes in this quality, with its sound; none when that does not save
+    /// enough over the `old` bytes to be kept.
+    pub fn smaller(self, (width, height): (i32, i32), length: u32, old: usize) -> Option<usize> {
+        let (width, height) = optimized_size(width, height, self.largest);
+        // Bits a millisecond are kilobits a second.
+        let bits = u64::from(self.kilobits(width, height) + 128) * u64::from(length);
+        usize::try_from(bits / 8)
+            .ok()
+            .filter(|new| worth_it(*new, old))
     }
 }
 
@@ -115,11 +127,8 @@ fn plan(media: &Media, quality: Quality) -> Option<Plan> {
         // Sounds of samples become MP3; MP3 and AAC are small already.
         MediaFormat::Wav | MediaFormat::Aiff => found(&[SOUND_ENCODER]).map(Plan::Sound),
         MediaFormat::QuickTime | MediaFormat::Mp4 | MediaFormat::WebM => Some(Plan::Movie {
-            video: quality
-                .hevc
-                .then(|| found(&[HEVC_ENCODER]))
-                .flatten()
-                .filter(|_| gst::ElementFactory::find("h265parse").is_some())
+            video: (quality.hevc && codes_hevc())
+                .then_some(HEVC_ENCODER)
                 .or_else(|| found(&VIDEO_ENCODERS))?,
             audio: found(&AUDIO_ENCODERS),
             quality,
@@ -128,6 +137,11 @@ fn plan(media: &Media, quality: Quality) -> Option<Plan> {
         // is small already.
         MediaFormat::Ogg | MediaFormat::M4a | MediaFormat::Mp3 => None,
     }
+}
+
+/// Whether this computer codes movies in HEVC, which are only offered then.
+pub fn codes_hevc() -> bool {
+    found(&[HEVC_ENCODER]).is_some() && gst::ElementFactory::find("h265parse").is_some()
 }
 
 /// Whether the movie or sound can be optimized on this computer.
@@ -211,15 +225,19 @@ fn branch(
         .map_err(|_| glib::bool_error!("cannot link"))
 }
 
-/// The pipeline that codes the file at `from` into `to`.
-fn pipeline(plan: Plan, from: &Path, to: &Path) -> Result<gst::Pipeline, glib::BoolError> {
+/// The pipeline that codes the file `from` into `to`, with `moved` for the
+/// samples of a movie until its header is known.
+fn pipeline(
+    plan: Plan,
+    [from, to, moved]: [&MemoryFile; 3],
+) -> Result<gst::Pipeline, glib::BoolError> {
     let pipeline = gst::Pipeline::new();
     let source = gst::ElementFactory::make("filesrc")
-        .property("location", from.to_string_lossy().as_ref())
+        .property("location", from.path().to_string_lossy().as_ref())
         .build()?;
     let decode = gst::ElementFactory::make("decodebin").build()?;
     let sink = gst::ElementFactory::make("filesink")
-        .property("location", to.to_string_lossy().as_ref())
+        .property("location", to.path().to_string_lossy().as_ref())
         .build()?;
     pipeline.add_many([&source, &decode, &sink])?;
     source.link(&decode)?;
@@ -227,6 +245,8 @@ fn pipeline(plan: Plan, from: &Path, to: &Path) -> Result<gst::Pipeline, glib::B
         Plan::Movie { .. } => {
             let mux = gst::ElementFactory::make("mp4mux").build()?;
             mux.set_property_from_str("faststart", "true");
+            // In /tmp unless it is told where (B-187).
+            mux.set_property("faststart-file", moved.path().to_string_lossy().as_ref());
             pipeline.add(&mux)?;
             mux.link(&sink)?;
             mux
@@ -351,27 +371,32 @@ fn pipeline(plan: Plan, from: &Path, to: &Path) -> Result<gst::Pipeline, glib::B
     Ok(pipeline)
 }
 
-/// A file of the cache that goes when the optimizing ends.
-struct Temporary(PathBuf);
+/// A movie or a sound that is being coded, which goes on without it.
+pub struct Coding(Box<dyn Fn()>);
 
-impl Drop for Temporary {
-    fn drop(&mut self) {
-        let _ = std::fs::remove_file(&self.0);
+impl Coding {
+    /// Stops it, unless it has ended.
+    pub fn stop(&self) {
+        (self.0)();
     }
 }
 
 /// Codes a movie or a sound again, the movie in the size and the format
 /// of `quality` (W119, W029), calling `done` with the optimized one, which
 /// plays as `media` does, or none when it cannot be optimized or would
-/// not come out smaller.
-pub fn optimize_with(media: &Media, quality: Quality, done: impl FnOnce(Option<Media>) + 'static) {
-    let Some((pipeline, output)) = start(media, quality) else {
+/// not come out smaller. What it returns can stop it.
+pub fn optimize_with(
+    media: &Media,
+    quality: Quality,
+    done: impl FnOnce(Option<Media>) + 'static,
+) -> Coding {
+    let Some((pipeline, files)) = prepared(media, quality) else {
         done(None);
-        return;
+        return Coding(Box::new(|| ()));
     };
     let Some(bus) = pipeline.bus() else {
         done(None);
-        return;
+        return Coding(Box::new(|| ()));
     };
     // The watch lives until the end, which drops it.
     let watch: Rc<RefCell<Option<gst::bus::BusWatchGuard>>> = Rc::default();
@@ -385,7 +410,7 @@ pub fn optimize_with(media: &Media, quality: Quality, done: impl FnOnce(Option<M
             watch.replace(None);
             let Some(done) = done.take() else { return };
             let optimized = ok
-                .then(|| std::fs::read(&output.0).ok())
+                .then(|| files[1].read().ok())
                 .flatten()
                 .filter(|bytes| !bytes.is_empty() && worth_it(bytes.len(), media.data().len()))
                 .and_then(|bytes| media.with_data(bytes));
@@ -414,29 +439,29 @@ pub fn optimize_with(media: &Media, quality: Quality, done: impl FnOnce(Option<M
         }
         Err(_) => (finish.borrow_mut())(false),
     }
+    Coding(Box::new(move || (finish.borrow_mut())(false)))
 }
 
-/// The pipeline started for a movie or a sound, with the file it writes.
-fn start(media: &Media, quality: Quality) -> Option<(gst::Pipeline, Temporary)> {
+/// The pipeline of a movie or a sound, ready to start, with the files in
+/// memory that it reads and writes: the second is what it makes.
+fn prepared(media: &Media, quality: Quality) -> Option<(gst::Pipeline, [MemoryFile; 3])> {
     let plan = plan(media, quality)?;
-    let from = crate::media::file_of(media)?.path()?;
-    let dir = glib::user_cache_dir().join("desk").join("media");
-    std::fs::create_dir_all(&dir).ok()?;
-    let extension = match plan {
-        Plan::Movie { .. } => "mp4",
-        Plan::Sound(_) => "mp3",
+    let files = || {
+        std::io::Result::Ok([
+            MemoryFile::of(media)?,
+            MemoryFile::new()?,
+            MemoryFile::new()?,
+        ])
     };
-    let output = Temporary(dir.join(format!(
-        "optimized-{}-{}.{extension}",
-        std::process::id(),
-        glib::monotonic_time()
-    )));
-    let pipeline = pipeline(plan, &from, &output.0).ok()?;
-    Some((pipeline, output))
+    let files = files()
+        .inspect_err(|error| glib::g_warning!("desk", "cannot make a movie smaller: {error}"))
+        .ok()?;
+    let pipeline = pipeline(plan, files.each_ref()).ok()?;
+    Some((pipeline, files))
 }
 
 #[cfg(test)]
-mod tests {
+pub(crate) mod tests {
     use super::*;
 
     /// Runs the main loop until `until` holds, for ten seconds at most.
@@ -449,7 +474,7 @@ mod tests {
     }
 
     /// The bytes that a pipeline writes into a file.
-    fn made(description: &str, extension: &str) -> Vec<u8> {
+    pub(crate) fn made(description: &str, extension: &str) -> Vec<u8> {
         gst::init().unwrap();
         let path = std::env::temp_dir().join(format!(
             "desk-optimize-{}-{}.{extension}",
@@ -581,6 +606,86 @@ mod tests {
             // With its pictures and its sound.
             let has = |tag: &[u8]| optimized.data().windows(4).any(|w| w == tag);
             assert!(has(b"vide") && has(b"soun"));
+        });
+    }
+
+    /// The names in the folders of the cache and of temporary files that
+    /// hold a movie or a sound of this process.
+    fn written_in_the_clear() -> Vec<String> {
+        let names = |folder: std::path::PathBuf| {
+            std::fs::read_dir(folder)
+                .into_iter()
+                .flatten()
+                .flatten()
+                .map(|entry| entry.file_name().to_string_lossy().into_owned())
+        };
+        let process = std::process::id().to_string();
+        names(glib::user_cache_dir().join("desk").join("media"))
+            .filter(|name| name.contains(&process))
+            .chain(names(std::env::temp_dir()).filter(|name| name.starts_with("qtmux")))
+            .collect()
+    }
+
+    #[test]
+    fn w029_coding_a_movie_can_be_stopped() {
+        // On the thread of GTK, which holds the main loop of the tests.
+        crate::with_gtk(|| {
+            let movie = made(
+                "videotestsrc num-buffers=30 pattern=ball \
+                 ! video/x-raw,width=1920,height=1080,framerate=15/1 \
+                 ! jpegenc quality=95 ! queue ! qtmux",
+                "mov",
+            );
+            let movie = Media::from_bytes(movie).unwrap();
+            let told: Rc<RefCell<Vec<bool>>> = Rc::default();
+            let coding = {
+                let told = told.clone();
+                optimize_with(&movie, Quality::PHONE, move |made| {
+                    told.borrow_mut().push(made.is_some());
+                })
+            };
+            coding.stop();
+            // Told once, with nothing, and stopping again does nothing.
+            coding.stop();
+            assert_eq!(*told.borrow(), [false]);
+        });
+    }
+
+    #[test]
+    fn b187_a_movie_is_never_written_outside_its_document() {
+        // On the thread of GTK, which holds the main loop of the tests.
+        crate::with_gtk(|| {
+            let movie = made(
+                "videotestsrc num-buffers=30 pattern=ball \
+                 ! video/x-raw,width=1920,height=1080,framerate=15/1 \
+                 ! jpegenc quality=95 ! queue ! qtmux",
+                "mov",
+            );
+            let movie = Media::from_bytes(movie).unwrap();
+            // Looked at while it plays and while it is coded, not after,
+            // when the files are gone.
+            let seen: RefCell<std::collections::BTreeSet<String>> = RefCell::default();
+            let played: Rc<RefCell<Option<Option<u32>>>> = Rc::default();
+            {
+                let played = played.clone();
+                crate::media::probe(&movie, 0, move |_, length| {
+                    played.replace(Some(length));
+                });
+            }
+            let coded: Rc<RefCell<Option<Option<Media>>>> = Rc::default();
+            {
+                let coded = coded.clone();
+                optimize_with(&movie, Quality::PHONE, move |made| {
+                    coded.replace(Some(made));
+                });
+            }
+            wait(|| {
+                seen.borrow_mut().extend(written_in_the_clear());
+                played.borrow().is_some() && coded.borrow().is_some()
+            });
+            assert!(seen.borrow().is_empty(), "{seen:?}");
+            assert!(played.take().flatten().is_some(), "the player read it");
+            assert!(coded.take().flatten().is_some(), "the encoder read it");
         });
     }
 }

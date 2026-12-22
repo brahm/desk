@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Named what a file lost in the three apps, and kept the pictures of copied pages (SF-17) (#507)
 * Gave the three apps the lock, the password and the information of a document (SF-17) (#506)
 * Moved the file of a document to another folder, in the three apps (SF-13) (#505)
 * Opened Desk Tables and Desk Slides with the chooser of templates (SF-14) (#504)

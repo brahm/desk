@@ -59,8 +59,8 @@ Language and Region, Reduce File Size and Document Warnings.
 - AC-1 to AC-6: the interface tests of the three apps, over the round
   trip of `crates/desk-filters/tests/kept.rs`.
 - AC-7: a test of `desk-filters` with one picture of each kind.
-- AC-8: a test that reads the folder of the cache after a document with
-  a password plays its media.
+- AC-8: a test that reads the folders of the cache and of temporary
+  files while a movie is played and coded.
 
 ## The pull requests
 
@@ -78,6 +78,12 @@ Language and Region, Reduce File Size and Document Warnings.
   inspector and iWork 16.0 has none. The approved picture of the Info
   tab (`writer/43-document-info`) draws the statistics alone, so the
   dialog leaves the picture as it was approved (D-096).
+- Reduce File Size has the choices of iWork 16.0 in the rows of
+  Libadwaita, as no approved picture draws it. The Mac was not connected
+  to read what Low Quality makes of a movie, which is taken as 720p
+  (D-098, B-258).
+- A movie or a sound of any document stays in memory, and not only that
+  of a document with a password (D-097).
 
 ## Questions for the maker
 

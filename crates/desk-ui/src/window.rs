@@ -2165,6 +2165,8 @@ impl DocumentWindow {
         let locked = self.is_locked();
         self.enable("lock-document", saves);
         self.enable("unlock-document", saves && locked);
+        // A locked document is not made smaller (W027, W029).
+        self.enable("reduce-file-size", saves && !locked);
         if locked {
             self.enable("undo", false);
             self.enable("redo", false);
@@ -2222,8 +2224,6 @@ impl DocumentWindow {
             has_document && layout && has_templates && !visiting,
         );
         self.enable("finish-page-templates", has_document && visiting);
-        // A locked document is not made smaller (W027, W029).
-        self.enable("reduce-file-size", has_document && !locked);
         // Convert to Page Layout, for a word processing document (W017).
         self.enable(
             "convert-to-page-layout",
@@ -2459,103 +2459,114 @@ impl DocumentWindow {
         dialog.present(Some(&self.window()));
     }
 
-    /// Reduce File Size, as Pages 15.4 asks it (W029): what is made
-    /// smaller, or that the document has nothing to make smaller.
+    /// Reduce File Size, which asks what is made smaller, and makes it so
+    /// in this document or in a copy (W029, T031, S031).
     fn ask_reduce_file_size(self: &Rc<Self>) {
-        let Some(editor) = self.editor() else { return };
-        if !editor.has_media() {
-            let dialog = adw::AlertDialog::new(
-                Some(&tr("Nothing to Reduce")),
-                Some(&tr(
-                    "The document has no images, movies or audio whose file size can be reduced.",
-                )),
-            );
-            dialog.add_response("close", &tr("_OK"));
-            dialog.present(Some(&self.window()));
+        let (Some(held), Some(opener)) = (self.held(), self.profile.files) else {
             return;
-        }
-        let dialog = adw::AlertDialog::new(
-            Some(&tr("Reduce File Size")),
-            Some(&tr(
-                "Images, movies and audio are made smaller; Undo brings them back.",
-            )),
-        );
-        let list = gtk::ListBox::builder()
-            .selection_mode(gtk::SelectionMode::None)
-            .css_classes(["boxed-list"])
-            .build();
-        let images = adw::SwitchRow::builder()
-            .title(tr("Reduce Large _Images"))
-            .subtitle(tr("No larger than they show on the page"))
-            .use_underline(true)
-            .active(true)
-            .build();
-        list.append(&images);
-        let trimmed = adw::SwitchRow::builder()
-            .title(tr("Remove _Trimmed Portions of Movies and Audio"))
-            .use_underline(true)
-            .active(true)
-            .build();
-        list.append(&trimmed);
-        let qualities = gtk::StringList::new(&[]);
-        for label in [tr("Keep Current"), tr("HD 1080p"), tr("HD 720p")] {
-            qualities.append(&label);
-        }
-        let quality = adw::ComboRow::builder()
-            .title(tr("_Movie Quality"))
-            .use_underline(true)
-            .model(&qualities)
-            .build();
-        list.append(&quality);
-        let hevc = adw::SwitchRow::builder()
-            .title(tr("Convert to _HEVC When Possible"))
-            .subtitle(tr("Smaller movies, which older devices may not play"))
-            .use_underline(true)
-            .sensitive(false)
-            .build();
-        list.append(&hevc);
-        quality.connect_selected_notify({
-            let hevc = hevc.clone();
-            move |quality| hevc.set_sensitive(quality.selected() != 0)
-        });
-        dialog.set_extra_child(Some(&list));
-        dialog.add_response("cancel", &tr("_Cancel"));
-        dialog.add_response("reduce", &tr("_Reduce"));
-        dialog.set_response_appearance("reduce", adw::ResponseAppearance::Suggested);
-        dialog.set_default_response(Some("reduce"));
-        dialog.set_close_response("cancel");
+        };
         let weak = Rc::downgrade(self);
-        dialog.connect_response(None, move |_, response| {
+        crate::reduce::ask(
+            &self.window(),
+            held.document(),
+            |document| (opener.save)(document, None, None).ok(),
+            move |choice| {
+                let Some(this) = weak.upgrade() else { return };
+                if choice.copy {
+                    this.reduce_a_copy(choice.reduction);
+                } else {
+                    this.reduce_this_file(choice.reduction);
+                }
+            },
+        );
+    }
+
+    /// Makes the media of the document smaller, as one change.
+    fn reduce_this_file(self: &Rc<Self>, reduction: crate::reduce::Reduction) {
+        let Some(held) = self.held() else { return };
+        let weak = Rc::downgrade(self);
+        crate::reduce::run(&self.window(), held.document(), reduction, move |changes| {
             let Some(this) = weak.upgrade() else { return };
-            let Some(editor) = this.editor().filter(|_| response == "reduce") else {
+            let changes = crate::reduce::unchanged(changes, &held.document());
+            if changes.is_empty() {
+                this.say_nothing_smaller();
+                return;
+            }
+            held.edit(
+                "Reduce File Size",
+                Box::new(|edit| crate::reduce::apply(changes, edit)),
+            );
+            this.toasts
+                .add_toast(adw::Toast::new(&tr("File size reduced")));
+            this.refresh();
+        });
+    }
+
+    fn say_nothing_smaller(&self) {
+        self.toasts
+            .add_toast(adw::Toast::new(&tr("Nothing could be made smaller")));
+    }
+
+    /// Asks where to save a copy of the document, and saves it there with
+    /// its media smaller, unless nothing got smaller; the document stays as
+    /// it is.
+    fn reduce_a_copy(self: &Rc<Self>, reduction: crate::reduce::Reduction) {
+        let weak = Rc::downgrade(self);
+        let named = tr("{name} copy");
+        self.ask_file_named(&tr("Reduce File Size"), Some(&named), move |path| {
+            let (Some(this), Some(path)) = (weak.upgrade(), path) else {
                 return;
             };
-            let largest = match quality.selected() {
-                1 => Some((1920.0, 1080.0)),
-                2 => Some((1280.0, 720.0)),
-                _ => None,
+            // The file of the document itself is no copy.
+            if this.path.borrow().as_deref() == Some(path.as_path()) {
+                this.reduce_this_file(reduction);
+                return;
+            }
+            let (Some(opener), Some((document, preview))) =
+                (this.profile.files, this.to_save(&path, false))
+            else {
+                return;
             };
-            let reduction = crate::editing::Reduction {
-                images: images.is_active(),
-                trimmed: trimmed.is_active(),
-                movies: largest.map(|largest| crate::optimize::Quality {
-                    largest: Some(largest),
-                    hevc: hevc.is_active(),
-                }),
-            };
-            let weak = Rc::downgrade(&this);
-            editor.reduce_file_size(reduction, move |reduced| {
-                let Some(this) = weak.upgrade() else { return };
-                let message = if reduced == 0 {
-                    tr("Nothing could be made smaller")
-                } else {
-                    tr("File size reduced")
-                };
-                this.toasts.add_toast(adw::Toast::new(&message));
-                this.refresh();
-            });
+            let protection = this.protection.borrow().clone();
+            crate::reduce::run(
+                &this.window(),
+                document.clone(),
+                reduction,
+                move |changes| {
+                    let Some(this) = weak.upgrade() else { return };
+                    if changes.is_empty() {
+                        this.say_nothing_smaller();
+                        return;
+                    }
+                    let mut copy = desk_model::Editor::new(document);
+                    let written = copy
+                        .edit("Reduce File Size", |edit| {
+                            crate::reduce::apply(changes, edit)
+                        })
+                        .map_err(|error| error.to_string())
+                        .and_then(|()| {
+                            crate::save_document(
+                                opener,
+                                copy.document(),
+                                preview.as_ref(),
+                                protection.as_ref(),
+                                &path,
+                            )
+                        });
+                    match written {
+                        Ok(()) => {
+                            remember_recent(&path);
+                            this.toasts
+                                .add_toast(adw::Toast::new(&tr("File size reduced")));
+                        }
+                        Err(message) => this.alert(
+                            &tr("Cannot save {name}").replace("{name}", &display_name(&path)),
+                            &message,
+                        ),
+                    }
+                },
+            );
         });
-        dialog.present(Some(&self.window()));
     }
 
     /// Asks before Edit Page Templates, which changes every page of a
@@ -2630,13 +2641,7 @@ impl DocumentWindow {
         let Some(opener) = self.profile.files else {
             return false;
         };
-        let saved = match self.held() {
-            Some(Held::Text(editor)) => self.copy_to_save(&editor, named, as_final),
-            // An area has no preview of its file yet (B-251).
-            Some(Held::Area(area)) => Some((area.document(), None)),
-            None => None,
-        };
-        let Some((document, preview)) = saved else {
+        let Some((document, preview)) = self.to_save(named, as_final) else {
             return false;
         };
         let protection = self.protection.borrow().clone();
@@ -2655,6 +2660,19 @@ impl DocumentWindow {
                 );
                 false
             }
+        }
+    }
+
+    /// The document as it is saved, as [`Self::copy_to_save`] says.
+    fn to_save(
+        &self,
+        named: &Path,
+        as_final: bool,
+    ) -> Option<(Document, Option<desk_render::DisplayList>)> {
+        match self.held()? {
+            Held::Text(editor) => self.copy_to_save(&editor, named, as_final),
+            // An area has no preview of its file yet (B-251).
+            Held::Area(area) => Some((area.document(), None)),
         }
     }
 

@@ -20,6 +20,7 @@ desk-text.workspace = true
 unicode-segmentation.workspace = true
 gtk.workspace = true
 gstreamer.workspace = true
+rustix.workspace = true
 
 [features]
 # The checks an app runs in its tests on what it adds to the window, such
