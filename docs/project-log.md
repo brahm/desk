@@ -4350,6 +4350,42 @@ paragraph, and objects on a second page.
 
 ### 2026-12-22
 
+#### Showed the approved mockups in Portuguese on the site (B-231) (#521)
+
+The pages of the site in Portuguese show the window of Desk in Portuguese. They showed the eleven pictures of the approved mockups in English.
+
+- The pictures are the approved scenes, drawn with the text in Portuguese. They are in `docs/mockups/pt-BR`, which holds only those a page shows, 1.1 MB in all.
+- `site/build.py` copies the pictures of each language to its own folder. The build stops when one is missing.
+- `store.py --check` refuses a picture of a language that has no approved one in English.
+- Four captions in Portuguese and one in English have the names that the panes have in the apps, such as Dados instead of Organizar (D-067).
+
+##### Inventory rows and decisions
+
+- B-231 closes.
+
+##### Decisions assumed
+
+None.
+
+##### How it was tested
+
+- The site was built with `ci/build-site.sh`, and each picture that a page of an app names exists in the output.
+- The eleven pictures were looked at one by one: no text is left in English.
+- The checks of the records pass.
+- Local review of every file, with no finding.
+
+##### Risk of merging
+
+Low. Only the site and the pictures change.
+
+##### Left undone
+
+Nothing.
+
+##### Records updated
+
+`docs/backlog/deferred.tsv`, `docs/mockups/README.md`, `docs/interface/README.md`, `site/README.md` and the records of the pull request before.
+
 #### Translated the strings of phase C1 into the 38 languages (B-244) (#520)
 
 The menus, the Preferences and the Inspector show in every language what phase C1 added to them. Until now, 103 strings were translated only into Brazilian Portuguese, and the other 38 languages showed them in English.
