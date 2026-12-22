@@ -4350,6 +4350,49 @@ paragraph, and objects on a second page.
 
 ### 2026-12-22
 
+#### Printed the pages selected in the sidebar, and showed the tab of the document again (SF-16) (#511)
+
+##### What this changes
+
+Print can take the pages selected in the sidebar, and its tab of the document shows again.
+
+- The print dialog offers Selection while pages or slides are selected in the sidebar, and prints those alone.
+- Current Page works too, for the page in sight.
+- The tab Document of the print dialog, with Print Comments and Print Page Backgrounds, never showed. The code made it, and the binding of GTK dropped it before the dialog took it. No one could print the comments. It shows now.
+
+This is the second of the three pull requests of part 12 of C1 (`docs/specs/SF-15-export-and-print.md`).
+
+##### Inventory rows and decisions
+
+- SF-16, AC-7 to AC-9. W034 was done, and does now what its row says.
+- Backlog done: B-219. B-151 keeps one row, the tagged PDF.
+- The scale of Page Setup is in the print dialog of GNOME (D-022), as was seen on the screen.
+- L-008: two rows of the survey of Pages were called the same from reading the code alone.
+
+##### Decisions assumed
+
+None.
+
+##### How it was tested
+
+- `tests/ui/exports.py` opens the print dialog of Desk Slides with and without slides selected, and looks for the tab. The check of the tab failed before the fix.
+- A unit test runs a print job to a file with every page, with the pages selected, and with a page that cannot be painted.
+- The tests of `desk-render`, `desk-ui`, `desk-tables`, `desk-slides` and `desk-writer` pass, with Clippy at `-D warnings`.
+- Local review of every file. The change touches no trust boundary. The review found one defect of medium severity, fixed here: the tab of the document in the print dialog, which never showed.
+- Not checked: a real printer, and the print dialog of the portal of Flatpak.
+
+##### Risk of merging
+
+Low. The dialog is that of GNOME, and the pages are drawn as before.
+
+##### Left undone
+
+- B-261, in part 13 of C1: run on the screen the other 153 rows of the survey of Pages that were judged from the code alone.
+
+##### Records updated
+
+`docs/specs/SF-15-export-and-print.md`, `docs/backlog/deferred.tsv`, `docs/lessons.md`, `docs/phases/C1.md`, `docs/wiki`, the survey of Pages, `corpus/code-validation.tsv` and `corpus/shared-functions.tsv`, `docs/dashboard/reviews.tsv`, `po/`, and the records of the pull request before.
+
 #### Made Export To one dialog with a tab for each format (SF-15) (#510)
 
 ##### What this changes
