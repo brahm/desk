@@ -21,6 +21,7 @@ from gi.repository import Adw, GLib, Gtk  # noqa: E402
 
 import canvas
 import kit
+import objects
 import panes
 import parts
 import proposals
@@ -122,7 +123,7 @@ PROFILES = {
 }
 
 CONTEXT_TITLES = {'text': 'Text', 'shape': 'Shape', 'image': 'Image', 'table': 'Table',
-                  'chart': 'Chart', 'slide': 'Slide'}
+                  'chart': 'Chart', 'slide': 'Slide', **{k: title for k, (title, _tabs) in objects.KINDS.items()}}
 
 
 # ------------------------------------------------------------------- menus
@@ -220,7 +221,8 @@ def context_popover(kind, x, y):
     command register gives each kind its own menu (B-168); today one menu
     serves every selection."""
     def after(win):
-        pop = Gtk.PopoverMenu.new_from_model(menu_model(*CONTEXT_MENUS[kind]))
+        menu = objects.THREAD_MENU if kind == 'thread' else CONTEXT_MENUS[kind]
+        pop = Gtk.PopoverMenu.new_from_model(menu_model(*menu))
         pop.set_parent(win.get_content())
         pop.set_has_arrow(False)
         pop.set_halign(Gtk.Align.START)
@@ -566,12 +568,15 @@ def app_pane(key, app, prefix=None):
     """A tab of the Inspector with every control the app has today
     (panes.PANES, read from the app), in the rows of Libadwaita, and what
     the plan adds to it (panes.ADDED)."""
-    added = [(g, row) for end, g, row, _item in panes.ADDED if key.endswith(end)]
+    added = [(g, row) for end, g, row, _item in panes.ADDED
+             if key.endswith(end) and not (key == 'sound.arrange' and row[0] == 'Group')]
+    locked = key == 'locked.arrange'
     groups = []
-    for n, (title, flag, rows) in enumerate(panes.PANES[key]):
-        if flag == 'header' or (flag == 'paged' and app != 'writer'):
+    for n, (title, flag, rows) in enumerate(objects.PANES.get(key) or panes.PANES[key]):
+        if flag == 'header' or (flag == 'paged' and app != 'writer') or (flag == 'slides' and app != 'slides'):
             continue
-        rows = list(rows)
+        # every app locks an object, and only Desk Writer has the group of the wrap
+        rows = [r for r in rows if title != 'Wrap' or r[0] != 'Locked']
         for g, row in added:
             if g == title:
                 same = [i for i, r in enumerate(rows) if r[0] == row[0]]
@@ -579,7 +584,24 @@ def app_pane(key, app, prefix=None):
                     rows[same[0]] = row
                 else:
                     rows.insert(0 if flag == 'paged' else len(rows), row)
-        built = [r for text, cs, free in rows for r in _pane_rows(text, cs, free)]
+        built = []
+        for row in rows:
+            if callable(row):
+                made = row()
+                built += made if isinstance(made, list) else [made]
+                continue
+            made = _pane_rows(*row[:3])
+            for r in made if 'off' in row[3:] else []:
+                r.set_sensitive(False)
+            built += made
+        for r in built if key.endswith('.arrange') else []:
+            if locked:      # nothing changes in a locked object but the lock
+                r.set_sensitive(r.get_title() == 'Locked')
+                if r.get_title() == 'Placement':
+                    r.set_model(Gtk.StringList.new(['Stay on Page']))
+            if r.get_title() == 'Locked':
+                r.set_active(locked)
+                r.set_sensitive(locked or app != 'writer')      # off with Move with Text
         if flag == 'styles':
             built.insert(0, parts.style_chips())
         # the title of a group is markup, and "Bullets & Numbering" has an ampersand
@@ -590,6 +612,10 @@ def app_pane(key, app, prefix=None):
 FORMAT_TABS = {'text': ['style', 'layout'], 'shape': ['style', 'text', 'arrange'],
                'image': ['style', 'image', 'arrange'], 'table': ['table', 'cell', 'text', 'arrange'],
                'chart': ['chart', 'axis', 'series', 'arrange'], 'slide': ['slide']}
+
+
+OBJECT_TABS = {'style': 'Style', 'text': 'Text', 'arrange': 'Arrange', 'movie': 'Movie', 'sound': 'Sound',
+               'gallery': 'Gallery', 'drawing': 'Drawing', 'object': 'Object'}
 
 
 def slide_page(prefix='insp.slide'):
@@ -630,6 +656,10 @@ def format_pages(app, context):
         return tabs('chart', 'axis', 'series', 'arrange')
     if context == 'slide':
         return [('slide', 'Slide', None, slide_page())], 'slide'
+    if context in objects.KINDS:
+        names = objects.TABS.get(context) or objects.KINDS[context][1]
+        return [(n, OBJECT_TABS[n], None, app_pane(objects.OTHER.get(f'{context}.{n}', f'{context}.{n}'), app))
+                for n in names], names[0]
     raise ValueError(context)
 
 
@@ -713,7 +743,9 @@ def outline_view():
     return tag(sw, 'doc.outline')
 
 
-def document_area(app, context, narrow=None, view=None):
+def document_area(app, context, narrow=None, view=None, shows=None, mode=None):
+    """The document with what is selected. `shows` is what the page shows
+    when it is not the object of the pane, and `mode` the bar below it."""
     p = PROFILES[app]
     zoom = proposals.zoom_pill(p['zoom'])
     over = [zoom]
@@ -724,6 +756,19 @@ def document_area(app, context, narrow=None, view=None):
         else:
             over.append(proposals.pill(p['count'], 'osd.count', halign=Gtk.Align.CENTER,
                                        valign=Gtk.Align.END, margin_bottom=12))
+    shows = shows or (context if context in canvas.OBJECTS else None)
+    if shows:
+        bar = objects.bar(mode) if mode else None
+        over += [bar] if bar else []
+        if app == 'writer':
+            view_ = writer.doc_view(shows, rulers=not narrow, overlays=over)
+        elif app == 'tables':
+            view_ = tables.sheet_view(shows, overlays=over)
+        else:
+            view_ = slides.slide_view(shows, notes=not narrow, overlays=over)
+        if bar:
+            objects.place_bar(bar, kit.find({'writer': 'doc.page', 'tables': 'doc.sheet', 'slides': 'doc.slide'}[app]))
+        return view_
     if app == 'writer':
         sel = context if context in ('text', 'shape', 'image') else 'text'
         return writer.doc_view(sel, rulers=not narrow, overlays=over)
@@ -750,7 +795,7 @@ BANNERS = {
 
 
 def window(win, app, level=FORMAT, context=None, tab=None, mode=None, find=None, narrow=None,
-           banner=None, view=None, side=True, insp=True, tabs=True):
+           banner=None, view=None, side=True, insp=True, tabs=True, shows=None, mode_bar=None):
     """The window of any of the three apps, from its profile.
 
     `narrow` is 'half' below the 720 px breakpoint (the sidebar is an
@@ -765,7 +810,7 @@ def window(win, app, level=FORMAT, context=None, tab=None, mode=None, find=None,
     small = narrow in ('small', 'small-insp', 'tiny')
     side_shown = side and (not narrow or narrow == 'half-side')
     insp_shown = insp and (not small or narrow == 'small-insp')
-    doc = document_area(app, context, narrow, view)
+    doc = document_area(app, context, narrow, view, shows, mode_bar)
     width = min(inspector_width(app, level, context), 332) if narrow else inspector_width(app, level, context)
     old, shell.INSPECTOR_W = shell.INSPECTOR_W, width
     try:
@@ -778,6 +823,8 @@ def window(win, app, level=FORMAT, context=None, tab=None, mode=None, find=None,
     # the two toggles of the header bar are pressed while their pane shows
     tops = [header(app, narrow=narrow, find=find, sidebar=side_shown, inspector=insp_shown),
             tab_bar if tabs else None]
+    if not narrow:
+        kit.find('head.insert.shape').set_popover(objects.shapes_popover())
     if find:
         tops.append(find_bar(replace=find == 'replace'))
     if app == 'tables':
@@ -1160,6 +1207,23 @@ SIDE_SLUGS = {'writer': 'pages contents styles comments search',
               'slides': 'navigator outline layouts comments search'}
 
 
+# What an object shows on the canvas: the name of the scene, its title, and
+# how its window is built.
+OBJECT_SCENES = [
+    ('object-anchor', 'an object that moves with the text', dict(context='shape', shows='anchor', tab='arrange')),
+    ('object-in-group', 'an object selected inside a group', dict(context='shape', shows='inside-group')),
+    ('object-gallery-empty', 'an empty image gallery', dict(context='gallery', shows='gallery-empty')),
+    ('object-gallery-scale', 'the place of an image in a gallery', dict(context='gallery', mode_bar='gallery-scale')),
+    ('object-mask', 'the mask of an image', dict(context='image', shows='mask', tab='image', mode_bar='mask')),
+    ('object-instant-alpha', 'Instant Alpha', dict(context='image', shows='alpha', tab='image', mode_bar='alpha')),
+    ('object-points', 'the points of a shape', dict(context='shape', shows='points', mode_bar='points')),
+    ('object-thread', 'linked text boxes', dict(context='shape', shows='thread')),
+]
+READY = [('fills', 'ready fills', 'shape', 'insp.ready-fills'), ('strokes', 'ready strokes', 'shape', 'insp.ready-strokes'),
+         ('shadows', 'ready shadows', 'shape', 'insp.ready-shadows'), ('frames', 'frames', 'effects', 'insp.frames'),
+         ('line-styles', 'line styles', 'line', 'insp.line-styles'), ('line-ends', 'line ends', 'line', 'insp.line-ends')]
+
+
 def _scenes():
     out = []
 
@@ -1262,6 +1326,26 @@ def _scenes():
         add(app, 86, 'commands', f'{nm} P · Search Commands', w(app), command_dialog(app))
         add(app, 87, 'export', f'{nm} P · Export', w(app), export_dialog(app))
         add(app, 88, 'close', f'{nm} P · closing a new document', w(app), close_dialog(app))
+        # the objects of phase C2: the tabs of each kind (docs/phases/C2.md, part 1)
+        n = 200
+        for kind, (title, names_) in objects.KINDS.items():
+            for name in names_:
+                add(app, n, f'format-{kind}-{name}', f'{nm} P · Format, {title}, {name}',
+                    w(app, context=kind, tab=name), tall=True)
+                n += 1
+        # and what an object shows on the canvas, which is one for the three apps
+        if app == 'writer':
+            for i, (slug, title, kw) in enumerate(OBJECT_SCENES):
+                add(app, 240 + i, slug, f'{nm} P · {title}', w(app, **kw),
+                    objects.settle_bar if 'mode_bar' in kw else None)
+            for i, (slug, title, context, cid) in enumerate(READY):
+                add(app, 260 + i, f'popover-{slug}', f'{nm} P · {title}', w(app, context=context, tab='style'),
+                    popup(cid))
+            add(app, 268, 'menu-thread', f'{nm} P · menu of a thread', w(app, context='shape', shows='thread'),
+                context_popover('thread', 560, 330))
+            add(app, 270, 'dialog-adjust-image', f'{nm} P · Adjust Image', w(app, context='image', tab='image'),
+                objects.adjust_dialog, size=(1280, 1000))
+            add(app, 271, 'dialog-record-audio', f'{nm} P · Record Audio', w(app), objects.record_dialog)
         # narrower windows
         add(app, 90, 'narrow-640', f'{nm} P · 640 px', w(app, narrow='half'), size=(640, 720))
         add(app, 91, 'narrow-640-sidebar', f'{nm} P · 640 px, sidebar', w(app, narrow='half-side'),

@@ -58,6 +58,7 @@ CSS = """
 .tiny { font-size: 0.82em; }
 .gallery-item { padding: 6px; border-radius: 10px; }
 .calc-chip { padding: 2px 10px; border-radius: 999px; background-color: alpha(currentColor, 0.08); }
+.object-bar { border-radius: 12px; padding: 6px 10px; }
 .sheet-tab-strip { padding: 0 6px; }
 """
 
@@ -445,9 +446,13 @@ def group(title=None, *rows, cid=None, description=None, suffix=None):
         g.set_description(description)
     if suffix is not None:
         g.set_header_suffix(suffix)
+    rows = [r for r in rows if r is not None]
+    boxed = any(isinstance(r, Gtk.ListBoxRow) for r in rows)
     for r in rows:
-        if r is not None:
-            g.add(r)
+        # Libadwaita puts what is no row right under the boxed list
+        if boxed and not isinstance(r, Gtk.ListBoxRow):
+            r.set_margin_top(max(r.get_margin_top(), 12))
+        g.add(r)
     return tag(g, cid) if cid else g
 
 

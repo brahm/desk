@@ -87,6 +87,11 @@ def _handles(cr, x, y, w, h):
         cr.stroke()
 
 
+# What stands in the place of the picture for each kind of object, by its
+# name in objects.py: a function of the context and of the place.
+OBJECTS = {}
+
+
 def _photo(cr, x, y, w, h):
     """A placeholder picture: sky, hills and sun."""
     cr.save()
@@ -158,9 +163,11 @@ def writer_canvas(selection='text', page_w=560, dark_bg=False, comments=False):
             cr.fill()
             _text(cr, ix, y + 3 + ih / 2 - 17, '2027 target', SANS + ' Bold', 12, width=iw,
                   color=(1, 1, 1), align=Pango.Alignment.CENTER)
-            _text(cr, ix, y + 3 + ih / 2 + 3, '4 mil pedidos por trimestre', SANS, 8.5, width=iw,
+            _text(cr, ix, y + 3 + ih / 2 + 3, '4,000 orders a quarter', SANS, 8.5, width=iw,
                   color=(1, 1, 1), align=Pango.Alignment.CENTER)
             _handles(cr, ix, y + 3, iw, ih)
+        elif selection in OBJECTS:
+            OBJECTS[selection](cr, ix, y + 3, iw, ih)
         else:
             _photo(cr, ix, y + 3, iw, ih)
         info['image'] = (ix, y + 3, iw, ih)
@@ -408,7 +415,7 @@ def tables_canvas(selection='cell', editing=False):
         cr.stroke()
         # the selection: F2:F7, with F2 as the active cell
         sx, sy = ox + sum(cw[:5]), oy + rh
-        if selection != 'chart':
+        if selection != 'chart' and selection not in OBJECTS:
             cr.set_source_rgba(*ACCENT, 0.13)
             cr.rectangle(sx, sy + rh, cw[5], 5 * rh)
             cr.fill()
@@ -474,6 +481,9 @@ def tables_canvas(selection='cell', editing=False):
             cr.move_to(xx, ty)
             cr.line_to(xx, ty + 3 * rh)
         cr.stroke()
+        if selection in OBJECTS:
+            info['image'] = (ox + 236, ty - 4, 190, 132)
+            OBJECTS[selection](cr, *info['image'])
 
     area.set_draw_func(draw)
     area.info = info
@@ -525,7 +535,7 @@ def _slide(cr, x, y, w, h, title, kind, big=False, selection=None, info=None):
     if kind == 'image':
         iw, ih = w * 0.4, h * 0.52
         ix, iy = x + w - iw - 40 * s, y + 108 * s
-        _photo(cr, ix, iy, iw, ih)
+        OBJECTS.get(selection, _photo)(cr, ix, iy, iw, ih)
         if info is not None:
             info['image'] = (ix, iy, iw, ih)
         if selection == 'image':

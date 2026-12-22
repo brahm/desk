@@ -3,7 +3,7 @@
 *The approved picture of every screen of Desk Writer, Desk Tables and Desk
 Slides. The maker approved them on 17 December 2026 (D-064), and the dark
 style, high contrast and the submenus of the main menu on 22 December
-(D-106). They are the visual reference of what phases C1 to C6 and the
+(D-106), with the panes of every kind of object (D-112). They are the visual reference of what phases C1 to C6 and the
 phases of each app build.*
 
 The plan of 17 December builds once every function that two or three apps
@@ -60,6 +60,7 @@ decision that records it.
 | The chooser is one page now, and gains the list of categories with the templates. | D-069 |
 | Under 400 px, Find and Add leave the header bar (assumed). | D-070 |
 | Desk Slides says slide layouts, not master slides (assumed). | D-071 |
+| What stands under a list, such as the samples of the styles, has a space of 12 pixels above it, in every screen. | D-112 |
 
 ## Where GNOME and iWork differ
 
@@ -88,9 +89,10 @@ decision that records it.
 
 ## What they leave out
 
-- A pane shows every control of today and only the main additions of the
-  plan. The rest of what B-122 to B-126 add is drawn before each pane is
-  built (B-182).
+- The panes of the objects show every control they will have. Those of
+  the text, of the tables and of the charts show every control of today
+  and only the main additions of the plan. The rest is drawn before each
+  pane is built (B-270, B-271, B-272).
 - The Data and Sheet levels of Desk Tables and the Animate and Document
   levels of Desk Slides were drawn from Numbers and Keynote 16.0. Today
   they do not exist, are empty, or show the pane of Desk Writer.

@@ -566,5 +566,6 @@ PANES = {
 ADDED = [
     ('.arrange', 'Arrange', ('Order', [('icon', 'Bring to Front', 'desk-front'), ('icon', 'Bring Forward', 'go-up'), ('icon', 'Send Backward', 'go-down'), ('icon', 'Send to Back', 'desk-back')], []), 'B-124'),
     ('.arrange', 'Arrange', ('Group', [('icon', 'Group', 'desk-group'), ('icon', 'Ungroup', 'desk-ungroup')], []), 'B-124'),
+    ('.arrange', 'Arrange', ('Locked', [('switch', 'Locked', False)], []), 'B-182'),
     ('.arrange', 'Wrap', ('Placement', [('combo', 'Placement', 'Move with Text')], []), 'B-124'),
 ]
