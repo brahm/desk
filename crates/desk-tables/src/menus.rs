@@ -22,7 +22,8 @@ pub(crate) fn go_to_sheet() -> gio::Menu {
 }
 
 /// What the View menu adds (NGNM-10): the pages of the sidebar of Desk
-/// Tables, the formula bar and the zoom. The window adds Fullscreen.
+/// Tables, the formula bar and the warnings. The window adds Fullscreen
+/// and the zoom.
 pub(crate) fn view_section() -> gio::Menu {
     let panes = gio::Menu::new();
     panes.append_item(&PROFILE.item("win.sheets"));
@@ -32,10 +33,8 @@ pub(crate) fn view_section() -> gio::Menu {
     panes.append_item(&PROFILE.item("win.formula-list"));
     let bars = gio::Menu::new();
     bars.append_item(&PROFILE.item("win.formula-bar"));
-    bars.append_submenu(
-        Some(&tr("_Zoom")),
-        &desk_ui::zoom_menu(desk_ui::ContainerKind::Sheets),
-    );
+    // Show Warnings, as the View menu of Numbers 16.0 has it (T013).
+    bars.append_item(&PROFILE.item("win.warnings"));
     let menu = gio::Menu::new();
     menu.append_section(Some(&tr("Sidebar")), &panes);
     menu.append_section(None, &bars);
@@ -137,6 +136,15 @@ mod tests {
         add("more", crate::bars::more_menu());
         add("functions", crate::bars::function_menu());
         out
+    }
+
+    #[test]
+    fn t013_the_view_menu_has_document_warnings() {
+        let bars = view_section().item_link(1, "section").unwrap();
+        let actions: Vec<String> = (0..bars.n_items())
+            .filter_map(|i| bars.item_attribute_value(i, "action", None)?.get())
+            .collect();
+        assert_eq!(actions, ["win.formula-bar", "win.warnings"]);
     }
 
     #[test]

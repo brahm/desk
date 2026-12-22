@@ -57,6 +57,9 @@ pub struct Profile {
     /// Whether the text of its documents has comments, tracked changes and
     /// bookmarks: Desk Slides has them with phase C3 (S158).
     pub comments: bool,
+    /// The commands of Export To, in its order. One of a format the app
+    /// does not write yet is off.
+    pub exports: &'static [&'static str],
     /// What its menu of cells has beside what the three apps share
     /// (B-249).
     pub cells: CellsMenu,
@@ -114,6 +117,7 @@ pub(crate) mod tests {
             area: None,
             settings: &[],
             comments: !matches!(container, ContainerKind::Slides),
+            exports: &["win.export-pdf"],
             cells: CellsMenu::TEXT,
         }
     }

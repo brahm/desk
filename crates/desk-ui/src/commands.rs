@@ -456,6 +456,9 @@ pub const SHARED: &[Command] = &[
         Files,
     )
     .label(n_("_Open…")),
+    Command::menu("app.clear-recent", n_("_Clear List"))
+        .named(n_("Clear the list of recent documents"))
+        .needs(Files),
     Command::run("win.save", n_("Save"), &["<Control>s"], Windows, Files).label(n_("_Save")),
     Command::run(
         "win.save-as",

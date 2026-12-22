@@ -129,6 +129,16 @@ def life_of_a_file(work, app_row):
         listed = DATA / "recently-used.xbel"
         wait_for("the recent files", lambda: listed.exists() and path.as_uri() in listed.read_text())
         check(f"a file that Desk {name} opens is among the recent files ({recent})", True)
+        subprocess.run(
+            [
+                "gdbus", "call", "--session", "--dest", f"br.com.brahm.Desk.{name}",
+                "--object-path", f"/br/com/brahm/Desk/{name}",
+                "--method", "org.gtk.Actions.Activate", "clear-recent", "[]", "{}",
+            ],
+            check=True, capture_output=True,
+        )
+        wait_for("the list cleared", lambda: path.as_uri() not in listed.read_text())
+        check(f"Clear List of Desk {name} takes it out of them ({recent})", path.is_file())
 
         activate(name, add)
         wait_for("the file to save itself", lambda: parts(path, element) == before + 1)
