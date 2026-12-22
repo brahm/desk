@@ -62,6 +62,47 @@ writer/92-narrow-500.webp	writer	500 px	500x720	-	narrow
 writer/93-narrow-500-inspector.webp	writer	500 px, Inspector	500x720	-	narrow
 writer/94-narrow-360.webp	writer	360 px	360x640	-	narrow-360
 writer/95-narrow-360-insert.webp	writer	360 px, Insert	360x640	-	narrow-360 insert-menu
+writer/200-format-effects-style.webp	writer	Format, shape with every effect, style	1280x720	panes/writer-format-effects-style.webp	object-styles object-kinds
+writer/201-format-line-style.webp	writer	Format, line, style	1280x720	panes/writer-format-line-style.webp	object-styles object-kinds
+writer/202-format-line-arrange.webp	writer	Format, line, arrange	1280x720	panes/writer-format-line-arrange.webp	object-arrange object-kinds
+writer/203-format-connection-arrange.webp	writer	Format, connection line, arrange	1280x720	panes/writer-format-connection-arrange.webp	object-arrange object-kinds
+writer/204-format-locked-arrange.webp	writer	Format, locked object, arrange	1280x720	panes/writer-format-locked-arrange.webp	object-arrange object-kinds
+writer/205-format-movie-style.webp	writer	Format, movie, style	1280x720	panes/writer-format-movie-style.webp	object-styles object-kinds
+writer/206-format-movie-movie.webp	writer	Format, movie, movie	1280x720	panes/writer-format-movie-movie.webp	object-kinds
+writer/207-format-movie-arrange.webp	writer	Format, movie, arrange	1280x720	panes/writer-format-movie-arrange.webp	object-arrange object-kinds
+writer/208-format-sound-sound.webp	writer	Format, sound, sound	1280x720	panes/writer-format-sound-sound.webp	object-kinds
+writer/209-format-sound-arrange.webp	writer	Format, sound, arrange	1280x720	panes/writer-format-sound-arrange.webp	object-arrange object-kinds
+writer/210-format-equation-style.webp	writer	Format, equation, style	1280x720	panes/writer-format-equation-style.webp	object-styles object-kinds
+writer/211-format-equation-arrange.webp	writer	Format, equation, arrange	1280x720	panes/writer-format-equation-arrange.webp	object-arrange object-kinds
+writer/212-format-gallery-gallery.webp	writer	Format, image gallery, gallery	1280x720	panes/writer-format-gallery-gallery.webp	object-kinds
+writer/213-format-gallery-arrange.webp	writer	Format, image gallery, arrange	1280x720	panes/writer-format-gallery-arrange.webp	object-arrange object-kinds
+writer/214-format-group-arrange.webp	writer	Format, group, arrange	1280x720	panes/writer-format-group-arrange.webp	object-arrange object-kinds
+writer/215-format-drawing-style.webp	writer	Format, drawing, style	1280x720	panes/writer-format-drawing-style.webp	object-styles object-kinds
+writer/216-format-drawing-drawing.webp	writer	Format, drawing, drawing	1280x720	panes/writer-format-drawing-drawing.webp	object-kinds
+writer/217-format-drawing-arrange.webp	writer	Format, drawing, arrange	1280x720	panes/writer-format-drawing-arrange.webp	object-arrange object-kinds
+writer/218-format-model-style.webp	writer	Format, 3D object, style	1280x720	panes/writer-format-model-style.webp	object-styles object-kinds
+writer/219-format-model-object.webp	writer	Format, 3D object, object	1280x720	panes/writer-format-model-object.webp	object-kinds
+writer/220-format-model-arrange.webp	writer	Format, 3D object, arrange	1280x720	panes/writer-format-model-arrange.webp	object-arrange object-kinds
+writer/221-format-pictured-style.webp	writer	Format, shape and image together, style	1280x720	panes/writer-format-pictured-style.webp	object-styles object-kinds
+writer/222-format-pictured-arrange.webp	writer	Format, shape and image together, arrange	1280x720	panes/writer-format-pictured-arrange.webp	object-arrange object-kinds
+writer/223-format-mixed-arrange.webp	writer	Format, objects of different kinds, arrange	1280x720	panes/writer-format-mixed-arrange.webp	object-arrange object-kinds
+writer/240-object-anchor.webp	writer	An object that moves with the text	1280x720	-	object-arrange on-the-page
+writer/241-object-in-group.webp	writer	An object selected inside a group	1280x720	-	on-the-page
+writer/242-object-gallery-empty.webp	writer	An empty image gallery	1280x720	-	on-the-page object-kinds
+writer/243-object-gallery-scale.webp	writer	The place of an image in a gallery	1280x720	-	on-the-page object-kinds
+writer/244-object-mask.webp	writer	The mask of an image	1280x720	-	on-the-page image
+writer/245-object-instant-alpha.webp	writer	Instant Alpha	1280x720	-	on-the-page image
+writer/246-object-points.webp	writer	The points of a shape	1280x720	-	on-the-page
+writer/247-object-thread.webp	writer	Linked text boxes	1280x720	-	on-the-page
+writer/260-popover-fills.webp	writer	Ready fills	1280x720	-	ready-choices
+writer/261-popover-strokes.webp	writer	Ready strokes	1280x720	-	ready-choices
+writer/262-popover-shadows.webp	writer	Ready shadows	1280x720	-	ready-choices
+writer/263-popover-frames.webp	writer	Frames	1280x720	-	ready-choices
+writer/264-popover-line-styles.webp	writer	Line styles	1280x720	-	ready-choices
+writer/265-popover-line-ends.webp	writer	Line ends	1280x720	-	ready-choices
+writer/268-menu-thread.webp	writer	Menu of linked text boxes	1280x720	-	on-the-page context-menu
+writer/270-dialog-adjust-image.webp	writer	Adjust Image	1280x1000	-	image
+writer/271-dialog-record-audio.webp	writer	Record Audio	1280x720	-	object-kinds
 tables/01-window.webp	tables	The window	1280x720	-	one-window tables-formula object-buttons tables-category tables-formula-bar tables-levels sidebar-no-add tables-sidebar tables-sheet-bar tables-cursor
 tables/02-window-dark.webp	tables	The window, dark style	1280x720	-	one-window tables-formula object-buttons tables-category tables-formula-bar tables-levels sidebar-no-add tables-sidebar tables-sheet-bar tables-cursor
 tables/03-window-contrast.webp	tables	The window, high contrast	1280x720	-	one-window tables-formula object-buttons tables-category tables-formula-bar tables-levels sidebar-no-add tables-sidebar tables-sheet-bar tables-cursor
@@ -121,6 +162,30 @@ tables/92-narrow-500.webp	tables	500 px	500x720	-	narrow
 tables/93-narrow-500-inspector.webp	tables	500 px, Inspector	500x720	-	narrow
 tables/94-narrow-360.webp	tables	360 px	360x640	-	narrow-360
 tables/95-narrow-360-insert.webp	tables	360 px, Insert	360x640	-	narrow-360 insert-menu
+tables/200-format-effects-style.webp	tables	Format, shape with every effect, style	1280x720	panes/tables-format-effects-style.webp	object-styles object-kinds tables-objects
+tables/201-format-line-style.webp	tables	Format, line, style	1280x720	panes/tables-format-line-style.webp	object-styles object-kinds tables-objects
+tables/202-format-line-arrange.webp	tables	Format, line, arrange	1280x720	panes/tables-format-line-arrange.webp	object-arrange object-kinds tables-objects
+tables/203-format-connection-arrange.webp	tables	Format, connection line, arrange	1280x720	panes/tables-format-connection-arrange.webp	object-arrange object-kinds tables-objects
+tables/204-format-locked-arrange.webp	tables	Format, locked object, arrange	1280x720	panes/tables-format-locked-arrange.webp	object-arrange object-kinds tables-objects
+tables/205-format-movie-style.webp	tables	Format, movie, style	1280x720	panes/tables-format-movie-style.webp	object-styles object-kinds tables-objects
+tables/206-format-movie-movie.webp	tables	Format, movie, movie	1280x720	panes/tables-format-movie-movie.webp	object-kinds tables-objects
+tables/207-format-movie-arrange.webp	tables	Format, movie, arrange	1280x720	panes/tables-format-movie-arrange.webp	object-arrange object-kinds tables-objects
+tables/208-format-sound-sound.webp	tables	Format, sound, sound	1280x720	panes/tables-format-sound-sound.webp	object-kinds tables-objects
+tables/209-format-sound-arrange.webp	tables	Format, sound, arrange	1280x720	panes/tables-format-sound-arrange.webp	object-arrange object-kinds tables-objects
+tables/210-format-equation-style.webp	tables	Format, equation, style	1280x720	panes/tables-format-equation-style.webp	object-styles object-kinds tables-objects
+tables/211-format-equation-arrange.webp	tables	Format, equation, arrange	1280x720	panes/tables-format-equation-arrange.webp	object-arrange object-kinds tables-objects
+tables/212-format-gallery-gallery.webp	tables	Format, image gallery, gallery	1280x720	panes/tables-format-gallery-gallery.webp	object-kinds tables-objects
+tables/213-format-gallery-arrange.webp	tables	Format, image gallery, arrange	1280x720	panes/tables-format-gallery-arrange.webp	object-arrange object-kinds tables-objects
+tables/214-format-group-arrange.webp	tables	Format, group, arrange	1280x720	panes/tables-format-group-arrange.webp	object-arrange object-kinds tables-objects
+tables/215-format-drawing-style.webp	tables	Format, drawing, style	1280x720	panes/tables-format-drawing-style.webp	object-styles object-kinds tables-objects
+tables/216-format-drawing-drawing.webp	tables	Format, drawing, drawing	1280x720	panes/tables-format-drawing-drawing.webp	object-kinds tables-objects
+tables/217-format-drawing-arrange.webp	tables	Format, drawing, arrange	1280x720	panes/tables-format-drawing-arrange.webp	object-arrange object-kinds tables-objects
+tables/218-format-model-style.webp	tables	Format, 3D object, style	1280x720	panes/tables-format-model-style.webp	object-styles object-kinds tables-objects
+tables/219-format-model-object.webp	tables	Format, 3D object, object	1280x720	panes/tables-format-model-object.webp	object-kinds tables-objects
+tables/220-format-model-arrange.webp	tables	Format, 3D object, arrange	1280x720	panes/tables-format-model-arrange.webp	object-arrange object-kinds tables-objects
+tables/221-format-pictured-style.webp	tables	Format, shape and image together, style	1280x720	panes/tables-format-pictured-style.webp	object-styles object-kinds tables-objects
+tables/222-format-pictured-arrange.webp	tables	Format, shape and image together, arrange	1280x720	panes/tables-format-pictured-arrange.webp	object-arrange object-kinds tables-objects
+tables/223-format-mixed-arrange.webp	tables	Format, objects of different kinds, arrange	1280x720	panes/tables-format-mixed-arrange.webp	object-arrange object-kinds tables-objects
 slides/01-window.webp	slides	The window	1280x720	-	one-window add-slide sidebar-no-add slides-play slides-levels slides-slide object-buttons slides-zoom
 slides/02-window-dark.webp	slides	The window, dark style	1280x720	-	one-window add-slide sidebar-no-add slides-play slides-levels slides-slide object-buttons slides-zoom
 slides/03-window-contrast.webp	slides	The window, high contrast	1280x720	-	one-window add-slide sidebar-no-add slides-play slides-levels slides-slide object-buttons slides-zoom
@@ -187,3 +252,27 @@ slides/92-narrow-500.webp	slides	500 px	500x720	-	narrow
 slides/93-narrow-500-inspector.webp	slides	500 px, Inspector	500x720	-	narrow
 slides/94-narrow-360.webp	slides	360 px	360x640	-	narrow-360
 slides/95-narrow-360-insert.webp	slides	360 px, Insert	360x640	-	narrow-360 insert-menu
+slides/200-format-effects-style.webp	slides	Format, shape with every effect, style	1280x720	panes/slides-format-effects-style.webp	object-styles object-kinds
+slides/201-format-line-style.webp	slides	Format, line, style	1280x720	panes/slides-format-line-style.webp	object-styles object-kinds
+slides/202-format-line-arrange.webp	slides	Format, line, arrange	1280x720	panes/slides-format-line-arrange.webp	object-arrange object-kinds
+slides/203-format-connection-arrange.webp	slides	Format, connection line, arrange	1280x720	panes/slides-format-connection-arrange.webp	object-arrange object-kinds
+slides/204-format-locked-arrange.webp	slides	Format, locked object, arrange	1280x720	panes/slides-format-locked-arrange.webp	object-arrange object-kinds
+slides/205-format-movie-style.webp	slides	Format, movie, style	1280x720	panes/slides-format-movie-style.webp	object-styles object-kinds
+slides/206-format-movie-movie.webp	slides	Format, movie, movie	1280x720	panes/slides-format-movie-movie.webp	object-kinds
+slides/207-format-movie-arrange.webp	slides	Format, movie, arrange	1280x720	panes/slides-format-movie-arrange.webp	object-arrange object-kinds
+slides/208-format-sound-sound.webp	slides	Format, sound, sound	1280x720	panes/slides-format-sound-sound.webp	object-kinds
+slides/209-format-sound-arrange.webp	slides	Format, sound, arrange	1280x720	panes/slides-format-sound-arrange.webp	object-arrange object-kinds
+slides/210-format-equation-style.webp	slides	Format, equation, style	1280x720	panes/slides-format-equation-style.webp	object-styles object-kinds
+slides/211-format-equation-arrange.webp	slides	Format, equation, arrange	1280x720	panes/slides-format-equation-arrange.webp	object-arrange object-kinds
+slides/212-format-gallery-gallery.webp	slides	Format, image gallery, gallery	1280x720	panes/slides-format-gallery-gallery.webp	object-kinds
+slides/213-format-gallery-arrange.webp	slides	Format, image gallery, arrange	1280x720	panes/slides-format-gallery-arrange.webp	object-arrange object-kinds
+slides/214-format-group-arrange.webp	slides	Format, group, arrange	1280x720	panes/slides-format-group-arrange.webp	object-arrange object-kinds
+slides/215-format-drawing-style.webp	slides	Format, drawing, style	1280x720	panes/slides-format-drawing-style.webp	object-styles object-kinds
+slides/216-format-drawing-drawing.webp	slides	Format, drawing, drawing	1280x720	panes/slides-format-drawing-drawing.webp	object-kinds
+slides/217-format-drawing-arrange.webp	slides	Format, drawing, arrange	1280x720	panes/slides-format-drawing-arrange.webp	object-arrange object-kinds
+slides/218-format-model-style.webp	slides	Format, 3D object, style	1280x720	panes/slides-format-model-style.webp	object-styles object-kinds
+slides/219-format-model-object.webp	slides	Format, 3D object, object	1280x720	panes/slides-format-model-object.webp	object-kinds
+slides/220-format-model-arrange.webp	slides	Format, 3D object, arrange	1280x720	panes/slides-format-model-arrange.webp	object-arrange object-kinds
+slides/221-format-pictured-style.webp	slides	Format, shape and image together, style	1280x720	panes/slides-format-pictured-style.webp	object-styles object-kinds
+slides/222-format-pictured-arrange.webp	slides	Format, shape and image together, arrange	1280x720	panes/slides-format-pictured-arrange.webp	object-arrange object-kinds
+slides/223-format-mixed-arrange.webp	slides	Format, objects of different kinds, arrange	1280x720	panes/slides-format-mixed-arrange.webp	object-arrange object-kinds
