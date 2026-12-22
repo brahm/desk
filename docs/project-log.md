@@ -4350,6 +4350,60 @@ paragraph, and objects on a second page.
 
 ### 2026-12-22
 
+#### Ran the items of the window and the documents in the apps (B-255) (#514)
+
+##### What this changes
+
+51 items were done without a test that cited them. Each one now runs in its app, in a test that cites it. They are the items of the window, the documents and the views of the three apps.
+
+Three defects came out of it, all fixed:
+
+- Closing the Outline said that Screen View was off, though it had never been on.
+- Show Layout outlined a header or a footer as one box. It now outlines the three fields, as Pages does.
+- The Outline page of Desk Slides showed empty for 300 ms before its text came.
+
+Two items were marked done and Desk Writer does not have them. They are open again:
+
+- Convert Text to Table (W129) is only in the table engine. No command of the app does it.
+- Show Only the Styles in Use (W079) has no control on the Styles page.
+
+##### Inventory rows and decisions
+
+- B-255: 51 items leave `docs/inventory/legacy.txt` with a test. W079 and W129 leave it because they are not done.
+- B-133 and B-261: 48 rows of the survey of Pages have the evidence of a test or of the screen.
+- New: B-264 (W129) and B-265 (W079).
+
+##### Decisions assumed
+
+None.
+
+##### How it was tested
+
+- `tests/ui/rows.py` is new. It runs the dark style of the three apps, the View menu, the chooser, the keys and My Templates of Desk Writer, and the views of Desk Slides.
+- `tests/ui/files.py` and `tests/ui/keeps.py` run Desk Writer too. All the changed tests of the interface pass, except `tests/ui/writer.py`, which was not run here: the virtual display of this machine loses the letter ã. The CI runs it.
+- The unit tests of `desk-ui`, `desk-tables`, `desk-slides` and `desk-writer` pass, with Clippy at `-D warnings`.
+- Local review of every file. The change touches no trust boundary. The review found the first two defects above, both of low severity.
+- Not checked: the Mac was not connected for this change.
+- The automatic review found that `tests/ui/rows.py` fails when it runs after `tests/ui/files.py`. It was reproduced, and `ci/ui-test.sh` now gives each test folders of its own.
+- The CI failed once in `tests/ui/slides.py`: the test read the zoom while the Inspector was still opening. The cause was reproduced, and the test waits now for the slide to fit beside the Inspector.
+- The CI failed once in `tests/ui/rows.py`: the test read the Outline of Desk Slides before its text came. The page has its text now as it shows, and the test waits for it.
+
+##### Risk of merging
+
+Low. The code that changes is the notice of Screen View, the lines of Show Layout and when the Outline of Desk Slides fills.
+
+##### Left undone
+
+- B-264, phase C4: Convert Text to Table and Convert Table to Text.
+- B-265, phase C3: show only the styles in use.
+- B-255: 86 items are still without evidence. Each is run in the phase that builds its component: 20 in C2, 37 in C3, 12 in C4, 2 in C5, 4 in C6 and 11 in W7.
+- B-261: 166 rows judged from the code, run in the same way. It closes in W7.
+- B-128, next in part 13: no command moves a tab to a new window, and the tab bar does not let one out by dragging.
+
+##### Records updated
+
+The survey of Pages, `corpus/code-validation.tsv`, `docs/inventory/writer.tsv`, `docs/inventory/legacy.txt`, `docs/backlog/deferred.tsv`, `docs/verification.md`, and the records of the pull request before.
+
 #### Ran the window of Desk Slides and Desk Tables row by row (B-156, B-142) (#513)
 
 ##### What this changes
