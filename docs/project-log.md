@@ -4350,6 +4350,59 @@ paragraph, and objects on a second page.
 
 ### 2026-12-22
 
+#### Named what a file lost in the three apps, and kept the pictures of copied pages (SF-17) (#507)
+
+##### What this changes
+
+Document Warnings says what a file of another program lost, in the three apps.
+
+- It names each picture, movie and sound that Desk did not open, and gives the reason: a format that Desk does not open, a damaged or too large file, a file that is missing, or one outside the document. Before, they were left out in silence, and the automatic save wrote the file again without them.
+- Desk Tables and Desk Slides show the banner and the list of Desk Writer. Save asks before it writes over a file that Desk did not read whole (D-031).
+- Replace puts another font in place of one the system lacks in the whole document: the body, the text boxes, the headers, the notes, the cells and the charts. Before, it changed the body alone, and did nothing in Desk Tables.
+
+It also fixes a loss found on the way. Pages of Desk Writer that are copied, duplicated, pasted or captured take the objects in their text with them. Before, the copy shared the objects of the first pages. In another document, or in captured pages after a save, the objects were gone.
+
+This is the second pull request of part 11 of C1 (`docs/specs/SF-17-what-a-document-keeps.md`).
+
+##### Inventory rows and decisions
+
+- SF-17, AC-6 and AC-7.
+- Done: T013. S010 has its evidence now, and leaves `docs/inventory/legacy.txt`.
+- Backlog done: B-037, B-194 and B-256.
+- D-031: a file that Desk did not read whole is not saved over without asking.
+
+##### Decisions assumed
+
+None.
+
+##### How it was tested
+
+- `tests/ui/keeps.py` opens a spreadsheet and a presentation of another program with a missing picture. It reads the picture in the list, changes the document, and checks that the file stays as it was until Save asks. It then replaces a font that the system lacks and reads the new font in the file.
+- Tests of `desk-filters` open one file of each reason, and captured pages whose pictures have the same path as those of the document.
+- Tests of `desk-model` copy, move, delete and paste pages with objects in the text, in a text box and in a header, and replace a font everywhere. Each one of the faults failed first.
+- The tests of `desk-odf`, `desk-model`, `desk-filters`, `desk-ui`, `desk-tables`, `desk-slides` and `desk-writer` pass, with Clippy at `-D warnings`. The interface tests `keeps`, `tables`, `slides`, `files` and `shortcuts` pass.
+- Local review of every file, and a security review. The trust boundary is the file that is opened: the log names at most 100 files, of at most 200 characters each, and Desk never follows a link outside the document. The findings, all medium and fixed:
+  - Replace changed only the header or the text box that the cursor was in.
+  - Replace took a font out of the list in a locked document, and changed nothing.
+  - A missing picture was listed as lost when another picture of its frame showed in its place.
+- The first run of the CI stopped in `keeps.py`: it chose DejaVu Serif, which the CI does not install. It chooses Liberation Serif now, and the whole file passes here with only the fonts of the CI.
+- The six new phrases are translated in the 39 languages, by Claude. No speaker of them has read the translations.
+- Not checked: the Mac was not connected for this change.
+- Not checked on this machine: the interface test of Desk Writer, which fails early here for a reason of the environment. The CI runs it.
+
+##### Risk of merging
+
+Medium. More files open with the banner and stop saving by themselves, as they lose something that nobody was told about before. Copy and paste of text run on the changed code, and their tests pass.
+
+##### Left undone
+
+- B-257, to C2: the objects placed on the page, and not in the text, stay where they are when their pages move or are copied.
+- The Replace Fonts sheet that lists every font of the document is in B-127, phase W7, for the three apps.
+
+##### Records updated
+
+`docs/inventory`, `docs/backlog/deferred.tsv`, `docs/phases/C1.md`, `docs/roadmap.md` (C1 has 34 rows since W028 came back), `docs/odf-extensions.md`, `corpus/numbers-survey.tsv`, `corpus/keynote-survey.tsv`, `corpus/code-validation.tsv`, `docs/dashboard/reviews.tsv`, `po/`, and the records of #506.
+
 #### Gave the three apps the lock, the password and the information of a document (SF-17) (#506)
 
 ##### What this changes
