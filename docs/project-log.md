@@ -4348,6 +4348,72 @@ paragraph, and objects on a second page.
 <!-- records: begin, after fb77166 -->
 <!-- Built by scripts/records.py from the commits of main: edit the pull request, not these lines. -->
 
+### 2026-12-22
+
+#### Saved and read presentations as ODP (SF-13) (#501)
+
+##### What this changes
+
+Desk Slides could not save. The writer and the reader of ODT now take a presentation too, as they took a spreadsheet in #500.
+
+- Each slide is a `draw:page` on the master page `Standard`. Its objects are its shapes, and its notes are its `presentation:notes`.
+- A skipped slide gets a page style with `presentation:visibility="hidden"`.
+- All of it is standard ODF, so no `desk:` attribute was added.
+- A presentation of another program opens with its pages as slides and its notes as the notes of each, also when the notes are a list, as LibreOffice Impress writes bullets.
+- At most 10,000 slides are read, the same limit as sheets. The rest are counted as left out.
+- `read_odt` and `read_ods` refuse a presentation. `is_template` knows `.otp`.
+- `ci/validate-odf.sh` fetches the ODF schemas from Google's mirror of Maven Central when Maven Central refuses. The file must have the same pinned checksum from either address.
+
+This is the second of the pull requests of part 10 of C1 (`docs/specs/SF-13-life-of-a-document.md`).
+
+##### Inventory rows and decisions
+
+- SF-13, AC-4 to AC-8 for ODP.
+- No new decision: the format is standard ODF (D-009).
+
+##### Decisions assumed
+
+None.
+
+##### How it was tested
+
+- `crates/desk-filters/tests/odp.rs`, 9 tests:
+  - a presentation comes back as it was saved;
+  - no object of a presentation is lost on saving;
+  - slides past the most read are counted as left out;
+  - other programs read the pages with their notes;
+  - a presentation of another program opens page by page, with its skipped slide;
+  - notes in a list are read;
+  - the three kinds of document are not mixed;
+  - what Desk writes imports and writes the same;
+  - a table, a chart and a shape are written alike in the three formats (AC-6).
+- The tests of `desk-odf`, `desk-model` and `desk-filters` pass. clippy with `-D warnings` is clean on the workspace.
+- `ci/validate-odf.sh` now also checks the ODP files the tests write: all 246 documents are valid ODF 1.3.
+- The fuzz target `odt_import` reads presentations too.
+- `KIT_ONLY=1 scripts/check-all.sh` passes.
+- Local review on 18 of 18 files, and a security review. The ODP file read from disk is the trust boundary; the limits of the ODT reader hold, and the slides have their own. The findings:
+  - Medium: notes written as a list were dropped without a word. Fixed with a test that failed first.
+  - Medium: the hidden styles were searched in a list for each slide. They are now a set.
+  - One low finding was dismissed: a slide without a name is written as page N, which Desk never repeats.
+  - Medium (automatic review): an object on no slide, anchored past the last slide or to a paragraph, was lost on saving. It is now written on a slide. The test failed first.
+  - Medium (automatic review): the cut past 10,000 slides had no test. It has one now.
+  - Medium: the validation job failed in two runs, as Maven Central answered 429 to the download of the schemas. The change of the script had dropped their cache. With the refusal reproduced, the old script failed and the new one passes.
+
+##### Risk of merging
+
+Low. No app calls the new writers yet; the next pull request connects them. ODT and ODS output is unchanged, and their tests pass.
+
+##### Left undone
+
+- The files of Desk Slides and the formats kept once (B-198): the next pull request, already written (SF-13 part 3).
+- The files of Desk Tables: SF-13 part 4, already written.
+- The chooser and the templates: SF-13 part 5.
+- The notes keep their text only: the model holds them as plain text, as before.
+
+##### Records updated
+
+`docs/dashboard/reviews.tsv`, `ci/validate-odf.sh`.
+
 ### 2026-12-21
 
 #### Saved and read spreadsheets as ODS (SF-13) (#500)
