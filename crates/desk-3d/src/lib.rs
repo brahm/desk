@@ -158,16 +158,6 @@ impl Format {
             Self::Gltf => "gltf",
         }
     }
-
-    /// The format of a media type, as [`Self::media_type`] names it.
-    pub fn from_media_type(media_type: &str) -> Option<Self> {
-        match media_type.trim() {
-            "model/vnd.usdz+zip" | "model/vnd.usd+zip" => Some(Self::Usdz),
-            "model/gltf-binary" => Some(Self::Glb),
-            "model/gltf+json" => Some(Self::Gltf),
-            _ => None,
-        }
-    }
 }
 
 /// The formats of 3D models that are read only to be turned into GLB, as

@@ -22,27 +22,22 @@ use desk_model::{
 use desk_odf as odf;
 
 use super::{
-    FilterError, char_attrs, export_spans, length, odf_color, odf_length, odf_paragraph_properties,
-    para_attrs, paragraph_properties, rgba, text_properties,
+    FilterError, Source, char_attrs, export_spans, length, odf_color, odf_length,
+    odf_paragraph_properties, para_attrs, paragraph_properties, rgba, text_properties,
 };
 
 use crate::picture::OBJECT_MAX_SIDE as MAX_SIDE;
 
 /// The graphic properties of a style, with those of its parents under
 /// them.
-fn graphic(source: &odf::TextDocument, name: Option<&str>) -> odf::GraphicProperties {
+fn graphic(source: &Source<'_>, name: Option<&str>) -> odf::GraphicProperties {
     let mut chain = Vec::new();
     let mut next = name.map(str::to_owned);
     while let Some(name) = next.take() {
         if chain.len() > 16 {
             break;
         }
-        let Some(style) = source
-            .automatic_styles
-            .iter()
-            .chain(&source.styles)
-            .find(|s| s.family == odf::Family::Graphic && s.name == name)
-        else {
+        let Some(style) = source.style(odf::Family::Graphic, &name) else {
             break;
         };
         if !chain.is_empty() && style.properties.graphic.object_style.is_some() {
@@ -846,7 +841,7 @@ fn custom_shape(shape: &str) -> Shape {
 /// The kind of an object, or none when Desk cannot hold it, as a picture
 /// that it cannot read.
 fn kind(
-    source: &odf::TextDocument,
+    source: &Source<'_>,
     document: &mut Document,
     object: &odf::DrawObject,
     paragraph: &mut dyn FnMut(&mut Document, &odf::Paragraph) -> Result<Paragraph, FilterError>,
@@ -926,12 +921,8 @@ fn kind(
         }
         odf::DrawKind::Image { href, fallback, .. } => {
             let read = |href: &str| {
-                let path = href.strip_prefix("./").unwrap_or(href);
-                source
-                    .pictures
-                    .iter()
-                    .find(|(p, _)| p.strip_prefix("./").unwrap_or(p) == path)
-                    .and_then(|(p, bytes)| crate::picture::picture_of(p, bytes, MAX_SIDE))
+                let (path, bytes) = source.file(href)?;
+                crate::picture::picture_of(path, bytes, MAX_SIDE)
             };
             // The second picture stands for the first when Desk cannot
             // read that one (W108).
@@ -957,11 +948,8 @@ fn kind(
             // cannot read that one.
             let mut kept_shown = 0;
             for (at, image) in images.iter().enumerate() {
-                let path = image.href.strip_prefix("./").unwrap_or(&image.href);
                 let Some(picture) = source
-                    .pictures
-                    .iter()
-                    .find(|(p, _)| p.strip_prefix("./").unwrap_or(p) == path)
+                    .file(&image.href)
                     .and_then(|(p, bytes)| crate::picture::picture_of(p, bytes, MAX_SIDE))
                 else {
                     continue;
@@ -998,18 +986,10 @@ fn kind(
             description,
             ..
         } => {
-            let file = |href: &str| {
-                let path = href.strip_prefix("./").unwrap_or(href).to_owned();
-                source
-                    .pictures
-                    .iter()
-                    .find(move |(p, _)| p.strip_prefix("./").unwrap_or(p) == path)
-                    .map(|(_, bytes)| bytes)
-            };
+            let file = |href: &str| source.file(href).map(|(_, bytes)| bytes);
             // A 3D model is kept as a movie is, of its own media type
             // (W116).
-            if let Some(mut model) = file(href).and_then(|bytes| Model3d::from_bytes(bytes.clone()))
-            {
+            if let Some(mut model) = file(href).and_then(Model3d::from_bytes) {
                 let param = |name: &str| {
                     params
                         .iter()
@@ -1024,8 +1004,7 @@ fn kind(
                 model.description = description.as_deref().map(Arc::from);
                 return Ok(Some(ObjectKind::Model(model)));
             }
-            let Some(mut media) = file(href).and_then(|bytes| Media::from_bytes(bytes.clone()))
-            else {
+            let Some(mut media) = file(href).and_then(Media::from_bytes) else {
                 if file(href).is_some() {
                     crate::picture::note_unread(href);
                 }
@@ -1103,17 +1082,13 @@ fn kind(
         }
         odf::DrawKind::Object { href, desk, latex } => {
             // An equation (W104).
-            if let Some((_, mathml)) = source.formulas.iter().find(|(h, _)| h == href) {
+            if let Some(mathml) = source.formula(href) {
                 return Ok(Some(ObjectKind::Equation(Arc::new(desk_model::Equation {
-                    mathml: mathml.as_str().into(),
+                    mathml: mathml.into(),
                     latex: latex.as_deref().map(Arc::from),
                 }))));
             }
-            let chart = source
-                .charts
-                .iter()
-                .find(|(h, _)| h == href)
-                .map(|(_, c)| c);
+            let chart = source.chart(href);
             match super::tables::import_chart(desk.as_deref(), chart) {
                 Some(chart) => ObjectKind::Chart(Arc::new(chart)),
                 None => return Ok(None),
@@ -1205,10 +1180,7 @@ fn placement(object: &odf::DrawObject) -> (f64, f64, f64, f64, i32) {
 /// kind of object they are for (MOD-04). They take the place of those of
 /// the document; a style of the library keeps its identifier. A file with
 /// none leaves the document with its own.
-fn import_object_styles(
-    source: &odf::TextDocument,
-    document: &mut Document,
-) -> Result<(), FilterError> {
+fn import_object_styles(source: &Source<'_>, document: &mut Document) -> Result<(), FilterError> {
     let mut styles = desk_model::ObjectStyles::default();
     let mut defaults = Vec::new();
     let mut text_box = None;
@@ -1262,7 +1234,7 @@ fn import_object_styles(
 /// What new text boxes take besides their look, from the default text box
 /// style of a file of Desk (PXV-10).
 fn text_box_default(
-    source: &odf::TextDocument,
+    source: &Source<'_>,
     document: &Document,
     style: &odf::Style,
 ) -> desk_model::TextBoxDefault {
@@ -1295,7 +1267,7 @@ fn text_box_default(
 }
 
 /// Whether Desk wrote the document, whose `dynamic` wrap is Automatic.
-fn by_desk(source: &odf::TextDocument) -> bool {
+fn by_desk(source: &Source<'_>) -> bool {
     source
         .meta
         .generator
@@ -1339,17 +1311,11 @@ fn odf_wrap(wrap: Wrap) -> (&'static str, Option<&'static str>) {
 /// The object style that an object of a file of Desk took: the parent of
 /// its graphic style, by its kind and name.
 fn object_style_of(
-    source: &odf::TextDocument,
+    source: &Source<'_>,
     document: &Document,
     name: Option<&str>,
 ) -> Option<desk_model::StyleId> {
-    let find = |name: &str| {
-        source
-            .automatic_styles
-            .iter()
-            .chain(&source.styles)
-            .find(|s| s.family == odf::Family::Graphic && s.name == name)
-    };
+    let find = |name: &str| source.style(odf::Family::Graphic, name);
     let own = find(name?)?;
     let style = match own.properties.graphic.object_style {
         Some(_) => own,
@@ -1364,20 +1330,16 @@ fn object_style_of(
 }
 
 /// The picture of a `draw:fill-image` of the package, by its name.
-pub(super) fn fill_picture(source: &odf::TextDocument, name: &str) -> Option<desk_model::Picture> {
-    let image = source.fill_images.iter().find(|i| i.name == name)?;
-    let path = image.href.strip_prefix("./").unwrap_or(&image.href);
-    source
-        .pictures
-        .iter()
-        .find(|(p, _)| p.strip_prefix("./").unwrap_or(p) == path)
-        .and_then(|(p, bytes)| crate::picture::picture_of(p, bytes, MAX_SIDE))
+pub(super) fn fill_picture(source: &Source<'_>, name: &str) -> Option<desk_model::Picture> {
+    let image = source.fill_image(name)?;
+    let (path, bytes) = source.file(&image.href)?;
+    crate::picture::picture_of(path, bytes, MAX_SIDE)
 }
 
 /// The look of an object or an object style from its graphic
 /// properties: its fill, line, reflection, picture frame, shadow and
 /// opacity.
-fn model_look(source: &odf::TextDocument, g: &odf::GraphicProperties) -> desk_model::GraphicStyle {
+fn model_look(source: &Source<'_>, g: &odf::GraphicProperties) -> desk_model::GraphicStyle {
     let mut look = desk_model::GraphicStyle::default();
     let style = &mut look;
     let filled = match g.fill.as_deref() {
@@ -1389,7 +1351,7 @@ fn model_look(source: &odf::TextDocument, g: &odf::GraphicProperties) -> desk_mo
         .fill_gradient_name
         .as_deref()
         .filter(|_| g.fill.as_deref() == Some("gradient"))
-        .and_then(|name| source.gradients.iter().find(|d| d.name == name));
+        .and_then(|name| source.gradient(name));
     let image = g
         .fill_image_name
         .as_deref()
@@ -1474,7 +1436,7 @@ fn model_look(source: &odf::TextDocument, g: &odf::GraphicProperties) -> desk_mo
 /// one, or none when Desk cannot hold it. `setup` is the page setup that
 /// positions measured from the margins need.
 fn import_one(
-    source: &odf::TextDocument,
+    source: &Source<'_>,
     document: &mut Document,
     object: &odf::DrawObject,
     anchor: Option<NodeId>,
@@ -1869,7 +1831,7 @@ fn title_after_object(object: &odf::DrawObject) -> bool {
 }
 
 fn import_inline_objects(
-    source: &odf::TextDocument,
+    source: &Source<'_>,
     document: &mut Document,
     setup: &PageSetup,
     paragraph: &mut dyn FnMut(&mut Document, &odf::Paragraph) -> Result<Paragraph, FilterError>,
@@ -1933,7 +1895,7 @@ fn import_inline_objects(
 /// `model` the marks of those that Desk cannot hold (EST-12, EST-13).
 /// `odf` are the paragraphs that `model` was read from, in order.
 pub(super) fn import_story_inline_objects(
-    source: &odf::TextDocument,
+    source: &Source<'_>,
     document: &mut Document,
     odf: &[odf::Paragraph],
     model: &mut [Paragraph],
@@ -1950,7 +1912,7 @@ const NESTED_TEXT_DEPTH: usize = 16;
 /// [`import_story_inline_objects`] does, those of a text inside `depth`
 /// objects, which leaves out those too deep (W106).
 fn import_text_objects(
-    source: &odf::TextDocument,
+    source: &Source<'_>,
     document: &mut Document,
     odf: &[odf::Paragraph],
     model: &mut [Paragraph],
@@ -2009,7 +1971,7 @@ fn import_text_objects(
 /// characters, and puts them in their cells, in their order (W106).
 /// Identifiers that a table kept from another document are left aside.
 fn import_cell_objects(
-    source: &odf::TextDocument,
+    source: &Source<'_>,
     document: &mut Document,
     table: &mut desk_table::Table<String>,
     odf_table: &odf::Table,
@@ -2166,7 +2128,7 @@ pub(super) fn parse_moved_from(value: &str) -> Option<(&str, Result<u32, usize>,
 /// with what they say (`desk:moved-from`), for once the changes are read
 /// (W148).
 pub(super) fn import_objects<'a>(
-    source: &'a odf::TextDocument,
+    source: &'a Source<'a>,
     document: &mut Document,
     paragraph: &mut dyn FnMut(&mut Document, &odf::Paragraph) -> Result<Paragraph, FilterError>,
 ) -> Result<Vec<(NodeId, &'a str)>, FilterError> {
@@ -2290,7 +2252,7 @@ fn drop_annotations(object: &mut odf::DrawObject) {
 /// of each page (W095, odf-extensions.md), giving back the objects of the
 /// templates by their `xml:id`, which the objects copied from them name.
 fn import_page_templates<'a>(
-    source: &'a odf::TextDocument,
+    source: &'a Source<'a>,
     document: &mut Document,
     setup: &PageSetup,
     paragraph: &mut dyn FnMut(&mut Document, &odf::Paragraph) -> Result<Paragraph, FilterError>,
@@ -4038,7 +4000,7 @@ pub(super) fn export_master_objects(
 /// puts on the master too, below the top of the header or the footer by
 /// `offset`, as `framed` gives them.
 pub(super) fn import_master_objects(
-    source: &odf::TextDocument,
+    source: &Source<'_>,
     master: &odf::MasterPage,
     section: Option<NodeId>,
     framed: &[(Vec<odf::DrawObject>, f64)],
@@ -4098,7 +4060,7 @@ pub(super) fn import_master_objects(
     }
     for (part, offset) in parts {
         let before = document.objects().len();
-        import_objects(&part, document, paragraph)?;
+        import_objects(&Source::new(&part), document, paragraph)?;
         let added: Vec<Object> = document.objects().iter().skip(before).cloned().collect();
         for mut object in added {
             // The objects in texts and cells of those of the part stay in

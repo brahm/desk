@@ -194,14 +194,17 @@ pub struct DocumentWindow {
     writes: Writes,
     /// Whether the file as it was opened is kept as a version yet.
     opened_kept: Cell<bool>,
-    /// Whether the file is no longer saved over on its own, as the copy of
-    /// it as opened could not be kept: changes then wait for Save, which
-    /// asks where.
+    /// Whether the file is not saved over, as the copy of it as opened
+    /// could not be kept or it is read-only: changes then wait for Save,
+    /// which asks where.
     in_place_refused: Cell<bool>,
     /// Whether the file holds content Desk did not read and the owner of
     /// the document has not said yet to save over it: until then it is
     /// not saved over on its own, and Save asks first (D-031).
     lossy_pending: Cell<bool>,
+    /// Whether another program changed the file since Desk read or wrote
+    /// it: until the owner says so, it is not saved over (D-108).
+    changed_outside: Cell<bool>,
     /// The file the owner said to save over although Desk did not read
     /// all of it: opened again, as after Revert or a version restored, it
     /// saves itself without asking again (D-031).
@@ -284,7 +287,8 @@ type Opened<T> = Box<dyn FnOnce(&Rc<DocumentWindow>, T, Option<Protection>)>;
 
 /// How a document is saved: over its file, as it saves itself; after
 /// asking whether to, as its file holds content Desk did not read
-/// (D-031); or in a new file, which the Save dialog asks for.
+/// (D-031) or another program changed it (D-108); or in a new file, which
+/// the Save dialog asks for.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum SaveRoute {
     InPlace,
@@ -293,10 +297,11 @@ enum SaveRoute {
 }
 
 /// How a document is saved, by whether its file is of the kind the app
-/// saves, whether its original could not be kept, and whether it was
-/// read with losses that saving over it has not been agreed to yet.
-fn save_route(in_place: bool, refused: bool, lossy_pending: bool) -> SaveRoute {
-    match (in_place && !refused, lossy_pending) {
+/// saves, whether its original could not be kept or it is read-only, and
+/// whether saving over it would lose something that has not been agreed to
+/// yet.
+fn save_route(in_place: bool, refused: bool, asks: bool) -> SaveRoute {
+    match (in_place && !refused, asks) {
         (false, _) => SaveRoute::NewFile,
         (true, true) => SaveRoute::AskFirst,
         (true, false) => SaveRoute::InPlace,
@@ -309,6 +314,21 @@ impl SaveRoute {
     fn has_file(self) -> bool {
         self != SaveRoute::NewFile
     }
+}
+
+/// Whether the file is one its owner keeps from changes, or one the user
+/// may not write. A save puts a new file in its place, which only the
+/// folder could refuse.
+fn is_read_only(path: &Path) -> bool {
+    let kept = std::fs::metadata(path).is_ok_and(|m| m.permissions().readonly());
+    let writable = gio::File::for_path(path)
+        .query_info(
+            gio::FILE_ATTRIBUTE_ACCESS_CAN_WRITE,
+            gio::FileQueryInfoFlags::NONE,
+            gio::Cancellable::NONE,
+        )
+        .is_ok_and(|info| info.boolean(gio::FILE_ATTRIBUTE_ACCESS_CAN_WRITE));
+    kept || !writable
 }
 
 /// Whether a file just opened waits to be asked before it is saved over:
@@ -997,6 +1017,7 @@ impl DocumentWindow {
             opened_kept: Cell::new(false),
             in_place_refused: Cell::new(false),
             lossy_pending: Cell::new(false),
+            changed_outside: Cell::new(false),
             save_over: RefCell::new(None),
             protection: RefCell::new(None),
             asking: Cell::new(false),
@@ -1127,6 +1148,35 @@ impl DocumentWindow {
         WINDOWS.with(|w| w.borrow().iter().find(|w| w.is_empty()).cloned())
     }
 
+    /// The window that has the file at `path` open.
+    pub fn find_file(path: &Path) -> Option<Rc<Self>> {
+        // The same file, by whichever name it is opened.
+        let real = |path: &Path| std::fs::canonicalize(path).unwrap_or_else(|_| path.to_owned());
+        let wanted = real(path);
+        WINDOWS.with(|w| {
+            w.borrow()
+                .iter()
+                .find(|w| {
+                    w.path
+                        .borrow()
+                        .as_deref()
+                        .is_some_and(|p| real(p) == wanted)
+                })
+                .cloned()
+        })
+    }
+
+    /// Shows the document of the file at `path`, open already, as another
+    /// program left it when it changed the file and the document has no
+    /// changes (D-108).
+    pub(crate) fn show_again(self: &Rc<Self>, opener: &'static Opener, path: &Path) {
+        self.show();
+        let changed = self.writes.lock().changed(path);
+        if changed && !self.held().is_some_and(|d| d.is_modified()) {
+            self.load(opener, path);
+        }
+    }
+
     /// The window opened last.
     pub fn last() -> Option<Rc<Self>> {
         WINDOWS.with(|w| w.borrow().last().cloned())
@@ -1190,8 +1240,31 @@ impl DocumentWindow {
         save_route(
             in_place,
             self.in_place_refused.get(),
-            self.lossy_pending.get(),
+            self.asks_to_save_over(),
         )
+    }
+
+    /// Whether saving over the file waits for the owner to say so.
+    fn asks_to_save_over(&self) -> bool {
+        self.lossy_pending.get() || self.changed_outside.get()
+    }
+
+    /// Takes the file as it is now for the one that the document is of,
+    /// after it was read or written.
+    fn saw_file(&self, path: &Path) {
+        self.changed_outside.set(false);
+        self.writes.lock().seen = Seen::of(path);
+    }
+
+    /// Stops saving over a file that another program changed, and says so
+    /// (D-108).
+    fn stop_saving_over(&self, path: &Path) {
+        self.changed_outside.set(true);
+        self.alert(
+            &tr("“{name}” Was Changed by Another Program").replace("{name}", &display_name(path)),
+            &tr("Desk stopped saving your changes in the file, so that it does not replace the other ones. Choose Save to save over the file or in a new file."),
+        );
+        self.refresh();
     }
 
     /// Saves the document a moment after the editing pauses (DOC-11).
@@ -1231,6 +1304,11 @@ impl DocumentWindow {
             return true;
         };
         let file = self.writes.overtake();
+        if file.changed(&path) {
+            drop(file);
+            self.stop_saving_over(&path);
+            return false;
+        }
         if !self.keep_version_before_writing(&path) {
             drop(file);
             // The file as it was opened is kept nowhere else: it is not
@@ -1249,6 +1327,7 @@ impl DocumentWindow {
         if !written {
             return false;
         }
+        self.saw_file(&path);
         held.mark_saved();
         self.refresh();
         true
@@ -1297,7 +1376,7 @@ impl DocumentWindow {
         glib::spawn_future_local(async move {
             let written = path.clone();
             let ended = gio::spawn_blocking(move || {
-                write_once(&file, number, || {
+                write_once(&file, number, &written, || {
                     keep_hourly_version(&written);
                     crate::save_document(
                         opener,
@@ -1345,6 +1424,7 @@ impl DocumentWindow {
                 self.refresh();
             }
             Ended::Overtaken => {}
+            Ended::ChangedOutside => self.stop_saving_over(path),
             Ended::Failed(message) => self.alert(
                 &tr("Cannot save {name}").replace("{name}", &display_name(path)),
                 &message,
@@ -1388,14 +1468,22 @@ impl DocumentWindow {
         // again, as on Revert, and one that has not started is not made
         // (B-058).
         drop(self.writes.overtake());
-        let owned = path.to_owned();
+        let path = crate::real_file(path);
+        let owned = path.clone();
         let tried = self.protection.borrow().clone();
+        // The file as it is before it is read, so that a change made while
+        // it is read shows as one.
+        let seen = Rc::new(Cell::new(None));
+        let before = seen.clone();
         self.open_asking(
-            display_name(path),
-            Rc::new(move |password| crate::open_document(opener, &owned, password)),
+            display_name(&path),
+            Rc::new(move |password| {
+                before.set(Seen::of(&owned));
+                crate::open_document(opener, &owned, password)
+            }),
             tried,
             Box::new({
-                let path = path.to_owned();
+                let path = path.clone();
                 move |this, shown, protection| {
                     *this.protection.borrow_mut() = protection;
                     if let Some(source) = this.autosave_source.borrow_mut().take() {
@@ -1414,6 +1502,9 @@ impl DocumentWindow {
                         let waits =
                             waits_to_ask(shown.left_out, this.save_over.borrow().as_deref(), &path);
                         this.lossy_pending.set(waits);
+                        this.changed_outside.set(false);
+                        this.writes.lock().seen = seen.get();
+                        this.in_place_refused.set(is_read_only(&path));
                         *this.path.borrow_mut() = Some(path.clone());
                         *this.name.borrow_mut() = display_name(&path);
                         this.show_document(shown.document);
@@ -2567,9 +2658,13 @@ impl DocumentWindow {
     fn write_document(&self, path: &Path, named: &Path, as_final: bool) -> bool {
         // A write of the file of the document on another thread ends
         // first, and one that has not started is not made (B-058).
-        let file = (self.path.borrow().as_deref() == Some(path)).then(|| self.writes.overtake());
+        let own = self.path.borrow().as_deref() == Some(path);
+        let file = own.then(|| self.writes.overtake());
         let written = self.write_held(path, named, as_final);
         drop(file);
+        if own && written {
+            self.saw_file(path);
+        }
         written
     }
 
@@ -2696,14 +2791,22 @@ impl DocumentWindow {
     }
 
     /// Asks whether to save over a file that holds content Desk did not
-    /// read, which saving over it leaves out, or to save in a new file
-    /// (D-031). Saving over it once makes the document save itself again.
+    /// read (D-031) or what another program wrote (D-108), which saving
+    /// over it leaves out, or to save in a new file. Saving over it once
+    /// makes the document save itself again.
     fn ask_save_over(self: &Rc<Self>, done: impl FnOnce(bool) + 'static) {
+        let body = if self.changed_outside.get() {
+            tr(
+                "Another program changed the file after Desk opened it. Saving over it leaves out those changes. The file as it is now stays among its versions.",
+            )
+        } else {
+            tr(
+                "Desk did not read everything in this file, as Document Warnings lists. Saving over it leaves out what Desk did not read. The file as it was opened stays among its versions.",
+            )
+        };
         let dialog = adw::AlertDialog::new(
             Some(&tr("Save Over “{name}”?").replace("{name}", &self.name.borrow())),
-            Some(&tr(
-                "Desk did not read everything in this file, as Document Warnings lists. Saving over it leaves out what Desk did not read. The file as it was opened stays among its versions.",
-            )),
+            Some(&body),
         );
         dialog.add_response("cancel", &tr("_Cancel"));
         dialog.add_response("new", &tr("Save as _New File"));
@@ -2736,16 +2839,24 @@ impl DocumentWindow {
         // Saved now as any file is; the answer holds only once the file
         // is written, so that a failed write does not let the document
         // save itself over the file later without asking.
-        self.lossy_pending.set(false);
+        let lossy = self.lossy_pending.replace(false);
+        let changed = self.changed_outside.replace(false);
         let weak = Rc::downgrade(self);
         let path = self.path.borrow().clone();
+        if let (true, Some(path)) = (changed, path.as_deref()) {
+            // What the other program wrote is kept as a version before it
+            // is written over.
+            self.writes.lock().seen = Seen::of(path);
+            self.opened_kept.set(false);
+        }
         // Boxed, as Save may ask again and come back here.
         let after: Box<dyn FnOnce(bool)> = Box::new(move |saved| {
             if let Some(this) = weak.upgrade() {
-                if saved {
+                if !saved {
+                    this.lossy_pending.set(lossy);
+                    this.changed_outside.set(changed);
+                } else if lossy {
                     *this.save_over.borrow_mut() = path;
-                } else {
-                    this.lossy_pending.set(true);
                 }
                 this.refresh();
             }
@@ -3389,6 +3500,7 @@ impl DocumentWindow {
         self.lossy_pending.set(false);
         self.save_over.borrow_mut().take();
         *self.path.borrow_mut() = Some(path.to_owned());
+        self.saw_file(path);
         *self.name.borrow_mut() = display_name(path);
         if let Some(editor) = self.editor() {
             editor.set_file_name(&self.file());
@@ -3672,13 +3784,7 @@ impl DocumentWindow {
             );
             return;
         };
-        let open = WINDOWS.with(|w| {
-            w.borrow()
-                .iter()
-                .find(|w| w.path.borrow().as_deref() == Some(path.as_path()))
-                .cloned()
-        });
-        let window = match open {
+        let window = match Self::find_file(&path) {
             Some(window) => window,
             None => {
                 let (Some(opener), Some(app)) = (
@@ -3909,7 +4015,7 @@ impl DocumentWindow {
         // Changes not saved yet are saved first, which keeps the file as
         // it was opened as a version, and the changes as the version
         // before the revert (review RV, batch 5).
-        if self.lossy_pending.get() {
+        if self.asks_to_save_over() {
             // Never saved over while it waits to be asked (D-031): its
             // changes are kept as a version, and the file as it was opened
             // comes back, from its version when another took its place.
@@ -3967,9 +4073,9 @@ impl DocumentWindow {
         let (Some(opener), Some(path)) = (self.profile.files, self.path.borrow().clone()) else {
             return;
         };
-        // A file read with losses is not saved over (D-031): its changes
-        // are kept as a version instead.
-        let kept = if self.lossy_pending.get() {
+        // A file that waits to be asked is not saved over (D-031): its
+        // changes are kept as a version instead.
+        let kept = if self.asks_to_save_over() {
             self.keep_changes_as_version(&path)
         } else {
             self.autosave()
@@ -4163,15 +4269,22 @@ impl DocumentWindow {
     }
 
     /// Asks what to do with the changes of a file that Desk did not read
-    /// whole before its tab closes, in one dialog: leave them out, save
-    /// them as a new file, or save over the file (D-031).
+    /// whole, or that another program changed, before its tab closes, in
+    /// one dialog: leave them out, save them as a new file, or save over
+    /// the file (D-031, D-108).
     fn ask_to_close_unread(self: &Rc<Self>, done: Box<dyn FnOnce(bool)>) {
+        let body = if self.changed_outside.get() {
+            tr(
+                "“{name}” contains unsaved changes, and another program changed the file after Desk opened it. Saving over it leaves out those changes, and saving as a new file keeps the file as it is.",
+            )
+        } else {
+            tr(
+                "“{name}” contains unsaved changes. Desk did not read everything in this file, as Document Warnings lists: saving over it leaves out what Desk did not read, and saving as a new file keeps the file as it is.",
+            )
+        };
         let dialog = adw::AlertDialog::new(
             Some(&tr("Save Changes?")),
-            Some(
-                &tr("“{name}” contains unsaved changes. Desk did not read everything in this file, as Document Warnings lists: saving over it leaves out what Desk did not read, and saving as a new file keeps the file as it is.")
-                    .replace("{name}", &self.name.borrow()),
-            ),
+            Some(&body.replace("{name}", &self.name.borrow())),
         );
         dialog.add_response("cancel", &tr("_Cancel"));
         dialog.add_response("discard", &tr("_Discard"));
@@ -5517,9 +5630,7 @@ impl DocumentWindow {
             action.connect_change_state(move |action, value| {
                 if let Some(on) = value.and_then(|v| v.get::<bool>()) {
                     action.set_state(&on.to_variant());
-                    let mut preferences = preferences::get();
-                    set(&mut preferences, on);
-                    preferences::set(preferences);
+                    preferences::change(|p| set(p, on));
                 }
             });
             self.actions.add_action(&action);
@@ -6569,10 +6680,14 @@ mod tests {
         // B-058: the file is written on another thread, and a save on
         // close writes it on the thread of the window meanwhile.
         let writes = Writes::default();
+        let path = Path::new("/nonexistent/Letter.odt");
         let (first, second) = (writes.number(), writes.number());
-        assert_eq!(write_once(&writes.file, second, || Ok(())), Ended::Written);
+        assert_eq!(
+            write_once(&writes.file, second, path, || Ok(())),
+            Ended::Written
+        );
         let mut wrote = false;
-        let ended = write_once(&writes.file, first, || {
+        let ended = write_once(&writes.file, first, path, || {
             wrote = true;
             Ok(())
         });
@@ -6580,7 +6695,7 @@ mod tests {
         assert!(!wrote);
         let third = writes.number();
         assert_eq!(
-            write_once(&writes.file, third, || Err("full".into())),
+            write_once(&writes.file, third, path, || Err("full".into())),
             Ended::Failed("full".into())
         );
         // A write of the thread of the window overtakes those asked for
@@ -6588,10 +6703,44 @@ mod tests {
         let fourth = writes.number();
         drop(writes.overtake());
         assert_eq!(
-            write_once(&writes.file, fourth, || Ok(())),
+            write_once(&writes.file, fourth, path, || Ok(())),
             Ended::Overtaken
         );
         assert_eq!(writes.applied.get(), 5);
+    }
+
+    #[test]
+    fn d_108_a_file_that_another_program_changed_is_not_written_over() {
+        let path = std::env::temp_dir().join(format!("desk-seen-{}.odt", std::process::id()));
+        std::fs::write(&path, "as Desk wrote it").unwrap();
+        let writes = Writes::default();
+        writes.lock().seen = Seen::of(&path);
+        let write = |text: &'static str| {
+            let path = path.clone();
+            move || std::fs::write(path, text).map_err(|e| e.to_string())
+        };
+        let ended = write_once(
+            &writes.file,
+            writes.number(),
+            &path,
+            write("longer, by Desk"),
+        );
+        assert_eq!(ended, Ended::Written);
+        // Its own write is not a change of another program.
+        let ended = write_once(&writes.file, writes.number(), &path, write("by Desk again"));
+        assert_eq!(ended, Ended::Written);
+        std::fs::write(&path, "what another program wrote").unwrap();
+        let ended = write_once(&writes.file, writes.number(), &path, write("by Desk"));
+        assert_eq!(ended, Ended::ChangedOutside);
+        assert_eq!(
+            std::fs::read_to_string(&path).unwrap(),
+            "what another program wrote"
+        );
+        // A file that is gone is written again.
+        std::fs::remove_file(&path).unwrap();
+        let ended = write_once(&writes.file, writes.number(), &path, write("by Desk"));
+        assert_eq!(ended, Ended::Written);
+        std::fs::remove_file(&path).unwrap();
     }
 
     #[test]
@@ -7229,14 +7378,62 @@ mod tests {
     }
 }
 
+/// What tells that a file is the one Desk read or wrote last: when it was
+/// changed, and its size.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+struct Seen {
+    time: std::time::SystemTime,
+    size: u64,
+}
+
+impl Seen {
+    /// The file at `path` as it is now; none when there is none.
+    fn of(path: &Path) -> Option<Self> {
+        let metadata = std::fs::metadata(path).ok()?;
+        Some(Self {
+            time: metadata.modified().ok()?,
+            size: metadata.len(),
+        })
+    }
+
+    /// Whether `now` is another file. The disks of a network and FAT give
+    /// the time of the same file rounded, by up to two seconds.
+    fn is_other(self, now: Self) -> bool {
+        let apart = now
+            .time
+            .duration_since(self.time)
+            .unwrap_or_else(|earlier| earlier.duration());
+        self.size != now.size || apart > std::time::Duration::from_secs(2)
+    }
+}
+
+/// The last write of the file of a window.
+#[derive(Debug, Default)]
+struct Written {
+    /// The number of the write made or overtaken.
+    number: u64,
+    /// The file as Desk read or wrote it.
+    seen: Option<Seen>,
+}
+
+impl Written {
+    /// Whether another program changed the file at `path` since. A file
+    /// that is gone has nothing to lose.
+    fn changed(&self, path: &Path) -> bool {
+        self.seen
+            .zip(Seen::of(path))
+            .is_some_and(|(seen, now)| seen.is_other(now))
+    }
+}
+
 /// The writes of the file of a window, in the order the window asked for
 /// them, whether made on its thread or on another (B-058).
 #[derive(Default)]
 struct Writes {
-    /// The number of the last write made or overtaken, held while a write
-    /// is made, so that two never cross and one asked for earlier does
-    /// not land after a later one.
-    file: Arc<Mutex<u64>>,
+    /// The last write made or overtaken, held while a write is made, so
+    /// that two never cross and one asked for earlier does not land after
+    /// a later one.
+    file: Arc<Mutex<Written>>,
     /// The number of the last write asked for.
     asked: Cell<u64>,
     /// The number of the last write whose end the window took in.
@@ -7258,12 +7455,17 @@ impl Writes {
     /// The file, for a write of the thread of the window, once a write
     /// made on another thread has ended; the writes asked for before,
     /// which have not started, are not made.
-    fn overtake<'a>(&'a self) -> MutexGuard<'a, u64> {
-        let mut file = self.file.lock().unwrap_or_else(PoisonError::into_inner);
+    fn overtake(&self) -> MutexGuard<'_, Written> {
+        let mut file = self.lock();
         let number = self.number();
-        *file = number;
+        file.number = number;
         self.applied.set(number);
         file
+    }
+
+    /// The last write, once one that is being made has ended.
+    fn lock(&self) -> MutexGuard<'_, Written> {
+        self.file.lock().unwrap_or_else(PoisonError::into_inner)
     }
 }
 
@@ -7326,19 +7528,30 @@ enum Ended {
     Written,
     /// A later write was made first, which holds more.
     Overtaken,
+    /// Another program changed the file, which was not written.
+    ChangedOutside,
     Failed(String),
 }
 
-/// Makes write number `number` of the file with `write`, unless a later
-/// one was made first.
-fn write_once(file: &Mutex<u64>, number: u64, write: impl FnOnce() -> Result<(), String>) -> Ended {
+/// Makes write number `number` of the file at `path` with `write`, unless
+/// a later one was made first or another program changed the file.
+fn write_once(
+    file: &Mutex<Written>,
+    number: u64,
+    path: &Path,
+    write: impl FnOnce() -> Result<(), String>,
+) -> Ended {
     let mut file = file.lock().unwrap_or_else(PoisonError::into_inner);
-    if *file >= number {
+    if file.number >= number {
         return Ended::Overtaken;
+    }
+    if file.changed(path) {
+        return Ended::ChangedOutside;
     }
     match write() {
         Ok(()) => {
-            *file = number;
+            file.number = number;
+            file.seen = Seen::of(path);
             Ended::Written
         }
         Err(message) => Ended::Failed(message),

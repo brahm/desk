@@ -17,6 +17,8 @@ use desk_table::{
     VAlign,
 };
 
+use super::Source;
+
 /// A table of the model.
 pub(crate) type Table = desk_model::Table;
 
@@ -436,20 +438,15 @@ pub(crate) fn export_table(
 }
 
 fn style_of<'a>(
-    source: &'a odf::TextDocument,
+    source: &Source<'a>,
     family: odf::Family,
     name: Option<&str>,
 ) -> Option<&'a odf::Style> {
-    let name = name?;
-    source
-        .automatic_styles
-        .iter()
-        .chain(&source.styles)
-        .find(|s| s.family == family && s.name == name)
+    source.style(family, name?)
 }
 
 /// A table of the model from ODF.
-pub(crate) fn import_table(source: &odf::TextDocument, odf_table: &odf::Table) -> Table {
+pub(super) fn import_table(source: &Source<'_>, odf_table: &odf::Table) -> Table {
     let rows = odf_table.rows.len().max(1) as u32;
     let cols = odf_table.columns.len().max(1) as u32;
     // What Desk wrote, when the table still has the shape it had and its
@@ -866,8 +863,8 @@ pub(crate) fn export_table_styles(document: &Document, out: &mut odf::TextDocume
 /// The table styles of a file, from its table templates, in place of those
 /// of the document (PXV-14). A style of the library keeps its identifier;
 /// a file with none leaves the document with its own.
-pub(crate) fn import_table_styles(
-    source: &odf::TextDocument,
+pub(super) fn import_table_styles(
+    source: &Source<'_>,
     document: &mut Document,
 ) -> Result<(), crate::FilterError> {
     if source.table_templates.is_empty() {

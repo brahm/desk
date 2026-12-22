@@ -185,9 +185,10 @@ fn log_files(source: &odf::TextDocument, read: &crate::picture::ReadOnce, log: &
         };
         (path, problem)
     });
+    let shown = read.shown();
     // One the package does not have loses nothing when another picture of
     // its frame shows in its place.
-    let lost = |href: &str, why| why != odf::Unread::Missing || !read.shows(href);
+    let lost = |href: &str, why| why != odf::Unread::Missing || !shown.contains(href);
     let absent = source.unread.iter().filter(|(href, why)| lost(href, *why));
     let absent = absent.map(|(href, why)| {
         let problem = match why {
@@ -481,7 +482,7 @@ fn odf_background(background: Option<Rgba>) -> odf::Background {
 /// The character attributes of ODF text properties, whose text is
 /// `size` points large. Font sizes in percent of the parent style are not
 /// kept.
-fn char_attrs(source: &odf::TextDocument, t: &odf::TextProperties, size: f64) -> CharAttrs {
+fn char_attrs(source: &Source<'_>, t: &odf::TextProperties, size: f64) -> CharAttrs {
     let language = t.language.as_ref().map(|language| {
         // `zxx` is "no linguistic content", as Desk writes the undetermined
         // language.
@@ -572,12 +573,12 @@ fn char_attrs(source: &odf::TextDocument, t: &odf::TextProperties, size: f64) ->
 /// The gradient or picture that fills the letters of ODF text
 /// properties: none for `desk:text-fill="none"`, and nothing set when
 /// there is no `desk:text-fill` or what it names is missing (PXV-04).
-fn text_fill(source: &odf::TextDocument, t: &odf::TextProperties) -> Option<Option<Fill>> {
+fn text_fill(source: &Source<'_>, t: &odf::TextProperties) -> Option<Option<Fill>> {
     match t.fill.as_deref()? {
         "none" => Some(None),
         "gradient" => {
             let name = t.fill_gradient_name.as_deref()?;
-            let gradient = source.gradients.iter().find(|g| g.name == name)?;
+            let gradient = source.gradient(name)?;
             Some(Some(objects::model_gradient(gradient)))
         }
         "bitmap" => {
@@ -617,12 +618,12 @@ fn image_mode_name(mode: ImageFill) -> &'static str {
 
 /// What fills the pages of a master page (W098), from ODF: none when
 /// what it names is missing.
-fn page_fill(source: &odf::TextDocument, fill: &odf::PageFill) -> Option<Fill> {
+fn page_fill(source: &Source<'_>, fill: &odf::PageFill) -> Option<Fill> {
     match fill.fill.as_str() {
         "solid" => fill.color.map(|c| Fill::Color(rgba(c))),
         "gradient" => {
             let name = fill.gradient_name.as_deref()?;
-            let gradient = source.gradients.iter().find(|g| g.name == name)?;
+            let gradient = source.gradient(name)?;
             Some(objects::model_gradient(gradient))
         }
         "bitmap" => {
@@ -1267,36 +1268,72 @@ fn paragraph_properties(a: &ParaAttrs, rtl: bool) -> odf::ParagraphProperties {
     p
 }
 
-/// An ODF document being read, with its styles found by name: every
-/// paragraph and span walks up the parents of its style, and a document
-/// may hold thousands of styles (S-020).
+/// An ODF document being read, with its styles, its files and what else
+/// its objects name found by name: every paragraph and span walks up the
+/// parents of its style, every object names its style and its file, and a
+/// document may hold thousands of each (S-020, S-028).
 struct Source<'a> {
     document: &'a odf::TextDocument,
     by_name: HashMap<(odf::Family, &'a str), &'a odf::Style>,
     automatic: HashMap<(odf::Family, &'a str), &'a odf::Style>,
+    lists: HashMap<&'a str, &'a odf::ListStyle>,
+    sections: HashMap<&'a str, &'a odf::SectionStyle>,
+    master_pages: HashMap<&'a str, &'a odf::MasterPage>,
+    gradients_by_name: HashMap<&'a str, &'a odf::Gradient>,
+    fill_images_by_name: HashMap<&'a str, &'a odf::FillImage>,
+    files: HashMap<&'a str, (&'a str, &'a [u8])>,
+    charts_by_name: HashMap<&'a str, &'a odf::ChartDocument>,
+    formulas_by_name: HashMap<&'a str, &'a str>,
+}
+
+/// The path of a file of a package, which may be written from the folder
+/// it is in.
+fn path_of(href: &str) -> &str {
+    href.strip_prefix("./").unwrap_or(href)
+}
+
+/// The things of a list by their names, the first of each name.
+fn named<K: Eq + std::hash::Hash, V>(
+    things: impl DoubleEndedIterator<Item = (K, V)>,
+) -> HashMap<K, V> {
+    things.rev().collect()
 }
 
 impl<'a> Source<'a> {
     fn new(document: &'a odf::TextDocument) -> Self {
-        // The first of a name wins, among the automatic styles first, as
-        // in `TextDocument::style`.
-        let by_name = document
-            .styles
-            .iter()
-            .rev()
-            .chain(document.automatic_styles.iter().rev())
-            .map(|s| ((s.family, s.name.as_str()), s))
-            .collect();
-        let automatic = document
-            .automatic_styles
-            .iter()
-            .rev()
-            .map(|s| ((s.family, s.name.as_str()), s))
-            .collect();
+        let style = |s: &'a odf::Style| ((s.family, s.name.as_str()), s);
+        let automatic = document.automatic_styles.iter().map(style);
+        let list = |s: &'a odf::ListStyle| (s.name.as_str(), s);
         Self {
             document,
-            by_name,
-            automatic,
+            // The first of a name wins, among the automatic styles first,
+            // as in `TextDocument::style`.
+            by_name: named(automatic.clone().chain(document.styles.iter().map(style))),
+            automatic: named(automatic),
+            lists: named(
+                document
+                    .automatic_list_styles
+                    .iter()
+                    .chain(&document.list_styles)
+                    .map(list),
+            ),
+            sections: named(document.section_styles.iter().map(|s| (s.name.as_str(), s))),
+            master_pages: named(document.masters.iter().map(|(name, m)| (name.as_str(), m))),
+            gradients_by_name: named(document.gradients.iter().map(|g| (g.name.as_str(), g))),
+            fill_images_by_name: named(document.fill_images.iter().map(|i| (i.name.as_str(), i))),
+            files: named(
+                document
+                    .pictures
+                    .iter()
+                    .map(|(path, bytes)| (path_of(path), (path.as_str(), bytes.as_slice()))),
+            ),
+            charts_by_name: named(document.charts.iter().map(|(href, c)| (href.as_str(), c))),
+            formulas_by_name: named(
+                document
+                    .formulas
+                    .iter()
+                    .map(|(href, f)| (href.as_str(), f.as_str())),
+            ),
         }
     }
 
@@ -1307,6 +1344,38 @@ impl<'a> Source<'a> {
 
     fn style(&self, family: odf::Family, name: &str) -> Option<&'a odf::Style> {
         self.by_name.get(&(family, name)).copied()
+    }
+
+    fn section_style(&self, name: &str) -> Option<&'a odf::SectionStyle> {
+        self.sections.get(name).copied()
+    }
+
+    fn master_page(&self, name: &str) -> Option<&'a odf::MasterPage> {
+        self.master_pages.get(name).copied()
+    }
+
+    fn gradient(&self, name: &str) -> Option<&'a odf::Gradient> {
+        self.gradients_by_name.get(name).copied()
+    }
+
+    fn fill_image(&self, name: &str) -> Option<&'a odf::FillImage> {
+        self.fill_images_by_name.get(name).copied()
+    }
+
+    /// The chart in an object of the package, by its path.
+    fn chart(&self, href: &str) -> Option<&'a odf::ChartDocument> {
+        self.charts_by_name.get(href).copied()
+    }
+
+    /// The MathML of an equation in an object of the package.
+    fn formula(&self, href: &str) -> Option<&'a str> {
+        self.formulas_by_name.get(href).copied()
+    }
+
+    /// A picture, a movie, a sound or a model of the package, with its
+    /// path there.
+    fn file(&self, href: &str) -> Option<(&'a str, &'a [u8])> {
+        self.files.get(path_of(href)).copied()
     }
 }
 
@@ -1378,7 +1447,7 @@ const LABEL_FIXED_BASE: f64 = 12.0;
 
 /// The levels of a list style of ODF; the levels it does not set have no
 /// label.
-fn list_levels(style: &odf::ListStyle, pictures: &[(String, Vec<u8>)]) -> [ListLevel; LIST_LEVELS] {
+fn list_levels(style: &odf::ListStyle, source: &Source<'_>) -> [ListLevel; LIST_LEVELS] {
     std::array::from_fn(|index| {
         let Some(level) = style
             .levels
@@ -1395,13 +1464,9 @@ fn list_levels(style: &odf::ListStyle, pictures: &[(String, Vec<u8>)]) -> [ListL
                 raise,
                 ..
             } => {
-                let picture =
-                    pictures
-                        .iter()
-                        .find(|(path, _)| path == href)
-                        .and_then(|(path, bytes)| {
-                            crate::picture::picture_of(path, bytes, crate::picture::MAX_SIDE)
-                        });
+                let picture = source.file(href).and_then(|(path, bytes)| {
+                    crate::picture::picture_of(path, bytes, crate::picture::MAX_SIDE)
+                });
                 // A picture of its own height does not scale with the
                 // text; without the picture, a bullet takes its place.
                 let level = match picture {
@@ -1858,7 +1923,7 @@ fn import_text(source: &odf::TextDocument) -> Result<Document, FilterError> {
             .filter(|s| !overriding.contains(s.name.as_str()))
             .map(|s| (true, s)),
     ) {
-        let levels = list_levels(style, &source.pictures);
+        let levels = list_levels(style, source);
         if levels.iter().all(|l| !l.label.is_some()) {
             continue;
         }
@@ -2087,8 +2152,8 @@ fn import_text(source: &odf::TextDocument) -> Result<Document, FilterError> {
         .and_then(|p| p.style.as_deref())
         .and_then(|name| source.automatic(odf::Family::Paragraph, name))
         .and_then(|s| s.master_page.as_deref())
-        .and_then(|name| source.masters.iter().find(|(n, _)| n == name))
-        .map_or(master, |(_, page)| page);
+        .and_then(|name| source.master_page(name))
+        .unwrap_or(master);
     setup.section.number_format = number_format(first_master.num_format.as_deref());
     // How the master page in effect numbers its pages, which a section
     // that gives no format of its own takes (W094).
@@ -2176,7 +2241,7 @@ fn import_text(source: &odf::TextDocument) -> Result<Document, FilterError> {
         // section headers and footers of its own (EST-16).
         let own_master = own
             .and_then(|s| s.master_page.as_deref())
-            .filter(|name| index > 0 && source.masters.iter().any(|(n, _)| n == name));
+            .filter(|name| index > 0 && source.master_page(name).is_some());
         let breaks = own_master.is_some()
             || own.is_some_and(|s| s.properties.paragraph.break_before == Some(odf::Break::Page));
         let restart = |layout: Layout| {
@@ -2192,17 +2257,13 @@ fn import_text(source: &odf::TextDocument) -> Result<Document, FilterError> {
         };
         let start = match paragraph.section.as_deref() {
             Some("") => Some(restart(page_layout).unwrap_or(Start::Layout(page_layout))),
-            Some(name) => source
-                .section_styles
-                .iter()
-                .find(|s| s.name == name)
-                .map(|style| {
-                    let layout = sections::layout(style, &setup);
-                    match sections::section(style, page_number.flatten()) {
-                        Some(section) => Start::Section(section, layout),
-                        None => restart(layout).unwrap_or(Start::Layout(layout)),
-                    }
-                }),
+            Some(name) => source.section_style(name).map(|style| {
+                let layout = sections::layout(style, &setup);
+                match sections::section(style, page_number.flatten()) {
+                    Some(section) => Start::Section(section, layout),
+                    None => restart(layout).unwrap_or(Start::Layout(layout)),
+                }
+            }),
             // A page that numbers its pages again starts a section.
             None if breaks || index == 0 => restart(current_layout),
             None => None,
@@ -2213,10 +2274,7 @@ fn import_text(source: &odf::TextDocument) -> Result<Document, FilterError> {
             (Some(name), start) => {
                 // One that only gives the section its background keeps
                 // the headers and footers of the section before (W098).
-                let own = !source
-                    .masters
-                    .iter()
-                    .any(|(n, m)| n == name && m.match_previous);
+                let own = !source.master_page(name).is_some_and(|m| m.match_previous);
                 if own {
                     own_masters.push((built.id(), name.to_owned()));
                 }
@@ -2224,10 +2282,8 @@ fn import_text(source: &odf::TextDocument) -> Result<Document, FilterError> {
                 // The format of the numbers of its pages, from its page
                 // layout when the section does not give it (W094).
                 let format = source
-                    .masters
-                    .iter()
-                    .find(|(n, _)| n == name)
-                    .map(|(_, m)| number_format(m.num_format.as_deref()))
+                    .master_page(name)
+                    .map(|m| number_format(m.num_format.as_deref()))
                     .unwrap_or_default();
                 shown_format = format;
                 Some(match start {
@@ -2406,7 +2462,7 @@ fn import_text(source: &odf::TextDocument) -> Result<Document, FilterError> {
     // What fills the pages of each section (W098).
     let mut backgrounds = vec![(None, first_master)];
     for (id, name) in &section_pages {
-        if let Some((_, page)) = source.masters.iter().find(|(n, _)| n == name) {
+        if let Some(page) = source.master_page(name) {
             backgrounds.push((Some(*id), page));
         }
     }
@@ -2442,7 +2498,7 @@ fn import_text(source: &odf::TextDocument) -> Result<Document, FilterError> {
     }
     let mut parts: Vec<(Option<NodeId>, &odf::MasterPage)> = vec![(None, master)];
     for (id, name) in own_masters.iter().chain(&taken_masters) {
-        if let Some((_, page)) = source.masters.iter().find(|(n, _)| n == name) {
+        if let Some(page) = source.master_page(name) {
             parts.push((Some(*id), page));
         }
     }
@@ -2724,10 +2780,8 @@ fn import_text(source: &odf::TextDocument) -> Result<Document, FilterError> {
     // took, now in the body (B-076).
     for (id, name) in &taken_masters {
         if let Some(fill) = source
-            .masters
-            .iter()
-            .find(|(n, _)| n == name)
-            .and_then(|(_, page)| page.background.as_ref())
+            .master_page(name)
+            .and_then(|page| page.background.as_ref())
             .and_then(|f| page_fill(source, f))
             && document.body().iter().any(|p| p.id() == *id)
         {
@@ -2983,17 +3037,13 @@ fn import_tracked(
                     let layout = page_layout(source, &setup);
                     Some(restart(layout).unwrap_or(Start::Layout(layout)))
                 } else {
-                    source
-                        .section_styles
-                        .iter()
-                        .find(|s| s.name == name)
-                        .map(|style| {
-                            let layout = sections::layout(style, &setup);
-                            match sections::section(style, page_number) {
-                                Some(section) => Start::Section(section, layout),
-                                None => restart(layout).unwrap_or(Start::Layout(layout)),
-                            }
-                        })
+                    source.section_style(name).map(|style| {
+                        let layout = sections::layout(style, &setup);
+                        match sections::section(style, page_number) {
+                            Some(section) => Start::Section(section, layout),
+                            None => restart(layout).unwrap_or(Start::Layout(layout)),
+                        }
+                    })
                 };
                 // A master page of its own gives it its headers and
                 // footers, which come with those of the body, and the
@@ -3006,10 +3056,8 @@ fn import_tracked(
                 let start = match own_master {
                     Some(master) => {
                         let format = source
-                            .masters
-                            .iter()
-                            .find(|(n, _)| n == master)
-                            .map(|(_, m)| number_format(m.num_format.as_deref()))
+                            .master_page(master)
+                            .map(|m| number_format(m.num_format.as_deref()))
                             .unwrap_or_default();
                         Some(match start {
                             Some(Start::Section(section, layout)) => Start::Section(
@@ -3168,7 +3216,7 @@ fn split_tracked(
 /// with, and whether it is a header (LST-02, B-052). Its start is the
 /// caller's, as where a list starts again depends on the lists before.
 fn member_attrs(
-    source: &odf::TextDocument,
+    source: &Source<'_>,
     document: &Document,
     list: StyleId,
     member: &odf::ListMember,
@@ -3185,16 +3233,14 @@ fn member_attrs(
     if member.header {
         attrs.list_header = Some(true);
     }
-    if let Some(own) = member.style_override.as_deref().and_then(|name| {
-        source
-            .automatic_list_styles
-            .iter()
-            .chain(&source.list_styles)
-            .find(|s| s.name == name)
-    }) && let Some(defined) = styles.list(list)
+    if let Some(own) = member
+        .style_override
+        .as_deref()
+        .and_then(|name| source.lists.get(name).copied())
+        && let Some(defined) = styles.list(list)
     {
         let level = usize::from(member.level).min(LIST_LEVELS - 1);
-        let own = list_levels(own, &source.pictures)[level].clone();
+        let own = list_levels(own, source)[level].clone();
         if own.label.is_some() && &own != defined.level(member.level) {
             attrs.list_override = Some(Some(std::sync::Arc::new(own)));
         }
@@ -3248,11 +3294,9 @@ fn own_master_page<'a>(source: &Source<'a>, paragraph: &odf::Paragraph) -> Optio
     let style = source.automatic(odf::Family::Paragraph, name)?;
     let master = style.master_page.as_deref()?;
     source
-        .document
-        .masters
-        .iter()
-        .find(|(n, m)| n == master && !m.match_previous)
-        .map(|(n, _)| n.as_str())
+        .master_page(master)
+        .filter(|page| !page.match_previous)
+        .map(|_| master)
 }
 
 /// Adds the note of the model for a note of ODF, whose text starts with

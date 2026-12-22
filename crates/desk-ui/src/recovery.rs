@@ -86,13 +86,14 @@ impl Draft {
     }
 }
 
-/// The drafts that a crash left: those in the folder that this run of
-/// the app did not make, oldest first.
-pub fn leftovers() -> Vec<Draft> {
-    RUN.with(|run| leftovers_in(&folder(), run))
+/// The drafts that a crash left: those of the files that the app saves,
+/// with `extension`, that this run of it did not make, oldest first. The
+/// folder has those of the other apps too, which may be running.
+pub fn leftovers(extension: &str) -> Vec<Draft> {
+    RUN.with(|run| leftovers_in(&folder(), run, extension))
 }
 
-fn leftovers_in(folder: &Path, run: &str) -> Vec<Draft> {
+fn leftovers_in(folder: &Path, run: &str, extension: &str) -> Vec<Draft> {
     let ours = format!("{run}-");
     let Ok(entries) = std::fs::read_dir(folder) else {
         return Vec::new();
@@ -100,7 +101,7 @@ fn leftovers_in(folder: &Path, run: &str) -> Vec<Draft> {
     let mut drafts: Vec<(std::time::SystemTime, PathBuf)> = entries
         .filter_map(Result::ok)
         .map(|e| e.path())
-        .filter(|p| p.extension().is_some_and(|e| e != "name"))
+        .filter(|p| p.extension().is_some_and(|e| e == extension))
         .filter(|p| {
             p.file_name()
                 .and_then(|n| n.to_str())
@@ -131,11 +132,17 @@ mod tests {
             "1-5-1.odt.name",
             "42-6-1.odt",
             "42-6-1.odt.name",
+            "7-5-1.ods",
+            "7-5-1.ods.name",
         ] {
             std::fs::write(folder.join(file), "x").unwrap();
         }
-        let drafts = leftovers_in(&folder, "42");
+        let drafts = leftovers_in(&folder, "42", "odt");
         assert_eq!(drafts, vec![Draft::at(folder.join("1-5-1.odt"))]);
+        // The draft of Desk Tables is not offered by Desk Writer, whose
+        // Discard would remove it (audit of C1).
+        let drafts = leftovers_in(&folder, "42", "ods");
+        assert_eq!(drafts, vec![Draft::at(folder.join("7-5-1.ods"))]);
         std::fs::remove_dir_all(&folder).unwrap();
     }
 

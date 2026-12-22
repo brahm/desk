@@ -575,13 +575,7 @@ impl TableGroups {
                 t.style.font_size = (this.font_size.value() * 1000.0) as u32;
             }),
             (&self.rows, "Rows", |this, t| {
-                let n = this.rows.value() as u32;
-                if n > t.rows() {
-                    // Body rows, above the footer.
-                    let _ = t.insert_rows(t.body_end(), n - t.rows());
-                } else if n < t.rows() {
-                    let _ = t.delete_rows(n, t.rows() - n);
-                }
+                let _ = t.set_rows(this.rows.value() as u32);
             }),
             (&self.cols, crate::undo_names::TABLE_COLUMNS, |this, t| {
                 let n = this.cols.value() as u32;

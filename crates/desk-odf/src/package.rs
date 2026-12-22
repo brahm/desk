@@ -3,6 +3,7 @@
 
 //! The zip package of a text document.
 
+use std::collections::{HashMap, HashSet};
 use std::io::{Cursor, Read, Write};
 
 use zip::result::ZipError;
@@ -160,6 +161,18 @@ fn read_package(bytes: &[u8], media_types: [&str; 2]) -> Result<TextDocument, Od
         .collect();
     hrefs.sort();
     hrefs.dedup();
+    // Where each file is, by its name: the zip walks over all of them to
+    // find that it has no file of a name (S-028).
+    let places: HashMap<String, usize> = archive
+        .file_names()
+        .enumerate()
+        .filter_map(|(place, name)| Some((name.ok()?.into_owned(), place)))
+        .collect();
+    let place = |archive: &ZipArchive<_>, name: &str| {
+        archive
+            .index_for_name_raw(name.as_bytes())
+            .or_else(|| places.get(name).copied())
+    };
     let mut unread = Vec::new();
     for href in hrefs {
         if href.contains("://") || href.starts_with('/') {
@@ -168,7 +181,9 @@ fn read_package(bytes: &[u8], media_types: [&str; 2]) -> Result<TextDocument, Od
         }
         let path = href.strip_prefix("./").unwrap_or(&href);
         let folder = path.trim_end_matches('/');
-        if let Ok(mut file) = archive.by_name(&format!("{folder}/content.xml")) {
+        if let Some(place) = place(&archive, &format!("{folder}/content.xml"))
+            && let Ok(mut file) = archive.by_index(place)
+        {
             let mut bytes = Vec::new();
             (&mut file).take(MAX_STREAM + 1).read_to_end(&mut bytes)?;
             drop(file);
@@ -184,7 +199,8 @@ fn read_package(bytes: &[u8], media_types: [&str; 2]) -> Result<TextDocument, Od
             }
             continue;
         }
-        let Ok(file) = archive.by_name(path) else {
+        let file = place(&archive, path).and_then(|place| archive.by_index(place).ok());
+        let Some(file) = file else {
             unread.push((href, Unread::Missing));
             continue;
         };
@@ -229,13 +245,14 @@ fn read_package(bytes: &[u8], media_types: [&str; 2]) -> Result<TextDocument, Od
         document.skipped.push(("capture".to_owned(), lost));
     }
     // The embedded objects that are not charts are left out.
+    let charts = document.charts.iter().map(|(href, _)| href.as_str());
+    let formulas = document.formulas.iter().map(|(href, _)| href.as_str());
+    let read: HashSet<&str> = charts.chain(formulas).collect();
     let lost = objects(&document)
         .flat_map(|o| o.embedded())
-        .filter(|href| !document.charts.iter().any(|(h, _)| h == href))
-        .filter(|href| !document.formulas.iter().any(|(h, _)| h == href))
+        .filter(|href| !read.contains(href))
         .count();
-    let embedded: std::collections::HashSet<&str> =
-        objects(&document).flat_map(|o| o.embedded()).collect();
+    let embedded: HashSet<&str> = objects(&document).flat_map(|o| o.embedded()).collect();
     unread.retain(|(href, _)| !embedded.contains(href.as_str()));
     document.unread = unread;
     if lost > 0 {

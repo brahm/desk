@@ -342,19 +342,8 @@ impl ParagraphText {
     }
 
     /// Prepares a paragraph of a document, with the settings of its text,
-    /// as an item of a list or not in a list with `None`.
-    pub fn new_in_document(
-        styles: &Styles,
-        settings: &TextSettings,
-        paragraph: &Paragraph,
-        item: Option<&ListItem>,
-    ) -> Self {
-        Self::new_in_document_with(styles, settings, paragraph, item, FieldValues::default())
-    }
-
-    /// Prepares a paragraph of a document, as
-    /// [`ParagraphText::new_in_document`] does, with its fields showing
-    /// these values.
+    /// as an item of a list or not in a list with `None`, its fields
+    /// showing these values.
     pub fn new_in_document_with(
         styles: &Styles,
         settings: &TextSettings,

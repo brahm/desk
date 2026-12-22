@@ -22,7 +22,7 @@ use desk_model::{
 };
 use desk_odf as odf;
 
-use super::FilterError;
+use super::{FilterError, Source};
 
 /// The changes met in the body, by paragraph and offset, in its order.
 pub(super) type Events = Vec<(NodeId, usize, odf::Field)>;
@@ -898,7 +898,7 @@ fn moved_region(
 /// paragraphs that deletions took (W148, REV-01). One that names no
 /// change of formatting, or a paragraph the body has not, is in none.
 pub(super) fn import_moves(
-    source: &odf::TextDocument,
+    source: &Source<'_>,
     document: &mut Document,
     moved: &[(NodeId, &str)],
 ) -> Result<(), FilterError> {
@@ -906,17 +906,20 @@ pub(super) fn import_moves(
         return Ok(());
     }
     let body: Vec<NodeId> = document.body().iter().map(Paragraph::id).collect();
+    let regions = super::named(
+        source
+            .tracked_changes
+            .iter()
+            .filter(|r| r.kind == odf::ChangeKind::FormatChange)
+            .map(|r| (r.id.as_str(), r)),
+    );
     document.transact("Tracked Changes", |edit| {
         let mut changes: HashMap<ChangeKey<'_>, NodeId> = HashMap::new();
         for &(id, value) in moved {
             let Some((name, anchor, frame)) = super::objects::parse_moved_from(value) else {
                 continue;
             };
-            let Some(region) = source
-                .tracked_changes
-                .iter()
-                .find(|r| r.id == name && r.kind == odf::ChangeKind::FormatChange)
-            else {
+            let Some(&region) = regions.get(name) else {
                 continue;
             };
             let anchor = match anchor {
@@ -960,7 +963,7 @@ pub(super) fn import_moves(
 /// its name (W148, REV-05). A cell whose change the file has not is in
 /// none.
 pub(super) fn import_cells(
-    source: &odf::TextDocument,
+    source: &Source<'_>,
     document: &mut Document,
 ) -> Result<(), FilterError> {
     let tracked: Vec<NodeId> = document

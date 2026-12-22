@@ -4,6 +4,7 @@
 //! a result or an error, never take the process down.
 
 use std::io::Write;
+use std::time::{Duration, Instant};
 use zip::write::SimpleFileOptions;
 
 const REL: &str = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
@@ -131,4 +132,40 @@ fn s004_a_style_id_repeated_thousands_of_times_is_kept_once() {
     let doc = read(bytes).expect("the document reads");
     let ids: Vec<&str> = doc.styles.iter().map(|s| s.id.as_str()).collect();
     assert_eq!(ids, ["a", "b"]);
+}
+
+/// S-029: a picture too large to read is unpacked once, not for each
+/// drawing that shows it.
+#[test]
+fn s029_a_picture_too_large_is_read_once() {
+    let shown = |times: usize| {
+        let drawing = r#"<w:p><w:r><w:drawing><wp:inline><wp:extent cx="914400" cy="914400"/><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:blipFill><a:blip r:embed="p"/></pic:blipFill></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>"#;
+        let bytes = package(&[
+            (
+                "_rels/.rels",
+                rels("r1", "officeDocument", "word/document.xml"),
+            ),
+            (
+                "word/document.xml",
+                format!(
+                    r#"<w:document {W} xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><w:body>{}</w:body></w:document>"#,
+                    drawing.repeat(times)
+                ),
+            ),
+            (
+                "word/_rels/document.xml.rels",
+                rels("p", "image", "media/p.png"),
+            ),
+            ("word/media/p.png", " ".repeat((64 << 20) + 1)),
+        ]);
+        let started = Instant::now();
+        read(bytes).expect("the document reads");
+        started.elapsed()
+    };
+    let once = shown(1);
+    let often = shown(200);
+    assert!(
+        often < once * 5 + Duration::from_secs(1),
+        "{often:?} against {once:?}"
+    );
 }
