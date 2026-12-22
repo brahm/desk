@@ -25,6 +25,7 @@ const NAMES: &[&str] = &[
     n_("Bookmark Suggestions"),
     n_("Breaks"),
     n_("Capitalize"),
+    n_("Change Document Info"),
     n_("Change Language and Region"),
     n_("Character Style"),
     n_("Columns"),

@@ -10,7 +10,7 @@
 
 use std::rc::Rc;
 
-use desk_model::Document;
+use desk_model::{Document, Edit, ModelError};
 use gtk::gio;
 
 use crate::inspector::Level;
@@ -57,6 +57,9 @@ pub struct Host {
     pub edited: Rc<dyn Fn()>,
 }
 
+/// A change to a document, made once.
+pub type DocumentChange = Box<dyn FnOnce(&mut Edit) -> Result<(), ModelError>>;
+
 /// What an app that draws its own documents gives the shared window.
 pub trait AppArea {
     /// The content of the tab under the header bar.
@@ -97,6 +100,17 @@ pub trait AppArea {
     /// Says that the document changed outside the area, as when its
     /// password is set, so that it is saved again.
     fn mark_changed(&self);
+
+    /// Changes the document as one action of the history called `name`,
+    /// for a command that the window has for the three apps.
+    fn edit(&self, name: &str, change: DocumentChange);
+
+    /// Whether the document is locked against editing (W027).
+    fn is_locked(&self) -> bool;
+
+    /// Locks the document against editing, or unlocks it, outside the
+    /// history (W027).
+    fn set_locked(&self, locked: bool);
 
     /// Gives the keyboard to the document.
     fn focus(&self);

@@ -4350,6 +4350,57 @@ paragraph, and objects on a second page.
 
 ### 2026-12-22
 
+#### Moved the file of a document to another folder, in the three apps (SF-13) (#505)
+
+##### What this changes
+
+The three apps have Move To, which takes the file of the open document to another folder.
+
+- Move To is in Search Commands, after Rename. It opens the file chooser of GNOME, with the button Move.
+- The file goes with its versions. The document stays open, and saves itself in the new folder.
+- It works from one disk to another, and never writes over a file: the app says that the name is taken.
+- A document never saved has no file to move, so Move To saves it, as in iWork 16.0.
+- Rename uses the same code, so it does not write over a file that appears at the last moment either.
+- Rename and Move To ask again for an automatic save that was waiting. Before, they dropped it, and the last change stayed out of the file until the next one.
+
+This is the last of the six pull requests of part 10 of C1 (`docs/specs/SF-13-life-of-a-document.md`).
+
+##### Inventory rows and decisions
+
+- SF-13, AC-9.
+- Done: W180, T200 and S201.
+- The rows PS-0022, PS-2447, NS-0022 and KS-0024 of the surveys are the same as iWork now.
+- D-022: the dialog is the file chooser of GNOME, and not the panel of the Mac.
+
+##### Decisions assumed
+
+None.
+
+##### How it was tested
+
+- `tests/ui/files.py` moves a document of each app to another folder, edits it, and reads the change in the new file. It also asks for Move To in a new document of each app, and finds the dialog Save.
+- A test of `desk-ui` moves a file to another disk, and asks to move one over a file that exists: both files stay as they were.
+- Another test moves a document whose save is waiting. It failed first.
+- The 364 tests of `desk-ui` pass, with those of `desk-tables`, `desk-slides` and `desk-writer`. Clippy with `-D warnings` is clean.
+- Local review of every file, and a security review. The trust boundary is the folder that the user chooses. The findings:
+  - Medium, fixed: Rename and Move To dropped a save that was waiting.
+  - Low, kept as a marked shortcut: the window waits while a file is copied to another disk.
+- The four new sentences are translated in the 39 languages, by Claude. No speaker of them has read the translations.
+- Not checked: the Mac was not connected for this change. The behaviour follows the readings of 16 and 17 December (PXV-58, NXVI-03 and KXVI-04 of the parity matrix).
+- Not checked on this machine: the interface test of Desk Writer, which fails early here for a reason of the environment. The CI runs it.
+
+##### Risk of merging
+
+Low. Rename runs on the changed code, and its tests pass.
+
+##### Left undone
+
+- The progress of a long copy to another disk. The shortcut in `crates/desk-ui/src/window/rename.rs` says when it is worth building.
+
+##### Records updated
+
+`docs/inventory`, `corpus/pages-survey.tsv`, `corpus/numbers-survey.tsv`, `corpus/keynote-survey.tsv`, `corpus/shared-functions.tsv`, `corpus/code-validation.tsv`, `docs/dashboard/reviews.tsv`, `po/`, and the records of #504.
+
 #### Opened Desk Tables and Desk Slides with the chooser of templates (SF-14) (#504)
 
 ##### What this changes

@@ -1,14 +1,16 @@
 // SPDX-FileCopyrightText: 2026 Desk contributors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! The information of a document's file (DOC-21): its size, where it is,
-//! and when it was made and last changed.
+//! Document Info: what a document says of itself, its title, author,
+//! keywords and comments (DOC-19, SF-17 AC-3), and its file: its size,
+//! where it is, and when it was made and last changed (DOC-21).
 
 use std::path::Path;
 use std::time::SystemTime;
 
 use crate::i18n::tr;
 use adw::prelude::*;
+use desk_model::{Document, Metadata};
 use gtk::glib;
 
 /// The size of a file, or of all the files of a package folder, in bytes.
@@ -35,15 +37,29 @@ fn when(time: Option<SystemTime>) -> String {
         .map_or_else(|| tr("Unknown"), String::from)
 }
 
-/// Shows the information of the file at `path` over `parent`.
-pub fn show(parent: &impl IsA<gtk::Widget>, path: &Path) {
+/// The keywords of a line that separates them with commas, or `was` when
+/// the line is the one that `was` gave: a keyword of another program may
+/// have a comma of its own.
+fn keywords(line: &str, was: &[String]) -> Vec<String> {
+    if line == was.join(", ") {
+        return was.to_vec();
+    }
+    line.split(',')
+        .map(str::trim)
+        .filter(|word| !word.is_empty())
+        .map(str::to_owned)
+        .collect()
+}
+
+/// What the file at `path` says of itself, each with its name.
+fn file_rows(path: &Path) -> [(String, String); 5] {
     let metadata = std::fs::metadata(path).ok();
     let size = package_size(path);
     let location = path
         .parent()
         .map(|p| p.display().to_string())
         .unwrap_or_default();
-    let rows = [
+    [
         (tr("Name"), crate::window::display_name(path)),
         (tr("Location"), location),
         (
@@ -58,45 +74,91 @@ pub fn show(parent: &impl IsA<gtk::Widget>, path: &Path) {
             tr("Modified"),
             when(metadata.as_ref().and_then(|m| m.modified().ok())),
         ),
-    ];
+    ]
+}
 
-    let list = gtk::ListBox::builder()
-        .selection_mode(gtk::SelectionMode::None)
-        .css_classes(["boxed-list"])
-        .build();
-    for (title, value) in rows {
-        let row = adw::ActionRow::builder()
-            .title(&title)
-            .subtitle(glib::markup_escape_text(&value))
-            .subtitle_selectable(true)
-            .css_classes(["property"])
+/// Shows the information of `document` over `parent`, and that of its file
+/// at `path` when it has one. Closing the dialog gives `change` the
+/// information as it was left, when it is another.
+pub fn show(
+    parent: &impl IsA<gtk::Widget>,
+    document: &Document,
+    path: Option<&Path>,
+    change: impl Fn(Metadata) + 'static,
+) {
+    let was = document.metadata().clone();
+    let group = adw::PreferencesGroup::new();
+    let field = |title: String, text: &str| {
+        let row = adw::EntryRow::builder()
+            .title(title)
+            .text(text)
+            .editable(!document.is_locked())
             .build();
-        list.append(&row);
+        group.add(&row);
+        row
+    };
+    let title = field(tr("Title"), &was.title);
+    let author = field(tr("Author"), &was.author);
+    let words = field(
+        tr("Keywords, Separated by Commas"),
+        &was.keywords.join(", "),
+    );
+    let comments = field(tr("Comments"), &was.comments);
+    let page = adw::PreferencesPage::new();
+    page.add(&group);
+    if let Some(path) = path {
+        let group = adw::PreferencesGroup::builder().title(tr("File")).build();
+        for (title, value) in file_rows(path) {
+            group.add(
+                &adw::ActionRow::builder()
+                    .title(&title)
+                    .subtitle(glib::markup_escape_text(&value))
+                    .subtitle_selectable(true)
+                    .css_classes(["property"])
+                    .build(),
+            );
+        }
+        page.add(&group);
     }
-    let content = gtk::Box::builder()
-        .orientation(gtk::Orientation::Vertical)
-        .margin_top(12)
-        .margin_bottom(24)
-        .margin_start(12)
-        .margin_end(12)
-        .build();
-    content.append(&list);
 
     let view = adw::ToolbarView::new();
     view.add_top_bar(&adw::HeaderBar::new());
-    view.set_content(Some(&adw::Clamp::builder().child(&content).build()));
+    view.set_content(Some(&page));
 
     let dialog = adw::Dialog::builder()
         .title(tr("Document Info"))
         .content_width(420)
         .child(&view)
         .build();
+    dialog.connect_closed(move |_| {
+        let now = Metadata {
+            title: title.text().into(),
+            author: author.text().into(),
+            comments: comments.text().into(),
+            keywords: keywords(&words.text(), &was.keywords),
+        };
+        if now != was {
+            change(now);
+        }
+    });
     dialog.present(Some(parent));
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn doc_19_keywords_are_separated_by_commas() {
+        assert_eq!(
+            keywords(" sea, summer trip ,, ", &[]),
+            ["sea", "summer trip"]
+        );
+        assert!(keywords("  ", &[]).is_empty());
+        // The dialog closed without a change (review of the pull request).
+        let was = ["Lisbon, Portugal".to_owned()];
+        assert_eq!(keywords("Lisbon, Portugal", &was), was);
+    }
 
     #[test]
     fn doc_21_a_package_weighs_all_its_files() {
