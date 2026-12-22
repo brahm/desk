@@ -4350,6 +4350,41 @@ paragraph, and objects on a second page.
 
 ### 2026-12-22
 
+#### Translated the strings of phase C1 into the 38 languages (B-244) (#520)
+
+The menus, the Preferences and the Inspector show in every language what phase C1 added to them. Until now, 103 strings were translated only into Brazilian Portuguese, and the other 38 languages showed them in English.
+
+- 34 of the strings use the words that each language already had for the same command elsewhere in the apps. The other 69 were written for this change.
+- Eleven languages leave one or two of the new menu items without an access key, because no letter of the label is free in that menu. Two items never share a key.
+- The rest of the difference in `po/` is the line numbers that the update of the catalogues rewrites.
+
+##### Inventory rows and decisions
+
+- B-244 closes.
+
+##### Decisions assumed
+
+None.
+
+##### How it was tested
+
+- A script compared the placeholders, the ellipsis and the underline of each new string with the English one, and found no empty string in any catalogue.
+- The tests `gnm_09` check the access keys of the menus and of the dialogs in the 39 languages, and pass.
+- The unit tests of `desk-ui`, `desk-tables`, `desk-slides` and `desk-writer` pass, with Clippy at `-D warnings`. The tests `narrow`, `settings` and `windows` of the interface pass here. The CI runs all of them.
+- Local review, with no finding. The change touches no trust boundary.
+
+##### Risk of merging
+
+Low. Only text changes.
+
+##### Left undone
+
+- No native speaker read the translations. A correction in a language is a change to its file in `po/`.
+
+##### Records updated
+
+`docs/backlog/deferred.tsv` and the records of the pull request before.
+
 #### Merged an update of the kit from the template the project has (B-218) (#519)
 
 Nothing changes in the apps. `scripts/update-kit.py`, which brings the newer rules and scripts of the template into this project, had two defects.

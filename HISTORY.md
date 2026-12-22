@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Translated the strings of phase C1 into the 38 languages (B-244) (#520)
 * Merged an update of the kit from the template the project has (B-218) (#519)
 * Took the last questions about the app out of the shared window (B-195) (#518)
 * Turned the last commands off where Pages does, and gave mixed objects one pane (B-135) (#517)
