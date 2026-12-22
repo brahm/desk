@@ -16,6 +16,7 @@ the three apps. What an app adds comes from its profile.
 | --- | --- |
 | [`writer/`](writer), [`tables/`](tables), [`slides/`](slides) | One picture for each screen of each app: the window, each tab of the Inspector, each page of the sidebar, the menus, the popovers, the chooser, the settings, the dialogs and the narrow window. |
 | [`panes/`](panes) | Each tab of the Inspector whole, cut to the pane. A screen of 720 px shows only the top of a long pane. |
+| [`pt-BR/`](pt-BR) | The pictures that the Portuguese pages of the site show, with the text in Portuguese. |
 | [`screens.tsv`](screens.tsv) | One row for each screen: its picture, its whole pane when it has one, and the changes it shows. |
 | [`changes.tsv`](changes.tsv) | What changes from the apps of today, why, the rows of the backlog, of the shared functions and the decisions it serves, and the phase it enters. |
 

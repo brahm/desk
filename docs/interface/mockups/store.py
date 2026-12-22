@@ -4,7 +4,8 @@
 """Stores the scenes of plan.py in docs/mockups, the approved reference of
 the window (D-064).
 
-Usage: store.py RENDERED [--check]
+Usage: store.py RENDERED [LANGUAGE]
+       store.py --check
 
 RENDERED is the output of `DESK_MOCKUP_SCREEN=3200x5700x24 ./run.sh RENDERED
 writer-p tables-p slides-p`. Each screen goes to docs/mockups/APP/NAME.webp,
@@ -13,10 +14,14 @@ the Inspector and to its last component. WebP without loss keeps every
 pixel in about a third of the bytes of the PNG; the 232 pictures take about
 fifteen minutes.
 
+With LANGUAGE, such as pt-BR, the pictures go to docs/mockups/LANGUAGE:
+the same scenes, drawn with DESK_MOCKUP_LANG, for the pages of the site in
+that language. Only those the site shows are there.
+
 docs/mockups/screens.tsv is kept by hand: it says what each picture
 changes (changes.tsv). --check writes nothing and fails when a picture has
 no row there, or a row has no picture, or names a change that does not
-exist.
+exist, or when a picture of a language has no approved one.
 """
 import csv
 import json
@@ -25,6 +30,8 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.normpath(os.path.join(HERE, '..', '..', 'mockups'))
+# The languages of the site besides English (site/text).
+LANGUAGES = ('pt-BR',)
 
 
 def target(scene):
@@ -57,11 +64,17 @@ def check():
         for name in sorted(os.listdir(os.path.join(OUT, folder))):
             if f'{folder}/{name}' not in pictures:
                 bad.append(f'{folder}/{name}: no row in screens.tsv')
+    for language in LANGUAGES:
+        for folder, _, names in os.walk(os.path.join(OUT, language)):
+            for name in sorted(names):
+                picture = os.path.relpath(os.path.join(folder, name), os.path.join(OUT, language))
+                if picture not in pictures:
+                    bad.append(f'{language}/{picture}: no approved picture of that name')
     print('\n'.join(bad) if bad else f'docs/mockups: {len(listed)} screens, {len(pictures)} pictures, {len(changes)} changes')
     return 1 if bad else 0
 
 
-def store(rendered):
+def store(rendered, language=''):
     from PIL import Image
     count = 0
     for name in sorted(os.listdir(rendered)):
@@ -78,7 +91,7 @@ def store(rendered):
             ends = [it['y'] + it['h'] for it in js['items'] if it['id'].startswith('insp.') and it['id'] != 'insp.pane']
             foot = min(box['y'] + box['h'], max(ends) + 18)
             im = im.crop((round(box['x'] * s), round(box['y'] * s), round((box['x'] + box['w']) * s), round(foot * s)))
-        dest = os.path.join(OUT, path)
+        dest = os.path.join(OUT, language, path)
         os.makedirs(os.path.dirname(dest), exist_ok=True)
         im.save(dest, 'WEBP', lossless=True, quality=100, method=6)
         count += 1
@@ -89,6 +102,6 @@ if __name__ == '__main__':
     args = [a for a in sys.argv[1:] if a != '--check']
     if '--check' in sys.argv:
         sys.exit(check())
-    if len(args) != 1:
+    if len(args) not in (1, 2) or args[1:] and args[1] not in LANGUAGES:
         sys.exit(__doc__)
-    store(args[0])
+    store(*args)

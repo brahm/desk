@@ -30,8 +30,9 @@ The screenshots of an app page are of two kinds, and each carries a label
 that says which:
 
 - an approved proposal, from [docs/mockups](../docs/mockups), the
-  window Desk will have (D-064). They are drawn in English only, so the
-  Portuguese pages show them in English (B-231);
+  window Desk will have (D-064). Those of another language are in a folder
+  of `docs/mockups` named by its tag, such as `docs/mockups/pt-BR`, and
+  only the ones a page shows are there;
 - the app as it runs today, a still of a clip of the manual, from
   `docs/wiki/clips/`, in the language of the page.
 

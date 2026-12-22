@@ -307,7 +307,7 @@ def shots(t, a, base):
     for n, (ref, caption) in enumerate(t[a]['shots']):
         kind, name = ref.split(':', 1)
         src = (f'img/today/{a}/{name}.webp' if kind == 'today' else f'img/mockups/{name}.webp')
-        prefix = base if (kind == 'today' and t['lang'] != LANGS[0]) else asset(t, base)
+        prefix = asset(t, base) if t['lang'] == LANGS[0] else base
         label = chip('ok', t['chips']['today']) if kind == 'today' else chip('prop', t['chips']['proposal'])
         items.append(f'<li id="shot-{n + 1}"><img class="shot" src="{prefix}{src}" alt="{esc(caption)}" width="1280" height="720"'
                      f'{" loading=\"lazy\"" if n else ""}><p>{esc(caption)} {label}</p></li>')
@@ -472,16 +472,17 @@ def check_phases(t, f):
 
 def copy_shots(out, t):
     """Copies the screenshots the app pages of one language show to where shots() points."""
+    lang_dir = '' if t['lang'] == LANGS[0] else t['lang']
     for a in APPS:
         for ref, _ in t[a]['shots']:
             kind, name = ref.split(':', 1)
             if kind == 'today':
-                lang_dir = '' if t['lang'] == LANGS[0] else t['lang'] + '/'
                 src = ROOT / 'docs' / 'wiki' / 'clips' / t['lang'] / a / f'{name}.webp'
-                dst = out / f'{lang_dir}img/today/{a}/{name}.webp'
+                dst = f'img/today/{a}/{name}.webp'
             else:
-                src = ROOT / 'docs' / 'mockups' / f'{name}.webp'
-                dst = out / f'img/mockups/{name}.webp'
+                src = ROOT / 'docs' / 'mockups' / lang_dir / f'{name}.webp'
+                dst = f'img/mockups/{name}.webp'
+            dst = out / lang_dir / dst
             if not src.exists():
                 sys.exit(f'site/text/{t["lang"]}.toml shows {ref}, but {src.relative_to(ROOT)} does not exist')
             dst.parent.mkdir(parents=True, exist_ok=True)

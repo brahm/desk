@@ -164,15 +164,15 @@ formats = "ODF; vai abrir Excel e Numbers; vai exportar Excel, PDF e CSV."
 keywords = ["Planilha", "Fórmulas", "Gráficos", "OpenDocument", "GNOME", "Libadwaita", "Rust", "Excel", "Numbers"]
 items = [
   ["Motores de tabelas, fórmulas e gráficos, que o Tables vai usar", "done"],
-  ["A nova janela, com folhas e o painel Formato", "proposal"],
+  ["A nova janela, com planilhas e o painel Formato", "proposal"],
   ["Várias tabelas e gráficos numa folha", "planned"],
   ["Ordenar, filtrar, categorias e tabelas dinâmicas", "planned"],
   ["Abrir Excel e Numbers; exportar Excel, PDF e CSV", "planned"],
 ]
 shots = [
   ["proposal:tables/01-window", "A janela, com uma tabela de despesas"],
-  ["proposal:tables/43-sheet", "O painel da folha"],
-  ["proposal:tables/40-organize-categories", "Categorias no painel Organizar"],
+  ["proposal:tables/43-sheet", "O painel Planilha"],
+  ["proposal:tables/40-organize-categories", "Categorias no painel Dados"],
   ["proposal:tables/14-format-chart-chart", "O painel Formato de um gráfico"],
 ]
 
@@ -195,7 +195,7 @@ items = [
 ]
 shots = [
   ["proposal:slides/01-window", "A janela, com o navegador de slides"],
-  ["proposal:slides/40-animate-transition", "As transições no painel Animação"],
+  ["proposal:slides/40-animate-transition", "As transições no painel Animar"],
   ["proposal:slides/74-light-table", "A mesa de luz"],
   ["proposal:slides/68-menu-play", "O menu Reproduzir"],
 ]
