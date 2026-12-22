@@ -284,7 +284,7 @@ def replaces_a_font(name, path, row):
         next(n for n in walk(line) if n.get_name() == "Replace…" and n.get_n_actions() > 0).do_action(0)
         wait_for("the list of fonts", lambda: showing_named(app, "Select"))
         time.sleep(1)
-        type_text("DejaVu Serif")
+        type_text("Liberation Serif")
         time.sleep(1)
         # From the search to the list, and to its one row.
         press("Down", "space")
@@ -295,7 +295,7 @@ def replaces_a_font(name, path, row):
 
         wait_for("a font chosen", select).do_action(0)
         wait_for("the font to leave the list", lambda: listed() is None)
-        wait_for("the other font in the file", lambda: "Nowhere Sans" not in content() and "DejaVu Serif" in content())
+        wait_for("the other font in the file", lambda: "Nowhere Sans" not in content() and "Liberation Serif" in content())
         check(f"Replace of Desk {name} puts another font in place of one the system lacks ({row}, SF-17 AC-6)", True)
     finally:
         process.kill()
