@@ -94,6 +94,8 @@ libheif-rs = { version = "3.0.0", default-features = false, features = ["v1_17"]
 # Recording sound, and making movies and sounds smaller, by GStreamer,
 # which comes with GNOME and plays them already through GTK (W118, W119).
 gstreamer = { version = "0.25.4", features = ["v1_24"] }
+# Files in memory, for the movies and sounds that GStreamer plays and codes.
+rustix = { version = "1.1.6", features = ["fs"] }
 zune-jpeg = "0.5.15"
 
 desk-chart = { path = "crates/desk-chart" }

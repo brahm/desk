@@ -67,9 +67,9 @@ mod table_looks;
 mod tables;
 mod threads;
 
-pub use media::Reduction;
 pub use merge::MergePreview;
 pub use navigate::Navigate;
+pub(crate) use objects::refresh_contour;
 pub use objects::{NewShape, ObjectInfo, ObjectStylesInfo};
 pub use outline::OutlineRow;
 pub use sections::has_sections_clip;

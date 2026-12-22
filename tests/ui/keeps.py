@@ -9,13 +9,17 @@ Run it with ci/ui-test.sh, which starts a display and the accessibility
 bus.
 """
 
+import os
+import random
 import re
 import shutil
+import struct
 import subprocess
 import sys
 import tempfile
 import time
 import zipfile
+import zlib
 from pathlib import Path
 
 import gi
@@ -24,7 +28,7 @@ gi.require_version("Atspi", "2.0")
 from gi.repository import Atspi  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from files import activate, is_on  # noqa: E402
+from files import activate, is_on, pick  # noqa: E402
 from slides import FOREIGN_ODP  # noqa: E402
 from tables import FOREIGN_ODS, app_named, check, press, showing_named, type_text, wait_for, walk  # noqa: E402
 
@@ -198,6 +202,8 @@ def foreign(files, extension):
     content = files["content.xml"]
     if extension == "ods":
         content = re.sub(r"(<table:table [^>]*>)", rf"\1<table:shapes>{frame}</table:shapes>", content, count=1)
+    elif extension == "odt":
+        content = content.replace("<text:p/>", f"<text:p>{frame}</text:p>")
     else:
         content = re.sub(r"<draw:page ([^>]*)/>", rf"<draw:page \1>{frame}</draw:page>", content, count=1)
     return {**files, "content.xml": content}
@@ -302,6 +308,104 @@ def replaces_a_font(name, path, row):
         process.wait()
 
 
+def noise(side):
+    """A PNG of `side` pixels a side that does not pack: about 3 bytes a
+    pixel."""
+    rows = b"".join(b"\0" + random.Random(row).randbytes(side * 3) for row in range(side))
+    out = b"\x89PNG\r\n\x1a\n"
+    for kind, data in ((b"IHDR", struct.pack(">IIBBBBB", side, side, 8, 2, 0, 0, 0)), (b"IDAT", zlib.compress(rows)), (b"IEND", b"")):
+        out += struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data))
+    return out
+
+
+def reduces(work, name, extension, files, row):
+    """Reduce File Size tells how large the file is and would be, makes
+    its pictures smaller in this document as one change, or in a copy
+    (SF-17 AC-5)."""
+    binary = f"desk-{name.lower()}"
+    path = work / f"Boats.{extension}"
+    manifest = files["META-INF/manifest.xml"].replace(
+        "</manifest:manifest>",
+        '<manifest:file-entry manifest:full-path="Pictures/boat.png" manifest:media-type="image/png"/></manifest:manifest>',
+    )
+    write(path, {**foreign(files, extension), "META-INF/manifest.xml": manifest, "Pictures/boat.png": noise(900)})
+    large = path.stat().st_size
+
+    def pictures(file):
+        """How large the pictures of a file are, or none while it is
+        written."""
+        try:
+            with zipfile.ZipFile(file) as package:
+                return sum(i.file_size for i in package.infolist() if i.filename.endswith(".png") and "humbnail" not in i.filename)
+        except (zipfile.BadZipFile, OSError):
+            return 0
+
+    def button(label):
+        return next((n for n in walk(app) if n.get_name() == label and n.get_n_actions() > 0
+                     and n.get_state_set().contains(Atspi.StateType.SHOWING)), None)
+
+    # The file dialog of GTK, which is on the accessibility bus with the app.
+    env = dict(os.environ, GDK_DEBUG="no-portals")
+    process = subprocess.Popen([str(ROOT / "target" / "debug" / binary), str(path)], env=env)
+    try:
+        app = wait_for(f"Desk {name}", lambda: app_named(binary))
+        wait_for("its document", lambda: is_on(name, "reduce-file-size"))
+        activate(name, "reduce-file-size")
+        wait_for("the dialog", lambda: button("Reduce a Copy"))
+
+        def sizes():
+            """The two sizes, in MB or KB, once they are known."""
+            shown = [n.get_name() or "" for n in walk(app)]
+            found = [re.fullmatch(r"([\d.]+)\s([kM])B", text) for text in shown]
+            found = [float(m[1]) * (1000 if m[2] == "M" else 1) for m in found if m]
+            return found if len(found) >= 2 else None
+
+        now, then = wait_for("the sizes", sizes)[:2]
+        check(
+            f"Reduce File Size of Desk {name} tells the size of the file and an estimate: {now} and {then} KB ({row})",
+            abs(now * 1000 - large) < large / 10 and then < now / 4,
+        )
+        button("Reduce This File").do_action(0)
+        wait_for("the smaller picture in the file", lambda: 0 < pictures(path) < large / 4)
+        small = path.stat().st_size
+        check(
+            f"Reduce This File makes the file of Desk {name} smaller, about as estimated ({row}, SF-17 AC-5)",
+            abs(small - then * 1000) < large / 10,
+        )
+        wait_for("the dialog to close", lambda: showing_named(app, "Reducing File Size…") is None)
+        activate(name, "undo")
+        wait_for("the large picture back in the file", lambda: pictures(path) > large / 2)
+        check(f"and Undo of Desk {name} brings the picture back as it was", True)
+
+        activate(name, "reduce-file-size")
+        wait_for("the dialog", lambda: button("Reduce a Copy")).do_action(0)
+        copy = work / f"Boats copy.{extension}"
+        folder = work / "Small"
+        folder.mkdir(exist_ok=True)
+        pick(app, "Reduce File Size", "Save", folder / copy.name)
+        copy = folder / copy.name
+        wait_for("the copy", lambda: 0 < pictures(copy) < large / 4)
+        # Longer than the automatic save waits.
+        time.sleep(3)
+        check(f"Reduce a Copy of Desk {name} leaves the document as it is ({row})", pictures(path) > large / 2)
+    finally:
+        process.terminate()
+        process.wait(timeout=10)
+
+
+# A text document of another program, for the picture that `foreign` puts
+# in it.
+FOREIGN_ODT = {
+    "mimetype": "application/vnd.oasis.opendocument.text",
+    "META-INF/manifest.xml": FOREIGN_ODP["META-INF/manifest.xml"].replace(".presentation", ".text"),
+    "content.xml": (
+        '<office:document-content xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" '
+        'xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" office:version="1.3">'
+        "<office:body><office:text><text:p/></office:text></office:body></office:document-content>"
+    ),
+}
+
+
 def main():
     work = Path(tempfile.mkdtemp(prefix="desk-keeps-"))
     try:
@@ -318,6 +422,8 @@ def main():
             else:
                 write(path, files)
             keeps(name, path, edit, (information, lock))
+            row = {"Tables": "T031", "Slides": "S031", "Writer": "W029"}[name]
+            reduces(work, name, extension, FOREIGN_ODT if isinstance(files, Path) else files, row)
             takes_a_password(name, path, password)
     finally:
         shutil.rmtree(work, ignore_errors=True)

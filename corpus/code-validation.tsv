@@ -48,7 +48,7 @@ W025	pages	Done	done	SF-13	Documents	0	0	0	0	refactor	The three apps give their 
 W026	pages	Done	W5	SF-17	Documents	3	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Password
 W027	pages	Done	W5	SF-13	Documents	0	0	0	0	refactor	The three apps give their Opener over the formats of desk-filters::files (SF-13): ODT, ODS and ODP.	B-127 B-131 B-133 B-142 B-154 B-156	Lock document
 W028	pages	Done	C1	SF-13	Documents	0	0	0	0	refactor	The three apps give their Opener over the formats of desk-filters::files (SF-13): ODT, ODS and ODP.	B-127 B-131 B-133 B-142 B-154 B-156	Document information (author, title, keywords, comments)
-W029	pages	Done	W5	SF-18	Documents	4	4	0	0	adjust	Differ or are absent: PS-1989 A line with the current size and the estimated size of the file, in MB; PS-1992 Movie Format: Highest compatibility (H.264), at first; High efficiency; PS-1993 Movie Quality menu: 4K; 1080p (at first); Low Quality, Smaller File; a; and 1 more.	B-124	Reduce file size
+W029	pages	Done	W5	SF-18	Documents	8	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Reduce file size
 W030	pages	Partial	W5	SF-68	Files	2	0	0	0	refactor	The conversions that every app needs are inside the modules of the formats of Desk Writer. They move to modules of their own, and the filters of spreadsheets and presentations add their container alone (B-171).	B-171	Open formats
 W031	pages	Done	W5	SF-15	Documents	0	0	0	0	refactor	Ten rows of Pages differ or are absent (B-151). One sheet, with the formats the app declares (B-166).	B-151 B-166	Export
 W032	pages	Done	W5	SF-15	Documents	0	0	0	0	refactor	Ten rows of Pages differ or are absent (B-151). One sheet, with the formats the app declares (B-166).	B-151 B-166	ePub
@@ -205,7 +205,7 @@ T027	numbers	Done	C1	SF-13	Documents	0	0	0	2	refactor	The three apps give their 
 T028	numbers	Done	C1	SF-17	Documents	3	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Password
 T029	numbers	Done	C1	SF-13	Documents	1	0	0	0	refactor	The three apps give their Opener over the formats of desk-filters::files (SF-13): ODT, ODS and ODP.	B-127 B-131 B-133 B-142 B-154 B-156	Lock spreadsheet
 T030	numbers	Done	C1	SF-13	Documents	0	0	0	1	refactor	The three apps give their Opener over the formats of desk-filters::files (SF-13): ODT, ODS and ODP.	B-127 B-131 B-133 B-142 B-154 B-156	Document information (author, title, keywords, comments)
-T031	numbers	Started	C1	SF-18	Documents	0	0	0	6	adjust	The app does not use it yet, so it takes the mark of its function. Four rows of Pages differ or are absent. It uses no part of the page.	B-124	Reduce file size
+T031	numbers	Done	C1	SF-18	Documents	6	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Reduce file size
 T037	numbers	Done	C1	SF-13	Documents	0	0	0	1	refactor	The three apps give their Opener over the formats of desk-filters::files (SF-13): ODT, ODS and ODP.	B-127 B-131 B-133 B-142 B-154 B-156	Recent files
 T038	numbers	Partial	T1	SF-62	Tables	6	3	0	6	adjust	Differ or are absent: NS-0081 Sheet; NS-0577 A new sheet comes with one table of the kind Headers, of 10 rows by 5 ; NS-1391 Add a new sheet.	B-136	Several sheets per spreadsheet
 T039	numbers	Done	done	SF-62	Tables	10	2	3	1	adjust	Differ or are absent: NS-0293 The Format sidebar shows Sheet: Sheet Name; Background Color; Tab Colo; NS-1159 The tab of the sheet: Cut Sheet, Copy Sheet, Paste Sheet.	B-136	Rename, duplicate, delete, reorder sheets
@@ -277,7 +277,7 @@ T157	numbers	Started	C2	SF-26	Canvas	0	0	0	9	adjust	The app does not use it yet,
 T160	numbers	Started	C2	SF-21	Canvas	0	0	0	14	adjust	The app does not use it yet, so it takes the mark of its function. Widgets that know nothing of the page. 14 rows of Pages differ or are absent (B-124, B-126) and 10 wait for a run.	B-124 B-126	Shapes 🤖💲 (in 15)
 T161	numbers	Started	C2	SF-23	Canvas	0	1	0	22	adjust	The app does not use it yet, so it takes the mark of its function. 13 rows of Pages differ or are absent (B-124).	B-124 B-139	Edit points and curves
 T162	numbers	Started	C2	SF-25	Canvas	0	0	0	9	adjust	The app does not use it yet, so it takes the mark of its function. 12 rows of Pages differ or are absent: curved and right angle connections, line ends (B-124, B-105).	B-105 B-124	Lines and connections
-T165	numbers	Started	C2	SF-28	Canvas	0	0	1	29	adjust	The app does not use it yet, so it takes the mark of its function. 19 rows of Pages differ or are absent (B-124).	B-124 B-139	Sound and video
+T165	numbers	Started	C2	SF-28	Canvas	1	0	1	28	adjust	The app does not use it yet, so it takes the mark of its function. 19 rows of Pages differ or are absent (B-124).	B-124 B-139	Sound and video
 T166	numbers	Started	C2	SF-21	Canvas	0	0	0	7	adjust	The app does not use it yet, so it takes the mark of its function. Widgets that know nothing of the page. 14 rows of Pages differ or are absent (B-124, B-126) and 10 wait for a run.	B-124 B-126	Borders, picture frames, shadow, reflection, opacity
 T167	numbers	Started	C2	SF-21	Canvas	0	0	0	3	adjust	The app does not use it yet, so it takes the mark of its function. Widgets that know nothing of the page. 14 rows of Pages differ or are absent (B-124, B-126) and 10 wait for a run.	B-124 B-126	Fill
 T169	numbers	Started	C2	SF-21	Canvas	0	0	0	12	adjust	The app does not use it yet, so it takes the mark of its function. Widgets that know nothing of the page. 14 rows of Pages differ or are absent (B-124, B-126) and 10 wait for a run.	B-124 B-126	Object styles
@@ -311,7 +311,7 @@ S026	keynote	Done	C1	SF-13	Documents	0	0	0	3	refactor	The three apps give their 
 S028	keynote	Done	C1	SF-17	Documents	3	0	0	1	reusable	Every row of the survey that cites it was seen to work.	-	Password
 S029	keynote	Done	C1	SF-13	Documents	1	0	0	0	refactor	The three apps give their Opener over the formats of desk-filters::files (SF-13): ODT, ODS and ODP.	B-127 B-131 B-133 B-142 B-154 B-156	Lock presentation
 S030	keynote	Done	C1	SF-13	Documents	1	0	0	0	refactor	The three apps give their Opener over the formats of desk-filters::files (SF-13): ODT, ODS and ODP.	B-127 B-131 B-133 B-142 B-154 B-156	Spotlight metadata (author, title, keywords, comments)
-S031	keynote	Started	C1	SF-18	Documents	0	0	0	7	adjust	The app does not use it yet, so it takes the mark of its function. Four rows of Pages differ or are absent. It uses no part of the page.	B-124	Reduce file size
+S031	keynote	Done	C1	SF-18	Documents	7	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Reduce file size
 S033	keynote	Done	C1	SF-19	Documents	2	0	0	4	reusable	Every row of the survey that cites it was seen to work.	-	Language and region per presentation
 S034	keynote	Done	C1	SF-13	Documents	0	0	0	1	refactor	The three apps give their Opener over the formats of desk-filters::files (SF-13): ODT, ODS and ODP.	B-127 B-131 B-133 B-142 B-154 B-156	Recent files
 S201	keynote	Done	C1	SF-13	Documents	1	0	0	1	refactor	The three apps give their Opener over the formats of desk-filters::files (SF-13): ODT, ODS and ODP.	B-127 B-131 B-133 B-142 B-154 B-156	Move To (in 15)

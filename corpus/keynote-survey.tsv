@@ -70,7 +70,7 @@ KS-0033	File	Export To > Images…	-	Out	S171	-	-	-	out	rule	-	D-019
 KS-0034	File	Export To > HTML…	-	Out	S172	-	-	-	out	rule	-	D-019
 KS-0035	File	Export To > Keynote '09…	-	Out	S174	-	-	-	out	rule	-	D-019; the dialog of 16.0 says this export will be discontinued in a later version of Keynote
 KS-0036	File	Export To > Keynote X…	-	Out	S200	-	-	-	out	rule	-	New in 16.0, beta (D-047)
-KS-0037	File	Reduce File Size…	-	In	KOBJ-12 KXVI-06 S031	added	C1	-	planned	rule	-	-
+KS-0037	File	Reduce File Size…	-	In	KOBJ-12 KXVI-06 S031	added	C1	Main Menu > Reduce File Size…	same	test	-	-
 KS-0038	File	Advanced > Change File Type > Single File, Package	-	In	KXVI-07 S026	added	C1	-	planned	rule	-	An ODP is one file; S026 says what is left of the choice when Desk Slides saves
 KS-0039	File	Advanced > Language & Region…	-	In	KXVI-05 S033	added	C1	Main Menu > Language and Region…	same	test	-	-
 KS-0040	File	Set Password… / Change Password…	-	In	KDOC-14 S028	mapped	C1	Main Menu > Set Password…, Change Password…	same	test	-	-
@@ -873,11 +873,11 @@ KS-0836	Print	Grid: slides a page (2, 4, 6, 9, 16); Include slide numbers; Inclu
 KS-0837	Print	Handout: slides a page (1, 2, 3, 4); Include presenter notes; Include slide numbers; Include name and date	-	In	KEXP-01 S166	mapped	S5	-	planned	rule	-	-
 KS-0838	Print	Outline: Include name and date	-	In	KEXP-01 S166	mapped	S5	-	planned	rule	-	-
 KS-0839	Print	Options of Slide, Grid and Handout: Print slide backgrounds; Print each stage of builds; Include skipped slides; Print draft-quality images	-	In	KEXP-01 S166	mapped	S5	-	planned	rule	-	-
-KS-0840	Reduce File Size	Current Size and Estimated Size	-	In	KOBJ-12 KXVI-06 S031	added	C1	-	planned	rule	-	-
-KS-0841	Reduce File Size	General: Scale down large images; Remove trimmed parts of movies and audio	-	In	KOBJ-12 KXVI-06 S031	added	C1	-	planned	rule	-	-
-KS-0842	Reduce File Size	Movie Format: Most Compatible (H.264), High Efficiency (HEVC) or Preserve Original Format	-	In	KXVI-06 KXVI-49 S031 S121	added	C1 C2	-	planned	rule	-	-
-KS-0843	Reduce File Size	Movie Quality: 4K, 1080p or Low Quality / Smaller File	-	In	KXVI-06 S031	added	C1	-	planned	rule	-	-
-KS-0844	Reduce File Size	Reduce This File, Cancel and Reduce a Copy	-	In	KOBJ-12 KXVI-06 S031	added	C1	-	planned	rule	-	-
+KS-0840	Reduce File Size	Current Size and Estimated Size	-	In	KOBJ-12 KXVI-06 S031	added	C1	Main Menu > Reduce File Size…	same	test	-	-
+KS-0841	Reduce File Size	General: Scale down large images; Remove trimmed parts of movies and audio	-	In	KOBJ-12 KXVI-06 S031	added	C1	Main Menu > Reduce File Size…	same	test	-	-
+KS-0842	Reduce File Size	Movie Format: Most Compatible (H.264), High Efficiency (HEVC) or Preserve Original Format	-	In	KXVI-06 KXVI-49 S031 S121	added	C1 C2	Main Menu > Reduce File Size…	by decision	test	-	HEVC is offered on a computer that has its encoder. Preserve Original Format keeps the movies as they are, and a movie is replaced only when it comes out a quarter smaller (D-098)
+KS-0843	Reduce File Size	Movie Quality: 4K, 1080p or Low Quality / Smaller File	-	In	KXVI-06 S031	added	C1	Main Menu > Reduce File Size…	by decision	test	-	Low Quality is 720p (D-098)
+KS-0844	Reduce File Size	Reduce This File, Cancel and Reduce a Copy	-	In	KOBJ-12 KXVI-06 S031	added	C1	Main Menu > Reduce File Size…	same	test	-	-
 KS-0845	Language and Region	Language (System at first), Region, and a sample of a date, a time, a number and a currency, with Cancel and OK	-	In	KXVI-05 S033	added	C1	-	planned	rule	-	-
 KS-0846	Set Password	Password, Verify, Password Hint (Recommended), Cancel and Set Password	-	In	KDOC-14 S028	mapped	C1	Set Password dialog: Password, Verify, Password Hint; Cancel and Set Password	same	test	-	-
 KS-0847	Set Password	Open with Touch ID	-	NA	S028	-	-	-	n/a	rule	-	Touch ID of Apple (D-005)
@@ -1038,7 +1038,7 @@ KS-1001	Guide: sharing and files	Create an animated GIF	-	Out	S170	-	-	-	out	rul
 KS-1002	Guide: sharing and files	Post your presentation in a blog	-	Out	S177	-	-	-	out	rule	-	-
 KS-1003	Guide: sharing and files	Use iCloud Drive with Keynote; Transfer files with AirDrop; Transfer presentations with Handoff	-	Out	S180	-	-	-	out	rule	-	-
 KS-1004	Guide: sharing and files	Export to PowerPoint or another file format	-	In	KEXP-04 KEXP-05 KXVI-08 S167 S168 S194 S195	added	S5	-	planned	rule	-	Movie, animated GIF, images, HTML, Keynote '09 and the Keynote Interchange Format are out of scope (D-019, D-047)
-KS-1005	Guide: sharing and files	Reduce the presentation file size	-	In	KOBJ-12 KXVI-06 S031	added	C1	-	planned	rule	-	-
+KS-1005	Guide: sharing and files	Reduce the presentation file size	-	In	KOBJ-12 KXVI-06 S031	added	C1	Main Menu > Reduce File Size…	same	test	-	-
 KS-1006	Guide: sharing and files	Save a large presentation as a package file	-	In	KXVI-07 S026	added	C1	-	planned	rule	-	-
 KS-1007	Guide: sharing and files	Restore an earlier version of a presentation	-	In	KDOC-08 S025	mapped	C1	-	planned	rule	-	-
 KS-1008	Guide: sharing and files	Move a presentation	-	In	KXVI-04 S201	added	C1	-	planned	rule	-	-

@@ -2855,7 +2855,7 @@ fn picture_size(picture: &desk_model::Picture, room: (f64, f64)) -> (f64, f64) {
 
 /// Traces again the contour that text wraps tightly around an object
 /// whose shape, picture or size `before` changed (OBJ-17).
-pub(super) fn refresh_contour(object: &mut Object, before: &Object) {
+pub(crate) fn refresh_contour(object: &mut Object, before: &Object) {
     if object.contour.is_none() {
         return;
     }

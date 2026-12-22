@@ -123,15 +123,14 @@ impl Dialog {
         if self.stop_preview() {
             return;
         }
-        let Some(file) = self
+        let Some(player) = self
             .recorded
             .borrow()
             .as_ref()
-            .and_then(crate::media::file_of)
+            .and_then(crate::media::stream_of)
         else {
             return;
         };
-        let player = gtk::MediaFile::for_file(&file);
         // At the end of the sound, or when it cannot play, the button
         // offers Preview again; a player stopped before no longer counts.
         let weak = Rc::downgrade(self);

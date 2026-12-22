@@ -6,67 +6,64 @@
 //! from the start to the stop that the QuickTime inspector sets.
 
 use std::cell::{Cell, RefCell};
-use std::collections::HashMap;
+use std::os::fd::AsRawFd;
 use std::path::PathBuf;
 use std::rc::Rc;
 use std::time::Duration;
 
 use desk_model::{Media, Picture, Repeat};
 use gtk::prelude::*;
-use gtk::{gdk, gio, glib};
+use gtk::{gdk, glib};
 
 /// How long finding the poster frame of a movie may take before it is
 /// left without one.
 const PROBE_TIME: Duration = Duration::from_secs(10);
 
 /// The widest or highest a poster frame is kept, in pixels.
-const POSTER_SIDE: f64 = 1280.0;
+pub const POSTER_SIDE: f64 = 1280.0;
 
-thread_local! {
-    /// The files written for the movies and sounds played, by the length
-    /// and a hash of their bytes: never by their address, which new bytes
-    /// take once old ones are freed.
-    static FILES: RefCell<HashMap<(usize, u64), PathBuf>> = RefCell::new(HashMap::new());
-    /// The files written so far, which numbers their names.
-    static WRITTEN: Cell<usize> = const { Cell::new(0) };
-}
+/// A file in memory, which goes when it is dropped. The player and the
+/// encoders read and write files by their paths, and a movie or a sound of
+/// a document with a password is never written on the disk outside its
+/// file (B-187, D-097).
+pub struct MemoryFile(std::fs::File);
 
-/// A file with the bytes of a movie or a sound, which the player reads:
-/// written once in the cache of the user for the bytes of a document.
-pub fn file_of(media: &Media) -> Option<gio::File> {
-    let data = media.data();
-    let key = (data.len(), {
-        let mut hasher = std::hash::DefaultHasher::new();
-        std::hash::Hasher::write(&mut hasher, data);
-        std::hash::Hasher::finish(&hasher)
-    });
-    if let Some(path) = FILES.with(|f| f.borrow().get(&key).cloned())
-        && path.exists()
-    {
-        return Some(gio::File::for_path(path));
+impl MemoryFile {
+    /// An empty file, for an encoder to write.
+    pub fn new() -> std::io::Result<Self> {
+        let file = rustix::fs::memfd_create("desk-media", rustix::fs::MemfdFlags::CLOEXEC)?;
+        Ok(Self(file.into()))
     }
-    let dir = glib::user_cache_dir().join("desk").join("media");
-    std::fs::create_dir_all(&dir).ok()?;
-    let number = WRITTEN.replace(WRITTEN.get() + 1);
-    let name = format!(
-        "{}-{number}-{:x}.{}",
-        std::process::id(),
-        data.len(),
-        media.format().extension()
-    );
-    let path = dir.join(name);
-    std::fs::write(&path, data).ok()?;
-    FILES.with(|f| f.borrow_mut().insert(key, path.clone()));
-    Some(gio::File::for_path(path))
+
+    /// A file with the bytes of a movie or a sound.
+    pub fn of(media: &Media) -> std::io::Result<Self> {
+        let mut file = Self::new()?;
+        std::io::Write::write_all(&mut file.0, media.data())?;
+        Ok(file)
+    }
+
+    /// Its path, good in this process for as long as the file lives.
+    pub fn path(&self) -> PathBuf {
+        PathBuf::from(format!("/proc/self/fd/{}", self.0.as_raw_fd()))
+    }
+
+    /// What was written into it.
+    pub fn read(&self) -> std::io::Result<Vec<u8>> {
+        std::fs::read(self.path())
+    }
 }
 
-/// Takes out the files written for playing, as the app quits.
-pub fn clean_up() {
-    FILES.with(|f| {
-        for path in f.borrow_mut().drain().map(|(_, p)| p) {
-            let _ = std::fs::remove_file(path);
-        }
+/// What GTK plays a movie or a sound with, which keeps its file in memory
+/// for as long as it lives.
+pub fn stream_of(media: &Media) -> Option<gtk::MediaFile> {
+    let file = MemoryFile::of(media)
+        .inspect_err(|error| glib::g_warning!("desk", "cannot play: {error}"))
+        .ok()?;
+    let stream = gtk::MediaFile::for_filename(file.path());
+    stream.connect_file_notify(move |_| {
+        let _kept = &file;
     });
+    Some(stream)
 }
 
 /// A frame of a movie as a picture in PNG.
@@ -102,11 +99,10 @@ type Probed = dyn FnOnce(Option<Picture>, Option<u32>);
 /// at `at` milliseconds, then calls `done` with them; with none of them
 /// when GTK cannot play the file.
 pub fn probe(media: &Media, at: u32, done: impl FnOnce(Option<Picture>, Option<u32>) + 'static) {
-    let Some(file) = file_of(media) else {
+    let Some(stream) = stream_of(media) else {
         done(None, None);
         return;
     };
-    let stream = gtk::MediaFile::for_file(&file);
     stream.set_muted(true);
     let done: Rc<RefCell<Option<Box<Probed>>>> = Rc::new(RefCell::new(Some(Box::new(done))));
     let duration = Rc::new(Cell::new(None::<u32>));
@@ -186,10 +182,9 @@ pub fn probe(media: &Media, at: u32, done: impl FnOnce(Option<Picture>, Option<u
 /// large, from its start to its stop, repeated as it says, until the
 /// window closes.
 pub fn play(parent: &impl IsA<gtk::Widget>, size: (i32, i32), media: &Media) {
-    let Some(file) = file_of(media) else {
+    let Some(stream) = stream_of(media) else {
         return;
     };
-    let stream = gtk::MediaFile::for_file(&file);
     stream.set_volume(f64::from(media.volume.min(100)) / 100.0);
     let (start, stop, repeat) = (media.start, media.end(), media.repeat);
     stream.connect_prepared_notify(move |stream| {
@@ -260,33 +255,20 @@ mod tests {
         Media::from_bytes(bytes).unwrap()
     }
 
-    fn read(file: &gio::File) -> Vec<u8> {
-        std::fs::read(file.path().unwrap()).unwrap()
-    }
-
     #[test]
     fn w118_the_file_of_a_sound_holds_its_own_bytes() {
-        // Cleaned up even when an assertion fails.
-        struct Clean;
-        impl Drop for Clean {
-            fn drop(&mut self) {
-                clean_up();
-            }
-        }
-        let _clean = Clean;
-        let first = sound(1);
-        let file = file_of(&first).unwrap();
-        // The same bytes keep their file, also as another copy.
-        assert_eq!(file_of(&first).unwrap().path(), file.path());
-        assert_eq!(file_of(&sound(1)).unwrap().path(), file.path());
-        // Other bytes of the same length get their own, also once the
-        // first are gone and new ones may take their address.
-        drop(first);
-        for tag in 2..20 {
-            let next = sound(tag);
-            assert_eq!(read(&file_of(&next).unwrap()), next.data());
-        }
-        clean_up();
-        assert!(!file.path().unwrap().exists());
+        let (first, second) = (sound(1), sound(2));
+        let files = [&first, &second].map(|m| MemoryFile::of(m).unwrap());
+        assert_eq!(files[0].read().unwrap(), first.data());
+        assert_eq!(files[1].read().unwrap(), second.data());
+        // The file goes with what holds it.
+        let path = files[0].path();
+        let is_ours = || {
+            std::fs::read_link(&path).is_ok_and(|to| to.to_string_lossy().contains("desk-media"))
+                && std::fs::read(&path).is_ok_and(|bytes| bytes == first.data())
+        };
+        assert!(is_ours());
+        drop(files);
+        assert!(!is_ours());
     }
 }

@@ -87,6 +87,7 @@ mod properties;
 mod record_dialog;
 mod recorder;
 mod recovery;
+mod reduce;
 mod replace_file;
 mod review_bar;
 mod ruler;
@@ -696,8 +697,6 @@ pub fn run(profile: &'static Profile) -> gtk::glib::ExitCode {
         }
     });
 
-    // The files written for playing movies and sounds go with the app.
-    app.connect_shutdown(|_| media::clean_up());
     app.run()
 }
 
