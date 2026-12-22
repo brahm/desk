@@ -163,6 +163,71 @@ impl Document {
         let templates = self.page_templates();
         templates.get(templates.of_page(page)?)
     }
+
+    /// Whether Reapply Page Template would change a page: an object of
+    /// its template is gone from it, or is no longer as the template has
+    /// it. The content of the placeholders is the page's.
+    pub fn page_left_its_template(&self, page: u32) -> bool {
+        let Some(template) = self.page_template_of(page) else {
+            return false;
+        };
+        let on_page: Vec<&Object> = self
+            .objects()
+            .iter()
+            .filter(|o| o.anchor == Anchor::Page(page) && o.template_object.is_some())
+            .collect();
+        on_page.len() != template.objects.len()
+            || on_page.iter().zip(&template.objects).any(|(o, t)| {
+                o.template_object != Some(t.id) || as_placed(o, t.id) != as_placed(t, t.id)
+            })
+    }
+}
+
+/// An object without what tells a copy from the object it copies: its
+/// identifiers, its anchor, what the document keeps about it, and the
+/// content of a placeholder.
+fn as_placed(object: &Object, id: NodeId) -> Object {
+    // A page whose template has a table or a gallery always offers
+    // Reapply, as their cells and pictures keep their identifiers here.
+    // shortcut: compares no cells, compare them once templates have tables.
+    let mut placed = object.map_paragraphs(&|p| {
+        crate::Paragraph::from_runs(id, p.style(), p.attrs().clone(), p.runs().cloned())
+            .unwrap_or_else(|_| p.clone())
+    });
+    placed.untrack();
+    placed.id = id;
+    placed.anchor = Anchor::Page(0);
+    placed.origin = None;
+    placed.comments = crate::CommentIds::none();
+    placed.template_object = None;
+    match &mut placed.kind {
+        ObjectKind::Shape(crate::Shape::Connection(line)) => {
+            line.start = None;
+            line.end = None;
+        }
+        ObjectKind::TextBox(text) => text.next = None,
+        ObjectKind::Group(members) => {
+            *members = members.iter().map(|m| as_placed(m, id)).collect();
+        }
+        _ => {}
+    }
+    match placed.placeholder.as_mut().map(|p| {
+        p.filled = false;
+        p.kind
+    }) {
+        Some(PlaceholderKind::Text) => {
+            if let Some(text) = placed.text_box_mut() {
+                text.paragraphs = Arc::from([]);
+            }
+        }
+        Some(PlaceholderKind::Media) => {
+            placed.kind = ObjectKind::Shape(crate::Shape::Rectangle);
+            placed.contour = None;
+            placed.contour_parts = Default::default();
+        }
+        None => {}
+    }
+    placed
 }
 
 /// The content that a placeholder holds, to carry to another one.

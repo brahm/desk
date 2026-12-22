@@ -435,6 +435,12 @@ impl Inspector {
         );
         contexts.insert(Context::Group, vec![style(), arrange()]);
         contexts.insert(Context::Line, vec![style(), arrange()]);
+        // Without the styles of one kind, for objects of different kinds.
+        contexts.insert(
+            Context::Pictured,
+            vec![Tab::new("style", n_("Style"), &[graphic]), arrange()],
+        );
+        contexts.insert(Context::Mixed, vec![arrange()]);
         // The Page pane of Pages: what a page of a page layout document has
         // of its own (INT-03).
         contexts.insert(
@@ -872,6 +878,9 @@ impl Inspector {
             if page_layout && editor.nothing_selected() {
                 context = Context::Page;
             }
+            if let Some(different) = editor.different_kinds() {
+                context = different;
+            }
             match context {
                 Context::Table => self.table.show(&editor),
                 Context::Chart => self.chart.show(&editor),
@@ -946,7 +955,10 @@ impl Inspector {
         self.mail_merge.show(format);
         self.links.show(format);
         self.page_template.show(format);
-        self.placeholder.show(format);
+        self.placeholder.show(
+            format,
+            matches!(context, Context::Pictured | Context::Mixed),
+        );
         self.effects.show(&format.character, paragraph);
     }
 }
@@ -1216,6 +1228,47 @@ mod tests {
             assert_eq!(width(FORMAT, Context::Table), Some(404));
             assert_eq!(width(FORMAT, Context::Chart), Some(404));
             assert_eq!(width(DOCUMENT, Context::Text), Some(404));
+        });
+    }
+
+    #[test]
+    fn obj_30_objects_of_different_kinds_have_what_they_share() {
+        crate::with_gtk(|| {
+            let _ = adw::init();
+            let view = crate::DocumentView::new();
+            let editor = TextEditor::new(&view, desk_model::Document::new_page_layout());
+            let shown = editor.clone();
+            let inspector = Inspector::new(Rc::new(move || Some(shown.clone())));
+            let has = |tab: &str| inspector.levels.show_tab(tab);
+            let insert = |insert: &dyn Fn()| {
+                insert();
+                editor.selected_objects()[0]
+            };
+            let shape = insert(&|| editor.insert_shape(crate::editing::NewShape::Rectangle));
+            let line = insert(&|| editor.insert_shape(crate::editing::NewShape::Line));
+            let chart = insert(&|| editor.insert_chart(desk_model::chart::ChartKind::Column));
+            let picture = insert(&|| {
+                let (_, picture) = crate::bullet_pictures::pictures().remove(0);
+                editor.insert_picture_at(picture, None);
+            });
+            let select = |ids: &[desk_model::NodeId]| {
+                editor.select_objects(ids.to_vec());
+                inspector.show(&editor.format());
+            };
+
+            // PS-3190: Arrange alone, without the menu of placeholders.
+            select(&[shape, chart]);
+            assert!(has("arrange") && !has("chart") && !has("style"));
+            assert!(!inspector.placeholder.widget().is_visible());
+            // PS-3191: a shape and an image have a style too.
+            select(&[shape, picture]);
+            assert!(has("arrange") && has("style") && !has("image") && !has("text"));
+            // Shapes and lines are one kind.
+            select(&[shape, line]);
+            assert!(has("style") && has("text") && has("arrange"));
+            assert!(inspector.placeholder.widget().is_visible());
+            select(&[chart]);
+            assert!(has("chart") && has("arrange"));
         });
     }
 

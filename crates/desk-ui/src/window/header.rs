@@ -303,7 +303,7 @@ fn add_page_button() -> gtk::Stack {
     let label = tr("Add Page");
     let words = gtk::Button::builder()
         .icon_name("document-new-symbolic")
-        .action_name("win.insert-page-break")
+        .action_name("win.add-page")
         .tooltip_text(&label)
         .build();
     formatting::labelled(&words, &label);
@@ -324,10 +324,7 @@ fn add_page_button() -> gtk::Stack {
 /// apply is left out, as Insert holds the menu in any document.
 pub(super) fn add_page_menu(hidden: bool) -> gio::Menu {
     let menu = gio::Menu::new();
-    menu.append_item(&commands::item_as(
-        "win.insert-page-break",
-        &tr("_Blank Page"),
-    ));
+    menu.append_item(&commands::item("win.add-page"));
     let templates = gio::Menu::new();
     for item in [
         commands::item("win.page-templates"),

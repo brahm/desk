@@ -228,6 +228,14 @@ impl TextEditor {
         self.layout_page_edit(undo, |edit| edit.apply_page_template(page, &name));
     }
 
+    /// Whether the page in sight is no longer as its template has it,
+    /// which Reapply Page Template puts right (PS-3273).
+    pub fn page_left_its_template(&self) -> bool {
+        let page = self.template_page();
+        let state = self.state.borrow();
+        state.template_pages.is_none() && state.editor.document().page_left_its_template(page)
+    }
+
     /// Applies the template of the page in sight again, when it has one.
     pub fn reapply_page_template(&self) {
         if let Some(name) = self.current_page_template() {

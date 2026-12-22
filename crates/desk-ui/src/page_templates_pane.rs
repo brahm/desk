@@ -34,7 +34,6 @@ const PLACEHOLDERS: [(Option<PlaceholderKind>, &str); 3] = [
 pub struct TemplateGroup {
     group: compact::Group,
     template: compact::ComboRow,
-    reapply: gtk::Button,
     /// The names in the list, after None.
     names: RefCell<Vec<Arc<str>>>,
     /// The row of the template of the page shown.
@@ -52,6 +51,8 @@ impl TemplateGroup {
             .build();
         let reapply = gtk::Button::builder()
             .label(tr("Reapply"))
+            // Off while the page is as its template has it, as in the menu.
+            .action_name("win.reapply-page-template")
             .tooltip_text(tr(
                 "Put back the objects of the template, keeping the content of its placeholders",
             ))
@@ -77,7 +78,6 @@ impl TemplateGroup {
         let this = Rc::new(Self {
             group,
             template,
-            reapply,
             names: RefCell::new(Vec::new()),
             shown: Cell::new(0),
             updating: Cell::new(false),
@@ -101,14 +101,6 @@ impl TemplateGroup {
                     row.set_selected(this.shown.get());
                     this.updating.set(false);
                 }
-            }
-        });
-        let weak = Rc::downgrade(&this);
-        this.reapply.connect_clicked(move |_| {
-            if let Some(this) = weak.upgrade()
-                && let Some(editor) = (this.editor)()
-            {
-                editor.reapply_page_template();
             }
         });
         this
@@ -143,7 +135,6 @@ impl TemplateGroup {
             self.template.set_selected(at);
         }
         self.template.set_sensitive(!names.is_empty());
-        self.reapply.set_sensitive(current.is_some());
         self.updating.set(false);
     }
 }
@@ -221,11 +212,12 @@ impl PlaceholderGroup {
     }
 
     /// Shows the placeholder of the first selected object, and hides the
-    /// group otherwise: any document has placeholders, as templates of
-    /// Pages do (W024), and a page layout document keeps them when a
-    /// template is applied again (W095).
-    pub fn show(&self, format: &Format) {
-        let Some(info) = format.object.as_ref() else {
+    /// group with none and with objects of different kinds, as Pages has
+    /// the commands off then (PS-2958): any document has placeholders, as
+    /// templates of Pages do (W024), and a page layout document keeps them
+    /// when a template is applied again (W095).
+    pub fn show(&self, format: &Format, mixed: bool) {
+        let Some(info) = format.object.as_ref().filter(|_| !mixed) else {
             self.group.set_visible(false);
             return;
         };

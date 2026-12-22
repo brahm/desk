@@ -14,7 +14,7 @@ use std::collections::HashMap;
 use std::rc::Rc;
 
 use adw::prelude::*;
-use desk_model::ObjectKind;
+use desk_model::{Object, ObjectKind};
 
 use crate::compact;
 use crate::editing::ObjectInfo;
@@ -42,6 +42,11 @@ pub enum Context {
     Drawing,
     /// A 3D object (W116).
     Model,
+    /// Shapes and images together, which share a style (OBJ-30).
+    Pictured,
+    /// Objects of other different kinds together, which only Arrange is
+    /// for (OBJ-30).
+    Mixed,
     /// Nothing selected in Desk Slides: the slide itself (KINT-13).
     Slide,
     /// Nothing selected in a page layout document: the page in sight
@@ -52,22 +57,45 @@ pub enum Context {
 impl Context {
     /// The kind of the first selected object, or text when none is.
     pub fn of(object: Option<&ObjectInfo>) -> Self {
-        match object.map(|info| &info.object.kind) {
-            None => Self::Text,
-            Some(ObjectKind::Image(_)) => Self::Image,
-            Some(ObjectKind::Shape(shape)) if shape.is_line() => Self::Line,
-            Some(ObjectKind::Shape(_)) => Self::Shape,
-            Some(ObjectKind::TextBox(_)) => Self::TextBox,
-            Some(ObjectKind::Media(media)) if media.is_sound() => Self::Sound,
-            Some(ObjectKind::Media(_)) => Self::Movie,
-            Some(ObjectKind::Table(_)) => Self::Table,
-            Some(ObjectKind::Chart(_)) => Self::Chart,
-            Some(ObjectKind::Equation(_)) => Self::Equation,
-            Some(ObjectKind::Gallery(_)) => Self::Gallery,
-            Some(ObjectKind::Drawing(_)) => Self::Drawing,
-            Some(ObjectKind::Model(_)) => Self::Model,
+        object.map_or(Self::Text, |info| Self::of_kind(&info.object.kind))
+    }
+
+    fn of_kind(kind: &ObjectKind) -> Self {
+        match kind {
+            ObjectKind::Image(_) => Self::Image,
+            ObjectKind::Shape(shape) if shape.is_line() => Self::Line,
+            ObjectKind::Shape(_) => Self::Shape,
+            ObjectKind::TextBox(_) => Self::TextBox,
+            ObjectKind::Media(media) if media.is_sound() => Self::Sound,
+            ObjectKind::Media(_) => Self::Movie,
+            ObjectKind::Table(_) => Self::Table,
+            ObjectKind::Chart(_) => Self::Chart,
+            ObjectKind::Equation(_) => Self::Equation,
+            ObjectKind::Gallery(_) => Self::Gallery,
+            ObjectKind::Drawing(_) => Self::Drawing,
+            ObjectKind::Model(_) => Self::Model,
             // A group, or a kind of object that came later.
-            Some(_) => Self::Group,
+            _ => Self::Group,
+        }
+    }
+
+    /// The kind of several objects of different kinds, or none when they
+    /// are all alike. Shapes, lines and text boxes are one kind, as in
+    /// Pages.
+    pub fn of_different<'a>(objects: impl Iterator<Item = &'a Object>) -> Option<Self> {
+        let mut kinds: Vec<Self> = objects
+            .map(|object| match Self::of_kind(&object.kind) {
+                Self::Line | Self::TextBox => Self::Shape,
+                kind => kind,
+            })
+            .collect();
+        kinds.dedup();
+        if kinds.iter().all(|kind| *kind == kinds[0]) {
+            None
+        } else if kinds.iter().all(|k| [Self::Shape, Self::Image].contains(k)) {
+            Some(Self::Pictured)
+        } else {
+            Some(Self::Mixed)
         }
     }
 
@@ -89,6 +117,8 @@ impl Context {
             Self::Gallery => tr("Image Gallery"),
             Self::Drawing => tr("Drawing"),
             Self::Model => tr("3D Object"),
+            Self::Pictured => tr("Objects"),
+            Self::Mixed => tr("Arrange"),
             Self::Slide => tr("Slide"),
             Self::Page => tr("Page"),
         }
@@ -757,6 +787,8 @@ mod tests {
             Context::Gallery,
             Context::Drawing,
             Context::Model,
+            Context::Pictured,
+            Context::Mixed,
             Context::Slide,
             Context::Page,
         ] {

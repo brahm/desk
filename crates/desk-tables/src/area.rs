@@ -797,6 +797,7 @@ impl SheetsArea {
             ("table-add-column-after", free && cells),
             ("show-table-name", free && table),
             ("deselect-all", selection != Selection::None),
+            ("zoom-to-selection", selection != Selection::None),
         ] {
             if let Some(action) = self
                 .actions
@@ -999,16 +1000,6 @@ impl SheetsArea {
                 return;
             };
             let level = match value.as_str() {
-                // Zoom to Selection (B-027).
-                "selection" => {
-                    match this.canvas.zoom_to_selection() {
-                        Some(zoom) => {
-                            desk_ui::show_zoom(&this.bottom.zoom, zoom);
-                        }
-                        None => this.root.error_bell(),
-                    }
-                    return;
-                }
                 "in" => geometry::zoom_in(this.canvas.zoom()),
                 "out" => geometry::zoom_out(this.canvas.zoom()),
                 level => level.parse().unwrap_or(geometry::DEFAULT_ZOOM),
@@ -1017,6 +1008,17 @@ impl SheetsArea {
             desk_ui::show_zoom(&this.bottom.zoom, level);
         });
         self.actions.add_action(&zoom);
+        // Zoom to Selection (B-027).
+        let to_selection = gio::SimpleAction::new("zoom-to-selection", None);
+        let weak = Rc::downgrade(self);
+        to_selection.connect_activate(move |_, _| {
+            let Some(this) = weak.upgrade() else { return };
+            match this.canvas.zoom_to_selection() {
+                Some(zoom) => desk_ui::show_zoom(&this.bottom.zoom, zoom),
+                None => this.root.error_bell(),
+            }
+        });
+        self.actions.add_action(&to_selection);
 
         // The formula bar, which View shows and hides (AC-5).
         let formula_bar = gio::SimpleAction::new_stateful("formula-bar", None, &true.to_variant());

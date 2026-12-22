@@ -336,7 +336,7 @@ thread_local! {
 }
 
 /// The actions that need a document.
-const DOCUMENT_ACTIONS: [&str; 112] = [
+const DOCUMENT_ACTIONS: [&str; 114] = [
     "outline",
     "screen-view",
     "text-size",
@@ -347,6 +347,7 @@ const DOCUMENT_ACTIONS: [&str; 112] = [
     "comments",
     "colors",
     "navigate",
+    "zoom-to-selection",
     "thumbnails",
     "delete-page",
     "special-characters",
@@ -392,6 +393,7 @@ const DOCUMENT_ACTIONS: [&str; 112] = [
     "copy-paragraph-style",
     "copy-character-style",
     "import-styles",
+    "add-page",
     "insert-page-break",
     "insert-column-break",
     "insert-layout-break",
@@ -2267,6 +2269,7 @@ impl DocumentWindow {
         if visiting {
             for action in [
                 "delete-page",
+                "add-page",
                 "insert-page-break",
                 "insert-layout-break",
                 "insert-section-break",
@@ -2352,8 +2355,21 @@ impl DocumentWindow {
             // flag of the edits once a long selection makes typing slow.
             text_overrides: state.objects == 0 && editor.overrides().text,
             object_text: editor.selected_objects_have_text(),
+            mixed: editor.different_kinds().is_some(),
+            by_page: self.navigates_by() == crate::editing::Navigate::Page,
+            left_template: editor.page_left_its_template(),
             ..state
         })
+    }
+
+    /// What Previous and Next go through, as Navigate By says.
+    fn navigates_by(&self) -> crate::editing::Navigate {
+        self.actions
+            .action_state("navigate-by")
+            .and_then(|s| s.get::<String>())
+            .map_or(crate::editing::Navigate::Page, |n| {
+                crate::editing::Navigate::from_name(&n)
+            })
     }
 
     /// Turns each command with a rule on or off by what is selected now,
@@ -4602,7 +4618,7 @@ impl DocumentWindow {
                 }
             });
         }
-        let simple: [(&str, WindowAction); 31] = [
+        let simple: [(&str, WindowAction); 32] = [
             ("move-tab", |this| this.frame().move_out(&this.root)),
             ("merge-windows", |this| this.frame().merge_all()),
             ("next-inspector-tab", |this| this.step_inspector_tab(true)),
@@ -4626,6 +4642,16 @@ impl DocumentWindow {
             ("save-as", |this| this.save_as(|_| {})),
             ("save-as-template", Self::save_as_template),
             ("convert-to-page-layout", Self::ask_convert_to_page_layout),
+            // Zoom to Selection (B-027); in Screen View, the size of the
+            // text as it is.
+            ("zoom-to-selection", |this| {
+                let screen = this.editor().is_some_and(|e| e.screen_view());
+                match this.view.selection_bounds() {
+                    _ if screen => this.view.set_zoom(geometry::DEFAULT_ZOOM),
+                    Some((page, bounds)) => this.view.zoom_to_box(page, bounds),
+                    None => this.window().error_bell(),
+                }
+            }),
             ("convert-to-word-processing", |this| {
                 if let Some(editor) = this.editor() {
                     editor.convert_to_word_processing();
@@ -4726,7 +4752,7 @@ impl DocumentWindow {
             // flow is always as wide as the window (PXV-01).
             let screen = this.editor().is_some_and(|e| e.screen_view());
             let value = match value.as_str() {
-                "fit-width" | "fit-page" | "selection" | "content" if screen => {
+                "fit-width" | "fit-page" | "content" if screen => {
                     geometry::DEFAULT_ZOOM.to_string()
                 }
                 _ => value,
@@ -4737,14 +4763,7 @@ impl DocumentWindow {
                 // The zoom then follows the window (INT-08).
                 "fit-width" => return view.set_fit(Some(geometry::Fit::Width)),
                 "fit-page" => return view.set_fit(Some(geometry::Fit::Page)),
-                // Zoom to Selection and Zoom to Fit Content (B-027).
-                "selection" => {
-                    match view.selection_bounds() {
-                        Some((page, bounds)) => view.zoom_to_box(page, bounds),
-                        None => this.window().error_bell(),
-                    }
-                    return;
-                }
+                // Zoom to Fit Content (B-027).
                 "content" => {
                     if let Some(page) = view.current_page() {
                         let beyond = this.editor().and_then(|e| e.objects_bounds(page));
@@ -4994,6 +5013,7 @@ impl DocumentWindow {
             action.set_state(&value.to_variant());
             let kind = crate::editing::Navigate::from_name(&value);
             this.controls.show_navigate(kind);
+            this.apply_rules();
         });
         self.actions.add_action(&navigate_by);
         // What the count over the document counts (DOC-20), kept in the
@@ -5028,16 +5048,8 @@ impl DocumentWindow {
             else {
                 return;
             };
-            let kind = this
-                .window()
-                .lookup_action("navigate-by")
-                .and_then(|a| a.state())
-                .and_then(|s| s.get::<String>())
-                .map_or(crate::editing::Navigate::Page, |n| {
-                    crate::editing::Navigate::from_name(&n)
-                });
             if let Some(editor) = this.editor()
-                && !editor.navigate(kind, forward)
+                && !editor.navigate(this.navigates_by(), forward)
             {
                 this.window().error_bell();
             }
@@ -5258,6 +5270,7 @@ impl DocumentWindow {
         self.add_spelling_actions();
 
         for (name, kind) in [
+            ("add-page", BreakKind::Page),
             ("insert-page-break", BreakKind::Page),
             ("insert-column-break", BreakKind::Column),
             ("insert-layout-break", BreakKind::Layout),
@@ -7661,18 +7674,19 @@ mod tests {
         // (KS-1400 to KS-1406, KS-1410).
         const SLIDES: Profile =
             crate::profile::tests::profile("Slides", crate::ContainerKind::Slides);
-        const OBJECT: [&str; 9] = [
+        const OBJECT: [&str; 8] = [
             "cut",
             "copy",
             "flip-horizontal",
             "flip-vertical",
             "lock",
             "align-objects",
-            "distribute-objects",
             "bring-forward",
             "bring-to-front",
         ];
-        const NOT_ONE: [&str; 3] = ["unlock", "group", "ungroup"];
+        // The submenu Distribute Objects opens with one object, and its
+        // items need three (KS-0271, NS-0311, PS-3198).
+        const NOT_ONE: [&str; 4] = ["unlock", "group", "ungroup", "distribute-objects"];
         const ORDER: [&str; 4] = ["cut", "copy", "send-backward", "send-to-back"];
         let found = crate::with_gtk(|| {
             let _ = adw::init();
@@ -7736,12 +7750,12 @@ mod tests {
         assert_eq!(nothing, [false; 3]);
         // KS-1400: a line in front of the others; Arrange cannot move it
         // forward, and Unlock, Group and Ungroup are off.
-        let in_front = [true, true, true, true, true, true, true, false, false];
-        assert_eq!(line, (in_front.to_vec(), vec![false; 3]));
+        let in_front = [true, true, true, true, true, true, false, false];
+        assert_eq!(line, (in_front.to_vec(), vec![false; 4]));
         // KS-1401: a shape with the line in front of it.
-        assert_eq!(behind, (vec![true; 9], vec![false; 3]));
+        assert_eq!(behind, (vec![true; 8], vec![false; 4]));
         // KS-1405: an image, as a shape, here in front.
-        assert_eq!(image, (in_front.to_vec(), vec![false; 3]));
+        assert_eq!(image, (in_front.to_vec(), vec![false; 4]));
         // KS-1410: a movie in front: the flips and Lock are on.
         assert_eq!(movie, in_front);
         // KS-1403 and KS-1404: a table cell and a chart are not flipped.

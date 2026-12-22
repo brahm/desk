@@ -152,6 +152,20 @@ def page_layout():
         start_blank("Writer")
         wait_for("the document", lambda: app.enabled("insert-page-break"))
         ruler = ("Ruler", "Vertical Ruler")
+        check("in a document of one page Previous and Next Page are off (PS-1318)", not app.enabled("navigate"))
+        check("Zoom to Selection is off with nothing selected (PS-1323)", not app.enabled("zoom-to-selection"))
+        app.act("navigate-by", "section")
+        check("and Previous and Next Section are on", app.enabled("navigate"))
+        app.act("navigate-by", "page")
+        app.act("insert-shape", "rectangle")
+        wait_for("the shape", lambda: app.enabled("align-objects"))
+        check("with an object selected Page Break is off and Add Page on (PS-1788)",
+              not app.enabled("insert-page-break") and app.enabled("add-page"))
+        app.act("deselect-all")
+        wait_for("the text", lambda: app.enabled("insert-page-break"))
+        app.act("add-page")
+        wait_for("a second page", lambda: app.enabled("navigate"))
+        check("Add Page adds a page, and Next Page turns on", True)
         wait_for("the pane of the text", lambda: "Layout" in inspector_tabs(app) or app.shown("Layout"))
         check("a document of text has the horizontal ruler alone",
               app.shown(ruler[0]) and not app.shown(ruler[1]))
@@ -172,6 +186,10 @@ def page_layout():
         check("the Document level has no sections, bookmarks and notes (PS-2558)",
               "Info" in names and not names & {"Section", "Bookmarks", "Footnotes and Endnotes"})
         check("both rulers show (PS-2538)", app.shown(ruler[0]) and app.shown(ruler[1]))
+        check("Page Break is off, as a page has no text to break, and Add Page on (PS-2462)",
+              not app.enabled("insert-page-break") and app.enabled("add-page"))
+        check("Reapply Page Template is off on a page as its template made it (PS-2505)",
+              not app.enabled("reapply-page-template"))
         app.act("insert-shape", "line")
         wait_for("the line", lambda: app.enabled("align-objects"))
         level = next(n for n in walk(app.tree) if n.get_name() == "Format" and n.get_role() == Atspi.Role.RADIO_BUTTON
@@ -180,6 +198,14 @@ def page_layout():
         wait_for("the tabs of the line", lambda: app.shown("Arrange"))
         names = app.names()
         check("a line has the tabs Style and Arrange, and no Text (PS-0476)", "Style" in names and "Text" not in names)
+        app.act("insert-chart-kind", "column")
+        wait_for("the tabs of the chart", lambda: app.shown("Series"))
+        app.act("select-all")
+        wait_for("the pane of objects of different kinds", lambda: app.shown("Series") is None)
+        names = app.names()
+        check("objects of different kinds have Arrange alone (PS-3190)",
+              "Arrange" in names and not names & {"Axis", "Style"})
+        check("the alignment of the text is off (PS-2685)", not app.enabled("align"))
         check("Convert to Page Layout is off in it", not app.enabled("convert-to-page-layout"))
         app.act("convert-to-word-processing")
         wait_for("a document of text", lambda: app.enabled("convert-to-page-layout"))
