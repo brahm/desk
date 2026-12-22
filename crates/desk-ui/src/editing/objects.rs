@@ -959,7 +959,10 @@ impl TextEditor {
                         count(o.picture.mask.is_some() || o.picture.mask_shape.is_some());
                     into.flippable += 1;
                 }
-                ObjectKind::Media(media) => into.flippable += count(!media.is_sound()),
+                ObjectKind::Media(media) => {
+                    into.media += 1;
+                    into.flippable += count(!media.is_sound());
+                }
                 ObjectKind::Table(_) => into.tables += 1,
                 ObjectKind::Chart(_) | ObjectKind::Gallery(_) => {}
                 _ => into.flippable += 1,

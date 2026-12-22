@@ -9,7 +9,7 @@ use crate::commands;
 use std::rc::Rc;
 
 use adw::prelude::*;
-use desk_model::{Distribution, Layer, ObjectAlignment};
+use desk_model::{Distribution, Layer, ObjectAlignment, PlaceholderKind};
 use gtk::{gio, glib};
 
 use super::DocumentWindow;
@@ -18,7 +18,7 @@ use crate::i18n::{tr, trc};
 use crate::shape_library;
 
 /// The actions of these menus, which need a document.
-pub(super) const OBJECT_ACTIONS: [&str; 49] = [
+pub(super) const OBJECT_ACTIONS: [&str; 51] = [
     "insert-equation",
     "insert-model",
     "reset-model-rotation",
@@ -62,6 +62,8 @@ pub(super) const OBJECT_ACTIONS: [&str; 49] = [
     "distribute-objects",
     "group",
     "ungroup",
+    "define-text-placeholder",
+    "define-media-placeholder",
     "lock",
     "unlock",
     "flip-horizontal",
@@ -77,7 +79,7 @@ type ChoiceAction = fn(&TextEditor, &str);
 
 impl DocumentWindow {
     pub(super) fn add_object_actions(self: &Rc<Self>) {
-        let simple: [(&str, EditorAction); 34] = [
+        let simple: [(&str, EditorAction); 36] = [
             // Insert > Drawing of Pages 15.4, and Edit Drawing, Done and
             // Play of the Drawing tab (W117).
             ("insert-drawing", TextEditor::start_drawing),
@@ -124,6 +126,12 @@ impl DocumentWindow {
             ("send-to-back", |e| e.layer_objects(Layer::Back)),
             ("group", TextEditor::group_objects),
             ("ungroup", TextEditor::ungroup_objects),
+            ("define-text-placeholder", |e| {
+                e.toggle_placeholder(PlaceholderKind::Text);
+            }),
+            ("define-media-placeholder", |e| {
+                e.toggle_placeholder(PlaceholderKind::Media);
+            }),
             ("lock", |e| e.lock_objects(true)),
             ("unlock", |e| e.lock_objects(false)),
             ("flip-horizontal", |e| e.flip_objects(true)),
@@ -506,6 +514,13 @@ impl DocumentWindow {
                     if let Some(editor) = this.editor() {
                         editor.insert_file(file, None);
                     }
+                    // The keys are for what was put there. The list that
+                    // closed takes the focus at the end of the double
+                    // click, so this comes after it.
+                    let view = this.view.clone();
+                    glib::idle_add_local_once(move || {
+                        view.area().grab_focus();
+                    });
                 })
             })
             .clone()

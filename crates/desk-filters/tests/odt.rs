@@ -6752,3 +6752,134 @@ fn s193_the_names_of_objects_are_the_same_each_time_a_file_is_saved() {
     let again = odf::write_streams(&export(&import(&read).unwrap()));
     assert_eq!(again.content, written.content);
 }
+
+/// AC-32 of docs/specs/B-170-one-surface.md: what a sheet or a slide holds
+/// comes back from its file, each kind of object of the three apps.
+#[test]
+fn t163_t164_every_kind_of_object_comes_back_on_a_sheet_and_on_a_slide() {
+    use desk_model::{Anchor, Editor, Frame, Object, ObjectKind, PlaceholderKind, Shape, TextBox};
+    let png = desk_model::Picture::from_png(pixel_png()).unwrap();
+    let path = format!(
+        "{}/../desk-3d/tests/data/cube-usdc.usdz",
+        env!("CARGO_MANIFEST_DIR")
+    );
+    let model = desk_model::Model3d::from_bytes(std::fs::read(path).unwrap()).unwrap();
+    let mut mov = vec![0, 0, 0, 20];
+    mov.extend(b"ftypqt  \0\0\0\0qt  moov");
+    let movie = desk_model::Media::from_bytes(mov).unwrap();
+    let sound = desk_model::Media::from_bytes(b"ID3\x04\0\0\0\0\0\0sound".to_vec()).unwrap();
+    let (drawing, id) = drawn();
+    let drawing = drawing.document().objects().get(id).unwrap().clone();
+    // Without its dot, which is read as a line from a point to itself.
+    let mut lines = drawing.drawing().unwrap().clone();
+    lines.strokes = lines.strokes[..3].into();
+    let equation = desk_model::Equation::from_mathml(
+        r#"<math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi></math>"#,
+    );
+    let gallery = desk_model::Gallery {
+        images: vec![desk_model::GalleryImage::new(png.clone())].into(),
+        ..Default::default()
+    };
+    let kinds = [
+        ObjectKind::Shape(Shape::Rectangle),
+        ObjectKind::Image(png),
+        ObjectKind::Media(movie),
+        ObjectKind::Media(sound),
+        ObjectKind::Model(model),
+        ObjectKind::Equation(equation.into()),
+        ObjectKind::Gallery(gallery.into()),
+        ObjectKind::Drawing(lines.into()),
+    ];
+    let sheets = Document::new_spreadsheet("Sheet", "Table");
+    let sheet = Anchor::Sheet(sheets.sheets().unwrap()[0].id);
+    for (document, anchor) in [
+        (sheets, sheet),
+        (Document::new_presentation(), Anchor::Page(0)),
+    ] {
+        let mut editor = Editor::new(document);
+        editor
+            .edit("Objects", |edit| {
+                let mut placed = Vec::new();
+                for (i, kind) in kinds.iter().enumerate() {
+                    let x = 20.0 + 60.0 * i as f64;
+                    let frame = Frame::from_pt(x, 700.0, 50.0, 40.0);
+                    let mut object = Object::new(edit.new_id(), kind.clone(), frame);
+                    if matches!(kind, ObjectKind::Drawing(_)) {
+                        // The lines are as thick as their frame says.
+                        object.frame = drawing.frame;
+                    }
+                    object.anchor = anchor;
+                    placed.push(object.id);
+                    edit.add_object(object)?;
+                }
+                let style = edit.document().styles().default_paragraph();
+                let runs = [Run::new("Your name")];
+                let text = Paragraph::from_runs(edit.new_id(), style, ParaAttrs::default(), runs)?;
+                let mut asked = Object::new(
+                    edit.new_id(),
+                    ObjectKind::TextBox(TextBox::new(vec![text].into(), Length::from_points(4))),
+                    Frame::from_pt(20.0, 760.0, 120.0, 30.0),
+                );
+                asked.anchor = anchor;
+                let asked_id = asked.id;
+                edit.add_object(asked)?;
+                for (id, kind) in [
+                    (asked_id, PlaceholderKind::Text),
+                    (placed[1], PlaceholderKind::Media),
+                ] {
+                    let placeholder = desk_model::Placeholder {
+                        kind,
+                        tag: Some("one".into()),
+                        filled: false,
+                    };
+                    edit.set_placeholders(&[id], Some(placeholder))?;
+                }
+                Ok(())
+            })
+            .unwrap();
+        let written = editor.document();
+        let read = if written.is_spreadsheet() {
+            let bytes = desk_filters::write_ods_with_thumbnail(written, None).unwrap();
+            keep("every-object.ods", &bytes);
+            desk_filters::read_ods(&bytes, "Sheet", "Table").unwrap()
+        } else {
+            let bytes = desk_filters::write_odp_with_thumbnail(written, None).unwrap();
+            keep("every-object.odp", &bytes);
+            desk_filters::read_odp(&bytes).unwrap()
+        };
+        assert_eq!(read.objects().len(), written.objects().len());
+        for (before, after) in written.objects().iter().zip(read.objects().iter()) {
+            assert_eq!(after.placeholder, before.placeholder);
+            match &before.kind {
+                ObjectKind::Table(_) => {
+                    assert!(matches!(after.kind, ObjectKind::Table(_)));
+                }
+                ObjectKind::TextBox(text) => {
+                    let ObjectKind::TextBox(again) = &after.kind else {
+                        panic!("{:?}", after.kind);
+                    };
+                    assert_eq!(again.paragraphs[0].text(), text.paragraphs[0].text());
+                }
+                kind => {
+                    assert_eq!(&after.kind, kind);
+                    // Within a hundredth of a point.
+                    let (a, b) = (after.frame, before.frame);
+                    for (a, b) in [
+                        (a.x, b.x),
+                        (a.y, b.y),
+                        (a.width, b.width),
+                        (a.height, b.height),
+                    ] {
+                        assert!((a.to_pt() - b.to_pt()).abs() < 0.01, "{a:?} {b:?}");
+                    }
+                }
+            }
+            let place = |d: &Document, o: &Object| match o.anchor {
+                Anchor::Sheet(id) => d.sheets().unwrap().iter().position(|s| s.id == id),
+                Anchor::Page(page) => Some(page as usize),
+                _ => None,
+            };
+            assert_eq!(place(&read, after), place(written, before));
+        }
+    }
+}

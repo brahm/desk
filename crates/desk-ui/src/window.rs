@@ -2220,6 +2220,7 @@ impl DocumentWindow {
             // flag of the edits once a long selection makes typing slow.
             text_overrides: state.objects == 0 && editor.overrides().text,
             object_text: editor.selected_objects_have_text(),
+            box_text: matches!(editor.story(), Some(desk_model::Story::TextBox(_))),
             mixed: editor.different_kinds().is_some(),
             by_page: self.navigates_by() == crate::editing::Navigate::Page,
             left_template: editor.page_left_its_template(),

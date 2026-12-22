@@ -662,6 +662,19 @@ pub fn get() -> Preferences {
     with_store(|s| s.preferences.clone())
 }
 
+/// Runs a test with other preferences, which leave the file as it is.
+#[cfg(test)]
+pub(crate) fn with_changed<T>(
+    change: impl FnOnce(&mut Preferences),
+    test: impl FnOnce() -> T,
+) -> T {
+    let before = get();
+    with_store(|s| change(&mut s.preferences));
+    let result = test();
+    with_store(|s| s.preferences = before);
+    result
+}
+
 /// The preferences of the file, or nothing when it cannot be read.
 fn from_file() -> Option<Preferences> {
     let file = glib::KeyFile::new();
