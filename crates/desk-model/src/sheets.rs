@@ -956,7 +956,9 @@ mod tests {
             .unwrap();
         let frame = editor.document().objects().get(id).unwrap().frame;
         editor
-            .edit("Back", |edit| edit.layer_objects(&[id], crate::Layer::Back))
+            .edit("Back", |edit| {
+                edit.layer_objects(&[id], |_| true, crate::Layer::Back)
+            })
             .unwrap();
         let listed = editor.document().sheet_objects(sheet);
         assert_eq!(listed[0].id, id);
@@ -1576,7 +1578,7 @@ mod tests {
                 }
                 object.map_or(Ok(()), |o| edit.replace_object(o))
             }
-            (3, Some(id)) => edit.layer_objects(&[id], crate::Layer::Back),
+            (3, Some(id)) => edit.layer_objects(&[id], |_| true, crate::Layer::Back),
             _ => {
                 let id = edit.new_id();
                 let mut shape = rectangle(id, n as f64);

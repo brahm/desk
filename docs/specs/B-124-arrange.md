@@ -1,0 +1,70 @@
+# B-124: arranging the objects
+
+Part 4 of [phase C2](../phases/C2.md): the Arrange tab of the Inspector,
+what an object moves with, the keys that arrange, and the guides. The rows
+of B-124 in the three surveys say what iWork 16.0 does, and the mockups
+`*-arrange` of [docs/mockups](../mockups/README.md) draw it.
+
+## Goal
+
+The Arrange tab is one component for the three apps, in
+`crates/desk-ui/src/arrange_pane.rs`, with the groups and the rows of
+Libadwaita that the mockups draw (D-065, B-233). What it shows follows the
+kind of the objects selected and the kind of the document, never the app.
+
+## Acceptance criteria
+
+The Arrange tab:
+
+- AC-1. The Arrange group has the row Order with four buttons, Bring to
+  Front, Bring Forward, Send Backward and Send to Back, and the row Align,
+  Distribute and Flip with its menu. The row Group has the buttons Group
+  and Ungroup. Last comes the switch Locked. Each button is off when its
+  command is.
+- AC-2. A sound has no row Group, no size, no Rotate and no Flip. Group
+  is off while a sound is among the objects selected (NS-1718).
+- AC-3. A line has the group Position, with the X and Y of its start and
+  its end, Rotate and Flip, and no box and no Constrain Proportions.
+- AC-4. A group has no tabs: the title Group and the content of the
+  Arrange tab, and at the end the group Title and Caption.
+- AC-5. With every selected object locked, the pane shows the content of
+  the Arrange tab alone, and only Locked is on.
+- AC-6. With several objects selected, X, Y, Width, Height and Rotate show
+  "…" when the values differ. A number typed there goes to each object.
+  Constrain Proportions shows Different Values, with On and Off to choose.
+- AC-7. Rotate and Flip are off when nothing selected can turn: tables,
+  charts, image galleries and sounds. One of them selected with a shape
+  is not turned or flipped with it.
+- AC-8. The group Wrap shows where text goes around an object: the body
+  text, or on a page layout page the text of the boxes. A sheet and a
+  slide have no group Wrap, and only a document with body text has Inline
+  with Text. The rows change every selected object. Tight and Extra Space are off in front of the
+  text and behind it, and a table and a chart have no Tight.
+
+Constrain Proportions:
+
+- AC-9. Each object keeps its own setting, and the file keeps it. An
+  image, a movie, a drawing and a 3D object start with it on. Any other
+  object starts with it off. An equation always keeps its proportions, and
+  a table never does: their switch is off.
+- AC-10. With it on, a handle keeps the proportions as it is dragged. A
+  side handle does so about the middle of the side across from it.
+
+The order and the room between objects:
+
+- AC-11. The order of an object is that among the objects of its page, its
+  sheet or its slide. The four commands are off when they would pass no
+  object there, as with every object of the page selected.
+- AC-12. Distribute Objects has Evenly, which gives the objects the same
+  room across and down. It needs three objects, as the other two do.
+
+What the object moves with, the pin of its anchor, the keys that arrange
+and the guides have their criteria added here before each is built.
+
+## Out of this item
+
+- The Connection group of a connection line, and the sides, the points and
+  the styles of the shapes, are part 5 of C2.
+- Original Size of a movie is part 7, with the other rows of a movie.
+- The Rotate field has no dial. iWork draws one, and the approved mockups
+  have the row of Libadwaita, which has the same values.

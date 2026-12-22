@@ -415,6 +415,9 @@ pub struct DrawObject {
     /// `xlink:href` of the `draw:a` around the object: where a click on
     /// it goes (W102).
     pub link: Option<String>,
+    /// `desk:keep-proportions`: Constrain Proportions, when it is not what
+    /// the kind of the object starts with (odf-extensions.md).
+    pub keep_proportions: Option<bool>,
     /// `desk:placeholder`: `text` or `media` for a placeholder of a page
     /// template (W095, odf-extensions.md).
     pub placeholder: Option<String>,
@@ -476,6 +479,7 @@ impl DrawObject {
             placeholder_tag: None,
             placeholder_filled: false,
             template_object: None,
+            keep_proportions: None,
             drawing: None,
             animation_duration: None,
             animation_repeat: false,
@@ -1226,6 +1230,11 @@ fn draw_object_at(
             .map(crate::read::read_annotation)
             .collect(),
         link: None,
+        keep_proportions: match e.attr(DESK, "keep-proportions") {
+            Some("true") => Some(true),
+            Some("false") => Some(false),
+            _ => None,
+        },
         // A placeholder of a page template (W095).
         placeholder: e
             .attr(DESK, "placeholder")
@@ -1406,6 +1415,9 @@ fn write_shape(w: &mut Writer, object: &DrawObject, paragraph: &dyn Fn(&mut Writ
     }
     w.attr_opt("desk:origin", object.origin.as_deref());
     w.attr_opt("desk:moved-from", object.moved_from.as_deref());
+    if let Some(keep) = object.keep_proportions {
+        w.attr("desk:keep-proportions", if keep { "true" } else { "false" });
+    }
     w.attr_opt("desk:placeholder", object.placeholder.as_deref());
     w.attr_opt("desk:placeholder-tag", object.placeholder_tag.as_deref());
     if object.placeholder.is_some() && object.placeholder_filled {

@@ -9,6 +9,7 @@
 //! and alignment) are actions of the window, which the keyboard shortcuts
 //! also run; the rest calls the editor through `editor`.
 
+use crate::arrange_pane::{Around, ArrangePane};
 use crate::compact;
 use std::cell::{Cell, RefCell};
 use std::collections::HashMap;
@@ -119,7 +120,9 @@ pub struct Inspector {
     placeholder: Rc<crate::page_templates_pane::PlaceholderGroup>,
     lists: Rc<ListsGroup>,
     effects: Rc<Effects>,
-    /// The Metrics and Wrap inspectors of the selected objects.
+    /// The Arrange tab of the selected objects.
+    arrange: Rc<ArrangePane>,
+    /// What the selected objects have by their kind.
     objects: Rc<crate::objects_pane::ObjectGroups>,
     /// The font and alignment of the text of a selected shape or text
     /// box (OBJ-13).
@@ -271,7 +274,6 @@ impl Inspector {
         for row in effects.advanced_rows() {
             text_font.add_advanced(row);
         }
-        let arrange_group = crate::format_pane::arrange_group();
         let object_styles = crate::object_styles_pane::StylesGroup::new();
         let table = crate::table_pane::TableGroups::new(editor.clone());
         let chart = crate::chart_pane::ChartGroups::new(editor.clone());
@@ -317,7 +319,6 @@ impl Inspector {
         // The tabs of Format for each kind of selection, and those of
         // Document (INT-13, the Inspector of interface B).
         let [
-            metrics,
             shape,
             picture,
             media,
@@ -325,7 +326,6 @@ impl Inspector {
             drawing,
             model,
             graphic,
-            wrap,
             text_box,
         ] = objects.groups();
         let [font, alignment] = object_text.groups();
@@ -333,21 +333,11 @@ impl Inspector {
         let [page, layout, section] = layouts.groups();
         let [link, bookmarks, suggestions] = links.groups();
         let link_popover = link_popover(&[link]);
-        // The link of the selected objects, in the popover of the link of
-        // the text (W102).
-        let object_link = link_group(&link_popover);
+        let arrange_pane = ArrangePane::new(editor.clone(), units, &link_popover);
         let arrange = || {
-            Tab::new(
-                "arrange",
-                n_("Arrange"),
-                &[
-                    &arrange_group,
-                    metrics,
-                    wrap,
-                    &object_link,
-                    placeholder.widget(),
-                ],
-            )
+            let mut groups: Vec<gtk::Widget> = arrange_pane.groups().into_iter().cloned().collect();
+            groups.insert(groups.len() - 1, placeholder.widget().clone().upcast());
+            Tab::of(crate::inspector::ARRANGE, n_("Arrange"), groups)
         };
         let styles = object_styles.group();
         let style = || Tab::new("style", n_("Style"), &[styles, graphic, shape]);
@@ -433,7 +423,8 @@ impl Inspector {
                 arrange(),
             ],
         );
-        contexts.insert(Context::Group, vec![style(), arrange()]);
+        // iWork gives a group no tabs: what is in it has a style of its own.
+        contexts.insert(Context::Group, vec![arrange()]);
         contexts.insert(Context::Line, vec![style(), arrange()]);
         // Without the styles of one kind, for objects of different kinds.
         contexts.insert(
@@ -580,6 +571,7 @@ impl Inspector {
             placeholder,
             lists,
             effects,
+            arrange: arrange_pane,
             objects,
             object_text,
             object_styles,
@@ -863,6 +855,7 @@ impl Inspector {
         self.layouts.set_units(units);
         self.headers.set_units(units);
         self.notes.set_units(units);
+        self.arrange.set_units(units);
         self.objects.set_units(units);
         let shown = self.shown.borrow().clone();
         if let Some(format) = shown {
@@ -897,6 +890,15 @@ impl Inspector {
                 _ => {}
             }
         }
+        let object = format.object.as_ref();
+        let around = match (self.editor)() {
+            Some(editor) if editor.is_presentation() || editor.is_spreadsheet() => Around::Nothing,
+            Some(editor) if editor.is_page_layout() => Around::Boxes,
+            _ => Around::Body,
+        };
+        self.arrange.show(object, context, around);
+        let locked = object.is_some_and(|info| info.all_locked);
+        self.levels.set_locked(locked);
         self.levels.show_in(context, page_layout);
         self.show_statistics();
         self.updating.set(true);
@@ -965,10 +967,7 @@ impl Inspector {
         self.mail_merge.show(format);
         self.links.show(format);
         self.page_template.show(format);
-        self.placeholder.show(
-            format,
-            matches!(context, Context::Pictured | Context::Mixed),
-        );
+        self.placeholder.show(format, context);
         self.effects.show(&format.character, paragraph);
     }
 }
@@ -1039,26 +1038,6 @@ pub fn share_popover(button: &gtk::MenuButton, popover: &gtk::Popover) {
             button.set_popover(Some(&popover));
         }
     });
-}
-
-/// The Link group of the selected objects, whose button shows the popover
-/// of the link (W102).
-fn link_group(popover: &gtk::Popover) -> compact::Group {
-    let button = gtk::MenuButton::builder()
-        .icon_name("desk-link-symbolic")
-        .tooltip_text(tr("Link"))
-        .valign(gtk::Align::Center)
-        .build();
-    labelled(&button, &tr("Link"));
-    share_popover(&button, popover);
-    let row = compact::ActionRow::builder()
-        .title(tr("Link"))
-        .subtitle(tr("Where a click on the object goes"))
-        .build();
-    row.add_suffix(&button);
-    let group = compact::Group::builder().title(tr("Link")).build();
-    group.add(&row);
-    group
 }
 
 /// A popover that holds the group of the hyperlink, as the Link

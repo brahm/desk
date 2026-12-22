@@ -257,17 +257,17 @@ NS-0223	Format	Advanced > Create Table Style	-	In	NEST-06 T068	mapped	C4	-	plann
 NS-0224	Format	Advanced > Define as Text Placeholder	Ctrl-Option-Cmd-T	In	NXVI-80 T026	added	C2	The search of commands, its key, and Arrange > Placeholder	same	test	-	A text box takes it, and the text of a shape while it is typed
 NS-0225	Format	Advanced > Define as Media Placeholder	Ctrl-Option-Cmd-I	In	NMOD-06 T026	mapped	C2	The search of commands, its key, and Arrange > Placeholder	same	test	-	An image, a movie or a sound takes it
 NS-0226	Format	Advanced > Set as Default Text Box Appearance	-	In	NMOD-04 T026 T169	mapped	C1 C2	-	planned	rule	-	-
-NS-0227	Arrange	Bring Forward	Option-Shift-Cmd-F	In	NOBJ-12 T172	mapped	C2	-	planned	rule	-	-
-NS-0228	Arrange	Bring to Front	Shift-Cmd-F	In	NOBJ-12 T172	mapped	C2	-	planned	rule	-	-
-NS-0229	Arrange	Send Backward	Option-Shift-Cmd-B	In	NOBJ-12 T172	mapped	C2	-	planned	rule	-	-
-NS-0230	Arrange	Send to Back	Shift-Cmd-B	In	NOBJ-12 T172	mapped	C2	-	planned	rule	-	-
-NS-0231	Arrange	Align Objects > Left, Center, Right, Top, Middle, Bottom	-	In	NOBJ-12 T171	mapped	C2	-	planned	rule	-	-
-NS-0232	Arrange	Distribute Objects > Horizontally, Vertically, Evenly	-	In	NOBJ-12 T171	mapped	C2	-	planned	rule	-	-
-NS-0233	Arrange	Flip Horizontally, Flip Vertically	-	In	NOBJ-12 T172	mapped	C2	-	planned	rule	-	-
-NS-0234	Arrange	Lock	Cmd-L	In	NOBJ-12 T070 T172	mapped	C4 C2	-	planned	rule	-	-
-NS-0235	Arrange	Unlock	Option-Cmd-L	In	NOBJ-12 T070 T172	mapped	C4 C2	-	planned	rule	-	-
-NS-0236	Arrange	Group	Option-Cmd-G	In	NOBJ-12 T172	mapped	C2	-	planned	rule	-	-
-NS-0237	Arrange	Ungroup	Option-Shift-Cmd-G	In	NOBJ-12 T172	mapped	C2	-	planned	rule	-	-
+NS-0227	Arrange	Bring Forward	Option-Shift-Cmd-F	In	NOBJ-12 T172	mapped	C2	Arrange > Bring Forward (Search Commands)	same	test	-	B-124 on every surface
+NS-0228	Arrange	Bring to Front	Shift-Cmd-F	In	NOBJ-12 T172	mapped	C2	Arrange > Bring to Front (Search Commands)	same	test	-	B-124 on every surface
+NS-0229	Arrange	Send Backward	Option-Shift-Cmd-B	In	NOBJ-12 T172	mapped	C2	Arrange > Send Backward (Search Commands)	same	test	-	B-124 on every surface
+NS-0230	Arrange	Send to Back	Shift-Cmd-B	In	NOBJ-12 T172	mapped	C2	Arrange > Send to Back (Search Commands)	same	test	-	B-124 on every surface
+NS-0231	Arrange	Align Objects > Left, Center, Right, Top, Middle, Bottom	-	In	NOBJ-12 T171	mapped	C2	Arrange > Align Objects > Left, Center, Right, Top, Middle, Bottom (Search Commands)	same	test	-	B-124 on every surface
+NS-0232	Arrange	Distribute Objects > Horizontally, Vertically, Evenly	-	In	NOBJ-12 T171	mapped	C2	Arrange > Distribute Objects > Horizontally, Vertically, Evenly	same	test	-	B-124 AC-12
+NS-0233	Arrange	Flip Horizontally, Flip Vertically	-	In	NOBJ-12 T172	mapped	C2	Arrange > Flip Horizontally, Flip Vertically (Search Commands)	same	test	-	B-124 on every surface
+NS-0234	Arrange	Lock	Cmd-L	In	NOBJ-12 T070 T172	mapped	C4 C2	Arrange > Lock (Search Commands)	same	test	-	B-124 on every surface
+NS-0235	Arrange	Unlock	Option-Cmd-L	In	NOBJ-12 T070 T172	mapped	C4 C2	Arrange > Unlock (Search Commands)	same	test	-	B-124 on every surface
+NS-0236	Arrange	Group	Option-Cmd-G	In	NOBJ-12 T172	mapped	C2	Arrange > Group (Search Commands)	same	test	-	B-124 on every surface
+NS-0237	Arrange	Ungroup	Option-Shift-Cmd-G	In	NOBJ-12 T172	mapped	C2	Arrange > Ungroup (Search Commands)	same	test	-	B-124 on every surface
 NS-0238	View	Show Tab Bar	-	In	NGNM-01 T016	mapped	B1	The tab bar shows with two documents	same	screen	-	AdwTabView (D-007)
 NS-0239	View	Show All Tabs	Shift-Cmd-\	In	NGNM-01 T016	mapped	B1	The Open Documents button of the header bar	same	screen	-	The tab overview of Libadwaita
 NS-0240	View	Inspector > Format	-	In	NINT-09 T005	mapped	B1	Inspector > Format	same	test	-	-
@@ -332,26 +332,26 @@ NS-0298	Menus: a range of cells	Organize > Create Pivot Table: For Selected Cell
 NS-0299	Menus: a chart	Edit: Cut, Copy, Paste, Paste and Match Style, Delete, Duplicate Selection, Select All and Deselect All are active; Clear All, Select Parent and Edit Cell as Formula are not	-	In	NGNM-10 T001	mapped	C1	-	planned	rule	-	-
 NS-0300	Menus: a chart	Insert: as with nothing selected, with Equation… inactive	-	In	NGNM-10 T001	mapped	C1	-	planned	rule	-	-
 NS-0301	Menus: a chart	Table: Select alone; Organize: the three Show Options items	-	In	NGNM-10 T001	mapped	C1	-	planned	rule	-	-
-NS-0302	Menus: a chart	Arrange: Send Backward, Send to Back, Align Objects, Distribute Objects and Lock are active; Flip, Unlock, Group and Ungroup are not, nor Bring Forward for the object in front	-	In	NOBJ-12 T172	mapped	C2	-	planned	rule	-	-
+NS-0302	Menus: a chart	Arrange: Send Backward, Send to Back, Align Objects, Distribute Objects and Lock are active; Flip, Unlock, Group and Ungroup are not, nor Bring Forward for the object in front	-	In	NOBJ-12 T172	mapped	C2	The same rules of the commands	same	test	-	B-168 AC-9, B-124 AC-11
 NS-0303	Menus: a chart	Format: Copy Style is active, Paste Style is not	-	In	NEST-04 T069	mapped	C4	-	planned	rule	-	-
 NS-0304	Menus: a chart	Format > Chart: Chart Type; Edit Chart Data…; Show Title; Hide Legend; Show Border; the items of the Y, Y2 and X axes; Show Series Names; Show Series Value Labels	-	In	NGRF-11 NGRF-13 T121	mapped	C5	-	planned	rule	-	The items of the Y2 axis are inactive but in a 2-axis chart
-NS-0305	Menus: a shape	Arrange: Send Backward, Send to Back, Align Objects, Distribute Objects, Flip Horizontally, Flip Vertically and Lock are active	-	In	NOBJ-12 T172	mapped	C2	-	planned	rule	-	-
+NS-0305	Menus: a shape	Arrange: Send Backward, Send to Back, Align Objects, Distribute Objects, Flip Horizontally, Flip Vertically and Lock are active	-	In	NOBJ-12 T172	mapped	C2	The same rules of the commands	same	test	-	B-168 AC-9, B-124 AC-11
 NS-0306	Menus: a shape	Format > Font: all its items are active	-	In	NOBJ-03 T133	mapped	C3	-	planned	rule	-	-
 NS-0307	Menus: a shape	Format > Text: the four alignments and Increase Indent Level are active; Auto-Align Table Cell is not	-	In	NOBJ-03 T140	mapped	C3	-	planned	rule	-	-
 NS-0308	Menus: a shape	Format > Shapes and Lines: Make Editable, Reset Text and Object Handles and Save to My Shapes are active; Break Apart, the four operations, the three kinds of point and Change Line Type are not	-	In	NOBJ-10 T160 T161	mapped	C2	-	planned	rule	-	-
 NS-0309	Menus: a shape	Format > Image: Mask with Shape alone is active	-	In	NOBJ-09 T155	mapped	C2	-	planned	rule	-	-
 NS-0310	Menus: a shape	Format > Advanced: Create Shape Style is active; the two placeholders and Set as Default Text Box Appearance are not	-	In	NXVI-77 T169	added	C2	-	planned	rule	-	The two placeholders are off for a shape. The two others wait for the styles of objects (T169)
-NS-0311	Menus: two shapes	Arrange: Group becomes active; the six Align Objects items are active; Distribute Objects needs three objects	-	In	NOBJ-12 T171 T172	mapped	C2	-	planned	rule	-	-
+NS-0311	Menus: two shapes	Arrange: Group becomes active; the six Align Objects items are active; Distribute Objects needs three objects	-	In	NOBJ-12 T171 T172	mapped	C2	The same rules of the commands	same	test	-	B-168 AC-9
 NS-0312	Menus: two shapes	Format: Copy Style is inactive with two objects	-	In	NEST-04 T069	mapped	C4	-	planned	rule	-	-
 NS-0313	Menus: two shapes	Format > Shapes and Lines: Unite, Intersect, Subtract and Exclude Shapes become active	-	In	NXVI-72 T160	added	C2	-	planned	rule	-	-
-NS-0314	Menus: a group	The Format sidebar shows Arrange alone, with Title and Caption at its end	-	In	NOBJ-12 NXVI-76 T168 T172	added	C2	-	planned	rule	-	-
-NS-0315	Menus: a group	Arrange: Ungroup is active, Group is not	-	In	NOBJ-12 T172	mapped	C2	-	planned	rule	-	-
+NS-0314	Menus: a group	The Format sidebar shows Arrange alone, with Title and Caption at its end	-	In	NOBJ-12 NXVI-76 T168 T172	added	C2	The title Group, the content of the Arrange tab, and Title and Caption at the end	same	test	-	B-124 AC-4
+NS-0315	Menus: a group	Arrange: Ungroup is active, Group is not	-	In	NOBJ-12 T172	mapped	C2	The same rules of the commands	same	test	-	B-168 AC-9
 NS-0316	Menus: a group	Format > Shapes and Lines: every item is inactive; Copy Style is inactive	-	In	NOBJ-10 T160	mapped	C2	-	planned	rule	-	-
 NS-0317	Menus: text being edited in a shape	Edit: Undo Typing; Cut, Copy, Paste, Paste and Match Style, Delete, Deselect All and Select Parent are active; Duplicate Selection is not	-	In	NOBJ-01 T132	mapped	C3	-	planned	rule	-	-
 NS-0318	Menus: text being edited in a shape	Insert: Line Break, Column Break, Page Number, Page Count, Date & Time and Highlight become active	-	In	NOBJ-05 NVMI-03 NXVI-62 T143 T147	added	C3	-	planned	rule	-	-
 NS-0319	Menus: text being edited in a shape	Format: Add Link (Webpage with Cmd-K, Email, Phone Number, Sheet) and Phonetic Guide Text… are active	-	In	NOBJ-06 NXVI-65 NXVI-64 T148 T154	added	C3	-	planned	rule	-	-
 NS-0320	Menus: text being edited in a shape	Format > Advanced: Define as Text Placeholder and Set as Default Text Box Appearance become active	-	In	NMOD-04 NXVI-80 T026	added	C2	-	planned	rule	-	The text placeholder is on. The appearance of a text box waits for the styles of objects (T169)
-NS-0321	Menus: an image	Arrange: as a shape, with the two Flip items	-	In	NOBJ-12 T172	mapped	C2	-	planned	rule	-	-
+NS-0321	Menus: an image	Arrange: as a shape, with the two Flip items	-	In	NOBJ-12 T172	mapped	C2	The same rules of the commands	same	test	-	B-168 AC-9
 NS-0322	Menus: an image	Format > Image: Edit Mask (Shift-Cmd-M), Mask with Shape and Remove Background are active; Reset Mask and Reset Background wait for a mask or a removed background	-	In	NOBJ-09 T155 T156	mapped	C2	-	planned	rule	-	-
 NS-0323	Menus: an image	Format > Image > Mask with Shape: Rectangle, Rounded Rectangle, Oval, Triangle, Right Triangle, Arrow, Double Arrow, Diamond, Quote Bubble, Callout, Star, Polygon	-	In	NXVI-70 T155	added	C2	-	planned	rule	-	-
 NS-0324	Menus: an image	Format > Movie: Optimize for iPhone and iPad is inactive with an image	-	In	NOBJ-11 T165	mapped	C2	-	planned	rule	-	-
@@ -463,13 +463,13 @@ NS-0427	Format: Text (cell)	Layout: Text Inset	-	In	NOBJ-03 T140	mapped	C3	-	pla
 NS-0428	Format: Text (cell)	Layout: Indents; Tabs	-	In	NOBJ-03 T140	mapped	C3	-	planned	rule	-	-
 NS-0429	Format: Text (cell)	Layout: Paragraph Borders (line, colour, width, four positions and the whole box), Border Offset, Rounded Corners	-	In	NXVI-60 T140	added	C3	-	planned	rule	-	-
 NS-0430	Format: Text (cell)	Layout: Paragraph Background	-	In	NOBJ-03 T140	mapped	C3	-	planned	rule	-	-
-NS-0431	Format: Arrange	Back, Front, Backward, Forward	-	In	NOBJ-12 T172	mapped	C2	-	planned	rule	-	-
-NS-0432	Format: Arrange	Align and Distribute menus	-	In	NOBJ-12 T171	mapped	C2	-	planned	rule	-	-
-NS-0433	Format: Arrange	Size: Width, Height, Constrain proportions	-	In	NTAB-08 NOBJ-12 T171	mapped	C2	-	planned	rule	-	-
-NS-0434	Format: Arrange	Position: X and Y	-	In	NTAB-08 NOBJ-12 T171	mapped	C2	-	planned	rule	-	-
-NS-0435	Format: Arrange	Rotate: the wheel, Angle and the two Flip buttons	-	In	NOBJ-12 T172	mapped	C2	-	planned	rule	-	Inactive for a table
+NS-0431	Format: Arrange	Back, Front, Backward, Forward	-	In	NOBJ-12 T172	mapped	C2	The row Order: Bring to Front, Bring Forward, Send Backward, Send to Back	same	test	-	B-124 AC-1
+NS-0432	Format: Arrange	Align and Distribute menus	-	In	NOBJ-12 T171	mapped	C2	The row Align, Distribute and Flip, with its menu	same	test	-	B-124 AC-1
+NS-0433	Format: Arrange	Size: Width, Height, Constrain proportions	-	In	NTAB-08 NOBJ-12 T171	mapped	C2	Width, Height and Constrain Proportions	same	test	-	B-124 AC-9
+NS-0434	Format: Arrange	Position: X and Y	-	In	NTAB-08 NOBJ-12 T171	mapped	C2	X and Y	same	test	-	B-124 AC-1
+NS-0435	Format: Arrange	Rotate: the wheel, Angle and the two Flip buttons	-	In	NOBJ-12 T172	mapped	C2	Rotate (°) and the row Flip with two buttons	by decision	test	-	The approved mockups have no dial (D-065, B-124)
 NS-0436	Format: Arrange	Lock, Unlock	-	In	NOBJ-12 T070	mapped	C4	-	planned	rule	-	-
-NS-0437	Format: Arrange	Group, Ungroup	-	In	NOBJ-12 T172	mapped	C2	-	planned	rule	-	-
+NS-0437	Format: Arrange	Group, Ungroup	-	In	NOBJ-12 T172	mapped	C2	The row Group, with Group and Ungroup	same	test	-	B-124 AC-1
 NS-0438	Format: Arrange	No wrap of text around the object, as Pages has	-	In	NOBJ-12 T172	mapped	C2	Desk Tables has no wrap either	same	code	-	-
 NS-0439	Sheet pane	Sheet Name field	-	In	NTAB-04 T039	mapped	done	Inspector > Document > Sheet > Name	same	test	-	Numbers shows the pane with nothing selected; Desk under Document
 NS-0440	Sheet pane	Background colour	-	In	NXVI-09 T042	added	T1	-	planned	rule	-	-
@@ -553,7 +553,7 @@ NS-0516	Format: shape	Style: Title (with the menu Top) and Caption	-	In	NXVI-76 
 NS-0517	Format: shape	Text: the menu of the paragraph style; Style and Layout	-	In	NXVI-58 T139	added	C3	-	planned	rule	-	-
 NS-0518	Format: shape	Text: Font, Character Style, Text Color, alignment, indent, vertical alignment, Spacing	-	In	NOBJ-03 T133 T140	mapped	C3	-	planned	rule	-	-
 NS-0519	Format: shape	Text: Bullets & Lists	-	In	NOBJ-04 T141	mapped	C3	-	planned	rule	-	-
-NS-0520	Format: shape	Arrange: the same as the table, with Rotate active	-	In	NOBJ-12 T172	mapped	C2	-	planned	rule	-	-
+NS-0520	Format: shape	Arrange: the same as the table, with Rotate active	-	In	NOBJ-12 T172	mapped	C2	The same tab, with Rotate on	same	test	-	B-124 AC-7
 NS-0521	Format: text box	Two handles, left and right: the height follows the text	-	In	NOBJ-02 T132	mapped	C3	-	planned	rule	-	-
 NS-0522	Format: text box	A new box takes the paragraph style Body	-	In	NXVI-58 T139	added	C3	-	planned	rule	-	-
 NS-0523	Format: text box	Text > Layout: Columns	-	In	NOBJ-02 T142	mapped	C3	-	planned	rule	-	-
@@ -588,7 +588,7 @@ NS-1714	Format: movie, audio, web video	Movie > Movie: Repeat (None, Loop, Loop 
 NS-1715	Format: movie, audio, web video	Movie > Arrange: as a shape, with Original Size	-	In	NOBJ-11 NOBJ-12 T165 T172	mapped	C2	-	planned	rule	-	Read on the Mac on 17 December, with a test movie and a test sound that the survey made
 NS-1716	Format: movie, audio, web video	Audio: the tabs Audio and Arrange, and no Style tab; the sound shows as a round dark button with a speaker	-	In	NOBJ-11 T165	mapped	C2	-	planned	rule	-	Read on the Mac on 17 December, with a test movie and a test sound that the survey made
 NS-1717	Format: movie, audio, web video	Audio > Audio: File Info; Controls; Volume; Edit Audio with Trim and no Poster Frame; Repeat (None, Loop, Loop Back and Forth); Description	-	In	NOBJ-11 T165	mapped	C2	-	planned	rule	-	Read on the Mac on 17 December, with a test movie and a test sound that the survey made
-NS-1718	Format: movie, audio, web video	Audio > Arrange: Back, Front, Backward, Forward; Align; Distribute; Position; Lock and Unlock; no Size, no Rotate and no Group, and a sound selected with another object leaves Group inactive	-	In	NOBJ-11 NOBJ-12 T165 T172	mapped	C2	-	planned	rule	-	Read on the Mac on 17 December, with a test movie and a test sound that the survey made
+NS-1718	Format: movie, audio, web video	Audio > Arrange: Back, Front, Backward, Forward; Align; Distribute; Position; Lock and Unlock; no Size, no Rotate and no Group, and a sound selected with another object leaves Group inactive	-	In	NOBJ-11 NOBJ-12 T165 T172	mapped	C2	The Arrange tab with Order, Align, Position and Locked, and no size, rotation or group	same	test	-	B-124 AC-2
 NS-0545	Format: movie, audio, web video	The pane of a web video	-	Out	T165	-	-	-	out	rule	-	Online (YouTube, Vimeo)
 NS-0546	Format: movie, audio, web video	The pane of a drawing	-	NA	T164	-	-	-	n/a	rule	-	A drawing comes from an iPhone or iPad (D-005); T164 keeps the freehand drawing with the pointer
 NS-0547	Format: Text (shape or text box)	Paragraph Styles popover with +: Title, Subtitle, Heading, Heading Red, Body, Caption and more, down to Label	-	In	NXVI-58 T139	added	C3	-	planned	rule	-	-
@@ -611,10 +611,10 @@ NS-0558	Format: line	The tabs are Style and Arrange	-	In	NOBJ-12 T162	mapped	C2	
 NS-0559	Format: line	Style: Line Styles, 6 a page, 2 pages	-	In	NXVI-77 T169	added	C2	-	planned	rule	-	-
 NS-0560	Format: line	Style: Stroke (No Stroke or Line; the line style; colour; width; Endpoints, one menu for each end)	-	In	NOBJ-13 T162 T166	mapped	C2	-	planned	rule	-	-
 NS-0561	Format: line	Style: Shadow, Reflection, Opacity	-	In	NOBJ-13 T166	mapped	C2	-	planned	rule	-	-
-NS-0562	Format: line	Arrange: Start X and Y, End X and Y in place of Size and Position	-	In	NOBJ-12 T171	mapped	C2	-	planned	rule	-	-
-NS-0563	Format: line	Arrange: Rotate has the two Flip buttons, and Angle is inactive	-	In	NOBJ-12 T162	mapped	C2	-	planned	rule	-	-
+NS-0562	Format: line	Arrange: Start X and Y, End X and Y in place of Size and Position	-	In	NOBJ-12 T171	mapped	C2	Position: Start X, Start Y, End X, End Y	same	test	-	B-124 AC-3
+NS-0563	Format: line	Arrange: Rotate has the two Flip buttons, and Angle is inactive	-	In	NOBJ-12 T162	mapped	C2	Rotate and the two Flip buttons	by decision	test	-	Rotate turns a line in the three apps, as Keynote does (KS-0336, D-114)
 NS-0564	Format: line	Arrange: Connection with three buttons (Straight, Curved, Angled) and Offset of the Start and of the End	-	In	NOBJ-12 T162	mapped	C2	-	planned	rule	-	-
-NS-0565	Format: line	Arrange: Back, Front, Backward, Forward; Align; Distribute; Lock, Unlock; Group, Ungroup	-	In	NOBJ-12 T172	mapped	C2	-	planned	rule	-	-
+NS-0565	Format: line	Arrange: Back, Front, Backward, Forward; Align; Distribute; Lock, Unlock; Group, Ungroup	-	In	NOBJ-12 T172	mapped	C2	The same tab	same	test	-	B-124 AC-1
 NS-0566	Format: a shape in point editing	Format > Shapes and Lines > Make Editable shows the points of the shape and a hint at the foot of the window (double-click a point to change between straight and curved lines; drag a midpoint to split a line and add a point)	-	In	NOBJ-10 T161	mapped	C2	-	planned	rule	-	-
 NS-0567	Format: a shape in point editing	The points are squares for a corner and circles for a curve; the one selected is red	-	In	NOBJ-10 T161	mapped	C2	-	planned	rule	-	-
 NS-0568	Format: a shape in point editing	Make Smooth Point, Make Sharp Point and Make Bézier Point act on the point selected	-	In	NOBJ-10 T161	mapped	C2	-	planned	rule	-	-

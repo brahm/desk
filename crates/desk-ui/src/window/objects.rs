@@ -244,10 +244,10 @@ impl DocumentWindow {
                 e.align_objects(alignment);
             }),
             ("distribute-objects", |e, value| {
-                e.distribute_objects(if value == "vertically" {
-                    Distribution::Vertically
-                } else {
-                    Distribution::Horizontally
+                e.distribute_objects(match value {
+                    "vertically" => Distribution::Vertically,
+                    "evenly" => Distribution::Evenly,
+                    _ => Distribution::Horizontally,
                 });
             }),
         ];
@@ -581,6 +581,7 @@ pub(crate) fn placing_menu() -> gio::Menu {
     let distribute = gio::Menu::new();
     distribute.append_item(&commands::item("win.distribute-objects('horizontally')"));
     distribute.append_item(&commands::item("win.distribute-objects('vertically')"));
+    distribute.append_item(&commands::item("win.distribute-objects('evenly')"));
     let placing = gio::Menu::new();
     placing.append_submenu(Some(&commands::label("win.align-objects")), &align);
     placing.append_submenu(Some(&tr("_Distribute Objects")), &distribute);

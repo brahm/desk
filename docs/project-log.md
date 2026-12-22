@@ -4350,6 +4350,50 @@ paragraph, and objects on a second page.
 
 ### 2026-12-22
 
+#### Text, placeholders and media work on a sheet (#533)
+
+The text of a text box or a shape on a sheet of Desk Tables is typed and formatted as on a page, with the settings of Auto-Correction. Until now nothing typed there was kept, and formatting such text from the Text tab lost it.
+
+- Define as Text Placeholder and Define as Media Placeholder are commands of the three apps, in the search of commands and with the keys of iWork, Ctrl+Shift+Alt+T and Ctrl+Shift+Alt+I. Used again, each takes its mark away. The Placeholder row of the Arrange tab stays as it was.
+- The Media Browser opens from the Media button of Desk Tables, and what is chosen goes on the sheet.
+- After a choice in the Media Browser, the keys act on what was put in the document, in the three apps. They did nothing until a click.
+
+The rest is tests. Every kind of object comes back from an ODS and an ODP file as it was. A 3D object turns and a freehand drawing is drawn on a sheet and on a slide as on a page. The nine settings of Desk Tables that waited for objects are tested on a sheet.
+
+This is the third and last pull request of part 3 of C2.
+
+##### Inventory rows and decisions
+
+- Done: T011, T026, T163 and T164 of Desk Tables, and S104 of Desk Slides. S105 is started: its context menu waits for a reading on the Mac (B-158).
+- Closed: B-170, B-254, B-036 and B-145, with the new criteria AC-32 to AC-37.
+- The surveys: 15 rows of Numbers, one of Keynote and four of Pages are the same in Desk now, each with a test. The six rows of the placeholders leave B-124.
+
+##### Decisions assumed
+
+None.
+
+##### How it was tested
+
+- The typing in a box of a sheet has a test in the model and one in the editor, which failed first. The other new tests are those of the criteria AC-32 to AC-37.
+- `tests/ui/tables.py` types in a text box, checks the two commands, and puts a photograph of the Media Browser on a sheet.
+- The eleven interface tests that run on this machine pass. `tests/ui/writer.py` cannot end here, and the CI runs it.
+- The unit tests of the six crates changed, clippy, the documentation and the checks of the kit pass.
+
+##### Risk of merging
+
+Low. The change of the model acts on documents of sheets alone. The two commands are new, and off where they have nothing to mark.
+
+##### Left undone
+
+- A word of the body, or of any text, as a text placeholder, as Pages 16.0 has it: moved to phase W7 (B-275).
+- Create Shape Style, Create Image Style and Set as Default Text Box Appearance on a sheet come with the styles of objects, in parts 5 and 6 of C2 (T169).
+- The guide's topic on templates of Desk Tables waits for its templates, in phase T5 (NS-1246).
+- Desk Tables draws no ruler yet, so the ruler units show in the words of a drag alone. Rulers are in part 4 of C2 (T171).
+
+##### Records updated
+
+`docs/specs/B-170-one-surface.md`, `docs/verification.md`, the inventory, the backlog, the three surveys, the 39 translations of the two names, and the records of the pull request before.
+
 #### Desk Tables has every object, with its menus and panes (#532)
 
 Desk Tables puts every object of the other two apps on a sheet: shapes, lines, text boxes, images, movies, sounds, charts, equations, galleries and drawings. The buttons of the header bar, their popovers, the Format pane, the context menus and the keys are those of the shared window. Before, it had buttons, a menu and a pane of its own, and most of them were off.

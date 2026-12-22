@@ -1238,6 +1238,17 @@ page, which carry the attributes below.
   templates takes the last.
 - **Fallback:** none, as for `desk:page-templates`.
 
+#### `desk:keep-proportions`
+
+- Feature: Constrain Proportions of an object, by which a new width
+  changes the height too (B-124). ODF 1.3 has no attribute for it.
+- On: any drawing object written by `write_draw_object`, when the
+  setting is not the one its kind starts with: on for an image, a movie,
+  a drawing and a 3D object, and off for any other.
+- Value: `true` or `false`; any other value is ignored.
+- Fallback: the object as it is, whose sides another application
+  resizes by its own rules.
+
 #### `desk:placeholder`
 
 - **Feature:** a placeholder of a page template, Define as Placeholder

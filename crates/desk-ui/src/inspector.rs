@@ -179,15 +179,21 @@ const WIDEST: i32 = 404;
 pub struct Tab {
     pub name: &'static str,
     pub title: &'static str,
-    pub groups: Vec<compact::Group>,
+    pub groups: Vec<gtk::Widget>,
 }
 
 impl Tab {
     pub fn new(name: &'static str, title: &'static str, groups: &[&compact::Group]) -> Self {
+        let groups = groups.iter().map(|g| g.widget().clone().upcast());
+        Self::of(name, title, groups.collect())
+    }
+
+    /// A tab of groups that Libadwaita draws.
+    pub fn of(name: &'static str, title: &'static str, groups: Vec<gtk::Widget>) -> Self {
         Self {
             name,
             title,
-            groups: groups.iter().map(|g| (*g).clone()).collect(),
+            groups,
         }
     }
 }
@@ -198,7 +204,7 @@ struct Shown {
     page: gtk::ScrolledWindow,
     content: gtk::Box,
     empty: gtk::Label,
-    groups: Vec<compact::Group>,
+    groups: Vec<gtk::Widget>,
 }
 
 /// The tabs of a level, chosen by an inline switcher that hides when there
@@ -272,7 +278,7 @@ impl Tabs {
                 .build();
             content.append(&empty);
             for group in &tab.groups {
-                content.append(group.widget());
+                content.append(group);
             }
             let page = gtk::ScrolledWindow::builder()
                 .child(&content)
@@ -311,7 +317,7 @@ impl Tabs {
     /// Says in each tab whether nothing it sets is selected.
     fn refresh_empty(&self) {
         for shown in self.shown.borrow().iter() {
-            let any = shown.groups.iter().any(compact::Group::is_visible);
+            let any = shown.groups.iter().any(WidgetExt::get_visible);
             shown.empty.set_visible(!any);
         }
     }
@@ -345,6 +351,9 @@ pub struct Levels {
     /// The tabs of Format for each kind of selection.
     contexts: RefCell<HashMap<Context, Vec<Tab>>>,
     context: Cell<Option<Context>>,
+    /// Whether every selected object is locked, when only the tab that
+    /// unlocks them shows (B-124 AC-5).
+    locked: Cell<bool>,
     /// The tab last chosen for each kind of selection.
     chosen: RefCell<HashMap<Context, String>>,
     /// Called when the pane needs another width.
@@ -358,6 +367,8 @@ pub struct Levels {
 pub const FORMAT: &str = "format";
 /// The name of the first level that shows the document.
 pub const DOCUMENT: &str = "document";
+/// The tab of Format that arranges the objects.
+pub const ARRANGE: &str = "arrange";
 /// The tabs of Document that only a word processing document has.
 const TABS_OF_WORDS: [&str; 2] = ["section", "bookmarks"];
 
@@ -441,6 +452,7 @@ impl Levels {
             page_layout: Cell::new(false),
             contexts: RefCell::new(contexts),
             context: Cell::new(None),
+            locked: Cell::new(false),
             chosen: RefCell::new(HashMap::new()),
             resized: RefCell::new(None),
             own: RefCell::new(Vec::new()),
@@ -467,7 +479,7 @@ impl Levels {
                 }
             });
         // A tab whose groups all hide says so.
-        let groups: Vec<compact::Group> = this
+        let groups: Vec<gtk::Widget> = this
             .contexts
             .borrow()
             .values()
@@ -518,11 +530,25 @@ impl Levels {
             self.header.append(&header);
         }
         let contexts = self.contexts.borrow();
-        let tabs: Vec<_> = contexts.get(&context).into_iter().flatten().collect();
+        let locked = self.locked.get();
+        let tabs: Vec<_> = contexts
+            .get(&context)
+            .into_iter()
+            .flatten()
+            .filter(|tab| !locked || tab.name == ARRANGE)
+            .collect();
         let chosen = self.chosen.borrow().get(&context).cloned();
         self.format.set(&tabs, chosen.as_deref());
         drop(contexts);
         self.resized();
+    }
+
+    /// Shows only the tab that unlocks the selected objects from the next
+    /// time that the tabs show, or all of them.
+    pub fn set_locked(&self, locked: bool) {
+        if self.locked.replace(locked) != locked {
+            self.context.set(None);
+        }
     }
 
     /// Shows the tabs of Format for `context` in a document of one of the

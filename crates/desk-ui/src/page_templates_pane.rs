@@ -21,6 +21,7 @@ use crate::compact;
 use crate::editing::Format;
 use crate::formatting::EditorOf;
 use crate::i18n::{n_, tr};
+use crate::inspector::Context;
 use crate::tab_stops::string_list;
 
 /// The kinds of placeholder of the Placeholder row, in its order.
@@ -141,9 +142,9 @@ impl TemplateGroup {
 
 /// The Placeholder group of the Arrange tab.
 pub struct PlaceholderGroup {
-    group: compact::Group,
-    kind: compact::ComboRow,
-    tag: compact::EntryRow,
+    group: adw::PreferencesGroup,
+    kind: adw::ComboRow,
+    tag: adw::EntryRow,
     /// The row of the kind shown.
     shown: Cell<u32>,
     updating: Cell<bool>,
@@ -153,18 +154,23 @@ pub struct PlaceholderGroup {
 impl PlaceholderGroup {
     /// The group for the editor of a window.
     pub fn new(editor: EditorOf) -> Rc<Self> {
-        let kind = compact::ComboRow::builder()
+        let kind = adw::ComboRow::builder()
             .title(tr("Placeholder"))
-            .subtitle(tr(
+            .tooltip_text(tr(
                 "A click on placeholder text selects all of it, which typing replaces; a page keeps the content when its template is applied again",
             ))
             .model(&string_list(PLACEHOLDERS.iter().map(|(_, name)| tr(name))))
             .build();
-        let tag = compact::EntryRow::builder().title(tr("Tag")).build();
-        tag.set_subtitle(&tr(
-            "Carries the content to the placeholder of the same tag of another template",
-        ));
-        let group = compact::Group::builder().title(tr("Placeholder")).build();
+        let tag = adw::EntryRow::builder()
+            .title(tr("Tag"))
+            .show_apply_button(true)
+            .tooltip_text(tr(
+                "Carries the content to the placeholder of the same tag of another template",
+            ))
+            .build();
+        let group = adw::PreferencesGroup::builder()
+            .title(tr("Placeholder"))
+            .build();
         group.add(&kind);
         group.add(&tag);
         group.set_visible(false);
@@ -207,22 +213,35 @@ impl PlaceholderGroup {
     }
 
     /// The group.
-    pub fn widget(&self) -> &compact::Group {
+    pub fn widget(&self) -> &adw::PreferencesGroup {
         &self.group
     }
 
     /// Shows the placeholder of the first selected object, and hides the
-    /// group with none and with objects of different kinds, as Pages has
-    /// the commands off then (PS-2958): any document has placeholders, as
-    /// templates of Pages do (W024), and a page layout document keeps them
-    /// when a template is applied again (W095).
-    pub fn show(&self, format: &Format, mixed: bool) {
-        let Some(info) = format.object.as_ref().filter(|_| !mixed) else {
+    /// group with none, with objects of different kinds, as Pages has the
+    /// commands off then (PS-2958), and with the kinds that no template
+    /// holds a place for. Any document has placeholders, as templates of
+    /// Pages do (W024), and a page layout document keeps them when a
+    /// template is applied again (W095).
+    pub fn show(&self, format: &Format, context: Context) {
+        let holds = matches!(
+            context,
+            Context::Shape
+                | Context::TextBox
+                | Context::Image
+                | Context::Movie
+                | Context::Table
+                | Context::Chart
+                | Context::Drawing
+                | Context::Model
+        );
+        let Some(info) = format.object.as_ref().filter(|_| holds) else {
             self.group.set_visible(false);
             return;
         };
         self.updating.set(true);
         self.group.set_visible(true);
+        self.kind.set_sensitive(!info.all_locked);
         let placeholder = info.object.placeholder.as_ref();
         let at = PLACEHOLDERS
             .iter()
@@ -238,7 +257,8 @@ impl PlaceholderGroup {
         if self.tag.text() != tag {
             self.tag.set_text(tag);
         }
-        self.tag.set_sensitive(placeholder.is_some());
+        self.tag
+            .set_sensitive(!info.all_locked && placeholder.is_some());
         self.updating.set(false);
     }
 }
