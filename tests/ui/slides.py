@@ -212,10 +212,14 @@ def window_keys(app):
     ).do_action(0)
     levels = ("Format", "Animate", "Document")
     check("the Inspector has the levels of Desk Slides (S004, KS-0865)", all(named(app, level) for level in levels))
+    beside = zoom_shown(app)
     press_toggle()
     wait_for("the Inspector to hide", lambda: not any(named(app, level) for level in levels))
+    wait_for("the slide as large as the window", lambda: zoom_shown(app) > beside)
     press_toggle()
     wait_for("the Inspector again", lambda: named(app, "Animate"))
+    # The slide fits what is left of the window once the pane is in place.
+    wait_for("the slide beside the Inspector", lambda: zoom_shown(app) == beside)
     check("the Inspector button hides and shows it (KS-0865)", True)
 
 
