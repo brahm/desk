@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Moved tabs between windows, and gave the views their keys (B-128, B-152) (#515)
 * Ran the items of the window and the documents in the apps (B-255) (#514)
 * Ran the window of Desk Slides and Desk Tables row by row (B-156, B-142) (#513)
 * Tagged the PDF for screen readers (SF-15, B-151) (#512)

@@ -336,7 +336,7 @@ thread_local! {
 }
 
 /// The actions that need a document.
-const DOCUMENT_ACTIONS: [&str; 111] = [
+const DOCUMENT_ACTIONS: [&str; 112] = [
     "outline",
     "screen-view",
     "text-size",
@@ -359,6 +359,7 @@ const DOCUMENT_ACTIONS: [&str; 111] = [
     "save-as",
     "save-as-template",
     "convert-to-page-layout",
+    "convert-to-word-processing",
     "reduce-file-size",
     "save-copy",
     "save-final",
@@ -2242,6 +2243,14 @@ impl DocumentWindow {
                 .as_ref()
                 .is_some_and(TextEditor::can_convert_to_page_layout),
         );
+        self.enable(
+            "convert-to-word-processing",
+            editor
+                .as_ref()
+                .is_some_and(TextEditor::can_convert_to_word_processing),
+        );
+        // A conversion, or its undo, changes which rulers show (INT-03).
+        self.show_rulers();
         // The bar names the template of the page in sight, as Edit Page
         // Template: Blank of Pages 15.4.
         if let Some(name) = editor
@@ -4593,7 +4602,7 @@ impl DocumentWindow {
                 }
             });
         }
-        let simple: [(&str, WindowAction); 30] = [
+        let simple: [(&str, WindowAction); 31] = [
             ("move-tab", |this| this.frame().move_out(&this.root)),
             ("merge-windows", |this| this.frame().merge_all()),
             ("next-inspector-tab", |this| this.step_inspector_tab(true)),
@@ -4617,6 +4626,11 @@ impl DocumentWindow {
             ("save-as", |this| this.save_as(|_| {})),
             ("save-as-template", Self::save_as_template),
             ("convert-to-page-layout", Self::ask_convert_to_page_layout),
+            ("convert-to-word-processing", |this| {
+                if let Some(editor) = this.editor() {
+                    editor.convert_to_word_processing();
+                }
+            }),
             ("reduce-file-size", Self::ask_reduce_file_size),
             ("save-copy", Self::save_copy),
             ("move-to", Self::move_to_folder),

@@ -405,10 +405,16 @@ pub(super) fn main_menu(profile: &Profile, opens: Option<Filters>, view: &gio::M
         }
         save.append_item(&commands::item("win.lock-document"));
         save.append_item(&commands::item("win.language-region"));
-        // Convert to Page Layout, for a word processing document (W017).
-        let convert = commands::item("win.convert-to-page-layout");
-        convert.set_attribute_value("hidden-when", Some(&"action-disabled".to_variant()));
-        save.append_item(&convert);
+        // Convert to Page Layout or to Word Processing, whichever the
+        // document is not (W017).
+        for action in [
+            "win.convert-to-page-layout",
+            "win.convert-to-word-processing",
+        ] {
+            let item = commands::item(action);
+            item.set_attribute_value("hidden-when", Some(&"action-disabled".to_variant()));
+            save.append_item(&item);
+        }
         save.append_item(&commands::item("win.reduce-file-size"));
         menu.append_section(None, &save);
     }

@@ -72,7 +72,7 @@ The PDF for a screen reader:
 - Excel, CSV and the PDF of Desk Tables come in T5 (T033, T194, T195).
   PowerPoint and the PDF of Desk Slides with its own choices come in S5
   (S194, S195). Each adds its tab to this dialog.
-- The help button of the dialog is in B-128.
+- The dialog has no help button (D-103).
 
 ## How it is checked
 

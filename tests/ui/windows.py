@@ -9,6 +9,7 @@ Run it with ci/ui-test.sh, which starts a display and the accessibility
 bus.
 """
 
+import subprocess
 import sys
 from pathlib import Path
 
@@ -43,6 +44,11 @@ def inspector_tabs(app):
         except GLib.GError:
             pass
     return found
+
+
+def focused(app):
+    """What has the keyboard."""
+    return next((n for n in walk(app.tree) if n.get_state_set().contains(Atspi.StateType.FOCUSED)), None)
 
 
 def moves_tabs(app):
@@ -140,6 +146,85 @@ def writer():
         moves_tabs(app)
 
 
+def page_layout():
+    """A document of page layout, and the way back to one of text."""
+    with App("Writer") as app:
+        start_blank("Writer")
+        wait_for("the document", lambda: app.enabled("insert-page-break"))
+        ruler = ("Ruler", "Vertical Ruler")
+        wait_for("the pane of the text", lambda: "Layout" in inspector_tabs(app) or app.shown("Layout"))
+        check("a document of text has the horizontal ruler alone",
+              app.shown(ruler[0]) and not app.shown(ruler[1]))
+        app.act("new-from-template", "layout")
+        wait_for("the document of page layout", lambda: app.enabled("convert-to-word-processing"))
+        wait_for("the pane of the page", lambda: app.shown("Page Number Format"))
+        names = app.names()
+        check("with nothing selected the pane has the controls of the page (PS-0415, PS-2539)",
+              "Page" in names and not names & {"Style", "Family"})
+        check("and none of a section (PS-2549)", not names & {
+            "New Section", "Section Starts On", "Hide on First Page", "Different First Page",
+            "Different Left and Right Pages"})
+        level = next(n for n in walk(app.tree) if n.get_name() == "Document" and n.get_role() == Atspi.Role.RADIO_BUTTON
+                     and n.get_state_set().contains(Atspi.StateType.SHOWING))
+        level.do_action(0)
+        wait_for("the Document level", lambda: app.shown("Document Body"))
+        names = app.names()
+        check("the Document level has no sections, bookmarks and notes (PS-2558)",
+              "Info" in names and not names & {"Section", "Bookmarks", "Footnotes and Endnotes"})
+        check("both rulers show (PS-2538)", app.shown(ruler[0]) and app.shown(ruler[1]))
+        app.act("insert-shape", "line")
+        wait_for("the line", lambda: app.enabled("align-objects"))
+        level = next(n for n in walk(app.tree) if n.get_name() == "Format" and n.get_role() == Atspi.Role.RADIO_BUTTON
+                     and n.get_state_set().contains(Atspi.StateType.SHOWING))
+        level.do_action(0)
+        wait_for("the tabs of the line", lambda: app.shown("Arrange"))
+        names = app.names()
+        check("a line has the tabs Style and Arrange, and no Text (PS-0476)", "Style" in names and "Text" not in names)
+        check("Convert to Page Layout is off in it", not app.enabled("convert-to-page-layout"))
+        app.act("convert-to-word-processing")
+        wait_for("a document of text", lambda: app.enabled("convert-to-page-layout"))
+        wait_for("one ruler", lambda: not app.shown(ruler[1]))
+        check("Convert to Word Processing makes it a document of text (PS-2454)",
+              not app.enabled("convert-to-word-processing"))
+
+
+def fonts_and_news():
+    """The Fonts popover and the About dialog of Desk Writer."""
+    with App("Writer", env={"LANG": "pt_BR.UTF-8", "LANGUAGE": "en"}) as app:
+        start_blank("Writer")
+        wait_for("the document", lambda: app.enabled("insert-page-break"))
+        app.act("fonts")
+        wait_for("the Fonts popover", lambda: app.shown("Collection"))
+        names = app.names()
+        check("the collections of the panel of Pages that are not lists of Apple (PS-2031)",
+              names >= {"All Fonts", "Portuguese", "Favorites", "Recently Used", "Fixed Width"})
+        # By the keyboard alone: Tab from list to list, and the search in
+        # front of the families.
+        for _ in range(8):
+            if focused(app) and focused(app).get_name() == "Search Fonts":
+                break
+            press("Tab")
+        type_text("Liberation Mono")
+        wait_for("one family", lambda: app.shown("Liberation Serif") is None)
+        press("Tab")
+        wait_for("the list", lambda: focused(app).get_name() == "Liberation Mono")
+        press("space")
+        press("Escape")
+        wait_for("the popover to close", lambda: app.shown("Collection") is None)
+        wait_for("the family in the Inspector", lambda: any("Liberation Mono" in n for n in app.names()))
+        check("a family of the list is given to the text (PS-2033)", True)
+        subprocess.run(
+            [
+                "gdbus", "call", "--session", "--dest", "br.com.brahm.Desk.Writer",
+                "--object-path", "/br/com/brahm/Desk/Writer",
+                "--method", "org.gtk.Actions.Activate", "about", "[]", "{}",
+            ],
+            check=True, capture_output=True,
+        )
+        wait_for("the About dialog", lambda: app.shown("What’s New"))
+        check("the About dialog says what is new (PS-0350)", True)
+
+
 def slides():
     """The keys of the slides, the Document level and the commands of
     Desk Slides."""
@@ -219,6 +304,8 @@ def tables():
 
 def main():
     writer()
+    page_layout()
+    fonts_and_news()
     slides()
     tables()
     print("The windows of the three apps work.")

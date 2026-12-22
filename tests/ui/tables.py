@@ -66,8 +66,9 @@ def check(what, condition):
 
 
 def walk(node, depth=0):
+    # The Collections of the Fonts popover are 44 levels down.
     yield node
-    if depth > 40:
+    if depth > 60:
         return
     for i in range(node.get_child_count()):
         child = node.get_child_at_index(i)

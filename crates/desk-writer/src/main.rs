@@ -21,6 +21,9 @@ const APP: AppInfo = AppInfo {
     id: "br.com.brahm.Desk.Writer",
     name: "Desk Writer",
     version: env!("CARGO_PKG_VERSION"),
+    metainfo: Some(include_str!(
+        "../../../data/br.com.brahm.Desk.Writer.metainfo.xml"
+    )),
 };
 
 /// What the shared window reads to be the window of Desk Writer.

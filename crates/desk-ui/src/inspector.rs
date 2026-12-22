@@ -26,6 +26,8 @@ pub enum Context {
     Text,
     Image,
     Shape,
+    /// A line, which holds no text.
+    Line,
     TextBox,
     Movie,
     Sound,
@@ -42,6 +44,9 @@ pub enum Context {
     Model,
     /// Nothing selected in Desk Slides: the slide itself (KINT-13).
     Slide,
+    /// Nothing selected in a page layout document: the page in sight
+    /// (INT-03).
+    Page,
 }
 
 impl Context {
@@ -50,6 +55,7 @@ impl Context {
         match object.map(|info| &info.object.kind) {
             None => Self::Text,
             Some(ObjectKind::Image(_)) => Self::Image,
+            Some(ObjectKind::Shape(shape)) if shape.is_line() => Self::Line,
             Some(ObjectKind::Shape(_)) => Self::Shape,
             Some(ObjectKind::TextBox(_)) => Self::TextBox,
             Some(ObjectKind::Media(media)) if media.is_sound() => Self::Sound,
@@ -71,6 +77,7 @@ impl Context {
             Self::Text => tr("Text"),
             Self::Image => tr("Image"),
             Self::Shape => tr("Shape"),
+            Self::Line => tr("Line"),
             Self::TextBox => tr("Text Box"),
             Self::Movie => tr("Movie"),
             Self::Sound => tr("Sound"),
@@ -83,6 +90,7 @@ impl Context {
             Self::Drawing => tr("Drawing"),
             Self::Model => tr("3D Object"),
             Self::Slide => tr("Slide"),
+            Self::Page => tr("Page"),
         }
     }
 }
@@ -204,7 +212,7 @@ impl Tabs {
 
     /// Shows `tabs`, with the one named `visible` in front when it is one
     /// of them.
-    fn set(&self, tabs: &[Tab], visible: Option<&str>) {
+    fn set(&self, tabs: &[&Tab], visible: Option<&str>) {
         self.rebuilding.set(true);
         for old in self.shown.borrow_mut().drain(..) {
             while let Some(child) = old.content.first_child() {
@@ -296,6 +304,10 @@ pub struct Levels {
     headers: RefCell<HashMap<Context, gtk::Widget>>,
     format: Tabs,
     document: Tabs,
+    /// The tabs of Document, of which a kind of document shows some.
+    document_tabs: Vec<Tab>,
+    /// Whether a page layout document shows.
+    page_layout: Cell<bool>,
     /// The tabs of Format for each kind of selection.
     contexts: RefCell<HashMap<Context, Vec<Tab>>>,
     context: Cell<Option<Context>>,
@@ -312,6 +324,8 @@ pub struct Levels {
 pub const FORMAT: &str = "format";
 /// The name of the first level that shows the document.
 pub const DOCUMENT: &str = "document";
+/// The tabs of Document that only a word processing document has.
+const TABS_OF_WORDS: [&str; 2] = ["section", "bookmarks"];
 
 impl Levels {
     /// The levels, with the tabs of Format for each kind of selection and
@@ -341,8 +355,8 @@ impl Levels {
             .margin_bottom(2)
             .build();
         let format = Tabs::new();
-        let document_tabs = Tabs::new();
-        document_tabs.set(&document, None);
+        let document_shown = Tabs::new();
+        document_shown.set(&document.iter().collect::<Vec<_>>(), None);
         let format_box = gtk::Box::builder()
             .orientation(gtk::Orientation::Vertical)
             .build();
@@ -364,7 +378,7 @@ impl Levels {
             .vexpand(true)
             .build();
         levels.add_named(&format_box, Some(FORMAT));
-        levels.add_named(&document_tabs.root, Some(DOCUMENT));
+        levels.add_named(&document_shown.root, Some(DOCUMENT));
         level.set_active_name(Some(FORMAT));
         {
             let levels = levels.downgrade();
@@ -388,7 +402,9 @@ impl Levels {
             header,
             headers: RefCell::new(HashMap::new()),
             format,
-            document: document_tabs,
+            document: document_shown,
+            document_tabs: document,
+            page_layout: Cell::new(false),
             contexts: RefCell::new(contexts),
             context: Cell::new(None),
             chosen: RefCell::new(HashMap::new()),
@@ -422,7 +438,7 @@ impl Levels {
             .borrow()
             .values()
             .flatten()
-            .chain(&document)
+            .chain(&this.document_tabs)
             .flat_map(|tab| tab.groups.iter().cloned())
             .collect();
         for group in groups {
@@ -468,10 +484,37 @@ impl Levels {
             self.header.append(&header);
         }
         let contexts = self.contexts.borrow();
-        let tabs = contexts.get(&context).map_or(&[][..], Vec::as_slice);
+        let tabs: Vec<_> = contexts.get(&context).into_iter().flatten().collect();
         let chosen = self.chosen.borrow().get(&context).cloned();
-        self.format.set(tabs, chosen.as_deref());
+        self.format.set(&tabs, chosen.as_deref());
         drop(contexts);
+        self.resized();
+    }
+
+    /// Shows the tabs of Format for `context` in a document of one of the
+    /// two kinds. A page layout document has no sections and no bookmarks
+    /// of text: its Document level leaves those tabs out, and what a page
+    /// takes of them is in Format while nothing is selected (INT-03).
+    pub fn show_in(&self, context: Context, page_layout: bool) {
+        if self.page_layout.replace(page_layout) == page_layout {
+            self.show(context);
+            return;
+        }
+        // A group is in one tab at a time, so the tab that gives it goes
+        // first.
+        if !page_layout {
+            self.show(context);
+        }
+        let tabs: Vec<_> = self
+            .document_tabs
+            .iter()
+            .filter(|tab| !page_layout || !TABS_OF_WORDS.contains(&tab.name))
+            .collect();
+        let visible = self.document.visible();
+        self.document.set(&tabs, visible.as_deref());
+        if page_layout {
+            self.show(context);
+        }
         self.resized();
     }
 
@@ -703,6 +746,7 @@ mod tests {
             Context::Text,
             Context::Image,
             Context::Shape,
+            Context::Line,
             Context::TextBox,
             Context::Movie,
             Context::Sound,
@@ -714,6 +758,7 @@ mod tests {
             Context::Drawing,
             Context::Model,
             Context::Slide,
+            Context::Page,
         ] {
             assert!(!context.title().is_empty());
         }

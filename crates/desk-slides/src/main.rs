@@ -21,6 +21,7 @@ const APP: AppInfo = AppInfo {
     id: "br.com.brahm.Desk.Slides",
     name: "Desk Slides",
     version: env!("CARGO_PKG_VERSION"),
+    metainfo: None,
 };
 
 /// The files of Desk Slides: OpenDocument presentations (SF-13).
