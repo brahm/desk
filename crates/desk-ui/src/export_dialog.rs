@@ -14,7 +14,7 @@ use adw::prelude::*;
 use gtk::{gio, glib};
 
 use crate::editing::TextEditor;
-use crate::export::{self, EPUB, FileKind, ImageQuality, PDF, PdfOptions, WORD};
+use crate::export::{self, Accessibility, EPUB, FileKind, ImageQuality, PDF, PdfOptions, WORD};
 use crate::i18n::{n_, tr};
 use crate::password::ExportPassword;
 use crate::{EpubFn, EpubSettings, WordFn};
@@ -125,6 +125,17 @@ impl Format {
             .build();
         list.append(&comments);
         let password = Rc::new(ExportPassword::new(&list));
+        // Closed at first, as in Pages (PS-1966).
+        let labels = Accessibility::ALL.map(Accessibility::label);
+        let accessibility = choice(&tr("_Accessibility"), &labels, 0);
+        accessibility.set_subtitle(&tr(
+            "Marks the headings, lists, tables and figures for screen readers. Default leaves out the cells of tables of 10,000 cells or more.",
+        ));
+        let advanced = adw::ExpanderRow::builder()
+            .title(tr("Advanced Options"))
+            .build();
+        advanced.add_row(&accessibility);
+        list.append(&advanced);
         let page = gtk::Box::new(gtk::Orientation::Vertical, 12);
         page.append(&list);
         page.append(
@@ -150,6 +161,10 @@ impl Format {
                         .copied()
                         .unwrap_or_default(),
                     comments: comments.is_active(),
+                    accessibility: Accessibility::ALL
+                        .get(accessibility.selected() as usize)
+                        .copied()
+                        .unwrap_or_default(),
                 };
                 let password = asked.password();
                 next(Box::new(move |editor| {
@@ -610,6 +625,39 @@ mod tests {
                     .unwrap()
                     .is_visible()
             );
+        });
+    }
+
+    #[test]
+    fn ps_1966_a_pdf_is_tagged_unless_accessibility_is_off() {
+        crate::with_gtk(|| {
+            let mut document = desk_model::Document::new_word_processing();
+            document
+                .transact("Typing", |edit| {
+                    let start = edit.document().start();
+                    edit.insert_text(start, "Hello world")
+                })
+                .unwrap();
+            let editor = TextEditor::new(&crate::view::DocumentView::new(), document);
+            let file = std::env::temp_dir().join(format!("desk-tagged-{}.pdf", std::process::id()));
+            for (choice, tagged) in [(0, true), (1, true), (2, false)] {
+                let format = Format::pdf(false);
+                let advanced = row::<adw::ExpanderRow>(&format.page, "Advanced Options");
+                assert!(!advanced.is_expanded());
+                let rows = row::<adw::ComboRow>(&advanced, "Accessibility");
+                assert_eq!(rows.selected(), 0);
+                rows.set_selected(choice);
+                let (editor, out) = (editor.clone(), file.clone());
+                (format.choose)(Box::new(move |write| {
+                    std::fs::write(&out, write(&editor).unwrap()).unwrap();
+                }));
+                let info = std::process::Command::new("pdfinfo").arg(&file).output();
+                let info = info.expect("pdfinfo is needed for this test (poppler-utils)");
+                let info = String::from_utf8(info.stdout).unwrap();
+                let line = info.lines().find(|l| l.starts_with("Tagged:")).unwrap();
+                assert_eq!(line.ends_with("yes"), tagged, "{choice}: {line}");
+            }
+            std::fs::remove_file(&file).unwrap();
         });
     }
 

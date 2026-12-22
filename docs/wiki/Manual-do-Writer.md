@@ -442,7 +442,7 @@ Escolha *Menu principal › Imprimir* (<kbd>Ctrl</kbd>+<kbd>P</kbd>). O diálogo
 
 Abra *Menu principal › Exportar para* e escolha o formato. A janela tem uma aba para cada um, então ainda dá para trocar ali:
 
-- **PDF**, para um documento que aparece igual em qualquer lugar. Escolha a qualidade das imagens, se inclui os comentários e uma senha para abri-lo. Os links, os marcadores e o sumário viram links do PDF, e os títulos o seu índice.
+- **PDF**, para um documento que aparece igual em qualquer lugar. Escolha a qualidade das imagens, se inclui os comentários e uma senha para abri-lo. Os links, os marcadores e o sumário viram links do PDF, e os títulos o seu índice. O PDF é marcado para os leitores de tela, que leem os títulos, as listas, as tabelas e as descrições das imagens. *Opções avançadas › Acessibilidade* muda isso.
 - **Word**, para quem usa o Microsoft Word, com senha se você quiser. Formas e caixas de texto continuam editáveis onde o Word as tem.
 - **EPUB**, para um livro que os leitores digitais ajustam às suas telas, ou com layout fixo, que mantém as páginas. Defina o título, o autor, a capa, a categoria e o idioma.
 

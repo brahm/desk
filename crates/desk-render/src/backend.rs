@@ -17,6 +17,7 @@ use desk_model::{Metadata, Rgba};
 use desk_text::FontData;
 
 use crate::display::{DisplayList, Item, LinkTarget, Paint, PathOp};
+use crate::tags::{Structure, Tagging};
 
 /// Why drawing or writing failed.
 #[derive(Debug)]
@@ -29,6 +30,8 @@ pub enum RenderError {
     Io(std::io::Error),
     /// The PDF could not be encrypted.
     Encrypt(String),
+    /// The structure of the PDF could not be written.
+    Tags(String),
 }
 
 impl fmt::Display for RenderError {
@@ -38,6 +41,7 @@ impl fmt::Display for RenderError {
             Self::Font(error) => write!(f, "a font could not be opened: {error}"),
             Self::Io(error) => write!(f, "the file could not be written: {error}"),
             Self::Encrypt(error) => write!(f, "the PDF could not be encrypted: {error}"),
+            Self::Tags(error) => write!(f, "the PDF could not be tagged: {error}"),
         }
     }
 }
@@ -87,6 +91,9 @@ pub struct Painter {
     /// they come from, held so that it stays the same, and their pixels:
     /// a picture drawn many times is embedded once.
     reduced: Vec<((cairo::ImageSurface, i32, i32), cairo::ImageSurface)>,
+    /// The elements of the PDF being drawn, when it is tagged and what is
+    /// drawn next is in none yet.
+    structure: Option<Structure>,
 }
 
 /// A scene of a 3D model, read once and shared.
@@ -129,6 +136,7 @@ impl Painter {
             models: Vec::new(),
             image_resolution: None,
             reduced: Vec::new(),
+            structure: None,
         })
     }
 
@@ -363,7 +371,11 @@ impl Painter {
 
     fn paint_items(&mut self, cr: &Context, items: &[Item]) -> Result<(), RenderError> {
         for item in items {
+            if self.paint_tagged(cr, item)? {
+                continue;
+            }
             match item {
+                Item::Tagged { items, .. } => self.paint_items(cr, items)?,
                 Item::Glyphs {
                     font,
                     size,
@@ -695,6 +707,37 @@ impl Painter {
         Ok(())
     }
 
+    /// Paints an item of a tagged PDF that is one piece of its content, and
+    /// marks it: as part of its elements, or as an artifact when nothing
+    /// in it is in one. An item with pieces in it is left to be painted,
+    /// and so is any other item of what is not tagged.
+    fn paint_tagged(&mut self, cr: &Context, item: &Item) -> Result<bool, RenderError> {
+        let Some(structure) = &mut self.structure else {
+            return Ok(false);
+        };
+        let tag = match (item, piece(item)) {
+            (_, None) => {
+                cr.tag_begin("Artifact", "");
+                "Artifact"
+            }
+            // Cairo takes no mark inside what it fades as one, which is
+            // then one piece with the first of its elements.
+            (Item::Tagged { .. }, Some((path, order)))
+            | (Item::Group { opacity: ..1.0, .. }, Some((path, order))) => {
+                let role = path.last().map_or("P", |element| element.role());
+                let number = structure.content(order, path);
+                cr.tag_begin("cairo.content", &format!("tag_name='{role}' id='{number}'"));
+                "cairo.content"
+            }
+            _ => return Ok(false),
+        };
+        let structure = self.structure.take();
+        self.paint_items(cr, std::slice::from_ref(item))?;
+        self.structure = structure;
+        cr.tag_end(tag);
+        Ok(true)
+    }
+
     /// Paints items upside down below where they draw, mirrored at their
     /// foot, fading from an opacity there to nothing over half their
     /// height, as the reflection of Pages (OBJ-38).
@@ -903,16 +946,24 @@ impl Painter {
             .expect("the stream is the vector given above"))
     }
 
-    /// The PDF of display lists, with its outline and a password to open
+    /// The PDF of display lists, with its outline, tagged when given what
+    /// its elements come from (SF-15 AC-10), and with a password to open
     /// it when one is given (W173, EXP-08).
-    pub fn pdf_bytes_with_password(
+    pub fn export_pdf(
         &mut self,
         pages: &[DisplayList],
         metadata: &Metadata,
         outline: &[crate::OutlineEntry],
+        tagging: Option<&Tagging>,
         password: Option<&str>,
     ) -> Result<Vec<u8>, RenderError> {
-        let pdf = self.pdf_bytes_with_outline(pages, metadata, outline)?;
+        self.structure = tagging.map(|_| Structure::default());
+        let pdf = self.pdf_bytes_with_outline(pages, metadata, outline);
+        let structure = self.structure.take();
+        let mut pdf = pdf?;
+        if let Some((tagging, structure)) = tagging.zip(structure) {
+            pdf = structure.finish(&pdf, tagging)?;
+        }
         match password {
             Some(password) => encrypt_pdf(&pdf, password),
             None => Ok(pdf),
@@ -993,6 +1044,9 @@ impl Painter {
         for page in pages {
             surface.set_size(f64::from(page.width), f64::from(page.height))?;
             self.paint(&cr, page)?;
+            if let Some(structure) = &mut self.structure {
+                structure.end_page();
+            }
             for (name, (x, y)) in &page.destinations {
                 if !(x.is_finite() && y.is_finite()) || !placed.insert(name.as_str()) {
                     continue;
@@ -1001,11 +1055,12 @@ impl Painter {
                 cr.tag_begin("cairo.dest", &attributes);
                 cr.tag_end("cairo.dest");
             }
-            for ((x, y, w, h), target) in &page.links {
+            for link in &page.links {
+                let (x, y, w, h) = &link.rect;
                 if ![x, y, w, h].iter().all(|v| v.is_finite()) || *w <= 0.0 || *h <= 0.0 {
                     continue;
                 }
-                let goes = match target {
+                let goes = match &link.target {
                     LinkTarget::Uri(uri) => format!("uri={}", quoted(&ascii(uri))),
                     LinkTarget::Destination(name) if named.contains(name.as_str()) => {
                         format!("dest={}", quoted(name))
@@ -1014,8 +1069,14 @@ impl Painter {
                 };
                 cr.tag_begin("Link", &format!("rect=[{x} {y} {w} {h}] {goes}"));
                 cr.tag_end("Link");
+                if let Some(structure) = &mut self.structure {
+                    structure.link(link.path.as_ref());
+                }
             }
             cr.show_page()?;
+        }
+        if let Some(structure) = &self.structure {
+            structure.write(&cr);
         }
         // The outline, each entry under the last one of a level above it.
         let mut parents: Vec<(usize, i32)> = Vec::new();
@@ -1042,6 +1103,18 @@ impl Painter {
             parents.push((entry.level, id));
         }
         Ok(())
+    }
+}
+
+/// The elements and the order of the first piece of the content of a
+/// tagged PDF in an item; none when it has none, as a shadow never has.
+fn piece(item: &Item) -> Option<(&crate::tags::Path, u32)> {
+    match item {
+        Item::Tagged { path, order, .. } => Some((path, *order)),
+        Item::Group { items, .. } | Item::Clipped { items, .. } | Item::ClippedTo { items, .. } => {
+            items.iter().find_map(piece)
+        }
+        _ => None,
     }
 }
 

@@ -176,7 +176,7 @@ W169	pages	Partial	W5	SF-68	Files	0	0	0	0	refactor	The conversions that every ap
 W170	pages	Done	W5	SF-68	Files	0	0	0	0	refactor	The conversions that every app needs are inside the modules of the formats of Desk Writer. They move to modules of their own, and the filters of spreadsheets and presentations add their container alone (B-171).	B-171	Open current Microsoft Office files
 W171	pages	Done	done	SF-68	Files	0	0	0	0	refactor	The conversions that every app needs are inside the modules of the formats of Desk Writer. They move to modules of their own, and the filters of spreadsheets and presentations add their container alone (B-171).	B-171	Save ODF with the Desk extensions
 W172	pages	Done	W5	SF-15	Documents	2	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Export to Microsoft Office
-W173	pages	Done	W5	SF-15	Documents	8	1	0	0	adjust	Differ or are absent: PS-1966 Advanced Options, closed at first: Accessibility menu (Default, On, Of.	B-151	Export PDF
+W173	pages	Done	W5	SF-15	Documents	9	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Export PDF
 W174	pages	Done	W5	SF-15	Documents	9	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Export EPUB
 T001	numbers	Partial	C1	SF-10	Commands	5	3	1	27	adjust	Differ or are absent: NS-0278 Numbers Help; NS-0281 What's New in Numbers; NS-1399 Open the Numbers User Guide.	B-138 B-144	Menu bar
 T002	numbers	Done	B1	SF-03	Shell	14	1	0	0	refactor	Two header bars. One header takes the buttons of the app from its profile (B-165).	B-136 B-165	Toolbar

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Desk\n"
 "Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
-"POT-Creation-Date: 2026-12-22 05:39+0000\n"
+"POT-Creation-Date: 2026-12-22 05:41+0000\n"
 "PO-Revision-Date: 2026-12-01 06:00+0000\n"
 "Last-Translator: Claude (machine translation, to be reviewed)\n"
 "Language-Team: Belarusian\n"
@@ -198,8 +198,8 @@ msgstr "Назва"
 #: crates/desk-ui/src/comments_page.rs:606
 #: crates/desk-ui/src/custom_format.rs:270
 #: crates/desk-ui/src/custom_format.rs:304 crates/desk-ui/src/editing.rs:5120
-#: crates/desk-ui/src/equation_editor.rs:122 crates/desk-ui/src/export.rs:508
-#: crates/desk-ui/src/export_dialog.rs:439
+#: crates/desk-ui/src/equation_editor.rs:122 crates/desk-ui/src/export.rs:547
+#: crates/desk-ui/src/export_dialog.rs:454
 #: crates/desk-ui/src/language_region.rs:329 crates/desk-ui/src/password.rs:72
 #: crates/desk-ui/src/password.rs:144 crates/desk-ui/src/reduce.rs:557
 #: crates/desk-ui/src/reduce.rs:592 crates/desk-ui/src/styles_drawer.rs:622
@@ -637,7 +637,7 @@ msgid "Show only the rows that match rules."
 msgstr "Паказваць толькі радкі, якія адпавядаюць правілам."
 
 #: crates/desk-tables/src/inspector.rs:198
-#: crates/desk-ui/src/export_dialog.rs:346
+#: crates/desk-ui/src/export_dialog.rs:361
 #: crates/desk-ui/src/shape_popover.rs:63
 msgid "Categories"
 msgstr "Катэгорыі"
@@ -659,7 +659,7 @@ msgid "Charts"
 msgstr "Дыяграмы"
 
 #: crates/desk-tables/src/inspector.rs:239 crates/desk-ui/src/area.rs:43
-#: crates/desk-ui/src/export.rs:585 crates/desk-ui/src/export.rs:597
+#: crates/desk-ui/src/export.rs:624 crates/desk-ui/src/export.rs:636
 #: crates/desk-ui/src/formatting.rs:312 crates/desk-ui/src/formatting.rs:507
 #: crates/desk-ui/src/inspector.rs:125 crates/desk-ui/src/links_pane.rs:85
 #: crates/desk-ui/src/links_pane.rs:611 crates/desk-ui/src/shape_library.rs:525
@@ -1126,7 +1126,7 @@ msgstr "Захоплена"
 msgid "Insert"
 msgstr "Уставіць"
 
-#: crates/desk-ui/src/captured_pages.rs:78 crates/desk-ui/src/export.rs:161
+#: crates/desk-ui/src/captured_pages.rs:78 crates/desk-ui/src/export.rs:200
 #: crates/desk-ui/src/lib.rs:186 crates/desk-ui/src/page_templates.rs:106
 #: crates/desk-ui/src/replace_file.rs:97
 #: crates/desk-ui/src/styles_drawer.rs:560 crates/desk-ui/src/window.rs:579
@@ -1325,6 +1325,7 @@ msgstr "Вось катэгорый"
 #: crates/desk-ui/src/chart_pane.rs:56
 #: crates/desk-ui/src/editing/objects.rs:1833
 #: crates/desk-ui/src/editing/objects.rs:1861 crates/desk-ui/src/effects.rs:100
+#: crates/desk-ui/src/export.rs:81
 msgid "Default"
 msgstr "Прадвызначана"
 
@@ -1344,8 +1345,8 @@ msgstr "Тэкстуры"
 #: crates/desk-ui/src/chart_pane.rs:436 crates/desk-ui/src/chart_pane.rs:572
 #: crates/desk-ui/src/color_popover.rs:160 crates/desk-ui/src/effects.rs:85
 #: crates/desk-ui/src/effects.rs:109 crates/desk-ui/src/effects.rs:177
-#: crates/desk-ui/src/export_dialog.rs:225
-#: crates/desk-ui/src/export_dialog.rs:377 crates/desk-ui/src/fonts.rs:187
+#: crates/desk-ui/src/export_dialog.rs:240
+#: crates/desk-ui/src/export_dialog.rs:392 crates/desk-ui/src/fonts.rs:187
 #: crates/desk-ui/src/format_pane.rs:40 crates/desk-ui/src/format_pane.rs:101
 #: crates/desk-ui/src/format_pane.rs:137 crates/desk-ui/src/format_pane.rs:249
 #: crates/desk-ui/src/format_pane.rs:284 crates/desk-ui/src/format_pane.rs:291
@@ -4522,69 +4523,77 @@ msgstr "Лепшая"
 msgid "Best"
 msgstr "Найлепшая"
 
-#: crates/desk-ui/src/export.rs:99
+#: crates/desk-ui/src/export.rs:82 crates/desk-ui/src/review_bar.rs:146
+msgid "On"
+msgstr "Уключана"
+
+#: crates/desk-ui/src/export.rs:83
+msgid "Off"
+msgstr "Выключана"
+
+#: crates/desk-ui/src/export.rs:129
 msgid "Unknown author"
 msgstr "Невядомы аўтар"
 
-#: crates/desk-ui/src/export.rs:135
+#: crates/desk-ui/src/export.rs:174
 msgid "Pictures"
 msgstr "Выявы"
 
-#: crates/desk-ui/src/export.rs:141
+#: crates/desk-ui/src/export.rs:180
 msgid "Choose a Cover"
 msgstr "Выберыце вокладку"
 
-#: crates/desk-ui/src/export.rs:158
+#: crates/desk-ui/src/export.rs:197
 msgid "The Cover Could Not Be Read"
 msgstr "Не ўдалося прачытаць вокладку"
 
-#: crates/desk-ui/src/export.rs:209
+#: crates/desk-ui/src/export.rs:248
 msgid "PDF document"
 msgstr "Дакумент PDF"
 
-#: crates/desk-ui/src/export.rs:210
+#: crates/desk-ui/src/export.rs:249
 msgid "EPUB book"
 msgstr "Кніга EPUB"
 
-#: crates/desk-ui/src/export.rs:211
+#: crates/desk-ui/src/export.rs:250
 msgid "Word document"
 msgstr "Дакумент Word"
 
-#: crates/desk-ui/src/export.rs:218 crates/desk-ui/src/window.rs:2909
+#: crates/desk-ui/src/export.rs:257 crates/desk-ui/src/window.rs:2909
 msgid "Save as Template"
 msgstr "Захаваць як шаблон"
 
-#: crates/desk-ui/src/export.rs:221
+#: crates/desk-ui/src/export.rs:260
 msgid "Export to PDF"
 msgstr "Экспарт у PDF"
 
-#: crates/desk-ui/src/export.rs:222
+#: crates/desk-ui/src/export.rs:261
 msgid "Export to EPUB"
 msgstr "Экспарт у EPUB"
 
-#: crates/desk-ui/src/export.rs:223
+#: crates/desk-ui/src/export.rs:262
 msgid "Export to Word"
 msgstr "Экспарт у Word"
 
-#: crates/desk-ui/src/export.rs:503 crates/desk-ui/src/window.rs:3523
+#: crates/desk-ui/src/export.rs:542 crates/desk-ui/src/window.rs:3523
 msgid "Replace {name}?"
 msgstr "Замяніць {name}?"
 
-#: crates/desk-ui/src/export.rs:505 crates/desk-ui/src/window.rs:3525
+#: crates/desk-ui/src/export.rs:544 crates/desk-ui/src/window.rs:3525
 msgid ""
 "A file with this name already exists. Replacing it overwrites its contents."
 msgstr "Файл з такой назвай ужо існуе. Замена перазапіша яго змесціва."
 
-#: crates/desk-ui/src/export.rs:509 crates/desk-ui/src/find.rs:254
+#: crates/desk-ui/src/export.rs:548 crates/desk-ui/src/find.rs:254
 #: crates/desk-ui/src/window.rs:3006 crates/desk-ui/src/window.rs:3529
 msgid "_Replace"
 msgstr "_Замяніць"
 
-#: crates/desk-ui/src/export.rs:608
+#: crates/desk-ui/src/export.rs:647
 msgid "Print _comments"
 msgstr "Друкаваць _каментарыі"
 
-#: crates/desk-ui/src/export.rs:611
+#: crates/desk-ui/src/export.rs:650
 msgid "Print page _backgrounds"
 msgstr "Друкаваць _фон старонак"
 
@@ -4722,95 +4731,106 @@ msgstr "_Якасць выяў"
 msgid "Include Co_mments"
 msgstr "Уключыць _каментарыі"
 
-#: crates/desk-ui/src/export_dialog.rs:133
-msgid "To choose the pages or to put more than one on a sheet, use Print."
-msgstr ""
-"Каб выбраць старонкі або размясціць некалькі на аркушы, скарыстайце друк."
+#: crates/desk-ui/src/export_dialog.rs:130
+msgid "_Accessibility"
+msgstr "_Даступнасць"
 
-#: crates/desk-ui/src/export_dialog.rs:221
-msgid "_Title"
-msgstr "_Назва"
-
-#: crates/desk-ui/src/export_dialog.rs:223
-msgid "_Author"
-msgstr "Аў_тар"
-
-#: crates/desk-ui/src/export_dialog.rs:225
-msgid "First Page"
-msgstr "Першая старонка"
-
-#: crates/desk-ui/src/export_dialog.rs:225
-msgid "Picture…"
-msgstr "Выява…"
-
-#: crates/desk-ui/src/export_dialog.rs:226
-msgid "C_over"
-msgstr "_Вокладка"
-
-#: crates/desk-ui/src/export_dialog.rs:229
-msgid "Fixed Layout"
-msgstr "Фіксаваны макет"
-
-#: crates/desk-ui/src/export_dialog.rs:229
-msgid "Reflowable"
-msgstr "Плаўны"
-
-#: crates/desk-ui/src/export_dialog.rs:230
-msgid "La_yout"
-msgstr "М_акет"
-
-#: crates/desk-ui/src/export_dialog.rs:233
-msgid "Single Page"
-msgstr "Адна старонка"
-
-#: crates/desk-ui/src/export_dialog.rs:233
-msgid "Two Pages"
-msgstr "Дзве старонкі"
-
-#: crates/desk-ui/src/export_dialog.rs:234
-msgid "_View As"
-msgstr "В_ыгляд"
-
-#: crates/desk-ui/src/export_dialog.rs:242
-msgid "Each page looks as it does in the document"
-msgstr "Кожная старонка выглядае так, як у дакуменце"
-
-#: crates/desk-ui/src/export_dialog.rs:244
+#: crates/desk-ui/src/export_dialog.rs:132
 msgid ""
-"The text adapts to the screen, and the reader chooses the size of the letters"
-msgstr "Тэкст падладжваецца пад экран, а чытач выбірае памер літар"
+"Marks the headings, lists, tables and figures for screen readers. Default "
+"leaves out the cells of tables of 10,000 cells or more."
+msgstr "Пазначае загалоўкі, спісы, табліцы і малюнкі для праграм чытання з экрана. «Прадвызначана» прапускае ячэйкі табліц з 10 000 ячэек і больш."
 
-#: crates/desk-ui/src/export_dialog.rs:252
+#: crates/desk-ui/src/export_dialog.rs:135
+#: crates/desk-ui/src/export_dialog.rs:267
 #: crates/desk-ui/src/object_text_pane.rs:181
 msgid "Advanced Options"
 msgstr "Дадатковыя параметры"
 
-#: crates/desk-ui/src/export_dialog.rs:254
+#: crates/desk-ui/src/export_dialog.rs:144
+msgid "To choose the pages or to put more than one on a sheet, use Print."
+msgstr ""
+"Каб выбраць старонкі або размясціць некалькі на аркушы, скарыстайце друк."
+
+#: crates/desk-ui/src/export_dialog.rs:236
+msgid "_Title"
+msgstr "_Назва"
+
+#: crates/desk-ui/src/export_dialog.rs:238
+msgid "_Author"
+msgstr "Аў_тар"
+
+#: crates/desk-ui/src/export_dialog.rs:240
+msgid "First Page"
+msgstr "Першая старонка"
+
+#: crates/desk-ui/src/export_dialog.rs:240
+msgid "Picture…"
+msgstr "Выява…"
+
+#: crates/desk-ui/src/export_dialog.rs:241
+msgid "C_over"
+msgstr "_Вокладка"
+
+#: crates/desk-ui/src/export_dialog.rs:244
+msgid "Fixed Layout"
+msgstr "Фіксаваны макет"
+
+#: crates/desk-ui/src/export_dialog.rs:244
+msgid "Reflowable"
+msgstr "Плаўны"
+
+#: crates/desk-ui/src/export_dialog.rs:245
+msgid "La_yout"
+msgstr "М_акет"
+
+#: crates/desk-ui/src/export_dialog.rs:248
+msgid "Single Page"
+msgstr "Адна старонка"
+
+#: crates/desk-ui/src/export_dialog.rs:248
+msgid "Two Pages"
+msgstr "Дзве старонкі"
+
+#: crates/desk-ui/src/export_dialog.rs:249
+msgid "_View As"
+msgstr "В_ыгляд"
+
+#: crates/desk-ui/src/export_dialog.rs:257
+msgid "Each page looks as it does in the document"
+msgstr "Кожная старонка выглядае так, як у дакуменце"
+
+#: crates/desk-ui/src/export_dialog.rs:259
+msgid ""
+"The text adapts to the screen, and the reader chooses the size of the letters"
+msgstr "Тэкст падладжваецца пад экран, а чытач выбірае памер літар"
+
+#: crates/desk-ui/src/export_dialog.rs:269
 msgid "Cate_gory"
 msgstr "_Катэгорыя"
 
-#: crates/desk-ui/src/export_dialog.rs:258
+#: crates/desk-ui/src/export_dialog.rs:273
 #: crates/desk-ui/src/language_region.rs:247
 msgid "_Language"
 msgstr "_Мова"
 
-#: crates/desk-ui/src/export_dialog.rs:267
+#: crates/desk-ui/src/export_dialog.rs:282
 msgid "_Use Table of Contents"
 msgstr "Выка_рыстоўваць змест"
 
-#: crates/desk-ui/src/export_dialog.rs:269
+#: crates/desk-ui/src/export_dialog.rs:284
 msgid "The contents of the book list the styles of the table of contents"
 msgstr "Змест кнігі пералічвае стылі зместу дакумента"
 
-#: crates/desk-ui/src/export_dialog.rs:273
+#: crates/desk-ui/src/export_dialog.rs:288
 msgid "_Embed Fonts"
 msgstr "Убудаваць _шрыфты"
 
-#: crates/desk-ui/src/export_dialog.rs:441 crates/desk-ui/src/window.rs:2915
+#: crates/desk-ui/src/export_dialog.rs:456 crates/desk-ui/src/window.rs:2915
 msgid "_Save…"
 msgstr "_Захаваць…"
 
-#: crates/desk-ui/src/export_dialog.rs:477
+#: crates/desk-ui/src/export_dialog.rs:492
 msgid "Export"
 msgstr "Экспарт"
 
@@ -8291,10 +8311,6 @@ msgstr "Запісваць змены"
 #: crates/desk-ui/src/review_bar.rs:104 crates/desk-ui/src/review_bar.rs:106
 msgid "Tracking Actions"
 msgstr "Дзеянні адсочвання"
-
-#: crates/desk-ui/src/review_bar.rs:146
-msgid "On"
-msgstr "Уключана"
 
 #: crates/desk-ui/src/review_bar.rs:146
 msgid "Paused"

@@ -10,6 +10,8 @@ use desk_model::{
 };
 use desk_text::FontData;
 
+use crate::tags::{self, Around, Path, Tagging};
+
 /// One glyph, placed on the page.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct PlacedGlyph {
@@ -144,6 +146,16 @@ pub enum Item {
         /// How opaque the group is, from 0 to 1.
         opacity: f32,
         /// The items, from back to front.
+        items: Vec<Item>,
+    },
+    /// Items that are part of an element of the structure of a tagged PDF
+    /// (SF-15 AC-10).
+    Tagged {
+        /// The elements that they are in, from the outermost.
+        path: Path,
+        /// When it is read on its page: first those of the lowest.
+        order: u32,
+        /// The items.
         items: Vec<Item>,
     },
     /// The blurred shadow that items cast, offset from them, without the
@@ -481,9 +493,8 @@ pub struct DisplayList {
     pub height: f32,
     /// The items, from back to front.
     pub items: Vec<Item>,
-    /// The links of a PDF on the page (W173): where each is, as its left,
-    /// top, width and height, and where it goes.
-    pub links: Vec<((f32, f32, f32, f32), LinkTarget)>,
+    /// The links of a PDF on the page (W173).
+    pub links: Vec<PageLink>,
     /// The places on the page that links of the PDF and its outline go
     /// to, by name, each at its left and top.
     pub destinations: Vec<(String, (f32, f32))>,
@@ -492,6 +503,17 @@ pub struct DisplayList {
     /// marks of the editor, laid on the page as the text is, turn with
     /// it.
     pub vertical: bool,
+}
+
+/// A link of a PDF on a page (W173).
+#[derive(Clone, Debug, PartialEq)]
+pub struct PageLink {
+    /// Its left, top, width and height.
+    pub rect: (f32, f32, f32, f32),
+    /// Where it goes.
+    pub target: LinkTarget,
+    /// The elements of its text, in a tagged PDF.
+    pub path: Option<Path>,
 }
 
 /// Where a link of a PDF goes (W173).
@@ -507,7 +529,7 @@ pub enum LinkTarget {
 impl DisplayList {
     /// The display list of a page of a laid out document.
     pub fn from_page(layout: &DocumentLayout, page: &Page) -> Self {
-        let mut list = Self::laid_out(layout, page);
+        let mut list = Self::laid_out(layout, page, None);
         if layout.setup.turns_text() {
             list.turn();
         }
@@ -515,12 +537,25 @@ impl DisplayList {
     }
 
     /// The display list of a page as it is laid out, before a page of
-    /// vertical text is turned onto its paper (W071).
-    pub(crate) fn laid_out(layout: &DocumentLayout, page: &Page) -> Self {
+    /// vertical text is turned onto its paper (W071), with the elements of
+    /// a tagged PDF when it is for one.
+    pub(crate) fn laid_out(
+        layout: &DocumentLayout,
+        page: &Page,
+        tagging: Option<&Tagging>,
+    ) -> Self {
         let mut list = Self {
             width: layout.setup.width.to_pt() as f32,
             height: layout.setup.height.to_pt() as f32,
             ..Self::default()
+        };
+        let tagging_order = tagging.map(|tagging| (tagging, reading_orders(page)));
+        let object = |object: &PlacedObject| {
+            let around = tagging_order.as_ref().and_then(|(tagging, orders)| {
+                let order = orders.get(&object.object.id).copied().unwrap_or_default();
+                Around::on_page(tagging, &object.object, order)
+            });
+            object_item(object, around)
         };
         // The background of the section, behind all else (W098).
         if let Some(fill) = &page.background {
@@ -539,19 +574,19 @@ impl DisplayList {
         }
         // The objects of the master of the section, behind them
         // (INT-05).
-        for object in page.objects.iter().filter(|o| o.object.anchor.is_master()) {
-            list.items.push(object_item(object));
+        for placed in page.objects.iter().filter(|o| o.object.anchor.is_master()) {
+            list.items.push(object(placed));
         }
         for block in &page.blocks {
             list.block_background(block);
         }
         // Objects behind the text (OBJ-17).
-        for object in page
+        for placed in page
             .objects
             .iter()
             .filter(|o| o.object.wrap == Wrap::Behind && !o.object.anchor.is_master())
         {
-            list.items.push(object_item(object));
+            list.items.push(object(placed));
         }
         // The short rule above the notes (EST-13).
         if let Some((x, y)) = page.note_rule {
@@ -564,22 +599,25 @@ impl DisplayList {
             });
         }
         // The header and footer are drawn as the body is (EST-12).
-        list.lines(
-            page.lines
-                .iter()
-                .chain(&page.margin_lines)
-                .chain(&page.note_lines),
-        );
+        let body = page
+            .lines
+            .iter()
+            .map(|line| (line, tagging.and_then(|t| t.body_line(line.paragraph))));
+        let notes = page.note_lines.iter().enumerate().map(|(i, line)| {
+            let part = page.note_parts.get(i).copied().unwrap_or_default();
+            (line, tagging.map(|t| t.note(line.paragraph, part)))
+        });
+        list.lines(body.chain(untagged(&page.margin_lines)).chain(notes));
         for block in &page.blocks {
             list.block_border(block);
         }
         // The other objects, in front of the text.
-        for object in page
+        for placed in page
             .objects
             .iter()
             .filter(|o| o.object.wrap != Wrap::Behind && !o.object.anchor.is_master())
         {
-            list.items.push(object_item(object));
+            list.items.push(object(placed));
         }
         list
     }
@@ -597,7 +635,8 @@ impl DisplayList {
             opacity: 1.0,
             items,
         }];
-        for ((x, y, width, height), _) in &mut self.links {
+        for link in &mut self.links {
+            let (x, y, width, height) = &mut link.rect;
             (*x, *y, *width, *height) = (paper_width - *y - *height, *x, *height, *width);
         }
         for (_, (x, y)) in &mut self.destinations {
@@ -608,10 +647,14 @@ impl DisplayList {
     }
 
     /// The items of lines placed on the page: their backgrounds, glyphs,
-    /// pictures and lines.
-    fn lines<'a>(&mut self, lines: impl Iterator<Item = &'a PlacedLine>) {
+    /// pictures and lines, each with the elements of its paragraph in a
+    /// tagged PDF and when it is read.
+    pub(crate) fn lines<'a>(
+        &mut self,
+        lines: impl Iterator<Item = (&'a PlacedLine, Option<(Path, u32)>)>,
+    ) {
         let list = self;
-        let lines: Vec<&PlacedLine> = lines.collect();
+        let (lines, paths): (Vec<&PlacedLine>, Vec<_>) = lines.unzip();
         let mut fills: Vec<_> = lines
             .iter()
             .map(|p| {
@@ -632,8 +675,9 @@ impl DisplayList {
                 }
             }
         }
-        for (placed, frames) in lines.into_iter().zip(fills) {
+        for ((placed, path), frames) in lines.into_iter().zip(paths).zip(fills) {
             let (dx, dy) = placed.origin;
+            let start = list.items.len();
             // The backgrounds of runs span the height of the line, as
             // Pages 15.4 draws them (FMT-20, B-020).
             let top = placed.top();
@@ -750,6 +794,19 @@ impl DisplayList {
                     });
                 }
             }
+            if let Some((path, order)) = path {
+                let drawn = list.items.split_off(start);
+                match list.items.last_mut() {
+                    // The lines of a paragraph are one piece.
+                    Some(Item::Tagged {
+                        path: last, items, ..
+                    }) if *last == path => {
+                        items.extend(drawn);
+                    }
+                    _ if drawn.is_empty() => {}
+                    _ => list.items.push(tagged(Some(path), order, drawn)),
+                }
+            }
         }
     }
 
@@ -839,6 +896,33 @@ impl DisplayList {
     }
 }
 
+/// The items as part of the elements of `path`, or as they are when there
+/// is none, as one item.
+fn tagged(path: Option<Path>, order: u32, items: Vec<Item>) -> Item {
+    match path {
+        Some(path) => Item::Tagged { path, order, items },
+        None => Item::Group {
+            transform: IDENTITY_TRANSFORM,
+            opacity: 1.0,
+            items,
+        },
+    }
+}
+
+/// Lines that are in no element, as those of a header.
+fn untagged(lines: &[PlacedLine]) -> impl Iterator<Item = (&PlacedLine, Option<(Path, u32)>)> {
+    lines.iter().map(|line| (line, None))
+}
+
+/// When each object of a page is read among them: from top to bottom, and
+/// then from left to right.
+fn reading_orders(page: &Page) -> std::collections::HashMap<desk_model::NodeId, u32> {
+    let mut objects: Vec<&PlacedObject> = page.objects.iter().collect();
+    objects.sort_by(|a, b| a.y.total_cmp(&b.y).then(a.x.total_cmp(&b.x)));
+    let ids = objects.into_iter().map(|placed| placed.object.id);
+    ids.zip(1..).collect()
+}
+
 /// How far the middle of the em box of an upright letter is above the
 /// baseline, in ems: the ideographic em box runs from 0.12 em below the
 /// baseline to 0.88 em above it (W071).
@@ -883,6 +967,9 @@ fn upright_items(items: Vec<Item>) -> Vec<Item> {
                 rect,
                 items: upright_items(items),
             }),
+            Item::Tagged { path, order, items } => {
+                out.push(tagged(Some(path), order, upright_items(items)));
+            }
             Item::ClippedTo { path, items } => out.push(Item::ClippedTo {
                 path,
                 items: upright_items(items),
@@ -1074,32 +1161,35 @@ impl DisplayList {
         Self {
             width: placed.width.max(1.0),
             height: placed.height.max(1.0),
-            items: vec![object_item(&alone)],
+            items: vec![object_item(&alone, None)],
             ..Self::default()
         }
     }
 }
 
 /// The items that draw an object, and its title and caption upright
-/// above and below it (W122).
-fn object_item(placed: &PlacedObject) -> Item {
-    let body = object_body_item(placed);
+/// above and below it (W122), with the elements they are `around` in a
+/// tagged PDF.
+fn object_item(placed: &PlacedObject, around: Option<Around>) -> Item {
+    let path = around.and_then(|around| around.object(&placed.object));
+    let body = object_body_item(placed, around, path.as_ref());
     if placed.title.is_empty() && placed.caption.is_empty() {
         return body;
     }
     let mut list = DisplayList::default();
     list.items.push(body);
-    list.lines(placed.title.iter().chain(&placed.caption));
-    Item::Group {
-        transform: [1.0, 0.0, 0.0, 1.0, 0.0, 0.0],
-        opacity: 1.0,
-        items: list.items,
-    }
+    let order = around.map_or(0, |around| around.order);
+    let [title, caption] = [0, 1].map(|which| Some((tags::caption(path.as_ref()?, which), order)));
+    let title = placed.title.iter().map(|line| (line, title.clone()));
+    let caption = placed.caption.iter().map(|line| (line, caption.clone()));
+    list.lines(title.chain(caption));
+    tagged(None, 0, list.items)
 }
 
 /// The items that draw an object: its shape, picture or text, with its
-/// rotation, flips and opacity (OBJ-01, OBJ-08, OBJ-13).
-fn object_body_item(placed: &PlacedObject) -> Item {
+/// rotation, flips and opacity (OBJ-01, OBJ-08, OBJ-13). `path` has its
+/// own elements in a tagged PDF.
+fn object_body_item(placed: &PlacedObject, around: Option<Around>, path: Option<&Path>) -> Item {
     let object = &placed.object;
     let (x, y, w, h) = (placed.x, placed.y, placed.width, placed.height);
     let mut list = DisplayList::default();
@@ -1128,6 +1218,25 @@ fn object_body_item(placed: &PlacedObject) -> Item {
             }
         });
     let mut flips = true;
+    let order = around.map_or(0, |around| around.order);
+    // The elements of the paragraphs of its text.
+    let text = around
+        .zip(path)
+        .and_then(|(around, path)| around.text(object, path));
+    let text = text.as_deref();
+    let cells = path.filter(|_| match &object.kind {
+        ObjectKind::Table(table) => around.is_some_and(|around| around.cells(table)),
+        _ => false,
+    });
+    // What has neither text nor cells is one piece, with all it draws.
+    let whole = path.filter(|_| text.is_none() && cells.is_none());
+    let line = |line: &PlacedLine| Some((text?.get(line.paragraph)?.1.clone(), order));
+    let inline = |placed: &PlacedObject| {
+        let around = around
+            .zip(text)
+            .and_then(|(a, text)| a.line(&placed.object, text));
+        object_item(placed, around)
+    };
     match &object.kind {
         ObjectKind::Shape(Shape::Line { rising }) => {
             let (y0, y1) = if *rising { (y + h, y) } else { (y, y + h) };
@@ -1178,9 +1287,9 @@ fn object_body_item(placed: &PlacedObject) -> Item {
                     opacity: 1.0,
                     items: vec![path],
                 });
-                list.lines(placed.lines.iter());
+                list.lines(placed.lines.iter().map(|l| (l, line(l))));
                 // And the objects in its lines (W106).
-                list.items.extend(placed.inline.iter().map(object_item));
+                list.items.extend(placed.inline.iter().map(inline));
             }
         }
         ObjectKind::Image(picture) => {
@@ -1257,7 +1366,8 @@ fn object_body_item(placed: &PlacedObject) -> Item {
                 placed
                     .lines
                     .iter()
-                    .filter(|line| line.top() + line.line.height <= y + h + 0.5),
+                    .filter(|line| line.top() + line.line.height <= y + h + 0.5)
+                    .map(|l| (l, line(l))),
             );
             // And the objects in those lines (W106).
             list.items.extend(
@@ -1265,19 +1375,34 @@ fn object_body_item(placed: &PlacedObject) -> Item {
                     .inline
                     .iter()
                     .filter(|o| o.y + o.height <= y + h + 0.5)
-                    .map(object_item),
+                    .map(inline),
             );
         }
         ObjectKind::Group(_) => {
-            list.items.extend(placed.children.iter().map(object_item));
+            let children = placed.children.iter();
+            list.items
+                .extend(children.map(|child| object_item(child, around)));
         }
         ObjectKind::Table(table) => {
             flips = false;
             if let Some(laid) = &placed.table {
-                list.items.extend(table_items(table, laid, x, y));
+                list.items
+                    .extend(table_items(table, laid, x, y, cells, order));
             }
             // And the objects in the lines of its cells (W106).
-            list.items.extend(placed.inline.iter().map(object_item));
+            let of_cell = |object: &PlacedObject| {
+                let (laid, path) = placed.table.as_ref().zip(cells)?;
+                let has = |cell: &&desk_layout::CellLayout| {
+                    cell.objects.iter().any(|(id, _)| *id == object.object.id)
+                };
+                let cell = laid.cells.iter().find(has)?;
+                Some(tags::cell(path, table, cell.row, cell.col))
+            };
+            list.items.extend(placed.inline.iter().map(|object| {
+                let path = of_cell(object);
+                let around = around.zip(path.as_deref());
+                object_item(object, around.map(|(a, path)| Around { path, ..a }))
+            }));
         }
         ObjectKind::Chart(_) => {
             if fill.is_some() || stroke.is_some() {
@@ -1403,6 +1528,9 @@ fn object_body_item(placed: &PlacedObject) -> Item {
         cy - (yx * cx + yy * cy),
     ];
     let opacity = f32::from(style.opacity.min(100)) / 100.0;
+    if let Some(path) = whole {
+        list.items = vec![tagged(Some(path.clone()), order, list.items)];
+    }
     let object = Item::Group {
         transform,
         opacity: 1.0,
@@ -1591,6 +1719,7 @@ fn bent_items(items: &[Item], m: [f32; 6], warp: &impl Fn(f32, f32) -> (f32, f32
                 opacity: *opacity,
                 items: bent_items(items, compose(m, *transform), warp),
             },
+            Item::Tagged { items, .. } => tagged(None, 0, bent_items(items, m, warp)),
             other => Item::Group {
                 transform: m,
                 opacity: 1.0,
@@ -2253,12 +2382,15 @@ fn table_color(c: desk_model::table::Color) -> Rgba {
 }
 
 /// What a table draws: the fills of its cells, their borders and their
-/// text, at a place on the page (TAB-04, TAB-14, TAB-20, TAB-25).
+/// text, at a place on the page (TAB-04, TAB-14, TAB-20, TAB-25), each
+/// cell an element of the table of `path` in a tagged PDF.
 fn table_items(
     table: &desk_model::Table,
     laid: &desk_layout::TableLayout,
     x: f32,
     y: f32,
+    path: Option<&Path>,
+    order: u32,
 ) -> Vec<Item> {
     let mut list = DisplayList::default();
     for cell in &laid.cells {
@@ -2332,12 +2464,20 @@ fn table_items(
     for cell in &laid.cells {
         let (cx, cy, cw, ch) = cell.rect;
         let lines = moved_lines(&cell.lines, x, y);
+        let path = path.map(|path| tags::cell(path, table, cell.row, cell.col));
+        // An empty cell is one too, so that those after it keep their
+        // columns.
+        if lines.is_empty() && path.is_some() {
+            list.items.push(tagged(path.clone(), order, Vec::new()));
+        }
+        let path = path.map(|path| (path, order));
+        let lines = lines.iter().map(|line| (line, path.clone()));
         if cell.overflow {
             list.items.push(Item::Clipped {
                 rect: (x + cx, y + cy, cw, ch),
                 items: {
                     let mut inner = DisplayList::default();
-                    inner.lines(lines.iter());
+                    inner.lines(lines);
                     inner.items
                 },
             });
@@ -2378,7 +2518,7 @@ fn table_items(
                 color: mark,
             });
         } else {
-            list.lines(lines.iter());
+            list.lines(lines);
         }
         if cell.comment {
             // A comment shows as a small corner of yellow (TAB-27).
@@ -2396,7 +2536,8 @@ fn table_items(
         }
     }
     let name = moved_lines(&laid.name, x, y);
-    list.lines(name.iter());
+    let path = path.map(|path| (tags::caption(path, 2), order));
+    list.lines(name.iter().map(|line| (line, path.clone())));
     // Outline Table Title: a thin line around the name (PXV-15).
     if let Some((nx, ny, nw, nh)) = laid.name_outline {
         let (left, top) = (x + nx + 0.5, y + ny + 0.5);
@@ -2445,7 +2586,7 @@ fn equation_items(laid: &desk_layout::EquationLayout, x: f32, y: f32, w: f32, h:
             desk_math::Mark::Text { .. } => {
                 let Some(label) = labels.next() else { continue };
                 let mut list = DisplayList::default();
-                list.lines(moved_lines(&label.lines, label.at.0, label.at.1).iter());
+                list.lines(untagged(&moved_lines(&label.lines, label.at.0, label.at.1)));
                 items.extend(list.items);
             }
             desk_math::Mark::Rule {
@@ -2555,7 +2696,7 @@ fn chart_items(laid: &desk_layout::ChartLayout, x: f32, y: f32) -> Vec<Item> {
                 let (ax, ay) = (x + label.at.0, y + label.at.1);
                 let lines = moved_lines(&label.lines, ax, ay);
                 let mut list = DisplayList::default();
-                list.lines(lines.iter());
+                list.lines(untagged(&lines));
                 if label.angle == 0.0 {
                     items.extend(list.items);
                 } else {
