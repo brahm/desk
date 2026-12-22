@@ -2084,9 +2084,26 @@ fn odf_seconds(ms: u32) -> String {
     text.trim_end_matches('0').trim_end_matches('.').to_owned()
 }
 
-/// The `xml:id` of an object that a connector joins.
-fn shape_id(id: NodeId) -> String {
-    format!("desk-object-{id}")
+/// The numbers of the objects of a document in its file, in their order
+/// from back to front, those of the page templates last. A name made of
+/// one is the same each time the document is saved, while the identifiers
+/// change when it opens.
+pub(super) fn numbers(document: &Document) -> HashMap<NodeId, usize> {
+    fn add(objects: &mut dyn Iterator<Item = &Object>, numbers: &mut HashMap<NodeId, usize>) {
+        for object in objects {
+            let next = numbers.len() + 1;
+            numbers.entry(object.id).or_insert(next);
+            if let ObjectKind::Group(members) = &object.kind {
+                add(&mut members.iter(), numbers);
+            }
+        }
+    }
+    let mut numbers = HashMap::new();
+    add(&mut document.objects().iter(), &mut numbers);
+    for template in document.page_templates().templates.iter() {
+        add(&mut template.objects.iter(), &mut numbers);
+    }
+    numbers
 }
 
 /// `desk:moved-from` of an object that a tracked change moved, with
@@ -2141,11 +2158,6 @@ pub(super) fn parse_moved_from(value: &str) -> Option<(&str, Result<u32, usize>,
             height,
         },
     ))
-}
-
-/// The `draw:name` of a text box, which the boxes linked to it name.
-fn text_box_name(id: NodeId) -> String {
-    format!("Text Box {id}")
 }
 
 /// Adds the drawing objects of an ODF document to a document whose body
@@ -2385,6 +2397,8 @@ fn import_page_templates<'a>(
 pub(super) struct Exporter<'a> {
     pub document: &'a Document,
     pub names: &'a HashMap<desk_model::StyleId, String>,
+    /// The numbers of the objects, by [`numbers`].
+    pub numbers: HashMap<NodeId, usize>,
     pub automatic: &'a mut Vec<odf::Style>,
     pub pictures: &'a mut Vec<(String, Vec<u8>)>,
     /// The gradients that the objects fill with.
@@ -2421,6 +2435,22 @@ impl super::tables::TableStyles for Exporter<'_> {
 }
 
 impl Exporter<'_> {
+    /// The number of an object in the file, as [`numbers`] gives it.
+    fn number(&self, id: NodeId) -> String {
+        let number = self.numbers.get(&id).map(ToString::to_string);
+        number.unwrap_or_else(|| id.to_string())
+    }
+
+    /// The `xml:id` of an object that a connector joins.
+    fn shape_id(&self, id: NodeId) -> String {
+        format!("desk-object-{}", self.number(id))
+    }
+
+    /// The `draw:name` of a text box, which the boxes linked to it name.
+    fn text_box_name(&self, id: NodeId) -> String {
+        format!("Text Box {}", self.number(id))
+    }
+
     /// The name of an automatic style with these properties, made when
     /// there is none yet, with a prefix of its own.
     fn style(
@@ -2848,7 +2878,7 @@ impl Exporter<'_> {
                 let (a, b) = line.ends_in(w, h);
                 let joined = |end: Option<NodeId>| {
                     end.filter(|id| self.document.objects().get(*id).is_some())
-                        .map(shape_id)
+                        .map(|id| self.shape_id(id))
                 };
                 let bent = line.bend != Length::ZERO;
                 // The way it goes, in hundredths of a point on the page,
@@ -3007,7 +3037,7 @@ impl Exporter<'_> {
                             .map(|p| self.paragraph(p, &mut track))
                             .collect()
                     },
-                    chain_next: text.next.map(text_box_name),
+                    chain_next: text.next.map(|id| self.text_box_name(id)),
                     thread: text.thread,
                 }
             }
@@ -3120,7 +3150,7 @@ impl Exporter<'_> {
             out.placeholder_tag = placeholder.tag.as_deref().map(str::to_owned);
             out.placeholder_filled = placeholder.filled;
         }
-        out.template_object = object.template_object.map(shape_id);
+        out.template_object = object.template_object.map(|id| self.shape_id(id));
         // Where it was before a tracked change moved it (W148).
         out.moved_from = object.moved.and_then(|m| moved_from(self.document, &m));
         // The comments on the object (W149).
@@ -3131,14 +3161,14 @@ impl Exporter<'_> {
         }
         if linked {
             // Named, for the boxes linked to it to name it.
-            out.name = Some(text_box_name(object.id));
+            out.name = Some(self.text_box_name(object.id));
         }
         if self.document.objects().iter().any(|line| {
             matches!(&line.kind, ObjectKind::Shape(Shape::Connection(c))
                 if c.start == Some(object.id) || c.end == Some(object.id))
         }) {
             // With an id, for the connectors that join it to name it.
-            out.id = Some(shape_id(object.id));
+            out.id = Some(self.shape_id(object.id));
         }
         out.anchor = page.map(|_| "page").or(Some(anchor)).map(str::to_owned);
         out.anchor_page = page.map(|p| p + 1);
@@ -3798,11 +3828,9 @@ pub(super) fn export_objects(exporter: &mut Exporter<'_>, out: &mut odf::TextDoc
     drop_placeholders(out.body.iter_mut(), &stray);
     for (z, object) in floating {
         if let Anchor::Sheet(sheet) = object.anchor {
-            super::sheets::export_object(exporter, out, object, sheet, z, |exporter| {
-                let mut drawn = exporter.object(object, "page", None, 0.0);
-                nested.fill(exporter, &mut drawn);
-                exporter.captioned(object, drawn)
-            });
+            let mut drawn = exporter.object(object, "page", None, 0.0);
+            nested.fill(exporter, &mut drawn);
+            super::sheets::export_object(exporter, out, object, sheet, z, drawn);
             continue;
         }
         let at = match object.anchor {
@@ -3872,7 +3900,7 @@ fn export_page_templates(exporter: &mut Exporter<'_>, out: &mut odf::TextDocumen
             .map(|(z, object)| {
                 let mut drawn = exporter.object(object, "page", Some(0), 0.0);
                 drawn.z_index = Some(z as u32);
-                drawn.id = Some(shape_id(object.id));
+                drawn.id = Some(exporter.shape_id(object.id));
                 // A connector joins shapes of the template, which are not
                 // among the objects of the document.
                 if let (
@@ -3886,7 +3914,7 @@ fn export_page_templates(exporter: &mut Exporter<'_>, out: &mut odf::TextDocumen
                 {
                     let joined = |end: Option<NodeId>| {
                         end.filter(|id| template.objects.iter().any(|o| o.id == *id))
-                            .map(shape_id)
+                            .map(|id| exporter.shape_id(id))
                     };
                     *start_shape = joined(line.start);
                     *end_shape = joined(line.end);
@@ -3926,6 +3954,7 @@ pub(super) fn export_master_objects(
     let mut exporter = Exporter {
         document,
         names,
+        numbers: numbers(document),
         automatic: &mut automatic,
         pictures,
         gradients: std::mem::take(&mut out.gradients),

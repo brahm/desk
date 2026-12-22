@@ -137,6 +137,100 @@ fn sf13_ac1_a_spreadsheet_comes_back_as_it_was_saved() {
     );
 }
 
+/// A spreadsheet whose first table, which it names, has all that an
+/// object has: a title and a caption, a lock, a link, a shape in a cell
+/// and a line that joins it to a shape.
+fn full_table() -> (Document, NodeId) {
+    let mut editor = Editor::new(Document::new_spreadsheet("Sheet", "Table"));
+    let sheet = editor.document().sheets().unwrap()[0].id;
+    let table = editor.document().sheet_objects(sheet)[0].id;
+    let square = |edit: &mut desk_model::Edit, x: f64| {
+        let mut square = Object::new(
+            edit.new_id(),
+            ObjectKind::Shape(Shape::Rectangle),
+            Frame::from_pt(x, 10.0, 30.0, 20.0),
+        );
+        square.anchor = Anchor::Sheet(sheet);
+        square
+    };
+    editor
+        .edit("Table", |edit| {
+            edit.insert_table(sheet, "Table", 3, 2)?;
+            edit.show_caption(table, true, true)?;
+            edit.show_caption(table, false, true)?;
+            // A shape in a cell, and one joined to the table by a line.
+            let inside = square(edit, 0.0);
+            let id = inside.id;
+            edit.add_object(inside)?;
+            edit.put_object_in_cell(id, table, (2, 1))?;
+            let beside = square(edit, 500.0);
+            let end = beside.id;
+            edit.add_object(beside)?;
+            let mut line = square(edit, 400.0);
+            line.kind = ObjectKind::Shape(Shape::Connection(desk_model::Connection {
+                start: Some(table),
+                end: Some(end),
+                from: (0, 0),
+                to: (desk_model::POLYGON_SCALE, 0),
+                bend: desk_model::Length::ZERO,
+            }));
+            edit.add_object(line)?;
+            let mut object = edit.document().objects().get(table).unwrap().clone();
+            object.locked = true;
+            object.origin = Some(7);
+            object.link = Some("https://example.org/".into());
+            edit.replace_object(object)
+        })
+        .unwrap();
+    (editor.document().clone(), table)
+}
+
+#[test]
+fn s193_a_table_of_a_sheet_keeps_all_that_an_object_has() {
+    let (document, table) = full_table();
+    let bytes = write_ods_with_thumbnail(&document, None).unwrap();
+    keep("table-of-a-sheet.ods", &bytes);
+    let read = read_ods(&bytes, "Sheet", "Table").unwrap();
+    let sheet = read.sheets().unwrap()[0].id;
+    let objects = read.sheet_objects(sheet);
+    // The two tables, the shape beside the first and the line.
+    assert_eq!(objects.len(), 4);
+    let (before, after) = (document.objects().get(table).unwrap(), &objects[0]);
+    assert_eq!(after.frame, before.frame);
+    assert!(after.locked);
+    assert_eq!(
+        (after.origin, after.link.as_deref()),
+        (Some(7), Some("https://example.org/"))
+    );
+    let captions = |o: &Object| -> Option<Vec<(bool, String)>> {
+        let captions = o.captions.as_deref()?;
+        Some(
+            [&captions.title, &captions.caption]
+                .map(|c| (c.shown, c.paragraphs.iter().map(|p| p.text()).collect()))
+                .to_vec(),
+        )
+    };
+    assert_eq!(captions(after), captions(before));
+    assert_eq!(captions(after).map(|c| c.len()), Some(2));
+    let ObjectKind::Table(cells) = &after.kind else {
+        unreachable!()
+    };
+    let held = cells.cell(2, 1).objects.iter().map(|&id| {
+        let object = read.objects().get(NodeId::from_nonzero(id)).unwrap();
+        (object.anchor, object.frame.width)
+    });
+    assert!(held.eq([(Anchor::InText, Frame::from_pt(0.0, 0.0, 30.0, 0.0).width)]));
+    let joined = objects.iter().find_map(|o| match &o.kind {
+        ObjectKind::Shape(Shape::Connection(line)) => Some((line.start, line.end)),
+        _ => None,
+    });
+    assert_eq!(joined, Some((Some(after.id), Some(objects[2].id))));
+    // A table with nothing of its own needs no shape to stand for it: the
+    // sheet has that of the first table, the square and the line.
+    let source = odf::read_ods_document(&bytes).unwrap();
+    assert_eq!(source.sheets.unwrap()[0].shapes.len(), 3);
+}
+
 #[test]
 fn sf13_ac2_other_programs_read_a_grid_with_named_tables() {
     let document = spreadsheet();
@@ -262,11 +356,13 @@ fn sf13_ac8_what_desk_writes_imports_and_writes_the_same() {
         let again = desk_filters::odt::import_spreadsheet(&read, "Sheet", "Table").unwrap();
         (written, again)
     };
-    let (_, imported) = cycle(&spreadsheet());
-    let (written, again) = cycle(&imported);
-    let (rewritten, _) = cycle(&again);
-    assert!(rewritten.content == written.content, "content.xml changed");
-    assert!(rewritten.styles == written.styles, "styles.xml changed");
+    for document in [spreadsheet(), full_table().0] {
+        let (_, imported) = cycle(&document);
+        let (written, again) = cycle(&imported);
+        let (rewritten, _) = cycle(&again);
+        assert!(rewritten.content == written.content, "content.xml changed");
+        assert!(rewritten.styles == written.styles, "styles.xml changed");
+    }
 }
 
 #[test]
@@ -363,6 +459,46 @@ fn sf13_ac7_cells_outside_the_tables_are_said_to_be_left_out() {
     let content = r#"<office:document-content xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:table="urn:oasis:names:tc:opendocument:xmlns:table:1.0" xmlns:desk="https://brahm.com.br/ns/desk/1.0"><office:body><office:spreadsheet><table:table table:name="S"><table:table-row><table:table-cell office:value-type="float" office:value="1"/><table:table-cell/><table:table-cell office:value-type="float" office:value="2"/></table:table-row><table:table-row><table:table-cell/></table:table-row><table:table-row><table:table-cell office:value-type="float" office:value="3"/></table:table-row></table:table><table:named-expressions><table:named-range table:name="T" table:cell-range-address="$'S'.$A$1:.$B$2" desk:table="x"/></table:named-expressions></office:spreadsheet></office:body></office:document-content>"#;
     let (_, log) = desk_filters::read_ods_logged(&package(content), "Sheet", "Table").unwrap();
     assert_eq!(left_out(&log, desk_filters::log::Content::Cells), Some(2));
+}
+
+#[test]
+fn s193_a_turned_table_of_a_sheet_stays_in_its_place() {
+    let mut editor = Editor::new(Document::new_spreadsheet("Sheet", "Table"));
+    let sheet = editor.document().sheets().unwrap()[0].id;
+    let mut object = editor.document().sheet_objects(sheet)[0].clone();
+    object.rotation = 3000;
+    editor
+        .edit("Turn", |edit| edit.replace_object(object.clone()))
+        .unwrap();
+    let bytes = write_ods_with_thumbnail(editor.document(), None).unwrap();
+    let read = read_ods(&bytes, "Sheet", "Table").unwrap();
+    let after = read.sheet_objects(read.sheets().unwrap()[0].id)[0];
+    assert_eq!(after.rotation, object.rotation);
+    for (after, before) in [
+        (after.frame.x, object.frame.x),
+        (after.frame.y, object.frame.y),
+        (after.frame.width, object.frame.width),
+        (after.frame.height, object.frame.height),
+    ] {
+        assert!((after.to_pt() - before.to_pt()).abs() < 0.01, "{after:?}");
+    }
+}
+
+#[test]
+fn b169_the_comments_of_a_sheet_are_said_to_be_left_out() {
+    // A comment on a cell, as another program writes it: a spreadsheet of
+    // Desk holds none until B-169.
+    let content = r#"<office:document-content xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:table="urn:oasis:names:tc:opendocument:xmlns:table:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0"><office:body><office:spreadsheet><table:table table:name="S"><table:table-row><table:table-cell office:value-type="float" office:value="1"><office:annotation><text:p>Why</text:p></office:annotation><text:p>1</text:p></table:table-cell></table:table-row></table:table></office:spreadsheet></office:body></office:document-content>"#;
+    let (read, log) = desk_filters::read_ods_logged(&package(content), "Sheet", "Table").unwrap();
+    assert_eq!(
+        left_out(&log, desk_filters::log::Content::Comments),
+        Some(1)
+    );
+    let object = read.sheet_objects(read.sheets().unwrap()[0].id)[0];
+    let ObjectKind::Table(cells) = &object.kind else {
+        unreachable!()
+    };
+    assert_eq!(cells.comments(), []);
 }
 
 #[test]

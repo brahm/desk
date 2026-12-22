@@ -7,7 +7,9 @@
 //! of Desk one below the other for other programs, each a named range,
 //! and whose `table:shapes` hold the other objects (odf-extensions.md).
 
-use desk_model::{Document, NodeId, Object, ObjectKind, Table};
+use std::collections::HashMap;
+
+use desk_model::{Document, NodeId, Object, ObjectKind, Shape};
 use desk_odf as odf;
 
 use super::objects::Exporter;
@@ -30,17 +32,19 @@ pub(super) fn bodies(document: &Document) -> Option<Vec<odf::SheetBody>> {
     )
 }
 
-/// Writes an object of the sheet `sheet`: a table as a named range of the
-/// grid, below the tables before it, and another object, already drawn,
-/// among the shapes of the sheet. `z` is its place among all the objects
-/// of the document, from back to front.
+/// Writes an object of the sheet `sheet`, already drawn: a table as a
+/// named range of the grid, below the tables before it, and another
+/// object among the shapes of the sheet. `z` is its place among all the
+/// objects of the document, from back to front. A shape without a look
+/// stands for a table that has more than its cells and its place, as a
+/// title or a lock, and has it: a named range has no place for it.
 pub(super) fn export_object(
     exporter: &mut Exporter<'_>,
     out: &mut odf::TextDocument,
     object: &Object,
     sheet: NodeId,
     z: usize,
-    drawn: impl FnOnce(&mut Exporter<'_>) -> odf::DrawObject,
+    mut drawn: odf::DrawObject,
 ) {
     let document = exporter.document;
     let (Ok(index), Ok(name)) = (
@@ -49,8 +53,22 @@ pub(super) fn export_object(
     ) else {
         return;
     };
-    let ObjectKind::Table(table) = &object.kind else {
-        let mut drawn = drawn(exporter);
+    let table = match &object.kind {
+        ObjectKind::Table(table) => {
+            match std::mem::replace(
+                &mut drawn.kind,
+                odf::DrawKind::Rect {
+                    corner_radius: None,
+                },
+            ) {
+                odf::DrawKind::Table(written) => Some((table, written)),
+                _ => return,
+            }
+        }
+        _ => None,
+    };
+    if table.is_none() || drawn.id.is_some() || !is_plain(object) {
+        let mut drawn = exporter.captioned(object, drawn);
         // A shape of a sheet is on the sheet, which has no pages.
         drawn.anchor = None;
         drawn.anchor_page = None;
@@ -58,10 +76,10 @@ pub(super) fn export_object(
         if let Some(body) = out.sheets.as_mut().and_then(|s| s.get_mut(index)) {
             body.shapes.push(drawn);
         }
+    }
+    let Some((table, mut written)) = table else {
         return;
     };
-    let locale = super::tables::locale(document);
-    let mut written = super::tables::export_table(table, &locale, exporter, document);
     let Some(body) = out.sheets.as_mut().and_then(|s| s.get_mut(index)) else {
         return;
     };
@@ -103,40 +121,104 @@ fn empty_row() -> odf::TableRow {
     }
 }
 
-/// Moves the shapes of the sheets of `source` among its objects anchored
-/// to pages, the shapes of sheet `n` to page `n`, for the reader of ODT to
-/// read them as it reads those (SF-13).
-pub(super) fn shapes_on_pages(source: &odf::TextDocument) -> odf::TextDocument {
-    let mut source = source.clone();
-    for (index, sheet) in source.sheets.iter_mut().flatten().enumerate() {
-        for mut shape in std::mem::take(&mut sheet.shapes) {
-            shape.anchor = Some("page".to_owned());
-            shape.anchor_page = Some(index as u32 + 1);
-            source.page_objects.push(shape);
-        }
-    }
-    source
+/// Whether an object of a sheet has only what it is, its size and its
+/// place, as a new one.
+fn is_plain(object: &Object) -> bool {
+    let shape = ObjectKind::Shape(Shape::Rectangle);
+    let new = Object {
+        anchor: object.anchor,
+        ..Object::new(object.id, shape.clone(), object.frame)
+    };
+    let object = Object {
+        kind: shape,
+        ..object.clone()
+    };
+    object == new
 }
 
-/// Puts on the sheets of `document` the tables of `source`: those of Desk
-/// from its named ranges, or, in a file of another program, the cells each
-/// sheet uses as one table at its top left, called `table` and a number,
-/// as Numbers opens a spreadsheet of Excel. Gives the number of cells
-/// with content that no table took: those another program added outside
-/// the tables of Desk, and those past the cells a document holds.
-pub(super) fn import_tables(
+/// The rectangle that may stand for a table: the shape, or the object in
+/// the frame of its title and its caption.
+fn stand_in(shape: &mut odf::DrawObject) -> Option<&mut odf::DrawObject> {
+    if matches!(shape.kind, odf::DrawKind::Rect { .. }) {
+        return Some(shape);
+    }
+    shape.captions.as_ref()?;
+    let odf::DrawKind::TextBox { paragraphs, .. } = &mut shape.kind else {
+        return None;
+    };
+    paragraphs
+        .iter_mut()
+        .flat_map(|p| &mut p.spans)
+        .find_map(|s| match &mut s.field {
+            Some(odf::Field::Object(o)) if matches!(o.kind, odf::DrawKind::Rect { .. }) => {
+                Some(&mut **o)
+            }
+            _ => None,
+        })
+}
+
+/// The sheets of `source` as pages, for the reader of ODT to read what is
+/// on sheet `n` as it reads the objects of page `n` (SF-13): the shapes,
+/// and the tables. Those of Desk come from its named ranges, each in the
+/// shape that stands for it, if one does. In a file of another program,
+/// the cells each sheet uses are one table at its top left, called
+/// `table` and the number 1, as Numbers opens a spreadsheet of Excel.
+/// Gives too the number of cells with content that no table took: those
+/// another program added outside the tables of Desk, and those past the
+/// cells a document holds.
+pub(super) fn on_pages(source: &odf::TextDocument, table: &str) -> (odf::TextDocument, usize) {
+    let mut pages = source.clone();
+    let mut shapes: Vec<Vec<odf::DrawObject>> = pages
+        .sheets
+        .take()
+        .unwrap_or_default()
+        .into_iter()
+        .map(|sheet| sheet.shapes)
+        .collect();
+    let left_out = add_tables(source, &mut shapes, table);
+    // The style of a table without a shape, which has what a new object
+    // has: without one, ODF leaves no room around it.
+    let mut style = odf::Style {
+        name: TABLE_STYLE.to_owned(),
+        family: odf::Family::Graphic,
+        ..odf::Style::default()
+    };
+    style.properties.graphic.margin = Some(odf::Length(12.0));
+    pages.automatic_styles.push(style);
+    for (index, shapes) in shapes.into_iter().enumerate() {
+        pages
+            .page_objects
+            .extend(shapes.into_iter().map(|mut shape| {
+                shape.anchor = Some("page".to_owned());
+                shape.anchor_page = Some(index as u32 + 1);
+                shape
+            }));
+    }
+    (pages, left_out)
+}
+
+/// The name of the graphic style of the tables that no shape stands for,
+/// while a file is read.
+const TABLE_STYLE: &str = "desk-table-of-a-sheet";
+
+/// Adds to the `shapes` of each sheet of `source` its tables, and gives
+/// the number of cells that no table took, as [`on_pages`] says.
+fn add_tables(
     source: &odf::TextDocument,
-    document: &mut Document,
+    shapes: &mut [Vec<odf::DrawObject>],
     table: &str,
-) -> Result<usize, super::FilterError> {
-    let sheets: Vec<(NodeId, String)> = document
-        .sheets()
-        .map(|s| s.iter().map(|s| (s.id, s.name.clone())).collect())
-        .unwrap_or_default();
+) -> usize {
+    // A table takes the size of its cells.
+    let drawn = |table: odf::Table, (x, y): (f64, f64)| odf::DrawObject {
+        style: Some(TABLE_STYLE.to_owned()),
+        x: Some(odf::Length(x)),
+        y: Some(odf::Length(y)),
+        ..odf::DrawObject::new(odf::DrawKind::Table(table))
+    };
     let grids = source.sheets.as_deref().unwrap_or_default();
     let by_desk = source.named_ranges.iter().any(|r| r.desk.is_some());
     if !by_desk {
-        for ((sheet, _), body) in sheets.iter().zip(grids) {
+        for (shapes, body) in shapes.iter_mut().zip(grids) {
             let mut grid = body.grid.clone();
             grid.name = Some(format!("{table} 1"));
             grid.desk = None;
@@ -152,11 +234,9 @@ pub(super) fn import_tables(
             for row in &mut grid.rows {
                 row.cells.truncate(columns);
             }
-            let built = super::tables::import_table(source, &grid);
-            let (x, y) = desk_model::FIRST_TABLE_ORIGIN;
-            document.place_table(*sheet, built, (x, y), usize::MAX)?;
+            shapes.push(drawn(grid, desk_model::FIRST_TABLE_ORIGIN));
         }
-        return Ok(0);
+        return 0;
     }
     let mut ranges: Vec<&odf::NamedRange> = source
         .named_ranges
@@ -164,6 +244,16 @@ pub(super) fn import_tables(
         .filter(|r| r.desk.is_some())
         .collect();
     ranges.sort_by_key(|r| r.z_index.unwrap_or(u32::MAX));
+    // The shapes that may stand for a table, by sheet and place from back
+    // to front: no two objects that Desk writes have the same place.
+    let mut stand_ins: HashMap<(usize, u32), usize> = HashMap::new();
+    for (sheet, shapes) in shapes.iter_mut().enumerate() {
+        for (at, shape) in shapes.iter_mut().enumerate() {
+            if let Some(z) = shape.z_index.filter(|_| stand_in(shape).is_some()) {
+                stand_ins.insert((sheet, z), at);
+            }
+        }
+    }
     // Each table copies the cells of its range, which the cells of one
     // document pay for: many ranges over one large grid would otherwise
     // copy it many times.
@@ -184,7 +274,7 @@ pub(super) fn import_tables(
         else {
             continue;
         };
-        let (Some(body), Some((sheet, _))) = (grids.get(index), sheets.get(index)) else {
+        let (Some(body), Some(shapes)) = (grids.get(index), shapes.get_mut(index)) else {
             continue;
         };
         let rows = part_of(&body.grid.rows, range.start.0, range.end.0);
@@ -218,12 +308,27 @@ pub(super) fn import_tables(
                 .collect(),
             ..odf::Table::default()
         };
-        let built: Table = super::tables::import_table(source, &part);
-        let (x, y) = range.at.map_or((0.0, 0.0), |(x, y)| (x.0, y.0));
-        let z = range.z_index.map_or(usize::MAX, |z| z as usize);
-        document.place_table(*sheet, built, (x, y), z)?;
+        let mut table = drawn(part, range.at.map_or((0.0, 0.0), |(x, y)| (x.0, y.0)));
+        table.z_index = range.z_index;
+        let stands = range
+            .z_index
+            .and_then(|z| stand_ins.remove(&(index, z)))
+            .and_then(|at| shapes.get_mut(at))
+            .and_then(stand_in);
+        match stands {
+            Some(shape) => {
+                shape.kind = table.kind;
+                // One that is turned is placed by its center, with the
+                // size of the shape.
+                if shape.transform.is_none() {
+                    (shape.x, shape.y) = (table.x, table.y);
+                    (shape.width, shape.height) = (None, None);
+                }
+            }
+            None => shapes.push(table),
+        }
     }
-    Ok(grids
+    grids
         .iter()
         .zip(&mut taken)
         .flat_map(|(body, taken)| body.grid.rows.iter().zip(taken))
@@ -248,7 +353,7 @@ pub(super) fn import_tables(
                 })
                 .count()
         })
-        .sum())
+        .sum()
 }
 
 /// The items from `first` to `last` of the rows or the cells of a grid,

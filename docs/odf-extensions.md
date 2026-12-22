@@ -593,11 +593,20 @@ document.
   is on the sheet. `desk:z-index`, a whole number from 0: the place of
   the table among the objects of the document, from back to front, as
   `draw:z-index` gives that of the shapes of the sheet.
+  A named range has no place for what any object may have: the lock, the
+  title and the caption, the link, what the copies share, and the
+  `xml:id` that a connector names. When a table has any of these, a
+  `draw:rect` without fill or line stands for it among the
+  `table:shapes`, of its size and with a `draw:z-index` equal to the
+  `desk:z-index`, in the frame of `desk:captions` when it has a title or
+  a caption. Desk reads the two as one table. The cells hold their
+  objects as those of a `table:table` do.
 <!-- prose: ok: the labels Feature, On, Value, Fallback and Versioning are the form of every entry of this page -->
 - **Fallback:** the cells of the tables in the grid of their sheet, one
   table below the other with an empty row between two of them, and the
   named range of each over its cells. Other programs show and compute
-  those cells. A file with no `desk:table` on its named ranges is read as
+  those cells, and the title and the caption of a table as text where the
+  table is on the sheet of Desk. A file with no `desk:table` on its named ranges is read as
   one of another program: the cells each sheet uses become one table at
   the top left of the sheet.
 <!-- prose: ok: the labels Feature, On, Value, Fallback and Versioning are the form of every entry of this page -->
