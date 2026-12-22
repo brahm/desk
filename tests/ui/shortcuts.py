@@ -36,8 +36,8 @@ APPS = [
      ["Show the formula list", "Add row above", "Next sheet", "Undo"],
      ["Bold", "Save", "Highlight the selection", "New slide"]),
     ("desk-slides", ["Windows", "Panes", "Text", "Objects", "Slides"],
-     ["New slide", "Skip slide", "Bold", "Group", "Add row above"],
-     ["Save", "Next comment", "Highlight the selection"]),
+     ["Save", "New slide", "Skip slide", "Bold", "Group", "Add row above"],
+     ["Next comment", "Highlight the selection"]),
 ]
 
 
