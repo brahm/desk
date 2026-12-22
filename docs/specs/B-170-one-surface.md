@@ -1,0 +1,73 @@
+# B-170, B-263, B-222: one surface on the canvas
+
+Part 2 of [phase C2](../phases/C2.md). The canvas shows one page list, one
+slide or one sheet, as the container of the document says, and no shared
+code asks which app is running (D-058, D-059). This page covers the slide.
+The sheet joins it in the next pull request, with criteria of its own here.
+
+## Goal
+
+Desk Slides shows the slide chosen, and no other, as Keynote 16.0 does.
+What acts on "the slide" then acts on the one the person sees.
+
+## Acceptance criteria
+
+One slide at a time (B-263):
+
+- AC-1. The canvas of a presentation shows one slide, in the middle of the
+  view when it is smaller than the view. The other slides are not drawn
+  and take no click.
+- AC-2. Previous, Next, First and Last Slide, Page Up, Page Down, Home,
+  End, Go to Slide, the outline, the light table and a click in the
+  navigator show their slide, at every zoom. Last Slide shows the last
+  slide when two would fit in the view.
+- AC-3. Skip Slide, the presenter notes, the Slide tab, Insert and Paste
+  act on the slide shown.
+- AC-4. The scroll wheel moves the slide shown when it is larger than the
+  view, and never goes to another slide.
+- AC-5. The navigator marks the slide shown with the frame of mockup
+  `slides/50-sidebar-navigator`, and scrolls to it. A screen reader finds
+  a list whose item for that slide is selected. With several slides
+  chosen, the frames stay on all of them while the slide shown is one of
+  them.
+- AC-6. A new slide, a copy, a pasted slide and a moved slide are shown.
+  After Delete, the slide that took the place of the deleted one is
+  shown, or the last one.
+- AC-7. Undo and Redo show the slide that they changed.
+- AC-8. An object or a text selected on another slide, by Find for
+  example, shows its slide.
+- AC-9. A document of pages behaves as today.
+
+The zoom (B-222):
+
+- AC-10. With Fit Page, Fit Slide or Fit Width, a window made narrower or
+  lower has the zoom of its new size, and the slide stays in the middle.
+  That zoom goes below 25%, the smallest of the zoom menu, when the slide
+  needs it (D-111).
+- AC-11. The zoom floats over the slide, above the presenter notes, as
+  every mockup of Desk Slides draws it.
+
+## Out of this item
+
+- The rows of the keyboard in the navigator (Up, Down, Return, Tab) are
+  phase S1 (KS-1295 to KS-1307).
+- The masters in the navigator are phase S1 (D-071).
+
+## How it is checked
+
+- AC-1, AC-4, AC-6, AC-7, AC-8 and AC-9: the unit tests of
+  `editing/slides.rs`. AC-4 holds because the area is as tall as one slide.
+- AC-2, AC-3, AC-5, AC-6, AC-7 and AC-10: `tests/ui/slides.py`, at the
+  zoom in which three slides fit.
+- AC-5 and AC-11: a capture of the window beside mockup
+  `slides/50-sidebar-navigator`.
+
+## Assumptions
+
+- A zoom that fits the window goes down to 5% (D-111). Keynote gives no
+  limit in its menu, and a slide of 1920 by 1080 points at 25% is wider
+  than a window of 640 pixels.
+
+## Questions for the maker
+
+None.

@@ -5,7 +5,19 @@
 //! a new slide, the presenter notes (KSLD-15) and skipping slides
 //! (KSLD-06), each as one action of the history.
 
+use std::rc::Rc;
+
+use desk_render::DisplayList;
+
 use super::TextEditor;
+
+/// The slides as they are kept and as they are drawn, to tell which one an
+/// undo changed.
+#[derive(Default)]
+pub(super) struct DrawnSlides {
+    kept: Vec<desk_model::Slide>,
+    drawn: Rc<Vec<DisplayList>>,
+}
 
 impl TextEditor {
     /// Whether the document is a presentation.
@@ -21,7 +33,7 @@ impl TextEditor {
             .map_or(0, |n| n as usize)
     }
 
-    /// The slide in sight, or of the object selected.
+    /// The slide shown, or of the object selected.
     pub fn current_slide(&self) -> usize {
         self.cursor_page()
             .unwrap_or(0)
@@ -77,15 +89,43 @@ impl TextEditor {
         self.keeping_selection(name, |edit| edit.set_slides_skipped(&slides, skipped));
     }
 
-    /// Adds a blank slide after the one in sight and shows it (KSLD-01).
+    /// Adds a blank slide after the one shown and shows it (KSLD-01).
     pub fn new_slide(&self) {
-        let slide = self.current_slide() + 1;
         self.add_layout_page();
-        // The view scrolls once it has made room for the new slide.
-        let view = self.view.clone();
-        gtk::glib::timeout_add_local_once(std::time::Duration::from_millis(150), move || {
-            view.scroll_to_page(slide);
-        });
+    }
+
+    /// The slides of a presentation, to compare with what an undo leaves,
+    /// or none. The view has them drawn already.
+    pub(super) fn slides_drawn(&self) -> DrawnSlides {
+        let Some(kept) = Self::main_document(&self.state.borrow()).slides().cloned() else {
+            return DrawnSlides::default();
+        };
+        DrawnSlides {
+            kept: kept.into_iter().collect(),
+            drawn: self.view.drawn_pages(),
+        }
+    }
+
+    /// Shows the first slide that is not as it was in `before`. The slide
+    /// shown stays when it is one of those that changed in their places
+    /// (S001).
+    pub(super) fn show_changed_slide(&self, before: &DrawnSlides) {
+        if before.kept.is_empty() {
+            return;
+        }
+        let after = self.slides_drawn();
+        let changed = |slide: usize| {
+            before.kept.get(slide) != after.kept.get(slide)
+                || before.drawn.get(slide) != after.drawn.get(slide)
+        };
+        let (was, is) = (before.kept.len(), after.kept.len());
+        if was == is && changed(self.current_slide()) {
+            return;
+        }
+        // The last slide taken away leaves the one before it.
+        if let Some(slide) = (0..was.max(is)).find(|&slide| changed(slide)) {
+            self.view.turn_to(slide.min(is.saturating_sub(1)));
+        }
     }
 
     /// Changes the slides as one action, keeping what is selected.
@@ -106,5 +146,103 @@ impl TextEditor {
             Ok(()) => {}
             Err(error) => gtk::glib::g_warning!("desk", "cannot change the slides: {error}"),
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::view::DocumentView;
+    use desk_model::Document;
+    use gtk::prelude::*;
+
+    fn three_slides() -> (DocumentView, TextEditor) {
+        let view = DocumentView::new();
+        let editor = TextEditor::new(&view, Document::new_presentation());
+        editor.new_slide();
+        editor.new_slide();
+        (view, editor)
+    }
+
+    /// AC-1, AC-4, AC-6 and AC-9 of docs/specs/B-170-one-surface.md.
+    #[test]
+    fn s001_one_slide_shows_at_a_time() {
+        crate::with_gtk(|| {
+            let (view, editor) = three_slides();
+            assert_eq!(view.page_count(), 3);
+            // A new slide shows, and it alone has a place on the canvas.
+            assert_eq!(view.current_page(), Some(2));
+            assert!(view.to_area(2, 0.0, 0.0).is_some());
+            assert!(view.to_area(0, 0.0, 0.0).is_none());
+            assert_eq!(view.page_at(10.0, 5000.0).map(|p| p.0), Some(2));
+            // The area is as tall as one slide of 768 points.
+            let one = view.area().content_height();
+            assert_eq!(one, 1024 + 2 * crate::geometry::PAGE_GAP as i32);
+            editor.go_to_page(0);
+            assert_eq!(editor.current_slide(), 0);
+            assert!(view.to_area(2, 0.0, 0.0).is_none());
+            assert_eq!(view.area().content_height(), one);
+            // The last slide deleted leaves the one before it.
+            editor.go_to_page(2);
+            editor.delete_page(2);
+            assert_eq!(view.current_page(), Some(1));
+
+            // A document of pages shows them all.
+            let view = DocumentView::new();
+            let editor = TextEditor::new(&view, Document::new_page_layout());
+            editor.add_layout_page();
+            assert!(view.to_area(0, 0.0, 0.0).is_some());
+            assert!(view.to_area(1, 0.0, 0.0).is_some());
+        });
+    }
+
+    /// AC-6 of docs/specs/B-170-one-surface.md.
+    #[test]
+    fn s048_a_slide_copied_or_moved_shows() {
+        crate::with_gtk(|| {
+            let (view, editor) = three_slides();
+            editor.set_slide_notes(0, "first");
+            editor.go_to_page(0);
+            editor.duplicate_sections(&[0]);
+            assert_eq!(view.current_page(), Some(1));
+            assert_eq!(editor.slide_notes(1), "first");
+            // To the end, and back to the start.
+            editor.move_sections(&[1], 4, false);
+            assert_eq!(view.current_page(), Some(3));
+            assert_eq!(editor.slide_notes(3), "first");
+            editor.move_sections(&[3], 0, false);
+            assert_eq!(view.current_page(), Some(0));
+        });
+    }
+
+    /// AC-7 and AC-8 of docs/specs/B-170-one-surface.md.
+    #[test]
+    fn s001_undo_and_a_selection_show_their_slide() {
+        crate::with_gtk(|| {
+            let (view, editor) = three_slides();
+            editor.set_slide_notes(2, "third");
+            editor.insert_shape(crate::editing::NewShape::Rectangle);
+            let shape = editor.selected_objects()[0];
+            editor.go_to_page(0);
+            editor.undo();
+            assert_eq!(
+                view.current_page(),
+                Some(2),
+                "the shape goes from the third"
+            );
+            editor.go_to_page(1);
+            editor.undo();
+            assert_eq!(view.current_page(), Some(2), "its notes go");
+            editor.go_to_page(0);
+            editor.undo();
+            assert_eq!(view.current_page(), Some(1), "the slide itself goes");
+            editor.redo();
+            assert_eq!(view.current_page(), Some(2));
+            editor.redo();
+            editor.redo();
+            editor.go_to_page(0);
+            editor.select_objects(vec![shape]);
+            assert_eq!(view.current_page(), Some(2), "the shape selected");
+        });
     }
 }

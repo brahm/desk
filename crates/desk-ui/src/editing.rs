@@ -864,6 +864,9 @@ impl TextEditor {
                 merge_preview: None,
             })),
         };
+        // A presentation opened in the place of another starts at its first
+        // slide.
+        view.set_alone(false);
         this.show_pages();
         this.update_squiggles();
         this.follow_screen_width();
@@ -1515,6 +1518,7 @@ impl TextEditor {
             // Nothing left of the visit: Undo goes on in the body.
             self.leave_story(None);
         }
+        let slides = self.slides_drawn();
         let restored = {
             let mut state = self.state.borrow_mut();
             match state.editor.undo() {
@@ -1530,6 +1534,7 @@ impl TextEditor {
         };
         if let Some(selection) = restored {
             self.after_change(selection);
+            self.show_changed_slide(&slides);
         }
     }
 
@@ -1542,6 +1547,7 @@ impl TextEditor {
         if self.story().is_some() && self.state.borrow().redo.is_empty() {
             self.leave_story(None);
         }
+        let slides = self.slides_drawn();
         let restored = {
             let mut state = self.state.borrow_mut();
             match state.editor.redo() {
@@ -1557,6 +1563,7 @@ impl TextEditor {
         };
         if let Some(selection) = restored {
             self.after_change(selection);
+            self.show_changed_slide(&slides);
         }
     }
 
@@ -3445,6 +3452,7 @@ impl TextEditor {
             )
         };
         self.view.set_book(self.facing_pages());
+        self.view.set_alone(self.is_presentation());
         self.view.set_pages(pages);
         self.view.set_invisibles(invisibles);
         self.show_comment_marks();

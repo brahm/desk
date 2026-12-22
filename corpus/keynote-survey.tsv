@@ -899,7 +899,7 @@ KS-0862	Guide: basics	Find a presentation; Delete a presentation; Transfer prese
 KS-0863	Guide: basics	Print a presentation	-	In	KEXP-01 S166	mapped	S5	-	planned	rule	-	-
 KS-0864	Guide: basics	Undo or redo changes	-	In	KDOC-13 S016	mapped	B1	Ctrl+Z and Shift+Ctrl+Z, with the name of the change in the context menu	same	code	-	-
 KS-0865	Guide: basics	Show or hide sidebars	-	In	KINT-14 S004	mapped	B1	The Inspector button of the header bar, with the levels Format, Animate and Document	same	test	-	-
-KS-0866	Guide: basics	Quick navigation	-	In	KINT-11 S047	mapped	done	The Navigator page of the sidebar, and Previous, Next, First and Last Slide in the command search	differs	screen	B-263	Last Slide does not reach the last slide when two fit in the view (B-263). The commands of Desk have no keys yet; the keys are rows of the shortcuts
+KS-0866	Guide: basics	Quick navigation	-	In	KINT-11 S047	mapped	done	The Navigator page of the sidebar, and Previous, Next, First and Last Slide in the command search	same	test	-	The commands of Desk have no keys yet; the keys are rows of the shortcuts
 KS-0867	Guide: basics	Change the working view	-	In	KINT-07 KINT-08 KINT-09 KINT-10 S039	mapped	S1	-	planned	rule	-	-
 KS-0868	Guide: basics	Expand and zoom your workspace	-	In	KINT-06 KXVI-10 S041	added	S1	-	planned	rule	-	-
 KS-0869	Guide: basics	Customize the Keynote toolbar	-	In	KINT-12 S002	mapped	B1	-	by decision	rule	-	The header bar of GNOME is not customized (KINT-12)

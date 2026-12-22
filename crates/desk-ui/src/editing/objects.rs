@@ -1070,6 +1070,10 @@ impl TextEditor {
             }
             (marks, state.guides.clone())
         };
+        // What is selected on another slide shows its slide (S001).
+        if let Some(mark) = marks.first() {
+            self.view.turn_to(mark.page);
+        }
         self.view.set_object_marks(marks, guides);
         self.show_threads();
     }

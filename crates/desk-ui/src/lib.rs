@@ -780,6 +780,7 @@ fn load_css() {
          .desk-thumb-section { padding: 2px; border: 2px solid transparent; border-radius: 5px; }\n\
          .desk-thumb-section.selected { border-color: var(--accent-color); }\n\
          .desk-thumb-page { background-color: white; box-shadow: 1px 1.5px rgba(0, 0, 0, 0.12); }\n\
+         .desk-thumb-page.selected { outline: 2px solid var(--accent-color); outline-offset: 2px; }\n\
          .desk-compact-group { padding-top: 3px; padding-bottom: 3px; }\n\
          .desk-compact-row { min-height: 30px; }\n\
          .desk-inspector-tabs toggle { padding: 0 4px; min-width: 0; }\n\

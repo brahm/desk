@@ -4,7 +4,8 @@
 """Drives Desk Slides and checks, through the accessibility tree, that
 the shared window is the window of its profile: a presentation at once,
 and the keys that Desk Slides alone has (KGNM-11;
-docs/specs/B-165-shared-window.md, AC-1).
+docs/specs/B-165-shared-window.md, AC-1), and the one slide that shows
+(docs/specs/B-170-one-surface.md).
 
 Run it with ci/ui-test.sh, which starts a display and the accessibility
 bus. It reads with PyGObject and the AT-SPI typelib (gir1.2-atspi-2.0)
@@ -223,6 +224,98 @@ def window_keys(app):
     check("the Inspector button hides and shows it (KS-0865)", True)
 
 
+def slide_shown(app):
+    """The slide that the navigator says is selected, as "Slide 2"."""
+    try:
+        return [
+            n.get_name()
+            for n in walk(app)
+            if n.get_role() == Atspi.Role.LIST_ITEM
+            and (n.get_name() or "").startswith("Slide ")
+            and n.get_state_set().contains(Atspi.StateType.SELECTED)
+        ]
+    except GLib.GError:
+        return []
+
+
+def one_slide(app):
+    """One slide shows at a time, the one marked in the navigator, and the
+    commands act on it (docs/specs/B-170-one-surface.md, AC-2 to AC-7;
+    S001, B-263). The presentation has three slides, the last two skipped."""
+    shows = lambda name: wait_for(f"{name} selected", lambda: slide_shown(app) == [name])  # noqa: E731
+    # Three slides fit in the view at this zoom.
+    activate("zoom", "'0.25'")
+    activate("go-to-slide", "'last'")
+    shows("Slide 3, skipped")
+    press("ctrl+shift+h")
+    shows("Slide 3")
+    check("with slides that fit together, Last Slide goes to the last, and Skip Slide acts on it (AC-2, AC-3)", True)
+    activate("go-to-slide", "'first'")
+    shows("Slide 1")
+    press("ctrl+z")
+    shows("Slide 3, skipped")
+    check("Undo shows the slide that it changed (AC-7)", True)
+    activate("navigate", "false")
+    shows("Slide 2, skipped")
+    activate("duplicate-slide")
+    shows("Slide 3, skipped")
+    wait_for("a fourth slide", lambda: named(app, "Slide 4, skipped"))
+    activate("delete-slide")
+    wait_for("three slides", lambda: not named(app, "Slide 4, skipped"))
+    shows("Slide 3, skipped")
+    activate("delete-slide")
+    wait_for("two slides", lambda: not named(app, "Slide 3, skipped"))
+    shows("Slide 2, skipped")
+    press("ctrl+z")
+    shows("Slide 3, skipped")
+    check("a copy shows, and after Delete the slide in the place of the deleted one, or the last (AC-5, AC-6)", True)
+    activate("go-to-slide", "'first'")
+    shows("Slide 1")
+
+
+def canvas_fits(app):
+    """Whether the canvas is no wider and no taller than what shows of it."""
+    try:
+        for node in walk(app):
+            if node.get_role() == Atspi.Role.SCROLL_PANE:
+                canvas = next(
+                    (n for n in walk(node) if n.get_role() == Atspi.Role.TEXT and "Untitled" in (n.get_name() or "")),
+                    None,
+                )
+                if canvas is not None:
+                    inner, outer = (Atspi.Component.get_extents(n, Atspi.CoordType.WINDOW) for n in (canvas, node))
+                    return 0 < inner.width <= outer.width and 0 < inner.height <= outer.height
+    except GLib.GError:
+        pass
+    return False
+
+
+def fits_again(app):
+    """The slide fits the window again when it narrows (AC-10; W038, S044,
+    B-222)."""
+    activate("zoom", "'fit-page'")
+    wide = wait_for("the slide to fit", lambda: zoom_shown(app) > 25 and zoom_shown(app))
+    window = subprocess.run(
+        ["xdotool", "search", "--onlyvisible", "--class", "desk-slides"],
+        check=True, capture_output=True, text=True,
+    ).stdout.split()[0]
+    size = subprocess.run(
+        ["xdotool", "getwindowgeometry", "--shell", window], check=True, capture_output=True, text=True
+    ).stdout
+    size = dict(line.split("=") for line in size.splitlines() if "=" in line)
+    resize = lambda *to: subprocess.run(["xdotool", "windowsize", window, *to], check=True)  # noqa: E731
+    for width in ("900", "500"):
+        resize(width, size["HEIGHT"])
+        wait_for("a smaller slide", lambda: 0 < zoom_shown(app) < wide)
+        # A canvas wider than the view has the slide off the middle of it.
+        wait_for(f"the canvas as wide as the view at {width} px", lambda: canvas_fits(app))
+    resize(size["WIDTH"], "480")
+    wait_for("a slide that fits the height", lambda: 0 < zoom_shown(app) < wide)
+    resize(size["WIDTH"], size["HEIGHT"])
+    wait_for("the slide as before", lambda: zoom_shown(app) == wide)
+    check("Fit Slide follows a window made narrower, lower and large again (AC-10, B-222)", True)
+
+
 def zoom_shown(app):
     """The zoom that the window shows, in percent: 48 for "48%"."""
     try:
@@ -269,6 +362,8 @@ def main():
         check("and again shows it", True)
 
         window_keys(app)
+        one_slide(app)
+        fits_again(app)
 
         # Control and the scroll wheel zoom the slide: the form of GNOME
         # (D-022) of Option-Cmd-scroll in Keynote (KS-1158).

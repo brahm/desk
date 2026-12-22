@@ -155,9 +155,12 @@ impl TextEditor {
         match (clip, self.is_page_layout()) {
             (Some(Clip::Pages(clip)), true) => {
                 let before = u32::try_from(before).unwrap_or(u32::MAX);
-                self.layout_page_edit("Paste Pages", |edit| {
+                let pasted = self.layout_page_edit("Paste Pages", |edit| {
                     edit.paste_layout_pages(before, &clip).map(drop)
                 });
+                if pasted {
+                    self.view.turn_to(before as usize);
+                }
             }
             (Some(Clip::Sections(clip)), false) => {
                 self.section_edit("Paste Sections", |edit| {
@@ -172,9 +175,12 @@ impl TextEditor {
     pub fn duplicate_sections(&self, indices: &[usize]) {
         if self.is_page_layout() {
             let pages = page_indices(indices);
-            self.layout_page_edit("Duplicate", |edit| {
+            let copied = self.layout_page_edit("Duplicate", |edit| {
                 edit.duplicate_layout_pages(&pages).map(drop)
             });
+            if let Some(&last) = pages.iter().max().filter(|_| copied) {
+                self.view.turn_to(last as usize + 1);
+            }
             return;
         }
         self.section_edit("Duplicate", |edit| {
@@ -189,13 +195,21 @@ impl TextEditor {
             let before = u32::try_from(before).unwrap_or(u32::MAX);
             if copy {
                 let clip = Self::main_document(&self.state.borrow()).copy_layout_pages(&pages);
-                self.layout_page_edit("Copy Pages", |edit| {
+                let copied = self.layout_page_edit("Copy Pages", |edit| {
                     edit.paste_layout_pages(before, &clip).map(drop)
                 });
+                if copied {
+                    self.view.turn_to(before as usize);
+                }
             } else {
-                self.layout_page_edit("Move Pages", |edit| {
+                let moved = self.layout_page_edit("Move Pages", |edit| {
                     edit.move_layout_pages(&pages, before).map(drop)
                 });
+                if moved {
+                    // Where the first of them is now.
+                    let above = pages.iter().filter(|&&page| page < before).count();
+                    self.view.turn_to((before as usize).saturating_sub(above));
+                }
             }
             return;
         }
@@ -276,12 +290,12 @@ impl TextEditor {
     }
 
     /// Adds or takes out pages of a page layout document, leaving no
-    /// object selected.
+    /// object selected. Whether it changed them.
     pub(super) fn layout_page_edit(
         &self,
         name: &str,
         change: impl FnOnce(&mut desk_model::Edit) -> Result<(), ModelError>,
-    ) {
+    ) -> bool {
         self.select_objects(Vec::new());
         let selection = self.selection();
         let depth = self.state.borrow().editor.recorded();
@@ -291,9 +305,13 @@ impl TextEditor {
             Ok(()) if self.state.borrow().editor.recorded() > depth => {
                 self.state.borrow_mut().record(selection, selection);
                 self.after_change(selection);
+                true
             }
-            Ok(()) => {}
-            Err(error) => gtk::glib::g_warning!("desk", "cannot change the pages: {error}"),
+            Ok(()) => false,
+            Err(error) => {
+                gtk::glib::g_warning!("desk", "cannot change the pages: {error}");
+                false
+            }
         }
     }
 }

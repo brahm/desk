@@ -19,13 +19,16 @@ use crate::geometry::{self, PIXELS_PER_POINT, PageRect};
 use crate::text_nav::{CaretRect, Invisible, InvisibleMark, SpanRect};
 
 struct State {
-    pages: Vec<DisplayList>,
+    pages: Rc<Vec<DisplayList>>,
     zoom: f64,
     /// One page to a row, or two side by side (INT-08).
     columns: usize,
     /// Whether the pages face each other, which side by side makes
     /// spreads (EST-11).
     book: bool,
+    /// The page shown alone, as a slide is, or none when the pages show
+    /// one after the other (S001).
+    alone: Option<usize>,
     /// Whether the zoom follows the size of the window (INT-08).
     fit: Option<geometry::Fit>,
     /// Whether a change of zoom keeps the page in sight in the middle of
@@ -259,10 +262,11 @@ impl DocumentView {
             viewport.set_scroll_to_focus(false);
         }
         let state = Rc::new(RefCell::new(State {
-            pages: Vec::new(),
+            pages: Rc::default(),
             zoom: geometry::DEFAULT_ZOOM,
             columns: 1,
             book: false,
+            alone: None,
             fit: None,
             auto_center: false,
             painter: Painter::new().ok(),
@@ -302,14 +306,25 @@ impl DocumentView {
         };
         view.connect_drawing();
         view.connect_zoom_gestures();
-        // A zoom that fits the window follows it.
+        // A zoom that fits the window follows it, once GTK has laid the
+        // window out: a size that the area asks for in the middle of that is
+        // lost, and the page stayed off the middle (B-222).
+        let due = Rc::new(std::cell::Cell::new(false));
         for adjustment in [view.scrolled.hadjustment(), view.scrolled.vadjustment()] {
-            let weak = view.downgrade();
+            let (weak, due) = (view.downgrade(), due.clone());
             adjustment.connect_page_size_notify(move |_| {
-                if let Some(view) = weak.upgrade() {
-                    view.refit();
-                    view.width_changed();
+                if due.replace(true) {
+                    return;
                 }
+                let (weak, due) = (weak.clone(), due.clone());
+                glib::idle_add_local_full(glib::Priority::HIGH_IDLE, move || {
+                    due.set(false);
+                    if let Some(view) = weak.upgrade() {
+                        view.refit();
+                        view.width_changed();
+                    }
+                    glib::ControlFlow::Break
+                });
             });
         }
         view
@@ -320,21 +335,69 @@ impl DocumentView {
         &self.scrolled
     }
 
+    /// The pages as they are drawn now.
+    pub(crate) fn drawn_pages(&self) -> Rc<Vec<DisplayList>> {
+        self.state.borrow().pages.clone()
+    }
+
     /// Shows the pages of a document.
     pub fn set_pages(&self, pages: Vec<DisplayList>) {
-        self.state.borrow_mut().pages = pages;
+        {
+            let mut state = self.state.borrow_mut();
+            let last = pages.len().saturating_sub(1);
+            state.alone = state.alone.map(|page| page.min(last));
+            state.pages = Rc::new(pages);
+        }
         self.resize();
+        self.pages_moved();
+    }
+
+    /// Shows one page at a time, as a presentation shows its slides, or
+    /// the pages one after the other (S001).
+    pub fn set_alone(&self, on: bool) {
+        if self.shows_alone() == on {
+            return;
+        }
+        self.state.borrow_mut().alone = on.then_some(0);
+        self.resize();
+    }
+
+    /// Whether it shows one page at a time.
+    pub fn shows_alone(&self) -> bool {
+        self.state.borrow().alone.is_some()
+    }
+
+    /// Shows a page in the place of the one shown alone, if it shows them
+    /// so.
+    pub fn turn_to(&self, page: usize) {
+        {
+            let mut state = self.state.borrow_mut();
+            if state.alone.is_none_or(|shown| shown == page) || page >= state.pages.len() {
+                return;
+            }
+            state.alone = Some(page);
+        }
+        self.resize();
+        self.pages_moved();
+    }
+
+    /// Tells those who follow the pages that they changed. The callbacks
+    /// may read the view, so they run without the borrow.
+    fn pages_moved(&self) {
         let callbacks = std::mem::take(&mut self.state.borrow_mut().on_pages);
         for callback in &callbacks {
             callback();
         }
-        self.state.borrow_mut().on_pages = callbacks;
+        let mut state = self.state.borrow_mut();
+        let added = std::mem::take(&mut state.on_pages);
+        state.on_pages = callbacks;
+        state.on_pages.extend(added);
     }
 
     /// Shows one page again, drawn otherwise, as a drawing being animated
     /// draws it (W117): the pages keep their sizes.
     pub fn set_page(&self, index: usize, page: DisplayList) {
-        if let Some(shown) = self.state.borrow_mut().pages.get_mut(index) {
+        if let Some(shown) = Rc::make_mut(&mut self.state.borrow_mut().pages).get_mut(index) {
             *shown = page;
         }
         self.area.queue_draw();
@@ -586,34 +649,29 @@ impl DocumentView {
     /// The page under a point of the area and the point on it, in points.
     /// Between pages, the nearest page.
     pub fn page_at(&self, x: f64, y: f64) -> Option<(usize, f64, f64)> {
-        let (rects, _, _) = self.layout(f64::from(self.area.width()));
+        let (rects, _, _) = self.layout();
         let scale = self.zoom() * PIXELS_PER_POINT;
-        let index = rects
-            .iter()
-            .enumerate()
-            .min_by(|(_, a), (_, b)| {
-                let d = |r: &&PageRect| {
-                    let dy = if y < r.y {
-                        r.y - y
-                    } else if y > r.y + r.height {
-                        y - r.y - r.height
-                    } else {
-                        0.0
-                    };
-                    // Two pages side by side are as far down.
-                    let dx = if x < r.x {
-                        r.x - x
-                    } else if x > r.x + r.width {
-                        x - r.x - r.width
-                    } else {
-                        0.0
-                    };
-                    dy + dx
+        let (index, rect) = rects.into_iter().min_by(|(_, a), (_, b)| {
+            let d = |r: &PageRect| {
+                let dy = if y < r.y {
+                    r.y - y
+                } else if y > r.y + r.height {
+                    y - r.y - r.height
+                } else {
+                    0.0
                 };
-                d(a).total_cmp(&d(b))
-            })?
-            .0;
-        let rect = rects[index];
+                // Two pages side by side are as far down.
+                let dx = if x < r.x {
+                    r.x - x
+                } else if x > r.x + r.width {
+                    x - r.x - r.width
+                } else {
+                    0.0
+                };
+                dy + dx
+            };
+            d(a).total_cmp(&d(b))
+        })?;
         let (px, py) = ((x - rect.x) / scale, (y - rect.y) / scale);
         // A page of vertical text is laid out turned: the point on the
         // page it was laid out on (W071).
@@ -633,8 +691,13 @@ impl DocumentView {
         list.vertical.then_some(f64::from(list.width))
     }
 
-    /// The page in the middle of the part of the view in sight.
+    /// The page in the middle of the part of the view in sight, or the one
+    /// shown alone.
     pub fn current_page(&self) -> Option<usize> {
+        let alone = self.state.borrow().alone;
+        if alone.is_some() && self.page_count() > 0 {
+            return alone;
+        }
         let (h, v) = (self.scrolled.hadjustment(), self.scrolled.vadjustment());
         self.page_at(
             h.value() + h.page_size() / 2.0,
@@ -643,10 +706,11 @@ impl DocumentView {
         .map(|(page, _, _)| page)
     }
 
-    /// Scrolls so that the top of a page is at the top of the view.
+    /// Scrolls so that the top of a page is at the top of the view, or
+    /// shows it in the place of the page shown alone.
     pub fn scroll_to_page(&self, page: usize) {
-        let (rects, _, _) = self.layout(f64::from(self.area.width()));
-        if let Some(rect) = rects.get(page) {
+        self.turn_to(page);
+        if let Some(rect) = self.page_rect(page) {
             self.scrolled
                 .vadjustment()
                 .set_value(rect.y - geometry::PAGE_GAP / 2.0);
@@ -655,8 +719,7 @@ impl DocumentView {
 
     /// Where a point of a page falls in the area.
     pub fn to_area(&self, page: usize, x: f64, y: f64) -> Option<(f64, f64)> {
-        let (rects, _, _) = self.layout(f64::from(self.area.width()));
-        let rect = rects.get(page)?;
+        let rect = self.page_rect(page)?;
         let scale = self.zoom() * PIXELS_PER_POINT;
         let (x, y) = match self.turned_width(page) {
             Some(paper) => (paper - y, x),
@@ -690,8 +753,7 @@ impl DocumentView {
     /// the point is, on the page or off it: the inverse of
     /// [`Self::to_area`] (W071).
     pub fn from_area(&self, page: usize, x: f64, y: f64) -> Option<(f64, f64)> {
-        let (rects, _, _) = self.layout(f64::from(self.area.width()));
-        let rect = rects.get(page)?;
+        let rect = self.page_rect(page)?;
         let scale = self.zoom() * PIXELS_PER_POINT;
         let (px, py) = ((x - rect.x) / scale, (y - rect.y) / scale);
         Some(match self.turned_width(page) {
@@ -704,8 +766,7 @@ impl DocumentView {
     /// in sight, in pixels from its top left corner: the paper as it is,
     /// even where vertical text is laid out turned on it (W071).
     pub fn paper_to_visible(&self, page: usize, x: f64, y: f64) -> Option<(f64, f64)> {
-        let (rects, _, _) = self.layout(f64::from(self.area.width()));
-        let rect = rects.get(page)?;
+        let rect = self.page_rect(page)?;
         let scale = self.zoom() * PIXELS_PER_POINT;
         Some((
             rect.x + x * scale - self.scrolled.hadjustment().value(),
@@ -738,8 +799,9 @@ impl DocumentView {
         self.state.borrow_mut().on_pages.push(Box::new(move || f()));
     }
 
-    /// Scrolls so that a cursor is in sight.
+    /// Scrolls so that a cursor is in sight, on the page it is on.
     pub fn scroll_to(&self, caret: &CaretRect) {
+        self.turn_to(caret.page);
         let Some((_, top)) = self.to_area(caret.page, caret.x, caret.top) else {
             return;
         };
@@ -850,8 +912,10 @@ impl DocumentView {
 
     /// Scrolls so that a point of a page is in the middle of the view.
     fn center_on(&self, page: usize, x: f64, y: f64) {
-        let (rects, width, height) = self.layout(f64::from(self.area.width()));
-        let Some(rect) = rects.get(page) else { return };
+        let (rects, width, height) = self.layout();
+        let Some(&(_, rect)) = rects.iter().find(|(index, _)| *index == page) else {
+            return;
+        };
         let scale = self.scale();
         let (hadj, vadj) = (self.scrolled.hadjustment(), self.scrolled.vadjustment());
         // The adjustments learn the new size of the area only when GTK
@@ -916,7 +980,12 @@ impl DocumentView {
     }
 
     fn apply_zoom(&self, zoom: f64) {
-        let zoom = zoom.clamp(geometry::ZOOM_LEVELS[0], geometry::ZOOM_LEVELS[8]);
+        let smallest = match self.fit() {
+            Some(_) => geometry::SMALLEST_FIT,
+            // Zoom Out stays at a zoom that fitted below the levels.
+            None => geometry::ZOOM_LEVELS[0].min(self.zoom()),
+        };
+        let zoom = zoom.clamp(smallest, geometry::ZOOM_LEVELS[8]);
         let old = self.zoom();
         if (zoom - old).abs() < 1e-9 {
             return;
@@ -987,9 +1056,25 @@ impl DocumentView {
             .collect()
     }
 
-    fn layout(&self, area_width: f64) -> (Vec<PageRect>, f64, f64) {
+    /// The pages shown, by index, where they are in the area, and the size
+    /// the area needs. The area is as large as the view when that is
+    /// larger, which the adjustments know as soon as the zoom changes and
+    /// the area only once GTK lays it out again.
+    fn layout(&self) -> (Vec<(usize, PageRect)>, f64, f64) {
         let state = self.state.borrow();
-        place(&self.sizes(), &state, area_width)
+        let room = (
+            self.scrolled.hadjustment().page_size(),
+            self.scrolled.vadjustment().page_size(),
+        );
+        place(&self.sizes(), &state, room)
+    }
+
+    /// Where a page is in the area, if it shows.
+    fn page_rect(&self, page: usize) -> Option<PageRect> {
+        let (rects, _, _) = self.layout();
+        rects
+            .into_iter()
+            .find_map(|(index, rect)| (index == page).then_some(rect))
     }
 
     /// Shows the text in one flow without the edges of pages, or the
@@ -1029,7 +1114,7 @@ impl DocumentView {
     }
 
     fn resize(&self) {
-        let (_, width, height) = self.layout(0.0);
+        let (_, width, height) = place(&self.sizes(), &self.state.borrow(), (0.0, 0.0));
         self.area.set_content_width(width.ceil() as i32);
         self.area.set_content_height(height.ceil() as i32);
         self.area.queue_draw();
@@ -1038,7 +1123,7 @@ impl DocumentView {
     fn connect_drawing(&self) {
         let state = Rc::downgrade(&self.state);
         let scrolled = self.scrolled.downgrade();
-        self.area.set_draw_func(move |area, cr, width, _height| {
+        self.area.set_draw_func(move |area, cr, width, height| {
             let (Some(state), Some(scrolled)) = (state.upgrade(), scrolled.upgrade()) else {
                 return;
             };
@@ -1048,8 +1133,9 @@ impl DocumentView {
                 .iter()
                 .map(|p| (f64::from(p.width), f64::from(p.height)))
                 .collect();
-            let (rects, _, _) = place(&sizes, &state, f64::from(width));
             let vadj = scrolled.vadjustment();
+            let room = (f64::from(width), f64::from(height));
+            let (rects, _, _) = place(&sizes, &state, room);
             let (top, bottom) = (vadj.value(), vadj.value() + vadj.page_size());
             let scale = state.zoom * PIXELS_PER_POINT;
             let dark = adw_is_dark(area);
@@ -1067,7 +1153,8 @@ impl DocumentView {
                 cr.set_source_rgb(1.0, 1.0, 1.0);
                 cr.paint().ok();
             }
-            for (index, rect) in rects.iter().enumerate() {
+            for (index, rect) in &rects {
+                let index = *index;
                 if rect.y + rect.height < top || rect.y > bottom {
                     continue;
                 }
@@ -1927,9 +2014,21 @@ fn draw_break(cr: &gtk::cairo::Context, kind: Invisible, x: f64, baseline: f64, 
     cr.stroke().ok();
 }
 
-/// Where the pages go in the area: as `geometry::place_pages` places
-/// them, or the one page of Screen View in its top left corner.
-fn place(sizes: &[(f64, f64)], state: &State, area_width: f64) -> (Vec<PageRect>, f64, f64) {
+/// Where the pages shown go in an area with `room` to fill, by index: as
+/// `geometry::place_pages` places them, the page shown alone in the
+/// middle, or the one page of Screen View in its top left corner.
+fn place(
+    sizes: &[(f64, f64)],
+    state: &State,
+    room: (f64, f64),
+) -> (Vec<(usize, PageRect)>, f64, f64) {
+    if let Some(page) = state.alone {
+        let Some(&size) = sizes.get(page) else {
+            return (Vec::new(), 0.0, 0.0);
+        };
+        let (rect, width, height) = geometry::place_alone(size, state.zoom, room);
+        return (vec![(page, rect)], width, height);
+    }
     if state.screen {
         let scale = state.zoom * PIXELS_PER_POINT;
         let rects: Vec<PageRect> = sizes
@@ -1943,9 +2042,11 @@ fn place(sizes: &[(f64, f64)], state: &State, area_width: f64) -> (Vec<PageRect>
             .collect();
         let width = rects.iter().map(|r| r.width).fold(0.0, f64::max);
         let height = rects.iter().map(|r| r.height).fold(0.0, f64::max);
-        return (rects, width, height);
+        return (rects.into_iter().enumerate().collect(), width, height);
     }
-    geometry::place_pages(sizes, state.zoom, area_width, state.columns, state.book)
+    let (rects, width, height) =
+        geometry::place_pages(sizes, state.zoom, room.0, state.columns, state.book);
+    (rects.into_iter().enumerate().collect(), width, height)
 }
 
 /// The shadow and white sheet of a page.
