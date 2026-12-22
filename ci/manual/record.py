@@ -65,7 +65,7 @@ NAMES = {
     "Blue": "Azul",
     "Orange": "Laranja",
     "Star": "Estrela",
-    "Export to PDF": "Exportar para PDF",
+    "Image Quality": "Qualidade da imagem",
     "Done": "Concluir",  # the button of a comment, not of the chart data
     "Record Changes": "Registrar alterações",
     "Landscape": "Paisagem",
@@ -846,7 +846,7 @@ def clip_export(work):
             click_at(1053, 112)
             # Should the menu move, the clip fails instead of recording
             # another dialog.
-            w.node("Export to PDF")
+            w.node("Image Quality")
             rest(2.5)
     finally:
         w.close()

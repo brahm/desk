@@ -50,8 +50,8 @@ W027	pages	Done	W5	SF-13	Documents	0	0	0	0	refactor	The three apps give their Op
 W028	pages	Done	C1	SF-13	Documents	0	0	0	0	refactor	The three apps give their Opener over the formats of desk-filters::files (SF-13): ODT, ODS and ODP.	B-127 B-131 B-133 B-142 B-154 B-156	Document information (author, title, keywords, comments)
 W029	pages	Done	W5	SF-18	Documents	8	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Reduce file size
 W030	pages	Partial	W5	SF-68	Files	2	0	0	0	refactor	The conversions that every app needs are inside the modules of the formats of Desk Writer. They move to modules of their own, and the filters of spreadsheets and presentations add their container alone (B-171).	B-171	Open formats
-W031	pages	Done	W5	SF-15	Documents	0	0	0	0	refactor	Ten rows of Pages differ or are absent (B-151). One sheet, with the formats the app declares (B-166).	B-151 B-166	Export
-W032	pages	Done	W5	SF-15	Documents	0	0	0	0	refactor	Ten rows of Pages differ or are absent (B-151). One sheet, with the formats the app declares (B-166).	B-151 B-166	ePub
+W031	pages	Done	W5	SF-15	Documents	0	0	0	0	review	The inventory asks for a second look: D-019.	B-172	Export
+W032	pages	Done	W5	SF-15	Documents	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	ePub
 W034	pages	Done	W5	SF-16	Documents	7	1	0	0	adjust	Differ or are absent: PS-1982 Pages: Selection, the pages selected in the sidebar.	B-151	Print
 W035	pages	Done	W5	SF-14	Documents	0	0	0	0	refactor	The chooser, My Templates and the setting of New take the sections and the format of the app (SF-13 AC-12 to AC-14). Twenty rows of Pages differ or are absent (B-131); the templates come with W7, T5 (B-253) and S1 (B-252).	B-131 B-252 B-253	Envelopes
 W037	pages	Done	done	SF-13	Documents	2	0	0	0	refactor	The three apps give their Opener over the formats of desk-filters::files (SF-13): ODT, ODS and ODP.	B-127 B-131 B-133 B-142 B-154 B-156	Recent files
@@ -175,9 +175,9 @@ W168	pages	Done	done	SF-68	Files	0	0	0	0	refactor	The conversions that every app
 W169	pages	Partial	W5	SF-68	Files	0	0	0	0	refactor	The conversions that every app needs are inside the modules of the formats of Desk Writer. They move to modules of their own, and the filters of spreadsheets and presentations add their container alone (B-171).	B-171	Open current iWork files
 W170	pages	Done	W5	SF-68	Files	0	0	0	0	refactor	The conversions that every app needs are inside the modules of the formats of Desk Writer. They move to modules of their own, and the filters of spreadsheets and presentations add their container alone (B-171).	B-171	Open current Microsoft Office files
 W171	pages	Done	done	SF-68	Files	0	0	0	0	refactor	The conversions that every app needs are inside the modules of the formats of Desk Writer. They move to modules of their own, and the filters of spreadsheets and presentations add their container alone (B-171).	B-171	Save ODF with the Desk extensions
-W172	pages	Done	W5	SF-15	Documents	2	0	0	0	refactor	Ten rows of Pages differ or are absent (B-151). One sheet, with the formats the app declares (B-166).	B-151 B-166	Export to Microsoft Office
-W173	pages	Done	W5	SF-15	Documents	5	4	0	0	refactor	Ten rows of Pages differ or are absent (B-151). One sheet, with the formats the app declares (B-166).	B-151 B-166	Export PDF
-W174	pages	Done	W5	SF-15	Documents	4	5	0	0	refactor	Ten rows of Pages differ or are absent (B-151). One sheet, with the formats the app declares (B-166).	B-151 B-166	Export EPUB
+W172	pages	Done	W5	SF-15	Documents	2	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Export to Microsoft Office
+W173	pages	Done	W5	SF-15	Documents	8	1	0	0	adjust	Differ or are absent: PS-1966 Advanced Options, closed at first: Accessibility menu (Default, On, Of.	B-151	Export PDF
+W174	pages	Done	W5	SF-15	Documents	9	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Export EPUB
 T001	numbers	Partial	C1	SF-10	Commands	5	3	1	27	adjust	Differ or are absent: NS-0278 Numbers Help; NS-0281 What's New in Numbers; NS-1399 Open the Numbers User Guide.	B-138 B-144	Menu bar
 T002	numbers	Done	B1	SF-03	Shell	14	1	0	0	refactor	Two header bars. One header takes the buttons of the app from its profile (B-165).	B-136 B-165	Toolbar
 T003	numbers	Done	B1	SF-05	Shell	3	0	0	0	refactor	The sidebar is shared. The Inspector is written twice, and that of Desk Slides shows the Document pane of Desk Writer (B-152). One Inspector takes its levels from the profile (B-165).	B-152 B-165	Format bar

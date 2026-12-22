@@ -323,6 +323,7 @@ fn exp_09_a_fixed_layout_book_has_a_page_for_each_page() {
     let opf = text(&files, "OEBPS/content.opf");
     assert!(opf.contains("<meta property=\"rendition:layout\">pre-paginated</meta>"));
     assert!(opf.contains("prefix=\"rendition:"));
+    assert!(opf.contains("<meta property=\"rendition:spread\">none</meta>"));
     // The first page is the cover, and the book goes on from the second.
     assert!(files.iter().any(|(n, _, _)| n == "OEBPS/images/cover.svg"));
     assert!(files.iter().all(|(n, _, _)| n != "OEBPS/text/page1.xhtml"));
@@ -394,10 +395,16 @@ fn exp_09_fixed_pages_keep_their_size_and_headings_their_page() {
     };
     let options = EpubOptions {
         layout: EpubLayout::Fixed,
+        two_pages: true,
         use_toc: true,
         ..EpubOptions::default()
     };
     let files = files(&write_epub(&document, &options, &extras).unwrap());
+    // The pages show two by two, as View As asks (PS-1971).
+    assert!(
+        text(&files, "OEBPS/content.opf")
+            .contains("<meta property=\"rendition:spread\">both</meta>")
+    );
     let third = text(&files, "OEBPS/text/page3.xhtml");
     assert!(third.contains("width=842, height=595"), "{third}");
     assert!(text(&files, "OEBPS/text/page1.xhtml").contains("width=595, height=842"));

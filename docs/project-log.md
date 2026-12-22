@@ -4350,6 +4350,50 @@ paragraph, and objects on a second page.
 
 ### 2026-12-22
 
+#### Kept all of a table and of its cells in the spreadsheets of Desk (T188, T193, S188, S193) (#509)
+
+##### What this changes
+
+A spreadsheet of Desk Tables keeps all that its tables and texts have when it is saved and opened again.
+
+- A table on a sheet lost its lock, its title and caption, its link, and the lines joined to it. The file has them now, on a shape without a look that stands for the table. Another program shows the title and the caption as text.
+- The pictures, shapes and equations in a cell, or in the text of a box or a shape, were gone when the spreadsheet opened. They stay.
+- A spreadsheet of another program that has comments says in Document Warnings how many were left out. Before, it said nothing.
+- The names that join text boxes, and shapes with lines, are the same each time a file is saved.
+
+Desk Slides lost nothing. This closes the rows about the ODF of Desk in phase C1.
+
+##### Inventory rows and decisions
+
+- Done: T188, T193, S188 and S193.
+- D-009: standard ODF first. The shape is a standard `draw:rect`, and no new extension was needed.
+
+##### Decisions assumed
+
+None.
+
+##### How it was tested
+
+- Each of the 105 tests of ODT files now also saves its document as a slide and as a sheet, and compares every object with that of the page. This found the losses.
+- A new test of a table with a lock, a title, a caption, a link, a shape in a cell and a line joined to it, and one of a table that is turned. The first failed before the fix.
+- The four files that the tests of spreadsheets and presentations write are valid by the schema of ODF 1.3.
+- The reader was fuzzed with about 100,000 files, with two new seeds. The first run found the names that changed, in a text document too.
+- The tests of `desk-odf`, `desk-model` and `desk-filters` pass, with Clippy at `-D warnings`. The interface tests `keeps`, `tables` and `files` pass.
+- Local review of every file, and a security review. The trust boundary is the file that is opened: the limits of sheets, tables and cells stay as they were.
+- Not checked: the Mac was not connected. This change has no counterpart to compare in iWork, as it is about the files of Desk.
+
+##### Risk of merging
+
+Medium. The tables of every spreadsheet are now read by the code that reads those of a text document. Files saved before open as they did.
+
+##### Left undone
+
+- Comments in a spreadsheet stay in B-169, phase C3, with T092 and T174: the model of a spreadsheet has no place for them yet.
+
+##### Records updated
+
+`docs/inventory`, `docs/backlog/deferred.tsv`, `docs/odf-extensions.md`, `corpus/code-validation.tsv`, `docs/dashboard/reviews.tsv`, and the records of the pull request before.
+
 #### Gave the three apps Reduce File Size, and kept movies out of the disk in the clear (SF-17) (#508)
 
 ##### What this changes

@@ -230,6 +230,9 @@ impl ExportPassword {
     pub fn new(list: &gtk::ListBox) -> Self {
         let switch = adw::SwitchRow::builder()
             .title(tr("Require _Password to Open"))
+            .subtitle(tr(
+                "The file opens only with this password, which cannot be recovered",
+            ))
             .use_underline(true)
             .build();
         let password = password_row(&tr("_Password"));
@@ -255,24 +258,13 @@ impl ExportPassword {
         !self.switch.is_active() || can_set(None, "", &self.password.text(), &self.verify.text())
     }
 
-    /// Turns `response` of `dialog` on only while the rows are valid.
-    pub fn enable_when_valid(&self, dialog: &adw::AlertDialog, response: &'static str) {
-        let rows = Rc::new(Self {
-            switch: self.switch.clone(),
-            password: self.password.clone(),
-            verify: self.verify.clone(),
-        });
-        let weak = dialog.downgrade();
-        let update = move || {
-            if let Some(dialog) = weak.upgrade() {
-                dialog.set_response_enabled(response, rows.valid());
-            }
-        };
-        let on_switch = update.clone();
+    /// Calls `changed` when what the rows ask for changes.
+    pub fn connect_changed(&self, changed: impl Fn() + Clone + 'static) {
+        let on_switch = changed.clone();
         self.switch.connect_active_notify(move |_| on_switch());
         for row in [&self.password, &self.verify] {
-            let update = update.clone();
-            row.connect_changed(move |_| update());
+            let changed = changed.clone();
+            row.connect_changed(move |_| changed());
         }
     }
 

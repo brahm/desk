@@ -119,6 +119,7 @@ fn epub(
         } else {
             EpubLayout::Reflowable
         },
+        two_pages: settings.two_pages,
         category: settings.category.clone(),
         language: settings.language.clone(),
         use_toc: settings.use_toc,

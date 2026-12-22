@@ -4,10 +4,8 @@
 //! Export to PDF and Word and print, from the window (W031, W034, W172,
 //! W173).
 //!
-//! Pages 15.4 exports from one dialog, File > Export To, with a tab for
-//! each format; the PDF tab takes the Image Quality, Include comments and
-//! a password. Desk asks the same in a dialog of its own before the Save
-//! dialog of GNOME. Print uses the print dialog of GNOME, with a tab of
+//! What an export asks is in [`crate::export_dialog`]; the Save dialog
+//! and what the files hold are here. Print uses the print dialog of GNOME, with a tab of
 //! the document for Print comments and Print page backgrounds, as the
 //! Pages section of the print dialog of macOS has them (EXP-03, EXP-04).
 //! Both draw the same sheets (`desk_render::sheets`), so that a PDF and
@@ -39,10 +37,10 @@ pub enum ImageQuality {
 
 impl ImageQuality {
     /// Every quality, in the order of the menu.
-    const ALL: [Self; 3] = [Self::Good, Self::Better, Self::Best];
+    pub const ALL: [Self; 3] = [Self::Good, Self::Better, Self::Best];
 
     /// Its name in the menu.
-    fn label(self) -> String {
+    pub fn label(self) -> String {
         match self {
             Self::Good => tr("Good"),
             Self::Better => tr("Better"),
@@ -134,230 +132,12 @@ pub fn pdf_bytes(
         .map_err(|e| e.to_string())
 }
 
-/// Asks how to export a PDF, then where, and calls `chosen` with both,
-/// and the password to open it when one is asked for (EXP-08). The
-/// comments are offered only when the document has some.
-pub fn ask_pdf(
-    window: &gtk::Window,
-    has_comments: bool,
-    folder: Option<&Path>,
-    stem: &str,
-    chosen: impl Fn(PdfOptions, Option<String>, PathBuf) + 'static,
-) {
-    let dialog = adw::AlertDialog::new(Some(&tr("Export to PDF")), None);
-    let list = gtk::ListBox::builder()
-        .selection_mode(gtk::SelectionMode::None)
-        .css_classes(["boxed-list"])
-        .build();
-    let qualities = gtk::StringList::new(&[]);
-    for quality in ImageQuality::ALL {
-        qualities.append(&quality.label());
-    }
-    let quality = adw::ComboRow::builder()
-        .title(tr("_Image Quality"))
-        .use_underline(true)
-        .model(&qualities)
-        .selected(2)
-        .build();
-    list.append(&quality);
-    let comments = adw::SwitchRow::builder()
-        .title(tr("Include _Comments"))
-        .use_underline(true)
-        .sensitive(has_comments)
-        .build();
-    list.append(&comments);
-    let password = crate::password::ExportPassword::new(&list);
-    dialog.set_extra_child(Some(&list));
-    dialog.add_response("cancel", &tr("_Cancel"));
-    dialog.add_response("export", &tr("_Export…"));
-    dialog.set_response_appearance("export", adw::ResponseAppearance::Suggested);
-    dialog.set_default_response(Some("export"));
-    dialog.set_close_response("cancel");
-    password.enable_when_valid(&dialog, "export");
-    let window_for_save = window.clone();
-    let folder = folder.map(Path::to_owned);
-    let stem = stem.to_owned();
-    let chosen = Rc::new(chosen);
-    dialog.connect_response(None, move |_, response| {
-        // A password asked for but not typed twice never becomes an
-        // export without one.
-        if response != "export" || !password.valid() {
-            return;
-        }
-        let password = password.password();
-        let options = PdfOptions {
-            quality: ImageQuality::ALL
-                .get(quality.selected() as usize)
-                .copied()
-                .unwrap_or_default(),
-            comments: comments.is_active(),
-        };
-        let chosen = chosen.clone();
-        ask_file(
-            &window_for_save,
-            PDF,
-            folder.as_deref(),
-            &stem,
-            move |path| {
-                chosen(options, password.clone(), path);
-            },
-        );
-    });
-    dialog.present(Some(window));
-}
-
-/// What the EPUB export offers before it asks: the title, the author and
-/// the language that the document gives, whether it is a page layout
-/// document, which only a fixed layout holds, and whether it has styles
-/// that a table of contents lists.
-pub struct EpubDefaults {
-    /// The title.
-    pub title: String,
-    /// The author.
-    pub author: String,
-    /// The language, as a BCP 47 tag.
-    pub language: String,
-    /// Whether it is a page layout document.
-    pub page_layout: bool,
-    /// Whether its tables of contents list styles.
-    pub has_toc: bool,
-}
-
-/// Asks how to export an EPUB, as the EPUB tab of Export To of Pages 15.4
-/// does (EXP-09): the title, the author, the cover, the layout, and in
-/// Advanced Options the category, the language, the table of contents
-/// and the fonts; then a picture for the cover when one is chosen, then
-/// where to save, and calls `chosen` with all of it.
-pub fn ask_epub(
-    window: &gtk::Window,
-    defaults: EpubDefaults,
-    folder: Option<&Path>,
-    stem: &str,
-    chosen: impl Fn(crate::EpubSettings, PathBuf) + 'static,
-) {
-    let dialog = adw::AlertDialog::new(Some(&tr("Export to EPUB")), None);
-    let list = gtk::ListBox::builder()
-        .selection_mode(gtk::SelectionMode::None)
-        .css_classes(["boxed-list"])
-        .build();
-    let title = adw::EntryRow::builder()
-        .title(tr("_Title"))
-        .use_underline(true)
-        .text(&defaults.title)
-        .build();
-    list.append(&title);
-    let author = adw::EntryRow::builder()
-        .title(tr("_Author"))
-        .use_underline(true)
-        .text(&defaults.author)
-        .build();
-    list.append(&author);
-    let covers = gtk::StringList::new(&[]);
-    for cover in [tr("None"), tr("First Page"), tr("Picture…")] {
-        covers.append(&cover);
-    }
-    let cover = adw::ComboRow::builder()
-        .title(tr("_Cover"))
-        .use_underline(true)
-        .model(&covers)
-        .selected(1)
-        .build();
-    list.append(&cover);
-    let layouts = gtk::StringList::new(&[]);
-    for layout in [tr("Reflowable"), tr("Fixed Layout")] {
-        layouts.append(&layout);
-    }
-    // A page layout document has no text that flows.
-    let layout = adw::ComboRow::builder()
-        .title(tr("_Layout"))
-        .use_underline(true)
-        .model(&layouts)
-        .selected(u32::from(defaults.page_layout))
-        .sensitive(!defaults.page_layout)
-        .build();
-    list.append(&layout);
-    let advanced = adw::ExpanderRow::builder()
-        .title(tr("Advanced Options"))
-        .build();
-    let category = adw::EntryRow::builder()
-        .title(tr("Cate_gory"))
-        .use_underline(true)
-        .build();
-    advanced.add_row(&category);
-    let language = adw::EntryRow::builder()
-        .title(tr("_Language"))
-        .use_underline(true)
-        .text(&defaults.language)
-        .build();
-    advanced.add_row(&language);
-    let toc = adw::SwitchRow::builder()
-        .title(tr("Use _Table of Contents"))
-        .subtitle(tr(
-            "The contents of the book list the styles of the table of contents",
-        ))
-        .use_underline(true)
-        .active(defaults.has_toc)
-        .sensitive(defaults.has_toc)
-        .build();
-    advanced.add_row(&toc);
-    let fonts = adw::SwitchRow::builder()
-        .title(tr("Embed _Fonts"))
-        .use_underline(true)
-        .build();
-    advanced.add_row(&fonts);
-    list.append(&advanced);
-    dialog.set_extra_child(Some(&list));
-    dialog.add_response("cancel", &tr("_Cancel"));
-    dialog.add_response("export", &tr("_Export…"));
-    dialog.set_response_appearance("export", adw::ResponseAppearance::Suggested);
-    dialog.set_default_response(Some("export"));
-    dialog.set_close_response("cancel");
-    let window_for_save = window.clone();
-    let folder = folder.map(Path::to_owned);
-    let stem = stem.to_owned();
-    let chosen = Rc::new(chosen);
-    dialog.connect_response(None, move |_, response| {
-        if response != "export" {
-            return;
-        }
-        let settings = crate::EpubSettings {
-            title: title.text().trim().to_owned(),
-            author: author.text().trim().to_owned(),
-            first_page_cover: cover.selected() == 1,
-            cover: None,
-            fixed: layout.selected() == 1,
-            category: category.text().trim().to_owned(),
-            language: language.text().trim().to_owned(),
-            use_toc: toc.is_active(),
-            embed_fonts: fonts.is_active(),
-        };
-        let save = {
-            let window = window_for_save.clone();
-            let folder = folder.clone();
-            let stem = stem.clone();
-            let chosen = chosen.clone();
-            move |settings: crate::EpubSettings| {
-                ask_file(&window, EPUB, folder.as_deref(), &stem, move |path| {
-                    chosen(settings, path);
-                });
-            }
-        };
-        if cover.selected() == 2 {
-            ask_cover(&window_for_save, folder.as_deref(), move |picture| {
-                save(crate::EpubSettings {
-                    cover: Some(picture),
-                    ..settings.clone()
-                });
-            });
-        } else {
-            save(settings);
-        }
-    });
-    dialog.present(Some(window));
-}
-
 /// Asks for the picture of the cover of a book, PNG or JPEG.
-fn ask_cover(window: &gtk::Window, folder: Option<&Path>, chosen: impl FnOnce(Vec<u8>) + 'static) {
+pub fn ask_cover(
+    window: &gtk::Window,
+    folder: Option<&Path>,
+    chosen: impl FnOnce(Vec<u8>) + 'static,
+) {
     let filter = gtk::FileFilter::new();
     filter.set_name(Some(&tr("Pictures")));
     filter.add_mime_type("image/png");
@@ -522,53 +302,6 @@ pub fn docx_bytes(
     with_pictures(editor, |document, pictures, _| {
         write(document, pictures, password)
     })
-}
-
-/// Asks whether a Word document takes a password to open, as the Word tab
-/// of Export To of Pages 15.4 does (EXP-08), then where to save, and
-/// calls `chosen` with both.
-pub fn ask_word(
-    window: &gtk::Window,
-    folder: Option<&Path>,
-    stem: &str,
-    chosen: impl Fn(Option<String>, PathBuf) + 'static,
-) {
-    let dialog = adw::AlertDialog::new(Some(&tr("Export to Word")), None);
-    let list = gtk::ListBox::builder()
-        .selection_mode(gtk::SelectionMode::None)
-        .css_classes(["boxed-list"])
-        .build();
-    let password = crate::password::ExportPassword::new(&list);
-    dialog.set_extra_child(Some(&list));
-    dialog.add_response("cancel", &tr("_Cancel"));
-    dialog.add_response("export", &tr("_Export…"));
-    dialog.set_response_appearance("export", adw::ResponseAppearance::Suggested);
-    dialog.set_default_response(Some("export"));
-    dialog.set_close_response("cancel");
-    password.enable_when_valid(&dialog, "export");
-    let window_for_save = window.clone();
-    let folder = folder.map(Path::to_owned);
-    let stem = stem.to_owned();
-    let chosen = Rc::new(chosen);
-    dialog.connect_response(None, move |_, response| {
-        // A password asked for but not typed twice never becomes an
-        // export without one.
-        if response != "export" || !password.valid() {
-            return;
-        }
-        let password = password.password();
-        let chosen = chosen.clone();
-        ask_file(
-            &window_for_save,
-            WORD,
-            folder.as_deref(),
-            &stem,
-            move |path| {
-                chosen(password.clone(), path);
-            },
-        );
-    });
-    dialog.present(Some(window));
 }
 
 /// The document as an EPUB book (W032, W174), written by `write`: what a

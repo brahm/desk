@@ -119,6 +119,20 @@ fn known_languages() -> Vec<(&'static Words, String)> {
     all
 }
 
+/// The codes and the names of the languages Desk has the words of.
+pub fn names() -> Vec<(&'static str, String)> {
+    known_languages()
+        .into_iter()
+        .map(|(words, name)| (words.code, name))
+        .collect()
+}
+
+/// The language of the system, which a document that names none follows.
+pub fn system_language() -> Language {
+    let (language, region) = parts(&system());
+    tag(language, region)
+}
+
 /// The regions Desk knows, by their names in the interface.
 fn known_regions() -> Vec<(&'static Place, String)> {
     let mut all: Vec<_> = REGIONS.iter().map(|r| (r, region_name(r))).collect();
