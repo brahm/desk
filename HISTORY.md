@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Started phase C2: its plan, and a screen reader no longer ends Desk Writer (#526)
 * Closed phase C1: the shell, the documents and the commands (#525)
 * Fixed what the two audits of phase C1 found (D-037) (#524)
 * Added the scenes the mockups lacked, which the maker approved (B-181) (#523)
