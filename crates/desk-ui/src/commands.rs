@@ -131,6 +131,8 @@ pub struct State {
     /// The text at the selection sets attributes over its character
     /// style, or over none.
     pub text_overrides: bool,
+    /// An object with text is selected.
+    pub object_text: bool,
 }
 
 /// What must hold for a command to run, over the [`State`] (B-168 AC-9).
@@ -216,6 +218,9 @@ pub enum When {
     /// The text sets attributes over its character style: the + of
     /// Character Styles, which has nothing to keep otherwise.
     TextOverrides,
+    /// The cursor is in text, or an object with text is selected: Fonts
+    /// and Colors, which open on the rows of the Inspector for that text.
+    Letters,
 }
 
 impl When {
@@ -255,6 +260,7 @@ impl When {
             When::NoTemplates => !state.templates,
             When::MergeFields => state.merge_fields,
             When::TextOverrides => state.text_overrides,
+            When::Letters => state.in_text || state.object_text,
         }
     }
 }
@@ -552,7 +558,8 @@ pub const SHARED: &[Command] = &[
         Panes,
         Pages,
     )
-    .label(n_("_Colors…")),
+    .label(n_("_Colors…"))
+    .when(When::Letters),
     Command::run(
         "win.function-browser",
         n_("Show the functions"),
@@ -1209,7 +1216,7 @@ pub const SHARED: &[Command] = &[
     Command::menu("win.field-merge-sender", n_("Use as _Sender Field")),
     Command::menu("win.field-merge-own-card", n_("Fill With _My Card")),
     Command::menu("win.field-merge-single-line", n_("Single _Line Address")),
-    Command::menu("win.fonts", n_("_Fonts…")),
+    Command::menu("win.fonts", n_("_Fonts…")).when(When::Letters),
     Command::menu("win.phonetic-guide", n_("P_honetic Guide Text…")).when(When::Text),
     Command::menu(
         "win.remove-phonetic-guide",

@@ -2329,6 +2329,7 @@ impl DocumentWindow {
             // shortcut: reads every run of the selection, linear, keep a
             // flag of the edits once a long selection makes typing slow.
             text_overrides: state.objects == 0 && editor.overrides().text,
+            object_text: editor.selected_objects_have_text(),
             ..state
         })
     }
