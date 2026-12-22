@@ -108,6 +108,41 @@ impl Document {
         document
     }
 
+    /// Makes a presentation of a page layout document that a reader
+    /// built, one slide for each of `slides`, in order: its notes, and
+    /// whether the presentation skips it (SF-13). The document has as
+    /// many pages, one for each slide; with no slides it has one, blank.
+    /// Another document is left as it is.
+    pub fn into_presentation(mut self, slides: &[(String, bool)]) -> Self {
+        if !matches!(self.container, Container::Pages(_)) {
+            return self;
+        }
+        let mut kept: imbl::Vector<Slide> = slides
+            .iter()
+            .map(|(notes, skipped)| Slide {
+                id: self.new_id(),
+                notes: notes.clone(),
+                skipped: *skipped,
+            })
+            .collect();
+        if kept.is_empty() {
+            kept.push_back(Slide::new(self.new_id()));
+        }
+        let mut pages = match self.container {
+            Container::Pages(pages) => pages,
+            other => {
+                self.container = other;
+                return self;
+            }
+        };
+        pages.page.layout_pages = Some(kept.len() as u32);
+        self.container = Container::Slides(Presentation {
+            pages,
+            slides: kept,
+        });
+        self
+    }
+
     /// Whether the document is a presentation.
     pub fn is_presentation(&self) -> bool {
         matches!(self.container, Container::Slides(_))

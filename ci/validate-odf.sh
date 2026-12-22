@@ -10,15 +10,20 @@
 #
 # The schemas come from the ODF Toolkit validator on Maven Central, at a
 # pinned version and checksum, since the OASIS site rate limits and
-# blocks automated downloads. Only the schema files are taken from it;
-# nothing in it runs. It needs Jing, curl and unzip, which
-# ci/setup-env.sh installs.
+# blocks automated downloads. Maven Central refuses the machines of the
+# CI too at times (429), so Google's mirror of it comes next. Only the
+# schema files are taken from the validator; nothing in it runs. It needs
+# Jing, curl and unzip, which ci/setup-env.sh installs.
 
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
 validator=odfvalidator-0.13.0-jar-with-dependencies.jar
-validator_url=https://repo1.maven.org/maven2/org/odftoolkit/odfvalidator/0.13.0/$validator
+validator_path=org/odftoolkit/odfvalidator/0.13.0/$validator
+mavens=(
+    https://repo1.maven.org/maven2
+    https://maven-central.storage-download.googleapis.com/maven2
+)
 validator_sha256=5684feec5cbdcd5783998978c096ac9ccea53a454e2d6ae803ce482d2336d1dc
 schema_sha256='40bad03efdbb02825230d357da0aa6ac679934c5bf56c6281752c0c24d58e4e6  OpenDocument-v1.3-schema.rng
 8aee71f03484be112af972d622cc9031280c007b0a454ae8815e8e333c9bdd17  OpenDocument-v1.3-manifest-schema.rng'
@@ -28,8 +33,10 @@ if ! (cd "$schemas" 2>/dev/null && sha256sum --check --quiet <<<"$schema_sha256"
     echo "Fetching the ODF 1.3 schemas"
     download=$(mktemp -d)
     trap 'rm -rf "$download"' EXIT
-    curl --fail --silent --show-error --location --retry 3 \
-        --output "$download/$validator" "$validator_url"
+    for maven in "${mavens[@]}"; do
+        curl --fail --silent --show-error --location --retry 3 \
+            --output "$download/$validator" "$maven/$validator_path" && break
+    done
     sha256sum --check --quiet <<<"$validator_sha256  $download/$validator"
     mkdir -p "$schemas"
     unzip -q -o -j "$download/$validator" \
@@ -57,7 +64,7 @@ done
 status=0
 count=0
 extended=0
-for file in "$out"/files/*.odt "$out"/files/*.ods; do
+for file in "$out"/files/*.odt "$out"/files/*.ods "$out"/files/*.odp; do
     [[ -e $file ]] || continue
     name=$(basename "$file")
     dir=$out/unpacked/${name%.*}

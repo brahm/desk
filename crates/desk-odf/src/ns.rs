@@ -30,6 +30,8 @@ pub const MANIFEST: &str = "urn:oasis:names:tc:opendocument:xmlns:manifest:1.0";
 pub const TABLE: &str = "urn:oasis:names:tc:opendocument:xmlns:table:1.0";
 /// `draw:`.
 pub const DRAW: &str = "urn:oasis:names:tc:opendocument:xmlns:drawing:1.0";
+/// `presentation:`, of the slides of a presentation.
+pub const PRESENTATION: &str = "urn:oasis:names:tc:opendocument:xmlns:presentation:1.0";
 /// `config:`, in `settings.xml`.
 pub const CONFIG: &str = "urn:oasis:names:tc:opendocument:xmlns:config:1.0";
 

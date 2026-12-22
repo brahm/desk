@@ -52,6 +52,7 @@ pub mod ns;
 mod package;
 mod read;
 mod sheet;
+mod slides;
 mod table;
 mod text;
 mod units;
@@ -69,14 +70,16 @@ pub use error::OdfError;
 pub use formula::{FORMULA_TYPE, MATHML, read_formula};
 pub use package::{
     MAX_STREAM, MEDIA_TYPE, SPREADSHEET_TEMPLATE_TYPE, TEMPLATE_MEDIA_TYPE, THUMBNAIL, is_template,
-    read_ods_document, read_odt, thumbnail, thumbnail_at, write_ods_with_thumbnail, write_odt,
-    write_odt_with_thumbnail, write_ots_with_thumbnail, write_ott_with_thumbnail,
+    read_odp_document, read_ods_document, read_odt, thumbnail, thumbnail_at,
+    write_odp_with_thumbnail, write_ods_with_thumbnail, write_odt, write_odt_with_thumbnail,
+    write_otp_with_thumbnail, write_ots_with_thumbnail, write_ott_with_thumbnail,
 };
 pub use read::read_streams;
 pub use sheet::{
     MAX_SHEET_ROWS, MAX_SHEETS, NamedRange, SPREADSHEET_TYPE, Sheet, SheetBody, read_ods,
     read_sheets,
 };
+pub use slides::{MAX_SLIDES, PRESENTATION_TEMPLATE_TYPE, PRESENTATION_TYPE, SlideBody};
 
 /// The date written for a tracked change whose date is not known, as
 /// ODF needs one: the epoch, which readers take as unknown.

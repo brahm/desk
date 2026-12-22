@@ -4350,6 +4350,78 @@ paragraph, and objects on a second page.
 
 ### 2026-12-21
 
+#### Saved and read spreadsheets as ODS (SF-13) (#500)
+
+##### What this changes
+
+Desk Tables could not save. Its documents have been documents of `desk-model` since part 9, so the writer and the reader of ODT now take them too. Only the body differs.
+
+- Each sheet is a `table:table`. Its grid holds the tables of Desk one below the other, with an empty row between two. Each table has a named range with its name.
+- Charts, shapes and pictures go in the `table:shapes` of the sheet.
+- The named range keeps what only Desk has of a table: `desk:table`, `desk:x`, `desk:y` and `desk:z-index`. The new section of `docs/odf-extensions.md` describes them.
+- A file of another program opens too. The cells each sheet uses become one table at its top left, as Numbers opens a spreadsheet of Excel.
+- At most 10,000 sheets are read, as LibreOffice opens, and at most 10,000 tables of Desk. The rest are counted as left out.
+- `read_odt` now refuses a spreadsheet, and `read_ods` refuses a text.
+- `read_ods_logged` says what was left out, for the Warnings window: the sheets past the most read, the rows with data past the 10,000 a table reads, and the cells with content outside the tables of Desk that another program added.
+
+The new spec `docs/specs/SF-13-life-of-a-document.md` covers part 10 of C1 in four pull requests. This is the first.
+
+##### Inventory rows and decisions
+
+- SF-13, AC-1, AC-2, AC-3, AC-6 and AC-8 for ODS.
+- D-095 (assumed), below.
+- Security register: S-026 and S-027, both fixed here.
+
+##### Decisions assumed
+
+D-095: the tables of a sheet are named ranges stacked in its grid, and a foreign sheet becomes one table. Other programs then see every cell, and no two tables share a cell of the grid, whatever their places on the canvas. This follows standard ODF first (D-009).
+
+##### How it was tested
+
+- `crates/desk-filters/tests/ods.rs`, 12 tests:
+  - a spreadsheet comes back as it was saved;
+  - the grid and the named ranges;
+  - a foreign sheet;
+  - the formats are not mixed;
+  - the password and the most sheets;
+  - the fuzz invariant cycle;
+  - many ranges over one grid within the budget;
+  - a range finds its sheet by the name in the file;
+  - ranges past the used columns pay for their tables;
+  - cells outside the tables are said to be left out;
+  - many small ranges pay for their tables;
+  - rows past the most read are said to be left out.
+- `sf13_ac3_a_text_read_by_a_reader_becomes_a_spreadsheet` in `desk-model` names 10,000 sheets.
+- The tests of `desk-odf`, `desk-model` and `desk-filters` pass. clippy with `-D warnings` is clean on the three.
+- `ci/validate-odf.sh` now also checks the ODS files the tests write: all 245 documents are valid ODF 1.3.
+- The fuzz target `odt_import` reads spreadsheets too. It builds.
+- `KIT_ONLY=1 scripts/check-all.sh` passes.
+- Local review on 19 of 19 files, and a security review. The ODS file read from disk is the trust boundary. Four findings, all fixed, and four more from the automatic review, fixed too:
+  - S-026, medium: a range copy budget.
+  - S-027, medium: linear naming of many sheets.
+  - Low: the sheet of a range was found by the name in the document; the fix has a test that failed first.
+  - Low: the new module of `desk-filters` said MPL-2.0; it now has the licence of its crate.
+  - High (automatic review): a range past the used columns paid one cell for a table of many rows. Each range now pays rows by columns. The test failed first.
+  - Medium (automatic review): cells outside the tables of Desk were dropped without a word. They are now counted for the Warnings window.
+  - Medium (automatic review): many small ranges could make hundreds of thousands of tables. At most 10,000 are read. The test failed first.
+  - Medium (automatic review): rows with data past the 10,000 a table reads were lost without a word. They are now counted for the Warnings window.
+- The three new sentences of the Warnings window are translated in the 39 languages.
+
+##### Risk of merging
+
+Low. No app calls the new writers yet; part 3 connects them. ODT output is unchanged: `write_table` now goes through `write_table_with`, and the ODT tests pass.
+
+##### Left undone
+
+- ODP: the next pull request, already written (SF-13 part 2).
+- The window of Desk Tables and Desk Slides (Open, saving, versions) and B-198: SF-13 part 3.
+- The chooser and the templates: SF-13 part 4.
+- Text in cells and comments of sheets come with phase C3 (B-169), as the spec says.
+
+##### Records updated
+
+`docs/decisions.md` (D-095), `docs/odf-extensions.md`, `docs/specs/SF-13-life-of-a-document.md`, `docs/security/findings.tsv`, `docs/dashboard/reviews.tsv`, `po/`.
+
 #### Gave Desk Tables the context menu of its mockup (B-249, D-094) (#499)
 
 ##### What this changes

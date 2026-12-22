@@ -114,7 +114,7 @@ fn model_border(b: Option<odf::Border>) -> Option<Border> {
     }
 }
 
-fn text_paragraphs(text: &str) -> Vec<odf::Paragraph> {
+pub(crate) fn text_paragraphs(text: &str) -> Vec<odf::Paragraph> {
     if text.is_empty() {
         return Vec::new();
     }

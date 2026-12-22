@@ -3812,6 +3812,20 @@ pub(super) fn export_objects(exporter: &mut Exporter<'_>, out: &mut odf::TextDoc
         drawn.z_index = Some(z as u32);
         nested.fill(exporter, &mut drawn);
         let drawn = exporter.captioned(object, drawn);
+        // On its slide, in a presentation, which has no text and writes
+        // nothing off its slides (SF-13).
+        let drawn = if out.slides.is_some() {
+            let page = match object.anchor {
+                Anchor::Page(page) => page,
+                _ => 0,
+            };
+            match super::slides::on_slide(out, page, drawn) {
+                Some(drawn) => drawn,
+                None => continue,
+            }
+        } else {
+            drawn
+        };
         match at.and_then(|i| out.body.get_mut(i)) {
             Some(paragraph) => paragraph.frames.push(drawn),
             None => out.page_objects.push(drawn),

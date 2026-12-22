@@ -46,6 +46,7 @@ fn root(w: &mut Writer, name: &'static str) {
         .attr("xmlns:xlink", ns::XLINK)
         .attr("xmlns:table", ns::TABLE)
         .attr("xmlns:chart", ns::CHART)
+        .attr("xmlns:presentation", ns::PRESENTATION)
         .attr("xmlns:desk", ns::DESK)
         .attr("office:version", VERSION);
 }
@@ -76,8 +77,20 @@ pub fn write_streams(document: &TextDocument) -> Streams {
     for style in &document.section_styles {
         write_section_style(&mut w, style);
     }
+    if document
+        .slides
+        .as_ref()
+        .is_some_and(|s| s.iter().any(|s| s.hidden))
+    {
+        crate::slides::write_hidden_style(&mut w);
+    }
     w.end();
     w.start("office:body");
+    if let Some(slides) = &document.slides {
+        crate::slides::write_presentation(&mut w, slides, &write_paragraph);
+        w.end().end();
+        return finish_streams(document, &fonts, w.finish());
+    }
     if let Some(sheets) = &document.sheets {
         crate::sheet::write_spreadsheet(&mut w, sheets, &document.named_ranges, &write_paragraph);
         w.end().end();

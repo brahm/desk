@@ -95,6 +95,9 @@ pub struct TextDocument {
     /// The named ranges of a spreadsheet, of its
     /// `table:named-expressions`.
     pub named_ranges: Vec<crate::sheet::NamedRange>,
+    /// The slides of a presentation (ODP), in order, which its body holds
+    /// in place of text; none for another document.
+    pub slides: Option<Vec<crate::slides::SlideBody>>,
     /// The page templates of a page layout document, in
     /// `desk:page-templates` (W095, odf-extensions.md).
     pub page_templates: Vec<PageTemplate>,
