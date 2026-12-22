@@ -23,7 +23,7 @@ id	survey	status	phase	function	component	ok	gap	check	planned	mark	why	backlog	
 W001	pages	Done	B1	SF-07	Shell	5	0	0	0	refactor	Two Keyboard Shortcuts dialogs. Desk Tables and Desk Slides have no Help (B-138, B-154, B-165, B-168).	B-138 B-154 B-165 B-168	Menu bar
 W002	pages	Done	B1	SF-03	Shell	3	0	0	0	refactor	Two header bars. One header takes the buttons of the app from its profile (B-165).	B-165	Toolbar
 W003	pages	Done	B1	SF-05	Shell	0	0	0	0	refactor	The sidebar is shared. The Inspector is written twice, and that of Desk Slides shows the Document pane of Desk Writer (B-152). One Inspector takes its levels from the profile (B-165).	B-152 B-165	Format bar
-W004	pages	Done	B1	SF-05	Shell	3	2	0	0	refactor	The sidebar is shared. The Inspector is written twice, and that of Desk Slides shows the Document pane of Desk Writer (B-152). One Inspector takes its levels from the profile (B-165).	B-152 B-165 B-262	Inspector
+W004	pages	Done	B1	SF-05	Shell	5	0	0	0	refactor	The sidebar is shared. The Inspector is written twice, and that of Desk Slides shows the Document pane of Desk Writer (B-152). One Inspector takes its levels from the profile (B-165).	B-152 B-165	Inspector
 W005	pages	Done	B1	SF-39	Text	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Styles drawer
 W006	pages	Done	B1	SF-28	Canvas	2	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Media Browser 🌐💲 (in 15)
 W007	pages	Done	B1	SF-38	Text	10	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Colors / Fonts window
@@ -48,7 +48,7 @@ W025	pages	Done	done	SF-13	Documents	0	0	0	0	refactor	The three apps give their 
 W026	pages	Done	W5	SF-17	Documents	3	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Password
 W027	pages	Done	W5	SF-13	Documents	0	0	0	0	refactor	The three apps give their Opener over the formats of desk-filters::files (SF-13): ODT, ODS and ODP.	B-127 B-131 B-133 B-154 B-263	Lock document
 W028	pages	Done	C1	SF-13	Documents	0	0	0	0	refactor	The three apps give their Opener over the formats of desk-filters::files (SF-13): ODT, ODS and ODP.	B-127 B-131 B-133 B-154 B-263	Document information (author, title, keywords, comments)
-W029	pages	Done	W5	SF-18	Documents	8	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Reduce file size
+W029	pages	Done	W5	SF-18	Documents	9	1	0	0	adjust	Differ or are absent: PS-3283 The choices of the last time that a file was reduced; a cancelled dial.	B-268	Reduce file size
 W030	pages	Partial	W5	SF-68	Files	2	0	0	0	refactor	The conversions that every app needs are inside the modules of the formats of Desk Writer. They move to modules of their own, and the filters of spreadsheets and presentations add their container alone (B-171).	B-171	Open formats
 W031	pages	Done	W5	SF-15	Documents	0	0	0	0	review	The inventory asks for a second look: D-019.	B-172	Export
 W032	pages	Done	W5	SF-15	Documents	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	ePub
@@ -177,7 +177,7 @@ W171	pages	Done	done	SF-68	Files	0	0	0	0	refactor	The conversions that every app
 W172	pages	Done	W5	SF-15	Documents	2	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Export to Microsoft Office
 W173	pages	Done	W5	SF-15	Documents	9	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Export PDF
 W174	pages	Done	W5	SF-15	Documents	9	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Export EPUB
-T001	numbers	Partial	C1	SF-10	Commands	5	3	1	27	adjust	Differ or are absent: NS-0278 Numbers Help; NS-0281 What's New in Numbers; NS-1399 Open the Numbers User Guide.	B-138 B-144	Menu bar
+T001	numbers	Partial	T3	SF-10	Commands	5	3	1	27	adjust	Differ or are absent: NS-0278 Numbers Help; NS-0281 What's New in Numbers; NS-1399 Open the Numbers User Guide.	B-138 B-144	Menu bar
 T002	numbers	Done	B1	SF-03	Shell	14	1	0	0	refactor	Two header bars. One header takes the buttons of the app from its profile (B-165).	B-136 B-165	Toolbar
 T003	numbers	Done	B1	SF-05	Shell	3	0	0	0	refactor	The sidebar is shared. The Inspector is written twice, and that of Desk Slides shows the Document pane of Desk Writer (B-152). One Inspector takes its levels from the profile (B-165).	B-152 B-165	Format bar
 T004	numbers	Partial	T2	SF-67	Tables and Slides	2	0	0	0	review	The inventory asks for a second look: the window changes (D-008).	-	Formula bar
@@ -194,7 +194,7 @@ T016	numbers	Done	B1	SF-02	Shell	14	0	0	1	review	The inventory asks for a second
 T017	numbers	Done	B1	SF-02	Shell	1	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Dark mode
 T018	numbers	Done	B1	SF-06	Shell	4	3	0	0	refactor	One dialog switched by a flag. Desk Slides shows the settings of Desk Writer (B-153). The pages and rows of each app come from its profile (B-165). Five rows of Pages are absent (B-128).	B-128 B-136 B-153 B-165	Preferences
 T019	numbers	Done	B1	SF-09	Commands	8	0	0	0	refactor	Desk Tables changes its document outside desk-model, against the rule that every change is an operation with an inverse (docs/architecture.md, section 3; B-167, B-168).	B-167 B-168	Undo/redo
-T020	numbers	Done	C1	SF-14	Documents	0	1	0	15	refactor	The chooser, My Templates and the setting of New take the sections and the format of the app (SF-13 AC-12 to AC-14). Twenty rows of Pages differ or are absent (B-131); the templates come with W7, T5 (B-253) and S1 (B-252).	B-131 B-140 B-252 B-253	Template chooser 🌐💲 (in 15)
+T020	numbers	Done	T5	SF-14	Documents	0	1	0	15	refactor	The chooser, My Templates and the setting of New take the sections and the format of the app (SF-13 AC-12 to AC-14). Twenty rows of Pages differ or are absent (B-131); the templates come with W7, T5 (B-253) and S1 (B-252).	B-131 B-140 B-252 B-253	Template chooser 🌐💲 (in 15)
 T021	numbers	Done	C1	SF-14	Documents	0	3	0	1	refactor	The chooser, My Templates and the setting of New take the sections and the format of the app (SF-13 AC-12 to AC-14). Twenty rows of Pages differ or are absent (B-131); the templates come with W7, T5 (B-253) and S1 (B-252).	B-131 B-140 B-252 B-253	New spreadsheet always from the same template
 T022	numbers	Done	C1	SF-13	Documents	0	0	0	9	refactor	The three apps give their Opener over the formats of desk-filters::files (SF-13): ODT, ODS and ODP.	B-127 B-131 B-133 B-154 B-263	Save
 T023	numbers	Done	C1	SF-13	Documents	1	0	0	2	refactor	The three apps give their Opener over the formats of desk-filters::files (SF-13): ODT, ODS and ODP.	B-127 B-131 B-133 B-154 B-263	Rename from the window title
@@ -303,7 +303,7 @@ S013	keynote	Done	B1	SF-02	Shell	12	0	0	0	reusable	Every row of the survey that 
 S014	keynote	Done	B1	SF-02	Shell	1	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Dark mode
 S015	keynote	Partial	S4	SF-06	Shell	0	1	0	5	refactor	One dialog switched by a flag. Desk Slides shows the settings of Desk Writer (B-153). The pages and rows of each app come from its profile (B-165). Five rows of Pages are absent (B-128).	B-128 B-153 B-165	Preferences
 S016	keynote	Done	B1	SF-09	Commands	5	0	0	0	refactor	Desk Tables changes its document outside desk-model, against the rule that every change is an operation with an inverse (docs/architecture.md, section 3; B-167, B-168).	B-167 B-168	Undo/redo
-S017	keynote	Done	C1	SF-14	Documents	0	0	0	13	refactor	The chooser, My Templates and the setting of New take the sections and the format of the app (SF-13 AC-12 to AC-14). Twenty rows of Pages differ or are absent (B-131); the templates come with W7, T5 (B-253) and S1 (B-252).	B-131 B-252 B-253	Theme chooser 🌐💲 (in 15)
+S017	keynote	Done	S1	SF-14	Documents	0	0	0	13	refactor	The chooser, My Templates and the setting of New take the sections and the format of the app (SF-13 AC-12 to AC-14). Twenty rows of Pages differ or are absent (B-131); the templates come with W7, T5 (B-253) and S1 (B-252).	B-131 B-252 B-253	Theme chooser 🌐💲 (in 15)
 S020	keynote	Done	C1	SF-14	Documents	0	0	0	3	refactor	The chooser, My Templates and the setting of New take the sections and the format of the app (SF-13 AC-12 to AC-14). Twenty rows of Pages differ or are absent (B-131); the templates come with W7, T5 (B-253) and S1 (B-252).	B-131 B-252 B-253	New presentation always from the same theme
 S023	keynote	Done	C1	SF-13	Documents	0	0	0	8	refactor	The three apps give their Opener over the formats of desk-filters::files (SF-13): ODT, ODS and ODP.	B-127 B-131 B-133 B-154 B-263	Save
 S024	keynote	Done	C1	SF-13	Documents	0	0	0	2	refactor	The three apps give their Opener over the formats of desk-filters::files (SF-13): ODT, ODS and ODP.	B-127 B-131 B-133 B-154 B-263	Rename from the window title

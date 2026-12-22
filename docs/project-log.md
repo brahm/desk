@@ -4350,6 +4350,58 @@ paragraph, and objects on a second page.
 
 ### 2026-12-22
 
+#### Fixed what the two audits of phase C1 found (D-037) (#524)
+
+The two audits that close phase C1 read what the phase wrote. This change fixes what they found. `docs/audits/2026-12-22.md` lists it.
+
+What could lose work:
+
+- A file is open in one place. Opening it again shows the window it is in.
+- A file that another program changed is not saved over until the owner says so. What the other program wrote is kept as a version first.
+- A read-only file is not saved over: Save asks for another one.
+- A document opened by a link is saved in its file. The save put a new file in the place of the link.
+- Fewer rows in the Inspector take the last rows of the body. They took the footer first.
+- Delete Sheet takes the sheet in sight, after the menu of another sheet closed with nothing chosen.
+- Each app offers its own recovery drafts. Discard deleted those of the other two.
+
+And the rest:
+
+- A setting changed in one app is not undone by another that was open.
+- S-028 and S-029, resource handling in `crates/desk-filters` and `crates/desk-ooxml`.
+- Three functions and constants that nothing used are gone.
+
+##### Inventory rows and decisions
+
+- No row changes. The specification SF-13 has three more criteria, AC-15 to AC-17.
+- B-266 and B-267 enter the backlog.
+
+##### Decisions assumed
+
+- D-108: a file is open in one place, and one that another program changed waits for the owner. A change is told by the size of the file and by its time, with two seconds of room.
+
+##### How it was tested
+
+- Each defect has its test: in `desk-table`, `desk-model`, `desk-ui`, `desk-filters` and `desk-ooxml`, and in `tests/ui/files.py` and `tests/ui/tables.py`.
+- All the tests of `desk-odf`, `desk-ooxml` and `desk-filters` pass, and the unit tests of `desk-ui`, `desk-tables`, `desk-slides` and `desk-writer`, with Clippy at `-D warnings`. The documentation builds without warnings.
+- The tests `files`, `keeps`, `windows`, `tables`, `rows` and `settings` of the interface pass here. The CI runs all of them.
+- Local review of every file: three findings of low severity, all fixed. The change that keeps a setting when its file cannot be written has no test, as the tests run with every right on the files.
+- The security audit was a quick one, of what the phase changed. One reader found and checked each point, so the check was not independent. The tests did not run in a sandbox without network.
+- The four new texts were translated by Claude, and no native speaker read them.
+
+##### Risk of merging
+
+Medium. Saving goes through one more check. A disk whose files change their time by more than two seconds, with no program writing them, would make Desk ask before it saves.
+
+##### Left undone
+
+- B-266, phase C4: the formulas of a table that is not the first of its sheet, for LibreOffice. Desk Tables types no formula before C4.
+- B-267, phase C6: find what a Word file names by an index.
+- The other findings of the security of ODF and Word files keep their rows and phases.
+
+##### Records updated
+
+`docs/audits/2026-12-22.md`, `docs/security`, `docs/backlog/deferred.tsv`, `docs/decisions.md`, `docs/specs/SF-13-life-of-a-document.md`, the message files, and the records of the pull request before.
+
 #### Added the scenes the mockups lacked, which the maker approved (B-181) (#523)
 
 The approved mockups had no scene of the dark style, of high contrast, or of the submenus of the main menu. They have now 15 more, five for each app, and Brahm approved them on 22 December.

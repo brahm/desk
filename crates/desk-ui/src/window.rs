@@ -4962,13 +4962,22 @@ impl DocumentWindow {
         let page = self.side.visible_child_name();
         let on = shown && page.as_deref() == Some("inspector");
         formatting::set_state(&self.actions, "inspector", on.to_variant());
-        for action in ["next-inspector-tab", "previous-inspector-tab"] {
-            self.enable(action, on);
-        }
+        self.sync_inspector_tabs();
         // Update of the paragraph style is worked out only while the
         // Inspector shows.
         if on {
             self.show_format();
+        }
+    }
+
+    /// Turns the next and the previous tab of the Inspector on while it
+    /// shows a level with more than one, as Pages does (PS-1313).
+    fn sync_inspector_tabs(&self) {
+        let on = self.split.shows_sidebar()
+            && self.side.visible_child_name().as_deref() == Some("inspector")
+            && self.inspector.has_other_tabs();
+        for action in ["next-inspector-tab", "previous-inspector-tab"] {
+            self.enable(action, on);
         }
     }
 

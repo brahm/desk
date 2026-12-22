@@ -298,6 +298,9 @@ def slides():
         level = next(n for n in walk(app.tree) if n.get_name() == "Document" and n.get_role() == Atspi.Role.RADIO_BUTTON)
         level.do_action(0)
         wait_for("the page of the Document level", lambda: app.shown("No Document Settings Yet"))
+        wait_for("a level with no tabs", lambda: not app.enabled("next-inspector-tab"))
+        check("a level of the Inspector with no other tab turns the two commands off (PS-1313, PS-1314)",
+              not app.enabled("previous-inspector-tab"))
         names = app.names()
         check("the Document level shows nothing of a document of text (KS-0210, KS-0612)",
               not names & {"Top Margin", "Headers", "Section", "Bookmarks", "Mail Merge"})
