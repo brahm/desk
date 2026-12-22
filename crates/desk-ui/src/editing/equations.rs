@@ -7,7 +7,7 @@
 
 use std::sync::Arc;
 
-use desk_model::{Anchor, Equation, Frame, Length, Object, ObjectKind, Story, Wrap};
+use desk_model::{Equation, Frame, Length, Object, ObjectKind, Story, Wrap};
 
 use gtk::prelude::*;
 
@@ -155,7 +155,7 @@ impl TextEditor {
             .edit("Insert Equation", |edit| {
                 let id = edit.new_id();
                 let mut object = Object::new(id, ObjectKind::Equation(Arc::new(equation)), frame);
-                object.anchor = Anchor::Page(page as u32);
+                object.anchor = edit.document().anchor_on(page);
                 object.wrap = Wrap::AboveAndBelow;
                 edit.add_object(object)?;
                 Ok(id)

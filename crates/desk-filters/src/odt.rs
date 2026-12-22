@@ -5326,11 +5326,12 @@ pub fn export(document: &Document) -> odf::TextDocument {
         },
         &mut out,
     );
-    // A presentation keeps its pages as slides, not as page breaks.
+    // A presentation keeps its pages as slides, not as page breaks, and a
+    // spreadsheet has none.
     if let Some(pages) = document
         .page_setup()
         .layout_pages
-        .filter(|_| out.slides.is_none())
+        .filter(|&pages| pages > 0 && out.slides.is_none())
     {
         page_layout_body(&mut out, &mut automatic, pages);
     }

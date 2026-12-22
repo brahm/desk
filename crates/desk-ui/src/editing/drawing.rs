@@ -13,8 +13,8 @@
 use std::sync::Arc;
 
 use desk_model::{
-    Anchor, Drawing, DrawingAnimation, DrawingTool, Edit, Frame, Length, ModelError, NewStroke,
-    NodeId, Object, ObjectKind, PathSegment, Rgba,
+    Drawing, DrawingAnimation, DrawingTool, Edit, Frame, Length, ModelError, NewStroke, NodeId,
+    Object, ObjectKind, PathSegment, Rgba,
 };
 use gtk::gdk;
 use gtk::prelude::*;
@@ -353,7 +353,7 @@ impl TextEditor {
                         ObjectKind::Drawing(Arc::new(drawing)),
                         Frame::from_pt(x, y, w, h),
                     );
-                    object.anchor = Anchor::Page(page as u32);
+                    object.anchor = edit.document().anchor_on(page);
                     edit.add_object(object)?;
                     Ok(id)
                 });

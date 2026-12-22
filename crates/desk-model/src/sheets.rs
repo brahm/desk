@@ -771,6 +771,15 @@ impl Document {
         }
     }
 
+    /// The anchor of what is fixed on the page, the slide or the sheet at
+    /// `index`, from 0, as the layout numbers them.
+    pub fn anchor_on(&self, index: usize) -> Anchor {
+        match self.sheets().and_then(|sheets| sheets.get(index)) {
+            Some(sheet) => Anchor::Sheet(sheet.id),
+            None => Anchor::Page(u32::try_from(index).unwrap_or(u32::MAX)),
+        }
+    }
+
     /// The objects fixed on a surface, from back to front. Those of a page
     /// are those fixed on it, not those that move with the text, whose
     /// page only the layout knows.

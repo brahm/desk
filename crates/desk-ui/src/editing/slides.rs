@@ -5,19 +5,7 @@
 //! a new slide, the presenter notes (KSLD-15) and skipping slides
 //! (KSLD-06), each as one action of the history.
 
-use std::rc::Rc;
-
-use desk_render::DisplayList;
-
 use super::TextEditor;
-
-/// The slides as they are kept and as they are drawn, to tell which one an
-/// undo changed.
-#[derive(Default)]
-pub(super) struct DrawnSlides {
-    kept: Vec<desk_model::Slide>,
-    drawn: Rc<Vec<DisplayList>>,
-}
 
 impl TextEditor {
     /// Whether the document is a presentation.
@@ -92,40 +80,6 @@ impl TextEditor {
     /// Adds a blank slide after the one shown and shows it (KSLD-01).
     pub fn new_slide(&self) {
         self.add_layout_page();
-    }
-
-    /// The slides of a presentation, to compare with what an undo leaves,
-    /// or none. The view has them drawn already.
-    pub(super) fn slides_drawn(&self) -> DrawnSlides {
-        let Some(kept) = Self::main_document(&self.state.borrow()).slides().cloned() else {
-            return DrawnSlides::default();
-        };
-        DrawnSlides {
-            kept: kept.into_iter().collect(),
-            drawn: self.view.drawn_pages(),
-        }
-    }
-
-    /// Shows the first slide that is not as it was in `before`. The slide
-    /// shown stays when it is one of those that changed in their places
-    /// (S001).
-    pub(super) fn show_changed_slide(&self, before: &DrawnSlides) {
-        if before.kept.is_empty() {
-            return;
-        }
-        let after = self.slides_drawn();
-        let changed = |slide: usize| {
-            before.kept.get(slide) != after.kept.get(slide)
-                || before.drawn.get(slide) != after.drawn.get(slide)
-        };
-        let (was, is) = (before.kept.len(), after.kept.len());
-        if was == is && changed(self.current_slide()) {
-            return;
-        }
-        // The last slide taken away leaves the one before it.
-        if let Some(slide) = (0..was.max(is)).find(|&slide| changed(slide)) {
-            self.view.turn_to(slide.min(is.saturating_sub(1)));
-        }
     }
 
     /// Changes the slides as one action, keeping what is selected.
@@ -243,6 +197,30 @@ mod tests {
             editor.go_to_page(0);
             editor.select_objects(vec![shape]);
             assert_eq!(view.current_page(), Some(2), "the shape selected");
+        });
+    }
+
+    /// AC-3 of docs/specs/B-170-one-surface.md.
+    #[test]
+    fn s048_a_copy_goes_on_the_slide_shown() {
+        crate::with_gtk(|| {
+            let (view, editor) = three_slides();
+            editor.go_to_page(0);
+            editor.insert_shape(crate::editing::NewShape::Rectangle);
+            editor.copy_objects();
+            editor.go_to_page(2);
+            assert!(editor.paste_objects());
+            assert_eq!(view.current_page(), Some(2));
+            let on = |slide: u32| {
+                let objects = editor.document();
+                let anchor = desk_model::Anchor::Page(slide);
+                objects
+                    .objects()
+                    .iter()
+                    .filter(|o| o.anchor == anchor)
+                    .count()
+            };
+            assert_eq!((on(0), on(1), on(2)), (1, 0, 1));
         });
     }
 }

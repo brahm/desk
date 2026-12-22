@@ -100,7 +100,7 @@ impl TextEditor {
                         let dx = Length::from_pt(f64::from(placed.x)) - object.frame.x;
                         let dy = Length::from_pt(f64::from(placed.y)) - object.frame.y;
                         let mut fixed = desk_model::translated(object, dx, dy);
-                        fixed.anchor = Anchor::Page(on as u32);
+                        fixed.anchor = state.editor.document().anchor_on(on);
                         fixed
                     }
                     _ => object.clone(),
@@ -328,7 +328,11 @@ impl TextEditor {
             self.paste_in_story(copied);
             return;
         }
-        let cursor = (!self.has_selected_objects() && self.story().is_none())
+        // Without body text there is no cursor, and what is pasted goes on
+        // the slide, the sheet or the page shown.
+        let in_body =
+            !self.is_page_layout() && !self.has_selected_objects() && self.story().is_none();
+        let cursor = in_body
             .then(|| {
                 let state = self.state.borrow();
                 super::at_spot(state.editor.document(), state.selection.ordered().0).ok()
@@ -346,8 +350,8 @@ impl TextEditor {
             .iter()
             .map(|object| {
                 let mut placed = desk_model::translated(object, offset, offset);
-                if let Anchor::Page(_) | Anchor::InText = object.anchor {
-                    placed.anchor = Anchor::Page(page as u32);
+                if let Anchor::Page(_) | Anchor::Sheet(_) | Anchor::InText = object.anchor {
+                    placed.anchor = self.state.borrow().editor.document().anchor_on(page);
                 }
                 placed
             })

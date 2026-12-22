@@ -219,6 +219,27 @@ pub fn place_alone(size: (f64, f64), zoom: f64, room: (f64, f64)) -> (PageRect, 
     (rect, area_width, area_height)
 }
 
+/// The room around what is on a sheet, in points, where the tabs of a
+/// table at its corner go.
+pub const SHEET_MARGIN: f64 = 18.0;
+
+/// A sheet shown alone, which has no edges: what is on it starts at the
+/// top left corner of an area with `room` to fill, and the size that the
+/// area needs (T172).
+pub fn place_sheet(size: (f64, f64), zoom: f64, room: (f64, f64)) -> (PageRect, f64, f64) {
+    let scale = zoom * PIXELS_PER_POINT;
+    let margin = (SHEET_MARGIN * scale).floor();
+    let rect = PageRect {
+        x: margin,
+        y: margin,
+        width: size.0 * scale,
+        height: size.1 * scale,
+    };
+    let area_width = (rect.width + 2.0 * margin).max(room.0);
+    let area_height = (rect.height + 2.0 * margin).max(room.1);
+    (rect, area_width, area_height)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -318,5 +339,13 @@ mod tests {
             Some((10.0, 5.0, 30.0, 40.0))
         );
         assert_eq!(bounds([]), None);
+    }
+
+    #[test]
+    fn t172_a_sheet_starts_at_the_corner_of_the_area() {
+        // 18 points at 100% are 24 pixels.
+        let (rect, width, height) = place_sheet((720.0, 72.0), 1.0, (500.0, 400.0));
+        assert_eq!((rect.x, rect.y), (24.0, 24.0));
+        assert_eq!((width, height), (960.0 + 48.0, 400.0));
     }
 }

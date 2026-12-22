@@ -9,8 +9,7 @@
 use std::sync::Arc;
 
 use desk_model::{
-    Anchor, Fill, Frame, Length, NodeId, Object, POLYGON_SCALE, PathPoint, PathSegment, Rgba,
-    Shape, Stroke,
+    Fill, Frame, Length, NodeId, Object, POLYGON_SCALE, PathPoint, PathSegment, Rgba, Shape, Stroke,
 };
 use gtk::gdk;
 
@@ -166,7 +165,7 @@ impl TextEditor {
             self.state.borrow_mut().editor.edit("Draw Shape", |edit| {
                 let id = edit.new_id();
                 let mut object = Object::new(id, shape.into(), frame);
-                object.anchor = Anchor::Page(page as u32);
+                object.anchor = edit.document().anchor_on(page);
                 // Filled with the blue of the shapes of Pages when
                 // closed; an open one is only its line.
                 object.style.fill = closed.then(|| Fill::Color(Rgba::rgb(0x6c, 0x9f, 0xd8)));

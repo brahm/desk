@@ -18,7 +18,7 @@ use desk_model::chart::{Chart, ChartKind};
 use desk_model::table::{
     Area, BorderSet, CellStyle, FillDirection, Format, Landing, Locale, Step, TextStyle,
 };
-use desk_model::{Anchor, NodeId, Object, ObjectKind, Table, Wrap};
+use desk_model::{NodeId, Object, ObjectKind, Table, Wrap};
 use gtk::prelude::*;
 use gtk::{gdk, glib};
 
@@ -267,7 +267,7 @@ impl TextEditor {
         let result = self.state.borrow_mut().editor.edit(name, |edit| {
             let id = edit.new_id();
             let mut object = Object::new(id, ObjectKind::Table(Arc::new(table)), frame);
-            object.anchor = Anchor::Page(page as u32);
+            object.anchor = edit.document().anchor_on(page);
             object.wrap = Wrap::AboveAndBelow;
             edit.add_object(object)?;
             also(edit)?;
@@ -324,7 +324,7 @@ impl TextEditor {
         let result = self.state.borrow_mut().editor.edit("Insert Chart", |edit| {
             let id = edit.new_id();
             let mut object = Object::new(id, ObjectKind::Chart(Arc::new(chart)), frame);
-            object.anchor = Anchor::Page(page as u32);
+            object.anchor = edit.document().anchor_on(page);
             object.wrap = Wrap::AboveAndBelow;
             edit.add_object(object)?;
             Ok(id)

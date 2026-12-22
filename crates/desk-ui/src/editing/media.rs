@@ -5,7 +5,7 @@
 //! file, played with a double click or the QuickTime inspector, and
 //! given another poster frame.
 
-use desk_model::{Anchor, Media, NodeId, Object, ObjectKind};
+use desk_model::{Media, NodeId, Object, ObjectKind};
 use gtk::prelude::*;
 use gtk::{gdk, gio};
 
@@ -46,7 +46,7 @@ impl TextEditor {
         let result = self.state.borrow_mut().editor.edit(name, |edit| {
             let id = edit.new_id();
             let mut object = Object::new(id, ObjectKind::Media(media), frame);
-            object.anchor = Anchor::Page(page as u32);
+            object.anchor = edit.document().anchor_on(page);
             edit.add_object(object)?;
             Ok(id)
         });
@@ -470,7 +470,7 @@ mod tests {
                 ObjectKind::Image(png(100, 100)),
                 desk_model::Frame::from_pt(10.0, 20.0, 200.0, 200.0),
             );
-            object.anchor = Anchor::Page(0);
+            object.anchor = desk_model::Anchor::Page(0);
             object.wrap = desk_model::Wrap::AboveAndBelow;
             object.picture.mask = Some(desk_model::Frame::from_pt(-10.0, -10.0, 220.0, 220.0));
             object.picture.alpha = vec![desk_model::AlphaSeed {

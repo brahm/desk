@@ -559,7 +559,7 @@ impl Floating {
 /// Where a floating object goes.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) enum Place {
-    /// On a page, by index.
+    /// On a page or a sheet, by index.
     Page(usize),
     /// With a paragraph of the text laid out, by index.
     Paragraph(usize),
@@ -578,6 +578,10 @@ pub(crate) fn floating(document: &Document, system: &mut TextSystem) -> Arc<Vec<
         .enumerate()
         .map(|(i, p)| (p.id(), i))
         .collect();
+    let sheets: HashMap<desk_model::NodeId, usize> = document
+        .sheets()
+        .map(|sheets| sheets.iter().zip(0..).map(|(s, i)| (s.id, i)).collect())
+        .unwrap_or_default();
     let marks = document.object_marks();
     // Those in the texts of objects go with their lines too (W106).
     let in_texts: std::collections::HashSet<desk_model::NodeId> =
@@ -608,7 +612,8 @@ pub(crate) fn floating(document: &Document, system: &mut TextSystem) -> Arc<Vec<
                         .get(&object.id)
                         .and_then(|at| indexes.get(&at.paragraph))
                         .map_or(Place::Page(0), |&i| Place::Paragraph(i)),
-                    Anchor::Master(..) | Anchor::Sheet(_) => Place::Page(0),
+                    Anchor::Sheet(id) => Place::Page(sheets.get(&id).copied().unwrap_or(0)),
+                    Anchor::Master(..) => Place::Page(0),
                 },
             })
             .collect(),

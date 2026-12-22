@@ -29,6 +29,8 @@ struct State {
     /// The page shown alone, as a slide is, or none when the pages show
     /// one after the other (S001).
     alone: Option<usize>,
+    /// Whether the page shown alone has no edges, as a sheet (T172).
+    edgeless: bool,
     /// Whether the zoom follows the size of the window (INT-08).
     fit: Option<geometry::Fit>,
     /// Whether a change of zoom keeps the page in sight in the middle of
@@ -267,6 +269,7 @@ impl DocumentView {
             columns: 1,
             book: false,
             alone: None,
+            edgeless: false,
             fit: None,
             auto_center: false,
             painter: Painter::new().ok(),
@@ -355,11 +358,31 @@ impl DocumentView {
     /// Shows one page at a time, as a presentation shows its slides, or
     /// the pages one after the other (S001).
     pub fn set_alone(&self, on: bool) {
+        self.state.borrow_mut().edgeless = false;
         if self.shows_alone() == on {
             return;
         }
         self.state.borrow_mut().alone = on.then_some(0);
         self.resize();
+    }
+
+    /// Shows one page at a time, without edges, as a spreadsheet shows its
+    /// sheets (T172).
+    pub fn set_sheets(&self) {
+        self.set_alone(true);
+        self.state.borrow_mut().edgeless = true;
+        self.resize();
+    }
+
+    /// The part of the page shown alone that is in sight, in points: its
+    /// left, top, right and bottom.
+    pub fn in_sight(&self) -> Option<(f64, f64, f64, f64)> {
+        let page = self.current_page()?;
+        let (h, v) = (self.scrolled.hadjustment(), self.scrolled.vadjustment());
+        let (x0, y0) = self.from_area(page, h.value(), v.value())?;
+        let (x1, y1) =
+            self.from_area(page, h.value() + h.page_size(), v.value() + v.page_size())?;
+        Some((x0, y0, x1, y1))
     }
 
     /// Whether it shows one page at a time.
@@ -1148,8 +1171,10 @@ impl DocumentView {
                 );
                 cr.paint().ok();
             }
-            // Screen View shows the text on white, without a sheet.
-            if state.screen {
+            // Screen View shows the text on white, without the edges of a
+            // page, and a sheet has none.
+            let edges = !state.screen && !state.edgeless;
+            if !edges {
                 cr.set_source_rgb(1.0, 1.0, 1.0);
                 cr.paint().ok();
             }
@@ -1158,21 +1183,28 @@ impl DocumentView {
                 if rect.y + rect.height < top || rect.y > bottom {
                     continue;
                 }
-                if !state.screen {
+                if edges {
                     draw_page_frame(cr, rect, dark);
                 }
-                let State { pages, painter, .. } = &mut *state;
+                let State {
+                    pages,
+                    painter,
+                    edgeless,
+                    ..
+                } = &mut *state;
                 if let Some(painter) = painter.as_mut() {
                     cr.save().ok();
                     cr.translate(rect.x, rect.y);
                     cr.scale(scale, scale);
-                    cr.rectangle(
-                        0.0,
-                        0.0,
-                        f64::from(pages[index].width),
-                        f64::from(pages[index].height),
-                    );
-                    cr.clip();
+                    if !*edgeless {
+                        cr.rectangle(
+                            0.0,
+                            0.0,
+                            f64::from(pages[index].width),
+                            f64::from(pages[index].height),
+                        );
+                        cr.clip();
+                    }
                     if let Err(error) = painter.paint(cr, &pages[index]) {
                         glib::g_warning!("desk", "cannot draw page {}: {error}", index + 1);
                     }
@@ -2026,7 +2058,12 @@ fn place(
         let Some(&size) = sizes.get(page) else {
             return (Vec::new(), 0.0, 0.0);
         };
-        let (rect, width, height) = geometry::place_alone(size, state.zoom, room);
+        let place = if state.edgeless {
+            geometry::place_sheet
+        } else {
+            geometry::place_alone
+        };
+        let (rect, width, height) = place(size, state.zoom, room);
         return (vec![(page, rect)], width, height);
     }
     if state.screen {

@@ -544,9 +544,10 @@ impl DisplayList {
         page: &Page,
         tagging: Option<&Tagging>,
     ) -> Self {
+        let (width, height) = layout.size_of(page);
         let mut list = Self {
-            width: layout.setup.width.to_pt() as f32,
-            height: layout.setup.height.to_pt() as f32,
+            width,
+            height,
             ..Self::default()
         };
         let tagging_order = tagging.map(|tagging| (tagging, reading_orders(page)));

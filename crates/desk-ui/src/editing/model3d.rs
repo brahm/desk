@@ -10,7 +10,7 @@
 //! changes nothing in the document.
 
 use desk_layout::PlacedObject;
-use desk_model::{Anchor, Model3d, NodeId, Object, ObjectKind};
+use desk_model::{Model3d, NodeId, Object, ObjectKind};
 use gtk::prelude::*;
 
 use super::TextEditor;
@@ -93,7 +93,7 @@ impl TextEditor {
             .edit("Insert 3D Object", |edit| {
                 let id = edit.new_id();
                 let mut object = Object::new(id, ObjectKind::Model(model), frame);
-                object.anchor = Anchor::Page(page as u32);
+                object.anchor = edit.document().anchor_on(page);
                 edit.add_object(object)?;
                 Ok(id)
             });

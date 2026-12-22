@@ -90,6 +90,9 @@ impl PlacedBlock {
 /// One page.
 #[derive(Clone, Debug, Default)]
 pub struct Page {
+    /// The size of a sheet, which is as large as what is on it, in points,
+    /// or none for a page, which has the size of the setup.
+    pub size: Option<(f32, f32)>,
     /// The number that the page shows, by the numbering of its section
     /// (EST-18).
     pub number: u32,
@@ -186,6 +189,14 @@ pub struct DocumentLayout {
 }
 
 impl DocumentLayout {
+    /// The width and the height of one of its pages or sheets, in points.
+    pub fn size_of(&self, page: &Page) -> (f32, f32) {
+        page.size.unwrap_or((
+            self.setup.width.to_pt() as f32,
+            self.setup.height.to_pt() as f32,
+        ))
+    }
+
     /// How many lines the text has, in every page (DOC-20).
     pub fn line_count(&self) -> usize {
         self.pages.iter().map(|p| p.lines.len()).sum()
@@ -300,8 +311,11 @@ fn paginate_frame(document: &Document, system: &mut TextSystem) -> DocumentLayou
         }
         layout = plan.paginate(document, &values, &labels, system, setup, sum);
     }
-    if let Some(count) = setup.layout_pages {
-        layout_pages(document, &mut layout, count, system);
+    if let Some(sheets) = document.sheets() {
+        layout_pages(document, &mut layout, sheets.len(), system);
+        size_sheets(&mut layout);
+    } else if let Some(count) = setup.layout_pages {
+        layout_pages(document, &mut layout, count as usize, system);
     }
     place_margins(document, &mut layout, system);
     place_backgrounds(document, &mut layout);
@@ -350,17 +364,31 @@ fn place_backgrounds(document: &Document, layout: &mut DocumentLayout) {
     }
 }
 
-/// The pages of a page layout document: as many as it has, without the
-/// text of the body, each with the objects fixed on it, from back to
+/// Makes each sheet as large as what is on it, from its top left corner,
+/// with no margins (T172).
+fn size_sheets(layout: &mut DocumentLayout) {
+    for page in &mut layout.pages {
+        let (width, height) = page.objects.iter().fold((0.0f32, 0.0f32), |(w, h), o| {
+            let (_, _, right, bottom) = o.bounds_with_captions();
+            (w.max(right), h.max(bottom))
+        });
+        page.size = Some((width, height));
+        page.margins = (0.0, 0.0);
+        page.body = (0.0, height);
+    }
+}
+
+/// The pages of a page layout document, or the sheets of a spreadsheet:
+/// as many as it has, without the text of the body, each with the objects fixed on it, from back to
 /// front (INT-03). Objects on pages past the last go on the last, and
 /// those that move with a paragraph on the first.
 fn layout_pages(
     document: &Document,
     layout: &mut DocumentLayout,
-    count: u32,
+    count: usize,
     system: &mut TextSystem,
 ) {
-    let count = count.max(1) as usize;
+    let count = count.max(1);
     let setup = layout.setup;
     let body = layout.pages.first().map_or(
         (

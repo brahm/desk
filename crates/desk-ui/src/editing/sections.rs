@@ -76,8 +76,10 @@ impl TextEditor {
             let selected = self.selected_objects();
             let state = self.state.borrow();
             let anchored = selected.first().and_then(|&id| {
-                match state.editor.document().objects().get(id)?.anchor {
+                let document = state.editor.document();
+                match document.objects().get(id)?.anchor {
                     desk_model::Anchor::Page(p) => usize::try_from(p).ok(),
+                    desk_model::Anchor::Sheet(sheet) => document.sheet_index(sheet).ok(),
                     _ => None,
                 }
             });
