@@ -16,6 +16,7 @@ use gtk::{gdk, glib};
 
 use crate::area::DocumentArea;
 use crate::geometry::{self, PIXELS_PER_POINT, PageRect};
+use crate::reference_tabs::ReferenceTabs;
 use crate::text_nav::{CaretRect, Invisible, InvisibleMark, SpanRect};
 
 struct State {
@@ -71,6 +72,8 @@ struct State {
     backdrop: Option<desk_model::Rgba>,
     /// The outlines and handles of the selected objects (OBJ-21).
     objects: Vec<ObjectMark>,
+    /// The reference tabs of the table whose cells are selected (T058).
+    tabs: Option<ReferenceTabs>,
     /// The alignment guides that a drag of objects snaps to (OBJ-27).
     guides: Vec<Guide>,
     /// Their color (OBJ-27).
@@ -284,6 +287,7 @@ impl DocumentView {
             invisibles_color: crate::preferences::INVISIBLES_COLOR,
             backdrop: None,
             objects: Vec::new(),
+            tabs: None,
             guides: Vec::new(),
             guide_color: crate::preferences::GUIDE_COLOR,
             drag_label: None,
@@ -448,6 +452,22 @@ impl DocumentView {
             state.caret_on = true;
         }
         self.area.queue_draw();
+    }
+
+    /// Shows the reference tabs of a table over its page, with its selected
+    /// cells as they draw them, or none (T058).
+    pub(crate) fn set_reference_tabs(&self, tabs: Option<ReferenceTabs>) {
+        self.state.borrow_mut().tabs = tabs;
+        self.area.queue_draw();
+    }
+
+    /// Whether a point of a page is on the reference tabs.
+    pub(crate) fn on_reference_tabs(&self, page: usize, x: f64, y: f64) -> bool {
+        let state = self.state.borrow();
+        state
+            .tabs
+            .as_ref()
+            .is_some_and(|tabs| tabs.page == page && tabs.contains(x, y))
     }
 
     /// Sets the color of the alignment guides (OBJ-27).
@@ -819,7 +839,36 @@ impl DocumentView {
         self.area.connect_resize(move |_, _, _| resized());
         let zoomed = f.clone();
         self.connect_zoom_changed(move |_| zoomed());
-        self.state.borrow_mut().on_pages.push(Box::new(move || f()));
+        self.connect_pages_changed(move || f());
+    }
+
+    /// Calls `f` whenever the pages change, or the page shown alone does.
+    pub fn connect_pages_changed(&self, f: impl Fn() + 'static) {
+        self.state.borrow_mut().on_pages.push(Box::new(f));
+    }
+
+    /// Scrolls as little as it takes for a box of a page to be in sight, or
+    /// its top left corner when it is larger than the view.
+    pub fn scroll_to_box(&self, page: usize, (x0, y0, x1, y1): (f64, f64, f64, f64)) {
+        const MARGIN: f64 = 24.0;
+        self.turn_to(page);
+        let (Some((left, top)), Some((right, bottom))) =
+            (self.to_area(page, x0, y0), self.to_area(page, x1, y1))
+        else {
+            return;
+        };
+        let (_, width, height) = self.layout();
+        for (adjustment, size, start, end) in [
+            (self.scrolled.hadjustment(), width, left, right),
+            (self.scrolled.vadjustment(), height, top, bottom),
+        ] {
+            // The adjustments learn the new size of the area only when GTK
+            // lays it out again, so they are told now.
+            adjustment.set_upper(adjustment.upper().max(size));
+            let (start, end) = (start - MARGIN, end + MARGIN);
+            let seen = adjustment.page_size();
+            adjustment.set_value(adjustment.value().max(end - seen).min(start));
+        }
     }
 
     /// Scrolls so that a cursor is in sight, on the page it is on.
@@ -1350,7 +1399,13 @@ fn draw_marks(
     // The accent color of GNOME, lighter without focus.
     let alpha = if focused { 0.3 } else { 0.15 };
     cr.set_source_rgba(0.21, 0.52, 0.89, alpha);
-    for span in state.selection.iter().filter(|s| s.page == page) {
+    // The tabs of a table draw its selected cells.
+    let tabs = state.tabs.as_ref().filter(|tabs| tabs.page == page);
+    if let Some(tabs) = tabs {
+        tabs.draw(cr, rect, scale);
+    }
+    let spans = state.selection.iter().filter(|_| tabs.is_none());
+    for span in spans.filter(|s| s.page == page) {
         cr.rectangle(
             rect.x + span.x0 * scale,
             rect.y + span.y0 * scale,

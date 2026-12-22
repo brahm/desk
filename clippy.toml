@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: 2026 Desk contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+disallowed-methods = [
+    { path = "libadwaita::SpinRow::new", reason = "a screen reader does not find it: use desk_ui::spin_row (L-011)" },
+    { path = "libadwaita::SpinRow::with_range", reason = "a screen reader does not find it: use desk_ui::spin_row (L-011)" },
+    { path = "libadwaita::SpinRow::builder", reason = "a screen reader does not find it: use desk_ui::spin_row (L-011)" },
+]

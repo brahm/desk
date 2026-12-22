@@ -1,9 +1,9 @@
 // SPDX-FileCopyrightText: 2026 Desk contributors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! What the canvas, the sidebar and the Inspector show of a sheet of the
+//! What the sidebar and the Inspector show of a sheet of the
 //! document: its name, and its tables and charts in the order of the
-//! sidebar, each with its name, its outline and its place (NTAB-01 to
+//! sidebar, each with its name and its outline (NTAB-01 to
 //! NTAB-09). It is read from the container of sheets of `desk-model`
 //! (D-059) each time the document changes, and changes nothing.
 
@@ -30,21 +30,12 @@ pub(crate) struct SheetItem {
     pub name_shown: bool,
     /// What it is.
     pub kind: ItemKind,
-    /// Its top left corner on the sheet, in points.
-    pub origin: (f64, f64),
-    /// Its width and height on the sheet, in points.
-    pub size: (f64, f64),
 }
 
 impl SheetItem {
     /// Whether the item is a table.
     pub fn is_table(&self) -> bool {
         matches!(self.kind, ItemKind::Table(_))
-    }
-
-    /// Its width and height on the sheet, in points.
-    pub fn size(&self) -> (f64, f64) {
-        self.size
     }
 }
 
@@ -81,8 +72,6 @@ impl Sheet {
                     name: object_name(object).to_owned(),
                     name_shown: shown,
                     kind,
-                    origin: (object.frame.x.to_pt(), object.frame.y.to_pt()),
-                    size: (object.frame.width.to_pt(), object.frame.height.to_pt()),
                 })
             })
             .collect();
@@ -101,15 +90,6 @@ impl Sheet {
     /// How many charts the sheet has.
     pub fn charts(&self) -> usize {
         self.items.len() - self.tables()
-    }
-
-    /// The width and height that the items of the sheet take from its top
-    /// left corner, in points.
-    pub fn extent(&self) -> (f64, f64) {
-        self.items.iter().fold((0.0, 0.0), |(w, h), item| {
-            let (iw, ih) = item.size();
-            (w.max(item.origin.0 + iw), h.max(item.origin.1 + ih))
-        })
     }
 }
 

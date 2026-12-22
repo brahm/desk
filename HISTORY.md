@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* The shared editor shows and edits a sheet (#529)
 * Added the approved mockups of the objects of phase C2 (#528)
 * Desk Slides shows one slide at a time (#527)
 * Started phase C2: its plan, and a screen reader no longer ends Desk Writer (#526)

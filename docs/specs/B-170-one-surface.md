@@ -97,8 +97,12 @@ Desk Tables on the shared editor (B-170):
 - AC-12 to AC-15: the unit tests of `editing/sheets.rs`,
   `t172_a_sheet_is_as_large_as_what_is_on_it` in the layout, and
   `t172_a_sheet_starts_at_the_corner_of_the_area`.
-- AC-16 to AC-21: `tests/ui` with Desk Tables, and a capture of the window
-  beside mockup `tables/01-window`.
+- AC-16, AC-17, AC-19 and AC-20: `tests/ui/tables.py`, which types a
+  number and a formula, moves over the cells, takes changes back and reads
+  what a screen reader hears.
+- AC-18: `ntab_07_the_bars_are_over_and_beside_the_cells`, and a capture
+  of the window beside mockup `tables/01-window`.
+- AC-21: `crates/desk-tables/src/canvas.rs` is gone.
 - AC-5 and AC-11: a capture of the window beside mockup
   `slides/50-sidebar-navigator`.
 
@@ -111,3 +115,8 @@ Desk Tables on the shared editor (B-170):
 ## Questions for the maker
 
 None.
+- What the criteria leave open in a sheet (D-113). A cell takes what is
+  typed now, though phase C4 builds the rest of the cells. The first cell
+  of a range is clear and the others are tinted. A press on the reference
+  tabs selects the table whole until C4 makes it select the row or the
+  column. Undo brings back the cells that were selected.

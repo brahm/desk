@@ -197,15 +197,27 @@ def open_sheet_menu(app, name):
 
 
 def table_size(app):
-    """The rows and columns of the table selected, as the sheet describes
-    it to a screen reader: "Table 1, 45 rows by 13 columns"."""
+    """The rows and columns of the table selected, as the Inspector counts
+    them."""
     try:
-        sheet = next(n for n in walk(app) if n.get_role() == Atspi.Role.TABLE and showing(n))
+        spins = {
+            n.get_name(): n
+            for n in walk(app)
+            if n.get_role() == Atspi.Role.SPIN_BUTTON and n.get_name() in ("Rows", "Columns") and showing(n)
+        }
+        return tuple(int(Atspi.Value.get_current_value(spins[name])) for name in ("Rows", "Columns"))
+    except (KeyError, GLib.GError):
+        return None
+
+
+def selected(app, sheet):
+    """What is selected, as the area of a sheet describes it to a screen
+    reader: "Table 1, A1: 12", or "Table 1, 45 rows, 13 columns"."""
+    try:
+        area = next(n for n in walk(app) if n.get_role() == Atspi.Role.TEXT and n.get_name() == sheet and showing(n))
+        return area.get_description()
     except (StopIteration, GLib.GError):
         return None
-    words = (sheet.get_description() or "").replace(",", "").split()
-    numbers = [int(w) for w in words if w.isdigit()]
-    return tuple(numbers[-2:]) if len(numbers) >= 2 else None
 
 
 def main():
@@ -288,8 +300,19 @@ def main():
         press("Return")
         wait_for("B2 in the formula bar", lambda: showing_named(app, "B2"))
         check("Tab, Shift+Tab and Return move to the next cell of the row or the column (NTAB-07)", True)
-        press("Up")
+        press("shift+Return")
         wait_for("B1 once more", lambda: showing_named(app, "B1"))
+        # The cells take what is typed, as in the other apps (B-170).
+        type_text("12")
+        press("Return")
+        type_text("=B1*2")
+        press("Return")
+        press("Up")
+        wait_for("the value of the formula", lambda: selected(app, "Sheet 1") == "Table 1, B2: 24")
+        check("a cell takes a number and a formula, and a screen reader hears its value (B-170)", True)
+        press("ctrl+z", "ctrl+z")
+        wait_for("the first cell empty again", lambda: selected(app, "Sheet 1") == "Table 1, B1: ")
+        check("Ctrl+Z takes back what was typed and shows its cell (B-170, NDOC-08)", True)
         press("shift+Down", "shift+Down")
         wait_for("a range in the formula bar", lambda: showing_named(app, "B1:B3"))
         check("Shift and the arrows select a range of cells (NTAB-07)", showing_named(app, "3 cells"))
@@ -347,6 +370,8 @@ def main():
         press("ctrl+shift+a")
         wait_for("nothing selected", lambda: showing_named(app, "B1:B3") is None)
         check("Ctrl+Shift+A selects nothing (B-165 AC-11)", showing_named(app, "3 cells") is None)
+        type_text("x")
+        check("a key typed with nothing selected changes nothing (B-170)", not enabled("undo"))
 
         # Sheets are added, shown, renamed and deleted (NTAB-02, NTAB-04).
         activate("add-sheet")
@@ -396,7 +421,9 @@ def main():
         wait_for("the other sheet deleted", lambda: sheet_in_view(app) == "Receitas (copy) (1 of 2)")
         check("Delete of the menu of another sheet deletes that sheet (NINT-16)", showing_named(app, "Receitas"))
         press("ctrl+z")
-        wait_for("the other sheet back", lambda: sheet_in_view(app) == "Receitas (copy) (1 of 3)")
+        wait_for("the other sheet back, in view", lambda: sheet_in_view(app) == "Sheet 2 (3 of 3)")
+        press("alt+Page_Up", "alt+Page_Up")
+        wait_for("the first sheet once more", lambda: sheet_in_view(app) == "Receitas (copy) (1 of 3)")
 
         # A table goes on the sheet, and Delete takes it away (NTAB-05).
         activate("insert-table")
@@ -404,6 +431,10 @@ def main():
         check("the Table button puts a table on the sheet (T050, NTAB-05)", showing_named(app, "A1"))
         press("Escape")
         wait_for("the table selected", lambda: showing_named(app, "Table 2") and not showing_named(app, "A1"))
+        check(
+            "a table selected whole says its rows and columns to a screen reader (B-170)",
+            selected(app, "Receitas (copy)") == "Table 2, 10 rows, 5 columns",
+        )
         press("Delete")
         wait_for("the table deleted", lambda: showing_named(app, "Table 2") is None)
         check("Escape selects the table, and Delete takes it away (NTAB-05)", True)
@@ -563,6 +594,7 @@ def opens_and_saves():
         check("Save writes the spreadsheet to its file, with its tables as named ranges (T022, T027, SF-13 AC-1, AC-9)", True)
         with zipfile.ZipFile(budget) as package:
             check("the saved file is a spreadsheet", package.read("mimetype").decode() == FOREIGN_ODS["mimetype"])
+            check("and has the picture of its first sheet, for the file manager (B-251)", "Thumbnails/thumbnail.png" in package.namelist())
         # A change saves itself two seconds later, also while the sheets
         # are looked at: what only moves the selection is not a change.
         activate("add-sheet")

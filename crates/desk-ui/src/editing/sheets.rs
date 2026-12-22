@@ -3,14 +3,18 @@
 
 //! The surfaces that the view shows one at a time: the slides of a
 //! presentation and the sheets of a spreadsheet (S001, T172). Undo and
-//! Redo show the one that they changed.
+//! Redo show the one that they changed. On a sheet, the table whose cells
+//! are selected has its reference tabs (T058).
 
 use std::rc::Rc;
 
-use desk_model::{NodeId, Slide};
+use desk_layout::DocumentLayout;
+use desk_model::{NodeId, ObjectKind, Slide};
 use desk_render::DisplayList;
 
 use super::TextEditor;
+use super::objects::{find, hit};
+use crate::reference_tabs::{COLUMN_TAB, ReferenceTabs};
 
 /// The surfaces as they are kept and as they are drawn, to tell which one
 /// an undo changed.
@@ -31,6 +35,92 @@ impl TextEditor {
     /// Whether the document is a spreadsheet.
     pub fn is_spreadsheet(&self) -> bool {
         Self::main_document(&self.state.borrow()).is_spreadsheet()
+    }
+
+    /// The cells selected on a sheet, where their table shows its reference
+    /// tabs in the place of its handles.
+    pub(super) fn sheet_cells(&self) -> Option<super::tables::CellSelection> {
+        self.selected_cells().filter(|_| self.is_spreadsheet())
+    }
+
+    /// Shows the reference tabs of the table whose cells are selected on a
+    /// sheet, or takes them away (T058). The name of the table goes up to
+    /// leave them their room.
+    pub(super) fn show_reference_tabs(&self) {
+        if !self.is_spreadsheet() {
+            return;
+        }
+        let cells = self.sheet_cells();
+        let (tabs, pages) = {
+            let mut state = self.state.borrow_mut();
+            let tabs = cells.and_then(|cells| reference_tabs(&state.layout, cells));
+            let raised = cells.map(|c| c.id).filter(|_| tabs.is_some());
+            let was = std::mem::replace(&mut state.raised_name, raised);
+            let mut pages = Vec::new();
+            if was != raised {
+                for id in [was, raised].into_iter().flatten() {
+                    if let Some((page, _)) = find(&state.layout, id) {
+                        pages.push((page, sheet_drawn(&state.layout, page, raised)));
+                    }
+                }
+            }
+            (tabs, pages)
+        };
+        for (page, drawn) in pages {
+            self.view.set_page(page, drawn);
+        }
+        if let Some(tabs) = &tabs {
+            self.view.turn_to(tabs.page);
+        }
+        self.view.set_reference_tabs(tabs);
+    }
+
+    /// Answers a right click on a sheet: the cell under it is selected,
+    /// unless it is among those selected already. Whether it was on a cell
+    /// or on the reference tabs.
+    pub(super) fn select_cell_at(&self, page: usize, x: f32, y: f32) -> bool {
+        if !self.is_spreadsheet() {
+            return false;
+        }
+        if self.press_reference_tabs(page, x, y) {
+            return true;
+        }
+        let under = {
+            let state = self.state.borrow();
+            let id = hit(&state.layout, page, x, y, 0.0, state.selectable);
+            id.and_then(|id| {
+                let (_, placed) = find(&state.layout, id)?;
+                let cell = placed.table.as_ref()?.cell_at(x - placed.x, y - placed.y)?;
+                (!placed.object.locked).then_some((id, cell))
+            })
+        };
+        let Some((id, cell)) = under else {
+            return false;
+        };
+        let inside = self.selected_cells().is_some_and(|cells| {
+            cells.id == id
+                && self
+                    .table_of(id)
+                    .is_some_and(|table| cells.area(&table).contains(cell.0, cell.1))
+        });
+        if !inside {
+            self.select_cell(id, cell);
+        }
+        true
+    }
+
+    /// Answers a press on the reference tabs, which selects the table as an
+    /// object. Whether it took it.
+    pub(super) fn press_reference_tabs(&self, page: usize, x: f32, y: f32) -> bool {
+        let Some(cells) = self.sheet_cells() else {
+            return false;
+        };
+        if !self.view.on_reference_tabs(page, x.into(), y.into()) {
+            return false;
+        }
+        self.close_cell_editor(true);
+        self.select_objects(vec![cells.id]);
+        true
     }
 
     /// The slides or the sheets, to compare with what an undo leaves, or
@@ -74,6 +164,72 @@ impl TextEditor {
             self.view.turn_to(index.min(is.saturating_sub(1)));
         }
     }
+}
+
+/// The reference tabs of the table of `cells`, where it is laid out.
+fn reference_tabs(
+    layout: &DocumentLayout,
+    cells: super::tables::CellSelection,
+) -> Option<ReferenceTabs> {
+    let (page, placed) = find(layout, cells.id)?;
+    let laid = placed.table.as_ref()?;
+    let ObjectKind::Table(table) = &placed.object.kind else {
+        return None;
+    };
+    let (left, top) = (f64::from(placed.x), f64::from(placed.y));
+    let columns: Vec<(f64, f64)> = (0..table.cols() as usize)
+        .map(|c| (f64::from(laid.col_x(c)), f64::from(laid.col_x(c + 1))))
+        .map(|(a, b)| (left + a.min(b), left + a.max(b)))
+        .collect();
+    let rows: Vec<(f64, f64)> = laid
+        .rows
+        .windows(2)
+        .map(|edges| (top + f64::from(edges[0]), top + f64::from(edges[1])))
+        .collect();
+    let around = |area: desk_model::table::Area| {
+        let (a, b) = (
+            columns.get(area.col as usize)?,
+            columns.get(area.col_end() as usize - 1)?,
+        );
+        let (first, last) = (
+            rows.get(area.row as usize)?,
+            rows.get(area.row_end() as usize - 1)?,
+        );
+        Some((a.0.min(b.0), first.0, a.1.max(b.1), last.1))
+    };
+    let lit = cells.area(table);
+    let (range, start) = (
+        around(lit)?,
+        around(table.selection_area(cells.anchor, cells.anchor))?,
+    );
+    Some(ReferenceTabs {
+        page,
+        columns,
+        rows,
+        lit,
+        range,
+        start,
+    })
+}
+
+/// A sheet as it is drawn, with the name of the table `raised` above its
+/// reference tabs.
+fn sheet_drawn(layout: &DocumentLayout, page: usize, raised: Option<NodeId>) -> DisplayList {
+    let mut sheet = layout.pages[page].clone();
+    let object = sheet
+        .objects
+        .iter_mut()
+        .find(|placed| Some(placed.object.id) == raised);
+    if let Some(table) = object.and_then(|placed| placed.table.as_mut()) {
+        let table = std::sync::Arc::make_mut(table);
+        for line in &mut table.name {
+            line.origin.1 -= COLUMN_TAB as f32;
+        }
+        if let Some(outline) = &mut table.name_outline {
+            outline.1 -= COLUMN_TAB as f32;
+        }
+    }
+    DisplayList::from_page(layout, &sheet)
 }
 
 #[cfg(test)]
@@ -174,6 +330,23 @@ mod tests {
             view.turn_to(1);
             editor.redo();
             assert_eq!(view.current_page(), Some(2));
+        });
+    }
+
+    /// The rows undone may be those of the cells selected.
+    #[test]
+    fn ntab_06_undo_of_a_row_leaves_the_cells_in_the_table() {
+        crate::with_gtk(|| {
+            let (_, editor, sheets) = three_sheets();
+            let table = editor.document().sheet_objects(sheets[0])[0].id;
+            editor.select_objects(vec![table]);
+            editor.change_table("Add Row", |table, _| {
+                table.insert_rows(45, 3).expect("rows");
+            });
+            editor.select_cell(table, (47, 2));
+            editor.undo();
+            let cells = editor.selected_cells().expect("cells");
+            assert_eq!((cells.anchor, cells.focus), ((44, 2), (44, 2)));
         });
     }
 }

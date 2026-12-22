@@ -189,7 +189,7 @@ impl TextEditor {
     }
 
     /// The table of an object.
-    fn table_of(&self, id: NodeId) -> Option<Arc<desk_model::Table>> {
+    pub(super) fn table_of(&self, id: NodeId) -> Option<Arc<desk_model::Table>> {
         let state = self.state.borrow();
         match &state.editor.document().objects().get(id)?.kind {
             ObjectKind::Table(table) => Some(table.clone()),
@@ -198,12 +198,17 @@ impl TextEditor {
     }
 
     /// Selects one cell of a table, as a click on it does.
-    pub(super) fn select_cell(&self, id: NodeId, cell: (u32, u32)) {
-        self.state.borrow_mut().cells = Some(CellSelection {
-            id,
-            anchor: cell,
-            focus: cell,
-        });
+    pub fn select_cell(&self, id: NodeId, cell: (u32, u32)) {
+        {
+            let mut state = self.state.borrow_mut();
+            state.objects = vec![id];
+            state.cells = Some(CellSelection {
+                id,
+                anchor: cell,
+                focus: cell,
+            });
+        }
+        self.show_objects();
         self.show_cells();
         self.selection_changed();
     }

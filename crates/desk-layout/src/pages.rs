@@ -378,10 +378,10 @@ fn size_sheets(layout: &mut DocumentLayout) {
     }
 }
 
-/// The pages of a page layout document, or the sheets of a spreadsheet:
-/// as many as it has, without the text of the body, each with the objects fixed on it, from back to
-/// front (INT-03). Objects on pages past the last go on the last, and
-/// those that move with a paragraph on the first.
+/// The pages of a page layout document, or the sheets of a spreadsheet: as
+/// many as it has, without the text of the body, each with the objects
+/// fixed on it, from back to front (INT-03). Objects on pages past the
+/// last go on the last, and those that move with a paragraph on the first.
 fn layout_pages(
     document: &Document,
     layout: &mut DocumentLayout,

@@ -922,10 +922,9 @@ mod tests {
             let view = crate::view::DocumentView::new();
             let text = crate::editing::TextEditor::new(&view, document);
             text.enter_story(header, 0, None);
-            text.edit_document(
-                "Replace Font",
-                Box::new(|edit| edit.replace_font_family("Palatino", "TeX Gyre Pagella")),
-            );
+            text.change_document("Replace Font", |edit| {
+                edit.replace_font_family("Palatino", "TeX Gyre Pagella")
+            });
             let document = text.document();
             let run = document.body().get(0).unwrap().runs().next().unwrap();
             assert_eq!(run.attrs.font_family.as_deref(), Some("TeX Gyre Pagella"));

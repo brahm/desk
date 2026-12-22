@@ -8,7 +8,6 @@
 
 mod area;
 mod bars;
-mod canvas;
 mod inspector;
 mod menus;
 mod view;
