@@ -6,6 +6,7 @@
     ci/compare-mockup.py slides/01-window
     ci/compare-mockup.py writer/91-narrow-640-sidebar --do key:F9
     ci/compare-mockup.py writer/01-window --lang pt_BR --open letter.odt
+    ci/compare-mockup.py writer/02-window-dark --style dark
 
 The screen is a row of docs/mockups/screens.tsv, which gives its picture
 and its size. The app runs as the mockups were drawn: GNOME 51, the Cairo
@@ -60,7 +61,11 @@ def screen_row(name):
     sys.exit(f"{name} is not a screen of {SCREENS.relative_to(ROOT)}")
 
 
-def in_a_session(width, height, lang):
+# What Libadwaita reads in place of the settings of the desktop.
+STYLES = {"dark": {"ADW_DEBUG_COLOR_SCHEME": "prefer-dark"}, "contrast": {"ADW_DEBUG_HIGH_CONTRAST": "1"}}
+
+
+def in_a_session(width, height, lang, style):
     """Runs this script again on a display and a session bus of its own."""
     env = dict(os.environ)
     env.update(
@@ -73,6 +78,7 @@ def in_a_session(width, height, lang):
             "NO_AT_BRIDGE": "1",
             "LC_ALL": "C.UTF-8" if lang == "en" else f"{lang}.UTF-8",
             "LANGUAGE": lang,
+            **STYLES.get(style, {}),
             # Keep the settings of whoever runs it out of the capture.
             "XDG_CONFIG_HOME": tempfile.mkdtemp(prefix="desk-compare-config-"),
             "XDG_DATA_HOME": tempfile.mkdtemp(prefix="desk-compare-data-"),
@@ -210,6 +216,7 @@ def main():
     parser.add_argument("screen", help="a screen of docs/mockups/screens.tsv, as slides/01-window")
     parser.add_argument("--out", default="/tmp/desk-compare", help="where the captures go")
     parser.add_argument("--lang", default="en", help="the language of the app, as pt_BR")
+    parser.add_argument("--style", choices=sorted(STYLES), help="the dark style or high contrast")
     parser.add_argument("--open", help="a document to open")
     parser.add_argument("--do", action="append", default=[], help="key:KEY, click:X,Y, right-click:X,Y or action:NAME, in order")
     args = parser.parse_args()
@@ -217,7 +224,7 @@ def main():
     if Path(args.out).resolve().is_relative_to(ROOT):
         sys.exit("--out is inside the repository: the captures stay out of it")
     if INSIDE not in os.environ:
-        sys.exit(in_a_session(width, height, args.lang))
+        sys.exit(in_a_session(width, height, args.lang, args.style))
     compare(args, mockup, width, height)
 
 

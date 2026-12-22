@@ -44,7 +44,7 @@ pub(crate) mod command_search;
 mod format_actions;
 mod header;
 mod insert_actions;
-pub(crate) use header::{author_color_name, markup_menu, tab_menu};
+pub(crate) use header::{author_color_name, clear_recent_action, markup_menu, tab_menu};
 mod objects;
 mod rename;
 mod slides;

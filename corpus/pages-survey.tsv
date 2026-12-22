@@ -40,7 +40,7 @@ PS-0011	Pages	Quit Pages	Cmd-Q	In	GNM-11 W020	Ctrl+Q, listed in Keyboard Shortcu
 PS-0012	File	New…	Cmd-N	In	INT-01 DOC-01 W018	Main Menu > New Document (Ctrl+N, Ctrl+T)	same	test	-	-
 PS-0013	File	New… with the Language menu	Option-Cmd-N	In	PXV-09 W072	-	absent	screen	B-131	The template chooser of Desk has no Language menu; the language is set afterwards with Language and Region
 PS-0014	File	Open…	Cmd-O	In	DOC-03 W030	Main Menu > Open… (Ctrl+O)	same	test	-	-
-PS-0015	File	Open Recent	-	In	DOC-03 W037	Main Menu > Open Recent	same	test	-	Clear Menu at its end was not looked for
+PS-0015	File	Open Recent	-	In	DOC-03 W037	Main Menu > Open Recent	same	test	-	Clear List at its end does what Clear Menu does (D-105)
 PS-0016	File	Close	Cmd-W	In	DOC-18 W020	Close (Ctrl+W), in Search Commands	same	test	-	-
 PS-0017	File	Close All	Option-Cmd-W	In	DOC-18 W020	Close All Windows (Ctrl+Alt+W), in Search Commands	same	test	-	-
 PS-0018	File	Save…	Cmd-S	In	DOC-09 DOC-11 W020	Save (Ctrl+S), in Search Commands	same	test	-	-

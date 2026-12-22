@@ -10,6 +10,7 @@
 use crate::commands;
 use adw::prelude::*;
 use gtk::gio;
+use gtk::glib;
 
 use crate::app_area::Menu;
 use crate::formatting;
@@ -195,10 +196,14 @@ impl Header {
     }
 }
 
-/// `menu`, with the section an area adds at its end (B-165 AC-10).
+/// `menu`, with what an area adds at its end (B-165 AC-10): each of its
+/// sections is one of `menu`, as GTK draws no line between the sections of
+/// a section.
 pub(super) fn with_section(menu: gio::Menu, section: Option<gio::MenuModel>) -> gio::Menu {
     if let Some(section) = section {
-        menu.append_section(None, &section);
+        for i in 0..section.n_items() {
+            menu.append_item(&gio::MenuItem::from_model(&section, i));
+        }
     }
     menu
 }
@@ -225,6 +230,10 @@ pub(super) fn menus(
             let view = with_section(gio::Menu::new(), area(Menu::View));
             let window = gio::Menu::new();
             window.append_item(&commands::item("win.fullscreen"));
+            window.append_submenu(
+                Some(&commands::label("win.zoom")),
+                &crate::document_controls::zoom_menu(ContainerKind::Sheets),
+            );
             view.append_section(None, &window);
             let insert = gio::Menu::new();
             if objects {
@@ -388,9 +397,9 @@ pub(super) fn main_menu(profile: &Profile, opens: Option<Filters>, view: &gio::M
         save.append_item(&template);
         save.append_item(&commands::item("win.versions"));
         let export = gio::Menu::new();
-        export.append_item(&commands::item("win.export-pdf"));
-        export.append_item(&commands::item("win.export-word"));
-        export.append_item(&commands::item("win.export-epub"));
+        for action in profile.exports {
+            export.append_item(&profile.item(action));
+        }
         save.append_submenu(Some(&tr("_Export To")), &export);
         save.append_item(&commands::item("win.print"));
         // Set Password or Change Password, whichever the document takes
@@ -501,26 +510,58 @@ fn recent_in(main: &gio::Menu) -> Option<gio::Menu> {
         .and_then(|recent| recent.downcast().ok())
 }
 
-/// The number of documents that Open Recent lists.
-const RECENT: usize = 10;
-
-/// Puts in `menu` the recent documents of the kinds the app opens: Word
-/// documents and Pages templates too in Desk Writer, by the extensions of
-/// its Open dialog. Only local files are listed, as only they open, and no
-/// text file, as a name such as `deploy.env.template` is not a Pages
-/// template.
-pub(super) fn fill_recent(menu: &gio::Menu, filters: Filters) {
-    menu.remove_all();
-    let mut items: Vec<_> = gtk::RecentManager::default()
+/// The local documents of the kinds in `filters` among the recent files of
+/// the desktop, in any order.
+fn recent_documents(filters: Filters) -> impl Iterator<Item = gtk::RecentInfo> {
+    gtk::RecentManager::default()
         .items()
         .into_iter()
-        .filter(|item| {
+        .filter(move |item| {
             // The file is looked for last, for the few items left: GTK
             // finds only local files.
             !item.mime_type().starts_with("text/") && opened(&item.uri(), filters) && item.exists()
         })
-        .collect();
+}
+
+/// The action of Clear List, which is off while no recent document is of
+/// the kinds in `filters`.
+pub(crate) fn clear_recent_action(filters: Filters) -> gio::SimpleAction {
+    let action = gio::SimpleAction::new("clear-recent", None);
+    action.connect_activate(move |_, _| clear_recent(filters));
+    let refresh = glib::clone!(
+        #[weak]
+        action,
+        move || action.set_enabled(recent_documents(filters).next().is_some())
+    );
+    refresh();
+    gtk::RecentManager::default().connect_changed(move |_| refresh());
+    action
+}
+
+/// Clear List of Open Recent: the documents it lists, and the older ones
+/// it has no room for, leave the recent files of the desktop (D-105).
+fn clear_recent(filters: Filters) {
+    let manager = gtk::RecentManager::default();
+    for item in recent_documents(filters) {
+        if let Err(error) = manager.remove_item(&item.uri()) {
+            glib::g_warning!("desk", "{} stays in the recent files: {error}", item.uri());
+        }
+    }
+}
+
+/// The number of documents that Open Recent lists.
+const RECENT: usize = 10;
+
+/// Puts in `menu` the recent documents of the kinds the app opens, and
+/// Clear List after them: Word documents and Pages templates too in Desk
+/// Writer, by the extensions of its Open dialog. Only local files are
+/// listed, as only they open, and no text file, as a name such as
+/// `deploy.env.template` is not a Pages template.
+pub(super) fn fill_recent(menu: &gio::Menu, filters: Filters) {
+    menu.remove_all();
+    let mut items: Vec<_> = recent_documents(filters).collect();
     items.sort_by_key(|item| std::cmp::Reverse(item.modified().to_unix()));
+    let documents = gio::Menu::new();
     for item in items.into_iter().take(RECENT) {
         // Underscores would be mnemonics.
         let entry = gio::MenuItem::new(Some(&item.display_name().replace('_', "__")), None);
@@ -528,8 +569,12 @@ pub(super) fn fill_recent(menu: &gio::Menu, filters: Filters) {
             Some("app.open-recent"),
             Some(&item.uri().as_str().to_variant()),
         );
-        menu.append_item(&entry);
+        documents.append_item(&entry);
     }
+    menu.append_section(None, &documents);
+    let clear = gio::Menu::new();
+    clear.append_item(&commands::item("app.clear-recent"));
+    menu.append_section(None, &clear);
 }
 
 /// Whether a document is of a kind the app opens, by the extension of its
@@ -812,6 +857,44 @@ mod tests {
             Some(found) => assert_eq!(found, (true, true)),
             None => assert!(std::env::var_os("CI").is_none(), "no display in CI"),
         }
+    }
+
+    #[test]
+    fn b181_export_to_has_the_formats_of_the_profile() {
+        // The recent files of GTK need a display.
+        let found = crate::with_gtk(|| {
+            const OPENS: Filters = &[("Spreadsheets", &["ods"])];
+            const EXPORTS: &[&str] = &["win.export-epub", "win.export-pdf"];
+            let mut profile = crate::profile::tests::profile("Desk", crate::ContainerKind::Sheets);
+            profile.exports = EXPORTS;
+            let main = main_menu(&profile, Some(OPENS), &gio::Menu::new());
+            let save = main.item_link(1, "section").unwrap();
+            let export = (0..save.n_items())
+                .find_map(|i| save.item_link(i, "submenu"))
+                .unwrap();
+            let found: Vec<String> = (0..export.n_items())
+                .filter_map(|i| export.item_attribute_value(i, "action", None)?.get())
+                .collect();
+            found == EXPORTS
+        });
+        match found {
+            Some(found) => assert!(found),
+            None => assert!(std::env::var_os("CI").is_none(), "no display in CI"),
+        }
+    }
+
+    #[test]
+    fn b181_what_an_app_adds_is_in_sections_of_the_menu() {
+        let added = gio::Menu::new();
+        for name in ["win.search", "win.fullscreen"] {
+            let section = gio::Menu::new();
+            section.append(Some(name), Some(name));
+            added.append_section(None, &section);
+        }
+        let menu = with_section(gio::Menu::new(), Some(added.upcast()));
+        assert_eq!(menu.n_items(), 2);
+        let second = menu.item_link(1, "section").unwrap();
+        assert!(second.item_attribute_value(0, "action", None).is_some());
     }
 
     #[test]

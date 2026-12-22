@@ -933,6 +933,7 @@ fn add_actions(app: &adw::Application, profile: &'static Profile) {
             })
             .build();
         app.add_action_entries([open, open_recent]);
+        app.add_action(&window::clear_recent_action(opener.filters));
     }
 }
 

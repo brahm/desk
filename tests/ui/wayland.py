@@ -6,7 +6,9 @@ Writer on Wayland, with no input method running, as KDE Plasma starts
 by default, and reads the text back through the accessibility tree
 (W065), in the document and in a text field (B-111). Then puts Desk
 Tables in full screen with F11 and back (B-165 AC-11): the display of
-the other tests has no window manager to do it.
+the other tests has no window manager to do it. Last, adds pages to a
+document of Desk Writer with the pointer, from the header bar and from a
+menu (W011, B-120).
 
 Since GTK 4.20 the input method of GTK on Wayland leaves dead keys to an
 input method of the compositor; without one, "não" came out "nao".
@@ -27,7 +29,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from helpers.chooser import start_blank  # noqa: E402
-from tables import ROOT, showing_named  # noqa: E402
+from helpers.pointer import Pointer  # noqa: E402
+from tables import ROOT, extents, showing, showing_named  # noqa: E402
 from writer import CONVERT, FIXTURE, WRITER, app_named, check, fail, find, text_of, wait_for, walk  # noqa: E402
 
 from gi.repository import Atspi  # noqa: E402
@@ -80,7 +83,9 @@ def start_sway(work):
     runtime = work / "runtime"
     runtime.mkdir(mode=0o700, parents=True)
     config = work / "sway.conf"
-    config.write_text("output HEADLESS-1 resolution 1280x900\n")
+    # No title bar of Sway: a window fills the screen, so that a point of
+    # the window is the same point of the screen (`click`).
+    config.write_text("output HEADLESS-1 resolution 1280x900\ndefault_border none\n")
     env = dict(
         os.environ,
         XDG_RUNTIME_DIR=str(runtime),
@@ -196,12 +201,62 @@ def full_screen(work, name, row):
         stop(process, sway)
 
 
+def click(pointer, node):
+    """Clicks the middle of a control. GTK counts from inside the padding
+    of the header bar or of the menu, 6 pixels on each side."""
+    box = extents(node)
+    pointer.click(box.x + box.width // 2 + 6, box.y + box.height // 2 + 6)
+
+
+def menu_items(app):
+    """The items of the open menu that show, from top to bottom: GTK gives
+    them no name."""
+    items = [n for n in walk(app) if n.get_role() == Atspi.Role.MENU_ITEM and showing(n)]
+    return sorted((n for n in items if extents(n).height > 0), key=lambda n: extents(n).y)
+
+
+def add_pages(work):
+    """A click on Add Page adds a page on Wayland, and so does Page Break,
+    in a menu inside the Insert menu (W011). The items of a menu of the
+    sidebar did nothing on the computer of the maker (B-120)."""
+    env, sway = start_sway(work)
+    process = pointer = None
+    try:
+        process = subprocess.Popen([str(WRITER)], env=env)
+        app = wait_for("Desk Writer on the accessibility bus", lambda: app_named("desk-writer"))
+        wait_for("its window", lambda: showing_named(app, "Main Menu"))
+        start_blank("Writer")
+        pointer = Pointer(Path(env["XDG_RUNTIME_DIR"]) / env["WAYLAND_DISPLAY"], 1280, 900)
+        click(pointer, wait_for("Sidebar", lambda: showing_named(app, "Sidebar")))
+        wait_for("the thumbnail of the page", lambda: showing_named(app, "Page 1"))
+        click(pointer, wait_for("Add Page", lambda: showing_named(app, "Add Page")))
+        wait_for("the second page", lambda: showing_named(app, "Page 2"))
+        check("a click on Add Page adds a page on Wayland (W011, B-120)", showing_named(app, "Page 3") is None)
+
+        click(pointer, wait_for("Insert", lambda: showing_named(app, "Insert")))
+        whole = len(wait_for("the Insert menu", lambda: menu_items(app)))
+        # Its first item opens the menu of the breaks, which slides in: its
+        # first line goes back, and the second is Page Break.
+        time.sleep(0.5)
+        click(pointer, menu_items(app)[0])
+        wait_for("the menu of the breaks", lambda: 1 < len(menu_items(app)) < whole)
+        time.sleep(0.5)
+        click(pointer, menu_items(app)[1])
+        wait_for("the third page", lambda: showing_named(app, "Page 3"))
+        check("and so does an item of a menu inside a menu (B-120)", not menu_items(app))
+    finally:
+        if pointer is not None:
+            pointer.close()
+        stop(process, sway)
+
+
 def main():
     work = Path(tempfile.mkdtemp(prefix="desk-wayland-"))
     try:
         dead_keys(work / "writer")
         for name, row in (("Tables", "T015"), ("Slides", "S012"), ("Writer", "W012")):
             full_screen(work / f"{name.lower()}-full", name, row)
+        add_pages(work / "pages")
     finally:
         shutil.rmtree(work, ignore_errors=True)
 

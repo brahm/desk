@@ -110,6 +110,8 @@ static PROFILE: Profile = Profile {
         )
         .iwork(n_("Slide…"))
         .when(When::Pages),
+        // Off until phase S5 writes the format (S168).
+        Command::menu("win.export-powerpoint", n_("Power_Point…")),
     ],
     levels: &[Level::Format, Level::Animate, Level::Document],
     area: None,
@@ -120,6 +122,7 @@ static PROFILE: Profile = Profile {
         Setting::Slideshow,
     ],
     comments: false,
+    exports: &["win.export-pdf", "win.export-powerpoint"],
     cells: CellsMenu::TEXT,
 };
 

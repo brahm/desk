@@ -113,7 +113,10 @@ const COMMANDS: &[Command] = &[
         "win.show-highlighting-rules",
         n_("Show _Highlighting Rules…"),
     ),
-    Command::menu("win.sheets", n_("S_heets")),
+    // TODO(B-237): the exports of T5.
+    Command::menu("win.export-excel", n_("_Excel…")),
+    Command::menu("win.export-csv", n_("_CSV…")),
+    Command::menu("win.sheets", n_("Tables and Charts")),
     Command::menu("win.formula-bar", n_("For_mula Bar")),
     Command::menu("win.add-sheet", n_("_Sheet")),
     Command::menu("win.duplicate-sheet", n_("_Duplicate Sheet")),
@@ -220,6 +223,7 @@ static PROFILE: Profile = Profile {
         Setting::CellSuggestions,
     ],
     comments: true,
+    exports: &["win.export-pdf", "win.export-excel", "win.export-csv"],
     cells: CellsMenu {
         paste: "win.paste-formula-results",
         highlighting: true,
