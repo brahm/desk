@@ -103,7 +103,7 @@ pub(crate) struct Around<'a> {
 impl Tagging {
     /// The elements of `document`, whose text is in `language` when it
     /// does not say its own; with those of the cells of every table, or
-    /// but those of tables of [`LARGE_TABLE`] cells or more.
+    /// but those of tables of `LARGE_TABLE` cells or more.
     pub fn new(document: &Document, language: &str, every_cell: bool) -> Self {
         let own = document.language();
         let mut places = HashMap::new();
