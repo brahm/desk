@@ -4350,6 +4350,58 @@ paragraph, and objects on a second page.
 
 ### 2026-12-22
 
+#### Moved tabs between windows, and gave the views their keys (B-128, B-152) (#515)
+
+##### What this changes
+
+The commands and the keys of the window that iWork 16.0 has and Desk did not, built once for the three apps. `docs/specs/B-128-window-commands.md` has the acceptance criteria.
+
+- Move Tab to New Window and Merge All Windows. They are in the context menu of a tab and in Search Commands. A tab dragged out of the tab bar gets a window of its own.
+- The next and the previous tab of the Inspector have a command and keys.
+- Go to Page and Go to Slide open the field of the View menu, on Ctrl+Shift+J.
+- Zoom to Selection, Fit Slide, the page thumbnails and the presenter notes have keys.
+- Page Up, Page Down, Home and End go from slide to slide, and from page to page in a page layout document.
+- Desk Slides no longer shows what only a document of text has. The Document level of its Inspector said margins, headers and mail merge; it now says what it will hold. Search Commands leaves those commands out.
+
+Two defects came out of it, both fixed:
+
+- Ctrl+Shift+] and Ctrl+Shift+[ never ordered an object. The keyboard sends the symbols above them, which align text. They now order an object while one is selected.
+- A closed window stayed in the list of the app, and was taken for an open one.
+
+##### Inventory rows and decisions
+
+- B-152 closes: no row of the survey of Keynote is left on it. S004, S013, S042, S044 and S047 have nothing open.
+- B-128 goes from 37 rows to 14. B-136 goes from 53 rows to 46.
+- L-009: the register refuses a key of Shift and a symbol, which never comes.
+
+##### Decisions assumed
+
+- D-102: the keys above. Ctrl+Alt+G and Ctrl+Alt+P, the closest to those of iWork, are already Group and Choose. The main menu does not have the two commands of the tabs, as its approved mockup does not draw them.
+
+##### How it was tested
+
+- `tests/ui/windows.py` is new and runs the commands and the keys in the three apps.
+- The unit tests of `desk-ui`, `desk-tables`, `desk-slides` and `desk-writer` pass, with Clippy at `-D warnings`. The documentation builds without warnings.
+- All the tests of the interface pass, except `tests/ui/writer.py`, which was not run here: the virtual display of this machine loses the letter ã. The CI runs it.
+- Local review of every file: two findings of medium severity and one of low, all fixed. The change touches no trust boundary.
+- Not checked: the drag of a tab with a pointer, as no window manager runs under the tests. A unit test runs what the drag asks for. The Mac was not connected.
+
+##### Risk of merging
+
+Medium. The change touches how windows close and how the keys reach the document, in the three apps.
+
+##### Left undone
+
+- B-128, the next pull request of part 13: the document of page layout, the Fonts dialog, the help button of the dialogs, the groups that collapse and the Media menu.
+- B-124, phase C2: the commands and keys that define a placeholder.
+- The controls of the Document level of Desk Slides: the theme and the size of the slides in S1, the audio in S2, the settings of the slideshow in S4.
+- The marks of builds and transitions in the navigator, phase S3.
+- B-262, on the Mac: which state of Pages turns Show Next Inspector Tab off.
+
+##### Records updated
+
+The three surveys, `corpus/code-validation.tsv`, `docs/inventory/slides.tsv`, `docs/inventory/writer.tsv`, `docs/backlog/deferred.tsv`, `docs/decisions.md`, `docs/lessons.md`, `docs/interface/README.md`, `docs/phases/C1.md`, and the records of the pull request before.
+
 #### Ran the items of the window and the documents in the apps (B-255) (#514)
 
 ##### What this changes
