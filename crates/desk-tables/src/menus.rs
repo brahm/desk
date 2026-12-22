@@ -8,7 +8,7 @@
 
 use gtk::gio;
 
-use desk_ui::i18n::tr;
+use desk_ui::i18n::{tr, trc};
 
 use crate::PROFILE;
 
@@ -41,25 +41,72 @@ pub(crate) fn view_section() -> gio::Menu {
     menu
 }
 
-/// What Insert adds (NGNM-10): the sheet, what goes in a table, and a
-/// function.
+/// The rows and the columns of Insert.
+fn lines_menu() -> gio::Menu {
+    let menu = gio::Menu::new();
+    menu.append_item(&PROFILE.item_as("win.table-add-row-above", &tr("Row _Above")));
+    menu.append_item(&PROFILE.item_as("win.table-add-row-below", &tr("Row _Below")));
+    menu.append_item(&PROFILE.item_as("win.table-add-column-before", &tr("Column B_efore")));
+    menu.append_item(&PROFILE.item_as("win.table-add-column-after", &tr("Column A_fter")));
+    menu
+}
+
+/// Insert, as mockup tables/61-menu-insert draws it (NGNM-10, B-234): the
+/// sheet, what goes in a cell or in text, and the objects that have no
+/// button. Web Video of the mockup stays out, as an online service (D-004).
+/// The labels have keys of their own here, since a narrow window shows
+/// these entries and the objects of the header bar in one menu.
 pub(crate) fn insert_section() -> gio::Menu {
     let menu = gio::Menu::new();
     let sheet = gio::Menu::new();
     sheet.append_item(&PROFILE.item("win.add-sheet"));
+    sheet.append_submenu(
+        Some(&trc("insert menu", "Ro_ws and Columns")),
+        &lines_menu(),
+    );
     menu.append_section(None, &sheet);
-    let table = gio::Menu::new();
-    table.append_item(&PROFILE.item_as("win.table-add-row-above", &tr("Row _Above")));
-    table.append_item(&PROFILE.item_as("win.table-add-row-below", &tr("Row _Below")));
-    table.append_item(&PROFILE.item_as("win.table-add-column-before", &tr("Column B_efore")));
-    table.append_item(&PROFILE.item_as("win.table-add-column-after", &tr("Column A_fter")));
-    menu.append_section(None, &table);
-    let other = gio::Menu::new();
-    other.append_submenu(
-        Some(&PROFILE.label("cell.function")),
+    let text = gio::Menu::new();
+    text.append_submenu(
+        Some(&trc("insert menu", "_Formula")),
         &crate::bars::function_menu(),
     );
-    menu.append_section(None, &other);
+    let objects = gio::Menu::new();
+    objects.append_submenu(Some(&trc("insert menu", "Li_ne")), &desk_ui::line_menu());
+    let other = gio::Menu::new();
+    for (section, action, label) in [
+        (
+            &text,
+            "win.insert-date",
+            trc("insert menu", "_Date and Time"),
+        ),
+        (&text, "win.insert-link", trc("insert menu", "Lin_k…")),
+        (
+            &objects,
+            "win.insert-equation",
+            trc("insert menu", "_Equation…"),
+        ),
+        (
+            &objects,
+            "win.insert-image-gallery",
+            trc("insert menu", "Image _Gallery"),
+        ),
+        (
+            &objects,
+            "win.record-audio",
+            trc("insert menu", "_Record Audio…"),
+        ),
+        (
+            &other,
+            "win.special-characters",
+            trc("insert menu", "S_pecial Characters…"),
+        ),
+        (&other, "win.insert-picture", trc("insert menu", "Ch_oose…")),
+    ] {
+        section.append_item(&PROFILE.item_as(action, &label));
+    }
+    for section in [&text, &objects, &other] {
+        menu.append_section(None, section);
+    }
     menu
 }
 
@@ -132,8 +179,6 @@ mod tests {
         add("sheet", sheet_menu());
         add("item", item_menu());
         add("cells", desk_ui::cells_menu(&crate::PROFILE));
-        add("data format", crate::bars::data_format_menu());
-        add("more", crate::bars::more_menu());
         add("functions", crate::bars::function_menu());
         out
     }

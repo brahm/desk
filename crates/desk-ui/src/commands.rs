@@ -51,8 +51,9 @@ pub enum Needs {
     Files,
     /// No files yet: the app starts a new document in a tab.
     NoFiles,
-    /// The pages of the text editor, which an app with an area of its
-    /// own, such as the sheets of Desk Tables, does not show.
+    /// The pages or the slides of a document, which a spreadsheet does not
+    /// have: their views, breaks, notes and tracked changes, and the
+    /// commands that come to a spreadsheet in a later phase, such as Find.
     Pages,
     /// A document of text in pages, which a presentation and a
     /// spreadsheet are not: its comments, its views and its layout.
@@ -612,7 +613,7 @@ pub const SHARED: &[Command] = &[
         n_("Show colors"),
         &["<Control><Shift>c"],
         Panes,
-        Pages,
+        Nothing,
     )
     .label(n_("_Colors…"))
     .when(When::Letters),
@@ -621,7 +622,7 @@ pub const SHARED: &[Command] = &[
         n_("Show the functions"),
         &["<Control><Shift>F3"],
         Panes,
-        Pages,
+        Nothing,
     ),
     Command::run(
         "win.find",
@@ -664,7 +665,7 @@ pub const SHARED: &[Command] = &[
         n_("Jump to the selection"),
         &["<Control>j"],
         Panes,
-        Pages,
+        Nothing,
     ),
     Command::run(
         "win.go-to",
@@ -734,13 +735,13 @@ pub const SHARED: &[Command] = &[
         Text,
         Nothing,
     ),
-    Command::run("win.cut", n_("Cut"), &["<Control>x"], Text, Pages)
+    Command::run("win.cut", n_("Cut"), &["<Control>x"], Text, Nothing)
         .label(n_("Cu_t"))
         .when(When::Selection),
-    Command::run("win.copy", n_("Copy"), &["<Control>c"], Text, Pages)
+    Command::run("win.copy", n_("Copy"), &["<Control>c"], Text, Nothing)
         .label(n_("_Copy"))
         .when(When::Selection),
-    Command::run("win.paste", n_("Paste"), &["<Control>v"], Text, Pages)
+    Command::run("win.paste", n_("Paste"), &["<Control>v"], Text, Nothing)
         .label(n_("_Paste"))
         .when(When::Clipboard),
     // Ctrl+Shift+V is Paste Special in GNOME.
@@ -749,7 +750,7 @@ pub const SHARED: &[Command] = &[
         n_("Paste and match style"),
         &["<Control><Shift>v", "<Control><Shift><Alt>v"],
         Text,
-        Pages,
+        Nothing,
     )
     .label(n_("Paste and _Match Style"))
     .when(When::Clipboard),
@@ -758,7 +759,7 @@ pub const SHARED: &[Command] = &[
         n_("Select all"),
         &["<Control>a"],
         Text,
-        Pages,
+        Nothing,
     )
     .label(n_("Select _All")),
     Command::run(
@@ -774,61 +775,61 @@ pub const SHARED: &[Command] = &[
         n_("Special characters"),
         &["<Control>period"],
         Text,
-        Pages,
+        Nothing,
     )
     .label(n_("Special _Characters…"))
     .iwork(n_("Emoji & Symbols")),
-    Command::keys(n_("Line break"), &["<Shift>Return"], Text, Pages),
+    Command::keys(n_("Line break"), &["<Shift>Return"], Text, Nothing),
     Command::keys(
         n_("Delete the word before"),
         &["<Control>BackSpace"],
         Text,
-        Pages,
+        Nothing,
     ),
     Command::keys(
         n_("Move by word"),
         &["<Control>Left", "<Control>Right"],
         Text,
-        Pages,
+        Nothing,
     ),
     Command::keys(
         n_("Move by paragraph"),
         &["<Control>Up", "<Control>Down"],
         Text,
-        Pages,
+        Nothing,
     ),
     Command::keys(
         n_("Start or end of the line"),
         &["Home", "End"],
         Text,
-        Pages,
+        Nothing,
     ),
     Command::keys(
         n_("Start or end of the document"),
         &["<Control>Home", "<Control>End"],
         Text,
-        Pages,
+        Nothing,
     ),
     Command::keys(
         n_("Select while moving"),
         &["<Shift>Left", "<Shift>Right"],
         Text,
-        Pages,
+        Nothing,
     ),
     Command::keys(
         n_("Change the level of a list item alone"),
         &["<Alt><Shift>Right", "<Alt><Shift>Left"],
         Text,
-        Pages,
+        Nothing,
     ),
-    Command::run("win.bold", n_("Bold"), &["<Control>b"], Text, Pages).label(n_("_Bold")),
-    Command::run("win.italic", n_("Italic"), &["<Control>i"], Text, Pages).label(n_("_Italic")),
+    Command::run("win.bold", n_("Bold"), &["<Control>b"], Text, Nothing).label(n_("_Bold")),
+    Command::run("win.italic", n_("Italic"), &["<Control>i"], Text, Nothing).label(n_("_Italic")),
     Command::run(
         "win.underline",
         n_("Underline"),
         &["<Control>u"],
         Text,
-        Pages,
+        Nothing,
     )
     .label(n_("_Underline")),
     Command::run(
@@ -836,28 +837,28 @@ pub const SHARED: &[Command] = &[
         n_("Align left"),
         &["<Control>braceleft"],
         Text,
-        Pages,
+        Nothing,
     ),
     Command::run(
         "win.align('center')",
         n_("Center"),
         &["<Control>bar"],
         Text,
-        Pages,
+        Nothing,
     ),
     Command::run(
         "win.align('right')",
         n_("Align right"),
         &["<Control>braceright"],
         Text,
-        Pages,
+        Nothing,
     ),
     Command::run(
         "win.copy-paragraph-style",
         n_("Copy paragraph style"),
         &["<Control><Alt>c"],
         Text,
-        Pages,
+        Nothing,
     )
     .label(n_("Copy _Paragraph Style"))
     .when(When::InText),
@@ -866,7 +867,7 @@ pub const SHARED: &[Command] = &[
         n_("Copy character style"),
         &["<Control><Shift><Alt>c"],
         Text,
-        Pages,
+        Nothing,
     )
     .label(n_("Copy C_haracter Style"))
     .when(When::InText),
@@ -875,7 +876,7 @@ pub const SHARED: &[Command] = &[
         n_("Paste style"),
         &["<Control><Alt>v"],
         Text,
-        Pages,
+        Nothing,
     )
     .label(n_("Paste Sty_le")),
     Command::keys(
@@ -891,13 +892,13 @@ pub const SHARED: &[Command] = &[
             "<Control>8",
         ],
         Text,
-        Pages,
+        Nothing,
     ),
     Command::keys(
         n_("Apply a style and drop the formatting over it"),
         &["<Control><Shift>1"],
         Text,
-        Pages,
+        Nothing,
     ),
     Command::run(
         "win.check-spelling",
@@ -913,16 +914,16 @@ pub const SHARED: &[Command] = &[
         n_("Duplicate"),
         &["<Control>d"],
         Objects,
-        Pages,
+        Nothing,
     )
     .label(n_("Dupl_icate"))
     .when(When::Object),
     // Delete and Replace Image… of the context menu of objects, as
     // mockups 66 draw it (B-248).
-    Command::run("win.delete-objects", "", &[], Objects, Pages)
+    Command::run("win.delete-objects", "", &[], Objects, Nothing)
         .label(n_("_Delete"))
         .when(When::Object),
-    Command::run("win.replace-image", "", &[], Objects, Pages)
+    Command::run("win.replace-image", "", &[], Objects, Nothing)
         .label(n_("Replace _Image…"))
         .when(When::Image),
     // Ctrl+Shift+V is Paste Special in GNOME, so Choose… of Pages moves to
@@ -932,7 +933,7 @@ pub const SHARED: &[Command] = &[
         n_("Choose an image, movie or sound"),
         &["<Control><Alt>p"],
         Objects,
-        Pages,
+        Nothing,
     )
     .label(n_("_Image, Movie or Sound…"))
     .iwork(n_("Choose…")),
@@ -942,7 +943,7 @@ pub const SHARED: &[Command] = &[
         n_("Insert an equation"),
         &["<Control><Alt>e"],
         Objects,
-        Pages,
+        Nothing,
     )
     .label(n_("_Equation…"))
     .when(When::Equation),
@@ -952,7 +953,7 @@ pub const SHARED: &[Command] = &[
         n_("Mask the picture"),
         &["<Control><Shift>m"],
         Objects,
-        Pages,
+        Nothing,
     )
     .when(When::Image),
     Command::run(
@@ -960,7 +961,7 @@ pub const SHARED: &[Command] = &[
         n_("Bring to front"),
         &["<Control><Shift>bracketright"],
         Objects,
-        Pages,
+        Nothing,
     )
     .label(n_("Bring to _Front"))
     .when(When::Forward),
@@ -969,7 +970,7 @@ pub const SHARED: &[Command] = &[
         n_("Bring forward"),
         &["<Control>bracketright"],
         Objects,
-        Pages,
+        Nothing,
     )
     .label(n_("Bring _Forward"))
     .when(When::Forward),
@@ -978,7 +979,7 @@ pub const SHARED: &[Command] = &[
         n_("Send backward"),
         &["<Control>bracketleft"],
         Objects,
-        Pages,
+        Nothing,
     )
     .label(n_("Send _Backward"))
     .when(When::Backward),
@@ -987,7 +988,7 @@ pub const SHARED: &[Command] = &[
         n_("Send to back"),
         &["<Control><Shift>bracketleft"],
         Objects,
-        Pages,
+        Nothing,
     )
     .label(n_("Send to Bac_k"))
     .when(When::Backward),
@@ -996,7 +997,7 @@ pub const SHARED: &[Command] = &[
         n_("Group"),
         &["<Control><Alt>g"],
         Objects,
-        Pages,
+        Nothing,
     )
     .label(n_("_Group"))
     .when(When::Objects),
@@ -1005,11 +1006,11 @@ pub const SHARED: &[Command] = &[
         n_("Ungroup"),
         &["<Control><Shift><Alt>g"],
         Objects,
-        Pages,
+        Nothing,
     )
     .label(n_("_Ungroup"))
     .when(When::Group),
-    Command::run("win.lock", n_("Lock"), &["<Control>l"], Objects, Pages)
+    Command::run("win.lock", n_("Lock"), &["<Control>l"], Objects, Nothing)
         .label(n_("_Lock"))
         .when(When::Unlocked),
     Command::run(
@@ -1017,7 +1018,7 @@ pub const SHARED: &[Command] = &[
         n_("Unlock"),
         &["<Control><Shift><Alt>l"],
         Objects,
-        Pages,
+        Nothing,
     )
     .label(n_("U_nlock"))
     .when(When::Locked),
@@ -1025,7 +1026,7 @@ pub const SHARED: &[Command] = &[
         n_("Nudge the selected objects"),
         &["Left", "Right", "Up", "Down"],
         Objects,
-        Pages,
+        Nothing,
     ),
     Command::keys(n_("Deselect the objects"), &["Escape"], Objects, Pages),
     // What the documents hold.
@@ -1154,15 +1155,15 @@ pub const SHARED: &[Command] = &[
     Command::menu("win.move-to", n_("_Move To…")),
     Command::menu("win.revert", n_("Revert to _Last Opened")),
     Command::menu("win.import-styles", n_("_Import Styles…")),
-    Command::menu("win.thumbnails", n_("Page _Thumbnails")),
-    Command::menu("win.contents", n_("Table of C_ontents")),
+    Command::menu("win.thumbnails", n_("Page _Thumbnails")).needs(Pages),
+    Command::menu("win.contents", n_("Table of C_ontents")).needs(Pages),
     Command::menu("win.comments", n_("_Comments")).iwork(n_("Show Comments Pane")),
-    Command::menu("win.edit-page-templates", n_("Edit Page _Templates")),
+    Command::menu("win.edit-page-templates", n_("Edit Page _Templates")).needs(Pages),
     Command::menu("win.warnings", n_("Document _Warnings")).iwork(n_("Show Warnings")),
-    Command::menu("win.outline", n_("As _Outline")),
-    Command::menu("win.text-size('auto')", n_("_Auto")),
-    Command::menu("win.text-size('bigger')", n_("_Bigger")),
-    Command::menu("win.text-size('smaller')", n_("_Smaller")),
+    Command::menu("win.outline", n_("As _Outline")).needs(Pages),
+    Command::menu("win.text-size('auto')", n_("_Auto")).needs(Pages),
+    Command::menu("win.text-size('bigger')", n_("_Bigger")).needs(Pages),
+    Command::menu("win.text-size('smaller')", n_("_Smaller")).needs(Pages),
     Command::menu("win.insert-table", n_("_Table")),
     Command::menu("win.insert-text-box", n_("Te_xt Box")),
     Command::menu("win.insert-model", n_("3D _Object…")),
@@ -1176,27 +1177,40 @@ pub const SHARED: &[Command] = &[
         .needs(Words),
     Command::menu("win.insert-page-break", n_("_Page Break"))
         .named(n_("Insert page break"))
-        .when(When::InText),
+        .when(When::InText)
+        .needs(Pages),
     Command::menu("win.insert-column-break", n_("_Column Break"))
         .named(n_("Insert column break"))
-        .when(When::InText),
-    Command::menu("win.insert-layout-break", n_("_Layout Break")).named(n_("Insert layout break")),
+        .when(When::InText)
+        .needs(Pages),
+    Command::menu("win.insert-layout-break", n_("_Layout Break"))
+        .named(n_("Insert layout break"))
+        .needs(Pages),
     Command::menu("win.insert-section-break", n_("_Section Break"))
         .named(n_("Insert section break"))
-        .when(When::Break),
-    Command::menu("win.captured-pages", n_("_Captured Pages…")),
-    Command::menu("win.insert-auto-page-numbers", n_("_Auto Page Numbers…")),
-    Command::menu("win.insert-page-number", n_("Page _Number")).when(When::InText),
-    Command::menu("win.insert-page-count", n_("Page Co_unt")).when(When::InText),
+        .when(When::Break)
+        .needs(Pages),
+    Command::menu("win.captured-pages", n_("_Captured Pages…")).needs(Pages),
+    Command::menu("win.insert-auto-page-numbers", n_("_Auto Page Numbers…")).needs(Pages),
+    Command::menu("win.insert-page-number", n_("Page _Number"))
+        .when(When::InText)
+        .needs(Pages),
+    Command::menu("win.insert-page-count", n_("Page Co_unt"))
+        .when(When::InText)
+        .needs(Pages),
     Command::menu("win.insert-date", n_("_Date"))
         .iwork(n_("Date & Time"))
         .when(When::InText),
     Command::menu("win.insert-file-name", n_("_File Name")),
-    Command::menu("win.insert-note", n_("Foot_note")).when(When::InText),
-    Command::menu("win.next-note", n_("Ne_xt Note")),
-    Command::menu("win.previous-note", n_("Pre_vious Note")),
-    Command::menu("win.update-toc", n_("Update Table of C_ontents")),
-    Command::menu("win.insert-bookmark", n_("_Bookmark")).when(When::InText),
+    Command::menu("win.insert-note", n_("Foot_note"))
+        .when(When::InText)
+        .needs(Pages),
+    Command::menu("win.next-note", n_("Ne_xt Note")).needs(Pages),
+    Command::menu("win.previous-note", n_("Pre_vious Note")).needs(Pages),
+    Command::menu("win.update-toc", n_("Update Table of C_ontents")).needs(Pages),
+    Command::menu("win.insert-bookmark", n_("_Bookmark"))
+        .when(When::InText)
+        .needs(Pages),
     Command::menu(
         "win.inspector-tab::bookmarks",
         n_("Manage Bookmark _Suggestions"),
@@ -1313,9 +1327,13 @@ pub const SHARED: &[Command] = &[
     .needs(Words)
     .iwork(n_("Make Layout Objects Selectable")),
     // Desk Writer gives Highlight its key.
-    Command::menu("win.insert-highlight", n_("_Highlight")).when(When::Text),
-    Command::menu("win.remove-comments", n_("_Remove Highlights and Comments")).when(When::Text),
-    Command::menu("win.delete-page", n_("Delete _Page…")),
+    Command::menu("win.insert-highlight", n_("_Highlight"))
+        .when(When::Text)
+        .needs(Pages),
+    Command::menu("win.remove-comments", n_("_Remove Highlights and Comments"))
+        .when(When::Text)
+        .needs(Pages),
+    Command::menu("win.delete-page", n_("Delete _Page…")).needs(Pages),
     Command::menu("win.none", n_("No Guesses Found")),
     Command::menu("win.field-date-update", n_("_Automatically Update on Open")),
     Command::menu("win.field-file-path", n_("Show _Directory Path")),
@@ -1333,11 +1351,15 @@ pub const SHARED: &[Command] = &[
         n_("_Remove Phonetic Guide Text"),
     )
     .when(When::Phonetic),
-    Command::menu("win.track-changes", n_("_Track Changes")),
-    Command::menu("win.accept-change", n_("Acc_ept Change")).when(When::Change),
-    Command::menu("win.reject-change", n_("Re_ject Change")).when(When::Change),
-    Command::menu("win.accept-all-changes", n_("_Accept All Changes")),
-    Command::menu("win.reject-all-changes", n_("_Reject All Changes")),
+    Command::menu("win.track-changes", n_("_Track Changes")).needs(Pages),
+    Command::menu("win.accept-change", n_("Acc_ept Change"))
+        .when(When::Change)
+        .needs(Pages),
+    Command::menu("win.reject-change", n_("Re_ject Change"))
+        .when(When::Change)
+        .needs(Pages),
+    Command::menu("win.accept-all-changes", n_("_Accept All Changes")).needs(Pages),
+    Command::menu("win.reject-all-changes", n_("_Reject All Changes")).needs(Pages),
     Command::menu("win.save-final", n_("_Save a Copy as Final…")).needs(Words),
     Command::menu("win.convert-quotes", n_("Convert _Quotes")),
     Command::menu("win.make-upper-case", n_("Make _Upper Case")).when(When::Text),
@@ -1370,8 +1392,12 @@ pub const SHARED: &[Command] = &[
     Command::menu("win.connection-lines", n_("Show Co_nnection Lines")),
     Command::menu("win.go-to-slide('first')", n_("_First Slide")),
     Command::menu("win.go-to-slide('last')", n_("_Last Slide")),
-    Command::menu("win.go-to-page-end('first')", n_("_First Page")).when(When::Pages),
-    Command::menu("win.go-to-page-end('last')", n_("_Last Page")).when(When::Pages),
+    Command::menu("win.go-to-page-end('first')", n_("_First Page"))
+        .when(When::Pages)
+        .needs(Pages),
+    Command::menu("win.go-to-page-end('last')", n_("_Last Page"))
+        .when(When::Pages)
+        .needs(Pages),
     Command::menu("win.zoom('content')", n_("Zoom to Fit _Content")),
     Command::menu("win.auto-center", n_("_Auto-Center")),
     Command::menu(
@@ -1404,8 +1430,8 @@ pub const SHARED: &[Command] = &[
     Command::menu("thumbs.duplicate", n_("D_uplicate")),
     Command::menu("thumbs.delete", n_("_Delete")),
     Command::menu("thumbs.select-all", n_("Select _All")),
-    Command::menu("win.page-layout('one')", n_("_One Page")),
-    Command::menu("win.page-layout('two')", n_("_Two Pages")),
+    Command::menu("win.page-layout('one')", n_("_One Page")).needs(Pages),
+    Command::menu("win.page-layout('two')", n_("_Two Pages")).needs(Pages),
     Command::menu("win.combine-shapes('unite')", n_("Unite Shapes")).when(When::Shapes),
     Command::menu("win.combine-shapes('intersect')", n_("Intersect Shapes")).when(When::Shapes),
     Command::menu("win.combine-shapes('subtract')", n_("Subtract Shapes")).when(When::Shapes),
@@ -1416,9 +1442,13 @@ pub const SHARED: &[Command] = &[
     Command::menu("win.allow-hyphenation", n_("Allow _Hyphenation")),
     Command::menu("win.set-password", n_("Set Pass_word…")),
     Command::menu("win.change-password", n_("Change Pass_word…")),
-    Command::menu("win.page-templates", n_("Page _Templates…")),
-    Command::menu("win.reapply-page-template", n_("_Reapply Page Template")).when(When::Template),
-    Command::menu("win.mail-merge", n_("_Mail Merge…")).when(When::MergeFields),
+    Command::menu("win.page-templates", n_("Page _Templates…")).needs(Pages),
+    Command::menu("win.reapply-page-template", n_("_Reapply Page Template"))
+        .when(When::Template)
+        .needs(Pages),
+    Command::menu("win.mail-merge", n_("_Mail Merge…"))
+        .when(When::MergeFields)
+        .needs(Pages),
     Command::menu("win.new-character-style", n_("_New Style from Selection"))
         .when(When::TextOverrides),
     Command::menu("app.about", n_("_About {app}")),
@@ -1428,14 +1458,18 @@ pub const SHARED: &[Command] = &[
     Command::menu("win.align", n_("_Alignment")).when(When::Alike),
     Command::menu("win.align-objects", n_("_Align Objects")).when(When::Object),
     Command::menu("win.mask-with-shape", n_("Mask with S_hape")).when(When::Image),
-    Command::menu("win.author-color", n_("_Author Color")),
-    Command::menu("win.markup", n_("Change _Markup")),
+    Command::menu("win.author-color", n_("_Author Color")).needs(Pages),
+    Command::menu("win.markup", n_("Change _Markup")).needs(Pages),
     Command::menu("win.insert-chart-kind", n_("C_hart")),
     Command::menu("win.insert-shape", n_("S_hape")),
-    Command::menu("win.insert-toc-in", n_("_Table of Contents")).when(When::InText),
-    Command::menu("win.navigate", n_("Previous or Next Place")).when(When::Step),
-    Command::menu("win.navigate-by", n_("Navigate _By")),
-    Command::menu("win.count", n_("Word Count")),
+    Command::menu("win.insert-toc-in", n_("_Table of Contents"))
+        .when(When::InText)
+        .needs(Pages),
+    Command::menu("win.navigate", n_("Previous or Next Place"))
+        .when(When::Step)
+        .needs(Pages),
+    Command::menu("win.navigate-by", n_("Navigate _By")).needs(Pages),
+    Command::menu("win.count", n_("Word Count")).needs(Pages),
     Command::menu("win.object-wrap", n_("_Wrap")).needs(Words),
     Command::menu("win.paragraph-style", n_("Paragraph Style")),
     Command::menu("win.character-style", n_("C_haracter Style")),
@@ -1468,8 +1502,8 @@ impl Profile {
             Nothing => true,
             Files => self.files.is_some(),
             NoFiles => self.files.is_none(),
-            Pages => self.area.is_none(),
-            Words => self.area.is_none() && self.container == ContainerKind::Pages,
+            Pages => self.container != ContainerKind::Sheets,
+            Words => self.container == ContainerKind::Pages,
             Guide => self.guide,
             Slides => self.container == ContainerKind::Slides,
         }
@@ -1481,6 +1515,26 @@ impl Profile {
     /// were; the dialog alone leaves them out.
     pub(crate) fn binds(&self, needs: Needs) -> bool {
         needs == Pages || self.has(needs)
+    }
+
+    /// The names of the actions of the window that only a document of pages
+    /// or of slides has, when the app has neither (B-170 AC-29).
+    pub(crate) fn missing(&self) -> std::collections::HashSet<String> {
+        let mut out = std::collections::HashSet::new();
+        if self.has(Pages) {
+            return out;
+        }
+        for command in self.register() {
+            if matches!(command.needs, Pages | Words)
+                && let Some((action, _)) = command
+                    .action
+                    .and_then(|a| gio::Action::parse_detailed_name(a).ok())
+                && let Some(name) = action.strip_prefix("win.")
+            {
+                out.insert(name.to_owned());
+            }
+        }
+        out
     }
 
     /// Every command of the register in the app: the shared ones, then its
@@ -1801,6 +1855,21 @@ mod tests {
         assert!(never_comes("<Control><Shift>0") && never_comes("<Control><Shift>grave"));
         assert!(!never_comes("<Control><Shift>j") && !never_comes("<Control>parenright"));
         assert!(!never_comes("<Control><Shift>Tab"));
+    }
+
+    /// AC-29 of docs/specs/B-170-one-surface.md.
+    #[test]
+    fn t172_the_commands_a_sheet_lacks_are_off() {
+        let missing = profile("Test", ContainerKind::Sheets).missing();
+        for name in ["insert-page-break", "thumbnails", "export-word"] {
+            assert!(missing.contains(name), "{name} is off in a sheet");
+        }
+        for name in ["insert-shape", "duplicate-objects", "group", "cut"] {
+            assert!(!missing.contains(name), "{name} works in a sheet");
+        }
+        for container in [ContainerKind::Pages, ContainerKind::Slides] {
+            assert!(profile("Test", container).missing().is_empty());
+        }
     }
 
     #[test]

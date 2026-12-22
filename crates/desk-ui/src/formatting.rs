@@ -441,6 +441,7 @@ impl Inspector {
             vec![Tab::new("style", n_("Style"), &[graphic]), arrange()],
         );
         contexts.insert(Context::Mixed, vec![arrange()]);
+        contexts.insert(Context::Sheet, vec![Tab::new("sheet", n_("Sheet"), &[])]);
         // The Page pane of Pages: what a page of a page layout document has
         // of its own (INT-03).
         contexts.insert(
@@ -881,7 +882,11 @@ impl Inspector {
         if let Some(editor) = (self.editor)() {
             page_layout = editor.is_page_layout() && !editor.is_presentation();
             if page_layout && editor.nothing_selected() {
-                context = Context::Page;
+                context = if editor.is_spreadsheet() {
+                    Context::Sheet
+                } else {
+                    Context::Page
+                };
             }
             if let Some(different) = editor.different_kinds() {
                 context = different;

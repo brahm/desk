@@ -256,6 +256,9 @@ impl TextEditor {
     /// style in the popover of the Table button does (PXV-14), or in the
     /// look of new tables.
     pub fn insert_table_of(&self, style: Option<desk_model::StyleId>) {
+        if self.insert_table_on_sheet(style) {
+            return;
+        }
         let setup = self.state.borrow().layout.setup;
         let mut room = setup.width.to_pt() - setup.margin_left.to_pt() - setup.margin_right.to_pt();
         // As wide as the first column of the text, when it has more.
@@ -800,6 +803,10 @@ impl TextEditor {
         } else {
             String::new()
         };
+        {
+            let mut state = self.state.borrow_mut();
+            state.described = state.objects.clone();
+        }
         let area = self.view.area();
         if text.is_empty() {
             area.reset_property(gtk::AccessibleProperty::Description);

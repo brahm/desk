@@ -42,7 +42,7 @@ pub enum Menu {
     /// What Search Commands lists besides the menus of the window: the
     /// context menus of what the area shows.
     Search,
-    /// The context menu of an object, or of nothing selected.
+    /// The context menu with nothing selected, after Paste and Select All.
     Context,
 }
 
@@ -66,10 +66,6 @@ pub trait AppArea {
     /// Its commands, which the window adds to the actions of the tab in
     /// place of any of the same name. Called once.
     fn actions(&self) -> Vec<gio::SimpleAction>;
-
-    /// Takes the function that shows the Inspector at a level, once the tab
-    /// is built.
-    fn connect(&self, show_level: Rc<dyn Fn(Level)>);
 
     /// Shows the document of `editor`, in place of the one shown, and
     /// follows it from here on.

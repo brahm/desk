@@ -510,6 +510,12 @@ impl TextEditor {
     /// Selects every floating object that a click can select, as Select
     /// All does when no text is being typed in (OBJ-21).
     pub(super) fn select_all_objects(&self) {
+        // Where one page shows at a time, those on it alone.
+        let shown = self
+            .view
+            .shows_alone()
+            .then(|| self.view.current_page())
+            .flatten();
         let ids: Vec<NodeId> = {
             let state = self.state.borrow();
             let selectable = state.selectable;
@@ -519,6 +525,11 @@ impl TextEditor {
                 .objects()
                 .iter()
                 .filter(|o| o.anchor != Anchor::InText && selectable.allows(o))
+                .filter(|o| {
+                    shown.is_none_or(|page| {
+                        super::objects::find(&state.layout, o.id).is_some_and(|(on, _)| on == page)
+                    })
+                })
                 .map(|o| o.id)
                 .collect()
         };

@@ -87,10 +87,38 @@ Desk Tables on the shared editor (B-170):
   Numbers, and at 100% when that is Automatic, since a sheet has no width
   to fit.
 
+The objects on a sheet (B-234):
+
+- AC-24. The six object buttons of the header bar are those of the other
+  two apps, with the popovers of mockups `tables/62` to `tables/65`, and
+  put their object on the sheet in view. Comment is off until comments
+  come to the cells (T092, phase C3).
+- AC-25. Insert has the entries of mockup `tables/61-menu-insert`, and in
+  a narrow window those of `tables/95-narrow-360-insert`. Web Video, which
+  both draw, stays out as an online service (D-004).
+- AC-26. The Format pane is that of the other two apps, by what is
+  selected: a table and its cells, a chart, a shape, text, an image and
+  the other kinds. The Data and Sheet levels stay those of Desk Tables.
+- AC-27. The context menu follows what is selected: cells, objects, text,
+  or nothing, where the menu of the sheet comes after Paste and Select
+  All. With cells selected it is that of the cells, in the three apps.
+- AC-28. Cut, Copy, Paste, Duplicate, Delete, Select All, the order, the
+  alignment and the groups work on the objects of a sheet with the keys of
+  the other apps. Select All takes the objects of the sheet or of the
+  slide in view, and no other.
+- AC-29. A command that a sheet has no use for, or that comes in a later
+  phase, is off in the menus and does nothing by its key.
+- AC-30. A table pasted, copied or renamed on a sheet has a name that no
+  other table of the sheet has.
+- AC-31. A screen reader hears the object that was just inserted, pasted
+  or deleted, and not the one selected before.
+
 ## Out of this item
 
-- The object buttons, the Insert menu and the object panes of Desk Tables
-  are part 3 of C2.
+- The kinds of lines and of connection lines (B-124) are part 5 of C2, and
+  the rest of each object pane is in parts 4 to 9.
+- The media browser of Desk Tables (B-036), the placeholders (B-254) and
+  the settings of the objects (B-145) are the next pull request of part 3.
 - The rows of the keyboard in the navigator (Up, Down, Return, Tab) are
   phase S1 (KS-1295 to KS-1307).
 - The masters in the navigator are phase S1 (D-071).
@@ -113,6 +141,18 @@ Desk Tables on the shared editor (B-170):
 - AC-22: the three apps pass the same tests of files, windows and tabs
   (`tests/ui/files.py`, `tests/ui/windows.py`).
 - AC-23: `tests/ui/tables.py`.
+- AC-24, AC-26, AC-28 and AC-31: `tests/ui/tables.py`, which puts a shape,
+  a text box and a chart on a sheet, reads their panes, and copies,
+  pastes, duplicates and deletes them. The panes and the popovers were
+  read beside the mockups.
+- AC-25: a capture beside mockup `tables/61-menu-insert`, and
+  `gnm_09_the_menus_with_what_tables_adds_have_keys_of_their_own`.
+- AC-27: `b168_ac13_each_kind_of_selection_has_its_context_menu`, and
+  captures of the menus of cells, of a shape and of the sheet.
+- AC-28, Select All: the unit tests `select_all_takes` of
+  `editing/sheets.rs` and `editing/slides.rs`.
+- AC-29: `t172_the_commands_a_sheet_lacks_are_off`.
+- AC-30: `ntab_09_a_copy_of_a_table_takes_a_free_name` in the model.
 - AC-5 and AC-11: a capture of the window beside mockup
   `slides/50-sidebar-navigator`.
 

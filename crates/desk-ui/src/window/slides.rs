@@ -359,17 +359,7 @@ pub(super) fn insert_menu(objects: bool, add: bool) -> gio::Menu {
         menu.append_section(None, &slides);
     }
     if objects {
-        let items = gio::Menu::new();
-        items.append_item(&commands::item("win.insert-table"));
-        items.append_item(&commands::item("win.insert-chart"));
-        items.append_item(&commands::item("win.insert-text-box"));
-        items.append_submenu(
-            Some(&commands::label("win.insert-shape")),
-            &super::header::shape_menu(),
-        );
-        items.append_item(&commands::item("win.insert-picture"));
-        items.append_item(&commands::item("win.insert-comment"));
-        menu.append_section(None, &items);
+        menu.append_section(None, &super::header::object_items());
     }
     if !add {
         menu.append_section(None, &slides);

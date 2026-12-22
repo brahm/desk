@@ -1424,7 +1424,8 @@ impl Edit {
     }
 
     /// Puts an object in front of the others.
-    pub fn add_object(&mut self, object: crate::Object) -> Result<(), ModelError> {
+    pub fn add_object(&mut self, mut object: crate::Object) -> Result<(), ModelError> {
+        self.name_on_sheet(&mut object);
         let index = self.doc.objects().len();
         self.insert_object(index, object)
     }

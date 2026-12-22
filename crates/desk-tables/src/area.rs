@@ -15,16 +15,15 @@ use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
 use adw::prelude::*;
-use desk_model::table::TableError;
-use desk_model::{Document, Edit, ModelError, NodeId, Table};
+use desk_model::{Document, Edit, ModelError, NodeId};
 use gtk::{gio, glib};
 
 use desk_ui::app_area::{AppArea, Menu, SidebarPage};
 use desk_ui::i18n::{n_, tr};
-use desk_ui::{CellSelection, DocumentView, TextEditor};
+use desk_ui::{DocumentView, TextEditor};
 
 use crate::bars::{BottomBar, FormulaBar};
-use crate::inspector::{Change, Inspector};
+use crate::inspector::Inspector;
 use crate::menus;
 use crate::view::{self, ItemKind, Sheet};
 
@@ -73,16 +72,8 @@ const TABLE_STYLES: [&str; 10] = [
     n_("Blue Fill"),
 ];
 
-/// The table that the Table button puts on a sheet: the first of the
-/// tables of the Blank template, Headers, of 5 columns by 10 rows with a
-/// header row and a header column (NTAB-05).
-const NEW_TABLE: (u32, u32) = (10, 5);
-
 /// What an action of the window does.
 type AreaAction = fn(&Rc<SheetsArea>);
-
-/// Shows the Inspector at a level.
-type ShowLevel = Rc<dyn Fn(desk_ui::Level)>;
 
 /// What the menu of the sidebar was opened on.
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -97,8 +88,6 @@ pub(crate) struct SheetsArea {
     root: gtk::Box,
     /// The commands of the document, which the window answers as `win.`.
     actions: gio::SimpleActionGroup,
-    /// Shows the Inspector at a level, once the window has the area.
-    show_level: RefCell<Option<ShowLevel>>,
     /// The pages of the sidebar: name, action, title, width and child.
     pages: Vec<(&'static str, &'static str, String, f64, gtk::Widget)>,
     /// The sheets, of which it shows one.
@@ -185,10 +174,12 @@ impl SheetsArea {
         let inspector_slot: Rc<RefCell<Option<std::rc::Weak<Self>>>> = Rc::new(RefCell::new(None));
         let inspector = {
             let slot = inspector_slot.clone();
-            Inspector::new(move |change| {
+            Inspector::new(move |name| {
                 let this = slot.borrow().as_ref().and_then(std::rc::Weak::upgrade);
-                if let Some(this) = this {
-                    this.inspector_changed(change);
+                if let Some(this) = this
+                    && let Some(sheet) = this.sheet_id(this.current())
+                {
+                    this.rename_sheet(sheet, name);
                 }
             })
         };
@@ -208,7 +199,6 @@ impl SheetsArea {
         let this = Rc::new(Self {
             root,
             actions: gio::SimpleActionGroup::new(),
-            show_level: RefCell::new(None),
             pages,
             editor: RefCell::new(None),
             view,
@@ -274,7 +264,8 @@ impl SheetsArea {
             .area()
             .update_property(&[gtk::accessible::Property::Label(&sheet.name)]);
         self.fill_sidebar(&document, current, &sheet, selected);
-        self.inspector.show(view::counts(&document), &sheet, item);
+        let table = item.is_some_and(crate::view::SheetItem::is_table);
+        self.inspector.show(view::counts(&document), &sheet, table);
         self.bottom.show_count(
             cells
                 .as_ref()
@@ -310,7 +301,7 @@ impl SheetsArea {
             .set_title(Some(&tr("In “{sheet}”").replace("{sheet}", &sheet.name)));
         for item in &sheet.items {
             let icon = match item.kind {
-                ItemKind::Table(_) => "desk-table-symbolic",
+                ItemKind::Table => "desk-table-symbolic",
                 ItemKind::Chart => "desk-chart-symbolic",
             };
             self.items_section.append(
@@ -507,61 +498,9 @@ impl SheetsArea {
         }
     }
 
-    /// Changes the table selected as one action that undo takes back, or
-    /// rings the bell when it cannot be made.
-    fn change_table<E>(
-        &self,
-        name: &str,
-        change: impl FnOnce(&mut Table, &mut CellSelection) -> Result<(), E>,
-    ) {
-        let Some(editor) = self.editor() else { return };
-        if editor.is_locked() || editor.table_selection().is_none() {
-            self.root.error_bell();
-            return;
-        }
-        editor.rearrange_table(name, |table, cells| {
-            let before = table.clone();
-            if change(table, cells).is_err() {
-                *table = before;
-                self.root.error_bell();
-            }
-        });
-    }
-
-    /// Applies what the Inspector asks.
-    fn inspector_changed(&self, change: Change) {
-        match change {
-            Change::SheetName(name) => {
-                if let Some(sheet) = self.sheet_id(self.current()) {
-                    self.rename_sheet(sheet, &name);
-                }
-            }
-            Change::ItemName(name) => {
-                let Some(item) = self.selected() else {
-                    self.root.error_bell();
-                    return;
-                };
-                self.change("Rename Table", |edit| {
-                    edit.rename_table(item, &name).map(|()| None)
-                });
-            }
-            Change::NameShown(shown) => self.set_name_shown(shown),
-            Change::Grid(grid) => {
-                self.change_table("Change Table", |table, _| grid.apply_to(table));
-            }
-        }
-    }
-
     fn rename_sheet(&self, sheet: NodeId, name: &str) {
         self.change("Rename Sheet", |edit| {
             edit.rename_sheet(sheet, name).map(|()| None)
-        });
-    }
-
-    fn set_name_shown(&self, shown: bool) {
-        self.change_table("Show Table Name", |table, _| {
-            table.options.show_name = shown;
-            Ok::<(), ModelError>(())
         });
     }
 
@@ -593,68 +532,12 @@ impl SheetsArea {
         entry.grab_focus();
     }
 
-    /// Adds a row or a column next to the cell in focus (NTAB-06): Alt and
-    /// the arrows, as decided for Desk Tables.
-    fn add_line(&self, row: bool, after: bool) {
-        if self
-            .editor()
-            .is_none_or(|editor| editor.selected_cells().is_none())
-        {
-            self.root.error_bell();
-            return;
-        }
-        let name = if row { "Add Row" } else { "Add Column" };
-        self.change_table(name, |table, cells| {
-            let area = cells.area(table);
-            let at = match (row, after) {
-                (true, false) => area.row,
-                (true, true) => area.row_end(),
-                (false, false) => area.col,
-                (false, true) => area.col_end(),
-            };
-            if row {
-                table.insert_rows(at, 1)?;
-            } else {
-                table.insert_cols(at, 1)?;
-            }
-            // The cells move with what was in them: a line added before
-            // them pushes them on.
-            if !after {
-                let shift = |(r, c): (u32, u32)| if row { (r + 1, c) } else { (r, c + 1) };
-                cells.anchor = shift(cells.anchor);
-                cells.focus = shift(cells.focus);
-            }
-            Ok::<(), TableError>(())
-        });
-    }
-
-    /// Puts a new table on the sheet shown, under what is there, and
-    /// selects its first cell (NTAB-05).
-    fn insert_table(&self) {
-        let stem = tr("Table");
-        let Some(sheet) = self.sheet_id(self.current()) else {
-            return;
-        };
-        let (rows, columns) = NEW_TABLE;
-        let Some(editor) = self.editor() else { return };
-        let made = editor.change_document("Insert Table", |edit| {
-            edit.insert_table(sheet, &stem, rows, columns)
-        });
-        if let Some(table) = made {
-            editor.select_cell(table, (0, 0));
-            editor.show_in_sight(table, None);
-        }
-        editor.focus();
-    }
-
     /// Sets which actions can run, and the states that follow the
     /// selection.
     fn update_actions(&self) {
         let Some(editor) = self.editor() else { return };
         let count = self.view.page_count();
         let current = self.current();
-        let cells = editor.selected_cells().is_some();
-        let table = editor.table_selection();
         // A locked document takes no change, nor Undo and Redo (W027).
         let free = !editor.is_locked();
         for (name, enabled) in [
@@ -665,14 +548,8 @@ impl SheetsArea {
             ("delete-sheet", free && count > 1),
             ("previous-sheet", current > 0),
             ("next-sheet", current + 1 < count),
-            ("insert-table", free),
             ("delete-item", free),
             ("move-item", free),
-            ("table-add-row-above", free && cells),
-            ("table-add-row-below", free && cells),
-            ("table-add-column-before", free && cells),
-            ("table-add-column-after", free && cells),
-            ("show-table-name", free && table.is_some()),
         ] {
             if let Some(action) = self
                 .actions
@@ -682,17 +559,10 @@ impl SheetsArea {
                 action.set_enabled(enabled);
             }
         }
-        desk_ui::set_state(
-            &self.actions,
-            "show-table-name",
-            table
-                .is_some_and(|(table, _)| table.options.show_name)
-                .to_variant(),
-        );
     }
 
     fn add_actions(self: &Rc<Self>) {
-        let simple: [(&str, AreaAction); 13] = [
+        let simple: [(&str, AreaAction); 7] = [
             ("add-sheet", |this| {
                 let (sheet, table) = (tr("Sheet"), tr("Table"));
                 let after = this.sheet_id(this.current());
@@ -728,13 +598,6 @@ impl SheetsArea {
                 };
                 this.change("Delete", |edit| edit.delete_objects(&[item]).map(|()| None));
             }),
-            ("insert-table", |this| this.insert_table()),
-            ("table-add-row-above", |this| this.add_line(true, false)),
-            ("table-add-row-below", |this| this.add_line(true, true)),
-            ("table-add-column-before", |this| {
-                this.add_line(false, false)
-            }),
-            ("table-add-column-after", |this| this.add_line(false, true)),
             ("previous-sheet", |this| {
                 let current = this.current();
                 if current > 0 {
@@ -742,12 +605,6 @@ impl SheetsArea {
                 }
             }),
             ("next-sheet", |this| this.show_sheet(this.current() + 1)),
-            ("show-in-inspector", |this| {
-                let show = this.show_level.borrow().clone();
-                if let Some(show) = show {
-                    show(desk_ui::Level::Format);
-                }
-            }),
         ];
         for (name, f) in simple {
             let action = gio::SimpleAction::new(name, None);
@@ -833,17 +690,6 @@ impl SheetsArea {
             }
         });
         self.actions.add_action(&move_item);
-
-        // Show Table Name, over the table (NTAB-09).
-        let show_name =
-            gio::SimpleAction::new_stateful("show-table-name", None, &false.to_variant());
-        let weak = Rc::downgrade(self);
-        show_name.connect_change_state(move |_, value| {
-            if let (Some(this), Some(on)) = (weak.upgrade(), value.and_then(|v| v.get::<bool>())) {
-                this.set_name_shown(on);
-            }
-        });
-        self.actions.add_action(&show_name);
 
         // The formula bar, which View shows and hides (AC-5).
         let formula_bar = gio::SimpleAction::new_stateful("formula-bar", None, &true.to_variant());
@@ -948,11 +794,7 @@ impl AppArea for SheetsArea {
             // Its commands run on the selection and on the sheet shown.
             Menu::Context => {
                 self.menu_target.set(None);
-                if self.selected().is_some() {
-                    menus::item_menu()
-                } else {
-                    menus::sheet_menu()
-                }
+                menus::sheet_menu()
             }
         };
         Some(model.upcast())
@@ -964,10 +806,6 @@ impl AppArea for SheetsArea {
             .iter()
             .filter_map(|name| self.actions.lookup_action(name).and_downcast())
             .collect()
-    }
-
-    fn connect(&self, show_level: ShowLevel) {
-        *self.show_level.borrow_mut() = Some(show_level);
     }
 
     /// Shows the first table of the first sheet with its first cell
@@ -1044,8 +882,7 @@ mod tests {
     }
 
     #[test]
-    fn ntab_05_the_new_table_is_the_first_of_the_template() {
-        assert_eq!(NEW_TABLE, (10, 5));
+    fn ntab_30_the_styles_are_those_of_the_blank_template() {
         assert_eq!(TABLE_STYLES.len(), 10);
     }
 }

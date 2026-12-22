@@ -169,6 +169,24 @@ mod tests {
         });
     }
 
+    /// AC-28 of docs/specs/B-170-one-surface.md.
+    #[test]
+    fn s001_select_all_takes_the_objects_of_the_slide_shown() {
+        crate::with_gtk(|| {
+            let (view, editor) = three_slides();
+            editor.go_to_page(2);
+            editor.insert_shape(crate::editing::NewShape::Rectangle);
+            let other = editor.selected_objects()[0];
+            editor.go_to_page(1);
+            editor.insert_shape(crate::editing::NewShape::Rectangle);
+            let shape = editor.selected_objects()[0];
+            editor.select_all();
+            assert_eq!(view.current_page(), Some(1));
+            assert!(editor.selected_objects().contains(&shape));
+            assert!(!editor.selected_objects().contains(&other));
+        });
+    }
+
     /// AC-7 and AC-8 of docs/specs/B-170-one-surface.md.
     #[test]
     fn s001_undo_and_a_selection_show_their_slide() {

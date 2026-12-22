@@ -322,7 +322,7 @@ def tables():
     with App("Tables") as app:
         start_blank("Tables")
         wait_for("the sheet", lambda: app.shown("Sheet 1"))
-        steps_inspector_tabs(app, ["Table", "Cell", "Text"])
+        steps_inspector_tabs(app, ["Table", "Cell", "Text", "Arrange"])
         before = zoom(app)
         app.focus()
         press("ctrl+shift+0")

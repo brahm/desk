@@ -99,28 +99,20 @@ impl Header {
         let chart_button = menu_button("desk-chart-symbolic", &tr("Chart"));
         // Its popover is the shape library (W113).
         let shape_button = menu_button("desk-shape-symbolic", &tr("Shape"));
-        if profile.container == ContainerKind::Sheets {
-            // The objects of a sheet go in at once, until the galleries
-            // of the buttons come to sheets with the objects (B-170).
-            for (icon, name, _, action) in sheet_objects() {
-                objects.append(&object_button(icon, &name, action));
-            }
-        } else {
-            objects.append(&table_button);
-            objects.append(&chart_button);
-            objects.append(&object_button(
-                "desk-textbox-symbolic",
-                &tr("Text Box"),
-                "win.insert-text-box",
-            ));
-            objects.append(&shape_button);
-            objects.append(&media_button);
-            objects.append(&object_button(
-                "desk-comment-symbolic",
-                &tr("Comment"),
-                "win.insert-comment",
-            ));
-        }
+        objects.append(&table_button);
+        objects.append(&chart_button);
+        objects.append(&object_button(
+            "desk-textbox-symbolic",
+            &tr("Text Box"),
+            "win.insert-text-box",
+        ));
+        objects.append(&shape_button);
+        objects.append(&media_button);
+        objects.append(&object_button(
+            "desk-comment-symbolic",
+            &tr("Comment"),
+            "win.insert-comment",
+        ));
         let start = gtk::Box::builder().spacing(6).visible(false).build();
         start.append(&sidebar_button);
         if let Some(add) = &add {
@@ -248,59 +240,17 @@ pub(super) fn menus(
     )
 }
 
-/// The objects of a sheet, as Insert holds them in a narrow window and the
-/// buttons of the header bar in a wide one: each inserts its object at
-/// once, until the galleries of the buttons come to sheets with the
-/// objects (B-170).
-fn object_items() -> gio::Menu {
+/// The objects of a slide and of a sheet, as the narrow window of both has
+/// them in Insert, in the place of the buttons.
+pub(super) fn object_items() -> gio::Menu {
     let items = gio::Menu::new();
-    for (_, _, label, action) in sheet_objects() {
-        items.append(Some(&label), Some(action));
-    }
+    items.append_item(&commands::item("win.insert-table"));
+    items.append_item(&commands::item("win.insert-chart"));
+    items.append_item(&commands::item("win.insert-text-box"));
+    items.append_submenu(Some(&commands::label("win.insert-shape")), &shape_menu());
+    items.append_item(&commands::item("win.insert-picture"));
+    items.append_item(&commands::item("win.insert-comment"));
     items
-}
-
-/// The objects of a sheet: the icon and the name of each button, its
-/// label in Insert, and its action.
-fn sheet_objects() -> [(&'static str, String, String, &'static str); 6] {
-    [
-        (
-            "desk-table-symbolic",
-            tr("Table"),
-            tr("_Table"),
-            "win.insert-table",
-        ),
-        (
-            "desk-chart-symbolic",
-            tr("Chart"),
-            tr("C_hart"),
-            "win.insert-chart",
-        ),
-        (
-            "desk-textbox-symbolic",
-            tr("Text Box"),
-            tr("Te_xt Box"),
-            "win.insert-text-box",
-        ),
-        (
-            "desk-shape-symbolic",
-            tr("Shape"),
-            tr("S_hape"),
-            "win.insert-shape::rectangle",
-        ),
-        (
-            "desk-media-symbolic",
-            tr("Media"),
-            tr("_Image, Movie or Sound…"),
-            "win.insert-picture",
-        ),
-        (
-            "desk-comment-symbolic",
-            tr("Comment"),
-            tr("Co_mment"),
-            "win.insert-comment",
-        ),
-    ]
 }
 
 /// Add Page (GNM-12): a button for a word processing document, where
@@ -793,6 +743,15 @@ pub(super) fn shape_menu() -> gio::Menu {
     drawn.append_item(&commands::item("win.insert-drawing"));
     drawn.append_item(&commands::item("win.insert-connection"));
     menu.append_section(None, &drawn);
+    menu
+}
+
+/// The Line submenu of Insert: the line, the connection line and the pen.
+pub fn line_menu() -> gio::Menu {
+    let menu = gio::Menu::new();
+    menu.append(Some(&tr("_Line")), Some("win.insert-shape('line')"));
+    menu.append_item(&commands::item("win.insert-connection"));
+    menu.append_item(&commands::item("win.draw-with-pen"));
     menu
 }
 
