@@ -12,8 +12,8 @@ use desk_filters::files::{self, Format};
 use desk_ui::gtk::glib;
 use desk_ui::i18n::{n_, tr};
 use desk_ui::{
-    AppInfo, CellsMenu, ContainerKind, Document, Level, OpenError, Opened, Opener, Profile,
-    Protection, Setting,
+    AppInfo, CellsMenu, ContainerKind, Document, Level, Look, OpenError, Opened, Opener, Profile,
+    Protection, Setting, StartTemplate, TemplateFormat, TemplateSection,
 };
 
 const APP: AppInfo = AppInfo {
@@ -31,7 +31,25 @@ const OPENER: Opener = Opener {
     objects: None,
     word: None,
     epub: None,
-    template: None,
+    template: Some(TemplateFormat {
+        name: n_("OpenDocument Presentation Template"),
+        extension: "otp",
+        media_type: desk_filters::PRESENTATION_TEMPLATE_TYPE,
+        save: save_template,
+        thumbnail: desk_filters::thumbnail_at,
+        title: n_("Choose a Theme"),
+        about: n_("Start a new presentation, or open an OpenDocument presentation."),
+        // TODO(B-252): the other themes and the size of the slide.
+        sections: &[TemplateSection {
+            title: n_("Basic"),
+            templates: &[StartTemplate {
+                target: "blank",
+                name: n_("White"),
+                look: Look::Slide,
+            }],
+        }],
+        start: |_| Document::new_presentation(),
+    }),
 };
 
 /// Reads an OpenDocument presentation.
@@ -54,6 +72,16 @@ fn save(
     protection: Option<&Protection>,
 ) -> Result<Vec<u8>, String> {
     files::write(document, Format::Odp, thumbnail, protection)
+}
+
+/// Writes a presentation as an OpenDocument presentation template, as
+/// [`save`] writes a presentation (S017, DOC-13).
+fn save_template(
+    document: &Document,
+    thumbnail: Option<&[u8]>,
+    protection: Option<&Protection>,
+) -> Result<Vec<u8>, String> {
+    files::write(document, Format::Otp, thumbnail, protection)
 }
 
 /// What the shared window reads to be the window of Desk Slides.

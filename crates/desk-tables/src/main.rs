@@ -20,8 +20,8 @@ use desk_ui::commands::{Command, Needs, Section};
 use desk_ui::gtk::glib;
 use desk_ui::i18n::{n_, tr};
 use desk_ui::{
-    AppInfo, CellsMenu, ContainerKind, Document, Level, OpenError, Opened, Opener, Profile,
-    Protection, Setting,
+    AppInfo, CellsMenu, ContainerKind, Document, Level, Look, OpenError, Opened, Opener, Profile,
+    Protection, Setting, StartTemplate, TemplateFormat, TemplateSection,
 };
 
 const APP: AppInfo = AppInfo {
@@ -150,7 +150,25 @@ const OPENER: Opener = Opener {
     objects: None,
     word: None,
     epub: None,
-    template: None,
+    template: Some(TemplateFormat {
+        name: n_("OpenDocument Spreadsheet Template"),
+        extension: "ots",
+        media_type: desk_filters::SPREADSHEET_TEMPLATE_TYPE,
+        save: save_template,
+        thumbnail: desk_filters::thumbnail_at,
+        title: n_("Choose a Template"),
+        about: n_("Start a new spreadsheet, or open an OpenDocument spreadsheet."),
+        // TODO(B-253): the template Table and Chart.
+        sections: &[TemplateSection {
+            title: n_("Basic"),
+            templates: &[StartTemplate {
+                target: "blank",
+                name: n_("Blank"),
+                look: Look::Table,
+            }],
+        }],
+        start: |_| Document::new_spreadsheet(&tr("Sheet"), &tr("Table")),
+    }),
 };
 
 /// Reads an OpenDocument spreadsheet. The sheets and the tables of a file
@@ -174,6 +192,16 @@ fn save(
     protection: Option<&Protection>,
 ) -> Result<Vec<u8>, String> {
     files::write(document, Format::Ods, thumbnail, protection)
+}
+
+/// Writes a spreadsheet as an OpenDocument spreadsheet template, as
+/// [`save`] writes a spreadsheet (T020, DOC-13).
+fn save_template(
+    document: &Document,
+    thumbnail: Option<&[u8]>,
+    protection: Option<&Protection>,
+) -> Result<Vec<u8>, String> {
+    files::write(document, Format::Ots, thumbnail, protection)
 }
 
 /// What the shared window reads to be the window of Desk Tables.

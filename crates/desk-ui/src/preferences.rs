@@ -8,6 +8,7 @@
 //! follows a change at once.
 
 use std::cell::RefCell;
+use std::collections::BTreeMap;
 use std::path::PathBuf;
 use std::rc::Rc;
 
@@ -16,6 +17,7 @@ use gtk::glib;
 
 use desk_model::{AutoCorrect, QuoteStyle, Quotes, Replacement, Rgba};
 
+use crate::TemplateFormat;
 use crate::i18n::{tr, trn};
 
 /// The units of the rulers and of lengths in the Inspector (FMT-17).
@@ -222,10 +224,11 @@ pub struct Preferences {
     /// Whether movies and sounds are made smaller when they are inserted,
     /// as Pages 15.4 optimizes them for iPhone and iPad (W119).
     pub optimize_media: bool,
-    /// What Ctrl+N starts a document from, as For New Documents of Pages
-    /// 15.4 (W019, DOC-02): `chooser`, `blank`, `layout` or `mine:` and
-    /// the name of one of My Templates.
-    pub new_documents: String,
+    /// What Ctrl+N starts a document from in each app, by the extension of
+    /// its templates, as For New Documents of Pages 15.4 (W019, DOC-02):
+    /// `chooser`, a template such as `blank`, or `mine:` and the name of
+    /// one of My Templates.
+    pub new_documents: BTreeMap<String, String>,
     /// Whether new documents of the Blank templates take the font and
     /// size below, as "Set font and size for new Basic documents" of
     /// Pages 15.4 (PXV-03).
@@ -328,7 +331,7 @@ impl Default for Preferences {
             include_preview: true,
             optimize_media: false,
             // Ctrl+N starts from Blank at once (INT-01, path E).
-            new_documents: "blank".into(),
+            new_documents: BTreeMap::new(),
             // What the sheet of Pages 15.4 offers first.
             set_default_font: false,
             default_font: "Helvetica Neue".into(),
@@ -350,6 +353,13 @@ impl Default for Preferences {
 const RULERS: &str = "rulers";
 const EDITING: &str = "editing";
 const WINDOW: &str = "window";
+/// The key of what new documents start from in each app, by the extension
+/// of its templates (SF-13 AC-14).
+const NEW_DOCUMENTS: [(&str, &str); 3] = [
+    ("ott", "new-documents"),
+    ("ots", "new-spreadsheets"),
+    ("otp", "new-presentations"),
+];
 const SAVING: &str = "saving";
 const FONTS: &str = "fonts";
 
@@ -379,6 +389,20 @@ fn color_from_key(key: &str) -> Option<Rgba> {
 }
 
 impl Preferences {
+    /// What Ctrl+N starts from in the app whose templates have
+    /// `extension`, Blank until it is changed.
+    pub fn new_from(&self, extension: &str) -> &str {
+        self.new_documents
+            .get(extension)
+            .map_or("blank", String::as_str)
+    }
+
+    /// Keeps what Ctrl+N starts from in the app whose templates have
+    /// `extension`.
+    pub fn set_new_from(&mut self, extension: &str, key: String) {
+        self.new_documents.insert(extension.to_owned(), key);
+    }
+
     /// Reads preferences from a key file; what it lacks keeps its default.
     fn read(file: &glib::KeyFile) -> Self {
         let mut out = Self::default();
@@ -456,8 +480,10 @@ impl Preferences {
         out.screen_view = file
             .boolean(WINDOW, "screen-view")
             .unwrap_or(out.screen_view);
-        if let Ok(key) = file.string(WINDOW, "new-documents") {
-            out.new_documents = key.to_string();
+        for (extension, name) in NEW_DOCUMENTS {
+            if let Ok(key) = file.string(WINDOW, name) {
+                out.set_new_from(extension, key.to_string());
+            }
         }
         out.set_default_font = editing("set-default-font", out.set_default_font);
         if let Ok(font) = file.string(EDITING, "default-font")
@@ -568,7 +594,11 @@ impl Preferences {
         file.set_string(FONTS, "favorites", &favorites);
         file.set_boolean(SAVING, "include-preview", self.include_preview);
         file.set_boolean(SAVING, "optimize-media", self.optimize_media);
-        file.set_string(WINDOW, "new-documents", &self.new_documents);
+        for (extension, name) in NEW_DOCUMENTS {
+            if let Some(key) = self.new_documents.get(extension) {
+                file.set_string(WINDOW, name, key);
+            }
+        }
         file.set_boolean(EDITING, "set-default-font", self.set_default_font);
         file.set_string(EDITING, "default-font", &self.default_font);
         file.set_double(EDITING, "default-font-size", self.default_font_size.to_pt());
@@ -714,11 +744,9 @@ pub enum Setting {
     /// For New Documents: the template chooser or a template, for the
     /// templates of Desk Writer.
     NewDocuments,
-    /// For New Spreadsheets, off until New goes through the chooser in
-    /// Desk Tables.
+    /// For New Spreadsheets, for those of Desk Tables.
     NewSpreadsheets,
-    /// For New Presentations, off until New goes through the chooser in
-    /// Desk Slides.
+    /// For New Presentations, for those of Desk Slides.
     NewPresentations,
     /// The font and size of new documents of the Blank templates.
     DefaultFont,
@@ -801,7 +829,8 @@ pub fn show_for(parent: &impl IsA<gtk::Widget>, profile: &crate::Profile) {
     let dialog = adw::PreferencesDialog::builder()
         .title(tr("Preferences"))
         .build();
-    dialog.add(&general_page(&dialog, &has, &current));
+    let format = profile.files.and_then(|o| o.template);
+    dialog.add(&general_page(&dialog, &has, &current, format));
     if has(Setting::Slideshow) {
         dialog.add(&slideshow_page());
     }
@@ -816,38 +845,25 @@ fn general_page(
     dialog: &adw::PreferencesDialog,
     has: &dyn Fn(Setting) -> bool,
     current: &Preferences,
+    format: Option<TemplateFormat>,
 ) -> adw::PreferencesPage {
     let page = adw::PreferencesPage::builder()
         .title(tr("General"))
         .icon_name("emblem-system-symbolic")
         .name("general")
         .build();
-    if has(Setting::NewDocuments) {
-        let new = new_documents_group(dialog, current);
-        if has(Setting::DefaultFont) {
-            new.add(&default_font_row(current));
-        }
-        page.add(&new);
-    }
     for (setting, title) in [
+        (Setting::NewDocuments, tr("For New Documents")),
         (Setting::NewSpreadsheets, tr("For New Spreadsheets")),
         (Setting::NewPresentations, tr("For New Presentations")),
     ] {
-        if has(setting) {
-            // TODO(B-243): New goes through the chooser in this app.
-            let new = group(&title);
-            new.add(&later_choice(
-                &tr("When Creating One"),
-                &[tr("Show the Template Chooser"), tr("Use a Template")],
-                0,
-            ));
-            let template = adw::ActionRow::builder()
-                .title(tr("Template"))
-                .subtitle(tr("Blank"))
-                .css_classes(["property"])
-                .sensitive(false)
-                .build();
-            new.add(&template);
+        if has(setting)
+            && let Some(format) = format
+        {
+            let new = new_documents_group(dialog, &title, format);
+            if has(Setting::DefaultFont) {
+                new.add(&default_font_row(current));
+            }
             page.add(&new);
         }
     }
@@ -1241,15 +1257,17 @@ fn author_group() -> adw::PreferencesGroup {
     group
 }
 
-/// For New Documents: whether Ctrl+N shows the template chooser or starts
-/// from a template, and which, as the General settings of Pages 16.0 have
-/// it (W019, DOC-02, `writer/81-settings-general`).
+/// For New Documents, called `title`: whether Ctrl+N shows the template
+/// chooser or starts from a template of `format`, and which, as the
+/// General settings of Pages, Numbers and Keynote 16.0 have it (W019,
+/// DOC-02, SF-13 AC-14, `writer/81-settings-general`).
 fn new_documents_group(
     dialog: &adw::PreferencesDialog,
-    current: &Preferences,
+    title: &str,
+    format: TemplateFormat,
 ) -> adw::PreferencesGroup {
     use crate::templates::NewDocuments;
-    let now = NewDocuments::from_key(&current.new_documents);
+    let now = NewDocuments::of(&format);
     let when = adw::ComboRow::builder()
         .title(tr("When Creating One"))
         .model(&gtk::StringList::new(&[
@@ -1271,7 +1289,7 @@ fn new_documents_group(
         other => other,
     }));
     let name_of = |choice: &NewDocuments| {
-        NewDocuments::choices("ott")
+        NewDocuments::choices(&format)
             .into_iter()
             .find(|(c, _)| c == choice)
             .map_or_else(|| tr("Blank"), |(_, name)| name)
@@ -1290,7 +1308,7 @@ fn new_documents_group(
             } else {
                 NewDocuments::Chooser.key()
             };
-            change(|p| p.new_documents = key);
+            change(|p| p.set_new_from(format.extension, key));
         }
     ));
     template.connect_activated(glib::clone!(
@@ -1299,7 +1317,7 @@ fn new_documents_group(
         move |row| {
             let list = adw::PreferencesGroup::new();
             let page = subpage(&tr("Template"), &list);
-            for (choice, name) in NewDocuments::choices("ott")
+            for (choice, name) in NewDocuments::choices(&format)
                 .into_iter()
                 .filter(|(c, _)| *c != NewDocuments::Chooser)
             {
@@ -1314,7 +1332,7 @@ fn new_documents_group(
                 let (row, chosen, dialog) = (row.downgrade(), chosen.clone(), dialog.downgrade());
                 item.connect_activated(move |_| {
                     let key = choice.key();
-                    change(|p| p.new_documents = key);
+                    change(|p| p.set_new_from(format.extension, key));
                     if let Some(row) = row.upgrade() {
                         row.set_subtitle(&name);
                     }
@@ -1328,7 +1346,7 @@ fn new_documents_group(
             dialog.push_subpage(&page);
         }
     ));
-    let group = group(&tr("For New Documents"));
+    let group = group(title);
     group.add(&when);
     group.add(&template);
     group
@@ -1734,7 +1752,10 @@ mod tests {
             font_favorites: vec!["Liberation Serif".into(), "DejaVu Sans".into()],
             include_preview: false,
             optimize_media: true,
-            new_documents: "mine:Carta".into(),
+            new_documents: BTreeMap::from([
+                ("ots".into(), "chooser".into()),
+                ("ott".into(), "mine:Carta".into()),
+            ]),
             set_default_font: true,
             default_font: "Georgia".into(),
             default_font_size: desk_model::Length::from_pt(13.5),

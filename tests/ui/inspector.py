@@ -30,6 +30,9 @@ import gi
 gi.require_version("Atspi", "2.0")
 from gi.repository import Atspi, GLib  # noqa: E402
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from helpers.chooser import start_blank  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[2]
 DOCUMENT = ROOT / "corpus" / "fixtures" / "odf" / "plain.odt"
 COUNTS = Path(__file__).with_name("inspector.json")
@@ -169,6 +172,8 @@ def drive(name, binary, args, expected_levels, title, widths, counts, record):
     process = subprocess.Popen([str(binary), *args], stderr=log)
     try:
         app = wait_for(f"{name} on the accessibility bus", lambda: app_named(binary.name))
+        if not args:
+            start_blank(name.split()[1])
         window = subprocess.run(
             ["xdotool", "search", "--sync", "--onlyvisible", "--class", binary.name],
             check=True, capture_output=True, text=True,

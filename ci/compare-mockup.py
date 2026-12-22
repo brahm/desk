@@ -13,7 +13,8 @@ renderer and scale 2, on a display of its own. Each --do runs in order
 before the capture: `key:F9` types a key with xdotool, `click:640,30`
 clicks a point of the window in logical pixels, `right-click:640,300`
 clicks it with the secondary button, and `action:win.inspector`
-activates an action of the window.
+activates an action of the window, with a target after an equals sign:
+`action:win.new-from-template=blank` starts a document from the chooser.
 
 The capture, a copy of the mockup and a page that shows the two side by
 side go to --out, /tmp/desk-compare by default: never into the
@@ -183,10 +184,12 @@ def compare(args, mockup, width, height):
                 run("xdotool", "mousemove", str(int(x) * SCALE), str(int(y) * SCALE), "click", button)
             elif kind == "action":
                 group, _, action = what.partition(".")
+                action, _, target = action.partition("=")
                 path = "/" + IDS[app].replace(".", "/") + ("/window/1" if group == "win" else "")
                 run(
                     "gdbus", "call", "--session", "--dest", IDS[app], "--object-path", path,
-                    "--method", "org.gtk.Actions.Activate", action, "[]", "{}",
+                    "--method", "org.gtk.Actions.Activate", action,
+                    f"[<'{target}'>]" if target else "[]", "{}",
                 )
             else:
                 sys.exit(f"--do {step}: key:KEY, click:X,Y, right-click:X,Y or action:NAME")

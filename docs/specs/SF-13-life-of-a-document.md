@@ -93,8 +93,11 @@ chooser.
   its mockup `*/80-chooser`. The title and the line under it name the
   formats of the app. Its templates come from the profile:
   - Desk Writer: those of today, word processing and page layout;
-  - Desk Tables: Blank and Table and chart, in a section Basic;
-  - Desk Slides: the themes of Desk, each with its slide size.
+  - Desk Tables: Blank, in a section Basic. Table and Chart comes with
+    the templates of phase T5 (B-253), as `changes.tsv` of the mockups
+    says;
+  - Desk Slides: the theme White, in a section Basic. Black, Gradient
+    and the size of the slide come with the themes of phase S1 (B-252).
 - AC-13. Save as Template and My Templates work in the three apps, with
   the template format of each: OTT, OTS and OTP.
 - AC-14. The setting For New Documents of Settings, General has the
@@ -137,6 +140,7 @@ chooser.
 4. The `Opener` of Desk Tables, which reads and writes its document
    through the area of its window (AC-9 to AC-11 for Desk Tables).
 5. The chooser and the templates of each app (AC-12 to AC-14).
+6. Move To, in the three apps (AC-9).
 
 ## Assumptions
 

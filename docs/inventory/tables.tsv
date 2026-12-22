@@ -20,13 +20,13 @@ T016	3.1 Window, menus and panes	Several documents	Different	15.4	D-001	In	Done	
 T017	3.1 Window, menus and panes	Dark mode	Only 15	15.4	D-001	In	Done	-	B1	Light/dark style of the system
 T018	3.1 Window, menus and panes	Preferences	Equal	Equal in both	-	In	Done	the survey of Numbers 16.0 found no key for the Preferences, and the settings of the text ruler shown with no effect (B-136)	B1	The Preferences of Writer, without what only text documents have
 T019	3.1 Window, menus and panes	Undo/redo	Equal	Equal in both	-	In	Done	-	B1	Undo and redo (NDOC-08); the edits as operations of the model are specified in docs/specs/B-166-containers-and-surfaces.md
-T020	3.2 Spreadsheets, templates and files	Template chooser 🌐💲 (in 15)	Different	15.4	D-001	In	Missing	-	C1	Template chooser (phase 8)
-T021	3.2 Spreadsheets, templates and files	New spreadsheet always from the same template	Equal	Equal in both	-	In	Missing	-	C1	Default template (phase 8)
+T020	3.2 Spreadsheets, templates and files	Template chooser 🌐💲 (in 15)	Different	15.4	D-001	In	Done	the template Table and Chart of the mockup comes with the templates of T5 (B-253)	C1	Desk Tables opens with the template chooser: Blank, My Templates and Open (SF-13 AC-12)
+T021	3.2 Spreadsheets, templates and files	New spreadsheet always from the same template	Equal	Equal in both	-	In	Done	-	C1	For New Spreadsheets of the Preferences: Ctrl+N shows the chooser or starts from Blank or one of My Templates (SF-13 AC-14)
 T022	3.2 Spreadsheets, templates and files	Save	Different	15.4	D-001	In	Done	-	C1	A spreadsheet with a file saves itself as it is edited; a new one asks to save as it closes, and keeps a recovery draft until then (SF-13)
-T023	3.2 Spreadsheets, templates and files	Rename from the window title	Only 15	15.4	D-001	In	Started	-	C1	Rename from the title exists in Writer
-T024	3.2 Spreadsheets, templates and files	Earlier versions	Different	15.4	D-001	In	Missing	-	C1	Versions (decision path L)
-T025	3.2 Spreadsheets, templates and files	Save as template	Different	15.4	D-001	In	Missing	-	C1	Save as template (phase 8)
-T026	3.2 Spreadsheets, templates and files	Template authoring	Different	15.4, plus what the '09 did	D-001, D-003	In	Missing	-	C1	Ready-made tables and template authoring (phase 8)
+T023	3.2 Spreadsheets, templates and files	Rename from the window title	Only 15	15.4	D-001	In	Done	-	C1	Rename with a click on the title, or from the main menu
+T024	3.2 Spreadsheets, templates and files	Earlier versions	Different	15.4	D-001	In	Done	-	C1	Browse Versions in the main menu: restore a version or open it as a copy; Revert to Last Opened
+T025	3.2 Spreadsheets, templates and files	Save as template	Different	15.4	D-001	In	Done	-	C1	File > Save as Template adds an OTS template to My Templates of the chooser, or saves it as a file (SF-13 AC-13)
+T026	3.2 Spreadsheets, templates and files	Template authoring	Different	15.4, plus what the '09 did	D-001, D-003	In	Missing	-	C2	Define as Text Placeholder and Define as Media Placeholder, on the shapes and the images of a sheet (B-254)
 T027	3.2 Spreadsheets, templates and files	Package vs single file	Different	15.4	D-001	In	Done	-	C1	A spreadsheet is a single ODS file
 T028	3.2 Spreadsheets, templates and files	Password	Different	15.4	D-001	In	Missing	-	C1	Password (phase 8)
 T029	3.2 Spreadsheets, templates and files	Lock spreadsheet	Different	15.4	D-001	In	Missing	-	C1	Lock (phase 8)
@@ -37,7 +37,7 @@ T033	3.2 Spreadsheets, templates and files	Export	Different	15.4	D-001	In	Missin
 T034	3.2 Spreadsheets, templates and files	Address Book data	Only '09	'09, in the form of the 15	D-002	In	Missing	-	T5	GNOME Contacts in tables (NCON, phase 8)
 T035	3.2 Spreadsheets, templates and files	Print	Different	15.4, plus what the '09 did	D-001, D-003	In	Missing	-	T5	Print and Print Preview (phase 7)
 T036	3.2 Spreadsheets, templates and files	Send 🌐 (in both)	Different	15.4	D-001	Out: AI, online or paid (D-004)	Out of scope	-	-	Send (online)
-T037	3.2 Spreadsheets, templates and files	Recent files	Equal	Equal in both	-	In	Started	-	C1	GTK recent files in Writer
+T037	3.2 Spreadsheets, templates and files	Recent files	Equal	Equal in both	-	In	Done	-	C1	Open Recent through the GTK RecentManager, with the spreadsheets alone
 T038	3.3 Sheets and pages	Several sheets per spreadsheet	Different (place)	15.4	D-001	In	Partial	-	T1	Several sheets exist, in the switcher of the bottom bar (step 4 of window M+), as the tabs of the 15; the container of sheets is specified in docs/specs/B-166-containers-and-surfaces.md
 T039	3.3 Sheets and pages	Rename, duplicate, delete, reorder sheets	Equal	Equal in both	-	In	Done	the survey of Numbers 16.0 found no cut, copy and paste of sheets (B-136)	done	Rename, duplicate, delete and reorder sheets (NTAB-02 to NTAB-04)
 T040	3.3 Sheets and pages	Tab color	Only 15	15.4	D-001	In	Missing	-	T1	Tab color
