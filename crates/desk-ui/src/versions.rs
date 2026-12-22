@@ -15,7 +15,8 @@
 
 use std::path::{Path, PathBuf};
 
-use gtk::glib;
+use gtk::prelude::*;
+use gtk::{gio, glib};
 
 /// How often a version is kept while a document is edited.
 pub const HOURLY_SECONDS: i64 = 60 * 60;
@@ -169,10 +170,16 @@ impl Store {
         }
     }
 
-    /// Renames the document at `from` to `to`, and takes its versions
-    /// along.
-    pub fn renaming(&self, from: &Path, to: &Path) -> std::io::Result<()> {
-        std::fs::rename(from, to)?;
+    /// Renames the document at `from` to `to`, which may be on another
+    /// disk, and takes its versions along. A file that is at `to` stays,
+    /// and the document with it.
+    pub fn renaming(&self, from: &Path, to: &Path) -> Result<(), glib::Error> {
+        gio::File::for_path(from).move_(
+            &gio::File::for_path(to),
+            gio::FileCopyFlags::NOFOLLOW_SYMLINKS,
+            gio::Cancellable::NONE,
+            None,
+        )?;
         self.move_to(to);
         Ok(())
     }
@@ -331,6 +338,32 @@ mod tests {
         let moved = store.move_to(&folder.join("Report.odt"));
         assert_eq!(moved.list().len(), 1);
         assert!(store.list().is_empty());
+        std::fs::remove_dir_all(&folder).unwrap();
+    }
+
+    #[test]
+    fn w180_a_document_moves_to_another_disk_and_never_over_a_file() {
+        let folder = scratch("disk");
+        let from = folder.join("Letter.odt");
+        std::fs::write(&from, "the letter").unwrap();
+        let store = Store::in_root(&folder.join("versions"), &from);
+        // A disk of its own on Linux.
+        let other = Path::new("/dev/shm");
+        let other = if other.is_dir() { other } else { &folder };
+        let to = other.join(format!("desk-move-{}.odt", std::process::id()));
+
+        std::fs::write(&to, "another").unwrap();
+        let refused = store.renaming(&from, &to).is_err();
+        let kept = std::fs::read_to_string(&to);
+        std::fs::remove_file(&to).unwrap();
+        assert!(refused && from.exists());
+        assert_eq!(kept.unwrap(), "another");
+
+        store.renaming(&from, &to).unwrap();
+        let moved = std::fs::read_to_string(&to);
+        std::fs::remove_file(&to).unwrap();
+        assert_eq!(moved.unwrap(), "the letter");
+        assert!(!from.exists());
         std::fs::remove_dir_all(&folder).unwrap();
     }
 

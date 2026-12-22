@@ -4,6 +4,7 @@
 //! A click on the title of the window renames the document, as decided
 //! for interface B on 14/11/2026: the file in its folder, keeping its
 //! extension, or the name that Save offers for a document never saved.
+//! Move To takes the file to another folder in the same way.
 
 use std::path::{Path, PathBuf};
 use std::rc::Rc;
@@ -123,28 +124,9 @@ impl DocumentWindow {
                         this.refresh();
                     }
                     Some(path) => match renamed(&path, &name) {
-                        Some(new) if new == path => popover.popdown(),
-                        Some(new) if new.exists() => this.alert(
-                            &tr("Cannot Rename"),
-                            &tr("A file named {name} is already in the folder.")
-                                .replace("{name}", &display_name(&new)),
-                        ),
                         Some(new) => {
-                            // A write of the file on another thread ends
-                            // first, and one that has not started is not
-                            // made under the old name (B-058).
-                            let file = this.writes.overtake();
-                            let moved =
-                                crate::versions::Store::for_document(&path).renaming(&path, &new);
-                            drop(file);
-                            match moved {
-                                Ok(()) => {
-                                    popover.popdown();
-                                    this.renamed_to(&new);
-                                }
-                                Err(error) => {
-                                    this.alert(&tr("Cannot Rename"), &error.to_string());
-                                }
+                            if this.move_file(&path, &new, &tr("Cannot Rename")) {
+                                popover.popdown();
                             }
                         }
                         None => this.window().error_bell(),
@@ -159,6 +141,71 @@ impl DocumentWindow {
             button.connect_clicked(move |_| rename());
         }
         entry.connect_activate(move |_| rename());
+    }
+
+    /// File > Move To (W180, T200, S201): asks for a folder and moves the
+    /// file of the document there, still open. A document never saved has
+    /// no file to move, and is saved, as in iWork 16.0.
+    pub(super) fn move_to_folder(self: &Rc<Self>) {
+        let Some(path) = self.path.borrow().clone() else {
+            self.save_as(|_| {});
+            return;
+        };
+        let dialog = gtk::FileDialog::builder()
+            .title(tr("Move To"))
+            .accept_label(tr("_Move"))
+            .modal(true)
+            .build();
+        if let Some(folder) = path.parent() {
+            dialog.set_initial_folder(Some(&gio::File::for_path(folder)));
+        }
+        let weak = Rc::downgrade(self);
+        dialog.select_folder(
+            Some(&self.window()),
+            gio::Cancellable::NONE,
+            move |result| {
+                let folder = result.ok().and_then(|folder| folder.path());
+                // The name as it is now, which the dialog leaves alone.
+                if let (Some(this), Some(folder)) = (weak.upgrade(), folder)
+                    && let Some(name) = path.file_name()
+                {
+                    this.move_file(&path, &folder.join(name), &tr("Cannot Move"));
+                }
+            },
+        );
+    }
+
+    /// Moves the file of the document from `path` to `new`, with its
+    /// versions, and says whether it is there. A failure is told under
+    /// `failed`.
+    fn move_file(self: &Rc<Self>, path: &Path, new: &Path, failed: &str) -> bool {
+        if new == path {
+            return true;
+        }
+        if new.exists() {
+            let taken = tr("A file named {name} is already in the folder.");
+            self.alert(failed, &taken.replace("{name}", &display_name(new)));
+            return false;
+        }
+        // A write of the file on another thread ends first, and one that
+        // has not started is not made under the old name (B-058).
+        let file = self.writes.overtake();
+        // shortcut: the window waits for the copy to another disk, move on another thread when a document takes seconds to copy
+        let moved = crate::versions::Store::for_document(path).renaming(path, new);
+        drop(file);
+        let there = match moved {
+            Ok(()) => {
+                self.renamed_to(new);
+                true
+            }
+            Err(error) => {
+                self.alert(failed, error.message());
+                false
+            }
+        };
+        // In the place of the write that was not made.
+        self.schedule_autosave();
+        there
     }
 
     /// Follows the file of the document to its new name, without saving.
@@ -192,5 +239,59 @@ mod tests {
             renamed(Path::new("/home/a/notes"), "todo"),
             Some(PathBuf::from("/home/a/todo"))
         );
+    }
+
+    #[test]
+    fn a_save_that_waits_when_the_file_moves_is_asked_for_again() {
+        // Review of the pull request of Move To: a save that had not
+        // started was dropped, and the last change stayed out of the file
+        // until the next one.
+        const OPENER: crate::Opener = crate::Opener {
+            filters: &[],
+            open: |_, _| Err(crate::OpenError::Failed(String::new())),
+            saves: ("OpenDocument Text", "odt"),
+            save: |_, _, _| Err(String::new()),
+            objects: None,
+            word: None,
+            epub: None,
+            template: None,
+        };
+        const PAGES: crate::Profile = crate::Profile {
+            files: Some(&OPENER),
+            ..crate::profile::tests::profile("Pages", crate::ContainerKind::Pages)
+        };
+        let found = crate::with_gtk(|| {
+            let _ = adw::init();
+            let app = adw::Application::builder()
+                .application_id("br.com.brahm.Desk.MoveTest")
+                .flags(gio::ApplicationFlags::NON_UNIQUE)
+                .build();
+            let _ = app.register(gio::Cancellable::NONE);
+            let folder = std::env::temp_dir().join(format!("desk-moved-{}", std::process::id()));
+            std::fs::create_dir_all(folder.join("Trips")).unwrap();
+            let (from, to) = (folder.join("Letter.odt"), folder.join("Trips/Letter.odt"));
+            std::fs::write(&from, "the letter").unwrap();
+            let document = DocumentWindow::new_window(&app, &PAGES);
+            document.new_from_blank();
+            *document.path.borrow_mut() = Some(from.clone());
+            // The save of the last change has left the timer, and waits
+            // for its turn to write.
+            if let Some(source) = document.autosave_source.borrow_mut().take() {
+                source.remove();
+            }
+            let moved = document.move_file(&from, &to, "Cannot Move");
+            let source = document.autosave_source.borrow_mut().take();
+            let asked = source.is_some();
+            if let Some(source) = source {
+                source.remove();
+            }
+            document.window().destroy();
+            std::fs::remove_dir_all(&folder).unwrap();
+            (moved, asked)
+        });
+        match found {
+            Some(found) => assert_eq!(found, (true, true)),
+            None => assert!(std::env::var_os("CI").is_none(), "no display in CI"),
+        }
     }
 }

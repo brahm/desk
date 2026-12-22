@@ -336,7 +336,7 @@ thread_local! {
 }
 
 /// The actions that need a document.
-const DOCUMENT_ACTIONS: [&str; 110] = [
+const DOCUMENT_ACTIONS: [&str; 111] = [
     "outline",
     "screen-view",
     "text-size",
@@ -371,6 +371,7 @@ const DOCUMENT_ACTIONS: [&str; 110] = [
     "select-all",
     "deselect-all",
     "rename",
+    "move-to",
     "connection-lines",
     "cut",
     "copy",
@@ -2142,7 +2143,7 @@ impl DocumentWindow {
         // commands of the pages wait for their part of C1.
         if self.shown_area().is_some() {
             let shell = ["sidebar", "inspector", "fullscreen", "duplicate"];
-            let files = ["save", "save-as", "save-copy", "rename"]
+            let files = ["save", "save-as", "save-copy", "rename", "move-to"]
                 .into_iter()
                 .filter(|_| self.profile.files.is_some());
             for action in shell
@@ -4532,7 +4533,7 @@ impl DocumentWindow {
                 }
             });
         }
-        let simple: [(&str, WindowAction); 24] = [
+        let simple: [(&str, WindowAction); 25] = [
             ("warnings", |this| this.show_warnings()),
             ("set-password", Self::choose_password),
             ("change-password", Self::choose_password),
@@ -4551,6 +4552,7 @@ impl DocumentWindow {
             ("convert-to-page-layout", Self::ask_convert_to_page_layout),
             ("reduce-file-size", Self::ask_reduce_file_size),
             ("save-copy", Self::save_copy),
+            ("move-to", Self::move_to_folder),
             ("save-final", Self::save_final),
             ("export-pdf", Self::export_pdf),
             ("export-word", Self::export_word),

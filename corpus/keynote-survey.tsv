@@ -57,7 +57,7 @@ KS-0020	File	Save…	Cmd-S	In	KDOC-06 KDOC-08 S023	mapped	C1	-	planned	rule	-	-
 KS-0021	File	Save As…	Option-Shift-Cmd-S	In	KDOC-06 S023	mapped	C1	-	planned	rule	-	In a presentation never saved the menu shows Save As… without Option
 KS-0022	File	Duplicate	Shift-Cmd-S	In	KDOC-09 S023	mapped	C1	-	planned	rule	-	-
 KS-0023	File	Rename…	-	In	KXVI-03 S024	added	C1	-	planned	rule	-	-
-KS-0024	File	Move To…	-	In	KXVI-04 S201	added	C1	-	planned	rule	-	-
+KS-0024	File	Move To…	-	In	KXVI-04 S201	added	C1	Move To…, in Search Commands	same	test	-	With the file chooser of GNOME (KXVI-04)
 KS-0025	File	Revert To > Last Opened, Browse All Versions…	-	In	KDOC-08 KDOC-13 S025	mapped	C1	-	planned	rule	-	A presentation never saved shows No Document
 KS-0026	File	Share…	-	Out	S179	-	-	-	out	rule	-	-
 KS-0027	File	Activity Settings…	-	Out	S179	-	-	-	out	rule	-	-

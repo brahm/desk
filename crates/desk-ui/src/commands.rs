@@ -1048,6 +1048,7 @@ pub const SHARED: &[Command] = &[
     Command::menu("win.reduce-file-size", n_("Reduce File _Size…")),
     Command::menu("win.save-copy", n_("Save a _Copy…")),
     Command::menu("win.rename", n_("Re_name…")),
+    Command::menu("win.move-to", n_("_Move To…")),
     Command::menu("win.revert", n_("Revert to _Last Opened")),
     Command::menu("win.import-styles", n_("_Import Styles…")),
     Command::menu("win.thumbnails", n_("Page _Thumbnails")),

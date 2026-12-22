@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Opened Desk Tables and Desk Slides with the chooser of templates (SF-14) (#504)
 * Gave Desk Tables its files, through the area of its window (SF-13) (#503)
 * Kept the formats of the files once, and gave Desk Slides its files (SF-13, B-198) (#502)
 * Saved and read presentations as ODP (SF-13) (#501)

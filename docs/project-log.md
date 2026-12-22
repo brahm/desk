@@ -4350,6 +4350,67 @@ paragraph, and objects on a second page.
 
 ### 2026-12-22
 
+#### Opened Desk Tables and Desk Slides with the chooser of templates (SF-14) (#504)
+
+##### What this changes
+
+Desk Tables and Desk Slides open with the chooser of templates of their mockups, which is the one of Desk Writer.
+
+- The title, the sections, the look of the cards and the file format of the chooser come from the profile of each app. Desk Tables has Blank, and Desk Slides has White.
+- Save as Template writes an OpenDocument template of the app (`.ots`, `.otp`), and My Templates lists it in the chooser of that app.
+- The Preferences choose what New starts from, and keep it for each app.
+- The area of Desk Tables waits behind the chooser until it has a document, and so do its commands.
+- Setting a password no longer closes Desk Writer and Desk Slides. This crash is on `main` since 30 November: the app closed at once, and what was not saved was lost.
+
+The two screens, compared with `ci/compare-mockup.py`:
+
+| Screen | Result |
+| --- | --- |
+| `tables/80-chooser` | Equal, but for Table and Chart (B-253) and the search (B-131). The line under the title does not name Numbers files, which Desk does not read yet |
+| `slides/80-chooser` | Equal, but for Black, Gradient, the picture of White and the size of the slide (B-252) and the search (B-131). The line under the title does not name Keynote files, which Desk does not read yet |
+
+This is the fifth of the six pull requests of part 10 of C1 (`docs/specs/SF-13-life-of-a-document.md`).
+
+##### Inventory rows and decisions
+
+- SF-13, AC-12 to AC-14, and SF-14.
+- Done in Desk Tables: T020, T021, T023, T024, T025 and T037.
+- Done in Desk Slides: S017, S020, S024, S025 and S034.
+- W026 (the password of Desk Writer): the crash is fixed. The row was done, and stays done.
+- B-243, closed. B-252, B-253 and B-254, new.
+
+##### Decisions assumed
+
+None.
+
+##### How it was tested
+
+- `tests/ui/files.py`, new, follows a file of Desk Tables and one of Desk Slides through the recent files, Browse Versions, Rename, Save as Template, My Templates and the setting of New.
+- It also reads that the commands of a document are off while the chooser shows. This check failed first in both apps.
+- The same test sets a password in Desk Slides and in Desk Writer. It failed in both before the fix: the app closed.
+- The other interface tests of Desk Tables and Desk Slides start from the chooser, and pass. So do the tests of `desk-ui` (362), `desk-tables` (14), `desk-slides` (4) and `desk-writer` (9). Clippy with `-D warnings` is clean.
+- Local review of every file, and a security review. The trust boundary is a template file in the folder of the user, read by the readers of #500 and #501 with their limits. The findings:
+  - High, fixed: setting a password closed Desk Writer and Desk Slides.
+  - Medium, fixed: Add Sheet stayed on behind the chooser of Desk Tables and changed a document nobody saw.
+  - Low, fixed: New Slide and the other commands of slides stayed on in the chooser of Desk Slides, and did nothing.
+- The six new sentences are translated in the 39 languages, by Claude. No speaker of them has read the translations.
+- Not checked on this machine: the interface test of Desk Writer, which fails early here for a reason of the environment. The CI runs it.
+
+##### Risk of merging
+
+Medium. The chooser and the preference of Desk Writer run on the changed code. Desk Slides no longer opens with a presentation at once: it shows the chooser, and Ctrl+N starts one.
+
+##### Left undone
+
+- The template Table and Chart of Desk Tables: B-253, moved to phase T5.
+- The themes Black and Gradient and the size of the slide in the chooser of Desk Slides: B-252, moved to phase S1.
+- The placeholders of a template of Desk Tables (T026): B-254, moved to phase C2, which brings shapes and images to a sheet.
+- Move To, in the three apps (AC-9): the next pull request, in C1.
+
+##### Records updated
+
+`docs/inventory`, `docs/backlog/deferred.tsv`, `docs/roadmap.md` (the rows of C1 and C2), `docs/phases/C1.md`, `docs/specs/SF-13-life-of-a-document.md`, `corpus/shared-functions.tsv`, `corpus/code-validation.tsv`, `docs/dashboard/reviews.tsv`, `po/`, and the records of #503.
+
 #### Gave Desk Tables its files, through the area of its window (SF-13) (#503)
 
 ##### What this changes

@@ -200,4 +200,4 @@ T193	File compatibility (D-010, D-019)	Save ODF with the Desk extensions	-	Proje
 T194	File compatibility (D-010, D-019)	Export to Microsoft Office	-	Project decision	D-019	In	Missing	-	T5	-
 T195	File compatibility (D-010, D-019)	Export PDF	-	Project decision	D-019	In	Missing	-	T5	-
 T196	File compatibility (D-010, D-019)	Export EPUB	-	Project decision	D-019	Not applicable to this app	Not applicable	-	-	-
-T200	3.2 Spreadsheets, templates and files	Move To (in 15)	Only 15	16.0	D-051	In	Missing	-	C1	File > Move To… moves the file of the open spreadsheet to another folder (NXVI-03). Desk renames the file from the title (T023) and has no command that moves it. Found by the survey of Numbers 16.0 (corpus/numbers-survey.tsv); Desk Writer has the same command as W180
+T200	3.2 Spreadsheets, templates and files	Move To (in 15)	Only 15	16.0	D-051	In	Done	-	C1	Move To, in Search Commands, with the file chooser of GNOME: it moves the file with its versions, to another disk too, and never over a file; a document never saved is saved (NXVI-03)

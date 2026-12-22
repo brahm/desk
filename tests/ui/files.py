@@ -25,9 +25,10 @@ gi.require_version("Atspi", "2.0")
 from gi.repository import Atspi  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from helpers.chooser import press_card  # noqa: E402
+from helpers.chooser import press_card, start_blank  # noqa: E402
 from slides import FOREIGN_ODP  # noqa: E402
 from tables import FOREIGN_ODS, app_named, check, press, showing_named, type_text, wait_for, walk  # noqa: E402
+from writer import CONVERT, FIXTURE, pick  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = Path(os.environ["XDG_DATA_HOME"])
@@ -216,6 +217,53 @@ def takes_a_password(name, path, row):
         process.wait()
 
 
+def moves(work, name, path, edit, title):
+    """Move To takes the file of a document to another folder, and the
+    document keeps saving it there; one never saved is saved (SF-13
+    AC-9)."""
+    binary = f"desk-{name.lower()}"
+    folder = work / "Trips"
+    folder.mkdir(exist_ok=True)
+    # The file dialog of GTK, which is on the accessibility bus with the app.
+    env = dict(os.environ, GDK_DEBUG="no-portals")
+    process = subprocess.Popen([str(ROOT / "target" / "debug" / binary), str(path)], env=env)
+    try:
+        app = wait_for(f"Desk {name}", lambda: app_named(binary))
+        wait_for("its document", lambda: showing_named(app, path.name) or showing_named(app, path.stem))
+        activate(name, "move-to")
+        pick(app, "Move To", "Move", folder)
+        moved = folder / path.name
+        wait_for("the file in the folder", lambda: moved.is_file() and not path.exists())
+        check(f"Move To of Desk {name} takes the file to another folder ({title}, SF-13 AC-9)", True)
+        before = moved.stat().st_mtime_ns
+        activate(name, edit)
+        wait_for("the file saved in its folder", lambda: moved.stat().st_mtime_ns != before)
+        check(f"and the document of Desk {name} is saved there", not path.exists())
+    finally:
+        process.terminate()
+        process.wait(timeout=10)
+
+
+def moves_a_new_document(name, title):
+    """Move To of a document never saved asks where to save it, as Numbers
+    and Keynote 16.0 do (NXVI-03, KXVI-04)."""
+    binary = f"desk-{name.lower()}"
+    env = dict(os.environ, GDK_DEBUG="no-portals")
+    process = subprocess.Popen([str(ROOT / "target" / "debug" / binary)], env=env)
+    try:
+        app = wait_for(f"Desk {name}", lambda: app_named(binary))
+        wait_for("its window", lambda: showing_named(app, "Main Menu"))
+        start_blank(name)
+        activate(name, "move-to")
+        wait_for("the dialog Save", lambda: any(
+            n.get_name() == "Save" and n.get_role() != Atspi.Role.PUSH_BUTTON
+            and n.get_state_set().contains(Atspi.StateType.SHOWING) for n in walk(app)))
+        check(f"Move To of a new document of Desk {name} asks where to save it ({title})", True)
+    finally:
+        process.terminate()
+        process.wait(timeout=10)
+
+
 def main():
     work = Path(tempfile.mkdtemp(prefix="desk-files-"))
     try:
@@ -227,6 +275,13 @@ def main():
                 package.writestr(part, data)
         takes_a_password("Slides", presentation, "S028")
         takes_a_password("Writer", Path(shutil.copy(PLAIN, work)), "W026")
+        moves(work, "Tables", work / "Journey.ods", "add-sheet", "T200")
+        moves(work, "Slides", work / "Journey.odp", "new-slide", "S201")
+        letter = work / "Letter.odt"
+        subprocess.run([str(CONVERT), str(FIXTURE), str(letter)], check=True)
+        moves(work, "Writer", letter, "insert-table", "W180")
+        for name, title in (("Tables", "T200"), ("Slides", "S201"), ("Writer", "W180")):
+            moves_a_new_document(name, title)
     finally:
         shutil.rmtree(work, ignore_errors=True)
 
