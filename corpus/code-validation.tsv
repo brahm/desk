@@ -21,7 +21,7 @@
 # nothing is left to do, or when the phase of the item has not run yet.
 id	survey	status	phase	function	component	ok	gap	check	planned	mark	why	backlog	item
 W001	pages	Done	B1	SF-07	Shell	5	0	0	0	refactor	Two Keyboard Shortcuts dialogs. Desk Tables and Desk Slides have no Help (B-138, B-154, B-165, B-168).	B-138 B-154 B-165 B-168	Menu bar
-W002	pages	Done	B1	SF-03	Shell	2	0	1	0	refactor	Two header bars. One header takes the buttons of the app from its profile (B-165).	B-133 B-165	Toolbar
+W002	pages	Done	B1	SF-03	Shell	3	0	0	0	refactor	Two header bars. One header takes the buttons of the app from its profile (B-165).	B-165	Toolbar
 W003	pages	Done	B1	SF-05	Shell	0	0	0	0	refactor	The sidebar is shared. The Inspector is written twice, and that of Desk Slides shows the Document pane of Desk Writer (B-152). One Inspector takes its levels from the profile (B-165).	B-152 B-165	Format bar
 W004	pages	Done	B1	SF-05	Shell	1	4	0	0	refactor	The sidebar is shared. The Inspector is written twice, and that of Desk Slides shows the Document pane of Desk Writer (B-152). One Inspector takes its levels from the profile (B-165).	B-128 B-152 B-165	Inspector
 W005	pages	Done	B1	SF-39	Text	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Styles drawer
@@ -30,17 +30,17 @@ W007	pages	Done	B1	SF-38	Text	7	3	0	0	adjust	Differ or are absent: PS-0200 Font 
 W008	pages	Done	B1	SF-26	Canvas	1	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Adjust Image window
 W009	pages	Done	B1	SF-13	Documents	1	4	0	0	refactor	The three apps give their Opener over the formats of desk-filters::files (SF-13): ODT, ODS and ODP.	B-127 B-131 B-133 B-154 B-263	Document Warnings window
 W010	pages	Done	B1	SF-05	Shell	0	0	0	0	refactor	The sidebar is shared. The Inspector is written twice, and that of Desk Slides shows the Document pane of Desk Writer (B-152). One Inspector takes its levels from the profile (B-165).	B-152 B-165	Bottom bar
-W011	pages	Done	B1	SF-05	Shell	0	0	1	0	refactor	The sidebar is shared. The Inspector is written twice, and that of Desk Slides shows the Document pane of Desk Writer (B-152). One Inspector takes its levels from the profile (B-165).	B-133 B-152 B-165	Left pane
+W011	pages	Done	B1	SF-05	Shell	1	0	0	0	refactor	The sidebar is shared. The Inspector is written twice, and that of Desk Slides shows the Document pane of Desk Writer (B-152). One Inspector takes its levels from the profile (B-165).	B-152 B-165	Left pane
 W012	pages	Done	done	SF-02	Shell	1	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Full screen
-W013	pages	Done	B1	SF-02	Shell	0	1	9	0	adjust	Differ or are absent: PS-0344 Merge All Windows.	B-128 B-133	Several documents
+W013	pages	Done	B1	SF-02	Shell	7	3	0	0	adjust	Differ or are absent: PS-0343 Move Tab to New Window; PS-0344 Merge All Windows; PS-1327 Move Tab to New Window (off: the window has one tab).	B-128	Several documents
 W014	pages	Done	B1	SF-02	Shell	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Dark mode
 W015	pages	Done	B1	SF-06	Shell	2	0	0	0	refactor	One dialog switched by a flag. Desk Slides shows the settings of Desk Writer (B-153). The pages and rows of each app come from its profile (B-165). Five rows of Pages are absent (B-128).	B-128 B-153 B-165	Preferences
 W016	pages	Done	B1	SF-09	Commands	13	0	0	0	refactor	Desk Tables changes its document outside desk-model, against the rule that every change is an operation with an inverse (docs/architecture.md, section 3; B-167, B-168).	B-167 B-168	Undo/redo
 W017	pages	Done	W5	SF-59	Writer	11	5	3	0	adjust	Differ or are absent: PS-2454 Convert to Word Processing (on); PS-2538 After Convert: the vertical ruler shows; PS-2539 After Convert: the Format pane with nothing selected has the title Pag; and 2 more.	B-128 B-133	Two kinds of document
-W018	pages	Done	W5	SF-14	Documents	3	0	1	0	refactor	The chooser, My Templates and the setting of New take the sections and the format of the app (SF-13 AC-12 to AC-14). Twenty rows of Pages differ or are absent (B-131); the templates come with W7, T5 (B-253) and S1 (B-252).	B-131 B-133 B-252 B-253	Template chooser 🌐💲 (in 15)
+W018	pages	Done	W5	SF-14	Documents	4	0	0	0	refactor	The chooser, My Templates and the setting of New take the sections and the format of the app (SF-13 AC-12 to AC-14). Twenty rows of Pages differ or are absent (B-131); the templates come with W7, T5 (B-253) and S1 (B-252).	B-131 B-252 B-253	Template chooser 🌐💲 (in 15)
 W019	pages	Done	W5	SF-14	Documents	0	0	0	0	refactor	The chooser, My Templates and the setting of New take the sections and the format of the app (SF-13 AC-12 to AC-14). Twenty rows of Pages differ or are absent (B-131); the templates come with W7, T5 (B-253) and S1 (B-252).	B-131 B-252 B-253	New document always from the same template
-W020	pages	Done	B1	SF-13	Documents	10	1	3	0	refactor	The three apps give their Opener over the formats of desk-filters::files (SF-13): ODT, ODS and ODP.	B-127 B-131 B-133 B-154 B-263	Save
-W021	pages	Done	done	SF-13	Documents	1	0	1	0	refactor	The three apps give their Opener over the formats of desk-filters::files (SF-13): ODT, ODS and ODP.	B-127 B-131 B-133 B-154 B-263	Rename from the window title
+W020	pages	Done	B1	SF-13	Documents	13	1	0	0	refactor	The three apps give their Opener over the formats of desk-filters::files (SF-13): ODT, ODS and ODP.	B-127 B-131 B-133 B-154 B-263	Save
+W021	pages	Done	done	SF-13	Documents	2	0	0	0	refactor	The three apps give their Opener over the formats of desk-filters::files (SF-13): ODT, ODS and ODP.	B-127 B-131 B-133 B-154 B-263	Rename from the window title
 W022	pages	Done	B1	SF-13	Documents	4	0	0	0	refactor	The three apps give their Opener over the formats of desk-filters::files (SF-13): ODT, ODS and ODP.	B-127 B-131 B-133 B-154 B-263	Earlier versions
 W023	pages	Done	W5	SF-14	Documents	6	1	0	0	refactor	The chooser, My Templates and the setting of New take the sections and the format of the app (SF-13 AC-12 to AC-14). Twenty rows of Pages differ or are absent (B-131); the templates come with W7, T5 (B-253) and S1 (B-252).	B-127 B-131 B-252 B-253	Save as template
 W024	pages	Done	W5	SF-14	Documents	4	10	0	0	refactor	The chooser, My Templates and the setting of New take the sections and the format of the app (SF-13 AC-12 to AC-14). Twenty rows of Pages differ or are absent (B-131); the templates come with W7, T5 (B-253) and S1 (B-252).	B-128 B-131 B-135 B-252 B-253	Template authoring
@@ -55,7 +55,7 @@ W032	pages	Done	W5	SF-15	Documents	0	0	0	0	review	No row of the survey cites it 
 W034	pages	Done	W5	SF-16	Documents	8	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Print
 W035	pages	Done	W5	SF-14	Documents	0	0	0	0	refactor	The chooser, My Templates and the setting of New take the sections and the format of the app (SF-13 AC-12 to AC-14). Twenty rows of Pages differ or are absent (B-131); the templates come with W7, T5 (B-253) and S1 (B-252).	B-131 B-252 B-253	Envelopes
 W037	pages	Done	done	SF-13	Documents	2	0	0	0	refactor	The three apps give their Opener over the formats of desk-filters::files (SF-13): ODT, ODS and ODP.	B-127 B-131 B-133 B-154 B-263	Recent files
-W038	pages	Done	done	SF-04	Shell	4	1	1	0	refactor	The zoom menu and the View menu are written twice. The views of each app become entries of its profile (B-165).	B-128 B-133 B-165	Zoom
+W038	pages	Done	done	SF-04	Shell	4	2	0	0	refactor	The zoom menu and the View menu are written twice. The views of each app become entries of its profile (B-165).	B-128 B-135 B-165	Zoom
 W039	pages	Done	done	SF-04	Shell	1	0	0	0	refactor	The zoom menu and the View menu are written twice. The views of each app become entries of its profile (B-165).	B-165	Two pages
 W040	pages	Done	done	SF-59	Writer	0	1	3	0	adjust	Differ or are absent: PS-0307 Page Thumbnails.	B-128 B-133	Thumbnails
 W041	pages	Done	done	SF-59	Writer	0	0	1	0	review	Not run on screen: PS-0308 Table of Contents.	B-133	Table of contents in the sidebar
@@ -92,7 +92,6 @@ W075	pages	Done	done	SF-39	Text	0	0	0	0	review	No row of the survey cites it as 
 W076	pages	Done	done	SF-39	Text	36	7	2	0	adjust	Differ or are absent: PS-0274 Copy Style; PS-1170 Copy Style (on); PS-1662 Copy Style (on); and 4 more.	B-126 B-133	Copy and paste style
 W077	pages	Done	done	SF-39	Text	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Import styles from another document
 W078	pages	Done	done	SF-39	Text	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Find and replace styles
-W079	pages	Done	done	SF-39	Text	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Show only the styles in use
 W080	pages	Done	done	SF-21	Canvas	8	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Object, table and chart styles
 W081	pages	Done	W1	SF-39	Text	8	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Default text box style
 W082	pages	Done	done	SF-35	Text	8	11	0	0	adjust	Differ or are absent: PS-0215 Text > Justify; PS-0219 Text > Increase Indent Level; PS-0220 Text > Decrease Indent Level; and 8 more.	B-125 B-135	Alignment, line and paragraph spacing, indents
@@ -140,7 +139,7 @@ W125	pages	Done	done	SF-20	Canvas	180	21	2	0	refactor	It works on a page, which 
 W126	pages	Done	done	SF-20	Canvas	42	0	0	0	refactor	It works on a page, which serves Desk Slides. A sheet has no page: the canvas of Desk Tables (tables/canvas.rs) draws outlines and edits nothing. 21 rows of Pages differ or are absent (B-124, B-170).	B-124 B-170	Resize, rotate, flip
 W127	pages	Done	done	SF-46	Table	7	2	0	0	adjust	Differ or are absent: PS-0105 Table > Headers; PS-0108 Table > Sums.	B-122	Insert table
 W128	pages	Done	done	SF-47	Table	35	130	8	0	adjust	Differ or are absent: PS-0054 Clear All; PS-0216 Text > Auto-align Table Cell; PS-0221 Table > Add Row Above; and 127 more.	B-122 B-133 B-135	Rows, columns, headers, footers, repeat header
-W129	pages	Done	done	SF-47	Table	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Convert text to table
+W129	pages	Partial	C4	SF-47	Table	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Convert text to table
 W130	pages	Done	done	SF-47	Table	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Create a table from cells
 W131	pages	Done	W1	SF-47	Table	8	10	0	0	adjust	Differ or are absent: PS-0237 Table > Merge Cells; PS-0238 Table > Unmerge Cells; PS-1120 Unmerge Cells (off: the cell is not merged); and 7 more.	B-122	Merge and split cells
 W132	pages	Done	done	SF-51	Table	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Cell formats

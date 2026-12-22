@@ -188,7 +188,7 @@ def drive(name, binary, args, expected_levels, title, widths, counts, record):
         if not record:
             check(f"the first document of a window of {name} opens with the Inspector (B-223)", True)
             check(
-                f"the first level of {name} has {', '.join(expected_levels)} (AC-15)",
+                f"the first level of {name} has {', '.join(expected_levels)} (S004, W004, AC-15)",
                 [n.get_name() for n in row] == expected_levels,
             )
             check(
@@ -227,6 +227,8 @@ def drive(name, binary, args, expected_levels, title, widths, counts, record):
                 if record:
                     counts[key] = found
                 else:
+                    # What the format bar of iWork '09 had is here, as in the
+                    # iWork of today (S003, W003).
                     check(f"{key} has its {counts[key]} controls (AC-18)", found == counts[key])
         if not record:
             press(levels(app)[0])

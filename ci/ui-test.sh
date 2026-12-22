@@ -38,10 +38,13 @@ fi
 
 export GDK_BACKEND=x11 GSK_RENDERER=cairo LC_ALL=C.UTF-8 LANG=C.UTF-8
 export GTK_A11Y=atspi NO_AT_BRIDGE=0
-# Keep the settings of the runner out of the tests.
+# Keep the settings of the runner out of the tests, and those of a test
+# out of the next: each has a folder of its own.
 export XDG_CONFIG_HOME XDG_DATA_HOME
-XDG_CONFIG_HOME=$(mktemp -d)
-XDG_DATA_HOME=$(mktemp -d)
+homes=$(mktemp -d)
+XDG_CONFIG_HOME=$homes/config
+XDG_DATA_HOME=$homes/data
+mkdir "$XDG_CONFIG_HOME" "$XDG_DATA_HOME"
 
 tests=tests/ui/*.py
 if [[ $# -gt 0 ]]; then
@@ -55,6 +58,9 @@ xvfb-run --auto-servernum --server-args='-screen 0 1280x900x24' \
         status=0
         for test in $tests; do
             echo \"==> \$test\"
+            home='$homes'/\$(basename \"\$test\" .py)
+            export XDG_CONFIG_HOME=\$home/config XDG_DATA_HOME=\$home/data
+            mkdir -p \"\$XDG_CONFIG_HOME\" \"\$XDG_DATA_HOME\"
             '$python' -I \"\$test\" || status=1
         done
         exit \$status

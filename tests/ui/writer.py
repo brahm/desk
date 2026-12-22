@@ -324,7 +324,7 @@ def main():
                 return False
 
         wait_for("the saved file", saved)
-        check("Save writes the text to the file", True)
+        check("Save writes the text to the file, which is one file and no folder (W025)", letter.is_file())
         with zipfile.ZipFile(letter) as package:
             check("the file has a preview", "Thumbnails/thumbnail.png" in package.namelist())
         frame = find(app, Atspi.Role.FRAME)
@@ -2530,7 +2530,7 @@ def screen_view(work):
         activate("screen-view")
         wait_for("the pages again", lambda: height() > 1500)
         wait_for("the ruler again", lambda: showing_named(app, "Ruler"))
-        check("Screen View flows the text without pages, and the pages come back (PXV-01)", True)
+        check("Screen View flows the text without pages, and the pages come back (W043, PXV-01)", True)
     finally:
         writer.terminate()
         writer.wait(timeout=10)
@@ -3950,7 +3950,7 @@ def automatic_saving(work):
         press("ctrl+End")
         type_text(" autosaved")
         wait_for("the document to save itself", lambda: saved_content(letter, "autosaved"))
-        check("a document with a file saves itself as it is edited, without Ctrl+S (DOC-11)", True)
+        check("a document with a file saves itself as it is edited, without Ctrl+S (W020, DOC-11)", True)
         # The file is written on another thread, and the window takes in
         # the end of the write just after (B-058).
         wait_for("the title to show no unsaved changes", lambda: not window_named("•"))

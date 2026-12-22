@@ -429,7 +429,7 @@ impl Topics {
     pub fn set_shown(self: &Rc<Self>, shown: bool) {
         self.shown.set(shown);
         if shown {
-            self.refresh();
+            self.rebuild();
         }
     }
 

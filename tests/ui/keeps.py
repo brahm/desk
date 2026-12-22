@@ -92,11 +92,11 @@ def takes_a_password(name, path, row):
         process.wait(timeout=10)
 
 
-def language(app, holds):
-    """Language and Region of a presentation, with the dialog that
-    tests/ui/writer.py goes through (S033, SF-17 AC-4)."""
-    check("a presentation follows the language of the system at first", not holds("styles.xml", "fo:language="))
-    activate("Slides", "language-region")
+def language(name, app, holds, row):
+    """Language and Region of a text document or a presentation (SF-17
+    AC-4)."""
+    check(f"a document of Desk {name} follows the language of the system at first", not holds("styles.xml", "fo:language="))
+    activate(name, "language-region")
     wait_for("the dialog of the language", lambda: showing_named(app, "Apply"))
     # Opens the list of languages, and chooses the one after System.
     press("alt+l")
@@ -106,7 +106,7 @@ def language(app, holds):
     apply = next(n for n in walk(app) if n.get_name() == "Apply" and n.get_n_actions() > 0)
     apply.do_action(0)
     wait_for("the language in the file", lambda: holds("styles.xml", "fo:language="))
-    check("Language and Region of Desk Slides is kept in the file (S033, SF-17 AC-4)", True)
+    check(f"Language and Region of Desk {name} is kept in the file ({row}, SF-17 AC-4)", True)
     wait_for("the dialog to close", lambda: showing_named(app, "Apply") is None)
 
 
@@ -177,8 +177,8 @@ def keeps(name, path, edit, rows):
         activate(name, edit)
         wait_for("the change in the file", lambda: content() not in (None, locked))
         check(f"Unlock lets the document of Desk {name} change again ({rows[1]})", True)
-        if name == "Slides":
-            language(app, holds)
+        if name != "Tables":
+            language(name, app, holds, {"Slides": "S033", "Writer": "W072"}[name])
     finally:
         process.terminate()
         process.wait(timeout=10)
@@ -418,7 +418,10 @@ def main():
     try:
         for name, files, extension, edit, (password, lock, information) in APPS:
             path = work / f"Trip.{extension}"
-            if not isinstance(files, Path):
+            if isinstance(files, Path):
+                write(path, foreign(FOREIGN_ODT, extension))
+                warns(name, path, edit, "W009")
+            else:
                 row = "T013" if name == "Tables" else "S010"
                 write(path, foreign(files, extension))
                 warns(name, path, edit, row)

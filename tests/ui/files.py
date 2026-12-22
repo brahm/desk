@@ -2,10 +2,9 @@
 # SPDX-FileCopyrightText: 2026 Desk contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
 
-"""The life of a file in Desk Tables and Desk Slides, which the shared
-window gives them as it gives Desk Writer (SF-13, SF-14): the recent
-files, the versions, Rename, My Templates and what new documents start
-from. tests/ui/writer.py has the same for Desk Writer.
+"""The life of a file in the three apps, which the shared window gives
+them (SF-13, SF-14): the recent files, the versions, Rename, My Templates
+and what new documents start from.
 
 Run it with ci/ui-test.sh, which starts a display and the accessibility
 bus.
@@ -28,18 +27,24 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from helpers.chooser import press_card, start_blank  # noqa: E402
 from slides import FOREIGN_ODP  # noqa: E402
 from tables import FOREIGN_ODS, app_named, check, press, showing_named, type_text, wait_for, walk  # noqa: E402
-from writer import CONVERT, FIXTURE, pick  # noqa: E402
+from writer import CONVERT, FIXTURE, pick, text_of  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = Path(os.environ["XDG_DATA_HOME"])
 PREFERENCES = Path(os.environ["XDG_CONFIG_HOME"]) / "desk" / "preferences.ini"
 
 # Each app: its name, the files of a document of another program, the
-# extensions of its documents and its templates, the element of a sheet or
-# a slide, the action that adds one, the key of its preference, and the
+# extensions of its documents and its templates, the element of a page
+# number, a sheet or a slide, the action that adds one, the key of its preference, and the
 # rows of the inventory: recent files, versions, Rename, save as template,
 # the chooser and the preference.
+with zipfile.ZipFile(ROOT / "corpus" / "fixtures" / "odf" / "plain.odt") as plain:
+    PLAIN_ODT = {n: plain.read(n) for n in plain.namelist()}
+    PLAIN_ODT["mimetype"] = PLAIN_ODT["mimetype"].decode()
+
 APPS = [
+    ("Writer", PLAIN_ODT, "odt", "ott", "<text:page-number", "insert-page-number", "new-documents",
+     ("W037", "W022", "W021", "W023", "W018", "W019")),
     ("Tables", FOREIGN_ODS, "ods", "ots", "<table:table ", "add-sheet", "new-spreadsheets",
      ("T037", "T024", "T023", "T025", "T020", "T021")),
     ("Slides", FOREIGN_ODP, "odp", "otp", "<draw:page ", "new-slide", "new-presentations",
@@ -48,7 +53,7 @@ APPS = [
 
 
 def parts(path, element):
-    """How many sheets or slides the file at `path` has, or 0 while it is
+    """How many page numbers, sheets or slides the file at `path` has, or 0 while it is
     being written."""
     try:
         with zipfile.ZipFile(path) as package:
@@ -111,7 +116,10 @@ def life_of_a_file(work, app_row):
         return process, app
 
     def made(app):
-        """A new document with the sheets or the slides of the template."""
+        """A new document with the page number, the sheets or the slides
+        of the template."""
+        if name == "Writer":
+            return any("1Chapter" in text_of(n) for n in walk(app) if n.get_role_name() == "text")
         if name == "Slides":
             return showing_named(app, f"Slide {before + 1}")
         return any(f"of {before + 1})" in (n.get_description() or "") for n in walk(app))

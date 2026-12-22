@@ -171,10 +171,10 @@ def in_full_screen(env):
     return False
 
 
-def full_screen(work, name):
+def full_screen(work, name, row):
     """F11 puts a window of the app `name`, as "Tables", in full screen
-    and back (B-165 AC-11; KS-0241, KS-1027). The display of the other tests has no window manager to make
-    a window full screen; Sway does."""
+    and back (B-165 AC-11; KS-0241, KS-1027). The display of the other
+    tests has no window manager to make a window full screen; Sway does."""
     env, sway = start_sway(work)
     process = None
     binary = f"desk-{name.lower()}"
@@ -188,7 +188,7 @@ def full_screen(work, name):
         subprocess.run(["wtype", "-s", "800", "-k", "F11"], env=env, check=True)
         wait_for("full screen", lambda: in_full_screen(env))
         wait_for("the header bar to hide", lambda: showing_named(app, "Main Menu") is None)
-        check(f"F11 puts Desk {name} in full screen (B-165 AC-11)", True)
+        check(f"F11 puts Desk {name} in full screen ({row}, B-165 AC-11)", True)
         subprocess.run(["wtype", "-s", "300", "-k", "F11"], env=env, check=True)
         wait_for("the window again", lambda: showing_named(app, "Main Menu"))
         check("and F11 again leaves it (B-165 AC-11)", not in_full_screen(env))
@@ -200,8 +200,8 @@ def main():
     work = Path(tempfile.mkdtemp(prefix="desk-wayland-"))
     try:
         dead_keys(work / "writer")
-        for name in ("Tables", "Slides"):
-            full_screen(work / name.lower(), name)
+        for name, row in (("Tables", "T015"), ("Slides", "S012"), ("Writer", "W012")):
+            full_screen(work / f"{name.lower()}-full", name, row)
     finally:
         shutil.rmtree(work, ignore_errors=True)
 

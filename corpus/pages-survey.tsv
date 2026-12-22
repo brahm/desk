@@ -36,17 +36,17 @@ PS-0007	Pages	Services	-	NA	-	-	n/a	rule	-	Submenu of macOS
 PS-0008	Pages	Hide Pages	Cmd-H	NA	-	-	n/a	rule	-	Window management of macOS
 PS-0009	Pages	Hide Others	Option-Cmd-H	NA	-	-	n/a	rule	-	Window management of macOS
 PS-0010	Pages	Show All	-	NA	-	-	n/a	rule	-	Window management of macOS
-PS-0011	Pages	Quit Pages	Cmd-Q	In	GNM-11 W020	Ctrl+Q, listed in Keyboard Shortcuts	same	presence	B-133	GNOME apps have no Quit item (D-022); with Option, Quit and Keep Windows
-PS-0012	File	New…	Cmd-N	In	INT-01 DOC-01 W018	Main Menu > New Document (Ctrl+N, Ctrl+T)	same	presence	B-133	-
+PS-0011	Pages	Quit Pages	Cmd-Q	In	GNM-11 W020	Ctrl+Q, listed in Keyboard Shortcuts	same	test	-	GNOME apps have no Quit item (D-022); with Option, Quit and Keep Windows
+PS-0012	File	New…	Cmd-N	In	INT-01 DOC-01 W018	Main Menu > New Document (Ctrl+N, Ctrl+T)	same	test	-	-
 PS-0013	File	New… with the Language menu	Option-Cmd-N	In	PXV-09 W072	-	absent	screen	B-131	The template chooser of Desk has no Language menu; the language is set afterwards with Language and Region
 PS-0014	File	Open…	Cmd-O	In	DOC-03 W030	Main Menu > Open… (Ctrl+O)	same	test	-	-
 PS-0015	File	Open Recent	-	In	DOC-03 W037	Main Menu > Open Recent	same	test	-	Clear Menu at its end was not looked for
-PS-0016	File	Close	Cmd-W	In	DOC-18 W020	Close (Ctrl+W), in Search Commands	same	presence	B-133	-
-PS-0017	File	Close All	Option-Cmd-W	In	DOC-18 W020	Close All Windows (Ctrl+Alt+W), in Search Commands	same	presence	B-133	-
+PS-0016	File	Close	Cmd-W	In	DOC-18 W020	Close (Ctrl+W), in Search Commands	same	test	-	-
+PS-0017	File	Close All	Option-Cmd-W	In	DOC-18 W020	Close All Windows (Ctrl+Alt+W), in Search Commands	same	test	-	-
 PS-0018	File	Save…	Cmd-S	In	DOC-09 DOC-11 W020	Save (Ctrl+S), in Search Commands	same	test	-	-
 PS-0019	File	Duplicate	Shift-Cmd-S	In	DOC-14 W020	Duplicate (Shift+Ctrl+D), in Search Commands	same	test	-	The key follows GNOME, where Shift+Ctrl+S is Save As (D-022)
 PS-0020	File	Save As…	Option-Shift-Cmd-S	In	DOC-09 W020	Main Menu > Save As… (Shift+Ctrl+S)	same	test	-	-
-PS-0021	File	Rename…	-	In	PXV-35 W021	Rename…, in Search Commands, and a click on the title	same	presence	B-133	No row of the matrix
+PS-0021	File	Rename…	-	In	PXV-35 W021	Rename…, in Search Commands, and a click on the title	same	test	-	No row of the matrix
 PS-0022	File	Move To…	-	In	PXV-58 W180	Move To…, in Search Commands	same	test	-	With the file chooser of GNOME (PXV-58)
 PS-0023	File	Revert To > Last Opened	-	In	DOC-12 W022	Revert to Last Opened, in Search Commands	same	test	-	-
 PS-0024	File	Revert To > Browse All Versions…	-	In	DOC-11 W022	Main Menu > Browse Versions…	same	test	-	-
@@ -328,13 +328,13 @@ PS-0299	Arrange	Group	Option-Cmd-G	In	OBJ-30 W125	Search Commands > Group (Ctrl+
 PS-0300	Arrange	Ungroup	Option-Shift-Cmd-G	In	OBJ-30 W125	Search Commands > Ungroup (Shift+Ctrl+Alt+G)	same	test	-	-
 PS-0301	Arrange	Section Layouts > Move Object to Section Layout	-	In	EST-21 INT-05 W097	Search Commands > Move to Section Master	differs	screen	B-127	Desk keeps the name of Pages '09
 PS-0302	Arrange	Section Layouts > Make Layout Objects Selectable	-	In	EST-21 INT-05 W097	Search Commands > Make Master Objects Selectable	differs	screen	B-127	Desk keeps the name of Pages '09
-PS-0303	View	Show Tab Bar	-	In	GNM-01 W013	The tab bar shows with two documents	same	presence	B-133	AdwTabView (D-007)
-PS-0304	View	Show All Tabs	-	In	GNM-01 W013	Open Documents button of the header bar	same	presence	B-133	-
+PS-0303	View	Show Tab Bar	-	In	GNM-01 W013	The tab bar shows with two documents	same	test	-	AdwTabView (D-007)
+PS-0304	View	Show All Tabs	-	In	GNM-01 W013	Open Documents button of the header bar	same	test	-	-
 PS-0305	View	Enter Screen View	Shift-Cmd-R	In	PXV-01 W043	View > Screen View (Shift+Ctrl+R)	same	test	-	-
 PS-0306	View	Text Size > Auto, Bigger, Smaller	Cmd-+ and -	In	PXV-01 W043	View > Text Size > Auto, Bigger, Smaller	differs	screen	B-125	No keys in Desk
 PS-0307	View	Page Thumbnails	Option-Cmd-P	In	GNM-12 INT-19 W040	View > Page Thumbnails	differs	screen	B-128	No key in Desk
 PS-0308	View	Table of Contents	-	In	PXV-02 W041	View > Table of Contents	same	presence	B-133	-
-PS-0309	View	Document Only	-	In	GNM-12 W011	Sidebar button of the header bar (F9)	same	presence	B-133	-
+PS-0309	View	Document Only	-	In	GNM-12 W011	Sidebar button of the header bar (F9)	same	test	-	-
 PS-0310	View	Edit Page Templates	Shift-Cmd-E	In	PXV-20 W095	View > Edit Page Templates	differs	screen	B-127	No key in Desk
 PS-0311	View	Inspector > Format, Document, Hide Inspector	Option-Cmd-I	In	INT-13 W004	Inspector button (Ctrl+Alt+I), with Format and Document at its top	same	test	-	-
 PS-0312	View	Show Word Count	Shift-Cmd-W	In	DOC-20 W155	Preferences > Window > Show Word and Page Count	moved	test	-	No command or key; Shift+Ctrl+W closes the window in Desk
@@ -366,11 +366,11 @@ PS-0337	View	Enter Full Screen	Globe-F, Ctrl-Cmd-F	In	DOC-07 W012	View > Fullscr
 PS-0338	View	Hide Toolbar	Option-Cmd-T	In	INT-11 W002	-	by decision	rule	-	The header bar of GNOME is not hidden or customized (INT-11)
 PS-0339	View	Customize Toolbar…	-	In	INT-11 W002	-	by decision	rule	-	See Hide Toolbar; its fifty items are in the rows of the toolbar
 PS-0340	Window	Minimize, Zoom, Fill, Center, Move & Resize, Full Screen Tile, Remove Window from Set, Bring All to Front	-	NA	-	-	n/a	rule	-	Window management of macOS; GNOME Shell does it
-PS-0341	Window	Show Previous Tab	Ctrl-Shift-Tab	In	GNM-01 W013	Ctrl+Page Up	same	presence	B-133	-
-PS-0342	Window	Show Next Tab	Ctrl-Tab	In	GNM-01 W013	Ctrl+Page Down	same	presence	B-133	-
-PS-0343	Window	Move Tab to New Window	-	In	GNM-01 W013	Drag the tab out of the window	unchecked	none	B-133	Not tried in this pass
+PS-0341	Window	Show Previous Tab	Ctrl-Shift-Tab	In	GNM-01 W013	Ctrl+Page Up	same	test	-	-
+PS-0342	Window	Show Next Tab	Ctrl-Tab	In	GNM-01 W013	Ctrl+Page Down	same	test	-	-
+PS-0343	Window	Move Tab to New Window	-	In	GNM-01 W013	-	absent	code	B-128	Code (tabs.rs): the tab bar of Libadwaita lets a tab go out of the window only when the app makes the window for it (create-window), and Desk makes none
 PS-0344	Window	Merge All Windows	-	In	GNM-01 W013	-	absent	screen	B-128	-
-PS-0345	Window	List of the open windows	-	In	GNM-01 W013	Open Documents button of the header bar	same	presence	B-133	-
+PS-0345	Window	List of the open windows	-	In	GNM-01 W013	Open Documents button of the header bar	same	test	-	-
 PS-0346	Help	Search field	-	In	GNM-10 W001	Main Menu > Search Commands… (Ctrl+/)	same	test	-	-
 PS-0347	Help	Pages Help	Shift-Cmd-?	In	INT-23 W001	Main Menu > Help (F1)	same	test	-	-
 PS-0348	Help	Keyboard Shortcuts	-	In	INT-21 W001	Main Menu > Keyboard Shortcuts (Ctrl+?)	same	test	-	-
@@ -382,7 +382,7 @@ PS-0353	Text: top	Paragraph style button with the name of the current style	-	In
 PS-0354	Text: top	Paragraph Styles popover: list with a sample of each style and a check on the current one	-	In	STY-02	Paragraph Styles popover: a list of the names with a mark on the current one	differs	screen	B-126	Seen on the screen: plain names, not drawn in the look of each style
 PS-0355	Text: top	Paragraph Styles popover: + button (new style from the selection)	-	In	STY-03	+ (New Style from Selection)	same	screen	-	Seen on the screen
 PS-0356	Text: top	Paragraph Styles popover: Update button and the asterisk on a style with overrides	-	In	STY-06	Update button beside the style when it has overrides; the menu of each style is in the Styles sidebar	unchecked	none	B-133	The Update button was seen in the dumps of the pane; the arrow of each style in the popover (Rename, Delete, Shortcut) is not there: those are in the Styles sidebar
-PS-0357	Text: top	Styles of the Blank template: Title, Subtitle, Heading, Heading 2, Heading 3, Heading Red, Body, Caption, Header & Footer, Footnote, Label, Label Dark	-	In	INT-01 STY-01	Basic styles in a blank document (PR 420, D-042)	unchecked	none	B-133	Not read in a blank document in this pass; B-117 is open for the names in the language of the user
+PS-0357	Text: top	Styles of the Blank template: Title, Subtitle, Heading, Heading 2, Heading 3, Heading Red, Body, Caption, Header & Footer, Footnote, Label, Label Dark	-	In	INT-01 STY-01	Basic styles in a blank document (PR 420, D-042)	by decision	test	-	D-042: the nine styles of structure; Heading Red, Label and Label Dark are left to the templates
 PS-0358	Text: top	Tabs Style, Layout, More	-	In	INT-13	Tabs Style, Layout, More	same	test	-	-
 PS-0359	Text > Style	Font family menu	-	In	INT-15	Family button, which opens the font popover (collections All Fonts, Favorites, Fixed Width, Recently Used)	same	test	-	GNOME form (INT-15)
 PS-0360	Text > Style	Typeface menu (Regular, Italic, Bold and those of the family)	-	In	INT-15	Typeface menu	same	test	-	-
@@ -616,7 +616,7 @@ PS-0587	Chart > Series (Desk only)	Series menu, to pick the series	-	In	GRF-11	S
 PS-0588	Chart > Arrange	As the shape	-	In	GRF-09	As the shape	same	test	-	-
 PS-0589	Chart Data editor	Window with the table of the data, and the buttons that plot the rows or the columns as series	-	In	GRF-03 GRF-05	Chart Data dialog: Add Row, Delete Row, Add Column, Delete Column, Series in Rows, Series in Columns, Done	same	screen	-	Seen on screen (z2-chartdata). The editor of Pages was not read on the Mac in this pass; W142 says it was checked on 15.4
 PS-0590	Chart Data editor	Drag a row or a column by its bar to reorder it; the menu of the bar deletes it	-	In	GRF-05	Delete Row and Delete Column buttons	differs	code	B-123	Code (chart_data.rs): a grid of entry fields with no bars; rows and columns are not reordered
-PS-0591	Settings: window	Three tabs: General, Rulers, Auto-Correction	-	In	GNM-11	One page of Preferences with the groups Comments and Changes, Rulers, Editing, Auto-Correction, Objects, Window	same	presence	B-133	GNOME form (W015)
+PS-0591	Settings: window	Three tabs: General, Rulers, Auto-Correction	-	In	GNM-11	Preferences, with the pages General, Rulers and Auto-Correction	same	test	-	GNOME form (W015)
 PS-0592	Settings > General	For New Documents: Show Template Chooser, or Use template, with Change Template…	-	In	DOC-02	Editing > For New Documents: Show the Template Chooser, or a template of the list (Blank, Blank Layout)	same	screen	-	Seen on screen (z3-prefs): the menu lists the templates. Change Template… of Pages opens the chooser without Premium, with Cancel and Choose (read on 16 December); GNOME form (DOC-02): a menu in place of a sheet
 PS-0593	Settings > General	Use My Card from Contacts to fill in sender information	-	In	MAL-01 MAL-02	-	absent	screen	B-130	Desk fills a sender field from the field itself; there is no setting
 PS-0594	Settings > General	Default Zoom menu	-	In	INT-07	Rulers > Default Zoom: 25% to 400% in nine steps	same	screen	-	Seen on screen (z3-prefs): the nine levels are those of Pages, read on the Mac on 16 December; Automatic has its own row
@@ -659,11 +659,11 @@ PS-0630	Settings (Desk only)	Move Objects Aside as Tables Grow	-	In	TAB-09	Objec
 PS-0631	Settings (Desk only)	Show Word and Page Count	-	In	DOC-20	Window	moved	test	-	Pages has View > Show Word Count
 PS-0632	Settings (Desk only)	Show Document Warnings	-	In	INT-22	Window	same	test	-	Kept from Pages '09 (D-003)
 PS-0633	Settings (Desk only)	Links to the Web: what a click on a link does	-	In	EST-25	Window	same	test	-	Desk only; no matrix row names it
-PS-0634	Settings (Desk only)	Include Preview in Document	-	In	DOC-10 GNM-05	Window	same	presence	B-133	Kept from Pages '09 (D-003)
-PS-0635	Toolbar: default	Window buttons (close, minimize, zoom)	-	In	GNM-01	Close button of the header bar	same	presence	B-133	GNOME form
+PS-0634	Settings (Desk only)	Include Preview in Document	-	In	DOC-10 GNM-05	Window	same	test	-	Kept from Pages '09 (D-003)
+PS-0635	Toolbar: default	Window buttons (close, minimize, zoom)	-	In	GNM-01	Minimize, Maximize and Close at the end of the header bar, as GNOME is set	same	screen	-	GNOME form
 PS-0636	Toolbar: default	View button, with the menu of the sidebar and the views	-	In	GNM-10 GNM-12	Sidebar button; View submenu of the Main Menu	same	test	-	GNOME form (GNM-10)
 PS-0637	Toolbar: default	Title of the document and its state (Edited); a click opens the popover to rename, tag and move	-	In	DOC-09	Title with the folder below it; Main Menu > Rename…	differs	screen	B-127	W021 says a click on the title renames; the click was not probed in this pass. Tags are of macOS (D-005)
-PS-0638	Toolbar: default	Add Page button	-	In	GNM-12	Add Page button	same	presence	B-133	-
+PS-0638	Toolbar: default	Add Page button	-	In	GNM-12	Add Page button	same	test	-	-
 PS-0639	Toolbar: default	Insert button with its menu	-	In	GNM-10	Insert button with its menu	same	test	-	-
 PS-0640	Toolbar: default	Generate Image button	-	Out	-	-	out	rule	-	AI, new in 16.0 (D-004, D-045)
 PS-0641	Toolbar: default	Super Resolution button	-	Out	-	-	out	rule	-	AI upscaling, new in 16.0 (D-004, D-045). On 20 December 2026 the toolbar showed a grey button with no name between Generate Image and Content Hub, where this button is
@@ -678,11 +678,11 @@ PS-0649	Toolbar: default	Zoom button with its menu	-	In	INT-07 GNM-13	Zoom contr
 PS-0650	Toolbar: default	Share button	-	Out	-	-	out	rule	-	Collaboration and sharing services (D-004)
 PS-0651	Toolbar: default	Format button	-	In	INT-13	Inspector button; Format at the top of the pane	same	test	-	GNOME form (INT-13)
 PS-0652	Toolbar: default	Document button	-	In	INT-13	Inspector button; Document at the top of the pane	same	test	-	GNOME form (INT-13)
-PS-0653	Toolbar (Desk only)	Open Documents button (tabs of the window)	-	In	GNM-01	Header bar	same	presence	B-133	Desk only
+PS-0653	Toolbar (Desk only)	Open Documents button (tabs of the window)	-	In	GNM-01	Header bar	same	test	-	Desk only
 PS-0654	Toolbar (Desk only)	Find button	-	In	TXT-12	Header bar	same	test	-	Pages has Find in the View menu and as an optional toolbar item
 PS-0655	Toolbar (Desk only)	Main Menu button	-	In	GNM-10	Header bar	same	test	-	GNOME form
 PS-0656	Customize Toolbar	The sheet: drag items to the toolbar, the default set, Show Icon and Text or Icon Only	-	In	INT-11	-	by decision	rule	-	No customization of the header bar (INT-11, path A)
-PS-0657	Customize Toolbar	View, Zoom, Add Page, Insert, Table, Chart, Text, Shape, Media, Comment, Format and Document	-	In	INT-11	The fixed header bar	same	presence	B-133	See the default toolbar
+PS-0657	Customize Toolbar	View, Zoom, Add Page, Insert, Table, Chart, Text, Shape, Media, Comment, Format and Document	-	In	INT-11	The fixed header bar	same	test	-	See the default toolbar
 PS-0658	Customize Toolbar	Content Hub, Generate Image, Generate Shape, Super Resolution, Writing Tools, Share	-	Out	-	-	out	rule	-	AI or paid content (D-004)
 PS-0659	Customize Toolbar	Forward, Backward, Front, Back	-	In	OBJ-24	Arrange tab and Arrange submenu of the context menu; keys	same	test	-	The command exists; no button can be added (INT-11)
 PS-0660	Customize Toolbar	Flip Horizontal, Flip Vertical	-	In	OBJ-34	Arrange tab	same	test	-	-
@@ -711,13 +711,13 @@ PS-0682	Sidebar	Page Thumbnails: context menu of a thumbnail	-	In	EST-17 TXT-02	
 PS-0683	Sidebar	Table of Contents: the Edit button, with one row per paragraph style, a checkbox and two indent buttons	-	In	PXV-02 EST-23	Sidebar > Table of Contents > Edit opens Document tab > Table of Contents > Styles to Include	moved	screen	-	Seen on screen (z8-toc-edit): the list of styles is in the Document tab; the indent of each style was not seen there
 PS-0684	Sidebar	Table of Contents: Insert Table of Contents button	-	In	PXV-02 EST-22	Sidebar > Table of Contents > Insert	same	test	-	-
 PS-0685	Sidebar	Table of Contents: text of the empty state and the More Information link	-	In	PXV-02	"Paragraphs with a heading style show here."	same	presence	B-133	No link to the help
-PS-0686	Sidebar	Document Only (closes the sidebar)	-	In	GNM-12	Sidebar button; F9	same	presence	B-133	-
+PS-0686	Sidebar	Document Only (closes the sidebar)	-	In	GNM-12	Sidebar button; F9	same	test	-	-
 PS-0687	Sidebar	Comments pane, a second column titled Comments & Changes, with a filter menu in its title	-	In	REV-08 REV-04	Sidebar > Comments, with Add Comment	unchecked	none	B-133	Not probed. the filter; not read on the Mac
 PS-0688	Sidebar (Desk only)	Styles, Search Results, Spelling and Grammar	-	In	INT-18 TXT-13 TXT-10	Sidebar	same	test	-	GNOME form (GNM-12); Pages has the styles in the pane and the other two in windows
 PS-0689	View	Show Word Count: a counter at the foot of the window, with a menu of five measures (characters without spaces, characters with spaces, words, paragraphs, pages)	-	In	DOC-20	Count over the foot of the document, with the menu Words, Characters, Characters Without Spaces, Paragraphs, Pages, and Show Statistics	same	test	-	GNOME form (GNM-13)
 PS-0690	View	Show Ruler: horizontal ruler in the unit of the settings, with the markers of the indents and the margins	-	In	INT-17	View > Ruler (Ctrl+R)	same	test	-	-
 PS-0691	View	Vertical ruler, by the setting	-	In	INT-17	Preferences > Rulers > Show Vertical Ruler	same	test	-	-
-PS-0692	View	Show Layout: gray outlines of the header (three fields), the body and the footer	-	In	INT-09	View > Layout (Ctrl+Shift+L)	unchecked	none	B-133	The three fields of the header were not probed
+PS-0692	View	Show Layout: gray outlines of the header (three fields), the body and the footer	-	In	INT-09	View > Layout (Ctrl+Shift+L)	same	test	-	The three fields of the header and of the footer are outlined, as Pages does, since B-133 found one outline for each
 PS-0693	View	Show Invisibles, in the color of the settings	-	In	INT-10	View > Invisibles (Ctrl+Shift+I)	same	test	-	-
 PS-0694	View	Screen View: text flows with no pages; chart, table and shapes stacked to the width of the window; Zoom reads Automatic; a notice says it is on; Text Size (Automatic, Bigger, Smaller)	-	In	PXV-01	View > Screen View; View > Text Size	same	test	-	ui test of PXV-01
 PS-0695	View	Zoom menu of the View menu: One Page, Two Pages, Zoom In, Zoom Out, Actual Size, Fit Width, Fit Page, Zoom to Selection	-	In	INT-07 INT-08	View > Zoom: 25% to 400%, Fit Width, Fit Page, Zoom to Selection, One Page, Two Pages	same	test	-	-
@@ -730,15 +730,15 @@ PS-0701	View: windows	Content Hub	-	Out	-	-	out	rule	-	D-004
 PS-0702	View: windows	Activity pane; Sync Status	-	Out	-	-	out	rule	-	Collaboration and iCloud (D-004)
 PS-0703	View: windows	Warnings	-	In	INT-22	See Warnings banner; View > Document Warnings	same	test	-	-
 PS-0704	Find	Find bar: field, Previous, Next, Replace, options	-	In	TXT-12	Find bar: Find, Previous, Next, Show Replace, Advanced	same	screen	-	Seen on the screen; Esc closes it
-PS-0705	Chooser: window	Window "Choose a Template", with Cancel and Create; a double click creates the document	-	In	INT-01 DOC-01	Gallery in the empty window; a click on a card creates the document	same	presence	B-133	GNOME form (INT-01, path E)
-PS-0706	Chooser: window	Sidebar of categories	-	In	INT-01	One column with a heading per category	same	presence	B-133	GNOME form (W018)
+PS-0705	Chooser: window	Window "Choose a Template", with Cancel and Create; a double click creates the document	-	In	INT-01 DOC-01	Gallery in the empty window; a click on a card creates the document	same	test	-	GNOME form (INT-01, path E)
+PS-0706	Chooser: window	Sidebar of categories	-	In	INT-01	One column with a heading per category	same	screen	-	GNOME form (W018). Seen in the accessibility tree: the headings Basic, Stationery and My Templates
 PS-0707	Chooser: window	Language menu at the foot of the sidebar	-	In	PXV-09	-	absent	screen	B-131	Desk sets the language in Main Menu > Language and Region… after the document is made. Read on the Mac on 16 December: the languages of the system and Show All…
 PS-0708	Chooser: window	All Templates, with a row per category and the Creator Studio banner	-	Out	-	-	out	rule	-	Advertising of a paid plan (D-004); the list itself is the one column of Desk
 PS-0709	Chooser: window	Premium category (235 Creator Studio templates)	-	Out	-	-	out	rule	-	Paid templates (D-004)
 PS-0710	Chooser: window	Recents category	-	In	INT-01	-	absent	code	B-131	Code (templates.rs): the chooser of Desk has no Recents, and a card has no selected state, because a click creates the document; Open Recent is in the Main Menu. Read on the Mac on 16 December: a grid of the templates used last, the last one selected
-PS-0711	Chooser: window	My Templates category, when the user has saved one	-	In	MOD-12 DOC-13	My Templates, when the user has saved one	unchecked	none	B-133	W018 says so; not seen on the screen in this pass (no template saved)
+PS-0711	Chooser: window	My Templates category, when the user has saved one	-	In	MOD-12 DOC-13	My Templates, when the user has saved one	same	test	-	The category shows with the first template saved and goes with the last
 PS-0712	Chooser: window	Moving the pointer over a thumbnail goes through the pages of the template	-	In	DOC-01	-	absent	code	B-131	Code (templates.rs): the cards of the chooser do not answer the pointer moving over them; DOC-01 asks for it and no test cites it
-PS-0713	Chooser: window	Context menu of a template of the user (rename, delete)	-	In	MOD-12	Rename Template and Delete Template of a card of My Templates	same	code	-	Code (window.rs, rename_template and delete_template); not opened on screen. Pages has the menu only on a template of the user, and none was saved on the Mac
+PS-0713	Chooser: window	Context menu of a template of the user (rename, delete)	-	In	MOD-12	Rename Template and Delete Template of a card of My Templates	same	test	-	Code (window.rs, rename_template and delete_template); not opened on screen. Pages has the menu only on a template of the user, and none was saved on the Mac
 PS-0714	Chooser: window	Open a Document button	-	In	DOC-03	Open a Document…	same	test	-	Desk only: Pages opens from File > Open
 PS-0715	Chooser: Basic	Blank	-	In	INT-02	Blank	same	test	-	-
 PS-0716	Chooser: Basic	Blank Layout	-	In	INT-03	Blank Layout	same	test	-	-
@@ -758,7 +758,7 @@ PS-0729	Chooser: categories	Stationery: 12 free templates in 2 sections (envelop
 PS-0730	Chooser: categories	Miscellaneous: 3 free templates	-	In	INT-01	-	absent	screen	B-131	See Resumes
 PS-0731	Chooser: categories	Business (19), Organization (46), Education (31): Creator Studio only	-	Out	-	-	out	rule	-	Paid templates (D-004)
 PS-0732	Keys: General	Start dictation	Fn D	NA	-	-	n/a	rule	-	Dictation of macOS (D-005)
-PS-0733	Keys: General	New document (opens the template chooser)	Cmd-N	In	DOC-01 GNM-11	Ctrl+N or Ctrl+T	same	presence	B-133	-
+PS-0733	Keys: General	New document (opens the template chooser)	Cmd-N	In	DOC-01 GNM-11	Ctrl+N or Ctrl+T	same	test	-	-
 PS-0734	Keys: General	Template chooser with the Language menu	Option-Cmd-N	In	PXV-09	-	absent	code	B-131	The chooser of Desk has no Language menu
 PS-0735	Keys: General	Close the template chooser	Esc	In	INT-01	Ctrl+W closes the window	by decision	screen	-	Seen on the screen: the chooser is the empty window itself (INT-01, path E), so Esc does not close it
 PS-0736	Keys: General	Open a document	Cmd-O	In	DOC-03	Ctrl+O	same	test	-	-
@@ -767,8 +767,8 @@ PS-0738	Keys: General	Save As	Option-Shift-Cmd-S	In	DOC-09	Ctrl+Shift+S	same	tes
 PS-0739	Keys: General	Duplicate the document	Shift-Cmd-S	In	DOC-14	Ctrl+Shift+D	same	test	-	GNOME key (D-022)
 PS-0740	Keys: General	Print	Cmd-P	In	EXP-03	Ctrl+P	same	test	-	-
 PS-0741	Keys: General	Open the manual	Shift-Cmd-?	In	INT-23	F1	same	test	-	GNOME key (D-022)
-PS-0742	Keys: General	Close the window	Cmd-W	In	DOC-18	Ctrl+W	same	presence	B-133	-
-PS-0743	Keys: General	Close all windows	Option-Cmd-W	In	DOC-18	Ctrl+Alt+W	same	presence	B-133	-
+PS-0742	Keys: General	Close the window	Cmd-W	In	DOC-18	Ctrl+W	same	test	-	-
+PS-0743	Keys: General	Close all windows	Option-Cmd-W	In	DOC-18	Ctrl+Alt+W	same	test	-	-
 PS-0744	Keys: General	Minimize the window	Cmd-M	NA	-	-	n/a	rule	-	The window manager of GNOME does it (D-005)
 PS-0745	Keys: General	Minimize all windows	Option-Cmd-M	NA	-	-	n/a	rule	-	See Minimize
 PS-0746	Keys: General	Full screen	Ctrl-Cmd-F	In	DOC-07	F11	same	test	-	GNOME key (D-022)
@@ -795,8 +795,8 @@ PS-0766	Keys: General	Hide Pages	Cmd-H	NA	-	-	n/a	rule	-	macOS (D-005)
 PS-0767	Keys: General	Hide the other apps	Option-Cmd-H	NA	-	-	n/a	rule	-	macOS (D-005)
 PS-0768	Keys: General	Undo	Cmd-Z	In	DOC-12	Ctrl+Z	same	test	-	-
 PS-0769	Keys: General	Redo	Shift-Cmd-Z	In	DOC-12	Ctrl+Shift+Z or Ctrl+Y	same	test	-	-
-PS-0770	Keys: General	Settings	Cmd-,	In	GNM-11	Ctrl+,	same	presence	B-133	-
-PS-0771	Keys: General	Quit	Cmd-Q	In	GNM-11	Ctrl+Q	same	presence	B-133	-
+PS-0770	Keys: General	Settings	Cmd-,	In	GNM-11	Ctrl+,	same	test	-	-
+PS-0771	Keys: General	Quit	Cmd-Q	In	GNM-11	Ctrl+Q	same	test	-	-
 PS-0772	Keys: General	Quit and keep the windows	Option-Cmd-Q	NA	-	-	n/a	rule	-	macOS (D-005)
 PS-0773	Keys: Moving	One character left	Left	In	TXT-03	Left	same	test	-	-
 PS-0774	Keys: Moving	One character right	Right	In	TXT-03	Right	same	test	-	-
@@ -826,7 +826,7 @@ PS-0797	Keys: Selecting	Select characters	drag over the text	In	TXT-03	drag	same
 PS-0798	Keys: Selecting	Select a word	double click	In	TXT-03	double click	same	screen	-	Seen on the screen: the double click selected the run under the pointer; ui test of TXT-03
 PS-0799	Keys: Selecting	Select a paragraph	triple click	In	TXT-03	triple click	same	screen	-	Seen on the screen (caret read through the accessibility tree)
 PS-0800	Keys: Selecting	Select all	Cmd-A	In	TXT-03	Ctrl+A	same	test	-	-
-PS-0801	Keys: Selecting	Deselect all	Shift-Cmd-A	In	VMI-01	Ctrl+Shift+A	same	presence	B-133	-
+PS-0801	Keys: Selecting	Deselect all	Shift-Cmd-A	In	VMI-01	Ctrl+Shift+A	same	test	-	-
 PS-0802	Keys: Selecting	Extend the selection to another point	Shift-click	In	TXT-03	Shift+click	same	screen	-	Seen on the screen (caret read through the accessibility tree)
 PS-0803	Keys: Selecting	Extend one character right	Shift-Right	In	TXT-03	Shift+Right	same	screen	-	Seen on the screen (caret read through the accessibility tree)
 PS-0804	Keys: Selecting	Extend one character left	Shift-Left	In	TXT-03	Shift+Left	same	screen	-	Shift+Right seen on the screen; Left not pressed
@@ -907,9 +907,9 @@ PS-0878	Keys: Review	Reject the change	Option-Cmd-R	In	REV-06	Edit > Reject Chan
 PS-0879	Keys: Review	Show or hide the word count	Shift-Cmd-W	In	DOC-20	Preferences > Window > Show Word and Page Count	moved	screen	-	Seen on the screen: Ctrl+Shift+W closes the window in Desk; the count is turned on and off in Preferences
 PS-0880	Keys: Review	Enter or leave Edit Page Templates	Shift-Cmd-E	In	PXV-20	View > Edit Page Templates	differs	code	B-127	No key: the list of accelerators in the code has none
 PS-0881	Keys: Objects	Select all the objects	Cmd-A	In	OBJ-21	Ctrl+A	same	code	-	Code: select_all calls select_all_objects while an object is selected (editing.rs)
-PS-0882	Keys: Objects	Deselect all the objects	Shift-Cmd-A	In	VMI-01	Ctrl+Shift+A; Esc	same	presence	B-133	-
+PS-0882	Keys: Objects	Deselect all the objects	Shift-Cmd-A	In	VMI-01	Ctrl+Shift+A; Esc	same	test	-	-
 PS-0883	Keys: Objects	Select by lasso (page layout); from the centre with Option	drag from an empty area	In	OBJ-21	drag from an empty place	differs	code	B-124	Code: start_marquee (editing/copies.rs) selects by a drag, in both kinds of document; nothing starts it from the centre with Alt
-PS-0884	Keys: Objects	Zoom with the scroll	Option-Cmd-scroll	In	INT-07	Ctrl+scroll	same	code	-	Code: view.rs, Control and the scroll wheel zoom (GNOME form, D-022)
+PS-0884	Keys: Objects	Zoom with the scroll	Option-Cmd-scroll	In	INT-07	Ctrl+scroll	same	test	-	View.rs, Control and the scroll wheel zoom (GNOME form, D-022)
 PS-0885	Keys: Objects	Add or remove objects of the selection by lasso	Cmd-drag	In	OBJ-21	Shift or Ctrl and drag	same	code	-	Code: the marquee keeps the objects selected before it with Shift or Ctrl (editing/objects.rs)
 PS-0886	Keys: Objects	Select the next or the previous object of the page	Tab, Shift-Tab	In	OBJ-21	-	absent	code	B-124	The key handler of a selected object (editing/objects.rs, object_key) has no Tab
 PS-0887	Keys: Objects	Select or deselect more objects	Cmd-click or Shift-click	In	OBJ-21	Shift+click or Ctrl+click	same	test	-	Read in the code; ui test of OBJ-21
@@ -1093,7 +1093,7 @@ PS-1064	Context: body text	Show Writing Tools, Proofread, Rewrite	-	Out	-	-	out	
 PS-1065	Context: body text	Services (submenu)	-	NA	-	-	n/a	rule	-	macOS (D-005)
 PS-1066	Context: body text	Change Back to “typed text”, on a word that auto-correction changed	-	In	TXT-07	-	absent	code	B-125	Code: no command undoes one correction of typing from the context menu; Undo does it right after
 PS-1067	Context: body text	Spelling suggestions on a misspelled word	-	In	TXT-10	Context menu > Spelling and Grammar	unchecked	none	B-133	Not read on the Mac and not probed
-PS-1068	Context: other	Menus of a link, highlighted text, a comment, a tracked change, the header and footer, a footnote, a list item, the table of contents, an image, a movie, audio, a group	-	In	INT-21	The one context menu of Desk	unchecked	none	B-133	Not read on the Mac yet
+PS-1068	Context: other	Menus of a link, highlighted text, a comment, a tracked change, the header and footer, a footnote, a list item, the table of contents, an image, a movie, audio, a group	-	In	INT-21	The one context menu of Desk	unchecked	none	B-262	Not read on the Mac yet
 PS-1069	Handles: shape	Eight square white handles on the selection outline	-	In	OBJ-33	Eight square handles	same	screen	-	Seen on the screen
 PS-1070	Handles: shape	Blue pin in the text that marks the anchor of the object	-	In	OBJ-01	-	absent	code	B-124	Code: nothing draws the anchor of an object in the text (editing/objects.rs, view.rs)
 PS-1071	Handles: shape	Green dot of a parametric shape (rounded rectangle, star, arrow, bubble, polygon)	-	In	OBJ-11	Green dots (PR 417 and PR 419); Star Points and Inner Radius in the Style tab	same	test	-	ui test of OBJ-11; read on the Mac on 16 December for the rounded rectangle, the polygon and the arrow: see the rows of the handles of a shape
@@ -1110,7 +1110,7 @@ PS-1081	Guide: tables	With Option held, the pointer over a cell highlights its r
 PS-1082	Guide: charts	Large Data Set notice in the Chart tab	-	In	PXV-50 W142	-	absent	code	B-123	Code: no such text in the chart pane
 PS-1083	Guide: charts	Summary Labels of stacked charts, with a number format	-	In	PXV-51 W143	-	absent	code	B-123	Code: no such control in the chart pane
 PS-1084	Guide: files	Open an iBooks Author book (.iba)	-	In	PXV-55 W179	-	absent	screen	B-127	No reader of that format
-PS-1085	Guide: window	Toolbar overflow: a button at the end of a narrow toolbar shows the hidden buttons	-	In	PXV-59 W002	-	unchecked	none	B-133	The narrow window was not probed
+PS-1085	Guide: window	Toolbar overflow: a button at the end of a narrow toolbar shows the hidden buttons	-	In	PXV-59 W002	Insert and the main menu	moved	test	-	Below 720 px the six objects go to Insert, and at 360 px Find goes to the main menu (D-070)
 PS-1086	Menu state with a table cell selected: Format > Table	Add Row Above (on)	-	In	TAB-10 W128	-	absent	code	B-122	Code: the action is there and on, and nothing reaches it, as the row of the menu says
 PS-1087	Menu state with a table cell selected: Format > Table	Add Row Below (on)	-	In	TAB-10 W128	-	absent	code	B-122	Code: the action is there and on, and nothing reaches it, as the row of the menu says
 PS-1088	Menu state with a table cell selected: Format > Table	Add Column Before (on)	-	In	TAB-10 W128	-	absent	code	B-122	Code: the action is there and on, and nothing reaches it, as the row of the menu says
@@ -1221,7 +1221,7 @@ PS-1192	Menu state with a word selected: Format > Advanced	Set as Default Text B
 PS-1193	Menu state with the pointer in the text: Pages	Show All (off: no app is hidden)	-	NA	-	-	n/a	rule	-	The row of the menu says why
 PS-1194	Menu state with the pointer in the text: File	Activity Settings… (off: the document is not shared)	-	Out	W158	-	out	rule	-	The row of the menu says why
 PS-1195	Menu state with the pointer in the text: File	Mail Merge… (off: the Mac survey gives no reason)	-	In	MAL-04 W105 PXV-62	Document pane > Document > Mail Merge	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086). Read on the Mac on 20 December 2026: Mail Merge… turns on once the document has a merge field, and is off before, whatever is selected
-PS-1196	Menu state with the pointer in the text: File > Revert To	Browse All Versions… (off: the document was never saved)	-	In	DOC-11 W022	Main Menu > Browse Versions…	same	code	-	Code: the action is off until the document has a file
+PS-1196	Menu state with the pointer in the text: File > Revert To	Browse All Versions… (off: the document was never saved)	-	In	DOC-11 W022	Main Menu > Browse Versions…	same	test	-	The action is off until the document has a file
 PS-1197	Menu state with the pointer in the text: Edit	Redo (off: nothing was undone)	Shift-Cmd-Z	In	DOC-12 W016	Ctrl+Shift+Z or Ctrl+Y; Search Commands > Edit lists Redo with the name of the change; the context menu has none, as mockup 66 draws (D-091, D-093)	by decision	test	-	Seen on 16 December: the action is off. Search Commands names the change (b248_search_commands_name_the_change_undo_takes_back)
 PS-1198	Menu state with the pointer in the text: Edit	Cut (off: no selection)	Cmd-X	In	TXT-04 W049 PXV-62	Context menu > Cut (Ctrl+X)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-1199	Menu state with the pointer in the text: Edit	Copy (off: no selection)	Cmd-C	In	TXT-04 W049 PXV-62	Context menu > Copy (Ctrl+C)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
@@ -1312,8 +1312,8 @@ PS-1283	Menu state with the pointer in the text: Format > Add Link	Phone Number 
 PS-1284	Menu state with the pointer in the text: Format > Add Link	Bookmark (off: no selection)	-	In	EST-25 W102 PXV-62	Insert > Hyperlink	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-1285	Menu state with the pointer in the text: Format > Advanced	Create Style (off: the Mac survey gives no reason)	-	In	STY-03 W080 PXV-62	Style tab > Style Commands > New Style from Selection	same	code	-	Read on the Mac on 20 December 2026: Create Style of Format > Advanced makes the style of an object alone. It reads Create Shape Style and is on with a shape, and is off with text or nothing selected; a style of text is made with the + of the style popovers. Desk's New Style from Selection of the Style tab of an object is off without an object (format_actions.rs)
 PS-1286	Menu state with the pointer in the text: Format > Advanced	Create Page Template from Current Page (off: only in a page layout document)	-	In	PXV-20 W095	Add Page > Page Templates…	same	screen	-	Seen on 16 December: the action page-templates is off in a word processing document
-PS-1287	Menu state with the pointer in the text: Format > Advanced	Define as Text Placeholder (off: no selection)	Ctrl-Option-Cmd-T	In	INT-04 MOD-08 W024	Arrange tab > Placeholder	same	code	-	Code: the control is in a tab of the Format pane that shows only with the object selected
-PS-1288	Menu state with the pointer in the text: Format > Advanced	Define as Media Placeholder (off: no media is selected)	Ctrl-Option-Cmd-I	In	INT-04 MOD-09 W024	Arrange tab > Placeholder	same	code	-	Code: the control is in a tab of the Format pane that shows only with the object selected
+PS-1287	Menu state with the pointer in the text: Format > Advanced	Define as Text Placeholder (off: no selection)	Ctrl-Option-Cmd-T	In	INT-04 MOD-08 W024	Arrange tab > Placeholder	same	test	-	The control is in a tab of the Format pane that shows only with the object selected
+PS-1288	Menu state with the pointer in the text: Format > Advanced	Define as Media Placeholder (off: no media is selected)	Ctrl-Option-Cmd-I	In	INT-04 MOD-09 W024	Arrange tab > Placeholder	same	test	-	The control is in a tab of the Format pane that shows only with the object selected
 PS-1289	Menu state with the pointer in the text: Format > Advanced	Set as Default Text Box Appearance (off: no text box is selected)	-	In	PXV-10 W081	Search Commands > Set as Default Text Box Appearance	same	screen	-	Seen on 16 December: the action is off, and Search Commands leaves it out
 PS-1290	Menu state with the pointer in the text: Arrange	Bring Forward (off: no object is selected)	Option-Shift-Cmd-F	In	OBJ-24 W125 PXV-62	Search Commands > Bring Forward (Ctrl+])	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-1291	Menu state with the pointer in the text: Arrange	Bring to Front (off: no object is selected)	Shift-Cmd-F	In	OBJ-24 W125 PXV-62	Search Commands > Bring to Front (Shift+Ctrl+]); Arrange tab	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
@@ -1348,11 +1348,11 @@ PS-1319	Menu state with the pointer in the text: View > Go To	Previous Page (off
 PS-1320	Menu state with the pointer in the text: View > Go To	First Page (off: the document has one page)	-	In	INT-19 W047 PXV-62	View > First Page	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-1321	Menu state with the pointer in the text: View > Go To	Last Page (off: the document has one page)	-	In	INT-19 W047 PXV-62	View > Last Page	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-1322	Menu state with the pointer in the text: View > Go To	Page… (off: the document has one page)	Ctrl-Cmd-G	In	INT-19 W047 PXV-62	View > Go to Page	differs	screen	B-135	Seen on 16 December: the action is on in a document of one page, where Pages turns the item off
-PS-1323	Menu state with the pointer in the text: View > Zoom	Zoom to Selection (off: no selection)	Shift-Cmd-0	In	INT-07 W038	View > Zoom > Zoom to Selection	unchecked	none	B-133	The item of Desk is a value of the action zoom, whose state by item was not read
+PS-1323	Menu state with the pointer in the text: View > Zoom	Zoom to Selection (off: no selection)	Shift-Cmd-0	In	INT-07 W038	View > Zoom > Zoom to Selection	differs	screen	B-135	The command stays on with nothing selected, and rings the bell
 PS-1324	Menu state with the pointer in the text: Window	Remove Window from Set (off)	-	NA	-	-	n/a	rule	-	Window management of macOS; GNOME Shell does it
-PS-1325	Menu state with the pointer in the text: Window	Show Previous Tab (off: the window has one tab)	Ctrl-Shift-Tab	In	GNM-01 W013	Ctrl+Page Up	same	presence	B-133	A key of the tab bar of Libadwaita and not a menu item, so there is no state to show
-PS-1326	Menu state with the pointer in the text: Window	Show Next Tab (off: the window has one tab)	Ctrl-Tab	In	GNM-01 W013	Ctrl+Page Down	same	presence	B-133	A key of the tab bar of Libadwaita and not a menu item, so there is no state to show
-PS-1327	Menu state with the pointer in the text: Window	Move Tab to New Window (off: the window has one tab)	-	In	GNM-01 W013	Drag the tab out of the window	unchecked	none	B-133	Not tried in this pass
+PS-1325	Menu state with the pointer in the text: Window	Show Previous Tab (off: the window has one tab)	Ctrl-Shift-Tab	In	GNM-01 W013	Ctrl+Page Up	same	test	-	A key of the tab bar of Libadwaita and not a menu item, so there is no state to show
+PS-1326	Menu state with the pointer in the text: Window	Show Next Tab (off: the window has one tab)	Ctrl-Tab	In	GNM-01 W013	Ctrl+Page Down	same	test	-	A key of the tab bar of Libadwaita and not a menu item, so there is no state to show
+PS-1327	Menu state with the pointer in the text: Window	Move Tab to New Window (off: the window has one tab)	-	In	GNM-01 W013	-	absent	code	B-128	Code (tabs.rs): the tab bar of Libadwaita lets a tab go out of the window only when the app makes the window for it (create-window), and Desk makes none
 PS-1328	View > Inspector	Show Next Inspector Tab	Ctrl-`	In	INT-13 W004	-	absent	code	B-128	Code: no command or key moves between the tabs of the pane; Tab and the arrows of GTK reach them
 PS-1329	View > Inspector	Show Previous Inspector Tab	Ctrl-Shift-`	In	INT-13 W004	-	absent	code	B-128	Code: see Show Next Inspector Tab
 PS-1330	View > Guides	Hide Guides (reads Show Guides while they are hidden)	-	In	OBJ-28 W124	-	absent	code	B-124	Code: Desk has the guides dragged out of the rulers, and no command hides them
@@ -1403,8 +1403,8 @@ PS-1374	Text > Style > Drop Cap	Options: Border color and thickness, shown with 
 PS-1375	Text > Style > Drop Cap	Options: Character Scale slider	-	In	PXV-06 W060	Letter Size, in percent of the shape	same	code	-	Code (drop_cap_pane.rs)
 PS-1376	Text > Style > Drop Cap	Options: Corner Radius slider	-	In	PXV-06 W060	Corner Radius, in percent	same	code	-	Code (drop_cap_pane.rs)
 PS-1377	Text > Style > Drop Cap (Desk only)	Menu of a saved drop cap style: Apply, Redefine Style from Selection, Delete Style	-	In	PXV-06 W060	Menu of a style in Drop Cap Styles	unchecked	none	B-133	The menu of a saved style of Pages was not opened on the Mac
-PS-1378	Chooser: window	No search field	-	In	INT-01 W018	No search field	same	code	-	Code (templates.rs); read on the Mac on 16 December
-PS-1379	Chooser: window	A secondary click on a template of Apple opens no menu	-	In	INT-01 W018	The cards that come with Desk have no menu	same	code	-	Code (templates.rs): only a card of My Templates has the Rename and Delete button
+PS-1378	Chooser: window	No search field	-	In	INT-01 W018	No search field	same	test	-	Code (templates.rs); read on the Mac on 16 December
+PS-1379	Chooser: window	A secondary click on a template of Apple opens no menu	-	In	INT-01 W018	The cards that come with Desk have no menu	same	test	-	Code (templates.rs): only a card of My Templates has the Rename and Delete button
 PS-1380	Settings > General	Default Zoom: Automatic	-	In	INT-07 W015	Preferences > General > View > Default Zoom: Automatic, which fits the width of the window	same	test	-	Automatic was the choice found on the Mac
 PS-1381	Text > Style > Text Color	Gradient: two color wells, each with a sample and the color wheel	-	In	PXV-04 FMT-11	Gradient Fill: Fill Color, Gradient End Color	same	code	-	Code (fill_rows.rs)
 PS-1382	Text > Style > Text Color	Gradient: button that swaps the two colors	-	In	PXV-04	Reverse Colors	same	code	-	Code (fill_rows.rs)
@@ -1421,7 +1421,7 @@ PS-1392	Colors	Popover of the color sample: 29 colors (six hues in four tones, a
 PS-1393	Colors	Color wheel: the Colors window of macOS, titled with the property, with five modes, Opacity, the eyedropper and the saved colors	-	In	INT-16	Custom…, the color dialog of GTK; Pick a Color from the Screen	same	test	-	GNOME form (INT-16): the dialog of the platform; it closes when a color is chosen, where the window of macOS stays open
 PS-1394	Text: top	An asterisk after the name of a style with overrides (Body*)	-	In	STY-06	Update button beside the name of the style	differs	screen	B-126	Seen on 16 December: with an override the Update button shows and the name of the style has no asterisk
 PS-1395	Text: top	Paragraph Styles popover, arrow of a style: Redefine from Selection, Clear Override, Rename Style, Delete Style…, Shortcut (None, F1 to F8)	-	In	STY-04 STY-05 STY-06	Menu of the style in the Styles sidebar: Redefine Style from Selection, Revert to Defined Style, Select All Uses, Replace All Uses…, Following Paragraph Style…, Shortcut, Rename Style…, Delete Style…	moved	code	-	Code (styles_drawer.rs, style_menu): in the sidebar, not in the popover of the pane
-PS-1396	Text > Style	Character Styles of a blank document: None, Link, Emphasis, Strikethrough, Underline, Italic, Red Bold, White	-	In	STY-01 INT-01	-	unchecked	none	B-133	The character styles of a new document of Desk were not read in this pass
+PS-1396	Text > Style	Character Styles of a blank document: None, Link, Emphasis, Strikethrough, Underline, Italic, Red Bold, White	-	In	STY-01 INT-01	None alone	differs	screen	B-125	Seen in the accessibility tree: the list of character styles of a blank document has None and nothing else
 PS-1397	Text > Style	More Text Options: Character Spacing in percent	-	In	FMT-08	Advanced Options > Character Spacing (%)	same	code	-	Code (effects.rs)
 PS-1398	Text > Style	More Text Options: Outline, checked: line style menu, color and thickness	-	In	FMT-04 OBJ-35	Characters > Outline switch	differs	code	B-125	Code (effects.rs): a switch only; no line style, color or width of the outline
 PS-1399	Text > Style	More Text Options: Shadow, checked: Blur, Offset, Opacity, Angle (dial and field) and color	-	In	FMT-03	Text Shadow: Shadow Color, Shadow Angle, Shadow Offset, Shadow Blur, Shadow Opacity	same	code	-	Code (effects.rs): the angle is a field, with no dial
@@ -2024,10 +2024,10 @@ PS-1995	Sheet: Set Password	Text, Password, Verify and Password Hint (Recommende
 PS-1996	Sheet: Set Password	Open with Touch ID checkbox, checked	-	NA	-	-	n/a	rule	-	The row of Settings > General > Touch ID says why
 PS-1997	Alert: Save as Template	Create a custom Pages template?: Add to Template Chooser (the default), Save…, Cancel	-	In	DOC-13 W023	Save as Template dialog: Add to Template Chooser (the default), Save…, Cancel	same	screen	-	Seen on screen (dlg-template)
 PS-1998	Alert: Save as Template	Add to Template Chooser opens the chooser with the new template in My Templates, its name being edited	-	In	DOC-13 W023	A dialog asks the name (Name, Cancel, Add); the template then shows in My Templates	differs	screen	B-127	Seen on screen (dlg-template-added): the name is asked in a dialog, a toast says the template was added and the chooser does not open
-PS-1999	Chooser: My Templates	A section My Templates at the end of All Templates and a category at the end of the sidebar, both gone while the user has no template	-	In	MOD-12 DOC-13 W023	A section My Templates after the others, hidden while the user has no template	same	code	-	Code (templates.rs): the section shows when the folder of templates has one; the chooser of Desk has sections and no sidebar of categories (the rows of the chooser have it)
-PS-2000	Chooser: My Templates	Context menu of a template of the user: Rename, Delete	-	In	MOD-12 DOC-13 W023	A button on the card: Rename…, Delete	moved	code	-	Code (templates.rs): the menu is on a button of the card, which the keyboard reaches, and not on a right click
+PS-1999	Chooser: My Templates	A section My Templates at the end of All Templates and a category at the end of the sidebar, both gone while the user has no template	-	In	MOD-12 DOC-13 W023	A section My Templates after the others, hidden while the user has no template	same	test	-	Code (templates.rs): the section shows when the folder of templates has one; the chooser of Desk has sections and no sidebar of categories (the rows of the chooser have it)
+PS-2000	Chooser: My Templates	Context menu of a template of the user: Rename, Delete	-	In	MOD-12 DOC-13 W023	A button on the card: Rename…, Delete	moved	test	-	Code (templates.rs): the menu is on a button of the card, which the keyboard reaches, and not on a right click
 PS-2001	Chooser: My Templates	Context menu of a template of the user: Share	-	Out	W036 W158	-	out	rule	-	The row of File > Share says why
-PS-2002	Chooser: My Templates	Delete asks: are you sure you want to delete this template? (Cancel, Delete), and warns that it goes from all the devices	-	In	MOD-12 DOC-13 W023	Delete asks: Delete the template? (Cancel, Delete); the template goes to the trash	same	code	-	Code (window.rs): an alert with the name of the template; Desk has no devices to keep in step
+PS-2002	Chooser: My Templates	Delete asks: are you sure you want to delete this template? (Cancel, Delete), and warns that it goes from all the devices	-	In	MOD-12 DOC-13 W023	Delete asks: Delete the template? (Cancel, Delete); the template goes to the trash	same	test	-	Code (window.rs): an alert with the name of the template; Desk has no devices to keep in step
 PS-2003	Sheet: Language & Region	Language, a menu with System and 33 languages	-	In	PXV-09 W072	Language: System and 38 languages	differs	screen	B-125	Seen on screen (dlg-language). Code (language_region.rs): ten languages of Pages are not in the list (Arabic, Simplified Chinese, Traditional Chinese, Danish, Finnish, Japanese, Malay, Thai, Turkish, Vietnamese), and Desk has fifteen that Pages lacks
 PS-2004	Sheet: Language & Region	Region menu: off with System; with a language, the regions of that language first, then all the regions in submenus by continent	-	In	PXV-09 W072	Region menu: off with System; one list of 40 regions	differs	code	B-125	Code (language_region.rs): one list in the order of the alphabet, with no regions of the language first and no continents
 PS-2005	Sheet: Language & Region	A sample of the date, time, number and currency formats of the pair chosen	-	In	PXV-09 W072	Preview: Date, Time, Number, Currency	same	screen	-	Seen on screen (dlg-language)

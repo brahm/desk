@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Ran the window of Desk Slides and Desk Tables row by row (B-156, B-142) (#513)
 * Tagged the PDF for screen readers (SF-15, B-151) (#512)
 * Printed the pages selected in the sidebar, and showed the tab of the document again (SF-16) (#511)
 * Made Export To one dialog with a tab for each format (SF-15) (#510)

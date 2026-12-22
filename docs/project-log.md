@@ -4350,6 +4350,49 @@ paragraph, and objects on a second page.
 
 ### 2026-12-22
 
+#### Ran the window of Desk Slides and Desk Tables row by row (B-156, B-142) (#513)
+
+##### What this changes
+
+The rows of the window that the survey of iWork 16.0 knew by presence alone were run in Desk Slides and Desk Tables. One did not work.
+
+- Colors (Shift+Ctrl+C) did nothing in Desk Slides with nothing selected. Its popover then opened by itself at the next text selected. Colors and Fonts are off now when there is no text to change.
+- The tests press the keys of the tabs, full screen, Colors, the menu of an object, the Inspector button and Quit. They also go to the slide before, after, first and last.
+- The three apps turn dark and light with the system while they run.
+- `corpus/README.md` is written again: it named iWork 15.4 and old counts of rows.
+- The three apps start with no warning.
+
+##### Inventory rows and decisions
+
+- Closed: B-142, B-150, B-156, B-178 and B-183, in part 13 of C1.
+- 20 rows of the surveys of Keynote and Numbers have the evidence of a test or of the screen.
+
+##### Decisions assumed
+
+- D-101: Fonts and Colors are off with no text to change. In iWork they open a window of macOS all the same, which then changes nothing.
+
+##### How it was tested
+
+- `tests/ui/slides.py` and `tests/ui/wayland.py` have the new checks. The one of Colors failed before the fix.
+- `tests/ui/tables.py`, `settings.py` and the unit tests of `desk-ui` pass, with Clippy at `-D warnings`.
+- The dark style was captured in the running apps, with the setting of GNOME changed under them.
+- Local review of every file. The change touches no trust boundary. The review found one defect of medium severity, fixed here: Colors in Desk Slides with nothing selected.
+- `tests/ui/writer.py` was not completed on this machine, whose virtual display loses the letter ã. The CI runs it.
+- Not checked: the Mac was not connected for this change.
+
+##### Risk of merging
+
+Low. Two commands are off where they did nothing.
+
+##### Left undone
+
+- B-263, phase C2: Desk Slides shows the slides in a column, and not one at a time. With two slides in the view, Last Slide does not reach the last one (KS-0866).
+- The rows of Desk Writer known by presence or by the code (B-133, B-255, B-261) come next in part 13.
+
+##### Records updated
+
+`corpus/README.md`, the surveys of Keynote and Numbers, `docs/backlog/deferred.tsv`, `docs/decisions.md`, and the records of the pull request before.
+
 #### Tagged the PDF for screen readers (SF-15, B-151) (#512)
 
 ##### What this changes
