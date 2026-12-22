@@ -302,8 +302,8 @@ NS-0268	Window	Show Previous Sheet	Cmd-{	In	NGNM-13 T038	mapped	T1	View > Previo
 NS-0269	Window	Show Next Sheet	Cmd-}	In	NGNM-13 T038	mapped	T1	View > Next Sheet (Alt+Page Down)	same	test	-	GNOME key (D-023)
 NS-0270	Window	Show First Sheet	Option-Cmd-{	In	NXVI-11 T038	added	T1	-	planned	rule	-	-
 NS-0271	Window	Show Last Sheet	Option-Cmd-}	In	NXVI-11 T038	added	T1	-	planned	rule	-	-
-NS-0272	Window	Show Previous Tab	Ctrl-Shift-Tab	In	NGNM-11 T016	mapped	B1	Ctrl+Page Up, Shift+Ctrl+Tab	same	presence	B-142	Listed in Keyboard Shortcuts; not run
-NS-0273	Window	Show Next Tab	Ctrl-Tab	In	NGNM-11 T016	mapped	B1	Ctrl+Page Down, Ctrl+Tab	same	presence	B-142	Listed in Keyboard Shortcuts; not run
+NS-0272	Window	Show Previous Tab	Ctrl-Shift-Tab	In	NGNM-11 T016	mapped	B1	Ctrl+Page Up, Shift+Ctrl+Tab	same	test	-	-
+NS-0273	Window	Show Next Tab	Ctrl-Tab	In	NGNM-11 T016	mapped	B1	Ctrl+Page Down, Ctrl+Tab	same	test	-	-
 NS-0274	Window	Move Tab to New Window	-	In	NGNM-01 T016	mapped	B1	-	absent	code	B-136	In Numbers the tab in sight becomes a window of its own, with no tab bar; the item is inactive with one tab. Desk answers no create-window of its AdwTabView (crates/desk-ui/src/tabs.rs): a tab goes to another window of the app, and to no new one
 NS-0275	Window	Merge All Windows	-	In	NGNM-01 T016	mapped	B1	-	absent	screen	B-136	No command joins the windows in one (the same gap as in Desk Writer, B-127)
 NS-0276	Window	The list of the open windows	-	In	NGNM-01 T016	mapped	B1	The Open Documents button shows the tabs of the window	moved	screen	B-136	The windows are those of GNOME Shell
@@ -654,7 +654,7 @@ NS-0598	Toolbar	Zoom menu button: 10%, 25%, 50%, 75%, 100%, 125%, 150%, 200%, 30
 NS-0599	Toolbar	Share button	-	Out	T180	-	-	-	out	rule	-	-
 NS-0600	Toolbar	Format and Organize buttons, which change the sidebar at the right	-	In	NINT-09 T005 T009	mapped	B1 T3	The Inspector button, with the tabs Format, Data and Document	moved	screen	B-138	One button in Desk; the tabs are in the pane
 NS-0601	Toolbar	The context menu of the toolbar: Icon and Text; Icon Only; Text Only; Customize Toolbar…	-	In	NINT-07 T002	mapped	B1	-	by decision	rule	-	The header bar of GNOME is not customized (NINT-07)
-NS-0602	Toolbar	The window follows the light or dark appearance of the system	-	In	NGNM-01 T017	mapped	B1	The style of the system, through Libadwaita	same	presence	B-142	Numbers follows the appearance of macOS; the appearance of the Mac was not switched in the survey
+NS-0602	Toolbar	The window follows the light or dark appearance of the system	-	In	NGNM-01 T017	mapped	B1	The style of the system, through Libadwaita	same	screen	-	Run on 22 December 2026: the running app turns dark and light with the style of the system
 NS-0603	Customize Toolbar	The sheet of 47 items to drag and the default set	-	In	NINT-07 T002	mapped	B1	-	by decision	rule	-	The header bar of GNOME is not customized (NINT-07); each command has its row in the menus
 NS-0604	Customize Toolbar	Items of the default set: View, Insert, Add Category, Pivot Table, Table, Chart, Text, Shape, Media, Comment, Zoom, Format, Organize	-	In	NINT-07 T002	mapped	B1	-	by decision	rule	-	The header bar of GNOME is not customized (NINT-07); each command has its row in the menus
 NS-0605	Customize Toolbar	Items of the default set that need the subscription: Generate Image, Super Resolution, Content Hub, Share	-	Out	T159 T180 T199	-	-	-	out	rule	-	The header bar of GNOME is not customized (NINT-07); each command has its row in the menus
@@ -692,7 +692,7 @@ NS-0636	Template chooser	Personal Finance: Simple Budget, Personal Budget, Perso
 NS-0637	Template chooser	My Templates shows when a template was saved to the chooser	-	In	NDOC-12 NMOD-08 T025	mapped	C1	-	planned	rule	-	From the guide: the Mac of the survey has none
 NS-0638	Settings: General	The window has three tabs: General, Rulers, Auto-Correction	-	In	NGNM-10 T018	mapped	B1	Main Menu > Preferences: one page with the groups Comments and Changes, Rulers, Auto-Correction, Objects and Window	moved	screen	B-136	AdwPreferencesDialog, shared with Desk Writer
 NS-0639	Settings: General	For New Spreadsheets: Show Template Chooser or Use template, with Change Template…	-	In	NDOC-01 T021	mapped	C1	-	absent	screen	B-140	No such choice in the Preferences; it comes with the chooser (T020, T021)
-NS-0640	Settings: General	Default Zoom menu: 25%, 50%, 75%, 100%, 125%, 150%, 200%, 300%, 400%	-	In	NINT-04 T014 T018	mapped	B1	Preferences > Rulers > Default Zoom, 125%	same	presence	B-142	A new window of Desk Tables opened at 100% with the setting at 125%: see the next row
+NS-0640	Settings: General	Default Zoom menu: 25%, 50%, 75%, 100%, 125%, 150%, 200%, 300%, 400%	-	In	NINT-04 T014 T018	mapped	B1	Preferences > Rulers > Default Zoom, 125%	same	test	-	Desk adds Automatic, which Pages has. A new window of Desk Tables opened at 100% with the setting at 125%: see the next row
 NS-0641	Settings: General	A new window opens at the Default Zoom	-	In	NINT-04 T014	mapped	B1	A new window opens at 100% with Default Zoom at 125%	differs	code	B-136	The canvas of Desk Tables starts from a constant of 100% and does not read the setting, which Desk Writer does
 NS-0642	Settings: General	Editing: Show suggestions when editing table cells	-	In	NCEL-02 T076	mapped	C4	-	absent	screen	B-137	No such switch in the Preferences
 NS-0643	Settings: General	Editing: Curves default to Bézier	-	In	NXVI-74 T161	added	C2	-	absent	screen	B-139	No such switch in the Preferences (the same gap as in Desk Writer, B-128)
@@ -1323,10 +1323,10 @@ NS-1249	Guide: basics	Save your spreadsheet	-	In	NDOC-07 T022	mapped	C1	-	planne
 NS-1250	Guide: basics	Find a spreadsheet; Delete a spreadsheet	-	NA	-	-	-	-	n/a	rule	-	Done in the Finder; GNOME Files does it
 NS-1251	Guide: basics	Print a spreadsheet	-	In	NIMP-01 NIMP-07 T035	mapped	T5	-	planned	rule	-	-
 NS-1252	Guide: basics	Change the sheet background	-	In	NXVI-09 T042	added	T1	-	planned	rule	-	-
-NS-1253	Guide: basics	Change the spreadsheet view	-	In	NINT-04 NINT-06 T014 T015	mapped	B1	Main Menu > View > Zoom, Fullscreen, and the zoom pill over the sheet	same	presence	B-142	The zoom levels and Zoom to Selection are rows of the menus
+NS-1253	Guide: basics	Change the spreadsheet view	-	In	NINT-04 NINT-06 T014 T015	mapped	B1	Main Menu > View > Zoom, Fullscreen, and the zoom pill over the sheet	same	test	-	The zoom levels and Zoom to Selection are rows of the menus
 NS-1254	Guide: basics	Customize the toolbar	-	In	NINT-07 T002	mapped	B1	-	by decision	rule	-	The header bar of GNOME is not customized (NINT-07)
 NS-1255	Guide: basics	Show or hide the sidebar	-	In	NINT-09 T005	mapped	B1	The Inspector button (Ctrl+Alt+I)	same	test	-	-
-NS-1256	Guide: basics	Change settings	-	In	NGNM-10 T018	mapped	B1	Main Menu > Preferences	same	presence	B-142	Each setting is a row of Settings
+NS-1256	Guide: basics	Change settings	-	In	NGNM-10 T018	mapped	B1	Main Menu > Preferences	same	test	-	Each setting is a row of Settings
 NS-1257	Guide: basics	Set a default template	-	In	NDOC-01 T021	mapped	C1	-	planned	rule	-	-
 NS-1258	Guide: basics	Use VoiceOver to create a spreadsheet; Use VoiceOver to create formulas and autofill cells	-	In	NGNM-04 T185	mapped	T5	-	planned	rule	-	The screen reader of GNOME is Orca
 NS-1259	Guide: basics	Change Numbers privacy and analytics settings	-	Out	T186	-	-	-	out	rule	-	-

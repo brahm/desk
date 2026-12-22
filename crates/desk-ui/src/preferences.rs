@@ -1696,6 +1696,26 @@ mod tests {
     }
 
     #[test]
+    fn int_07_default_zoom_lists_the_levels_of_iwork() {
+        // Automatic of Pages, then the levels of the three apps (NS-0640).
+        crate::with_gtk(|| {
+            let row = zoom_row(&Preferences {
+                zoom: 150,
+                ..Preferences::default()
+            });
+            let model = row.model().unwrap();
+            let names: Vec<String> = (0..model.n_items())
+                .filter_map(|i| model.item(i).and_downcast::<gtk::StringObject>())
+                .map(|name| name.string().replace(['\u{a0}', ' '], ""))
+                .collect();
+            let levels = ["25", "50", "75", "100", "125", "150", "200", "300", "400"];
+            assert_eq!(names[0], "Automatic");
+            assert_eq!(names[1..], levels.map(|z| format!("{z}%")));
+            assert_eq!(row.selected(), 6);
+        });
+    }
+
+    #[test]
     fn int_07_automatic_zoom_is_kept() {
         let file = glib::KeyFile::new();
         let automatic = Preferences {

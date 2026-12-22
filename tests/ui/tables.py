@@ -603,7 +603,7 @@ def window_keys(app, tables):
     wait_for("the next tab, round to the first", lambda: selected_tab(app) == 0)
     press("ctrl+shift+Tab")
     wait_for("the previous tab, round to the last", lambda: selected_tab(app) == 2)
-    check("Ctrl+Tab and Ctrl+Shift+Tab show the next and the previous document", True)
+    check("Ctrl+Tab and Ctrl+Shift+Tab show the next and the previous document (NS-0272, NS-0273)", True)
     press("alt+1")
     wait_for("the first tab", lambda: selected_tab(app) == 0)
     press("alt+3")

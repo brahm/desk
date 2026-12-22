@@ -27,7 +27,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from helpers.chooser import start_blank  # noqa: E402
-from tables import TABLES, showing_named  # noqa: E402
+from tables import ROOT, showing_named  # noqa: E402
 from writer import CONVERT, FIXTURE, WRITER, app_named, check, fail, find, text_of, wait_for, walk  # noqa: E402
 
 from gi.repository import Atspi  # noqa: E402
@@ -171,35 +171,37 @@ def in_full_screen(env):
     return False
 
 
-def full_screen(work):
-    """F11 puts a window of Desk Tables in full screen and back (B-165
-    AC-11). The display of the other tests has no window manager to make
+def full_screen(work, name):
+    """F11 puts a window of the app `name`, as "Tables", in full screen
+    and back (B-165 AC-11; KS-0241, KS-1027). The display of the other tests has no window manager to make
     a window full screen; Sway does."""
     env, sway = start_sway(work)
-    tables = None
+    process = None
+    binary = f"desk-{name.lower()}"
     try:
-        tables = subprocess.Popen([str(TABLES)], env=env)
-        app = wait_for("Desk Tables on the accessibility bus", lambda: app_named("desk-tables"))
+        process = subprocess.Popen([str(ROOT / "target" / "debug" / binary)], env=env)
+        app = wait_for(f"Desk {name} on the accessibility bus", lambda: app_named(binary))
         wait_for("its window", lambda: showing_named(app, "Main Menu"))
-        start_blank("Tables")
+        start_blank(name)
         # The first pause gives Sway time to give the window the keyboard
         # of wtype, as in dead_keys.
         subprocess.run(["wtype", "-s", "800", "-k", "F11"], env=env, check=True)
         wait_for("full screen", lambda: in_full_screen(env))
         wait_for("the header bar to hide", lambda: showing_named(app, "Main Menu") is None)
-        check("F11 puts Desk Tables in full screen (B-165 AC-11)", True)
+        check(f"F11 puts Desk {name} in full screen (B-165 AC-11)", True)
         subprocess.run(["wtype", "-s", "300", "-k", "F11"], env=env, check=True)
         wait_for("the window again", lambda: showing_named(app, "Main Menu"))
         check("and F11 again leaves it (B-165 AC-11)", not in_full_screen(env))
     finally:
-        stop(tables, sway)
+        stop(process, sway)
 
 
 def main():
     work = Path(tempfile.mkdtemp(prefix="desk-wayland-"))
     try:
         dead_keys(work / "writer")
-        full_screen(work / "tables")
+        for name in ("Tables", "Slides"):
+            full_screen(work / name.lower(), name)
     finally:
         shutil.rmtree(work, ignore_errors=True)
 

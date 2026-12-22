@@ -45,7 +45,7 @@ KS-0008	Keynote	Services	-	NA	-	-	-	-	n/a	rule	-	Submenu of macOS
 KS-0009	Keynote	Hide Keynote	Cmd-H	NA	-	-	-	-	n/a	rule	-	Window management of macOS
 KS-0010	Keynote	Hide Others	Option-Cmd-H	NA	-	-	-	-	n/a	rule	-	Window management of macOS
 KS-0011	Keynote	Show All	-	NA	-	-	-	-	n/a	rule	-	Window management of macOS
-KS-0012	Keynote	Quit Keynote	Cmd-Q	In	KGNM-11 S001	mapped	B1	Ctrl+Q, listed in Keyboard Shortcuts	same	presence	B-156	GNOME apps have no Quit item (D-022)
+KS-0012	Keynote	Quit Keynote	Cmd-Q	In	KGNM-11 S001	mapped	B1	Ctrl+Q, listed in Keyboard Shortcuts	same	test	-	GNOME apps have no Quit item (D-022)
 KS-0013	Keynote	Quit and Keep Windows	Option-Cmd-Q	NA	-	-	-	-	n/a	rule	-	The Option form of Quit; the windows that come back are those of macOS
 KS-0014	File	New…	Cmd-N	In	KINT-01 KDOC-01 S017 S020	mapped	C1	Main Menu > New Window (Shift+Ctrl+N); Ctrl+N starts a presentation with one blank slide	planned	rule	-	Keynote opens the theme chooser; Desk Slides has no chooser yet
 KS-0015	File	New… with the Language menu	Option-Cmd-N	In	KXVI-02 S017 S033	added	C1	-	planned	rule	-	-
@@ -234,7 +234,7 @@ KS-0197	Arrange	Lock	Cmd-L	In	KOBJ-04 S111	mapped	C2	Arrange > Lock (Ctrl+L)	pla
 KS-0198	Arrange	Unlock	Option-Cmd-L	In	KOBJ-04 S111	mapped	C2	Arrange > Unlock (Shift+Ctrl+Alt+L)	planned	rule	-	-
 KS-0199	Arrange	Group	Option-Cmd-G	In	KOBJ-04 S111	mapped	C2	Arrange > Group (Ctrl+Alt+G)	planned	rule	-	-
 KS-0200	Arrange	Ungroup	Option-Shift-Cmd-G	In	KOBJ-04 S111	mapped	C2	Arrange > Ungroup (Shift+Ctrl+Alt+G)	planned	rule	-	-
-KS-0201	View	Show Tab Bar	-	In	KINT-05 KGNM-01 S013	mapped	B1	The tab bar shows with two presentations	same	presence	B-156	-
+KS-0201	View	Show Tab Bar	-	In	KINT-05 KGNM-01 S013	mapped	B1	The tab bar shows with two presentations	same	test	-	-
 KS-0202	View	Show All Tabs	-	In	KINT-05 KGNM-01 S013	mapped	B1	The Open Documents button of the header bar	same	screen	-	-
 KS-0203	View	Navigator	-	In	KINT-07 KGNM-13 S036	mapped	done	The switcher of the sidebar > Navigator, and View > Navigator	same	test	-	-
 KS-0204	View	Slide Only	-	In	KINT-10 S038	mapped	done	The Sidebar button of the header bar hides the sidebar (F9)	moved	screen	B-152	-
@@ -260,7 +260,7 @@ KS-0223	View	Show / Hide Participant Cursors	-	Out	S179	-	-	-	out	rule	-	-
 KS-0224	View	Show Content Hub	-	Out	S006 S199	-	-	-	out	rule	-	-
 KS-0225	View	Show Arrange Tools	-	In	KINT-14 S009	mapped	B1	Arrange, in the context menu of an object and in Search Commands	moved	screen	B-152	The Arrange tab of the Inspector comes with the objects of the slide (S110)
 KS-0226	View	Show Build Order	-	In	KCMP-05 S005 S140	mapped	S3	-	planned	rule	-	-
-KS-0227	View	Show Colors	Shift-Cmd-C	In	KINT-15 S007	mapped	B1	Colors… (Shift+Ctrl+C), in Search Commands	same	presence	B-156	-
+KS-0227	View	Show Colors	Shift-Cmd-C	In	KINT-15 S007	mapped	B1	Colors… (Shift+Ctrl+C), in Search Commands	same	test	-	A pop-up on the Text tab of the Inspector, in place of the window of macOS (D-024). It is off with nothing to color, where Keynote opens the window all the same
 KS-0228	View	Show Adjust Image	-	In	KOBJ-01 S008 S097	mapped	B1 C2	The Adjust Image dialog opens from the Image tab of an image	planned	rule	-	-
 KS-0229	View	Show Music Browser	-	In	KINT-15 S006	mapped	B1	The Media button > Music	moved	screen	B-152	-
 KS-0230	View	Show Photo and Video Browser	-	In	KINT-15 S006	mapped	B1	The Media button > Photos and Movies, with Add Folder… and Choose File…	moved	screen	B-152	-
@@ -274,7 +274,7 @@ KS-0237	View	Zoom > Zoom to Selection	Shift-Cmd-0	In	KINT-06 S044	mapped	done	Vi
 KS-0238	View	Zoom > Zoom to Fit Content	Option-Shift-Cmd-0	In	KXVI-10 S041	added	S1	View > Zoom > Zoom to Fit Content	planned	rule	-	-
 KS-0239	View	Show Warnings	-	In	KINT-16 S010	mapped	B1	View > Document Warnings	same	test	-	-
 KS-0240	View	Show Sync Status	-	Out	S180	-	-	-	out	rule	-	-
-KS-0241	View	Enter Full Screen	Globe-F	In	KINT-10 S012	mapped	B1	View > Fullscreen (F11)	same	presence	B-156	-
+KS-0241	View	Enter Full Screen	Globe-F	In	KINT-10 S012	mapped	B1	View > Fullscreen (F11)	same	test	-	-
 KS-0242	View	Hide Toolbar	Option-Cmd-T	In	KINT-12 S002	mapped	B1	-	by decision	rule	-	The header bar of GNOME is not hidden (KINT-12, D-022)
 KS-0243	View	Customize Toolbar…	-	In	KINT-12 S002	mapped	B1	-	by decision	rule	-	The header bar of GNOME is not customized (KINT-12, D-022)
 KS-0244	Play	Play Slideshow	Option-Cmd-P	In	KAPR-05 S147	mapped	S4	The Play button and its menu: Play from Start, Play from This Slide (F5), inactive	planned	rule	-	-
@@ -288,8 +288,8 @@ KS-0251	Play	Show Presenter Display in Window / Hide Presenter Display in Window
 KS-0252	Play	Customize Presenter Display…	-	In	KAPR-08 S149	mapped	S4	-	planned	rule	-	-
 KS-0253	Play	Play Slideshow with Multiple Presenters…	-	Out	S154	-	-	-	out	rule	-	The accessibility list has it as the alternate of Customize Presenter Display…
 KS-0254	Window	Minimize, Zoom, Fill, Center, Move & Resize, Full Screen Tile, Remove Window from Set, Bring All to Front	Cmd-M, Ctrl-Cmd-=, Ctrl-Globe-F, Ctrl-Globe-C	NA	-	-	-	-	n/a	rule	-	Window management of macOS
-KS-0255	Window	Show Previous Tab	Ctrl-Shift-Tab	In	KGNM-11 S013	mapped	B1	Ctrl+Page Up, listed in Keyboard Shortcuts	same	presence	B-156	-
-KS-0256	Window	Show Next Tab	Ctrl-Tab	In	KGNM-11 S013	mapped	B1	Ctrl+Page Down, listed in Keyboard Shortcuts	same	presence	B-156	-
+KS-0255	Window	Show Previous Tab	Ctrl-Shift-Tab	In	KGNM-11 S013	mapped	B1	Ctrl+Page Up, listed in Keyboard Shortcuts	same	test	-	-
+KS-0256	Window	Show Next Tab	Ctrl-Tab	In	KGNM-11 S013	mapped	B1	Ctrl+Page Down, listed in Keyboard Shortcuts	same	test	-	-
 KS-0257	Window	Move Tab to New Window	-	In	KGNM-01 S013	mapped	B1	-	absent	screen	B-152	-
 KS-0258	Window	Merge All Windows	-	In	KGNM-01 S013	mapped	B1	-	absent	screen	B-152	-
 KS-0259	Window	The list of the open windows	-	In	KGNM-01 S013	mapped	B1	The Open Documents button shows the tabs of the window	moved	screen	B-152	-
@@ -698,7 +698,7 @@ KS-0661	Views	Presenter Notes: a field under the slide	Shift-Cmd-P	In	KSLD-15 S0
 KS-0662	Views	Presenter Notes: the button Generate Presenter Notes	-	Out	S043	-	-	-	out	rule	-	-
 KS-0663	Views	Rulers: horizontal and vertical, in points	Cmd-R	In	KOBJ-04 S045	mapped	C2	View > Ruler (Ctrl+R); Preferences > Rulers > Show Vertical Ruler	planned	rule	-	-
 KS-0664	Views	The work area around the slide: Zoom to Fit Content shows the objects that lie off the slide, and Auto-Center keeps the slide in the middle	-	In	KXVI-10 S041	added	S1	-	planned	rule	-	-
-KS-0665	Views	Dark mode follows the system	-	In	KGNM-01 S014	mapped	B1	The style of the system, as every Libadwaita app	same	presence	B-156	-
+KS-0665	Views	Dark mode follows the system	-	In	KGNM-01 S014	mapped	B1	The style of the system, as every Libadwaita app	same	screen	-	Run on 22 December 2026: the running app turns dark and light with the style of the system
 KS-0666	Views	Several presentations open as windows or as tabs of one window	-	In	KINT-05 KGNM-01 S013	mapped	B1	Tabs in one window, with Open Documents, and New Window	same	screen	-	-
 KS-0667	Views	The bottom of the window has no bar: the size of the thumbnails is at the foot of the Light Table alone	-	In	KGNM-14 S011	mapped	B1	No bottom bar; the zoom control lies over the corner of the slide	same	screen	-	-
 KS-0668	Views	Warnings of a document that opened with something lost	-	In	KINT-16 S010	mapped	B1	View > Document Warnings, and Preferences > Window > Show Document Warnings	same	test	-	-
@@ -898,8 +898,8 @@ KS-0861	Guide: basics	Save and name a presentation	-	In	KDOC-06 KXVI-03 S023 S02
 KS-0862	Guide: basics	Find a presentation; Delete a presentation; Transfer presentations with the Finder	-	NA	-	-	-	-	n/a	rule	-	Done in the Finder and Spotlight; GNOME Files and the search of GNOME do it (KGNM-06)
 KS-0863	Guide: basics	Print a presentation	-	In	KEXP-01 S166	mapped	S5	-	planned	rule	-	-
 KS-0864	Guide: basics	Undo or redo changes	-	In	KDOC-13 S016	mapped	B1	Ctrl+Z and Shift+Ctrl+Z, with the name of the change in the context menu	same	code	-	-
-KS-0865	Guide: basics	Show or hide sidebars	-	In	KINT-14 S004	mapped	B1	The Inspector button of the header bar, with the levels Format, Animation and Document	same	presence	B-156	-
-KS-0866	Guide: basics	Quick navigation	-	In	KINT-11 S047	mapped	done	The Navigator page of the sidebar, and Previous, Next, First and Last Slide in the command search	same	presence	B-156	The commands of Desk have no keys yet; the keys are rows of the shortcuts
+KS-0865	Guide: basics	Show or hide sidebars	-	In	KINT-14 S004	mapped	B1	The Inspector button of the header bar, with the levels Format, Animate and Document	same	test	-	-
+KS-0866	Guide: basics	Quick navigation	-	In	KINT-11 S047	mapped	done	The Navigator page of the sidebar, and Previous, Next, First and Last Slide in the command search	differs	screen	B-263	Last Slide does not reach the last slide when two fit in the view (B-263). The commands of Desk have no keys yet; the keys are rows of the shortcuts
 KS-0867	Guide: basics	Change the working view	-	In	KINT-07 KINT-08 KINT-09 KINT-10 S039	mapped	S1	-	planned	rule	-	-
 KS-0868	Guide: basics	Expand and zoom your workspace	-	In	KINT-06 KXVI-10 S041	added	S1	-	planned	rule	-	-
 KS-0869	Guide: basics	Customize the Keynote toolbar	-	In	KINT-12 S002	mapped	B1	-	by decision	rule	-	The header bar of GNOME is not customized (KINT-12)
@@ -1060,7 +1060,7 @@ KS-1023	Keys: General	Close a window	Cmd-W	In	KDOC-16 S013	mapped	B1	Ctrl+W	same
 KS-1024	Keys: General	Close all windows	Option-Cmd-W	In	KDOC-16 S013	mapped	B1	Ctrl+Alt+W	same	screen	-	-
 KS-1025	Keys: General	Minimize a window	Cmd-M	NA	-	-	-	-	n/a	rule	-	Window management of macOS
 KS-1026	Keys: General	Minimize all windows	Option-Cmd-M	NA	-	-	-	-	n/a	rule	-	Window management of macOS
-KS-1027	Keys: General	Enter full-screen view	Ctrl-Cmd-F	In	KINT-10 S012	mapped	B1	F11	same	presence	B-156	-
+KS-1027	Keys: General	Enter full-screen view	Ctrl-Cmd-F	In	KINT-10 S012	mapped	B1	F11	same	test	-	-
 KS-1028	Keys: General	Zoom in	Shift-Cmd-Right Angle Bracket (>)	In	KINT-06 S044	mapped	done	Ctrl++	same	screen	-	-
 KS-1029	Keys: General	Zoom out	Shift-Cmd-Left Angle Bracket (<)	In	KINT-06 S044	mapped	done	Ctrl+−	same	screen	-	-
 KS-1030	Keys: General	Show the Settings window	Cmd-Comma (,)	In	KGNM-11 S015	mapped	S4	Ctrl+,	planned	rule	-	-
@@ -1070,7 +1070,7 @@ KS-1033	Keys: General	Fit slide in the window	Option-Cmd-0	In	KVMI-04 KINT-06 S0
 KS-1034	Keys: General	Return to actual size	Cmd-0	In	KINT-06 S044	mapped	done	Ctrl+0	same	screen	-	-
 KS-1035	Keys: General	Show the presentation rulers	Cmd-R	In	KOBJ-04 S045	mapped	C2	Ctrl+R	planned	rule	-	-
 KS-1036	Keys: General	Choose a file to insert	Shift-Cmd-V	In	KOBJ-01 S095	mapped	C2	Ctrl+Alt+P	planned	rule	-	-
-KS-1037	Keys: General	Show the Colors window	Shift-Cmd-C	In	KINT-15 S007	mapped	B1	Shift+Ctrl+C	same	presence	B-156	-
+KS-1037	Keys: General	Show the Colors window	Shift-Cmd-C	In	KINT-15 S007	mapped	B1	Shift+Ctrl+C	same	test	-	-
 KS-1038	Keys: General	Hide or show the toolbar	Option-Cmd-T	In	KINT-12 S002	mapped	B1	-	by decision	rule	-	The header bar of GNOME is not customized or hidden (KINT-12, D-022)
 KS-1039	Keys: General	Rearrange an item in the toolbar	Cmd-drag	In	KINT-12 S002	mapped	B1	-	by decision	rule	-	The header bar of GNOME is not customized or hidden (KINT-12, D-022)
 KS-1040	Keys: General	Remove an item from the toolbar	Cmd-drag away from the toolbar	In	KINT-12 S002	mapped	B1	-	by decision	rule	-	The header bar of GNOME is not customized or hidden (KINT-12, D-022)
@@ -1086,7 +1086,7 @@ KS-1049	Keys: General	Hide Keynote	Cmd-H	NA	-	-	-	-	n/a	rule	-	Window management
 KS-1050	Keys: General	Hide other windows	Option-Cmd-H	NA	-	-	-	-	n/a	rule	-	Window management of macOS
 KS-1051	Keys: General	Undo the last action	Cmd-Z	In	KDOC-13 S016	mapped	B1	Ctrl+Z	same	code	-	-
 KS-1052	Keys: General	Redo the last action	Shift-Cmd-Z	In	KDOC-13 S016	mapped	B1	Shift+Ctrl+Z	same	screen	-	-
-KS-1053	Keys: General	Quit Keynote	Cmd-Q	In	KGNM-11 S001	mapped	B1	Ctrl+Q	same	presence	B-156	-
+KS-1053	Keys: General	Quit Keynote	Cmd-Q	In	KGNM-11 S001	mapped	B1	Ctrl+Q	same	test	-	-
 KS-1054	Keys: General	Quit Keynote and keep windows open	Option-Cmd-Q	NA	-	-	-	-	n/a	rule	-	Window management of macOS
 KS-1055	Keys: Moving in text	Move one character to the left	Left Arrow	In	KTXT-12 S063	mapped	C3	-	planned	rule	-	-
 KS-1056	Keys: Moving in text	Move one character to the right	Right Arrow	In	KTXT-12 S063	mapped	C3	-	planned	rule	-	-
@@ -1133,7 +1133,7 @@ KS-1096	Keys: Selecting text	Extend the selection to the end of the text	Shift-C
 KS-1097	Keys: Selecting text	Select a bullet and its text	Click the bullet	In	KTXT-04 S091	mapped	C3	-	planned	rule	-	-
 KS-1098	Keys: Selecting text	Move a bullet and its text, with its sub-bullets and text	Click the bullet and drag	In	KTXT-04 KXVI-29 S093	added	C3	-	planned	rule	-	-
 KS-1099	Keys: Formatting text	Show the Fonts window	Cmd-T	In	KINT-15 S007	mapped	B1	Fonts…, in Search Commands	moved	screen	B-152	Ctrl+T opens a document in GNOME (D-022)
-KS-1100	Keys: Formatting text	Show the Colors window	Shift-Cmd-C	In	KINT-15 S007	mapped	B1	Shift+Ctrl+C	same	presence	B-156	-
+KS-1100	Keys: Formatting text	Show the Colors window	Shift-Cmd-C	In	KINT-15 S007	mapped	B1	Shift+Ctrl+C	same	test	-	-
 KS-1101	Keys: Formatting text	Apply boldface to selected text	Cmd-B	In	KTXT-02 S064	mapped	C3	Ctrl+B	planned	rule	-	-
 KS-1102	Keys: Formatting text	Apply italic to selected text	Cmd-I	In	KTXT-02 S064	mapped	C3	Ctrl+I	planned	rule	-	-
 KS-1103	Keys: Formatting text	Apply underline to selected text	Cmd-U	In	KTXT-02 S064	mapped	C3	Ctrl+U	planned	rule	-	-
@@ -1227,7 +1227,7 @@ KS-1190	Keys: Objects	Turn off alignment guides while moving an object	Cmd-drag	
 KS-1191	Keys: Objects	Mask or unmask the object	Shift-Cmd-M	In	KOBJ-01 S095	mapped	C2	Shift+Ctrl+M	planned	rule	-	-
 KS-1192	Keys: Objects	Hide mask controls	Return, Enter, or double-click	In	KOBJ-01 S095	mapped	C2	-	planned	rule	-	-
 KS-1193	Keys: Objects	Show mask controls	Double-click the masked image	In	KOBJ-01 S095	mapped	C2	-	planned	rule	-	-
-KS-1194	Keys: Objects	Open the shortcut menu for the selected item	Ctrl-click the item	In	KINT-17 S001	mapped	B1	Menu and Shift+F10, listed in Keyboard Shortcuts	same	presence	B-156	-
+KS-1194	Keys: Objects	Open the shortcut menu for the selected item	Ctrl-click the item	In	KINT-17 S001	mapped	B1	Menu and Shift+F10, listed in Keyboard Shortcuts	same	test	-	-
 KS-1195	Keys: Objects	Exit text editing and select the object	Cmd-Return	In	KOBJ-04 S110	mapped	C2	Escape	planned	rule	-	-
 KS-1196	Keys: Objects	Define the object as a media placeholder	Ctrl-Option-Cmd-I	In	KMES-08 S057	mapped	S1	-	planned	rule	-	-
 KS-1197	Keys: Objects	Define the selected text as a text placeholder	Ctrl-Option-Cmd-T	In	KMES-07 S057	mapped	S1	-	planned	rule	-	-

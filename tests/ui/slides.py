@@ -25,7 +25,8 @@ gi.require_version("Atspi", "2.0")
 from gi.repository import Atspi, GLib  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from helpers.chooser import press_card  # noqa: E402
+from helpers.chooser import press_card, start_blank  # noqa: E402
+from tables import press as press_with_functions  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 SLIDES = ROOT / "target" / "debug" / "desk-slides"
@@ -93,9 +94,9 @@ def press(key):
     time.sleep(0.4)
 
 
-def action_state(name):
-    """The state of an action of the first window, as text: "true"."""
-    out = subprocess.run(
+def described(name):
+    """What the first window says of an action."""
+    return subprocess.run(
         [
             "gdbus", "call", "--session", "--dest", "br.com.brahm.Desk.Slides",
             "--object-path", "/br/com/brahm/Desk/Slides/window/1",
@@ -105,8 +106,117 @@ def action_state(name):
         capture_output=True,
         text=True,
     ).stdout
+
+
+def enabled(name):
+    """Whether an action of the first window can run now."""
+    return described(name).startswith("((true")
+
+
+def action_state(name):
+    """The state of an action of the first window, as text: "true"."""
+    out = described(name)
     inside = out[out.rfind("[") + 1 : out.rfind("]")]
     return inside.strip().removeprefix("<").removesuffix(">")
+
+
+def activate(name, value=None):
+    """Runs an action of the first window, as its menu item does, with a
+    value as GVariant writes it."""
+    parameter = "[]" if value is None else f"[<{value}>]"
+    subprocess.run(
+        [
+            "gdbus", "call", "--session", "--dest", "br.com.brahm.Desk.Slides",
+            "--object-path", "/br/com/brahm/Desk/Slides/window/1",
+            "--method", "org.gtk.Actions.Activate", name, parameter, "{}",
+        ],
+        check=True,
+        capture_output=True,
+    )
+    time.sleep(0.4)
+
+
+def tabs(app):
+    """The tabs of the documents that show: none with one document."""
+    try:
+        return [
+            n
+            for n in walk(app)
+            if n.get_role() == Atspi.Role.PAGE_TAB
+            and n.get_state_set().contains(Atspi.StateType.SHOWING)
+            and "Untitled Presentation" in (n.get_name() or "")
+        ]
+    except GLib.GError:
+        return []
+
+
+def context_menus(app):
+    """The menus that show, but the main menu."""
+    try:
+        return [
+            n
+            for n in walk(app)
+            if n.get_role() == Atspi.Role.MENU
+            and n.get_state_set().contains(Atspi.StateType.SHOWING)
+            and n.get_name() != "Main Menu"
+        ]
+    except GLib.GError:
+        return []
+
+
+def window_keys(app):
+    """The commands that every app has and the slides that a presentation
+    goes to, which the survey of Keynote had by their presence alone
+    (B-156)."""
+    # Slide 2 of three is skipped, which tells the slide shown.
+    press("ctrl+shift+h")
+    wait_for("the slide skipped", lambda: action_state("skip-slide") == "true")
+    press("ctrl+m")
+    wait_for("a third slide", lambda: named(app, "Slide 3") and action_state("skip-slide") == "false")
+    activate("navigate", "false")
+    wait_for("the slide before", lambda: action_state("skip-slide") == "true")
+    activate("navigate", "true")
+    wait_for("the slide after", lambda: action_state("skip-slide") == "false")
+    check("Previous and Next Slide go to the slide before and after (KS-0866)", True)
+    activate("navigate", "false")
+    wait_for("the second slide", lambda: action_state("skip-slide") == "true")
+    activate("go-to-slide", "'last'")
+    wait_for("the last slide", lambda: action_state("skip-slide") == "false")
+    press("ctrl+shift+h")
+    wait_for("the last slide skipped", lambda: action_state("skip-slide") == "true")
+    activate("go-to-slide", "'first'")
+    wait_for("the first slide", lambda: action_state("skip-slide") == "false")
+    check("First and Last Slide go to the first and the last (KS-0866)", True)
+
+    # Colors, with the text of an object and with nothing to color.
+    check("Colors is off with nothing selected on the slide (KS-0227)", not enabled("colors"))
+    activate("insert-text-box")
+    wait_for("Colors on", lambda: enabled("colors"))
+    # The menu of the selected object.
+    for key in ("Menu", "shift+F10"):
+        press_with_functions(key)
+        wait_for(f"the menu of {key}", lambda: context_menus(app))
+        press("Escape")
+        wait_for("the menu to close", lambda: not context_menus(app))
+    check("Menu and Shift+F10 open the menu of the object (KS-1194)", True)
+
+    press("ctrl+shift+c")
+    wait_for("the Colors popover", lambda: named(app, "Blue 3"))
+    check("Shift+Ctrl+C opens the colors of the text (KS-0227, KS-1037, KS-1100)", True)
+    press("Escape")
+    wait_for("the popover to close", lambda: not named(app, "Blue 3"))
+
+    # The Inspector.
+    press_toggle = lambda: next(  # noqa: E731
+        n for n in walk(app) if n.get_name() == "Inspector" and n.get_role() == Atspi.Role.TOGGLE_BUTTON
+    ).do_action(0)
+    levels = ("Format", "Animate", "Document")
+    check("the Inspector has the levels of Desk Slides (KS-0865)", all(named(app, level) for level in levels))
+    press_toggle()
+    wait_for("the Inspector to hide", lambda: not any(named(app, level) for level in levels))
+    press_toggle()
+    wait_for("the Inspector again", lambda: named(app, "Animate"))
+    check("the Inspector button hides and shows it (KS-0865)", True)
 
 
 def zoom_shown(app):
@@ -154,6 +264,8 @@ def main():
         wait_for("the slide shown again", lambda: action_state("skip-slide") == "false")
         check("and again shows it", True)
 
+        window_keys(app)
+
         # Control and the scroll wheel zoom the slide: the form of GNOME
         # (D-022) of Option-Cmd-scroll in Keynote (KS-1158).
         before = zoom_shown(app)
@@ -177,7 +289,49 @@ def main():
     finally:
         slides.terminate()
         slides.wait(timeout=10)
+    documents()
     opens_and_saves()
+
+
+def documents():
+    """The keys of the tabs of the documents, and Quit (B-156)."""
+    slides = subprocess.Popen([str(SLIDES)])
+    try:
+        app = wait_for("Desk Slides again", lambda: app_named("desk-slides"))
+        start_blank("Slides")
+        subprocess.run(
+            ["xdotool", "search", "--sync", "--onlyvisible", "--class", "desk-slides", "windowfocus", "--sync"],
+            check=True,
+        )
+        # The second slide tells the first document from the other.
+        press("ctrl+m")
+        wait_for("a second slide", lambda: named(app, "Slide 2"))
+        check("one document shows no tab bar (KS-0201)", not tabs(app))
+        press("ctrl+t")
+        wait_for("a second document", lambda: len(tabs(app)) == 2)
+        check("two documents show the tab bar (KS-0201)", True)
+        if named(app, "Choose a Theme"):
+            press_card(walk(app), "White")
+        wait_for("its first slide", lambda: named(app, "Slide 1") and not named(app, "Slide 2"))
+        for back, on in (("ctrl+Page_Up", "ctrl+Page_Down"), ("ctrl+shift+Tab", "ctrl+Tab")):
+            press(back)
+            wait_for("the document before", lambda: named(app, "Slide 2"))
+            press(on)
+            wait_for("the document after", lambda: named(app, "Slide 1") and not named(app, "Slide 2"))
+            check(f"{back} and {on} show the document before and after (KS-0255, KS-0256)", True)
+        press("ctrl+q")
+        for _ in range(2):
+            discard = wait_for("the question or the end", lambda: slides.poll() is not None or named(app, "Discard"))
+            if discard is True:
+                break
+            discard.do_action(0)
+            time.sleep(0.5)
+        wait_for("the app to end", lambda: slides.poll() is not None)
+        check("Ctrl+Q ends the app, asking about each document (KS-0012, KS-1053)", True)
+    finally:
+        if slides.poll() is None:
+            slides.terminate()
+            slides.wait(timeout=10)
 
 
 # A presentation of another program, as LibreOffice writes one: two pages,
