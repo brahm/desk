@@ -2487,6 +2487,7 @@ impl DocumentWindow {
         let weak = Rc::downgrade(self);
         crate::reduce::run(&self.window(), held.document(), reduction, move |changes| {
             let Some(this) = weak.upgrade() else { return };
+            let changes = crate::reduce::unchanged(changes, &held.document());
             if changes.is_empty() {
                 this.toasts
                     .add_toast(adw::Toast::new(&tr("Nothing could be made smaller")));

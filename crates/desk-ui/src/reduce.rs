@@ -351,14 +351,18 @@ pub async fn reduced(document: &Document, reduction: Reduction) -> Vec<Change> {
         .collect()
 }
 
-/// Puts the smaller objects in the document, but for those that changed
-/// since.
+/// The changes to objects that are still in the document as they were
+/// when they were read.
+pub fn unchanged(mut changes: Vec<Change>, document: &Document) -> Vec<Change> {
+    changes.retain(|change| document.objects().get(change.before.id) == Some(&change.before));
+    changes
+}
+
+/// Puts the smaller objects in the document.
 pub fn apply(changes: Vec<Change>, edit: &mut Edit) -> Result<(), ModelError> {
     for Change { before, mut after } in changes {
-        if edit.document().objects().get(before.id) == Some(&before) {
-            crate::editing::refresh_contour(&mut after, &before);
-            edit.replace_object(after)?;
-        }
+        crate::editing::refresh_contour(&mut after, &before);
+        edit.replace_object(after)?;
     }
     Ok(())
 }
@@ -511,6 +515,7 @@ pub fn ask(
     dialog.set_prefer_wide_layout(true);
 
     let weights: Rc<RefCell<Option<Weights>>> = Rc::default();
+    let shown = [current.clone(), estimated.clone()];
     let show = {
         let (rows, weights) = (Rc::downgrade(&rows), weights.clone());
         Rc::new(move || {
@@ -539,7 +544,13 @@ pub fn ask(
             let file = file(&document)?.len();
             Some(Weights::of(unlocked(&document), file))
         });
-        weights.replace(weighed.await.ok().flatten());
+        let weighed = weighed.await.ok().flatten();
+        if weighed.is_none() {
+            for row in shown {
+                row.set_subtitle(&tr("Unknown"));
+            }
+        }
+        weights.replace(weighed);
         show();
     });
 
@@ -705,6 +716,33 @@ mod tests {
     }
 
     #[test]
+    fn w029_the_sizes_say_when_they_cannot_be_known() {
+        crate::with_gtk(|| {
+            let (mut document, anchor) = documents().into_iter().next().unwrap();
+            let sound = Media::from_bytes(wave(1000)).unwrap();
+            put(&mut document, anchor, ObjectKind::Media(sound), 48.0);
+            let window = adw::Window::new();
+            window.present();
+            ask(&window, document, |_| None, |_| {});
+            let dialog = window.visible_dialog().and_downcast::<adw::AlertDialog>();
+            let content = dialog.unwrap().extra_child().unwrap();
+            let sizes = content.first_child().and_downcast::<gtk::ListBox>();
+            let sizes = sizes.unwrap();
+            let shown = |index| {
+                let row = sizes.row_at_index(index).and_downcast::<adw::ActionRow>();
+                row.unwrap().subtitle().unwrap().to_string()
+            };
+            let context = glib::MainContext::default();
+            let start = std::time::Instant::now();
+            while shown(0) == tr("Calculating…") && start.elapsed().as_secs() < 10 {
+                context.iteration(false);
+            }
+            assert_eq!([shown(0), shown(1)], [tr("Unknown"), tr("Unknown")]);
+            window.destroy();
+        });
+    }
+
+    #[test]
     fn obj_05_pictures_of_groups_and_galleries_are_scaled_down_too() {
         crate::with_gtk(|| {
             for (mut document, anchor) in documents() {
@@ -758,6 +796,8 @@ mod tests {
                         edit.replace_object(moved)
                     })
                     .unwrap();
+                let changes = unchanged(changes, editor.document());
+                assert_eq!(changes.len(), 2);
                 editor.edit("Reduce", |edit| apply(changes, edit)).unwrap();
                 let kept = &editor.document().objects().get(id).unwrap().kind;
                 assert!(matches!(kept, ObjectKind::Image(p) if p.width() == 300));
