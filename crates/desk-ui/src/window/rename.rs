@@ -71,7 +71,7 @@ impl DocumentWindow {
                 else {
                     return;
                 };
-                if this.held().is_none() {
+                if this.editor().is_none() {
                     return;
                 }
                 let stem = this

@@ -47,9 +47,9 @@ pub struct Profile {
     /// has Format and Document, and Animate where this lists it; the
     /// area of the app brings the panes of the others.
     pub levels: &'static [Level],
-    /// The document area of an app that draws its own documents, such as
-    /// the sheets of Desk Tables; none for the pages of the text editor
-    /// (B-165 AC-2).
+    /// What the app has around its document, such as the formula bar and
+    /// the bar of sheets of Desk Tables; none for one that shows its
+    /// document alone (B-165 AC-2).
     pub area: Option<NewArea>,
     /// The rows and the pages of the Preferences that only this app has
     /// (B-153 AC-1).

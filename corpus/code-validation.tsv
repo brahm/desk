@@ -188,7 +188,7 @@ T010	numbers	Started	C4	SF-54	Table	0	0	0	5	adjust	The app does not use it yet, 
 T011	numbers	Started	C2	SF-28	Canvas	0	0	0	3	adjust	The app does not use it yet, so it takes the mark of its function. 19 rows of Pages differ or are absent (B-124).	B-124	Media Browser 🌐💲 (in 15)
 T012	numbers	Started	C3	SF-38	Text	0	0	0	7	adjust	The app does not use it yet, so it takes the mark of its function. 11 rows of Pages differ or are absent (B-125, B-127).	B-125 B-127	Colors / Fonts window
 T013	numbers	Done	C1	SF-13	Documents	3	1	0	0	refactor	The three apps give their Opener over the formats of desk-filters::files (SF-13): ODT, ODS and ODP.	B-127 B-131 B-133 B-154	Document Warnings window
-T014	numbers	Done	B1	SF-04	Shell	14	3	0	0	refactor	The zoom menu and the View menu are written twice. The views of each app become entries of its profile (B-165).	B-136 B-165	Zoom
+T014	numbers	Done	B1	SF-04	Shell	16	1	0	0	refactor	The zoom menu and the View menu are written twice. The views of each app become entries of its profile (B-165).	B-136 B-165	Zoom
 T015	numbers	Done	B1	SF-02	Shell	3	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Full screen
 T016	numbers	Done	B1	SF-02	Shell	14	0	0	1	review	The inventory asks for a second look: the survey of Numbers 16.0 found no command that joins the windows in one (B-136).	-	Several documents
 T017	numbers	Done	B1	SF-02	Shell	1	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Dark mode

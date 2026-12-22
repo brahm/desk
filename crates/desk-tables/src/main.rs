@@ -215,7 +215,7 @@ static PROFILE: Profile = Profile {
     guide: false,
     commands: COMMANDS,
     levels: &[Level::Format, Level::Data, Level::Sheet],
-    area: Some(area::SheetsArea::blank),
+    area: Some(area::SheetsArea::in_tab),
     settings: &[
         Setting::NewSpreadsheets,
         Setting::HeaderNamesAsLabels,

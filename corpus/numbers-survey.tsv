@@ -693,7 +693,7 @@ NS-0637	Template chooser	My Templates shows when a template was saved to the cho
 NS-0638	Settings: General	The window has three tabs: General, Rulers, Auto-Correction	-	In	NGNM-10 T018	mapped	B1	Main Menu > Preferences: one page with the groups Comments and Changes, Rulers, Auto-Correction, Objects and Window	moved	screen	B-136	AdwPreferencesDialog, shared with Desk Writer
 NS-0639	Settings: General	For New Spreadsheets: Show Template Chooser or Use template, with Change Template…	-	In	NDOC-01 T021	mapped	C1	-	absent	screen	B-140	No such choice in the Preferences; it comes with the chooser (T020, T021)
 NS-0640	Settings: General	Default Zoom menu: 25%, 50%, 75%, 100%, 125%, 150%, 200%, 300%, 400%	-	In	NINT-04 T014 T018	mapped	B1	Preferences > Rulers > Default Zoom, 125%	same	test	-	Desk adds Automatic, which Pages has. A new window of Desk Tables opened at 100% with the setting at 125%: see the next row
-NS-0641	Settings: General	A new window opens at the Default Zoom	-	In	NINT-04 T014	mapped	B1	A new window opens at 100% with Default Zoom at 125%	differs	code	B-136	The canvas of Desk Tables starts from a constant of 100% and does not read the setting, which Desk Writer does
+NS-0641	Settings: General	A new window opens at the Default Zoom	-	In	NINT-04 T014	mapped	B1	A new window opens at the Default Zoom	same	test	-	Automatic, which has no width of a page to fit, opens it at 100%
 NS-0642	Settings: General	Editing: Show suggestions when editing table cells	-	In	NCEL-02 T076	mapped	C4	-	absent	screen	B-137	No such switch in the Preferences
 NS-0643	Settings: General	Editing: Curves default to Bézier	-	In	NXVI-74 T161	added	C2	-	absent	screen	B-139	No such switch in the Preferences (the same gap as in Desk Writer, B-128)
 NS-0644	Settings: General	Cell Reference: Use header names as labels	-	In	NFOR-10 T108	mapped	C4	-	absent	screen	B-137	No such switch in the Preferences
@@ -1594,7 +1594,7 @@ NS-1520	Keys: Find, comments, spelling	Show the previous comment	Option-Shift-Cm
 NS-1521	Keys: Objects	Select all objects	Select one object, then press Cmd-A	In	NOBJ-12 NGNM-11 T172	mapped	C2	-	planned	rule	-	-
 NS-1522	Keys: Objects	Deselect all objects	Select one object, then press Shift-Cmd-A	In	NVMI-01 T019	mapped	B1	Shift+Ctrl+A	same	test	-	-
 NS-1523	Keys: Objects	Select objects by dragging	Drag from a blank part of the sheet around objects. Option-drag to select objects outward from the starting point	In	NOBJ-12 NGNM-11 T172	mapped	C2	-	planned	rule	-	-
-NS-1524	Keys: Objects	Scroll zoom	Option-Cmd-scroll	In	NINT-04 T014	mapped	B1	-	absent	code	B-136	With a Magic Mouse or a trackpad in Numbers; Ctrl+scroll is the zoom of GNOME (D-022), and the canvas of Desk Tables has no scroll controller for it
+NS-1524	Keys: Objects	Scroll zoom	Option-Cmd-scroll	In	NINT-04 T014	mapped	B1	Ctrl and the scroll wheel over the sheet	same	code	-	With a Magic Mouse or a trackpad in Numbers; Ctrl+scroll is the zoom of GNOME (D-022), of the view the three apps share
 NS-1525	Keys: Objects	Add or remove objects from the selection	Cmd-drag	In	NOBJ-12 NGNM-11 T172	mapped	C2	-	planned	rule	-	-
 NS-1526	Keys: Objects	Select the next object on the sheet	Tab	In	NOBJ-12 NGNM-11 T172	mapped	C2	-	planned	rule	-	-
 NS-1527	Keys: Objects	Select the previous object on the sheet	Shift-Tab	In	NOBJ-12 NGNM-11 T172	mapped	C2	-	planned	rule	-	-

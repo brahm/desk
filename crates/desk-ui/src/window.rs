@@ -225,12 +225,9 @@ pub struct DocumentWindow {
     /// Add Page of the header bar of Desk Writer: a button, or a menu in a
     /// page layout document (GNM-12).
     add_page: Option<gtk::Stack>,
-    /// The document area of an app that draws its own documents, which
-    /// shows instead of the pages (B-165 AC-2).
+    /// What the app has around its document, such as the bars of a sheet
+    /// (B-165 AC-2).
     area: Option<Rc<dyn AppArea>>,
-    /// Whether the area shows a document, not while the template chooser
-    /// is in its place.
-    area_shown: Cell<bool>,
     /// The actions the area brings, which the window leaves to it once
     /// the area shows.
     area_actions: RefCell<Vec<String>>,
@@ -534,21 +531,14 @@ impl DocumentWindow {
         frame
     }
 
-    /// A new tab of `frame`, with the template chooser of the app, or a
-    /// new document when it has none.
-    fn new_in(frame: &Rc<Frame>, profile: &'static Profile) -> Rc<Self> {
-        let this = Self::with_area(frame, profile, profile.area.map(|new| new()));
-        if profile.files.is_none_or(|o| o.template.is_none()) {
-            this.show_area();
-        }
-        this
-    }
-
     /// Shows what the preferences say, now and as they change.
     fn follow_preferences(self: &Rc<Self>) {
         let current = preferences::get();
         if current.zoom == preferences::AUTOMATIC_ZOOM {
-            self.view.set_fit(Some(geometry::Fit::Width));
+            // A sheet has no width to fit: it opens at its size.
+            if self.profile.container != crate::ContainerKind::Sheets {
+                self.view.set_fit(Some(geometry::Fit::Width));
+            }
         } else {
             self.view.set_zoom(f64::from(current.zoom) / 100.0);
         }
@@ -689,13 +679,10 @@ impl DocumentWindow {
         });
     }
 
-    /// A new tab of `frame`, with the document area of the app when it
-    /// brings one, which shows once it has its document.
-    fn with_area(
-        frame: &Rc<Frame>,
-        profile: &'static Profile,
-        area: Option<Rc<dyn AppArea>>,
-    ) -> Rc<Self> {
+    /// A new tab of `frame`, with the template chooser of the app, or a new
+    /// document when it has none.
+    fn new_in(frame: &Rc<Frame>, profile: &'static Profile) -> Rc<Self> {
+        let area = profile.area.map(|new| new());
         let (info, opener) = (profile.info, profile.files);
         let presents = profile.presents();
         // The controls over the document, and Go to Page in the View menu
@@ -751,7 +738,10 @@ impl DocumentWindow {
                 .upcast()
         };
 
-        let view = DocumentView::new();
+        // The canvas of a sheet is among the bars of its app.
+        let view = area
+            .as_ref()
+            .map_or_else(DocumentView::new, |area| area.view());
         // The template gallery is wider than the pages need to be, and
         // must not keep the Inspector from fitting beside them (GNM-01).
         let stack = gtk::Stack::builder().hhomogeneous(false).build();
@@ -786,7 +776,9 @@ impl DocumentWindow {
         pages.attach(&ruler_corner, 0, 0, 1, 1);
         pages.attach(ruler.widget(), 1, 0, 1, 1);
         pages.attach(vertical_ruler.widget(), 0, 1, 1, 1);
-        pages.attach(view.widget(), 1, 1, 1, 1);
+        if area.is_none() {
+            pages.attach(view.widget(), 1, 1, 1, 1);
+        }
         // Desk Slides has the light table in the place of the slide
         // (KINT-09).
         let slides = presents.then(|| slides::Slides::new(editor_of()));
@@ -1036,7 +1028,6 @@ impl DocumentWindow {
             context_popover: RefCell::new(None),
             rules: profile.rules(),
             area,
-            area_shown: Cell::new(false),
             nav_pages,
         });
         this.add_actions();
@@ -1100,7 +1091,7 @@ impl DocumentWindow {
         // an area has started its document already, and another app starts
         // from Blank.
         let Some((opener, format)) = self.profile.files.and_then(|o| Some((o, o.template?))) else {
-            if self.held().is_none() {
+            if self.editor().is_none() {
                 self.new_from_blank();
             }
             return;
@@ -1150,7 +1141,7 @@ impl DocumentWindow {
 
     /// Whether the window shows no document.
     pub fn is_empty(&self) -> bool {
-        self.held().is_none() && !self.asking.get()
+        self.editor().is_none() && !self.asking.get()
     }
 
     /// An open window that shows no document, if any.
@@ -1182,7 +1173,7 @@ impl DocumentWindow {
     pub(crate) fn show_again(self: &Rc<Self>, opener: &'static Opener, path: &Path) {
         self.show();
         let changed = self.writes.lock().changed(path);
-        if changed && !self.held().is_some_and(|d| d.is_modified()) {
+        if changed && !self.editor().is_some_and(|d| d.is_modified()) {
             self.load(opener, path);
         }
     }
@@ -1194,19 +1185,6 @@ impl DocumentWindow {
 
     fn editor(&self) -> Option<TextEditor> {
         self.editor.borrow().clone()
-    }
-
-    /// The editor of the document of the window, or of the area of the app
-    /// (SF-13 AC-9).
-    fn held(&self) -> Option<TextEditor> {
-        self.editor()
-            .or_else(|| self.shown_area().map(|area| area.editor()))
-    }
-
-    /// The area of the app, once it shows a document in place of the
-    /// template chooser.
-    fn shown_area(&self) -> Option<&Rc<dyn AppArea>> {
-        self.area.as_ref().filter(|_| self.area_shown.get())
     }
 
     /// The file of the document as fields of the file name show it: its
@@ -1226,7 +1204,7 @@ impl DocumentWindow {
         self.profile.files.is_some()
             && !self.autosaves()
             && self
-                .held()
+                .editor()
                 .is_some_and(|d| d.is_modified() || self.path.borrow().is_none())
     }
 
@@ -1309,7 +1287,7 @@ impl DocumentWindow {
         if !self.autosaves() {
             return false;
         }
-        let Some(held) = self.held().filter(TextEditor::is_modified) else {
+        let Some(held) = self.editor().filter(TextEditor::is_modified) else {
             return true;
         };
         let file = self.writes.overtake();
@@ -1352,7 +1330,7 @@ impl DocumentWindow {
         let Some(path) = self.path.borrow().clone() else {
             return;
         };
-        let (Some(opener), Some(editor)) = (self.profile.files, self.held()) else {
+        let (Some(opener), Some(editor)) = (self.profile.files, self.editor()) else {
             return;
         };
         if !self.autosaves() || !editor.is_modified() {
@@ -1415,7 +1393,7 @@ impl DocumentWindow {
         // A document opened meanwhile, or a write that came after, is not
         // the one this write was of.
         let current = self.path.borrow().as_deref() == Some(path)
-            && self.held().is_some_and(|e| e.is(editor));
+            && self.editor().is_some_and(|e| e.is(editor));
         if !current || number <= self.writes.applied.get() {
             return;
         }
@@ -1664,60 +1642,27 @@ impl DocumentWindow {
         }
     }
 
-    /// Gives the area what the window does for it, and shows it: the
-    /// document of an area is there from the start (B-165).
+    /// Gives the area what the window does for it.
     fn connect_area(self: &Rc<Self>) {
         let Some(area) = &self.area else { return };
         let weak = Rc::downgrade(self);
-        let show_level = Rc::new(move |level: crate::inspector::Level| {
+        area.connect(Rc::new(move |level: crate::inspector::Level| {
             if let Some(this) = weak.upgrade() {
                 this.actions
                     .change_action_state("inspector", &true.to_variant());
                 this.inspector.show_level(level.name());
             }
-        });
-        let weak = Rc::downgrade(self);
-        let changed = Rc::new(move || {
-            if let Some(this) = weak.upgrade() {
-                this.refresh();
-            }
-        });
-        let weak = Rc::downgrade(self);
-        // An edit is kept in the draft and saved, as one of text is.
-        let edited = Rc::new(move || {
-            if let Some(this) = weak.upgrade() {
-                this.draft_due.set(true);
-                this.schedule_autosave();
-            }
-        });
-        area.connect(crate::app_area::Host {
-            show_level,
-            changed,
-            edited,
-        });
+        }));
     }
 
-    /// Shows the document of the area of the app, in place of the template
-    /// chooser when it was in sight.
-    fn show_area(&self) {
+    /// Takes the commands of the area with its first document, in the place
+    /// of those of the window with the same name.
+    fn add_area_actions(&self) {
         let Some(area) = &self.area else { return };
-        // A new document of an area is untitled until it has a file.
-        if self.name.borrow().is_empty() {
-            *self.name.borrow_mut() = self.untitled();
+        for action in area.actions() {
+            self.area_actions.borrow_mut().push(action.name().into());
+            self.actions.add_action(&action);
         }
-        if !self.area_shown.replace(true) {
-            // Its commands, in place of those of the pages of the same
-            // name, such as Undo.
-            for action in area.actions() {
-                self.area_actions.borrow_mut().push(action.name().into());
-                self.actions.add_action(&action);
-            }
-            self.stack.set_visible_child_name("document");
-            self.open_inspector();
-        }
-        self.show_lock();
-        self.refresh();
-        area.editor().focus();
     }
 
     /// Opens the Inspector with the first document of a window, as in
@@ -1746,12 +1691,6 @@ impl DocumentWindow {
     }
 
     fn show_document(self: &Rc<Self>, document: Document) {
-        // An area shows the document itself (SF-13 AC-9).
-        if let Some(area) = &self.area {
-            area.clone().show_document(document);
-            self.show_area();
-            return;
-        }
         if let Some(view) = document.view() {
             self.show_view(view);
         }
@@ -1798,11 +1737,15 @@ impl DocumentWindow {
         editor.set_show_connection_lines(self.action_state("connection-lines"));
         editor.set_show_layout(self.action_state("show-layout"));
         let screen = self.action_state("screen-view");
-        *self.editor.borrow_mut() = Some(editor);
+        *self.editor.borrow_mut() = Some(editor.clone());
         let first = self.stack.visible_child_name().as_deref() == Some("empty");
         self.stack.set_visible_child_name("document");
         if first {
+            self.add_area_actions();
             self.open_inspector();
+        }
+        if let Some(area) = &self.area {
+            area.clone().follow(editor);
         }
         // A document saved as an outline opens as one (DOC-16).
         if self.action_state("outline") {
@@ -1829,7 +1772,10 @@ impl DocumentWindow {
                 .change_action_state("ruler", &false.to_variant());
             self.show_rulers();
         }
-        if self.editor().is_some_and(|e| e.is_page_layout()) {
+        if self
+            .editor()
+            .is_some_and(|e| e.is_page_layout() && !e.is_spreadsheet())
+        {
             if !presentation {
                 self.actions
                     .change_action_state("ruler", &true.to_variant());
@@ -2034,9 +1980,12 @@ impl DocumentWindow {
             self.title
                 .set_subtitle(&path.as_deref().map(folder_of).unwrap_or_default());
             self.show_title(&format!("{edited}{name}"));
-            self.view
-                .access()
-                .update_property(&[gtk::accessible::Property::Label(&name)]);
+            // The canvas of a sheet has the name of the sheet.
+            if self.area.is_none() {
+                self.view
+                    .access()
+                    .update_property(&[gtk::accessible::Property::Label(&name)]);
+            }
             self.counted.set(Some(editor.main_statistics()));
             formatting::set_state(
                 &self.actions,
@@ -2056,19 +2005,14 @@ impl DocumentWindow {
             );
             self.show_count();
             self.show_position();
-        } else if self.shown_area().is_some() {
-            let edited = if self.needs_saving() { "• " } else { "" };
-            self.title.set_title(&format!("{edited}{name}"));
-            self.title
-                .set_subtitle(&path.as_deref().map(folder_of).unwrap_or_default());
-            self.show_title(&format!("{edited}{name}"));
         }
         self.show_review_bar();
         // A dialog over the window keeps the keys of editing, such as
         // Ctrl+A in a field, from reaching the document.
         let free = self.window().visible_dialog().is_none();
-        let has_document = editor.is_some() && free;
-        let modified = self.held().is_some_and(|d| d.is_modified());
+        // TODO(B-170): the commands of the objects on a sheet.
+        let has_document = editor.is_some() && free && self.area.is_none();
+        let modified = self.editor().is_some_and(|d| d.is_modified());
         for (action, enabled) in [
             (
                 "undo",
@@ -2083,7 +2027,7 @@ impl DocumentWindow {
                 self.route().has_file() && (modified || self.opened_kept.get()),
             ),
             ("versions", self.route().has_file()),
-            ("properties", free && self.held().is_some()),
+            ("properties", free && self.editor().is_some()),
         ] {
             self.enable(action, enabled);
         }
@@ -2096,11 +2040,19 @@ impl DocumentWindow {
         {
             self.enable(action, has_document);
         }
-        // Around an area, the panes, full screen and Duplicate work, and
-        // the document is saved when the app has files (SF-13 AC-9); the
-        // commands of the pages wait for their part of C1.
-        if self.shown_area().is_some() {
-            let shell = ["sidebar", "inspector", "fullscreen", "duplicate"];
+        // Around a sheet, the panes, the selection, full screen and
+        // Duplicate work, and the document is saved when the app has files
+        // (SF-13 AC-9).
+        if self.area.is_some() && editor.is_some() {
+            let shell = [
+                "sidebar",
+                "inspector",
+                "fullscreen",
+                "duplicate",
+                "deselect-all",
+                "zoom",
+                "zoom-to-selection",
+            ];
             let files = ["save", "save-as", "save-copy", "rename", "move-to"]
                 .into_iter()
                 .filter(|_| self.profile.files.is_some());
@@ -2115,7 +2067,7 @@ impl DocumentWindow {
         // A password is set, or changed and removed, in an app that saves
         // documents (W026); a locked document takes no Undo or Redo
         // (W027).
-        let saves = self.held().is_some() && free && self.profile.files.is_some();
+        let saves = self.editor().is_some() && free && self.profile.files.is_some();
         let protected = self.protection.borrow().is_some();
         self.enable("set-password", saves && !protected);
         self.enable("change-password", saves && protected);
@@ -2383,7 +2335,7 @@ impl DocumentWindow {
             let Some(this) = weak.upgrade() else {
                 return false;
             };
-            let Some(held) = this.held() else {
+            let Some(held) = this.editor() else {
                 return false;
             };
             if held.is_locked() {
@@ -2431,7 +2383,7 @@ impl DocumentWindow {
                 crate::password::Change::Set(protection) => Some(protection),
                 crate::password::Change::Remove => None,
             };
-            match this.held() {
+            match this.editor() {
                 Some(held) => held.note_changed_outside(),
                 None => this.refresh(),
             }
@@ -2440,7 +2392,7 @@ impl DocumentWindow {
 
     /// Locks the document against editing, or unlocks it (W027).
     fn set_locked(&self, locked: bool) {
-        let Some(held) = self.held() else { return };
+        let Some(held) = self.editor() else { return };
         if self.is_locked() != locked {
             held.set_locked(locked);
         }
@@ -2449,7 +2401,7 @@ impl DocumentWindow {
 
     /// Whether the document is locked against editing (W027).
     fn is_locked(&self) -> bool {
-        self.held().is_some_and(|d| d.is_locked())
+        self.editor().is_some_and(|d| d.is_locked())
     }
 
     /// Shows whether the document is locked: the banner, and Lock in the
@@ -2491,7 +2443,7 @@ impl DocumentWindow {
     /// Reduce File Size, which asks what is made smaller, and makes it so
     /// in this document or in a copy (W029, T031, S031).
     fn ask_reduce_file_size(self: &Rc<Self>) {
-        let (Some(held), Some(opener)) = (self.held(), self.profile.files) else {
+        let (Some(held), Some(opener)) = (self.editor(), self.profile.files) else {
             return;
         };
         let weak = Rc::downgrade(self);
@@ -2512,7 +2464,7 @@ impl DocumentWindow {
 
     /// Makes the media of the document smaller, as one change.
     fn reduce_this_file(self: &Rc<Self>, reduction: crate::reduce::Reduction) {
-        let Some(held) = self.held() else { return };
+        let Some(held) = self.editor() else { return };
         let weak = Rc::downgrade(self);
         crate::reduce::run(&self.window(), held.document(), reduction, move |changes| {
             let Some(this) = weak.upgrade() else { return };
@@ -2704,7 +2656,7 @@ impl DocumentWindow {
         named: &Path,
         as_final: bool,
     ) -> Option<(Document, Option<desk_render::DisplayList>)> {
-        let editor = self.held()?;
+        let editor = self.editor()?;
         let document = if as_final {
             match editor.document().final_copy() {
                 Ok(copy) => copy,
@@ -2858,7 +2810,7 @@ impl DocumentWindow {
     /// that Revert or a version restored does not lose them. Says whether
     /// nothing was lost.
     fn keep_changes_as_version(&self, path: &Path) -> bool {
-        if !self.held().is_some_and(|d| d.is_modified()) {
+        if !self.editor().is_some_and(|d| d.is_modified()) {
             return true;
         }
         let extension = path
@@ -2901,7 +2853,7 @@ impl DocumentWindow {
     /// Drops the recovery draft once the document read again holds no
     /// changes: a draft stays while a Revert or a restore failed.
     fn drop_draft_if_read_again(&self) {
-        if self.held().is_some_and(|d| !d.is_modified()) {
+        if self.editor().is_some_and(|d| !d.is_modified()) {
             self.drop_draft();
         }
     }
@@ -3118,7 +3070,7 @@ impl DocumentWindow {
         format: crate::TemplateFormat,
         path: &Path,
     ) -> Result<Vec<u8>, String> {
-        let editor = self.held().ok_or_else(|| tr("There is no document."))?;
+        let editor = self.editor().ok_or_else(|| tr("There is no document."))?;
         let pages = editor.saved_pages();
         let mut document = crate::fields::saved(editor.document(), &path.to_string_lossy());
         if self.area.is_none() {
@@ -3388,7 +3340,7 @@ impl DocumentWindow {
     /// Writes the recovery draft of the document, when it has changes
     /// that are not saved nor in the draft yet.
     fn keep_draft(&self) {
-        let (Some(opener), Some(held)) = (self.profile.files, self.held()) else {
+        let (Some(opener), Some(held)) = (self.profile.files, self.editor()) else {
             return;
         };
         // A document that saves itself needs no draft (DOC-11).
@@ -3487,7 +3439,7 @@ impl DocumentWindow {
         *self.path.borrow_mut() = Some(path.to_owned());
         self.saw_file(path);
         *self.name.borrow_mut() = display_name(path);
-        if let Some(editor) = self.held() {
+        if let Some(editor) = self.editor() {
             editor.set_file_name(&self.file());
             editor.refresh_fields();
             editor.mark_saved();
@@ -3806,16 +3758,6 @@ impl DocumentWindow {
 
     /// Opens a copy of the document, untitled, in a new window (DOC-14).
     fn duplicate(&self) {
-        // A copy of the document of an area opens in a new tab beside it,
-        // without a title (NDOC-11).
-        if let Some(area) = self.shown_area() {
-            let copy = Self::with_area(&self.frame(), self.profile, Some(area.duplicate()));
-            // A duplicate keeps the password (W026).
-            *copy.protection.borrow_mut() = self.protection.borrow().clone();
-            copy.show_area();
-            copy.show();
-            return;
-        }
         let (Some(editor), Some(app)) = (
             self.editor(),
             self.window()
@@ -4033,7 +3975,7 @@ impl DocumentWindow {
             }
             return;
         }
-        if !self.opened_kept.get() && !self.held().is_some_and(|d| d.is_modified()) {
+        if !self.opened_kept.get() && !self.editor().is_some_and(|d| d.is_modified()) {
             // The file is still as it was opened.
             self.load(opener, &path);
             return;
@@ -4614,7 +4556,7 @@ impl DocumentWindow {
             ("duplicate", |this| this.duplicate()),
             ("revert", Self::revert),
             ("properties", |this| {
-                let Some(held) = this.held() else { return };
+                let Some(held) = this.editor() else { return };
                 let document = held.document();
                 let change = move |metadata| {
                     let set = move |edit: &mut desk_model::Edit| edit.set_metadata(metadata);
@@ -5683,6 +5625,7 @@ impl DocumentWindow {
             if (modifiers == control || modifiers == shift)
                 && let Some(n) = style_key(key, keycode)
                 && let Some(editor) = &editor
+                && !editor.is_spreadsheet()
                 && let Some(style) = editor.styles().by_shortcut(n).map(desk_model::Style::id)
             {
                 editor.apply_style(style, modifiers == shift);
@@ -5697,13 +5640,14 @@ impl DocumentWindow {
             let mistake = editor.as_ref().and_then(|e| {
                 e.selected_mistake(preferences.check_spelling, preferences.proofread)
             });
-            // At the cursor when it is in sight, or at the middle of the
-            // visible area.
+            // At the cursor when it is in sight, or at the middle of what
+            // is selected or of the visible area.
             let area = this.view.area();
             let (width, height) = (f64::from(area.width()), f64::from(area.height()));
             let at = editor
                 .as_ref()
                 .and_then(|e| e.caret_on_area())
+                .or_else(|| this.selection_in_sight())
                 .filter(|&(x, y)| (0.0..=width).contains(&x) && (0.0..=height).contains(&y))
                 .unwrap_or((width / 2.0, height / 3.0));
             this.open_context_menu(mistake, at);
@@ -5713,10 +5657,19 @@ impl DocumentWindow {
         *self.context_popover.borrow_mut() = Some(popover);
     }
 
+    /// The middle of the part in sight of what is selected, on the area.
+    fn selection_in_sight(&self) -> Option<(f64, f64)> {
+        let (page, (x0, y0, x1, y1)) = self.view.selection_bounds()?;
+        let (left, top, right, bottom) = self.view.in_sight()?;
+        let x = f64::midpoint(x0.max(left), x1.min(right));
+        let y = f64::midpoint(y0.max(top), y1.min(bottom));
+        self.view.to_area(page, x, y)
+    }
+
     /// The names of the changes that Undo takes back and Redo brings
     /// back (D-093).
     fn history(&self) -> (Option<String>, Option<String>) {
-        let editor = self.held();
+        let editor = self.editor();
         (
             editor.as_ref().and_then(TextEditor::undo_name),
             editor.as_ref().and_then(TextEditor::redo_name),
@@ -5739,7 +5692,16 @@ impl DocumentWindow {
         let cells = editor
             .as_ref()
             .is_some_and(|e| e.selected_cells().is_some());
-        let menu = match ContextKind::of(&state, cells) {
+        let kind = ContextKind::of(&state, cells);
+        // An app has menus of its own around its document, such as that of
+        // a sheet with nothing selected.
+        let own = match (&self.area, &kind) {
+            (Some(area), ContextKind::Objects | ContextKind::Page) => {
+                area.menu(crate::app_area::Menu::Context)
+            }
+            _ => None,
+        };
+        let menu = match kind {
             ContextKind::Text => {
                 let menu = context_menu(self.profile, &self.inspector.text().styles_menu());
                 fill_guesses(&menu.guesses, mistake);
@@ -5754,7 +5716,7 @@ impl DocumentWindow {
             ContextKind::Objects => objects_menu(&state),
             ContextKind::Page => page_menu(self.profile),
         };
-        popover.set_menu_model(Some(&menu));
+        popover.set_menu_model(Some(&own.unwrap_or_else(|| menu.upcast())));
         popover.set_pointing_to(Some(&gdk::Rectangle::new(x as i32, y as i32, 1, 1)));
         popover.popup();
     }
