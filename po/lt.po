@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Desk\n"
 "Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
-"POT-Creation-Date: 2026-12-21 21:21+0000\n"
+"POT-Creation-Date: 2026-12-21 21:39+0000\n"
 "PO-Revision-Date: 2026-12-01 06:00+0000\n"
 "Last-Translator: Claude (machine translation, to be reviewed)\n"
 "Language-Team: Lithuanian\n"
@@ -24,18 +24,18 @@ msgid "OpenDocument Presentation"
 msgstr "OpenDocument pateiktis"
 
 #: crates/desk-slides/src/main.rs:41 crates/desk-tables/src/area.rs:184
-#: crates/desk-tables/src/area.rs:798 crates/desk-tables/src/canvas.rs:137
+#: crates/desk-tables/src/area.rs:802 crates/desk-tables/src/canvas.rs:137
 #: crates/desk-tables/src/inspector.rs:226
 #: crates/desk-tables/src/inspector.rs:247
-#: crates/desk-tables/src/inspector.rs:357 crates/desk-ui/src/inspector.rs:124
-#: crates/desk-writer/src/main.rs:214
+#: crates/desk-tables/src/inspector.rs:357 crates/desk-tables/src/main.rs:161
+#: crates/desk-ui/src/inspector.rs:124 crates/desk-writer/src/main.rs:214
 msgid "Sheet"
 msgstr "Lapas"
 
 #: crates/desk-slides/src/main.rs:41 crates/desk-tables/src/area.rs:184
-#: crates/desk-tables/src/area.rs:727 crates/desk-tables/src/area.rs:798
+#: crates/desk-tables/src/area.rs:731 crates/desk-tables/src/area.rs:802
 #: crates/desk-tables/src/inspector.rs:173
-#: crates/desk-tables/src/inspector.rs:355
+#: crates/desk-tables/src/inspector.rs:355 crates/desk-tables/src/main.rs:161
 #: crates/desk-ui/src/editing/tables.rs:246
 #: crates/desk-ui/src/formatting.rs:450 crates/desk-ui/src/inspector.rs:79
 #: crates/desk-ui/src/mail_merge.rs:258 crates/desk-ui/src/table_pane.rs:271
@@ -52,7 +52,7 @@ msgstr "Desk Slides atveria OpenDocument pateiktis (.odp)."
 msgid "Tables and Charts"
 msgstr "Lentelės ir diagramos"
 
-#: crates/desk-tables/src/area.rs:48 crates/desk-tables/src/area.rs:1079
+#: crates/desk-tables/src/area.rs:48 crates/desk-tables/src/area.rs:1083
 #: crates/desk-ui/src/table_pane.rs:414 crates/desk-ui/src/table_styles.rs:149
 msgid "Table Styles"
 msgstr "Lentelių stiliai"
@@ -106,7 +106,7 @@ msgstr "Apskaitos knyga"
 #: crates/desk-tables/src/area.rs:71 crates/desk-ui/src/color_popover.rs:43
 #: crates/desk-ui/src/object_styles_pane.rs:35
 #: crates/desk-ui/src/table_styles.rs:22
-#: crates/desk-ui/src/window/header.rs:601
+#: crates/desk-ui/src/window/header.rs:605
 msgid "Blue"
 msgstr "Mėlyna"
 
@@ -119,7 +119,7 @@ msgid "Blue Fill"
 msgstr "Mėlynas užpildas"
 
 #: crates/desk-tables/src/area.rs:213 crates/desk-ui/src/comments_page.rs:188
-#: crates/desk-ui/src/review_bar.rs:169 crates/desk-ui/src/window.rs:6738
+#: crates/desk-ui/src/review_bar.rs:169 crates/desk-ui/src/window.rs:6783
 msgid "No Comments"
 msgstr "Komentarų nėra"
 
@@ -143,29 +143,29 @@ msgstr "Formulių nėra"
 msgid "The formulas of the document show here, with their results."
 msgstr "Čia rodomos dokumento formulės su jų rezultatais."
 
-#: crates/desk-tables/src/area.rs:363
+#: crates/desk-tables/src/area.rs:367
 msgid "In “{sheet}”"
 msgstr "Lape „{sheet}“"
 
-#: crates/desk-tables/src/area.rs:618 crates/desk-ui/src/undo_names.rs:168
+#: crates/desk-tables/src/area.rs:622 crates/desk-ui/src/undo_names.rs:168
 msgid "Rename Table"
 msgstr "Pervardyti lentelę"
 
-#: crates/desk-tables/src/area.rs:628 crates/desk-ui/src/undo_names.rs:163
+#: crates/desk-tables/src/area.rs:632 crates/desk-ui/src/undo_names.rs:163
 msgid "Change Table"
 msgstr "Keisti lentelę"
 
-#: crates/desk-tables/src/area.rs:640 crates/desk-tables/src/area.rs:662
+#: crates/desk-tables/src/area.rs:644 crates/desk-tables/src/area.rs:666
 #: crates/desk-ui/src/undo_names.rs:167
 msgid "Rename Sheet"
 msgstr "Pervardyti lapą"
 
-#: crates/desk-tables/src/area.rs:650 crates/desk-tables/src/inspector.rs:144
+#: crates/desk-tables/src/area.rs:654 crates/desk-tables/src/inspector.rs:144
 #: crates/desk-ui/src/undo_names.rs:169
 msgid "Show Table Name"
 msgstr "Rodyti lentelės pavadinimą"
 
-#: crates/desk-tables/src/area.rs:667 crates/desk-tables/src/inspector.rs:140
+#: crates/desk-tables/src/area.rs:671 crates/desk-tables/src/inspector.rs:140
 #: crates/desk-tables/src/inspector.rs:223 crates/desk-ui/src/chart_pane.rs:532
 #: crates/desk-ui/src/custom_format.rs:110 crates/desk-ui/src/properties.rs:47
 #: crates/desk-ui/src/styles_drawer.rs:603
@@ -176,7 +176,7 @@ msgstr "Rodyti lentelės pavadinimą"
 msgid "Name"
 msgstr "Pavadinimas"
 
-#: crates/desk-tables/src/area.rs:669 crates/desk-ui/src/auto_numbers.rs:91
+#: crates/desk-tables/src/area.rs:673 crates/desk-ui/src/auto_numbers.rs:91
 #: crates/desk-ui/src/comments_page.rs:606
 #: crates/desk-ui/src/custom_format.rs:270
 #: crates/desk-ui/src/custom_format.rs:304 crates/desk-ui/src/editing.rs:5122
@@ -188,78 +188,78 @@ msgstr "Pavadinimas"
 #: crates/desk-ui/src/styles_drawer.rs:684
 #: crates/desk-ui/src/styles_drawer.rs:821
 #: crates/desk-ui/src/styles_drawer.rs:894 crates/desk-ui/src/thumbnails.rs:612
-#: crates/desk-ui/src/window.rs:2357 crates/desk-ui/src/window.rs:2436
-#: crates/desk-ui/src/window.rs:2484 crates/desk-ui/src/window.rs:2660
-#: crates/desk-ui/src/window.rs:2804 crates/desk-ui/src/window.rs:2843
-#: crates/desk-ui/src/window.rs:2895 crates/desk-ui/src/window.rs:3012
-#: crates/desk-ui/src/window.rs:3071 crates/desk-ui/src/window.rs:3447
-#: crates/desk-ui/src/window.rs:3589 crates/desk-ui/src/window.rs:3861
-#: crates/desk-ui/src/window.rs:4107 crates/desk-ui/src/window.rs:4154
-#: crates/desk-ui/src/window.rs:5660
+#: crates/desk-ui/src/window.rs:2394 crates/desk-ui/src/window.rs:2473
+#: crates/desk-ui/src/window.rs:2521 crates/desk-ui/src/window.rs:2703
+#: crates/desk-ui/src/window.rs:2847 crates/desk-ui/src/window.rs:2886
+#: crates/desk-ui/src/window.rs:2938 crates/desk-ui/src/window.rs:3055
+#: crates/desk-ui/src/window.rs:3114 crates/desk-ui/src/window.rs:3492
+#: crates/desk-ui/src/window.rs:3634 crates/desk-ui/src/window.rs:3906
+#: crates/desk-ui/src/window.rs:4152 crates/desk-ui/src/window.rs:4199
+#: crates/desk-ui/src/window.rs:5705
 #: crates/desk-ui/src/window/format_actions.rs:430
 #: crates/desk-ui/src/window/format_actions.rs:477
 #: crates/desk-ui/src/window/objects.rs:429
 msgid "_Cancel"
 msgstr "Atsisak_yti"
 
-#: crates/desk-tables/src/area.rs:670 crates/desk-ui/src/styles_drawer.rs:685
-#: crates/desk-ui/src/window.rs:3013
+#: crates/desk-tables/src/area.rs:674 crates/desk-ui/src/styles_drawer.rs:685
+#: crates/desk-ui/src/window.rs:3056
 #: crates/desk-ui/src/window/format_actions.rs:431
 #: crates/desk-ui/src/window/objects.rs:390
 #: crates/desk-ui/src/window/rename.rs:42
 msgid "_Rename"
 msgstr "_Pervardyti"
 
-#: crates/desk-tables/src/area.rs:688 crates/desk-ui/src/undo_names.rs:170
+#: crates/desk-tables/src/area.rs:692 crates/desk-ui/src/undo_names.rs:170
 msgid "Add Row Above"
 msgstr "Pridėti eilutę virš"
 
-#: crates/desk-tables/src/area.rs:689 crates/desk-ui/src/undo_names.rs:171
+#: crates/desk-tables/src/area.rs:693 crates/desk-ui/src/undo_names.rs:171
 msgid "Add Row Below"
 msgstr "Pridėti eilutę po"
 
-#: crates/desk-tables/src/area.rs:690 crates/desk-ui/src/undo_names.rs:172
+#: crates/desk-tables/src/area.rs:694 crates/desk-ui/src/undo_names.rs:172
 msgid "Add Column Before"
 msgstr "Pridėti stulpelį prieš"
 
-#: crates/desk-tables/src/area.rs:691 crates/desk-ui/src/undo_names.rs:173
+#: crates/desk-tables/src/area.rs:695 crates/desk-ui/src/undo_names.rs:173
 msgid "Add Column After"
 msgstr "Pridėti stulpelį po"
 
-#: crates/desk-tables/src/area.rs:731 crates/desk-ui/src/undo_names.rs:119
+#: crates/desk-tables/src/area.rs:735 crates/desk-ui/src/undo_names.rs:119
 msgid "Insert Table"
 msgstr "Įterpti lentelę"
 
-#: crates/desk-tables/src/area.rs:800 crates/desk-tables/src/bars.rs:348
+#: crates/desk-tables/src/area.rs:804 crates/desk-tables/src/bars.rs:348
 #: crates/desk-tables/src/bars.rs:351 crates/desk-ui/src/undo_names.rs:162
 msgid "Add Sheet"
 msgstr "Pridėti lapą"
 
-#: crates/desk-tables/src/area.rs:809
+#: crates/desk-tables/src/area.rs:813
 msgid "(copy)"
 msgstr "(kopija)"
 
-#: crates/desk-tables/src/area.rs:810 crates/desk-ui/src/undo_names.rs:165
+#: crates/desk-tables/src/area.rs:814 crates/desk-ui/src/undo_names.rs:165
 msgid "Duplicate Sheet"
 msgstr "Dubliuoti lapą"
 
-#: crates/desk-tables/src/area.rs:820 crates/desk-ui/src/undo_names.rs:164
+#: crates/desk-tables/src/area.rs:824 crates/desk-ui/src/undo_names.rs:164
 msgid "Delete Sheet"
 msgstr "Ištrinti lapą"
 
-#: crates/desk-tables/src/area.rs:838 crates/desk-ui/src/captured_pages.rs:51
+#: crates/desk-tables/src/area.rs:842 crates/desk-ui/src/captured_pages.rs:51
 #: crates/desk-ui/src/custom_format.rs:262 crates/desk-ui/src/fill_rows.rs:504
 #: crates/desk-ui/src/page_templates.rs:69
 #: crates/desk-ui/src/page_templates.rs:73 crates/desk-ui/src/undo_names.rs:44
-#: crates/desk-ui/src/window.rs:6526
+#: crates/desk-ui/src/window.rs:6571
 msgid "Delete"
 msgstr "Ištrinti"
 
-#: crates/desk-tables/src/area.rs:901 crates/desk-ui/src/undo_names.rs:166
+#: crates/desk-tables/src/area.rs:905 crates/desk-ui/src/undo_names.rs:166
 msgid "Move Sheet"
 msgstr "Perkelti lapą"
 
-#: crates/desk-tables/src/area.rs:946 crates/desk-ui/src/undo_names.rs:133
+#: crates/desk-tables/src/area.rs:950 crates/desk-ui/src/undo_names.rs:133
 msgid "Move"
 msgstr "Perkelti"
 
@@ -270,7 +270,7 @@ msgid "Number"
 msgstr "Skaičius"
 
 #: crates/desk-tables/src/bars.rs:46 crates/desk-tables/src/bars.rs:62
-#: crates/desk-tables/src/main.rs:134 crates/desk-ui/src/table_pane.rs:313
+#: crates/desk-tables/src/main.rs:140 crates/desk-ui/src/table_pane.rs:313
 #: crates/desk-ui/src/undo_names.rs:38
 msgid "Data Format"
 msgstr "Duomenų formatas"
@@ -285,7 +285,7 @@ msgstr "Daugiau dešimtainių"
 
 #: crates/desk-tables/src/bars.rs:64 crates/desk-ui/src/custom_format.rs:117
 #: crates/desk-ui/src/format_pane.rs:206 crates/desk-ui/src/inspector.rs:121
-#: crates/desk-ui/src/notes_pane.rs:142 crates/desk-ui/src/window.rs:4410
+#: crates/desk-ui/src/notes_pane.rs:142 crates/desk-ui/src/window.rs:4455
 msgid "Format"
 msgstr "Formatas"
 
@@ -663,156 +663,164 @@ msgstr "Informacija"
 msgid "Chart"
 msgstr "Diagrama"
 
-#: crates/desk-tables/src/main.rs:35
+#: crates/desk-tables/src/main.rs:41
 msgid "Show the formula list"
 msgstr "Rodyti formulių sąrašą"
 
-#: crates/desk-tables/src/main.rs:40
+#: crates/desk-tables/src/main.rs:46
 msgid "Formula _List"
 msgstr "Fo_rmulių sąrašas"
 
-#: crates/desk-tables/src/main.rs:43
+#: crates/desk-tables/src/main.rs:49
 msgid "Show the table styles in the sidebar"
 msgstr "Rodyti lentelių stilius šoninėje juostoje"
 
-#: crates/desk-tables/src/main.rs:48
+#: crates/desk-tables/src/main.rs:54
 msgid "_Table Styles"
 msgstr "Le_ntelių stiliai"
 
-#: crates/desk-tables/src/main.rs:50
+#: crates/desk-tables/src/main.rs:56
 msgid "Delete the table selected"
 msgstr "Ištrinti pažymėtą lentelę"
 
-#: crates/desk-tables/src/main.rs:56
+#: crates/desk-tables/src/main.rs:62
 msgid "Select the table, then nothing"
 msgstr "Pažymėti lentelę, tada nieko"
 
-#: crates/desk-tables/src/main.rs:63
+#: crates/desk-tables/src/main.rs:69
 #, fuzzy
 msgid "Previous sheet"
 msgstr "_Ankstesnis lapas"
 
-#: crates/desk-tables/src/main.rs:68
+#: crates/desk-tables/src/main.rs:74
 msgid "_Previous Sheet"
 msgstr "_Ankstesnis lapas"
 
-#: crates/desk-tables/src/main.rs:71
+#: crates/desk-tables/src/main.rs:77
 #, fuzzy
 msgid "Next sheet"
 msgstr "_Kitas lapas"
 
-#: crates/desk-tables/src/main.rs:76
+#: crates/desk-tables/src/main.rs:82
 msgid "_Next Sheet"
 msgstr "_Kitas lapas"
 
-#: crates/desk-tables/src/main.rs:78
+#: crates/desk-tables/src/main.rs:84
 msgid "Move to another cell"
 msgstr "Pereiti į kitą langelį"
 
-#: crates/desk-tables/src/main.rs:84
+#: crates/desk-tables/src/main.rs:90
 msgid "Next or previous cell in the row"
 msgstr "Kitas ar ankstesnis langelis eilutėje"
 
-#: crates/desk-tables/src/main.rs:90
+#: crates/desk-tables/src/main.rs:96
 msgid "Next cell in the column"
 msgstr "Kitas langelis stulpelyje"
 
-#: crates/desk-tables/src/main.rs:96
+#: crates/desk-tables/src/main.rs:102
 msgid "Select cells"
 msgstr "Žymėti langelius"
 
-#: crates/desk-tables/src/main.rs:104
+#: crates/desk-tables/src/main.rs:110
 msgid "Paste _Formula Results"
 msgstr "Įdėti _formulių rezultatus"
 
-#: crates/desk-tables/src/main.rs:107
+#: crates/desk-tables/src/main.rs:113
 msgid "Show _Highlighting Rules…"
 msgstr "Rod_yti spalvinimo taisykles…"
 
-#: crates/desk-tables/src/main.rs:109
+#: crates/desk-tables/src/main.rs:115
 msgid "S_heets"
 msgstr "La_pai"
 
-#: crates/desk-tables/src/main.rs:110
+#: crates/desk-tables/src/main.rs:116
 msgid "For_mula Bar"
 msgstr "_Formulių juosta"
 
-#: crates/desk-tables/src/main.rs:111
+#: crates/desk-tables/src/main.rs:117
 msgid "_Sheet"
 msgstr "_Lapas"
 
-#: crates/desk-tables/src/main.rs:112
+#: crates/desk-tables/src/main.rs:118
 msgid "_Duplicate Sheet"
 msgstr "_Dubliuoti lapą"
 
-#: crates/desk-tables/src/main.rs:113 crates/desk-ui/src/commands.rs:1050
+#: crates/desk-tables/src/main.rs:119 crates/desk-ui/src/commands.rs:1050
 msgid "Re_name…"
 msgstr "_Pervardyti…"
 
-#: crates/desk-tables/src/main.rs:114
+#: crates/desk-tables/src/main.rs:120
 msgid "Move _Left"
 msgstr "Perkelti _kairėn"
 
-#: crates/desk-tables/src/main.rs:115
+#: crates/desk-tables/src/main.rs:121
 msgid "Move _Right"
 msgstr "Perkelti _dešinėn"
 
-#: crates/desk-tables/src/main.rs:116 crates/desk-tables/src/main.rs:124
+#: crates/desk-tables/src/main.rs:122 crates/desk-tables/src/main.rs:130
 #: crates/desk-ui/src/commands.rs:842 crates/desk-ui/src/commands.rs:1288
 #: crates/desk-ui/src/custom_format.rs:305
 #: crates/desk-ui/src/shape_popover.rs:303 crates/desk-ui/src/templates.rs:516
-#: crates/desk-ui/src/thumbnails.rs:613 crates/desk-ui/src/window.rs:3072
-#: crates/desk-ui/src/window.rs:3862
+#: crates/desk-ui/src/thumbnails.rs:613 crates/desk-ui/src/window.rs:3115
+#: crates/desk-ui/src/window.rs:3907
 msgid "_Delete"
 msgstr "Iš_trinti"
 
-#: crates/desk-tables/src/main.rs:117
+#: crates/desk-tables/src/main.rs:123
 msgid "Move _Up"
 msgstr "Pe_rkelti aukštyn"
 
-#: crates/desk-tables/src/main.rs:118
+#: crates/desk-tables/src/main.rs:124
 msgid "Move Do_wn"
 msgstr "_Perkelti žemyn"
 
-#: crates/desk-tables/src/main.rs:121
+#: crates/desk-tables/src/main.rs:127
 msgid "Move to the _Previous Sheet"
 msgstr "Perkelti į _ankstesnį lapą"
 
-#: crates/desk-tables/src/main.rs:123
+#: crates/desk-tables/src/main.rs:129
 msgid "Move to the _Next Sheet"
 msgstr "Perkelti į _kitą lapą"
 
-#: crates/desk-tables/src/main.rs:125
+#: crates/desk-tables/src/main.rs:131
 msgid "Show Table _Name"
 msgstr "Rodyti lentelės _pavadinimą"
 
-#: crates/desk-tables/src/main.rs:126
+#: crates/desk-tables/src/main.rs:132
 msgid "Show in _Inspector"
 msgstr "_Rodyti inspektoriuje"
 
-#: crates/desk-tables/src/main.rs:127
+#: crates/desk-tables/src/main.rs:133
 msgid "_Wrap Text in Cell"
 msgstr "_Laužyti tekstą langelyje"
 
-#: crates/desk-tables/src/main.rs:128 crates/desk-ui/src/commands.rs:1179
+#: crates/desk-tables/src/main.rs:134 crates/desk-ui/src/commands.rs:1179
 msgid "_Merge Cells"
 msgstr "_Sujungti langelius"
 
-#: crates/desk-tables/src/main.rs:129
+#: crates/desk-tables/src/main.rs:135
 msgid "_Copy Style"
 msgstr "_Kopijuoti stilių"
 
-#: crates/desk-tables/src/main.rs:130
+#: crates/desk-tables/src/main.rs:136
 msgid "_Paste Style"
 msgstr "Į_dėti stilių"
 
-#: crates/desk-tables/src/main.rs:131
+#: crates/desk-tables/src/main.rs:137
 msgid "More _Functions…"
 msgstr "Daugiau _funkcijų…"
 
-#: crates/desk-tables/src/main.rs:135
+#: crates/desk-tables/src/main.rs:141
 msgid "_Function"
 msgstr "F_unkciją"
+
+#: crates/desk-tables/src/main.rs:146 crates/desk-tables/src/main.rs:148
+msgid "OpenDocument Spreadsheet"
+msgstr "OpenDocument skaičiuoklė"
+
+#: crates/desk-tables/src/main.rs:164
+msgid "Desk Tables opens OpenDocument spreadsheets (.ods)."
+msgstr "Desk Tables atveria OpenDocument skaičiuokles (.ods)."
 
 #: crates/desk-tables/src/menus.rs:36 crates/desk-ui/src/commands.rs:1310
 msgid "_Zoom"
@@ -820,7 +828,7 @@ msgstr "_Mastelis"
 
 #: crates/desk-tables/src/menus.rs:40 crates/desk-ui/src/window/header.rs:72
 #: crates/desk-ui/src/window/header.rs:74
-#: crates/desk-ui/src/window/header.rs:588
+#: crates/desk-ui/src/window/header.rs:592
 #: crates/desk-ui/src/window/slides.rs:275
 msgid "Sidebar"
 msgstr "Šoninė juosta"
@@ -1068,8 +1076,8 @@ msgstr ""
 "puslapius į šį dokumentą."
 
 #: crates/desk-ui/src/captured_pages.rs:30
-#: crates/desk-ui/src/page_templates.rs:32 crates/desk-ui/src/window.rs:2836
-#: crates/desk-ui/src/window.rs:3005
+#: crates/desk-ui/src/page_templates.rs:32 crates/desk-ui/src/window.rs:2879
+#: crates/desk-ui/src/window.rs:3048
 msgid "_Name"
 msgstr "Pava_dinimas"
 
@@ -1078,7 +1086,7 @@ msgid "Captured"
 msgstr "Užfiksuota"
 
 #: crates/desk-ui/src/captured_pages.rs:45
-#: crates/desk-ui/src/function_browser.rs:139 crates/desk-ui/src/window.rs:4386
+#: crates/desk-ui/src/function_browser.rs:139 crates/desk-ui/src/window.rs:4431
 #: crates/desk-ui/src/window/header.rs:91
 #: crates/desk-ui/src/window/header.rs:94
 msgid "Insert"
@@ -1088,8 +1096,8 @@ msgstr "Įterpti"
 #: crates/desk-ui/src/lib.rs:184 crates/desk-ui/src/page_templates.rs:106
 #: crates/desk-ui/src/replace_file.rs:97
 #: crates/desk-ui/src/styles_drawer.rs:560 crates/desk-ui/src/window.rs:569
-#: crates/desk-ui/src/window.rs:2504 crates/desk-ui/src/window.rs:3756
-#: crates/desk-ui/src/window.rs:5152
+#: crates/desk-ui/src/window.rs:2541 crates/desk-ui/src/window.rs:3801
+#: crates/desk-ui/src/window.rs:5197
 #: crates/desk-ui/src/window/format_actions.rs:452
 msgid "_Close"
 msgstr "_Užverti"
@@ -1807,36 +1815,36 @@ msgstr "{number} diagramos stilius"
 #: crates/desk-ui/src/color_popover.rs:47
 #: crates/desk-ui/src/object_styles_pane.rs:36
 #: crates/desk-ui/src/table_styles.rs:23
-#: crates/desk-ui/src/window/header.rs:600
+#: crates/desk-ui/src/window/header.rs:604
 msgid "Green"
 msgstr "Žalia"
 
 #: crates/desk-ui/src/color_popover.rs:51
 #: crates/desk-ui/src/object_styles_pane.rs:46
-#: crates/desk-ui/src/window/header.rs:599
+#: crates/desk-ui/src/window/header.rs:603
 msgid "Yellow"
 msgstr "Geltona"
 
 #: crates/desk-ui/src/color_popover.rs:55
 #: crates/desk-ui/src/object_styles_pane.rs:37
 #: crates/desk-ui/src/table_styles.rs:24
-#: crates/desk-ui/src/window/header.rs:605
+#: crates/desk-ui/src/window/header.rs:609
 msgid "Orange"
 msgstr "Oranžinė"
 
 #: crates/desk-ui/src/color_popover.rs:59
 #: crates/desk-ui/src/object_styles_pane.rs:43
-#: crates/desk-ui/src/window/header.rs:606
+#: crates/desk-ui/src/window/header.rs:610
 msgid "Red"
 msgstr "Raudona"
 
 #: crates/desk-ui/src/color_popover.rs:63
-#: crates/desk-ui/src/window/header.rs:603
+#: crates/desk-ui/src/window/header.rs:607
 msgid "Purple"
 msgstr "Violetinė"
 
 #: crates/desk-ui/src/color_popover.rs:67
-#: crates/desk-ui/src/window/header.rs:607
+#: crates/desk-ui/src/window/header.rs:611
 msgid "Brown"
 msgstr "Ruda"
 
@@ -1892,11 +1900,11 @@ msgstr "Atverti dokumentą"
 msgid "_Open…"
 msgstr "A_tverti…"
 
-#: crates/desk-ui/src/commands.rs:421 crates/desk-ui/src/window.rs:2766
+#: crates/desk-ui/src/commands.rs:421 crates/desk-ui/src/window.rs:2809
 msgid "Save"
 msgstr "Įrašyti"
 
-#: crates/desk-ui/src/commands.rs:421 crates/desk-ui/src/window.rs:4109
+#: crates/desk-ui/src/commands.rs:421 crates/desk-ui/src/window.rs:4154
 #: crates/desk-ui/src/window/objects.rs:348
 msgid "_Save"
 msgstr "Į_rašyti"
@@ -2084,7 +2092,7 @@ msgstr "Paieškos re_zultatai"
 msgid "Spelling and Grammar"
 msgstr "Rašyba ir gramatika"
 
-#: crates/desk-ui/src/commands.rs:621 crates/desk-ui/src/window.rs:6325
+#: crates/desk-ui/src/commands.rs:621 crates/desk-ui/src/window.rs:6370
 msgid "Spe_lling and Grammar"
 msgstr "Ra_šyba ir gramatika"
 
@@ -2171,7 +2179,7 @@ msgstr "Žy_mėti viską"
 msgid "Deselect all"
 msgstr "Atžymėti viską"
 
-#: crates/desk-ui/src/commands.rs:690 crates/desk-ui/src/window.rs:3554
+#: crates/desk-ui/src/commands.rs:690 crates/desk-ui/src/window.rs:3599
 msgid "_Deselect All"
 msgstr "Atžymėti _viską"
 
@@ -2997,11 +3005,11 @@ msgstr "Priimti keitim_ą"
 msgid "Re_ject Change"
 msgstr "_Atmesti keitimą"
 
-#: crates/desk-ui/src/commands.rs:1221 crates/desk-ui/src/window.rs:5662
+#: crates/desk-ui/src/commands.rs:1221 crates/desk-ui/src/window.rs:5707
 msgid "_Accept All Changes"
 msgstr "Priimti _visus keitimus"
 
-#: crates/desk-ui/src/commands.rs:1222 crates/desk-ui/src/window.rs:5661
+#: crates/desk-ui/src/commands.rs:1222 crates/desk-ui/src/window.rs:5706
 msgid "_Reject All Changes"
 msgstr "Atmesti v_isus keitimus"
 
@@ -3359,8 +3367,8 @@ msgstr "Komentaras"
 msgid "Select text and choose Comment to add one."
 msgstr "Pažymėkite tekstą ir pasirinkite „Komentaras“, kad jį pridėtumėte."
 
-#: crates/desk-ui/src/comments_page.rs:223 crates/desk-ui/src/window.rs:6339
-#: crates/desk-ui/src/window.rs:6434
+#: crates/desk-ui/src/comments_page.rs:223 crates/desk-ui/src/window.rs:6384
+#: crates/desk-ui/src/window.rs:6479
 msgid "_Add Comment"
 msgstr "Prid_ėti komentarą"
 
@@ -3589,7 +3597,7 @@ msgstr "Perkelti aukštyn"
 msgid "Move Down"
 msgstr "Perkelti žemyn"
 
-#: crates/desk-ui/src/custom_format.rs:271 crates/desk-ui/src/window.rs:2387
+#: crates/desk-ui/src/custom_format.rs:271 crates/desk-ui/src/window.rs:2424
 msgid "_OK"
 msgstr "_Gerai"
 
@@ -4576,7 +4584,7 @@ msgstr "EPUB knyga"
 msgid "Word document"
 msgstr "Word dokumentas"
 
-#: crates/desk-ui/src/export.rs:445 crates/desk-ui/src/window.rs:2799
+#: crates/desk-ui/src/export.rs:445 crates/desk-ui/src/window.rs:2842
 msgid "Save as Template"
 msgstr "Įrašyti kaip šabloną"
 
@@ -4584,18 +4592,18 @@ msgstr "Įrašyti kaip šabloną"
 msgid "Export to Word"
 msgstr "Eksportuoti į Word"
 
-#: crates/desk-ui/src/export.rs:777 crates/desk-ui/src/window.rs:3442
+#: crates/desk-ui/src/export.rs:777 crates/desk-ui/src/window.rs:3487
 msgid "Replace {name}?"
 msgstr "Pakeisti {name}?"
 
-#: crates/desk-ui/src/export.rs:779 crates/desk-ui/src/window.rs:3444
+#: crates/desk-ui/src/export.rs:779 crates/desk-ui/src/window.rs:3489
 msgid ""
 "A file with this name already exists. Replacing it overwrites its contents."
 msgstr ""
 "Failas tokiu pavadinimu jau yra. Jį pakeitus, jo turinys bus perrašytas."
 
 #: crates/desk-ui/src/export.rs:783 crates/desk-ui/src/find.rs:254
-#: crates/desk-ui/src/window.rs:2896 crates/desk-ui/src/window.rs:3448
+#: crates/desk-ui/src/window.rs:2939 crates/desk-ui/src/window.rs:3493
 msgid "_Replace"
 msgstr "_Pakeisti"
 
@@ -5114,7 +5122,7 @@ msgstr "Už teksto"
 
 #: crates/desk-ui/src/format_pane.rs:114
 #: crates/desk-ui/src/styles_drawer.rs:186
-#: crates/desk-ui/src/styles_drawer.rs:197 crates/desk-ui/src/window.rs:3511
+#: crates/desk-ui/src/styles_drawer.rs:197 crates/desk-ui/src/window.rs:3556
 msgid "Paragraph Styles"
 msgstr "Pastraipų stiliai"
 
@@ -5128,7 +5136,7 @@ msgstr "Iš naujo apibrėžti stilių pagal žymėjimą"
 
 #: crates/desk-ui/src/format_pane.rs:143
 #: crates/desk-ui/src/styles_drawer.rs:199
-#: crates/desk-ui/src/styles_drawer.rs:210 crates/desk-ui/src/window.rs:3512
+#: crates/desk-ui/src/styles_drawer.rs:210 crates/desk-ui/src/window.rs:3557
 msgid "Character Styles"
 msgstr "Simbolių stiliai"
 
@@ -5163,7 +5171,7 @@ msgstr "4 skiltys"
 
 #: crates/desk-ui/src/format_pane.rs:441 crates/desk-ui/src/format_pane.rs:468
 #: crates/desk-ui/src/format_pane.rs:471 crates/desk-ui/src/formatting.rs:342
-#: crates/desk-ui/src/window.rs:4411
+#: crates/desk-ui/src/window.rs:4456
 msgid "Arrange"
 msgstr "Išdėstymas"
 
@@ -5696,7 +5704,7 @@ msgid "3D Object"
 msgstr "Trimatis objektas"
 
 #: crates/desk-ui/src/inspector.rs:85 crates/desk-ui/src/window.rs:774
-#: crates/desk-ui/src/window.rs:4388 crates/desk-ui/src/window/slides.rs:356
+#: crates/desk-ui/src/window.rs:4433 crates/desk-ui/src/window/slides.rs:356
 msgid "Slide"
 msgstr "Skaidrė"
 
@@ -6263,9 +6271,9 @@ msgstr ""
 "Šriftas {requested} neįdiegtas, todėl naudojamas {used}; eilutės gali lūžti "
 "kitur."
 
-#: crates/desk-ui/src/lib.rs:909 crates/desk-ui/src/window.rs:1517
-#: crates/desk-ui/src/window.rs:2032 crates/desk-ui/src/window.rs:3333
-#: crates/desk-ui/src/window.rs:4493
+#: crates/desk-ui/src/lib.rs:909 crates/desk-ui/src/window.rs:1537
+#: crates/desk-ui/src/window.rs:1698 crates/desk-ui/src/window.rs:3376
+#: crates/desk-ui/src/window.rs:4538
 msgid "Untitled"
 msgstr "Be pavadinimo"
 
@@ -6283,8 +6291,8 @@ msgid ""
 "{app} closed unexpectedly. The changes to these documents were kept: {names}."
 msgstr "{app} netikėtai užsivėrė. Išlaikyti pakeitimai: {names}."
 
-#: crates/desk-ui/src/lib.rs:926 crates/desk-ui/src/window.rs:4108
-#: crates/desk-ui/src/window.rs:4155
+#: crates/desk-ui/src/lib.rs:926 crates/desk-ui/src/window.rs:4153
+#: crates/desk-ui/src/window.rs:4200
 msgid "_Discard"
 msgstr "_Išmesti"
 
@@ -6772,7 +6780,7 @@ msgid "Volume"
 msgstr "Garsumas"
 
 #: crates/desk-ui/src/media_pane.rs:108 crates/desk-ui/src/media_pane.rs:112
-#: crates/desk-ui/src/window.rs:4389 crates/desk-ui/src/window/slides.rs:242
+#: crates/desk-ui/src/window.rs:4434 crates/desk-ui/src/window/slides.rs:242
 #: crates/desk-ui/src/window/slides.rs:245
 msgid "Play"
 msgstr "Groti"
@@ -7178,7 +7186,7 @@ msgstr "Tema, {n} lygis"
 
 #: crates/desk-ui/src/outline_view.rs:733
 #: crates/desk-ui/src/shape_library.rs:53 crates/desk-ui/src/shortcuts.rs:18
-#: crates/desk-ui/src/window.rs:4417
+#: crates/desk-ui/src/window.rs:4462
 msgid "Objects"
 msgstr "Objektai"
 
@@ -7208,7 +7216,7 @@ msgstr "Dabartinio puslapio šablonas"
 
 #: crates/desk-ui/src/page_templates.rs:57 crates/desk-ui/src/undo_names.rs:71
 #: crates/desk-ui/src/window/header.rs:303
-#: crates/desk-ui/src/window/header.rs:625
+#: crates/desk-ui/src/window/header.rs:629
 msgid "Add Page"
 msgstr "Pridėti puslapį"
 
@@ -7446,7 +7454,7 @@ msgid "The levels, the sharpness and all the adjustments"
 msgstr "Lygiai, aštrumas ir visi koregavimai"
 
 #: crates/desk-ui/src/picture_pane.rs:158 crates/desk-ui/src/undo_names.rs:234
-#: crates/desk-ui/src/window.rs:2392
+#: crates/desk-ui/src/window.rs:2429
 msgid "Reduce File Size"
 msgstr "Sumažinti failo dydį"
 
@@ -7581,7 +7589,7 @@ msgid ""
 "Makes them smaller as they are inserted, as phones and tablets play them"
 msgstr "Įterpiant juos sumažina taip, kaip juos groja telefonai ir planšetės"
 
-#: crates/desk-ui/src/preferences.rs:901 crates/desk-ui/src/window.rs:4391
+#: crates/desk-ui/src/preferences.rs:901 crates/desk-ui/src/window.rs:4436
 msgid "View"
 msgstr "Rodinys"
 
@@ -7950,7 +7958,7 @@ msgstr "Pakeisti filmą ar garsą"
 msgid "Replace the 3D Object"
 msgstr "Pakeisti trimatį objektą"
 
-#: crates/desk-ui/src/replace_file.rs:90 crates/desk-ui/src/window.rs:1623
+#: crates/desk-ui/src/replace_file.rs:90 crates/desk-ui/src/window.rs:1643
 #: crates/desk-ui/src/window/objects.rs:282
 #: crates/desk-ui/src/window/objects.rs:315
 msgid "Cannot open {name}"
@@ -8178,7 +8186,7 @@ msgid "speech talk balloon"
 msgstr "kalba pokalbis debesėlis"
 
 #: crates/desk-ui/src/shape_library.rs:253
-#: crates/desk-ui/src/window/header.rs:718
+#: crates/desk-ui/src/window/header.rs:722
 msgid "_Line"
 msgstr "_Linija"
 
@@ -8667,7 +8675,7 @@ msgid "Styles"
 msgstr "Stiliai"
 
 #: crates/desk-ui/src/styles_drawer.rs:217
-#: crates/desk-ui/src/styles_drawer.rs:228 crates/desk-ui/src/window.rs:3513
+#: crates/desk-ui/src/styles_drawer.rs:228 crates/desk-ui/src/window.rs:3558
 msgid "List Styles"
 msgstr "Sąrašų stiliai"
 
@@ -8770,7 +8778,7 @@ msgstr "Nepavyksta pervardyti stiliaus"
 msgid "Cannot Delete the Style"
 msgstr "Nepavyksta ištrinti stiliaus"
 
-#: crates/desk-ui/src/styles_drawer.rs:733 crates/desk-ui/src/window.rs:3068
+#: crates/desk-ui/src/styles_drawer.rs:733 crates/desk-ui/src/window.rs:3111
 msgid "Delete “{name}”?"
 msgstr "Ištrinti „{name}“?"
 
@@ -8782,7 +8790,7 @@ msgstr ""
 "Stilius, kurį norite ištrinti, naudojamas dokumente. Pasirinkite stilių, "
 "kuris jį pakeis."
 
-#: crates/desk-ui/src/styles_drawer.rs:771 crates/desk-ui/src/window.rs:2890
+#: crates/desk-ui/src/styles_drawer.rs:771 crates/desk-ui/src/window.rs:2933
 msgid "Replace “{name}”?"
 msgstr "Pakeisti „{name}“?"
 
@@ -9085,11 +9093,11 @@ msgstr "{n} skaidrė"
 msgid "{slide}, skipped"
 msgstr "{slide}, praleista"
 
-#: crates/desk-ui/src/thumbnails.rs:581 crates/desk-ui/src/window.rs:3848
+#: crates/desk-ui/src/thumbnails.rs:581 crates/desk-ui/src/window.rs:3893
 msgid "Delete Page?"
 msgstr "Ištrinti puslapį?"
 
-#: crates/desk-ui/src/thumbnails.rs:583 crates/desk-ui/src/window.rs:3854
+#: crates/desk-ui/src/thumbnails.rs:583 crates/desk-ui/src/window.rs:3899
 msgid "Delete Pages?"
 msgstr "Ištrinti puslapius?"
 
@@ -9256,8 +9264,8 @@ msgstr "Laukas"
 msgid "Guides"
 msgstr "Gidai"
 
-#: crates/desk-ui/src/undo_names.rs:89 crates/desk-ui/src/window.rs:3471
-#: crates/desk-ui/src/window.rs:3500 crates/desk-ui/src/window.rs:3619
+#: crates/desk-ui/src/undo_names.rs:89 crates/desk-ui/src/window.rs:3516
+#: crates/desk-ui/src/window.rs:3545 crates/desk-ui/src/window.rs:3664
 msgid "Import Styles"
 msgstr "Importuoti stilius"
 
@@ -9719,11 +9727,11 @@ msgstr "Struktūra"
 msgid "Master Slides"
 msgstr "Skaidrių ruošiniai"
 
-#: crates/desk-ui/src/window.rs:1354
+#: crates/desk-ui/src/window.rs:1366
 msgid "Cannot Keep the Original of {name}"
 msgstr "Nepavyksta išlaikyti {name} originalo"
 
-#: crates/desk-ui/src/window.rs:1356
+#: crates/desk-ui/src/window.rs:1368
 msgid ""
 "Desk could not keep a copy of the file as it was opened, so it will not save "
 "over the file on its own. Choose Save to save the changes in a file."
@@ -9731,25 +9739,25 @@ msgstr ""
 "Desk negalėjo išlaikyti failo kopijos tokios, kokia buvo atverta, todėl pats "
 "jo neperrašys. Pasirinkite Įrašyti, kad įrašytumėte pakeitimus į failą."
 
-#: crates/desk-ui/src/window.rs:1419
+#: crates/desk-ui/src/window.rs:1439
 msgid "The save stopped before it ended."
 msgstr "Įrašymas sustojo nepasibaigęs."
 
-#: crates/desk-ui/src/window.rs:1456 crates/desk-ui/src/window.rs:2561
-#: crates/desk-ui/src/window.rs:2584 crates/desk-ui/src/window.rs:2924
-#: crates/desk-ui/src/window.rs:2957 crates/desk-ui/src/window.rs:3109
+#: crates/desk-ui/src/window.rs:1476 crates/desk-ui/src/window.rs:2604
+#: crates/desk-ui/src/window.rs:2627 crates/desk-ui/src/window.rs:2967
+#: crates/desk-ui/src/window.rs:3000 crates/desk-ui/src/window.rs:3152
 msgid "Cannot save {name}"
 msgstr "Nepavyksta įrašyti {name}"
 
-#: crates/desk-ui/src/window.rs:2170
+#: crates/desk-ui/src/window.rs:2207
 msgid "Edit Page Template: {name}"
 msgstr "Taisyti puslapio šabloną: {name}"
 
-#: crates/desk-ui/src/window.rs:2352
+#: crates/desk-ui/src/window.rs:2389
 msgid "Convert to Page Layout?"
 msgstr "Paversti puslapių maketu?"
 
-#: crates/desk-ui/src/window.rs:2354
+#: crates/desk-ui/src/window.rs:2391
 msgid ""
 "The text of the body and the objects in its lines are removed. Objects that "
 "move with the text stay where they are, fixed on their pages."
@@ -9757,78 +9765,78 @@ msgstr ""
 "Dokumento tekstas ir jo eilutėse esantys objektai pašalinami. Objektai, "
 "kurie juda su tekstu, lieka savo vietose, pritvirtinti prie savo puslapių."
 
-#: crates/desk-ui/src/window.rs:2358
+#: crates/desk-ui/src/window.rs:2395
 msgid "_Convert"
 msgstr "_Paversti"
 
-#: crates/desk-ui/src/window.rs:2382
+#: crates/desk-ui/src/window.rs:2419
 msgid "Nothing to Reduce"
 msgstr "Nėra ką sumažinti"
 
-#: crates/desk-ui/src/window.rs:2384
+#: crates/desk-ui/src/window.rs:2421
 msgid ""
 "The document has no images, movies or audio whose file size can be reduced."
 msgstr ""
 "Dokumente nėra paveikslėlių, filmų ar garso, kurių failų dydį būtų galima "
 "sumažinti."
 
-#: crates/desk-ui/src/window.rs:2394
+#: crates/desk-ui/src/window.rs:2431
 msgid "Images, movies and audio are made smaller; Undo brings them back."
 msgstr "Paveikslėliai, filmai ir garsas sumažinami; Atšaukti juos grąžina."
 
-#: crates/desk-ui/src/window.rs:2402
+#: crates/desk-ui/src/window.rs:2439
 msgid "Reduce Large _Images"
 msgstr "Sumažinti didelius _paveikslėlius"
 
-#: crates/desk-ui/src/window.rs:2403
+#: crates/desk-ui/src/window.rs:2440
 msgid "No larger than they show on the page"
 msgstr "Ne didesnius, nei jie rodomi puslapyje"
 
-#: crates/desk-ui/src/window.rs:2409
+#: crates/desk-ui/src/window.rs:2446
 msgid "Remove _Trimmed Portions of Movies and Audio"
 msgstr "Pašalinti _apkarpytas filmų ir garso dalis"
 
-#: crates/desk-ui/src/window.rs:2415
+#: crates/desk-ui/src/window.rs:2452
 msgid "HD 1080p"
 msgstr "HD 1080p"
 
-#: crates/desk-ui/src/window.rs:2415
+#: crates/desk-ui/src/window.rs:2452
 msgid "HD 720p"
 msgstr "HD 720p"
 
-#: crates/desk-ui/src/window.rs:2415
+#: crates/desk-ui/src/window.rs:2452
 msgid "Keep Current"
 msgstr "Palikti dabartinę"
 
-#: crates/desk-ui/src/window.rs:2419
+#: crates/desk-ui/src/window.rs:2456
 msgid "_Movie Quality"
 msgstr "_Filmų kokybė"
 
-#: crates/desk-ui/src/window.rs:2425
+#: crates/desk-ui/src/window.rs:2462
 msgid "Convert to _HEVC When Possible"
 msgstr "Kai įmanoma, konvertuoti į _HEVC"
 
-#: crates/desk-ui/src/window.rs:2426
+#: crates/desk-ui/src/window.rs:2463
 msgid "Smaller movies, which older devices may not play"
 msgstr "Mažesni filmai, kurių senesni įrenginiai gali negroti"
 
-#: crates/desk-ui/src/window.rs:2437
+#: crates/desk-ui/src/window.rs:2474
 msgid "_Reduce"
 msgstr "_Sumažinti"
 
-#: crates/desk-ui/src/window.rs:2464
+#: crates/desk-ui/src/window.rs:2501
 msgid "Nothing could be made smaller"
 msgstr "Nieko nepavyko sumažinti"
 
-#: crates/desk-ui/src/window.rs:2466
+#: crates/desk-ui/src/window.rs:2503
 msgid "File size reduced"
 msgstr "Failo dydis sumažintas"
 
-#: crates/desk-ui/src/window.rs:2479
+#: crates/desk-ui/src/window.rs:2516
 msgid "Edit Page Templates?"
 msgstr "Taisyti puslapių šablonus?"
 
-#: crates/desk-ui/src/window.rs:2481
+#: crates/desk-ui/src/window.rs:2518
 msgid ""
 "A change to a page template changes every page that uses it; the pages keep "
 "what their placeholders hold. Click Done when you finish."
@@ -9836,19 +9844,19 @@ msgstr ""
 "Puslapio šablono pakeitimas pakeičia kiekvieną jį naudojantį puslapį; "
 "puslapiai išlaiko tai, ką turi jų vietaženkliai. Baigę spustelėkite Atlikta."
 
-#: crates/desk-ui/src/window.rs:2485
+#: crates/desk-ui/src/window.rs:2522
 msgid "_Edit Templates"
 msgstr "_Taisyti šablonus"
 
-#: crates/desk-ui/src/window.rs:2639
+#: crates/desk-ui/src/window.rs:2682
 msgid "Cannot Keep the Version"
 msgstr "Nepavyksta išlaikyti versijos"
 
-#: crates/desk-ui/src/window.rs:2655
+#: crates/desk-ui/src/window.rs:2698
 msgid "Save Over “{name}”?"
 msgstr "Perrašyti „{name}“?"
 
-#: crates/desk-ui/src/window.rs:2657
+#: crates/desk-ui/src/window.rs:2700
 msgid ""
 "Desk did not read everything in this file, as Document Warnings lists. "
 "Saving over it leaves out what Desk did not read. The file as it was opened "
@@ -9858,98 +9866,98 @@ msgstr ""
 "Perrašius praleidžiama tai, ko Desk neperskaitė. Failas, koks buvo atvertas, "
 "lieka tarp jo versijų."
 
-#: crates/desk-ui/src/window.rs:2661 crates/desk-ui/src/window.rs:4157
+#: crates/desk-ui/src/window.rs:2704 crates/desk-ui/src/window.rs:4202
 msgid "Save as _New File"
 msgstr "Įrašyti kaip _naują failą"
 
-#: crates/desk-ui/src/window.rs:2662 crates/desk-ui/src/window.rs:4156
+#: crates/desk-ui/src/window.rs:2705 crates/desk-ui/src/window.rs:4201
 msgid "Save _Over"
 msgstr "_Perrašyti"
 
-#: crates/desk-ui/src/window.rs:2726
+#: crates/desk-ui/src/window.rs:2769
 msgid "Cannot Keep the Changes"
 msgstr "Nepavyksta išlaikyti pakeitimų"
 
-#: crates/desk-ui/src/window.rs:2782
+#: crates/desk-ui/src/window.rs:2825
 msgid "Save a Copy"
 msgstr "Įrašyti kopiją"
 
-#: crates/desk-ui/src/window.rs:2801
+#: crates/desk-ui/src/window.rs:2844
 msgid "Add the template to the template chooser, or save it as a file."
 msgstr ""
 "Pridėkite šabloną prie šablonų parinkiklio arba įrašykite jį kaip failą."
 
-#: crates/desk-ui/src/window.rs:2805
+#: crates/desk-ui/src/window.rs:2848
 msgid "_Save…"
 msgstr "Į_rašyti…"
 
-#: crates/desk-ui/src/window.rs:2806
+#: crates/desk-ui/src/window.rs:2849
 msgid "_Add to Template Chooser"
 msgstr "_Pridėti prie šablonų parinkiklio"
 
-#: crates/desk-ui/src/window.rs:2826
+#: crates/desk-ui/src/window.rs:2869
 msgid "Add to Template Chooser"
 msgstr "Pridėti prie šablonų parinkiklio"
 
-#: crates/desk-ui/src/window.rs:2828
+#: crates/desk-ui/src/window.rs:2871
 msgid "The template shows in My Templates of the template chooser."
 msgstr "Šablonas rodomas šablonų parinkiklio skiltyje „Mano šablonai“."
 
-#: crates/desk-ui/src/window.rs:2844
+#: crates/desk-ui/src/window.rs:2887
 msgid "_Add"
 msgstr "_Pridėti"
 
-#: crates/desk-ui/src/window.rs:2892
+#: crates/desk-ui/src/window.rs:2935
 msgid "My Templates has a template of this name. Replacing it writes over it."
 msgstr ""
 "„Mano šablonai“ jau turi tokio pavadinimo šabloną. Pakeitus jis bus "
 "perrašytas."
 
-#: crates/desk-ui/src/window.rs:2922
+#: crates/desk-ui/src/window.rs:2965
 msgid "Added “{name}” to My Templates"
 msgstr "„{name}“ pridėtas prie „Mano šablonai“"
 
-#: crates/desk-ui/src/window.rs:2954
+#: crates/desk-ui/src/window.rs:2997
 msgid "Saved {name}"
 msgstr "Įrašyta: {name}"
 
-#: crates/desk-ui/src/window.rs:2974
+#: crates/desk-ui/src/window.rs:3017
 msgid "There is no document."
 msgstr "Dokumento nėra."
 
-#: crates/desk-ui/src/window.rs:2997
+#: crates/desk-ui/src/window.rs:3040
 msgid "Rename Template"
 msgstr "Pervardyti šabloną"
 
-#: crates/desk-ui/src/window.rs:2998
+#: crates/desk-ui/src/window.rs:3041
 msgid "Rename “{name}” in My Templates."
 msgstr "Pervardykite „{name}“ skiltyje „Mano šablonai“."
 
-#: crates/desk-ui/src/window.rs:3044 crates/desk-ui/src/window.rs:3048
+#: crates/desk-ui/src/window.rs:3087 crates/desk-ui/src/window.rs:3091
 msgid "Cannot rename {name}"
 msgstr "Nepavyksta pervardyti {name}"
 
-#: crates/desk-ui/src/window.rs:3045
+#: crates/desk-ui/src/window.rs:3088
 msgid "My Templates has a template of this name."
 msgstr "„Mano šablonai“ jau turi tokio pavadinimo šabloną."
 
-#: crates/desk-ui/src/window.rs:3069
+#: crates/desk-ui/src/window.rs:3112
 msgid "The template goes to the trash."
 msgstr "Šablonas perkeliamas į šiukšlinę."
 
-#: crates/desk-ui/src/window.rs:3085
+#: crates/desk-ui/src/window.rs:3128
 msgid "Cannot delete {name}"
 msgstr "Nepavyksta ištrinti {name}"
 
-#: crates/desk-ui/src/window.rs:3100
+#: crates/desk-ui/src/window.rs:3143
 msgid "{name} (Final)"
 msgstr "{name} (galutinė)"
 
-#: crates/desk-ui/src/window.rs:3101
+#: crates/desk-ui/src/window.rs:3144
 msgid "Save a Copy as Final"
 msgstr "Įrašyti kopiją kaip galutinę"
 
-#: crates/desk-ui/src/window.rs:3110
+#: crates/desk-ui/src/window.rs:3153
 msgid ""
 "A copy as final cannot replace the document it is made from. Choose another "
 "name or folder."
@@ -9957,101 +9965,101 @@ msgstr ""
 "Galutinė kopija negali pakeisti dokumento, iš kurio ji sukurta. Pasirinkite "
 "kitą pavadinimą ar aplanką."
 
-#: crates/desk-ui/src/window.rs:3145 crates/desk-ui/src/window.rs:3180
-#: crates/desk-ui/src/window.rs:3238
+#: crates/desk-ui/src/window.rs:3188 crates/desk-ui/src/window.rs:3223
+#: crates/desk-ui/src/window.rs:3281
 msgid "Exported {name}"
 msgstr "Eksportuota: {name}"
 
-#: crates/desk-ui/src/window.rs:3148 crates/desk-ui/src/window.rs:3183
-#: crates/desk-ui/src/window.rs:3241
+#: crates/desk-ui/src/window.rs:3191 crates/desk-ui/src/window.rs:3226
+#: crates/desk-ui/src/window.rs:3284
 msgid "Cannot export {name}"
 msgstr "Nepavyksta eksportuoti {name}"
 
-#: crates/desk-ui/src/window.rs:3257
+#: crates/desk-ui/src/window.rs:3300
 msgid "Cannot print the document"
 msgstr "Nepavyksta spausdinti dokumento"
 
-#: crates/desk-ui/src/window.rs:3337
+#: crates/desk-ui/src/window.rs:3380
 msgid "{name} (recovered)"
 msgstr "{name} (atkurtas)"
 
-#: crates/desk-ui/src/window.rs:3501
+#: crates/desk-ui/src/window.rs:3546
 msgid "Choose the styles of “{name}” to import."
 msgstr "Pasirinkite „{name}“ stilius, kuriuos importuoti."
 
-#: crates/desk-ui/src/window.rs:3550
+#: crates/desk-ui/src/window.rs:3595
 msgid "_Select All"
 msgstr "Žymė_ti viską"
 
-#: crates/desk-ui/src/window.rs:3573
+#: crates/desk-ui/src/window.rs:3618
 msgid "Replace Duplicates"
 msgstr "Pakeisti dublikatus"
 
-#: crates/desk-ui/src/window.rs:3574
+#: crates/desk-ui/src/window.rs:3619
 msgid "Styles with the same names take the imported ones"
 msgstr "Tokiais pat pavadinimais pavadintus stilius pakeičia importuotieji"
 
-#: crates/desk-ui/src/window.rs:3590
+#: crates/desk-ui/src/window.rs:3635
 msgid "_Import"
 msgstr "_Importuoti"
 
-#: crates/desk-ui/src/window.rs:3622
+#: crates/desk-ui/src/window.rs:3667
 msgid "Cannot Import the Styles"
 msgstr "Nepavyksta importuoti stilių"
 
-#: crates/desk-ui/src/window.rs:3651
+#: crates/desk-ui/src/window.rs:3696
 msgid "Cannot Follow Link"
 msgstr "Nepavyksta eiti saitu"
 
-#: crates/desk-ui/src/window.rs:3652
+#: crates/desk-ui/src/window.rs:3697
 msgid "Save this document first: the link names a file from its folder."
 msgstr "Pirma įrašykite šį dokumentą: saitas nurodo failą iš jo aplanko."
 
-#: crates/desk-ui/src/window.rs:3747
+#: crates/desk-ui/src/window.rs:3792
 msgid "Merged Document"
 msgstr "Sulietas dokumentas"
 
-#: crates/desk-ui/src/window.rs:3753
+#: crates/desk-ui/src/window.rs:3798
 msgid "Cannot Merge"
 msgstr "Nepavyksta sulieti"
 
-#: crates/desk-ui/src/window.rs:3808
+#: crates/desk-ui/src/window.rs:3853
 msgid "Some content is hidden in Screen View"
 msgstr "Ekrano rodinyje dalis turinio paslėpta"
 
-#: crates/desk-ui/src/window.rs:3810
+#: crates/desk-ui/src/window.rs:3855
 msgid "Screen View is on"
 msgstr "Ekrano rodinys įjungtas"
 
-#: crates/desk-ui/src/window.rs:3816
+#: crates/desk-ui/src/window.rs:3861
 msgid "Screen View is off"
 msgstr "Ekrano rodinys išjungtas"
 
-#: crates/desk-ui/src/window.rs:3849
+#: crates/desk-ui/src/window.rs:3894
 msgid "Everything on page {n} will be deleted."
 msgstr "Viskas {n} puslapyje bus ištrinta."
 
-#: crates/desk-ui/src/window.rs:3855
+#: crates/desk-ui/src/window.rs:3900
 msgid "Pages {first} to {last}, the section of this page, will be deleted."
 msgstr "Bus ištrinti puslapiai nuo {first} iki {last} – šio puslapio sekcija."
 
-#: crates/desk-ui/src/window.rs:3919
+#: crates/desk-ui/src/window.rs:3964
 msgid "Cannot Revert"
 msgstr "Nepavyksta grąžinti"
 
-#: crates/desk-ui/src/window.rs:3920
+#: crates/desk-ui/src/window.rs:3965
 msgid "The version of the document as it was opened is no longer kept."
 msgstr "Dokumento versija, kokia buvo atverta, nebelaikoma."
 
-#: crates/desk-ui/src/window.rs:4007 crates/desk-ui/src/window.rs:4038
+#: crates/desk-ui/src/window.rs:4052 crates/desk-ui/src/window.rs:4083
 msgid "Cannot Restore the Version"
 msgstr "Nepavyksta atkurti versijos"
 
-#: crates/desk-ui/src/window.rs:4101 crates/desk-ui/src/window.rs:4148
+#: crates/desk-ui/src/window.rs:4146 crates/desk-ui/src/window.rs:4193
 msgid "Save Changes?"
 msgstr "Įrašyti pakeitimus?"
 
-#: crates/desk-ui/src/window.rs:4103
+#: crates/desk-ui/src/window.rs:4148
 msgid ""
 "“{name}” contains unsaved changes. Changes which are not saved will be "
 "permanently lost."
@@ -10059,7 +10067,7 @@ msgstr ""
 "„{name}“ yra neįrašytų pakeitimų. Neįrašyti pakeitimai bus negrįžtamai "
 "prarasti."
 
-#: crates/desk-ui/src/window.rs:4150
+#: crates/desk-ui/src/window.rs:4195
 msgid ""
 "“{name}” contains unsaved changes. Desk did not read everything in this "
 "file, as Document Warnings lists: saving over it leaves out what Desk did "
@@ -10069,66 +10077,66 @@ msgstr ""
 "nurodyta Dokumento įspėjimuose: perrašius praleidžiama tai, ko Desk "
 "neperskaitė, o įrašius kaip naują failą failas lieka koks yra."
 
-#: crates/desk-ui/src/window.rs:4406 crates/desk-ui/src/window.rs:4407
+#: crates/desk-ui/src/window.rs:4451 crates/desk-ui/src/window.rs:4452
 #: crates/desk-ui/src/window/header.rs:137
 #: crates/desk-ui/src/window/header.rs:148
 msgid "Main Menu"
 msgstr "Pagrindinis meniu"
 
-#: crates/desk-ui/src/window.rs:4408 crates/desk-ui/src/window.rs:4409
+#: crates/desk-ui/src/window.rs:4453 crates/desk-ui/src/window.rs:4454
 msgid "Edit"
 msgstr "Taisa"
 
-#: crates/desk-ui/src/window.rs:5149
+#: crates/desk-ui/src/window.rs:5194
 msgid "No Card of Your Own"
 msgstr "Nėra jūsų kortelės"
 
-#: crates/desk-ui/src/window.rs:5150
+#: crates/desk-ui/src/window.rs:5195
 msgid "Contacts has no card with your name."
 msgstr "Kontaktuose nėra kortelės su jūsų vardu."
 
-#: crates/desk-ui/src/window.rs:5655
+#: crates/desk-ui/src/window.rs:5700
 msgid "Turn Off Change Tracking"
 msgstr "Išjungti keitimų sekimą"
 
-#: crates/desk-ui/src/window.rs:5657
+#: crates/desk-ui/src/window.rs:5702
 msgid "To turn off change tracking, you must accept or reject all changes."
 msgstr ""
 "Norėdami išjungti keitimų sekimą, turite priimti arba atmesti visus keitimus."
 
-#: crates/desk-ui/src/window.rs:6323
+#: crates/desk-ui/src/window.rs:6368
 msgid "_Look Up"
 msgstr ""
 
-#: crates/desk-ui/src/window.rs:6326
+#: crates/desk-ui/src/window.rs:6371
 msgid "Su_bstitutions"
 msgstr "_Pakeitimai"
 
-#: crates/desk-ui/src/window.rs:6330 crates/desk-ui/src/window.rs:6467
+#: crates/desk-ui/src/window.rs:6375 crates/desk-ui/src/window.rs:6512
 msgid "Add _Link…"
 msgstr ""
 
-#: crates/desk-ui/src/window.rs:6335
+#: crates/desk-ui/src/window.rs:6380
 msgid "Add _Bookmark"
 msgstr ""
 
-#: crates/desk-ui/src/window.rs:6349
+#: crates/desk-ui/src/window.rs:6394
 msgid "_Font"
 msgstr "Š_riftas"
 
-#: crates/desk-ui/src/window.rs:6423
+#: crates/desk-ui/src/window.rs:6468
 msgid "Auto_fill Cells"
 msgstr "Automatiškai _užpildyti langelius"
 
-#: crates/desk-ui/src/window.rs:6710
+#: crates/desk-ui/src/window.rs:6755
 msgid "{name} copy"
 msgstr "{name} kopija"
 
-#: crates/desk-ui/src/window.rs:6739
+#: crates/desk-ui/src/window.rs:6784
 msgid "The comments of the document show here."
 msgstr "Čia rodomi dokumento komentarai."
 
-#: crates/desk-ui/src/window.rs:6834
+#: crates/desk-ui/src/window.rs:6879
 msgid "Show _Spelling and Grammar"
 msgstr "Rodyti rašybą _ir gramatiką"
 
@@ -10181,61 +10189,61 @@ msgstr "_Eksportuoti į"
 msgid "_View"
 msgstr "_Rodinys"
 
-#: crates/desk-ui/src/window/header.rs:530
+#: crates/desk-ui/src/window/header.rs:534
 msgid "_Markup"
 msgstr "Ž_ymėjimas"
 
-#: crates/desk-ui/src/window/header.rs:531
+#: crates/desk-ui/src/window/header.rs:535
 msgid "Markup _Without Deletions"
 msgstr "Žymėjimas _be ištrynimų"
 
-#: crates/desk-ui/src/window/header.rs:532
+#: crates/desk-ui/src/window/header.rs:536
 msgid "_Final"
 msgstr "Ga_lutinis"
 
-#: crates/desk-ui/src/window/header.rs:581
+#: crates/desk-ui/src/window/header.rs:585
 msgid "Te_xt Size"
 msgstr "Teksto _dydis"
 
-#: crates/desk-ui/src/window/header.rs:602
+#: crates/desk-ui/src/window/header.rs:606
 msgid "Pink"
 msgstr "Rožinė"
 
-#: crates/desk-ui/src/window/header.rs:604
+#: crates/desk-ui/src/window/header.rs:608
 msgid "Teal"
 msgstr "Žalsvai mėlyna"
 
-#: crates/desk-ui/src/window/header.rs:608
+#: crates/desk-ui/src/window/header.rs:612
 msgid "Gray Blue"
 msgstr "Pilkai mėlyna"
 
-#: crates/desk-ui/src/window/header.rs:663
+#: crates/desk-ui/src/window/header.rs:667
 msgid "_Break"
 msgstr "_Lūžis"
 
-#: crates/desk-ui/src/window/header.rs:664
+#: crates/desk-ui/src/window/header.rs:668
 #: crates/desk-ui/src/window/slides.rs:323
 msgid "_Field"
 msgstr "La_ukas"
 
-#: crates/desk-ui/src/window/header.rs:681
+#: crates/desk-ui/src/window/header.rs:685
 msgid "_Document"
 msgstr "_Dokumentas"
 
-#: crates/desk-ui/src/window/header.rs:682
+#: crates/desk-ui/src/window/header.rs:686
 msgid "_Section"
 msgstr "_Sekcija"
 
-#: crates/desk-ui/src/window/header.rs:683
+#: crates/desk-ui/src/window/header.rs:687
 msgid "To _Next Occurrence"
 msgstr "Iki _kito pasikartojimo"
 
-#: crates/desk-ui/src/window/header.rs:698
+#: crates/desk-ui/src/window/header.rs:702
 #: crates/desk-ui/src/window/slides.rs:329
 msgid "C_hoose…"
 msgstr "P_asirinkti…"
 
-#: crates/desk-ui/src/window/header.rs:741
+#: crates/desk-ui/src/window/header.rs:745
 msgid "Choose _File…"
 msgstr "Pasirinkti _failą…"
 

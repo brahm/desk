@@ -466,7 +466,11 @@ pub(crate) type Filters = &'static [(&'static str, &'static [&'static str])];
 /// made again each time the main menu opens.
 pub(super) fn recent_menu(filters: Filters) -> gio::Menu {
     let menu = gio::Menu::new();
-    fill_recent(&menu, filters);
+    // The checks of the menus build them without GTK, which the recent
+    // documents need.
+    if gtk::is_initialized_main_thread() {
+        fill_recent(&menu, filters);
+    }
     menu
 }
 

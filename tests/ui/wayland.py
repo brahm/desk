@@ -16,6 +16,7 @@ its own compositor, Sway without a screen, and types with wtype, which
 sends the keys through a virtual keyboard of Wayland.
 """
 
+import json
 import os
 import shutil
 import subprocess
@@ -151,6 +152,24 @@ def dead_keys(work):
         stop(writer, sway)
 
 
+def in_full_screen(env):
+    """Whether Sway has a window in full screen. The button that leaves it
+    is no sign: it slides away with the header bar at once."""
+    socket = next(Path(env["XDG_RUNTIME_DIR"]).glob("sway-ipc.*.sock"))
+    tree = subprocess.run(
+        ["swaymsg", "--socket", str(socket), "--type", "get_tree", "--raw"],
+        env=env, check=True, capture_output=True, text=True,
+    ).stdout
+    nodes = [json.loads(tree)]
+    while nodes:
+        node = nodes.pop()
+        # The workspace itself always has the mode.
+        if node["type"] == "con" and node["fullscreen_mode"]:
+            return True
+        nodes += node["nodes"] + node["floating_nodes"]
+    return False
+
+
 def full_screen(work):
     """F11 puts a window of Desk Tables in full screen and back (B-165
     AC-11). The display of the other tests has no window manager to make
@@ -164,12 +183,12 @@ def full_screen(work):
         # The first pause gives Sway time to give the window the keyboard
         # of wtype, as in dead_keys.
         subprocess.run(["wtype", "-s", "800", "-k", "F11"], env=env, check=True)
-        wait_for("full screen", lambda: showing_named(app, "Leave Fullscreen"))
+        wait_for("full screen", lambda: in_full_screen(env))
         wait_for("the header bar to hide", lambda: showing_named(app, "Main Menu") is None)
         check("F11 puts Desk Tables in full screen (B-165 AC-11)", True)
         subprocess.run(["wtype", "-s", "300", "-k", "F11"], env=env, check=True)
         wait_for("the window again", lambda: showing_named(app, "Main Menu"))
-        check("and F11 again leaves it (B-165 AC-11)", showing_named(app, "Leave Fullscreen") is None)
+        check("and F11 again leaves it (B-165 AC-11)", not in_full_screen(env))
     finally:
         stop(tables, sway)
 

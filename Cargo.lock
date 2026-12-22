@@ -583,6 +583,7 @@ dependencies = [
 name = "desk-tables"
 version = "0.1.0"
 dependencies = [
+ "desk-filters",
  "desk-model",
  "desk-ui",
  "gtk4",

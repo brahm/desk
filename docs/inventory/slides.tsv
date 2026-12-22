@@ -23,10 +23,10 @@ S019	3.2 Documents, themes and files	New slides from an outline 🤖🌐💲	Onl
 S020	3.2 Documents, themes and files	New presentation always from the same theme	Equal	Equal in both	-	In	Missing	-	C1	Default theme (phase 3)
 S021	3.2 Documents, themes and files	Change the theme	Different	15.4	D-001	In	Missing	-	S1	Change the theme (phase 3)
 S022	3.2 Documents, themes and files	Save theme	Different	15.4	D-001	In	Missing	-	S1	Save theme (phase 3)
-S023	3.2 Documents, themes and files	Save	Different	15.4	D-001	In	Missing	-	C1	Slides does not save to ODP yet (phase 1); the target of the 15 is automatic saving
+S023	3.2 Documents, themes and files	Save	Different	15.4	D-001	In	Done	-	C1	A presentation with a file saves itself as it is edited; a new one asks to save as it closes, and keeps a recovery draft until then (SF-13)
 S024	3.2 Documents, themes and files	Rename from the window title	Only 15	15.4	D-001	In	Started	-	C1	Rename from the title exists in the shared window
 S025	3.2 Documents, themes and files	Earlier versions	Different	15.4	D-001	In	Missing	-	C1	Versions (decision path L)
-S026	3.2 Documents, themes and files	Package or single file	Different	15.4	D-001	In	Missing	-	C1	Single ODP file (phase 1)
+S026	3.2 Documents, themes and files	Package or single file	Different	15.4	D-001	In	Done	-	C1	A presentation is a single ODP file
 S027	3.2 Documents, themes and files	Copy media into the document	Equal	Equal in both	-	In	Missing	-	S1	Copy media into the document (depends on ODP)
 S028	3.2 Documents, themes and files	Password	Different	15.4	D-001	In	Missing	-	C1	Password (phase 8)
 S029	3.2 Documents, themes and files	Lock presentation	Different	15.4	D-001	In	Missing	-	C1	Lock (phase 8)

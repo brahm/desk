@@ -70,7 +70,7 @@ impl DocumentWindow {
                 else {
                     return;
                 };
-                if this.editor().is_none() {
+                if this.held().is_none() {
                     return;
                 }
                 let stem = this

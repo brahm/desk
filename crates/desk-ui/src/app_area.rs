@@ -10,6 +10,7 @@
 
 use std::rc::Rc;
 
+use desk_model::Document;
 use gtk::gio;
 
 use crate::inspector::Level;
@@ -47,8 +48,13 @@ pub enum Menu {
 pub struct Host {
     /// Shows the Inspector at a level.
     pub show_level: Rc<dyn Fn(Level)>,
-    /// Says that the document, or what can be done to it, changed.
+    /// Says that the document, or what can be done to it, changed: the
+    /// window shows it.
     pub changed: Rc<dyn Fn()>,
+    /// Says that the document itself was edited: the window keeps it in
+    /// its draft and saves it. A move of the selection is no edit, and
+    /// would put the save off.
+    pub edited: Rc<dyn Fn()>,
 }
 
 /// What an app that draws its own documents gives the shared window.
@@ -77,6 +83,20 @@ pub trait AppArea {
 
     /// A copy of the document, without a file (Duplicate).
     fn duplicate(&self) -> Rc<dyn AppArea>;
+
+    /// The document as it is now, to be saved (SF-13 AC-9).
+    fn document(&self) -> Document;
+
+    /// Shows `document` in place of the one shown, with no changes and
+    /// no history: a file opened, or a version put back (SF-13 AC-9).
+    fn show_document(&self, document: Document);
+
+    /// Says that the document as it is now is saved.
+    fn mark_saved(&self);
+
+    /// Says that the document changed outside the area, as when its
+    /// password is set, so that it is saved again.
+    fn mark_changed(&self);
 
     /// Gives the keyboard to the document.
     fn focus(&self);

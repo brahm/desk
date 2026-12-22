@@ -17,6 +17,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import zipfile
 from pathlib import Path
 
 import gi
@@ -145,6 +146,11 @@ def action_state(name):
     out = window_call("Describe", name)
     inside = out[out.rfind("[") + 1 : out.rfind("]")]
     return inside.strip().removeprefix("<").removesuffix(">")
+
+
+def enabled(name):
+    """Whether an action of the first window can run now."""
+    return window_call("Describe", name).startswith("((true")
 
 
 def resize(width, height):
@@ -454,8 +460,101 @@ def main():
             check=True,
         )
         press("ctrl+q")
-        tables.wait(timeout=TIMEOUT)
-        check("Ctrl+Q quits (B-165 AC-11)", True)
+        asked = discard_each(app, "the app to end", lambda: tables.poll() is not None)
+        check("Ctrl+Q quits, asking to save the new document (B-165 AC-11, SF-13 AC-9)", asked == 1)
+    finally:
+        if tables.poll() is None:
+            tables.terminate()
+            tables.wait(timeout=10)
+    opens_and_saves()
+
+
+# A spreadsheet of another program, as LibreOffice writes one: a sheet
+# with a label and a value.
+FOREIGN_ODS = {
+    "mimetype": "application/vnd.oasis.opendocument.spreadsheet",
+    "META-INF/manifest.xml": (
+        '<manifest:manifest xmlns:manifest="urn:oasis:names:tc:opendocument:xmlns:manifest:1.0" manifest:version="1.3">'
+        '<manifest:file-entry manifest:full-path="/" manifest:media-type="application/vnd.oasis.opendocument.spreadsheet"/>'
+        '<manifest:file-entry manifest:full-path="content.xml" manifest:media-type="text/xml"/>'
+        "</manifest:manifest>"
+    ),
+    "content.xml": (
+        '<office:document-content xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" '
+        'xmlns:table="urn:oasis:names:tc:opendocument:xmlns:table:1.0" '
+        'xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" office:version="1.3">'
+        '<office:body><office:spreadsheet><table:table table:name="Costs"><table:table-row>'
+        '<table:table-cell office:value-type="string"><text:p>Rent</text:p></table:table-cell>'
+        '<table:table-cell office:value-type="float" office:value="12"><text:p>12</text:p></table:table-cell>'
+        "</table:table-row></table:table></office:spreadsheet></office:body></office:document-content>"
+    ),
+}
+
+
+def opens_and_saves():
+    """Opens a spreadsheet of another program, changes it, and saves it as
+    a spreadsheet of Desk (SF-13 AC-9)."""
+    work = Path(tempfile.mkdtemp())
+    budget = work / "Budget.ods"
+    with zipfile.ZipFile(budget, "w") as package:
+        for name, data in FOREIGN_ODS.items():
+            package.writestr(name, data, zipfile.ZIP_STORED if name == "mimetype" else zipfile.ZIP_DEFLATED)
+    tables = subprocess.Popen([str(TABLES), str(budget)])
+    try:
+        app = wait_for("Desk Tables with a file", lambda: app_named("desk-tables"))
+        wait_for("the sheet of the file", lambda: (sheet_in_view(app) or "").startswith("Costs"))
+        check("Desk Tables opens a spreadsheet of another program with its sheet (SF-13 AC-3, AC-9)", True)
+        subprocess.run(
+            ["xdotool", "search", "--sync", "--name", "Budget", "windowfocus", "--sync"],
+            check=True,
+        )
+        check("Revert is off in a spreadsheet as it was opened", not enabled("revert"))
+        activate("add-sheet")
+        check("Revert is on from the first change (DOC-11, SF-13 AC-9)", enabled("revert"))
+        press("ctrl+s")
+
+        def saved(sheets=2):
+            try:
+                with zipfile.ZipFile(budget) as package:
+                    content = package.read("content.xml").decode()
+            except (zipfile.BadZipFile, KeyError, OSError):
+                return False
+            return content.count("<table:table ") == sheets and "desk:table=" in content
+
+        wait_for("the saved spreadsheet", saved)
+        check("Save writes the spreadsheet to its file, with its tables as named ranges (T022, T027, SF-13 AC-1, AC-9)", True)
+        with zipfile.ZipFile(budget) as package:
+            check("the saved file is a spreadsheet", package.read("mimetype").decode() == FOREIGN_ODS["mimetype"])
+        # A change saves itself two seconds later, also while the sheets
+        # are looked at: what only moves the selection is not a change.
+        activate("add-sheet")
+        end = time.monotonic() + 6
+        while time.monotonic() < end:
+            activate("previous-sheet")
+            time.sleep(0.4)
+            activate("next-sheet")
+            time.sleep(0.4)
+        check("a change saves itself while the sheets are looked at (DOC-11, SF-13 AC-9)", saved(3))
+        activate("set-password")
+        wait_for("the question of the password", lambda: showing_named(app, "Cancel"))
+        type_text("azul")
+        press("alt+v")
+        type_text("azul")
+        press("Return")
+
+        def encrypted():
+            try:
+                with zipfile.ZipFile(budget) as package:
+                    return b"encryption-data" in package.read("META-INF/manifest.xml")
+            except (zipfile.BadZipFile, KeyError, OSError):
+                return False
+
+        wait_for("the encrypted file", encrypted)
+        check("a spreadsheet takes a password, and its file is encrypted with it (SF-13 AC-9)", enabled("change-password"))
+        # The copy is the tab of the window from here on.
+        activate("duplicate")
+        wait_for("the copy", lambda: not enabled("properties"))
+        check("the copy of a spreadsheet with a password has it too (W026, DOC-14)", enabled("change-password"))
     finally:
         if tables.poll() is None:
             tables.terminate()
@@ -503,8 +602,12 @@ def window_keys(app, tables):
     wait_for("the third tab", lambda: selected_tab(app) == 2)
     check("Alt and a number from 1 to 9 show that document", True)
     press("ctrl+w")
+    # The third document has a sheet more and no file: it asks first, as
+    # Desk Writer asks (SF-13 AC-9).
+    wait_for("the question to save", lambda: showing_named(app, "Save Changes?"))
+    Atspi.Action.do_action(showing_named(app, "Discard"), 0)
     wait_for("the tab to close", lambda: len(document_tabs(app)) == 2)
-    check("Ctrl+W closes the document (D-023)", True)
+    check("Ctrl+W asks to save a changed new document, then closes it (D-023, SF-13 AC-9)", True)
     press("ctrl+shift+d")
     wait_for("the copy", lambda: len(document_tabs(app)) == 3)
     check("Ctrl+Shift+D opens a copy of the document beside it (DOC-14)", True)
@@ -514,12 +617,35 @@ def window_keys(app, tables):
     check("Ctrl+Shift+N opens a new window", True)
     focus()
     press("ctrl+shift+w")
-    wait_for("a window to close", lambda: len(frames(app)) == windows)
-    check("Ctrl+Shift+W closes the window", True)
+    # Each document of the window has no file, so each asks in turn
+    # (DOC-18, SF-13 AC-9).
+    asked = discard_each(app, "the window to close", lambda: len(frames(app)) == windows)
+    check("Ctrl+Shift+W closes the window, asking for each new document", asked >= 1)
     focus()
     press("ctrl+alt+w")
-    wait_for("the app to end", lambda: tables.poll() is not None)
-    check("Ctrl+Alt+W closes every window", True)
+    asked = discard_each(app, "the app to end", lambda: tables.poll() is not None)
+    check("Ctrl+Alt+W closes every window, asking for each new document", asked >= 1)
+
+
+def discard_each(app, what, done):
+    """Answers Discard to each Save Changes? until `done`: a new document
+    has no file, so each asks in turn as it closes (DOC-18, SF-13 AC-9).
+    The number of questions answered."""
+    answered = []
+
+    def closed_or_asked():
+        if done():
+            return "done"
+        try:
+            discard = showing_named(app, "Discard")
+        except GLib.GError:
+            return None
+        return discard if discard is not None and discard not in answered else None
+
+    while (discard := wait_for(f"a question or {what}", closed_or_asked)) != "done":
+        Atspi.Action.do_action(discard, 0)
+        answered.append(discard)
+    return len(answered)
 
 
 def focus():
