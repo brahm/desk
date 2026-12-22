@@ -208,6 +208,35 @@ impl AccessText {
         start + characters(&text, fields, spot.offset)
     }
 
+    /// The spot at a character offset, the inverse of
+    /// [`Self::offset_of`]: inside what a field shows, the spot before it.
+    pub fn spot_at(&self, document: &Document, offset: u32) -> Spot {
+        let paragraph = self
+            .paragraphs
+            .partition_point(|&start| start <= offset)
+            .max(1)
+            - 1;
+        let start = self.paragraphs.get(paragraph).copied().unwrap_or(0);
+        let text = document
+            .body()
+            .get(paragraph)
+            .map(|p| p.text())
+            .unwrap_or_default();
+        let fields = self.fields.get(paragraph).map_or(&[][..], Vec::as_slice);
+        let mut left = offset - start.min(offset);
+        for (at, _) in text.char_indices() {
+            let shown = fields
+                .iter()
+                .find(|(field, _)| *field == at)
+                .map_or(1, |&(_, shown)| shown);
+            if left < shown {
+                return Spot::new(paragraph, at);
+            }
+            left -= shown;
+        }
+        Spot::new(paragraph, text.len())
+    }
+
     /// The text between two character offsets.
     pub fn slice(&self, start: u32, end: u32) -> &str {
         let byte = |offset: u32| {
@@ -344,6 +373,11 @@ mod tests {
         assert_eq!(access.offset_of(&document, Spot::new(0, 5)), 4);
         assert_eq!(access.offset_of(&document, Spot::new(1, 2)), 13);
         assert_eq!(access.slice(5, 10), "crème");
+        // Each offset names its spot, the end of the text the last one.
+        assert_eq!(access.spot_at(&document, 4), Spot::new(0, 5));
+        assert_eq!(access.spot_at(&document, 10), Spot::new(0, 12));
+        assert_eq!(access.spot_at(&document, 13), Spot::new(1, 2));
+        assert_eq!(access.spot_at(&document, 99), Spot::new(1, 6));
     }
 
     #[test]
@@ -416,6 +450,10 @@ mod tests {
         let after = "Page ".len() + FIELD_CHARACTER.len_utf8();
         assert_eq!(access.offset_of(&document, Spot::new(0, after)), 7);
         assert_eq!(access.offset_of(&document, Spot::new(0, 5)), 5);
+        // And back, from the start of the field, inside it and after it.
+        assert_eq!(access.spot_at(&document, 5), Spot::new(0, 5));
+        assert_eq!(access.spot_at(&document, 6), Spot::new(0, 5));
+        assert_eq!(access.spot_at(&document, 7), Spot::new(0, after));
         assert_eq!(access.range_at(0, Unit::Line), (0, 12));
     }
 

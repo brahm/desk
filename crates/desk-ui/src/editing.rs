@@ -719,6 +719,66 @@ impl WeakEditor {
     }
 }
 
+impl crate::area::AccessPlaces for WeakEditor {
+    fn extents(&self, start: u32, end: u32) -> Option<gtk::graphene::Rect> {
+        let this = self.upgrade()?;
+        let state = this.state.borrow();
+        let document = state.editor.document();
+        let spot = |offset| state.access.spot_at(document, offset);
+        let selection = Selection {
+            anchor: spot(start),
+            focus: spot(end),
+        };
+        let mut rects = text_nav::selection_rects(&state.layout, &selection);
+        // Where no text is drawn, as at the end of a paragraph, the place
+        // of the cursor.
+        if rects.is_empty() {
+            let at = text_nav::caret(&state.layout, selection.anchor)?;
+            rects.push(text_nav::SpanRect {
+                page: at.page,
+                x0: at.x,
+                y0: at.top,
+                x1: at.x,
+                y1: at.bottom,
+            });
+        }
+        rects
+            .iter()
+            .filter_map(|r| this.view.to_area_rect(r.page, (r.x0, r.y0), (r.x1, r.y1)))
+            .map(|(x, y, width, height)| {
+                gtk::graphene::Rect::new(x as f32, y as f32, width as f32, height as f32)
+            })
+            .reduce(|a, b| a.union(&b))
+    }
+
+    fn offset(&self, x: f64, y: f64) -> Option<u32> {
+        let this = self.upgrade()?;
+        let spot = this.spot_at(x, y)?;
+        let state = this.state.borrow();
+        Some(state.access.offset_of(state.editor.document(), spot))
+    }
+
+    fn select(&self, from: u32, to: u32) -> bool {
+        let Some(this) = self.upgrade() else {
+            return false;
+        };
+        let selection = {
+            let state = this.state.borrow();
+            let document = state.editor.document();
+            Selection {
+                anchor: state.access.spot_at(document, from),
+                focus: state.access.spot_at(document, to),
+            }
+        };
+        if this.has_selected_objects() {
+            this.select_objects(Vec::new());
+        }
+        this.state.borrow_mut().typing = false;
+        TextEditor::select(&this, selection);
+        true
+    }
+}
+
 impl TextEditor {
     fn downgrade(&self) -> WeakEditor {
         WeakEditor {
@@ -814,6 +874,7 @@ impl TextEditor {
         this.start_blinking();
         this.show_link_addresses();
         this.follow_pointer();
+        view.access().set_places(Rc::new(this.downgrade()));
         this.view.area().grab_focus();
         this
     }
