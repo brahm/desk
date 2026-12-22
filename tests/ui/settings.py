@@ -231,7 +231,7 @@ def main():
             preferences = wait_for("the Preferences", lambda: dialog(app))
             buttons = wait_for("the buttons of the pages", lambda: page_buttons(preferences))
             names = [b.get_name() for b in buttons]
-            check(f"{binary}: the Preferences have the pages {', '.join(pages)} (AC-1)", names == pages)
+            check(f"{binary}: the Preferences have the pages {', '.join(pages)} (T018, W015, AC-1)", names == pages)
             seen = {}
             for button in buttons:
                 Atspi.Action.do_action(button, 0)

@@ -3864,7 +3864,7 @@ impl DocumentWindow {
         let Some(editor) = self.editor() else {
             return;
         };
-        if on && editor.screen_view() {
+        if on == editor.screen_view() {
             return;
         }
         if on {

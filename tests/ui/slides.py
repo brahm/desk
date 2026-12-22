@@ -186,7 +186,7 @@ def window_keys(app):
     wait_for("the last slide skipped", lambda: action_state("skip-slide") == "true")
     activate("go-to-slide", "'first'")
     wait_for("the first slide", lambda: action_state("skip-slide") == "false")
-    check("First and Last Slide go to the first and the last (KS-0866)", True)
+    check("First and Last Slide go to the first and the last (S011, S047, KS-0866)", True)
 
     # Colors, with the text of an object and with nothing to color.
     check("Colors is off with nothing selected on the slide (KS-0227)", not enabled("colors"))
@@ -211,7 +211,7 @@ def window_keys(app):
         n for n in walk(app) if n.get_name() == "Inspector" and n.get_role() == Atspi.Role.TOGGLE_BUTTON
     ).do_action(0)
     levels = ("Format", "Animate", "Document")
-    check("the Inspector has the levels of Desk Slides (KS-0865)", all(named(app, level) for level in levels))
+    check("the Inspector has the levels of Desk Slides (S004, KS-0865)", all(named(app, level) for level in levels))
     press_toggle()
     wait_for("the Inspector to hide", lambda: not any(named(app, level) for level in levels))
     press_toggle()
@@ -250,7 +250,7 @@ def main():
         press_card(walk(app), "White")
         wait_for("the first slide", lambda: named(app, "Slide 1"))
         check("a window of Desk Slides starts a presentation of one slide", named(app, "Slide 2") is None)
-        check("the header bar has Play, which Desk Slides alone has (KINT-05)", named(app, "Play"))
+        check("the header bar has Play, which Desk Slides alone has (S002, KINT-05)", named(app, "Play"))
 
         # The keys of the profile (KGNM-11).
         press("ctrl+m")
@@ -283,7 +283,7 @@ def main():
         subprocess.run(["xdotool", "click", "5"], check=True)
         time.sleep(0.5)
         check(
-            "Control and the scroll wheel zoom the slide in and out, and the wheel alone does not (KINT-06)",
+            "Control and the scroll wheel zoom the slide in and out, and the wheel alone does not (S044, KINT-06)",
             zoom_shown(app) == smaller,
         )
     finally:
@@ -309,7 +309,7 @@ def documents():
         check("one document shows no tab bar (KS-0201)", not tabs(app))
         press("ctrl+t")
         wait_for("a second document", lambda: len(tabs(app)) == 2)
-        check("two documents show the tab bar (KS-0201)", True)
+        check("two documents show the tab bar (S013, KS-0201)", True)
         if named(app, "Choose a Theme"):
             press_card(walk(app), "White")
         wait_for("its first slide", lambda: named(app, "Slide 1") and not named(app, "Slide 2"))

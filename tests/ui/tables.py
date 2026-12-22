@@ -212,7 +212,7 @@ def main():
         # The window of interface B (NINT-02, NINT-07).
         missing = [b for b in HEADER + OBJECTS if showing_named(app, b) is None]
         check(
-            "the header bar has Sidebar, Insert, the six objects, Find, the Inspector and the menu (NINT-07)",
+            "the header bar has Sidebar, Insert, the six objects, Find, the Inspector and the menu (T002, NINT-07)",
             not missing,
         )
         check(
@@ -221,7 +221,7 @@ def main():
         )
         check("the window has the formula bar (NINT-02)", showing_named(app, "Formula Bar"))
         check(
-            "and no format bar: its controls are in the Format pane (NINT-08, step 2 of M+)",
+            "and no format bar: its controls are in the Format pane (T003, NINT-08, step 2 of M+)",
             showing_named(app, "Format Bar") is None,
         )
         check(
@@ -238,7 +238,7 @@ def main():
 
         # The tables and charts of the sheet in the sidebar (NINT-03,
         # NGNM-12, step 4 of M+).
-        check("the sidebar shows the table of the sheet in view (NINT-03)", showing_named(app, "Table 1"))
+        check("the sidebar shows the table of the sheet in view (T006, NINT-03)", showing_named(app, "Table 1"))
         check("under the name of the sheet (NINT-03)", showing_named(app, "In “Sheet 1”"))
         # Its header has the switcher of its pages alone, named after the
         # page shown (B-165 AC-6).
@@ -295,7 +295,7 @@ def main():
         check("Ctrl+Z takes the rows and the columns back (NDOC-08)", showing_named(app, "B1:B3"))
         press("ctrl+shift+z")
         wait_for("a row again", lambda: table_size(app) == (46, 13))
-        check("Ctrl+Shift+Z brings a change back (NDOC-08)", True)
+        check("Ctrl+Shift+Z brings a change back (T019, NDOC-08)", True)
         press("ctrl+z")
         wait_for("the row back", lambda: table_size(app) == (45, 13))
 
@@ -318,7 +318,7 @@ def main():
         wait_for("the Inspector back", lambda: showing_named(app, "Show Table Name"))
         check("the Inspector opens with the document, and Ctrl+Alt+I hides and shows it (B-223)", True)
         for level in ("Format", "Data", "Sheet"):
-            check(f"the Inspector has the level {level} (NINT-09)", showing_named(app, level))
+            check(f"the Inspector has the level {level} (T005, NINT-09)", showing_named(app, level))
         check(
             "the Format pane of a table has the tabs Cell and Text, with what the format bar had (NINT-08)",
             showing_named(app, "Cell") and showing_named(app, "Text"),
@@ -360,7 +360,7 @@ def main():
         check("Duplicate Sheet puts a copy after the sheet (NTAB-02)", True)
         activate("move-sheet", "up")
         wait_for("the copy moved up", lambda: sheet_in_view(app) == "Receitas (copy) (1 of 3)")
-        check("a sheet moves up in the list (NTAB-03)", True)
+        check("a sheet moves up in the list (T039, NTAB-03)", True)
         activate("delete-sheet")
         wait_for("the copy deleted", lambda: sheet_in_view(app) == "Receitas (1 of 2)")
         check("Delete takes the sheet away (NTAB-02)", showing_named(app, "Receitas (copy)") is None)
@@ -371,7 +371,7 @@ def main():
         # A table goes on the sheet, and Delete takes it away (NTAB-05).
         activate("insert-table")
         wait_for("the new table", lambda: showing_named(app, "Table 2"))
-        check("the Table button puts a table on the sheet (NTAB-05)", showing_named(app, "A1"))
+        check("the Table button puts a table on the sheet (T050, NTAB-05)", showing_named(app, "A1"))
         press("Escape")
         wait_for("the table selected", lambda: showing_named(app, "Table 2") and not showing_named(app, "A1"))
         press("Delete")
@@ -414,7 +414,7 @@ def main():
         wait_for("the zoom", lambda: showing_named(app, "125 %") or showing_named(app, "125%"))
         press("ctrl+0")
         wait_for("the zoom back", lambda: showing_named(app, "100 %") or showing_named(app, "100%"))
-        check("Ctrl++ and Ctrl+0 zoom the sheet (NINT-04)", True)
+        check("Ctrl++ and Ctrl+0 zoom the sheet (T014, NINT-04)", True)
         press("ctrl+minus")
         wait_for("the zoom out", lambda: showing_named(app, "75 %") or showing_named(app, "75%"))
         press("ctrl+0")
@@ -593,7 +593,7 @@ def window_keys(app, tables):
         shown = sheet_in_view(app)
         return marks.index(shown) if shown in marks else None
 
-    check("Ctrl+T and Ctrl+N open a new document in a tab (D-024)", selected_tab(app) == 2)
+    check("Ctrl+T and Ctrl+N open a new document in a tab (T016, D-024)", selected_tab(app) == 2)
     press("ctrl+Page_Up")
     wait_for("the tab before", lambda: selected_tab(app) == 1)
     press("ctrl+Page_Down")

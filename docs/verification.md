@@ -85,7 +85,9 @@ phase starts.
 | B-159 | Keynote 16.0: the directions of each transition and build, the build ins that share a name with a build out, the builds of a chart, an effect set on a slide layout, and 28 names of effects in English | The Mac, with the language of the system set to English for the names | S3 |
 | B-160 | Keynote 16.0: Customize Presenter Display, and two links of the Add Link popover. The slideshow on two displays and the remote control need hardware | The Mac for the first two. The guide of Keynote for the others, by D-062, until the maker connects a second display | S4 |
 | B-163 | Keynote '09: the notice of an effect the graphics card cannot play. The Lion virtual machine shows a VRAM alert instead, and plays no effect | A Mac with Keynote '09; until then the guide of Keynote '09, by D-062 | S3 |
-| B-133 | 207 rows of the survey of Pages 16.0 whose behaviour was not run in Desk Writer | Desk Writer running, row by row, in the phase of each function: 86 in C1, 35 in C2, 30 in C3, 16 in C4, 14 in C5 and 26 in W7, which closes the row | W7 |
+| B-133 | 169 rows of the survey of Pages 16.0 whose behaviour was not run in Desk Writer | Desk Writer running, row by row, in the phase of each function: 43 in C2, 53 in C3, 27 in C4, 9 in C5 and 37 in W7, which closes the row | W7 |
+| B-255 | 86 items done before a test had to cite them | The app running, in the phase of the function of each | W7 |
+| B-261 | 166 rows of the survey of Pages 16.0 judged by reading the code | Desk Writer running, in the phase of the function of each | W7 |
 | B-172 | 37 items of Desk Writer with code that no row of the survey cites | A test that cites the item, or Pages 16.0 on the Mac when the item has a control there | W7 |
 | B-142, B-156 | 22 rows of the window that Numbers and Keynote 16.0 mark the same by presence alone | Desk Tables and Desk Slides running, once they share the window | C1 |
 | B-145 | 9 settings of Desk Tables that wait for text boxes and objects | Desk Tables running | C2 |

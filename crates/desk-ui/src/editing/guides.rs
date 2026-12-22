@@ -28,8 +28,8 @@ pub(super) struct GuideDrag {
 }
 
 /// The boxes that the layout view outlines on each page: the body, its
-/// columns, the header and the footer, and the text boxes; only the text
-/// boxes in a page layout document (INT-09).
+/// columns, the fields of the header and the footer, and the text boxes;
+/// only the text boxes in a page layout document (INT-09).
 pub(super) fn outlines(document: &Document, layout: &DocumentLayout) -> Vec<Outline> {
     let setup = document.page_setup();
     let width = setup.width.to_pt();
@@ -49,13 +49,19 @@ pub(super) fn outlines(document: &Document, layout: &DocumentLayout) -> Vec<Outl
             let right = width - f64::from(page.margins.1);
             let (top, bottom) = (f64::from(page.body.0), f64::from(page.body.1));
             add(left, top, right - left, bottom - top);
-            if setup.headers && !page.blank {
-                let from = setup.header_margin.to_pt();
-                add(left, from, right - left, top - from);
-            }
-            if setup.footers && !page.blank {
-                let to = height - setup.footer_margin.to_pt();
-                add(left, bottom, right - left, to - bottom);
+            // Three fields across each header and footer, where a click
+            // types in each of them (W096).
+            let third = (right - left) / 3.0;
+            for field in 0..3 {
+                let x = left + third * f64::from(field);
+                if setup.headers && !page.blank {
+                    let from = setup.header_margin.to_pt();
+                    add(x, from, third, top - from);
+                }
+                if setup.footers && !page.blank {
+                    let to = height - setup.footer_margin.to_pt();
+                    add(x, bottom, third, to - bottom);
+                }
             }
             // The columns of each layout on the page, from its first line
             // to its last, or to the edge of the body at either end.
@@ -277,9 +283,14 @@ mod tests {
         let body = boxes[0];
         assert_eq!((body.0, body.1), (margin, setup.margin_top.to_pt()));
         assert!((body.2 - (width - 2.0 * margin)).abs() < 0.01);
-        // The header and the footer, and the two columns of the body.
-        assert_eq!(boxes.len(), 5);
-        let columns = &boxes[3..];
+        // The three fields of the header and of the footer (PS-0692), and
+        // the two columns of the body.
+        assert_eq!(boxes.len(), 9);
+        let headers: Vec<_> = boxes[1..7].iter().step_by(2).collect();
+        assert_eq!(headers[0].0, margin);
+        assert!((headers[1].0 - (headers[0].0 + headers[0].2)).abs() < 0.01);
+        assert!((headers[2].0 + headers[2].2 - (width - margin)).abs() < 0.01);
+        let columns = &boxes[7..];
         assert_eq!(columns[0].0, margin);
         assert!((columns[1].0 + columns[1].2 - (width - margin)).abs() < 0.01);
         assert!(columns[0].0 + columns[0].2 < columns[1].0);
