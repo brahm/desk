@@ -2961,10 +2961,11 @@ impl TextEditor {
                     .reduce(|a, b| (a.0.min(b.0), a.1.min(b.1), a.2.max(b.2), a.3.max(b.3)))
                     .filter(|_| !unguided)
                 {
-                    let fixed = &Self::main_document(&state).text_settings().guides;
+                    let (own, template) = Self::guides_in_sight(&state);
                     let preferences = crate::preferences::get();
                     let snaps = Snaps::new(&state.layout, page, &ids)
-                        .with_fixed(fixed)
+                        .with_fixed(&own)
+                        .with_fixed(&template)
                         .at(preferences.guides_at_center, preferences.guides_at_edges);
                     let moved = (bounds.0 + dx, bounds.1 + dy, bounds.2 + dx, bounds.3 + dy);
                     let ((ax, ay), found, _) = snaps.snap(moved, (SNAP / scale) as f32);

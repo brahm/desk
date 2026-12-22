@@ -6,11 +6,13 @@
 //! on the pages, dragged out of the rulers and off the page again
 //! (OBJ-28).
 
+use std::cell::RefCell;
+
 use desk_layout::DocumentLayout;
 use desk_model::{Document, FixedGuide, Length};
 use gtk::prelude::*;
 
-use super::TextEditor;
+use super::{State, TextEditor};
 use crate::view::Outline;
 
 /// How near a fixed guide a press must be to take it, in pixels.
@@ -25,6 +27,29 @@ pub(super) struct GuideDrag {
     /// Where it is now, or none while it is off the pages, to go when it
     /// is let go.
     guide: Option<FixedGuide>,
+}
+
+/// Which guides show.
+#[derive(Clone, Copy, Debug)]
+pub(super) struct ShownGuides {
+    /// Those of the pages: Show Guides.
+    own: bool,
+    /// Those of the page templates: Show Page Template Guides.
+    template: bool,
+}
+
+impl Default for ShownGuides {
+    fn default() -> Self {
+        Self {
+            own: true,
+            template: true,
+        }
+    }
+}
+
+thread_local! {
+    /// The guides that Copy Guides took, for the windows of the app.
+    static COPIED: RefCell<Vec<FixedGuide>> = const { RefCell::new(Vec::new()) };
 }
 
 /// The boxes that the layout view outlines on each page: the body, its
@@ -126,21 +151,115 @@ impl TextEditor {
         self.view.set_outlines(outlines);
     }
 
+    /// Shows or hides the guides fixed on the pages: Show Guides.
+    pub fn set_show_guides(&self, show: bool) {
+        self.state.borrow_mut().shown_guides.own = show;
+        self.show_guides();
+    }
+
+    /// Shows or hides the guides of the page templates: Show Page
+    /// Template Guides.
+    pub fn set_show_template_guides(&self, show: bool) {
+        self.state.borrow_mut().shown_guides.template = show;
+        self.show_guides();
+    }
+
+    /// The guides that show, and that objects snap to: those of the pages
+    /// and those of their templates.
+    pub(super) fn guides_in_sight(state: &State) -> (Vec<FixedGuide>, Vec<FixedGuide>) {
+        let document = Self::main_document(state);
+        let shown = state.shown_guides;
+        let own = document.text_settings().guides.clone();
+        // While the page templates are edited, the guides on the pages
+        // are theirs.
+        if state.template_pages.is_some() {
+            return (Vec::new(), if shown.template { own } else { Vec::new() });
+        }
+        (
+            if shown.own { own } else { Vec::new() },
+            if shown.template {
+                document.template_guides()
+            } else {
+                Vec::new()
+            },
+        )
+    }
+
     /// Shows the guides fixed on the pages, but one being moved, which
     /// shows where it goes.
     pub(super) fn show_guides(&self) {
-        let (guides, dragged) = {
+        let (own, template, dragged) = {
             let state = self.state.borrow();
-            let mut guides = Self::main_document(&state).text_settings().guides.clone();
+            let (mut own, mut template) = Self::guides_in_sight(&state);
             let drag = state.guide_drag;
-            if let Some(index) = drag.and_then(|d| d.index)
-                && index < guides.len()
-            {
-                guides.remove(index);
+            if let Some(index) = drag.and_then(|d| d.index) {
+                let guides = if state.template_pages.is_some() {
+                    &mut template
+                } else {
+                    &mut own
+                };
+                if index < guides.len() {
+                    guides.remove(index);
+                }
             }
-            (guides, drag.and_then(|d| d.guide))
+            (own, template, drag.and_then(|d| d.guide))
         };
-        self.view.set_fixed_guides(guides, dragged);
+        let of_template = self.editing_page_templates();
+        self.view.set_fixed_guides(own, template);
+        self.view
+            .set_dragged_guide(dragged.map(|g| (g, of_template)));
+    }
+
+    /// The page that Clear All Guides, Copy Guides and Paste Guides are
+    /// for.
+    fn guides_page(&self) -> u32 {
+        let page = self.view.current_page().or_else(|| self.cursor_page());
+        page.and_then(|p| u32::try_from(p).ok()).unwrap_or(0)
+    }
+
+    /// The guides on the page in sight, without those of its template.
+    pub fn guides_on_page(&self) -> Vec<FixedGuide> {
+        let page = self.guides_page();
+        let state = self.state.borrow();
+        Self::main_document(&state).guides_on(page).collect()
+    }
+
+    /// Takes the guides off the page in sight: Clear All Guides.
+    pub fn clear_guides(&self) {
+        let page = self.guides_page();
+        self.change_guides("Clear All Guides", |edit| edit.clear_guides(page));
+    }
+
+    /// Keeps the guides of the slide in sight for Paste Guides: Copy
+    /// Guides.
+    pub fn copy_guides(&self) {
+        COPIED.replace(self.guides_on_page());
+    }
+
+    /// Whether Paste Guides has guides to add.
+    pub fn has_copied_guides() -> bool {
+        COPIED.with_borrow(|guides| !guides.is_empty())
+    }
+
+    /// Adds the guides copied to the slide in sight: Paste Guides.
+    pub fn paste_guides(&self) {
+        let page = self.guides_page();
+        let copied = COPIED.with_borrow(Clone::clone);
+        self.change_guides("Paste Guides", |edit| edit.paste_guides(page, &copied));
+    }
+
+    /// Changes the guides of the document, out of a header or a note
+    /// being edited.
+    fn change_guides(
+        &self,
+        name: &str,
+        change: impl FnOnce(&mut desk_model::Edit) -> Result<(), desk_model::ModelError>,
+    ) {
+        if self.story().is_some() {
+            self.leave_story(None);
+        }
+        self.format_edit(name, change);
+        self.show_guides();
     }
 
     /// Follows a guide dragged out of a ruler, to a point of the ruler:
@@ -172,27 +291,37 @@ impl TextEditor {
         let Some(drag) = self.state.borrow_mut().guide_drag.take() else {
             return;
         };
-        let guides = self.main_guides();
-        let mut changed = guides.clone();
+        let before = self.main_guides();
+        let mut guides = before.clone();
         if let Some(index) = drag.index
-            && index < changed.len()
+            && index < guides.len()
         {
-            changed.remove(index);
+            guides.remove(index);
         }
-        if let Some(guide) = drag.guide {
-            changed.push(guide);
-        }
-        changed.sort();
-        changed.dedup();
-        if changed == guides {
+        guides.extend(drag.guide.filter(|g| !guides.contains(g)));
+        guides.sort();
+        if guides == before {
             self.show_guides();
             return;
         }
-        if self.story().is_some() {
-            self.leave_story(None);
+        let name = match (drag.index, drag.guide) {
+            (None, _) => "Add Guide",
+            (Some(_), Some(_)) => "Move Guide",
+            (Some(_), None) => "Remove Guide",
+        };
+        self.change_guides(name, |edit| edit.set_guides(guides));
+        // A guide made while the guides are hidden shows them.
+        let (shown, action) = {
+            let state = self.state.borrow();
+            if state.template_pages.is_some() {
+                (state.shown_guides.template, "win.show-template-guides")
+            } else {
+                (state.shown_guides.own, "win.show-guides")
+            }
+        };
+        if !shown {
+            self.view.area().activate_action(action, None).ok();
         }
-        self.change_text_settings("Guides", |settings| settings.guides = changed);
-        self.show_guides();
     }
 
     fn main_guides(&self) -> Vec<FixedGuide> {
@@ -205,6 +334,15 @@ impl TextEditor {
     /// Takes a fixed guide that a press on a page is on, to move it.
     pub(super) fn press_guide(&self, page: usize, x: f32, y: f32) -> bool {
         let reach = REACH / self.view.scale();
+        let shown = self.state.borrow().shown_guides;
+        let hidden = if self.editing_page_templates() {
+            !shown.template
+        } else {
+            !shown.own
+        };
+        if hidden {
+            return false;
+        }
         let found = self.main_guides().iter().position(|g| {
             let along = if g.vertical { x } else { y };
             g.is_on(page) && (f64::from(along) - g.at.to_pt()).abs() <= reach
@@ -318,5 +456,115 @@ mod tests {
         let snaps = super::super::objects::Snaps::new(&layout, 0, &[]).with_fixed(&[other]);
         let ((dx, _), _, _) = snaps.snap((199.0, 300.0, 230.0, 320.0), 5.0);
         assert_eq!(dx, 0.0);
+    }
+
+    fn guide(page: u32, at: f64) -> desk_model::FixedGuide {
+        desk_model::FixedGuide {
+            page: Some(page),
+            vertical: true,
+            at: desk_model::Length::from_pt(at),
+        }
+    }
+
+    /// The page a guide is on, whether it runs down it, and where it is.
+    fn places(editor: &super::TextEditor) -> Vec<(Option<u32>, f64)> {
+        let document = editor.document();
+        let guides = &document.text_settings().guides;
+        guides.iter().map(|g| (g.page, g.at.to_pt())).collect()
+    }
+
+    /// W124, AC-21 to AC-23: what each change of a guide is called, the
+    /// guides of a page cleared together, and hidden ones that nothing
+    /// takes or snaps to.
+    #[test]
+    fn w124_guides_are_made_moved_hidden_and_cleared() {
+        crate::with_gtk(|| {
+            let view = crate::view::DocumentView::new();
+            let editor = super::TextEditor::new(&view, Document::new_page_layout());
+            let let_go = |index, guide| {
+                editor.state.borrow_mut().guide_drag = Some(super::GuideDrag { index, guide });
+                editor.end_guide_drag();
+                editor.undo_name()
+            };
+            let name = |name: &str| Some(name.to_owned());
+            // One that never came to a page changes nothing.
+            assert_eq!(let_go(None, None), None);
+            assert_eq!(let_go(None, Some(guide(0, 90.0))), name("Add Guide"));
+            assert_eq!(let_go(Some(0), Some(guide(0, 120.0))), name("Move Guide"));
+            assert_eq!(places(&editor), [(Some(0), 120.0)]);
+            assert_eq!(let_go(Some(0), None), name("Remove Guide"));
+            assert!(places(&editor).is_empty());
+            editor.undo();
+
+            let seen = || super::TextEditor::guides_in_sight(&editor.state.borrow()).0;
+            assert_eq!(seen(), [guide(0, 120.0)]);
+            // A click on one moves nothing.
+            assert!(editor.press_guide(0, 120.0, 300.0));
+            editor.end_guide_drag();
+            assert_eq!(editor.undo_name(), name("Move Guide"));
+            editor.set_show_guides(false);
+            assert!(seen().is_empty());
+            assert!(!editor.press_guide(0, 120.0, 300.0));
+            // They can be cleared all the same.
+            editor.clear_guides();
+            assert!(places(&editor).is_empty());
+            assert_eq!(editor.undo_name(), name("Clear All Guides"));
+            assert!(editor.guides_on_page().is_empty());
+        });
+    }
+
+    /// PS-3269, AC-24: a guide put on a page template shows on the pages
+    /// that have it, and is not taken there.
+    #[test]
+    fn w124_the_guides_of_a_page_template_show_on_its_pages() {
+        crate::with_gtk(|| {
+            let view = crate::view::DocumentView::new();
+            let editor = super::TextEditor::new(&view, Document::new_page_layout());
+            editor.create_page_template("Chapter");
+            assert!(editor.edit_page_templates());
+            editor.state.borrow_mut().guide_drag = Some(super::GuideDrag {
+                index: None,
+                guide: Some(guide(0, 90.0)),
+            });
+            editor.end_guide_drag();
+            let seen = || super::TextEditor::guides_in_sight(&editor.state.borrow());
+            assert_eq!(seen(), (vec![], vec![guide(0, 90.0)]));
+            editor.finish_page_templates();
+            editor.add_page_from_template("Chapter");
+            editor.add_page_from_template("Chapter");
+            assert!(places(&editor).is_empty());
+            let on = seen().1;
+            assert!(on.contains(&guide(1, 90.0)) && on.contains(&guide(2, 90.0)));
+            assert!(!editor.press_guide(1, 90.0, 300.0));
+            editor.set_show_template_guides(false);
+            assert_eq!(seen(), (vec![], vec![]));
+        });
+    }
+
+    /// KXVI-11, AC-25: the guides of a slide are copied to another, beside
+    /// those it has.
+    #[test]
+    fn s046_the_guides_of_a_slide_are_pasted_on_another() {
+        crate::with_gtk(|| {
+            let mut document = Editor::new(Document::new_presentation());
+            document
+                .edit("Slides", |edit| {
+                    edit.add_layout_page(0)?;
+                    edit.set_guides(vec![guide(0, 90.0), guide(1, 50.0)])
+                })
+                .unwrap();
+            let view = crate::view::DocumentView::new();
+            let editor = super::TextEditor::new(&view, document.snapshot());
+            assert_eq!(editor.guides_on_page(), [guide(0, 90.0)]);
+            editor.copy_guides();
+            assert!(super::TextEditor::has_copied_guides());
+            editor.go_to_page(1);
+            editor.paste_guides();
+            assert_eq!(
+                places(&editor),
+                [(Some(0), 90.0), (Some(1), 50.0), (Some(1), 90.0)]
+            );
+            assert_eq!(editor.undo_name().as_deref(), Some("Paste Guides"));
+        });
     }
 }

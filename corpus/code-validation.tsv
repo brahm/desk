@@ -134,7 +134,7 @@ W120	pages	Done	done	SF-21	Canvas	0	0	0	0	review	No row of the survey cites it a
 W121	pages	Done	W4	SF-21	Canvas	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Fill
 W122	pages	Done	W4	SF-21	Canvas	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Object caption and title
 W123	pages	Done	done	SF-31	Canvas	70	0	1	0	review	Not run on screen: PS-3189 In a word processing document a table and a chart just inserted are in.	B-133	Exact position, align and distribute
-W124	pages	Done	W4	SF-20	Canvas	5	8	0	0	refactor	It works on a page, which serves Desk Slides. A sheet has no page: the canvas of Desk Tables (tables/canvas.rs) draws outlines and edits nothing. 21 rows of Pages differ or are absent (B-124, B-170).	B-124 B-170	Alignment guides
+W124	pages	Done	W4	SF-20	Canvas	13	0	0	0	refactor	It works on a page, which serves Desk Slides. A sheet has no page: the canvas of Desk Tables (tables/canvas.rs) draws outlines and edits nothing. 21 rows of Pages differ or are absent (B-124, B-170).	B-124 B-170	Alignment guides
 W125	pages	Done	done	SF-20	Canvas	191	11	1	0	refactor	It works on a page, which serves Desk Slides. A sheet has no page: the canvas of Desk Tables (tables/canvas.rs) draws outlines and edits nothing. 21 rows of Pages differ or are absent (B-124, B-170).	B-124 B-133 B-170	Layers, group, lock
 W126	pages	Done	done	SF-20	Canvas	42	0	0	0	refactor	It works on a page, which serves Desk Slides. A sheet has no page: the canvas of Desk Tables (tables/canvas.rs) draws outlines and edits nothing. 21 rows of Pages differ or are absent (B-124, B-170).	B-124 B-170	Resize, rotate, flip
 W127	pages	Done	done	SF-46	Table	7	2	0	0	adjust	Differ or are absent: PS-0105 Table > Headers; PS-0108 Table > Sums.	B-122	Insert table
@@ -326,7 +326,7 @@ S039	keynote	Partial	S1	SF-64	Slides	0	0	0	13	review	No row of the survey cites 
 S042	keynote	Done	done	SF-64	Slides	3	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Presenter notes
 S044	keynote	Done	done	SF-04	Shell	12	0	0	0	refactor	The zoom menu and the View menu are written twice. The views of each app become entries of its profile (B-165).	B-165	Zoom
 S045	keynote	Started	C2	SF-20	Canvas	0	0	0	8	refactor	It works on a page, which serves Desk Slides. A sheet has no page: the canvas of Desk Tables (tables/canvas.rs) draws outlines and edits nothing. 21 rows of Pages differ or are absent (B-124, B-170).	B-124 B-170	Rulers
-S046	keynote	Started	C2	SF-20	Canvas	0	0	0	11	refactor	It works on a page, which serves Desk Slides. A sheet has no page: the canvas of Desk Tables (tables/canvas.rs) draws outlines and edits nothing. 21 rows of Pages differ or are absent (B-124, B-170).	B-124 B-170	Alignment guides
+S046	keynote	Started	C2	SF-20	Canvas	4	0	0	7	refactor	It works on a page, which serves Desk Slides. A sheet has no page: the canvas of Desk Tables (tables/canvas.rs) draws outlines and edits nothing. 21 rows of Pages differ or are absent (B-124, B-170).	B-124 B-170	Alignment guides
 S047	keynote	Done	done	SF-64	Slides	11	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Go to slide
 S048	keynote	Partial	S1	SF-64	Slides	3	0	0	38	reusable	Every row of the survey that cites it was seen to work.	-	Add, duplicate, delete slides
 S049	keynote	Partial	S1	SF-64	Slides	4	0	0	1	reusable	Every row of the survey that cites it was seen to work.	-	Skip slide

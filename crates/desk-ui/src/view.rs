@@ -87,10 +87,14 @@ struct State {
     /// The outlines that the layout view shows: of the body, the columns,
     /// the headers, the footers and the text boxes (INT-09).
     outlines: Vec<Outline>,
-    /// The guides fixed on every page (OBJ-28).
+    /// The guides fixed on the pages (OBJ-28).
     fixed_guides: Vec<desk_model::FixedGuide>,
-    /// A guide being dragged out of a ruler or along the page.
-    dragged_guide: Option<desk_model::FixedGuide>,
+    /// Those of the page templates, on the pages that have them.
+    template_guides: Vec<desk_model::FixedGuide>,
+    template_guide_color: desk_model::Rgba,
+    /// A guide being dragged out of a ruler or along the page, and
+    /// whether it is of a page template.
+    dragged_guide: Option<(desk_model::FixedGuide, bool)>,
     /// Where a dragged list item would go (PXV-11).
     list_drop: Option<ListDropMark>,
     /// The circles and numbers of the threads of text boxes (PXV-13).
@@ -300,6 +304,8 @@ impl DocumentView {
             threads: Vec::new(),
             outlines: Vec::new(),
             fixed_guides: Vec::new(),
+            template_guides: Vec::new(),
+            template_guide_color: crate::preferences::TEMPLATE_GUIDE_COLOR,
             dragged_guide: None,
             squiggles: Vec::new(),
             comment_marks: Vec::new(),
@@ -482,9 +488,16 @@ impl DocumentView {
             .is_some_and(|tabs| tabs.page == page && tabs.contains(x, y))
     }
 
-    /// Sets the color of the alignment guides (OBJ-27).
+    /// Sets the color of the alignment guides, and of the guides fixed on
+    /// the pages (OBJ-27).
     pub fn set_guide_color(&self, color: desk_model::Rgba) {
         self.state.borrow_mut().guide_color = color;
+        self.area.queue_draw();
+    }
+
+    /// Sets the color of the guides of the page templates.
+    pub fn set_template_guide_color(&self, color: desk_model::Rgba) {
+        self.state.borrow_mut().template_guide_color = color;
         self.area.queue_draw();
     }
 
@@ -577,22 +590,30 @@ impl DocumentView {
         self.area.queue_draw();
     }
 
-    /// Shows the guides fixed on the pages and one being dragged
-    /// (OBJ-28).
+    /// Shows the guides fixed on the pages (OBJ-28), and those of the page
+    /// templates.
     pub fn set_fixed_guides(
         &self,
-        guides: Vec<desk_model::FixedGuide>,
-        dragged: Option<desk_model::FixedGuide>,
+        own: Vec<desk_model::FixedGuide>,
+        template: Vec<desk_model::FixedGuide>,
     ) {
         {
             let mut state = self.state.borrow_mut();
-            if state.fixed_guides == guides && state.dragged_guide == dragged {
+            if state.fixed_guides == own && state.template_guides == template {
                 return;
             }
-            state.fixed_guides = guides;
-            state.dragged_guide = dragged;
+            state.fixed_guides = own;
+            state.template_guides = template;
         }
         self.area.queue_draw();
+    }
+
+    /// Shows a guide being dragged, and whether it is of a page template.
+    pub fn set_dragged_guide(&self, guide: Option<(desk_model::FixedGuide, bool)>) {
+        if self.state.borrow().dragged_guide != guide {
+            self.state.borrow_mut().dragged_guide = guide;
+            self.area.queue_draw();
+        }
     }
 
     /// The page under a point of another widget, such as a ruler, the
@@ -1622,14 +1643,17 @@ fn draw_objects(cr: &gtk::cairo::Context, state: &State, page: usize, rect: &Pag
     }
     cr.stroke().ok();
     // The fixed guides of the page, across the whole of it (OBJ-28).
-    let guides = state
-        .fixed_guides
-        .iter()
-        .map(|g| (g, 0.7))
-        .chain(state.dragged_guide.iter().map(|g| (g, 1.0)))
-        .filter(|(g, _)| g.is_on(page));
-    for (guide, alpha) in guides {
-        cr.set_source_rgba(0.21, 0.52, 0.89, alpha);
+    let own = state.fixed_guides.iter().map(|g| (g, false));
+    let template = state.template_guides.iter().map(|g| (g, true));
+    let dragged = state.dragged_guide.iter().map(|(g, of)| (g, *of));
+    let guides = template.chain(own).chain(dragged);
+    for (guide, of_template) in guides.filter(|(g, _)| g.is_on(page)) {
+        let (r, g, b, a) = rgba(if of_template {
+            state.template_guide_color
+        } else {
+            state.guide_color
+        });
+        cr.set_source_rgba(r, g, b, a);
         let at = guide.at.to_pt() * scale;
         if guide.vertical {
             let x = (rect.x + at).round() + 0.5;

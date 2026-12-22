@@ -339,7 +339,7 @@ PS-0310	View	Edit Page Templates	Shift-Cmd-E	In	PXV-20 W095	View > Edit Page Tem
 PS-0311	View	Inspector > Format, Document, Hide Inspector	Option-Cmd-I	In	INT-13 W004	Inspector button (Ctrl+Alt+I), with Format and Document at its top	same	test	-	-
 PS-0312	View	Show Word Count	Shift-Cmd-W	In	DOC-20 W155	Preferences > Window > Show Word and Page Count	moved	test	-	No command or key; Shift+Ctrl+W closes the window in Desk
 PS-0313	View	Show Ruler	Cmd-R	In	INT-17 W046	View > Ruler (Ctrl+R)	same	test	-	-
-PS-0314	View	Guides (submenu)	-	In	OBJ-28 W124	-	absent	code	B-124	Code: no command of Desk hides or clears guides; the three items of the submenu are in the rows of View > Guides
+PS-0314	View	Guides (submenu)	-	In	OBJ-28 W124	View > Guides	same	test	-	B-124 AC-21 to AC-24
 PS-0315	View	Show Layout	Shift-Cmd-L	In	INT-09 W045	View > Layout (Shift+Ctrl+L)	same	test	-	-
 PS-0316	View	Show Invisibles	Shift-Cmd-I	In	INT-10 W044	View > Invisibles (Shift+Ctrl+I)	same	test	-	-
 PS-0317	View	Show Comments Pane	Shift-Cmd-T	In	REV-08 W149	View > Comments	differs	screen	B-129	No key in Desk; Shift+Ctrl+T shows the styles
@@ -640,7 +640,7 @@ PS-0611	Settings > Rulers	Alignment Guides: color	-	In	OBJ-27	Objects > Alignmen
 PS-0612	Settings > Rulers	Alignment Guides: show guides at the object center	-	In	OBJ-27	Objects > Show Guides at Object Center	same	test	-	-
 PS-0613	Settings > Rulers	Alignment Guides: show guides at the object edges	-	In	OBJ-27	Objects > Show Guides at Object Edges	same	test	-	-
 PS-0614	Settings > Rulers	Alignment Guides: haptic feedback when snapping to guides	-	NA	-	-	n/a	rule	-	Trackpad of Apple (D-005)
-PS-0615	Settings > Rulers	Page Template Guides: color	-	In	OBJ-28 PXV-20	-	absent	screen	B-124	-
+PS-0615	Settings > Rulers	Page Template Guides: color	-	In	OBJ-28 PXV-20	Rulers > Page Template Guides	same	test	-	B-124 AC-24
 PS-0616	Settings > Auto-Correction	Spelling: correct spelling automatically	-	In	TXT-07 TXT-10	Auto-Correction > Use Spelling Suggestion	same	test	-	A misspelled word with one suggestion is corrected
 PS-0617	Settings > Auto-Correction	Spelling: capitalize words automatically	-	In	TXT-07	Auto-Correction > Fix Capitalization	same	test	-	-
 PS-0618	Settings > Auto-Correction	Spelling: Ignored Words… list	-	In	TXT-10	Preferences > Auto-Correction > Ignored Words: a subpage that lists the words in order, with Add a Word and Remove	same	test	-	The sheet of Pages, read on 16 December, is a table of one column that sorts, with + and − and OK; Desk lists the words on a subpage of the Preferences, as GNOME does
@@ -692,7 +692,7 @@ PS-0663	Customize Toolbar	Superscript, Subscript	-	In	FMT-06	Style > Advanced Op
 PS-0664	Customize Toolbar	Decrease Indent, Increase Indent	-	In	FMT-18	-	absent	screen	B-125	No indent commands
 PS-0665	Customize Toolbar	Track Changes	-	In	REV-03	Edit > Track Changes, in Search Commands and the Main Menu	same	test	-	-
 PS-0666	Customize Toolbar	Copy Style, Paste Style	-	In	STY-08	Context menu; keys	same	test	-	-
-PS-0667	Customize Toolbar	Guides	-	In	OBJ-28	-	absent	code	B-124	Code: no Guides command in Desk; the items of the menu are in the rows of View > Guides
+PS-0667	Customize Toolbar	Guides	-	In	OBJ-28	View > Guides	moved	test	-	The header bar of Desk has no toolbar to customize; the menu has the items
 PS-0668	Customize Toolbar	Mask	-	In	OBJ-04	Image tab > Mask; Arrange > Mask with Shape	same	test	-	-
 PS-0669	Customize Toolbar	Remove Background	-	In	OBJ-06	Image tab > Instant Alpha	same	test	-	D-003
 PS-0670	Customize Toolbar	Lock, Unlock	-	In	OBJ-32	Arrange tab > Locked; keys	same	test	-	-
@@ -1340,7 +1340,7 @@ PS-1311	Menu state with the pointer in the text: View	Show Activity Pane (off: t
 PS-1312	Menu state with the pointer in the text: View	Hide Participant Cursors (off: the document is not shared)	-	Out	W158	-	out	rule	-	The row of the menu says why
 PS-1313	Menu state with the pointer in the text: View > Inspector	Show Next Inspector Tab (off)	Ctrl-`	In	INT-13 W004	Next tab of the Inspector	same	test	-	Read on the Mac on 22 December 2026: both are on while the pane shown has more than one tab, with the Inspector in sight, and go around at the ends. Desk follows the same rule (int_13_the_next_tab_goes_around_the_level_in_sight, tests/ui/windows.py); its pane of the text has three tabs, so they are on there
 PS-1314	Menu state with the pointer in the text: View > Inspector	Show Previous Inspector Tab (off)	Ctrl-Shift-`	In	INT-13 W004	Previous tab of the Inspector	same	test	-	See Show Next Inspector Tab
-PS-1315	Menu state with the pointer in the text: View > Guides	Clear All Guides on Page (off: the page has no guides)	-	In	OBJ-28 W124	-	absent	screen	B-124	No command of Desk to turn off
+PS-1315	Menu state with the pointer in the text: View > Guides	Clear All Guides on Page (off: the page has no guides)	-	In	OBJ-28 W124	View > Guides > Clear All Guides is off on a page with none	same	test	-	B-124 AC-23
 PS-1316	Menu state with the pointer in the text: View > Comments & Changes	Show Next Comment or Change (off: the document has no comments)	Option-Cmd-K	In	REV-04 W148 W150 PXV-62	Insert > Next Comment	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-1317	Menu state with the pointer in the text: View > Comments & Changes	Show Previous Comment or Change (off: the document has no comments)	Option-Shift-Cmd-K	In	REV-04 W148 W150 PXV-62	Insert > Previous Comment	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-1318	Menu state with the pointer in the text: View > Go To	Next Page (off: the document has one page)	-	In	INT-19 W047 PXV-62	View > Next Page	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
@@ -1355,9 +1355,9 @@ PS-1326	Menu state with the pointer in the text: Window	Show Next Tab (off: the 
 PS-1327	Menu state with the pointer in the text: Window	Move Tab to New Window (off: the window has one tab)	-	In	GNM-01 W013	Move Tab to New Window	same	test	-	-
 PS-1328	View > Inspector	Show Next Inspector Tab	Ctrl-`	In	INT-13 W004	Ctrl+` or Ctrl+Alt+Page Down	same	test	-	-
 PS-1329	View > Inspector	Show Previous Inspector Tab	Ctrl-Shift-`	In	INT-13 W004	Ctrl+Shift+` or Ctrl+Alt+Page Up	same	test	-	-
-PS-1330	View > Guides	Hide Guides (reads Show Guides while they are hidden)	-	In	OBJ-28 W124	-	absent	code	B-124	Code: Desk has the guides dragged out of the rulers, and no command hides them
-PS-1331	View > Guides	Hide Page Template Guides (reads Show Page Template Guides while they are hidden)	-	In	OBJ-28 PXV-20 W124	-	absent	code	B-124	Code: no command of Desk hides the guides of a page template
-PS-1332	View > Guides	Clear All Guides on Page	-	In	OBJ-28 W124	-	absent	code	B-124	Code: a guide leaves when it is dragged off the page; no command clears them all
+PS-1330	View > Guides	Hide Guides (reads Show Guides while they are hidden)	-	In	OBJ-28 W124	View > Guides > Show Guides, with a check mark while they show	same	test	-	B-124 AC-21
+PS-1331	View > Guides	Hide Page Template Guides (reads Show Page Template Guides while they are hidden)	-	In	OBJ-28 PXV-20 W124	View > Guides > Show Page Template Guides, with a check mark while they show	same	test	-	B-124 AC-24
+PS-1332	View > Guides	Clear All Guides on Page	-	In	OBJ-28 W124	View > Guides > Clear All Guides	same	test	-	B-124 AC-23
 PS-1333	View > Comments & Changes	Hide Comments (reads Show Comments while they are hidden)	-	In	REV-08 W148	-	absent	code	B-129	Code: no command hides the comments on the page; View > Comments shows their page of the sidebar
 PS-1334	View > Comments & Changes	Show Next Comment or Change	Option-Cmd-K	In	REV-04 REV-08 W148	Insert > Next Comment (Ctrl+Alt+K); the arrows of the review bar	differs	code	B-129	Code: the key of Desk goes through the comments only; the arrows of the review bar go through changes and comments
 PS-1335	View > Comments & Changes	Show Previous Comment or Change	Option-Shift-Cmd-K	In	REV-04 REV-08 W148	Insert > Previous Comment (Ctrl+Shift+Alt+K); the arrows of the review bar	differs	code	B-129	Code: see Show Next Comment or Change
@@ -3280,8 +3280,8 @@ PS-3251	Fixed guides	Dragging out of the top ruler makes a horizontal guide, and
 PS-3252	Fixed guides	The guide is a thin line in the colour of the Alignment Guides setting, from one edge of the page to the other	-	In	OBJ-28 W124	A thin line across the page	same	screen	-	Seen on screen (b12-guide-made): the line is blue in Desk and yellow in Pages, each the colour its settings start with
 PS-3253	Fixed guides	A guide belongs to the page it was dropped on, and shows on no other page	-	In	OBJ-28 W124	The same	same	code	-	Code (desk-model, document.rs, FixedGuide): a guide keeps the number of its page
 PS-3254	Fixed guides	Dragging a guide moves it, and dragging it back to the ruler removes it	-	In	OBJ-28 W124	The same	same	screen	-	Seen on screen (b12-guide-moved, b12-guide-removed)
-PS-3255	Fixed guides	The undo of a removal is named Undo Remove Guide	-	In	OBJ-28 DOC-12 W124	Undo Guides, for a guide made, moved or removed	differs	screen	B-124	Seen on screen (b12-guide-ctx, b12-guide-removed-ctx): one name for the three changes
-PS-3256	View > Guides	Clear All Guides on Page turns on once the page has a guide; its undo is named Undo Clear All Guides on Page	-	In	OBJ-28 W124	-	absent	code	B-124	Code: no command of Desk clears the guides of a page
+PS-3255	Fixed guides	The undo of a removal is named Undo Remove Guide	-	In	OBJ-28 DOC-12 W124	Undo Add Guide, Move Guide and Remove Guide	same	test	-	B-124 AC-22
+PS-3256	View > Guides	Clear All Guides on Page turns on once the page has a guide; its undo is named Undo Clear All Guides on Page	-	In	OBJ-28 W124	The same, named Undo Clear All Guides	same	test	-	B-124 AC-23
 PS-3257	Sheet: closing a new document	Close on a new document with changes asks: Do you want to keep the new document Untitled? You can save your changes or delete the document at once. This action cannot be undone	Cmd-W	In	DOC-18 W020	Save Changes? Untitled contains unsaved changes. Changes which are not saved will be permanently lost	same	screen	-	Seen on screen (b12-close-unsaved)
 PS-3258	Sheet: closing a new document	Fields of the sheet: Save As, with the name selected, and Where, a menu of folders with an arrow that opens the file browser	-	In	DOC-18 DOC-09 W020	Save, which opens the file chooser of GTK	by decision	rule	-	The alert of Libadwaita has no fields: Desk follows GNOME where it differs from macOS (D-022). The Save button was not pressed in this run
 PS-3259	Sheet: closing a new document	Field Tags	-	NA	-	-	n/a	rule	-	The tags of the Finder of macOS
@@ -3294,7 +3294,7 @@ PS-3265	Menu state with nothing selected: Insert	Mail Merge Field > the fields (
 PS-3266	Menu state with the pointer in the text: Insert	Mail Merge Field > the fields (on)	-	In	MAL-01 MAL-09 W096	Insert > Field > Mail Merge Field > Full Name	same	code	-	Read on the Mac on 20 December 2026, with a word selected too
 PS-3267	Format > Text > Style	Character Styles popover: the + is off until the selection differs from its character style, which then reads None*	-	In	STY-03 W080 PXV-62	Format pane > Character Style > + (New Style from Selection)	same	test	-	Read on the Mac on 20 December 2026. The rule of new-character-style needs text over its character style or over none (b168_ac10_the_plus_of_character_styles_needs_text_over_its_style, sty_03_text_over_its_character_style_turns_on_the_plus_of_character_styles)
 PS-3268	Format > Text > Style	Paragraph Styles popover: the + is on with a word selected and no change to the style	-	In	STY-03 W080	Paragraph Style menu > New Paragraph Style from Selection	same	code	-	Read on the Mac on 20 December 2026
-PS-3269	Fixed guides	A guide dragged onto a page template shows on each page that has the template, a page added after it too	-	In	OBJ-28 PXV-20 W124	-	absent	code	B-124	Read on the Mac on 20 December 2026. Desk keeps a guide on the page it was dropped on (PS-3253), and a page template has none
+PS-3269	Fixed guides	A guide dragged onto a page template shows on each page that has the template, a page added after it too	-	In	OBJ-28 PXV-20 W124	The same	same	test	-	B-124 AC-24
 PS-3270	Format	Reapply Page Template keeps the text typed in a text box of the template	-	In	PXV-20 W095	Add Page > Reapply Page Template	differs	code	B-246	Read on the Mac on 20 December 2026. Desk keeps the content of placeholders alone (desk-model, page_templates.rs, apply_page_template), so a text box that is not a placeholder takes the text of the template again
 PS-3271	Format	Reapply Page Template puts the objects of the template back in their place and size, leaves the objects of the page and the guides, and asks nothing	-	In	PXV-20 W095	Add Page > Reapply Page Template	same	code	-	Read on the Mac on 20 December 2026. Code (desk-model, page_templates.rs, apply_page_template): the objects of the template are copied again, and the others stay
 PS-3272	Fixed guides	An object dragged near a guide snaps to it, and stays on it while the pointer moves a few pixels further	-	In	OBJ-28 W124	The same	same	test	-	Read on the Mac on 20 December 2026. Test obj_28_objects_snap_to_the_fixed_guides (guides.rs)

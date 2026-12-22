@@ -570,6 +570,7 @@ pub(super) fn view_menu(navigation: &gio::Menu) -> gio::Menu {
     panes.append_item(&commands::item("win.spelling"));
     let document = gio::Menu::new();
     document.append_item(&commands::item("win.ruler"));
+    document.append_submenu(Some(&tr("Gui_des")), &guides_menu(ContainerKind::Pages));
     document.append_item(&commands::item("win.show-layout"));
     document.append_item(&commands::item("win.invisibles"));
     // Edit Page Templates of a page layout document (B-078).
@@ -607,6 +608,29 @@ pub(super) fn view_menu(navigation: &gio::Menu) -> gio::Menu {
     menu.append_section(None, &document);
     menu.append_section(None, &window);
     menu.append_section(None, navigation);
+    menu
+}
+
+/// The Guides menu of View (OBJ-28): what shows, the guides of a slide
+/// for another in a presentation, as in Keynote 16.0 (KXVI-11), and Clear
+/// All Guides.
+pub(super) fn guides_menu(container: ContainerKind) -> gio::Menu {
+    let shown = gio::Menu::new();
+    shown.append_item(&commands::item("win.show-guides"));
+    if container == ContainerKind::Pages {
+        shown.append_item(&commands::item("win.show-template-guides"));
+    }
+    let menu = gio::Menu::new();
+    menu.append_section(None, &shown);
+    if container == ContainerKind::Slides {
+        let copies = gio::Menu::new();
+        copies.append_item(&commands::item("win.copy-guides"));
+        copies.append_item(&commands::item("win.paste-guides"));
+        menu.append_section(None, &copies);
+    }
+    let clear = gio::Menu::new();
+    clear.append_item(&commands::item("win.clear-guides"));
+    menu.append_section(None, &clear);
     menu
 }
 

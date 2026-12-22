@@ -151,6 +151,10 @@ pub struct State {
     pub by_page: bool,
     /// The page in sight is no longer as its page template has it.
     pub left_template: bool,
+    /// The page in sight has guides fixed on it.
+    pub guides: bool,
+    /// Copy Guides took guides.
+    pub copied_guides: bool,
 }
 
 /// What must hold for a command to run, over the [`State`] (B-168 AC-9).
@@ -232,6 +236,10 @@ pub enum When {
     Locked,
     /// A tracked change is at the selection: Accept and Reject Change.
     Change,
+    /// The page in sight has guides fixed on it: Clear All Guides.
+    Guides,
+    /// Copy Guides took guides: Paste Guides.
+    CopiedGuides,
     /// The document has comments or changes to go to.
     Comments,
     /// The document has more than one page to go to.
@@ -301,6 +309,8 @@ impl When {
             When::Pages => state.pages > 1,
             When::Step => state.pages > 1 || !state.by_page,
             When::Template => state.left_template,
+            When::Guides => state.guides,
+            When::CopiedGuides => state.copied_guides,
             When::Alike => !state.mixed,
             When::Equation => state.objects != 1 || state.tables != 1 || state.rows > 0,
             When::Phonetic => state.phonetic,
@@ -1196,6 +1206,18 @@ pub const SHARED: &[Command] = &[
     Command::menu("win.contents", n_("Table of C_ontents")).needs(Pages),
     Command::menu("win.comments", n_("_Comments")).iwork(n_("Show Comments Pane")),
     Command::menu("win.edit-page-templates", n_("Edit Page _Templates")).needs(Pages),
+    // View ▸ Guides, as in iWork 16.0 (OBJ-28).
+    Command::menu("win.show-guides", n_("Show _Guides")).needs(Pages),
+    Command::menu("win.show-template-guides", n_("Show Page _Template Guides")).needs(Words),
+    Command::menu("win.clear-guides", n_("_Clear All Guides"))
+        .when(When::Guides)
+        .needs(Pages),
+    Command::menu("win.copy-guides", n_("C_opy Guides"))
+        .when(When::Guides)
+        .needs(Slides),
+    Command::menu("win.paste-guides", n_("_Paste Guides"))
+        .when(When::CopiedGuides)
+        .needs(Slides),
     Command::menu("win.warnings", n_("Document _Warnings")).iwork(n_("Show Warnings")),
     Command::menu("win.outline", n_("As _Outline")).needs(Pages),
     Command::menu("win.text-size('auto')", n_("_Auto")).needs(Pages),

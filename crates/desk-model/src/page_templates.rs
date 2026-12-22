@@ -33,6 +33,8 @@ pub struct PageTemplate {
     /// document, as the Background of a template in Edit Page Templates
     /// of Pages 15.4 (B-091); none for that of the document.
     pub background: Option<crate::object::Fill>,
+    /// The guides that its pages show (OBJ-28), on no page of their own.
+    pub guides: Vec<crate::FixedGuide>,
 }
 
 /// What a placeholder holds.
@@ -131,7 +133,15 @@ impl Document {
                 }
                 edit.remove_object(object.id)?;
             }
+            // Their guides are those of the pages of the copy, and the
+            // guides of the document are not theirs.
             let mut templates = edit.document().page_templates().clone();
+            let mut guides = Vec::new();
+            for (page, template) in (0..).zip(templates.templates.iter_mut()) {
+                let of_template = std::mem::take(&mut template.guides);
+                guides.extend(crate::guides::on_page(&of_template, page));
+            }
+            edit.set_guides(guides)?;
             let count = u32::try_from(templates.templates.len().max(1)).unwrap_or(1);
             let mut setup = *edit.document().page_setup();
             setup.layout_pages = Some(count);
@@ -411,16 +421,18 @@ impl Edit {
                 line.end = end;
             }
         }
-        // A template made again keeps its background.
-        let background = self
+        // A template made again keeps its background and its guides.
+        let (background, guides) = self
             .document()
             .page_templates()
             .get(name)
-            .and_then(|t| t.background.clone());
+            .map(|t| (t.background.clone(), t.guides.clone()))
+            .unwrap_or_default();
         self.put_page_template(PageTemplate {
             name: name.into(),
             objects,
             background,
+            guides,
         })
     }
 
@@ -453,6 +465,20 @@ impl Edit {
             return Ok(());
         }
         template.background = background;
+        self.set_page_templates(templates)
+    }
+
+    /// Sets the guides that the pages of a template show (OBJ-28).
+    fn set_page_template_guides(
+        &mut self,
+        name: &str,
+        guides: Vec<crate::FixedGuide>,
+    ) -> Result<(), ModelError> {
+        let mut templates = self.document().page_templates().clone();
+        match templates.templates.iter_mut().find(|t| &*t.name == name) {
+            Some(template) if template.guides != guides => template.guides = guides,
+            _ => return Ok(()),
+        }
         self.set_page_templates(templates)
     }
 
@@ -654,13 +680,17 @@ impl Edit {
             }
         }
         // The backgrounds the templates were given in the copy (B-091),
-        // of those whose page is still there.
+        // and the guides on their pages, of those whose page is still
+        // there.
         let count = pages.page_setup().layout_pages.unwrap_or(0);
         for template in templates.templates.iter() {
-            let shown =
-                (0..count).any(|p| pages.page_templates().of_page(p) == Some(&template.name));
-            if shown && let Some(edited) = pages.page_templates().get(&template.name) {
+            let page =
+                (0..count).find(|&p| pages.page_templates().of_page(p) == Some(&template.name));
+            if let Some((page, edited)) = page.zip(pages.page_templates().get(&template.name)) {
                 self.set_page_template_background(&template.name, edited.background.clone())?;
+                let guides = pages.guides_on(page);
+                let guides = guides.map(|g| crate::FixedGuide { page: None, ..g });
+                self.set_page_template_guides(&template.name, guides.collect())?;
             }
         }
         Ok(())

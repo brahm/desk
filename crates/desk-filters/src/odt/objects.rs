@@ -2341,6 +2341,7 @@ fn import_page_templates<'a>(
                 .background
                 .as_ref()
                 .and_then(|f| super::page_fill(source, f)),
+            guides: super::fixed_guides(&template.guides),
         });
     }
     if !templates.templates.is_empty() {
@@ -3873,6 +3874,7 @@ fn export_page_templates(exporter: &mut Exporter<'_>, out: &mut odf::TextDocumen
             pages,
             objects,
             background,
+            guides: template.guides.iter().map(super::fixed_guide).collect(),
         });
     }
 }

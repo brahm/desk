@@ -1238,6 +1238,18 @@ page, which carry the attributes below.
   templates takes the last.
 - **Fallback:** none, as for `desk:page-templates`.
 
+#### `desk:guides`
+
+- Feature: the guides of a page template, which show on every page that
+  has it (OBJ-28, W124). The guides of a page are in the settings of the
+  document, and a template is no page of it.
+- On: `desk:page-template`.
+- Value: for each guide, `v` for one that runs down the page or `h` for
+  one across it, a space, and its distance from the left or the top edge;
+  the guides are apart by spaces. Desk reads at most 200 and leaves out
+  one it cannot read.
+- Fallback: none, as for `desk:page-templates`.
+
 #### `desk:keep-proportions`
 
 - Feature: Constrain Proportions of an object, by which a new width

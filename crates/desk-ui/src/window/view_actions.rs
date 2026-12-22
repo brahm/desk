@@ -71,6 +71,48 @@ impl DocumentWindow {
         });
         self.actions.add_action(&ruler);
 
+        // View ▸ Guides (OBJ-28): the guides of the pages, and those of
+        // the page templates.
+        type Show = fn(&TextEditor, bool);
+        let toggles: [(&str, Show); 2] = [
+            ("show-guides", TextEditor::set_show_guides),
+            ("show-template-guides", TextEditor::set_show_template_guides),
+        ];
+        for (name, show) in toggles {
+            let action = gio::SimpleAction::new_stateful(name, None, &true.to_variant());
+            let weak = Rc::downgrade(self);
+            action.connect_change_state(move |action, value| {
+                let (Some(this), Some(on)) = (weak.upgrade(), value.and_then(|v| v.get::<bool>()))
+                else {
+                    return;
+                };
+                action.set_state(&on.to_variant());
+                if let Some(editor) = this.editor() {
+                    show(&editor, on);
+                }
+            });
+            self.actions.add_action(&action);
+        }
+        type Change = fn(&TextEditor);
+        let changes: [(&str, Change); 3] = [
+            ("clear-guides", TextEditor::clear_guides),
+            ("copy-guides", TextEditor::copy_guides),
+            ("paste-guides", TextEditor::paste_guides),
+        ];
+        for (name, change) in changes {
+            let action = gio::SimpleAction::new(name, None);
+            let weak = Rc::downgrade(self);
+            action.connect_activate(move |_, _| {
+                if let Some(this) = weak.upgrade()
+                    && let Some(editor) = this.editor()
+                {
+                    change(&editor);
+                    this.apply_rules();
+                }
+            });
+            self.actions.add_action(&action);
+        }
+
         // The document as an outline, or as pages (TXT-14).
         let outline = gio::SimpleAction::new_stateful("outline", None, &false.to_variant());
         let weak = Rc::downgrade(self);

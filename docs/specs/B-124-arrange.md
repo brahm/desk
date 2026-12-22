@@ -95,8 +95,30 @@ The objects inside a group:
   are off with an object inside it selected. The text and the cells of
   such an object are not edited in place yet (B-277).
 
-What the object moves with, the pin of its anchor and the guides have
-their criteria added here before each is built.
+The guides fixed on the pages (OBJ-28), under View > Guides:
+
+- AC-21. Show Guides hides the guides of the pages and shows them again.
+  Hidden, they are not drawn, an object does not snap to them and a press
+  does not take them. A guide dragged out of a ruler shows them again.
+- AC-22. The changes of a guide are Add Guide, Move Guide and Remove
+  Guide in Undo, and an undo brings each back.
+- AC-23. Clear All Guides takes the guides off the page in sight, as one
+  change, and is off on a page that has none. The guides of the other
+  pages and of the page template stay.
+- AC-24. A guide put on a page template shows on every page that has the
+  template, one added later too, in the color of Page Template Guides of
+  the preferences. An object snaps to it, and it moves only in Edit Page
+  Templates. Show Page Template Guides hides these guides alone.
+- AC-25. In Desk Slides, Copy Guides takes the guides of the slide in
+  sight and Paste Guides adds them to those of another. Copy Guides is off
+  on a slide with none, and Paste Guides until guides are copied.
+- AC-26. A guide follows its page when pages are added, moved and deleted
+  before it, goes with a page that is deleted, and is on the copy of a
+  page that is copied.
+
+What the object moves with, the pin of its anchor, the guides while an
+object is resized and those of relative sizes and spaces have their
+criteria added here before each is built.
 
 ## Out of this item
 
