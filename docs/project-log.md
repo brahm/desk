@@ -4350,6 +4350,64 @@ paragraph, and objects on a second page.
 
 ### 2026-12-22
 
+#### Gave the three apps Reduce File Size, and kept movies out of the disk in the clear (SF-17) (#508)
+
+##### What this changes
+
+Reduce File Size works in the three apps, and movies and sounds no longer leave the document in the clear.
+
+- Desk Tables and Desk Slides have the Reduce File Size of Desk Writer. It shows the size of the file and an estimate of the smaller one.
+- The dialog has the choices of iWork 16.0: make large pictures smaller, remove the trimmed parts of movies and sounds, and the format and the quality of the movies.
+- Reduce This File changes the document as one step of Undo. Reduce a Copy saves a smaller copy, and leaves the document as it is.
+- The pictures of galleries, and the movies in groups, are made smaller too.
+- Movies and sounds are played, recorded and coded from memory. Before, those of a document with a password were written in the clear to the cache, and to `/tmp` while a movie was coded.
+
+This is the third and last pull request of part 11 of C1 (`docs/specs/SF-17-what-a-document-keeps.md`).
+
+##### Inventory rows and decisions
+
+- SF-17, AC-5 and AC-8. SF-18.
+- Done: T031 and S031.
+- Backlog done: B-187 and B-224. Four rows of the survey leave B-124, which keeps 207.
+- B-224 was planned for phase C2. It is done here, as the code it names was written again.
+
+##### Decisions assumed
+
+- D-097: movies and sounds are kept in memory in every document, with a password or not.
+- D-098: the choices of the dialog and what each one makes.
+
+##### How it was tested
+
+- `tests/ui/keeps.py` reduces a document of each app in place and as a copy. It compares the size of the file with the estimate, and undoes the change.
+- A test of `desk-ui` looks in the cache and in `/tmp` while a movie is played and coded. It failed before the fix.
+- The tests of `desk-odf`, `desk-model`, `desk-filters`, `desk-ui`, `desk-tables`, `desk-slides` and `desk-writer` pass, with Clippy at `-D warnings`. The interface tests `keeps`, `files`, `tables`, `shortcuts` and `slides` pass.
+- Local review of every file, and a security review. The trust boundary is the media of a document that is protected with a password. The findings, all fixed:
+  - Security, low: S-014, media written in the clear outside the document.
+  - Performance, medium: S-017, every movie of a document was coded at the same time.
+  - Medium: the command was off in Desk Tables. The interface test found it.
+  - Low: long names of formats were cut off, and some languages had the same access key twice in the dialog.
+- The automatic review found four more, all low and all fixed:
+  - The sizes said "Calculating…" for ever when the file could not be made. They now say "Unknown", and a test that failed before covers it.
+  - The notice said "File size reduced" even when nothing had been replaced.
+  - Reduce a Copy wrote a copy like the document when nothing got smaller. It now writes no file, and the interface test covers it.
+  - Movies that an older Desk had left in the cache stayed there. They are removed when an app starts.
+- The 11 new phrases are translated in the 39 languages, by Claude. No speaker of them has read the translations.
+- Not checked: HEVC, which this machine cannot code, so its choice in the dialog was not seen on the screen.
+- Not checked: the Mac was not connected for this change.
+- Not checked on this machine: the interface test of Desk Writer, which fails early here for a reason of the environment. The CI runs it.
+
+##### Risk of merging
+
+Medium. Every movie and sound now plays from memory, so a large movie takes that much memory while it is open. Reduce This File changes the pictures of the document, and one Undo brings them back.
+
+##### Left undone
+
+- B-258, to C2: read on the Mac what Low Quality makes of a movie, and whether Movie Quality stays on when the format is kept.
+
+##### Records updated
+
+`docs/inventory`, `docs/backlog/deferred.tsv`, `docs/decisions.md`, `docs/phases/C1.md`, `docs/specs/SF-17-what-a-document-keeps.md`, `docs/security`, the three surveys and `corpus/code-validation.tsv`, `docs/dashboard/reviews.tsv`, `po/`, and the records of #507.
+
 #### Named what a file lost in the three apps, and kept the pictures of copied pages (SF-17) (#507)
 
 ##### What this changes
