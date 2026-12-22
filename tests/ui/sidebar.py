@@ -91,7 +91,7 @@ def in_sidebar(app, name):
     window: a hidden view may hold a slide of the same name off it."""
     try:
         for node in walk(app):
-            if node.get_name() == name and node.get_role() == Atspi.Role.GROUPING and shows(node):
+            if node.get_name() == name and node.get_role() == Atspi.Role.LIST_ITEM and shows(node):
                 box = Atspi.Component.get_extents(node, Atspi.CoordType.WINDOW)
                 if 0 <= box.x < 400 and box.width > 0:
                     return node

@@ -4350,6 +4350,45 @@ paragraph, and objects on a second page.
 
 ### 2026-12-22
 
+#### Started phase C2: its plan, and a screen reader no longer ends Desk Writer (#526)
+
+Phase C2, the canvas and the objects, starts.
+
+- `docs/phases/C2.md` is its plan. It has eleven parts: the pictures that the maker approves, one surface for the page, the sheet and the slide, the objects on a sheet, and then each kind of object.
+- Desk Writer no longer ends when a screen reader or a magnifier asks where a character is on the screen. It answers with the place of a character or of a piece of text, says which character is at a point, and lets the screen reader move the cursor and select text.
+- The readings of Keynote 16.0 on the Mac are in its survey.
+
+##### Inventory rows and decisions
+
+- B-107 is done (W163).
+- B-158 keeps one reading: the context menu of a drawing, which Keynote makes from an iPhone or an iPad alone.
+- B-269 enters the backlog, in S2: Record Slideshow and live video on a slide, which turn on the microphone and the camera.
+- Eleven rows of `corpus/keynote-survey.tsv` say what Keynote does and what Desk does. What differs is in B-124, B-122 and B-112.
+
+##### Decisions assumed
+
+None.
+
+##### How it was tested
+
+- `tests/ui/rows.py` asks for the place of a character, of a word and of the end of a paragraph, for the character at a point, and moves the cursor and the selection. Before the fix the app ended at the first question.
+- `est_27_fields_read_as_what_they_show` and `the_text_is_the_paragraphs_with_new_lines` check the way from an offset to its place in the text, with a field and with accents.
+- The unit tests of the four app crates pass, with Clippy at `-D warnings`.
+- It was not tried with Orca or with the magnifier of GNOME running.
+
+##### Risk of merging
+
+Low. The new code runs only when an assistive technology asks.
+
+##### Left undone
+
+- The objects of the canvas are not in the accessibility tree yet: part 10 of C2 (SF-69).
+- The context menu of a drawing in Keynote (B-158), in C2, and what records sound or video (B-269), in S2.
+
+##### Records updated
+
+`docs/phases/C2.md`, `docs/dashboard/phases.tsv`, `docs/backlog/deferred.tsv`, the survey of Keynote with its rules, and the records of the pull request before.
+
 #### Closed phase C1: the shell, the documents and the commands (#525)
 
 Phase C1 is closed. The three apps have one window, one way to open, save, export and print a document, and one register of commands.

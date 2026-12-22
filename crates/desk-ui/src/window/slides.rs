@@ -159,6 +159,8 @@ impl Slides {
         let notes_revealer = gtk::Revealer::builder()
             .child(&column)
             .reveal_child(true)
+            // Until there is a slide.
+            .visible(false)
             .transition_type(gtk::RevealerTransitionType::SlideUp)
             .build();
         let size = gtk::Scale::with_range(
@@ -1107,7 +1109,6 @@ impl DocumentWindow {
         }
         slides.size.set_visible(on);
         self.controls.set_zoom_visible(!on);
-        slides.notes_revealer.set_visible(!on);
     }
 
     /// Shows what goes with the slide in sight: its notes, its position
@@ -1117,6 +1118,7 @@ impl DocumentWindow {
             return;
         };
         let slide = editor.current_slide();
+        self.thumbnails.follow(slide);
         if slides.notes_slide.get() != Some(slide) {
             self.keep_notes();
         }

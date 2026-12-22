@@ -135,8 +135,9 @@ def text_document(work):
 
 
 def prints_a_selection(app):
-    """The print dialog offers the slides selected in the sidebar, and has
-    the tab of the document."""
+    """The print dialog offers the slides selected in the sidebar, where
+    the slide shown always is one of them, and has the tab of the
+    document."""
 
     def in_print(role, label):
         return next((n for n in walk(app) if n.get_name() == label and n.get_role() == role), None)
@@ -145,17 +146,20 @@ def prints_a_selection(app):
         choice = wait_for("the print dialog", lambda: in_print(Atspi.Role.RADIO_BUTTON, "Selection"))
         return choice.get_state_set().contains(Atspi.StateType.SENSITIVE)
 
+    activate("Slides", "sidebar")
+    wait_for("the sidebar to hide", lambda: showing_named(app, "Slide 1") is None)
     activate("Slides", "print")
-    check("Print offers no selection while no slide is selected (SF-15 AC-7)", not selection_is_on())
+    check("Print offers no selection while the sidebar shows none (SF-15 AC-7)", not selection_is_on())
     check("Print has the tab of the document (EXP-04, W034)", in_print(Atspi.Role.PAGE_TAB, "Document") is not None)
     subprocess.run(["xdotool", "search", "--sync", "--onlyvisible", "--name", "^Print$", "windowfocus", "--sync"], check=True)
     press("Escape")
     wait_for("the print dialog to close", lambda: in_print(Atspi.Role.RADIO_BUTTON, "Selection") is None)
+    activate("Slides", "sidebar")
     window = subprocess.run(
         ["xdotool", "search", "--sync", "--onlyvisible", "--class", "desk-slides"],
         check=True, capture_output=True, text=True,
     ).stdout.split()[-1]
-    click(window, showing_named(app, "Slide 2"), 1)
+    click(window, wait_for("the second slide", lambda: showing_named(app, "Slide 2")), 1)
     activate("Slides", "print")
     check("and the slides selected in the sidebar (W034, SF-15 AC-7)", selection_is_on())
 

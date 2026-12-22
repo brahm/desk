@@ -50,7 +50,8 @@ The Export dialog:
 Print:
 
 - AC-7. The print dialog offers Selection while pages are selected in the
-  sidebar, and prints those alone (PS-1982).
+  sidebar, and prints those alone (PS-1982). The slide shown is always
+  selected while the navigator shows (B-170).
 - AC-8. The scale of Page Setup is in the print dialog, in its tab Page
   Setup, which GNOME gives (PS-1988).
 - AC-9. A test runs a print job to a file, and one with a page that

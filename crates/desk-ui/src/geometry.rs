@@ -16,6 +16,11 @@ pub const PAGE_GAP: f64 = 24.0;
 /// offers the same, from 25% to 400%.
 pub const ZOOM_LEVELS: [f64; 9] = [0.25, 0.5, 0.75, 1.0, 1.25, 1.5, 2.0, 3.0, 4.0];
 
+/// The smallest zoom that fits a page to the window, below the levels: a
+/// slide of 1920 by 1080 points at 25% is wider than a narrow window
+/// (B-222).
+pub const SMALLEST_FIT: f64 = 0.05;
+
 /// The zoom of a new window.
 pub const DEFAULT_ZOOM: f64 = 1.0;
 
@@ -28,14 +33,15 @@ pub fn zoom_in(zoom: f64) -> f64 {
         .unwrap_or(ZOOM_LEVELS[ZOOM_LEVELS.len() - 1])
 }
 
-/// The next zoom level below `zoom`, or the smallest.
+/// The next zoom level below `zoom`, or the smallest. A zoom below them,
+/// which fits a page to the window, stays.
 pub fn zoom_out(zoom: f64) -> f64 {
     ZOOM_LEVELS
         .iter()
         .rev()
         .copied()
         .find(|&level| level < zoom - 1e-6)
-        .unwrap_or(ZOOM_LEVELS[0])
+        .unwrap_or(ZOOM_LEVELS[0].min(zoom))
 }
 
 /// The sizes of the text of Screen View, as View > Text Size of Pages
@@ -92,7 +98,7 @@ pub enum Fit {
 pub fn fit_width(page_width: f64, width: f64, columns: usize) -> f64 {
     let columns = columns.clamp(1, 2) as f64;
     let available = (width - 2.0 * PAGE_GAP - (columns - 1.0) * PAGE_GAP).max(1.0);
-    (available / (columns * page_width * PIXELS_PER_POINT)).clamp(ZOOM_LEVELS[0], ZOOM_LEVELS[8])
+    (available / (columns * page_width * PIXELS_PER_POINT)).clamp(SMALLEST_FIT, ZOOM_LEVELS[8])
 }
 
 /// The zoom at which a whole page of `page_width` by `page_height` points
@@ -101,7 +107,7 @@ pub fn fit_page(page_width: f64, page_height: f64, width: f64, height: f64, colu
     let tall = (height - 2.0 * PAGE_GAP).max(1.0) / (page_height * PIXELS_PER_POINT);
     fit_width(page_width, width, columns)
         .min(tall)
-        .max(ZOOM_LEVELS[0])
+        .max(SMALLEST_FIT)
 }
 
 /// The zoom at which a box of `box_width` by `box_height` points fills
@@ -196,6 +202,23 @@ pub fn place_pages(
     (rects, content_width, y)
 }
 
+/// The page shown alone, as a slide is, in the middle of an area with
+/// `room` to fill, and the size that the area needs: that of the page and
+/// the gap around it, where the room is smaller (S001).
+pub fn place_alone(size: (f64, f64), zoom: f64, room: (f64, f64)) -> (PageRect, f64, f64) {
+    let scale = zoom * PIXELS_PER_POINT;
+    let (width, height) = (size.0 * scale, size.1 * scale);
+    let area_width = (width + 2.0 * PAGE_GAP).max(room.0);
+    let area_height = (height + 2.0 * PAGE_GAP).max(room.1);
+    let rect = PageRect {
+        x: ((area_width - width) / 2.0).floor(),
+        y: ((area_height - height) / 2.0).floor(),
+        width,
+        height,
+    };
+    (rect, area_width, area_height)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -207,6 +230,7 @@ mod tests {
         assert_eq!(zoom_in(4.0), 4.0);
         assert_eq!(zoom_out(1.0), 0.75);
         assert_eq!(zoom_out(0.25), 0.25);
+        assert_eq!(zoom_out(0.2), 0.2);
         assert_eq!(zoom_label(1.25), "125%");
     }
 
@@ -223,6 +247,10 @@ mod tests {
             1,
         );
         assert!((page - 0.5).abs() < 0.01, "{page}");
+        // A slide of 1920 by 1080 points, 2560 pixels wide, fits a narrow
+        // window below the smallest level (B-222).
+        let small = fit_page(1920.0, 1080.0, 304.0, 600.0, 1);
+        assert!((small - 0.1).abs() < 1e-9, "{small}");
         // Two pages side by side fit at half the zoom, less the gap.
         let two = fit_width(595.0, 2.0 * 793.0 + 3.0 * PAGE_GAP, 2);
         assert!((two - 1.0).abs() < 0.01, "{two}");
@@ -260,6 +288,20 @@ mod tests {
         assert_eq!(rects[1].y, rects[2].y);
         assert!(rects[1].y > rects[0].y);
         assert_eq!(rects[1].x, PAGE_GAP);
+    }
+
+    #[test]
+    fn s001_a_page_alone_is_in_the_middle() {
+        let size = (1024.0, 768.0);
+        // Smaller than the room: in the middle both ways.
+        let (rect, width, height) = place_alone(size, 0.25, (1000.0, 700.0));
+        assert_eq!((width, height), (1000.0, 700.0));
+        assert_eq!((rect.x, rect.y), (329.0, 222.0));
+        // Larger: the area grows to the page and the gap around it.
+        let (rect, width, height) = place_alone(size, 1.0, (1000.0, 700.0));
+        assert_eq!((rect.x, rect.y), (PAGE_GAP, PAGE_GAP));
+        assert_eq!(width, rect.width + 2.0 * PAGE_GAP);
+        assert_eq!(height, 1024.0 + 2.0 * PAGE_GAP);
     }
 
     #[test]

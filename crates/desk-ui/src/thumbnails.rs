@@ -5,10 +5,11 @@
 //!
 //! Each page shows small, with its number, and the pages of a section in
 //! one frame. A click on a page shows it and selects its section, with a
-//! yellow frame; Ctrl and Shift select more. The sections selected are cut,
-//! copied, pasted, duplicated and deleted, after a question, from the keys
-//! and the menu of the thumbnails, and dragged to another place, or copied
-//! there with Ctrl.
+//! frame in the accent color; Ctrl and Shift select more. In a presentation
+//! the slide shown is always one of those selected. The sections selected
+//! are cut, copied, pasted, duplicated and deleted, after a question, from
+//! the keys and the menu of the thumbnails, and dragged to another place,
+//! or copied there with Ctrl.
 
 use crate::commands;
 use std::cell::{Cell, RefCell};
@@ -34,6 +35,9 @@ const SLIDE_WIDTH: u32 = 132;
 /// whether the picture shows it yet (B-059).
 struct Thumb {
     page: desk_render::DisplayList,
+    /// The item with the picture and the number, and its section.
+    item: gtk::Box,
+    section: usize,
     picture: gtk::Picture,
     /// The width the page is drawn at.
     width: u32,
@@ -72,6 +76,8 @@ pub struct Thumbnails {
     view: DocumentView,
     /// The sections selected, by index, in the order chosen.
     selected: RefCell<Vec<usize>>,
+    /// The slide of a presentation that the view shows, once followed.
+    current: Cell<Option<usize>>,
     /// The frames of the sections.
     frames: RefCell<Vec<(usize, gtk::Box)>>,
     shown: Cell<bool>,
@@ -101,6 +107,7 @@ impl Thumbnails {
             .margin_bottom(12)
             .margin_start(12)
             .margin_end(12)
+            .accessible_role(gtk::AccessibleRole::List)
             .build();
         let root = gtk::ScrolledWindow::builder()
             .child(&list)
@@ -115,6 +122,7 @@ impl Thumbnails {
             editor,
             view: view.clone(),
             selected: RefCell::new(Vec::new()),
+            current: Cell::new(None),
             frames: RefCell::new(Vec::new()),
             shown: Cell::new(false),
             pending: Cell::new(false),
@@ -273,7 +281,7 @@ impl Thumbnails {
             // mockups of the sidebar draw them (50-sidebar-pages,
             // 50-sidebar-navigator).
             let item = gtk::Box::builder()
-                .accessible_role(gtk::AccessibleRole::Group)
+                .accessible_role(gtk::AccessibleRole::ListItem)
                 .orientation(if presentation {
                     gtk::Orientation::Horizontal
                 } else {
@@ -314,6 +322,8 @@ impl Thumbnails {
             self.connect_page(&item, index, section);
             thumbs.push(Thumb {
                 page,
+                item: item.clone(),
+                section,
                 picture,
                 width,
                 drawn,
@@ -354,6 +364,17 @@ impl Thumbnails {
         *self.thumbs.borrow_mut() = thumbs;
         *self.shape.borrow_mut() = Some(shape);
         self.show_selection();
+        // The new rows have their places once the list is laid out.
+        if presentation {
+            let weak = Rc::downgrade(self);
+            glib::idle_add_local_once(move || {
+                if let Some(this) = weak.upgrade()
+                    && let Some(slide) = this.current.get()
+                {
+                    this.reveal(slide);
+                }
+            });
+        }
         self.draw_soon();
     }
 
@@ -496,11 +517,15 @@ impl Thumbnails {
             };
             this.root.grab_focus();
             let modifiers = gesture.current_event_state();
+            let alone = this.view.shows_alone();
             {
                 let mut selected = this.selected.borrow_mut();
                 if modifiers.contains(gdk::ModifierType::CONTROL_MASK) {
                     if let Some(at) = selected.iter().position(|&s| s == section) {
-                        selected.remove(at);
+                        // The slide shown is always one of those selected.
+                        if !alone || selected.len() > 1 {
+                            selected.remove(at);
+                        }
                     } else {
                         selected.push(section);
                     }
@@ -514,20 +539,86 @@ impl Thumbnails {
                 }
             }
             this.show_selection();
-            this.view.scroll_to_page(page);
+            if !alone {
+                this.view.scroll_to_page(page);
+                return;
+            }
+            // Each slide is a section of its own. One taken out of those
+            // selected leaves the last of them shown.
+            let slide = match this.selected.borrow().last() {
+                Some(&last) if !this.selected.borrow().contains(&page) => last,
+                _ => page,
+            };
+            if let Some(editor) = (this.editor)() {
+                editor.go_to_page(slide);
+            }
         });
         item.add_controller(click);
     }
 
-    /// Frames the sections selected in yellow.
+    /// Scrolls to the slide that the view shows and frames it. Several
+    /// selected keep their frames while it is one of them (S001).
+    pub fn follow(&self, slide: usize) {
+        let moved = self.current.replace(Some(slide)) != Some(slide);
+        let known = self.selected.borrow().contains(&slide);
+        if !known {
+            *self.selected.borrow_mut() = vec![slide];
+            self.show_selection();
+        }
+        if moved || !known {
+            self.reveal(slide);
+        }
+    }
+
+    /// Scrolls so that a page shows whole.
+    fn reveal(&self, page: usize) {
+        let thumbs = self.thumbs.borrow();
+        let bounds = thumbs
+            .get(page)
+            .and_then(|thumb| thumb.item.compute_bounds(&self.list));
+        if let Some(bounds) = bounds {
+            let (top, bottom) = (
+                f64::from(bounds.y()),
+                f64::from(bounds.y() + bounds.height()),
+            );
+            let gap = f64::from(self.list.spacing());
+            self.root.vadjustment().clamp_page(top - gap, bottom + gap);
+        }
+    }
+
+    /// Takes away the selection. A presentation keeps the slide shown.
+    fn clear_selection(&self) {
+        self.selected.borrow_mut().clear();
+        if self.view.shows_alone()
+            && let Some(slide) = self.view.current_page()
+        {
+            self.follow(slide);
+        }
+    }
+
+    /// Frames the sections selected, and tells a screen reader which they
+    /// are.
     fn show_selection(&self) {
         let selected = self.selected.borrow();
-        for (section, frame) in self.frames.borrow().iter() {
-            if selected.contains(section) {
-                frame.add_css_class("selected");
+        let mark = |widget: &gtk::Widget, on: bool| {
+            if on {
+                widget.add_css_class("selected");
             } else {
-                frame.remove_css_class("selected");
+                widget.remove_css_class("selected");
             }
+        };
+        // The frame goes around the picture of a slide, without its number,
+        // as mockup slides/50-sidebar-navigator draws it.
+        let slides = self.view.shows_alone();
+        for (section, frame) in self.frames.borrow().iter() {
+            mark(frame.upcast_ref(), !slides && selected.contains(section));
+        }
+        for thumb in self.thumbs.borrow().iter() {
+            let on = selected.contains(&thumb.section);
+            mark(thumb.picture.upcast_ref(), slides && on);
+            thumb
+                .item
+                .update_state(&[gtk::accessible::State::Selected(Some(on))]);
         }
         let any = !selected.is_empty();
         for name in ["cut", "copy", "duplicate", "delete"] {
@@ -576,7 +667,7 @@ impl Thumbnails {
         if let Some(editor) = (self.editor)() {
             editor.move_sections(&selected, before, copy);
         }
-        self.selected.borrow_mut().clear();
+        self.clear_selection();
     }
 
     /// Deletes the sections selected, after asking.
@@ -634,7 +725,7 @@ impl Thumbnails {
             move |response| {
                 if let (Some(this), "delete") = (weak.upgrade(), response.as_str()) {
                     this.with_editor(|editor, selected| editor.delete_sections(&selected));
-                    this.selected.borrow_mut().clear();
+                    this.clear_selection();
                 }
             },
         );
@@ -654,7 +745,7 @@ impl Thumbnails {
         };
         add("cut", |this| {
             this.with_editor(|editor, selected| editor.cut_sections(&selected));
-            this.selected.borrow_mut().clear();
+            this.clear_selection();
         });
         add("copy", |this| {
             this.with_editor(|editor, selected| editor.copy_sections(&selected));

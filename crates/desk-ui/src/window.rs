@@ -787,20 +787,14 @@ impl DocumentWindow {
         pages.attach(ruler.widget(), 1, 0, 1, 1);
         pages.attach(vertical_ruler.widget(), 0, 1, 1, 1);
         pages.attach(view.widget(), 1, 1, 1, 1);
-        // Desk Slides has the presenter notes under the slide, and the
-        // light table in its place (KINT-05, KINT-09).
+        // Desk Slides has the light table in the place of the slide
+        // (KINT-09).
         let slides = presents.then(|| slides::Slides::new(editor_of()));
         let toasts = adw::ToastOverlay::new();
         if let Some(area) = &area {
             toasts.set_child(Some(&area.widget()));
         } else if let Some(slides) = &slides {
-            let column = gtk::Box::builder()
-                .orientation(gtk::Orientation::Vertical)
-                .build();
-            pages.set_vexpand(true);
-            column.append(&pages);
-            column.append(&slides.notes_revealer);
-            toasts.set_child(Some(&column));
+            toasts.set_child(Some(&pages));
             stack.add_named(slides.light_table.widget(), Some("light-table"));
             controls.add_to_zoom(&slides.size);
         } else {
@@ -875,6 +869,16 @@ impl DocumentWindow {
         // The zoom and the count float over the document (GNM-13).
         let document_overlay = gtk::Overlay::builder().child(&stack).build();
         controls.attach(&document_overlay);
+        // Desk Slides has the presenter notes under the slide and its zoom
+        // (KINT-05).
+        let content = gtk::Box::builder()
+            .orientation(gtk::Orientation::Vertical)
+            .build();
+        document_overlay.set_vexpand(true);
+        content.append(&document_overlay);
+        if let Some(slides) = &slides {
+            content.append(&slides.notes_revealer);
+        }
         // In a window narrower than the Inspector, it scrolls sideways
         // (HEADER_TINY), so that the window can still reach 360 px.
         let side_scroller = gtk::ScrolledWindow::builder()
@@ -883,7 +887,7 @@ impl DocumentWindow {
             .vscrollbar_policy(gtk::PolicyType::Never)
             .build();
         let split = adw::OverlaySplitView::builder()
-            .content(&document_overlay)
+            .content(&content)
             .sidebar(&side_scroller)
             .min_sidebar_width(INSPECTOR_WIDTH)
             .max_sidebar_width(INSPECTOR_WIDTH)
@@ -1047,10 +1051,16 @@ impl DocumentWindow {
         {
             let weak = Rc::downgrade(&this);
             this.stack.connect_visible_child_name_notify(move |stack| {
-                let document = stack.visible_child_name().as_deref() != Some("empty");
+                let shown = stack.visible_child_name();
+                let document = shown.as_deref() != Some("empty");
                 // An area brings its own controls over its document.
                 if let Some(this) = weak.upgrade() {
                     this.controls.set_shown(document && this.area.is_none());
+                    // The notes go with the slide, not with the light table.
+                    if let Some(slides) = &this.slides {
+                        let slide = shown.as_deref() == Some("document");
+                        slides.notes_revealer.set_visible(slide);
+                    }
                 }
                 for button in &parts.document_buttons {
                     button.set_visible(document);
