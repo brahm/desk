@@ -4350,6 +4350,39 @@ paragraph, and objects on a second page.
 
 ### 2026-12-22
 
+#### Merged an update of the kit from the template the project has (B-218) (#519)
+
+Nothing changes in the apps. `scripts/update-kit.py`, which brings the newer rules and scripts of the template into this project, had two defects.
+
+- It merges three ways, and took the first commit of the version the project has as the base. A version with later commits then showed conflicts that were not there. It takes now the commit whose files are the most like those of `docs/kit-files.tsv`.
+- A file git cannot merge, such as a picture, was replaced by the one of the kit when both had changed it. It stays as the project has it, the update lists it, and the script exits 1.
+
+##### Inventory rows and decisions
+
+- B-218 closes.
+
+##### Decisions assumed
+
+None.
+
+##### How it was tested
+
+- `scripts/test-update-kit.py` makes a small kit with two commits of one version and a picture both sides changed. It failed before the fix and passes after it. `scripts/project-checks.sh` runs it.
+- The checks of the records pass.
+- Local review of every file, with no finding. The script reads a local clone of the template that the maker already trusts, so the change opens no new boundary.
+
+##### Risk of merging
+
+Low. The script runs only when someone asks for an update of the kit, and its result is reviewed as a diff.
+
+##### Left undone
+
+- The template, `brahm/project-kit`, has the same two defects. The fix fits there as it is: the function `commit_of` and the list `binary` of this change. Brahm chose to keep the fix in Desk alone, a decision that the pull request of the mockups records.
+
+##### Records updated
+
+`docs/backlog/deferred.tsv`, `docs/kit.md` and the records of the pull request before.
+
 #### Took the last questions about the app out of the shared window (B-195) (#518)
 
 ##### What this changes
