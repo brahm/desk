@@ -209,7 +209,7 @@ def writer_views(work):
         press("ctrl+Home", "shift+End")
         wait_for("the count of the selection", lambda: app.shown("2 words"))
         check("the count of words is of the selection (W155, W010)", True)
-        app.act("zoom", "selection")
+        app.act("zoom-to-selection")
         wait_for("the selection to fill the window", lambda: app.shown("125%") is None)
         check("Zoom to Selection fills the window with it (W038, PS-1323)", True)
         app.act("zoom", "1")

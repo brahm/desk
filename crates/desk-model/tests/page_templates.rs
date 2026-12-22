@@ -75,6 +75,9 @@ fn w095_pages_come_from_templates_whose_placeholders_keep_their_content() {
         Some("Chapter")
     );
     assert_eq!(texts(document, 1), ["Title", ""]);
+    // A page as its template made it has nothing to put back (PS-2505).
+    assert!(!document.page_left_its_template(0));
+    assert!(!document.page_left_its_template(1));
     let copied = document
         .objects()
         .iter()
@@ -105,16 +108,21 @@ fn w095_pages_come_from_templates_whose_placeholders_keep_their_content() {
     let mut moved = line.clone();
     moved.frame.y = Length::from_points(500);
     editor
-        .edit("Type", |edit| {
-            edit.replace_object(typed)?;
-            edit.replace_object(moved)
-        })
+        .edit("Type", |edit| edit.replace_object(typed))
         .unwrap();
+    // The text of a placeholder is the page's.
+    assert!(!editor.document().page_left_its_template(1));
+    editor
+        .edit("Move", |edit| edit.replace_object(moved))
+        .unwrap();
+    // An object of the template moved on the page (PS-3273).
+    assert!(editor.document().page_left_its_template(1));
     editor
         .edit("Reapply", |edit| edit.apply_page_template(1, "Chapter"))
         .unwrap();
     let document = editor.document();
     assert_eq!(texts(document, 1), ["Chapter one", ""]);
+    assert!(!document.page_left_its_template(1));
     let back = document
         .objects()
         .iter()

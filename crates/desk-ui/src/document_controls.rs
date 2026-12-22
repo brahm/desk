@@ -276,7 +276,7 @@ pub fn zoom_menu(container: crate::ContainerKind) -> gio::Menu {
         menu.append_section(None, &fit);
     }
     let to = gio::Menu::new();
-    to.append_item(&commands::item("win.zoom('selection')"));
+    to.append_item(&commands::item("win.zoom-to-selection"));
     if slides {
         to.append_item(&commands::item("win.zoom('content')"));
         to.append_item(&commands::item("win.auto-center"));

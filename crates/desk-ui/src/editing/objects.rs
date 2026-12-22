@@ -899,6 +899,15 @@ impl TextEditor {
         self.state.borrow().objects.clone()
     }
 
+    /// What the pane shows for the objects selected when they are of
+    /// different kinds (OBJ-30).
+    pub fn different_kinds(&self) -> Option<crate::inspector::Context> {
+        let state = self.state.borrow();
+        let objects = state.editor.document().objects();
+        let selected = state.objects.iter().filter_map(|&id| objects.get(id));
+        crate::inspector::Context::of_different(selected)
+    }
+
     /// What the rules of the commands read of the objects selected
     /// (B-168 AC-9): how many, of which kinds, and whether the order of
     /// the objects lets them pass others, as Arrange does.

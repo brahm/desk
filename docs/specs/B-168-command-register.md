@@ -82,6 +82,7 @@ The register is built in steps, each a pull request.
 | 4 | The objects by kind: shapes, lines, images, masks, galleries, movies, sounds, charts, equations, groups, and several together, by D-087. The commands Desk lacks for them (the chart items, Remove Background, the placeholders) wait for the phase of their function. | AC-11 for those |
 | 5 | The tables, their cells, rows and columns, by D-088. The commands of tables Desk lacks wait for B-122. | AC-11 for those |
 | 6 | The context menus by kind of selection. | AC-4 the context menus, AC-12, AC-13 |
+| 7 | What was left on: Page Break, Reapply Page Template, Previous and Next Page, Zoom to Selection, Equation and the alignment, and the pane of objects of different kinds, by D-104. | AC-11 for those |
 
 ## Out of this item
 
@@ -100,8 +101,7 @@ The register is built in steps, each a pull request.
   and UI tests through the accessibility tree.
 - AC-8, AC-10, AC-12, AC-13: UI tests through the accessibility tree.
 - AC-9, AC-11: the test that reads the 1,488 rows of the state of the
-  menus of Pages 16.0. The rows B-135 names are the ones that fail
-  today.
+  menus of Pages 16.0.
 - The context menus are compared with those of Pages, Numbers and
   Keynote 16.0 on the Mac, by the rows of SF-33.
 
@@ -117,6 +117,9 @@ The register is built in steps, each a pull request.
 - D-088, assumed: Merge Cells needs more than one cell and less than a
   whole row or column, and Autofill needs more than one row or column
   with something to fill.
+- D-104, assumed: Add Page is a command apart from Page Break, objects
+  of different kinds have the Arrange tab alone, and Reapply Page
+  Template is on when the page is no longer as its template has it.
 - D-085, assumed: the menus take their labels from the register, a place
   may label a command by the place, and Search Commands shows the path
   of the command in Desk and matches the start of each word.

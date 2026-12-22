@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Gave a page layout document its own Inspector, and the fonts their looks (B-128) (#516)
 * Moved tabs between windows, and gave the views their keys (B-128, B-152) (#515)
 * Ran the items of the window and the documents in the apps (B-255) (#514)
 * Ran the window of Desk Slides and Desk Tables row by row (B-156, B-142) (#513)

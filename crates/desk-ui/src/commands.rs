@@ -134,6 +134,14 @@ pub struct State {
     pub text_overrides: bool,
     /// An object with text is selected.
     pub object_text: bool,
+    /// Objects of different kinds are selected, whose pane is Arrange
+    /// (OBJ-30).
+    pub mixed: bool,
+    /// Previous and Next go through the pages, and not the sections, the
+    /// notes or another place of Navigate By.
+    pub by_page: bool,
+    /// The page in sight is no longer as its page template has it.
+    pub left_template: bool,
 }
 
 /// What must hold for a command to run, over the [`State`] (B-168 AC-9).
@@ -196,6 +204,9 @@ pub enum When {
     One,
     /// Two objects or more are selected: Group.
     Objects,
+    /// Three objects or more are selected: Distribute Objects, as two
+    /// have nothing between them to move.
+    Spread,
     /// A group is selected: Ungroup.
     Group,
     /// An object that is not locked and not in a line of the text is
@@ -209,6 +220,16 @@ pub enum When {
     Comments,
     /// The document has more than one page to go to.
     Pages,
+    /// As `Pages`, while Previous and Next go through the pages.
+    Step,
+    /// Reapply Page Template would put something back on the page.
+    Template,
+    /// The selection is not objects of different kinds: the alignment of
+    /// the text.
+    Alike,
+    /// A table alone, with none of its cells, is not what is selected:
+    /// Equation, which goes beside any other object.
+    Equation,
     /// The selected text has phonetic guide text to remove.
     Phonetic,
     /// The page templates are not being edited: Image Gallery and Record
@@ -251,12 +272,17 @@ impl When {
             When::Cells => state.rows > 0,
             When::One => state.objects == 1,
             When::Objects => state.objects > 1,
+            When::Spread => state.objects > 2,
             When::Group => state.groups > 0,
             When::Unlocked => state.objects > state.locked + state.inline,
             When::Locked => state.locked > 0,
             When::Change => state.change,
             When::Comments => state.comments,
             When::Pages => state.pages > 1,
+            When::Step => state.pages > 1 || !state.by_page,
+            When::Template => state.left_template,
+            When::Alike => !state.mixed,
+            When::Equation => state.objects != 1 || state.tables != 1 || state.rows > 0,
             When::Phonetic => state.phonetic,
             When::NoTemplates => !state.templates,
             When::MergeFields => state.merge_fields,
@@ -685,13 +711,14 @@ pub const SHARED: &[Command] = &[
         Nothing,
     ),
     Command::run(
-        "win.zoom('selection')",
+        "win.zoom-to-selection",
         n_("Zoom to the selection"),
         &["<Control>parenright"],
         Panes,
         Nothing,
     )
-    .label(n_("Zoom to _Selection")),
+    .label(n_("Zoom to _Selection"))
+    .when(When::Selection),
     Command::run("win.fullscreen", n_("Fullscreen"), &["F11"], Panes, Nothing)
         .label(n_("_Fullscreen"))
         .iwork(n_("Enter Full Screen")),
@@ -914,7 +941,8 @@ pub const SHARED: &[Command] = &[
         Objects,
         Pages,
     )
-    .label(n_("_Equation…")),
+    .label(n_("_Equation…"))
+    .when(When::Equation),
     // Mask of Pages masks with a rectangle (OBJ-04).
     Command::run(
         "win.mask-with-shape('rectangle')",
@@ -1138,7 +1166,14 @@ pub const SHARED: &[Command] = &[
     Command::menu("win.record-audio", n_("Record _Audio…")).when(When::NoTemplates),
     Command::menu("win.insert-image-gallery", n_("Image _Gallery")).when(When::NoTemplates),
     Command::menu("win.insert-drawing", n_("Dra_wing")),
-    Command::menu("win.insert-page-break", n_("_Page Break")).named(n_("Insert page break")),
+    // Add Page works whatever is selected, where Page Break is of the
+    // text (PS-1714, PS-2462).
+    Command::menu("win.add-page", n_("_Blank Page"))
+        .named(n_("Add Page"))
+        .needs(Words),
+    Command::menu("win.insert-page-break", n_("_Page Break"))
+        .named(n_("Insert page break"))
+        .when(When::InText),
     Command::menu("win.insert-column-break", n_("_Column Break"))
         .named(n_("Insert column break"))
         .when(When::InText),
@@ -1193,8 +1228,8 @@ pub const SHARED: &[Command] = &[
         "win.distribute-objects('horizontally')",
         n_("_Horizontally"),
     )
-    .when(When::Object),
-    Command::menu("win.distribute-objects('vertically')", n_("_Vertically")).when(When::Object),
+    .when(When::Spread),
+    Command::menu("win.distribute-objects('vertically')", n_("_Vertically")).when(When::Spread),
     Command::menu("win.flip-horizontal", n_("Flip _Horizontally")).when(When::Flip),
     Command::menu("win.flip-vertical", n_("Flip _Vertically")).when(When::Flip),
     Command::menu("win.make-editable", n_("Make _Editable")).when(When::Shape),
@@ -1379,7 +1414,7 @@ pub const SHARED: &[Command] = &[
     Command::menu("win.set-password", n_("Set Pass_word…")),
     Command::menu("win.change-password", n_("Change Pass_word…")),
     Command::menu("win.page-templates", n_("Page _Templates…")),
-    Command::menu("win.reapply-page-template", n_("_Reapply Page Template")),
+    Command::menu("win.reapply-page-template", n_("_Reapply Page Template")).when(When::Template),
     Command::menu("win.mail-merge", n_("_Mail Merge…")).when(When::MergeFields),
     Command::menu("win.new-character-style", n_("_New Style from Selection"))
         .when(When::TextOverrides),
@@ -1387,7 +1422,7 @@ pub const SHARED: &[Command] = &[
     // The commands of an action with a parameter: the items of the menus
     // are its values, under its label, or named by what they go to.
     Command::menu("win.zoom", n_("_Zoom")),
-    Command::menu("win.align", n_("_Alignment")),
+    Command::menu("win.align", n_("_Alignment")).when(When::Alike),
     Command::menu("win.align-objects", n_("_Align Objects")).when(When::Object),
     Command::menu("win.mask-with-shape", n_("Mask with S_hape")).when(When::Image),
     Command::menu("win.author-color", n_("_Author Color")),
@@ -1395,7 +1430,7 @@ pub const SHARED: &[Command] = &[
     Command::menu("win.insert-chart-kind", n_("C_hart")),
     Command::menu("win.insert-shape", n_("S_hape")),
     Command::menu("win.insert-toc-in", n_("_Table of Contents")).when(When::InText),
-    Command::menu("win.navigate", n_("Previous or Next Place")),
+    Command::menu("win.navigate", n_("Previous or Next Place")).when(When::Step),
     Command::menu("win.navigate-by", n_("Navigate _By")),
     Command::menu("win.count", n_("Word Count")),
     Command::menu("win.object-wrap", n_("_Wrap")).needs(Words),
@@ -1844,6 +1879,7 @@ mod tests {
         Some(match selection {
             "the pointer in the text" => State {
                 in_text: true,
+                by_page: true,
                 ..one
             },
             "a word selected" => State {
@@ -1927,6 +1963,7 @@ mod tests {
             },
             "a shape and an image selected" => State {
                 objects: 2,
+                mixed: true,
                 shapes: 1,
                 images: 1,
                 flippable: 2,
@@ -1935,6 +1972,7 @@ mod tests {
             },
             "a shape and an image gallery selected" => State {
                 objects: 2,
+                mixed: true,
                 shapes: 1,
                 flippable: 1,
                 back: false,
@@ -1942,6 +1980,7 @@ mod tests {
             },
             "a shape and a chart selected" => State {
                 objects: 2,
+                mixed: true,
                 shapes: 1,
                 flippable: 1,
                 front: false,
@@ -1950,6 +1989,7 @@ mod tests {
             },
             "an image and a chart selected" | "an image and a table selected" => State {
                 objects: 2,
+                mixed: true,
                 images: 1,
                 flippable: 1,
                 front: false,
@@ -1958,11 +1998,15 @@ mod tests {
             },
             "a table and a chart selected" => State {
                 objects: 2,
+                mixed: true,
+                tables: 1,
                 front: false,
                 ..object
             },
             "a table, a chart and a shape selected" => State {
                 objects: 3,
+                mixed: true,
+                tables: 1,
                 shapes: 1,
                 flippable: 1,
                 front: false,
@@ -1970,6 +2014,8 @@ mod tests {
             },
             "a table, a chart, a shape and an image gallery selected with Select All" => State {
                 objects: 4,
+                mixed: true,
+                tables: 1,
                 shapes: 1,
                 flippable: 1,
                 ..object
@@ -2068,6 +2114,12 @@ mod tests {
             "Autofill Down" => "table-fill-down",
             "Autofill Right" => "table-fill-right",
             "Section Break" => "insert-section-break",
+            "Page Break" => "insert-page-break",
+            "Equation…" => "insert-equation",
+            "Reapply Page Template" => "reapply-page-template",
+            "Next Page" | "Previous Page" => "navigate",
+            "Zoom to Selection" => "zoom-to-selection",
+            "Align Left" | "Center" | "Align Right" | "Justify" => "align",
             "Bookmark" => "insert-bookmark",
             "Table of Contents > Document and Section" => "insert-toc-in",
             "Set as Default Text Box Appearance" => "default-text-box",
@@ -2108,6 +2160,19 @@ mod tests {
             assert!(!rules[action].holds(&shape), "{action} with a shape");
             assert!(rules[action].holds(&cell), "{action} in a cell");
         }
+    }
+
+    #[test]
+    fn b168_ac9_distribute_needs_three_objects() {
+        let rules = crate::profile::tests::profile("Pages", ContainerKind::Pages).rules();
+        let holds = |objects| {
+            rules["distribute-objects"].holds(&State {
+                objects,
+                ..State::default()
+            })
+        };
+        // PS-3198.
+        assert!(!holds(1) && !holds(2) && holds(3));
     }
 
     #[test]

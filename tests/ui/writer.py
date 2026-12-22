@@ -2268,7 +2268,7 @@ def page_layout(work):
         press("Return")
         time.sleep(1)
         check("typing puts no text in its body (INT-03)", text_of(document) == before)
-        activate("insert-page-break")
+        activate("add-page")
         press("ctrl+s")
         wait_for(
             "the document saved with two pages",
