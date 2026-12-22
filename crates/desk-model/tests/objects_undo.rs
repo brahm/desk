@@ -206,7 +206,7 @@ fn run(edit: &mut Edit, action: &Action) -> Result<(), ModelError> {
             Some(id) => {
                 let layer = [Layer::Front, Layer::Forward, Layer::Backward, Layer::Back]
                     [usize::from(*l) % 4];
-                edit.layer_objects(&[id], layer)
+                edit.layer_objects(&[id], |_| true, layer)
             }
             None => Ok(()),
         },

@@ -16,6 +16,7 @@
 //! history when it ends. The arrows nudge the selected objects by a point,
 //! or ten with Shift; Delete removes them and Escape deselects them.
 
+use std::collections::HashSet;
 use std::sync::Arc;
 
 use desk_layout::{DocumentLayout, PlacedObject, object_at};
@@ -284,9 +285,10 @@ fn set_line_shape(object: &mut Object, (rising, across, down): LineShape) {
 
 /// An object resized by dragging a handle to a point of the page: the
 /// handles on the other side stay where they are, as the object is
-/// rotated. With `keep`, a corner keeps the proportions of the object;
-/// with `from_center`, the opposite handles move as far the other way,
-/// and the center stays where it is, as Option resizes in Pages (OBJ-33).
+/// rotated. With `keep`, the object keeps its proportions, a side handle
+/// growing it both ways along the side across from it; with `from_center`,
+/// the opposite handles move as far the other way, and the center stays
+/// where it is, as Option resizes in Pages (OBJ-33).
 pub(super) fn resize(
     placed: &PlacedObject,
     handle: Handle,
@@ -355,24 +357,27 @@ pub(super) fn resize(
                     (t, b) = mirrored(b, h);
                 }
             }
-            let corner = (moves_left || moves_right) && (moves_top || moves_bottom);
-            if keep && corner && w > 0.0 && h > 0.0 {
-                let scale = ((r - l) / w).max((b - t) / h);
+            let (across, down) = (moves_left || moves_right, moves_top || moves_bottom);
+            if keep && w > 0.0 && h > 0.0 {
+                let scale = match (across, down) {
+                    (true, false) => (r - l) / w,
+                    (false, true) => (b - t) / h,
+                    _ => ((r - l) / w).max((b - t) / h),
+                };
                 let (nw, nh) = (w * scale, h * scale);
-                if from_center {
+                if from_center || !across {
                     (l, r) = ((w - nw) / 2.0, (w + nw) / 2.0);
-                    (t, b) = ((h - nh) / 2.0, (h + nh) / 2.0);
+                } else if moves_left {
+                    l = r - nw;
                 } else {
-                    if moves_left {
-                        l = r - nw;
-                    } else {
-                        r = l + nw;
-                    }
-                    if moves_top {
-                        t = b - nh;
-                    } else {
-                        b = t + nh;
-                    }
+                    r = l + nw;
+                }
+                if from_center || !down {
+                    (t, b) = ((h - nh) / 2.0, (h + nh) / 2.0);
+                } else if moves_top {
+                    t = b - nh;
+                } else {
+                    b = t + nh;
                 }
             }
         }
@@ -621,6 +626,33 @@ pub(super) fn find(layout: &DocumentLayout, id: NodeId) -> Option<(usize, &Place
     })
 }
 
+/// The selected objects of each page, with every object of the page that
+/// has a place in its order: those in the text have none. An object of a
+/// section layout, which shows on many pages, counts on the first.
+fn orders(layout: &DocumentLayout, selected: &[NodeId]) -> Vec<(Vec<NodeId>, HashSet<NodeId>)> {
+    let mut left: HashSet<NodeId> = selected.iter().copied().collect();
+    let mut pages = Vec::new();
+    for page in &layout.pages {
+        let placed = page
+            .objects
+            .iter()
+            .filter(|o| o.object.anchor != Anchor::InText);
+        let on_page: HashSet<NodeId> = placed.map(|o| o.object.id).collect();
+        let chosen: Vec<NodeId> = on_page
+            .iter()
+            .copied()
+            .filter(|id| left.remove(id))
+            .collect();
+        if !chosen.is_empty() {
+            pages.push((chosen, on_page));
+        }
+        if left.is_empty() {
+            break;
+        }
+    }
+    pages
+}
+
 /// Whether a point of a page is on a line of its text.
 pub(super) fn on_text(layout: &DocumentLayout, page: usize, x: f32, y: f32) -> bool {
     layout.pages.get(page).is_some_and(|page| {
@@ -862,7 +894,70 @@ pub struct ObjectInfo {
     pub same_anchor: bool,
     /// The object styles that the selected objects take.
     pub styles: ObjectStylesInfo,
+    /// Whether every selected object is locked.
+    pub all_locked: bool,
+    /// Whether a selected object can be turned and flipped: a table, a
+    /// chart, an image gallery and a sound stay upright, as in iWork.
+    pub turns: bool,
+    /// The measures of the selected objects.
+    pub measures: Measures,
 }
+
+/// What the Metrics group shows of the selected objects, in points and in
+/// hundredths of a degree: none where they differ.
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub struct Measures {
+    pub x: Option<f64>,
+    pub y: Option<f64>,
+    pub width: Option<f64>,
+    pub height: Option<f64>,
+    pub rotation: Option<i32>,
+    /// Constrain Proportions.
+    pub proportions: Option<bool>,
+    /// Whether Constrain Proportions can change: not that of a table or of
+    /// equations alone.
+    pub chooses_proportions: bool,
+}
+
+impl Measures {
+    fn of(objects: &[(&Object, Bounds)]) -> Self {
+        /// The value of all, or none when they differ.
+        fn same<T: Copy>(
+            mut values: impl Iterator<Item = T>,
+            eq: impl Fn(T, T) -> bool,
+        ) -> Option<T> {
+            let first = values.next()?;
+            values.all(|v| eq(first, v)).then_some(first)
+        }
+        // A thousandth of a point is what a length keeps.
+        let length = |of: fn(&Bounds) -> f64| {
+            same(objects.iter().map(|(_, b)| of(b)), |a, b| {
+                (a - b).abs() < 0.001
+            })
+        };
+        let is = |f: fn(&ObjectKind) -> bool| move |(o, _): &(&Object, Bounds)| f(&o.kind);
+        Self {
+            x: length(|b| b.0),
+            y: length(|b| b.1),
+            width: length(|b| b.2),
+            height: length(|b| b.3),
+            rotation: same(objects.iter().map(|(o, _)| o.rotation), |a, b| a == b),
+            proportions: same(
+                objects.iter().map(|(o, _)| o.keeps_proportions()),
+                |a, b| a == b,
+            ),
+            chooses_proportions: !objects
+                .iter()
+                .any(is(|k| matches!(k, ObjectKind::Table(_))))
+                && !objects
+                    .iter()
+                    .all(is(|k| matches!(k, ObjectKind::Equation(_)))),
+        }
+    }
+}
+
+/// A frame: its left, its top, its width and its height, in points.
+type Bounds = (f64, f64, f64, f64);
 
 /// The object styles of the kind of the first selected object that has
 /// any, as the Inspector shows them (MOD-04).
@@ -945,39 +1040,42 @@ impl TextEditor {
             let count = |yes: bool| usize::from(yes);
             into.groups += count(matches!(o.kind, ObjectKind::Group(_)));
             into.locked += count(o.locked);
+            into.flippable += count(o.kind.turns());
             into.inline += count(!o.locked && o.anchor == Anchor::InText);
             into.text_box |= selected.len() == 1 && matches!(o.kind, ObjectKind::TextBox(_));
             match &o.kind {
                 ObjectKind::Shape(shape) if !shape.is_line() => {
                     into.shapes += 1;
                     into.compound += count(matches!(shape, Shape::Compound(p) if p.len() > 1));
-                    into.flippable += 1;
                 }
                 ObjectKind::Image(_) => {
                     into.images += 1;
                     into.masked +=
                         count(o.picture.mask.is_some() || o.picture.mask_shape.is_some());
-                    into.flippable += 1;
                 }
                 ObjectKind::Media(media) => {
                     into.media += 1;
-                    into.flippable += count(!media.is_sound());
+                    into.sounds += count(media.is_sound());
                 }
                 ObjectKind::Table(_) => into.tables += 1,
-                ObjectKind::Chart(_) | ObjectKind::Gallery(_) => {}
-                _ => into.flippable += 1,
+                _ => {}
             }
         }
         // Arrange moves the unlocked objects selected past the others,
         // but those in the text, which have no place in the order.
-        let chosen: std::collections::HashSet<NodeId> = state.objects.iter().copied().collect();
-        let order: Vec<bool> = objects
-            .iter()
-            .filter(|o| o.anchor != Anchor::InText)
-            .map(|o| !o.locked && chosen.contains(&o.id))
-            .collect();
-        into.front = !order.windows(2).any(|w| w[0] && !w[1]);
-        into.back = !order.windows(2).any(|w| !w[0] && w[1]);
+        // Each page has an order of its own (D-114).
+        let (mut front, mut back) = (true, true);
+        for (chosen, page) in orders(&state.layout, &state.objects) {
+            let order: Vec<bool> = objects
+                .iter()
+                .filter(|o| page.contains(&o.id))
+                .map(|o| !o.locked && chosen.contains(&o.id))
+                .collect();
+            front &= !order.windows(2).any(|w| w[0] && !w[1]);
+            back &= !order.windows(2).any(|w| !w[0] && w[1]);
+        }
+        into.front = front;
+        into.back = back;
     }
 
     /// Whether objects are selected, rather than text.
@@ -1119,34 +1217,46 @@ impl TextEditor {
         let first = *state.objects.first()?;
         let document = state.editor.document();
         let object = document.objects().get(first)?.clone();
-        let frame = find(&state.layout, first).map_or(
-            (
-                object.frame.x.to_pt(),
-                object.frame.y.to_pt(),
-                object.frame.width.to_pt(),
-                object.frame.height.to_pt(),
-            ),
-            |(_, p)| {
+        let placed = |object: &Object| {
+            find(&state.layout, object.id).map_or(
                 (
-                    f64::from(p.x),
-                    f64::from(p.y),
-                    f64::from(p.width),
-                    f64::from(p.height),
-                )
-            },
-        );
-        let anchors: Vec<Anchor> = state
+                    object.frame.x.to_pt(),
+                    object.frame.y.to_pt(),
+                    object.frame.width.to_pt(),
+                    object.frame.height.to_pt(),
+                ),
+                |(_, p)| {
+                    (
+                        f64::from(p.x),
+                        f64::from(p.y),
+                        f64::from(p.width),
+                        f64::from(p.height),
+                    )
+                },
+            )
+        };
+        let frame = placed(&object);
+        // X and Y are those of the box that holds the object as turned.
+        let selected: Vec<(&Object, Bounds)> = state
             .objects
             .iter()
-            .filter_map(|id| document.objects().get(*id).map(|o| o.anchor))
+            .filter_map(|id| document.objects().get(*id))
+            .map(|o| {
+                let (x, y, w, h) = placed(o);
+                let (bx, by, _, _) = crate::arrange_pane::bounding_box((x, y, w, h), o.rotation);
+                (o, (bx, by, w, h))
+            })
             .collect();
         let styles = ObjectStylesInfo::of(document, &state.objects);
         Some(ObjectInfo {
-            object,
             frame,
             count: state.objects.len(),
-            same_anchor: anchors.windows(2).all(|w| w[0] == w[1]),
+            same_anchor: selected.windows(2).all(|w| w[0].0.anchor == w[1].0.anchor),
+            all_locked: selected.iter().all(|(o, _)| o.locked),
+            turns: selected.iter().any(|(o, _)| o.kind.turns()),
+            measures: Measures::of(&selected),
             styles,
+            object,
         })
     }
 
@@ -1355,8 +1465,15 @@ impl TextEditor {
             Layer::Backward => "Send Backward",
             Layer::Back => "Send to Back",
         };
-        self.arrange_objects(name, |edit, ids| {
-            edit.layer_objects(ids, layer).map(|()| None)
+        let pages = {
+            let state = self.state.borrow();
+            orders(&state.layout, &state.objects)
+        };
+        self.arrange_objects(name, |edit, _| {
+            for (chosen, page) in &pages {
+                edit.layer_objects(chosen, |o| page.contains(&o.id), layer)?;
+            }
+            Ok(None)
         });
     }
 
@@ -2738,7 +2855,8 @@ impl TextEditor {
                 .objects
                 .iter()
                 .map(|(p, o)| {
-                    let (x, y, width, height, shape) = resize(o, handle, point, shift, alt);
+                    let keep = shift || o.object.keeps_proportions();
+                    let (x, y, width, height, shape) = resize(o, handle, point, keep, alt);
                     Placement {
                         x,
                         y,
@@ -3001,6 +3119,12 @@ mod tests {
         assert!(near((x, y, w, h), (0.0, 50.0, 300.0, 150.0)));
         let (x, y, w, h, _) = resize(&flat, Handle::Top, (0.0, 110.0), false, true);
         assert!(near((x, y, w, h), (100.0, 110.0, 100.0, 30.0)));
+        // A side handle in proportion grows the object both ways along the
+        // side across from it (B-124 AC-10).
+        let (x, y, w, h, _) = resize(&flat, Handle::Right, (300.0, 0.0), true, false);
+        assert!(near((x, y, w, h), (100.0, 75.0, 200.0, 100.0)));
+        let (x, y, w, h, _) = resize(&flat, Handle::Bottom, (0.0, 200.0), true, false);
+        assert!(near((x, y, w, h), (50.0, 100.0, 200.0, 100.0)));
         // Turned a quarter, the right handle is at the top: dragging it up
         // makes the object wider, with its bottom where it was.
         let standing = placed(9000, Shape::Rectangle);
@@ -3008,6 +3132,143 @@ mod tests {
         assert!((hx - 150.0).abs() < 0.01 && (hy - 75.0).abs() < 0.01);
         let (x, y, w, h, _) = resize(&standing, Handle::Right, (150.0, 55.0), false, false);
         assert!(near((x, y, w, h), (90.0, 90.0, 120.0, 50.0)));
+    }
+
+    #[test]
+    fn b124_t171_s045_the_order_is_that_of_the_page_the_sheet_or_the_slide() {
+        crate::with_gtk(|| {
+            let mut slides = desk_model::Editor::new(desk_model::Document::new_presentation());
+            slides.edit("Add", |e| e.add_layout_page(0)).unwrap();
+            for document in [
+                desk_model::Document::new_word_processing(),
+                desk_model::Document::new_spreadsheet("Sheet", "Table"),
+                slides.document().clone(),
+            ] {
+                let two_slides = document.slides().is_some_and(|s| s.len() > 1);
+                let editor = TextEditor::new(&crate::view::DocumentView::new(), document);
+                let insert = |shape| {
+                    editor.insert_shape(shape);
+                    editor.selected_objects()[0]
+                };
+                let mut on_page = vec![insert(NewShape::Star), insert(NewShape::Ellipse)];
+                if two_slides {
+                    // In front in the document, on the other slide.
+                    let far = insert(NewShape::Rectangle);
+                    editor.set_object("Move", |o| o.anchor = Anchor::Page(1));
+                    assert!(!on_page.contains(&far));
+                }
+                if editor.document().is_spreadsheet() {
+                    // The table that a sheet starts with.
+                    let objects = editor.document().objects().iter().map(|o| o.id).collect();
+                    on_page = objects;
+                }
+                let state = |ids: &[NodeId]| {
+                    editor.select_objects(ids.to_vec());
+                    let mut state = crate::commands::State::default();
+                    editor.selected_object_state(&mut state);
+                    (state.front, state.back)
+                };
+                let (first, last) = (on_page[0], on_page[on_page.len() - 1]);
+                assert_eq!(state(&[last]), (true, false));
+                assert_eq!(state(&[first]), (false, true));
+                // With every object of the page, none is passed.
+                assert_eq!(state(&on_page), (true, true));
+                state(&[first]);
+                editor.layer_objects(Layer::Front);
+                assert_eq!(state(&[first]), (true, false));
+                // The order of the other slide stays.
+                if two_slides {
+                    let document = editor.document();
+                    let order: Vec<Anchor> = document.objects().iter().map(|o| o.anchor).collect();
+                    assert_eq!(*order.last().unwrap(), Anchor::Page(1));
+                }
+            }
+        });
+    }
+
+    #[test]
+    fn b124_s110_s111_s112_objects_are_lined_up_spread_grouped_flipped_and_locked_on_every_surface()
+    {
+        crate::with_gtk(|| {
+            for document in [
+                desk_model::Document::new_word_processing(),
+                desk_model::Document::new_spreadsheet("Sheet", "Table"),
+                desk_model::Document::new_presentation(),
+            ] {
+                let editor = TextEditor::new(&crate::view::DocumentView::new(), document);
+                let ids: Vec<NodeId> = [(10.0, 10.0), (30.0, 90.0), (200.0, 200.0)]
+                    .into_iter()
+                    .map(|(x, y)| {
+                        editor.insert_shape(NewShape::Rectangle);
+                        let frame = Frame::from_pt(x, y, 20.0, 40.0);
+                        editor.set_object("Place", |o| o.frame = frame);
+                        editor.selected_objects()[0]
+                    })
+                    .collect();
+                let places = || -> Vec<(f64, f64)> {
+                    let document = editor.document();
+                    let frame = |id: &NodeId| document.objects().get(*id).unwrap().frame;
+                    ids.iter()
+                        .map(frame)
+                        .map(|f| (f.x.to_pt(), f.y.to_pt()))
+                        .collect()
+                };
+                editor.select_objects(ids.clone());
+                editor.distribute_objects(Distribution::Evenly);
+                assert_eq!(places(), [(10.0, 10.0), (105.0, 105.0), (200.0, 200.0)]);
+                editor.align_objects(ObjectAlignment::Left);
+                assert_eq!(places(), [(10.0, 10.0), (10.0, 105.0), (10.0, 200.0)]);
+                editor.group_objects();
+                let group = editor.object_info().unwrap();
+                assert!(matches!(group.object.kind, ObjectKind::Group(_)));
+                assert_eq!(group.measures.height, Some(230.0));
+                editor.flip_objects(true);
+                assert!(editor.object_info().unwrap().object.flip_horizontal);
+                editor.ungroup_objects();
+                assert_eq!(editor.selected_objects().len(), 3);
+                // A locked object stays where it is.
+                editor.lock_objects(true);
+                editor.align_objects(ObjectAlignment::Top);
+                assert_eq!(places()[2], (10.0, 200.0));
+            }
+        });
+    }
+
+    #[test]
+    fn b124_t171_the_measures_are_those_that_all_the_objects_share() {
+        crate::with_gtk(|| {
+            let editor = TextEditor::new(
+                &crate::view::DocumentView::new(),
+                desk_model::Document::new_word_processing(),
+            );
+            editor.insert_shape(NewShape::Star);
+            let star = editor.selected_objects()[0];
+            editor.insert_shape(NewShape::Ellipse);
+            let both = vec![star, editor.selected_objects()[0]];
+            editor.set_object("Size", |o| {
+                o.frame.width = Length::from_points(200);
+                o.keep_proportions = true;
+            });
+            editor.select_objects(both.clone());
+            let info = editor.object_info().unwrap();
+            let measures = info.measures;
+            assert!(measures.height.is_some() && measures.width.is_none());
+            assert_eq!(measures.rotation, Some(0));
+            assert_eq!(measures.proportions, None);
+            assert!(measures.chooses_proportions && info.turns && !info.all_locked);
+            // One locked object is not all of them.
+            editor.select_objects(vec![star]);
+            editor.lock_objects(true);
+            assert!(editor.object_info().unwrap().all_locked);
+            editor.select_objects(both);
+            assert!(!editor.object_info().unwrap().all_locked);
+            // A table has no proportions to keep, and stays upright.
+            editor.insert_table();
+            let table = editor.document().objects().iter().last().unwrap().id;
+            editor.select_objects(vec![table]);
+            let info = editor.object_info().unwrap();
+            assert!(!info.measures.chooses_proportions && !info.turns);
+        });
     }
 
     #[test]

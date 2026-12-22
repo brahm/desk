@@ -223,17 +223,17 @@ KS-0186	Format	Advanced > Create Style	-	In	KXVI-30 S086	added	C2	-	planned	rule
 KS-0187	Format	Advanced > Define as Text Placeholder	Ctrl-Option-Cmd-T	In	KMES-07 S057	mapped	S1	-	planned	rule	-	-
 KS-0188	Format	Advanced > Define as Media Placeholder	Ctrl-Option-Cmd-I	In	KMES-08 S057	mapped	S1	-	planned	rule	-	-
 KS-0189	Format	Advanced > Set as Default Text Box Appearance	-	In	KMES-14 S087	mapped	C3	Objects > Set as Default Text Box Appearance, in Search Commands	planned	rule	-	-
-KS-0190	Arrange	Bring Forward	Option-Shift-Cmd-F	In	KOBJ-04 S111	mapped	C2	Arrange > Bring Forward (Ctrl+])	planned	rule	-	-
-KS-0191	Arrange	Bring to Front	Shift-Cmd-F	In	KOBJ-04 S111	mapped	C2	Arrange > Bring to Front (Shift+Ctrl+])	planned	rule	-	-
-KS-0192	Arrange	Send Backward	Option-Shift-Cmd-B	In	KOBJ-04 S111	mapped	C2	Arrange > Send Backward (Ctrl+[)	planned	rule	-	-
-KS-0193	Arrange	Send to Back	Shift-Cmd-B	In	KOBJ-04 S111	mapped	C2	Arrange > Send to Back (Shift+Ctrl+[)	planned	rule	-	-
-KS-0194	Arrange	Align Objects > Left, Center, Right, Top, Middle, Bottom	-	In	KOBJ-04 S110	mapped	C2	Arrange > Align Objects, the same six	planned	rule	-	-
-KS-0195	Arrange	Distribute Objects > Horizontally, Vertically, Evenly	-	In	KOBJ-04 S110	mapped	C2	Arrange > Distribute Objects > Horizontally, Vertically	planned	rule	-	Desk has no Evenly
-KS-0196	Arrange	Flip Horizontally, Flip Vertically	-	In	KOBJ-04 S112	mapped	C2	Arrange > Flip Horizontally, Flip Vertically	planned	rule	-	-
-KS-0197	Arrange	Lock	Cmd-L	In	KOBJ-04 S111	mapped	C2	Arrange > Lock (Ctrl+L)	planned	rule	-	-
-KS-0198	Arrange	Unlock	Option-Cmd-L	In	KOBJ-04 S111	mapped	C2	Arrange > Unlock (Shift+Ctrl+Alt+L)	planned	rule	-	-
-KS-0199	Arrange	Group	Option-Cmd-G	In	KOBJ-04 S111	mapped	C2	Arrange > Group (Ctrl+Alt+G)	planned	rule	-	-
-KS-0200	Arrange	Ungroup	Option-Shift-Cmd-G	In	KOBJ-04 S111	mapped	C2	Arrange > Ungroup (Shift+Ctrl+Alt+G)	planned	rule	-	-
+KS-0190	Arrange	Bring Forward	Option-Shift-Cmd-F	In	KOBJ-04 S111	mapped	C2	Arrange > Bring Forward (Ctrl+])	same	test	-	B-124 on every surface
+KS-0191	Arrange	Bring to Front	Shift-Cmd-F	In	KOBJ-04 S111	mapped	C2	Arrange > Bring to Front (Shift+Ctrl+])	same	test	-	B-124 on every surface
+KS-0192	Arrange	Send Backward	Option-Shift-Cmd-B	In	KOBJ-04 S111	mapped	C2	Arrange > Send Backward (Ctrl+[)	same	test	-	B-124 on every surface
+KS-0193	Arrange	Send to Back	Shift-Cmd-B	In	KOBJ-04 S111	mapped	C2	Arrange > Send to Back (Shift+Ctrl+[)	same	test	-	B-124 on every surface
+KS-0194	Arrange	Align Objects > Left, Center, Right, Top, Middle, Bottom	-	In	KOBJ-04 S110	mapped	C2	Arrange > Align Objects, the same six	same	test	-	B-124 on every surface
+KS-0195	Arrange	Distribute Objects > Horizontally, Vertically, Evenly	-	In	KOBJ-04 S110	mapped	C2	Arrange > Distribute Objects > Horizontally, Vertically, Evenly	same	test	-	B-124 AC-12
+KS-0196	Arrange	Flip Horizontally, Flip Vertically	-	In	KOBJ-04 S112	mapped	C2	Arrange > Flip Horizontally, Flip Vertically	same	test	-	B-124 on every surface
+KS-0197	Arrange	Lock	Cmd-L	In	KOBJ-04 S111	mapped	C2	Arrange > Lock (Ctrl+L)	same	test	-	B-124 on every surface
+KS-0198	Arrange	Unlock	Option-Cmd-L	In	KOBJ-04 S111	mapped	C2	Arrange > Unlock (Shift+Ctrl+Alt+L)	same	test	-	B-124 on every surface
+KS-0199	Arrange	Group	Option-Cmd-G	In	KOBJ-04 S111	mapped	C2	Arrange > Group (Ctrl+Alt+G)	same	test	-	B-124 on every surface
+KS-0200	Arrange	Ungroup	Option-Shift-Cmd-G	In	KOBJ-04 S111	mapped	C2	Arrange > Ungroup (Shift+Ctrl+Alt+G)	same	test	-	B-124 on every surface
 KS-0201	View	Show Tab Bar	-	In	KINT-05 KGNM-01 S013	mapped	B1	The tab bar shows with two presentations	same	test	-	-
 KS-0202	View	Show All Tabs	-	In	KINT-05 KGNM-01 S013	mapped	B1	The Open Documents button of the header bar	same	screen	-	-
 KS-0203	View	Navigator	-	In	KINT-07 KGNM-13 S036	mapped	done	The switcher of the sidebar > Navigator, and View > Navigator	same	test	-	-
@@ -350,11 +350,11 @@ KS-0313	Format: text	Drop Cap, for the text of a shape	-	In	KXVI-24 S072	added	C
 KS-0314	Format: text box	A new text box takes the paragraph style Body and grows with its text	-	In	KTXT-05 S087	mapped	C3	The Text Box button puts a box of 300 points on the slide	planned	rule	-	-
 KS-0315	Format: text box	Style tab: Shape Styles, six a page on two pages	-	In	KXVI-30 S086	added	C2	-	planned	rule	-	-
 KS-0316	Format: text box	Style tab: Fill, Border, Shadow, Reflection, Opacity	-	In	KOBJ-01 S106 S107	mapped	C2	-	planned	rule	-	-
-KS-0317	Format: text box	Arrange tab: Back, Front, Backward, Forward	-	In	KOBJ-04 S111	mapped	C2	-	planned	rule	-	-
-KS-0318	Format: text box	Arrange tab: Align and Distribute	-	In	KOBJ-04 S110	mapped	C2	-	planned	rule	-	-
-KS-0319	Format: text box	Arrange tab: Size (Width, Height, Constrain proportions) and Position (X, Y)	-	In	KOBJ-04 S110 S112	mapped	C2	-	planned	rule	-	-
-KS-0320	Format: text box	Arrange tab: Rotate, with the wheel, Angle and the two Flip buttons	-	In	KOBJ-04 S112	mapped	C2	-	planned	rule	-	-
-KS-0321	Format: text box	Arrange tab: Lock, Unlock, Group, Ungroup	-	In	KOBJ-04 S111	mapped	C2	-	planned	rule	-	-
+KS-0317	Format: text box	Arrange tab: Back, Front, Backward, Forward	-	In	KOBJ-04 S111	mapped	C2	The row Order: Bring to Front, Bring Forward, Send Backward, Send to Back	same	test	-	B-124 AC-1
+KS-0318	Format: text box	Arrange tab: Align and Distribute	-	In	KOBJ-04 S110	mapped	C2	The row Align, Distribute and Flip, with its menu	same	test	-	B-124 AC-1
+KS-0319	Format: text box	Arrange tab: Size (Width, Height, Constrain proportions) and Position (X, Y)	-	In	KOBJ-04 S110 S112	mapped	C2	X, Y, Width, Height and Constrain Proportions	same	test	-	B-124 AC-9
+KS-0320	Format: text box	Arrange tab: Rotate, with the wheel, Angle and the two Flip buttons	-	In	KOBJ-04 S112	mapped	C2	Rotate (°) and the row Flip with two buttons	by decision	test	-	The approved mockups have no dial (D-065, B-124)
+KS-0321	Format: text box	Arrange tab: Lock, Unlock, Group, Ungroup	-	In	KOBJ-04 S111	mapped	C2	The row Group, with Group and Ungroup, and the switch Locked	same	test	-	B-124 AC-1
 KS-0322	Format: shape	Style: Shape Styles, six a page on two pages	-	In	KXVI-30 S086	added	C2	-	planned	rule	-	-
 KS-0323	Format: shape	Style: Fill, with No Fill, Color Fill, Gradient Fill, Advanced Gradient Fill, Image Fill, Advanced Image Fill	-	In	KOBJ-01 KXVI-16 S107	added	C2	-	planned	rule	-	-
 KS-0324	Format: shape	Style: Advanced Gradient Fill has a bar of colour stops, linear or radial, a button that reverses it and Angle	-	In	KXVI-16 S107	added	C2	-	planned	rule	-	-
@@ -368,8 +368,8 @@ KS-0331	Format: connection line	The tabs Style and Arrange	-	In	KXVI-39 S103	add
 KS-0332	Format: connection line	Style: Line Styles, six a page on two pages	-	In	KXVI-30 S086	added	C2	-	planned	rule	-	-
 KS-0333	Format: connection line	Style: Stroke, with No Stroke and Line, a stroke style, a colour, a width (2 pt) and Endpoints at the start and at the end	-	In	KOBJ-01 S103	mapped	C2	-	planned	rule	-	-
 KS-0334	Format: connection line	Style: Shadow, Reflection, Opacity	-	In	KOBJ-01 S106	mapped	C2	-	planned	rule	-	-
-KS-0335	Format: connection line	Arrange: Start (X, Y) and End (X, Y)	-	In	KOBJ-04 S110	mapped	C2	-	planned	rule	-	-
-KS-0336	Format: connection line	Arrange: Rotate (Angle, Flip)	-	In	KOBJ-04 S112	mapped	C2	-	planned	rule	-	-
+KS-0335	Format: connection line	Arrange: Start (X, Y) and End (X, Y)	-	In	KOBJ-04 S110	mapped	C2	Position: Start X, Start Y, End X, End Y	same	test	-	B-124 AC-3
+KS-0336	Format: connection line	Arrange: Rotate (Angle, Flip)	-	In	KOBJ-04 S112	mapped	C2	Rotate and Flip	same	test	-	B-124 AC-3
 KS-0337	Format: connection line	Arrange: Connection, with Straight, Curved and Angled	-	In	KXVI-39 S103	added	C2	-	planned	rule	-	-
 KS-0338	Format: connection line	Arrange: Offset of the start and of the end	-	In	KXVI-39 S103	added	C2	-	planned	rule	-	-
 KS-0339	Format: connection line	Ten stroke styles: solid, three kinds of dashes, round dots, chalk, three brushes and a pen cut on the slant; and the same eleven choices for each endpoint: none, triangle, circle, diamond, open arrow, notched arrow, square, open square, open circle, inverted triangle and bar	-	In	KOBJ-01 S103	mapped	C2	Style tab > Border and Endpoints: eight patterns and five line ends	differs	code	B-124	Read on the Mac on 22 December 2026
@@ -391,7 +391,7 @@ KS-0354	Format: image	Image: Super Resolution	-	Out	S099	-	-	-	out	rule	-	-
 KS-0355	Format: image	Image: Remove Background	-	In	KOBJ-01 S096	mapped	C2	-	planned	rule	-	-
 KS-0356	Format: image	Image: Adjustments, with Exposure, Saturation, Enhance, the button of the Adjust Image window and Reset	-	In	KOBJ-01 S097	mapped	C2	-	planned	rule	-	-
 KS-0357	Format: image	Image: Description, the alternative text	-	In	KXVI-33 S095	added	C2	-	planned	rule	-	-
-KS-0358	Format: image	Arrange: the same as the shape, and Original Size	-	In	KOBJ-04 KOBJ-02 S110 S112	mapped	C2	-	planned	rule	-	-
+KS-0358	Format: image	Arrange: the same as the shape, and Original Size	-	In	KOBJ-04 KOBJ-02 S110 S112	mapped	C2	The Arrange tab of a shape, and Original Size	same	test	-	B-124
 KS-0359	Format: image	The Adjust Image window: a histogram of the three colors; Levels with three markers; Exposure, Contrast and Saturation from the middle; Highlights, Shadows, Sharpness and De-noise from the left; Temperature and Tint from the middle; Enhance and Reset, which is off with nothing adjusted	-	In	KOBJ-01 S008	mapped	C2	Image tab > Adjust Image…: no histogram, Highlights, Shadows or De-noise, and two points of Levels	differs	code	B-124	Read on the Mac on 22 December 2026. The window is that of Pages (PS-0503)
 KS-0360	Format: image gallery	The tabs Gallery and Arrange	-	In	KXVI-32 S098	added	C2	-	planned	rule	-	-
 KS-0361	Format: image gallery	Gallery, Appearance: Title; Caption, with Individual Caption for Each Image or Same Caption for All Images	-	In	KXVI-32 KXVI-43 S098 S108	added	C2	-	planned	rule	-	-
@@ -437,7 +437,7 @@ KS-0400	Format: table	Cell: Fill	-	In	KTAB-06 S125	mapped	C4	-	planned	rule	-	-
 KS-0401	Format: table	Cell: Border, with nine positions, Border Styles, a stroke, a colour and a width	-	In	KTAB-06 S125	mapped	C4	-	planned	rule	-	-
 KS-0402	Format: table	Cell: Conditional Highlighting…	-	In	KTAB-08 S127	mapped	C4	-	planned	rule	-	-
 KS-0403	Format: table	Text: the paragraph style, Style and Layout, Font, the character style, Text Color, five alignment buttons with the automatic one of the cell, indent, vertical alignment, Wrap Text in Cell and Spacing	-	In	KTAB-06 KTXT-07 S125	mapped	C4	-	planned	rule	-	-
-KS-0404	Format: table	Arrange: Back, Front, Backward, Forward; Align; Distribute; Size; Position; Lock; Group; Rotate is inactive	-	In	KOBJ-04 S110 S122	mapped	C2 C4	-	planned	rule	-	-
+KS-0404	Format: table	Arrange: Back, Front, Backward, Forward; Align; Distribute; Size; Position; Lock; Group; Rotate is inactive	-	In	KOBJ-04 S110 S122	mapped	C2 C4	The Arrange tab, with Rotate, Flip and Constrain Proportions off	same	test	-	B-124 AC-7
 KS-0405	Format: table	Lock of a table and the direction of a table for a language that runs from right to left	-	In	KGNM-08 KXVI-50 S128	added	C4	-	planned	rule	-	Read in the guide of 16.0 (Resize, move, or lock a table; Format tables for bidirectional text)
 KS-0406	Format: table	The formula editor of a cell and the Functions browser	-	In	KTAB-10 S126	mapped	C4	-	unchecked	none	B-161	Not opened in Keynote; they are those of Numbers (corpus/numbers-survey.tsv)
 KS-0407	Format: chart	The tabs Chart, Axis, Series and Arrange	-	In	KGRF-03 S132	mapped	C5	-	planned	rule	-	-
@@ -464,7 +464,7 @@ KS-0427	Format: chart	Axis, Category: Category Labels, with None, Auto-Fit Label
 KS-0428	Format: chart	Series: Value Labels, None at first	-	In	KGRF-03 S132	mapped	C5	-	planned	rule	-	-
 KS-0429	Format: chart	Series: Trendlines, with None, Linear, Logarithmic, Polynomial, Power, Exponential and Moving Average	-	In	KGRF-03 S132	mapped	C5	-	planned	rule	-	-
 KS-0430	Format: chart	Series: Error Bars, with None, Positive and Negative, Positive Only and Negative Only	-	In	KGRF-03 S132	mapped	C5	-	planned	rule	-	-
-KS-0431	Format: chart	Arrange: Back, Front, Backward, Forward; Align; Distribute; Size; Position; Lock; Group; no Rotate	-	In	KOBJ-04 S110 S132	mapped	C2 C5	-	planned	rule	-	-
+KS-0431	Format: chart	Arrange: Back, Front, Backward, Forward; Align; Distribute; Size; Position; Lock; Group; no Rotate	-	In	KOBJ-04 S110 S132	mapped	C2 C5	The Arrange tab, with Rotate and Flip off	same	test	-	B-124 AC-7
 KS-0432	Format: chart	The chart data editor, and the controls of a pie, a 3D and an interactive chart	-	In	KGRF-01 KXVI-53 S131 S134 S130	added	C5	-	unchecked	none	B-161	Not opened in Keynote; the pane is that of Numbers, read in corpus/numbers-survey.tsv
 KS-0433	Format: chart	A selected chart shows the button Edit Chart Data	-	In	KGRF-01 S131	mapped	C5	-	planned	rule	-	-
 KS-0434	Animate: transition	With no transition the pane reads No Transition Effects and has the button Add an Effect	-	In	KTRN-01 S136	mapped	S3	Inspector > Animation shows a page that says No Animations Yet	planned	rule	-	-

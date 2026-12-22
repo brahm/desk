@@ -6808,6 +6808,8 @@ fn t163_t164_every_kind_of_object_comes_back_on_a_sheet_and_on_a_slide() {
                         // The lines are as thick as their frame says.
                         object.frame = drawing.frame;
                     }
+                    // Every other object has not what its kind starts with.
+                    object.keep_proportions ^= i % 2 == 0;
                     object.anchor = anchor;
                     placed.push(object.id);
                     edit.add_object(object)?;
@@ -6850,6 +6852,7 @@ fn t163_t164_every_kind_of_object_comes_back_on_a_sheet_and_on_a_slide() {
         assert_eq!(read.objects().len(), written.objects().len());
         for (before, after) in written.objects().iter().zip(read.objects().iter()) {
             assert_eq!(after.placeholder, before.placeholder);
+            assert_eq!(after.keep_proportions, before.keep_proportions);
             match &before.kind {
                 ObjectKind::Table(_) => {
                     assert!(matches!(after.kind, ObjectKind::Table(_)));

@@ -66,6 +66,10 @@ pub struct Object {
     pub contour_parts: ContourParts,
     /// Whether it cannot be moved, resized or deleted until unlocked.
     pub locked: bool,
+    /// Whether a new width changes its height in proportion, and a new
+    /// height its width: Constrain Proportions. [`Self::keeps_proportions`]
+    /// says what holds for the kinds that do not choose.
+    pub keep_proportions: bool,
     /// What the copies of one object share with it, so that Magic Move
     /// of Desk Slides takes them for the same object on two slides; none
     /// for an object never copied (IOP-33).
@@ -482,6 +486,7 @@ impl Object {
     pub fn new(id: NodeId, kind: ObjectKind, frame: Frame) -> Self {
         Self {
             id,
+            keep_proportions: kind.starts_in_proportion(),
             kind,
             frame,
             anchor: Anchor::Page(0),
@@ -537,6 +542,17 @@ impl Object {
             points.pop();
         }
         (points.len() >= 3).then(|| points.into())
+    }
+
+    /// Whether its sizes change together: always those of an equation, whose
+    /// glyphs would be stretched, never those of a table, and otherwise as
+    /// Constrain Proportions says.
+    pub fn keeps_proportions(&self) -> bool {
+        match self.kind {
+            ObjectKind::Equation(_) => true,
+            ObjectKind::Table(_) => false,
+            _ => self.keep_proportions,
+        }
     }
 
     /// Whether text can be typed in it: a text box, or a shape but a
@@ -668,6 +684,28 @@ pub enum ObjectKind {
     /// A drawing: lines drawn freehand, and the areas they close filled
     /// (W117).
     Drawing(Arc<crate::Drawing>),
+}
+
+impl ObjectKind {
+    /// Whether a new object of the kind has Constrain Proportions on: what
+    /// was made elsewhere, or drawn as a whole, looks wrong stretched.
+    pub fn starts_in_proportion(&self) -> bool {
+        match self {
+            Self::Image(_) | Self::Model(_) | Self::Drawing(_) => true,
+            Self::Media(media) => !media.is_sound(),
+            _ => false,
+        }
+    }
+
+    /// Whether an object of the kind can be turned and flipped: a table, a
+    /// chart, an image gallery and a sound stay upright, as in iWork.
+    pub fn turns(&self) -> bool {
+        match self {
+            Self::Table(_) | Self::Chart(_) | Self::Gallery(_) => false,
+            Self::Media(media) => !media.is_sound(),
+            _ => true,
+        }
+    }
 }
 
 impl From<Shape> for ObjectKind {
@@ -1445,6 +1483,25 @@ mod tests {
             histogram.add(p);
         }
         histogram
+    }
+
+    #[test]
+    fn b124_an_object_keeps_its_proportions_by_its_kind_and_its_setting() {
+        let object = |kind: ObjectKind| {
+            let frame = Frame::from_pt(0.0, 0.0, 10.0, 10.0);
+            Object::new(NodeId::new(1).unwrap(), kind, frame)
+        };
+        let mut shape = object(Shape::Rectangle.into());
+        assert!(!shape.keeps_proportions());
+        shape.keep_proportions = true;
+        assert!(shape.keeps_proportions());
+        assert!(object(ObjectKind::Drawing(Arc::default())).keeps_proportions());
+        // The glyphs of an equation are never stretched.
+        let mut equation = object(ObjectKind::Equation(Arc::new(
+            crate::Equation::from_mathml("<math/>"),
+        )));
+        equation.keep_proportions = false;
+        assert!(equation.keeps_proportions());
     }
 
     #[test]

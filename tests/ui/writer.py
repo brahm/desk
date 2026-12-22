@@ -1279,10 +1279,10 @@ def open_with_a_shape(work, name, shape=SHAPE, extra=None):
 def toggle_switch_row(app, title, what):
     """Turns the switch of the first showing row titled `title`."""
     def has_switch(node):
-        return any(n.get_role() in SWITCHES for n in walk(node))
+        return any(n.get_role() in SWITCHES and n.get_n_actions() for n in walk(node))
 
     switch = wait_for(what, lambda: inspector_node(app, title, has_switch))
-    toggle = next(node for node in walk(switch) if node.get_role() in SWITCHES)
+    toggle = next(n for n in walk(switch) if n.get_role() in SWITCHES and n.get_n_actions())
     Atspi.Action.do_action(toggle, 0)
 
 
@@ -2034,7 +2034,15 @@ def spin_of(app, title):
     def has_spin(node):
         return any(n.get_role() == Atspi.Role.SPIN_BUTTON for n in walk(node))
 
-    row = wait_for(f"the {title} row of the Inspector", lambda: inspector_node(app, title, has_spin))
+    def the_row():
+        # A row of Libadwaita is named by its title and its unit.
+        return next(
+            (n for n in walk(app) if n.get_role() == Atspi.Role.SPIN_BUTTON
+             and n.get_name().startswith(title + " ") and showing(n)),
+            None,
+        ) or inspector_node(app, title, has_spin)
+
+    row = wait_for(f"the {title} row of the Inspector", the_row)
     return next(node for node in walk(row) if node.get_role() == Atspi.Role.SPIN_BUTTON)
 
 
@@ -2990,7 +2998,8 @@ def header_and_menus(work):
 # tab of an object shows, in place of the format bar (step 2 of M+).
 TEXT_PANE = ("Paragraph Style", "Font Family", "Size", "Bold", "Italic", "Underline",
              "Strikethrough", "Text Color", "Character Style", "Align Left")
-ARRANGE_PANE = ("Bring to Front", "Send to Back", "Arrange")
+ARRANGE_PANE = ("Bring to Front", "Bring Forward", "Send Backward", "Send to Back",
+                "Align, Distribute and Flip", "Group", "Ungroup")
 
 
 def action_state(name):
@@ -3426,7 +3435,7 @@ def format_pane(work):
         wait_for("the Arrange tab", lambda: showing_named(app, "Bring to Front"))
         missing = [b for b in ARRANGE_PANE if showing_named(app, b) is None]
         check(
-            "a selected object has its order and the Arrange menu in the Arrange tab (INT-12)",
+            "a selected object has its order, its groups and the Arrange menu in the Arrange tab (INT-12, B-124)",
             not missing,
         )
         activate("object-reflection")
@@ -3798,30 +3807,20 @@ def tables_and_charts(work):
 
         wait_for("the new table style in the saved file", template_saved)
         check("the Table tab shows the table styles and Create Style keeps one (PXV-14)", True)
-        # Lock leaves the table selected as an object, with its tabs off
-        # until Unlock, and the file keeps it locked (PXV-16).
+        # Lock leaves the table selected as an object, with the Arrange tab
+        # alone until Unlock, and the file keeps it locked (PXV-16).
         activate("lock")
-
-        def tabs_off():
-            # The group of the button is turned off, which AT-SPI shows on
-            # the group, not on the button inside it.
-            node = create
-            for _ in range(8):
-                if node is None:
-                    return False
-                if not node.get_state_set().contains(Atspi.StateType.SENSITIVE):
-                    return True
-                node = node.get_parent()
-            return False
-
-        wait_for("the Table tab to turn off for a locked table", tabs_off)
+        wait_for(
+            "the Arrange tab alone for a locked table",
+            lambda: showing_named(app, "Bring to Front") and not showing_named(app, "Create Style"),
+        )
         press("ctrl+s")
         wait_for(
             "the locked table in the saved file",
             lambda: saved_content(letter, r'style:protect="position size"'),
         )
         activate("unlock")
-        wait_for("the Table tab to come back", lambda: not tabs_off())
+        wait_for("the Table tab to come back", lambda: showing_named(app, "Create Style"))
         check("a locked table is not edited and the file keeps the lock (PXV-16)", True)
         activate("insert-chart-kind", "pie")
         wait_for("the Chart tab", lambda: context_title(app, "Chart"))

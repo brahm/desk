@@ -48,7 +48,7 @@ pub enum Unit {
 
 impl Unit {
     /// The symbol after the value.
-    fn symbol(self) -> String {
+    pub(crate) fn symbol(self) -> String {
         use crate::i18n::tr;
         match self {
             Self::Length(units) => units.symbol(),

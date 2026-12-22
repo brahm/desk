@@ -104,6 +104,8 @@ pub struct State {
     pub masked: usize,
     /// The movies and the sounds among them.
     pub media: usize,
+    /// The sounds among them.
+    pub sounds: usize,
     /// The text of a text box or of a shape is being edited.
     pub box_text: bool,
     /// The objects among them that can be flipped: not charts, tables,
@@ -213,7 +215,8 @@ pub enum When {
     /// One object is selected: New Style from Selection, as Create Style
     /// of Pages makes the style of one object.
     One,
-    /// Two objects or more are selected: Group.
+    /// Two objects or more are selected, and no sound, which no group
+    /// takes: Group.
     Objects,
     /// Three objects or more are selected: Distribute Objects, as two
     /// have nothing between them to move.
@@ -286,7 +289,7 @@ impl When {
             When::FillRight => state.columns > 1 && state.fill_right,
             When::Cells => state.rows > 0,
             When::One => state.objects == 1,
-            When::Objects => state.objects > 1,
+            When::Objects => state.objects > 1 && state.sounds == 0,
             When::Spread => state.objects > 2,
             When::Group => state.groups > 0,
             When::Unlocked => state.objects > state.locked + state.inline,
@@ -1279,6 +1282,7 @@ pub const SHARED: &[Command] = &[
     )
     .when(When::Spread),
     Command::menu("win.distribute-objects('vertically')", n_("_Vertically")).when(When::Spread),
+    Command::menu("win.distribute-objects('evenly')", n_("_Evenly")).when(When::Spread),
     Command::menu("win.flip-horizontal", n_("Flip _Horizontally")).when(When::Flip),
     Command::menu("win.flip-vertical", n_("Flip _Vertically")).when(When::Flip),
     Command::menu("win.make-editable", n_("Make _Editable")).when(When::Shape),
@@ -2287,6 +2291,17 @@ mod tests {
         );
         // A shape among the media.
         assert_eq!(state(|s| (s.objects, s.images) = (2, 1)), (false, false));
+    }
+
+    #[test]
+    fn b124_ac2_a_sound_is_in_no_group() {
+        let state = |sounds| State {
+            objects: 2,
+            sounds,
+            ..State::default()
+        };
+        // NS-1718.
+        assert!(When::Objects.holds(&state(0)) && !When::Objects.holds(&state(1)));
     }
 
     #[test]

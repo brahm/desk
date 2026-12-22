@@ -42,6 +42,8 @@ pub enum Distribution {
     Horizontally,
     /// Down, with the same room between each and the next.
     Vertically,
+    /// Across and down.
+    Evenly,
 }
 
 /// Where an object goes among the others, from back to front (OBJ-04).
@@ -219,6 +221,9 @@ impl Edit {
     /// Flips objects left to right, or upside down (OBJ-34).
     pub fn flip_objects(&mut self, ids: &[NodeId], horizontally: bool) -> Result<(), ModelError> {
         for mut object in self.unlocked(ids)? {
+            if !object.kind.turns() {
+                continue;
+            }
             if horizontally {
                 object.flip_horizontal = !object.flip_horizontal;
             } else {
@@ -499,14 +504,27 @@ impl Edit {
     }
 
     /// Moves objects in front of others or behind them, keeping their
-    /// order among themselves (OBJ-04).
-    pub fn layer_objects(&mut self, ids: &[NodeId], layer: Layer) -> Result<(), ModelError> {
+    /// order among themselves (OBJ-04). They pass only the objects that
+    /// `among` takes, those of their page: one of another page would change
+    /// nothing that shows.
+    pub fn layer_objects(
+        &mut self,
+        ids: &[NodeId],
+        among: impl Fn(&Object) -> bool,
+        layer: Layer,
+    ) -> Result<(), ModelError> {
         let moving = self.unlocked(ids)?;
         if moving.is_empty() {
             return Ok(());
         }
         let objects = self.document().objects();
-        let mut order: Vec<NodeId> = objects.iter().map(|o| o.id).collect();
+        let mut all: Vec<NodeId> = objects.iter().map(|o| o.id).collect();
+        let (places, mut order): (Vec<usize>, Vec<NodeId>) = objects
+            .iter()
+            .enumerate()
+            .filter(|(_, o)| among(o))
+            .map(|(i, o)| (i, o.id))
+            .unzip();
         let chosen = |id: &NodeId| moving.iter().any(|o| o.id == *id);
         match layer {
             Layer::Front | Layer::Back => {
@@ -533,7 +551,10 @@ impl Edit {
                 }
             }
         }
-        for (index, id) in order.into_iter().enumerate() {
+        for (place, id) in places.into_iter().zip(order) {
+            all[place] = id;
+        }
+        for (index, id) in all.into_iter().enumerate() {
             if self.document().objects().index_of(id) != Some(index) {
                 let object = self.object(id)?.clone();
                 self.remove_object(id)?;
@@ -903,6 +924,10 @@ impl Edit {
         ids: &[NodeId],
         distribution: Distribution,
     ) -> Result<(), ModelError> {
+        if distribution == Distribution::Evenly {
+            self.distribute_objects(ids, Distribution::Horizontally)?;
+            return self.distribute_objects(ids, Distribution::Vertically);
+        }
         let mut objects = self.unlocked(ids)?;
         if objects.len() < 3 {
             return Ok(());
@@ -1447,23 +1472,40 @@ mod tests {
             unreachable!()
         };
         editor
-            .edit("Arrange", |e| e.layer_objects(&[a], Layer::Forward))
+            .edit("Arrange", |e| {
+                e.layer_objects(&[a], |_| true, Layer::Forward)
+            })
             .unwrap();
         assert_eq!(order(&editor), vec![b, a, c, d]);
         editor
-            .edit("Arrange", |e| e.layer_objects(&[b, c], Layer::Front))
+            .edit("Arrange", |e| {
+                e.layer_objects(&[b, c], |_| true, Layer::Front)
+            })
             .unwrap();
         assert_eq!(order(&editor), vec![a, d, b, c]);
         editor
-            .edit("Arrange", |e| e.layer_objects(&[c], Layer::Back))
+            .edit("Arrange", |e| e.layer_objects(&[c], |_| true, Layer::Back))
             .unwrap();
         assert_eq!(order(&editor), vec![c, a, d, b]);
         editor
-            .edit("Arrange", |e| e.layer_objects(&[b], Layer::Backward))
+            .edit("Arrange", |e| {
+                e.layer_objects(&[b], |_| true, Layer::Backward)
+            })
             .unwrap();
         assert_eq!(order(&editor), vec![c, a, b, d]);
         editor.undo().unwrap();
         assert_eq!(order(&editor), vec![c, a, d, b]);
+        // Among some of them, only those pass each other, and the others
+        // keep their places (B-124 AC-11).
+        let page = |o: &Object| [a, b, c].contains(&o.id);
+        editor
+            .edit("Arrange", |e| e.layer_objects(&[c], page, Layer::Front))
+            .unwrap();
+        assert_eq!(order(&editor), vec![a, b, d, c]);
+        editor
+            .edit("Arrange", |e| e.layer_objects(&[c], page, Layer::Backward))
+            .unwrap();
+        assert_eq!(order(&editor), vec![a, c, d, b]);
     }
 
     #[test]
@@ -1528,6 +1570,16 @@ mod tests {
         assert_eq!(frame(&editor, a).1, 15.0);
         assert_eq!(frame(&editor, c).1, 97.5);
         assert_eq!(frame(&editor, d).1, 200.0);
+        // Evenly does both (B-124 AC-12): a is 10 wide at 60, c 10 wide at
+        // 60 too, and d goes from 0 to 10.
+        editor
+            .edit("Arrange", |e| {
+                e.move_objects(&[c], Length::from_pt(-5.0), Length::from_pt(12.0))?;
+                e.distribute_objects(&[a, c, d], Distribution::Evenly)
+            })
+            .unwrap();
+        assert_eq!(frame(&editor, c).0, 30.0);
+        assert_eq!(frame(&editor, c).1, 97.5);
     }
 
     #[test]

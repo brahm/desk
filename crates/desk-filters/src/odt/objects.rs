@@ -1645,6 +1645,9 @@ fn import_one(
         .as_deref()
         .filter(|l| !l.is_empty())
         .map(Arc::from);
+    if let Some(keep) = object.keep_proportions {
+        built.keep_proportions = keep;
+    }
     // A placeholder of a page template (W095).
     built.placeholder = object.placeholder.as_deref().map(|kind| Placeholder {
         kind: if kind == "media" {
@@ -3099,6 +3102,8 @@ impl Exporter<'_> {
         out.text = text;
         out.origin = object.origin.map(|o| format!("{o:016x}"));
         out.link = object.link.as_deref().map(str::to_owned);
+        out.keep_proportions = (object.keep_proportions != object.kind.starts_in_proportion())
+            .then_some(object.keep_proportions);
         // A placeholder of a page template, and the object of the
         // template that it copies (W095).
         if let Some(placeholder) = &object.placeholder {

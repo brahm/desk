@@ -434,49 +434,6 @@ pub(crate) fn format_menu(character_menu: &gio::Menu) -> gio::Menu {
     menu
 }
 
-/// The Arrange group of the Arrange tab: the order of the selected
-/// objects, and the menu of aligning, distributing and flipping them, which
-/// the format bar of interface B had for objects (INT-12).
-pub(crate) fn arrange_group() -> compact::Group {
-    let group = compact::Group::builder().title(tr("Arrange")).build();
-    let order = gtk::Box::builder()
-        .css_classes(["linked"])
-        .valign(gtk::Align::Center)
-        .build();
-    for (icon, action, name) in [
-        (
-            "desk-front-symbolic",
-            "win.bring-to-front",
-            n_("Bring to Front"),
-        ),
-        ("desk-back-symbolic", "win.send-to-back", n_("Send to Back")),
-    ] {
-        let button = gtk::Button::builder()
-            .icon_name(icon)
-            .action_name(action)
-            .tooltip_text(tr(name))
-            .build();
-        labelled(&button, &tr(name));
-        order.append(&button);
-    }
-    let order_row = compact::ActionRow::builder().title(tr("Order")).build();
-    order_row.add_suffix(&order);
-    group.add(&order_row);
-    let more = gtk::MenuButton::builder()
-        .icon_name("desk-arrange-symbolic")
-        .menu_model(&crate::window::arrange_menu())
-        .tooltip_text(tr("Arrange"))
-        .valign(gtk::Align::Center)
-        .build();
-    labelled(&more, &tr("Arrange"));
-    let more_row = compact::ActionRow::builder()
-        .title(tr("Align, Distribute and Flip"))
-        .build();
-    more_row.add_suffix(&more);
-    group.add(&more_row);
-    group
-}
-
 /// The menu of an object's More commands that the format bar had and the
 /// Inspector has no row for, for Search Commands.
 pub(crate) fn object_menu() -> gio::Menu {
