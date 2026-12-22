@@ -19,6 +19,8 @@ three ways, file by file, with `git merge-file`:
   where both changed the same lines, the conflict is marked
   (<<<<<<< project, >>>>>>> new kit), listed, and the script exits 1;
   scripts/check-docs.py fails until it is resolved;
+- a file both changed that git cannot merge, such as a picture, stays
+  the project's, is listed, and the script exits 1;
 - a file of the kit the project deleted stays deleted, and is listed.
 
 REUSE.toml and docs/review.toml are merged the same way (JOINED below).
@@ -120,16 +122,37 @@ def render(template, project, agents, into):
         sys.exit(f'update-kit.py: the template could not be filled:\n{done.stdout}{done.stderr}')
 
 
+def commit_of(kit, version):
+    """The commit of the kit's copy whose template the project has. A version may have several: the one
+    whose files are the most like those of docs/kit-files.tsv, and of two alike the first, because a
+    base too old shows a conflict where one too new would drop a change in silence."""
+    def git(*args):
+        return subprocess.run(['git', '-C', str(kit), *args], capture_output=True, text=True).stdout
+
+    named = git('log', '--reverse', '--format=%H', f'-S| Kit version | {version} |', '--',
+                'project-template/docs/kit.md').split()
+    if not named:
+        return None
+    path = ROOT / 'docs' / 'kit-files.tsv'
+    rows = path.read_text(encoding='utf-8').splitlines() if path.is_file() else []
+    have = {tuple(row.split('\t')) for row in rows if not row.startswith('#')}
+    until = f'{named[1]}^' if len(named) > 1 else 'HEAD'      # the second one names the next version
+
+    def alike(commit):
+        tree = [row.split('\t') for row in git('ls-tree', '-r', f'{commit}:project-template').splitlines()]
+        return len(have & {(name, about.split()[2]) for about, name in tree})
+
+    later = git('log', '--reverse', '--format=%H', f'{named[0]}..{until}', '--', 'project-template').split()
+    return max([named[0], *later], key=alike)
+
+
 def base_template(template, version, project, agents, into):
     """The template of the project's kit version, filled like the new one: the base of the three-way
     merge. None when the copy of the kit has no git history to take it from."""
     if not version:
         return None
     kit = template.parent
-    found = subprocess.run(['git', '-C', str(kit), 'log', '--reverse', '--format=%H',
-                            f'-S| Kit version | {version} |', '--', 'project-template/docs/kit.md'],
-                           capture_output=True, text=True)
-    commit = found.stdout.split()[0] if found.returncode == 0 and found.stdout.split() else None
+    commit = commit_of(kit, version)
     tar = subprocess.run(['git', '-C', str(kit), 'archive', commit, 'project-template'],
                          capture_output=True) if commit else None
     if not tar or tar.returncode:
@@ -232,7 +255,7 @@ def main():
     if not (template / 'init-project.sh').is_file() or not (template / 'AGENTS.md').is_file():
         sys.exit(f'update-kit.py: {args.template} is not the folder project-template of the kit')
     project, agents = values()
-    changed, added, gone, verbatim, merged, conflicts, declined = [], [], [], [], [], [], []
+    changed, added, gone, verbatim, merged, conflicts, declined, binary = [], [], [], [], [], [], [], []
     with tempfile.TemporaryDirectory() as tmp:
         new = pathlib.Path(tmp) / 'template'
         render(template, project, agents, new)
@@ -276,12 +299,14 @@ def main():
                 if filecmp.cmp(old / rel, path, shallow=False):
                     continue                # the kit did not change it: the project's text stays
                 out = merge(mine, old / rel, path)
-                if out is not None:
-                    text, conflicted = out
-                    (conflicts if conflicted else merged).append(rel)
-                    if not args.dry_run:
-                        mine.write_bytes(text)
+                if out is None:
+                    binary.append(rel)      # nothing to join: the project's stays, and the maker chooses
                     continue
+                text, conflicted = out
+                (conflicts if conflicted else merged).append(rel)
+                if not args.dry_run:
+                    mine.write_bytes(text)
+                continue
             if rel in MERGED and mine.is_file() and not old:   # with a base, the merge above does it
                 kit_lines = path.read_text(encoding='utf-8').splitlines()
                 own = [line for line in mine.read_text(encoding='utf-8').splitlines() if line not in kit_lines]
@@ -328,6 +353,8 @@ def main():
                          ('Merged: the kit\'s change joined to what the project fitted', merged),
                          ('In conflict: the kit and the project changed the same lines; resolve the '
                           'markers <<<<<<< ======= >>>>>>>', conflicts),
+                         ('Kept as the project has them: the kit changed them too, and they cannot be merged; '
+                          'take the kit\'s by hand if it serves better', binary),
                          ('Left out: deleted by the project, or a dashboard.yml beside a workflow of the project '
                           'that already deploys Pages (build the page there: docs/dashboard/README.md)', declined),
                          ('In this project, not in the template (yours, or removed from the kit: '
@@ -336,7 +363,7 @@ def main():
             print(f'{label}:\n  ' + '\n  '.join(names))
     if not args.dry_run and (changed or added or merged or conflicts):
         print('Next: review it with `git diff`, then run scripts/check-all.sh.')
-    return 1 if conflicts else 0
+    return 1 if conflicts or binary else 0
 
 
 if __name__ == '__main__':
