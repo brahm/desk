@@ -58,8 +58,24 @@ The order and the room between objects:
 - AC-12. Distribute Objects has Evenly, which gives the objects the same
   room across and down. It needs three objects, as the other two do.
 
-What the object moves with, the pin of its anchor, the keys that arrange
-and the guides have their criteria added here before each is built.
+The keys and the drags:
+
+- AC-13. Tab selects the next object of the page, the sheet or the slide,
+  and Shift+Tab the one before, from back to front and around at the ends.
+  The view goes to it. With several selected, Tab goes on from the one in
+  front, and Shift+Tab from the one behind.
+- AC-14. Ctrl+Return leaves the text of a box or a shape and selects it,
+  as Escape does. Command+Return does it in iWork.
+- AC-15. With Alt, a drag from a blank place selects outward from the
+  point where it started.
+- AC-16. A drag of a handle with Ctrl turns the object about its center,
+  with Ctrl and Alt about the handle across, and with Shift too by steps
+  of 45 degrees. What cannot turn is resized.
+- AC-17. While Ctrl is held, the pointer over a handle is the one that
+  turns, as soon as the key goes down (B-112).
+
+What the object moves with, the pin of its anchor, the objects inside a
+group and the guides have their criteria added here before each is built.
 
 ## Out of this item
 

@@ -1188,47 +1188,47 @@ KS-1151	Keys: Finding and reviewing	Show the next comment	Option-Cmd-K	In	KSLD-1
 KS-1152	Keys: Finding and reviewing	Show the previous comment	Option-Shift-Cmd-K	In	KSLD-14 KXVI-12 S158	added	C3	Shift+Ctrl+Alt+K, listed in Keyboard Shortcuts	planned	rule	-	-
 KS-1153	Keys: Finding and reviewing	Clean up slide	Ctrl-Shift-F	Out	S062	-	-	-	out	rule	-	-
 KS-1154	Keys: Objects	Show or hide the object list	Shift-Cmd-L	In	KXVI-09 S040	added	S1	-	planned	rule	-	-
-KS-1155	Keys: Objects	Select all objects	Select one object, then press Cmd-A	In	KOBJ-04 S110	mapped	C2	-	planned	rule	-	-
-KS-1156	Keys: Objects	Deselect all objects	Select one object, then press Shift-Cmd-A	In	KOBJ-04 S110	mapped	C2	-	planned	rule	-	-
-KS-1157	Keys: Objects	Select objects by dragging	Drag from a blank part of the slide around objects. Option-drag to select objects outward from the starting point	In	KOBJ-04 S110	mapped	C2	-	planned	rule	-	-
+KS-1155	Keys: Objects	Select all objects	Select one object, then press Cmd-A	In	KOBJ-04 S110	mapped	C2	Ctrl+A	same	test	-	B-124, tested on a sheet and on a slide
+KS-1156	Keys: Objects	Deselect all objects	Select one object, then press Shift-Cmd-A	In	KOBJ-04 S110	mapped	C2	Shift+Ctrl+A	same	test	-	B-124, tested on a sheet and on a slide
+KS-1157	Keys: Objects	Select objects by dragging	Drag from a blank part of the slide around objects. Option-drag to select objects outward from the starting point	In	KOBJ-04 S110	mapped	C2	Drag from a blank place; with Alt, outward	same	test	-	B-124, tested on a sheet and on a slide
 KS-1158	Keys: Objects	Scroll zoom	For Magic Mouse or a trackpad. Option-Cmd-scroll	In	KINT-06 S044	mapped	done	Ctrl+scroll (the form of GNOME, D-022), in the view that the three apps share	same	test	-	tests/ui/slides.py zooms the slide in and out with Ctrl and the wheel, and the wheel alone scrolls; tried on 20 December 2026
-KS-1159	Keys: Objects	Add or remove objects from the selection	Cmd-drag	In	KOBJ-04 S110	mapped	C2	-	planned	rule	-	-
-KS-1160	Keys: Objects	Select the next object on the slide	Tab	In	KOBJ-04 S110	mapped	C2	-	planned	rule	-	-
-KS-1161	Keys: Objects	Select the previous object on the slide	Shift-Tab	In	KOBJ-04 S110	mapped	C2	-	planned	rule	-	-
-KS-1162	Keys: Objects	Select or deselect additional objects	Cmd-click or Shift-click	In	KOBJ-04 S110	mapped	C2	-	planned	rule	-	-
-KS-1163	Keys: Objects	Move selected objects	Drag	In	KOBJ-04 S110	mapped	C2	-	planned	rule	-	-
-KS-1164	Keys: Objects	Move the selected object one point	Press an arrow key	In	KOBJ-04 S110	mapped	C2	-	planned	rule	-	-
-KS-1165	Keys: Objects	Move the selected object ten points	Press Shift and an arrow key	In	KOBJ-04 S110	mapped	C2	-	planned	rule	-	-
+KS-1159	Keys: Objects	Add or remove objects from the selection	Cmd-drag	In	KOBJ-04 S110	mapped	C2	Shift or Ctrl and drag	same	test	-	B-124, tested on a sheet and on a slide
+KS-1160	Keys: Objects	Select the next object on the slide	Tab	In	KOBJ-04 S110	mapped	C2	Tab	same	test	-	B-124, tested on a sheet and on a slide
+KS-1161	Keys: Objects	Select the previous object on the slide	Shift-Tab	In	KOBJ-04 S110	mapped	C2	Shift+Tab	same	test	-	B-124, tested on a sheet and on a slide
+KS-1162	Keys: Objects	Select or deselect additional objects	Cmd-click or Shift-click	In	KOBJ-04 S110	mapped	C2	Shift+click or Ctrl+click	same	test	-	B-124, tested on a sheet and on a slide
+KS-1163	Keys: Objects	Move selected objects	Drag	In	KOBJ-04 S110	mapped	C2	Drag	same	test	-	B-124, tested on a sheet and on a slide
+KS-1164	Keys: Objects	Move the selected object one point	Press an arrow key	In	KOBJ-04 S110	mapped	C2	An arrow key	same	test	-	B-124, tested on a sheet and on a slide
+KS-1165	Keys: Objects	Move the selected object ten points	Press Shift and an arrow key	In	KOBJ-04 S110	mapped	C2	Shift and an arrow key	same	test	-	B-124, tested on a sheet and on a slide
 KS-1166	Keys: Objects	Move the selected object one screen pixel	Press an arrow key	In	KOBJ-04 S110	mapped	C2	-	planned	rule	-	-
 KS-1167	Keys: Objects	Move the selected object ten screen pixels	Press Shift and an arrow key	In	KOBJ-04 S110	mapped	C2	-	planned	rule	-	-
 KS-1168	Keys: Objects	Copy the graphic style of text	Option-Cmd-C	In	KOBJ-05 S085	mapped	C3	-	planned	rule	-	-
 KS-1169	Keys: Objects	Paste the graphic style of text	Option-Cmd-V	In	KOBJ-05 S085	mapped	C3	-	planned	rule	-	-
-KS-1170	Keys: Objects	Send the selected object to the back	Shift-Cmd-B	In	KOBJ-04 S111	mapped	C2	Shift+Ctrl+[	planned	rule	-	-
-KS-1171	Keys: Objects	Send the selected object one layer back	Option-Shift-Cmd-B	In	KOBJ-04 S111	mapped	C2	Ctrl+[	planned	rule	-	-
-KS-1172	Keys: Objects	Bring the selected object to the front	Shift-Cmd-F	In	KOBJ-04 S111	mapped	C2	Shift+Ctrl+]	planned	rule	-	-
-KS-1173	Keys: Objects	Bring the selected object one layer forward	Option-Shift-Cmd-F	In	KOBJ-04 S111	mapped	C2	Ctrl+]	planned	rule	-	-
-KS-1174	Keys: Objects	Group selected objects	Option-Cmd-G	In	KOBJ-04 S111	mapped	C2	Ctrl+Alt+G	planned	rule	-	-
-KS-1175	Keys: Objects	Ungroup selected objects	Option-Shift-Cmd-G	In	KOBJ-04 S111	mapped	C2	Shift+Ctrl+Alt+G	planned	rule	-	-
+KS-1170	Keys: Objects	Send the selected object to the back	Shift-Cmd-B	In	KOBJ-04 S111	mapped	C2	Shift+Ctrl+[	same	test	-	B-124, tested on a sheet and on a slide
+KS-1171	Keys: Objects	Send the selected object one layer back	Option-Shift-Cmd-B	In	KOBJ-04 S111	mapped	C2	Ctrl+[	same	test	-	B-124, tested on a sheet and on a slide
+KS-1172	Keys: Objects	Bring the selected object to the front	Shift-Cmd-F	In	KOBJ-04 S111	mapped	C2	Shift+Ctrl+]	same	test	-	B-124, tested on a sheet and on a slide
+KS-1173	Keys: Objects	Bring the selected object one layer forward	Option-Shift-Cmd-F	In	KOBJ-04 S111	mapped	C2	Ctrl+]	same	test	-	B-124, tested on a sheet and on a slide
+KS-1174	Keys: Objects	Group selected objects	Option-Cmd-G	In	KOBJ-04 S111	mapped	C2	Ctrl+Alt+G	same	test	-	B-124, tested on a sheet and on a slide
+KS-1175	Keys: Objects	Ungroup selected objects	Option-Shift-Cmd-G	In	KOBJ-04 S111	mapped	C2	Shift+Ctrl+Alt+G	same	test	-	B-124, tested on a sheet and on a slide
 KS-1176	Keys: Objects	Select an object in a group	Double-click the object	In	KOBJ-04 S111	mapped	C2	-	planned	rule	-	-
-KS-1177	Keys: Objects	Lock selected objects	Cmd-L	In	KOBJ-04 S111	mapped	C2	Ctrl+L	planned	rule	-	-
-KS-1178	Keys: Objects	Unlock selected objects	Option-Cmd-L	In	KOBJ-04 S111	mapped	C2	Shift+Ctrl+Alt+L	planned	rule	-	-
-KS-1179	Keys: Objects	Duplicate the object	Cmd-D or Option-drag	In	KOBJ-04 S110	mapped	C2	Ctrl+D	planned	rule	-	-
-KS-1180	Keys: Objects	Constrain the movement of the object to 45°	Shift-drag	In	KOBJ-04 S110	mapped	C2	-	planned	rule	-	-
-KS-1181	Keys: Objects	Resize the object	Drag a selection handle	In	KOBJ-04 S110	mapped	C2	-	planned	rule	-	-
+KS-1177	Keys: Objects	Lock selected objects	Cmd-L	In	KOBJ-04 S111	mapped	C2	Ctrl+L	same	test	-	B-124, tested on a sheet and on a slide
+KS-1178	Keys: Objects	Unlock selected objects	Option-Cmd-L	In	KOBJ-04 S111	mapped	C2	Shift+Ctrl+Alt+L	same	test	-	B-124, tested on a sheet and on a slide
+KS-1179	Keys: Objects	Duplicate the object	Cmd-D or Option-drag	In	KOBJ-04 S110	mapped	C2	Ctrl+D or Alt+drag	same	test	-	B-124, tested on a sheet and on a slide
+KS-1180	Keys: Objects	Constrain the movement of the object to 45°	Shift-drag	In	KOBJ-04 S110	mapped	C2	Shift+drag	same	test	-	B-124, tested on a sheet and on a slide
+KS-1181	Keys: Objects	Resize the object	Drag a selection handle	In	KOBJ-04 S110	mapped	C2	Drag a handle	same	test	-	B-124, tested on a sheet and on a slide
 KS-1182	Keys: Objects	Disable alignment guides while resizing	Cmd-drag	In	KOBJ-04 S110	mapped	C2	-	planned	rule	-	-
-KS-1183	Keys: Objects	Resize the object from the center	Option-drag a selection handle	In	KOBJ-04 S110	mapped	C2	-	planned	rule	-	-
-KS-1184	Keys: Objects	Constrain the aspect ratio when resizing the object	Shift-drag a selection handle	In	KOBJ-04 S110	mapped	C2	-	planned	rule	-	-
-KS-1185	Keys: Objects	Constrain the aspect ratio when resizing the object from the center	Option-Shift-drag a selection handle	In	KOBJ-04 S110	mapped	C2	-	planned	rule	-	-
-KS-1186	Keys: Objects	Rotate the object	Cmd-drag a selection handle	In	KOBJ-04 S110	mapped	C2	-	planned	rule	-	-
-KS-1187	Keys: Objects	Rotate the object 45°	Press Shift while rotating	In	KOBJ-04 S110	mapped	C2	-	planned	rule	-	-
-KS-1188	Keys: Objects	Rotate the object around the opposite handle (instead of the center)	Option-Cmd-drag a selection handle	In	KOBJ-04 S110	mapped	C2	-	planned	rule	-	-
-KS-1189	Keys: Objects	Rotate the object 45° around the opposite handle (instead of the center)	Option-Shift-Cmd-drag a selection handle	In	KOBJ-04 S110	mapped	C2	-	planned	rule	-	-
-KS-1190	Keys: Objects	Turn off alignment guides while moving an object	Cmd-drag	In	KOBJ-04 S110	mapped	C2	-	planned	rule	-	-
+KS-1183	Keys: Objects	Resize the object from the center	Option-drag a selection handle	In	KOBJ-04 S110	mapped	C2	Alt and drag a handle	same	test	-	B-124, tested on a sheet and on a slide
+KS-1184	Keys: Objects	Constrain the aspect ratio when resizing the object	Shift-drag a selection handle	In	KOBJ-04 S110	mapped	C2	Shift and drag a handle	same	test	-	B-124, tested on a sheet and on a slide
+KS-1185	Keys: Objects	Constrain the aspect ratio when resizing the object from the center	Option-Shift-drag a selection handle	In	KOBJ-04 S110	mapped	C2	Shift+Alt and drag a handle	same	test	-	B-124, tested on a sheet and on a slide
+KS-1186	Keys: Objects	Rotate the object	Cmd-drag a selection handle	In	KOBJ-04 S110	mapped	C2	Ctrl and drag a handle	same	test	-	B-124, tested on a sheet and on a slide
+KS-1187	Keys: Objects	Rotate the object 45°	Press Shift while rotating	In	KOBJ-04 S110	mapped	C2	Shift while turning	same	test	-	B-124, tested on a sheet and on a slide
+KS-1188	Keys: Objects	Rotate the object around the opposite handle (instead of the center)	Option-Cmd-drag a selection handle	In	KOBJ-04 S110	mapped	C2	Ctrl+Alt and drag a handle	same	test	-	B-124, tested on a sheet and on a slide
+KS-1189	Keys: Objects	Rotate the object 45° around the opposite handle (instead of the center)	Option-Shift-Cmd-drag a selection handle	In	KOBJ-04 S110	mapped	C2	Ctrl+Shift+Alt and drag a handle	same	test	-	B-124, tested on a sheet and on a slide
+KS-1190	Keys: Objects	Turn off alignment guides while moving an object	Cmd-drag	In	KOBJ-04 S110	mapped	C2	Ctrl+drag	same	test	-	B-124, tested on a sheet and on a slide
 KS-1191	Keys: Objects	Mask or unmask the object	Shift-Cmd-M	In	KOBJ-01 S095	mapped	C2	Shift+Ctrl+M	planned	rule	-	-
 KS-1192	Keys: Objects	Hide mask controls	Return, Enter, or double-click	In	KOBJ-01 S095	mapped	C2	-	planned	rule	-	-
 KS-1193	Keys: Objects	Show mask controls	Double-click the masked image	In	KOBJ-01 S095	mapped	C2	-	planned	rule	-	-
 KS-1194	Keys: Objects	Open the shortcut menu for the selected item	Ctrl-click the item	In	KINT-17 S001	mapped	B1	Menu and Shift+F10, listed in Keyboard Shortcuts	same	test	-	-
-KS-1195	Keys: Objects	Exit text editing and select the object	Cmd-Return	In	KOBJ-04 S110	mapped	C2	Escape	planned	rule	-	-
+KS-1195	Keys: Objects	Exit text editing and select the object	Cmd-Return	In	KOBJ-04 S110	mapped	C2	Ctrl+Return, or Esc	same	test	-	B-124, tested on a sheet and on a slide
 KS-1196	Keys: Objects	Define the object as a media placeholder	Ctrl-Option-Cmd-I	In	KMES-08 S057	mapped	S1	-	planned	rule	-	-
 KS-1197	Keys: Objects	Define the selected text as a text placeholder	Ctrl-Option-Cmd-T	In	KMES-07 S057	mapped	S1	-	planned	rule	-	-
 KS-1198	Keys: Editable shapes	Make a custom shape editable	Double-click the edge of the shape	In	KOBJ-01 S102	mapped	C2	-	planned	rule	-	-

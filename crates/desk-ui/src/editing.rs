@@ -54,6 +54,7 @@ mod objects;
 mod outline;
 mod page_templates;
 mod pen;
+mod pointers;
 mod points;
 mod printing;
 mod screen;
@@ -4684,11 +4685,17 @@ impl TextEditor {
                 this.stop_instant_alpha();
                 return glib::Propagation::Stop;
             }
-            if key == gdk::Key::Escape && this.story().is_some() {
+            // Ctrl+Return leaves the text of a box too, as Command does it
+            // in iWork (B-124 AC-14).
+            let leaves = key == gdk::Key::Escape
+                || (matches!(key, gdk::Key::Return | gdk::Key::KP_Enter)
+                    && modifiers.contains(gdk::ModifierType::CONTROL_MASK)
+                    && matches!(this.story(), Some(Story::TextBox(_))));
+            if leaves && this.story().is_some() {
                 let story = this.story();
                 this.leave_story(None);
-                // Esc in the text of a text box selects the box, as in
-                // Pages, which a press then moves (OBJ-13, INT-04).
+                // The box is then selected, as in Pages, which a press
+                // moves (OBJ-13, INT-04).
                 if let Some(Story::TextBox(head)) = story {
                     this.select_objects(vec![head]);
                 }
@@ -5039,7 +5046,9 @@ impl TextEditor {
                 this.state.borrow_mut().drag_from = None;
                 return;
             }
-            if this.drag_marquee(x + dx, y + dy) {
+            let state = gesture.current_event_state();
+            let outward = state.contains(gdk::ModifierType::ALT_MASK);
+            if this.drag_marquee(x + dx, y + dy, outward) {
                 this.state.borrow_mut().drag_from = None;
                 return;
             }
@@ -5087,7 +5096,7 @@ impl TextEditor {
             }
             // The pointer of what a press does where the drag ended.
             if let Some((x, y)) = gesture.start_point() {
-                this.show_pointer(x + dx, y + dy);
+                this.show_pointer(x + dx, y + dy, gesture.current_event_state());
             }
         });
         self.attach(drag);
@@ -5108,23 +5117,36 @@ impl TextEditor {
         let last = at.clone();
         motion.connect_motion(move |controller, x, y| {
             let Some(this) = weak.upgrade() else { return };
-            last.set(Some((x, y)));
-            let held = controller.current_event_state().intersects(
+            let state = controller.current_event_state();
+            let held = state.intersects(
                 gdk::ModifierType::BUTTON1_MASK
                     | gdk::ModifierType::BUTTON2_MASK
                     | gdk::ModifierType::BUTTON3_MASK,
             );
+            last.set((!held).then_some((x, y)));
             if !held {
-                this.show_pointer(x, y);
+                this.show_pointer(x, y, state);
             }
         });
         let last = at.clone();
         motion.connect_leave(move |_| last.set(None));
         self.attach(motion);
+        // Ctrl makes a handle turn its object (B-112).
+        let keys = gtk::EventControllerKey::new();
+        let (weak, last) = (self.downgrade(), at.clone());
+        keys.connect_modifiers(move |_, state| {
+            if let (Some(this), Some((x, y))) = (weak.upgrade(), last.get())
+                && !this.dragging_objects()
+            {
+                this.show_pointer(x, y, state);
+            }
+            glib::Propagation::Proceed
+        });
+        self.attach(keys);
         let weak = self.downgrade();
         self.connect_selection_changed(move || {
             if let (Some(this), Some((x, y))) = (weak.upgrade(), at.get()) {
-                this.show_pointer(x, y);
+                this.show_pointer(x, y, gdk::ModifierType::empty());
             }
         });
     }
@@ -5145,21 +5167,18 @@ impl TextEditor {
     }
 
     /// Sets the pointer for a point of the area: see `follow_pointer`.
-    fn show_pointer(&self, x: f64, y: f64) {
+    fn show_pointer(&self, x: f64, y: f64, state: gdk::ModifierType) {
         if self.drawing_on() || self.pen_on() || self.instant_alpha_on() {
             return;
         }
-        let name = self.pointer_at(x, y);
-        let area = self.view.area();
-        if area.cursor().and_then(|c| c.name()).as_deref() != Some(name) {
-            area.set_cursor_from_name(Some(name));
-        }
+        pointers::show(self.view.area(), self.pointer_at(x, y, state));
     }
 
     /// The name of the pointer for a point of the area: see
     /// `follow_pointer`.
-    fn pointer_at(&self, x: f64, y: f64) -> &'static str {
-        if let Some(name) = self.object_pointer(x, y) {
+    fn pointer_at(&self, x: f64, y: f64, state: gdk::ModifierType) -> &'static str {
+        let turning = state.contains(gdk::ModifierType::CONTROL_MASK);
+        if let Some(name) = self.object_pointer(x, y, turning) {
             return name;
         }
         // As `follow_link` finds the link a click follows.

@@ -108,12 +108,29 @@ def menus(app):
         return []
 
 
+def at_rest(node):
+    """Where `node` is in its window, once it is in it and stays there: a
+    row of the sidebar comes in from the side, with the sidebar."""
+    before = None
+    for _ in range(50):
+        try:
+            box = Atspi.Component.get_extents(node, Atspi.CoordType.WINDOW)
+        except GLib.GError:
+            # The app is busy, and does not answer in time.
+            box = None
+        if box and before and box.x >= 0 and (box.x, box.y, box.width, box.height) == before:
+            return box
+        before = box and (box.x, box.y, box.width, box.height)
+        time.sleep(0.1)
+    fail(f"{node.get_name()} did not come to rest in the window")
+
+
 def click(window, node, button):
     """Clicks the middle of `node` with `button`."""
     out = subprocess.run(["xdotool", "getwindowgeometry", window], check=True, capture_output=True, text=True).stdout
     position = next(line for line in out.splitlines() if "Position" in line).split()[1]
     left, top = (int(v) for v in position.split(","))
-    box = Atspi.Component.get_extents(node, Atspi.CoordType.WINDOW)
+    box = at_rest(node)
     x, y = left + box.x + box.width // 2, top + box.y + box.height // 2
     subprocess.run(["xdotool", "mousemove", str(x), str(y), "click", str(button)], check=True)
     time.sleep(1)

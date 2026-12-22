@@ -503,12 +503,14 @@ def main():
         type_text('"Total" -- ')
         wait_for("the words in the box", lambda: "“Total” —" in (text_of(app, sheet) or ""))
         check("the text of a box on a sheet is typed, with smart quotes and dashes (NS-0667)", True)
-        press("Escape")
+        press("ctrl+Return")
         wait_for("the box selected", lambda: (selected(app, sheet) or "").startswith("Text Box"))
         check("a text box can be a text placeholder", enabled("define-text-placeholder"))
         check("and not a media placeholder", not enabled("define-media-placeholder"))
         press("ctrl+shift+alt+t")
         press("Delete")
+        wait_for("the box to go away", lambda: not (selected(app, sheet) or "").startswith("Text Box"))
+        check("Ctrl+Return leaves the text of a box and selects the box (B-124 AC-14)", True)
 
         # The Media Browser puts a picture on the sheet (INT-14, B-170 AC-36).
         activate("media-browser")

@@ -583,9 +583,10 @@ impl TextEditor {
     }
 
     /// Follows the pointer in a drag that selects objects, to a point of
-    /// the area, and selects those the rectangle touches. Whether such a
-    /// drag is going on.
-    pub(super) fn drag_marquee(&self, x: f64, y: f64) -> bool {
+    /// the area, and selects those the rectangle touches. With `outward`,
+    /// while Alt is held, the rectangle grows both ways from where the drag
+    /// started (B-124 AC-15). Whether such a drag is going on.
+    pub(super) fn drag_marquee(&self, x: f64, y: f64, outward: bool) -> bool {
         let Some(drag) = self.state.borrow().marquee.clone() else {
             return false;
         };
@@ -593,8 +594,13 @@ impl TextEditor {
             return true;
         };
         let to = (px as f32, py as f32);
-        let (x0, x1) = (drag.start.0.min(to.0), drag.start.0.max(to.0));
-        let (y0, y1) = (drag.start.1.min(to.1), drag.start.1.max(to.1));
+        let from = if outward {
+            (2.0 * drag.start.0 - to.0, 2.0 * drag.start.1 - to.1)
+        } else {
+            drag.start
+        };
+        let (x0, x1) = (from.0.min(to.0), from.0.max(to.0));
+        let (y0, y1) = (from.1.min(to.1), from.1.max(to.1));
         let mut ids = drag.before.clone();
         {
             let state = self.state.borrow();
@@ -625,7 +631,7 @@ impl TextEditor {
         let point = |(x, y): (f32, f32)| (f64::from(x), f64::from(y));
         self.view.set_marquee(Some(Marquee {
             page: drag.page,
-            from: point(drag.start),
+            from: point(from),
             to: point(to),
         }));
         true

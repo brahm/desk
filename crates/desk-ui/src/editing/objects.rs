@@ -152,6 +152,12 @@ pub(super) fn handles(placed: &PlacedObject) -> Vec<(Handle, (f32, f32))> {
         .collect()
 }
 
+/// Whether a drag of a handle with Ctrl turns the object: of the frame of
+/// what can be turned, and not of the ends of a line.
+fn turns_by(object: &Object, handle: Handle) -> bool {
+    object.kind.turns() && BOX_HANDLES.contains(&handle)
+}
+
 /// The pointer over a handle (OBJ-33): over a handle of the frame, the
 /// resize pointer of the side or corner it moves, turned with the object
 /// to the nearest of the eight ways; over the ends and the middle of a
@@ -424,15 +430,46 @@ pub(super) fn drag_text(kind: DragKind, preview: &[Placement], units: Units) -> 
         DragKind::Resize(_) => {
             format!("w: {}  h: {}", length(first.width), length(first.height))
         }
-        DragKind::Rotate => format!("{:.0}°", f64::from(first.rotation) / 100.0),
+        DragKind::Rotate(_) => format!("{:.0}°", f64::from(first.rotation) / 100.0),
     })
 }
 
+/// The handle across from one of a frame.
+fn opposite(handle: Handle) -> Handle {
+    let at = BOX_HANDLES.iter().position(|h| *h == handle);
+    at.map_or(handle, |i| BOX_HANDLES[(i + 4) % 8])
+}
+
+/// An object turned by dragging `handle` from one point of the page to
+/// another around the handle across from it, as Option with Command turns
+/// it in Pages: where its frame goes, and its rotation (B-124 AC-16).
+fn rotate_across(
+    placed: &PlacedObject,
+    handle: Handle,
+    from: (f32, f32),
+    to: (f32, f32),
+    steps: bool,
+) -> (f32, f32, i32) {
+    let (fx, fy) = handle_spot(placed, opposite(handle));
+    let pivot = placed.to_page(fx, fy);
+    let rotation = rotate(placed, pivot, from, to, steps);
+    let mut turned = placed.clone();
+    turned.object.rotation = rotation;
+    // The frame turns about its center: move it for the pivot to stay.
+    let (px, py) = turned.to_page(fx, fy);
+    (placed.x + pivot.0 - px, placed.y + pivot.1 - py, rotation)
+}
+
 /// The rotation of an object turned by dragging from one point of the
-/// page to another around its center, in hundredths of a degree; by
+/// page to another around `pivot`, in hundredths of a degree; by
 /// steps of 45 degrees with `steps`.
-pub(super) fn rotate(placed: &PlacedObject, from: (f32, f32), to: (f32, f32), steps: bool) -> i32 {
-    let (cx, cy) = placed.center();
+fn rotate(
+    placed: &PlacedObject,
+    (cx, cy): (f32, f32),
+    from: (f32, f32),
+    to: (f32, f32),
+    steps: bool,
+) -> i32 {
     // Counterclockwise, on a page whose heights go down.
     let angle = |(x, y): (f32, f32)| (cy - y).atan2(x - cx);
     let turn = (angle(to) - angle(from)).to_degrees();
@@ -582,7 +619,7 @@ impl Snaps {
 pub(super) enum DragKind {
     Move,
     Resize(Handle),
-    Rotate,
+    Rotate(Handle),
 }
 
 /// A drag of objects in progress.
@@ -2432,13 +2469,14 @@ impl TextEditor {
     /// gallery and the controls of a chart, which are buttons; the open
     /// hand over the handle that turns a 3D object and over the green
     /// controls of a shape; the resize pointer over a handle of a
-    /// selected object; the cell pointer over the
-    /// cells of a table selected alone; the move pointer over an object a
+    /// selected object, or with `turning`, while Ctrl is held, the one
+    /// that turns it; the cell pointer over the cells of a table selected
+    /// alone; the move pointer over an object a
     /// press selects and drags; the text pointer over a text placeholder
     /// and the text being edited; and the arrow over an object a press
     /// only selects, locked or, in Screen View, not in the text. `None`
     /// off the objects, where the text and its links decide.
-    pub(super) fn object_pointer(&self, x: f64, y: f64) -> Option<&'static str> {
+    pub(super) fn object_pointer(&self, x: f64, y: f64, turning: bool) -> Option<&'static str> {
         let (page, px, py) = self.view.page_at(x, y)?;
         let (px, py) = (px as f32, py as f32);
         if self.gallery_arrow_at(page, px, py).is_some() {
@@ -2461,7 +2499,11 @@ impl TextEditor {
                         .into_iter()
                         .find(|(_, (hx, hy))| (hx - px).abs() <= reach && (hy - py).abs() <= reach)
                 {
-                    return Some(handle_pointer(placed, handle));
+                    return Some(if turning && turns_by(&placed.object, handle) {
+                        super::pointers::TURN
+                    } else {
+                        handle_pointer(placed, handle)
+                    });
                 }
             }
         }
@@ -2591,8 +2633,8 @@ impl TextEditor {
             if self.start_connection_drag(id, handle, page) {
                 return true;
             }
-            let kind = if control && line(&self.object_by_id(id)).is_none() {
-                DragKind::Rotate
+            let kind = if control && turns_by(&self.object_by_id(id), handle) {
+                DragKind::Rotate(handle)
             } else {
                 DragKind::Resize(handle)
             };
@@ -2867,12 +2909,21 @@ impl TextEditor {
                     }
                 })
                 .collect(),
-            DragKind::Rotate => drag
+            DragKind::Rotate(handle) => drag
                 .objects
                 .iter()
-                .map(|(p, o)| Placement {
-                    rotation: rotate(o, drag.start, point, shift),
-                    ..Placement::of(*p, o)
+                .map(|(p, o)| {
+                    let (x, y, rotation) = if alt {
+                        rotate_across(o, handle, drag.start, point, shift)
+                    } else {
+                        (o.x, o.y, rotate(o, o.center(), drag.start, point, shift))
+                    };
+                    Placement {
+                        x,
+                        y,
+                        rotation,
+                        ..Placement::of(*p, o)
+                    }
                 })
                 .collect(),
         };
@@ -2927,7 +2978,7 @@ impl TextEditor {
         let name = match drag.kind {
             DragKind::Move => "Move",
             DragKind::Resize(_) => "Resize",
-            DragKind::Rotate => "Rotate",
+            DragKind::Rotate(_) => "Rotate",
         };
         // An object in the text moves to the place in the text where it
         // is dropped (OBJ-01).
@@ -2976,6 +3027,37 @@ impl TextEditor {
         self.show_objects();
     }
 
+    /// Selects the object after the selected ones on their page, sheet or
+    /// slide, or the one before them, from back to front, going around at
+    /// the ends (B-124 AC-13).
+    fn select_next_object(&self, back: bool) {
+        let next = {
+            let state = self.state.borrow();
+            let last = if back {
+                state.objects.first()
+            } else {
+                state.objects.last()
+            };
+            let Some((page, _)) = last.and_then(|&id| find(&state.layout, id)) else {
+                return;
+            };
+            let on_page: Vec<&PlacedObject> = state.layout.pages[page]
+                .objects
+                .iter()
+                .filter(|o| state.selectable.allows(&o.object))
+                .collect();
+            let at = on_page.iter().position(|o| Some(&o.object.id) == last);
+            let count = on_page.len();
+            at.map(|at| on_page[(at + if back { count - 1 } else { 1 }) % count])
+                .map(|o| (page, o.object.id, o.bounds()))
+        };
+        if let Some((page, id, (x0, y0, x1, y1))) = next {
+            self.select_objects(vec![id]);
+            self.view
+                .scroll_to_box(page, (x0.into(), y0.into(), x1.into(), y1.into()));
+        }
+    }
+
     /// Answers a key while objects are selected: the arrows nudge them,
     /// with Alt copies of them as in Pages (OBJ-22), Delete removes them
     /// and Escape deselects them.
@@ -3012,6 +3094,13 @@ impl TextEditor {
             gdk::Key::Down | gdk::Key::KP_Down => nudge(0.0, step),
             gdk::Key::Delete | gdk::Key::KP_Delete | gdk::Key::BackSpace => self.delete_objects(),
             gdk::Key::Escape => self.select_objects(Vec::new()),
+            gdk::Key::Tab | gdk::Key::KP_Tab | gdk::Key::ISO_Left_Tab
+                if !modifiers.contains(gdk::ModifierType::CONTROL_MASK) =>
+            {
+                let back = key == gdk::Key::ISO_Left_Tab
+                    || modifiers.contains(gdk::ModifierType::SHIFT_MASK);
+                self.select_next_object(back);
+            }
             // Return edits the text of a selected text box or shape
             // (OBJ-08, OBJ-13).
             gdk::Key::Return | gdk::Key::KP_Enter => {
@@ -3235,6 +3324,184 @@ mod tests {
     }
 
     #[test]
+    fn b124_t172_s111_s112_the_keys_and_the_drags_of_the_objects_on_every_surface() {
+        use gdk::ModifierType as M;
+        crate::with_gtk(|| {
+            for document in [
+                desk_model::Document::new_page_layout(),
+                desk_model::Document::new_spreadsheet("Sheet", "Table"),
+                desk_model::Document::new_presentation(),
+            ] {
+                let editor = TextEditor::new(&crate::view::DocumentView::new(), document);
+                // A sheet starts with a table.
+                editor.select_all_objects();
+                editor.delete_objects();
+                let ids: Vec<NodeId> = [100.0, 220.0, 340.0]
+                    .into_iter()
+                    .map(|x| {
+                        editor.insert_shape(NewShape::Rectangle);
+                        let frame = Frame::from_pt(x, 200.0, 60.0, 40.0);
+                        editor.set_object("Place", |o| o.frame = frame);
+                        editor.selected_objects()[0]
+                    })
+                    .collect();
+                let object = |id: NodeId| editor.document().objects().get(id).unwrap().clone();
+                let spot = |id: NodeId, across: f32, down: f32| {
+                    let state = editor.state.borrow();
+                    let (_, placed) = find(&state.layout, id).unwrap();
+                    placed.to_page(placed.width * across, placed.height * down)
+                };
+                let at = |(x, y): (f32, f32)| editor.view.to_area(0, x.into(), y.into()).unwrap();
+                let press = |spot, modifiers| {
+                    let (x, y) = at(spot);
+                    editor.press_object(1, x, y, modifiers)
+                };
+                let drag = |spot: (f32, f32), (dx, dy): (f32, f32), from: M, modifiers: M| {
+                    assert!(press(spot, from));
+                    let (x, y) = at((spot.0 + dx, spot.1 + dy));
+                    editor.drag_objects(x, y, modifiers);
+                    editor.end_object_drag();
+                };
+                let selected = || editor.selected_objects();
+                let none = M::empty();
+
+                // Tab goes over the objects from back to front and around.
+                editor.select_objects(vec![ids[0]]);
+                for (key, modifiers, next) in [
+                    (gdk::Key::Tab, none, 1),
+                    (gdk::Key::Tab, none, 2),
+                    (gdk::Key::Tab, none, 0),
+                    (gdk::Key::ISO_Left_Tab, M::SHIFT_MASK, 2),
+                    (gdk::Key::ISO_Left_Tab, M::SHIFT_MASK, 1),
+                ] {
+                    assert!(editor.object_key(key, modifiers));
+                    assert_eq!(selected(), [ids[next]]);
+                }
+                // An arrow moves by a point, or by ten.
+                let before = object(ids[1]).frame.x.to_pt();
+                editor.object_key(gdk::Key::Right, none);
+                editor.object_key(gdk::Key::Right, M::SHIFT_MASK);
+                assert_eq!(object(ids[1]).frame.x.to_pt(), before + 11.0);
+                editor.undo();
+                editor.undo();
+
+                // A click with Shift or Ctrl adds an object or takes it away.
+                assert!(press(spot(ids[0], 0.5, 0.5), none));
+                assert!(press(spot(ids[1], 0.5, 0.5), M::SHIFT_MASK));
+                assert_eq!(selected(), ids[..2]);
+                assert!(press(spot(ids[0], 0.5, 0.5), M::CONTROL_MASK));
+                assert_eq!(selected(), ids[1..2]);
+                editor.end_object_drag();
+
+                // From a blank place between two objects, a drag takes the
+                // one it covers, and with Alt those on both sides.
+                editor.select_objects(Vec::new());
+                let blank = (190.0, 220.0);
+                press(blank, none);
+                let (x, y) = at((230.0, 225.0));
+                assert!(editor.drag_marquee(x, y, false));
+                assert_eq!(selected(), ids[1..2]);
+                assert!(editor.drag_marquee(x, y, true));
+                assert_eq!(selected(), ids[..2]);
+                editor.end_marquee();
+                // One that starts with Shift or Ctrl adds what it covers.
+                for modifiers in [M::SHIFT_MASK, M::CONTROL_MASK] {
+                    editor.select_objects(vec![ids[2]]);
+                    press(blank, modifiers);
+                    let (x, y) = at((230.0, 225.0));
+                    assert!(editor.drag_marquee(x, y, false));
+                    assert_eq!(selected(), ids[1..]);
+                    editor.end_marquee();
+                }
+
+                // Ctrl leaves a move without guides, Shift keeps it straight.
+                editor.select_objects(Vec::new());
+                let middle = spot(ids[0], 0.5, 0.5);
+                drag(middle, (3.0, 50.0), none, M::SHIFT_MASK | M::CONTROL_MASK);
+                let frame = object(ids[0]).frame;
+                assert_eq!((frame.x.to_pt(), frame.y.to_pt()), (100.0, 250.0));
+                editor.undo();
+
+                // A corner, with Shift in proportion, with Alt both ways.
+                let frame = |id| {
+                    let f = object(id).frame;
+                    [f.x, f.y, f.width, f.height].map(|l| l.to_pt().round())
+                };
+                editor.select_objects(vec![ids[0]]);
+                let corner = spot(ids[0], 1.0, 1.0);
+                drag(corner, (60.0, 0.0), none, none);
+                assert_eq!(frame(ids[0]), [100.0, 200.0, 120.0, 40.0]);
+                editor.undo();
+                drag(corner, (60.0, 0.0), none, M::SHIFT_MASK);
+                assert_eq!(frame(ids[0]), [100.0, 200.0, 120.0, 80.0]);
+                editor.undo();
+                drag(corner, (10.0, 10.0), none, M::ALT_MASK);
+                assert_eq!(frame(ids[0]), [90.0, 190.0, 80.0, 60.0]);
+                editor.undo();
+                drag(corner, (30.0, 0.0), none, M::SHIFT_MASK | M::ALT_MASK);
+                assert_eq!(frame(ids[0]), [70.0, 180.0, 120.0, 80.0]);
+                editor.undo();
+
+                // Ctrl turns it about its center, and with Alt about the
+                // corner across, which stays where it is; Shift goes by
+                // steps of 45 degrees.
+                let ctrl = M::CONTROL_MASK;
+                drag(spot(ids[0], 1.0, 0.5), (-30.0, -30.0), ctrl, ctrl);
+                assert_eq!(object(ids[0]).rotation, 9000);
+                assert_eq!(frame(ids[0]), [100.0, 200.0, 60.0, 40.0]);
+                editor.undo();
+                let steps = ctrl | M::SHIFT_MASK;
+                drag(spot(ids[0], 1.0, 0.5), (-28.0, -30.0), ctrl, steps);
+                assert_eq!(object(ids[0]).rotation, 9000);
+                editor.undo();
+                let pivot = spot(ids[0], 0.0, 0.5);
+                let turn = M::CONTROL_MASK | M::ALT_MASK | M::SHIFT_MASK;
+                drag(spot(ids[0], 1.0, 0.5), (-58.0, -60.0), ctrl, turn);
+                assert_eq!(object(ids[0]).rotation, 9000);
+                let after = spot(ids[0], 0.0, 0.5);
+                assert!((after.0 - pivot.0).abs() < 0.1 && (after.1 - pivot.1).abs() < 0.1);
+                editor.undo();
+
+                // The order, the lock and the copies.
+                let order = || -> Vec<NodeId> {
+                    let document = editor.document();
+                    document.objects().iter().map(|o| o.id).collect()
+                };
+                for (layer, place) in [
+                    (Layer::Forward, 1),
+                    (Layer::Front, 2),
+                    (Layer::Backward, 1),
+                    (Layer::Back, 0),
+                ] {
+                    editor.layer_objects(layer);
+                    assert_eq!(order()[place], ids[0], "{layer:?}");
+                }
+                editor.lock_objects(true);
+                editor.object_key(gdk::Key::Right, none);
+                assert_eq!(frame(ids[0]), [100.0, 200.0, 60.0, 40.0]);
+                editor.lock_objects(false);
+                editor.duplicate_objects();
+                assert_eq!(order().len(), 4);
+                assert_ne!(selected(), ids[..1]);
+                editor.undo();
+                editor.select_objects(vec![ids[0]]);
+
+                // Alt and an arrow leave a copy, and so does a drag with Alt.
+                let count = || editor.document().objects().len();
+                editor.object_key(gdk::Key::Down, M::ALT_MASK);
+                assert_eq!(count(), 4);
+                editor.object_key(gdk::Key::Delete, none);
+                assert_eq!(count(), 3);
+                drag(spot(ids[2], 0.5, 0.5), (0.0, 90.0), none, M::ALT_MASK);
+                assert_eq!(count(), 4);
+                assert_eq!(object(ids[2]).frame.y.to_pt(), 200.0);
+                editor.object_key(gdk::Key::Escape, none);
+                assert!(selected().is_empty());
+            }
+        });
+    }
+
+    #[test]
     fn b124_t171_the_measures_are_those_that_all_the_objects_share() {
         crate::with_gtk(|| {
             let editor = TextEditor::new(
@@ -3339,12 +3606,16 @@ mod tests {
                     .to_area(page, f64::from(x), f64::from(y))
                     .unwrap()
             };
-            let pointer = |spot| {
+            let with = |spot, state| {
                 let (x, y) = at(spot);
-                editor.pointer_at(x, y)
+                editor.pointer_at(x, y, state)
             };
+            let pointer = |spot| with(spot, gdk::ModifierType::empty());
             let corner = placed.to_page(placed.width, placed.height);
             assert_eq!(pointer(corner), "se-resize");
+            // With Ctrl the handle turns the object (B-112).
+            let ctrl = gdk::ModifierType::CONTROL_MASK;
+            assert_eq!(with(corner, ctrl), super::super::pointers::TURN);
             let middle = placed.center();
             assert_eq!(pointer(middle), "move");
             // Not selected, a press selects it and drags it at once.
@@ -3385,7 +3656,7 @@ mod tests {
             Some("w: 1.39 in  h: 0.69 in")
         );
         assert_eq!(
-            drag_text(DragKind::Rotate, &preview, Units::Points).as_deref(),
+            drag_text(DragKind::Rotate(Handle::Top), &preview, Units::Points).as_deref(),
             Some("45°")
         );
     }
@@ -3448,15 +3719,21 @@ mod tests {
         // From the right of the center up to above it: a quarter turn
         // counterclockwise, and by steps of 45 degrees with Shift.
         assert_eq!(
-            rotate(&square, (cx + 50.0, cy), (cx, cy - 50.0), false),
+            rotate(&square, (cx, cy), (cx + 50.0, cy), (cx, cy - 50.0), false),
             9000
         );
         assert_eq!(
-            rotate(&square, (cx + 50.0, cy), (cx + 50.0, cy - 30.0), true),
+            rotate(
+                &square,
+                (cx, cy),
+                (cx + 50.0, cy),
+                (cx + 50.0, cy - 30.0),
+                true
+            ),
             4500
         );
         assert_eq!(
-            rotate(&square, (cx + 50.0, cy), (cx, cy + 50.0), false),
+            rotate(&square, (cx, cy), (cx + 50.0, cy), (cx, cy + 50.0), false),
             27_000
         );
     }
