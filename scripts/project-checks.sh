@@ -61,6 +61,11 @@ step 'Review gate'
 python3 scripts/test-review-gate.py
 python3 scripts/test-review.py
 
+# The update of the kit merges from the template the project began with
+# (B-218).
+step 'Update of the kit'
+python3 scripts/test-update-kit.py
+
 # Every row in scope of the inventory is named by a function of
 # corpus/shared-functions.tsv, so that what two apps share is built once
 # (D-058), and the counts and the validation of the code are current.

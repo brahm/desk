@@ -83,6 +83,8 @@ the kit and filled with the values of `docs/kit.toml`.
   Where both changed the same lines, the update marks the conflict
   (`<<<<<<< project` and `>>>>>>> new kit`), lists it and exits 1, and
   `scripts/check-docs.py` fails until it is resolved.
+- A file both changed that git cannot merge, such as a picture, stays the
+  project's. The update lists it and exits 1.
 - A file of the kit the project deleted stays deleted, and is listed;
   so does `.github/workflows/dashboard.yml` when a workflow of the
   project already deploys GitHub Pages.
