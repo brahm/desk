@@ -4350,6 +4350,46 @@ paragraph, and objects on a second page.
 
 ### 2026-12-22
 
+#### Added the approved mockups of the objects of phase C2 (#528)
+
+The mockups that phase C2 builds from are complete and approved.
+
+- `docs/interface/mockups/objects.py` draws the panes of each kind of object in the three apps: the line, the connection line, the movie, the sound, the equation, the image gallery, the group, the drawing and the 3D object. It also draws a locked object, and objects of different kinds selected together.
+- It draws the objects as they are edited on the page: the mask, Instant Alpha, the points of a shape, linked text boxes, an object inside a group, an empty gallery and the mark of an object that moves with the text.
+- It draws the ready fills, strokes, shadows, frames, line styles and line ends, the shape library, and the windows Adjust Image and Record Audio.
+- What stands under a list, such as the samples of the styles, has a space of 12 pixels above it, in every pane. The maker asked for it.
+
+`docs/mockups` has 161 new pictures, and the pictures of the panes that changed are drawn again.
+
+##### Inventory rows and decisions
+
+- D-112: the maker approved these mockups on 22 December 2026, with the space under a list.
+- B-182 is done for the objects. B-270 (C3), B-271 (C4) and B-272 (C5) keep the panes of the text, of the tables and of the charts.
+
+##### Decisions assumed
+
+None.
+
+##### How it was tested
+
+- `docs/interface/mockups/store.py --check` finds every picture in `screens.tsv` and every screen with its pictures.
+- Every scene was drawn and looked at. Pictures that differ only by the noise of the drawing were left as they were.
+- The checks of the kit and of the prose pass.
+
+##### Risk of merging
+
+None for the apps: no code of theirs changes. The repository grows by about 12 MB of pictures.
+
+##### Left undone
+
+- The panes of the text and of its styles are drawn before they are built, in C3 (B-270).
+- The panes of the tables, in C4 (B-271), and of the charts, in C5 (B-272).
+- The three apps get the space under a list when part 5 of C2 builds these panes.
+
+##### Records updated
+
+`docs/mockups`, `docs/decisions.md`, `docs/lessons.md` (L-010), `docs/backlog/deferred.tsv`, `docs/phases/C2.md`, and the records of the pull request before.
+
 #### Desk Slides shows one slide at a time (#527)
 
 ##### What this changes
