@@ -6,7 +6,7 @@
 //! same styles and formats.
 
 use desk_filters::odt::{export, import};
-use desk_filters::{read_odt, write_odt};
+use desk_filters::read_odt;
 use desk_model::FontWeight;
 use desk_model::{
     Alignment, Baseline, BorderSides, BorderStyle, Capitalization, CharAttrs, CharacterStyle,
@@ -22,6 +22,122 @@ fn keep(name: &str, bytes: &[u8]) {
     if let Some(dir) = std::env::var_os("DESK_ODF_OUT") {
         std::fs::write(std::path::Path::new(&dir).join(name), bytes).unwrap();
     }
+}
+
+/// The document with all that it holds on its first page: the objects, and
+/// the text of the body in a text box.
+fn on_one_page(document: &Document) -> Document {
+    use desk_model::{Anchor, Editor, Frame, Object, ObjectKind, TextBox};
+    let mut document = document.clone();
+    document.set_locked(false);
+    let mut editor = Editor::new(document);
+    editor
+        .edit("Place", |edit| {
+            let body = edit.document().body().clone();
+            let marks = |p: &Paragraph| p.text().contains(desk_model::FIELD_CHARACTER);
+            let text: Vec<Paragraph> = body
+                .iter()
+                .filter(|p| !marks(p))
+                .map(|p| {
+                    let id = edit.new_id();
+                    let runs = p.runs().cloned();
+                    Paragraph::from_runs(id, p.style(), p.attrs().clone(), runs).unwrap()
+                })
+                .collect();
+            let (inside, placed): (Vec<Object>, Vec<Object>) = edit
+                .document()
+                .objects()
+                .iter()
+                .cloned()
+                .partition(|o| o.anchor == Anchor::InText);
+            let held: Vec<_> = edit.document().objects_in_texts_of(&placed);
+            for object in inside.iter().filter(|o| !held.contains(o)) {
+                edit.remove_object(object.id)?;
+            }
+            for mut object in placed {
+                object.anchor = Anchor::Page(0);
+                // Only a text document tracks changes and has page templates.
+                object.moved = None;
+                object.template_object = None;
+                edit.replace_object(object)?;
+            }
+            if !text.is_empty() {
+                let mut object = Object::new(
+                    edit.new_id(),
+                    ObjectKind::TextBox(TextBox::new(text.into(), Length::ZERO)),
+                    Frame::from_pt(10.0, 10.0, 400.0, 400.0),
+                );
+                object.anchor = Anchor::Page(0);
+                edit.add_object(object)?;
+            }
+            Ok(())
+        })
+        .unwrap();
+    editor.document().clone()
+}
+
+/// The objects of a document, whole, without the numbers of identifiers,
+/// which each file gives anew. On a sheet, which has no comments yet
+/// (B-169), a table has the size of its cells.
+fn whole(document: &Document, sheet: bool) -> Vec<String> {
+    let mut number = 0;
+    let mut unnumbered = |shown: String| {
+        let mut out = String::new();
+        let mut rest = shown.as_str();
+        while let Some(at) = rest.find("NodeId(") {
+            let (before, after) = rest.split_at(at + "NodeId(".len());
+            out.push_str(before);
+            rest = &after[after.find(')').unwrap()..];
+        }
+        number += 1;
+        format!("{number}: {out}{rest}")
+    };
+    document
+        .objects()
+        .iter()
+        .map(|object| {
+            let mut object = object.clone();
+            object.anchor = desk_model::Anchor::Page(0);
+            if sheet {
+                object.comments = desk_model::CommentIds::none();
+            }
+            if let desk_model::ObjectKind::Table(table) = &mut object.kind {
+                let table = std::sync::Arc::make_mut(table);
+                for ((row, column), _) in table.comments() {
+                    let id = std::num::NonZeroU64::MIN;
+                    table.cell_mut(row, column).comment = (!sheet).then_some(id);
+                }
+                for ((row, column), _) in table.cell_objects() {
+                    let held = &mut table.cell_mut(row, column).objects;
+                    *held = vec![std::num::NonZeroU64::MIN; held.len()].into();
+                }
+                if sheet {
+                    let height = (0..table.rows()).map(|r| table.height(r)).sum::<u32>();
+                    object.frame.width = Length::from_pt(f64::from(table.total_width()) / 1000.0);
+                    object.frame.height = Length::from_pt(f64::from(height) / 1000.0);
+                }
+            }
+            unnumbered(format!("{object:?}"))
+        })
+        .collect()
+}
+
+/// Writes a document as ODT, once all that it holds came back from a slide
+/// and from a sheet as it does from a page: what a test of this file
+/// checks in a text document holds in the three (T188, T193, S188, S193).
+#[track_caller]
+fn write_odt(document: &Document) -> Result<Vec<u8>, desk_filters::FilterError> {
+    let page = on_one_page(document);
+    let text = read_odt(&desk_filters::write_odt(&page)?)?;
+    let slides = page.clone().into_presentation(&[(String::new(), false)]);
+    let slides = desk_filters::write_odp_with_thumbnail(&slides, None)?;
+    let slides = desk_filters::read_odp(&slides)?;
+    assert_eq!(whole(&slides, false), whole(&text, false), "on a slide");
+    let sheets = page.into_spreadsheet(&["Sheet".to_owned()], "Sheet");
+    let sheets = desk_filters::write_ods_with_thumbnail(&sheets, None)?;
+    let sheets = desk_filters::read_ods(&sheets, "Sheet", "Table")?;
+    assert_eq!(whole(&sheets, true), whole(&text, true), "on a sheet");
+    desk_filters::write_odt(document)
 }
 
 /// Everything a reader of the document sees: the styles by name, and each
@@ -6611,4 +6727,28 @@ fn s005_frames_that_show_one_picture_share_it() {
         .collect();
     assert_eq!(shown.len(), 50);
     assert!(shown.iter().all(|p| *p == shown[0]));
+}
+
+#[test]
+fn s193_the_names_of_objects_are_the_same_each_time_a_file_is_saved() {
+    // Two linked text boxes, and two shapes that a line joins: the names
+    // they are joined by do not follow the identifiers, which change when
+    // a file opens. The rule of the fuzzing of the readers.
+    let content = r#"<office:document-content xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" xmlns:draw="urn:oasis:names:tc:opendocument:xmlns:drawing:1.0" xmlns:svg="urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0"><office:body><office:text><draw:frame draw:name="one" text:anchor-type="page" text:anchor-page-number="1" draw:z-index="0" svg:x="36pt" svg:y="18pt" svg:width="90pt" svg:height="80pt"><draw:text-box draw:chain-next-name="two"><text:p>Text</text:p></draw:text-box></draw:frame><draw:frame draw:name="two" text:anchor-type="page" text:anchor-page-number="1" draw:z-index="1" svg:x="136pt" svg:y="18pt" svg:width="90pt" svg:height="80pt"><draw:text-box/></draw:frame><draw:rect xml:id="a" text:anchor-type="page" text:anchor-page-number="1" draw:z-index="2" svg:x="36pt" svg:y="200pt" svg:width="90pt" svg:height="80pt"/><draw:rect xml:id="b" text:anchor-type="page" text:anchor-page-number="1" draw:z-index="3" svg:x="236pt" svg:y="200pt" svg:width="90pt" svg:height="80pt"/><draw:connector text:anchor-type="page" text:anchor-page-number="1" draw:z-index="4" draw:start-shape="a" draw:end-shape="b" svg:x1="126pt" svg:y1="240pt" svg:x2="236pt" svg:y2="240pt"/><text:p>Hi</text:p></office:text></office:body></office:document-content>"#;
+    let document = import(&odf::read_streams(content, None, None).unwrap()).unwrap();
+    let written = odf::write_streams(&export(&document));
+    assert!(
+        written.content.contains("draw:chain-next-name"),
+        "{}",
+        written.content
+    );
+    assert!(
+        written.content.contains("draw:end-shape"),
+        "{}",
+        written.content
+    );
+    let read =
+        odf::read_streams(&written.content, Some(&written.styles), Some(&written.meta)).unwrap();
+    let again = odf::write_streams(&export(&import(&read).unwrap()));
+    assert_eq!(again.content, written.content);
 }

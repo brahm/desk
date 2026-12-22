@@ -148,7 +148,9 @@ impl Document {
 
     /// Makes a spreadsheet of a document that a reader built as text, of
     /// the sheets `names`, in order (SF-13). An object anchored to page
-    /// `n` goes on sheet `n`; the other objects go away. A name that is
+    /// `n` goes on sheet `n`, with the objects in its texts and its cells;
+    /// the other objects go away, and so do the comments, which a
+    /// spreadsheet does not hold yet. A name that is
     /// empty, or that an earlier sheet has, becomes `stem` with the first
     /// free number, and so does the one sheet of a spreadsheet without
     /// names.
@@ -179,43 +181,40 @@ impl Document {
             let id = self.new_id();
             sheets.push_back(Sheet { id, name });
         }
+        let on_sheet = |object: &Object| match object.anchor {
+            Anchor::Page(page) => sheets.get(page as usize).map(|s| Anchor::Sheet(s.id)),
+            _ => None,
+        };
+        let placed: Vec<Object> = self
+            .objects()
+            .iter()
+            .filter(|o| on_sheet(o).is_some())
+            .cloned()
+            .collect();
+        let inside: std::collections::HashSet<NodeId> = self
+            .objects_in_texts_of(&placed)
+            .iter()
+            .filter(|o| o.anchor == Anchor::InText)
+            .map(|o| o.id)
+            .collect();
         let mut objects = Objects::default();
         for object in self.objects().iter() {
-            if let Anchor::Page(page) = object.anchor
-                && let Some(sheet) = sheets.get(page as usize)
-            {
-                let mut object = object.clone();
-                object.anchor = Anchor::Sheet(sheet.id);
-                objects.insert(objects.len(), object);
+            let anchor = on_sheet(object).or(inside.contains(&object.id).then_some(Anchor::InText));
+            let Some(anchor) = anchor else {
+                continue;
+            };
+            let mut object = object.clone();
+            object.anchor = anchor;
+            object.comments = crate::CommentIds::none();
+            if let ObjectKind::Table(table) = &mut object.kind {
+                for ((row, column), _) in table.comments() {
+                    Arc::make_mut(table).cell_mut(row, column).comment = None;
+                }
             }
+            objects.insert(objects.len(), object);
         }
         self.container = Container::Sheets(Sheets { sheets, objects });
         self
-    }
-
-    /// Puts `table` on the sheet `sheet`, at `index` among the objects
-    /// from back to front, or in front of them all past their end, with
-    /// its top left corner at `(x, y)` in points, and returns its
-    /// identifier. Its size is that of its columns and rows.
-    pub fn place_table(
-        &mut self,
-        sheet: NodeId,
-        table: crate::Table,
-        (x, y): (f64, f64),
-        index: usize,
-    ) -> Result<NodeId, ModelError> {
-        self.sheet_index(sheet)?;
-        let (w, h) = table_size(&table);
-        let id = self.new_id();
-        let mut object = Object::new(
-            id,
-            ObjectKind::Table(Arc::new(table)),
-            Frame::from_pt(x, y, w, h),
-        );
-        object.anchor = Anchor::Sheet(sheet);
-        let index = index.min(self.objects().len());
-        self.apply(Op::InsertObject { index, object })?;
-        Ok(id)
     }
 
     /// Whether the document is a spreadsheet.
@@ -877,7 +876,7 @@ mod tests {
             text.apply(Op::InsertObject { index, object }).unwrap();
         }
         let names = ["Costs".to_owned(), String::new(), "costs".to_owned()];
-        let mut sheets = text.into_spreadsheet(&names, "Sheet");
+        let sheets = text.into_spreadsheet(&names, "Sheet");
         let found: Vec<(String, Vec<NodeId>)> = sheets
             .sheets()
             .unwrap()
@@ -897,22 +896,6 @@ mod tests {
                 ("Sheet 1".to_owned(), vec![c]),
                 ("Sheet 2".to_owned(), vec![b]),
             ]
-        );
-        // A table goes at its place among the objects, with the size of
-        // its cells.
-        let first = sheets.sheets().unwrap()[0].id;
-        let mut table = crate::Table::new(2, 3);
-        table.set_width(0, 50_000);
-        let id = sheets.place_table(first, table, (5.0, 6.0), 1).unwrap();
-        assert_eq!(sheets.objects().index_of(id), Some(1));
-        let frame = sheets.objects().get(id).unwrap().frame;
-        assert_eq!(
-            (frame.x, frame.y),
-            (Length::from_pt(5.0), Length::from_pt(6.0))
-        );
-        assert_eq!(
-            sheets.place_table(a, crate::Table::new(1, 1), (0.0, 0.0), 0),
-            Err(ModelError::UnknownSheet(a))
         );
         // No names: one sheet.
         let one = Document::new_word_processing().into_spreadsheet(&[], "Sheet");
