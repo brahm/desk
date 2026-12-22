@@ -566,6 +566,7 @@ dependencies = [
 name = "desk-slides"
 version = "0.1.0"
 dependencies = [
+ "desk-filters",
  "desk-ui",
 ]
 

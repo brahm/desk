@@ -15,13 +15,16 @@ pub mod clip;
 pub mod docx;
 pub mod docx_read;
 pub mod epub;
+pub mod files;
 pub mod html;
-pub mod log;
 pub mod odt;
 pub mod pages;
 pub mod picture;
 mod sections;
 
+/// What an import left out, which the model keeps for the Warnings window
+/// (INT-22).
+pub use desk_model::import_log as log;
 /// The password to open an ODF package (W026, DOC-08).
 pub use desk_odf::{
     OdfError, PASSWORD_HINT, decrypt_package, encrypt_package, is_encrypted, password_hint,
@@ -36,7 +39,7 @@ pub use docx_read::{read_docx, read_docx_logged};
 pub use epub::{EpubCover, EpubExtras, EpubLayout, EpubOptions, write_epub};
 pub use log::ImportLog;
 pub use odt::{
-    FilterError, read_odp, read_ods, read_ods_logged, read_odt, read_odt_logged,
+    FilterError, read_odp, read_odp_logged, read_ods, read_ods_logged, read_odt, read_odt_logged,
     write_odp_with_thumbnail, write_ods_with_thumbnail, write_odt, write_odt_with_thumbnail,
     write_otp_with_thumbnail, write_ots_with_thumbnail, write_ott_with_thumbnail,
 };

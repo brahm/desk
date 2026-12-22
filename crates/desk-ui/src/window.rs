@@ -589,8 +589,9 @@ impl DocumentWindow {
             .build();
 
         // The template gallery, as the window shows when it has no
-        // document (INT-01, INT-03), or the page of an app that opens none.
-        let gallery = opener.map(|o| {
+        // document (INT-01, INT-03), or the page of an app that has no
+        // templates.
+        let gallery = opener.filter(|o| o.template.is_some()).map(|o| {
             Rc::new(crate::templates::Gallery::new(
                 &tr("Choose a Template"),
                 &tr("Start a new document, or open an OpenDocument text or a Pages document."),
@@ -1172,9 +1173,9 @@ impl DocumentWindow {
                     });
                 });
         }
-        // A window of Desk Slides starts a presentation at once, until the
-        // theme chooser comes in phase 3.
-        if presents && opener.is_none() {
+        // A window of Desk Slides starts a presentation at once while it
+        // has no theme chooser, which comes with its templates (SF-13).
+        if presents && opener.is_none_or(|o| o.template.is_none()) {
             this.show_new_presentation();
         }
         WINDOWS.with(|w| w.borrow_mut().push(this.clone()));
@@ -1199,8 +1200,13 @@ impl DocumentWindow {
     /// DOC-02): from a template, or none, leaving the template chooser
     /// in sight.
     pub fn new_as_preferred(self: &Rc<Self>) {
-        let Some(opener) = self.profile.files else {
-            self.new_from_blank();
+        // An app without templates has no chooser: a window of Desk Slides
+        // has started its presentation already, and another app starts
+        // from Blank.
+        let Some(opener) = self.profile.files.filter(|o| o.template.is_some()) else {
+            if self.editor().is_none() {
+                self.new_from_blank();
+            }
             return;
         };
         match crate::templates::NewDocuments::from_key(&preferences::get().new_documents) {
@@ -7305,6 +7311,43 @@ mod tests {
             PAGES.command("win.table-add-row-above").map(|c| c.keys),
             Some(&["<Alt>Up"][..])
         );
+    }
+
+    #[test]
+    fn sf13_ac9_a_new_document_of_an_app_without_templates_is_of_its_kind() {
+        // Desk Slides has files and no templates yet: Ctrl+N and Ctrl+T
+        // start a presentation, not a text from the Blank of Desk Writer.
+        const OPENER: crate::Opener = crate::Opener {
+            filters: &[],
+            open: |_, _| Err(OpenError::Failed(String::new())),
+            saves: ("", "odp"),
+            save: |_, _, _| Err(String::new()),
+            objects: None,
+            word: None,
+            epub: None,
+            template: None,
+        };
+        const SLIDES: Profile = Profile {
+            files: Some(&OPENER),
+            ..crate::profile::tests::profile("Slides", crate::ContainerKind::Slides)
+        };
+        let found = crate::with_gtk(|| {
+            let _ = adw::init();
+            let app = adw::Application::builder()
+                .application_id("br.com.brahm.Desk.NewOfItsKindTest")
+                .flags(gio::ApplicationFlags::NON_UNIQUE)
+                .build();
+            let _ = app.register(gio::Cancellable::NONE);
+            let document = DocumentWindow::new_window(&app, &SLIDES);
+            document.new_as_preferred();
+            let presents = document.editor().is_some_and(|e| e.is_presentation());
+            document.window().destroy();
+            presents
+        });
+        match found {
+            Some(presents) => assert!(presents),
+            None => assert!(std::env::var_os("CI").is_none(), "no display in CI"),
+        }
     }
 
     #[test]

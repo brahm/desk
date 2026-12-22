@@ -49,6 +49,8 @@ pub enum Content {
     /// Cells of a sheet with content outside the tables of Desk, which
     /// another program added (SF-13).
     Cells,
+    /// Slides past the most a presentation opens with (SF-13).
+    Slides,
     /// Content of another kind, by the name the source gives it.
     Other(String),
 }
@@ -140,6 +142,7 @@ impl fmt::Display for Content {
             Self::Sheets => f.write_str("sheets past the first 10,000"),
             Self::Rows => f.write_str("rows of a sheet past the first 10,000"),
             Self::Cells => f.write_str("cells outside the tables"),
+            Self::Slides => f.write_str("slides past the first 10,000"),
             Self::Other(name) => write!(f, "content of the kind \u{201c}{name}\u{201d}"),
         }
     }

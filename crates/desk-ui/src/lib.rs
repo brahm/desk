@@ -58,6 +58,7 @@ mod gradient_bar;
 mod graphic_pane;
 mod headers_pane;
 pub mod i18n;
+pub mod import_warnings;
 mod inspector;
 mod language_region;
 mod layout_pane;
@@ -120,6 +121,7 @@ use adw::prelude::*;
 use desk_text::{FontChoice, FontMatch, TextSystem};
 use gtk::gio;
 
+pub use desk_model::files::{OpenError, Opened, Protection};
 pub use desk_model::{Document, Fragment, Object};
 use i18n::tr;
 pub use view::DocumentView;
@@ -184,60 +186,9 @@ fn show_help(app: &adw::Application, info: AppInfo) {
     });
 }
 
-/// A document that an app read, and what the reading left out.
-pub struct Opened {
-    /// The document.
-    pub document: Document,
-    /// What the import could not bring in, one sentence each, for the
-    /// Warnings window (INT-22).
-    pub warnings: Vec<String>,
-    /// Whether the file is a template, which opens as a new document with
-    /// no file, as Pages opens one (DOC-13).
-    pub template: bool,
-}
-
 /// Reads a document, with the password to open it when it has one
 /// (W026).
 pub type OpenFn = fn(&Path, Option<&str>) -> Result<Opened, OpenError>;
-
-/// Why a document did not open.
-#[derive(Clone, Debug, PartialEq, Eq)]
-pub enum OpenError {
-    /// It could not be read, for the reason given.
-    Failed(String),
-    /// It takes a password to open, which was not given or was wrong
-    /// (W026, DOC-08).
-    Password {
-        /// The hint of the password, when the document has one.
-        hint: Option<String>,
-        /// Whether a password was given and it was wrong.
-        wrong: bool,
-    },
-}
-
-impl From<String> for OpenError {
-    fn from(message: String) -> Self {
-        Self::Failed(message)
-    }
-}
-
-/// The password to open a document, with its hint (W026, DOC-08).
-#[derive(Clone, PartialEq, Eq)]
-pub struct Protection {
-    /// The password.
-    pub password: String,
-    /// The hint shown when the password is asked for; empty for none.
-    pub hint: String,
-}
-
-impl std::fmt::Debug for Protection {
-    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
-        // The password stays out of logs and panics.
-        f.debug_struct("Protection")
-            .field("hint", &self.hint)
-            .finish_non_exhaustive()
-    }
-}
 
 /// How an app opens documents.
 pub struct Opener {
@@ -546,14 +497,18 @@ pub(crate) fn open_document(
 ) -> Result<Shown, OpenError> {
     let Opened {
         document,
-        warnings,
+        log,
         template,
     } = (opener.open)(&package_of(path), password)?;
-    let left_out = !warnings.is_empty();
+    let left_out = !log.is_empty();
     let mut lossy = left_out;
-    let mut warnings: Vec<Warning> = warnings
-        .into_iter()
-        .map(|text| Warning { text, font: None })
+    let mut warnings: Vec<Warning> = log
+        .entries()
+        .iter()
+        .map(|entry| Warning {
+            text: import_warnings::describe(entry),
+            font: None,
+        })
         .collect();
     TEXT.with(|text| {
         let mut system = text.borrow_mut();

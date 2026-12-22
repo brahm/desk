@@ -132,9 +132,11 @@ chooser.
 1. The body of a spreadsheet in `desk-odf` and the ODS of
    `desk-filters` (AC-1 to AC-3, AC-6 to AC-8).
 2. The body of a presentation and the ODP (AC-4 to AC-8).
-3. The `Opener` of Desk Tables and Desk Slides, and the formats of Desk
-   Writer kept once (AC-9 to AC-11).
-4. The chooser and the templates of each app (AC-12 to AC-14).
+3. The formats of the files kept once, for the three apps, and the
+   `Opener` of Desk Slides (AC-9 to AC-11 for Desk Slides).
+4. The `Opener` of Desk Tables, which reads and writes its document
+   through the area of its window (AC-9 to AC-11 for Desk Tables).
+5. The chooser and the templates of each app (AC-12 to AC-14).
 
 ## Assumptions
 
