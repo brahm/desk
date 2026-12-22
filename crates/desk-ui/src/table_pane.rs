@@ -283,7 +283,7 @@ impl TableGroups {
         table.add(&right_to_left);
         table.add(&last_tab);
 
-        let rows = spin(n_("Rows"), 1.0, 1000.0);
+        let rows = spin(n_("Rows"), 1.0, 9999.0);
         // The columns of a table, which some languages name otherwise
         // than the columns of a page.
         let cols = compact::SpinRow::with_range(1.0, 1000.0, 1.0);
@@ -525,16 +525,25 @@ impl TableGroups {
                 )
             };
         {
-            let f = on_table(self, "Table Name", |this, table| {
-                table.name = this.name.text().to_string();
-            });
+            let f = run(
+                self,
+                Box::new(|this, editor| {
+                    editor.rename_table(&this.name.text());
+                    // A name that another table of the sheet has is not
+                    // taken.
+                    this.show(editor);
+                }),
+            );
             self.name.connect_apply(move |_| f());
         }
-        let switches: [(&compact::SwitchRow, &'static str, TableChange); 7] = [
-            (&self.show_name, "Table Title", |this, t| {
-                t.options.show_name = this.show_name.is_active();
-                t.options.name_centered = true;
-            }),
+        {
+            let f = run(
+                self,
+                Box::new(|this, editor| editor.show_table_title(this.show_name.is_active())),
+            );
+            self.show_name.connect_active_notify(move |_| f());
+        }
+        let switches: [(&compact::SwitchRow, &'static str, TableChange); 6] = [
             (&self.outline_name, "Outline Table Title", |this, t| {
                 t.options.name_outline = this.outline_name.is_active();
             }),

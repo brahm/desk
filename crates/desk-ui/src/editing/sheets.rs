@@ -9,12 +9,17 @@
 use std::rc::Rc;
 
 use desk_layout::DocumentLayout;
-use desk_model::{NodeId, ObjectKind, Slide};
+use desk_model::{NodeId, ObjectKind, Slide, StyleId};
 use desk_render::DisplayList;
 
 use super::TextEditor;
 use super::objects::{find, hit};
+use crate::i18n::tr;
 use crate::reference_tabs::{COLUMN_TAB, ReferenceTabs};
+
+/// The rows and the columns of a new table on a sheet, those of a new
+/// table in Numbers (NTAB-05).
+const NEW_TABLE: (u32, u32) = (10, 5);
 
 /// The surfaces as they are kept and as they are drawn, to tell which one
 /// an undo changed.
@@ -35,6 +40,66 @@ impl TextEditor {
     /// Whether the document is a spreadsheet.
     pub fn is_spreadsheet(&self) -> bool {
         Self::main_document(&self.state.borrow()).is_spreadsheet()
+    }
+
+    /// The sheet in sight, or none when the document is no spreadsheet.
+    fn sheet_shown(&self) -> Option<NodeId> {
+        let page = self.view.current_page().unwrap_or(0);
+        let document = self.document();
+        document.sheets()?.get(page).map(|sheet| sheet.id)
+    }
+
+    /// Puts a new table of 10 rows by 5 columns on the sheet in sight,
+    /// under what is there, in the look of a table style when one is given,
+    /// and selects its first cell (NTAB-05). Whether the document is a
+    /// spreadsheet.
+    pub(super) fn insert_table_on_sheet(&self, style: Option<StyleId>) -> bool {
+        let Some(sheet) = self.sheet_shown() else {
+            return false;
+        };
+        let (rows, columns) = NEW_TABLE;
+        let look = style.and_then(|s| self.document().table_styles().get(s).cloned());
+        let made = self.change_document("Insert Table", |edit| {
+            let id = edit.insert_table(sheet, &tr("Table"), rows, columns)?;
+            if let Some(entry) = look
+                && let Some(mut object) = edit.document().objects().get(id).cloned()
+                && let ObjectKind::Table(table) = &mut object.kind
+            {
+                entry.look.apply_to(std::sync::Arc::make_mut(table));
+                edit.replace_object(object)?;
+            }
+            Ok(id)
+        });
+        if let Some(table) = made {
+            self.select_cell(table, (0, 0));
+            self.show_in_sight(table, None);
+        }
+        self.focus();
+        true
+    }
+
+    /// Names the selected table. The names of the tables of a sheet are
+    /// unique on it, as the formulas tell them by name (NTAB-09).
+    pub fn rename_table(&self, name: &str) {
+        let &[id] = &self.selected_objects()[..] else {
+            return;
+        };
+        if self.is_spreadsheet() {
+            self.change_document("Table Name", |edit| edit.rename_table(id, name));
+        } else {
+            self.change_table("Table Name", |table, _| name.clone_into(&mut table.name));
+        }
+    }
+
+    /// Shows the name of the selected table over it, or hides it. On a page
+    /// it is centered, as in Pages (PXV-15); on a sheet it starts at the
+    /// table, as mockup tables/01-window draws it (NTAB-09).
+    pub fn show_table_title(&self, shown: bool) {
+        let centered = !self.is_spreadsheet();
+        self.change_table("Table Title", |table, _| {
+            table.options.show_name = shown;
+            table.options.name_centered = centered;
+        });
     }
 
     /// The cells selected on a sheet, where their table shows its reference
@@ -280,6 +345,28 @@ mod tests {
             });
             assert!(view.area().content_width() > width + 1000);
             assert!(editor.is_page_layout() && !editor.can_convert_to_word_processing());
+        });
+    }
+
+    /// AC-28 of docs/specs/B-170-one-surface.md.
+    #[test]
+    fn t172_select_all_takes_the_objects_of_the_sheet_shown() {
+        crate::with_gtk(|| {
+            let (view, editor, sheets) = three_sheets();
+            view.turn_to(1);
+            editor.insert_shape(NewShape::Rectangle);
+            editor.select_all();
+            assert_eq!(view.current_page(), Some(1));
+            let mut selected = editor.selected_objects();
+            let mut there: Vec<NodeId> = editor
+                .document()
+                .sheet_objects(sheets[1])
+                .iter()
+                .map(|o| o.id)
+                .collect();
+            selected.sort();
+            there.sort();
+            assert_eq!(selected, there);
         });
     }
 

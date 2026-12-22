@@ -389,6 +389,15 @@ impl DocumentView {
         Some((x0, y0, x1, y1))
     }
 
+    /// A point near the middle of the part in sight, on the area.
+    pub fn middle_in_sight(&self) -> (f64, f64) {
+        let (h, v) = (self.scrolled.hadjustment(), self.scrolled.vadjustment());
+        (
+            h.value() + h.page_size() / 2.0,
+            v.value() + v.page_size() / 3.0,
+        )
+    }
+
     /// Whether it shows one page at a time.
     pub fn shows_alone(&self) -> bool {
         self.state.borrow().alone.is_some()

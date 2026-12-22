@@ -117,37 +117,37 @@ NS-0083	Insert	Column Break	-	In	NVMI-03 T142	mapped	C3	-	planned	rule	-	-
 NS-0084	Insert	Page Number	-	In	NOBJ-05 T147	mapped	C3	-	planned	rule	-	-
 NS-0085	Insert	Page Count	-	In	NOBJ-05 T147	mapped	C3	-	planned	rule	-	-
 NS-0086	Insert	Date & Time	-	In	NOBJ-05 T147	mapped	C3	-	planned	rule	-	-
-NS-0087	Insert	Table > Headers, Basic, Plain, Sums, Checklist	-	In	NTAB-05 T051	mapped	C4	The Table button and Insert > Table put one table, of 10 rows by 5 columns, with one header row and one header column	differs	screen	B-136	Numbers has five kinds, all of 10 rows by 5 columns: Headers (1 header column, 1 header row), Basic (1 header row), Plain (no header), Sums (1, 1 and 1 footer row) and Checklist (1 header row and a narrow first column of checkboxes); Desk has the first alone
+NS-0087	Insert	Table > Headers, Basic, Plain, Sums, Checklist	-	In	NTAB-05 T051	mapped	C4	The Table button opens the six table styles of the document, and each puts a table of 10 rows by 5 columns with one header row and one header column	differs	test	B-136	Numbers has five kinds, all of 10 rows by 5 columns: Headers (1 header column, 1 header row), Basic (1 header row), Plain (no header), Sums (1, 1 and 1 footer row) and Checklist (1 header row and a narrow first column of checkboxes); Desk has the first alone
 NS-0088	Insert	Table > Stocks	-	Out	T091	-	-	-	out	rule	-	A table of stock quotes, which needs the network
-NS-0089	Insert	Chart > the 26 kinds (14 in 2D, 8 in 3D, 4 interactive)	-	In	NGRF-01 NXVI-46 T116 T117	added	C5	The Chart button is there and inactive	planned	rule	-	-
-NS-0090	Insert	Text	-	In	NOBJ-02 T132	mapped	C3	The Text Box button is there and inactive	planned	rule	-	-
-NS-0091	Insert	Shape > 12 shapes (Rectangle, Rounded Rectangle, Oval, Triangle, Right Triangle, Arrow, Double Arrow, Diamond, Quote Bubble, Callout, Polygon, Star)	-	In	NOBJ-10 T160	mapped	C2	The Shape button is there and inactive	planned	rule	-	-
-NS-0092	Insert	Line > Line, Line with Arrowhead, Line with Two Arrowheads	-	In	NOBJ-10 T162	mapped	C2	-	planned	rule	-	-
-NS-0093	Insert	Line > Straight, Curved and Angled Connection Line	-	In	NOBJ-12 T162	mapped	C2	-	planned	rule	-	-
-NS-0094	Insert	Line > Draw with Pen	-	In	NOBJ-10 T161	mapped	C2	-	planned	rule	-	-
+NS-0089	Insert	Chart > the 26 kinds (14 in 2D, 8 in 3D, 4 interactive)	-	In	NGRF-01 NXVI-46 T116 T117	added	C5	The Chart button puts a chart in the colors chosen; Format > Chart > Type has the kinds	moved	test	-	In a narrow window Insert > Chart lists the 26 kinds
+NS-0090	Insert	Text	-	In	NOBJ-02 T132	mapped	C3	The Text Box button	same	test	-	-
+NS-0091	Insert	Shape > 12 shapes (Rectangle, Rounded Rectangle, Oval, Triangle, Right Triangle, Arrow, Double Arrow, Diamond, Quote Bubble, Callout, Polygon, Star)	-	In	NOBJ-10 T160	mapped	C2	The Shape button > the 12 shapes and the line	same	test	-	-
+NS-0092	Insert	Line > Line, Line with Arrowhead, Line with Two Arrowheads	-	In	NOBJ-10 T162	mapped	C2	Insert > Line > Line; Format > Style of a line > Start and End of the Line	moved	test	-	No ready-made arrow in the menu, as in Desk Writer (PS-0149)
+NS-0093	Insert	Line > Straight, Curved and Angled Connection Line	-	In	NOBJ-12 T162	mapped	C2	Insert > Line > Connection Line	differs	screen	B-124	Desk has one kind of connection line, as in Desk Writer (PS-0152)
+NS-0094	Insert	Line > Draw with Pen	-	In	NOBJ-10 T161	mapped	C2	Insert > Line > Pen	same	test	-	-
 NS-0095	Insert	Highlight	-	In	NXVI-62 T143	added	C3	-	planned	rule	-	-
 NS-0096	Insert	Comment	Shift-Cmd-K	In	NCEL-11 T092 T174	mapped	C3	The Comment button is there and inactive	planned	rule	-	-
 NS-0097	Insert	Browse Content Hub	-	Out	T011 T199	-	-	-	out	rule	-	New in 16.0
 NS-0098	Insert	Generate Image	-	Out	T159	-	-	-	out	rule	-	-
 NS-0099	Insert	Generate Shape	-	Out	T159	-	-	-	out	rule	-	New in 16.0
 NS-0100	Insert	Image Playground…	-	Out	T159	-	-	-	out	rule	-	-
-NS-0101	Insert	Image Gallery	-	In	NXVI-68 T158	added	C2	-	planned	rule	-	-
+NS-0101	Insert	Image Gallery	-	In	NXVI-68 T158	added	C2	Insert > Image Gallery	same	presence	-	-
 NS-0102	Insert	Web Video…	-	Out	T165	-	-	-	out	rule	-	Online (YouTube, Vimeo)
 NS-0103	Insert	Insert from iPhone or iPad > Take Photo, Scan Documents, Add Sketch	-	NA	T164	-	-	-	n/a	rule	-	Continuity Camera (D-005); the menu was empty with no device near
-NS-0104	Insert	Record Audio	-	In	NXVI-71 T165	added	C2	-	planned	rule	-	-
+NS-0104	Insert	Record Audio	-	In	NXVI-71 T165	added	C2	Insert > Record Audio…	same	presence	-	-
 NS-0105	Insert	Copied Rows	-	In	NCEL-10 T079	mapped	C4	-	planned	rule	-	-
 NS-0106	Insert	Copied Columns	-	In	NCEL-10 T079	mapped	C4	-	planned	rule	-	-
 NS-0107	Insert	Formula > Sum, Average, Minimum, Maximum, Count, Product	-	In	NFOR-04 T105	mapped	C4	Insert > Function and the Function button list the six, inactive	planned	rule	-	The cells take no content yet
 NS-0108	Insert	Formula > Stock Quote	-	Out	T091	-	-	-	out	rule	-	-
 NS-0109	Insert	Formula > New Formula	-	In	NFOR-05 T103	mapped	C4	More Functions…, inactive	planned	rule	-	-
-NS-0110	Insert	Equation…	Option-Cmd-E	In	NOBJ-14 NXVI-67 T153	added	C2	-	planned	rule	-	NOBJ-14 is MathType; 16.0 takes LaTeX and MathML
-NS-0111	Insert	Choose…	Shift-Cmd-V	In	NOBJ-09 NOBJ-11 T155 T165	mapped	C2	The Media button is there and inactive	planned	rule	-	The key was not read on the screen
+NS-0110	Insert	Equation…	Option-Cmd-E	In	NOBJ-14 NXVI-67 T153	added	C2	Insert > Equation… (Ctrl+Alt+E)	same	presence	-	NOBJ-14 is MathType; 16.0 takes LaTeX and MathML
+NS-0111	Insert	Choose…	Shift-Cmd-V	In	NOBJ-09 NOBJ-11 T155 T165	mapped	C2	Insert > Choose… (Ctrl+Alt+P)	same	presence	-	The key follows GNOME, where Shift+Ctrl+V pastes with the style of the place (D-022)
 NS-0112	Table	Add Row Above	Option-Up	In	NTAB-16 T057	mapped	C4	Insert > Row Above and the context menu (Alt+Up)	same	test	-	-
 NS-0113	Table	Add Row Below	Option-Down	In	NTAB-16 T057	mapped	C4	Insert > Row Below and the context menu (Alt+Down)	same	test	-	-
 NS-0114	Table	Add Column Before	Option-Left	In	NTAB-16 T057	mapped	C4	Insert > Column Before and the context menu (Alt+Left)	same	test	-	With a header cell selected the item reads Add Header Column Before
 NS-0115	Table	Add Column After	Option-Right	In	NTAB-16 T057	mapped	C4	Insert > Column After and the context menu (Alt+Right)	same	test	-	-
-NS-0116	Table	Delete Row	Option-Cmd-Delete	In	NTAB-18 T057	mapped	C4	Format pane > Table > Rows, the − button, takes the last row	differs	screen	B-136	No command deletes the row selected, in a menu or by a key
-NS-0117	Table	Delete Column	Ctrl-Cmd-Delete	In	NTAB-18 T057	mapped	C4	Format pane > Table > Columns, the − button, takes the last column	differs	screen	B-136	No command deletes the column selected
+NS-0116	Table	Delete Row	Option-Cmd-Delete	In	NTAB-18 T057	mapped	C4	Context menu of the cells > Delete Row	differs	test	B-136	It deletes the rows of the cells selected; no key in Desk
+NS-0117	Table	Delete Column	Ctrl-Cmd-Delete	In	NTAB-18 T057	mapped	C4	Context menu of the cells > Delete Column	differs	test	B-136	It deletes the columns of the cells selected; no key in Desk
 NS-0118	Table	Header Rows > 0 to 5	-	In	NTAB-19 T054	mapped	C4	Format pane > Table > Headers and Footer > Header Rows (− and +)	moved	screen	B-136	Whether Desk stops at 5 was not run
 NS-0119	Table	Freeze Header Rows	-	In	NTAB-20 T055	mapped	C4	-	planned	rule	-	-
 NS-0120	Table	Header Columns > 0 to 5	-	In	NTAB-19 T054	mapped	C4	Format pane > Table > Headers and Footer > Header Columns (− and +)	moved	screen	B-136	The menu goes to 5, and a count that would leave no body column is inactive; whether Desk stops at 5 was not run
@@ -372,8 +372,8 @@ NS-0338	Menus: a table with categories	Organize > Expand: Expand Selected Groups
 NS-0339	Menus: a table with categories	Organize, a group row: Add Row to Group is active; Create Group for Row is not	-	In	NTAB-28 T001 T100	mapped	C1 T3	-	planned	rule	-	-
 NS-0340	Menus: a table with categories	Organize: Apply Sort Rules, Sort Values, Turn On Filters, Promote and Demote are inactive with one category and no rule	-	In	NTAB-24 NTAB-25 NTAB-28 T001 T100	mapped	C1 T3	-	planned	rule	-	-
 NS-0341	Menus: a table with categories	Organize: with a summary in the group row, Sort Values becomes Sort Summaries > the category (the function) in Ascending or Descending Order	-	In	NXVI-34 T001 T100	added	C1 T3	-	planned	rule	-	-
-NS-0342	Format: Table	Table Styles: 6 thumbnails a page, 2 pages	-	In	NINT-12 NEST-01 NEST-02 T007 T068	mapped	C4	Sidebar > Table Styles: a list of ten names of styles, inactive	differs	screen	B-136	Numbers shows thumbnails at the top of the Table tab; Desk Tables lists names, and the Table tab has none
-NS-0343	Format: Table	Table Options: Title checkbox	-	In	NTAB-09 T064	mapped	done	Format pane > Table > Show Table Name, off in a new table	differs	screen	B-136	The table of the Blank template of Numbers shows its title; that of Desk hides it
+NS-0342	Format: Table	Table Styles: 6 thumbnails a page, 2 pages	-	In	NINT-12 NEST-01 NEST-02 T007 T068	mapped	C4	Format pane > Table > Table Styles: thumbnails of the six styles	differs	screen	B-136	Numbers has twelve styles in two pages
+NS-0343	Format: Table	Table Options: Title checkbox	-	In	NTAB-09 T064	mapped	done	Format pane > Table > Title, off in a new table	differs	screen	B-136	The table of the Blank template of Numbers shows its title; that of Desk hides it
 NS-0344	Format: Table	Table Options: Caption checkbox	-	In	NXVI-14 T168	added	C2	-	planned	rule	-	-
 NS-0345	Format: Table	Headers & Footer: three menus (header columns, header rows, footer rows)	-	In	NTAB-19 T054	mapped	C4	Format pane > Table > Headers and Footer: Header Rows, Header Columns, Footer Rows, each with − and +	same	screen	-	A new table has 1, 1 and 0 in both; each menu of Numbers also holds Freeze, which Desk lacks (T055)
 NS-0346	Format: Table	Rows and Columns: two fields with arrows	-	In	NTAB-16 NTAB-18 T057	mapped	C4	Format pane > Table > Rows and Columns: Rows 45, Columns 13	differs	screen	B-136	The table of the Blank template of Numbers has 22 rows and 7 columns; that of Desk has 45 and 13
@@ -640,7 +640,7 @@ NS-0584	Toolbar	Pivot Table button	-	In	NXVI-37 T101	added	T3	-	planned	rule	-	-
 NS-0585	Toolbar	Generate Image button	-	Out	T159	-	-	-	out	rule	-	New in 16.0
 NS-0586	Toolbar	Super Resolution button	-	Out	T159	-	-	-	out	rule	-	New in 16.0
 NS-0587	Toolbar	Content Hub button	-	Out	T011 T199	-	-	-	out	rule	-	New in 16.0
-NS-0588	Toolbar	Table button: a popover of six kinds a page (headers of row and column; header row; no header; headers and footer; checklist; stocks) and six pages of colours	-	In	NTAB-05 NINT-07 T051	mapped	C4	The Table button puts one table of 10 rows by 5 columns at once	differs	screen	B-136	No popover of kinds and colours in Desk
+NS-0588	Toolbar	Table button: a popover of six kinds a page (headers of row and column; header row; no header; headers and footer; checklist; stocks) and six pages of colours	-	In	NTAB-05 NINT-07 T051	mapped	C4	The Table button opens the six styles, and each puts a table of 10 rows by 5 columns	differs	screen	B-136	No kinds with other headers in the popover of Desk, and one page of colors
 NS-0589	Toolbar	Chart button: a popover with the tabs 2D, 3D and Interactive, the kinds of each and six pages of colours	-	In	NGRF-01 NGRF-03 T116 T117	mapped	C5	The Chart button is there and inactive	planned	rule	-	-
 NS-0590	Toolbar	Text button: puts a text box	-	In	NOBJ-02 T132	mapped	C3	The Text Box button is there and inactive	planned	rule	-	-
 NS-0591	Toolbar	Shape button: a popover with Text, a line and a curve; nine basic shapes; Draw with Pen	-	In	NOBJ-10 T160 T161	mapped	C2	The Shape button is there and inactive	planned	rule	-	-
@@ -1166,7 +1166,7 @@ NS-1110	Table: handles	In the cell selected: the yellow autofill handle in the m
 NS-1111	Table: handles	In the cell selected: the dots at the corners of the selection extend it	-	In	NTAB-13 T074	mapped	C4	-	planned	rule	-	-
 NS-1112	Context menu: cell	Freeze Header Rows, Freeze Header Columns	-	In	NTAB-20 T055	mapped	C4	-	planned	rule	-	The context menu of a cell of Desk Tables is the menu of cells of mockup tables/66, shared by the three apps (D-094, B-249)
 NS-1113	Context menu: cell	Add Row Above, Add Row Below, Add Column Before, Add Column After	-	In	NTAB-16 T057	mapped	C4	Context menu > Add Row Above, Add Row Below, Add Column Before, Add Column After	same	test	-	The context menu of a cell of Desk Tables is the menu of cells of mockup tables/66, shared by the three apps (D-094, B-249)
-NS-1114	Context menu: cell	Delete Row, Delete Column	-	In	NTAB-18 T057	mapped	C4	Context menu > Delete Row, Delete Column, off until C4	absent	screen	B-136	The context menu of a cell of Desk Tables is the menu of cells of mockup tables/66, shared by the three apps (D-094, B-249); the command comes with T057 in C4
+NS-1114	Context menu: cell	Delete Row, Delete Column	-	In	NTAB-18 T057	mapped	C4	Context menu of the cells > Delete Row, Delete Column	same	test	-	The menu of cells of mockup tables/66, shared by the three apps (D-094, B-249)
 NS-1115	Context menu: cell	Show Sort Options	-	In	NTAB-24 T096	mapped	T3	-	planned	rule	-	The context menu of a cell of Desk Tables is the menu of cells of mockup tables/66, shared by the three apps (D-094, B-249)
 NS-1116	Context menu: cell	Filter Table by the value of the cell; Quick Filter…; Show Filter Options	-	In	NTAB-25 NXVI-30 T097 T098	added	T3	-	planned	rule	-	The context menu of a cell of Desk Tables is the menu of cells of mockup tables/66, shared by the three apps (D-094, B-249)
 NS-1117	Context menu: cell	Show Category Options	-	In	NTAB-26 T100	mapped	T3	-	planned	rule	-	The context menu of a cell of Desk Tables is the menu of cells of mockup tables/66, shared by the three apps (D-094, B-249)
@@ -1183,14 +1183,14 @@ NS-1127	Context menu: column	Sort Ascending, Sort Descending, Show Sort Options	
 NS-1128	Context menu: column	Quick Filter…, Show Filter Options	-	In	NXVI-30 T098	added	T3	-	planned	rule	-	One context menu serves the whole canvas of Desk Tables: that of the table
 NS-1129	Context menu: column	Add Category for the column, Remove Category for the column, Show Category Options	-	In	NTAB-26 NTAB-29 T100	mapped	T3	-	planned	rule	-	One context menu serves the whole canvas of Desk Tables: that of the table
 NS-1130	Context menu: column	Add Column Before, Add Column After	-	In	NTAB-16 T057	mapped	C4	Context menu > Add Column Before, Add Column After	same	test	-	One context menu serves the whole canvas of Desk Tables: that of the table
-NS-1131	Context menu: column	Delete Column	-	In	NTAB-18 T057	mapped	C4	-	absent	screen	B-136	No command deletes a column
+NS-1131	Context menu: column	Delete Column	-	In	NTAB-18 T057	mapped	C4	-	absent	screen	B-136	The bar of the letters has no menu of its own; the context menu of the cells deletes a column
 NS-1132	Context menu: column	Hide Column	-	In	NTAB-23 T060	mapped	T2	-	planned	rule	-	One context menu serves the whole canvas of Desk Tables: that of the table
 NS-1133	Context menu: column	Fit Width to Content	-	In	NTAB-21 T061	mapped	C4	-	planned	rule	-	One context menu serves the whole canvas of Desk Tables: that of the table
 NS-1134	Context menu: column	Magic Fill Column	-	Out	T077	-	-	-	out	rule	-	One context menu serves the whole canvas of Desk Tables: that of the table
 NS-1135	Context menu: column	Cut, Copy, Copy Snapshot, Paste, Paste and Match Style, Clear All; Wrap Text	-	In	NCEL-10 T079	mapped	C4	-	planned	rule	-	One context menu serves the whole canvas of Desk Tables: that of the table
 NS-1136	Context menu: row	Freeze Header Rows	-	In	NTAB-20 T055	mapped	C4	-	planned	rule	-	One context menu serves the whole canvas of Desk Tables: that of the table
 NS-1137	Context menu: row	Add Row Above, Add Row Below	-	In	NTAB-16 T057	mapped	C4	Context menu > Add Row Above, Add Row Below	same	test	-	One context menu serves the whole canvas of Desk Tables: that of the table
-NS-1138	Context menu: row	Delete Row	-	In	NTAB-18 T057	mapped	C4	-	absent	screen	B-136	No command deletes a row
+NS-1138	Context menu: row	Delete Row	-	In	NTAB-18 T057	mapped	C4	-	absent	screen	B-136	The bar of the numbers has no menu of its own; the context menu of the cells deletes a row
 NS-1139	Context menu: row	Show Sort Options, Show Filter Options	-	In	NTAB-24 NTAB-25 T096 T097	mapped	T3	-	planned	rule	-	One context menu serves the whole canvas of Desk Tables: that of the table
 NS-1140	Context menu: row	Create Group for Row, Show Category Options	-	In	NTAB-26 T100	mapped	T3	-	planned	rule	-	One context menu serves the whole canvas of Desk Tables: that of the table
 NS-1141	Context menu: row	Hide Row	-	In	NTAB-23 T060	mapped	T2	-	planned	rule	-	One context menu serves the whole canvas of Desk Tables: that of the table
@@ -1201,11 +1201,11 @@ NS-1145	Context menu: table as an object	Distribute Rows Evenly, Distribute Colu
 NS-1146	Context menu: table as an object	Unhide All Rows, Unhide All Columns	-	In	NTAB-23 T060	mapped	T2	-	planned	rule	-	-
 NS-1147	Context menu: table as an object	Show Sort Options, Show Filter Options, Show Category Options	-	In	NTAB-24 NTAB-25 NTAB-26 T009	mapped	T3	-	planned	rule	-	-
 NS-1148	Context menu: table as an object	Create Pivot Table	-	In	NXVI-37 T101	added	T3	-	planned	rule	-	-
-NS-1149	Context menu: table as an object	Bring to Front, Send to Back; Align Objects; Distribute Objects	-	In	NOBJ-12 T171 T172	mapped	C2	-	planned	rule	-	-
+NS-1149	Context menu: table as an object	Bring to Front, Send to Back; Align Objects; Distribute Objects	-	In	NOBJ-12 T171 T172	mapped	C2	Context menu of a table selected whole > the four items of the order, Align Objects, Distribute Objects	same	test	-	-
 NS-1150	Context menu: table as an object	Cut, Copy, Copy Snapshot, Paste, Paste and Match Style, Clear All	-	In	NCEL-10 NTAB-12 T073 T079	mapped	C4	-	planned	rule	-	-
-NS-1151	Context menu: table as an object	Lock, Unlock	-	In	NOBJ-12 T070	mapped	C4	-	planned	rule	-	-
-NS-1152	Context menu: table as an object	The menu of Desk Tables for a table: Show Table Name, Show in Inspector, Delete Table	-	In	NTAB-09 NTAB-05 T051 T064	mapped	C4 done	Context menu > Show Table Name, Show in Inspector, Delete Table	by decision	rule	-	Items of Desk with no match in the menu of Numbers: the title is a checkbox of the Table tab there, and Delete is the key
-NS-1153	Context menu: sheet	The empty area of the sheet: Cut, Copy, Paste	-	In	NCEL-10 T079	mapped	C4	One context menu serves the whole canvas: Undo, Redo, the four items of rows and columns, Show Table Name, Show in Inspector, Delete Table	differs	code	B-137	No Paste yet; it comes with the clipboard (T079)
+NS-1151	Context menu: table as an object	Lock, Unlock	-	In	NOBJ-12 T070	mapped	C4	Context menu of a table selected whole > Lock or Unlock	same	test	-	-
+NS-1152	Context menu: table as an object	The menu of Desk Tables for a table: Show Table Name, Show in Inspector, Delete Table	-	In	NTAB-09 NTAB-05 T051 T064	mapped	C4 done	Context menu of a table selected whole: that of the objects, with Duplicate, Delete, Group and Add Link…	by decision	rule	-	Items of the menu of objects with no match in the menu of Numbers for a table; the title is a switch of the Format pane, as there
+NS-1153	Context menu: sheet	The empty area of the sheet: Cut, Copy, Paste	-	In	NCEL-10 T079	mapped	C4	Context menu > Paste, Select All, and the menu of the sheet	same	code	-	Cut and Copy have nothing to act on there, and are left out
 NS-1154	Context menu: sheet	The tab of the sheet: the list of the objects of the sheet, which goes to the one clicked	-	In	NTAB-03 NGNM-12 T006	mapped	B1	Sidebar > Tables and Charts lists the tables of the sheet	moved	screen	B-136	-
 NS-1155	Context menu: sheet	The tab of the sheet: Rename…, Duplicate	-	In	NTAB-04 NTAB-02 T039	mapped	done	Context menu of the tab > Rename…, Duplicate	same	test	-	-
 NS-1156	Context menu: sheet	The tab of the sheet: Show Sheet Options	-	In	NINT-09 T005	mapped	B1	-	absent	screen	B-136	No such item; the Document tab of the Inspector holds the name of the sheet
@@ -1653,8 +1653,8 @@ NS-1579	Keys: Tables	Add a row below the selected cells	Option-Down Arrow	In	NTA
 NS-1580	Keys: Tables	Add a column to the right of the selected cells	Option-Right Arrow	In	NTAB-16 T057	mapped	C4	Alt+Right	same	test	-	-
 NS-1581	Keys: Tables	Add a column to the left of the selected cells	Option-Left Arrow	In	NTAB-16 T057	mapped	C4	Alt+Left	same	test	-	-
 NS-1582	Keys: Tables	Add or remove rows and columns with content	Option-drag in the bottom-right corner of the table	In	NTAB-07 NTAB-16 T057	mapped	C4	-	planned	rule	-	-
-NS-1583	Keys: Tables	Delete selected rows	Option-Cmd-Delete	In	NTAB-18 T057	mapped	C4	-	absent	screen	B-136	No command or key deletes the row selected
-NS-1584	Keys: Tables	Delete selected columns	Ctrl-Cmd-Delete	In	NTAB-18 T057	mapped	C4	-	absent	screen	B-136	No command or key deletes the column selected
+NS-1583	Keys: Tables	Delete selected rows	Option-Cmd-Delete	In	NTAB-18 T057	mapped	C4	-	absent	screen	B-136	No key; the context menu of the cells deletes the rows
+NS-1584	Keys: Tables	Delete selected columns	Ctrl-Cmd-Delete	In	NTAB-18 T057	mapped	C4	-	absent	screen	B-136	No key; the context menu of the cells deletes the columns
 NS-1585	Keys: Tables	Insert a row at the bottom of the table	Select a cell in the bottom row, then press Return	In	NTAB-14 NTAB-16 T075	mapped	C4	-	planned	rule	-	Return in the last row adds a row
 NS-1586	Keys: Tables	Insert a column on the right of the table	Select a cell in the right-most column, then press Tab	In	NTAB-14 NTAB-16 T075	mapped	C4	-	planned	rule	-	Tab in the last column adds a column
 NS-1587	Keys: Tables	Select an entire row or column	Click the table, then click the letter for the column or the number for the row	In	NTAB-07 NTAB-13 T074	mapped	C4	-	planned	rule	-	-

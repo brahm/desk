@@ -167,7 +167,6 @@ const NAMES: &[&str] = &[
     n_("Move Sheet"),
     n_("Rename Sheet"),
     n_("Rename Table"),
-    n_("Show Table Name"),
     n_("Add Comment"),
     n_("Edit Comment"),
     n_("Delete Comment"),

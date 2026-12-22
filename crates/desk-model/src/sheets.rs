@@ -610,6 +610,20 @@ impl Edit {
         self.apply(Op::InsertObject { index, object })
     }
 
+    /// Gives a table that comes to a sheet where its name is taken the
+    /// first free number after it (NTAB-09).
+    pub(crate) fn name_on_sheet(&self, object: &mut Object) {
+        let (Anchor::Sheet(sheet), ObjectKind::Table(table)) = (object.anchor, &object.kind) else {
+            return;
+        };
+        let there = self.document().sheet_objects(sheet);
+        if there.iter().any(|o| same_name(object_name(o), &table.name)) {
+            let mut named = crate::Table::clone(table);
+            named.name = first_free(&table.name, 2, there.iter().map(|o| object_name(o)));
+            object.kind = ObjectKind::Table(Arc::new(named));
+        }
+    }
+
     /// Moves an object of a sheet to the end of the list of another
     /// sheet, where it keeps its place on the sheet (NTAB-03). A name
     /// taken there gets the first free number after it.
@@ -619,17 +633,8 @@ impl Edit {
         if from == sheet {
             return Ok(());
         }
-        let name = object_name(&object).to_owned();
-        let there = self.document().sheet_objects(sheet);
-        if there.iter().any(|o| same_name(object_name(o), &name)) {
-            let free = first_free(&name, 2, there.iter().map(|o| object_name(o)));
-            if let ObjectKind::Table(table) = &object.kind {
-                let mut table = crate::Table::clone(table);
-                table.name = free;
-                object.kind = ObjectKind::Table(Arc::new(table));
-            }
-        }
         object.anchor = Anchor::Sheet(sheet);
+        self.name_on_sheet(&mut object);
         // At the end of the list of objects, so last in the list of the
         // sheet, and drawn in front.
         self.apply(Op::RemoveObject { object: id })?;
@@ -1339,6 +1344,20 @@ mod tests {
         assert_eq!(table_names(&editor, second), ["Tabela 1", "Tabela 1 2"]);
         let moved = editor.document().objects().get(table.id).unwrap();
         assert_eq!(moved.frame, table.frame);
+    }
+
+    #[test]
+    fn ntab_09_a_copy_of_a_table_takes_a_free_name() {
+        let mut editor = spreadsheet();
+        let sheet = first_sheet(&editor);
+        let table = editor.document().sheet_objects(sheet)[0].id;
+        let offset = crate::Length::from_pt(20.0);
+        editor
+            .edit("Duplicate", |edit| {
+                edit.duplicate_objects(&[table], offset, offset)
+            })
+            .unwrap();
+        assert_eq!(table_names(&editor, sheet), ["Tabela 1", "Tabela 1 2"]);
     }
 
     #[test]

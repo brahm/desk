@@ -317,29 +317,30 @@ def main():
         wait_for("a range in the formula bar", lambda: showing_named(app, "B1:B3"))
         check("Shift and the arrows select a range of cells (NTAB-07)", showing_named(app, "3 cells"))
 
-        # Alt and the arrows add rows and columns, as decided for Desk
-        # Tables, and Ctrl+Z takes them back (NTAB-06, NDOC-08).
+        # Alt and the arrows add as many rows and columns as are selected,
+        # as in the other apps, and Ctrl+Z takes them back (TAB-10, NTAB-06,
+        # NDOC-08).
         check("the table of the Blank template has 45 rows and 13 columns", table_size(app) == (45, 13))
         press("alt+Down")
-        wait_for("a row added", lambda: table_size(app) == (46, 13))
-        check("Alt+Down adds a row below (NTAB-06)", True)
+        wait_for("three rows added", lambda: table_size(app) == (48, 13))
+        check("Alt+Down adds below as many rows as are selected (NTAB-06, TAB-10)", True)
         press("alt+Right")
-        wait_for("a column added", lambda: table_size(app) == (46, 14))
+        wait_for("a column added", lambda: table_size(app) == (48, 14))
         check("Alt+Right adds a column after (NTAB-06)", True)
         press("alt+Up")
-        wait_for("a row added above", lambda: showing_named(app, "B2:B4"))
-        check("Alt+Up adds a row above, and the cells move down with it (NTAB-06)", table_size(app) == (47, 14))
+        wait_for("three rows added above", lambda: showing_named(app, "B4:B6"))
+        check("Alt+Up adds rows above, and the cells move down with them (NTAB-06)", table_size(app) == (51, 14))
         press("alt+Left")
-        wait_for("a column added before", lambda: table_size(app) == (47, 15))
+        wait_for("a column added before", lambda: table_size(app) == (51, 15))
         check("Alt+Left adds a column before (NTAB-06)", True)
         press("ctrl+z", "ctrl+z", "ctrl+z", "ctrl+z")
         wait_for("the rows back", lambda: table_size(app) == (45, 13))
         check("Ctrl+Z takes the rows and the columns back (NDOC-08)", showing_named(app, "B1:B3"))
         press("ctrl+shift+z")
-        wait_for("a row again", lambda: table_size(app) == (46, 13))
+        wait_for("the rows again", lambda: table_size(app) == (48, 13))
         check("Ctrl+Shift+Z brings a change back (T019, NDOC-08)", True)
         press("ctrl+z")
-        wait_for("the row back", lambda: table_size(app) == (45, 13))
+        wait_for("the rows back again", lambda: table_size(app) == (45, 13))
 
         # Menu and Shift+F10 open the context menu of the table (NINT-16).
         for key in ("Menu", "shift+F10"):
@@ -353,17 +354,17 @@ def main():
         # of the table in Format (NINT-09, B-165 AC-9).
         # It opens with the document, as in iWork (B-223), and Ctrl+Alt+I
         # hides it and shows it.
-        wait_for("the Inspector", lambda: showing_named(app, "Show Table Name"))
+        wait_for("the Inspector", lambda: showing_named(app, "Header Rows"))
         press("ctrl+alt+i")
-        wait_for("the Inspector to hide", lambda: showing_named(app, "Show Table Name") is None)
+        wait_for("the Inspector to hide", lambda: showing_named(app, "Header Rows") is None)
         press("ctrl+alt+i")
-        wait_for("the Inspector back", lambda: showing_named(app, "Show Table Name"))
+        wait_for("the Inspector back", lambda: showing_named(app, "Header Rows"))
         check("the Inspector opens with the document, and Ctrl+Alt+I hides and shows it (B-223)", True)
         for level in ("Format", "Data", "Sheet"):
             check(f"the Inspector has the level {level} (T005, NINT-09)", showing_named(app, level))
         check(
-            "the Format pane of a table has the tabs Cell and Text, with what the format bar had (NINT-08)",
-            showing_named(app, "Cell") and showing_named(app, "Text"),
+            "the Format pane of a table has the tabs Table, Cell, Text and Arrange (B-170 AC-26)",
+            all(showing_named(app, tab) for tab in ("Cell", "Text", "Arrange")),
         )
         press("ctrl+alt+i")
 
@@ -438,6 +439,36 @@ def main():
         press("Delete")
         wait_for("the table deleted", lambda: showing_named(app, "Table 2") is None)
         check("Escape selects the table, and Delete takes it away (NTAB-05)", True)
+
+        # The other objects are those of the other two apps, with their
+        # panes and their commands (B-170 AC-24, AC-26, AC-28).
+        sheet = "Receitas (copy)"
+        for action, value, spoken, tab in (
+            ("insert-shape", "star", "Shape", "Style"),
+            ("insert-text-box", None, "Text Box", "Style"),
+            ("insert-chart", None, "Chart", "Series"),
+        ):
+            activate(action, value)
+            if action == "insert-text-box":
+                # Its text is edited at once.
+                press("Escape")
+            wait_for(f"{spoken} selected", lambda: (selected(app, sheet) or "").startswith(spoken))
+            press("ctrl+alt+i")
+            wait_for(f"the pane of {spoken}", lambda: showing_named(app, tab) and showing_named(app, "Arrange"))
+            press("ctrl+alt+i")
+            press("Delete")
+            wait_for(f"{spoken} deleted", lambda: not selected(app, sheet))
+        check("the Shape, Text Box and Chart buttons put their objects on the sheet, with their panes (NINT-07, B-170 AC-24)", True)
+        activate("insert-shape", "star")
+        wait_for("the star again", lambda: (selected(app, sheet) or "").startswith("Shape"))
+        # Paste reads the clipboard, and ends a moment after its key.
+        for key in ("ctrl+c", "ctrl+v", "ctrl+d", "ctrl+a"):
+            press(key)
+        count = "(4 objects selected)"
+        wait_for("the copies", lambda: (selected(app, sheet) or "").endswith(count))
+        press("ctrl+shift+a", "ctrl+z", "ctrl+z", "ctrl+z")
+        check("Copy, Paste, Duplicate and Select All work on the objects of a sheet (B-170 AC-28)", True)
+        check("Comment waits for its phase (B-169)", not enabled("insert-comment"))
 
         # The pages of the sidebar and their shortcuts.
         press("ctrl+shift+f")
@@ -584,6 +615,7 @@ def opens_and_saves():
         check("Revert is off in a spreadsheet as it was opened", not enabled("revert"))
         activate("add-sheet")
         check("Revert is on from the first change (DOC-11, SF-13 AC-9)", enabled("revert"))
+        activate("insert-shape", "star")
         press("ctrl+s")
 
         def saved(sheets=2):
@@ -598,6 +630,7 @@ def opens_and_saves():
         check("Save writes the spreadsheet to its file, with its tables as named ranges (T022, T027, SF-13 AC-1, AC-9)", True)
         with zipfile.ZipFile(budget) as package:
             check("the saved file is a spreadsheet", package.read("mimetype").decode() == FOREIGN_ODS["mimetype"])
+            check("and has the star of its sheet (B-170 AC-24)", "<draw:custom-shape" in package.read("content.xml").decode())
             check("and has the picture of its first sheet, for the file manager (B-251)", "Thumbnails/thumbnail.png" in package.namelist())
         # A change saves itself two seconds later, also while the sheets
         # are looked at: what only moves the selection is not a change.

@@ -131,16 +131,8 @@ const COMMANDS: &[Command] = &[
     ),
     Command::menu("win.move-item('next-sheet')", n_("Move to the _Next Sheet")),
     Command::menu("win.delete-item", n_("_Delete")),
-    Command::menu("win.show-table-name", n_("Show Table _Name")),
-    Command::menu("win.show-in-inspector", n_("Show in _Inspector")),
-    Command::menu("cell.wrap", n_("_Wrap Text in Cell")),
-    Command::menu("cell.merge", n_("_Merge Cells")),
-    Command::menu("cell.copy-style", n_("_Copy Style")),
-    Command::menu("cell.paste-style", n_("_Paste Style")),
-    Command::menu("cell.function-browser", n_("More _Functions…")),
     // The commands of an action with a parameter, whose values name the
     // items of the menus.
-    Command::menu("cell.data-format", n_("Data Format")),
     Command::menu("cell.function", n_("_Function")),
 ];
 

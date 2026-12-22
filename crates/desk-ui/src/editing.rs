@@ -530,6 +530,8 @@ struct State {
     /// The objects selected, from back to front, rather than text
     /// (OBJ-21).
     objects: Vec<desk_model::NodeId>,
+    /// The objects that were last told to a screen reader.
+    described: Vec<desk_model::NodeId>,
     /// A drag of objects in progress.
     object_drag: Option<objects::ObjectDrag>,
     /// A drag of the handle that turns a 3D object (W116).
@@ -870,6 +872,7 @@ impl TextEditor {
                 story: None,
                 template_pages: None,
                 objects: Vec::new(),
+                described: Vec::new(),
                 object_drag: None,
                 model_turn: None,
                 control_drag: None,
@@ -3162,8 +3165,14 @@ impl TextEditor {
         self.show_pages();
         self.state.borrow_mut().goal = None;
         self.select(selection);
-        if self.selected_cells().is_some() {
-            // The value of the cell, or with Undo the cell, may be another.
+        let other_objects = {
+            let state = self.state.borrow();
+            state.described != state.objects
+        };
+        if other_objects || self.selected_cells().is_some() {
+            // The value of the cell, or with Undo the cell, may be another;
+            // and an object put in the document or taken away changes what
+            // is selected.
             self.describe_table_or_chart();
         }
         self.update_squiggles();

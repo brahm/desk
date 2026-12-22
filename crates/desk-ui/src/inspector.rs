@@ -52,6 +52,9 @@ pub enum Context {
     /// Nothing selected in a page layout document: the page in sight
     /// (INT-03).
     Page,
+    /// Nothing selected in a spreadsheet: the sheet, which has its own
+    /// level (D-067).
+    Sheet,
 }
 
 impl Context {
@@ -121,6 +124,7 @@ impl Context {
             Self::Mixed => tr("Arrange"),
             Self::Slide => tr("Slide"),
             Self::Page => tr("Page"),
+            Self::Sheet => tr("Sheet"),
         }
     }
 }

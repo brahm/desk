@@ -13,6 +13,7 @@
 
 use crate::commands;
 use std::cell::{Cell, RefCell};
+use std::collections::HashSet;
 use std::path::{Path, PathBuf};
 use std::rc::{Rc, Weak};
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
@@ -43,6 +44,7 @@ mod access_keys;
 pub(crate) mod command_search;
 mod format_actions;
 mod header;
+pub use header::line_menu;
 mod insert_actions;
 pub(crate) use header::{author_color_name, clear_recent_action, markup_menu, tab_menu};
 mod objects;
@@ -228,6 +230,8 @@ pub struct DocumentWindow {
     /// What the app has around its document, such as the bars of a sheet
     /// (B-165 AC-2).
     area: Option<Rc<dyn AppArea>>,
+    /// The actions that the documents of the app have nothing for.
+    missing: HashSet<String>,
     /// The actions the area brings, which the window leaves to it once
     /// the area shows.
     area_actions: RefCell<Vec<String>>,
@@ -1022,6 +1026,7 @@ impl DocumentWindow {
             templates_banner: banners.templates,
             add_page: parts.add_page,
             slides,
+            missing: profile.missing(),
             area_actions: RefCell::default(),
             wanted: RefCell::default(),
             command_state: Cell::new(None),
@@ -1070,7 +1075,6 @@ impl DocumentWindow {
         let tab = frame.add(&this.root, this.clone());
         this.tab.set(tab).ok();
         this.show_title(info.name);
-        this.connect_area();
         this
     }
 
@@ -1642,19 +1646,6 @@ impl DocumentWindow {
         }
     }
 
-    /// Gives the area what the window does for it.
-    fn connect_area(self: &Rc<Self>) {
-        let Some(area) = &self.area else { return };
-        let weak = Rc::downgrade(self);
-        area.connect(Rc::new(move |level: crate::inspector::Level| {
-            if let Some(this) = weak.upgrade() {
-                this.actions
-                    .change_action_state("inspector", &true.to_variant());
-                this.inspector.show_level(level.name());
-            }
-        }));
-    }
-
     /// Takes the commands of the area with its first document, in the place
     /// of those of the window with the same name.
     fn add_area_actions(&self) {
@@ -2010,8 +2001,7 @@ impl DocumentWindow {
         // A dialog over the window keeps the keys of editing, such as
         // Ctrl+A in a field, from reaching the document.
         let free = self.window().visible_dialog().is_none();
-        // TODO(B-170): the commands of the objects on a sheet.
-        let has_document = editor.is_some() && free && self.area.is_none();
+        let has_document = editor.is_some() && free;
         let modified = self.editor().is_some_and(|d| d.is_modified());
         for (action, enabled) in [
             (
@@ -2040,29 +2030,8 @@ impl DocumentWindow {
         {
             self.enable(action, has_document);
         }
-        // Around a sheet, the panes, the selection, full screen and
-        // Duplicate work, and the document is saved when the app has files
-        // (SF-13 AC-9).
-        if self.area.is_some() && editor.is_some() {
-            let shell = [
-                "sidebar",
-                "inspector",
-                "fullscreen",
-                "duplicate",
-                "deselect-all",
-                "zoom",
-                "zoom-to-selection",
-            ];
-            let files = ["save", "save-as", "save-copy", "rename", "move-to"]
-                .into_iter()
-                .filter(|_| self.profile.files.is_some());
-            for action in shell
-                .into_iter()
-                .chain(files)
-                .chain(self.nav_pages.iter().map(|&(_, action)| action))
-            {
-                self.enable(action, free);
-            }
+        for &(_, action) in &self.nav_pages {
+            self.enable(action, has_document);
         }
         // A password is set, or changed and removed, in an app that saves
         // documents (W026); a locked document takes no Undo or Redo
@@ -2198,6 +2167,7 @@ impl DocumentWindow {
         if self.area_actions.borrow().iter().any(|own| own == name) {
             return;
         }
+        let enabled = enabled && !self.missing.contains(name);
         self.wanted.borrow_mut().insert(name.to_owned(), enabled);
         self.set_enabled(name, enabled && self.allows(name));
     }
@@ -5625,7 +5595,8 @@ impl DocumentWindow {
             if (modifiers == control || modifiers == shift)
                 && let Some(n) = style_key(key, keycode)
                 && let Some(editor) = &editor
-                && !editor.is_spreadsheet()
+                // Text has styles, and cells take that of their table.
+                && (!editor.is_spreadsheet() || editor.story().is_some())
                 && let Some(style) = editor.styles().by_shortcut(n).map(desk_model::Style::id)
             {
                 editor.apply_style(style, modifiers == shift);
@@ -5641,7 +5612,7 @@ impl DocumentWindow {
                 e.selected_mistake(preferences.check_spelling, preferences.proofread)
             });
             // At the cursor when it is in sight, or at the middle of what
-            // is selected or of the visible area.
+            // is selected or of the part in sight.
             let area = this.view.area();
             let (width, height) = (f64::from(area.width()), f64::from(area.height()));
             let at = editor
@@ -5649,7 +5620,7 @@ impl DocumentWindow {
                 .and_then(|e| e.caret_on_area())
                 .or_else(|| this.selection_in_sight())
                 .filter(|&(x, y)| (0.0..=width).contains(&x) && (0.0..=height).contains(&y))
-                .unwrap_or((width / 2.0, height / 3.0));
+                .unwrap_or_else(|| this.view.middle_in_sight());
             this.open_context_menu(mistake, at);
             glib::Propagation::Stop
         });
@@ -5692,16 +5663,7 @@ impl DocumentWindow {
         let cells = editor
             .as_ref()
             .is_some_and(|e| e.selected_cells().is_some());
-        let kind = ContextKind::of(&state, cells);
-        // An app has menus of its own around its document, such as that of
-        // a sheet with nothing selected.
-        let own = match (&self.area, &kind) {
-            (Some(area), ContextKind::Objects | ContextKind::Page) => {
-                area.menu(crate::app_area::Menu::Context)
-            }
-            _ => None,
-        };
-        let menu = match kind {
+        let menu = match ContextKind::of(&state, cells) {
             ContextKind::Text => {
                 let menu = context_menu(self.profile, &self.inspector.text().styles_menu());
                 fill_guesses(&menu.guesses, mistake);
@@ -5714,9 +5676,15 @@ impl DocumentWindow {
             }
             ContextKind::Cells => cells_menu(self.profile),
             ContextKind::Objects => objects_menu(&state),
-            ContextKind::Page => page_menu(self.profile),
+            ContextKind::Page => {
+                let own = self.area.as_ref();
+                header::with_section(
+                    page_menu(self.profile),
+                    own.and_then(|area| area.menu(crate::app_area::Menu::Context)),
+                )
+            }
         };
-        popover.set_menu_model(Some(&own.unwrap_or_else(|| menu.upcast())));
+        popover.set_menu_model(Some(&menu));
         popover.set_pointing_to(Some(&gdk::Rectangle::new(x as i32, y as i32, 1, 1)));
         popover.popup();
     }
@@ -5982,10 +5950,11 @@ enum ContextKind {
 impl ContextKind {
     /// The kind of what is selected.
     fn of(state: &commands::State, cells: bool) -> Self {
-        if state.objects > 0 {
-            ContextKind::Objects
-        } else if cells {
+        // The table of the cells selected is selected with them.
+        if cells {
             ContextKind::Cells
+        } else if state.objects > 0 {
+            ContextKind::Objects
         } else if state.in_text {
             ContextKind::Text
         } else {
@@ -6201,7 +6170,7 @@ fn page_menu(profile: &Profile) -> gio::Menu {
     edit.append_item(&commands::item("win.select-all"));
     let menu = gio::Menu::new();
     menu.append_section(None, &edit);
-    if !profile.presents() {
+    if profile.container == crate::ContainerKind::Pages {
         let page = gio::Menu::new();
         page.append_item(&commands::item("win.delete-page"));
         menu.append_section(None, &page);
@@ -6911,15 +6880,19 @@ mod tests {
 
     #[test]
     fn b168_ac13_each_kind_of_selection_has_its_context_menu() {
-        // What is selected picks the menu: objects before cells, and
-        // cells before text.
+        // What is selected picks the menu: cells before objects, and
+        // objects before text.
         let state = |objects, in_text| commands::State {
             objects,
             in_text,
             ..Default::default()
         };
-        assert_eq!(ContextKind::of(&state(1, true), true), ContextKind::Objects);
-        assert_eq!(ContextKind::of(&state(0, true), true), ContextKind::Cells);
+        // The table of the cells selected is an object selected too.
+        assert_eq!(ContextKind::of(&state(1, true), true), ContextKind::Cells);
+        assert_eq!(
+            ContextKind::of(&state(1, false), false),
+            ContextKind::Objects
+        );
         assert_eq!(ContextKind::of(&state(0, true), false), ContextKind::Text);
         assert_eq!(ContextKind::of(&state(0, false), false), ContextKind::Page);
         // Each menu holds what applies to its kind, as mockup 66 draws.

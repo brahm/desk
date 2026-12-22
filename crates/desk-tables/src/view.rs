@@ -7,14 +7,14 @@
 //! NTAB-09). It is read from the container of sheets of `desk-model`
 //! (D-059) each time the document changes, and changes nothing.
 
-use desk_model::sheets::{Outline, object_name};
 use desk_model::{Document, NodeId, ObjectKind};
+use desk_ui::i18n::tr;
 
 /// What an item of a sheet is.
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Copy, Debug, PartialEq)]
 pub(crate) enum ItemKind {
-    /// A table, with the outline of its grid.
-    Table(Outline),
+    /// A table.
+    Table,
     /// A chart.
     Chart,
 }
@@ -26,8 +26,6 @@ pub(crate) struct SheetItem {
     pub id: NodeId,
     /// Its name, unique on the sheet ("Tabela 1").
     pub name: String,
-    /// Whether the name shows above the item on the sheet (NTAB-09).
-    pub name_shown: bool,
     /// What it is.
     pub kind: ItemKind,
 }
@@ -35,7 +33,7 @@ pub(crate) struct SheetItem {
 impl SheetItem {
     /// Whether the item is a table.
     pub fn is_table(&self) -> bool {
-        matches!(self.kind, ItemKind::Table(_))
+        self.kind == ItemKind::Table
     }
 }
 
@@ -60,17 +58,19 @@ impl Sheet {
             .sheet_objects(id)
             .into_iter()
             .filter_map(|object| {
-                let (kind, shown) = match &object.kind {
-                    ObjectKind::Table(table) => {
-                        (ItemKind::Table(Outline::of(table)), table.options.show_name)
+                let (kind, name) = match &object.kind {
+                    ObjectKind::Table(table) => (ItemKind::Table, table.name.clone()),
+                    // A chart goes by its title, as mockup tables/01-window
+                    // lists it.
+                    ObjectKind::Chart(chart) => {
+                        let title = chart.title.clone().filter(|t| !t.trim().is_empty());
+                        (ItemKind::Chart, title.unwrap_or_else(|| tr("Chart")))
                     }
-                    ObjectKind::Chart(_) => (ItemKind::Chart, false),
                     _ => return None,
                 };
                 Some(SheetItem {
                     id: object.id,
-                    name: object_name(object).to_owned(),
-                    name_shown: shown,
+                    name,
                     kind,
                 })
             })
