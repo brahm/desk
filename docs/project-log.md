@@ -4350,6 +4350,40 @@ paragraph, and objects on a second page.
 
 ### 2026-12-22
 
+#### The shared editor shows and edits a sheet (#529)
+
+The shared editor shows and edits a sheet. A spreadsheet laid out has one surface for each sheet, as large as what is on it. The shared view shows one sheet at a time, white up to its edges. A new object, a table, a chart and what is pasted go on the sheet in sight. Undo and Redo show the sheet that they changed.
+
+No window uses it for a spreadsheet yet: Desk Tables moves to this editor in the next pull request.
+
+One thing changes in Desk Slides: what is pasted goes on the slide shown. It went to the slide it was copied from.
+
+##### Inventory rows and decisions
+
+- B-170, AC-12 to AC-15 of `docs/specs/B-170-one-surface.md`. The row stays open until the objects of Desk Tables are built, in part 3 of C2.
+
+##### Decisions assumed
+
+None.
+
+##### How it was tested
+
+- `editing/sheets.rs` has the unit tests of one sheet at a time, of new and pasted objects, and of Undo. `t172_a_sheet_is_as_large_as_what_is_on_it` covers the layout.
+- The unit tests of the crates, clippy and the checks of the kit pass. The interface tests of Desk Slides pass with the next pull request on top.
+
+##### Risk of merging
+
+The code that puts a new object on a page or on a slide went through one function for the three kinds of surface. The interface tests of Desk Writer and Desk Slides cover both.
+
+##### Left undone
+
+- Desk Tables on this editor, in the next pull request (B-170).
+- The object buttons and the panes of Desk Tables, in part 3 of C2 (B-170, B-234).
+
+##### Records updated
+
+`docs/specs/B-170-one-surface.md`, and the records of the pull request before.
+
 #### Added the approved mockups of the objects of phase C2 (#528)
 
 The mockups that phase C2 builds from are complete and approved.
