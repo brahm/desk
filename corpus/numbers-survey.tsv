@@ -209,7 +209,7 @@ NS-0175	Format	Font > Underline	Cmd-U	In	NOBJ-03 T133	mapped	C3	Format pane > Te
 NS-0176	Format	Font > Strikethrough	-	In	NOBJ-03 T133	mapped	C3	-	planned	rule	-	-
 NS-0177	Format	Font > Bigger	Cmd-+	In	NOBJ-03 T133	mapped	C3	-	planned	rule	-	Ctrl++ zooms in Desk (D-022)
 NS-0178	Format	Font > Smaller	Cmd-−	In	NOBJ-03 T133	mapped	C3	-	planned	rule	-	Ctrl+− zooms in Desk (D-022)
-NS-0179	Format	Font > Replace Fonts…	-	In	NDOC-05 NINT-15 T013	mapped	C1	-	planned	rule	-	-
+NS-0179	Format	Font > Replace Fonts…	-	In	NDOC-05 NINT-15 T013	mapped	C1	Document Warnings > Replace… of a missing font	differs	test	B-127	Desk replaces only missing fonts, from Document Warnings, as in Desk Writer (PS-0207)
 NS-0180	Format	Font > Character Spacing > Use None, Tighten, Loosen	-	In	NOBJ-03 T137	mapped	C3	-	planned	rule	-	-
 NS-0181	Format	Font > Ligature > Use Default, Use None, Use All	-	In	NOBJ-03 T137	mapped	C3	-	planned	rule	-	-
 NS-0182	Format	Font > Baseline > Use Default, Superscript, Subscript, Raise, Lower	-	In	NOBJ-03 T136	mapped	C3	-	planned	rule	-	-
@@ -292,7 +292,7 @@ NS-0258	View	Zoom > Zoom In	Shift-Cmd-.	In	NINT-04 T014	mapped	B1	The + of the z
 NS-0259	View	Zoom > Zoom Out	Shift-Cmd-,	In	NINT-04 T014	mapped	B1	The − of the zoom control (Ctrl+−)	same	test	-	-
 NS-0260	View	Zoom > Actual Size	Cmd-0	In	NINT-04 T014	mapped	B1	View > Zoom > 100% (Ctrl+0)	same	test	-	-
 NS-0261	View	Zoom > Zoom to Selection	Shift-Cmd-0	In	NINT-04 T014	mapped	B1	View > Zoom > Zoom to Selection	differs	screen	B-136	No key in Desk Tables
-NS-0262	View	Show Warnings	-	In	NINT-15 T013	mapped	C1	-	planned	rule	-	-
+NS-0262	View	Show Warnings	-	In	NINT-15 T013	mapped	C1	Main Menu > Document Warnings, and See Warnings on the banner of a document that opened with something lost	same	test	-	-
 NS-0263	View	Show Sync Status	-	Out	T181	-	-	-	out	rule	-	iCloud
 NS-0264	View	Enter Full Screen	Globe-F	In	NINT-06 T015	mapped	B1	View > Fullscreen (F11)	same	test	-	-
 NS-0265	View	Hide Toolbar	Option-Cmd-T	In	NINT-07 T002	mapped	B1	-	by decision	rule	-	The header bar always shows (NINT-07)
@@ -1306,7 +1306,7 @@ NS-1745	File dialogs	Close: a new spreadsheet with no change closes with no ques
 NS-1233	File dialogs	The Share sheet and Activity Settings	-	Out	T180	-	-	-	out	rule	-	-
 NS-1234	File dialogs	Open…: the file dialog of the system	-	In	NDOC-04 T032	mapped	T5	-	planned	rule	-	GNOME has its own (GtkFileDialog)
 NS-1235	File dialogs	The Colors window and the Fonts window of macOS	Shift-Cmd-C, Cmd-T	In	NINT-14 T012	mapped	C3	-	planned	rule	-	Desk uses the colour and font dialogs of GTK
-NS-1236	File dialogs	The Warnings window	-	In	NINT-15 T013	mapped	C1	-	planned	rule	-	Not opened: the test spreadsheet had no warning
+NS-1236	File dialogs	The Warnings window	-	In	NINT-15 T013	mapped	C1	Main Menu > Document Warnings, and See Warnings on the banner of a document that opened with something lost	same	test	-	Not opened: the test spreadsheet had no warning
 NS-1237	Guide: basics	Welcome; Copyright	-	NA	-	-	-	-	n/a	rule	-	Pages of the guide with no feature
 NS-1238	Guide: basics	What's new	-	In	NINT-17 T001	mapped	C1	-	planned	rule	-	The list of 16.0: every item has its row in this survey
 NS-1239	Guide: basics	Get started with Numbers	-	In	NINT-02 T001	mapped	C1	-	planned	rule	-	-

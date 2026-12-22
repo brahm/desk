@@ -188,7 +188,7 @@ T008	numbers	Partial	T2	SF-53	Table	0	1	0	3	adjust	Differ or are absent: NS-0616
 T010	numbers	Started	C4	SF-54	Table	0	0	0	5	adjust	The app does not use it yet, so it takes the mark of its function. The engine has 111 of the 355 (B-042, B-143).	B-042 B-143	Function Browser
 T011	numbers	Started	C2	SF-28	Canvas	0	0	0	3	adjust	The app does not use it yet, so it takes the mark of its function. 19 rows of Pages differ or are absent (B-124).	B-124	Media Browser 🌐💲 (in 15)
 T012	numbers	Started	C3	SF-38	Text	0	0	0	7	adjust	The app does not use it yet, so it takes the mark of its function. 11 rows of Pages differ or are absent (B-125, B-127).	B-125 B-127	Colors / Fonts window
-T013	numbers	Started	C1	SF-13	Documents	1	0	0	3	refactor	The three apps give their Opener over the formats of desk-filters::files (SF-13): ODT, ODS and ODP.	B-127 B-131 B-133 B-142 B-154 B-156	Document Warnings window
+T013	numbers	Done	C1	SF-13	Documents	3	1	0	0	refactor	The three apps give their Opener over the formats of desk-filters::files (SF-13): ODT, ODS and ODP.	B-127 B-131 B-133 B-142 B-154 B-156	Document Warnings window
 T014	numbers	Done	B1	SF-04	Shell	10	5	2	0	refactor	The zoom menu and the View menu are written twice. The views of each app become entries of its profile (B-165).	B-136 B-142 B-165	Zoom
 T015	numbers	Done	B1	SF-02	Shell	2	0	1	0	review	Not run on screen: NS-1253 Change the spreadsheet view.	B-142	Full screen
 T016	numbers	Done	B1	SF-02	Shell	10	2	2	1	adjust	Differ or are absent: NS-0274 Move Tab to New Window; NS-0275 Merge All Windows.	B-136 B-142	Several documents
@@ -295,7 +295,7 @@ S006	keynote	Done	B1	SF-28	Canvas	3	0	0	1	reusable	Every row of the survey that 
 S007	keynote	Done	B1	SF-38	Text	3	0	4	0	review	Not run on screen: KS-0227 Show Colors; KS-0359 The Adjust Image window and the Colors window; KS-1037 Show the Colors window; and 1 more.	B-156 B-158	Colors and Fonts windows
 S008	keynote	Done	B1	SF-26	Canvas	1	0	1	1	review	Not run on screen: KS-0359 The Adjust Image window and the Colors window.	B-158	Adjust Image window
 S009	keynote	Done	B1	SF-20	Canvas	1	0	0	0	refactor	It works on a page, which serves Desk Slides. A sheet has no page: the canvas of Desk Tables (tables/canvas.rs) draws outlines and edits nothing. 21 rows of Pages differ or are absent (B-124, B-170).	B-124 B-170	Arrange tools
-S010	keynote	Done	B1	SF-13	Documents	0	0	2	1	refactor	The three apps give their Opener over the formats of desk-filters::files (SF-13): ODT, ODS and ODP.	B-127 B-131 B-133 B-142 B-154 B-156	Document warnings
+S010	keynote	Done	B1	SF-13	Documents	2	1	0	0	refactor	The three apps give their Opener over the formats of desk-filters::files (SF-13): ODT, ODS and ODP.	B-127 B-131 B-133 B-142 B-154 B-156	Document warnings
 S011	keynote	Done	B1	SF-05	Shell	1	0	0	0	refactor	The sidebar is shared. The Inspector is written twice, and that of Desk Slides shows the Document pane of Desk Writer (B-152). One Inspector takes its levels from the profile (B-165).	B-152 B-165	Bottom border
 S012	keynote	Done	B1	SF-02	Shell	0	0	2	0	review	Not run on screen: KS-0241 Enter Full Screen; KS-1027 Enter full-screen view.	B-156	Full screen
 S013	keynote	Done	B1	SF-02	Shell	7	2	3	0	adjust	Differ or are absent: KS-0257 Move Tab to New Window; KS-0258 Merge All Windows.	B-152 B-156	Several documents

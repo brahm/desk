@@ -4350,6 +4350,58 @@ paragraph, and objects on a second page.
 
 ### 2026-12-22
 
+#### Gave the three apps the lock, the password and the information of a document (SF-17) (#506)
+
+##### What this changes
+
+The three apps keep the same things about a document, from the same code: its password, its lock, its information and its language.
+
+- Document Info shows and changes the title, the author, the keywords and the comments, in the three apps. The change is one step of Undo. The size, the place and the dates of the file are below them.
+- Lock Document works in Desk Tables. The commands that change the spreadsheet are off while it is locked, and the banner has Unlock.
+- Set Password, Lock Document and Language and Region of Desk Slides, which ran on the shared code, have tests in the running app.
+
+This is the first of the three pull requests of part 11 of C1 (`docs/specs/SF-17-what-a-document-keeps.md`, new).
+
+##### Inventory rows and decisions
+
+- SF-17 and SF-19, AC-1 to AC-4.
+- Done in Desk Tables: T028, T029 and T030.
+- Done in Desk Slides: S028, S029, S030 and S033.
+- W028 of Desk Writer was marked done, and no app had it. It is built here, and has its test now.
+- D-096 and L-007, new. B-255, new, for part 13 of C1.
+
+##### Decisions assumed
+
+- D-096: the title, the author, the keywords and the comments are changed in the dialog Document Info. iWork '09 has them in the Document inspector, and iWork 16.0 has none. The approved picture of the Info tab (`writer/43-document-info`) draws the statistics alone, and stays as approved.
+
+##### How it was tested
+
+- `tests/ui/keeps.py`, new, runs in the three apps. It changes the information and takes it back, locks the document, tries an edit, opens the file again, unlocks it, sets a password, and opens the file with it. It reads the file after each step.
+- `crates/desk-filters/tests/kept.rs`, new: the ODT, the ODS and the ODP keep the information, the language and the lock.
+- The other tests of `desk-ui`, `desk-tables`, `desk-slides` and `desk-writer` pass. Clippy with `-D warnings` is clean.
+- Local review of every file, and a security review. The information comes from the file, and is shown as plain text. The findings:
+  - Medium, fixed: a locked spreadsheet opened without its banner, and so without Unlock in sight. Its duplicate did the same. The test failed first.
+  - Medium, fixed: the window copied the whole document at each change to ask whether it was locked.
+  - Low, fixed: closing Document Info without a change split a keyword that has a comma of its own. The test failed first.
+- The two new sentences are translated in the 39 languages, by Claude. No speaker of them has read the translations.
+- Not checked: the Mac and the Lion VM were not connected. The fields follow the inventory of iWork '09 made on the Lion VM on 14 November.
+
+##### Risk of merging
+
+Low. The lock of Desk Writer and Desk Slides runs on the changed code of the window, and its tests pass.
+
+##### Left undone
+
+- B-255: run in its app each of the 142 items that were done before the project asked for evidence, as W028 was one of them. Part 13 of C1.
+- Document Warnings in Desk Tables and Desk Slides, and what an ODT lost (B-037, B-194): the next pull request of part 11, in C1.
+- Reduce File Size in Desk Tables and Desk Slides, and the media of a document with a password (B-187): the last pull request of part 11, in C1.
+- Language and Region of Desk Tables (T149) stays in C3, with the cells that write numbers and dates.
+- The ten languages of iWork that the list of Desk lacks stay in B-125.
+
+##### Records updated
+
+`docs/inventory`, `docs/inventory/legacy.txt`, `docs/backlog/deferred.tsv`, `docs/decisions.md`, `docs/lessons.md`, `docs/phases/C1.md`, `docs/specs`, `corpus/numbers-survey.tsv`, `corpus/keynote-survey.tsv`, `corpus/code-validation.tsv`, `docs/dashboard/reviews.tsv`, `po/`, and the records of #505.
+
 #### Moved the file of a document to another folder, in the three apps (SF-13) (#505)
 
 ##### What this changes

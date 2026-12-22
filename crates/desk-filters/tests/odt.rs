@@ -3726,7 +3726,7 @@ fn int_22_a_file_of_desk_reads_with_no_warnings() {
 
 #[test]
 fn int_22_what_a_file_of_another_program_loses_is_listed() {
-    use desk_filters::log::{Content, Warning};
+    use desk_filters::log::{Content, FileProblem, Warning};
     use std::io::Write;
     let content = r#"<?xml version="1.0" encoding="UTF-8"?>
 <office:document-content xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" xmlns:table="urn:oasis:names:tc:opendocument:xmlns:table:1.0" xmlns:draw="urn:oasis:names:tc:opendocument:xmlns:drawing:1.0" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0" xmlns:dc="http://purl.org/dc/elements/1.1/" office:version="1.3">
@@ -3762,6 +3762,10 @@ fn int_22_what_a_file_of_another_program_loses_is_listed() {
         found,
         [
             (Warning::Content(Content::UnreadObjects), 1),
+            (
+                Warning::Content(Content::File("Pictures/a.png".into(), FileProblem::Missing)),
+                1
+            ),
             // Insertions and deletions are read; the change of formatting
             // has no marks in the text, so it is left out (W148).
             (Warning::Content(Content::AcceptedChanges), 1),
@@ -3787,6 +3791,163 @@ fn int_22_what_a_file_of_another_program_loses_is_listed() {
         tables[0].cell(0, 0).content,
         desk_table::Content::Text("Cell".to_owned())
     );
+}
+
+/// The bytes of an ODT file whose text has the frames of `content`, with
+/// the `files` of its package.
+fn odt_with(content: &str, files: &[(&str, &[u8])]) -> Vec<u8> {
+    use std::io::Write;
+    let content = format!(
+        r#"<?xml version="1.0" encoding="UTF-8"?>
+<office:document-content xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" xmlns:draw="urn:oasis:names:tc:opendocument:xmlns:drawing:1.0" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0" office:version="1.3">
+<office:body><office:text><text:p>{content}</text:p></office:text></office:body></office:document-content>"#
+    );
+    let mut bytes = Vec::new();
+    let mut zip = zip::ZipWriter::new(std::io::Cursor::new(&mut bytes));
+    let options = zip::write::SimpleFileOptions::default();
+    let mimetype: &[u8] = b"application/vnd.oasis.opendocument.text";
+    for (name, data) in [("mimetype", mimetype), ("content.xml", content.as_bytes())]
+        .iter()
+        .chain(files)
+    {
+        zip.start_file(*name, options).unwrap();
+        zip.write_all(data).unwrap();
+    }
+    zip.finish().unwrap();
+    bytes
+}
+
+#[test]
+fn b194_each_picture_that_desk_does_not_open_is_named_with_the_reason() {
+    // It was left out with no line in the log, and the automatic save
+    // wrote the file again without it.
+    let frame = |images: &[&str]| {
+        let images: String = images
+            .iter()
+            .map(|href| format!(r#"<draw:image xlink:href="{href}"/>"#))
+            .collect();
+        format!(
+            r#"<draw:frame svg:width="1cm" svg:height="1cm" text:anchor-type="as-char">{images}</draw:frame>"#
+        )
+    };
+    let good =
+        include_bytes!("../../../corpus/fixtures/pages/obj-18-audio-video.pages/desk-pattern.png");
+    let content = [
+        frame(&["Pictures/good.png"]),
+        frame(&["Pictures/bitmap.bmp"]),
+        // Named once, whatever the number of frames that show it.
+        frame(&["Pictures/bitmap.bmp"]),
+        frame(&["./Pictures/broken.png"]),
+        frame(&["Pictures/gone.png"]),
+        frame(&["https://example.org/far.png"]),
+        // Another picture stands for it, and the file would lose it.
+        frame(&["Pictures/drawing.emf", "Pictures/good.png"]),
+    ]
+    .concat();
+    let bytes = odt_with(
+        &content,
+        &[
+            ("Pictures/good.png", good),
+            ("Pictures/bitmap.bmp", b"BM a bitmap"),
+            ("Pictures/broken.png", b"\x89PNG\r\n\x1a\n and no more"),
+            ("Pictures/drawing.emf", b"\x01\0\0\0 a metafile"),
+        ],
+    );
+    let (document, log) = desk_filters::read_odt_logged(&bytes).unwrap();
+    assert_eq!(document.objects().iter().count(), 2);
+    let mut found: Vec<String> = log.entries().iter().map(ToString::to_string).collect();
+    found.sort();
+    assert_eq!(
+        found,
+        [
+            "Left out “Pictures/bitmap.bmp”, in a format that Desk does not open (1)",
+            "Left out “Pictures/broken.png”, which is damaged or too large (1)",
+            "Left out “Pictures/drawing.emf”, in a format that Desk does not open (1)",
+            "Left out “Pictures/gone.png”, which is not in the file (1)",
+            "Left out “https://example.org/far.png”, which is outside the file (1)",
+        ]
+    );
+}
+
+#[test]
+fn b194_a_missing_picture_that_a_second_one_stands_for_is_not_lost() {
+    let frame = |first: &str, second: &str| {
+        format!(
+            r#"<text:p><draw:frame svg:width="1cm" svg:height="1cm" text:anchor-type="as-char"><draw:image xlink:href="{first}"/><draw:image xlink:href="{second}"/></draw:frame></text:p>"#
+        )
+    };
+    let picture =
+        include_bytes!("../../../corpus/fixtures/pages/phase6-newsletter.pages/test-picture.png");
+    let files: [(&str, &[u8]); 1] = [("Pictures/a.png", picture)];
+    let log = |body: &str| {
+        let bytes = odt_with(body, &files);
+        let (document, log) = desk_filters::read_odt_logged(&bytes).unwrap();
+        let lost: Vec<String> = log.entries().iter().map(ToString::to_string).collect();
+        (document.objects().len(), lost)
+    };
+    let shown = frame("Pictures/gone.svg", "Pictures/a.png")
+        + &frame("Pictures/a.png", "Pictures/away.svg");
+    assert_eq!(log(&shown), (2, Vec::new()));
+    // With none that opens, the picture is lost.
+    let (shown, lost) = log(&frame("Pictures/gone.svg", "Pictures/gone.png"));
+    assert_eq!((shown, lost.len()), (0, 2), "{lost:?}");
+}
+
+#[test]
+fn b194_captured_pages_have_pictures_of_their_own_and_a_damaged_one_is_logged() {
+    use desk_model::{Editor, Position, Section, Start};
+    // Desk numbers the pictures of each package from one, so the document
+    // and the pages captured in it have different ones at the same path.
+    let frame = r#"<draw:frame svg:width="1cm" svg:height="1cm" text:anchor-type="as-char"><draw:image xlink:href="Pictures/a.png"/></draw:frame>"#;
+    let own =
+        include_bytes!("../../../corpus/fixtures/pages/obj-18-audio-video.pages/desk-pattern.png");
+    let other =
+        include_bytes!("../../../corpus/fixtures/pages/phase6-newsletter.pages/test-picture.png");
+    let with = |picture: &[u8]| read_odt(&odt_with(frame, &[("Pictures/a.png", picture)])).unwrap();
+    let mine = with(own);
+    let mine = mine.copy_fragment(mine.start(), mine.end()).unwrap();
+    let mut editor = Editor::new(with(other));
+    let (start, end) = (editor.document().start(), editor.document().end());
+    editor
+        .edit("Setup", |edit| {
+            let at = edit.split_paragraph(end)?;
+            let first = Position::new(at.paragraph, 0);
+            let section = Start::Section(Section::default(), desk_model::Layout::default());
+            let attrs = ParaAttrs {
+                start: Some(Some(std::sync::Arc::new(section))),
+                ..ParaAttrs::default()
+            };
+            edit.set_paragraph_attrs(first, first, &attrs)?;
+            edit.capture_pages("Cover page", &[0])?;
+            let at = edit.delete(start, end)?;
+            edit.paste_fragment(at, &mine).map(drop)
+        })
+        .unwrap();
+    let bytes = write_odt(editor.document()).unwrap();
+    let mut editor = Editor::new(read_odt(&bytes).unwrap());
+    let pictures = |document: &Document| -> Vec<&str> {
+        document
+            .objects()
+            .iter()
+            .filter_map(|o| match &o.kind {
+                desk_model::ObjectKind::Image(picture) if picture.data() == own => Some("own"),
+                desk_model::ObjectKind::Image(picture) if picture.data() == other => Some("other"),
+                _ => None,
+            })
+            .collect()
+    };
+    assert_eq!(pictures(editor.document()), ["own"]);
+    editor
+        .edit("Insert", |edit| {
+            edit.insert_captured_pages("Cover page", 2).map(drop)
+        })
+        .unwrap();
+    assert_eq!(pictures(editor.document()), ["own", "other"]);
+
+    let damaged = odt_with("", &[("Desk/Captures/1.odt", b"not a package")]);
+    let (_, log) = desk_filters::read_odt_logged(&damaged).unwrap();
+    let found: Vec<String> = log.entries().iter().map(ToString::to_string).collect();
+    assert_eq!(found, ["Left out pages captured to insert again (1)"]);
 }
 
 #[test]

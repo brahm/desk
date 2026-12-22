@@ -40,18 +40,100 @@ type ReadPictures = std::collections::HashMap<(String, u32), Option<Picture>>;
 /// a picture that a thousand frames show is decoded and kept once, and
 /// the frames share it, where a file of a few kilobytes made each frame
 /// copy a picture of 64 MB.
-pub(crate) struct ReadOnce(Option<ReadPictures>);
+pub(crate) struct ReadOnce {
+    /// Whether it started to keep them, and so ends it.
+    first: bool,
+    /// Those of the package that this one is inside of.
+    outer: Option<ReadPictures>,
+}
 
 impl ReadOnce {
+    /// Starts to keep the pictures read, or goes on with those of the
+    /// import that this one is part of.
     pub(crate) fn new() -> Self {
-        Self(READ.with(|read| read.replace(Some(ReadPictures::new()))))
+        let first = READ.with(|read| {
+            let mut read = read.borrow_mut();
+            let first = read.is_none();
+            read.get_or_insert_default();
+            first
+        });
+        Self { first, outer: None }
+    }
+
+    /// Starts over for a package inside the one being imported, whose
+    /// files may have the same paths.
+    pub(crate) fn apart() -> Self {
+        Self {
+            first: true,
+            outer: READ.with(|read| read.replace(Some(ReadPictures::new()))),
+        }
+    }
+
+    /// The paths of the files that could not be read, in order.
+    pub(crate) fn unread(&self) -> std::collections::BTreeSet<String> {
+        READ.with(|read| {
+            read.borrow()
+                .iter()
+                .flatten()
+                .filter(|(_, picture)| picture.is_none())
+                .map(|((path, _), _)| path.clone())
+                .collect()
+        })
+    }
+
+    /// Whether the picture at `path` shows: read, or with another that
+    /// stands for it.
+    pub(crate) fn shows(&self, path: &str) -> bool {
+        READ.with(|read| {
+            read.borrow()
+                .iter()
+                .flatten()
+                .any(|((p, _), picture)| p == path && picture.is_some())
+        })
     }
 }
 
 impl Drop for ReadOnce {
     fn drop(&mut self) {
-        READ.with(|read| *read.borrow_mut() = self.0.take());
+        if self.first {
+            READ.with(|read| *read.borrow_mut() = self.outer.take());
+        }
     }
+}
+
+/// Notes that the movie or the sound at `path` of the package being
+/// imported could not be read, as [`picture_of`] notes a picture.
+pub(crate) fn note_unread(path: &str) {
+    READ.with(|read| {
+        if let Some(read) = read.borrow_mut().as_mut() {
+            read.insert((path.to_owned(), 0), None);
+        }
+    });
+}
+
+/// Notes that `picture` shows where the one at `path` of the package being
+/// imported was to: when the package has no file there, none is lost.
+pub(crate) fn note_stands_for(path: &str, picture: &Picture) {
+    READ.with(|read| {
+        if let Some(read) = read.borrow_mut().as_mut() {
+            read.insert((path.to_owned(), 0), Some(picture.clone()));
+        }
+    });
+}
+
+/// Whether these bytes start as a picture, a movie or a sound of a format
+/// that Desk opens on this computer.
+pub(crate) fn is_known(bytes: &[u8]) -> bool {
+    const STARTS: [&[u8]; 7] = [
+        b"\x89PNG",
+        b"\xFF\xD8",
+        b"%PDF-",
+        b"II*\0",
+        b"MM\0*",
+        b"GIF8",
+        b"glTF",
+    ];
+    STARTS.iter().any(|start| bytes.starts_with(start)) || desk_model::is_svg(bytes)
 }
 
 /// The picture at `path` of a package, from its `bytes`, scaled as

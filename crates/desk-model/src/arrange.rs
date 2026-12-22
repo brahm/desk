@@ -19,6 +19,7 @@ use crate::error::ModelError;
 use crate::header::{Field, HeadersFooters, MarginPlace};
 use crate::id::NodeId;
 use crate::note::Note;
+use crate::object::Object;
 use crate::op::Op;
 use crate::section::{Layout, Section, Start};
 use crate::style::StyleId;
@@ -29,6 +30,9 @@ use crate::transaction::Edit;
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct SectionsClip {
     sections: Vec<ClipSection>,
+    /// The objects whose marks its texts hold, and those in their texts,
+    /// which a paste copies as objects of their own (OBJ-01).
+    objects: Vec<Object>,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -76,7 +80,10 @@ impl SectionsClip {
                 || s.notes
                     .iter()
                     .any(|n| n.paragraphs.iter().any(|p| p.uses_style(id)))
-        })
+        }) || self
+            .objects
+            .iter()
+            .any(|o| o.paragraphs().any(|p| p.uses_style(id)))
     }
 
     /// The same sections with the styles that `style` gives for theirs:
@@ -107,7 +114,27 @@ impl SectionsClip {
                         .collect(),
                 })
                 .collect(),
+            objects: self
+                .objects
+                .iter()
+                .map(|o| o.map_paragraphs(&restyle))
+                .collect(),
         }
+    }
+
+    /// The objects whose marks are in its text, its notes and its headers
+    /// and footers.
+    fn marked(&self) -> Vec<NodeId> {
+        self.sections
+            .iter()
+            .flat_map(|s| {
+                let notes = s.notes.iter().flat_map(|n| n.paragraphs.iter());
+                let margins = s.margins.iter().flat_map(HeadersFooters::paragraphs);
+                s.paragraphs.iter().chain(notes).chain(margins)
+            })
+            .flat_map(|p| crate::marks_in(std::slice::from_ref(p)))
+            .map(|(id, _)| id)
+            .collect()
     }
 }
 
@@ -232,7 +259,12 @@ impl Document {
                 notes,
             });
         }
-        SectionsClip { sections }
+        let mut clip = SectionsClip {
+            sections,
+            objects: Vec::new(),
+        };
+        clip.objects = self.marked_objects(&clip.marked());
+        clip
     }
 }
 
@@ -249,13 +281,22 @@ fn with_attrs(paragraph: &Paragraph, attrs: crate::ParaAttrs) -> Paragraph {
 
 /// A paragraph with another identifier, whose marks of notes name other
 /// notes.
-fn renumbered(paragraph: &Paragraph, id: NodeId, notes: &HashMap<NodeId, NodeId>) -> Paragraph {
+fn renumbered(
+    paragraph: &Paragraph,
+    id: NodeId,
+    notes: &HashMap<NodeId, NodeId>,
+    objects: &HashMap<NodeId, NodeId>,
+) -> Paragraph {
     let runs = paragraph.runs().map(|run| {
         let mut run = run.clone();
-        if let Some(Some(Field::NoteMark { note })) = &run.attrs.field
-            && let Some(new) = notes.get(note)
-        {
-            run.attrs.field = Some(Some(Field::NoteMark { note: *new }));
+        match &mut run.attrs.field {
+            Some(Some(Field::NoteMark { note })) => {
+                *note = notes.get(note).copied().unwrap_or(*note);
+            }
+            Some(Some(Field::ObjectMark { object })) => {
+                *object = objects.get(object).copied().unwrap_or(*object);
+            }
+            _ => {}
         }
         run
     });
@@ -333,6 +374,13 @@ impl Edit {
     /// Deletes some sections, by index (TXT-02, EST-17). Deleting every
     /// section leaves one empty paragraph.
     pub fn delete_sections(&mut self, indices: &[usize]) -> Result<(), ModelError> {
+        let marked = self.document().copy_sections(indices).marked();
+        self.remove_sections(indices)?;
+        self.remove_unmarked_objects(&marked)
+    }
+
+    /// Deletes some sections, and leaves the objects in their text.
+    fn remove_sections(&mut self, indices: &[usize]) -> Result<(), ModelError> {
         let ranges = self.document().section_ranges();
         let mut indices: Vec<usize> = indices
             .iter()
@@ -437,6 +485,7 @@ impl Edit {
                 self.set_margins(Some(first), &margins)?;
             }
         }
+        let objects = self.copy_marked_objects(&clip.marked(), &clip.objects)?;
         for copied in &clip.sections {
             let mut notes: HashMap<NodeId, NodeId> = HashMap::new();
             for note in &copied.notes {
@@ -446,7 +495,7 @@ impl Edit {
             let mut first_id = None;
             for (i, paragraph) in copied.paragraphs.iter().enumerate() {
                 let id = self.new_id();
-                let mut paragraph = renumbered(paragraph, id, &notes);
+                let mut paragraph = renumbered(paragraph, id, &notes, &objects);
                 if i == 0 {
                     first_id = Some(id);
                     let mut attrs = paragraph.attrs().clone();
@@ -466,7 +515,7 @@ impl Edit {
                     .iter()
                     .map(|p| {
                         let new = self.new_id();
-                        renumbered(p, new, &notes)
+                        renumbered(p, new, &notes, &objects)
                     })
                     .collect();
                 self.set_note(
@@ -479,7 +528,8 @@ impl Edit {
                 )?;
             }
             if let (Some(first), Some(margins)) = (first_id, &copied.margins) {
-                self.set_margins(Some(first), margins)?;
+                let margins = margins.map_paragraphs(&|p| renumbered(p, p.id(), &notes, &objects));
+                self.set_margins(Some(first), &margins)?;
             }
         }
         if before == 0 {
@@ -503,13 +553,15 @@ impl Edit {
         indices: &[usize],
         before: usize,
     ) -> Result<Range<usize>, ModelError> {
-        let clip = self.document().copy_sections(indices);
+        let mut clip = self.document().copy_sections(indices);
+        // The marks moved are of the same objects.
+        clip.objects.clear();
         let gone = indices.iter().filter(|&&k| k < before).count();
         let count = self.document().section_ranges().len();
         if clip.len() == count {
             return Ok(0..count);
         }
-        self.delete_sections(indices)?;
+        self.remove_sections(indices)?;
         self.paste_sections(before - gone, &clip)
     }
 }
@@ -623,6 +675,73 @@ mod tests {
             .transact("Paste", |edit| edit.paste_sections(4, &clip))
             .unwrap();
         assert_eq!(texts(&document), ["C", "A", "B", "B", "C", "A"]);
+    }
+
+    #[test]
+    fn b256_sections_take_the_objects_in_their_text_with_them() {
+        use crate::{Frame, Object, ObjectKind, Shape, TextBox};
+        let object = |id, kind| Object::new(id, kind, Frame::from_pt(0.0, 0.0, 30.0, 20.0));
+        let mut document = three();
+        let b = document.body().get(1).unwrap().id();
+        // A text box with a shape in its text, in the text of "B", and a
+        // shape in its header.
+        document
+            .transact("Objects", |edit| {
+                let style = edit.document().styles().default_paragraph();
+                let line = Paragraph::new(edit.new_id(), style);
+                let text = TextBox::new(Arc::from([line]), crate::Length::ZERO);
+                let boxed = object(edit.new_id(), ObjectKind::TextBox(text));
+                let in_box = crate::Story::TextBox(boxed.id);
+                edit.insert_object_in_text(Position::new(b, 0), boxed)?;
+                let in_header = crate::Story::Margin {
+                    section: Some(b),
+                    place: MarginPlace::ALL[0],
+                };
+                for story in [in_box, in_header] {
+                    edit.edit_story(story, |edit| {
+                        let start = edit.document().start();
+                        let shape = object(edit.new_id(), ObjectKind::Shape(Shape::Rectangle));
+                        edit.insert_object_in_text(start, shape)
+                    })?;
+                }
+                Ok(())
+            })
+            .unwrap();
+        let ids = |document: &Document| -> Vec<NodeId> {
+            document.objects().iter().map(|o| o.id).collect()
+        };
+        let marks = |document: &Document| {
+            document.object_marks().len() + document.story_object_marks().len()
+        };
+        let own = ids(&document);
+        assert_eq!((own.len(), marks(&document)), (3, 3));
+
+        // Moved, they are the same objects.
+        document
+            .transact("Move", |edit| edit.move_sections(&[1], 3))
+            .unwrap();
+        assert_eq!((ids(&document), marks(&document)), (own.clone(), 3));
+
+        // Copied, they are others, which stay when the first ones go.
+        document
+            .transact("Duplicate", |edit| edit.duplicate_sections(&[2]))
+            .unwrap();
+        assert_eq!((ids(&document).len(), marks(&document)), (6, 6));
+        document
+            .transact("Delete", |edit| edit.delete_sections(&[2]))
+            .unwrap();
+        assert_eq!((ids(&document).len(), marks(&document)), (3, 3));
+        assert!(ids(&document).iter().all(|id| !own.contains(id)));
+
+        // In another document, they come along.
+        let clip = document.copy_sections(&[2]);
+        let style = document.styles().default_paragraph();
+        assert!(clip.uses_style(style));
+        let mut other = Document::new_word_processing();
+        other
+            .transact("Paste", |edit| edit.paste_sections(1, &clip))
+            .unwrap();
+        assert_eq!((ids(&other).len(), marks(&other)), (3, 3));
     }
 
     #[test]

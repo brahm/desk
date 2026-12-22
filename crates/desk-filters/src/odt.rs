@@ -29,7 +29,7 @@ use desk_model::{
 };
 use desk_odf as odf;
 
-use crate::log::{Content, ImportLog, Warning};
+use crate::log::{Content, FileProblem, ImportLog, Warning};
 use crate::sections;
 
 mod changes;
@@ -135,11 +135,17 @@ fn logged(
             "annotation" => Content::Comments,
             "changed-region" => Content::AcceptedChanges,
             "object" => Content::UnreadObjects,
+            "capture" => Content::Captures,
             other => Content::Other(other.to_owned()),
         };
         log.add(Warning::Content(content), *count);
     }
+    let read = crate::picture::ReadOnce::new();
     let document = import(source)?;
+    log_files(source, &read, &mut log);
+    let captured = document.captured_pages().len();
+    let lost = source.captures.len().saturating_sub(captured);
+    log.add(Warning::Content(Content::Captures), lost);
     // Changes whose marks no text that Desk reads has, as in tables, are
     // left out as accepted.
     // The pieces of one change are regions of their own (B-073).
@@ -155,6 +161,56 @@ fn logged(
     }
     Ok((document, log))
 }
+
+/// The most files that the log names one by one: the others of a hostile
+/// file are counted.
+const MAX_NAMED: usize = 100;
+
+/// Logs each picture, movie and sound that the document shows and Desk
+/// could not open, with the reason (B-194).
+fn log_files(source: &odf::TextDocument, read: &crate::picture::ReadOnce, log: &mut ImportLog) {
+    let files: std::collections::HashMap<&str, &[u8]> = source
+        .pictures
+        .iter()
+        .map(|(path, bytes)| (path.as_str(), bytes.as_slice()))
+        .collect();
+    let unread = read.unread().into_iter().map(|path| {
+        let known = files
+            .get(path.as_str())
+            .is_some_and(|bytes| crate::picture::is_known(bytes));
+        let problem = if known {
+            FileProblem::Damaged
+        } else {
+            FileProblem::Format
+        };
+        (path, problem)
+    });
+    // One the package does not have loses nothing when another picture of
+    // its frame shows in its place.
+    let lost = |href: &str, why| why != odf::Unread::Missing || !read.shows(href);
+    let absent = source.unread.iter().filter(|(href, why)| lost(href, *why));
+    let absent = absent.map(|(href, why)| {
+        let problem = match why {
+            odf::Unread::Missing => FileProblem::Missing,
+            odf::Unread::TooLarge => FileProblem::Damaged,
+            odf::Unread::Outside => FileProblem::Outside,
+        };
+        (href.clone(), problem)
+    });
+    for (at, (path, problem)) in unread.chain(absent).enumerate() {
+        let name = path.strip_prefix("./").unwrap_or(&path);
+        // A link without a name is a picture written in the text itself.
+        let content = if at < MAX_NAMED && !name.is_empty() {
+            Content::File(name.chars().take(MAX_NAME).collect(), problem)
+        } else {
+            Content::MoreFiles
+        };
+        log.add(Warning::Content(content), 1);
+    }
+}
+
+/// The most characters of the name of a file in the log.
+const MAX_NAME: usize = 200;
 
 /// Writes a document as an ODT file.
 pub fn write_odt(document: &Document) -> Result<Vec<u8>, FilterError> {
@@ -1616,7 +1672,10 @@ fn import_captures(
         };
         // Pages captured in captured pages are not read.
         nested.captures.clear();
-        if let Ok(captured) = import(&nested) {
+        let apart = crate::picture::ReadOnce::apart();
+        let captured = import(&nested);
+        drop(apart);
+        if let Ok(captured) = captured {
             read.push(captured);
         }
     }
@@ -1680,7 +1739,7 @@ fn export_captures(document: &Document) -> Vec<Vec<u8>> {
             edit.apply(Op::SetCapturedPages {
                 captures: Default::default(),
             })?;
-            // Its objects stay with the document.
+            // The pages captured bring their objects (B-256).
             let objects: Vec<NodeId> = edit.document().objects().iter().map(|o| o.id).collect();
             for object in objects {
                 edit.apply(Op::RemoveObject { object })?;

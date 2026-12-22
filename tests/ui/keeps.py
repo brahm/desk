@@ -9,6 +9,7 @@ Run it with ci/ui-test.sh, which starts a display and the accessibility
 bus.
 """
 
+import re
 import shutil
 import subprocess
 import sys
@@ -179,17 +180,143 @@ def keeps(name, path, edit, rows):
         process.wait(timeout=10)
 
 
+def write(path, files):
+    with zipfile.ZipFile(path, "w") as package:
+        for part, data in files.items():
+            package.writestr(part, data)
+
+
+def foreign(files, extension):
+    """The files of a document of another program with a picture that is
+    not in it, in its first sheet or slide."""
+    frame = (
+        '<draw:frame xmlns:draw="urn:oasis:names:tc:opendocument:xmlns:drawing:1.0" '
+        'xmlns:svg="urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0" '
+        'xmlns:xlink="http://www.w3.org/1999/xlink" svg:width="2cm" svg:height="2cm">'
+        '<draw:image xlink:href="Pictures/boat.png"/></draw:frame>'
+    )
+    content = files["content.xml"]
+    if extension == "ods":
+        content = re.sub(r"(<table:table [^>]*>)", rf"\1<table:shapes>{frame}</table:shapes>", content, count=1)
+    else:
+        content = re.sub(r"<draw:page ([^>]*)/>", rf"<draw:page \1>{frame}</draw:page>", content, count=1)
+    return {**files, "content.xml": content}
+
+
+def warns(name, path, edit, row):
+    """A file of another program that Desk does not read whole opens with
+    the banner of Document Warnings, which lists what it lost, and is not
+    saved over without asking (SF-17 AC-6, D-031)."""
+    binary = f"desk-{name.lower()}"
+    before = path.read_bytes()
+    process = subprocess.Popen([str(ROOT / "target" / "debug" / binary), str(path)])
+    try:
+        app = wait_for(f"Desk {name}", lambda: app_named(binary))
+        wait_for("the banner of the warnings", lambda: showing_named(app, "See Warnings"))
+        activate(name, "warnings")
+        wait_for("the picture in the list", lambda: any(
+            "“Pictures/boat.png”, which is not in the file" in (n.get_name() or "") for n in walk(app)))
+        check(f"Document Warnings of Desk {name} names what the file lost ({row}, SF-17 AC-6, AC-7)", True)
+        subprocess.run(
+            ["xdotool", "search", "--sync", "--onlyvisible", "--class", binary, "windowfocus", "--sync"],
+            check=True, capture_output=True,
+        )
+        press("Escape")
+        wait_for("the list to close", lambda: showing_named(app, "Clear All") is None)
+        activate(name, edit)
+        # Longer than the automatic save waits.
+        time.sleep(3)
+        check(f"Desk {name} does not save by itself over a file it did not read whole", path.read_bytes() == before)
+        press("ctrl+s")
+        wait_for("the question", lambda: showing_named(app, "Save Over"))
+        check(f"and Save asks before it does (D-031, {row})", path.read_bytes() == before)
+    finally:
+        process.kill()
+        process.wait()
+
+
+def with_font(files, extension):
+    """The files of a document of another program whose text asks for a
+    font that nobody has."""
+    family = "table-cell" if extension == "ods" else "text"
+    content = files["content.xml"].replace(
+        "<office:body>",
+        '<office:automatic-styles xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0" '
+        'xmlns:fo="urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0">'
+        f'<style:style style:name="T1" style:family="{family}">'
+        '<style:text-properties fo:font-family="Nowhere Sans"/></style:style></office:automatic-styles><office:body>',
+    )
+    if extension == "ods":
+        content = content.replace("<table:table-cell ", '<table:table-cell table:style-name="T1" ', 1)
+    else:
+        content = re.sub(
+            r"<draw:page ([^>]*)/>",
+            r'<draw:page \1><draw:frame xmlns:svg="urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0" '
+            r'svg:width="9cm" svg:height="3cm"><draw:text-box><text:p><text:span text:style-name="T1">'
+            r"Hello</text:span></text:p></draw:text-box></draw:frame></draw:page>",
+            content, count=1,
+        )
+    return {**files, "content.xml": content}
+
+
+def replaces_a_font(name, path, row):
+    """Document Warnings lists a font that the system lacks, and Replace
+    puts another in its place in the document (SF-17 AC-6)."""
+    binary = f"desk-{name.lower()}"
+
+    def content():
+        try:
+            with zipfile.ZipFile(path) as package:
+                return package.read("content.xml").decode() + package.read("styles.xml").decode()
+        except (zipfile.BadZipFile, KeyError, OSError):
+            return "Nowhere Sans"
+
+    process = subprocess.Popen([str(ROOT / "target" / "debug" / binary), str(path)])
+    try:
+        app = wait_for(f"Desk {name}", lambda: app_named(binary))
+        wait_for("the banner of the warnings", lambda: showing_named(app, "See Warnings"))
+        activate(name, "warnings")
+        missing = "The font Nowhere Sans is not installed"
+        listed = lambda: next((n for n in walk(app) if (n.get_name() or "").startswith(missing)), None)  # noqa: E731
+        line = wait_for("the font in the list", listed)
+        while line.get_role() != Atspi.Role.LIST_ITEM:
+            line = line.get_parent()
+        next(n for n in walk(line) if n.get_name() == "Replace…" and n.get_n_actions() > 0).do_action(0)
+        wait_for("the list of fonts", lambda: showing_named(app, "Select"))
+        time.sleep(1)
+        type_text("Liberation Serif")
+        time.sleep(1)
+        # From the search to the list, and to its one row.
+        press("Down", "space")
+
+        def select():
+            return next((n for n in walk(app) if n.get_name() == "Select" and n.get_n_actions() > 0
+                         and n.get_state_set().contains(Atspi.StateType.SENSITIVE)), None)
+
+        wait_for("a font chosen", select).do_action(0)
+        wait_for("the font to leave the list", lambda: listed() is None)
+        wait_for("the other font in the file", lambda: "Nowhere Sans" not in content() and "Liberation Serif" in content())
+        check(f"Replace of Desk {name} puts another font in place of one the system lacks ({row}, SF-17 AC-6)", True)
+    finally:
+        process.kill()
+        process.wait()
+
+
 def main():
     work = Path(tempfile.mkdtemp(prefix="desk-keeps-"))
     try:
         for name, files, extension, edit, (password, lock, information) in APPS:
             path = work / f"Trip.{extension}"
+            if not isinstance(files, Path):
+                row = "T013" if name == "Tables" else "S010"
+                write(path, foreign(files, extension))
+                warns(name, path, edit, row)
+                write(path, with_font(files, extension))
+                replaces_a_font(name, path, row)
             if isinstance(files, Path):
                 shutil.copy(files, path)
             else:
-                with zipfile.ZipFile(path, "w") as package:
-                    for part, data in files.items():
-                        package.writestr(part, data)
+                write(path, files)
             keeps(name, path, edit, (information, lock))
             takes_a_password(name, path, password)
     finally:

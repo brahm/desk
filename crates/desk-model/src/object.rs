@@ -580,6 +580,53 @@ impl Object {
         }
     }
 
+    /// The object with each of its [`Self::paragraphs`] as `f` makes it.
+    pub(crate) fn map_paragraphs(&self, f: &dyn Fn(&Paragraph) -> Paragraph) -> Self {
+        let mut object = self.clone();
+        if let ObjectKind::Group(members) = &self.kind {
+            object.kind = ObjectKind::Group(members.iter().map(|m| m.map_paragraphs(f)).collect());
+        } else if let Some(text) = object.text_box_mut() {
+            text.paragraphs = text.paragraphs.iter().map(f).collect();
+        }
+        object
+    }
+
+    /// Replaces the fonts that `from` names in a table, in a chart, and in
+    /// those of a group. The texts are its [`Self::paragraphs`].
+    pub(crate) fn replace_data_font(&mut self, from: &dyn Fn(&str) -> bool, to: &str) {
+        match &mut self.kind {
+            ObjectKind::Table(table) => {
+                let table = Arc::make_mut(table);
+                if from(&table.style.font) {
+                    table.style.font = to.to_owned();
+                }
+                for row in 0..table.rows() {
+                    for col in 0..table.cols() {
+                        let own = &table.cell(row, col).style.text.font;
+                        if own.as_deref().is_some_and(from) {
+                            table.cell_mut(row, col).style.text.font = Some(to.to_owned());
+                        }
+                    }
+                }
+            }
+            ObjectKind::Chart(chart) => {
+                Arc::make_mut(chart).change_text(desk_chart::ChartPart::Chart, |text| {
+                    if from(&text.font) {
+                        text.font = to.to_owned();
+                    }
+                });
+            }
+            ObjectKind::Group(members) => {
+                let mut changed = members.to_vec();
+                for member in &mut changed {
+                    member.replace_data_font(from, to);
+                }
+                *members = changed.into();
+            }
+            _ => {}
+        }
+    }
+
     /// Every identifier inside the object: its own, those of its
     /// paragraphs, and those of the objects of a group.
     pub fn ids(&self) -> Vec<NodeId> {

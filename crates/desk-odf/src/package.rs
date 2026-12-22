@@ -11,7 +11,7 @@ use zip::{CompressionMethod, ZipArchive, ZipWriter};
 
 use crate::error::OdfError;
 use crate::read::read_streams;
-use crate::text::TextDocument;
+use crate::text::{TextDocument, Unread};
 use crate::write::{VERSION, write_streams};
 
 /// The media type of a text document.
@@ -152,31 +152,20 @@ fn read_package(bytes: &[u8], media_types: [&str; 2]) -> Result<TextDocument, Od
             _ => None,
         })
         .chain(
-            document
-                .page_objects
-                .iter()
-                .chain(document.page_templates.iter().flat_map(|t| &t.objects))
-                .chain(document.body.iter().flat_map(|p| p.all_objects()))
-                .chain(document.sheets.iter().flatten().flat_map(|s| &s.shapes))
-                .chain(document.slides.iter().flatten().flat_map(|s| &s.shapes))
-                .chain(
-                    std::iter::once(&document.master)
-                        .chain(document.masters.iter().map(|(_, m)| m))
-                        .flat_map(|m| {
-                            m.objects
-                                .iter()
-                                .chain(m.paragraphs().flat_map(|p| p.all_objects()))
-                        }),
-                )
+            objects(&document)
                 .flat_map(|o| o.hrefs())
                 .map(str::to_owned),
         )
         .chain(document.fill_images.iter().map(|i| i.href.clone()))
-        .filter(|href| !href.contains("://") && !href.starts_with('/'))
         .collect();
     hrefs.sort();
     hrefs.dedup();
+    let mut unread = Vec::new();
     for href in hrefs {
+        if href.contains("://") || href.starts_with('/') {
+            unread.push((href, Unread::Outside));
+            continue;
+        }
         let path = href.strip_prefix("./").unwrap_or(&href);
         let folder = path.trim_end_matches('/');
         if let Ok(mut file) = archive.by_name(&format!("{folder}/content.xml")) {
@@ -196,12 +185,15 @@ fn read_package(bytes: &[u8], media_types: [&str; 2]) -> Result<TextDocument, Od
             continue;
         }
         let Ok(file) = archive.by_name(path) else {
+            unread.push((href, Unread::Missing));
             continue;
         };
         let mut bytes = Vec::new();
         file.take(MAX_STREAM + 1).read_to_end(&mut bytes)?;
         if bytes.len() as u64 <= MAX_STREAM {
             document.pictures.push((href, bytes));
+        } else {
+            unread.push((href, Unread::TooLarge));
         }
     }
     // The pages captured to insert again (EST-20), in order.
@@ -218,6 +210,7 @@ fn read_package(bytes: &[u8], media_types: [&str; 2]) -> Result<TextDocument, Od
         })
         .collect();
     captures.sort();
+    let captured = captures.len();
     // One that cannot be read is left out, and so are those past the
     // most a document keeps.
     for (_, name) in captures.into_iter().take(MAX_CAPTURES) {
@@ -231,16 +224,20 @@ fn read_package(bytes: &[u8], media_types: [&str; 2]) -> Result<TextDocument, Od
             document.captures.push(bytes);
         }
     }
+    let lost = captured - document.captures.len();
+    if lost > 0 {
+        document.skipped.push(("capture".to_owned(), lost));
+    }
     // The embedded objects that are not charts are left out.
-    let lost = document
-        .page_objects
-        .iter()
-        .chain(document.page_templates.iter().flat_map(|t| &t.objects))
-        .chain(document.body.iter().flat_map(|p| p.all_objects()))
+    let lost = objects(&document)
         .flat_map(|o| o.embedded())
         .filter(|href| !document.charts.iter().any(|(h, _)| h == href))
         .filter(|href| !document.formulas.iter().any(|(h, _)| h == href))
         .count();
+    let embedded: std::collections::HashSet<&str> =
+        objects(&document).flat_map(|o| o.embedded()).collect();
+    unread.retain(|(href, _)| !embedded.contains(href.as_str()));
+    document.unread = unread;
     if lost > 0 {
         match document.skipped.iter_mut().find(|(n, _)| n == "object") {
             Some((_, count)) => *count += lost,
@@ -248,6 +245,27 @@ fn read_package(bytes: &[u8], media_types: [&str; 2]) -> Result<TextDocument, Od
         }
     }
     Ok(document)
+}
+
+/// The drawing objects of a document, wherever they are: on its pages, in
+/// its text, on its sheets and slides, and in its headers and footers.
+fn objects(document: &TextDocument) -> impl Iterator<Item = &crate::draw::DrawObject> {
+    document
+        .page_objects
+        .iter()
+        .chain(document.page_templates.iter().flat_map(|t| &t.objects))
+        .chain(document.body.iter().flat_map(|p| p.all_objects()))
+        .chain(document.sheets.iter().flatten().flat_map(|s| &s.shapes))
+        .chain(document.slides.iter().flatten().flat_map(|s| &s.shapes))
+        .chain(
+            std::iter::once(&document.master)
+                .chain(document.masters.iter().map(|(_, m)| m))
+                .flat_map(|m| {
+                    m.objects
+                        .iter()
+                        .chain(m.paragraphs().flat_map(|p| p.all_objects()))
+                }),
+        )
 }
 
 /// Writes a text document as the bytes of an ODT package.

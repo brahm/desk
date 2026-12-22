@@ -9,6 +9,7 @@
 //! The objects of a group keep their frames on the page, so a group is
 //! moved by moving them with it and resized by scaling them with it.
 
+use std::collections::HashMap;
 use std::sync::Arc;
 
 use crate::error::ModelError;
@@ -619,6 +620,33 @@ impl Edit {
             self.add_object(copy)?;
         }
         Ok(ids)
+    }
+
+    /// Adds copies of the objects of some marks, for a copy of the text
+    /// that holds the marks, and returns the copy of each. The objects
+    /// and those in their texts are in `given`; a mark whose object is
+    /// not there has none.
+    pub(crate) fn copy_marked_objects(
+        &mut self,
+        marks: &[NodeId],
+        given: &[Object],
+    ) -> Result<HashMap<NodeId, NodeId>, ModelError> {
+        let by_id: HashMap<NodeId, &Object> = given.iter().map(|o| (o.id, o)).collect();
+        let mut copies = HashMap::new();
+        for &id in marks {
+            let Some(source) = by_id.get(&id) else {
+                continue;
+            };
+            if copies.contains_key(&id) {
+                continue;
+            }
+            let mut copy = self.renumbered_object(source)?;
+            self.copy_text_objects(&mut copy, given, &mut vec![id])?;
+            self.copy_cell_objects(&mut copy, source, given)?;
+            copies.insert(id, copy.id);
+            self.add_object(copy)?;
+        }
+        Ok(copies)
     }
 
     /// Gives the marks in the text of a copy of an object, and in those of

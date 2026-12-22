@@ -718,6 +718,88 @@ fn int_22_a_missing_font_is_replaced_everywhere() {
 }
 
 #[test]
+fn int_22_a_missing_font_is_replaced_in_the_texts_beside_the_body() {
+    use desk_model::{Frame, MarginPlace, Object, ObjectKind, Paragraph, Run, Story, TextBox};
+    let (mut editor, _) = editor();
+    let text = |edit: &mut desk_model::Edit| {
+        let palatino = CharAttrs {
+            font_family: Some("Palatino".into()),
+            ..CharAttrs::default()
+        };
+        let style = edit.document().styles().default_paragraph();
+        let runs = [Run::with_attrs("Text", None, palatino)];
+        Paragraph::from_runs(edit.new_id(), style, ParaAttrs::default(), runs)
+    };
+    let stories = editor
+        .edit("Texts", |edit| {
+            let header = Story::Margin {
+                section: None,
+                place: MarginPlace::ALL[0],
+            };
+            let line = text(edit)?;
+            edit.set_story(header, vec![line])?;
+            let line = text(edit)?;
+            let boxed = TextBox::new([line].into(), desk_model::Length::ZERO);
+            let frame = Frame::from_pt(0.0, 0.0, 100.0, 50.0);
+            let boxed = Object::new(edit.new_id(), ObjectKind::TextBox(boxed), frame);
+            let id = boxed.id;
+            edit.add_object(boxed.clone())?;
+            let line = text(edit)?;
+            let member = Object {
+                id: edit.new_id(),
+                kind: ObjectKind::TextBox(TextBox::new([line].into(), desk_model::Length::ZERO)),
+                ..boxed
+            };
+            let group = Object::new(edit.new_id(), ObjectKind::Group([member].into()), frame);
+            edit.add_object(group)?;
+            // A table with a cell of its own font, and a chart.
+            let mut table = desk_model::Table::new(2, 2);
+            table.style.font = "Palatino".into();
+            table.cell_mut(1, 1).style.text.font = Some("palatino".into());
+            let table = Object::new(edit.new_id(), ObjectKind::Table(table.into()), frame);
+            edit.add_object(table)?;
+            let mut chart = desk_model::Chart::new(desk_model::chart::ChartKind::Column);
+            chart.text.font = "Palatino".into();
+            let chart = Object::new(edit.new_id(), ObjectKind::Chart(chart.into()), frame);
+            edit.add_object(chart)?;
+            Ok([header, Story::TextBox(id)])
+        })
+        .unwrap();
+    editor
+        .edit("Replace Font", |edit| {
+            edit.replace_font_family("Palatino", "TeX Gyre Pagella")
+        })
+        .unwrap();
+    for story in stories {
+        let paragraphs = editor.document().story_paragraphs(story);
+        let run = paragraphs[0].runs().next().unwrap();
+        assert_eq!(
+            run.attrs.font_family.as_deref(),
+            Some("TeX Gyre Pagella"),
+            "{story:?}"
+        );
+    }
+    let objects = editor.document().objects();
+    let mut fonts = objects
+        .paragraphs()
+        .flat_map(Paragraph::runs)
+        .map(|run| run.attrs.font_family.as_deref());
+    assert!(fonts.all(|font| font == Some("TeX Gyre Pagella")));
+    for object in objects.iter() {
+        match &object.kind {
+            ObjectKind::Table(table) => {
+                assert_eq!(table.style.font, "TeX Gyre Pagella");
+                let own = &table.cell(1, 1).style.text.font;
+                assert_eq!(own.as_deref(), Some("TeX Gyre Pagella"));
+                assert_eq!(table.cell(0, 0).style.text.font, None);
+            }
+            ObjectKind::Chart(chart) => assert_eq!(chart.text.font, "TeX Gyre Pagella"),
+            _ => {}
+        }
+    }
+}
+
+#[test]
 fn sty_10_text_in_locked_objects_takes_the_imported_style_and_keeps_its_look() {
     use std::sync::Arc;
 
