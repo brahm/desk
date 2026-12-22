@@ -798,6 +798,18 @@ impl Inspector {
         self.levels.connect_resized(f);
     }
 
+    /// Shows `page` for Document in an app whose documents have no pages of
+    /// text.
+    pub fn set_document_page(&self, page: &impl IsA<gtk::Widget>) {
+        self.levels.set_document_page(page);
+    }
+
+    /// Shows the next tab of the level in sight, or the one before.
+    /// Whether it has other tabs.
+    pub fn step_tab(&self, forward: bool) -> bool {
+        self.levels.step_tab(forward)
+    }
+
     /// Shows a level: "format" or "document".
     pub fn show_level(&self, name: &str) {
         self.levels.show_level(name);

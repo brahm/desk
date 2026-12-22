@@ -175,12 +175,30 @@ pub(super) fn masters_page() -> adw::StatusPage {
 /// The Animation level of the Inspector (KINT-14). The builds and the
 /// transitions come in later phases of Desk Slides, so it says so.
 pub(super) fn animation_page() -> gtk::ScrolledWindow {
+    later_page(
+        "desk-animate-symbolic",
+        &tr("No Animations Yet"),
+        &tr("The transition of the slide and the builds of the selected object show here."),
+    )
+}
+
+/// The Document level of the Inspector. The theme and the size of the
+/// slides come with phase S1, the audio with S2 and the settings of the
+/// slideshow with S4, as mockup slides/44-document-show draws them.
+pub(super) fn document_page() -> gtk::ScrolledWindow {
+    later_page(
+        "document-properties-symbolic",
+        &tr("No Document Settings Yet"),
+        &tr("The theme, the size of the slides and the settings of the slideshow show here."),
+    )
+}
+
+/// The page of a level whose controls a later phase of Desk Slides builds.
+fn later_page(icon: &str, title: &str, description: &str) -> gtk::ScrolledWindow {
     let page = adw::StatusPage::builder()
-        .icon_name("desk-animate-symbolic")
-        .title(tr("No Animations Yet"))
-        .description(tr(
-            "The transition of the slide and the builds of the selected object show here.",
-        ))
+        .icon_name(icon)
+        .title(title)
+        .description(description)
         .css_classes(["compact"])
         .vexpand(true)
         .build();
@@ -262,7 +280,6 @@ pub(super) fn view_menu(navigation: &gio::Menu) -> gio::Menu {
     slides.append_item(&commands::item("win.presenter-notes"));
     let document = gio::Menu::new();
     document.append_item(&commands::item("win.ruler"));
-    document.append_item(&commands::item("win.invisibles"));
     // Show Warnings, as the View menu of Keynote 15.4 has it (S010).
     document.append_item(&commands::item("win.warnings"));
     let window = gio::Menu::new();
@@ -325,7 +342,6 @@ pub(super) fn insert_menu(objects: bool, add: bool) -> gio::Menu {
     menu.append_section(None, &inserts);
     let other = gio::Menu::new();
     other.append_item(&commands::item("win.special-characters"));
-    other.append_item(&commands::item("win.add-linked-text-box"));
     other.append_item(&commands::item_as("win.insert-picture", &tr("C_hoose…")));
     menu.append_section(None, &other);
     menu
@@ -957,17 +973,10 @@ impl DocumentWindow {
                 return;
             };
             if let Some(editor) = this.editor() {
-                let slide = match value.as_str() {
+                this.go_to_page(match value.as_str() {
                     "first" => 0,
                     _ => editor.slide_count().saturating_sub(1),
-                };
-                if let Some(slides) = this.slides()
-                    && slides.light_table.is_shown()
-                {
-                    slides.light_table.select(slide);
-                } else {
-                    editor.go_to_page(slide);
-                }
+                });
             }
         });
         self.actions.add_action(&go_to);

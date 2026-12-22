@@ -225,7 +225,7 @@ PS-0196	Insert	Mail Merge Field > More Fields > Related Name	-	In	MAL-09 W096	-	
 PS-0197	Insert	Mail Merge Field > More Fields > Social Profile	-	In	MAL-09 W096	-	absent	screen	B-130	No such field in the list of Desk
 PS-0198	Insert	Mail Merge Field > More Fields > Instant Message	-	In	MAL-09 W096	-	absent	screen	B-130	No such field in the list of Desk
 PS-0199	Insert	Choose…	Shift-Cmd-V	In	OBJ-02 W108	Insert > Choose… (Ctrl+Alt+P)	same	test	-	The key follows GNOME, where Shift+Ctrl+V pastes with the style of the place (D-022)
-PS-0200	Format	Font > Show Fonts	Cmd-T	In	INT-15 W007	Search Commands > Fonts…	differs	screen	B-128	No key in Desk (Ctrl+T is a new document, D-022)
+PS-0200	Format	Font > Show Fonts	Cmd-T	In	INT-15 W007	Search Commands > Fonts…	by decision	rule	-	No key: Ctrl+T opens a document in a tab in GNOME (D-024)
 PS-0201	Format	Font > Bold	Cmd-B	In	FMT-01 W050	Context menu > Font > Bold (Ctrl+B); Format pane	same	test	-	-
 PS-0202	Format	Font > Italic	Cmd-I	In	FMT-01 W050	Context menu > Font > Italic (Ctrl+I); Format pane	same	test	-	-
 PS-0203	Format	Font > Underline	Cmd-U	In	FMT-01 W050	Context menu > Font > Underline (Ctrl+U); Format pane	same	test	-	-
@@ -310,8 +310,8 @@ PS-0281	Format	Remove Phonetic Guide Text	-	In	PXV-39 W071	Search Commands > Rem
 PS-0282	Format	Reapply Page Template	-	In	PXV-20 W095	Add Page > Reapply Page Template	differs	code	B-246	Read on the Mac on 20 December 2026: see PS-3270 and PS-3271
 PS-0283	Format	Advanced > Create Style	-	In	STY-03 W080	Style tab > Style Commands > New Style from Selection	same	test	-	-
 PS-0284	Format	Advanced > Create Page Template from Current Page	-	In	PXV-20 W095	Add Page > Page Templates… > Name and Make Template	moved	screen	-	Seen on screen (b10-z6-templates, b10-z8-templates-made): the dialog makes a template of the current page under the name typed
-PS-0285	Format	Advanced > Define as Text Placeholder	Ctrl-Option-Cmd-T	In	INT-04 MOD-08 W024	Arrange tab > Placeholder	differs	screen	B-128	No command or key in Desk
-PS-0286	Format	Advanced > Define as Media Placeholder	Ctrl-Option-Cmd-I	In	INT-04 MOD-09 W024	Arrange tab > Placeholder	differs	screen	B-128	No command or key in Desk
+PS-0285	Format	Advanced > Define as Text Placeholder	Ctrl-Option-Cmd-T	In	INT-04 MOD-08 W024	Arrange tab > Placeholder	differs	screen	B-124	No command or key in Desk
+PS-0286	Format	Advanced > Define as Media Placeholder	Ctrl-Option-Cmd-I	In	INT-04 MOD-09 W024	Arrange tab > Placeholder	differs	screen	B-124	No command or key in Desk
 PS-0287	Format	Advanced > Set as Default Text Box Appearance	-	In	PXV-10 W081	Search Commands > Set as Default Text Box Appearance	same	test	-	-
 PS-0288	Arrange	Bring Forward	Option-Shift-Cmd-F	In	OBJ-24 W125	Search Commands > Bring Forward (Ctrl+])	same	test	-	Keys of Desk's own
 PS-0289	Arrange	Bring to Front	Shift-Cmd-F	In	OBJ-24 W125	Search Commands > Bring to Front (Shift+Ctrl+]); Arrange tab	same	test	-	Keys of Desk's own
@@ -332,7 +332,7 @@ PS-0303	View	Show Tab Bar	-	In	GNM-01 W013	The tab bar shows with two documents	
 PS-0304	View	Show All Tabs	-	In	GNM-01 W013	Open Documents button of the header bar	same	test	-	-
 PS-0305	View	Enter Screen View	Shift-Cmd-R	In	PXV-01 W043	View > Screen View (Shift+Ctrl+R)	same	test	-	-
 PS-0306	View	Text Size > Auto, Bigger, Smaller	Cmd-+ and -	In	PXV-01 W043	View > Text Size > Auto, Bigger, Smaller	differs	screen	B-125	No keys in Desk
-PS-0307	View	Page Thumbnails	Option-Cmd-P	In	GNM-12 INT-19 W040	View > Page Thumbnails	differs	screen	B-128	No key in Desk
+PS-0307	View	Page Thumbnails	Option-Cmd-P	In	GNM-12 INT-19 W040	Ctrl+Shift+P; View > Page Thumbnails	same	test	-	Ctrl+Alt+P chooses a picture in Desk (D-102)
 PS-0308	View	Table of Contents	-	In	PXV-02 W041	View > Table of Contents	same	presence	B-133	-
 PS-0309	View	Document Only	-	In	GNM-12 W011	Sidebar button of the header bar (F9)	same	test	-	-
 PS-0310	View	Edit Page Templates	Shift-Cmd-E	In	PXV-20 W095	View > Edit Page Templates	differs	screen	B-127	No key in Desk
@@ -353,13 +353,13 @@ PS-0324	View	Show Colors	Shift-Cmd-C	In	INT-16 W007	Search Commands > Colors… 
 PS-0325	View	Show Adjust Image	-	In	OBJ-07 W008	Image tab > Adjust Image…	same	test	-	-
 PS-0326	View	Show Music Browser	-	In	INT-14 W006	Media button > Music	same	test	-	-
 PS-0327	View	Show Photo and Video Browser	-	In	INT-14 W006	Media button > Photos, Movies	same	test	-	-
-PS-0328	View	Go To > Page…	Ctrl-Cmd-G	In	INT-19 W047	View > Go to Page	differs	screen	B-128	No key in Desk
+PS-0328	View	Go To > Page…	Ctrl-Cmd-G	In	INT-19 W047	Ctrl+Shift+J; View > Go to Page	same	test	-	Ctrl+Alt+G is Group in Desk (D-102)
 PS-0329	View	Zoom > One Page, Two Pages	-	In	INT-08 W039	View > Zoom > One Page, Two Pages	same	test	-	-
 PS-0330	View	Zoom > Zoom In	Shift-Cmd->	In	INT-07 W038	Zoom In button; Ctrl++	same	test	-	-
 PS-0331	View	Zoom > Zoom Out	Shift-Cmd-<	In	INT-07 W038	Zoom Out button; Ctrl+-	same	test	-	-
 PS-0332	View	Zoom > Actual Size	Cmd-0	In	INT-07 W038	View > Zoom > 100% (Ctrl+0)	same	test	-	-
 PS-0333	View	Zoom > Fit Width, Fit Page	-	In	INT-07 W038	View > Zoom > Fit Width, Fit Page	same	test	-	-
-PS-0334	View	Zoom > Zoom to Selection	Shift-Cmd-0	In	INT-07 W038	View > Zoom > Zoom to Selection	differs	screen	B-128	No key in Desk
+PS-0334	View	Zoom > Zoom to Selection	Shift-Cmd-0	In	INT-07 W038	Ctrl+Shift+0; View > Zoom > Zoom to Selection	same	test	-	-
 PS-0335	View	Show Warnings	-	In	INT-22 W009	View > Document Warnings	same	test	-	-
 PS-0336	View	Show Sync Status	-	Out	W159	-	out	rule	-	iCloud
 PS-0337	View	Enter Full Screen	Globe-F, Ctrl-Cmd-F	In	DOC-07 W012	View > Fullscreen (F11)	same	test	-	-
@@ -368,8 +368,8 @@ PS-0339	View	Customize Toolbar…	-	In	INT-11 W002	-	by decision	rule	-	See Hide
 PS-0340	Window	Minimize, Zoom, Fill, Center, Move & Resize, Full Screen Tile, Remove Window from Set, Bring All to Front	-	NA	-	-	n/a	rule	-	Window management of macOS; GNOME Shell does it
 PS-0341	Window	Show Previous Tab	Ctrl-Shift-Tab	In	GNM-01 W013	Ctrl+Page Up	same	test	-	-
 PS-0342	Window	Show Next Tab	Ctrl-Tab	In	GNM-01 W013	Ctrl+Page Down	same	test	-	-
-PS-0343	Window	Move Tab to New Window	-	In	GNM-01 W013	-	absent	code	B-128	Code (tabs.rs): the tab bar of Libadwaita lets a tab go out of the window only when the app makes the window for it (create-window), and Desk makes none
-PS-0344	Window	Merge All Windows	-	In	GNM-01 W013	-	absent	screen	B-128	-
+PS-0343	Window	Move Tab to New Window	-	In	GNM-01 W013	Search Commands and the context menu of the tab > Move Tab to New Window	same	test	-	Out of the main menu, as its approved mockup draws it (D-102)
+PS-0344	Window	Merge All Windows	-	In	GNM-01 W013	Search Commands and the context menu of the tab > Merge All Windows	same	test	-	Out of the main menu, as its approved mockup draws it (D-102)
 PS-0345	Window	List of the open windows	-	In	GNM-01 W013	Open Documents button of the header bar	same	test	-	-
 PS-0346	Help	Search field	-	In	GNM-10 W001	Main Menu > Search Commands… (Ctrl+/)	same	test	-	-
 PS-0347	Help	Pages Help	Shift-Cmd-?	In	INT-23 W001	Main Menu > Help (F1)	same	test	-	-
@@ -777,7 +777,7 @@ PS-0748	Keys: General	Bigger text (Screen View)	Cmd-+	In	PXV-01	View > Text Size
 PS-0749	Keys: General	Smaller text (Screen View)	Cmd--	In	PXV-01	View > Text Size > Smaller	differs	code	B-125	No key in Desk: Ctrl+- zooms
 PS-0750	Keys: General	Zoom in	Shift-Cmd->	In	INT-07	Ctrl++ or Ctrl+=	same	test	-	GNOME key (D-022)
 PS-0751	Keys: General	Zoom out	Shift-Cmd-<	In	INT-07	Ctrl+-	same	test	-	GNOME key (D-022)
-PS-0752	Keys: General	Zoom to the selection	Shift-Cmd-0	In	INT-07	View > Zoom > Zoom to Selection	differs	code	B-128	No key in Desk
+PS-0752	Keys: General	Zoom to the selection	Shift-Cmd-0	In	INT-07	Ctrl+Shift+0; View > Zoom > Zoom to Selection	same	test	-	-
 PS-0753	Keys: General	Actual size	Cmd-0	In	INT-07	Ctrl+0	same	test	-	-
 PS-0754	Keys: General	Show or hide the ruler	Cmd-R	In	INT-17	Ctrl+R	same	test	-	-
 PS-0755	Keys: General	Page Setup	Shift-Cmd-P	In	EXP-01	Document pane > Document > Page	moved	presence	B-133	No dialog and no key: the paper and the margins are in the Document pane
@@ -789,8 +789,8 @@ PS-0760	Keys: General	Show or hide the toolbar	Option-Cmd-T	In	INT-11	-	by decis
 PS-0761	Keys: General	Reorder a toolbar item	Cmd-drag	In	INT-11	-	by decision	rule	-	No customization of the header bar (INT-11, path A)
 PS-0762	Keys: General	Remove a toolbar item	Cmd-drag out	In	INT-11	-	by decision	rule	-	See Reorder
 PS-0763	Keys: General	Show or hide the inspector	Option-Cmd-I	In	INT-13	Ctrl+Alt+I	same	test	-	-
-PS-0764	Keys: General	Next tab of the inspector	Ctrl-`	In	INT-13	-	absent	code	B-128	No key moves between the tabs of the pane; Tab and the arrows of GTK reach them
-PS-0765	Keys: General	Previous tab of the inspector	Ctrl-Shift-`	In	INT-13	-	absent	code	B-128	See Next tab
+PS-0764	Keys: General	Next tab of the inspector	Ctrl-`	In	INT-13	Ctrl+` or Ctrl+Alt+Page Down	same	test	-	-
+PS-0765	Keys: General	Previous tab of the inspector	Ctrl-Shift-`	In	INT-13	Ctrl+Shift+` or Ctrl+Alt+Page Up	same	test	-	-
 PS-0766	Keys: General	Hide Pages	Cmd-H	NA	-	-	n/a	rule	-	macOS (D-005)
 PS-0767	Keys: General	Hide the other apps	Option-Cmd-H	NA	-	-	n/a	rule	-	macOS (D-005)
 PS-0768	Keys: General	Undo	Cmd-Z	In	DOC-12	Ctrl+Z	same	test	-	-
@@ -821,7 +821,7 @@ PS-0792	Keys: Moving	Scroll one page down and move the cursor	Ctrl-V or Option-P
 PS-0793	Keys: Moving	Go to the start of the document without moving the cursor	Home	In	INT-19	-	by decision	rule	-	Home is the start of the line in GNOME (D-022); Ctrl+Home goes to the start and takes the cursor
 PS-0794	Keys: Moving	Go to the end of the document without moving the cursor	End	In	INT-19	-	by decision	rule	-	End is the end of the line in GNOME (D-022); Ctrl+End goes to the end and takes the cursor
 PS-0795	Keys: Moving	Centre the cursor in the window	Ctrl-L	NA	-	Ctrl+J	n/a	rule	-	Emacs key of macOS; Jump to the selection (Ctrl+J) shows the cursor, and Ctrl+L locks an object in Desk
-PS-0796	Keys: Moving	Go to a page	Ctrl-Cmd-G	In	INT-19	View > Navigate By, Previous Page, Next Page	differs	code	B-128	Desk has no Go to Page command that asks for the number, and no key
+PS-0796	Keys: Moving	Go to a page	Ctrl-Cmd-G	In	INT-19	Ctrl+Shift+J; View > Go to Page	same	test	-	Ctrl+Alt+G is Group in Desk (D-102)
 PS-0797	Keys: Selecting	Select characters	drag over the text	In	TXT-03	drag	same	test	-	ui test of TXT-03
 PS-0798	Keys: Selecting	Select a word	double click	In	TXT-03	double click	same	screen	-	Seen on the screen: the double click selected the run under the pointer; ui test of TXT-03
 PS-0799	Keys: Selecting	Select a paragraph	triple click	In	TXT-03	triple click	same	screen	-	Seen on the screen (caret read through the accessibility tree)
@@ -842,7 +842,7 @@ PS-0813	Keys: Selecting	Extend to the start of the text	Shift-Cmd-Up or Shift-Ho
 PS-0814	Keys: Selecting	Extend to the end of the text	Shift-Cmd-Down or Shift-End	In	TXT-03	Ctrl+Shift+End	same	screen	-	Seen on the screen (caret read through the accessibility tree)
 PS-0815	Keys: Selecting	Select a list item with its text	click the bullet	In	PXV-11	click the bullet	unchecked	none	B-133	The test lst_02_the_label_of_an_item_is_found_under_the_pointer finds the bullet under the pointer; the click that selects the item was not seen on screen
 PS-0816	Keys: Selecting	Move a list item with its subitems	drag the bullet	In	PXV-11	drag the bullet	same	test	-	Tests: pxv_11_a_dragged_item_moves_with_the_items_under_it and two more that cite PXV-11
-PS-0817	Keys: Formatting	Fonts window	Cmd-T	In	INT-15	Format > Fonts… and the Family button of the pane	differs	screen	B-128	Seen on the screen: Ctrl+T opens a new document in a tab. The matrix row INT-15 gives Ctrl+T to the fonts popover, which has no key
+PS-0817	Keys: Formatting	Fonts window	Cmd-T	In	INT-15	Format > Fonts… and the Family button of the pane	by decision	rule	-	No key: Ctrl+T opens a document in a tab in GNOME (D-024)
 PS-0818	Keys: Formatting	Colors window	Shift-Cmd-C	In	INT-16	Ctrl+Shift+C	same	test	-	-
 PS-0819	Keys: Formatting	Bold	Cmd-B	In	FMT-01	Ctrl+B	same	test	-	-
 PS-0820	Keys: Formatting	Italic	Cmd-I	In	FMT-01	Ctrl+I	same	test	-	-
@@ -948,7 +948,7 @@ PS-0919	Keys: Objects	Show the mask controls	double click the masked image	In	OB
 PS-0920	Keys: Objects	Open the context menu	Ctrl-click	In	INT-21	right click, Menu key or Shift+F10	same	test	-	-
 PS-0921	Keys: Objects	Leave the text and select the object	Cmd-Return	In	OBJ-12	Esc	differs	code	B-124	Code: no key with Ctrl; Esc leaves the text of a box and selects it
 PS-0922	Keys: Objects	Choose an object to insert	Shift-Cmd-V	In	OBJ-02	Ctrl+Alt+P	same	test	-	GNOME key (D-022)
-PS-0923	Keys: Objects	Define the text as a placeholder	Ctrl-Option-Cmd-T	In	INT-04	Arrange tab > Placeholder	differs	code	B-128	No key; the command is a menu of the Arrange tab
+PS-0923	Keys: Objects	Define the text as a placeholder	Ctrl-Option-Cmd-T	In	INT-04	Arrange tab > Placeholder	differs	code	B-124	No key; the command is a menu of the Arrange tab
 PS-0924	Keys: Objects	Define the image or the movie as a media placeholder	Ctrl-Option-Cmd-I	In	OBJ-03	Arrange tab > Placeholder > Media	differs	code	B-124	No key
 PS-0925	Keys: Editable shapes	Make the shape editable	double click the border of the shape	In	OBJ-10	Arrange > Make Editable	differs	code	B-124	The double click was not probed; the command is in the Arrange menu
 PS-0926	Keys: Editable shapes	Draw with the Pen	Option-Shift-Cmd-P	In	OBJ-09	Insert > Shape > Pen	differs	code	B-124	No key
@@ -1192,8 +1192,8 @@ PS-1163	Menu state with a shape selected: Format > Shapes and Lines	Make Bézier
 PS-1164	Menu state with a shape selected: Format > Shapes and Lines	Change Line Type (off: only for a connection line)	-	In	OBJ-31 W115	-	absent	screen	B-124	-
 PS-1165	Menu state with a shape selected: Format > Advanced	Create Shape Style (on; the title follows the selection)	-	In	STY-03 PXV-10 W081	Style tab > Style Commands > New Style from Selection	same	screen	-	Seen on 16 December: the action new-object-style is on with a shape and off with text
 PS-1166	Menu state with a shape selected: Format > Advanced	Create Page Template from Current Page (off)	-	In	PXV-20 W095	Add Page > Page Templates…	unchecked	none	B-133	The Page Templates dialog of Desk was not opened yet; its action is off in a word processing document
-PS-1167	Menu state with a shape selected: Format > Advanced	Define as Text Placeholder (off for a shape)	Ctrl-Option-Cmd-T	In	INT-04 MOD-08 W024	Arrange tab > Placeholder	differs	screen	B-128	No command or key in Desk; whether the switch shows for a shape was not run
-PS-1168	Menu state with a shape selected: Format > Advanced	Define as Media Placeholder (off for a shape)	Ctrl-Option-Cmd-I	In	INT-04 MOD-09 W024	Arrange tab > Placeholder	differs	screen	B-128	No command or key in Desk
+PS-1167	Menu state with a shape selected: Format > Advanced	Define as Text Placeholder (off for a shape)	Ctrl-Option-Cmd-T	In	INT-04 MOD-08 W024	Arrange tab > Placeholder	differs	screen	B-124	No command or key in Desk; whether the switch shows for a shape was not run
+PS-1168	Menu state with a shape selected: Format > Advanced	Define as Media Placeholder (off for a shape)	Ctrl-Option-Cmd-I	In	INT-04 MOD-09 W024	Arrange tab > Placeholder	differs	screen	B-124	No command or key in Desk
 PS-1169	Menu state with a shape selected: Format > Advanced	Set as Default Text Box Appearance (off for a shape)	-	In	PXV-10 W081 PXV-62	Search Commands > Set as Default Text Box Appearance	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-1170	Menu state with a shape selected: Format	Copy Style (on)	Option-Cmd-C	In	STY-08 W076	Search Commands > Copy Paragraph Style, Copy Character Style	differs	screen	B-126	Two commands of text in Desk; a shape has none (see the row of the Style tab)
 PS-1171	Menu state with a shape selected: Format	Paste Style (off: no style was copied)	Option-Cmd-V	In	STY-08 W076	Search Commands > Paste Style (Ctrl+Alt+V)	same	screen	-	Seen on 16 December: the action is off until a style is copied
@@ -1215,8 +1215,8 @@ PS-1186	Menu state with a word selected: Format > Add Link	Email (on)	-	In	EST-2
 PS-1187	Menu state with a word selected: Format > Add Link	Phone Number (on)	-	In	EST-25 W102	Insert > Hyperlink	unchecked	none	B-133	The link popover of Desk was not opened yet
 PS-1188	Menu state with a word selected: Format > Add Link	Bookmark (on)	-	In	EST-25 W102	Insert > Hyperlink	unchecked	none	B-133	The link popover of Desk was not opened yet
 PS-1189	Menu state with a word selected: Format > Advanced	Create Style (off)	-	In	STY-03 W080	Style tab > Style Commands > New Style from Selection	same	code	-	Read on the Mac on 20 December 2026: Create Style of Format > Advanced makes the style of an object alone. It reads Create Shape Style and is on with a shape, and is off with text or nothing selected; a style of text is made with the + of the style popovers. Desk's New Style from Selection of the Style tab of an object is off without an object (format_actions.rs)
-PS-1190	Menu state with a word selected: Format > Advanced	Define as Text Placeholder (on)	Ctrl-Option-Cmd-T	In	INT-04 MOD-08 W024	Arrange tab > Placeholder	differs	screen	B-128	No command or key in Desk, and the Arrange tab shows for an object only
-PS-1191	Menu state with a word selected: Format > Advanced	Define as Media Placeholder (off for text)	Ctrl-Option-Cmd-I	In	INT-04 MOD-09 W024	Arrange tab > Placeholder	differs	screen	B-128	No command or key in Desk
+PS-1190	Menu state with a word selected: Format > Advanced	Define as Text Placeholder (on)	Ctrl-Option-Cmd-T	In	INT-04 MOD-08 W024	Arrange tab > Placeholder	differs	screen	B-124	No command or key in Desk, and the Arrange tab shows for an object only
+PS-1191	Menu state with a word selected: Format > Advanced	Define as Media Placeholder (off for text)	Ctrl-Option-Cmd-I	In	INT-04 MOD-09 W024	Arrange tab > Placeholder	differs	screen	B-124	No command or key in Desk
 PS-1192	Menu state with a word selected: Format > Advanced	Set as Default Text Box Appearance (off for text)	-	In	PXV-10 W081	Search Commands > Set as Default Text Box Appearance	same	screen	-	Seen on 16 December: the action is off with text selected
 PS-1193	Menu state with the pointer in the text: Pages	Show All (off: no app is hidden)	-	NA	-	-	n/a	rule	-	The row of the menu says why
 PS-1194	Menu state with the pointer in the text: File	Activity Settings… (off: the document is not shared)	-	Out	W158	-	out	rule	-	The row of the menu says why
@@ -1338,8 +1338,8 @@ PS-1309	Menu state with the pointer in the text: Arrange > Section Layouts	Move 
 PS-1310	Menu state with the pointer in the text: View	Edit Page Templates (off: only in a page layout document)	Shift-Cmd-E	In	PXV-20 W095	View > Edit Page Templates	same	screen	-	Seen on 16 December: the action is off, and Search Commands leaves it out
 PS-1311	Menu state with the pointer in the text: View	Show Activity Pane (off: the document is not shared)	-	Out	W158	-	out	rule	-	The row of the menu says why
 PS-1312	Menu state with the pointer in the text: View	Hide Participant Cursors (off: the document is not shared)	-	Out	W158	-	out	rule	-	The row of the menu says why
-PS-1313	Menu state with the pointer in the text: View > Inspector	Show Next Inspector Tab (off)	Ctrl-`	In	INT-13 W004	-	absent	screen	B-128	No command of Desk to turn off
-PS-1314	Menu state with the pointer in the text: View > Inspector	Show Previous Inspector Tab (off)	Ctrl-Shift-`	In	INT-13 W004	-	absent	screen	B-128	No command of Desk to turn off
+PS-1313	Menu state with the pointer in the text: View > Inspector	Show Next Inspector Tab (off)	Ctrl-`	In	INT-13 W004	Next tab of the Inspector	differs	code	B-262	Desk turns the command off while the Inspector is hidden; read on the Mac which state of Pages turned it off here
+PS-1314	Menu state with the pointer in the text: View > Inspector	Show Previous Inspector Tab (off)	Ctrl-Shift-`	In	INT-13 W004	Previous tab of the Inspector	differs	code	B-262	See Show Next Inspector Tab
 PS-1315	Menu state with the pointer in the text: View > Guides	Clear All Guides on Page (off: the page has no guides)	-	In	OBJ-28 W124	-	absent	screen	B-124	No command of Desk to turn off
 PS-1316	Menu state with the pointer in the text: View > Comments & Changes	Show Next Comment or Change (off: the document has no comments)	Option-Cmd-K	In	REV-04 W148 W150 PXV-62	Insert > Next Comment	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-1317	Menu state with the pointer in the text: View > Comments & Changes	Show Previous Comment or Change (off: the document has no comments)	Option-Shift-Cmd-K	In	REV-04 W148 W150 PXV-62	Insert > Previous Comment	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
@@ -1347,14 +1347,14 @@ PS-1318	Menu state with the pointer in the text: View > Go To	Next Page (off: th
 PS-1319	Menu state with the pointer in the text: View > Go To	Previous Page (off: the document has one page)	-	In	INT-19 W047 PXV-62	View > Previous Page	differs	screen	B-135	Seen on 16 December: the action is on in a document of one page, where Pages turns the item off
 PS-1320	Menu state with the pointer in the text: View > Go To	First Page (off: the document has one page)	-	In	INT-19 W047 PXV-62	View > First Page	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-1321	Menu state with the pointer in the text: View > Go To	Last Page (off: the document has one page)	-	In	INT-19 W047 PXV-62	View > Last Page	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
-PS-1322	Menu state with the pointer in the text: View > Go To	Page… (off: the document has one page)	Ctrl-Cmd-G	In	INT-19 W047 PXV-62	View > Go to Page	differs	screen	B-135	Seen on 16 December: the action is on in a document of one page, where Pages turns the item off
+PS-1322	Menu state with the pointer in the text: View > Go To	Page… (off: the document has one page)	Ctrl-Cmd-G	In	INT-19 W047 PXV-62	View > Go to Page	same	test	-	The rule of the command turns it off as Pages does (B-128 AC-6)
 PS-1323	Menu state with the pointer in the text: View > Zoom	Zoom to Selection (off: no selection)	Shift-Cmd-0	In	INT-07 W038	View > Zoom > Zoom to Selection	differs	screen	B-135	The command stays on with nothing selected, and rings the bell
 PS-1324	Menu state with the pointer in the text: Window	Remove Window from Set (off)	-	NA	-	-	n/a	rule	-	Window management of macOS; GNOME Shell does it
 PS-1325	Menu state with the pointer in the text: Window	Show Previous Tab (off: the window has one tab)	Ctrl-Shift-Tab	In	GNM-01 W013	Ctrl+Page Up	same	test	-	A key of the tab bar of Libadwaita and not a menu item, so there is no state to show
 PS-1326	Menu state with the pointer in the text: Window	Show Next Tab (off: the window has one tab)	Ctrl-Tab	In	GNM-01 W013	Ctrl+Page Down	same	test	-	A key of the tab bar of Libadwaita and not a menu item, so there is no state to show
-PS-1327	Menu state with the pointer in the text: Window	Move Tab to New Window (off: the window has one tab)	-	In	GNM-01 W013	-	absent	code	B-128	Code (tabs.rs): the tab bar of Libadwaita lets a tab go out of the window only when the app makes the window for it (create-window), and Desk makes none
-PS-1328	View > Inspector	Show Next Inspector Tab	Ctrl-`	In	INT-13 W004	-	absent	code	B-128	Code: no command or key moves between the tabs of the pane; Tab and the arrows of GTK reach them
-PS-1329	View > Inspector	Show Previous Inspector Tab	Ctrl-Shift-`	In	INT-13 W004	-	absent	code	B-128	Code: see Show Next Inspector Tab
+PS-1327	Menu state with the pointer in the text: Window	Move Tab to New Window (off: the window has one tab)	-	In	GNM-01 W013	Move Tab to New Window	same	test	-	-
+PS-1328	View > Inspector	Show Next Inspector Tab	Ctrl-`	In	INT-13 W004	Ctrl+` or Ctrl+Alt+Page Down	same	test	-	-
+PS-1329	View > Inspector	Show Previous Inspector Tab	Ctrl-Shift-`	In	INT-13 W004	Ctrl+Shift+` or Ctrl+Alt+Page Up	same	test	-	-
 PS-1330	View > Guides	Hide Guides (reads Show Guides while they are hidden)	-	In	OBJ-28 W124	-	absent	code	B-124	Code: Desk has the guides dragged out of the rulers, and no command hides them
 PS-1331	View > Guides	Hide Page Template Guides (reads Show Page Template Guides while they are hidden)	-	In	OBJ-28 PXV-20 W124	-	absent	code	B-124	Code: no command of Desk hides the guides of a page template
 PS-1332	View > Guides	Clear All Guides on Page	-	In	OBJ-28 W124	-	absent	code	B-124	Code: a guide leaves when it is dragged off the page; no command clears them all

@@ -266,7 +266,12 @@ the Mac on 2026-11-16. Where the two agree, the table gives one column.
 | Styles in the sidebar | ⇧⌘T in '09 (styles drawer); in 15.4, the comments pane | Ctrl+Shift+T | 2 | Kept as approved on 2026-11-15 |
 | Paragraph styles | F1 to F8 in '09 | Ctrl+1 to Ctrl+8 | 3 | GNOME reserves F1, F9 and F10 |
 | Duplicate, Lock, Group, Ungroup | ⌘D, ⌘L, ⌥⌘G, ⌥⇧⌘G | Ctrl+D, Ctrl+L, Ctrl+Alt+G, Ctrl+Shift+Alt+G | 2 | |
-| Bring to front, send to back | ⇧⌘F, ⇧⌘B | Ctrl+Shift+] and Ctrl+Shift+[ | 3 | What Desk Writer already uses. One layer at a time: Ctrl+] and Ctrl+[ |
+| Bring to front, send to back | ⇧⌘F, ⇧⌘B | Ctrl+Shift+] and Ctrl+Shift+[ | 3 | What Desk Writer already uses. One layer at a time: Ctrl+] and Ctrl+[. On text, the same keys align it, as the keyboard sends the same symbol (D-102) |
+| Page thumbnails, presenter notes | ⌥⌘P, ⇧⌘P in 16.0 | Ctrl+Shift+P | 3 | Page thumbnails in Writer and the notes in Slides. Ctrl+Alt+P is already Choose |
+| Go to page, go to slide | ⌃⌘G in 16.0 | Ctrl+Shift+J | 3 | Ctrl+Alt+G is already Group |
+| Next and previous tab of the Inspector | ⌃` and ⌃⇧` in 16.0 | Ctrl+` and Ctrl+Shift+`, or Ctrl+Alt+PageDown and Ctrl+Alt+PageUp | 2 | The first is a dead key on the Brazilian keyboard |
+| Zoom to selection, fit slide | ⇧⌘0 and ⌥⌘0 in 16.0 | Ctrl+Shift+0 and Ctrl+Alt+0 | 2 | Fit slide in Slides |
+| Previous, next, first and last slide | PageUp, PageDown, Home and End | The same | 2 | With no text being edited; also in a page layout document of Writer |
 | Search results in the sidebar | ⌥⌘F in '09; gone in 15.4 | Ctrl+Alt+F | 2 | |
 | Mask | ⇧⌘M | Ctrl+Shift+M | 2 | |
 | Search commands | ⇧⌘? (search of the Help menu) | Ctrl+/ | 3 | In GTK text fields, Ctrl+/ selects all. In GTK 4.24.1 the shortcut of the app wins, and select all stays on Ctrl+A |

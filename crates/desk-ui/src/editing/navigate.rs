@@ -6,6 +6,7 @@
 //! window do (INT-19).
 
 use desk_model::{Document, Field};
+use gtk::gdk;
 
 use super::{Selection, Spot, TextEditor};
 
@@ -167,6 +168,30 @@ impl TextEditor {
         }
     }
 
+    /// Page Up and Page Down go to the page before and the next one, and
+    /// Home and End to the first and the last, where the pages have no text
+    /// of their own for the cursor to move in: on slides, and in a page
+    /// layout document. Whether it was one of these keys.
+    pub(super) fn page_key(&self, key: gdk::Key, modifiers: gdk::ModifierType) -> bool {
+        let held = gdk::ModifierType::SHIFT_MASK
+            | gdk::ModifierType::CONTROL_MASK
+            | gdk::ModifierType::ALT_MASK;
+        if modifiers.intersects(held) || !self.is_page_layout() || self.story().is_some() {
+            return false;
+        }
+        let page = self.cursor_page().unwrap_or(0);
+        let last = self.pages().len().saturating_sub(1);
+        let target = match key {
+            gdk::Key::Page_Up | gdk::Key::KP_Page_Up => page.saturating_sub(1),
+            gdk::Key::Page_Down | gdk::Key::KP_Page_Down => (page + 1).min(last),
+            gdk::Key::Home | gdk::Key::KP_Home => 0,
+            gdk::Key::End | gdk::Key::KP_End => last,
+            _ => return false,
+        };
+        self.go_to_page(target);
+        true
+    }
+
     /// How many pages the document has, as laid out now.
     pub fn page_count(&self) -> u32 {
         u32::try_from(self.view.page_count()).unwrap_or(u32::MAX)
@@ -176,6 +201,11 @@ impl TextEditor {
     /// (Go to Page).
     pub fn go_to_page(&self, page: usize) {
         self.leave_story(None);
+        // Without text in the body, the page of the object selected is the
+        // one in use, and the next step would start from it again.
+        if self.is_page_layout() && self.has_selected_objects() {
+            self.select_objects(Vec::new());
+        }
         if let Some((start, _)) = self.page_text_range(page) {
             self.select(Selection::cursor(start));
         }

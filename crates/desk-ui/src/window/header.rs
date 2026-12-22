@@ -456,6 +456,21 @@ pub(super) fn more_commands(opens: bool) -> gio::Menu {
     menu.append_item(&commands::item("win.close"));
     menu.append_item(&commands::item("window.close"));
     menu.append_item(&commands::item("app.close-all"));
+    menu.append_item(&commands::item("win.move-tab"));
+    menu.append_item(&commands::item("win.merge-windows"));
+    menu
+}
+
+/// The context menu of a tab.
+pub(crate) fn tab_menu() -> gio::Menu {
+    let windows = gio::Menu::new();
+    windows.append_item(&commands::item("win.move-tab"));
+    windows.append_item(&commands::item("win.merge-windows"));
+    let close = gio::Menu::new();
+    close.append_item(&commands::item("win.close"));
+    let menu = gio::Menu::new();
+    menu.append_section(None, &windows);
+    menu.append_section(None, &close);
     menu
 }
 

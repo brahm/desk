@@ -76,7 +76,7 @@ pub(super) fn commands(
         {
             let target = menu.item_attribute_value(i, "target", None);
             let known = out.iter().any(|c| c.action == action && c.target == target);
-            if !known {
+            if !known && profile.offers(&action, target.as_ref()) {
                 out.push(named(profile, label, path, action, target));
             }
         }
@@ -469,6 +469,41 @@ mod tests {
         assert!(matches(&found[0], "settings"));
         assert!(matches(&found[1], "break page"));
         assert!(!matches(&found[1], "settings"));
+    }
+
+    #[test]
+    fn b152_a_presentation_lists_no_command_of_a_document_of_text() {
+        // KS-0276: the menus the apps share hold commands of Desk Writer.
+        let listed = |container| {
+            let profile = crate::profile::tests::profile("Test", container);
+            let mut found = Vec::new();
+            for menu in [
+                crate::window::edit_menu().upcast::<gio::MenuModel>(),
+                crate::window::arrange_menu().upcast(),
+                crate::format_pane::object_menu().upcast(),
+            ] {
+                commands(&profile, &menu, "Menu", &mut found);
+            }
+            keyed(&profile, &mut found);
+            found.into_iter().map(|c| c.action).collect::<Vec<_>>()
+        };
+        let (writer, slides) = (
+            listed(crate::ContainerKind::Pages),
+            listed(crate::ContainerKind::Slides),
+        );
+        for action in [
+            "win.object-wrap",
+            "win.move-to-master",
+            "win.move-to-page",
+            "win.masters-selectable",
+            "win.save-final",
+            "win.invisibles",
+            "win.screen-view",
+        ] {
+            assert!(writer.iter().any(|a| a == action), "{action}");
+            assert!(!slides.iter().any(|a| a == action), "{action}");
+        }
+        assert!(slides.iter().any(|a| a == "win.align-objects"));
     }
 
     #[test]

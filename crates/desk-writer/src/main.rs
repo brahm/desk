@@ -29,15 +29,25 @@ static PROFILE: Profile = Profile {
     container: ContainerKind::Pages,
     files: Some(&OPENER),
     guide: true,
-    // ⇧⌘H in Pages 15.4 (PXV-19).
-    commands: &[Command::run(
-        "win.insert-highlight",
-        n_("Highlight the selection"),
-        &["<Control><Shift>h"],
-        Section::Container,
-        Needs::Comments,
-    )
-    .when(When::Text)],
+    commands: &[
+        // ⇧⌘H in Pages 15.4 (PXV-19).
+        Command::run(
+            "win.insert-highlight",
+            n_("Highlight the selection"),
+            &["<Control><Shift>h"],
+            Section::Container,
+            Needs::Words,
+        )
+        .when(When::Text),
+        // ⌥⌘P in Pages 16.0. Ctrl+Alt+P inserts a picture in Desk (D-102).
+        Command::run(
+            "win.thumbnails",
+            n_("Page Thumbnails"),
+            &["<Control><Shift>p"],
+            Section::Panes,
+            Needs::Words,
+        ),
+    ],
     levels: &[Level::Format, Level::Document],
     area: None,
     settings: &[

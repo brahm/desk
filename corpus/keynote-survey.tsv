@@ -157,8 +157,8 @@ KS-0120	Slide	Go To > Next Slide	-	In	KINT-11 S047	mapped	done	View > Next Slide
 KS-0121	Slide	Go To > Previous Slide	-	In	KINT-11 S047	mapped	done	View > Previous Slide	same	screen	-	-
 KS-0122	Slide	Go To > First Slide	-	In	KINT-11 S047	mapped	done	View > First Slide	same	screen	-	-
 KS-0123	Slide	Go To > Last Slide	-	In	KINT-11 S047	mapped	done	View > Last Slide	same	screen	-	-
-KS-0124	Slide	Go To > Slide…	Ctrl-Cmd-G	In	KINT-11 S047	differs	done	-	absent	screen	B-152 B-155	Desk Slides has no command that asks for the number of a slide
-KS-0125	Format	Font > Show Fonts	Cmd-T	In	KINT-15 S007	mapped	B1	Fonts…, in Search Commands; the Font Family button of the Text tab	moved	screen	B-152	Ctrl+T opens a document in GNOME (D-022)
+KS-0124	Slide	Go To > Slide…	Ctrl-Cmd-G	In	KINT-11 S047	differs	done	Ctrl+Shift+J; View > Go to Slide	same	test	-	Ctrl+Alt+G is Group in Desk (D-102)
+KS-0125	Format	Font > Show Fonts	Cmd-T	In	KINT-15 S007	mapped	B1	Fonts…, in Search Commands; the Font Family button of the Text tab	moved	screen	-	Ctrl+T opens a document in GNOME (D-022)
 KS-0126	Format	Font > Bold	Cmd-B	In	KTXT-02 S064	mapped	C3	Text tab > Style > Bold (Ctrl+B)	planned	rule	-	-
 KS-0127	Format	Font > Italic	Cmd-I	In	KTXT-02 S064	mapped	C3	Text tab > Style > Italic (Ctrl+I)	planned	rule	-	-
 KS-0128	Format	Font > Underline	Cmd-U	In	KTXT-02 S064	mapped	C3	Text tab > Style > Underline (Ctrl+U)	planned	rule	-	-
@@ -237,16 +237,16 @@ KS-0200	Arrange	Ungroup	Option-Shift-Cmd-G	In	KOBJ-04 S111	mapped	C2	Arrange > U
 KS-0201	View	Show Tab Bar	-	In	KINT-05 KGNM-01 S013	mapped	B1	The tab bar shows with two presentations	same	test	-	-
 KS-0202	View	Show All Tabs	-	In	KINT-05 KGNM-01 S013	mapped	B1	The Open Documents button of the header bar	same	screen	-	-
 KS-0203	View	Navigator	-	In	KINT-07 KGNM-13 S036	mapped	done	The switcher of the sidebar > Navigator, and View > Navigator	same	test	-	-
-KS-0204	View	Slide Only	-	In	KINT-10 S038	mapped	done	The Sidebar button of the header bar hides the sidebar (F9)	moved	screen	B-152	-
+KS-0204	View	Slide Only	-	In	KINT-10 S038	mapped	done	The Sidebar button of the header bar hides the sidebar (F9)	moved	screen	-	-
 KS-0205	View	Light Table	-	In	KINT-09 S039	mapped	S1	View > Light Table, with a slider for the size of the slides	planned	rule	-	-
 KS-0206	View	Outline	-	In	KINT-08 KGNM-13 S037	mapped	done	The switcher of the sidebar > Outline, and View > Outline	same	test	-	-
 KS-0207	View	Edit Slide Layouts / Exit Slide Layouts	Shift-Cmd-E	In	KMES-01 KSLD-13 S054	mapped	S1	The switcher of the sidebar > Master Slides shows a page that says No Master Slides	planned	rule	-	-
 KS-0208	View	Inspector > Format	-	In	KINT-14 S004	mapped	B1	Inspector > Format	same	screen	-	-
 KS-0209	View	Inspector > Animate	-	In	KINT-14 S004 S135	mapped	B1 S3	Inspector > Animation shows a page that says No Animations Yet	planned	rule	-	-
-KS-0210	View	Inspector > Document	-	In	KINT-14 S004	mapped	B1	Inspector > Document has the tabs Document, Section, Bookmarks and Info of Desk Writer	differs	screen	B-152	Page margins, paper, headers and footers, footnotes, the table of contents and Mail Merge show in a presentation; the Document tab of Keynote has the theme, the slideshow settings, the presentation type, the slide size and the password
-KS-0211	View	Inspector > Show Next Inspector Tab, Show Previous Inspector Tab	Ctrl-`, Ctrl-Shift-`	In	KINT-14 KGNM-11 S004	mapped	B1	-	absent	screen	B-152	-
+KS-0210	View	Inspector > Document	-	In	KINT-14 S004	mapped	S1 S2 S4	Inspector > Document says what it will hold	planned	rule	-	The theme and the size of the slides are of S1, the audio of S2 and the settings of the slideshow of S4 (S051, S117, S144 to S146)
+KS-0211	View	Inspector > Show Next Inspector Tab, Show Previous Inspector Tab	Ctrl-`, Ctrl-Shift-`	In	KINT-14 KGNM-11 S004	mapped	B1	Ctrl+` or Ctrl+Alt+Page Down, and with Shift or Page Up the one before	same	test	-	-
 KS-0212	View	Inspector > Hide Inspector	Option-Cmd-I	In	KINT-14 S004	mapped	B1	The Inspector button (Ctrl+Alt+I)	same	screen	-	-
-KS-0213	View	Show Presenter Notes / Hide Presenter Notes	Shift-Cmd-P	In	KSLD-15 KGNM-14 S042	mapped	done	View > Presenter Notes	differs	screen	B-152	No key in Desk Slides; the notes show under the slide and a test moves them with their slide
+KS-0213	View	Show Presenter Notes / Hide Presenter Notes	Shift-Cmd-P	In	KSLD-15 KGNM-14 S042	mapped	done	Ctrl+Shift+P; View > Presenter Notes	same	test	-	-
 KS-0214	View	Show Object List / Hide Object List	Shift-Cmd-L	In	KXVI-09 S040	added	S1	-	planned	rule	-	-
 KS-0215	View	Show Rulers	Cmd-R	In	KOBJ-04 S045	mapped	C2	View > Ruler (Ctrl+R)	planned	rule	-	-
 KS-0216	View	Guides > Show Guides / Hide Guides	-	In	KOBJ-04 S046	mapped	C2	-	planned	rule	-	-
@@ -258,19 +258,19 @@ KS-0221	View	Comments > Author Color (submenu)	-	In	KXVI-13 S159	added	C3	-	plan
 KS-0222	View	Show Activity Pane	-	Out	S179	-	-	-	out	rule	-	-
 KS-0223	View	Show / Hide Participant Cursors	-	Out	S179	-	-	-	out	rule	-	-
 KS-0224	View	Show Content Hub	-	Out	S006 S199	-	-	-	out	rule	-	-
-KS-0225	View	Show Arrange Tools	-	In	KINT-14 S009	mapped	B1	Arrange, in the context menu of an object and in Search Commands	moved	screen	B-152	The Arrange tab of the Inspector comes with the objects of the slide (S110)
+KS-0225	View	Show Arrange Tools	-	In	KINT-14 S009	mapped	B1	Arrange, in the context menu of an object and in Search Commands	moved	screen	-	The Arrange tab of the Inspector comes with the objects of the slide (S110)
 KS-0226	View	Show Build Order	-	In	KCMP-05 S005 S140	mapped	S3	-	planned	rule	-	-
 KS-0227	View	Show Colors	Shift-Cmd-C	In	KINT-15 S007	mapped	B1	Colors… (Shift+Ctrl+C), in Search Commands	same	test	-	A pop-up on the Text tab of the Inspector, in place of the window of macOS (D-024). It is off with nothing to color, where Keynote opens the window all the same
 KS-0228	View	Show Adjust Image	-	In	KOBJ-01 S008 S097	mapped	B1 C2	The Adjust Image dialog opens from the Image tab of an image	planned	rule	-	-
-KS-0229	View	Show Music Browser	-	In	KINT-15 S006	mapped	B1	The Media button > Music	moved	screen	B-152	-
-KS-0230	View	Show Photo and Video Browser	-	In	KINT-15 S006	mapped	B1	The Media button > Photos and Movies, with Add Folder… and Choose File…	moved	screen	B-152	-
+KS-0229	View	Show Music Browser	-	In	KINT-15 S006	mapped	B1	The Media button > Music	moved	screen	-	-
+KS-0230	View	Show Photo and Video Browser	-	In	KINT-15 S006	mapped	B1	The Media button > Photos and Movies, with Add Folder… and Choose File…	moved	screen	-	-
 KS-0231	View	Show Video Preview	-	In	KXVI-48 S120	added	S2	-	planned	rule	-	Belongs to live video; read in Portuguese on the screen (Mostrar Pré-visualização de Vídeo)
 KS-0232	View	Zoom > Zoom In	Shift-Cmd-.	In	KINT-06 S044	mapped	done	The + of the zoom control (Ctrl++)	same	screen	-	-
 KS-0233	View	Zoom > Zoom Out	Shift-Cmd-,	In	KINT-06 S044	mapped	done	The − of the zoom control (Ctrl+−)	same	screen	-	-
 KS-0234	View	Zoom > Actual Size	Cmd-0	In	KINT-06 S044	mapped	done	View > Zoom > 100% (Ctrl+0)	same	screen	-	-
-KS-0235	View	Zoom > Fit Slide	Option-Cmd-0	In	KINT-06 KVMI-04 S044	mapped	done	View > Zoom > Fit Page	differs	screen	B-152	The names are those of Desk Writer: Fit Width, Fit Page, One Page and Two Pages show for a slide; no key
+KS-0235	View	Zoom > Fit Slide	Option-Cmd-0	In	KINT-06 KVMI-04 S044	mapped	done	Ctrl+Alt+0; View > Zoom > Fit Slide	same	test	-	-
 KS-0236	View	Zoom > Auto-Center	-	In	KINT-06 KXVI-10 S041	added	S1	View > Zoom > Auto-Center	planned	rule	-	-
-KS-0237	View	Zoom > Zoom to Selection	Shift-Cmd-0	In	KINT-06 S044	mapped	done	View > Zoom > Zoom to Selection	differs	screen	B-152	No key in Desk Slides
+KS-0237	View	Zoom > Zoom to Selection	Shift-Cmd-0	In	KINT-06 S044	mapped	done	Ctrl+Shift+0; View > Zoom > Zoom to Selection	same	test	-	-
 KS-0238	View	Zoom > Zoom to Fit Content	Option-Shift-Cmd-0	In	KXVI-10 S041	added	S1	View > Zoom > Zoom to Fit Content	planned	rule	-	-
 KS-0239	View	Show Warnings	-	In	KINT-16 S010	mapped	B1	View > Document Warnings	same	test	-	-
 KS-0240	View	Show Sync Status	-	Out	S180	-	-	-	out	rule	-	-
@@ -290,10 +290,10 @@ KS-0253	Play	Play Slideshow with Multiple Presenters…	-	Out	S154	-	-	-	out	rul
 KS-0254	Window	Minimize, Zoom, Fill, Center, Move & Resize, Full Screen Tile, Remove Window from Set, Bring All to Front	Cmd-M, Ctrl-Cmd-=, Ctrl-Globe-F, Ctrl-Globe-C	NA	-	-	-	-	n/a	rule	-	Window management of macOS
 KS-0255	Window	Show Previous Tab	Ctrl-Shift-Tab	In	KGNM-11 S013	mapped	B1	Ctrl+Page Up, listed in Keyboard Shortcuts	same	test	-	-
 KS-0256	Window	Show Next Tab	Ctrl-Tab	In	KGNM-11 S013	mapped	B1	Ctrl+Page Down, listed in Keyboard Shortcuts	same	test	-	-
-KS-0257	Window	Move Tab to New Window	-	In	KGNM-01 S013	mapped	B1	-	absent	screen	B-152	-
-KS-0258	Window	Merge All Windows	-	In	KGNM-01 S013	mapped	B1	-	absent	screen	B-152	-
-KS-0259	Window	The list of the open windows	-	In	KGNM-01 S013	mapped	B1	The Open Documents button shows the tabs of the window	moved	screen	B-152	-
-KS-0260	Help	Search	-	In	KGNM-10 S001	mapped	B1	Main Menu > Search Commands… (Ctrl+/)	moved	screen	B-152	-
+KS-0257	Window	Move Tab to New Window	-	In	KGNM-01 S013	mapped	B1	Search Commands and the context menu of the tab > Move Tab to New Window	same	test	-	Out of the main menu, as its approved mockup draws it (D-102)
+KS-0258	Window	Merge All Windows	-	In	KGNM-01 S013	mapped	B1	Search Commands and the context menu of the tab > Merge All Windows	same	test	-	Out of the main menu, as its approved mockup draws it (D-102)
+KS-0259	Window	The list of the open windows	-	In	KGNM-01 S013	mapped	B1	The Open Documents button shows the tabs of the window	moved	screen	-	-
+KS-0260	Help	Search	-	In	KGNM-10 S001	mapped	B1	Main Menu > Search Commands… (Ctrl+/)	moved	screen	-	-
 KS-0261	Help	Keynote Help	-	In	KINT-18 S001	mapped	B1	-	absent	code	B-154	Desk Slides has no guide yet, so the main menu has no Help
 KS-0262	Help	Keyboard Shortcuts	-	In	KINT-17 S001	mapped	B1	Main Menu > Keyboard Shortcuts (Ctrl+?)	same	screen	-	-
 KS-0263	Help	Formulas and Functions Help	-	In	KTAB-10 KINT-18 S126	mapped	C4	-	planned	rule	-	-
@@ -309,7 +309,7 @@ KS-0272	Menus: by selection	Nothing selected: in Play, Play Recorded Slideshow, 
 KS-0273	Menus: by selection	While a slideshow plays in a window, Hide Presenter Display in Window alone is active in Play	-	In	KXVI-64 S148	added	S4	-	planned	rule	-	-
 KS-0274	Menus: by selection	In the slide layouts, Show Object List and Show Presenter Notes are inactive, and Edit Slide Layouts reads Exit Slide Layouts	-	In	KMES-01 S054	mapped	S1	-	planned	rule	-	-
 KS-0275	Menus: by selection	The state of the menus with a text, a shape, an image, a table cell, a chart, a movie and a line selected, and the Option form of each item	-	In	KGNM-10 S001 S048	mapped	B1 S1	-	same	test	-	Read on the Mac on 20 December 2026, in Portuguese, for a line, a shape, text in a box, a table cell, a chart, an image and nothing selected (KS-1400 to KS-1406). A movie was read on 21 December 2026 (KS-1410), and the Option form follows D-062. The items Desk Slides has follow these readings (b247_the_menus_of_desk_slides_turn_on_and_off_as_keynote_does), and Paste with a movie was read again with a known clipboard (B-250)
-KS-0276	Menus: by selection	No menu of Keynote has the commands of a text document	-	In	KGNM-10 S001	mapped	B1	Search Commands of Desk Slides lists Wrap, Move to Section Master, Move to Page, Make Master Objects Selectable, One Page, Two Pages, Fit Width, Fit Page, Add Linked Text Box, Invisibles and Save a Copy as Final…, which are of Desk Writer	differs	screen	B-152	B-002 checks what Desk Slides inherits from Desk Writer; these commands do nothing on a slide
+KS-0276	Menus: by selection	No menu of Keynote has the commands of a text document	-	In	KGNM-10 S001	mapped	B1	Search Commands of Desk Slides lists the commands of a presentation alone	same	test	-	-
 KS-0277	Format: slide	Slide Layout: a thumbnail with the name of the layout, which opens the chooser of the layouts of the theme	-	In	KSLD-10 S055	mapped	S1	Inspector > Format > Slide > Master Slide, a row that says Blank and does nothing yet	planned	rule	-	-
 KS-0278	Format: slide	Appearance: Title, Body, Slide Number	-	In	KSLD-11 KSLD-08 S056 S050	mapped	S1	-	planned	rule	-	-
 KS-0279	Format: slide	Background: the tabs Standard and Dynamic	-	In	KSLD-12 KXVI-15 S052 S053	added	S1	Inspector > Format > Slide > Slide Background, a row that says None and does nothing yet	planned	rule	-	-
@@ -645,7 +645,7 @@ KS-0608	Animate: Build Order	Start, with On Click, After Transition for the firs
 KS-0609	Animate: Build Order	Delay, active when the start is automatic, and Preview	-	In	KCMP-06 S140	mapped	S3	-	planned	rule	-	-
 KS-0610	Animate: Build Order	The rows of the window have no context menu	-	In	KCMP-05 S005 S140	mapped	S3	-	planned	rule	-	-
 KS-0611	Animate: Build Order	The window leaves the screen when Keynote is not in front	-	NA	S005	-	-	-	n/a	rule	-	A floating panel of macOS; in Desk the build order is in the Inspector (D-008)
-KS-0612	Document: Document	The tabs Document and Audio	-	In	KINT-14 S004	mapped	B1	Inspector > Document has the tabs Document, Section, Bookmarks and Info of Desk Writer	differs	screen	B-152	None of the controls of this sidebar is in Desk Slides yet, and those of a text document show in their place
+KS-0612	Document: Document	The tabs Document and Audio	-	In	KINT-14 S004	mapped	S1 S2 S4	Inspector > Document says what it will hold	planned	rule	-	The theme and the size of the slides are of S1, the audio of S2 and the settings of the slideshow of S4 (S051, S117, S144 to S146)
 KS-0613	Document: Document	Theme: the thumbnail and the name of the theme, and Change Theme	-	In	KSLD-09 KINT-02 S021	mapped	S1	-	planned	rule	-	-
 KS-0614	Document: Document	Slideshow Settings: Automatically play upon open	-	In	KAPR-03 S145	mapped	S4	-	planned	rule	-	-
 KS-0615	Document: Document	Slideshow Settings: Loop slideshow, with the hint Press the Esc key to exit	-	In	KAPR-03 S145	mapped	S4	-	planned	rule	-	-
@@ -658,10 +658,10 @@ KS-0621	Document: Audio	Record Slideshow: it reads No Recordings, with Record…
 KS-0622	Document: Audio	Soundtrack: the menu Play Once, inactive with no audio	-	In	KOBJ-07 S116	mapped	S2	-	planned	rule	-	The other values of the menu were not listed; the guide of 15.4 has Off, Play Once and Loop
 KS-0623	Document: Audio	Soundtrack: the list Add Audio Files, a play button, the volume and a + button	-	In	KOBJ-07 S116	mapped	S2	-	planned	rule	-	-
 KS-0624	Toolbar	The default set: View, Play, Add Slide, Generate Slides, Generate Notes, Content Hub, Table, Chart, Text, Shape, Media, Comment, Zoom, Share, and Format, Animate and Document	-	In	KINT-12 S002	mapped	B1	Header bar: Sidebar, Insert, Table, Chart, Text Box, Shape, Media, Comment, the title, Open Documents, Play, Find, Inspector, Main Menu	by decision	rule	-	The header bar of GNOME (KINT-12, KGNM-10); the three of AI and the Content Hub are out of scope
-KS-0625	Toolbar	View: Navigator, Slide Only, Light Table, Outline	-	In	KINT-05 KGNM-10 KGNM-13 S002	mapped	B1	The switcher of the sidebar and Main Menu > View	moved	screen	B-152	-
+KS-0625	Toolbar	View: Navigator, Slide Only, Light Table, Outline	-	In	KINT-05 KGNM-10 KGNM-13 S002	mapped	B1	The switcher of the sidebar and Main Menu > View	moved	screen	-	-
 KS-0626	Toolbar	View: Edit Slide Layouts	-	In	KMES-01 S054	mapped	S1	-	planned	rule	-	-
 KS-0627	Toolbar	View: Show Presenter Notes, Show Object List, Show Find & Replace, Show Rulers, Show Comments	-	In	KINT-05 KXVI-09 S002 S040	added	B1 S1	Main Menu > View has Presenter Notes and Ruler; the Find button; the switcher of the sidebar > Comments	planned	rule	-	-
-KS-0628	Toolbar	Zoom: 25%, 50%, 75%, 100%, 125%, 150%, 200%, 300%, 400%, Fit Slide and Auto-Center	-	In	KINT-06 KGNM-14 S044	mapped	done	The zoom control over the corner of the slide and View > Zoom, with the same nine sizes	moved	screen	B-152	-
+KS-0628	Toolbar	Zoom: 25%, 50%, 75%, 100%, 125%, 150%, 200%, 300%, 400%, Fit Slide and Auto-Center	-	In	KINT-06 KGNM-14 S044	mapped	done	The zoom control over the corner of the slide and View > Zoom, with the same nine sizes	moved	screen	-	-
 KS-0629	Toolbar	Play	-	In	KAPR-05 S147	mapped	S4	The Play button of the header bar, inactive	planned	rule	-	-
 KS-0630	Toolbar	Add Slide: a popover with the 17 layouts of the theme	-	In	KSLD-01 KINT-03 S048 S054	mapped	S1	The + of the sidebar > Blank Slide	planned	rule	-	-
 KS-0631	Toolbar	Generate Slides, Generate Notes, Clean Up, Generate Image, Generate Shape, Super Resolution	-	Out	S019 S043 S062 S099	-	-	-	out	rule	-	AI of Apple Creator Studio (D-004)
@@ -684,7 +684,7 @@ KS-0647	Customize Toolbar	Items of arranging: Forward, Backward, Front, Back, Fl
 KS-0648	Customize Toolbar	Items of text and style: Bigger, Smaller, Superscript, Subscript, Decrease Indent, Increase Indent, Copy Style, Paste Style, Fonts, Link	-	In	KINT-12 S002	mapped	B1	-	by decision	rule	-	The header bar of GNOME is not customized (KINT-12, D-022)
 KS-0649	Customize Toolbar	Other items: Adjust Image, Find, Print, Colors, Space, Flexible Space	-	In	KINT-12 S002	mapped	B1	-	by decision	rule	-	The header bar of GNOME is not customized (KINT-12, D-022)
 KS-0650	Customize Toolbar	Items of AI or of the subscription: Content Hub, Generate Slides, Generate Notes, Clean Up, Generate Image, Generate Shape, Super Resolution, Writing Tools, Share	-	Out	S006 S019 S043 S062 S099 S165 S179	-	-	-	out	rule	-	The header bar of GNOME is not customized (KINT-12, D-022)
-KS-0651	Views	Navigator: thumbnails on the left, each with its number, a mark of builds and a folded corner for a transition	-	In	KINT-07 S036	mapped	done	Sidebar > Navigator: the thumbnail and the number of each slide	differs	screen	B-152	No mark of builds or of a transition yet, since Desk Slides has neither; a drag moves a slide and Ctrl copies it
+KS-0651	Views	Navigator: thumbnails on the left, each with its number, a mark of builds and a folded corner for a transition	-	In	KINT-07 S036	mapped	S3	Sidebar > Navigator: the thumbnail and the number of each slide	planned	rule	-	The marks come with the builds and the transitions; the thumbnails, their numbers and the drag are built
 KS-0652	Views	Navigator: slides indented in groups, with a triangle that collapses a group	-	In	KSLD-04 S048	mapped	S1	-	planned	rule	-	-
 KS-0653	Views	Slide Only: the slide with no sidebar	-	In	KINT-10 S038	mapped	done	The Sidebar button hides the sidebar (F9)	same	screen	-	-
 KS-0654	Views	Light Table: a grid of thumbnails with their numbers	-	In	KINT-09 S039	mapped	S1	View > Light Table: the grid, and a slider for the size of the slides	planned	rule	-	-
@@ -1064,9 +1064,9 @@ KS-1027	Keys: General	Enter full-screen view	Ctrl-Cmd-F	In	KINT-10 S012	mapped	B
 KS-1028	Keys: General	Zoom in	Shift-Cmd-Right Angle Bracket (>)	In	KINT-06 S044	mapped	done	Ctrl++	same	screen	-	-
 KS-1029	Keys: General	Zoom out	Shift-Cmd-Left Angle Bracket (<)	In	KINT-06 S044	mapped	done	Ctrl+−	same	screen	-	-
 KS-1030	Keys: General	Show the Settings window	Cmd-Comma (,)	In	KGNM-11 S015	mapped	S4	Ctrl+,	planned	rule	-	-
-KS-1031	Keys: General	Zoom to selection	Shift-Cmd-0	In	KINT-06 S044	mapped	done	View > Zoom > Zoom to Selection	differs	screen	B-152	No key in Desk Slides
+KS-1031	Keys: General	Zoom to selection	Shift-Cmd-0	In	KINT-06 S044	mapped	done	Ctrl+Shift+0; View > Zoom > Zoom to Selection	same	test	-	-
 KS-1032	Keys: General	Zoom to fit content (including objects on the extended canvas) in the window	Option-Shift-Cmd-0	In	KXVI-10 S041	added	S1	View > Zoom > Zoom to Fit Content	planned	rule	-	-
-KS-1033	Keys: General	Fit slide in the window	Option-Cmd-0	In	KVMI-04 KINT-06 S044	mapped	done	View > Zoom > Fit Page	differs	screen	B-152	No key in Desk Slides, and the name is that of Desk Writer
+KS-1033	Keys: General	Fit slide in the window	Option-Cmd-0	In	KVMI-04 KINT-06 S044	mapped	done	Ctrl+Alt+0; View > Zoom > Fit Slide	same	test	-	-
 KS-1034	Keys: General	Return to actual size	Cmd-0	In	KINT-06 S044	mapped	done	Ctrl+0	same	screen	-	-
 KS-1035	Keys: General	Show the presentation rulers	Cmd-R	In	KOBJ-04 S045	mapped	C2	Ctrl+R	planned	rule	-	-
 KS-1036	Keys: General	Choose a file to insert	Shift-Cmd-V	In	KOBJ-01 S095	mapped	C2	Ctrl+Alt+P	planned	rule	-	-
@@ -1078,8 +1078,8 @@ KS-1041	Keys: General	Hide or show inspector sidebars	Option-Cmd-I	In	KINT-14 S0
 KS-1042	Keys: General	Hide or show the object list	Shift-Cmd-L	In	KXVI-09 S040	added	S1	-	planned	rule	-	-
 KS-1043	Keys: General	Select all object types in the object list filter menu	Cmd-A	In	KXVI-09 S040	added	S1	-	planned	rule	-	-
 KS-1044	Keys: General	Deselect all object types in the object list filter menu	Shift-Cmd-A	In	KXVI-09 S040	added	S1	-	planned	rule	-	-
-KS-1045	Keys: General	Open the next tab in the sidebar	Ctrl-Grave (`)	In	KINT-14 KGNM-11 S004	mapped	B1	-	absent	screen	B-152	-
-KS-1046	Keys: General	Open the previous tab in the sidebar	Shift-Ctrl-Grave (`)	In	KINT-14 KGNM-11 S004	mapped	B1	-	absent	screen	B-152	-
+KS-1045	Keys: General	Open the next tab in the sidebar	Ctrl-Grave (`)	In	KINT-14 KGNM-11 S004	mapped	B1	Ctrl+` or Ctrl+Alt+Page Down	same	test	-	-
+KS-1046	Keys: General	Open the previous tab in the sidebar	Shift-Ctrl-Grave (`)	In	KINT-14 KGNM-11 S004	mapped	B1	Ctrl+Shift+` or Ctrl+Alt+Page Up	same	test	-	-
 KS-1047	Keys: General	Enter or exit Edit Slide Layouts view	Shift-Cmd-E	In	KMES-01 S054	mapped	S1	-	planned	rule	-	-
 KS-1048	Keys: General	Add a new slide layout (from Edit Slide Layouts view)	Shift-Cmd-N	In	KMES-03 S054	mapped	S1	-	planned	rule	-	-
 KS-1049	Keys: General	Hide Keynote	Cmd-H	NA	-	-	-	-	n/a	rule	-	Window management of macOS
@@ -1107,11 +1107,11 @@ KS-1070	Keys: Moving in text	Jump to a selection in a presentation	Cmd-J	In	KTXT
 KS-1071	Keys: Moving in text	Scroll to the beginning of the slide	Home or Fn-Up Arrow	In	KTXT-12 S063	mapped	C3	-	planned	rule	-	-
 KS-1072	Keys: Moving in text	Scroll to the end of the slide	End or Fn-Down Arrow	In	KTXT-12 S063	mapped	C3	-	planned	rule	-	-
 KS-1073	Keys: Moving in text	Center the insertion point in the app window	Ctrl-L	In	KTXT-12 S063	mapped	C3	-	planned	rule	-	-
-KS-1074	Keys: Moving in text	Move to the next slide	Fn-Down Arrow or Page Down	In	KINT-11 S047	mapped	done	View > Next Slide	differs	screen	B-152	No key in Desk Slides
-KS-1075	Keys: Moving in text	Move to the previous slide	Fn-Up Arrow or Page Up	In	KINT-11 S047	mapped	done	View > Previous Slide	differs	screen	B-152	No key in Desk Slides
-KS-1076	Keys: Moving in text	Move to the first slide	Fn-Left Arrow or Home	In	KINT-11 S047	mapped	done	View > First Slide	differs	screen	B-152	No key in Desk Slides
-KS-1077	Keys: Moving in text	Move to the last slide	Fn-Right Arrow or End	In	KINT-11 S047	mapped	done	View > Last Slide	differs	screen	B-152	No key in Desk Slides
-KS-1078	Keys: Moving in text	Go to a specific slide	Ctrl-Cmd-G	In	KINT-11 S047	mapped	done	-	absent	screen	B-152	-
+KS-1074	Keys: Moving in text	Move to the next slide	Fn-Down Arrow or Page Down	In	KINT-11 S047	mapped	done	Page Down; View > Next Slide	same	test	-	-
+KS-1075	Keys: Moving in text	Move to the previous slide	Fn-Up Arrow or Page Up	In	KINT-11 S047	mapped	done	Page Up; View > Previous Slide	same	test	-	-
+KS-1076	Keys: Moving in text	Move to the first slide	Fn-Left Arrow or Home	In	KINT-11 S047	mapped	done	Home; View > First Slide	same	test	-	-
+KS-1077	Keys: Moving in text	Move to the last slide	Fn-Right Arrow or End	In	KINT-11 S047	mapped	done	End; View > Last Slide	same	test	-	-
+KS-1078	Keys: Moving in text	Go to a specific slide	Ctrl-Cmd-G	In	KINT-11 S047	mapped	done	Ctrl+Shift+J; View > Go to Slide	same	test	-	Ctrl+Alt+G is Group in Desk (D-102)
 KS-1079	Keys: Selecting text	Select one or more characters	Click in front of the first character and drag across the characters you want to select	In	KTXT-12 S063	mapped	C3	-	planned	rule	-	-
 KS-1080	Keys: Selecting text	Select a word	Double-click the word	In	KTXT-12 S063	mapped	C3	-	planned	rule	-	-
 KS-1081	Keys: Selecting text	Select a paragraph	Triple-click in the paragraph	In	KTXT-12 S063	mapped	C3	-	planned	rule	-	-
@@ -1132,7 +1132,7 @@ KS-1095	Keys: Selecting text	Extend the selection to the beginning of the text	S
 KS-1096	Keys: Selecting text	Extend the selection to the end of the text	Shift-Cmd-Down Arrow or Shift-End	In	KTXT-12 S063	mapped	C3	-	planned	rule	-	-
 KS-1097	Keys: Selecting text	Select a bullet and its text	Click the bullet	In	KTXT-04 S091	mapped	C3	-	planned	rule	-	-
 KS-1098	Keys: Selecting text	Move a bullet and its text, with its sub-bullets and text	Click the bullet and drag	In	KTXT-04 KXVI-29 S093	added	C3	-	planned	rule	-	-
-KS-1099	Keys: Formatting text	Show the Fonts window	Cmd-T	In	KINT-15 S007	mapped	B1	Fonts…, in Search Commands	moved	screen	B-152	Ctrl+T opens a document in GNOME (D-022)
+KS-1099	Keys: Formatting text	Show the Fonts window	Cmd-T	In	KINT-15 S007	mapped	B1	Fonts…, in Search Commands	moved	screen	-	Ctrl+T opens a document in GNOME (D-022)
 KS-1100	Keys: Formatting text	Show the Colors window	Shift-Cmd-C	In	KINT-15 S007	mapped	B1	Shift+Ctrl+C	same	test	-	-
 KS-1101	Keys: Formatting text	Apply boldface to selected text	Cmd-B	In	KTXT-02 S064	mapped	C3	Ctrl+B	planned	rule	-	-
 KS-1102	Keys: Formatting text	Apply italic to selected text	Cmd-I	In	KTXT-02 S064	mapped	C3	Ctrl+I	planned	rule	-	-

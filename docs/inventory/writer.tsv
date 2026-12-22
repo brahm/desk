@@ -44,7 +44,7 @@ W040	3.3 View and navigation	Thumbnails	Equal	Equal in both	-	In	Done	-	done	Thu
 W041	3.3 View and navigation	Table of contents in the sidebar	Only 15	15.4	D-001	In	Done	-	done	Live table of contents in the sidebar, which follows the headings as they are typed (PXV-02)
 W042	3.3 View and navigation	Outline mode	Only '09	'09, in the form of the 15	D-002	In	Done	-	done	Outline mode (TXT-14)
 W043	3.3 View and navigation	Screen View	Only 15	15.4	D-001	In	Done	-	done	Screen View (View menu, Ctrl+Shift+R): the text in one flow as wide as the window, with Text Size and a notice of what it hides (PXV-01)
-W044	3.3 View and navigation	Invisibles	Equal (15 chooses the color)	Equal in both	-	In	Done	-	done	Invisibles (INT-10); the configurable color of the 15 does not exist
+W044	3.3 View and navigation	Invisibles	Equal (15 chooses the color)	Equal in both	-	In	Done	-	done	Invisibles (INT-10); their color is in the Preferences
 W045	3.3 View and navigation	Layout marks	Equal	Equal in both	-	In	Done	-	done	Show Layout (INT-09)
 W046	3.3 View and navigation	Rulers	Equal	Equal in both	-	In	Done	-	done	Rulers and guides (INT-17)
 W047	3.3 View and navigation	Go to page	Different	15.4, plus what the '09 did	D-001, D-003	In	Done	-	W1	Go to page from the bottom bar (INT-19)
