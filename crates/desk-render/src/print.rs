@@ -195,6 +195,20 @@ pub fn sheets(
     options: PrintOptions,
     system: &mut TextSystem,
 ) -> Vec<DisplayList> {
+    paged_sheets(layout, printed, options, system)
+        .into_iter()
+        .map(|(_, sheet)| sheet)
+        .collect()
+}
+
+/// The sheets that print, as [`sheets`] makes them, each with the page it
+/// is of, from 0.
+pub fn paged_sheets(
+    layout: &DocumentLayout,
+    printed: &Printed,
+    options: PrintOptions,
+    system: &mut TextSystem,
+) -> Vec<(usize, DisplayList)> {
     let mut out = Vec::with_capacity(layout.pages.len());
     let mut number = 0;
     // When the comments print, every page is made smaller, those with no
@@ -225,7 +239,7 @@ pub fn sheets(
             Vec::new()
         };
         if !beside {
-            out.push(list);
+            out.push((index, list));
             continue;
         }
         let first = number + 1;
@@ -233,7 +247,8 @@ pub fn sheets(
         // The left margin of this page, the outside one on a left page of
         // facing pages.
         let margin = page.margins.0;
-        out.extend(beside_comments(list, &comments, first, margin, system));
+        let sheets = beside_comments(list, &comments, first, margin, system);
+        out.extend(sheets.into_iter().map(|sheet| (index, sheet)));
     }
     out
 }

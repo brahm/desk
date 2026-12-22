@@ -67,28 +67,20 @@ pub struct PdfOptions {
     pub comments: bool,
 }
 
-/// The sheets of a document as they print, with `options`.
-pub fn sheets(
-    editor: &TextEditor,
-    options: desk_render::PrintOptions,
-) -> Vec<desk_render::DisplayList> {
-    sheets_and_outline(editor, options).0
-}
-
-/// The sheets of a document as they print, and the outline of its PDF
-/// (W173).
+/// The sheets of a document as they print, with `options`, each with the
+/// page it is of, and the outline of its PDF (W173).
 fn sheets_and_outline(
     editor: &TextEditor,
     options: desk_render::PrintOptions,
 ) -> (
-    Vec<desk_render::DisplayList>,
+    Vec<(usize, desk_render::DisplayList)>,
     Vec<desk_render::OutlineEntry>,
 ) {
     let local = crate::comments_page::author();
     let printed = editor.printed(&local, heading);
     let layout = editor.printed_layout();
     let mut system = desk_text::TextSystem::new();
-    let sheets = desk_render::sheets(&layout, &printed, options, &mut system);
+    let sheets = desk_render::paged_sheets(&layout, &printed, options, &mut system);
     (sheets, printed.outline)
 }
 
@@ -125,6 +117,7 @@ pub fn pdf_bytes(
             ..desk_render::PrintOptions::default()
         },
     );
+    let sheets: Vec<_> = sheets.into_iter().map(|(_, sheet)| sheet).collect();
     let mut painter = desk_render::Painter::new().map_err(|e| e.to_string())?;
     painter.set_image_resolution(options.quality.pixels_per_point());
     painter
@@ -528,17 +521,52 @@ fn confirm_replace(window: &gtk::Window, path: PathBuf, chosen: impl FnOnce(Path
     dialog.present(Some(window));
 }
 
+/// The pages that the print dialog offers by name (EXP-03), from 0.
+#[derive(Clone, Debug, Default)]
+pub struct Pages {
+    /// The page in sight, for Current Page.
+    pub current: Option<usize>,
+    /// Those selected in the sidebar, for Selection.
+    pub selected: Vec<usize>,
+}
+
 /// Prints the document with the print dialog of GNOME: the paper of the
-/// document, every page or a range, and in a tab of its own whether the
+/// document, every page, the one in sight, a range or those selected in
+/// the sidebar, and in a tab of its own whether the
 /// comments and the backgrounds of the pages print. `failed` is told
 /// what went wrong, when printing fails.
 pub fn print(
     window: &gtk::Window,
     editor: &TextEditor,
     name: &str,
+    pages: Pages,
     failed: impl Fn(String) + 'static,
 ) {
+    let painter = desk_render::Painter::new().map_err(|e| e.to_string());
+    let operation = print_job(editor, name, pages, painter, failed);
+    // The window stays usable while the job is made and sent.
+    operation.set_allow_async(true);
+    if let Err(error) = operation.run(gtk::PrintOperationAction::PrintDialog, Some(window)) {
+        // Told through `failed` as well, when it ran.
+        glib::g_warning!("desk", "printing failed: {error}");
+    }
+}
+
+/// The print job of a document, ready to run, whose pages `painter`
+/// paints.
+fn print_job(
+    editor: &TextEditor,
+    name: &str,
+    pages: Pages,
+    painter: Result<desk_render::Painter, String>,
+    failed: impl Fn(String) + 'static,
+) -> gtk::PrintOperation {
     let operation = gtk::PrintOperation::new();
+    operation.set_support_selection(true);
+    operation.set_has_selection(!pages.selected.is_empty());
+    if let Some(page) = pages.current {
+        operation.set_current_page(i32::try_from(page).unwrap_or(0));
+    }
     operation.set_job_name(name);
     operation.set_unit(gtk::Unit::Points);
     operation.set_use_full_page(true);
@@ -574,7 +602,9 @@ pub fn print(
     {
         let checks = checks.clone();
         let options = options.clone();
-        operation.connect_create_custom_widget(move |_| {
+        // Not connect_create_custom_widget: gtk4 0.11 drops the widget that
+        // it returns before GTK takes it, and the tab never showed.
+        operation.connect_local("create-custom-widget", false, move |_| {
             let comments = gtk::CheckButton::with_mnemonic(&tr("Print _comments"));
             comments.set_active(options.get().comments);
             comments.set_sensitive(has_comments);
@@ -591,7 +621,7 @@ pub fn print(
             column.append(&comments);
             column.append(&backgrounds);
             *checks.borrow_mut() = Some((comments, backgrounds));
-            Some(column.upcast())
+            Some(column.upcast::<glib::Object>().to_value())
         });
     }
     {
@@ -606,7 +636,7 @@ pub fn print(
             }
         });
     }
-    let sheets_of: Rc<RefCell<Vec<desk_render::DisplayList>>> = Rc::default();
+    let sheets_of: Rc<RefCell<Vec<(usize, desk_render::DisplayList)>>> = Rc::default();
     {
         let editor = editor.clone();
         let sheets_of = sheets_of.clone();
@@ -615,12 +645,25 @@ pub fn print(
             // With the comments, a page whose column goes on is followed
             // by sheets of its own, which the range of the dialog counts
             // as pages too.
-            let made = sheets(&editor, options.get());
+            let mut made = sheets_and_outline(&editor, options.get()).0;
+            // With Selection, the job has the pages selected alone.
+            if operation
+                .print_settings()
+                .is_some_and(|s| s.print_pages() == gtk::PrintPages::Selection)
+            {
+                made.retain(|(page, _)| pages.selected.contains(page));
+            }
+            let current = made
+                .iter()
+                .position(|(page, _)| Some(*page) == pages.current);
+            if let Some(sheet) = current {
+                operation.set_current_page(i32::try_from(sheet).unwrap_or(0));
+            }
             operation.set_n_pages(i32::try_from(made.len()).unwrap_or(i32::MAX).max(1));
             *sheets_of.borrow_mut() = made;
         });
     }
-    let painter = Rc::new(RefCell::new(desk_render::Painter::new()));
+    let painter = RefCell::new(painter);
     // Why a page could not be painted. The job ends there, and the window
     // says why, so that no blank page is printed in its place.
     let unpainted: Rc<RefCell<Option<String>>> = Rc::default();
@@ -629,14 +672,14 @@ pub fn print(
         let unpainted = unpainted.clone();
         operation.connect_draw_page(move |operation, context, index| {
             let sheets = sheets_of.borrow();
-            let Some(sheet) = usize::try_from(index).ok().and_then(|i| sheets.get(i)) else {
+            let Some((_, sheet)) = usize::try_from(index).ok().and_then(|i| sheets.get(i)) else {
                 return;
             };
             let mut painter = painter.borrow_mut();
             let painter = match painter.as_mut() {
                 Ok(painter) => painter,
                 Err(error) => {
-                    unpainted.borrow_mut().get_or_insert(error.to_string());
+                    unpainted.borrow_mut().get_or_insert(error.clone());
                     operation.cancel();
                     return;
                 }
@@ -664,8 +707,6 @@ pub fn print(
             }
         });
     }
-    // The window stays usable while the job is made and sent.
-    operation.set_allow_async(true);
     operation.connect_done(move |operation, result| {
         let error = (result == gtk::PrintOperationResult::Error).then(|| {
             operation
@@ -676,10 +717,7 @@ pub fn print(
             failed(error);
         }
     });
-    if let Err(error) = operation.run(gtk::PrintOperationAction::PrintDialog, Some(window)) {
-        // Told through `done` as well, when it ran.
-        glib::g_warning!("desk", "printing failed: {error}");
-    }
+    operation
 }
 
 /// What a print job that ended has to tell: the error of the job itself,
@@ -717,6 +755,80 @@ mod tests {
             .output()
             .expect("pdftotext is needed for this test (poppler-utils)");
         String::from_utf8(out.stdout).unwrap()
+    }
+
+    /// Runs a print job of `editor` to a file, and gives its text and what
+    /// it told of an error.
+    fn printed(
+        editor: &TextEditor,
+        pages: gtk::PrintPages,
+        painter: Result<desk_render::Painter, String>,
+    ) -> (String, Option<String>) {
+        let told: Rc<RefCell<Option<String>>> = Rc::default();
+        let error = told.clone();
+        let chosen = Pages {
+            current: Some(1),
+            selected: vec![0, 2],
+        };
+        let job = print_job(editor, "Trip", chosen, painter, move |e| {
+            error.replace(Some(e));
+        });
+        assert!(job.has_selection() && job.supports_selection());
+        let settings = gtk::PrintSettings::new();
+        settings.set_print_pages(pages);
+        job.set_print_settings(Some(&settings));
+        let path = std::env::temp_dir().join(format!("desk-ui-print-{}.pdf", std::process::id()));
+        job.set_export_filename(&path);
+        let _ = job.run(gtk::PrintOperationAction::Export, None::<&gtk::Window>);
+        let pdf = std::fs::read(&path).unwrap_or_default();
+        let _ = std::fs::remove_file(&path);
+        let text = if pdf.is_empty() {
+            String::new()
+        } else {
+            text_of(&pdf)
+        };
+        (text, told.take())
+    }
+
+    #[test]
+    fn b219_a_print_job_has_the_pages_asked_for_or_says_why_not() {
+        crate::with_gtk(|| {
+            let mut document = Document::new_word_processing();
+            document
+                .transact("Typing", |edit| {
+                    let start = edit.document().start();
+                    edit.insert_text(start, "Harbour\nLighthouse\nIsland")?;
+                    let body = edit.document().body();
+                    let [second, third] =
+                        [1, 2].map(|n| desk_model::Position::new(body.get(n).unwrap().id(), 0));
+                    let attrs = desk_model::ParaAttrs {
+                        page_break_before: Some(true),
+                        ..desk_model::ParaAttrs::default()
+                    };
+                    edit.set_paragraph_attrs(second, third, &attrs)
+                })
+                .unwrap();
+            let editor = TextEditor::new(&crate::view::DocumentView::new(), document);
+            let painter = || desk_render::Painter::new().map_err(|e| e.to_string());
+            let words = |(text, error): (String, Option<String>)| {
+                assert_eq!(error, None);
+                text.split_whitespace()
+                    .map(str::to_owned)
+                    .collect::<Vec<_>>()
+            };
+            let all = words(printed(&editor, gtk::PrintPages::All, painter()));
+            assert_eq!(all, ["Harbour", "Lighthouse", "Island"]);
+            // The pages selected in the sidebar alone (EXP-03, PS-1982).
+            let some = words(printed(&editor, gtk::PrintPages::Selection, painter()));
+            assert_eq!(some, ["Harbour", "Island"]);
+            // A page that cannot be painted ends the job, and says why.
+            let (text, error) = printed(
+                &editor,
+                gtk::PrintPages::All,
+                Err("cannot paint".to_owned()),
+            );
+            assert_eq!((text.trim(), error.as_deref()), ("", Some("cannot paint")));
+        });
     }
 
     #[test]

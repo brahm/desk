@@ -3326,7 +3326,12 @@ impl DocumentWindow {
         let Some(editor) = self.editor() else { return };
         let weak = Rc::downgrade(self);
         let name = self.name.borrow().clone();
-        crate::export::print(self.window().upcast_ref(), &editor, &name, move |error| {
+        let pages = crate::export::Pages {
+            current: self.view.current_page(),
+            selected: self.thumbnails.selected_pages(),
+        };
+        let window = self.window();
+        crate::export::print(window.upcast_ref(), &editor, &name, pages, move |error| {
             if let Some(this) = weak.upgrade() {
                 this.alert(&tr("Cannot print the document"), &error);
             }

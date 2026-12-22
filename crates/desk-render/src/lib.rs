@@ -45,5 +45,5 @@ pub use display::{
 };
 pub use print::{
     MarkKind, OutlineEntry, PrintOptions, Printed, PrintedBar, PrintedComment, PrintedDestination,
-    PrintedLink, PrintedMark, sheets,
+    PrintedLink, PrintedMark, paged_sheets, sheets,
 };

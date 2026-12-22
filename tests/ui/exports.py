@@ -24,6 +24,7 @@ from gi.repository import Atspi  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from files import activate, is_on, pick  # noqa: E402
+from sidebar import click  # noqa: E402
 from slides import FOREIGN_ODP  # noqa: E402
 from tables import app_named, check, press, showing_named, wait_for, walk  # noqa: E402
 
@@ -112,6 +113,32 @@ def text_document(work):
         process.wait(timeout=10)
 
 
+def prints_a_selection(app):
+    """The print dialog offers the slides selected in the sidebar, and has
+    the tab of the document."""
+
+    def in_print(role, label):
+        return next((n for n in walk(app) if n.get_name() == label and n.get_role() == role), None)
+
+    def selection_is_on():
+        choice = wait_for("the print dialog", lambda: in_print(Atspi.Role.RADIO_BUTTON, "Selection"))
+        return choice.get_state_set().contains(Atspi.StateType.SENSITIVE)
+
+    activate("Slides", "print")
+    check("Print offers no selection while no slide is selected (SF-15 AC-7)", not selection_is_on())
+    check("Print has the tab of the document (EXP-04, W034)", in_print(Atspi.Role.PAGE_TAB, "Document") is not None)
+    subprocess.run(["xdotool", "search", "--sync", "--onlyvisible", "--name", "^Print$", "windowfocus", "--sync"], check=True)
+    press("Escape")
+    wait_for("the print dialog to close", lambda: in_print(Atspi.Role.RADIO_BUTTON, "Selection") is None)
+    window = subprocess.run(
+        ["xdotool", "search", "--sync", "--onlyvisible", "--class", "desk-slides"],
+        check=True, capture_output=True, text=True,
+    ).stdout.split()[-1]
+    click(window, showing_named(app, "Slide 2"), 1)
+    activate("Slides", "print")
+    check("and the slides selected in the sidebar (W034, SF-15 AC-7)", selection_is_on())
+
+
 def presentation(work):
     path = work / "Trip.odp"
     with zipfile.ZipFile(path, "w") as package:
@@ -128,6 +155,8 @@ def presentation(work):
         pick(app, "Export to PDF", "Save", pdf)
         wait_for("the PDF", lambda: pdf.exists() and pdf.read_bytes().startswith(b"%PDF"))
         check("and writes a PDF (W173)", True)
+        wait_for("the dialog to close", lambda: control(app, "Save…") is None)
+        prints_a_selection(app)
     finally:
         process.terminate()
         process.wait(timeout=10)

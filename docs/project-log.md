@@ -4350,6 +4350,54 @@ paragraph, and objects on a second page.
 
 ### 2026-12-22
 
+#### Made Export To one dialog with a tab for each format (SF-15) (#510)
+
+##### What this changes
+
+Export To is one dialog with a tab for each format, as the approved mockup `writer/87-export` draws it.
+
+- The three dialogs of Desk Writer are one, with the tabs PDF, Word and EPUB. Each item of the menu opens it in its tab, and the format can still be changed there.
+- Each app says which formats it writes. Desk Slides has PDF alone, so it shows no tabs.
+- The PDF tab says that Print has the choice of pages and of more than one page on a sheet.
+- The EPUB tab explains the layout that is chosen. The fixed layout has View As, with Single Page and Two Pages.
+- The category of a book can be taken from a list, and its language is taken from one. The fonts go in the book unless they are turned off.
+- One function writes the file. When a write fails, the file that was there stays whole.
+
+This is the first of the three pull requests of part 12 of C1 (`docs/specs/SF-15-export-and-print.md`).
+
+##### Inventory rows and decisions
+
+- SF-15, AC-1 to AC-6. W031, W032, W172, W173 and W174 were done and stay done.
+- Backlog done: B-197. Eight rows of the survey of Pages leave B-151, which keeps three for the next two pull requests.
+
+##### Decisions assumed
+
+- D-099: the password of a PDF or of a Word document has no hint, as neither format has a place for one. The languages are those that Desk has the words of, and the 31 categories are in the words of Desk.
+
+##### How it was tested
+
+- `tests/ui/exports.py`, new, opens the dialog in Desk Writer and in Desk Slides, changes the tab, cancels, and writes a Word document, a book and a PDF.
+- Two unit tests of the dialog check the tabs, the password that turns Save off, and what the EPUB tab gives to the writer. A test of `desk-filters` checks what the book says of its spreads.
+- The unit tests of `desk-ui`, `desk-tables`, `desk-slides` and `desk-writer` pass, with Clippy at `-D warnings`.
+- The dialog was compared on the screen with the mockup. Two differences: Include Smart Annotations is not there yet, and Image Quality starts at Best, as in Pages.
+- Local review of every file, and a security review.
+- The review found two things of low severity, both fixed: rows with the same access key in 11 languages, and a password that would have stayed in memory after the dialog closed.
+- The new phrases are translated in the 39 languages, by Claude. No speaker of them has read the translations.
+- Not checked: the Mac was not connected for this change.
+
+##### Risk of merging
+
+Low. The files are made by the same code as before, but for View As and the fonts of a book, which are now on at first.
+
+##### Left undone
+
+- B-259, to W7: Include Smart Annotations in the Export and Print dialogs, with the smart annotations themselves (W178).
+- B-260, to C6: record the clips of the manuals again, as they show the dialogs of before.
+
+##### Records updated
+
+`docs/specs/SF-15-export-and-print.md`, `docs/backlog/deferred.tsv`, `docs/decisions.md`, `docs/phases/C1.md`, `docs/wiki`, the survey of Pages, `corpus/code-validation.tsv` and `corpus/shared-functions.tsv`, `docs/dashboard/reviews.tsv`, `po/`, and the records of the pull request before.
+
 #### Kept all of a table and of its cells in the spreadsheets of Desk (T188, T193, S188, S193) (#509)
 
 ##### What this changes

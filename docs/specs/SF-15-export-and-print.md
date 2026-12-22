@@ -17,8 +17,9 @@ in the sidebar. The PDF can be read by those who use a screen reader.
   (B-197).
 - The survey of Pages 16.0 found 13 rows of these dialogs absent or
   different (B-151).
-- Print uses the print dialog of GNOME, with a tab of the document. No
-  test runs a print job (B-219).
+- Print uses the print dialog of GNOME. Its tab of the document, with
+  Print Comments and Print Page Backgrounds, was in the code and never
+  showed (L-008). No test ran a print job (B-219).
 
 ## Acceptance criteria
 
@@ -48,7 +49,8 @@ Print:
 
 - AC-7. The print dialog offers Selection while pages are selected in the
   sidebar, and prints those alone (PS-1982).
-- AC-8. The scale of Page Setup is in the print dialog (PS-1988).
+- AC-8. The scale of Page Setup is in the print dialog, in its tab Page
+  Setup, which GNOME gives (PS-1988).
 - AC-9. A test runs a print job to a file, and one with a page that
   cannot be painted (B-219).
 
@@ -73,7 +75,11 @@ The PDF for a screen reader:
   `writer/87-export`.
 - AC-4 to AC-6: the unit tests of `export_dialog.rs`, and
   `crates/desk-filters/tests/epub.rs` for what the book says.
-- AC-7 to AC-10: with the pull requests that build them.
+- AC-7 and AC-9: the unit test of the print job in
+  `crates/desk-ui/src/export.rs`, and `tests/ui/exports.py`, which also
+  checks that the tab of the document shows.
+- AC-8: seen on the screen.
+- AC-10: with the pull request that builds it.
 
 ## The pull requests
 
