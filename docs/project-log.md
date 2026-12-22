@@ -4350,6 +4350,46 @@ paragraph, and objects on a second page.
 
 ### 2026-12-22
 
+#### The window has the document of Desk Tables too (#531)
+
+The shared window has the document and the editor of a spreadsheet, as it has those of a text and of a presentation. Before, Desk Tables made its own and had Undo, the zoom, Duplicate and the context menu of its own beside those of the window. What Desk Tables gives the window now is only what a sheet alone has: the bars around the canvas, the pages of the sidebar, the panes and the commands of the sheets.
+
+Nothing new shows yet, but for these:
+
+- A spreadsheet opens at the Default Zoom of the Preferences, 125% unless changed, as in Numbers 16.0. It ignored the setting and opened at 100%.
+- The key of the context menu opens it on what is selected, in the three apps. Desk Writer and Desk Slides opened it at the middle of the window when an object was selected.
+
+This is the first pull request of part 3 of C2. The next one turns on the buttons, the Insert menu and the panes of the objects in Desk Tables, which this makes the ones of the window.
+
+##### Inventory rows and decisions
+
+- B-170, with the new criteria AC-22 and AC-23. The row closes at the end of part 3.
+- NS-0641 and NS-1524 of the survey of Numbers are the same in Desk now, and leave B-136.
+- D-081 holds: an app still brings what only it has as an area.
+
+##### Decisions assumed
+
+- None is new. A spreadsheet with the Default Zoom at Automatic opens at 100%, since a sheet has no width to fit (AC-23).
+
+##### How it was tested
+
+- The interface tests of tables, windows, files, settings, slides, the Inspector, the sidebar and the passwords pass here. The CI runs all of them.
+- `tests/ui/tables.py` checks the zoom of a new window.
+- The unit tests of the four crates of the interface, clippy, the documentation and the checks of the kit pass.
+- `tests/ui/writer.py` cannot end on this machine. The CI runs it.
+
+##### Risk of merging
+
+Medium. The commands of the window that a sheet had apart are now shared, so an error would show in Undo, the zoom, Duplicate or the context menu of Desk Tables. The interface tests cover the four.
+
+##### Left undone
+
+- The object buttons, the Insert menu and the object panes of Desk Tables: the next pull request of part 3 of C2 (B-170, B-234).
+
+##### Records updated
+
+`docs/specs/B-170-one-surface.md`, the backlog (B-136, B-249), the survey of Numbers, the inventory of Desk Tables, and the records of the pull request before.
+
 #### Desk Tables draws and edits with the shared editor (#530)
 
 Desk Tables draws and edits its sheets with the canvas and the editor of Desk Writer. The canvas of its own, which drew only the outline of a table, is gone.
