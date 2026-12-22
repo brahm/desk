@@ -4350,6 +4350,46 @@ paragraph, and objects on a second page.
 
 ### 2026-12-22
 
+#### Took the last questions about the app out of the shared window (B-195) (#518)
+
+##### What this changes
+
+Nothing changes for who uses the apps. The window that the three apps share stops asking which app is running, the rule of D-058.
+
+- The window asked thirteen times whether it was that of Desk Slides. The profile of each app now says whether its text has comments and tracked changes, and each app brings the pages of its sidebar.
+- The function that adds the actions of the window had 711 lines. It is split by topic, in `window/view_actions.rs`, `window/insert_actions.rs` and `window/format_actions.rs`.
+- The function that builds the window had 663 lines and has fewer than 400. Its banners, breakpoints, preferences and page controls are functions of their own.
+- `ci/check-app-names.py` refuses a new question about the part of Desk Slides.
+
+##### Inventory rows and decisions
+
+- B-195 closes: the split of the window that the audit of phase SA asked for.
+- B-165 closes: one window for the three apps. Its parts came with the parts 1 to 6 of phase C1.
+- B-168 closes: the command register. Its seven steps are built.
+
+##### Decisions assumed
+
+None.
+
+##### How it was tested
+
+- The unit tests of `desk-ui`, `desk-tables`, `desk-slides` and `desk-writer` pass, with Clippy at `-D warnings`. The documentation builds without warnings.
+- The tests `windows`, `slides`, `tables`, `narrow`, `inspector`, `rows`, `settings`, `sidebar` and `shortcuts` of the interface pass here. The CI runs all of them.
+- The lines that left `window.rs` were compared with those of the new files. What differs is the questions about the app and the names of the parts.
+- Local review of every file, with no finding. The change touches no trust boundary.
+
+##### Risk of merging
+
+Low. The code moved between files, and the tests of the interface run the actions that moved.
+
+##### Left undone
+
+- Four functions of `window.rs` still have between 159 and 390 lines. Each does one thing in order, so they stay.
+
+##### Records updated
+
+`docs/backlog/deferred.tsv` and the records of the pull request before.
+
 #### Turned the last commands off where Pages does, and gave mixed objects one pane (B-135) (#517)
 
 ##### What this changes
