@@ -4350,6 +4350,41 @@ paragraph, and objects on a second page.
 
 ### 2026-12-22
 
+#### Added the scenes the mockups lacked, which the maker approved (B-181) (#523)
+
+The approved mockups had no scene of the dark style, of high contrast, or of the submenus of the main menu. They have now 15 more, five for each app, and Brahm approved them on 22 December.
+
+- The window of each app in the dark style and in high contrast.
+- View, Export To and Open Recent of the main menu, open.
+
+##### Inventory rows and decisions
+
+- B-181 closes. Its last part, the menu of paragraph styles, is of B-126 in phase C3, which draws and builds that menu.
+- D-106: the maker approved the 15 scenes.
+- D-107: the maker chose to keep the two fixes of `scripts/update-kit.py` in Desk, and not to take them to the template.
+
+##### Decisions assumed
+
+None.
+
+##### How it was tested
+
+- `store.py --check` finds the 186 screens and their 250 pictures.
+- The submenus were compared with the built apps. What differed was fixed in the pull request before.
+- Local review of every file, with no finding.
+
+##### Risk of merging
+
+None for the apps: only pictures, their scripts and the records change.
+
+##### Left undone
+
+- View draws items that no app has yet, such as Guides. Their rows of the surveys are in the phases that build them.
+
+##### Records updated
+
+`docs/decisions.md`, `docs/mockups/README.md`, the backlog, and the records of the pull request before.
+
 #### Gave Export To and Open Recent of each app what the mockups draw (B-181) (#522)
 
 The submenus of the main menu were compared with the mockups in the three apps. What differed is fixed here, or has the row of its phase already.
