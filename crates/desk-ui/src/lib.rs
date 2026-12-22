@@ -89,6 +89,7 @@ mod record_dialog;
 mod recorder;
 mod recovery;
 mod reduce;
+mod reference_tabs;
 mod replace_file;
 mod review_bar;
 mod ruler;
@@ -146,6 +147,23 @@ pub struct AppInfo {
     /// The AppStream metadata of the app, once it has any, whose newest
     /// release What's New of the About dialog shows (INT-23).
     pub metainfo: Option<&'static str>,
+}
+
+/// A Libadwaita row with a number from `lower` to `upper`, in steps of 1.
+///
+/// Libadwaita 1.10 gives its spin row the role Presentation, with which
+/// GTK leaves out the row and all in it, so a screen reader found no
+/// number: the row is a group here (L-011).
+#[expect(
+    clippy::disallowed_methods,
+    reason = "the one place that gives the row a role"
+)]
+pub fn spin_row(title: &str, lower: f64, upper: f64) -> adw::SpinRow {
+    adw::SpinRow::builder()
+        .title(title)
+        .accessible_role(gtk::AccessibleRole::Group)
+        .adjustment(&gtk::Adjustment::new(lower, lower, upper, 1.0, 5.0, 0.0))
+        .build()
 }
 
 /// Opens the guide of an app, at its first page, in the help browser of
@@ -650,6 +668,7 @@ pub fn substitution(choice: &FontChoice) -> String {
         .replace("{used}", &choice.used)
 }
 
+pub use editing::{CellSelection, TextEditor};
 pub use inspector::Level;
 pub use preferences::Setting;
 pub use profile::{CellsMenu, ContainerKind, Profile};

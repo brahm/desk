@@ -1403,8 +1403,7 @@ fn default_font_row(current: &Preferences) -> adw::ExpanderRow {
     family.add_suffix(&font);
     family.set_activatable_widget(Some(&font));
     expander.add_row(&family);
-    let size = adw::SpinRow::with_range(1.0, 1638.0, 1.0);
-    size.set_title(&tr("Font Size"));
+    let size = crate::spin_row(&tr("Font Size"), 1.0, 1638.0);
     size.set_digits(1);
     size.set_value(current.default_font_size.to_pt());
     size.connect_value_notify(|row| {

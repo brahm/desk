@@ -2,31 +2,32 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 //! The document area of Desk Tables in the shared window (B-165, NINT-02):
-//! the formula bar, the canvas of the sheet with the zoom over it, and the
-//! bar of the sheets, with the sheet switcher and the instant calculations
+//! the formula bar, the sheet with the zoom over it, and the bar of the
+//! sheets, with the sheet switcher and the instant calculations
 //! (NINT-04, NGNM-13). It brings to the window the pages of the sidebar,
 //! with the tables and charts of the sheet shown (NINT-03, NGNM-12), the
 //! panes of the levels Format, Data and Sheet of the Inspector (D-067),
-//! and its commands; the window has the header bar, the sidebar, the frame
-//! of the Inspector, the menus and the keys.
+//! and its commands. The editor that the three apps share draws the sheet
+//! and edits what is on it (B-170); the window has the header bar, the
+//! sidebar, the frame of the Inspector, the menus and the keys.
 
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
 use adw::prelude::*;
-use desk_model::sheets::Outline;
-use desk_model::{Document, Edit, Editor, ModelError, NodeId};
-use gtk::{gio, glib};
+use desk_model::table::TableError;
+use desk_model::{Document, Edit, ModelError, NodeId, Table};
+use gtk::{gdk, gio, glib};
 
-use desk_ui::app_area::{AppArea, DocumentChange, Host, Menu, SidebarPage};
+use desk_ui::app_area::{AppArea, Host, Menu, SidebarPage};
 use desk_ui::geometry;
 use desk_ui::i18n::{n_, tr};
+use desk_ui::{CellSelection, DocumentView, TextEditor};
 
 use crate::bars::{BottomBar, FormulaBar};
-use crate::canvas::{self, Canvas, Selection};
 use crate::inspector::{Change, Inspector};
 use crate::menus;
-use crate::view::{self, ItemKind, Sheet, SheetItem};
+use crate::view::{self, ItemKind, Sheet};
 
 /// The width of the sidebar while it shows the search results.
 const SEARCH_WIDTH: f64 = 260.0;
@@ -81,54 +82,16 @@ const NEW_TABLE: (u32, u32) = (10, 5);
 /// What an action of the window does.
 type AreaAction = fn(&Rc<SheetsArea>);
 
-/// The sheet shown and the selection, which Undo and Redo bring back
-/// with the document (NDOC-08).
-type Place = (usize, Selection);
-
-/// The place of before each action that Undo takes back, and of before
-/// each that Redo brings back, one for each action of the history of the
-/// editor, in its order.
-#[derive(Debug, Default)]
-struct Places {
-    undo: Vec<Place>,
-    redo: Vec<Place>,
-}
-
-impl Places {
-    /// An action entered the history from `was`; the editor keeps
-    /// `depth` actions, forgetting the oldest past its limit.
-    fn entered(&mut self, was: Place, depth: usize) {
-        self.undo.push(was);
-        let extra = self.undo.len().saturating_sub(depth);
-        self.undo.drain(..extra);
-        self.redo.clear();
-    }
-
-    /// The editor took an action back while `now` was shown; the place
-    /// to show.
-    fn undone(&mut self, now: Place) -> Place {
-        self.redo.push(now);
-        self.undo.pop().unwrap_or(now)
-    }
-
-    /// The editor brought an action back while `now` was shown; the
-    /// place to show.
-    fn redone(&mut self, now: Place) -> Place {
-        self.undo.push(now);
-        self.redo.pop().unwrap_or(now)
-    }
-}
-
 /// What the menu of the sidebar was opened on.
 #[derive(Clone, Copy, Debug, PartialEq)]
 enum MenuTarget {
-    Sheet(usize),
-    Item(usize),
+    Sheet(NodeId),
+    Item(NodeId),
 }
 
 /// A document of Desk Tables and what shows it.
 pub(crate) struct SheetsArea {
-    /// The bars and the canvas, under the header bar of the window.
+    /// The bars and the sheet, under the header bar of the window.
     root: gtk::Box,
     /// The commands of the document, which the window answers as `win.`.
     actions: gio::SimpleActionGroup,
@@ -136,15 +99,10 @@ pub(crate) struct SheetsArea {
     host: RefCell<Option<Host>>,
     /// The pages of the sidebar: name, action, title, width and child.
     pages: Vec<(&'static str, &'static str, String, f64, gtk::Widget)>,
-    /// The document, and the history of its actions (B-167).
-    editor: RefCell<Editor>,
-    /// The sheet shown.
-    current: Cell<usize>,
-    selection: Cell<Selection>,
-    /// Where each action of the history was made.
-    places: RefCell<Places>,
-    /// Whether the document changed since it was made.
-    modified: Cell<bool>,
+    /// The sheets, of which it shows one.
+    view: DocumentView,
+    /// The document, its selection and its history (B-167, B-170).
+    editor: RefCell<TextEditor>,
     /// The sheets and the items of the sheet shown (NINT-03).
     sidebar: adw::Sidebar,
     items_section: adw::SidebarSection,
@@ -152,7 +110,6 @@ pub(crate) struct SheetsArea {
     /// Whether the sidebar is being filled, when its selection changes
     /// without anyone choosing.
     filling: Cell<bool>,
-    canvas: Rc<Canvas>,
     formula: FormulaBar,
     formula_revealer: gtk::Revealer,
     bottom: BottomBar,
@@ -191,7 +148,7 @@ impl SheetsArea {
             .child(&formula.bar)
             .reveal_child(true)
             .build();
-        let canvas = Canvas::new();
+        let view = DocumentView::new();
         let bottom = BottomBar::new();
 
         // In window M+ the sheets are in the switcher of the bottom bar,
@@ -239,41 +196,37 @@ impl SheetsArea {
             })
         };
         // The zoom floats over the sheet (NINT-04).
-        let canvas_overlay = gtk::Overlay::builder()
-            .child(canvas.widget())
+        let sheet_overlay = gtk::Overlay::builder()
+            .child(view.widget())
             .vexpand(true)
             .build();
-        canvas_overlay.add_overlay(&bottom.zoom_pill);
+        sheet_overlay.add_overlay(&bottom.zoom_pill);
         let root = gtk::Box::builder()
             .orientation(gtk::Orientation::Vertical)
             .build();
         root.append(&formula_revealer);
-        root.append(&canvas_overlay);
+        root.append(&sheet_overlay);
         root.append(&bottom.bar);
 
         let context_menu = gtk::PopoverMenu::builder()
             .has_arrow(false)
             .halign(gtk::Align::Start)
             .build();
-        context_menu.set_parent(canvas.area());
+        context_menu.set_parent(view.area());
         let child = context_menu.clone();
-        canvas.area().connect_destroy(move |_| child.unparent());
+        view.area().connect_destroy(move |_| child.unparent());
 
         let this = Rc::new(Self {
             root,
             actions: gio::SimpleActionGroup::new(),
             host: RefCell::new(None),
             pages,
-            editor: RefCell::new(Editor::new(document)),
-            current: Cell::new(0),
-            selection: Cell::new(Selection::None),
-            places: RefCell::new(Places::default()),
-            modified: Cell::new(false),
+            editor: RefCell::new(TextEditor::new(&view, document)),
+            view,
             sidebar,
             items_section,
             menu_target: Cell::new(None),
             filling: Cell::new(false),
-            canvas,
             formula,
             formula_revealer,
             bottom,
@@ -283,63 +236,87 @@ impl SheetsArea {
         *inspector_slot.borrow_mut() = Some(Rc::downgrade(&this));
         this.add_actions();
         this.connect_sidebar();
-        this.connect_canvas();
-        this.refresh();
-        this.select_first_cell();
+        this.connect_view();
+        this.follow_editor();
         this
     }
 
-    /// Gives the focus to the first table of the first sheet, in its
-    /// first cell, ready to type in, as Numbers does with a new document.
-    fn select_first_cell(&self) {
-        if !self.sheet(0).items.is_empty() {
-            self.select(Selection::Cells {
-                item: 0,
-                anchor: (0, 0),
-                focus: (0, 0),
-            });
+    /// Follows the editor of the document shown, and gives the focus to the
+    /// first table of the first sheet, in its first cell, ready to type in,
+    /// as Numbers does with a new document.
+    fn follow_editor(self: &Rc<Self>) {
+        let editor = self.editor();
+        let weak = Rc::downgrade(self);
+        editor.connect_changed(move || {
+            if let Some(this) = weak.upgrade() {
+                let edited = this.host.borrow().as_ref().map(|host| host.edited.clone());
+                if let Some(edited) = edited {
+                    edited();
+                }
+                this.refresh();
+            }
+        });
+        let weak = Rc::downgrade(self);
+        editor.connect_selection_changed(move || {
+            if let Some(this) = weak.upgrade() {
+                this.refresh();
+            }
+        });
+        match self.sheet(0).items.first() {
+            Some(item) if item.is_table() => editor.select_cell(item.id, (0, 0)),
+            _ => self.refresh(),
         }
     }
 
     /// The sheet at `index` of the document, as the view shows it; an
     /// empty one past the last.
     fn sheet(&self, index: usize) -> Sheet {
-        let editor = self.editor.borrow();
-        let document = editor.document();
+        let document = self.editor().document();
         document
             .sheets()
             .and_then(|sheets| sheets.get(index))
-            .map(|s| Sheet::of(document, s.id))
+            .map(|s| Sheet::of(&document, s.id))
             .unwrap_or_default()
     }
 
-    /// How many sheets the document has.
-    fn sheet_count(&self) -> usize {
-        let editor = self.editor.borrow();
-        editor.document().sheets().map_or(0, |s| s.len())
+    /// The sheet shown, from 0.
+    fn current(&self) -> usize {
+        self.view.current_page().unwrap_or(0)
+    }
+
+    /// The object selected, when it is alone.
+    fn selected(&self) -> Option<NodeId> {
+        match self.editor().selected_objects()[..] {
+            [id] => Some(id),
+            _ => None,
+        }
     }
 
     /// Shows the document, the sheet and the selection everywhere.
     fn refresh(&self) {
-        let count = self.sheet_count();
-        let current = self.current.get().min(count.saturating_sub(1));
-        self.current.set(current);
+        let editor = self.editor();
+        let document = editor.document();
+        let current = self.current();
         let sheet = self.sheet(current);
-        let selection = self.selection.get();
-        let item = selection.item().and_then(|i| sheet.items.get(i));
-        self.canvas.show(&sheet, selection);
-        self.fill_sidebar(current, &sheet);
-        self.inspector
-            .show(view::counts(self.editor.borrow().document()), &sheet, item);
-        self.bottom.show_count(selection.cells());
-        // The cell in focus, or the table, in the formula bar.
-        let reference = match (selection, item) {
-            (Selection::Cells { .. }, Some(_)) => selection
-                .range()
-                .map(|(first, last)| canvas::range_name(first, last))
-                .unwrap_or_default(),
-            (_, Some(item)) => item.name.clone(),
-            _ => String::new(),
+        let selected = self.selected();
+        let item = sheet.items.iter().find(|i| Some(i.id) == selected);
+        let cells = editor.selected_cells().zip(editor.table_selection());
+        // A screen reader hears the sheet, and what is selected on it.
+        self.view
+            .area()
+            .update_property(&[gtk::accessible::Property::Label(&sheet.name)]);
+        self.fill_sidebar(&document, current, &sheet, selected);
+        self.inspector.show(view::counts(&document), &sheet, item);
+        self.bottom.show_count(
+            cells
+                .as_ref()
+                .map(|(_, (_, area))| u64::from(area.rows) * u64::from(area.cols)),
+        );
+        // The cells, or the table, in the formula bar.
+        let reference = match (&cells, item) {
+            (Some((cells, (table, _))), _) => cells.name(table),
+            (None, Some(item)) => item.name.clone(),
+            (None, None) => String::new(),
         };
         self.formula.show_reference(&reference);
         self.update_actions();
@@ -352,12 +329,15 @@ impl SheetsArea {
 
     /// Fills the sidebar: the sheets, then the items of the sheet shown
     /// under its name (NINT-03).
-    fn fill_sidebar(&self, current: usize, sheet: &Sheet) {
+    fn fill_sidebar(
+        &self,
+        document: &Document,
+        current: usize,
+        sheet: &Sheet,
+        selected: Option<NodeId>,
+    ) {
         self.filling.set(true);
-        let names: Vec<String> = self
-            .editor
-            .borrow()
-            .document()
+        let names: Vec<String> = document
             .sheets()
             .map(|sheets| sheets.iter().map(|s| s.name.clone()).collect())
             .unwrap_or_default();
@@ -379,9 +359,10 @@ impl SheetsArea {
         }
         // The item selected is lit.
         self.sidebar.set_selected(
-            self.selection
-                .get()
-                .item()
+            sheet
+                .items
+                .iter()
+                .position(|item| Some(item.id) == selected)
                 .map_or(gtk::INVALID_LIST_POSITION, |item| item as u32),
         );
         self.filling.set(false);
@@ -395,10 +376,13 @@ impl SheetsArea {
                 return;
             }
             // Choosing a table or a chart selects it and shows it.
-            let item = index as usize;
-            this.select(Selection::Item(item));
-            this.canvas.scroll_to(item);
-            this.canvas.focus();
+            let Some(item) = this.item_at(index) else {
+                return;
+            };
+            let editor = this.editor();
+            editor.select_objects(vec![item]);
+            editor.show_in_sight(item, None);
+            editor.focus();
         });
         // The switcher of the sheets shows the sheet chosen (NGNM-13).
         let weak = Rc::downgrade(self);
@@ -408,7 +392,7 @@ impl SheetsArea {
                 return;
             }
             if let Some(index) = group.active_name().and_then(|n| n.parse::<usize>().ok())
-                && index != this.current.get()
+                && index != this.current()
             {
                 this.show_sheet(index);
             }
@@ -463,7 +447,8 @@ impl SheetsArea {
                 }
                 child = widget.next_sibling();
             }
-            this.menu_target.set(Some(MenuTarget::Sheet(index)));
+            this.menu_target
+                .set(this.sheet_id(index).map(MenuTarget::Sheet));
             menu.set_pointing_to(Some(&gtk::gdk::Rectangle::new(x as i32, y as i32, 1, 1)));
             menu.popup();
             gesture.set_state(gtk::EventSequenceState::Claimed);
@@ -476,215 +461,208 @@ impl SheetsArea {
                 let position = |section: &adw::SidebarSection| {
                     (0..section.items().n_items()).find(|&i| section.item(i).as_ref() == Some(item))
                 };
-                position(&this.items_section).map(|i| MenuTarget::Item(i as usize))
+                position(&this.items_section)
+                    .and_then(|i| this.item_at(i))
+                    .map(MenuTarget::Item)
             });
             this.menu_target.set(target);
         });
     }
 
-    fn connect_canvas(self: &Rc<Self>) {
+    /// Follows the sheet shown and the zoom, and opens the context menu
+    /// (NINT-16).
+    fn connect_view(self: &Rc<Self>) {
         let weak = Rc::downgrade(self);
-        self.canvas.connect_selected(move |selection| {
+        self.view.connect_pages_changed(move || {
             if let Some(this) = weak.upgrade() {
-                this.selection.set(selection);
                 this.refresh();
             }
         });
         let weak = Rc::downgrade(self);
-        self.canvas.connect_context_menu(move |x, y| {
+        self.view.connect_zoom_changed(move |zoom| {
             if let Some(this) = weak.upgrade() {
-                let menu = context_menu(this.selection.get());
-                this.context_menu.set_menu_model(Some(&menu));
-                this.context_menu
-                    .set_pointing_to(Some(&gtk::gdk::Rectangle::new(x as i32, y as i32, 1, 1)));
-                this.context_menu.popup();
+                desk_ui::show_zoom(&this.bottom.zoom, zoom);
             }
         });
+        let click = gtk::GestureClick::builder()
+            .button(gdk::BUTTON_SECONDARY)
+            .build();
+        let weak = Rc::downgrade(self);
+        click.connect_pressed(move |gesture, _, x, y| {
+            let Some(this) = weak.upgrade() else { return };
+            gesture.set_state(gtk::EventSequenceState::Claimed);
+            // What the click lands on is selected first.
+            this.editor().select_object_at(x, y);
+            this.open_context_menu(x, y);
+        });
+        self.view.area().add_controller(click);
+        let keys = gtk::EventControllerKey::new();
+        let weak = Rc::downgrade(self);
+        keys.connect_key_pressed(move |_, key, _, modifiers| {
+            let menu_key = key == gdk::Key::Menu
+                || (key == gdk::Key::F10 && modifiers == gdk::ModifierType::SHIFT_MASK);
+            let Some(this) = weak.upgrade().filter(|_| menu_key) else {
+                return glib::Propagation::Proceed;
+            };
+            if let Some((x, y)) = this.selection_in_sight() {
+                this.open_context_menu(x, y);
+            }
+            glib::Propagation::Stop
+        });
+        self.view.area().add_controller(keys);
+    }
+
+    /// The middle of the part in sight of what is selected, or of the sheet
+    /// when nothing is, on the area.
+    fn selection_in_sight(&self) -> Option<(f64, f64)> {
+        let sight = self.view.in_sight()?;
+        let (page, (x0, y0, x1, y1)) = self
+            .view
+            .selection_bounds()
+            .unwrap_or((self.current(), sight));
+        let (left, top, right, bottom) = sight;
+        let x = (x0.max(left) + x1.min(right)) / 2.0;
+        let y = (y0.max(top) + y1.min(bottom)) / 2.0;
+        self.view.to_area(page, x, y)
+    }
+
+    fn open_context_menu(&self, x: f64, y: f64) {
+        let editor = self.editor();
+        let menu = context_menu(
+            editor.selected_cells().is_some(),
+            editor.has_selected_objects(),
+        );
+        self.context_menu.set_menu_model(Some(&menu));
+        self.context_menu
+            .set_pointing_to(Some(&gdk::Rectangle::new(x as i32, y as i32, 1, 1)));
+        self.context_menu.popup();
     }
 
     /// Shows the sheet at `index`, with nothing selected on it.
     fn show_sheet(&self, index: usize) {
-        if index >= self.sheet_count() {
-            return;
-        }
-        self.current.set(index);
-        self.selection.set(Selection::None);
         self.menu_target.set(None);
-        self.refresh();
-    }
-
-    fn select(&self, selection: Selection) {
-        self.selection.set(selection);
-        self.refresh();
+        self.editor().select_objects(Vec::new());
+        self.view.turn_to(index);
     }
 
     /// The sheet that a command of the sidebar's menu is for: the one it
     /// was opened on, or the one shown.
-    fn target_sheet(&self) -> usize {
+    fn target_sheet(&self) -> Option<NodeId> {
         match self.menu_target.take() {
-            Some(MenuTarget::Sheet(index)) => index,
-            _ => self.current.get(),
+            Some(MenuTarget::Sheet(sheet)) => Some(sheet),
+            _ => self.sheet_id(self.current()),
         }
     }
 
     /// The item that a command is for: the one the sidebar's menu was
     /// opened on, or the one selected.
-    fn target_item(&self) -> Option<usize> {
+    fn target_item(&self) -> Option<NodeId> {
         match self.menu_target.take() {
-            Some(MenuTarget::Item(index)) => Some(index),
-            _ => self.selection.get().item(),
+            Some(MenuTarget::Item(item)) => Some(item),
+            _ => self.selected(),
         }
     }
 
     /// The identifier of the sheet at `index`.
     fn sheet_id(&self, index: usize) -> Option<NodeId> {
-        let editor = self.editor.borrow();
-        editor.document().sheets()?.get(index).map(|s| s.id)
+        let document = self.editor().document();
+        document.sheets()?.get(index).map(|s| s.id)
     }
 
-    /// The identifier of the item selected on the sheet shown; none, with
-    /// the error bell, when nothing is.
-    fn selected_item(&self) -> Option<NodeId> {
-        let item = self.item_id(self.current.get(), self.selection.get().item());
-        if item.is_none() {
-            self.root.error_bell();
-        }
-        item
-    }
-
-    /// The identifier of the item at `index` of the sheet at `sheet`.
-    fn item_id(&self, sheet: usize, index: Option<usize>) -> Option<NodeId> {
-        self.sheet(sheet).items.get(index?).map(|i| i.id)
+    /// The identifier of the item at `index` of the sidebar.
+    fn item_at(&self, index: u32) -> Option<NodeId> {
+        let sheet = self.sheet(self.current());
+        sheet.items.get(index as usize).map(|i| i.id)
     }
 
     /// Changes the document as one action that undo takes back (NDOC-08,
-    /// B-167). The change returns the sheet to show and the selection, or
-    /// why it could not be made, which leaves the document as it was and
-    /// enters no history.
-    fn change(
+    /// B-167), and shows the sheet that the change gives, with nothing
+    /// selected when it is another one; the sheet shown stays when it gives
+    /// none.
+    fn change(&self, name: &str, f: impl FnOnce(&mut Edit) -> Result<Option<NodeId>, ModelError>) {
+        let current = self.current();
+        let was = self.sheet_id(current);
+        let editor = self.editor();
+        let Some(shown) = editor.change_document(name, f) else {
+            return;
+        };
+        if shown.is_some_and(|shown| Some(shown) != was) {
+            editor.select_objects(Vec::new());
+        }
+        let document = editor.document();
+        if let Some(Ok(index)) = shown.or(was).map(|id| document.sheet_index(id)) {
+            self.view.turn_to(index);
+        }
+    }
+
+    /// Changes the table selected as one action that undo takes back, or
+    /// rings the bell when it cannot be made.
+    fn change_table<E>(
         &self,
         name: &str,
-        f: impl FnOnce(&mut Edit, usize, Selection) -> Result<(usize, Selection), ModelError>,
-    ) -> bool {
-        let was = (self.current.get(), self.selection.get());
-        let result = {
-            let mut editor = self.editor.borrow_mut();
-            let recorded = editor.recorded();
-            editor
-                .edit(name, |edit| f(edit, was.0, was.1))
-                .map(|place| (place, editor.recorded() > recorded, editor.undo_depth()))
-        };
-        match result {
-            Ok(((current, selection), entered, depth)) => {
-                self.current.set(current);
-                self.selection.set(selection);
-                // A change that changes nothing, as a name given again, is
-                // not a step of the history.
-                if entered {
-                    self.places.borrow_mut().entered(was, depth);
-                    self.edited();
-                }
-                self.refresh();
-                true
-            }
-            Err(_) => {
+        change: impl FnOnce(&mut Table, &mut CellSelection) -> Result<(), E>,
+    ) {
+        let editor = self.editor();
+        if editor.is_locked() || editor.table_selection().is_none() {
+            self.root.error_bell();
+            return;
+        }
+        editor.rearrange_table(name, |table, cells| {
+            let before = table.clone();
+            if change(table, cells).is_err() {
+                *table = before;
                 self.root.error_bell();
-                false
             }
-        }
-    }
-
-    fn undo(&self) {
-        if !matches!(self.editor.borrow_mut().undo(), Ok(true)) {
-            return;
-        }
-        let now = (self.current.get(), self.selection.get());
-        let place = self.places.borrow_mut().undone(now);
-        self.restore(place);
-    }
-
-    fn redo(&self) {
-        if !matches!(self.editor.borrow_mut().redo(), Ok(true)) {
-            return;
-        }
-        let now = (self.current.get(), self.selection.get());
-        let place = self.places.borrow_mut().redone(now);
-        self.restore(place);
-    }
-
-    /// Shows a sheet and a selection that undo or redo brings back.
-    fn restore(&self, (current, selection): Place) {
-        self.current.set(current);
-        self.selection.set(selection);
-        self.edited();
-        self.refresh();
-    }
-
-    /// The document has changes that are not saved, and the window is to
-    /// save them.
-    fn edited(&self) {
-        self.modified.set(true);
-        let edited = self.host.borrow().as_ref().map(|host| host.edited.clone());
-        if let Some(edited) = edited {
-            edited();
-        }
+        });
     }
 
     /// Applies what the Inspector asks.
     fn inspector_changed(&self, change: Change) {
         match change {
             Change::SheetName(name) => {
-                let index = self.current.get();
-                self.rename_sheet(index, &name);
+                if let Some(sheet) = self.sheet_id(self.current()) {
+                    self.rename_sheet(sheet, &name);
+                }
             }
             Change::ItemName(name) => {
-                let Some(item) = self.selected_item() else {
+                let Some(item) = self.selected() else {
+                    self.root.error_bell();
                     return;
                 };
-                self.change(&tr("Rename Table"), |edit, current, selection| {
-                    edit.rename_table(item, &name)?;
-                    Ok((current, selection))
+                self.change("Rename Table", |edit| {
+                    edit.rename_table(item, &name).map(|()| None)
                 });
             }
             Change::NameShown(shown) => self.set_name_shown(shown),
             Change::Grid(grid) => {
-                let Some(item) = self.selected_item() else {
-                    return;
-                };
-                self.change(&tr("Change Table"), |edit, current, selection| {
-                    let grid = edit.set_table_outline(item, grid)?;
-                    Ok((current, clamped(selection, &grid)))
-                });
+                self.change_table("Change Table", |table, _| grid.apply_to(table));
             }
         }
     }
 
-    fn rename_sheet(&self, index: usize, name: &str) {
-        let Some(sheet) = self.sheet_id(index) else {
-            return;
-        };
-        self.change(&tr("Rename Sheet"), |edit, current, selection| {
-            edit.rename_sheet(sheet, name)?;
-            Ok((current, selection))
+    fn rename_sheet(&self, sheet: NodeId, name: &str) {
+        self.change("Rename Sheet", |edit| {
+            edit.rename_sheet(sheet, name).map(|()| None)
         });
     }
 
     fn set_name_shown(&self, shown: bool) {
-        let Some(item) = self.selected_item() else {
-            return;
-        };
-        self.change(&tr("Show Table Name"), |edit, current, selection| {
-            edit.show_table_name(item, shown)?;
-            Ok((current, selection))
+        self.change_table("Show Table Name", |table, _| {
+            table.options.show_name = shown;
+            Ok::<(), ModelError>(())
         });
     }
 
     /// Asks for a new name of a sheet, in a dialog (NTAB-04).
-    fn ask_sheet_name(self: &Rc<Self>, index: usize) {
-        if index >= self.sheet_count() {
+    fn ask_sheet_name(self: &Rc<Self>, sheet: NodeId) {
+        let Ok(name) = self
+            .editor()
+            .document()
+            .sheet(sheet)
+            .map(|s| s.name.clone())
+        else {
             return;
-        }
-        let name = self.sheet(index).name;
+        };
         let dialog = adw::AlertDialog::new(Some(&tr("Rename Sheet")), None);
         let entry = gtk::Entry::builder()
             .text(&name)
@@ -701,7 +679,7 @@ impl SheetsArea {
         let field = entry.clone();
         dialog.choose(Some(&self.root), gio::Cancellable::NONE, move |response| {
             if let (Some(this), "rename") = (weak.upgrade(), response.as_str()) {
-                this.rename_sheet(index, &field.text());
+                this.rename_sheet(sheet, &field.text());
             }
         });
         entry.grab_focus();
@@ -710,40 +688,32 @@ impl SheetsArea {
     /// Adds a row or a column next to the cell in focus (NTAB-06): Alt and
     /// the arrows, as decided for Desk Tables.
     fn add_line(&self, row: bool, after: bool) {
-        let name = match (row, after) {
-            (true, false) => tr("Add Row Above"),
-            (true, true) => tr("Add Row Below"),
-            (false, false) => tr("Add Column Before"),
-            (false, true) => tr("Add Column After"),
-        };
-        let Selection::Cells {
-            item,
-            anchor,
-            focus,
-        } = self.selection.get()
-        else {
+        if self.editor().selected_cells().is_none() {
             self.root.error_bell();
             return;
-        };
-        let Some(id) = self.item_id(self.current.get(), Some(item)) else {
-            return;
-        };
-        self.change(&name, |edit, current, selection| {
-            let line = if row { focus.0 } else { focus.1 };
-            edit.add_table_line(id, row, line + u32::from(after))?;
-            let shift = |(r, c): (u32, u32)| if row { (r + 1, c) } else { (r, c + 1) };
-            // The cells move with what was in them: a line added before the
-            // cell in focus pushes it on.
-            let selection = if after {
-                selection
-            } else {
-                Selection::Cells {
-                    item,
-                    anchor: shift(anchor),
-                    focus: shift(focus),
-                }
+        }
+        let name = if row { "Add Row" } else { "Add Column" };
+        self.change_table(name, |table, cells| {
+            let area = cells.area(table);
+            let at = match (row, after) {
+                (true, false) => area.row,
+                (true, true) => area.row_end(),
+                (false, false) => area.col,
+                (false, true) => area.col_end(),
             };
-            Ok((current, selection))
+            if row {
+                table.insert_rows(at, 1)?;
+            } else {
+                table.insert_cols(at, 1)?;
+            }
+            // The cells move with what was in them: a line added before
+            // them pushes them on.
+            if !after {
+                let shift = |(r, c): (u32, u32)| if row { (r + 1, c) } else { (r, c + 1) };
+                cells.anchor = shift(cells.anchor);
+                cells.focus = shift(cells.focus);
+            }
+            Ok::<(), TableError>(())
         });
     }
 
@@ -751,48 +721,35 @@ impl SheetsArea {
     /// selects its first cell (NTAB-05).
     fn insert_table(&self) {
         let stem = tr("Table");
-        let Some(sheet) = self.sheet_id(self.current.get()) else {
+        let Some(sheet) = self.sheet_id(self.current()) else {
             return;
         };
-        self.change(&tr("Insert Table"), |edit, current, _| {
-            let (rows, columns) = NEW_TABLE;
-            let id = edit.insert_table(sheet, &stem, rows, columns)?;
-            let item = edit
-                .document()
-                .sheet_objects(sheet)
-                .iter()
-                .position(|o| o.id == id)
-                .unwrap_or(0);
-            Ok((
-                current,
-                Selection::Cells {
-                    item,
-                    anchor: (0, 0),
-                    focus: (0, 0),
-                },
-            ))
+        let (rows, columns) = NEW_TABLE;
+        let editor = self.editor();
+        let made = editor.change_document("Insert Table", |edit| {
+            edit.insert_table(sheet, &stem, rows, columns)
         });
-        if let Some(item) = self.selection.get().item() {
-            self.canvas.scroll_to(item);
+        if let Some(table) = made {
+            editor.select_cell(table, (0, 0));
+            editor.show_in_sight(table, None);
         }
-        self.canvas.focus();
+        editor.focus();
     }
 
     /// Sets which actions can run, and the states that follow the
     /// selection.
     fn update_actions(&self) {
-        let count = self.sheet_count();
-        let current = self.current.get();
-        let selection = self.selection.get();
-        let sheet = self.sheet(current);
-        let item = selection.item().and_then(|i| sheet.items.get(i));
-        let cells = matches!(selection, Selection::Cells { .. });
-        let table = item.is_some_and(SheetItem::is_table);
+        let editor = self.editor();
+        let count = self.view.page_count();
+        let current = self.current();
+        let selection = editor.has_selected_objects();
+        let cells = editor.selected_cells().is_some();
+        let table = editor.table_selection();
         // A locked document takes no change, nor Undo and Redo (W027).
-        let free = !self.is_locked();
+        let free = !editor.is_locked();
         for (name, enabled) in [
-            ("undo", free && self.editor.borrow().undo_name().is_some()),
-            ("redo", free && self.editor.borrow().redo_name().is_some()),
+            ("undo", free && editor.can_undo()),
+            ("redo", free && editor.can_redo()),
             ("add-sheet", free),
             ("duplicate-sheet", free),
             ("rename-sheet", free),
@@ -807,9 +764,9 @@ impl SheetsArea {
             ("table-add-row-below", free && cells),
             ("table-add-column-before", free && cells),
             ("table-add-column-after", free && cells),
-            ("show-table-name", free && table),
-            ("deselect-all", selection != Selection::None),
-            ("zoom-to-selection", selection != Selection::None),
+            ("show-table-name", free && table.is_some()),
+            ("deselect-all", selection),
+            ("zoom-to-selection", selection),
         ] {
             if let Some(action) = self
                 .actions
@@ -822,59 +779,50 @@ impl SheetsArea {
         desk_ui::set_state(
             &self.actions,
             "show-table-name",
-            item.is_some_and(|i| i.name_shown).to_variant(),
+            table
+                .is_some_and(|(table, _)| table.options.show_name)
+                .to_variant(),
         );
     }
 
     fn add_actions(self: &Rc<Self>) {
         let simple: [(&str, AreaAction); 16] = [
-            ("undo", |this| this.undo()),
-            ("redo", |this| this.redo()),
+            ("undo", |this| this.editor().undo()),
+            ("redo", |this| this.editor().redo()),
             ("add-sheet", |this| {
                 let (sheet, table) = (tr("Sheet"), tr("Table"));
-                let after = this.sheet_id(this.current.get());
-                this.change(&tr("Add Sheet"), |edit, _, _| {
-                    let id = edit.add_sheet(after, &sheet, &table)?;
-                    Ok((edit.document().sheet_index(id)?, Selection::None))
+                let after = this.sheet_id(this.current());
+                this.change("Add Sheet", |edit| {
+                    edit.add_sheet(after, &sheet, &table).map(Some)
                 });
             }),
             ("duplicate-sheet", |this| {
-                let Some(sheet) = this.sheet_id(this.target_sheet()) else {
+                let Some(sheet) = this.target_sheet() else {
                     return;
                 };
                 let copy = tr("(copy)");
-                this.change(&tr("Duplicate Sheet"), |edit, _, _| {
-                    let id = edit.duplicate_sheet(sheet, &copy)?;
-                    Ok((edit.document().sheet_index(id)?, Selection::None))
+                this.change("Duplicate Sheet", |edit| {
+                    edit.duplicate_sheet(sheet, &copy).map(Some)
                 });
             }),
             ("delete-sheet", |this| {
-                let index = this.target_sheet();
-                let Some(sheet) = this.sheet_id(index) else {
+                let Some(sheet) = this.target_sheet() else {
                     return;
                 };
-                this.change(&tr("Delete Sheet"), |edit, current, selection| {
-                    edit.delete_sheet(sheet)?;
-                    let left = edit.document().sheets().map_or(1, |s| s.len());
-                    if index == current {
-                        Ok((index.min(left - 1), Selection::None))
-                    } else {
-                        Ok((current - usize::from(index < current), selection))
-                    }
+                this.change("Delete Sheet", |edit| {
+                    edit.delete_sheet(sheet).map(|()| None)
                 });
             }),
             ("rename-sheet", |this| {
-                let index = this.target_sheet();
-                this.ask_sheet_name(index);
+                if let Some(sheet) = this.target_sheet() {
+                    this.ask_sheet_name(sheet);
+                }
             }),
             ("delete-item", |this| {
-                let Some(item) = this.item_id(this.current.get(), this.target_item()) else {
+                let Some(item) = this.target_item() else {
                     return;
                 };
-                this.change(&tr("Delete"), |edit, current, _| {
-                    edit.delete_objects(&[item])?;
-                    Ok((current, Selection::None))
-                });
+                this.change("Delete", |edit| edit.delete_objects(&[item]).map(|()| None));
             }),
             ("insert-table", |this| this.insert_table()),
             ("table-add-row-above", |this| this.add_line(true, false)),
@@ -884,13 +832,13 @@ impl SheetsArea {
             }),
             ("table-add-column-after", |this| this.add_line(false, true)),
             ("previous-sheet", |this| {
-                let current = this.current.get();
+                let current = this.current();
                 if current > 0 {
                     this.show_sheet(current - 1);
                 }
             }),
-            ("next-sheet", |this| this.show_sheet(this.current.get() + 1)),
-            ("deselect-all", |this| this.select(Selection::None)),
+            ("next-sheet", |this| this.show_sheet(this.current() + 1)),
+            ("deselect-all", |this| this.editor().deselect_all()),
             ("show-in-inspector", |this| {
                 let show = this.host.borrow().as_ref().map(|h| h.show_level.clone());
                 if let Some(show) = show {
@@ -917,34 +865,24 @@ impl SheetsArea {
             else {
                 return;
             };
-            let index = this.target_sheet();
+            let Some(sheet) = this.target_sheet() else {
+                return;
+            };
+            let Ok(index) = this.editor().document().sheet_index(sheet) else {
+                return;
+            };
             let to = if way == "up" {
                 index.checked_sub(1)
             } else {
-                Some(index + 1)
+                Some(index + 1).filter(|&to| to < this.view.page_count())
             };
             let Some(to) = to else {
                 this.root.error_bell();
                 return;
             };
-            let Some(sheet) = this.sheet_id(index) else {
-                return;
-            };
-            if to >= this.sheet_count() {
-                this.root.error_bell();
-                return;
-            }
-            this.change(&tr("Move Sheet"), |edit, current, selection| {
-                edit.move_sheet(sheet, to)?;
-                // The sheet shown stays shown, wherever it went.
-                let current = if current == index {
-                    to
-                } else if current == to {
-                    index
-                } else {
-                    current
-                };
-                Ok((current, selection))
+            // The sheet shown stays shown, wherever it went.
+            this.change("Move Sheet", |edit| {
+                edit.move_sheet(sheet, to).map(|()| None)
             });
         });
         self.actions.add_action(&move_sheet);
@@ -958,11 +896,12 @@ impl SheetsArea {
             else {
                 return;
             };
-            let Some(index) = this.target_item() else {
+            let Some(item) = this.target_item() else {
                 return;
             };
-            let current = this.current.get();
-            let Some(item) = this.item_id(current, Some(index)) else {
+            let current = this.current();
+            let listed = this.sheet(current).items;
+            let Some(index) = listed.iter().position(|i| i.id == item) else {
                 return;
             };
             let target = match way.as_str() {
@@ -971,24 +910,22 @@ impl SheetsArea {
                 "previous-sheet" => current.checked_sub(1).map(|to| (to, 0)),
                 _ => Some((current + 1, 0)),
             };
-            let Some((sheet, to)) = target else {
+            let Some((sheet, to)) =
+                target.and_then(|(sheet, to)| Some((this.sheet_id(sheet)?, to)))
+            else {
                 this.root.error_bell();
                 return;
             };
-            let Some(sheet_id) = this.sheet_id(sheet) else {
-                this.root.error_bell();
-                return;
-            };
-            this.change(&tr("Move"), |edit, _, _| {
-                if sheet == current {
+            let here = this.sheet_id(current) == Some(sheet);
+            this.change("Move", |edit| {
+                if here {
                     edit.move_in_sheet(item, to)?;
                 } else {
-                    edit.move_to_sheet(item, sheet_id)?;
+                    edit.move_to_sheet(item, sheet)?;
                 }
-                let listed = edit.document().sheet_objects(sheet_id);
-                let at = listed.iter().position(|o| o.id == item).unwrap_or(0);
-                Ok((sheet, Selection::Item(at)))
+                Ok(Some(sheet))
             });
+            this.editor().select_objects(vec![item]);
         });
         self.actions.add_action(&move_item);
 
@@ -1012,12 +949,11 @@ impl SheetsArea {
                 return;
             };
             let level = match value.as_str() {
-                "in" => geometry::zoom_in(this.canvas.zoom()),
-                "out" => geometry::zoom_out(this.canvas.zoom()),
+                "in" => geometry::zoom_in(this.view.zoom()),
+                "out" => geometry::zoom_out(this.view.zoom()),
                 level => level.parse().unwrap_or(geometry::DEFAULT_ZOOM),
             };
-            this.canvas.set_zoom(level);
-            desk_ui::show_zoom(&this.bottom.zoom, level);
+            this.view.set_zoom(level);
         });
         self.actions.add_action(&zoom);
         // Zoom to Selection (B-027).
@@ -1025,8 +961,8 @@ impl SheetsArea {
         let weak = Rc::downgrade(self);
         to_selection.connect_activate(move |_, _| {
             let Some(this) = weak.upgrade() else { return };
-            match this.canvas.zoom_to_selection() {
-                Some(zoom) => desk_ui::show_zoom(&this.bottom.zoom, zoom),
+            match this.view.selection_bounds() {
+                Some((page, bounds)) => this.view.zoom_to_box(page, bounds),
                 None => this.root.error_bell(),
             }
         });
@@ -1051,28 +987,13 @@ impl SheetsArea {
 /// of cells (B-249): a table or a chart alone has the menu of the
 /// sidebar, and the sheet with nothing selected that of its tab. Their
 /// commands run on the selection and on the sheet shown.
-fn context_menu(selection: Selection) -> gio::Menu {
-    match selection {
-        Selection::Cells { .. } => desk_ui::cells_menu(&crate::PROFILE),
-        Selection::Item(_) => menus::item_menu(),
-        Selection::None => menus::sheet_menu(),
-    }
-}
-
-/// A selection of cells that stays inside a grid that shrank.
-fn clamped(selection: Selection, grid: &Outline) -> Selection {
-    let clamp = |(row, column): (u32, u32)| (row.min(grid.rows - 1), column.min(grid.columns - 1));
-    match selection {
-        Selection::Cells {
-            item,
-            anchor,
-            focus,
-        } => Selection::Cells {
-            item,
-            anchor: clamp(anchor),
-            focus: clamp(focus),
-        },
-        other => other,
+fn context_menu(cells: bool, objects: bool) -> gio::Menu {
+    if cells {
+        desk_ui::cells_menu(&crate::PROFILE)
+    } else if objects {
+        menus::item_menu()
+    } else {
+        menus::sheet_menu()
     }
 }
 
@@ -1173,126 +1094,25 @@ impl AppArea for SheetsArea {
         *self.host.borrow_mut() = Some(host);
     }
 
-    fn is_modified(&self) -> bool {
-        self.modified.get()
+    fn editor(&self) -> TextEditor {
+        self.editor.borrow().clone()
     }
 
     fn duplicate(&self) -> Rc<dyn AppArea> {
         // A copy without a title (NDOC-11).
-        Self::with_document(self.editor.borrow().snapshot())
+        Self::with_document(self.editor().document())
     }
 
-    fn document(&self) -> Document {
-        self.editor.borrow().snapshot()
-    }
-
-    fn show_document(&self, document: Document) {
-        *self.editor.borrow_mut() = Editor::new(document);
-        *self.places.borrow_mut() = Places::default();
-        self.current.set(0);
-        self.selection.set(Selection::None);
-        self.modified.set(false);
-        self.refresh();
-        self.select_first_cell();
-    }
-
-    fn mark_saved(&self) {
-        self.modified.set(false);
-        self.refresh();
-    }
-
-    fn mark_changed(&self) {
-        self.edited();
-        self.refresh();
-    }
-
-    fn edit(&self, name: &str, change: DocumentChange) {
-        self.change(name, |edit, current, selection| {
-            change(edit)?;
-            Ok((current, selection))
-        });
-    }
-
-    fn is_locked(&self) -> bool {
-        self.editor.borrow().document().is_locked()
-    }
-
-    fn set_locked(&self, locked: bool) {
-        self.editor.borrow_mut().set_locked(locked);
-        self.mark_changed();
-    }
-
-    fn focus(&self) {
-        self.canvas.focus();
-    }
-
-    fn history(&self) -> (Option<String>, Option<String>) {
-        let editor = self.editor.borrow();
-        (
-            editor.undo_name().map(str::to_owned),
-            editor.redo_name().map(str::to_owned),
-        )
+    fn show_document(self: Rc<Self>, document: Document) {
+        let editor = TextEditor::new(&self.view, document);
+        *self.editor.borrow_mut() = editor;
+        self.follow_editor();
     }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
-
-    #[test]
-    fn ntab_06_the_selection_stays_in_a_table_that_shrinks() {
-        let selection = Selection::Cells {
-            item: 0,
-            anchor: (9, 4),
-            focus: (2, 2),
-        };
-        let grid = Outline {
-            rows: 5,
-            columns: 3,
-            header_rows: 1,
-            header_columns: 1,
-            footer_rows: 0,
-        };
-        assert_eq!(
-            clamped(selection, &grid),
-            Selection::Cells {
-                item: 0,
-                anchor: (4, 2),
-                focus: (2, 2)
-            }
-        );
-    }
-
-    #[test]
-    fn b167_ac14_undo_shows_the_place_of_its_own_action_past_the_limit() {
-        // Each rename is made with the sheet of its number shown; Undo
-        // must bring back that sheet, also once the editor forgot the
-        // oldest actions.
-        let mut editor = Editor::new(Document::new_spreadsheet("Sheet", "Table"));
-        let sheet = editor.document().sheets().unwrap()[0].id;
-        let mut places = Places::default();
-        let steps = desk_model::MAX_UNDO + 5;
-        for step in 0..steps {
-            editor
-                .edit("Rename Sheet", |edit| {
-                    edit.rename_sheet(sheet, &format!("Sheet {step}"))
-                })
-                .unwrap();
-            places.entered((step, Selection::None), editor.undo_depth());
-        }
-        // No more places than the actions the editor keeps.
-        assert_eq!(places.undo.len(), editor.undo_depth());
-        let mut now = (steps, Selection::None);
-        let mut undone = 0;
-        while editor.undo().unwrap() {
-            undone += 1;
-            now = places.undone(now);
-            assert_eq!(now, (steps - undone, Selection::None));
-        }
-        assert_eq!(undone, desk_model::MAX_UNDO);
-        assert!(editor.redo().unwrap());
-        assert_eq!(places.redone(now), (now.0 + 1, Selection::None));
-    }
 
     #[test]
     fn b249_ac1_ac5_each_selection_opens_its_context_menu() {
@@ -1314,13 +1134,8 @@ mod tests {
             }
             out
         }
-        let cells = Selection::Cells {
-            item: 0,
-            anchor: (0, 0),
-            focus: (0, 0),
-        };
         assert_eq!(
-            actions(context_menu(cells).upcast_ref()),
+            actions(context_menu(true, true).upcast_ref()),
             [
                 "win.cut",
                 "win.copy",
@@ -1342,9 +1157,9 @@ mod tests {
                 "win.insert-comment",
             ]
         );
-        let item = actions(context_menu(Selection::Item(0)).upcast_ref());
+        let item = actions(context_menu(false, true).upcast_ref());
         assert_eq!(item, actions(menus::item_menu().upcast_ref()));
-        let sheet = actions(context_menu(Selection::None).upcast_ref());
+        let sheet = actions(context_menu(false, false).upcast_ref());
         assert_eq!(sheet, actions(menus::sheet_menu().upcast_ref()));
     }
 

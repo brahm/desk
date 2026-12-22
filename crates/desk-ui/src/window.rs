@@ -1196,12 +1196,11 @@ impl DocumentWindow {
         self.editor.borrow().clone()
     }
 
-    /// What holds the document of the window: the text editor, or the
-    /// area of the app (SF-13 AC-9).
-    fn held(&self) -> Option<Held> {
+    /// The editor of the document of the window, or of the area of the app
+    /// (SF-13 AC-9).
+    fn held(&self) -> Option<TextEditor> {
         self.editor()
-            .map(Held::Text)
-            .or_else(|| self.shown_area().cloned().map(Held::Area))
+            .or_else(|| self.shown_area().map(|area| area.editor()))
     }
 
     /// The area of the app, once it shows a document in place of the
@@ -1310,7 +1309,7 @@ impl DocumentWindow {
         if !self.autosaves() {
             return false;
         }
-        let Some(held) = self.held().filter(Held::is_modified) else {
+        let Some(held) = self.held().filter(TextEditor::is_modified) else {
             return true;
         };
         let file = self.writes.overtake();
@@ -1350,17 +1349,10 @@ impl DocumentWindow {
     /// The first save after the document opened, which keeps the file as
     /// it was opened, is made on the thread of the window.
     fn autosave_in_background(self: &Rc<Self>) {
-        // shortcut: written on this thread, on another once an area marks a save point (B-251).
-        // A sheet of thousands of rows stops the window for a moment
-        // while it is written.
-        if self.area.is_some() {
-            self.autosave();
-            return;
-        }
         let Some(path) = self.path.borrow().clone() else {
             return;
         };
-        let (Some(opener), Some(editor)) = (self.profile.files, self.editor()) else {
+        let (Some(opener), Some(editor)) = (self.profile.files, self.held()) else {
             return;
         };
         if !self.autosaves() || !editor.is_modified() {
@@ -1375,7 +1367,7 @@ impl DocumentWindow {
             return;
         }
         let point = editor.save_point();
-        let Some((document, preview)) = self.copy_to_save(&editor, &path, false) else {
+        let Some((document, preview)) = self.to_save(&path, false) else {
             return;
         };
         let protection = self.protection.borrow().clone();
@@ -1423,7 +1415,7 @@ impl DocumentWindow {
         // A document opened meanwhile, or a write that came after, is not
         // the one this write was of.
         let current = self.path.borrow().as_deref() == Some(path)
-            && self.editor().is_some_and(|e| e.is(editor));
+            && self.held().is_some_and(|e| e.is(editor));
         if !current || number <= self.writes.applied.get() {
             return;
         }
@@ -1725,7 +1717,7 @@ impl DocumentWindow {
         }
         self.show_lock();
         self.refresh();
-        area.focus();
+        area.editor().focus();
     }
 
     /// Opens the Inspector with the first document of a window, as in
@@ -1756,7 +1748,7 @@ impl DocumentWindow {
     fn show_document(self: &Rc<Self>, document: Document) {
         // An area shows the document itself (SF-13 AC-9).
         if let Some(area) = &self.area {
-            area.show_document(document);
+            area.clone().show_document(document);
             self.show_area();
             return;
         }
@@ -2399,10 +2391,9 @@ impl DocumentWindow {
                 return false;
             }
             let (old, new) = (from.to_owned(), to.to_owned());
-            held.edit(
-                "Replace Font",
-                Box::new(move |edit| edit.replace_font_family(&old, &new)),
-            );
+            held.change_document("Replace Font", move |edit| {
+                edit.replace_font_family(&old, &new)
+            });
             this.warnings
                 .borrow_mut()
                 .retain(|w| w.font.as_deref() != Some(from));
@@ -2441,8 +2432,7 @@ impl DocumentWindow {
                 crate::password::Change::Remove => None,
             };
             match this.held() {
-                Some(Held::Text(editor)) => editor.note_changed_outside(),
-                Some(Held::Area(area)) => area.mark_changed(),
+                Some(held) => held.note_changed_outside(),
                 None => this.refresh(),
             }
         });
@@ -2531,10 +2521,9 @@ impl DocumentWindow {
                 this.say_nothing_smaller();
                 return;
             }
-            held.edit(
-                "Reduce File Size",
-                Box::new(|edit| crate::reduce::apply(changes, edit)),
-            );
+            held.change_document("Reduce File Size", |edit| {
+                crate::reduce::apply(changes, edit)
+            });
             this.toasts
                 .add_toast(adw::Toast::new(&tr("File size reduced")));
             this.refresh();
@@ -2706,29 +2695,16 @@ impl DocumentWindow {
         }
     }
 
-    /// The document as it is saved, as [`Self::copy_to_save`] says.
+    /// The document as it is saved, with the fields of its file name
+    /// showing `named`, or a copy of it as final when `as_final`, and the
+    /// first page for the preview of the file; none, saying why, when a
+    /// copy as final cannot be made.
     fn to_save(
         &self,
         named: &Path,
         as_final: bool,
     ) -> Option<(Document, Option<desk_render::DisplayList>)> {
-        match self.held()? {
-            Held::Text(editor) => self.copy_to_save(&editor, named, as_final),
-            // An area has no preview of its file yet (B-251).
-            Held::Area(area) => Some((area.document(), None)),
-        }
-    }
-
-    /// The document as it is saved, with the fields of its file name
-    /// showing `named`, or a copy of it as final when `as_final`, and the
-    /// first page for the preview of the file; none, saying why, when a
-    /// copy as final cannot be made.
-    fn copy_to_save(
-        &self,
-        editor: &TextEditor,
-        named: &Path,
-        as_final: bool,
-    ) -> Option<(Document, Option<desk_render::DisplayList>)> {
+        let editor = self.held()?;
         let document = if as_final {
             match editor.document().final_copy() {
                 Ok(copy) => copy,
@@ -2746,7 +2722,9 @@ impl DocumentWindow {
         let mut document = crate::fields::saved(document, &named.to_string_lossy());
         // How it shows, to reopen the same way (INT-08, DOC-16); a copy
         // as final shows changes as a new document does (REV-07).
-        document.set_view(Some(self.current_view()));
+        if self.area.is_none() {
+            document.set_view(Some(self.current_view()));
+        }
         if as_final {
             document.set_markup(desk_model::Markup::default());
         }
@@ -3140,15 +3118,12 @@ impl DocumentWindow {
         format: crate::TemplateFormat,
         path: &Path,
     ) -> Result<Vec<u8>, String> {
-        // An area has no preview of its file yet (B-251).
-        if let Some(area) = self.shown_area() {
-            let protection = self.protection.borrow().clone();
-            return (format.save)(&area.document(), None, protection.as_ref());
-        }
-        let editor = self.editor().ok_or_else(|| tr("There is no document."))?;
+        let editor = self.held().ok_or_else(|| tr("There is no document."))?;
         let pages = editor.saved_pages();
         let mut document = crate::fields::saved(editor.document(), &path.to_string_lossy());
-        document.set_view(Some(self.current_view()));
+        if self.area.is_none() {
+            document.set_view(Some(self.current_view()));
+        }
         let protection = self.protection.borrow().clone();
         let preview = pages
             .first()
@@ -3512,12 +3487,10 @@ impl DocumentWindow {
         *self.path.borrow_mut() = Some(path.to_owned());
         self.saw_file(path);
         *self.name.borrow_mut() = display_name(path);
-        if let Some(editor) = self.editor() {
+        if let Some(editor) = self.held() {
             editor.set_file_name(&self.file());
             editor.refresh_fields();
             editor.mark_saved();
-        } else if let Some(area) = self.shown_area() {
-            area.mark_saved();
         }
         remember_recent(path);
         self.refresh();
@@ -4645,7 +4618,7 @@ impl DocumentWindow {
                 let document = held.document();
                 let change = move |metadata| {
                     let set = move |edit: &mut desk_model::Edit| edit.set_metadata(metadata);
-                    held.edit("Change Document Info", Box::new(set));
+                    held.change_document("Change Document Info", set);
                 };
                 let path = this.path.borrow().clone();
                 crate::properties::show(&this.window(), &document, path.as_deref(), change);
@@ -5741,12 +5714,9 @@ impl DocumentWindow {
     }
 
     /// The names of the changes that Undo takes back and Redo brings
-    /// back: those of the text editor, or of the area of the app (D-093).
+    /// back (D-093).
     fn history(&self) -> (Option<String>, Option<String>) {
-        if let Some(area) = self.shown_area() {
-            return area.history();
-        }
-        let editor = self.editor();
+        let editor = self.held();
         (
             editor.as_ref().and_then(TextEditor::undo_name),
             editor.as_ref().and_then(TextEditor::redo_name),
@@ -7485,59 +7455,6 @@ impl Writes {
     /// The last write, once one that is being made has ended.
     fn lock(&self) -> MutexGuard<'_, Written> {
         self.file.lock().unwrap_or_else(PoisonError::into_inner)
-    }
-}
-
-/// What holds the document of a window, which is saved the same way
-/// whichever it is (SF-13 AC-9).
-enum Held {
-    /// The text editor of Desk Writer and Desk Slides.
-    Text(TextEditor),
-    /// The area of an app that draws its own documents.
-    Area(Rc<dyn AppArea>),
-}
-
-impl Held {
-    fn is_modified(&self) -> bool {
-        match self {
-            Self::Text(editor) => editor.is_modified(),
-            Self::Area(area) => area.is_modified(),
-        }
-    }
-
-    fn document(&self) -> Document {
-        match self {
-            Self::Text(editor) => editor.document(),
-            Self::Area(area) => area.document(),
-        }
-    }
-
-    fn edit(&self, name: &str, change: crate::app_area::DocumentChange) {
-        match self {
-            Self::Text(editor) => editor.edit_document(name, change),
-            Self::Area(area) => area.edit(name, change),
-        }
-    }
-
-    fn is_locked(&self) -> bool {
-        match self {
-            Self::Text(editor) => editor.is_locked(),
-            Self::Area(area) => area.is_locked(),
-        }
-    }
-
-    fn set_locked(&self, locked: bool) {
-        match self {
-            Self::Text(editor) => editor.set_locked(locked),
-            Self::Area(area) => area.set_locked(locked),
-        }
-    }
-
-    fn mark_saved(&self) {
-        match self {
-            Self::Text(editor) => editor.mark_saved(),
-            Self::Area(area) => area.mark_saved(),
-        }
     }
 }
 

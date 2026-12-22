@@ -16,6 +16,7 @@ use desk_model::sheets::Outline;
 use crate::view::{ItemKind, Sheet, SheetItem};
 
 use desk_ui::i18n::{n_, tr, trc};
+use desk_ui::spin_row;
 
 /// A change that the Inspector asks of the window.
 #[derive(Clone, Debug, PartialEq)]
@@ -83,13 +84,6 @@ fn note(text: &str) -> gtk::Label {
         .wrap(true)
         .xalign(0.0)
         .css_classes(["dim-label"])
-        .build()
-}
-
-fn spin_row(title: &str, lower: f64, upper: f64) -> adw::SpinRow {
-    adw::SpinRow::builder()
-        .title(title)
-        .adjustment(&gtk::Adjustment::new(lower, lower, upper, 1.0, 5.0, 0.0))
         .build()
 }
 

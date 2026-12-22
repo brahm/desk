@@ -74,6 +74,7 @@ pub(crate) use objects::refresh_contour;
 pub use objects::{NewShape, ObjectInfo, ObjectStylesInfo};
 pub use outline::OutlineRow;
 pub use sections::has_sections_clip;
+pub use tables::CellSelection;
 
 use desk_model::Story;
 
@@ -402,15 +403,19 @@ fn at_spot(document: &Document, spot: Spot) -> Result<desk_model::Position, Mode
 }
 
 /// The selections before and after each action of the history, with the
-/// number that names the action. It keeps as many as the history of the
-/// model, [`desk_model::MAX_UNDO`], which drops the oldest beyond that.
+/// number that names the action, and the cells to select when it is undone
+/// or redone. It keeps as many as the history of the model,
+/// [`desk_model::MAX_UNDO`], which drops the oldest beyond that.
 #[derive(Debug, Default)]
-pub(crate) struct Selections(Vec<(Selection, Selection, u64)>);
+pub(crate) struct Selections(Vec<Selected>);
+
+/// The selections of an action, as [`Selections`] keeps them.
+type Selected = (Selection, Selection, u64, Option<CellSelection>);
 
 impl Selections {
     /// Adds the selections of the last action, and leaves out the oldest
     /// when the history is full.
-    fn push(&mut self, entry: (Selection, Selection, u64)) {
+    fn push(&mut self, entry: Selected) {
         if self.0.len() >= desk_model::MAX_UNDO {
             self.0.remove(0);
         }
@@ -419,7 +424,7 @@ impl Selections {
 }
 
 impl std::ops::Deref for Selections {
-    type Target = Vec<(Selection, Selection, u64)>;
+    type Target = Vec<Selected>;
 
     fn deref(&self) -> &Self::Target {
         &self.0
@@ -546,7 +551,9 @@ struct State {
     /// The guides it snaps to.
     guides: Vec<crate::view::Guide>,
     /// The cells selected in the selected table (TAB-05).
-    cells: Option<tables::CellSelection>,
+    cells: Option<CellSelection>,
+    /// The table whose name is drawn above its reference tabs (T058).
+    raised_name: Option<desk_model::NodeId>,
     /// The field that edits the text of a cell.
     cell_editor: Option<tables::CellEditor>,
     /// How wide the text flows in Screen View, in points, and its Text
@@ -570,8 +577,27 @@ impl State {
     fn record(&mut self, before: Selection, after: Selection) {
         let action = self.next_action;
         self.next_action += 1;
-        self.undo.push((before, after, action));
+        let cells = self.cells_selected();
+        self.undo.push((before, after, action, cells));
         self.redo.clear();
+    }
+
+    /// The cells selected, of the only object selected.
+    fn cells_selected(&self) -> Option<CellSelection> {
+        self.cells.filter(|cells| self.objects == [cells.id])
+    }
+
+    /// Selects the cells that an action undone or redone was made with, and
+    /// keeps in `entry` those selected now for the way back.
+    fn swap_cells(&mut self, entry: &mut Selected) {
+        let now = self.cells_selected();
+        let Some(cells) = std::mem::replace(&mut entry.3, now) else {
+            return;
+        };
+        if self.editor.document().objects().get(cells.id).is_some() {
+            self.objects = vec![cells.id];
+            self.cells = Some(cells);
+        }
     }
 
     /// Lays out a document as the view shows it: as pages, or in Screen
@@ -855,6 +881,7 @@ impl TextEditor {
                 selectable: objects::Selectable::default(),
                 guides: Vec::new(),
                 cells: None,
+                raised_name: None,
                 cell_editor: None,
                 screen: None,
                 attached: Attached {
@@ -1523,13 +1550,11 @@ impl TextEditor {
         let restored = {
             let mut state = self.state.borrow_mut();
             match state.editor.undo() {
-                Ok(true) => {
-                    let pair = state.undo.pop();
-                    if let Some(pair) = pair {
-                        state.redo.push(pair);
-                    }
-                    pair.map(|p| p.0)
-                }
+                Ok(true) => state.undo.pop().map(|mut entry| {
+                    state.swap_cells(&mut entry);
+                    state.redo.push(entry);
+                    entry.0
+                }),
                 _ => None,
             }
         };
@@ -1552,13 +1577,11 @@ impl TextEditor {
         let restored = {
             let mut state = self.state.borrow_mut();
             match state.editor.redo() {
-                Ok(true) => {
-                    let pair = state.redo.pop();
-                    if let Some(pair) = pair {
-                        state.undo.push(pair);
-                    }
-                    pair.map(|p| p.1)
-                }
+                Ok(true) => state.redo.pop().map(|mut entry| {
+                    state.swap_cells(&mut entry);
+                    state.undo.push(entry);
+                    entry.1
+                }),
                 _ => None,
             }
         };
@@ -1872,12 +1895,29 @@ impl TextEditor {
         self.state.borrow().file_name.clone()
     }
 
-    /// Changes the document as a whole, as one action of the history
-    /// called `name`.
-    pub(crate) fn edit_document(&self, name: &str, change: crate::app_area::DocumentChange) {
+    /// Changes the document as one action of the history called `name`, and
+    /// gives what the change gives. A change that cannot be made leaves the
+    /// document as it was and rings the bell (B-167).
+    pub fn change_document<T>(
+        &self,
+        name: &str,
+        change: impl FnOnce(&mut desk_model::Edit) -> Result<T, ModelError>,
+    ) -> Option<T> {
+        if self.refuse_if_locked() {
+            return None;
+        }
         // Not of the header or the text box that the cursor is in.
         self.leave_story(None);
-        self.format_edit(name, change);
+        let mut made = None;
+        let result = self.format_edit_quiet(name, |edit| {
+            made = Some(change(edit)?);
+            Ok(())
+        });
+        if result.is_err() {
+            self.view.area().error_bell();
+            return None;
+        }
+        made
     }
 
     /// The language and region of the document (PXV-09).
@@ -2820,7 +2860,7 @@ impl TextEditor {
     }
 
     /// Sets the text of a header or a footer from the text of its row in
-    /// the Inspector, as [`crate::headers_pane`] writes it.
+    /// the Inspector, as `crate::headers_pane` writes it.
     pub fn set_header_footer_text(&self, place: MarginPlace, text: &str) {
         let file_name = self.file_name();
         let text = text.to_owned();
@@ -3110,6 +3150,7 @@ impl TextEditor {
         // An edit ends the preview of a mail merge, which shows the
         // document as it is again (MAL-04).
         self.state.borrow_mut().merge_preview = None;
+        self.keep_cells_in_table();
         if !self.sync_story() {
             let mut state = self.state.borrow_mut();
             state.layout = state.lay_out(state.editor.document());
@@ -3121,6 +3162,10 @@ impl TextEditor {
         self.show_pages();
         self.state.borrow_mut().goal = None;
         self.select(selection);
+        if self.selected_cells().is_some() {
+            // The value of the cell, or with Undo the cell, may be another.
+            self.describe_table_or_chart();
+        }
         self.update_squiggles();
         self.changed();
     }
@@ -3459,6 +3504,9 @@ impl TextEditor {
             self.view.set_alone(self.is_presentation());
         }
         self.view.set_pages(pages);
+        // They are drawn with the names of the tables in their places.
+        self.state.borrow_mut().raised_name = None;
+        self.show_reference_tabs();
         self.view.set_invisibles(invisibles);
         self.show_comment_marks();
         self.show_outlines();
@@ -4445,6 +4493,11 @@ impl TextEditor {
     }
 
     fn handle_key(&self, key: gdk::Key, modifiers: gdk::ModifierType) -> bool {
+        // A sheet has no text of its own: with nothing selected the key is
+        // for the window, so that Tab leaves the sheet.
+        if self.is_spreadsheet() && self.story().is_none() {
+            return false;
+        }
         let shift = modifiers.contains(gdk::ModifierType::SHIFT_MASK);
         let control = modifiers.contains(gdk::ModifierType::CONTROL_MASK);
         let (document, layout, selection) = {
@@ -4645,6 +4698,22 @@ impl TextEditor {
             ) && this.refuse_if_locked()
             {
                 return glib::Propagation::Stop;
+            }
+            // A sheet has no pages to turn: these keys scroll it.
+            if this.is_spreadsheet()
+                && matches!(
+                    key,
+                    gdk::Key::Page_Up
+                        | gdk::Key::KP_Page_Up
+                        | gdk::Key::Page_Down
+                        | gdk::Key::KP_Page_Down
+                        | gdk::Key::Home
+                        | gdk::Key::KP_Home
+                        | gdk::Key::End
+                        | gdk::Key::KP_End
+                )
+            {
+                return glib::Propagation::Proceed;
             }
             if this.table_key(key, modifiers)
                 || this.page_key(key, modifiers)

@@ -992,6 +992,11 @@ impl TextEditor {
         if self.story().is_some() {
             return false;
         }
+        if let Some((page, px, py)) = self.view.page_at(x, y)
+            && self.select_cell_at(page, px as f32, py as f32)
+        {
+            return true;
+        }
         let hit_id = self.view.page_at(x, y).and_then(|(page, px, py)| {
             let state = self.state.borrow();
             let reach = (REACH / self.view.scale()) as f32;
@@ -1016,8 +1021,10 @@ impl TextEditor {
 
     /// Selects objects, or none to go back to the text.
     pub fn select_objects(&self, ids: Vec<NodeId>) {
+        let had_cells = self.selected_cells().is_some();
         {
             let mut state = self.state.borrow_mut();
+            state.cells = None;
             let objects = state.editor.document().objects();
             let mut ids: Vec<NodeId> = objects
                 .iter()
@@ -1032,6 +1039,10 @@ impl TextEditor {
             }
             state.objects = ids;
         }
+        if had_cells {
+            // The cells are not marked any more.
+            self.show_selection();
+        }
         self.show_objects();
         self.describe_table_or_chart();
         self.selection_changed();
@@ -1041,6 +1052,7 @@ impl TextEditor {
     /// where a drag puts them.
     pub(super) fn show_objects(&self) {
         let scale = self.view.scale();
+        let cells = self.sheet_cells().is_some();
         let (marks, guides) = {
             let mut state = self.state.borrow_mut();
             let document = state.editor.document().clone();
@@ -1054,6 +1066,8 @@ impl TextEditor {
                         marks.push(mark(placement.page, &placement.placed(original)));
                     }
                 }
+                // The table of a sheet has its reference tabs.
+                _ if cells => {}
                 _ => {
                     for &id in &state.objects {
                         if let Some((page, placed)) = find(&state.layout, id) {
@@ -1092,6 +1106,7 @@ impl TextEditor {
             self.view.turn_to(mark.page);
         }
         self.view.set_object_marks(marks, guides);
+        self.show_reference_tabs();
         self.show_threads();
     }
 
@@ -1929,7 +1944,7 @@ impl TextEditor {
 
     /// Puts a shape of the shape library or of My Shapes in the middle of
     /// the page in sight, and selects it (W113).
-    pub fn insert_library_shape(&self, made: crate::shape_library::Made) {
+    pub(crate) fn insert_library_shape(&self, made: crate::shape_library::Made) {
         match made {
             crate::shape_library::Made::New(shape) => self.insert_shape(shape),
             crate::shape_library::Made::Shape(outline, size) => {
@@ -2406,10 +2421,14 @@ impl TextEditor {
         if presses == 1 && !shift && !control && self.press_shape_control(page, px, py) {
             return true;
         }
+        if self.press_reference_tabs(page, px, py) {
+            return true;
+        }
+        let cells = self.sheet_cells().is_some();
         let (mut grabbed, hit_id) = {
             let state = self.state.borrow();
             let mut grabbed = None;
-            if state.story.is_none() {
+            if state.story.is_none() && !cells {
                 for &id in &state.objects {
                     if let Some((p, placed)) = find(&state.layout, id)
                         && p == page
@@ -2470,9 +2489,7 @@ impl TextEditor {
             }
             let marquee = presses == 1 && self.marquee_starts(page, px, py);
             if self.has_selected_objects() && !(marquee && (shift || control)) {
-                self.state.borrow_mut().objects.clear();
-                self.show_objects();
-                self.selection_changed();
+                self.select_objects(Vec::new());
             }
             if marquee {
                 return self.start_marquee(page, (px, py));
@@ -2883,8 +2900,13 @@ impl TextEditor {
                         .map(|(page, placed)| (id, page, placed.object.holds_text())),
                     _ => None,
                 };
-                if let Some((id, page, true)) = found {
-                    self.edit_text_box(id, page, None);
+                match (found, &ids[..]) {
+                    (Some((id, page, true)), _) => self.edit_text_box(id, page, None),
+                    // On a sheet it goes into the first cell of a table.
+                    (_, &[id]) if self.is_spreadsheet() && self.table_of(id).is_some() => {
+                        self.select_cell(id, (0, 0));
+                    }
+                    _ => {}
                 }
             }
             // The window opens the context menu with Menu and Shift+F10

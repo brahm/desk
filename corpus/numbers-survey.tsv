@@ -1511,10 +1511,10 @@ NS-1437	Keys: Moving in text	Move to the beginning of the current paragraph	Opti
 NS-1438	Keys: Moving in text	Move to the end of the current paragraph	Option-Down Arrow	In	NOBJ-01 NGNM-11 T074 T132	mapped	C4 C3	-	planned	rule	-	-
 NS-1439	Keys: Moving in text	Find the selected item in the spreadsheet	Cmd-E with the Find window open	In	NOBJ-08 T173	mapped	C3	-	planned	rule	-	-
 NS-1440	Keys: Moving in text	Jump to a selection in a spreadsheet	Cmd-J	In	NOBJ-08 T173	mapped	C3	-	planned	rule	-	-
-NS-1441	Keys: Moving in text	Scroll up the sheet	Page Up	In	NINT-02 NGNM-11 T014	mapped	B1	The keys of the scrolled window of GTK, which the canvas lets through	same	code	-	Read in the code (tables/canvas.rs); not run
-NS-1442	Keys: Moving in text	Scroll down the sheet	Page Down	In	NINT-02 NGNM-11 T014	mapped	B1	The keys of the scrolled window of GTK, which the canvas lets through	same	code	-	Read in the code (tables/canvas.rs); not run
-NS-1443	Keys: Moving in text	Scroll to the beginning of the sheet	Home or Fn-Up Arrow	In	NINT-02 NGNM-11 T014	mapped	B1	The keys of the scrolled window of GTK, which the canvas lets through	same	code	-	Read in the code (tables/canvas.rs); not run
-NS-1444	Keys: Moving in text	Scroll to the end of the sheet	End or Fn-Down Arrow	In	NINT-02 NGNM-11 T014	mapped	B1	The keys of the scrolled window of GTK, which the canvas lets through	same	code	-	Read in the code (tables/canvas.rs); not run
+NS-1441	Keys: Moving in text	Scroll up the sheet	Page Up	In	NINT-02 NGNM-11 T014	mapped	B1	The same keys	same	code	-	Read in the code (editing.rs); not run
+NS-1442	Keys: Moving in text	Scroll down the sheet	Page Down	In	NINT-02 NGNM-11 T014	mapped	B1	The same keys	same	code	-	Read in the code (editing.rs); not run
+NS-1443	Keys: Moving in text	Scroll to the beginning of the sheet	Home or Fn-Up Arrow	In	NINT-02 NGNM-11 T014	mapped	B1	The same keys	same	code	-	Read in the code (editing.rs); not run
+NS-1444	Keys: Moving in text	Scroll to the end of the sheet	End or Fn-Down Arrow	In	NINT-02 NGNM-11 T014	mapped	B1	The same keys	same	code	-	Read in the code (editing.rs); not run
 NS-1445	Keys: Moving in text	Center the insertion point in the app window	Ctrl-L	NA	-	-	-	-	n/a	rule	-	Emacs key of macOS; GNOME does not have it (D-022)
 NS-1446	Keys: Moving in text	Move down a page	Ctrl-V	NA	-	-	-	-	n/a	rule	-	Emacs key of macOS; GNOME does not have it (D-022)
 NS-1447	Keys: Selecting text	Select one or more characters	Click in front of the first character and drag across the characters you want to select	In	NOBJ-01 NGNM-11 T074 T132	mapped	C4 C3	-	planned	rule	-	-
@@ -1662,7 +1662,7 @@ NS-1588	Keys: Tables	Select all rows that intersect the current selection	Option
 NS-1589	Keys: Tables	Select all columns that intersect the current selection	Ctrl-Cmd-Return	In	NTAB-13 NXVI-18 T074	added	C4	-	planned	rule	-	-
 NS-1590	Keys: Tables	Select additional rows	Shift-Up Arrow or Shift-Down Arrow	In	NTAB-13 T074	mapped	C4	-	planned	rule	-	-
 NS-1591	Keys: Tables	Select additional columns	Shift-Right Arrow or Shift-Left Arrow	In	NTAB-13 T074	mapped	C4	-	planned	rule	-	-
-NS-1592	Keys: Tables	Select additional cells	Shift-click	In	NTAB-13 NGNM-11 T074	mapped	C4	-	planned	rule	-	-
+NS-1592	Keys: Tables	Select additional cells	Shift-click	In	NTAB-13 NGNM-11 T074	mapped	C4	Shift+click selects the cells up to the one pressed	same	code	-	Code: press_table selects the cells up to the one pressed with Shift (editing/tables.rs)
 NS-1593	Keys: Tables	Select only body cells in a row or column	Double-click the letter for the column or the number for the row	In	NTAB-13 NGNM-11 T074	mapped	C4	-	planned	rule	-	-
 NS-1594	Keys: Tables	Stop the reordering of rows or columns	Press Esc while dragging	In	NTAB-17 T058	mapped	C4	-	planned	rule	-	-
 NS-1595	Keys: Tables	Select a table from a cell selection	Cmd-Return	In	NTAB-13 T074	mapped	C4	Escape selects the table, then nothing	moved	test	B-137	No Ctrl+Return in Desk Tables
@@ -1692,8 +1692,8 @@ NS-1618	Keys: Tables	Move the selected table ten points	Press Shift and an arrow
 NS-1619	Keys: Tables	Resize all columns in a table proportionately	Select the table, then Shift-drag a resize handle	In	NTAB-08 NTAB-21 T061	mapped	C4	-	planned	rule	-	-
 NS-1620	Keys: Tables	Select the next cell or, if the last cell of a row is selected, add a new column	Tab	In	NTAB-14 T075	mapped	C4	Tab	same	presence	B-143	Listed in Keyboard Shortcuts; whether Tab in the last column adds a column was not run
 NS-1621	Keys: Tables	Select the previous cell	Shift-Tab	In	NTAB-14 T075	mapped	C4	Shift+Tab	same	presence	B-143	Listed in Keyboard Shortcuts; not run
-NS-1622	Keys: Tables	Select the cell below	Return	In	NTAB-14 T075	mapped	C4	Return	same	presence	B-143	Listed in Keyboard Shortcuts; not run
-NS-1623	Keys: Tables	Select the cell above	Shift-Return	In	NTAB-14 T075	mapped	C4	Shift+Return goes down, as Return	differs	code	B-137	Read in the code (tables/canvas.rs): Return ignores Shift
+NS-1622	Keys: Tables	Select the cell below	Return	In	NTAB-14 T075	mapped	C4	Return	same	test	B-143	tests/ui/tables.py
+NS-1623	Keys: Tables	Select the cell above	Shift-Return	In	NTAB-14 T075	mapped	C4	Shift+Return	same	test	-	-
 NS-1624	Keys: Tables	Select the cell to the left, right, up, or down	Press an arrow key (from a selected cell)	In	NTAB-14 T074	mapped	C4	The arrow keys	same	test	-	-
 NS-1625	Keys: Tables	Extend the cell selection by one cell	Press Shift and an arrow key (from a selected cell)	In	NTAB-13 T074	mapped	C4	Shift and an arrow key	same	test	-	-
 NS-1626	Keys: Tables	Select the parent of the current selection	Cmd-Return	In	NTAB-13 T074	mapped	C4	Escape selects the table, then nothing	moved	test	B-137	-

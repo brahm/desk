@@ -464,6 +464,27 @@ impl Outline {
         self.footer_rows = self.footer_rows.min(rows - self.header_rows).min(5);
         self
     }
+
+    /// Gives a table the outline, fitted, adding and taking rows at the end
+    /// of the body and columns at the right (NTAB-06).
+    pub fn apply_to(self, table: &mut crate::Table) -> Result<(), desk_table::TableError> {
+        let outline = self.fitted();
+        table.set_rows(outline.rows)?;
+        // The headers and the footers first go, so that no count is more
+        // than the rows left.
+        table.set_footer_rows(0)?;
+        table.set_header_rows(0)?;
+        table.set_header_cols(0)?;
+        let columns = table.cols();
+        if outline.columns > columns {
+            table.insert_cols(columns, outline.columns - columns)?;
+        } else if outline.columns < columns {
+            table.delete_cols(outline.columns, columns - outline.columns)?;
+        }
+        table.set_header_rows(outline.header_rows)?;
+        table.set_header_cols(outline.header_columns)?;
+        table.set_footer_rows(outline.footer_rows)
+    }
 }
 
 /// The width and the height of a table, in points: those of its columns
@@ -560,77 +581,6 @@ impl Edit {
             name.clone_into(&mut table.name);
             Ok(())
         })
-    }
-
-    /// Shows or hides the name of a table over it (NTAB-09).
-    pub fn show_table_name(&mut self, id: NodeId, shown: bool) -> Result<(), ModelError> {
-        self.change_table(id, |table| {
-            table.options.show_name = shown;
-            Ok(())
-        })
-    }
-
-    /// Gives a table of a sheet another outline, fitted, adding and
-    /// taking rows at the end of the body and columns at the right, and
-    /// returns the outline it took (NTAB-06).
-    pub fn set_table_outline(
-        &mut self,
-        id: NodeId,
-        outline: Outline,
-    ) -> Result<Outline, ModelError> {
-        let outline = outline.fitted();
-        let fail = |_| ModelError::NotATable(id);
-        self.change_table(id, |table| {
-            table.set_rows(outline.rows).map_err(fail)?;
-            // The headers and the footers first go, so that no count is
-            // more than the rows left.
-            table.set_footer_rows(0).map_err(fail)?;
-            table.set_header_rows(0).map_err(fail)?;
-            table.set_header_cols(0).map_err(fail)?;
-            let columns = table.cols();
-            if outline.columns > columns {
-                table
-                    .insert_cols(columns, outline.columns - columns)
-                    .map_err(fail)?;
-            } else if outline.columns < columns {
-                table
-                    .delete_cols(outline.columns, columns - outline.columns)
-                    .map_err(fail)?;
-            }
-            table.set_header_rows(outline.header_rows).map_err(fail)?;
-            table
-                .set_header_cols(outline.header_columns)
-                .map_err(fail)?;
-            table.set_footer_rows(outline.footer_rows).map_err(fail)
-        })?;
-        self.fit_frame(id)?;
-        Ok(outline)
-    }
-
-    /// Adds a row or a column to a table of a sheet, before the one at
-    /// `at` (NTAB-06).
-    pub fn add_table_line(&mut self, id: NodeId, row: bool, at: u32) -> Result<(), ModelError> {
-        let fail = |_| ModelError::NotATable(id);
-        self.change_table(id, |table| {
-            if row {
-                table.insert_rows(at, 1).map_err(fail)
-            } else {
-                table.insert_cols(at, 1).map_err(fail)
-            }
-        })?;
-        self.fit_frame(id)
-    }
-
-    /// Gives a table of a sheet the frame of its rows and columns, as the
-    /// sheet draws them.
-    fn fit_frame(&mut self, id: NodeId) -> Result<(), ModelError> {
-        let (mut object, _) = self.sheet_object(id)?;
-        if let ObjectKind::Table(table) = &object.kind {
-            let (width, height) = table_size(table);
-            object.frame.width = Length::from_pt(width);
-            object.frame.height = Length::from_pt(height);
-        }
-        self.replace_object(object)
     }
 
     /// Moves an object of a sheet so that it lands at `to` in the list of
@@ -1423,36 +1373,18 @@ mod tests {
         .fitted();
         assert_eq!((grid.header_rows, grid.footer_rows), (2, 0));
         assert_eq!(grid.header_columns, 1);
-        let mut editor = spreadsheet();
-        let id = editor.document().sheet_objects(first_sheet(&editor))[0].id;
-        let took = editor
-            .edit("Change", |edit| {
-                edit.set_table_outline(
-                    id,
-                    Outline {
-                        rows: 0,
-                        columns: 0,
-                        header_rows: 1,
-                        header_columns: 1,
-                        footer_rows: 0,
-                    },
-                )
-            })
-            .unwrap();
-        assert_eq!((took.rows, took.columns), (1, 1));
-        assert_eq!((took.header_rows, took.header_columns), (0, 0));
-        editor
-            .edit("Add", |edit| {
-                edit.add_table_line(id, true, 0)?;
-                edit.add_table_line(id, false, 1)
-            })
-            .unwrap();
-        let object = editor.document().objects().get(id).unwrap();
-        let ObjectKind::Table(table) = &object.kind else {
-            panic!("a table");
-        };
-        assert_eq!((table.rows(), table.cols()), (2, 2));
-        assert_eq!(object.frame.width, Length::from_pt(2.0 * COLUMN_WIDTH));
+        let mut table = crate::Table::new(10, 5);
+        Outline {
+            rows: 0,
+            columns: 0,
+            header_rows: 1,
+            header_columns: 1,
+            footer_rows: 0,
+        }
+        .apply_to(&mut table)
+        .unwrap();
+        assert_eq!((table.rows(), table.cols()), (1, 1));
+        assert_eq!((table.header_rows(), table.header_cols()), (0, 0));
     }
 
     #[test]
@@ -1467,23 +1399,18 @@ mod tests {
             Err(ModelError::NameTaken("tabela 1".into()))
         );
         editor
-            .edit("Rename", |edit| {
-                edit.rename_table(second, " Taxas ")?;
-                edit.show_table_name(second, true)
-            })
+            .edit("Rename", |edit| edit.rename_table(second, " Taxas "))
             .unwrap();
         let object = editor.document().objects().get(second).unwrap();
         let ObjectKind::Table(table) = &object.kind else {
             panic!("a table");
         };
         assert_eq!(table.name, "Taxas");
-        assert!(table.options.show_name);
     }
 
     #[test]
     fn ntab_06_a_table_keeps_its_footer_as_its_rows_change() {
-        let mut editor = spreadsheet();
-        let id = editor.document().sheet_objects(first_sheet(&editor))[0].id;
+        let mut table = crate::Table::new(10, 5);
         let outline = |rows| Outline {
             rows,
             columns: 2,
@@ -1491,24 +1418,12 @@ mod tests {
             header_columns: 1,
             footer_rows: 1,
         };
-        editor
-            .edit("Change", |edit| {
-                edit.set_table_outline(id, outline(5))?;
-                edit.change_table(id, |table| {
-                    table.type_text(4, 0, "Total", &desk_table::Locale::en_us());
-                    Ok(())
-                })
-            })
-            .unwrap();
+        let locale = desk_table::Locale::en_us();
+        outline(5).apply_to(&mut table).unwrap();
+        table.type_text(4, 0, "Total", &locale);
         for rows in [8, 3] {
-            editor
-                .edit("Change", |edit| edit.set_table_outline(id, outline(rows)))
-                .unwrap();
-            let object = editor.document().objects().get(id).unwrap();
-            let ObjectKind::Table(table) = &object.kind else {
-                panic!("a table");
-            };
-            let last = table.source_text(rows - 1, 0, &desk_table::Locale::en_us());
+            outline(rows).apply_to(&mut table).unwrap();
+            let last = table.source_text(rows - 1, 0, &locale);
             assert_eq!((last.as_str(), table.footer_rows()), ("Total", 1));
         }
     }
@@ -1552,19 +1467,14 @@ mod tests {
             ),
             (
                 "Change Table",
-                Box::new(move |e| e.set_table_outline(table, outline).map(drop)),
-            ),
-            (
-                "Add Row Above",
-                Box::new(move |e| e.add_table_line(table, true, 0)),
+                Box::new(move |e| {
+                    let fail = |_| ModelError::NotATable(table);
+                    e.change_table(table, |table| outline.apply_to(table).map_err(fail))
+                }),
             ),
             (
                 "Rename Table",
                 Box::new(move |e| e.rename_table(table, "Taxas")),
-            ),
-            (
-                "Show Table Name",
-                Box::new(move |e| e.show_table_name(table, true)),
             ),
             ("Move", Box::new(move |e| e.move_to_sheet(table, second))),
             ("Delete", Box::new(move |e| e.remove_object(table))),

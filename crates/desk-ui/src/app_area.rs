@@ -10,9 +10,10 @@
 
 use std::rc::Rc;
 
-use desk_model::{Document, Edit, ModelError};
+use desk_model::Document;
 use gtk::gio;
 
+use crate::editing::TextEditor;
 use crate::inspector::Level;
 
 /// A page of the navigation sidebar that an area brings.
@@ -57,10 +58,7 @@ pub struct Host {
     pub edited: Rc<dyn Fn()>,
 }
 
-/// A change to a document, made once.
-pub type DocumentChange = Box<dyn FnOnce(&mut Edit) -> Result<(), ModelError>>;
-
-/// What an app that draws its own documents gives the shared window.
+/// What an app with an area of its own gives the shared window.
 pub trait AppArea {
     /// The content of the tab under the header bar.
     fn widget(&self) -> gtk::Widget;
@@ -81,43 +79,16 @@ pub trait AppArea {
     /// Takes what the window does for it, once the tab is built.
     fn connect(&self, host: Host);
 
-    /// Whether the document has changes since it was made or saved.
-    fn is_modified(&self) -> bool;
+    /// The editor of the document it shows, by which the window saves,
+    /// locks and changes it (B-170).
+    fn editor(&self) -> TextEditor;
 
     /// A copy of the document, without a file (Duplicate).
     fn duplicate(&self) -> Rc<dyn AppArea>;
 
-    /// The document as it is now, to be saved (SF-13 AC-9).
-    fn document(&self) -> Document;
-
     /// Shows `document` in place of the one shown, with no changes and
     /// no history: a file opened, or a version put back (SF-13 AC-9).
-    fn show_document(&self, document: Document);
-
-    /// Says that the document as it is now is saved.
-    fn mark_saved(&self);
-
-    /// Says that the document changed outside the area, as when its
-    /// password is set, so that it is saved again.
-    fn mark_changed(&self);
-
-    /// Changes the document as one action of the history called `name`,
-    /// for a command that the window has for the three apps.
-    fn edit(&self, name: &str, change: DocumentChange);
-
-    /// Whether the document is locked against editing (W027).
-    fn is_locked(&self) -> bool;
-
-    /// Locks the document against editing, or unlocks it, outside the
-    /// history (W027).
-    fn set_locked(&self, locked: bool);
-
-    /// Gives the keyboard to the document.
-    fn focus(&self);
-
-    /// The names of the changes that Undo takes back and Redo brings
-    /// back, which Search Commands shows (D-093).
-    fn history(&self) -> (Option<String>, Option<String>);
+    fn show_document(self: Rc<Self>, document: Document);
 }
 
 /// Makes the area of a new document.

@@ -16,7 +16,7 @@ use std::sync::Arc;
 
 use desk_model::chart::{Chart, ChartKind};
 use desk_model::table::{
-    Area, BorderSet, CellStyle, FillDirection, Format, Landing, Locale, Step, TextStyle,
+    Area, BorderSet, CellRef, CellStyle, FillDirection, Format, Landing, Locale, Step, TextStyle,
 };
 use desk_model::{NodeId, Object, ObjectKind, Table, Wrap};
 use gtk::prelude::*;
@@ -28,7 +28,7 @@ use super::objects::find;
 /// The cells selected in a table: the cell where the selection started
 /// and the one it reaches.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub(crate) struct CellSelection {
+pub struct CellSelection {
     /// The table.
     pub id: NodeId,
     /// The first cell, by row and column.
@@ -42,6 +42,24 @@ impl CellSelection {
     pub fn area(&self, table: &Table) -> Area {
         table.selection_area(self.anchor, self.focus)
     }
+
+    /// The name of the cells, as formulas write it: "B2", or "B2:F7".
+    pub fn name(&self, table: &Table) -> String {
+        let area = self.area(table);
+        let first = cell_name(area.row, area.col);
+        if (area.rows, area.cols) == (1, 1) || table.merge_at(area.row, area.col) == Some(area) {
+            return first;
+        }
+        format!(
+            "{first}:{}",
+            cell_name(area.row_end() - 1, area.col_end() - 1)
+        )
+    }
+}
+
+/// The name of a cell, as "B2".
+fn cell_name(row: u32, col: u32) -> String {
+    format!("{}{}", CellRef::column_name(col), row + 1)
 }
 
 /// The field that edits the text of a cell, over it.
@@ -168,6 +186,24 @@ impl TextEditor {
             .is_some_and(|o| o.locked)
     }
 
+    /// Moves the selected cells into their table when a change left it with
+    /// fewer rows or columns, as Undo of a row does, or selects none when
+    /// the table is gone.
+    pub(super) fn keep_cells_in_table(&self) {
+        let Some(mut cells) = self.state.borrow().cells else {
+            return;
+        };
+        let table = self.table_of(cells.id);
+        let kept = table.map(|table| {
+            for (row, col) in [&mut cells.anchor, &mut cells.focus] {
+                *row = (*row).min(table.rows() - 1);
+                *col = (*col).min(table.cols() - 1);
+            }
+            cells
+        });
+        self.state.borrow_mut().cells = kept;
+    }
+
     /// The selected table and its selected cells, or all its cells when
     /// none are selected.
     pub fn table_selection(&self) -> Option<(Arc<Table>, Area)> {
@@ -275,12 +311,8 @@ impl TextEditor {
         });
         match result {
             Ok(id) => {
-                self.state.borrow_mut().cells = Some(CellSelection {
-                    id,
-                    anchor: cell,
-                    focus: cell,
-                });
                 self.select_new_object(selection, id);
+                self.select_cell(id, cell);
             }
             Err(error) => glib::g_warning!("desk", "cannot insert a table: {error}"),
         }
@@ -402,16 +434,13 @@ impl TextEditor {
             return;
         }
         let id = self.selected_objects()[0];
-        let mut cells = self
-            .state
-            .borrow()
-            .cells
-            .filter(|c| c.id == id)
-            .unwrap_or(CellSelection {
-                id,
-                anchor: (0, 0),
-                focus: (table.rows() - 1, table.cols() - 1),
-            });
+        let whole = CellSelection {
+            id,
+            anchor: (0, 0),
+            focus: (table.rows() - 1, table.cols() - 1),
+        };
+        let selected = self.state.borrow().cells.filter(|c| c.id == id);
+        let mut cells = selected.unwrap_or(whole);
         let tracked = arrange.is_some();
         let mut arranged = (*table).clone();
         if let Some(arrange) = arrange {
@@ -420,7 +449,7 @@ impl TextEditor {
         let mut changed = arranged.clone();
         change(&mut changed, &mut cells);
         if changed == *table {
-            if self.state.borrow().cells != Some(cells) {
+            if selected.is_some_and(|selected| selected != cells) {
                 self.state.borrow_mut().cells = Some(cells);
                 self.show_cells();
                 self.selection_changed();
@@ -462,9 +491,12 @@ impl TextEditor {
             }
             Ok(None)
         });
-        self.state.borrow_mut().cells = Some(cells);
-        self.show_cells();
-        self.selection_changed();
+        // A table selected as an object stays so.
+        if selected.is_some() {
+            self.state.borrow_mut().cells = Some(cells);
+            self.show_cells();
+            self.selection_changed();
+        }
     }
 
     /// Changes the selected chart as one step of the history.
@@ -701,6 +733,7 @@ impl TextEditor {
     pub(super) fn show_cells(&self) {
         if let Some(rects) = self.cell_rects() {
             self.view.set_marks(rects, None);
+            self.show_reference_tabs();
         } else {
             self.show_selection();
         }
@@ -718,7 +751,7 @@ impl TextEditor {
             match self.selected_cells() {
                 Some(cells) => {
                     let (r, c) = cells.focus;
-                    let name = format!("{}{}", desk_model::table::CellRef::column_name(c), r + 1);
+                    let name = cell_name(r, c);
                     let shown = table.shown(&values, r, c, &locale).text;
                     let cells = area.rows * area.cols;
                     if cells > 1 {
@@ -849,7 +882,8 @@ impl TextEditor {
             self.start_cell_drag(id, cells.area(&table), cell);
             return true;
         }
-        if !selected && presses < 2 {
+        // On a sheet the first press selects the cell (T058).
+        if !selected && presses < 2 && !self.is_spreadsheet() {
             self.close_cell_editor(true);
             self.state.borrow_mut().cells = None;
             return false;
@@ -903,15 +937,18 @@ impl TextEditor {
             (Step::Left, Step::Right)
         };
         let step = match key {
-            gdk::Key::Up => Step::Up,
-            gdk::Key::Down => Step::Down,
-            gdk::Key::Left => left,
-            gdk::Key::Right => right,
+            gdk::Key::Up | gdk::Key::KP_Up => Step::Up,
+            gdk::Key::Down | gdk::Key::KP_Down => Step::Down,
+            gdk::Key::Left | gdk::Key::KP_Left => left,
+            gdk::Key::Right | gdk::Key::KP_Right => right,
             gdk::Key::Tab | gdk::Key::KP_Tab => Step::Next,
             gdk::Key::ISO_Left_Tab => Step::Previous,
             gdk::Key::Return | gdk::Key::KP_Enter => {
                 if shift {
                     Step::Up
+                } else if self.is_spreadsheet() {
+                    // On a sheet Return goes down, as in Numbers.
+                    Step::Down
                 } else {
                     // Return edits the cell; in the field it goes down.
                     self.edit_cell(None);
@@ -920,10 +957,7 @@ impl TextEditor {
             }
             gdk::Key::Escape => {
                 // Back to the table as an object.
-                self.state.borrow_mut().cells = None;
-                self.show_selection();
-                self.show_objects();
-                self.selection_changed();
+                self.select_objects(self.selected_objects());
                 return true;
             }
             gdk::Key::Delete | gdk::Key::BackSpace | gdk::Key::KP_Delete => {
@@ -932,7 +966,10 @@ impl TextEditor {
             }
             _ => return false,
         };
-        let extend = shift && matches!(step, Step::Up | Step::Down | Step::Left | Step::Right);
+        // Shift makes a range with the arrows, and turns Return back.
+        let returned = matches!(key, gdk::Key::Return | gdk::Key::KP_Enter);
+        let extend =
+            shift && !returned && matches!(step, Step::Up | Step::Down | Step::Left | Step::Right);
         self.move_cells(cells, step, extend);
         true
     }
@@ -976,7 +1013,27 @@ impl TextEditor {
         };
         self.state.borrow_mut().cells = Some(moved);
         self.show_cells();
+        self.show_in_sight(cells.id, Some(at));
         self.selection_changed();
+    }
+
+    /// Scrolls to an object, or to a cell of a table, if it is out of
+    /// sight.
+    pub fn show_in_sight(&self, id: NodeId, cell: Option<(u32, u32)>) {
+        let found = {
+            let state = self.state.borrow();
+            find(&state.layout, id).map(|(page, placed)| {
+                let whole = (0.0, 0.0, placed.width, placed.height);
+                let (x, y, w, h) = cell
+                    .and_then(|(r, c)| placed.table.as_ref()?.cell_rect(r, c))
+                    .unwrap_or(whole);
+                let (x, y) = (f64::from(placed.x + x), f64::from(placed.y + y));
+                (page, (x, y, x + f64::from(w), y + f64::from(h)))
+            })
+        };
+        if let Some((page, bounds)) = found {
+            self.view.scroll_to_box(page, bounds);
+        }
     }
 
     /// Answers text typed while cells are selected: it replaces what the
@@ -1065,6 +1122,8 @@ impl TextEditor {
             .build();
         popover.add_css_class("desk-cell-editor");
         popover.set_parent(self.view.area());
+        let child = popover.clone();
+        self.view.area().connect_destroy(move |_| child.unparent());
         let weak = self.downgrade();
         entry.connect_activate(move |_| {
             if let Some(this) = weak.upgrade() {
