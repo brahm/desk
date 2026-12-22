@@ -7,7 +7,7 @@
 
 use std::cell::{Cell, RefCell};
 use std::os::fd::AsRawFd;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::rc::Rc;
 use std::time::Duration;
 
@@ -50,6 +50,18 @@ impl MemoryFile {
     /// What was written into it.
     pub fn read(&self) -> std::io::Result<Vec<u8>> {
         std::fs::read(self.path())
+    }
+}
+
+/// Takes out of `cache`, the folder of the cache of the user, the movies
+/// and sounds that Desk wrote there to play them, before it played them
+/// from memory: when it stopped badly it left them (S-014).
+pub fn remove_old_files(cache: &Path) {
+    let folder = cache.join("desk").join("media");
+    if let Err(error) = std::fs::remove_dir_all(&folder)
+        && error.kind() != std::io::ErrorKind::NotFound
+    {
+        glib::g_warning!("desk", "cannot remove {}: {error}", folder.display());
     }
 }
 
@@ -270,5 +282,19 @@ mod tests {
         assert!(is_ours());
         drop(files);
         assert!(!is_ours());
+    }
+
+    #[test]
+    fn b187_the_files_that_desk_left_in_the_cache_go() {
+        let cache = std::env::temp_dir().join(format!("desk-old-media-{}", std::process::id()));
+        let old = cache.join("desk").join("media");
+        std::fs::create_dir_all(&old).unwrap();
+        std::fs::write(old.join("1-0-1c.wav"), b"RIFF").unwrap();
+        std::fs::write(cache.join("desk").join("other"), b"").unwrap();
+        remove_old_files(&cache);
+        assert!(!old.exists() && cache.join("desk").join("other").exists());
+        // With none there it does nothing.
+        remove_old_files(&cache);
+        std::fs::remove_dir_all(&cache).unwrap();
     }
 }

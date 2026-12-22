@@ -373,6 +373,13 @@ def reduces(work, name, extension, files, row):
             abs(small - then * 1000) < large / 10,
         )
         wait_for("the dialog to close", lambda: showing_named(app, "Reducing File Size…") is None)
+        if name == "Tables":
+            activate(name, "reduce-file-size")
+            wait_for("the dialog", lambda: button("Reduce a Copy")).do_action(0)
+            same = work / f"Same.{extension}"
+            pick(app, "Reduce File Size", "Save", same)
+            wait_for("the notice", lambda: showing_named(app, "Nothing could be made smaller"))
+            check(f"Reduce a Copy makes no file when nothing gets smaller ({row})", not same.exists())
         activate(name, "undo")
         wait_for("the large picture back in the file", lambda: pictures(path) > large / 2)
         check(f"and Undo of Desk {name} brings the picture back as it was", True)

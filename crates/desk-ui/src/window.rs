@@ -2489,8 +2489,7 @@ impl DocumentWindow {
             let Some(this) = weak.upgrade() else { return };
             let changes = crate::reduce::unchanged(changes, &held.document());
             if changes.is_empty() {
-                this.toasts
-                    .add_toast(adw::Toast::new(&tr("Nothing could be made smaller")));
+                this.say_nothing_smaller();
                 return;
             }
             held.edit(
@@ -2503,8 +2502,14 @@ impl DocumentWindow {
         });
     }
 
+    fn say_nothing_smaller(&self) {
+        self.toasts
+            .add_toast(adw::Toast::new(&tr("Nothing could be made smaller")));
+    }
+
     /// Asks where to save a copy of the document, and saves it there with
-    /// its media smaller; the document stays as it is.
+    /// its media smaller, unless nothing got smaller; the document stays as
+    /// it is.
     fn reduce_a_copy(self: &Rc<Self>, reduction: crate::reduce::Reduction) {
         let weak = Rc::downgrade(self);
         let named = tr("{name} copy");
@@ -2529,6 +2534,10 @@ impl DocumentWindow {
                 reduction,
                 move |changes| {
                     let Some(this) = weak.upgrade() else { return };
+                    if changes.is_empty() {
+                        this.say_nothing_smaller();
+                        return;
+                    }
                     let mut copy = desk_model::Editor::new(document);
                     let written = copy
                         .edit("Reduce File Size", |edit| {

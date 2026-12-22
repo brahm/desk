@@ -670,6 +670,7 @@ pub fn run(profile: &'static Profile) -> gtk::glib::ExitCode {
         if i18n::interface_is_rtl() {
             gtk::Widget::set_default_direction(gtk::TextDirection::Rtl);
         }
+        media::remove_old_files(&gtk::glib::user_cache_dir());
         load_css();
         load_comment_css();
         add_actions(app, profile);
