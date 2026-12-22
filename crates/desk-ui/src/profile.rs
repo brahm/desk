@@ -54,6 +54,9 @@ pub struct Profile {
     /// The rows and the pages of the Preferences that only this app has
     /// (B-153 AC-1).
     pub settings: &'static [Setting],
+    /// Whether the text of its documents has comments, tracked changes and
+    /// bookmarks: Desk Slides has them with phase C3 (S158).
+    pub comments: bool,
     /// What its menu of cells has beside what the three apps share
     /// (B-249).
     pub cells: CellsMenu,
@@ -68,18 +71,14 @@ pub struct CellsMenu {
     pub paste: &'static str,
     /// Whether it has Show Highlighting Rules… after the sorts.
     pub highlighting: bool,
-    /// Whether it has Add Comment: Desk Slides has comments on text with
-    /// phase C3 (S158).
-    pub comments: bool,
 }
 
 impl CellsMenu {
     /// The menu of cells of an app whose documents are text: Paste and
-    /// Match Style, and comments.
+    /// Match Style.
     pub const TEXT: Self = Self {
         paste: "win.paste-match-style",
         highlighting: false,
-        comments: true,
     };
 }
 
@@ -114,10 +113,8 @@ pub(crate) mod tests {
             },
             area: None,
             settings: &[],
-            cells: CellsMenu {
-                comments: !matches!(container, ContainerKind::Slides),
-                ..CellsMenu::TEXT
-            },
+            comments: !matches!(container, ContainerKind::Slides),
+            cells: CellsMenu::TEXT,
         }
     }
 

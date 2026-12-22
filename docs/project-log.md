@@ -4350,6 +4350,51 @@ paragraph, and objects on a second page.
 
 ### 2026-12-22
 
+#### Turned the last commands off where Pages does, and gave mixed objects one pane (B-135) (#517)
+
+##### What this changes
+
+The last commands that stayed on in Desk Writer where Pages 16.0 turns them off, 44 rows of its survey.
+
+- Page Break is off with an object selected and in a page layout document. Add Page, a command of its own now, works in both.
+- Reapply Page Template is off while the page is as its template has it, in the menu and in the pane.
+- Previous and Next Page are off in a document of one page. Equation is off with a whole table selected, and the alignment of the text with objects of different kinds.
+- Zoom to Selection is off with nothing selected, in the three apps.
+- Distribute Objects needs three objects, in the three apps.
+- Objects of different kinds selected together show the tab Arrange alone. Shapes with images show Style and Arrange. The pane showed the tabs of the first object before.
+
+##### Inventory rows and decisions
+
+- B-135 closes, and the review note of W001 with it.
+- PS-3190, PS-3191 and PS-3198, which were of B-124 in phase C2, are done early.
+
+##### Decisions assumed
+
+- D-104: how each of these commands decides, and the title Objects over the pane of shapes with images, where Pages has only its tabs.
+
+##### How it was tested
+
+- New unit tests of the pane of objects of different kinds and of the rule of Distribute Objects. The test of the page templates in `desk-model` checks when a page left its template.
+- `tests/ui/windows.py` checks the commands in a document of text and in a page layout document.
+- The unit tests of `desk-ui`, `desk-tables`, `desk-slides` and `desk-writer` pass, with Clippy at `-D warnings`. The documentation builds without warnings.
+- The tests `windows`, `rows`, `inspector`, `slides`, `tables`, `keeps`, `narrow`, `settings` and `files` of the interface pass here. `writer` was not run here, because the virtual display of this machine loses the letter ã. The CI runs all of them.
+- One expectation changed. The test of the commands of Desk Slides expected Distribute Objects on with one object. The reading on the Mac was of the submenu, and KS-0271 says its items need three.
+- Local review of every file: one finding of low severity, fixed. The change touches no trust boundary.
+- Not checked: the Mac was not connected.
+
+##### Risk of merging
+
+Low. A wrong rule would turn a command off where it should be on, which the tests above run for each command.
+
+##### Left undone
+
+- B-124, phase C2: the text Multiple Object Types in the Style tab, and the rest of the pane of objects of different kinds.
+- A page whose template has a table or a gallery always offers Reapply. A comment in `crates/desk-model/src/page_templates.rs` says when to change it.
+
+##### Records updated
+
+The survey of Pages, `corpus/code-validation.tsv`, `docs/backlog/deferred.tsv`, `docs/decisions.md`, `docs/inventory/writer.tsv`, `docs/specs/B-168-command-register.md`, the message files, and the records of the pull request before.
+
 #### Gave a page layout document its own Inspector, and the fonts their looks (B-128) (#516)
 
 ##### What this changes

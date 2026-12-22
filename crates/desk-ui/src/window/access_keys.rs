@@ -29,8 +29,8 @@ const SLIDES: Profile = crate::profile::tests::profile("Desk Slides", crate::Con
 
 /// The context menu of text with its sections filled as one state of the
 /// text at the cursor fills them.
-fn context(slides: bool, hyphenate: Option<bool>, field: Option<&Field>) -> gio::Menu {
-    let menu = context_menu(slides, &gio::Menu::new());
+fn context(profile: &Profile, hyphenate: Option<bool>, field: Option<&Field>) -> gio::Menu {
+    let menu = context_menu(profile, &gio::Menu::new());
     // A misspelled word with a guess.
     menu.guesses.append_item(&commands::item("win.none"));
     for item in spelling_items() {
@@ -72,6 +72,7 @@ fn menus() -> Vec<(String, gio::MenuModel)> {
     let mut add = |name: &str, menu: gio::Menu| out.push((name.to_owned(), menu.upcast()));
     for slides in [false, true] {
         let app = if slides { "Slides" } else { "Writer" };
+        let profile = if slides { &SLIDES } else { &WRITER };
         // The previous and the next place, for each kind of place: a menu
         // of its own for each, as the levels are read after.
         let kinds: Vec<_> = if slides {
@@ -88,7 +89,6 @@ fn menus() -> Vec<(String, gio::MenuModel)> {
             } else {
                 header::view_menu(&navigation)
             };
-            let profile = if slides { &SLIDES } else { &WRITER };
             for opens in [None, Some(WRITER_OPENS)] {
                 add(
                     &format!("{app} main menu ({kind:?})"),
@@ -108,11 +108,7 @@ fn menus() -> Vec<(String, gio::MenuModel)> {
         }
         add(
             &format!("{app} zoom"),
-            crate::document_controls::zoom_menu(if slides {
-                crate::ContainerKind::Slides
-            } else {
-                crate::ContainerKind::Pages
-            }),
+            crate::document_controls::zoom_menu(profile.container),
         );
         let fields = [
             None,
@@ -141,7 +137,7 @@ fn menus() -> Vec<(String, gio::MenuModel)> {
             for field in &fields {
                 add(
                     &format!("{app} context menu ({hyphenate:?}, {field:?})"),
-                    context(slides, hyphenate, field.as_ref()),
+                    context(profile, hyphenate, field.as_ref()),
                 );
             }
         }
@@ -153,18 +149,9 @@ fn menus() -> Vec<(String, gio::MenuModel)> {
             ..Default::default()
         };
         let kinds: [(&str, &dyn Fn() -> gio::Menu); 3] = [
-            ("cells", &|| {
-                cells_menu(&crate::profile::tests::profile(
-                    "App",
-                    if slides {
-                        crate::ContainerKind::Slides
-                    } else {
-                        crate::ContainerKind::Pages
-                    },
-                ))
-            }),
+            ("cells", &|| cells_menu(profile)),
             ("objects", &|| objects_menu(&every)),
-            ("page", &|| page_menu(slides)),
+            ("page", &|| page_menu(profile)),
         ];
         for (kind, menu) in kinds {
             add(&format!("{app} context menu of {kind}"), menu());

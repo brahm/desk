@@ -15,7 +15,7 @@ use adw::prelude::*;
 use desk_model::{Anchor, LineSpacing, ObjectShadow, ParaAttrs, StyleFamily, Wrap};
 use gtk::{gio, glib};
 
-use super::DocumentWindow;
+use super::{COPIED_STYLE, DocumentWindow, WINDOWS, when_shown};
 use crate::editing::{Format, ObjectInfo, TextEditor};
 use crate::formatting;
 use crate::tr;
@@ -458,6 +458,96 @@ impl DocumentWindow {
 }
 
 impl DocumentWindow {
+    /// The Fonts and Colors popovers, and the styles copied, pasted and
+    /// imported.
+    pub(super) fn add_style_actions(self: &Rc<Self>) {
+        let fonts = gio::SimpleAction::new("fonts", None);
+        let weak = Rc::downgrade(self);
+        fonts.connect_activate(move |_, _| {
+            let Some(this) = weak.upgrade() else { return };
+            let Some(editor) = this.editor() else { return };
+            let cell = this.editor.clone();
+            let editor_of: crate::formatting::EditorOf = Rc::new(move || cell.borrow().clone());
+            // The family of a selected shape's text (OBJ-13), in its Text
+            // tab, or of selected text, in the Style tab of the Format pane
+            // (step 2 of window M+): the pane shows first, so that the
+            // popover has its row to open on.
+            let object = editor.has_selected_objects();
+            this.reveal_format(if object { "text" } else { "style" });
+            let button = if object {
+                this.inspector.object_font_button()
+            } else {
+                this.inspector.text_font_button()
+            };
+            let weak = Rc::downgrade(&this);
+            when_shown(button, move |button| {
+                let Some(this) = weak.upgrade() else { return };
+                let Some(editor) = this.editor() else { return };
+                let window = this.fonts.present(button, editor_of);
+                let format = editor.format();
+                window.show(&format.character, &format.paragraph);
+            });
+        });
+        self.actions.add_action(&fonts);
+        let colors = gio::SimpleAction::new("colors", None);
+        let weak = Rc::downgrade(self);
+        colors.connect_activate(move |_, _| {
+            let Some(this) = weak.upgrade() else { return };
+            let object = this
+                .editor()
+                .is_some_and(|editor| editor.has_selected_objects());
+            this.reveal_format(if object { "text" } else { "style" });
+            when_shown(this.inspector.text_color_button(object), |button| {
+                button.popup()
+            });
+        });
+        self.actions.add_action(&colors);
+
+        // Pages copies the style of the paragraph and that of the
+        // characters apart, and pastes only what was copied (STY-08).
+        for (name, parts) in [
+            ("copy-paragraph-style", desk_model::StyleParts::Paragraph),
+            ("copy-character-style", desk_model::StyleParts::Character),
+        ] {
+            let copy_style = gio::SimpleAction::new(name, None);
+            let weak = Rc::downgrade(self);
+            copy_style.connect_activate(move |_, _| {
+                if let Some(copied) = weak
+                    .upgrade()
+                    .and_then(|this| this.editor())
+                    .and_then(|editor| editor.copy_style())
+                {
+                    COPIED_STYLE.with(|c| *c.borrow_mut() = Some(copied.only(parts)));
+                    let windows = WINDOWS.with(|w| w.borrow().clone());
+                    for window in windows {
+                        window.refresh();
+                    }
+                }
+            });
+            self.actions.add_action(&copy_style);
+        }
+        let paste_style = gio::SimpleAction::new("paste-style", None);
+        let weak = Rc::downgrade(self);
+        paste_style.connect_activate(move |_, _| {
+            let Some(editor) = weak.upgrade().and_then(|this| this.editor()) else {
+                return;
+            };
+            if let Some(copied) = COPIED_STYLE.with(|c| c.borrow().clone()) {
+                editor.paste_style(&copied);
+            }
+        });
+        self.actions.add_action(&paste_style);
+
+        let import = gio::SimpleAction::new("import-styles", None);
+        let weak = Rc::downgrade(self);
+        import.connect_activate(move |_, _| {
+            if let Some(this) = weak.upgrade() {
+                this.import_styles();
+            }
+        });
+        self.actions.add_action(&import);
+    }
+
     /// Format > Phonetic Guide Text… and Remove Phonetic Guide Text of
     /// Pages 15.4: the reading over the selected text, or the word at the
     /// cursor, asked for in a dialog (W071).

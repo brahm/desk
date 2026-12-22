@@ -21,13 +21,13 @@ use adw::prelude::*;
 use desk_model::{CharAttrs, Document, Field, LineStyle, ParaAttrs};
 use gtk::{gdk, gio, glib};
 
-use crate::app_area::AppArea;
+use crate::app_area::{AppArea, SidebarPage};
 use crate::editing::{BreakKind, FieldKind, TextEditor};
 use crate::find::{self, FindWindow, Search, SearchSidebar};
 use crate::fonts::FontsSlot;
 use crate::formatting::{self, EditorOf, Inspector};
 use crate::geometry;
-use crate::i18n::{n_, tr, trc};
+use crate::i18n::{n_, tr};
 use crate::nav_sidebar::{self, NavSidebar};
 use crate::preferences;
 use crate::ruler::{self, Ruler};
@@ -43,12 +43,14 @@ mod access_keys;
 pub(crate) mod command_search;
 mod format_actions;
 mod header;
+mod insert_actions;
 pub(crate) use header::{author_color_name, markup_menu, tab_menu};
 mod objects;
 mod rename;
 mod slides;
 mod tables;
 mod versions;
+mod view_actions;
 
 pub(crate) use objects::arrange_menu;
 
@@ -63,15 +65,6 @@ const INSPECTOR_WIDTH: f64 = 332.0;
 const STYLES_WIDTH: f64 = 220.0;
 /// The width of the sidebar while it shows the search results (TXT-13).
 const SEARCH_WIDTH: f64 = 260.0;
-/// The pages of the navigation sidebar, and the actions that show them.
-const NAV_PAGES: [(&str, &str); 5] = [
-    ("pages", "thumbnails"),
-    ("contents", "contents"),
-    ("styles", "styles-drawer"),
-    ("comments", "comments"),
-    ("search", "search"),
-];
-
 /// The widths below which the window changes, in pixels (GNM-01): the
 /// navigation sidebar covers the pages, and the Inspector covers them
 /// too. Desk asks for a screen of 1280 × 720 at least, and a window can
@@ -531,6 +524,151 @@ impl DocumentWindow {
         this
     }
 
+    /// Shows what the preferences say, now and as they change.
+    fn follow_preferences(self: &Rc<Self>) {
+        let current = preferences::get();
+        if current.zoom == preferences::AUTOMATIC_ZOOM {
+            self.view.set_fit(Some(geometry::Fit::Width));
+        } else {
+            self.view.set_zoom(f64::from(current.zoom) / 100.0);
+        }
+        self.controls.show_zoom(self.view.zoom());
+        self.show_window_preferences(&current);
+        let weak = Rc::downgrade(self);
+        preferences::connect_changed(move |p| {
+            if let Some(this) = weak.upgrade() {
+                this.show_rulers();
+                this.show_window_preferences(p);
+                formatting::set_state(
+                    &this.actions,
+                    "check-spelling-while-typing",
+                    p.check_spelling.to_variant(),
+                );
+                formatting::set_state(
+                    &this.actions,
+                    "proofread-while-typing",
+                    p.proofread.to_variant(),
+                );
+                if let Some(editor) = this.editor() {
+                    // The author's name may have changed, and with it
+                    // their colour (W150).
+                    editor.show_comment_marks();
+                    formatting::set_state(
+                        &this.actions,
+                        "author-color",
+                        editor.local_author_color().key().to_variant(),
+                    );
+                    editor.update_squiggles();
+                }
+                this.comments.refresh();
+            }
+        });
+    }
+
+    /// The list of shortcuts, the recovery draft that is kept now and then,
+    /// and the state of the commands once a dialog of the window has gone.
+    fn connect_frame(self: &Rc<Self>) {
+        // The window is looked up when the action runs, as the tab
+        // may have moved to another (third review of RV batch 5).
+        let weak = Rc::downgrade(self);
+        let profile = self.profile;
+        let shortcuts = gio::SimpleAction::new("shortcuts", None);
+        shortcuts.connect_activate(move |_, _| {
+            if let Some(window) = weak.upgrade().map(|this| this.window()) {
+                crate::shortcuts::dialog(profile).present(Some(&window));
+            }
+        });
+        self.actions.add_action(&shortcuts);
+        let weak = Rc::downgrade(self);
+        glib::timeout_add_seconds_local(crate::recovery::INTERVAL_SECONDS, move || {
+            let Some(this) = weak.upgrade() else {
+                return glib::ControlFlow::Break;
+            };
+            this.keep_draft();
+            glib::ControlFlow::Continue
+        });
+        let weak = Rc::downgrade(self);
+        self.on_window
+            .connect(&self.window(), "visible-dialog", move |_| {
+                // Once the dialog has gone.
+                let weak = weak.clone();
+                glib::idle_add_local_once(move || {
+                    if let Some(this) = weak.upgrade() {
+                        this.refresh();
+                    }
+                });
+            });
+    }
+
+    /// Follows the zoom and the page in sight, the bubble of a comment, and
+    /// Go to Page.
+    fn connect_pages(self: &Rc<Self>) {
+        let weak = Rc::downgrade(self);
+        self.view.connect_zoom_changed(move |zoom| {
+            if let Some(this) = weak.upgrade() {
+                this.controls.show_zoom(zoom);
+            }
+        });
+        // The page in sight shows in the position and in Go to Page.
+        let weak = Rc::downgrade(self);
+        self.view.connect_moved(move || {
+            if let Some(this) = weak.upgrade() {
+                this.show_position();
+                this.place_bubble();
+                this.change_bubble.place(&this.view);
+            }
+        });
+        // The bubble of a comment goes when it has nothing to show, and
+        // gives the keyboard back to the document when it goes.
+        let weak = Rc::downgrade(self);
+        self.bubble.connect_empty(move || {
+            if let Some(this) = weak.upgrade() {
+                this.bubble_popover.popdown();
+            }
+        });
+        let weak = Rc::downgrade(self);
+        self.bubble_popover.connect_closed(move |_| {
+            if let Some(this) = weak.upgrade() {
+                this.bubble.set_shown(false);
+                this.bubble_at.set(None);
+                if let Some(editor) = this.editor() {
+                    editor.focus();
+                }
+            }
+        });
+        let weak = Rc::downgrade(self);
+        self.controls.page_entry.connect_activate(move |entry| {
+            let Some(this) = weak.upgrade() else {
+                return;
+            };
+            let count = this.view.page_count();
+            if let (Ok(page), Some(editor)) = (entry.text().trim().parse::<usize>(), this.editor())
+                && (1..=count).contains(&page)
+            {
+                if let Some(popover) = entry
+                    .ancestor(gtk::Popover::static_type())
+                    .and_downcast::<gtk::Popover>()
+                {
+                    popover.popdown();
+                }
+                this.go_to_page(page - 1);
+                editor.focus();
+            } else {
+                this.window().error_bell();
+            }
+        });
+        // Go to Page shows the page in sight, ready to be typed over.
+        let weak = Rc::downgrade(self);
+        self.controls.page_entry.connect_map(move |entry| {
+            if let Some(this) = weak.upgrade() {
+                if let Some(page) = this.view.current_page() {
+                    entry.set_text(&(page + 1).to_string());
+                }
+                entry.select_region(0, -1);
+            }
+        });
+    }
+
     /// A new tab of `frame`, with the document area of the app when it
     /// brings one, which shows once it has its document.
     fn with_area(
@@ -543,26 +681,13 @@ impl DocumentWindow {
         // The controls over the document, and Go to Page in the View menu
         // (step 3 of M+).
         let controls = crate::document_controls::Controls::new_for(presents);
-        let header::Header {
-            header,
-            title,
-            document_buttons,
-            add,
-            add_page,
-            insert_button,
-            overview_button,
-            objects: object_buttons,
-            media_button,
-            table_button,
-            chart_button,
-            shape_button,
-            find_toggle,
-            menu_button,
-        } = header::Header::new(profile, &controls.navigation, &|menu| {
+        let parts = header::Header::new(profile, &controls.navigation, &|menu| {
             area.as_ref().and_then(|area| area.menu(menu))
         });
         let shape_library = crate::shape_popover::ShapePopover::new();
-        shape_button.set_popover(Some(shape_library.popover()));
+        parts
+            .shape_button
+            .set_popover(Some(shape_library.popover()));
         let leave_fullscreen = gtk::Button::builder()
             .icon_name("view-restore-symbolic")
             .tooltip_text(tr("Leave Fullscreen"))
@@ -570,7 +695,7 @@ impl DocumentWindow {
             .visible(false)
             .build();
         formatting::labelled(&leave_fullscreen, &tr("Leave Fullscreen"));
-        header.pack_end(&leave_fullscreen);
+        parts.header.pack_end(&leave_fullscreen);
         // Full screen has its own background, as Pages does (DOC-07).
         let backdrop = gtk::ColorDialogButton::builder()
             .dialog(&gtk::ColorDialog::builder().title(tr("Background")).build())
@@ -580,34 +705,8 @@ impl DocumentWindow {
             .visible(false)
             .build();
         formatting::labelled(&backdrop, &tr("Background"));
-        header.pack_end(&backdrop);
-        // Says once, over the first window, that the screen is smaller
-        // than Desk asks for (GNM-14).
-        let screen_banner = adw::Banner::builder()
-            .title(tr(
-                "The screen is smaller than 1280 × 720, so parts of the window might not fit",
-            ))
-            .button_label(tr("_Close"))
-            .build();
-        screen_banner.connect_button_clicked(|banner| banner.set_revealed(false));
-        let warnings_banner = adw::Banner::builder()
-            .title(tr("Some of the document might not show as it was made"))
-            .button_label(tr("_See Warnings"))
-            .action_name("win.warnings")
-            .build();
-
-        // The bar of Edit Page Templates, with Done (B-078).
-        let templates_banner = adw::Banner::builder()
-            .title(tr("Edit Page Template"))
-            .button_label(tr("_Done"))
-            .action_name("win.finish-page-templates")
-            .build();
-
-        let lock_banner = adw::Banner::builder()
-            .title(tr("This document is locked"))
-            .button_label(tr("_Unlock"))
-            .action_name("win.unlock-document")
-            .build();
+        parts.header.pack_end(&backdrop);
+        let banners = Banners::new();
 
         // The template gallery, as the window shows when it has no
         // document (INT-01, INT-03), or the page of an app that has no
@@ -638,7 +737,11 @@ impl DocumentWindow {
         let stack = gtk::Stack::builder().hhomogeneous(false).build();
         stack.add_named(&empty, Some("empty"));
 
-        if let Some(popover) = menu_button.popover().and_downcast::<gtk::PopoverMenu>() {
+        if let Some(popover) = parts
+            .menu_button
+            .popover()
+            .and_downcast::<gtk::PopoverMenu>()
+        {
             popover.add_child(&controls.go_to, "go-to-page");
         }
 
@@ -705,81 +808,18 @@ impl DocumentWindow {
         let change_bubble = crate::change_bubble::ChangeBubbleView::new(&view);
         // The header of the sidebar has its content switcher alone: Add
         // Page and Add Slide are in the header bar (D-066).
-        let nav = if area.is_some() {
-            NavSidebar::new(None)
+        let nav = NavSidebar::new(None);
+        let pages = if let Some(area) = &area {
+            area.sidebar_pages()
         } else if let Some(slides) = &slides {
-            // The navigator, the outline and the master slides of Keynote
-            // (KINT-07, KINT-08, KGNM-13).
-            let nav = NavSidebar::new(None);
-            nav.add_page(
-                "pages",
-                &tr("Navigator"),
-                nav_sidebar::WIDTH,
-                thumbnails.widget(),
-            );
-            nav.add_page(
-                "topics",
-                &trc("slides", "Outline"),
-                slides::TOPICS_WIDTH,
-                slides.topics.widget(),
-            );
-            nav.add_page(
-                "masters",
-                &tr("Master Slides"),
-                nav_sidebar::WIDTH,
-                &slides::masters_page(),
-            );
-            nav
+            slides.sidebar_pages(&thumbnails, &search_sidebar)
         } else {
-            let nav = NavSidebar::new(None);
-            nav.add_page(
-                "pages",
-                &tr("Pages"),
-                nav_sidebar::WIDTH,
-                thumbnails.widget(),
-            );
-            nav.add_page(
-                "contents",
-                &tr("Table of Contents"),
-                STYLES_WIDTH,
-                contents.widget(),
-            );
-            nav.add_page("styles", &tr("Styles"), STYLES_WIDTH, drawer.widget());
-            nav
+            words_pages(&thumbnails, &contents, &drawer, &comments, &search_sidebar)
         };
-        // The styles that were the Styles drawer of Pages (INT-18), the
-        // comments, and the search results that were its search sidebar
-        // (TXT-13), as pages of the sidebar of interface B.
-        // The comments of Desk Slides come with phase C3 (S158).
-        let comments_widget: gtk::Widget = if slides.is_some() {
-            comments_page().upcast()
-        } else {
-            comments.widget().clone().upcast()
-        };
-        let mut nav_pages: Vec<(&'static str, &'static str)> = if slides.is_some() {
-            slides::NAV_PAGES.to_vec()
-        } else {
-            NAV_PAGES.to_vec()
-        };
-        if let Some(area) = &area {
-            nav_pages.clear();
-            for page in area.sidebar_pages() {
-                nav.add_page(page.name, &page.title, page.width, &page.child);
-                nav_pages.push((page.name, page.action));
-            }
-        } else {
-            nav.add_page(
-                "comments",
-                &tr("Comments"),
-                nav_sidebar::WIDTH,
-                &comments_widget,
-            );
-            nav.add_page(
-                "search",
-                &tr("Search Results"),
-                SEARCH_WIDTH,
-                search_sidebar.widget(),
-            );
+        let mut nav_pages = Vec::new();
+        for page in pages {
+            nav.add_page(page.name, &page.title, page.width, &page.child);
+            nav_pages.push((page.name, page.action));
         }
         // The Slide tab of the Format pane when nothing is selected
         // (KINT-13).
@@ -792,15 +832,13 @@ impl DocumentWindow {
                     &[&slides.slide_group],
                 )],
             );
+            inspector.set_document_page(&slides::document_page());
         }
         // The levels of the profile between Format and Document. Animate
         // shows a status page until phase S3 builds it (KINT-14, AC-19);
         // Data and Sheet come with Desk Tables in part 5 of C1.
         if profile.levels.contains(&crate::inspector::Level::Animate) {
             inspector.add_level(crate::inspector::Level::Animate, &slides::animation_page());
-        }
-        if slides.is_some() {
-            inspector.set_document_page(&slides::document_page());
         }
         // The panes an area brings (B-165 AC-9).
         if let Some(area) = &area {
@@ -833,7 +871,7 @@ impl DocumentWindow {
             .show_sidebar(false)
             .build();
         let toolbar_view = adw::ToolbarView::new();
-        toolbar_view.add_top_bar(&header);
+        toolbar_view.add_top_bar(&parts.header);
         // The tabs of the open documents, under the header bar; it shows
         // once two documents are open.
         toolbar_view.add_top_bar(
@@ -845,16 +883,16 @@ impl DocumentWindow {
         // The bar of comments and changes, under the header bar as the
         // bars of iWork are in window M+ (REV-02, D-008).
         let review_bar = crate::review_bar::ReviewBar::new();
-        if !presents {
+        if profile.comments {
             toolbar_view.add_top_bar(review_bar.widget());
         }
         let drawing_bar = crate::drawing_bar::DrawingBar::new(editor_of());
         toolbar_view.add_top_bar(drawing_bar.widget());
         for banner in [
-            &screen_banner,
-            &warnings_banner,
-            &lock_banner,
-            &templates_banner,
+            &banners.screen,
+            &banners.warnings,
+            &banners.lock,
+            &banners.templates,
         ] {
             toolbar_view.add_top_bar(&formatting::sideways(banner));
         }
@@ -879,65 +917,21 @@ impl DocumentWindow {
             .height_request(294)
             .build();
 
-        // The breakpoints belong to the tab, which is as wide as the window.
-        // Of the breakpoints that match, the bin applies the one added
-        // last, so each one sets what the wider ones set too (B-165, AC-7
-        // to AC-9). Below 720, as when the window takes half of a screen
-        // of 1280 × 720, the smallest Desk supports, the sidebars cover the
-        // pages instead of pushing them, and the header bar keeps the
-        // buttons that matter most: the objects go into Insert. Below 520
-        // the Inspector covers the pages too, so that they keep some room
-        // (GNM-01). Below 400, Find stays in the main menu and on Ctrl+F,
-        // and the Add button of the profile goes into Insert (D-070).
-        let insert_icon = gtk::Image::from_icon_name("desk-insert-symbolic");
-        let mut breakpoints = Vec::new();
-        for width in [OVERLAY_SIDEBAR, OVERLAY_INSPECTOR, HEADER_TINY] {
-            let breakpoint = adw::Breakpoint::new(adw::BreakpointCondition::new_length(
-                adw::BreakpointConditionLengthType::MaxWidth,
-                width,
-                adw::LengthUnit::Sp,
-            ));
-            let hide = |widget: &gtk::Widget| {
-                breakpoint.add_setter(widget, "visible", Some(&false.to_value()));
-            };
-            let mut collapsed = vec![&nav_split];
-            if width <= OVERLAY_INSPECTOR {
-                collapsed.push(&split);
-            }
-            for split in collapsed {
-                breakpoint.add_setter(split, "collapsed", Some(&true.to_value()));
-            }
-            hide(object_buttons.upcast_ref());
-            hide(overview_button.upcast_ref());
-            // Insert keeps its icon alone, flat as the buttons beside it.
-            breakpoint.add_setter(&insert_button, "child", Some(&insert_icon.to_value()));
-            breakpoint.add_setter(
-                &insert_button,
-                "css-classes",
-                Some(&["image-button"].to_value()),
-            );
-            let tiny = width <= HEADER_TINY;
-            if tiny {
-                inspector.shrink_tabs_in(&breakpoint);
-                breakpoint.add_setter(
-                    &side_scroller,
-                    "hscrollbar-policy",
-                    Some(&gtk::PolicyType::Automatic.to_value()),
-                );
-                hide(find_toggle.upcast_ref());
-                if let Some(add) = &add {
-                    hide(add);
-                }
-            }
-            let (_, menu) = header::menus(profile, &controls.navigation, true, tiny, &|menu| {
+        let insert = |tiny| {
+            header::menus(profile, &controls.navigation, true, tiny, &|menu| {
                 area.as_ref().and_then(|area| area.menu(menu))
-            });
-            breakpoint.add_setter(&insert_button, "menu-model", Some(&menu.to_value()));
-            // The count goes over the zoom, at the end.
-            controls.stack_in(&breakpoint);
-            breakpoints.push(breakpoint);
-        }
-        for breakpoint in breakpoints {
+            })
+            .1
+        };
+        for breakpoint in breakpoints(
+            &parts,
+            &nav_split,
+            &split,
+            &side_scroller,
+            &inspector,
+            &controls,
+            &insert,
+        ) {
             root.add_breakpoint(breakpoint);
         }
         for split in [&nav_split, &split] {
@@ -951,14 +945,14 @@ impl DocumentWindow {
             tab: std::cell::OnceCell::new(),
             actions: gio::SimpleActionGroup::new(),
             profile,
-            title,
+            title: parts.title,
             toolbar_view,
-            header,
+            header: parts.header,
             stack,
             view,
             controls,
             counted: Cell::new(None),
-            warnings_banner,
+            warnings_banner: banners.warnings,
             path: RefCell::new(None),
             name: RefCell::new(String::new()),
             warnings: RefCell::new(Vec::new()),
@@ -985,9 +979,9 @@ impl DocumentWindow {
             nav_before_fullscreen: Cell::new(false),
             side,
             spelling: std::cell::OnceCell::new(),
-            media_button,
-            table_button,
-            chart_button,
+            media_button: parts.media_button,
+            table_button: parts.table_button,
+            chart_button: parts.chart_button,
             shape_library,
             media_browser: std::cell::OnceCell::new(),
             ruler,
@@ -1007,9 +1001,9 @@ impl DocumentWindow {
             protection: RefCell::new(None),
             asking: Cell::new(false),
             gallery,
-            lock_banner,
-            templates_banner,
-            add_page,
+            lock_banner: banners.lock,
+            templates_banner: banners.templates,
+            add_page: parts.add_page,
             slides,
             area_actions: RefCell::default(),
             wanted: RefCell::default(),
@@ -1022,119 +1016,13 @@ impl DocumentWindow {
         });
         this.add_actions();
         this.add_text_format_actions();
-        this.connect_header(&find_toggle);
+        this.connect_header(&parts.find_toggle);
         this.add_rename();
         this.add_slides_actions();
-        warn_small_screen(&this.window(), &screen_banner);
+        warn_small_screen(&this.window(), &banners.screen);
         this.show_rulers();
-        {
-            let current = preferences::get();
-            if current.zoom == preferences::AUTOMATIC_ZOOM {
-                this.view.set_fit(Some(geometry::Fit::Width));
-            } else {
-                this.view.set_zoom(f64::from(current.zoom) / 100.0);
-            }
-            this.controls.show_zoom(this.view.zoom());
-            this.show_window_preferences(&current);
-        }
-        let weak = Rc::downgrade(&this);
-        preferences::connect_changed(move |p| {
-            if let Some(this) = weak.upgrade() {
-                this.show_rulers();
-                this.show_window_preferences(p);
-                formatting::set_state(
-                    &this.actions,
-                    "check-spelling-while-typing",
-                    p.check_spelling.to_variant(),
-                );
-                formatting::set_state(
-                    &this.actions,
-                    "proofread-while-typing",
-                    p.proofread.to_variant(),
-                );
-                if let Some(editor) = this.editor() {
-                    // The author's name may have changed, and with it
-                    // their colour (W150).
-                    editor.show_comment_marks();
-                    formatting::set_state(
-                        &this.actions,
-                        "author-color",
-                        editor.local_author_color().key().to_variant(),
-                    );
-                    editor.update_squiggles();
-                }
-                this.comments.refresh();
-            }
-        });
-        {
-            let weak = Rc::downgrade(&this);
-            this.view.connect_zoom_changed(move |zoom| {
-                if let Some(this) = weak.upgrade() {
-                    this.controls.show_zoom(zoom);
-                }
-            });
-        }
-        {
-            // The page in sight shows in the position and in Go to Page.
-            let weak = Rc::downgrade(&this);
-            this.view.connect_moved(move || {
-                if let Some(this) = weak.upgrade() {
-                    this.show_position();
-                    this.place_bubble();
-                    this.change_bubble.place(&this.view);
-                }
-            });
-            // The bubble of a comment goes when it has nothing to show, and
-            // gives the keyboard back to the document when it goes.
-            let weak = Rc::downgrade(&this);
-            this.bubble.connect_empty(move || {
-                if let Some(this) = weak.upgrade() {
-                    this.bubble_popover.popdown();
-                }
-            });
-            let weak = Rc::downgrade(&this);
-            this.bubble_popover.connect_closed(move |_| {
-                if let Some(this) = weak.upgrade() {
-                    this.bubble.set_shown(false);
-                    this.bubble_at.set(None);
-                    if let Some(editor) = this.editor() {
-                        editor.focus();
-                    }
-                }
-            });
-            let weak = Rc::downgrade(&this);
-            this.controls.page_entry.connect_activate(move |entry| {
-                let Some(this) = weak.upgrade() else {
-                    return;
-                };
-                let count = this.view.page_count();
-                if let (Ok(page), Some(editor)) =
-                    (entry.text().trim().parse::<usize>(), this.editor())
-                    && (1..=count).contains(&page)
-                {
-                    if let Some(popover) = entry
-                        .ancestor(gtk::Popover::static_type())
-                        .and_downcast::<gtk::Popover>()
-                    {
-                        popover.popdown();
-                    }
-                    this.go_to_page(page - 1);
-                    editor.focus();
-                } else {
-                    this.window().error_bell();
-                }
-            });
-            // Go to Page shows the page in sight, ready to be typed over.
-            let weak = Rc::downgrade(&this);
-            this.controls.page_entry.connect_map(move |entry| {
-                if let Some(this) = weak.upgrade() {
-                    if let Some(page) = this.view.current_page() {
-                        entry.set_text(&(page + 1).to_string());
-                    }
-                    entry.select_region(0, -1);
-                }
-            });
-        }
+        this.follow_preferences();
+        this.connect_pages();
         {
             let weak = Rc::downgrade(&this);
             this.stack.connect_visible_child_name_notify(move |stack| {
@@ -1143,48 +1031,14 @@ impl DocumentWindow {
                 if let Some(this) = weak.upgrade() {
                     this.controls.set_shown(document && this.area.is_none());
                 }
-                for button in &document_buttons {
+                for button in &parts.document_buttons {
                     button.set_visible(document);
                 }
             });
         }
         this.connect_fullscreen(&leave_fullscreen, &backdrop);
         this.connect_context_menu();
-        {
-            // The window is looked up when the action runs, as the tab
-            // may have moved to another (third review of RV batch 5).
-            let weak = Rc::downgrade(&this);
-            let shortcuts = gio::SimpleAction::new("shortcuts", None);
-            shortcuts.connect_activate(move |_, _| {
-                if let Some(window) = weak.upgrade().map(|this| this.window()) {
-                    crate::shortcuts::dialog(profile).present(Some(&window));
-                }
-            });
-            this.actions.add_action(&shortcuts);
-        }
-        {
-            let weak = Rc::downgrade(&this);
-            glib::timeout_add_seconds_local(crate::recovery::INTERVAL_SECONDS, move || {
-                let Some(this) = weak.upgrade() else {
-                    return glib::ControlFlow::Break;
-                };
-                this.keep_draft();
-                glib::ControlFlow::Continue
-            });
-        }
-        {
-            let weak = Rc::downgrade(&this);
-            this.on_window
-                .connect(&this.window(), "visible-dialog", move |_| {
-                    // Once the dialog has gone.
-                    let weak = weak.clone();
-                    glib::idle_add_local_once(move || {
-                        if let Some(this) = weak.upgrade() {
-                            this.refresh();
-                        }
-                    });
-                });
-        }
+        this.connect_frame();
         // A window of slides starts a presentation at once when its app has
         // no templates, and so no chooser.
         if presents && opener.is_none_or(|o| o.template.is_none()) {
@@ -1664,7 +1518,7 @@ impl DocumentWindow {
 
     /// The name of a new document until it has a file.
     fn untitled(&self) -> String {
-        if self.slides.is_some() {
+        if self.profile.presents() {
             tr("Untitled Presentation")
         } else {
             tr("Untitled")
@@ -1678,7 +1532,7 @@ impl DocumentWindow {
         self.show_document(document);
         // A new document opens in Screen View, if the preferences ask
         // (PXV-01).
-        if preferences::get().screen_view && self.slides.is_none() && self.area.is_none() {
+        if preferences::get().screen_view && self.profile.has(commands::Needs::Words) {
             self.actions
                 .change_action_state("screen-view", &true.to_variant());
         }
@@ -2007,7 +1861,7 @@ impl DocumentWindow {
                     }
                 }
                 "contents" => self.contents.set_shown(on),
-                "comments" if self.slides.is_none() => self.comments.set_shown(on),
+                "comments" if self.profile.comments => self.comments.set_shown(on),
                 "styles" => self.show_format(),
                 "topics" => {
                     if let Some(slides) = &self.slides {
@@ -2055,7 +1909,7 @@ impl DocumentWindow {
 
     /// Shows the number of pages after Go to Page (INT-19).
     fn show_position(&self) {
-        if self.slides.is_some() {
+        if self.profile.presents() {
             self.show_slide();
             return;
         }
@@ -2145,13 +1999,9 @@ impl DocumentWindow {
             .chain(&objects::OBJECT_ACTIONS)
             .chain(&tables::TABLE_ACTIONS)
             .chain(&format_actions::FORMAT_BAR_ACTIONS)
+            .chain(&slides::ACTIONS)
         {
             self.enable(action, has_document);
-        }
-        if self.slides.is_some() {
-            for action in slides::ACTIONS {
-                self.enable(action, has_document);
-            }
         }
         // Around an area, the panes, full screen and Duplicate work, and
         // the document is saved when the app has files (SF-13 AC-9); the
@@ -4565,7 +4415,7 @@ impl DocumentWindow {
             // In the order of the menus of iWork, as screen */86-commands
             // lists them: Insert, Slide and Play, View, then the rest.
             let mut menus: Vec<(String, gio::MenuModel)> = vec![(tr("Insert"), insert.upcast())];
-            if this.slides.is_some() {
+            if this.profile.presents() {
                 menus.push((tr("Slide"), slides::slide_menu().upcast()));
                 menus.push((tr("Play"), slides::play_menu().upcast()));
             }
@@ -4934,613 +4784,20 @@ impl DocumentWindow {
         });
         self.actions.add_action(&lock);
 
-        let invisibles = gio::SimpleAction::new_stateful("invisibles", None, &false.to_variant());
-        let weak = Rc::downgrade(self);
-        invisibles.connect_change_state(move |action, value| {
-            let (Some(this), Some(on)) = (weak.upgrade(), value.and_then(|v| v.get::<bool>()))
-            else {
-                return;
-            };
-            action.set_state(&on.to_variant());
-            if let Some(editor) = this.editor() {
-                editor.set_show_invisibles(on);
-            }
-        });
-        self.actions.add_action(&invisibles);
-
-        // The lines between linked text boxes, which show until hidden
-        // (VMI-03).
-        let lines = gio::SimpleAction::new_stateful("connection-lines", None, &true.to_variant());
-        let weak = Rc::downgrade(self);
-        lines.connect_change_state(move |action, value| {
-            let (Some(this), Some(on)) = (weak.upgrade(), value.and_then(|v| v.get::<bool>()))
-            else {
-                return;
-            };
-            action.set_state(&on.to_variant());
-            if let Some(editor) = this.editor() {
-                editor.set_show_connection_lines(on);
-            }
-        });
-        self.actions.add_action(&lines);
-
-        // The outlines of the body, the columns, the headers, the footers
-        // and the text boxes (INT-09).
-        let layout = gio::SimpleAction::new_stateful("show-layout", None, &false.to_variant());
-        let weak = Rc::downgrade(self);
-        layout.connect_change_state(move |action, value| {
-            let (Some(this), Some(on)) = (weak.upgrade(), value.and_then(|v| v.get::<bool>()))
-            else {
-                return;
-            };
-            action.set_state(&on.to_variant());
-            if let Some(editor) = this.editor() {
-                editor.set_show_layout(on);
-            }
-            // As in Pages, Show Layout shows the rulers too, and Hide
-            // Layout hides them.
-            this.actions.change_action_state("ruler", &on.to_variant());
-        });
-        self.actions.add_action(&layout);
-
-        // The rulers show in a word processing document (INT-02).
-        let ruler = gio::SimpleAction::new_stateful("ruler", None, &true.to_variant());
-        let weak = Rc::downgrade(self);
-        ruler.connect_change_state(move |action, value| {
-            let (Some(this), Some(on)) = (weak.upgrade(), value.and_then(|v| v.get::<bool>()))
-            else {
-                return;
-            };
-            action.set_state(&on.to_variant());
-            this.show_rulers();
-        });
-        self.actions.add_action(&ruler);
-
-        // The previous and the next place, in the View menu, and what
-        // they go to (INT-19).
-        let navigate_by = gio::SimpleAction::new_stateful(
-            "navigate-by",
-            Some(glib::VariantTy::STRING),
-            &"page".to_variant(),
-        );
-        let weak = Rc::downgrade(self);
-        navigate_by.connect_activate(move |action, parameter| {
-            let (Some(this), Some(value)) =
-                (weak.upgrade(), parameter.and_then(|p| p.get::<String>()))
-            else {
-                return;
-            };
-            action.set_state(&value.to_variant());
-            let kind = crate::editing::Navigate::from_name(&value);
-            this.controls.show_navigate(kind);
-            this.apply_rules();
-        });
-        self.actions.add_action(&navigate_by);
-        // What the count over the document counts (DOC-20), kept in the
-        // preferences for every window.
-        let count = gio::SimpleAction::new_stateful(
-            "count",
-            Some(glib::VariantTy::STRING),
-            &preferences::get().count.to_variant(),
-        );
-        let weak = Rc::downgrade(self);
-        count.connect_activate(move |action, parameter| {
-            let (Some(this), Some(value)) =
-                (weak.upgrade(), parameter.and_then(|p| p.get::<String>()))
-            else {
-                return;
-            };
-            let kind = crate::document_controls::Count::from_name(&value);
-            action.set_state(&kind.name().to_variant());
-            this.show_count();
-            let mut current = preferences::get();
-            if current.count != kind.name() {
-                current.count = kind.name().to_owned();
-                preferences::set(current);
-            }
-        });
-        self.actions.add_action(&count);
-        let navigate = gio::SimpleAction::new("navigate", Some(glib::VariantTy::BOOLEAN));
-        let weak = Rc::downgrade(self);
-        navigate.connect_activate(move |_, parameter| {
-            let (Some(this), Some(forward)) =
-                (weak.upgrade(), parameter.and_then(|p| p.get::<bool>()))
-            else {
-                return;
-            };
-            if let Some(editor) = this.editor()
-                && !editor.navigate(this.navigates_by(), forward)
-            {
-                this.window().error_bell();
-            }
-        });
-        self.actions.add_action(&navigate);
-        // First Page and Last Page (B-028).
-        let ends = gio::SimpleAction::new("go-to-page-end", Some(glib::VariantTy::STRING));
-        let weak = Rc::downgrade(self);
-        ends.connect_activate(move |_, parameter| {
-            let (Some(this), Some(end)) =
-                (weak.upgrade(), parameter.and_then(|p| p.get::<String>()))
-            else {
-                return;
-            };
-            if let Some(editor) = this.editor() {
-                let page = match end.as_str() {
-                    "first" => 0,
-                    _ => this.view.page_count().saturating_sub(1),
-                };
-                editor.go_to_page(page);
-                editor.focus();
-            }
-        });
-        self.actions.add_action(&ends);
-
-        // The sidebar, with the page it shows (GNM-12), and its pages:
-        // the page thumbnails (INT-19), the styles (INT-18), the comments
-        // and the search results (TXT-13).
-        let sidebar = gio::SimpleAction::new_stateful("sidebar", None, &false.to_variant());
-        let weak = Rc::downgrade(self);
-        sidebar.connect_change_state(move |_, value| {
-            if let (Some(this), Some(on)) = (weak.upgrade(), value.and_then(|v| v.get::<bool>())) {
-                this.nav_split.set_show_sidebar(on);
-            }
-        });
-        self.actions.add_action(&sidebar);
-        for &(page, name) in self.nav_pages() {
-            let action = gio::SimpleAction::new_stateful(name, None, &false.to_variant());
-            let weak = Rc::downgrade(self);
-            action.connect_change_state(move |_, value| {
-                let (Some(this), Some(on)) = (weak.upgrade(), value.and_then(|v| v.get::<bool>()))
-                else {
-                    return;
-                };
-                if on {
-                    this.nav.set_page(page);
-                    this.nav_split.set_show_sidebar(true);
-                } else if this.nav.page() == page {
-                    this.nav_split.set_show_sidebar(false);
-                }
-                this.sync_nav();
-            });
-            self.actions.add_action(&action);
-        }
-        let weak = Rc::downgrade(self);
-        self.nav.connect_page_changed(move |_| {
-            if let Some(this) = weak.upgrade() {
-                this.sync_nav();
-            }
-        });
-        let weak = Rc::downgrade(self);
-        self.nav_split.connect_show_sidebar_notify(move |_| {
-            if let Some(this) = weak.upgrade() {
-                this.sync_nav();
-            }
-        });
-
-        // The document as an outline, or as pages (TXT-14).
-        let outline = gio::SimpleAction::new_stateful("outline", None, &false.to_variant());
-        let weak = Rc::downgrade(self);
-        outline.connect_change_state(move |action, value| {
-            let (Some(this), Some(on)) = (weak.upgrade(), value.and_then(|v| v.get::<bool>()))
-            else {
-                return;
-            };
-            action.set_state(&on.to_variant());
-            if on {
-                this.actions
-                    .change_action_state("screen-view", &false.to_variant());
-            }
-            this.show_outline(on);
-        });
-        self.actions.add_action(&outline);
-
-        // View ▸ Screen View: the text in one flow as wide as the window,
-        // without pages (PXV-01).
-        let screen = gio::SimpleAction::new_stateful("screen-view", None, &false.to_variant());
-        let weak = Rc::downgrade(self);
-        screen.connect_change_state(move |action, value| {
-            let (Some(this), Some(on)) = (weak.upgrade(), value.and_then(|v| v.get::<bool>()))
-            else {
-                return;
-            };
-            action.set_state(&on.to_variant());
-            this.show_screen_view(on);
-        });
-        self.actions.add_action(&screen);
-
-        // View ▸ Text Size, in Screen View: Auto, Bigger and Smaller.
-        let text_size = gio::SimpleAction::new("text-size", Some(glib::VariantTy::STRING));
-        let weak = Rc::downgrade(self);
-        text_size.connect_activate(move |_, parameter| {
-            let (Some(this), Some(value)) =
-                (weak.upgrade(), parameter.and_then(|p| p.get::<String>()))
-            else {
-                return;
-            };
-            let zoom = this.view.zoom();
-            this.view.set_zoom(match value.as_str() {
-                "bigger" => geometry::text_bigger(zoom),
-                "smaller" => geometry::text_smaller(zoom),
-                _ => geometry::text_size_auto(f64::from(this.window().width())),
-            });
-        });
-        self.actions.add_action(&text_size);
-
-        // Edit ▸ Delete Page, after asking (TXT-02).
-        let delete_page = gio::SimpleAction::new("delete-page", None);
-        let weak = Rc::downgrade(self);
-        delete_page.connect_activate(move |_, _| {
-            if let Some(this) = weak.upgrade() {
-                this.delete_page();
-            }
-        });
-        self.actions.add_action(&delete_page);
-
-        let inspector = gio::SimpleAction::new_stateful("inspector", None, &false.to_variant());
-        let weak = Rc::downgrade(self);
-        inspector.connect_change_state(move |_, value| {
-            let (Some(this), Some(on)) = (weak.upgrade(), value.and_then(|v| v.get::<bool>()))
-            else {
-                return;
-            };
-            this.show_side("inspector", on);
-        });
-        self.actions.add_action(&inspector);
-
-        let fonts = gio::SimpleAction::new("fonts", None);
-        let weak = Rc::downgrade(self);
-        fonts.connect_activate(move |_, _| {
-            let Some(this) = weak.upgrade() else { return };
-            let Some(editor) = this.editor() else { return };
-            let cell = this.editor.clone();
-            let editor_of: crate::formatting::EditorOf = Rc::new(move || cell.borrow().clone());
-            // The family of a selected shape's text (OBJ-13), in its Text
-            // tab, or of selected text, in the Style tab of the Format pane
-            // (step 2 of window M+): the pane shows first, so that the
-            // popover has its row to open on.
-            let object = editor.has_selected_objects();
-            this.reveal_format(if object { "text" } else { "style" });
-            let button = if object {
-                this.inspector.object_font_button()
-            } else {
-                this.inspector.text_font_button()
-            };
-            let weak = Rc::downgrade(&this);
-            when_shown(button, move |button| {
-                let Some(this) = weak.upgrade() else { return };
-                let Some(editor) = this.editor() else { return };
-                let window = this.fonts.present(button, editor_of);
-                let format = editor.format();
-                window.show(&format.character, &format.paragraph);
-            });
-        });
-        self.actions.add_action(&fonts);
-        let colors = gio::SimpleAction::new("colors", None);
-        let weak = Rc::downgrade(self);
-        colors.connect_activate(move |_, _| {
-            let Some(this) = weak.upgrade() else { return };
-            let object = this
-                .editor()
-                .is_some_and(|editor| editor.has_selected_objects());
-            this.reveal_format(if object { "text" } else { "style" });
-            when_shown(this.inspector.text_color_button(object), |button| {
-                button.popup()
-            });
-        });
-        self.actions.add_action(&colors);
-
-        // Pages copies the style of the paragraph and that of the
-        // characters apart, and pastes only what was copied (STY-08).
-        for (name, parts) in [
-            ("copy-paragraph-style", desk_model::StyleParts::Paragraph),
-            ("copy-character-style", desk_model::StyleParts::Character),
-        ] {
-            let copy_style = gio::SimpleAction::new(name, None);
-            let weak = Rc::downgrade(self);
-            copy_style.connect_activate(move |_, _| {
-                if let Some(copied) = weak
-                    .upgrade()
-                    .and_then(|this| this.editor())
-                    .and_then(|editor| editor.copy_style())
-                {
-                    COPIED_STYLE.with(|c| *c.borrow_mut() = Some(copied.only(parts)));
-                    let windows = WINDOWS.with(|w| w.borrow().clone());
-                    for window in windows {
-                        window.refresh();
-                    }
-                }
-            });
-            self.actions.add_action(&copy_style);
-        }
-        let paste_style = gio::SimpleAction::new("paste-style", None);
-        let weak = Rc::downgrade(self);
-        paste_style.connect_activate(move |_, _| {
-            let Some(editor) = weak.upgrade().and_then(|this| this.editor()) else {
-                return;
-            };
-            if let Some(copied) = COPIED_STYLE.with(|c| c.borrow().clone()) {
-                editor.paste_style(&copied);
-            }
-        });
-        self.actions.add_action(&paste_style);
-
+        self.add_view_actions();
+        self.add_navigation_actions();
+        self.add_pane_actions();
+        self.add_style_actions();
+        self.add_insert_actions();
+        self.add_merge_actions();
+        self.add_page_actions();
         self.add_find_actions();
         self.add_object_actions();
         self.add_table_actions();
         self.add_spelling_actions();
-
-        for (name, kind) in [
-            ("add-page", BreakKind::Page),
-            ("insert-page-break", BreakKind::Page),
-            ("insert-column-break", BreakKind::Column),
-            ("insert-layout-break", BreakKind::Layout),
-            ("insert-section-break", BreakKind::Section),
-        ] {
-            let action = gio::SimpleAction::new(name, None);
-            let weak = Rc::downgrade(self);
-            action.connect_activate(move |_, _| {
-                if let Some(editor) = weak.upgrade().and_then(|this| this.editor()) {
-                    editor.insert_break(kind);
-                }
-            });
-            self.actions.add_action(&action);
-        }
-
-        for (name, kind) in [
-            ("insert-page-number", FieldKind::PageNumber),
-            ("insert-page-count", FieldKind::PageCount),
-            ("insert-date", FieldKind::Date),
-            ("insert-file-name", FieldKind::FileName),
-        ] {
-            let action = gio::SimpleAction::new(name, None);
-            let weak = Rc::downgrade(self);
-            action.connect_activate(move |_, _| {
-                if let Some(editor) = weak.upgrade().and_then(|this| this.editor()) {
-                    editor.insert_field(editor.new_field(kind));
-                }
-            });
-            self.actions.add_action(&action);
-        }
-
-        // Merge fields of a recipient or of the sender (MAL-07).
-        for (name, sender) in [("insert-merge-field", false), ("insert-sender-field", true)] {
-            let action = gio::SimpleAction::new(name, Some(glib::VariantTy::STRING));
-            let weak = Rc::downgrade(self);
-            action.connect_activate(move |_, field| {
-                if let Some(editor) = weak.upgrade().and_then(|this| this.editor())
-                    && let Some(field) = field.and_then(|f| f.str())
-                {
-                    editor.insert_merge_field(field, sender);
-                }
-            });
-            self.actions.add_action(&action);
-        }
-        // Merge, which opens a new document with a copy for each record
-        // (MAL-04).
-        let merge = gio::SimpleAction::new("mail-merge", None);
-        let weak = Rc::downgrade(self);
-        merge.connect_activate(move |_, _| {
-            // The contacts of the desktop and the person's own card come
-            // first, away from the window.
-            let weak = weak.clone();
-            crate::desktop_contacts::with_cards(move |_| {
-                if let Some(this) = weak.upgrade() {
-                    this.mail_merge();
-                }
-            });
-        });
-        self.actions.add_action(&merge);
-        // Fills the sender fields with the person's own card (MAL-01).
-        let own = gio::SimpleAction::new("field-merge-own-card", None);
-        let weak = Rc::downgrade(self);
-        own.connect_activate(move |_, _| {
-            let Some(this) = weak.upgrade() else {
-                return;
-            };
-            let Some(editor) = this.editor() else {
-                return;
-            };
-            let weak = Rc::downgrade(&this);
-            editor.fill_sender_with_own_card(move |found| {
-                if let (false, Some(this)) = (found, weak.upgrade()) {
-                    let dialog = adw::AlertDialog::builder()
-                        .heading(tr("No Card of Your Own"))
-                        .body(tr("Contacts has no card with your name."))
-                        .build();
-                    dialog.add_response("close", &tr("_Close"));
-                    dialog.present(Some(&this.window()));
-                }
-            });
-        });
-        self.actions.add_action(&own);
-
-        // The number of columns of the layout at the cursor, which keep
-        // their gap (EST-07).
-        let columns = gio::SimpleAction::new_stateful(
-            "columns",
-            Some(glib::VariantTy::INT32),
-            &1i32.to_variant(),
-        );
-        let weak = Rc::downgrade(self);
-        columns.connect_activate(move |action, count| {
-            let (Some(this), Some(count)) = (weak.upgrade(), count.and_then(|c| c.get::<i32>()))
-            else {
-                return;
-            };
-            if let Some(editor) = this.editor() {
-                let format = editor.format();
-                let gap = crate::layout_pane::gap(&format.setup, &format.layout);
-                let count = count.clamp(1, desk_model::MAX_COLUMNS as i32) as u8;
-                let layout =
-                    crate::layout_pane::with_columns(&format.setup, &format.layout, count, gap);
-                if layout != format.layout || !editor.selection().is_empty() {
-                    editor.set_columns("Columns", layout);
-                }
-                action.set_state(&i32::from(count).to_variant());
-            }
-        });
-        self.actions.add_action(&columns);
-
-        let auto = gio::SimpleAction::new("insert-auto-page-numbers", None);
-        let weak = Rc::downgrade(self);
-        auto.connect_activate(move |_, _| {
-            if let Some(this) = weak.upgrade()
-                && let Some(editor) = this.editor()
-            {
-                crate::auto_numbers::present(&this.window(), &editor);
-            }
-        });
-        self.actions.add_action(&auto);
-
-        // Captured pages of Pages '09 (EST-20).
-        let captured = gio::SimpleAction::new("captured-pages", None);
-        let weak = Rc::downgrade(self);
-        captured.connect_activate(move |_, _| {
-            if let Some(this) = weak.upgrade()
-                && let Some(editor) = this.editor()
-            {
-                crate::captured_pages::present(&this.window(), &editor);
-            }
-        });
-        self.actions.add_action(&captured);
-
-        // Page templates of Pages 15.4 (W095).
-        let templates = gio::SimpleAction::new("page-templates", None);
-        let weak = Rc::downgrade(self);
-        templates.connect_activate(move |_, _| {
-            if let Some(this) = weak.upgrade()
-                && let Some(editor) = this.editor()
-            {
-                crate::page_templates::present(&this.window(), &editor);
-            }
-        });
-        self.actions.add_action(&templates);
-        let reapply = gio::SimpleAction::new("reapply-page-template", None);
-        let weak = Rc::downgrade(self);
-        reapply.connect_activate(move |_, _| {
-            if let Some(editor) = weak.upgrade().and_then(|this| this.editor()) {
-                editor.reapply_page_template();
-            }
-        });
-        self.actions.add_action(&reapply);
-        // Edit Page Templates asks first, as Pages 15.4 does (B-078).
-        let edit_templates = gio::SimpleAction::new("edit-page-templates", None);
-        let weak = Rc::downgrade(self);
-        edit_templates.connect_activate(move |_, _| {
-            if let Some(this) = weak.upgrade() {
-                this.ask_edit_page_templates();
-            }
-        });
-        self.actions.add_action(&edit_templates);
-        let finish_templates = gio::SimpleAction::new("finish-page-templates", None);
-        let weak = Rc::downgrade(self);
-        finish_templates.connect_activate(move |_, _| {
-            if let Some(this) = weak.upgrade()
-                && let Some(editor) = this.editor()
-            {
-                editor.finish_page_templates();
-                this.refresh();
-            }
-        });
-        self.actions.add_action(&finish_templates);
-
-        let linked = gio::SimpleAction::new("open-linked", Some(glib::VariantTy::STRING));
-        let weak = Rc::downgrade(self);
-        linked.connect_activate(move |_, link| {
-            if let (Some(this), Some(link)) = (weak.upgrade(), link.and_then(|l| l.str())) {
-                this.open_linked(link);
-            }
-        });
-        self.actions.add_action(&linked);
-
-        let note = gio::SimpleAction::new("insert-note", None);
-        let weak = Rc::downgrade(self);
-        note.connect_activate(move |_, _| {
-            if let Some(editor) = weak.upgrade().and_then(|this| this.editor()) {
-                editor.insert_note();
-            }
-        });
-        self.actions.add_action(&note);
-        // From note to note, each of which the Inspector shows (EST-15).
-        for (name, forward) in [("next-note", true), ("previous-note", false)] {
-            let action = gio::SimpleAction::new(name, None);
-            let weak = Rc::downgrade(self);
-            action.connect_activate(move |_, _| {
-                if let Some(editor) = weak.upgrade().and_then(|this| this.editor()) {
-                    editor.go_to_note(forward);
-                }
-            });
-            self.actions.add_action(&action);
-        }
-
         self.add_comment_actions();
         self.add_tracking_actions();
         self.add_field_actions();
-
-        // Tables of contents, links and bookmarks (EST-22, EST-25,
-        // EST-26).
-        let structure: [(&str, EditorAction); 4] = [
-            ("insert-toc", TextEditor::insert_table_of_contents),
-            ("update-toc", TextEditor::update_tables_of_contents),
-            ("insert-link", TextEditor::insert_link),
-            ("insert-bookmark", TextEditor::insert_bookmark),
-        ];
-        for (name, run) in structure {
-            let action = gio::SimpleAction::new(name, None);
-            let weak = Rc::downgrade(self);
-            action.connect_activate(move |_, _| {
-                if let Some(editor) = weak.upgrade().and_then(|this| this.editor()) {
-                    run(&editor);
-                }
-            });
-            self.actions.add_action(&action);
-        }
-
-        // A table of contents of the document, of its section or up to
-        // the next table (W100).
-        let toc = gio::SimpleAction::new("insert-toc-in", Some(glib::VariantTy::STRING));
-        let weak = Rc::downgrade(self);
-        toc.connect_activate(move |_, parameter| {
-            let scope = match parameter.and_then(|p| p.str()) {
-                Some("section") => desk_model::TocScope::Section,
-                Some("next") => desk_model::TocScope::NextTable,
-                _ => desk_model::TocScope::Document,
-            };
-            if let Some(editor) = weak.upgrade().and_then(|this| this.editor()) {
-                editor.insert_table_of_contents_in(scope);
-            }
-        });
-        self.actions.add_action(&toc);
-
-        let import = gio::SimpleAction::new("import-styles", None);
-        let weak = Rc::downgrade(self);
-        import.connect_activate(move |_, _| {
-            if let Some(this) = weak.upgrade() {
-                this.import_styles();
-            }
-        });
-        self.actions.add_action(&import);
-        // The sidebar also closes by itself on a narrow window.
-        let weak = Rc::downgrade(self);
-        self.split.connect_show_sidebar_notify(move |_| {
-            if let Some(this) = weak.upgrade() {
-                this.sync_side();
-            }
-        });
-        // The Inspector takes the width of what it shows, and the
-        // narrowest below 720 px, where it covers the pages (AC-17).
-        let weak = Rc::downgrade(self);
-        self.inspector.connect_resized(move || {
-            if let Some(this) = weak.upgrade() {
-                this.fit_side();
-            }
-        });
-        let weak = Rc::downgrade(self);
-        self.nav_split.connect_collapsed_notify(move |_| {
-            if let Some(this) = weak.upgrade() {
-                this.fit_side();
-            }
-        });
     }
 
     /// Gives the right sidebar the width of the level and the tabs of the
@@ -5606,7 +4863,7 @@ impl DocumentWindow {
     /// Comments page of the sidebar writes, and Next and Previous Comment
     /// (W149). Desk Slides has its comments with phase C3 (S158).
     fn add_comment_actions(self: &Rc<Self>) {
-        if self.slides.is_some() {
+        if !self.profile.comments {
             return;
         }
         let insert = gio::SimpleAction::new("insert-comment", None);
@@ -5709,7 +4966,7 @@ impl DocumentWindow {
     /// The bar of comments and changes as the document and the selection
     /// are now (REV-02).
     fn show_review_bar(&self) {
-        if self.slides.is_none() {
+        if self.profile.comments {
             self.review_bar.show(self.editor().as_ref());
         }
         // And the bar of drawing, while a drawing is drawn (W117).
@@ -5733,7 +4990,7 @@ impl DocumentWindow {
     /// Reject All Changes, and Previous and Next of the bar of comments
     /// and changes (W148, REV-02, REV-03).
     fn add_tracking_actions(self: &Rc<Self>) {
-        if self.slides.is_some() {
+        if !self.profile.comments {
             return;
         }
         // Checked while changes are tracked, on or paused.
@@ -6382,10 +5639,9 @@ impl DocumentWindow {
         let cells = editor
             .as_ref()
             .is_some_and(|e| e.selected_cells().is_some());
-        let slides = self.slides.is_some();
         let menu = match ContextKind::of(&state, cells) {
             ContextKind::Text => {
-                let menu = context_menu(slides, &self.inspector.text().styles_menu());
+                let menu = context_menu(self.profile, &self.inspector.text().styles_menu());
                 fill_guesses(&menu.guesses, mistake);
                 fill_hyphenation(&menu.hyphenation, editor.as_ref());
                 fill_change(&menu.change, editor.as_ref());
@@ -6396,7 +5652,7 @@ impl DocumentWindow {
             }
             ContextKind::Cells => cells_menu(self.profile),
             ContextKind::Objects => objects_menu(&state),
-            ContextKind::Page => page_menu(slides),
+            ContextKind::Page => page_menu(self.profile),
         };
         popover.set_menu_model(Some(&menu));
         popover.set_pointing_to(Some(&gdk::Rectangle::new(x as i32, y as i32, 1, 1)));
@@ -6433,6 +5689,186 @@ impl FramePage for DocumentWindow {
             }
         });
     }
+}
+
+/// The banners over the document.
+struct Banners {
+    /// The screen is smaller than Desk asks for.
+    screen: adw::Banner,
+    /// Some of the document might not show as it was made.
+    warnings: adw::Banner,
+    /// The document is locked.
+    lock: adw::Banner,
+    /// A page template is being edited.
+    templates: adw::Banner,
+}
+
+impl Banners {
+    fn new() -> Self {
+        // Says once, over the first window, that the screen is smaller
+        // than Desk asks for (GNM-14).
+        let screen = adw::Banner::builder()
+            .title(tr(
+                "The screen is smaller than 1280 × 720, so parts of the window might not fit",
+            ))
+            .button_label(tr("_Close"))
+            .build();
+        screen.connect_button_clicked(|banner| banner.set_revealed(false));
+        let warnings = adw::Banner::builder()
+            .title(tr("Some of the document might not show as it was made"))
+            .button_label(tr("_See Warnings"))
+            .action_name("win.warnings")
+            .build();
+
+        // The bar of Edit Page Templates, with Done (B-078).
+        let templates = adw::Banner::builder()
+            .title(tr("Edit Page Template"))
+            .button_label(tr("_Done"))
+            .action_name("win.finish-page-templates")
+            .build();
+
+        let lock = adw::Banner::builder()
+            .title(tr("This document is locked"))
+            .button_label(tr("_Unlock"))
+            .action_name("win.unlock-document")
+            .build();
+
+        Self {
+            screen,
+            warnings,
+            lock,
+            templates,
+        }
+    }
+}
+
+/// The pages of the navigation sidebar of a document of text: the page
+/// thumbnails (INT-19), the table of contents, the styles that were the
+/// Styles drawer of Pages (INT-18), the comments, and the search results
+/// that were its search sidebar (TXT-13).
+fn words_pages(
+    thumbnails: &crate::thumbnails::Thumbnails,
+    contents: &crate::contents_page::ContentsPage,
+    drawer: &StylesDrawer,
+    comments: &crate::comments_page::CommentsPage,
+    search: &SearchSidebar,
+) -> Vec<SidebarPage> {
+    let width = nav_sidebar::WIDTH;
+    vec![
+        SidebarPage {
+            name: "pages",
+            action: "thumbnails",
+            title: tr("Pages"),
+            width,
+            child: thumbnails.widget().clone().upcast(),
+        },
+        SidebarPage {
+            name: "contents",
+            action: "contents",
+            title: tr("Table of Contents"),
+            width: STYLES_WIDTH,
+            child: contents.widget().clone().upcast(),
+        },
+        SidebarPage {
+            name: "styles",
+            action: "styles-drawer",
+            title: tr("Styles"),
+            width: STYLES_WIDTH,
+            child: drawer.widget().clone().upcast(),
+        },
+        SidebarPage {
+            name: "comments",
+            action: "comments",
+            title: tr("Comments"),
+            width,
+            child: comments.widget().clone().upcast(),
+        },
+        search_page(search),
+    ]
+}
+
+/// The page of the search results, which the documents of text and the
+/// presentations have (TXT-13).
+fn search_page(search: &SearchSidebar) -> SidebarPage {
+    SidebarPage {
+        name: "search",
+        action: "search",
+        title: tr("Search Results"),
+        width: SEARCH_WIDTH,
+        child: search.widget().clone().upcast(),
+    }
+}
+
+/// The breakpoints belong to the tab, which is as wide as the window.
+/// Of the breakpoints that match, the bin applies the one added
+/// last, so each one sets what the wider ones set too (B-165, AC-7
+/// to AC-9). Below 720, as when the window takes half of a screen
+/// of 1280 × 720, the smallest Desk supports, the sidebars cover the
+/// pages instead of pushing them, and the header bar keeps the
+/// buttons that matter most: the objects go into Insert. Below 520
+/// the Inspector covers the pages too, so that they keep some room
+/// (GNM-01). Below 400, Find stays in the main menu and on Ctrl+F,
+/// and the Add button of the profile goes into Insert (D-070).
+fn breakpoints(
+    header: &header::Header,
+    nav_split: &adw::OverlaySplitView,
+    split: &adw::OverlaySplitView,
+    side_scroller: &gtk::ScrolledWindow,
+    inspector: &Inspector,
+    controls: &crate::document_controls::Controls,
+    insert: &dyn Fn(bool) -> gio::Menu,
+) -> Vec<adw::Breakpoint> {
+    let insert_icon = gtk::Image::from_icon_name("desk-insert-symbolic");
+    let mut breakpoints = Vec::new();
+    for width in [OVERLAY_SIDEBAR, OVERLAY_INSPECTOR, HEADER_TINY] {
+        let breakpoint = adw::Breakpoint::new(adw::BreakpointCondition::new_length(
+            adw::BreakpointConditionLengthType::MaxWidth,
+            width,
+            adw::LengthUnit::Sp,
+        ));
+        let hide = |widget: &gtk::Widget| {
+            breakpoint.add_setter(widget, "visible", Some(&false.to_value()));
+        };
+        let mut collapsed = vec![nav_split];
+        if width <= OVERLAY_INSPECTOR {
+            collapsed.push(split);
+        }
+        for split in collapsed {
+            breakpoint.add_setter(split, "collapsed", Some(&true.to_value()));
+        }
+        hide(header.objects.upcast_ref());
+        hide(header.overview_button.upcast_ref());
+        // Insert keeps its icon alone, flat as the buttons beside it.
+        breakpoint.add_setter(
+            &header.insert_button,
+            "child",
+            Some(&insert_icon.to_value()),
+        );
+        breakpoint.add_setter(
+            &header.insert_button,
+            "css-classes",
+            Some(&["image-button"].to_value()),
+        );
+        let tiny = width <= HEADER_TINY;
+        if tiny {
+            inspector.shrink_tabs_in(&breakpoint);
+            breakpoint.add_setter(
+                side_scroller,
+                "hscrollbar-policy",
+                Some(&gtk::PolicyType::Automatic.to_value()),
+            );
+            hide(header.find_toggle.upcast_ref());
+            if let Some(add) = &header.add {
+                hide(add);
+            }
+        }
+        let menu = insert(tiny);
+        breakpoint.add_setter(&header.insert_button, "menu-model", Some(&menu.to_value()));
+        // The count goes over the zoom, at the end.
+        controls.stack_in(&breakpoint);
+        breakpoints.push(breakpoint);
+    }
+    breakpoints
 }
 
 /// Runs `f` on `widget` once it shows: at once on an idle if it is mapped,
@@ -6500,7 +5936,7 @@ impl ContextKind {
 /// the sections that are filled as it opens: the guesses of a mistake,
 /// hyphenation, the field at the cursor, and the tracked change at the
 /// selection.
-fn context_menu(slides: bool, styles: &gio::Menu) -> ContextMenu {
+fn context_menu(profile: &Profile, styles: &gio::Menu) -> ContextMenu {
     let menu = gio::Menu::new();
     // The guesses for a misspelled word or a mistake, filled when the
     // menu opens on one (TXT-10, TXT-11).
@@ -6534,8 +5970,7 @@ fn context_menu(slides: bool, styles: &gio::Menu) -> ContextMenu {
     let add = gio::Menu::new();
     // Named as the menu of Pages names them, and as mockup 66 draws them.
     add.append_item(&commands::item_as("win.insert-link", &tr("Add _Link…")));
-    // Desk Slides has its bookmarks and comments with phase C3 (S158).
-    if !slides {
+    if profile.comments {
         add.append_item(&commands::item_as(
             "win.insert-bookmark",
             &tr("Add _Bookmark"),
@@ -6635,7 +6070,7 @@ pub fn cells_menu(profile: &Profile) -> gio::Menu {
         sort.push("win.show-highlighting-rules");
     }
     menu.append_section(None, &section(&sort));
-    if own.comments {
+    if profile.comments {
         let comment = gio::Menu::new();
         comment.append_item(&profile.item_as("win.insert-comment", &tr("_Add Comment")));
         menu.append_section(None, &comment);
@@ -6698,13 +6133,13 @@ fn objects_menu(state: &commands::State) -> gio::Menu {
 
 /// The context menu of a page or a slide with nothing selected on it:
 /// Paste and Select All, and Delete Page in a page layout document.
-fn page_menu(slides: bool) -> gio::Menu {
+fn page_menu(profile: &Profile) -> gio::Menu {
     let edit = gio::Menu::new();
     edit.append_item(&commands::item("win.paste"));
     edit.append_item(&commands::item("win.select-all"));
     let menu = gio::Menu::new();
     menu.append_section(None, &edit);
-    if !slides {
+    if !profile.presents() {
         let page = gio::Menu::new();
         page.append_item(&commands::item("win.delete-page"));
         menu.append_section(None, &page);
@@ -6919,17 +6354,6 @@ fn extension(path: &Path) -> Option<&str> {
 /// (DOC-14).
 fn copy_name(name: &str) -> String {
     tr("{name} copy").replace("{name}", name)
-}
-
-/// The Comments page of the sidebar of Desk Slides, whose comments come
-/// with phase C3 of the roadmap (S158), so it says there are none.
-fn comments_page() -> adw::StatusPage {
-    adw::StatusPage::builder()
-        .icon_name("desk-comment-symbolic")
-        .title(tr("No Comments"))
-        .description(tr("The comments of the document show here."))
-        .css_classes(["compact"])
-        .build()
 }
 
 /// The Format menu that Search Commands finds: fonts, colors and styles.
@@ -7402,10 +6826,12 @@ mod tests {
         let has = |menu: &gio::Menu, action: &str| {
             actions_of(menu.upcast_ref()).iter().any(|a| a == action)
         };
-        let text = context_menu(false, &gio::Menu::new()).menu;
+        const PAGES: Profile = crate::profile::tests::profile("Pages", crate::ContainerKind::Pages);
+        const SLIDES: Profile =
+            crate::profile::tests::profile("Slides", crate::ContainerKind::Slides);
+        let text = context_menu(&PAGES, &gio::Menu::new()).menu;
         assert!(has(&text, "win.paste-match-style") && has(&text, "win.insert-comment"));
         assert!(!has(&text, "win.undo") && !has(&text, "win.duplicate-objects"));
-        const PAGES: Profile = crate::profile::tests::profile("Pages", crate::ContainerKind::Pages);
         let cells = cells_menu(&PAGES);
         assert!(has(&cells, "win.table-merge-cells") && has(&cells, "win.cut"));
         let shapes = commands::State {
@@ -7415,11 +6841,11 @@ mod tests {
         let objects = objects_menu(&shapes);
         assert!(has(&objects, "win.duplicate-objects") && has(&objects, "win.bring-to-front"));
         assert!(has(&objects, "win.make-editable") && !has(&objects, "win.unmask"));
-        let page = page_menu(false);
+        let page = page_menu(&PAGES);
         assert!(has(&page, "win.select-all") && !has(&page, "win.cut"));
         // Desk Slides has no comments on text until phase C3 (S158).
         assert!(!has(
-            &context_menu(true, &gio::Menu::new()).menu,
+            &context_menu(&SLIDES, &gio::Menu::new()).menu,
             "win.insert-comment"
         ));
     }
@@ -7432,7 +6858,8 @@ mod tests {
         // Text: one Look Up, and the paragraph styles of the document.
         let styles = gio::Menu::new();
         styles.append(Some("Body"), Some("win.paragraph-style(0)"));
-        let text = context_menu(false, &styles).menu;
+        const PAGES: Profile = crate::profile::tests::profile("Pages", crate::ContainerKind::Pages);
+        let text = context_menu(&PAGES, &styles).menu;
         assert!(has(&text, "win.look-up-dictionary") && has(&text, "win.paragraph-style"));
         assert!(!has(&text, "win.look-up-web") && !has(&text, "win.look-up-wikipedia"));
         assert!(has(&edit_menu(), "win.look-up-web") && has(&edit_menu(), "win.look-up-wikipedia"));
@@ -7451,7 +6878,6 @@ mod tests {
         assert!(!has(&objects_menu(&shape), "win.replace-image"));
         assert!(has(&objects_menu(&image), "win.replace-image"));
         // Their rules: Delete with an object, Replace Image… with one image.
-        const PAGES: Profile = crate::profile::tests::profile("Pages", crate::ContainerKind::Pages);
         let rules = PAGES.rules();
         let on = |action: &str, state: &commands::State| rules[action].holds(state);
         assert!(on("delete-objects", &shape) && !on("delete-objects", &Default::default()));
