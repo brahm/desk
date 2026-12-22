@@ -2,6 +2,8 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 picture	app	screen	size	pane	changes
 writer/01-window.webp	writer	The window	1280x720	-	one-window add-page sidebar-no-add inspector-rows
+writer/02-window-dark.webp	writer	The window, dark style	1280x720	-	one-window add-page sidebar-no-add inspector-rows
+writer/03-window-contrast.webp	writer	The window, high contrast	1280x720	-	one-window add-page sidebar-no-add inspector-rows
 writer/10-format-text-style.webp	writer	Format, text, style	1280x720	panes/writer-format-text-style.webp	inspector-rows style-menu text-additions text-more whole-pane
 writer/11-format-text-layout.webp	writer	Format, text, layout	1280x720	panes/writer-format-text-layout.webp	inspector-rows whole-pane text-additions
 writer/12-format-text-more.webp	writer	Format, text, more	1280x720	panes/writer-format-text-more.webp	inspector-rows whole-pane text-more
@@ -29,6 +31,9 @@ writer/52-sidebar-styles.webp	writer	Sidebar, Styles	1280x720	-	sidebar-styles
 writer/53-sidebar-comments.webp	writer	Sidebar, Comments	1280x720	-	comments
 writer/54-sidebar-search.webp	writer	Sidebar, Search results	1280x720	-	find-sidebar
 writer/56-sidebar-switcher.webp	writer	Sidebar content	1280x720	-	sidebar-no-add
+writer/57-menu-main-view.webp	writer	Main menu, View	1280x960	-	main-menu
+writer/58-menu-main-export.webp	writer	Main menu, Export To	1280x720	-	main-menu
+writer/59-menu-main-recent.webp	writer	Main menu, Open Recent	1280x720	-	main-menu
 writer/60-menu-main.webp	writer	Main menu	1280x720	-	main-menu
 writer/61-menu-insert.webp	writer	Insert	1280x720	-	insert-menu
 writer/62-popover-table.webp	writer	Table	1280x720	-	object-popovers
@@ -58,6 +63,8 @@ writer/93-narrow-500-inspector.webp	writer	500 px, Inspector	500x720	-	narrow
 writer/94-narrow-360.webp	writer	360 px	360x640	-	narrow-360
 writer/95-narrow-360-insert.webp	writer	360 px, Insert	360x640	-	narrow-360 insert-menu
 tables/01-window.webp	tables	The window	1280x720	-	one-window tables-formula object-buttons tables-category tables-formula-bar tables-levels sidebar-no-add tables-sidebar tables-sheet-bar tables-cursor
+tables/02-window-dark.webp	tables	The window, dark style	1280x720	-	one-window tables-formula object-buttons tables-category tables-formula-bar tables-levels sidebar-no-add tables-sidebar tables-sheet-bar tables-cursor
+tables/03-window-contrast.webp	tables	The window, high contrast	1280x720	-	one-window tables-formula object-buttons tables-category tables-formula-bar tables-levels sidebar-no-add tables-sidebar tables-sheet-bar tables-cursor
 tables/10-format-table-table.webp	tables	Format, table, table	1280x720	panes/tables-format-table-table.webp	table-pane tables-objects inspector-rows whole-pane
 tables/11-format-table-cell.webp	tables	Format, table, cell	1280x720	panes/tables-format-table-cell.webp	table-cell whole-pane
 tables/12-format-table-text.webp	tables	Format, table, text	1280x720	panes/tables-format-table-text.webp	inspector-rows text-tables text-more whole-pane
@@ -84,6 +91,9 @@ tables/52-sidebar-comments.webp	tables	Sidebar, Comments	1280x720	-	comments
 tables/53-sidebar-search.webp	tables	Sidebar, Search results	1280x720	-	find-sidebar
 tables/54-sidebar-formulas.webp	tables	Sidebar, Formula list	1280x720	-	tables-sidebar
 tables/56-sidebar-switcher.webp	tables	Sidebar content	1280x720	-	sidebar-no-add
+tables/57-menu-main-view.webp	tables	Main menu, View	1280x960	-	main-menu
+tables/58-menu-main-export.webp	tables	Main menu, Export To	1280x720	-	main-menu
+tables/59-menu-main-recent.webp	tables	Main menu, Open Recent	1280x720	-	main-menu
 tables/60-menu-main.webp	tables	Main menu	1280x720	-	main-menu
 tables/61-menu-insert.webp	tables	Insert	1280x720	-	insert-menu
 tables/62-popover-table.webp	tables	Table	1280x720	-	object-popovers
@@ -112,6 +122,8 @@ tables/93-narrow-500-inspector.webp	tables	500 px, Inspector	500x720	-	narrow
 tables/94-narrow-360.webp	tables	360 px	360x640	-	narrow-360
 tables/95-narrow-360-insert.webp	tables	360 px, Insert	360x640	-	narrow-360 insert-menu
 slides/01-window.webp	slides	The window	1280x720	-	one-window add-slide sidebar-no-add slides-play slides-levels slides-slide object-buttons slides-zoom
+slides/02-window-dark.webp	slides	The window, dark style	1280x720	-	one-window add-slide sidebar-no-add slides-play slides-levels slides-slide object-buttons slides-zoom
+slides/03-window-contrast.webp	slides	The window, high contrast	1280x720	-	one-window add-slide sidebar-no-add slides-play slides-levels slides-slide object-buttons slides-zoom
 slides/10-format-slide-slide.webp	slides	Format, slide, slide	1280x720	panes/slides-format-slide-slide.webp	slides-slide slides-levels
 slides/11-format-text-style.webp	slides	Format, text, style	1280x720	panes/slides-format-text-style.webp	inspector-rows text-more text-slides whole-pane
 slides/12-format-text-layout.webp	slides	Format, text, layout	1280x720	panes/slides-format-text-layout.webp	inspector-rows whole-pane text-additions
@@ -141,6 +153,9 @@ slides/52-sidebar-layouts.webp	slides	Sidebar, Slide layouts	1280x720	-	slides-l
 slides/53-sidebar-comments.webp	slides	Sidebar, Comments	1280x720	-	comments
 slides/54-sidebar-search.webp	slides	Sidebar, Search results	1280x720	-	find-sidebar
 slides/56-sidebar-switcher.webp	slides	Sidebar content	1280x720	-	sidebar-no-add
+slides/57-menu-main-view.webp	slides	Main menu, View	1280x960	-	main-menu
+slides/58-menu-main-export.webp	slides	Main menu, Export To	1280x720	-	main-menu
+slides/59-menu-main-recent.webp	slides	Main menu, Open Recent	1280x720	-	main-menu
 slides/60-menu-main.webp	slides	Main menu	1280x720	-	main-menu
 slides/61-menu-insert.webp	slides	Insert	1280x720	-	insert-menu
 slides/62-popover-table.webp	slides	Table	1280x720	-	object-popovers
