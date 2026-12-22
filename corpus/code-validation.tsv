@@ -23,16 +23,16 @@ id	survey	status	phase	function	component	ok	gap	check	planned	mark	why	backlog	
 W001	pages	Done	B1	SF-07	Shell	5	0	0	0	refactor	Two Keyboard Shortcuts dialogs. Desk Tables and Desk Slides have no Help (B-138, B-154, B-165, B-168).	B-138 B-154 B-165 B-168	Menu bar
 W002	pages	Done	B1	SF-03	Shell	3	0	0	0	refactor	Two header bars. One header takes the buttons of the app from its profile (B-165).	B-165	Toolbar
 W003	pages	Done	B1	SF-05	Shell	0	0	0	0	refactor	The sidebar is shared. The Inspector is written twice, and that of Desk Slides shows the Document pane of Desk Writer (B-152). One Inspector takes its levels from the profile (B-165).	B-152 B-165	Format bar
-W004	pages	Done	B1	SF-05	Shell	1	4	0	0	refactor	The sidebar is shared. The Inspector is written twice, and that of Desk Slides shows the Document pane of Desk Writer (B-152). One Inspector takes its levels from the profile (B-165).	B-128 B-152 B-165	Inspector
+W004	pages	Done	B1	SF-05	Shell	3	2	0	0	refactor	The sidebar is shared. The Inspector is written twice, and that of Desk Slides shows the Document pane of Desk Writer (B-152). One Inspector takes its levels from the profile (B-165).	B-152 B-165 B-262	Inspector
 W005	pages	Done	B1	SF-39	Text	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Styles drawer
 W006	pages	Done	B1	SF-28	Canvas	2	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Media Browser 🌐💲 (in 15)
-W007	pages	Done	B1	SF-38	Text	7	3	0	0	adjust	Differ or are absent: PS-0200 Font > Show Fonts; PS-2031 Collections: All Fonts; the language of the system; Favorites; Recents; PS-2033 Each family of the list shows a sample (Aa) in its own font.	B-128	Colors / Fonts window
+W007	pages	Done	B1	SF-38	Text	8	2	0	0	adjust	Differ or are absent: PS-2031 Collections: All Fonts; the language of the system; Favorites; Recents; PS-2033 Each family of the list shows a sample (Aa) in its own font.	B-128	Colors / Fonts window
 W008	pages	Done	B1	SF-26	Canvas	1	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Adjust Image window
 W009	pages	Done	B1	SF-13	Documents	1	4	0	0	refactor	The three apps give their Opener over the formats of desk-filters::files (SF-13): ODT, ODS and ODP.	B-127 B-131 B-133 B-154 B-263	Document Warnings window
 W010	pages	Done	B1	SF-05	Shell	0	0	0	0	refactor	The sidebar is shared. The Inspector is written twice, and that of Desk Slides shows the Document pane of Desk Writer (B-152). One Inspector takes its levels from the profile (B-165).	B-152 B-165	Bottom bar
 W011	pages	Done	B1	SF-05	Shell	1	0	0	0	refactor	The sidebar is shared. The Inspector is written twice, and that of Desk Slides shows the Document pane of Desk Writer (B-152). One Inspector takes its levels from the profile (B-165).	B-152 B-165	Left pane
 W012	pages	Done	done	SF-02	Shell	1	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Full screen
-W013	pages	Done	B1	SF-02	Shell	7	3	0	0	adjust	Differ or are absent: PS-0343 Move Tab to New Window; PS-0344 Merge All Windows; PS-1327 Move Tab to New Window (off: the window has one tab).	B-128	Several documents
+W013	pages	Done	B1	SF-02	Shell	10	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Several documents
 W014	pages	Done	B1	SF-02	Shell	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Dark mode
 W015	pages	Done	B1	SF-06	Shell	2	0	0	0	refactor	One dialog switched by a flag. Desk Slides shows the settings of Desk Writer (B-153). The pages and rows of each app come from its profile (B-165). Five rows of Pages are absent (B-128).	B-128 B-153 B-165	Preferences
 W016	pages	Done	B1	SF-09	Commands	13	0	0	0	refactor	Desk Tables changes its document outside desk-model, against the rule that every change is an operation with an inverse (docs/architecture.md, section 3; B-167, B-168).	B-167 B-168	Undo/redo
@@ -43,7 +43,7 @@ W020	pages	Done	B1	SF-13	Documents	13	1	0	0	refactor	The three apps give their O
 W021	pages	Done	done	SF-13	Documents	2	0	0	0	refactor	The three apps give their Opener over the formats of desk-filters::files (SF-13): ODT, ODS and ODP.	B-127 B-131 B-133 B-154 B-263	Rename from the window title
 W022	pages	Done	B1	SF-13	Documents	4	0	0	0	refactor	The three apps give their Opener over the formats of desk-filters::files (SF-13): ODT, ODS and ODP.	B-127 B-131 B-133 B-154 B-263	Earlier versions
 W023	pages	Done	W5	SF-14	Documents	6	1	0	0	refactor	The chooser, My Templates and the setting of New take the sections and the format of the app (SF-13 AC-12 to AC-14). Twenty rows of Pages differ or are absent (B-131); the templates come with W7, T5 (B-253) and S1 (B-252).	B-127 B-131 B-252 B-253	Save as template
-W024	pages	Done	W5	SF-14	Documents	4	10	0	0	refactor	The chooser, My Templates and the setting of New take the sections and the format of the app (SF-13 AC-12 to AC-14). Twenty rows of Pages differ or are absent (B-131); the templates come with W7, T5 (B-253) and S1 (B-252).	B-128 B-131 B-135 B-252 B-253	Template authoring
+W024	pages	Done	W5	SF-14	Documents	4	10	0	0	refactor	The chooser, My Templates and the setting of New take the sections and the format of the app (SF-13 AC-12 to AC-14). Twenty rows of Pages differ or are absent (B-131); the templates come with W7, T5 (B-253) and S1 (B-252).	B-124 B-131 B-135 B-252 B-253	Template authoring
 W025	pages	Done	done	SF-13	Documents	0	0	0	0	refactor	The three apps give their Opener over the formats of desk-filters::files (SF-13): ODT, ODS and ODP.	B-127 B-131 B-133 B-154 B-263	Package vs single file
 W026	pages	Done	W5	SF-17	Documents	3	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Password
 W027	pages	Done	W5	SF-13	Documents	0	0	0	0	refactor	The three apps give their Opener over the formats of desk-filters::files (SF-13): ODT, ODS and ODP.	B-127 B-131 B-133 B-154 B-263	Lock document
@@ -55,16 +55,16 @@ W032	pages	Done	W5	SF-15	Documents	0	0	0	0	review	No row of the survey cites it 
 W034	pages	Done	W5	SF-16	Documents	8	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Print
 W035	pages	Done	W5	SF-14	Documents	0	0	0	0	refactor	The chooser, My Templates and the setting of New take the sections and the format of the app (SF-13 AC-12 to AC-14). Twenty rows of Pages differ or are absent (B-131); the templates come with W7, T5 (B-253) and S1 (B-252).	B-131 B-252 B-253	Envelopes
 W037	pages	Done	done	SF-13	Documents	2	0	0	0	refactor	The three apps give their Opener over the formats of desk-filters::files (SF-13): ODT, ODS and ODP.	B-127 B-131 B-133 B-154 B-263	Recent files
-W038	pages	Done	done	SF-04	Shell	4	2	0	0	refactor	The zoom menu and the View menu are written twice. The views of each app become entries of its profile (B-165).	B-128 B-135 B-165	Zoom
+W038	pages	Done	done	SF-04	Shell	5	1	0	0	refactor	The zoom menu and the View menu are written twice. The views of each app become entries of its profile (B-165).	B-135 B-165	Zoom
 W039	pages	Done	done	SF-04	Shell	1	0	0	0	refactor	The zoom menu and the View menu are written twice. The views of each app become entries of its profile (B-165).	B-165	Two pages
-W040	pages	Done	done	SF-59	Writer	0	1	3	0	adjust	Differ or are absent: PS-0307 Page Thumbnails.	B-128 B-133	Thumbnails
+W040	pages	Done	done	SF-59	Writer	1	0	3	0	review	Not run on screen: PS-2569 The clicked page has a light highlight, and the other pages of its sec; PS-2570 Context menu of a thumbnail in a word processing document: Cut; Copy; ; PS-2571 Context menu of a thumbnail in a page layout document: New Page; Cut; .	B-133	Thumbnails
 W041	pages	Done	done	SF-59	Writer	0	0	1	0	review	Not run on screen: PS-0308 Table of Contents.	B-133	Table of contents in the sidebar
 W042	pages	Done	done	SF-04	Shell	0	0	0	0	refactor	The zoom menu and the View menu are written twice. The views of each app become entries of its profile (B-165).	B-165	Outline mode
 W043	pages	Done	done	SF-04	Shell	1	1	0	0	refactor	The zoom menu and the View menu are written twice. The views of each app become entries of its profile (B-165).	B-125 B-165	Screen View
 W044	pages	Done	done	SF-04	Shell	1	0	0	0	refactor	The zoom menu and the View menu are written twice. The views of each app become entries of its profile (B-165).	B-165	Invisibles
 W045	pages	Done	done	SF-04	Shell	1	0	0	0	refactor	The zoom menu and the View menu are written twice. The views of each app become entries of its profile (B-165).	B-165	Layout marks
 W046	pages	Done	done	SF-04	Shell	1	0	0	0	refactor	The zoom menu and the View menu are written twice. The views of each app become entries of its profile (B-165).	B-165	Rulers
-W047	pages	Done	W1	SF-59	Writer	6	4	0	0	adjust	Differ or are absent: PS-0328 Go To > Page…; PS-1318 Next Page (off: the document has one page); PS-1319 Previous Page (off: the document has one page); and 1 more.	B-128 B-135	Go to page
+W047	pages	Done	W1	SF-59	Writer	8	2	0	0	adjust	Differ or are absent: PS-1318 Next Page (off: the document has one page); PS-1319 Previous Page (off: the document has one page).	B-135	Go to page
 W048	pages	Done	W1	SF-59	Writer	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Step through items (page, section, comment, change, bookmark, match)
 W049	pages	Done	done	SF-34	Text	56	0	2	0	review	Not run on screen: PS-0057 Deselect All; PS-3263 Paste and Preserve Style, a hidden item beside Paste and Match Style.	B-133	Text selection
 W050	pages	Done	done	SF-34	Text	4	2	0	0	adjust	Differ or are absent: PS-0205 Font > Bigger; PS-0206 Font > Smaller.	B-125	Font, size, bold, italic, underline, strikethrough
@@ -181,16 +181,16 @@ T001	numbers	Partial	C1	SF-10	Commands	5	3	1	27	adjust	Differ or are absent: NS-
 T002	numbers	Done	B1	SF-03	Shell	14	1	0	0	refactor	Two header bars. One header takes the buttons of the app from its profile (B-165).	B-136 B-165	Toolbar
 T003	numbers	Done	B1	SF-05	Shell	3	0	0	0	refactor	The sidebar is shared. The Inspector is written twice, and that of Desk Slides shows the Document pane of Desk Writer (B-152). One Inspector takes its levels from the profile (B-165).	B-152 B-165	Format bar
 T004	numbers	Partial	T2	SF-67	Tables and Slides	2	0	0	0	review	The inventory asks for a second look: the window changes (D-008).	-	Formula bar
-T005	numbers	Done	B1	SF-05	Shell	9	5	0	0	refactor	The sidebar is shared. The Inspector is written twice, and that of Desk Slides shows the Document pane of Desk Writer (B-152). One Inspector takes its levels from the profile (B-165).	B-136 B-152 B-165	Inspector
+T005	numbers	Done	B1	SF-05	Shell	12	2	0	0	refactor	The sidebar is shared. The Inspector is written twice, and that of Desk Slides shows the Document pane of Desk Writer (B-152). One Inspector takes its levels from the profile (B-165).	B-136 B-152 B-165	Inspector
 T006	numbers	Done	B1	SF-05	Shell	2	1	0	0	refactor	The sidebar is shared. The Inspector is written twice, and that of Desk Slides shows the Document pane of Desk Writer (B-152). One Inspector takes its levels from the profile (B-165).	B-136 B-152 B-165	Sheets pane (sidebar)
 T008	numbers	Partial	T2	SF-53	Table	0	1	0	3	adjust	Differ or are absent: NS-0616 With cells of numbers selected the bar at the foot shows SUM, AVERAGE,.	B-137	Instant calculations
 T010	numbers	Started	C4	SF-54	Table	0	0	0	5	adjust	The app does not use it yet, so it takes the mark of its function. The engine has 111 of the 355 (B-042, B-143).	B-042 B-143	Function Browser
 T011	numbers	Started	C2	SF-28	Canvas	0	0	0	3	adjust	The app does not use it yet, so it takes the mark of its function. 19 rows of Pages differ or are absent (B-124).	B-124	Media Browser 🌐💲 (in 15)
 T012	numbers	Started	C3	SF-38	Text	0	0	0	7	adjust	The app does not use it yet, so it takes the mark of its function. 11 rows of Pages differ or are absent (B-125, B-127).	B-125 B-127	Colors / Fonts window
 T013	numbers	Done	C1	SF-13	Documents	3	1	0	0	refactor	The three apps give their Opener over the formats of desk-filters::files (SF-13): ODT, ODS and ODP.	B-127 B-131 B-133 B-154 B-263	Document Warnings window
-T014	numbers	Done	B1	SF-04	Shell	12	5	0	0	refactor	The zoom menu and the View menu are written twice. The views of each app become entries of its profile (B-165).	B-136 B-165	Zoom
+T014	numbers	Done	B1	SF-04	Shell	14	3	0	0	refactor	The zoom menu and the View menu are written twice. The views of each app become entries of its profile (B-165).	B-136 B-165	Zoom
 T015	numbers	Done	B1	SF-02	Shell	3	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Full screen
-T016	numbers	Done	B1	SF-02	Shell	12	2	0	1	adjust	Differ or are absent: NS-0274 Move Tab to New Window; NS-0275 Merge All Windows.	B-136	Several documents
+T016	numbers	Done	B1	SF-02	Shell	14	0	0	1	review	The inventory asks for a second look: the survey of Numbers 16.0 found no command that joins the windows in one (B-136).	-	Several documents
 T017	numbers	Done	B1	SF-02	Shell	1	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Dark mode
 T018	numbers	Done	B1	SF-06	Shell	4	3	0	0	refactor	One dialog switched by a flag. Desk Slides shows the settings of Desk Writer (B-153). The pages and rows of each app come from its profile (B-165). Five rows of Pages are absent (B-128).	B-128 B-136 B-153 B-165	Preferences
 T019	numbers	Done	B1	SF-09	Commands	8	0	0	0	refactor	Desk Tables changes its document outside desk-model, against the rule that every change is an operation with an inverse (docs/architecture.md, section 3; B-167, B-168).	B-167 B-168	Undo/redo
@@ -288,10 +288,10 @@ T185	numbers	Started	T5	SF-69	Canvas	0	0	0	1	adjust	The app does not use it yet,
 T188	numbers	Done	C1	SF-68	Files	0	0	0	0	refactor	The conversions that every app needs are inside the modules of the formats of Desk Writer. They move to modules of their own, and the filters of spreadsheets and presentations add their container alone (B-171).	B-171	Open Desk ODF, with the extensions
 T193	numbers	Done	C1	SF-68	Files	0	0	0	0	refactor	The conversions that every app needs are inside the modules of the formats of Desk Writer. They move to modules of their own, and the filters of spreadsheets and presentations add their container alone (B-171).	B-171	Save ODF with the Desk extensions
 T200	numbers	Done	C1	SF-13	Documents	1	0	0	2	refactor	The three apps give their Opener over the formats of desk-filters::files (SF-13): ODT, ODS and ODP.	B-127 B-131 B-133 B-154 B-263	Move To (in 15)
-S001	keynote	Done	B1	SF-10	Commands	18	5	0	4	adjust	Differ or are absent: KS-0261 Keynote Help; KS-0264 What's New in Keynote; KS-0276 No menu of Keynote has the commands of a text document; and 2 more.	B-152 B-154	Menu bar
+S001	keynote	Done	B1	SF-10	Commands	19	4	0	4	adjust	Differ or are absent: KS-0261 Keynote Help; KS-0264 What's New in Keynote; KS-0852 What's new; and 1 more.	B-154	Menu bar
 S002	keynote	Done	B1	SF-03	Shell	13	0	0	1	refactor	Two header bars. One header takes the buttons of the app from its profile (B-165).	B-165	Toolbar
 S003	keynote	Done	B1	SF-05	Shell	2	0	0	1	refactor	The sidebar is shared. The Inspector is written twice, and that of Desk Slides shows the Document pane of Desk Writer (B-152). One Inspector takes its levels from the profile (B-165).	B-152 B-165	Format bar
-S004	keynote	Done	B1	SF-05	Shell	6	5	0	2	refactor	The sidebar is shared. The Inspector is written twice, and that of Desk Slides shows the Document pane of Desk Writer (B-152). One Inspector takes its levels from the profile (B-165).	B-152 B-165	Inspector
+S004	keynote	Done	B1	SF-05	Shell	9	0	0	4	refactor	The sidebar is shared. The Inspector is written twice, and that of Desk Slides shows the Document pane of Desk Writer (B-152). One Inspector takes its levels from the profile (B-165).	B-152 B-165	Inspector
 S006	keynote	Done	B1	SF-28	Canvas	3	0	0	1	reusable	Every row of the survey that cites it was seen to work.	-	Media Browser 🌐💲 (in 15)
 S007	keynote	Done	B1	SF-38	Text	6	0	1	0	review	Not run on screen: KS-0359 The Adjust Image window and the Colors window.	B-158	Colors and Fonts windows
 S008	keynote	Done	B1	SF-26	Canvas	1	0	1	1	review	Not run on screen: KS-0359 The Adjust Image window and the Colors window.	B-158	Adjust Image window
@@ -299,7 +299,7 @@ S009	keynote	Done	B1	SF-20	Canvas	1	0	0	0	refactor	It works on a page, which ser
 S010	keynote	Done	B1	SF-13	Documents	2	1	0	0	refactor	The three apps give their Opener over the formats of desk-filters::files (SF-13): ODT, ODS and ODP.	B-127 B-131 B-133 B-154 B-263	Document warnings
 S011	keynote	Done	B1	SF-05	Shell	1	0	0	0	refactor	The sidebar is shared. The Inspector is written twice, and that of Desk Slides shows the Document pane of Desk Writer (B-152). One Inspector takes its levels from the profile (B-165).	B-152 B-165	Bottom border
 S012	keynote	Done	B1	SF-02	Shell	2	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Full screen
-S013	keynote	Done	B1	SF-02	Shell	10	2	0	0	adjust	Differ or are absent: KS-0257 Move Tab to New Window; KS-0258 Merge All Windows.	B-152	Several documents
+S013	keynote	Done	B1	SF-02	Shell	12	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Several documents
 S014	keynote	Done	B1	SF-02	Shell	1	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Dark mode
 S015	keynote	Partial	S4	SF-06	Shell	0	1	0	5	refactor	One dialog switched by a flag. Desk Slides shows the settings of Desk Writer (B-153). The pages and rows of each app come from its profile (B-165). Five rows of Pages are absent (B-128).	B-128 B-153 B-165	Preferences
 S016	keynote	Done	B1	SF-09	Commands	5	0	0	0	refactor	Desk Tables changes its document outside desk-model, against the rule that every change is an operation with an inverse (docs/architecture.md, section 3; B-167, B-168).	B-167 B-168	Undo/redo
@@ -316,15 +316,15 @@ S031	keynote	Done	C1	SF-18	Documents	7	0	0	0	reusable	Every row of the survey th
 S033	keynote	Done	C1	SF-19	Documents	2	0	0	4	reusable	Every row of the survey that cites it was seen to work.	-	Language and region per presentation
 S034	keynote	Done	C1	SF-13	Documents	0	0	0	1	refactor	The three apps give their Opener over the formats of desk-filters::files (SF-13): ODT, ODS and ODP.	B-127 B-131 B-133 B-154 B-263	Recent files
 S201	keynote	Done	C1	SF-13	Documents	1	0	0	1	refactor	The three apps give their Opener over the formats of desk-filters::files (SF-13): ODT, ODS and ODP.	B-127 B-131 B-133 B-154 B-263	Move To (in 15)
-S036	keynote	Done	done	SF-64	Slides	1	1	0	0	adjust	Differ or are absent: KS-0651 Navigator: thumbnails on the left, each with its number, a mark of bui.	B-152	Slide navigator
+S036	keynote	Done	done	SF-64	Slides	1	0	0	1	reusable	Every row of the survey that cites it was seen to work.	-	Slide navigator
 S037	keynote	Done	done	SF-64	Slides	2	0	0	2	reusable	Every row of the survey that cites it was seen to work.	-	Outline
 S038	keynote	Done	done	SF-64	Slides	2	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Slide only
 S039	keynote	Partial	S1	SF-64	Slides	0	0	0	13	review	No row of the survey cites it as seen to work.	-	Light table
-S042	keynote	Done	done	SF-64	Slides	2	1	0	0	adjust	Differ or are absent: KS-0213 Show Presenter Notes / Hide Presenter Notes.	B-152	Presenter notes
-S044	keynote	Done	done	SF-04	Shell	8	4	0	0	refactor	The zoom menu and the View menu are written twice. The views of each app become entries of its profile (B-165).	B-152 B-165	Zoom
+S042	keynote	Done	done	SF-64	Slides	3	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Presenter notes
+S044	keynote	Done	done	SF-04	Shell	12	0	0	0	refactor	The zoom menu and the View menu are written twice. The views of each app become entries of its profile (B-165).	B-165	Zoom
 S045	keynote	Started	C2	SF-20	Canvas	0	0	0	8	refactor	It works on a page, which serves Desk Slides. A sheet has no page: the canvas of Desk Tables (tables/canvas.rs) draws outlines and edits nothing. 21 rows of Pages differ or are absent (B-124, B-170).	B-124 B-170	Rulers
 S046	keynote	Started	C2	SF-20	Canvas	0	0	0	11	refactor	It works on a page, which serves Desk Slides. A sheet has no page: the canvas of Desk Tables (tables/canvas.rs) draws outlines and edits nothing. 21 rows of Pages differ or are absent (B-124, B-170).	B-124 B-170	Alignment guides
-S047	keynote	Done	done	SF-64	Slides	4	7	0	0	adjust	Differ or are absent: KS-0124 Go To > Slide…; KS-0866 Quick navigation; KS-1074 Move to the next slide; and 4 more.	B-152 B-155 B-263	Go to slide
+S047	keynote	Done	done	SF-64	Slides	10	1	0	0	adjust	Differ or are absent: KS-0866 Quick navigation.	B-263	Go to slide
 S048	keynote	Partial	S1	SF-64	Slides	3	0	0	38	reusable	Every row of the survey that cites it was seen to work.	-	Add, duplicate, delete slides
 S049	keynote	Partial	S1	SF-64	Slides	4	0	0	1	reusable	Every row of the survey that cites it was seen to work.	-	Skip slide
 S051	keynote	Partial	S1	SF-64	Slides	0	0	0	3	review	No row of the survey cites it as seen to work.	-	Slide size

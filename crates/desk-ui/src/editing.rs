@@ -4573,6 +4573,7 @@ impl TextEditor {
                 return glib::Propagation::Stop;
             }
             if this.table_key(key, modifiers)
+                || this.page_key(key, modifiers)
                 || this.object_key(key, modifiers)
                 || this.handle_key(key, modifiers)
             {

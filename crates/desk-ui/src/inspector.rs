@@ -559,19 +559,34 @@ impl Levels {
     /// does (B-165 AC-9).
     pub fn set_own_level(&self, level: Level, child: &impl IsA<gtk::Widget>) {
         let name = level.name();
-        let Some(levels) = self.root.last_child().and_downcast::<gtk::Stack>() else {
-            return;
-        };
         self.own.borrow_mut().push(name);
-        if let Some(old) = levels.child_by_name(name) {
-            levels.remove(&old);
-            levels.add_named(child, Some(name));
-            if self.level().as_deref() == Some(name) {
-                levels.set_visible_child_name(name);
-            }
-        } else {
+        if !self.replace_level(name, child) {
             self.add_level(level, child);
         }
+    }
+
+    /// Puts `child` in place of the pane of the level `name`. Whether the
+    /// frame has the level.
+    fn replace_level(&self, name: &str, child: &impl IsA<gtk::Widget>) -> bool {
+        let Some(levels) = self.root.last_child().and_downcast::<gtk::Stack>() else {
+            return false;
+        };
+        let Some(old) = levels.child_by_name(name) else {
+            return false;
+        };
+        levels.remove(&old);
+        levels.add_named(child, Some(name));
+        if self.level().as_deref() == Some(name) {
+            levels.set_visible_child_name(name);
+        }
+        true
+    }
+
+    /// Shows `child` for Document in place of the tabs of a document of
+    /// text, which the app does not have.
+    pub fn set_document_page(&self, child: &impl IsA<gtk::Widget>) {
+        self.document.set(&[], None);
+        self.replace_level(DOCUMENT, child);
     }
 
     /// Leaves out the levels of the frame that `levels`, the levels of the
@@ -628,6 +643,38 @@ impl Levels {
         false
     }
 
+    /// Shows the next tab of the level in sight, or the one before, going
+    /// around at the ends. The tabs may be those of a pane the app brings.
+    /// Whether the level has other tabs.
+    pub fn step_tab(&self, forward: bool) -> bool {
+        fn tabs_in(widget: &gtk::Widget) -> Option<adw::ViewStack> {
+            if !widget.is_child_visible() || !widget.is_visible() {
+                return None;
+            }
+            if let Some(stack) = widget.downcast_ref::<adw::ViewStack>() {
+                return Some(stack.clone());
+            }
+            let mut child = widget.first_child();
+            while let Some(widget) = child {
+                if let Some(stack) = tabs_in(&widget) {
+                    return Some(stack);
+                }
+                child = widget.next_sibling();
+            }
+            None
+        }
+        let Some(stack) = self.root.last_child().and_then(|w| tabs_in(&w)) else {
+            return false;
+        };
+        let pages = stack.pages();
+        let count = pages.n_items();
+        let Some(at) = (0..count).find(|&i| pages.is_selected(i)) else {
+            return false;
+        };
+        let step = if forward { 1 } else { count - 1 };
+        count > 1 && pages.select_item((at + step) % count, true)
+    }
+
     /// The tab of Document shown, while Document shows.
     pub fn document_tab(&self) -> Option<String> {
         (self.level().as_deref() == Some(DOCUMENT))
@@ -671,5 +718,33 @@ mod tests {
             assert!(!context.title().is_empty());
         }
         assert_eq!(Context::of(None), Context::Text);
+    }
+
+    #[test]
+    fn int_13_the_next_tab_goes_around_the_level_in_sight() {
+        crate::with_gtk(|| {
+            let _ = adw::init();
+            let tabs = |names: &[&'static str]| -> Vec<Tab> {
+                names.iter().map(|name| Tab::new(name, name, &[])).collect()
+            };
+            let levels = Levels::new(
+                HashMap::from([(Context::Text, tabs(&["style", "layout", "more"]))]),
+                tabs(&["document", "section"]),
+            );
+            levels.show(Context::Text);
+            // Show Next and Previous Inspector Tab (PS-1328, PS-1329).
+            assert!(levels.step_tab(true));
+            assert_eq!(levels.format.visible().as_deref(), Some("layout"));
+            assert!(levels.step_tab(false) && levels.step_tab(false));
+            assert_eq!(levels.format.visible().as_deref(), Some("more"));
+            levels.show_level(DOCUMENT);
+            assert!(levels.step_tab(true));
+            assert_eq!(levels.document.visible().as_deref(), Some("section"));
+            assert_eq!(levels.format.visible().as_deref(), Some("more"));
+            // A level without tabs has no other to show.
+            levels.set_document_page(&gtk::Label::new(None));
+            assert!(!levels.step_tab(true));
+            assert!(!levels.show_tab("section"));
+        });
     }
 }

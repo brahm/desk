@@ -24,9 +24,13 @@
 //! The shortcuts of the tabs are those of GNOME (D-022, D-023):
 //! Ctrl+PageUp and Ctrl+PageDown, Ctrl+Tab, Alt+1 to Alt+9, and with Shift
 //! to move a tab. Ctrl+Home and Ctrl+End stay with the text and the cells.
+//!
+//! A tab goes to a window of its own by a drag out of the tab bar or by
+//! Move Tab to New Window, and Merge All Windows brings every tab to one
+//! window (D-102). Both are also in the context menu of a tab.
 
 use std::cell::RefCell;
-use std::rc::{Rc, Weak};
+use std::rc::Rc;
 
 use adw::prelude::*;
 use gtk::{gio, glib};
@@ -44,6 +48,9 @@ pub(crate) trait FramePage {
     /// Called when the tab was dragged to another window of the app, which
     /// holds it from now on.
     fn moved_to(&self, _frame: &Rc<Frame>) {}
+    /// Called when the tabs or the windows change: whether the tab can go
+    /// to a window of its own, and whether there are windows to merge.
+    fn windows_changed(&self, _can_move: bool, _can_merge: bool) {}
 }
 
 /// What a document puts on the window that holds it: controllers, and
@@ -136,6 +143,8 @@ impl WindowBindings {
 type Tab = (adw::TabPage, gtk::Widget, Rc<dyn FramePage>);
 /// What opens a new document in a tab and gives its tab back.
 type NewTab = Box<dyn Fn() -> Option<adw::TabPage>>;
+/// What makes another window of the app, for a tab to go to.
+type NewWindow = Box<dyn Fn() -> Rc<Frame>>;
 
 /// One window of an app and its tabs.
 pub(crate) struct Frame {
@@ -146,6 +155,10 @@ pub(crate) struct Frame {
     pages: RefCell<Vec<Tab>>,
     /// What the New Tab button of the overview opens.
     new_tab: RefCell<Option<NewTab>>,
+    /// What a tab dragged out of the window goes to.
+    new_window: RefCell<Option<NewWindow>>,
+    /// The tab whose context menu is open, which its commands act on.
+    menu_tab: RefCell<Option<adw::TabPage>>,
     /// The actions of the document in sight, and what the window listens
     /// to on them.
     current: RefCell<Option<(gio::ActionGroup, Vec<glib::SignalHandlerId>)>>,
@@ -188,10 +201,13 @@ impl Frame {
             overview,
             pages: RefCell::new(Vec::new()),
             new_tab: RefCell::new(None),
+            new_window: RefCell::new(None),
+            menu_tab: RefCell::new(None),
             current: RefCell::new(None),
         });
         this.connect();
         FRAMES.with(|f| f.borrow_mut().push(this.clone()));
+        Self::tell_all();
         this
     }
 
@@ -247,21 +263,94 @@ impl Frame {
         Self::follow_title(&tab);
         self.view.set_selected_page(&tab);
         self.route_actions();
+        Self::tell_all();
         tab
+    }
+
+    /// The tab a command of the document of `child` acts on: the one whose
+    /// context menu ran it, or else the tab of `child`.
+    fn tab_of(&self, child: &impl IsA<gtk::Widget>) -> Option<adw::TabPage> {
+        let child = child.as_ref();
+        self.menu_tab.borrow().clone().or_else(|| {
+            self.pages
+                .borrow()
+                .iter()
+                .find(|(_, w, _)| w == child)
+                .map(|(t, _, _)| t.clone())
+        })
     }
 
     /// Closes the tab of `child`, which asks its document first.
     pub(crate) fn close(&self, child: &impl IsA<gtk::Widget>) {
-        let child = child.as_ref();
-        let tab = self
-            .pages
-            .borrow()
-            .iter()
-            .find(|(_, w, _)| w == child)
-            .map(|(t, _, _)| t.clone());
-        if let Some(tab) = tab {
+        if let Some(tab) = self.tab_of(child) {
             self.view.close_page(&tab);
         }
+    }
+
+    /// Moves the tab of `child` to a window of its own, when it is not
+    /// alone in this one (Move Tab to New Window).
+    pub(crate) fn move_out(&self, child: &impl IsA<gtk::Widget>) {
+        if self.view.n_pages() < 2 {
+            return;
+        }
+        if let Some(tab) = self.tab_of(child)
+            && let Some(other) = self.make_window()
+        {
+            self.view.transfer_page(&tab, &other.view, 0);
+        }
+    }
+
+    /// Brings the tabs of the other windows of the app to this one, after
+    /// its own (Merge All Windows). A window that shows a dialog keeps its
+    /// tabs: the dialog would go with the window, and its answer with it.
+    pub(crate) fn merge_all(&self) {
+        let others: Vec<_> = FRAMES.with(|frames| {
+            frames
+                .borrow()
+                .iter()
+                .filter(|f| f.view != self.view && f.window.visible_dialog().is_none())
+                .cloned()
+                .collect()
+        });
+        for other in others {
+            while other.view.n_pages() > 0 {
+                let tab = other.view.nth_page(0);
+                other
+                    .view
+                    .transfer_page(&tab, &self.view, self.view.n_pages());
+            }
+        }
+    }
+
+    /// Another window of the app, of the size of this one, on screen.
+    fn make_window(&self) -> Option<Rc<Self>> {
+        let other = self.new_window.borrow().as_ref().map(|make| make())?;
+        let (width, height) = self.window.default_size();
+        other.window.set_default_size(width, height);
+        other.window.present();
+        Some(other)
+    }
+
+    /// Tells every document what its window and the others allow.
+    fn tell_all() {
+        // The list is gone when the app ends with windows in it.
+        let frames = FRAMES.try_with(|f| f.borrow().clone()).unwrap_or_default();
+        for frame in &frames {
+            let pages: Vec<_> = frame
+                .pages
+                .borrow()
+                .iter()
+                .map(|(_, _, page)| page.clone())
+                .collect();
+            for page in pages {
+                page.windows_changed(frame.view.n_pages() > 1, frames.len() > 1);
+            }
+        }
+    }
+
+    /// Sets what makes another window of the app.
+    pub(crate) fn set_new_window(&self, make: impl Fn() -> Rc<Self> + 'static) {
+        *self.new_window.borrow_mut() = Some(Box::new(make));
     }
 
     /// Sets what the New Tab button of the overview opens: a new document
@@ -412,6 +501,19 @@ impl Frame {
                 this.route_actions();
             }
         });
+        // A tab dragged out of the window gets one of its own.
+        let weak = Rc::downgrade(self);
+        self.view.connect_create_window(move |_| {
+            let other = weak.upgrade().and_then(|this| this.make_window());
+            other.map(|other| other.view.clone())
+        });
+        self.view.set_menu_model(Some(&crate::window::tab_menu()));
+        let weak = Rc::downgrade(self);
+        self.view.connect_setup_menu(move |_, tab| {
+            if let Some(this) = weak.upgrade() {
+                *this.menu_tab.borrow_mut() = tab.cloned();
+            }
+        });
         // A tab closes once its document says so: at once when nothing
         // would be lost, after the dialog that asks to save otherwise.
         let weak = Rc::downgrade(self);
@@ -449,13 +551,14 @@ impl Frame {
         // still be listed then (review of RV batch 5).
         let weak = Rc::downgrade(self);
         self.view.connect_n_pages_notify(move |view| {
+            Self::tell_all();
             if view.n_pages() == 0 {
                 let weak = weak.clone();
                 glib::idle_add_local_once(move || {
                     if let Some(this) = weak.upgrade()
                         && this.view.n_pages() == 0
                     {
-                        this.window.destroy();
+                        this.end();
                     }
                 });
             }
@@ -480,15 +583,16 @@ impl Frame {
             }
             glib::Propagation::Stop
         });
-        let weak: Weak<Self> = Rc::downgrade(self);
-        self.window.connect_destroy(move |_| {
-            // The list is gone when the app ends with windows in it.
-            let _ = FRAMES.try_with(|f| {
-                if let Ok(mut f) = f.try_borrow_mut() {
-                    f.retain(|o| weak.upgrade().is_none_or(|me| !Rc::ptr_eq(o, &me)));
-                }
-            });
-        });
+    }
+
+    /// Closes the window for good. The list lets go of it first: GTK tells
+    /// that a window is destroyed only once nothing holds it, so a window
+    /// waiting for that stayed in the list, and was taken for an open one.
+    fn end(&self) {
+        // The list is gone when the app ends with windows in it.
+        let _ = FRAMES.try_with(|f| f.borrow_mut().retain(|o| o.view != self.view));
+        self.window.destroy();
+        Self::tell_all();
     }
 
     /// Takes over a tab that another window of the app held.
@@ -512,6 +616,7 @@ impl Frame {
         }
         page.moved_to(self);
         self.route_actions();
+        Self::tell_all();
     }
 
     fn forget(&self, tab: &adw::TabPage) {
@@ -536,6 +641,19 @@ mod tests {
         actions: gio::SimpleActionGroup,
         asked: Rc<Cell<u32>>,
         moved: Rc<Cell<u32>>,
+        /// Whether it can move and whether there are windows to merge.
+        windows: Rc<Cell<(bool, bool)>>,
+    }
+
+    impl Counted {
+        fn new() -> Rc<Self> {
+            Rc::new(Self {
+                actions: gio::SimpleActionGroup::new(),
+                asked: Rc::default(),
+                moved: Rc::default(),
+                windows: Rc::default(),
+            })
+        }
     }
 
     impl FramePage for Counted {
@@ -551,6 +669,82 @@ mod tests {
         fn moved_to(&self, _frame: &Rc<Frame>) {
             self.moved.set(self.moved.get() + 1);
         }
+
+        fn windows_changed(&self, can_move: bool, can_merge: bool) {
+            self.windows.set((can_move, can_merge));
+        }
+    }
+
+    /// A window whose tabs go to others made by the same function.
+    fn window_of(app: &adw::Application) -> Rc<Frame> {
+        let frame = Frame::new(app, "A");
+        let app = app.clone();
+        frame.set_new_window(move || window_of(&app));
+        frame
+    }
+
+    #[test]
+    fn gnm_01_a_tab_goes_to_a_window_of_its_own_and_the_windows_merge() {
+        crate::with_gtk(|| {
+            let _ = adw::init();
+            let app = adw::Application::builder()
+                .application_id("br.com.brahm.Desk.MergeTest")
+                .flags(gio::ApplicationFlags::NON_UNIQUE)
+                .build();
+            let _ = app.register(gio::Cancellable::NONE);
+            let a = window_of(&app);
+            let (x, y) = (Counted::new(), Counted::new());
+            let label = gtk::Label::new(Some("x"));
+            let tab = a.add(&label, x.clone());
+            // Alone in its window, a tab has nowhere to go (PS-1327).
+            assert_eq!(x.windows.get(), (false, false));
+            a.move_out(&label);
+            assert_eq!(a.view.n_pages(), 1);
+            let other = a.add(&gtk::Label::new(Some("y")), y.clone());
+            assert_eq!(x.windows.get(), (true, false));
+
+            // Move Tab to New Window (PS-0343, KS-0257, NS-0274).
+            a.move_out(&label);
+            let frames = || FRAMES.with(|f| f.borrow().clone());
+            let b = frames().last().cloned().unwrap();
+            assert_eq!((a.view.n_pages(), b.view.n_pages()), (1, 1));
+            assert!(b.page_of(&tab).is_some());
+            assert_eq!(x.moved.get(), 1);
+            assert_eq!(
+                (x.windows.get(), y.windows.get()),
+                ((false, true), (false, true))
+            );
+
+            // Merge All Windows (PS-0344, KS-0258, NS-0275).
+            a.merge_all();
+            assert_eq!((a.view.n_pages(), b.view.n_pages()), (2, 0));
+            assert_eq!(a.view.page_position(&tab), 1);
+            while glib::MainContext::default().iteration(false) {}
+            assert_eq!(frames().len(), 1);
+            assert_eq!(x.windows.get(), (true, false));
+
+            // A tab dragged out asks for a window, and gets one.
+            let made = a
+                .view
+                .emit_by_name::<Option<adw::TabView>>("create-window", &[])
+                .unwrap();
+            assert!(frames().iter().any(|f| f.view == made));
+            // The signal lends the view, and `emit_by_name` lets go of it as
+            // if it were given: this reference pays for that one.
+            std::mem::forget(made.clone());
+
+            // The menu of a tab acts on that tab, not on the one in sight.
+            a.view.set_selected_page(&other);
+            a.view
+                .emit_by_name::<()>("setup-menu", &[&Some(tab.clone())]);
+            assert_eq!(a.tab_of(&other.child()), Some(tab));
+            a.view
+                .emit_by_name::<()>("setup-menu", &[&None::<adw::TabPage>]);
+            assert_eq!(a.tab_of(&other.child()), Some(other));
+            for frame in frames() {
+                frame.end();
+            }
+        });
     }
 
     #[test]
@@ -571,17 +765,11 @@ mod tests {
                 actions: gio::SimpleActionGroup::new(),
                 asked: asked.clone(),
                 moved: moved.clone(),
+                windows: Rc::default(),
             });
             let tab = a.add(&gtk::Label::new(Some("x")), page);
             // A second document in A, so that A stays after the first goes.
-            let other = a.add(
-                &gtk::Label::new(Some("y")),
-                Rc::new(Counted {
-                    actions: gio::SimpleActionGroup::new(),
-                    asked: Rc::new(Cell::new(0)),
-                    moved: Rc::new(Cell::new(0)),
-                }),
-            );
+            let other = a.add(&gtk::Label::new(Some("y")), Counted::new());
             a.view.transfer_page(&tab, &b.view, 0);
             assert!(a.page_of(&tab).is_none());
             assert!(b.page_of(&tab).is_some());
@@ -602,8 +790,8 @@ mod tests {
             a.window.set_title(Some("A"));
             other.set_title("again");
             assert_eq!(a.window.title().as_deref(), Some("A"));
-            a.window.destroy();
-            b.window.destroy();
+            a.end();
+            b.end();
         });
     }
 

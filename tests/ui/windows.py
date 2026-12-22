@@ -1,0 +1,228 @@
+#!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Desk contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"""The windows and the tabs of the three apps, the tabs of the Inspector,
+Go to Page and the keys of the views (B-128, B-152, D-102).
+
+Run it with ci/ui-test.sh, which starts a display and the accessibility
+bus.
+"""
+
+import sys
+from pathlib import Path
+
+import gi
+
+gi.require_version("Atspi", "2.0")
+from gi.repository import Atspi, GLib  # noqa: E402
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from helpers.chooser import start_blank  # noqa: E402
+from rows import App  # noqa: E402
+from tables import check, frames, press, type_text, wait_for, walk  # noqa: E402
+
+# The names of the rows of each app: Move Tab to New Window and Merge All
+# Windows, and the next and the previous tab of the Inspector.
+ROWS = {
+    "Writer": ("PS-0343, PS-1327", "PS-0344", "PS-0764, PS-0765, PS-1328, PS-1329"),
+    "Slides": ("KS-0257", "KS-0258", "KS-0211, KS-1045, KS-1046"),
+    "Tables": ("NS-0274", "NS-0275", "NS-0242"),
+}
+
+
+def inspector_tabs(app):
+    """The names of the tabs in front of the Inspector."""
+    found = []
+    for node in walk(app.tree):
+        try:
+            states = node.get_state_set()
+            if (node.get_role() == Atspi.Role.PAGE_TAB and states.contains(Atspi.StateType.CHECKED)
+                    and states.contains(Atspi.StateType.SHOWING)):
+                found.append(node.get_name())
+        except GLib.GError:
+            pass
+    return found
+
+
+def moves_tabs(app):
+    """A tab goes to a window of its own, and the windows come together."""
+    move, merge, _ = ROWS[app.name]
+    check(f"Desk {app.name}: a tab alone in its window cannot leave it ({move})", not app.enabled("move-tab"))
+    check(f"and one window has none to merge ({merge})", not app.enabled("merge-windows"))
+    app.act("duplicate")
+    wait_for("a second document", lambda: app.enabled("move-tab"))
+    app.act("move-tab")
+    wait_for("a second window", lambda: len(frames(app.tree)) == 2)
+    check(f"Desk {app.name}: Move Tab to New Window gives the tab a window ({move})", not app.enabled("move-tab"))
+    wait_for("the command to come on", lambda: app.enabled("merge-windows"))
+    app.act("merge-windows")
+    wait_for("one window", lambda: len(frames(app.tree)) == 1)
+    wait_for("both tabs", lambda: app.enabled("move-tab"))
+    check(f"Desk {app.name}: Merge All Windows brings the tabs together ({merge})", not app.enabled("merge-windows"))
+
+
+def steps_inspector_tabs(app, tabs):
+    """Ctrl+` and Ctrl+Alt+Page Down show the next tab of the Inspector."""
+    rows = ROWS[app.name][2]
+    shown = lambda: [n for n in inspector_tabs(app) if n in tabs]  # noqa: E731
+    wait_for("the first tab of the Inspector", lambda: shown() == [tabs[0]])
+    app.focus()
+    press("ctrl+grave")
+    wait_for("the next tab", lambda: shown() == [tabs[1]])
+    press("ctrl+alt+Page_Up")
+    wait_for("the tab before", lambda: shown() == [tabs[0]])
+    press("ctrl+alt+Page_Up")
+    wait_for("round to the last tab", lambda: shown() == [tabs[-1]])
+    press("ctrl+alt+Page_Down")
+    wait_for("round to the first tab", lambda: shown() == [tabs[0]])
+    app.act("inspector")
+    wait_for("the Inspector to hide", lambda: not app.enabled("next-inspector-tab"))
+    app.act("inspector")
+    wait_for("the Inspector", lambda: app.enabled("next-inspector-tab"))
+    check(f"Desk {app.name}: keys show the next and the previous tab of the Inspector ({rows})", True)
+
+
+def place(app, name):
+    """The page or the slide in sight, which the field called `name` says
+    as it opens."""
+    app.act("go-to")
+    field = wait_for(name, lambda: next(
+        (n for n in walk(app.tree) if n.get_name() == name and n.get_role() == Atspi.Role.TEXT
+         and n.get_state_set().contains(Atspi.StateType.SHOWING)), None))
+    said = Atspi.Text.get_text(field, 0, -1)
+    press("Escape")
+    press("Escape")
+    wait_for("the menu to close", lambda: app.shown(name) is None)
+    return int(said)
+
+
+def zoom(app):
+    """The zoom, in percent, that the button over the document says."""
+    return next(int(n[:-1]) for n in app.names() if n.endswith("%") and n[:-1].isdigit())
+
+
+def writer():
+    """Go to Page and the page thumbnails of Desk Writer."""
+    with App("Writer") as app:
+        start_blank("Writer")
+        wait_for("the document", lambda: app.enabled("insert-page-break"))
+        steps_inspector_tabs(app, ["Style", "Layout", "More"])
+        check("Go to Page is off in a document of one page (PS-1322)", not app.enabled("go-to"))
+        app.act("insert-page-break")
+        app.act("insert-page-break")
+        wait_for("a document of three pages", lambda: app.enabled("go-to"))
+        app.focus()
+        press("ctrl+shift+j")
+        wait_for("the field of Go to Page", lambda: app.shown("Go to Page"))
+        type_text("1")
+        press("Return")
+        wait_for("the menu to close", lambda: app.shown("Go to Page") is None)
+        wait_for("the first page", lambda: place(app, "Go to Page") == 1)
+        check("Ctrl+Shift+J asks for the page and goes to it (PS-0328, PS-0796)", True)
+        press("ctrl+shift+p")
+        wait_for("the page thumbnails", lambda: app.state("thumbnails") == "true")
+        wait_for("the thumbnail of each page", lambda: app.shown("Page 3"))
+        check("Ctrl+Shift+P shows the page thumbnails (PS-0307)", True)
+        app.act("insert-shape", "rectangle")
+        wait_for("the shape", lambda: app.enabled("align-objects"))
+        before = zoom(app)
+        press("ctrl+shift+0")
+        wait_for("the zoom to change", lambda: zoom(app) != before)
+        check("Ctrl+Shift+0 zooms to the selection (PS-0334, PS-0752)", zoom(app) > before)
+        app.act("insert-shape", "oval")
+        wait_for("the shape in front", lambda: app.enabled("send-to-back") and not app.enabled("bring-to-front"))
+        press("ctrl+shift+bracketleft")
+        wait_for("the shape at the back", lambda: app.enabled("bring-to-front") and not app.enabled("send-to-back"))
+        press("ctrl+shift+bracketright")
+        wait_for("the shape in front again", lambda: app.enabled("send-to-back") and not app.enabled("bring-to-front"))
+        check("Ctrl+Shift+] and Ctrl+Shift+[ bring to front and send to back (PS-0896)", True)
+        moves_tabs(app)
+
+
+def slides():
+    """The keys of the slides, the Document level and the commands of
+    Desk Slides."""
+    with App("Slides") as app:
+        start_blank("Slides")
+        wait_for("the first slide", lambda: app.shown("Slide 1"))
+        app.focus()
+        press("ctrl+m")
+        press("ctrl+m")
+        wait_for("three slides", lambda: app.shown("Slide 3"))
+
+        for key, wanted, row in (
+            ("Page_Up", 2, "KS-1075"),
+            ("Home", 1, "KS-1076"),
+            ("Page_Down", 2, "KS-1074"),
+            ("End", 3, "KS-1077"),
+        ):
+            press(key)
+            wait_for(f"slide {wanted} after {key}", lambda: place(app, "Go to Slide") == wanted)
+            check(f"{key} shows slide {wanted} ({row})", True)
+        press("ctrl+shift+j")
+        wait_for("the field of Go to Slide", lambda: app.shown("Go to Slide"))
+        type_text("2")
+        press("Return")
+        wait_for("the menu to close", lambda: app.shown("Go to Slide") is None)
+        wait_for("the second slide", lambda: place(app, "Go to Slide") == 2)
+        check("Ctrl+Shift+J asks for the slide and goes to it (KS-0124, KS-1078)", True)
+        notes = app.state("presenter-notes")
+        press("ctrl+shift+p")
+        wait_for("the notes to change", lambda: app.state("presenter-notes") != notes)
+        check("Ctrl+Shift+P shows and hides the presenter notes (KS-0213)", True)
+        app.act("zoom", "4")
+        wait_for("a zoom of 400%", lambda: zoom(app) == 400)
+        press("ctrl+alt+0")
+        wait_for("the slide to fit", lambda: zoom(app) < 400)
+        check("Ctrl+Alt+0 fits the slide in the window (KS-0235, KS-1033)", True)
+        app.act("insert-shape", "rectangle")
+        wait_for("the shape", lambda: app.enabled("align-objects"))
+        before = zoom(app)
+        press("ctrl+shift+0")
+        wait_for("the zoom to change", lambda: zoom(app) != before)
+        check("Ctrl+Shift+0 zooms to the selection (KS-0237, KS-1031)", zoom(app) > before)
+        steps_inspector_tabs(app, ["Style", "Text", "Arrange"])
+
+        level = next(n for n in walk(app.tree) if n.get_name() == "Document" and n.get_role() == Atspi.Role.RADIO_BUTTON)
+        level.do_action(0)
+        wait_for("the page of the Document level", lambda: app.shown("No Document Settings Yet"))
+        names = app.names()
+        check("the Document level shows nothing of a document of text (KS-0210, KS-0612)",
+              not names & {"Top Margin", "Headers", "Section", "Bookmarks", "Mail Merge"})
+        app.act("command-search")
+        wait_for("the commands", lambda: app.shown("Commands") and app.shown("Light Table"))
+        listed = {n.get_name() for n in walk(app.tree) if n.get_role() == Atspi.Role.LABEL}
+        check("Search Commands has the commands of a presentation", "Light Table" in listed)
+        writers = {"Move to Section Master", "Move to Page", "Make Master Objects Selectable", "Around",
+                   "Add Linked Text Box", "Save a Copy as Final…", "Screen View",
+                   "Show invisibles (breaks and spaces)", "Fit Width", "Two Pages"} & listed
+        check(f"and none of a document of text (KS-0276): {writers}", not writers)
+        press("Escape")
+        wait_for("the dialog to close", lambda: app.shown("Commands") is None)
+        moves_tabs(app)
+
+
+def tables():
+    """The windows of Desk Tables."""
+    with App("Tables") as app:
+        start_blank("Tables")
+        wait_for("the sheet", lambda: app.shown("Sheet 1"))
+        steps_inspector_tabs(app, ["Table", "Cell", "Text"])
+        before = zoom(app)
+        app.focus()
+        press("ctrl+shift+0")
+        wait_for("the zoom to change", lambda: zoom(app) != before)
+        check(f"Ctrl+Shift+0 zooms to the selection: {before}% to {zoom(app)}% (NS-0261, NS-1408)", True)
+        moves_tabs(app)
+
+
+def main():
+    writer()
+    slides()
+    tables()
+    print("The windows of the three apps work.")
+
+
+if __name__ == "__main__":
+    main()

@@ -43,7 +43,7 @@ mod access_keys;
 pub(crate) mod command_search;
 mod format_actions;
 mod header;
-pub(crate) use header::{author_color_name, markup_menu};
+pub(crate) use header::{author_color_name, markup_menu, tab_menu};
 mod objects;
 mod rename;
 mod slides;
@@ -507,6 +507,14 @@ impl DocumentWindow {
             }
             document.tab.get().cloned()
         });
+        let app = app.downgrade();
+        let weak = Rc::downgrade(&frame);
+        frame.set_new_window(move || {
+            let app = app
+                .upgrade()
+                .or_else(|| weak.upgrade()?.window().application().and_downcast());
+            Self::new_frame(&app.expect("a window is of an app"), profile)
+        });
         frame
     }
 
@@ -787,6 +795,9 @@ impl DocumentWindow {
         // Data and Sheet come with Desk Tables in part 5 of C1.
         if profile.levels.contains(&crate::inspector::Level::Animate) {
             inspector.add_level(crate::inspector::Level::Animate, &slides::animation_page());
+        }
+        if slides.is_some() {
+            inspector.set_document_page(&slides::document_page());
         }
         // The panes an area brings (B-165 AC-9).
         if let Some(area) = &area {
@@ -1104,7 +1115,7 @@ impl DocumentWindow {
                     {
                         popover.popdown();
                     }
-                    editor.go_to_page(page - 1);
+                    this.go_to_page(page - 1);
                     editor.focus();
                 } else {
                     this.window().error_bell();
@@ -2269,7 +2280,9 @@ impl DocumentWindow {
         ] {
             self.enable(action, has_document && !screen);
         }
-        self.controls.go_to.set_sensitive(!screen);
+        self.enable("go-to", has_document && !screen);
+        let places = self.controls.go_to.clone();
+        places.set_sensitive(!screen && editor.is_some_and(|e| e.page_count() > 1));
         self.apply_rules();
     }
 
@@ -2344,6 +2357,55 @@ impl DocumentWindow {
             }
             let wanted = self.wanted.borrow().get(name).copied().unwrap_or(true);
             self.set_enabled(name, wanted && self.allows(name));
+        }
+    }
+
+    fn step_inspector_tab(&self, forward: bool) {
+        if !self.inspector.step_tab(forward) {
+            self.window().error_bell();
+        }
+    }
+
+    /// Go to Page and Go to Slide: opens the main menu at the field of its
+    /// View submenu.
+    fn show_go_to(&self) {
+        let Some(menu) = self
+            .controls
+            .go_to
+            .ancestor(gtk::PopoverMenu::static_type())
+            .and_downcast::<gtk::PopoverMenu>()
+        else {
+            return;
+        };
+        // In full screen the header bar can be away.
+        self.toolbar_view.set_reveal_top_bars(true);
+        menu.popup();
+        menu.set_visible_submenu(Some(&tr("_View")));
+        self.controls.page_entry.grab_focus();
+        // The keyboard goes back to the document, as the menu was not
+        // opened from its button.
+        let editor = self.editor();
+        let handler: Rc<Cell<Option<glib::SignalHandlerId>>> = Rc::default();
+        let once = handler.clone();
+        handler.set(Some(menu.connect_closed(move |menu| {
+            if let Some(id) = once.take() {
+                menu.disconnect(id);
+            }
+            // The button takes the keyboard as the menu closes.
+            if let Some(editor) = editor.clone() {
+                glib::idle_add_local_once(move || editor.focus());
+            }
+        })));
+    }
+
+    /// Shows a page, or selects a slide in the light table.
+    fn go_to_page(&self, page: usize) {
+        if let Some(slides) = &self.slides
+            && slides.light_table.is_shown()
+        {
+            slides.light_table.select(page);
+        } else if let Some(editor) = self.editor() {
+            editor.go_to_page(page);
         }
     }
 
@@ -4332,9 +4394,18 @@ impl DocumentWindow {
         keys.set_propagation_phase(gtk::PropagationPhase::Capture);
         let weak = Rc::downgrade(self);
         keys.connect_key_pressed(move |_, key, _, modifiers| {
-            let Some(window) = weak.upgrade().map(|this| this.window()) else {
+            let Some(this) = weak.upgrade() else {
                 return glib::Propagation::Proceed;
             };
+            let held = gdk::ModifierType::CONTROL_MASK | gdk::ModifierType::ALT_MASK;
+            if modifiers & held == gdk::ModifierType::CONTROL_MASK
+                && this.command_state.get().is_some_and(|s| s.objects > 0)
+                && let Some((_, action)) = commands::SHIFTED.iter().find(|(k, _)| *k == key)
+            {
+                let _ = this.root.activate_action(action, None);
+                return glib::Propagation::Stop;
+            }
+            let window = this.window();
             if key == gdk::Key::Escape
                 && modifiers.is_empty()
                 && window.is_fullscreen()
@@ -4522,7 +4593,14 @@ impl DocumentWindow {
                 }
             });
         }
-        let simple: [(&str, WindowAction); 25] = [
+        let simple: [(&str, WindowAction); 30] = [
+            ("move-tab", |this| this.frame().move_out(&this.root)),
+            ("merge-windows", |this| this.frame().merge_all()),
+            ("next-inspector-tab", |this| this.step_inspector_tab(true)),
+            ("previous-inspector-tab", |this| {
+                this.step_inspector_tab(false)
+            }),
+            ("go-to", |this| this.show_go_to()),
             ("warnings", |this| this.show_warnings()),
             ("set-password", Self::choose_password),
             ("change-password", Self::choose_password),
@@ -5487,6 +5565,9 @@ impl DocumentWindow {
         let page = self.side.visible_child_name();
         let on = shown && page.as_deref() == Some("inspector");
         formatting::set_state(&self.actions, "inspector", on.to_variant());
+        for action in ["next-inspector-tab", "previous-inspector-tab"] {
+            self.enable(action, on);
+        }
         // Update of the paragraph style is worked out only while the
         // Inspector shows.
         if on {
@@ -6306,6 +6387,11 @@ impl FramePage for DocumentWindow {
         let old = self.window();
         *self.frame.borrow_mut() = frame.clone();
         self.on_window.move_to(&old, &self.window());
+    }
+
+    fn windows_changed(&self, can_move: bool, can_merge: bool) {
+        self.enable("move-tab", can_move);
+        self.enable("merge-windows", can_merge);
     }
 
     fn ask_close(self: Rc<Self>, done: Box<dyn FnOnce(bool)>) {

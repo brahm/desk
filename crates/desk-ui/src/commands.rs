@@ -54,8 +54,9 @@ pub enum Needs {
     /// The pages of the text editor, which an app with an area of its
     /// own, such as the sheets of Desk Tables, does not show.
     Pages,
-    /// The comments of the text editor, which documents of pages have.
-    Comments,
+    /// A document of text in pages, which a presentation and a
+    /// spreadsheet are not: its comments, its views and its layout.
+    Words,
     /// A guide, which F1 opens.
     Guide,
     /// The slides of a presentation.
@@ -339,6 +340,11 @@ impl Command {
         Self { name, ..self }
     }
 
+    /// The command, in the apps that have what `needs` names.
+    pub const fn needs(self, needs: Needs) -> Self {
+        Self { needs, ..self }
+    }
+
     /// The command, on only when `when` holds (B-168 AC-10).
     pub const fn when(self, when: When) -> Self {
         Self {
@@ -383,7 +389,7 @@ impl Command {
     }
 }
 
-use Needs::{Comments, Files, Guide, NoFiles, Nothing, Pages, Slides};
+use Needs::{Files, Guide, NoFiles, Nothing, Pages, Slides, Words};
 use Section::{Container, Objects, Panes, Text, Windows};
 
 /// The commands of every app, in the order of their sections.
@@ -475,6 +481,8 @@ pub const SHARED: &[Command] = &[
         Nothing,
     )
     .label(n_("Close _All Windows")),
+    Command::menu("win.move-tab", n_("Move Tab to _New Window")),
+    Command::menu("win.merge-windows", n_("_Merge All Windows")),
     // The tabs of Libadwaita take these keys.
     Command::keys(
         n_("Previous or next document"),
@@ -543,6 +551,25 @@ pub const SHARED: &[Command] = &[
         Panes,
         Nothing,
     ),
+    // Ctrl+` of iWork is dead on some keyboards, as the Brazilian, so
+    // Page Up and Page Down do it too, as they change the document with
+    // Ctrl (D-102).
+    Command::run(
+        "win.next-inspector-tab",
+        n_("Next tab of the Inspector"),
+        &["<Control>grave", "<Control><Alt>Page_Down"],
+        Panes,
+        Nothing,
+    )
+    .iwork(n_("Show Next Inspector Tab")),
+    Command::run(
+        "win.previous-inspector-tab",
+        n_("Previous tab of the Inspector"),
+        &["<Control>asciitilde", "<Control><Alt>Page_Up"],
+        Panes,
+        Nothing,
+    )
+    .iwork(n_("Show Previous Inspector Tab")),
     Command::run(
         "win.styles-drawer",
         n_("Show the styles in the sidebar"),
@@ -611,6 +638,15 @@ pub const SHARED: &[Command] = &[
         Pages,
     ),
     Command::run(
+        "win.go-to",
+        n_("Go to Page"),
+        &["<Control><Shift>j"],
+        Panes,
+        Pages,
+    )
+    .iwork(n_("Page…"))
+    .when(When::Pages),
+    Command::run(
         "win.search",
         n_("Show the search results in the sidebar"),
         &["<Control><Alt>f"],
@@ -648,6 +684,14 @@ pub const SHARED: &[Command] = &[
         Panes,
         Nothing,
     ),
+    Command::run(
+        "win.zoom('selection')",
+        n_("Zoom to the selection"),
+        &["<Control>parenright"],
+        Panes,
+        Nothing,
+    )
+    .label(n_("Zoom to _Selection")),
     Command::run("win.fullscreen", n_("Fullscreen"), &["F11"], Panes, Nothing)
         .label(n_("_Fullscreen"))
         .iwork(n_("Enter Full Screen")),
@@ -968,7 +1012,7 @@ pub const SHARED: &[Command] = &[
         n_("Show invisibles (breaks and spaces)"),
         &["<Control><Shift>i"],
         Container,
-        Pages,
+        Words,
     )
     .label(n_("_Invisibles")),
     Command::run(
@@ -976,7 +1020,7 @@ pub const SHARED: &[Command] = &[
         n_("Show layout"),
         &["<Control><Shift>l"],
         Container,
-        Pages,
+        Words,
     )
     .label(n_("_Layout")),
     Command::run(
@@ -984,7 +1028,7 @@ pub const SHARED: &[Command] = &[
         n_("Screen View"),
         &["<Control><Shift>r"],
         Container,
-        Pages,
+        Words,
     )
     .label(n_("Scr_een View"))
     .iwork(n_("Enter Screen View")),
@@ -994,7 +1038,7 @@ pub const SHARED: &[Command] = &[
         n_("Comment on the selection or the word"),
         &["<Control><Shift>k"],
         Container,
-        Comments,
+        Words,
     )
     .label(n_("Co_mment"))
     .when(When::Anchor),
@@ -1003,7 +1047,7 @@ pub const SHARED: &[Command] = &[
         n_("Next comment"),
         &["<Control><Alt>k"],
         Container,
-        Comments,
+        Words,
     )
     .label(n_("Next Comment"))
     .iwork(n_("Show Next Comment or Change"))
@@ -1013,7 +1057,7 @@ pub const SHARED: &[Command] = &[
         n_("Previous comment"),
         &["<Control><Shift><Alt>k"],
         Container,
-        Comments,
+        Words,
     )
     .label(n_("Previous Comment"))
     .iwork(n_("Show Previous Comment or Change"))
@@ -1037,6 +1081,27 @@ pub const SHARED: &[Command] = &[
     )
     .label(n_("_Skip Slide")),
     Command::run(
+        "win.presenter-notes",
+        n_("Presenter Notes"),
+        &["<Control><Shift>p"],
+        Container,
+        Slides,
+    )
+    .label(n_("Presenter _Notes"))
+    .iwork(n_("Show Presenter Notes")),
+    Command::keys(
+        n_("Previous or next slide"),
+        &["Page_Up", "Page_Down"],
+        Container,
+        Slides,
+    ),
+    Command::keys(
+        n_("First or last slide"),
+        &["Home", "End"],
+        Container,
+        Slides,
+    ),
+    Command::run(
         "win.play",
         n_("Play the presentation"),
         &["F5"],
@@ -1047,8 +1112,8 @@ pub const SHARED: &[Command] = &[
     // The commands of the menus with no key, in the order of the menus.
     Command::menu("win.versions", n_("_Browse Versions…")).iwork(n_("Browse All Versions…")),
     Command::menu("win.export-pdf", n_("_PDF…")),
-    Command::menu("win.export-word", n_("_Word…")),
-    Command::menu("win.export-epub", n_("_EPUB…")),
+    Command::menu("win.export-word", n_("_Word…")).needs(Words),
+    Command::menu("win.export-epub", n_("_EPUB…")).needs(Words),
     Command::menu("win.lock-document", n_("_Lock Document")),
     Command::menu("win.language-region", n_("_Language and Region…"))
         .iwork(n_("Language & Region…")),
@@ -1101,12 +1166,12 @@ pub const SHARED: &[Command] = &[
     Command::menu("win.insert-link", n_("_Hyperlink"))
         .iwork(n_("Add Link…"))
         .when(When::Text),
-    Command::menu("win.add-linked-text-box", n_("Add _Linked Text Box")),
+    Command::menu("win.add-linked-text-box", n_("Add _Linked Text Box")).needs(Words),
     Command::menu("win.draw-with-pen", n_("Pe_n")).iwork(n_("Draw with Pen")),
     Command::menu("win.insert-connection", n_("Connection L_ine"))
         .iwork(n_("Straight Connection Line")),
     Command::menu("win.save-as-template", n_("Save as _Template…")),
-    Command::menu("win.convert-to-page-layout", n_("Convert to Page _Layout…")),
+    Command::menu("win.convert-to-page-layout", n_("Convert to Page _Layout…")).needs(Words),
     Command::menu("win.find-in-menu", n_("_Find…")),
     Command::menu("win.play-from-slide", n_("Play from _This Slide")),
     Command::menu("win.rehearse", n_("_Rehearse Slideshow")),
@@ -1116,7 +1181,6 @@ pub const SHARED: &[Command] = &[
     Command::menu("win.slide-outline", n_("_Outline")),
     Command::menu("win.masters", n_("_Master Slides")),
     Command::menu("win.light-table", n_("Light _Table")),
-    Command::menu("win.presenter-notes", n_("Presenter _Notes")).iwork(n_("Show Presenter Notes")),
     Command::menu("win.insert-chart", n_("C_hart")),
     Command::menu("win.duplicate-slide", n_("_Duplicate Slide")),
     Command::menu("win.delete-slide", n_("_Delete Slide")),
@@ -1190,17 +1254,20 @@ pub const SHARED: &[Command] = &[
     Command::menu("win.break-apart", n_("Break Apart")).when(When::Compound),
     Command::menu("win.save-to-my-shapes", n_("Save to My Shapes…")).when(When::Shape),
     Command::menu("win.move-to-master", n_("Move to Section _Master"))
+        .needs(Words)
         .iwork(n_("Move Object to Section Layout"))
         .when(When::Object),
-    Command::menu("win.move-to-page", n_("Move to _Page")),
+    Command::menu("win.move-to-page", n_("Move to _Page")).needs(Words),
     Command::menu(
         "win.background-selectable",
         n_("Make Background Objects _Selectable"),
-    ),
+    )
+    .needs(Words),
     Command::menu(
         "win.masters-selectable",
         n_("Make Master _Objects Selectable"),
     )
+    .needs(Words)
     .iwork(n_("Make Layout Objects Selectable")),
     // Desk Writer gives Highlight its key.
     Command::menu("win.insert-highlight", n_("_Highlight")).when(When::Text),
@@ -1228,7 +1295,7 @@ pub const SHARED: &[Command] = &[
     Command::menu("win.reject-change", n_("Re_ject Change")).when(When::Change),
     Command::menu("win.accept-all-changes", n_("_Accept All Changes")),
     Command::menu("win.reject-all-changes", n_("_Reject All Changes")),
-    Command::menu("win.save-final", n_("_Save a Copy as Final…")),
+    Command::menu("win.save-final", n_("_Save a Copy as Final…")).needs(Words),
     Command::menu("win.convert-quotes", n_("Convert _Quotes")),
     Command::menu("win.make-upper-case", n_("Make _Upper Case")).when(When::Text),
     Command::menu("win.make-lower-case", n_("Make _Lower Case")).when(When::Text),
@@ -1247,7 +1314,7 @@ pub const SHARED: &[Command] = &[
     ),
     Command::menu("win.look-up-web", n_("Search the _Web")),
     Command::menu("win.look-up-wikipedia", n_("Search in Wi_kipedia")),
-    Command::menu("win.statistics", n_("Show _Statistics")),
+    Command::menu("win.statistics", n_("Show _Statistics")).needs(Words),
     Command::menu("win.strikethrough", n_("_Strikethrough")),
     Command::menu("win.text-direction", n_("_Right to Left")),
     Command::menu("win.instant-alpha", n_("_Instant Alpha")),
@@ -1262,7 +1329,6 @@ pub const SHARED: &[Command] = &[
     Command::menu("win.go-to-slide('last')", n_("_Last Slide")),
     Command::menu("win.go-to-page-end('first')", n_("_First Page")).when(When::Pages),
     Command::menu("win.go-to-page-end('last')", n_("_Last Page")).when(When::Pages),
-    Command::menu("win.zoom('selection')", n_("Zoom to _Selection")),
     Command::menu("win.zoom('content')", n_("Zoom to Fit _Content")),
     Command::menu("win.auto-center", n_("_Auto-Center")),
     Command::menu(
@@ -1327,7 +1393,7 @@ pub const SHARED: &[Command] = &[
     Command::menu("win.navigate", n_("Previous or Next Place")),
     Command::menu("win.navigate-by", n_("Navigate _By")),
     Command::menu("win.count", n_("Word Count")),
-    Command::menu("win.object-wrap", n_("_Wrap")),
+    Command::menu("win.object-wrap", n_("_Wrap")).needs(Words),
     Command::menu("win.paragraph-style", n_("Paragraph Style")),
     Command::menu("win.character-style", n_("C_haracter Style")),
     Command::menu("win.list-style", n_("L_ist")),
@@ -1343,6 +1409,15 @@ pub const SHARED: &[Command] = &[
     Command::menu("styles.shortcut", n_("_Shortcut")),
 ];
 
+/// The commands on Shift and a symbol, by the symbol the keyboard sends
+/// then: Ctrl+Shift+] comes as Ctrl+}, which aligns text to the right. The
+/// window runs them while an object is selected, before the keys of the
+/// text (OBJ-24, L-009).
+pub(crate) const SHIFTED: [(gtk::gdk::Key, &str); 2] = [
+    (gtk::gdk::Key::braceleft, "win.send-to-back"),
+    (gtk::gdk::Key::braceright, "win.bring-to-front"),
+];
+
 impl Profile {
     /// Whether the app has what `needs` names.
     pub(crate) fn has(&self, needs: Needs) -> bool {
@@ -1351,7 +1426,7 @@ impl Profile {
             Files => self.files.is_some(),
             NoFiles => self.files.is_none(),
             Pages => self.area.is_none(),
-            Comments => self.area.is_none() && self.container == ContainerKind::Pages,
+            Words => self.area.is_none() && self.container == ContainerKind::Pages,
             Guide => self.guide,
             Slides => self.container == ContainerKind::Slides,
         }
@@ -1362,7 +1437,7 @@ impl Profile {
     /// area of its own included, so their keys stay set there as they
     /// were; the dialog alone leaves them out.
     pub(crate) fn binds(&self, needs: Needs) -> bool {
-        matches!(needs, Pages | Comments) || self.has(needs)
+        needs == Pages || self.has(needs)
     }
 
     /// Every command of the register in the app: the shared ones, then its
@@ -1418,6 +1493,14 @@ impl Profile {
         target: Option<&gtk::glib::Variant>,
     ) -> Option<&'static Command> {
         of(self.commands, name, target).or_else(|| of(SHARED, name, target))
+    }
+
+    /// Whether the app has the command of the action `name` with `target`,
+    /// which a menu that the apps share can hold for another of them.
+    pub(crate) fn offers(&self, name: &str, target: Option<&gtk::glib::Variant>) -> bool {
+        self.command_of(name, target)
+            .or_else(|| self.command_of(name, None))
+            .is_none_or(|c| self.has(c.needs))
     }
 
     /// The item of a menu that runs `action`, a command of the app, under
@@ -1591,6 +1674,14 @@ pub fn problems(profile: &Profile) -> Vec<String> {
             if parse(key).is_none() {
                 out.push(format!("{key} of {} is not a key", command.name));
             }
+            // With Shift the keyboard sends another symbol, and GTK looks
+            // for that one: such a key never comes (L-009).
+            if let Some(action) = command.action
+                && never_comes(key)
+                && !SHIFTED.iter().any(|(_, a)| *a == action)
+            {
+                out.push(format!("{key} of {} never comes", command.name));
+            }
         }
     }
     // The keys the dialog lists, and the keys set as accelerators.
@@ -1598,10 +1689,16 @@ pub fn problems(profile: &Profile) -> Vec<String> {
         .register()
         .filter(|c| c.action.is_some() && profile.binds(c.needs))
         .collect();
+    // Two keys that widgets handle can be one: Home is the start of the
+    // line in text, and the first slide with nothing being edited.
+    let handled = |c: &Command| c.action.is_none();
     for list in [&commands, &bound] {
         for (i, command) in list.iter().enumerate() {
             for key in kept(command) {
-                if let Some(other) = list[..i].iter().find(|c| kept(c).contains(&key)) {
+                if let Some(other) = list[..i]
+                    .iter()
+                    .find(|c| kept(c).contains(&key) && !(handled(c) && handled(command)))
+                {
                     let clash = format!("one key runs {} and {}", other.name, command.name);
                     if !out.contains(&clash) {
                         out.push(clash);
@@ -1611,6 +1708,15 @@ pub fn problems(profile: &Profile) -> Vec<String> {
         }
     }
     out
+}
+
+/// Whether `key` is Shift and a digit or a symbol.
+fn never_comes(key: &str) -> bool {
+    let name = key.rsplit('>').next().unwrap_or(key);
+    key.contains("<Shift>")
+        && gtk::gdk::Key::from_name(name)
+            .and_then(|k| k.to_unicode())
+            .is_some_and(|c| !c.is_alphabetic() && !c.is_control())
 }
 
 /// A key as GTK writes it, read without GTK running: its modifiers, in
@@ -1648,6 +1754,10 @@ mod tests {
         ] {
             assert_eq!(problems(&profile("Test", container)), Vec::<String>::new());
         }
+        // L-009: with Shift the keyboard sends the symbol above.
+        assert!(never_comes("<Control><Shift>0") && never_comes("<Control><Shift>grave"));
+        assert!(!never_comes("<Control><Shift>j") && !never_comes("<Control>parenright"));
+        assert!(!never_comes("<Control><Shift>Tab"));
     }
 
     #[test]

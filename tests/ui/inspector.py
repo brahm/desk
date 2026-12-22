@@ -36,6 +36,8 @@ from helpers.chooser import start_blank  # noqa: E402
 ROOT = Path(__file__).resolve().parents[2]
 DOCUMENT = ROOT / "corpus" / "fixtures" / "odf" / "plain.odt"
 COUNTS = Path(__file__).with_name("inspector.json")
+# The status page of a level whose controls a later phase builds.
+LATER = {"Desk Slides": {"Animate": "No Animations Yet", "Document": "No Document Settings Yet"}}
 TIMEOUT = 20
 # The names of the levels that a profile may list (AC-15).
 LEVELS = {"Format", "Animate", "Data", "Sheet", "Document"}
@@ -202,10 +204,10 @@ def drive(name, binary, args, expected_levels, title, widths, counts, record):
             if not record and level in widths:
                 check(f"the Inspector of {name} is {widths[level]} px wide at {level} (AC-17)", width == widths[level])
             shown = tabs(app, left)
-            if not record and level == "Animate":
+            if not record and level in LATER.get(name, {}):
                 check(
-                    "Animate shows its status page until phase S3 builds it (AC-19)",
-                    any(nm == "No Animations Yet" for _, _, nm, box in showing(app) if box.x >= left),
+                    f"{level} of {name} shows its status page until its phase builds it (AC-19, B-128 AC-5)",
+                    any(nm == LATER[name][level] for _, _, nm, box in showing(app) if box.x >= left),
                 )
             if not shown:
                 key = f"{name}/{level}"

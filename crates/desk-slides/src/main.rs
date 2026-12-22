@@ -9,6 +9,7 @@
 use std::path::Path;
 
 use desk_filters::files::{self, Format};
+use desk_ui::commands::{Command, Needs, Section, When};
 use desk_ui::gtk::glib;
 use desk_ui::i18n::{n_, tr};
 use desk_ui::{
@@ -90,7 +91,25 @@ static PROFILE: Profile = Profile {
     container: ContainerKind::Slides,
     files: Some(&OPENER),
     guide: false,
-    commands: &[],
+    commands: &[
+        // ⌥⌘0 and ⌃⌘G in Keynote 16.0 (D-102).
+        Command::run(
+            "win.zoom('fit-page')",
+            n_("Fit Slide"),
+            &["<Control><Alt>0"],
+            Section::Panes,
+            Needs::Slides,
+        ),
+        Command::run(
+            "win.go-to",
+            n_("Go to Slide"),
+            &["<Control><Shift>j"],
+            Section::Panes,
+            Needs::Slides,
+        )
+        .iwork(n_("Slide…"))
+        .when(When::Pages),
+    ],
     levels: &[Level::Format, Level::Animate, Level::Document],
     area: None,
     settings: &[

@@ -272,7 +272,7 @@ NS-0238	View	Show Tab Bar	-	In	NGNM-01 T016	mapped	B1	The tab bar shows with two
 NS-0239	View	Show All Tabs	Shift-Cmd-\	In	NGNM-01 T016	mapped	B1	The Open Documents button of the header bar	same	screen	-	The tab overview of Libadwaita
 NS-0240	View	Inspector > Format	-	In	NINT-09 T005	mapped	B1	Inspector > Format	same	test	-	-
 NS-0241	View	Inspector > Organize	-	In	NINT-09 T005 T009	mapped	B1 T3	Inspector > Data	moved	screen	B-138	Sort, Filter and Categories are tabs of Data, inactive until phase T3
-NS-0242	View	Inspector > Show Next Inspector Tab, Show Previous Inspector Tab	Ctrl-`, Ctrl-Shift-`	In	NINT-09 NGNM-11 T005	mapped	B1	-	absent	screen	B-136	No key steps through the tabs of the Inspector
+NS-0242	View	Inspector > Show Next Inspector Tab, Show Previous Inspector Tab	Ctrl-`, Ctrl-Shift-`	In	NINT-09 NGNM-11 T005	mapped	B1	Ctrl+` or Ctrl+Alt+Page Down, and with Shift or Page Up the one before	same	test	-	-
 NS-0243	View	Inspector > Hide Inspector	Option-Cmd-I	In	NINT-09 T005	mapped	B1	The Inspector button (Ctrl+Alt+I)	same	test	-	-
 NS-0244	View	Show Rulers	Cmd-R	In	NXVI-79 T171	added	C2	-	planned	rule	-	-
 NS-0245	View	Guides > Show Guides / Hide Guides	-	In	NOBJ-12 T171	mapped	C2	-	planned	rule	-	-
@@ -291,7 +291,7 @@ NS-0257	View	Show Photo and Video Browser	-	In	NINT-14 T011	mapped	C2	-	planned	
 NS-0258	View	Zoom > Zoom In	Shift-Cmd-.	In	NINT-04 T014	mapped	B1	The + of the zoom control (Ctrl++)	same	test	-	GNOME key (D-022)
 NS-0259	View	Zoom > Zoom Out	Shift-Cmd-,	In	NINT-04 T014	mapped	B1	The − of the zoom control (Ctrl+−)	same	test	-	-
 NS-0260	View	Zoom > Actual Size	Cmd-0	In	NINT-04 T014	mapped	B1	View > Zoom > 100% (Ctrl+0)	same	test	-	-
-NS-0261	View	Zoom > Zoom to Selection	Shift-Cmd-0	In	NINT-04 T014	mapped	B1	View > Zoom > Zoom to Selection	differs	screen	B-136	No key in Desk Tables
+NS-0261	View	Zoom > Zoom to Selection	Shift-Cmd-0	In	NINT-04 T014	mapped	B1	Ctrl+Shift+0; View > Zoom > Zoom to Selection	same	test	-	-
 NS-0262	View	Show Warnings	-	In	NINT-15 T013	mapped	C1	Main Menu > Document Warnings, and See Warnings on the banner of a document that opened with something lost	same	test	-	-
 NS-0263	View	Show Sync Status	-	Out	T181	-	-	-	out	rule	-	iCloud
 NS-0264	View	Enter Full Screen	Globe-F	In	NINT-06 T015	mapped	B1	View > Fullscreen (F11)	same	test	-	-
@@ -304,8 +304,8 @@ NS-0270	Window	Show First Sheet	Option-Cmd-{	In	NXVI-11 T038	added	T1	-	planned	
 NS-0271	Window	Show Last Sheet	Option-Cmd-}	In	NXVI-11 T038	added	T1	-	planned	rule	-	-
 NS-0272	Window	Show Previous Tab	Ctrl-Shift-Tab	In	NGNM-11 T016	mapped	B1	Ctrl+Page Up, Shift+Ctrl+Tab	same	test	-	-
 NS-0273	Window	Show Next Tab	Ctrl-Tab	In	NGNM-11 T016	mapped	B1	Ctrl+Page Down, Ctrl+Tab	same	test	-	-
-NS-0274	Window	Move Tab to New Window	-	In	NGNM-01 T016	mapped	B1	-	absent	code	B-136	In Numbers the tab in sight becomes a window of its own, with no tab bar; the item is inactive with one tab. Desk answers no create-window of its AdwTabView (crates/desk-ui/src/tabs.rs): a tab goes to another window of the app, and to no new one
-NS-0275	Window	Merge All Windows	-	In	NGNM-01 T016	mapped	B1	-	absent	screen	B-136	No command joins the windows in one (the same gap as in Desk Writer, B-127)
+NS-0274	Window	Move Tab to New Window	-	In	NGNM-01 T016	mapped	B1	Search Commands and the context menu of the tab > Move Tab to New Window	same	test	-	Out of the main menu, as its approved mockup draws it (D-102)
+NS-0275	Window	Merge All Windows	-	In	NGNM-01 T016	mapped	B1	Search Commands and the context menu of the tab > Merge All Windows	same	test	-	Out of the main menu, as its approved mockup draws it (D-102)
 NS-0276	Window	The list of the open windows	-	In	NGNM-01 T016	mapped	B1	The Open Documents button shows the tabs of the window	moved	screen	B-136	The windows are those of GNOME Shell
 NS-0277	Help	Search	-	In	NGNM-10 T001	mapped	C1	Main Menu > Search Commands… (Ctrl+/)	moved	test	B-138	Finds a command and runs it; it does not search the help
 NS-0278	Help	Numbers Help	-	In	NINT-17 T001	mapped	C1	-	absent	screen	B-138	Desk Tables has no Help item and no F1: the help of Desk is that of Desk Writer
@@ -1478,7 +1478,7 @@ NS-1404	Keys: General	Enter full-screen view	Cmd-Ctrl-F	In	NINT-06 T015	mapped	B
 NS-1405	Keys: General	Zoom in	Shift-Cmd->	In	NINT-04 T014	mapped	B1	Ctrl++	same	test	-	-
 NS-1406	Keys: General	Zoom out	Shift-Cmd-<	In	NINT-04 T014	mapped	B1	Ctrl+−	same	test	-	-
 NS-1407	Keys: General	Show the Settings window	Cmd-,	In	NGNM-10 NGNM-11 T018	mapped	B1	Main Menu > Preferences	differs	screen	B-136	No key in Desk Tables: Ctrl+, opens the Preferences in GNOME and in Desk Writer
-NS-1408	Keys: General	Zoom to selection	Shift-Cmd-0	In	NINT-04 T014	mapped	B1	View > Zoom > Zoom to Selection	differs	screen	B-136	No key in Desk Tables
+NS-1408	Keys: General	Zoom to selection	Shift-Cmd-0	In	NINT-04 T014	mapped	B1	Ctrl+Shift+0; View > Zoom > Zoom to Selection	same	test	-	-
 NS-1409	Keys: General	Return to actual size	Cmd-0	In	NINT-04 T014	mapped	B1	Ctrl+0	same	test	-	-
 NS-1410	Keys: General	Show the spreadsheet rulers	Cmd-R	In	NXVI-79 T171	added	C2	-	planned	rule	-	-
 NS-1411	Keys: General	Show the Colors window	Shift-Cmd-C	In	NINT-14 T012	mapped	C3	-	planned	rule	-	-
@@ -1486,8 +1486,8 @@ NS-1412	Keys: General	Hide or show the toolbar	Option-Cmd-T	In	NINT-07 T002	mapp
 NS-1413	Keys: General	Rearrange an item in the toolbar	Cmd-drag	In	NINT-07 T002	mapped	B1	-	by decision	rule	-	The header bar of GNOME is not customized (NINT-07)
 NS-1414	Keys: General	Remove an item from the toolbar	Cmd-drag away from the toolbar	In	NINT-07 T002	mapped	B1	-	by decision	rule	-	The header bar of GNOME is not customized (NINT-07)
 NS-1415	Keys: General	Hide or show the sidebar	Option-Cmd-I	In	NINT-09 T005	mapped	B1	Ctrl+Alt+I shows and hides the Inspector	same	test	-	-
-NS-1416	Keys: General	Open the next tab of the sidebar	Ctrl-`	In	NINT-09 NGNM-11 T005	mapped	B1	-	absent	screen	B-136	No key steps through the tabs of the Inspector
-NS-1417	Keys: General	Open the previous tab of the sidebar	Shift-Ctrl-`	In	NINT-09 NGNM-11 T005	mapped	B1	-	absent	screen	B-136	No key steps through the tabs of the Inspector
+NS-1416	Keys: General	Open the next tab of the sidebar	Ctrl-`	In	NINT-09 NGNM-11 T005	mapped	B1	Ctrl+` or Ctrl+Alt+Page Down	same	test	-	-
+NS-1417	Keys: General	Open the previous tab of the sidebar	Shift-Ctrl-`	In	NINT-09 NGNM-11 T005	mapped	B1	Ctrl+Shift+` or Ctrl+Alt+Page Up	same	test	-	-
 NS-1418	Keys: General	Hide Numbers	Cmd-H	NA	-	-	-	-	n/a	rule	-	Window management of macOS; GNOME Shell does it
 NS-1419	Keys: General	Hide other windows	Option-Cmd-H	NA	-	-	-	-	n/a	rule	-	Window management of macOS; GNOME Shell does it
 NS-1420	Keys: General	Undo the last action	Cmd-Z	In	NDOC-08 T019	mapped	B1	Ctrl+Z	same	test	-	-
