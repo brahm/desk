@@ -434,6 +434,17 @@ impl Inspector {
             ],
         );
         contexts.insert(Context::Group, vec![style(), arrange()]);
+        contexts.insert(Context::Line, vec![style(), arrange()]);
+        // The Page pane of Pages: what a page of a page layout document has
+        // of its own (INT-03).
+        contexts.insert(
+            Context::Page,
+            vec![Tab::new(
+                "page",
+                n_("Page"),
+                &[page_template.widget(), section],
+            )],
+        );
         let [
             table_styles,
             table_group,
@@ -854,15 +865,20 @@ impl Inspector {
         self.object_text.show(format, format.object_text);
         self.text_font.show_text(format);
         self.object_styles.show(format.object.as_ref());
-        let context = Context::of(format.object.as_ref());
+        let mut context = Context::of(format.object.as_ref());
+        let mut page_layout = false;
         if let Some(editor) = (self.editor)() {
+            page_layout = editor.is_page_layout() && !editor.is_presentation();
+            if page_layout && editor.nothing_selected() {
+                context = Context::Page;
+            }
             match context {
                 Context::Table => self.table.show(&editor),
                 Context::Chart => self.chart.show(&editor),
                 _ => {}
             }
         }
-        self.levels.show(context);
+        self.levels.show_in(context, page_layout);
         self.show_statistics();
         self.updating.set(true);
         let paragraph = &format.paragraph;
@@ -923,6 +939,10 @@ impl Inspector {
         self.headers.show(format);
         self.notes.show(format);
         self.toc.show(format);
+        // Notes and a table of contents are of the text of a body.
+        for group in [self.notes.widget(), self.toc.widget()] {
+            group.set_visible(!page_layout);
+        }
         self.mail_merge.show(format);
         self.links.show(format);
         self.page_template.show(format);
@@ -1163,6 +1183,7 @@ mod tests {
                     Context::Text,
                     Context::Image,
                     Context::Shape,
+                    Context::Line,
                     Context::TextBox,
                     Context::Movie,
                     Context::Sound,
@@ -1195,6 +1216,39 @@ mod tests {
             assert_eq!(width(FORMAT, Context::Table), Some(404));
             assert_eq!(width(FORMAT, Context::Chart), Some(404));
             assert_eq!(width(DOCUMENT, Context::Text), Some(404));
+        });
+    }
+
+    #[test]
+    fn int_03_a_page_layout_document_has_the_controls_of_a_page() {
+        crate::with_gtk(|| {
+            let _ = adw::init();
+            let view = crate::DocumentView::new();
+            let editor = TextEditor::new(&view, desk_model::Document::new_word_processing());
+            let shown = editor.clone();
+            let inspector = Inspector::new(Rc::new(move || Some(shown.clone())));
+            let has = |tab: &str| inspector.levels.show_tab(tab);
+            inspector.show(&editor.format());
+            assert!(has("section") && has("bookmarks") && has("layout"));
+            assert!(!has("page"));
+
+            // Pages shows the pane Page with nothing selected (PS-2539), and
+            // no tabs of sections and bookmarks (PS-2549, PS-2558).
+            editor.convert_to_page_layout();
+            inspector.show(&editor.format());
+            assert!(has("page") && has("info"));
+            assert!(!has("section") && !has("bookmarks") && !has("layout"));
+            assert!(!inspector.notes.widget().is_visible());
+
+            // A line has no text (PS-0476), and leaves the page its groups.
+            editor.insert_shape(crate::editing::NewShape::Line);
+            inspector.show(&editor.format());
+            assert!(has("style") && has("arrange") && !has("text") && !has("page"));
+
+            editor.convert_to_word_processing();
+            inspector.show(&editor.format());
+            assert!(has("section") && has("bookmarks"));
+            assert!(inspector.notes.widget().is_visible());
         });
     }
 

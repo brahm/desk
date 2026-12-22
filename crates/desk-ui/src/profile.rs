@@ -102,6 +102,7 @@ pub(crate) mod tests {
                 id: "org.example.Desk",
                 name,
                 version: "0",
+                metainfo: None,
             },
             container,
             files: None,

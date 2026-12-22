@@ -1172,6 +1172,11 @@ pub const SHARED: &[Command] = &[
         .iwork(n_("Straight Connection Line")),
     Command::menu("win.save-as-template", n_("Save as _Template…")),
     Command::menu("win.convert-to-page-layout", n_("Convert to Page _Layout…")).needs(Words),
+    Command::menu(
+        "win.convert-to-word-processing",
+        n_("Convert to _Word Processing"),
+    )
+    .needs(Words),
     Command::menu("win.find-in-menu", n_("_Find…")),
     Command::menu("win.play-from-slide", n_("Play from _This Slide")),
     Command::menu("win.rehearse", n_("_Rehearse Slideshow")),

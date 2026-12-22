@@ -28,6 +28,7 @@ const APP: AppInfo = AppInfo {
     id: "br.com.brahm.Desk.Tables",
     name: "Desk Tables",
     version: env!("CARGO_PKG_VERSION"),
+    metainfo: None,
 };
 
 /// The commands that only Desk Tables has, with the keys decided for

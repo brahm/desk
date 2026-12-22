@@ -143,6 +143,9 @@ pub struct AppInfo {
     pub name: &'static str,
     /// Version shown in the About dialog.
     pub version: &'static str,
+    /// The AppStream metadata of the app, once it has any, whose newest
+    /// release What's New of the About dialog shows (INT-23).
+    pub metainfo: Option<&'static str>,
 }
 
 /// Opens the guide of an app, at its first page, in the help browser of
@@ -1049,6 +1052,17 @@ pub(crate) fn document_filters(opener: &Opener) -> (gio::ListStore, gtk::FileFil
     (filters, all)
 }
 
+/// The version and the description of the newest release that AppStream
+/// metadata lists, the first one.
+fn newest_release(metainfo: &str) -> Option<(&str, &str)> {
+    let (_, release) = metainfo.split_once("<release version=\"")?;
+    let (version, rest) = release.split_once('"')?;
+    let (release, _) = rest.split_once("</release>")?;
+    let (_, description) = release.split_once("<description>")?;
+    let (description, _) = description.split_once("</description>")?;
+    Some((version, description.trim()))
+}
+
 fn show_about(app: &adw::Application, info: AppInfo) {
     let dialog = adw::AboutDialog::builder()
         .application_name(info.name)
@@ -1060,6 +1074,10 @@ fn show_about(app: &adw::Application, info: AppInfo) {
         .website("https://github.com/brahm/desk")
         .issue_url("https://github.com/brahm/desk/issues")
         .build();
+    if let Some((version, notes)) = info.metainfo.and_then(newest_release) {
+        dialog.set_release_notes_version(version);
+        dialog.set_release_notes(notes);
+    }
     dialog.present(app.active_window().as_ref());
 }
 
@@ -1106,6 +1124,20 @@ pub(crate) fn with_gtk<R: Send + 'static>(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn int_23_what_is_new_is_the_newest_release_of_the_metadata() {
+        let metainfo = include_str!("../../../data/br.com.brahm.Desk.Writer.metainfo.xml");
+        let (version, notes) = newest_release(metainfo).unwrap();
+        let first = metainfo.find("<release version=").unwrap();
+        assert!(metainfo[first..].starts_with(&format!("<release version=\"{version}\"")));
+        assert!(
+            notes.starts_with("<p>") && notes.ends_with("</ul>"),
+            "{notes}"
+        );
+        assert!(!notes.contains("release"));
+        assert_eq!(newest_release("<component/>"), None);
+    }
 
     #[test]
     fn nint_07_a_key_of_the_app_leaves_the_command_of_the_pages_that_had_it() {

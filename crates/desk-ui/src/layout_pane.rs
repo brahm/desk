@@ -188,6 +188,8 @@ pub struct LayoutGroups {
     margin_right: compact::SpinRow,
     layout_group: compact::Group,
     section_group: compact::Group,
+    /// New Section, which a page layout document does not have.
+    new_section: compact::ActionRow,
     columns: compact::SpinRow,
     gap: compact::SpinRow,
     /// Whether the columns are as wide as each other (EST-07).
@@ -354,7 +356,7 @@ impl LayoutGroups {
             .action_name("win.insert-section-break")
             .build();
         new_section.add_suffix(&new_section_button);
-        let section_group = compact::Group::builder().title(tr("Section")).build();
+        let section_group = compact::Group::builder().build();
         section_group.add(&new_section);
         for row in background.rows() {
             section_group.add(row);
@@ -379,6 +381,7 @@ impl LayoutGroups {
             margin_right,
             layout_group,
             section_group,
+            new_section,
             columns,
             gap,
             equal,
@@ -589,6 +592,21 @@ impl LayoutGroups {
         // The first section has headers and footers of its own (EST-12).
         self.updating.set(true);
         self.previous_margins.set_visible(!format.first_section);
+        // A page of a page layout document stands alone: it has no first
+        // page nor left and right pages, and Add Page makes the next one
+        // (INT-03).
+        let words = !format.setup.is_page_layout();
+        self.section_group
+            .set_title(&if words { tr("Section") } else { tr("Page") });
+        self.new_section.set_visible(words);
+        self.start.set_visible(words);
+        for row in [
+            &self.hide_first,
+            &self.first_different,
+            &self.left_right_different,
+        ] {
+            row.set_visible(words);
+        }
         self.background
             .show(format.background.as_ref(), desk_model::Rgba::WHITE);
         self.updating.set(false);

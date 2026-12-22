@@ -12,7 +12,7 @@
 //! formatting at the selection.
 
 use crate::compact;
-use std::cell::{Cell, RefCell};
+use std::cell::{Cell, OnceCell, RefCell};
 use std::rc::Rc;
 use std::sync::Arc;
 
@@ -137,22 +137,26 @@ fn features() -> [(&'static str, String); 12] {
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum Collection {
     All,
+    /// The families that write the language of the system.
+    Language,
     /// The families marked with the star, kept in the preferences.
     Favorites,
     FixedWidth,
     Recent,
 }
 
-const COLLECTIONS: [Collection; 4] = [
+const COLLECTIONS: [Collection; 5] = [
     Collection::All,
+    Collection::Language,
     Collection::Favorites,
-    Collection::FixedWidth,
     Collection::Recent,
+    Collection::FixedWidth,
 ];
 
 fn collection_name(collection: Collection) -> String {
     match collection {
         Collection::All => tr("All Fonts"),
+        Collection::Language => language_named(&system_code()).unwrap_or_default(),
         Collection::Favorites => tr("Favorites"),
         Collection::FixedWidth => tr("Fixed Width"),
         Collection::Recent => tr("Recently Used"),
@@ -190,6 +194,43 @@ fn line_name(line: LineStyle) -> String {
     }
 }
 
+/// The code of the language of the system, without its region.
+fn system_code() -> String {
+    let language = crate::language_region::system_language();
+    let tag = language.tag();
+    tag.split('-').next().unwrap_or(tag).to_owned()
+}
+
+/// The name of the language called `code`, if Desk knows it.
+fn language_named(code: &str) -> Option<String> {
+    crate::language_region::names()
+        .into_iter()
+        .find(|(known, _)| known.split('-').next() == Some(code))
+        .map(|(_, name)| name)
+}
+
+/// Whether the family writes the language called `code`, as its first face
+/// says.
+fn writes(context: &gtk::pango::Context, family: &gtk::pango::FontFamily, code: &str) -> bool {
+    family
+        .list_faces()
+        .first()
+        .and_then(|face| context.load_font(&face.describe()))
+        .is_some_and(|font| {
+            font.languages()
+                .iter()
+                .any(|l| l.to_str().split('-').next() == Some(code))
+        })
+}
+
+/// The app of GNOME that shows and installs fonts, as Manage Fonts of the
+/// panel of the Mac opens Font Book.
+fn fonts_app() -> Option<gtk::gio::AppInfo> {
+    gtk::gio::AppInfo::all()
+        .into_iter()
+        .find(|app| app.id().as_deref() == Some("org.gnome.font-viewer.desktop"))
+}
+
 thread_local! {
     /// The families chosen in this session, the latest first.
     static RECENT: RefCell<Vec<String>> = const { RefCell::new(Vec::new()) };
@@ -199,6 +240,8 @@ thread_local! {
 fn name_list(title: &str) -> (gtk::ListBox, gtk::ScrolledWindow) {
     let list = gtk::ListBox::builder()
         .selection_mode(gtk::SelectionMode::Single)
+        // Tab goes to the next list, and the arrows to the next name.
+        .tab_behavior(gtk::ListTabBehavior::Item)
         .css_classes(["navigation-sidebar"])
         .build();
     labelled(&list, title);
@@ -215,11 +258,7 @@ fn name_list(title: &str) -> (gtk::ListBox, gtk::ScrolledWindow) {
 fn fill(list: &gtk::ListBox, names: &[String]) {
     list.remove_all();
     for name in names {
-        let label = gtk::Label::builder()
-            .label(name)
-            .xalign(0.0)
-            .ellipsize(gtk::pango::EllipsizeMode::End)
-            .build();
+        let label = gtk::Label::builder().label(name).xalign(0.0).build();
         list.append(&label);
     }
 }
@@ -242,11 +281,96 @@ fn select_named(list: &gtk::ListBox, name: &str) {
     list.unselect_all();
 }
 
+/// The list of families, each name in its own font as mockup
+/// writer/68-popover-fonts draws it. Only the rows in sight load theirs.
+struct Families {
+    names: gtk::StringList,
+    selection: gtk::SingleSelection,
+    view: gtk::ListView,
+}
+
+impl Families {
+    fn new() -> Self {
+        let names = gtk::StringList::new(&[]);
+        let selection = gtk::SingleSelection::builder()
+            .model(&names)
+            .autoselect(false)
+            .can_unselect(true)
+            .build();
+        let factory = gtk::SignalListItemFactory::new();
+        factory.connect_setup(|_, item| {
+            let label = gtk::Label::builder()
+                .xalign(0.0)
+                .ellipsize(gtk::pango::EllipsizeMode::End)
+                .build();
+            if let Some(item) = item.downcast_ref::<gtk::ListItem>() {
+                item.set_child(Some(&label));
+            }
+        });
+        factory.connect_bind(|_, item| {
+            let Some(item) = item.downcast_ref::<gtk::ListItem>() else {
+                return;
+            };
+            if let (Some(label), Some(name)) = (
+                item.child().and_downcast::<gtk::Label>(),
+                item.item().and_downcast::<gtk::StringObject>(),
+            ) {
+                let name = name.string();
+                let attributes = gtk::pango::AttrList::new();
+                attributes.insert(gtk::pango::AttrString::new_family(&name));
+                label.set_attributes(Some(&attributes));
+                // A font of symbols writes its name in symbols.
+                label.set_tooltip_text(Some(&name));
+                label.set_label(&name);
+                item.set_accessible_label(&name);
+            }
+        });
+        let view = gtk::ListView::builder()
+            .model(&selection)
+            .factory(&factory)
+            .tab_behavior(gtk::ListTabBehavior::Item)
+            .css_classes(["navigation-sidebar"])
+            .build();
+        labelled(&view, &tr("Family"));
+        Self {
+            names,
+            selection,
+            view,
+        }
+    }
+
+    fn fill(&self, names: &[String]) {
+        let names: Vec<&str> = names.iter().map(String::as_str).collect();
+        self.names.splice(0, self.names.n_items(), &names);
+    }
+
+    /// The family chosen.
+    fn selected(&self) -> Option<String> {
+        self.names
+            .string(self.selection.selected())
+            .map(|name| name.to_string())
+    }
+
+    /// Chooses a family of the list, or none when it is not there.
+    fn select(&self, name: &str) {
+        let at = (0..self.names.n_items()).find(|&i| {
+            self.names
+                .string(i)
+                .is_some_and(|n| n.eq_ignore_ascii_case(name))
+        });
+        self.selection
+            .set_selected(at.unwrap_or(gtk::INVALID_LIST_POSITION));
+        if let Some(at) = at {
+            self.view.scroll_to(at, gtk::ListScrollFlags::NONE, None);
+        }
+    }
+}
+
 /// The Fonts popover of a document window.
 pub struct FontsWindow {
     window: gtk::Popover,
     collections: gtk::ListBox,
-    families: gtk::ListBox,
+    families: Families,
     faces: gtk::ListBox,
     /// The faces that the list of faces shows, for the family shown.
     face_list: RefCell<(String, Vec<Face>)>,
@@ -272,6 +396,8 @@ pub struct FontsWindow {
     features: Vec<(&'static str, compact::SwitchRow)>,
     /// Every installed family and whether it has a fixed width.
     installed: Vec<(String, bool)>,
+    /// The families that write the language of the system, once asked for.
+    in_language: OnceCell<Vec<String>>,
     shown: RefCell<Option<(CharFormat, ParaFormat)>>,
     updating: Cell<bool>,
 }
@@ -291,7 +417,21 @@ impl FontsWindow {
 
         let (collections, collections_view) = name_list(&tr("Collection"));
         fill(&collections, &COLLECTIONS.map(collection_name));
-        let (families, families_view) = name_list(&tr("Family"));
+        // A system that names no language, as `LANG=C`, has no such
+        // collection.
+        let of_language = COLLECTIONS.iter().position(|c| *c == Collection::Language);
+        if let Some(row) = of_language.and_then(|i| collections.row_at_index(i as i32)) {
+            row.set_visible(language_named(&system_code()).is_some());
+        }
+        let families = Families::new();
+        let families_view = gtk::ScrolledWindow::builder()
+            .child(&families.view)
+            .hscrollbar_policy(gtk::PolicyType::Never)
+            .width_request(200)
+            .vexpand(true)
+            .hexpand(true)
+            .min_content_height(220)
+            .build();
         let (faces, faces_view) = name_list(&tr("Typeface"));
         let mut basic = FACES.to_vec();
         basic.sort();
@@ -308,6 +448,7 @@ impl FontsWindow {
             .placeholder_text(tr("Search Fonts"))
             .hexpand(true)
             .build();
+        labelled(&search, &tr("Search Fonts"));
         let favorite = gtk::ToggleButton::builder()
             .icon_name("starred-symbolic")
             .tooltip_text(tr("Add to Favorites"))
@@ -333,7 +474,22 @@ impl FontsWindow {
             column
         };
         let lists = gtk::Box::new(gtk::Orientation::Horizontal, 12);
-        lists.append(&column(&tr("Collection"), None, &collections_view));
+        let collection_column = column(&tr("Collection"), None, &collections_view);
+        // Out of sight where the app is not to be found, as in the sandbox.
+        if fonts_app().is_some() {
+            let manage = gtk::Button::builder()
+                .label(tr("Manage Fonts…"))
+                .css_classes(["flat"])
+                .build();
+            manage.connect_clicked(|button| {
+                let context = button.display().app_launch_context();
+                if let Some(Err(error)) = fonts_app().map(|app| app.launch(&[], Some(&context))) {
+                    gtk::glib::g_warning!("desk", "cannot start Fonts: {error}");
+                }
+            });
+            collection_column.append(&manage);
+        }
+        lists.append(&collection_column);
         lists.append(&column(
             &tr("Family"),
             Some(family_top.upcast_ref()),
@@ -525,19 +681,21 @@ impl FontsWindow {
             ligatures,
             features,
             installed,
+            in_language: OnceCell::new(),
             shown: RefCell::new(None),
             updating: Cell::new(false),
         });
         this.collections
             .select_row(this.collections.row_at_index(0).as_ref());
         this.show_families();
+        this.show_star();
         this.connect(editor);
         this
     }
 
     /// Shows whether the family chosen is a favorite.
     fn show_star(&self) {
-        let name = self.families.selected_row().and_then(|r| row_name(&r));
+        let name = self.families.selected();
         let on = name
             .as_ref()
             .is_some_and(|n| crate::preferences::get().font_favorites.contains(n));
@@ -552,6 +710,24 @@ impl FontsWindow {
         self.updating.set(was);
     }
 
+    /// The families that write the language of the system. Each loads a
+    /// font, so they are read when the collection is first chosen.
+    fn families_in_language(&self) -> &[String] {
+        self.in_language.get_or_init(|| {
+            let context = self.window.pango_context();
+            let code = system_code();
+            let mut names: Vec<String> = context
+                .list_families()
+                .iter()
+                .filter(|family| writes(&context, family, &code))
+                .map(|family| family.name().to_string())
+                .collect();
+            names.sort_by_key(|name| name.to_lowercase());
+            names.dedup();
+            names
+        })
+    }
+
     /// The families of the collection chosen that match the search.
     fn show_families(&self) {
         let collection = self
@@ -564,7 +740,8 @@ impl FontsWindow {
         let names: Vec<String> = match collection {
             Collection::Recent => RECENT.with(|r| r.borrow().clone()),
             Collection::Favorites => crate::preferences::get().font_favorites,
-            _ => self
+            Collection::Language => self.families_in_language().to_vec(),
+            Collection::All | Collection::FixedWidth => self
                 .installed
                 .iter()
                 .filter(|(_, mono)| collection == Collection::All || *mono)
@@ -576,9 +753,9 @@ impl FontsWindow {
             .filter(|n| n.to_lowercase().contains(&query))
             .collect();
         let was = self.updating.replace(true);
-        fill(&self.families, &names);
+        self.families.fill(&names);
         if let Some((character, _)) = &*self.shown.borrow() {
-            select_named(&self.families, &character.font_family);
+            self.families.select(&character.font_family);
         }
         self.updating.set(was);
     }
@@ -624,7 +801,7 @@ impl FontsWindow {
             if this.updating.get() {
                 return;
             }
-            let Some(name) = this.families.selected_row().and_then(|r| row_name(&r)) else {
+            let Some(name) = this.families.selected() else {
                 return;
             };
             let on = button.is_active();
@@ -638,7 +815,7 @@ impl FontsWindow {
             this.show_star();
         });
         let weak = Rc::downgrade(self);
-        self.families.connect_row_selected(move |_, _| {
+        self.families.selection.connect_selected_notify(move |_| {
             if let Some(this) = weak.upgrade() {
                 this.show_star();
             }
@@ -646,7 +823,7 @@ impl FontsWindow {
         self.search.connect_search_changed(move |_| changed());
 
         let family = character("Font", |this| {
-            let name = this.families.selected_row().and_then(|r| row_name(&r))?;
+            let name = this.families.selected()?;
             RECENT.with(|r| {
                 let mut recent = r.borrow_mut();
                 recent.retain(|n| n != &name);
@@ -658,11 +835,10 @@ impl FontsWindow {
                 ..CharAttrs::default()
             })
         });
-        self.families.connect_row_selected(move |_, row| {
-            if row.is_some() {
-                family();
-            }
-        });
+        // Nothing is asked of the text when the list has no family chosen.
+        self.families
+            .selection
+            .connect_selected_notify(move |_| family());
         let face = character("Typeface", |this| {
             let row = this.faces.selected_row()?;
             let (weight, italic) = *this.face_list.borrow().1.get(row.index().max(0) as usize)?;
@@ -859,7 +1035,7 @@ impl FontsWindow {
         }
         *self.shown.borrow_mut() = Some(shown);
         self.updating.set(true);
-        select_named(&self.families, &character.font_family);
+        self.families.select(&character.font_family);
         self.show_faces(&character.font_family);
         let face = nearest_face(
             &self.face_list.borrow().1,
@@ -948,13 +1124,39 @@ mod tests {
         assert!(LINES.map(line_name).iter().all(|n| !n.is_empty()));
         assert!(
             COLLECTIONS
-                .map(collection_name)
                 .iter()
-                .all(|n| !n.is_empty())
+                .filter(|c| **c != Collection::Language)
+                .all(|c| !collection_name(*c).is_empty())
         );
+        assert_eq!(language_named("pt").as_deref(), Some("Portuguese"));
+        assert_eq!(language_named("und"), None);
         for (tag, _) in features() {
             assert!(FontFeature::new(tag, 1).is_some(), "{tag}");
         }
         assert!(SIZES.windows(2).all(|w| w[0] < w[1]));
+    }
+
+    #[test]
+    fn int_15_a_collection_has_the_families_of_a_language() {
+        crate::with_gtk(|| {
+            let context = gtk::Label::new(None).pango_context();
+            let families = context.list_families();
+            let writing = |code: &str| {
+                families
+                    .iter()
+                    .filter(|family| writes(&context, family, code))
+                    .count()
+            };
+            // Every machine that runs this has a font for English.
+            assert!(writing("en") > 0);
+            assert_eq!(writing("no-such-language"), 0);
+            let list = Families::new();
+            list.fill(&["Alpha".to_owned(), "Beta".to_owned()]);
+            assert_eq!(list.selected(), None);
+            list.select("beta");
+            assert_eq!(list.selected().as_deref(), Some("Beta"));
+            list.select("Gamma");
+            assert_eq!(list.selected(), None);
+        });
     }
 }
