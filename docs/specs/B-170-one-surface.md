@@ -79,6 +79,13 @@ Desk Tables on the shared editor (B-170):
 - AC-20. A screen reader hears the name of the sheet, and the name and the
   size of the table selected.
 - AC-21. `crates/desk-tables` has no canvas of its own.
+- AC-22. The window has the document and the editor of a spreadsheet, as of
+  the other documents. Desk Tables gives it the bars around the canvas, the
+  pages of the sidebar and the panes that only a sheet has, and no document
+  (D-081).
+- AC-23. A spreadsheet opens at the Default Zoom of the preferences, as in
+  Numbers, and at 100% when that is Automatic, since a sheet has no width
+  to fit.
 
 ## Out of this item
 
@@ -103,6 +110,9 @@ Desk Tables on the shared editor (B-170):
 - AC-18: `ntab_07_the_bars_are_over_and_beside_the_cells`, and a capture
   of the window beside mockup `tables/01-window`.
 - AC-21: `crates/desk-tables/src/canvas.rs` is gone.
+- AC-22: the three apps pass the same tests of files, windows and tabs
+  (`tests/ui/files.py`, `tests/ui/windows.py`).
+- AC-23: `tests/ui/tables.py`.
 - AC-5 and AC-11: a capture of the window beside mockup
   `slides/50-sidebar-navigator`.
 
@@ -111,12 +121,12 @@ Desk Tables on the shared editor (B-170):
 - A zoom that fits the window goes down to 5% (D-111). Keynote gives no
   limit in its menu, and a slide of 1920 by 1080 points at 25% is wider
   than a window of 640 pixels.
-
-## Questions for the maker
-
-None.
 - What the criteria leave open in a sheet (D-113). A cell takes what is
   typed now, though phase C4 builds the rest of the cells. The first cell
   of a range is clear and the others are tinted. A press on the reference
   tabs selects the table whole until C4 makes it select the row or the
   column. Undo brings back the cells that were selected.
+
+## Questions for the maker
+
+None.

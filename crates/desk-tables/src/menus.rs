@@ -120,7 +120,7 @@ mod tests {
             desk_ui::app_area::Menu::Main => None,
             desk_ui::app_area::Menu::View => Some(view_section().upcast()),
             desk_ui::app_area::Menu::Insert => Some(insert_section().upcast()),
-            desk_ui::app_area::Menu::Search => None,
+            desk_ui::app_area::Menu::Search | desk_ui::app_area::Menu::Context => None,
         });
         let go_to = String::new();
         let mut add = |name: &str, menu: gio::Menu| {

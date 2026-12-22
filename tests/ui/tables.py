@@ -470,9 +470,13 @@ def main():
         check("Ctrl+? shows the shortcuts, Alt and the arrows among them (NINT-16)", True)
         press("Escape")
 
-        # The zoom (NINT-04).
+        # The zoom (NINT-04), from the Default Zoom of the preferences.
+        check(
+            "a window opens at the Default Zoom, 125% (NS-0641)",
+            showing_named(app, "125 %") or showing_named(app, "125%"),
+        )
         press("ctrl+plus")
-        wait_for("the zoom", lambda: showing_named(app, "125 %") or showing_named(app, "125%"))
+        wait_for("the zoom", lambda: showing_named(app, "150 %") or showing_named(app, "150%"))
         press("ctrl+0")
         wait_for("the zoom back", lambda: showing_named(app, "100 %") or showing_named(app, "100%"))
         check("Ctrl++ and Ctrl+0 zoom the sheet (T014, NINT-04)", True)

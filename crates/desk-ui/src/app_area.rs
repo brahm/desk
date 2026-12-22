@@ -1,20 +1,20 @@
 // SPDX-FileCopyrightText: 2026 Desk contributors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! The document area that an app brings to the shared window (B-165
-//! AC-2, D-058): the canvas of a sheet with its formula bar and its bar of
-//! sheets, the pages of the sidebar and the panes of the Inspector that go
-//! with it, and its commands. The window keeps the header bar, the
-//! sidebar, the frame of the Inspector, the menus, the keys and the tabs,
-//! and asks the area only for what it alone has.
+//! What an app brings to the shared window beside its document (B-165
+//! AC-2, D-058): the formula bar and the bar of sheets around the canvas
+//! of a sheet, the pages of the sidebar and the panes of the Inspector that
+//! go with it, and its commands. The window has the document, its editor,
+//! the header bar, the sidebar, the frame of the Inspector, the menus, the
+//! keys and the tabs, and asks the area only for what it alone has (B-170).
 
 use std::rc::Rc;
 
-use desk_model::Document;
 use gtk::gio;
 
 use crate::editing::TextEditor;
 use crate::inspector::Level;
+use crate::view::DocumentView;
 
 /// A page of the navigation sidebar that an area brings.
 pub struct SidebarPage {
@@ -30,7 +30,7 @@ pub struct SidebarPage {
     pub child: gtk::Widget,
 }
 
-/// The menus an area adds entries to.
+/// The menus an area adds entries to, or brings.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Menu {
     /// The main menu, after the commands of the document.
@@ -42,26 +42,17 @@ pub enum Menu {
     /// What Search Commands lists besides the menus of the window: the
     /// context menus of what the area shows.
     Search,
-}
-
-/// What the window does for an area.
-#[derive(Clone)]
-pub struct Host {
-    /// Shows the Inspector at a level.
-    pub show_level: Rc<dyn Fn(Level)>,
-    /// Says that the document, or what can be done to it, changed: the
-    /// window shows it.
-    pub changed: Rc<dyn Fn()>,
-    /// Says that the document itself was edited: the window keeps it in
-    /// its draft and saves it. A move of the selection is no edit, and
-    /// would put the save off.
-    pub edited: Rc<dyn Fn()>,
+    /// The context menu of an object, or of nothing selected.
+    Context,
 }
 
 /// What an app with an area of its own gives the shared window.
 pub trait AppArea {
     /// The content of the tab under the header bar.
     fn widget(&self) -> gtk::Widget;
+
+    /// The view in it, which shows the document of the window.
+    fn view(&self) -> DocumentView;
 
     /// The pages of the navigation sidebar, in their order.
     fn sidebar_pages(&self) -> Vec<SidebarPage>;
@@ -76,20 +67,14 @@ pub trait AppArea {
     /// place of any of the same name. Called once.
     fn actions(&self) -> Vec<gio::SimpleAction>;
 
-    /// Takes what the window does for it, once the tab is built.
-    fn connect(&self, host: Host);
+    /// Takes the function that shows the Inspector at a level, once the tab
+    /// is built.
+    fn connect(&self, show_level: Rc<dyn Fn(Level)>);
 
-    /// The editor of the document it shows, by which the window saves,
-    /// locks and changes it (B-170).
-    fn editor(&self) -> TextEditor;
-
-    /// A copy of the document, without a file (Duplicate).
-    fn duplicate(&self) -> Rc<dyn AppArea>;
-
-    /// Shows `document` in place of the one shown, with no changes and
-    /// no history: a file opened, or a version put back (SF-13 AC-9).
-    fn show_document(self: Rc<Self>, document: Document);
+    /// Shows the document of `editor`, in place of the one shown, and
+    /// follows it from here on.
+    fn follow(self: Rc<Self>, editor: TextEditor);
 }
 
-/// Makes the area of a new document.
+/// Makes the area of a new tab.
 pub type NewArea = fn() -> Rc<dyn AppArea>;

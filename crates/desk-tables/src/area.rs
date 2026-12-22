@@ -17,10 +17,9 @@ use std::rc::Rc;
 use adw::prelude::*;
 use desk_model::table::TableError;
 use desk_model::{Document, Edit, ModelError, NodeId, Table};
-use gtk::{gdk, gio, glib};
+use gtk::{gio, glib};
 
-use desk_ui::app_area::{AppArea, Host, Menu, SidebarPage};
-use desk_ui::geometry;
+use desk_ui::app_area::{AppArea, Menu, SidebarPage};
 use desk_ui::i18n::{n_, tr};
 use desk_ui::{CellSelection, DocumentView, TextEditor};
 
@@ -82,6 +81,9 @@ const NEW_TABLE: (u32, u32) = (10, 5);
 /// What an action of the window does.
 type AreaAction = fn(&Rc<SheetsArea>);
 
+/// Shows the Inspector at a level.
+type ShowLevel = Rc<dyn Fn(desk_ui::Level)>;
+
 /// What the menu of the sidebar was opened on.
 #[derive(Clone, Copy, Debug, PartialEq)]
 enum MenuTarget {
@@ -95,14 +97,15 @@ pub(crate) struct SheetsArea {
     root: gtk::Box,
     /// The commands of the document, which the window answers as `win.`.
     actions: gio::SimpleActionGroup,
-    /// What the window does for the area, once it holds it.
-    host: RefCell<Option<Host>>,
+    /// Shows the Inspector at a level, once the window has the area.
+    show_level: RefCell<Option<ShowLevel>>,
     /// The pages of the sidebar: name, action, title, width and child.
     pages: Vec<(&'static str, &'static str, String, f64, gtk::Widget)>,
     /// The sheets, of which it shows one.
     view: DocumentView,
-    /// The document, its selection and its history (B-167, B-170).
-    editor: RefCell<TextEditor>,
+    /// The document, its selection and its history, once the window has
+    /// one (B-167, B-170).
+    editor: RefCell<Option<TextEditor>>,
     /// The sheets and the items of the sheet shown (NINT-03).
     sidebar: adw::Sidebar,
     items_section: adw::SidebarSection,
@@ -114,7 +117,6 @@ pub(crate) struct SheetsArea {
     formula_revealer: gtk::Revealer,
     bottom: BottomBar,
     inspector: Rc<Inspector>,
-    context_menu: gtk::PopoverMenu,
 }
 
 impl SheetsArea {
@@ -134,15 +136,10 @@ impl SheetsArea {
         all
     }
 
-    /// A new document, from the Blank template.
-    pub(crate) fn blank() -> Rc<dyn AppArea> {
+    /// An area for a new tab, with no document yet.
+    pub(crate) fn in_tab() -> Rc<dyn AppArea> {
         static STYLE: std::sync::Once = std::sync::Once::new();
         STYLE.call_once(load_css);
-        Self::with_document(Document::new_spreadsheet(&tr("Sheet"), &tr("Table")))
-    }
-
-    /// An area that shows `document`.
-    fn with_document(document: Document) -> Rc<Self> {
         let formula = FormulaBar::new();
         let formula_revealer = gtk::Revealer::builder()
             .child(&formula.bar)
@@ -208,20 +205,12 @@ impl SheetsArea {
         root.append(&sheet_overlay);
         root.append(&bottom.bar);
 
-        let context_menu = gtk::PopoverMenu::builder()
-            .has_arrow(false)
-            .halign(gtk::Align::Start)
-            .build();
-        context_menu.set_parent(view.area());
-        let child = context_menu.clone();
-        view.area().connect_destroy(move |_| child.unparent());
-
         let this = Rc::new(Self {
             root,
             actions: gio::SimpleActionGroup::new(),
-            host: RefCell::new(None),
+            show_level: RefCell::new(None),
             pages,
-            editor: RefCell::new(TextEditor::new(&view, document)),
+            editor: RefCell::new(None),
             view,
             sidebar,
             items_section,
@@ -231,47 +220,26 @@ impl SheetsArea {
             formula_revealer,
             bottom,
             inspector,
-            context_menu,
         });
         *inspector_slot.borrow_mut() = Some(Rc::downgrade(&this));
         this.add_actions();
         this.connect_sidebar();
         this.connect_view();
-        this.follow_editor();
         this
     }
 
-    /// Follows the editor of the document shown, and gives the focus to the
-    /// first table of the first sheet, in its first cell, ready to type in,
-    /// as Numbers does with a new document.
-    fn follow_editor(self: &Rc<Self>) {
-        let editor = self.editor();
-        let weak = Rc::downgrade(self);
-        editor.connect_changed(move || {
-            if let Some(this) = weak.upgrade() {
-                let edited = this.host.borrow().as_ref().map(|host| host.edited.clone());
-                if let Some(edited) = edited {
-                    edited();
-                }
-                this.refresh();
-            }
-        });
-        let weak = Rc::downgrade(self);
-        editor.connect_selection_changed(move || {
-            if let Some(this) = weak.upgrade() {
-                this.refresh();
-            }
-        });
-        match self.sheet(0).items.first() {
-            Some(item) if item.is_table() => editor.select_cell(item.id, (0, 0)),
-            _ => self.refresh(),
-        }
+    /// The editor of the document shown; none in a new tab.
+    fn editor(&self) -> Option<TextEditor> {
+        self.editor.borrow().clone()
     }
 
     /// The sheet at `index` of the document, as the view shows it; an
     /// empty one past the last.
     fn sheet(&self, index: usize) -> Sheet {
-        let document = self.editor().document();
+        let Some(editor) = self.editor() else {
+            return Sheet::default();
+        };
+        let document = editor.document();
         document
             .sheets()
             .and_then(|sheets| sheets.get(index))
@@ -286,7 +254,7 @@ impl SheetsArea {
 
     /// The object selected, when it is alone.
     fn selected(&self) -> Option<NodeId> {
-        match self.editor().selected_objects()[..] {
+        match self.editor()?.selected_objects()[..] {
             [id] => Some(id),
             _ => None,
         }
@@ -294,7 +262,7 @@ impl SheetsArea {
 
     /// Shows the document, the sheet and the selection everywhere.
     fn refresh(&self) {
-        let editor = self.editor();
+        let Some(editor) = self.editor() else { return };
         let document = editor.document();
         let current = self.current();
         let sheet = self.sheet(current);
@@ -320,11 +288,6 @@ impl SheetsArea {
         };
         self.formula.show_reference(&reference);
         self.update_actions();
-        // The window shows whether the document has changes.
-        let changed = self.host.borrow().as_ref().map(|host| host.changed.clone());
-        if let Some(changed) = changed {
-            changed();
-        }
     }
 
     /// Fills the sidebar: the sheets, then the items of the sheet shown
@@ -379,7 +342,7 @@ impl SheetsArea {
             let Some(item) = this.item_at(index) else {
                 return;
             };
-            let editor = this.editor();
+            let Some(editor) = this.editor() else { return };
             editor.select_objects(vec![item]);
             editor.show_in_sight(item, None);
             editor.focus();
@@ -469,8 +432,7 @@ impl SheetsArea {
         });
     }
 
-    /// Follows the sheet shown and the zoom, and opens the context menu
-    /// (NINT-16).
+    /// Follows the sheet shown and the zoom.
     fn connect_view(self: &Rc<Self>) {
         let weak = Rc::downgrade(self);
         self.view.connect_pages_changed(move || {
@@ -484,64 +446,14 @@ impl SheetsArea {
                 desk_ui::show_zoom(&this.bottom.zoom, zoom);
             }
         });
-        let click = gtk::GestureClick::builder()
-            .button(gdk::BUTTON_SECONDARY)
-            .build();
-        let weak = Rc::downgrade(self);
-        click.connect_pressed(move |gesture, _, x, y| {
-            let Some(this) = weak.upgrade() else { return };
-            gesture.set_state(gtk::EventSequenceState::Claimed);
-            // What the click lands on is selected first.
-            this.editor().select_object_at(x, y);
-            this.open_context_menu(x, y);
-        });
-        self.view.area().add_controller(click);
-        let keys = gtk::EventControllerKey::new();
-        let weak = Rc::downgrade(self);
-        keys.connect_key_pressed(move |_, key, _, modifiers| {
-            let menu_key = key == gdk::Key::Menu
-                || (key == gdk::Key::F10 && modifiers == gdk::ModifierType::SHIFT_MASK);
-            let Some(this) = weak.upgrade().filter(|_| menu_key) else {
-                return glib::Propagation::Proceed;
-            };
-            if let Some((x, y)) = this.selection_in_sight() {
-                this.open_context_menu(x, y);
-            }
-            glib::Propagation::Stop
-        });
-        self.view.area().add_controller(keys);
-    }
-
-    /// The middle of the part in sight of what is selected, or of the sheet
-    /// when nothing is, on the area.
-    fn selection_in_sight(&self) -> Option<(f64, f64)> {
-        let sight = self.view.in_sight()?;
-        let (page, (x0, y0, x1, y1)) = self
-            .view
-            .selection_bounds()
-            .unwrap_or((self.current(), sight));
-        let (left, top, right, bottom) = sight;
-        let x = (x0.max(left) + x1.min(right)) / 2.0;
-        let y = (y0.max(top) + y1.min(bottom)) / 2.0;
-        self.view.to_area(page, x, y)
-    }
-
-    fn open_context_menu(&self, x: f64, y: f64) {
-        let editor = self.editor();
-        let menu = context_menu(
-            editor.selected_cells().is_some(),
-            editor.has_selected_objects(),
-        );
-        self.context_menu.set_menu_model(Some(&menu));
-        self.context_menu
-            .set_pointing_to(Some(&gdk::Rectangle::new(x as i32, y as i32, 1, 1)));
-        self.context_menu.popup();
     }
 
     /// Shows the sheet at `index`, with nothing selected on it.
     fn show_sheet(&self, index: usize) {
         self.menu_target.set(None);
-        self.editor().select_objects(Vec::new());
+        if let Some(editor) = self.editor() {
+            editor.select_objects(Vec::new());
+        }
         self.view.turn_to(index);
     }
 
@@ -565,7 +477,7 @@ impl SheetsArea {
 
     /// The identifier of the sheet at `index`.
     fn sheet_id(&self, index: usize) -> Option<NodeId> {
-        let document = self.editor().document();
+        let document = self.editor()?.document();
         document.sheets()?.get(index).map(|s| s.id)
     }
 
@@ -582,7 +494,7 @@ impl SheetsArea {
     fn change(&self, name: &str, f: impl FnOnce(&mut Edit) -> Result<Option<NodeId>, ModelError>) {
         let current = self.current();
         let was = self.sheet_id(current);
-        let editor = self.editor();
+        let Some(editor) = self.editor() else { return };
         let Some(shown) = editor.change_document(name, f) else {
             return;
         };
@@ -602,7 +514,7 @@ impl SheetsArea {
         name: &str,
         change: impl FnOnce(&mut Table, &mut CellSelection) -> Result<(), E>,
     ) {
-        let editor = self.editor();
+        let Some(editor) = self.editor() else { return };
         if editor.is_locked() || editor.table_selection().is_none() {
             self.root.error_bell();
             return;
@@ -655,12 +567,8 @@ impl SheetsArea {
 
     /// Asks for a new name of a sheet, in a dialog (NTAB-04).
     fn ask_sheet_name(self: &Rc<Self>, sheet: NodeId) {
-        let Ok(name) = self
-            .editor()
-            .document()
-            .sheet(sheet)
-            .map(|s| s.name.clone())
-        else {
+        let Some(editor) = self.editor() else { return };
+        let Ok(name) = editor.document().sheet(sheet).map(|s| s.name.clone()) else {
             return;
         };
         let dialog = adw::AlertDialog::new(Some(&tr("Rename Sheet")), None);
@@ -688,7 +596,10 @@ impl SheetsArea {
     /// Adds a row or a column next to the cell in focus (NTAB-06): Alt and
     /// the arrows, as decided for Desk Tables.
     fn add_line(&self, row: bool, after: bool) {
-        if self.editor().selected_cells().is_none() {
+        if self
+            .editor()
+            .is_none_or(|editor| editor.selected_cells().is_none())
+        {
             self.root.error_bell();
             return;
         }
@@ -725,7 +636,7 @@ impl SheetsArea {
             return;
         };
         let (rows, columns) = NEW_TABLE;
-        let editor = self.editor();
+        let Some(editor) = self.editor() else { return };
         let made = editor.change_document("Insert Table", |edit| {
             edit.insert_table(sheet, &stem, rows, columns)
         });
@@ -739,17 +650,14 @@ impl SheetsArea {
     /// Sets which actions can run, and the states that follow the
     /// selection.
     fn update_actions(&self) {
-        let editor = self.editor();
+        let Some(editor) = self.editor() else { return };
         let count = self.view.page_count();
         let current = self.current();
-        let selection = editor.has_selected_objects();
         let cells = editor.selected_cells().is_some();
         let table = editor.table_selection();
         // A locked document takes no change, nor Undo and Redo (W027).
         let free = !editor.is_locked();
         for (name, enabled) in [
-            ("undo", free && editor.can_undo()),
-            ("redo", free && editor.can_redo()),
             ("add-sheet", free),
             ("duplicate-sheet", free),
             ("rename-sheet", free),
@@ -765,8 +673,6 @@ impl SheetsArea {
             ("table-add-column-before", free && cells),
             ("table-add-column-after", free && cells),
             ("show-table-name", free && table.is_some()),
-            ("deselect-all", selection),
-            ("zoom-to-selection", selection),
         ] {
             if let Some(action) = self
                 .actions
@@ -786,9 +692,7 @@ impl SheetsArea {
     }
 
     fn add_actions(self: &Rc<Self>) {
-        let simple: [(&str, AreaAction); 16] = [
-            ("undo", |this| this.editor().undo()),
-            ("redo", |this| this.editor().redo()),
+        let simple: [(&str, AreaAction); 13] = [
             ("add-sheet", |this| {
                 let (sheet, table) = (tr("Sheet"), tr("Table"));
                 let after = this.sheet_id(this.current());
@@ -838,9 +742,8 @@ impl SheetsArea {
                 }
             }),
             ("next-sheet", |this| this.show_sheet(this.current() + 1)),
-            ("deselect-all", |this| this.editor().deselect_all()),
             ("show-in-inspector", |this| {
-                let show = this.host.borrow().as_ref().map(|h| h.show_level.clone());
+                let show = this.show_level.borrow().clone();
                 if let Some(show) = show {
                     show(desk_ui::Level::Format);
                 }
@@ -865,10 +768,10 @@ impl SheetsArea {
             else {
                 return;
             };
-            let Some(sheet) = this.target_sheet() else {
+            let (Some(editor), Some(sheet)) = (this.editor(), this.target_sheet()) else {
                 return;
             };
-            let Ok(index) = this.editor().document().sheet_index(sheet) else {
+            let Ok(index) = editor.document().sheet_index(sheet) else {
                 return;
             };
             let to = if way == "up" {
@@ -925,7 +828,9 @@ impl SheetsArea {
                 }
                 Ok(Some(sheet))
             });
-            this.editor().select_objects(vec![item]);
+            if let Some(editor) = this.editor() {
+                editor.select_objects(vec![item]);
+            }
         });
         self.actions.add_action(&move_item);
 
@@ -940,34 +845,6 @@ impl SheetsArea {
         });
         self.actions.add_action(&show_name);
 
-        // The zoom (NINT-04).
-        let zoom = gio::SimpleAction::new("zoom", Some(glib::VariantTy::STRING));
-        let weak = Rc::downgrade(self);
-        zoom.connect_activate(move |_, value| {
-            let (Some(this), Some(value)) = (weak.upgrade(), value.and_then(|v| v.get::<String>()))
-            else {
-                return;
-            };
-            let level = match value.as_str() {
-                "in" => geometry::zoom_in(this.view.zoom()),
-                "out" => geometry::zoom_out(this.view.zoom()),
-                level => level.parse().unwrap_or(geometry::DEFAULT_ZOOM),
-            };
-            this.view.set_zoom(level);
-        });
-        self.actions.add_action(&zoom);
-        // Zoom to Selection (B-027).
-        let to_selection = gio::SimpleAction::new("zoom-to-selection", None);
-        let weak = Rc::downgrade(self);
-        to_selection.connect_activate(move |_, _| {
-            let Some(this) = weak.upgrade() else { return };
-            match this.view.selection_bounds() {
-                Some((page, bounds)) => this.view.zoom_to_box(page, bounds),
-                None => this.root.error_bell(),
-            }
-        });
-        self.actions.add_action(&to_selection);
-
         // The formula bar, which View shows and hides (AC-5).
         let formula_bar = gio::SimpleAction::new_stateful("formula-bar", None, &true.to_variant());
         let weak = Rc::downgrade(self);
@@ -980,20 +857,6 @@ impl SheetsArea {
             this.formula_revealer.set_reveal_child(on);
         });
         self.actions.add_action(&formula_bar);
-    }
-}
-
-/// The context menu of what is selected, as mockup tables/66 draws that
-/// of cells (B-249): a table or a chart alone has the menu of the
-/// sidebar, and the sheet with nothing selected that of its tab. Their
-/// commands run on the selection and on the sheet shown.
-fn context_menu(cells: bool, objects: bool) -> gio::Menu {
-    if cells {
-        desk_ui::cells_menu(&crate::PROFILE)
-    } else if objects {
-        menus::item_menu()
-    } else {
-        menus::sheet_menu()
     }
 }
 
@@ -1054,6 +917,10 @@ impl AppArea for SheetsArea {
         self.root.clone().upcast()
     }
 
+    fn view(&self) -> DocumentView {
+        self.view.clone()
+    }
+
     fn sidebar_pages(&self) -> Vec<SidebarPage> {
         self.pages
             .iter()
@@ -1078,6 +945,15 @@ impl AppArea for SheetsArea {
             Menu::View => menus::view_section(),
             Menu::Insert => menus::insert_section(),
             Menu::Search => Self::search_menu(),
+            // Its commands run on the selection and on the sheet shown.
+            Menu::Context => {
+                self.menu_target.set(None);
+                if self.selected().is_some() {
+                    menus::item_menu()
+                } else {
+                    menus::sheet_menu()
+                }
+            }
         };
         Some(model.upcast())
     }
@@ -1090,23 +966,31 @@ impl AppArea for SheetsArea {
             .collect()
     }
 
-    fn connect(&self, host: Host) {
-        *self.host.borrow_mut() = Some(host);
+    fn connect(&self, show_level: ShowLevel) {
+        *self.show_level.borrow_mut() = Some(show_level);
     }
 
-    fn editor(&self) -> TextEditor {
-        self.editor.borrow().clone()
-    }
-
-    fn duplicate(&self) -> Rc<dyn AppArea> {
-        // A copy without a title (NDOC-11).
-        Self::with_document(self.editor().document())
-    }
-
-    fn show_document(self: Rc<Self>, document: Document) {
-        let editor = TextEditor::new(&self.view, document);
-        *self.editor.borrow_mut() = editor;
-        self.follow_editor();
+    /// Shows the first table of the first sheet with its first cell
+    /// selected, ready to type in, as Numbers does with a new document.
+    fn follow(self: Rc<Self>, editor: TextEditor) {
+        *self.editor.borrow_mut() = Some(editor.clone());
+        let weak = Rc::downgrade(&self);
+        editor.connect_changed(move || {
+            if let Some(this) = weak.upgrade() {
+                this.refresh();
+            }
+        });
+        let weak = Rc::downgrade(&self);
+        editor.connect_selection_changed(move || {
+            if let Some(this) = weak.upgrade() {
+                this.refresh();
+            }
+        });
+        match self.sheet(0).items.first() {
+            Some(item) if item.is_table() => editor.select_cell(item.id, (0, 0)),
+            _ => self.refresh(),
+        }
+        editor.focus();
     }
 }
 
@@ -1115,7 +999,7 @@ mod tests {
     use super::*;
 
     #[test]
-    fn b249_ac1_ac5_each_selection_opens_its_context_menu() {
+    fn b249_ac1_the_cells_have_the_menu_of_the_mockup() {
         // The actions of a menu, its sections and its submenus, in order.
         fn actions(menu: &gio::MenuModel) -> Vec<String> {
             let mut out = Vec::new();
@@ -1135,7 +1019,7 @@ mod tests {
             out
         }
         assert_eq!(
-            actions(context_menu(true, true).upcast_ref()),
+            actions(desk_ui::cells_menu(&crate::PROFILE).upcast_ref()),
             [
                 "win.cut",
                 "win.copy",
@@ -1157,10 +1041,6 @@ mod tests {
                 "win.insert-comment",
             ]
         );
-        let item = actions(context_menu(false, true).upcast_ref());
-        assert_eq!(item, actions(menus::item_menu().upcast_ref()));
-        let sheet = actions(context_menu(false, false).upcast_ref());
-        assert_eq!(sheet, actions(menus::sheet_menu().upcast_ref()));
     }
 
     #[test]

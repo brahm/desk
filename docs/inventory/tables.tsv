@@ -14,7 +14,7 @@ T010	3.1 Window, menus and panes	Function Browser	Different	15.4	D-001	In	Starte
 T011	3.1 Window, menus and panes	Media Browser 🌐💲 (in 15)	Different	15.4	D-001	In	Started	the window changes (D-008)	C2	The Media popover exists in Writer; it is missing in the Tables window (NINT-14)
 T012	3.1 Window, menus and panes	Colors / Fonts window	Different	15.4	D-001	In	Started	the window changes (D-008)	C3	Fonts and colors popovers of Writer; connecting them to Tables is missing
 T013	3.1 Window, menus and panes	Document Warnings window	Different	15.4	D-001	In	Done	-	C1	Document Warnings lists what a file of another program lost, with each picture by its name and the reason, and the fonts the system lacks, each with Replace; behind the banner of Desk Writer (NINT-15, SF-17 AC-6 and AC-7)
-T014	3.1 Window, menus and panes	Zoom	Different (place)	15.4	D-001	In	Done	the survey of Numbers 16.0 found no key for Zoom to Selection, no zoom with Ctrl and the scroll wheel, and a canvas that does not read the Default Zoom (B-136)	B1	Zoom (NINT-04)
+T014	3.1 Window, menus and panes	Zoom	Different (place)	15.4	D-001	In	Done	the zoom menu has no 10%, which Numbers 16.0 has (B-136)	B1	Zoom (NINT-04)
 T015	3.1 Window, menus and panes	Full screen	Equal	Equal in both	-	In	Done	-	B1	Fullscreen in the View menu, F11 and Escape, as in Writer (NINT-06)
 T016	3.1 Window, menus and panes	Several documents	Different	15.4	D-001	In	Done	the survey of Numbers 16.0 found no command that joins the windows in one (B-136)	B1	Documents in tabs of one window, with the tab overview (AdwTabView, step 1 of M+)
 T017	3.1 Window, menus and panes	Dark mode	Only 15	15.4	D-001	In	Done	-	B1	Light/dark style of the system

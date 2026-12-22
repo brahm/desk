@@ -4350,6 +4350,54 @@ paragraph, and objects on a second page.
 
 ### 2026-12-22
 
+#### Desk Tables draws and edits with the shared editor (#530)
+
+Desk Tables draws and edits its sheets with the canvas and the editor of Desk Writer. The canvas of its own, which drew only the outline of a table, is gone.
+
+- The tables show their text, their formats and their styles.
+- A cell takes a number, a text or a formula, and shows its value.
+- The table in use shows the letters of its columns and the numbers of its rows, and lights those of the selection, as in mockup `tables/01-window`.
+- Undo and Redo bring back the selection of cells, and show the sheet they changed.
+- A spreadsheet is written on a thread of its own, with the picture of its first sheet for the file manager (B-251).
+
+Three defects of the shared code are fixed:
+
+- A screen reader found no number in the Inspector of Desk Tables, nor the default font size of the Preferences. Libadwaita hides its spin row from it. `desk_ui::spin_row` gives the row a role, and `clippy.toml` refuses the row without it (L-011).
+- A screen reader went on hearing the old value of a cell after Undo, and the cell after Escape selected its table.
+- The field that edits cells was left behind when its document closed.
+
+##### Inventory rows and decisions
+
+- B-170, AC-16 to AC-21 of `docs/specs/B-170-one-surface.md`. The row stays open for the objects of Desk Tables, in part 3 of C2.
+- B-251 is done, ahead of its phase, T1.
+- B-137 loses the part on Shift+Return, which goes up now, as in Numbers.
+
+##### Decisions assumed
+
+- D-113: a cell takes what is typed from now on, and C4 builds the rest of the cells. The first cell of a range is clear and the others are tinted. A press on the letters or the numbers selects the table whole until C4 makes it select the column or the row. Undo brings back the cells that were selected.
+
+##### How it was tested
+
+- `tests/ui/tables.py` types a number and a formula, moves over the cells, takes the changes back, reads what a screen reader hears, and opens and saves a spreadsheet. The other interface tests that run here pass too.
+- The window was compared with mockup `tables/01-window`, with the pointer, the zoom, the sidebar and the context menu.
+- The unit tests of the crates that changed, clippy, the documentation and the checks of the kit pass.
+- `tests/ui/writer.py` cannot end on this machine. The CI runs it.
+
+##### Risk of merging
+
+Medium. The window of the three apps lost the paths that were only for Desk Tables, so an error would show in saving, Undo or the title of a document. The interface tests cover the three.
+
+##### Left undone
+
+- The object buttons, the Insert menu and the object panes of Desk Tables: part 3 of C2 (B-170, B-234).
+- Selecting cells by dragging, and a column or a row by its letter or number: C4 (T074, B-136).
+- The formula bar and the bottom bar where the mockups draw them, and the instant calculations in a narrow window: C4 (B-273).
+- The size of the rows of the Blank template of Numbers 16.0, which needs a reading on the Mac: C4 (B-274).
+
+##### Records updated
+
+`docs/specs/B-170-one-surface.md`, `docs/phases/C2.md`, `docs/decisions.md` (D-113), `docs/lessons.md` (L-011), the backlog, the survey of Numbers, `po/`, and the records of the pull request before.
+
 #### The shared editor shows and edits a sheet (#529)
 
 The shared editor shows and edits a sheet. A spreadsheet laid out has one surface for each sheet, as large as what is on it. The shared view shows one sheet at a time, white up to its edges. A new object, a table, a chart and what is pasted go on the sheet in sight. Undo and Redo show the sheet that they changed.
