@@ -1816,6 +1816,12 @@ impl TextEditor {
         self.state.borrow().file_name.clone()
     }
 
+    /// Changes the document as a whole, as one action of the history
+    /// called `name`.
+    pub(crate) fn edit_document(&self, name: &str, change: crate::app_area::DocumentChange) {
+        self.format_edit(name, change);
+    }
+
     /// The language and region of the document (PXV-09).
     pub fn document_language(&self) -> desk_model::Language {
         self.state.borrow().editor.document().language()

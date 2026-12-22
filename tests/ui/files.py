@@ -34,8 +34,6 @@ ROOT = Path(__file__).resolve().parents[2]
 DATA = Path(os.environ["XDG_DATA_HOME"])
 PREFERENCES = Path(os.environ["XDG_CONFIG_HOME"]) / "desk" / "preferences.ini"
 
-PLAIN = ROOT / "corpus" / "fixtures" / "odf" / "plain.odt"
-
 # Each app: its name, the files of a document of another program, the
 # extensions of its documents and its templates, the element of a sheet or
 # a slide, the action that adds one, the key of its preference, and the
@@ -186,37 +184,6 @@ def life_of_a_file(work, app_row):
         PREFERENCES.unlink()
 
 
-def takes_a_password(name, path, row):
-    """Set Password encrypts the file, and the app goes on with it.
-    tests/ui/tables.py has the same for Desk Tables."""
-    binary = f"desk-{name.lower()}"
-
-    def encrypted():
-        try:
-            with zipfile.ZipFile(path) as package:
-                return "encryption-data" in package.read("META-INF/manifest.xml").decode()
-        except (zipfile.BadZipFile, KeyError, OSError):
-            return False
-
-    process = subprocess.Popen([str(ROOT / "target" / "debug" / binary), str(path)])
-    try:
-        app = wait_for(f"Desk {name}", lambda: app_named(binary))
-        wait_for("its document", lambda: is_on(name, "set-password"))
-        activate(name, "set-password")
-        # What is typed before the field has the keyboard is lost.
-        wait_for("the field of the password", lambda: any(
-            n.get_name() == "Password" and n.get_state_set().contains(Atspi.StateType.FOCUSED) for n in walk(app)))
-        type_text("azul")
-        press("alt+v")
-        type_text("azul")
-        press("Return")
-        wait_for("the encrypted file", encrypted)
-        check(f"a document of Desk {name} takes a password, and its file is encrypted ({row})", process.poll() is None)
-    finally:
-        process.kill()
-        process.wait()
-
-
 def moves(work, name, path, edit, title):
     """Move To takes the file of a document to another folder, and the
     document keeps saving it there; one never saved is saved (SF-13
@@ -269,12 +236,6 @@ def main():
     try:
         for row in APPS:
             life_of_a_file(work, row)
-        presentation = work / "Plain.odp"
-        with zipfile.ZipFile(presentation, "w") as package:
-            for part, data in FOREIGN_ODP.items():
-                package.writestr(part, data)
-        takes_a_password("Slides", presentation, "S028")
-        takes_a_password("Writer", Path(shutil.copy(PLAIN, work)), "W026")
         moves(work, "Tables", work / "Journey.ods", "add-sheet", "T200")
         moves(work, "Slides", work / "Journey.odp", "new-slide", "S201")
         letter = work / "Letter.odt"

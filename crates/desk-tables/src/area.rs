@@ -18,7 +18,7 @@ use desk_model::sheets::Outline;
 use desk_model::{Document, Edit, Editor, ModelError, NodeId};
 use gtk::{gio, glib};
 
-use desk_ui::app_area::{AppArea, Host, Menu, SidebarPage};
+use desk_ui::app_area::{AppArea, DocumentChange, Host, Menu, SidebarPage};
 use desk_ui::geometry;
 use desk_ui::i18n::{n_, tr};
 
@@ -776,17 +776,26 @@ impl SheetsArea {
         let item = selection.item().and_then(|i| sheet.items.get(i));
         let cells = matches!(selection, Selection::Cells { .. });
         let table = item.is_some_and(SheetItem::is_table);
+        // A locked document takes no change, nor Undo and Redo (W027).
+        let free = !self.is_locked();
         for (name, enabled) in [
-            ("undo", self.editor.borrow().undo_name().is_some()),
-            ("redo", self.editor.borrow().redo_name().is_some()),
-            ("delete-sheet", count > 1),
+            ("undo", free && self.editor.borrow().undo_name().is_some()),
+            ("redo", free && self.editor.borrow().redo_name().is_some()),
+            ("add-sheet", free),
+            ("duplicate-sheet", free),
+            ("rename-sheet", free),
+            ("move-sheet", free),
+            ("delete-sheet", free && count > 1),
             ("previous-sheet", current > 0),
             ("next-sheet", current + 1 < count),
-            ("table-add-row-above", cells),
-            ("table-add-row-below", cells),
-            ("table-add-column-before", cells),
-            ("table-add-column-after", cells),
-            ("show-table-name", table),
+            ("insert-table", free),
+            ("delete-item", free),
+            ("move-item", free),
+            ("table-add-row-above", free && cells),
+            ("table-add-row-below", free && cells),
+            ("table-add-column-before", free && cells),
+            ("table-add-column-after", free && cells),
+            ("show-table-name", free && table),
             ("deselect-all", selection != Selection::None),
         ] {
             if let Some(action) = self
@@ -1181,6 +1190,22 @@ impl AppArea for SheetsArea {
     fn mark_changed(&self) {
         self.edited();
         self.refresh();
+    }
+
+    fn edit(&self, name: &str, change: DocumentChange) {
+        self.change(name, |edit, current, selection| {
+            change(edit)?;
+            Ok((current, selection))
+        });
+    }
+
+    fn is_locked(&self) -> bool {
+        self.editor.borrow().document().is_locked()
+    }
+
+    fn set_locked(&self, locked: bool) {
+        self.editor.borrow_mut().set_locked(locked);
+        self.mark_changed();
     }
 
     fn focus(&self) {

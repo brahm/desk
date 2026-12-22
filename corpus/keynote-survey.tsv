@@ -72,8 +72,8 @@ KS-0035	File	Export To > Keynote '09…	-	Out	S174	-	-	-	out	rule	-	D-019; the d
 KS-0036	File	Export To > Keynote X…	-	Out	S200	-	-	-	out	rule	-	New in 16.0, beta (D-047)
 KS-0037	File	Reduce File Size…	-	In	KOBJ-12 KXVI-06 S031	added	C1	-	planned	rule	-	-
 KS-0038	File	Advanced > Change File Type > Single File, Package	-	In	KXVI-07 S026	added	C1	-	planned	rule	-	An ODP is one file; S026 says what is left of the choice when Desk Slides saves
-KS-0039	File	Advanced > Language & Region…	-	In	KXVI-05 S033	added	C1	-	planned	rule	-	-
-KS-0040	File	Set Password… / Change Password…	-	In	KDOC-14 S028	mapped	C1	-	planned	rule	-	-
+KS-0039	File	Advanced > Language & Region…	-	In	KXVI-05 S033	added	C1	Main Menu > Language and Region…	same	test	-	-
+KS-0040	File	Set Password… / Change Password…	-	In	KDOC-14 S028	mapped	C1	Main Menu > Set Password…, Change Password…	same	test	-	-
 KS-0041	File	Change Theme…	-	In	KSLD-09 KMES-21 S021	mapped	S1	-	planned	rule	-	-
 KS-0042	File	Save Theme…	-	In	KDOC-10 KMES-20 S022	mapped	S1	-	planned	rule	-	-
 KS-0043	File	Print…	Cmd-P	In	KEXP-01 S166	mapped	S5	-	planned	rule	-	-
@@ -879,7 +879,7 @@ KS-0842	Reduce File Size	Movie Format: Most Compatible (H.264), High Efficiency 
 KS-0843	Reduce File Size	Movie Quality: 4K, 1080p or Low Quality / Smaller File	-	In	KXVI-06 S031	added	C1	-	planned	rule	-	-
 KS-0844	Reduce File Size	Reduce This File, Cancel and Reduce a Copy	-	In	KOBJ-12 KXVI-06 S031	added	C1	-	planned	rule	-	-
 KS-0845	Language and Region	Language (System at first), Region, and a sample of a date, a time, a number and a currency, with Cancel and OK	-	In	KXVI-05 S033	added	C1	-	planned	rule	-	-
-KS-0846	Set Password	Password, Verify, Password Hint (Recommended), Cancel and Set Password	-	In	KDOC-14 S028	mapped	C1	-	planned	rule	-	-
+KS-0846	Set Password	Password, Verify, Password Hint (Recommended), Cancel and Set Password	-	In	KDOC-14 S028	mapped	C1	Set Password dialog: Password, Verify, Password Hint; Cancel and Set Password	same	test	-	-
 KS-0847	Set Password	Open with Touch ID	-	NA	S028	-	-	-	n/a	rule	-	Touch ID of Apple (D-005)
 KS-0848	Save Theme	The question Create a custom Keynote theme?, with Add to Theme Chooser, Save… and Cancel	-	In	KDOC-10 S022	mapped	S1	-	planned	rule	-	-
 KS-0849	Add Web Video	A field for the address of a video of YouTube or Vimeo, with Cancel and Insert	-	Out	S119	-	-	-	out	rule	-	An online service (D-004)
@@ -963,7 +963,7 @@ KS-0926	Guide: position and style of objects	Add linked objects to make your pre
 KS-0927	Guide: text	Select text; Add text; Copy and paste text	-	In	KTXT-05 KTXT-12 KOBJ-05 S063 S085	mapped	C3	-	planned	rule	-	-
 KS-0928	Guide: text	Use dictation to enter text	-	Out	S077	-	-	-	out	rule	-	-
 KS-0929	Guide: text	Use accents and special characters	-	In	KTXT-12 S076	mapped	C3	-	planned	rule	-	-
-KS-0930	Guide: text	Format a presentation for another language	-	In	KXVI-05 S033	added	C1	-	planned	rule	-	-
+KS-0930	Guide: text	Format a presentation for another language	-	In	KXVI-05 S033	added	C1	Main Menu > Language and Region…	same	test	-	-
 KS-0931	Guide: text	Use phonetic guides	-	In	KXVI-27 S080	added	C3	-	planned	rule	-	-
 KS-0932	Guide: text	Use bidirectional text	-	In	KGNM-08 S080	mapped	C3	-	planned	rule	-	-
 KS-0933	Guide: text	Use vertical text	-	In	KXVI-26 S080	added	C3	-	planned	rule	-	-
@@ -1042,8 +1042,8 @@ KS-1005	Guide: sharing and files	Reduce the presentation file size	-	In	KOBJ-12 
 KS-1006	Guide: sharing and files	Save a large presentation as a package file	-	In	KXVI-07 S026	added	C1	-	planned	rule	-	-
 KS-1007	Guide: sharing and files	Restore an earlier version of a presentation	-	In	KDOC-08 S025	mapped	C1	-	planned	rule	-	-
 KS-1008	Guide: sharing and files	Move a presentation	-	In	KXVI-04 S201	added	C1	-	planned	rule	-	-
-KS-1009	Guide: sharing and files	Password-protect a presentation	-	In	KDOC-14 S028	mapped	C1	-	planned	rule	-	-
-KS-1010	Guide: sharing and files	Lock a presentation	-	In	KDOC-12 S029	mapped	C1	-	planned	rule	-	-
+KS-1009	Guide: sharing and files	Password-protect a presentation	-	In	KDOC-14 S028	mapped	C1	Main Menu > Set Password…, Change Password…	same	test	-	-
+KS-1010	Guide: sharing and files	Lock a presentation	-	In	KDOC-12 S029	mapped	C1	Main Menu > Lock Document, with a banner and Unlock	same	test	-	-
 KS-1011	Guide: sharing and files	Keyboard shortcuts	-	In	KINT-17 KGNM-11 S152	mapped	S4	-	planned	rule	-	Each shortcut is a row of the keyboard shortcuts, read in the list of 15.4
 KS-1012	Guide: 16.0 against 15.4	The text of the topics that were not downloaded when the survey closed, compared with 15.4 sentence by sentence	-	In	KINT-18 S001	mapped	B1	-	same	rule	-	Compared on 20 December 2026 through the search index of the guide on help.apple.com, which Apple does not limit: 146 of the 178 topics of 16.0 have the words of 15.4, and the 18 of the other 31 that are not of the subscription were downloaded whole and compared sentence by sentence. What is new is the assistant, MCP, the Keynote Interchange Format and the videos of the Content Hub, all out of scope (D-004, D-046, D-047), and Send a Copy, already in the survey (KS-0815, KS-0816)
 KS-1013	Keys: General	Start dictation	Fn-D	Out	S077	-	-	-	out	rule	-	-
@@ -1391,7 +1391,7 @@ KS-1354	Only in Keynote '09	The Format bar under the toolbar, which changes with
 KS-1355	Only in Keynote '09	View > New Inspector, and the ten panes of the Inspector window: Document, Slide, Build, Text, Graphic, Metrics, Table, Chart, Hyperlink, QuickTime	-	In	KINT-14 S004	mapped	B1	One Inspector in the window, with Format, Animation and Document	by decision	rule	-	Keynote '09 opens several Inspector windows; Keynote 16.0 and Desk have one pane (D-008)
 KS-1356	Only in Keynote '09	View > Show Media Browser, Show Colors, Show Fonts, Show Adjust Image, as windows of their own	-	In	KINT-15 S006 S007 S008	mapped	B1	The Media button and the pop-ups of the Inspector	by decision	rule	-	In Keynote 16.0 the Media button and the Image tab hold them
 KS-1357	Only in Keynote '09	The Build Order drawer of the Build inspector, opened with More Options: the columns #, Object and Build	-	In	KCMP-05 S005 S140	mapped	S3	-	planned	rule	-	In Keynote 16.0 Build Order is a window of its own, and in Desk a place of the Animation level (S005)
-KS-1358	Only in Keynote '09	Document inspector > Spotlight: Author, Title, Keywords, Comments	-	In	KDOC-11 S030	mapped	C1	-	planned	rule	-	Not in Keynote 16.0; from the inventory of Keynote '09 on the Lion VM (14 November) and kept (D-002)
+KS-1358	Only in Keynote '09	Document inspector > Spotlight: Author, Title, Keywords, Comments	-	In	KDOC-11 S030	mapped	C1	Document Info, in Search Commands: Title, Author, Keywords and Comments	same	test	-	Not in Keynote 16.0; from the inventory of Keynote '09 on the Lion VM (14 November) and kept (D-002); In a dialog of its own (D-096)
 KS-1359	Only in Keynote '09	Preferences > General > Saving: Back up previous version; Include preview in document by default; Save new documents as packages	-	In	KDOC-07 KDOC-08 S023 S026	mapped	C1	-	planned	rule	-	Keynote 16.0 saves by itself and keeps versions; File > Advanced > Change File Type chooses the package
 KS-1360	Only in Keynote '09	Preferences > General > Saving: Copy theme images into document	-	In	KDOC-07 S027	mapped	S1	-	planned	rule	-	Keynote 16.0 has Copy audio and movies into document alone
 KS-1361	Only in Keynote '09	Preferences > General > Font Preview: Show font preview in Format Bar font menu	-	In	KINT-13 KTXT-02 S064	mapped	C3	-	planned	rule	-	Not a setting of Keynote 16.0, whose font menu always shows each font in its own face

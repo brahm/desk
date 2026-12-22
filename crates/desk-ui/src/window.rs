@@ -1754,6 +1754,7 @@ impl DocumentWindow {
             self.stack.set_visible_child_name("document");
             self.open_inspector();
         }
+        self.show_lock();
         self.refresh();
         area.focus();
     }
@@ -2121,7 +2122,7 @@ impl DocumentWindow {
                 self.route().has_file() && (modified || self.opened_kept.get()),
             ),
             ("versions", self.route().has_file()),
-            ("properties", path.is_some()),
+            ("properties", free && self.held().is_some()),
         ] {
             self.enable(action, enabled);
         }
@@ -2161,9 +2162,8 @@ impl DocumentWindow {
         let protected = self.protection.borrow().is_some();
         self.enable("set-password", saves && !protected);
         self.enable("change-password", saves && protected);
-        let locked = editor.as_ref().is_some_and(TextEditor::is_locked);
-        // Only text is locked yet.
-        self.enable("lock-document", saves && editor.is_some());
+        let locked = self.is_locked();
+        self.enable("lock-document", saves);
         self.enable("unlock-document", saves && locked);
         if locked {
             self.enable("undo", false);
@@ -2403,17 +2403,22 @@ impl DocumentWindow {
 
     /// Locks the document against editing, or unlocks it (W027).
     fn set_locked(&self, locked: bool) {
-        let Some(editor) = self.editor() else { return };
-        if editor.is_locked() != locked {
-            editor.set_locked(locked);
+        let Some(held) = self.held() else { return };
+        if self.is_locked() != locked {
+            held.set_locked(locked);
         }
         self.show_lock();
+    }
+
+    /// Whether the document is locked against editing (W027).
+    fn is_locked(&self) -> bool {
+        self.held().is_some_and(|d| d.is_locked())
     }
 
     /// Shows whether the document is locked: the banner, and Lock in the
     /// main menu (W027).
     fn show_lock(&self) {
-        let locked = self.editor().is_some_and(|e| e.is_locked());
+        let locked = self.is_locked();
         self.lock_banner.set_revealed(locked);
         formatting::set_state(&self.actions, "lock-document", locked.to_variant());
     }
@@ -4561,9 +4566,14 @@ impl DocumentWindow {
             ("duplicate", |this| this.duplicate()),
             ("revert", Self::revert),
             ("properties", |this| {
-                if let Some(path) = this.path.borrow().as_deref() {
-                    crate::properties::show(&this.window(), path);
-                }
+                let Some(held) = this.held() else { return };
+                let document = held.document();
+                let change = move |metadata| {
+                    let set = move |edit: &mut desk_model::Edit| edit.set_metadata(metadata);
+                    held.edit("Change Document Info", Box::new(set));
+                };
+                let path = this.path.borrow().clone();
+                crate::properties::show(&this.window(), &document, path.as_deref(), change);
             }),
             ("language-region", |this| {
                 if let Some(editor) = this.editor() {
@@ -7754,6 +7764,27 @@ impl Held {
         match self {
             Self::Text(editor) => editor.document(),
             Self::Area(area) => area.document(),
+        }
+    }
+
+    fn edit(&self, name: &str, change: crate::app_area::DocumentChange) {
+        match self {
+            Self::Text(editor) => editor.edit_document(name, change),
+            Self::Area(area) => area.edit(name, change),
+        }
+    }
+
+    fn is_locked(&self) -> bool {
+        match self {
+            Self::Text(editor) => editor.is_locked(),
+            Self::Area(area) => area.is_locked(),
+        }
+    }
+
+    fn set_locked(&self, locked: bool) {
+        match self {
+            Self::Text(editor) => editor.set_locked(locked),
+            Self::Area(area) => area.set_locked(locked),
         }
     }
 

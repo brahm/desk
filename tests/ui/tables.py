@@ -558,10 +558,10 @@ def opens_and_saves():
                 return False
 
         wait_for("the encrypted file", encrypted)
-        check("a spreadsheet takes a password, and its file is encrypted with it (SF-13 AC-9)", enabled("change-password"))
+        check("a spreadsheet takes a password, and its file is encrypted with it (T028, SF-17 AC-1)", enabled("change-password"))
         # The copy is the tab of the window from here on.
         activate("duplicate")
-        wait_for("the copy", lambda: not enabled("properties"))
+        wait_for("the copy, which has no file", lambda: not enabled("versions"))
         check("the copy of a spreadsheet with a password has it too (W026, DOC-14)", enabled("change-password"))
     finally:
         if tables.poll() is None:

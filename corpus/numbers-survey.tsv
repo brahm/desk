@@ -66,7 +66,7 @@ NS-0032	File	Save as Template…	-	In	NDOC-12 NMOD-08 T025	mapped	C1	-	planned	r
 NS-0033	File	Reduce File Size…	-	In	NOBJ-09 T031	mapped	C1	-	planned	rule	-	With no media the alert says the size cannot be reduced
 NS-0034	File	Advanced > Change File Type > Single File, Package	-	In	NDOC-07 T027	mapped	C1	-	planned	rule	-	An ODS is one file; T027 says what is left of the choice when Desk Tables saves
 NS-0035	File	Advanced > Language & Region…	-	In	NXVI-04 T149	added	C3	-	planned	rule	-	-
-NS-0036	File	Set Password… / Change Password…	-	In	NDOC-06 T028	mapped	C1	-	planned	rule	-	-
+NS-0036	File	Set Password… / Change Password…	-	In	NDOC-06 T028	mapped	C1	Main Menu > Set Password…, Change Password…	same	test	-	-
 NS-0037	File	Print…	Cmd-P	In	NINT-05 NIMP-01 NIMP-07 T035	mapped	T5	-	planned	rule	-	Opens the print view, with Print Setup at the right
 NS-0038	File	Print Without Preview…	Option-Cmd-P	In	NIMP-07 T035	mapped	T5	-	planned	rule	-	Opens the print dialog of the system at once, without the print view of Numbers
 NS-0039	Edit	Undo	Cmd-Z	In	NDOC-08 T019	mapped	B1	Context menu > Undo (Ctrl+Z), with the name of the change	same	test	-	-
@@ -1291,7 +1291,7 @@ NS-1220	Find & Replace	A floating window: the gear menu (Find; Find & Replace; W
 NS-1221	Find & Replace	In replace mode: the Replace field, Replace All, Replace & Find, Replace	-	In	NOBJ-08 T173	mapped	C3	-	planned	rule	-	The Find button of the header bar and Sidebar > Search Results are there and inactive
 NS-1222	Find & Replace	The search looks in the text shown in tables, text boxes, shapes and comments of all the sheets; it finds the result of a formula and not the formula	-	In	NOBJ-08 NFOR-15 T112 T173	mapped	T2 C3	-	planned	rule	-	From the guide. NFOR-15 has the option Formulas Only of Numbers '09, which T112 keeps (D-002); 16.0 does not search inside a formula
 NS-1223	Find & Replace	The magnifying glass of the Find field shows and clears the recent searches	-	In	NOBJ-08 T173	mapped	C3	-	planned	rule	-	From the guide
-NS-1224	File dialogs	Set Password…: Password, Verify, Password Hint (Recommended), Cancel, Set Password	-	In	NDOC-06 T028	mapped	C1	-	planned	rule	-	-
+NS-1224	File dialogs	Set Password…: Password, Verify, Password Hint (Recommended), Cancel, Set Password	-	In	NDOC-06 T028	mapped	C1	Set Password dialog: Password, Verify, Password Hint; Cancel and Set Password	same	test	-	-
 NS-1225	File dialogs	Set Password…: Open with Touch ID	-	NA	T028	-	-	-	n/a	rule	-	Hardware of Apple (D-005)
 NS-1226	File dialogs	Save as Template…: Add to Template Chooser, Save…, Cancel	-	In	NDOC-12 NMOD-08 T025	mapped	C1	-	planned	rule	-	-
 NS-1227	File dialogs	Advanced > Language & Region…: Language menu, Region menu, a sample of date, time, number and currency, Cancel, OK	-	In	NXVI-04 T149	added	C3	-	planned	rule	-	-
@@ -1446,8 +1446,8 @@ NS-1372	Guide: review and files	Reduce the spreadsheet file size	-	In	NXVI-05 T0
 NS-1373	Guide: review and files	Save a large spreadsheet as a package file	-	In	NDOC-07 T027	mapped	C1	-	planned	rule	-	-
 NS-1374	Guide: review and files	Restore an earlier version of a spreadsheet	-	In	NDOC-10 T024	mapped	C1	-	planned	rule	-	-
 NS-1375	Guide: review and files	Move a spreadsheet	-	In	NXVI-03 T200	added	C1	-	planned	rule	-	-
-NS-1376	Guide: review and files	Lock a spreadsheet	-	In	NDOC-09 T029	mapped	C1	-	planned	rule	-	From the guide: the lock is in the menu of the title of the window, which was not opened
-NS-1377	Guide: review and files	Password-protect a spreadsheet	-	In	NDOC-06 T028	mapped	C1	-	planned	rule	-	-
+NS-1376	Guide: review and files	Lock a spreadsheet	-	In	NDOC-09 T029	mapped	C1	Main Menu > Lock Document, with a banner and Unlock	same	test	-	From the guide: the lock is in the menu of the title of the window, which was not opened
+NS-1377	Guide: review and files	Password-protect a spreadsheet	-	In	NDOC-06 T028	mapped	C1	Main Menu > Set Password…, Change Password…	same	test	-	-
 NS-1378	Guide: review and files	Create and manage custom templates	-	In	NDOC-12 NMOD-08 T025	mapped	C1	-	planned	rule	-	-
 NS-1379	Guide: review and files	Keyboard shortcuts; Keyboard shortcut symbols	-	In	NINT-16 T001	mapped	C1	-	planned	rule	-	The 290 lines of the topic are the rows Keys of this survey
 NS-1380	Keys: General	Start dictation	Fn-D	Out	T150	-	-	-	out	rule	-	-
@@ -1744,7 +1744,7 @@ NS-1670	Only in Numbers '09	The Format bar under the toolbar, with a cell: font,
 NS-1671	Only in Numbers '09	The Format bar with a text box or a shape: font, B I U, alignment, line spacing, columns, Stroke, Fill, Opacity, Shadow, Reflection	-	In	NINT-08 T003	mapped	B1	The Text and Style tabs of the Inspector	by decision	rule	-	Not in Numbers 16.0; one Inspector in Desk (D-008)
 NS-1672	Only in Numbers '09	The Format bar with a chart or a series: the type, Chart Options, X Axis, Y Axis, font, stroke, Fill, Chart Colors…; Series Options, Order, Stroke, Fill, Opacity, Shadow	-	In	NINT-08 T003	mapped	B1	The Chart tabs of the Inspector	by decision	rule	-	Not in Numbers 16.0; one Inspector in Desk (D-008)
 NS-1673	Only in Numbers '09	The formula bar under the Format bar, with the references as coloured tokens; while editing, the Format bar has fx, Cancel, Accept, Formula Text Size and the buttons of line break and tab	-	In	NINT-10 NFOR-06 T004	mapped	T2	The formula bar under the header bar, with the cell in focus, the Function button and the content	by decision	rule	-	Numbers 16.0 has no formula bar; Desk keeps it (D-002), and it has no Formula Text Size and no buttons of line break and tab
-NS-1674	Only in Numbers '09	The Document inspector: Printer Setup (Format For, Paper Size); Spotlight (Author, Title, Keywords, Comments); Require password to open	-	In	NDOC-13 NDOC-06 T030	mapped	C1	-	planned	rule	-	Not in Numbers 16.0; read in Numbers '09 on the Lion VM and kept (D-002)
+NS-1674	Only in Numbers '09	The Document inspector: Printer Setup (Format For, Paper Size); Spotlight (Author, Title, Keywords, Comments); Require password to open	-	In	NDOC-13 NDOC-06 T030	mapped	C1	-	planned	rule	-	Not in Numbers 16.0; read in Numbers '09 on the Lion VM and kept (D-002); Document Info has the information of the document (D-096) and Set Password the password; Printer Setup comes with part 12 of C1
 NS-1675	Only in Numbers '09	Address Book: a card dragged to the sheet makes a table with a header row and a row for the card; Last name, First name, Phone and Email show, and 61 more columns are hidden, 65 in all	-	In	NCON-01 NCON-03 T034	mapped	T5	-	planned	rule	-	Not in Numbers 16.0; no menu and no preference of Numbers '09 names it; in Desk the contacts are those of GNOME (D-005)
 NS-1676	Only in Numbers '09	Address Book: a card dropped on a table that exists, a group and a vCard file	-	In	NCON-02 NCON-04 T034	mapped	T5	-	planned	rule	-	Not in Numbers 16.0. Read on the Lion VM on 17 December with two made-up contacts and a group of the two. The seven rows under this one say what each drop did
 NS-1754	Only in Numbers '09	Address Book: a card dropped on a table whose header names match its fields fills a row of that table, by the names of the headers in any order; a column that matches no field stays empty	-	In	NCON-02 T034	mapped	T5	-	planned	rule	-	Not in Numbers 16.0. Read on the Lion VM on 17 December: the email goes in as a link, and the same card dropped again makes another row
