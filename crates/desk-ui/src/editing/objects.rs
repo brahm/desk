@@ -462,13 +462,18 @@ pub(super) struct Snaps {
 impl Snaps {
     pub fn new(layout: &DocumentLayout, page: usize, moving: &[NodeId]) -> Self {
         use Target::{Edge, Middle};
-        let width = layout.setup.width.to_pt() as f32;
-        let height = layout.setup.height.to_pt() as f32;
-        let mut across = vec![(0.0, Edge), (width / 2.0, Middle), (width, Edge)];
-        let mut down = vec![(0.0, Edge), (height / 2.0, Middle), (height, Edge)];
+        let mut across = Vec::new();
+        let mut down = Vec::new();
+        let (mut width, mut height) = (0.0, 0.0);
         if let Some(page) = layout.pages.get(page) {
-            across.extend([(page.margins.0, Edge), (width - page.margins.1, Edge)]);
-            down.extend([(page.body.0, Edge), (page.body.1, Edge)]);
+            (width, height) = layout.size_of(page);
+            // A sheet has no edges of its own: only what is on it counts.
+            if page.size.is_none() {
+                across.extend([(0.0, Edge), (width / 2.0, Middle), (width, Edge)]);
+                down.extend([(0.0, Edge), (height / 2.0, Middle), (height, Edge)]);
+                across.extend([(page.margins.0, Edge), (width - page.margins.1, Edge)]);
+                down.extend([(page.body.0, Edge), (page.body.1, Edge)]);
+            }
             for other in page
                 .objects
                 .iter()
@@ -711,6 +716,18 @@ fn placed_object(original: &PlacedObject, from_page: usize, placement: &Placemen
         set_line_shape(&mut changed, shape);
     }
     changed
+}
+
+/// The frame of an object of a size in the middle of a box, given by its
+/// left, top, right and bottom, and never past the top or the left of the
+/// page.
+fn centered_in((x0, y0, x1, y1): (f64, f64, f64, f64), (w, h): (f64, f64)) -> Frame {
+    Frame::from_pt(
+        ((x0 + x1 - w) / 2.0).max(0.0),
+        ((y0 + y1 - h) / 2.0).max(0.0),
+        w,
+        h,
+    )
 }
 
 /// A shape to save to My Shapes: its outline, the size of its frame in
@@ -1303,7 +1320,7 @@ impl TextEditor {
                             y: Length::from_pt(f64::from(y)),
                             ..f
                         };
-                        edit.float_object(id, Anchor::Page(page as u32), frame)?;
+                        edit.float_object(id, edit.document().anchor_on(page), frame)?;
                     }
                     None => {}
                 }
@@ -1950,13 +1967,6 @@ impl TextEditor {
     /// user saved.
     fn insert_new_object(&self, shape: NewShape, outline: Option<(Shape, (f64, f64), bool)>) {
         let page = self.view.current_page().unwrap_or(0);
-        let (width, height) = {
-            let state = self.state.borrow();
-            (
-                state.layout.setup.width.to_pt(),
-                state.layout.setup.height.to_pt(),
-            )
-        };
         let (w, h) = match (shape, &outline) {
             (_, Some((_, size, _))) => *size,
             (NewShape::Line, None) => (100.0, 0.0),
@@ -1974,7 +1984,17 @@ impl TextEditor {
         } else {
             (w, h)
         };
-        let frame = Frame::from_pt((width - w) / 2.0, (height - h) / 2.0, w, h);
+        let frame = match self.sheet_in_sight() {
+            Some(sight) => centered_in(sight, (w, h)),
+            None => {
+                let state = self.state.borrow();
+                let setup = &state.layout.setup;
+                centered_in(
+                    (0.0, 0.0, setup.width.to_pt(), setup.height.to_pt()),
+                    (w, h),
+                )
+            }
+        };
         let name = match shape {
             NewShape::TextBox => "Insert Text Box",
             _ => "Insert Shape",
@@ -2015,7 +2035,7 @@ impl TextEditor {
                     .into(),
             };
             let mut object = Object::new(id, kind, frame);
-            object.anchor = Anchor::Page(page as u32);
+            object.anchor = edit.document().anchor_on(page);
             // The default style of its kind (MOD-04).
             if !edit.document().give_default_style(&mut object) {
                 object.style = default_style(&object.kind);
@@ -2054,14 +2074,35 @@ impl TextEditor {
         self.after_change(selection);
     }
 
+    /// The part in sight of the sheet of a spreadsheet: its left, top,
+    /// right and bottom, in points. None in the other documents.
+    fn sheet_in_sight(&self) -> Option<(f64, f64, f64, f64)> {
+        self.is_spreadsheet()
+            .then(|| self.view.in_sight())
+            .flatten()
+            .map(|(x0, y0, x1, y1)| (x0.max(0.0), y0.max(0.0), x1, y1))
+    }
+
     /// Where an object of a size goes: centered on `at`, a point of a
     /// page, or in the middle of the page shown; as large as it is, or
-    /// smaller to fit within the margins.
+    /// smaller to fit within the margins. On a sheet, which has no edges,
+    /// it goes in the middle of the part in sight, and fits in it.
     pub(super) fn placed_frame(
         &self,
         size: impl Fn((f64, f64)) -> (f64, f64),
         at: Option<(usize, f64, f64)>,
     ) -> (usize, Frame) {
+        if let Some(sight) = self.sheet_in_sight() {
+            let (x0, y0, x1, y1) = sight;
+            let (w, h) = size(((x1 - x0).max(36.0), (y1 - y0).max(36.0)));
+            return match at {
+                Some((page, x, y)) => (page, centered_in((x, y, x, y), (w, h))),
+                None => (
+                    self.view.current_page().unwrap_or(0),
+                    centered_in(sight, (w, h)),
+                ),
+            };
+        }
         let state = self.state.borrow();
         let setup = &state.layout.setup;
         let (width, height) = (setup.width.to_pt(), setup.height.to_pt());
@@ -2108,7 +2149,7 @@ impl TextEditor {
         let result = self.state.borrow_mut().editor.edit("Insert Image", |edit| {
             let id = edit.new_id();
             let mut object = Object::new(id, ObjectKind::Image(picture), frame);
-            object.anchor = Anchor::Page(page as u32);
+            object.anchor = edit.document().anchor_on(page);
             // The default image style (MOD-07).
             edit.document().give_default_style(&mut object);
             edit.add_object(object)?;

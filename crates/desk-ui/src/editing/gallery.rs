@@ -9,7 +9,7 @@
 use std::sync::Arc;
 
 use desk_layout::PlacedObject;
-use desk_model::{Anchor, Edit, Gallery, ModelError, NodeId, Object, ObjectKind, Picture};
+use desk_model::{Edit, Gallery, ModelError, NodeId, Object, ObjectKind, Picture};
 use gtk::gio;
 
 use super::TextEditor;
@@ -67,7 +67,7 @@ impl TextEditor {
                 let id = edit.new_id();
                 let mut object =
                     Object::new(id, ObjectKind::Gallery(Arc::new(Gallery::default())), frame);
-                object.anchor = Anchor::Page(page as u32);
+                object.anchor = edit.document().anchor_on(page);
                 edit.add_object(object)?;
                 Ok(id)
             });

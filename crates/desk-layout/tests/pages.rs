@@ -9,8 +9,8 @@ use std::sync::Arc;
 
 use desk_layout::{DocumentLayout, paginate, paginate_texts, paginate_texts_spaced};
 use desk_model::{
-    CharFormat, Columns, Document, LINE_BREAK, Layout, Length, PageSetup, ParaFormat, Section,
-    SectionStart, Start,
+    CharFormat, Columns, Document, Editor, LINE_BREAK, Layout, Length, PageSetup, ParaFormat,
+    Section, SectionStart, Start,
 };
 use desk_text::{ParagraphText, TextSystem};
 
@@ -2193,4 +2193,33 @@ fn b_055_many_balanced_sections_take_time_in_step_with_their_count() {
     assert!(more > pages * 3, "{pages} {more}");
     eprintln!("{short:?} {long:?}");
     assert!(long < short * 8, "{short:?} {long:?}");
+}
+
+/// Each sheet of a spreadsheet is a page as large as what is on it, with
+/// its own objects (AC-12 of docs/specs/B-170-one-surface.md).
+#[test]
+fn t172_a_sheet_is_as_large_as_what_is_on_it() {
+    let mut editor = Editor::new(Document::new_spreadsheet("Sheet", "Table"));
+    let second = editor
+        .edit("Add", |edit| {
+            let sheet = edit.add_sheet(None, "Sheet", "Table")?;
+            let id = edit.new_id();
+            let mut shape = desk_model::Object::new(
+                id,
+                desk_model::Shape::Rectangle.into(),
+                desk_model::Frame::from_pt(1500.0, 40.0, 100.0, 50.0),
+            );
+            shape.anchor = edit.document().anchor_on(1);
+            edit.add_object(shape)?;
+            Ok(sheet)
+        })
+        .unwrap();
+    let document = editor.document();
+    assert_eq!(document.anchor_on(1), desk_model::Anchor::Sheet(second));
+    let layout = paginate(document, &mut TextSystem::new());
+    let on: Vec<usize> = layout.pages.iter().map(|p| p.objects.len()).collect();
+    assert_eq!(on, [1, 2]);
+    // The table of the Blank template ends 13 inches from its corner.
+    assert_eq!(layout.size_of(&layout.pages[0]).0, 36.0 + 13.0 * 72.0);
+    assert_eq!(layout.size_of(&layout.pages[1]).0, 1600.0);
 }

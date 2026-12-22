@@ -21,7 +21,10 @@ impl TextEditor {
     }
 
     fn can_convert(&self) -> bool {
-        !self.is_presentation() && !self.is_locked() && !self.editing_page_templates()
+        !self.is_presentation()
+            && !self.is_spreadsheet()
+            && !self.is_locked()
+            && !self.editing_page_templates()
     }
 
     /// Convert to Page Layout (W017): the text of the body goes, with the

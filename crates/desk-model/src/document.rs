@@ -766,13 +766,16 @@ impl Document {
     /// The flow of the pages: those of a document of Desk Writer, or the
     /// pages that the slides of a presentation are drawn on.
     pub(crate) fn flow(&self) -> &PagedFlow {
-        // A document of sheets has no pages: what reads them sees an
-        // empty flow, of one empty paragraph and no objects.
+        // A document of sheets has no pages and no body text: what reads
+        // them sees an empty flow, of one empty paragraph and no objects.
         static NO_PAGES: std::sync::LazyLock<PagedFlow> = std::sync::LazyLock::new(|| {
             let id = NodeId::new(u64::MAX).expect("not zero");
             let style = StyleId::new(u64::MAX).expect("not zero");
             PagedFlow {
-                page: PageSetup::default(),
+                page: PageSetup {
+                    layout_pages: Some(0),
+                    ..PageSetup::default()
+                },
                 body: TextFlow::new(Paragraph::new(id, style)),
                 margins: HeadersFooters::default(),
                 section_margins: imbl::OrdMap::new(),

@@ -54,7 +54,7 @@ impl TextEditor {
     /// Whether the document has page templates: a page layout document,
     /// not a presentation.
     pub fn has_page_templates(&self) -> bool {
-        self.is_page_layout() && !self.is_presentation()
+        self.is_page_layout() && !self.is_presentation() && !self.is_spreadsheet()
     }
 
     /// The names of the page templates of the document, in order.

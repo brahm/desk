@@ -59,6 +59,7 @@ mod printing;
 mod screen;
 mod sections;
 mod shape_controls;
+mod sheets;
 mod slider_drag;
 mod slides;
 mod speech;
@@ -864,8 +865,8 @@ impl TextEditor {
                 merge_preview: None,
             })),
         };
-        // A presentation opened in the place of another starts at its first
-        // slide.
+        // A presentation or a spreadsheet opened in the place of another
+        // starts at its first slide or sheet.
         view.set_alone(false);
         this.show_pages();
         this.update_squiggles();
@@ -1518,7 +1519,7 @@ impl TextEditor {
             // Nothing left of the visit: Undo goes on in the body.
             self.leave_story(None);
         }
-        let slides = self.slides_drawn();
+        let surfaces = self.surfaces_drawn();
         let restored = {
             let mut state = self.state.borrow_mut();
             match state.editor.undo() {
@@ -1534,7 +1535,7 @@ impl TextEditor {
         };
         if let Some(selection) = restored {
             self.after_change(selection);
-            self.show_changed_slide(&slides);
+            self.show_changed_surface(&surfaces);
         }
     }
 
@@ -1547,7 +1548,7 @@ impl TextEditor {
         if self.story().is_some() && self.state.borrow().redo.is_empty() {
             self.leave_story(None);
         }
-        let slides = self.slides_drawn();
+        let surfaces = self.surfaces_drawn();
         let restored = {
             let mut state = self.state.borrow_mut();
             match state.editor.redo() {
@@ -1563,7 +1564,7 @@ impl TextEditor {
         };
         if let Some(selection) = restored {
             self.after_change(selection);
-            self.show_changed_slide(&slides);
+            self.show_changed_surface(&surfaces);
         }
     }
 
@@ -3452,7 +3453,11 @@ impl TextEditor {
             )
         };
         self.view.set_book(self.facing_pages());
-        self.view.set_alone(self.is_presentation());
+        if self.is_spreadsheet() {
+            self.view.set_sheets();
+        } else {
+            self.view.set_alone(self.is_presentation());
+        }
         self.view.set_pages(pages);
         self.view.set_invisibles(invisibles);
         self.show_comment_marks();

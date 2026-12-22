@@ -2,13 +2,15 @@
 
 Part 2 of [phase C2](../phases/C2.md). The canvas shows one page list, one
 slide or one sheet, as the container of the document says, and no shared
-code asks which app is running (D-058, D-059). This page covers the slide.
-The sheet joins it in the next pull request, with criteria of its own here.
+code asks which app is running (D-058, D-059). It is built in three pull
+requests: the slide, the sheet in the shared editor, and Desk Tables on it.
 
 ## Goal
 
 Desk Slides shows the slide chosen, and no other, as Keynote 16.0 does.
-What acts on "the slide" then acts on the one the person sees.
+What acts on "the slide" then acts on the one the person sees. Desk Tables
+shows a sheet with the same canvas and the same editor, so that every
+object, command and pane of the other apps works on it (part 3 of C2).
 
 ## Acceptance criteria
 
@@ -47,8 +49,41 @@ The zoom (B-222):
 - AC-11. The zoom floats over the slide, above the presenter notes, as
   every mockup of Desk Slides draws it.
 
+The sheet in the shared editor (B-170):
+
+- AC-12. The canvas of a spreadsheet shows one sheet, white up to the
+  edges of the view. What is on it starts at the top left, with the room
+  that the reference tabs take. The other sheets are not drawn and take no
+  click.
+- AC-13. A sheet is as large as what is on it. An object moved past its
+  right or lower edge makes it grow, and the view scrolls to all of it.
+- AC-14. A new object, a table, a chart and what is pasted go on the sheet
+  shown: in the middle of the part in sight, and never past the top or the
+  left of the sheet. An object selected on another sheet shows its sheet.
+- AC-15. Undo and Redo show the sheet that they changed.
+
+Desk Tables on the shared editor (B-170):
+
+- AC-16. The tables and the charts of a sheet are drawn with the text, the
+  formats and the style that the document gives them, by the code that
+  draws them in Desk Writer.
+- AC-17. A click selects a cell, and Shift and a click a range. The
+  arrows, Tab and Return move the cell in focus, Shift and the arrows make
+  a range, and Escape selects the table and then nothing. A command that a
+  phase has not built yet stays off.
+- AC-18. The table whose cells are selected shows its reference tabs, the
+  letters of its columns and the numbers of its rows, with those of the
+  range lit (NTAB-07).
+- AC-19. The formula bar, the sidebar, the Inspector and the count of the
+  cells follow the selection, as they do today.
+- AC-20. A screen reader hears the name of the sheet, and the name and the
+  size of the table selected.
+- AC-21. `crates/desk-tables` has no canvas of its own.
+
 ## Out of this item
 
+- The object buttons, the Insert menu and the object panes of Desk Tables
+  are part 3 of C2.
 - The rows of the keyboard in the navigator (Up, Down, Return, Tab) are
   phase S1 (KS-1295 to KS-1307).
 - The masters in the navigator are phase S1 (D-071).
@@ -59,6 +94,11 @@ The zoom (B-222):
   `editing/slides.rs`. AC-4 holds because the area is as tall as one slide.
 - AC-2, AC-3, AC-5, AC-6, AC-7 and AC-10: `tests/ui/slides.py`, at the
   zoom in which three slides fit.
+- AC-12 to AC-15: the unit tests of `editing/sheets.rs`,
+  `t172_a_sheet_is_as_large_as_what_is_on_it` in the layout, and
+  `t172_a_sheet_starts_at_the_corner_of_the_area`.
+- AC-16 to AC-21: `tests/ui` with Desk Tables, and a capture of the window
+  beside mockup `tables/01-window`.
 - AC-5 and AC-11: a capture of the window beside mockup
   `slides/50-sidebar-navigator`.
 
