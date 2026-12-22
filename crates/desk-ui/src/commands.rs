@@ -102,6 +102,10 @@ pub struct State {
     pub images: usize,
     /// The masked images among them.
     pub masked: usize,
+    /// The movies and the sounds among them.
+    pub media: usize,
+    /// The text of a text box or of a shape is being edited.
+    pub box_text: bool,
     /// The objects among them that can be flipped: not charts, tables,
     /// image galleries or sounds.
     pub flippable: usize,
@@ -152,6 +156,12 @@ pub struct State {
 pub enum When {
     /// Text or objects are selected: Cut and Copy.
     Selection,
+    /// A text box is selected, or the text of one or of a shape is being
+    /// edited: Define as Text Placeholder.
+    TextPlaceholder,
+    /// Images, movies or sounds and nothing else are selected: Define as
+    /// Media Placeholder.
+    MediaPlaceholder,
     /// Text is selected: the case commands, Highlight, the links.
     Text,
     /// The cursor is in text: the breaks, the fields, the notes.
@@ -251,6 +261,10 @@ impl When {
     pub fn holds(self, state: &State) -> bool {
         match self {
             When::Selection => state.text || state.objects > 0,
+            When::TextPlaceholder => state.text_box || state.box_text,
+            When::MediaPlaceholder => {
+                state.objects > 0 && state.images + state.media == state.objects
+            }
             When::Text => state.text,
             When::InText => state.in_text,
             When::Anchor => state.in_text || (state.objects == 1 && state.tables == 0),
@@ -1022,6 +1036,24 @@ pub const SHARED: &[Command] = &[
     )
     .label(n_("U_nlock"))
     .when(When::Locked),
+    // Format > Advanced of iWork, which Desk has as the Placeholder row of
+    // the Arrange tab too. Each takes its own mark away when it is there.
+    Command::run(
+        "win.define-text-placeholder",
+        n_("Define as text placeholder"),
+        &["<Control><Shift><Alt>t"],
+        Objects,
+        Nothing,
+    )
+    .when(When::TextPlaceholder),
+    Command::run(
+        "win.define-media-placeholder",
+        n_("Define as media placeholder"),
+        &["<Control><Shift><Alt>i"],
+        Objects,
+        Nothing,
+    )
+    .when(When::MediaPlaceholder),
     Command::keys(
         n_("Nudge the selected objects"),
         &["Left", "Right", "Up", "Down"],
@@ -2166,6 +2198,7 @@ mod tests {
             "Send to Back" => "send-to-back",
             "Flip Horizontally" => "flip-horizontal",
             "Flip Vertically" => "flip-vertical",
+            "Define as Media Placeholder" => "define-media-placeholder",
             "Lock" => "lock",
             "Unlock" => "unlock",
             "Group" => "group",
@@ -2232,6 +2265,28 @@ mod tests {
             assert!(!rules[action].holds(&shape), "{action} with a shape");
             assert!(rules[action].holds(&cell), "{action} in a cell");
         }
+    }
+
+    #[test]
+    fn b170_ac35_a_placeholder_is_a_text_box_the_text_of_a_shape_or_media_alone() {
+        let state = |change: fn(&mut State)| {
+            let mut state = State::default();
+            change(&mut state);
+            (
+                When::TextPlaceholder.holds(&state),
+                When::MediaPlaceholder.holds(&state),
+            )
+        };
+        assert_eq!(state(|_| {}), (false, false));
+        assert_eq!(state(|s| s.text_box = true), (true, false));
+        assert_eq!(state(|s| s.box_text = true), (true, false));
+        assert_eq!(state(|s| (s.objects, s.images) = (1, 1)), (false, true));
+        assert_eq!(
+            state(|s| (s.objects, s.images, s.media) = (3, 1, 2)),
+            (false, true)
+        );
+        // A shape among the media.
+        assert_eq!(state(|s| (s.objects, s.images) = (2, 1)), (false, false));
     }
 
     #[test]

@@ -8,7 +8,7 @@
 use std::collections::{HashMap, HashSet};
 use std::sync::Arc;
 
-use crate::document::Document;
+use crate::document::{Container, Document, PagedFlow};
 use crate::error::ModelError;
 use crate::header::MarginPlace;
 use crate::id::NodeId;
@@ -296,9 +296,16 @@ impl Document {
 
     /// The same document with other paragraphs in its body, to edit the
     /// text of a story with the tools of the body. With no paragraphs, it
-    /// keeps its body.
+    /// keeps its body. A document of sheets has no body, so its copy is of
+    /// the text alone, with the objects of the sheets.
     pub fn with_body(&self, paragraphs: Vec<Paragraph>) -> Document {
         let mut document = self.clone();
+        if let Container::Sheets(sheets) = &self.container {
+            document.container = Container::Pages(PagedFlow {
+                objects: sheets.objects.clone(),
+                ..self.flow().clone()
+            });
+        }
         let mut paragraphs = paragraphs.into_iter();
         if let Some(first) = paragraphs.next() {
             let mut flow = TextFlow::new(first);
@@ -533,6 +540,52 @@ mod tests {
     use crate::find::Query;
     use crate::header::{MarginKind, MarginPages};
     use crate::text::Position;
+
+    #[test]
+    fn t140_the_text_of_a_box_on_a_sheet_is_formatted_and_kept() {
+        // A document of sheets has no body, and the copy that the text is
+        // edited in has one.
+        let mut document = Document::new_spreadsheet("Sheet", "Table");
+        let sheet = document.sheets().unwrap().iter().next().unwrap().id;
+        let single = crate::LineStyle::Single;
+        let struck = crate::CharAttrs {
+            strikethrough: Some(single),
+            ..crate::CharAttrs::default()
+        };
+        let (story, _) = document
+            .transact("Text Box", |edit| {
+                let style = edit.document().styles().default_paragraph();
+                let paragraph = Paragraph::from_runs(
+                    edit.new_id(),
+                    style,
+                    crate::ParaAttrs::default(),
+                    [crate::Run::new("Total")],
+                )?;
+                let id = edit.new_id();
+                let frame = crate::Frame::from_pt(300.0, 700.0, 100.0, 40.0);
+                let mut object = Object::new(id, crate::Shape::Rectangle.into(), frame);
+                object.anchor = crate::Anchor::Sheet(sheet);
+                object.text = Some(TextBox::in_shape(vec![paragraph].into()));
+                edit.add_object(object)?;
+                Ok(Story::TextBox(id))
+            })
+            .unwrap();
+        document
+            .transact("Strikethrough", |edit| {
+                edit.format_whole_story(story, |edit, from, to| {
+                    edit.set_character_attrs(from, to, &struck)
+                })
+            })
+            .unwrap();
+        let text = document.story_paragraphs(story);
+        assert_eq!(text[0].text(), "Total");
+        assert!(
+            text[0]
+                .runs()
+                .all(|r| r.attrs.strikethrough == Some(single))
+        );
+        assert!(document.sheets().is_some());
+    }
 
     #[test]
     fn obj_13_the_text_tab_formats_all_the_text_of_a_shape() {

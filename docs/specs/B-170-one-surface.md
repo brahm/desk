@@ -112,13 +112,30 @@ The objects on a sheet (B-234):
   other table of the sheet has.
 - AC-31. A screen reader hears the object that was just inserted, pasted
   or deleted, and not the one selected before.
+- AC-32. Every kind of object on a sheet or on a slide comes back from its
+  file as it was: a shape, an image, a movie, a sound, a 3D object, an
+  equation, a gallery and a drawing, with the marks of a placeholder.
+- AC-33. The text of a box or a shape on a sheet is typed and formatted as
+  on a page, with the settings of Auto-Correction: smart quotes and dashes,
+  fractions, suffixes, links and the table of replacements.
+- AC-34. A drag on a sheet shows its place in the ruler units, and the
+  guides in their color, as the settings of the Rulers page say.
+- AC-35. Define as Text Placeholder is on for a text box, and for the text
+  of a shape while it is typed. Define as Media Placeholder is on for
+  images, movies and sounds. Their keys are Ctrl+Shift+Alt+T and
+  Ctrl+Shift+Alt+I, and each takes its mark away when used again (B-254).
+- AC-36. The Media button opens the Media Browser in Desk Tables, and what
+  is chosen goes on the sheet, selected and with the focus of the keyboard
+  (B-036).
+- AC-37. A 3D object and a freehand drawing work on a sheet and on a slide
+  as on a page.
 
 ## Out of this item
 
 - The kinds of lines and of connection lines (B-124) are part 5 of C2, and
   the rest of each object pane is in parts 4 to 9.
-- The media browser of Desk Tables (B-036), the placeholders (B-254) and
-  the settings of the objects (B-145) are the next pull request of part 3.
+- A word of the body as a text placeholder, which Pages 16.0 has, is phase
+  W7 (B-275).
 - The rows of the keyboard in the navigator (Up, Down, Return, Tab) are
   phase S1 (KS-1295 to KS-1307).
 - The masters in the navigator are phase S1 (D-071).
@@ -153,6 +170,15 @@ The objects on a sheet (B-234):
   `editing/sheets.rs` and `editing/slides.rs`.
 - AC-29: `t172_the_commands_a_sheet_lacks_are_off`.
 - AC-30: `ntab_09_a_copy_of_a_table_takes_a_free_name` in the model.
+- AC-32: `t163_t164_every_kind_of_object_comes_back_on_a_sheet_and_on_a_slide`
+  in the filters.
+- AC-33 and AC-34: the unit tests of `editing/sheets.rs`, and
+  `t140_the_text_of_a_box_on_a_sheet_is_formatted_and_kept` in the model.
+- AC-35: the unit tests of `commands.rs` and `editing/page_templates.rs`,
+  and `tests/ui/tables.py`.
+- AC-36: `tests/ui/tables.py`.
+- AC-37: the unit tests of `editing/drawing.rs` and `editing/model3d.rs`,
+  which run on a page, a sheet and a slide.
 - AC-5 and AC-11: a capture of the window beside mockup
   `slides/50-sidebar-navigator`.
 

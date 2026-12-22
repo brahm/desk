@@ -498,6 +498,25 @@ impl DocumentView {
         self.area.queue_draw();
     }
 
+    /// The words next to the pointer in a drag, how many guides show, and
+    /// whether they are drawn on a page in a color.
+    #[cfg(test)]
+    pub(crate) fn drag_marks(&self, page: usize, color: (u8, u8, u8)) -> (String, usize, bool) {
+        let rect = self.page_rect(page).unwrap();
+        let scale = self.scale();
+        let state = self.state.borrow();
+        let (width, height) = (2000, 2000);
+        let format = gtk::cairo::Format::ARgb32;
+        let mut surface = gtk::cairo::ImageSurface::create(format, width, height).unwrap();
+        let cr = gtk::cairo::Context::new(&surface).unwrap();
+        draw_objects(&cr, &state, page, &rect, scale);
+        drop(cr);
+        let wanted = [color.2, color.1, color.0, 255];
+        let drawn = surface.data().unwrap().as_chunks::<4>().0.contains(&wanted);
+        let label = state.drag_label.as_ref().map(|l| l.text.clone());
+        (label.unwrap_or_default(), state.guides.len(), drawn)
+    }
+
     /// Sets the selected objects and the guides drawn over the pages.
     pub fn set_object_marks(&self, objects: Vec<ObjectMark>, guides: Vec<Guide>) {
         {

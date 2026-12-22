@@ -4350,6 +4350,61 @@ paragraph, and objects on a second page.
 
 ### 2026-12-22
 
+#### Desk Tables has every object, with its menus and panes (#532)
+
+Desk Tables puts every object of the other two apps on a sheet: shapes, lines, text boxes, images, movies, sounds, charts, equations, galleries and drawings. The buttons of the header bar, their popovers, the Format pane, the context menus and the keys are those of the shared window. Before, it had buttons, a menu and a pane of its own, and most of them were off.
+
+- Insert has the entries of mockup `tables/61-menu-insert`, but for Web Video, which is out of scope as an online service (D-004).
+- The Table button opens the table styles, as in Desk Writer.
+- Cut, Copy, Paste, Duplicate, the order, the alignment and the groups work on a sheet. A pasted or duplicated table takes a name that is free on its sheet.
+- Delete Row and Delete Column work in the context menu of the cells.
+- Alt and an arrow add as many rows or columns as are selected, as in the other apps. Desk Tables added one.
+- What a sheet has no use for, such as a page break, is off.
+
+Three defects of the shared editor are fixed for the three apps:
+
+- Select All took the objects of every slide or sheet, and Delete then removed them all. It takes those of the one in view now.
+- The context menu of cells never opened: that of the objects showed in its place, since the table of the cells counts as selected.
+- A screen reader did not hear an object that was just inserted, pasted or deleted.
+
+This is the second pull request of part 3 of C2.
+
+##### Inventory rows and decisions
+
+- B-170, with the new criteria AC-24 to AC-31. The row closes at the end of part 3.
+- B-234 is done.
+- The survey of Numbers: the rows of the Insert menu, of the table styles and of the context menus are updated. One row leaves B-136, and one leaves B-137.
+- D-004 keeps Web Video out, though mockups `tables/61` and `tables/95` draw it.
+
+##### Decisions assumed
+
+- None is new. The size of a new table, 10 rows by 5 columns, is that of Numbers and was there before.
+
+##### How it was tested
+
+- The interface tests of tables, slides, the Inspector, narrow windows, shortcuts, settings, windows, files, the sidebar, the passwords and the rows pass here. The CI runs all of them.
+- `tests/ui/tables.py` now puts a shape, a text box and a chart on a sheet, reads their panes, and copies, pastes, duplicates and deletes them.
+- Select All and the choice of the context menu have unit tests that failed first.
+- Captures of the window, the Insert menu, the popovers and the context menus were read beside the approved mockups.
+- The unit tests of the crates changed, clippy, the documentation and the checks of the kit pass.
+- `tests/ui/writer.py` cannot end on this machine. The CI runs it.
+
+##### Risk of merging
+
+Medium. The commands and panes of the objects now act on sheets, which they did not before. The change removes more code than it adds, and the tests of the other two apps pass as they were, but for the test of the context menu, which stated the defect.
+
+##### Left undone
+
+- Line with one or two arrowheads, and the curved and angled connection lines, are part 5 of C2 (B-124).
+- The rest of the popovers of Chart and Shape that the mockups draw, and of each object pane, is in parts 4 to 9 of C2.
+- The rows of the survey of Numbers for each object pane are checked in the part of C2 that builds that pane.
+- The third pull request of part 3 has the Media Browser of Desk Tables (B-036), the placeholders (B-254), the nine settings (B-145) and the objects read back from an ODS file. It also corrects a defect found after this one was written: a text box on a sheet does not keep what is typed in it yet.
+- Comments on a sheet stay off until T092, phase C3. The kinds of tables of Numbers with other headers, and the keys that delete rows and columns, stay in B-136.
+
+##### Records updated
+
+`docs/specs/B-170-one-surface.md`, the backlog (B-136, B-137, B-234), the survey of Numbers, the 39 translations of the new labels, and the records of the pull request before.
+
 #### The window has the document of Desk Tables too (#531)
 
 The shared window has the document and the editor of a spreadsheet, as it has those of a text and of a presentation. Before, Desk Tables made its own and had Undo, the zoom, Duplicate and the context menu of its own beside those of the window. What Desk Tables gives the window now is only what a sheet alone has: the bars around the canvas, the pages of the sidebar, the panes and the commands of the sheets.

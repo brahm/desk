@@ -90,7 +90,6 @@ phase starts.
 | B-261 | 166 rows of the survey of Pages 16.0 judged by reading the code | Desk Writer running, in the phase of the function of each | W7 |
 | B-172 | 37 items of Desk Writer with code that no row of the survey cites | A test that cites the item, or Pages 16.0 on the Mac when the item has a control there | W7 |
 | B-142, B-156 | 22 rows of the window that Numbers and Keynote 16.0 mark the same by presence alone | Desk Tables and Desk Slides running, once they share the window | C1 |
-| B-145 | 9 settings of Desk Tables that wait for text boxes and objects | Desk Tables running | C2 |
 | B-002, B-144 | The text and object features of Desk Slides, and 4 rows of Desk Tables that wait for comments and spelling | The two apps running | C3 |
 | B-143 | 115 rows of Numbers 16.0 marked the same by presence alone, most of them functions | Desk Tables running, each function against the result Numbers gives on the Mac | C4 |
 

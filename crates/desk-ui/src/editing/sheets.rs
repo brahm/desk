@@ -404,6 +404,94 @@ mod tests {
         });
     }
 
+    /// AC-33 of docs/specs/B-170-one-surface.md, and the settings of
+    /// NS-0662, NS-0665, NS-0666, NS-0667 and NS-0669.
+    #[test]
+    fn t154_t136_t143_t144_t145_the_text_of_a_box_on_a_sheet_takes_the_settings() {
+        crate::with_gtk(|| {
+            let typed = |on: bool| {
+                let (_, editor, _) = three_sheets();
+                let change = |p: &mut crate::preferences::Preferences| {
+                    p.smart_quotes = on;
+                    p.detect_links = on;
+                    p.autocorrect.ordinals = on;
+                    p.autocorrect.fractions = on;
+                    p.autocorrect.replace = on;
+                };
+                crate::preferences::with_changed(change, || {
+                    editor.insert_shape(NewShape::TextBox);
+                    for c in "\"a\" -- 1/2 1st (c) www.gnome.org ".chars() {
+                        editor.replace_selection("Typing", &c.to_string());
+                    }
+                });
+                let story = editor.story().unwrap();
+                editor.leave_story(None);
+                let text = editor.document().story_paragraphs(story).remove(0);
+                let runs = || text.runs();
+                let linked = runs().any(|r| r.attrs.link.is_some());
+                let raised = runs().any(|r| r.attrs.baseline.is_some());
+                (text.text(), linked, raised)
+            };
+            let plain = "\"a\" -- 1/2 1st (c) www.gnome.org ";
+            assert_eq!(typed(false), (plain.to_owned(), false, false));
+            let set = "“a” — ½ 1st © www.gnome.org ";
+            assert_eq!(typed(true), (set.to_owned(), true, true));
+        });
+    }
+
+    /// AC-34 of docs/specs/B-170-one-surface.md, and the settings of
+    /// NS-0651, NS-0652, NS-0653 and NS-0654.
+    #[test]
+    fn t171_a_drag_on_a_sheet_shows_its_guides_and_its_place() {
+        use crate::preferences::{Preferences, Units, with_changed};
+        crate::with_gtk(|| {
+            let red = desk_model::Rgba::rgb(200, 0, 0);
+            // A square at (300, 700), moved to where its middle is that of
+            // another, and its left side with it.
+            let marks = |change: fn(&mut Preferences)| {
+                let (view, editor, _) = three_sheets();
+                view.set_guide_color(red);
+                for x in [300.0, 600.0] {
+                    editor.insert_shape(NewShape::Rectangle);
+                    let id = editor.selected_objects()[0];
+                    editor.change_objects("Move", &[id], |object, _| {
+                        object.frame = desk_model::Frame::from_pt(x, 700.0, 100.0, 100.0);
+                    });
+                }
+                let none = gtk::gdk::ModifierType::empty();
+                let at = |x: f64, y: f64| view.to_area(0, x, y).unwrap();
+                let (x, y) = at(650.0, 750.0);
+                assert!(editor.press_object(1, x, y, none));
+                let (x, y) = at(350.0, 900.0);
+                with_changed(change, || editor.drag_objects(x, y, none));
+                view.drag_marks(0, (200, 0, 0))
+            };
+            let points: fn(&mut Preferences) = |p| {
+                p.units = Units::Points;
+                p.guides_at_center = true;
+                p.guides_at_edges = false;
+                p.show_size_and_position = true;
+            };
+            assert_eq!(
+                marks(points),
+                ("x: 300.0 pt  y: 850.0 pt".to_owned(), 1, true)
+            );
+            let (label, ..) = marks(|p| p.units = Units::Inches);
+            assert!(label.starts_with("x: 4.17 in"), "{label}");
+            let (label, guides, drawn) = marks(|p| {
+                p.show_size_and_position = false;
+                p.guides_at_center = false;
+                p.guides_at_edges = false;
+            });
+            assert_eq!((label.as_str(), guides, drawn), ("", 0, false));
+            let (_, guides, _) = marks(|p| {
+                p.guides_at_center = false;
+                p.guides_at_edges = true;
+            });
+            assert!(guides >= 1);
+        });
+    }
+
     /// AC-15 of docs/specs/B-170-one-surface.md.
     #[test]
     fn t172_undo_shows_the_sheet_it_changed() {

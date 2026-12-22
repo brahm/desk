@@ -220,11 +220,39 @@ def selected(app, sheet):
         return None
 
 
+def double_click(node):
+    """Clicks a widget of the window twice, in its middle."""
+    window = subprocess.run(
+        ["xdotool", "search", "--onlyvisible", "--class", "desk-tables"], capture_output=True, text=True, check=True
+    ).stdout.split()[0]
+    box = Atspi.Component.get_extents(node, Atspi.CoordType.WINDOW)
+    x, y = box.x + box.width // 2, box.y + box.height // 2
+    subprocess.run(
+        ["xdotool", "mousemove", "--sync", "--window", window, str(x), str(y), "click", "--repeat", "2", "1"], check=True
+    )
+
+
+def text_of(app, sheet):
+    """The text that is edited on a sheet, or nothing while Desk Tables is
+    too busy to answer."""
+    try:
+        area = next(n for n in walk(app) if n.get_role() == Atspi.Role.TEXT and n.get_name() == sheet and showing(n))
+        return Atspi.Text.get_text(area, 0, Atspi.Text.get_character_count(area))
+    except (StopIteration, GLib.GError):
+        return None
+
+
 def main():
     # The buttons of the window are those of GNOME, Close alone.
     gtk = Path(os.environ["XDG_CONFIG_HOME"]) / "gtk-4.0"
     gtk.mkdir(parents=True, exist_ok=True)
     (gtk / "settings.ini").write_text("[Settings]\ngtk-decoration-layout=appmenu:close\n")
+    # The Media Browser reads the folder of the pictures of the user.
+    pictures = tempfile.TemporaryDirectory()
+    photo = Path(pictures.name) / "browsed.jpg"
+    photo.write_bytes((ROOT / "crates" / "desk-render" / "tests" / "two-colors.jpg").read_bytes())
+    dirs = Path(os.environ["XDG_CONFIG_HOME"]) / "user-dirs.dirs"
+    dirs.write_text(f'XDG_PICTURES_DIR="{pictures.name}"\n')
     # What GTK warns of, read once the windows have closed.
     errors = tempfile.TemporaryFile()
     tables = subprocess.Popen([str(TABLES)], stderr=errors)
@@ -468,6 +496,28 @@ def main():
         wait_for("the copies", lambda: (selected(app, sheet) or "").endswith(count))
         press("ctrl+shift+a", "ctrl+z", "ctrl+z", "ctrl+z")
         check("Copy, Paste, Duplicate and Select All work on the objects of a sheet (B-170 AC-28)", True)
+        # A text box takes what is typed, and is made a placeholder
+        # (T026, B-170 AC-33 and AC-35).
+        activate("insert-text-box")
+        wait_for("the text of the box", lambda: (selected(app, sheet) or "").startswith("Text Box"))
+        type_text('"Total" -- ')
+        wait_for("the words in the box", lambda: "“Total” —" in (text_of(app, sheet) or ""))
+        check("the text of a box on a sheet is typed, with smart quotes and dashes (NS-0667)", True)
+        press("Escape")
+        wait_for("the box selected", lambda: (selected(app, sheet) or "").startswith("Text Box"))
+        check("a text box can be a text placeholder", enabled("define-text-placeholder"))
+        check("and not a media placeholder", not enabled("define-media-placeholder"))
+        press("ctrl+shift+alt+t")
+        press("Delete")
+
+        # The Media Browser puts a picture on the sheet (INT-14, B-170 AC-36).
+        activate("media-browser")
+        cell = wait_for("the photograph in the Media Browser", lambda: showing_named(app, "browsed.jpg"))
+        double_click(cell)
+        wait_for("the photograph on the sheet", lambda: (selected(app, sheet) or "").startswith("Image"))
+        check("a photograph of the Media Browser goes on the sheet (T011, B-036)", True)
+        check("an image can be a media placeholder", enabled("define-media-placeholder"))
+        press("Delete")
         check("Comment waits for its phase (B-169)", not enabled("insert-comment"))
 
         # The pages of the sidebar and their shortcuts.

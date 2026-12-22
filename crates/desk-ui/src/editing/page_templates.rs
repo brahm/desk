@@ -269,6 +269,24 @@ impl TextEditor {
         });
     }
 
+    /// Makes the selected objects, or the one whose text is being edited,
+    /// placeholders of a kind, or plain objects again when all of them are.
+    pub fn toggle_placeholder(&self, kind: PlaceholderKind) {
+        if let Some(desk_model::Story::TextBox(id)) = self.story() {
+            self.leave_story(None);
+            self.select_objects(vec![id]);
+        }
+        let there = {
+            let state = self.state.borrow();
+            let objects = state.editor.document().objects();
+            state.objects.iter().all(|&id| {
+                let placeholder = objects.get(id).and_then(|o| o.placeholder.as_ref());
+                placeholder.is_some_and(|p| p.kind == kind)
+            })
+        };
+        self.set_placeholder_kind((!there).then_some(kind));
+    }
+
     /// Makes the selected objects that can hold it placeholders of a
     /// kind, each keeping its tag, or plain objects: Define as
     /// Placeholder Text and Define as Media Placeholder. Text goes in
@@ -407,6 +425,21 @@ mod tests {
                 placeholder.map(|p| (p.kind, p.tag.as_deref().map(str::to_owned))),
                 Some((PlaceholderKind::Text, Some("picture".to_owned())))
             );
+
+            // The command takes its own mark away, and gives it again to
+            // the shape whose text is being edited (B-254).
+            let kind = |editor: &TextEditor| {
+                let document = editor.document();
+                let placeholder = document.objects().get(id).unwrap().placeholder.clone();
+                placeholder.map(|p| p.kind)
+            };
+            editor.toggle_placeholder(PlaceholderKind::Text);
+            assert_eq!(kind(&editor), None);
+            editor.enter_story(desk_model::Story::TextBox(id), 0, None);
+            editor.toggle_placeholder(PlaceholderKind::Text);
+            assert_eq!(kind(&editor), Some(PlaceholderKind::Text));
+            assert_eq!(editor.selected_objects(), [id]);
+            editor.set_placeholder_tag("picture");
 
             editor.create_page_template("  Photo  ");
             assert_eq!(

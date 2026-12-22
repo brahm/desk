@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Desk Tables has every object, with its menus and panes (#532)
 * The window has the document of Desk Tables too (#531)
 * Desk Tables draws and edits with the shared editor (#530)
 * The shared editor shows and edits a sheet (#529)

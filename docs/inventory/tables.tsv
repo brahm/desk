@@ -11,7 +11,7 @@ T007	3.1 Window, menus and panes	Styles pane (sidebar)	Different	15.4	D-001	In	M
 T008	3.1 Window, menus and panes	Instant calculations	Different	15.4	D-001	In	Partial	the window changes (D-008)	T2	Calculations in the bottom bar (NGNM-13); choosing the functions is missing and the cells have no values yet
 T009	3.1 Window, menus and panes	Reorganize	Different	15.4	D-001	In	Missing	the window changes (D-008)	T3	Organize (sort, filter) in a sidebar (phase 5)
 T010	3.1 Window, menus and panes	Function Browser	Different	15.4	D-001	In	Started	the window changes (D-008)	C4	The Function Browser exists in Writer; opening it on typing \"=\" in Tables is missing
-T011	3.1 Window, menus and panes	Media Browser 🌐💲 (in 15)	Different	15.4	D-001	In	Started	the window changes (D-008)	C2	The Media popover exists in Writer; it is missing in the Tables window (NINT-14)
+T011	3.1 Window, menus and panes	Media Browser 🌐💲 (in 15)	Different	15.4	D-001	In	Done	-	C2	The Media button opens the Media Browser of Desk Writer, and Music, Photos and Movies go on the sheet (NINT-14)
 T012	3.1 Window, menus and panes	Colors / Fonts window	Different	15.4	D-001	In	Started	the window changes (D-008)	C3	Fonts and colors popovers of Writer; connecting them to Tables is missing
 T013	3.1 Window, menus and panes	Document Warnings window	Different	15.4	D-001	In	Done	-	C1	Document Warnings lists what a file of another program lost, with each picture by its name and the reason, and the fonts the system lacks, each with Replace; behind the banner of Desk Writer (NINT-15, SF-17 AC-6 and AC-7)
 T014	3.1 Window, menus and panes	Zoom	Different (place)	15.4	D-001	In	Done	the zoom menu has no 10%, which Numbers 16.0 has (B-136)	B1	Zoom (NINT-04)
@@ -26,7 +26,7 @@ T022	3.2 Spreadsheets, templates and files	Save	Different	15.4	D-001	In	Done	-	C
 T023	3.2 Spreadsheets, templates and files	Rename from the window title	Only 15	15.4	D-001	In	Done	-	C1	Rename with a click on the title, or from the main menu
 T024	3.2 Spreadsheets, templates and files	Earlier versions	Different	15.4	D-001	In	Done	-	C1	Browse Versions in the main menu: restore a version or open it as a copy; Revert to Last Opened
 T025	3.2 Spreadsheets, templates and files	Save as template	Different	15.4	D-001	In	Done	-	C1	File > Save as Template adds an OTS template to My Templates of the chooser, or saves it as a file (SF-13 AC-13)
-T026	3.2 Spreadsheets, templates and files	Template authoring	Different	15.4, plus what the '09 did	D-001, D-003	In	Missing	-	C2	Define as Text Placeholder and Define as Media Placeholder, on the shapes and the images of a sheet (B-254)
+T026	3.2 Spreadsheets, templates and files	Template authoring	Different	15.4, plus what the '09 did	D-001, D-003	In	Done	-	C2	Define as Text Placeholder and Define as Media Placeholder on what is on a sheet, kept in the file
 T027	3.2 Spreadsheets, templates and files	Package vs single file	Different	15.4	D-001	In	Done	-	C1	A spreadsheet is a single ODS file
 T028	3.2 Spreadsheets, templates and files	Password	Different	15.4	D-001	In	Done	-	C1	Set, change and remove the password to open, with its hint, from the main menu, as in Desk Writer; the file opens again only with it (SF-17 AC-1)
 T029	3.2 Spreadsheets, templates and files	Lock spreadsheet	Different	15.4	D-001	In	Done	-	C1	Lock Document and Unlock, kept in the file; the commands that change the spreadsheet are off while it is locked (SF-17 AC-2)
@@ -163,8 +163,8 @@ T159	3.10 Objects: images, shapes, media	AI for images 🤖🌐💲	Only 15	15.4
 T160	3.10 Objects: images, shapes, media	Shapes 🤖💲 (in 15)	Different	15.4	D-001	In	Started	the window changes (D-008)	C2	Shapes and pen of Writer; library and combining are missing
 T161	3.10 Objects: images, shapes, media	Edit points and curves	Equal	Equal in both	-	In	Started	the window changes (D-008)	C2	Edit points of Writer
 T162	3.10 Objects: images, shapes, media	Lines and connections	Equal	Equal in both	-	In	Started	the window changes (D-008)	C2	Connections of Writer
-T163	3.10 Objects: images, shapes, media	3D objects (USDZ)	Only 15	15.4	D-001	In	Missing	the window changes (D-008)	C2	3D objects
-T164	3.10 Objects: images, shapes, media	Drawings (Apple Pencil)	Only 15	15.4	D-001	In	Missing	the window changes (D-008)	C2	Freehand drawing
+T163	3.10 Objects: images, shapes, media	3D objects (USDZ)	Only 15	15.4	D-001	In	Done	-	C2	A 3D object on a sheet, turned by its handle and played, as in Desk Writer
+T164	3.10 Objects: images, shapes, media	Drawings (Apple Pencil)	Only 15	15.4	D-001	In	Done	-	C2	Freehand drawing on a sheet, with the tools of Desk Writer
 T165	3.10 Objects: images, shapes, media	Sound and video	Different	15.4	D-001	In	Started	the window changes (D-008)	C2	Sound and movie of Writer; recording and trimming are missing
 T166	3.10 Objects: images, shapes, media	Borders, picture frames, shadow, reflection, opacity	Equal	Equal in both	-	In	Started	the window changes (D-008)	C2	Object effects of Writer
 T167	3.10 Objects: images, shapes, media	Fill	Different	15.4	D-001	In	Started	the window changes (D-008)	C2	Fill of Writer

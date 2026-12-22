@@ -254,8 +254,8 @@ NS-0220	Format	Remove Link	-	In	NOBJ-06 T154	mapped	C3	-	planned	rule	-	-
 NS-0221	Format	Phonetic Guide Text…	-	In	NXVI-64 T148	added	C3	-	planned	rule	-	Run on 17 December with Japanese among the languages of the system, on the text of a cell: a popover with a field that holds the reading proposed, a list of four readings (hiragana, katakana, the text itself and one in what looks like bopomofo) and Remove Phonetic Guide Text. The guide shows in small type over the text
 NS-0222	Format	Remove Phonetic Guide Text	-	In	NXVI-64 T148	added	C3	-	planned	rule	-	-
 NS-0223	Format	Advanced > Create Table Style	-	In	NEST-06 T068	mapped	C4	-	planned	rule	-	-
-NS-0224	Format	Advanced > Define as Text Placeholder	Ctrl-Option-Cmd-T	In	NXVI-80 T026	added	C1	-	planned	rule	-	-
-NS-0225	Format	Advanced > Define as Media Placeholder	Ctrl-Option-Cmd-I	In	NMOD-06 T026	mapped	C1	-	planned	rule	-	-
+NS-0224	Format	Advanced > Define as Text Placeholder	Ctrl-Option-Cmd-T	In	NXVI-80 T026	added	C2	The search of commands, its key, and Arrange > Placeholder	same	test	-	A text box takes it, and the text of a shape while it is typed
+NS-0225	Format	Advanced > Define as Media Placeholder	Ctrl-Option-Cmd-I	In	NMOD-06 T026	mapped	C2	The search of commands, its key, and Arrange > Placeholder	same	test	-	An image, a movie or a sound takes it
 NS-0226	Format	Advanced > Set as Default Text Box Appearance	-	In	NMOD-04 T026 T169	mapped	C1 C2	-	planned	rule	-	-
 NS-0227	Arrange	Bring Forward	Option-Shift-Cmd-F	In	NOBJ-12 T172	mapped	C2	-	planned	rule	-	-
 NS-0228	Arrange	Bring to Front	Shift-Cmd-F	In	NOBJ-12 T172	mapped	C2	-	planned	rule	-	-
@@ -286,8 +286,8 @@ NS-0252	View	Show Content Hub	-	Out	T011 T199	-	-	-	out	rule	-	New in 16.0
 NS-0253	View	Show Sort & Filter Tools	-	In	NTAB-24 T009	mapped	T3	Inspector > Data	moved	screen	B-138	The tabs are there and inactive until phase T3
 NS-0254	View	Show Colors	Shift-Cmd-C	In	NINT-14 T012	mapped	C3	-	planned	rule	-	-
 NS-0255	View	Show Adjust Image	-	In	NOBJ-09 T157	mapped	C2	-	planned	rule	-	-
-NS-0256	View	Show Music Browser	-	In	NINT-14 T011	mapped	C2	-	planned	rule	-	-
-NS-0257	View	Show Photo and Video Browser	-	In	NINT-14 T011	mapped	C2	-	planned	rule	-	-
+NS-0256	View	Show Music Browser	-	In	NINT-14 T011	mapped	C2	Media button > Music	same	test	-	-
+NS-0257	View	Show Photo and Video Browser	-	In	NINT-14 T011	mapped	C2	Media button > Photos, Movies	same	test	-	-
 NS-0258	View	Zoom > Zoom In	Shift-Cmd-.	In	NINT-04 T014	mapped	B1	The + of the zoom control (Ctrl++)	same	test	-	GNOME key (D-022)
 NS-0259	View	Zoom > Zoom Out	Shift-Cmd-,	In	NINT-04 T014	mapped	B1	The − of the zoom control (Ctrl+−)	same	test	-	-
 NS-0260	View	Zoom > Actual Size	Cmd-0	In	NINT-04 T014	mapped	B1	View > Zoom > 100% (Ctrl+0)	same	test	-	-
@@ -340,7 +340,7 @@ NS-0306	Menus: a shape	Format > Font: all its items are active	-	In	NOBJ-03 T133
 NS-0307	Menus: a shape	Format > Text: the four alignments and Increase Indent Level are active; Auto-Align Table Cell is not	-	In	NOBJ-03 T140	mapped	C3	-	planned	rule	-	-
 NS-0308	Menus: a shape	Format > Shapes and Lines: Make Editable, Reset Text and Object Handles and Save to My Shapes are active; Break Apart, the four operations, the three kinds of point and Change Line Type are not	-	In	NOBJ-10 T160 T161	mapped	C2	-	planned	rule	-	-
 NS-0309	Menus: a shape	Format > Image: Mask with Shape alone is active	-	In	NOBJ-09 T155	mapped	C2	-	planned	rule	-	-
-NS-0310	Menus: a shape	Format > Advanced: Create Shape Style is active; the two placeholders and Set as Default Text Box Appearance are not	-	In	NXVI-77 T169	added	C2	-	planned	rule	-	-
+NS-0310	Menus: a shape	Format > Advanced: Create Shape Style is active; the two placeholders and Set as Default Text Box Appearance are not	-	In	NXVI-77 T169	added	C2	-	planned	rule	-	The two placeholders are off for a shape. The two others wait for the styles of objects (T169)
 NS-0311	Menus: two shapes	Arrange: Group becomes active; the six Align Objects items are active; Distribute Objects needs three objects	-	In	NOBJ-12 T171 T172	mapped	C2	-	planned	rule	-	-
 NS-0312	Menus: two shapes	Format: Copy Style is inactive with two objects	-	In	NEST-04 T069	mapped	C4	-	planned	rule	-	-
 NS-0313	Menus: two shapes	Format > Shapes and Lines: Unite, Intersect, Subtract and Exclude Shapes become active	-	In	NXVI-72 T160	added	C2	-	planned	rule	-	-
@@ -350,12 +350,12 @@ NS-0316	Menus: a group	Format > Shapes and Lines: every item is inactive; Copy S
 NS-0317	Menus: text being edited in a shape	Edit: Undo Typing; Cut, Copy, Paste, Paste and Match Style, Delete, Deselect All and Select Parent are active; Duplicate Selection is not	-	In	NOBJ-01 T132	mapped	C3	-	planned	rule	-	-
 NS-0318	Menus: text being edited in a shape	Insert: Line Break, Column Break, Page Number, Page Count, Date & Time and Highlight become active	-	In	NOBJ-05 NVMI-03 NXVI-62 T143 T147	added	C3	-	planned	rule	-	-
 NS-0319	Menus: text being edited in a shape	Format: Add Link (Webpage with Cmd-K, Email, Phone Number, Sheet) and Phonetic Guide Text… are active	-	In	NOBJ-06 NXVI-65 NXVI-64 T148 T154	added	C3	-	planned	rule	-	-
-NS-0320	Menus: text being edited in a shape	Format > Advanced: Define as Text Placeholder and Set as Default Text Box Appearance become active	-	In	NMOD-04 NXVI-80 T026	added	C1	-	planned	rule	-	-
+NS-0320	Menus: text being edited in a shape	Format > Advanced: Define as Text Placeholder and Set as Default Text Box Appearance become active	-	In	NMOD-04 NXVI-80 T026	added	C2	-	planned	rule	-	The text placeholder is on. The appearance of a text box waits for the styles of objects (T169)
 NS-0321	Menus: an image	Arrange: as a shape, with the two Flip items	-	In	NOBJ-12 T172	mapped	C2	-	planned	rule	-	-
 NS-0322	Menus: an image	Format > Image: Edit Mask (Shift-Cmd-M), Mask with Shape and Remove Background are active; Reset Mask and Reset Background wait for a mask or a removed background	-	In	NOBJ-09 T155 T156	mapped	C2	-	planned	rule	-	-
 NS-0323	Menus: an image	Format > Image > Mask with Shape: Rectangle, Rounded Rectangle, Oval, Triangle, Right Triangle, Arrow, Double Arrow, Diamond, Quote Bubble, Callout, Star, Polygon	-	In	NXVI-70 T155	added	C2	-	planned	rule	-	-
 NS-0324	Menus: an image	Format > Movie: Optimize for iPhone and iPad is inactive with an image	-	In	NOBJ-11 T165	mapped	C2	-	planned	rule	-	-
-NS-0325	Menus: an image	Format > Advanced: Create Image Style; Define as Media Placeholder (active)	-	In	NMOD-06 NXVI-77 T026 T169	added	C1 C2	-	planned	rule	-	-
+NS-0325	Menus: an image	Format > Advanced: Create Image Style; Define as Media Placeholder (active)	-	In	NMOD-06 NXVI-77 T026 T169	added	C2	-	planned	rule	-	The media placeholder is on. The style of an image waits for the styles of objects (T169)
 NS-0326	Menus: a connection line	Format > Shapes and Lines: Change Line Type alone is active	-	In	NOBJ-12 T162	mapped	C2	-	planned	rule	-	-
 NS-0327	Menus: a connection line	Format gains the Sheet submenu when the object is on a sheet	-	In	NTAB-04 T039	mapped	done	The context menu of the tab of the sheet (Rename…, Duplicate, Move Left, Move Right, Delete)	moved	screen	B-136	Desk has no Format menu (D-022); Tab Color and Hide are rows of their own
 NS-0328	Menus: a pivot table	Edit, a value cell: Copy, Copy Snapshot, Paste, Paste and Match Style, Duplicate Selection, Select All, Deselect All and Select Parent are active; Cut, Delete, Clear All, Paste Formula Results and Edit Cell as Formula are not	-	In	NGNM-10 NXVI-42 T001 T101	added	C1 T3	-	planned	rule	-	-
@@ -703,10 +703,10 @@ NS-0647	Settings: General	Touch ID: Use Touch ID to open spreadsheets with a pas
 NS-0648	Settings: General	Author: the name used in comments	-	In	NXVI-29 T175	added	C3	Preferences > Comments and Changes > Author	same	presence	B-144	-
 NS-0649	Settings: General	Text Size of comments: 12, 13, 14, 15, 16, 18, 22, 24, 28 points	-	In	NCEL-11 T174	mapped	C3	Preferences > General > Comments and Changes > Text Size	same	test	-	The shared Preferences, as in Desk Writer (D-083)
 NS-0650	Settings: General	External agents (MCP): Allow external assistants to connect, Copy URL, Show Connections	-	In	NXVI-81 T197	added	X1	-	planned	rule	-	The section shows to subscribers of the Apple Creator Studio alone: this Mac does not show it, and the rows of the guide describe it
-NS-0651	Settings: Rulers	Ruler Units: Points, Inches, Centimeters	-	In	NXVI-79 T171	added	C2	Preferences > Rulers > Ruler Units	same	presence	B-145	Desk Tables draws no ruler yet
-NS-0652	Settings: Rulers	Show size and position when moving objects	-	In	NOBJ-12 T171	mapped	C2	Preferences > Objects > Show Size and Position When Moving Objects	same	presence	B-145	-
-NS-0653	Settings: Rulers	Alignment Guides: the colour	-	In	NOBJ-12 T171	mapped	C2	Preferences > Objects > Alignment Guides Color	same	presence	B-145	-
-NS-0654	Settings: Rulers	Show guides at object center; Show guides at object edges	-	In	NOBJ-12 T171	mapped	C2	Preferences > Objects > Show Guides at Object Center, Show Guides at Object Edges	same	presence	B-145	-
+NS-0651	Settings: Rulers	Ruler Units: Points, Inches, Centimeters	-	In	NXVI-79 T171	added	C2	Preferences > Rulers > Ruler Units	same	test	-	The units show in the words of a drag. Desk Tables draws no ruler yet
+NS-0652	Settings: Rulers	Show size and position when moving objects	-	In	NOBJ-12 T171	mapped	C2	Preferences > Objects > Show Size and Position When Moving Objects	same	test	-	-
+NS-0653	Settings: Rulers	Alignment Guides: the colour	-	In	NOBJ-12 T171	mapped	C2	Preferences > Objects > Alignment Guides Color	same	test	-	-
+NS-0654	Settings: Rulers	Show guides at object center; Show guides at object edges	-	In	NOBJ-12 T171	mapped	C2	Preferences > Objects > Show Guides at Object Center, Show Guides at Object Edges	same	test	-	-
 NS-0655	Settings: Rulers	Show guides for relative sizing; Show guides for relative spacing	-	In	NOBJ-12 T171	mapped	C2	-	absent	screen	B-139	No such switches in the Preferences
 NS-0656	Settings: Rulers	Use haptic feedback when snapping to guides	-	NA	-	-	-	-	n/a	rule	-	The trackpad of Apple (D-005)
 NS-0657	Settings: Rulers	Preferences of Desk with no match in Numbers: Show Units as Percentage, Place Origin at Center, Show Vertical Ruler	-	In	NGNM-10 T018	mapped	B1	Preferences > Rulers	differs	screen	B-136	They are of the text ruler of Desk Writer and do nothing in Desk Tables: the dialog is shared
@@ -714,14 +714,14 @@ NS-0658	Settings: Auto-Correction	Spelling: Correct spelling automatically	-	In	
 NS-0659	Settings: Auto-Correction	Spelling: Capitalize words automatically	-	In	NOBJ-07 T177	mapped	C3	Preferences > Auto-Correction > Fix Capitalization	same	presence	B-144	-
 NS-0660	Settings: Auto-Correction	Spelling: Ignored Words…, a sheet with the list of words, + and −	-	In	NOBJ-07 T177	mapped	C3	Preferences > Auto-Correction > Ignored Words, on a subpage with Add a Word and Remove	same	test	-	The shared Preferences, as in Desk Writer
 NS-0661	Settings: Auto-Correction	Formatting: Automatically detect lists	-	In	NOBJ-04 T141	mapped	C3	-	absent	screen	B-139	No such switch in the Preferences
-NS-0662	Settings: Auto-Correction	Formatting: Automatically add links to webpages and emails	-	In	NOBJ-06 T154	mapped	C3	Preferences > Auto-Correction > Detect Email and Web Addresses	same	presence	B-145	-
+NS-0662	Settings: Auto-Correction	Formatting: Automatically add links to webpages and emails	-	In	NOBJ-06 T154	mapped	C3	Preferences > Auto-Correction > Detect Email and Web Addresses	same	test	-	-
 NS-0663	Settings: Auto-Correction	Formatting: Automatically add links to phone numbers	-	In	NXVI-66 T154	added	C3	-	absent	screen	B-139	No such switch (the same gap as in Desk Writer, B-128)
 NS-0664	Settings: Auto-Correction	Formatting: Automatically apply link style	-	In	NOBJ-06 T154	mapped	C3	-	absent	screen	B-139	No such switch (the same gap as in Desk Writer, B-128)
-NS-0665	Settings: Auto-Correction	Formatting: Superscript numerical suffixes	-	In	NOBJ-07 T136	mapped	C3	Preferences > Auto-Correction > Superscript Numerical Suffixes	same	presence	B-145	-
-NS-0666	Settings: Auto-Correction	Formatting: Automatically format fractions	-	In	NOBJ-07 T143	mapped	C3	Preferences > Auto-Correction > Format Fractions Automatically	same	presence	B-145	-
-NS-0667	Settings: Auto-Correction	Formatting: Use smart quotes and dashes	-	In	NOBJ-07 T144	mapped	C3	Preferences > Auto-Correction > Use Smart Quotes and Dashes	same	presence	B-145	-
+NS-0665	Settings: Auto-Correction	Formatting: Superscript numerical suffixes	-	In	NOBJ-07 T136	mapped	C3	Preferences > Auto-Correction > Superscript Numerical Suffixes	same	test	-	-
+NS-0666	Settings: Auto-Correction	Formatting: Automatically format fractions	-	In	NOBJ-07 T143	mapped	C3	Preferences > Auto-Correction > Format Fractions Automatically	same	test	-	-
+NS-0667	Settings: Auto-Correction	Formatting: Use smart quotes and dashes	-	In	NOBJ-07 T144	mapped	C3	Preferences > Auto-Correction > Use Smart Quotes and Dashes	same	test	-	-
 NS-0668	Settings: Auto-Correction	Formatting: Double Quotes menu with eight styles; Single Quotes menu with eight styles	-	In	NOBJ-07 T144	mapped	C3	Preferences > Auto-Correction > Double Quotes, Single Quotes	differs	code	B-139	Desk Writer has six styles for the eight of iWork (B-125); the menus of Desk Tables are the same
-NS-0669	Settings: Auto-Correction	Replacement: Symbol and text substitution, with the table Replace and With, + and −	-	In	NOBJ-07 T145	mapped	C3	Preferences > Auto-Correction > Symbol and Text Substitution	same	presence	B-145	-
+NS-0669	Settings: Auto-Correction	Replacement: Symbol and text substitution, with the table Replace and With, + and −	-	In	NOBJ-07 T145	mapped	C3	Preferences > Auto-Correction > Symbol and Text Substitution	same	test	-	-
 NS-0670	Settings: Auto-Correction	Preferences of Desk with no match in the settings of Numbers: Show Document Warnings, Links to the Web, Include Preview in Document	-	In	NINT-15 NGNM-05 T013 T018	mapped	C1 B1	Preferences > Window	by decision	rule	-	They follow the GNOME rows of the matrix (NGNM-05) and the choices of Desk Writer
 NS-0671	Organize sidebar	Three tabs with a table selected: Categories, Sort, Filter	-	In	NINT-09 NTAB-24 T005 T009	mapped	B1 T3	Inspector > Data, with the tabs Sort, Filter and Categories, all inactive	moved	screen	B-138	A tab of the Inspector in Desk, not a sidebar of its own; the order of the tabs differs
 NS-0672	Organize sidebar	With no table selected: Nothing selected. Select a table to organize.	-	In	NINT-09 T009	mapped	T3	Inspector > Data: Select a table to sort, filter and categorize it.	same	screen	-	-
@@ -1316,7 +1316,7 @@ NS-1242	Guide: basics	Use the assistant	-	Out	T198	-	-	-	out	rule	-	New in 16.0 
 NS-1243	Guide: basics	Intro to images, charts, and other objects	-	In	NOBJ-12 T172	mapped	C2	-	planned	rule	-	-
 NS-1244	Guide: basics	Create a spreadsheet	-	In	NINT-01 NDOC-01 T020	mapped	C1	-	planned	rule	-	-
 NS-1245	Guide: basics	Open or close spreadsheets	-	In	NDOC-04 NDOC-14 T016 T032	mapped	B1 T5	-	planned	rule	-	-
-NS-1246	Guide: basics	Personalize templates	-	In	NMOD-05 NMOD-06 T026	mapped	C1	-	planned	rule	-	-
+NS-1246	Guide: basics	Personalize templates	-	In	NMOD-05 NMOD-06 T026	mapped	T5	-	planned	rule	-	Comes with the templates of Desk Tables (T5)
 NS-1247	Guide: basics	Use sheets	-	In	NTAB-01 NTAB-02 NTAB-03 NTAB-04 T038 T039	mapped	T1 done	-	planned	rule	-	-
 NS-1248	Guide: basics	Undo or redo changes	-	In	NDOC-08 T019	mapped	B1	Ctrl+Z and Shift+Ctrl+Z, with the name of the change in the context menu	same	test	-	-
 NS-1249	Guide: basics	Save your spreadsheet	-	In	NDOC-07 T022	mapped	C1	-	planned	rule	-	-
@@ -1415,7 +1415,7 @@ NS-1341	Guide: objects	Add an image gallery	-	In	NXVI-68 T158	added	C2	-	planned
 NS-1342	Guide: objects	Add and edit a shape; Draw a shape; Add and align text inside a shape	-	In	NOBJ-10 NOBJ-01 T132 T160 T161	mapped	C3 C2	-	planned	rule	-	-
 NS-1343	Guide: objects	Combine or break apart shapes	-	In	NXVI-72 T160	added	C2	-	planned	rule	-	-
 NS-1344	Guide: objects	Save a shape to the shapes library	-	In	NXVI-73 T160	added	C2	-	planned	rule	-	-
-NS-1345	Guide: objects	Add 3D objects	-	In	NXVI-75 T163	added	C2	-	planned	rule	-	-
+NS-1345	Guide: objects	Add 3D objects	-	In	NXVI-75 T163	added	C2	Media button > Choose File…, or Insert > Choose…	same	test	-	-
 NS-1346	Guide: objects	Add lines and arrows	-	In	NOBJ-10 NOBJ-12 T162	mapped	C2	-	planned	rule	-	-
 NS-1347	Guide: objects	Animate, share, or save drawings	-	NA	T164	-	-	-	n/a	rule	-	Drawings come from an iPhone or iPad (D-005); T164 keeps the freehand drawing with the pointer
 NS-1348	Guide: objects	Add video and audio; Edit video and audio	-	In	NOBJ-11 T165	mapped	C2	-	planned	rule	-	-
@@ -1636,7 +1636,7 @@ NS-1562	Keys: Objects	Hide mask controls	Return, Enter, or double-click	In	NOBJ-
 NS-1563	Keys: Objects	Show mask controls	Double-click the masked image	In	NOBJ-09 T155	mapped	C2	-	planned	rule	-	-
 NS-1564	Keys: Objects	Open the shortcut menu for the selected item	Ctrl-click the item	In	NINT-16 T001	mapped	C1	The right button, the Menu key or Shift+F10	same	screen	-	-
 NS-1565	Keys: Objects	Exit text editing and select the object	Cmd-Return	In	NOBJ-01 T132	mapped	C3	-	planned	rule	-	-
-NS-1566	Keys: Objects	Define the object as a media placeholder	Ctrl-Option-Cmd-I	In	NMOD-06 T026	mapped	C1	-	planned	rule	-	-
+NS-1566	Keys: Objects	Define the object as a media placeholder	Ctrl-Option-Cmd-I	In	NMOD-06 T026	mapped	C2	Ctrl+Shift+Alt+I	same	test	-	-
 NS-1567	Keys: Editable shapes	Make a custom shape editable	Double-click the edge of the shape	In	NOBJ-10 T161	mapped	C2	-	planned	rule	-	-
 NS-1568	Keys: Editable shapes	Draw a custom shape with the Pen tool	Option-Shift-Cmd-P	In	NOBJ-10 T161	mapped	C2	-	planned	rule	-	-
 NS-1569	Keys: Editable shapes	Move a point of an editable shape	Drag the point to another location	In	NOBJ-10 T161	mapped	C2	-	planned	rule	-	-

@@ -359,94 +359,99 @@ mod tests {
         Model3d::from_bytes(std::fs::read(path).unwrap()).unwrap()
     }
 
+    /// T163, S104 and AC-37 of docs/specs/B-170-one-surface.md.
     #[test]
-    fn w116_the_handle_of_a_3d_object_turns_it_as_one_change() {
+    fn w116_t163_s104_the_handle_of_a_3d_object_turns_it_as_one_change() {
         crate::with_gtk(|| {
-            let editor = TextEditor::new(
-                &crate::view::DocumentView::new(),
+            // On a page, a sheet and a slide.
+            for document in [
                 desk_model::Document::new_word_processing(),
-            );
-            editor.insert_model(cube(), None);
-            let (id, model) = editor.selected_model().unwrap();
-            assert_eq!((model.yaw, model.pitch), (0, 0));
-            let (page, (hx, hy)) = {
-                let state = editor.state.borrow();
-                let (page, placed) = find(&state.layout, id).unwrap();
-                (page, model_handle(placed).unwrap())
-            };
-            // Away from the handle, the press is the object's.
-            assert!(!editor.press_model_handle(page, hx + 60.0, hy));
-            assert!(editor.press_model_handle(page, hx, hy));
-            let scale = editor.view.scale();
-            let (ox, oy) = editor.view.to_area(page, 0.0, 0.0).unwrap();
-            let at = |dx: f64, dy: f64| {
-                (
-                    ox + (f64::from(hx) * scale) + dx,
-                    oy + (f64::from(hy) * scale) + dy,
-                )
-            };
-            let (x, y) = at(40.0, 0.0);
-            assert!(editor.drag_model(x, y));
-            let (x, y) = at(90.0, -20.0);
-            assert!(editor.drag_model(x, y));
-            // Shown turned on the page, not yet in the document.
-            let shown = |editor: &TextEditor| {
-                let state = editor.state.borrow();
-                find(&state.layout, id)
-                    .unwrap()
-                    .1
-                    .object
-                    .model()
-                    .map(|m| (m.yaw, m.pitch))
-            };
-            assert_eq!(shown(&editor), Some((-4500, -1000)));
-            assert_eq!(editor.selected_model().unwrap().1.yaw, 0);
-            editor.end_model_drag();
-            assert_eq!(
-                editor.selected_model().map(|(_, m)| (m.yaw, m.pitch)),
-                Some((-4500, -1000))
-            );
-            editor.reset_model_rotation();
-            assert_eq!(editor.selected_model().map(|(_, m)| m.yaw), Some(0));
-            editor.undo();
-            editor.undo();
-            assert_eq!(editor.selected_model().map(|(_, m)| m.yaw), Some(0));
-            editor.redo();
-            assert_eq!(editor.selected_model().map(|(_, m)| m.yaw), Some(-4500));
-            // Z-Axis rolls it, and a drag of the handle keeps the roll;
-            // Reset Rotation takes it back too.
-            editor.turn_selected_model("Rotate 3D Object", -4500, -1000, 3000);
-            assert_eq!(
-                editor
+                desk_model::Document::new_spreadsheet("Sheet", "Table"),
+                desk_model::Document::new_presentation(),
+            ] {
+                let editor = TextEditor::new(&crate::view::DocumentView::new(), document);
+                editor.insert_model(cube(), None);
+                let (id, model) = editor.selected_model().unwrap();
+                assert_eq!((model.yaw, model.pitch), (0, 0));
+                let (page, (hx, hy)) = {
+                    let state = editor.state.borrow();
+                    let (page, placed) = find(&state.layout, id).unwrap();
+                    (page, model_handle(placed).unwrap())
+                };
+                // Away from the handle, the press is the object's.
+                assert!(!editor.press_model_handle(page, hx + 60.0, hy));
+                assert!(editor.press_model_handle(page, hx, hy));
+                let scale = editor.view.scale();
+                let (ox, oy) = editor.view.to_area(page, 0.0, 0.0).unwrap();
+                let at = |dx: f64, dy: f64| {
+                    (
+                        ox + (f64::from(hx) * scale) + dx,
+                        oy + (f64::from(hy) * scale) + dy,
+                    )
+                };
+                let (x, y) = at(40.0, 0.0);
+                assert!(editor.drag_model(x, y));
+                let (x, y) = at(90.0, -20.0);
+                assert!(editor.drag_model(x, y));
+                // Shown turned on the page, not yet in the document.
+                let shown = |editor: &TextEditor| {
+                    let state = editor.state.borrow();
+                    find(&state.layout, id)
+                        .unwrap()
+                        .1
+                        .object
+                        .model()
+                        .map(|m| (m.yaw, m.pitch))
+                };
+                assert_eq!(shown(&editor), Some((-4500, -1000)));
+                assert_eq!(editor.selected_model().unwrap().1.yaw, 0);
+                editor.end_model_drag();
+                assert_eq!(
+                    editor.selected_model().map(|(_, m)| (m.yaw, m.pitch)),
+                    Some((-4500, -1000))
+                );
+                editor.reset_model_rotation();
+                assert_eq!(editor.selected_model().map(|(_, m)| m.yaw), Some(0));
+                editor.undo();
+                editor.undo();
+                assert_eq!(editor.selected_model().map(|(_, m)| m.yaw), Some(0));
+                editor.redo();
+                assert_eq!(editor.selected_model().map(|(_, m)| m.yaw), Some(-4500));
+                // Z-Axis rolls it, and a drag of the handle keeps the roll;
+                // Reset Rotation takes it back too.
+                editor.turn_selected_model("Rotate 3D Object", -4500, -1000, 3000);
+                assert_eq!(
+                    editor
+                        .selected_model()
+                        .map(|(_, m)| (m.yaw, m.pitch, m.roll)),
+                    Some((-4500, -1000, 3000))
+                );
+                assert!(editor.press_model_handle(page, hx, hy));
+                let (x, y) = at(40.0, 0.0);
+                assert!(editor.drag_model(x, y));
+                editor.end_model_drag();
+                assert_eq!(editor.selected_model().map(|(_, m)| m.roll), Some(3000));
+                // Rolled a quarter turn, a drag to the right turns the model
+                // about the axis that stands on the screen: its pitch.
+                editor.turn_selected_model("Rotate 3D Object", 0, 0, 9000);
+                assert!(editor.press_model_handle(page, hx, hy));
+                let (x, y) = at(40.0, 0.0);
+                assert!(editor.drag_model(x, y));
+                editor.end_model_drag();
+                let (yaw, pitch, _) = editor
                     .selected_model()
-                    .map(|(_, m)| (m.yaw, m.pitch, m.roll)),
-                Some((-4500, -1000, 3000))
-            );
-            assert!(editor.press_model_handle(page, hx, hy));
-            let (x, y) = at(40.0, 0.0);
-            assert!(editor.drag_model(x, y));
-            editor.end_model_drag();
-            assert_eq!(editor.selected_model().map(|(_, m)| m.roll), Some(3000));
-            // Rolled a quarter turn, a drag to the right turns the model
-            // about the axis that stands on the screen: its pitch.
-            editor.turn_selected_model("Rotate 3D Object", 0, 0, 9000);
-            assert!(editor.press_model_handle(page, hx, hy));
-            let (x, y) = at(40.0, 0.0);
-            assert!(editor.drag_model(x, y));
-            editor.end_model_drag();
-            let (yaw, pitch, _) = editor
-                .selected_model()
-                .map(|(_, m)| (m.yaw, m.pitch, m.roll))
-                .unwrap();
-            assert_eq!(yaw, 0);
-            assert!(pitch > 0, "{pitch}");
-            editor.reset_model_rotation();
-            assert_eq!(
-                editor
-                    .selected_model()
-                    .map(|(_, m)| (m.yaw, m.pitch, m.roll)),
-                Some((0, 0, 0))
-            );
+                    .map(|(_, m)| (m.yaw, m.pitch, m.roll))
+                    .unwrap();
+                assert_eq!(yaw, 0);
+                assert!(pitch > 0, "{pitch}");
+                editor.reset_model_rotation();
+                assert_eq!(
+                    editor
+                        .selected_model()
+                        .map(|(_, m)| (m.yaw, m.pitch, m.roll)),
+                    Some((0, 0, 0))
+                );
+            }
         });
     }
 

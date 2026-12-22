@@ -605,75 +605,80 @@ mod tests {
             .collect()
     }
 
+    /// T164 and AC-37 of docs/specs/B-170-one-surface.md.
     #[test]
-    fn w117_lines_drawn_make_one_drawing_drawn_on_again() {
+    fn w117_t164_s105_lines_drawn_make_one_drawing_drawn_on_again() {
         crate::with_gtk(|| {
-            let editor = TextEditor::new(
-                &crate::view::DocumentView::new(),
+            // On a page, a sheet and a slide.
+            for document in [
                 Document::new_word_processing(),
-            );
-            editor.start_drawing();
-            assert!(editor.drawing_on());
-            draw(
-                &editor,
-                &[
-                    (100.0, 100.0),
-                    (200.0, 100.0),
-                    (200.0, 200.0),
-                    (100.0, 200.0),
-                    (100.0, 101.0),
-                ],
-            );
-            editor.set_drawing_tools(DrawingTools {
-                pick: DrawingPick::Tool(DrawingTool::Crayon),
-                color: Rgba::rgb(0, 0, 0xff),
-                width: 6.0,
-            });
-            draw(&editor, &[(300.0, 300.0), (320.0, 330.0)]);
-            let made = drawings(&editor);
-            assert_eq!(made.len(), 1, "both lines are in one drawing");
-            let drawing = made[0].drawing().unwrap();
-            assert_eq!(drawing.strokes.len(), 2);
-            assert_eq!(drawing.strokes[1].tool, DrawingTool::Crayon);
-            assert_eq!(drawing.strokes[1].width, Length::from_pt(6.0));
-            // The fill fills the square of the first line.
-            editor.set_drawing_tools(DrawingTools {
-                pick: DrawingPick::Tool(DrawingTool::Fill),
-                color: Rgba::rgb(0xff, 0, 0),
-                width: 6.0,
-            });
-            editor.press_drawing_at(0, 150.0, 150.0, (0.0, 0.0));
-            let drawing = drawings(&editor)[0].drawing().cloned().unwrap();
-            assert_eq!(drawing.strokes.len(), 3);
-            assert_eq!(drawing.strokes[0].tool, DrawingTool::Fill);
-            // The eraser takes out the crayon.
-            editor.set_drawing_tools(DrawingTools {
-                pick: DrawingPick::Eraser,
-                ..editor.drawing_tools()
-            });
-            draw(&editor, &[(310.0, 315.0)]);
-            let drawing = drawings(&editor)[0].drawing().cloned().unwrap();
-            assert_eq!(drawing.strokes.len(), 2);
-            assert!(
-                drawing
-                    .strokes
-                    .iter()
-                    .all(|s| s.tool != DrawingTool::Crayon)
-            );
-            // Done selects the drawing, and Edit Drawing draws on it again.
-            editor.finish_drawing();
-            assert!(!editor.drawing_on());
-            let id = drawings(&editor)[0].id;
-            assert_eq!(editor.selected_objects(), [id]);
-            assert!(editor.edit_drawing());
-            editor.set_drawing_tools(DrawingTools::default());
-            draw(&editor, &[(50.0, 50.0), (60.0, 60.0)]);
-            assert_eq!(drawings(&editor).len(), 1);
-            assert_eq!(drawings(&editor)[0].drawing().unwrap().strokes.len(), 3);
-            editor.finish_drawing();
-            // The animation is set in the Drawing tab, as one step.
-            editor.set_selected_drawing_animation(Some(DrawingAnimation::default()));
-            assert!(drawings(&editor)[0].drawing().unwrap().animation.is_some());
+                Document::new_spreadsheet("Sheet", "Table"),
+                Document::new_presentation(),
+            ] {
+                let editor = TextEditor::new(&crate::view::DocumentView::new(), document);
+                editor.start_drawing();
+                assert!(editor.drawing_on());
+                draw(
+                    &editor,
+                    &[
+                        (100.0, 100.0),
+                        (200.0, 100.0),
+                        (200.0, 200.0),
+                        (100.0, 200.0),
+                        (100.0, 101.0),
+                    ],
+                );
+                editor.set_drawing_tools(DrawingTools {
+                    pick: DrawingPick::Tool(DrawingTool::Crayon),
+                    color: Rgba::rgb(0, 0, 0xff),
+                    width: 6.0,
+                });
+                draw(&editor, &[(300.0, 300.0), (320.0, 330.0)]);
+                let made = drawings(&editor);
+                assert_eq!(made.len(), 1, "both lines are in one drawing");
+                let drawing = made[0].drawing().unwrap();
+                assert_eq!(drawing.strokes.len(), 2);
+                assert_eq!(drawing.strokes[1].tool, DrawingTool::Crayon);
+                assert_eq!(drawing.strokes[1].width, Length::from_pt(6.0));
+                // The fill fills the square of the first line.
+                editor.set_drawing_tools(DrawingTools {
+                    pick: DrawingPick::Tool(DrawingTool::Fill),
+                    color: Rgba::rgb(0xff, 0, 0),
+                    width: 6.0,
+                });
+                editor.press_drawing_at(0, 150.0, 150.0, (0.0, 0.0));
+                let drawing = drawings(&editor)[0].drawing().cloned().unwrap();
+                assert_eq!(drawing.strokes.len(), 3);
+                assert_eq!(drawing.strokes[0].tool, DrawingTool::Fill);
+                // The eraser takes out the crayon.
+                editor.set_drawing_tools(DrawingTools {
+                    pick: DrawingPick::Eraser,
+                    ..editor.drawing_tools()
+                });
+                draw(&editor, &[(310.0, 315.0)]);
+                let drawing = drawings(&editor)[0].drawing().cloned().unwrap();
+                assert_eq!(drawing.strokes.len(), 2);
+                assert!(
+                    drawing
+                        .strokes
+                        .iter()
+                        .all(|s| s.tool != DrawingTool::Crayon)
+                );
+                // Done selects the drawing, and Edit Drawing draws on it again.
+                editor.finish_drawing();
+                assert!(!editor.drawing_on());
+                let id = drawings(&editor)[0].id;
+                assert_eq!(editor.selected_objects(), [id]);
+                assert!(editor.edit_drawing());
+                editor.set_drawing_tools(DrawingTools::default());
+                draw(&editor, &[(50.0, 50.0), (60.0, 60.0)]);
+                assert_eq!(drawings(&editor).len(), 1);
+                assert_eq!(drawings(&editor)[0].drawing().unwrap().strokes.len(), 3);
+                editor.finish_drawing();
+                // The animation is set in the Drawing tab, as one step.
+                editor.set_selected_drawing_animation(Some(DrawingAnimation::default()));
+                assert!(drawings(&editor)[0].drawing().unwrap().animation.is_some());
+            }
         });
     }
 
