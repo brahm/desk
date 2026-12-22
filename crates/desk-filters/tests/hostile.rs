@@ -7,7 +7,7 @@
 use std::io::Write;
 use std::time::{Duration, Instant};
 
-const NS: &str = r#"xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" xmlns:fo="urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0" office:version="1.3""#;
+const NS: &str = r#"xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" xmlns:fo="urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0" xmlns:draw="urn:oasis:names:tc:opendocument:xmlns:drawing:1.0" xmlns:svg="urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0" xmlns:xlink="http://www.w3.org/1999/xlink" office:version="1.3""#;
 
 /// An ODF text document with `styles` in `office:styles` and `body` in
 /// its text.
@@ -17,6 +17,11 @@ fn odt(styles: &str, body: &str) -> Vec<u8> {
 
 /// An ODF text document with `automatic` styles in its content too.
 fn odt_with(automatic: &str, styles: &str, body: &str) -> Vec<u8> {
+    package(automatic, styles, body, &[])
+}
+
+/// An ODF text document with `files` in its package.
+fn package(automatic: &str, styles: &str, body: &str, files: &[(String, &[u8])]) -> Vec<u8> {
     let styles = format!(
         r#"<?xml version="1.0" encoding="UTF-8"?><office:document-styles {NS}><office:styles>{styles}</office:styles></office:document-styles>"#
     );
@@ -34,6 +39,10 @@ fn odt_with(automatic: &str, styles: &str, body: &str) -> Vec<u8> {
     zip.write_all(styles.as_bytes()).unwrap();
     zip.start_file("content.xml", stored).unwrap();
     zip.write_all(content.as_bytes()).unwrap();
+    for (name, bytes) in files {
+        zip.start_file(name.as_str(), stored).unwrap();
+        zip.write_all(bytes).unwrap();
+    }
     zip.finish().unwrap();
     bytes
 }
@@ -248,6 +257,90 @@ fn s020_many_automatic_styles_open_in_linear_time() {
     };
     let few = paragraphs(1000);
     let many = paragraphs(10000);
+    assert!(
+        many < few * 30 + Duration::from_secs(1),
+        "{many:?} against {few:?}"
+    );
+}
+
+/// S-028: a picture that the package lacks is looked for among those
+/// read, and an object among the charts, in one look each, not in a walk
+/// over all of them.
+#[test]
+fn s028_many_files_of_objects_open_in_linear_time() {
+    let opening = |n: usize, there: &str, file: &[u8], lacking: &str| {
+        let frame = |href: String| {
+            format!(
+                r#"<draw:frame text:anchor-type="paragraph" svg:width="1cm" svg:height="1cm">{href}</draw:frame>"#
+            )
+        };
+        let frames: String = (0..n)
+            .flat_map(|i| {
+                [
+                    frame(there.replace('#', &i.to_string())),
+                    frame(lacking.replace('#', &i.to_string())),
+                    frame(lacking.replace('#', &format!("a{i}"))),
+                    frame(lacking.replace('#', &format!("b{i}"))),
+                ]
+            })
+            .collect();
+        let name = |i: usize| match there.contains("draw:object") {
+            true => format!("o{i}/content.xml"),
+            false => format!("p{i}.png"),
+        };
+        let files: Vec<(String, &[u8])> = (0..n).map(|i| (name(i), file)).collect();
+        let bytes = package("", "", &format!("<text:p>{frames}</text:p>"), &files);
+        let started = Instant::now();
+        desk_filters::read_odt_logged(&bytes).unwrap();
+        started.elapsed()
+    };
+    let image = r#"<draw:image xlink:href="p#.png"/>"#;
+    let object = r#"<draw:object xlink:href="o#"/>"#;
+    let formula = br#"<math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi></math>"#;
+    for (there, file, lacking) in [
+        (
+            image,
+            b"x".as_slice(),
+            r#"<draw:image xlink:href="q#.png"/>"#,
+        ),
+        (
+            object,
+            formula.as_slice(),
+            r#"<draw:object xlink:href="q#"/>"#,
+        ),
+    ] {
+        let few = opening(500, there, file, lacking);
+        let many = opening(5000, there, file, lacking);
+        assert!(
+            many < few * 30 + Duration::from_secs(1),
+            "{many:?} against {few:?}"
+        );
+    }
+}
+
+/// S-028: each object finds its style, its gradient and its picture in one
+/// look, not in a walk over those of all the objects.
+#[test]
+fn s028_many_styles_of_objects_open_in_linear_time() {
+    let shapes = |n: usize| {
+        let styles: String = (0..n)
+            .map(|i| {
+                format!(
+                    r##"<style:style style:name="G{i}" style:family="graphic"><style:graphic-properties draw:fill="solid" draw:fill-color="#336699"/></style:style>"##
+                )
+            })
+            .collect();
+        let body: String = (0..n)
+            .map(|i| {
+                format!(
+                    r#"<text:p><draw:rect draw:style-name="G{i}" text:anchor-type="paragraph" svg:width="1cm" svg:height="1cm"/></text:p>"#
+                )
+            })
+            .collect();
+        reading(&odt_with(&styles, "", &body)).1
+    };
+    let few = shapes(1000);
+    let many = shapes(10000);
     assert!(
         many < few * 30 + Duration::from_secs(1),
         "{many:?} against {few:?}"

@@ -635,6 +635,9 @@ type Listener = Box<dyn Fn(&Preferences)>;
 
 struct Store {
     preferences: Preferences,
+    /// Whether the last change could not be written: the file is then
+    /// older than the preferences, which last until the app closes.
+    unwritten: bool,
     listeners: Vec<Listener>,
 }
 
@@ -645,20 +648,10 @@ thread_local! {
 fn with_store<T>(f: impl FnOnce(&mut Store) -> T) -> T {
     STORE.with(|store| {
         let mut store = store.borrow_mut();
-        let store = store.get_or_insert_with(|| {
-            let file = glib::KeyFile::new();
-            let preferences = if file
-                .load_from_file(path(), glib::KeyFileFlags::NONE)
-                .is_ok()
-            {
-                Preferences::read(&file)
-            } else {
-                Preferences::default()
-            };
-            Store {
-                preferences,
-                listeners: Vec::new(),
-            }
+        let store = store.get_or_insert_with(|| Store {
+            preferences: from_file().unwrap_or_default(),
+            unwritten: false,
+            listeners: Vec::new(),
         });
         f(store)
     })
@@ -669,24 +662,11 @@ pub fn get() -> Preferences {
     with_store(|s| s.preferences.clone())
 }
 
-/// Changes the preferences, saves them and tells every listener.
-pub fn set(preferences: Preferences) {
-    if get() == preferences {
-        return;
-    }
-    with_store(|s| s.preferences = preferences.clone());
+/// The preferences of the file, or nothing when it cannot be read.
+fn from_file() -> Option<Preferences> {
     let file = glib::KeyFile::new();
-    // Keep what other versions wrote.
-    let _ = file.load_from_file(path(), glib::KeyFileFlags::KEEP_COMMENTS);
-    preferences.write(&file);
-    let path = path();
-    if let Some(dir) = path.parent() {
-        let _ = std::fs::create_dir_all(dir);
-    }
-    if let Err(error) = file.save_to_file(&path) {
-        glib::g_warning!("desk", "Cannot save the preferences: {error}");
-    }
-    notify(&preferences);
+    file.load_from_file(path(), glib::KeyFileFlags::NONE).ok()?;
+    Some(Preferences::read(&file))
 }
 
 /// Tells every listener, as when the preferences change.
@@ -708,11 +688,37 @@ pub fn connect_changed(f: impl Fn(&Preferences) + 'static) {
     with_store(|s| s.listeners.push(Box::new(f)));
 }
 
-/// Changes the preferences with `f`.
+/// Changes the preferences with `f`, saves them and tells every listener.
+///
+/// It starts from the file, as another of the three apps may have changed
+/// it since this one read it.
 pub(crate) fn change(f: impl FnOnce(&mut Preferences)) {
-    let mut preferences = get();
+    let before = get();
+    let unwritten = with_store(|s| s.unwritten);
+    let kept = from_file()
+        .filter(|_| !unwritten)
+        .unwrap_or_else(|| before.clone());
+    let mut preferences = kept.clone();
     f(&mut preferences);
-    set(preferences);
+    if preferences != kept {
+        let file = glib::KeyFile::new();
+        // Keep what other versions wrote.
+        let _ = file.load_from_file(path(), glib::KeyFileFlags::KEEP_COMMENTS);
+        preferences.write(&file);
+        let path = path();
+        if let Some(dir) = path.parent() {
+            let _ = std::fs::create_dir_all(dir);
+        }
+        let written = file.save_to_file(&path);
+        if let Err(error) = &written {
+            glib::g_warning!("desk", "Cannot save the preferences: {error}");
+        }
+        with_store(|s| s.unwritten = written.is_err());
+    }
+    if preferences != before {
+        with_store(|s| s.preferences = preferences.clone());
+        notify(&preferences);
+    }
 }
 
 /// A switch of the preferences.
@@ -1727,6 +1733,26 @@ mod tests {
         // A zoom below the smallest is still made the smallest.
         file.set_integer(RULERS, "zoom", 3);
         assert_eq!(Preferences::read(&file).zoom, 10);
+    }
+
+    #[test]
+    fn fmt_17_a_change_keeps_what_another_app_changed() {
+        crate::with_gtk(|| {
+            let before = get();
+            change(|p| p.percent = !before.percent);
+            // Another of the three apps changes the author.
+            let file = glib::KeyFile::new();
+            file.load_from_file(path(), glib::KeyFileFlags::NONE)
+                .unwrap();
+            file.set_string(EDITING, "author", "Ana Souza");
+            file.save_to_file(path()).unwrap();
+            change(|p| p.percent = before.percent);
+            assert_eq!(from_file().unwrap().author, "Ana Souza");
+            assert_eq!(get().author, "Ana Souza");
+            assert_eq!(get().percent, before.percent);
+            change(|p| *p = before.clone());
+            assert_eq!(from_file().unwrap(), before);
+        });
     }
 
     #[test]

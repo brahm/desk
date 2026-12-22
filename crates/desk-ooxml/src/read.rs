@@ -12,7 +12,7 @@
 //! text boxes (`wps:wsp`) are read with their text; a shape in the text
 //! of another is not, and its text follows the paragraph it is in.
 
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::io::{Cursor, Read};
 
 use zip::ZipArchive;
@@ -39,6 +39,7 @@ pub fn read_docx(bytes: &[u8]) -> Result<WordDocument, OoxmlError> {
     let mut package = Package {
         zip: ZipArchive::new(Cursor::new(bytes))?,
         media_bytes: 0,
+        unread: HashSet::new(),
     };
     let main = package
         .rels("")
@@ -54,7 +55,7 @@ pub fn read_docx(bytes: &[u8]) -> Result<WordDocument, OoxmlError> {
     let mut reader = Reader {
         package,
         doc: WordDocument::default(),
-        rels: rels.clone(),
+        rels: by_id(rels.clone()),
         media: HashMap::new(),
         headers: HashMap::new(),
         footers: HashMap::new(),
@@ -146,11 +147,25 @@ struct Rel {
 struct Package<'a> {
     zip: ZipArchive<Cursor<&'a [u8]>>,
     media_bytes: usize,
+    /// The parts that could not be read, which are not unpacked again
+    /// each time the document names them (S-029).
+    unread: HashSet<String>,
 }
 
 impl Package<'_> {
     /// The bytes of a part, none when it is missing or too large.
     fn bytes(&mut self, name: &str) -> Result<Option<Vec<u8>>, OoxmlError> {
+        if self.unread.contains(name) {
+            return Ok(None);
+        }
+        let read = self.unpack(name);
+        if !matches!(read, Ok(Some(_))) {
+            self.unread.insert(name.to_owned());
+        }
+        read
+    }
+
+    fn unpack(&mut self, name: &str) -> Result<Option<Vec<u8>>, OoxmlError> {
         let Ok(file) = self.zip.by_name(name) else {
             return Ok(None);
         };
@@ -167,9 +182,13 @@ impl Package<'_> {
         let Some(bytes) = self.bytes(name)? else {
             return Ok(None);
         };
-        let text = decode(&bytes)
-            .ok_or_else(|| OoxmlError::Malformed(format!("{name} is neither UTF-8 nor UTF-16")))?;
-        parse(&text).map(Some)
+        let read = decode(&bytes)
+            .ok_or_else(|| OoxmlError::Malformed(format!("{name} is neither UTF-8 nor UTF-16")))
+            .and_then(|text| parse(&text));
+        if read.is_err() {
+            self.unread.insert(name.to_owned());
+        }
+        read.map(Some)
     }
 
     /// The relationships of a part, or of the package for an empty name.
@@ -280,11 +299,16 @@ fn unescape(path: &str) -> String {
     String::from_utf8(out).unwrap_or_else(|_| path.to_owned())
 }
 
+/// Relationships by their identifiers, the first of each.
+fn by_id(rels: Vec<Rel>) -> HashMap<String, Rel> {
+    rels.into_iter().rev().map(|r| (r.id.clone(), r)).collect()
+}
+
 struct Reader<'a> {
     package: Package<'a>,
     doc: WordDocument,
-    /// The relationships of the part being read.
-    rels: Vec<Rel>,
+    /// The relationships of the part being read, by their identifiers.
+    rels: HashMap<String, Rel>,
     /// The pictures read, by their part.
     media: HashMap<String, usize>,
     /// The headers and footers read, by their part.
@@ -565,7 +589,7 @@ fn levels(e: &Element) -> Vec<(u8, Level)> {
 
 impl Reader<'_> {
     fn rel(&self, id: &str) -> Option<&Rel> {
-        self.rels.iter().find(|r| r.id == id)
+        self.rels.get(id)
     }
 
     /// The parts that the main document names by the type of their
@@ -760,7 +784,7 @@ impl Reader<'_> {
             let Some(root) = self.package.xml(&name)? else {
                 continue;
             };
-            let saved = std::mem::replace(&mut self.rels, self.package.rels(&name));
+            let saved = std::mem::replace(&mut self.rels, by_id(self.package.rels(&name)));
             self.note = true;
             for note in root.children_named(element) {
                 if note.attr("w:type").is_some_and(|t| t != "normal") {
@@ -790,7 +814,7 @@ impl Reader<'_> {
         let Some(root) = self.package.xml(&name)? else {
             return Ok(());
         };
-        let saved = std::mem::replace(&mut self.rels, self.package.rels(&name));
+        let saved = std::mem::replace(&mut self.rels, by_id(self.package.rels(&name)));
         for comment in root.children_named("w:comment") {
             let Some(id) = number(comment.attr("w:id")) else {
                 continue;
@@ -963,7 +987,7 @@ impl Reader<'_> {
         } else {
             self.headers.insert(target.to_owned(), index);
         }
-        let saved = std::mem::replace(&mut self.rels, self.package.rels(target));
+        let saved = std::mem::replace(&mut self.rels, by_id(self.package.rels(target)));
         let content = self.blocks(&root);
         self.rels = saved;
         let list = if footer {
@@ -1522,7 +1546,7 @@ impl Reader<'_> {
         if let Some(index) = self.media.get(target) {
             return Some(*index);
         }
-        if self.doc.media.len() >= MAX_MEDIA {
+        if self.doc.media.len() >= MAX_MEDIA || self.package.media_bytes > MAX_MEDIA_BYTES {
             return None;
         }
         let data = self.package.bytes(target).ok().flatten()?;

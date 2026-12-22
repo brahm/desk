@@ -982,8 +982,10 @@ pub(crate) fn style_shortcuts(settings: &str) -> Vec<StyleShortcut> {
                 Some(("list", style)) => (Family::List, style),
                 _ => continue,
             };
+            // One style for each key, the first, however many a file gives.
             if let Some(key) = key
                 && !style.is_empty()
+                && !found.iter().any(|s: &StyleShortcut| s.key == key)
             {
                 found.push(StyleShortcut {
                     key,

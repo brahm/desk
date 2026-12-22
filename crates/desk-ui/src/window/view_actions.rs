@@ -171,11 +171,7 @@ impl DocumentWindow {
             let kind = crate::document_controls::Count::from_name(&value);
             action.set_state(&kind.name().to_variant());
             this.show_count();
-            let mut current = preferences::get();
-            if current.count != kind.name() {
-                current.count = kind.name().to_owned();
-                preferences::set(current);
-            }
+            preferences::change(|p| p.count = kind.name().to_owned());
         });
         self.actions.add_action(&count);
         let navigate = gio::SimpleAction::new("navigate", Some(glib::VariantTy::BOOLEAN));

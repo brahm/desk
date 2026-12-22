@@ -189,9 +189,15 @@ impl DocumentWindow {
         }
         // A write of the file on another thread ends first, and one that
         // has not started is not made under the old name (B-058).
-        let file = self.writes.overtake();
+        let mut file = self.writes.overtake();
+        // What another program changed goes on being so under the new name.
+        let changed = file.changed(path);
         // shortcut: the window waits for the copy to another disk, move on another thread when a document takes seconds to copy
         let moved = crate::versions::Store::for_document(path).renaming(path, new);
+        if moved.is_ok() && !changed {
+            // A copy on another disk has a time of its own.
+            file.seen = super::Seen::of(new);
+        }
         drop(file);
         let there = match moved {
             Ok(()) => {

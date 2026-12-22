@@ -1331,8 +1331,6 @@ pub enum ShadowKind {
 impl ShadowKind {
     /// The contact shadow of Pages 15.4, seen from 10 degrees above.
     pub const CONTACT: Self = Self::Contact { perspective: 1000 };
-    /// The curved shadow of Pages 15.4, its middle risen a little.
-    pub const CURVED: Self = Self::Curved { curvature: -12 };
 
     /// The same kind with its measure within the range it takes.
     pub fn clamped(self) -> Self {

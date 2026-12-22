@@ -15,6 +15,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import zipfile
 from pathlib import Path
 
@@ -249,6 +250,82 @@ def moves_a_new_document(name, title):
         process.wait(timeout=10)
 
 
+def changed_elsewhere(name, path, edit):
+    """A file opens once, and one that another program changed while it was
+    open is not saved over until the owner says so (DOC-03, DOC-11,
+    D-108)."""
+    binary = f"desk-{name.lower()}"
+    command = [str(ROOT / "target" / "debug" / binary), str(path)]
+    link = path.with_name("Link" + path.suffix)
+    link.symlink_to(path)
+    process = subprocess.Popen([command[0], str(link)])
+    try:
+        app = wait_for(f"Desk {name}", lambda: app_named(binary))
+        wait_for("its document", lambda: is_on(name, "properties"))
+        subprocess.run(command, check=True, timeout=20)
+        time.sleep(1)
+        tabs = [n for n in walk(app) if n.get_role() == Atspi.Role.PAGE_TAB and path.stem in (n.get_name() or "")]
+        check(f"a file open in Desk {name} does not open again beside itself (DOC-03, D-108)", len(tabs) < 2)
+
+        # The first save keeps the file as it was opened, and the link it
+        # was opened by.
+        before = path.read_bytes()
+        activate(name, edit)
+        wait_for("the first save", lambda: path.read_bytes() != before)
+        check(f"Desk {name} saves a document opened by a link in its file (DOC-11)", link.is_symlink())
+        time.sleep(1)
+        # The same package, with a comment that Desk does not write.
+        shutil.copyfile(path, path.with_suffix(".other"))
+        with zipfile.ZipFile(path.with_suffix(".other"), "a") as package:
+            package.comment = b"another program"
+        other = path.with_suffix(".other").read_bytes()
+        path.with_suffix(".other").replace(path)
+        activate(name, edit)
+        said = f"“{path.name}” Was Changed by Another Program"
+        wait_for("the notice of the other program", lambda: showing_named(app, said))
+        check(f"Desk {name} does not save over what another program wrote (DOC-11, D-108)", path.read_bytes() == other)
+        press("Escape")
+        wait_for("the notice to close", lambda: showing_named(app, said) is None)
+        activate(name, "save")
+        over = wait_for("Save Over", lambda: next(
+            (n for n in walk(app) if n.get_name() == "Save Over" and n.get_n_actions() > 0), None))
+        over.do_action(0)
+        wait_for("the file saved over", lambda: path.read_bytes() != other)
+        kept = [p.read_bytes() for p in (DATA / "desk" / "versions").glob("*/*") if p.is_file()]
+        check(f"and once Desk {name} is told to, what it replaces is a version", other in kept)
+        after = path.read_bytes()
+        activate(name, edit)
+        wait_for("the document to save itself again", lambda: path.read_bytes() != after)
+    finally:
+        process.terminate()
+        process.wait(timeout=10)
+
+
+def read_only(name, path, edit):
+    """A read-only file is not saved over, and Save asks for another
+    (DOC-09, DOC-11)."""
+    binary = f"desk-{name.lower()}"
+    path.chmod(0o444)
+    before = path.read_bytes()
+    process = subprocess.Popen(
+        [str(ROOT / "target" / "debug" / binary), str(path)], env=dict(os.environ, GDK_DEBUG="no-portals"))
+    try:
+        app = wait_for(f"Desk {name}", lambda: app_named(binary))
+        wait_for("its document", lambda: is_on(name, "properties"))
+        activate(name, edit)
+        # Longer than the pause after which a document saves itself.
+        time.sleep(4)
+        check(f"Desk {name} does not save over a read-only file (DOC-11)", path.read_bytes() == before)
+        activate(name, "save")
+        wait_for("the dialog Save", lambda: any(
+            n.get_name() == "Save" and n.get_role() != Atspi.Role.PUSH_BUTTON
+            and n.get_state_set().contains(Atspi.StateType.SHOWING) for n in walk(app)))
+        check("and Save asks for another file (DOC-09)", True)
+    finally:
+        process.terminate()
+        process.wait(timeout=10)
+
+
 def main():
     work = Path(tempfile.mkdtemp(prefix="desk-files-"))
     try:
@@ -259,6 +336,9 @@ def main():
         letter = work / "Letter.odt"
         subprocess.run([str(CONVERT), str(FIXTURE), str(letter)], check=True)
         moves(work, "Writer", letter, "insert-table", "W180")
+        for name, moved, edit in (("Tables", "Journey.ods", "add-sheet"), ("Writer", "Letter.odt", "insert-table")):
+            changed_elsewhere(name, work / "Trips" / moved, edit)
+            read_only(name, work / "Trips" / moved, edit)
         for name, title in (("Tables", "T200"), ("Slides", "S201"), ("Writer", "W180")):
             moves_a_new_document(name, title)
     finally:

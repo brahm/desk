@@ -845,6 +845,28 @@ impl<T: CellText> Table<T> {
         Ok(())
     }
 
+    /// Gives the table `count` rows, adding or taking the last ones of the
+    /// body: the footer stays the footer. A table with fewer rows than its
+    /// headers and footer loses the last ones of these too.
+    pub fn set_rows(&mut self, count: u32) -> Result<(), TableError> {
+        let rows = self.rows();
+        if count == 0 {
+            return Err(TableError::OutOfRange);
+        }
+        if count > rows {
+            return self.insert_rows(self.body_end(), count - rows);
+        }
+        let end = self.body_end();
+        let body = (rows - count).min(end - self.header_rows);
+        if body > 0 {
+            self.delete_rows(end - body, body)?;
+        }
+        if self.rows() > count {
+            self.delete_rows(count, self.rows() - count)?;
+        }
+        Ok(())
+    }
+
     /// Deletes `count` columns from column `at` (TAB-11).
     pub fn delete_cols(&mut self, at: u32, count: u32) -> Result<(), TableError> {
         if count == 0 || at + count > self.cols() || count >= self.cols() {
@@ -1211,6 +1233,34 @@ mod tests {
         table.insert_rows(rows, 1).unwrap();
         assert_eq!(table.footer_rows(), 2);
         assert_eq!(table.region(rows - 1, 2), Region::Footer);
+    }
+
+    #[test]
+    fn tab_10_another_number_of_rows_keeps_the_footer() {
+        let en = Locale::en_us();
+        let mut table = t(5, 2);
+        for (row, text) in ["Item", "a", "b", "c", "Total"].iter().enumerate() {
+            table.type_text(row as u32, 0, text, &en);
+        }
+        table.set_footer_rows(1).unwrap();
+        let names = |table: &Table<String>| -> Vec<String> {
+            (0..table.rows())
+                .map(|r| table.source_text(r, 0, &en))
+                .collect()
+        };
+        table.set_rows(7).unwrap();
+        assert_eq!(names(&table), ["Item", "a", "b", "c", "", "", "Total"]);
+        assert_eq!((table.header_rows(), table.footer_rows()), (1, 1));
+        table.set_rows(3).unwrap();
+        assert_eq!(names(&table), ["Item", "a", "Total"]);
+        assert_eq!((table.header_rows(), table.footer_rows()), (1, 1));
+        // Without a body, the footer goes and then the header.
+        table.set_rows(1).unwrap();
+        assert_eq!(names(&table), ["Item"]);
+        assert_eq!((table.header_rows(), table.footer_rows()), (1, 0));
+        assert_eq!(table.set_rows(0), Err(TableError::OutOfRange));
+        table.set_rows(1).unwrap();
+        assert!(table.is_consistent());
     }
 
     #[test]

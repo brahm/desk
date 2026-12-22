@@ -103,6 +103,13 @@ chooser.
 - AC-14. The setting For New Documents of Settings, General has the
   name of the kind of document of the app: For New Spreadsheets in Desk
   Tables and For New Presentations in Desk Slides (B-153).
+- AC-15. A file is open in one place: opening it again, by its name or by
+  a link to it, shows the window it is in (D-108).
+- AC-16. A file that another program changed after Desk read or wrote it
+  is not saved over until the owner says so, and what the other program
+  wrote is kept as a version first (D-108).
+- AC-17. A read-only file is not saved over: Save asks for another one. A
+  document opened by a link is saved in its file, and the link stays.
 
 ## Out of this part
 
@@ -126,6 +133,8 @@ chooser.
   the checks of CI; it is made once by hand and recorded.
 - AC-7 and AC-8: the tests of today, run on the new formats, and the
   fuzzing of the readers.
+- AC-15 to AC-17: tests of `desk-ui`, and `tests/ui/files.py` in Desk
+  Writer and Desk Tables.
 - AC-9 to AC-14: tests of `desk-ui`, and the UI tests of the three apps
   save, close and open a document.
 - The chooser of each app is captured and compared with its mockup.

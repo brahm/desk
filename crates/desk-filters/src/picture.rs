@@ -81,14 +81,16 @@ impl ReadOnce {
         })
     }
 
-    /// Whether the picture at `path` shows: read, or with another that
-    /// stands for it.
-    pub(crate) fn shows(&self, path: &str) -> bool {
+    /// The paths of the pictures that show: read, or with another that
+    /// stands for them.
+    pub(crate) fn shown(&self) -> std::collections::HashSet<String> {
         READ.with(|read| {
             read.borrow()
                 .iter()
                 .flatten()
-                .any(|((p, _), picture)| p == path && picture.is_some())
+                .filter(|(_, picture)| picture.is_some())
+                .map(|((path, _), _)| path.clone())
+                .collect()
         })
     }
 }

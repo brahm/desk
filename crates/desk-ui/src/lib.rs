@@ -422,6 +422,17 @@ pub(crate) fn save_document(
     write_replacing(path, &bytes).map_err(|e| e.to_string())
 }
 
+/// The file that `path` is, when it is a link to one: a document opened
+/// by a link is saved in its file, and the link stays.
+pub(crate) fn real_file(path: &Path) -> PathBuf {
+    if path.is_symlink()
+        && let Ok(real) = std::fs::canonicalize(path)
+    {
+        return real;
+    }
+    path.to_owned()
+}
+
 /// Writes a file whole or not at all: into a new file beside it, which
 /// then takes its place.
 ///
@@ -822,13 +833,19 @@ fn comment_css(size: u32) -> String {
     format!(".desk-comments, .desk-comment-bubble {{ font-size: {size}px; }}")
 }
 
-/// Opens a document in an empty window, or in a new one.
+/// Opens a document in an empty window, or in a new one. A file that is
+/// open already shows where it is: two documents of one file would save
+/// themselves over each other (D-108).
 fn open_in_window(
     app: &adw::Application,
     profile: &'static Profile,
     opener: &'static Opener,
     path: &Path,
 ) {
+    if let Some(window) = DocumentWindow::find_file(path) {
+        window.show_again(opener, path);
+        return;
+    }
     let window = DocumentWindow::find_empty().unwrap_or_else(|| DocumentWindow::new(app, profile));
     window.show();
     window.load(opener, path);
@@ -950,10 +967,13 @@ fn offer_recovery(
     over: &std::rc::Rc<DocumentWindow>,
 ) {
     let info = profile.info;
-    if profile.files.is_none() || RECOVERY_OFFERED.with(|o| o.replace(true)) {
+    let Some(opener) = profile.files else {
+        return;
+    };
+    if RECOVERY_OFFERED.with(|o| o.replace(true)) {
         return;
     }
-    let drafts = recovery::leftovers();
+    let drafts = recovery::leftovers(opener.saves.1);
     if drafts.is_empty() {
         return;
     }
@@ -1198,6 +1218,23 @@ mod tests {
             }
             None => assert!(std::env::var_os("CI").is_none(), "no display in CI"),
         }
+    }
+
+    #[test]
+    fn doc_11_a_document_opened_by_a_link_is_saved_in_its_file() {
+        // Audit of C1: the save put a file in the place of the link, and
+        // the file it named kept the old text.
+        let folder = std::env::temp_dir().join(format!("desk-link-{}", std::process::id()));
+        std::fs::create_dir_all(&folder).unwrap();
+        let folder = std::fs::canonicalize(&folder).unwrap();
+        let (file, link) = (folder.join("Letter.odt"), folder.join("Link.odt"));
+        std::fs::write(&file, "x").unwrap();
+        std::os::unix::fs::symlink(&file, &link).unwrap();
+        assert_eq!(real_file(&link), file);
+        assert_eq!(real_file(&file), file);
+        std::fs::remove_file(&file).unwrap();
+        assert_eq!(real_file(&link), link);
+        std::fs::remove_dir_all(&folder).unwrap();
     }
 
     #[test]

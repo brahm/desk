@@ -178,6 +178,24 @@ def sheet_in_view(app):
     return None
 
 
+def open_menus(app):
+    """The menus that are open."""
+    return [n for n in walk(app) if n.get_role() == Atspi.Role.MENU and showing(n)]
+
+
+def open_sheet_menu(app, name):
+    """Opens the menu of a sheet with a secondary click on its toggle."""
+    window = subprocess.run(
+        ["xdotool", "search", "--name", TITLE], check=True, capture_output=True, text=True
+    ).stdout.split()[0]
+    toggle = next(n for n in walk(app) if n.get_role() == Atspi.Role.RADIO_BUTTON and n.get_name() == name)
+    box = extents(toggle)
+    # GTK counts from inside the borders of the window.
+    x, y = box.x + box.width // 2 + 14, box.y + box.height // 2 + 14
+    subprocess.run(["xdotool", "mousemove", "--window", window, str(x), str(y), "click", "3"], check=True)
+    wait_for("the menu of the sheet", lambda: open_menus(app))
+
+
 def table_size(app):
     """The rows and columns of the table selected, as the sheet describes
     it to a screen reader: "Table 1, 45 rows by 13 columns"."""
@@ -362,12 +380,23 @@ def main():
         activate("move-sheet", "up")
         wait_for("the copy moved up", lambda: sheet_in_view(app) == "Receitas (copy) (1 of 3)")
         check("a sheet moves up in the list (T039, NTAB-03)", True)
+        # The menu of another sheet, closed with nothing chosen in it, leaves
+        # the next command to the sheet shown.
+        open_sheet_menu(app, "Sheet 2")
+        press("Escape")
+        wait_for("the menu to close", lambda: not open_menus(app))
         activate("delete-sheet")
         wait_for("the copy deleted", lambda: sheet_in_view(app) == "Receitas (1 of 2)")
         check("Delete takes the sheet away (NTAB-02)", showing_named(app, "Receitas (copy)") is None)
         press("ctrl+z")
         wait_for("the copy back", lambda: showing_named(app, "Receitas (copy)"))
         check("Ctrl+Z brings the sheet back (NDOC-08)", True)
+        open_sheet_menu(app, "Sheet 2")
+        press("Up", "Return")
+        wait_for("the other sheet deleted", lambda: sheet_in_view(app) == "Receitas (copy) (1 of 2)")
+        check("Delete of the menu of another sheet deletes that sheet (NINT-16)", showing_named(app, "Receitas"))
+        press("ctrl+z")
+        wait_for("the other sheet back", lambda: sheet_in_view(app) == "Receitas (copy) (1 of 3)")
 
         # A table goes on the sheet, and Delete takes it away (NTAB-05).
         activate("insert-table")

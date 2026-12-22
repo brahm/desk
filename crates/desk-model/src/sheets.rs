@@ -571,8 +571,8 @@ impl Edit {
     }
 
     /// Gives a table of a sheet another outline, fitted, adding and
-    /// taking rows at the bottom and columns at the right, and returns
-    /// the outline it took (NTAB-06).
+    /// taking rows at the end of the body and columns at the right, and
+    /// returns the outline it took (NTAB-06).
     pub fn set_table_outline(
         &mut self,
         id: NodeId,
@@ -581,19 +581,13 @@ impl Edit {
         let outline = outline.fitted();
         let fail = |_| ModelError::NotATable(id);
         self.change_table(id, |table| {
+            table.set_rows(outline.rows).map_err(fail)?;
             // The headers and the footers first go, so that no count is
             // more than the rows left.
             table.set_footer_rows(0).map_err(fail)?;
             table.set_header_rows(0).map_err(fail)?;
             table.set_header_cols(0).map_err(fail)?;
-            let (rows, columns) = (table.rows(), table.cols());
-            if outline.rows > rows {
-                table.insert_rows(rows, outline.rows - rows).map_err(fail)?;
-            } else if outline.rows < rows {
-                table
-                    .delete_rows(outline.rows, rows - outline.rows)
-                    .map_err(fail)?;
-            }
+            let columns = table.cols();
             if outline.columns > columns {
                 table
                     .insert_cols(columns, outline.columns - columns)
@@ -1475,6 +1469,39 @@ mod tests {
         };
         assert_eq!(table.name, "Taxas");
         assert!(table.options.show_name);
+    }
+
+    #[test]
+    fn ntab_06_a_table_keeps_its_footer_as_its_rows_change() {
+        let mut editor = spreadsheet();
+        let id = editor.document().sheet_objects(first_sheet(&editor))[0].id;
+        let outline = |rows| Outline {
+            rows,
+            columns: 2,
+            header_rows: 1,
+            header_columns: 1,
+            footer_rows: 1,
+        };
+        editor
+            .edit("Change", |edit| {
+                edit.set_table_outline(id, outline(5))?;
+                edit.change_table(id, |table| {
+                    table.type_text(4, 0, "Total", &desk_table::Locale::en_us());
+                    Ok(())
+                })
+            })
+            .unwrap();
+        for rows in [8, 3] {
+            editor
+                .edit("Change", |edit| edit.set_table_outline(id, outline(rows)))
+                .unwrap();
+            let object = editor.document().objects().get(id).unwrap();
+            let ObjectKind::Table(table) = &object.kind else {
+                panic!("a table");
+            };
+            let last = table.source_text(rows - 1, 0, &desk_table::Locale::en_us());
+            assert_eq!((last.as_str(), table.footer_rows()), ("Total", 1));
+        }
     }
 
     #[test]

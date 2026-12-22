@@ -423,6 +423,18 @@ impl SheetsArea {
             .connect_destroy(move |_| child.unparent());
         menu.set_has_arrow(false);
         menu.set_position(gtk::PositionType::Top);
+        // Closed with nothing chosen, the menu leaves the next command to
+        // the sheet shown. The command chosen runs after the menu closes,
+        // so the target goes a turn later, as that of the sidebar does.
+        let weak = Rc::downgrade(self);
+        menu.connect_closed(move |_| {
+            let weak = weak.clone();
+            glib::idle_add_local_once(move || {
+                if let Some(this) = weak.upgrade() {
+                    this.menu_target.set(None);
+                }
+            });
+        });
         let click = gtk::GestureClick::builder()
             .button(gtk::gdk::BUTTON_SECONDARY)
             .build();
