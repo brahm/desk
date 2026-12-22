@@ -172,7 +172,7 @@ items = [
 shots = [
   ["proposal:tables/01-window", "The window, with a table of expenses"],
   ["proposal:tables/43-sheet", "The sheet pane"],
-  ["proposal:tables/40-organize-categories", "Categories in the Organize pane"],
+  ["proposal:tables/40-organize-categories", "Categories in the Data pane"],
   ["proposal:tables/14-format-chart-chart", "The Format pane of a chart"],
 ]
 

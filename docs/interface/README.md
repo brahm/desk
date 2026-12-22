@@ -504,6 +504,11 @@ python3 docs/interface/mockups/store.py docs/interface/mockups/out
 python3 docs/interface/mockups/store.py --check
 ```
 
+The Portuguese pages of the site show some of them. They are drawn with
+`DESK_MOCKUP_LANG=pt` and stored in `docs/mockups/pt-BR` with
+`store.py out-pt pt-BR`. A picture drawn again in English is drawn again
+there too.
+
 Each piece drawn has an id, and `inventory.py` refuses a scene that has a
 piece with no row in `catalog.txt`. So a mockup cannot gain a control that
 nobody documented. After a rule in `iwork_map.py` changes, the map is made
