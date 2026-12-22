@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Printed the pages selected in the sidebar, and showed the tab of the document again (SF-16) (#511)
 * Made Export To one dialog with a tab for each format (SF-15) (#510)
 * Kept all of a table and of its cells in the spreadsheets of Desk (T188, T193, S188, S193) (#509)
 * Gave the three apps Reduce File Size, and kept movies out of the disk in the clear (SF-17) (#508)

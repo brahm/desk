@@ -58,6 +58,33 @@ impl ImageQuality {
     }
 }
 
+/// What a PDF is tagged with, for screen readers, by the menu
+/// Accessibility of the PDF export (PS-1966).
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum Accessibility {
+    /// All but the cells of large tables.
+    #[default]
+    Default,
+    /// All, the cells of large tables too.
+    On,
+    /// Nothing.
+    Off,
+}
+
+impl Accessibility {
+    /// The choices, in the order of the menu.
+    pub const ALL: [Self; 3] = [Self::Default, Self::On, Self::Off];
+
+    /// Its name in the menu.
+    pub fn label(self) -> String {
+        match self {
+            Self::Default => tr("Default"),
+            Self::On => tr("On"),
+            Self::Off => tr("Off"),
+        }
+    }
+}
+
 /// What the PDF export was asked for.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct PdfOptions {
@@ -65,6 +92,8 @@ pub struct PdfOptions {
     pub quality: ImageQuality,
     /// Whether the comments go beside the pages.
     pub comments: bool,
+    /// What it is tagged with.
+    pub accessibility: Accessibility,
 }
 
 /// The sheets of a document as they print, with `options`, each with the
@@ -72,6 +101,7 @@ pub struct PdfOptions {
 fn sheets_and_outline(
     editor: &TextEditor,
     options: desk_render::PrintOptions,
+    tagging: Option<&desk_render::Tagging>,
 ) -> (
     Vec<(usize, desk_render::DisplayList)>,
     Vec<desk_render::OutlineEntry>,
@@ -80,7 +110,7 @@ fn sheets_and_outline(
     let printed = editor.printed(&local, heading);
     let layout = editor.printed_layout();
     let mut system = desk_text::TextSystem::new();
-    let sheets = desk_render::paged_sheets(&layout, &printed, options, &mut system);
+    let sheets = desk_render::paged_sheets(&layout, &printed, options, tagging, &mut system);
     (sheets, printed.outline)
 }
 
@@ -110,18 +140,27 @@ pub fn pdf_bytes(
     options: PdfOptions,
     password: Option<&str>,
 ) -> Result<Vec<u8>, String> {
+    let tagging = (options.accessibility != Accessibility::Off)
+        .then(|| editor.tagging(options.accessibility == Accessibility::On));
     let (sheets, outline) = sheets_and_outline(
         editor,
         desk_render::PrintOptions {
             comments: options.comments,
             ..desk_render::PrintOptions::default()
         },
+        tagging.as_ref(),
     );
     let sheets: Vec<_> = sheets.into_iter().map(|(_, sheet)| sheet).collect();
     let mut painter = desk_render::Painter::new().map_err(|e| e.to_string())?;
     painter.set_image_resolution(options.quality.pixels_per_point());
     painter
-        .pdf_bytes_with_password(&sheets, editor.document().metadata(), &outline, password)
+        .export_pdf(
+            &sheets,
+            editor.document().metadata(),
+            &outline,
+            tagging.as_ref(),
+            password,
+        )
         .map_err(|e| e.to_string())
 }
 
@@ -645,7 +684,7 @@ fn print_job(
             // With the comments, a page whose column goes on is followed
             // by sheets of its own, which the range of the dialog counts
             // as pages too.
-            let mut made = sheets_and_outline(&editor, options.get()).0;
+            let mut made = sheets_and_outline(&editor, options.get(), None).0;
             // With Selection, the job has the pages selected alone.
             if operation
                 .print_settings()

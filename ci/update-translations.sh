@@ -34,6 +34,12 @@ extract() {
             --output="$output"
     )
     rm -rf "$copies"
+    # A string that goes on in the next line of the code is read with the
+    # indent of that line, which the app never looks up.
+    if msgcat --no-wrap "$1" | grep -E '^(msgid |msgid_plural )?".*[^ ]   +[^ ]'; then
+        echo "write each of these phrases on one line of the code" >&2
+        exit 1
+    fi
 }
 
 if [[ ${1:-} == --check ]]; then

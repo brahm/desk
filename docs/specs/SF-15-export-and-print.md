@@ -20,6 +20,8 @@ in the sidebar. The PDF can be read by those who use a screen reader.
 - Print uses the print dialog of GNOME. Its tab of the document, with
   Print Comments and Print Page Backgrounds, was in the code and never
   showed (L-008). No test ran a print job (B-219).
+- The PDF had no tags: a screen reader found letters on a page, with no
+  headings, no tables and no descriptions.
 
 ## Acceptance criteria
 
@@ -56,8 +58,12 @@ Print:
 
 The PDF for a screen reader:
 
-- AC-10. Advanced Options of the PDF tab has Accessibility, with Default,
-  On and Off, and the PDF is tagged as it says (PS-1966).
+- AC-10. Advanced Options of the PDF tab, closed at first, has
+  Accessibility, with Default, On and Off (PS-1966). On tags the whole
+  document. Default leaves out the cells of tables of 10,000 cells or
+  more, and Off tags nothing. A paragraph over two pages is one element,
+  and an empty cell keeps its place in its row. The file says the
+  language of the document.
 
 ## Out of this item
 
@@ -79,7 +85,9 @@ The PDF for a screen reader:
   `crates/desk-ui/src/export.rs`, and `tests/ui/exports.py`, which also
   checks that the tab of the document shows.
 - AC-8: seen on the screen.
-- AC-10: with the pull request that builds it.
+- AC-10: `crates/desk-render/tests/tagged.rs`, which reads the elements
+  back with Poppler, the unit test of the tab in `export_dialog.rs`, and
+  `tests/ui/exports.py`.
 
 ## The pull requests
 
@@ -91,6 +99,7 @@ The PDF for a screen reader:
 
 - The password has no hint, and the languages and the categories are those
   that Desk names, not those of Pages (D-099).
+- What a tagged PDF has, in which order, and what is decoration (D-100).
 
 ## Questions for the maker
 

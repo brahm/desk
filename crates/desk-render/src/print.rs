@@ -19,7 +19,8 @@ use desk_layout::DocumentLayout;
 use desk_model::{CharFormat, FontWeight, Length, PageSetup, ParaFormat, Rgba};
 use desk_text::{ParagraphText, TextSystem};
 
-use crate::display::{DisplayList, Item, LinkTarget};
+use crate::display::{DisplayList, Item, LinkTarget, PageLink};
+use crate::tags::Tagging;
 
 /// What prints besides the pages, as the print dialog and the PDF export
 /// of Pages 15.4 offer it.
@@ -113,6 +114,8 @@ pub struct PrintedComment {
 pub struct PrintedLink {
     /// The page, from 0.
     pub page: usize,
+    /// The paragraph of the body, by its index.
+    pub paragraph: usize,
     /// The left, top, right and bottom of the text that links, in
     /// points.
     pub rect: (f32, f32, f32, f32),
@@ -195,18 +198,20 @@ pub fn sheets(
     options: PrintOptions,
     system: &mut TextSystem,
 ) -> Vec<DisplayList> {
-    paged_sheets(layout, printed, options, system)
+    paged_sheets(layout, printed, options, None, system)
         .into_iter()
         .map(|(_, sheet)| sheet)
         .collect()
 }
 
 /// The sheets that print, as [`sheets`] makes them, each with the page it
-/// is of, from 0.
+/// is of, from 0, and with the elements of a tagged PDF when given what
+/// they come from (SF-15 AC-10).
 pub fn paged_sheets(
     layout: &DocumentLayout,
     printed: &Printed,
     options: PrintOptions,
+    tagging: Option<&Tagging>,
     system: &mut TextSystem,
 ) -> Vec<(usize, DisplayList)> {
     let mut out = Vec::with_capacity(layout.pages.len());
@@ -216,16 +221,16 @@ pub fn paged_sheets(
     let beside = options.comments && !printed.comments.is_empty();
     for (index, page) in layout.pages.iter().enumerate() {
         let mut list = if options.backgrounds || page.background.is_none() {
-            DisplayList::laid_out(layout, page)
+            DisplayList::laid_out(layout, page, tagging)
         } else {
             let mut bare = page.clone();
             bare.background = None;
-            DisplayList::laid_out(layout, &bare)
+            DisplayList::laid_out(layout, &bare, tagging)
         };
         // The marks and links are where the text was laid out, and a page
         // of vertical text turns with them (W071).
         add_marks(&mut list, index, printed);
-        add_links(&mut list, index, printed);
+        add_links(&mut list, index, printed, tagging);
         if layout.setup.turns_text() {
             list.turn();
         }
@@ -247,18 +252,21 @@ pub fn paged_sheets(
         // The left margin of this page, the outside one on a left page of
         // facing pages.
         let margin = page.margins.0;
-        let sheets = beside_comments(list, &comments, first, margin, system);
+        let sheets = beside_comments(list, &comments, first, margin, tagging.is_some(), system);
         out.extend(sheets.into_iter().map(|sheet| (index, sheet)));
     }
     out
 }
 
 /// Adds the links of a page and the places on it that links go to.
-fn add_links(list: &mut DisplayList, page: usize, printed: &Printed) {
+fn add_links(list: &mut DisplayList, page: usize, printed: &Printed, tagging: Option<&Tagging>) {
     for link in printed.links.iter().filter(|l| l.page == page) {
         let (x0, y0, x1, y1) = link.rect;
-        list.links
-            .push(((x0, y0, x1 - x0, y1 - y0), link.target.clone()));
+        list.links.push(PageLink {
+            rect: (x0, y0, x1 - x0, y1 - y0),
+            target: link.target.clone(),
+            path: tagging.and_then(|tagging| tagging.body(link.paragraph)),
+        });
     }
     for destination in printed.destinations.iter().filter(|d| d.page == page) {
         list.destinations
@@ -355,6 +363,7 @@ fn beside_comments(
     comments: &[&PrintedComment],
     first: usize,
     margin: f32,
+    tagged: bool,
     system: &mut TextSystem,
 ) -> Vec<DisplayList> {
     let (width, height) = (page.width, page.height);
@@ -369,11 +378,12 @@ fn beside_comments(
     let mut links: Vec<_> = page
         .links
         .into_iter()
-        .map(|((x, y, w, h), target)| {
-            (
-                (left + x * scale, top + y * scale, w * scale, h * scale),
-                target,
-            )
+        .map(|link| {
+            let (x, y, w, h) = link.rect;
+            PageLink {
+                rect: (left + x * scale, top + y * scale, w * scale, h * scale),
+                ..link
+            }
         })
         .collect();
     let mut destinations: Vec<_> = page
@@ -440,9 +450,13 @@ fn beside_comments(
         ..PageSetup::default()
     };
     let laid = desk_layout::paginate_texts(setup, &texts, system);
-    let columns = DisplayList::pages(&laid);
-    let mut sheets = Vec::with_capacity(columns.len());
-    for (i, list) in columns.into_iter().enumerate() {
+    let mut sheets = Vec::with_capacity(laid.pages.len());
+    for (i, column) in laid.pages.iter().enumerate() {
+        let mut list = DisplayList::default();
+        // The comments are read after the page.
+        let path = |paragraph| tagged.then(|| Tagging::comment(first, paragraph));
+        let lines = column.lines.iter().map(|line| (line, path(line.paragraph)));
+        list.lines(lines);
         let (mut sheet, links, destinations) = if i == 0 {
             (
                 std::mem::take(&mut items),

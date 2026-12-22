@@ -29,6 +29,7 @@ mod brush;
 mod contour;
 mod display;
 mod print;
+mod tags;
 
 /// The Cairo bindings, for painting on a context of one's own.
 pub use cairo;
@@ -40,10 +41,11 @@ pub use backend::{
 pub use brush::outline as brush_outline;
 pub use contour::{object_contour, object_contours, trace_contour};
 pub use display::{
-    DisplayList, Item, LinkTarget, Paint, PathOp, PathStroke, PlacedGlyph, drawing_items,
+    DisplayList, Item, LinkTarget, PageLink, Paint, PathOp, PathStroke, PlacedGlyph, drawing_items,
     shape_path,
 };
 pub use print::{
     MarkKind, OutlineEntry, PrintOptions, Printed, PrintedBar, PrintedComment, PrintedDestination,
     PrintedLink, PrintedMark, paged_sheets, sheets,
 };
+pub use tags::{Element, Tagging};

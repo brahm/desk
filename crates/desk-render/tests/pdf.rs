@@ -1562,7 +1562,7 @@ fn exp_08_a_pdf_takes_a_password_to_open() {
     };
     let pdf = Painter::new()
         .unwrap()
-        .pdf_bytes_with_password(&pages, &metadata, &[], Some("pão"))
+        .export_pdf(&pages, &metadata, &[], None, Some("pão"))
         .unwrap();
     assert!(pdf.starts_with(b"%PDF-"));
     // The text is not in the clear, and opens with the password only.
@@ -1606,27 +1606,32 @@ fn w173_a_pdf_keeps_links_destinations_and_its_outline() {
     let layout = layout(&[("Sumário", sans())], PageSetup::a4());
     let mut pages = DisplayList::pages(&layout);
     let mut second = pages[0].clone();
+    let link = |rect, target| desk_render::PageLink {
+        rect,
+        target,
+        path: None,
+    };
     pages[0].links = vec![
-        (
+        link(
             (72.0, 72.0, 120.0, 14.0),
             LinkTarget::Uri("https://example.org/a?b='c'".into()),
         ),
-        (
+        link(
             (72.0, 100.0, 120.0, 14.0),
             LinkTarget::Destination("h:1".into()),
         ),
         // A destination that no page has is left out.
-        (
+        link(
             (72.0, 130.0, 120.0, 14.0),
             LinkTarget::Destination("h:9".into()),
         ),
         // An address beyond ASCII is escaped, as a PDF keeps it.
-        (
+        link(
             (72.0, 190.0, 120.0, 14.0),
             LinkTarget::Uri("https://exemplo.br/relatório".into()),
         ),
         // A link with no size is left out.
-        (
+        link(
             (72.0, 160.0, 0.0, 14.0),
             LinkTarget::Uri("https://example.org/none".into()),
         ),

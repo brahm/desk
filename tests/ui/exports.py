@@ -10,11 +10,13 @@ bus.
 """
 
 import os
+import re
 import shutil
 import subprocess
 import sys
 import tempfile
 import zipfile
+import zlib
 from pathlib import Path
 
 import gi
@@ -55,6 +57,17 @@ def part(path, name):
             return package.read(name).decode()
     except (zipfile.BadZipFile, KeyError, OSError):
         return ""
+
+
+def unpacked(pdf):
+    """The bytes of a PDF with its compressed streams open."""
+    data = pdf.read_bytes()
+    for stream in re.finditer(rb"stream\r?\n", data):
+        try:
+            data += zlib.decompressobj().decompress(data[stream.end():])
+        except zlib.error:
+            pass
+    return data
 
 
 def opened(name, path):
@@ -108,6 +121,14 @@ def text_document(work):
         press_control(app, "Cancel")
         wait_for("the dialog to close", lambda: control(app, "Save…") is None)
         check("Cancel makes no file", not list((work / "Out").glob("*.pdf")))
+
+        activate("Writer", "export-pdf")
+        press_control(app, "Save…")
+        pdf = work / "Out" / "Text.pdf"
+        pick(app, "Export to PDF", "Save", pdf)
+        wait_for("the PDF", lambda: pdf.exists() and pdf.read_bytes().rstrip().endswith(b"%%EOF"))
+        check("Export To writes a PDF tagged for screen readers (W173, PS-1966)",
+              b"/StructTreeRoot" in unpacked(pdf))
     finally:
         process.terminate()
         process.wait(timeout=10)

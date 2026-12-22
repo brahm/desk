@@ -24,6 +24,15 @@ impl TextEditor {
         Self::main_layout(&self.state.borrow()).clone()
     }
 
+    /// What the elements of the tagged PDF of the document come from
+    /// (SF-15 AC-10), with the cells of every table or without those of
+    /// large ones.
+    pub fn tagging(&self, every_cell: bool) -> desk_render::Tagging {
+        let state = self.state.borrow();
+        let language = crate::language_region::system_language();
+        desk_render::Tagging::new(Self::main_document(&state), language.tag(), every_cell)
+    }
+
     /// The marks of the tracked changes and the comments of the pages,
     /// for the author of this computer named `local`, each comment with
     /// who wrote it and when, and those of its replies, as `heading`
@@ -168,6 +177,7 @@ impl TextEditor {
                     if let Some(target) = target {
                         links.extend(rects(index, start, end).into_iter().map(|r| PrintedLink {
                             page: r.page,
+                            paragraph: index,
                             rect: (r.x0 as f32, r.y0 as f32, r.x1 as f32, r.y1 as f32),
                             target: target.clone(),
                         }));
@@ -203,6 +213,7 @@ impl TextEditor {
                     .into_iter()
                     .map(|r| PrintedLink {
                         page: r.page,
+                        paragraph: index,
                         rect: (r.x0 as f32, r.y0 as f32, r.x1 as f32, r.y1 as f32),
                         target: LinkTarget::Destination(name.clone()),
                     }),

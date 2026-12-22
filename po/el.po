@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Desk\n"
 "Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
-"POT-Creation-Date: 2026-12-22 05:39+0000\n"
+"POT-Creation-Date: 2026-12-22 05:41+0000\n"
 "PO-Revision-Date: 2026-12-01 06:00+0000\n"
 "Last-Translator: Claude (machine translation, to be reviewed)\n"
 "Language-Team: Greek\n"
@@ -197,8 +197,8 @@ msgstr "Όνομα"
 #: crates/desk-ui/src/comments_page.rs:606
 #: crates/desk-ui/src/custom_format.rs:270
 #: crates/desk-ui/src/custom_format.rs:304 crates/desk-ui/src/editing.rs:5120
-#: crates/desk-ui/src/equation_editor.rs:122 crates/desk-ui/src/export.rs:508
-#: crates/desk-ui/src/export_dialog.rs:439
+#: crates/desk-ui/src/equation_editor.rs:122 crates/desk-ui/src/export.rs:547
+#: crates/desk-ui/src/export_dialog.rs:454
 #: crates/desk-ui/src/language_region.rs:329 crates/desk-ui/src/password.rs:72
 #: crates/desk-ui/src/password.rs:144 crates/desk-ui/src/reduce.rs:557
 #: crates/desk-ui/src/reduce.rs:592 crates/desk-ui/src/styles_drawer.rs:622
@@ -635,7 +635,7 @@ msgid "Show only the rows that match rules."
 msgstr "Εμφάνιση μόνο των γραμμών που ταιριάζουν με κανόνες."
 
 #: crates/desk-tables/src/inspector.rs:198
-#: crates/desk-ui/src/export_dialog.rs:346
+#: crates/desk-ui/src/export_dialog.rs:361
 #: crates/desk-ui/src/shape_popover.rs:63
 msgid "Categories"
 msgstr "Κατηγορίες"
@@ -659,7 +659,7 @@ msgid "Charts"
 msgstr "Γραφήματα"
 
 #: crates/desk-tables/src/inspector.rs:239 crates/desk-ui/src/area.rs:43
-#: crates/desk-ui/src/export.rs:585 crates/desk-ui/src/export.rs:597
+#: crates/desk-ui/src/export.rs:624 crates/desk-ui/src/export.rs:636
 #: crates/desk-ui/src/formatting.rs:312 crates/desk-ui/src/formatting.rs:507
 #: crates/desk-ui/src/inspector.rs:125 crates/desk-ui/src/links_pane.rs:85
 #: crates/desk-ui/src/links_pane.rs:611 crates/desk-ui/src/shape_library.rs:525
@@ -1127,7 +1127,7 @@ msgstr "Καταγράφηκε"
 msgid "Insert"
 msgstr "Εισαγωγή"
 
-#: crates/desk-ui/src/captured_pages.rs:78 crates/desk-ui/src/export.rs:161
+#: crates/desk-ui/src/captured_pages.rs:78 crates/desk-ui/src/export.rs:200
 #: crates/desk-ui/src/lib.rs:186 crates/desk-ui/src/page_templates.rs:106
 #: crates/desk-ui/src/replace_file.rs:97
 #: crates/desk-ui/src/styles_drawer.rs:560 crates/desk-ui/src/window.rs:579
@@ -1325,6 +1325,7 @@ msgstr "Άξονας κατηγοριών"
 #: crates/desk-ui/src/chart_pane.rs:56
 #: crates/desk-ui/src/editing/objects.rs:1833
 #: crates/desk-ui/src/editing/objects.rs:1861 crates/desk-ui/src/effects.rs:100
+#: crates/desk-ui/src/export.rs:81
 msgid "Default"
 msgstr "Προεπιλογή"
 
@@ -1344,8 +1345,8 @@ msgstr "Υφές"
 #: crates/desk-ui/src/chart_pane.rs:436 crates/desk-ui/src/chart_pane.rs:572
 #: crates/desk-ui/src/color_popover.rs:160 crates/desk-ui/src/effects.rs:85
 #: crates/desk-ui/src/effects.rs:109 crates/desk-ui/src/effects.rs:177
-#: crates/desk-ui/src/export_dialog.rs:225
-#: crates/desk-ui/src/export_dialog.rs:377 crates/desk-ui/src/fonts.rs:187
+#: crates/desk-ui/src/export_dialog.rs:240
+#: crates/desk-ui/src/export_dialog.rs:392 crates/desk-ui/src/fonts.rs:187
 #: crates/desk-ui/src/format_pane.rs:40 crates/desk-ui/src/format_pane.rs:101
 #: crates/desk-ui/src/format_pane.rs:137 crates/desk-ui/src/format_pane.rs:249
 #: crates/desk-ui/src/format_pane.rs:284 crates/desk-ui/src/format_pane.rs:291
@@ -4516,71 +4517,79 @@ msgstr "Καλύτερη"
 msgid "Best"
 msgstr "Βέλτιστη"
 
-#: crates/desk-ui/src/export.rs:99
+#: crates/desk-ui/src/export.rs:82 crates/desk-ui/src/review_bar.rs:146
+msgid "On"
+msgstr "Ενεργή"
+
+#: crates/desk-ui/src/export.rs:83
+msgid "Off"
+msgstr "Ανενεργή"
+
+#: crates/desk-ui/src/export.rs:129
 msgid "Unknown author"
 msgstr "Άγνωστος συντάκτης"
 
-#: crates/desk-ui/src/export.rs:135
+#: crates/desk-ui/src/export.rs:174
 msgid "Pictures"
 msgstr "Εικόνες"
 
-#: crates/desk-ui/src/export.rs:141
+#: crates/desk-ui/src/export.rs:180
 msgid "Choose a Cover"
 msgstr "Επιλογή εξωφύλλου"
 
-#: crates/desk-ui/src/export.rs:158
+#: crates/desk-ui/src/export.rs:197
 msgid "The Cover Could Not Be Read"
 msgstr "Δεν ήταν δυνατή η ανάγνωση του εξωφύλλου"
 
-#: crates/desk-ui/src/export.rs:209
+#: crates/desk-ui/src/export.rs:248
 msgid "PDF document"
 msgstr "Έγγραφο PDF"
 
-#: crates/desk-ui/src/export.rs:210
+#: crates/desk-ui/src/export.rs:249
 msgid "EPUB book"
 msgstr "Βιβλίο EPUB"
 
-#: crates/desk-ui/src/export.rs:211
+#: crates/desk-ui/src/export.rs:250
 msgid "Word document"
 msgstr "Έγγραφο Word"
 
-#: crates/desk-ui/src/export.rs:218 crates/desk-ui/src/window.rs:2909
+#: crates/desk-ui/src/export.rs:257 crates/desk-ui/src/window.rs:2909
 msgid "Save as Template"
 msgstr "Αποθήκευση ως πρότυπο"
 
-#: crates/desk-ui/src/export.rs:221
+#: crates/desk-ui/src/export.rs:260
 msgid "Export to PDF"
 msgstr "Εξαγωγή σε PDF"
 
-#: crates/desk-ui/src/export.rs:222
+#: crates/desk-ui/src/export.rs:261
 msgid "Export to EPUB"
 msgstr "Εξαγωγή σε EPUB"
 
-#: crates/desk-ui/src/export.rs:223
+#: crates/desk-ui/src/export.rs:262
 msgid "Export to Word"
 msgstr "Εξαγωγή σε Word"
 
-#: crates/desk-ui/src/export.rs:503 crates/desk-ui/src/window.rs:3523
+#: crates/desk-ui/src/export.rs:542 crates/desk-ui/src/window.rs:3523
 msgid "Replace {name}?"
 msgstr "Αντικατάσταση του {name};"
 
-#: crates/desk-ui/src/export.rs:505 crates/desk-ui/src/window.rs:3525
+#: crates/desk-ui/src/export.rs:544 crates/desk-ui/src/window.rs:3525
 msgid ""
 "A file with this name already exists. Replacing it overwrites its contents."
 msgstr ""
 "Υπάρχει ήδη αρχείο με αυτό το όνομα. Η αντικατάσταση θα γράψει πάνω στα "
 "περιεχόμενά του."
 
-#: crates/desk-ui/src/export.rs:509 crates/desk-ui/src/find.rs:254
+#: crates/desk-ui/src/export.rs:548 crates/desk-ui/src/find.rs:254
 #: crates/desk-ui/src/window.rs:3006 crates/desk-ui/src/window.rs:3529
 msgid "_Replace"
 msgstr "Α_ντικατάσταση"
 
-#: crates/desk-ui/src/export.rs:608
+#: crates/desk-ui/src/export.rs:647
 msgid "Print _comments"
 msgstr "Εκτύπωση _σχολίων"
 
-#: crates/desk-ui/src/export.rs:611
+#: crates/desk-ui/src/export.rs:650
 msgid "Print page _backgrounds"
 msgstr "Εκτύπωση _φόντου σελίδων"
 
@@ -4718,98 +4727,109 @@ msgstr "_Ποιότητα εικόνας"
 msgid "Include Co_mments"
 msgstr "Συμπερίληψη _σχολίων"
 
-#: crates/desk-ui/src/export_dialog.rs:133
+#: crates/desk-ui/src/export_dialog.rs:130
+msgid "_Accessibility"
+msgstr "Πρ_οσβασιμότητα"
+
+#: crates/desk-ui/src/export_dialog.rs:132
+msgid ""
+"Marks the headings, lists, tables and figures for screen readers. Default "
+"leaves out the cells of tables of 10,000 cells or more."
+msgstr "Σημαίνει τις επικεφαλίδες, τις λίστες, τους πίνακες και τις εικόνες για τους αναγνώστες οθόνης. Η επιλογή «Προεπιλογή» παραλείπει τα κελιά πινάκων με 10.000 ή περισσότερα κελιά."
+
+#: crates/desk-ui/src/export_dialog.rs:135
+#: crates/desk-ui/src/export_dialog.rs:267
+#: crates/desk-ui/src/object_text_pane.rs:181
+msgid "Advanced Options"
+msgstr "Επιλογές για προχωρημένους"
+
+#: crates/desk-ui/src/export_dialog.rs:144
 msgid "To choose the pages or to put more than one on a sheet, use Print."
 msgstr ""
 "Για να επιλέξετε σελίδες ή να βάλετε πάνω από μία σε κάθε φύλλο, "
 "χρησιμοποιήστε την εκτύπωση."
 
-#: crates/desk-ui/src/export_dialog.rs:221
+#: crates/desk-ui/src/export_dialog.rs:236
 msgid "_Title"
 msgstr "_Τίτλος"
 
-#: crates/desk-ui/src/export_dialog.rs:223
+#: crates/desk-ui/src/export_dialog.rs:238
 msgid "_Author"
 msgstr "_Συντάκτης"
 
-#: crates/desk-ui/src/export_dialog.rs:225
+#: crates/desk-ui/src/export_dialog.rs:240
 msgid "First Page"
 msgstr "Πρώτη σελίδα"
 
-#: crates/desk-ui/src/export_dialog.rs:225
+#: crates/desk-ui/src/export_dialog.rs:240
 msgid "Picture…"
 msgstr "Εικόνα…"
 
-#: crates/desk-ui/src/export_dialog.rs:226
+#: crates/desk-ui/src/export_dialog.rs:241
 msgid "C_over"
 msgstr "Ε_ξώφυλλο"
 
-#: crates/desk-ui/src/export_dialog.rs:229
+#: crates/desk-ui/src/export_dialog.rs:244
 msgid "Fixed Layout"
 msgstr "Σταθερή διάταξη"
 
-#: crates/desk-ui/src/export_dialog.rs:229
+#: crates/desk-ui/src/export_dialog.rs:244
 msgid "Reflowable"
 msgstr "Αναδιατασσόμενη"
 
-#: crates/desk-ui/src/export_dialog.rs:230
+#: crates/desk-ui/src/export_dialog.rs:245
 msgid "La_yout"
 msgstr "_Διάταξη"
 
-#: crates/desk-ui/src/export_dialog.rs:233
+#: crates/desk-ui/src/export_dialog.rs:248
 msgid "Single Page"
 msgstr "Μία σελίδα"
 
-#: crates/desk-ui/src/export_dialog.rs:233
+#: crates/desk-ui/src/export_dialog.rs:248
 msgid "Two Pages"
 msgstr "Δύο σελίδες"
 
-#: crates/desk-ui/src/export_dialog.rs:234
+#: crates/desk-ui/src/export_dialog.rs:249
 msgid "_View As"
 msgstr "_Προβολή ως"
 
-#: crates/desk-ui/src/export_dialog.rs:242
+#: crates/desk-ui/src/export_dialog.rs:257
 msgid "Each page looks as it does in the document"
 msgstr "Κάθε σελίδα φαίνεται όπως στο έγγραφο"
 
-#: crates/desk-ui/src/export_dialog.rs:244
+#: crates/desk-ui/src/export_dialog.rs:259
 msgid ""
 "The text adapts to the screen, and the reader chooses the size of the letters"
 msgstr ""
 "Το κείμενο προσαρμόζεται στην οθόνη και ο αναγνώστης επιλέγει το μέγεθος των "
 "γραμμάτων"
 
-#: crates/desk-ui/src/export_dialog.rs:252
-#: crates/desk-ui/src/object_text_pane.rs:181
-msgid "Advanced Options"
-msgstr "Επιλογές για προχωρημένους"
-
-#: crates/desk-ui/src/export_dialog.rs:254
+#: crates/desk-ui/src/export_dialog.rs:269
 msgid "Cate_gory"
 msgstr "Κατη_γορία"
 
-#: crates/desk-ui/src/export_dialog.rs:258
+#: crates/desk-ui/src/export_dialog.rs:273
 #: crates/desk-ui/src/language_region.rs:247
 msgid "_Language"
 msgstr "Γ_λώσσα"
 
-#: crates/desk-ui/src/export_dialog.rs:267
+#: crates/desk-ui/src/export_dialog.rs:282
 msgid "_Use Table of Contents"
 msgstr "_Χρήση πίνακα περιεχομένων"
 
-#: crates/desk-ui/src/export_dialog.rs:269
+#: crates/desk-ui/src/export_dialog.rs:284
 msgid "The contents of the book list the styles of the table of contents"
 msgstr "Τα περιεχόμενα του βιβλίου παραθέτουν τα στυλ του πίνακα περιεχομένων"
 
-#: crates/desk-ui/src/export_dialog.rs:273
+#: crates/desk-ui/src/export_dialog.rs:288
 msgid "_Embed Fonts"
 msgstr "Ε_νσωμάτωση γραμματοσειρών"
 
-#: crates/desk-ui/src/export_dialog.rs:441 crates/desk-ui/src/window.rs:2915
+#: crates/desk-ui/src/export_dialog.rs:456 crates/desk-ui/src/window.rs:2915
 msgid "_Save…"
 msgstr "_Αποθήκευση…"
 
-#: crates/desk-ui/src/export_dialog.rs:477
+#: crates/desk-ui/src/export_dialog.rs:492
 msgid "Export"
 msgstr "Εξαγωγή"
 
@@ -8321,10 +8341,6 @@ msgstr "Καταγραφή αλλαγών"
 #: crates/desk-ui/src/review_bar.rs:104 crates/desk-ui/src/review_bar.rs:106
 msgid "Tracking Actions"
 msgstr "Ενέργειες παρακολούθησης"
-
-#: crates/desk-ui/src/review_bar.rs:146
-msgid "On"
-msgstr "Ενεργή"
 
 #: crates/desk-ui/src/review_bar.rs:146
 msgid "Paused"

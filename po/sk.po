@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Desk\n"
 "Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
-"POT-Creation-Date: 2026-12-22 05:39+0000\n"
+"POT-Creation-Date: 2026-12-22 05:41+0000\n"
 "PO-Revision-Date: 2026-12-01 06:00+0000\n"
 "Last-Translator: Claude (machine translation, to be reviewed)\n"
 "Language-Team: Slovak\n"
@@ -197,8 +197,8 @@ msgstr "Názov"
 #: crates/desk-ui/src/comments_page.rs:606
 #: crates/desk-ui/src/custom_format.rs:270
 #: crates/desk-ui/src/custom_format.rs:304 crates/desk-ui/src/editing.rs:5120
-#: crates/desk-ui/src/equation_editor.rs:122 crates/desk-ui/src/export.rs:508
-#: crates/desk-ui/src/export_dialog.rs:439
+#: crates/desk-ui/src/equation_editor.rs:122 crates/desk-ui/src/export.rs:547
+#: crates/desk-ui/src/export_dialog.rs:454
 #: crates/desk-ui/src/language_region.rs:329 crates/desk-ui/src/password.rs:72
 #: crates/desk-ui/src/password.rs:144 crates/desk-ui/src/reduce.rs:557
 #: crates/desk-ui/src/reduce.rs:592 crates/desk-ui/src/styles_drawer.rs:622
@@ -636,7 +636,7 @@ msgid "Show only the rows that match rules."
 msgstr "Zobrazte iba riadky, ktoré zodpovedajú pravidlám."
 
 #: crates/desk-tables/src/inspector.rs:198
-#: crates/desk-ui/src/export_dialog.rs:346
+#: crates/desk-ui/src/export_dialog.rs:361
 #: crates/desk-ui/src/shape_popover.rs:63
 msgid "Categories"
 msgstr "Kategórie"
@@ -659,7 +659,7 @@ msgid "Charts"
 msgstr "Grafy"
 
 #: crates/desk-tables/src/inspector.rs:239 crates/desk-ui/src/area.rs:43
-#: crates/desk-ui/src/export.rs:585 crates/desk-ui/src/export.rs:597
+#: crates/desk-ui/src/export.rs:624 crates/desk-ui/src/export.rs:636
 #: crates/desk-ui/src/formatting.rs:312 crates/desk-ui/src/formatting.rs:507
 #: crates/desk-ui/src/inspector.rs:125 crates/desk-ui/src/links_pane.rs:85
 #: crates/desk-ui/src/links_pane.rs:611 crates/desk-ui/src/shape_library.rs:525
@@ -1125,7 +1125,7 @@ msgstr "Zachytené"
 msgid "Insert"
 msgstr "Vložiť"
 
-#: crates/desk-ui/src/captured_pages.rs:78 crates/desk-ui/src/export.rs:161
+#: crates/desk-ui/src/captured_pages.rs:78 crates/desk-ui/src/export.rs:200
 #: crates/desk-ui/src/lib.rs:186 crates/desk-ui/src/page_templates.rs:106
 #: crates/desk-ui/src/replace_file.rs:97
 #: crates/desk-ui/src/styles_drawer.rs:560 crates/desk-ui/src/window.rs:579
@@ -1324,6 +1324,7 @@ msgstr "Os kategórií"
 #: crates/desk-ui/src/chart_pane.rs:56
 #: crates/desk-ui/src/editing/objects.rs:1833
 #: crates/desk-ui/src/editing/objects.rs:1861 crates/desk-ui/src/effects.rs:100
+#: crates/desk-ui/src/export.rs:81
 msgid "Default"
 msgstr "Predvolené"
 
@@ -1343,8 +1344,8 @@ msgstr "Textúry"
 #: crates/desk-ui/src/chart_pane.rs:436 crates/desk-ui/src/chart_pane.rs:572
 #: crates/desk-ui/src/color_popover.rs:160 crates/desk-ui/src/effects.rs:85
 #: crates/desk-ui/src/effects.rs:109 crates/desk-ui/src/effects.rs:177
-#: crates/desk-ui/src/export_dialog.rs:225
-#: crates/desk-ui/src/export_dialog.rs:377 crates/desk-ui/src/fonts.rs:187
+#: crates/desk-ui/src/export_dialog.rs:240
+#: crates/desk-ui/src/export_dialog.rs:392 crates/desk-ui/src/fonts.rs:187
 #: crates/desk-ui/src/format_pane.rs:40 crates/desk-ui/src/format_pane.rs:101
 #: crates/desk-ui/src/format_pane.rs:137 crates/desk-ui/src/format_pane.rs:249
 #: crates/desk-ui/src/format_pane.rs:284 crates/desk-ui/src/format_pane.rs:291
@@ -4521,69 +4522,77 @@ msgstr "Lepšia"
 msgid "Best"
 msgstr "Najlepšia"
 
-#: crates/desk-ui/src/export.rs:99
+#: crates/desk-ui/src/export.rs:82 crates/desk-ui/src/review_bar.rs:146
+msgid "On"
+msgstr "Zapnuté"
+
+#: crates/desk-ui/src/export.rs:83
+msgid "Off"
+msgstr "Vypnuté"
+
+#: crates/desk-ui/src/export.rs:129
 msgid "Unknown author"
 msgstr "Neznámy autor"
 
-#: crates/desk-ui/src/export.rs:135
+#: crates/desk-ui/src/export.rs:174
 msgid "Pictures"
 msgstr "Obrázky"
 
-#: crates/desk-ui/src/export.rs:141
+#: crates/desk-ui/src/export.rs:180
 msgid "Choose a Cover"
 msgstr "Zvoľte obálku"
 
-#: crates/desk-ui/src/export.rs:158
+#: crates/desk-ui/src/export.rs:197
 msgid "The Cover Could Not Be Read"
 msgstr "Obálku nemožno načítať"
 
-#: crates/desk-ui/src/export.rs:209
+#: crates/desk-ui/src/export.rs:248
 msgid "PDF document"
 msgstr "Dokument PDF"
 
-#: crates/desk-ui/src/export.rs:210
+#: crates/desk-ui/src/export.rs:249
 msgid "EPUB book"
 msgstr "Kniha EPUB"
 
-#: crates/desk-ui/src/export.rs:211
+#: crates/desk-ui/src/export.rs:250
 msgid "Word document"
 msgstr "Dokument Word"
 
-#: crates/desk-ui/src/export.rs:218 crates/desk-ui/src/window.rs:2909
+#: crates/desk-ui/src/export.rs:257 crates/desk-ui/src/window.rs:2909
 msgid "Save as Template"
 msgstr "Uložiť ako šablónu"
 
-#: crates/desk-ui/src/export.rs:221
+#: crates/desk-ui/src/export.rs:260
 msgid "Export to PDF"
 msgstr "Exportovať do PDF"
 
-#: crates/desk-ui/src/export.rs:222
+#: crates/desk-ui/src/export.rs:261
 msgid "Export to EPUB"
 msgstr "Exportovať do EPUB"
 
-#: crates/desk-ui/src/export.rs:223
+#: crates/desk-ui/src/export.rs:262
 msgid "Export to Word"
 msgstr "Exportovať do Wordu"
 
-#: crates/desk-ui/src/export.rs:503 crates/desk-ui/src/window.rs:3523
+#: crates/desk-ui/src/export.rs:542 crates/desk-ui/src/window.rs:3523
 msgid "Replace {name}?"
 msgstr "Nahradiť {name}?"
 
-#: crates/desk-ui/src/export.rs:505 crates/desk-ui/src/window.rs:3525
+#: crates/desk-ui/src/export.rs:544 crates/desk-ui/src/window.rs:3525
 msgid ""
 "A file with this name already exists. Replacing it overwrites its contents."
 msgstr "Súbor s týmto názvom už existuje. Nahradením prepíšete jeho obsah."
 
-#: crates/desk-ui/src/export.rs:509 crates/desk-ui/src/find.rs:254
+#: crates/desk-ui/src/export.rs:548 crates/desk-ui/src/find.rs:254
 #: crates/desk-ui/src/window.rs:3006 crates/desk-ui/src/window.rs:3529
 msgid "_Replace"
 msgstr "Na_hradiť"
 
-#: crates/desk-ui/src/export.rs:608
+#: crates/desk-ui/src/export.rs:647
 msgid "Print _comments"
 msgstr "Tlačiť _komentáre"
 
-#: crates/desk-ui/src/export.rs:611
+#: crates/desk-ui/src/export.rs:650
 msgid "Print page _backgrounds"
 msgstr "Tlačiť _pozadia strán"
 
@@ -4721,94 +4730,105 @@ msgstr "Kvalita _obrázkov"
 msgid "Include Co_mments"
 msgstr "Zahrnúť _komentáre"
 
-#: crates/desk-ui/src/export_dialog.rs:133
-msgid "To choose the pages or to put more than one on a sheet, use Print."
-msgstr "Ak chcete vybrať strany alebo ich dať na hárok viac, použite tlač."
+#: crates/desk-ui/src/export_dialog.rs:130
+msgid "_Accessibility"
+msgstr "_Prístupnosť"
 
-#: crates/desk-ui/src/export_dialog.rs:221
-msgid "_Title"
-msgstr "_Názov"
-
-#: crates/desk-ui/src/export_dialog.rs:223
-msgid "_Author"
-msgstr "_Autor"
-
-#: crates/desk-ui/src/export_dialog.rs:225
-msgid "First Page"
-msgstr "Prvá strana"
-
-#: crates/desk-ui/src/export_dialog.rs:225
-msgid "Picture…"
-msgstr "Obrázok…"
-
-#: crates/desk-ui/src/export_dialog.rs:226
-msgid "C_over"
-msgstr "_Obálka"
-
-#: crates/desk-ui/src/export_dialog.rs:229
-msgid "Fixed Layout"
-msgstr "Pevné rozloženie"
-
-#: crates/desk-ui/src/export_dialog.rs:229
-msgid "Reflowable"
-msgstr "Prispôsobivé"
-
-#: crates/desk-ui/src/export_dialog.rs:230
-msgid "La_yout"
-msgstr "_Rozloženie"
-
-#: crates/desk-ui/src/export_dialog.rs:233
-msgid "Single Page"
-msgstr "Jedna strana"
-
-#: crates/desk-ui/src/export_dialog.rs:233
-msgid "Two Pages"
-msgstr "Dve strany"
-
-#: crates/desk-ui/src/export_dialog.rs:234
-msgid "_View As"
-msgstr "_Zobraziť ako"
-
-#: crates/desk-ui/src/export_dialog.rs:242
-msgid "Each page looks as it does in the document"
-msgstr "Každá strana vyzerá ako v dokumente"
-
-#: crates/desk-ui/src/export_dialog.rs:244
+#: crates/desk-ui/src/export_dialog.rs:132
 msgid ""
-"The text adapts to the screen, and the reader chooses the size of the letters"
-msgstr "Text sa prispôsobí obrazovke a čitateľ si zvolí veľkosť písmen"
+"Marks the headings, lists, tables and figures for screen readers. Default "
+"leaves out the cells of tables of 10,000 cells or more."
+msgstr "Označí nadpisy, zoznamy, tabuľky a obrázky pre čítačky obrazovky. Voľba „Predvolené“ vynechá bunky tabuliek s 10 000 a viac bunkami."
 
-#: crates/desk-ui/src/export_dialog.rs:252
+#: crates/desk-ui/src/export_dialog.rs:135
+#: crates/desk-ui/src/export_dialog.rs:267
 #: crates/desk-ui/src/object_text_pane.rs:181
 msgid "Advanced Options"
 msgstr "Pokročilé voľby"
 
-#: crates/desk-ui/src/export_dialog.rs:254
+#: crates/desk-ui/src/export_dialog.rs:144
+msgid "To choose the pages or to put more than one on a sheet, use Print."
+msgstr "Ak chcete vybrať strany alebo ich dať na hárok viac, použite tlač."
+
+#: crates/desk-ui/src/export_dialog.rs:236
+msgid "_Title"
+msgstr "_Názov"
+
+#: crates/desk-ui/src/export_dialog.rs:238
+msgid "_Author"
+msgstr "_Autor"
+
+#: crates/desk-ui/src/export_dialog.rs:240
+msgid "First Page"
+msgstr "Prvá strana"
+
+#: crates/desk-ui/src/export_dialog.rs:240
+msgid "Picture…"
+msgstr "Obrázok…"
+
+#: crates/desk-ui/src/export_dialog.rs:241
+msgid "C_over"
+msgstr "_Obálka"
+
+#: crates/desk-ui/src/export_dialog.rs:244
+msgid "Fixed Layout"
+msgstr "Pevné rozloženie"
+
+#: crates/desk-ui/src/export_dialog.rs:244
+msgid "Reflowable"
+msgstr "Prispôsobivé"
+
+#: crates/desk-ui/src/export_dialog.rs:245
+msgid "La_yout"
+msgstr "_Rozloženie"
+
+#: crates/desk-ui/src/export_dialog.rs:248
+msgid "Single Page"
+msgstr "Jedna strana"
+
+#: crates/desk-ui/src/export_dialog.rs:248
+msgid "Two Pages"
+msgstr "Dve strany"
+
+#: crates/desk-ui/src/export_dialog.rs:249
+msgid "_View As"
+msgstr "_Zobraziť ako"
+
+#: crates/desk-ui/src/export_dialog.rs:257
+msgid "Each page looks as it does in the document"
+msgstr "Každá strana vyzerá ako v dokumente"
+
+#: crates/desk-ui/src/export_dialog.rs:259
+msgid ""
+"The text adapts to the screen, and the reader chooses the size of the letters"
+msgstr "Text sa prispôsobí obrazovke a čitateľ si zvolí veľkosť písmen"
+
+#: crates/desk-ui/src/export_dialog.rs:269
 msgid "Cate_gory"
 msgstr "_Kategória"
 
-#: crates/desk-ui/src/export_dialog.rs:258
+#: crates/desk-ui/src/export_dialog.rs:273
 #: crates/desk-ui/src/language_region.rs:247
 msgid "_Language"
 msgstr "_Jazyk"
 
-#: crates/desk-ui/src/export_dialog.rs:267
+#: crates/desk-ui/src/export_dialog.rs:282
 msgid "_Use Table of Contents"
 msgstr "Použiť o_bsah"
 
-#: crates/desk-ui/src/export_dialog.rs:269
+#: crates/desk-ui/src/export_dialog.rs:284
 msgid "The contents of the book list the styles of the table of contents"
 msgstr "Obsah knihy uvádza štýly obsahu"
 
-#: crates/desk-ui/src/export_dialog.rs:273
+#: crates/desk-ui/src/export_dialog.rs:288
 msgid "_Embed Fonts"
 msgstr "Vložiť _písma"
 
-#: crates/desk-ui/src/export_dialog.rs:441 crates/desk-ui/src/window.rs:2915
+#: crates/desk-ui/src/export_dialog.rs:456 crates/desk-ui/src/window.rs:2915
 msgid "_Save…"
 msgstr "_Uložiť…"
 
-#: crates/desk-ui/src/export_dialog.rs:477
+#: crates/desk-ui/src/export_dialog.rs:492
 msgid "Export"
 msgstr "Exportovať"
 
@@ -8290,10 +8310,6 @@ msgstr "Zaznamenávať zmeny"
 #: crates/desk-ui/src/review_bar.rs:104 crates/desk-ui/src/review_bar.rs:106
 msgid "Tracking Actions"
 msgstr "Akcie sledovania"
-
-#: crates/desk-ui/src/review_bar.rs:146
-msgid "On"
-msgstr "Zapnuté"
 
 #: crates/desk-ui/src/review_bar.rs:146
 msgid "Paused"
