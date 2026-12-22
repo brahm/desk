@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Desk\n"
 "Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
-"POT-Creation-Date: 2026-12-22 08:58+0000\n"
+"POT-Creation-Date: 2026-12-22 09:51+0000\n"
 "PO-Revision-Date: 2026-12-01 06:00+0000\n"
 "Last-Translator: Claude (machine translation, to be reviewed)\n"
 "Language-Team: Romanian\n"
@@ -53,7 +53,7 @@ msgstr "Alb"
 #: crates/desk-tables/src/inspector.rs:247
 #: crates/desk-tables/src/inspector.rs:357 crates/desk-tables/src/main.rs:171
 #: crates/desk-tables/src/main.rs:180 crates/desk-ui/src/inspector.rs:162
-#: crates/desk-writer/src/main.rs:232
+#: crates/desk-writer/src/main.rs:233
 msgid "Sheet"
 msgstr "Foaie"
 
@@ -65,7 +65,7 @@ msgstr "Foaie"
 #: crates/desk-ui/src/formatting.rs:467 crates/desk-ui/src/inspector.rs:114
 #: crates/desk-ui/src/mail_merge.rs:258 crates/desk-ui/src/table_pane.rs:271
 #: crates/desk-ui/src/window/header.rs:97
-#: crates/desk-ui/src/window/header.rs:260 crates/desk-writer/src/main.rs:232
+#: crates/desk-ui/src/window/header.rs:260 crates/desk-writer/src/main.rs:233
 msgid "Table"
 msgstr "Tabel"
 
@@ -74,9 +74,8 @@ msgid "Desk Slides opens OpenDocument presentations (.odp)."
 msgstr "Desk Slides deschide prezentări OpenDocument (.odp)."
 
 #: crates/desk-slides/src/main.rs:99
-#, fuzzy
 msgid "Fit Slide"
-msgstr "_Potrivește diapozitivul"
+msgstr "Potrivește diapozitivul"
 
 #: crates/desk-slides/src/main.rs:106
 #: crates/desk-ui/src/document_controls.rs:439
@@ -84,9 +83,8 @@ msgid "Go to Slide"
 msgstr "Mergi la diapozitiv"
 
 #: crates/desk-slides/src/main.rs:111
-#, fuzzy
 msgid "Slide…"
-msgstr "Diapozitiv"
+msgstr "Diapozitiv…"
 
 #: crates/desk-tables/src/area.rs:42
 msgid "Tables and Charts"
@@ -98,12 +96,13 @@ msgid "Table Styles"
 msgstr "Stiluri de tabel"
 
 #: crates/desk-tables/src/area.rs:54 crates/desk-ui/src/comments_page.rs:184
-#: crates/desk-ui/src/properties.rs:106 crates/desk-ui/src/window.rs:773
+#: crates/desk-ui/src/properties.rs:106 crates/desk-ui/src/window.rs:5782
+#: crates/desk-ui/src/window/slides.rs:120
 msgid "Comments"
 msgstr "Comentarii"
 
 #: crates/desk-tables/src/area.rs:57 crates/desk-ui/src/find.rs:630
-#: crates/desk-ui/src/window.rs:779
+#: crates/desk-ui/src/window.rs:5796
 msgid "Search Results"
 msgstr "Rezultatele căutării"
 
@@ -152,7 +151,7 @@ msgid "Blue Fill"
 msgstr "Umplere albastră"
 
 #: crates/desk-tables/src/area.rs:213 crates/desk-ui/src/comments_page.rs:188
-#: crates/desk-ui/src/review_bar.rs:169 crates/desk-ui/src/window.rs:6929
+#: crates/desk-ui/src/review_bar.rs:169 crates/desk-ui/src/window/slides.rs:237
 msgid "No Comments"
 msgstr "Niciun comentariu"
 
@@ -221,21 +220,21 @@ msgstr "Nume"
 #: crates/desk-ui/src/styles_drawer.rs:684
 #: crates/desk-ui/src/styles_drawer.rs:821
 #: crates/desk-ui/src/styles_drawer.rs:894 crates/desk-ui/src/thumbnails.rs:625
-#: crates/desk-ui/src/window.rs:2531 crates/desk-ui/src/window.rs:2669
-#: crates/desk-ui/src/window.rs:2858 crates/desk-ui/src/window.rs:3002
-#: crates/desk-ui/src/window.rs:3041 crates/desk-ui/src/window.rs:3093
-#: crates/desk-ui/src/window.rs:3215 crates/desk-ui/src/window.rs:3277
-#: crates/desk-ui/src/window.rs:3616 crates/desk-ui/src/window.rs:3758
-#: crates/desk-ui/src/window.rs:4033 crates/desk-ui/src/window.rs:4279
-#: crates/desk-ui/src/window.rs:4326 crates/desk-ui/src/window.rs:5861
+#: crates/desk-ui/src/window.rs:2381 crates/desk-ui/src/window.rs:2519
+#: crates/desk-ui/src/window.rs:2708 crates/desk-ui/src/window.rs:2852
+#: crates/desk-ui/src/window.rs:2891 crates/desk-ui/src/window.rs:2943
+#: crates/desk-ui/src/window.rs:3065 crates/desk-ui/src/window.rs:3127
+#: crates/desk-ui/src/window.rs:3466 crates/desk-ui/src/window.rs:3608
+#: crates/desk-ui/src/window.rs:3883 crates/desk-ui/src/window.rs:4129
+#: crates/desk-ui/src/window.rs:4176 crates/desk-ui/src/window.rs:5118
 #: crates/desk-ui/src/window/format_actions.rs:430
-#: crates/desk-ui/src/window/format_actions.rs:477
+#: crates/desk-ui/src/window/format_actions.rs:567
 #: crates/desk-ui/src/window/objects.rs:429
 msgid "_Cancel"
 msgstr "_Renunță"
 
 #: crates/desk-tables/src/area.rs:684 crates/desk-ui/src/styles_drawer.rs:685
-#: crates/desk-ui/src/window.rs:3216
+#: crates/desk-ui/src/window.rs:3066
 #: crates/desk-ui/src/window/format_actions.rs:431
 #: crates/desk-ui/src/window/objects.rs:390
 #: crates/desk-ui/src/window/rename.rs:43
@@ -283,7 +282,7 @@ msgstr "Ștergere foaie"
 #: crates/desk-ui/src/custom_format.rs:262 crates/desk-ui/src/fill_rows.rs:504
 #: crates/desk-ui/src/page_templates.rs:69
 #: crates/desk-ui/src/page_templates.rs:73 crates/desk-ui/src/undo_names.rs:45
-#: crates/desk-ui/src/window.rs:6732
+#: crates/desk-ui/src/window.rs:6167
 msgid "Delete"
 msgstr "Șterge"
 
@@ -317,7 +316,7 @@ msgstr "Mai multe zecimale"
 
 #: crates/desk-tables/src/bars.rs:64 crates/desk-ui/src/custom_format.rs:117
 #: crates/desk-ui/src/format_pane.rs:206 crates/desk-ui/src/inspector.rs:159
-#: crates/desk-ui/src/notes_pane.rs:142 crates/desk-ui/src/window.rs:4591
+#: crates/desk-ui/src/notes_pane.rs:142 crates/desk-ui/src/window.rs:4441
 msgid "Format"
 msgstr "Format"
 
@@ -719,18 +718,16 @@ msgid "Select the table, then nothing"
 msgstr "Selectează tabelul, apoi nimic"
 
 #: crates/desk-tables/src/main.rs:70
-#, fuzzy
 msgid "Previous sheet"
-msgstr "Foaia _precedentă"
+msgstr "Foaia precedentă"
 
 #: crates/desk-tables/src/main.rs:75
 msgid "_Previous Sheet"
 msgstr "Foaia _precedentă"
 
 #: crates/desk-tables/src/main.rs:78
-#, fuzzy
 msgid "Next sheet"
-msgstr "Foaia _următoare"
+msgstr "Foaia următoare"
 
 #: crates/desk-tables/src/main.rs:83
 msgid "_Next Sheet"
@@ -792,8 +789,8 @@ msgstr "Mută la _dreapta"
 #: crates/desk-ui/src/commands.rs:920 crates/desk-ui/src/commands.rs:1402
 #: crates/desk-ui/src/custom_format.rs:305
 #: crates/desk-ui/src/shape_popover.rs:303 crates/desk-ui/src/templates.rs:562
-#: crates/desk-ui/src/thumbnails.rs:626 crates/desk-ui/src/window.rs:3278
-#: crates/desk-ui/src/window.rs:4034
+#: crates/desk-ui/src/thumbnails.rs:626 crates/desk-ui/src/window.rs:3128
+#: crates/desk-ui/src/window.rs:3884
 msgid "_Delete"
 msgstr "Șter_ge"
 
@@ -853,7 +850,7 @@ msgstr "Foaie de calcul OpenDocument"
 msgid "OpenDocument Spreadsheet Template"
 msgstr "Șablon de foaie de calcul OpenDocument"
 
-#: crates/desk-tables/src/main.rs:160 crates/desk-writer/src/main.rs:98
+#: crates/desk-tables/src/main.rs:160 crates/desk-writer/src/main.rs:99
 msgid "Choose a Template"
 msgstr "Alegeți un șablon"
 
@@ -864,7 +861,7 @@ msgstr ""
 "OpenDocument."
 
 #: crates/desk-tables/src/main.rs:167 crates/desk-ui/src/preferences.rs:1295
-#: crates/desk-ui/src/templates.rs:231 crates/desk-ui/src/window/slides.rs:374
+#: crates/desk-ui/src/templates.rs:231 crates/desk-ui/src/window/slides.rs:421
 msgid "Blank"
 msgstr "Gol"
 
@@ -879,7 +876,7 @@ msgstr "_Zoom"
 #: crates/desk-tables/src/menus.rs:40 crates/desk-ui/src/window/header.rs:72
 #: crates/desk-ui/src/window/header.rs:74
 #: crates/desk-ui/src/window/header.rs:611
-#: crates/desk-ui/src/window/slides.rs:292
+#: crates/desk-ui/src/window/slides.rs:339
 msgid "Sidebar"
 msgstr "Bară laterală"
 
@@ -1126,8 +1123,8 @@ msgstr ""
 "document."
 
 #: crates/desk-ui/src/captured_pages.rs:30
-#: crates/desk-ui/src/page_templates.rs:32 crates/desk-ui/src/window.rs:3034
-#: crates/desk-ui/src/window.rs:3208
+#: crates/desk-ui/src/page_templates.rs:32 crates/desk-ui/src/window.rs:2884
+#: crates/desk-ui/src/window.rs:3058
 msgid "_Name"
 msgstr "_Nume"
 
@@ -1136,7 +1133,7 @@ msgid "Captured"
 msgstr "Capturată"
 
 #: crates/desk-ui/src/captured_pages.rs:45
-#: crates/desk-ui/src/function_browser.rs:139 crates/desk-ui/src/window.rs:4567
+#: crates/desk-ui/src/function_browser.rs:139 crates/desk-ui/src/window.rs:4417
 #: crates/desk-ui/src/window/header.rs:91
 #: crates/desk-ui/src/window/header.rs:94
 msgid "Insert"
@@ -1145,10 +1142,10 @@ msgstr "Inserează"
 #: crates/desk-ui/src/captured_pages.rs:78 crates/desk-ui/src/export.rs:200
 #: crates/desk-ui/src/lib.rs:189 crates/desk-ui/src/page_templates.rs:106
 #: crates/desk-ui/src/replace_file.rs:97
-#: crates/desk-ui/src/styles_drawer.rs:560 crates/desk-ui/src/window.rs:590
-#: crates/desk-ui/src/window.rs:2689 crates/desk-ui/src/window.rs:3928
-#: crates/desk-ui/src/window.rs:5350
+#: crates/desk-ui/src/styles_drawer.rs:560 crates/desk-ui/src/window.rs:2539
+#: crates/desk-ui/src/window.rs:3778 crates/desk-ui/src/window.rs:5714
 #: crates/desk-ui/src/window/format_actions.rs:452
+#: crates/desk-ui/src/window/insert_actions.rs:157
 msgid "_Close"
 msgstr "Înc_hide"
 
@@ -1371,12 +1368,12 @@ msgstr "Texturi"
 #: crates/desk-ui/src/lists_pane.rs:59 crates/desk-ui/src/mail_merge.rs:152
 #: crates/desk-ui/src/media_pane.rs:97
 #: crates/desk-ui/src/page_templates_pane.rs:28
-#: crates/desk-ui/src/page_templates_pane.rs:133
+#: crates/desk-ui/src/page_templates_pane.rs:125
 #: crates/desk-ui/src/styles_drawer.rs:868
 #: crates/desk-ui/src/styles_drawer.rs:1026
 #: crates/desk-ui/src/styles_drawer.rs:1031
 #: crates/desk-ui/src/styles_drawer.rs:1100 crates/desk-ui/src/tab_stops.rs:50
-#: crates/desk-ui/src/table_pane.rs:345 crates/desk-ui/src/window/slides.rs:375
+#: crates/desk-ui/src/table_pane.rs:345 crates/desk-ui/src/window/slides.rs:422
 msgid "None"
 msgstr "Niciuna"
 
@@ -1934,7 +1931,7 @@ msgstr "Document _nou"
 
 #: crates/desk-ui/src/commands.rs:432 crates/desk-ui/src/commands.rs:450
 msgid "New…"
-msgstr ""
+msgstr "Nou…"
 
 #: crates/desk-ui/src/commands.rs:444
 msgid "New window"
@@ -1952,11 +1949,11 @@ msgstr "Deschide un document"
 msgid "_Open…"
 msgstr "De_schide…"
 
-#: crates/desk-ui/src/commands.rs:459 crates/desk-ui/src/window.rs:2964
+#: crates/desk-ui/src/commands.rs:459 crates/desk-ui/src/window.rs:2814
 msgid "Save"
 msgstr "Salvează"
 
-#: crates/desk-ui/src/commands.rs:459 crates/desk-ui/src/window.rs:4281
+#: crates/desk-ui/src/commands.rs:459 crates/desk-ui/src/window.rs:4131
 #: crates/desk-ui/src/window/objects.rs:348
 msgid "_Save"
 msgstr "_Salvează"
@@ -1970,9 +1967,8 @@ msgid "Save _As…"
 msgstr "Salvează _ca…"
 
 #: crates/desk-ui/src/commands.rs:468
-#, fuzzy
 msgid "Print"
-msgstr "T_ipărește…"
+msgstr "Tipărește"
 
 #: crates/desk-ui/src/commands.rs:468
 msgid "_Print…"
@@ -2016,14 +2012,12 @@ msgid "Close _All Windows"
 msgstr "Închide _toate ferestrele"
 
 #: crates/desk-ui/src/commands.rs:510
-#, fuzzy
 msgid "Move Tab to _New Window"
-msgstr "_Fereastră nouă"
+msgstr "Mută fila într-o fereastră _nouă"
 
 #: crates/desk-ui/src/commands.rs:511
-#, fuzzy
 msgid "_Merge All Windows"
-msgstr "Închide _toate ferestrele"
+msgstr "_Unește toate ferestrele"
 
 #: crates/desk-ui/src/commands.rs:514
 msgid "Previous or next document"
@@ -2047,7 +2041,7 @@ msgstr "Prefer_ințe"
 
 #: crates/desk-ui/src/commands.rs:539
 msgid "Settings…"
-msgstr ""
+msgstr "Preferințe…"
 
 #: crates/desk-ui/src/commands.rs:542
 msgid "Keyboard shortcuts"
@@ -2096,22 +2090,19 @@ msgstr "Inspector"
 
 #: crates/desk-ui/src/commands.rs:585
 msgid "Next tab of the Inspector"
-msgstr ""
+msgstr "Arată fila următoare a inspectorului"
 
 #: crates/desk-ui/src/commands.rs:590
-#, fuzzy
 msgid "Show Next Inspector Tab"
-msgstr "Arată în _inspector"
+msgstr "Arată fila următoare a inspectorului"
 
 #: crates/desk-ui/src/commands.rs:593
-#, fuzzy
 msgid "Previous tab of the Inspector"
-msgstr "Paragra_ful anterior cu acest stil"
+msgstr "Arată fila anterioară a inspectorului"
 
 #: crates/desk-ui/src/commands.rs:598
-#, fuzzy
 msgid "Show Previous Inspector Tab"
-msgstr "Arată în _inspector"
+msgstr "Arată fila anterioară a inspectorului"
 
 #: crates/desk-ui/src/commands.rs:601
 msgid "Show the styles in the sidebar"
@@ -2130,9 +2121,8 @@ msgid "_Colors…"
 msgstr "_Culori…"
 
 #: crates/desk-ui/src/commands.rs:618
-#, fuzzy
 msgid "Show the functions"
-msgstr "Arată lista de formule"
+msgstr "Arată funcțiile"
 
 #: crates/desk-ui/src/commands.rs:625 crates/desk-ui/src/find.rs:309
 msgid "Find & Replace"
@@ -2166,9 +2156,8 @@ msgid "Go to Page"
 msgstr "Mergi la pagină"
 
 #: crates/desk-ui/src/commands.rs:673
-#, fuzzy
 msgid "Page…"
-msgstr "Pagină"
+msgstr "Pagină…"
 
 #: crates/desk-ui/src/commands.rs:677
 msgid "Show the search results in the sidebar"
@@ -2183,14 +2172,13 @@ msgstr "_Rezultatele căutării"
 msgid "Spelling and Grammar"
 msgstr "Ortografie și gramatică"
 
-#: crates/desk-ui/src/commands.rs:690 crates/desk-ui/src/window.rs:6531
+#: crates/desk-ui/src/commands.rs:690 crates/desk-ui/src/window.rs:5967
 msgid "Spe_lling and Grammar"
 msgstr "_Ortografie și gramatică"
 
 #: crates/desk-ui/src/commands.rs:691
-#, fuzzy
 msgid "Show Spelling and Grammar"
-msgstr "Arată _ortografia și gramatica"
+msgstr "Arată ortografia și gramatica"
 
 #: crates/desk-ui/src/commands.rs:694
 msgid "Zoom in"
@@ -2205,9 +2193,8 @@ msgid "Actual size"
 msgstr "Mărime reală"
 
 #: crates/desk-ui/src/commands.rs:715
-#, fuzzy
 msgid "Zoom to the selection"
-msgstr "Salt la selecție"
+msgstr "Mărește la selecție"
 
 #: crates/desk-ui/src/commands.rs:720
 msgid "Zoom to _Selection"
@@ -2222,9 +2209,8 @@ msgid "_Fullscreen"
 msgstr "Ecr_an complet"
 
 #: crates/desk-ui/src/commands.rs:724
-#, fuzzy
 msgid "Enter Full Screen"
-msgstr "Ieși din ecranul complet"
+msgstr "Ecran complet"
 
 #: crates/desk-ui/src/commands.rs:726
 msgid "Undo"
@@ -2279,7 +2265,7 @@ msgstr "S_electează tot"
 msgid "Deselect all"
 msgstr "Deselectează tot"
 
-#: crates/desk-ui/src/commands.rs:768 crates/desk-ui/src/window.rs:3723
+#: crates/desk-ui/src/commands.rs:768 crates/desk-ui/src/window.rs:3573
 msgid "_Deselect All"
 msgstr "_Deselectează tot"
 
@@ -2292,9 +2278,8 @@ msgid "Special _Characters…"
 msgstr "_Caractere speciale…"
 
 #: crates/desk-ui/src/commands.rs:777
-#, fuzzy
 msgid "Emoji & Symbols"
-msgstr "Simboluri"
+msgstr "Emoji și simboluri"
 
 #: crates/desk-ui/src/commands.rs:778
 msgid "Line break"
@@ -2409,7 +2394,6 @@ msgid "Choose…"
 msgstr "Alege…"
 
 #: crates/desk-ui/src/commands.rs:939
-#, fuzzy
 msgid "Insert an equation"
 msgstr "Inserează ecuație"
 
@@ -2502,14 +2486,12 @@ msgid "_Ruler"
 msgstr "_Riglă"
 
 #: crates/desk-ui/src/commands.rs:1037
-#, fuzzy
 msgid "Show Rulers"
-msgstr "Arată rigla"
+msgstr "Arată riglele"
 
 #: crates/desk-ui/src/commands.rs:1040
-#, fuzzy
 msgid "Show invisibles (breaks and spaces)"
-msgstr "Arată caracterele invizibile"
+msgstr "Arată caracterele invizibile (întreruperi și spații)"
 
 #: crates/desk-ui/src/commands.rs:1045
 msgid "_Invisibles"
@@ -2532,7 +2514,6 @@ msgid "Scr_een View"
 msgstr "Vizualizare pe _ecran"
 
 #: crates/desk-ui/src/commands.rs:1062
-#, fuzzy
 msgid "Enter Screen View"
 msgstr "Vizualizare pe ecran"
 
@@ -2554,7 +2535,6 @@ msgid "Next Comment"
 msgstr "Comentariul următor"
 
 #: crates/desk-ui/src/commands.rs:1081
-#, fuzzy
 msgid "Show Next Comment or Change"
 msgstr "Comentariul sau modificarea următoare"
 
@@ -2567,7 +2547,6 @@ msgid "Previous Comment"
 msgstr "Comentariul anterior"
 
 #: crates/desk-ui/src/commands.rs:1091
-#, fuzzy
 msgid "Show Previous Comment or Change"
 msgstr "Comentariul sau modificarea anterioară"
 
@@ -2580,7 +2559,6 @@ msgid "_New Slide"
 msgstr "Diapozitiv _nou"
 
 #: crates/desk-ui/src/commands.rs:1105
-#, fuzzy
 msgid "Skip slide"
 msgstr "Omitere diapozitiv"
 
@@ -2588,8 +2566,8 @@ msgstr "Omitere diapozitiv"
 msgid "_Skip Slide"
 msgstr "_Omite diapozitivul"
 
-#: crates/desk-ui/src/commands.rs:1113 crates/desk-ui/src/window/slides.rs:101
-#: crates/desk-ui/src/window/slides.rs:110
+#: crates/desk-ui/src/commands.rs:1113 crates/desk-ui/src/window/slides.rs:137
+#: crates/desk-ui/src/window/slides.rs:146
 msgid "Presenter Notes"
 msgstr "Note pentru prezentator"
 
@@ -2598,19 +2576,16 @@ msgid "Presenter _Notes"
 msgstr "_Note pentru prezentator"
 
 #: crates/desk-ui/src/commands.rs:1119
-#, fuzzy
 msgid "Show Presenter Notes"
-msgstr "Editare note pentru prezentator"
+msgstr "Arată notele pentru prezentator"
 
 #: crates/desk-ui/src/commands.rs:1121
-#, fuzzy
 msgid "Previous or next slide"
-msgstr "Foaia precedentă sau următoare"
+msgstr "Diapozitivul anterior sau următor"
 
 #: crates/desk-ui/src/commands.rs:1127
-#, fuzzy
 msgid "First or last slide"
-msgstr "Merge la ultimul diapozitiv"
+msgstr "Primul sau ultimul diapozitiv"
 
 #: crates/desk-ui/src/commands.rs:1134
 msgid "Play the presentation"
@@ -2621,9 +2596,8 @@ msgid "Play from _Start"
 msgstr "_Rulează de la început"
 
 #: crates/desk-ui/src/commands.rs:1141
-#, fuzzy
 msgid "Browse All Versions…"
-msgstr "_Răsfoiește versiunile…"
+msgstr "Răsfoiește toate versiunile…"
 
 #: crates/desk-ui/src/commands.rs:1141
 msgid "_Browse Versions…"
@@ -2650,9 +2624,8 @@ msgid "_Language and Region…"
 msgstr "_Limbă și regiune…"
 
 #: crates/desk-ui/src/commands.rs:1147
-#, fuzzy
 msgid "Language & Region…"
-msgstr "_Limbă și regiune…"
+msgstr "Limbă și regiune…"
 
 #: crates/desk-ui/src/commands.rs:1148
 msgid "Reduce File _Size…"
@@ -2683,9 +2656,8 @@ msgid "Table of C_ontents"
 msgstr "_Cuprins"
 
 #: crates/desk-ui/src/commands.rs:1156
-#, fuzzy
 msgid "Show Comments Pane"
-msgstr "Niciun comentariu sau modificare"
+msgstr "Arată panoul de comentarii"
 
 #: crates/desk-ui/src/commands.rs:1156
 msgid "_Comments"
@@ -2700,9 +2672,8 @@ msgid "Document _Warnings"
 msgstr "A_vertismentele documentului"
 
 #: crates/desk-ui/src/commands.rs:1158
-#, fuzzy
 msgid "Show Warnings"
-msgstr "_Vezi avertismentele"
+msgstr "Afișează avertismentele documentului"
 
 #: crates/desk-ui/src/commands.rs:1159
 msgid "As _Outline"
@@ -2759,23 +2730,20 @@ msgid "_Page Break"
 msgstr "Întrerupere de _pagină"
 
 #: crates/desk-ui/src/commands.rs:1175
-#, fuzzy
 msgid "Insert page break"
-msgstr "Inserare întrerupere"
+msgstr "Inserează întrerupere de pagină"
 
 #: crates/desk-ui/src/commands.rs:1177
 msgid "_Column Break"
 msgstr "Întrerupere de _coloană"
 
 #: crates/desk-ui/src/commands.rs:1178
-#, fuzzy
 msgid "Insert column break"
-msgstr "Inserare întrerupere"
+msgstr "Inserează întrerupere de coloană"
 
 #: crates/desk-ui/src/commands.rs:1180
-#, fuzzy
 msgid "Insert layout break"
-msgstr "Inserare întrerupere"
+msgstr "Inserează întrerupere de aspect"
 
 #: crates/desk-ui/src/commands.rs:1180
 msgid "_Layout Break"
@@ -2786,9 +2754,8 @@ msgid "_Section Break"
 msgstr "Întrerupere de _secțiune"
 
 #: crates/desk-ui/src/commands.rs:1182
-#, fuzzy
 msgid "Insert section break"
-msgstr "_Inserează sfârșit de rând"
+msgstr "Inserează întrerupere de secțiune"
 
 #: crates/desk-ui/src/commands.rs:1184
 msgid "_Captured Pages…"
@@ -2811,7 +2778,6 @@ msgid "_Date"
 msgstr "_Dată"
 
 #: crates/desk-ui/src/commands.rs:1189
-#, fuzzy
 msgid "Date & Time"
 msgstr "Dată și oră"
 
@@ -2849,16 +2815,15 @@ msgstr "_Hiperlegătură"
 
 #: crates/desk-ui/src/commands.rs:1202
 msgid "Add Link…"
-msgstr ""
+msgstr "Inserare legătură…"
 
 #: crates/desk-ui/src/commands.rs:1204
 msgid "Add _Linked Text Box"
 msgstr "Adaugă casetă de text _legată"
 
 #: crates/desk-ui/src/commands.rs:1205
-#, fuzzy
 msgid "Draw with Pen"
-msgstr "Desenare formă"
+msgstr "Desenează cu stiloul"
 
 #: crates/desk-ui/src/commands.rs:1205 crates/desk-ui/src/shape_popover.rs:103
 msgid "Pe_n"
@@ -2869,9 +2834,8 @@ msgid "Connection L_ine"
 msgstr "L_inie de conectare"
 
 #: crates/desk-ui/src/commands.rs:1207
-#, fuzzy
 msgid "Straight Connection Line"
-msgstr "Inserare linie de conexiune"
+msgstr "Linie de conectare dreaptă"
 
 #: crates/desk-ui/src/commands.rs:1208
 msgid "Save as _Template…"
@@ -2882,9 +2846,8 @@ msgid "Convert to Page _Layout…"
 msgstr "Convertește _la aspect de pagină…"
 
 #: crates/desk-ui/src/commands.rs:1212
-#, fuzzy
 msgid "Convert to _Word Processing"
-msgstr "Convertește la _HEVC când se poate"
+msgstr "Convertește _în procesare de text"
 
 #: crates/desk-ui/src/commands.rs:1215
 msgid "_Find…"
@@ -2972,18 +2935,16 @@ msgid "Un_mask"
 msgstr "Elimină _masca"
 
 #: crates/desk-ui/src/commands.rs:1250
-#, fuzzy
 msgid "Add row above"
-msgstr "Adaugă un rând deasupra"
+msgstr "Adăugare rând deasupra"
 
 #: crates/desk-ui/src/commands.rs:1255
 msgid "Add Row _Above"
 msgstr "Adaugă rând _deasupra"
 
 #: crates/desk-ui/src/commands.rs:1259
-#, fuzzy
 msgid "Add row below"
-msgstr "Adaugă un rând dedesubt"
+msgstr "Adăugare rând dedesubt"
 
 #: crates/desk-ui/src/commands.rs:1264
 msgid "Add Row _Below"
@@ -2994,18 +2955,16 @@ msgid "_Delete Row"
 msgstr "Șt_erge rândul"
 
 #: crates/desk-ui/src/commands.rs:1269
-#, fuzzy
 msgid "Add column before"
-msgstr "Adaugă o coloană înainte"
+msgstr "Adăugare coloană înainte"
 
 #: crates/desk-ui/src/commands.rs:1274
 msgid "Add Column B_efore"
 msgstr "Adaugă coloană î_nainte"
 
 #: crates/desk-ui/src/commands.rs:1278
-#, fuzzy
 msgid "Add column after"
-msgstr "Adaugă o coloană după"
+msgstr "Adăugare coloană după"
 
 #: crates/desk-ui/src/commands.rs:1283
 msgid "Add Column A_fter"
@@ -3032,14 +2991,12 @@ msgid "Sort _Descending"
 msgstr "S_ortează descrescător"
 
 #: crates/desk-ui/src/commands.rs:1292
-#, fuzzy
 msgid "Autofill _Down"
-msgstr "_Completează automat celulele"
+msgstr "Completează în _jos"
 
 #: crates/desk-ui/src/commands.rs:1293
-#, fuzzy
 msgid "Autofill _Right"
-msgstr "Mută la _dreapta"
+msgstr "Completează la _dreapta"
 
 #: crates/desk-ui/src/commands.rs:1294 crates/desk-ui/src/undo_names.rs:116
 msgid "Break Apart"
@@ -3054,9 +3011,8 @@ msgid "Move to Section _Master"
 msgstr "Mută în _masterul secțiunii"
 
 #: crates/desk-ui/src/commands.rs:1298
-#, fuzzy
 msgid "Move Object to Section Layout"
-msgstr "Mutare în masterul secțiunii"
+msgstr "Mută obiectul în aspectul secțiunii"
 
 #: crates/desk-ui/src/commands.rs:1300
 msgid "Move to _Page"
@@ -3071,9 +3027,8 @@ msgid "Make Master _Objects Selectable"
 msgstr "Fă o_biectele master selectabile"
 
 #: crates/desk-ui/src/commands.rs:1311
-#, fuzzy
 msgid "Make Layout Objects Selectable"
-msgstr "Fă o_biectele master selectabile"
+msgstr "Fă selectabile obiectele din aspect"
 
 #: crates/desk-ui/src/commands.rs:1313 crates/desk-ui/src/review_bar.rs:81
 msgid "_Highlight"
@@ -3139,11 +3094,11 @@ msgstr "Acc_eptă modificarea"
 msgid "Re_ject Change"
 msgstr "Respin_ge modificarea"
 
-#: crates/desk-ui/src/commands.rs:1336 crates/desk-ui/src/window.rs:5863
+#: crates/desk-ui/src/commands.rs:1336 crates/desk-ui/src/window.rs:5120
 msgid "_Accept All Changes"
 msgstr "_Acceptă toate modificările"
 
-#: crates/desk-ui/src/commands.rs:1337 crates/desk-ui/src/window.rs:5862
+#: crates/desk-ui/src/commands.rs:1337 crates/desk-ui/src/window.rs:5119
 msgid "_Reject All Changes"
 msgstr "Respinge _toate modificările"
 
@@ -3356,9 +3311,8 @@ msgid "_Reapply Page Template"
 msgstr "_Reaplică șablonul de pagină"
 
 #: crates/desk-ui/src/commands.rs:1418
-#, fuzzy
 msgid "_Mail Merge…"
-msgstr "Îmbinare corespondență"
+msgstr "_Îmbinare corespondență…"
 
 #: crates/desk-ui/src/commands.rs:1421
 msgid "_About {app}"
@@ -3389,9 +3343,8 @@ msgid "_Table of Contents"
 msgstr "C_uprins"
 
 #: crates/desk-ui/src/commands.rs:1433
-#, fuzzy
 msgid "Previous or Next Place"
-msgstr "Foaia precedentă sau următoare"
+msgstr "Locul anterior sau următor"
 
 #: crates/desk-ui/src/commands.rs:1434
 msgid "Navigate _By"
@@ -3462,7 +3415,7 @@ msgstr "Completează cu"
 msgid "_Shortcut"
 msgstr "S_curtătură"
 
-#: crates/desk-ui/src/commands.rs:1577 crates/desk-ui/src/window.rs:737
+#: crates/desk-ui/src/commands.rs:1577 crates/desk-ui/src/window.rs:5761
 #: crates/desk-ui/src/writing_tools.rs:85
 msgid "Pages"
 msgstr "Pagini"
@@ -3497,8 +3450,8 @@ msgstr "Comentariu"
 msgid "Select text and choose Comment to add one."
 msgstr "Selectați text și alegeți Comentariu pentru a adăuga unul."
 
-#: crates/desk-ui/src/comments_page.rs:223 crates/desk-ui/src/window.rs:6545
-#: crates/desk-ui/src/window.rs:6640
+#: crates/desk-ui/src/comments_page.rs:223 crates/desk-ui/src/window.rs:5980
+#: crates/desk-ui/src/window.rs:6075
 msgid "_Add Comment"
 msgstr "Adaugă comen_tariu"
 
@@ -3544,7 +3497,7 @@ msgid "Comment by {author}"
 msgstr "Comentariu de {author}"
 
 #: crates/desk-ui/src/comments_page.rs:608
-#: crates/desk-ui/src/drawing_bar.rs:121 crates/desk-ui/src/window.rs:602
+#: crates/desk-ui/src/drawing_bar.rs:121 crates/desk-ui/src/window.rs:5726
 msgid "_Done"
 msgstr "_Gata"
 
@@ -3566,7 +3519,7 @@ msgid "s"
 msgstr "s"
 
 #: crates/desk-ui/src/contents_page.rs:100 crates/desk-ui/src/links_pane.rs:654
-#: crates/desk-ui/src/undo_names.rs:242 crates/desk-ui/src/window.rs:743
+#: crates/desk-ui/src/undo_names.rs:242 crates/desk-ui/src/window.rs:5768
 msgid "Table of Contents"
 msgstr "Cuprins"
 
@@ -3933,7 +3886,7 @@ msgstr "Zoom"
 msgid "_Go to Slide"
 msgstr "Mer_gi la diapozitiv"
 
-#: crates/desk-ui/src/document_controls.rs:441 crates/desk-ui/src/window.rs:274
+#: crates/desk-ui/src/document_controls.rs:441 crates/desk-ui/src/window.rs:267
 #: crates/desk-ui/src/window/access_keys.rs:64
 msgid "_Go to Page"
 msgstr "Mer_gi la pagină"
@@ -4644,7 +4597,7 @@ msgstr "Carte EPUB"
 msgid "Word document"
 msgstr "Document Word"
 
-#: crates/desk-ui/src/export.rs:257 crates/desk-ui/src/window.rs:2997
+#: crates/desk-ui/src/export.rs:257 crates/desk-ui/src/window.rs:2847
 msgid "Save as Template"
 msgstr "Salvează ca șablon"
 
@@ -4660,18 +4613,18 @@ msgstr "Exportă în EPUB"
 msgid "Export to Word"
 msgstr "Exportă în Word"
 
-#: crates/desk-ui/src/export.rs:542 crates/desk-ui/src/window.rs:3611
+#: crates/desk-ui/src/export.rs:542 crates/desk-ui/src/window.rs:3461
 msgid "Replace {name}?"
 msgstr "Înlocuiți {name}?"
 
-#: crates/desk-ui/src/export.rs:544 crates/desk-ui/src/window.rs:3613
+#: crates/desk-ui/src/export.rs:544 crates/desk-ui/src/window.rs:3463
 msgid ""
 "A file with this name already exists. Replacing it overwrites its contents."
 msgstr ""
 "Există deja un fișier cu acest nume. Înlocuirea îi suprascrie conținutul."
 
 #: crates/desk-ui/src/export.rs:548 crates/desk-ui/src/find.rs:254
-#: crates/desk-ui/src/window.rs:3094 crates/desk-ui/src/window.rs:3617
+#: crates/desk-ui/src/window.rs:2944 crates/desk-ui/src/window.rs:3467
 msgid "_Replace"
 msgstr "Î_nlocuiește"
 
@@ -4914,7 +4867,7 @@ msgstr "Conținutul cărții listează stilurile cuprinsului"
 msgid "_Embed Fonts"
 msgstr "_Încorporează fonturile"
 
-#: crates/desk-ui/src/export_dialog.rs:456 crates/desk-ui/src/window.rs:3003
+#: crates/desk-ui/src/export_dialog.rs:456 crates/desk-ui/src/window.rs:2853
 msgid "_Save…"
 msgstr "_Salvează…"
 
@@ -5324,9 +5277,8 @@ msgid "Favorite"
 msgstr "Favorit"
 
 #: crates/desk-ui/src/fonts.rs:481
-#, fuzzy
 msgid "Manage Fonts…"
-msgstr "F_onturi…"
+msgstr "Gestionează fonturile…"
 
 #: crates/desk-ui/src/fonts.rs:512 crates/desk-ui/src/fonts.rs:513
 #: crates/desk-ui/src/fonts.rs:522 crates/desk-ui/src/object_text_pane.rs:54
@@ -5436,7 +5388,7 @@ msgstr "În spatele textului"
 
 #: crates/desk-ui/src/format_pane.rs:114
 #: crates/desk-ui/src/styles_drawer.rs:186
-#: crates/desk-ui/src/styles_drawer.rs:197 crates/desk-ui/src/window.rs:3680
+#: crates/desk-ui/src/styles_drawer.rs:197 crates/desk-ui/src/window.rs:3530
 msgid "Paragraph Styles"
 msgstr "Stiluri de paragraf"
 
@@ -5450,7 +5402,7 @@ msgstr "Redefinește stilul după selecție"
 
 #: crates/desk-ui/src/format_pane.rs:143
 #: crates/desk-ui/src/styles_drawer.rs:199
-#: crates/desk-ui/src/styles_drawer.rs:210 crates/desk-ui/src/window.rs:3681
+#: crates/desk-ui/src/styles_drawer.rs:210 crates/desk-ui/src/window.rs:3531
 msgid "Character Styles"
 msgstr "Stiluri de caracter"
 
@@ -5485,7 +5437,7 @@ msgstr "4 coloane"
 
 #: crates/desk-ui/src/format_pane.rs:441 crates/desk-ui/src/format_pane.rs:468
 #: crates/desk-ui/src/format_pane.rs:471 crates/desk-ui/src/formatting.rs:342
-#: crates/desk-ui/src/inspector.rs:121 crates/desk-ui/src/window.rs:4592
+#: crates/desk-ui/src/inspector.rs:121 crates/desk-ui/src/window.rs:4442
 msgid "Arrange"
 msgstr "Aranjare"
 
@@ -6044,12 +5996,12 @@ msgstr "Obiect 3D"
 
 #: crates/desk-ui/src/inspector.rs:120 crates/desk-ui/src/outline_view.rs:733
 #: crates/desk-ui/src/shape_library.rs:53 crates/desk-ui/src/shortcuts.rs:18
-#: crates/desk-ui/src/window.rs:4598
+#: crates/desk-ui/src/window.rs:4448
 msgid "Objects"
 msgstr "Obiecte"
 
-#: crates/desk-ui/src/inspector.rs:122 crates/desk-ui/src/window.rs:791
-#: crates/desk-ui/src/window.rs:4569 crates/desk-ui/src/window/slides.rs:372
+#: crates/desk-ui/src/inspector.rs:122 crates/desk-ui/src/window.rs:831
+#: crates/desk-ui/src/window.rs:4419 crates/desk-ui/src/window/slides.rs:419
 msgid "Slide"
 msgstr "Diapozitiv"
 
@@ -6386,7 +6338,7 @@ msgid "Time"
 msgstr "Oră"
 
 #: crates/desk-ui/src/language_region.rs:330
-#: crates/desk-ui/src/window/format_actions.rs:478
+#: crates/desk-ui/src/window/format_actions.rs:568
 msgid "_Apply"
 msgstr "_Aplică"
 
@@ -6618,8 +6570,8 @@ msgstr ""
 "Fontul {requested} nu este instalat, așa că se folosește {used}; rândurile "
 "se pot rupe în altă parte."
 
-#: crates/desk-ui/src/lib.rs:962 crates/desk-ui/src/window.rs:1670
-#: crates/desk-ui/src/window.rs:3500
+#: crates/desk-ui/src/lib.rs:962 crates/desk-ui/src/window.rs:1524
+#: crates/desk-ui/src/window.rs:3350
 msgid "Untitled"
 msgstr "Fără titlu"
 
@@ -6641,8 +6593,8 @@ msgstr ""
 "{app} s-a închis neașteptat. Modificările acestor documente au fost "
 "păstrate: {names}."
 
-#: crates/desk-ui/src/lib.rs:979 crates/desk-ui/src/window.rs:4280
-#: crates/desk-ui/src/window.rs:4327
+#: crates/desk-ui/src/lib.rs:979 crates/desk-ui/src/window.rs:4130
+#: crates/desk-ui/src/window.rs:4177
 msgid "_Discard"
 msgstr "_Aruncă"
 
@@ -6974,7 +6926,6 @@ msgid "All Contacts"
 msgstr "Toate contactele"
 
 #: crates/desk-ui/src/mail_merge.rs:186
-#, fuzzy
 msgid "More _Fields"
 msgstr "_Mai multe câmpuri"
 
@@ -7129,8 +7080,8 @@ msgid "Volume"
 msgstr "Volum"
 
 #: crates/desk-ui/src/media_pane.rs:108 crates/desk-ui/src/media_pane.rs:112
-#: crates/desk-ui/src/window.rs:4570 crates/desk-ui/src/window/slides.rs:260
-#: crates/desk-ui/src/window/slides.rs:263
+#: crates/desk-ui/src/window.rs:4420 crates/desk-ui/src/window/slides.rs:307
+#: crates/desk-ui/src/window/slides.rs:310
 msgid "Play"
 msgstr "Redă"
 
@@ -7567,39 +7518,39 @@ msgstr "Aplică la pagina curentă"
 msgid "_Make Template"
 msgstr "_Creează șablon"
 
-#: crates/desk-ui/src/page_templates_pane.rs:50
-#: crates/desk-ui/src/page_templates_pane.rs:67
+#: crates/desk-ui/src/page_templates_pane.rs:49
+#: crates/desk-ui/src/page_templates_pane.rs:68
 msgid "Page Template"
 msgstr "Șablon de pagină"
 
-#: crates/desk-ui/src/page_templates_pane.rs:51
+#: crates/desk-ui/src/page_templates_pane.rs:50
 msgid "The template of the page of the selection or in sight"
 msgstr "Șablonul paginii selecției sau al celei vizibile"
 
-#: crates/desk-ui/src/page_templates_pane.rs:54
+#: crates/desk-ui/src/page_templates_pane.rs:53
 msgid "Reapply"
 msgstr "Reaplică"
 
-#: crates/desk-ui/src/page_templates_pane.rs:56
+#: crates/desk-ui/src/page_templates_pane.rs:57
 msgid ""
 "Put back the objects of the template, keeping the content of its placeholders"
 msgstr "Pune la loc obiectele șablonului, păstrând conținutul substituenților"
 
-#: crates/desk-ui/src/page_templates_pane.rs:61
+#: crates/desk-ui/src/page_templates_pane.rs:62
 msgid "Templates…"
 msgstr "Șabloane…"
 
-#: crates/desk-ui/src/page_templates_pane.rs:71
+#: crates/desk-ui/src/page_templates_pane.rs:72
 #: crates/desk-ui/src/undo_names.rs:74
 msgid "Reapply Page Template"
 msgstr "Reaplică șablonul de pagină"
 
-#: crates/desk-ui/src/page_templates_pane.rs:166
-#: crates/desk-ui/src/page_templates_pane.rs:176
+#: crates/desk-ui/src/page_templates_pane.rs:157
+#: crates/desk-ui/src/page_templates_pane.rs:167
 msgid "Placeholder"
 msgstr "Substituent"
 
-#: crates/desk-ui/src/page_templates_pane.rs:168
+#: crates/desk-ui/src/page_templates_pane.rs:159
 msgid ""
 "A click on placeholder text selects all of it, which typing replaces; a page "
 "keeps the content when its template is applied again"
@@ -7607,12 +7558,12 @@ msgstr ""
 "Un clic pe textul substituent îl selectează în întregime, iar tastarea îl "
 "înlocuiește; o pagină păstrează conținutul când șablonul i se aplică din nou"
 
-#: crates/desk-ui/src/page_templates_pane.rs:172
+#: crates/desk-ui/src/page_templates_pane.rs:163
 #: crates/desk-ui/src/shape_library.rs:536
 msgid "Tag"
 msgstr "Etichetă"
 
-#: crates/desk-ui/src/page_templates_pane.rs:174
+#: crates/desk-ui/src/page_templates_pane.rs:165
 msgid ""
 "Carries the content to the placeholder of the same tag of another template"
 msgstr ""
@@ -7798,7 +7749,7 @@ msgid "The levels, the sharpness and all the adjustments"
 msgstr "Nivelurile, claritatea și toate ajustările"
 
 #: crates/desk-ui/src/picture_pane.rs:158 crates/desk-ui/src/reduce.rs:482
-#: crates/desk-ui/src/undo_names.rs:235 crates/desk-ui/src/window.rs:2604
+#: crates/desk-ui/src/undo_names.rs:235 crates/desk-ui/src/window.rs:2454
 msgid "Reduce File Size"
 msgstr "Redu mărimea fișierului"
 
@@ -7856,14 +7807,12 @@ msgid "For New Documents"
 msgstr "Pentru documentele noi"
 
 #: crates/desk-ui/src/preferences.rs:857
-#, fuzzy
 msgid "For New Spreadsheets"
-msgstr "Foi de calcul"
+msgstr "Pentru foile de calcul noi"
 
 #: crates/desk-ui/src/preferences.rs:858
-#, fuzzy
 msgid "For New Presentations"
-msgstr "Legătura unei prezentări"
+msgstr "Pentru prezentările noi"
 
 #: crates/desk-ui/src/preferences.rs:870
 msgid "Editing"
@@ -7875,25 +7824,23 @@ msgstr "Afișează mărimea și poziția la mutarea obiectelor"
 
 #: crates/desk-ui/src/preferences.rs:878
 msgid "Curves Default to Bézier"
-msgstr ""
+msgstr "Curbe Bézier în mod implicit"
 
 #: crates/desk-ui/src/preferences.rs:881
-#, fuzzy
 msgid "Show Word Count"
-msgstr "Număr de cuvinte"
+msgstr "Arată numărul de cuvinte"
 
 #: crates/desk-ui/src/preferences.rs:889
 msgid "Use Header Names as Labels"
-msgstr ""
+msgstr "Folosește numele antetelor ca etichete"
 
 #: crates/desk-ui/src/preferences.rs:893
-#, fuzzy
 msgid "Show Suggestions When Editing Cells"
-msgstr "Afișează mărimea și poziția la mutarea obiectelor"
+msgstr "Arată sugestii la editarea celulelor"
 
 #: crates/desk-ui/src/preferences.rs:897
 msgid "Show Slide Layouts When Adding a Slide"
-msgstr ""
+msgstr "Arată aspectele la adăugarea unui diapozitiv"
 
 #: crates/desk-ui/src/preferences.rs:901
 msgid "Move Objects Aside as Tables Grow"
@@ -7915,14 +7862,13 @@ msgid ""
 msgstr ""
 "Le face mai mici la inserare, așa cum le redau telefoanele și tabletele"
 
-#: crates/desk-ui/src/preferences.rs:917 crates/desk-ui/src/window.rs:4572
+#: crates/desk-ui/src/preferences.rs:917 crates/desk-ui/src/window.rs:4422
 msgid "View"
 msgstr "Vizualizare"
 
 #: crates/desk-ui/src/preferences.rs:921
-#, fuzzy
 msgid "Invisibles"
-msgstr "Caractere invizi_bile"
+msgstr "Caractere invizibile"
 
 #: crates/desk-ui/src/preferences.rs:929
 msgid "Open New Documents in Screen View"
@@ -7954,85 +7900,72 @@ msgid "Default Zoom"
 msgstr "Zoom implicit"
 
 #: crates/desk-ui/src/preferences.rs:991
-#, fuzzy
 msgid "Text Size"
-msgstr "Mărimea te_xtului"
+msgstr "Mărimea textului"
 
 #: crates/desk-ui/src/preferences.rs:1021
-#, fuzzy
 msgid "Slideshow"
-msgstr "Diapozitive"
+msgstr "Prezentare de diapozitive"
 
 #: crates/desk-ui/src/preferences.rs:1025
-#, fuzzy
 msgid "Playing"
-msgstr "Redă"
+msgstr "Redare"
 
 #: crates/desk-ui/src/preferences.rs:1026
 msgid "Scale Slideshow to Fit the Display"
-msgstr ""
+msgstr "Potrivește prezentarea pe ecran"
 
 #: crates/desk-ui/src/preferences.rs:1027
-#, fuzzy
 msgid "Play Movies and Sounds Across Slides"
-msgstr "Filme și sunete"
+msgstr "Redă filmele și sunetele de la un diapozitiv la altul"
 
 #: crates/desk-ui/src/preferences.rs:1029
 msgid "Show the Pointer Only on a Link or a Movie"
-msgstr ""
+msgstr "Arată indicatorul doar pe o legătură sau un film"
 
 #: crates/desk-ui/src/preferences.rs:1033
-#, fuzzy
 msgid "Pointer"
-msgstr "Puncte"
+msgstr "Indicator"
 
 #: crates/desk-ui/src/preferences.rs:1034
 msgid "Always Show"
-msgstr ""
+msgstr "Arată mereu"
 
 #: crates/desk-ui/src/preferences.rs:1034
 msgid "Hide When Idle"
-msgstr ""
+msgstr "Ascunde când este inactiv"
 
 #: crates/desk-ui/src/preferences.rs:1038
-#, fuzzy
 msgid "Exiting"
-msgstr "Editare"
+msgstr "Ieșire"
 
 #: crates/desk-ui/src/preferences.rs:1039
-#, fuzzy
 msgid "Require a Password to Exit"
-msgstr "Cere _parola la deschidere"
+msgstr "Cere o parolă pentru ieșire"
 
 #: crates/desk-ui/src/preferences.rs:1040
-#, fuzzy
 msgid "Exit After the Last Slide"
-msgstr "Merge la ultimul diapozitiv"
+msgstr "Ieși după ultimul diapozitiv"
 
 #: crates/desk-ui/src/preferences.rs:1042
-#, fuzzy
 msgid "Presenter Display"
-msgstr "Ecranul _prezentatorului"
+msgstr "Ecranul prezentatorului"
 
 #: crates/desk-ui/src/preferences.rs:1044
-#, fuzzy
 msgid "Show On"
-msgstr "Afișată"
+msgstr "Arată pe"
 
 #: crates/desk-ui/src/preferences.rs:1045
-#, fuzzy
 msgid "Second Display"
-msgstr "Secunde"
+msgstr "Al doilea ecran"
 
 #: crates/desk-ui/src/preferences.rs:1045
-#, fuzzy
 msgid "This Display"
-msgstr "Ecranul _prezentatorului"
+msgstr "Acest ecran"
 
 #: crates/desk-ui/src/preferences.rs:1048
-#, fuzzy
 msgid "Show the Presenter Notes"
-msgstr "Editare note pentru prezentator"
+msgstr "Arată notele pentru prezentator"
 
 #: crates/desk-ui/src/preferences.rs:1057
 msgid "Rulers"
@@ -8043,27 +7976,24 @@ msgid "Ruler Units"
 msgstr "Unitățile riglei"
 
 #: crates/desk-ui/src/preferences.rs:1084
-#, fuzzy
 msgid "Units"
-msgstr "Unire"
+msgstr "Unități"
 
 #: crates/desk-ui/src/preferences.rs:1087
 msgid "Show Units as Percentage"
 msgstr "Afișează unitățile ca procent"
 
 #: crates/desk-ui/src/preferences.rs:1093
-#, fuzzy
 msgid "Place Origin at Center of Ruler"
-msgstr "Originea în centru"
+msgstr "Pune originea în centrul riglei"
 
 #: crates/desk-ui/src/preferences.rs:1100
 msgid "Show Vertical Ruler"
 msgstr "Afișează rigla verticală"
 
 #: crates/desk-ui/src/preferences.rs:1107
-#, fuzzy
 msgid "Alignment Guides"
-msgstr "Culoarea ghidajelor de aliniere"
+msgstr "Ghidaje de aliniere"
 
 #: crates/desk-ui/src/preferences.rs:1115
 msgid "Show Guides at Object Center"
@@ -8075,30 +8005,27 @@ msgstr "Afișează ghidaje la marginile obiectelor"
 
 #: crates/desk-ui/src/preferences.rs:1127
 msgid "Show Guides for Relative Sizing"
-msgstr ""
+msgstr "Arată ghidaje pentru dimensiuni relative"
 
 #: crates/desk-ui/src/preferences.rs:1128
 msgid "Show Guides for Relative Spacing"
-msgstr ""
+msgstr "Arată ghidaje pentru spațiere relativă"
 
 #: crates/desk-ui/src/preferences.rs:1140
 msgid "Auto-Correction"
 msgstr "Corectare automată"
 
 #: crates/desk-ui/src/preferences.rs:1144
-#, fuzzy
 msgid "Spelling"
-msgstr "Învață _ortografia"
+msgstr "Ortografie"
 
 #: crates/desk-ui/src/preferences.rs:1146
-#, fuzzy
 msgid "Correct Spelling Automatically"
-msgstr "Formatează automat fracțiile"
+msgstr "Corectează automat ortografia"
 
 #: crates/desk-ui/src/preferences.rs:1152
-#, fuzzy
 msgid "Capitalize Words Automatically"
-msgstr "Formatează automat fracțiile"
+msgstr "Pune automat majuscule"
 
 #: crates/desk-ui/src/preferences.rs:1159
 msgid "Formatting"
@@ -8122,17 +8049,15 @@ msgstr "Detectează automat listele"
 
 #: crates/desk-ui/src/preferences.rs:1185
 msgid "Make Links of Web Pages and Emails"
-msgstr ""
+msgstr "Creează legături din pagini web și e-mailuri"
 
 #: crates/desk-ui/src/preferences.rs:1191
-#, fuzzy
 msgid "Make Links of Phone Numbers"
-msgstr "Număr de telefon"
+msgstr "Creează legături din numere de telefon"
 
 #: crates/desk-ui/src/preferences.rs:1192
-#, fuzzy
 msgid "Apply Link Style"
-msgstr "Stilul liniei"
+msgstr "Aplică stilul de legătură"
 
 #: crates/desk-ui/src/preferences.rs:1194
 msgid "Superscript Numerical Suffixes"
@@ -8147,9 +8072,8 @@ msgid "1/2 becomes ½, where there is such a character"
 msgstr "1/2 devine ½, acolo unde există un astfel de caracter"
 
 #: crates/desk-ui/src/preferences.rs:1206
-#, fuzzy
 msgid "Replacement"
-msgstr "Înlocuire font"
+msgstr "Înlocuire"
 
 #: crates/desk-ui/src/preferences.rs:1208
 msgid "Symbol and Text Substitution"
@@ -8165,22 +8089,20 @@ msgstr "Comentarii și modificări"
 
 #: crates/desk-ui/src/preferences.rs:1272
 msgid "When Creating One"
-msgstr ""
+msgstr "La creare"
 
 #: crates/desk-ui/src/preferences.rs:1274 crates/desk-ui/src/templates.rs:189
 msgid "Show the Template Chooser"
 msgstr "Arată selectorul de șabloane"
 
 #: crates/desk-ui/src/preferences.rs:1275
-#, fuzzy
 msgid "Use a Template"
 msgstr "Alegeți un șablon"
 
 #: crates/desk-ui/src/preferences.rs:1280
 #: crates/desk-ui/src/preferences.rs:1319
-#, fuzzy
 msgid "Template"
-msgstr "Șabloane"
+msgstr "Șablon"
 
 #: crates/desk-ui/src/preferences.rs:1373
 msgid "Default Font"
@@ -8208,20 +8130,17 @@ msgstr ""
 
 #: crates/desk-ui/src/preferences.rs:1479
 #: crates/desk-ui/src/preferences.rs:1504
-#, fuzzy
 msgid "Replacements"
-msgstr "Înlocuire font"
+msgstr "Înlocuiri"
 
 #: crates/desk-ui/src/preferences.rs:1522
 #: crates/desk-ui/src/preferences.rs:1542
-#, fuzzy
 msgid "Ignored Words"
-msgstr "Cuvinte întregi"
+msgstr "Cuvinte ignorate"
 
 #: crates/desk-ui/src/preferences.rs:1595
-#, fuzzy
 msgid "Add a Word"
-msgstr "Adaugă un dosar"
+msgstr "Adaugă un cuvânt"
 
 #: crates/desk-ui/src/preferences.rs:1663
 msgid "Add: text, a space and its replacement"
@@ -8390,7 +8309,7 @@ msgstr "Înlocuiește filmul sau sunetul"
 msgid "Replace the 3D Object"
 msgstr "Înlocuiește obiectul 3D"
 
-#: crates/desk-ui/src/replace_file.rs:90 crates/desk-ui/src/window.rs:1662
+#: crates/desk-ui/src/replace_file.rs:90 crates/desk-ui/src/window.rs:1516
 #: crates/desk-ui/src/window/objects.rs:282
 #: crates/desk-ui/src/window/objects.rs:315
 msgid "Cannot open {name}"
@@ -9015,7 +8934,7 @@ msgstr "Ferestre"
 
 #: crates/desk-ui/src/shortcuts.rs:16
 msgid "Panes"
-msgstr ""
+msgstr "Panouri"
 
 #: crates/desk-ui/src/spelling.rs:59
 msgid "Not in the dictionary"
@@ -9094,12 +9013,12 @@ msgid "(Delete)"
 msgstr "(Șterge)"
 
 #: crates/desk-ui/src/styles_drawer.rs:184 crates/desk-ui/src/undo_names.rs:158
-#: crates/desk-ui/src/window.rs:747
+#: crates/desk-ui/src/window.rs:5775
 msgid "Styles"
 msgstr "Stiluri"
 
 #: crates/desk-ui/src/styles_drawer.rs:217
-#: crates/desk-ui/src/styles_drawer.rs:228 crates/desk-ui/src/window.rs:3682
+#: crates/desk-ui/src/styles_drawer.rs:228 crates/desk-ui/src/window.rs:3532
 msgid "List Styles"
 msgstr "Stiluri de listă"
 
@@ -9202,7 +9121,7 @@ msgstr "Stilul nu poate fi redenumit"
 msgid "Cannot Delete the Style"
 msgstr "Stilul nu poate fi șters"
 
-#: crates/desk-ui/src/styles_drawer.rs:733 crates/desk-ui/src/window.rs:3274
+#: crates/desk-ui/src/styles_drawer.rs:733 crates/desk-ui/src/window.rs:3124
 msgid "Delete “{name}”?"
 msgstr "Ștergeți „{name}”?"
 
@@ -9214,7 +9133,7 @@ msgstr ""
 "Stilul pe care vreți să-l ștergeți este folosit în document. Alegeți un stil "
 "care să-l înlocuiască."
 
-#: crates/desk-ui/src/styles_drawer.rs:771 crates/desk-ui/src/window.rs:3088
+#: crates/desk-ui/src/styles_drawer.rs:771 crates/desk-ui/src/window.rs:2938
 msgid "Replace “{name}”?"
 msgstr "Înlocuiți „{name}”?"
 
@@ -9508,20 +9427,20 @@ msgstr "Opțiuni pentru {name}"
 msgid "Page Thumbnails"
 msgstr "Miniaturi de pagină"
 
-#: crates/desk-ui/src/thumbnails.rs:300 crates/desk-ui/src/window/slides.rs:517
-#: crates/desk-ui/src/window/slides.rs:821
+#: crates/desk-ui/src/thumbnails.rs:300 crates/desk-ui/src/window/slides.rs:564
+#: crates/desk-ui/src/window/slides.rs:868
 msgid "Slide {n}"
 msgstr "Diapozitivul {n}"
 
-#: crates/desk-ui/src/thumbnails.rs:303 crates/desk-ui/src/window/slides.rs:823
+#: crates/desk-ui/src/thumbnails.rs:303 crates/desk-ui/src/window/slides.rs:870
 msgid "{slide}, skipped"
 msgstr "{slide}, omis"
 
-#: crates/desk-ui/src/thumbnails.rs:594 crates/desk-ui/src/window.rs:4020
+#: crates/desk-ui/src/thumbnails.rs:594 crates/desk-ui/src/window.rs:3870
 msgid "Delete Page?"
 msgstr "Ștergeți pagina?"
 
-#: crates/desk-ui/src/thumbnails.rs:596 crates/desk-ui/src/window.rs:4026
+#: crates/desk-ui/src/thumbnails.rs:596 crates/desk-ui/src/window.rs:3876
 msgid "Delete Pages?"
 msgstr "Ștergeți paginile?"
 
@@ -9555,8 +9474,8 @@ msgstr "Adăugare casetă de text legată"
 msgid "Add to Thread"
 msgstr "Adăugare la fir"
 
-#: crates/desk-ui/src/undo_names.rs:24 crates/desk-ui/src/window.rs:576
-#: crates/desk-ui/src/window.rs:578 crates/desk-ui/src/window.rs:582
+#: crates/desk-ui/src/undo_names.rs:24 crates/desk-ui/src/window.rs:701
+#: crates/desk-ui/src/window.rs:703 crates/desk-ui/src/window.rs:707
 msgid "Background"
 msgstr "Fundal"
 
@@ -9692,8 +9611,8 @@ msgstr "Câmp"
 msgid "Guides"
 msgstr "Ghidaje"
 
-#: crates/desk-ui/src/undo_names.rs:90 crates/desk-ui/src/window.rs:3640
-#: crates/desk-ui/src/window.rs:3669 crates/desk-ui/src/window.rs:3788
+#: crates/desk-ui/src/undo_names.rs:90 crates/desk-ui/src/window.rs:3490
+#: crates/desk-ui/src/window.rs:3519 crates/desk-ui/src/window.rs:3638
 msgid "Import Styles"
 msgstr "Importare stiluri"
 
@@ -10097,62 +10016,22 @@ msgstr "{document} s-a deschis cu aceste modificări. Salvarea le păstrează."
 msgid "Document Warnings"
 msgstr "Avertismentele documentului"
 
-#: crates/desk-ui/src/window.rs:568 crates/desk-ui/src/window.rs:572
+#: crates/desk-ui/src/window.rs:693 crates/desk-ui/src/window.rs:697
 msgid "Leave Fullscreen"
 msgstr "Ieși din ecranul complet"
 
-#: crates/desk-ui/src/window.rs:588
-msgid ""
-"The screen is smaller than 1280 × 720, so parts of the window might not fit"
-msgstr ""
-"Ecranul este mai mic de 1280 × 720, așa că unele părți ale ferestrei s-ar "
-"putea să nu încapă"
-
-#: crates/desk-ui/src/window.rs:594
-msgid "Some of the document might not show as it was made"
-msgstr "O parte din document s-ar putea să nu apară așa cum a fost creată"
-
-#: crates/desk-ui/src/window.rs:595
-msgid "_See Warnings"
-msgstr "_Vezi avertismentele"
-
-#: crates/desk-ui/src/window.rs:601
-msgid "Edit Page Template"
-msgstr "Editare șablon de pagină"
-
-#: crates/desk-ui/src/window.rs:607
-msgid "This document is locked"
-msgstr "Acest document este blocat"
-
-#: crates/desk-ui/src/window.rs:608
-msgid "_Unlock"
-msgstr "_Deblochează"
-
-#: crates/desk-ui/src/window.rs:629
+#: crates/desk-ui/src/window.rs:728
 msgid ""
 "This app is at an early stage of development and cannot open documents yet."
 msgstr ""
 "Această aplicație este într-o fază incipientă de dezvoltare și încă nu poate "
 "deschide documente."
 
-#: crates/desk-ui/src/window.rs:716
-msgid "Navigator"
-msgstr "Navigator"
-
-#: crates/desk-ui/src/window.rs:722 crates/desk-ui/src/window/slides.rs:415
-msgctxt "slides"
-msgid "Outline"
-msgstr "Schiță"
-
-#: crates/desk-ui/src/window.rs:728
-msgid "Master Slides"
-msgstr "Diapozitive master"
-
-#: crates/desk-ui/src/window.rs:1386
+#: crates/desk-ui/src/window.rs:1240
 msgid "Cannot Keep the Original of {name}"
 msgstr "Originalul lui {name} nu poate fi păstrat"
 
-#: crates/desk-ui/src/window.rs:1388
+#: crates/desk-ui/src/window.rs:1242
 msgid ""
 "Desk could not keep a copy of the file as it was opened, so it will not save "
 "over the file on its own. Choose Save to save the changes in a file."
@@ -10161,34 +10040,34 @@ msgstr ""
 "va salva peste fișier de la sine. Alegeți Salvează pentru a salva "
 "modificările într-un fișier."
 
-#: crates/desk-ui/src/window.rs:1458
+#: crates/desk-ui/src/window.rs:1312
 msgid "The save stopped before it ended."
 msgstr "Salvarea s-a oprit înainte de a se termina."
 
-#: crates/desk-ui/src/window.rs:1495 crates/desk-ui/src/window.rs:2651
-#: crates/desk-ui/src/window.rs:2746 crates/desk-ui/src/window.rs:2782
-#: crates/desk-ui/src/window.rs:3122 crates/desk-ui/src/window.rs:3155
-#: crates/desk-ui/src/window.rs:3319
+#: crates/desk-ui/src/window.rs:1349 crates/desk-ui/src/window.rs:2501
+#: crates/desk-ui/src/window.rs:2596 crates/desk-ui/src/window.rs:2632
+#: crates/desk-ui/src/window.rs:2972 crates/desk-ui/src/window.rs:3005
+#: crates/desk-ui/src/window.rs:3169
 msgid "Cannot save {name}"
 msgstr "{name} nu poate fi salvat"
 
-#: crates/desk-ui/src/window.rs:1668
+#: crates/desk-ui/src/window.rs:1522
 msgid "Untitled Presentation"
 msgstr "Prezentare fără titlu"
 
-#: crates/desk-ui/src/window.rs:2264
+#: crates/desk-ui/src/window.rs:2114
 msgid "Edit Page Template: {name}"
 msgstr "Editare șablon de pagină: {name}"
 
-#: crates/desk-ui/src/window.rs:2408 crates/desk-ui/src/window/header.rs:419
+#: crates/desk-ui/src/window.rs:2258 crates/desk-ui/src/window/header.rs:419
 msgid "_View"
 msgstr "_Vizualizare"
 
-#: crates/desk-ui/src/window.rs:2526
+#: crates/desk-ui/src/window.rs:2376
 msgid "Convert to Page Layout?"
 msgstr "Convertiți la aspect de pagină?"
 
-#: crates/desk-ui/src/window.rs:2528
+#: crates/desk-ui/src/window.rs:2378
 msgid ""
 "The text of the body and the objects in its lines are removed. Objects that "
 "move with the text stay where they are, fixed on their pages."
@@ -10196,27 +10075,27 @@ msgstr ""
 "Textul corpului și obiectele din rândurile lui sunt eliminate. Obiectele "
 "care se mișcă odată cu textul rămân unde sunt, fixate pe paginile lor."
 
-#: crates/desk-ui/src/window.rs:2532
+#: crates/desk-ui/src/window.rs:2382
 msgid "_Convert"
 msgstr "_Convertește"
 
-#: crates/desk-ui/src/window.rs:2588 crates/desk-ui/src/window.rs:2648
+#: crates/desk-ui/src/window.rs:2438 crates/desk-ui/src/window.rs:2498
 msgid "File size reduced"
 msgstr "Mărimea fișierului a fost redusă"
 
-#: crates/desk-ui/src/window.rs:2595
+#: crates/desk-ui/src/window.rs:2445
 msgid "Nothing could be made smaller"
 msgstr "Nimic nu a putut fi micșorat"
 
-#: crates/desk-ui/src/window.rs:2603 crates/desk-ui/src/window.rs:6921
+#: crates/desk-ui/src/window.rs:2453 crates/desk-ui/src/window.rs:6356
 msgid "{name} copy"
 msgstr "{name} copie"
 
-#: crates/desk-ui/src/window.rs:2664
+#: crates/desk-ui/src/window.rs:2514
 msgid "Edit Page Templates?"
 msgstr "Editați șabloanele de pagină?"
 
-#: crates/desk-ui/src/window.rs:2666
+#: crates/desk-ui/src/window.rs:2516
 msgid ""
 "A change to a page template changes every page that uses it; the pages keep "
 "what their placeholders hold. Click Done when you finish."
@@ -10225,19 +10104,19 @@ msgstr ""
 "folosește; paginile păstrează ce conțin substituenții lor. Faceți clic pe "
 "Gata când terminați."
 
-#: crates/desk-ui/src/window.rs:2670
+#: crates/desk-ui/src/window.rs:2520
 msgid "_Edit Templates"
 msgstr "_Editează șabloanele"
 
-#: crates/desk-ui/src/window.rs:2837
+#: crates/desk-ui/src/window.rs:2687
 msgid "Cannot Keep the Version"
 msgstr "Versiunea nu poate fi păstrată"
 
-#: crates/desk-ui/src/window.rs:2853
+#: crates/desk-ui/src/window.rs:2703
 msgid "Save Over “{name}”?"
 msgstr "Salvați peste „{name}”?"
 
-#: crates/desk-ui/src/window.rs:2855
+#: crates/desk-ui/src/window.rs:2705
 msgid ""
 "Desk did not read everything in this file, as Document Warnings lists. "
 "Saving over it leaves out what Desk did not read. The file as it was opened "
@@ -10247,92 +10126,92 @@ msgstr ""
 "documentului. Salvarea peste el lasă deoparte ce nu a citit Desk. Fișierul "
 "așa cum a fost deschis rămâne printre versiunile lui."
 
-#: crates/desk-ui/src/window.rs:2859 crates/desk-ui/src/window.rs:4329
+#: crates/desk-ui/src/window.rs:2709 crates/desk-ui/src/window.rs:4179
 msgid "Save as _New File"
 msgstr "Salvează ca fișier _nou"
 
-#: crates/desk-ui/src/window.rs:2860 crates/desk-ui/src/window.rs:4328
+#: crates/desk-ui/src/window.rs:2710 crates/desk-ui/src/window.rs:4178
 msgid "Save _Over"
 msgstr "Salvează _peste"
 
-#: crates/desk-ui/src/window.rs:2924
+#: crates/desk-ui/src/window.rs:2774
 msgid "Cannot Keep the Changes"
 msgstr "Modificările nu pot fi păstrate"
 
-#: crates/desk-ui/src/window.rs:2980
+#: crates/desk-ui/src/window.rs:2830
 msgid "Save a Copy"
 msgstr "Salvează o copie"
 
-#: crates/desk-ui/src/window.rs:2999
+#: crates/desk-ui/src/window.rs:2849
 msgid "Add the template to the template chooser, or save it as a file."
 msgstr "Adăugați șablonul la selectorul de șabloane sau salvați-l ca fișier."
 
-#: crates/desk-ui/src/window.rs:3004
+#: crates/desk-ui/src/window.rs:2854
 msgid "_Add to Template Chooser"
 msgstr "_Adaugă la selectorul de șabloane"
 
-#: crates/desk-ui/src/window.rs:3024
+#: crates/desk-ui/src/window.rs:2874
 msgid "Add to Template Chooser"
 msgstr "Adaugă la selectorul de șabloane"
 
-#: crates/desk-ui/src/window.rs:3026
+#: crates/desk-ui/src/window.rs:2876
 msgid "The template shows in My Templates of the template chooser."
 msgstr "Șablonul apare în Șabloanele mele din selectorul de șabloane."
 
-#: crates/desk-ui/src/window.rs:3042
+#: crates/desk-ui/src/window.rs:2892
 msgid "_Add"
 msgstr "_Adaugă"
 
-#: crates/desk-ui/src/window.rs:3090
+#: crates/desk-ui/src/window.rs:2940
 msgid "My Templates has a template of this name. Replacing it writes over it."
 msgstr ""
 "Șabloanele mele au deja un șablon cu acest nume. Înlocuirea îl suprascrie."
 
-#: crates/desk-ui/src/window.rs:3120
+#: crates/desk-ui/src/window.rs:2970
 msgid "Added “{name}” to My Templates"
 msgstr "„{name}” a fost adăugat la Șabloanele mele"
 
-#: crates/desk-ui/src/window.rs:3152
+#: crates/desk-ui/src/window.rs:3002
 msgid "Saved {name}"
 msgstr "{name} a fost salvat"
 
-#: crates/desk-ui/src/window.rs:3177
+#: crates/desk-ui/src/window.rs:3027
 msgid "There is no document."
 msgstr "Nu există niciun document."
 
-#: crates/desk-ui/src/window.rs:3200
+#: crates/desk-ui/src/window.rs:3050
 msgid "Rename Template"
 msgstr "Redenumire șablon"
 
-#: crates/desk-ui/src/window.rs:3201
+#: crates/desk-ui/src/window.rs:3051
 msgid "Rename “{name}” in My Templates."
 msgstr "Redenumiți „{name}” în Șabloanele mele."
 
-#: crates/desk-ui/src/window.rs:3250 crates/desk-ui/src/window.rs:3254
+#: crates/desk-ui/src/window.rs:3100 crates/desk-ui/src/window.rs:3104
 msgid "Cannot rename {name}"
 msgstr "{name} nu poate fi redenumit"
 
-#: crates/desk-ui/src/window.rs:3251
+#: crates/desk-ui/src/window.rs:3101
 msgid "My Templates has a template of this name."
 msgstr "Șabloanele mele au deja un șablon cu acest nume."
 
-#: crates/desk-ui/src/window.rs:3275
+#: crates/desk-ui/src/window.rs:3125
 msgid "The template goes to the trash."
 msgstr "Șablonul ajunge la coșul de gunoi."
 
-#: crates/desk-ui/src/window.rs:3295
+#: crates/desk-ui/src/window.rs:3145
 msgid "Cannot delete {name}"
 msgstr "{name} nu poate fi șters"
 
-#: crates/desk-ui/src/window.rs:3310
+#: crates/desk-ui/src/window.rs:3160
 msgid "{name} (Final)"
 msgstr "{name} (final)"
 
-#: crates/desk-ui/src/window.rs:3311
+#: crates/desk-ui/src/window.rs:3161
 msgid "Save a Copy as Final"
 msgstr "Salvează o copie ca finală"
 
-#: crates/desk-ui/src/window.rs:3320
+#: crates/desk-ui/src/window.rs:3170
 msgid ""
 "A copy as final cannot replace the document it is made from. Choose another "
 "name or folder."
@@ -10340,100 +10219,100 @@ msgstr ""
 "O copie finală nu poate înlocui documentul din care este făcută. Alegeți alt "
 "nume sau alt dosar."
 
-#: crates/desk-ui/src/window.rs:3368
+#: crates/desk-ui/src/window.rs:3218
 msgid "Exported {name}"
 msgstr "{name} a fost exportat"
 
-#: crates/desk-ui/src/window.rs:3371
+#: crates/desk-ui/src/window.rs:3221
 msgid "Cannot export {name}"
 msgstr "{name} nu poate fi exportat"
 
-#: crates/desk-ui/src/window.rs:3424
+#: crates/desk-ui/src/window.rs:3274
 msgid "Cannot print the document"
 msgstr "Documentul nu poate fi tipărit"
 
-#: crates/desk-ui/src/window.rs:3504
+#: crates/desk-ui/src/window.rs:3354
 msgid "{name} (recovered)"
 msgstr "{name} (recuperat)"
 
-#: crates/desk-ui/src/window.rs:3670
+#: crates/desk-ui/src/window.rs:3520
 msgid "Choose the styles of “{name}” to import."
 msgstr "Alegeți stilurile din „{name}” de importat."
 
-#: crates/desk-ui/src/window.rs:3719
+#: crates/desk-ui/src/window.rs:3569
 msgid "_Select All"
 msgstr "Selectează _tot"
 
-#: crates/desk-ui/src/window.rs:3742
+#: crates/desk-ui/src/window.rs:3592
 msgid "Replace Duplicates"
 msgstr "Înlocuiește duplicatele"
 
-#: crates/desk-ui/src/window.rs:3743
+#: crates/desk-ui/src/window.rs:3593
 msgid "Styles with the same names take the imported ones"
 msgstr "Stilurile cu aceleași nume le primesc pe cele importate"
 
-#: crates/desk-ui/src/window.rs:3759
+#: crates/desk-ui/src/window.rs:3609
 msgid "_Import"
 msgstr "_Importă"
 
-#: crates/desk-ui/src/window.rs:3791
+#: crates/desk-ui/src/window.rs:3641
 msgid "Cannot Import the Styles"
 msgstr "Stilurile nu pot fi importate"
 
-#: crates/desk-ui/src/window.rs:3820
+#: crates/desk-ui/src/window.rs:3670
 msgid "Cannot Follow Link"
 msgstr "Legătura nu poate fi urmată"
 
-#: crates/desk-ui/src/window.rs:3821
+#: crates/desk-ui/src/window.rs:3671
 msgid "Save this document first: the link names a file from its folder."
 msgstr ""
 "Salvați mai întâi acest document: legătura numește un fișier din dosarul lui."
 
-#: crates/desk-ui/src/window.rs:3919
+#: crates/desk-ui/src/window.rs:3769
 msgid "Merged Document"
 msgstr "Document îmbinat"
 
-#: crates/desk-ui/src/window.rs:3925
+#: crates/desk-ui/src/window.rs:3775
 msgid "Cannot Merge"
 msgstr "Îmbinarea nu se poate face"
 
-#: crates/desk-ui/src/window.rs:3980
+#: crates/desk-ui/src/window.rs:3830
 msgid "Some content is hidden in Screen View"
 msgstr "O parte din conținut este ascunsă în Vizualizarea pe ecran"
 
-#: crates/desk-ui/src/window.rs:3982
+#: crates/desk-ui/src/window.rs:3832
 msgid "Screen View is on"
 msgstr "Vizualizarea pe ecran este activă"
 
-#: crates/desk-ui/src/window.rs:3988
+#: crates/desk-ui/src/window.rs:3838
 msgid "Screen View is off"
 msgstr "Vizualizarea pe ecran este inactivă"
 
-#: crates/desk-ui/src/window.rs:4021
+#: crates/desk-ui/src/window.rs:3871
 msgid "Everything on page {n} will be deleted."
 msgstr "Tot ce este pe pagina {n} va fi șters."
 
-#: crates/desk-ui/src/window.rs:4027
+#: crates/desk-ui/src/window.rs:3877
 msgid "Pages {first} to {last}, the section of this page, will be deleted."
 msgstr "Paginile {first}–{last}, secțiunea acestei pagini, vor fi șterse."
 
-#: crates/desk-ui/src/window.rs:4091
+#: crates/desk-ui/src/window.rs:3941
 msgid "Cannot Revert"
 msgstr "Nu se poate reveni"
 
-#: crates/desk-ui/src/window.rs:4092
+#: crates/desk-ui/src/window.rs:3942
 msgid "The version of the document as it was opened is no longer kept."
 msgstr "Versiunea documentului așa cum a fost deschis nu mai este păstrată."
 
-#: crates/desk-ui/src/window.rs:4179 crates/desk-ui/src/window.rs:4210
+#: crates/desk-ui/src/window.rs:4029 crates/desk-ui/src/window.rs:4060
 msgid "Cannot Restore the Version"
 msgstr "Versiunea nu poate fi restaurată"
 
-#: crates/desk-ui/src/window.rs:4273 crates/desk-ui/src/window.rs:4320
+#: crates/desk-ui/src/window.rs:4123 crates/desk-ui/src/window.rs:4170
 msgid "Save Changes?"
 msgstr "Salvați modificările?"
 
-#: crates/desk-ui/src/window.rs:4275
+#: crates/desk-ui/src/window.rs:4125
 msgid ""
 "“{name}” contains unsaved changes. Changes which are not saved will be "
 "permanently lost."
@@ -10441,7 +10320,7 @@ msgstr ""
 "„{name}” conține modificări nesalvate. Modificările care nu sunt salvate se "
 "vor pierde definitiv."
 
-#: crates/desk-ui/src/window.rs:4322
+#: crates/desk-ui/src/window.rs:4172
 msgid ""
 "“{name}” contains unsaved changes. Desk did not read everything in this "
 "file, as Document Warnings lists: saving over it leaves out what Desk did "
@@ -10452,63 +10331,78 @@ msgstr ""
 "ce nu a citit Desk, iar salvarea ca fișier nou păstrează fișierul așa cum "
 "este."
 
-#: crates/desk-ui/src/window.rs:4587 crates/desk-ui/src/window.rs:4588
+#: crates/desk-ui/src/window.rs:4437 crates/desk-ui/src/window.rs:4438
 #: crates/desk-ui/src/window/header.rs:137
 #: crates/desk-ui/src/window/header.rs:148
 msgid "Main Menu"
 msgstr "Meniu principal"
 
-#: crates/desk-ui/src/window.rs:4589 crates/desk-ui/src/window.rs:4590
+#: crates/desk-ui/src/window.rs:4439 crates/desk-ui/src/window.rs:4440
 msgid "Edit"
 msgstr "Editare"
 
-#: crates/desk-ui/src/window.rs:5347
-msgid "No Card of Your Own"
-msgstr "Nicio fișă proprie"
-
-#: crates/desk-ui/src/window.rs:5348
-msgid "Contacts has no card with your name."
-msgstr "Contacte nu are nicio fișă cu numele dvs."
-
-#: crates/desk-ui/src/window.rs:5856
+#: crates/desk-ui/src/window.rs:5113
 msgid "Turn Off Change Tracking"
 msgstr "Oprește urmărirea modificărilor"
 
-#: crates/desk-ui/src/window.rs:5858
+#: crates/desk-ui/src/window.rs:5115
 msgid "To turn off change tracking, you must accept or reject all changes."
 msgstr ""
 "Pentru a opri urmărirea modificărilor, trebuie să acceptați sau să "
 "respingeți toate modificările."
 
-#: crates/desk-ui/src/window.rs:6529
-msgid "_Look Up"
+#: crates/desk-ui/src/window.rs:5712
+msgid ""
+"The screen is smaller than 1280 × 720, so parts of the window might not fit"
 msgstr ""
+"Ecranul este mai mic de 1280 × 720, așa că unele părți ale ferestrei s-ar "
+"putea să nu încapă"
 
-#: crates/desk-ui/src/window.rs:6532
+#: crates/desk-ui/src/window.rs:5718
+msgid "Some of the document might not show as it was made"
+msgstr "O parte din document s-ar putea să nu apară așa cum a fost creată"
+
+#: crates/desk-ui/src/window.rs:5719
+msgid "_See Warnings"
+msgstr "_Vezi avertismentele"
+
+#: crates/desk-ui/src/window.rs:5725
+msgid "Edit Page Template"
+msgstr "Editare șablon de pagină"
+
+#: crates/desk-ui/src/window.rs:5731
+msgid "This document is locked"
+msgstr "Acest document este blocat"
+
+#: crates/desk-ui/src/window.rs:5732
+msgid "_Unlock"
+msgstr "_Deblochează"
+
+#: crates/desk-ui/src/window.rs:5965
+msgid "_Look Up"
+msgstr "Ca_ută"
+
+#: crates/desk-ui/src/window.rs:5968
 msgid "Su_bstitutions"
 msgstr "Su_bstituiri"
 
-#: crates/desk-ui/src/window.rs:6536 crates/desk-ui/src/window.rs:6673
+#: crates/desk-ui/src/window.rs:5972 crates/desk-ui/src/window.rs:6108
 msgid "Add _Link…"
-msgstr ""
+msgstr "Inserare _legătură…"
 
-#: crates/desk-ui/src/window.rs:6541
+#: crates/desk-ui/src/window.rs:5976
 msgid "Add _Bookmark"
-msgstr ""
+msgstr "Adaugă se_mn de carte"
 
-#: crates/desk-ui/src/window.rs:6555
+#: crates/desk-ui/src/window.rs:5990
 msgid "_Font"
 msgstr "_Font"
 
-#: crates/desk-ui/src/window.rs:6629
+#: crates/desk-ui/src/window.rs:6064
 msgid "Auto_fill Cells"
 msgstr "_Completează automat celulele"
 
-#: crates/desk-ui/src/window.rs:6930
-msgid "The comments of the document show here."
-msgstr "Comentariile documentului apar aici."
-
-#: crates/desk-ui/src/window.rs:7025
+#: crates/desk-ui/src/window.rs:6449
 msgid "Show _Spelling and Grammar"
 msgstr "Arată _ortografia și gramatica"
 
@@ -10528,11 +10422,11 @@ msgstr "Comenzi"
 msgid "No Commands Found"
 msgstr "Nu s-au găsit comenzi"
 
-#: crates/desk-ui/src/window/format_actions.rs:470
+#: crates/desk-ui/src/window/format_actions.rs:560
 msgid "Phonetic Guide Text"
 msgstr "Text de ghidaj fonetic"
 
-#: crates/desk-ui/src/window/format_actions.rs:475
+#: crates/desk-ui/src/window/format_actions.rs:565
 msgid "Reading"
 msgstr "Citire"
 
@@ -10586,7 +10480,7 @@ msgid "_Break"
 msgstr "În_trerupere"
 
 #: crates/desk-ui/src/window/header.rs:687
-#: crates/desk-ui/src/window/slides.rs:340
+#: crates/desk-ui/src/window/slides.rs:387
 msgid "_Field"
 msgstr "Câm_p"
 
@@ -10603,13 +10497,21 @@ msgid "To _Next Occurrence"
 msgstr "La _următoarea apariție"
 
 #: crates/desk-ui/src/window/header.rs:721
-#: crates/desk-ui/src/window/slides.rs:345
+#: crates/desk-ui/src/window/slides.rs:392
 msgid "C_hoose…"
 msgstr "_Alege…"
 
 #: crates/desk-ui/src/window/header.rs:764
 msgid "Choose _File…"
 msgstr "Alege _fișierul…"
+
+#: crates/desk-ui/src/window/insert_actions.rs:154
+msgid "No Card of Your Own"
+msgstr "Nicio fișă proprie"
+
+#: crates/desk-ui/src/window/insert_actions.rs:155
+msgid "Contacts has no card with your name."
+msgstr "Contacte nu are nicio fișă cu numele dvs."
 
 #: crates/desk-ui/src/window/objects.rs:266
 msgid "Choose a 3D Object"
@@ -10708,100 +10610,116 @@ msgstr "Nu se poate muta"
 msgid "A file named {name} is already in the folder."
 msgstr "Un fișier numit {name} există deja în dosar."
 
-#: crates/desk-ui/src/window/slides.rs:138
-#: crates/desk-ui/src/window/slides.rs:139
+#: crates/desk-ui/src/window/slides.rs:99
+msgid "Navigator"
+msgstr "Navigator"
+
+#: crates/desk-ui/src/window/slides.rs:106
+#: crates/desk-ui/src/window/slides.rs:462
+msgctxt "slides"
+msgid "Outline"
+msgstr "Schiță"
+
+#: crates/desk-ui/src/window/slides.rs:113
+msgid "Master Slides"
+msgstr "Diapozitive master"
+
+#: crates/desk-ui/src/window/slides.rs:174
+#: crates/desk-ui/src/window/slides.rs:175
 msgid "Slide Size"
 msgstr "Mărimea diapozitivului"
 
-#: crates/desk-ui/src/window/slides.rs:167
+#: crates/desk-ui/src/window/slides.rs:203
 msgid "No Master Slides"
 msgstr "Niciun diapozitiv master"
 
-#: crates/desk-ui/src/window/slides.rs:169
+#: crates/desk-ui/src/window/slides.rs:205
 msgid "The master slides of the theme show here. Every slide is blank for now."
 msgstr ""
 "Diapozitivele master ale temei apar aici. Deocamdată fiecare diapozitiv este "
 "gol."
 
-#: crates/desk-ui/src/window/slides.rs:180
+#: crates/desk-ui/src/window/slides.rs:216
 msgid "No Animations Yet"
 msgstr "Încă nicio animație"
 
-#: crates/desk-ui/src/window/slides.rs:181
+#: crates/desk-ui/src/window/slides.rs:217
 msgid ""
 "The transition of the slide and the builds of the selected object show here."
 msgstr "Tranziția diapozitivului și animațiile obiectului selectat apar aici."
 
-#: crates/desk-ui/src/window/slides.rs:191
-#, fuzzy
+#: crates/desk-ui/src/window/slides.rs:227
 msgid "No Document Settings Yet"
-msgstr "Afișează avertismentele documentului"
+msgstr "Încă nu există setări ale documentului"
 
-#: crates/desk-ui/src/window/slides.rs:192
-#, fuzzy
+#: crates/desk-ui/src/window/slides.rs:228
 msgid ""
 "The theme, the size of the slides and the settings of the slideshow show "
 "here."
-msgstr "Tranziția diapozitivului și animațiile obiectului selectat apar aici."
+msgstr "Tema, dimensiunea diapozitivelor și setările prezentării apar aici."
 
-#: crates/desk-ui/src/window/slides.rs:216
+#: crates/desk-ui/src/window/slides.rs:238
+msgid "The comments of the document show here."
+msgstr "Comentariile documentului apar aici."
+
+#: crates/desk-ui/src/window/slides.rs:263
 msgid "Add Slide"
 msgstr "Adaugă diapozitiv"
 
-#: crates/desk-ui/src/window/slides.rs:229
+#: crates/desk-ui/src/window/slides.rs:276
 msgid "_Blank Slide"
 msgstr "Diapozitiv _gol"
 
-#: crates/desk-ui/src/window/slides.rs:261
+#: crates/desk-ui/src/window/slides.rs:308
 msgid "Slideshow Options"
 msgstr "Opțiuni de prezentare"
 
-#: crates/desk-ui/src/window/slides.rs:272
+#: crates/desk-ui/src/window/slides.rs:319
 msgid "_Navigator"
 msgstr "_Navigator"
 
-#: crates/desk-ui/src/window/slides.rs:331
+#: crates/desk-ui/src/window/slides.rs:378
 msgid "Slide _Number"
 msgstr "_Numărul diapozitivului"
 
-#: crates/desk-ui/src/window/slides.rs:335
+#: crates/desk-ui/src/window/slides.rs:382
 msgid "Slide Co_unt"
 msgstr "N_umărul de diapozitive"
 
-#: crates/desk-ui/src/window/slides.rs:374
+#: crates/desk-ui/src/window/slides.rs:421
 msgid "Master Slide"
 msgstr "Diapozitiv master"
 
-#: crates/desk-ui/src/window/slides.rs:375
+#: crates/desk-ui/src/window/slides.rs:422
 msgid "Slide Background"
 msgstr "Fundalul diapozitivului"
 
-#: crates/desk-ui/src/window/slides.rs:376
+#: crates/desk-ui/src/window/slides.rs:423
 msgctxt "transition"
 msgid "None"
 msgstr "Niciuna"
 
-#: crates/desk-ui/src/window/slides.rs:376
+#: crates/desk-ui/src/window/slides.rs:423
 msgid "Transition"
 msgstr "Tranziție"
 
-#: crates/desk-ui/src/window/slides.rs:389
+#: crates/desk-ui/src/window/slides.rs:436
 msgid "Skip This Slide"
 msgstr "Omite acest diapozitiv"
 
-#: crates/desk-ui/src/window/slides.rs:390
+#: crates/desk-ui/src/window/slides.rs:437
 msgid "Leaves it out of the slideshow"
 msgstr "Îl lasă în afara prezentării"
 
-#: crates/desk-ui/src/window/slides.rs:483
+#: crates/desk-ui/src/window/slides.rs:530
 msgid "Untitled Slide"
 msgstr "Diapozitiv fără titlu"
 
-#: crates/desk-ui/src/window/slides.rs:567
+#: crates/desk-ui/src/window/slides.rs:614
 msgid "Light Table"
 msgstr "Masă luminoasă"
 
-#: crates/desk-ui/src/window/slides.rs:741
+#: crates/desk-ui/src/window/slides.rs:788
 msgid "Skipped"
 msgstr "Omis"
 
@@ -10877,29 +10795,29 @@ msgstr "Selecție"
 msgid "Highlight the selection"
 msgstr "Evidențiază selecția"
 
-#: crates/desk-writer/src/main.rs:71 crates/desk-writer/src/main.rs:76
+#: crates/desk-writer/src/main.rs:72 crates/desk-writer/src/main.rs:77
 msgid "OpenDocument Text"
 msgstr "Text OpenDocument"
 
-#: crates/desk-writer/src/main.rs:72
+#: crates/desk-writer/src/main.rs:73
 msgid "Pages Documents"
 msgstr "Documente Pages"
 
-#: crates/desk-writer/src/main.rs:73
+#: crates/desk-writer/src/main.rs:74
 msgid "Word Documents"
 msgstr "Documente Word"
 
-#: crates/desk-writer/src/main.rs:93
+#: crates/desk-writer/src/main.rs:94
 msgid "OpenDocument Text Template"
 msgstr "Șablon de text OpenDocument"
 
-#: crates/desk-writer/src/main.rs:99
+#: crates/desk-writer/src/main.rs:100
 msgid "Start a new document, or open an OpenDocument text or a Pages document."
 msgstr ""
 "Începeți un document nou sau deschideți un text OpenDocument ori un document "
 "Pages."
 
-#: crates/desk-writer/src/main.rs:234
+#: crates/desk-writer/src/main.rs:235
 msgid ""
 "Desk Writer opens OpenDocument texts (.odt), Pages documents (.pages) and "
 "Word documents (.docx)."

@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Merged an update of the kit from the template the project has (B-218) (#519)
 * Took the last questions about the app out of the shared window (B-195) (#518)
 * Turned the last commands off where Pages does, and gave mixed objects one pane (B-135) (#517)
 * Gave a page layout document its own Inspector, and the fonts their looks (B-128) (#516)
