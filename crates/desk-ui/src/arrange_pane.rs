@@ -10,7 +10,7 @@ use std::cell::Cell;
 use std::rc::Rc;
 
 use adw::prelude::*;
-use desk_model::{Anchor, Frame, Length, ObjectKind, Wrap};
+use desk_model::{Anchor, Frame, Length, ObjectKind, Wrap, bounding_box};
 
 use crate::compact::Unit;
 use crate::editing::ObjectInfo;
@@ -100,17 +100,6 @@ enum Metric {
     Y,
     Width,
     Height,
-}
-
-/// The smallest upright box that holds a frame turned by `rotation`
-/// hundredths of a degree about its center, as Pages measures where an
-/// object is (OBJ-29).
-pub(crate) fn bounding_box(frame: (f64, f64, f64, f64), rotation: i32) -> (f64, f64, f64, f64) {
-    let (x, y, w, h) = frame;
-    let (sin, cos) = (f64::from(rotation) / 100.0).to_radians().sin_cos();
-    let bw = (w * cos).abs() + (h * sin).abs();
-    let bh = (w * sin).abs() + (h * cos).abs();
-    (x + (w - bw) / 2.0, y + (h - bh) / 2.0, bw, bh)
 }
 
 /// A point of a frame, from its top left corner as if it were not turned,
@@ -598,7 +587,9 @@ impl ArrangePane {
         }
         self.grouping.set_visible(context != Context::Sound);
         self.locked.set_active(info.all_locked);
-        self.locked.set_sensitive(info.all_locked || !inline);
+        // The group is what is locked, and what the text goes around.
+        self.locked
+            .set_sensitive(!info.inside && (info.all_locked || !inline));
         self.link_row.set_sensitive(editable);
         self.show_metrics(info, context, editable, inline);
         self.show_wrap(info, around, editable, inline);
@@ -680,7 +671,8 @@ impl ArrangePane {
 
     fn show_wrap(&self, info: &ObjectInfo, around: Around, editable: bool, inline: bool) {
         let object = &info.object;
-        self.wrap_group.set_visible(around != Around::Nothing);
+        self.wrap_group
+            .set_visible(around != Around::Nothing && !info.inside);
         self.inline.set_visible(around == Around::Body);
         self.inline.set_active(inline);
         self.inline.set_sensitive(editable);

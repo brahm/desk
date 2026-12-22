@@ -1433,6 +1433,9 @@ impl Edit {
     /// Removes an object, with the tracked changes that only it was in
     /// (W148).
     pub fn remove_object(&mut self, id: crate::NodeId) -> Result<(), ModelError> {
+        if self.doc.objects().group_of(id).is_some() {
+            return self.change_member(id, None);
+        }
         let changes = self
             .doc
             .objects()
@@ -1450,7 +1453,13 @@ impl Edit {
     /// changes keep what it was (REV-05), each in a change of its own;
     /// one already in such a change stays in it, and one put back as it
     /// was is in none (W148).
+    ///
+    /// An object inside a group is given as the group holds it: see
+    /// [`Self::replace_shown`].
     pub fn replace_object(&mut self, mut object: crate::Object) -> Result<(), ModelError> {
+        if self.doc.objects().group_of(object.id).is_some() {
+            return self.change_member(object.id, Some(object));
+        }
         let floating = |anchor: crate::Anchor| {
             matches!(anchor, crate::Anchor::Page(_) | crate::Anchor::Paragraph(_))
         };

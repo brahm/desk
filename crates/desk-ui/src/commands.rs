@@ -114,6 +114,8 @@ pub struct State {
     /// The objects among them in a line of the text and not locked,
     /// which cannot be locked.
     pub inline: usize,
+    /// They are inside a group, which keeps their order and their lock.
+    pub inside: bool,
     /// No object that the selection could pass is in front of it.
     pub front: bool,
     /// No object that the selection could pass is behind it.
@@ -279,9 +281,9 @@ impl When {
             When::Backward => state.objects > 0 && !state.back,
             When::Flip => state.flippable > 0,
             When::Shape => state.objects == 1 && state.shapes == 1,
-            When::Shapes => state.shapes > 1 && state.shapes == state.objects,
+            When::Shapes => !state.inside && state.shapes > 1 && state.shapes == state.objects,
             When::OnlyShapes => state.shapes > 0 && state.shapes == state.objects,
-            When::Compound => state.compound > 0,
+            When::Compound => !state.inside && state.compound > 0,
             When::Image => state.objects == 1 && state.images == 1,
             When::Masked => state.masked > 0,
             When::Merge => state.merged || ((state.rows > 1 || state.columns > 1) && !state.whole),
@@ -289,10 +291,10 @@ impl When {
             When::FillRight => state.columns > 1 && state.fill_right,
             When::Cells => state.rows > 0,
             When::One => state.objects == 1,
-            When::Objects => state.objects > 1 && state.sounds == 0,
+            When::Objects => !state.inside && state.objects > 1 && state.sounds == 0,
             When::Spread => state.objects > 2,
-            When::Group => state.groups > 0,
-            When::Unlocked => state.objects > state.locked + state.inline,
+            When::Group => !state.inside && state.groups > 0,
+            When::Unlocked => !state.inside && state.objects > state.locked + state.inline,
             When::Locked => state.locked > 0,
             When::Change => state.change,
             When::Comments => state.comments,

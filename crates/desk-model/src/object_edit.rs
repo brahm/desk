@@ -129,6 +129,31 @@ pub fn reframed(object: &Object, frame: Frame) -> Object {
     changed
 }
 
+/// The smallest upright box that holds a frame turned by `rotation`
+/// hundredths of a degree about its center, as Pages measures where an
+/// object is (OBJ-29).
+pub fn bounding_box(frame: (f64, f64, f64, f64), rotation: i32) -> (f64, f64, f64, f64) {
+    let (x, y, w, h) = frame;
+    let (sin, cos) = (f64::from(rotation) / 100.0).to_radians().sin_cos();
+    let bw = (w * cos).abs() + (h * sin).abs();
+    let bh = (w * sin).abs() + (h * cos).abs();
+    (x + (w - bw) / 2.0, y + (h - bh) / 2.0, bw, bh)
+}
+
+/// The frame of a group of `objects`: the smallest that holds each as it is
+/// turned.
+pub fn frame_of_group(objects: &[Object]) -> Option<Frame> {
+    union(objects.iter().map(|o| {
+        if o.rotation == 0 {
+            return o.frame;
+        }
+        let f = o.frame;
+        let frame = [f.x, f.y, f.width, f.height].map(|l| l.to_pt());
+        let (x, y, w, h) = bounding_box(frame.into(), o.rotation);
+        Frame::from_pt(x, y, w, h)
+    }))
+}
+
 /// The smallest frame that holds every one of `frames`.
 pub fn union(frames: impl IntoIterator<Item = Frame>) -> Option<Frame> {
     let mut frames = frames.into_iter();
@@ -157,19 +182,53 @@ impl Edit {
             .ok_or(ModelError::UnknownObject(id))
     }
 
-    /// The objects among `ids` that are not locked, from back to front,
-    /// each once.
-    fn unlocked(&self, ids: &[NodeId]) -> Result<Vec<Object>, ModelError> {
+    /// The objects among `ids`, from back to front, each once, as they
+    /// show on the page; those inside groups come last.
+    fn chosen(&self, ids: &[NodeId]) -> Result<Vec<Object>, ModelError> {
         for &id in ids {
             self.object(id)?;
         }
-        Ok(self
-            .document()
-            .objects()
-            .iter()
-            .filter(|o| ids.contains(&o.id) && !o.locked)
-            .cloned()
+        let objects = self.document().objects();
+        let own = objects.iter().filter(|o| ids.contains(&o.id)).cloned();
+        let inside = ids.iter().filter(|&&id| objects.index_of(id).is_none());
+        Ok(own
+            .chain(inside.filter_map(|&id| objects.shown(id)))
             .collect())
+    }
+
+    /// The objects among `ids` that are not locked, as [`Self::chosen`]
+    /// gives them.
+    fn unlocked(&self, ids: &[NodeId]) -> Result<Vec<Object>, ModelError> {
+        let mut objects = self.chosen(ids)?;
+        objects.retain(|o| !o.locked);
+        Ok(objects)
+    }
+
+    /// Replaces an object inside a group, or takes it out: see
+    /// [`Object::with_member`] for what the group becomes.
+    pub(crate) fn change_member(
+        &mut self,
+        id: NodeId,
+        changed: Option<Object>,
+    ) -> Result<(), ModelError> {
+        let unknown = || ModelError::UnknownObject(id);
+        let objects = self.document().objects();
+        let group = objects.group_of(id).ok_or_else(unknown)?;
+        let (index, old) = (objects.index_of(group.id).unwrap_or(0), group.id);
+        let changed = group.with_member(id, changed).ok_or_else(unknown)?;
+        if changed.id == old {
+            return self.replace_object(changed);
+        }
+        self.remove_object(old)?;
+        self.insert_object(index, changed)
+    }
+
+    /// Replaces an object by one given as it shows on the page, which
+    /// differs for one inside a group that is turned or flipped
+    /// (B-124 AC-18).
+    pub fn replace_shown(&mut self, object: Object) -> Result<(), ModelError> {
+        let held = self.document().objects().held(object);
+        self.replace_object(held)
     }
 
     /// Moves objects by `dx` across and `dy` down, leaving the locked
@@ -184,7 +243,7 @@ impl Edit {
             return Ok(());
         }
         for object in self.unlocked(ids)? {
-            self.replace_object(translated(&object, dx, dy))?;
+            self.replace_shown(translated(&object, dx, dy))?;
         }
         Ok(())
     }
@@ -213,7 +272,7 @@ impl Edit {
         let rotation = rotation.rem_euclid(36_000);
         for mut object in self.unlocked(ids)? {
             object.rotation = rotation;
-            self.replace_object(object)?;
+            self.replace_shown(object)?;
         }
         Ok(())
     }
@@ -229,7 +288,7 @@ impl Edit {
             } else {
                 object.flip_vertical = !object.flip_vertical;
             }
-            self.replace_object(object)?;
+            self.replace_shown(object)?;
         }
         Ok(())
     }
@@ -265,9 +324,15 @@ impl Edit {
     /// Removes objects, leaving the locked ones. A linked text box
     /// leaves the boxes before and after it linked to each other, and the
     /// first of linked boxes leaves its text to the next (OBJ-13). The
-    /// objects in the text of an object go with it (W106).
+    /// objects in the text of an object go with it (W106), and a group
+    /// goes with its last object.
     pub fn delete_objects(&mut self, ids: &[NodeId]) -> Result<(), ModelError> {
-        for object in self.unlocked(ids)? {
+        for mut object in self.unlocked(ids)? {
+            while let Some(group) = self.document().objects().holder_of(object.id)
+                && group.members().len() == 1
+            {
+                object = group.clone();
+            }
             let inner = crate::objects_in_texts([&object]);
             if let ObjectKind::TextBox(text) = &object.kind {
                 self.unlink_text_box(object.id, text)?;
@@ -796,21 +861,16 @@ impl Edit {
 
     /// Adds copies of objects moved by `dx` across and `dy` down, as
     /// Duplicate does, and returns their identifiers, from back to front
-    /// (OBJ-22).
+    /// (OBJ-22). Those of an object inside a group are out of it.
     pub fn duplicate_objects(
         &mut self,
         ids: &[NodeId],
         dx: Length,
         dy: Length,
     ) -> Result<Vec<NodeId>, ModelError> {
-        for &id in ids {
-            self.object(id)?;
-        }
         let mut objects: Vec<Object> = self
-            .document()
-            .objects()
+            .chosen(ids)?
             .iter()
-            .filter(|o| ids.contains(&o.id))
             .map(|o| translated(o, dx, dy))
             .collect();
         // With the objects in their texts (W106).
@@ -828,11 +888,14 @@ impl Edit {
             return Ok(None);
         }
         let anchor = members[0].anchor;
+        let objects = self.document().objects();
+        if members.iter().any(|o| objects.index_of(o.id).is_none()) {
+            return Ok(None);
+        }
         // Objects in the text are each a character of it.
         if anchor == Anchor::InText || members.iter().any(|o| o.anchor != anchor) {
             return Ok(None);
         }
-        let objects = self.document().objects();
         let index = members
             .iter()
             .filter_map(|o| objects.index_of(o.id))
@@ -840,7 +903,7 @@ impl Edit {
             .unwrap_or(0)
             + 1
             - members.len();
-        let frame = union(members.iter().map(|o| o.frame)).unwrap_or_default();
+        let frame = frame_of_group(&members).unwrap_or_default();
         for object in &members {
             self.remove_object(object.id)?;
         }
@@ -861,21 +924,19 @@ impl Edit {
     }
 
     /// Breaks groups into their objects, in their place, and returns the
-    /// identifiers of those objects (OBJ-06).
+    /// identifiers of those objects (OBJ-06). A group inside another stays.
     pub fn ungroup_objects(&mut self, ids: &[NodeId]) -> Result<Vec<NodeId>, ModelError> {
         let mut freed = Vec::new();
         for group in self.unlocked(ids)? {
-            let ObjectKind::Group(members) = &group.kind else {
-                continue;
-            };
-            if group.anchor == Anchor::InText {
+            let grouped = matches!(group.kind, ObjectKind::Group(_));
+            if !grouped || group.anchor == Anchor::InText {
                 continue;
             }
-            let index = self.document().objects().index_of(group.id).unwrap_or(0);
+            let Some(index) = self.document().objects().index_of(group.id) else {
+                continue;
+            };
             self.remove_object(group.id)?;
-            for (i, member) in members.iter().enumerate() {
-                let mut member = member.clone();
-                member.anchor = group.anchor;
+            for (i, mut member) in group.loosened().into_iter().enumerate() {
                 member.untrack();
                 freed.push(member.id);
                 self.insert_object(index + i, member)?;
@@ -911,7 +972,7 @@ impl Edit {
                 ObjectAlignment::Bottom => (Length::ZERO, all.y + all.height - f.y - f.height),
             };
             if dx != Length::ZERO || dy != Length::ZERO {
-                self.replace_object(translated(&object, dx, dy))?;
+                self.replace_shown(translated(&object, dx, dy))?;
             }
         }
         Ok(())
@@ -958,7 +1019,7 @@ impl Edit {
             } else {
                 (Length::ZERO, shift)
             };
-            self.replace_object(translated(&object, dx, dy))?;
+            self.replace_shown(translated(&object, dx, dy))?;
         }
         Ok(())
     }
@@ -1535,6 +1596,120 @@ mod tests {
         assert_eq!(
             editor.document().objects().get(b).unwrap().anchor,
             Anchor::Page(1)
+        );
+    }
+
+    #[test]
+    fn b124_ac18_an_object_inside_a_turned_group_changes_as_it_shows() {
+        let mut editor = Editor::new(Document::new_word_processing());
+        let a = add(&mut editor, 0.0, 0.0, 20.0, 20.0);
+        let b = add(&mut editor, 80.0, 0.0, 20.0, 20.0);
+        let c = add(&mut editor, 80.0, 80.0, 20.0, 20.0);
+        let group = editor
+            .edit("Group", |e| {
+                let group = e.group_objects(&[a, b, c])?.unwrap();
+                e.rotate_objects(&[group], 9000)?;
+                e.flip_objects(&[group], true)?;
+                Ok(group)
+            })
+            .unwrap();
+        // Flipped, b goes to the top left, and a quarter turn to the left
+        // takes it to the bottom left.
+        let shown = |editor: &Editor, id| {
+            let object = editor.document().objects().shown(id).unwrap();
+            let (x, y) = (object.frame.x.to_pt(), object.frame.y.to_pt());
+            (
+                x.round(),
+                y.round(),
+                object.rotation,
+                object.flip_horizontal,
+            )
+        };
+        assert_eq!(shown(&editor, b), (0.0, 80.0, 9000, true));
+        assert_eq!(shown(&editor, c), (80.0, 80.0, 9000, true));
+        let before = [a, b, c].map(|id| shown(&editor, id));
+        // Moved, it is where it was put, and so are the others.
+        editor
+            .edit("Move", |e| {
+                e.move_objects(&[b], Length::from_points(-30), Length::ZERO)
+            })
+            .unwrap();
+        assert_eq!(shown(&editor, b), (-30.0, 80.0, 9000, true));
+        assert_eq!([a, c].map(|id| shown(&editor, id)), [before[0], before[2]]);
+        let now = editor.document().objects().get(group).unwrap();
+        // The group is still turned, and holds what it held.
+        assert_eq!((now.rotation, now.flip_horizontal), (9000, true));
+        assert_eq!(now.member(b).unwrap().rotation, 0);
+        let (width, height) = (now.frame.width.to_pt(), now.frame.height.to_pt());
+        assert_eq!((width, height), (100.0, 130.0));
+        editor.undo().unwrap();
+        // Out of the group, the objects are where they showed.
+        editor
+            .edit("Ungroup", |e| e.ungroup_objects(&[group]))
+            .unwrap();
+        assert_eq!([a, b, c].map(|id| shown(&editor, id)), before);
+        editor.undo().unwrap();
+        // The last object left is no group.
+        editor
+            .edit("Delete", |e| e.delete_objects(&[a, b]))
+            .unwrap();
+        assert_eq!(order(&editor), vec![c]);
+        assert_eq!(shown(&editor, c), before[2]);
+        editor.undo().unwrap();
+        assert_eq!(order(&editor), vec![group]);
+    }
+
+    #[test]
+    fn b124_ac18_a_group_in_the_text_stays_one_until_its_last_object_goes() {
+        let mut editor = Editor::new(Document::new_word_processing());
+        let a = add(&mut editor, 0.0, 0.0, 10.0, 10.0);
+        let b = add(&mut editor, 20.0, 0.0, 10.0, 10.0);
+        let start = editor.document().start();
+        let group = editor
+            .edit("Group", |e| {
+                let group = e.group_objects(&[a, b])?.unwrap();
+                e.put_object_in_text(group, start)?;
+                Ok(group)
+            })
+            .unwrap();
+        editor.edit("Delete", |e| e.delete_objects(&[a])).unwrap();
+        assert_eq!(order(&editor), vec![group]);
+        assert!(editor.document().object_mark(group).is_some());
+        editor.edit("Delete", |e| e.delete_objects(&[b])).unwrap();
+        assert_eq!(order(&editor), vec![]);
+        assert!(editor.document().object_mark(group).is_none());
+        editor.undo().unwrap();
+        editor.undo().unwrap();
+        editor
+            .edit("Delete", |e| e.delete_objects(&[a, b]))
+            .unwrap();
+        assert_eq!(order(&editor), vec![]);
+        assert!(editor.document().object_mark(group).is_none());
+    }
+
+    #[test]
+    fn b124_ac18_a_group_inside_a_group_gives_its_objects_too() {
+        let mut editor = Editor::new(Document::new_word_processing());
+        let a = add(&mut editor, 0.0, 0.0, 10.0, 10.0);
+        let b = add(&mut editor, 20.0, 0.0, 10.0, 10.0);
+        let c = add(&mut editor, 50.0, 0.0, 10.0, 10.0);
+        let outer = editor
+            .edit("Group", |e| {
+                let inner = e.group_objects(&[a, b])?.unwrap();
+                e.group_objects(&[inner, c])
+            })
+            .unwrap()
+            .unwrap();
+        editor
+            .edit("Move", |e| {
+                e.move_objects(&[a], Length::ZERO, Length::from_points(40))
+            })
+            .unwrap();
+        assert_eq!(frame(&editor, a), (0.0, 40.0, 10.0, 10.0));
+        assert_eq!(frame(&editor, outer), (0.0, 0.0, 60.0, 50.0));
+        assert_eq!(
+            editor.document().objects().group_of(a).map(|g| g.id),
+            Some(outer)
         );
     }
 

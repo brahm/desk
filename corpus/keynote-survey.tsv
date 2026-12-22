@@ -1209,7 +1209,7 @@ KS-1172	Keys: Objects	Bring the selected object to the front	Shift-Cmd-F	In	KOBJ
 KS-1173	Keys: Objects	Bring the selected object one layer forward	Option-Shift-Cmd-F	In	KOBJ-04 S111	mapped	C2	Ctrl+]	same	test	-	B-124, tested on a sheet and on a slide
 KS-1174	Keys: Objects	Group selected objects	Option-Cmd-G	In	KOBJ-04 S111	mapped	C2	Ctrl+Alt+G	same	test	-	B-124, tested on a sheet and on a slide
 KS-1175	Keys: Objects	Ungroup selected objects	Option-Shift-Cmd-G	In	KOBJ-04 S111	mapped	C2	Shift+Ctrl+Alt+G	same	test	-	B-124, tested on a sheet and on a slide
-KS-1176	Keys: Objects	Select an object in a group	Double-click the object	In	KOBJ-04 S111	mapped	C2	-	planned	rule	-	-
+KS-1176	Keys: Objects	Select an object in a group	Double-click the object	In	KOBJ-04 S111	mapped	C2	Double click	same	test	-	B-124, tested on a sheet and on a slide
 KS-1177	Keys: Objects	Lock selected objects	Cmd-L	In	KOBJ-04 S111	mapped	C2	Ctrl+L	same	test	-	B-124, tested on a sheet and on a slide
 KS-1178	Keys: Objects	Unlock selected objects	Option-Cmd-L	In	KOBJ-04 S111	mapped	C2	Shift+Ctrl+Alt+L	same	test	-	B-124, tested on a sheet and on a slide
 KS-1179	Keys: Objects	Duplicate the object	Cmd-D or Option-drag	In	KOBJ-04 S110	mapped	C2	Ctrl+D or Alt+drag	same	test	-	B-124, tested on a sheet and on a slide

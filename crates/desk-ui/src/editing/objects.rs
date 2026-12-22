@@ -16,6 +16,7 @@
 //! history when it ends. The arrows nudge the selected objects by a point,
 //! or ten with Shift; Delete removes them and Escape deselects them.
 
+use std::borrow::Cow;
 use std::collections::HashSet;
 use std::sync::Arc;
 
@@ -231,6 +232,7 @@ pub(super) fn mark(page: usize, placed: &PlacedObject) -> ObjectMark {
             .map(|(_, (x, y))| (f64::from(x), f64::from(y)))
             .collect(),
         locked: placed.object.locked,
+        holder: false,
         master: placed.object.anchor.is_master(),
         arrows: Vec::new(),
         turn: None,
@@ -645,22 +647,36 @@ thread_local! {
     static PRESSED_ON: std::cell::Cell<Option<usize>> = const { std::cell::Cell::new(None) };
 }
 
-/// An object of a layout with its page, by identifier.
-pub(super) fn find(layout: &DocumentLayout, id: NodeId) -> Option<(usize, &PlacedObject)> {
-    if let Some(on) = PRESSED_ON.get()
-        && let Some(placed) = layout
-            .pages
-            .get(on)
-            .and_then(|p| p.objects.iter().find(|o| o.object.id == id))
-    {
-        return Some((on, placed));
+/// An object inside a placed group, at any depth, as it shows.
+fn member(group: &PlacedObject, id: NodeId) -> Option<PlacedObject> {
+    group.object.member(id)?;
+    let mut members = group.members();
+    let at = members
+        .iter()
+        .position(|m| m.object.id == id || m.object.member(id).is_some())?;
+    let found = members.swap_remove(at);
+    if found.object.id == id {
+        Some(found)
+    } else {
+        member(&found, id)
     }
-    layout.pages.iter().enumerate().find_map(|(index, page)| {
-        page.objects
-            .iter()
-            .find(|o| o.object.id == id)
-            .map(|o| (index, o))
-    })
+}
+
+/// An object of a layout with its page, by identifier.
+///
+/// One inside a group is as it shows, turned and flipped with the group.
+pub(super) fn find(layout: &DocumentLayout, id: NodeId) -> Option<(usize, Cow<'_, PlacedObject>)> {
+    let on_page = |on: usize| {
+        let objects = &layout.pages.get(on)?.objects;
+        let own = objects.iter().find(|o| o.object.id == id);
+        own.map(Cow::Borrowed)
+            .or_else(|| objects.iter().find_map(|o| member(o, id)).map(Cow::Owned))
+            .map(|placed| (on, placed))
+    };
+    PRESSED_ON
+        .get()
+        .and_then(on_page)
+        .or_else(|| (0..layout.pages.len()).find_map(on_page))
 }
 
 /// The selected objects of each page, with every object of the page that
@@ -748,6 +764,57 @@ pub(super) fn hit(
             .map(|(i, _)| i)
     })?;
     Some(objects[index].object.id)
+}
+
+/// The object that a press on a page lands on, as [`hit`] finds it, or
+/// one inside a group: the group that holds the selected objects gives its
+/// own, and a double click, `deeper`, goes into one group more. A locked
+/// group is not entered (B-124 AC-18).
+fn pressed(
+    state: &super::State,
+    (page, x, y): (usize, f32, f32),
+    reach: f32,
+    mut deeper: bool,
+) -> Option<NodeId> {
+    let id = hit(&state.layout, page, x, y, reach, state.selectable)?;
+    let objects = &state.layout.pages.get(page)?.objects;
+    let mut placed = Cow::Borrowed(objects.iter().find(|o| o.object.id == id)?);
+    while !placed.object.locked {
+        let inside = |id: &NodeId| placed.object.member(*id).is_some();
+        if !state.objects.first().is_some_and(inside) && !std::mem::take(&mut deeper) {
+            break;
+        }
+        let under = |m: &PlacedObject| m.contains(x, y, reach);
+        let Some(member) = placed.members().into_iter().rev().find(under) else {
+            break;
+        };
+        placed = Cow::Owned(member);
+    }
+    Some(placed.object.id)
+}
+
+/// The selected objects, or the group of the page that they are inside
+/// of.
+fn on_the_page(state: &super::State) -> Vec<NodeId> {
+    let first = state.objects.first();
+    let group = first.and_then(|id| state.editor.document().objects().group_of(*id));
+    group.map_or_else(|| state.objects.clone(), |group| vec![group.id])
+}
+
+/// The objects of `ids` that are together on the page or in one group,
+/// from back to front. Of objects that are not together, those inside
+/// groups give their group of the page.
+fn together(objects: &desk_model::Objects, ids: &[NodeId]) -> Vec<NodeId> {
+    let holder = |id: &NodeId| objects.holder_of(*id).map(|group| group.id);
+    let first = ids.first().and_then(holder);
+    if let Some(group) = first.and_then(|id| objects.get(id))
+        && ids.iter().all(|id| holder(id) == first)
+    {
+        let members = group.members().iter().map(|m| m.id);
+        return members.filter(|id| ids.contains(id)).collect();
+    }
+    let chosen = |o: &&Object| ids.iter().any(|id| o.id == *id || o.member(*id).is_some());
+    objects.iter().filter(chosen).map(|o| o.id).collect()
 }
 
 /// The frame of a placed object, from the top left corner of the paper.
@@ -907,6 +974,7 @@ fn connection_marks(
                 closed: false,
                 handles: Vec::new(),
                 locked: false,
+                holder: false,
                 master: false,
                 arrows: Vec::new(),
                 turn: None,
@@ -920,12 +988,15 @@ fn connection_marks(
 /// What the Metrics and Wrap inspectors show of the selected objects.
 #[derive(Clone, Debug, PartialEq)]
 pub struct ObjectInfo {
-    /// The first selected object, as the document has it.
+    /// The first selected object, as it shows on the page when it is
+    /// inside a group, and else as the document has it.
     pub object: Object,
     /// Its frame as placed on its page, in points.
     pub frame: (f64, f64, f64, f64),
     /// How many objects are selected.
     pub count: usize,
+    /// Whether they are inside a group.
+    pub inside: bool,
     /// Whether every selected object moves with a page, so that they can
     /// be grouped.
     pub same_anchor: bool,
@@ -1070,6 +1141,9 @@ impl TextEditor {
             .filter_map(|&id| objects.get(id))
             .collect();
         into.objects = selected.len();
+        into.inside = selected
+            .first()
+            .is_some_and(|o| objects.holder_of(o.id).is_some());
         if selected.is_empty() {
             return;
         }
@@ -1163,13 +1237,7 @@ impl TextEditor {
         {
             let mut state = self.state.borrow_mut();
             state.cells = None;
-            let objects = state.editor.document().objects();
-            let mut ids: Vec<NodeId> = objects
-                .iter()
-                .map(|o| o.id)
-                .filter(|id| ids.contains(id))
-                .collect();
-            ids.dedup();
+            let mut ids = together(state.editor.document().objects(), &ids);
             // The objects in the flow of Screen View are not selected
             // (PXV-01).
             if state.screen.is_some() {
@@ -1198,6 +1266,16 @@ impl TextEditor {
                 .objects
                 .retain(|id| document.objects().get(*id).is_some());
             let mut marks = Vec::new();
+            // The group that the selected objects are inside of.
+            let holder = state.objects.first();
+            let holder = holder.and_then(|id| document.objects().holder_of(*id));
+            if let Some((page, group)) = holder.and_then(|group| find(&state.layout, group.id)) {
+                marks.push(ObjectMark {
+                    handles: Vec::new(),
+                    holder: true,
+                    ..mark(page, &group)
+                });
+            }
             match &state.object_drag {
                 Some(drag) if drag.objects.len() == drag.preview.len() => {
                     for ((_, original), placement) in drag.objects.iter().zip(&drag.preview) {
@@ -1209,21 +1287,21 @@ impl TextEditor {
                 _ => {
                     for &id in &state.objects {
                         if let Some((page, placed)) = find(&state.layout, id) {
-                            let mut marked = mark(page, placed);
+                            let mut marked = mark(page, &placed);
                             // The arrows of a gallery selected alone, which
                             // step through it (W111).
                             if state.objects.len() == 1 && !placed.object.locked {
-                                marked.arrows = super::gallery::gallery_arrows(placed)
+                                marked.arrows = super::gallery::gallery_arrows(&placed)
                                     .into_iter()
                                     .map(|(x, y)| (f64::from(x), f64::from(y)))
                                     .collect();
                                 // The handle that turns a 3D object (W116).
-                                marked.turn = super::model3d::model_handle(placed)
+                                marked.turn = super::model3d::model_handle(&placed)
                                     .map(|(x, y)| (f64::from(x), f64::from(y)));
                                 // The controls of a shape (OBJ-11).
                                 if state.story.is_none() {
                                     marked.controls =
-                                        super::shape_controls::shape_controls(placed, scale)
+                                        super::shape_controls::shape_controls(&placed, scale)
                                             .into_iter()
                                             .map(|(.., (x, y))| (f64::from(x), f64::from(y)))
                                             .collect();
@@ -1253,7 +1331,7 @@ impl TextEditor {
         let state = self.state.borrow();
         let first = *state.objects.first()?;
         let document = state.editor.document();
-        let object = document.objects().get(first)?.clone();
+        let object = document.objects().shown(first)?;
         let placed = |object: &Object| {
             find(&state.layout, object.id).map_or(
                 (
@@ -1274,13 +1352,16 @@ impl TextEditor {
         };
         let frame = placed(&object);
         // X and Y are those of the box that holds the object as turned.
-        let selected: Vec<(&Object, Bounds)> = state
+        let shown: Vec<Object> = state
             .objects
             .iter()
-            .filter_map(|id| document.objects().get(*id))
+            .filter_map(|id| document.objects().shown(*id))
+            .collect();
+        let selected: Vec<(&Object, Bounds)> = shown
+            .iter()
             .map(|o| {
                 let (x, y, w, h) = placed(o);
-                let (bx, by, _, _) = crate::arrange_pane::bounding_box((x, y, w, h), o.rotation);
+                let (bx, by, _, _) = desk_model::bounding_box((x, y, w, h), o.rotation);
                 (o, (bx, by, w, h))
             })
             .collect();
@@ -1288,6 +1369,7 @@ impl TextEditor {
         Some(ObjectInfo {
             frame,
             count: state.objects.len(),
+            inside: document.objects().holder_of(first).is_some(),
             same_anchor: selected.windows(2).all(|w| w[0].0.anchor == w[1].0.anchor),
             all_locked: selected.iter().all(|(o, _)| o.locked),
             turns: selected.iter().any(|(o, _)| o.kind.turns()),
@@ -1367,8 +1449,7 @@ impl TextEditor {
     pub fn move_objects_to_master(&self) {
         let placed: Vec<(NodeId, Anchor, Frame)> = {
             let state = self.state.borrow();
-            state
-                .objects
+            on_the_page(&state)
                 .iter()
                 .filter_map(|&id| {
                     let (page, placed) = find(&state.layout, id)?;
@@ -1385,7 +1466,7 @@ impl TextEditor {
                         page,
                         desk_model::MarginKind::Header,
                     );
-                    Some((id, Anchor::Master(key, place.pages), frame_of(placed)))
+                    Some((id, Anchor::Master(key, place.pages), frame_of(&placed)))
                 })
                 .collect()
         };
@@ -1398,8 +1479,7 @@ impl TextEditor {
     pub fn move_objects_to_page(&self) {
         let placed: Vec<(NodeId, Anchor, Frame)> = {
             let state = self.state.borrow();
-            state
-                .objects
+            on_the_page(&state)
                 .iter()
                 .filter_map(|&id| {
                     let (page, placed) = find(&state.layout, id)?;
@@ -1407,7 +1487,7 @@ impl TextEditor {
                         .object
                         .anchor
                         .is_master()
-                        .then(|| (id, Anchor::Page(page as u32), frame_of(placed)))
+                        .then(|| (id, Anchor::Page(page as u32), frame_of(&placed)))
                 })
                 .collect()
         };
@@ -1904,8 +1984,8 @@ impl TextEditor {
             let document = state.editor.document();
             ids.iter()
                 .filter_map(|id| {
-                    let object = document.objects().get(*id)?.clone();
-                    let placed = find(&state.layout, *id).map(|(_, p)| p.clone());
+                    let object = document.objects().shown(*id)?;
+                    let placed = find(&state.layout, *id).map(|(_, p)| p.into_owned());
                     Some((object, placed))
                 })
                 .collect()
@@ -1952,7 +2032,7 @@ impl TextEditor {
                 }
                 refresh_contour(&mut object, before);
                 if object != *before {
-                    edit.replace_object(object)?;
+                    edit.replace_shown(object)?;
                 }
             }
             Ok(None)
@@ -2494,20 +2574,20 @@ impl TextEditor {
                 if let Some((p, placed)) = find(&state.layout, id)
                     && p == page
                     && !placed.object.locked
-                    && (!screen || in_text(placed))
-                    && let Some((handle, _)) = handles(placed)
+                    && (!screen || in_text(&placed))
+                    && let Some((handle, _)) = handles(&placed)
                         .into_iter()
                         .find(|(_, (hx, hy))| (hx - px).abs() <= reach && (hy - py).abs() <= reach)
                 {
                     return Some(if turning && turns_by(&placed.object, handle) {
                         super::pointers::TURN
                     } else {
-                        handle_pointer(placed, handle)
+                        handle_pointer(&placed, handle)
                     });
                 }
             }
         }
-        let id = hit(&state.layout, page, px, py, reach, state.selectable)?;
+        let id = pressed(&state, (page, px, py), reach, false)?;
         let head = Self::main_document(&state).text_box_head(id);
         if state.story.as_ref().map(|m| m.story) == Some(Story::TextBox(head)) {
             return Some("text");
@@ -2515,13 +2595,14 @@ impl TextEditor {
         let (_, placed) = find(&state.layout, id)?;
         let alone = state.objects == [id];
         if !placed.object.locked {
-            let (cx, cy) = (px - placed.x, py - placed.y);
+            let (cx, cy) = placed.to_frame(px, py);
             if let Some(controls) = placed.chart.as_ref().and_then(|c| c.drawing.controls)
                 && (controls.press(cx, cy).is_some() || controls.on_slider(cx, cy))
             {
                 return Some("default");
             }
             if alone
+                && state.editor.document().objects().holder_of(id).is_none()
                 && placed
                     .table
                     .as_ref()
@@ -2546,9 +2627,9 @@ impl TextEditor {
                         .objects
                         .iter()
                         .filter_map(|&s| find(&state.layout, s))
-                        .all(|(_, p)| in_text(p))
+                        .all(|(_, p)| in_text(&p))
                 } else {
-                    in_text(placed)
+                    in_text(&placed)
                 });
         Some(if moved { "move" } else { "default" })
     }
@@ -2596,7 +2677,7 @@ impl TextEditor {
                         && p == page
                         && !placed.object.locked
                     {
-                        let near = handles(placed).into_iter().find(|(_, (hx, hy))| {
+                        let near = handles(&placed).into_iter().find(|(_, (hx, hy))| {
                             (hx - px).abs() <= reach && (hy - py).abs() <= reach
                         });
                         if let Some((handle, _)) = near {
@@ -2606,10 +2687,7 @@ impl TextEditor {
                     }
                 }
             }
-            (
-                grabbed,
-                hit(&state.layout, page, px, py, reach, state.selectable),
-            )
+            (grabbed, pressed(&state, (page, px, py), reach, presses > 1))
         };
         // In Screen View the objects in the text are selected, moved and
         // resized; those that move with it show where the flow puts them,
@@ -2658,6 +2736,12 @@ impl TextEditor {
             }
             return false;
         };
+        // A double click on a group selects the object under it.
+        let inside = self.in_group(id);
+        if inside && presses > 1 && self.selected_objects() != [id] {
+            self.select_objects(vec![id]);
+            return true;
+        }
         // A click on a selected table selects its cells (TAB-05), and a
         // double click on a chart edits its data (GRF-02).
         if self.press_table(id, page, px, py, presses, shift) {
@@ -2678,6 +2762,7 @@ impl TextEditor {
             && !control
             && !screen
             && !linked
+            && !inside
             && takes_placeholder_click(&object, self.selected_objects().contains(&id))
         {
             self.select_placeholder_text(id, page);
@@ -2747,6 +2832,10 @@ impl TextEditor {
     /// Puts the cursor in the text of a text box: where a point of the
     /// view is, or at its end (OBJ-13).
     pub(super) fn edit_text_box(&self, id: NodeId, page: usize, at: Option<(f64, f64)>) {
+        // TODO(B-277): the text of a box inside a group is typed in place.
+        if self.in_group(id) {
+            return;
+        }
         {
             let mut state = self.state.borrow_mut();
             state.objects.clear();
@@ -2766,14 +2855,20 @@ impl TextEditor {
         }
     }
 
+    /// Whether an object is inside a group.
+    fn in_group(&self, id: NodeId) -> bool {
+        let state = self.state.borrow();
+        state.editor.document().objects().holder_of(id).is_some()
+    }
+
+    /// An object, as it shows on the page.
     fn object_by_id(&self, id: NodeId) -> Object {
         self.state
             .borrow()
             .editor
             .document()
             .objects()
-            .get(id)
-            .cloned()
+            .shown(id)
             .expect("a selected object is in the document")
     }
 
@@ -2781,7 +2876,7 @@ impl TextEditor {
         let mut state = self.state.borrow_mut();
         let objects: Vec<(usize, PlacedObject)> = ids
             .iter()
-            .filter_map(|id| find(&state.layout, *id).map(|(p, o)| (p, o.clone())))
+            .filter_map(|id| find(&state.layout, *id).map(|(p, o)| (p, o.into_owned())))
             .filter(|(_, o)| !o.object.locked)
             .collect();
         let preview = objects.iter().map(|(p, o)| Placement::of(*p, o)).collect();
@@ -2838,7 +2933,9 @@ impl TextEditor {
                 let fixed = drag
                     .objects
                     .iter()
-                    .all(|(_, o)| matches!(o.object.anchor, Anchor::Page(_)));
+                    .all(|(_, o)| matches!(o.object.anchor, Anchor::Page(_)))
+                    // One inside a group stays on the page of the group.
+                    && !drag.objects.iter().any(|(_, o)| self.in_group(o.object.id));
                 let target = match under {
                     Some((page, px, py)) if fixed && page != drag.page => {
                         Some((page, px as f32 - sx, py as f32 - sy))
@@ -2984,7 +3081,8 @@ impl TextEditor {
         // is dropped (OBJ-01).
         let dropped = match (&drag.kind, &drag.objects[..], &drag.preview[..]) {
             (DragKind::Move, [(_, original)], [placement])
-                if original.object.anchor == Anchor::InText =>
+                if original.object.anchor == Anchor::InText
+                    && !self.in_group(original.object.id) =>
             {
                 let x = drag.start.0 + placement.x - original.x;
                 let y = drag.start.1 + placement.y - original.y;
@@ -3008,7 +3106,10 @@ impl TextEditor {
             .map(|mut object| {
                 // Only the size of an object in the text is its own.
                 let before = self.object_by_id(object.id);
-                if drag.kind == DragKind::Move && object.anchor == Anchor::InText {
+                if drag.kind == DragKind::Move
+                    && object.anchor == Anchor::InText
+                    && !self.in_group(object.id)
+                {
                     object = before.clone();
                 }
                 refresh_contour(&mut object, &before);
@@ -3020,7 +3121,7 @@ impl TextEditor {
             .collect();
         self.arrange_objects(name, |edit, _| {
             for object in changed {
-                edit.replace_object(object)?;
+                edit.replace_shown(object)?;
             }
             Ok(None)
         });
@@ -3028,8 +3129,8 @@ impl TextEditor {
     }
 
     /// Selects the object after the selected ones on their page, sheet or
-    /// slide, or the one before them, from back to front, going around at
-    /// the ends (B-124 AC-13).
+    /// slide, or in their group, or the one before them, from back to
+    /// front, going around at the ends (B-124 AC-13).
     fn select_next_object(&self, back: bool) {
         let next = {
             let state = self.state.borrow();
@@ -3041,14 +3142,20 @@ impl TextEditor {
             let Some((page, _)) = last.and_then(|&id| find(&state.layout, id)) else {
                 return;
             };
-            let on_page: Vec<&PlacedObject> = state.layout.pages[page]
-                .objects
+            // Inside a group, the objects of the group (B-124 AC-19).
+            let objects = state.editor.document().objects();
+            let group = last.and_then(|&id| objects.holder_of(id));
+            let members = group.and_then(|g| Some(find(&state.layout, g.id)?.1.members()));
+            let around = members
+                .as_ref()
+                .unwrap_or(&state.layout.pages[page].objects);
+            let around: Vec<&PlacedObject> = around
                 .iter()
                 .filter(|o| state.selectable.allows(&o.object))
                 .collect();
-            let at = on_page.iter().position(|o| Some(&o.object.id) == last);
-            let count = on_page.len();
-            at.map(|at| on_page[(at + if back { count - 1 } else { 1 }) % count])
+            let at = around.iter().position(|o| Some(&o.object.id) == last);
+            let count = around.len();
+            at.map(|at| around[(at + if back { count - 1 } else { 1 }) % count])
                 .map(|o| (page, o.object.id, o.bounds()))
         };
         if let Some((page, id, (x0, y0, x1, y1))) = next {
@@ -3058,9 +3165,23 @@ impl TextEditor {
         }
     }
 
+    /// Selects the group that the selected objects are inside of, or
+    /// nothing when they are in none (B-124 AC-19).
+    fn leave_group(&self) {
+        let holder = {
+            let state = self.state.borrow();
+            let objects = state.editor.document().objects();
+            let first = state.objects.first();
+            first
+                .and_then(|id| objects.holder_of(*id))
+                .map(|group| group.id)
+        };
+        self.select_objects(holder.into_iter().collect());
+    }
+
     /// Answers a key while objects are selected: the arrows nudge them,
     /// with Alt copies of them as in Pages (OBJ-22), Delete removes them
-    /// and Escape deselects them.
+    /// and Escape deselects them, or goes out of their group.
     pub(super) fn object_key(&self, key: gdk::Key, modifiers: gdk::ModifierType) -> bool {
         if !self.has_selected_objects() {
             return false;
@@ -3093,7 +3214,13 @@ impl TextEditor {
             gdk::Key::Up | gdk::Key::KP_Up => nudge(0.0, -step),
             gdk::Key::Down | gdk::Key::KP_Down => nudge(0.0, step),
             gdk::Key::Delete | gdk::Key::KP_Delete | gdk::Key::BackSpace => self.delete_objects(),
-            gdk::Key::Escape => self.select_objects(Vec::new()),
+            gdk::Key::Escape => self.leave_group(),
+            gdk::Key::Return | gdk::Key::KP_Enter
+                if modifiers.contains(gdk::ModifierType::CONTROL_MASK)
+                    && self.in_group(self.selected_objects()[0]) =>
+            {
+                self.leave_group();
+            }
             gdk::Key::Tab | gdk::Key::KP_Tab | gdk::Key::ISO_Left_Tab
                 if !modifiers.contains(gdk::ModifierType::CONTROL_MASK) =>
             {
@@ -3113,7 +3240,11 @@ impl TextEditor {
                 match (found, &ids[..]) {
                     (Some((id, page, true)), _) => self.edit_text_box(id, page, None),
                     // On a sheet it goes into the first cell of a table.
-                    (_, &[id]) if self.is_spreadsheet() && self.table_of(id).is_some() => {
+                    (_, &[id])
+                        if self.is_spreadsheet()
+                            && self.table_of(id).is_some()
+                            && !self.in_group(id) =>
+                    {
                         self.select_cell(id, (0, 0));
                     }
                     _ => {}
@@ -3319,6 +3450,144 @@ mod tests {
                 editor.lock_objects(true);
                 editor.align_objects(ObjectAlignment::Top);
                 assert_eq!(places()[2], (10.0, 200.0));
+            }
+        });
+    }
+
+    #[test]
+    fn b124_ac18_ac19_an_object_inside_a_group_is_selected_and_changed() {
+        use gdk::ModifierType as M;
+        crate::with_gtk(|| {
+            for document in [
+                desk_model::Document::new_page_layout(),
+                desk_model::Document::new_spreadsheet("Sheet", "Table"),
+                desk_model::Document::new_presentation(),
+            ] {
+                let editor = TextEditor::new(&crate::view::DocumentView::new(), document);
+                editor.select_all_objects();
+                editor.delete_objects();
+                let ids: Vec<NodeId> = [100.0, 220.0, 340.0, 100.0]
+                    .into_iter()
+                    .enumerate()
+                    .map(|(i, x)| {
+                        editor.insert_shape(NewShape::Rectangle);
+                        let y = if i == 3 { 400.0 } else { 200.0 };
+                        let frame = Frame::from_pt(x, y, 60.0, 40.0);
+                        editor.set_object("Place", |o| o.frame = frame);
+                        editor.selected_objects()[0]
+                    })
+                    .collect();
+                let (a, b, c, outside) = (ids[0], ids[1], ids[2], ids[3]);
+                editor.select_objects(vec![a, b, c]);
+                editor.group_objects();
+                let group = editor.selected_objects()[0];
+                let selected = || editor.selected_objects();
+                let shown = |id| {
+                    let state = editor.state.borrow();
+                    let (_, placed) = find(&state.layout, id).unwrap();
+                    let (x, y) = placed.center();
+                    (x.round(), y.round(), placed.object.rotation)
+                };
+                let press = |presses, id, modifiers| {
+                    let (x, y, _) = shown(id);
+                    let (x, y) = editor.view.to_area(0, x.into(), y.into()).unwrap();
+                    let used = editor.press_object(presses, x, y, modifiers);
+                    (used, x, y)
+                };
+                let click = |id, modifiers| {
+                    assert!(press(1, id, modifiers).0);
+                    editor.end_object_drag();
+                };
+                let none = M::empty();
+
+                // A click selects the group and a double click the object
+                // under it; then a click selects another of the group.
+                click(b, none);
+                assert_eq!(selected(), [group]);
+                press(2, b, none);
+                assert_eq!(selected(), [b]);
+                assert_eq!(editor.object_info().unwrap().object.id, b);
+                click(c, none);
+                assert_eq!(selected(), [c]);
+                // Shift adds one of the group, in the order of the group.
+                click(a, M::SHIFT_MASK);
+                assert_eq!(selected(), [a, c]);
+                // With one outside, the group is what goes along.
+                click(outside, M::SHIFT_MASK);
+                assert_eq!(selected(), [group, outside]);
+                // Tab goes around the group, and Escape out of it.
+                press(1, outside, none);
+                editor.end_object_drag();
+                click(b, none);
+                press(2, b, none);
+                for next in [c, a, b] {
+                    assert!(editor.object_key(gdk::Key::Tab, none));
+                    assert_eq!(selected(), [next]);
+                }
+                // Its outline shows, without handles, under the object.
+                {
+                    let marks = editor.view.object_marks();
+                    let handles: Vec<_> = marks.iter().map(|m| m.handles.len()).collect();
+                    assert_eq!((handles, marks[0].holder), (vec![0, 8], true));
+                }
+                editor.object_key(gdk::Key::Escape, none);
+                assert_eq!(selected(), [group]);
+                press(2, b, none);
+                editor.object_key(gdk::Key::Return, M::CONTROL_MASK);
+                assert_eq!(selected(), [group]);
+
+                // The group keeps the order and the lock of its objects.
+                let mut state = crate::commands::State::default();
+                press(2, b, none);
+                editor.selected_object_state(&mut state);
+                assert!(state.inside);
+                use crate::commands::When;
+                for when in [When::Unlocked, When::Objects, When::Forward, When::Backward] {
+                    assert!(!when.holds(&state), "{when:?}");
+                }
+
+                // Turned with the group, it goes where it is dragged, and
+                // the others stay.
+                editor.select_objects(vec![group]);
+                editor.arrange_objects("Rotate", |edit, ids| {
+                    edit.rotate_objects(ids, 9_000).map(|()| None)
+                });
+                assert_eq!(shown(a), (250.0, 340.0, 9_000));
+                let others = (shown(b), shown(c));
+                press(2, a, none);
+                assert_eq!(selected(), [a]);
+                let (_, x, y) = press(1, a, none);
+                let scale = editor.view.scale();
+                editor.drag_objects(x + 90.0 * scale, y + 33.0 * scale, M::CONTROL_MASK);
+                editor.end_object_drag();
+                assert_eq!(shown(a), (340.0, 373.0, 9_000));
+                assert_eq!((shown(b), shown(c)), others);
+                assert_eq!(selected(), [a]);
+                // The Inspector measures it as it shows.
+                let info = editor.object_info().unwrap();
+                assert!(info.inside);
+                let rounded = |v: Option<f64>| v.map(f64::round);
+                assert_eq!(rounded(info.measures.x), Some(320.0));
+                assert_eq!(info.measures.rotation, Some(9_000));
+                editor.set_object("Rotate", |o| o.rotation = 0);
+                assert_eq!(shown(a), (340.0, 373.0, 0));
+                assert_eq!((shown(b), shown(c)), others);
+                editor.undo();
+                editor.undo();
+
+                // Deleted, it leaves the others, and the last is no group.
+                editor.select_objects(vec![a, b]);
+                editor.object_key(gdk::Key::Delete, none);
+                assert_eq!(selected(), []);
+                assert_eq!(editor.document().objects().len(), 2);
+                assert_eq!(shown(c), others.1);
+                editor.undo();
+
+                // A locked group is not entered.
+                editor.select_objects(vec![group]);
+                editor.lock_objects(true);
+                press(2, b, none);
+                assert_eq!(selected(), [group]);
             }
         });
     }
@@ -3598,7 +3867,7 @@ mod tests {
             let (page, placed) = {
                 let state = editor.state.borrow();
                 let (page, placed) = find(&state.layout, id).unwrap();
-                (page, placed.clone())
+                (page, placed.into_owned())
             };
             let at = |(x, y): (f32, f32)| {
                 editor

@@ -839,14 +839,17 @@ impl TextEditor {
                 return false;
             }
             let selected = state.objects == [id];
+            // In its frame: one inside a group may be turned with it.
+            let (cx, cy) = placed.to_frame(x, y);
+            // TODO(B-277): the cells of a table inside a group.
             let cell = placed
                 .table
                 .as_ref()
-                .and_then(|t| t.cell_at(x - placed.x, y - placed.y));
+                .filter(|_| state.editor.document().objects().holder_of(id).is_none())
+                .and_then(|t| t.cell_at(cx, cy));
             // The data set that a press on the slider or the buttons of
             // an interactive chart shows (W141).
             let controls = placed.chart.as_ref().and_then(|c| c.drawing.controls);
-            let (cx, cy) = (x - placed.x, y - placed.y);
             let data_set = controls.and_then(|c| c.press(cx, cy));
             // A press on the slider starts a drag of its knob (B-084).
             let sliding = controls.is_some_and(|c| c.on_slider(cx, cy));

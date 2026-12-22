@@ -243,7 +243,7 @@ impl TextEditor {
                 return false;
             };
             let mut shown = shown.clone();
-            let Some(placed) = shown.objects.iter_mut().find(|o| o.object.id == id) else {
+            let Some(placed) = shown.objects.iter_mut().find_map(|o| o.inner_mut(id)) else {
                 return false;
             };
             let Some(model) = placed.object.model() else {
@@ -275,7 +275,7 @@ impl TextEditor {
             return None;
         };
         let (on, placed) = find(&state.layout, id)?;
-        let (Some(model), Some((hx, hy))) = (placed.object.model(), model_handle(placed)) else {
+        let (Some(model), Some((hx, hy))) = (placed.object.model(), model_handle(&placed)) else {
             return None;
         };
         if on != page || placed.object.locked || (hx - x).hypot(hy - y) > reach {
@@ -318,7 +318,7 @@ impl TextEditor {
         {
             let mut state = self.state.borrow_mut();
             for page in &mut state.layout.pages {
-                for placed in page.objects.iter_mut().filter(|o| o.object.id == turn.id) {
+                for placed in page.objects.iter_mut().filter_map(|o| o.inner_mut(turn.id)) {
                     placed.object.kind = ObjectKind::Model(turned.clone());
                 }
             }
@@ -376,7 +376,7 @@ mod tests {
                 let (page, (hx, hy)) = {
                     let state = editor.state.borrow();
                     let (page, placed) = find(&state.layout, id).unwrap();
-                    (page, model_handle(placed).unwrap())
+                    (page, model_handle(&placed).unwrap())
                 };
                 // Away from the handle, the press is the object's.
                 assert!(!editor.press_model_handle(page, hx + 60.0, hy));

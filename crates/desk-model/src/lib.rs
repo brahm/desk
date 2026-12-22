@@ -160,8 +160,8 @@ pub use object::{
     VerticalAlignment, Wrap,
 };
 pub use object_edit::{
-    Distribution, Layer, LayoutPagesClip, ObjectAlignment, TextStyling, new_origin, reframed,
-    translated, union,
+    Distribution, Layer, LayoutPagesClip, ObjectAlignment, TextStyling, bounding_box,
+    frame_of_group, new_origin, reframed, translated, union,
 };
 pub use object_style::{
     ObjectStyle, ObjectStyleKind, ObjectStyles, TextBoxDefault, apply_object_style,

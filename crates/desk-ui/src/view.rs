@@ -178,6 +178,9 @@ pub struct ObjectMark {
     pub handles: Vec<(f64, f64)>,
     /// Whether it is locked, which its handles show.
     pub locked: bool,
+    /// Whether it is the group that the selected objects are inside of,
+    /// which has a thin gray outline alone (B-124 AC-18).
+    pub holder: bool,
     /// Whether it is an object of a master, whose handles are blue
     /// (EST-21).
     pub master: bool,
@@ -515,6 +518,12 @@ impl DocumentView {
         let drawn = surface.data().unwrap().as_chunks::<4>().0.contains(&wanted);
         let label = state.drag_label.as_ref().map(|l| l.text.clone());
         (label.unwrap_or_default(), state.guides.len(), drawn)
+    }
+
+    /// What is drawn around the selected objects.
+    #[cfg(test)]
+    pub(crate) fn object_marks(&self) -> Vec<ObjectMark> {
+        self.state.borrow().objects.clone()
     }
 
     /// Sets the selected objects and the guides drawn over the pages.
@@ -1645,7 +1654,11 @@ fn draw_objects(cr: &gtk::cairo::Context, state: &State, page: usize, rect: &Pag
         cr.stroke().ok();
     }
     for mark in state.objects.iter().filter(|m| m.page == page) {
-        cr.set_source_rgb(0.21, 0.52, 0.89);
+        if mark.holder {
+            cr.set_source_rgb(0.6, 0.6, 0.62);
+        } else {
+            cr.set_source_rgb(0.21, 0.52, 0.89);
+        }
         for (i, &point) in mark.outline.iter().enumerate() {
             let (x, y) = at(point);
             if i == 0 {

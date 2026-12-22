@@ -1613,10 +1613,10 @@ NS-1539	Keys: Objects	Bring the selected object to the front	Shift-Cmd-F	In	NOBJ
 NS-1540	Keys: Objects	Bring the selected object one layer forward	Option-Shift-Cmd-F	In	NOBJ-12 NGNM-11 T172	mapped	C2	Ctrl+]	same	test	-	B-124, tested on a sheet and on a slide
 NS-1541	Keys: Objects	Group selected objects	Option-Cmd-G	In	NOBJ-12 NGNM-11 T172	mapped	C2	Ctrl+Alt+G	same	test	-	B-124, tested on a sheet and on a slide
 NS-1542	Keys: Objects	Ungroup selected objects	Option-Shift-Cmd-G	In	NOBJ-12 NGNM-11 T172	mapped	C2	Shift+Ctrl+Alt+G	same	test	-	B-124, tested on a sheet and on a slide
-NS-1543	Keys: Objects	Select an object in a group	Double-click the object	In	NOBJ-12 NGNM-11 T172	mapped	C2	-	planned	rule	-	-
-NS-1544	Keys: Objects	Select the next object in a group	Tab	In	NOBJ-12 NGNM-11 T172	mapped	C2	-	planned	rule	-	-
-NS-1545	Keys: Objects	Select the previous object in a group	Shift-Tab	In	NOBJ-12 NGNM-11 T172	mapped	C2	-	planned	rule	-	-
-NS-1546	Keys: Objects	End editing an object and select the group	With an object in a group selected, press Cmd-Return	In	NOBJ-12 NGNM-11 T172	mapped	C2	-	planned	rule	-	-
+NS-1543	Keys: Objects	Select an object in a group	Double-click the object	In	NOBJ-12 NGNM-11 T172	mapped	C2	Double click	same	test	-	B-124, tested on a sheet and on a slide
+NS-1544	Keys: Objects	Select the next object in a group	Tab	In	NOBJ-12 NGNM-11 T172	mapped	C2	Tab, inside the group	same	test	-	B-124, tested on a sheet and on a slide
+NS-1545	Keys: Objects	Select the previous object in a group	Shift-Tab	In	NOBJ-12 NGNM-11 T172	mapped	C2	Shift+Tab, inside the group	same	test	-	B-124, tested on a sheet and on a slide
+NS-1546	Keys: Objects	End editing an object and select the group	With an object in a group selected, press Cmd-Return	In	NOBJ-12 NGNM-11 T172	mapped	C2	Ctrl+Return, or Esc	same	test	-	B-124, tested on a sheet and on a slide
 NS-1547	Keys: Objects	Lock selected objects	Cmd-L	In	NOBJ-12 T070 T172	mapped	C4 C2	Ctrl+L	same	test	-	B-124, tested on a sheet and on a slide
 NS-1548	Keys: Objects	Unlock selected objects	Option-Cmd-L	In	NOBJ-12 T070 T172	mapped	C4 C2	Shift+Ctrl+Alt+L	same	test	-	B-124, tested on a sheet and on a slide
 NS-1549	Keys: Objects	Duplicate the object	Cmd-D or Option-drag	In	NOBJ-12 NGNM-11 T172	mapped	C2	Ctrl+D or Alt+drag	same	test	-	B-124, tested on a sheet and on a slide

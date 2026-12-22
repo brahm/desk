@@ -220,6 +220,15 @@ def selected(app, sheet):
         return None
 
 
+def view_of(node):
+    """What holds a widget larger than itself, such as the area of a sheet,
+    and shows a part of it."""
+    whole = Atspi.Component.get_extents(node, Atspi.CoordType.WINDOW)
+    while Atspi.Component.get_extents(node, Atspi.CoordType.WINDOW).width >= whole.width:
+        node = node.get_parent()
+    return node
+
+
 def double_click(node):
     """Clicks a widget of the window twice, in its middle."""
     window = subprocess.run(
@@ -494,6 +503,17 @@ def main():
             press(key)
         count = "(4 objects selected)"
         wait_for("the copies", lambda: (selected(app, sheet) or "").endswith(count))
+        # The star just made is in the middle of the view of the sheet.
+        activate("group")
+        wait_for("the group", lambda: (selected(app, sheet) or "").startswith("Group"))
+        area = next(n for n in walk(app) if n.get_role() == Atspi.Role.TEXT and n.get_name() == sheet and showing(n))
+        double_click(view_of(area))
+        wait_for("a star of the group", lambda: (selected(app, sheet) or "").startswith("Shape"))
+        check("the group keeps the lock and the groups of its objects", not enabled("lock") and not enabled("ungroup"))
+        press("ctrl+Return")
+        wait_for("the group again", lambda: (selected(app, sheet) or "").startswith("Group"))
+        press("ctrl+z")
+        check("a double click selects an object inside a group, and Ctrl+Return the group (B-124 AC-18, AC-19)", True)
         press("ctrl+shift+a", "ctrl+z", "ctrl+z", "ctrl+z")
         check("Copy, Paste, Duplicate and Select All work on the objects of a sheet (B-170 AC-28)", True)
         # A text box takes what is typed, and is made a placeholder

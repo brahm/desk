@@ -176,13 +176,13 @@ impl TextEditor {
         }
         // A handle under the press is the handle's.
         let handle_reach = (REACH / self.view.scale()) as f32;
-        if handles(placed)
+        if handles(&placed)
             .iter()
             .any(|(_, (hx, hy))| (hx - x).abs() <= handle_reach && (hy - y).abs() <= handle_reach)
         {
             return None;
         }
-        gallery_arrows(placed)
+        gallery_arrows(&placed)
             .iter()
             .position(|(ax, ay)| (ax - x).hypot(ay - y) <= reach)
             .map(|arrow| stepped(gallery, arrow == 1))
@@ -237,7 +237,7 @@ mod tests {
             let arrows = {
                 let state = editor.state.borrow();
                 let (page, placed) = find(&state.layout, id).unwrap();
-                (page, gallery_arrows(placed))
+                (page, gallery_arrows(&placed))
             };
             let (page, arrows) = arrows;
             let [back, forward] = arrows[..] else {
