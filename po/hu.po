@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Desk\n"
 "Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
-"POT-Creation-Date: 2026-12-23 03:02+0000\n"
+"POT-Creation-Date: 2026-12-23 03:23+0000\n"
 "PO-Revision-Date: 2026-12-01 06:00+0000\n"
 "Last-Translator: Claude (machine translation, to be reviewed)\n"
 "Language-Team: Hungarian\n"
@@ -813,7 +813,7 @@ msgstr "Forgatás"
 
 #: crates/desk-ui/src/arrange_pane.rs:318 crates/desk-ui/src/chart_pane.rs:473
 #: crates/desk-ui/src/chart_pane.rs:504 crates/desk-ui/src/effects.rs:419
-#: crates/desk-ui/src/fill_rows.rs:173 crates/desk-ui/src/graphic_pane.rs:173
+#: crates/desk-ui/src/fill_rows.rs:165 crates/desk-ui/src/graphic_pane.rs:173
 msgid "Degrees, counterclockwise"
 msgstr "Fok, az óramutatóval ellentétesen"
 
@@ -1057,7 +1057,7 @@ msgid "Blue Square"
 msgstr "Kék négyzet"
 
 #: crates/desk-ui/src/bullet_pictures.rs:44
-#: crates/desk-ui/src/picture_pane.rs:101 crates/desk-ui/src/ready.rs:432
+#: crates/desk-ui/src/picture_pane.rs:101 crates/desk-ui/src/ready.rs:460
 msgid "Arrow"
 msgstr "Nyíl"
 
@@ -1066,7 +1066,7 @@ msgid "3D Objects"
 msgstr "3D objektumok"
 
 #: crates/desk-ui/src/bullet_pictures.rs:292
-#: crates/desk-ui/src/lists_pane.rs:515
+#: crates/desk-ui/src/lists_pane.rs:515 crates/desk-ui/src/ready_fills.rs:167
 msgid "Images"
 msgstr "Képek"
 
@@ -1108,15 +1108,16 @@ msgid "Insert"
 msgstr "Beszúrás"
 
 #: crates/desk-ui/src/captured_pages.rs:51
-#: crates/desk-ui/src/custom_format.rs:262 crates/desk-ui/src/fill_rows.rs:504
+#: crates/desk-ui/src/custom_format.rs:262
 #: crates/desk-ui/src/page_templates.rs:69
-#: crates/desk-ui/src/page_templates.rs:73 crates/desk-ui/src/undo_names.rs:45
+#: crates/desk-ui/src/page_templates.rs:73
+#: crates/desk-ui/src/ready_fills.rs:279 crates/desk-ui/src/undo_names.rs:45
 #: crates/desk-ui/src/window.rs:6229
 msgid "Delete"
 msgstr "Törlés"
 
 #: crates/desk-ui/src/captured_pages.rs:78 crates/desk-ui/src/export.rs:200
-#: crates/desk-ui/src/lib.rs:211 crates/desk-ui/src/page_templates.rs:106
+#: crates/desk-ui/src/lib.rs:212 crates/desk-ui/src/page_templates.rs:106
 #: crates/desk-ui/src/replace_file.rs:97
 #: crates/desk-ui/src/styles_drawer.rs:560 crates/desk-ui/src/window.rs:2582
 #: crates/desk-ui/src/window.rs:3810 crates/desk-ui/src/window.rs:5775
@@ -1240,7 +1241,7 @@ msgstr "Diagramadatok"
 msgid "Stacked Column"
 msgstr "Halmozott oszlop"
 
-#: crates/desk-ui/src/chart_pane.rs:31 crates/desk-ui/src/ready.rs:441
+#: crates/desk-ui/src/chart_pane.rs:31 crates/desk-ui/src/ready.rs:469
 #: crates/desk-ui/src/window/tables.rs:150
 #: crates/desk-ui/src/window/tables.rs:178
 msgid "Bar"
@@ -1320,7 +1321,7 @@ msgstr "Alapértelmezett"
 msgid "Pastel"
 msgstr "Pasztell"
 
-#: crates/desk-ui/src/chart_pane.rs:59
+#: crates/desk-ui/src/chart_pane.rs:59 crates/desk-ui/src/ready_fills.rs:166
 msgid "Gradients"
 msgstr "Színátmenetek"
 
@@ -1330,20 +1331,19 @@ msgstr "Textúrák"
 
 #: crates/desk-ui/src/chart_pane.rs:64 crates/desk-ui/src/chart_pane.rs:107
 #: crates/desk-ui/src/chart_pane.rs:436 crates/desk-ui/src/chart_pane.rs:572
-#: crates/desk-ui/src/color_popover.rs:160 crates/desk-ui/src/effects.rs:85
+#: crates/desk-ui/src/color_popover.rs:167 crates/desk-ui/src/effects.rs:85
 #: crates/desk-ui/src/effects.rs:109 crates/desk-ui/src/effects.rs:188
 #: crates/desk-ui/src/export_dialog.rs:240
 #: crates/desk-ui/src/export_dialog.rs:392 crates/desk-ui/src/fonts.rs:191
 #: crates/desk-ui/src/format_pane.rs:40 crates/desk-ui/src/format_pane.rs:101
 #: crates/desk-ui/src/format_pane.rs:137 crates/desk-ui/src/format_pane.rs:249
 #: crates/desk-ui/src/format_pane.rs:284 crates/desk-ui/src/format_pane.rs:291
-#: crates/desk-ui/src/graphic_pane.rs:133
 #: crates/desk-ui/src/graphic_pane.rs:135 crates/desk-ui/src/links_pane.rs:375
 #: crates/desk-ui/src/lists_pane.rs:59 crates/desk-ui/src/mail_merge.rs:153
 #: crates/desk-ui/src/media_pane.rs:97
 #: crates/desk-ui/src/page_templates_pane.rs:29
 #: crates/desk-ui/src/page_templates_pane.rs:126
-#: crates/desk-ui/src/ready.rs:431 crates/desk-ui/src/styles_drawer.rs:868
+#: crates/desk-ui/src/ready.rs:459 crates/desk-ui/src/styles_drawer.rs:868
 #: crates/desk-ui/src/styles_drawer.rs:1026
 #: crates/desk-ui/src/styles_drawer.rs:1031
 #: crates/desk-ui/src/styles_drawer.rs:1100 crates/desk-ui/src/tab_stops.rs:50
@@ -1352,7 +1352,7 @@ msgid "None"
 msgstr "Nincs"
 
 #: crates/desk-ui/src/chart_pane.rs:65 crates/desk-ui/src/chart_pane.rs:457
-#: crates/desk-ui/src/fill_rows.rs:174
+#: crates/desk-ui/src/fill_rows.rs:166
 msgid "Linear"
 msgstr "Lineáris"
 
@@ -1454,8 +1454,8 @@ msgstr "Sávok közötti rés"
 #: crates/desk-ui/src/chart_pane.rs:338 crates/desk-ui/src/chart_pane.rs:343
 #: crates/desk-ui/src/chart_pane.rs:375 crates/desk-ui/src/custom_format.rs:59
 #: crates/desk-ui/src/drop_cap_pane.rs:84 crates/desk-ui/src/effects.rs:338
-#: crates/desk-ui/src/effects.rs:437 crates/desk-ui/src/fill_rows.rs:238
-#: crates/desk-ui/src/fill_rows.rs:245 crates/desk-ui/src/fill_rows.rs:247
+#: crates/desk-ui/src/effects.rs:437 crates/desk-ui/src/fill_rows.rs:193
+#: crates/desk-ui/src/fill_rows.rs:200 crates/desk-ui/src/fill_rows.rs:202
 #: crates/desk-ui/src/fonts.rs:555 crates/desk-ui/src/graphic_pane.rs:149
 #: crates/desk-ui/src/graphic_pane.rs:170
 #: crates/desk-ui/src/graphic_pane.rs:179
@@ -1780,7 +1780,7 @@ msgid "Data Symbol"
 msgstr "Adatszimbólum"
 
 #: crates/desk-ui/src/chart_pane.rs:573 crates/desk-ui/src/effects.rs:90
-#: crates/desk-ui/src/ready.rs:433
+#: crates/desk-ui/src/ready.rs:461
 msgid "Circle"
 msgstr "Kör"
 
@@ -1788,12 +1788,12 @@ msgstr "Kör"
 msgid "Triangle"
 msgstr "Háromszög"
 
-#: crates/desk-ui/src/chart_pane.rs:575 crates/desk-ui/src/ready.rs:437
+#: crates/desk-ui/src/chart_pane.rs:575 crates/desk-ui/src/ready.rs:465
 msgid "Square"
 msgstr "Négyzet"
 
 #: crates/desk-ui/src/chart_pane.rs:576 crates/desk-ui/src/picture_pane.rs:100
-#: crates/desk-ui/src/ready.rs:434
+#: crates/desk-ui/src/ready.rs:462
 msgid "Diamond"
 msgstr "Rombusz"
 
@@ -1902,19 +1902,19 @@ msgstr "Világosszürke"
 msgid "Dark Gray"
 msgstr "Sötétszürke"
 
-#: crates/desk-ui/src/color_popover.rs:257
+#: crates/desk-ui/src/color_popover.rs:264
 msgid "From the Document"
 msgstr "A dokumentumból"
 
-#: crates/desk-ui/src/color_popover.rs:269
+#: crates/desk-ui/src/color_popover.rs:276
 msgid "Colors of the Document"
 msgstr "A dokumentum színei"
 
-#: crates/desk-ui/src/color_popover.rs:289
+#: crates/desk-ui/src/color_popover.rs:296
 msgid "Document Color"
 msgstr "Dokumentumszín"
 
-#: crates/desk-ui/src/color_popover.rs:313
+#: crates/desk-ui/src/color_popover.rs:320
 msgid "Custom…"
 msgstr "Egyéni…"
 
@@ -2401,7 +2401,7 @@ msgstr "Kép, film vagy hang kiválasztása"
 msgid "_Image, Movie or Sound…"
 msgstr "Ké_p, film vagy hang…"
 
-#: crates/desk-ui/src/commands.rs:973 crates/desk-ui/src/fill_rows.rs:163
+#: crates/desk-ui/src/commands.rs:973 crates/desk-ui/src/fill_rows.rs:155
 msgid "Choose…"
 msgstr "Kiválasztás…"
 
@@ -3995,7 +3995,7 @@ msgstr "Rajzeszközök"
 
 #: crates/desk-ui/src/drawing_bar.rs:97 crates/desk-ui/src/drawing_bar.rs:99
 #: crates/desk-ui/src/effects.rs:231 crates/desk-ui/src/effects.rs:241
-#: crates/desk-ui/src/fill_rows.rs:718 crates/desk-ui/src/preferences.rs:1169
+#: crates/desk-ui/src/fill_rows.rs:593 crates/desk-ui/src/preferences.rs:1169
 msgid "Color"
 msgstr "Szín"
 
@@ -4455,11 +4455,11 @@ msgstr "Szögletes pontok"
 msgid "Dashes"
 msgstr "Kötőjelek"
 
-#: crates/desk-ui/src/effects.rs:201 crates/desk-ui/src/ready.rs:279
+#: crates/desk-ui/src/effects.rs:201 crates/desk-ui/src/ready.rs:283
 msgid "Long Dashes"
 msgstr "Hosszú szaggatás"
 
-#: crates/desk-ui/src/effects.rs:202 crates/desk-ui/src/ready.rs:280
+#: crates/desk-ui/src/effects.rs:202 crates/desk-ui/src/ready.rs:284
 msgid "Round Dots"
 msgstr "Kerek pontok"
 
@@ -4475,7 +4475,7 @@ msgstr "Vastag ecset"
 msgid "Chisel Pen"
 msgstr "Vésett toll"
 
-#: crates/desk-ui/src/effects.rs:206 crates/desk-ui/src/ready.rs:284
+#: crates/desk-ui/src/effects.rs:206 crates/desk-ui/src/ready.rs:288
 msgid "Dry Brush"
 msgstr "Száraz ecset"
 
@@ -4972,137 +4972,104 @@ msgstr "Nyújtás"
 msgid "Tile"
 msgstr "Mozaik"
 
-#: crates/desk-ui/src/fill_rows.rs:154 crates/desk-ui/src/fill_rows.rs:851
+#: crates/desk-ui/src/fill_rows.rs:146
 #: crates/desk-ui/src/object_text_pane.rs:165
+#: crates/desk-ui/src/ready_fills.rs:407
 msgid "Color Fill"
 msgstr "Színkitöltés"
 
-#: crates/desk-ui/src/fill_rows.rs:155 crates/desk-ui/src/fill_rows.rs:852
+#: crates/desk-ui/src/fill_rows.rs:147 crates/desk-ui/src/ready_fills.rs:408
 msgid "Gradient Fill"
 msgstr "Színátmenetes kitöltés"
 
-#: crates/desk-ui/src/fill_rows.rs:156 crates/desk-ui/src/fill_rows.rs:854
+#: crates/desk-ui/src/fill_rows.rs:148 crates/desk-ui/src/ready_fills.rs:410
 msgid "Image Fill"
 msgstr "Képkitöltés"
 
-#: crates/desk-ui/src/fill_rows.rs:157
+#: crates/desk-ui/src/fill_rows.rs:149
 msgid "Tinted Image Fill"
 msgstr "Színezett képkitöltés"
 
-#: crates/desk-ui/src/fill_rows.rs:158 crates/desk-ui/src/fill_rows.rs:853
+#: crates/desk-ui/src/fill_rows.rs:150 crates/desk-ui/src/ready_fills.rs:409
 msgid "Advanced Gradient Fill"
 msgstr "Speciális színátmenetes kitöltés"
 
-#: crates/desk-ui/src/fill_rows.rs:161 crates/desk-ui/src/table_pane.rs:303
+#: crates/desk-ui/src/fill_rows.rs:153 crates/desk-ui/src/table_pane.rs:303
 #: crates/desk-ui/src/table_pane.rs:320 crates/desk-ui/src/undo_names.rs:86
 msgid "Fill"
 msgstr "Kitöltés"
 
-#: crates/desk-ui/src/fill_rows.rs:166 crates/desk-ui/src/formatting.rs:373
+#: crates/desk-ui/src/fill_rows.rs:158 crates/desk-ui/src/formatting.rs:373
 #: crates/desk-ui/src/inspector.rs:112 crates/desk-ui/src/lists_pane.rs:243
 #: crates/desk-ui/src/picture_pane.rs:168
 msgid "Image"
 msgstr "Kép"
 
-#: crates/desk-ui/src/fill_rows.rs:169
+#: crates/desk-ui/src/fill_rows.rs:161
 msgid "Image Size"
 msgstr "Képméret"
 
-#: crates/desk-ui/src/fill_rows.rs:170 crates/desk-ui/src/fill_rows.rs:720
+#: crates/desk-ui/src/fill_rows.rs:162 crates/desk-ui/src/fill_rows.rs:595
 msgid "Fill Color"
 msgstr "Kitöltőszín"
 
-#: crates/desk-ui/src/fill_rows.rs:171
+#: crates/desk-ui/src/fill_rows.rs:163
 msgid "Gradient End Color"
 msgstr "Színátmenet végszíne"
 
-#: crates/desk-ui/src/fill_rows.rs:172
+#: crates/desk-ui/src/fill_rows.rs:164
 msgid "Gradient Angle"
 msgstr "Színátmenet szöge"
 
-#: crates/desk-ui/src/fill_rows.rs:174
+#: crates/desk-ui/src/fill_rows.rs:166
 msgid "Gradient Type"
 msgstr "Színátmenet típusa"
 
-#: crates/desk-ui/src/fill_rows.rs:174
+#: crates/desk-ui/src/fill_rows.rs:166
 msgid "Radial"
 msgstr "Sugaras"
 
-#: crates/desk-ui/src/fill_rows.rs:177 crates/desk-ui/src/gradient_bar.rs:47
+#: crates/desk-ui/src/fill_rows.rs:169 crates/desk-ui/src/gradient_bar.rs:47
 msgid "Gradient Colors"
 msgstr "Színátmenet színei"
 
-#: crates/desk-ui/src/fill_rows.rs:178
+#: crates/desk-ui/src/fill_rows.rs:170
 msgid "Click to add a color, drag to move it"
 msgstr "Kattintson szín hozzáadásához, húzza az áthelyezéséhez"
 
-#: crates/desk-ui/src/fill_rows.rs:190
+#: crates/desk-ui/src/fill_rows.rs:182
 msgid "Add Color"
 msgstr "Szín hozzáadása"
 
-#: crates/desk-ui/src/fill_rows.rs:191
+#: crates/desk-ui/src/fill_rows.rs:183
 msgid "Remove Color"
 msgstr "Szín eltávolítása"
 
-#: crates/desk-ui/src/fill_rows.rs:193 crates/desk-ui/src/fill_rows.rs:194
+#: crates/desk-ui/src/fill_rows.rs:185 crates/desk-ui/src/fill_rows.rs:186
 msgid "Reverse Colors"
 msgstr "Színek megfordítása"
 
-#: crates/desk-ui/src/fill_rows.rs:207
-msgid "Save Fill"
-msgstr "Kitöltés mentése"
-
-#: crates/desk-ui/src/fill_rows.rs:208
-msgid "Keeps this fill here, to use again in any document"
-msgstr ""
-"Itt tartja ezt a kitöltést, hogy bármely dokumentumban újra használhassa"
-
-#: crates/desk-ui/src/fill_rows.rs:229 crates/desk-ui/src/fill_rows.rs:232
-#: crates/desk-ui/src/fill_rows.rs:234
-msgid "Saved Fills"
-msgstr "Mentett kitöltések"
-
-#: crates/desk-ui/src/fill_rows.rs:237
+#: crates/desk-ui/src/fill_rows.rs:192
 msgid "Color Position"
 msgstr "Szín helyzete"
 
-#: crates/desk-ui/src/fill_rows.rs:239
+#: crates/desk-ui/src/fill_rows.rs:194
 msgid "Blend Point"
 msgstr "Keverési pont"
 
-#: crates/desk-ui/src/fill_rows.rs:242
+#: crates/desk-ui/src/fill_rows.rs:197
 msgid "Percent of the way to the next color"
 msgstr "A következő színig tartó út százaléka"
 
-#: crates/desk-ui/src/fill_rows.rs:244
+#: crates/desk-ui/src/fill_rows.rs:199
 msgid "Horizontal Center"
 msgstr "Vízszintes közép"
 
-#: crates/desk-ui/src/fill_rows.rs:246
+#: crates/desk-ui/src/fill_rows.rs:201
 msgid "Vertical Center"
 msgstr "Függőleges közép"
 
-#: crates/desk-ui/src/fill_rows.rs:410
-msgid "A picture is not saved here."
-msgstr "Kép itt nem menthető."
-
-#: crates/desk-ui/src/fill_rows.rs:413
-msgid "This gradient has more colors or values than a saved fill keeps."
-msgstr ""
-"Ez a színátmenet több színt vagy értéket tartalmaz, mint amennyit egy "
-"mentett kitöltés megtart."
-
-#: crates/desk-ui/src/fill_rows.rs:416
-msgid "As many fills are saved as are kept. Delete one to save another."
-msgstr ""
-"Annyi kitöltés van mentve, amennyi megtartható. Töröljön egyet egy másik "
-"mentéséhez."
-
-#: crates/desk-ui/src/fill_rows.rs:420
-msgid "The file of saved fills cannot be read or written."
-msgstr "A mentett kitöltések fájlja nem olvasható vagy írható."
-
-#: crates/desk-ui/src/fill_rows.rs:606
+#: crates/desk-ui/src/fill_rows.rs:481
 msgid "Choose an Image to Fill With"
 msgstr "Kép kiválasztása kitöltéshez"
 
@@ -5753,6 +5720,10 @@ msgstr "Fém"
 msgid "Tape"
 msgstr "Ragasztószalag"
 
+#: crates/desk-ui/src/graphic_pane.rs:133 crates/desk-ui/src/layout_pane.rs:345
+msgid "No Fill"
+msgstr "Nincs kitöltés"
+
 #: crates/desk-ui/src/graphic_pane.rs:137
 msgid "Picture Frame"
 msgstr "Képkeret"
@@ -5790,7 +5761,7 @@ msgstr "A vonal vége"
 msgid "Shadow Kind"
 msgstr "Árnyék fajtája"
 
-#: crates/desk-ui/src/graphic_pane.rs:165 crates/desk-ui/src/ready.rs:323
+#: crates/desk-ui/src/graphic_pane.rs:165 crates/desk-ui/src/ready.rs:327
 msgid "Contact Shadow"
 msgstr "Érintkezési árnyék"
 
@@ -6544,10 +6515,6 @@ msgstr "Előző fejlécek és láblécek használata"
 msgid "Those of the section before, rather than its own"
 msgstr "Az előző szakaszé, a saját helyett"
 
-#: crates/desk-ui/src/layout_pane.rs:345
-msgid "No Fill"
-msgstr "Nincs kitöltés"
-
 #: crates/desk-ui/src/layout_pane.rs:350
 msgid "New Section"
 msgstr "Új szakasz"
@@ -6568,17 +6535,17 @@ msgstr "Belső margó"
 msgid "Outside Margin"
 msgstr "Külső margó"
 
-#: crates/desk-ui/src/lib.rs:206
+#: crates/desk-ui/src/lib.rs:207
 msgid "Cannot Open Help"
 msgstr "A súgó nem nyitható meg"
 
-#: crates/desk-ui/src/lib.rs:208
+#: crates/desk-ui/src/lib.rs:209
 msgid "The help browser of the desktop, Yelp, is needed to read the guide."
 msgstr ""
 "Az útmutató olvasásához az asztali környezet súgóböngészője, a Yelp "
 "szükséges."
 
-#: crates/desk-ui/src/lib.rs:661
+#: crates/desk-ui/src/lib.rs:662
 msgid ""
 "The font {requested} is not installed, so {used} is used, which has the same "
 "metrics."
@@ -6586,7 +6553,7 @@ msgstr ""
 "A(z) {requested} betűkészlet nincs telepítve, ezért a(z) {used} használatos, "
 "amelynek azonosak a méretei."
 
-#: crates/desk-ui/src/lib.rs:664
+#: crates/desk-ui/src/lib.rs:665
 msgid ""
 "The font {requested} is not installed, so {used} is used, which looks alike; "
 "lines may break elsewhere."
@@ -6594,7 +6561,7 @@ msgstr ""
 "A(z) {requested} betűkészlet nincs telepítve, ezért a(z) {used} használatos, "
 "amely hasonlóan néz ki; a sorok máshol törhetnek."
 
-#: crates/desk-ui/src/lib.rs:667
+#: crates/desk-ui/src/lib.rs:668
 msgid ""
 "The font {requested} is not installed, so {used} is used; lines may break "
 "elsewhere."
@@ -6602,43 +6569,43 @@ msgstr ""
 "A(z) {requested} betűkészlet nincs telepítve, ezért a(z) {used} használatos; "
 "a sorok máshol törhetnek."
 
-#: crates/desk-ui/src/lib.rs:1007 crates/desk-ui/src/window.rs:1611
+#: crates/desk-ui/src/lib.rs:1009 crates/desk-ui/src/window.rs:1611
 #: crates/desk-ui/src/window.rs:3399
 msgid "Untitled"
 msgstr "Névtelen"
 
-#: crates/desk-ui/src/lib.rs:1010
+#: crates/desk-ui/src/lib.rs:1012
 msgid "Recover Unsaved Changes?"
 msgstr "Visszaállítja a nem mentett módosításokat?"
 
-#: crates/desk-ui/src/lib.rs:1016
+#: crates/desk-ui/src/lib.rs:1018
 msgid ""
 "{app} closed unexpectedly. The changes to this document were kept: {names}."
 msgstr ""
 "A(z) {app} váratlanul bezárult. A dokumentum módosításai megmaradtak: "
 "{names}."
 
-#: crates/desk-ui/src/lib.rs:1018
+#: crates/desk-ui/src/lib.rs:1020
 msgid ""
 "{app} closed unexpectedly. The changes to these documents were kept: {names}."
 msgstr ""
 "A(z) {app} váratlanul bezárult. A dokumentumok módosításai megmaradtak: "
 "{names}."
 
-#: crates/desk-ui/src/lib.rs:1024 crates/desk-ui/src/window.rs:4162
+#: crates/desk-ui/src/lib.rs:1026 crates/desk-ui/src/window.rs:4162
 #: crates/desk-ui/src/window.rs:4216
 msgid "_Discard"
 msgstr "_Eldobás"
 
-#: crates/desk-ui/src/lib.rs:1025
+#: crates/desk-ui/src/lib.rs:1027
 msgid "_Recover"
 msgstr "_Visszaállítás"
 
-#: crates/desk-ui/src/lib.rs:1060
+#: crates/desk-ui/src/lib.rs:1062
 msgid "Open a Document"
 msgstr "Dokumentum megnyitása"
 
-#: crates/desk-ui/src/lib.rs:1082
+#: crates/desk-ui/src/lib.rs:1084
 msgid "All Documents"
 msgstr "Minden dokumentum"
 
@@ -8110,77 +8077,141 @@ msgstr "Kulcsszavak, vesszővel elválasztva"
 msgid "Document Info"
 msgstr "Dokumentum-információk"
 
-#: crates/desk-ui/src/ready.rs:240
+#: crates/desk-ui/src/ready.rs:244
 msgid "Line Styles"
 msgstr "Vonalstílusok"
 
-#: crates/desk-ui/src/ready.rs:276
+#: crates/desk-ui/src/ready.rs:280
 msgid "Thin Line"
 msgstr "Vékony vonal"
 
-#: crates/desk-ui/src/ready.rs:277
+#: crates/desk-ui/src/ready.rs:281
 msgid "Medium Line"
 msgstr "Közepes vonal"
 
-#: crates/desk-ui/src/ready.rs:278
+#: crates/desk-ui/src/ready.rs:282
 msgid "Thick Line"
 msgstr "Vastag vonal"
 
-#: crates/desk-ui/src/ready.rs:299
+#: crates/desk-ui/src/ready.rs:303
 msgid "Ready Strokes"
 msgstr "Kész kontúrvonalak"
 
-#: crates/desk-ui/src/ready.rs:301
+#: crates/desk-ui/src/ready.rs:305
 msgid "No Stroke"
 msgstr "Nincs kontúrvonal"
 
-#: crates/desk-ui/src/ready.rs:314
+#: crates/desk-ui/src/ready.rs:318
 msgid "Shadow at the Bottom Right"
 msgstr "Árnyék jobbra lent"
 
-#: crates/desk-ui/src/ready.rs:315
+#: crates/desk-ui/src/ready.rs:319
 msgid "Shadow Below"
 msgstr "Árnyék alul"
 
-#: crates/desk-ui/src/ready.rs:316
+#: crates/desk-ui/src/ready.rs:320
 msgid "Shadow at the Bottom Left"
 msgstr "Árnyék balra lent"
 
-#: crates/desk-ui/src/ready.rs:317
+#: crates/desk-ui/src/ready.rs:321
 msgid "Shadow All Around"
 msgstr "Árnyék körben"
 
-#: crates/desk-ui/src/ready.rs:325
+#: crates/desk-ui/src/ready.rs:329
 msgid "Sharp Shadow"
 msgstr "Éles árnyék"
 
-#: crates/desk-ui/src/ready.rs:336
+#: crates/desk-ui/src/ready.rs:340
 msgid "Ready Shadows"
 msgstr "Kész árnyékok"
 
-#: crates/desk-ui/src/ready.rs:338
+#: crates/desk-ui/src/ready.rs:342
 msgid "No Shadow"
 msgstr "Nincs árnyék"
 
-#: crates/desk-ui/src/ready.rs:435
+#: crates/desk-ui/src/ready.rs:463
 msgid "Open Arrow"
 msgstr "Nyitott nyíl"
 
-#: crates/desk-ui/src/ready.rs:436 crates/desk-ui/src/shape_library.rs:383
+#: crates/desk-ui/src/ready.rs:464 crates/desk-ui/src/shape_library.rs:383
 msgid "Notched Arrow"
 msgstr "Bevágott nyíl"
 
-#: crates/desk-ui/src/ready.rs:438
+#: crates/desk-ui/src/ready.rs:466
 msgid "Open Square"
 msgstr "Üres négyzet"
 
-#: crates/desk-ui/src/ready.rs:439
+#: crates/desk-ui/src/ready.rs:467
 msgid "Open Circle"
 msgstr "Üres kör"
 
-#: crates/desk-ui/src/ready.rs:440
+#: crates/desk-ui/src/ready.rs:468
 msgid "Reversed Arrow"
 msgstr "Fordított nyíl"
+
+#: crates/desk-ui/src/ready_fills.rs:44
+msgid "Wood"
+msgstr "Fa"
+
+#: crates/desk-ui/src/ready_fills.rs:45
+msgid "Slate"
+msgstr "Pala"
+
+#: crates/desk-ui/src/ready_fills.rs:46
+msgid "Linen"
+msgstr "Vászon"
+
+#: crates/desk-ui/src/ready_fills.rs:47
+msgid "Moss"
+msgstr "Moha"
+
+#: crates/desk-ui/src/ready_fills.rs:48
+msgid "Denim"
+msgstr "Farmer"
+
+#: crates/desk-ui/src/ready_fills.rs:49
+msgid "Graph Paper"
+msgstr "Kockás papír"
+
+#: crates/desk-ui/src/ready_fills.rs:126
+msgid "Ready Fills"
+msgstr "Kész kitöltések"
+
+#: crates/desk-ui/src/ready_fills.rs:132
+msgid "Current Fill"
+msgstr "Jelenlegi kitöltés"
+
+#: crates/desk-ui/src/ready_fills.rs:137 crates/desk-ui/src/ready_fills.rs:139
+msgid "Save Fill"
+msgstr "Kitöltés mentése"
+
+#: crates/desk-ui/src/ready_fills.rs:165
+msgid "Colors"
+msgstr "Színek"
+
+#: crates/desk-ui/src/ready_fills.rs:181
+msgid "Saved Fills"
+msgstr "Mentett kitöltések"
+
+#: crates/desk-ui/src/ready_fills.rs:228
+msgid "A picture is not saved here."
+msgstr "Kép itt nem menthető."
+
+#: crates/desk-ui/src/ready_fills.rs:230
+msgid "This gradient has more colors or values than a saved fill keeps."
+msgstr ""
+"Ez a színátmenet több színt vagy értéket tartalmaz, mint amennyit egy "
+"mentett kitöltés megtart."
+
+#: crates/desk-ui/src/ready_fills.rs:233
+msgid "As many fills are saved as are kept. Delete one to save another."
+msgstr ""
+"Annyi kitöltés van mentve, amennyi megtartható. Töröljön egyet egy másik "
+"mentéséhez."
+
+#: crates/desk-ui/src/ready_fills.rs:237
+msgid "The file of saved fills cannot be read or written."
+msgstr "A mentett kitöltések fájlja nem olvasható vagy írható."
 
 #: crates/desk-ui/src/record_dialog.rs:47
 msgid "Stop Recording"
@@ -10951,6 +10982,10 @@ msgid ""
 msgstr ""
 "A Desk Writer OpenDocument szövegeket (.odt), Pages-dokumentumokat (.pages) "
 "és Word-dokumentumokat (.docx) nyit meg."
+
+#~ msgid "Keeps this fill here, to use again in any document"
+#~ msgstr ""
+#~ "Itt tartja ezt a kitöltést, hogy bármely dokumentumban újra használhassa"
 
 #~ msgid "Bring to Front"
 #~ msgstr "Előrehozás legfelülre"

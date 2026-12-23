@@ -33,7 +33,7 @@ use adw::prelude::*;
 use desk_model::Rgba;
 use gtk::{gdk, gio, glib};
 
-use crate::formatting::{labelled, to_gdk};
+use crate::formatting::{from_gdk, labelled, to_gdk};
 use crate::i18n::{n_, tr};
 
 /// The palette of the GNOME HIG: for each hue its name and five shades,
@@ -76,6 +76,13 @@ const PALETTE: [(&str, [&str; 5]); 9] = [
         ["#77767b", "#5e5c64", "#3d3846", "#241f31", "#000000"],
     ),
 ];
+
+/// A shade of a hue of the palette and its name.
+pub(crate) fn shade(hue: usize, shade: usize) -> Option<(Rgba, String)> {
+    let (name, shades) = PALETTE.get(hue)?;
+    let color = gdk::RGBA::parse(*shades.get(shade)?).ok()?;
+    Some((from_gdk(&color), format!("{} {}", tr(name), shade + 1)))
+}
 
 /// The most colors of the document that the popover shows: two rows of
 /// the palette.

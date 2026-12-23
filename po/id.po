@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Desk\n"
 "Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
-"POT-Creation-Date: 2026-12-23 03:02+0000\n"
+"POT-Creation-Date: 2026-12-23 03:23+0000\n"
 "PO-Revision-Date: 2026-12-01 06:00+0000\n"
 "Last-Translator: Claude (machine translation, to be reviewed)\n"
 "Language-Team: Indonesian\n"
@@ -809,7 +809,7 @@ msgstr "Putar"
 
 #: crates/desk-ui/src/arrange_pane.rs:318 crates/desk-ui/src/chart_pane.rs:473
 #: crates/desk-ui/src/chart_pane.rs:504 crates/desk-ui/src/effects.rs:419
-#: crates/desk-ui/src/fill_rows.rs:173 crates/desk-ui/src/graphic_pane.rs:173
+#: crates/desk-ui/src/fill_rows.rs:165 crates/desk-ui/src/graphic_pane.rs:173
 msgid "Degrees, counterclockwise"
 msgstr "Derajat, berlawanan arah jarum jam"
 
@@ -1052,7 +1052,7 @@ msgid "Blue Square"
 msgstr "Kotak Biru"
 
 #: crates/desk-ui/src/bullet_pictures.rs:44
-#: crates/desk-ui/src/picture_pane.rs:101 crates/desk-ui/src/ready.rs:432
+#: crates/desk-ui/src/picture_pane.rs:101 crates/desk-ui/src/ready.rs:460
 msgid "Arrow"
 msgstr "Panah"
 
@@ -1061,7 +1061,7 @@ msgid "3D Objects"
 msgstr "Objek 3D"
 
 #: crates/desk-ui/src/bullet_pictures.rs:292
-#: crates/desk-ui/src/lists_pane.rs:515
+#: crates/desk-ui/src/lists_pane.rs:515 crates/desk-ui/src/ready_fills.rs:167
 msgid "Images"
 msgstr "Gambar"
 
@@ -1102,15 +1102,16 @@ msgid "Insert"
 msgstr "Sisipkan"
 
 #: crates/desk-ui/src/captured_pages.rs:51
-#: crates/desk-ui/src/custom_format.rs:262 crates/desk-ui/src/fill_rows.rs:504
+#: crates/desk-ui/src/custom_format.rs:262
 #: crates/desk-ui/src/page_templates.rs:69
-#: crates/desk-ui/src/page_templates.rs:73 crates/desk-ui/src/undo_names.rs:45
+#: crates/desk-ui/src/page_templates.rs:73
+#: crates/desk-ui/src/ready_fills.rs:279 crates/desk-ui/src/undo_names.rs:45
 #: crates/desk-ui/src/window.rs:6229
 msgid "Delete"
 msgstr "Hapus"
 
 #: crates/desk-ui/src/captured_pages.rs:78 crates/desk-ui/src/export.rs:200
-#: crates/desk-ui/src/lib.rs:211 crates/desk-ui/src/page_templates.rs:106
+#: crates/desk-ui/src/lib.rs:212 crates/desk-ui/src/page_templates.rs:106
 #: crates/desk-ui/src/replace_file.rs:97
 #: crates/desk-ui/src/styles_drawer.rs:560 crates/desk-ui/src/window.rs:2582
 #: crates/desk-ui/src/window.rs:3810 crates/desk-ui/src/window.rs:5775
@@ -1233,7 +1234,7 @@ msgstr "Data Bagan"
 msgid "Stacked Column"
 msgstr "Kolom Bertumpuk"
 
-#: crates/desk-ui/src/chart_pane.rs:31 crates/desk-ui/src/ready.rs:441
+#: crates/desk-ui/src/chart_pane.rs:31 crates/desk-ui/src/ready.rs:469
 #: crates/desk-ui/src/window/tables.rs:150
 #: crates/desk-ui/src/window/tables.rs:178
 msgid "Bar"
@@ -1313,7 +1314,7 @@ msgstr "Bawaan"
 msgid "Pastel"
 msgstr "Pastel"
 
-#: crates/desk-ui/src/chart_pane.rs:59
+#: crates/desk-ui/src/chart_pane.rs:59 crates/desk-ui/src/ready_fills.rs:166
 msgid "Gradients"
 msgstr "Gradien"
 
@@ -1323,20 +1324,19 @@ msgstr "Tekstur"
 
 #: crates/desk-ui/src/chart_pane.rs:64 crates/desk-ui/src/chart_pane.rs:107
 #: crates/desk-ui/src/chart_pane.rs:436 crates/desk-ui/src/chart_pane.rs:572
-#: crates/desk-ui/src/color_popover.rs:160 crates/desk-ui/src/effects.rs:85
+#: crates/desk-ui/src/color_popover.rs:167 crates/desk-ui/src/effects.rs:85
 #: crates/desk-ui/src/effects.rs:109 crates/desk-ui/src/effects.rs:188
 #: crates/desk-ui/src/export_dialog.rs:240
 #: crates/desk-ui/src/export_dialog.rs:392 crates/desk-ui/src/fonts.rs:191
 #: crates/desk-ui/src/format_pane.rs:40 crates/desk-ui/src/format_pane.rs:101
 #: crates/desk-ui/src/format_pane.rs:137 crates/desk-ui/src/format_pane.rs:249
 #: crates/desk-ui/src/format_pane.rs:284 crates/desk-ui/src/format_pane.rs:291
-#: crates/desk-ui/src/graphic_pane.rs:133
 #: crates/desk-ui/src/graphic_pane.rs:135 crates/desk-ui/src/links_pane.rs:375
 #: crates/desk-ui/src/lists_pane.rs:59 crates/desk-ui/src/mail_merge.rs:153
 #: crates/desk-ui/src/media_pane.rs:97
 #: crates/desk-ui/src/page_templates_pane.rs:29
 #: crates/desk-ui/src/page_templates_pane.rs:126
-#: crates/desk-ui/src/ready.rs:431 crates/desk-ui/src/styles_drawer.rs:868
+#: crates/desk-ui/src/ready.rs:459 crates/desk-ui/src/styles_drawer.rs:868
 #: crates/desk-ui/src/styles_drawer.rs:1026
 #: crates/desk-ui/src/styles_drawer.rs:1031
 #: crates/desk-ui/src/styles_drawer.rs:1100 crates/desk-ui/src/tab_stops.rs:50
@@ -1345,7 +1345,7 @@ msgid "None"
 msgstr "Tidak Ada"
 
 #: crates/desk-ui/src/chart_pane.rs:65 crates/desk-ui/src/chart_pane.rs:457
-#: crates/desk-ui/src/fill_rows.rs:174
+#: crates/desk-ui/src/fill_rows.rs:166
 msgid "Linear"
 msgstr "Linear"
 
@@ -1447,8 +1447,8 @@ msgstr "Jarak Antarbatang"
 #: crates/desk-ui/src/chart_pane.rs:338 crates/desk-ui/src/chart_pane.rs:343
 #: crates/desk-ui/src/chart_pane.rs:375 crates/desk-ui/src/custom_format.rs:59
 #: crates/desk-ui/src/drop_cap_pane.rs:84 crates/desk-ui/src/effects.rs:338
-#: crates/desk-ui/src/effects.rs:437 crates/desk-ui/src/fill_rows.rs:238
-#: crates/desk-ui/src/fill_rows.rs:245 crates/desk-ui/src/fill_rows.rs:247
+#: crates/desk-ui/src/effects.rs:437 crates/desk-ui/src/fill_rows.rs:193
+#: crates/desk-ui/src/fill_rows.rs:200 crates/desk-ui/src/fill_rows.rs:202
 #: crates/desk-ui/src/fonts.rs:555 crates/desk-ui/src/graphic_pane.rs:149
 #: crates/desk-ui/src/graphic_pane.rs:170
 #: crates/desk-ui/src/graphic_pane.rs:179
@@ -1773,7 +1773,7 @@ msgid "Data Symbol"
 msgstr "Simbol Data"
 
 #: crates/desk-ui/src/chart_pane.rs:573 crates/desk-ui/src/effects.rs:90
-#: crates/desk-ui/src/ready.rs:433
+#: crates/desk-ui/src/ready.rs:461
 msgid "Circle"
 msgstr "Lingkaran"
 
@@ -1781,12 +1781,12 @@ msgstr "Lingkaran"
 msgid "Triangle"
 msgstr "Segitiga"
 
-#: crates/desk-ui/src/chart_pane.rs:575 crates/desk-ui/src/ready.rs:437
+#: crates/desk-ui/src/chart_pane.rs:575 crates/desk-ui/src/ready.rs:465
 msgid "Square"
 msgstr "Persegi"
 
 #: crates/desk-ui/src/chart_pane.rs:576 crates/desk-ui/src/picture_pane.rs:100
-#: crates/desk-ui/src/ready.rs:434
+#: crates/desk-ui/src/ready.rs:462
 msgid "Diamond"
 msgstr "Belah Ketupat"
 
@@ -1895,19 +1895,19 @@ msgstr "Abu-abu Muda"
 msgid "Dark Gray"
 msgstr "Abu-abu Tua"
 
-#: crates/desk-ui/src/color_popover.rs:257
+#: crates/desk-ui/src/color_popover.rs:264
 msgid "From the Document"
 msgstr "Dari Dokumen"
 
-#: crates/desk-ui/src/color_popover.rs:269
+#: crates/desk-ui/src/color_popover.rs:276
 msgid "Colors of the Document"
 msgstr "Warna Dokumen"
 
-#: crates/desk-ui/src/color_popover.rs:289
+#: crates/desk-ui/src/color_popover.rs:296
 msgid "Document Color"
 msgstr "Warna Dokumen"
 
-#: crates/desk-ui/src/color_popover.rs:313
+#: crates/desk-ui/src/color_popover.rs:320
 msgid "Custom…"
 msgstr "Khusus…"
 
@@ -2394,7 +2394,7 @@ msgstr "Pilih gambar, film, atau suara"
 msgid "_Image, Movie or Sound…"
 msgstr "Gambar, _Film, atau Suara…"
 
-#: crates/desk-ui/src/commands.rs:973 crates/desk-ui/src/fill_rows.rs:163
+#: crates/desk-ui/src/commands.rs:973 crates/desk-ui/src/fill_rows.rs:155
 msgid "Choose…"
 msgstr "Pilih…"
 
@@ -3981,7 +3981,7 @@ msgstr "Alat Gambar"
 
 #: crates/desk-ui/src/drawing_bar.rs:97 crates/desk-ui/src/drawing_bar.rs:99
 #: crates/desk-ui/src/effects.rs:231 crates/desk-ui/src/effects.rs:241
-#: crates/desk-ui/src/fill_rows.rs:718 crates/desk-ui/src/preferences.rs:1169
+#: crates/desk-ui/src/fill_rows.rs:593 crates/desk-ui/src/preferences.rs:1169
 msgid "Color"
 msgstr "Warna"
 
@@ -4439,11 +4439,11 @@ msgstr "Titik Persegi"
 msgid "Dashes"
 msgstr "Garis Putus"
 
-#: crates/desk-ui/src/effects.rs:201 crates/desk-ui/src/ready.rs:279
+#: crates/desk-ui/src/effects.rs:201 crates/desk-ui/src/ready.rs:283
 msgid "Long Dashes"
 msgstr "Garis Putus Panjang"
 
-#: crates/desk-ui/src/effects.rs:202 crates/desk-ui/src/ready.rs:280
+#: crates/desk-ui/src/effects.rs:202 crates/desk-ui/src/ready.rs:284
 msgid "Round Dots"
 msgstr "Titik Bulat"
 
@@ -4459,7 +4459,7 @@ msgstr "Kuas Tebal"
 msgid "Chisel Pen"
 msgstr "Pena Pahat"
 
-#: crates/desk-ui/src/effects.rs:206 crates/desk-ui/src/ready.rs:284
+#: crates/desk-ui/src/effects.rs:206 crates/desk-ui/src/ready.rs:288
 msgid "Dry Brush"
 msgstr "Kuas Kering"
 
@@ -4954,135 +4954,104 @@ msgstr "Regangkan"
 msgid "Tile"
 msgstr "Ubin"
 
-#: crates/desk-ui/src/fill_rows.rs:154 crates/desk-ui/src/fill_rows.rs:851
+#: crates/desk-ui/src/fill_rows.rs:146
 #: crates/desk-ui/src/object_text_pane.rs:165
+#: crates/desk-ui/src/ready_fills.rs:407
 msgid "Color Fill"
 msgstr "Isian Warna"
 
-#: crates/desk-ui/src/fill_rows.rs:155 crates/desk-ui/src/fill_rows.rs:852
+#: crates/desk-ui/src/fill_rows.rs:147 crates/desk-ui/src/ready_fills.rs:408
 msgid "Gradient Fill"
 msgstr "Isian Gradien"
 
-#: crates/desk-ui/src/fill_rows.rs:156 crates/desk-ui/src/fill_rows.rs:854
+#: crates/desk-ui/src/fill_rows.rs:148 crates/desk-ui/src/ready_fills.rs:410
 msgid "Image Fill"
 msgstr "Isian Gambar"
 
-#: crates/desk-ui/src/fill_rows.rs:157
+#: crates/desk-ui/src/fill_rows.rs:149
 msgid "Tinted Image Fill"
 msgstr "Isian Gambar Berwarna"
 
-#: crates/desk-ui/src/fill_rows.rs:158 crates/desk-ui/src/fill_rows.rs:853
+#: crates/desk-ui/src/fill_rows.rs:150 crates/desk-ui/src/ready_fills.rs:409
 msgid "Advanced Gradient Fill"
 msgstr "Isian Gradien Lanjutan"
 
-#: crates/desk-ui/src/fill_rows.rs:161 crates/desk-ui/src/table_pane.rs:303
+#: crates/desk-ui/src/fill_rows.rs:153 crates/desk-ui/src/table_pane.rs:303
 #: crates/desk-ui/src/table_pane.rs:320 crates/desk-ui/src/undo_names.rs:86
 msgid "Fill"
 msgstr "Isian"
 
-#: crates/desk-ui/src/fill_rows.rs:166 crates/desk-ui/src/formatting.rs:373
+#: crates/desk-ui/src/fill_rows.rs:158 crates/desk-ui/src/formatting.rs:373
 #: crates/desk-ui/src/inspector.rs:112 crates/desk-ui/src/lists_pane.rs:243
 #: crates/desk-ui/src/picture_pane.rs:168
 msgid "Image"
 msgstr "Gambar"
 
-#: crates/desk-ui/src/fill_rows.rs:169
+#: crates/desk-ui/src/fill_rows.rs:161
 msgid "Image Size"
 msgstr "Ukuran Gambar"
 
-#: crates/desk-ui/src/fill_rows.rs:170 crates/desk-ui/src/fill_rows.rs:720
+#: crates/desk-ui/src/fill_rows.rs:162 crates/desk-ui/src/fill_rows.rs:595
 msgid "Fill Color"
 msgstr "Warna Isian"
 
-#: crates/desk-ui/src/fill_rows.rs:171
+#: crates/desk-ui/src/fill_rows.rs:163
 msgid "Gradient End Color"
 msgstr "Warna Akhir Gradien"
 
-#: crates/desk-ui/src/fill_rows.rs:172
+#: crates/desk-ui/src/fill_rows.rs:164
 msgid "Gradient Angle"
 msgstr "Sudut Gradien"
 
-#: crates/desk-ui/src/fill_rows.rs:174
+#: crates/desk-ui/src/fill_rows.rs:166
 msgid "Gradient Type"
 msgstr "Jenis Gradien"
 
-#: crates/desk-ui/src/fill_rows.rs:174
+#: crates/desk-ui/src/fill_rows.rs:166
 msgid "Radial"
 msgstr "Radial"
 
-#: crates/desk-ui/src/fill_rows.rs:177 crates/desk-ui/src/gradient_bar.rs:47
+#: crates/desk-ui/src/fill_rows.rs:169 crates/desk-ui/src/gradient_bar.rs:47
 msgid "Gradient Colors"
 msgstr "Warna Gradien"
 
-#: crates/desk-ui/src/fill_rows.rs:178
+#: crates/desk-ui/src/fill_rows.rs:170
 msgid "Click to add a color, drag to move it"
 msgstr "Klik untuk menambah warna, seret untuk memindahkannya"
 
-#: crates/desk-ui/src/fill_rows.rs:190
+#: crates/desk-ui/src/fill_rows.rs:182
 msgid "Add Color"
 msgstr "Tambah Warna"
 
-#: crates/desk-ui/src/fill_rows.rs:191
+#: crates/desk-ui/src/fill_rows.rs:183
 msgid "Remove Color"
 msgstr "Hapus Warna"
 
-#: crates/desk-ui/src/fill_rows.rs:193 crates/desk-ui/src/fill_rows.rs:194
+#: crates/desk-ui/src/fill_rows.rs:185 crates/desk-ui/src/fill_rows.rs:186
 msgid "Reverse Colors"
 msgstr "Balik Warna"
 
-#: crates/desk-ui/src/fill_rows.rs:207
-msgid "Save Fill"
-msgstr "Simpan Isian"
-
-#: crates/desk-ui/src/fill_rows.rs:208
-msgid "Keeps this fill here, to use again in any document"
-msgstr "Menyimpan isian ini di sini, untuk dipakai lagi di dokumen mana pun"
-
-#: crates/desk-ui/src/fill_rows.rs:229 crates/desk-ui/src/fill_rows.rs:232
-#: crates/desk-ui/src/fill_rows.rs:234
-msgid "Saved Fills"
-msgstr "Isian Tersimpan"
-
-#: crates/desk-ui/src/fill_rows.rs:237
+#: crates/desk-ui/src/fill_rows.rs:192
 msgid "Color Position"
 msgstr "Posisi Warna"
 
-#: crates/desk-ui/src/fill_rows.rs:239
+#: crates/desk-ui/src/fill_rows.rs:194
 msgid "Blend Point"
 msgstr "Titik Campur"
 
-#: crates/desk-ui/src/fill_rows.rs:242
+#: crates/desk-ui/src/fill_rows.rs:197
 msgid "Percent of the way to the next color"
 msgstr "Persen jarak ke warna berikutnya"
 
-#: crates/desk-ui/src/fill_rows.rs:244
+#: crates/desk-ui/src/fill_rows.rs:199
 msgid "Horizontal Center"
 msgstr "Tengah Horizontal"
 
-#: crates/desk-ui/src/fill_rows.rs:246
+#: crates/desk-ui/src/fill_rows.rs:201
 msgid "Vertical Center"
 msgstr "Tengah Vertikal"
 
-#: crates/desk-ui/src/fill_rows.rs:410
-msgid "A picture is not saved here."
-msgstr "Gambar tidak disimpan di sini."
-
-#: crates/desk-ui/src/fill_rows.rs:413
-msgid "This gradient has more colors or values than a saved fill keeps."
-msgstr ""
-"Gradien ini memiliki lebih banyak warna atau nilai daripada yang dapat "
-"disimpan oleh isian tersimpan."
-
-#: crates/desk-ui/src/fill_rows.rs:416
-msgid "As many fills are saved as are kept. Delete one to save another."
-msgstr ""
-"Jumlah isian tersimpan sudah penuh. Hapus satu untuk menyimpan yang lain."
-
-#: crates/desk-ui/src/fill_rows.rs:420
-msgid "The file of saved fills cannot be read or written."
-msgstr "Berkas isian tersimpan tidak dapat dibaca atau ditulis."
-
-#: crates/desk-ui/src/fill_rows.rs:606
+#: crates/desk-ui/src/fill_rows.rs:481
 msgid "Choose an Image to Fill With"
 msgstr "Pilih Gambar untuk Isian"
 
@@ -5731,6 +5700,10 @@ msgstr "Logam"
 msgid "Tape"
 msgstr "Selotip"
 
+#: crates/desk-ui/src/graphic_pane.rs:133 crates/desk-ui/src/layout_pane.rs:345
+msgid "No Fill"
+msgstr "Tanpa Isian"
+
 #: crates/desk-ui/src/graphic_pane.rs:137
 msgid "Picture Frame"
 msgstr "Bingkai Foto"
@@ -5768,7 +5741,7 @@ msgstr "Akhir Garis"
 msgid "Shadow Kind"
 msgstr "Jenis Bayangan"
 
-#: crates/desk-ui/src/graphic_pane.rs:165 crates/desk-ui/src/ready.rs:323
+#: crates/desk-ui/src/graphic_pane.rs:165 crates/desk-ui/src/ready.rs:327
 msgid "Contact Shadow"
 msgstr "Bayangan Kontak"
 
@@ -6522,10 +6495,6 @@ msgstr "Gunakan Header dan Footer Sebelumnya"
 msgid "Those of the section before, rather than its own"
 msgstr "Milik bagian sebelumnya, bukan miliknya sendiri"
 
-#: crates/desk-ui/src/layout_pane.rs:345
-msgid "No Fill"
-msgstr "Tanpa Isian"
-
 #: crates/desk-ui/src/layout_pane.rs:350
 msgid "New Section"
 msgstr "Bagian Baru"
@@ -6546,15 +6515,15 @@ msgstr "Margin Dalam"
 msgid "Outside Margin"
 msgstr "Margin Luar"
 
-#: crates/desk-ui/src/lib.rs:206
+#: crates/desk-ui/src/lib.rs:207
 msgid "Cannot Open Help"
 msgstr "Tidak Dapat Membuka Bantuan"
 
-#: crates/desk-ui/src/lib.rs:208
+#: crates/desk-ui/src/lib.rs:209
 msgid "The help browser of the desktop, Yelp, is needed to read the guide."
 msgstr "Peramban bantuan desktop, Yelp, diperlukan untuk membaca panduan."
 
-#: crates/desk-ui/src/lib.rs:661
+#: crates/desk-ui/src/lib.rs:662
 msgid ""
 "The font {requested} is not installed, so {used} is used, which has the same "
 "metrics."
@@ -6562,7 +6531,7 @@ msgstr ""
 "Fon {requested} tidak terpasang, jadi {used} digunakan, yang memiliki metrik "
 "yang sama."
 
-#: crates/desk-ui/src/lib.rs:664
+#: crates/desk-ui/src/lib.rs:665
 msgid ""
 "The font {requested} is not installed, so {used} is used, which looks alike; "
 "lines may break elsewhere."
@@ -6570,7 +6539,7 @@ msgstr ""
 "Fon {requested} tidak terpasang, jadi {used} digunakan, yang tampak serupa; "
 "baris dapat terputus di tempat lain."
 
-#: crates/desk-ui/src/lib.rs:667
+#: crates/desk-ui/src/lib.rs:668
 msgid ""
 "The font {requested} is not installed, so {used} is used; lines may break "
 "elsewhere."
@@ -6578,43 +6547,43 @@ msgstr ""
 "Fon {requested} tidak terpasang, jadi {used} digunakan; baris dapat terputus "
 "di tempat lain."
 
-#: crates/desk-ui/src/lib.rs:1007 crates/desk-ui/src/window.rs:1611
+#: crates/desk-ui/src/lib.rs:1009 crates/desk-ui/src/window.rs:1611
 #: crates/desk-ui/src/window.rs:3399
 msgid "Untitled"
 msgstr "Tanpa Judul"
 
-#: crates/desk-ui/src/lib.rs:1010
+#: crates/desk-ui/src/lib.rs:1012
 msgid "Recover Unsaved Changes?"
 msgstr "Pulihkan Perubahan yang Belum Disimpan?"
 
-#: crates/desk-ui/src/lib.rs:1016
+#: crates/desk-ui/src/lib.rs:1018
 msgid ""
 "{app} closed unexpectedly. The changes to this document were kept: {names}."
 msgstr ""
 "{app} tertutup secara tak terduga. Perubahan pada dokumen ini disimpan: "
 "{names}."
 
-#: crates/desk-ui/src/lib.rs:1018
+#: crates/desk-ui/src/lib.rs:1020
 msgid ""
 "{app} closed unexpectedly. The changes to these documents were kept: {names}."
 msgstr ""
 "{app} tertutup secara tak terduga. Perubahan pada dokumen-dokumen ini "
 "disimpan: {names}."
 
-#: crates/desk-ui/src/lib.rs:1024 crates/desk-ui/src/window.rs:4162
+#: crates/desk-ui/src/lib.rs:1026 crates/desk-ui/src/window.rs:4162
 #: crates/desk-ui/src/window.rs:4216
 msgid "_Discard"
 msgstr "B_uang"
 
-#: crates/desk-ui/src/lib.rs:1025
+#: crates/desk-ui/src/lib.rs:1027
 msgid "_Recover"
 msgstr "_Pulihkan"
 
-#: crates/desk-ui/src/lib.rs:1060
+#: crates/desk-ui/src/lib.rs:1062
 msgid "Open a Document"
 msgstr "Buka Dokumen"
 
-#: crates/desk-ui/src/lib.rs:1082
+#: crates/desk-ui/src/lib.rs:1084
 msgid "All Documents"
 msgstr "Semua Dokumen"
 
@@ -8087,77 +8056,140 @@ msgstr "Kata Kunci, Dipisahkan dengan Koma"
 msgid "Document Info"
 msgstr "Info Dokumen"
 
-#: crates/desk-ui/src/ready.rs:240
+#: crates/desk-ui/src/ready.rs:244
 msgid "Line Styles"
 msgstr "Gaya Garis"
 
-#: crates/desk-ui/src/ready.rs:276
+#: crates/desk-ui/src/ready.rs:280
 msgid "Thin Line"
 msgstr "Garis Tipis"
 
-#: crates/desk-ui/src/ready.rs:277
+#: crates/desk-ui/src/ready.rs:281
 msgid "Medium Line"
 msgstr "Garis Sedang"
 
-#: crates/desk-ui/src/ready.rs:278
+#: crates/desk-ui/src/ready.rs:282
 msgid "Thick Line"
 msgstr "Garis Tebal"
 
-#: crates/desk-ui/src/ready.rs:299
+#: crates/desk-ui/src/ready.rs:303
 msgid "Ready Strokes"
 msgstr "Goresan Siap Pakai"
 
-#: crates/desk-ui/src/ready.rs:301
+#: crates/desk-ui/src/ready.rs:305
 msgid "No Stroke"
 msgstr "Tanpa Goresan"
 
-#: crates/desk-ui/src/ready.rs:314
+#: crates/desk-ui/src/ready.rs:318
 msgid "Shadow at the Bottom Right"
 msgstr "Bayangan di Kanan Bawah"
 
-#: crates/desk-ui/src/ready.rs:315
+#: crates/desk-ui/src/ready.rs:319
 msgid "Shadow Below"
 msgstr "Bayangan di Bawah"
 
-#: crates/desk-ui/src/ready.rs:316
+#: crates/desk-ui/src/ready.rs:320
 msgid "Shadow at the Bottom Left"
 msgstr "Bayangan di Kiri Bawah"
 
-#: crates/desk-ui/src/ready.rs:317
+#: crates/desk-ui/src/ready.rs:321
 msgid "Shadow All Around"
 msgstr "Bayangan di Sekeliling"
 
-#: crates/desk-ui/src/ready.rs:325
+#: crates/desk-ui/src/ready.rs:329
 msgid "Sharp Shadow"
 msgstr "Bayangan Tajam"
 
-#: crates/desk-ui/src/ready.rs:336
+#: crates/desk-ui/src/ready.rs:340
 msgid "Ready Shadows"
 msgstr "Bayangan Siap Pakai"
 
-#: crates/desk-ui/src/ready.rs:338
+#: crates/desk-ui/src/ready.rs:342
 msgid "No Shadow"
 msgstr "Tanpa Bayangan"
 
-#: crates/desk-ui/src/ready.rs:435
+#: crates/desk-ui/src/ready.rs:463
 msgid "Open Arrow"
 msgstr "Panah Terbuka"
 
-#: crates/desk-ui/src/ready.rs:436 crates/desk-ui/src/shape_library.rs:383
+#: crates/desk-ui/src/ready.rs:464 crates/desk-ui/src/shape_library.rs:383
 msgid "Notched Arrow"
 msgstr "Panah Bertakik"
 
-#: crates/desk-ui/src/ready.rs:438
+#: crates/desk-ui/src/ready.rs:466
 msgid "Open Square"
 msgstr "Persegi Kosong"
 
-#: crates/desk-ui/src/ready.rs:439
+#: crates/desk-ui/src/ready.rs:467
 msgid "Open Circle"
 msgstr "Lingkaran Kosong"
 
-#: crates/desk-ui/src/ready.rs:440
+#: crates/desk-ui/src/ready.rs:468
 msgid "Reversed Arrow"
 msgstr "Panah Terbalik"
+
+#: crates/desk-ui/src/ready_fills.rs:44
+msgid "Wood"
+msgstr "Kayu"
+
+#: crates/desk-ui/src/ready_fills.rs:45
+msgid "Slate"
+msgstr "Batu Tulis"
+
+#: crates/desk-ui/src/ready_fills.rs:46
+msgid "Linen"
+msgstr "Linen"
+
+#: crates/desk-ui/src/ready_fills.rs:47
+msgid "Moss"
+msgstr "Lumut"
+
+#: crates/desk-ui/src/ready_fills.rs:48
+msgid "Denim"
+msgstr "Denim"
+
+#: crates/desk-ui/src/ready_fills.rs:49
+msgid "Graph Paper"
+msgstr "Kertas Grafik"
+
+#: crates/desk-ui/src/ready_fills.rs:126
+msgid "Ready Fills"
+msgstr "Isian Siap Pakai"
+
+#: crates/desk-ui/src/ready_fills.rs:132
+msgid "Current Fill"
+msgstr "Isian Saat Ini"
+
+#: crates/desk-ui/src/ready_fills.rs:137 crates/desk-ui/src/ready_fills.rs:139
+msgid "Save Fill"
+msgstr "Simpan Isian"
+
+#: crates/desk-ui/src/ready_fills.rs:165
+msgid "Colors"
+msgstr "Warna"
+
+#: crates/desk-ui/src/ready_fills.rs:181
+msgid "Saved Fills"
+msgstr "Isian Tersimpan"
+
+#: crates/desk-ui/src/ready_fills.rs:228
+msgid "A picture is not saved here."
+msgstr "Gambar tidak disimpan di sini."
+
+#: crates/desk-ui/src/ready_fills.rs:230
+msgid "This gradient has more colors or values than a saved fill keeps."
+msgstr ""
+"Gradien ini memiliki lebih banyak warna atau nilai daripada yang dapat "
+"disimpan oleh isian tersimpan."
+
+#: crates/desk-ui/src/ready_fills.rs:233
+msgid "As many fills are saved as are kept. Delete one to save another."
+msgstr ""
+"Jumlah isian tersimpan sudah penuh. Hapus satu untuk menyimpan yang lain."
+
+#: crates/desk-ui/src/ready_fills.rs:237
+msgid "The file of saved fills cannot be read or written."
+msgstr "Berkas isian tersimpan tidak dapat dibaca atau ditulis."
 
 #: crates/desk-ui/src/record_dialog.rs:47
 msgid "Stop Recording"
@@ -10916,6 +10948,9 @@ msgid ""
 msgstr ""
 "Desk Writer membuka teks OpenDocument (.odt), dokumen Pages (.pages), dan "
 "dokumen Word (.docx)."
+
+#~ msgid "Keeps this fill here, to use again in any document"
+#~ msgstr "Menyimpan isian ini di sini, untuk dipakai lagi di dokumen mana pun"
 
 #~ msgid "Bring to Front"
 #~ msgstr "Bawa ke Depan"

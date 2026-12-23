@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Desk\n"
 "Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
-"POT-Creation-Date: 2026-12-23 03:02+0000\n"
+"POT-Creation-Date: 2026-12-23 03:23+0000\n"
 "PO-Revision-Date: 2026-12-01 06:00+0000\n"
 "Last-Translator: Claude (machine translation, to be reviewed)\n"
 "Language-Team: Galician\n"
@@ -811,7 +811,7 @@ msgstr "Rotar"
 
 #: crates/desk-ui/src/arrange_pane.rs:318 crates/desk-ui/src/chart_pane.rs:473
 #: crates/desk-ui/src/chart_pane.rs:504 crates/desk-ui/src/effects.rs:419
-#: crates/desk-ui/src/fill_rows.rs:173 crates/desk-ui/src/graphic_pane.rs:173
+#: crates/desk-ui/src/fill_rows.rs:165 crates/desk-ui/src/graphic_pane.rs:173
 msgid "Degrees, counterclockwise"
 msgstr "Graos, en sentido antihorario"
 
@@ -1055,7 +1055,7 @@ msgid "Blue Square"
 msgstr "Cadrado azul"
 
 #: crates/desk-ui/src/bullet_pictures.rs:44
-#: crates/desk-ui/src/picture_pane.rs:101 crates/desk-ui/src/ready.rs:432
+#: crates/desk-ui/src/picture_pane.rs:101 crates/desk-ui/src/ready.rs:460
 msgid "Arrow"
 msgstr "Frecha"
 
@@ -1064,7 +1064,7 @@ msgid "3D Objects"
 msgstr "Obxectos 3D"
 
 #: crates/desk-ui/src/bullet_pictures.rs:292
-#: crates/desk-ui/src/lists_pane.rs:515
+#: crates/desk-ui/src/lists_pane.rs:515 crates/desk-ui/src/ready_fills.rs:167
 msgid "Images"
 msgstr "Imaxes"
 
@@ -1106,15 +1106,16 @@ msgid "Insert"
 msgstr "Inserir"
 
 #: crates/desk-ui/src/captured_pages.rs:51
-#: crates/desk-ui/src/custom_format.rs:262 crates/desk-ui/src/fill_rows.rs:504
+#: crates/desk-ui/src/custom_format.rs:262
 #: crates/desk-ui/src/page_templates.rs:69
-#: crates/desk-ui/src/page_templates.rs:73 crates/desk-ui/src/undo_names.rs:45
+#: crates/desk-ui/src/page_templates.rs:73
+#: crates/desk-ui/src/ready_fills.rs:279 crates/desk-ui/src/undo_names.rs:45
 #: crates/desk-ui/src/window.rs:6229
 msgid "Delete"
 msgstr "Eliminar"
 
 #: crates/desk-ui/src/captured_pages.rs:78 crates/desk-ui/src/export.rs:200
-#: crates/desk-ui/src/lib.rs:211 crates/desk-ui/src/page_templates.rs:106
+#: crates/desk-ui/src/lib.rs:212 crates/desk-ui/src/page_templates.rs:106
 #: crates/desk-ui/src/replace_file.rs:97
 #: crates/desk-ui/src/styles_drawer.rs:560 crates/desk-ui/src/window.rs:2582
 #: crates/desk-ui/src/window.rs:3810 crates/desk-ui/src/window.rs:5775
@@ -1238,7 +1239,7 @@ msgstr "Datos da gráfica"
 msgid "Stacked Column"
 msgstr "Columnas apiladas"
 
-#: crates/desk-ui/src/chart_pane.rs:31 crates/desk-ui/src/ready.rs:441
+#: crates/desk-ui/src/chart_pane.rs:31 crates/desk-ui/src/ready.rs:469
 #: crates/desk-ui/src/window/tables.rs:150
 #: crates/desk-ui/src/window/tables.rs:178
 msgid "Bar"
@@ -1318,7 +1319,7 @@ msgstr "Predeterminado"
 msgid "Pastel"
 msgstr "Pastel"
 
-#: crates/desk-ui/src/chart_pane.rs:59
+#: crates/desk-ui/src/chart_pane.rs:59 crates/desk-ui/src/ready_fills.rs:166
 msgid "Gradients"
 msgstr "Degradados"
 
@@ -1328,20 +1329,19 @@ msgstr "Texturas"
 
 #: crates/desk-ui/src/chart_pane.rs:64 crates/desk-ui/src/chart_pane.rs:107
 #: crates/desk-ui/src/chart_pane.rs:436 crates/desk-ui/src/chart_pane.rs:572
-#: crates/desk-ui/src/color_popover.rs:160 crates/desk-ui/src/effects.rs:85
+#: crates/desk-ui/src/color_popover.rs:167 crates/desk-ui/src/effects.rs:85
 #: crates/desk-ui/src/effects.rs:109 crates/desk-ui/src/effects.rs:188
 #: crates/desk-ui/src/export_dialog.rs:240
 #: crates/desk-ui/src/export_dialog.rs:392 crates/desk-ui/src/fonts.rs:191
 #: crates/desk-ui/src/format_pane.rs:40 crates/desk-ui/src/format_pane.rs:101
 #: crates/desk-ui/src/format_pane.rs:137 crates/desk-ui/src/format_pane.rs:249
 #: crates/desk-ui/src/format_pane.rs:284 crates/desk-ui/src/format_pane.rs:291
-#: crates/desk-ui/src/graphic_pane.rs:133
 #: crates/desk-ui/src/graphic_pane.rs:135 crates/desk-ui/src/links_pane.rs:375
 #: crates/desk-ui/src/lists_pane.rs:59 crates/desk-ui/src/mail_merge.rs:153
 #: crates/desk-ui/src/media_pane.rs:97
 #: crates/desk-ui/src/page_templates_pane.rs:29
 #: crates/desk-ui/src/page_templates_pane.rs:126
-#: crates/desk-ui/src/ready.rs:431 crates/desk-ui/src/styles_drawer.rs:868
+#: crates/desk-ui/src/ready.rs:459 crates/desk-ui/src/styles_drawer.rs:868
 #: crates/desk-ui/src/styles_drawer.rs:1026
 #: crates/desk-ui/src/styles_drawer.rs:1031
 #: crates/desk-ui/src/styles_drawer.rs:1100 crates/desk-ui/src/tab_stops.rs:50
@@ -1350,7 +1350,7 @@ msgid "None"
 msgstr "Ningún"
 
 #: crates/desk-ui/src/chart_pane.rs:65 crates/desk-ui/src/chart_pane.rs:457
-#: crates/desk-ui/src/fill_rows.rs:174
+#: crates/desk-ui/src/fill_rows.rs:166
 msgid "Linear"
 msgstr "Lineal"
 
@@ -1452,8 +1452,8 @@ msgstr "Espazo entre barras"
 #: crates/desk-ui/src/chart_pane.rs:338 crates/desk-ui/src/chart_pane.rs:343
 #: crates/desk-ui/src/chart_pane.rs:375 crates/desk-ui/src/custom_format.rs:59
 #: crates/desk-ui/src/drop_cap_pane.rs:84 crates/desk-ui/src/effects.rs:338
-#: crates/desk-ui/src/effects.rs:437 crates/desk-ui/src/fill_rows.rs:238
-#: crates/desk-ui/src/fill_rows.rs:245 crates/desk-ui/src/fill_rows.rs:247
+#: crates/desk-ui/src/effects.rs:437 crates/desk-ui/src/fill_rows.rs:193
+#: crates/desk-ui/src/fill_rows.rs:200 crates/desk-ui/src/fill_rows.rs:202
 #: crates/desk-ui/src/fonts.rs:555 crates/desk-ui/src/graphic_pane.rs:149
 #: crates/desk-ui/src/graphic_pane.rs:170
 #: crates/desk-ui/src/graphic_pane.rs:179
@@ -1778,7 +1778,7 @@ msgid "Data Symbol"
 msgstr "Símbolo dos datos"
 
 #: crates/desk-ui/src/chart_pane.rs:573 crates/desk-ui/src/effects.rs:90
-#: crates/desk-ui/src/ready.rs:433
+#: crates/desk-ui/src/ready.rs:461
 msgid "Circle"
 msgstr "Círculo"
 
@@ -1786,12 +1786,12 @@ msgstr "Círculo"
 msgid "Triangle"
 msgstr "Triángulo"
 
-#: crates/desk-ui/src/chart_pane.rs:575 crates/desk-ui/src/ready.rs:437
+#: crates/desk-ui/src/chart_pane.rs:575 crates/desk-ui/src/ready.rs:465
 msgid "Square"
 msgstr "Cadrado"
 
 #: crates/desk-ui/src/chart_pane.rs:576 crates/desk-ui/src/picture_pane.rs:100
-#: crates/desk-ui/src/ready.rs:434
+#: crates/desk-ui/src/ready.rs:462
 msgid "Diamond"
 msgstr "Rombo"
 
@@ -1900,19 +1900,19 @@ msgstr "Gris claro"
 msgid "Dark Gray"
 msgstr "Gris escuro"
 
-#: crates/desk-ui/src/color_popover.rs:257
+#: crates/desk-ui/src/color_popover.rs:264
 msgid "From the Document"
 msgstr "Do documento"
 
-#: crates/desk-ui/src/color_popover.rs:269
+#: crates/desk-ui/src/color_popover.rs:276
 msgid "Colors of the Document"
 msgstr "Cores do documento"
 
-#: crates/desk-ui/src/color_popover.rs:289
+#: crates/desk-ui/src/color_popover.rs:296
 msgid "Document Color"
 msgstr "Cor do documento"
 
-#: crates/desk-ui/src/color_popover.rs:313
+#: crates/desk-ui/src/color_popover.rs:320
 msgid "Custom…"
 msgstr "Personalizar…"
 
@@ -2399,7 +2399,7 @@ msgstr "Escoller unha imaxe, unha película ou un son"
 msgid "_Image, Movie or Sound…"
 msgstr "Imaxe, _película ou son…"
 
-#: crates/desk-ui/src/commands.rs:973 crates/desk-ui/src/fill_rows.rs:163
+#: crates/desk-ui/src/commands.rs:973 crates/desk-ui/src/fill_rows.rs:155
 msgid "Choose…"
 msgstr "Escoller…"
 
@@ -3991,7 +3991,7 @@ msgstr "Ferramentas de debuxo"
 
 #: crates/desk-ui/src/drawing_bar.rs:97 crates/desk-ui/src/drawing_bar.rs:99
 #: crates/desk-ui/src/effects.rs:231 crates/desk-ui/src/effects.rs:241
-#: crates/desk-ui/src/fill_rows.rs:718 crates/desk-ui/src/preferences.rs:1169
+#: crates/desk-ui/src/fill_rows.rs:593 crates/desk-ui/src/preferences.rs:1169
 msgid "Color"
 msgstr "Cor"
 
@@ -4450,11 +4450,11 @@ msgstr "Puntos cadrados"
 msgid "Dashes"
 msgstr "Guións"
 
-#: crates/desk-ui/src/effects.rs:201 crates/desk-ui/src/ready.rs:279
+#: crates/desk-ui/src/effects.rs:201 crates/desk-ui/src/ready.rs:283
 msgid "Long Dashes"
 msgstr "Trazos longos"
 
-#: crates/desk-ui/src/effects.rs:202 crates/desk-ui/src/ready.rs:280
+#: crates/desk-ui/src/effects.rs:202 crates/desk-ui/src/ready.rs:284
 msgid "Round Dots"
 msgstr "Puntos redondos"
 
@@ -4470,7 +4470,7 @@ msgstr "Pincel groso"
 msgid "Chisel Pen"
 msgstr "Pluma biselada"
 
-#: crates/desk-ui/src/effects.rs:206 crates/desk-ui/src/ready.rs:284
+#: crates/desk-ui/src/effects.rs:206 crates/desk-ui/src/ready.rs:288
 msgid "Dry Brush"
 msgstr "Pincel seco"
 
@@ -4966,134 +4966,104 @@ msgstr "Estirar"
 msgid "Tile"
 msgstr "Mosaico"
 
-#: crates/desk-ui/src/fill_rows.rs:154 crates/desk-ui/src/fill_rows.rs:851
+#: crates/desk-ui/src/fill_rows.rs:146
 #: crates/desk-ui/src/object_text_pane.rs:165
+#: crates/desk-ui/src/ready_fills.rs:407
 msgid "Color Fill"
 msgstr "Recheo de cor"
 
-#: crates/desk-ui/src/fill_rows.rs:155 crates/desk-ui/src/fill_rows.rs:852
+#: crates/desk-ui/src/fill_rows.rs:147 crates/desk-ui/src/ready_fills.rs:408
 msgid "Gradient Fill"
 msgstr "Recheo degradado"
 
-#: crates/desk-ui/src/fill_rows.rs:156 crates/desk-ui/src/fill_rows.rs:854
+#: crates/desk-ui/src/fill_rows.rs:148 crates/desk-ui/src/ready_fills.rs:410
 msgid "Image Fill"
 msgstr "Recheo de imaxe"
 
-#: crates/desk-ui/src/fill_rows.rs:157
+#: crates/desk-ui/src/fill_rows.rs:149
 msgid "Tinted Image Fill"
 msgstr "Recheo de imaxe tinguida"
 
-#: crates/desk-ui/src/fill_rows.rs:158 crates/desk-ui/src/fill_rows.rs:853
+#: crates/desk-ui/src/fill_rows.rs:150 crates/desk-ui/src/ready_fills.rs:409
 msgid "Advanced Gradient Fill"
 msgstr "Recheo degradado avanzado"
 
-#: crates/desk-ui/src/fill_rows.rs:161 crates/desk-ui/src/table_pane.rs:303
+#: crates/desk-ui/src/fill_rows.rs:153 crates/desk-ui/src/table_pane.rs:303
 #: crates/desk-ui/src/table_pane.rs:320 crates/desk-ui/src/undo_names.rs:86
 msgid "Fill"
 msgstr "Recheo"
 
-#: crates/desk-ui/src/fill_rows.rs:166 crates/desk-ui/src/formatting.rs:373
+#: crates/desk-ui/src/fill_rows.rs:158 crates/desk-ui/src/formatting.rs:373
 #: crates/desk-ui/src/inspector.rs:112 crates/desk-ui/src/lists_pane.rs:243
 #: crates/desk-ui/src/picture_pane.rs:168
 msgid "Image"
 msgstr "Imaxe"
 
-#: crates/desk-ui/src/fill_rows.rs:169
+#: crates/desk-ui/src/fill_rows.rs:161
 msgid "Image Size"
 msgstr "Tamaño da imaxe"
 
-#: crates/desk-ui/src/fill_rows.rs:170 crates/desk-ui/src/fill_rows.rs:720
+#: crates/desk-ui/src/fill_rows.rs:162 crates/desk-ui/src/fill_rows.rs:595
 msgid "Fill Color"
 msgstr "Cor do recheo"
 
-#: crates/desk-ui/src/fill_rows.rs:171
+#: crates/desk-ui/src/fill_rows.rs:163
 msgid "Gradient End Color"
 msgstr "Cor final do degradado"
 
-#: crates/desk-ui/src/fill_rows.rs:172
+#: crates/desk-ui/src/fill_rows.rs:164
 msgid "Gradient Angle"
 msgstr "Ángulo do degradado"
 
-#: crates/desk-ui/src/fill_rows.rs:174
+#: crates/desk-ui/src/fill_rows.rs:166
 msgid "Gradient Type"
 msgstr "Tipo de degradado"
 
-#: crates/desk-ui/src/fill_rows.rs:174
+#: crates/desk-ui/src/fill_rows.rs:166
 msgid "Radial"
 msgstr "Radial"
 
-#: crates/desk-ui/src/fill_rows.rs:177 crates/desk-ui/src/gradient_bar.rs:47
+#: crates/desk-ui/src/fill_rows.rs:169 crates/desk-ui/src/gradient_bar.rs:47
 msgid "Gradient Colors"
 msgstr "Cores do degradado"
 
-#: crates/desk-ui/src/fill_rows.rs:178
+#: crates/desk-ui/src/fill_rows.rs:170
 msgid "Click to add a color, drag to move it"
 msgstr "Prema para engadir unha cor e arrastre para movela"
 
-#: crates/desk-ui/src/fill_rows.rs:190
+#: crates/desk-ui/src/fill_rows.rs:182
 msgid "Add Color"
 msgstr "Engadir unha cor"
 
-#: crates/desk-ui/src/fill_rows.rs:191
+#: crates/desk-ui/src/fill_rows.rs:183
 msgid "Remove Color"
 msgstr "Quitar a cor"
 
-#: crates/desk-ui/src/fill_rows.rs:193 crates/desk-ui/src/fill_rows.rs:194
+#: crates/desk-ui/src/fill_rows.rs:185 crates/desk-ui/src/fill_rows.rs:186
 msgid "Reverse Colors"
 msgstr "Inverter as cores"
 
-#: crates/desk-ui/src/fill_rows.rs:207
-msgid "Save Fill"
-msgstr "Gardar o recheo"
-
-#: crates/desk-ui/src/fill_rows.rs:208
-msgid "Keeps this fill here, to use again in any document"
-msgstr "Garda este recheo aquí, para usalo de novo en calquera documento"
-
-#: crates/desk-ui/src/fill_rows.rs:229 crates/desk-ui/src/fill_rows.rs:232
-#: crates/desk-ui/src/fill_rows.rs:234
-msgid "Saved Fills"
-msgstr "Rechos gardados"
-
-#: crates/desk-ui/src/fill_rows.rs:237
+#: crates/desk-ui/src/fill_rows.rs:192
 msgid "Color Position"
 msgstr "Posición da cor"
 
-#: crates/desk-ui/src/fill_rows.rs:239
+#: crates/desk-ui/src/fill_rows.rs:194
 msgid "Blend Point"
 msgstr "Punto de mestura"
 
-#: crates/desk-ui/src/fill_rows.rs:242
+#: crates/desk-ui/src/fill_rows.rs:197
 msgid "Percent of the way to the next color"
 msgstr "Porcentaxe do camiño ata a cor seguinte"
 
-#: crates/desk-ui/src/fill_rows.rs:244
+#: crates/desk-ui/src/fill_rows.rs:199
 msgid "Horizontal Center"
 msgstr "Centro horizontal"
 
-#: crates/desk-ui/src/fill_rows.rs:246
+#: crates/desk-ui/src/fill_rows.rs:201
 msgid "Vertical Center"
 msgstr "Centro vertical"
 
-#: crates/desk-ui/src/fill_rows.rs:410
-msgid "A picture is not saved here."
-msgstr "Aquí non se garda unha imaxe."
-
-#: crates/desk-ui/src/fill_rows.rs:413
-msgid "This gradient has more colors or values than a saved fill keeps."
-msgstr ""
-"Este degradado ten máis cores ou valores dos que garda un recheo gardado."
-
-#: crates/desk-ui/src/fill_rows.rs:416
-msgid "As many fills are saved as are kept. Delete one to save another."
-msgstr ""
-"Xa hai gardados tantos rechos como caben. Elimine un para gardar outro."
-
-#: crates/desk-ui/src/fill_rows.rs:420
-msgid "The file of saved fills cannot be read or written."
-msgstr "Non se pode ler nin escribir o ficheiro dos rechos gardados."
-
-#: crates/desk-ui/src/fill_rows.rs:606
+#: crates/desk-ui/src/fill_rows.rs:481
 msgid "Choose an Image to Fill With"
 msgstr "Escolla unha imaxe para o recheo"
 
@@ -5745,6 +5715,10 @@ msgstr "Metal"
 msgid "Tape"
 msgstr "Cinta adhesiva"
 
+#: crates/desk-ui/src/graphic_pane.rs:133 crates/desk-ui/src/layout_pane.rs:345
+msgid "No Fill"
+msgstr "Sen recheo"
+
 #: crates/desk-ui/src/graphic_pane.rs:137
 msgid "Picture Frame"
 msgstr "Marco de imaxe"
@@ -5782,7 +5756,7 @@ msgstr "Final da liña"
 msgid "Shadow Kind"
 msgstr "Tipo de sombra"
 
-#: crates/desk-ui/src/graphic_pane.rs:165 crates/desk-ui/src/ready.rs:323
+#: crates/desk-ui/src/graphic_pane.rs:165 crates/desk-ui/src/ready.rs:327
 msgid "Contact Shadow"
 msgstr "Sombra de contacto"
 
@@ -6537,10 +6511,6 @@ msgstr "Usar as cabeceiras e os pés anteriores"
 msgid "Those of the section before, rather than its own"
 msgstr "Os da sección anterior, en lugar dos seus"
 
-#: crates/desk-ui/src/layout_pane.rs:345
-msgid "No Fill"
-msgstr "Sen recheo"
-
 #: crates/desk-ui/src/layout_pane.rs:350
 msgid "New Section"
 msgstr "Sección nova"
@@ -6561,15 +6531,15 @@ msgstr "Marxe interior"
 msgid "Outside Margin"
 msgstr "Marxe exterior"
 
-#: crates/desk-ui/src/lib.rs:206
+#: crates/desk-ui/src/lib.rs:207
 msgid "Cannot Open Help"
 msgstr "Non é posíbel abrir a Axuda"
 
-#: crates/desk-ui/src/lib.rs:208
+#: crates/desk-ui/src/lib.rs:209
 msgid "The help browser of the desktop, Yelp, is needed to read the guide."
 msgstr "Para ler a guía precísase o navegador de axuda do escritorio, Yelp."
 
-#: crates/desk-ui/src/lib.rs:661
+#: crates/desk-ui/src/lib.rs:662
 msgid ""
 "The font {requested} is not installed, so {used} is used, which has the same "
 "metrics."
@@ -6577,7 +6547,7 @@ msgstr ""
 "O tipo de letra {requested} non está instalado, así que se usa {used}, que "
 "ten as mesmas métricas."
 
-#: crates/desk-ui/src/lib.rs:664
+#: crates/desk-ui/src/lib.rs:665
 msgid ""
 "The font {requested} is not installed, so {used} is used, which looks alike; "
 "lines may break elsewhere."
@@ -6585,7 +6555,7 @@ msgstr ""
 "O tipo de letra {requested} non está instalado, así que se usa {used}, que "
 "se lle parece; as liñas poden partir noutro lugar."
 
-#: crates/desk-ui/src/lib.rs:667
+#: crates/desk-ui/src/lib.rs:668
 msgid ""
 "The font {requested} is not installed, so {used} is used; lines may break "
 "elsewhere."
@@ -6593,43 +6563,43 @@ msgstr ""
 "O tipo de letra {requested} non está instalado, así que se usa {used}; as "
 "liñas poden partir noutro lugar."
 
-#: crates/desk-ui/src/lib.rs:1007 crates/desk-ui/src/window.rs:1611
+#: crates/desk-ui/src/lib.rs:1009 crates/desk-ui/src/window.rs:1611
 #: crates/desk-ui/src/window.rs:3399
 msgid "Untitled"
 msgstr "Sen título"
 
-#: crates/desk-ui/src/lib.rs:1010
+#: crates/desk-ui/src/lib.rs:1012
 msgid "Recover Unsaved Changes?"
 msgstr "Recuperar os cambios sen gardar?"
 
-#: crates/desk-ui/src/lib.rs:1016
+#: crates/desk-ui/src/lib.rs:1018
 msgid ""
 "{app} closed unexpectedly. The changes to this document were kept: {names}."
 msgstr ""
 "{app} pechouse de forma inesperada. Conserváronse os cambios deste "
 "documento: {names}."
 
-#: crates/desk-ui/src/lib.rs:1018
+#: crates/desk-ui/src/lib.rs:1020
 msgid ""
 "{app} closed unexpectedly. The changes to these documents were kept: {names}."
 msgstr ""
 "{app} pechouse de forma inesperada. Conserváronse os cambios destes "
 "documentos: {names}."
 
-#: crates/desk-ui/src/lib.rs:1024 crates/desk-ui/src/window.rs:4162
+#: crates/desk-ui/src/lib.rs:1026 crates/desk-ui/src/window.rs:4162
 #: crates/desk-ui/src/window.rs:4216
 msgid "_Discard"
 msgstr "_Descartar"
 
-#: crates/desk-ui/src/lib.rs:1025
+#: crates/desk-ui/src/lib.rs:1027
 msgid "_Recover"
 msgstr "_Recuperar"
 
-#: crates/desk-ui/src/lib.rs:1060
+#: crates/desk-ui/src/lib.rs:1062
 msgid "Open a Document"
 msgstr "Abrir un documento"
 
-#: crates/desk-ui/src/lib.rs:1082
+#: crates/desk-ui/src/lib.rs:1084
 msgid "All Documents"
 msgstr "Todos os documentos"
 
@@ -8100,77 +8070,139 @@ msgstr "Palabras clave, separadas por comas"
 msgid "Document Info"
 msgstr "Información do documento"
 
-#: crates/desk-ui/src/ready.rs:240
+#: crates/desk-ui/src/ready.rs:244
 msgid "Line Styles"
 msgstr "Estilos de liña"
 
-#: crates/desk-ui/src/ready.rs:276
+#: crates/desk-ui/src/ready.rs:280
 msgid "Thin Line"
 msgstr "Liña fina"
 
-#: crates/desk-ui/src/ready.rs:277
+#: crates/desk-ui/src/ready.rs:281
 msgid "Medium Line"
 msgstr "Liña media"
 
-#: crates/desk-ui/src/ready.rs:278
+#: crates/desk-ui/src/ready.rs:282
 msgid "Thick Line"
 msgstr "Liña grosa"
 
-#: crates/desk-ui/src/ready.rs:299
+#: crates/desk-ui/src/ready.rs:303
 msgid "Ready Strokes"
 msgstr "Trazos preparados"
 
-#: crates/desk-ui/src/ready.rs:301
+#: crates/desk-ui/src/ready.rs:305
 msgid "No Stroke"
 msgstr "Sen trazo"
 
-#: crates/desk-ui/src/ready.rs:314
+#: crates/desk-ui/src/ready.rs:318
 msgid "Shadow at the Bottom Right"
 msgstr "Sombra abaixo á dereita"
 
-#: crates/desk-ui/src/ready.rs:315
+#: crates/desk-ui/src/ready.rs:319
 msgid "Shadow Below"
 msgstr "Sombra debaixo"
 
-#: crates/desk-ui/src/ready.rs:316
+#: crates/desk-ui/src/ready.rs:320
 msgid "Shadow at the Bottom Left"
 msgstr "Sombra abaixo á esquerda"
 
-#: crates/desk-ui/src/ready.rs:317
+#: crates/desk-ui/src/ready.rs:321
 msgid "Shadow All Around"
 msgstr "Sombra arredor"
 
-#: crates/desk-ui/src/ready.rs:325
+#: crates/desk-ui/src/ready.rs:329
 msgid "Sharp Shadow"
 msgstr "Sombra nítida"
 
-#: crates/desk-ui/src/ready.rs:336
+#: crates/desk-ui/src/ready.rs:340
 msgid "Ready Shadows"
 msgstr "Sombras preparadas"
 
-#: crates/desk-ui/src/ready.rs:338
+#: crates/desk-ui/src/ready.rs:342
 msgid "No Shadow"
 msgstr "Sen sombra"
 
-#: crates/desk-ui/src/ready.rs:435
+#: crates/desk-ui/src/ready.rs:463
 msgid "Open Arrow"
 msgstr "Frecha aberta"
 
-#: crates/desk-ui/src/ready.rs:436 crates/desk-ui/src/shape_library.rs:383
+#: crates/desk-ui/src/ready.rs:464 crates/desk-ui/src/shape_library.rs:383
 msgid "Notched Arrow"
 msgstr "Frecha con entalle"
 
-#: crates/desk-ui/src/ready.rs:438
+#: crates/desk-ui/src/ready.rs:466
 msgid "Open Square"
 msgstr "Cadrado aberto"
 
-#: crates/desk-ui/src/ready.rs:439
+#: crates/desk-ui/src/ready.rs:467
 msgid "Open Circle"
 msgstr "Círculo aberto"
 
-#: crates/desk-ui/src/ready.rs:440
+#: crates/desk-ui/src/ready.rs:468
 msgid "Reversed Arrow"
 msgstr "Frecha invertida"
+
+#: crates/desk-ui/src/ready_fills.rs:44
+msgid "Wood"
+msgstr "Madeira"
+
+#: crates/desk-ui/src/ready_fills.rs:45
+msgid "Slate"
+msgstr "Lousa"
+
+#: crates/desk-ui/src/ready_fills.rs:46
+msgid "Linen"
+msgstr "Liño"
+
+#: crates/desk-ui/src/ready_fills.rs:47
+msgid "Moss"
+msgstr "Brión"
+
+#: crates/desk-ui/src/ready_fills.rs:48
+msgid "Denim"
+msgstr "Tea vaqueira"
+
+#: crates/desk-ui/src/ready_fills.rs:49
+msgid "Graph Paper"
+msgstr "Papel cuadriculado"
+
+#: crates/desk-ui/src/ready_fills.rs:126
+msgid "Ready Fills"
+msgstr "Recheos preparados"
+
+#: crates/desk-ui/src/ready_fills.rs:132
+msgid "Current Fill"
+msgstr "Recheo actual"
+
+#: crates/desk-ui/src/ready_fills.rs:137 crates/desk-ui/src/ready_fills.rs:139
+msgid "Save Fill"
+msgstr "Gardar o recheo"
+
+#: crates/desk-ui/src/ready_fills.rs:165
+msgid "Colors"
+msgstr "Cores"
+
+#: crates/desk-ui/src/ready_fills.rs:181
+msgid "Saved Fills"
+msgstr "Rechos gardados"
+
+#: crates/desk-ui/src/ready_fills.rs:228
+msgid "A picture is not saved here."
+msgstr "Aquí non se garda unha imaxe."
+
+#: crates/desk-ui/src/ready_fills.rs:230
+msgid "This gradient has more colors or values than a saved fill keeps."
+msgstr ""
+"Este degradado ten máis cores ou valores dos que garda un recheo gardado."
+
+#: crates/desk-ui/src/ready_fills.rs:233
+msgid "As many fills are saved as are kept. Delete one to save another."
+msgstr ""
+"Xa hai gardados tantos rechos como caben. Elimine un para gardar outro."
+
+#: crates/desk-ui/src/ready_fills.rs:237
+msgid "The file of saved fills cannot be read or written."
+msgstr "Non se pode ler nin escribir o ficheiro dos rechos gardados."
 
 #: crates/desk-ui/src/record_dialog.rs:47
 msgid "Stop Recording"
@@ -10945,6 +10977,9 @@ msgid ""
 msgstr ""
 "Desk Writer abre textos OpenDocument (.odt), documentos de Pages (.pages) e "
 "documentos de Word (.docx)."
+
+#~ msgid "Keeps this fill here, to use again in any document"
+#~ msgstr "Garda este recheo aquí, para usalo de novo en calquera documento"
 
 #~ msgid "Bring to Front"
 #~ msgstr "Traer á fronte"

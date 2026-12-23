@@ -88,6 +88,7 @@ mod preferences;
 mod profile;
 mod properties;
 mod ready;
+mod ready_fills;
 mod record_dialog;
 mod recorder;
 mod recovery;
@@ -810,6 +811,7 @@ fn load_css() {
          .desk-inspector-tabs indicatorbin { padding: 0; margin: 0; }\n\
          .desk-compact-row spinbutton, .desk-compact-row dropdown > button, \
          .desk-compact-row entry { min-height: 26px; }\n\
+         .desk-fill { padding: 3px; min-width: 0; min-height: 0; }\n\
          .desk-osd-pill { border-radius: 999px; padding: 2px 6px; }\n\
          .desk-template { padding: 9px; }\n\
          .desk-templates > flowboxchild { padding: 0; }\n\

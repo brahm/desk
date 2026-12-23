@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Desk\n"
 "Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
-"POT-Creation-Date: 2026-12-23 03:02+0000\n"
+"POT-Creation-Date: 2026-12-23 03:23+0000\n"
 "PO-Revision-Date: 2026-12-01 06:00+0000\n"
 "Last-Translator: Claude (machine translation, to be reviewed)\n"
 "Language-Team: Serbian (Latin)\n"
@@ -813,7 +813,7 @@ msgstr "Rotiraj"
 
 #: crates/desk-ui/src/arrange_pane.rs:318 crates/desk-ui/src/chart_pane.rs:473
 #: crates/desk-ui/src/chart_pane.rs:504 crates/desk-ui/src/effects.rs:419
-#: crates/desk-ui/src/fill_rows.rs:173 crates/desk-ui/src/graphic_pane.rs:173
+#: crates/desk-ui/src/fill_rows.rs:165 crates/desk-ui/src/graphic_pane.rs:173
 msgid "Degrees, counterclockwise"
 msgstr "Stepeni, suprotno od kazaljke na satu"
 
@@ -1057,7 +1057,7 @@ msgid "Blue Square"
 msgstr "Plavi kvadrat"
 
 #: crates/desk-ui/src/bullet_pictures.rs:44
-#: crates/desk-ui/src/picture_pane.rs:101 crates/desk-ui/src/ready.rs:432
+#: crates/desk-ui/src/picture_pane.rs:101 crates/desk-ui/src/ready.rs:460
 msgid "Arrow"
 msgstr "Strelica"
 
@@ -1066,7 +1066,7 @@ msgid "3D Objects"
 msgstr "3D objekti"
 
 #: crates/desk-ui/src/bullet_pictures.rs:292
-#: crates/desk-ui/src/lists_pane.rs:515
+#: crates/desk-ui/src/lists_pane.rs:515 crates/desk-ui/src/ready_fills.rs:167
 msgid "Images"
 msgstr "Slike"
 
@@ -1108,15 +1108,16 @@ msgid "Insert"
 msgstr "Ubaci"
 
 #: crates/desk-ui/src/captured_pages.rs:51
-#: crates/desk-ui/src/custom_format.rs:262 crates/desk-ui/src/fill_rows.rs:504
+#: crates/desk-ui/src/custom_format.rs:262
 #: crates/desk-ui/src/page_templates.rs:69
-#: crates/desk-ui/src/page_templates.rs:73 crates/desk-ui/src/undo_names.rs:45
+#: crates/desk-ui/src/page_templates.rs:73
+#: crates/desk-ui/src/ready_fills.rs:279 crates/desk-ui/src/undo_names.rs:45
 #: crates/desk-ui/src/window.rs:6229
 msgid "Delete"
 msgstr "Obriši"
 
 #: crates/desk-ui/src/captured_pages.rs:78 crates/desk-ui/src/export.rs:200
-#: crates/desk-ui/src/lib.rs:211 crates/desk-ui/src/page_templates.rs:106
+#: crates/desk-ui/src/lib.rs:212 crates/desk-ui/src/page_templates.rs:106
 #: crates/desk-ui/src/replace_file.rs:97
 #: crates/desk-ui/src/styles_drawer.rs:560 crates/desk-ui/src/window.rs:2582
 #: crates/desk-ui/src/window.rs:3810 crates/desk-ui/src/window.rs:5775
@@ -1242,7 +1243,7 @@ msgstr "Podaci grafikona"
 msgid "Stacked Column"
 msgstr "Naslagani stubići"
 
-#: crates/desk-ui/src/chart_pane.rs:31 crates/desk-ui/src/ready.rs:441
+#: crates/desk-ui/src/chart_pane.rs:31 crates/desk-ui/src/ready.rs:469
 #: crates/desk-ui/src/window/tables.rs:150
 #: crates/desk-ui/src/window/tables.rs:178
 msgid "Bar"
@@ -1322,7 +1323,7 @@ msgstr "Podrazumevano"
 msgid "Pastel"
 msgstr "Pastelno"
 
-#: crates/desk-ui/src/chart_pane.rs:59
+#: crates/desk-ui/src/chart_pane.rs:59 crates/desk-ui/src/ready_fills.rs:166
 msgid "Gradients"
 msgstr "Prelivi"
 
@@ -1332,20 +1333,19 @@ msgstr "Teksture"
 
 #: crates/desk-ui/src/chart_pane.rs:64 crates/desk-ui/src/chart_pane.rs:107
 #: crates/desk-ui/src/chart_pane.rs:436 crates/desk-ui/src/chart_pane.rs:572
-#: crates/desk-ui/src/color_popover.rs:160 crates/desk-ui/src/effects.rs:85
+#: crates/desk-ui/src/color_popover.rs:167 crates/desk-ui/src/effects.rs:85
 #: crates/desk-ui/src/effects.rs:109 crates/desk-ui/src/effects.rs:188
 #: crates/desk-ui/src/export_dialog.rs:240
 #: crates/desk-ui/src/export_dialog.rs:392 crates/desk-ui/src/fonts.rs:191
 #: crates/desk-ui/src/format_pane.rs:40 crates/desk-ui/src/format_pane.rs:101
 #: crates/desk-ui/src/format_pane.rs:137 crates/desk-ui/src/format_pane.rs:249
 #: crates/desk-ui/src/format_pane.rs:284 crates/desk-ui/src/format_pane.rs:291
-#: crates/desk-ui/src/graphic_pane.rs:133
 #: crates/desk-ui/src/graphic_pane.rs:135 crates/desk-ui/src/links_pane.rs:375
 #: crates/desk-ui/src/lists_pane.rs:59 crates/desk-ui/src/mail_merge.rs:153
 #: crates/desk-ui/src/media_pane.rs:97
 #: crates/desk-ui/src/page_templates_pane.rs:29
 #: crates/desk-ui/src/page_templates_pane.rs:126
-#: crates/desk-ui/src/ready.rs:431 crates/desk-ui/src/styles_drawer.rs:868
+#: crates/desk-ui/src/ready.rs:459 crates/desk-ui/src/styles_drawer.rs:868
 #: crates/desk-ui/src/styles_drawer.rs:1026
 #: crates/desk-ui/src/styles_drawer.rs:1031
 #: crates/desk-ui/src/styles_drawer.rs:1100 crates/desk-ui/src/tab_stops.rs:50
@@ -1354,7 +1354,7 @@ msgid "None"
 msgstr "Ništa"
 
 #: crates/desk-ui/src/chart_pane.rs:65 crates/desk-ui/src/chart_pane.rs:457
-#: crates/desk-ui/src/fill_rows.rs:174
+#: crates/desk-ui/src/fill_rows.rs:166
 msgid "Linear"
 msgstr "Linearni"
 
@@ -1456,8 +1456,8 @@ msgstr "Razmak između traka"
 #: crates/desk-ui/src/chart_pane.rs:338 crates/desk-ui/src/chart_pane.rs:343
 #: crates/desk-ui/src/chart_pane.rs:375 crates/desk-ui/src/custom_format.rs:59
 #: crates/desk-ui/src/drop_cap_pane.rs:84 crates/desk-ui/src/effects.rs:338
-#: crates/desk-ui/src/effects.rs:437 crates/desk-ui/src/fill_rows.rs:238
-#: crates/desk-ui/src/fill_rows.rs:245 crates/desk-ui/src/fill_rows.rs:247
+#: crates/desk-ui/src/effects.rs:437 crates/desk-ui/src/fill_rows.rs:193
+#: crates/desk-ui/src/fill_rows.rs:200 crates/desk-ui/src/fill_rows.rs:202
 #: crates/desk-ui/src/fonts.rs:555 crates/desk-ui/src/graphic_pane.rs:149
 #: crates/desk-ui/src/graphic_pane.rs:170
 #: crates/desk-ui/src/graphic_pane.rs:179
@@ -1782,7 +1782,7 @@ msgid "Data Symbol"
 msgstr "Simbol podataka"
 
 #: crates/desk-ui/src/chart_pane.rs:573 crates/desk-ui/src/effects.rs:90
-#: crates/desk-ui/src/ready.rs:433
+#: crates/desk-ui/src/ready.rs:461
 msgid "Circle"
 msgstr "Krug"
 
@@ -1790,12 +1790,12 @@ msgstr "Krug"
 msgid "Triangle"
 msgstr "Trougao"
 
-#: crates/desk-ui/src/chart_pane.rs:575 crates/desk-ui/src/ready.rs:437
+#: crates/desk-ui/src/chart_pane.rs:575 crates/desk-ui/src/ready.rs:465
 msgid "Square"
 msgstr "Kvadrat"
 
 #: crates/desk-ui/src/chart_pane.rs:576 crates/desk-ui/src/picture_pane.rs:100
-#: crates/desk-ui/src/ready.rs:434
+#: crates/desk-ui/src/ready.rs:462
 msgid "Diamond"
 msgstr "Romb"
 
@@ -1904,19 +1904,19 @@ msgstr "Svetlosiva"
 msgid "Dark Gray"
 msgstr "Tamnosiva"
 
-#: crates/desk-ui/src/color_popover.rs:257
+#: crates/desk-ui/src/color_popover.rs:264
 msgid "From the Document"
 msgstr "Iz dokumenta"
 
-#: crates/desk-ui/src/color_popover.rs:269
+#: crates/desk-ui/src/color_popover.rs:276
 msgid "Colors of the Document"
 msgstr "Boje dokumenta"
 
-#: crates/desk-ui/src/color_popover.rs:289
+#: crates/desk-ui/src/color_popover.rs:296
 msgid "Document Color"
 msgstr "Boja dokumenta"
 
-#: crates/desk-ui/src/color_popover.rs:313
+#: crates/desk-ui/src/color_popover.rs:320
 msgid "Custom…"
 msgstr "Prilagođena…"
 
@@ -2403,7 +2403,7 @@ msgstr "Odaberi sliku, film ili zvuk"
 msgid "_Image, Movie or Sound…"
 msgstr "Slika, film ili z_vuk…"
 
-#: crates/desk-ui/src/commands.rs:973 crates/desk-ui/src/fill_rows.rs:163
+#: crates/desk-ui/src/commands.rs:973 crates/desk-ui/src/fill_rows.rs:155
 msgid "Choose…"
 msgstr "Odaberi…"
 
@@ -4005,7 +4005,7 @@ msgstr "Alati za crtanje"
 
 #: crates/desk-ui/src/drawing_bar.rs:97 crates/desk-ui/src/drawing_bar.rs:99
 #: crates/desk-ui/src/effects.rs:231 crates/desk-ui/src/effects.rs:241
-#: crates/desk-ui/src/fill_rows.rs:718 crates/desk-ui/src/preferences.rs:1169
+#: crates/desk-ui/src/fill_rows.rs:593 crates/desk-ui/src/preferences.rs:1169
 msgid "Color"
 msgstr "Boja"
 
@@ -4466,11 +4466,11 @@ msgstr "Kvadratne tačke"
 msgid "Dashes"
 msgstr "Crtice"
 
-#: crates/desk-ui/src/effects.rs:201 crates/desk-ui/src/ready.rs:279
+#: crates/desk-ui/src/effects.rs:201 crates/desk-ui/src/ready.rs:283
 msgid "Long Dashes"
 msgstr "Duge crtice"
 
-#: crates/desk-ui/src/effects.rs:202 crates/desk-ui/src/ready.rs:280
+#: crates/desk-ui/src/effects.rs:202 crates/desk-ui/src/ready.rs:284
 msgid "Round Dots"
 msgstr "Okrugle tačke"
 
@@ -4486,7 +4486,7 @@ msgstr "Debela četka"
 msgid "Chisel Pen"
 msgstr "Kosi pero"
 
-#: crates/desk-ui/src/effects.rs:206 crates/desk-ui/src/ready.rs:284
+#: crates/desk-ui/src/effects.rs:206 crates/desk-ui/src/ready.rs:288
 msgid "Dry Brush"
 msgstr "Suva četka"
 
@@ -4980,134 +4980,104 @@ msgstr "Razvuci"
 msgid "Tile"
 msgstr "Popločaj"
 
-#: crates/desk-ui/src/fill_rows.rs:154 crates/desk-ui/src/fill_rows.rs:851
+#: crates/desk-ui/src/fill_rows.rs:146
 #: crates/desk-ui/src/object_text_pane.rs:165
+#: crates/desk-ui/src/ready_fills.rs:407
 msgid "Color Fill"
 msgstr "Popuna bojom"
 
-#: crates/desk-ui/src/fill_rows.rs:155 crates/desk-ui/src/fill_rows.rs:852
+#: crates/desk-ui/src/fill_rows.rs:147 crates/desk-ui/src/ready_fills.rs:408
 msgid "Gradient Fill"
 msgstr "Popuna prelivom"
 
-#: crates/desk-ui/src/fill_rows.rs:156 crates/desk-ui/src/fill_rows.rs:854
+#: crates/desk-ui/src/fill_rows.rs:148 crates/desk-ui/src/ready_fills.rs:410
 msgid "Image Fill"
 msgstr "Popuna slikom"
 
-#: crates/desk-ui/src/fill_rows.rs:157
+#: crates/desk-ui/src/fill_rows.rs:149
 msgid "Tinted Image Fill"
 msgstr "Popuna obojenom slikom"
 
-#: crates/desk-ui/src/fill_rows.rs:158 crates/desk-ui/src/fill_rows.rs:853
+#: crates/desk-ui/src/fill_rows.rs:150 crates/desk-ui/src/ready_fills.rs:409
 msgid "Advanced Gradient Fill"
 msgstr "Napredna popuna prelivom"
 
-#: crates/desk-ui/src/fill_rows.rs:161 crates/desk-ui/src/table_pane.rs:303
+#: crates/desk-ui/src/fill_rows.rs:153 crates/desk-ui/src/table_pane.rs:303
 #: crates/desk-ui/src/table_pane.rs:320 crates/desk-ui/src/undo_names.rs:86
 msgid "Fill"
 msgstr "Popuna"
 
-#: crates/desk-ui/src/fill_rows.rs:166 crates/desk-ui/src/formatting.rs:373
+#: crates/desk-ui/src/fill_rows.rs:158 crates/desk-ui/src/formatting.rs:373
 #: crates/desk-ui/src/inspector.rs:112 crates/desk-ui/src/lists_pane.rs:243
 #: crates/desk-ui/src/picture_pane.rs:168
 msgid "Image"
 msgstr "Slika"
 
-#: crates/desk-ui/src/fill_rows.rs:169
+#: crates/desk-ui/src/fill_rows.rs:161
 msgid "Image Size"
 msgstr "Veličina slike"
 
-#: crates/desk-ui/src/fill_rows.rs:170 crates/desk-ui/src/fill_rows.rs:720
+#: crates/desk-ui/src/fill_rows.rs:162 crates/desk-ui/src/fill_rows.rs:595
 msgid "Fill Color"
 msgstr "Boja popune"
 
-#: crates/desk-ui/src/fill_rows.rs:171
+#: crates/desk-ui/src/fill_rows.rs:163
 msgid "Gradient End Color"
 msgstr "Krajnja boja preliva"
 
-#: crates/desk-ui/src/fill_rows.rs:172
+#: crates/desk-ui/src/fill_rows.rs:164
 msgid "Gradient Angle"
 msgstr "Ugao preliva"
 
-#: crates/desk-ui/src/fill_rows.rs:174
+#: crates/desk-ui/src/fill_rows.rs:166
 msgid "Gradient Type"
 msgstr "Vrsta preliva"
 
-#: crates/desk-ui/src/fill_rows.rs:174
+#: crates/desk-ui/src/fill_rows.rs:166
 msgid "Radial"
 msgstr "Kružni"
 
-#: crates/desk-ui/src/fill_rows.rs:177 crates/desk-ui/src/gradient_bar.rs:47
+#: crates/desk-ui/src/fill_rows.rs:169 crates/desk-ui/src/gradient_bar.rs:47
 msgid "Gradient Colors"
 msgstr "Boje preliva"
 
-#: crates/desk-ui/src/fill_rows.rs:178
+#: crates/desk-ui/src/fill_rows.rs:170
 msgid "Click to add a color, drag to move it"
 msgstr "Kliknite da dodate boju, prevucite da je pomerite"
 
-#: crates/desk-ui/src/fill_rows.rs:190
+#: crates/desk-ui/src/fill_rows.rs:182
 msgid "Add Color"
 msgstr "Dodaj boju"
 
-#: crates/desk-ui/src/fill_rows.rs:191
+#: crates/desk-ui/src/fill_rows.rs:183
 msgid "Remove Color"
 msgstr "Ukloni boju"
 
-#: crates/desk-ui/src/fill_rows.rs:193 crates/desk-ui/src/fill_rows.rs:194
+#: crates/desk-ui/src/fill_rows.rs:185 crates/desk-ui/src/fill_rows.rs:186
 msgid "Reverse Colors"
 msgstr "Obrni boje"
 
-#: crates/desk-ui/src/fill_rows.rs:207
-msgid "Save Fill"
-msgstr "Sačuvaj popunu"
-
-#: crates/desk-ui/src/fill_rows.rs:208
-msgid "Keeps this fill here, to use again in any document"
-msgstr "Čuva ovu popunu ovde, da se ponovo koristi u bilo kom dokumentu"
-
-#: crates/desk-ui/src/fill_rows.rs:229 crates/desk-ui/src/fill_rows.rs:232
-#: crates/desk-ui/src/fill_rows.rs:234
-msgid "Saved Fills"
-msgstr "Sačuvane popune"
-
-#: crates/desk-ui/src/fill_rows.rs:237
+#: crates/desk-ui/src/fill_rows.rs:192
 msgid "Color Position"
 msgstr "Položaj boje"
 
-#: crates/desk-ui/src/fill_rows.rs:239
+#: crates/desk-ui/src/fill_rows.rs:194
 msgid "Blend Point"
 msgstr "Tačka mešanja"
 
-#: crates/desk-ui/src/fill_rows.rs:242
+#: crates/desk-ui/src/fill_rows.rs:197
 msgid "Percent of the way to the next color"
 msgstr "Procenat puta do sledeće boje"
 
-#: crates/desk-ui/src/fill_rows.rs:244
+#: crates/desk-ui/src/fill_rows.rs:199
 msgid "Horizontal Center"
 msgstr "Vodoravno središte"
 
-#: crates/desk-ui/src/fill_rows.rs:246
+#: crates/desk-ui/src/fill_rows.rs:201
 msgid "Vertical Center"
 msgstr "Uspravno središte"
 
-#: crates/desk-ui/src/fill_rows.rs:410
-msgid "A picture is not saved here."
-msgstr "Slika se ovde ne čuva."
-
-#: crates/desk-ui/src/fill_rows.rs:413
-msgid "This gradient has more colors or values than a saved fill keeps."
-msgstr "Ovaj preliv ima više boja ili vrednosti nego što sačuvana popuna čuva."
-
-#: crates/desk-ui/src/fill_rows.rs:416
-msgid "As many fills are saved as are kept. Delete one to save another."
-msgstr ""
-"Sačuvano je onoliko popuna koliko se čuva. Obrišite jednu da biste sačuvali "
-"drugu."
-
-#: crates/desk-ui/src/fill_rows.rs:420
-msgid "The file of saved fills cannot be read or written."
-msgstr "Datoteka sačuvanih popuna ne može da se čita ni piše."
-
-#: crates/desk-ui/src/fill_rows.rs:606
+#: crates/desk-ui/src/fill_rows.rs:481
 msgid "Choose an Image to Fill With"
 msgstr "Odaberite sliku za popunu"
 
@@ -5765,6 +5735,10 @@ msgstr "Metal"
 msgid "Tape"
 msgstr "Lepljiva traka"
 
+#: crates/desk-ui/src/graphic_pane.rs:133 crates/desk-ui/src/layout_pane.rs:345
+msgid "No Fill"
+msgstr "Bez popune"
+
 #: crates/desk-ui/src/graphic_pane.rs:137
 msgid "Picture Frame"
 msgstr "Ram za sliku"
@@ -5802,7 +5776,7 @@ msgstr "Kraj linije"
 msgid "Shadow Kind"
 msgstr "Vrsta senke"
 
-#: crates/desk-ui/src/graphic_pane.rs:165 crates/desk-ui/src/ready.rs:323
+#: crates/desk-ui/src/graphic_pane.rs:165 crates/desk-ui/src/ready.rs:327
 msgid "Contact Shadow"
 msgstr "Kontaktna senka"
 
@@ -6557,10 +6531,6 @@ msgstr "Koristi prethodna zaglavlja i podnožja"
 msgid "Those of the section before, rather than its own"
 msgstr "Ona iz prethodnog odeljka, umesto sopstvenih"
 
-#: crates/desk-ui/src/layout_pane.rs:345
-msgid "No Fill"
-msgstr "Bez popune"
-
 #: crates/desk-ui/src/layout_pane.rs:350
 msgid "New Section"
 msgstr "Novi odeljak"
@@ -6581,22 +6551,22 @@ msgstr "Unutrašnja margina"
 msgid "Outside Margin"
 msgstr "Spoljna margina"
 
-#: crates/desk-ui/src/lib.rs:206
+#: crates/desk-ui/src/lib.rs:207
 msgid "Cannot Open Help"
 msgstr "Pomoć ne može da se otvori"
 
-#: crates/desk-ui/src/lib.rs:208
+#: crates/desk-ui/src/lib.rs:209
 msgid "The help browser of the desktop, Yelp, is needed to read the guide."
 msgstr "Za čitanje vodiča potreban je pregledač pomoći radne površi, Yelp."
 
-#: crates/desk-ui/src/lib.rs:661
+#: crates/desk-ui/src/lib.rs:662
 msgid ""
 "The font {requested} is not installed, so {used} is used, which has the same "
 "metrics."
 msgstr ""
 "Font {requested} nije instaliran, pa se koristi {used}, koji ima iste mere."
 
-#: crates/desk-ui/src/lib.rs:664
+#: crates/desk-ui/src/lib.rs:665
 msgid ""
 "The font {requested} is not installed, so {used} is used, which looks alike; "
 "lines may break elsewhere."
@@ -6604,7 +6574,7 @@ msgstr ""
 "Font {requested} nije instaliran, pa se koristi {used}, koji izgleda slično; "
 "redovi se mogu prelomiti drugde."
 
-#: crates/desk-ui/src/lib.rs:667
+#: crates/desk-ui/src/lib.rs:668
 msgid ""
 "The font {requested} is not installed, so {used} is used; lines may break "
 "elsewhere."
@@ -6612,42 +6582,42 @@ msgstr ""
 "Font {requested} nije instaliran, pa se koristi {used}; redovi se mogu "
 "prelomiti drugde."
 
-#: crates/desk-ui/src/lib.rs:1007 crates/desk-ui/src/window.rs:1611
+#: crates/desk-ui/src/lib.rs:1009 crates/desk-ui/src/window.rs:1611
 #: crates/desk-ui/src/window.rs:3399
 msgid "Untitled"
 msgstr "Bez naslova"
 
-#: crates/desk-ui/src/lib.rs:1010
+#: crates/desk-ui/src/lib.rs:1012
 msgid "Recover Unsaved Changes?"
 msgstr "Povratiti nesačuvane izmene?"
 
-#: crates/desk-ui/src/lib.rs:1016
+#: crates/desk-ui/src/lib.rs:1018
 msgid ""
 "{app} closed unexpectedly. The changes to this document were kept: {names}."
 msgstr ""
 "{app} se neočekivano zatvorio. Izmene u ovom dokumentu su sačuvane: {names}."
 
-#: crates/desk-ui/src/lib.rs:1018
+#: crates/desk-ui/src/lib.rs:1020
 msgid ""
 "{app} closed unexpectedly. The changes to these documents were kept: {names}."
 msgstr ""
 "{app} se neočekivano zatvorio. Izmene u ovim dokumentima su sačuvane: "
 "{names}."
 
-#: crates/desk-ui/src/lib.rs:1024 crates/desk-ui/src/window.rs:4162
+#: crates/desk-ui/src/lib.rs:1026 crates/desk-ui/src/window.rs:4162
 #: crates/desk-ui/src/window.rs:4216
 msgid "_Discard"
 msgstr "Od_baci"
 
-#: crates/desk-ui/src/lib.rs:1025
+#: crates/desk-ui/src/lib.rs:1027
 msgid "_Recover"
 msgstr "_Povrati"
 
-#: crates/desk-ui/src/lib.rs:1060
+#: crates/desk-ui/src/lib.rs:1062
 msgid "Open a Document"
 msgstr "Otvorite dokument"
 
-#: crates/desk-ui/src/lib.rs:1082
+#: crates/desk-ui/src/lib.rs:1084
 msgid "All Documents"
 msgstr "Svi dokumenti"
 
@@ -8108,77 +8078,139 @@ msgstr "Ključne reči, razdvojene zarezima"
 msgid "Document Info"
 msgstr "Podaci o dokumentu"
 
-#: crates/desk-ui/src/ready.rs:240
+#: crates/desk-ui/src/ready.rs:244
 msgid "Line Styles"
 msgstr "Stilovi linija"
 
-#: crates/desk-ui/src/ready.rs:276
+#: crates/desk-ui/src/ready.rs:280
 msgid "Thin Line"
 msgstr "Tanka linija"
 
-#: crates/desk-ui/src/ready.rs:277
+#: crates/desk-ui/src/ready.rs:281
 msgid "Medium Line"
 msgstr "Srednja linija"
 
-#: crates/desk-ui/src/ready.rs:278
+#: crates/desk-ui/src/ready.rs:282
 msgid "Thick Line"
 msgstr "Debela linija"
 
-#: crates/desk-ui/src/ready.rs:299
+#: crates/desk-ui/src/ready.rs:303
 msgid "Ready Strokes"
 msgstr "Gotove linije okvira"
 
-#: crates/desk-ui/src/ready.rs:301
+#: crates/desk-ui/src/ready.rs:305
 msgid "No Stroke"
 msgstr "Bez linije okvira"
 
-#: crates/desk-ui/src/ready.rs:314
+#: crates/desk-ui/src/ready.rs:318
 msgid "Shadow at the Bottom Right"
 msgstr "Senka dole desno"
 
-#: crates/desk-ui/src/ready.rs:315
+#: crates/desk-ui/src/ready.rs:319
 msgid "Shadow Below"
 msgstr "Senka ispod"
 
-#: crates/desk-ui/src/ready.rs:316
+#: crates/desk-ui/src/ready.rs:320
 msgid "Shadow at the Bottom Left"
 msgstr "Senka dole levo"
 
-#: crates/desk-ui/src/ready.rs:317
+#: crates/desk-ui/src/ready.rs:321
 msgid "Shadow All Around"
 msgstr "Senka sa svih strana"
 
-#: crates/desk-ui/src/ready.rs:325
+#: crates/desk-ui/src/ready.rs:329
 msgid "Sharp Shadow"
 msgstr "Oštra senka"
 
-#: crates/desk-ui/src/ready.rs:336
+#: crates/desk-ui/src/ready.rs:340
 msgid "Ready Shadows"
 msgstr "Gotove senke"
 
-#: crates/desk-ui/src/ready.rs:338
+#: crates/desk-ui/src/ready.rs:342
 msgid "No Shadow"
 msgstr "Bez senke"
 
-#: crates/desk-ui/src/ready.rs:435
+#: crates/desk-ui/src/ready.rs:463
 msgid "Open Arrow"
 msgstr "Otvorena strelica"
 
-#: crates/desk-ui/src/ready.rs:436 crates/desk-ui/src/shape_library.rs:383
+#: crates/desk-ui/src/ready.rs:464 crates/desk-ui/src/shape_library.rs:383
 msgid "Notched Arrow"
 msgstr "Strelica sa urezom"
 
-#: crates/desk-ui/src/ready.rs:438
+#: crates/desk-ui/src/ready.rs:466
 msgid "Open Square"
 msgstr "Prazan kvadrat"
 
-#: crates/desk-ui/src/ready.rs:439
+#: crates/desk-ui/src/ready.rs:467
 msgid "Open Circle"
 msgstr "Prazan krug"
 
-#: crates/desk-ui/src/ready.rs:440
+#: crates/desk-ui/src/ready.rs:468
 msgid "Reversed Arrow"
 msgstr "Obrnuta strelica"
+
+#: crates/desk-ui/src/ready_fills.rs:44
+msgid "Wood"
+msgstr "Drvo"
+
+#: crates/desk-ui/src/ready_fills.rs:45
+msgid "Slate"
+msgstr "Škriljac"
+
+#: crates/desk-ui/src/ready_fills.rs:46
+msgid "Linen"
+msgstr "Lan"
+
+#: crates/desk-ui/src/ready_fills.rs:47
+msgid "Moss"
+msgstr "Mahovina"
+
+#: crates/desk-ui/src/ready_fills.rs:48
+msgid "Denim"
+msgstr "Teksas"
+
+#: crates/desk-ui/src/ready_fills.rs:49
+msgid "Graph Paper"
+msgstr "Papir na kvadratiće"
+
+#: crates/desk-ui/src/ready_fills.rs:126
+msgid "Ready Fills"
+msgstr "Gotove popune"
+
+#: crates/desk-ui/src/ready_fills.rs:132
+msgid "Current Fill"
+msgstr "Trenutna popuna"
+
+#: crates/desk-ui/src/ready_fills.rs:137 crates/desk-ui/src/ready_fills.rs:139
+msgid "Save Fill"
+msgstr "Sačuvaj popunu"
+
+#: crates/desk-ui/src/ready_fills.rs:165
+msgid "Colors"
+msgstr "Boje"
+
+#: crates/desk-ui/src/ready_fills.rs:181
+msgid "Saved Fills"
+msgstr "Sačuvane popune"
+
+#: crates/desk-ui/src/ready_fills.rs:228
+msgid "A picture is not saved here."
+msgstr "Slika se ovde ne čuva."
+
+#: crates/desk-ui/src/ready_fills.rs:230
+msgid "This gradient has more colors or values than a saved fill keeps."
+msgstr "Ovaj preliv ima više boja ili vrednosti nego što sačuvana popuna čuva."
+
+#: crates/desk-ui/src/ready_fills.rs:233
+msgid "As many fills are saved as are kept. Delete one to save another."
+msgstr ""
+"Sačuvano je onoliko popuna koliko se čuva. Obrišite jednu da biste sačuvali "
+"drugu."
+
+#: crates/desk-ui/src/ready_fills.rs:237
+msgid "The file of saved fills cannot be read or written."
+msgstr "Datoteka sačuvanih popuna ne može da se čita ni piše."
 
 #: crates/desk-ui/src/record_dialog.rs:47
 msgid "Stop Recording"
@@ -10941,6 +10973,9 @@ msgid ""
 msgstr ""
 "Desk Writer otvara OpenDocument tekstove (.odt), Pages dokumente (.pages) i "
 "Word dokumente (.docx)."
+
+#~ msgid "Keeps this fill here, to use again in any document"
+#~ msgstr "Čuva ovu popunu ovde, da se ponovo koristi u bilo kom dokumentu"
 
 #~ msgid "Bring to Front"
 #~ msgstr "Donesi napred"

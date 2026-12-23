@@ -5,12 +5,11 @@
 //! them for an object (OBJ-09, OBJ-41, OBJ-42) and the text color of the
 //! Text inspector offers them for letters (PXV-04): one color, a gradient
 //! of two, a picture with or without a tint, or an advanced gradient.
-//! The colors of a gradient turn around with Reverse, and Saved Fills
-//! keeps a fill to use again in any document, as the color picker of
-//! Pages 15.4 does (W121).
+//! The colors of a gradient turn around with Reverse (W121), and the button
+//! of the Fill row has the ready fills.
 
 use std::cell::{Cell, RefCell};
-use std::rc::Rc;
+use std::rc::{Rc, Weak};
 
 use adw::prelude::*;
 use desk_model::{Fill, Gradient, GradientStop, ImageFill, Picture, Rgba};
@@ -19,6 +18,7 @@ use crate::compact;
 use crate::formatting::{from_gdk, labelled, to_gdk};
 use crate::gradient_bar::GradientBar;
 use crate::i18n::tr;
+use crate::ready_fills::ReadyFills;
 
 /// How a picture fills, in the order of its list.
 const IMAGE_FILLS: [ImageFill; 5] = [
@@ -59,7 +59,7 @@ pub enum Kind {
 
 impl Kind {
     /// The kind of a fill; plain for none.
-    fn of(fill: Option<&Fill>) -> Self {
+    pub(crate) fn of(fill: Option<&Fill>) -> Self {
         match fill {
             Some(Fill::Color(_)) => Self::Color,
             Some(Fill::Gradient { .. }) => Self::Gradient,
@@ -126,16 +126,8 @@ pub struct FillRows {
     stop_blend: compact::SpinRow,
     center_x: compact::SpinRow,
     center_y: compact::SpinRow,
-    /// Saved Fills, whose popover shows them and saves the fill there is.
-    saved_row: compact::ActionRow,
-    saved_grid: gtk::FlowBox,
-    save_button: gtk::Button,
-    saved_popover: gtk::Popover,
-    /// Why the fill was not saved.
-    saved_note: gtk::Label,
-    /// The menus of the saved fills, taken off when the grid is made
-    /// again.
-    saved_menus: RefCell<Vec<gtk::Popover>>,
+    /// The ready fills, whose button in the Fill row lives as long as they do.
+    _ready: Rc<ReadyFills>,
     /// Whether the Fill row is offered at all: a line has no fill.
     shown: Cell<bool>,
     updating: Cell<bool>,
@@ -197,43 +189,6 @@ impl FillRows {
         gradient_colors_row.add_suffix(&gradient_remove);
         gradient_colors_row.add_suffix(&reverse);
         gradient_end_row.add_suffix(&reverse_two);
-        let saved_grid = gtk::FlowBox::builder()
-            .selection_mode(gtk::SelectionMode::None)
-            .homogeneous(true)
-            .min_children_per_line(6)
-            .max_children_per_line(6)
-            .build();
-        let save_button = gtk::Button::builder()
-            .label(tr("Save Fill"))
-            .tooltip_text(tr("Keeps this fill here, to use again in any document"))
-            .build();
-        let saved_box = gtk::Box::builder()
-            .orientation(gtk::Orientation::Vertical)
-            .spacing(6)
-            .width_request(220)
-            .build();
-        let saved_note = gtk::Label::builder()
-            .wrap(true)
-            .max_width_chars(28)
-            .css_classes(["dim-label", "caption"])
-            .visible(false)
-            .build();
-        saved_box.append(&saved_grid);
-        saved_box.append(&saved_note);
-        saved_box.append(&save_button);
-        let saved_popover = gtk::Popover::builder().child(&saved_box).build();
-        let saved_button = gtk::MenuButton::builder()
-            .icon_name("view-grid-symbolic")
-            .popover(&saved_popover)
-            .valign(gtk::Align::Center)
-            .tooltip_text(tr("Saved Fills"))
-            .css_classes(["flat"])
-            .build();
-        labelled(&saved_button, &tr("Saved Fills"));
-        let saved_row = compact::ActionRow::builder()
-            .title(tr("Saved Fills"))
-            .build();
-        saved_row.add_suffix(&saved_button);
         let stop_position = spin(&tr("Color Position"), 0.0, 100.0, 1.0);
         stop_position.set_unit(compact::Unit::Percent, &tr("Percent"));
         let stop_blend = spin(&tr("Blend Point"), 1.0, 99.0, 1.0);
@@ -245,35 +200,41 @@ impl FillRows {
         center_x.set_unit(compact::Unit::Percent, &tr("Percent"));
         let center_y = spin(&tr("Vertical Center"), 0.0, 100.0, 1.0);
         center_y.set_unit(compact::Unit::Percent, &tr("Percent"));
-        let this = Rc::new(Self {
-            kinds: kinds.to_vec(),
-            fill,
-            fill_color,
-            fill_color_row,
-            image_row,
-            image_button,
-            image_mode,
-            picture: RefCell::new(None),
-            gradient_end,
-            gradient_end_row,
-            gradient_angle,
-            gradient_kind,
-            gradient_bar,
-            gradient_colors_row,
-            gradient_remove,
-            stop_position,
-            stop_blend,
-            center_x,
-            center_y,
-            saved_row,
-            saved_grid,
-            save_button,
-            saved_popover,
-            saved_note,
-            saved_menus: RefCell::new(Vec::new()),
-            shown: Cell::new(true),
-            updating: Cell::new(false),
-            on_change: RefCell::new(None),
+        let this = Rc::new_cyclic(|weak: &Weak<Self>| {
+            let rows = weak.clone();
+            let current = move || rows.upgrade()?.shown_fill();
+            let rows = weak.clone();
+            let ready = ReadyFills::new(kinds, plain, current, move |fill| {
+                if let Some(this) = rows.upgrade() {
+                    this.choose(fill);
+                }
+            });
+            fill.add_suffix(ready.button());
+            Self {
+                kinds: kinds.to_vec(),
+                fill,
+                fill_color,
+                fill_color_row,
+                image_row,
+                image_button,
+                image_mode,
+                picture: RefCell::new(None),
+                gradient_end,
+                gradient_end_row,
+                gradient_angle,
+                gradient_kind,
+                gradient_bar,
+                gradient_colors_row,
+                gradient_remove,
+                stop_position,
+                stop_blend,
+                center_x,
+                center_y,
+                _ready: ready,
+                shown: Cell::new(true),
+                updating: Cell::new(false),
+                on_change: RefCell::new(None),
+            }
         });
 
         let changed = {
@@ -393,39 +354,6 @@ impl FillRows {
                 }
             });
         }
-        let weak = Rc::downgrade(&this);
-        this.saved_popover.connect_show(move |_| {
-            if let Some(this) = weak.upgrade() {
-                this.fill_saved();
-            }
-        });
-        let weak = Rc::downgrade(&this);
-        this.save_button.connect_clicked(move |_| {
-            let Some(this) = weak.upgrade() else { return };
-            let Some(fill) = this.value() else { return };
-            let file = crate::saved_fills::saved_path();
-            let note = match crate::saved_fills::add_saved(&file, &fill) {
-                Ok(_) => None,
-                Err(crate::saved_fills::SaveError::Unsupported) => {
-                    Some(tr("A picture is not saved here."))
-                }
-                Err(crate::saved_fills::SaveError::TooLarge) => Some(tr(
-                    "This gradient has more colors or values than a saved fill keeps.",
-                )),
-                Err(crate::saved_fills::SaveError::Full) => Some(tr(
-                    "As many fills are saved as are kept. Delete one to save another.",
-                )),
-                Err(crate::saved_fills::SaveError::File(error)) => {
-                    gtk::glib::g_warning!("desk", "cannot save the fill: {error}");
-                    Some(tr("The file of saved fills cannot be read or written."))
-                }
-            };
-            this.fill_saved();
-            if let Some(note) = note {
-                this.saved_note.set_label(&note);
-                this.saved_note.set_visible(true);
-            }
-        });
         this.show_rows();
         this
     }
@@ -458,84 +386,32 @@ impl FillRows {
         }
     }
 
-    /// Shows the saved fills that the Fill list offers, and whether the
-    /// fill there is can be saved.
-    fn fill_saved(self: &Rc<Self>) {
-        for menu in self.saved_menus.take() {
-            menu.unparent();
+    /// The fill in use, as the ready fills show it: the color of the
+    /// letters when they have no fill of their own.
+    fn shown_fill(&self) -> Option<Fill> {
+        let color = || Fill::Color(from_gdk(&self.fill_color.rgba()));
+        let letters = !self.kinds.contains(&Kind::Color);
+        self.value().or_else(|| letters.then(color))
+    }
+
+    /// Fills with one of the ready fills, or with none.
+    fn choose(&self, fill: Option<Fill>) {
+        if fill == self.value() {
+            return;
         }
-        self.saved_grid.remove_all();
-        self.saved_note.set_visible(false);
-        let value = self.value();
-        self.save_button.set_sensitive(
-            value
-                .as_ref()
-                .is_some_and(|f| crate::saved_fills::fill_to_text(f).is_some()),
-        );
-        let saved = crate::saved_fills::read_saved(&crate::saved_fills::saved_path());
-        for saved in saved
-            .into_iter()
-            .filter(|s| self.kinds.contains(&Kind::of(Some(&s.fill))))
-        {
-            let picture = gtk::DrawingArea::builder()
-                .content_width(24)
-                .content_height(24)
-                .build();
-            let fill = saved.fill.clone();
-            picture.set_draw_func(move |_, cairo, w, h| draw_fill(cairo, &fill, w, h));
-            let name = fill_name(&saved.fill);
-            let button = gtk::Button::builder()
-                .child(&picture)
-                .tooltip_text(&name)
-                .css_classes(["flat"])
-                .build();
-            labelled(&button, &name);
-            let weak = Rc::downgrade(self);
-            let fill = saved.fill.clone();
-            button.connect_clicked(move |_| {
-                let Some(this) = weak.upgrade() else { return };
-                this.saved_popover.popdown();
-                let color = from_gdk(&this.fill_color.rgba());
-                this.show(Some(&fill), color);
-                this.changed();
-            });
-            // A right click offers to delete it.
-            let delete = gtk::Button::builder()
-                .label(tr("Delete"))
-                .css_classes(["flat"])
-                .build();
-            let menu = gtk::Popover::builder().child(&delete).build();
-            menu.set_parent(&button);
-            let weak = Rc::downgrade(self);
-            let id = saved.id;
-            let shown = menu.clone();
-            delete.connect_clicked(move |_| {
-                shown.popdown();
-                let Some(this) = weak.upgrade() else { return };
-                if crate::saved_fills::delete_saved(&crate::saved_fills::saved_path(), id) {
-                    // Once the menu is done, since the grid takes it away.
-                    let weak = Rc::downgrade(&this);
-                    gtk::glib::idle_add_local_once(move || {
-                        if let Some(this) = weak.upgrade() {
-                            this.fill_saved();
-                        }
-                    });
-                }
-            });
-            let click = gtk::GestureClick::builder().button(3).build();
-            let shown = menu.clone();
-            click.connect_pressed(move |gesture, _, _, _| {
-                gesture.set_state(gtk::EventSequenceState::Claimed);
-                shown.popup();
-            });
-            button.add_controller(click);
-            self.saved_menus.borrow_mut().push(menu);
-            self.saved_grid.append(&button);
-        }
+        let color = from_gdk(&self.fill_color.rgba());
+        self.show(fill.as_ref(), color);
+        self.changed();
+    }
+
+    /// The ready fills of the Fill row.
+    #[cfg(test)]
+    pub fn ready(&self) -> &ReadyFills {
+        &self._ready
     }
 
     /// The rows, in order, to put in a group.
-    pub fn rows(&self) -> [&dyn compact::Row; 13] {
+    pub fn rows(&self) -> [&dyn compact::Row; 12] {
         [
             &self.fill,
             &self.fill_color_row,
@@ -549,7 +425,6 @@ impl FillRows {
             &self.gradient_colors_row,
             &self.stop_position,
             &self.stop_blend,
-            &self.saved_row,
         ]
     }
 
@@ -737,7 +612,6 @@ impl FillRows {
             .set_visible(shown && kind == Kind::Gradient);
         self.gradient_angle
             .set_visible(shown && (kind == Kind::Gradient || (kind == Kind::Advanced && !radial)));
-        self.saved_row.set_visible(shown);
     }
 
     /// Shows a fill; `color` is where the colors start when there is none.
@@ -817,14 +691,6 @@ impl FillRows {
     }
 }
 
-impl Drop for FillRows {
-    fn drop(&mut self) {
-        for menu in self.saved_menus.take() {
-            menu.unparent();
-        }
-    }
-}
-
 /// The colors of a gradient the other way around: each where the one
 /// across from it was, blending into the next where the last blended
 /// into it.
@@ -843,79 +709,6 @@ fn reversed(mut stops: Vec<GradientStop>) -> Vec<GradientStop> {
             },
         })
         .collect()
-}
-
-/// What a saved fill is, for its tooltip.
-fn fill_name(fill: &Fill) -> String {
-    match fill {
-        Fill::Color(_) => tr("Color Fill"),
-        Fill::Gradient { .. } => tr("Gradient Fill"),
-        Fill::Advanced(_) => tr("Advanced Gradient Fill"),
-        _ => tr("Image Fill"),
-    }
-}
-
-/// Draws a fill in a square, its colors from left to right, with a thin
-/// outline so that white shows.
-fn draw_fill(cairo: &gtk::cairo::Context, fill: &Fill, width: i32, height: i32) {
-    let (w, h) = (f64::from(width), f64::from(height));
-    let set = |pattern: &gtk::cairo::Gradient, at: f64, c: Rgba| {
-        pattern.add_color_stop_rgba(
-            at,
-            f64::from(c.r) / 255.0,
-            f64::from(c.g) / 255.0,
-            f64::from(c.b) / 255.0,
-            f64::from(c.a) / 255.0,
-        );
-    };
-    cairo.rectangle(0.5, 0.5, w - 1.0, h - 1.0);
-    let painted = match fill {
-        Fill::Color(c) => {
-            cairo.set_source_rgba(
-                f64::from(c.r) / 255.0,
-                f64::from(c.g) / 255.0,
-                f64::from(c.b) / 255.0,
-                f64::from(c.a) / 255.0,
-            );
-            Ok(())
-        }
-        Fill::Gradient { from, to, .. } => {
-            let pattern = gtk::cairo::LinearGradient::new(0.0, 0.0, w, 0.0);
-            set(&pattern, 0.0, *from);
-            set(&pattern, 1.0, *to);
-            cairo.set_source(&pattern)
-        }
-        Fill::Advanced(gradient) => {
-            let stops = gradient.color_stops();
-            if gradient.center.is_some() {
-                let pattern = gtk::cairo::RadialGradient::new(
-                    w / 2.0,
-                    h / 2.0,
-                    0.0,
-                    w / 2.0,
-                    h / 2.0,
-                    w / 1.4,
-                );
-                for (at, c) in stops {
-                    set(&pattern, at, c);
-                }
-                cairo.set_source(&pattern)
-            } else {
-                let pattern = gtk::cairo::LinearGradient::new(0.0, 0.0, w, 0.0);
-                for (at, c) in stops {
-                    set(&pattern, at, c);
-                }
-                cairo.set_source(&pattern)
-            }
-        }
-        _ => Ok(()),
-    };
-    if painted.is_ok() {
-        let _ = cairo.fill_preserve();
-    }
-    cairo.set_source_rgba(0.0, 0.0, 0.0, 0.25);
-    cairo.set_line_width(1.0);
-    let _ = cairo.stroke();
 }
 
 #[cfg(test)]
