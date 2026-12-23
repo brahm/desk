@@ -1746,6 +1746,8 @@ def chosen_picture(work):
         check("Insert, Choose… asks for an image", True)
         wait_for("the Image group of the Inspector", lambda: inspector_node(app, "Take Out a Color"))
         check("the chosen picture is on the page and selected", True)
+        wait_for("the name in the File row", lambda: showing_named(app, "photo.jpg"))
+        check("the Image tab names the file (B-124)", True)
         press("ctrl+s")
         wait_for(
             "the saved photograph",
@@ -1754,6 +1756,7 @@ def chosen_picture(work):
         with zipfile.ZipFile(letter) as package:
             name = next(n for n in package.namelist() if n.endswith(".jpg"))
             check("the photograph is saved as it came", package.read(name) == photo.read_bytes())
+        check("its name is saved with it (B-124)", saved_content(letter, 'desk:file-name="photo.jpg"'))
     finally:
         writer.terminate()
         writer.wait(timeout=10)
@@ -1769,6 +1772,8 @@ def chosen_movie(work):
         choose_file(app, movie)
         wait_for("the Media tab of the Inspector", lambda: tab_shown(app, "media", "Poster Frame"))
         check("the chosen movie is on the page and selected (OBJ-18)", True)
+        wait_for("the name in the File row", lambda: showing_named(app, "movie.mp4"))
+        check("the Movie tab names the file (B-124)", True)
         press("ctrl+s")
         wait_for(
             "the saved movie",

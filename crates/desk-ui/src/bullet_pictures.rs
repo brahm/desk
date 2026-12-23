@@ -146,6 +146,17 @@ pub fn picture_from_file(file: &gtk::gio::File) -> Option<Picture> {
 /// A file larger than `MAX_PICTURE` is not read, as one dropped on the
 /// document was read whole whatever its size (review RV, batch 5).
 pub fn document_picture_from_file(file: &gtk::gio::File) -> Option<Picture> {
+    let mut picture = read_picture(file)?;
+    picture.name = name_of(file);
+    Some(picture)
+}
+
+/// The name of a file, which the File row of the Inspector shows.
+fn name_of(file: &gtk::gio::File) -> Option<std::sync::Arc<str>> {
+    desk_model::file_name(&file.basename()?.to_string_lossy())
+}
+
+fn read_picture(file: &gtk::gio::File) -> Option<Picture> {
     let bytes = load_bounded(file, MAX_PICTURE)?;
     let bytes: &[u8] = &bytes;
     if bytes.starts_with(b"%PDF-") {
@@ -220,7 +231,9 @@ fn load_bounded(file: &gtk::gio::File, most: u64) -> Option<Vec<u8>> {
 /// not too large to keep in a document (OBJ-18).
 pub fn media_from_file(file: &gtk::gio::File) -> Option<desk_model::Media> {
     let bytes = load_bounded(file, MAX_MEDIA)?;
-    desk_model::Media::from_bytes(bytes)
+    let mut media = desk_model::Media::from_bytes(bytes)?;
+    media.name = name_of(file);
+    Some(media)
 }
 
 /// The 3D model of a file, if it is one that Desk reads (W116), as
@@ -262,7 +275,9 @@ pub fn model_from_file(file: &gtk::gio::File) -> Option<desk_model::Model3d> {
     if bytes.len() as u64 > MAX_MEDIA {
         return None;
     }
-    desk_model::Model3d::from_bytes(bytes).filter(|m| m.scene().is_ok())
+    let mut model = desk_model::Model3d::from_bytes(bytes).filter(|m| m.scene().is_ok())?;
+    model.name = name_of(file);
+    Some(model)
 }
 
 /// Adds the 3D models that Desk reads to a filter.

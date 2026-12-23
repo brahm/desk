@@ -87,10 +87,17 @@ The adjustments (D-133):
 - AC-20. The middle, Highlights, Shadows and De-noise are saved in the file
   and read back within their ends. The page, the PDF and the print show them.
 
+The file (D-134):
+
+- AC-21. The File row of an image, a movie, a sound and a 3D object says the
+  name of the file it came from, with Replace… beside it. The name goes into
+  the document, and stays after Reduce File Size, Reduce Media and Optimize.
+  One that came from no file, or from a document that does not say, shows the
+  kind of its file, as PNG.
+
 ## Out of this item
 
-- The name of the file and the image gallery come in the next pull requests
-  of the part.
+- The image gallery comes in the next pull request of the part.
 - What each slider of iWork 16.0 does to a color is read with B-286, where
   D-133 chose.
 - What Pages does with the slider, the handles of the image and a mask

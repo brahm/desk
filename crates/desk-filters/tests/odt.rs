@@ -2297,7 +2297,8 @@ fn with_objects() -> Document {
             let alone_id = alone.id;
             edit.add_object(alone)?;
             edit.start_text_box_thread(alone_id)?;
-            let picture = Picture::from_png(pixel_png()).unwrap();
+            let mut picture = Picture::from_png(pixel_png()).unwrap();
+            picture.name = Some("praia do sul.jpg".into());
             let mut image = Object::new(
                 edit.new_id(),
                 ObjectKind::Image(picture),
@@ -3246,6 +3247,7 @@ fn obj_18_obj_19_movies_and_sounds_are_kept_in_odt_with_how_they_play() {
     movie.volume = 50;
     // Kept as the svg:desc of the frame (W118).
     movie.description = Some("A dog runs on the beach & barks".into());
+    movie.name = Some("cão & praia.mp4".into());
     let mut sound = Media::from_bytes(b"ID3\x04\0\0\0\0\0\0sound".to_vec()).unwrap();
     sound.repeat = Repeat::Loop;
     sound.volume = 0;
@@ -3268,6 +3270,12 @@ fn obj_18_obj_19_movies_and_sounds_are_kept_in_odt_with_how_they_play() {
     keep("obj-media.odt", &bytes);
     let read = read_odt(&bytes).unwrap();
     let kinds: Vec<ObjectKind> = read.objects().iter().map(|o| o.kind.clone()).collect();
+    // The name of the file, which does not tell two movies apart (B-124).
+    let names = kinds.iter().map(|kind| match kind {
+        ObjectKind::Media(media) => media.name.as_deref(),
+        _ => None,
+    });
+    assert!(names.eq([Some("cão & praia.mp4"), None]));
     assert_eq!(kinds, [ObjectKind::Media(movie), ObjectKind::Media(sound)]);
 }
 
@@ -3284,6 +3292,7 @@ fn w116_3d_objects_keep_their_file_turn_and_description_with_a_picture_for_other
         .turned(3050, -1225)
         .rolled(-4000);
     model.description = Some("A red cube".into());
+    model.name = Some("cube.usdz".into());
     let mut editor = desk_model::Editor::new(Document::new_word_processing());
     editor
         .edit("3D Object", |edit| {
@@ -3300,6 +3309,7 @@ fn w116_3d_objects_keep_their_file_turn_and_description_with_a_picture_for_other
     keep("obj-model.odt", &bytes);
     let read = read_odt(&bytes).unwrap();
     let kinds: Vec<ObjectKind> = read.objects().iter().map(|o| o.kind.clone()).collect();
+    assert!(matches!(&kinds[0], ObjectKind::Model(m) if m.name == model.name));
     assert_eq!(kinds, [ObjectKind::Model(model)]);
     // Kept as a plugin of its media type, with a picture of it turned
     // after it, which other programs show.
@@ -6412,7 +6422,8 @@ fn w108_the_second_picture_of_a_frame_stands_for_one_desk_cannot_read() {
 fn w111_a_gallery_keeps_its_pictures_descriptions_and_captions() {
     use desk_model::{Frame, Object, ObjectKind, ParaAttrs, Paragraph, Picture, Run, Story};
     let png = Picture::from_png(pixel_png()).unwrap();
-    let svg = desk_filters::picture::picture_within(SVG, 256).unwrap();
+    let mut svg = desk_filters::picture::picture_within(SVG, 256).unwrap();
+    svg.name = Some("square.svg".into());
     let mut editor = desk_model::Editor::new(Document::new_word_processing());
     let id = editor
         .edit("Gallery", |edit| {
@@ -6472,6 +6483,8 @@ fn w111_a_gallery_keeps_its_pictures_descriptions_and_captions() {
     assert!(gallery.each_caption);
     assert_eq!(gallery.images[0].picture, png);
     assert_eq!(gallery.images[1].picture, svg);
+    assert_eq!(gallery.images[1].picture.name, svg.name);
+    assert_eq!(gallery.images[0].picture.name, None);
     assert_eq!(gallery.images[1].description, "A blue square");
     assert_eq!(gallery.images[0].caption[0].text(), "First");
     let id = object.id;

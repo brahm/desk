@@ -626,6 +626,8 @@ pub struct GalleryImage {
     pub href: String,
     /// `desk:description`: its description.
     pub description: String,
+    /// `desk:file-name`: the name of the file it came from.
+    pub file_name: Option<String>,
     /// The `text:p` children: its own caption.
     pub caption: Vec<Paragraph>,
 }
@@ -718,6 +720,8 @@ pub enum DrawKind {
         /// The `svg:desc` of the frame: what the picture shows, for those
         /// who cannot see it (W163).
         description: Option<String>,
+        /// `desk:file-name`: the name of the file it came from.
+        file_name: Option<String>,
     },
     /// `draw:frame` with a `desk:gallery`: several pictures shown one at a
     /// time, with a `draw:image` of the one shown for other programs
@@ -761,6 +765,8 @@ pub enum DrawKind {
         /// The `svg:desc` of the frame: what it shows or says, for those
         /// who cannot see or hear it (W118).
         description: Option<String>,
+        /// `desk:file-name`: the name of the file it came from.
+        file_name: Option<String>,
     },
     /// `draw:frame` with a `draw:text-box`.
     TextBox {
@@ -1170,6 +1176,7 @@ fn draw_object_at(
                     images.push(GalleryImage {
                         href: href.to_owned(),
                         description: i.attr(DESK, "description").unwrap_or_default().to_owned(),
+                        file_name: i.attr(DESK, "file-name").map(str::to_owned),
                         caption: i
                             .elements()
                             .filter(|p| p.name.is(TEXT, "p") || p.name.is(TEXT, "h"))
@@ -1209,6 +1216,7 @@ fn draw_object_at(
                     poster_time: text(DESK, "poster-time"),
                     repeat: text(DESK, "repeat"),
                     duration: text(DESK, "duration"),
+                    file_name: text(DESK, "file-name"),
                     description: e
                         .child(SVG, "desc")
                         .map(|d| d.text())
@@ -1217,6 +1225,7 @@ fn draw_object_at(
             } else if let Some(image) = e.child(DRAW, "image") {
                 DrawKind::Image {
                     href: image.attr(XLINK, "href")?.to_owned(),
+                    file_name: image.attr(DESK, "file-name").map(str::to_owned),
                     fallback: e
                         .elements()
                         .filter(|i| i.name.is(DRAW, "image"))
@@ -1611,14 +1620,18 @@ fn write_shape(w: &mut Writer, object: &DrawObject, paragraph: &dyn Fn(&mut Writ
             href,
             fallback,
             description,
+            file_name,
         } => {
-            for href in std::iter::once(href).chain(fallback) {
+            // docs/odf-extensions.md: desk:file-name, on the first.
+            let named = [(href, file_name.as_deref())];
+            for (href, name) in named.into_iter().chain(fallback.iter().map(|f| (f, None))) {
                 w.start("draw:image")
                     .attr("xlink:href", href)
                     .attr("xlink:type", "simple")
                     .attr("xlink:show", "embed")
-                    .attr("xlink:actuate", "onLoad")
-                    .end();
+                    .attr("xlink:actuate", "onLoad");
+                w.attr_opt("desk:file-name", name);
+                w.end();
             }
             // After the content of the frame, before its contour.
             if let Some(description) = description {
@@ -1653,6 +1666,7 @@ fn write_shape(w: &mut Writer, object: &DrawObject, paragraph: &dyn Fn(&mut Writ
                 if !image.description.is_empty() {
                     w.attr("desk:description", &image.description);
                 }
+                w.attr_opt("desk:file-name", image.file_name.as_deref());
                 for p in &image.caption {
                     paragraph(w, p);
                 }
@@ -1671,6 +1685,7 @@ fn write_shape(w: &mut Writer, object: &DrawObject, paragraph: &dyn Fn(&mut Writ
             repeat,
             duration,
             description,
+            file_name,
         } => {
             w.start("draw:plugin")
                 .attr("xlink:href", href)
@@ -1684,6 +1699,7 @@ fn write_shape(w: &mut Writer, object: &DrawObject, paragraph: &dyn Fn(&mut Writ
                 ("desk:poster-time", poster_time),
                 ("desk:repeat", repeat),
                 ("desk:duration", duration),
+                ("desk:file-name", file_name),
             ] {
                 w.attr_opt(name, value.as_deref());
             }

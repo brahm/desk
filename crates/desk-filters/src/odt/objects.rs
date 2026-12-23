@@ -1080,16 +1080,23 @@ fn kind(
                 None => custom_shape(shape),
             })
         }
-        odf::DrawKind::Image { href, fallback, .. } => {
+        odf::DrawKind::Image {
+            href,
+            fallback,
+            file_name,
+            ..
+        } => {
             let read = |href: &str| {
                 let (path, bytes) = source.file(href)?;
                 crate::picture::picture_of(path, bytes, MAX_SIDE)
             };
             // The second picture stands for the first when Desk cannot
             // read that one (W108).
-            let Some(picture) = read(href).or_else(|| fallback.as_deref().and_then(read)) else {
+            let Some(mut picture) = read(href).or_else(|| fallback.as_deref().and_then(read))
+            else {
                 return Ok(None);
             };
+            picture.name = file_name.as_deref().and_then(desk_model::file_name);
             if let Some(fallback) = fallback {
                 for path in [href, fallback] {
                     crate::picture::note_stands_for(path, &picture);
@@ -1109,12 +1116,13 @@ fn kind(
             // cannot read that one.
             let mut kept_shown = 0;
             for (at, image) in images.iter().enumerate() {
-                let Some(picture) = source
+                let Some(mut picture) = source
                     .file(&image.href)
                     .and_then(|(p, bytes)| crate::picture::picture_of(p, bytes, MAX_SIDE))
                 else {
                     continue;
                 };
+                picture.name = image.file_name.as_deref().and_then(desk_model::file_name);
                 let mut caption = Vec::with_capacity(image.caption.len());
                 for p in &image.caption {
                     caption.push(paragraph(document, p)?);
@@ -1145,6 +1153,7 @@ fn kind(
             repeat,
             duration,
             description,
+            file_name,
             ..
         } => {
             let file = |href: &str| source.file(href).map(|(_, bytes)| bytes);
@@ -1163,6 +1172,7 @@ fn kind(
                     .turned(param("Yaw"), param("Pitch"))
                     .rolled(param("Roll"));
                 model.description = description.as_deref().map(Arc::from);
+                model.name = file_name.as_deref().and_then(desk_model::file_name);
                 return Ok(Some(ObjectKind::Model(model)));
             }
             let Some(mut media) = file(href).and_then(Media::from_bytes) else {
@@ -1208,6 +1218,7 @@ fn kind(
                 _ => 100,
             };
             media.description = description.as_deref().map(Arc::from);
+            media.name = file_name.as_deref().and_then(desk_model::file_name);
             ObjectKind::Media(media)
         }
         odf::DrawKind::TextBox {
@@ -3127,6 +3138,7 @@ impl Exporter<'_> {
                 // A PNG for the programs that read no SVG or HEIC (W108).
                 fallback: crate::picture::png_fallback(picture).map(|png| self.picture(&png)),
                 description: object.picture.description.as_deref().map(str::to_owned),
+                file_name: picture.name.as_deref().map(str::to_owned),
             },
             ObjectKind::Gallery(gallery) => {
                 let mut track = super::Track::new(self.document);
@@ -3150,6 +3162,7 @@ impl Exporter<'_> {
                         odf::GalleryImage {
                             href: self.picture(&image.picture),
                             description: image.description.clone(),
+                            file_name: image.picture.name.as_deref().map(str::to_owned),
                             caption: if gallery.each_caption {
                                 caption
                                     .iter()
@@ -3191,6 +3204,7 @@ impl Exporter<'_> {
                     repeat: None,
                     duration: None,
                     description: model.description.as_deref().map(str::to_owned),
+                    file_name: model.name.as_deref().map(str::to_owned),
                 }
             }
             ObjectKind::Media(media) => {
@@ -3220,6 +3234,7 @@ impl Exporter<'_> {
                     },
                     duration: media.duration.map(seconds),
                     description: media.description.as_deref().map(str::to_owned),
+                    file_name: media.name.as_deref().map(str::to_owned),
                 }
             }
             ObjectKind::TextBox(text) => {

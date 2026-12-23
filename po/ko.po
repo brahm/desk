@@ -674,17 +674,17 @@ msgid "Levels"
 msgstr "레벨"
 
 #: crates/desk-ui/src/adjust_dialog.rs:186
-#: crates/desk-ui/src/picture_pane.rs:132
+#: crates/desk-ui/src/picture_pane.rs:134
 msgid "Adjustments"
 msgstr "조정"
 
 #: crates/desk-ui/src/adjust_dialog.rs:192
-#: crates/desk-ui/src/picture_pane.rs:106 crates/desk-ui/src/undo_names.rs:247
+#: crates/desk-ui/src/picture_pane.rs:108 crates/desk-ui/src/undo_names.rs:247
 msgid "Reset Image"
 msgstr "이미지 재설정"
 
 #: crates/desk-ui/src/adjust_dialog.rs:194
-#: crates/desk-ui/src/picture_pane.rs:104 crates/desk-ui/src/undo_names.rs:213
+#: crates/desk-ui/src/picture_pane.rs:106 crates/desk-ui/src/undo_names.rs:213
 msgid "Enhance"
 msgstr "향상"
 
@@ -786,19 +786,19 @@ msgstr "시작 Y"
 msgid "Constrain Proportions"
 msgstr "비율 유지"
 
-#: crates/desk-ui/src/arrange_pane.rs:303 crates/desk-ui/src/compact.rs:254
-#: crates/desk-ui/src/compact.rs:546 crates/desk-ui/src/fill_rows.rs:86
+#: crates/desk-ui/src/arrange_pane.rs:303 crates/desk-ui/src/compact.rs:256
+#: crates/desk-ui/src/compact.rs:548 crates/desk-ui/src/fill_rows.rs:86
 #: crates/desk-ui/src/object_styles_pane.rs:314 crates/desk-ui/src/ready.rs:590
 #: crates/desk-ui/src/rows.rs:79
 msgid "Different Values"
 msgstr "서로 다른 값"
 
-#: crates/desk-ui/src/arrange_pane.rs:303 crates/desk-ui/src/compact.rs:648
+#: crates/desk-ui/src/arrange_pane.rs:303 crates/desk-ui/src/compact.rs:650
 #: crates/desk-ui/src/export.rs:83
 msgid "Off"
 msgstr "끔"
 
-#: crates/desk-ui/src/arrange_pane.rs:303 crates/desk-ui/src/compact.rs:648
+#: crates/desk-ui/src/arrange_pane.rs:303 crates/desk-ui/src/compact.rs:650
 #: crates/desk-ui/src/export.rs:82 crates/desk-ui/src/review_bar.rs:146
 msgid "On"
 msgstr "켬"
@@ -1063,25 +1063,25 @@ msgid "Blue Square"
 msgstr "파란 사각형"
 
 #: crates/desk-ui/src/bullet_pictures.rs:44
-#: crates/desk-ui/src/picture_pane.rs:86 crates/desk-ui/src/ready.rs:655
+#: crates/desk-ui/src/picture_pane.rs:88 crates/desk-ui/src/ready.rs:655
 msgid "Arrow"
 msgstr "화살표"
 
-#: crates/desk-ui/src/bullet_pictures.rs:283
+#: crates/desk-ui/src/bullet_pictures.rs:298
 msgid "3D Objects"
 msgstr "3D 개체"
 
-#: crates/desk-ui/src/bullet_pictures.rs:292
+#: crates/desk-ui/src/bullet_pictures.rs:307
 #: crates/desk-ui/src/lists_pane.rs:515 crates/desk-ui/src/ready_fills.rs:167
 msgid "Images"
 msgstr "이미지"
 
-#: crates/desk-ui/src/bullet_pictures.rs:297
-#: crates/desk-ui/src/replace_file.rs:63
+#: crates/desk-ui/src/bullet_pictures.rs:312
+#: crates/desk-ui/src/replace_file.rs:73
 msgid "Movies and Sounds"
 msgstr "동영상 및 소리"
 
-#: crates/desk-ui/src/bullet_pictures.rs:303
+#: crates/desk-ui/src/bullet_pictures.rs:318
 msgid "Images, Movies, Sounds and 3D Objects"
 msgstr "이미지, 동영상, 소리 및 3D 개체"
 
@@ -1122,7 +1122,7 @@ msgstr "삭제"
 
 #: crates/desk-ui/src/captured_pages.rs:78 crates/desk-ui/src/export.rs:200
 #: crates/desk-ui/src/lib.rs:214 crates/desk-ui/src/page_templates.rs:106
-#: crates/desk-ui/src/replace_file.rs:112
+#: crates/desk-ui/src/replace_file.rs:122
 #: crates/desk-ui/src/styles_drawer.rs:560 crates/desk-ui/src/window.rs:2587
 #: crates/desk-ui/src/window.rs:3815 crates/desk-ui/src/window.rs:5784
 #: crates/desk-ui/src/window/format_actions.rs:452
@@ -1343,7 +1343,7 @@ msgstr "질감"
 #: crates/desk-ui/src/format_pane.rs:284 crates/desk-ui/src/format_pane.rs:291
 #: crates/desk-ui/src/graphic_pane.rs:201 crates/desk-ui/src/links_pane.rs:375
 #: crates/desk-ui/src/lists_pane.rs:59 crates/desk-ui/src/mail_merge.rs:153
-#: crates/desk-ui/src/media_pane.rs:97
+#: crates/desk-ui/src/media_pane.rs:100
 #: crates/desk-ui/src/page_templates_pane.rs:29
 #: crates/desk-ui/src/page_templates_pane.rs:126
 #: crates/desk-ui/src/ready.rs:654 crates/desk-ui/src/styles_drawer.rs:868
@@ -1464,7 +1464,7 @@ msgstr "막대 사이 간격"
 #: crates/desk-ui/src/graphic_pane.rs:241
 #: crates/desk-ui/src/graphic_pane.rs:247
 #: crates/desk-ui/src/graphic_pane.rs:249 crates/desk-ui/src/lists_pane.rs:261
-#: crates/desk-ui/src/media_pane.rs:105
+#: crates/desk-ui/src/media_pane.rs:108
 msgid "Percent"
 msgstr "퍼센트"
 
@@ -1536,7 +1536,7 @@ msgstr "막대 모양"
 msgid "Cylinder"
 msgstr "원통"
 
-#: crates/desk-ui/src/chart_pane.rs:378 crates/desk-ui/src/picture_pane.rs:80
+#: crates/desk-ui/src/chart_pane.rs:378 crates/desk-ui/src/picture_pane.rs:82
 msgid "Rectangle"
 msgstr "직사각형"
 
@@ -1788,7 +1788,7 @@ msgstr "데이터 기호"
 msgid "Circle"
 msgstr "원"
 
-#: crates/desk-ui/src/chart_pane.rs:574 crates/desk-ui/src/picture_pane.rs:83
+#: crates/desk-ui/src/chart_pane.rs:574 crates/desk-ui/src/picture_pane.rs:85
 msgid "Triangle"
 msgstr "삼각형"
 
@@ -1796,7 +1796,7 @@ msgstr "삼각형"
 msgid "Square"
 msgstr "정사각형"
 
-#: crates/desk-ui/src/chart_pane.rs:576 crates/desk-ui/src/picture_pane.rs:85
+#: crates/desk-ui/src/chart_pane.rs:576 crates/desk-ui/src/picture_pane.rs:87
 #: crates/desk-ui/src/ready.rs:657
 msgid "Diamond"
 msgstr "마름모"
@@ -4073,11 +4073,11 @@ msgstr "선을 그린 순서대로 다시 그립니다"
 msgid "Duration"
 msgstr "지속 시간"
 
-#: crates/desk-ui/src/drawing_pane.rs:61 crates/desk-ui/src/media_pane.rs:90
+#: crates/desk-ui/src/drawing_pane.rs:61 crates/desk-ui/src/media_pane.rs:93
 msgid "Seconds"
 msgstr "초"
 
-#: crates/desk-ui/src/drawing_pane.rs:65 crates/desk-ui/src/media_pane.rs:97
+#: crates/desk-ui/src/drawing_pane.rs:65 crates/desk-ui/src/media_pane.rs:100
 msgid "Loop"
 msgstr "반복"
 
@@ -4086,7 +4086,7 @@ msgid "Starts again when it ends"
 msgstr "끝나면 다시 시작합니다"
 
 #: crates/desk-ui/src/drawing_pane.rs:70 crates/desk-ui/src/drawing_pane.rs:160
-#: crates/desk-ui/src/model_pane.rs:84 crates/desk-ui/src/model_pane.rs:199
+#: crates/desk-ui/src/model_pane.rs:85 crates/desk-ui/src/model_pane.rs:204
 msgid "_Play"
 msgstr "재생(_P)"
 
@@ -5037,7 +5037,7 @@ msgstr "채우기"
 
 #: crates/desk-ui/src/fill_rows.rs:178 crates/desk-ui/src/formatting.rs:364
 #: crates/desk-ui/src/inspector.rs:112 crates/desk-ui/src/lists_pane.rs:243
-#: crates/desk-ui/src/picture_pane.rs:122
+#: crates/desk-ui/src/picture_pane.rs:124
 msgid "Image"
 msgstr "이미지"
 
@@ -6004,7 +6004,7 @@ msgstr "동영상"
 msgid "Sound"
 msgstr "소리"
 
-#: crates/desk-ui/src/inspector.rs:126 crates/desk-ui/src/model_pane.rs:39
+#: crates/desk-ui/src/inspector.rs:126 crates/desk-ui/src/model_pane.rs:42
 msgid "3D Object"
 msgstr "3D 개체"
 
@@ -6781,7 +6781,7 @@ msgid "Bookmark in the Document"
 msgstr "문서 안의 책갈피"
 
 #: crates/desk-ui/src/links_pane.rs:486 crates/desk-ui/src/properties.rs:110
-#: crates/desk-ui/src/replace_file.rs:38 crates/desk-ui/src/replace_file.rs:48
+#: crates/desk-ui/src/replace_file.rs:39 crates/desk-ui/src/replace_file.rs:48
 msgid "File"
 msgstr "파일"
 
@@ -7077,139 +7077,139 @@ msgstr "미디어 브라우저"
 msgid "Add a Folder"
 msgstr "폴더 추가"
 
-#: crates/desk-ui/src/media_pane.rs:94
+#: crates/desk-ui/src/media_pane.rs:97
 msgid "Start"
 msgstr "시작"
 
-#: crates/desk-ui/src/media_pane.rs:95
+#: crates/desk-ui/src/media_pane.rs:98
 msgid "Stop"
 msgstr "끝"
 
-#: crates/desk-ui/src/media_pane.rs:96 crates/desk-ui/src/undo_names.rs:243
+#: crates/desk-ui/src/media_pane.rs:99 crates/desk-ui/src/undo_names.rs:243
 msgid "Poster Frame"
 msgstr "포스터 프레임"
 
-#: crates/desk-ui/src/media_pane.rs:97
+#: crates/desk-ui/src/media_pane.rs:100
 msgid "Loop Back and Forth"
 msgstr "앞뒤로 반복"
 
-#: crates/desk-ui/src/media_pane.rs:100
+#: crates/desk-ui/src/media_pane.rs:103
 msgid "Repeat"
 msgstr "반복"
 
-#: crates/desk-ui/src/media_pane.rs:104
+#: crates/desk-ui/src/media_pane.rs:107
 msgid "Volume"
 msgstr "음량"
 
-#: crates/desk-ui/src/media_pane.rs:108 crates/desk-ui/src/media_pane.rs:112
+#: crates/desk-ui/src/media_pane.rs:111 crates/desk-ui/src/media_pane.rs:115
 #: crates/desk-ui/src/window.rs:4464 crates/desk-ui/src/window/slides.rs:309
 #: crates/desk-ui/src/window/slides.rs:312
 msgid "Play"
 msgstr "재생"
 
-#: crates/desk-ui/src/media_pane.rs:114
+#: crates/desk-ui/src/media_pane.rs:117
 msgid "Movie and Sound"
 msgstr "동영상 및 소리"
 
-#: crates/desk-ui/src/media_pane.rs:136 crates/desk-ui/src/model_pane.rs:97
-#: crates/desk-ui/src/picture_pane.rs:109
-#: crates/desk-ui/src/picture_pane.rs:141 crates/desk-ui/src/undo_names.rs:43
+#: crates/desk-ui/src/media_pane.rs:137 crates/desk-ui/src/model_pane.rs:98
+#: crates/desk-ui/src/picture_pane.rs:111
+#: crates/desk-ui/src/picture_pane.rs:143 crates/desk-ui/src/undo_names.rs:43
 msgid "Description"
 msgstr "설명"
 
-#: crates/desk-ui/src/media_pane.rs:139
+#: crates/desk-ui/src/media_pane.rs:140
 msgid "Says what it shows or plays, for those who cannot see or hear it"
 msgstr "보거나 들을 수 없는 사람에게 무엇을 보여 주거나 재생하는지 알려 줍니다"
 
-#: crates/desk-ui/src/media_pane.rs:143 crates/desk-ui/src/picture_pane.rs:114
+#: crates/desk-ui/src/media_pane.rs:144 crates/desk-ui/src/picture_pane.rs:116
 msgid "Reduce"
 msgstr "줄이기"
 
-#: crates/desk-ui/src/media_pane.rs:147 crates/desk-ui/src/undo_names.rs:245
+#: crates/desk-ui/src/media_pane.rs:148 crates/desk-ui/src/undo_names.rs:245
 msgid "Reduce Media"
 msgstr "미디어 줄이기"
 
-#: crates/desk-ui/src/media_pane.rs:148 crates/desk-ui/src/media_pane.rs:376
+#: crates/desk-ui/src/media_pane.rs:149 crates/desk-ui/src/media_pane.rs:381
 msgid "Removes the parts outside the start and stop"
 msgstr "시작과 끝 바깥 부분을 제거합니다"
 
-#: crates/desk-ui/src/media_pane.rs:154
+#: crates/desk-ui/src/media_pane.rs:155
 msgid "Optimize"
 msgstr "최적화"
 
-#: crates/desk-ui/src/media_pane.rs:158
+#: crates/desk-ui/src/media_pane.rs:159
 msgid "Optimize for Phones and Tablets"
 msgstr "휴대폰 및 태블릿용으로 최적화"
 
-#: crates/desk-ui/src/media_pane.rs:159 crates/desk-ui/src/media_pane.rs:381
+#: crates/desk-ui/src/media_pane.rs:160 crates/desk-ui/src/media_pane.rs:386
 msgid "Makes the file smaller, in a format they play"
 msgstr "재생할 수 있는 형식으로 파일을 더 작게 만듭니다"
 
-#: crates/desk-ui/src/media_pane.rs:285
+#: crates/desk-ui/src/media_pane.rs:287
 msgid "This file cannot be reduced"
 msgstr "이 파일은 줄일 수 없습니다"
 
-#: crates/desk-ui/src/media_pane.rs:298
+#: crates/desk-ui/src/media_pane.rs:300
 msgid "Optimizing…"
 msgstr "최적화하는 중…"
 
-#: crates/desk-ui/src/media_pane.rs:306
+#: crates/desk-ui/src/media_pane.rs:308
 msgid "Optimized"
 msgstr "최적화됨"
 
-#: crates/desk-ui/src/media_pane.rs:308
+#: crates/desk-ui/src/media_pane.rs:310
 msgid "It cannot be made smaller"
 msgstr "더 작게 만들 수 없습니다"
 
-#: crates/desk-ui/src/model_pane.rs:45
+#: crates/desk-ui/src/model_pane.rs:46
 msgid "Turn"
 msgstr "돌리기"
 
-#: crates/desk-ui/src/model_pane.rs:48
+#: crates/desk-ui/src/model_pane.rs:49
 msgid "Degrees about the vertical axis"
 msgstr "세로축 기준 각도"
 
-#: crates/desk-ui/src/model_pane.rs:54
+#: crates/desk-ui/src/model_pane.rs:55
 msgid "Tip"
 msgstr "기울이기"
 
-#: crates/desk-ui/src/model_pane.rs:57
+#: crates/desk-ui/src/model_pane.rs:58
 msgid "Degrees about the horizontal axis"
 msgstr "가로축 기준 각도"
 
-#: crates/desk-ui/src/model_pane.rs:63
+#: crates/desk-ui/src/model_pane.rs:64
 msgid "Roll"
 msgstr "굴리기"
 
-#: crates/desk-ui/src/model_pane.rs:66
+#: crates/desk-ui/src/model_pane.rs:67
 msgid "Degrees about the axis toward you"
 msgstr "나를 향하는 축 기준 각도"
 
-#: crates/desk-ui/src/model_pane.rs:71 crates/desk-ui/src/object_bar.rs:129
+#: crates/desk-ui/src/model_pane.rs:72 crates/desk-ui/src/object_bar.rs:129
 msgid "_Reset"
 msgstr "재설정(_R)"
 
-#: crates/desk-ui/src/model_pane.rs:77 crates/desk-ui/src/undo_names.rs:111
+#: crates/desk-ui/src/model_pane.rs:78 crates/desk-ui/src/undo_names.rs:111
 msgid "Reset Rotation"
 msgstr "회전 재설정"
 
-#: crates/desk-ui/src/model_pane.rs:78
+#: crates/desk-ui/src/model_pane.rs:79
 msgid "Or drag the handle in the middle to turn it"
 msgstr "또는 가운데 손잡이를 끌어 돌리세요"
 
-#: crates/desk-ui/src/model_pane.rs:90
+#: crates/desk-ui/src/model_pane.rs:91
 msgid "Animation"
 msgstr "애니메이션"
 
-#: crates/desk-ui/src/model_pane.rs:91
+#: crates/desk-ui/src/model_pane.rs:92
 msgid "Plays how the object moves, over and over"
 msgstr "개체가 움직이는 모습을 반복해서 재생합니다"
 
-#: crates/desk-ui/src/model_pane.rs:99
+#: crates/desk-ui/src/model_pane.rs:100
 msgid "Says what it shows, for those who cannot see it"
 msgstr "볼 수 없는 사람에게 무엇을 보여 주는지 알려 줍니다"
 
-#: crates/desk-ui/src/model_pane.rs:199
+#: crates/desk-ui/src/model_pane.rs:204
 msgid "_Pause"
 msgstr "일시 정지(_P)"
 
@@ -7596,93 +7596,93 @@ msgstr "열 때 암호 요구(_P)"
 msgid "The file opens only with this password, which cannot be recovered"
 msgstr "이 암호로만 파일을 열 수 있으며, 암호는 복구할 수 없습니다"
 
-#: crates/desk-ui/src/picture_pane.rs:76 crates/desk-ui/src/window.rs:4483
+#: crates/desk-ui/src/picture_pane.rs:78 crates/desk-ui/src/window.rs:4483
 #: crates/desk-ui/src/window.rs:4484
 msgid "Edit"
 msgstr "편집"
 
-#: crates/desk-ui/src/picture_pane.rs:76 crates/desk-ui/src/undo_names.rs:210
+#: crates/desk-ui/src/picture_pane.rs:78 crates/desk-ui/src/undo_names.rs:210
 msgid "Edit Mask"
 msgstr "마스크 편집"
 
-#: crates/desk-ui/src/picture_pane.rs:77
+#: crates/desk-ui/src/picture_pane.rs:79
 msgid "Shows only a part of the picture"
 msgstr "그림의 일부만 보입니다"
 
-#: crates/desk-ui/src/picture_pane.rs:81
+#: crates/desk-ui/src/picture_pane.rs:83
 msgid "Rounded Rectangle"
 msgstr "둥근 직사각형"
 
-#: crates/desk-ui/src/picture_pane.rs:82
+#: crates/desk-ui/src/picture_pane.rs:84
 msgid "Oval"
 msgstr "타원"
 
-#: crates/desk-ui/src/picture_pane.rs:84
+#: crates/desk-ui/src/picture_pane.rs:86
 msgid "Right Triangle"
 msgstr "직각 삼각형"
 
-#: crates/desk-ui/src/picture_pane.rs:87
+#: crates/desk-ui/src/picture_pane.rs:89
 msgid "Double Arrow"
 msgstr "양방향 화살표"
 
-#: crates/desk-ui/src/picture_pane.rs:88
+#: crates/desk-ui/src/picture_pane.rs:90
 msgid "Star"
 msgstr "별"
 
-#: crates/desk-ui/src/picture_pane.rs:89
+#: crates/desk-ui/src/picture_pane.rs:91
 msgid "Polygon"
 msgstr "다각형"
 
-#: crates/desk-ui/src/picture_pane.rs:90
+#: crates/desk-ui/src/picture_pane.rs:92
 msgid "Quote Bubble"
 msgstr "말풍선"
 
-#: crates/desk-ui/src/picture_pane.rs:91
+#: crates/desk-ui/src/picture_pane.rs:93
 msgid "Callout"
 msgstr "설명선"
 
-#: crates/desk-ui/src/picture_pane.rs:93
+#: crates/desk-ui/src/picture_pane.rs:95
 msgid "Other Shape"
 msgstr "다른 도형"
 
-#: crates/desk-ui/src/picture_pane.rs:97
+#: crates/desk-ui/src/picture_pane.rs:99
 msgid "Mask Shape"
 msgstr "마스크 도형"
 
-#: crates/desk-ui/src/picture_pane.rs:100 crates/desk-ui/src/undo_names.rs:130
+#: crates/desk-ui/src/picture_pane.rs:102 crates/desk-ui/src/undo_names.rs:130
 msgid "Instant Alpha"
 msgstr "즉석 알파"
 
-#: crates/desk-ui/src/picture_pane.rs:100
+#: crates/desk-ui/src/picture_pane.rs:102
 msgid "Take Out a Color"
 msgstr "색상 빼기"
 
-#: crates/desk-ui/src/picture_pane.rs:105
+#: crates/desk-ui/src/picture_pane.rs:107
 msgid "Adjust Image…"
 msgstr "이미지 조정…"
 
-#: crates/desk-ui/src/picture_pane.rs:111
+#: crates/desk-ui/src/picture_pane.rs:113
 msgid "Says what the picture shows, for those who cannot see it"
 msgstr "볼 수 없는 사람에게 그림이 무엇을 보여 주는지 알려 줍니다"
 
-#: crates/desk-ui/src/picture_pane.rs:114 crates/desk-ui/src/reduce.rs:500
+#: crates/desk-ui/src/picture_pane.rs:116 crates/desk-ui/src/reduce.rs:500
 #: crates/desk-ui/src/undo_names.rs:244 crates/desk-ui/src/window.rs:2502
 msgid "Reduce File Size"
 msgstr "파일 크기 줄이기"
 
-#: crates/desk-ui/src/picture_pane.rs:115
+#: crates/desk-ui/src/picture_pane.rs:117
 msgid "Removes what the mask hides"
 msgstr "마스크가 가리는 부분을 없앱니다"
 
-#: crates/desk-ui/src/picture_pane.rs:117
+#: crates/desk-ui/src/picture_pane.rs:119
 msgid "Keeps only the part of the picture that shows, at the size it is shown"
 msgstr "보이는 그림 부분만 보이는 크기로 보관합니다"
 
-#: crates/desk-ui/src/picture_pane.rs:124
+#: crates/desk-ui/src/picture_pane.rs:126
 msgid "Mask and Transparency"
 msgstr "마스크 및 투명도"
 
-#: crates/desk-ui/src/picture_pane.rs:142
+#: crates/desk-ui/src/picture_pane.rs:144
 msgid "File Size"
 msgstr "파일 크기"
 
@@ -8391,37 +8391,37 @@ msgstr "파일 크기를 줄이는 중…"
 msgid "Replace…"
 msgstr "바꾸기…"
 
-#: crates/desk-ui/src/replace_file.rs:39 crates/desk-ui/src/replace_file.rs:49
+#: crates/desk-ui/src/replace_file.rs:29
 msgid "Another file, in the same place"
 msgstr "같은 위치에 다른 파일"
 
-#: crates/desk-ui/src/replace_file.rs:79
+#: crates/desk-ui/src/replace_file.rs:89
 msgid "Replace the Image"
 msgstr "이미지 바꾸기"
 
-#: crates/desk-ui/src/replace_file.rs:80
+#: crates/desk-ui/src/replace_file.rs:90
 msgid "Replace the Movie or Sound"
 msgstr "동영상 또는 소리 바꾸기"
 
-#: crates/desk-ui/src/replace_file.rs:81
+#: crates/desk-ui/src/replace_file.rs:91
 msgid "Replace the 3D Object"
 msgstr "3D 개체 바꾸기"
 
-#: crates/desk-ui/src/replace_file.rs:105 crates/desk-ui/src/window.rs:1607
+#: crates/desk-ui/src/replace_file.rs:115 crates/desk-ui/src/window.rs:1607
 #: crates/desk-ui/src/window/objects.rs:314
 #: crates/desk-ui/src/window/objects.rs:347
 msgid "Cannot open {name}"
 msgstr "{name}을(를) 열 수 없음"
 
-#: crates/desk-ui/src/replace_file.rs:107
+#: crates/desk-ui/src/replace_file.rs:117
 msgid "The file is not an image that Desk can read."
 msgstr "Desk에서 읽을 수 있는 이미지가 아닙니다."
 
-#: crates/desk-ui/src/replace_file.rs:108
+#: crates/desk-ui/src/replace_file.rs:118
 msgid "The file is not a movie or sound that Desk can read."
 msgstr "Desk에서 읽을 수 있는 동영상이나 소리가 아닙니다."
 
-#: crates/desk-ui/src/replace_file.rs:109
+#: crates/desk-ui/src/replace_file.rs:119
 #: crates/desk-ui/src/window/objects.rs:320
 msgid "The file is not a 3D object that Desk can read."
 msgstr "Desk에서 읽을 수 있는 3D 개체가 아닙니다."

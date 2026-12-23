@@ -678,17 +678,17 @@ msgid "Levels"
 msgstr "Ravni"
 
 #: crates/desk-ui/src/adjust_dialog.rs:186
-#: crates/desk-ui/src/picture_pane.rs:132
+#: crates/desk-ui/src/picture_pane.rs:134
 msgid "Adjustments"
 msgstr "Prilagoditve"
 
 #: crates/desk-ui/src/adjust_dialog.rs:192
-#: crates/desk-ui/src/picture_pane.rs:106 crates/desk-ui/src/undo_names.rs:247
+#: crates/desk-ui/src/picture_pane.rs:108 crates/desk-ui/src/undo_names.rs:247
 msgid "Reset Image"
 msgstr "Ponastavi sliko"
 
 #: crates/desk-ui/src/adjust_dialog.rs:194
-#: crates/desk-ui/src/picture_pane.rs:104 crates/desk-ui/src/undo_names.rs:213
+#: crates/desk-ui/src/picture_pane.rs:106 crates/desk-ui/src/undo_names.rs:213
 msgid "Enhance"
 msgstr "Izboljšaj"
 
@@ -790,19 +790,19 @@ msgstr "Začetek Y"
 msgid "Constrain Proportions"
 msgstr "Ohrani razmerje"
 
-#: crates/desk-ui/src/arrange_pane.rs:303 crates/desk-ui/src/compact.rs:254
-#: crates/desk-ui/src/compact.rs:546 crates/desk-ui/src/fill_rows.rs:86
+#: crates/desk-ui/src/arrange_pane.rs:303 crates/desk-ui/src/compact.rs:256
+#: crates/desk-ui/src/compact.rs:548 crates/desk-ui/src/fill_rows.rs:86
 #: crates/desk-ui/src/object_styles_pane.rs:314 crates/desk-ui/src/ready.rs:590
 #: crates/desk-ui/src/rows.rs:79
 msgid "Different Values"
 msgstr "Različne vrednosti"
 
-#: crates/desk-ui/src/arrange_pane.rs:303 crates/desk-ui/src/compact.rs:648
+#: crates/desk-ui/src/arrange_pane.rs:303 crates/desk-ui/src/compact.rs:650
 #: crates/desk-ui/src/export.rs:83
 msgid "Off"
 msgstr "Izključeno"
 
-#: crates/desk-ui/src/arrange_pane.rs:303 crates/desk-ui/src/compact.rs:648
+#: crates/desk-ui/src/arrange_pane.rs:303 crates/desk-ui/src/compact.rs:650
 #: crates/desk-ui/src/export.rs:82 crates/desk-ui/src/review_bar.rs:146
 msgid "On"
 msgstr "Vključeno"
@@ -1067,25 +1067,25 @@ msgid "Blue Square"
 msgstr "Modri kvadrat"
 
 #: crates/desk-ui/src/bullet_pictures.rs:44
-#: crates/desk-ui/src/picture_pane.rs:86 crates/desk-ui/src/ready.rs:655
+#: crates/desk-ui/src/picture_pane.rs:88 crates/desk-ui/src/ready.rs:655
 msgid "Arrow"
 msgstr "Puščica"
 
-#: crates/desk-ui/src/bullet_pictures.rs:283
+#: crates/desk-ui/src/bullet_pictures.rs:298
 msgid "3D Objects"
 msgstr "Predmeti 3D"
 
-#: crates/desk-ui/src/bullet_pictures.rs:292
+#: crates/desk-ui/src/bullet_pictures.rs:307
 #: crates/desk-ui/src/lists_pane.rs:515 crates/desk-ui/src/ready_fills.rs:167
 msgid "Images"
 msgstr "Slike"
 
-#: crates/desk-ui/src/bullet_pictures.rs:297
-#: crates/desk-ui/src/replace_file.rs:63
+#: crates/desk-ui/src/bullet_pictures.rs:312
+#: crates/desk-ui/src/replace_file.rs:73
 msgid "Movies and Sounds"
 msgstr "Filmi in zvoki"
 
-#: crates/desk-ui/src/bullet_pictures.rs:303
+#: crates/desk-ui/src/bullet_pictures.rs:318
 msgid "Images, Movies, Sounds and 3D Objects"
 msgstr "Slike, filmi, zvoki in predmeti 3D"
 
@@ -1127,7 +1127,7 @@ msgstr "Izbriši"
 
 #: crates/desk-ui/src/captured_pages.rs:78 crates/desk-ui/src/export.rs:200
 #: crates/desk-ui/src/lib.rs:214 crates/desk-ui/src/page_templates.rs:106
-#: crates/desk-ui/src/replace_file.rs:112
+#: crates/desk-ui/src/replace_file.rs:122
 #: crates/desk-ui/src/styles_drawer.rs:560 crates/desk-ui/src/window.rs:2587
 #: crates/desk-ui/src/window.rs:3815 crates/desk-ui/src/window.rs:5784
 #: crates/desk-ui/src/window/format_actions.rs:452
@@ -1351,7 +1351,7 @@ msgstr "Teksture"
 #: crates/desk-ui/src/format_pane.rs:284 crates/desk-ui/src/format_pane.rs:291
 #: crates/desk-ui/src/graphic_pane.rs:201 crates/desk-ui/src/links_pane.rs:375
 #: crates/desk-ui/src/lists_pane.rs:59 crates/desk-ui/src/mail_merge.rs:153
-#: crates/desk-ui/src/media_pane.rs:97
+#: crates/desk-ui/src/media_pane.rs:100
 #: crates/desk-ui/src/page_templates_pane.rs:29
 #: crates/desk-ui/src/page_templates_pane.rs:126
 #: crates/desk-ui/src/ready.rs:654 crates/desk-ui/src/styles_drawer.rs:868
@@ -1472,7 +1472,7 @@ msgstr "Razmik med palicami"
 #: crates/desk-ui/src/graphic_pane.rs:241
 #: crates/desk-ui/src/graphic_pane.rs:247
 #: crates/desk-ui/src/graphic_pane.rs:249 crates/desk-ui/src/lists_pane.rs:261
-#: crates/desk-ui/src/media_pane.rs:105
+#: crates/desk-ui/src/media_pane.rs:108
 msgid "Percent"
 msgstr "Odstotek"
 
@@ -1544,7 +1544,7 @@ msgstr "Oblika palic"
 msgid "Cylinder"
 msgstr "Valj"
 
-#: crates/desk-ui/src/chart_pane.rs:378 crates/desk-ui/src/picture_pane.rs:80
+#: crates/desk-ui/src/chart_pane.rs:378 crates/desk-ui/src/picture_pane.rs:82
 msgid "Rectangle"
 msgstr "Pravokotnik"
 
@@ -1796,7 +1796,7 @@ msgstr "Simbol podatkov"
 msgid "Circle"
 msgstr "Krog"
 
-#: crates/desk-ui/src/chart_pane.rs:574 crates/desk-ui/src/picture_pane.rs:83
+#: crates/desk-ui/src/chart_pane.rs:574 crates/desk-ui/src/picture_pane.rs:85
 msgid "Triangle"
 msgstr "Trikotnik"
 
@@ -1804,7 +1804,7 @@ msgstr "Trikotnik"
 msgid "Square"
 msgstr "Kvadrat"
 
-#: crates/desk-ui/src/chart_pane.rs:576 crates/desk-ui/src/picture_pane.rs:85
+#: crates/desk-ui/src/chart_pane.rs:576 crates/desk-ui/src/picture_pane.rs:87
 #: crates/desk-ui/src/ready.rs:657
 msgid "Diamond"
 msgstr "Romb"
@@ -4097,11 +4097,11 @@ msgstr ""
 msgid "Duration"
 msgstr "Trajanje"
 
-#: crates/desk-ui/src/drawing_pane.rs:61 crates/desk-ui/src/media_pane.rs:90
+#: crates/desk-ui/src/drawing_pane.rs:61 crates/desk-ui/src/media_pane.rs:93
 msgid "Seconds"
 msgstr "Sekunde"
 
-#: crates/desk-ui/src/drawing_pane.rs:65 crates/desk-ui/src/media_pane.rs:97
+#: crates/desk-ui/src/drawing_pane.rs:65 crates/desk-ui/src/media_pane.rs:100
 msgid "Loop"
 msgstr "Zanka"
 
@@ -4110,7 +4110,7 @@ msgid "Starts again when it ends"
 msgstr "Ko se konča, se začne znova"
 
 #: crates/desk-ui/src/drawing_pane.rs:70 crates/desk-ui/src/drawing_pane.rs:160
-#: crates/desk-ui/src/model_pane.rs:84 crates/desk-ui/src/model_pane.rs:199
+#: crates/desk-ui/src/model_pane.rs:85 crates/desk-ui/src/model_pane.rs:204
 msgid "_Play"
 msgstr "Pr_edvajaj"
 
@@ -5066,7 +5066,7 @@ msgstr "Polnilo"
 
 #: crates/desk-ui/src/fill_rows.rs:178 crates/desk-ui/src/formatting.rs:364
 #: crates/desk-ui/src/inspector.rs:112 crates/desk-ui/src/lists_pane.rs:243
-#: crates/desk-ui/src/picture_pane.rs:122
+#: crates/desk-ui/src/picture_pane.rs:124
 msgid "Image"
 msgstr "Slika"
 
@@ -6048,7 +6048,7 @@ msgstr "Film"
 msgid "Sound"
 msgstr "Zvok"
 
-#: crates/desk-ui/src/inspector.rs:126 crates/desk-ui/src/model_pane.rs:39
+#: crates/desk-ui/src/inspector.rs:126 crates/desk-ui/src/model_pane.rs:42
 msgid "3D Object"
 msgstr "Predmet 3D"
 
@@ -6825,7 +6825,7 @@ msgid "Bookmark in the Document"
 msgstr "Zaznamek v dokumentu"
 
 #: crates/desk-ui/src/links_pane.rs:486 crates/desk-ui/src/properties.rs:110
-#: crates/desk-ui/src/replace_file.rs:38 crates/desk-ui/src/replace_file.rs:48
+#: crates/desk-ui/src/replace_file.rs:39 crates/desk-ui/src/replace_file.rs:48
 msgid "File"
 msgstr "Datoteka"
 
@@ -7121,140 +7121,140 @@ msgstr "Brskalnik medijev"
 msgid "Add a Folder"
 msgstr "Dodaj mapo"
 
-#: crates/desk-ui/src/media_pane.rs:94
+#: crates/desk-ui/src/media_pane.rs:97
 msgid "Start"
 msgstr "Začetek"
 
-#: crates/desk-ui/src/media_pane.rs:95
+#: crates/desk-ui/src/media_pane.rs:98
 msgid "Stop"
 msgstr "Konec"
 
-#: crates/desk-ui/src/media_pane.rs:96 crates/desk-ui/src/undo_names.rs:243
+#: crates/desk-ui/src/media_pane.rs:99 crates/desk-ui/src/undo_names.rs:243
 msgid "Poster Frame"
 msgstr "Naslovna sličica"
 
-#: crates/desk-ui/src/media_pane.rs:97
+#: crates/desk-ui/src/media_pane.rs:100
 msgid "Loop Back and Forth"
 msgstr "Zanka naprej in nazaj"
 
-#: crates/desk-ui/src/media_pane.rs:100
+#: crates/desk-ui/src/media_pane.rs:103
 msgid "Repeat"
 msgstr "Ponavljaj"
 
-#: crates/desk-ui/src/media_pane.rs:104
+#: crates/desk-ui/src/media_pane.rs:107
 msgid "Volume"
 msgstr "Glasnost"
 
-#: crates/desk-ui/src/media_pane.rs:108 crates/desk-ui/src/media_pane.rs:112
+#: crates/desk-ui/src/media_pane.rs:111 crates/desk-ui/src/media_pane.rs:115
 #: crates/desk-ui/src/window.rs:4464 crates/desk-ui/src/window/slides.rs:309
 #: crates/desk-ui/src/window/slides.rs:312
 msgid "Play"
 msgstr "Predvajaj"
 
-#: crates/desk-ui/src/media_pane.rs:114
+#: crates/desk-ui/src/media_pane.rs:117
 msgid "Movie and Sound"
 msgstr "Film in zvok"
 
-#: crates/desk-ui/src/media_pane.rs:136 crates/desk-ui/src/model_pane.rs:97
-#: crates/desk-ui/src/picture_pane.rs:109
-#: crates/desk-ui/src/picture_pane.rs:141 crates/desk-ui/src/undo_names.rs:43
+#: crates/desk-ui/src/media_pane.rs:137 crates/desk-ui/src/model_pane.rs:98
+#: crates/desk-ui/src/picture_pane.rs:111
+#: crates/desk-ui/src/picture_pane.rs:143 crates/desk-ui/src/undo_names.rs:43
 msgid "Description"
 msgstr "Opis"
 
-#: crates/desk-ui/src/media_pane.rs:139
+#: crates/desk-ui/src/media_pane.rs:140
 msgid "Says what it shows or plays, for those who cannot see or hear it"
 msgstr ""
 "Pove, kaj prikazuje ali predvaja, za tiste, ki tega ne vidijo ali ne slišijo"
 
-#: crates/desk-ui/src/media_pane.rs:143 crates/desk-ui/src/picture_pane.rs:114
+#: crates/desk-ui/src/media_pane.rs:144 crates/desk-ui/src/picture_pane.rs:116
 msgid "Reduce"
 msgstr "Skrajšaj"
 
-#: crates/desk-ui/src/media_pane.rs:147 crates/desk-ui/src/undo_names.rs:245
+#: crates/desk-ui/src/media_pane.rs:148 crates/desk-ui/src/undo_names.rs:245
 msgid "Reduce Media"
 msgstr "Skrajšaj medije"
 
-#: crates/desk-ui/src/media_pane.rs:148 crates/desk-ui/src/media_pane.rs:376
+#: crates/desk-ui/src/media_pane.rs:149 crates/desk-ui/src/media_pane.rs:381
 msgid "Removes the parts outside the start and stop"
 msgstr "Odstrani dele zunaj začetka in konca"
 
-#: crates/desk-ui/src/media_pane.rs:154
+#: crates/desk-ui/src/media_pane.rs:155
 msgid "Optimize"
 msgstr "Optimiziraj"
 
-#: crates/desk-ui/src/media_pane.rs:158
+#: crates/desk-ui/src/media_pane.rs:159
 msgid "Optimize for Phones and Tablets"
 msgstr "Optimiziraj za telefone in tablice"
 
-#: crates/desk-ui/src/media_pane.rs:159 crates/desk-ui/src/media_pane.rs:381
+#: crates/desk-ui/src/media_pane.rs:160 crates/desk-ui/src/media_pane.rs:386
 msgid "Makes the file smaller, in a format they play"
 msgstr "Zmanjša datoteko, v obliki, ki jo predvajajo"
 
-#: crates/desk-ui/src/media_pane.rs:285
+#: crates/desk-ui/src/media_pane.rs:287
 msgid "This file cannot be reduced"
 msgstr "Te datoteke ni mogoče skrajšati"
 
-#: crates/desk-ui/src/media_pane.rs:298
+#: crates/desk-ui/src/media_pane.rs:300
 msgid "Optimizing…"
 msgstr "Optimiziranje …"
 
-#: crates/desk-ui/src/media_pane.rs:306
+#: crates/desk-ui/src/media_pane.rs:308
 msgid "Optimized"
 msgstr "Optimizirano"
 
-#: crates/desk-ui/src/media_pane.rs:308
+#: crates/desk-ui/src/media_pane.rs:310
 msgid "It cannot be made smaller"
 msgstr "Ni je mogoče zmanjšati"
 
-#: crates/desk-ui/src/model_pane.rs:45
+#: crates/desk-ui/src/model_pane.rs:46
 msgid "Turn"
 msgstr "Zasuk"
 
-#: crates/desk-ui/src/model_pane.rs:48
+#: crates/desk-ui/src/model_pane.rs:49
 msgid "Degrees about the vertical axis"
 msgstr "Stopinje okoli navpične osi"
 
-#: crates/desk-ui/src/model_pane.rs:54
+#: crates/desk-ui/src/model_pane.rs:55
 msgid "Tip"
 msgstr "Nagib"
 
-#: crates/desk-ui/src/model_pane.rs:57
+#: crates/desk-ui/src/model_pane.rs:58
 msgid "Degrees about the horizontal axis"
 msgstr "Stopinje okoli vodoravne osi"
 
-#: crates/desk-ui/src/model_pane.rs:63
+#: crates/desk-ui/src/model_pane.rs:64
 msgid "Roll"
 msgstr "Kotaljenje"
 
-#: crates/desk-ui/src/model_pane.rs:66
+#: crates/desk-ui/src/model_pane.rs:67
 msgid "Degrees about the axis toward you"
 msgstr "Stopinje okoli osi proti vam"
 
-#: crates/desk-ui/src/model_pane.rs:71 crates/desk-ui/src/object_bar.rs:129
+#: crates/desk-ui/src/model_pane.rs:72 crates/desk-ui/src/object_bar.rs:129
 msgid "_Reset"
 msgstr "_Ponastavi"
 
-#: crates/desk-ui/src/model_pane.rs:77 crates/desk-ui/src/undo_names.rs:111
+#: crates/desk-ui/src/model_pane.rs:78 crates/desk-ui/src/undo_names.rs:111
 msgid "Reset Rotation"
 msgstr "Ponastavi vrtenje"
 
-#: crates/desk-ui/src/model_pane.rs:78
+#: crates/desk-ui/src/model_pane.rs:79
 msgid "Or drag the handle in the middle to turn it"
 msgstr "Ali povlecite ročico na sredini, da ga zasučete"
 
-#: crates/desk-ui/src/model_pane.rs:90
+#: crates/desk-ui/src/model_pane.rs:91
 msgid "Animation"
 msgstr "Animacija"
 
-#: crates/desk-ui/src/model_pane.rs:91
+#: crates/desk-ui/src/model_pane.rs:92
 msgid "Plays how the object moves, over and over"
 msgstr "Predvaja, kako se predmet giblje, vedno znova"
 
-#: crates/desk-ui/src/model_pane.rs:99
+#: crates/desk-ui/src/model_pane.rs:100
 msgid "Says what it shows, for those who cannot see it"
 msgstr "Pove, kaj prikazuje, za tiste, ki tega ne vidijo"
 
-#: crates/desk-ui/src/model_pane.rs:199
+#: crates/desk-ui/src/model_pane.rs:204
 msgid "_Pause"
 msgstr "_Premor"
 
@@ -7643,93 +7643,93 @@ msgstr "Zahtevaj _geslo za odpiranje"
 msgid "The file opens only with this password, which cannot be recovered"
 msgstr "Datoteka se odpre le s tem geslom, ki ga ni mogoče obnoviti"
 
-#: crates/desk-ui/src/picture_pane.rs:76 crates/desk-ui/src/window.rs:4483
+#: crates/desk-ui/src/picture_pane.rs:78 crates/desk-ui/src/window.rs:4483
 #: crates/desk-ui/src/window.rs:4484
 msgid "Edit"
 msgstr "Uredi"
 
-#: crates/desk-ui/src/picture_pane.rs:76 crates/desk-ui/src/undo_names.rs:210
+#: crates/desk-ui/src/picture_pane.rs:78 crates/desk-ui/src/undo_names.rs:210
 msgid "Edit Mask"
 msgstr "Uredi masko"
 
-#: crates/desk-ui/src/picture_pane.rs:77
+#: crates/desk-ui/src/picture_pane.rs:79
 msgid "Shows only a part of the picture"
 msgstr "Pokaže samo del slike"
 
-#: crates/desk-ui/src/picture_pane.rs:81
+#: crates/desk-ui/src/picture_pane.rs:83
 msgid "Rounded Rectangle"
 msgstr "Zaobljen pravokotnik"
 
-#: crates/desk-ui/src/picture_pane.rs:82
+#: crates/desk-ui/src/picture_pane.rs:84
 msgid "Oval"
 msgstr "Oval"
 
-#: crates/desk-ui/src/picture_pane.rs:84
+#: crates/desk-ui/src/picture_pane.rs:86
 msgid "Right Triangle"
 msgstr "Pravokotni trikotnik"
 
-#: crates/desk-ui/src/picture_pane.rs:87
+#: crates/desk-ui/src/picture_pane.rs:89
 msgid "Double Arrow"
 msgstr "Dvojna puščica"
 
-#: crates/desk-ui/src/picture_pane.rs:88
+#: crates/desk-ui/src/picture_pane.rs:90
 msgid "Star"
 msgstr "Zvezda"
 
-#: crates/desk-ui/src/picture_pane.rs:89
+#: crates/desk-ui/src/picture_pane.rs:91
 msgid "Polygon"
 msgstr "Mnogokotnik"
 
-#: crates/desk-ui/src/picture_pane.rs:90
+#: crates/desk-ui/src/picture_pane.rs:92
 msgid "Quote Bubble"
 msgstr "Oblaček za citat"
 
-#: crates/desk-ui/src/picture_pane.rs:91
+#: crates/desk-ui/src/picture_pane.rs:93
 msgid "Callout"
 msgstr "Pojasnilo"
 
-#: crates/desk-ui/src/picture_pane.rs:93
+#: crates/desk-ui/src/picture_pane.rs:95
 msgid "Other Shape"
 msgstr "Drug lik"
 
-#: crates/desk-ui/src/picture_pane.rs:97
+#: crates/desk-ui/src/picture_pane.rs:99
 msgid "Mask Shape"
 msgstr "Lik maske"
 
-#: crates/desk-ui/src/picture_pane.rs:100 crates/desk-ui/src/undo_names.rs:130
+#: crates/desk-ui/src/picture_pane.rs:102 crates/desk-ui/src/undo_names.rs:130
 msgid "Instant Alpha"
 msgstr "Takojšnja alfa"
 
-#: crates/desk-ui/src/picture_pane.rs:100
+#: crates/desk-ui/src/picture_pane.rs:102
 msgid "Take Out a Color"
 msgstr "Izloči barvo"
 
-#: crates/desk-ui/src/picture_pane.rs:105
+#: crates/desk-ui/src/picture_pane.rs:107
 msgid "Adjust Image…"
 msgstr "Prilagodi sliko …"
 
-#: crates/desk-ui/src/picture_pane.rs:111
+#: crates/desk-ui/src/picture_pane.rs:113
 msgid "Says what the picture shows, for those who cannot see it"
 msgstr "Pove, kaj slika prikazuje, za tiste, ki je ne vidijo"
 
-#: crates/desk-ui/src/picture_pane.rs:114 crates/desk-ui/src/reduce.rs:500
+#: crates/desk-ui/src/picture_pane.rs:116 crates/desk-ui/src/reduce.rs:500
 #: crates/desk-ui/src/undo_names.rs:244 crates/desk-ui/src/window.rs:2502
 msgid "Reduce File Size"
 msgstr "Zmanjšaj velikost datoteke"
 
-#: crates/desk-ui/src/picture_pane.rs:115
+#: crates/desk-ui/src/picture_pane.rs:117
 msgid "Removes what the mask hides"
 msgstr "Odstrani, kar maska skriva"
 
-#: crates/desk-ui/src/picture_pane.rs:117
+#: crates/desk-ui/src/picture_pane.rs:119
 msgid "Keeps only the part of the picture that shows, at the size it is shown"
 msgstr "Ohrani le del slike, ki je viden, v velikosti, v kateri je prikazan"
 
-#: crates/desk-ui/src/picture_pane.rs:124
+#: crates/desk-ui/src/picture_pane.rs:126
 msgid "Mask and Transparency"
 msgstr "Maska in prosojnost"
 
-#: crates/desk-ui/src/picture_pane.rs:142
+#: crates/desk-ui/src/picture_pane.rs:144
 msgid "File Size"
 msgstr "Velikost datoteke"
 
@@ -8443,37 +8443,37 @@ msgstr "Zmanjševanje velikosti datoteke…"
 msgid "Replace…"
 msgstr "Zamenjaj …"
 
-#: crates/desk-ui/src/replace_file.rs:39 crates/desk-ui/src/replace_file.rs:49
+#: crates/desk-ui/src/replace_file.rs:29
 msgid "Another file, in the same place"
 msgstr "Druga datoteka, na istem mestu"
 
-#: crates/desk-ui/src/replace_file.rs:79
+#: crates/desk-ui/src/replace_file.rs:89
 msgid "Replace the Image"
 msgstr "Zamenjaj sliko"
 
-#: crates/desk-ui/src/replace_file.rs:80
+#: crates/desk-ui/src/replace_file.rs:90
 msgid "Replace the Movie or Sound"
 msgstr "Zamenjaj film ali zvok"
 
-#: crates/desk-ui/src/replace_file.rs:81
+#: crates/desk-ui/src/replace_file.rs:91
 msgid "Replace the 3D Object"
 msgstr "Zamenjaj predmet 3D"
 
-#: crates/desk-ui/src/replace_file.rs:105 crates/desk-ui/src/window.rs:1607
+#: crates/desk-ui/src/replace_file.rs:115 crates/desk-ui/src/window.rs:1607
 #: crates/desk-ui/src/window/objects.rs:314
 #: crates/desk-ui/src/window/objects.rs:347
 msgid "Cannot open {name}"
 msgstr "{name} ni mogoče odpreti"
 
-#: crates/desk-ui/src/replace_file.rs:107
+#: crates/desk-ui/src/replace_file.rs:117
 msgid "The file is not an image that Desk can read."
 msgstr "Datoteka ni slika, ki jo Desk zna prebrati."
 
-#: crates/desk-ui/src/replace_file.rs:108
+#: crates/desk-ui/src/replace_file.rs:118
 msgid "The file is not a movie or sound that Desk can read."
 msgstr "Datoteka ni film ali zvok, ki ga Desk zna prebrati."
 
-#: crates/desk-ui/src/replace_file.rs:109
+#: crates/desk-ui/src/replace_file.rs:119
 #: crates/desk-ui/src/window/objects.rs:320
 msgid "The file is not a 3D object that Desk can read."
 msgstr "Datoteka ni predmet 3D, ki ga Desk zna prebrati."

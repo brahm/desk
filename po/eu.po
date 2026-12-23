@@ -675,17 +675,17 @@ msgid "Levels"
 msgstr "Mailak"
 
 #: crates/desk-ui/src/adjust_dialog.rs:186
-#: crates/desk-ui/src/picture_pane.rs:132
+#: crates/desk-ui/src/picture_pane.rs:134
 msgid "Adjustments"
 msgstr "Doikuntzak"
 
 #: crates/desk-ui/src/adjust_dialog.rs:192
-#: crates/desk-ui/src/picture_pane.rs:106 crates/desk-ui/src/undo_names.rs:247
+#: crates/desk-ui/src/picture_pane.rs:108 crates/desk-ui/src/undo_names.rs:247
 msgid "Reset Image"
 msgstr "Berrezarri irudia"
 
 #: crates/desk-ui/src/adjust_dialog.rs:194
-#: crates/desk-ui/src/picture_pane.rs:104 crates/desk-ui/src/undo_names.rs:213
+#: crates/desk-ui/src/picture_pane.rs:106 crates/desk-ui/src/undo_names.rs:213
 msgid "Enhance"
 msgstr "Hobetu"
 
@@ -787,19 +787,19 @@ msgstr "Hasierako Y"
 msgid "Constrain Proportions"
 msgstr "Mantendu proportzioak"
 
-#: crates/desk-ui/src/arrange_pane.rs:303 crates/desk-ui/src/compact.rs:254
-#: crates/desk-ui/src/compact.rs:546 crates/desk-ui/src/fill_rows.rs:86
+#: crates/desk-ui/src/arrange_pane.rs:303 crates/desk-ui/src/compact.rs:256
+#: crates/desk-ui/src/compact.rs:548 crates/desk-ui/src/fill_rows.rs:86
 #: crates/desk-ui/src/object_styles_pane.rs:314 crates/desk-ui/src/ready.rs:590
 #: crates/desk-ui/src/rows.rs:79
 msgid "Different Values"
 msgstr "Balio desberdinak"
 
-#: crates/desk-ui/src/arrange_pane.rs:303 crates/desk-ui/src/compact.rs:648
+#: crates/desk-ui/src/arrange_pane.rs:303 crates/desk-ui/src/compact.rs:650
 #: crates/desk-ui/src/export.rs:83
 msgid "Off"
 msgstr "Desaktibatuta"
 
-#: crates/desk-ui/src/arrange_pane.rs:303 crates/desk-ui/src/compact.rs:648
+#: crates/desk-ui/src/arrange_pane.rs:303 crates/desk-ui/src/compact.rs:650
 #: crates/desk-ui/src/export.rs:82 crates/desk-ui/src/review_bar.rs:146
 msgid "On"
 msgstr "Aktibatuta"
@@ -1065,25 +1065,25 @@ msgid "Blue Square"
 msgstr "Lauki urdina"
 
 #: crates/desk-ui/src/bullet_pictures.rs:44
-#: crates/desk-ui/src/picture_pane.rs:86 crates/desk-ui/src/ready.rs:655
+#: crates/desk-ui/src/picture_pane.rs:88 crates/desk-ui/src/ready.rs:655
 msgid "Arrow"
 msgstr "Gezia"
 
-#: crates/desk-ui/src/bullet_pictures.rs:283
+#: crates/desk-ui/src/bullet_pictures.rs:298
 msgid "3D Objects"
 msgstr "3D objektuak"
 
-#: crates/desk-ui/src/bullet_pictures.rs:292
+#: crates/desk-ui/src/bullet_pictures.rs:307
 #: crates/desk-ui/src/lists_pane.rs:515 crates/desk-ui/src/ready_fills.rs:167
 msgid "Images"
 msgstr "Irudiak"
 
-#: crates/desk-ui/src/bullet_pictures.rs:297
-#: crates/desk-ui/src/replace_file.rs:63
+#: crates/desk-ui/src/bullet_pictures.rs:312
+#: crates/desk-ui/src/replace_file.rs:73
 msgid "Movies and Sounds"
 msgstr "Filmak eta soinuak"
 
-#: crates/desk-ui/src/bullet_pictures.rs:303
+#: crates/desk-ui/src/bullet_pictures.rs:318
 msgid "Images, Movies, Sounds and 3D Objects"
 msgstr "Irudiak, filmak, soinuak eta 3D objektuak"
 
@@ -1126,7 +1126,7 @@ msgstr "Ezabatu"
 
 #: crates/desk-ui/src/captured_pages.rs:78 crates/desk-ui/src/export.rs:200
 #: crates/desk-ui/src/lib.rs:214 crates/desk-ui/src/page_templates.rs:106
-#: crates/desk-ui/src/replace_file.rs:112
+#: crates/desk-ui/src/replace_file.rs:122
 #: crates/desk-ui/src/styles_drawer.rs:560 crates/desk-ui/src/window.rs:2587
 #: crates/desk-ui/src/window.rs:3815 crates/desk-ui/src/window.rs:5784
 #: crates/desk-ui/src/window/format_actions.rs:452
@@ -1348,7 +1348,7 @@ msgstr "Testurak"
 #: crates/desk-ui/src/format_pane.rs:284 crates/desk-ui/src/format_pane.rs:291
 #: crates/desk-ui/src/graphic_pane.rs:201 crates/desk-ui/src/links_pane.rs:375
 #: crates/desk-ui/src/lists_pane.rs:59 crates/desk-ui/src/mail_merge.rs:153
-#: crates/desk-ui/src/media_pane.rs:97
+#: crates/desk-ui/src/media_pane.rs:100
 #: crates/desk-ui/src/page_templates_pane.rs:29
 #: crates/desk-ui/src/page_templates_pane.rs:126
 #: crates/desk-ui/src/ready.rs:654 crates/desk-ui/src/styles_drawer.rs:868
@@ -1469,7 +1469,7 @@ msgstr "Barren arteko tartea"
 #: crates/desk-ui/src/graphic_pane.rs:241
 #: crates/desk-ui/src/graphic_pane.rs:247
 #: crates/desk-ui/src/graphic_pane.rs:249 crates/desk-ui/src/lists_pane.rs:261
-#: crates/desk-ui/src/media_pane.rs:105
+#: crates/desk-ui/src/media_pane.rs:108
 msgid "Percent"
 msgstr "Ehunekoa"
 
@@ -1541,7 +1541,7 @@ msgstr "Barren forma"
 msgid "Cylinder"
 msgstr "Zilindroa"
 
-#: crates/desk-ui/src/chart_pane.rs:378 crates/desk-ui/src/picture_pane.rs:80
+#: crates/desk-ui/src/chart_pane.rs:378 crates/desk-ui/src/picture_pane.rs:82
 msgid "Rectangle"
 msgstr "Laukizuzena"
 
@@ -1793,7 +1793,7 @@ msgstr "Datu-ikurra"
 msgid "Circle"
 msgstr "Zirkulua"
 
-#: crates/desk-ui/src/chart_pane.rs:574 crates/desk-ui/src/picture_pane.rs:83
+#: crates/desk-ui/src/chart_pane.rs:574 crates/desk-ui/src/picture_pane.rs:85
 msgid "Triangle"
 msgstr "Triangelua"
 
@@ -1801,7 +1801,7 @@ msgstr "Triangelua"
 msgid "Square"
 msgstr "Karratua"
 
-#: crates/desk-ui/src/chart_pane.rs:576 crates/desk-ui/src/picture_pane.rs:85
+#: crates/desk-ui/src/chart_pane.rs:576 crates/desk-ui/src/picture_pane.rs:87
 #: crates/desk-ui/src/ready.rs:657
 msgid "Diamond"
 msgstr "Erronboa"
@@ -4083,11 +4083,11 @@ msgstr "Haren lerroak berriro marrazten dira, marraztu ziren ordenan"
 msgid "Duration"
 msgstr "Iraupena"
 
-#: crates/desk-ui/src/drawing_pane.rs:61 crates/desk-ui/src/media_pane.rs:90
+#: crates/desk-ui/src/drawing_pane.rs:61 crates/desk-ui/src/media_pane.rs:93
 msgid "Seconds"
 msgstr "Segundoak"
 
-#: crates/desk-ui/src/drawing_pane.rs:65 crates/desk-ui/src/media_pane.rs:97
+#: crates/desk-ui/src/drawing_pane.rs:65 crates/desk-ui/src/media_pane.rs:100
 msgid "Loop"
 msgstr "Begizta"
 
@@ -4096,7 +4096,7 @@ msgid "Starts again when it ends"
 msgstr "Amaitzean berriro hasten da"
 
 #: crates/desk-ui/src/drawing_pane.rs:70 crates/desk-ui/src/drawing_pane.rs:160
-#: crates/desk-ui/src/model_pane.rs:84 crates/desk-ui/src/model_pane.rs:199
+#: crates/desk-ui/src/model_pane.rs:85 crates/desk-ui/src/model_pane.rs:204
 msgid "_Play"
 msgstr "_Erreproduzitu"
 
@@ -5054,7 +5054,7 @@ msgstr "Betegarria"
 
 #: crates/desk-ui/src/fill_rows.rs:178 crates/desk-ui/src/formatting.rs:364
 #: crates/desk-ui/src/inspector.rs:112 crates/desk-ui/src/lists_pane.rs:243
-#: crates/desk-ui/src/picture_pane.rs:122
+#: crates/desk-ui/src/picture_pane.rs:124
 msgid "Image"
 msgstr "Irudia"
 
@@ -6031,7 +6031,7 @@ msgstr "Filma"
 msgid "Sound"
 msgstr "Soinua"
 
-#: crates/desk-ui/src/inspector.rs:126 crates/desk-ui/src/model_pane.rs:39
+#: crates/desk-ui/src/inspector.rs:126 crates/desk-ui/src/model_pane.rs:42
 msgid "3D Object"
 msgstr "3D objektua"
 
@@ -6809,7 +6809,7 @@ msgid "Bookmark in the Document"
 msgstr "Dokumentuko laster-marka"
 
 #: crates/desk-ui/src/links_pane.rs:486 crates/desk-ui/src/properties.rs:110
-#: crates/desk-ui/src/replace_file.rs:38 crates/desk-ui/src/replace_file.rs:48
+#: crates/desk-ui/src/replace_file.rs:39 crates/desk-ui/src/replace_file.rs:48
 msgid "File"
 msgstr "Fitxategia"
 
@@ -7107,141 +7107,141 @@ msgstr "Multimedia-arakatzailea"
 msgid "Add a Folder"
 msgstr "Gehitu karpeta bat"
 
-#: crates/desk-ui/src/media_pane.rs:94
+#: crates/desk-ui/src/media_pane.rs:97
 msgid "Start"
 msgstr "Hasiera"
 
-#: crates/desk-ui/src/media_pane.rs:95
+#: crates/desk-ui/src/media_pane.rs:98
 msgid "Stop"
 msgstr "Amaiera"
 
-#: crates/desk-ui/src/media_pane.rs:96 crates/desk-ui/src/undo_names.rs:243
+#: crates/desk-ui/src/media_pane.rs:99 crates/desk-ui/src/undo_names.rs:243
 msgid "Poster Frame"
 msgstr "Azaleko fotograma"
 
-#: crates/desk-ui/src/media_pane.rs:97
+#: crates/desk-ui/src/media_pane.rs:100
 msgid "Loop Back and Forth"
 msgstr "Begizta joan-etorrian"
 
-#: crates/desk-ui/src/media_pane.rs:100
+#: crates/desk-ui/src/media_pane.rs:103
 msgid "Repeat"
 msgstr "Errepikatu"
 
-#: crates/desk-ui/src/media_pane.rs:104
+#: crates/desk-ui/src/media_pane.rs:107
 msgid "Volume"
 msgstr "Bolumena"
 
-#: crates/desk-ui/src/media_pane.rs:108 crates/desk-ui/src/media_pane.rs:112
+#: crates/desk-ui/src/media_pane.rs:111 crates/desk-ui/src/media_pane.rs:115
 #: crates/desk-ui/src/window.rs:4464 crates/desk-ui/src/window/slides.rs:309
 #: crates/desk-ui/src/window/slides.rs:312
 msgid "Play"
 msgstr "Erreproduzitu"
 
-#: crates/desk-ui/src/media_pane.rs:114
+#: crates/desk-ui/src/media_pane.rs:117
 msgid "Movie and Sound"
 msgstr "Filma eta soinua"
 
-#: crates/desk-ui/src/media_pane.rs:136 crates/desk-ui/src/model_pane.rs:97
-#: crates/desk-ui/src/picture_pane.rs:109
-#: crates/desk-ui/src/picture_pane.rs:141 crates/desk-ui/src/undo_names.rs:43
+#: crates/desk-ui/src/media_pane.rs:137 crates/desk-ui/src/model_pane.rs:98
+#: crates/desk-ui/src/picture_pane.rs:111
+#: crates/desk-ui/src/picture_pane.rs:143 crates/desk-ui/src/undo_names.rs:43
 msgid "Description"
 msgstr "Deskribapena"
 
-#: crates/desk-ui/src/media_pane.rs:139
+#: crates/desk-ui/src/media_pane.rs:140
 msgid "Says what it shows or plays, for those who cannot see or hear it"
 msgstr ""
 "Erakusten edo erreproduzitzen duena esaten du, ikusi edo entzun ezin "
 "dutenentzat"
 
-#: crates/desk-ui/src/media_pane.rs:143 crates/desk-ui/src/picture_pane.rs:114
+#: crates/desk-ui/src/media_pane.rs:144 crates/desk-ui/src/picture_pane.rs:116
 msgid "Reduce"
 msgstr "Laburtu"
 
-#: crates/desk-ui/src/media_pane.rs:147 crates/desk-ui/src/undo_names.rs:245
+#: crates/desk-ui/src/media_pane.rs:148 crates/desk-ui/src/undo_names.rs:245
 msgid "Reduce Media"
 msgstr "Laburtu multimedia"
 
-#: crates/desk-ui/src/media_pane.rs:148 crates/desk-ui/src/media_pane.rs:376
+#: crates/desk-ui/src/media_pane.rs:149 crates/desk-ui/src/media_pane.rs:381
 msgid "Removes the parts outside the start and stop"
 msgstr "Hasieratik eta amaieratik kanpoko zatiak kentzen ditu"
 
-#: crates/desk-ui/src/media_pane.rs:154
+#: crates/desk-ui/src/media_pane.rs:155
 msgid "Optimize"
 msgstr "Optimizatu"
 
-#: crates/desk-ui/src/media_pane.rs:158
+#: crates/desk-ui/src/media_pane.rs:159
 msgid "Optimize for Phones and Tablets"
 msgstr "Optimizatu telefono eta tabletetarako"
 
-#: crates/desk-ui/src/media_pane.rs:159 crates/desk-ui/src/media_pane.rs:381
+#: crates/desk-ui/src/media_pane.rs:160 crates/desk-ui/src/media_pane.rs:386
 msgid "Makes the file smaller, in a format they play"
 msgstr "Fitxategia txikiagotzen du, haiek erreproduzitzen duten formatu batean"
 
-#: crates/desk-ui/src/media_pane.rs:285
+#: crates/desk-ui/src/media_pane.rs:287
 msgid "This file cannot be reduced"
 msgstr "Fitxategi hau ezin da laburtu"
 
-#: crates/desk-ui/src/media_pane.rs:298
+#: crates/desk-ui/src/media_pane.rs:300
 msgid "Optimizing…"
 msgstr "Optimizatzen…"
 
-#: crates/desk-ui/src/media_pane.rs:306
+#: crates/desk-ui/src/media_pane.rs:308
 msgid "Optimized"
 msgstr "Optimizatuta"
 
-#: crates/desk-ui/src/media_pane.rs:308
+#: crates/desk-ui/src/media_pane.rs:310
 msgid "It cannot be made smaller"
 msgstr "Ezin da txikiagotu"
 
-#: crates/desk-ui/src/model_pane.rs:45
+#: crates/desk-ui/src/model_pane.rs:46
 msgid "Turn"
 msgstr "Bira"
 
-#: crates/desk-ui/src/model_pane.rs:48
+#: crates/desk-ui/src/model_pane.rs:49
 msgid "Degrees about the vertical axis"
 msgstr "Graduak ardatz bertikalaren inguruan"
 
-#: crates/desk-ui/src/model_pane.rs:54
+#: crates/desk-ui/src/model_pane.rs:55
 msgid "Tip"
 msgstr "Inklinazioa"
 
-#: crates/desk-ui/src/model_pane.rs:57
+#: crates/desk-ui/src/model_pane.rs:58
 msgid "Degrees about the horizontal axis"
 msgstr "Graduak ardatz horizontalaren inguruan"
 
-#: crates/desk-ui/src/model_pane.rs:63
+#: crates/desk-ui/src/model_pane.rs:64
 msgid "Roll"
 msgstr "Kulunka"
 
-#: crates/desk-ui/src/model_pane.rs:66
+#: crates/desk-ui/src/model_pane.rs:67
 msgid "Degrees about the axis toward you"
 msgstr "Graduak zuregana doan ardatzaren inguruan"
 
-#: crates/desk-ui/src/model_pane.rs:71 crates/desk-ui/src/object_bar.rs:129
+#: crates/desk-ui/src/model_pane.rs:72 crates/desk-ui/src/object_bar.rs:129
 msgid "_Reset"
 msgstr "_Berrezarri"
 
-#: crates/desk-ui/src/model_pane.rs:77 crates/desk-ui/src/undo_names.rs:111
+#: crates/desk-ui/src/model_pane.rs:78 crates/desk-ui/src/undo_names.rs:111
 msgid "Reset Rotation"
 msgstr "Berrezarri errotazioa"
 
-#: crates/desk-ui/src/model_pane.rs:78
+#: crates/desk-ui/src/model_pane.rs:79
 msgid "Or drag the handle in the middle to turn it"
 msgstr "Edo arrastatu erdiko heldulekua biratzeko"
 
-#: crates/desk-ui/src/model_pane.rs:90
+#: crates/desk-ui/src/model_pane.rs:91
 msgid "Animation"
 msgstr "Animazioa"
 
-#: crates/desk-ui/src/model_pane.rs:91
+#: crates/desk-ui/src/model_pane.rs:92
 msgid "Plays how the object moves, over and over"
 msgstr "Objektua nola mugitzen den erreproduzitzen du, behin eta berriz"
 
-#: crates/desk-ui/src/model_pane.rs:99
+#: crates/desk-ui/src/model_pane.rs:100
 msgid "Says what it shows, for those who cannot see it"
 msgstr "Erakusten duena esaten du, ikusi ezin dutenentzat"
 
-#: crates/desk-ui/src/model_pane.rs:199
+#: crates/desk-ui/src/model_pane.rs:204
 msgid "_Pause"
 msgstr "_Pausatu"
 
@@ -7634,94 +7634,94 @@ msgid "The file opens only with this password, which cannot be recovered"
 msgstr ""
 "Fitxategia pasahitz honekin bakarrik irekitzen da, eta ezin da berreskuratu"
 
-#: crates/desk-ui/src/picture_pane.rs:76 crates/desk-ui/src/window.rs:4483
+#: crates/desk-ui/src/picture_pane.rs:78 crates/desk-ui/src/window.rs:4483
 #: crates/desk-ui/src/window.rs:4484
 msgid "Edit"
 msgstr "Editatu"
 
-#: crates/desk-ui/src/picture_pane.rs:76 crates/desk-ui/src/undo_names.rs:210
+#: crates/desk-ui/src/picture_pane.rs:78 crates/desk-ui/src/undo_names.rs:210
 msgid "Edit Mask"
 msgstr "Editatu maskara"
 
-#: crates/desk-ui/src/picture_pane.rs:77
+#: crates/desk-ui/src/picture_pane.rs:79
 msgid "Shows only a part of the picture"
 msgstr "Irudiaren zati bat bakarrik erakusten du"
 
-#: crates/desk-ui/src/picture_pane.rs:81
+#: crates/desk-ui/src/picture_pane.rs:83
 msgid "Rounded Rectangle"
 msgstr "Laukizuzen biribildua"
 
-#: crates/desk-ui/src/picture_pane.rs:82
+#: crates/desk-ui/src/picture_pane.rs:84
 msgid "Oval"
 msgstr "Obaloa"
 
-#: crates/desk-ui/src/picture_pane.rs:84
+#: crates/desk-ui/src/picture_pane.rs:86
 msgid "Right Triangle"
 msgstr "Triangelu zuzena"
 
-#: crates/desk-ui/src/picture_pane.rs:87
+#: crates/desk-ui/src/picture_pane.rs:89
 msgid "Double Arrow"
 msgstr "Gezi bikoitza"
 
-#: crates/desk-ui/src/picture_pane.rs:88
+#: crates/desk-ui/src/picture_pane.rs:90
 msgid "Star"
 msgstr "Izarra"
 
-#: crates/desk-ui/src/picture_pane.rs:89
+#: crates/desk-ui/src/picture_pane.rs:91
 msgid "Polygon"
 msgstr "Poligonoa"
 
-#: crates/desk-ui/src/picture_pane.rs:90
+#: crates/desk-ui/src/picture_pane.rs:92
 msgid "Quote Bubble"
 msgstr "Aipu-burbuila"
 
-#: crates/desk-ui/src/picture_pane.rs:91
+#: crates/desk-ui/src/picture_pane.rs:93
 msgid "Callout"
 msgstr "Bunbuiloa"
 
-#: crates/desk-ui/src/picture_pane.rs:93
+#: crates/desk-ui/src/picture_pane.rs:95
 msgid "Other Shape"
 msgstr "Beste forma bat"
 
-#: crates/desk-ui/src/picture_pane.rs:97
+#: crates/desk-ui/src/picture_pane.rs:99
 msgid "Mask Shape"
 msgstr "Maskararen forma"
 
-#: crates/desk-ui/src/picture_pane.rs:100 crates/desk-ui/src/undo_names.rs:130
+#: crates/desk-ui/src/picture_pane.rs:102 crates/desk-ui/src/undo_names.rs:130
 msgid "Instant Alpha"
 msgstr "Berehalako alfa"
 
-#: crates/desk-ui/src/picture_pane.rs:100
+#: crates/desk-ui/src/picture_pane.rs:102
 msgid "Take Out a Color"
 msgstr "Kendu kolore bat"
 
-#: crates/desk-ui/src/picture_pane.rs:105
+#: crates/desk-ui/src/picture_pane.rs:107
 msgid "Adjust Image…"
 msgstr "Doitu irudia…"
 
-#: crates/desk-ui/src/picture_pane.rs:111
+#: crates/desk-ui/src/picture_pane.rs:113
 msgid "Says what the picture shows, for those who cannot see it"
 msgstr "Irudiak erakusten duena esaten du, ikusi ezin dutenentzat"
 
-#: crates/desk-ui/src/picture_pane.rs:114 crates/desk-ui/src/reduce.rs:500
+#: crates/desk-ui/src/picture_pane.rs:116 crates/desk-ui/src/reduce.rs:500
 #: crates/desk-ui/src/undo_names.rs:244 crates/desk-ui/src/window.rs:2502
 msgid "Reduce File Size"
 msgstr "Txikiagotu fitxategia"
 
-#: crates/desk-ui/src/picture_pane.rs:115
+#: crates/desk-ui/src/picture_pane.rs:117
 msgid "Removes what the mask hides"
 msgstr "Maskarak ezkutatzen duena kentzen du"
 
-#: crates/desk-ui/src/picture_pane.rs:117
+#: crates/desk-ui/src/picture_pane.rs:119
 msgid "Keeps only the part of the picture that shows, at the size it is shown"
 msgstr ""
 "Irudiaren ikusten den zatia soilik mantentzen du, erakusten den tamainan"
 
-#: crates/desk-ui/src/picture_pane.rs:124
+#: crates/desk-ui/src/picture_pane.rs:126
 msgid "Mask and Transparency"
 msgstr "Maskara eta gardentasuna"
 
-#: crates/desk-ui/src/picture_pane.rs:142
+#: crates/desk-ui/src/picture_pane.rs:144
 msgid "File Size"
 msgstr "Fitxategiaren tamaina"
 
@@ -8440,37 +8440,37 @@ msgstr "Fitxategiaren tamaina txikitzen…"
 msgid "Replace…"
 msgstr "Ordeztu…"
 
-#: crates/desk-ui/src/replace_file.rs:39 crates/desk-ui/src/replace_file.rs:49
+#: crates/desk-ui/src/replace_file.rs:29
 msgid "Another file, in the same place"
 msgstr "Beste fitxategi bat, leku berean"
 
-#: crates/desk-ui/src/replace_file.rs:79
+#: crates/desk-ui/src/replace_file.rs:89
 msgid "Replace the Image"
 msgstr "Ordeztu irudia"
 
-#: crates/desk-ui/src/replace_file.rs:80
+#: crates/desk-ui/src/replace_file.rs:90
 msgid "Replace the Movie or Sound"
 msgstr "Ordeztu filma edo soinua"
 
-#: crates/desk-ui/src/replace_file.rs:81
+#: crates/desk-ui/src/replace_file.rs:91
 msgid "Replace the 3D Object"
 msgstr "Ordeztu 3D objektua"
 
-#: crates/desk-ui/src/replace_file.rs:105 crates/desk-ui/src/window.rs:1607
+#: crates/desk-ui/src/replace_file.rs:115 crates/desk-ui/src/window.rs:1607
 #: crates/desk-ui/src/window/objects.rs:314
 #: crates/desk-ui/src/window/objects.rs:347
 msgid "Cannot open {name}"
 msgstr "Ezin da {name} ireki"
 
-#: crates/desk-ui/src/replace_file.rs:107
+#: crates/desk-ui/src/replace_file.rs:117
 msgid "The file is not an image that Desk can read."
 msgstr "Fitxategia ez da Desk-ek irakur dezakeen irudi bat."
 
-#: crates/desk-ui/src/replace_file.rs:108
+#: crates/desk-ui/src/replace_file.rs:118
 msgid "The file is not a movie or sound that Desk can read."
 msgstr "Fitxategia ez da Desk-ek irakur dezakeen film edo soinu bat."
 
-#: crates/desk-ui/src/replace_file.rs:109
+#: crates/desk-ui/src/replace_file.rs:119
 #: crates/desk-ui/src/window/objects.rs:320
 msgid "The file is not a 3D object that Desk can read."
 msgstr "Fitxategia ez da Desk-ek irakur dezakeen 3D objektu bat."

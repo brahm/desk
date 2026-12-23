@@ -679,17 +679,17 @@ msgid "Levels"
 msgstr "Рівні"
 
 #: crates/desk-ui/src/adjust_dialog.rs:186
-#: crates/desk-ui/src/picture_pane.rs:132
+#: crates/desk-ui/src/picture_pane.rs:134
 msgid "Adjustments"
 msgstr "Корекції"
 
 #: crates/desk-ui/src/adjust_dialog.rs:192
-#: crates/desk-ui/src/picture_pane.rs:106 crates/desk-ui/src/undo_names.rs:247
+#: crates/desk-ui/src/picture_pane.rs:108 crates/desk-ui/src/undo_names.rs:247
 msgid "Reset Image"
 msgstr "Скинути зображення"
 
 #: crates/desk-ui/src/adjust_dialog.rs:194
-#: crates/desk-ui/src/picture_pane.rs:104 crates/desk-ui/src/undo_names.rs:213
+#: crates/desk-ui/src/picture_pane.rs:106 crates/desk-ui/src/undo_names.rs:213
 msgid "Enhance"
 msgstr "Покращити"
 
@@ -791,19 +791,19 @@ msgstr "Початок Y"
 msgid "Constrain Proportions"
 msgstr "Зберігати пропорції"
 
-#: crates/desk-ui/src/arrange_pane.rs:303 crates/desk-ui/src/compact.rs:254
-#: crates/desk-ui/src/compact.rs:546 crates/desk-ui/src/fill_rows.rs:86
+#: crates/desk-ui/src/arrange_pane.rs:303 crates/desk-ui/src/compact.rs:256
+#: crates/desk-ui/src/compact.rs:548 crates/desk-ui/src/fill_rows.rs:86
 #: crates/desk-ui/src/object_styles_pane.rs:314 crates/desk-ui/src/ready.rs:590
 #: crates/desk-ui/src/rows.rs:79
 msgid "Different Values"
 msgstr "Різні значення"
 
-#: crates/desk-ui/src/arrange_pane.rs:303 crates/desk-ui/src/compact.rs:648
+#: crates/desk-ui/src/arrange_pane.rs:303 crates/desk-ui/src/compact.rs:650
 #: crates/desk-ui/src/export.rs:83
 msgid "Off"
 msgstr "Вимкнено"
 
-#: crates/desk-ui/src/arrange_pane.rs:303 crates/desk-ui/src/compact.rs:648
+#: crates/desk-ui/src/arrange_pane.rs:303 crates/desk-ui/src/compact.rs:650
 #: crates/desk-ui/src/export.rs:82 crates/desk-ui/src/review_bar.rs:146
 msgid "On"
 msgstr "Увімкнено"
@@ -1069,25 +1069,25 @@ msgid "Blue Square"
 msgstr "Синій квадрат"
 
 #: crates/desk-ui/src/bullet_pictures.rs:44
-#: crates/desk-ui/src/picture_pane.rs:86 crates/desk-ui/src/ready.rs:655
+#: crates/desk-ui/src/picture_pane.rs:88 crates/desk-ui/src/ready.rs:655
 msgid "Arrow"
 msgstr "Стрілка"
 
-#: crates/desk-ui/src/bullet_pictures.rs:283
+#: crates/desk-ui/src/bullet_pictures.rs:298
 msgid "3D Objects"
 msgstr "3D-об’єкти"
 
-#: crates/desk-ui/src/bullet_pictures.rs:292
+#: crates/desk-ui/src/bullet_pictures.rs:307
 #: crates/desk-ui/src/lists_pane.rs:515 crates/desk-ui/src/ready_fills.rs:167
 msgid "Images"
 msgstr "Зображення"
 
-#: crates/desk-ui/src/bullet_pictures.rs:297
-#: crates/desk-ui/src/replace_file.rs:63
+#: crates/desk-ui/src/bullet_pictures.rs:312
+#: crates/desk-ui/src/replace_file.rs:73
 msgid "Movies and Sounds"
 msgstr "Відео та звуки"
 
-#: crates/desk-ui/src/bullet_pictures.rs:303
+#: crates/desk-ui/src/bullet_pictures.rs:318
 msgid "Images, Movies, Sounds and 3D Objects"
 msgstr "Зображення, відео, звуки та 3D-об’єкти"
 
@@ -1130,7 +1130,7 @@ msgstr "Вилучити"
 
 #: crates/desk-ui/src/captured_pages.rs:78 crates/desk-ui/src/export.rs:200
 #: crates/desk-ui/src/lib.rs:214 crates/desk-ui/src/page_templates.rs:106
-#: crates/desk-ui/src/replace_file.rs:112
+#: crates/desk-ui/src/replace_file.rs:122
 #: crates/desk-ui/src/styles_drawer.rs:560 crates/desk-ui/src/window.rs:2587
 #: crates/desk-ui/src/window.rs:3815 crates/desk-ui/src/window.rs:5784
 #: crates/desk-ui/src/window/format_actions.rs:452
@@ -1353,7 +1353,7 @@ msgstr "Текстури"
 #: crates/desk-ui/src/format_pane.rs:284 crates/desk-ui/src/format_pane.rs:291
 #: crates/desk-ui/src/graphic_pane.rs:201 crates/desk-ui/src/links_pane.rs:375
 #: crates/desk-ui/src/lists_pane.rs:59 crates/desk-ui/src/mail_merge.rs:153
-#: crates/desk-ui/src/media_pane.rs:97
+#: crates/desk-ui/src/media_pane.rs:100
 #: crates/desk-ui/src/page_templates_pane.rs:29
 #: crates/desk-ui/src/page_templates_pane.rs:126
 #: crates/desk-ui/src/ready.rs:654 crates/desk-ui/src/styles_drawer.rs:868
@@ -1474,7 +1474,7 @@ msgstr "Проміжок між стовпчиками"
 #: crates/desk-ui/src/graphic_pane.rs:241
 #: crates/desk-ui/src/graphic_pane.rs:247
 #: crates/desk-ui/src/graphic_pane.rs:249 crates/desk-ui/src/lists_pane.rs:261
-#: crates/desk-ui/src/media_pane.rs:105
+#: crates/desk-ui/src/media_pane.rs:108
 msgid "Percent"
 msgstr "Відсоток"
 
@@ -1546,7 +1546,7 @@ msgstr "Форма стовпчиків"
 msgid "Cylinder"
 msgstr "Циліндр"
 
-#: crates/desk-ui/src/chart_pane.rs:378 crates/desk-ui/src/picture_pane.rs:80
+#: crates/desk-ui/src/chart_pane.rs:378 crates/desk-ui/src/picture_pane.rs:82
 msgid "Rectangle"
 msgstr "Прямокутник"
 
@@ -1798,7 +1798,7 @@ msgstr "Символ даних"
 msgid "Circle"
 msgstr "Коло"
 
-#: crates/desk-ui/src/chart_pane.rs:574 crates/desk-ui/src/picture_pane.rs:83
+#: crates/desk-ui/src/chart_pane.rs:574 crates/desk-ui/src/picture_pane.rs:85
 msgid "Triangle"
 msgstr "Трикутник"
 
@@ -1806,7 +1806,7 @@ msgstr "Трикутник"
 msgid "Square"
 msgstr "Квадрат"
 
-#: crates/desk-ui/src/chart_pane.rs:576 crates/desk-ui/src/picture_pane.rs:85
+#: crates/desk-ui/src/chart_pane.rs:576 crates/desk-ui/src/picture_pane.rs:87
 #: crates/desk-ui/src/ready.rs:657
 msgid "Diamond"
 msgstr "Ромб"
@@ -4093,11 +4093,11 @@ msgstr "Його лінії малюються знову, у тому поря�
 msgid "Duration"
 msgstr "Тривалість"
 
-#: crates/desk-ui/src/drawing_pane.rs:61 crates/desk-ui/src/media_pane.rs:90
+#: crates/desk-ui/src/drawing_pane.rs:61 crates/desk-ui/src/media_pane.rs:93
 msgid "Seconds"
 msgstr "Секунди"
 
-#: crates/desk-ui/src/drawing_pane.rs:65 crates/desk-ui/src/media_pane.rs:97
+#: crates/desk-ui/src/drawing_pane.rs:65 crates/desk-ui/src/media_pane.rs:100
 msgid "Loop"
 msgstr "Повтор"
 
@@ -4106,7 +4106,7 @@ msgid "Starts again when it ends"
 msgstr "Починається знову, коли закінчиться"
 
 #: crates/desk-ui/src/drawing_pane.rs:70 crates/desk-ui/src/drawing_pane.rs:160
-#: crates/desk-ui/src/model_pane.rs:84 crates/desk-ui/src/model_pane.rs:199
+#: crates/desk-ui/src/model_pane.rs:85 crates/desk-ui/src/model_pane.rs:204
 msgid "_Play"
 msgstr "_Відтворити"
 
@@ -5060,7 +5060,7 @@ msgstr "Заливка"
 
 #: crates/desk-ui/src/fill_rows.rs:178 crates/desk-ui/src/formatting.rs:364
 #: crates/desk-ui/src/inspector.rs:112 crates/desk-ui/src/lists_pane.rs:243
-#: crates/desk-ui/src/picture_pane.rs:122
+#: crates/desk-ui/src/picture_pane.rs:124
 msgid "Image"
 msgstr "Зображення"
 
@@ -6038,7 +6038,7 @@ msgstr "Відео"
 msgid "Sound"
 msgstr "Звук"
 
-#: crates/desk-ui/src/inspector.rs:126 crates/desk-ui/src/model_pane.rs:39
+#: crates/desk-ui/src/inspector.rs:126 crates/desk-ui/src/model_pane.rs:42
 msgid "3D Object"
 msgstr "3D-об’єкт"
 
@@ -6812,7 +6812,7 @@ msgid "Bookmark in the Document"
 msgstr "Закладка в документі"
 
 #: crates/desk-ui/src/links_pane.rs:486 crates/desk-ui/src/properties.rs:110
-#: crates/desk-ui/src/replace_file.rs:38 crates/desk-ui/src/replace_file.rs:48
+#: crates/desk-ui/src/replace_file.rs:39 crates/desk-ui/src/replace_file.rs:48
 msgid "File"
 msgstr "Файл"
 
@@ -7108,139 +7108,139 @@ msgstr "Огляд медіа"
 msgid "Add a Folder"
 msgstr "Додати теку"
 
-#: crates/desk-ui/src/media_pane.rs:94
+#: crates/desk-ui/src/media_pane.rs:97
 msgid "Start"
 msgstr "Початок"
 
-#: crates/desk-ui/src/media_pane.rs:95
+#: crates/desk-ui/src/media_pane.rs:98
 msgid "Stop"
 msgstr "Кінець"
 
-#: crates/desk-ui/src/media_pane.rs:96 crates/desk-ui/src/undo_names.rs:243
+#: crates/desk-ui/src/media_pane.rs:99 crates/desk-ui/src/undo_names.rs:243
 msgid "Poster Frame"
 msgstr "Кадр-постер"
 
-#: crates/desk-ui/src/media_pane.rs:97
+#: crates/desk-ui/src/media_pane.rs:100
 msgid "Loop Back and Forth"
 msgstr "Туди й назад"
 
-#: crates/desk-ui/src/media_pane.rs:100
+#: crates/desk-ui/src/media_pane.rs:103
 msgid "Repeat"
 msgstr "Повторювати"
 
-#: crates/desk-ui/src/media_pane.rs:104
+#: crates/desk-ui/src/media_pane.rs:107
 msgid "Volume"
 msgstr "Гучність"
 
-#: crates/desk-ui/src/media_pane.rs:108 crates/desk-ui/src/media_pane.rs:112
+#: crates/desk-ui/src/media_pane.rs:111 crates/desk-ui/src/media_pane.rs:115
 #: crates/desk-ui/src/window.rs:4464 crates/desk-ui/src/window/slides.rs:309
 #: crates/desk-ui/src/window/slides.rs:312
 msgid "Play"
 msgstr "Відтворити"
 
-#: crates/desk-ui/src/media_pane.rs:114
+#: crates/desk-ui/src/media_pane.rs:117
 msgid "Movie and Sound"
 msgstr "Відео й звук"
 
-#: crates/desk-ui/src/media_pane.rs:136 crates/desk-ui/src/model_pane.rs:97
-#: crates/desk-ui/src/picture_pane.rs:109
-#: crates/desk-ui/src/picture_pane.rs:141 crates/desk-ui/src/undo_names.rs:43
+#: crates/desk-ui/src/media_pane.rs:137 crates/desk-ui/src/model_pane.rs:98
+#: crates/desk-ui/src/picture_pane.rs:111
+#: crates/desk-ui/src/picture_pane.rs:143 crates/desk-ui/src/undo_names.rs:43
 msgid "Description"
 msgstr "Опис"
 
-#: crates/desk-ui/src/media_pane.rs:139
+#: crates/desk-ui/src/media_pane.rs:140
 msgid "Says what it shows or plays, for those who cannot see or hear it"
 msgstr "Каже, що показує або відтворює, тим, хто не бачить або не чує"
 
-#: crates/desk-ui/src/media_pane.rs:143 crates/desk-ui/src/picture_pane.rs:114
+#: crates/desk-ui/src/media_pane.rs:144 crates/desk-ui/src/picture_pane.rs:116
 msgid "Reduce"
 msgstr "Скоротити"
 
-#: crates/desk-ui/src/media_pane.rs:147 crates/desk-ui/src/undo_names.rs:245
+#: crates/desk-ui/src/media_pane.rs:148 crates/desk-ui/src/undo_names.rs:245
 msgid "Reduce Media"
 msgstr "Скоротити медіа"
 
-#: crates/desk-ui/src/media_pane.rs:148 crates/desk-ui/src/media_pane.rs:376
+#: crates/desk-ui/src/media_pane.rs:149 crates/desk-ui/src/media_pane.rs:381
 msgid "Removes the parts outside the start and stop"
 msgstr "Вилучає частини до початку й після кінця"
 
-#: crates/desk-ui/src/media_pane.rs:154
+#: crates/desk-ui/src/media_pane.rs:155
 msgid "Optimize"
 msgstr "Оптимізувати"
 
-#: crates/desk-ui/src/media_pane.rs:158
+#: crates/desk-ui/src/media_pane.rs:159
 msgid "Optimize for Phones and Tablets"
 msgstr "Оптимізувати для телефонів і планшетів"
 
-#: crates/desk-ui/src/media_pane.rs:159 crates/desk-ui/src/media_pane.rs:381
+#: crates/desk-ui/src/media_pane.rs:160 crates/desk-ui/src/media_pane.rs:386
 msgid "Makes the file smaller, in a format they play"
 msgstr "Зменшує файл, у форматі, який вони відтворюють"
 
-#: crates/desk-ui/src/media_pane.rs:285
+#: crates/desk-ui/src/media_pane.rs:287
 msgid "This file cannot be reduced"
 msgstr "Цей файл не можна скоротити"
 
-#: crates/desk-ui/src/media_pane.rs:298
+#: crates/desk-ui/src/media_pane.rs:300
 msgid "Optimizing…"
 msgstr "Оптимізація…"
 
-#: crates/desk-ui/src/media_pane.rs:306
+#: crates/desk-ui/src/media_pane.rs:308
 msgid "Optimized"
 msgstr "Оптимізовано"
 
-#: crates/desk-ui/src/media_pane.rs:308
+#: crates/desk-ui/src/media_pane.rs:310
 msgid "It cannot be made smaller"
 msgstr "Його не можна зменшити"
 
-#: crates/desk-ui/src/model_pane.rs:45
+#: crates/desk-ui/src/model_pane.rs:46
 msgid "Turn"
 msgstr "Поворот"
 
-#: crates/desk-ui/src/model_pane.rs:48
+#: crates/desk-ui/src/model_pane.rs:49
 msgid "Degrees about the vertical axis"
 msgstr "Градуси навколо вертикальної осі"
 
-#: crates/desk-ui/src/model_pane.rs:54
+#: crates/desk-ui/src/model_pane.rs:55
 msgid "Tip"
 msgstr "Нахил"
 
-#: crates/desk-ui/src/model_pane.rs:57
+#: crates/desk-ui/src/model_pane.rs:58
 msgid "Degrees about the horizontal axis"
 msgstr "Градуси навколо горизонтальної осі"
 
-#: crates/desk-ui/src/model_pane.rs:63
+#: crates/desk-ui/src/model_pane.rs:64
 msgid "Roll"
 msgstr "Крен"
 
-#: crates/desk-ui/src/model_pane.rs:66
+#: crates/desk-ui/src/model_pane.rs:67
 msgid "Degrees about the axis toward you"
 msgstr "Градуси навколо осі, спрямованої до вас"
 
-#: crates/desk-ui/src/model_pane.rs:71 crates/desk-ui/src/object_bar.rs:129
+#: crates/desk-ui/src/model_pane.rs:72 crates/desk-ui/src/object_bar.rs:129
 msgid "_Reset"
 msgstr "_Скинути"
 
-#: crates/desk-ui/src/model_pane.rs:77 crates/desk-ui/src/undo_names.rs:111
+#: crates/desk-ui/src/model_pane.rs:78 crates/desk-ui/src/undo_names.rs:111
 msgid "Reset Rotation"
 msgstr "Скинути обертання"
 
-#: crates/desk-ui/src/model_pane.rs:78
+#: crates/desk-ui/src/model_pane.rs:79
 msgid "Or drag the handle in the middle to turn it"
 msgstr "Або перетягніть маркер посередині, щоб повернути його"
 
-#: crates/desk-ui/src/model_pane.rs:90
+#: crates/desk-ui/src/model_pane.rs:91
 msgid "Animation"
 msgstr "Анімація"
 
-#: crates/desk-ui/src/model_pane.rs:91
+#: crates/desk-ui/src/model_pane.rs:92
 msgid "Plays how the object moves, over and over"
 msgstr "Знову й знову відтворює, як рухається об’єкт"
 
-#: crates/desk-ui/src/model_pane.rs:99
+#: crates/desk-ui/src/model_pane.rs:100
 msgid "Says what it shows, for those who cannot see it"
 msgstr "Каже, що показує, тим, хто не бачить"
 
-#: crates/desk-ui/src/model_pane.rs:199
+#: crates/desk-ui/src/model_pane.rs:204
 msgid "_Pause"
 msgstr "_Призупинити"
 
@@ -7628,94 +7628,94 @@ msgstr "Вимагати _пароль для відкриття"
 msgid "The file opens only with this password, which cannot be recovered"
 msgstr "Файл відкривається лише цим паролем, який неможливо відновити"
 
-#: crates/desk-ui/src/picture_pane.rs:76 crates/desk-ui/src/window.rs:4483
+#: crates/desk-ui/src/picture_pane.rs:78 crates/desk-ui/src/window.rs:4483
 #: crates/desk-ui/src/window.rs:4484
 msgid "Edit"
 msgstr "Зміни"
 
-#: crates/desk-ui/src/picture_pane.rs:76 crates/desk-ui/src/undo_names.rs:210
+#: crates/desk-ui/src/picture_pane.rs:78 crates/desk-ui/src/undo_names.rs:210
 msgid "Edit Mask"
 msgstr "Змінити маску"
 
-#: crates/desk-ui/src/picture_pane.rs:77
+#: crates/desk-ui/src/picture_pane.rs:79
 msgid "Shows only a part of the picture"
 msgstr "Показує лише частину зображення"
 
-#: crates/desk-ui/src/picture_pane.rs:81
+#: crates/desk-ui/src/picture_pane.rs:83
 msgid "Rounded Rectangle"
 msgstr "Заокруглений прямокутник"
 
-#: crates/desk-ui/src/picture_pane.rs:82
+#: crates/desk-ui/src/picture_pane.rs:84
 msgid "Oval"
 msgstr "Овал"
 
-#: crates/desk-ui/src/picture_pane.rs:84
+#: crates/desk-ui/src/picture_pane.rs:86
 msgid "Right Triangle"
 msgstr "Прямокутний трикутник"
 
-#: crates/desk-ui/src/picture_pane.rs:87
+#: crates/desk-ui/src/picture_pane.rs:89
 msgid "Double Arrow"
 msgstr "Подвійна стрілка"
 
-#: crates/desk-ui/src/picture_pane.rs:88
+#: crates/desk-ui/src/picture_pane.rs:90
 msgid "Star"
 msgstr "Зірка"
 
-#: crates/desk-ui/src/picture_pane.rs:89
+#: crates/desk-ui/src/picture_pane.rs:91
 msgid "Polygon"
 msgstr "Багатокутник"
 
-#: crates/desk-ui/src/picture_pane.rs:90
+#: crates/desk-ui/src/picture_pane.rs:92
 msgid "Quote Bubble"
 msgstr "Бульбашка цитати"
 
-#: crates/desk-ui/src/picture_pane.rs:91
+#: crates/desk-ui/src/picture_pane.rs:93
 msgid "Callout"
 msgstr "Виноска-фігура"
 
-#: crates/desk-ui/src/picture_pane.rs:93
+#: crates/desk-ui/src/picture_pane.rs:95
 msgid "Other Shape"
 msgstr "Інша фігура"
 
-#: crates/desk-ui/src/picture_pane.rs:97
+#: crates/desk-ui/src/picture_pane.rs:99
 msgid "Mask Shape"
 msgstr "Форма маски"
 
-#: crates/desk-ui/src/picture_pane.rs:100 crates/desk-ui/src/undo_names.rs:130
+#: crates/desk-ui/src/picture_pane.rs:102 crates/desk-ui/src/undo_names.rs:130
 msgid "Instant Alpha"
 msgstr "Миттєва альфа"
 
-#: crates/desk-ui/src/picture_pane.rs:100
+#: crates/desk-ui/src/picture_pane.rs:102
 msgid "Take Out a Color"
 msgstr "Прибрати колір"
 
-#: crates/desk-ui/src/picture_pane.rs:105
+#: crates/desk-ui/src/picture_pane.rs:107
 msgid "Adjust Image…"
 msgstr "Налаштувати зображення…"
 
-#: crates/desk-ui/src/picture_pane.rs:111
+#: crates/desk-ui/src/picture_pane.rs:113
 msgid "Says what the picture shows, for those who cannot see it"
 msgstr "Каже, що показує зображення, тим, хто його не бачить"
 
-#: crates/desk-ui/src/picture_pane.rs:114 crates/desk-ui/src/reduce.rs:500
+#: crates/desk-ui/src/picture_pane.rs:116 crates/desk-ui/src/reduce.rs:500
 #: crates/desk-ui/src/undo_names.rs:244 crates/desk-ui/src/window.rs:2502
 msgid "Reduce File Size"
 msgstr "Зменшити розмір файлу"
 
-#: crates/desk-ui/src/picture_pane.rs:115
+#: crates/desk-ui/src/picture_pane.rs:117
 msgid "Removes what the mask hides"
 msgstr "Прибирає те, що приховує маска"
 
-#: crates/desk-ui/src/picture_pane.rs:117
+#: crates/desk-ui/src/picture_pane.rs:119
 msgid "Keeps only the part of the picture that shows, at the size it is shown"
 msgstr ""
 "Зберігає лише видиму частину зображення, у тому розмірі, в якому її показано"
 
-#: crates/desk-ui/src/picture_pane.rs:124
+#: crates/desk-ui/src/picture_pane.rs:126
 msgid "Mask and Transparency"
 msgstr "Маска і прозорість"
 
-#: crates/desk-ui/src/picture_pane.rs:142
+#: crates/desk-ui/src/picture_pane.rs:144
 msgid "File Size"
 msgstr "Розмір файлу"
 
@@ -8426,37 +8426,37 @@ msgstr "Зменшення розміру файлу…"
 msgid "Replace…"
 msgstr "Замінити…"
 
-#: crates/desk-ui/src/replace_file.rs:39 crates/desk-ui/src/replace_file.rs:49
+#: crates/desk-ui/src/replace_file.rs:29
 msgid "Another file, in the same place"
 msgstr "Іншим файлом, у тому самому місці"
 
-#: crates/desk-ui/src/replace_file.rs:79
+#: crates/desk-ui/src/replace_file.rs:89
 msgid "Replace the Image"
 msgstr "Замінити зображення"
 
-#: crates/desk-ui/src/replace_file.rs:80
+#: crates/desk-ui/src/replace_file.rs:90
 msgid "Replace the Movie or Sound"
 msgstr "Замінити відео або звук"
 
-#: crates/desk-ui/src/replace_file.rs:81
+#: crates/desk-ui/src/replace_file.rs:91
 msgid "Replace the 3D Object"
 msgstr "Замінити 3D-об’єкт"
 
-#: crates/desk-ui/src/replace_file.rs:105 crates/desk-ui/src/window.rs:1607
+#: crates/desk-ui/src/replace_file.rs:115 crates/desk-ui/src/window.rs:1607
 #: crates/desk-ui/src/window/objects.rs:314
 #: crates/desk-ui/src/window/objects.rs:347
 msgid "Cannot open {name}"
 msgstr "Не вдається відкрити {name}"
 
-#: crates/desk-ui/src/replace_file.rs:107
+#: crates/desk-ui/src/replace_file.rs:117
 msgid "The file is not an image that Desk can read."
 msgstr "Файл не є зображенням, яке Desk може прочитати."
 
-#: crates/desk-ui/src/replace_file.rs:108
+#: crates/desk-ui/src/replace_file.rs:118
 msgid "The file is not a movie or sound that Desk can read."
 msgstr "Файл не є відео або звуком, які Desk може прочитати."
 
-#: crates/desk-ui/src/replace_file.rs:109
+#: crates/desk-ui/src/replace_file.rs:119
 #: crates/desk-ui/src/window/objects.rs:320
 msgid "The file is not a 3D object that Desk can read."
 msgstr "Файл не є 3D-об’єктом, який Desk може прочитати."

@@ -26,6 +26,7 @@ pub enum Replaced {
 fn button(editor: EditorOf, replaced: Replaced) -> gtk::Button {
     let button = gtk::Button::builder()
         .label(tr("Replace…"))
+        .tooltip_text(tr("Another file, in the same place"))
         .valign(gtk::Align::Center)
         .build();
     button.connect_clicked(move |button| choose(button, editor.clone(), replaced));
@@ -36,7 +37,6 @@ fn button(editor: EditorOf, replaced: Replaced) -> gtk::Button {
 pub fn compact_row(editor: EditorOf, replaced: Replaced) -> crate::compact::ActionRow {
     let row = crate::compact::ActionRow::builder()
         .title(tr("File"))
-        .subtitle(tr("Another file, in the same place"))
         .build();
     row.add_suffix(&button(editor, replaced));
     row
@@ -46,10 +46,20 @@ pub fn compact_row(editor: EditorOf, replaced: Replaced) -> crate::compact::Acti
 pub fn row(editor: EditorOf, replaced: Replaced) -> adw::ActionRow {
     let row = adw::ActionRow::builder()
         .title(tr("File"))
-        .subtitle(tr("Another file, in the same place"))
+        .subtitle_lines(1)
+        .css_classes(["property"])
         .build();
     row.add_suffix(&button(editor, replaced));
     row
+}
+
+/// What the row says under File: the name of the file, or its kind when the
+/// document does not say the name. It is markup, as a caption is.
+pub fn said(name: Option<&str>, extension: &str) -> gtk::glib::GString {
+    name.map_or_else(
+        || extension.to_uppercase().into(),
+        gtk::glib::markup_escape_text,
+    )
 }
 
 /// Asks for the file, and replaces the file of the selected object with
