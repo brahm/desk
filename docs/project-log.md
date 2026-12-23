@@ -4350,6 +4350,50 @@ paragraph, and objects on a second page.
 
 ### 2026-12-23
 
+#### Show rulers and guides on a sheet (#539)
+
+Desk Tables gets the rulers and the guides of Numbers 16.0, and the rulers of the three apps mark the text of a box where it is.
+
+- View has Ruler, with Ctrl+R, and Guides, with Show Guides and Clear All Guides, in the places of the approved mockup. The rulers show over and beside the sheet and count from its top left corner. A spreadsheet opens without them.
+- A drag out of a ruler leaves a guide on the sheet, saved with the document. The guide goes with its sheet when it is moved, is on the copy when it is duplicated, and goes when it is deleted.
+- Fixed: with the text of a box or a shape being edited, the ruler marked the indents at the edges of the page, and a stop put on it landed in another place. It now marks them where the text is.
+- Fixed: with nothing being edited, the ruler of a slide or of a page layout document marked indents of no text.
+- Fixed: the vertical ruler measured the first page when an object was selected on another one.
+- Fixed: Search Results and Ruler had the same access key in the View menu, in English and in 23 languages.
+- Fixed: a copy of a page, a slide or a sheet took a second copy of each guide that every page shows, as an older file has them.
+
+This is the sixth pull request of part 4 of C2.
+
+##### Inventory rows and decisions
+
+- Seven rows of the survey of Numbers and seven of Keynote have their verdict, about T171 and S045. B-136 loses a row, as Show Units as Percentage and Place Origin at Center of Ruler work on a sheet.
+- The specification `docs/specs/B-124-arrange.md` gains AC-31 and AC-32.
+
+##### Decisions assumed
+
+- D-119: the rulers of a sheet are as long as what is on it, and percentages and the middle are of that length. A spreadsheet opens without rulers, as a presentation does.
+
+##### How it was tested
+
+- A test of the model moves, duplicates and deletes sheets with guides. One of the files saves and reads them, with a guide on a sheet that no document has.
+- A test of the window reads what the rulers measure on a sheet, on a slide, on a page and in the text of a shape.
+- `tests/ui/tables.py` shows the rulers with Ctrl+R, drags a guide out of one, finds it in the saved file, clears it and hides the rulers.
+- The rulers were captured on a sheet, with guides and with a text box being edited.
+- The unit tests of the apps, the interface tests of the window, clippy, the documentation and the checks of the kit pass here. The CI runs the others.
+
+##### Risk of merging
+
+Low to medium. The window now puts the sheet of Desk Tables inside the grid of its rulers, as it does with pages and slides.
+
+##### Left undone
+
+- Stay on Page and Move with Text wait for a reading of Pages on the Mac. They stay in part 4 of C2.
+- The indents of a turned box are not marked on the ruler, as its text does not run along it.
+
+##### Records updated
+
+`docs/decisions.md`, the specification, the inventory of Desk Tables, the backlog, the surveys of Numbers and Keynote, and the records of the pull request before.
+
 #### Snap what is resized, to sizes and spaces too (#538)
 
 An object snaps while a handle resizes it, not only while it moves, and to two more things, in Desk Writer, Desk Tables and Desk Slides.
