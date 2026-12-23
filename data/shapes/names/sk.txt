@@ -1,0 +1,1085 @@
+drawn:chair	Stolička	kreslo sedadlo sedenie sedieť
+drawn:couch-and-lamp	Gauč a lampa	domácnosť gauč hotel hovník lampa pohodlie
+drawn:bed	Posteľ	hotel perina spánok spať vankúš
+drawn:bathtub	Vaňa	domov kúpanie kúpeľ
+drawn:shower	Sprcha	čistota kúpanie voda zdravie
+drawn:toilet	Záchod	domácnosť misa toaleta WC
+drawn:door	Dvere	skriňa vchodové dvere zadné dvere zadné vráta
+drawn:window	Okno	oblok otvoriť rám sklo výhľad vzduch
+drawn:mirror	Zrkadlo	make-up mejkap odraz zrkadlenie
+drawn:elevator	Výťah	bezbariérové dostupnosť zdvihnutie
+drawn:ladder	Rebrík	priečka stúpadlo
+drawn:basket	Kôš	bielizňový kôš kôš na bielizeň kôš na prádlo košík piknik pranie prútený prútie
+drawn:bucket	Vedro	kýbeľ kýblik nádoba súdok
+drawn:broom	Metla	bosorka čarodejnica čistenie čistiť ježibaba lietať omelo ometlo
+drawn:sponge	Špongia	čistenie čistiť huba hubka kúpať nasiaknuť penový porézny sajúci savý
+drawn:soap	Mydlo	čistenie čistý kocka mydla kúpanie kúpať sa mydelnička mydliny mydliť mydlová pena
+drawn:bubbles	Bubliny	bublifuk čistota grgnutie mydlo pod vodou vznášať sa
+drawn:toothbrush	Zubná kefka	čistiť kefka kúpeľňa vyčistiť zuby
+drawn:lotion-bottle	Fľaštička krému	fľaštička hydratačný krém kondicionér krém nádobka opaľovací krém opaľovacie mlieko pleťová voda pleťové mlieko šampón
+drawn:razor	Britva	holenie holiace holiť oholiť ostrý
+drawn:roll-of-paper	Rolka papiera	papierová utierka papierové utierky rolka toaletného papiera toaleťák toaletný papier
+drawn:plunger	Čistiaci zvon	inštalatér upchatý záchod
+drawn:mouse-trap	Pasca na myši	myš nástraha návnada syr
+drawn:safety-pin	Spínací špendlík	krajčírstvo pankáč pankáčka prišpendliť šitíčko zápinka zapnúť zatvárací špendlík zicherka
+drawn:umbrella	Dáždnik	dážď fialová oblečenie otvorený dáždnik počasie
+drawn:closed-umbrella	Zatvorený dáždnik	dážď dáždnik fialový oblečenie počasie
+drawn:umbrella-with-rain-drops	Dáždnik s kvapkami	dážď dáždnik kvapka oblečenie počasie príroda prší
+drawn:umbrella-on-ground	Slnečník	dážď leto pláž počasie slnečník na zemi slnko
+drawn:glasses	Okuliare	oblečenie oko sklá
+drawn:sunglasses	Slnečné okuliare	oko okuliare tmavé
+drawn:goggles	Ochranné okuliare	akvalung ochrana očí plávanie plavecké okuliare potápačské okuliare potápanie šport zváračské okuliare zváranie
+drawn:t-shirt	Tričko	golier košeľa nákup nakupovanie oblečenie
+drawn:womans-clothes	Dámske oblečenie	blúza blúzka dámske šaty golier oblečenie polo tričko ružová žena ženské šaty
+drawn:running-shirt	Bežecké tričko	atletika beh šerpa šport tričko
+drawn:jeans	Rifle	džínsy gate nakupovanie nohavice oblečenie
+drawn:shorts	Šortky	jednodielne kraťasy krátke nohavice plavky spodky trenírky
+drawn:dress	Šaty	bál dámske šaty oblečenie ples
+drawn:coat	Kabát	bunda červená chlad páperová bunda vetrovka zima
+drawn:lab-coat	Laboratórny plášť	biely plášť doktor doktorka dr. experiment lekár lekárka oblečenie odev plášť pokus vedec vedkyňa
+drawn:safety-vest	Bezpečnostná vesta	bezpečnosť núdza reflexná vesta výstražná
+drawn:scarf	Šál	chlad krk šatka uviazaný uzol zelený zima
+drawn:gloves	Rukavice	modrá rukavica ruka rukavica
+drawn:socks	Ponožky	oblečenie pančucha pár ponožiek
+drawn:necktie	Kravata	nakupovanie oblečenie obliekanie povolanie práca zamestnanie
+drawn:kimono	Kimono	japonsko oblečenie pohodlie
+drawn:sari	Sárí	oblečenie odev šaty
+drawn:martial-arts-uniform	Úbor na bojové umenie	bojové umenia džudo karate kimono šport taekwondo úbor
+drawn:one-piece-swimsuit	Jednodielne plavky	dámske plavky plavky
+drawn:bikini	Bikini	bazén dámske leto more oblečenie plávanie plávať plavky pláž
+drawn:briefs	Slipy	bielizeň jednodielne plavky spodky
+drawn:mans-shoe	Pánska topánka	hnedá kožená muž noha oblečenie obuv topánka
+drawn:running-shoe	Bežecká topánka	beh botaska oblečenie šport športové teniska tennis topánka
+drawn:hiking-boot	Pohorka	cestovanie kempovanie kempovať pešia túra šport stanovanie stanovať táborenie táboriť topánka túra
+drawn:flat-shoe	Balerína	balerínka balerínky baleríny bez podpätkov cvička ľahká topánka nazúvacie nízka obuv nízky papučka plochá obuv pohodlie pohodlné rovná podrážka
+drawn:high-heeled-shoe	Topánka na podpätku	lodička móda nakupovanie oblečenie podpätok topánka žena
+drawn:womans-sandal	Dámsky sandál	dámska šľapka nakupovanie oblečenie sandál topánka žena
+drawn:womans-boot	Dámska čižma	čižma kozačka nakupovanie oblečenie obuv topánka žena
+drawn:ballet-shoes	Baletné špice	balerína balet tanec
+drawn:thong-sandal	Žabky	flip flopy pláž sandále šľapky
+drawn:crown	Koruna	klenot korunovácia kráľ kráľovná oblečenie rozprávka šľachta
+drawn:womans-hat	Dámsky klobúk	derby doplnok dostihy klobúk móda oblečenie oslava záhradná party žena
+drawn:top-hat	Cylinder	čierny klobúk formálny klobúk kúzelník oblečenie vysoký
+drawn:graduation-cap	Promočná čiapka	čiapka klobúk oblečenie oslava promócia promócie škola univerzita vysoká vzdelanie
+drawn:billed-cap	Šiltovka	bejzbalová čiapka čiapka oblečenie okrúhly šilt
+drawn:military-helmet	Vojenská helma	armáda helma prilba vojak vojna vojsko
+drawn:rescue-workers-helmet	Záchranárska helma	čapica helma helma s bielym krížom kríž pomoc prilba tvár záchranár
+drawn:purse	Peňaženka	kabelka koruna minca móda oblečenie peniaze
+drawn:handbag	Kabelka	dáma doplnky nakupovanie nákupy oblečenie taška
+drawn:clutch-bag	Malá kabelka	kabelka oblečenie peňaženka taška
+drawn:shopping-bags	Nákupné tašky	darčeková taška hotel nakupovanie nákupy taška
+drawn:backpack	Školský batoh	aktovka batoh plecniak škola školský ruksak taška učenie vzdelanie
+drawn:luggage	Batožina	balenie baliť baliť sa cesta cestovanie cestovať cestovná horúčka dovolenka kufor kufor na kolieskach prázdniny
+drawn:lipstick	Rúž	kozmetika líčenie make-up makeup rande
+drawn:nail-polish	Lakovanie nechtov	kozmetika lak manikúra necht nuda starostlivosť telo
+drawn:hair-pick	Hrebeň na kučeravé vlasy	afro česať hrebeň vlasy
+drawn:ring	Prsteň	briliant diamant drahokam manželstvo požiadať o ruku romanca svadba vydatá zásnuby ženatý žiarivý
+drawn:gem-stone	Drahokam	bohatstvo briliant diamant klenot peniaze prsteň romanca šperk svadba zásnuby
+drawn:folding-hand-fan	Skladací vejár	chladenie flirtovať hanblivosť horúco kmitavý pohyb tanec vejár
+drawn:prayer-beads	Modlitebné koráliky	koráliky korálky modlitba modlitebné korálky náboženstvo náhrdelník oblečenie pátričky ruženec
+drawn:kitchen-knife	Kuchynský nôž	krájať kuchár nástroj nôž rezať šéfkuchár varenie zbraň
+drawn:spoon	Lyžica	jedenie jedlo príbor stolovanie
+drawn:fork-and-knife	Vidlička a nôž	jedlo mňam nôž prestieranie príbor varenie vidlička
+drawn:fork-and-knife-with-plate	Vidlička, nôž a tanier	jedlo kuchyňa nôž nôž a tanier nož, tanier, vidlička obed prestieranie príbor tanier varenie večera vidlička
+drawn:chopsticks	Paličky	čína japonsko jedlo sushi
+drawn:jar	Pohár	dóza nádoba prázdny pyré zásoby zaváranina
+drawn:amphora	Amfora	drink džbán krčah nádoba nápoj varenie vodnár zbraň zverokruh
+drawn:teapot	Čajová kanvica	čaj čajník kanvica nápoj odvar
+drawn:hot-beverage	Horúci nápoj	čaj drink espresso horúce jedlo káva nápoj para
+drawn:wine-glass	Vínový pohár	bar červené víno drink jedlo krčma nápoj pohár vináreň víno
+drawn:cocktail-glass	Kokteilový pohár	alkohol bar drink jedlo koktejl koktejlový pohár martini party pohár
+drawn:coin	Minca	bohatstvo dolár euro peniaz peniaze poklad zlato
+drawn:money-bag	Mešec peňazí	bohatstvo dolár držgroš dukáty hotovosť peniaze platiť poklad vrece
+drawn:dollar-banknote	Dolárová bankovka	banka bankovka bankovka dolára dolár mena peniaze účet
+drawn:euro-banknote	Eurová bankovka	100 € banka bankovka bankovka eura bohatstvo éčka EU euro Európa
+drawn:pound-banknote	Librová bankovka	anglická banka bankovka bankovka libry britská hotovosť libra libra šterlingov mena
+drawn:yen-banknote	Jenová bankovka	banka bankovka bankovka yenu čína hotovosť jen mena peniaze yen
+drawn:money-with-wings	Peniaze s krídlami	bankovka dolár krídla lietať peniaze
+drawn:credit-card	Platobná karta	banka karta kredit kreditka kreditná karta peniaze platiť
+drawn:receipt	Účtenka	dôkaz doklad faktúra paragón potvrdenie potvrdenka príjmový doklad účtovná evidencia účtovníctvo
+drawn:shopping-cart	Nákupný vozík	košík nákupný nakupovanie nákupy obchod vozík
+drawn:watch	Hodinky	čas hodiny
+drawn:alarm-clock	Budík	čakanie čas hodiny neskoro zvonenie
+drawn:stopwatch	Stopky	čas hodiny šport
+drawn:timer-clock	Časovač	budík čas hodiny meranie času
+drawn:mantelpiece-clock	Kozubové hodiny	čas hodiny krbové hodiny
+drawn:three-oclock	Tri hodiny	00 15 15:00 3 3:00 čas hod hodiny tri
+drawn:ten-oclock	Desať hodín	00 10 10:00 22 22:00 čas desať hod hodiny
+drawn:hourglass-done	Presýpacie hodiny	čas časovač hodiny meranie času piesočné piesok
+drawn:hourglass-not-done	Bežiace presýpacie hodiny	čas časovač meranie času piesok presýpacie hodiny presýpacie hodiny s padajúcim pieskom
+drawn:mobile-phone	Mobil	komunikácia mobilný telefón
+drawn:telephone	Telefón	červená pevná linka volať
+drawn:telephone-receiver	Slúchadlo telefónu	komunikácia slúchadlo telefón
+drawn:pager	Pejdžer	komunikácia pager
+drawn:fax-machine	Fax	komunikácia telefax
+drawn:battery	Batéria	baterka nabíjanie zelená
+drawn:low-battery	Slabá batéria	batéria elektronika málo energie vyčerpanie
+drawn:electric-plug	Zástrčka	domácnosť elektrická elektrina prípojka
+drawn:light-bulb	Žiarovka	elektrické komiks komixové nápad svetlo žiarivka
+drawn:flashlight	Baterka	elektrické nástroj svetlo svietidlo
+drawn:candle	Sviečka	oheň romantika svetlo
+drawn:diya-lamp	Dija	indická lampa olej
+drawn:red-paper-lantern	Červený lampión	bar červené japonský lampión reštaurácia svetlo
+drawn:laptop	Prenosný počítač	macbook notebook osobný pc počítač
+drawn:desktop-computer	Stolný počítač	desktop monitor PC počítač stolný
+drawn:printer	Tlačiareň	počítač tlačiť vytlačiť
+drawn:keyboard	Klávesnica	počítač
+drawn:computer-mouse	Počítačová myš	myš počítač tlačidlo
+drawn:floppy-disk	Disketa	disk počítač
+drawn:optical-disk	Optický disk	blu-ray cd cédéčko disk dvd optický počítač
+drawn:television	Televízor	obrazovka televízia tv video
+drawn:radio	Rádio	hudba video zábava zvuk
+drawn:camera	Fotoaparát	fotiť kamera selfie video
+drawn:camera-with-flash	Fotoaparát s bleskom	blesk fotoaparát video
+drawn:video-camera	Videokamera	fotoaparát video
+drawn:movie-camera	Filmová kamera	bollywood film hollywood kamera kino zábava
+drawn:film-projector	Filmový projektor	film kino projektor video
+drawn:videocassette	Videokazeta	kazeta páska vhs video
+drawn:hammer	Kladivo	búchanie domáce práce domáci majster kutil nástroj
+drawn:axe	Sekera	drevo rúbanie rúbať sekať štiepať
+drawn:pick	Krompáč	baňa dolovanie nástroj práca zamestnanie
+drawn:hammer-and-pick	Kladivo a krompáč	baníctvo kladivo krompáč nástroj práca zamestnanie
+drawn:hammer-and-wrench	Kladivo a kľúč	francúzsky kľúč kladivo nástroj povolanie práca zamestnanie
+drawn:wrench	Francúzsky kľúč	domáci majster domácnosť klúč nástroj
+drawn:screwdriver	Skrutkovač	nástroj plochý skrutkovač šikovný skrutka
+drawn:nut-and-bolt	Matica a skrutka	kutil matka nástroj skrutka
+drawn:carpentry-saw	Tesárska píla	drevo nástroj píla píliť rezať tesár
+drawn:clamp	Zverák	nástroj svorka
+drawn:hook	Hák	háčik lákadlo nachytať skoba
+drawn:toolbox	Kufrík na náradie	bedňa bednička červená krabica debna francúzsky kľúč inštrumenty kliešte krabica mechanik
+drawn:magnet	Magnet	magnet v tvare podkovy magnet v tvare U magnetické pole magnetický negatívny pól odpudzovať podkova pozitívny pól priťahovať
+drawn:link	Spojovací článok	odkaz prepojenie reťaz spojenie
+drawn:broken-chain	Roztrhnutá reťaz	pretrhnutá putá reťaz roztrhnutá sloboda
+drawn:chains	Reťaz	reťaze spojiť
+drawn:key	Kľúč	dvere heslo hlavný kľúč odomknúť zámka zamknúť
+drawn:old-key	Starý kľúč	kľúč nápoveda šifra stará staré vodidlo zámka
+drawn:locked	Zatvorená zámka	súkromie zámka zamknuté zamknutý zatvorené
+drawn:unlocked	Otvorená zámka	odmknúť odomknuté otvorené otvorený zámok otvoriť zámka zamknúť zámok
+drawn:locked-with-key	Zámka s kľúčom	kľúč zabezpečiť zámka zamknutá zámka s kľúčom zámok na bicykel zatvorené
+drawn:locked-with-pen	Zámka s perom	atrament hrot listové tajomstvo pero súkromie zámka
+drawn:shield	Štít	erb rytier zbraň
+drawn:dagger	Dýka	meč nôž rozprávka rytier zbraň
+drawn:crossed-swords	Prekrížené meče	legenda meče rozprávka rytier skrížené zbraň
+drawn:bow-and-arrow	Luk a šíp	horoskop luk lukostrelec nástroj šíp šport strelec zbraň znamenie strelca
+drawn:boomerang	Bumerang	aborigén austrálsky následky návrat zbraň
+drawn:bomb	Bomba	explózia hrozba komiks nebezpečenstvo výbuch
+drawn:fire-extinguisher	Hasiaci prístroj	hasiť oheň požiar uhasiť zahasiť
+drawn:magnifying-glass-tilted-left	Doľava naklonená lupa	hľadanie lupa nástroj priblíženie
+drawn:magnifying-glass-tilted-right	Doprava naklonená lupa	hľadanie lupa nástroj priblíženie zväčšenie zväčšovacie sklo
+drawn:scissors	Nožnice	nástroj papier strih strihanie
+drawn:bell	Zvon	kostol pauza prestávka zvonček
+drawn:bellhop-bell	Recepčný zvonček	hotel hotelový sluha zvonček
+drawn:envelope	Obálka	dopis e-mail email list pošta zásielka
+drawn:package	Zásielka	balík doručovanie komunikácia škatuľa
+drawn:postbox	Poštová schránka	list pošta schránka
+drawn:closed-mailbox-with-raised-flag	Zatvorená schránka so zdvihnutou zástavkou	pošta poštová schránka zatvorená
+drawn:open-mailbox-with-lowered-flag	Otvorená schránka so spustenou zástavkou	otvorená pošta poštová schránka prázdna spustená
+drawn:label	Štítok	ceduľka menovka
+drawn:placard	Transparent	demonštrácia protest štrajk tabuľa
+drawn:identification-card	Preukaz	bezpečnosť doklady občiansky preukaz preukaz totožnosti vodičský preukaz
+drawn:wrapped-gift	Zabalený darček	balík dar darček oslava prekvapenie vianoce zabalený
+drawn:balloon	Balónik	balón červený narodeniny oslava slávnosť
+drawn:teddy-bear	Medvedík	hračka hrať sa macko mäkkučký maznáčik medveď plyš plyšiak plyšová plyšový roztomilý vypchatý
+drawn:nesting-dolls	Matriošky	bábika matrioška ruská
+drawn:crystal-ball	Krištáľová guľa	fantasy guľa krištáľ kryštálová kryšťalová nástroj rozprávka sklená veštenie
+drawn:magic-wand	Kúzelná palička	čarodejníčka čarodejník kúzlo palička
+drawn:sewing-needle	Ihla	krajčír niť šitie stehy vlákno vyšívanie
+drawn:thread	Cievka nite	bavlnka cievka ihla krajčírstvo motúz niť nitka povrázok šiť šitíčko šitie šňúrka vlákno
+drawn:yarn	Klbko	bavlnka háčkovanie háčkovať pletenie pliesť priadza štrikovanie štrikovať vlákno vlna zmotať
+drawn:knot	Uzol	lano povraz šnúra zamotané zaviazať
+drawn:cigarette	Cigareta	fajčenie zapáliť
+drawn:coffin	Rakva	pohreb smrť upír vampír
+drawn:headstone	Náhrobok	cintorín hrob hrobka náhrobný kameň pamätník pohreb pomník
+drawn:funeral-urn	Pohrebná urna	pohreb popol smrť spopolnenie urna
+drawn:moai	Socha moai	kameň kamenná tvár moai moyai socha socha tváre moai tvár veľkonočné ostrovy
+drawn:barber-pole	Pútač holičstva	holič kaderníctvo pútač špirála stĺp v tvare špirály strih účes vlasy
+drawn:oil-drum	Barel	nafta olej olejový sud ropa sud
+drawn:fuel-pump	Čerpacia stanica	benzín čerpacie zariadenie cestovanie diesel nafta palivo pumpa stanica
+drawn:wood	Drevo	brvno klát poleno
+drawn:brick	Tehla	hlina malta múr murársky murovať oddeliť postaviť prekážka stena tehlová stena tehlový tehly zamurovať
+drawn:seat	Sedadlo	cestovanie kreslo stolička vlak
+drawn:dog	Pes	domáce zviera miláčik príroda psík psy zviera
+drawn:dog-face	Hlava psa	domáce zviera hlava pes príroda šteniatko tvár tvár psíka zviera
+drawn:poodle	Pudel	domáce zviera pes príroda pudlík zviera
+drawn:guide-dog	Vodiaci pes	asistencia postihnutie slepecký pes sprievodca zrakové postihnutie
+drawn:service-dog	Služobný pes	asistencia pes pomoc služba vodiaci pes
+drawn:wolf	Vlk	hlava príroda tvár tvár vlka zviera
+drawn:fox	Líška	hlava hlava líšky šibalstvo tvár zviera
+drawn:raccoon	Medviedik čistotný	huncút ľstivý medvedík čistotný prefíkaný prešibaný šibal šibalský zvedavý zviera
+drawn:cat	Mačka	domáce zviera mačička príroda zviera
+drawn:cat-face	Hlava mačky	domáce zviera hlava mačka miláčik príroda tvár tvár mačky zviera
+drawn:black-cat	Čierna mačka	čierna halloween mačka mňau smola zviera
+drawn:lion	Lev	hlava horoskop kráľ zvierat príroda safari tvár tvár leva znamenie leva zoo zverokruh zviera
+drawn:tiger	Tiger	ázia predátor príroda šelma veľká mačka zoo zviera
+drawn:tiger-face	Hlava tigra	džungľa hlava predátor tiger tvár tvár tigra zviera
+drawn:leopard	Leopard	predátor príroda šelma veľká mačka zoo zviera
+drawn:horse	Kôň	derby dostihový kôň dostihy farma gazdovstvo jazdec preteky zviera
+drawn:horse-face	Hlava koňa	drezúra farma gazdovstvo hlava kôň kone koník príroda statok tvár tvár koňa
+drawn:unicorn	Jednorožec	hlava mytológia rozprávka tvár tvár jednorožca zviera
+drawn:donkey	Somár	blbec cicavec osol pako truľo tvrdohlavec zviera
+drawn:zebra	Zebra	príroda pruhy zviera
+drawn:deer	Jeleň	hlava jeleňa les príroda vysoká zver zviera
+drawn:moose	Los	cicavec parohy zviera
+drawn:bison	Zubor	bizón črieda zviera
+drawn:cow	Krava	býk farma gazdovstvo kravička mlieko mú príroda statok zviera
+drawn:cow-face	Hlava kravy	bú farma gazdovstvo hlava krava mlieko mú príroda rohy statok tvár tvár kravy zviera
+drawn:ox	Býk	farma horoskop príroda vôl zviera
+drawn:water-buffalo	Byvol	afrika príroda voda vodný zoo zviera
+drawn:pig	Prasa	bravčové farma gazdovstvo ošípaná prasnica príroda sádlo slanina statok sviňa zviera
+drawn:pig-face	Hlava prasaťa	bravčovina farma gazdovstvo hlava prasa príroda sádlo slanina statok tvár tvár prasaťa zviera
+drawn:boar	Diviak	les prasa príroda sviňa zviera
+drawn:ram	Baran	dedina farma gazdovstvo horoskop ovca príroda rohy salaš samec statok zviera
+drawn:ewe	Ovca	baran bé farma gazdovstvo príroda salaš samica vlna zviera
+drawn:goat	Koza	cap farma gazdovstvo horoskop hory kozorožec príroda statok zverokruh zviera
+drawn:camel	Dromedár	hrb jeden hrb jednohrbá príroda púšť ťava zviera
+drawn:two-hump-camel	Ťava	baktrijská dvojhrbá hrb príroda púšť zviera
+drawn:llama	Lama	alpaka guanako huanako huňatá vikuňa vlna zviera
+drawn:giraffe	Žirafa	afrika príroda rohy škvrny zoo zviera
+drawn:elephant	Slon	príroda ZOO zviera
+drawn:mammoth	Mamut	chlpatý huňatý kel mamutí vyhynutý vymretý zviera
+drawn:rhinoceros	Nosorožec	afrika hlava hlava nosorožca príroda roh zoo zviera
+drawn:hippopotamus	Hroch	hroší hrošia koža hrošica hrošík vodný kôň zviera
+drawn:mouse	Myš	biela myš príroda zviera
+drawn:mouse-face	Hlava myši	hlava myš príroda tvár tvár myši zviera
+drawn:rat	Potkan	kanál krysa odpad príroda stoka zviera
+drawn:hamster	Škrečok	domáce zviera hlava myš príroda tvár tvár škrečka zviera
+drawn:rabbit	Zajac	domáce zviera les príroda zajačik zviera
+drawn:rabbit-face	Hlava zajaca	domáce zviera hlava príroda tvár tvár zajaca ušiak zajac zajačik zajko
+drawn:chipmunk	Veverica	čipmank les príroda veverička zviera
+drawn:beaver	Bobor	hrádza priehrada voda zuby zviera
+drawn:hedgehog	Jež	ježko pichľavý pichliač príroda schúlený zviera
+drawn:bat	Netopier	batman príroda upír zviera
+drawn:bear	Medveď	grizzly hlava kodiak les med príroda tvár tvár medveďa zviera
+drawn:polar-bear	Ľadový medveď	biely medveď polárny
+drawn:koala	Koala	austrália medveď príroda protinožci zviera
+drawn:panda	Panda	bambus čína hlava príroda tvár tvár pandy zviera
+drawn:sloth	Leňoch	lenivosť lenivý pomalý
+drawn:otter	Vydra	hravé lovec rýb loví ryby rybolov
+drawn:skunk	Skunk	smrad smradľavý
+drawn:kangaroo	Kengura	Austrália austrálsky cicavec hopsať kengurka skákať Skippy skok skokan vačkovec zviera
+drawn:badger	Jazvec	dobiedzač dotierať mediar mediar svetlochrbtý medojed medojed kapský mellivora capensis obťažovať otravovať ratel samotár zviera
+drawn:monkey	Opica	banány džungľa opička príroda zviera
+drawn:monkey-face	Hlava opice	banán hlava opica príroda tvár tvár opice zvedavá zvedavý george zviera
+drawn:gorilla	Gorila	opica príroda zviera
+drawn:orangutan	Orangutan	ľudoop ľudoopica
+drawn:paw-prints	Labky	labka laby nohy odtlačky labiek odtlačok stopy zviera
+drawn:turkey	Moriak	morka príroda Vďakyvzdanie
+drawn:chicken	Sliepka	kura kuriatko príroda vtáka zviera
+drawn:rooster	Kohút	farma gazdovstvo príroda statok vták zviera
+drawn:hatching-chick	Liahnuce sa kurča	kura kuriatko liahnúce sa liahnuť sa malé príroda škrupina vajce zviera
+drawn:baby-chick	Kurča	kuriatko malé príroda vtáčik vták zviera
+drawn:front-facing-baby-chick	Kurča spredu	farma gazda kuriatko malé príroda statok veľká noc zviera
+drawn:bird	Vták	holub ornitológa príroda zviera
+drawn:penguin	Tučniak	antarktída príroda zviera
+drawn:dove	Holubica	biela holubica lietať mier príroda vták zviera
+drawn:eagle	Orol	príroda vták zviera
+drawn:duck	Kačka	káčer kačica vták zviera
+drawn:swan	Labuť	balet biela elegancia elegantná labutie jazero labutie mláďa mladá labuť perie škaredé káčatko vták zviera
+drawn:goose	Hus	gagotať hlúpy hydina vták zviera
+drawn:owl	Sova	les lietať múdrosť príroda vták výr zviera
+drawn:dodo	Dront	dodo maurícijský nelietavý vyhynutý vymretý zviera
+drawn:flamingo	Plameniak	nápadný okázalý tropický
+drawn:peacock	Páv	farebný honosný krásny vták nadutý nafúkaný okrasný vták páví chvost pávica pávie oko pávie pero pestrofarebný pyšný vejárovitý chvost veľkolepý vták zviera
+drawn:parrot	Papagáj	farebný hovoriť opakovať ako papagáj pirát rozprávať ukecaný uškriekaný vták zviera
+drawn:blackbird	Čierny vták	čierna čierny drozd havran škorec vrana vták zobák zviera
+drawn:phoenix-bird	Fénix	fantázia nesmrteľný obnova ohnivý vták oživenie povstať pretvoriť reinkarnácia vzostup znovuzrodenie
+drawn:feather	Pierko	lietanie perie pero vták
+drawn:wing	Krídlo	anjelské lietanie mytológia nebeský vták
+drawn:frog	Žaba	hlava princezná príroda rozprávka tvár tvár žaby voda zviera
+drawn:crocodile	Krokodíl	aligátor florida príroda zoo zviera
+drawn:turtle	Korytnačka	pancier príroda zviera
+drawn:lizard	Jašterica	plaz príroda zviera
+drawn:snake	Had	hadonos horoskop kobra nosič plaz príroda zmija zverokruh zviera
+drawn:dragon-face	Hlava draka	čínsky drak hlava príroda rozprávka šarkan tvár tvár draka zviera
+drawn:dragon	Drak	čínsky drak príroda rozprávka rytier šarkan zelený drak zviera
+drawn:sauropod	Sauropód	brachiosaurus brontosaurus dinosaurus diplodocus príroda sauropod
+drawn:t-rex	Tyrannosaurus	dinosaurus príroda rex T-Rex zviera
+drawn:spouting-whale	Veľryba s gejzírom	chŕliaca gejzír oceán príroda ryba tvár veľryba veľryba chrliaca vodu voda zviera
+drawn:whale	Veľryba	cicavec more oceán príroda zviera
+drawn:dolphin	Delfín	fliper more oceán pláž plutva príroda zviera
+drawn:seal	Uškatec	more oceán plutvonožec tuleň zviera
+drawn:fish	Ryba	horoskop jedlo more oceán príroda rybolov ryby voda zverokruh zviera
+drawn:tropical-fish	Tropická ryba	oceán ryba tropická voda zviera
+drawn:blowfish	Štvorzubec	dvojzubec príroda ryba zviera
+drawn:shark	Žralok	príroda ryba zviera
+drawn:octopus	Chobotnica	chápadlá more oceán príroda zviera
+drawn:spiral-shell	Špirálovitá mušľa	mušľa oceán pláž príroda škebľa špirálovitá
+drawn:coral	Koral	klíma klimatické zmeny more oceán útes
+drawn:jellyfish	Medúza	bezstavovec bolesť chápadlá more planktón podmorský svet popáliť popŕhliť želé žihadlo zviera
+drawn:crab	Krab	horoskop oceán príroda rak voda zverokruh zviera
+drawn:lobster	Homár	dary mora klepetá kôrovec krab morské plody morský rak morský živočích pancier plody mora polievka z homára rak zviera
+drawn:shrimp	Kreveta	hlad jedlo mäkkýš malá oceán príroda zviera
+drawn:squid	Kalmár	jedlo mäkkýš oceán príroda zviera
+drawn:oyster	Ustrica	perla potápanie
+drawn:snail	Slimák	príroda záhrada zviera
+drawn:butterfly	Motýľ	hmyz krása modrý motýľ pekný príroda zviera
+drawn:bug	Húsenica	chrobák hmyz príroda záhrada zviera
+drawn:ant	Mravec	chrobák hmyz príroda záhrada zviera
+drawn:honeybee	Včela	čmeliak hmyz jar kvety med príroda včela medonosná zviera
+drawn:beetle	Chrobák	hmyz ploštica zelený zviera
+drawn:lady-beetle	Lienka	chrobák hmyz kravička pánbožkova príroda záhrada zviera
+drawn:cricket	Svrček	chrobák cvrček hmyz kobylka príroda rovnokrídly saranča
+drawn:cockroach	Šváb	hmyz škodca špina zviera
+drawn:spider	Pavúk	chrobák hmyz príroda zviera
+drawn:spider-web	Pavučina	pavúk sieť
+drawn:scorpion	Škorpión	horoskop púšť zverokruh zviera
+drawn:mosquito	Komár	bzučanie bzukot choroba exotická choroba hmyz horúčka malária poštípanie štípanec uštipnutie vírus
+drawn:fly	Mucha	bzučivka červ choroba hmyz škodca zhnité zviera
+drawn:worm	Dážďovka	červ červík zviera
+drawn:microbe	Mikrób	améba baktéria biológia jednobunkový organizmus laboratórium meňavka mikrobiológia mikroorganizmus organizmus prvok veda vírus výskum živočích
+drawn:empty-nest	Prázdne hniezdo	domov hniezdenie hniezdo
+drawn:nest-with-eggs	Hniezdo s vajcami	hniezdenie hniezdo vajce vajíčko vtáča vták
+drawn:sun	Slnko	hviezda jas jasno lúče počasie príroda slnečno slniečko vesmír
+drawn:new-moon	Nov	mesiac noc nočná obloha počasie príroda tmavý vesmír
+drawn:first-quarter-moon	Prvá štvrť mesiaca	dorastajúci mesiac mesiac v prvej štvrtine noc nočná obloha počasie príroda štvrť štvrtina vesmír
+drawn:full-moon	Spln	mesiac nočná obloha obloha počasie vesmír
+drawn:crescent-moon	Polmesiac	dorastá mesiac počasie príroda ramadán vesmír
+drawn:star	Hviezda	astronómia biela stredná hviezda hviezdy stredná hviezda
+drawn:glowing-star	Žiariaca hviezda	hviezda jas noc nočná príroda trblietajúca sa hviezda trblietajúce sa trblietanie trblietať záblesk žiariť
+drawn:shooting-star	Padajúca hviezda	hviezda kométa padajúca vesmír
+drawn:comet	Kométa	meteor vesmír
+drawn:cloud-with-rain	Dažďový oblak	dážď oblačno oblak počasie prší
+drawn:cloud-with-snow	Snehový oblak	chladno mráz oblak počasie príroda sneh sneží studený zima
+drawn:cloud-with-lightning	Oblak s bleskom	blesk búrka oblak počasie
+drawn:cloud-with-lightning-and-rain	Oblak s bleskom a dažďom	búrka dážd hrom oblak počasie príroda
+drawn:sun-behind-cloud	Slnko za oblakom	oblačno oblak počasie polooblačno slnko zamračené
+drawn:sun-behind-rain-cloud	Slnko za dažďovým oblakom	dážď oblak počasie prehánky príroda slnko
+drawn:tornado	Tornádo	oblak počasie príroda vietor vzdušný vír
+drawn:cyclone	Cyklón	kolotoč počasie špirála tajfún točiaca sa hlava tornádo
+drawn:wind-face	Vietor	fujavica fúkanie oblak počasie príroda tvár zima
+drawn:rainbow	Dúha	bisexuál dážď farebná dúha gay lesba LGBT lgbtqia počasie pride príroda transsexuál
+drawn:snowflake	Snehová vločka	počasie príroda sneh studené zima
+drawn:snowman-without-snow	Snehuliak bez snehu	počasie sneh snehuliak studené zima
+drawn:fire	Oheň	horenie horúci plameň požiar prostriedok teplo
+drawn:droplet	Kvapka	komixové počasie pot príroda slza smútok studené tekutina voda
+drawn:water-wave	Morská vlna	cunami Kanagawa oceán počasie surf surfovať vlna voda
+drawn:mountain	Vrch	cestovanie hora kopec príroda štít
+drawn:snow-capped-mountain	Zasnežený vrch	cestovanie chlad hora hory so zasneženými vrcholmi príroda sneh vrch vrchol
+drawn:volcano	Sopka	cestovanie erupcia hora počasie príroda vrch
+drawn:rock	Kameň	balvan drsný skala tvrdý
+drawn:evergreen-tree	Ihličnatý strom	borovica ihličnan jedľa jedlička les neopadavý príroda rastlina smrek strom vianoce vianočný stromček vždyzelený
+drawn:deciduous-tree	Listnatý strom	opadavý príroda rastlina strom
+drawn:palm-tree	Palma	pláž príroda rastlina strom tropický
+drawn:cactus	Kaktus	pichliače príroda púšť rastlina sucho
+drawn:seedling	Sadenica	klíčiť listy mladá príroda rastlina výhonok
+drawn:herb	Bylina	bylinka list príroda rastlina
+drawn:shamrock	Trojlístok	írsky príroda rastlina šťastie zelený
+drawn:four-leaf-clover	Štvorlístok	4 ďatelina írsky list príroda rastlina šťastie šťastný štyri
+drawn:maple-leaf	Javorový list	javor jeseň kanada list opadavý padať príroda rastlina
+drawn:fallen-leaf	Opadnutý list	jeseň list opadavý padať príroda rastlina
+drawn:leaf-fluttering-in-wind	List vo vetre	fúkať list príroda rastlina vánok vietor
+drawn:sheaf-of-rice	Snop ryže	farma jačmeň jedlo klas rastlina ryža
+drawn:potted-plant	Kvetináč	dekorácia doma rásť rastlina výzdoba zalievať zeleň
+drawn:bouquet	Kytica	kvetina láska narodeniny príroda rande rastlina romanca ruže výročie
+drawn:cherry-blossom	Čerešňový kvet	čerešňa jar kvet kvetina príroda rastlina
+drawn:rosette	Ružička	kvet príroda rastlina rozeta
+drawn:lotus	Lotos	budhizmus Budhizmus čistota hinduizmus Hinduizmus India krása kvet mier pokoj Vietnam
+drawn:rose	Ruža	červená kvetina láska príroda rastlina sad valentín záhrada
+drawn:wilted-flower	Zvädnutá kvetina	kvet kvetina príroda ruža záhrada zvädnutá
+drawn:hibiscus	Ibištek	kvet kvetina príroda rastlina rozkvitnutá
+drawn:sunflower	Slnečnica	kvet kvetina príroda rastlina slnko
+drawn:blossom	Kvet	kvetina lúka príroda púpava rastlina žltá kvetina
+drawn:tulip	Tulipán	kvet kvetina kvitnúť príroda rastlina rozkvitnúť
+drawn:hyacinth	Hyacint	jar kvet levanduľa lupina papuľka pyštek
+drawn:mushroom	Huba	hríb mario muchotrávka príroda rastlina
+drawn:red-apple	Červené jablko	červené diéta jablko jedlo ovocie rastlina životospráva
+drawn:pear	Hruška	jedlo ovocie príroda rastlina sad záhrada
+drawn:peach	Broskyňa	jedlo ovocie rastlina
+drawn:cherries	Čerešne	čerešňa červená jedlo ovocie rastlina
+drawn:strawberry	Jahoda	jedlo ovocie rastlina záhrada
+drawn:blueberries	Čučoriedky	bobuľa čučoriedka jedlo ovocie
+drawn:grapes	Hrozno	Dionýzos jedlo ovocie rastlina réva vinná réva
+drawn:melon	Cukrový melón	jedlo melón ovocie rastlina žltá dyňa
+drawn:watermelon	Melón	červený melón dyňa jedlo ovocie rastlina vodný melón
+drawn:tangerine	Mandarínka	jedlo mandarinka nektárinka oranžové ovocie pomaranč rastlina vitamín c
+drawn:lemon	Citrón	citrus jedlo ovocie rastlina tropické žltý citrón
+drawn:lime	Limetka	citrus džús kokteil kyslé margarita mojito ovocie tequila tropické
+drawn:banana	Banán	draslík hlad jedlo ovocie príroda rastlina
+drawn:pineapple	Ananás	jedlo ovocie piňakoláda rastlina tropické
+drawn:mango	Mango	dužnatý plod jedlo ovocie sladké tropické
+drawn:kiwi-fruit	Kivi	jedlo ovocie
+drawn:coconut	Kokos	jedlo kokosový orech orech ovocie palma piña colada piňakoláda
+drawn:olive	Oliva	jedlo
+drawn:tomato	Paradajka	červená jedlo rajčina rastlina záhrada zelenina
+drawn:avocado	Avokádo	hlad jedlo ovocie
+drawn:eggplant	Baklažán	jedlo ľuľok rastlina záhrada zelenina
+drawn:potato	Zemiak	hlad jedlo príroda záhrada zelenina
+drawn:carrot	Mrkva	jedlo karotka príroda záhrada zelenina
+drawn:ear-of-corn	Kukuričný klas	farma gazdovstvo jedlo klas kukurica kukuričný rastlina
+drawn:hot-pepper	Čili paprička	čili feferónka hlad jedlo korenie pálivá paprika príroda rastlina štipľavá zelenina
+drawn:bell-pepper	Kapia	jedlo paprika zelenina
+drawn:cucumber	Uhorka	jedlo kvašák kyslá nakladaná zaváraná zelenina
+drawn:leafy-green	Listová zelenina	bok čoj čínska kapusta hlávkový šalát jedlo kapusta kel pak čoj šalát zelené zelenina
+drawn:broccoli	Brokolica	jedlo kapusta záhrada zelenina
+drawn:garlic	Cesnak	dochutenie korenie ochutenie zelenina
+drawn:onion	Cibuľa	dochutenie korenie ochutenie zelenina
+drawn:peanuts	Arašidy	arašid jedlo orech zelenina
+drawn:beans	Fazuľa	jedlo malý struk strukovina
+drawn:chestnut	Gaštan	les príroda rastlina
+drawn:ginger-root	Koreň ďumbiera	koreň korenina pivo rastlina štipľavý zázvor zdravie
+drawn:pea-pod	Hrachový struk	edamame fazuľa hrach struk strukovina vegetariánske zelenina
+drawn:brown-mushroom	Hnedý hríb	huba huby jedlo príroda vegetarián výhonok zelenina
+drawn:bread	Chlieb	bochník jedlo karbohydráty múčny peceň pšenica reštaurácia sacharidy toastový chlieb
+drawn:croissant	Croissant	francúzske francúzsky jedlo pečivo rožok
+drawn:baguette-bread	Bageta	chlieb francúzske jedlo pečivo
+drawn:flatbread	Chlebová placka	arabský chlieb jedlo lavaš naan pečivo pita placka tortilla
+drawn:pretzel	Praclík	jedlo pečivo skrútené skrútený slané spletený
+drawn:bagel	Bagel	chleba chlieb nátierka pečivo pekáreň pomazánka raňajky žemľa
+drawn:pancakes	Lievance	jedlo lievance so sirupom lievanec palacinka palacinky
+drawn:waffle	Vafľa	forma mriežka múčnik raňajky sendvičovač vaflovač vafľovač
+drawn:cheese-wedge	Kus syra	ementál jedlo syr
+drawn:butter	Maslo	mliečne mliečny výrobok mliekareň mliekarenské
+drawn:egg	Vajce	jedlo vajíčko
+drawn:cooking	Varenie	hlad jedenie jedlo panvica praženica reštaurácia vajce volské oko
+drawn:meat-on-bone	Mäso s kosťou	hlad jedlo kosť mäso
+drawn:poultry-leg	Kuracie stehno	hlad hydina hydinové stehno jedlo kosť kura mäso morka
+drawn:cut-of-meat	Plátok mäsa	bravčové červené mäso jahňací steak jahňacie jedlo kotleta krvavé mäso rezeň steak
+drawn:bacon	Slanina	hlad jedlo mäso sádlo varenie
+drawn:hamburger	Hamburger	burger cheeseburger fast food hlad jedlo
+drawn:french-fries	Hranolčeky	fast food hranolky jedlo pomfritky zemiakové hranolky
+drawn:pizza	Pizza	hlad jedlo kus saláma syr
+drawn:hot-dog	Párok v rožku	fast food hlad hotdog jedlo párok rožok v rožku
+drawn:sandwich	Sendvič	chlieb desiata jedlo obložený chlieb plátky
+drawn:taco	Taco	jedlo mexické placka
+drawn:burrito	Burrito	jedlo mexické rolka tortilla wrap
+drawn:tamale	Tamal	jedlo kukuričné cesto mexické pamonha
+drawn:stuffed-flatbread	Gyros	falafel jedlo kebab placka plnené plnený sendvič
+drawn:falafel	Falafel	bôby cícer fašírka gule guličky
+drawn:shallow-pan-of-food	Panvica s jedlom	hrniec jedlo kastról kuchyňa paella panvica rajnica varenie zapečené jedlo
+drawn:pot-of-food	Kotlík s jedlom	hlad hrniec jedlo kastról kotlík miska polievka tanier tanier jedla
+drawn:fondue	Fondue	čokoláda jedlo rozpustiť švajčiarske syr tavený syr
+drawn:bowl-with-spoon	Misa s lyžicou	cereálie jedlo kaša lyžička miska s lyžicou ovsené vločky polievka puding raňajky
+drawn:green-salad	Šalát	hlad jedlo zdravie zelený
+drawn:popcorn	Pukance	fast food film jedlo kino popcorn
+drawn:salt	Soľ	chuť chuťová prísada jedlo korenie koreniť ochucovadlo ochutenie ochutiť okoreniť posoliť príchuť slaný soľnička
+drawn:canned-food	Konzerva	jedlo jedlo v konzerve plechovica plechovka
+drawn:honey-pot	Pohár medu	džbán hlad jedlo macko pu med medveď pohár sladkosť včela
+drawn:bento-box	Krabička na jedlo	balíček bento jedlo ryža sashimi škatuľka sushi
+drawn:rice-ball	Kopček ryže	guľa japonská kopček ryža ryžová guľa
+drawn:rice-cracker	Ryžová sušienka	hlad jedlo kreker morská riasa ryža ryžový kreker sušienka
+drawn:cooked-rice	Uvarená ryža	hlad jedlo miska ryže ryža uvarená
+drawn:curry-rice	Ryža s karí	hlad jedlo kari karí ryža ryža s kari
+drawn:steaming-bowl	Miska s horúcim jedlom	horúci jedlo miska paličky para pariaca sa miska pho polievka ramen reštaurácia rezance tanier
+drawn:spaghetti	Špagety	cestoviny jedlo mäsové guľky paradajková omáčka reštaurácia talianske
+drawn:sushi	Suši	hlad jedlo losos ryža sushi tuniak
+drawn:fried-shrimp	Pražená kreveta	garnát jedlo kreveta smažená smažené tempura
+drawn:fish-cake-with-swirl	Rybia fašírka	fašírka koláč ryba rybací rybí koláč so špirálou ryžový špirála sushi
+drawn:oden	Jedlo na špajdli	ihlica jedlo kebab morské plody palička ražeň ražniči šašlík špajľa
+drawn:dango	Dango	dezert japonský palička sladkosť špajľa
+drawn:dumpling	Knedlička	buchta buchtička dim sum empanada gyoza haluška jedlo knedlík piroh pirôžok pirôžtek ravioli
+drawn:fortune-cookie	Sušienka s predpoveďou	budúcnosť čínsky koláčik jedlo koláčik šťastia predpoveď proroctvo
+drawn:takeout-box	Rýchle občerstvenie	donáška dovoz jedla jedlo krabička na jedlo paličky ryža škatuľka
+drawn:roasted-sweet-potato	Pečený sladký zemiak	batát jedlo pečený sladký zemiak
+drawn:moon-cake	Mesačný koláč	čínsky jeseň jesenný festival jüe-ping koláč pečivo slávnosť vítanie jesene yuèbǐng
+drawn:soft-ice-cream	Točená zmrzlina	čapovaná dezert jedlo krém sladkosť strojová zmrzlina zmrzlina
+drawn:shaved-ice	Mrazená dreň	dezert dreň hlad jedlo ochutená ľadová drť reštaurácia sladkosť zmrzlina
+drawn:ice-cream	Zmrzlina	dezert jedlo krém sladkosť sorbet
+drawn:doughnut	Šiška	čokoládová šiška dezert donut hlad jedlo sladkosť
+drawn:cookie	Sušienka	čokoláda dezert hlad jedlo koláčik sladkosť
+drawn:birthday-cake	Narodeninová torta	dezert koláč narodeniny oslava sladkosť torta zákusok
+drawn:shortcake	Kus torty	dezert jedlo koláč kus sladkosť torta zákusok
+drawn:cupcake	Košíček	cukor cupcake dezert dobrota koláč lahôdka maškrta pečivo pekáreň pochúťka poleva sladkosť sladký torta zákusok
+drawn:pie	Koláč	cesto jablkový koláč jedlo kúsok koláča ovocný pečivo plnený koláč plnka
+drawn:chocolate-bar	Čokoláda	dezert jedlo sladkosť tabuľka čokolády tyčinka
+drawn:candy	Cukrík	bonbón dezert jedlo maškrta sladkosť zubný kaz
+drawn:lollipop	Lízanka	dezert jedlo lízatko maškrta sladkosť zubný kaz
+drawn:custard	Puding	dezert hlad jedlo koláč koláčik sladkosť zákusok
+drawn:glass-of-milk	Pohár mlieka	jedlo mlieko nápoj pohár
+drawn:baby-bottle	Detská fľaša	detská detská fľaška dojča fľaša jedlo mlieko nápoj novorodenec príkrm
+drawn:teacup-without-handle	Čajová šálka	čaj čajová šálka bez uška drink jedlo nápoj oolong pohár šálka šálka čaju zelený čaj
+drawn:mate	Maté	nápoj pitie
+drawn:bubble-tea	Perlivý čaj	boba bublinky čaj jedlo mlieko nápoj pop boba taiwan tapiokové perly
+drawn:beverage-box	Nápoj v krabičke	džús džús v krabičke krabicový džús nápoj nápojová krabička pitie v krabičke slamka
+drawn:cup-with-straw	Pohár so slamkou	cola drink džús limonáda nápoj piť slamka voda
+drawn:tumbler-glass	Pohár na whisky	alkohol brandy kapurková kbš koňak likér nápoj panák pohár pohárik štamprlík whisky
+drawn:pouring-liquid	Liatie	liať nápoj nehoda pohár prázdny rozliať voda vyliať
+drawn:tropical-drink	Tropický nápoj	bar drink jedlo klub koktejl party tropický
+drawn:beer-mug	Pivový pohár	alkohol bar drink jedlo krígeľ nápoj nemecko oktoberfest pivo pohár polliter
+drawn:clinking-beer-mugs	Štrngajúce pivové poháre	bar drink jedlo krígeľ nazdravie pivo pohár prípitok štrngajúce pivné poháre štrngať štrngnutie
+drawn:clinking-glasses	Štrngajúce poháriky	jedlo nápoj oslavovať pohár prípitok šampanké sekt štrngať štrngnutie
+drawn:bottle-with-popping-cork	Šampanské	bar drink fľaša fľaša s odlietajúcou zátkou jedlo nápoj otváranie zátky sekt zátka
+drawn:sake	Saké	bar drink fľaša japonský jedlo nápoj pohár
+drawn:ice	Kocka ľadu	chlad ľad ľadová kocka ľadovec studený
+drawn:plus	Plus	+ hrubý znak sčítania matematika počítať pripočítať sčítať znak znak sčítania
+drawn:minus	Mínus	- – hrubý znak odčítania matematika odčítanie počítanie znak znak odčítania
+drawn:multiply	Krát	× hrubý znak násobenia násobenie násobiť x znak zrušenie zrušiť
+drawn:divide	Deleno	÷ delenie deliť hrubý znak delenia matematika znak znak delenia
+drawn:heavy-equals-sign	Rovné	matematika odpoveď rovná sa rovnosť
+drawn:infinity	Nekonečno	navždy večný
+drawn:check-mark-button	Začiarkavacie políčko	✓ biely hrubý znak začiarknutia fajka hotovo opravené overené začiarknuť začiarknutie zelené tlačidlo
+drawn:check-box-with-check	Začiarknuté políčko	✓ anketa dotazník fajka hotovo odpoveď políčko začiarkavacie začiarknuť začiarknuté
+drawn:cross-mark-button	Tlačidlo s krížikom	× krát krížik násobenie štvorec x znak
+drawn:hollow-red-circle	Prázdny červený kruh	červený kruh o veľký veľký hrubý kruh
+drawn:red-question-mark	Červený otáznik	? interpunkcia otázka otáznik znak
+drawn:red-exclamation-mark	Červený výkričník	! interpunkcia nebezpečenstvo pozor výkričník výstraha znak zvolanie
+drawn:double-exclamation-mark	Dvojitý výkričník	! !! interpunkcia interpunkčné znamienka výkričník výstraha znak zvolanie
+drawn:exclamation-question-mark	Výkričník s otáznikom	interpunkcia interpunkčné znamienka otázka výkričník znak
+drawn:information	Informačný zdroj	i informácie tlačidlo i značka
+drawn:warning	Varovanie	upozornenie výkričník značka
+drawn:no-entry	Zákaz vjazdu	jednosmerná nie premávka vjazd vstup zákaz zakázané zakázaný značka
+drawn:prohibited	Zákaz	nie vstup zakázané zakázaný značka
+drawn:no-smoking	Zákaz fajčenia	fajčenie nefajčiť nepovolené nie zákaz zakázané
+drawn:no-littering	Neodhadzujte odpadky	nepovolené nie odpad zákaz zákaz odpadkov zakázané
+drawn:no-bicycles	Zákaz bicyklov	bicykel dopravný prostriedok nepovolené nie zákaz zákaz cyklistov zakázané zakázaný
+drawn:no-pedestrians	Zákaz chodcov	chodec nie zákaz zákaz vstupu zakázané
+drawn:no-mobile-phones	Zákaz mobilov	bez mobilov mobil mobilný nepovolené telefón zákaz zakázané zakázaný
+drawn:no-one-under-eighteen	Zákaz vstupu do osemnásť rokov	18 maloletí nepovolené nie osemnásť vekové obmedzenie zákaz osobám mladším ako osemnásť rokov zákaz vstupu osobám mladším ako osemnásť rokov zakázané
+drawn:non-potable-water	Nepitná voda	nepitná nepovolené nie otrávená voda zákaz zakázané
+drawn:children-crossing	Deti na ceste	chodec deti prechádzajúce cez cestu dieťa prechádzajúce premávka
+drawn:radioactive	Rádioaktivita	značka
+drawn:biohazard	Biologické riziko	biohazard značka značka biologického nebezpečenstva
+drawn:stop-sign	Značka stop	osemuholník stop zastaviť značka značka zastavenia
+drawn:construction	Práce na ceste	bariéra blokovať uzávera zábrana
+drawn:up-arrow	Šípka nahor	hore kardinálne nahor sever šípka smer tlačidlo
+drawn:up-right-arrow	Šípka doprava nahor	doprava nahor interkardinálne severovýchod šikmo šípka šípka nahor a doprava smer svetové strany
+drawn:right-arrow	Šípka doprava	doprava kardinálne šípka smer tlačidlo východ
+drawn:down-right-arrow	Šípka doprava nadol	doprava nadol interkardinálne juhovýchod šikmo šípka šípka doprava a nadol smer svetové strany
+drawn:down-arrow	Šípka nadol	dole dolu juh nadol šípka smer tlačidlo
+drawn:down-left-arrow	Šípka doľava nadol	doľava nadol interkardinálne juhozápad šikmo šípka šípka doľava a nadol smer svetové strany
+drawn:left-arrow	Šípka doľava	doľava kardinálne šípka smer tlačidlo vľavo západ
+drawn:up-left-arrow	Šípka doľava nahor	doľava nahor kardinálne severozápad šikmo šípka smer svetové strany
+drawn:up-down-arrow	Šípka nahor aj nadol	dole hore šípka
+drawn:left-right-arrow	Šípka doprava aj doľava	obojstranná šípka šípka vľavo aj vpravo
+drawn:right-arrow-curving-left	Šípka doprava zakrivená doľava	naspäť šípka
+drawn:left-arrow-curving-right	Šípka doľava zakrivená doprava	šípka
+drawn:right-arrow-curving-up	Šípka doprava zakrivená nahor	hore šípka tlačidlo
+drawn:right-arrow-curving-down	Šípka doprava zakrivená nadol	dole nadol šípka tlačidlo
+drawn:clockwise-vertical-arrows	Zvislé šípky v smere hodinových ručičiek	hrať dokola šípka v smere hodinových ručičiek znovu načítať
+drawn:counterclockwise-arrows-button	Šípky proti smeru hodinových ručičiek	dejavu prehrať znovu pretočiť proti smeru hodinových ručičiek šípka tlačidlo so šípkami proti smeru hodinových ručičiek znova
+drawn:recycling-symbol	Symbol recyklácie	recyklácia recyklovanie recyklovaný recyklovať
+drawn:currency-exchange	Zmenáreň	banka dolár mena peniaze yen
+drawn:play-button	Tlačidlo prehrávania	doprava prehrať šípka tlačidlo trojuholník
+drawn:pause-button	Tlačidlo pozastavenia	dvojitý pás pauza pozastaviť tlačidlo zvislé
+drawn:stop-button	Tlačidlo zastavenia	stop štvorec tlačidlo Zastaviť zastaviť
+drawn:record-button	Tlačidlo nahrávania	kruh nahrať nahrávanie tlačidlo Nahrávanie tlačidlo Zaznamenať zaznamenať
+drawn:eject-button	Tlačidlo vysunutia	vysunúť
+drawn:play-or-pause-button	Tlačidlo prehrávania a pozastavenia	doprava pozastaviť prehrať šípka tlačidlo Prehrať a pozastaviť trojuholník
+drawn:fast-forward-button	Tlačidlo pretáčania dopredu	dopredu dvojitá pretočiť rýchlo šípka tlačidlo
+drawn:next-track-button	Tlačidlo ďalšej skladby	ďalšia položka ďalšia skladba preskočiť šípka tlačidlo Ďalšia skladba trojuholník zrýchlené prehrávanie
+drawn:reverse-button	Tlačidlo spätného prehrávania	doľava pretočiť späť šípka späť tlačidlo tlačidlo Pretočiť späť tlačidlo spiatočného prehrávania trojuholník
+drawn:fast-reverse-button	Tlačidlo pretáčania späť	dvojitá pretočiť šípka späť tlačidlo Rýchlo pretočiť späť
+drawn:last-track-button	Tlačidlo predošlej skladby	predchádzajúca položka predchádzajúca skladba predošlý šípka späť tlačidlo tlačidlo Posledná skladba trojuholník
+drawn:upwards-button	Tlačidlo nahor	červené hore šípka tlačidlo tlačidlo Nahor
+drawn:fast-up-button	Tlačidlo rýchlo nahor	dvojitá hore nahor Rýchlo nahor šípka tlačidlo Rýchlo nahor
+drawn:downwards-button	Tlačidlo nadol	červené nadol šípka tlačidlo
+drawn:fast-down-button	Tlačidlo rýchlo nadol	dole dvojitá nadol šípka tlačidlo Rýchlo nadol
+drawn:shuffle-tracks-button	Tlačidlo náhodného prehrávania	premiešať preskočiť šípka skrížená tlačidlo Striedavo prehrávať skladby
+drawn:repeat-button	Tlačidlo opakovania	opakovanie opakovať proti smere hodinových ručičiek šípka tlačidlo Opakovať
+drawn:repeat-single-button	Tlačidlo opakovania skladby	raz šípka tlačidlo Opakovať skladbu v smere hodinových ručičiek
+drawn:cinema	Kino	film kamera tlačidlo zábava
+drawn:dim-button	Tlačidlo stlmenia jasu	jas stlmiť tlačidlo Stlmiť znížiť
+drawn:bright-button	Tlačidlo jasu	jas jasný slniečko slnko svetlo tlačidlo Jas
+drawn:antenna-bars	Sila signálu	anténa mobil mobilné operátor pás signál telefón
+drawn:wireless	Bezdrôtový	hotspot internet počítač pripojenie sieť wifi
+drawn:vibration-mode	Vibračný režim	mobil mobilný režim telefón tichý režim vibrácia
+drawn:mobile-phone-off	Vypnutý mobil	mobil mobilý telefón vypnuté vypnutý mobilný telefón
+drawn:speaker-low-volume	Nízka hlasitosť	hlasitosť nahlas reproduktor zvuk
+drawn:speaker-medium-volume	Stredná hlasitosť	hlasitosť reproduktor stredná vlna zapnutý reproduktor zvuk
+drawn:speaker-high-volume	Vysoká hlasitosť	hlasitosť nahlas nahlas zapnutý reproduktor reproduktor vysoká zvuk
+drawn:muted-speaker	Vypnutý reproduktor	hlasitosť reproduktor stlmený tichý vypnutý
+drawn:bell-with-slash	Prečiarknutý zvon	nepovolené nie prečiarknutý zvoniec stíšené stlmené ticho zakázané zakázané zvonenie zvonec
+drawn:loudspeaker	Amplión	dedina hudba nahlas rozhlas verejný rozhlas zvuk
+drawn:megaphone	Megafón	povzbudzovanie zvuk
+drawn:mens-room	Pánske toalety	muž mužské wc toaleta wc záchod
+drawn:womens-room	Dámske toalety	toaleta wc záchod žena ženské wc
+drawn:restroom	Toalety	wc záchod
+drawn:baby-symbol	Prebaľovacia miestnosť	dieťa prebalenie značka
+drawn:wheelchair-symbol	Invalidný vozík	handikepovaný hendikep invalid prístup
+drawn:potable-water	Pitná voda	drink kohútik pitie pitná voda vodovod
+drawn:litter-in-bin-sign	Symbol odpadkového koša	odpadkový kôš odpadky smeti symbol vyhodiť smeti
+drawn:passport-control	Pasová kontrola	hranica kontrola letisko pas
+drawn:customs	Colná prehliadka	balenie batožina clo colnica hranica kufor zákon
+drawn:baggage-claim	Výdaj batožiny	batožina cestovanie kufor letisko náklad výdaj výlet
+drawn:left-luggage	Úschovňa batožiny	batožina skrinka tašky úschovňa
+drawn:p-button	Štítok P	P parkovanie parkovisko tlačidlo P značka p
+drawn:atm-sign	Bankomat	atm automat automatický banka hotovosť symbol bankomatu
+drawn:water-closet	Splachovací záchod	toaleta voda wc WC záchod
+drawn:place-of-worship	Modlitebné miesto	bohoslužba chrám kostol modlenie modlitba náboženstvo viera zbožnosť
+drawn:female-sign	Ženský symbol	samica žena
+drawn:male-sign	Mužský symbol	muž samec
+drawn:transgender-symbol	Transgenderový symbol	transgender
+drawn:medical-symbol	Lekársky symbol	asklépios eskulap farmácia had lekárstvo medicína
+drawn:atom-symbol	Symbol atómu	ateista ateistické atóm
+drawn:latin-cross	Latinský kríž	katolícky kresťanské kresťanstvo kríž náboženstvo viera
+drawn:orthodox-cross	Pravoslávny kríž	kresťan kresťanské kresťanstvo kríž náboženstvo ortodoxný kríž viera
+drawn:star-of-david	Dávidova hviezda	dávid davidova hviezda hviezda judaizmus náboženstvo viera žid židovské židovstvo
+drawn:menorah	Menóra	chanuka judaizmus náboženstvo sedemramenný svietnik viera židovský židovstvo
+drawn:star-and-crescent	Hviezda a polmesiac	islam moslim náboženstvo ramadán viera
+drawn:om	Óm	hindu hinduizmus indické náboženstvo viera
+drawn:wheel-of-dharma	Koleso dharmy	budhista dharma koleso koleso Dharmy náboženstvo viera
+drawn:yin-yang	Jin a jang	jang jin náboženstvo tao taoista viera
+drawn:khanda	Khanda	khalsa náboženstvo sikhizmus viera
+drawn:dotted-six-pointed-star	Šesťcípa hviezda s bodkou uprostred	dávidova hviezda hviezda judaizmus šesťcípa hviezda s bodkou šťastie židovská
+drawn:peace-symbol	Symbol mieru	hippies mier viera
+drawn:aries	Znamenie barana	baran horoskop škopec zverokruh
+drawn:taurus	Znamenie býka	býk byvol horoskop zverokruh
+drawn:gemini	Znamenie blížencov	Blíženci dvojičky horoskop zverokruh
+drawn:cancer	Znamenie raka	horoskop rak zverokruh
+drawn:leo	Znamenie leva	horoskop lev zverokruh
+drawn:virgo	Znamenie panny	horoskop panna zverokruh
+drawn:libra	Znamenie váh	horoskop rovnováha spravodlivosť váhy zverokruh
+drawn:scorpio	Znamenie škorpióna	horoskop škorpión zverokruh
+drawn:sagittarius	Znamenie strelca	horoskop strelec zverokruh
+drawn:capricorn	Znamenie kozorožca	horoskop koza kozorožec zverokruh
+drawn:aquarius	Znamenie vodnára	horoskop voda vodna vodnár zverokruh
+drawn:pisces	Znamenie rýb	horoskop ryba ryby zverokruh
+drawn:ophiuchus	Znamenie hadonosa	had hadonos horoskop zverokruh
+drawn:heart-suit	Srdce	červená cit farba hra karta láska srdcia žolík
+drawn:spade-suit	Pika	čierna farba hra karta žolík
+drawn:club-suit	Kríž	čierna farba hra karta poker tref trojlístky trojlístok žaluď žolík
+drawn:diamond-suit	Káro	červená farba hra kára karta žolík
+drawn:broken-heart	Zlomené srdce	emócia rozchod smútok srdce zlomené zlomiť
+drawn:growing-heart	Rastúce srdce	láska nervózne pulz radosť rastúce srdce tlkot srdca vzrušené
+drawn:beating-heart	Tlčúce srdce	buchot srdca emócia láska milujem ťa pulz pulzovanie srdce tlčúce tlkot tlkot srdca
+drawn:revolving-hearts	Krúžiace srdcia	city emócia krúžiace láska otáčajúce sa srdce výročie
+drawn:two-hearts	Dve srdcia	emócia láska rande ružová srdce výročie
+drawn:sparkling-heart	Ligotavé srdce	emócia láska ligotanie radosť srdce trblietajúce sa srdce trblietanie vzrušené
+drawn:heart-with-arrow	Srdce so šípom	amor city kupid kupido láska rande romanca šíp srdce
+drawn:heart-with-ribbon	Srdce so stuhou	emócia láska srdce stuha valentín výročie
+drawn:heart-decoration	Ozdoba v tvare srdca	biele srdce emócia fialové srdce ily láska srdce
+drawn:heart-exclamation	Výkričník v tvare srdca	emócia interpunkcia láska srdce výkričník znak zvolanie
+drawn:heart-on-fire	Horiace srdce	láska oheň srdce túžba
+drawn:mending-heart	Srdce s obväzom	dobre lepšie uzdravovať sa zdravšie zotavovať sa
+drawn:love-letter	Ľúbostný list	láska list ľúbostný milostný list pošta romanca srdce valentín zásielka
+drawn:kiss-mark	Odtlačok pier	bozk emócia odtlačok pery pusa romanca sexi
+drawn:heavy-dollar-sign	Znak dolára	bohatstvo dolár hrubý znak dolára mena milión peniaze platiť
+drawn:hundred-points	Sto bodov	100 plný počet skóre sto súhlas určite
+drawn:anger-symbol	Symbol hnevu	hnev japonský symbol hnevu komiks komixové nahnevané zlosť
+drawn:collision	Zrážka	bang bomba buch bum explózia komiks komixové náraz výbuch
+drawn:dizzy	Mám závrat	hviezda hviezdičky kométa komiks komixové mdloby padajúca hviezda závrat
+drawn:zzz	Chŕ	chrápanie komiks spánok únava unavený zzz
+drawn:sweat-droplets	Kvapky potu	cvičenie komiks komixové kvapky pot príroda špliechajúce voda
+drawn:dashing-away	Utekám	beh bežať bežiaci dym komiks komixové letím oblak ponáhľať príroda trieliť utekať vietor zadychčaný
+drawn:hole	Jama	diera kanál
+drawn:speech-balloon	Reč	balón bublina dialóg hovoriť komiks komixové písať rečová bublina sms text
+drawn:left-speech-bubble	Ľavá bublina	dialóg komiks ľavá rečová bublina reč
+drawn:right-anger-bubble	Hnev	balón bublina komiks nahnevaný pravá rečová bublina (hnev) zlosť zúrivý
+drawn:thought-balloon	Myšlienka	balón bublina bublina myšlienky komiks komixové nápad oblak sen sny vynález
+drawn:eye-in-speech-bubble	Oko v bubline	bublina dialóg oko reč svedok
+drawn:musical-note	Nota	hudba štvrťové noty zvuk
+drawn:musical-notes	Noty	hudba nota zvuk
+drawn:high-voltage	Vysoké napätie	blesk búrka elektrické elektrina hrom napätie nebezpečenstvo príroda prúd zásah prúdom
+drawn:sparkles	Iskry	* hviezda iskra kúzlo mágia trblietať sa žiariť
+drawn:sparkle	Iskra	* hviezdička trblietanie
+drawn:eight-spoked-asterisk	Osemcípa hviezdička	* hviezda hviezdička osemcípa zelená
+drawn:eight-pointed-star	Osemcípa hviezda	* hviezda hviezdička oranžová osemcípa
+drawn:trident-emblem	Emblém trojzubca	emblém kotva loď nástroj Poseidón trojzubec znak trojzubca
+drawn:fleur-de-lis	Heraldický symbol ľalie	erb heraldika ľalia rytier skaut symbol
+drawn:name-badge	Menovka	meno odznak
+drawn:part-alternation-mark	Znak začiatku partu	časť graf krivka part značka striedania častí znak
+drawn:curly-loop	Slučka	lano oko pasca povraz uzol viazanie
+drawn:double-curly-loop	Dvojitá slučka	cyklus dvojitá slučka
+drawn:wavy-dash	Vlnovková pomlčka	interpunkcia interpunkčné znamienka vlnitá čiara vlnovka vlnovkovitá
+drawn:diamond-with-a-dot	Kosoštvorec s bodkou	diamant geometria tvar vnútri
+drawn:triangular-flag	Trojuholníková zástava	červená vlajka golf post šport stavba stĺp trojuholník trojuholníková vlajka vlajka
+drawn:black-flag	Čierna zástava	čierna vlajka mávanie vlajka vlajúca vlajúca čierna vlajka zástava
+drawn:white-flag	Biela zástava	biela vlajka vlajka vlajúca biela vlajka vzdať sa zástava
+drawn:chequered-flag	Kockovaná zástava	cieľ formula kockovaná koniec preteky šachovnicová šport víťazstvo vlajka
+drawn:crossed-flags	Skrížené zástavy	japonské kríž oslava prekrížené prekrýžené skrížené vlajky
+drawn:pirate-flag	Pirátska zástava	korisť pirát poklad
+drawn:trophy	Trofej	cena pohár šampión titul víťaz víťazný pohár víťazstvo výhra
+drawn:military-medal	Vojenská medaila	armáda medaila medajla odznak oslava vojenská vyznamenanie
+drawn:sports-medal	Športová medaila	cena hviezda medaila ocenenie šport trikolóra víťaz víťazstvo výhra zlato
+drawn:1st-place-medal	Zlatá medaila	medaila medaila za 1. miesto miesto prvé šampión šport titul trikolóra víťaz víťazstvo výhra zlato
+drawn:2nd-place-medal	Strieborná medaila	druhé medaila medaila za 2. miesto miesto šport striebro trikolóra
+drawn:3rd-place-medal	Bronzová medaila	bronz medaila medaila za 3. miesto miesto šport tretie trikolóra
+drawn:thumbs-up	Palec nahor	+1 áno dobre like nahor ok palec ruka súhlas super
+drawn:thumbs-down	Palec nadol	-1 dole mínus 1 nadol nie palec prst ruka telo zle
+drawn:victory-hand	Víťazstvo	mier prsty v tvare písmena V ruka telo v znamenie víťazstva
+drawn:ok-hand	Výborne	áno ok rozumiem ruka super telo
+drawn:raised-hand	Zdvihnutá ruka	5 päť pozdrav ruka stáť stop telo zodvihnutá ruka
+drawn:backhand-index-pointing-left	Ukazovák doľava	chrbát ruky doľava prst ruka telo ukazovák ukazovák spakruky ukazujúci doľava ukazovať vľavo
+drawn:backhand-index-pointing-up	Ukazovák spakruky nahor	chrbát ruky hore nahor prst ruka spakruky telo ukazovák ukazovák spakruky ukazujúci nahor ukazovák ukazujúci nahor ukazovať
+drawn:backhand-index-pointing-down	Ukazovák spakruky nadol	nadol prst ruka spakruky ukazovák ukazovať
+drawn:index-pointing-at-the-viewer	Ukazovanie ukazovákom	na teba ruka štuchnutie ty ukazovák ukazovanie
+drawn:skull	Lebka	rozprávka smrť smrtka stvorenie telo tvár
+drawn:skull-and-crossbones	Lebka s prekríženými kosťami	lebka pirát skrížené hnáty smrť smrtka stvorenie telo tvár
+drawn:ghost	Duch	bubák fantasy netvor obluda rozprávka strašidlo stvorenie tvár
+drawn:alien	Mimozemšťan	bytosť fantasy obluda rozprávka stvorenie tvár ufo ufón vesmír
+drawn:robot	Robot	automat netvor strašidlo stvorenie tvár tvár robota
+drawn:slightly-smiling-face	Usmievajúca sa tvár	radosť smajlík šťastie tvár úsmev veselý
+drawn:grinning-face	Škeriaca sa tvár	smajlík smajlík s veľkým úsmevom šťastný tvár úškľabok úškrn usmievavá tvár veselý zuby
+drawn:winking-face	Žmurkajúca tvár	flirt mrkajúci smajlík mrknutie sexi tvár žmurk žmurkanie žmurknutie
+drawn:neutral-face	Neutrálna tvár	bez výrazu bez záujmu kamenná neutrálna prázdny pohľad rozpačitý smajlík trápne tvár
+drawn:slightly-frowning-face	Trochu zamračená tvár	mierne zamračená tvár mračiaca sa tvár smajlík smutný tvár zamračená
+drawn:crying-face	Plačúca tvár	nešťastný plač plakať slza smajlík smutná smutné tvár
+drawn:face-with-tears-of-joy	Plačem od smiechu	haha lol plač popukať sa radosť rehot slza smiech sranda tvár
+drawn:smiling-face-with-heart-eyes	Smejúca sa tvár so srdiečkami	emócia láska nádhera oko rande romanca smajlík smejúca sa tvár s očami v tvare srdiečok srdce tvár úsmev
+drawn:smiling-face-with-sunglasses	Smejúca sa tvár s okuliarmi	cool jasné oko okuliare počasie slnečné okuliare slnko smajlík super tvár úsmev
+drawn:thinking-face	Premýšľajúca tvár	hmm myslieť premýšľajúca premýšľať smajlík tvár zamyslený
+drawn:astonished-face	Udivená tvár	absolútne ohromená tvár omg prekvapená smajlík šokovaná tvár udivená úplne wtf zaskočený
+drawn:sleeping-face	Spiaca tvár	spánok spať tvár unavený znudený zzz
+drawn:angry-face	Nahnevaná tvár	frustrovaný hnev nahnevaná nazlostená nešťastný smajlík tvár zamračený zlosť
+drawn:school	Škola	budova učiť sa vzdelanie
+drawn:open-book	Otvorená kniha	čítanie kniha knižnica otvorená román rozprávka učenie vedomosť vzdelanie
+drawn:closed-book	Zatvorená kniha	červená kniha čítanie kniha vzdelanie zatvorená
+drawn:books	Knihy	fantázia kniha knižnica literatúra poviedka román rozprávka škola štúdium vedomosti vzdelanie
+drawn:notebook	Zápisník	notes písanie písať poznámkový zošit
+drawn:notebook-with-decorative-cover	Zápisník so zdobeným obalom	čítanie kniha notes obal písanie vzdelanie zápisník zdobený zošit
+drawn:ledger	Účtovná kniha	blok kreslenie písanie poznámkový zošit skicár zápisník
+drawn:bookmark	Záložka	karty označenie značka
+drawn:bookmark-tabs	Záložky	karta karty karty so záložkami označenie záložka značka
+drawn:scroll	Zvitok	papier papyrus písanie
+drawn:page-facing-up	Líce stránky	dokument list stránka
+drawn:page-with-curl	Ohnutá stránka	čítanie dokument list ohnutie papier skrútená stránka stránka
+drawn:spiral-notepad	Špirálový zápisník	blok notes písanie poznámka špirála zápisník
+drawn:memo	Oznam	ceruzka obežník odkaz poznámka správa
+drawn:pencil	Ceruzka	písať skica
+drawn:crayon	Pastelka	ceruzka farbička farebná ceruzka voskovka
+drawn:pen	Pero	guľôčkové pero písanie
+drawn:fountain-pen	Plniace pero	atrament atramentové pero hrot pero plniace
+drawn:black-nib	Čierne pero	atrament atramentovné pero hrot pero plniace pero tuš
+drawn:paintbrush	Štetec	maľovanie maľovať umenie
+drawn:writing-hand	Píšuca ruka	ceruzka pero písať ruka telo
+drawn:straight-ruler	Rovné pravítko	geometria matematika pravítko rovné
+drawn:triangular-ruler	Trojuholníkové pravítko	geometria matematika pravítko pravouhlý trojuholník zostava
+drawn:paperclip	Sponka na papier	kancelárska spinka príloha spinka sponka
+drawn:linked-paperclips	Spojené sponky na papier	kancelárska spinka prepojenie spinky sponka sponky
+drawn:pushpin	Špendlík	koláž pin pripínačka
+drawn:round-pushpin	Guľatý špendlík	cestovanie mapa pin pripináčik špendlík špendlíkový pripináčik trasa
+drawn:clipboard	Písacia podložka	písanie podložka podložka na písanie poznámka
+drawn:abacus	Počítadlo	abakus deti detské guľôčkové počítadlo guľôčky kalkulácia kalkulačka matematika myslenie hrou počítanie počty škola výpočet
+drawn:input-numbers	Zadávanie čísel	1234 čísla klávesnica numerická zadať
+drawn:input-latin-letters	Zadávanie písmen latinky	abc abeceda latinka písmená zadať zadať písmená latinky
+drawn:input-latin-uppercase	Zadávanie veľkých písmen latinky	ABCD kapitálky latinka písmená veľké písmená zadať zadať veľké písma latinky
+drawn:input-latin-lowercase	Zadávanie malých písmen latinky	abcd latinka malé písmená písmená zadať zadať malé písma latinky
+drawn:input-symbols	Zadávanie symbolov	& % ♪ 〒 zadať zadať symboly
+drawn:globe-showing-americas	Zemeguľa s Amerikou	amerika glóbus glóbus s Amerikami planéta príroda svet zem
+drawn:globe-showing-europe-africa	Zemeguľa s Európou a Afrikou	afrika európa glóbus glóbus s Európou a Afrikou planéta svet zem zemeguľa
+drawn:globe-showing-asia-australia	Zemeguľa s Áziou a Austráliou	austrália ázia glóbus glóbus s Áziou a Austráliou planéta svet zem zemeguľa
+drawn:world-map	Mapa sveta	cestovanie mapa svet
+drawn:compass	Kompas	azimut buzola juh magnet magnetický magnetka navigácia orientácia orientačné preteky orientačný beh sever smer svetové strany východ západ
+drawn:microscope	Mikroskop	laboratórium nástroj škola veda výskum vzdelanie
+drawn:telescope	Ďalekohľad	astronómia hviezdy nástroj noc obloha refraktor teleskop
+drawn:test-tube	Skúmavka	chémia chemička chemik elixír experiment kvapalina laboratórium pokus veda
+drawn:alembic	Krivuľa	banka chémia destilačná nádoba laboratórium nástroj nástroja skúmavka
+drawn:dna	Dna	biológ biológia biologička deoxyribonukleová kyselina DNA dvojzávitnica dvojzávitnicová špirála evolúcia gén genetická informácia
+drawn:artist-palette	Maliarska paleta	farebná galéria maľba maliar múzeum paleta umenie
+drawn:musical-score	Notová osnova	hudba husľový kľúč osnova
+drawn:performing-arts	Divadlo	divadelné maska muzikál opera povolanie scéna Shakespeare umenie
+drawn:classical-building	Historická budova	antika budova dom grécko historické klasicistická panteón
+drawn:brain	Mozog	bystrý inteligentný IQ kôra múdrosť múdry
+drawn:puzzle-piece	Skladačka	diel dielik dieliky kľúč kúsok prepojený puzzle zapadať do seba
+drawn:game-die	Hracia kocka	hra kocka kocky zábava
+drawn:student	Študent	promócia univerzita
+drawn:teacher	Učiteľ	pedagóg profesor škola
+drawn:bus	Autobus	cestovanie doprava dopravný prostriedok škola vozidlo
+drawn:calendar	Kalendár	17 čas dátum
+drawn:framed-picture	Zarámovaný obraz	galéria maľba múzeum obraz rám umenie
+drawn:artist	Maliar	paleta
+drawn:musical-keyboard	Klávesy	hudba klaviatúra klavír nástroj piáno zvuk
+drawn:guitar	Gitara	elektrická gitara hudba nástroj zábava zvuk
+drawn:violin	Husle	hudba nástroj sláčik stradivárky viola zvuk
+drawn:banjo	Bendžo	banjo hudba hudobný nástroj nástroj strunový
+drawn:saxophone	Saxofón	hudba hudobný nástroj nástroj saxafón zvuk
+drawn:trumpet	Trúbka	hudba nástroj trumpeta zvuk
+drawn:postal-horn	Poštová trúba	hudba lesný roh pošta poštová trúba
+drawn:accordion	Akordeón	harmonika hudobný nástroj ťahacia
+drawn:flute	Píšťalka	drevený dychový hudobný nástroj drevený dychový nástroj flauta hudba nástroj orchester pikola záznamník
+drawn:drum	Bubon	bubenícke hudba paličky zvuk
+drawn:long-drum	Kongo	bubenícke bubon hudobný nástroj rytmus
+drawn:maracas	Rumbagule	hrkať hudba nástroj párty perkusie tancovať triasť
+drawn:microphone	Mikrofón	hudba karaoke pieseň spevák spievanie zvuk
+drawn:studio-microphone	Štúdiový mikrofón	hudba mikrofón podcast štúdio zvuk
+drawn:headphone	Slúchadlá	slúchadlo zvuk
+drawn:singer	Spevák	hudba hviezda
+drawn:level-slider	Posúvač	hlasitosť hudba intenzita pošúvač posúvač úrovne úroveň
+drawn:control-knobs	Gombíky	hudba ovládače ovládacie prvky ovládanie zvuk
+drawn:clapper-board	Klapka	akcia film video zábava
+drawn:film-frames	Filmový pás	celuloid film filmový kino okienka pás
+drawn:ticket	Lístok	ústrižok útržok vstupenka
+drawn:admission-tickets	Vstupenky	lístok vstupenka
+drawn:woman-dancing	Tanečníčka	flamenco oslava osoba ples salsa tancovanie tanec tanečník tango zábava žena
+drawn:circus-tent	Šapito	budova cirkus stan zábava
+drawn:carousel-horse	Kolotočový kôň	hody kolotoč kôň zábava
+drawn:statue-of-liberty	Socha slobody	amerika cestovanie mesto new york ny sloboda socha usa veľkomesto
+drawn:satellite-antenna	Satelitná anténa	anténa kontakt satelit tanier veda
+drawn:satellite	Družica	dopravný prostriedok komunikácia satelit veda vesmír výskum
+drawn:rocket	Raketa	aeroplán astronautika cestovanie dopravný prostriedok kozmos štart vesmír
+drawn:flying-saucer	Lietajúci tanier	mimozemský mimozešťania ufo ufóni
+drawn:astronaut	Kozmonaut	astronaut raketa
+drawn:ringed-planet	Planéta s prstencom	planéta prstenec saturn
+drawn:milky-way	Mliečna dráha	noc nočná obloha obloha počasie vesmír
+drawn:globe-with-meridians	Zemeguľa s poludníkmi	glóbus poludníky svet web zem zemeguľa
+drawn:petri-dish	Petriho miska	baktéria biológ biológia biologička bunky chémia experimenty kultivácia kultivovať kultúra
+drawn:thermometer	Teplomer	horúčka počasie teplota
+drawn:stethoscope	Stetoskop	doktor lekár lekárstvo medicína srdce
+drawn:syringe	Injekcia	choroba doktor ihla injekčná striekačka krv liek medicína nástroj vakcína
+drawn:pill	Tabletka	antibiotikum choroba doktor lekár liek medicína vitamín
+drawn:drop-of-blood	Kvapka krvi	darcovstvo darovanie krv lekárstvo medicína menštruácia
+drawn:adhesive-bandage	Náplasť	leukoplast obväz
+drawn:crutch	Barla	opora palica podpera pomoc postihnutie zdravotná pomôcka zranenie
+drawn:x-ray	Röntgen	kosti kostra lekár röntgenová snímka zdravie
+drawn:anatomical-heart	Orgán srdca	anatómia kardiológia orgán pulz srdce tlkot
+drawn:lungs	Pľúca	dýchanie dýchať nádych orgán výdych
+drawn:tooth	Zub	biele biely dentista perla perleťový perlička perličky perlový perly stomatológ zubár zubná lekárka zubná technička zubný zubný lekár zubný technik zuby
+drawn:bone	Kosť	kosti kostička kôstka kostra pes skelet
+drawn:eye	Oko	1 oko hnedé jedno oko telo
+drawn:ear	Ucho	načúvať počúvať sluch telo uši zmysel zvuk
+drawn:nose	Nos	aróma dýchať nozdry telo vôňa zápach
+drawn:scientist	Vedec	inžinier výskum
+drawn:health-worker	Zdravotník	doktor lekár medik nemocnica
+drawn:gear	Ozubené koliesko	mechanika nástroj ozubené koleso prístroj
+drawn:balance-scale	Miskové váhy	hmotnosť justícia nástroj rovnoramenné váhy rovnováha spravodlivosť váhy váženie zverokruh
+drawn:bust-in-silhouette	Silueta busty	busta osoba silueta tajomstvo tieň záhada
+drawn:busts-in-silhouette	Silueta búst	busta hlavy ľudia osoba osoby priatelia silueta siluety búst
+drawn:speaking-head	Hovoriaca hlava	hlava hovoriaca hovoriť prednáška rečník silueta tvár
+drawn:baby	Bábätko	bábä bábo deti dieťa mladosť novorodenec osoba tehotná
+drawn:child	Dieťa	decko mladý
+drawn:boy	Chlapec	chalan dieťa malý osoba
+drawn:girl	Dievča	copíky dcéra mladá ofina osoba panna slečna vrkoče žena
+drawn:person	Dospelý	človek dospelá osoba
+drawn:man	Muž	brat chlap dospelý kamarát osoba priateľ
+drawn:woman	Žena	dospelá osoba účes vlasy
+drawn:person-beard	Bradáč	brada bradatý fúzatý fúzy muž s bradou osoba s bradou zarastený
+drawn:older-person	Starší človek	človek dôchodca osoba šedivý staršia osoba starý
+drawn:old-man	Starší muž	dedko dôchodca múdry muž osoba plešatý starec starký starý vševed
+drawn:old-woman	Staršia žena	babička babka blond blondína dáma okuliare osoba stará stará mama starenka starká žena
+drawn:person-standing	Stojaci človek	postoj stáť státie
+drawn:person-walking	Chodiaci človek	chodiť chôdza kráčajúci kráčať osoba pešo prechádzať sa prechádzka
+drawn:person-running	Bežiaci človek	beh bežec maratón osoba pohyb preteky rýchlosť rýchly šport
+drawn:person-in-manual-wheelchair	Človek na mechanickom invalidnom vozíku	handicap hendikep invalidný pomôcka postihnutie vozík
+drawn:person-with-white-cane	Človek s bielou palicou	handicap hendikep pomôcka postihnutie
+drawn:people-hugging	Objímajúci sa ľudia	ďakujem lúčenie objatie objímanie priateľstvo rozlúčenie útecha utešiť zbohom
+drawn:handshake	Potrasenie rukami	dohoda dohodnuté míting podať potriasť ruka rukou stretnutie súhlas telo
+drawn:pregnant-woman	Tehotná žena	človek osoba tehotenstvo žena
+drawn:person-feeding-baby	Človek kŕmiaci bábätko	bábätko človek dojčenie kojenie kŕmenie mama matka novorodenec pestúnka
+drawn:person-raising-hand	Človek so zdvihnutou rukou	gesto ja viem osoba otázka pozdrav prihlásiť sa ruka ruka hore šťastná zdvihnutá
+drawn:person-shrugging	Človek krčiaci plecami	asi človek kto vie nevedomosť neviem nezáujem plece pochybnosť pokrčenie
+drawn:person-in-lotus-position	Človek v lotosovom sede	človek cvičenie joga meditácia osoba osoba v pozícii lotosového kvetu prekrížené nohy relax rovnováha vyrovnanosť
+drawn:footprints	Stopy	bosý chodidlo naboso nohy odtlačok šľapaj stopa telo topánka
+drawn:judge	Sudca	justícia váhy
+drawn:farmer	Roľník	farmár poľnohospodár sedliak
+drawn:cook	Kuchár	kuchyňa šéfkuchár
+drawn:mechanic	Remeselník	elektrikár inštalatér
+drawn:factory-worker	Robotník	priemysel továreň
+drawn:office-worker	Pracovník v kancelárii	kancelária manažér úradník
+drawn:technologist	Programátor	softvér vývojár
+drawn:pilot	Pilot	lietadlo
+drawn:firefighter	Hasič	požiar požiarnik
+drawn:police-officer	Policajt	chytiť muž osoba polícia poliš práca predvolanie príslušník zákon zatknúť
+drawn:detective	Detektív	osoba povolanie práca špeh špiceľ špión vyšetrovateľ zamestnanie
+drawn:guard	Stráž	buckingham čestná stráž garda londýn povolanie práca prilba strážca zamestnanie
+drawn:construction-worker	Pracovník na stavbe	čapica muž osoba povolanie práca pracovník prilba robotník stavba stavbár vesta
+drawn:ninja	Nindža	bojovať bojovník skrytý tajný utajený
+drawn:person-with-crown	Osoba s korunou	koruna kráľ kráľovná kráľovský kráľovstvo monarcha vládca
+drawn:person-superhero	Superhrdina	Batwoman dobrá dobro hrdina hrdinka kladná hrdinka superčlovek superhrdinka superschopnosť superschopnosti Superwoman
+drawn:person-mage	Čarodejná bytosť	bosorák čarodejník černokňažník kúzelník kúzlo mág mágia osoba strigôň
+drawn:santa-claus	Santa	darček fantastické mikuláš muž oslava osoba rozprávka santa Santa Claus vianoce
+drawn:waving-hand	Mávajúca ruka	ahoj čau dovi kývanie mávať pá pozdrav ruka
+drawn:clapping-hands	Tlieskajúce ruky	aplauz modlenie modlitba ovácia paráda pochvala potlesk ruka skvelé telo tleskot tlieskať
+drawn:raising-hands	Zdvihnuté ruky	gesto hurá oslava osoba zdvíhajúca ruky ruka telo zdvihnuté
+drawn:heart-hands	Srdce z dlaní	láska milujem ťa ruky srdce
+drawn:open-hands	Roztvorené dlane	dlane objať objatie otvorená otvorené ruky ruka ruky telo
+drawn:folded-hands	Zopäté ruky	daj mi päť ďakovať ďakujem gesto modliace sa ruky modliť sa modlitba poklonenie sa prosba prosím prosiť ruka telo vďaka
+drawn:flexed-biceps	Napnutý biceps	biceps cvičenie komixové napínanie napnuté posiľňovňa ruka sila sval telo vzpieranie
+drawn:foot	Chodidlo	chodidlá členok dupať kopanec kopať kopnúť nakopnúť noha nohy päta
+drawn:eyes	Oči	hľadieť kuk nakuknúť oko pozerať telo tvár
+drawn:mouth	Ústa	bozk pery rúž telo zuby
+drawn:house	Dom	budova bydlisko dedina domov predmestie ranč rodinný dom usadiť sa
+drawn:house-with-garden	Dom so záhradou	budova bydlisko dedina domov predmestie ranč rodinný dom strom záhrada
+drawn:houses	Domy	budova cesta dedina dom rodinnné domy ulica
+drawn:derelict-house	Opustený dom	budova dom mesto ošarpaná ošarpaný dom ruina spustnutý dom zemetrasenie
+drawn:hut	Chatrč	búda chyža domov jurta prístrešok
+drawn:office-building	Kancelárska budova	administratíva administratívna budova budova kancelárie mesto práca zamestnanie
+drawn:department-store	Obchodný dom	budova nákupné centrum obchody oddelenie
+drawn:convenience-store	Zmiešaný tovar	budova mesto nonstop obchod potraviny predajňa tovar večierka
+drawn:factory	Továreň	budova priemysel
+drawn:hospital	Nemocnica	budova doktor lekár
+drawn:bank	Banka	budova sporiteľňa
+drawn:hotel	Hotel	budova cestovanie
+drawn:post-office	Európska pošta	budova európska mesto pošta
+drawn:stadium	Štadión	aréna budova ihrisko mesto šport
+drawn:building-construction	Stavba	budova dom stavba budovy žeriav
+drawn:church	Kostol	budova kaplnka kresťan kresťanská kríž náboženstvo viera
+drawn:mosque	Mešita	budova islam moslim náboženstvo viera
+drawn:synagogue	Synagóga	budova chrám judaizmus náboženstvo viera žid židovstvo
+drawn:hindu-temple	Hinduistický chrám	chrám hinduista hinduizmus svätyňa
+drawn:shinto-shrine	Šintoistická svätyňa	chrám japonský náboženstvo šintó šintoistický chrám svätyňa
+drawn:kaaba	Kába	cestovanie Hadždž islam moslim moslimstvo náboženstvo
+drawn:wedding	Svadba	budova kaplnka kostol láska romanca romantika
+drawn:castle	Zámok	budova európska historický hrad
+drawn:japanese-castle	Japonský zámok	budova hrad japonský
+drawn:tokyo-tower	Tokijská veža	tokio veža
+drawn:fountain	Fontána	kúpele vodomet vodostrek
+drawn:tent	Stan	cestovanie dovolenka kempovanie kempovať leto príroda tábor táboriť
+drawn:camping	Stanovanie	cestovanie dovolenka kemping príroda táborenie
+drawn:ferris-wheel	Ruské koleso	hody koleso kolotoč lunapark ruské zábavný park
+drawn:roller-coaster	Horská dráha	dráha húsenková kolotoč lunapark zábavný park
+drawn:playground-slide	Šmykľavka	hra ihrisko kĺzačka šmýkačka šmýkanie
+drawn:cityscape	Mestská panoráma	budova mesto obrázok veľkomesto
+drawn:cityscape-at-dusk	Mestská panoráma pri súmraku	budova mesto mestská panoráma pri zotmení obrázok panelák panoráma počasie slnko večer západ slnka zotmenie
+drawn:night-with-stars	Noc s hviezdami	hviezda noc obrázok počasie
+drawn:bridge-at-night	Most v noci	most noc obrázok počasie
+drawn:foggy	Hmlisto	hmla most počasie
+drawn:sunrise	Východ slnka	obrázok počasie príroda ráno slnko svitanie
+drawn:sunrise-over-mountains	Východ slnka nad horami	hora obrázok počasie príroda ráno slnko svit východ slnka
+drawn:sunset	Západ slnka	budova mesto obrázok počasie slnko súmrak zotmenie
+drawn:beach-with-umbrella	Pláž so slnečníkom	cestovanie leto more pláž slnečník teplo
+drawn:desert	Púšť	cestovanie hory pustatina
+drawn:desert-island	Opustený ostrov	cestovanie dovolenka oceán opustený ostrov
+drawn:national-park	Národný park	cestovanie hory obrázok park príroda rezervácia
+drawn:mount-fuji	Fudžisan	cestovanie fudži hora príroda vrch
+drawn:hot-springs	Horúce pramene	horúca para horúce horúci prameň kúpele para teplo žriedla
+drawn:motorway	Diaľnica	cesta cestovanie ulica
+drawn:railway-track	Železničná trať	koľaje koľajnice vlak železnica
+drawn:station	Stanica	dopravný prostriedok elektrický vlak rušeň vlak železnica
+drawn:map-of-japan	Mapa Japonska	cestovanie japonsko mapa mapa japonska ostrov
+drawn:soccer-ball	Futbal	gól lopta messi ronaldo šport zápas
+drawn:basketball	Basketbal	kôš lopta obruč šport
+drawn:american-football	Americký futbal	americký futbal lopta šiška šport super bowl
+drawn:baseball	Bejzbal	basebal baseball lopta loptička šport
+drawn:softball	Softbal	lopta loptička nadhod nadhodenie podanie rukavica softbalová lopta šport
+drawn:volleyball	Volejbal	hra lopta šport
+drawn:rugby-football	Ragby	americký futbal futbal lopta rugby šport
+drawn:tennis	Tenis	lopta raketa šport
+drawn:badminton	Bedminton	badminton hra košík loptička raketa šport zápas
+drawn:ping-pong	Stolný tenis	hra lopta ping pong raketa šport stolný tenis
+drawn:lacrosse	Lakros	bránka gól lakroska lopta loptička palica
+drawn:cricket-game	Kriket	hra lopta palica pálka šport
+drawn:field-hockey	Pozemný hokej	hokej hokejka hra lopta pole šport
+drawn:ice-hockey	Ľadový hokej	hokej hokejka hokejka a puk hra ľad puk šport
+drawn:curling-stone	Curlingový kameň	curling hra kameň ľad šport zimný
+drawn:bowling	Bowling	guľa hra kolky kuželky šport zábava
+drawn:pool-8-ball	Biliardová guľa č. 8	8 biliard biliárd čierna guľa č. 8 hra osem šport
+drawn:flying-disc	Lietajúci disk	aerodynamický chytanie chytať disk frisbee hádzanie hádzať hra hrať sa let lietajúci tanier rekreácia šport tanier ultimate frisbee
+drawn:boxing-glove	Boxovacia rukavica	box červená ring rukavica šport
+drawn:goal-net	Bránka	gól hokej sieť šport
+drawn:flag-in-hole	Zástava v jamke	červená vlajka golf jamka šport
+drawn:bullseye	Presný zásah	cieľ hra oko presný stred šípka šport stred terč úspech zásah
+drawn:fishing-pole	Udica	chytanie rýb ryba rybolov šport zábava
+drawn:diving-mask	Potápačská maska	okuliare potápačské okuliare potápanie šnorchel šnorchlovanie
+drawn:ice-skate	Korčuľa	kĺzanie korčuľovanie krasokorčuľovanie ľad šport
+drawn:roller-skate	Koliesková korčuľa	koliesková korčuľa korčuľovanie korčuľovať sa šport
+drawn:skateboard	Skejtbord	doska kolieska skateboard skejt skejťák skejtbordista skejtbordistka skejtbordový šport
+drawn:skis	Lyže	cestovanie free ride lyžiarky skialp sneh šport
+drawn:sled	Sane	boby sánkovať sa sánky sneh šport tobogán zima
+drawn:kite	Papierový šarkan	let lietanie púšťanie stúpanie vzlietnutie
+drawn:person-biking	Človek na bicykli	bicykel bicyklovať cyklista cyklistika muž na bicykli osoba preteky sagan šport
+drawn:person-mountain-biking	Človek na horskom bicykli	atletický bicykel bicyklovať cyklista hora hory osoba sagan šport
+drawn:person-swimming	Plávajúci človek	bazén osoba plávanie plávať plavec šport triatlon voľný štýl
+drawn:person-surfing	Človek na surfe	doska more muž oceán osoba pláž šport surfer surfing surfovanie vlny
+drawn:person-rowing-boat	Človek na veslici	čln jazero kanoe loď osoba pádlovať rieka šport veslár veslica veslo veslovať
+drawn:person-playing-water-polo	Vodné pólo	osoba plávanie pólo voda vodný šport
+drawn:person-lifting-weights	Vzpierajúci človek	činky cvičenie mŕtvy ťah muž osoba posilňovanie šport vzpieranie vzpierať závažie zdvíhanie
+drawn:person-climbing	Človek na skale	hora horolezec horolezectvo lezec lezectvo lezenie liezť skala skalná stena skalolezec šport
+drawn:person-golfing	Hráč golfu	golf golfista golfový hráč jamkovisko loptička odpalisko osoba šport švih
+drawn:person-fencing	Šermiar	človek kord meč šerm šport
+drawn:person-wrestling	Zápasiaci ľudia	duel ľudia šport v ringu wrestling zápas
+drawn:person-cartwheeling	Človek robí hviezdu	gymnastika hviezda mlynské kolo nadšený premet premet bokom šťastný
+drawn:person-bouncing-ball	Človek s loptou	atletický basketbal basketbalista čistý hod človek dribling lopta muž s loptou osoba šport
+drawn:person-playing-handball	Hádzaná	atletika človek hádzať lopta šport
+drawn:person-juggling	Žonglovanie	balansovať multitasking osoba žonglovať zvládnuť
+drawn:horse-racing	Dostihy	dostihový kôň džokej jazdec jazdenie kôň osoba preteky šport
+drawn:skier	Lyžiar	aktivita človek free ride lyže lyžiarka sneh šport zima
+drawn:snowboarder	Snoubordista	jazdec na snowboarde lyže lyžovanie osoba sneh snoubord snowboard šport zima
+drawn:man-dancing	Tanečník	flamenco muž osoba party salsa tancovať tancujúci muž tanec tango zábava
+drawn:canoe	Kanoe	čln doprava loď loďka
+drawn:sailboat	Plachetnica	cestovanie čln dopravný prostriedok jachta loď more plachtiť rezort stredisko
+drawn:parachute	Padák	paragliding parašutizmus plachtenie závesné lietanie zoskok s padákom
+drawn:video-game	Videohra	hra ovládač počítač
+drawn:joystick	Joystick	hra páka počítač videohra zábava
+drawn:slot-machine	Výherný automat	automat gambling hazard hra kasíno výherná výhra
+drawn:chess-pawn	Pešiak	figúrka šach
+drawn:joker	Žolík	divoká karta hra hracie karta zábava
+drawn:mahjong-red-dragon	Madžongový červený drak	červený hra madžong mahjong mahjongový červerný drak
+drawn:flower-playing-cards	Japonské karty	hra hracie japonská japonské hracie karty karta kvetová
+drawn:yo-yo	Jojo	cievka hračka jo-jo kolísanie
+drawn:water-pistol	Vodná pištoľ	hračkárska pištoľ nástroj pištoľ revolver zbraň
+drawn:mirror-ball	Zrkadlová guľa	blyšťanie disko párty tanec
+drawn:piata	Piñata	cinco de mayo mexické oslava párty pinata piňata sladkosti večierok
+drawn:party-popper	Konfety	hurá narodeniny oslava párty salónka super
+drawn:confetti-ball	Konfetová guľa	guľa konfety lopta narodeniny oslava párty
+drawn:fireworks	Ohňostroj	bum oslava výbuch zábava
+drawn:sparkler	Prskavka	iskra obrázok ohňostroj oslava silvester
+drawn:firecracker	Petarda	bomba buchnúť dynamit explodovať explózia iskra oheň ohňostroj prasknúť prasknutie rozbuška svetlica svetlo výbuch vybuchnúť výbušnina zapáliť
+drawn:christmas-tree	Vianočný stromček	darčeky oslava ozdoby strom stromček vianoce
+drawn:jack-o-lantern	Halloweenská tekvica	dyňa halloween halloweenska dyňa halloweenska tekvica lampáš oslava svetlonoš svietnik tekvica vyrezávaná
+drawn:pine-decoration	Borovicová dekorácia	bambus ihličie ikebana japonské oslava rastlina
+drawn:tanabata-tree	Stromček tanabata	japonský oslava strom stromček tanabata zástava
+drawn:carp-streamer	Koinobori	deň detí japonský kapor oslava ryby vlajka vlajka v tvare kapra zástava
+drawn:japanese-dolls	Japonské bábiky	bábka festival japonský oslava
+drawn:wind-chime	Veterná zvonkohra	oslava vietor zvonec zvoniec zvonkohra
+drawn:moon-viewing-ceremony	Slávnosti mesiaca	mesačný obrad mesiac obrad obrázok oslava
+drawn:red-envelope	Červená obálka	ang pow bohatstvo červený balíček chung-pao čínsky nový rok dar darček hóngbāo lai see novoročná červená obálka peniaze pre šťastie šťastie šťastné peniaze
+drawn:reminder-ribbon	Stužka	oslava pamiatka pripomienka
+drawn:automobile	Auto	červené dopravný prostriedok osobné riadiť šoférovať vozidlo
+drawn:oncoming-automobile	Prichádzajúce auto	auto automobil červené cestovanie doprava dopravný prostriedok osobné prichádzajúce vozidlo
+drawn:sport-utility-vehicle	SUV	auto cestovanie dopravný prostriedok jazda rekreačné šoférovanie vozidlo
+drawn:pickup-truck	Pikap	auto doprava nákladiak nákladné auto pick-up preprava vozidlo zásobovanie
+drawn:taxi	Taxík	auto cestovanie doprava dopravný prostriedok taxi vozidlo
+drawn:oncoming-taxi	Prichádzajúci taxík	cestovanie dopravný prostriedok prichádzajúce taxi
+drawn:police-car	Policajné auto	auto dopravný prostriedok hliadka polícia siréna vozidlo
+drawn:oncoming-police-car	Prichádzajúce policajné auto	auto dopravný prostriedok polícia prichádzajúce vozidlo
+drawn:ambulance	Sanitka	dopravný prostriedok lekár nehoda pohotovosť prvá pomoc úraz vozidlo záchranka
+drawn:fire-engine	Hasičské auto	auto dopravný prostriedok hasiči oheň požiar požiarnicke auto vozidlo
+drawn:oncoming-bus	Prichádzajúci autobus	autobus cestovanie dopravný prostriedok prichádzajúce vozidlo
+drawn:trolleybus	Trolejbus	autobus cestovanie doprava dopravný prostriedok električka vozidlo
+drawn:minibus	Minibus	autobus cestovanie dopravný prostriedok van vozidlo
+drawn:delivery-truck	Zásobovacie auto	doprava dopravný prostriedok kamión kamión – zásobovanie šoférovanie vozidlo zásobovanie
+drawn:articulated-lorry	Ťahač s návesom	doprava dopravný prostriedok kamión náklaďák nákladné auto nákladné auto s otáčajúcou sa nápravou náves sťahovanie transport
+drawn:tractor	Traktor	dedina dopravný prostriedok farma gazdovstvo statok vozidlo
+drawn:racing-car	Pretekárske auto	auto červené cestovanie f1 formula preteky šport vozidlo
+drawn:motorcycle	Motocykel	cestovanie dopravný prostriedok motorka preteky
+drawn:motor-scooter	Skúter	doprava dopravný prostriedok moped motorka vozidlo
+drawn:auto-rickshaw	Autorikša	motorikša rikša tuk‑tuk
+drawn:bicycle	Bicykel	cestný bicykel doprava dopravný prostriedok jazda jazdenie spinning vozidlo
+drawn:kick-scooter	Kolobežka	dopravný prostriedok šport
+drawn:manual-wheelchair	Mechanický invalidný vozík	hendikep invalid invalidita pomôcka postihnutie prístupnosť
+drawn:motorized-wheelchair	Elektrický invalidný vozík	handicap hendikep invalid invalidita pomôcka postihnutie prístupnosť
+drawn:locomotive	Rušeň	cestovanie dopravný prostriedok lokomotíva parný vlak železnica
+drawn:railway-car	Vozeň	cestovanie doprava dopravný prostriedok električka elektrický trolejbus vagón vlak vozeň električky železnica
+drawn:high-speed-train	Rýchlovlak	cestovanie dopravný prostriedok rýchlostný šinkansen tgv vlak železnica
+drawn:bullet-train	Japonský rýchlovlak	cestovanie dopravný prostriedok japonský oblá časť rýchlostný rýchlostný vlak s oblou prednou časťou rýchlovlak šinkansen vlak železnica
+drawn:train	Vlak	cestovanie doprava dopravný prostriedok lokomotíva rušeň železnica
+drawn:metro	Metro	cestovanie dopravný prostriedok dráha podzemná tunel
+drawn:light-rail	Ľahké metro	cestovanie doprava dopravný prostriedok električka mestský vlak vlak železnica
+drawn:tram	Električka	cestovanie doprava dopravný prostriedok trolejbus vozidlo
+drawn:tram-car	Vozeň električky	cestovanie dopravný prostriedok električka trolejbus vagón električky vozeň
+drawn:monorail	Monorail	doprava dopravný prostriedok jednokoľajka jednokoľajová rýchlovlak visutá dráha
+drawn:mountain-railway	Zubačka	dopravný prostriedok horská vlak vozeň výlet železnica
+drawn:suspension-railway	Lanovka	cestovanie doprava dopravný prostriedok lanovková železnica závesná železnica
+drawn:mountain-cableway	Horská lanovka	cestovanie dopravný prostriedok gondola hora kabínka lanovka vrchol
+drawn:aerial-tramway	Visutá lanovka	cestovanie dopravný prostriedok gondola kabína lanovka lanovková doprava visutá
+drawn:airplane	Lietadlo	cestovanie doprava dopravný prostriedok letieť letisko
+drawn:small-airplane	Malé lietadlo	cestovanie dopravný prostriedok letisko lietadlo
+drawn:airplane-departure	Odlet lietadla	cestovanie check-in dopravný prostriedok letisko lietadlo odlet odlety registrácia
+drawn:airplane-arrival	Prílet lietadla	cestovanie dopravný prostriedok letisko lietadlo prílet prílety pristávajúce
+drawn:helicopter	Helikoptéra	cestovanie doprava dopravný prostriedok vrtuľník
+drawn:speedboat	Rýchly čln	cestovanie čln jazero leto loď loď dopravný prostriedok luxus miliónar motor motorový čln rýchlostný čln
+drawn:motor-boat	Motorový čln	cestovanie čln dopravný prostriedok loď motorová loď oceán
+drawn:ferry	Trajekt	doprava dopravný prostriedok loď oceán plaviť sa rieka
+drawn:passenger-ship	Zaoceánska loď	cestovanie dopravný prostriedok dovolenka loď parník pasažier výletná loď
+drawn:ship	Loď	dopravný prostriedok parník pasažier titanic
+drawn:anchor	Kotva	cestovanie loď nástroj oceán prístav
+drawn:ring-buoy	Záchranné koleso	bezpečnosť bója koleso plávanie pomoc vznášanie záchrana záchranný kruh
+drawn:wheel	Koleso	auto kruh otáčanie pneumatika vozidlo
+drawn:horizontal-traffic-light	Vodorovný semafor	cestovanie križovatka premávka semafor signál svetlo
+drawn:vertical-traffic-light	Zvislý semafor	križovatka premávka semafor signál svetlo
+drawn:police-car-light	Policajný maják	auto dopravný prostriedok maják otáčajúce sa polícia svetlo výstraha
+drawn:bus-stop	Autobusová zastávka	autobus cestovanie doprava zastávka
+drawn:briefcase	Aktovka	kufrík práca taška zamestnanie
+drawn:file-folder	Fascikel	dokumenty otvoriť priečinok súbor
+drawn:open-file-folder	Otvorený fascikel	otvorený priečinok súbor založiť
+drawn:card-index-dividers	Štítky na indexovanie	fascikel index karta menovky rozdeľovače zakladať založiť zložka
+drawn:card-file-box	Škatuľa s kartotékou	karta krabica škatuľa súbor zakladač
+drawn:file-cabinet	Kartotéková skriňa	archív kabinet súbor zásuvky
+drawn:wastebasket	Odpadkový kôš	kôš odpadový kôš smetný kôš
+drawn:card-index	Otáčací stojan na vizitky	adresár index indexový register karta kartotéka register vizitka
+drawn:tear-off-calendar	Trhací kalendár	17 júl kalendár
+drawn:spiral-calendar	Špirálový kalendár	čas dátum kalendár špirála
+drawn:newspaper	Noviny	čítať informácie komunikácia novinky papierové správy
+drawn:rolled-up-newspaper	Zvinuté noviny	čítanie noviny papierové správy zrolované zvinuté
+drawn:chart-increasing	Stúpajúci graf	dáta graf krivka nárast stúpajúci trend údaje vývoj
+drawn:chart-decreasing	Klesajúci graf	graf klesajúci krivka negatívny trend pokles práca trend výkon
+drawn:bar-chart	Pruhový graf	dáta graf pruh stĺpcový graf stĺpec údaje
+drawn:chart-increasing-with-yen	Stúpajúci graf jenu	banka graf mena nahor nárast peniaze stúpajúci graf yenu trend trh
+drawn:e-mail	E-mail	email list pošta zásielka
+drawn:incoming-envelope	Obálka s prichádzajúcou poštou	doručená e-mail email list obálka obálka prichádzajúcej pošty pošta prichádzajúca prijať
+drawn:envelope-with-arrow	Obálka so šípkou	e-mail list nadol obálka odchádzajúca odoslané pošta šípka
+drawn:outbox-tray	Priečinok na odchádzajúcu poštu	box e-mail email list odchádzajúca pošta odoslaná pošta priečinok priečinok odchádzajúcej pošty
+drawn:inbox-tray	Priečinok na prichádzajúcu poštu	box e-mail email list pošta prichádzajúca pošta priečinok priečinok prichádzajúcej pošty prijať
+drawn:ballot-box-with-ballot	Volebná schránka s lístkom	hlasovanie lístok urna voľby volebná schránka
+drawn:ribbon	Stuha	mašľa oslava ružová
+drawn:nazar-amulet	Nazar	amulet koráľ korálik korálka modré oko modrobiele oko modrý ochrana prívesok talizman
+drawn:hamsa	Hamsa	amulet Fatima Fatimina ruka Mária ochrana ruka

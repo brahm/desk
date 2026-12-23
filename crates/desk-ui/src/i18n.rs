@@ -311,6 +311,11 @@ pub fn interface_groups_by_lakh() -> bool {
     })
 }
 
+/// The language of the interface, as the catalogs name it.
+pub(crate) fn language() -> &'static str {
+    current().map_or("en", |c| c.language)
+}
+
 /// A string in the language of the interface.
 pub fn tr(message: &str) -> String {
     lookup(current(), message)

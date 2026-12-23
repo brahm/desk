@@ -1,0 +1,1085 @@
+drawn:chair	Cadira	seient seure
+drawn:couch-and-lamp	Sofà i làmpada	hotel làmpada llum sofà sofà i llum
+drawn:bed	Llit	dormir hotel
+drawn:bathtub	Banyera	bany
+drawn:shower	Dutxa	aigua
+drawn:toilet	Lavabo	bany inodor tassa vàter
+drawn:door	Porta	armari porta del darrere porta principal
+drawn:window	Finestra	aire fresc marc obertura transparent vista
+drawn:mirror	Mirall	espill maquillatge reflector reflex
+drawn:elevator	Ascensor	accessibilitat muntacàrregues
+drawn:ladder	Escala de mà	escala esglaó graó pujar
+drawn:basket	Cistella	bugada cultiu granja pícnic
+drawn:bucket	Cubell	galleda
+drawn:broom	Escombra	bruixa escombrar neteja netejar
+drawn:sponge	Esponja	absorbent absorbir amarar neteja netejar porosa
+drawn:soap	Sabó	bany bombolles ensabonar-se higiene net neta neteja netejar pastilla sabonera
+drawn:bubbles	Bombolles	bombolla flotant net perla sabó subaquàtic submarí
+drawn:toothbrush	Raspall de dents	dental dents higiene lavabo raspall rentar
+drawn:lotion-bottle	Ampolla de crema	crema hidratant loció protecció solar suavitzant xampú
+drawn:razor	Maquineta d’afaitar	afaitada afaitar-se afilada esmolada navalla d’afaitar
+drawn:roll-of-paper	Rotlle de paper	paper de vàter paper higiènic tovalloleta de paper tovalloletes de paper
+drawn:plunger	Desembossador	embós lampista lavabo succió
+drawn:mouse-trap	Ratera	atreure formatge parany rata ratolí trampa
+drawn:safety-pin	Imperdible	punk punk rock
+drawn:umbrella	Paraigua	pluja
+drawn:closed-umbrella	Paraigua tancat	paraigua pluja tancat
+drawn:umbrella-with-rain-drops	Paraigua amb gotes de pluja	gota gotes meteorologia paraigua pluja temps
+drawn:umbrella-on-ground	Para-sol a la sorra	para-sol pluja sol sorra
+drawn:glasses	Ulleres	complements roba ull vestuari
+drawn:sunglasses	Ulleres de sol	fosques sol ull ulleres
+drawn:goggles	Ulleres de piscina	busseig natació protecció protecció dels ulls protecció ocular soldadura submarinisme
+drawn:t-shirt	Samarreta	camiseta cap de setmana coll compres informal roba verd vestit
+drawn:womans-clothes	Roba de dona	brusa camisa coll compres dona roba senyora vestimenta
+drawn:running-shirt	Samarreta per córrer	atletisme banda córrer samarreta samarreta de tirants
+drawn:jeans	Texans	cap de setmana compres informal pantaló pantalons roba roba texana
+drawn:shorts	Pantalons curts	banyador pantaló roba interior vestit de bany
+drawn:dress	Vestit	compres elegant roba vestida
+drawn:coat	Abric	abrigar-se brrr fred jaqueta
+drawn:lab-coat	Bata de laboratori	bata blanca científic doctor Dr. experiment roba
+drawn:safety-vest	Armilla salvavides	armilla armilla de seguretat emergència seguretat
+drawn:scarf	Bufanda	abrigar-se coll fred
+drawn:gloves	Guants	mà
+drawn:socks	Mitjons	mitges mitja mitjó
+drawn:necktie	Corbata	camisa empleat roba seriós
+drawn:kimono	Quimono	còmoda còmode japonès roba vestit
+drawn:sari	Sari	peça de roba roba vestit
+drawn:martial-arts-uniform	Quimono d’arts marcials	arts marcials judo karate quimono taekwondo uniforme
+drawn:one-piece-swimsuit	Banyador	vestit de bany vestit de bany d’una peça
+drawn:bikini	Biquini	banyador nedar piscina platja roba vestit de bany
+drawn:briefs	Eslip	banyador roba interior una peça vestit de bany
+drawn:mans-shoe	Sabata d’home	calçat compres home marró peu peus roba sabata sabates
+drawn:running-shoe	Sabatilla de córrer	bambes calçat calçat esportiu compres córrer ràpid sabatilla sabatilles
+drawn:hiking-boot	Bota de muntanya	a l’aire lliure acampada bota càmping excursionisme sabata sabata marró senderisme trekking tresc viatjar amb motxilla
+drawn:flat-shoe	Sabata plana	ballarina calçat còmode sabatilla xinel·la
+drawn:high-heeled-shoe	Sabata de taló	calçat compres dona moda sabata sabates sabates de taló sabates de taló d’agulla sabates de talons alts taló vestit
+drawn:womans-sandal	Sandàlia de dona	calçat dona sandàlia
+drawn:womans-boot	Bota de dona	bota botina botina amb taló calçat compres dona roba sabata sabates vestimenta
+drawn:ballet-shoes	Sabatilles de ballet	ballet dansa
+drawn:thong-sandal	Xancleta de dit	xancleta xancleta de platja
+drawn:crown	Corona	cap complement família reial rei reial reialesa reina roba victòria
+drawn:womans-hat	Barret de dona	accessori barret barrets dona festa al jardí roba
+drawn:top-hat	Barret de copa	barret copa formal luxe màgia roba sofisticat
+drawn:graduation-cap	Barret de graduació	acadèmic acadèmica barret birret celebració educació graduació
+drawn:billed-cap	Gorra	beisbol gorra amb la visera corbada gorra amb visera gorra de beisbol visera
+drawn:military-helmet	Casc militar	casc exèrcit guerrer militar soldat
+drawn:rescue-workers-helmet	Casc amb creu blanca	ajuda cara casc casc de rescatador casc de rescatadora creu creu blanca emergència urgència
+drawn:purse	Moneder	accessori bossa bossa de mà compres luxe moneda roba vestimenta
+drawn:handbag	Bossa de mà	accessori bossa compres roba senyora
+drawn:clutch-bag	Bossa	accessori bossa de mà roba vestimenta
+drawn:shopping-bags	Bosses de compres	bossa bosses compra equipatge hotel
+drawn:backpack	Motxilla d’escola	bossa educació escola motxilla
+drawn:luggage	Maleta	bossa de viatge amb rodes equipatge fer la maleta maleta amb rodes viatge viatjar
+drawn:lipstick	Pintallavis	cita cosmètics maquillatge
+drawn:nail-polish	Esmalt d’ungles	cosmètics cura esmalt manicura maquillatge s’ha acabat ungla
+drawn:hair-pick	Pinta	afro cabell pinça recollir
+drawn:ring	Anell	brillant casada casament casat compromís diamant promès promesa
+drawn:gem-stone	Gemma	aventura amorosa casament compromís diamant diners joia
+drawn:folding-hand-fan	Ventall	aire calor dansa vano vent ventar vergonya
+drawn:prayer-beads	Rosari	collaret granadura oració religió
+drawn:kitchen-knife	Ganivet de cuina	arma cuina eina ganivet ganivet japonès xef
+drawn:spoon	Cullera	cobert menjar
+drawn:fork-and-knife	Forquilla i ganivet	afamada afamat alimentar-se cobert deliciós dinar esmorzar forquilla ganivet menjar restaurant sopar
+drawn:fork-and-knife-with-plate	Forquilla, ganivet i plat	cuina forquilla ganivet ganivet i plat menjar plat sopar
+drawn:chopsticks	Bastonets xinesos	bastonet bastonets oriental xinès
+drawn:jar	Pot	buit condiment contenidor emmagatzemar res salsa vidre
+drawn:amphora	Àmfora	aquari beguda cuina eina gerra zodíac
+drawn:teapot	Tetera	beguda menjar te
+drawn:hot-beverage	Beguda calenta	beguda cafè cafeïna calenta fumejant matí te xocolata calenta
+drawn:wine-glass	Copa de vi	alcohol bar beguda begudes copa restaurant vi
+drawn:cocktail-glass	Copa de còctel	alcohol bar beguda begudes beure club còctel copa martini
+drawn:coin	Moneda	diners dòlar euro metall or plata ric tresor
+drawn:money-bag	Bossa de diners	banc bossa cost diners dòlar efectiu ric rica
+drawn:dollar-banknote	Bitllets de dòlar	banc bitllet bitllet de dòlar bitllets divisa dòlar moneda signe
+drawn:euro-banknote	Bitllets d’euro	bitllets euro signe
+drawn:pound-banknote	Bitllets de lliura	banc bitllets diners divisa efectiu lliura lliures milions moneda signe
+drawn:yen-banknote	Bitllets de ien	banc bitllets diners divisa ien moneda signe
+drawn:money-with-wings	Diners amb ales	ales banc bilió bitllet diners efectiu milió pagar volar
+drawn:credit-card	Targeta de crèdit	banc càrrec cobrar crèdit diners efectiu pagar targeta
+drawn:receipt	Rebut	comptabilitat factura llibres prova tiquet
+drawn:shopping-cart	Carretó	compra
+drawn:watch	Rellotge	hora
+drawn:alarm-clock	Despertador	alarma espera h hora hores rellotge retard tard
+drawn:stopwatch	Cronòmetre	hora rellotge
+drawn:timer-clock	Temporitzador	rellotge
+drawn:mantelpiece-clock	Rellotge de taula	hora rellotge rellotge de sobretaula taula
+drawn:three-oclock	Les tres en punt	15 15.00 3 3.00 en punt hora rellotge tres
+drawn:ten-oclock	Les deu en punt	10 10.00 22 22.00 deu en punt hora rellotge
+drawn:hourglass-done	Rellotge de sorra	rellotge rellotge d’arena sorra temporitzador
+drawn:hourglass-not-done	Rellotge amb sorra que cau	ampolleta hores només es viu una vegada rellotge rellotge d’arena rellotge d’arena que cau rellotge de sorra sorra temporitzador
+drawn:mobile-phone	Telèfon mòbil	comunicació mòbil telèfon
+drawn:telephone	Telèfon	
+drawn:telephone-receiver	Auricular de telèfon	auricular comunicació telèfon VoIP
+drawn:pager	Buscapersones	cercapersones comunicació
+drawn:fax-machine	Fax	comunicació
+drawn:battery	Bateria	càrrega
+drawn:low-battery	Bateria baixa	bateria electrònica esgotada poca bateria
+drawn:electric-plug	Endoll	connexió elèctric electricitat
+drawn:light-bulb	Bombeta	còmic electricitat idea llum
+drawn:flashlight	Llanterna	eina elèctric elèctrica electricitat llum
+drawn:candle	Espelma	cera flama llum
+drawn:diya-lamp	Llum d’oli	ble bricolatge làmpada làmpada d’oli llàntia llàntia d’oli llum oli
+drawn:red-paper-lantern	Fanal de paper vermell	bar fanal fanalet japonès llum paper restaurant vermell
+drawn:laptop	Ordinador portàtil	equip oficina PC personal portàtil
+drawn:desktop-computer	Ordinador d’escriptori	equip escriptori monitor ordinador de sobretaula PC
+drawn:printer	Impressora	ordinador
+drawn:keyboard	Teclat	ordinador PC
+drawn:computer-mouse	Ratolí d’ordinador	ordinador ratolí
+drawn:floppy-disk	Disquet	desar disc equip ordinador PC
+drawn:optical-disk	Disc òptic	cd disc dvd equip òptic ordinador PC
+drawn:television	Televisió	televisor tv vídeo
+drawn:radio	Ràdio	entreteniment
+drawn:camera	Càmera	autofoto foto instagram instantània viatge vídeo
+drawn:camera-with-flash	Càmera amb flaix	càmera flaix vídeo
+drawn:video-camera	Càmera de vídeo	càmera vídeo videocàmera
+drawn:movie-camera	Càmera cinematogràfica	Bollywood càmera cinema enregistrar Hollywood pel·lícula
+drawn:film-projector	Projector cinematogràfic	cinema pel·lícula projector vídeo
+drawn:videocassette	Videocasset	antiga cinta vhs vídeo
+drawn:hammer	Martell	eina reforma de la llar reparacions
+drawn:axe	Destral	clivellar cop de destral llenya tallar
+drawn:pick	Pic	eina martell mineria
+drawn:hammer-and-pick	Martell i pic	eina martell pic
+drawn:hammer-and-wrench	Martell i clau anglesa	clau anglesa eina martell
+drawn:wrench	Clau anglesa	clau eina fixa reforma de la llar
+drawn:screwdriver	Tornavís	eina punta plana útil vis
+drawn:nut-and-bolt	Cargol i femella	cargol eina femella reforma de la llar
+drawn:carpentry-saw	Xerrac	eina fuster llenyataire serra tallar
+drawn:clamp	Serjant	cargol d’aplacar cargol d’estrènyer cargol de banc compressió eina
+drawn:hook	Ham	atrapar corba ganxo pescar punt de venda
+drawn:toolbox	Caixa d’eines	caixa caixa vermella eines mecànic
+drawn:magnet	Imant	atracció ferradura forma d’U magnètic positiu negatiu
+drawn:link	Enllaç	anella anelles baula cadena enllaçar
+drawn:broken-chain	Cadena trencada	baula cadena llibertat malbé manilla trencar
+drawn:chains	Cadenes	cadena
+drawn:key	Clau	bloqueig bloquejar clau important claus contrasenya desbloqueig desbloquejar
+drawn:old-key	Clau antiga	antiga clau pany tancar
+drawn:locked	Cadenat tancat	cadenat privat tancar tancat
+drawn:unlocked	Cadenat obert	cadenat obert obrir tancar
+drawn:locked-with-key	Cadenat tancat amb clau	bloqueig cadenat clau segur tancat
+drawn:locked-with-pen	Cadenat amb ploma	cadenat tancat ploma privacitat privadesa tinta
+drawn:shield	Escut	arma
+drawn:dagger	Daga	arma ganivet
+drawn:crossed-swords	Espases creuades	arma creuades espases
+drawn:bow-and-arrow	Arc i fletxa	arc arquer arquera eina fletxa Sagitari tir amb arc zodíac
+drawn:boomerang	Bumerang	aborigen arma Austràlia rebot repercussió
+drawn:bomb	Bomba	bum calent calenta còmic explosió perillós perillosa
+drawn:fire-extinguisher	Extintor	apagar extingir foc
+drawn:magnifying-glass-tilted-left	Lupa cap a l’esquerra	augment buscar ciència eina esquerra laboratori lent lent d’augment cap a l’esquerra lupa recerca
+drawn:magnifying-glass-tilted-right	Lupa cap a la dreta	augment buscar ciència contacte dreta eina laboratori lent d’augment cap a la dreta lupa
+drawn:scissors	Tisores	eina paper retall tall tallar
+drawn:bell	Campana	descans església so timbre
+drawn:bellhop-bell	Timbre del grum	grum hotel recepció timbre
+drawn:envelope	Sobre	carta correu correu electrònic mail
+drawn:package	Paquet	caixa comunicació enviament lliurament repartiment
+drawn:postbox	Bústia	carta correu
+drawn:closed-mailbox-with-raised-flag	Bústia tancada amb la bandera aixecada	bandera aixecada bústia comunicació correu tancada
+drawn:open-mailbox-with-lowered-flag	Bústia oberta amb la bandera abaixada	abaixada bandera abaixada bústia correu oberta
+drawn:label	Etiqueta	
+drawn:placard	Pancarta	cartell manifestació placa protesta senyal targeta
+drawn:identification-card	Targeta d’identificació	carnet credencials document ID identificació seguretat targeta
+drawn:wrapped-gift	Regal embolicat	aniversari caixa celebració embolicat llaç Nadal regal sorpresa
+drawn:balloon	Globus	aniversari celebració celebrar
+drawn:teddy-bear	Os de peluix	joc joguina os pelfa peluix
+drawn:nesting-dolls	Nines russes	matrioixca nina russa
+drawn:crystal-ball	Bola de vidre	bola conte de fades fantasia fortuna futur màgia sort vidre
+drawn:magic-wand	Vareta màgica	bruixa bruixot màgia
+drawn:sewing-needle	Agulla de cosir	agulla brodat cosir costura fil modista puntada sutura
+drawn:thread	Fil	bobina cordill cosir enfilar rodet
+drawn:yarn	Llana	bola cabdell ganxet mitja
+drawn:knot	Nus	bramant corda
+drawn:cigarette	Cigarreta	fumar
+drawn:coffin	Taüt	mort vampir
+drawn:headstone	Làpida	cementiri rip tomba
+drawn:funeral-urn	Urna funerària	cendres funeral incineració incinerar mort urna
+drawn:moai	Moai	cara cara de pedra estàtua viatge
+drawn:barber-pole	Barberia	afaitada barber pal pal de barberia tallada de cabells
+drawn:oil-drum	Bidó de petroli	barril barril de petroli bidó petroli
+drawn:fuel-pump	Assortidor de gasolina	assortidor benzina benzinera combustible gasolina
+drawn:wood	Llenya	fusta tronc
+drawn:brick	Totxo	fang maó morter mur paret totxana totxanes totxos
+drawn:seat	Seient	cadira
+drawn:dog	Gos	animal animals gossos mascota
+drawn:dog-face	Cara de gos	animal cadell cadells cara gos mascota
+drawn:poodle	Caniche	gos peluda pelut púdel
+drawn:guide-dog	Gos pigall	accessibilitat cec cega gos guia guia invident
+drawn:service-dog	Gos de servei	accessibilitat assistència gos servei
+drawn:wolf	Llop	animal cara cara de llop
+drawn:fox	Guineu	animal cara
+drawn:raccoon	Os rentador	animal astut curiós
+drawn:cat	Gat	animal animals gatet gats mascota
+drawn:cat-face	Cara de gat	animal cara gat gatet mascota
+drawn:black-cat	Gat negre	animal felí gat mala sort marrameu negre
+drawn:lion	Cara de lleó	alfa animal bram cara fort leo lleó rugit safari zodíac
+drawn:tiger	Tigre	animal animals depredador gran felí zoo
+drawn:tiger-face	Cara de tigre	animal cara depredador gran felí tigre
+drawn:leopard	Lleopard	animal depredador gran felí pantera zoo
+drawn:horse	Cavall	animal cursa de cavalls curses derbi eqüestre equitació granja hípica triple corona
+drawn:horse-face	Cara de cavall	animal cara cavall cavalls domatge equí equina granja
+drawn:unicorn	Unicorn	cara cara d’unicorn
+drawn:donkey	Ase	animal mamífer mula ruc somer tossut
+drawn:zebra	Zebra	ratlla
+drawn:deer	Cérvol	animal
+drawn:moose	Ant	animal banyes mamífer uapití
+drawn:bison	Bisó	animal bisó europeu búfal ramat
+drawn:cow	Vaca	animal animals granja llet muuu
+drawn:cow-face	Cara de vaca	animal cara granja llet muuu vaca
+drawn:ox	Bou	animal animals brau granja Taure zodíac
+drawn:water-buffalo	Búfal aquàtic	aigua animal animals búfal zoo
+drawn:pig	Porc	animal animals cansalada granja gras grassa truja
+drawn:pig-face	Cara de porc	animal cansalada cara granja porc
+drawn:boar	Senglar	animal porc
+drawn:ram	Marrà	animal animals Àries banyes mardà ovella zodíac zoo
+drawn:ewe	Ovella	animal be bel femella granja llana pècora xai
+drawn:goat	Cabra	animal animals Capricorn granja llet zodíac
+drawn:camel	Dromedari	animal desert gepa una gepa
+drawn:two-hump-camel	Camell	animal camell amb dues gepes camell bactrià dues gepes gepa gepes
+drawn:llama	Llama	alpaca animal guanac llana vicunya
+drawn:giraffe	Girafa	taques
+drawn:elephant	Elefant	animal
+drawn:mammoth	Mamut	animal extinció gran llanut ullal
+drawn:rhinoceros	Rinoceront	animal
+drawn:hippopotamus	Hipopòtam	animal
+drawn:mouse	Ratolí	animal animals
+drawn:mouse-face	Cara de ratolí	animal cara ratolí
+drawn:rat	Rata	animal ratolí
+drawn:hamster	Hàmster	animal cara cara de hàmster mascota
+drawn:rabbit	Conill	animal conillet mascota
+drawn:rabbit-face	Cara de conill	animal cara conill conillet mascota
+drawn:chipmunk	Esquirol	esquirol nord-americà
+drawn:beaver	Castor	animal dents presa
+drawn:hedgehog	Eriçó	punxes
+drawn:bat	Ratapinyada	animal muricec ratapenada ratpenat vampir voliac
+drawn:bear	Cara d’os	animal cara esbramec mel os
+drawn:polar-bear	Os polar	àrtic blanc os
+drawn:koala	Coala	animal Austràlia marsupial os
+drawn:panda	Panda	animal bambú cara cara de panda
+drawn:sloth	Peresós	gandul lent mandrós
+drawn:otter	Llúdria	juganera llúdriga pescadora
+drawn:skunk	Mofeta	fer pudor pudor
+drawn:kangaroo	Cangur	animal Austràlia cria de cangur marsupial salt saltar
+drawn:badger	Teixó	animal toixó
+drawn:monkey	Mico	animal mona
+drawn:monkey-face	Cara de mona	animal cara curiosa mona
+drawn:gorilla	Goril·la	animal simi
+drawn:orangutan	Orangutan	animal mico mona simi
+drawn:paw-prints	Petjades d’animal	animal petjades potes
+drawn:turkey	Gall dindi	au dia d’acció de gràcies engolir indiot
+drawn:chicken	Pollastre	animal au gallina ornitologia
+drawn:rooster	Gall	animal animals au aus ornitologia
+drawn:hatching-chick	Pollet que surt de l’ou	animal au cria desclosa eclosió ou pollet sortida de l’ou
+drawn:baby-chick	Pollet de perfil	au bebè cria ornitologia petit pollet
+drawn:front-facing-baby-chick	Pollet de cara	au bebè cria nadó ornitologia petit pollet
+drawn:bird	Ocell	animal au ornitologia
+drawn:penguin	Pingüí	Antàrtida au ornitologia
+drawn:dove	Colom	au ocell ornitologia pacifista pau volar
+drawn:eagle	Àliga	àguila animal au ocell
+drawn:duck	Ànec	animal au ocell
+drawn:swan	Cigne	aneguet lleig animal au ocell ornitologia
+drawn:goose	Oca	ànec animal au clacar ocell
+drawn:owl	Mussol	animal au ocell ornitologia savi
+drawn:dodo	Dodo	animal au extinció gran Maurici ornitologia
+drawn:flamingo	Flamenc	animal au cridaner llampant ocell ornitologia tropical
+drawn:peacock	Paó	animal bonic colors vius cua ocell orgull ornitologia ostentós ostentosa paona
+drawn:parrot	Lloro	animal au ocell ornitologia parlar pirata
+drawn:blackbird	Ocell negre	animal au corb còrvids grall merla negre ocell ornitologia
+drawn:phoenix-bird	Fènix	au cendres fantasia flama foc mitologia ocell reencarnació reencarnar-se renaixement renéixer resiliència ressorgir transformació transformar-se
+drawn:feather	Ploma	au lleuger plomatge volar
+drawn:wing	Ala	angelical aviació mitologia ocell volar
+drawn:frog	Granota	animal cara cara de granota
+drawn:crocodile	Cocodril	animal animals zoo
+drawn:turtle	Tortuga	animal tortuga aquàtica tortugues
+drawn:lizard	Llangardaix	animal rèptil
+drawn:snake	Serp	Ofiüc portador rèptil serpentari zodíac
+drawn:dragon-face	Cara de drac	animal cara conte de fades drac
+drawn:dragon	Drac	animal cavallers conte conte de fades fades fantasia xinès
+drawn:sauropod	Sauròpode	braquiosaure brontosaure dinosaure diplodocus
+drawn:t-rex	Tiranosaure	dinosaure Tyrannosaurus Rex
+drawn:spouting-whale	Balena que treu aigua	aigua animal balena cara oceà platja sortir a raig
+drawn:whale	Balena	animal oceà platja
+drawn:dolphin	Dofí	aleta animal oceà platja
+drawn:seal	Foca	animal lleó marí oceà
+drawn:fish	Peix	animal Peixos pesca sopar zodíac
+drawn:tropical-fish	Peix tropical	animal peix peixos tropical
+drawn:blowfish	Peix globus	animal globus peix
+drawn:shark	Tauró	animal peix
+drawn:octopus	Pop	animal criatura mar oceà
+drawn:spiral-shell	Cargol de mar	animal caragol caragol de mar cargol closca conquilla espiral mar platja
+drawn:coral	Corall	canvi climàtic escull escullera mar oceà
+drawn:jellyfish	Medusa	animal aquari coïssor cremada dolor invertebrat marí oceà picada plàncton tentacles
+drawn:crab	Cranc	Càncer Cranc horòscop zodíac
+drawn:lobster	Llagosta	animal bisque llagosta vermella marisc pinces sopa de marisc
+drawn:shrimp	Gamba	crustaci llagostí marisc menjar
+drawn:squid	Calamar	animal menjar mol·lusc
+drawn:oyster	Ostra	busseig perla
+drawn:snail	Cargol	animal caragol jardí llimac natura
+drawn:butterfly	Papallona	animal bonica insecte
+drawn:bug	Eruga	animal bestiola insecte jardí
+drawn:ant	Formiga	animal insecte jardí
+drawn:honeybee	Abella	abellot insecte mel natura primavera
+drawn:beetle	Escarabat	animal cuca insecte
+drawn:lady-beetle	Marieta	animal escarabat insecte jardí natura
+drawn:cricket	Grill	bestiola insecte llagosta ortòpter saltamartí
+drawn:cockroach	Panerola	animal ballarola cuca molla cuca panissera escarabat escarabat de cuina insecte panderola plaga repugnant
+drawn:spider	Aranya	insecte
+drawn:spider-web	Teranyina	aranya
+drawn:scorpion	Escorpí	animal Escorpió zodíac
+drawn:mosquito	Mosquit	febre fiblada insecte malaltia malària picada picar virus
+drawn:fly	Mosca	animal epidèmia insecte larva malaltia mosca blava podrit
+drawn:worm	Cuc	anèl·lid animal cuc de terra paràsit
+drawn:microbe	Microbi	ameba bacteri ciència virus
+drawn:empty-nest	Niu buit	branca covar llar niu
+drawn:nest-with-eggs	Niu amb ous	covar niu ocell ou ous
+drawn:sun	Sol	assolellat brillant clar espai raigs solejat temps
+drawn:new-moon	Lluna nova	fosc fosca lluna nova
+drawn:first-quarter-moon	Lluna en el primer quart creixent	creixent espai lluna quart
+drawn:full-moon	Lluna plena	espai lluna plena
+drawn:crescent-moon	Lluna creixent	creixent espai lluna ramadà
+drawn:star	Estrella	astronomia estel estels estrella mitjana blanca estrelles
+drawn:glowing-star	Estrella brillant	brillant brillantor brillar centellejar espurna estrella nit victòria
+drawn:shooting-star	Estel fugaç	cel espai estel estrella fugaç pluja d’estels
+drawn:comet	Cometa	espai
+drawn:cloud-with-rain	Núvol amb pluja	núvol pluja temps
+drawn:cloud-with-snow	Núvol amb neu	fred neu núvol temps
+drawn:cloud-with-lightning	Núvol amb llamp	llamp núvol temps
+drawn:cloud-with-lightning-and-rain	Núvol amb llamp i pluja	llamp núvol pluja temps tro tronada
+drawn:sun-behind-cloud	Sol darrere un núvol	ennuvolat núvol sol temps
+drawn:sun-behind-rain-cloud	Sol darrere d’un núvol amb pluja	núvol pluja sol temps
+drawn:tornado	Tornado	núvol remolí remolí de vent temps
+drawn:cyclone	Cicló	mareig marejada marejat remolí temps tifó tornado
+drawn:wind-face	Vent	bufar cara cara de vent núvol
+drawn:rainbow	Arc de Sant Martí	arc bisexual gai gènere no-binari lgbt lgbtia lgbtq natura orgull pluja queer Sant Martí temps transgènere transsexual
+drawn:snowflake	Floc de neu	floc fred neu temps volva de neu
+drawn:snowman-without-snow	Ninot de neu sense neu	fred neu ninot
+drawn:fire	Foc	calent calenta cremar eina encès encesa flama genial
+drawn:droplet	Gota	aigua còmic fred llàgrima natura suor temps trist trista
+drawn:water-wave	Onada	aigua mar natura oceà ona surf surfista
+drawn:mountain	Muntanya	
+drawn:snow-capped-mountain	Muntanya amb neu al cim	fred muntanya muntanya nevada neu
+drawn:volcano	Volcà	erupció muntanya natura
+drawn:rock	Roca	còdol dur dura pedra penyal pesada pesat roc sòlid
+drawn:evergreen-tree	Arbre de fulla perenne	arbre arbre de Nadal avet bosc fulla perenne perenne pi
+drawn:deciduous-tree	Arbre de fulla caduca	arbre bosc caduc caiguda de fulles hàbitat verd
+drawn:palm-tree	Palmera	arbre palma planta tropical
+drawn:cactus	Cactus	desert natura planta sequera
+drawn:seedling	Brot	jove nou plançó planta
+drawn:herb	Herba	fulla planta
+drawn:shamrock	Trèvol	irlandès irlandesa planta
+drawn:four-leaf-clover	Trèvol de quatre fulles	4 afortunada afortunat fulles irlandès irlandesa quatre sort trèvol
+drawn:maple-leaf	Fulla d’auró	auró caient fulla
+drawn:fallen-leaf	Fulla seca	fulla fulla que cau seca tardor
+drawn:leaf-fluttering-in-wind	Fulla que vola amb el vent	fulla sortir volant vent voletejar
+drawn:sheaf-of-rice	Espiga d’arròs	arròs espiga gra grans planta
+drawn:potted-plant	Planta amb test	casa créixer decoració planta test
+drawn:bouquet	Ram de flors	amor aniversari aventura cita flor planta ram
+drawn:cherry-blossom	Flor de cirerer	cirerer flor florir planta primavera
+drawn:rosette	Roseta	planta
+drawn:lotus	Lotus	bellesa budisme calma flor hinduisme Índia pau puresa serenitat
+drawn:rose	Rosa	bellesa elegant flor planta rosa d’amor Sant Valentí vermella
+drawn:wilted-flower	Rosa pansida	flor marcida mústia pansida rosa
+drawn:hibiscus	Hibisc	flor planta
+drawn:sunflower	Gira-sol	aire lliure flor planta sol
+drawn:blossom	Flor	dent de lleó floració margarida planta ranuncle
+drawn:tulip	Tulipa	cultiu flor floració planta
+drawn:hyacinth	Jacint	antirrínum flor lavanda lilà lupinus planta violeta
+drawn:mushroom	Bolet	bolet verinós fong Mario planta
+drawn:red-apple	Poma vermella	dieta fruita madura menjar poma sana vermella
+drawn:pear	Pera	fruita planta
+drawn:peach	Préssec	fruita planta
+drawn:cherries	Cireres	cirera fruita planta vermell
+drawn:strawberry	Maduixa	baia fruita planta
+drawn:blueberries	Nabius	blau fruit del bosc gerd menjar nabiu
+drawn:grapes	Raïm	Dionís Dionisi fruita planta
+drawn:melon	Meló	cantalup fruita planta
+drawn:watermelon	Síndria	fruita meló d’aigua meló d’Alger meló de moro planta
+drawn:tangerine	Mandarina	cítric fruita nectarina planta taronja vitamina C
+drawn:lemon	Llimona	àcid àcida cítric fruita planta
+drawn:lime	Llima	àcid aliment cítric fruita menjar planta refrescant tropical verd
+drawn:banana	Plàtan	fruita potassi
+drawn:pineapple	Pinya	colada fruita tropical
+drawn:mango	Mango	aliment fruita menjar tropical
+drawn:kiwi-fruit	Kiwi	fruita menjar
+drawn:coconut	Coco	cocoter palmera pinya colada
+drawn:olive	Oliva	menjar oliver olivera
+drawn:tomato	Tomàquet	hortalissa planta tomata verdura
+drawn:avocado	Alvocat	fruita menjar
+drawn:eggplant	Albergínia	hortalissa planta verdura
+drawn:potato	Patata	hortalissa menjar tubercle
+drawn:carrot	Pastanaga	hortalissa menjar verdura
+drawn:ear-of-corn	Panotxa	blat de moro collita conrear cultiu dacsa moresc panís
+drawn:hot-pepper	Bitxo	pebrot picant planta xili
+drawn:bell-pepper	Pebrot verd	capsicum hortalissa menjar pebrot verd
+drawn:cucumber	Cogombre	cogombret hortalissa menjar
+drawn:leafy-green	Fulla verda	amanida bleda xinesa col enciam hamburgueses kale
+drawn:broccoli	Bròcoli	bròquil col col silvestre
+drawn:garlic	All	aromatitzant cabeça d’alls condiment
+drawn:onion	Ceba	aromatitzant condiment
+drawn:peanuts	Cacauets	cacauet fruit fruita seca llegum menjar sec
+drawn:beans	Fesols	llegum menjar monget mongeta petit ronyó
+drawn:chestnut	Castanya	fruita seca planta tardor
+drawn:ginger-root	Arrel de gingebre	arrel beguda espècia gingebre gínger herba natural salut
+drawn:pea-pod	Beina de pèsol	beina edamame fesol llegum mongeta pèsol soja verdura
+drawn:brown-mushroom	Bolet marró	aliment bolet fong menjar natura vegetal vegetarià xampinyó
+drawn:bread	Pa	blat gra llesca menjar restaurant torrada
+drawn:croissant	Croissant	brioixeria francès menjar pa
+drawn:baguette-bread	Baguet	barra menjar pa
+drawn:flatbread	Pa de coca	arepa coca lavash naan pita
+drawn:pretzel	Brètzel	brioixeria cargolat menjar
+drawn:bagel	Bagel	esmorzar fleca forn pa panet
+drawn:pancakes	Creps americanes	americanes crep creps menjar pancake
+drawn:waffle	Gofra	esmorzar gofrera indecís indecisa
+drawn:cheese-wedge	Tall de formatge	formatge porció de formatge tall tros de formatge
+drawn:butter	Mantega	producte lacti
+drawn:egg	Ou	menjar
+drawn:cooking	Ou ferrat	cuina esmorzar fàcil fregir ou paella restaurant
+drawn:meat-on-bone	Carn amb os	carn os
+drawn:poultry-leg	Cuixa de pollastre	afamada afamat carn de pollastre cuixa gall d’indi pollastre
+drawn:cut-of-meat	Tall de carn	bistec carn carn vermella tall de porc tall de xai
+drawn:bacon	Bacó	cansalada carn menjar porc viada
+drawn:hamburger	Hamburguesa	afamada afamat menjar menjar ràpid
+drawn:french-fries	Patates fregides	fregides menjar ràpid patates
+drawn:pizza	Pizza	afamada afamat formatge pepperoni porció tall
+drawn:hot-dog	Frankfurt	hot dog salsitxa
+drawn:sandwich	Entrepà	pa
+drawn:taco	Taco	mexicà
+drawn:burrito	Burrito	enrotllat mexicà rotlle tortilla
+drawn:tamale	Tamal	enrotllat menjar mexicà pamonha
+drawn:stuffed-flatbread	Durum	falàfel farcit kebab menjar pa
+drawn:falafel	Falàfel	cigró croqueta mandonguilla pilota
+drawn:shallow-pan-of-food	Paella	arròs cassola menjar poc fonda valenciana
+drawn:pot-of-food	Cassola de menjar	cassola estofat guisat menjar olla sopa
+drawn:fondue	Fondue	cassola desfet esquí formatge menjar suís suïssa Suïssa xocolata
+drawn:bowl-with-spoon	Bol amb cullera	arròs congee cereals esmorzar farina de civada farinetes
+drawn:green-salad	Amanida	bol enciam menjar verd
+drawn:popcorn	Crispetes	blat de moro pel·lícula
+drawn:salt	Sal	condiment disgustada disgustat fada fat gust sabor salat saler
+drawn:canned-food	Llauna de conserva	aliments enllaunats conserva llauna menjar
+drawn:honey-pot	Pot de mel	mel menjar os pot
+drawn:bento-box	Caixa de bento	bento caixa menjar
+drawn:rice-ball	Bola d’arròs	arròs bola japonès menjar onigiri
+drawn:rice-cracker	Galeta d’arròs	arròs galeta galeta salada menjar
+drawn:cooked-rice	Arròs bullit	arròs bullit menjar
+drawn:curry-rice	Arròs al curri	arròs curri menjar
+drawn:steaming-bowl	Bol fumejant	bastonets bol fideus fum fumejant menjar palets pho plat ramen sopa
+drawn:spaghetti	Espaguetis	italià mandonguilles menjar pasta restaurant
+drawn:sushi	Sushi	cru menjar peix
+drawn:fried-shrimp	Gamba fregida	fregida gamba tempura
+drawn:fish-cake-with-swirl	Pastís de peix amb remolí	menjar pastís peix remolí restaurant
+drawn:oden	Broqueta de marisc	broqueta kebab marisc menjar oden pal restaurant
+drawn:dango	Broqueta dolça japonesa	broqueta dango dolç japonès postres
+drawn:dumpling	Cresta xinesa	cresta cresta japonesa empanada gyōza jiaozi pierogui
+drawn:fortune-cookie	Galeta de la sort	fortuna futur galeta profecia sort
+drawn:takeout-box	Menjar per emportar	bastonets emportar envàs menjar a domicili menjar xinès paper
+drawn:roasted-sweet-potato	Moniato rostit	dolç menjar moniato rostit
+drawn:moon-cake	Pastisset de lluna	festival pastís de lluna tardor yuèbǐng
+drawn:soft-ice-cream	Gelat de màquina	dolç gelat màquina menjar postres restaurant
+drawn:shaved-ice	Granissat	dolç gel gelat picat postres
+drawn:ice-cream	Gelat	crema dolç gel menjar postres restaurant
+drawn:doughnut	Dònut	dolç menjar postres rosquilla
+drawn:cookie	Galeta	dolç galeta de xocolata postres xocolata
+drawn:birthday-cake	Pastís d’aniversari	aniversari celebració dolç pastís per molts anys postres
+drawn:shortcake	Porció de pastís	dolç massa pastís porció postres tall
+drawn:cupcake	Cupcake	dolç fideus fleca forn magdalena postres sucre
+drawn:pie	Coca	carn farcit fruita pastís pastís de carbassa pastís de poma tros de pastís
+drawn:chocolate-bar	Rajola de xocolata	dolç Halloween llaminer llaminera rajola xocolata xocolatina
+drawn:candy	Caramel	càries dolç embolcall Halloween llaminadura llaminer llaminera postres restaurant
+drawn:lollipop	Piruleta	caramel confits dolç llaminadura menjar pal postres restaurant
+drawn:custard	Flam	crema dolç postres púding
+drawn:glass-of-milk	Got de llet	beguda beure got llet
+drawn:baby-bottle	Biberó	bebè bebès beguda beure llet nadó nadons naixement nascuda nascut
+drawn:teacup-without-handle	Tassa de te	beguda beure oolong tassa tassa de te amb nansa te
+drawn:mate	Mate	beguda beure
+drawn:bubble-tea	Te amb bombolles	bombolla llet menjar perla taiwan te
+drawn:beverage-box	Bric	beguda bric de suc dolç palla suc
+drawn:cup-with-straw	Got amb canya	aigua beguda canya got refresc suc
+drawn:tumbler-glass	Got de licor	beguda copeta got licor whisky whisky escocès
+drawn:pouring-liquid	Got que aboca un líquid	abocar accident aigua beguda buit got rajar vaja vessar
+drawn:tropical-drink	Beguda tropical	alcohol bar beguda begut club còctel copa festa mai tai tròpic tropical
+drawn:beer-mug	Gerra de cervesa	alcohol alemanya bar cervesa cervesa d’estiu gerra Oktoberfest pinta tanc de cervesa
+drawn:clinking-beer-mugs	Brindis amb gerra de cervesa	alcohol bar beguda begudes brindar brindis cervesa gerra salut
+drawn:clinking-glasses	Brindis	beguda beure cava celebrar copes tritlleig xampany xin-xin
+drawn:bottle-with-popping-cork	Ampolla de cava	ampolla ampolla amb tap de suro destapat bar beguda cava destapar suro tap
+drawn:sake	Sake	ampolla bar beguda got restaurant
+drawn:ice	Glaçó	fred gel iceberg
+drawn:plus	Signe de sumar	+ matemàtiques més signe signe de sumar gruixut
+drawn:minus	Signe de restar	- − matemàtiques menys signe signe de restar gruixut
+drawn:multiply	Signe de multiplicar	× cancel·lar multiplicació multiplicar signe x
+drawn:divide	Signe de dividir	÷ divisió matemàtiques signe signe de dividir gruixut
+drawn:heavy-equals-sign	Signe d’igual gran	és igual a igualtat matemàtiques resposta signe d’igual gruixut
+drawn:infinity	Infinit	il·limitat per sempre universal
+drawn:check-mark-button	Botó de marca de verificació	✓ arreglat botó completat fet marca marca de verificació marcat selecció verificació
+drawn:check-box-with-check	Casella amb marca de verificació	✓ casella fet marca marcat quadre selecció verificació votació
+drawn:cross-mark-button	Botó de creu	× marca multiplicació multiplicar quadrat x
+drawn:hollow-red-circle	Cercle buit vermell	cercle cercle gran gruixut gran o vermell
+drawn:red-question-mark	Signe d’interrogació vermell	? interrogació puntuació signe signe d’interrogació
+drawn:red-exclamation-mark	Signe d’exclamació vermell	! exclamació puntuació signe signe d’exclamació
+drawn:double-exclamation-mark	Signe d’exclamació doble	! !! doble exclamació exclamació puntuació
+drawn:exclamation-question-mark	Signe d’exclamació i d’interrogació	! !? ? exclamació interrogació pregunta amb exclamació puntuació signe
+drawn:information	Informació	i punt d’informació
+drawn:warning	Advertència	advertiment alerta avís cautela precaució
+drawn:no-entry	Prohibit entrar	direcció prohibida entrada no no passeu prohibició prohibit trànsit
+drawn:prohibited	Prohibit	accés entrada fumar no no passeu prohibició
+drawn:no-smoking	Prohibit fumar	fumar no prohibició
+drawn:no-littering	Prohibit llençar brossa	brossa llençar no prohibició
+drawn:no-bicycles	Bicicletes prohibides	bici bicicletes bicis bicis prohibides prohibició
+drawn:no-pedestrians	Prohibit el pas als vianants	no prohibició prohibit vianants
+drawn:no-mobile-phones	Prohibits els telèfons mòbils	mòbil no prohibició prohibit prohibit l’ús de telèfons mòbils telèfon telèfons mòbils
+drawn:no-one-under-eighteen	Prohibit a menors d’edat	18 divuit menors d’edat ningú menor de divuit anys no prohibició prohibit prohibit a menors de 18 anys prohibit a menors de divuit anys restricció d’edat
+drawn:non-potable-water	Aigua no potable	aigua no potable prohibit
+drawn:children-crossing	Nens que creuen	creuant nens trànsit vianant
+drawn:radioactive	Radioactiu	radioactiva senyal
+drawn:biohazard	Risc biològic	perill risc senyal
+drawn:stop-sign	Senyal d’estop	detenció estop octogonal senyal senyal de detenció obligatòria stop
+drawn:construction	Obres	barrera construcció tanca
+drawn:up-arrow	Fletxa cap amunt	amunt cardinal direcció fletxa nord punt cardinal
+drawn:up-right-arrow	Fletxa cap amunt a la dreta	amunt a la dreta direcció fletxa intercardinal nord-est
+drawn:right-arrow	Fletxa cap a la dreta	cardinal direcció dreta est fletxa punt cardinal
+drawn:down-right-arrow	Fletxa cap avall a la dreta	avall a la dreta direcció fletxa intercardinal sud-est
+drawn:down-arrow	Fletxa cap avall	avall cardinal direcció fletxa punt cardinal sud
+drawn:down-left-arrow	Fletxa cap avall a l’esquerra	avall a l’esquerra direcció fletxa intercardinal sud-oest
+drawn:left-arrow	Fletxa cap a l’esquerra	cardinal direcció esquerra fletxa oest punt cardinal
+drawn:up-left-arrow	Fletxa cap amunt a l’esquerra	amunt a l’esquerra direcció fletxa intercardinal nord-oest
+drawn:up-down-arrow	Fletxa cap amunt i cap avall	amunt avall fletxa
+drawn:left-right-arrow	Fletxa cap a l’esquerra i cap a la dreta	dreta esquerra fletxa
+drawn:right-arrow-curving-left	Fletxa dreta que gira cap a l’esquerra	dreta esquerra fletxa gir
+drawn:left-arrow-curving-right	Fletxa esquerra que gira cap a la dreta	dreta esquerra fletxa gir
+drawn:right-arrow-curving-up	Fletxa dreta que gira cap amunt	amunt dreta fletxa gir
+drawn:right-arrow-curving-down	Fletxa dreta que gira cap avall	avall dreta fletxa gir
+drawn:clockwise-vertical-arrows	Fletxes que giren cap a la dreta	actualitzar dreta fletxa fletxes fletxes verticals en sentit horari gir tornar a carregar
+drawn:counterclockwise-arrows-button	Botó de fletxes que giren cap a l’esquerra	actualitzar de nou déjà vu esquerra fletxa fletxes en sentit antihorari gir rebobinar sentit antihorari
+drawn:recycling-symbol	Símbol de reciclatge	reciclar reciclatge símbol
+drawn:currency-exchange	Canvi de divisa	banc canvi diners divisa moneda
+drawn:play-button	Botó de reproducció	botó dreta fletxa fletxa cap a la dreta reproducció reproduir triangle
+drawn:pause-button	Botó de pausa	botó doble dues barres pausa posar en pausa vertical
+drawn:stop-button	Botó d’aturada	aturada aturar botó quadrat
+drawn:record-button	Botó d’enregistrar	botó cercle enregistrar
+drawn:eject-button	Botó d’expulsar	botó expulsar
+drawn:play-or-pause-button	Botó de pausa o de reproducció	botó dreta fletxa pausa posar en pausa reproducció reproduir triangle
+drawn:fast-forward-button	Botó d’avançar ràpidament	avançar botó doble dues fletxes fletxa ràpidament
+drawn:next-track-button	Botó de pista següent	botó escena següent fletxa pista següent triangle
+drawn:reverse-button	Botó de retrocedir	botó esquerra fletxa fletxa cap a l’esquerra retrocedir
+drawn:fast-reverse-button	Botó de retrocedir ràpidament	botó doble dues fletxes fletxa ràpidament retrocedir
+drawn:last-track-button	Botó de pista anterior	anterior botó botó d’última pista escena anterior fletxa pista triangle
+drawn:upwards-button	Botó d’anar amunt	amunt botó botó d’apujar fletxa vermell
+drawn:fast-up-button	Botó d’anar amunt ràpidament	amunt botó botó d’apujar ràpidament doble dues fletxes fletxa ràpidament
+drawn:downwards-button	Botó d’anar avall	abaixar avall botó fletxa vermell
+drawn:fast-down-button	Botó d’anar avall ràpidament	avall botó botó d’abaixar ràpidament doble dues fletxes fletxa ràpidament
+drawn:shuffle-tracks-button	Botó de reproducció aleatòria	aleatòria botó creuada fletxa reproducció
+drawn:repeat-button	Botó de repetició	botó fletxa fletxes en sentit horari repetició sentit horari
+drawn:repeat-single-button	Botó de repetició única	botó fletxa fletxes en sentit horari repetició sentit horari una vegada única
+drawn:cinema	Cinema	càmera film pel·lícula
+drawn:dim-button	Botó d’atenuar la brillantor	abaixar atenuar botó brillantor
+drawn:bright-button	Botó d’augmentar la brillantor	apujar augmentar botó brillant brillantor clar llum
+drawn:antenna-bars	Barres de cobertura	barres cobertura comunicació mòbil senyal telèfon
+drawn:wireless	Sense fil	banda ampla connectivitat internet ordinador telèfon intel·ligent Wi-Fi xarxa
+drawn:vibration-mode	Mode de vibració	comunicació mòbil mode telèfon vibració
+drawn:mobile-phone-off	Telèfon mòbil desactivat	apagat desactivat desconnectat mòbil telèfon
+drawn:speaker-low-volume	Altaveu amb el volum baix	baix so volum suau
+drawn:speaker-medium-volume	Altaveu amb el volum mitjà	mitjà so volum mitjà
+drawn:speaker-high-volume	Altaveu amb el volum alt	alt fort música so volum fort
+drawn:muted-speaker	Altaveu desactivat	altaveu silenci silenciar silenciat so
+drawn:bell-with-slash	Campana silenciada	campana campana ratllada no prohibit silenci so
+drawn:loudspeaker	Altaveu de megafonia	alt altaveu comunicació megafonia so
+drawn:megaphone	Megàfon	animació animar aplaudiments so
+drawn:mens-room	Lavabo d’homes	homes lavabo servei wc
+drawn:womens-room	Lavabo de dones	dones lavabo servei wc
+drawn:restroom	Lavabos	lavabo servei tocador wc
+drawn:baby-symbol	Símbol de nadó	bebè canviador per a nadons canviar nadó símbol de bebè
+drawn:wheelchair-symbol	Símbol de cadira de rodes	accés accessible cadira discapacitat rodes símbol
+drawn:potable-water	Aigua potable	aigua aixeta got potable vas
+drawn:litter-in-bin-sign	Signe de paperera	brossa escombraries llençar paperera senyal signe
+drawn:passport-control	Control de passaports	control passaport
+drawn:customs	Duana	equipatge
+drawn:baggage-claim	Recollida d’equipatges	arribada avió bosses equipatge equipatges facturat maleta recollida trajecte viatge viatjar
+drawn:left-luggage	Consigna	armari equipatge maleta maletes servei de consigna
+drawn:p-button	Botó P	aparcament lletra P P pàrquing
+drawn:atm-sign	Signe de caixer automàtic	atm automàtic banc caixer diners efectiu signe
+drawn:water-closet	Vàter	bany lavabo servei wc
+drawn:place-of-worship	Lloc de culte	culte lloc oració religió
+drawn:female-sign	Símbol femení	dona femella femení
+drawn:male-sign	Símbol masculí	home mascle masculí
+drawn:transgender-symbol	Símbol transgènere	trans transgènere
+drawn:medical-symbol	Símbol mèdic	Asclepi Esculapi medicina personal serp
+drawn:atom-symbol	Símbol d’àtom	atea ateisme ateu àtom símbol
+drawn:latin-cross	Creu llatina	creu Crist cristià cristiana cristianisme religió
+drawn:orthodox-cross	Creu ortodoxa	creu cristià cristiana cristianes cristians ortodoxa religió
+drawn:star-of-david	Estrella de David	David estrella judaisme jueu jueva religió
+drawn:menorah	Canelobre de set braços	canelobre judaisme jueu jueva menorà religió set braços
+drawn:star-and-crescent	Creixent lunar i estel	creixent lunar i estrella islam islamisme lluna creixent i estel lluna creixent i estrella musulmà ramadà religió
+drawn:om	Símbol d’om	hindú hinduisme om religió
+drawn:wheel-of-dharma	Roda del dharma	budisme budista dharma religió roda
+drawn:yin-yang	Yin-yang	daoisme daoista difícil religió tao taoisme taoista total vides yin i yang
+drawn:khanda	Khanda	fe religió sikh sikhisme
+drawn:dotted-six-pointed-star	Estrella de sis puntes amb punt	estrella fortuna judaisme jueu jueva punt sis puntes
+drawn:peace-symbol	Símbol de la pau	curació curatiu curativa pacífic pacífica pacifisme pacifista pau símbol
+drawn:aries	Àries	be horòscop marrà zodíac
+drawn:taurus	Taure	bou brau horòscop toro zodíac
+drawn:gemini	Bessons	Gèmini horòscop zodíac
+drawn:cancer	Càncer	Cranc horòscop zodíac
+drawn:leo	Lleó	horòscop zodíac
+drawn:virgo	Verge	horòscop Virgo zodíac
+drawn:libra	Balança	bàscula horòscop justícia zodíac
+drawn:scorpio	Escorpió	Escorpí horòscop zodíac
+drawn:sagittarius	Sagitari	arquer horòscop zodíac
+drawn:capricorn	Capricorn	cabra horòscop zodíac
+drawn:aquarius	Aquari	aigua horòscop portador zodíac
+drawn:pisces	Peixos	horòscop peix zodíac
+drawn:ophiuchus	Ofiüc	portador serp Serpentari zodíac
+drawn:heart-suit	Pal de cors	cartes coll de cors cors emoció joc pal partida
+drawn:spade-suit	Pal de piques	carta cartes coll de piques joc pal partida piques
+drawn:club-suit	Pal de trèvols	carta coll de trèvols joc pal partida trèvols
+drawn:diamond-suit	Pal de diamants	cartes coll de diamants diamants joc pal partida
+drawn:broken-heart	Cor trencat	cor desolada desolat emoció solitari solitària trencar trencat trist trista
+drawn:growing-heart	Cor que creix	abraçades i petons batec cor creixent emoció emocionada emocionat muac petons t’estimo
+drawn:beating-heart	Cor que batega	amor batec bategant càrdio cor cor rosa que batega emoció t’estimo vibrant
+drawn:revolving-hearts	Cors que giren	adorable aniversari cor cors emoció gir girant
+drawn:two-hearts	Dos cors	amor aniversari cita cor emoció petons t’estimo
+drawn:sparkling-heart	Cor espurnejant	bona nit cor emocionada emocionat espurna espurneig petons petons i abraçades t’estimo
+drawn:heart-with-arrow	Cor amb fletxa	adorables amor aventura cita cor Cupido emoció fletxa Sant Valentí t’estimo
+drawn:heart-with-ribbon	Cor amb un llaç	abraçades i petons aniversari cor emoció llaç petons Sant Valentí t’estimo
+drawn:heart-decoration	Cor decoratiu	cor cor blanc cor blanc sobre fons morat cor morat
+drawn:heart-exclamation	Exclamació en forma de cor	cor exclamació exclamació en forma de cor gruixuda puntuació signe
+drawn:heart-on-fire	Cor en flames	amor cor cor sagrat foc luxúria
+drawn:mending-heart	Cor embenat	cor millor millora recuperació salut
+drawn:love-letter	Carta d’amor	amor aventura amorosa carta correu Sant Valentí
+drawn:kiss-mark	Marca de petó	aventura amorosa cita cor emoció fer un petó llavis marca petó sexy
+drawn:heavy-dollar-sign	Signe de dòlar gran	bilió càrrec cobrar diners divisa dòlar efectiu gran mil milions miliard milió moneda pagar signe
+drawn:hundred-points	100 punts	100 cent punts cert clarament estic d’acord punts puntuació puntuació perfecta sens dubte sí veritat
+drawn:anger-symbol	Símbol d’enuig	còmic enfadada enfadat enuig furiós furiosa malhumorada malhumorat símbol d’ira
+drawn:collision	Col·lisió	bomba bum col·lidir còmic esclat explotar
+drawn:dizzy	Mareig	brillant còmic estel fugaç estrella estrelles marejada marejat
+drawn:zzz	Zzz	adormida adormit bona nit cansada cansat còmic dormir son zz
+drawn:sweat-droplets	Gotes de suor	aigua còmic entrenament entrenar-se esquitxada gota gotes suor
+drawn:dashing-away	Sortir corrent	còmic córrer he de marxar núvol pet pressa ràpid
+drawn:hole	Forat	
+drawn:speech-balloon	Bafarada de parlar	bafarada còmic conversa diàleg discurs escrivint missatge parla parlar sms text
+drawn:left-speech-bubble	Bafarada de parlar cap a l’esquerra	bafarada diàleg esquerra parla parlar
+drawn:right-anger-bubble	Bafarada d’enuig cap a la dreta	bafarada dreta empipada empipat enfadada enfadat furiós furiosa parlar
+drawn:thought-balloon	Bafarada de pensar	adonar-se bafarada còmic decisions dibuix animat idea il·lusió invenció invent pensament pensaments pensant pensar preguntar-se somni somnis
+drawn:eye-in-speech-bubble	Ull dins d’una bafarada	bafarada testimoni ull vist
+drawn:musical-note	Nota musical	música nota so
+drawn:musical-notes	Notes musicals	música nota notes so
+drawn:high-voltage	Alta tensió	elèctric elèctrica electricitat fulminar llamp llampec natura perill tensió tro voltatge
+drawn:sparkles	Espurnes	* brillar centellejar espurna estrella màgia
+drawn:sparkle	Espurna	*
+drawn:eight-spoked-asterisk	Asterisc de vuit radis	* asterisc
+drawn:eight-pointed-star	Estrella de vuit puntes	* estrella
+drawn:trident-emblem	Marca de trident	àncora eina emblema marca Posidó trident vaixell
+drawn:fleur-de-lis	Flor de lis	cavallers flor lis
+drawn:name-badge	Etiqueta identificadora	etiqueta identificació nom
+drawn:part-alternation-mark	Signe d’alternança	alternança marca d’alternança de la part part signe
+drawn:curly-loop	Llaç arrissat	bucle llaç
+drawn:double-curly-loop	Bucle doble	bucle doble enrotllat llaç
+drawn:wavy-dash	Guió ondulat	guió ondulat puntuació
+drawn:diamond-with-a-dot	Rombe amb punt	flor geometria interior pètals rombe
+drawn:triangular-flag	Bandera triangular	bandera banderí construcció golf pal
+drawn:black-flag	Bandera negra	bandera oneig onejant
+drawn:white-flag	Bandera blanca	bandera oneig
+drawn:chequered-flag	Bandera de quadres	automobilisme bandera banderes cursa curses curses de cotxes de quadres esport joc meta motor nascar victòria
+drawn:crossed-flags	Banderes creuades	banderes celebració japó japoneses
+drawn:pirate-flag	Bandera pirata	botí Jolly Roger pirata tresor
+drawn:trophy	Trofeu	campió campiona esport guanyar premi victòria
+drawn:military-medal	Medalla militar	celebració condecoració condecorar medalla militar premi
+drawn:sports-medal	Medalla esportiva	esport guanyador guanyadora medalla or premi
+drawn:1st-place-medal	Medalla d’or	medalla or posició primer
+drawn:2nd-place-medal	Medalla de plata	argent plata posició segon
+drawn:3rd-place-medal	Medalla de bronze	bronze medalla posició tercer
+drawn:thumbs-up	Polze cap amunt	+1 amunt bé brutal d’acord entesos fantàstic genial guai m’agrada mà polze sí
+drawn:thumbs-down	Polze cap avall	-1 avall aversió malament no no m’agrada polze
+drawn:victory-hand	Senyal de la victòria	mà pau senyal V victòria
+drawn:ok-hand	Senyal d’aprovació amb la mà	acceptació d’acord entesos genial impressionant mà mà d’acceptació ok perfecte senyal d’aprovació
+drawn:raised-hand	Mà aixecada	alto cinc mà xoca-la
+drawn:backhand-index-pointing-left	Dit índex que apunta cap a l’esquerra	assenyalar dit esquerra índex mà
+drawn:backhand-index-pointing-up	Dit índex que apunta cap amunt	amunt assenyalar dit índex mà
+drawn:backhand-index-pointing-down	Dit índex que apunta cap avall	avall índex
+drawn:index-pointing-at-the-viewer	Índex que assenyala l’espectador	apuntar assenyalar dit mà tocar tu
+drawn:skull	Crani	calavera cara conte estic mort estic morta ha ha ha monstre mort morta només es viu una vegada
+drawn:skull-and-crossbones	Crani amb ossos	calavera cara crani monstre mort os ossos
+drawn:ghost	Fantasma	agitada agitat aparició buu cara cara de fantasma conte conte de fades criatura esgarrifós fantasia Halloween monstre ximple
+drawn:alien	Alienígena	cara conte de fades criatura espai extraterrestre fantasia monstre ovni
+drawn:robot	Robot	cara cara de robot monstre
+drawn:slightly-smiling-face	Cara que somriu una mica	cara feliç somrient somriure somriure tímid
+drawn:grinning-face	Cara molt somrient	alegre animada animat cara dents feliç rialla somrient somriure ulls
+drawn:winking-face	Cara que pica l’ullet	cara flirteig picar l’ullet provocar sexy trencacors ullet ullets
+drawn:neutral-face	Cara neutra	bé cara cara seriosa en blanc gelós gelosa inexpressiu inexpressiva infeliç neutral no és divertit no és per riure no impressiona
+drawn:slightly-frowning-face	Cara una mica arrufada	cara emmurriada emmurriat empipada empipat trist trista
+drawn:crying-face	Cara que plora	cara infeliç llàgrimes plorant plorar sentiments terrible trist trista trobar a faltar
+drawn:face-with-tears-of-joy	Cara amb llàgrimes d’alegria	alegria cara divertida divertit feliç llàgrimes molt de riure mort de riure plorant riure
+drawn:smiling-face-with-heart-eyes	Cara somrient amb ulls en forma de cor	amor amorós amorosa aventura cara cor cors cors als ulls enamorada enamorat romàntic romàntica sentiments somriure t’estimo tendra tendre ulls ulls en forma de cor
+drawn:smiling-face-with-sunglasses	Cara somrient amb ulleres de sol	cara estil fatxenda genial impressionant platja relaxada relaxat sí sol somriure ulleres victòria
+drawn:thinking-face	Cara pensativa	barbeta cara considerar curiós curiosa mentó mmm pensant pensatiu pensativa reflexionant reflexionar
+drawn:astonished-face	Cara estupefacta	cara Déu meu! escandalitzada escandalitzat estupefacta estupefacte I ara! que coi! totalment
+drawn:sleeping-face	Cara de dormir	badall badallar becaina bona nit cansada cansat cara cara de son dormint dormir el que sigui hora de dormir llit son zz zzz
+drawn:angry-face	Cara enfadada	cara culpa empipada empipat enfadada enfadat frustrada frustrat furiós furiosa infeliç ira
+drawn:school	Escola	edifici
+drawn:open-book	Llibre obert	biblioteca coneixement educació fantasia lectura llibre novel·les obert
+drawn:closed-book	Llibre tancat	educació llibre tancat
+drawn:books	Llibres	biblioteca coneixement educació escola estudi fantasia lectura llibre novel·les
+drawn:notebook	Llibreta	quadern
+drawn:notebook-with-decorative-cover	Quadern amb coberta decorativa	coberta coberta decorativa educació escola escriptura llibre llibreta quadern
+drawn:ledger	Llibre de comptabilitat	comptabilitat llibre
+drawn:bookmark	Punt de llibre	marcador punt
+drawn:bookmark-tabs	Marcadors	fitxa marca marcador punt punt de llibre punts de llibre
+drawn:scroll	Pergamí	escriptura paper pell
+drawn:page-facing-up	Pàgina	amunt document pàgina cap amunt
+drawn:page-with-curl	Pàgina que es cargola	cargolada document pàgina
+drawn:spiral-notepad	Bloc de notes d’espiral	bloc espiral notes
+drawn:memo	Nota	comunicació llapis mitjà notes
+drawn:pencil	Llapis	
+drawn:crayon	Llapis de color	color llapis
+drawn:pen	Bolígraf	
+drawn:fountain-pen	Ploma estilogràfica	estilogràfica ploma
+drawn:black-nib	Ploma negra	bolígraf negra ploma
+drawn:paintbrush	Pinzell	brotxa pintar pintura
+drawn:writing-hand	Mà que escriu	escriure mà
+drawn:straight-ruler	Regle	angle matemàtiques recte regle de vora recta
+drawn:triangular-ruler	Esquadra	angle cartabó matemàtiques regle regle de càlcul triangle
+drawn:paperclip	Clip	
+drawn:linked-paperclips	Clips enganxats	clip clips enganxats
+drawn:pushpin	Xinxeta	agulla collage
+drawn:round-pushpin	Xinxeta rodona	mapa rodona ubicació xinxeta
+drawn:clipboard	Portanotes	clip llista de tasques pendents notes petjapapers porta-retalls
+drawn:abacus	Àbac	càlcul calculadora
+drawn:input-numbers	Botó de números	1234 dígits entrada números números per introduir xifres
+drawn:input-latin-letters	Botó de lletres llatines	abc alfabet entrada lletres lletres llatines
+drawn:input-latin-uppercase	Botó de lletres llatines en majúscules	ABCD llatines lletres majúscules
+drawn:input-latin-lowercase	Botó de lletres llatines en minúscules	abcd entrada llatines lletres minúscules
+drawn:input-symbols	Botó de símbols	〒♪&% entrada símbols símbols per introduir
+drawn:globe-showing-americas	Globus terraqüi amb Amèrica	Amèrica bola del món globus terraqüi món terra
+drawn:globe-showing-europe-africa	Globus terraqüi amb Europa i Àfrica	Àfrica bola del món Europa món terra
+drawn:globe-showing-asia-australia	Globus terraqüi amb Àsia i Austràlia	Àsia Austràlia bola del món món terra
+drawn:world-map	Mapa del món	mapa món
+drawn:compass	Brúixola	direcció magnètic magnètica navegació orientació
+drawn:microscope	Microscopi	augment ciència eina laboratori
+drawn:telescope	Telescopi	augment ciència contacte eina extraterrestre instrument
+drawn:test-tube	Tub d’assaig	ciència experiment laboratori químic química
+drawn:alembic	Alambí	eina instrument química
+drawn:dna	Adn	biòleg biòloga evolució gen genètica vida
+drawn:artist-palette	Paleta d’artista	art artista artístic artística creatiu creativa entreteniment museu paleta pintor pintora pintura
+drawn:musical-score	Pentagrama	música nota partitura
+drawn:performing-arts	Arts interpretatives	actor actor dramàtic actriu actriu dramàtica arts entreteniment interpretació màscara Shakespeare teatre
+drawn:classical-building	Edifici clàssic	clàssic edifici
+drawn:brain	Cervell	coneixement intel·ligent llest saviesa
+drawn:puzzle-piece	Peces de trencaclosques	encaixar peça pista puzle trencaclosques
+drawn:game-die	Daus	dau entreteniment joc joc de daus
+drawn:student	Estudiant	graduat
+drawn:teacher	Professor	instructor mestre
+drawn:bus	Autobús	bus vehicle
+drawn:calendar	Calendari	data
+drawn:framed-picture	Quadre emmarcat	art marc marc amb quadre museu pintura quadre
+drawn:artist	Artista	paleta
+drawn:musical-keyboard	Teclat musical	instrument música piano teclat
+drawn:guitar	Guitarra	corda instrument música rock Stratocaster
+drawn:violin	Violí	corda instrument música
+drawn:banjo	Banjo	corda de corda música
+drawn:saxophone	Saxofon	instrument música saxo saxòfon
+drawn:trumpet	Trompeta	instrument música vent
+drawn:postal-horn	Corn de posta	corn corn de postilló corneta de posta corneta de postilló correus posta símbol símbol de correus trompa
+drawn:accordion	Acordió	concertina instrument música
+drawn:flute	Flauta	flauta dolça flautista instrument instrument de vent de fusta música orquestra vent
+drawn:drum	Tambor	baquetes música timbal
+drawn:long-drum	Conga	instrument percussió ritme timbal
+drawn:maracas	Maraques	ball diversió festa instrument música percussió ritme sacsejar sonall
+drawn:microphone	Micròfon	cantar karaoke música so
+drawn:studio-microphone	Micròfon d’estudi	estudi micròfon música
+drawn:headphone	Auricular	auriculars so
+drawn:singer	Cantant	actor estrella presentador
+drawn:level-slider	Control lliscant de nivell	control lliscant música nivell
+drawn:control-knobs	Botons de control	botons control música
+drawn:clapper-board	Claqueta	acció cinema pel·lícula
+drawn:film-frames	Fotograma de pel·lícula	cinema fotograma fotogrames pel·lícula
+drawn:ticket	Tiquet	admissió entrada resguard
+drawn:admission-tickets	Bitllet d’entrada	accés admissió bitllet bitllets d’entrada entrada
+drawn:woman-dancing	Dona que balla	ballant ballarina dansa dona elegant festiva flamenc flamenca ritme salsa talent tango
+drawn:circus-tent	Carpa de circ	carpa circ
+drawn:carousel-horse	Cavallets	atraccions cavall entreteniment
+drawn:statue-of-liberty	Estàtua de la Llibertat	estàtua llibertat Nova York NY
+drawn:satellite-antenna	Antena de satèl·lit	antena ciència contacte extraterrestres plat satèl·lit
+drawn:satellite	Satèl·lit	espacial espai vehicle
+drawn:rocket	Coet	coets espacial espai llançament llançar vehicle viatge
+drawn:flying-saucer	Plat volador	extraterrestre extraterrestres objecte volador no identificat ovni UFO
+drawn:astronaut	Astronauta	coet
+drawn:ringed-planet	Planeta amb anell	planeta amb anells saturn saturní saturnià saturniana
+drawn:milky-way	Via Làctia	espai temps
+drawn:globe-with-meridians	Globus terraqüi amb meridians	bola del món meridians món terra xarxa d’abast mundial
+drawn:petri-dish	Placa de Petri	bacteri biòleg biòloga biologia cultiu laboratori placa de cultiu
+drawn:thermometer	Termòmetre	temperatura temps
+drawn:stethoscope	Estetoscopi	cor doctor medicina
+drawn:syringe	Xeringa	agulla doctor doctora injecció injecció contra la grip instrument mèdic malalt malalta medicina metge vacuna vacunació
+drawn:pill	Píndola	malalt malalta medicada medicaments medicat medicina metge pastilla píndoles vitamina
+drawn:drop-of-blood	Gota de sang	donació de sang ferida lesió medicina menstruació sagnar
+drawn:adhesive-bandage	Tireta	bena bena adhesiva
+drawn:crutch	Crossa	ajuda ajuda a la mobilitat bastó discapacitat lesió
+drawn:x-ray	Radiografia	diagnòstic esquelet medicina ossos
+drawn:anatomical-heart	Cor	anatomia batec cardiologia cor real òrgan pols vermell
+drawn:lungs	Pulmons	exhalació inhalació òrgan pulmó respiració respirar
+drawn:tooth	Dent	blanc dentista dents perlí perlina
+drawn:bone	Os	esquelet gos os de la sort ossos
+drawn:eye	Ull	cos
+drawn:ear	Orella	cos escoltar oïda orelles sentir so
+drawn:nose	Nas	cos nassos olor olors pudor tafaner tafanera
+drawn:scientist	Científic	biòleg enginyer físic químic
+drawn:health-worker	Professional de la salut	doctor infermer salut terapeuta
+drawn:gear	Engranatge	eina marxa
+drawn:balance-scale	Balança (aparell)	aparell Balança balances eina justícia pes zodíac
+drawn:bust-in-silhouette	Silueta d’un bust	bust misteriós misteriosa ombra silueta
+drawn:busts-in-silhouette	Silueta de bustos	amic amics bustos persones siluetes tothom
+drawn:speaking-head	Persona que parla	cap cap que parla parlant parlar persona silueta silueta que parla
+drawn:baby	Nadó	bebè bebès embarassada jove nounat
+drawn:child	Criatura	gènere neutre infant jove nen
+drawn:boy	Noi	jove nen
+drawn:girl	Noia	filla jove nena trenes ulls brillants
+drawn:person	Persona	adult gènere neutre
+drawn:man	Home	amic masculí noi xicot
+drawn:woman	Dona	adulta castanya femení senyora tall de cabells
+drawn:person-beard	Persona: barba	barba barbut bigoti bigotut persona persona amb barba
+drawn:older-person	Persona gran	adult gènere neutre gran persona persona anciana
+drawn:old-man	Home gran	ancià avi calb gran home iaio perdent cabell savi vell
+drawn:old-woman	Dona gran	anciana àvia cabell gris dona gran iaia monyo sàvia vella
+drawn:person-standing	Persona dreta	dempeus dret dreta
+drawn:person-walking	Persona que camina	caminada caminar home home que camina noi passeig passejada passejar passejar xino-xano persona persona caminant vianant
+drawn:person-running	Persona que corre	corredor corredora corrent cursa esport marató persona pressa ràpid ràpida velocitat
+drawn:person-in-manual-wheelchair	Persona amb una cadira de rodes manual	accessibilitat cadira de rodes manual
+drawn:person-with-white-cane	Persona amb un bastó per a invidents	accessibilitat invident
+drawn:people-hugging	Persones que s’abracen	abraçada adeu amistat amor gràcies hola
+drawn:handshake	Encaixada de mans	acord encaixada mans salutació tracte
+drawn:pregnant-woman	Dona embarassada	dona embaràs embarassada prenyada
+drawn:person-feeding-baby	Persona que alleta un bebè	alimentar alletar bebè biberó dona home persona
+drawn:person-raising-hand	Persona amb la mà aixecada	dona que aixeca la mà gest ho sé jo mà mà aixecada noia que aixeca la mà persona persona contenta que aixeca la mà persona que aixeca la mà pregunta somriure
+drawn:person-shrugging	Persona que arronsa les espatlles	arronsar desconeixement dubte espatlles ignorància indiferència ni idea no ho sé persona persona arronsant les espatlles persona dubtant persona que dubta
+drawn:person-in-lotus-position	Persona en la posició de lotus	amb les cames creuades cames creuades ioga iogui lotus meditació pau persona persona en posició de lotus persona meditant relax zen
+drawn:footprints	Petjades	caminar cos descalç descalça empremta petja roba vestit
+drawn:judge	Jutge	balança
+drawn:farmer	Agricultor	granger jardiner llaurador pagès ramader rural
+drawn:cook	Cuiner	xef
+drawn:mechanic	Mecànic	electricista lampista
+drawn:factory-worker	Operari	fàbrica industrial treballador
+drawn:office-worker	Treballador d’oficina	arquitecte negoci oficina
+drawn:technologist	Tecnòleg	desenvolupador inventor programador
+drawn:pilot	Pilot	avió
+drawn:firefighter	Bomber	bombera camió de bombers
+drawn:police-officer	Agent de policia	agent detenir gorra de policia home persona poli policia seguretat
+drawn:detective	Detectiu	espia home investigador
+drawn:guard	Guarda	barret Londres palau de Buckingham
+drawn:construction-worker	Treballador de la construcció	casc casc de protecció casc de seguretat construcció feina home obra paleta persona treballador
+drawn:ninja	Ninja	assassí guerrer lluitador ocult persona sigil·lós
+drawn:person-with-crown	Persona amb corona	monarca noble noblesa rei reial reialesa reina
+drawn:person-superhero	Superheroi	bé bo heroi heroïna persona persona amb superpoders superheroïna superman superpoder superpoders
+drawn:person-mage	Mag	barret de punta bruixa bruixot conjur encantament fantasia fetiller fetillera personatge personatge fantàstic sortilegi
+drawn:santa-claus	Pare Noel	celebració conte de fades fantasia Nadal Noel pare Santa Claus
+drawn:waving-hand	Mà que saluda	adeu ei ens veiem fins aviat fins després he de marxar hola mà me’n vaig que hi ets? saludant saludar salutació
+drawn:clapping-hands	Mans que aplaudeixen	aplaudiment aplaudint aprovació ben fet bona feina enhorabona entusiasme fantàstic genial mans picar de mans visca!
+drawn:raising-hands	Mans enlaire	celebració gest hurra lloança mans aixecades
+drawn:heart-hands	Mans que formen un cor	<3 amor cor mans t’estimo
+drawn:open-hands	Mans obertes	abraçada cos mà mans de jazz oberta virar bruscament
+drawn:folded-hands	Mans ajuntades	apreciar demanar gest gràcies mà mans mans en oració oració pregar si us plau
+drawn:flexed-biceps	Bíceps tensat	aixecament de peses bíceps braç còmic cos culturista flexió de bíceps forçuda forçut fort forta múscul musculada musculat
+drawn:foot	Peu	peus puntada de peu trepitjada turmell
+drawn:eyes	Ulls	cara cos Déu meu mirant mirar ull ullada veure vista
+drawn:mouth	Boca	bellesa cos fer un petó llavis petó pintallavis
+drawn:house	Casa	afores casa de camp casa senzilla edifici instal·lar-se llar on és el cor ranxo suburbà suburbana
+drawn:house-with-garden	Casa amb jardí	afores casa casa de camp casa senzilla edifici jardí on és el cor suburbà suburbana
+drawn:houses	Cases	casa edifici
+drawn:derelict-house	Casa abandonada	abandonada casa casa en ruïnes ruïnes
+drawn:hut	Cabana	casa casa rodona iurta refugi
+drawn:office-building	Edifici d’oficines	ciutat cúbic edifici feina
+drawn:department-store	Centre comercial	botiga edifici magatzem
+drawn:convenience-store	Botiga a l’abast	24 24 hores botiga botiga de conveniència edifici
+drawn:factory	Fàbrica	edifici
+drawn:hospital	Hospital	clínica doctor doctora edifici medicina metge metgessa salut
+drawn:bank	Banc	edifici
+drawn:hotel	Hotel	edifici
+drawn:post-office	Oficina de correus europea	correus europea oficina oficina de correus
+drawn:stadium	Estadi	
+drawn:building-construction	Construcció d’edificis	construcció edificis grua obra
+drawn:church	Església	benedicció beneir capella creu cristià edifici religió
+drawn:mosque	Mesquita	islam musulmà musulmana religió
+drawn:synagogue	Sinagoga	judaisme jueu jueva religió temple
+drawn:hindu-temple	Temple hindú	hindú hinduisme temple
+drawn:shinto-shrine	Santuari xintoista	religió santuari temple xintoista
+drawn:kaaba	Ka’ba	islam musulmà religió
+drawn:wedding	Casament	amor capella noces
+drawn:castle	Castell	construcció edifici europeu
+drawn:japanese-castle	Castell japonès	castell edifici japonès
+drawn:tokyo-tower	Torre de Tòquio	Tòquio torre
+drawn:fountain	Font	
+drawn:tent	Tenda	acampada campament càmping tenda de campanya
+drawn:camping	Acampada	campament càmping
+drawn:ferris-wheel	Roda de fira	fira parc d’atraccions roda
+drawn:roller-coaster	Muntanya russa	atraccions parc d’atraccions
+drawn:playground-slide	Tobogan	divertit jugar lliscar parc
+drawn:cityscape	Paisatge urbà	ciutat paisatge urbà
+drawn:cityscape-at-dusk	Paisatge urbà al vespre	ciutat crepuscle edifici ocàs paisatge urbà posta de sol vespre
+drawn:night-with-stars	Nit estrellada	estel estrella estrelles nit nit estelada
+drawn:bridge-at-night	Pont de nit	nit pont
+drawn:foggy	Paisatge emboirat	boira bromós bromosa paisatge
+drawn:sunrise	Alba	matí sol sortida del sol temps
+drawn:sunrise-over-mountains	Alba sobre les muntanyes	matí muntanya muntanyes sol sortida del sol
+drawn:sunset	Posta de sol	ciutat crepuscle edifici ocàs sol
+drawn:beach-with-umbrella	Platja amb para-sol	para-sol platja
+drawn:desert	Desert	desèrtic
+drawn:desert-island	Illa deserta	desert deserta illa
+drawn:national-park	Parc nacional	nacional parc
+drawn:mount-fuji	Mont Fuji	Fuji mont muntanya natura
+drawn:hot-springs	Fonts termals	aigües termals brolladors calor complex turístic fumejant vapor
+drawn:motorway	Autopista	autovia carretera via ràpida
+drawn:railway-track	Via de tren	ferrocarril tren via
+drawn:station	Estació	ferrocarril tren vehicle vies
+drawn:map-of-japan	Mapa del Japó	Japó mapa
+drawn:soccer-ball	Pilota de futbol	esport futbol pilota
+drawn:basketball	Pilota de bàsquet	bàsquet cistella esport pilota
+drawn:american-football	Pilota de futbol americà	americà esport futbol americà pilota super bowl
+drawn:baseball	Pilota de beisbol	beisbol esport pilota
+drawn:softball	Pilota de softbol	esports guant mà baixa pilota softbol
+drawn:volleyball	Pilota de voleibol	bola joc partit pilota voleibol
+drawn:rugby-football	Pilota de rugbi	esport pilota rugbi
+drawn:tennis	Tennis	pilota raqueta raqueta i pilota de tennis tenis
+drawn:badminton	Bàdminton	joc partit raqueta volant
+drawn:ping-pong	Tennis de taula	joc ping-pong raqueta tenis de taula
+drawn:lacrosse	Lacrosse	esports estic gol pilota
+drawn:cricket-game	Criquet	bat bola joc partit
+drawn:field-hockey	Hoquei sobre herba	estic herba hoquei joc pilota
+drawn:ice-hockey	Hoquei sobre gel	disc estic gel hoquei joc
+drawn:curling-stone	Pedra de cúrling	esport gel joc pedra
+drawn:bowling	Bitlles	bola esport joc joc de bitlles ple
+drawn:pool-8-ball	Bola de billar	8 billar bola bola 8 de billar bola negra de billar joc vuit
+drawn:flying-disc	Disc volador	disc esport frisbee plat a gol plat volador ultimate
+drawn:boxing-glove	Guant de boxa	boxa esport guant
+drawn:goal-net	Porteria	esport gol xarxa
+drawn:flag-in-hole	Banderí al forat	banderí esport forat golf
+drawn:bullseye	Dards	dard diana entreteniment joc punteria
+drawn:fishing-pole	Canya de pescar	canya entreteniment esport peix pescar
+drawn:diving-mask	Ulleres de busseig	busseig immersió lleugera submarinisme submarinisme amb tub
+drawn:ice-skate	Patinatge sobre gel	gel patí patinar patinar sobre gel patinatge patins
+drawn:roller-skate	Patí de rodes	esport patí rodes
+drawn:skateboard	Monopatí	patí patinador patinadora rodes
+drawn:skis	Esquís	esport esquiar neu
+drawn:sled	Trineu	lliscar neu
+drawn:kite	Estel	enlairar enlairar-se fer volar grua volar
+drawn:person-biking	Ciclista	bici bicicleta ciclisme esport persona persona amb bicicleta persona en bicicleta persona pedalejant
+drawn:person-mountain-biking	Ciclista de muntanya	anar amb bicicleta bicicleta ciclisme ciclisme de muntanya ciclista esport muntanya pedalejar persona amb bicicleta de muntanya
+drawn:person-swimming	Persona que neda	crol esport natació nedador nedar persona nedant triatló
+drawn:person-surfing	Persona que fa surf	esport mar onada persona fent surf platja surf surfista taula
+drawn:person-rowing-boat	Persona que rema en una barca	aigua barca de rems bot canoa esport llac navegar persona remant en una barca pesca remar rems riu
+drawn:person-playing-water-polo	Persona que juga a waterpolo	aigua esport esport aquàtic esportista persona persona jugant a waterpolo waterpolista waterpolo
+drawn:person-lifting-weights	Persona que aixeca pesos	aixecador culturista entrenament esport exercici halter halterofília home que aixeca pesos persona persona que practica halterofília pes
+drawn:person-climbing	Persona que escala	escalada escalador escaladora escalar esport muntanya persona persona escalant
+drawn:person-golfing	Golfista	birdie bola esport golf green home que juga al golf pal persona que juga al golf pilota putt
+drawn:person-fencing	Persona que fa esgrima	esgrima esgrimidor esgrimidora espasa floret sabre tirador tiradora
+drawn:person-wrestling	Persones que lluiten	combat enfrontament esport lluita grecoromana lluita lliure lluitadores lluitadors lluitar persones persones lluitant quadrilàter
+drawn:person-cartwheeling	Persona que fa la roda	esport exercici gimnasta gimnàstica persona persona fent la roda roda
+drawn:person-bouncing-ball	Persona amb una pilota	bàsquet basquetbol esport esportista home home amb una pilota home fent botar una pilota jugador de bàsquet jugador de basquetbol persona persona fent botar una pilota pilota tir lliure
+drawn:person-playing-handball	Persona que juga a handbol	esport esportista handbol persona persona jugant a handbol pilota
+drawn:person-juggling	Persona que fa malabars	circ home home fent malabars home que fa malabars joc malabar malabarisme malabarista malabars multitasca persona persona fent malabars
+drawn:horse-racing	Curses de cavalls	cavall cavall de cursa cavalls curses equitació genet joquei triple corona
+drawn:skier	Esquiador	esquiadora esquiar neu
+drawn:snowboarder	Surfista de neu	esport esquí esquiar neu surf de neu surfista
+drawn:man-dancing	Home que balla	ball ballant ballem dansa disco elegant flamenc home música ritme salsa talent tango
+drawn:canoe	Canoa	barca caiac kayak nau
+drawn:sailboat	Veler	iot mar vaixell vehicle vela
+drawn:parachute	Paracaigudes	ala delta fer paracaigudisme paracaigudisme paracaigudista parapent
+drawn:video-game	Videojoc	comandament consola entreteniment joc videoconsola
+drawn:joystick	Palanca de control	control joystick palanca videojoc
+drawn:slot-machine	Màquina escurabutxaques	apostar apostes atzar casino escurabutxaques joc
+drawn:chess-pawn	Peó d’escacs	escacs peó prescindible sacrificable
+drawn:joker	Comodí	carta cartes joc partida
+drawn:mahjong-red-dragon	Drac vermell de mahjong	drac joc mahjong vermell
+drawn:flower-playing-cards	Cartes de les flors	cartes cartes de flors flors hanafuda japonès joc
+drawn:yo-yo	Io-io	fluctuar joguina
+drawn:water-pistol	Pistola d’aigua	arma arma de foc eina pistola revòlver
+drawn:mirror-ball	Bola de miralls	ballar brillant discoteca festa
+drawn:piata	Pinyata	caramels celebració festa mexicà
+drawn:party-popper	Tub de confeti	celebració confeti emocionada emocionat festa genial hurra! tatxam tub visca!
+drawn:confetti-ball	Bola de confeti	bola celebració celebrar confeti festa
+drawn:fireworks	Focs d’artifici	bum celebració entreteniment focs artificials només es viu una vegada
+drawn:sparkler	Bengala	bum celebració espurna foc focs artificials pirotècnia
+drawn:firecracker	Petard	dinamita espurna explosiu foc focs d’artifici llum
+drawn:christmas-tree	Arbre de Nadal	arbre celebració Nadal
+drawn:jack-o-lantern	Carabassa de Halloween	carabassa carbassa celebració Halloween llanterna
+drawn:pine-decoration	Decoració de pi	bambú celebració decoració japonès pi
+drawn:tanabata-tree	Arbre dels desitjos de Tanabata	arbre arbre dels desitjos celebració desitjos japonès pancarta Tanabata
+drawn:carp-streamer	Banderins de carpes	banderins carpa carpes celebració
+drawn:japanese-dolls	Nines japoneses	celebració festival nines
+drawn:wind-chime	Campaneta de vent	campaneta celebració vent
+drawn:moon-viewing-ceremony	Cerimònia de la lluna	celebració cerimònia lluna
+drawn:red-envelope	Sobre vermell	bona sort diners hóngbāo lai see regal
+drawn:reminder-ribbon	Llaç commemoratiu	celebració cinta commemorar
+drawn:automobile	Automòbil	conducció cotxe vehicle
+drawn:oncoming-automobile	Automòbil que arriba	arribant automòbil automòbil de cara cotxe cotxes proper
+drawn:sport-utility-vehicle	Vehicle tot camí	conduir cotxe recreatiu tot camí totterreny vehicle vehicle tot terreny
+drawn:pickup-truck	Camioneta descoberta	camioneta descoberta pickup transport
+drawn:taxi	Taxi	conduir taxi groc transport vehicle
+drawn:oncoming-taxi	Taxi que arriba	aturar un taxi cotxes proper taxi taxi de cara taxi groc
+drawn:police-car	Cotxe de policia	cotxe policia policies
+drawn:oncoming-police-car	Cotxe de policia que arriba	arribant cotxe cotxe de policia de cara policia proper
+drawn:ambulance	Ambulància	emergència urgència vehicle
+drawn:fire-engine	Cotxe de bombers	bombers camió de bombers cotxe motor
+drawn:oncoming-bus	Autobús que arriba	autobús autobús de cara bus bus de cara proper
+drawn:trolleybus	Troleibús	autobús bus tramvia tròlei
+drawn:minibus	Microbús	autobús bus conduir furgoneta minibús vehicle
+drawn:delivery-truck	Camió de repartiment	camió conduir cotxe repartiment vehicle
+drawn:articulated-lorry	Camió articulat	articulat camió conduir cotxe moure semiremolc vehicle
+drawn:tractor	Tractor	agricultura vehicle
+drawn:racing-car	Cotxe de curses	carreres cotxe curses fórmula 1
+drawn:motorcycle	Motocicleta	curses moto
+drawn:motor-scooter	Escúter	moto motocicleta transport
+drawn:auto-rickshaw	Bicitaxi amb motor	bicitaxi rickshaw
+drawn:bicycle	Bicicleta	anar amb bicicleta bici ciclisme ciclisme de sala ciclista vehicle
+drawn:kick-scooter	Patinet	transport
+drawn:manual-wheelchair	Cadira de rodes manual	accessibilitat
+drawn:motorized-wheelchair	Cadira de rodes elèctrica	accessibilitat cadira de rodes motoritzada
+drawn:locomotive	Locomotora	ferrocarril motor tren trens vagó de cua vapor vehicle viatge
+drawn:railway-car	Vagó de tren elèctric	elèctric ferrocarril tramvia transport tren elèctric troleibús vagó viatge
+drawn:high-speed-train	Tren d’alta velocitat	alta velocitat ferrocarril Shinkansen tren velocitat via del tren
+drawn:bullet-train	Tren bala	alta velocitat bala ferrocarril shinkansen tren velocitat via del tren viatge
+drawn:train	Tren	arribada arribat ferrocarril vehicle via del tren xuc-xuc
+drawn:metro	Metro	transport túnel vehicle viatge
+drawn:light-rail	Tren lleuger	arribada arribat ferrocarril ferrocarril lleuger metro lleuger monorail tren vehicle
+drawn:tram	Tramvia	transport tròlei troleibús vehicle
+drawn:tram-car	Vagó de tramvia	autobús tramvia troleibús vagó
+drawn:monorail	Monocarril	monorail vehicle
+drawn:mountain-railway	Ferrocarril de muntanya	ferrocarril muntanya vagó viatge
+drawn:suspension-railway	Ferrocarril de suspensió	ferrocarril suspensió tramvia elevat vehicle
+drawn:mountain-cableway	Telefèric de muntanya	muntanya telecabina telecadira telefèric
+drawn:aerial-tramway	Telefèric	aeri cabina telecabina tramvia vehicle
+drawn:airplane	Avió	aeroplà jet vehicle viatge vol volant volar
+drawn:small-airplane	Avioneta	aeroplà avió vehicle vol
+drawn:airplane-departure	Enlairament d’avió	avió enlairament facturació sortida sortida d’avió sortides vehicle
+drawn:airplane-arrival	Aterratge d’avió	arribada arribada d’avió arribades arribant aterratge avió vehicle
+drawn:helicopter	Helicòpter	vehicle viatge
+drawn:speedboat	Llanxa ràpida	barca estiu llac llanxa luxe milionari milionària ràpida viatge
+drawn:motor-boat	Llanxa de motor	llanxa motor vaixell
+drawn:ferry	Ferri	passatger vaixell vaixell de passatgers
+drawn:passenger-ship	Vaixell de passatgers	passatgers vaixell
+drawn:ship	Vaixell	mar passatger passatgers riu Titànic vehicle viatge
+drawn:anchor	Àncora	eina vaixell
+drawn:ring-buoy	Salvavides	boia cèrcol flotador nedar rescat salvament seguretat
+drawn:wheel	Roda	cercle cotxe girar pneumàtic rodar vehicle
+drawn:horizontal-traffic-light	Semàfor horitzontal	horitzontal intersecció semàfor senyal trànsit
+drawn:vertical-traffic-light	Semàfor vertical	conducció intersecció semàfor senyal trànsit vertical
+drawn:police-car-light	Llum de cotxe de policia	alarma alerta cotxe emergència girant llum policia sirena
+drawn:bus-stop	Parada d’autobús	autobús bus parada parada de bus
+drawn:briefcase	Maletí	oficina
+drawn:file-folder	Carpeta de fitxers	arxius carpeta carpeta d’arxius fitxers
+drawn:open-file-folder	Carpeta de fitxers oberta	arxiu arxius carpeta carpeta d’arxius oberta fitxer fitxers oberta
+drawn:card-index-dividers	Separadors per a organitzador de targetes	organitzador separadors targeta targetes
+drawn:card-file-box	Arxivador de targetes	arxiu caixa dossier targeta
+drawn:file-cabinet	Arxivador	armari dossier moble
+drawn:wastebasket	Paperera	cubell
+drawn:card-index	Organitzador de targetes	fitxer rotatiu organitzador targetes vella escola
+drawn:tear-off-calendar	Calendari de bloc	bloc calendari
+drawn:spiral-calendar	Calendari d’espiral	bloc calendari espiral
+drawn:newspaper	Diari	comunicació notícies
+drawn:rolled-up-newspaper	Diari enrotllat	diari enrotllat notícies
+drawn:chart-increasing	Gràfic d’augment	a l’alça amunt i cap a la dreta augment cap amunt creixement dades gràfic tendència
+drawn:chart-decreasing	Gràfic de disminució	a la baixa cap avall dades descendent disminució gràfic negatiu tendència
+drawn:bar-chart	Gràfic de barres	barres dades gràfic
+drawn:chart-increasing-with-yen	Gràfic d’augment amb el signe del ien	augment cap amunt creixement gràfic ien mercat moneda signe tendència
+drawn:e-mail	Correu electrònic	carta correu electrònic mail
+drawn:incoming-envelope	Sobre que arriba	carta correu electrònic entrada enviant enviat rebre recepció sobre
+drawn:envelope-with-arrow	Sobre amb fletxa	avall comunicació correu correu electrònic enviar enviat fletxa sobre sortint
+drawn:outbox-tray	Safata de sortida	bústia carta correu correu electrònic enviats safata sortida
+drawn:inbox-tray	Safata d’entrada	bústia carta correu correu electrònic entrada rebre safata safata d’entrada a zero
+drawn:ballot-box-with-ballot	Urna amb vot	papereta urna urna amb papereta vot votació
+drawn:ribbon	Llaç	celebració cinta
+drawn:nazar-amulet	Nazar	amulet blau pedra del mal d’ull talismà
+drawn:hamsa	Mà de Fàtima	amulet fortuna guia hamsa mà mà de Míriam palmell protecció

@@ -1,0 +1,1085 @@
+drawn:chair	Krēsls	sēdeklis sēdēt
+drawn:couch-and-lamp	Dīvāns un lampa	dīvāns lampa viesnīca zils dīvāns
+drawn:bed	Gulta	gulēt miegs viesnīca
+drawn:bathtub	Vanna	ūdens
+drawn:shower	Duša	ūdens
+drawn:toilet	Tualetes pods	pods tualete
+drawn:door	Durvis	ieeja izeja parādes durvis skapis
+drawn:window	Logs	atvērums caurspīdīgs rāmis skats svaigs gaiss
+drawn:mirror	Spogulis	atspīdums kosmētika reflektors
+drawn:elevator	Lifts	pacēlājs pieejamība
+drawn:ladder	Kāpnes	kāpt līdztekas pakāpiens šķērskoks
+drawn:basket	Grozs	lauksaimniecība pikniks veļa veļas mazgātuve
+drawn:bucket	Spainis	toveris tvertne
+drawn:broom	Slota	ragana slaucīšana tīrīšana
+drawn:sponge	Sūklis	absorbēšana porains tīrīšana uzsūkšana
+drawn:soap	Ziepes	tīrīšana vannošana ziepju gabals ziepju putas ziepju trauks
+drawn:bubbles	Burbuļi	peldēt zem ūdens pērles tīrs zem ūdens ziepes
+drawn:toothbrush	Zobu suka	higiēna suka tīrs vannasistaba zobi zobu
+drawn:lotion-bottle	Losjona pudele	losjons mitrinātājs šampūns sauļošanās krēms
+drawn:razor	Bārdas nazis	ass skūt skuveklis
+drawn:roll-of-paper	Papīra rullis	papīra dvieļi tualetes papīrs
+drawn:plunger	Vantūzs	aizsprostojums kanalizācijas buča santehniķis sūkšana tualete
+drawn:mouse-trap	Peļu slazds	ēsma lamatas slazds
+drawn:safety-pin	Saspraude	autiņi drošības adata pankroks
+drawn:umbrella	Lietussargs	lietus
+drawn:closed-umbrella	Aizvērts lietussargs	aizvērts lietus lietussargs
+drawn:umbrella-with-rain-drops	Lietussargs ar lietus lāsēm	laikapstākļi laiks lāses lietus lietussargs
+drawn:umbrella-on-ground	Saulessargs	lietus pludmale saule
+drawn:glasses	Brilles	acis
+drawn:sunglasses	Saulesbrilles	acis brilles
+drawn:goggles	Aizsargbrilles	acu aizsardzība metināšana peldēšana ūdenslīdējs
+drawn:t-shirt	T krekls	apģērbs drēbes t krekls
+drawn:womans-clothes	Sieviešu drēbes	apģērbs apkakle blūze krekls sieviešu
+drawn:running-shirt	Skriešanas krekls	krekls skriet vieglatlētika
+drawn:jeans	Džinsi	apģērbs bikses drēbes
+drawn:shorts	Šorti	apakšveļa apģērbs bikses peldkostīms
+drawn:dress	Kleita	apģērbs drēbes iepirkšanās
+drawn:coat	Mētelis	auksts aukstums ietīties jaka
+drawn:lab-coat	Laboratorijas halāts	apģērbs ārsts balts halāts eksperiments zinātnieks
+drawn:safety-vest	Drošības veste	ārkārtas drošība veste
+drawn:scarf	Šalle	auksts aukstums kakls
+drawn:gloves	Cimdi	aksesuārs apģērbs roka
+drawn:socks	Zeķes	zeķbikses
+drawn:necktie	Kaklasaite	apģērbs drēbes krekls nopietns
+drawn:kimono	Kimono	apģērbs ērts
+drawn:sari	Sari	apģērbs kleita
+drawn:martial-arts-uniform	Cīņu sporta tērps	cīņa cīņas māksla džudo karatē kimono sports taekvondo tērps
+drawn:one-piece-swimsuit	Kopējais peldkostīms	peldkostīms
+drawn:bikini	Bikini	apģērbs peldēt peldkostīms pludmale
+drawn:briefs	Peldbikses	apakšveļa apģērbs peldēšanās tērps peldkostīms viengabala
+drawn:mans-shoe	Vīriešu kurpe	apavi apģērbs kurpes vīriešu
+drawn:running-shoe	Skriešanas apavi	apavi skriešanas kurpe sports
+drawn:hiking-boot	Pārgājienu zābaks	apavi brūni apavi kempings mugursoma pārgājiens zābaks
+drawn:flat-shoe	Baleta kurpe	apavi balerīna čība ērts iešļūcene kurpe bez papēža
+drawn:high-heeled-shoe	Augstpapēžu kurpe	apavi apģērbs papēdis sieviešu
+drawn:womans-sandal	Sieviešu sandale	apavi sandale sieviešu
+drawn:womans-boot	Sieviešu zābaks	apavi garais zābaks iepirkšanās sieviešu zābaks
+drawn:ballet-shoes	Baleta kurpes	balets deja puantes
+drawn:thong-sandal	Siksniņsandale	apavi kurpe pirkstiņsandales pludmale pludmales sandales sandales siksniņsandales vasara
+drawn:crown	Kronis	karaliene karalis
+drawn:womans-hat	Sieviešu cepure	cepure platmale
+drawn:top-hat	Cilindrs	apģērbs cepure iluzionists linkolns maģija oficiāls
+drawn:graduation-cap	Izlaiduma cepure	absolventa cepure absolvents cepure izlaidums svinības
+drawn:billed-cap	Cepure ar nagu	beisbola cepure
+drawn:military-helmet	Militārā ķivere	armija karavīrs ķivere militārā zaldāts
+drawn:rescue-workers-helmet	Glābēja ķivere	ķivere krusts palīdzība
+drawn:purse	Naudasmaks	iepirkšanās maks monētas nauda
+drawn:handbag	Rokassoma	apģērbs drēbes iepirkšanās soma somiņa
+drawn:clutch-bag	Kosmētikas maciņš	apģērbs maisiņš soma somiņa
+drawn:shopping-bags	Iepirkumu maisiņi	iepirkumi iepirkumu somas maisiņš soma
+drawn:backpack	Mugursoma	izglītība skola skolas mugursoma soma
+drawn:luggage	Bagāža	ceļojums koferis koferis uz ritenīšiem pakošanās
+drawn:lipstick	Lūpukrāsa	kosmētika lūpas randiņš
+drawn:nail-polish	Nagu laka	ķermenis kosmētika laka manikīrs nagi roka skaistumkopšana
+drawn:hair-pick	Matu ķemme	Afro ķemme mati saspraust
+drawn:ring	Gredzens	dārgakmens dimants kāzas romantika saderināšanās
+drawn:gem-stone	Dārgakmens	dārglieta dimants saderināšanās
+drawn:folding-hand-fan	Salokāms rokas vēdeklis	atvēsināties dejot karsts kautrīgs vēcināt vēdeklis
+drawn:prayer-beads	Lūgšanu krelles	kaklarota krelles lūgšana reliģija
+drawn:kitchen-knife	Virtuves nazis	ēst ierocis nazis rīks
+drawn:spoon	Karote	ēst galda piederumi
+drawn:fork-and-knife	Nazis un dakša	dakša galda piederumi garšīgi maltīte nazis restorāns vakariņas
+drawn:fork-and-knife-with-plate	Nazis un dakša ar šķīvi	dakša nazis šķīvis
+drawn:chopsticks	Irbulīši	haši
+drawn:jar	Burka	garšviela konteiners mērce tukšs tvertne veikalā
+drawn:amphora	Amfora	dzert trauks Ūdensvīrs zodiaks
+drawn:teapot	Tējkanna	dzēriens kanna tēja
+drawn:hot-beverage	Karsts dzēriens	dzēriens dzert kafija karsts kofeīns tēja
+drawn:wine-glass	Vīna glāze	alkohols bārs dzēriens dzert glāze vīns
+drawn:cocktail-glass	Kokteiļa glāze	bārs dzēriens dzert glāze kokteilis martini
+drawn:coin	Monēta	bagātība eiro metāls nauda sudrabs zelts
+drawn:money-bag	Naudas maiss	dolārs maiss miljons nauda
+drawn:dollar-banknote	Dolāra banknote	banknote dolārs nauda valūta
+drawn:euro-banknote	Eiro banknote	100 banknote eiro nauda valūta
+drawn:pound-banknote	Sterliņu mārciņas banknote	banknote mārciņa nauda sterliņu mārciņa valūta
+drawn:yen-banknote	Jenas banknote	banknote jena nauda valūta
+drawn:money-with-wings	Banknote ar spārniem	banknote lidot nauda spārni
+drawn:credit-card	Kredītkarte	banka karte maksāt nauda
+drawn:receipt	Kvīts	apstiprinājums grāmatvedība pierādījums uzskaite
+drawn:shopping-cart	Iepirkumu ratiņi	iepirkšanās ratiņi veikals
+drawn:watch	Rokaspulkstenis	laiks pulkstenis
+drawn:alarm-clock	Modinātājpulkstenis	aizgulēties gaidīt kavēt modināt pulkstenis
+drawn:stopwatch	Hronometrs	laiks pulkstenis
+drawn:timer-clock	Taimeris	pulkstenis
+drawn:mantelpiece-clock	Kamīna pulkstenis	laiks pulkstenis
+drawn:three-oclock	Pulksten trīs	00 3 3:00 laiks pulkstenis trīs
+drawn:ten-oclock	Pulksten desmit	00 10 10:00 desmit laiks pulkstenis
+drawn:hourglass-done	Iztecējis smilšu pulstenis	iztecējis smilšu pulkstenis laiks smiltis taimeris
+drawn:hourglass-not-done	Smilšu pulkstenis ar plūstošām smiltīm	pulkstenis smiltis taimeris
+drawn:mobile-phone	Mobilais tālrunis	mobilais saziņa tālrunis telefons
+drawn:telephone	Tālrunis	saziņa telefons
+drawn:telephone-receiver	Tālruņa klausule	klausule saziņa tālrunis telefons
+drawn:pager	Peidžers	elektronika saziņa
+drawn:fax-machine	Fakss	faksa aparāts saziņa
+drawn:battery	Baterija	akumulators
+drawn:low-battery	Zems akumulatora līmenis	akumulators baterija elektroniska izlādējies zema enerģija
+drawn:electric-plug	Kontaktdakša	elektrība spraudnis
+drawn:light-bulb	Spuldze	elektrība gaisma ideja komikss
+drawn:flashlight	Kabatas lukturītis	elektrība gaisma
+drawn:candle	Svece	uguns
+drawn:diya-lamp	Eļļas lampa	eļļa lampa
+drawn:red-paper-lantern	Sarkana papīra laterna	bārs japāņu laterna papīrs sarkans
+drawn:laptop	Klēpjdators	birojs dators personālais
+drawn:desktop-computer	Galddators	dators monitors
+drawn:printer	Printeris	dators
+drawn:keyboard	Tastatūra	dators
+drawn:computer-mouse	Datorpele	dators pele
+drawn:floppy-disk	Diskete	dators disks
+drawn:optical-disk	Optiskais disks	CD dators disks kompaktdisks
+drawn:television	Televizors	TV video
+drawn:radio	Radio	izklaide video
+drawn:camera	Fotokamera	fotoaparāts instagram kamera
+drawn:camera-with-flash	Fotokamera ar zibspuldzi	fotoaparāts fotokamera kamera zibspuldze
+drawn:video-camera	Videokamera	kamera
+drawn:movie-camera	Kinokamera	filma holivuda kamera kino
+drawn:film-projector	Filmu projektors	filma kino projektors video
+drawn:videocassette	Videokasete	kasete VHS
+drawn:hammer	Āmurs	darbarīks remonts
+drawn:axe	Cirvis	cirst koks skaida skaldīt
+drawn:pick	Cirtnis	cirst rīks
+drawn:hammer-and-pick	Āmurs un cirtnis	āmurs cirtnis darbarīki instrumenti
+drawn:hammer-and-wrench	Āmurs un uzgriežņu atslēga	āmurs cirtnis darbarīks uzgriežņu atslēga
+drawn:wrench	Uzgriežņu atslēga	darbarīks remonts
+drawn:screwdriver	Skrūvgriezis	darbarīks skrūvēt
+drawn:nut-and-bolt	Skrūve un uzgrieznis	remonts skrūve tapa uzgrieznis
+drawn:carpentry-saw	Vienrokas zāģis	darbarīks galdnieks kokmateriāli zāģēt zāģis
+drawn:clamp	Skrūvspīles	darbarīks instruments saspiest
+drawn:hook	Āķis	makšķerēšana pārdošanas arguments pievilināt uzķeršanās
+drawn:toolbox	Darbarīku kaste	instrumenti kaste mehānisks rīks
+drawn:magnet	Magnēts	magnētisks pakavs pievilkšana pievilkšanās
+drawn:link	Ķēdes posms	ķēde
+drawn:broken-chain	Saplēsta ķēde	brīvība ķēde plīstošs rokudzelži saplēst sarauta ķēde
+drawn:chains	Ķēdes	ķēde
+drawn:key	Atslēga	aizslēgt atslēgt parole slēgt
+drawn:old-key	Veca atslēga	atrisinājums atslēga pavediens slēgt
+drawn:locked	Slēdzene	aizslēgts privāts
+drawn:unlocked	Atvērta slēdzene	atslēgta piekaramā atslēga slēdzene
+drawn:locked-with-key	Aizvērta slēdzene ar atslēgu	atslēga drošs slēdzene slēgts
+drawn:locked-with-pen	Slēdzene ar rakstāmspalvu	konfidencialitāte privāti rakstāmspalva slēdzene slepeni
+drawn:shield	Vairogs	ierocis
+drawn:dagger	Duncis	ierocis nazis
+drawn:crossed-swords	Sakrustoti zobeni	ierocis sakrustots zobens
+drawn:bow-and-arrow	Loks un bulta	bulta horoskops ierocis loks strēlnieks
+drawn:boomerang	Bumerangs	atlēciens atsitiens Austrālija ierocis
+drawn:bomb	Spridzeklis	bīstams bumba sprādziens sprāgt spridzināt
+drawn:fire-extinguisher	Ugunsdzēsības aparāts	apdzēst dzēst uguns
+drawn:magnifying-glass-tilted-left	Pa kreisi vērsta lupa	lupa meklēšana palielināt zinātne
+drawn:magnifying-glass-tilted-right	Pa labi vērsta lupa	lupa meklēšana palielināt rīks
+drawn:scissors	Šķēres	griešana griezt papīrs rīks
+drawn:bell	Zvans	baznīca skaņa starpbrīdis
+drawn:bellhop-bell	Galda zvans	viesnīca zvaniņš zvans
+drawn:envelope	Aploksne	e-pasts vēstule
+drawn:package	Paciņa	kaste paka pārvadājumi sūtījums
+drawn:postbox	Pastkaste	pasts
+drawn:closed-mailbox-with-raised-flag	Aizvērta pastkaste ar paceltu karodziņu	aizvērta pastkaste pasts saziņa
+drawn:open-mailbox-with-lowered-flag	Atvērta pastkaste ar nolaistu karodziņu	atvērta pastkaste pasts
+drawn:label	Atzīme	birka etiķete
+drawn:placard	Plakāts	demonstrācija pikets plāksne protests zīme
+drawn:identification-card	Identifikācijas karte	akreditācijas dati apliecība dokuments drošība ID licence
+drawn:wrapped-gift	Iesaiņota dāvana	dāvana iesaiņot lente
+drawn:balloon	Balons	dzimšanas diena svētki svinības
+drawn:teddy-bear	Lāčuks	manta pildīts plīšs rotaļlieta
+drawn:nesting-dolls	Matrjoškas	krievu lelle matrjoška
+drawn:crystal-ball	Kristāla lode	kristāls lode pareģot zīlēt
+drawn:magic-wand	Burvju nūjiņa	burvis burvju ragana zizlis
+drawn:sewing-needle	Šujamadata	adata izšūšana pavediens piegrieztne šūšana šūt šuves
+drawn:thread	Pavediens	adata spolīte šūšana
+drawn:yarn	Dzija	adīt kamoliņš tamborēt tambrorējums
+drawn:knot	Mezgls	mudžeklis siet striķis virve
+drawn:cigarette	Aizdegta cigarete	cigarete smēķēt
+drawn:coffin	Zārks	bēres miris nāve vampīrs
+drawn:headstone	Kapakmens	bēres kapa piemineklis kapi kaps kapsēta piemiņa
+drawn:funeral-urn	Pelnu urna	bēres nāve pelni urna
+drawn:moai	Lieldienu salu statuja	galva Lieldienu sala moai statuja
+drawn:barber-pole	Friziera izkārtne	bārddzinis frizieris izkārtne
+drawn:oil-drum	Eļļas tvertne	eļļa nafta naftas tvertne tvertne
+drawn:fuel-pump	Degvielas sūknis	benzīns degviela DUS sūknis
+drawn:wood	Koks	baļķis celms kokmateriāls
+drawn:brick	Ķieģelis	kaļķu java ķieģeļi māls siena
+drawn:seat	Sēdeklis	krēsls sēdvieta
+drawn:dog	Suns	dzīvnieks lolojumdzīvnieks mājdzīvnieks
+drawn:dog-face	Suņa galva	dzīvnieks galva lolojumdzīvnieks mājdzīvnieks suns
+drawn:poodle	Pūdelis	dzīvnieks mājdzīvnieks suns
+drawn:guide-dog	Suns pavadonis	akls neredzīgs pavadonis pieejamība
+drawn:service-dog	Dienesta suns	atbalsts dienests dzīvnieks pieejamība suns
+drawn:wolf	Vilks	dzīvnieks galva
+drawn:fox	Lapsa	dzīvnieks galva viltīgs
+drawn:raccoon	Jenots	dzīvnieks viltīgs ziņkārīgs
+drawn:cat	Kaķis	dzīvnieks kaķēns lolojumdzīvnieks mājdzīvnieks
+drawn:cat-face	Kaķa galva	dzīvnieks galva kaķis mājdzīvnieks
+drawn:black-cat	Melns kaķis	dzīvnieks Halovīni kaķis melns mjau neveiksme
+drawn:lion	Lauva	galva Lauva seja zodiaks
+drawn:tiger	Tīģeris	dzīvnieks lielais kaķis plēsējs zoo
+drawn:tiger-face	Tīģera galva	dzīvnieks galva plēsējs tīģeris
+drawn:leopard	Leopards	dzīvnieks lielais kaķis plēsējs zoo
+drawn:horse	Zirgs	dzīvnieks hipodroms sacīkstes skriešana
+drawn:horse-face	Zirga galva	dzīvnieks galva saimniecība zirgs
+drawn:unicorn	Vienradzis	galva
+drawn:donkey	Ēzelis	dzīvnieks mūlis spītīgs stulbenis zīdītājs
+drawn:zebra	Zebra	svītra svītrains
+drawn:deer	Briedis	dzīvnieks
+drawn:moose	Alnis	dzīvnieks ragi zīdītājs
+drawn:bison	Bizons	bifelis dzīvnieks ganāmpulks sumbrs
+drawn:cow	Govs	dzīvnieks piens saimniecība
+drawn:cow-face	Govs galva	dzīvnieks galva govs piens saimniecība
+drawn:ox	Vērsis	bullis dzīvnieks Vērsis zodiaks
+drawn:water-buffalo	Bifelis	dzīvnieks ūdens zoo
+drawn:pig	Cūka	dzīvnieks resns ruksis sivēns
+drawn:pig-face	Cūkas galva	bekons cūka dzīvnieks galva ruksis saimniecība sivēns
+drawn:boar	Mežacūka	dzīvnieks galva troņu spēles
+drawn:ram	Auns	aita Auns dzīvnieks zodiaks
+drawn:ewe	Aita	auns dzīvnieks mājlops vilna
+drawn:goat	Kaza	dzīvnieks mežāzis zodiaks
+drawn:camel	Kamielis	dzīvnieks kupris tuksnesis vienkupra
+drawn:two-hump-camel	Divkupru kamielis	dzīvnieks kamielis kupris tuksnesis
+drawn:llama	Lama	alpaka dzīvnieks gvanako vikunja vilna
+drawn:giraffe	Žirafe	dzīvnieks plankumi
+drawn:elephant	Zilonis	dzīvnieks
+drawn:mammoth	Mamuts	dzīvnieks ilknis izmiršana liels vilnains
+drawn:rhinoceros	Degunradzis	dzīvnieks
+drawn:hippopotamus	Nīlzirgs	begemots dzīvnieks
+drawn:mouse	Pele	dzīvnieks
+drawn:mouse-face	Peles galva	dzīvnieks galva pele
+drawn:rat	Žurka	dzīvnieks
+drawn:hamster	Kāmis	dzīvnieks galva lolojumdzīvnieks mājdzīvnieks mīļdzīvnieks
+drawn:rabbit	Trusis	dzīvnieks lolojumdzīvnieks mājdzīvnieks zaķis
+drawn:rabbit-face	Truša galva	galva mājdzīvnieks trusis zaķis
+drawn:chipmunk	Burunduks	vāvere
+drawn:beaver	Bebrs	dambis dzīvnieks grauzt zobi
+drawn:hedgehog	Ezis	adatains
+drawn:bat	Sikspārnis	dzīvnieks vampīrs
+drawn:bear	Lācis	dzīvnieks galva seja
+drawn:polar-bear	Polārlācis	arktisks balts lācis leduslācis
+drawn:koala	Koala	austrālija dzīvnieks lācis
+drawn:panda	Panda	dzīvnieks galva seja
+drawn:sloth	Sliņķis	dzīvnieks lēns slinks
+drawn:otter	Ūdrs	rotaļāties spēlēties zivju ķeršana
+drawn:skunk	Skunkss	smaka
+drawn:kangaroo	Ķengurs	Austrālija ķengura mazulis lēciens somainis
+drawn:badger	Āpsis	dzīvnieks medusāpsis traucētājs
+drawn:monkey	Mērkaķis	banāns dzīvnieks
+drawn:monkey-face	Pērtiķa galva	dzīvnieks galva pērtiķis
+drawn:gorilla	Gorilla	dzīvnieks
+drawn:orangutan	Orangutans	dzīvnieks mērkaķis pērtiķis
+drawn:paw-prints	Ķepu nospiedumi	ķepa nospiedums
+drawn:turkey	Tītars	dzīvnieks Pateicības diena putns
+drawn:chicken	Vista	cālis dzīvnieks putns
+drawn:rooster	Gailis	dzīvnieks putns
+drawn:hatching-chick	Cālis šķiļas	cālis dzīvnieks ola putns šķilties
+drawn:baby-chick	Cālis	dzīvnieks galva putns
+drawn:front-facing-baby-chick	Cālis no priekšpuses	cālis dzīvnieks putns
+drawn:bird	Putns	dzīvnieks ornitoloģija
+drawn:penguin	Pingvīns	Antarktika dzīvnieks putns
+drawn:dove	Dūja	balodis dzīvnieks lidot miers putns
+drawn:eagle	Ērglis	dzīvnieks putns
+drawn:duck	Pīle	dzīvnieks putns
+drawn:swan	Gulbis	dzīvnieks jauns gulbis neglītais pīlēns putns
+drawn:goose	Zoss	dumjš gāgināt putns vista
+drawn:owl	Pūce	dzīvnieks gudrs putns vieds
+drawn:dodo	Dodo	dzīvnieks izmiršana liels Maurīcija putns
+drawn:flamingo	Flamingo	dzīvnieks putns spilgts tropisks
+drawn:peacock	Pāvs	ārišķīgs dzīvnieks iedomīgs pāvu mātīte putns
+drawn:parrot	Papagailis	dzīvnieks pirāts putns runāt
+drawn:blackbird	Melns putns	knābis krauķis krauklis melns putns vārna žagata
+drawn:phoenix-bird	Fēnikss	atdzimšana dzīvnieks fantastika fantāzija pasaka reinkarnācija ugunsputns
+drawn:feather	Spalva	apspalvojums putns viegls
+drawn:wing	Spārns	aviācija eņģelisks lidojošs mitoloģija putns
+drawn:frog	Varde	dzīvnieks galva princese seja
+drawn:crocodile	Krokodils	aligators dzīvnieks florida zoo
+drawn:turtle	Bruņurupucis	dzīvnieks
+drawn:lizard	Ķirzaka	dzīvnieks rāpulis
+drawn:snake	Čūska	dzīvnieks ziņnesis zodiaks
+drawn:dragon-face	Pūķa galva	briesmonis galva pasaka pūķis
+drawn:dragon	Pūķis	bruņinieki dzīvnieks ķīniešu pasaka
+drawn:sauropod	Zauropods	brahiozaurs brontozaurs dinozaurs diplodoks
+drawn:t-rex	Tiranozaurs	dinozaurs dzīvnieks tiranozaurs rekss
+drawn:spouting-whale	Valis šļāc ūdeni	dzīvnieks šļakatas ūdens valis
+drawn:whale	Valis	dzīvnieks okeāns pludmale
+drawn:dolphin	Delfīns	dzīvnieks okeāns peldpleznas pludmale
+drawn:seal	Ronis	dzīvnieks jūras lauva okeāns
+drawn:fish	Zivs	dzīvnieks zivis zodiaks
+drawn:tropical-fish	Tropu zivs	dzīvnieks tropi zivs
+drawn:blowfish	Balonzivs	dzīvnieks zivs
+drawn:shark	Haizivs	dzīvnieks zivs
+drawn:octopus	Astoņkājis	dzīvnieks okeāns radījums
+drawn:spiral-shell	Gliemežvāks	gliemežnīca pludmale spārngliemezis spirāle
+drawn:coral	Koraļļi	klimata izmaiņas okeāns rifs
+drawn:jellyfish	Medūza	apdegt bezmugurkaulnieks dzelonis jūras iemītnieks sadzelt sāpīgi želeja
+drawn:crab	Krabis	vēzis Vēzis zodiaks
+drawn:lobster	Omārs	bisks dzīvnieks jūras veltes spīles
+drawn:shrimp	Garnele	ēdiens jūras veltes mazs pārtika
+drawn:squid	Kalmārs	dzīvnieks ēdiens jūras veltes molusks
+drawn:oyster	Austere	niršana pērle
+drawn:snail	Gliemezis	dārzs dzīvnieks gliemis vīngliemezis
+drawn:butterfly	Taurenis	insekts kukainis skaists
+drawn:bug	Kukainis	blakts dārzs dzīvnieks insekts kāpurs
+drawn:ant	Skudra	dārzs dzīvnieks insekts kukainis
+drawn:honeybee	Bite	dzīvnieks insekts kamene kukainis
+drawn:beetle	Vabole	dzīvnieks insekts kukainis
+drawn:lady-beetle	Mārīte	bizbizmārīte insekts kukainis vabole
+drawn:cricket	Circenis	dzīvnieks insekts kukainis sienāzis
+drawn:cockroach	Tarakāns	insekts kaitēklis prusaks
+drawn:spider	Zirneklis	insekts kukainis
+drawn:spider-web	Zirnekļa tīkls	tīkls zirneklis
+drawn:scorpion	Skorpions	dzīvnieks zodiaks
+drawn:mosquito	Ods	drudzis insekts malārija slimība vīruss
+drawn:fly	Muša	insekts kaitēklis kāpurs pūšana slimība
+drawn:worm	Tārps	dzīvnieks parazīts posmtārps slieka
+drawn:microbe	Mikrobs	amēba baktērija vīruss zinātne
+drawn:empty-nest	Tukša ligzda	ligzda ligzdošana mājas
+drawn:nest-with-eggs	Ligzda ar olām	ligzda ligzdošana putns
+drawn:sun	Saule	gaišs laikapstākļi laiks stari
+drawn:new-moon	Jauns mēness	kosmoss mēness tumšs
+drawn:first-quarter-moon	Augošs pusmēness	augošs mēness pusmēness
+drawn:full-moon	Pilnmēness	kosmoss mēness
+drawn:crescent-moon	Mēness sirpis	mēness ramadāns sirpis
+drawn:star	Zvaigzne	astronomija
+drawn:glowing-star	Spīdoša zvaigzne	mirdzēt mirdzoša zvaigzne mirdzums nakts spīdēt uzvara zvaigzne
+drawn:shooting-star	Krītoša zvaigzne	krist zvaigzne
+drawn:comet	Komēta	kosmoss visums
+drawn:cloud-with-rain	Lietus mākonis	laikapstākļi laiks lietus mākonis
+drawn:cloud-with-snow	Sniega mākonis	laikapstākļi laiks mākonis sniegs
+drawn:cloud-with-lightning	Mākonis ar zibeni	laikapstākļi laiks mākonis pērkons zibens
+drawn:cloud-with-lightning-and-rain	Mākonis ar zibeni un lietu	laikapstākļi laiks lietus mākonis negaiss zibens
+drawn:sun-behind-cloud	Saule aiz mākoņa	laikapstākļi laiks mākonis saule
+drawn:sun-behind-rain-cloud	Saule aiz lietus mākoņa	laikapstākļi laiks lietus mākonis saule
+drawn:tornado	Tornado	laikapstākļi laiks mākonis viesulis virpulis
+drawn:cyclone	Ciklons	laikapstākļi laiks taifūns virpulis
+drawn:wind-face	Pūš vējš	laikapstākļi laiks pūst vējš
+drawn:rainbow	Varavīksne	laikapstākļi laiks lgbt lietus
+drawn:snowflake	Sniegpārsla	auksts laikapstākļi laiks sniegs
+drawn:snowman-without-snow	Sniegavīrs bez sniega	auksts laikapstākļi laiks sniegavīrs sniegs
+drawn:fire	Uguns	degt liesma
+drawn:droplet	Lāse	sviedri ūdens
+drawn:water-wave	Vilnis	daba jūra okeāns ūdens
+drawn:mountain	Kalns	daba
+drawn:snow-capped-mountain	Sniegoti kalni	auksts daba kalni sniegs
+drawn:volcano	Vulkāns	daba izvirdums kalns
+drawn:rock	Akmens	ciets iezis klints smags
+drawn:evergreen-tree	Skujkoks	augs egle koks mūžzaļš
+drawn:deciduous-tree	Lapu koks	augs koks lapas mežs
+drawn:palm-tree	Palma	augs koks pludmale tropi
+drawn:cactus	Kaktuss	augs daba sausums tuksnesis
+drawn:seedling	Asns	augs dēsts jauns stāds
+drawn:herb	Augs	lapa
+drawn:shamrock	Āboliņa lapa	āboliņš lapa
+drawn:four-leaf-clover	Četrlapu āboliņš	4 āboliņš augs laimes simbols lapa
+drawn:maple-leaf	Kļavas lapa	augs kļava lapa rudens
+drawn:fallen-leaf	Nokritusi lapa	augs krist lapa rudens
+drawn:leaf-fluttering-in-wind	Vējā plīvojoša lapa	augs lapa plīvot pūst vējš
+drawn:sheaf-of-rice	Rīsa augs	augs graudaugs rīsi
+drawn:potted-plant	Augs podiņā	audzēt augs augt garlaicība māja nevajadzīgs podiņš telpaugs
+drawn:bouquet	Pušķis	dzimšanas diena gadadiena mīlestība randiņš romantika ziedi
+drawn:cherry-blossom	Ķiršu zieds	augs ķirši pavasaris zieds
+drawn:rosette	Rozete	augs puķe zieds
+drawn:lotus	Lotoss	Budisms Hinduisms Indija miers skaistums tīrība Vjetnama zieds
+drawn:rose	Roze	augs mīlestība valentīndiena zieds
+drawn:wilted-flower	Novītusi puķe	novītusi puķe
+drawn:hibiscus	Hibisks	augs zieds
+drawn:sunflower	Saulespuķe	augs daba saule zieds
+drawn:blossom	Zieds	augs gundega pienene puķe
+drawn:tulip	Tulpe	augs zieds
+drawn:hyacinth	Hiacinte	lauvmutīte lavanda lupīna zieds zilie zvaniņi
+drawn:mushroom	Sēne	augs mušmire
+drawn:red-apple	Sarkans ābols	ābols auglis augs pārtika sarkans
+drawn:pear	Bumbieris	auglis augs pārtika
+drawn:peach	Persiks	auglis augs pārtika
+drawn:cherries	Ķirši	auglis augs ķirsis oga pārtika
+drawn:strawberry	Zemene	auglis augs oga pārtika
+drawn:blueberries	Mellenes	mellene oga pārtika zilene zils
+drawn:grapes	Vīnogas	auglis augs Dionīss pārtika
+drawn:melon	Melone	auglis augs
+drawn:watermelon	Arbūzs	auglis augs ēdiens pārtika
+drawn:tangerine	Mandarīns	apelsīns auglis augs citruss oranžs pārtika
+drawn:lemon	Citrons	auglis augs citruss pārtika
+drawn:lime	Laims	auglis citruss mohito skābs tekila tropisks
+drawn:banana	Banāns	auglis augs kālijs
+drawn:pineapple	Ananass	auglis augs pina colada tropisks
+drawn:mango	Mango	auglis pārtika tropiskais
+drawn:kiwi-fruit	Kivi auglis	auglis augs kivi pārtika
+drawn:coconut	Kokosrieksts	palma pina colada
+drawn:olive	Olīva	ēdiens olīvzars
+drawn:tomato	Tomāts	augs dārzenis pārtika
+drawn:avocado	Avokado	auglis ēdiens pārtika
+drawn:eggplant	Baklažāns	augs dārzenis ēdiens pārtika
+drawn:potato	Kartupelis	augs dārzenis pārtika
+drawn:carrot	Burkāns	augs dārzenis pārtika
+drawn:ear-of-corn	Kukurūzas vālīte	augs dārzenis kukurūza pārtika
+drawn:hot-pepper	Asais pipars	ass augs pārtika pipars
+drawn:bell-pepper	Paprika	dārzenis pipars sarkanie pipari zaļais pipars
+drawn:cucumber	Gurķis	dārzenis marinēts pārtika skābēts
+drawn:leafy-green	Lapu dārzenis	kacenkāposts kāposts Ķīnas kāposts lapu kāposts pakčojs pārtika
+drawn:broccoli	Brokoļi	augs dārza kāposts dārzenis ēdiens pārtika
+drawn:garlic	Ķiploks	garšaugs garšviela
+drawn:onion	Sīpols	garšaugs garšviela
+drawn:peanuts	Zemesrieksti	dārzenis ēdiens pārtika rieksti
+drawn:beans	Pupiņas	nieres pākšaugi pārtika
+drawn:chestnut	Kastanis	augs mandele pārtika rieksts
+drawn:ginger-root	Ingvera sakne	alus dabīgs garšviela ingveralus ingvers
+drawn:pea-pod	Zirņu pāksts	dārzenis edamame pākšaugi pāksts pupas zirnis
+drawn:brown-mushroom	Brūna sēne	beka daba dārzenis ēdiens mežs portobello sēnes sporas
+drawn:bread	Maize	ēdiens graudi grauzdiņš kukulis
+drawn:croissant	Kruasāns	ēdiens franču maize pārtika
+drawn:baguette-bread	Bagete	ēdiens franču maize pārtika
+drawn:flatbread	Plācenis	arepa lavašs maize nāanmaize pārtika pita
+drawn:pretzel	Kliņģeris	maize maizīte savīts
+drawn:bagel	Beigelis	ēdiens maize maiznīca smērējams
+drawn:pancakes	Pankūkas	bliņa ēdiens pankūka pārtika
+drawn:waffle	Vafele	brokastis panna pusgatavas
+drawn:cheese-wedge	Siera šķēle	siers
+drawn:butter	Sviests	piena produkti
+drawn:egg	Ola	ēdiens pārtika
+drawn:cooking	Ēdiena gatavošana	brokastis cept ola panna
+drawn:meat-on-bone	Kauls ar gaļu	ēdiens gaļa kauls pārtika
+drawn:poultry-leg	Putna kāja	ēdiens gaļa kāja kauls pārtika putns
+drawn:cut-of-meat	Gaļas gabals	cūkgaļas karbonāde jēra karbonāde karbonāde pārtika sarkanā gaļa steiks
+drawn:bacon	Bekons	ēdiens gaļa pārtika
+drawn:hamburger	Hamburgers	burgers ēdiens pārtika
+drawn:french-fries	Frī kartupeļi	ātrā ēdināšana ēdiens frī kartupeļi pārtika
+drawn:pizza	Pica	izsalkums peperoni siers šķēle
+drawn:hot-dog	Hotdogs	desiņa ēdiens pārtika
+drawn:sandwich	Sendvičs	maize sviesmaize
+drawn:taco	Tako	ēdiens meksikāņu pārtika
+drawn:burrito	Burito	ēdiens meksikāņu pārtika
+drawn:tamale	Tamale	ēdiens meksikāņu pārtika satīts uzkoda vraps
+drawn:stuffed-flatbread	Pildīts lavašs	ēdiens giross kebabs lavašs pārtika pildīts
+drawn:falafel	Felāfels	aunazirņi aunazirņi / frikadele falafels frikadele
+drawn:shallow-pan-of-food	Sautējums pannā	ēdiens paelja panna pārtika sautējums
+drawn:pot-of-food	Ēdiena bļodiņa	bļoda ēdiens pārtika sautējums
+drawn:fondue	Fondī	kausēts podiņš siers šokolāde šveiciešu
+drawn:bowl-with-spoon	Bļoda ar karoti	auzu pārslu putra brokastis brokastu pārslas ēdiens graudaugi pārtika putra rīsu putra sausās brokastis
+drawn:green-salad	Zaļie salāti	ēdiens pārtika salāti zaļi
+drawn:popcorn	Popkorns	kino kukurūza
+drawn:salt	Sāls	garša garšviela sāļš trauciņš
+drawn:canned-food	Konservi	bundža ēdiens konservs pārtika
+drawn:honey-pot	Medus pods	medus pārtika pods salds
+drawn:bento-box	Bento kastīte	bento kastīte pusdienu kastīte
+drawn:rice-ball	Rīsu bumbiņa	bumbiņa ēdiens japāņu pārtika rīsi
+drawn:rice-cracker	Rīsu galete	ēdiens galete pārtika rīsi
+drawn:cooked-rice	Vārīti rīsi	ēdiens pārtika rīsi vārīts
+drawn:curry-rice	Rīsu karijs	ēdiens karijs pārtika rīsi
+drawn:steaming-bowl	Kūpoša bļodiņa	bļoda ēdiens irbulīši karsts nūdeles pārtika
+drawn:spaghetti	Spageti	ēdiens makaroni pārtika pasta
+drawn:sushi	Suši	ēdiens japāņu virtuve pārtika
+drawn:fried-shrimp	Cepta garnele	cepts ēdiens garnele pārtika
+drawn:fish-cake-with-swirl	Zivju pīrāgs ar rotājumu	ēdiens pīrāgs rotājums zivs
+drawn:oden	Ēdiens uz irbulīšiem	ēdiens iesmiņš irbulīši kebabs
+drawn:dango	Dango	deserts irbulīši japāņu salds
+drawn:dumpling	Pelmeņi	gioza gjoza pārtika pīrādziņi vareņiki
+drawn:fortune-cookie	Laimes cepumiņš	pravietojums
+drawn:takeout-box	Kastīte līdzņemšanai	irbulīši ķīniešu ēdiens ķīniešu ēdienu kastīte līdzņemšanai
+drawn:roasted-sweet-potato	Cepti saldie kartupeļi	cepts kartupeļi pārtika saldais kartupelis salds
+drawn:moon-cake	Mēness kūka	festivāls rudens rudens saulgrieži rudens vidus svētki
+drawn:soft-ice-cream	Saldējums vafeļu glāzītē	deserts ēdiens krēms mīksts pārtika saldējums salds
+drawn:shaved-ice	Smalcināts ledus ar sīrupu	deserts ledus restorāns salds
+drawn:ice-cream	Saldējums	deserts krēms pārtika salds
+drawn:doughnut	Virtulis	deserts ēdiens pārtika salds
+drawn:cookie	Cepums	deserts gardums salds
+drawn:birthday-cake	Dzimšanas dienas kūka	deserts dzimšanas diena jubileja kūka svētki svinības torte
+drawn:shortcake	Kūka	deserts salds saldums torte
+drawn:cupcake	Kēksiņš	deserts gardums maiznīca salds
+drawn:pie	Pīrāgs	gaļas pīrāgs ķirbju pīrāgs mīkla pildījums
+drawn:chocolate-bar	Šokolādes tāfelīte	deserts pārtika salds šokolāde tāfelīte
+drawn:candy	Konfekte	gardums pārtika salds saldumi
+drawn:lollipop	Konfekte uz kociņa	cukurgailītis konfekte pārtika salds saldumi
+drawn:custard	Olu krēms	deserts ēdiens pārtika salds
+drawn:glass-of-milk	Piena glāze	dzēriens dzert glāze pārtika piens
+drawn:baby-bottle	Bērna pudelīte	bērns dzert piens pudele zīdainis
+drawn:teacup-without-handle	Tējas tase bez osiņas	dzēriens dzert oolong tase tēja
+drawn:mate	Mate	dzēriens tēja
+drawn:bubble-tea	Burbuļtēja	burbulis pērle piens tēja
+drawn:beverage-box	Dzēriena kārba	dzēriens salds salmiņš sulas kārba sulas paka
+drawn:cup-with-straw	Dzēriens ar salmiņu	bezalkoholisks dzēriens dzēriens gāzēts limonāda limonāde sula
+drawn:tumbler-glass	Viskija glāze	dzēriens glāze liķieris pārtika šots viskijs
+drawn:pouring-liquid	Ielejot šķidrumu	dzēriens glāze izliet noplūde stikls tukšs
+drawn:tropical-drink	Tropu kokteilis	bārs dzēriens dzert glāze kokteilis tropisks
+drawn:beer-mug	Alus kauss	alus bārs dzēriens dzert kauss
+drawn:clinking-beer-mugs	Saskandināti alus kausi	alus bārs dzēriens dzert kauss
+drawn:clinking-glasses	Glāžu skandināšana	dzert glāze šampanietis saskandināt svinēt
+drawn:bottle-with-popping-cork	Pudele ar izšautu korķi	bārs dzēriens dzert korķis pudele šampanietis
+drawn:sake	Sakē	bārs dzēriens dzert pudele
+drawn:ice	Ledus gabaliņš	aisbergs auksts ledus ledus kubs
+drawn:plus	Pluszīme	+ matemātika plus saskaitīt
+drawn:minus	Mīnuss	- – atņemt matemātika mīnuszīme
+drawn:multiply	Reizināt	× atcelt krustiņš matemātika reizināšanas zīme x
+drawn:divide	Dalīt	/ ÷ dalīšanas zīme matemātika
+drawn:heavy-equals-sign	Smagā vienādības zīme	matemātika vienādības zīme vienāds ar vienlīdzība
+drawn:infinity	Bezgalība	bezgalīgs mūžība vispārīgs
+drawn:check-mark-button	Balta kontrolzīme	✓ atzīme ķeksītis kontrolzīme
+drawn:check-box-with-check	Atzīmēta izvēles rūtiņa	✓ atzīme ķeksītis rūtiņa
+drawn:cross-mark-button	Krustiņa poga	atcelt krustiņš poga reizināt rūtiņa x
+drawn:hollow-red-circle	Liels aplis	aplis liels o riņķis sarkans
+drawn:red-question-mark	Sarkana jautājuma zīme	? jautājuma zīme jautājums pieturzīme
+drawn:red-exclamation-mark	Sarkana izsaukuma zīme	! izsaukuma zīme izsaukums pieturzīme
+drawn:double-exclamation-mark	Divas izsaukuma zīmes	! !! izsaukums pieturzīme
+drawn:exclamation-question-mark	Izsaukuma un jautājuma zīme	! !? ? izsaukums jautājums pieturzīme
+drawn:information	Informācijas simbols	i informācija poga
+drawn:warning	Brīdinājums	uzmanību
+drawn:no-entry	Iebraukt aizliegts	aizliegts ieeja nē nedrīkst satiksme
+drawn:prohibited	Aizliegts	ieeja nē nedrīkst
+drawn:no-smoking	Smēķēt aizliegts	aizliegts nē nedrīkst smēķēt
+drawn:no-littering	Atkritumus mest aizliegts	aizliegts atkritumi nē nedrīkst
+drawn:no-bicycles	Velosipēdiem braukt aizliegts	aizliegts braukt aizliegts nē velosipēds
+drawn:no-pedestrians	Gājējiem iet aizliegts	aizliegts gājēji kājāmgājēji nē nedrīkst
+drawn:no-mobile-phones	Mobilie tālruņi aizliegti	aizliegts mobilais nē nedrīkst tālrunis telefons
+drawn:no-one-under-eighteen	Tikai no 18 gadu vecuma	18 aizliegts astoņpadsmit nē nedrīkst nepilngadīgs
+drawn:non-potable-water	Nav dzeramais ūdens	aizliegts dzert nē nedrīkst ūdens
+drawn:children-crossing	Bērni šķērso ielu	bērni gājēji pāreja satiksme zīme
+drawn:radioactive	Radioaktīvs	bīstami
+drawn:biohazard	Bioloģiskais apdraudējums	bīstami
+drawn:stop-sign	Stopzīme	astoņstūris astoņstūris zīme stop
+drawn:construction	Celtniecība	barjera konstrukcija remontdarbi remonts
+drawn:up-arrow	Augšupbultiņa	augšupvērsta bultiņa bultiņa norāde poga uz augšu ziemeļi
+drawn:up-right-arrow	Uz augšējo labo stūri vērsta bultiņa	bultiņa norāde poga ziemeļaustrumi
+drawn:right-arrow	Labā bultiņa	austrumi bultiņa norāde pa labi pa labi vērsta bultiņa poga
+drawn:down-right-arrow	Uz apakšējo labo stūri vērsta bultiņa	bultiņa dienvidaustrumi norāde poga
+drawn:down-arrow	Lejupbultiņa	bultiņa dienvidi lejup lejupvērsta bultiņa norāde poga
+drawn:down-left-arrow	Uz apakšējo kreiso stūri vērsta bultiņa	bultiņa dienvidrietumi norāde poga
+drawn:left-arrow	Kreisā bultiņa	bultiņa norāde pa kreisi pa kreisi vērsta bultiņa poga rietumi
+drawn:up-left-arrow	Uz augšējo kreiso stūri vērsta bultiņa	bultiņa norāde poga ziemeļrietumi
+drawn:up-down-arrow	Augšup un lejup vērsta bultiņa	bultiņa poga
+drawn:left-right-arrow	Pa kreisi un pa labi vērsta bultiņa	bultiņa
+drawn:right-arrow-curving-left	Pa kreisi vērsta izliekta bultiņa	bultiņa poga
+drawn:left-arrow-curving-right	Pa labi vērsta izliekta bultiņa	bultiņa poga
+drawn:right-arrow-curving-up	Augšup vērsta izliekta bultiņa	bultiņa poga
+drawn:right-arrow-curving-down	Lejup vērsta izliekta bultiņa	bultiņa poga
+drawn:clockwise-vertical-arrows	Pulksteņrādītāja virzienā vērstas vertikālas bultiņas	atzvaidzināt bultiņa pārlādēt poga pulksteņrādītāja virzienā
+drawn:counterclockwise-arrows-button	Pretēji pulksteņrādītāja virzienam vērstas bultiņas	attīt bultiņa pretēji pulksteņrādītāja virzienam vēlreiz
+drawn:recycling-symbol	Atkritumu pārstrādes simbols	bultiņu trīsstūris pārstrāde zaļas bultiņas
+drawn:currency-exchange	Valūtas maiņa	banka maiņa nauda valūta
+drawn:play-button	Poga Atskaņot	atskaņot pa labi trijstūris trīsstūris
+drawn:pause-button	Poga Pauze	apturēt pārtraukt pauze poga
+drawn:stop-button	Poga Pārtraukt	apturēt kvadrāts pārtraukt poga stop
+drawn:record-button	Poga Ierakstīt	aplis ierakstīt poga riņķis
+drawn:eject-button	Poga Izstumt	izstumt
+drawn:play-or-pause-button	Poga Atskaņot vai apturēt	apturēt atskaņot pa labi pārtraukt pauze poga
+drawn:fast-forward-button	Poga Pārtīt uz priekšu	pa labi paātrināt pārtīt poga uz priekšu
+drawn:next-track-button	Poga Nākamā dziesma	nākamais pa labi pārtīt poga tālāk
+drawn:reverse-button	Poga Atpakaļ	atpakaļ pa kreisi trijstūris trīsstūris
+drawn:fast-reverse-button	Poga Attīt atpakaļ	atpakaļ attīt pa kreisi poga
+drawn:last-track-button	Poga Iepriekšējā dziesma	atpakaļ attīt iepriekšējais pa kreisi poga trijstūris trīsstūris
+drawn:upwards-button	Poga Augšup	augšup poga
+drawn:fast-up-button	Poga Ātri augšup	augšup poga
+drawn:downwards-button	Poga Lejup	lejup poga
+drawn:fast-down-button	Poga Ātri lejup	lejup poga
+drawn:shuffle-tracks-button	Poga Jaukta secība	bultiņa jaukta secība poga sakrustota
+drawn:repeat-button	Poga Atkārtot	atkārtot bultiņa poga pulksteņrādītāja virzienā
+drawn:repeat-single-button	Poga Atkārtot vienu dziesmu	atkārtot vienu bultiņa pulksteņrādītāja virzienā vienreiz
+drawn:cinema	Kino	filma kamera
+drawn:dim-button	Samazināt spilgtumu	samazināt spilgtums
+drawn:bright-button	Palielināt spilgtumu	gaisma palielināt spilgtums
+drawn:antenna-bars	Signāla stipruma joslas	antena mobilais signāls stiprums tālrunis telefons
+drawn:wireless	Bezvadu internets	dators internets tīkls wifi
+drawn:vibration-mode	Vibrozvana režīms	mobilais tālrunis telefons vibrozvans
+drawn:mobile-phone-off	Izslēgts mobilais tālrunis	izslēgt mobilais tālrunis telefons
+drawn:speaker-low-volume	Skaļrunis	kluss mazs skaļruņa skaļums
+drawn:speaker-medium-volume	Ieslēgts skaļrunis	vidējs vidējs skaļruņa skaļums
+drawn:speaker-high-volume	Skaļš skaļrunis	skaļrunis skaļš skaļums skaņa
+drawn:muted-speaker	Izslēgts skaļrunis	bez skaņas izslēgts kluss klusums skaļrunis skaļums
+drawn:bell-with-slash	Pārsvītrots zvaniņš	aizliegts bez skaņas klusums zvaniņš
+drawn:loudspeaker	Pastiprinātājs	skaļrunis skaļš
+drawn:megaphone	Megafons	ovācijas skaņa
+drawn:mens-room	Vīriešu tualete	tualete vīriešu WC
+drawn:womens-room	Sieviešu tualete	sieviešu tualete WC
+drawn:restroom	Tualete	WC
+drawn:baby-symbol	Zīdaiņa simbols	pārtīt zīdainis
+drawn:wheelchair-symbol	Ratiņkrēsls	invaliditāte piekļūt piekļuve
+drawn:potable-water	Dzeramais ūdens	dzert ūdens
+drawn:litter-in-bin-sign	Atkritumu urnas zīme	atkritumi urna zīme
+drawn:passport-control	Pasu kontrole	kontrole pase robeža
+drawn:customs	Muita	iepakošana pakošana
+drawn:baggage-claim	Bagāžas saņemšana	bagāža ceļojums lidosta saņemšana
+drawn:left-luggage	Bagāžas glabātava	bagāža glabāt
+drawn:p-button	Poga P	P poga stāvvieta
+drawn:atm-sign	Bankomāta zīme	ATM bankomāts nauda
+drawn:water-closet	Ateja	tualete WC
+drawn:place-of-worship	Lūgšanu vieta	lūgšanas reliģija
+drawn:female-sign	Sieviešu simbols	sieviete
+drawn:male-sign	Vīriešu simbols	vīrietis
+drawn:transgender-symbol	Transdzimuma simbols	transdzimums
+drawn:medical-symbol	Medicīnas simbols	eskulaps medicīna personāls
+drawn:atom-symbol	Atoma simbols	ateisms atoms
+drawn:latin-cross	Kristiešu krusts	kristietība krusts reliģija
+drawn:orthodox-cross	Pareizticīgo krusts	kristietība krusts pareizticība reliģija
+drawn:star-of-david	Dāvida zvaigzne	Dāvids ebreji ebreju jūdi reliģija zvaigzne
+drawn:menorah	Menora	Hanuka jūdaisms reliģija svečturis
+drawn:star-and-crescent	Zvaigzne un pusmēness	islāms musulmaņi reliģija
+drawn:om	Om simbols	hinduisms reliģija
+drawn:wheel-of-dharma	Darmas rats	budisms darma rats reliģija
+drawn:yin-yang	Iņ un jaņ	daoisms iņ jaņ reliģija
+drawn:khanda	Khanda	reliģija sikhi ticība
+drawn:dotted-six-pointed-star	Sešstaru zvaigzne ar punktu vidū	jūdaisms laime sešstaru zvaigzne
+drawn:peace-symbol	Miera simbols	miers
+drawn:aries	Zodiaka zīme Auns	auns horoskops zodiaks
+drawn:taurus	Zodiaka zīme Vērsis	horoskops vērsis zodiaks
+drawn:gemini	Zodiaka zīme Dvīņi	dvīņi horoskops zodiaks
+drawn:cancer	Zodiaka zīme Vēzis	horoskops ūdens vēzis zodiaks
+drawn:leo	Zodiaka zīme Lauva	horoskops lauva zodiaks
+drawn:virgo	Zodiaka zīme Jaunava	horoskops jaunava zodiaks
+drawn:libra	Zodiaka zīme Svari	horoskops līdzsvars svari zodiaks
+drawn:scorpio	Zodiaka zīme Skorpions	horoskops skorpions zodiaks
+drawn:sagittarius	Zodiaka zīme Strēlnieks	horoskops strēlnieks zodiaks
+drawn:capricorn	Zodiaka zīme Mežāzis	horoskops mežāzis zodiaks
+drawn:aquarius	Zodiaka zīme Ūdensvīrs	horoskops ūdens ūdensvīrs zodiaks
+drawn:pisces	Zodiaka zīme Zivis	horoskops zivis zodiaks
+drawn:ophiuchus	Zodiaka zīme Čūsknesis	čūska čūsknesis horoskops zodiaks
+drawn:heart-suit	Ercens	kārtis sirds spēle
+drawn:spade-suit	Pīķis	kārtis spēle
+drawn:club-suit	Kreicis	kārtis spēle
+drawn:diamond-suit	Kāravs	kārtis spēle
+drawn:broken-heart	Salauzta sirds	salauzt sirds skumjas
+drawn:growing-heart	Augoša sirds	emocijas sirds sirdspuksti uztraukums
+drawn:beating-heart	Pukstoša sirds	mīlestība pukstēt sirds sirdspuksti
+drawn:revolving-hearts	Rotējošas sirdis	emocijas gadadiena mīlestība sirds
+drawn:two-hearts	Divas sirdis	emocijas mīlestība sirds
+drawn:sparkling-heart	Mirdzoša sirds	mirdzēt sirds spīdēt
+drawn:heart-with-arrow	Sirds ar bultu	bulta mīlestība romantika sirds
+drawn:heart-with-ribbon	Sirds ar lentīti	lentīte sirds Valentīndiena
+drawn:heart-decoration	Sirds rotājums	balta sirds lillā sirds sirds violeta sirds
+drawn:heart-exclamation	Izsaukuma zīme sirds formā	izsaukums pieturzīme sirds
+drawn:heart-on-fire	Degoša sirds	kaisle liesmas mīla sirds svēta sirds
+drawn:mending-heart	Pārsieta sirds	atkopties atspirgt labi pārsiet uzlabot veselību
+drawn:love-letter	Mīlestības vēstule	mīlestība pasts romantika sirds vēstule
+drawn:kiss-mark	Skūpsta nospiedums	lūpas lūpukrāsa nospiedums skūpsts
+drawn:heavy-dollar-sign	Dolāra zīme	dolārs miljons nauda skaidra nauda
+drawn:hundred-points	Simt punktu	100 noteikti piekrītu simt simts
+drawn:anger-symbol	Dusmu simbols	dusmas dusmīgs komikss
+drawn:collision	Sadursme	bums sprādziens troksnis
+drawn:dizzy	Apdullis	krītoša zvaigzne
+drawn:zzz	Zzz	ar labu nakti gulēt miegains miegs nogurums
+drawn:sweat-droplets	Sviedru lāses	lāses sviedri ūdens vingrošana
+drawn:dashing-away	Bēgšana	bēgt dūmi purkšķis skriešana
+drawn:hole	Caurums	atvere
+drawn:speech-balloon	Runas burbulis	burbulis dialogs raksta runa
+drawn:left-speech-bubble	Pa kreisi vērsts runas burbulis	burbulis dialogs komikss runa
+drawn:right-anger-bubble	Pa labi vērsts dusmu burbulis	burbulis dialogs dusmīgs runa
+drawn:thought-balloon	Domu burbulis	burbulis domas
+drawn:eye-in-speech-bubble	Liecinieka zīme	acs liecinieks runas burbulis
+drawn:musical-note	Nots	mūzika skaņa
+drawn:musical-notes	Notis	mūzika mūzikas notis nots skaņa
+drawn:high-voltage	Augstspriegums	bīstami elektrība spriegums zibens
+drawn:sparkles	Zibšņi	* maģija zibsnis zvaigzne
+drawn:sparkle	Dzirkstis	*
+drawn:eight-spoked-asterisk	Astoņstaru zvaigznīte	* zvaigznīte
+drawn:eight-pointed-star	Četrstaru zvaigzne	* astoņstaru zvaigzne zvaigzne
+drawn:trident-emblem	Trijzaris	enkurs kuģis poseidons trijžuburis
+drawn:fleur-de-lis	Lilijas simbols	bruņinieki lilija
+drawn:name-badge	Vārda nozīmīte	nozīmīte vārds
+drawn:part-alternation-mark	Partijas sākuma zīme	mūzika zīme
+drawn:curly-loop	Cilpiņa	cilpa sproga
+drawn:double-curly-loop	Dubulta cilpa	cilpa
+drawn:wavy-dash	Viļņota domuzīme	domuzīme pieturzīme viļņota
+drawn:diamond-with-a-dot	Rombs ar punktu	ģeometrija rombs
+drawn:triangular-flag	Trīsstūrveida karogs	golfa karogs karogs
+drawn:black-flag	Melns karogs	karogs plīvot
+drawn:white-flag	Balts karogs	karogs plīvot
+drawn:chequered-flag	Finiša karogs	finišs melnbalts rūtots sacīkstes sports
+drawn:crossed-flags	Sakrustoti karogi	japāņu karogs sakrustot svētki
+drawn:pirate-flag	Pirātu karogs	bagātības laupījums pirāts
+drawn:trophy	Kauss	balva trofeja uzvara
+drawn:military-medal	Militāra medaļa	armija medaļa militārs ordenis
+drawn:sports-medal	Sporta medaļa	medaļa sports uzvarētājs zelts
+drawn:1st-place-medal	Medaļa par 1. vietu	1. vieta medaļa pirmā zelta
+drawn:2nd-place-medal	Medaļa par 2. vietu	2. vieta medaļa otrā sudraba
+drawn:3rd-place-medal	Medaļa par 3. vietu	bronzas medaļa trešā
+drawn:thumbs-up	Augšupvērsts īkšķis	+1 apstiprinājums augšup īkšķis ķermenis ok patīk roka
+drawn:thumbs-down	Lejupvērsts īkšķis	-1 īkšķis ķermenis lejup nepatīk roka
+drawn:victory-hand	Uzvaras simbols	ķermenis miers roka uzvara
+drawn:ok-hand	Simbols OK	ķermenis labi lieliski ok roka sapratu
+drawn:raised-hand	Pacelta roka	ķermenis plauksta roka
+drawn:backhand-index-pointing-left	Pa kreisi vērsts rādītājpirksts	delna ķermenis pa kreisi pirksts rādīt rādītājpirksts roka
+drawn:backhand-index-pointing-up	Augšup vērsts rādītājpirksts ar prom vērstu delnu	delna ķermenis pirksts rādīt rādītājpirksts roka
+drawn:backhand-index-pointing-down	Lejup vērsts rādītājpirksts	delna ķermenis lejup pirksts rādīt rādītājpirksts roka
+drawn:index-pointing-at-the-viewer	Rādītājpirksts pret sevi	jūs pirksts punkts rādīt rādītājpirksts
+drawn:skull	Galvaskauss	briesmonis galva nāve
+drawn:skull-and-crossbones	Miroņgalva	galva galvaskauss jautrais Rodžers kauli nāve
+drawn:ghost	Spoks	briesmonis fantāzija monstrs pasaka radījums seja smieklīgs
+drawn:alien	Citplanētietis	briesmonis kosmoss NLO visums
+drawn:robot	Robots	monstrs seja
+drawn:slightly-smiling-face	Seja ar vieglu smaidu	seja smaids
+drawn:grinning-face	Smiekli	priecīgs prieks seja smaidīgs smaids smejas
+drawn:winking-face	Seja ar piemiegtu aci	acs miegt mirkšķināt seja smaidiņš
+drawn:neutral-face	Neitrāla seja	bez izteiksmes neitrāls neizteiksmīgs seja
+drawn:slightly-frowning-face	Nedaudz bēdīga seja	bēdas bēdīgs seja smaidiņš
+drawn:crying-face	Raudoša seja	asaras bēdīgs raudāt seja skumjas
+drawn:face-with-tears-of-joy	Seja ar prieka asarām	asaras līdz asarām prieks seja smiekli smieklīgi uzjautrinoši
+drawn:smiling-face-with-heart-eyes	Smaidoša seja ar sirds formas acīm	acs mīlestība seja sirds smaids
+drawn:smiling-face-with-sunglasses	Smaidoša seja ar saulesbrillēm	saulesbrilles seja smaids stilīgs
+drawn:thinking-face	Domīga seja	domāt pārdomas seja
+drawn:astonished-face	Šokēta seja	oho pārsteigts seja šokēts
+drawn:sleeping-face	Guļoša seja	ar labu nakti gulēt miegs seja žāvas žāvāties
+drawn:angry-face	Dusmīga seja	dusmīgs nelaimīgs seja vainot
+drawn:school	Skola	ēka māja
+drawn:open-book	Atvērta grāmata	atvērta bibliotēka fantāzija grāmata izglītība lasīšana romāns zināšanas
+drawn:closed-book	Aizvērta grāmata	aizvērta grāmata izglītība
+drawn:books	Grāmatas	bibliotēka grāmata izglītība mācības romāni
+drawn:notebook	Piezīmju grāmata	izglītība mācības skola
+drawn:notebook-with-decorative-cover	Bloknots ar dekoratīvu vāku	bloknots dekoratīvs grāmata izglītība piezīmes vāks
+drawn:ledger	Grāmata ar spirāli	grāmata klade piezīmes spirāle
+drawn:bookmark	Grāmatzīme	zīme
+drawn:bookmark-tabs	Līmkarodziņi	grāmatzīme zīme
+drawn:scroll	Papīra tīstoklis	papīrs tīstoklis
+drawn:page-facing-up	Papīra lapa	dokuments papīrs
+drawn:page-with-curl	Lapa ar atliektu malu	atliekta mala dokuments lapa
+drawn:spiral-notepad	Bloknots ar spirāli	bloknots piezīmes spirāle
+drawn:memo	Piezīme	saziņa zīmulis
+drawn:pencil	Zīmulis	rakstāmpiederums rakstīt zīmēt
+drawn:crayon	Krītiņš	
+drawn:pen	Pildspalva	lodīšu pildspalva
+drawn:fountain-pen	Tintes pildspalva	pildspalva tinte
+drawn:black-nib	Melna rakstāmspalva	rakstāmspalva spalva
+drawn:paintbrush	Ota	gleznot
+drawn:writing-hand	Rakstoša roka	ķermenis rakstīt roka
+drawn:straight-ruler	Taisns lineāls	lineāls matemātika skola
+drawn:triangular-ruler	Trīsstūra lineāls	leņķis lineāls matemātika trīsstūris
+drawn:paperclip	Papīra saspraude	saspraude
+drawn:linked-paperclips	Savienotas saspraudes	kanceleja saspraude
+drawn:pushpin	Piespraude	spraudīte
+drawn:round-pushpin	Apaļa spraudīte	apaļš atrašanās vieta karte spraudīte
+drawn:clipboard	Dokumentu paliktnis	dokuments paliktnis saraksts
+drawn:abacus	Skaitīkļi	skaitīšana
+drawn:input-numbers	Cipari	1234 ievade poga
+drawn:input-latin-letters	Latīņu burti	abc alfabēts burti ievade latīņu
+drawn:input-latin-uppercase	Lielie latīņu burti	ABCD burti ievade latīņu lielie
+drawn:input-latin-lowercase	Mazie latīņu burti	burti ievade latīņu mazie poga
+drawn:input-symbols	Simboli	ievade poga
+drawn:globe-showing-americas	Globuss ar Ameriku	Dienvidamerika globuss pasaule zemeslode Ziemeļamerika
+drawn:globe-showing-europe-africa	Globuss ar Eiropu un Āfriku	Āfrika Eiropa globuss pasaule zemeslode
+drawn:globe-showing-asia-australia	Globuss ar Āziju un Austrāliju	Austrālija Āzija globuss pasaule zemeslode
+drawn:world-map	Pasaules karte	karte pasaule
+drawn:compass	Kompass	magnētisks navigācija orientēšanās virziens
+drawn:microscope	Mikroskops	eksperiments laboratorija rīks zinātne
+drawn:telescope	Teleskops	astronomija rīks zinātne
+drawn:test-tube	Mēģene	eksperiments ķīmija ķīmiķis laboratorija zinātne
+drawn:alembic	Destilēšanas aparāts	ķīmija mēģene
+drawn:dna	DNS	biologs dzīve evolūcija ģenētika gēns
+drawn:artist-palette	Gleznotāja palete	glezna gleznot māksla palete
+drawn:musical-score	Nošu līnijas	mūzika notis
+drawn:performing-arts	Skatuves māksla	māksla maska priekšnesums šekspīrs teātris
+drawn:classical-building	Klasicisma stila ēka	ēka klasicisms māja
+drawn:brain	Smadzenes	gudrība intelekts inteliģence
+drawn:puzzle-piece	Attēlu mīkla	gabaliņš līme puzle puzles gabaliņš savienošana
+drawn:game-die	Metamais kauliņš	galda spēle izklaide kauliņš spēle
+drawn:student	Absolvents	izlaidums students
+drawn:teacher	Pedagogs	instruktors profesors skolotājs
+drawn:bus	Autobuss	transports
+drawn:calendar	Kalendārs	datums
+drawn:framed-picture	Ierāmēta glezna	glezna māksla muzejs rāmis
+drawn:artist	Vīrietis mākslinieks	mākslinieks palete
+drawn:musical-keyboard	Klavieru taustiņi	instruments klaviatūra klavieres mūzika taustiņi
+drawn:guitar	Ģitāra	instruments mūzika
+drawn:violin	Vijole	instruments mūzika Stradivāri
+drawn:banjo	Bandžo	mūzika stīgu
+drawn:saxophone	Saksofons	instruments mūzika
+drawn:trumpet	Trompete	instruments mūzika taure
+drawn:postal-horn	Pastnieka taure	pastnieks pasts taure
+drawn:accordion	Akordeons	instruments koncertīna mūzika mūzikas instruments rokas armoņikas rokas ermoņikas
+drawn:flute	Flauta	ierakstītājs instruments koka pūšaminstrumenti mūzika orķestris stabule
+drawn:drum	Bungas	bungu vālītes mūzika
+drawn:long-drum	Garās bungas	bungas konga ritms vālīte
+drawn:maracas	Marakass	čača grabulis instruments kratīt mūzika perkusijas
+drawn:microphone	Mikrofons	karaoke
+drawn:studio-microphone	Studijas mikrofons	mikrofons studija
+drawn:headphone	Austiņas	ieauši skaņa
+drawn:singer	Vīrietis dziedātājs	aktieris dziedātājs izklaidētājs roks zvaigzne
+drawn:level-slider	Skaļuma slīdnis	mūzika skaļums slīdnis
+drawn:control-knobs	Slēdži	mūzika pogas vadība
+drawn:clapper-board	Klapīte	filma gatavība sākam
+drawn:film-frames	Filmas lente	filma kadri kino
+drawn:ticket	Biļete	ieeja pasaknis
+drawn:admission-tickets	Ieejas biļetes	biļete ieeja
+drawn:woman-dancing	Sieviete dejo	cilvēks deja dejotāja sieviete uzdejojam
+drawn:circus-tent	Cirka telts	cirks telts
+drawn:carousel-horse	Karuseļa zirdziņš	karuselis zirgs
+drawn:statue-of-liberty	Brīvības statuja	Brīvība ņujorka statuja
+drawn:satellite-antenna	Satelīta šķīvis	antena satelīts šķīvis
+drawn:satellite	Satelīts	kosmoss pētniecība visums
+drawn:rocket	Raķete	ceļošana kosmoss palaišana visums
+drawn:flying-saucer	Lidojošais šķīvītis	NLO
+drawn:astronaut	Vīrietis astronauts	astronauts raķete
+drawn:ringed-planet	Gredzenota planēta	mīnijs saturns
+drawn:milky-way	Piena ceļš	debesis kosmoss visums
+drawn:globe-with-meridians	Globuss ar meridiāniem	globuss meridiāni
+drawn:petri-dish	Petri trauks	baktērija bioloģija biologs kultūra laboratorija pipete
+drawn:thermometer	Termometrs	temperatūra
+drawn:stethoscope	Stetoskops	ārsts medicīna sirds
+drawn:syringe	Šļirce	adata ārsts medicīna pote slims
+drawn:pill	Zāļu kapsula	ārsts medicīna slims vitamīns zāles
+drawn:drop-of-blood	Asins pile	asins ziedošana ievainojums medicīna menstruācija
+drawn:adhesive-bandage	Plāksteris	līpošs plāksteris
+drawn:crutch	Kruķis	ievainots invaliditāte mobilitātes atbalsts nūja spieķis
+drawn:x-ray	Rentgens	ārsts kauli krūškurvis medicīnas skelets
+drawn:anatomical-heart	Cilvēka sirds	anatomisks kardioloģija orgāns pulss sirdspuksti
+drawn:lungs	Plaušas	ekshalācija elpošana elpot inhalācija orgāns respirācija
+drawn:tooth	Zobs	balts pērļu balts zobārsts
+drawn:bone	Kauls	skelets suns
+drawn:eye	Acs	1 acs ķermenis
+drawn:ear	Auss	dzirde ķermenis skaņa
+drawn:nose	Deguns	aromāts ķermenis smaka smarža
+drawn:scientist	Vīrietis zinātnieks	biologs fiziķis inženieris ķīmiķis zinātnieks
+drawn:health-worker	Veselības aprūpes darbinieks	ārsts medmāsa veselības aprūpe
+drawn:gear	Zobrats	darbarīks
+drawn:balance-scale	Svari	līdzsvars Svari svars taisnīgums zodiaks
+drawn:bust-in-silhouette	Krūšutēla siluets	ēna krūšutēls mistika noslēpumains siluets
+drawn:busts-in-silhouette	Divu krūšutēlu silueti	cilvēki draugi krūšutēls siluets
+drawn:speaking-head	Runājoša galva	galva runāt seja siluets
+drawn:baby	Zīdainis	bērns cilvēks mazulis seja
+drawn:child	Bērns	bezdzimuma cilvēks dzimumneitrāls jauns seja
+drawn:boy	Zēns	cilvēks jauns puika seja
+drawn:girl	Meitene	bērns cilvēks jauna Jaunava meita zodiaks
+drawn:person	Pieaugušais	bezdzimuma cilvēks dzimumneitrāls seja
+drawn:man	Vīrietis	cilvēks draugs kungs seja vīrs
+drawn:woman	Sieviete	blondīne cilvēks dāma kundze seja
+drawn:person-beard	Bārdains vīrietis	bārda bārdaina persona persona vīrietis
+drawn:older-person	Vecāks pieaugušais	bezdzimuma cilvēks dzimumneitrāls pieaugušais vecs
+drawn:old-man	Vecs vīrietis	gudrs seja vecs vectēvs vīrietis
+drawn:old-woman	Veca sieviete	cilvēks seja sieviete vecmamma vecs
+drawn:person-standing	Stāvoša persona	cilvēks stāvēšana stāvēt
+drawn:person-walking	Gājējs	cilvēks gaita iešana kājāmgājējs pārgājiens
+drawn:person-running	Skrējējs	ātrums cilvēks maratons sacīkstes skriešana sportists
+drawn:person-in-manual-wheelchair	Persona manuālajā ratiņkrēslā	pieejamība ratiņkrēsls
+drawn:person-with-white-cane	Persona ar balto spieķi	akls pieejamība
+drawn:people-hugging	Cilvēki apkampjas	apskāviens ardievu atvadīties labdien mierināt paldies sasveicināties
+drawn:handshake	Rokasspiediens	līgums roka sarokoties tikšanās
+drawn:pregnant-woman	Sieviete stāvoklī	sieviete stāvoklī
+drawn:person-feeding-baby	Persona baro bērnu	auklīte barošana mamma mazulis persona tētis zīdīšana
+drawn:person-raising-hand	Cilvēks ar paceltu roku	cilvēks laimīgs pacelts roka žests zinu
+drawn:person-shrugging	Rausta plecus	neziņa nezinu šaubas vienaldzība vienalga
+drawn:person-in-lotus-position	Cilvēks lotosa pozā	atpūta joga meditācija miers
+drawn:footprints	Pēdu nospiedumi	ķermenis nospiedumi pēdas
+drawn:judge	Soģis	svari tiesnesis
+drawn:farmer	Fermeris	dārznieks lauksaimnieks zemnieks
+drawn:cook	Vīrietis pavārs	pavārs šefpavārs
+drawn:mechanic	Vīrietis mehāniķis	elektriķis mehāniķis santehniķis vīrietis
+drawn:factory-worker	Rūpnīcas strādnieks	montāža nozare rūpnīca strādnieks
+drawn:office-worker	Vīrietis biroja darbinieks	arhitekts baltā apkaklīte pārvaldnieks uzņēmējs
+drawn:technologist	Vīrietis tehniķis	izgudrotājs izstrādātājs kodētājs programmatūra tehnologs
+drawn:pilot	Vīrietis pilots	lidmašīna pilots
+drawn:firefighter	Vīrietis ugunsdzēsējs	ugunsdzēsēja ugunsdzēsējs
+drawn:police-officer	Policists	cilvēks policija profesija virsnieks
+drawn:detective	Detektīvs	cilvēks seja spiegs vīrietis
+drawn:guard	Sargs	bekingemas pils londona seja
+drawn:construction-worker	Celtnieks	būvniecība cilvēks darbs ķivere profesija seja
+drawn:ninja	Nindzja	cilvēks cīnītājs kareivis paslēpts persona slepens slepkava
+drawn:person-with-crown	Persona ar vainagu	cēls honorārs karalis kronis monarhs valdnieks
+drawn:person-superhero	Supervaronis	betmens labais supermens superspēks varone varonis
+drawn:person-mage	Mags	burvestība burvis fantāzija maģija ragana
+drawn:santa-claus	Ziemassvētku vecītis	salavecis santaklauss vecītis ziemassvētki
+drawn:waving-hand	Mājoša roka	atā ķermenis māt roka sveiciens sveiki
+drawn:clapping-hands	Aplausi	aplaudēt apsveicu ķermenis roka
+drawn:raising-hands	Paceltas rokas	pacelts rokas slavēt svinēt uzvara
+drawn:heart-hands	Sirds žests	mīlestība rokas sirds
+drawn:open-hands	Atvērtas rokas	apskāviens ķermenis roka
+drawn:folded-hands	Lūgšanā saliktas rokas	lūgt lūgties pateicība rokas žests
+drawn:flexed-biceps	Bicepss	ķermenis muskulis saliekt
+drawn:foot	Pēda	pēdas potīte spēriens
+drawn:eyes	Acis	acs ķermenis skatīties
+drawn:mouth	Mute	buča ķermenis lūpas skūpsts
+drawn:house	Ēka	māja privātmāja
+drawn:house-with-garden	Māja ar dārzu	dārzs ēka māja privātmāja
+drawn:houses	Ēkas	ēka māja
+drawn:derelict-house	Pamesta ēka	ēka grausts māja nolaists pamests
+drawn:hut	Būda	apaļa māja jurta māja patvērums
+drawn:office-building	Biroju ēka	birojs ēka māja pilsēta
+drawn:department-store	Tirdzniecības centrs	ēka māja tirdzniecība veikals
+drawn:convenience-store	Diennakts veikals	24 diennakts ēka māja veikals
+drawn:factory	Rūpnīca	ēka fabrika māja
+drawn:hospital	Slimnīca	ārsts ēka māja medicīna
+drawn:bank	Banka	ēka māja nauda
+drawn:hotel	Viesnīca	ēka māja
+drawn:post-office	Pasta nodaļa	ēka māja pasts
+drawn:stadium	Stadions	sacensības sacīkstes spēle sports
+drawn:building-construction	Būvlaukums	būvniecība celtniecība
+drawn:church	Baznīca	ēka kristieši krusts lūgties māja reliģija
+drawn:mosque	Mošeja	ēka islams lūgties māja musulmaņi reliģija
+drawn:synagogue	Sinagoga	ebreji ēka lūgties māja reliģija templis
+drawn:hindu-temple	Hinduistu templis	hinduistu templis
+drawn:shinto-shrine	Sintoistu svētnīca	lūgties reliģija sintoisms svētnīca
+drawn:kaaba	Kaaba	ēka islams islāms lūgties māja musulmaņi reliģija
+drawn:wedding	Kāzas	ēka kapela māja romantika
+drawn:castle	Pils	Eiropas eiropiešu ēka māja
+drawn:japanese-castle	Japāņu pils	ēka japāņu māja pils
+drawn:tokyo-tower	Tokijas tornis	Tokija tornis
+drawn:fountain	Strūklaka	ūdens
+drawn:tent	Telts	kempings pārgājiens
+drawn:camping	Kempings	nometne pārgājiens telts
+drawn:ferris-wheel	Panorāmas rats	atrakciju parks karuselis panorāma rats
+drawn:roller-coaster	Amerikāņu kalniņi	atrakciju parks karuselis
+drawn:playground-slide	Rotaļu laukuma slidkalniņš	atrakciju parks rotaļāties rotaļu laukums spēlēt spēlēties
+drawn:cityscape	Pilsētas panorāma	ēka māja panorāma pilsēta
+drawn:cityscape-at-dusk	Pilsētas panorāma krēslā	ainava ēka krēsla māja panorāma pilsēta
+drawn:night-with-stars	Zvaigžņota debess	nakts pilsēta zvaigzne
+drawn:bridge-at-night	Tilts naktī	nakts tilts
+drawn:foggy	Miglains	laikapstākļi laiks migla
+drawn:sunrise	Saullēkts	daba rīts saule
+drawn:sunrise-over-mountains	Saullēkts pār kalniem	ainava daba kalns rīts saule saullēkts
+drawn:sunset	Saulriets	ēka māja saule
+drawn:beach-with-umbrella	Pludmale ar saulessargu	pludmale saulessargs
+drawn:desert	Tuksnesis	kaktuss klints
+drawn:desert-island	Vientuļa sala	neapdzīvota sala sala vientuļš
+drawn:national-park	Nacionālais parks	atpūta daba parks
+drawn:mount-fuji	Fudzi kalns	daba Fudzi kalns
+drawn:hot-springs	Karstie avoti	avots karsts
+drawn:motorway	Automaģistrāle	ceļš šoseja
+drawn:railway-track	Dzelzceļa sliedes	dzelzceļš sliedes vilciens
+drawn:station	Stacija	dzelzceļš transportlīdzeklis transports vilciens
+drawn:map-of-japan	Japānas karte	Japāna karte
+drawn:soccer-ball	Futbola bumba	bumba futbols sports
+drawn:basketball	Basketbola bumba	basketbols bumba sports
+drawn:american-football	Amerikāņu futbola bumba	amerikāņu futbols bumba futbols sports superkauss
+drawn:baseball	Beisbola bumba	beisbols bumba sports
+drawn:softball	Softbols	bumba cimds paduse
+drawn:volleyball	Volejbola bumba	bumba sports volejbols
+drawn:rugby-football	Regbija bumba	bumba regbijs sports
+drawn:tennis	Tenisa bumbiņa	bumba rakete sports teniss
+drawn:badminton	Badmintons	rakete volāns
+drawn:ping-pong	Galda teniss	bumbiņa pingpongs rakete sports
+drawn:lacrosse	Lakross	bumba mērķis nūja sports
+drawn:cricket-game	Krikets	bumba nūja spēle sports
+drawn:field-hockey	Lauka hokejs	bumba hokejs nūja sports
+drawn:ice-hockey	Hokejs uz ledus	hokejs nūja ripa spēle sports
+drawn:curling-stone	Kērlinga akmens	akmens kērlings spēle
+drawn:bowling	Boulings	bumba spēle sports
+drawn:pool-8-ball	Biljarda bumbiņa	8 astoņi biljards bumbiņa spēle
+drawn:flying-disc	Lidojošais šķīvis	disks galīgs
+drawn:boxing-glove	Boksa cimds	bokss cimds sports
+drawn:goal-net	Vārti ar tīklu	futbola vārti sports tīkls vārti
+drawn:flag-in-hole	Karodziņš bedrītē	bedrīte golfs
+drawn:bullseye	Šautriņa mērķī	mērķis šautriņa spēle trāpījums
+drawn:fishing-pole	Makšķere	makšķerēšana sports zivs
+drawn:diving-mask	Niršanas maska	elpošanas aparāts niršana snorkelēšana
+drawn:ice-skate	Slida	daiļslidošana ledus
+drawn:roller-skate	Skrituļslida	skritulis slida slidot sports
+drawn:skateboard	Skrituļdēlis	dēlis riteņi
+drawn:skis	Slēpes	sniegs sports
+drawn:sled	Kamaniņas	kamanas ragavas ragaviņas sniegs ziema
+drawn:kite	Gaisa pūķis	lidot pacelties
+drawn:person-biking	Velosipēdists	braukt cilvēks riteņbraukšana ritenis sports velosipēds
+drawn:person-mountain-biking	Kalnu velosipēdists	braukt cilvēks kalns riteņbraucējs ritenis sportists sports velosipēds
+drawn:person-swimming	Peldētājs	cilvēks peldēšana peldēt sportists sports ūdens
+drawn:person-surfing	Sērfotājs	cilvēks okeāns sērfot sports ūdens viļņi
+drawn:person-rowing-boat	Cilvēks airē	airēšana cilvēks ezers laiva makšķerēšana transports ūdens upe
+drawn:person-playing-water-polo	Ūdenspolo sportists	cilvēks polo sports ūdens ūdenspolo
+drawn:person-lifting-weights	Cilvēks ar svaru stieni	cēlājs cilvēks sportists sports svarcēlājs svarcelšana svari vīrietis
+drawn:person-climbing	Kalnā kāpējs	alpīniste alpīnists cilvēks kalns kāpt klints persona
+drawn:person-golfing	Golfa spēlētājs	bedrīte bumbiņa cilvēks golfs sports
+drawn:person-fencing	Paukotājs	paukošana rapieris
+drawn:person-wrestling	Cīkstoņi	cīkstēties cīkstonis cilvēks cīņa rings sports
+drawn:person-cartwheeling	Ritenītis	akrobātika aktīvs cilvēks prieks sports vingrošana
+drawn:person-bouncing-ball	Cilvēks driblē bumbu	basketbolists bumba cilvēks driblēt dribls sportists
+drawn:person-playing-handball	Rokasbumba	bumba cilvēks handbols mest sports
+drawn:person-juggling	Žonglēšana	cilvēks līdzsvars persona prasme vairāki uzdevumi žonglēt
+drawn:horse-racing	Zirgu skriešanās sacīkstes	sacīkstes sports zirgs žokejs
+drawn:skier	Slēpotājs	slēpes sniegs sports ziema
+drawn:snowboarder	Snovbordists	sniegs snovbords sports ziema
+drawn:man-dancing	Vīrietis dejo	cilvēks deja flamenko tango vīrietis
+drawn:canoe	Kanoe	laiva transports
+drawn:sailboat	Buru laiva	jahta jūra laiva transports ūdens
+drawn:parachute	Izpletnis	lidošana lidošana ar paraplānu paraplāns
+drawn:video-game	Videospēle	konsole playstation spēle xbox
+drawn:joystick	Kursorsvira	spēle videospēle
+drawn:slot-machine	Spēļu automāts	automāts azartspēles kazino spēle
+drawn:chess-pawn	Bandinieks	kopija lietojams šahs
+drawn:joker	Džokers	kārtis
+drawn:mahjong-red-dragon	Mahjong kauliņš, sarkanais pūķis	ķīniešu šahs mahjong Mahjong kauliņš sarkanais pūķis sarkans spēle
+drawn:flower-playing-cards	Ziedu kārtis	japāņu kārtis spēle
+drawn:yo-yo	Jojo	rotaļlieta svārstīgs
+drawn:water-pistol	Ūdens pistole	ierocis pistole revolveris šaujamierocis
+drawn:mirror-ball	Spoguļa bumba	ballīte deja diskotēka mirdzēt
+drawn:piata	Pinjata	ballīte meksikāņu saldumi svinības
+drawn:party-popper	Konfeti plaukšķene	ballīte dzimšanas diena konfeti plaukšķene superīgi svētki svinības
+drawn:confetti-ball	Konfeti bumbiņa	ballīte konfeti plaukšķene svētki
+drawn:fireworks	Salūts	izklaide raķete svētki svinības
+drawn:sparkler	Brīnumsvecīte	mirdzēt salūts
+drawn:firecracker	Petarde	dinamīts dzirkstele spridzeklis uguņošana
+drawn:christmas-tree	Ziemassvētku eglīte	eglīte koks svētki Ziemassvētki
+drawn:jack-o-lantern	Izgrebts ķirbis	Helovīns ķirbis svētki visu svēto dienas priekšvakars
+drawn:pine-decoration	Priedes dekorācija	augs bambuss japāņu priede svētki
+drawn:tanabata-tree	Vēlmju koks	japāņu karodziņš koks vēlēšanās
+drawn:carp-streamer	Zivju veida karodziņi	karodziņi karpa svētki zivs
+drawn:japanese-dolls	Japāņu lelles	japāņu lelle svētki
+drawn:wind-chime	Vēja zvans	svētki vējš zvans
+drawn:moon-viewing-ceremony	Mēness vērošanas ceremonija	ceremonija japāņu mēness svētki
+drawn:red-envelope	Sarkana aploksne	aploksne dāvana nauda veiksme
+drawn:reminder-ribbon	Atceres lentīte	atcere atgādinājums lente piemiņa svētki
+drawn:automobile	Automašīna	mašīna transports
+drawn:oncoming-automobile	Pretī braucoša automašīna	automašīna mašīna transports
+drawn:sport-utility-vehicle	Kemperis	apvidus auto automašīna mašīna transports
+drawn:pickup-truck	Piegādes auto	mašīna pārvadāt piegāde pikaps transportlīdzeklis
+drawn:taxi	Taksometrs	automašīna mašīna transports
+drawn:oncoming-taxi	Pretī braucošs taksometrs	automašīna mašīna taksometrs transports
+drawn:police-car	Policijas mašīna	automašīna mašīna policija transports
+drawn:oncoming-police-car	Pretī braucoša policijas mašīna	automašīna mašīna policija pretī braucošs transports
+drawn:ambulance	Ātrās palīdzības mašīna	ārsts medicīna transports
+drawn:fire-engine	Ugunsdzēsēju mašīna	transports uguns ugunsdzēsēji
+drawn:oncoming-bus	Pretī braucošs autobuss	autobuss pretī braucošs transports
+drawn:trolleybus	Trolejbuss	autobuss tramvajs transportlīdzeklis transports
+drawn:minibus	Mikroautobuss	autobuss braukt transportlīdzeklis transports
+drawn:delivery-truck	Kravas automašīna	automašīna krava mašīna piegāde transports
+drawn:articulated-lorry	Smagā automašīna	automašīna krava mašīna pārvākšanās transportlīdzeklis transports
+drawn:tractor	Traktors	transports
+drawn:racing-car	Sacīkšu automašīna	formula mašīna paātrinājums sacīkstes
+drawn:motorcycle	Motocikls	sacīkstes transportlīdzeklis transports
+drawn:motor-scooter	Motorollers	skūteris transportlīdzeklis transports
+drawn:auto-rickshaw	Autorikša	tuktuks
+drawn:bicycle	Velosipēds	divritenis riteņbraukšana ritenis transports
+drawn:kick-scooter	Skuteris	skrejritenis skuteris divritenis
+drawn:manual-wheelchair	Manuāli darbināms ratiņkrēsls	pieejamība
+drawn:motorized-wheelchair	Ar motoru darbināms ratiņkrēsls	motorizēts ratiņkrēsls pieejamība
+drawn:locomotive	Lokomotīve	dzelzceļš dzinējs transports vilciens
+drawn:railway-car	Dzelzceļa vagons	dzelzceļš tramvajs transports trolejbuss vagons vilciens
+drawn:high-speed-train	Ātrvilciens	ātrums dzelzceļš transports vilciens
+drawn:bullet-train	Ātrvilciens ar noapaļotu priekšgalu	ātrums dzelzceļš transports vilciens
+drawn:train	Vilciens	dzelzceļš transports
+drawn:metro	Metro	transportlīdzeklis transports
+drawn:light-rail	Piepilsētas vilciens	dzelzceļš transports viensliedes vilciens
+drawn:tram	Tramvajs	transportlīdzeklis transports
+drawn:tram-car	Tramvaja vagons	tramvajs transports trolejbuss vagons
+drawn:monorail	Viensliedes dzelzceļš	dzelzceļš transports viensliedes vilciens
+drawn:mountain-railway	Kalnu dzelzceļš	dzelzceļš kalni transportlīdzeklis transports vagons vilciens
+drawn:suspension-railway	Trošu vilciens	transports trose vagons vilciens
+drawn:mountain-cableway	Kalnu trošu ceļš	gondola kalns kalnu trošu vilciens transports trose trošu vilciens
+drawn:aerial-tramway	Gaisa tramvajs	gondola kalns transports trose
+drawn:airplane	Lidmašīna	ceļot lidot transports
+drawn:small-airplane	Maza lidmašīna	lidmašīna transports
+drawn:airplane-departure	Lidmašīnas pacelšanās	aizlidot izlidošana lidmašīna pacelties transports
+drawn:airplane-arrival	Lidmašīnas nosēšanās	atlidošana atlidot ierašanās lidmašīna nosēsties transportlīdzeklis transports
+drawn:helicopter	Helikopters	ceļot lidot transportlīdzeklis transports
+drawn:speedboat	Ātrlaiva	ceļošana ezers laiva miljonārs transportlīdzeklis transports ūdens vasara
+drawn:motor-boat	Motorlaiva	laiva transports ūdens
+drawn:ferry	Prāmis	kuģis pasažieri transports ūdens
+drawn:passenger-ship	Pasažieru kuģis	kuģis pasažieri transports ūdens
+drawn:ship	Kuģis	titāniks transports ūdens
+drawn:anchor	Enkurs	kuģis rīks
+drawn:ring-buoy	Gredzenu boja	drošība dzīvības glābējs glābējs glābšana glābšanas riņķis izglābt pludiņš
+drawn:wheel	Ritenis	aplis auto pagriezties riepa
+drawn:horizontal-traffic-light	Horizontāls luksofors	luksofors signāls
+drawn:vertical-traffic-light	Vertikāls luksofors	luksofors signāls
+drawn:police-car-light	Policijas mašīnas bākuguns	bākuguns mašīna policija
+drawn:bus-stop	Autobusa pietura	autobuss pietura
+drawn:briefcase	Portfelis	birojs soma
+drawn:file-folder	Dokumentu mape	dokuments mape
+drawn:open-file-folder	Atvērta dokumentu mape	atvērts dokuments mape
+drawn:card-index-dividers	Dokumentu sadalītājs	dokuments kartīte sadalītājs
+drawn:card-file-box	Dokumentu kaste	dokuments kaste
+drawn:file-cabinet	Dokumentu skapis	dokuments skapis
+drawn:wastebasket	Atkritumu grozs	miskaste papīrgrozs papīrkurvis
+drawn:card-index	Kartīšu rādītājs	kartīte rādītājs
+drawn:tear-off-calendar	Noplēšamais kalendārs	datums kalendārs
+drawn:spiral-calendar	Kalendārs ar spirāli	kalendārs spirāle
+drawn:newspaper	Avīze	laikraksts saziņa ziņas
+drawn:rolled-up-newspaper	Satīta avīze	avīze laikraksts satīts ziņas
+drawn:chart-increasing	Augšupejoša diagrammas līkne	augšup diagramma izaugsme līkne
+drawn:chart-decreasing	Lejupejoša diagrammas līkne	diagramma lejup līkne regress
+drawn:bar-chart	Joslu diagramma	dati diagramma grafiks josla
+drawn:chart-increasing-with-yen	Augšupejoša diagrammas līkne ar jenas simbolu	augšup diagramma jena līkne tirgus
+drawn:e-mail	E-pasts	aploksne pasts vēstule
+drawn:incoming-envelope	Ienākoša aploksne	aploksne e-pasts saņemt vēstule
+drawn:envelope-with-arrow	Aploksne ar bultiņu	aploksne bultiņa e-pasts sūtīt vēstule
+drawn:outbox-tray	Izejošo dokumentu paliktnis	dokuments izejošie kaste pasts sūtīt
+drawn:inbox-tray	Ienākošo dokumentu paliktnis	dokuments ienākošie kaste pasts saņemt
+drawn:ballot-box-with-ballot	Vēlēšanu urna ar vēlēšanu zīmi	urna vēlēšanas
+drawn:ribbon	Pušķītis	lente pušķis svētki
+drawn:nazar-amulet	Amulets pret ļaunu aci	amulets krelle ļaunā acs nazars piekariņš talismans
+drawn:hamsa	Hamsa	aizsardzība amulets Fatima Marija Mirjama roka

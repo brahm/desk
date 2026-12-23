@@ -3,8 +3,9 @@
 
 //! Builds the app icons in data/icons into a GResource bundle, so that the
 //! apps show their own icons even when they run from the build tree, and
-//! builds the translations in po into the apps, so that they need no files
-//! installed beside them.
+//! builds the translations in po and the drawings of the shape library in
+//! data/shapes into the apps, so that they need no files installed beside
+//! them.
 
 use std::fmt::Write;
 use std::path::Path;
@@ -14,6 +15,11 @@ fn main() {
         &["../../data/icons/hicolor"],
         "resources/icons.gresource.xml",
         "icons.gresource",
+    );
+    glib_build_tools::compile_resources(
+        &["../../data/shapes"],
+        "resources/shapes.gresource.xml",
+        "shapes.gresource",
     );
     translations();
 }

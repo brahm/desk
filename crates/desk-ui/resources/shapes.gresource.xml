@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+SPDX-FileCopyrightText: 2026 Desk contributors
+SPDX-License-Identifier: GPL-3.0-or-later
+
+The drawings of the shape library and their names in each language, made by
+data/shapes/make.py.
+-->
+<gresources>
+  <gresource prefix="/br/com/brahm/Desk/shapes">
+    <file compressed="true">outlines.txt</file>
+    <file compressed="true">names/be.txt</file>
+    <file compressed="true">names/bg.txt</file>
+    <file compressed="true">names/ca.txt</file>
+    <file compressed="true">names/cs.txt</file>
+    <file compressed="true">names/de.txt</file>
+    <file compressed="true">names/el.txt</file>
+    <file compressed="true">names/en.txt</file>
+    <file compressed="true">names/en_GB.txt</file>
+    <file compressed="true">names/es.txt</file>
+    <file compressed="true">names/eu.txt</file>
+    <file compressed="true">names/fa.txt</file>
+    <file compressed="true">names/fr.txt</file>
+    <file compressed="true">names/gl.txt</file>
+    <file compressed="true">names/he.txt</file>
+    <file compressed="true">names/hi.txt</file>
+    <file compressed="true">names/hr.txt</file>
+    <file compressed="true">names/hu.txt</file>
+    <file compressed="true">names/id.txt</file>
+    <file compressed="true">names/it.txt</file>
+    <file compressed="true">names/kk.txt</file>
+    <file compressed="true">names/ko.txt</file>
+    <file compressed="true">names/lt.txt</file>
+    <file compressed="true">names/lv.txt</file>
+    <file compressed="true">names/nb.txt</file>
+    <file compressed="true">names/nl.txt</file>
+    <file compressed="true">names/nn.txt</file>
+    <file compressed="true">names/pa.txt</file>
+    <file compressed="true">names/pl.txt</file>
+    <file compressed="true">names/pt.txt</file>
+    <file compressed="true">names/pt_BR.txt</file>
+    <file compressed="true">names/ro.txt</file>
+    <file compressed="true">names/ru.txt</file>
+    <file compressed="true">names/sk.txt</file>
+    <file compressed="true">names/sl.txt</file>
+    <file compressed="true">names/sr.txt</file>
+    <file compressed="true">names/sr@latin.txt</file>
+    <file compressed="true">names/sv.txt</file>
+    <file compressed="true">names/uk.txt</file>
+  </gresource>
+</gresources>

@@ -336,7 +336,7 @@ Objects either float on the page, where you drag them and the text wraps around 
 
 ### Shapes
 
-*Shape* in the header bar opens the library of shapes, by category and with a search. The shapes you used last come first, in *Suggestions*. Shapes you save go to *My Shapes*, at the end. From the same place, *Pen* draws your own shape point by point, *Drawing* draws freehand, and *Connection Line* joins two objects with a line that follows them.
+*Shape* in the header bar opens the library of shapes, with more than a thousand drawings in sixteen categories and a search that finds them by name. The shapes you used last come first, in *Suggestions*. Shapes you save go to *My Shapes*, at the end. From the same place, *Pen* draws your own shape point by point, *Drawing* draws freehand, and *Connection Line* joins two objects with a line that follows them.
 
 [<img src="clips/en/writer/shape.webp" width="640" alt="A star from the library, dragged into the text, which wraps around it, and given another style." />](clips/en/writer/shape.mp4)  
 *A star from the library, dragged into the text, which wraps around it, and given another style.*

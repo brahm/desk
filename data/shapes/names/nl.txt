@@ -1,0 +1,1085 @@
+drawn:chair	Hoge stoel	meubels meubelstuk stoel zetel zitten
+drawn:couch-and-lamp	Bank en lamp	bank hotel lamp sofa
+drawn:bed	Bed	hotel slapen
+drawn:bathtub	Badkuip	bad badkuip met douche
+drawn:shower	Douche	douchekop water
+drawn:toilet	Toilet	wc
+drawn:door	Deur	achterdeur gesloten deur voordeur
+drawn:window	Raam	doorzichtig frisse lucht kijken kozijn opening raamkozijn uitzicht venster voorwerp
+drawn:mirror	Spiegel	make-up opmaken reflectie reflector speculum spiegelbeeld spiegels voorwerp weerspiegeling
+drawn:elevator	Lift	hijstoestel machine omhoog omlaag personenlift toegankelijkheid voorwerp
+drawn:ladder	Ladder	klimmen omhoog omlaag sport trede voorwerp
+drawn:basket	Mand	boeren landbouw oogsten picknick wasgoed wasmand
+drawn:bucket	Emmer	aker dweil dweilen poetsen putemmer schoonmaken vat voorwerp water
+drawn:broom	Bezem	bezemsteel heks schoonmaken vegen
+drawn:sponge	Spons	absorberen absorberend baden poreus schoonmaken schrobben
+drawn:soap	Zeep	baden inzepen schoon schoonmaken schuim stuk zeep wassen zeepbakje zeephouder
+drawn:bubbles	Zeepbellen	bad bubbel bubbels onderwater schoon wassen zeep
+drawn:toothbrush	Tandenborstel	badkamer borstel hygiëne poetsen tanden tandheelkunde toiletartikelen
+drawn:lotion-bottle	Lotionfles	crème huidcrème hydraterende lotion lotion lotion flacon moisturizer shampoo zonnebrandcrème zonnebrandolie
+drawn:razor	Scheermes	baard badkamer mesjes scheren scherp voorwerp
+drawn:roll-of-paper	Rol papier	closetrol keukenrol papieren handdoek toiletpapier toiletrol wc-papier wc-rol
+drawn:plunger	Ontstopper	kracht loodgieter poep wc zuiger zuigkracht
+drawn:mouse-trap	Muizenval	aas kaas lokken strik valstrik vangen
+drawn:safety-pin	Veiligheidsspeld	luier luierspeld punk speld
+drawn:umbrella	Paraplu	geopende paraplu kleding open paraplu regen weer
+drawn:closed-umbrella	Ingevouwen paraplu	dichte paraplu kleding paraplu regen weer
+drawn:umbrella-with-rain-drops	Paraplu met regendruppels	druppels kleding paraplu regen weer
+drawn:umbrella-on-ground	Strandparasol	parasol parasol op de grond regen zon
+drawn:glasses	Bril	bijziend brillen kleding oog verziend zien zonnebril
+drawn:sunglasses	Zonnebril	bril brillen donker oog
+drawn:goggles	Oogscherm	bescherming bril duik duiken lassen oog zwemmen
+drawn:t-shirt	T-shirt	blauw shirt kleding kraag poloshirt shirt vrijetijdskleding
+drawn:womans-clothes	Dameskleding	blouse dames kleding shirt
+drawn:running-shirt	Hardloopshirt	atletiek hardlopen shirt sjerp sport
+drawn:jeans	Spijkerbroek	broek jeans kleding
+drawn:shorts	Korte broek	badpak broek ondergoed pak zwem
+drawn:dress	Jurk	blauwe jurk dansen kleding kledingstuk sjiek winkelen
+drawn:coat	Jas	blazer brr jack koud warm aankleden
+drawn:lab-coat	Labjas	dokter dr. experiment jas kleding lab wetenschapper wit
+drawn:safety-vest	Veiligheidsvest	gevaarlijk noodgeval veilig veiligheid vest
+drawn:scarf	Sjaal	koud nek
+drawn:gloves	Handschoenen	hand
+drawn:socks	Sokken	kousen
+drawn:necktie	Stropdas	formeel kleding overhemd pak
+drawn:kimono	Kimono	japans japon kleding
+drawn:sari	Sari	jurk kledij kleding
+drawn:martial-arts-uniform	Pak voor vechtsporten	judo karate kunst taekwondo uniform vecht
+drawn:one-piece-swimsuit	Badpak	badpak uit één stuk strand zomer zwembad zwemgerief zwemmen zwempak
+drawn:bikini	Bikini	kleding zwembad zwemkleding zwemmen
+drawn:briefs	Slip	onderbroek ondergoed sporten strand zwembroek zwemgerief zwemkleding zwemmen
+drawn:mans-shoe	Herenschoen	formeel kleding leren schoen man nette schoen schoen
+drawn:running-shoe	Sportschoen	atletiek hardlopen kleding rennen schoen sneaker sporten
+drawn:hiking-boot	Wandelschoen	backpacken bruin buiten kamperen laars schoen wandelen
+drawn:flat-shoe	Platte schoen	ballerina ballerina’s comfortabel flatjes instapper slip-on
+drawn:high-heeled-shoe	Schoen met hoge hak	hak hoge hak kleding naaldhak pump schoen stiletto vrouw
+drawn:womans-sandal	Damessandaal	hak hoge hak kleding muiltje sandaal schoen schoen met open teen vrouw
+drawn:womans-boot	Dameslaars	kleding laars schoen vrouw
+drawn:ballet-shoes	Balletschoenen	ballerina ballet dans dansen pirouette schoenen spitzen
+drawn:thong-sandal	Teenslipper	sandaal sandalen schoen slipper strand strandslipper zōri
+drawn:crown	Kroon	adel game of thrones kleding koning koningin koninklijk middeleeuwen vorst vorstin
+drawn:womans-hat	Dameshoed	hoed hoed met strik kleding vrouw
+drawn:top-hat	Hoge hoed	fancy formeel goochelen goochelhoed hoed hoog kleding
+drawn:graduation-cap	Academische baret	afstuderen baret feest hoed kleding opleiding student
+drawn:billed-cap	Pet	baseballcap hoofddeksel
+drawn:military-helmet	Legerhelm	helm krijger leger militair oorlog soldaat vechter voorwerp
+drawn:rescue-workers-helmet	Helm van reddingswerker	gezicht helm hoed hulp kruis redding werknemer
+drawn:purse	Portemonnee	accessoire beurs geld uitgeven kleding knip munt portefeuille roze portemonnee winkelen
+drawn:handbag	Handtas	accessoire kleding modieuze tas tas winkelen
+drawn:clutch-bag	Tasje	accessoire clutch enveloptas handtas kleding tas
+drawn:shopping-bags	Boodschappentassen	hotel tas winkelen
+drawn:backpack	Schooltas	boekentas rugzak school tas
+drawn:luggage	Bagage	inpakken koffer reis reizen rolkoffer trolley
+drawn:lipstick	Lippenstift	afspraakje cosmetica date make-up opmaken
+drawn:nail-polish	Nagellak	beauty cosmetica hand lak manicure nagel nagels lakken verzorging
+drawn:hair-pick	Haarkam	afro haar kam kroes
+drawn:ring	Ring	bruiloft diamant glinsteren romantiek schitteren trouwen verloving
+drawn:gem-stone	Edelsteen	bruiloft diamant juweel romantiek trouwen verloving
+drawn:folding-hand-fan	Opvouwbare waaier	afkoelen dansen fladderen heet verlegen waaier
+drawn:prayer-beads	Gebedssnoer	gebed gebedsketting gebedskralen geloof ketting kleding kralen
+drawn:kitchen-knife	Keukenmes	koken koksmes mes wapen
+drawn:spoon	Lepel	bestek tafelgerei
+drawn:fork-and-knife	Mes en vork	bestek eten honger koken lekker lunch mes ontbijt restaurant uit eten vork vork en mes
+drawn:fork-and-knife-with-plate	Mes en vork met bord	bord diner eten koken mes vork
+drawn:chopsticks	Chopsticks	eetstokjes eten stokjes
+drawn:jar	Pot	container leeg niets saus specerij winkel
+drawn:amphora	Amfora	amfoor drinken horoscoop koken kruik sterrenbeeld waterman
+drawn:teapot	Theepot	drinken eten pot thee zettten
+drawn:hot-beverage	Warme drank	café cafeïne chai drank drinken koffie ochtend stomen thee warm
+drawn:wine-glass	Wijnglas	alcohol bar café drankje drinken glas restaurant wijn
+drawn:cocktail-glass	Cocktailglas	alcohol bar café cocktail drinken glas mad men martini
+drawn:coin	Munt	dollar euro geld goud metaal rijk schat zilver
+drawn:money-bag	Zak met geld	dollar geld geldzak rijk zak
+drawn:dollar-banknote	Dollarbiljet	bankbiljet biljet briefgeld briefje dollar geld valuta
+drawn:euro-banknote	Eurobiljet	bankbiljet biljet briefgeld briefje euro geld valuta
+drawn:pound-banknote	Pondbiljet	bankbiljet biljet briefgeld briefje geld pond valuta
+drawn:yen-banknote	Yenbiljet	bankbiljet biljet briefgeld briefje geld valuta yen
+drawn:money-with-wings	Vliegend geld	bankbiljet biljet briefgeld dollar geld geld met vleugels vleugels vliegen vliegend bankbiljet
+drawn:credit-card	Creditcard	bank betaalkaart geld kaart krediet pinpas
+drawn:receipt	Kassabon	administratie bewijs boekhouden boekhouding bonnetje factuur kwitantie rekening
+drawn:shopping-cart	Winkelwagen	boodschappen shoppen wagen wagentje winkelen
+drawn:watch	Horloge	klok polshorloge tijd
+drawn:alarm-clock	Wekker	alarm klok tijd
+drawn:stopwatch	Stopwatch	klok timer
+drawn:timer-clock	Keukenwekker	klok kookwekker timer
+drawn:mantelpiece-clock	Klok	pendule staande klok tijd
+drawn:three-oclock	Drie uur	00 03:00 15:00 3 3:00 drie klok tijd uur
+drawn:ten-oclock	Tien uur	00 10 10:00 22:00 klok tien tijd uur
+drawn:hourglass-done	Zandloper	tijd timer zand
+drawn:hourglass-not-done	Zandloper met stromend zand	tijd timer zand zandloper
+drawn:mobile-phone	Mobiele telefoon	bellen communicatie mobiel smartphone telefoon
+drawn:telephone	Telefoon	rode telefoon met hoorn vaste telefoon
+drawn:telephone-receiver	Telefoonhoorn	bellen hoorn telefoon
+drawn:pager	Pager	pieper
+drawn:fax-machine	Fax	communicatie faxapparaat
+drawn:battery	Batterij	
+drawn:low-battery	Batterij bijna leeg	accu batterij electronisch lege batterij weinig batterijlading
+drawn:electric-plug	Stekker	elektriciteit elektrisch
+drawn:light-bulb	Gloeilamp	elektrisch idee lamp licht peertje strip
+drawn:flashlight	Zaklamp	elektrisch lamp licht zaklantaarn
+drawn:candle	Kaars	kaarslicht licht
+drawn:diya-lamp	Diya-lamp	diya lamp licht olie vlam
+drawn:red-paper-lantern	Rode papieren lantaarn	bar lantaarn licht rood
+drawn:laptop	Laptop	computer notebook pc personal computer
+drawn:desktop-computer	Desktop	beeldscherm computer monitor
+drawn:printer	Printer	afdrukken computer
+drawn:keyboard	Toetsenbord	computer
+drawn:computer-mouse	Computermuis	computer muis
+drawn:floppy-disk	Floppydisk	computer disk diskette floppy opslaan
+drawn:optical-disk	Optische schijf	blu-ray cd cd-rom computer dvd optisch schijf
+drawn:television	Tv	beeld beeldbuis televisie
+drawn:radio	Radio	entertainment muziek
+drawn:camera	Camera	fotocamera fotograferen selfie snap video
+drawn:camera-with-flash	Camera met flitser	camera flitser fotograferen video
+drawn:video-camera	Videocamera	camcorder camera video
+drawn:movie-camera	Filmcamera	bioscoop bollywood camera film hollywood opnemen
+drawn:film-projector	Filmprojector	bioscoop film projector video
+drawn:videocassette	Videoband	band film vhs video
+drawn:hammer	Hamer	gereedschap timmeren
+drawn:axe	Bijl	gereedschap hakken hout houthakker splijten
+drawn:pick	Pikhouweel	gereedschap mijnbouw
+drawn:hammer-and-pick	Twee hamers	gereedschap hamer hamer en pikhouweel hamers pikhouweel
+drawn:hammer-and-wrench	Hamer en moersleutel	gereedschap hamer klussen moersleutel
+drawn:wrench	Moersleutel	engelse sleutel gereedschap schroefsleutel
+drawn:screwdriver	Schroevendraaier	gereedschap klussen repareren schroef
+drawn:nut-and-bolt	Bout en moer	bout gereedschap moer
+drawn:carpentry-saw	Houtzaag	afzagen gereedschap hout timmeren timmerman voorwerp zaag zagen
+drawn:clamp	Lijmklem	bankschroef gereedschap samendrukken
+drawn:hook	Haak	aanbeveling bocht hengel kronkel vangen verstrikken vissen
+drawn:toolbox	Gereedschapskist	doos gereedschap kist monteur rode kist
+drawn:magnet	Magneet	aantrekking aantrekkingskracht hoefijzer magnetisch positief negatief uvormig
+drawn:link	Schakels	twee ringen
+drawn:broken-chain	Gebroken ketting	boeien breek gebroken ketting vrijheid
+drawn:chains	Kettingen	ketting
+drawn:key	Sleutel	beveiligd op slot openen wachtwoord
+drawn:old-key	Oude sleutel	aanwijzing oud ouderwetse sleutel sleutel slot
+drawn:locked	Slot	gesloten slot privé
+drawn:unlocked	Geopend hangslot	gekraakt slot geopend hangslot open open slot openen
+drawn:locked-with-key	Gesloten slot met sleutel	beveiligd gesloten sleutel slok slot met sleutel
+drawn:locked-with-pen	Slot met pen	inkt pen privacy slot slot met vulpen vulpen
+drawn:shield	Schild	bescherming middeleeuwen wapen
+drawn:dagger	Dolk	mes wapen
+drawn:crossed-swords	Gekruiste zwaarden	degens gekruist gekruist wapen zwaarden
+drawn:bow-and-arrow	Pijl en boog	boog boogschieten boogschutter horoscoop pijl sport sterrenbeeld wapen
+drawn:boomerang	Boemerang	Australië buiten reactie spel terugslag
+drawn:bomb	Bom	cartoonbom explosie gevaarlijk ontploffing strip
+drawn:fire-extinguisher	Brandblusapparaat	blusapparaat blussen blusser brandblusser doven vuur
+drawn:magnifying-glass-tilted-left	Vergrootglas naar links gericht	gereedschap glas vergrootglas vergroten zoeken
+drawn:magnifying-glass-tilted-right	Vergrootglas naar rechts gericht	gereedschap glas vergrootglas vergroten zoeken
+drawn:scissors	Schaar	gereedschap knippen
+drawn:bell	Bel	kerkklok klok luiden pauze rinkelen
+drawn:bellhop-bell	Piccolobel	balie baliebel bel hotel
+drawn:envelope	Envelop	brief e-mail mail
+drawn:package	Pakket	bezorging dichtgeplakte doos doos pakketje
+drawn:postbox	Brievenbus	brief posten brievenbus met brief post postbus
+drawn:closed-mailbox-with-raised-flag	Gesloten brievenbus met vlaggetje omhoog	brievenbus gesloten post postbus
+drawn:open-mailbox-with-lowered-flag	Open brievenbus met vlaggetje omlaag	brievenbus omlaag open post postbus
+drawn:label	Label	
+drawn:placard	Plakkaat	bord demonstratie mars poster protest protesteren slogan voorwerp
+drawn:identification-card	Legitimatiebewijs	beveiliging ID ID-kaart identificatie identiteitskaart overheid vergunning
+drawn:wrapped-gift	Ingepakt cadeau	cadeau cadeautje cadeauverpakking met strik feest ingepakt verpakking
+drawn:balloon	Ballon	feest jarig verjaardag vieren viering
+drawn:teddy-bear	Teddybeer	beer beertje knuffel knuffelbeer knuffelbeest pluche speelgoed speeltje teddy beer
+drawn:nesting-dolls	Matroesjka	baboesjka baboesjka’s genest pop poppetjes rusland Rusland Russisch
+drawn:crystal-ball	Kristallen bol	bol glazen bol kristal magie sprookje toekomst voorspellen waarzeggen waarzeggerij
+drawn:magic-wand	Toverstok	goochelaar goochelen heks magie magiër tovenaar toveren tovertruc
+drawn:sewing-needle	Naald	borduren draad hechten hechtingen hobby kleding kleermaken naaien speld
+drawn:thread	Garen	draad klos naaien naald
+drawn:yarn	Wol	bal bol breien draad haken
+drawn:knot	Knoop	boot geknoopt hobby knopen kronkel padvinder streng touw zeilen
+drawn:cigarette	Sigaret	roken
+drawn:coffin	Doodskist	dood kist vampier
+drawn:headstone	Grafsteen	begraafplaats begrafenis dood graf grafzerk kerkhof overleden voorwerp
+drawn:funeral-urn	Urn	as begrafenis dood
+drawn:moai	Moai-beeld	beelden gezicht moai paaseiland reizen standbeeld
+drawn:barber-pole	Kapperspaal	kapper kapsel paal
+drawn:oil-drum	Olievat	olie vat
+drawn:fuel-pump	Benzinestation	benzine benzinepomp brandstof pomp station
+drawn:wood	Hout	balk bijl boomstam hakken open haard stam timmerhout vuur zagen
+drawn:brick	Baksteen	bakstenen cement gemetseld klei metselen mortel muur steen
+drawn:seat	Stoel	treinstoel vliegtuigstoel
+drawn:dog	Hond	dier dieren honden huisdier
+drawn:dog-face	Hondengezicht	dier gezicht hond huisdier puppy puppy’s schattig
+drawn:poodle	Poedel	dier hond pluizig
+drawn:guide-dog	Blindengeleidehond	blind dier geleide hond toegankelijkheid
+drawn:service-dog	Assistentiehond	assistentie dier hond hulp toegankelijkheid
+drawn:wolf	Wolf	dier gezicht
+drawn:fox	Vos	dier gezicht
+drawn:raccoon	Wasbeer	dier nieuwsgierig sluw
+drawn:cat	Kat	dier dieren huisdier katten kitten
+drawn:cat-face	Kattengezicht	dier gezicht huisdier kat kitten
+drawn:black-cat	Zwarte kat	dier halloween kat katachtig miauw pech zwart
+drawn:lion	Leeuw	alfa brul dier gezicht Leo manen orde safari sterk sterrenbeeld
+drawn:tiger	Tijger	dier dierentuin groot kat roofdier
+drawn:tiger-face	Tijgergezicht	dier gezicht groot kat roofdier tijger
+drawn:leopard	Luipaard	dier dierentuin groot kat roofdier
+drawn:horse	Paard	boerderij dier racen renpaard ruitersport
+drawn:horse-face	Paardengezicht	boerderij dier dressuur gezicht paard paarden
+drawn:unicorn	Eenhoorn	gezicht
+drawn:donkey	Ezel	dier grauwtje koppig muildier pakezel zoogdier
+drawn:zebra	Zebra	dier streep
+drawn:deer	Hert	dier
+drawn:moose	Eland	dier gewei zoogdier
+drawn:bison	Bizon	buffel dier kudde wisent
+drawn:cow	Koe	boe boerderij dier dieren melk
+drawn:cow-face	Koeiengezicht	boe boerderij dier gezicht koe melk
+drawn:ox	Os	boerderij dier dieren sterrenbeeld stier Taurus
+drawn:water-buffalo	Waterbuffel	buffel dier dierentuin water
+drawn:pig	Varken	boerderij dier spek zeug
+drawn:pig-face	Varkensgezicht	boerderij dier gezicht spek varken
+drawn:boar	Zwijn	dier varken
+drawn:ram	Ram	Aries dier dierentuin horens mannelijk schaap sterrenbeeld
+drawn:ewe	Ooi	blaten boerderij dier lam schaap vrouwelijk wol wollig
+drawn:goat	Geit	boerderij Capricorn dier melk sterrenbeeld
+drawn:camel	Dromedaris	bult dier één kameel woestijn
+drawn:two-hump-camel	Kameel	bult dier dromedaris twee twee bulten woestijn
+drawn:llama	Lama	alpaca dier guanaco vicuña wol
+drawn:giraffe	Giraffe	dier vlekken
+drawn:elephant	Olifant	dier
+drawn:mammoth	Mammoet	dier groot slagtand uitsterven wollig
+drawn:rhinoceros	Neushoorn	dier
+drawn:hippopotamus	Nijlpaard	dier hippopotamus
+drawn:mouse	Muis	dier dieren
+drawn:mouse-face	Muizengezicht	dier gezicht muis
+drawn:rat	Rat	dier
+drawn:hamster	Hamster	dier gezicht huisdier
+drawn:rabbit	Konijn	dier huisdier konijntje
+drawn:rabbit-face	Konijnengezicht	dier gezicht huisdier konijn
+drawn:chipmunk	Eekhoorn	dier
+drawn:beaver	Bever	dam dier tanden
+drawn:hedgehog	Egel	dier stekelig
+drawn:bat	Vleermuis	dier vampier
+drawn:bear	Beer	dier gezicht grizzly grommen honing
+drawn:polar-bear	Ijsbeer	beer noordpool wit
+drawn:koala	Koala	australië beer buideldier dier down gezicht under
+drawn:panda	Panda	bamboe dier gezicht
+drawn:sloth	Luiaard	lui traag
+drawn:otter	Otter	dier speels vissen
+drawn:skunk	Stinkdier	dier stank
+drawn:kangaroo	Kangoeroe	buideldier dier joey springen
+drawn:badger	Das	dier honing kwellen
+drawn:monkey	Aap	banaan dier
+drawn:monkey-face	Apengezicht	aap banaan dier gezicht
+drawn:gorilla	Gorilla	dier
+drawn:orangutan	Orang-oetang	aap dier
+drawn:paw-prints	Pootafdrukken	afdruk poot poten
+drawn:turkey	Kalkoen	dier gevogelte
+drawn:chicken	Kip	dier gevogelte
+drawn:rooster	Haan	dier ornithologie vogel
+drawn:hatching-chick	Kuiken uit ei	baby dier ei kuiken uitkomen vogel
+drawn:baby-chick	Kuikentje	baby dier gevogelte kuiken vogel
+drawn:front-facing-baby-chick	Naar voren kijkend kuikentje	baby dier gevogelte kuiken vogel
+drawn:bird	Vogel	dier duif
+drawn:penguin	Pinguïn	antarctica dier vogel
+drawn:dove	Duif	ornithologie vliegen vogel vrede
+drawn:eagle	Adelaar	dier ornithologie vogel
+drawn:duck	Eend	dier vogel woerd
+drawn:swan	Zwaan	dier jonge zwaan lelijk eendje vogel zwanenjong
+drawn:goose	Gans	gevogelte onnozel snateren vogel
+drawn:owl	Uil	dier vogel wijs wijsheid
+drawn:dodo	Dodo	dier groot ornithologie uitsterven vogel
+drawn:flamingo	Flamingo	dier flamboyant ornithologie tropisch vogel
+drawn:peacock	Pauw	dier kleurrijk mooie vogel opzichtig pauwhen pronkerig trots trots als een pauw vogel
+drawn:parrot	Papegaai	dier lorre napraten piraat praten vogel
+drawn:blackbird	Merel	dier kauw kraai kraaiachtige ornithologie raaf roek snavel vogel zwart
+drawn:phoenix-bird	Feniks	as fantasie hergeboorte herrezen mythe reïncarnatie vogel vuurvogel
+drawn:feather	Veer	licht verenkleed vlucht vogel
+drawn:wing	Vleugel	engelachtig luchtvaart mythologie vliegen vogel
+drawn:frog	Kikker	dier gezicht
+drawn:crocodile	Krokodil	dier dierentuin
+drawn:turtle	Schildpad	dier waterschildpad
+drawn:lizard	Hagedis	dier reptiel
+drawn:snake	Slang	dier dierenriem drager Ophiuchus serpent
+drawn:dragon-face	Drakengezicht	dier draak gezicht sprookje
+drawn:dragon	Draak	dier ridders sprookje
+drawn:sauropod	Sauropode	brachiosaurus brontosaurus dinosaurus diplodocus
+drawn:t-rex	T-Rex	dinosaurus Rex T Tyrannosaurus
+drawn:spouting-whale	Spuitende walvis	dier gezicht oceaan spuitend strand walvis
+drawn:whale	Walvis	dier oceaan strand
+drawn:dolphin	Dolfijn	dier flipper oceaan strand
+drawn:seal	Zeehond	dier leeuw oceaan zee
+drawn:fish	Vis	dier eten Pisces sterrenbeeld vissen
+drawn:tropical-fish	Tropische vis	dier tropisch vis vissen
+drawn:blowfish	Kogelvis	dier vis
+drawn:shark	Haai	dier vis
+drawn:octopus	Octopus	dier oceaan wezen
+drawn:spiral-shell	Schelp	dier spiraal strand zee
+drawn:coral	Koraal	klimaat oceaan rif verandering zee
+drawn:jellyfish	Kwal	aquarium au beet branden dier gelei leven oceaan ongewerveld plankton steek tentakels zee
+drawn:crab	Krab	dierenriem kreeft
+drawn:lobster	Kreeft	bisque dier scharen zeevruchten
+drawn:shrimp	Garnaal	klein schaaldier voedsel
+drawn:squid	Inktvis	dier voedsel weekdier
+drawn:oyster	Oester	duiken parel
+drawn:snail	Slak	dier escargot naaktslak natuur tuin
+drawn:butterfly	Vlinder	insect mooi
+drawn:bug	Insect	beestje dier tuin
+drawn:ant	Mier	dier insect tuin
+drawn:honeybee	Honingbij	bij dier hommel honing insect lente natuur
+drawn:beetle	Kever	beestje dier insect
+drawn:lady-beetle	Lieveheersbeestje	dier insect kever lieveheersbeest natuur tuin
+drawn:cricket	Krekel	dier insect Orthoptera sprinkhaan
+drawn:cockroach	Kakkerlak	bakkerstor dier insect plaag
+drawn:spider	Spin	dier insect
+drawn:spider-web	Spinnenweb	spin web
+drawn:scorpion	Schorpioen	Scorpio Scorpius sterrenbeeld
+drawn:mosquito	Mug	beet insect koorts malaria ongedierte virus ziekte
+drawn:fly	Vlieg	dier insect made ongedierte rottend ziekte
+drawn:worm	Worm	dier parasiet regenworm ringworm
+drawn:microbe	Microbe	amoebe bacteriën virus wetenschap
+drawn:empty-nest	Leeg nest	leeg nest nestelen tak thuis
+drawn:nest-with-eggs	Nest met eieren	ei eieren nest nestelen tak vogel
+drawn:sun	Zon	felle zon helder stralen weer zonnig
+drawn:new-moon	Nieuwe maan	avond donker maan maansverduistering ruimte
+drawn:first-quarter-moon	Maan in eerste kwartier	avond kwartier maan ruimte
+drawn:full-moon	Volle maan	avond maan ruimte vol
+drawn:crescent-moon	Maansikkel	avond halvemaan maan ramadan ruimte sikkel slapen
+drawn:star	Witte middelgrote ster	ster
+drawn:glowing-star	Stralende ster	fonkelen fonkelend schitteren schitterend schittering ster stralen
+drawn:shooting-star	Vallende ster	hemel ruimte ster vallen vallend
+drawn:comet	Komeet	ruimte vuurbal
+drawn:cloud-with-rain	Wolk met regen	regen weer wolk
+drawn:cloud-with-snow	Wolk met sneeuw	koud sneeuw weer winter wolk
+drawn:cloud-with-lightning	Wolk met bliksem	bliksem weer wolk
+drawn:cloud-with-lightning-and-rain	Wolk met bliksem en regen	onweer regen weer wolk
+drawn:sun-behind-cloud	Zon achter wolk	weer wolk zon zon achter wolken
+drawn:sun-behind-rain-cloud	Zon achter regenwolk	regen weer wolk zon zon achter wolk met regen
+drawn:tornado	Tornado	storm weer wervelwind wolk
+drawn:cyclone	Cycloon	duizelig spiraal twister tyfoon weer
+drawn:wind-face	Gezicht dat wind blaast	blazen gezicht weer wind wind met gezicht wolk
+drawn:rainbow	Regenboog	genderqueer glbt homoseksueel lesbisch lgbt lgbtq lgtbqia lhbt natuur pride queer regen transgender weer
+drawn:snowflake	Sneeuwvlok	koud sneeuw weer
+drawn:snowman-without-snow	Sneeuwpop zonder sneeuwvlokken	koud sneeuw sneeuwpop
+drawn:fire	Vuur	brand heet hulpmiddel vlam
+drawn:droplet	Druppel	bedroefd koud strip water weer zweet
+drawn:water-wave	Golf	golfsurfen golven Japan Kanagawa oceaan surfen water weer zee
+drawn:mountain	Berg	
+drawn:snow-capped-mountain	Berg met besneeuwde toppen	berg koud sneeuw
+drawn:volcano	Vulkaan	berg lava magma natuur vulkaanuitbarsting
+drawn:rock	Rots	betrouwbaar graniet rotsblok steen sterk zwaar
+drawn:evergreen-tree	Naaldboom	boom bos dennenboom kerst
+drawn:deciduous-tree	Loofboom	boom bos groen habitat verliezen
+drawn:palm-tree	Palmboom	boom palm plant strand tropisch
+drawn:cactus	Cactus	droogte natuur plant woestijn
+drawn:seedling	Zaailing	jong plant spruit stekje
+drawn:herb	Kruid	blad plant
+drawn:shamrock	Klavertjedrie	Iers plant
+drawn:four-leaf-clover	Klavertjevier	4 blad geluk Iers klaver plant vier
+drawn:maple-leaf	Esdoornblad	blad esdoorn vallend
+drawn:fallen-leaf	Vallende bladeren	blad gevallen herfst vallend
+drawn:leaf-fluttering-in-wind	Blad in de wind	blad blazen fladderen wind
+drawn:sheaf-of-rice	Rijstplant	aar graan granen plant rijst rijstaar
+drawn:potted-plant	Potplant	decor groeien huis plant pot verzorgen
+drawn:bouquet	Boeket	afspraakje bedankt beterschap bloem date jubileum romantiek verjaardag
+drawn:cherry-blossom	Kersenbloesem	bloem bloesem kers lente plant voorjaar
+drawn:rosette	Rozet	plant
+drawn:lotus	Lotus	bloem Boeddhisme Hindoeïsme puurheid rust schoonheid sereen vrede
+drawn:rose	Roos	bloem elegant liefde plant rood schoonheid valentijn
+drawn:wilted-flower	Verwelkte bloem	bloem sterven verwelkt
+drawn:hibiscus	Hibiscus	bloem plant
+drawn:sunflower	Zonnebloem	bloem buiten plant zon
+drawn:blossom	Bloesem	bloem boterbloem paardenbloem plant
+drawn:tulip	Tulp	bloem bloesem groei plant
+drawn:hyacinth	Hyacint	bloem lavendel leeuwenbek lupine vlinderbloemige
+drawn:mushroom	Paddenstoel	schimmel zwam
+drawn:red-apple	Rode appel	appel dieet fruit gezondheid rijp rood voedsel
+drawn:pear	Peer	fruit
+drawn:peach	Perzik	fruit
+drawn:cherries	Kersen	bessen fruit kers rood
+drawn:strawberry	Aardbei	bes fruit
+drawn:blueberries	Bosbessen	bes bessen blauw blauwbessen bosbes fruit voedsel
+drawn:grapes	Druiven	Dionysus druif fruit
+drawn:melon	Meloen	fruit kanteloep
+drawn:watermelon	Watermeloen	fruit
+drawn:tangerine	Mandarijn	c citrus fruit nectarine sinaasappel vitamine
+drawn:lemon	Citroen	citrus fruit zuur
+drawn:lime	Limoen	citrus cocktail fruit groen margarita sap tropisch vrucht zuur
+drawn:banana	Banaan	fruit kalium
+drawn:pineapple	Ananas	eten fruit tropisch voedsel
+drawn:mango	Mango	eten fruit tropisch
+drawn:kiwi-fruit	Kiwi	fruit voedsel
+drawn:coconut	Kokosnoot	eten palm palmboom pina colada voedsel
+drawn:olive	Olijf	voedsel
+drawn:tomato	Tomaat	fruit groente voedsel
+drawn:avocado	Avocado	fruit voedsel
+drawn:eggplant	Aubergine	groente
+drawn:potato	Aardappel	groente voedsel
+drawn:carrot	Wortel	groente voedsel
+drawn:ear-of-corn	Maïskolf	boerderij doolhof gewassen kolf maïs
+drawn:hot-pepper	Hete peper	heet peper
+drawn:bell-pepper	Paprika	capsicum groente peper voedsel
+drawn:cucumber	Komkommer	augurk eten groente
+drawn:leafy-green	Bladgroente	bladgroen boerenkool bok choy burgers kool paksoi salade sla
+drawn:broccoli	Broccoli	kool wild
+drawn:garlic	Knoflook	smaakmaker
+drawn:onion	Ui	smaakmaker
+drawn:peanuts	Pinda’s	eten groente noot pinda
+drawn:beans	Bonen	kidneyboon klein peulvrucht voedsel
+drawn:chestnut	Kastanje	amandel plant
+drawn:ginger-root	Gemberwortel	bier gember specerij wortel
+drawn:pea-pod	Erwtendop	bonen dop edamame erwt groente peul peulvrucht
+drawn:brown-mushroom	Bruine paddestoel	bruine paddenstoel champignon eten groente natuur paddenstoel paddo pizza schimmel shiitake
+drawn:bread	Brood	eten koolhydraten tarwe voedsel
+drawn:croissant	Croissant	brood eten frans ontbijt voedsel
+drawn:baguette-bread	Stokbrood	brood eten Frans
+drawn:flatbread	Platbrood	arepa brood eten gordita lavash naan pita
+drawn:pretzel	Pretzel	gedraaid krakeling
+drawn:bagel	Bagel	bakkerij brood ontbijt spread
+drawn:pancakes	Pannenkoeken	crêpe eten flensje ontbijt pannenkoek
+drawn:waffle	Wafel	besluiteloos ijzer ontbijt
+drawn:cheese-wedge	Stuk kaas	kaas plak
+drawn:butter	Boter	zuivel
+drawn:egg	Ei	ontbijt voedsel
+drawn:cooking	Koken	bakken ei gemakkelijk ontbijt pan restaurant spiegelei
+drawn:meat-on-bone	Vlees met bot	bot vlees
+drawn:poultry-leg	Kippenpoot	bot gevogelte honger kalkoen kip poot
+drawn:cut-of-meat	Vlees	biefstuk bout karbonade kotelet lamskotelet rood
+drawn:bacon	Bacon	eten ontbijt spek vlees
+drawn:hamburger	Hamburger	burger eten fastfood honger
+drawn:french-fries	Patat	eten fastfood frans frietjes
+drawn:pizza	Pizzapunt	eten honger kaas pepperoni pizza punt
+drawn:hot-dog	Hotdog	braadworst frankfurter knakworst worst
+drawn:sandwich	Boterham	brood sandwich
+drawn:taco	Taco	mexicaans
+drawn:burrito	Burrito	mexicaans wrap
+drawn:tamale	Tamale	eten Mexicaans pamonha verpakt
+drawn:stuffed-flatbread	Gevuld pitabroodje	eten falafel gevuld gyros kebab pitabrood
+drawn:falafel	Falafel	gehaktbal kikkererwt
+drawn:shallow-pan-of-food	Paellapan	braadpan eten ondiep paella pan
+drawn:pot-of-food	Stoofschotel	pan soep voedsel
+drawn:fondue	Fondue	chocolade eten gesmolten kaas pot ski
+drawn:bowl-with-spoon	Kom met lepel	cornflakes eten muesli ontbijt ontbijtgranen pap soep voedsel
+drawn:green-salad	Groene salade	eten groen salade
+drawn:popcorn	Popcorn	film maïs pop
+drawn:salt	Zout	gezouten overstuur smaak specerij zoutvaatje
+drawn:canned-food	Blikvoedsel	blik ingeblikt voedsel
+drawn:honey-pot	Honingpot	beer eten honing pot vat zoet
+drawn:bento-box	Bentobox	bento box voedsel
+drawn:rice-ball	Rijstballetje	balletje eten Japans rijst
+drawn:rice-cracker	Rijstwafel	cracker eten rijst
+drawn:cooked-rice	Gekookte rijst	gekookt rijst voedsel
+drawn:curry-rice	Curry en rijst	curry rijst voedsel
+drawn:steaming-bowl	Dampende kom	chopsticks dampend eten kom noedels pho ramen soep
+drawn:spaghetti	Spaghetti	eten gehaktballen pasta restaurant
+drawn:sushi	Sushi	eten
+drawn:fried-shrimp	Gefrituurde garnaal	garnaal garnalen gefrituurd tempura
+drawn:fish-cake-with-swirl	Viskoekje met krul	koekje krul vis viskoekje
+drawn:oden	Oden	eten kebab restaurant spies stokje zeevruchten
+drawn:dango	Dango	dessert Japans spies stokje zoet
+drawn:dumpling	Knoedel	dumpling empanada gyōza jiaozi pierogi potsticker
+drawn:fortune-cookie	Gelukskoekje	geluk koekje profetie
+drawn:takeout-box	Afhaalmaaltijd	bezorgen doggybag eten oesteremmer stokjes voedsel
+drawn:roasted-sweet-potato	Gepofte zoete aardappel	aardappel eten gepoft zoet
+drawn:moon-cake	Maancake	cake festival herfst maan yuèbǐng
+drawn:soft-ice-cream	Softijs	dessert eten ijs restaurant room zoet
+drawn:shaved-ice	Geschaafd ijs	dessert geschaafd ijs restaurant zoet
+drawn:ice-cream	Ijs	dessert eten restaurant room zoet
+drawn:doughnut	Donut	dessert eten voedsel zoet
+drawn:cookie	Koekje	chip chocolade dessert zoet
+drawn:birthday-cake	Verjaardagstaart	dessert gebak gelukkig taart verjaardag viering zoet
+drawn:shortcake	Cake	dessert gebak plak zandgebak zoet
+drawn:cupcake	Cupcake	bakkerij dessert hagelslag suiker traktatie zoet
+drawn:pie	Taart	fruit gebak gebakje hartige taart pastei vlees vulling
+drawn:chocolate-bar	Chocoladereep	chocolade dessert halloween reep snoep zoetekauw
+drawn:candy	Snoep	dessert eten gaatjes voedsel wikkel zoet
+drawn:lollipop	Lolly	dessert eten snoep voedsel zoet
+drawn:custard	Vla	dessert pudding zoet
+drawn:glass-of-milk	Glas melk	drinken glas melk
+drawn:baby-bottle	Babyflesje	baby babyfles drinken fles flesje flesvoeding geboorte melk
+drawn:teacup-without-handle	Theekopje zonder oor	drankje drinken kop thee theekopje
+drawn:mate	Maté	drank
+drawn:bubble-tea	Bubbelthee	boba bubbel melk parel thee voedsel
+drawn:beverage-box	Pakje drinken	drankje pakje rietje sap zoet
+drawn:cup-with-straw	Beker met rietje	drinken frisdrank sap water
+drawn:tumbler-glass	Tumblerglas	glas likeur shot tumbler whiskey whisky
+drawn:pouring-liquid	Vloeistof uitgieten	drinken gieten glas leeg morsen oeps ongelukje
+drawn:tropical-drink	Tropisch drankje	alcohol bar club drankjes drinken dronken mai tai mix tropisch
+drawn:beer-mug	Bierglas	alcohol bar bier café drinken duitsland glas oktoberfest pils pint
+drawn:clinking-beer-mugs	Klinkende bierglazen	alcohol bar bier café drinken glas proosten proostende bierglazen
+drawn:clinking-glasses	Klinkende glazen	drinken glas glazen klinken toosten vieren
+drawn:bottle-with-popping-cork	Fles met knallende kurk	bar drinken fles knallen kurk
+drawn:sake	Sake	bar café drankje drinken fles kopje
+drawn:ice	Ijsklontje	ijs ijsberg klontje koud
+drawn:plus	Plus	+
+drawn:minus	Min	- − dikgedrukt teken wiskunde
+drawn:multiply	Vermenigvuldigen	× annuleren teken x
+drawn:divide	Delen	÷ deling dikgedrukt teken wiskunde
+drawn:heavy-equals-sign	Vetgedrukt gelijkteken	dikgedrukt gelijk gelijkheid is gelijk aan teken uitkomst wiskunde
+drawn:infinity	Oneindig	eeuwig grenzeloos universeel
+drawn:check-mark-button	Knop voor vinkje	✓ afgevinkt check gedaan klaar knop markeren vink vinkje voltooid
+drawn:check-box-with-check	Vinkje in vak	✓ check klaar stem uit vak vink vinkje
+drawn:cross-mark-button	Knop voor kruis	× knop kruis teken vermenigvuldigen vermenigvuldiging vierkant x
+drawn:hollow-red-circle	Lege rode cirkel	cirkel groot hol o rood vet
+drawn:red-question-mark	Rood vraagteken	? interpunctie rood teken vraag
+drawn:red-exclamation-mark	Rood uitroepteken	! interpunctie rood teken uitroep
+drawn:double-exclamation-mark	Dubbel uitroepteken	! !! dubbel interpunctie teken uitroep
+drawn:exclamation-question-mark	Uitroepteken en vraagteken	! !? ? interpunctie teken uitroep vraag vraagteken-uitroepteken
+drawn:information	Informatie	I
+drawn:warning	Waarschuwing	voorzichtig
+drawn:no-entry	Geen toegang	belemmerd doorgang geen ingang mislukt niet toegang verboden verkeer
+drawn:prohibited	Verboden	nee niet roken toegang
+drawn:no-smoking	Niet roken	nee niet roken verboden
+drawn:no-littering	Geen afval weggooien	geen niet verboden zwerfvuil
+drawn:no-bicycles	Geen fietsen	fiets fietsen nee niet verboden
+drawn:no-pedestrians	Geen voetgangers	nee niet verboden voetganger voetgangers
+drawn:no-mobile-phones	Geen mobiele telefoon	mobiel nee niet telefoon telefoons verboden
+drawn:no-one-under-eighteen	Niemand onder de 18	18 achttien beperking één leeftijd minderjarig nee niet verboden
+drawn:non-potable-water	Geen drinkwater	droog niet drinkbaar verboden water
+drawn:children-crossing	Overstekende kinderen	kind kinderen oversteekplaats verkeer voetganger
+drawn:radioactive	Radioactief	teken
+drawn:biohazard	Biologisch gevaar	teken
+drawn:stop-sign	Stopteken	achthoekig bord stop verkeersteken
+drawn:construction	Bouwwerkzaamheden	barricade werkzaamheden
+drawn:up-arrow	Pijl omhoog	noord omhoog pijl richting windrichting
+drawn:up-right-arrow	Pijl rechtsomhoog	noordoost pijl rechtsboven richting windrichting
+drawn:right-arrow	Pijl naar rechts	oost pijl rechts richting windrichting
+drawn:down-right-arrow	Pijl rechtsomlaag	pijl rechtsonder richting windrichting zuidoost
+drawn:down-arrow	Pijl omlaag	omlaag pijl richting windrichting zuid
+drawn:down-left-arrow	Pijl linksomlaag	linksonder pijl richting windrichting zuidwest
+drawn:left-arrow	Pijl naar links	links pijl richting west windrichting
+drawn:up-left-arrow	Pijl linksomhoog	linksboven noordwest pijl richting windrichting
+drawn:up-down-arrow	Pijl omhoog en omlaag	omhoog en omlaag pijl
+drawn:left-right-arrow	Pijl naar links en rechts	pijl
+drawn:right-arrow-curving-left	Pijl naar rechts die naar links draait	gebogen links pijl rechts
+drawn:left-arrow-curving-right	Pijl naar links die naar rechts draait	gebogen links pijl rechts
+drawn:right-arrow-curving-up	Pijl naar rechts die omhoog draait	omhoog pijl rechts
+drawn:right-arrow-curving-down	Pijl naar rechts die omlaag draait	gebogen omlaag pijl rechts
+drawn:clockwise-vertical-arrows	Verticale pijlen met de klok mee	met de klok mee opnieuw laden pijl pijlen verticaal verversen
+drawn:counterclockwise-arrows-button	Pijlen tegen de klok in	déjà knop linksom pijl pijlen tegen de klok in vernieuwen vu weer
+drawn:recycling-symbol	Recycling-symbool	recycle recycling symbool
+drawn:currency-exchange	Geld wisselen	bank geld valuta wisselen
+drawn:play-button	Knop voor afspelen	afspelen driehoek knop pijl rechts
+drawn:pause-button	Pauzeknop	dubbel knop pauze streep verticaal
+drawn:stop-button	Knop voor stoppen	stoppen vierkant
+drawn:record-button	Knop voor opnemen	knop opnemen rondje
+drawn:eject-button	Knop voor uitwerpen	uitwerpen
+drawn:play-or-pause-button	Knop voor afspelen of pauzeren	driehoek knop pauzeren pijl rechts spelen
+drawn:fast-forward-button	Knop voor snel vooruitspoelen	dubbel knop pijl snel vooruit
+drawn:next-track-button	Knop voor volgende nummer	driehoek knop nummer pijl scène volgende
+drawn:reverse-button	Knop voor terugspoelen	achteruit driehoek knop links pijl
+drawn:fast-reverse-button	Knop voor versneld terugspoelen	dubbele pijl links links pijl terugspoelen
+drawn:last-track-button	Knop voor vorige nummer	driehoek knop laatste nummer pijl scène vorige
+drawn:upwards-button	Knop voor omhoog	knop omhoog pijl rood
+drawn:fast-up-button	Knop voor versneld omhoog	dubbel knop omhoog pijl snel
+drawn:downwards-button	Knop voor omlaag	beneden knop omlaag pijl rood
+drawn:fast-down-button	Knop voor versneld omlaag	dubbel knop omlaag pijl snel
+drawn:shuffle-tracks-button	Knop voor shuffle	gekruist knop nummers pijl shuffle
+drawn:repeat-button	Knop voor herhalen	herhalen knop met de klok mee pijl
+drawn:repeat-single-button	Knop voor één herhalen	één keer enkel herhalen knop met de klok mee pijl
+drawn:cinema	Knop voor filmen	bioscoop camera film filmen
+drawn:dim-button	Knop voor lagere helderheid	dimmen helderheid laag
+drawn:bright-button	Knop voor hogere helderheid	helder helderheid knop licht
+drawn:antenna-bars	Mobiel signaal	antenne communicatie mobiel signaal streep streepjes telefoon
+drawn:wireless	Draadloos	computer internet netwerk
+drawn:vibration-mode	Trilstand	communicatie mobiel modus telefoon trillen
+drawn:mobile-phone-off	Telefoon uit	mobiel telefoon uit
+drawn:speaker-low-volume	Speaker	laag volume luidspreker volume zacht
+drawn:speaker-medium-volume	Speaker aan	gemiddeld volume luidspreker speaker volume
+drawn:speaker-high-volume	Speaker luid	hard hoog volume luid luidspreker speaker volume
+drawn:muted-speaker	Speaker uit	dempen geen geluid geluid uit luidspreker mute speaker stil volume
+drawn:bell-with-slash	Doorgestreepte bel	bel dempen geen geen geluid geluid uit niet toegestaan stil stilte
+drawn:loudspeaker	Luidspreker	luid megafoon toespraak toespreken
+drawn:megaphone	Megafoon	communicatie geluid gouden megafoon juichen versterken
+drawn:mens-room	Herentoilet	heren man plee toilet urinoir wc
+drawn:womens-room	Damestoilet	dames plee toilet vrouw wc
+drawn:restroom	Toiletten	plee toilet wc
+drawn:baby-symbol	Babysymbool	baby symbool verschonen
+drawn:wheelchair-symbol	Rolstoelsymbool	handicap rolstoel symbool toegang
+drawn:potable-water	Drinkwater	drink drinkbaar water
+drawn:litter-in-bin-sign	Prullenbaksymbool	afval prullenbak teken vuilnisbak
+drawn:passport-control	Paspoortcontrole	controle paspoort
+drawn:customs	Douane	inpakken
+drawn:baggage-claim	Bagage afhalen	aangekomen bagage ingecheckt inpakken klaar koffer ophalen reis reisje reizen tassen vliegtuig
+drawn:left-luggage	Bagagekluis	achtergelaten bagage kluisje koffer
+drawn:p-button	P-knop	knop P parkeren
+drawn:atm-sign	Pinautomaat	ATM bank contant geautomatiseerd geld pinnen teken
+drawn:water-closet	Wc	toilet wasgelegenheid water
+drawn:place-of-worship	Gebedsruimte	bidden godsdienst plaats religie
+drawn:female-sign	Vrouwelijkheidssymbool	vrouw
+drawn:male-sign	Mannelijkheidssymbool	man
+drawn:transgender-symbol	Transgendersymbool	transgender
+drawn:medical-symbol	Esculaap	medicijnen medisch staf symbool
+drawn:atom-symbol	Atoomsymbool	atheïst atoom symbool
+drawn:latin-cross	Christelijk kruis	christelijk christus kruis Latijns religie
+drawn:orthodox-cross	Russisch kruis	Christelijk kruis orthodox religie
+drawn:star-of-david	Davidster	David Jodendom Jood Joods religie ster
+drawn:menorah	Menora	hannuka jodendom joods kandelaar religie
+drawn:star-and-crescent	Wassende maan en ster	islam moslim ramadan religie ster wassende maan
+drawn:om	Om-symbool	hindoeïsme om religie
+drawn:wheel-of-dharma	Wiel van dharma	Boeddhistisch dharma religie wiel
+drawn:yin-yang	Yin en yang	leven moeilijk religie tao taoist totaal yang yin
+drawn:khanda	Khanda	religie sikh
+drawn:dotted-six-pointed-star	Zespuntige ster	geluk jodendom joods met stip ster zespuntig
+drawn:peace-symbol	Vredessymbool	helend symbool vrede vredig
+drawn:aries	Ram (sterrenbeeld)	Aries dierenriem horoscoop ram
+drawn:taurus	Stier (sterrenbeeld)	dierenriem horoscoop os stier Taurus
+drawn:gemini	Tweelingen (sterrenbeeld)	dierenriem Gemini horoscoop tweelingen
+drawn:cancer	Kreeft (sterrenbeeld)	Cancer dierenriem horoscoop kreeft
+drawn:leo	Leeuw (sterrenbeeld)	dierenriem horoscoop leeuw Leo
+drawn:virgo	Maagd (sterrenbeeld)	dierenriem horoscoop maagd Virgo
+drawn:libra	Weegschaal (sterrenbeeld)	balans dierenriem gerechtigheid horoscoop Libra weegschaal
+drawn:scorpio	Schorpioen (sterrenbeeld)	dierenriem horoscoop schorpioen Scorpio scorpius
+drawn:sagittarius	Boogschutter (sterrenbeeld)	boogschutter dierenriem horoscoop Sagittarius
+drawn:capricorn	Steenbok (sterrenbeeld)	Capricorn dierenriem horoscoop steenbok
+drawn:aquarius	Waterman (sterrenbeeld)	Aquarius dierenriem drager horoscoop water waterman
+drawn:pisces	Vissen (sterrenbeeld)	dierenriem horoscoop Pisces vissen
+drawn:ophiuchus	Slangendrager (sterrenbeeld)	dierenriem drager horoscoop Ophiuchus serpent slang slangendrager
+drawn:heart-suit	Harten	hart kaart kaarten spel
+drawn:spade-suit	Schoppen	kaart kaarten spel
+drawn:club-suit	Klaveren	kaart kaarten klaver spel
+drawn:diamond-suit	Ruiten	kaart kaarten ruit spel vorm
+drawn:broken-heart	Gebroken hart	alleen breken droevig eenzaam emotie gebroken liefdesverdriet verdrietig
+drawn:growing-heart	Groeiend hart	emotie groeiend hart hartslag hou van jou hvj kloppend hart nerveus spannend xoxo
+drawn:beating-heart	Kloppend hart	cardio hart hartslag hou van jou hvj kloppen slaan
+drawn:revolving-hearts	Ronddraaiende harten	draaien draaiende harten emotie hart harten jubileum
+drawn:two-hearts	Twee harten	hart hou van jou hvj jubileum liefde xoxo
+drawn:sparkling-heart	Fonkelend hart	fonkelend glinsterend hart hou van jou hvj spannend sprankelend xoxo
+drawn:heart-with-arrow	Hart met pijl	afspraakje cupido date hart hou van jou hvj liefde pijl pijl door hart romantiek valentijn
+drawn:heart-with-ribbon	Hart met strik	emotie hart hou van jou hvj liefde strik valentijn Valentijn xoxo
+drawn:heart-decoration	Decoratief hart	emotie hart hartdecoratie paars hart wit hart
+drawn:heart-exclamation	Hart als uitroepteken	hart met druppel eronder interpunctie leesteken punctuatie teken uitroep uitroepteken uitroepteken met hart
+drawn:heart-on-fire	Hart in vuur en vlam	branden hart heilig hart liefde lust
+drawn:mending-heart	Helend hart	gezond gezonder helend herstellen herstellend verbeterend
+drawn:love-letter	Liefdesbrief	brief brief met hart hart liefde post romantiek valentijn
+drawn:kiss-mark	Lipafdruk	afdruk daten emotie kus kusafdruk liefde lippen romantiek sexy zoen
+drawn:heavy-dollar-sign	Vetgedrukt dollarteken	betalen dikgedrukt dollarteken dollar dollarteken geld munteenheid valuta
+drawn:hundred-points	Maximumscore	100 100 punten beste cijfer fantastisch foutloos getal geweldig score top zeker
+drawn:anger-symbol	Woedesymbool	boos cartoonesk kwaad ontdaan strip symbool teken woede
+drawn:collision	Botsing	boem bom botsen ontploffen strip
+drawn:dizzy	Duizelig	cartoonesk ster strip vallende ster
+drawn:zzz	Slaapsymbool	cartoonesk goedenacht moe rust saai slaap slaapwel slapen slaperig strip vermoeid zzz
+drawn:sweat-droplets	Zweetdruppels	druppels spetteren sporten strip water work-out zweet
+drawn:dashing-away	Wegrennen	cartoonesk moet gaan rennen rook scheet strip vertrokken weg wind
+drawn:hole	Gat	hole
+drawn:speech-balloon	Spraakballon	aan het typen ballon cartoonesk dialoog spraak strip tekstballon tekstballon met puntjes
+drawn:left-speech-bubble	Spraakballon naar links	dialoog spraak zwarte spraakballon
+drawn:right-anger-bubble	Boze spraakballon naar rechts	ballon kwaad tekstballon boos woede woedeballon woedeballon naar rechts
+drawn:thought-balloon	Gedachteballon	ballon besef cartoonesk dagdromen denkballon denkwolkje gedachten gedachtenballon strip uitvinden uitvinding
+drawn:eye-in-speech-bubble	Spraakballon met oog	ballon bubbel getuige oog spraak
+drawn:musical-note	Muzieknoot	achtste noten muziek noot
+drawn:musical-notes	Muzieknoten	achtste noten geluid muziek noot noten
+drawn:high-voltage	Hoog voltage	bliksem donderslag elektriciteit elektrisch gevaar schok spanning voltage
+drawn:sparkles	Sterretjes	* glinsteren glinsterende sterren ster
+drawn:sparkle	Sprankeling	*
+drawn:eight-spoked-asterisk	Achtpuntige asterisk	* achtpuntig asterisk
+drawn:eight-pointed-star	Achtpuntige ster	* achtpuntige ster
+drawn:trident-emblem	Drietand-symbool	anker drietand embleem gereedschap poseidon schip
+drawn:fleur-de-lis	Fleur de lis	fleur-de-lis ridders
+drawn:name-badge	Naamkaartje	badge kaartje naam
+drawn:part-alternation-mark	Rolwisselingsmarkering	markering rolwisseling teken
+drawn:curly-loop	Gekrulde lus	gedraaid lus
+drawn:double-curly-loop	Dubbele gekrulde lus	dubbel krul krullend lus
+drawn:wavy-dash	Golvend streepje	golvend interpunctie streepje
+drawn:diamond-with-a-dot	Ruitvorm met stip erin	diamant geometrisch stip strip
+drawn:triangular-flag	Driehoekige vlag	golf locatie puntvlag vlag
+drawn:black-flag	Zwarte vlag	vlag wapperend zwart
+drawn:white-flag	Witte vlag	vlag wapperend wit
+drawn:chequered-flag	Geblokte vlag	finish Formule 1 geblokt racen sport vlag
+drawn:crossed-flags	Gekruiste vlaggen	feest gekruist japans kruis
+drawn:pirate-flag	Piratenvlag	Jolly Roger piraat plunderen schat
+drawn:trophy	Trofee	beker gewonnen kampioen overwinning prijs winnaar
+drawn:military-medal	Militaire medaille	medaille militair onderscheiding viering
+drawn:sports-medal	Sportmedaille	eerste eerste plaats gewonnen medaille medaille 1e plaats medaille met ster winnaar
+drawn:1st-place-medal	Medaille 1e plaats	eerste gewonnen goud gouden medaille winnaar
+drawn:2nd-place-medal	Medaille 2e plaats	medaille tweede tweede plaats zilver
+drawn:3rd-place-medal	Medaille 3e plaats	brons bronzen derde derde plaats medaille
+drawn:thumbs-up	Duim omhoog	+1 duim goed hand ja leuk omhoog
+drawn:thumbs-down	Duim omlaag	-1 duim fout hand lichaam niet goed niet leuk omlaag slecht stom
+drawn:victory-hand	Winnende hand	hand peace twee vingers v vredesteken
+drawn:ok-hand	OK-handgebaar	fantastisch geweldig goed hand oké prima top vingers
+drawn:raised-hand	Opgeheven hand	5 hand hoog opgeheven stop vijf
+drawn:backhand-index-pointing-left	Achterkant van hand met naar links wijzende wijsvinger	achterkant hand links vinger wijs wijsvinger wijzen
+drawn:backhand-index-pointing-up	Achterkant van hand met omhoog wijzende wijsvinger	achterkant hand omhoog vinger wijs wijsvinger wijzen
+drawn:backhand-index-pointing-down	Achterkant van hand met omlaag wijzende wijsvinger	achterkant hand omlaag vinger wijs wijsvinger wijzen
+drawn:index-pointing-at-the-viewer	Wijsvinger die naar de kijker wijst	aanwijzen hand jij vinger wijzen
+drawn:skull	Schedel	dood doodshoofd gezicht monster skelet sprookje
+drawn:skull-and-crossbones	Doodshoofd met gekruiste beenderen	bot dood doodshoofd gekruiste botten gezicht monster schedel
+drawn:ghost	Spook	boe fantasie geest gezicht halloween monster spook met tong uit mond sprookje uitgestoken tong wezen
+drawn:alien	Buitenaards wezen	alien buitenaards fantasie gezicht monster ruimte sprookje ufo wezen
+drawn:robot	Robot	gezicht monster
+drawn:slightly-smiling-face	Enigszins lachend gezicht	blij enigszins gezicht glimlachen lach
+drawn:grinning-face	Grijnzend gezicht	blij fijn gezicht glimlachen grijns grijnzend lach lachen leuk tanden vrolijk
+drawn:winking-face	Knipogend gezicht	flirten gezicht hartenbreker knipogen knipoog knipoogt plagerij sexy zwoel
+drawn:neutral-face	Neutraal gezicht	geen commentaar gezicht jaloers neutraal niet leuk ongemakkelijk pokerface pokergezicht uitdrukkingsloos uitgestreken
+drawn:slightly-frowning-face	Licht fronsend gezicht	fronsen fronsend gezicht licht verdrietig
+drawn:crying-face	Huilend gezicht	bedroefd gevoelens gezicht huilen smiley traan triest
+drawn:face-with-tears-of-joy	Gezicht met tranen van vreugde	blij gevoelens gezicht grappig haha hehe hilarisch huilen lachen lmao lol rofl roflmao traan vreugde
+drawn:smiling-face-with-heart-eyes	Lachend gezicht met hartvormige ogen	gevoelens gezicht hartjes hartjesogen kussen lach liefde oog romantiek schatje
+drawn:smiling-face-with-sunglasses	Lachend gezicht met zonnebril	bril chillen cool gaaf geweldig gezicht glimlach ontspannen stijl stoer strand zonnebril
+drawn:thinking-face	Nadenkend gezicht	afvragen denken gezicht hmm kin nadenken nadenkend overwegen
+drawn:astonished-face	Verbaasd gezicht	geschokt gezicht kosten nee omg totaal verbaasd
+drawn:sleeping-face	Slapend gezicht	bedtijd dutje gapen gezicht moe slaap slaap lekker slapen smiley vermoeid welterusten zzz
+drawn:angry-face	Boos gezicht	boos fronsen gefrustreerd gezicht kwaad smiley woedend
+drawn:school	School	gebouw
+drawn:open-book	Geopend boek	boek geopend open
+drawn:closed-book	Gesloten boek	bibliotheek boek educatie gesloten lezen onderwijs
+drawn:books	Boeken	boek educatie kennis lezen onderwijs opleiding school
+drawn:notebook	Schrift	notitieboek
+drawn:notebook-with-decorative-cover	Versierd schrift	boek decoratief notitieboekje omslag opleiding school schrijven versierd
+drawn:ledger	Grootboek	map notitieboek ringband schrift
+drawn:bookmark	Bladwijzer	markering
+drawn:bookmark-tabs	Bladwijzertabs	bladwijzer bladwijzers markering tabbladen tabs
+drawn:scroll	Rol	papier papierrol perkament perkamentpapier
+drawn:page-facing-up	Pagina met bovenzijde omhoog	bladzijde document pagina
+drawn:page-with-curl	Omkrullende pagina	bladzijde document half opgerold papier krul pagina pagina met krul papier
+drawn:spiral-notepad	Schrijfblok met spiraal	notitie notitieblok schrijfblok spiraal
+drawn:memo	Memo	aantekeningen opmerkingen papier potlood
+drawn:pencil	Potlood	
+drawn:crayon	Krijtje	krijt rood krijtje
+drawn:pen	Pen	ballpoint balpen
+drawn:fountain-pen	Vulpen	pen
+drawn:black-nib	Kroontjespen met zwarte punt	pen punt vulpen
+drawn:paintbrush	Kwast	penseel schilderen schilderkwast verven
+drawn:writing-hand	Schrijvende hand	hand schrijf schrijven
+drawn:straight-ruler	Liniaal	meetinstrument meten rechte lijn wiskunde
+drawn:triangular-ruler	Geodriehoek	driehoek geo liniaal meetinstrument meten wiskunde
+drawn:paperclip	Paperclip	clip
+drawn:linked-paperclips	Twee paperclips aan elkaar	aan elkaar paperclip paperclips vastgemaakt
+drawn:pushpin	Punaise	speld
+drawn:round-pushpin	Ronde speld	kaart kopspeld locatie speld
+drawn:clipboard	Klembord	notities to-dolijst
+drawn:abacus	Abacus	berekenen optellen rekenen rekenmachine tellen telraam
+drawn:input-numbers	Cijfers	1234 invoeren
+drawn:input-latin-letters	Latijns alfabet	abc alfabet invoeren Latijns letters
+drawn:input-latin-uppercase	Hoofdletters	ABCD invoeren Latijns letters
+drawn:input-latin-lowercase	Kleine letters	abcd invoeren Latijns letters
+drawn:input-symbols	Symbolen	& % ♪ 〒 invoeren
+drawn:globe-showing-americas	Wereldbol met Noord- en Zuid-Amerika	aarde amerika Noord- en Zuid-Amerika wereld wereldbol
+drawn:globe-showing-europe-africa	Wereldbol met Europa-Afrika	aarde afrika Afrika europa Europa wereld wereldbol
+drawn:globe-showing-asia-australia	Wereldbol met Azië-Australië	aarde australië Australië azië Azië wereld wereldbol
+drawn:world-map	Wereldkaart	kaart wereld
+drawn:compass	Kompas	magnetisch navigatie oriëntatielopen oriënteringslopen richting
+drawn:microscope	Microscoop	experiment gereedschap instrument laboratorium onderzoek wetenschap
+drawn:telescope	Telescoop	buitenaards leven gereedschap heelal instrument sterrenkijker wetenschap
+drawn:test-tube	Reageerbuis	chemicus experiment lab laboratorium scheikunde scheikundige wetenschap
+drawn:alembic	Distilleerkolf	gereedschap scheikunde
+drawn:dna	DNA	biologe bioloog dna evolutie gen genetica genetisch leven
+drawn:artist-palette	Schilderspalet	creatief kleurrijk kunst kunstzinnig museum palet schilderen schilderij
+drawn:musical-score	Notenschift	g-sleutel muziek partituur
+drawn:performing-arts	Toneelkunsten	kunst masker maskers optreden theater toneel toneelkunst treurspel
+drawn:classical-building	Klassiek gebouw	gebouw historisch gebouw klassiek klassieke oudheid renaissance rome zuilen
+drawn:brain	Brein	hersenen intelligent slim
+drawn:puzzle-piece	Puzzelstukje	aanwijzing gekoppeld legpuzzel passen passend puzzel schakel stukje
+drawn:game-die	Dobbelsteen	dobbelen dobbelstenen spel yahtzee
+drawn:student	Student	scholier
+drawn:teacher	Docent	leraar professor
+drawn:bus	Bus	schoolbus vervoermiddel voertuig
+drawn:calendar	Kalender	datum
+drawn:framed-picture	Lijst met afbeelding	afbeelding kunst lijst museum schilderij
+drawn:artist	Kunstenaar	palet
+drawn:musical-keyboard	Piano	instrument keyboard muziek muziekinstrument
+drawn:guitar	Gitaar	instrument muziek muziekinstrument strat stratocaster
+drawn:violin	Viool	instrument muziek muziekinstrument stradivarius
+drawn:banjo	Banjo	besnaard instrument muziek snaarinstrument spelen
+drawn:saxophone	Saxofoon	instrument muziek muziekinstrument sax
+drawn:trumpet	Trompet	instrument muziek muziekinstrument
+drawn:postal-horn	Posthoorn	blaasinstrument hoorn jachthoorn post
+drawn:accordion	Accordeon	bandoneon concertina instrument muziek trek trekzak
+drawn:flute	Fluit	blokfluit dwarsfluit houtblazer muziek pijperfluit
+drawn:drum	Trommel	drummen drums drumsticks muziek muziekinstrument trommelen trommelstokken
+drawn:long-drum	Hoge trom	beat conga hoog instrument ritme trom
+drawn:maracas	Sambaballen	instrument muziek percussie ratelen schudden
+drawn:microphone	Microfoon	geluid karaoke muziek zingen
+drawn:studio-microphone	Studiomicrofoon	microfoon muziek studio
+drawn:headphone	Hoofdtelefoon	geluid koptelefoon oordopje
+drawn:singer	Zanger	acteur entertainer rock ster
+drawn:level-slider	Schuifregelaar	muziek niveau schuifje volumeregelaar
+drawn:control-knobs	Controleknoppen	bediening knoppen muziek
+drawn:clapper-board	Klapbord	actie entertainment film filmklapper filmset klapper opnames
+drawn:film-frames	Filmframes	bioscoop film filmrol films frames
+drawn:ticket	Ticket	entree entreekaartje kaartje toegang toegangskaartje
+drawn:admission-tickets	Entreekaartjes	entree kaartje toegang toegangskaartje
+drawn:woman-dancing	Dansende vrouw	dansen dansende vrouw met rode jurk danseres elegant feest flamenco persoon salsa tango vrouw
+drawn:circus-tent	Circustent	circus tent
+drawn:carousel-horse	Draaimolenpaard	carrousel draaimolen kermis paard pretpark
+drawn:statue-of-liberty	Vrijheidsbeeld	beeld new york nyc vrijheid
+drawn:satellite-antenna	Satellietschotel	antenne communicatie satelliet schotel
+drawn:satellite	Satelliet	ruimte ruimtevaart
+drawn:rocket	Raket	lancering ruimte ruimtereis vervoermiddel voertuig
+drawn:flying-saucer	Vliegende schotel	aliens buitenaards buitenaardse wezens science fiction ufo UFO vervoermiddel voertuig
+drawn:astronaut	Astronaut	raket
+drawn:ringed-planet	Planeet met ringen	heelal planeet ringen ruimte Saturnus zonnestelsel zwaarmoedig
+drawn:milky-way	Melkweg	ruimte
+drawn:globe-with-meridians	Wereldbol met meridianen	aarde internet meridianen wereld wereldbol www
+drawn:petri-dish	Petrischaal	bacterie bacteriën biologe biologie bioloog cultuur kweek lab laboratorium
+drawn:thermometer	Thermometer	koorts weer
+drawn:stethoscope	Stethoscoop	arts dokter geneeskunde hart medicijnen ziekenhuis
+drawn:syringe	Injectiespuit	dokter gereedschap griep injectie medicijn naald spuit vaccinatie ziek
+drawn:pill	Pil	dokter geneeskunde medicatie medicijn vitamine ziek
+drawn:drop-of-blood	Bloeddruppel	bloed bloeden donatie druppel medicijnen menstruatie verwonding
+drawn:adhesive-bandage	Pleister	bloed pijn snee verband wond ziekenhuis
+drawn:crutch	Kruk	gewond handicap lopen mobiliteitshulp stok wandelstok
+drawn:x-ray	Röntgenfoto	borstkas botten dokter medisch ribben skelet ziek ziekenhuis
+drawn:anatomical-heart	Hart	anatomisch cardiologie echt hartslag orgaan polsslag rood
+drawn:lungs	Longen	adem ademhaling inademen lichaam lucht orgaan uitademen zuurstof
+drawn:tooth	Tand	parelmoer tandarts tanden wit
+drawn:bone	Bot	botten hond skelet vorkbeen
+drawn:eye	Oog	één oog lichaam pupil
+drawn:ear	Oor	geluid horen lichaam luisteren
+drawn:nose	Neus	geur lichaam ruiken stinkt
+drawn:scientist	Wetenschapper	bioloog ingenieur natuurkundige scheikundige
+drawn:health-worker	Gezondheidsmedewerker	dokter gezondheidszorg therapeut verpleegster
+drawn:gear	Tandwiel	gereedschap instellingen radertje tandrad
+drawn:balance-scale	Weegschaal	balans dierenriem gerechtigheid gewichten horoscoop Libra recht sterrenbeeld weegschaal in balans
+drawn:bust-in-silhouette	Silhouet van persoon	buste mysterieus schaduw silhouet
+drawn:busts-in-silhouette	Silhouet van twee personen	bff buste bustes in silhouet schaduw silhouet vrienden
+drawn:speaking-head	Silhouet van sprekend hoofd	gezicht hoofd silhouet spreek spreken
+drawn:baby	Baby	jong kindje pasgeboren persoon
+drawn:child	Kind	heldere ogen jong jonger kleinkind
+drawn:boy	Jongen	jong kind persoon
+drawn:girl	Meisje	dochter enthousiast jong maagd persoon staartjes sterrenbeeld
+drawn:person	Volwassene	persoon
+drawn:man	Man	volwassen vriend
+drawn:woman	Vrouw	dame volwassene
+drawn:person-beard	Persoon: baard	baard bebaard persoon persoon met baard
+drawn:older-person	Oudere persoon	bejaard genderneutraal niet nader omschreven geslacht oud ouder persoon oudere volwassene persoon volwassene
+drawn:old-man	Oude man	grootvader kaal man opa oud ouder volwassen wijs
+drawn:old-woman	Oude vrouw	dame grootmoeder oma oud ouder volwassene vrouw wijs
+drawn:person-standing	Staande persoon	persoon staan staand
+drawn:person-walking	Voetganger	lopen persoon slenteren stappen struien wandelaar wandelen
+drawn:person-running	Hardloper	hardlopen hollen joggen man marathon persoon rennen snel sport
+drawn:person-in-manual-wheelchair	Persoon in rolstoel	rolstoel toegankelijkheid
+drawn:person-with-white-cane	Persoon met taststok	blind toegankelijkheid
+drawn:people-hugging	Personen in een omhelzing	bedankt dag hallo knuffel knuffelen liefde omhelzing persoon vriendschap
+drawn:handshake	Handdruk	deal hand overeenkomst schudden vergadering
+drawn:pregnant-woman	Zwangere vrouw	vrouw zwanger
+drawn:person-feeding-baby	Persoon die een baby voedt	baby borstvoeding oppas ouder pasgeboren voeden voeding
+drawn:person-raising-hand	Persoon met opgeheven hand	antwoord blij gebaar hand ik weet het omhoog persoon vraag vrouw die hand opsteekt
+drawn:person-shrugging	Persoon die schouders ophaalt	gebaar idk ik weet het niet misschien onverschilligheid onwetend onwetendheid schouderophalen twijfel
+drawn:person-in-lotus-position	Persoon in lotushouding	benen gekruist kleermakerszit meditatie ontspannen relax yoga zen
+drawn:footprints	Voetafdrukken	afdruk blote voeten kleding lopen onderweg voetafdruk
+drawn:judge	Rechter	recht weegschaal
+drawn:farmer	Boer	tuinder veehouder
+drawn:cook	Kok	chef-kok
+drawn:mechanic	Monteur	elektricien handelsman loodgieter
+drawn:factory-worker	Fabrieksarbeider	arbeider fabriek industrieel lopende band
+drawn:office-worker	Kantoormedewerker	architect bedrijf manager
+drawn:technologist	Technoloog	ontwikkelaar programmeur techneut uitvinder
+drawn:pilot	Piloot	vliegtuig
+drawn:firefighter	Brandweerman	brandweerwagen
+drawn:police-officer	Politieagent	agent arresteren beroep boete misdaad persoon politie politieman werk
+drawn:detective	Detective	speurder spion
+drawn:guard	Wachter	bewaker buckingham palace londen
+drawn:construction-worker	Bouwvakker	bouw helm klusser man persoon renovatie renoveren werk
+drawn:ninja	Ninja	geheim japan krijger persoon samurai sluipmoordenaar vechten verborgen zwaard
+drawn:person-with-crown	Persoon met kroon	edele heerser iemand van koninklijken bloede keizer koning koninklijk persoon regaal
+drawn:person-superhero	Superheld	goed held superkracht
+drawn:person-mage	Magiër	fantasie heks magie spreuk sprookje tovenaar tovenares
+drawn:santa-claus	Kerstman	fantasie feestdag kerst Kerstmis viering vrolijk
+drawn:waving-hand	Zwaaiende hand	ben je er doei groet groeten hallo hand is daar iemand moet gaan spreek je later tot later tot ziens ttyl zwaai zwaaien
+drawn:clapping-hands	Klappende handen	applaudiseren applaus bidden dankjewel gefeliciteerd goed gedaan goedkeuring hand hoera klappen
+drawn:raising-hands	Juichend omhooggestoken handen	feest gebaar hand handen hoera lof omhoog omhooggestoken
+drawn:heart-hands	Handen in de vorm van een hart	<3 handen hart hou jou
+drawn:open-hands	Open handen	hand handen jazz hands open
+drawn:folded-hands	Gevouwen handen	alsjeblieft bedankt bidden buigen dank gebaar gebed geef me de vijf gevouwen gezegend hand handen tegen elkaar high five smeken vragen
+drawn:flexed-biceps	Spierballen	aanspannen arm biceps bodybuilder flex gewichtheffen spannen spier spierbal sportschool sterk strip
+drawn:foot	Voet	enkel schop schoppen stampen trap
+drawn:eyes	Ogen	gezicht kijken omg ondeugend oog staren
+drawn:mouth	Mond	kus lippen open mond roze lippen zoen
+drawn:house	Huis	gebouw settelen thuis villa voorstad vrijstaande woning
+drawn:house-with-garden	Huis met tuin	gebouw huis huisje boompje beestje settelen thuis tuin voorstad vrijstaande woning
+drawn:houses	Huizen	buurt huis
+drawn:derelict-house	Vervallen huis	bouwval gebouw huis vervallen
+drawn:hut	Hut	huis joert onderdak ronde hut strand woning
+drawn:office-building	Kantoorgebouw	gebouw kantoorbaan werk
+drawn:department-store	Warenhuis	gebouw winkel winkelen
+drawn:convenience-store	Supermarkt	boodschappen gebouw winkel
+drawn:factory	Fabriek	gebouw
+drawn:hospital	Ziekenhuis	dokter gebouw medicijnen
+drawn:bank	Bank	gebouw
+drawn:hotel	Hotel	gebouw
+drawn:post-office	Postkantoor	europees Europees gebouw post
+drawn:stadium	Stadion	amfitheater
+drawn:building-construction	Woningbouw	bouw bouwen haven hijskraan
+drawn:church	Kerk	christelijk geloof kapel kruis religie
+drawn:mosque	Moskee	geloof islam moslim religie
+drawn:synagogue	Synagoge	geloof jodendom jood joods religie tempel
+drawn:hindu-temple	Hindoetempel	gebouw geloof goden hindoe India religie tempel
+drawn:shinto-shrine	Shinto-tempel	geloof japans poort religie shinto tempel torii
+drawn:kaaba	Kaäba	bedevaart geloof islam mekka moslim religie
+drawn:wedding	Bruiloft	huwelijk kapel romantiek trouwkapel
+drawn:castle	Kasteel	europees gebouw middeleeuwen
+drawn:japanese-castle	Japans kasteel	gebouw Japans kasteel
+drawn:tokyo-tower	Tokio-toren	tokio Tokio tokiotoren toren
+drawn:fountain	Fontein	
+drawn:tent	Tent	kamperen
+drawn:camping	Kamperen	camping tent
+drawn:ferris-wheel	Reuzenrad	kermis pretpark rad
+drawn:roller-coaster	Achtbaan	baan pretpark
+drawn:playground-slide	Glijbaan	glijden kind kinderen speeltuin spelen
+drawn:cityscape	Stadsgezicht	flatgebouwen gebouw metropool miljoenenstad stad
+drawn:cityscape-at-dusk	Stad bij schemering	avond gebouw landschap metropool miljoenenstad schemer stad zonsondergang
+drawn:night-with-stars	Sterrenhemel	metropool miljoenenstad nacht stad bij nacht sterren
+drawn:bridge-at-night	Brug bij nacht	avond brug nacht nachtelijke brug
+drawn:foggy	Mistig	mist
+drawn:sunrise	Zonsopgang	ochtend zon
+drawn:sunrise-over-mountains	Zonsopgang in de bergen	berg bergen ochtend zon zonsopgang
+drawn:sunset	Zonsondergang	flatgebouwen gebouw metropool miljoenenstad schemer zon
+drawn:beach-with-umbrella	Strand met parasol	parasol strand
+drawn:desert	Woestijn	
+drawn:desert-island	Onbewoond eiland	eiland onbewoond
+drawn:national-park	Nationaal park	natuurgebied park
+drawn:mount-fuji	Berg Fuji	berg fuji Fuji natuur vulkaan
+drawn:hot-springs	Warmwaterbronnen	bronnen stomend warm
+drawn:motorway	Snelweg	autosnelweg weg
+drawn:railway-track	Treinspoor	spoor trein
+drawn:station	Treinstation	spoor station trein vervoermiddel voertuig
+drawn:map-of-japan	Kaart van Japan	japan Japan kaart kaart van japan
+drawn:soccer-ball	Voetbal	bal futsal messi ronaldo sport
+drawn:basketball	Basketbal	bal basket sport
+drawn:american-football	American football	amerikaans bal football sport super bowl
+drawn:baseball	Honkbal	bal sport
+drawn:softball	Softbal	bal handschoen onderarm onderhands sport werpen
+drawn:volleyball	Volleybal	bal wedstrijd
+drawn:rugby-football	Rugby	bal football sport voetbal
+drawn:tennis	Tennis	bal sport tennisbal tennisracket
+drawn:badminton	Badminton	badmintonracket en shuttle pluimbal racket shuttle sport wedstrijd
+drawn:ping-pong	Pingpong	bal bat batje sport tafeltennis wedstrijd
+drawn:lacrosse	Lacrosse	bal doel sport stick
+drawn:cricket-game	Cricket	bal bat cricketbat cricketbat en bal slaghout sport wedstrijd
+drawn:field-hockey	Hockey	bal hockeystick hockeystick en bal sport stick veld wedstrijd
+drawn:ice-hockey	Ijshockeystick en puck	ijs ijshockey puck sport stick wedstrijd
+drawn:curling-stone	Curlingsteen	curling kei spel sport steen
+drawn:bowling	Bowlen	bal spel sport strike
+drawn:pool-8-ball	Biljart	8 8 ball 8-ball acht bal pool spel
+drawn:flying-disc	Frisbee	schijf ultiem ultimate vliegende schotel werpschotel
+drawn:boxing-glove	Bokshandschoen	boksen handschoen sport
+drawn:goal-net	Doelnet	doel goal net sport
+drawn:flag-in-hole	Vlag in hole	golf hole sport
+drawn:bullseye	Directe treffer	bull’s eye bullseye darts doelwit in de roos spel sport treffer voltreffer
+drawn:fishing-pole	Vishengel	hengel sport vis
+drawn:diving-mask	Duikbril	duiken duikmasker onder water scuba scubaduiken snorkelen vis zee
+drawn:ice-skate	Schaats	ijs kunstschaatsen schaatsen sport witte schaats
+drawn:roller-skate	Rolschaats	hobby rollerskate rollerskates rolschaatsen schaats skaten sport sporten
+drawn:skateboard	Skateboard	board deck skate skaten skater wielen
+drawn:skis	Ski’s	laars en skis ski skiën skis skischoen sneeuw sport wintersport
+drawn:sled	Slee	rodelen roetsjen slede sleeën sleetje sneeuw
+drawn:kite	Vlieger	buiten opstijgen spelen vliegen zweven
+drawn:person-biking	Fietsende persoon	fiets fietsen fietser persoon sport wielrennen
+drawn:person-mountain-biking	Persoon op mountainbike	berg fiets fietsen fietser mountainbiken persoon sport
+drawn:person-swimming	Zwemmende persoon	freestyle persoon sport triatlon zwemmen zwemmer
+drawn:person-surfing	Surfer	golf golven oceaan sport strand surfen surfende persoon zee
+drawn:person-rowing-boat	Persoon in roeiboot	boot meer persoon in boot roeiboot roeien roeiende persoon roeispaan sport
+drawn:person-playing-water-polo	Persoon die waterpolo speelt	persoon polo spelen sport water waterpolo zwemmen
+drawn:person-lifting-weights	Gewichtheffer	bodybuilder gewicht heffer krachtsport krachttraining sport sportschool sterk trainen work-out
+drawn:person-climbing	Klimmende persoon	alpinisme berg bergbeklimmen bergbeklimmer klimmen klimmer sport
+drawn:person-golfing	Golfer	bal birdie golf golfbaan golfbal green persoon die golf speelt pga sport
+drawn:person-fencing	Schermer	degen persoon schermen
+drawn:person-wrestling	Personen die worstelen	duel olympische spelen sport toernooi worstelaar worstelen
+drawn:person-cartwheeling	Persoon die een radslag doet	blij buiten gymnastiek olympische spelen persoon radslag sport turnen
+drawn:person-bouncing-ball	Basketbalspeler	bal basketbal basketballer dribbelen NBA persoon met bal sport vrije worp
+drawn:person-playing-handball	Persoon die handbal speelt	bal gooien handbal sport springen worp
+drawn:person-juggling	Persoon die jongleert	balanceren balans beheren hanteren jongleren multitasken nummer persoon vaardigheid
+drawn:horse-racing	Jockey op renpaard	jockey paard paardrijden racen renpaard sport
+drawn:skier	Skiër	ski sneeuw
+drawn:snowboarder	Snowboarder	ski sneeuw snowboard sport
+drawn:man-dancing	Dansende man	dansen disco feest festival flamenco man persoon salsa tango
+drawn:canoe	Kano	boot kajak vaartuig vervoermiddel
+drawn:sailboat	Zeilboot	boot jacht jachthaven vaartuig vervoermiddel zee
+drawn:parachute	Parachute	activiteit deltavliegen hanggliden parachutespringen parasailen skydiven
+drawn:video-game	Videogame	controller game gamecontroller playstation spel videospel xbox
+drawn:joystick	Joystick	game videogame videospel
+drawn:slot-machine	Fruitautomaat	casino eenarmige bandiet gokkast gokken spel
+drawn:chess-pawn	Pion	schaken slachtoffer waardeloos
+drawn:joker	Jokerkaart	joker kaart kaarten spel spelen
+drawn:mahjong-red-dragon	Mahjong rode draak	mahjong rode draak rood spel stenen
+drawn:flower-playing-cards	Speelkaarten	bloem bloemenkaart bloemspeelkaarten hanafuda japans kaart kaartspel spel spelen
+drawn:yo-yo	Jojo	fluctueren kinderen op en neer speelgoed spelen
+drawn:water-pistol	Waterpistool	gereedschap pistool revolver vuurwapen wapen water
+drawn:mirror-ball	Spiegelbal	dans dansen disco discobal feest glitter
+drawn:piata	Piñata	cinco de mayo feest Mexicaans Mexico snoep snoepgoed vieren viering
+drawn:party-popper	Feestknaller	confetti feest hoera jarig knaller partypopper verjaardag viering
+drawn:confetti-ball	Confettibal	bal confetti feest hoera jarig verjaardag viering
+drawn:fireworks	Vuurwerk	feest jaarwisseling knal oud en nieuw oudejaarsavond vermaak viering
+drawn:sparkler	Sterretje	afsteken feest jaarwisseling knal oud en nieuw oudejaarsavond viering vuurwerk vuurwerksterretje
+drawn:firecracker	Rotje	boem dynamiet explosief licht ontploffing vonk vuur vuurwerk
+drawn:christmas-tree	Kerstboom	boom feest kerstmis Kerstmis viering
+drawn:jack-o-lantern	Halloweenlantaarn	feest halloween lampion lantaarn pompoen pompoenlantaarn sint maarten
+drawn:pine-decoration	Dennenboomversiering	bamboe den dennentakdecoratie feest japans plant
+drawn:tanabata-tree	Tanabataboom	boom boom met papierlinten feest japans papierlinten tanabata
+drawn:carp-streamer	Karperslinger	feest karper karpers karperwimpel slinger wimpel
+drawn:japanese-dolls	Japanse poppen	feest festival japans japanse poppen pop poppen viering
+drawn:wind-chime	Windorgel	bel feest wind windklokkenspel
+drawn:moon-viewing-ceremony	Maanobservatieceremonie	ceremonie feest maan maanceremonie viering
+drawn:red-envelope	Rode envelop	cadeau geld geluk geschenk hóngbāo lai see rode enveloppe voorspoed
+drawn:reminder-ribbon	Bewustzijnslintje	herinnering herinneringslintje lintje viering
+drawn:automobile	Auto	automobiel rijden vervoermiddel voertuig
+drawn:oncoming-automobile	Naderende auto	auto automobiel naderend tegemoetkomende auto vervoermiddel voertuig
+drawn:sport-utility-vehicle	SUV	auto kampeerauto recreatie rijden suv vervoermiddel voertuig
+drawn:pickup-truck	Pick-up	auto bestelbak laadbak laadbakwagen transport truck vervoer vracht wagen
+drawn:taxi	Taxi	taxichauffeur uber vervoermiddel voertuig
+drawn:oncoming-taxi	Naderende taxi	auto’s geel naderend rijden roepen taxi
+drawn:police-car	Politieauto	auto hulpdienst politie politiewagen vervoermiddel voertuig
+drawn:oncoming-police-car	Naderende politieauto	auto hulpdienst naderend politie tegemoetkomende politiewagen vervoermiddel voertuig
+drawn:ambulance	Ambulance	hulpdienst spoed vervoermiddel voertuig
+drawn:fire-engine	Brandweerauto	auto brand hulpdienst spoed vervoermiddel voertuig
+drawn:oncoming-bus	Naderende bus	bus naderend tegemoetkomende bus vervoermiddel voertuig
+drawn:trolleybus	Trolleybus	bus tram trolley vervoermiddel voertuig
+drawn:minibus	Minibus	bus vervoermiddel voertuig
+drawn:delivery-truck	Bestelbus	bestelwagen bezorging bus levering pakketdienst truck vervoermiddel voertuig
+drawn:articulated-lorry	Vrachtwagen	truck vervoermiddel voertuig vrachtauto vrachtwagen met oplegger
+drawn:tractor	Tractor	trekker vervoermiddel voertuig
+drawn:racing-car	Raceauto	auto formule 1 racen racewagen vervoermiddel voertuig vroem
+drawn:motorcycle	Motor	racen vervoermiddel voertuig
+drawn:motor-scooter	Scooter	brommer motor vervoermiddel voertuig
+drawn:auto-rickshaw	Riksja	auto Azië Thailand tuktuk vervoer wagen
+drawn:bicycle	Fiets	fietsen rijwiel spinning vervoermiddel voertuig
+drawn:kick-scooter	Step	autoped steppen vervoermiddel voertuig
+drawn:manual-wheelchair	Rolstoel	duwen toegankelijkheid zitten
+drawn:motorized-wheelchair	Elektrische rolstoel	rijden toegankelijkheid wiel
+drawn:locomotive	Locomotief	reizen spoor spoorweg stoom stoomtrein trein vervoermiddel voertuig
+drawn:railway-car	Treinwagon	elektrisch spoor tram trein trolleybus vervoermiddel voertuig wagon
+drawn:high-speed-train	Hogesnelheidstrein	hsl shinkansen snelheid spoor trein ultrasnel vervoermiddel voertuig
+drawn:bullet-train	Hogesnelheidstrein met kogelneus	hoge snelheid kogeltrein neus reizen shinkansen snelheid spoorweg trein
+drawn:train	Trein	aankomst spoor vertrek vervoermiddel voertuig
+drawn:metro	Metro	ondergrondse vervoermiddel voertuig
+drawn:light-rail	Lightrail	monorail spoor vervoermiddel voertuig
+drawn:tram	Tram	trolleybus vervoermiddel voertuig
+drawn:tram-car	Tramwagon	tram trolleybus vervoermiddel voertuig wagon
+drawn:monorail	Monorail	vervoermiddel voertuig
+drawn:mountain-railway	Bergspoor	berg spoor vervoermiddel voertuig wagon
+drawn:suspension-railway	Zweeftrein	hangend spoor spoor vervoermiddel voertuig zwevend
+drawn:mountain-cableway	Bergkabelbaan	berg gondel kabel skilift vervoermiddel voertuig
+drawn:aerial-tramway	Kabelbaan	baan gondel kabel transportbaan vervoermiddel voertuig
+drawn:airplane	Vliegtuig	luchtvaartuig reizen vervoermiddel vliegen vliegmachine
+drawn:small-airplane	Vliegtuigje	jet klein vliegtuig luchtvaartuig vervoermiddel vliegmachine vliegtuig
+drawn:airplane-departure	Vertrek van vliegtuig	inchecken opstijgen vertrek vertrekken vervoermiddel vliegmachine vliegtuig voertuig
+drawn:airplane-arrival	Aankomst van vliegtuig	aankomen aankomst landen landing vervoermiddel vliegmachine vliegtuig voertuig
+drawn:helicopter	Helikopter	roflcopter roflkopter vervoermiddel voertuig
+drawn:speedboat	Speedboot	boot jacht luxe miljonair reizen vaartuig zomer
+drawn:motor-boat	Motorboot	boot vaartuig vervoermiddel
+drawn:ferry	Veerboot	boot passagier veerpont
+drawn:passenger-ship	Passagiersschip	passagier schip veerboot vervoermiddel voertuig
+drawn:ship	Schip	boot passagier passagiersschip titanic vaartuig
+drawn:anchor	Anker	hulpmiddel schip
+drawn:ring-buoy	Reddingsboei	boei drijven redden reddingsgordel reddingsvest veiligheid verdrinken zwemmen
+drawn:wheel	Wiel	auto band cirkel draaien velg velgen vervoer voertuig
+drawn:horizontal-traffic-light	Horizontaal verkeerslicht	licht stoplicht verkeer verkeerslichten
+drawn:vertical-traffic-light	Verticaal verkeerslicht	kruising licht stoplicht verkeer verkeerslicht verkeerslichten
+drawn:police-car-light	Zwaailicht van politieauto	alarm auto baken draaiend licht noodgeval politie sirene waarschuwing
+drawn:bus-stop	Bushalte	bus halte
+drawn:briefcase	Aktentas	aktetas boekentas handtas kantoor
+drawn:file-folder	Bestandsmap	bestand map
+drawn:open-file-folder	Geopende map	bestand geopende bestandsmap map open
+drawn:card-index-dividers	Tabbladen	index kaart kaarten
+drawn:card-file-box	Kaartenbak	archief bak kaart
+drawn:file-cabinet	Archiefkast	archief archiveren kast
+drawn:wastebasket	Prullenmand	prullenbak recyclen
+drawn:card-index	Kaartindex	index kaart rolodex systeemkaarten
+drawn:tear-off-calendar	Scheurkalender	kalender
+drawn:spiral-calendar	Kalender met spiraal	blok jaarkalender kalender omlegkalender spiraal
+drawn:newspaper	Krant	dagblad nieuws nieuwsblad voorpagina weekblad
+drawn:rolled-up-newspaper	Opgerolde krant	dagblad krant nieuws nieuwsblad opgerold weekblad
+drawn:chart-increasing	Stijgende trend	diagram grafiek grafiek met stijgende trend groei positief stijgend
+drawn:chart-decreasing	Dalende trend	dalend daling diagram grafiek grafiek met dalende trend negatief
+drawn:bar-chart	Staafdiagram	diagram grafiek staaf staafgrafiek
+drawn:chart-increasing-with-yen	Stijgende grafiek met yenteken	bank geld grafiek groei markt stijging toenemend trend valuta yen
+drawn:e-mail	E-mail	brief mail post
+drawn:incoming-envelope	Inkomende post	binnengekomen brief e-mail elektronische post envelop inkomend mail ontvangen post
+drawn:envelope-with-arrow	Envelop met pijl	brief communicatie e-mail envelop omlaag pijl post uitgaand verzenden verzonden
+drawn:outbox-tray	Postvak uit	brief mail post postvak uitgaand verzonden
+drawn:inbox-tray	Postvak in	brief inkomend mail ontvangen post postvak
+drawn:ballot-box-with-ballot	Stembus met stembiljet	doos stem uitbrengen stembus
+drawn:ribbon	Strik	feest roze lint viering
+drawn:nazar-amulet	Nazar-amulet	amulet bedel blauw boze oog kraal nazar Nazar nazar-amulet talisman
+drawn:hamsa	Hamsa	amulet bescherming Fatima geluk hand handpalm Maria Mirjam oog

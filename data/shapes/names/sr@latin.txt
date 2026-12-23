@@ -1,0 +1,1085 @@
+drawn:chair	Stolica	mesto sedište
+drawn:couch-and-lamp	Kauč i lampa	hotel kauč lampa
+drawn:bed	Krevet	hotel spavanje
+drawn:bathtub	Kada	kupanje
+drawn:shower	Tuš	voda
+drawn:toilet	Ve-ce šolja	toalet
+drawn:door	Vrata	
+drawn:window	Prozor	okvir otvor pogled providno svež vazduh
+drawn:mirror	Ogledalo	odraz refleksija reflektor šminka
+drawn:elevator	Lift	dostupnost
+drawn:ladder	Merdevine	prečka stepenik
+drawn:basket	Korpa	piknik poljoprivreda pranje veša
+drawn:bucket	Kofa	vedro
+drawn:broom	Metla	brisanje čišćenje veštica
+drawn:sponge	Sunđer	čišćenje natopljen porozan upijanje
+drawn:soap	Sapun	bar čišćenje kupanje posuda za sapun sapunica
+drawn:bubbles	Mehurići	biser čisto mehur plutati podrigivanje podvodno sapun
+drawn:toothbrush	Četkica za zube	četkica čisto higijena kupatilo oprati zubi zubna
+drawn:lotion-bottle	Boca za losion	boca hidratantna krema losion preparat za sunčanje šampon
+drawn:razor	Brijač	brijanje oštro
+drawn:roll-of-paper	Rolna papira	papir papirni ubrusi peškiri rolna toalet
+drawn:plunger	Otpušivač	otpušiti snaga toalet vodoinstalater
+drawn:mouse-trap	Mišolovka	mamac nameštaljka sir zamka
+drawn:safety-pin	Zihernadla	pank-rok pelena
+drawn:umbrella	Kišobran	kiša odeća
+drawn:closed-umbrella	Zatvoreni kišobran	kiša kišobran odeća zatvoreno
+drawn:umbrella-with-rain-drops	Kišobran sa kapima kiše	kap kiša kišobran odeća vreme
+drawn:umbrella-on-ground	Suncobran na zemlji	kiša kišobran sunce zemlja
+drawn:glasses	Naočari	odeća oko
+drawn:sunglasses	Naočari za sunce	naočari oko sunce tamno
+drawn:goggles	Zaštitne naočari	naočare oko plivanje ronjenje varenje zaštita
+drawn:t-shirt	Majica	kragna odeća radnik šoping
+drawn:womans-clothes	Ženska odeća	bluza haljina majica odeća žena
+drawn:running-shirt	Majica za trčanje	atletika lenta majica trčanje
+drawn:jeans	Farmerke	džins odeća pantalone šoping vikend
+drawn:shorts	Šorc	donji kupaći kupanje veš
+drawn:dress	Haljina	odeća šoping
+drawn:coat	Kaput	hladno jakna
+drawn:lab-coat	Beli mantil	belo doktor dr eksperiment laboratorija lekar mantil naučnik odeća
+drawn:safety-vest	Prsluk za spasavanje	bezbednost opasnost prsluk spasavanje
+drawn:scarf	Šal	vrat
+drawn:gloves	Rukavice	šaka
+drawn:socks	Čarape	čarapa
+drawn:necktie	Kravata	košulja odeća
+drawn:kimono	Kimono	odeća
+drawn:sari	Sari	haljina odeća
+drawn:martial-arts-uniform	Borilački kimono	borilačke džudo karate taekvondo uniforma veštine
+drawn:one-piece-swimsuit	Jednodelni kupaći	jednodelni kostim kupaći kupanje
+drawn:bikini	Bikini	bazen kostim kupanje odeća plaža plivanje
+drawn:briefs	Gaće	donji kupaći kupanje
+drawn:mans-shoe	Muška cipela	cipela muškarac odeća šoping
+drawn:running-shoe	Patika	atletski cipela odeća sport trčanje
+drawn:hiking-boot	Cipela za planinarenje	cipela napolju planinarenje ranac ruksak
+drawn:flat-shoe	Ravna cipela	baletanka cipela mokasina papuča ravno udobno
+drawn:high-heeled-shoe	Cipela sa štiklom	cipela moda odeća šoping štikla žena
+drawn:womans-sandal	Ženska sandala	cipela obuća odeća sandala sandale žena
+drawn:womans-boot	Ženska čizma	cipela čizma obuća odeća šoping žena žene ženska
+drawn:ballet-shoes	Baletske patike	balet patike ples
+drawn:thong-sandal	Japanka	cipela japanke plaža sandale
+drawn:crown	Kruna	kralj kraljica odeća
+drawn:womans-hat	Ženski šešir	odeća šešir žena žene ženski
+drawn:top-hat	Cilindar	magija odeća šešir svečano
+drawn:graduation-cap	Kapa za diplomce	diplomac kapa kićanka matura odeća proslava šešir
+drawn:billed-cap	Kačket	bejzbol ćale kapa
+drawn:military-helmet	Šlem	rat ratnik vojnik vojska
+drawn:rescue-workers-helmet	Kaciga sa belim krstom	kaciga krst lice pomoć šlem
+drawn:purse	Tašnica	odeća sitnina šoping
+drawn:handbag	Tašna	odeća šoping torba
+drawn:clutch-bag	Neseser	odeća torba
+drawn:shopping-bags	Torbe za kupovinu	hotel kupovanje kupovina šoping torba
+drawn:backpack	Školski ranac	obrazovanje ranac ruksak škola torba
+drawn:luggage	Prtljag	kofer pakovanje putovanje
+drawn:lipstick	Karmin	kozmetika šminka
+drawn:nail-polish	Lak za nokte	kozmetika lak manikir nega nokat smor svejedno
+drawn:hair-pick	Češljić	češalj fro kosa raščešljati
+drawn:ring	Prsten	dijamant romantika sjaj venčanje veridba
+drawn:gem-stone	Dragulj	dijamant dragi kamen novac romantika venčanje
+drawn:folding-hand-fan	Lepeza	flert hlađenje ples stidljiv vruće
+drawn:prayer-beads	Brojanica	molitva odeća ogrlica perle religija
+drawn:kitchen-knife	Kuhinjski nož	alat hočo kuhinja kuvanje kuvar nož oružje
+drawn:spoon	Kašika	escajg
+drawn:fork-and-knife	Viljuška i nož	escajg glad hrana jesti kuvanje njam nož pribor ukusno viljuška
+drawn:fork-and-knife-with-plate	Viljuška i nož sa tanjirom	kuvanje nož tanjir večera viljuška
+drawn:chopsticks	Štapići	haši
+drawn:jar	Tegla	čuvati ništa ostava prazno sos zimnica
+drawn:amphora	Amfora	krčag kuvanje oružje piće vodolija zodijak
+drawn:teapot	Čajnik	čaj hrana piće
+drawn:hot-beverage	Topli napitak	čaj kafa napitak toplo vruće
+drawn:wine-glass	Čaša vina	alkohol bar čaša napitak piće vino
+drawn:cocktail-glass	Koktel	alkohol bar čaša martini piće
+drawn:coin	Novčić	blago bogatstvo dolar evro metal novac srebro zlato
+drawn:money-bag	Vreća novca	dolar novac vreća
+drawn:dollar-banknote	Novčanica sa znakom dolara	banka dolar novac novčanica valuta
+drawn:euro-banknote	Novčanica sa znakom evra	banka evro novac novčanica valuta
+drawn:pound-banknote	Novčanica sa znakom funte	banka funta funte novac novčanica valuta
+drawn:yen-banknote	Novčanica sa znakom jena	banka jen novac novčanica valuta
+drawn:money-with-wings	Novac sa krilima	krila letenje milion novac novčanica
+drawn:credit-card	Kreditna kartica	banka kartica kredit novac plati
+drawn:receipt	Priznanica	dokaz knjigovodstvo potvrda računovodstvo
+drawn:shopping-cart	Kolica za kupovinu	kolica kupovina
+drawn:watch	Sat	časovnik vreme
+drawn:alarm-clock	Budilnik	alarm čekanje kašnjenje sat
+drawn:stopwatch	Štoperica	sat vreme
+drawn:timer-clock	Tajmer	sat
+drawn:mantelpiece-clock	Stoni sat	sat stoni
+drawn:three-oclock	Tri sata	00 3 3:00 sat tri
+drawn:ten-oclock	Deset sati	0 10 10:00 deset sat
+drawn:hourglass-done	Peščani sat	pesak peščani sat tajmer vreme
+drawn:hourglass-not-done	Peščani sat sa peskom koji teče	pesak peščani sat tajmer vreme
+drawn:mobile-phone	Mobilni telefon	mobilni telefon
+drawn:telephone	Telefon	
+drawn:telephone-receiver	Telefonska slušalica	komunikacija slušalica telefon
+drawn:pager	Pejdžer	komunikacija
+drawn:fax-machine	Faks	komunikacija
+drawn:battery	Baterija	
+drawn:low-battery	Niski nivo baterije	baterija elektronika energija istrošeno nisko prazno
+drawn:electric-plug	Strujni utikač	struja strujni utikač
+drawn:light-bulb	Sijalica	ideja struja svetlo
+drawn:flashlight	Baterijska lampa	baterijska lampa struja svetlo
+drawn:candle	Sveća	svetlo
+drawn:diya-lamp	Uljana lampa	lampa uljana ulje
+drawn:red-paper-lantern	Lampion od crvenog papira	bar japanski lampion restoran svetlo
+drawn:laptop	Laptop računar	laptop lični računar
+drawn:desktop-computer	Stoni računar	desktop monitor računar stoni
+drawn:printer	Štampač	računar
+drawn:keyboard	Tastatura	računar
+drawn:computer-mouse	Računarski miš	miš računar
+drawn:floppy-disk	Disketa	računar
+drawn:optical-disk	Optički disk	blu-ray cd disk dvd optički računar
+drawn:television	Televizija	tv video
+drawn:radio	Radio	video zabava
+drawn:camera	Fotoaparat	kamera video
+drawn:camera-with-flash	Fotoaparat sa blicem	blic fotoaparat video
+drawn:video-camera	Video kamera	kamera video
+drawn:movie-camera	Filmska kamera	bioskop bolivud film holivud kamera
+drawn:film-projector	Filmski projektor	bioskop film projektor video
+drawn:videocassette	Video kaseta	kaseta traka vhs video
+drawn:hammer	Čekić	alat dom popravke
+drawn:axe	Sekira	drvo seći
+drawn:pick	Pijuk	alat čekić rudarstvo
+drawn:hammer-and-pick	Čekić i pijuk	alat čekić pijuk
+drawn:hammer-and-wrench	Čekić i francuski ključ	alat čekić francuski ključ
+drawn:wrench	Francuski ključ	alat francuski ključ
+drawn:screwdriver	Šrafciger	alat odvijač šrafiti
+drawn:nut-and-bolt	Navrtka i zavrtanj	alat matica navrtka zavrtanj
+drawn:carpentry-saw	Testera	alat drvo seći stolar
+drawn:clamp	Stega	alat kompresija
+drawn:hook	Kuka	udica uhvatiti uloviti
+drawn:toolbox	Kutija za alat	alat kutija mehaničar
+drawn:magnet	Magnet	magnetni potkovica privlačenje
+drawn:link	Karike	karika veza
+drawn:broken-chain	Prekinut lanac	lanac lisice lomljenje prekid sloboda
+drawn:chains	Lanci	lanac
+drawn:key	Ključ	katanac ključevi lozinka otključano zaključano
+drawn:old-key	Stari ključ	brava ključ staro
+drawn:locked	Katanac	privatno zaključano zatvoreno
+drawn:unlocked	Otvoren katanac	katanac otključano otvoreno
+drawn:locked-with-key	Zatvoren katanac sa ključem	bezbedno bicikl katanac ključ zaključano zatvoreno
+drawn:locked-with-pen	Katanac sa nalivperom	mastilo nalivpero privatnost zaključano
+drawn:shield	Štit	oružje
+drawn:dagger	Bodež	nož oružje
+drawn:crossed-swords	Ukršteni mačevi	mačevi oružje ukršteni
+drawn:bow-and-arrow	Luk i strela	alat luk oružje strela strelac zodijak
+drawn:boomerang	Bumerang	australija oružje posledice vraćanje
+drawn:bomb	Bomba	eksplozija opasno strip
+drawn:fire-extinguisher	Protivpožarni aparat	gasiti požar suzbijati
+drawn:magnifying-glass-tilted-left	Lupa usmerena nalevo	alat lupa nalevo nauka staklo traženje
+drawn:magnifying-glass-tilted-right	Lupa usmerena nadesno	alat lupa nadesno nauka staklo traženje
+drawn:scissors	Makaze	alat papir sečenje seći
+drawn:bell	Zvono	crkva odmor pauza zvuk
+drawn:bellhop-bell	Zvono na recepciji	hotel recepcija zvono
+drawn:envelope	Koverta	imejl pismo
+drawn:package	Paket	komunikacija kutija pošiljka
+drawn:postbox	Poštansko sanduče	pošta sanduče
+drawn:closed-mailbox-with-raised-flag	Zatvoreno poštansko sanduče sa podignutom zastavom	komunikacija pošta sanduče zatvoreno
+drawn:open-mailbox-with-lowered-flag	Otvoreno poštansko sanduče sa spuštenom zastavom	otvoreno pošta sanduče spušteno zastavica
+drawn:label	Oznaka	
+drawn:placard	Plakat	demonstracije protest transparent znak
+drawn:identification-card	Identifikacijska karta	akreditivi dokument identifikacija licenca licensa lična karta zaštita
+drawn:wrapped-gift	Upakovan poklon	božić dar iznenađenje kutija mašna poklon proslava rođendan umotano
+drawn:balloon	Balon	proslava rođendan
+drawn:teddy-bear	Medvedić	igračka plišana punjena
+drawn:nesting-dolls	Lutka u lutki	babuška lutka lutke rusija
+drawn:crystal-ball	Kristalna kugla	alat bajka budućnost fantazija kristal kristalna magija proricanje sudbina
+drawn:magic-wand	Čarobni štapić	čarobni čarobnjak magija štapić veštica
+drawn:sewing-needle	Igla za šivenje	igla konac šivenje štep vez
+drawn:thread	Konac	igla kalem nit šivenje
+drawn:yarn	Predivo	klupko lopta pletenje štrikanje
+drawn:knot	Čvor	kanap konopac uvrnuti vezati zapetljano
+drawn:cigarette	Cigareta	pušenje
+drawn:coffin	Kovčeg	mrtav smrt vampir
+drawn:headstone	Nadgrobni spomenik	grob groblje nadgrobna ploča nadgrobni kamen smrt
+drawn:funeral-urn	Posmrtna urna	pepeo sahrana smrt urna
+drawn:moai	Moai	kameno lice kipovi lice putovanje
+drawn:barber-pole	Znak za berbernicu	berberin berbernica frizer stub znak
+drawn:oil-drum	Bure nafte	bure nafta
+drawn:fuel-pump	Pumpa za gorivo	benzin benzinska dizel gorivo pumpa stanica
+drawn:wood	Drvo	cepanica deblo panj
+drawn:brick	Cigla	cigle Add glina malter zid
+drawn:seat	Sedište	fotelja
+drawn:dog	Pas	ljubimac psi životinja
+drawn:dog-face	Lice psa	lice ljubimac pas štene životinja
+drawn:poodle	Pudla	ljubimac pas životinja
+drawn:guide-dog	Pas vodič	pas pristup pristupačnost slep vodič
+drawn:service-dog	Službeni pas	pas pomoć pristup pristupačnost
+drawn:wolf	Vuk	lice životinja
+drawn:fox	Lisica	lice životinja
+drawn:raccoon	Rakun	lukav radoznao životinja
+drawn:cat	Mačka	ljubimac mače mačke životinja životinje
+drawn:cat-face	Lice mačke	lice ljubimac maca mače mačka životinja
+drawn:black-cat	Crna mačka	crno mačka mjau nesreća životinja
+drawn:lion	Lav	horoskop jak lice red safari životinja zodijak
+drawn:tiger	Tigar	mačka predator veliko životinja
+drawn:tiger-face	Lice tigra	lice mačka predator tigar veliko životinja
+drawn:leopard	Leopard	lice mačka predator veliko životinja
+drawn:horse	Konj	farma trka životinja
+drawn:horse-face	Lice konja	farma konj lice životinja
+drawn:unicorn	Lice jednoroga	jednorog lice
+drawn:donkey	Magarac	mazga sisar tvrdoglav životinja
+drawn:zebra	Zebra	pruge
+drawn:deer	Jelen	životinja
+drawn:moose	Los	rogovi sisar vapiti životinja
+drawn:bison	Bizon	bufalo krdo životinja
+drawn:cow	Krava	farma mleko mu životinja
+drawn:cow-face	Lice krave	farma krava lice mleko životinja
+drawn:ox	Vo	bik farma govedo životinja zodijak
+drawn:water-buffalo	Vodeni bivo	bivo voda životinja
+drawn:pig	Svinja	farma krmača slanina svinjetina životinja
+drawn:pig-face	Lice svinje	farma lice svinja svinjetina životinja
+drawn:boar	Vepar	svinja životinja
+drawn:ram	Ovan	mužjak životinja zodijak
+drawn:ewe	Ovca	farma ovčetina vuna ženka životinja
+drawn:goat	Koza	farma mleko zodijak
+drawn:camel	Kamila	grba jednogrba pustinja životinja
+drawn:two-hump-camel	Dvogrba kamila	dvogrba grba kamila pustinja životinja
+drawn:llama	Lama	alpaka vuna životinja
+drawn:giraffe	Žirafa	pege životinja
+drawn:elephant	Slon	životinja
+drawn:mammoth	Mamut	istrebljen kljova veliko životinja
+drawn:rhinoceros	Nosorog	životinja
+drawn:hippopotamus	Nilski konj	nil nilski životinja
+drawn:mouse	Miš	životinja
+drawn:mouse-face	Lice miša	lice miš životinja
+drawn:rat	Pacov	životinja
+drawn:hamster	Lice hrčka	hrčak lice ljubimac životinja
+drawn:rabbit	Zec	kunić ljubimac životinja
+drawn:rabbit-face	Lice zeca	kunić lice ljubimac zec životinja
+drawn:chipmunk	Veverica	životinja
+drawn:beaver	Dabar	brana životinja zubi
+drawn:hedgehog	Jež	bodljikavo životinja
+drawn:bat	Šišmiš	vampir životinja
+drawn:bear	Medved	grizli lice meda životinja
+drawn:polar-bear	Polarni medved	arktički belo medved
+drawn:koala	Koala	australija lice medved torbar životinja
+drawn:panda	Panda	bambus lice životinja
+drawn:sloth	Lenjivac	lenj spor
+drawn:otter	Vidra	igranje pecanje životinja
+drawn:skunk	Tvor	smrad životinja
+drawn:kangaroo	Kengur	skok torbar životinja
+drawn:badger	Jazavac	napast životinja
+drawn:monkey	Majmun	banana životinja
+drawn:monkey-face	Lice majmuna	banana lice majmun životinja
+drawn:gorilla	Gorila	životinja
+drawn:orangutan	Orangutan	majmun životinja
+drawn:paw-prints	Otisci šapa	otisak otisci šapa šape stopala
+drawn:turkey	Ćurka	ptica
+drawn:chicken	Kokoška	ptica životinja
+drawn:rooster	Pevac	petao ptica životinja
+drawn:hatching-chick	Pile u jajetu	beba izleganje jaje pile ptica životinja
+drawn:baby-chick	Pile	beba pilence ptica životinja
+drawn:front-facing-baby-chick	Pile spreda	beba pile ptica spreda životinja
+drawn:bird	Ptica	ornitologija životinja
+drawn:penguin	Pingvin	antarktik ptica životinja
+drawn:dove	Golubica	letenje mir ptica
+drawn:eagle	Orao	ptica životinja
+drawn:duck	Patka	ptica životinja
+drawn:swan	Labud	pače ptica ružno životinja
+drawn:goose	Guska	blesav graktanje patka ptica životinja
+drawn:owl	Sova	mudrost ptica životinja
+drawn:dodo	Dodo	istrebljeno Mauricijus ptica veliko životinja
+drawn:flamingo	Flamingo	ptica tropski upadljiv životinja
+drawn:peacock	Paun	ponosan ptica razmetljiv životinja
+drawn:parrot	Papagaj	govori pirat ptica životinja
+drawn:blackbird	Crna ptica	crna gavran kljun ptica vrana životinja
+drawn:phoenix-bird	Feniks	besmrtno fantazija izdizanje obnavljanje oživeti oživljavanje reinkarnacija reinkarnirati slava transformisati uzdizanje životinja
+drawn:feather	Pero	lako let ptica
+drawn:wing	Krilo	anđeoski avijacija letenje mitologija ptica
+drawn:frog	Žaba	lice životinja
+drawn:crocodile	Krokodil	životinja
+drawn:turtle	Kornjača	životinja
+drawn:lizard	Gušter	gmizavac reptil životinja
+drawn:snake	Zmija	guja životinja zmijonoša zodijak
+drawn:dragon-face	Lice zmaja	bajka lice životinja zmaj
+drawn:dragon	Zmaj	bajka vitez životinja
+drawn:sauropod	Sauropod	brahiosaur brontosaur dinosaurus diplodokus
+drawn:t-rex	Tiranosaurus reks	dinosaurus reks tiranosaurus
+drawn:spouting-whale	Kit koji prska	kit lice mlaz okean plaža životinja
+drawn:whale	Kit	okean plaža životinja
+drawn:dolphin	Delfin	okean peraje plaža životinja
+drawn:seal	Foka	lav morski okean životinja
+drawn:fish	Riba	ribe večera životinja zodijak
+drawn:tropical-fish	Tropska riba	riba ribe tropsko životinja
+drawn:blowfish	Naduvana riba	naduvana riba životinja
+drawn:shark	Ajkula	riba životinja
+drawn:octopus	Oktopod	hobotnica okean stvorenje životinja
+drawn:spiral-shell	Spiralna školjka	plaža školjka spirala životinja
+drawn:coral	Koral	klima more okean promene
+drawn:jellyfish	Meduza	beskičmenjak joj morska opekotina peče pipci životinja
+drawn:crab	Kraba	rak zodijak
+drawn:lobster	Jastog	bisk klešta more životinja
+drawn:shrimp	Račić	hrana rak
+drawn:squid	Hobotnica	hrana lignje životinja
+drawn:oyster	Ostriga	biser ronjenje
+drawn:snail	Puž	bašta priroda životinja
+drawn:butterfly	Leptir	insekt lepo
+drawn:bug	Gusenica	bašta insekt životinja
+drawn:ant	Mrav	bašta insekt životinja
+drawn:honeybee	Pčela	bumbar insekt med medonosna priroda proleće životinja
+drawn:beetle	Buba	insekt životinja
+drawn:lady-beetle	Bubamara	buba insekt priroda životinja
+drawn:cricket	Zrikavac	buba insekt skakavac
+drawn:cockroach	Bubašvaba	buba insekt napast životinja
+drawn:spider	Pauk	insekt životinja
+drawn:spider-web	Paukova mreža	mreža pauk
+drawn:scorpion	Škorpion	škorpija zodijak
+drawn:mosquito	Komarac	bolest groznica insekt malarija napast virus
+drawn:fly	Muva	bolest insekt larva napast trulo životinja
+drawn:worm	Crv	glista parazit životinja
+drawn:microbe	Mikrob	ameba bakterija nauka virus
+drawn:empty-nest	Prazno gnezdo	dom gnežđenje gnezdo grana kuća
+drawn:nest-with-eggs	Gnezdo s jajima	gnežđenje gnezdo grana jaja jaje ptica
+drawn:sun	Sunce	sunčano svemir vedro vreme zraci
+drawn:new-moon	Mlad mesec	mesec mlad mrak svemir
+drawn:first-quarter-moon	Mesec u prvoj četvrti	četvrt mesec prva svemir
+drawn:full-moon	Pun mesec	mesec pun svemir
+drawn:crescent-moon	Mesečev srp	mesec polumesec Ramadan srp
+drawn:star	Zvezda	astronomija belo zvezde
+drawn:glowing-star	Zvezda koja svetli	iskre noć sjaj zvezda
+drawn:shooting-star	Zvezda padalica	noć padalica padanje svemir zvezda
+drawn:comet	Kometa	svemir
+drawn:cloud-with-rain	Oblak sa kišom	kiša oblak vreme
+drawn:cloud-with-snow	Oblak sa snegom	hladno oblak sneg vreme
+drawn:cloud-with-lightning	Oblak sa munjom	munja oblak vreme
+drawn:cloud-with-lightning-and-rain	Oblak sa munjom i kišom	grmljavina kiša munja oblak vreme
+drawn:sun-behind-cloud	Sunce iza oblaka	oblačno oblak sunce vreme
+drawn:sun-behind-rain-cloud	Sunce iza kišnog oblaka	iza kiša oblak sunce vreme
+drawn:tornado	Tornado	oblak vreme vrtlog
+drawn:cyclone	Ciklon	tajfun uragan vreme vrtlog vrtoglavica
+drawn:wind-face	Lice vetra	duvanje lice oblak vetar
+drawn:rainbow	Duga	gej kiša lgbt prajd priroda vreme
+drawn:snowflake	Pahulja	hladno sneg vreme
+drawn:snowman-without-snow	Sneško belić bez snega	hladno sneg sneško
+drawn:fire	Vatra	alat gori plamen
+drawn:droplet	Kapljica	hladno kap priroda strip suza tuga znoj
+drawn:water-wave	Talas	okean priroda surfer surfovanje voda
+drawn:mountain	Planina	
+drawn:snow-capped-mountain	Snežni vrh planine	hladno planina sneg vrh
+drawn:volcano	Vulkan	erupcija planina priroda
+drawn:rock	Kamen	čvrsto gromada stena teško
+drawn:evergreen-tree	Četinar	bor božić drvo šuma zimzelen
+drawn:deciduous-tree	Listopadno drvo	drvo listopadno opadanje šuma zeleno
+drawn:palm-tree	Palma	drvo plaža tropsko
+drawn:cactus	Kaktus	biljka priroda pustinja suša
+drawn:seedling	Mladica	biljka mlado
+drawn:herb	Biljka	list trava
+drawn:shamrock	Detelina	biljka irsko
+drawn:four-leaf-clover	Detelina sa četiri lista	4 biljka četiri detelina list sreća
+drawn:maple-leaf	Javorov list	javor list padanje
+drawn:fallen-leaf	Opali list	jesen list padanje
+drawn:leaf-fluttering-in-wind	List koji leprša na vetru	duvanje lepršanje list promaja vetar
+drawn:sheaf-of-rice	Snop pirinča	biljka klas pirinač pšenica žitarica
+drawn:potted-plant	Biljka u saksiji	beskorisno biljka dosadno kuća nega raste
+drawn:bouquet	Buket	biljka cvet ljubav rođendan romantika
+drawn:cherry-blossom	Cvet trešnje	biljka cveće cvet proleće trešnja
+drawn:rosette	Rozeta	biljka
+drawn:lotus	Lotus	budizam cvet hinduizam Indija lepota lotos mir smiren spokojstvo Vijetnam
+drawn:rose	Ruža	biljka cvet elegancija lepota
+drawn:wilted-flower	Uveli cvet	cvet uvelo
+drawn:hibiscus	Hibiskus	biljka cvet
+drawn:sunflower	Suncokret	biljka cvet sunce
+drawn:blossom	Cvet	biljka maslačak
+drawn:tulip	Lala	biljka cvet
+drawn:hyacinth	Zumbul	biljka cvet cvetići lavanda
+drawn:mushroom	Pečurka	gljiva
+drawn:red-apple	Crvena jabuka	crvena jabuka pita voće zdravlje zrelo
+drawn:pear	Kruška	voće
+drawn:peach	Breskva	voće
+drawn:cherries	Trešnje	trešnja voće
+drawn:strawberry	Jagoda	biljka voće
+drawn:blueberries	Borovnice	borovnica hrana plavo voće
+drawn:grapes	Grožđe	voće
+drawn:melon	Dinja	voće
+drawn:watermelon	Lubenica	voće
+drawn:tangerine	Mandarina	c nektarina pomorandža vitamin voće
+drawn:lemon	Limun	citrus kiselo voće
+drawn:lime	Limeta	citrus citrusi kiselo kiselost koktel margarita mohito oštro osvežavajuće salsa sok tekila tropsko voće zeleno
+drawn:banana	Banana	kalijum voće
+drawn:pineapple	Ananas	tropsko voće
+drawn:mango	Mango	hrana tropsko voće
+drawn:kiwi-fruit	Kivi	hrana voće
+drawn:coconut	Kokos	palma pinakolada
+drawn:olive	Maslina	hrana masline maslinka
+drawn:tomato	Paradajz	hrana povrće voće
+drawn:avocado	Avokado	hrana voće
+drawn:eggplant	Patlidžan	povrće
+drawn:potato	Krompir	hrana povrće
+drawn:carrot	Šargarepa	hrana povrće
+drawn:ear-of-corn	Klip kukuruza	farma klip kukuruz usevi
+drawn:hot-pepper	Ljuta papričica	ljuto papričica
+drawn:bell-pepper	Babura	hrana paprika povrće
+drawn:cucumber	Krastavac	hrana povrće turšija
+drawn:leafy-green	Lisnato zeleno povrće	blitva kelj kupus salata
+drawn:broccoli	Brokoli	divlji kupus
+drawn:garlic	Beli luk	beli luk začin
+drawn:onion	Crni luk	crni luk začin
+drawn:peanuts	Kikiriki	hrana orašasto povrće
+drawn:beans	Pasulj	graške hrana mahunarke malo
+drawn:chestnut	Kesten	badem biljka
+drawn:ginger-root	Koren đumbira	đumbir koren pivo začin
+drawn:pea-pod	Mahuna graška	edamame grašak mahuna mahunarka povrće
+drawn:brown-mushroom	Smeđa pečurka	gljiva gljive hrana nadev pečurka pečurke pica portobelo povrće priroda šitake spore tartuf vegetarijanci vegi vrganj
+drawn:bread	Hleb	restoran tost vekna
+drawn:croissant	Kroasan	doručak francuski hleb hrana pecivo
+drawn:baguette-bread	Baget	francuski hleb hrana pecivo
+drawn:flatbread	Pljosnat hleb	arepa hrana lavaš nan pita hleb pljosnat
+drawn:pretzel	Pereca	uvrnuto
+drawn:bagel	Bejgl	đevrek doručak hleb namaz pekara
+drawn:pancakes	Palačinke	doručak hrana palačinka
+drawn:waffle	Vafl	doručak gvožđe neodlučan
+drawn:cheese-wedge	Kriška sira	kriška sir
+drawn:butter	Puter	maslac
+drawn:egg	Jaje	doručak hrana
+drawn:cooking	Jaje u tiganju	doručak jaje lako oko pečeno restoran tiganj
+drawn:meat-on-bone	Meso sa koskom	kost meso
+drawn:poultry-leg	Batak	glad kost piletina živina
+drawn:cut-of-meat	Parče mesa	biftek govedina jagnjetina meso odrezak šnicla svinjetina
+drawn:bacon	Slanina	doručak hrana meso slaninica
+drawn:hamburger	Hamburger	glad hrana jesti pljeska pljeskavica
+drawn:french-fries	Pomfrit	hrana krompir
+drawn:pizza	Pica	hrana kulen parče sir
+drawn:hot-dog	Hot-dog	kobasica viršla
+drawn:sandwich	Sendvič	hleb
+drawn:taco	Tako	meksička meksičko
+drawn:burrito	Burito	meksička meksički umotano zavitak
+drawn:tamale	Tamale	hrana meksički zavitak
+drawn:stuffed-flatbread	Giros	falafel hrana kebab punjeno tortilja
+drawn:falafel	Falafel	ćufte leblebije
+drawn:shallow-pan-of-food	Tiganj hrane	hrana paelja plitko tava tiganj
+drawn:pot-of-food	Činija hrane	čorba gulaš hrana lonac supa
+drawn:fondue	Fondu	čokolada hrana šerpa sir švajacarski topljeno
+drawn:bowl-with-spoon	Činija sa kašikom	doručak kašika ovas pahuljice
+drawn:green-salad	Zelena salata	hrana salata zeleno
+drawn:popcorn	Kokice	film
+drawn:salt	So	slanik začin
+drawn:canned-food	Konzervirana hrana	hrana konzerva konzervirano
+drawn:honey-pot	Ćup sa medom	ćup hrana med slatko
+drawn:bento-box	Kutija sa ručkom	kutija ručak
+drawn:rice-ball	Kuglica od pirinča	hrana japansko kuglica pirinač
+drawn:rice-cracker	Kreker od pirinča	hrana keks kreker pirinač
+drawn:cooked-rice	Kuvani pirinač	hrana kuvani pirinač
+drawn:curry-rice	Pirinač sa karijem	hrana kari pirinač
+drawn:steaming-bowl	Vruća činija	činija hrana para ramen rezanci štapići supa
+drawn:spaghetti	Špagete	ćufte hrana italijansko pasta testenine
+drawn:sushi	Suši	hrana
+drawn:fried-shrimp	Prženi škampi	prženo račić škampi tempura
+drawn:fish-cake-with-swirl	Riblja pljeskavica sa spiralom	kolač restoran riba spirala testo
+drawn:oden	Oden	hrana kebab ražnjić restoran štapić
+drawn:dango	Dango	desert japanski ražnjić slatko štapić
+drawn:dumpling	Knedla	empanada piroge
+drawn:fortune-cookie	Kolačić sudbine	kolačić predskazanje sudbina
+drawn:takeout-box	Kutija za hranu	dostava hrana kineska kutija
+drawn:roasted-sweet-potato	Pečeni slatki krompir	batat hrana krompir pečeno slatki
+drawn:moon-cake	Mesečev kolač	festival jesen kolač mesec
+drawn:soft-ice-cream	Sladoled u kornetu	desert kornet krem led mekano sladoled slatko
+drawn:shaved-ice	Sorbe	desert led slatko
+drawn:ice-cream	Sladoled	desert krem led slatko
+drawn:doughnut	Krofna	desert doručak slatko
+drawn:cookie	Kolačić	čokolada desert keks slatko
+drawn:birthday-cake	Rođendanska torta	proslava rođendan slatko svećice testo torta
+drawn:shortcake	Parče torte	desert kolač parče slatko testo torta
+drawn:cupcake	Kapkejk	desert pekara slatkiš slatko
+drawn:pie	Pita	fil parče pecivo voće
+drawn:chocolate-bar	Čokoladica	čokolada desert slatko
+drawn:candy	Bombona	desert slatkiš slatko
+drawn:lollipop	Lizalica	bombona desert slatko
+drawn:custard	Krempita	desert puding slatko
+drawn:glass-of-milk	Čaša mleka	čaša mleko piće
+drawn:baby-bottle	Flašica za bebe	beba bočica flašica mleko piti
+drawn:teacup-without-handle	Šoljica bez drške	čaj napitak piti šolja šoljica
+drawn:mate	Mate	piće
+drawn:bubble-tea	Čaj sa bobicama	bobice čaj hrana mleko tajvan
+drawn:beverage-box	Piće u tetrapaku	cevčica piće slamčica slatko sok tetrapak
+drawn:cup-with-straw	Čaša sa slamčicom	čaša gazirano slamčica sok
+drawn:tumbler-glass	Čaša za žestinu	čaša piće viski žestina
+drawn:pouring-liquid	Sipanje tečnosti	čaša nezgoda piće prazno prosuti sipanje sipati slučajno ups voda
+drawn:tropical-drink	Tropsko piće	alkohol bar klub maj piće taj tropsko
+drawn:beer-mug	Krigla piva	alkohol bar čaša krigla piće pivo
+drawn:clinking-beer-mugs	Krigle piva koje se kucaju	bar krigla kucanje nazdravljanje piće pivo živeli
+drawn:clinking-glasses	Čaše nazdravljaju	čaše piće proslava slavlje
+drawn:bottle-with-popping-cork	Boca iz koje izleće čep	bar boca čep pampur piće šampanjac
+drawn:sake	Sake	bar boca napitak piće restoran šolja
+drawn:ice	Kocka leda	kocka kockica led piće
+drawn:plus	Crni znak plus	+ matematika plus
+drawn:minus	Crni znak minus	- − matematika minus znak
+drawn:multiply	Crni znak za množenje	množenje otkazivanje puta x
+drawn:divide	Crni znak za deljenje	÷ deli deljenje matematika znak
+drawn:heavy-equals-sign	Podebljani znak jednakosti	jednako jednakost matematika odgovor
+drawn:infinity	Beskonačnost	bezgranično univerzalno večno
+drawn:check-mark-button	Dugme sa znakom potvrde	✓ dugme gotovo potvrda znak
+drawn:check-box-with-check	Opcija sa znakom potvrde	✓ okvir opcija potvrda znak
+drawn:cross-mark-button	Dugme sa znakom iks	dugme kvadrat množenje x znak
+drawn:hollow-red-circle	Oks	krug o
+drawn:red-question-mark	Upitnik	? interpunkcija pitanje znak
+drawn:red-exclamation-mark	Uzvičnik	! crveno interpunkcija znak
+drawn:double-exclamation-mark	Dvostruki uzvičnik	! !! interpunkcija uzvičnik znak
+drawn:exclamation-question-mark	Uzvičnik i upitnik	! !? ? interpunkcija pitanje upitnik uzvičnik znak
+drawn:information	Izvor informacija	i informacija
+drawn:warning	Upozorenje	pažnja
+drawn:no-entry	Zabranjen ulaz	ne nema saobraćaj ulaz zabranjeno
+drawn:prohibited	Zabranjeno	ne nema ulaz
+drawn:no-smoking	Zabranjeno pušenje	ne nema pušenje zabranjeno
+drawn:no-littering	Zabranjeno bacanje otpada	bacanje ne nema otpad zabranjeno
+drawn:no-bicycles	Zabranjeno za bicikle	bicikl ne nema saobraćaj vozilo zabranjeno
+drawn:no-pedestrians	Zabranjeno za pešake	ne nema pešak saobraćaj zabranjeno
+drawn:no-mobile-phones	Zabranjeni mobilni telefoni	mobilni ne telefon zabranjeno
+drawn:no-one-under-eighteen	Zabranjeno za maloletne	18 maloletnici maloletnik ne ograničenje uzrast zabranjeno
+drawn:non-potable-water	Voda nije za piće	ne nije pitka voda zabranjeno
+drawn:children-crossing	Prelaz za decu	dete pešak prelaz saobraćaj
+drawn:radioactive	Radioaktivno	znak
+drawn:biohazard	Opasno po život	opasno opasnost znak
+drawn:stop-sign	Znak stop	osmougao stop znak
+drawn:construction	Radovi u toku	prepreka radovi
+drawn:up-arrow	Strelica nagore	nagore sever smer strelica
+drawn:up-right-arrow	Strelica nagore i nadesno	nadesno nagore severoistok smer strelica
+drawn:right-arrow	Strelica nadesno	istok nadesno smer strelica
+drawn:down-right-arrow	Strelica nadole i nadesno	jugoistok nadesno nadole smer strelica
+drawn:down-arrow	Strelica nadole	nadole smer strelica
+drawn:down-left-arrow	Strelica nadole i nalevo	jugozapad nadole nalevo smer strelica
+drawn:left-arrow	Strelica nalevo	nalevo smer strelica zapad
+drawn:up-left-arrow	Strelica nagore i nalevo	nagore nalevo severozapad smer strelica
+drawn:up-down-arrow	Strelica nagore i nadole	nadole nagore strelica
+drawn:left-right-arrow	Strelica nalevo i nadesno	nadesno nalevo strelica
+drawn:right-arrow-curving-left	Strelica za polukružni okret udesno	nadesno okret polukrug polukružno strelica udesno
+drawn:left-arrow-curving-right	Strelica za polukružni okret ulevo	nalevo okret polukrug polukružno strelica ulevo
+drawn:right-arrow-curving-up	Strelica koja skreće nagore	nadesno nagore strelica udesno
+drawn:right-arrow-curving-down	Strelica koja skreće nadole	nadesno nadole strelica udesno
+drawn:clockwise-vertical-arrows	Strelice koje se vrte udesno	nadesno osvežavanje ponovno strelica strelice učitavanje udesno vertikalno
+drawn:counterclockwise-arrows-button	Strelice koje se vrte ulevo	deža-vi dugme nalevo osvežavanje ponovo strelica strelice ulevo
+drawn:recycling-symbol	Simbol za recikliranje	reciklaža recikliranje simbol
+drawn:currency-exchange	Konverzija valuta	banka konverzija menjačnica novac valuta
+drawn:play-button	Dugme za reprodukciju	dugme nadesno reprodukcija strelica trougao udesno
+drawn:pause-button	Dugme za pauzu	dugme dvostruko pauza traka vertikalno
+drawn:stop-button	Dugme za zaustavljanje	dugme kvadrat zaustavljanje
+drawn:record-button	Dugme za snimanje	dugme krug snimanje
+drawn:eject-button	Dugme za izbacivanje	izbacivanje
+drawn:play-or-pause-button	Dugme za reprodukciju ili pauzu	desno pauza reprodukcija strelica trougao
+drawn:fast-forward-button	Dugme za premotavanje unapred	dugme dvostruko premotavanje strelica unapred
+drawn:next-track-button	Dugme za sledeću pesmu	dugme kadar pesma scena sledeće strelica trougao
+drawn:reverse-button	Dugme za reprodukciju unazad	levo strelica trougao unazad vraćanje
+drawn:fast-reverse-button	Dugme za premotavanje unazad	dugme premotavanje strelica unatrag unazad
+drawn:last-track-button	Dugme za poslednju pesmu	dugme kadar poslednje prethodno scena strelica trougao
+drawn:upwards-button	Dugme za kretanje nagore	crveno dugme gore nagore strelica
+drawn:fast-up-button	Dugme za brzo kretanje nagore	brzo dugme dvostruko gore nagore strelica
+drawn:downwards-button	Dugme za kretanje nadole	crveno dole dugme kretanje nadole strelica
+drawn:fast-down-button	Dugme za brzo kretanje nadole	brzo dole dugme dvostruko nadole strelica
+drawn:shuffle-tracks-button	Dugme za nasumično puštanje	dugme nasumično strelica ukršteno
+drawn:repeat-button	Dugme za ponavljanje	dugme nadesno ponavljanje strelice udesno
+drawn:repeat-single-button	Dugme za ponavljanje jedne pesme	dugme jednom nadesno strelice udesno
+drawn:cinema	Bioskop	film kamera
+drawn:dim-button	Dugme za zatamnjivanje	dugme osvetljenost slabo tamno zatamnjivanje
+drawn:bright-button	Dugme za povećavanje osvetljenosti	dugme osvetljenost svetlina svetlo
+drawn:antenna-bars	Trake jačine signala	jačina mobilni prijem signal telefon
+drawn:wireless	Mobilna mreža	internet kompjuter mreža računar wifi
+drawn:vibration-mode	Režim vibracije	mobilni režim telefon vibracija
+drawn:mobile-phone-off	Isključen mobilni telefon	isključeno mobilni telefon
+drawn:speaker-low-volume	Zvučnik	jačina nisko tiho zvuk
+drawn:speaker-medium-volume	Uključen zvučnik	jačina srednje zvučnik zvuk
+drawn:speaker-high-volume	Pojačan zvučnik	glasno jačina muzika visoko zvučnik zvuk
+drawn:muted-speaker	Isključen zvučnik	isključeno tiho utišano zvučnik zvuk
+drawn:bell-with-slash	Precrtano zvono	isključeno precrtano tišina zabranjeno zvono zvuk
+drawn:loudspeaker	Razglas	glasno komunikacija zvuk
+drawn:megaphone	Megafon	navijanje zvuk
+drawn:mens-room	Muški toalet	muški toalet ve-ce
+drawn:womens-room	Ženski toalet	toalet ve-ce ženski
+drawn:restroom	Toalet	ve-ce
+drawn:baby-symbol	Simbol za bebu	beba presvlačenje simbol
+drawn:wheelchair-symbol	Invalidska kolica	invalidnost kolica pristup simbol
+drawn:potable-water	Voda za piće	piće pitka voda
+drawn:litter-in-bin-sign	Bacanje otpada u korpu	korpa otpaci otpad znak
+drawn:passport-control	Kontrola pasoša	kontrola pasoš
+drawn:customs	Carina	pakovanje
+drawn:baggage-claim	Preuzimanje prtljaga	avion preuzimanje prtljag putovanje
+drawn:left-luggage	Ostavljeni prtljag	odlaganje ormarić ormarići ostavljeno prtljag
+drawn:p-button	Znak za parking	dugme P parkiranje
+drawn:atm-sign	Znak za bankomat	banka bankomat gotovina keš novac znak
+drawn:water-closet	Ve-ce	klozet nužnik toalet voda wc
+drawn:place-of-worship	Verski objekat	religija svetilište vera
+drawn:female-sign	Ženski znak	žena
+drawn:male-sign	Muški znak	muškarac
+drawn:transgender-symbol	Transrodni simbol	transrodno
+drawn:medical-symbol	Medicinski znak	eskulapijus medicina osoblje znak
+drawn:atom-symbol	Simbol za atom	ateista atom simbol
+drawn:latin-cross	Latinski krst	hrišćanstvo krst latinski religija
+drawn:orthodox-cross	Pravoslavni krst	hrišćanstvo krst pravoslavni religija
+drawn:star-of-david	Davidova zvezda	david jevreji judaizam religija zvezda
+drawn:menorah	Menora	religija sveća svećnjak
+drawn:star-and-crescent	Zvezda i polumesec	islam muslimani polumesec Ramazan religija zvezda
+drawn:om	Om	hinduizam religija
+drawn:wheel-of-dharma	Darmin točak	budizam darma religija točak
+drawn:yin-yang	Jin i jang	jang jin religija taoizam
+drawn:khanda	Kanda	religija sik
+drawn:dotted-six-pointed-star	Šestokraka zvezda sa tačkom	judaizam šestokraka sreća zvezda
+drawn:peace-symbol	Simbol mira	isceljivanje mir simbol
+drawn:aries	Ovan u horoskopu	horoskop ovan zodijak
+drawn:taurus	Bik u horoskopu	bik horoskop zodijak
+drawn:gemini	Blizanci u horoskopu	blizanci horoskop zodijak
+drawn:cancer	Rak u horoskopu	horoskop rak zodijak
+drawn:leo	Lav u horoskopu	horoskop lav zodijak
+drawn:virgo	Devica u horoskopu	devica horoskop zodijak
+drawn:libra	Vaga u horoskopu	horoskop vaga zodijak
+drawn:scorpio	Škorpija u horoskopu	horoskop škorpija zodijak
+drawn:sagittarius	Strelac u horoskopu	horoskop strelac zodijak
+drawn:capricorn	Jarac u horoskopu	horoskop jarac zodijak
+drawn:aquarius	Vodolija u horoskopu	horoskop vodolija zodijak
+drawn:pisces	Ribe u horoskopu	horoskop ribe zodijak
+drawn:ophiuchus	Zmijonoša	horoskop zmija zodijak
+drawn:heart-suit	Herc	emocija igra karta srce
+drawn:spade-suit	Pik	igra karta
+drawn:club-suit	Tref	igra karta
+drawn:diamond-suit	Karo	igra karta kocka
+drawn:broken-heart	Slomljeno srce	emocija slomljeno srce tuga usamljenost
+drawn:growing-heart	Srce koje raste	cmok emocija nervoza poljupci puls pulsiranje rastuće srce uzbuđenost
+drawn:beating-heart	Srce koje kuca	emocija kardio kucanje ljubav puls pulsiranje srce
+drawn:revolving-hearts	Srca koja se okreću	emocija godišnjica okretanje srca srce
+drawn:two-hearts	Dva srca	dva emocija godišnjica ljubav poljupci srca srce sudar
+drawn:sparkling-heart	Blistavo srce	dobro emocija iskre jutro noć poljupci srce uzbuđenost
+drawn:heart-with-arrow	Srce probodeno strelom	emocija kupidon ljubav romantika srce strela sudar zaljubljeni
+drawn:heart-with-ribbon	Srce sa mašnicom	emocija godišnjica poljupci srce traka
+drawn:heart-decoration	Ukras sa srcem	belo emocija ljubičasto srce ukras
+drawn:heart-exclamation	Ukrasni uzvičnik u obliku velikog srca	interpunkcija srce teško uzvičnik
+drawn:heart-on-fire	Zapaljeno srce	gori ljubav požuda srce sveto vatra
+drawn:mending-heart	Ranjeno srce	dobro lečenje oporavak poboljšanje srce zdravije
+drawn:love-letter	Ljubavno pismo	ljubav pismo pošta romantika srce zaljubljeni
+drawn:kiss-mark	Otisak poljupca	emocija ljubljenje otisak poljubac romantika seksi srce usne
+drawn:heavy-dollar-sign	Crni znak za dolar	dolar keš naplata novac pare plati valuta znak
+drawn:hundred-points	Sto poena	100 poeni potpuno rezultat savršeno sto
+drawn:anger-symbol	Simbol ljutnje	bes ljuto simbol strip uznemirenost
+drawn:collision	Sudar	bomba bum eksplozija strip
+drawn:dizzy	Vrtoglavica	padanje sijanje strip zvezda zvezde
+drawn:zzz	Spavanje	laku noć noć pospanost strip umor zzz
+drawn:sweat-droplets	Kapljice znoja	kapljica kapljice prskanje strip trening vežbanje voda znoj
+drawn:dashing-away	Bežanje	brzo dim oblak prdež sprint strip trčanje
+drawn:hole	Rupa	
+drawn:speech-balloon	Oblačić za govor	dijalog govor kucanje oblačić poruka razgovor sms strip tekst
+drawn:left-speech-bubble	Oblačić za govor usmeren nalevo	dijalog govor levo oblačić
+drawn:right-anger-bubble	Oblačić za ljutiti govor usmeren desno	bes desno ljutnja oblačić
+drawn:thought-balloon	Oblačić za misli	crtani film ideja misao oblačić odluka razmišljanje san sanjarenje strip
+drawn:eye-in-speech-bubble	Oko u oblačiću dijaloga	oblačić oko svedok
+drawn:musical-note	Nota	muzika note notni zvuk
+drawn:musical-notes	Note	muzika nota notni zvuk
+drawn:high-voltage	Visok napon	grom munja napon opasnost priroda struja udar visok
+drawn:sparkles	Iskre	iskra magija zvezda
+drawn:sparkle	Iskra	* iskra
+drawn:eight-spoked-asterisk	Osmokraka zvezda	* osmokraka zvezdica
+drawn:eight-pointed-star	Osmokraka zvezdica	* osmokraka zvezda
+drawn:trident-emblem	Amblem trozupca	alat amblem brod Posejdon sidro trozubac
+drawn:fleur-de-lis	Ljiljan	heraldika vitezovi
+drawn:name-badge	Značka sa imenom	ime značka
+drawn:part-alternation-mark	Znak za razdvajanje delova	deo razdvajanje znak
+drawn:curly-loop	Petlja	zaobljeno
+drawn:double-curly-loop	Dvostruka petlja	dvostruko petlja zaobljeno
+drawn:wavy-dash	Talasasta crta	crta interpunkcija talasasto
+drawn:diamond-with-a-dot	Romb sa tačkom	geometrija romb strip tačka
+drawn:triangular-flag	Trouglasta zastava	golf gradilište pošta trouglasta zastava
+drawn:black-flag	Crna zastava	crna vijorenje zastava
+drawn:white-flag	Bela zastava	bela vijorenje zastava
+drawn:chequered-flag	Zastava za kraj trke	finiš kariran karirana kraj sport trka zastava zastave
+drawn:crossed-flags	Ukrštene zastave	japanski krst proslava ukršteno
+drawn:pirate-flag	Piratska zastava	blago pirat pljačka Veseli Rodžer
+drawn:trophy	Pehar	nagrada pobeda šampion sport trofej
+drawn:military-medal	Orden	medalja navojska proslava
+drawn:sports-medal	Sportska medalja	medalja nagrada pobednik sport zlato
+drawn:1st-place-medal	Zlatna medalja	medalja prvi zlato
+drawn:2nd-place-medal	Srebrna medalja	drugi medalja srebro
+drawn:3rd-place-medal	Bronzana medalja	bronza medalja treći
+drawn:thumbs-up	Palac nagore	+1 da dobro gore palac šaka sviđa
+drawn:thumbs-down	Palac nadole	-1 dobro loš nadole ne palac palčevi šaka
+drawn:victory-hand	Znak pobede	pobeda ruka šaka
+drawn:ok-hand	Znak rukom „u redu“	ekstra OK ruka šaka strava važi
+drawn:raised-hand	Podignuta ruka	baci pet pet ruka šaka stani
+drawn:backhand-index-pointing-left	Kažiprst koji pokazuje ulevo	kažiprst levo pokazivanje prst šaka
+drawn:backhand-index-pointing-up	Kažiprst koji pokazuje nagore otpozadi	gore kažiprst nagore pokazivanje prst šaka
+drawn:backhand-index-pointing-down	Kažiprst koji pokazuje nadole otpozadi	dole kažiprst nadole pokazivanje prst šaka
+drawn:index-pointing-at-the-viewer	Kažiprst koji pokazuje prema gledaocu	bocnuti gledalac kažiprst pokazivanje prst šaka ti
+drawn:skull	Lobanja	bajka čudovište lice lmao smrt telo
+drawn:skull-and-crossbones	Lobanja sa ukrštenim kostima	čudovište kost kosti lice lobanja smrt
+drawn:ghost	Duh	bajka čudovište fantazija lice strašno stvorenje uzbuđeno
+drawn:alien	Vanzemaljac	bajka čudovište fantazija lice nlo stvorenje svemir
+drawn:robot	Robotsko lice	čudovište lice robot
+drawn:slightly-smiling-face	Blago nasmejano lice	lice osmeh
+drawn:grinning-face	Lice sa širokim osmehom	lice široki osmeh usta zubi
+drawn:winking-face	Lice koje namiguje	flertovanje lice namigivanje
+drawn:neutral-face	Lice sa neutralnim izrazom	bezlično lice ljubomora neutralno
+drawn:slightly-frowning-face	Lice koje se blago mršti	lice mrštenje tuga
+drawn:crying-face	Lice koje plače	lice nedostaješ nesrećno osećanja plače plakanje suze tuga tužno
+drawn:face-with-tears-of-joy	Lice sa suzama radosnicama	hahaha lice lol plačem radost smeh suza suze veselje
+drawn:smiling-face-with-heart-eyes	Nasmejano lice sa očima u obliku srca	lice ljubav oči oko osmeh romantika srce
+drawn:smiling-face-with-sunglasses	Nasmejano lice sa naočarima za sunce	kul lice naočare naočare za sunce oči osmeh sunce
+drawn:thinking-face	Lice koje razmišlja	lice razmišljanje
+drawn:astonished-face	Zapanjeno lice	lice šok zapanjenost
+drawn:sleeping-face	Lice koje spava	kako god laku noć lice smor spavanje zevanje zzz
+drawn:angry-face	Ljutito lice	bes frustracija gnev lice sram uzrujanost
+drawn:school	Škola	zgrada
+drawn:open-book	Otvorena knjiga	čitanje knjiga obrazovanje otvoreno romani znanje
+drawn:closed-book	Zatvorena knjiga	knjiga obrazovanje zatvoreno
+drawn:books	Knjige	biblioteka čitanje knjiga obrazovanje romani škola učenje znanje
+drawn:notebook	Sveska	
+drawn:notebook-with-decorative-cover	Sveska sa ukrasnim koricama	knjiga korice obrazovanje škola sveska ukras
+drawn:ledger	Beležnica	sveska
+drawn:bookmark	Obeleživač stranica u knjizi	obeleživač stranica oznaka
+drawn:bookmark-tabs	Stranice sa beleškama	marker obeleživač stranica oznaka traka za obeležavanje
+drawn:scroll	Svitak	papir
+drawn:page-facing-up	Stranica okrenuta nagore	dokument nagore papir stranica
+drawn:page-with-curl	Stranica sa uvijenom ivicom	dokument savijeno stranica
+drawn:spiral-notepad	Beležnica sa spiralom	beleška blok spirala
+drawn:memo	Beleška	dopis komunikacija olovka
+drawn:pencil	Olovka	
+drawn:crayon	Voštana bojica	
+drawn:pen	Hemijska olovka	hemijska
+drawn:fountain-pen	Nalivpero	pero
+drawn:black-nib	Crno pero	crno mastilo pero
+drawn:paintbrush	Slikarska četkica	slikanje
+drawn:writing-hand	Ruka koja piše	pisanje ruka
+drawn:straight-ruler	Lenjir	matematika ravno ugao
+drawn:triangular-ruler	Trougaoni lenjir	lenjir matematika trougao ugao
+drawn:paperclip	Spajalica	
+drawn:linked-paperclips	Povezane spajalice	povezano spajalica spajalice veza
+drawn:pushpin	Pribadača	čioda špenadla
+drawn:round-pushpin	Čioda	mapa okruglo pribadača
+drawn:clipboard	Klipbord	beleške lista
+drawn:abacus	Računaljka	kalkulator računanje
+drawn:input-numbers	Unos brojeva	1234 brojevi unos
+drawn:input-latin-letters	Unos latiničnih slova	abc abeceda latinica slova unos
+drawn:input-latin-uppercase	Unos velikih slova	ABCD latinica slova unos velika
+drawn:input-latin-lowercase	Unos malih slova	abcd latinica mala slova unos
+drawn:input-symbols	Unos simbola	& % ♪ 〒 simboli unos
+drawn:globe-showing-americas	Globus sa Amerikom	Amerika globus južna kugla severna svet zemlja Zemlja
+drawn:globe-showing-europe-africa	Globus sa Evropom i Afrikom	Afrika Evropa Evropa-Afrika globus kugla svet zemlja Zemlja
+drawn:globe-showing-asia-australia	Globus sa Azijom i Australijom	Australija Azija Azija-Australija globus kugla svet zemlja Zemlja
+drawn:world-map	Mapa sveta	karta mapa svet
+drawn:compass	Kompas	magnetni navigacija orijentacija
+drawn:microscope	Mikroskop	alat eksperiment laboratorija nauka
+drawn:telescope	Teleskop	alat nauka
+drawn:test-tube	Epruveta	eksperiment hemičar hemija laboratorija nauka
+drawn:alembic	Alembik	alat hemija
+drawn:dna	Dnk	biolog evolucija gen genetika život
+drawn:artist-palette	Slikarska paleta	kreativno muzej paleta šareno slikar slikarstvo umetnost zabava
+drawn:musical-score	Notni zapis	muzika note notni zapis
+drawn:performing-arts	Scenska umetnost	glumac glumica maska pozorište scena scenska teatar umetnost zabava
+drawn:classical-building	Antička građevina	antika građevina
+drawn:brain	Mozak	inteligentno pamet
+drawn:puzzle-piece	Deo slagalice	deo slagalica trag uklapanje
+drawn:game-die	Kockica za igru	igra kockica kockice zabava
+drawn:student	Student/kinja	diplomac
+drawn:teacher	Učitelj	instruktor profesor
+drawn:bus	Autobus	škola vozilo
+drawn:calendar	Kalendar	datum
+drawn:framed-picture	Ram sa slikom	muzej ram slika slikarstvo umetnost
+drawn:artist	Umetnik	slikar
+drawn:musical-keyboard	Klavijatura	instrument klavir muzika
+drawn:guitar	Gitara	instrument muzika
+drawn:violin	Violina	instrument muzika
+drawn:banjo	Bendžo	muzika žice
+drawn:saxophone	Saksofon	instrument muzika
+drawn:trumpet	Truba	instrument muzika
+drawn:postal-horn	Poštanska truba	pošta poštanski rog truba
+drawn:accordion	Harmonika	instrument
+drawn:flute	Flauta	duvač frula instrument muzika
+drawn:drum	Doboš	bubanj muzika palice
+drawn:long-drum	Timpan	bubanj instrument konga ritam
+drawn:maracas	Maraka	instrument muzika perkusije zvečke
+drawn:microphone	Mikrofon	karaoke muzika pevanje zvuk
+drawn:studio-microphone	Studijski mikrofon	mikrofon muzika studio
+drawn:headphone	Slušalica	slušalice zvuk
+drawn:singer	Pevač	glumac rok zabavljač zvezda
+drawn:level-slider	Klizač za podešavanje	klizač muzika nivo
+drawn:control-knobs	Kontrolna dugmad	dugmad kontrola muzika
+drawn:clapper-board	Režiserska klapa	akcija film klapa režiser
+drawn:film-frames	Kadrovi filma	bioskop film kadrovi
+drawn:ticket	Karta	ulaz
+drawn:admission-tickets	Ulaznice	karta ulaznica
+drawn:woman-dancing	Plesačica	elegantno flamenko ples plesanje salsa tango žena
+drawn:circus-tent	Cirkuski šator	cirkus šator
+drawn:carousel-horse	Konj sa vrteške	konj vrteška
+drawn:statue-of-liberty	Kip slobode	kip Njujork sloboda
+drawn:satellite-antenna	Satelitska antena	antena satelit satelitska tanjir vanzemaljci
+drawn:satellite	Satelit	svemir
+drawn:rocket	Raketa	lansiranje putovanje svemir
+drawn:flying-saucer	Leteći tanjir	leteći NLO tanjir vanzemaljci
+drawn:astronaut	Astronaut	raketa
+drawn:ringed-planet	Planeta sa prstenom	planeta prsten saturn
+drawn:milky-way	Mlečni put	mlečni put svemir
+drawn:globe-with-meridians	Globus sa meridijanima	globalno globus internet kugla meridijani svet veb zemlja Zemlja
+drawn:petri-dish	Petrijeva šolja	bakterija biolog biologija kultura laboratorija petrijeva šolja
+drawn:thermometer	Termometar	vreme
+drawn:stethoscope	Stetoskop	lekar medicina srce
+drawn:syringe	Špric	bolest igla injekcija lek lekar vakcina vakcinacija
+drawn:pill	Pilula	bolest lekar medicina vitamin
+drawn:drop-of-blood	Kap krvi	kap krv krvarenje lek medicina menstruacija povreda
+drawn:adhesive-bandage	Flaster	zavoj
+drawn:crutch	Štaka	invalidnost pomoć povreda štap
+drawn:x-ray	Rendgenski zraci	doktor kosti lobanja medicina skelet
+drawn:anatomical-heart	Anatomsko srce	anatomski kardiologija organ otkucaj puls srce
+drawn:lungs	Pluća	dah disanje izdisaj organ udisaj
+drawn:tooth	Zub	beli biserno zubar zubi
+drawn:bone	Kost	jadac kosti kostur pas
+drawn:eye	Oko	1 jedan telo
+drawn:ear	Uvo	sluh slušanje telo uši zvuk
+drawn:nose	Nos	miris mirisati telo
+drawn:scientist	Naučnik/ca	biologičar fizičar hemičar inženjer naučnik
+drawn:health-worker	Zdravstveni radnik	doktor lekar medicinska sestra terapeut
+drawn:gear	Zupčanik	alat
+drawn:balance-scale	Terazije	alat balans pravda ravnoteža teg vaga zodijak
+drawn:bust-in-silhouette	Silueta čoveka	bista misteriozno senka silueta
+drawn:busts-in-silhouette	Siluete ljudi	bista ljudi prijatelji silueta svi
+drawn:speaking-head	Glava koja govori	glava govor lice silueta
+drawn:baby	Beba	deca mladost novorođenče trudnoća
+drawn:child	Dete	mlađe mlado unuče
+drawn:boy	Dečak	dete mlađe mlado sin unuk
+drawn:girl	Devojčica	ćerka dete devica kćer mlađe mlado unuka zodijak
+drawn:person	Odrasla osoba	odrasla osoba
+drawn:man	Muškarac	brat ortak
+drawn:woman	Žena	dama odrasla osoba
+drawn:person-beard	Osoba sa bradom	brada brkovi osoba
+drawn:older-person	Starija odrasla osoba	baka deka mudrost osoba starost
+drawn:old-man	Starac	deda deka mudrost muškarac odrasla osoba starost
+drawn:old-woman	Starica	baba baka dama mudrost odrasla osoba žena
+drawn:person-standing	Osoba stoji	osoba stajanje stajati
+drawn:person-walking	Pešak	hod hodanje muškarac osoba pešačenje šetanje šetnja tempo
+drawn:person-running	Trkač	brzina brzo dolazak hitro jurnjava kretanje maraton osoba trčanje trka žurba
+drawn:person-in-manual-wheelchair	Osoba u mehaničkim kolicima	kolica pristupačnost
+drawn:person-with-white-cane	Osoba sa pomoćnim štapom	pristupačnost slep
+drawn:people-hugging	Ljudi se grle	doviđenja hvala ljubav prijateljstvo uteha zagrljaj zdravo
+drawn:handshake	Rukovanje	dogovor dogovoreno sastanak
+drawn:pregnant-woman	Trudnica	žena
+drawn:person-feeding-baby	Osoba hrani bebu	beba dadilja dojenje hranjenje roditelj
+drawn:person-raising-hand	Srećna osoba sa podignutom rukom	gestikulacija izabrati osoba ovde pitanje podići ruka
+drawn:person-shrugging	Sleganje ramenima	možda neznanje nznm osoba pokret ravnodušnost sumnja valjda
+drawn:person-in-lotus-position	Lotos poza	joga jogi lotus meditacija mir noge opuštanje osoba poza prekrštene zen
+drawn:footprints	Otisci stopala	bosonog otisak stopalo telo
+drawn:judge	Sudija/nica	pravda sudija
+drawn:farmer	Poljoprivrednik	baštovan
+drawn:cook	Kuvar	šef
+drawn:mechanic	Mehaničar	električar majstor vodoinstalater
+drawn:factory-worker	Radnik u fabrici	fabrika industrija proizvodna traka radnik
+drawn:office-worker	Kancelarijski radnik	arhitekta biznis menadžer
+drawn:technologist	Tehnolog	programer pronalazač softver softveraš
+drawn:pilot	Pilot/kinja	avion pilot
+drawn:firefighter	Vatrogasac / žena vatrogasac	vatrogasac vatrogasno vozilo
+drawn:police-officer	Predstavnik policije	muškarac navod pajkan pandur policajac policija pozornik uhapsiti zakon zaustavljen
+drawn:detective	Inspektor	detektiv špijun
+drawn:guard	Čuvar	gardista london stražar
+drawn:construction-worker	Građevinski radnik	građevina građevinski izgraditi izgradnja kaciga obnoviti osoba popraviti popravka preurediti rad radnik šešir šlem
+drawn:ninja	Nindža	borac nevidljiv osoba rat ratnik skriven ubica
+drawn:person-with-crown	Osoba sa krunom	kralj kraljevski kraljica kruna monarh osoba plemenit plemić plemstvo
+drawn:person-superhero	Super heroj	dobro heroj superheroj supermoć
+drawn:person-mage	Mag	čarobnica čarobnjak čini fantazija igra magija prizivanje veštica
+drawn:santa-claus	Deda Mraz	bajka božić praznik proslava
+drawn:waving-hand	Ruka koja maše	ćao mahanje pozdrav ruka šaka vidimo se zdravo
+drawn:clapping-hands	Ruke koje tapšu	aplauz čestitam čestitke dobro ruka super tapšanje uzbuđenost
+drawn:raising-hands	Podignute ruke	gestikulacija podignuto ruka ruke slavlje ura
+drawn:heart-hands	Ruke koje prave srce	<3 ljubav ruke srce volim
+drawn:open-hands	Rasklopljene šake	džez otvoreno ruka ruke zagrljaj
+drawn:folded-hands	Spojeni dlanovi	gestikulacija molitva moljenje naklon pet pitati ruka ruke spojeno zahvalnost
+drawn:flexed-biceps	Stegnuti biceps	benč biceps mišić nabildovan ruka stegnut telo trening
+drawn:foot	Stopalo	šut zgaziti zglob
+drawn:eyes	Oči	gledanje lice oko telo
+drawn:mouth	Usta	lepota poljubac telo usne
+drawn:house	Kuća	dom
+drawn:house-with-garden	Kuća sa baštom	bašta dom kuća predgrađe
+drawn:houses	Kuće	kuća
+drawn:derelict-house	Zapuštena kuća	dom kuća zapušteno
+drawn:hut	Koliba	dom jurta kuća sklonište
+drawn:office-building	Poslovna zgrada	grad kancelarija posao zgrada
+drawn:department-store	Robna kuća	prodavnica roba zgrada
+drawn:convenience-store	Prodavnica mešovite robe	24 zgrada prodavnica sata
+drawn:factory	Fabrika	zgrada
+drawn:hospital	Bolnica	lekar medicina zgrada
+drawn:bank	Banka	zgrada
+drawn:hotel	Hotel	zgrada
+drawn:post-office	Pošta	Evropa evropsko zgrada
+drawn:stadium	Stadion	
+drawn:building-construction	Gradilište	gradnja kran
+drawn:church	Crkva	hrišćanstvo kapela krst religija zgrada
+drawn:mosque	Džamija	islam muslimani religija
+drawn:synagogue	Sinagoga	hram jevreji judaizam religija
+drawn:hindu-temple	Hindu hram	hindu hram
+drawn:shinto-shrine	Šintoistički hram	hram religija šintoizam svetilište
+drawn:kaaba	Kaba	islam muslimani religija
+drawn:wedding	Venčanje	kapela romantika
+drawn:castle	Dvorac	Evropa evropski zgrada
+drawn:japanese-castle	Japanski dvorac	dvorac Japan japanski zgrada
+drawn:tokyo-tower	Tokijski toranj	Tokio toranj
+drawn:fountain	Fontana	
+drawn:tent	Šator	kampovanje
+drawn:camping	Kampovanje	
+drawn:ferris-wheel	Panoramska vrteška	panorama vrteška
+drawn:roller-coaster	Rolerkoster	voz zabava
+drawn:playground-slide	Tobogan	igra igralište park
+drawn:cityscape	Gradski pejzaž	grad gradski pejzaž
+drawn:cityscape-at-dusk	Grad u sumrak	grad pejzaž sumrak sunce suton veče zalazak zgrada
+drawn:night-with-stars	Zvezdana noć	noć zvezdano zvezde
+drawn:bridge-at-night	Most noću	most noć noću
+drawn:foggy	Maglovito	magla
+drawn:sunrise	Izlazak sunca	jutro priroda sunce svitanje zora
+drawn:sunrise-over-mountains	Izlazak sunca iznad planina	izlazak jutro planina sunce svitanje zora
+drawn:sunset	Zalazak sunca	sumrak sunce suton zalazak zgrada
+drawn:beach-with-umbrella	Plaža sa suncobranom	plaža suncobran
+drawn:desert	Pustinja	
+drawn:desert-island	Pusto ostrvo	ostrvo pustinja
+drawn:national-park	Nacionalni park	nacionalni park
+drawn:mount-fuji	Planina fudži	fudži planina priroda
+drawn:hot-springs	Termalni izvori	izvor para termalno vruće
+drawn:motorway	Autoput	put
+drawn:railway-track	Železnička pruga	pruga voz železnica
+drawn:station	Stanica	voz železnica
+drawn:map-of-japan	Mapa Japana	Japan karta mapa
+drawn:soccer-ball	Fudbalska lopta	fudbal lopta sport
+drawn:basketball	Košarkaška lopta	koš košarka lopta sport
+drawn:american-football	Lopta za američki fudbal	američki fudbal lopta sport
+drawn:baseball	Loptica za bejzbol	bejzbol lopta loptica sport
+drawn:softball	Lopta za softbol	lopta loptica rukavica softbol sport
+drawn:volleyball	Lopta za odbojku	igra lopta odbojka
+drawn:rugby-football	Lopta za ragbi	lopta ragbi sport
+drawn:tennis	Tenis	loptica reket sport
+drawn:badminton	Badminton	igra loptica reket
+drawn:ping-pong	Stoni tenis	loptica pingpong reket sto stoni tenis
+drawn:lacrosse	Lakros	gol lopta sport štap
+drawn:cricket-game	Kriket	igra loptica palica
+drawn:field-hockey	Hokej na travi	hokej lopta loptica palica teren trava
+drawn:ice-hockey	Štap i pak za hokej	hokej igra led pak palica
+drawn:curling-stone	Kamen za karling	igra kamen karling metla
+drawn:bowling	Kuglanje	igra kegla kugla sport
+drawn:pool-8-ball	Bilijar	8 igra kugla osam osmica
+drawn:flying-disc	Frizbi	disk leteći
+drawn:boxing-glove	Bokserska rukavica	boks rukavica
+drawn:goal-net	Gol	mreža
+drawn:flag-in-hole	Zastavica u rupi	golf rupa sport zastavica
+drawn:bullseye	Pogodak u centar	centar igra meta pikado pogodak strelica zabava
+drawn:fishing-pole	Štap za pecanje	pecanje riba sport štap zabava
+drawn:diving-mask	Maska za ronjenje	maska ronilac ronjenje
+drawn:ice-skate	Klizaljka	klizanje led
+drawn:roller-skate	Rolšua	koturaljka roleri sport
+drawn:skateboard	Skejtbord	skejt točkovi
+drawn:skis	Skije	skijanje sneg sport
+drawn:sled	Sanke	saonice sneg
+drawn:kite	Zmaj na vetar	jedrenje letenje zmaj
+drawn:person-biking	Osoba na biciklu	bajker bajs bicikl biciklica biciklista biciklizam osoba sport
+drawn:person-mountain-biking	Osoba na brdskom biciklu	bajs bicikl biciklica biciklista biciklizam brdski osoba sport
+drawn:person-swimming	Osoba pliva	osoba plivač plivanje plivati sport triatlon
+drawn:person-surfing	Osoba surfuje	more osoba plaža sport strava surfer surfovanje talasi
+drawn:person-rowing-boat	Čamac na vesla	čamac jezero kanu osoba pecanje reka splav vesla veslač
+drawn:person-playing-water-polo	Vaterpolo	osoba plivanje polo sport vaterpolista voda
+drawn:person-lifting-weights	Osoba diže tegove	bodibilder dizač osoba šipka tegovi težina trening vežba
+drawn:person-climbing	Penjanje	gore osoba penjač planina šenjanje stepa
+drawn:person-golfing	Osoba igra golf	golf loptica osoba
+drawn:person-fencing	Mačevalac	mač mačevanje osoba
+drawn:person-wrestling	Rvanje	borba duel dvoboj ljudi ring sport turnir
+drawn:person-cartwheeling	Gimnastičarska zvezda	aktivna gimnastika kolut okret osoba pokret salto sreća uzbuđenje zvezda
+drawn:person-bouncing-ball	Osoba sa loptom	dribling igrač košarka lopta mrežica osoba prvenstvo sport tapkanje
+drawn:person-playing-handball	Rukomet	atletika bacanje bacati baciti gađati lopta osoba rukometaš sport uhvatiti
+drawn:person-juggling	Osoba žonglira	balansirati multitasking osoba posao rukovanje tačka upravljati veština žongler žongliranje
+drawn:horse-racing	Trke konja	džokej jahanje konj sport trkanje
+drawn:skier	Skijaš	skijanje sneg
+drawn:snowboarder	Vozač snouborda	skijanje sneg snoubord snouborder sport
+drawn:man-dancing	Plesač	čovek elegantno flamenko ples plesanje salsa tango
+drawn:canoe	Kanu	čamac
+drawn:sailboat	Jedrenjak	čamac jahta more odmor
+drawn:parachute	Padobran	jedro paraglajding
+drawn:video-game	Video igra	igra kontroler video zabava
+drawn:joystick	Džojstik	igra video
+drawn:slot-machine	Slot-mašina	igra kazino kockanje slot
+drawn:chess-pawn	Šahovski pešak	pion potrošan šah
+drawn:joker	Džoker	igra karta kartanje karte
+drawn:mahjong-red-dragon	Crveni zmaj iz madžonga	crveno igra madžong zmaj
+drawn:flower-playing-cards	Karte za igranje sa cvetom	cvet japanski karta kartanje
+drawn:yo-yo	Jojo	igračka njihanje
+drawn:water-pistol	Vodeni pištolj	alat oružje pištolj revolver voda
+drawn:mirror-ball	Disko kugla	disko kugla ogledalo ples sjaj zabava žurka
+drawn:piata	Pinjata	proslava slatkiši žurka
+drawn:party-popper	Konfete u tubi	konfete proslava rođendan zabava
+drawn:confetti-ball	Konfete u lopti	konfete kugla proslava slavlje žurka
+drawn:fireworks	Vatromet	bum proslava zabava
+drawn:sparkler	Prskalica	bum iskra proslava vatromet
+drawn:firecracker	Petarda	dinamit eksploziv pucanje vatromet
+drawn:christmas-tree	Božićna jelka	božić jelka proslava
+drawn:jack-o-lantern	Svetiljka od bundeve	noć proslava svetiljka tikva veštica
+drawn:pine-decoration	Dekoracija borovima	bambus biljka bor dekoracija japan proslava
+drawn:tanabata-tree	Drvo tanabata	japanski proslava tanabata zastava
+drawn:carp-streamer	Vetrokaz u obliku šarana	proslava šaran uzana zastava
+drawn:japanese-dolls	Japanske lutke	festival japanski lutka lutke proslava
+drawn:wind-chime	Eolska zvona	eolska proslava vetar zvono
+drawn:moon-viewing-ceremony	Ceremonija u čast meseca	ceremonija mesec proslava svečanost
+drawn:red-envelope	Crvena koverta	crveno dar dobro kovertta novac poklon sreća
+drawn:reminder-ribbon	Spomen-traka	podsetnik proslava spomen
+drawn:automobile	Automobil	auto vozilo vožnja
+drawn:oncoming-automobile	Automobil spreda	auto automobil dolazak spreda vozilo
+drawn:sport-utility-vehicle	Kamp-vozilo	auto rekreacija vozilo vožnja
+drawn:pickup-truck	Pikap vozilo	auto kamionet pikap teretno transport vozilo
+drawn:taxi	Taksi	vozilo
+drawn:oncoming-taxi	Taksi spreda	dolazak spreda taksi
+drawn:police-car	Policijski automobil	automobil patrola policija
+drawn:oncoming-police-car	Policijski automobil spreda	automobil dolazak policija spreda
+drawn:ambulance	Hitna pomoć	ambulanta hitna vozilo
+drawn:fire-engine	Vatrogasni kamion	kamion požar vatrogasci vozilo
+drawn:oncoming-bus	Autobus spreda	autobus dolazak spreda
+drawn:trolleybus	Trolejbus	autobus tramvaj vozilo
+drawn:minibus	Minibus	kombi vozilo vožnja
+drawn:delivery-truck	Teretni kamion	dostava kamion teretno vozilo
+drawn:articulated-lorry	Kamion sa prikolicom	kamion prikolica selidba vozilo
+drawn:tractor	Traktor	vozilo
+drawn:racing-car	Trkački automobil	automobil trka trkački
+drawn:motorcycle	Motocikl	trka
+drawn:motor-scooter	Skuter	motor
+drawn:auto-rickshaw	Auto rikša	auto rikša tuk
+drawn:bicycle	Bicikl	biciklista điro vožnja
+drawn:kick-scooter	Trotinet	
+drawn:manual-wheelchair	Kolica na ručni pogon	kolica mehaničko pristupačnost ručno
+drawn:motorized-wheelchair	Motorna kolica	kolica motor motorna pristupačnost
+drawn:locomotive	Lokomotiva	mašina para putovanje voz železnica
+drawn:railway-car	Vagon	električni pruga tramvaj trolejbus voz vozilo železnica
+drawn:high-speed-train	Brzi voz	brzina šinkansen voz železnica
+drawn:bullet-train	Brzi voz sa zaobljenim vrhom	brzina putovanje šinkansen voz vrh zaobljeno železnica
+drawn:train	Voz	železnica
+drawn:metro	Metro	podzemna železnica
+drawn:light-rail	Gradska železnica	grad monorejl železnica
+drawn:tram	Tramvaj	trolejbus
+drawn:tram-car	Vagon tramvaja	tramvaj trolejbus vagon
+drawn:monorail	Monorejl	vozilo
+drawn:mountain-railway	Planinska železnica	planina putovanje vagon železnica
+drawn:suspension-railway	Viseća železnica	viseća železnica
+drawn:mountain-cableway	Planinska žičara	gondola planina vozilo žičara
+drawn:aerial-tramway	Viseći tramvaj	gondola tramvaj vazduh viseći vozilo žičara
+drawn:airplane	Avion	putovanje vozilo
+drawn:small-airplane	Mali avion	avion mali vozilo
+drawn:airplane-departure	Poletanje aviona	avion odlazak poletanje
+drawn:airplane-arrival	Sletanje aviona	avion dolazak sletanje
+drawn:helicopter	Helikopter	putovanje vozilo
+drawn:speedboat	Gliser	čamac jezero leto luksuz putovanje
+drawn:motor-boat	Jahta	čamac vozilo
+drawn:ferry	Trajekt	čamac
+drawn:passenger-ship	Putnički brod	brod putnički putnik
+drawn:ship	Brod	putnik vozilo
+drawn:anchor	Sidro	alat brod
+drawn:ring-buoy	Pojas za spasavanje	bova plivanje plutanje pojas spas spasavanje spasilac spasiti
+drawn:wheel	Točak	auto guma krug skrenuti vozilo
+drawn:horizontal-traffic-light	Horizontalni semafor	horizontalni raskrsnica saobraćaj semafor signalizacija svetlo
+drawn:vertical-traffic-light	Vertikalni semafor	raskrsnica saobraćaj semafor signalizacija svetlo vertikalni
+drawn:police-car-light	Policijska rotacija	policija rotacija rotaciono svetlo uzbuna vozilo
+drawn:bus-stop	Autobuska stanica	autobus autobuska stanica
+drawn:briefcase	Torba	kancelarija
+drawn:file-folder	Fascikla	datoteka
+drawn:open-file-folder	Otvorena fascikla	datoteka fascikla folder otvoreno
+drawn:card-index-dividers	Razdelnici za katalog kartica	indeks kartica razdelnici
+drawn:card-file-box	Kutija sa karticama	datoteka kartica kartoteka kutija
+drawn:file-cabinet	Ormar za kartoteku	kartoteka orman ormar papir
+drawn:wastebasket	Korpa za đubre	đubre kanta korpa otpaci smeće
+drawn:card-index	Katalog kartica	indeks kartica kartice katalog rolodeks
+drawn:tear-off-calendar	Kalendar sa odvojivim listovima	kalendar
+drawn:spiral-calendar	Kalendar sa spiralom	blok kalendar spirala
+drawn:newspaper	Novine	komunikacija papir vesti
+drawn:rolled-up-newspaper	Umotane novine	novine papir umotano vesti
+drawn:chart-increasing	Grafikon sa uzlaznim trendom	grafikon nagore rast trend
+drawn:chart-decreasing	Grafikon sa opadajućim trendom	grafikon negativno opadajući opadanje pad podaci trend
+drawn:bar-chart	Trakasti grafikon	grafikon podaci traka
+drawn:chart-increasing-with-yen	Grafikon porasta sa znakom jena	banka grafikon jen novac rast trend tržište uzlazni valuta
+drawn:e-mail	Imejl	pismo pošta
+drawn:incoming-envelope	Koverta koja stiže	dolazno imejl koverta pismo pošta primanje
+drawn:envelope-with-arrow	Koverta sa strelicom	imejl koverta nadole odlazno pismo pošta slanje strelica
+drawn:outbox-tray	Pregrada sa odlaznom poštom	odlazna pošta pismo pošta slanje
+drawn:inbox-tray	Pregrada sa dolaznom poštom	dolazna pošta pismo pošta primanje
+drawn:ballot-box-with-ballot	Glasačka kutija sa listićem	glasački listić kutija
+drawn:ribbon	Mašnica	proslava
+drawn:nazar-amulet	Nazar	amajlija amulet nazar perla plava talisman urok
+drawn:hamsa	Hamsa	amulet dlan Fatima Marija Mirjam ruka sreća vodič zaštita zaštititi

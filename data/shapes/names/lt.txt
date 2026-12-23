@@ -1,0 +1,1085 @@
+drawn:chair	Kėdė	daiktas sėdėti
+drawn:couch-and-lamp	Sofa ir lempa	lempa sofa viešbutis
+drawn:bed	Lova	miegoti viešbutis
+drawn:bathtub	Vonia	
+drawn:shower	Dušas	vanduo
+drawn:toilet	Tualetas	
+drawn:door	Durys	
+drawn:window	Langas	atvėrimas perregimas rėmas šviežias oras vaizdas
+drawn:mirror	Veidrodis	atspindys atšvaitas makiažas reflektorius
+drawn:elevator	Elevatorius	keltuvas liftas prieinamumas
+drawn:ladder	Kopėčios	lipti žingsnis
+drawn:basket	Pintinė	daiktas iškyla skalbiniai ūkininkavimas
+drawn:bucket	Kibiras	
+drawn:broom	Šluota	ragana šlavimas valymas
+drawn:sponge	Kempinė	akytas praustis sugeriantis
+drawn:soap	Muilas	maudytis muilinė muilinti plytelė praustis
+drawn:bubbles	Burbulai	burbulas muilas perlas po vandeniu švara
+drawn:toothbrush	Dantų šepetėlis	dantys higiena šepetėlis valyti vonios kambarys
+drawn:lotion-bottle	Losjono buteliukas	apsauga nuo saulės drėkinamasis kremas kremas kremas nuo saulės losjonas šampūnas
+drawn:razor	Skustuvas	aštrus skusti
+drawn:roll-of-paper	Popieriaus ritinys	popieriniai rankšluosčiai tualetinis popierius
+drawn:plunger	Santechninė pompa	pompa santechnikas siurbimas tualetas
+drawn:mouse-trap	Pelėkautai	pasala spąstai sūris
+drawn:safety-pin	Žiogelis	pankrokas vystyklai
+drawn:umbrella	Skėtis	drabužiai lietus
+drawn:closed-umbrella	Suskleistas skėtis	drabužiai lietus skėtis
+drawn:umbrella-with-rain-drops	Skėtis su lietaus lašais	drabužiai lašas lietus oras skėtis
+drawn:umbrella-on-ground	Skėtis ant žemės	lietus saulė skėtis
+drawn:glasses	Akiniai	akys apranga drabužiai
+drawn:sunglasses	Akiniai nuo saulės	akiniai akys drabužiai tamsūs
+drawn:goggles	Apsauginiai akiniai	akių apsauga nardymas plaukimas suvirinimas
+drawn:t-shirt	Marškinėliai	drabužiai kasdieniai marškiniai vyras
+drawn:womans-clothes	Moteriški drabužiai	drabužiai moteris palaidinė
+drawn:running-shirt	Bėgimo marškinėliai	atletika bėgimas juosta marškinėliai
+drawn:jeans	Džinsai	drabužiai kasdieniai kelnės trumpikės
+drawn:shorts	Šortai	apatiniai drabužis maudymosi kostiumas trumpikės
+drawn:dress	Suknelė	drabužiai
+drawn:coat	Paltas	drabužis striukė švarkas
+drawn:lab-coat	Laboratorinis chalatas	bandymas drabužiai gydytojas medicina mokslas mokslininkas
+drawn:safety-vest	Gelbėjimosi liemenė	drabužis gelbėjimosi kritinė padėtis liemenė
+drawn:scarf	Skara	drabužis kaklas šalikas šalta
+drawn:gloves	Pirštinės	drabužis ranka
+drawn:socks	Kojinės	blauzdinė drabužis
+drawn:necktie	Kaklaraištis	biuras drabužiai marškiniai
+drawn:kimono	Kimono	drabužiai patogu
+drawn:sari	Saris	apranga drabužis suknelė
+drawn:martial-arts-uniform	Kovos sporto šakos uniforma	dziudo karatė kovos menas sportas uniforma
+drawn:one-piece-swimsuit	Vientisas maudymosi kostiumėlis	drabužis maudymosi kostiumėlis
+drawn:bikini	Bikinis	drabužiai maudymosi kostiumėlis moteris paplūdimys plaukti
+drawn:briefs	Trumpikės	apatiniai drabužis maudymosi kostiumėlis viena dalis
+drawn:mans-shoe	Vyriškas batas	batai batas drabužiai vyras
+drawn:running-shoe	Bėgimo batelis	atletiškas batai batas drabužiai sportinis batelis
+drawn:hiking-boot	Žygio batai	aulinis batas batas kuprinė rudas batas stovyklavietė žygiai
+drawn:flat-shoe	Lygiapadis batelis	avalynė be raištelių baleto batelis batai patogu šlepetė
+drawn:high-heeled-shoe	Aukštakulnis batelis	batai batas drabužiai kulnas moteris
+drawn:womans-sandal	Moteriška basutė	basutė batai batas drabužiai moteris sandalas
+drawn:womans-boot	Moteriškas batas	batai batas batelis drabužiai ilgaaulis batas moteris
+drawn:ballet-shoes	Baleto bateliai	baletas batai šokis
+drawn:thong-sandal	Sandalai su dirželiu	batai dirželiai paplūdimio sandalai paplūdimio šlepetė sandalai šlepetė
+drawn:crown	Karūna	drabužiai karalienė karalius
+drawn:womans-hat	Moteriška skrybėlė	drabužiai moteris skrybėlė
+drawn:top-hat	Cilindras	aukšta drabužiai kepurė skrybėlė
+drawn:graduation-cap	Mokyklos baigimo kepurėlė	baigimas drabužiai kepurė kepurėlė šventė
+drawn:billed-cap	Reklaminė kepurė	beisbolo kepuraitė drabužis kepurė kepurė su snapeliu
+drawn:military-helmet	Kareiviškas šalmas	armija kareivis kariuomenė karys šalmas
+drawn:rescue-workers-helmet	Šalmas su baltu kryžiumi	kepurė kryžius pagalba šalmas veidas
+drawn:purse	Piniginė	apsipirkimas drabužiai monetos
+drawn:handbag	Rankinė	drabužiai krepšys
+drawn:clutch-bag	Maišelis	drabužiai drabužių krepšys krepšys rankinė
+drawn:shopping-bags	Pirkinių krepšeliai	apsipirkimas krepšys viešbutis
+drawn:backpack	Mokyklinė kuprinė	krepšys kuprinė mokykla
+drawn:luggage	Bagažas	kelionė lagaminas pakavimas
+drawn:lipstick	Lūpų dažai	kosmetika lūpdažis makiažas
+drawn:nail-polish	Nagų lakas	kosmetika lakas manikiūras nagai priežiūra
+drawn:hair-pick	Plaukų šukutės	juodaodžių plaukai rinkti šukos šukuoti
+drawn:ring	Žiedas	deimantas sužadėtuvės vestuvės
+drawn:gem-stone	Brangakmenis	deimantas juvelyrika romantika sužadėtuvės
+drawn:folding-hand-fan	Sulankstoma vėduoklė	aušinimas drovus flirtas karšta plazdėjimas šokti vėsinimas
+drawn:prayer-beads	Rožinis	drabužiai karoliai melstis religija vėrinys
+drawn:kitchen-knife	Virtuvinis peilis	ginklas įrankiai įrankis maisto gaminimas peilis
+drawn:spoon	Šaukštas	įrankiai įrankis
+drawn:fork-and-knife	Šakutė ir peilis	įrankiai maisto gaminimas peilis šakutė
+drawn:fork-and-knife-with-plate	Šakutė ir peilis su lėkšte	įrankiai lėkštė maisto gaminimas peilis šakutė
+drawn:chopsticks	Lazdelės	haši įrankiai
+drawn:jar	Stiklainis	indas niekas padažas prieskonis saugoti tuščias
+drawn:amphora	Senovinė vaza	maisto gaminimas vandenis vaza zodiakas
+drawn:teapot	Arbatinukas	arbata gėrimas maistas puodas
+drawn:hot-beverage	Karštas gėrimas	arbata garuoja gėrimas gerti karšta kava
+drawn:wine-glass	Vyno taurė	baras gėrimas gerti taurė vynas
+drawn:cocktail-glass	Kokteilio taurė	baras gėrimas kokteilis taurė
+drawn:coin	Moneta	auksas lobis metalas pinigai sidabras
+drawn:money-bag	Pinigų maišas	doleris maišas pinigai
+drawn:dollar-banknote	Dolerio banknotas	bankas banknotas doleris pinigai valiuta
+drawn:euro-banknote	Euro banknotas	bankas banknotas euras pinigai valiuta
+drawn:pound-banknote	Svaro sterlingų banknotas	bankas banknotas pinigai svaras sterlingų valiuta
+drawn:yen-banknote	Jenos banknotas	bankas banknotas jena pinigai valiuta
+drawn:money-with-wings	Pinigai su sparnais	bankas banknotas doleris pinigai
+drawn:credit-card	Kredito kortelė	bankas kortelė kreditas pinigai
+drawn:receipt	Čekis	apskaita įrodymai
+drawn:shopping-cart	Pirkinių vežimėlis	apsipirkimas parduotuvė vežimėlis
+drawn:watch	Laikrodis	laikas
+drawn:alarm-clock	Žadintuvas	laikas laikrodis laukti signalas
+drawn:stopwatch	Chronometras	laikas laikmatis laikrodis
+drawn:timer-clock	Laikmatis	laikas laikrodis
+drawn:mantelpiece-clock	Virš židinio laikomas laikrodis	laikas laikrodis
+drawn:three-oclock	Trys valandos	00 3 3:00 laikas laikrodis trys valandos
+drawn:ten-oclock	Dešimt valandų	00 10 10:00 dešimt laikas laikrodis valandos
+drawn:hourglass-done	Smėlio laikrodis	laikas laikmatis laikrodis smėlis
+drawn:hourglass-not-done	Smėlio laikrodis su krentančiu smėliu	laikas laikmatis laikrodis smėlio laikrodis smėlis
+drawn:mobile-phone	Mobilusis telefonas	mobilusis prietaisas telefonas
+drawn:telephone	Telefonas	
+drawn:telephone-receiver	Telefono ragelis	prietaisas ragelis telefonas
+drawn:pager	Gaviklis	bedravimas
+drawn:fax-machine	Fakso aparatas	faksas
+drawn:battery	Baterija	
+drawn:low-battery	Išeikvota baterija	akumuliatorius elektronika išeikvota energija išeikvotas akumuliatorius mažai energijos
+drawn:electric-plug	Elektros kištukas	elektra kištukas
+drawn:light-bulb	Lemputė	elektra idėja komiksas šviesa
+drawn:flashlight	Žibintuvėlis	deglas elektra įrankis šviesa
+drawn:candle	Žvakė	šviesa
+drawn:diya-lamp	Žibalinė lempa	daiktas lempa žibalas žvakė
+drawn:red-paper-lantern	Raudonas popierinis žibintas	baras popierinis žibintas raudonas šviesa žibintas
+drawn:laptop	Skreitinis kompiuteris	asmeninis buras kompiuteris nešiojamas kompiuteris
+drawn:desktop-computer	Stalinis kompiuteris	kompiuteris stalinis
+drawn:printer	Spausdintuvas	kompiuteris
+drawn:keyboard	Klaviatūra	kompiuteris prietaisas
+drawn:computer-mouse	Kompiuterio pelė	kompiuteris pelė prietaisas
+drawn:floppy-disk	Diskelis	diskas kompiuteris
+drawn:optical-disk	Optinis diskas	CD diskas kompaktinis diskas kompiuteris optinis
+drawn:television	Televizorius	TV vaizdo įrašas
+drawn:radio	Radijas	pramogos vaizdo įrašas
+drawn:camera	Fotoaparatas	asmenukė vaizdo įrašas
+drawn:camera-with-flash	Fotoaparatas su blykste	blykstė fotoaparatas vaizdo įrašas
+drawn:video-camera	Vaizdo kamera	fotoaparatas vaizdo įrašas
+drawn:movie-camera	Filmavimo kamera	filmas kamera kinas
+drawn:film-projector	Filmų projektorius	filmas kinas projektorius vaizdo įrašas
+drawn:videocassette	Vaizdo įrašų kasetė	juosta kasetė senovinė vaizdo įrašas VHS
+drawn:hammer	Plaktukas	įrankis
+drawn:axe	Kirvis	daiktas kapoti mediena
+drawn:pick	Kirstuvas	įrankis kasimas
+drawn:hammer-and-pick	Plaktuvas ir kirstuvas	įrankis kirstuvas plaktukas plaktukas ir kirstuvas
+drawn:hammer-and-wrench	Plaktukas ir veržliaraktis	įrankis plaktukas veržliaraktis
+drawn:wrench	Veržliaraktis	įrankis
+drawn:screwdriver	Atsuktuvas	įrankis varžtas
+drawn:nut-and-bolt	Veržlė ir varžtas	įrankis varžtas veržlė
+drawn:carpentry-saw	Pjūklas	dailidė įrankis mediena
+drawn:clamp	Suspaudimas	įrankis spaustuvai
+drawn:hook	Kablys	grobis sugauti
+drawn:toolbox	Įrankių rinkinys	dėžė įrankis mechanikas
+drawn:magnet	Magnetas	magnetinis pasaga trauka
+drawn:link	Jungtis	jungtys
+drawn:broken-chain	Nutraukta grandinė	grandinė laisvė nutrūkusi
+drawn:chains	Grandinės	grandinė
+drawn:key	Raktas	saugu slaptažodis spyna
+drawn:old-key	Senas raktas	raktas sena spyna
+drawn:locked	Spyna	saugu uždaryta užrakinta
+drawn:unlocked	Atrakinta spyna	atidaryta atrakinta spyna
+drawn:locked-with-key	Užrakinta spyna su raktu	raktas saugu spyna uždaryta
+drawn:locked-with-pen	Spyna ir rašiklis	privatumas rašalas rašiklis smaigalys spyna
+drawn:shield	Skydas	ginklas
+drawn:dagger	Durklas	ginklas peilis
+drawn:crossed-swords	Sukryžiuoti kardai	ginklai kardai sukryžiuoti
+drawn:bow-and-arrow	Lankas ir strėlė	ginklas įrankis lankas šaulys strėlė zodiako
+drawn:boomerang	Bumerangas	australija grįžimas įrankis
+drawn:bomb	Bomba	komiksas sprogimas
+drawn:fire-extinguisher	Gesintuvas	gesinti ugnis
+drawn:magnifying-glass-tilted-left	Didinimo stiklas į kairę	didinimo įrankis laboratorija mokslas paieška stiklas
+drawn:magnifying-glass-tilted-right	Didinimo stiklas į dešinę	didinimo įrankis paieška stiklas
+drawn:scissors	Žirklės	įrankis
+drawn:bell	Varpelis	bažnyčia pertrauka varpas
+drawn:bellhop-bell	Skambutis	skambinti viešbutis
+drawn:envelope	Vokas	el. laiškas el. paštas laiškas paštas
+drawn:package	Paketas	dėžė siuntinys
+drawn:postbox	Pašto dėžutė	laiškas paštas
+drawn:closed-mailbox-with-raised-flag	Uždaryta pašto dėžutė su pakelta vėliava	paštas pašto dėžutė uždaryta
+drawn:open-mailbox-with-lowered-flag	Atidaryta pašto dėžutė su nuleista vėliava	atidaryta nuleista paštas pašto dėžutė
+drawn:label	Etiketė	
+drawn:placard	Plakatas	demonstracija piketas protestas ženklas
+drawn:identification-card	Tapatybės kortelė	dokumentas ID licencija pažymėjimas sauga tapatybė
+drawn:wrapped-gift	Supakuota dovana	dėžutė dovana gimtadienis Kalėdos suvyniota šventė
+drawn:balloon	Balionas	gimtadienis šventė
+drawn:teddy-bear	Meškiukas	kimštas pliušas pliušinis meškiukas žaislas
+drawn:nesting-dolls	Matrioškos	lėlė matrioška Rusija
+drawn:crystal-ball	Krištolinis rutulys	fantazija fortūna krištolinis pasaka rutulys
+drawn:magic-wand	Stebuklinga lazdelė	burtininkas magija ragana stebuklingas
+drawn:sewing-needle	Siuvimo adata	adata siūlai siuvimas siuvinėjimas
+drawn:thread	Siūlas	adata gija ritė siuvimas
+drawn:yarn	Siūlų kamuolys	kamuolys megzti nerti siūlai
+drawn:knot	Mazgas	kaklaraištis surišti virvė
+drawn:cigarette	Rūkymas	cigaretė
+drawn:coffin	Karstas	laidotuvės mirtis vampyras
+drawn:headstone	Paminklas	kapas kapinės mirtis
+drawn:funeral-urn	Laidojimo urna	laidotuvės mirtis urna
+drawn:moai	Moai	kelionė statula veidas
+drawn:barber-pole	Kirpėjo suktukas	kirpėjas suktukas šukuosena
+drawn:oil-drum	Degalų statinė	degalai statinė
+drawn:fuel-pump	Degalų siurblys	degalai degalinė dujos siurblys
+drawn:wood	Mediena	medis rąstas
+drawn:brick	Plyta	molis plytos siena skiedinys
+drawn:seat	Vieta	kėdė
+drawn:dog	Šuo	augintinis gyvūnas naminis gyvūnas
+drawn:dog-face	Šuns snukutis	gyvūnas naminis gyvūnas šuo veidas
+drawn:poodle	Pudelis	gyvūnas šuo
+drawn:guide-dog	Šuo vedlys	aklas gyvūnas neįgaliųjų prieinamumas neregys prieinamumas šuo vedlys
+drawn:service-dog	Tarnaujantis šuo	aptarnavimas neįgaliųjų prieinamumas pagalba prieinamumas šuo tarnyba tarnybinis šuo
+drawn:wolf	Vilko snukis	gyvūnas veidas vilkas
+drawn:fox	Lapės snukis	gyvūnas lapė snukis veidas
+drawn:raccoon	Meškėnas	gudrus gyvūnas smalsus
+drawn:cat	Katė	augintinis gyvūnas naminis gyvūnas
+drawn:cat-face	Katės snukutis	augintinis gyvūnas katė naminis gyvūnas veidas
+drawn:black-cat	Juoda katė	gyvūnas juoda katė nelaimė
+drawn:lion	Liūto snukis	gyvūnas liūtas stiprus veidas zodiakas
+drawn:tiger	Tigras	gyvūnas
+drawn:tiger-face	Tigro snukis	gyvūnas plėšrūnas tigras veidas
+drawn:leopard	Leopardas	gyvūnas plėšrūnas
+drawn:horse	Arklys	arklių varžybos gyvūnas varžytis žirgas žirgų lenktynės
+drawn:horse-face	Arklio snukis	arklys ferma gyvūnas veidas
+drawn:unicorn	Vienaragio snukis	veidas vienaragis
+drawn:donkey	Asilas	gyvūnas mulas užsispyręs žinduolis
+drawn:zebra	Zebras	dryžis gyvūnas
+drawn:deer	Elnias	gyvūnas
+drawn:moose	Briedis	gyvūnas ragai žinduolis
+drawn:bison	Bizonas	banda buivolas gyvūnas
+drawn:cow	Karvė	gyvūnas pienas
+drawn:cow-face	Karvės snukis	gyvūnas karvė veidas
+drawn:ox	Jautis	bulius gyvūnas tauras zodiakas
+drawn:water-buffalo	Azijinis buivolas	azijinis buivolas gyvūnas
+drawn:pig	Kiaulė	ferma gyvūnas kiauliena
+drawn:pig-face	Kiaulės snukis	gyvūnas kiaulė paršelis veidas
+drawn:boar	Šernas	gyvūnas kiaulė
+drawn:ram	Avinas (gyvūnas)	avinas avis gyvūnas zodiakas
+drawn:ewe	Avis	gyvūnas
+drawn:goat	Ožys	ferma gyvūnas ožiaragis zodiakas
+drawn:camel	Kupranugaris	dykuma gyvūnas kupra vienakupris kupranugaris
+drawn:two-hump-camel	Dvikupris kupranugaris	dykuma gyvūnas kupra kupranugaris
+drawn:llama	Lama	alpaka guanakas gyvūnas lamos vilna vilna
+drawn:giraffe	Žirafa	dėmė gyvūnas
+drawn:elephant	Dramblys	gyvūnas
+drawn:mammoth	Mamutas	didelis gyvūnas iltis išnykimas
+drawn:rhinoceros	Raganosis	gyvūnas
+drawn:hippopotamus	Begemotas	gyvūnas
+drawn:mouse	Pelė	gyvūnas
+drawn:mouse-face	Pelės snukutis	gyvūnas pelė veidas
+drawn:rat	Žiurkė	gyvūnas
+drawn:hamster	Žiurkėno snukutis	augintinis gyvūnas naminis gyvūnas veidas žiurkėnas
+drawn:rabbit	Triušis	augintinis gyvūnas naminis gyvūnas triušiukas
+drawn:rabbit-face	Triušio snukutis	gyvūnas naminis gyvūnas triušis veidas zuikis
+drawn:chipmunk	Voverė	burundukas gyvūnas
+drawn:beaver	Bebras	dantys gyvūnas užtvanka
+drawn:hedgehog	Ežys	gyvūnas spygliuotas
+drawn:bat	Šikšnosparnis	gyvūnas vampyras
+drawn:bear	Meškos snukis	gyvūnas meška veidas
+drawn:polar-bear	Baltoji meška	baltasis lokys lokys meška poliarinis lokys šiaurė
+drawn:koala	Koala	Australija gyvūnas meška
+drawn:panda	Pandos snukis	bambukas gyvūnas panda veidas
+drawn:sloth	Tinginys	gyvūnas lėtas tingus
+drawn:otter	Ūdra	gyvūnas žaisminga žvejojanti žvejoti
+drawn:skunk	Skunkas	gyvūnas smirdantis
+drawn:kangaroo	Kengūra	Australija gyvūnas jauniklis šokinėti sterblinis gyvūnas
+drawn:badger	Barsukas	gyvūnas įkyruolis
+drawn:monkey	Beždžionė	bananas gyvūnas
+drawn:monkey-face	Beždžionės snukutis	bananas beždžionė veidas
+drawn:gorilla	Gorila	gyvūnas
+drawn:orangutan	Orangutangas	beždžionė gyvūnas
+drawn:paw-prints	Pėdutės	letenos pėdos pėdsakai
+drawn:turkey	Kalakutas	gyvūnas Padėkos diena paukštis
+drawn:chicken	Višta	gyvūnas paukštis
+drawn:rooster	Gaidys	gyvūnas paukštis
+drawn:hatching-chick	Išsiritęs viščiukas	gyvūnas išsiridenti mažas paukštis viščiukas
+drawn:baby-chick	Viščiukas	gyvūnas mažas
+drawn:front-facing-baby-chick	Atsisukęs snapu viščiukas	gyvūnas mažas paukštis viščiukas
+drawn:bird	Paukštis	gyvūnas ornitologija
+drawn:penguin	Pingvinas	antarktida gyvūnas paukštis
+drawn:dove	Balandis	gyvūnas paukštis skristi taika
+drawn:eagle	Erelis	gyvūnas paukštis
+drawn:duck	Antis	gyvūnas paukštis
+drawn:swan	Gulbė	bjaurusis ančiukas gyvūnas paukštis
+drawn:goose	Žąsis	antis būrys gaga kvailas naminis paukštis paukštis višta žąsinas žąsys
+drawn:owl	Pelėda	gyvūnas išmintis paukštis
+drawn:dodo	Drontas	didelis gyvūnas išnykimas Mauricijus paukštsi
+drawn:flamingo	Flamingas	gyvūnas spalvingas tropinis
+drawn:peacock	Povas	gyvūnas išdidus mėgstantis pasirodyti paukštis povė
+drawn:parrot	Papūga	gyvūnas kalbantis kalbėti paukštis piratas
+drawn:blackbird	Juodas paukštis	juodas kovarnis kranklys kranksėjimas paukštis snapas varna varnas
+drawn:phoenix-bird	Feniksas	atgaivinimas atgimimas atsinaujinimas fantazija nemirtingas pakilimas pasaka reinkarnacija reinkarnuotis šlovė transformacija ugnies paukštis
+drawn:feather	Plunksna	lengvumas skrydis
+drawn:wing	Sparnas	angeliškas aviacija dieviškas kilti mitologija paukštis skrenda skristi
+drawn:frog	Varlės snukutis	gyvūnas princesė varlė veidas
+drawn:crocodile	Krokodilas	gyvūnas
+drawn:turtle	Vėžlys	gyvūnas
+drawn:lizard	Driežas	gyvūnas roplys
+drawn:snake	Gyvatė	gyvatnešis gyvūnas žaltys zodiakas
+drawn:dragon-face	Drakono snukis	drakonas gyvūnas pasaka veidas
+drawn:dragon	Drakonas	gyvūnas kinų pasaka
+drawn:sauropod	Sauropodas	brachiozauras brontozauas dinozauras diplodokas
+drawn:t-rex	Reksas	dinozauras gyvūnas tiranozauras Reksas
+drawn:spouting-whale	Purškiantis banginis	banginis gyvūnas paplūdimys purkšti veidas
+drawn:whale	Banginis	gyvūnas paplūdimys vandenynas
+drawn:dolphin	Delfinas	fliperis gyvūnas paplūdimys vandenynas
+drawn:seal	Ruonis	gyvūnas jūrų liūtas vandenynas
+drawn:fish	Žuvis	gyvūnas zodiakas žuvys
+drawn:tropical-fish	Tropinė žuvis	gyvūnas tropinė žuvis
+drawn:blowfish	Fugu	gyvūnas žuvis
+drawn:shark	Ryklys	gyvūnas žuvis
+drawn:octopus	Aštuonkojis	gyvūnas vandenynas
+drawn:spiral-shell	Susisukusi kriauklė	gyvūnas kriauklė paplūdimys spiralė
+drawn:coral	Koralas	jūra klimato kaita rifas vandenynas
+drawn:jellyfish	Medūza	akvariumas bestuburis čiuptuvai deginti geluonis gyvūnas jūrinis oi planktonas vandenynas želė
+drawn:crab	Krabas	maistas vėžys zodiakas
+drawn:lobster	Omaras	gyvūnas jūrų gėrybė jūrų gėrybės maistas žnyplės
+drawn:shrimp	Krevetė	jūros gėrybės kiaukutinis maistas mažas
+drawn:squid	Kalmaras	gyvūnas jūros gėrybės maistas moliuskas
+drawn:oyster	Austrė	jūros gėrybės maistas nardymas perlas
+drawn:snail	Sraigė	gamta gyvūnas
+drawn:butterfly	Drugelis	gražus gyvūnas vabzdys
+drawn:bug	Vabalas	gyvūnas vabzdys
+drawn:ant	Skruzdėlė	gyvūnas vabzdys
+drawn:honeybee	Bitė	gamta gyvūnas kamanė vabzdys
+drawn:beetle	Vabaliukas	gyvūnas vabalas vabzdys
+drawn:lady-beetle	Boružė	gamta gyvūnas vabalas vabzdys
+drawn:cricket	Svirplys	gyvūnas vabzdys žiogas
+drawn:cockroach	Tarakonas	gyvūnas vabzdys
+drawn:spider	Voras	gyvūnas vabzdys
+drawn:spider-web	Voratinklis	tinklas voras
+drawn:scorpion	Skorpionas (gyvūnas)	gyvūnas skorpionas zodiakas
+drawn:mosquito	Uodas	gyvūnas karštinė maliarija negalavimas vabzdys virusas
+drawn:fly	Musė	cėcė gyvulinė musė gyvūnas kambarinė musė mėšlinė musė negalavimas vabzdys
+drawn:worm	Kirmėlė	gyvūnas kirmėlės parazitai sliekai
+drawn:microbe	Mikrobas	ameba bakterija mokslas virusas
+drawn:empty-nest	Tuščias lizdas	lizdas namai perėjimas šaka
+drawn:nest-with-eggs	Lizdas su kiaušiniais	kiaušinis lizdas perėjimas šaka
+drawn:sun	Saulė	kosmosas oras saulėta spinduliai šviesu
+drawn:new-moon	Jaunas mėnulis	jaunatis kosmosas mėnulis tamsa
+drawn:first-quarter-moon	Pirmas fazės ketvirtis	ketvirtis kosmosas mėnulis pirmoji mėnulio fazė
+drawn:full-moon	Pilnatis	kosmosas mėnulis pilnas
+drawn:crescent-moon	Pusmėnulis	kosmosas mėnulis pusė ramadanas
+drawn:star	Balta vidutinė žvaigždė	astronomija žvaigždė
+drawn:glowing-star	Žėrinti žvaigždė	kibirkštis šviesti žėrėti žėrinti žvaigždė
+drawn:shooting-star	Krintanti žvaigždė	kosmosas krintanti žvaigždė
+drawn:comet	Kometa	kosmosas
+drawn:cloud-with-rain	Debesis, iš kurio lyja	debesis iš kurio lyja lietus oras
+drawn:cloud-with-snow	Debesis, iš kurio sninga	debesis iš kurio sninga oras šaltis sniegas
+drawn:cloud-with-lightning	Debesis su žaibu	debesis oras žaibas
+drawn:cloud-with-lightning-and-rain	Debesis su žaibu ir lietumi	audra debesis lietus oras žaibas
+drawn:sun-behind-cloud	Saulė už debesų	debesis debesuota oras saulė
+drawn:sun-behind-rain-cloud	Saulė už debesies, iš kurio lyja	debesis iš kurio lyja lietus oras saulė saulė už debesies
+drawn:tornado	Tornadas	debesis oras sūkurys
+drawn:cyclone	Ciklonas	apsvaigęs oras spiralė taifūnas
+drawn:wind-face	Vėjo veidas	debesis pūsti veidas vėjas
+drawn:rainbow	Vaivorykštė	gamta homoseksualus lgbt lietus
+drawn:snowflake	Snaigė	oras šaltis sniegas
+drawn:snowman-without-snow	Sniego senis be sniego	šaltis sniegas sniego senis
+drawn:fire	Ugnis	įrankis karšta liepsna
+drawn:droplet	Lašas	komiksas oras prakaitas šaltis
+drawn:water-wave	Vandens banga	banga banglentininkas gamta vandenynas vanduo
+drawn:mountain	Kalnas	
+drawn:snow-capped-mountain	Kalnas su snieguota viršūne	kalnas šaltis sniegas
+drawn:volcano	Ugnikalnis	gamta išsiveržimas kalnas
+drawn:rock	Uoliena	akmuo kietas riedulys sunkus uola
+drawn:evergreen-tree	Amžinai žaliuojantis medis	eglė medis pušis spygliuotis
+drawn:deciduous-tree	Lapuotis	augalas medis mesti
+drawn:palm-tree	Palmė	medis paplūdimys
+drawn:cactus	Kaktusas	augalas dykuma gamta
+drawn:seedling	Daigas	augalas jaunas
+drawn:herb	Žolelė	augalas lapas vaistažolė
+drawn:shamrock	Trilapis dobilas	airių augalas dobilas
+drawn:four-leaf-clover	Keturlapis dobilas	4 augalas dobilas keturi lapas
+drawn:maple-leaf	Klevo lapas	klevas krenta lapas
+drawn:fallen-leaf	Nukritęs lapas	krenta lapas ruduo
+drawn:leaf-fluttering-in-wind	Lapas vėjyje	lapas pūsti skrajoti vėjas
+drawn:sheaf-of-rice	Ryžių pėdas	augalas javai ryžiai varpa
+drawn:potted-plant	Pasodintas augalas	augalas augti bevertis dekoro detalė namas nuobodus puoselėti vazonas
+drawn:bouquet	Puokštė	gėlė gimtadienis meilė metinės
+drawn:cherry-blossom	Vyšnios žiedas	augalas gėlė vyšnia žydėti
+drawn:rosette	Rozetė	augalas gėlė žiedas
+drawn:lotus	Lotusas	budizmas gėlė grožis Indija induizmas lotosas ramybė taika tyrumas Vietnamas
+drawn:rose	Rožė	augalas gėlė raudona Valentino diena
+drawn:wilted-flower	Gležna gėlė	augalas gėlė gležna
+drawn:hibiscus	Kinrožė	augalas gėlė
+drawn:sunflower	Saulėgrąža	augalas gėlė saulė
+drawn:blossom	Gėlės žiedas	augalas gėlė kiaulpienė
+drawn:tulip	Tulpė	augalas gėlė
+drawn:hyacinth	Hiacintas	augalas gėlė indigo levandos lubinai pavasaris violetinis žeidas želdinys žydėjimas
+drawn:mushroom	Grybas	maistas šungrybis Super Mario
+drawn:red-apple	Raudonas obuolys	maistas obuolys raudonas vaisius
+drawn:pear	Kriaušė	maistas vaisius
+drawn:peach	Persikas	maistas vaisius
+drawn:cherries	Vyšnios	maistas vaisius vyšnia
+drawn:strawberry	Braškė	maistas uoga vaisius
+drawn:blueberries	Mėlynės	maistas mėlyna mėlynė uoga
+drawn:grapes	Vynuogės	maistas vaisius vynuogė
+drawn:melon	Melionas	augalas maistas vaisius
+drawn:watermelon	Arbūzas	maistas vaisius
+drawn:tangerine	Mandarinas	citrusinis vaisius maistas nektarinas oranžinis vaisius
+drawn:lemon	Citrina	citrusinis maistas vaisius
+drawn:lime	Žalioji citrina	citrusinis gaivus garnyras kokteilis margarita mochitas rūgštingumas rūgštus salsa sultys tekila tropinis vaisius žalias žaliųjų citrinų pyragas žievelė
+drawn:banana	Bananas	maistas vaisius
+drawn:pineapple	Ananasas	maistas vaisius
+drawn:mango	Mangas	maistas tropinis vaisius
+drawn:kiwi-fruit	Kivis	maistas vaisius
+drawn:coconut	Kokosas	maistas palmė pina kolada
+drawn:olive	Alyvuogė	alyvuogės šakelė maistas
+drawn:tomato	Pomidoras	augalas daržovė maistas
+drawn:avocado	Avokadas	maistas vaisius
+drawn:eggplant	Baklažanas	augalas daržovė maistas
+drawn:potato	Bulvė	daržovė maistas
+drawn:carrot	Morka	daržovė maistas
+drawn:ear-of-corn	Kukurūzo burbuolė	augalas kukurūzas maistas varpa
+drawn:hot-pepper	Aštrusis pipiras	aštrus maistas pipiras
+drawn:bell-pepper	Paprika	daržovė pipirai
+drawn:cucumber	Agurkas	daržovė maistas raugintas
+drawn:leafy-green	Lapinė daržovė	daržovė kininis kopūstas kopūstas maistas salota
+drawn:broccoli	Brokolis	daržovė laukinis kopūstas maistas
+drawn:garlic	Česnakas	maistas prieskonis
+drawn:onion	Svogūnas	maistas prieskonis
+drawn:peanuts	Žemės riešutas	maistas riešutas žemės
+drawn:beans	Pupelės	ankštiniai maistas raudonosios pupelės
+drawn:chestnut	Lazdyno riešutas	augalas maistas riešutas
+drawn:ginger-root	Imbiero šaknis	alus imbieras natūralu prieskonis šaknis sveikata žolelė
+drawn:pea-pod	Žirnių ankštis	ankštiniai augalai ankštis daržovė edamame pupos sojos pupelė žirnis
+drawn:brown-mushroom	Baravykas	dantenis daržovė gamta grybas ingredientai maistas natūralus picos ingredientai spora trumas valgomas vegetaras
+drawn:bread	Duona	kepalas kepinys maistas
+drawn:croissant	Raguolis	bandelė duona kruasanas maistas prancūziškas
+drawn:baguette-bread	Ilgas batonas	batonas duona ilgas kepinys maistas prancūziškas batonas prancūzų
+drawn:flatbread	Paplotis	arepa duona lavašas maistas naan pita
+drawn:pretzel	Riestainis	kepinys maistas susuktas
+drawn:bagel	Apvalus riestainis	desertas duonos gaminiai kepinys maistas saldu spurga užtepas
+drawn:pancakes	Blynai	maistas
+drawn:waffle	Vaflis	geležinis kepinys maistas neaiškus
+drawn:cheese-wedge	Sūrio gabaliukas	maistas sūris
+drawn:butter	Sviestas	maistas pieno produktas
+drawn:egg	Kiaušinis	maistas
+drawn:cooking	Valgio gaminimas	kepimas keptas kiaušinis keptuvė kiaušinis maistas
+drawn:meat-on-bone	Mėsa ant kaulo	kaulas maistas mėsa
+drawn:poultry-leg	Paukščio šlaunelė	kaulas maistas mėsa paukštiena šlaunelė šlaunis višta
+drawn:cut-of-meat	Mėsos gabalėliai	kepsnys maistas mėsa
+drawn:bacon	Kumpis	maistas mėsa
+drawn:hamburger	Mėsainis	greitasis greitmaistis maistas
+drawn:french-fries	Gruzdintos bulvytės	bulvės bulvytės gruzdintos maistas
+drawn:pizza	Pica	gabalėlis maistas sūris
+drawn:hot-dog	Dešrainis	dešrelė maistas
+drawn:sandwich	Sumuštinis	duona maistas
+drawn:taco	Meksikietiškas paplotėlis	maistas meksikietiškas takas
+drawn:burrito	Buritas	maistas meksikietiškas suvyniotas
+drawn:tamale	Vyniotinis	meksikietiškas pamonha susuktas
+drawn:stuffed-flatbread	Įdarytas lavašas	įdaras kebabas lavašas maistas
+drawn:falafel	Falafelis	maistas mėsos kukulis vištiena
+drawn:shallow-pan-of-food	Prikaistuvis su maistu	maistas prikaistuvis troškinys
+drawn:pot-of-food	Puodas su maistu	maistas puodas troškinys
+drawn:fondue	Fondiu	dubuo ištirpintas maistas šokoladas sūris šveicariškas
+drawn:bowl-with-spoon	Dubuo su šaukštu	košė maistas pusryčiai
+drawn:green-salad	Žalios salotos	maistas salotos žalios
+drawn:popcorn	Spragėsiai	kinas maistas
+drawn:salt	Druska	druskinė maistas prieskonis
+drawn:canned-food	Konservai	maistas skardinė
+drawn:honey-pot	Medaus puodynė	maistas medus puodas saldu
+drawn:bento-box	Bento dėžutė	bento dėžutė maistas
+drawn:rice-ball	Ryžių rutuliukas	japonų maistas rutuliukas ryžiai
+drawn:rice-cracker	Ryžių paplotėlis	maistas paplotėlis ryžiai ryžių
+drawn:cooked-rice	Virti ryžiai	maistas ryžiai virti
+drawn:curry-rice	Ryžiai su kariu	karis maistas ryžiai
+drawn:steaming-bowl	Makaronų sriubos dubenėlis	dubuo maistas makaronai ramen sriuba
+drawn:spaghetti	Spagečiai	itališkas patiekalas maistas makaronai pasta
+drawn:sushi	Sušis	maistas suši
+drawn:fried-shrimp	Kepta krevetė	kepta krevetė maistas tempura
+drawn:fish-cake-with-swirl	Žuvies pyragėlis su išpieštu sūkurio simboliu	kepiniai maistas pyragėlis sūkurys žuvis
+drawn:oden	Odenas	iešmas japonų jūros gėrybės kebabas lazdelė maistas
+drawn:dango	Dango	desertas iešmas japonų lazdelė maistas saldu
+drawn:dumpling	Kukulis	kibinas maistas tešlos gaminys Virtinis
+drawn:fortune-cookie	Laimės sausainiukas	maistas pranašystė
+drawn:takeout-box	Dėžutė išsinešti	austrių kibirėlis lazdelės maistas maistas į namus
+drawn:roasted-sweet-potato	Kepta saldžioji bulvė	bulvė kepta maistas saldi saldžioji bulvė
+drawn:moon-cake	Mėnulio pyragas	festivalis kepinys maistas ruduo
+drawn:soft-ice-cream	Minkšti ledai	desertas kremas ledai maistas minkšti saldu
+drawn:shaved-ice	Susmulkintas ledas	desertas ledas maistas saldu smulkintas
+drawn:ice-cream	Ledai	desertas kremas maistas saldu
+drawn:doughnut	Spurga	desertas maistas saldu
+drawn:cookie	Sausainis	desertas maistas saldu
+drawn:birthday-cake	Gimtadienio tortas	desertas gimtadienis kepiniai maistas pyragas saldu šventė
+drawn:shortcake	Trapus pyragas	desertas gabalėlis kepiniai kepinys maistas pyragas saldu
+drawn:cupcake	Keksiukas	desertas duonos gaminiai kepinys maistas saldu saldus
+drawn:pie	Pyragas	kepinys maistas tešla tešlos gaminys užpildytas
+drawn:chocolate-bar	Šokolado batonėlis	batonėlis desertas maistas saldu šokoladas šokolado plytelė
+drawn:candy	Saldainis	desertas maistas saldu
+drawn:lollipop	Ledinukas ant pagaliuko	desertas ledinukas maistas saldainis saldu
+drawn:custard	Saldus kremas	desertas maistas pudingas saldu
+drawn:glass-of-milk	Pieno stiklinė	gėrimas pienas sktiklinė
+drawn:baby-bottle	Kūdikio buteliukas	buteliukas gėrimas gerti kūdikis pienas
+drawn:teacup-without-handle	Arbatos puodelis be rankenos	arbata arbatos puodelis gėrimas gerti puodelis
+drawn:mate	Matė	gėrimas
+drawn:bubble-tea	Burbulinė arbata	arbata burbulai gėrimas su šiaudeliu maistas pienas
+drawn:beverage-box	Gėrimo pakelis	gėrimas šiaudelis sulčių pakelis
+drawn:cup-with-straw	Puodelis su šiaudeliu	gazuotas gėrimas gėrimas soda sultys
+drawn:tumbler-glass	Stiklinė	alkoholis gėrimas viskis
+drawn:pouring-liquid	Pilamas skystis	gėrimas išlieti oi pilti stiklinė tuščias vanduo
+drawn:tropical-drink	Tropinis gėrimas	baras gėrimas taurė tropinis
+drawn:beer-mug	Alaus bokalas	alus baras bokalas gėrimas puodelis
+drawn:clinking-beer-mugs	Susidaužiantys alaus bokalai	alus baras bokalai gėrimas puodelis susidaužti
+drawn:clinking-glasses	Sudaužtos taurės	gėrimas sudaužti šventimas taurės
+drawn:bottle-with-popping-cork	Butelis su iššokusiu kamščiu	baras butelis gėrimas iššauti kamštis šventė
+drawn:sake	Sakė	baras butelis gėrimas puodelis
+drawn:ice	Ledo kubelis	ledas maistas šaltas
+drawn:plus	Paryškintas pliusas	matematika pliusas
+drawn:minus	Paryškintas minusas	matematika minusas
+drawn:multiply	Paryškintas daugybos ženklas	atšaukti dauginti daugyba x
+drawn:divide	Paryškintas dalybos ženklas	dalyba matematika
+drawn:heavy-equals-sign	Paryškintas lygybės ženklas	atsakymas lygu lygybė lygybės ženklas
+drawn:infinity	Begalybė	amžinai neribotas universalus
+drawn:check-mark-button	Balta paryškinta varnelė	padaryta varnelė žymė
+drawn:check-box-with-check	Balsavimo laukelis su varnele	balsavimas laukelis padaryta pažymėti varnelė
+drawn:cross-mark-button	Kryžiuko mygtukas	kryžiukas kvadratas mygtukas žymė
+drawn:hollow-red-circle	Ryškus didelis ratas	o ratas
+drawn:red-question-mark	Raudonas klaustukas	klausimas klaustukas skyryba žymė
+drawn:red-exclamation-mark	Raudonas šauktukas	šauktukas skyryba žymė
+drawn:double-exclamation-mark	Du šauktukai	šauktukas skyryba žymė
+drawn:exclamation-question-mark	Šauktukas ir klaustukas	klausimas šauktukas skyryba žymė
+drawn:information	Informacija	i
+drawn:warning	Įspėjimas	
+drawn:no-entry	Įėjimo nėra	draudžiama eismas įėjimas ne uždrausta
+drawn:prohibited	Draudžiama	įėjimas ne rūkyti uždrausta ženklas
+drawn:no-smoking	Rūkyti draudžiama	draudžiama ne rūkymas uždrausta ženklas
+drawn:no-littering	Šiukšlinti draudžiama	draudžiama ne šiukšlės uždrausta
+drawn:no-bicycles	Dviračiai draudžiami	draudžiama dviratis ne transporto priemonė uždrausta ženklas
+drawn:no-pedestrians	Pėstiesiems eiti draudžiama	draudžiama ne pėstysis uždrausta
+drawn:no-mobile-phones	Jokių mobiliųjų telefonų	draudžiama mobilusis ne telefonas uždrausta ženklas
+drawn:no-one-under-eighteen	Tik pilnamečiams	18 amžiaus apribojimas aštuoniolika draudžiama ne nepilnametis uždrausta
+drawn:non-potable-water	Draudžiama gerti vandenį	draudžiama geriamas gėrimas gerti ne uždrausta vanduo
+drawn:children-crossing	Vaikų perėja	eismas perėja pėstysis vaikas
+drawn:radioactive	Radioaktyvu	ženklas
+drawn:biohazard	Biorizika	ženklas
+drawn:stop-sign	Sustojimo ženklas	aštuonkampis sustoti ženklas
+drawn:construction	Statybos	barjeras
+drawn:up-arrow	Rodyklė į viršų	koordinatė kryptis rodyklė šiaurė
+drawn:up-right-arrow	Rodyklė į viršų ir į dešinę	kryptis rodyklė šiaurės rytai
+drawn:right-arrow	Rodyklė į dešinę	koordinatė kryptis rodyklė rytai
+drawn:down-right-arrow	Rodyklė į apačią ir į dešinę	kryptis pietryčiai rodyklė
+drawn:down-arrow	Rodyklė į apačią	į apačią koordinatė kryptis pietūs rodyklė
+drawn:down-left-arrow	Rodyklė į apačią ir į kairę	kryptis pietvakariai rodyklė
+drawn:left-arrow	Rodyklė į kairę	koordinatė kryptis rodyklė vakarai
+drawn:up-left-arrow	Rodyklė į viršų ir į kairę	kryptis rodyklė šiaurės vakarai
+drawn:up-down-arrow	Rodyklė į viršų ir į apačią	rodyklė
+drawn:left-right-arrow	Rodyklė į kairę ir į dešinę	rodyklė
+drawn:right-arrow-curving-left	Rodyklė į dešinę, užlenkta į kairę	lenkta rodyklė rodyklė rodyklė į dešinę užlenkta į kairę
+drawn:left-arrow-curving-right	Rodyklė į kairę, užlenkta į dešinę	lenkta rodyklė rodyklė rodyklė į kairę užlenkta į dešinę
+drawn:right-arrow-curving-up	Rodyklė į dešinę, užlenkta į viršų	į viršų lenkta rodyklė į viršų rodyklė rodyklė į dešinę užlenkta į viršų
+drawn:right-arrow-curving-down	Rodyklė į dešinę, užlenkta į apačią	į apačią lenkta rodyklė į apačią rodyklė rodyklė į dešinę užlenkta į apačią
+drawn:clockwise-vertical-arrows	Vertikalios laikrodžio rodyklės kryptimis nukreiptos rodyklės	pagal laikrodžio rodyklę rodyklė
+drawn:counterclockwise-arrows-button	Prieš laikrodžio rodyklę nukreiptų rodyklių mygtukas	dejavu mygtukas prieš laikrodžio rodyklę rodyklė
+drawn:recycling-symbol	Perdirbimo simbolis	perdirbti
+drawn:currency-exchange	Valiutos keitimas	bankas keitimas pinigai valiuta
+drawn:play-button	Paleisti	dešinė mygtukas rodyklė trikampis
+drawn:pause-button	Pristabdyti	dviguba juosta mygtukas pauzė vertikali
+drawn:stop-button	Sustabdymo mygtukas	kvadratas mygtukas stabdyti
+drawn:record-button	Įrašymo mygtukas	apskritimas įrašas mygtukas ratas
+drawn:eject-button	Išmetimo mygtukas	išmesti
+drawn:play-or-pause-button	Paleisti arba pristabdyti	dešinė mygtukas paleisti pristabdyti rodyklė trikampis
+drawn:fast-forward-button	Sukti pirmyn	du kartus dviguba greitai rodyklė sukti
+drawn:next-track-button	Kitas takelis	kitas vaizdas mygtukas rodyklė trikampis
+drawn:reverse-button	Atvirkštinė tvarka	atvirkštinė kairė mygtukas rodyklė trikampis
+drawn:fast-reverse-button	Atsukti atgal	du kartus dviguba mygtukas rodyklė sukti atgal
+drawn:last-track-button	Paskutinis takelis	ankstesnis takelis ankstesnis vaizdas mygtukas rodyklė trikampis
+drawn:upwards-button	Į viršų	mygtukas raudonas rodyklė trikampis
+drawn:fast-up-button	Greitai į viršų	dviguba rodyklė
+drawn:downwards-button	Į apačią	mygtukas raudona rodyklė
+drawn:fast-down-button	Greitai į apačią	dviguba į apačią mygtukas rodyklė
+drawn:shuffle-tracks-button	Maišyti takelius	mygtukas rodyklė sukryžiuota
+drawn:repeat-button	Kartoti	mygtukas mygtukas „pakartoti“ pagal laikrodžio rodyklę rodyklė
+drawn:repeat-single-button	Kartoti vieną	kartoti vieną kartą mygtukas pagal laikrodžio rodyklę rodyklė vieną kartą
+drawn:cinema	Kinas	filmas kamera
+drawn:dim-button	Užtemdymo mygtukas	blankus mažas mygtukas ryškumas
+drawn:bright-button	Ryškumo mygtukas	ryškumas ryškus
+drawn:antenna-bars	Antenos juostos	antena juosta mobilusis ryšys signalas telefonas
+drawn:wireless	Belaidis ryšys	internetas išmanusis telefonas kompiuteris maršruto parinktuvas plačiajuostis ryšys tinklas viešosios prieigos taškas vietinis belaidis tinklas Wi-Fi
+drawn:vibration-mode	Vibravimo režimas	mobilusis režimas telefonas vibravimas
+drawn:mobile-phone-off	Išjungti mobilųjį telefoną	išjungti mobilusis telefonas
+drawn:speaker-low-volume	Tylus garsiakalbis	garsiakalbis prietaisas tylus
+drawn:speaker-medium-volume	Vidutinio garso garsiakalbis	garsiakalbis vidutinis
+drawn:speaker-high-volume	Didelis garsiakalbio garsumas	garsiakalbis garsus prietaisas
+drawn:muted-speaker	Garsiakalbis išjungtas	garsiakalbis garsumas nutildytas prietaisas tylus
+drawn:bell-with-slash	Perbrauktas varpelis	draudžiama nutildyti tyliai varpas varpelis
+drawn:loudspeaker	Garsiakalbio simbolis	garsiai garsiakalbis skelbimas viešas
+drawn:megaphone	Garsintuvas	džiaugsmingi šūksniai garsiakalbis
+drawn:mens-room	Vyrų tualetas	tualetas vyras wc ženklas
+drawn:womens-room	Moterų tualetas	moteris tualetas wc
+drawn:restroom	Tualeto kambarys	moteris tualetas wc ženklas
+drawn:baby-symbol	Kūdikio simbolis	kūdikis vystyklų keitimas
+drawn:wheelchair-symbol	Neįgaliojo vežimėlio simbolis	neįgalieji neįgaliųjų prieinamumas pasiekiamumas simbolis
+drawn:potable-water	Geriamasis vanduo	čiaupas geriamas gerti vanduo
+drawn:litter-in-bin-sign	Šiukšlių metimo į šiukšliadėžes ženklas	šiukšlė šiukšliadėžė ženklas
+drawn:passport-control	Pasų kontrolė	kontrolė pasas
+drawn:customs	Muitinė	pakavimas
+drawn:baggage-claim	Bagažo skyrius	atsiimti bagažas kelionė ženklas
+drawn:left-luggage	Paliktas bagažas	bagažas lagaminas spintelė ženklas
+drawn:p-button	Simbolis „P“	automobilių stovėjimas mygtukas mygtukas „P“
+drawn:atm-sign	Bankomato ženklas	ATM automatinis bankas bankomatas kasininkas pinigai
+drawn:water-closet	Tualeto patalpa	tualetas vanduo wc
+drawn:place-of-worship	Garbinimo vieta	garbinti religija
+drawn:female-sign	Moteriškos lyties ženklas	moteris
+drawn:male-sign	Vyriškos lyties ženklas	vyras
+drawn:transgender-symbol	Translyčių simbolis	translytis
+drawn:medical-symbol	Medicinos simbolis	asklepijas asklepijus medicina personalas
+drawn:atom-symbol	Atomo simbolis	ateistas atomas
+drawn:latin-cross	Romos katalikų kryžius	krikščionis kryžius religija
+drawn:orthodox-cross	Ortodoksų kryžius	krikščionis kryžius religija
+drawn:star-of-david	Dovydo žvaigždė	Dovydas religija žvaigždė žydas žydų
+drawn:menorah	Menora	religija žvakės žvakidė žydų
+drawn:star-and-crescent	Žvaigždė ir pusmėnulis	islamas musulmonas religija
+drawn:om	Om	hindu religija
+drawn:wheel-of-dharma	Dharmos ratas	budistas dharma ratas religija
+drawn:yin-yang	In ir Jang	in jang religija sunkumai tao taoizmas
+drawn:khanda	Khanda	Deg Tegh Fateh khalsa religija sikhas sikhizmas tikėjimas
+drawn:dotted-six-pointed-star	Šešiakampė žvaigždė su tašku	judaizmas sėkmė žvaigždė žydų
+drawn:peace-symbol	Taikos simbolis	simbolis taika
+drawn:aries	Avinas	zodiakas
+drawn:taurus	Tauras	bulius zodiakas
+drawn:gemini	Dvyniai	zodiakas
+drawn:cancer	Vėžys	krabas zodiakas
+drawn:leo	Liūtas	zodiakas
+drawn:virgo	Mergelė	zodiakas
+drawn:libra	Svarstyklės	pusiausvyra teisingumas zodiakas
+drawn:scorpio	Skorpionas	zodiakas
+drawn:sagittarius	Šaulys	zodiakas
+drawn:capricorn	Ožiaragis	ožys zodiakas
+drawn:aquarius	Vandenio ženklas	vandenis vanduo zodiakas
+drawn:pisces	Žuvys	zodiakas žuvis
+drawn:ophiuchus	Gyvatnešis	gyvatė nešėjas zodiakas
+drawn:heart-suit	Širdys	kortos žaidimas
+drawn:spade-suit	Pikai	kortos žaidimas
+drawn:club-suit	Kryžiai	kortos žaidimas
+drawn:diamond-suit	Būgnai	būgnas kortos žaidimas
+drawn:broken-heart	Sudaužyta širdelė	emocija liūdnas širdelė sudaužyta sudaužyti
+drawn:growing-heart	Auganti širdelė	didėjimas myliu pulsas širdelė susijaudinimas susinervinęs
+drawn:beating-heart	Plakanti širdelė	plakanti pulsavimas širdelė širdies plakimas širdis
+drawn:revolving-hearts	Besisukančios širdelės	širdelė suktis
+drawn:two-hearts	Dvi širdelės	emocijos meilė metinės
+drawn:sparkling-heart	Žėrinti širdelė	širdelė susijaudinimas žėrėti
+drawn:heart-with-arrow	Širdelė su strėle	bučinys lūpos širdelė Valentino diena
+drawn:heart-with-ribbon	Širdelė su kaspinu	kaspinas metinės valentino diena
+drawn:heart-decoration	Širdelės dekoracija	emocija purpurinė širdelė širdis
+drawn:heart-exclamation	Storas širdelės formos šauktukas	šauktukas širdelė širdis skyryba ženklas
+drawn:heart-on-fire	Deganti širdis	
+drawn:mending-heart	Gydytina širdis	atsigauna atsigaunanti gerai sveikesnis taisymas tobulinti
+drawn:love-letter	Meilės laiškas	laiškas meilė paštas širdis
+drawn:kiss-mark	Bučinio žymė	bučinys emocija lūpos
+drawn:heavy-dollar-sign	Paryškintas dolerio ženklas	doleris pinigai valiuta
+drawn:hundred-points	Šimtas taškų	100 pilnas rezultatas šimtas užtikrintai
+drawn:anger-symbol	Pykčio simbolis	komiksas piktas supykęs
+drawn:collision	Susidūrimas	bum komiksas
+drawn:dizzy	Apsvaigęs	komiksas krentanti žvaigždė žvaigždė
+drawn:zzz	Miego simbolis	komiksas miegas pavargęs
+drawn:sweat-droplets	Prakaito lašeliai	komiksas lašai prakaitas taškymas
+drawn:dashing-away	Sukeltos dulkės	bėgimas dulkės komiksas
+drawn:hole	Duobė	
+drawn:speech-balloon	Kalbos debesėlis	balionas debesėlis dialogas kalba komiksas
+drawn:left-speech-bubble	Kairysis kalbos debesėlis	dialogas kalba
+drawn:right-anger-bubble	Dešinysis pykčio debesėlis	balionas debesėlis įsiutęs piktas
+drawn:thought-balloon	Minties debesėlis	balionas debesėlis komiksas mintis svajoti
+drawn:eye-in-speech-bubble	Akis kalbėjimo burbule	akis kalbėjimo burbulas liudjimas
+drawn:musical-note	Muzikos nata	muzika nata
+drawn:musical-notes	Muzikos natos	muzika nata natos
+drawn:high-voltage	Aukštoji įtampa	aukšta įtampa elektra įtampa pavojus žaibas
+drawn:sparkles	Kibirkštėlės	kibirkštis magija žvaigždė
+drawn:sparkle	Kibirkštėlė	kibirkštis
+drawn:eight-spoked-asterisk	Aštuoniakampė žvaigždutė	žvaigždutė
+drawn:eight-pointed-star	Aštuoniakampė žvaigždė	žvaigždė
+drawn:trident-emblem	Trišakė emblema	emblema inkaras įrankis laivas trišakis
+drawn:fleur-de-lis	Lelijos simbolis	lelija riteriai
+drawn:name-badge	Vardo ženklelis	vardas ženklelis
+drawn:part-alternation-mark	Dalių apkeitimo ženklas	dalis žymė
+drawn:curly-loop	Kilpelė	kilpa raityti
+drawn:double-curly-loop	Dviguba kilpelė	dviguba kilpa raityti
+drawn:wavy-dash	Vingiuotas brūkšnys	brūkšnys skyryba vingiuotas
+drawn:diamond-with-a-dot	Deimantas su tašku	deimantas geometrija komiksas viduje
+drawn:triangular-flag	Trikampė vėliava	golfas postas vėliava
+drawn:black-flag	Juoda vėliava	mojavimas mojuoti vėliava
+drawn:white-flag	Balta vėliava	mojavimas mojuoti vėliava
+drawn:chequered-flag	Vėliava langeliais	langeliai languota vėliava lenktynės sportas vėliava
+drawn:crossed-flags	Sukryžiuotos vėliavos	japonų kryžius šventė
+drawn:pirate-flag	Piratų vėliava	Linksmasis Rodžeris lobis piratas plėšikauti
+drawn:trophy	Trofėjus	pergalė prizas sportas
+drawn:military-medal	Kariuomenės medalis	kariuomenė medalis šventė
+drawn:sports-medal	Sporto medalis	auksas laimėtojas medalis nugalėtojas
+drawn:1st-place-medal	1-osios vietos medalis	auksas medalis pirmoji
+drawn:2nd-place-medal	2-osios vietos medalis	2 vieta antroji medalis sidabras
+drawn:3rd-place-medal	3-osios vietos medalis	bronza medalis trečioji
+drawn:thumbs-up	Nykštys į viršų	į viršų iškeltas nykštys liuks nykštys pirštas ranka
+drawn:thumbs-down	Nykštys į apačią	blogai nykštys ranka
+drawn:victory-hand	Pergalės ženklą rodanti ranka	pergalė ranka v
+drawn:ok-hand	GERAI ženklas rankomis	gerai OK ranka
+drawn:raised-hand	Iškelta ranka	duok penkis ranka
+drawn:backhand-index-pointing-left	Į kairę pirštu rodanti ranka	indeksas pirštas ranka rodyti
+drawn:backhand-index-pointing-up	Delnu nusukta aukštyn pirštu rodanti ranka	į viršų indeksas kūnas pirštas ranka rodyti
+drawn:backhand-index-pointing-down	Delnu nusukta žemyn pirštu rodanti ranka	į apačią indeksas pirštas ranka rodyti
+drawn:index-pointing-at-the-viewer	Į žiūrovą rodantis smilius	baksnoti pirštas ranka rodyti tu
+drawn:skull	Kaukolė	mirtis monstras pasaka veidas
+drawn:skull-and-crossbones	Kaukolė ir sukryžiuoti kaulai	kaukolė mirtis monstras sukryžiuoti kaulai veidas
+drawn:ghost	Vaiduoklis	fantazija monstras padaras pasaka veidas
+drawn:alien	Ateivis	fantazija kūrinys nežemiška būtybė veidas
+drawn:robot	Roboto veidas	monstras robotas veidas
+drawn:slightly-smiling-face	Šiek tiek besišypsantis veidas	šypsena šypsenėlės veidas
+drawn:grinning-face	Išsišiepęs veidas	išsišiepti linksmas veidas
+drawn:winking-face	Mirksintis veidas	flirtas mirktelėjimas veidas
+drawn:neutral-face	Neutralus veidas	blogai neišraiškingas neutralus pavydus veidas
+drawn:slightly-frowning-face	Šiek tiek paniuręs veidas	paniuręs veidas
+drawn:crying-face	Verkiantis veidas	ašara liūdnas veidas verkti
+drawn:face-with-tears-of-joy	Veidas su džiaugsmo ašaromis	ašara džiaugsmas džiaugsmo ašara juokas šypsenėlės veidas
+drawn:smiling-face-with-heart-eyes	Besišypsantis veidas su širdelės formos akimis	akys meilė širdelės šypsena veidas
+drawn:smiling-face-with-sunglasses	Besišypsantis veidas su akiniais nuo saulės	akiniai nuo saulės kietas saulė šaunus šviesus veidas
+drawn:thinking-face	Mąstantis veidas	mąstymas susimąstęs šypsenėlės veidas
+drawn:astonished-face	Apstulbęs veidas	apstulbęs priblokštas veidas visiškai
+drawn:sleeping-face	Miegantis veidas	miegas šypsenėlė veidas zzz
+drawn:angry-face	Piktas veidas	piktas pyktis veidas
+drawn:school	Mokykla	pastatas
+drawn:open-book	Atversta knyga	atversta biblioteka knyga mokslas žinios
+drawn:closed-book	Užversta knyga	knyga mokslas užversta užverta
+drawn:books	Knygos	knyga mokslas mokykla
+drawn:notebook	Užrašinė	
+drawn:notebook-with-decorative-cover	Užrašų knygelė su dekoratyviniu viršeliu	dekoratyvinis knyga užrašų knygelė viršelis
+drawn:ledger	Sąskaitų knyga	knyga užrašų knygelė
+drawn:bookmark	Žymė	skirtukas žyma
+drawn:bookmark-tabs	Žymių skirtukai	skirtukai skirtukas žyma žymė žymeklis
+drawn:scroll	Susuktas lapas	lapas popierius
+drawn:page-facing-up	Puslapis viršutine puse	dokumentas puslapis
+drawn:page-with-curl	Užsirietęs puslapis	dokumentas puslapis užsirietęs
+drawn:spiral-notepad	Užrašinė su spirale	spiralė užrašas užrašinė
+drawn:memo	Atmintinė	bendravimas pieštukas
+drawn:pencil	Pieštukas	
+drawn:crayon	Kreidelė	
+drawn:pen	Rašiklis	tušinukas
+drawn:fountain-pen	Automatinis plunksnakotis	plunksnakotis rašiklis
+drawn:black-nib	Juoda plunksna	rašiklis smaigalys
+drawn:paintbrush	Teptukas	tapymas
+drawn:writing-hand	Rašanti ranka	ranka rašyti
+drawn:straight-ruler	Tiesi liniuotė	liniuotė matematika tiesi
+drawn:triangular-ruler	Trikampė liniuotė	liniuotė matematika trikampis
+drawn:paperclip	Sąvaržėlė	
+drawn:linked-paperclips	Sukabintos sąvaržėlės	sąvaržėlė sujungimas
+drawn:pushpin	Smeigtukas	
+drawn:round-pushpin	Apvalus smeigtukas	smeigtukas
+drawn:clipboard	Segtuvas	darbų sąrašas sąrašas
+drawn:abacus	Skaitytuvai	skaičiavimas skaitliukas skaitytuvas
+drawn:input-numbers	Įvesties skaičiai	1234 įvestis skaičiai
+drawn:input-latin-letters	Įvestis lotyniškos raidės	abc abėcėlė įvestis lotyniškos raidės
+drawn:input-latin-uppercase	Įvestis didžiosios lotyniškos raidės	ABCD didžiosios įvestis lotyniškos raidės
+drawn:input-latin-lowercase	Įvestis mažosios lotyniškos raidės	abcd įvestis lotyniškos mažosios raidės
+drawn:input-symbols	Įvesties simboliai	įvestis simbolis
+drawn:globe-showing-americas	Žemės rutulys su Šiaurės ir Pietų Amerikos žemynais	Amerika gaublys pasaulis žemė
+drawn:globe-showing-europe-africa	Žemės rutulys su Europos ir Afrikos žemynais	Afrika Europa gaublys pasaulis žemė
+drawn:globe-showing-asia-australia	Žemės rutulys su Azijos ir Australijos žemynais	Australija Azija gaublys pasaulis žemė
+drawn:world-map	Pasaulio žemėlapis	pasaulis žemėlapis
+drawn:compass	Kompasas	kryptis magnetinis navigacija orientacinis
+drawn:microscope	Mikroskopas	įrankis laboratorija mokslas
+drawn:telescope	Teleskopas	įrankis mokslas
+drawn:test-tube	Mėgintuvėlis	bandymas chemija chemikas laboratorija mokslas
+drawn:alembic	Distiliavimo indas	chemija įrankis
+drawn:dna	DNR	biologas evoliucija genas genetika gyvybė
+drawn:artist-palette	Dailininko paletė	menas muziejus paletė piešinys
+drawn:musical-score	Partitūra	muzika nata smuiko raktas
+drawn:performing-arts	Scenos menas	kaukė menas pasirodymas teatras
+drawn:classical-building	Klasikinis pastatas	klasikinis pastatas
+drawn:brain	Smegenys	kūno dalis protingas
+drawn:puzzle-piece	Dėlionė	dalis galvosūkis raktas susijungiantis žaidimas
+drawn:game-die	Kauliukas	pramogos žaidimas
+drawn:student	Paskutinio kurso studentas	baigimas studentas
+drawn:teacher	Mokantis žmogus	dėstytojas instruktorius mokytojas
+drawn:bus	Autobusas	mokyklinis autobusas transporto priemonė
+drawn:calendar	Kalendorius	data
+drawn:framed-picture	Rėmas su paveikslu	menas muziejus paveikslas piešinys rėmas
+drawn:artist	Tapytojas	menininkas paletė
+drawn:musical-keyboard	Muzikos klaviatūra	instrumentas klaviatūra muzika pianinas
+drawn:guitar	Gitara	instrumentas muzika
+drawn:violin	Smuikas	instrumentas muzika
+drawn:banjo	Bandža	instrumentas muzika styginis
+drawn:saxophone	Saksofonas	instrumentas muzika
+drawn:trumpet	Trimitas	instrumentas muzika
+drawn:postal-horn	Pašto ragas	paštas pašto ragas
+drawn:accordion	Akordeonas	armonika instrumentas muzika
+drawn:flute	Fleita	grupė instrumentas mažoji fleita mediniai pučiamieji muzika orkestras skudutis vamzdis vargonai
+drawn:drum	Būgnas	lazdelės muzika
+drawn:long-drum	Ilgas būgnas	būgnas Kongas ritmas
+drawn:maracas	Marakasai	barškalai barškutis barškynė instrumentas kratyti mušamieji muzika purtyti
+drawn:microphone	Mikrofonas	karaokė muzika
+drawn:studio-microphone	Studijos mikrofonas	mikrofonas muzika studija
+drawn:headphone	Ausinės	garsas
+drawn:singer	Dainuojantis žmogus	aktorius dainininkas linksmintojas rokas žvaigždė
+drawn:level-slider	Lygio slankiklis	lygis muzika slankiklis
+drawn:control-knobs	Valdymo rankenos	muzika rankenėlės rankenos valdymas valdymo pultas
+drawn:clapper-board	Pliauškė	filmas pranešimo lenta veiksmas
+drawn:film-frames	Filmo kadrai	filmas juosta kadrai kinas
+drawn:ticket	Bilietas	įėjimas
+drawn:admission-tickets	Įėjimo bilietai	bilietas įėjimas
+drawn:woman-dancing	Šokanti moteris	moteris šokis tango
+drawn:circus-tent	Cirko palapinė	cirkas palapinė
+drawn:carousel-horse	Karuselės arkliukas	arklys karuselė pramogos
+drawn:statue-of-liberty	Laisvės statula	laisvė Niujorkas statula
+drawn:satellite-antenna	Palydovinė antena	antena indas mokslas palydovas
+drawn:satellite	Palydovas	kosmosas
+drawn:rocket	Raketa	kelionė kosmosas
+drawn:flying-saucer	Skraidanti lėkštė	ateiviai nežemiška NSO
+drawn:astronaut	Kosmonautas	astronautas raketa
+drawn:ringed-planet	Planeta su žiedu	planeta saturnas
+drawn:milky-way	Paukščių takas	kosmosas
+drawn:globe-with-meridians	Žemės rutulys su dienovidiniais	dienovidiniai gaublys pasaulis žemė
+drawn:petri-dish	Petri lėkštelė	bakterijos bakterijų auginimas biologas biologija laboratorija
+drawn:thermometer	Termometras	oras
+drawn:stethoscope	Stetoskopas	gydytojas medicina širdis
+drawn:syringe	Švirkštas	adata dūris gydytojas įrankis ligonis medicina
+drawn:pill	Piliulė	gydytojas kapsulė ligonis medicina
+drawn:drop-of-blood	Kraujo lašas	kraujas kraujo aukojimas medicina menstruacijos
+drawn:adhesive-bandage	Pleistras	
+drawn:crutch	Ramentas	lazda negalia pagalba pagalba judėti ramstis sužeistas
+drawn:x-ray	Rentgenas	gydytojas kaulai medicina skeletas
+drawn:anatomical-heart	Širdis	anatomija centras organas pulsas širdies plakimas
+drawn:lungs	Plaučiai	įkvėpimas iškvėpimas kvėpavimas organas
+drawn:tooth	Dantis	dantistas
+drawn:bone	Kaulas	skeletas šuo
+drawn:eye	Akis	kūnas
+drawn:ear	Ausis	garsas klausyti kūnas
+drawn:nose	Nosis	kūnas kvapas
+drawn:scientist	Mokslo darbuotojas	biologas chemikas fizikas inžinierius mokslininkas
+drawn:health-worker	Sveikatos darbuotojas	gydytojas slaugymas sveikatos priežiūra terapistas
+drawn:gear	Krumpliaratis	įrankis
+drawn:balance-scale	Svarstyklės su lėkštėmis	įrankis pusiausvyra svarstyklės svoris teisingumas zodiakas
+drawn:bust-in-silhouette	Biusto siluetas	biustas paslaptingas siluetas
+drawn:busts-in-silhouette	Biustų siluetai	biustas draugai siluetas žmonės
+drawn:speaking-head	Kalbanti galva	galva kalbėjimas kalbėti siluetas veidas
+drawn:baby	Kūdikis	jaunas lauktis naujagimis
+drawn:child	Vaikas	jaunas neutrali lytis žmogus
+drawn:boy	Berniukas	anūkas jaunas sūnus vaikas
+drawn:girl	Mergaitė	dukra jauna mergelė zodiakas
+drawn:person	Suaugusysis	neutrali lytis žmogus
+drawn:man	Vyras	berniukas draugas vaikinas
+drawn:woman	Moteris	šviesiaplaukė
+drawn:person-beard	Barzdotas žmogus	barzda žmogus
+drawn:older-person	Kitas suaugusysis	neutrali lytis senas žmogus
+drawn:old-man	Senas vyras	senas vyras žmogus
+drawn:old-woman	Sena moteris	močiutė moteris sena šviesiaplaukė
+drawn:person-standing	Stovintis žmogus	stovėti stovintis žmogus
+drawn:person-walking	Pėstysis	einantis žmogus eisena ėjimas išdidi eisena lengva eisena pasivaikščiojimas pėsčiasis vaikščiojimas vaikščioti žingsnis
+drawn:person-running	Bėgikas	atbėgu bėgantis žmogus bėgiojimas greitas greitis lenktynės maratonas skubėti
+drawn:person-in-manual-wheelchair	Žmogus rankomis valdomame vežimėlyje	prieinamumas vežimėlis
+drawn:person-with-white-cane	Žmogus neregio lazdele	aklas prieinamumas žmogus su neregio lazdele
+drawn:people-hugging	Apsikabinę žmonės	apsikabinti atsisveikinimas dėkui labas pasisveikinimas viso žmonės
+drawn:handshake	Rankos paspaudimas	pasisveikinimas paspaudimas ranka susitarimas
+drawn:pregnant-woman	Nėščia moteris	moteris neščia
+drawn:person-feeding-baby	Kūdikį maitinantis asmuo	asmuo auklė kūdikis maitinimas maitinimas krūtimi mama moteris naujagimis tėvas vyras žmogus
+drawn:person-raising-hand	Žmogus, iškėlęs ranką	aš aš čia galiu padėti gestas iškėlęs ranką iškelta klausimas laimingas pasirink mane ranka ranką iškėlęs žmogus rankos žinau žmogus
+drawn:person-shrugging	Gūžtelėjimas pečiais	abejojantis žmogus abejonė galbūt gūžtelėjimas ignoravimas nesvarbu nežinau nežinojimas trūkčioti pečiais žmogus
+drawn:person-in-lotus-position	Žmogus lotoso pozoje	atsipalaidavimas joga jogas jogė lotoso poza meditacija ramybė sukryžiuotos kojos
+drawn:footprints	Pėdsakai	drabužiai kūnas pėdsakas
+drawn:judge	Teisiantis žmogus	svarstyklės teisėjas
+drawn:farmer	Ūkininkaujantis žmogus	sodininkas ūkininkas
+drawn:cook	Gaminantis žmogus	šefas virėjas
+drawn:mechanic	Remontuojantis žmogus	elektrikas mechanikas santechnikas
+drawn:factory-worker	Gamyklos darbuotojas	darbininkas gamykla industrinis surinkimas
+drawn:office-worker	Dirbantysis biure	architektas balta apykaklė vadybininkas verslas
+drawn:technologist	Technikas	išradėjas koderis programinė įranga programuotojas
+drawn:pilot	Pilotuojantis žmogus	lėktuvas pilotas
+drawn:firefighter	Ugniagesys	gaisrinė mašina gaisrininkas
+drawn:police-officer	Policininkas	įstatymas pareigūnas policija policijos pareigūnas priedangoje dirbantis policininkas suimti sulaikyti sustabdytas
+drawn:detective	Detektyvas	šnipas vyras
+drawn:guard	Sargybinis	Londonas sargyba
+drawn:construction-worker	Statybininkas	atstatyti darbas darbuotojas kepurė rekonstruoti šalmas statyba žmogus
+drawn:ninja	Nindzė	kovotojas paslaptis užsimaskavęs žmogus
+drawn:person-with-crown	Asmuo su karūna	didikas karalienė karališkas karališkoji šeima karalius karūna monarchas
+drawn:person-superhero	Superherojus	betmenas geras herojė herojus supergalia supermenas
+drawn:person-mage	Magas	burtininkas išminčius kerai kerėtoja kerėtojas magija pasaka ragana raganius
+drawn:santa-claus	Kalėdų senelis	Kalėdos senelis šventė tėvas
+drawn:waving-hand	Mojuojanti ranka	mojuoja mojuoti ranka
+drawn:clapping-hands	Plojančios rankos	ploti rankos
+drawn:raising-hands	Žmogus, iškėlęs rankas	gestas iškėlęs rankas iškelta iškeltos rankos kūnas ranka šventė valio žmogus
+drawn:heart-hands	Širdelė iš rankų	meilė myliu tave rankos širdis
+drawn:open-hands	Atviros rankos	atviros ranka rankos
+drawn:folded-hands	Suglausti delnai	gestas melstis prašymas ranka
+drawn:flexed-biceps	Paryškinti bicepsai	bicepsai komiksas kūnas ranka raumuo sporto salė
+drawn:foot	Pėda	galūnė koja kūno dalis spyris trepsėti
+drawn:eyes	Akys	akis kūnas veidas žiūrėti
+drawn:mouth	Burna	bučinys kūnas lūpdažis lūpos
+drawn:house	Namas	namai pastatas priemiestis
+drawn:house-with-garden	Namas su sodu	namai namas pastatas priemiestis sodas
+drawn:houses	Namai	
+drawn:derelict-house	Apleistas pastatas	apleistas namai namas
+drawn:hut	Namelis	apvalus namas jurta namas
+drawn:office-building	Biurų pastatas	biuras pastatas
+drawn:department-store	Prekybos centras	parduotuvė pastatas prekyba
+drawn:convenience-store	Visą parą dirbanti parduotuvė	parduotuvė pastatas visą parą
+drawn:factory	Gamykla	pastatas
+drawn:hospital	Ligoninė	gydytojas medicina pastatas
+drawn:bank	Bankas	pastatas
+drawn:hotel	Viešbutis	pastatas
+drawn:post-office	Pašto pastatas	europietiškas paštas pastatas
+drawn:stadium	Stadionas	
+drawn:building-construction	Pastato konstrukcija	klasikinis kranas statybos
+drawn:church	Bažnyčia	krikščionis kryžius pastatas religija
+drawn:mosque	Mečetė	islamas musulmonas religija
+drawn:synagogue	Sinagoga	pastatas religija šventykla žydas žydų
+drawn:hindu-temple	Induistų šventykla	induistai šventykla
+drawn:shinto-shrine	Šintoizmo šventykla	religija šintoizmas šventykla
+drawn:kaaba	Kaaba	islamas musulmonas religija
+drawn:wedding	Vestuvės	koplyčia romantika
+drawn:castle	Pilis	Europos pastatas
+drawn:japanese-castle	Japoniška pilis	japonų pastatas pilis
+drawn:tokyo-tower	Tokijo bokštas	bokštas Tokijas
+drawn:fountain	Fontanas	
+drawn:tent	Palapinė	stovyklavimas
+drawn:camping	Stovyklavimas	
+drawn:ferris-wheel	Apžvalgos ratas	apžvalgos atrakcionų parkas ratas
+drawn:roller-coaster	Linksmieji kalneliai	atrakcionų parkas kalneliai linksmieji
+drawn:playground-slide	Čiuožykla	pramogų parkas šliuožti šliuožykla žaidimų aikštelė žaisti
+drawn:cityscape	Miesto vaizdas	miestas
+drawn:cityscape-at-dusk	Sutemos virš miesto	kraštovaizdis miestas pastatas saulėlydis vakaras
+drawn:night-with-stars	Žvaigždėta naktis	naktis žvaigždė
+drawn:bridge-at-night	Tiltas naktį	naktis tiltas
+drawn:foggy	Rūkas	oras ūkanota
+drawn:sunrise	Saulėtekis	gamta rytas saulė
+drawn:sunrise-over-mountains	Saulėtekis virš kalnų	kalnas rytas saulė saulėtekis
+drawn:sunset	Saulėlydis	pastatas saulė sutemos
+drawn:beach-with-umbrella	Paplūdimys ir skėtis	paplūdimys skėtis
+drawn:desert	Dykuma	
+drawn:desert-island	Atoki sala	dykuma sala
+drawn:national-park	Nacionalinis parkas	parkas
+drawn:mount-fuji	Fudžio kalnas	Fudžis gamta kalnas
+drawn:hot-springs	Karštosios versmės	garai karšta versmės
+drawn:motorway	Greitkelis	kelias
+drawn:railway-track	Geležinkelio bėgiai	geležinkelis traukinys
+drawn:station	Stotis	geležinkelis traukinys
+drawn:map-of-japan	Japonijos žemėlapis	Japonijos žemėlapis
+drawn:soccer-ball	Futbolo kamuolys	futbolas kamuolys sportas
+drawn:basketball	Krepšinio kamuolys	kamuolys krepšinis lankas sportas
+drawn:american-football	Amerikietiškojo futbolo kamuolys	amerikietiškas futbolas kamuolys sportas
+drawn:baseball	Beisbolo kamuoliukas	kamuolys sportas
+drawn:softball	Softbolas	kamuolys pažastis pirštinė sportas
+drawn:volleyball	Tinklinio kamuolys	kamuolys tinklinis žaidimas
+drawn:rugby-football	Regbio kamuolys	futbolas kamuolys regbis sportas
+drawn:tennis	Teniso kamuoliukas	kamuolys raketė sportas tenisas
+drawn:badminton	Badmintonas	plunksninukas raketė žaidimas
+drawn:ping-pong	Stalo tenisas	kamuolys lazda raketė žaidimas
+drawn:lacrosse	Lakrosas	įvartis kamuoliukas lazda sportas
+drawn:cricket-game	Kriketas	kamuolys lazda žaidimas
+drawn:field-hockey	Žolės riedulys	kamuolys laukas lazda riedulys žaidimas
+drawn:ice-hockey	Ledo ritulio lazda ir ritulys	lazda ledas ledo riedulys ledo ritulys ritulys žaidimas
+drawn:curling-stone	Akmenslydis	akmuo kerlingas sportas žaidimas
+drawn:bowling	Boulingas	kamuolys sportas žaidimas
+drawn:pool-8-ball	Biliardo kamuoliukas	8 8 kamuoliukas biliardas žaidimas
+drawn:flying-disc	Skraidantis diskas	aukščiausioji riba diskas
+drawn:boxing-glove	Bokso pirštinė	boksas pirštinė
+drawn:goal-net	Vartai	tinklas
+drawn:flag-in-hole	Vėliava skylutėje	duobutė golfas skylutė sportas vėliava duobutėje
+drawn:bullseye	Smūgis tiesiai į taikinį	akis dartas pataikyti taikinys žaidimas
+drawn:fishing-pole	Meškerė	sportas žuvis
+drawn:diving-mask	Nardymo kaukė	nardymas
+drawn:ice-skate	Pačiūžos	čiuožinėti ledas
+drawn:roller-skate	Riedučiai	sportas
+drawn:skateboard	Riedlentė	lenta
+drawn:skis	Slidės	slidinėti sniegas sportas
+drawn:sled	Rogės	sniegas
+drawn:kite	Aitvaras	pakilti skristi
+drawn:person-biking	Dviratininkas	dviračiu važiuojantis asmuo dviratis sportas važiuoti dviračiu
+drawn:person-mountain-biking	Kalnų dviratininkas	atletas dviratininkas dviratis kalnas sportas važiuoti dviračiu
+drawn:person-swimming	Plaukikas	laisvasis stilius plaukiantis žmogus plaukimas plaukti sportas triatlonas
+drawn:person-surfing	Banglentininkas	bangavimas banglenčių sportas bangos paplūdimys sportas vandenynas
+drawn:person-rowing-boat	Irkluojantis žmogus	ežeras irklas irkluoti kanoja kelionė jūra laivas plaustas transporto priemonė upė valtis žvejoti žvejyba
+drawn:person-playing-water-polo	Vandensvydis	Marco plaukimas vandens sportas vandensvydžio žaidėjas vanduo žmogus
+drawn:person-lifting-weights	Svorių kilnotojas	kilnotojas pakėlimas sportas štanga svoris treniruotė
+drawn:person-climbing	Kopiantis žmogus	alpinistas kalnas kopimas į kalną kopimas į uolą laipiotojas uola
+drawn:person-golfing	Golfo žaidėjas	golfas kamuoliukas lygiosios patarnaujantysis varyti kamuoliuką į duobutę žaisti golfą žalia
+drawn:person-fencing	Fechtuotojas	fechtavimas kardas
+drawn:person-wrestling	Imtynininkai	dvikova grumtynės imtynės imtynininkas imtynių turnyras kova ringe žmonės
+drawn:person-cartwheeling	Persivertimas šonu	aktyvus gimnastika kūliavirstis laimingas persivertimas susijaudinęs vertimasis kūliais žmogus
+drawn:person-bouncing-ball	Žmogus su kamuoliu	atletas baudos metimas čempionatas kamuolys krepšininkas krepšinis krepšys sportas varytis kamuolį vyras
+drawn:person-playing-handball	Rankinis	atletas gaudyti kamuolys mesti rankininkas sportas sviesti žmogus
+drawn:person-juggling	Žongliravimas	balansuoti daug darbų vienu metu įgūdis išlaikyti pusiausvyrą įveikti pusiausvyra reakcija žmogus žonglierius žongliruoti
+drawn:horse-racing	Arklių lenktynės	arklys jojikas lenktynės sportas
+drawn:skier	Slidininkas	slidės slidinėti sniegas
+drawn:snowboarder	Snieglenčių sporto mėgėjas	slidinėti sniegas snieglentė sportas
+drawn:man-dancing	Šokantis vyras	elegantiškas flamenko salsa šokėja šokiai šokti šventinis tango
+drawn:canoe	Kanoja	irkluoti valtis
+drawn:sailboat	Burlaivis	jachta jūra kurortas laivas valtis
+drawn:parachute	Parašiutas	pakabinti
+drawn:video-game	Vaizdo žaidimas	pramogos pultelis valdiklis žaidimas
+drawn:joystick	Valdymo svirtis	vaizdo žaidimas žaidimas
+drawn:slot-machine	Žaidimų automatas	automatas lošimas lošimų automatas žaidimas
+drawn:chess-pawn	Šachmatų pėstininkas	naivuolis paaukotinas šachmatai
+drawn:joker	Juokdarys	kortos žaidimas
+drawn:mahjong-red-dragon	Madžongo raudonas drakonas	madžongas raudonas žaidimas
+drawn:flower-playing-cards	Kortos su gėlėmis	gėlė japonų kortos žaidimas
+drawn:yo-yo	Jo-jo	svyruojantis žaislas
+drawn:water-pistol	Vandens šautuvas	ginklas įrankis pistoletas revolveris
+drawn:mirror-ball	Veidrodinis rutulys	blizgesys diskoteka rutulys šokiai vakarėlis
+drawn:piata	Pinjata	meksikietiška šventė vakarėlis
+drawn:party-popper	Konfeti šaudyklė	bum šauti šventė vakarėlis
+drawn:confetti-ball	Konfeti kamuolys	kamuolys konfeti šventė
+drawn:fireworks	Fejerverkai	pramogos šventė
+drawn:sparkler	Šaltoji ugnelė	fejerverkai kibirkštis šventė
+drawn:firecracker	Fejerverkas	dinamitas fejerverkai sprogus šviesa
+drawn:christmas-tree	Kalėdų eglutė	eglutė Kalėdos šventė
+drawn:jack-o-lantern	Žibintas iš moliūgo	helovinas šventė žibintas
+drawn:pine-decoration	Dekoracija iš pušies	augalas bambukas japonų pušis šventė
+drawn:tanabata-tree	Tanabata medis	japonų medis šventė
+drawn:carp-streamer	Karpio vėtrungė	gyvūnas karpis šventė vėtrungė žuvis
+drawn:japanese-dolls	Japoniškos lėlės	festivalis japonų lėlė šventė
+drawn:wind-chime	Vėjo varpeliai	skambėti šventė varpelis vėjas
+drawn:moon-viewing-ceremony	Mėnesienos ceremonija	ceremonija mėnulis šventė
+drawn:red-envelope	Raudonas vokas	dovana pinigai sėkmė sėkmės
+drawn:reminder-ribbon	Atminimo kaspinas	kaspinas priminimas šventė
+drawn:automobile	Automobilis	transporto priemonė vairavimas
+drawn:oncoming-automobile	Artėjantis automobilis	artėjanti automobilis mašina transporto priemonė
+drawn:sport-utility-vehicle	Rekreacijos automobilis	automobilis padidinto pravažumo automobilis rekreacijos SUV transporto priemonė
+drawn:pickup-truck	Pikapas	automobilis mašina sunkvežimis
+drawn:taxi	Taksi	automobilis geltona taksi transporto priemonė uber
+drawn:oncoming-taxi	Artėjantis taksi	artėjantis taksi transporto priemonė uber
+drawn:police-car	Policijos automobilis	automobilis patruliai policija
+drawn:oncoming-police-car	Artėjantis policijos automobilis	artėjantis automobilis policija transporto priemonė
+drawn:ambulance	Greitosios pagalbos automobilis	greitoji pagalba transporto priemonė
+drawn:fire-engine	Ugniagesių automobilis	sunkvežimis ugnis variklis
+drawn:oncoming-bus	Artėjantis autobusas	artėjantis autobusas transporto priemonė
+drawn:trolleybus	Troleibusas	autobusas tramvajus
+drawn:minibus	Mikroautobusas	autobusas transporto priemonė
+drawn:delivery-truck	Krovininis sunkvežimis	pristatymas sunkvežimis transporto priemonė
+drawn:articulated-lorry	Sunkvežimis su priekaba	priekaba pusė sunkvežimis transporto priemonė
+drawn:tractor	Traktorius	transporto priemonė
+drawn:racing-car	Lenktyninis automobilis	automobilis lenktynės
+drawn:motorcycle	Motociklas	lenktynės
+drawn:motor-scooter	Motoroleris	transportas transporto priemonė
+drawn:auto-rickshaw	Autorikša	rikša transporto priemonė tuk tuk
+drawn:bicycle	Dviratis	transporto priemonė
+drawn:kick-scooter	Paspirtukas	spirti
+drawn:manual-wheelchair	Rankomis valdomas vežimėlis	neįgaliųjų prieinamumas prieinamumas važimėlis
+drawn:motorized-wheelchair	Motorizuotas vežimėlis	neįgaliųjų prieinamumas prieinamumas vežimėlis
+drawn:locomotive	Lokomotyvas	garai garvežys geležinkelis kelionė traukinys variklis
+drawn:railway-car	Traukinio vagonas	automobilis elektrinis geležinkelis kelionė tramvajus transporto priemonė traukinys troleibusas
+drawn:high-speed-train	Greitasis traukinys	geležinkelis greitasis greitis traukinys
+drawn:bullet-train	Greitasis traukinys su smailu priekiu	geležinkelis greitasis traukinys greitis kelionė kulka traukinys
+drawn:train	Traukinys	geležinkelis
+drawn:metro	Metro	kelionė transporto priemonė
+drawn:light-rail	Miesto tramvajus	geležinkelis
+drawn:tram	Tramvajus	troleibusas
+drawn:tram-car	Tramvajaus vagonas	automobilis tramvajus transporto priemonė troleibusas
+drawn:monorail	Vienbėgis geležinkelis	transporto priemonė
+drawn:mountain-railway	Kalnų traukinys	automobilis geležinkelis kalnas kelionė traukiniu transporto priemonė traukinys
+drawn:suspension-railway	Kabanti geležinkelio linija	geležinkelis kabanti
+drawn:mountain-cableway	Kalnų keltuvas	gondola kabelis kalnas
+drawn:aerial-tramway	Lynų keltuvas	automobilis gondola kabelis lyno keltuvas orinis tramvajus transporto priemonė
+drawn:airplane	Lėktuvas	kelionė skyrdis
+drawn:small-airplane	Mažas lėktuvas	kelionė lėktuvas
+drawn:airplane-departure	Lėktuvo pakilimas	išvykimai išvykimas lėktuvas registracija
+drawn:airplane-arrival	Lėktuvo nusileidimas	atvykimai atvyksta lėktuvas nusileidimas
+drawn:helicopter	Sraigstasparnis	kelionė transporto priemonė
+drawn:speedboat	Motorinis kateris	kelionė milijardierius motorinė valtis prabanga valtis
+drawn:motor-boat	Motorinė valtis	valtis
+drawn:ferry	Keltas	keleivis valtis
+drawn:passenger-ship	Keleivinis laivas	keleivis laivas
+drawn:ship	Laivas	keleivis kelionė Titanikas valtis
+drawn:anchor	Inkaras	įrankis laivas
+drawn:ring-buoy	Gelbėjimo ratas	gelbėjimas plaukimas plūduriavimas saugumas
+drawn:wheel	Ratas	apskritimas automobilis padanga suktis
+drawn:horizontal-traffic-light	Horizontalus šviesoforas	eismas signalas šviesa
+drawn:vertical-traffic-light	Vertikalus šviesoforas	eismas signalas šviesa
+drawn:police-car-light	Policijos automobilio lempa	automobilis besisukanti policija signalinis žibintas sirena šviesa transporto priemonė
+drawn:bus-stop	Autobusų stotelė	autobusas stotelė
+drawn:briefcase	Portfelis	biuras
+drawn:file-folder	Failų aplankas	aplankas failas uždarytas uždarytas failų aplankas
+drawn:open-file-folder	Atidarytas failų aplankas	aplankas atidarytas failas failų aplankas
+drawn:card-index-dividers	Kortelių laikiklio skirtukai	indeksas kortelė skirtukai
+drawn:card-file-box	Kortelių saugojimo dėžė	dėžė failas kortelė
+drawn:file-cabinet	Bylų spintelė su stalčiais	failas failų spintelė su stalčiais spintelė
+drawn:wastebasket	Šiukšliadėžė	
+drawn:card-index	Kortelių dėklas	dėklas indeksas kortelė senovinis
+drawn:tear-off-calendar	Nuplėšiamas kalendorius	data kalendorius
+drawn:spiral-calendar	Kalendorius su spirale	data kalendorius spiralė užrašinė
+drawn:newspaper	Laikraštis	naujienos popierius
+drawn:rolled-up-newspaper	Susuktas laikraštis	laikraštis naujienos popierius susuktas
+drawn:chart-increasing	Didėjimo tendencijos diagrama	augimas diagrama schema tendencija
+drawn:chart-decreasing	Mažėjimo tendencijos diagrama	diagrama į apačią mažėjimas tendencija
+drawn:bar-chart	Juostinė diagrama	diagrama juosta
+drawn:chart-increasing-with-yen	Didėjimo diagrama su jenos simboliu	augimas diagrama jena tendencijos valiuta
+drawn:e-mail	El. laiškas	laiškas paštas
+drawn:incoming-envelope	Gaunamas vokas	el. laiškas gaunamas laiškas gavimas laiškas paštas vokas
+drawn:envelope-with-arrow	Vokas su rodykle	el. laiškas el. paštas laiškas rodyklė vokas
+drawn:outbox-tray	Siunčiamų laiškų dėklas	dėklas išsiųsti laiškas paštas siunčiami
+drawn:inbox-tray	Gaunamų laiškų dėklas	dėklas gauti laiškas paštas
+drawn:ballot-box-with-ballot	Balsavimo dėžutė su balsavimo biuleteniu	balsavimas balsavimo dėžutė dėžutė
+drawn:ribbon	Kaspinas	šventė
+drawn:nazar-amulet	Amuletas akis	blogio akis karoliukas nazaras talismanas žavesys
+drawn:hamsa	Hamsa	amuletas apsauga delnas Fatima Marija ranka sėkmė
