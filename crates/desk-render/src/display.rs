@@ -1243,25 +1243,17 @@ fn object_body_item(placed: &PlacedObject, around: Option<Around>, path: Option<
             let (y0, y1) = if *rising { (y + h, y) } else { (y, y + h) };
             if let (Some(stroke), Some(model)) = (stroke, style.stroke) {
                 list.items.extend(line_items(
-                    (x, y0),
-                    (x + w, y1),
-                    None,
+                    vec![PathOp::Move(x, y0), PathOp::Line(x + w, y1)],
                     stroke,
                     model.start,
                     model.end,
                 ));
             }
         }
-        ObjectKind::Shape(Shape::Connection(line)) => {
-            let (a, b) = line.ends_in(f64::from(w), f64::from(h));
-            let at = |(px, py): (f64, f64)| (x + px as f32, y + py as f32);
-            let controls =
-                desk_model::bent_controls(a, b, line.bend.to_pt()).map(|(c1, c2)| (at(c1), at(c2)));
+        ObjectKind::Shape(shape @ Shape::Connection(_)) => {
             if let (Some(stroke), Some(model)) = (stroke, style.stroke) {
                 list.items.extend(line_items(
-                    at(a),
-                    at(b),
-                    controls,
+                    shape_path(shape, x, y, w, h),
                     stroke,
                     model.start,
                     model.end,
@@ -1977,13 +1969,11 @@ fn frame_items(frame: PictureFrame, rect: (f32, f32, f32, f32)) -> Vec<Item> {
     items
 }
 
-/// The items that draw a line from one point to another with its ends
-/// (OBJ-10): the line stops short of a filled arrowhead, which ends where
+/// The items that draw a line along an open path with its ends (OBJ-10):
+/// the line stops short of a filled arrowhead, which ends where
 /// the line would.
 fn line_items(
-    from: (f32, f32),
-    to: (f32, f32),
-    controls: Option<((f32, f32), (f32, f32))>,
+    mut path: Vec<PathOp>,
     stroke: PathStroke,
     start: LineEnd,
     end: LineEnd,
@@ -1998,10 +1988,25 @@ fn line_items(
             (1.0, 0.0)
         }
     };
-    let (start_way, end_way) = match controls {
-        Some((c1, c2)) => (unit(from, c1), unit(c2, to)),
-        None => (unit(from, to), unit(from, to)),
+    // The points of a piece: the first after its start, the last before
+    // its end, and its end.
+    let points = |op: &PathOp| match *op {
+        PathOp::Move(x, y) | PathOp::Line(x, y) => Some((None, (x, y))),
+        PathOp::Curve(ax, ay, bx, by, x, y) => Some((Some(((ax, ay), (bx, by))), (x, y))),
+        PathOp::Close => None,
     };
+    let [Some(first), Some(second), Some(before), Some(last)] = [
+        path.first(),
+        path.get(1),
+        path.len().checked_sub(2).and_then(|i| path.get(i)),
+        path.last(),
+    ]
+    .map(|op| op.and_then(points)) else {
+        return Vec::new();
+    };
+    let (from, to) = (first.1, last.1);
+    let start_way = unit(from, second.0.map_or(second.1, |(c, _)| c));
+    let end_way = unit(last.0.map_or(before.1, |(_, c)| c), to);
     // As large as Pages draws them beside a line of a width.
     let size = (stroke.width * 3.0).max(6.0);
     let mut items = Vec::new();
@@ -2097,12 +2102,12 @@ fn line_items(
     };
     let a = ends(from, (-start_way.0, -start_way.1), start);
     let b = ends(to, end_way, end);
-    let way = match controls {
-        Some((c1, c2)) => PathOp::Curve(c1.0, c1.1, c2.0, c2.1, b.0, b.1),
-        None => PathOp::Line(b.0, b.1),
-    };
+    path[0] = PathOp::Move(a.0, a.1);
+    if let Some(PathOp::Line(x, y) | PathOp::Curve(_, _, _, _, x, y)) = path.last_mut() {
+        (*x, *y) = b;
+    }
     let mut out = vec![Item::Path {
-        path: vec![PathOp::Move(a.0, a.1), way],
+        path,
         fill: None,
         stroke: Some(stroke),
     }];

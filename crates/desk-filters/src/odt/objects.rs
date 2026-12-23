@@ -14,10 +14,10 @@ use std::collections::HashMap;
 use std::sync::Arc;
 
 use desk_model::{
-    Anchor, Document, FIELD_CHARACTER, Field, Fill, Frame, ImageFill, Length, MAX_TEXT_BOX_COLUMNS,
-    Media, Model3d, NodeId, Object, ObjectKind, Op, POLYGON_SCALE, PageSetup, PageTemplate,
-    PageTemplates, ParaAttrs, Paragraph, Placeholder, PlaceholderKind, Repeat, Shape, Stroke,
-    TextBox, VerticalAlignment, Wrap,
+    Anchor, ConnectionKind, Document, FIELD_CHARACTER, Field, Fill, Frame, ImageFill, Length,
+    MAX_TEXT_BOX_COLUMNS, Media, Model3d, NodeId, Object, ObjectKind, Op, POLYGON_SCALE, PageSetup,
+    PageTemplate, PageTemplates, ParaAttrs, Paragraph, PathSegment, Placeholder, PlaceholderKind,
+    Repeat, Shape, Stroke, TextBox, VerticalAlignment, Wrap,
 };
 use desk_odf as odf;
 
@@ -1179,20 +1179,89 @@ fn connector_line(object: &odf::DrawObject) -> Option<(Frame, desk_model::Connec
         y1,
         x2,
         y2,
+        line_type,
         bend,
+        offsets,
+        path,
         ..
     } = &object.kind
     else {
         return None;
     };
-    let bend = bend.map_or(Length::ZERO, length);
-    Some(desk_model::Connection::between(
-        (x1.0, y1.0),
-        (x2.0, y2.0),
-        bend,
-        None,
-        None,
-    ))
+    let (from, to) = ((x1.0, y1.0), (x2.0, y2.0));
+    let mut line = desk_model::Connection {
+        bend: bend.map_or(Length::ZERO, length),
+        start_offset: offsets[0].map_or(Length::ZERO, length).max(Length::ZERO),
+        end_offset: offsets[1].map_or(Length::ZERO, length).max(Length::ZERO),
+        ..desk_model::Connection::default()
+    };
+    match line_type.as_deref() {
+        Some("curve") => line.kind = ConnectionKind::Curved,
+        // What ODF takes a connector for when it says no type.
+        None | Some("standard") => {
+            let turn = path.as_deref().and_then(|p| corner_turn(p, from, to));
+            line = match turn {
+                Some((down, pulled)) => desk_model::Connection {
+                    kind: ConnectionKind::Corner { down },
+                    bend: bend.map_or(Length::from_pt(pulled), length),
+                    ..line
+                },
+                None => line.of_kind(ConnectionKind::Corner { down: false }, from, to),
+            };
+        }
+        _ => line.bend = Length::ZERO,
+    }
+    Some(line.between(from, to))
+}
+
+/// Whether the path of a connector with corners leaves its start going down
+/// the page, and how far from halfway between its ends, in points, it turns
+/// for the first time. None for a path of anything but straight pieces.
+fn corner_turn(path: &str, from: (f64, f64), to: (f64, f64)) -> Option<(bool, f64)> {
+    let mut tokens = path_tokens(path)?.into_iter().peekable();
+    let mut points: Vec<(f64, f64)> = Vec::new();
+    while let Some(token) = tokens.next() {
+        let PathToken::Command(command) = token else {
+            return None;
+        };
+        while let Some(PathToken::Number(first)) = tokens.peek().copied() {
+            tokens.next();
+            let (x, y) = points.last().copied().unwrap_or_default();
+            let (dx, dy) = if command.is_ascii_lowercase() {
+                (x, y)
+            } else {
+                (0.0, 0.0)
+            };
+            points.push(match command.to_ascii_uppercase() {
+                'H' => (dx + first, y),
+                'V' => (x, dy + first),
+                'M' | 'L' => {
+                    let Some(PathToken::Number(second)) = tokens.next() else {
+                        return None;
+                    };
+                    (dx + first, dy + second)
+                }
+                _ => return None,
+            });
+        }
+    }
+    let (&start, &end) = (points.first()?, points.last()?);
+    let &turn = points.iter().find(|p| **p != start)?;
+    let down = (turn.1 - start.1).abs() > (turn.0 - start.0).abs();
+    // The units of the path, by the longer side of it.
+    let (across, along) = (end.0 - start.0, end.1 - start.1);
+    let unit = if across.abs() > along.abs() {
+        (to.0 - from.0) / across
+    } else {
+        (to.1 - from.1) / along
+    };
+    let pulled = if down {
+        turn.1 - (start.1 + end.1) / 2.0
+    } else {
+        turn.0 - (start.0 + end.0) / 2.0
+    };
+    let pulled = pulled * unit;
+    pulled.is_finite().then_some((down, pulled))
 }
 
 /// The frame and rotation of an object, as it says them: its position
@@ -2901,34 +2970,43 @@ impl Exporter<'_> {
                     end.filter(|id| self.document.objects().get(*id).is_some())
                         .map(|id| self.shape_id(id))
                 };
-                let bent = line.bend != Length::ZERO;
                 // The way it goes, in hundredths of a point on the page,
                 // as ODF wants a path beside its ends.
                 let unit = |v: f64| (v * 100.0).round();
-                let (start, end) = ((x + a.0, y + a.1), (x + b.0, y + b.1));
-                let way = match desk_model::bent_controls(start, end, line.bend.to_pt()) {
-                    Some((c1, c2)) => format!(
-                        "C {} {} {} {} {} {}",
-                        unit(c1.0),
-                        unit(c1.1),
-                        unit(c2.0),
-                        unit(c2.1),
-                        unit(end.0),
-                        unit(end.1)
-                    ),
-                    None => format!("L {} {}", unit(end.0), unit(end.1)),
-                };
+                let way = line
+                    .route((x + a.0, y + a.1), (x + b.0, y + b.1))
+                    .into_iter()
+                    .map(|segment| match segment {
+                        PathSegment::Move(x, y) => format!("M {} {}", unit(x), unit(y)),
+                        PathSegment::Line(x, y) => format!("L {} {}", unit(x), unit(y)),
+                        PathSegment::Curve(ax, ay, bx, by, x, y) => {
+                            let [ax, ay, bx, by, x, y] = [ax, ay, bx, by, x, y].map(unit);
+                            format!("C {ax} {ay} {bx} {by} {x} {y}")
+                        }
+                        PathSegment::Close => "Z".to_owned(),
+                    })
+                    .collect::<Vec<_>>()
+                    .join(" ");
+                let kept = |v: Length| (v != Length::ZERO).then(|| odf_length(v));
                 odf::DrawKind::Connector {
                     view_box: Some((unit(x), unit(y), unit(w).max(1.0), unit(h).max(1.0))),
-                    path: Some(format!("M {} {} {way}", unit(start.0), unit(start.1))),
+                    path: Some(way),
                     x1: odf::Length(x + a.0),
                     y1: odf::Length(y + a.1),
                     x2: odf::Length(x + b.0),
                     y2: odf::Length(y + b.1),
                     start_shape: joined(line.start),
                     end_shape: joined(line.end),
-                    line_type: Some(if bent { "curve" } else { "line" }.into()),
-                    bend: bent.then(|| odf_length(line.bend)),
+                    line_type: Some(
+                        match line.kind {
+                            ConnectionKind::Straight => "line",
+                            ConnectionKind::Curved => "curve",
+                            ConnectionKind::Corner { .. } => "standard",
+                        }
+                        .into(),
+                    ),
+                    bend: kept(line.bend),
+                    offsets: [kept(line.start_offset), kept(line.end_offset)],
                 }
             }
             ObjectKind::Shape(

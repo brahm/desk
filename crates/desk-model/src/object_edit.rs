@@ -1489,7 +1489,7 @@ mod tests {
                         end: Some(b),
                         from: (0, 5_000),
                         to: (10_000, 5_000),
-                        bend: Length::ZERO,
+                        ..crate::Connection::default()
                     })),
                     Frame::from_pt(60.0, 20.0, 40.0, 0.0),
                 ))?;

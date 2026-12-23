@@ -1,0 +1,49 @@
+# B-124: the shapes and the lines
+
+Part 5 of [phase C2](../phases/C2.md). The rows of B-124 in the three
+surveys say what iWork 16.0 does, and the mockups `*-format-shape`,
+`*-format-line` and `*-format-connection-arrange` of
+[docs/mockups](../mockups/README.md) draw it. Each pull request of the part
+adds its criteria here.
+
+## Goal
+
+A line can join two objects and go around them, look as those of iWork do,
+and be changed in the same places in the three apps. What a shape or a
+line offers follows its kind, never the app.
+
+## Acceptance criteria
+
+The connection lines:
+
+- AC-1. Insert > Line and Insert > Shape have the Straight, the Curved and
+  the Corner Connection Line. A straight one goes from end to end. A curved
+  one bends to a side. One with corners has three pieces, across and down
+  the page, and leaves its ends along the longer of the two ways.
+- AC-2. With two objects selected that can be joined, a new line joins
+  them, from the outline of one to that of the other, and follows them.
+  With anything else selected, or nothing, it goes in the middle of the
+  page by itself, to be joined by dragging its ends.
+- AC-3. The Arrange tab of a connection line has the group Connection, with
+  the buttons Straight, Curved and Corner and the Start Offset and the End
+  Offset, and the group Position of a line (B-124-arrange AC-3). An end
+  typed there lets go of the object that it was joined to. Change Line Type
+  gives corners to a curve, and makes a curve of any other. It is off when
+  no connection line is selected.
+- AC-4. The handle in the middle bends a curve, moves the middle piece of a
+  line with corners across or down the page, and makes a curve of a
+  straight line.
+- AC-5. An offset is how far from its object an end stays, on the way that
+  the line leaves by. It goes no farther than the middle of the line, and
+  does nothing at an end that is joined to no object.
+- AC-6. An ODF file keeps the kind, the middle and the offsets. A connector
+  with corners that LibreOffice wrote turns where LibreOffice drew it.
+
+## Out of this item
+
+- The rest of part 5 comes in the next pull requests: the line ends and
+  the patterns, the ready styles beside each control, the library of
+  shapes, and the points of a path.
+- A line with corners has three pieces. It does not go around the objects
+  that it joins, or around others in its way. Whether iWork does is read
+  with B-281.

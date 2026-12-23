@@ -22,9 +22,9 @@ use std::sync::Arc;
 
 use desk_layout::{DocumentLayout, PlacedObject, object_at};
 use desk_model::{
-    Anchor, Distribution, Document, Edit, Fill, Frame, GraphicStyle, Layer, Length, ModelError,
-    NodeId, Object, ObjectAlignment, ObjectKind, ObjectStyleKind, Paragraph, Rgba, Run, Shape,
-    Story, Stroke, TextBox, Wrap,
+    Anchor, Connection, ConnectionKind, Distribution, Document, Edit, Fill, Frame, GraphicStyle,
+    Layer, Length, ModelError, NodeId, Object, ObjectAlignment, ObjectKind, ObjectStyleKind,
+    Paragraph, Rgba, Run, Shape, Story, Stroke, TextBox, Wrap,
 };
 use gtk::gdk;
 
@@ -129,7 +129,7 @@ pub(super) fn connection_spots(placed: &PlacedObject) -> Option<[(f32, f32); 3]>
         return None;
     };
     let (a, b) = line.ends_in(f64::from(placed.width), f64::from(placed.height));
-    let middle = desk_model::bent_middle(a, b, line.bend.to_pt());
+    let middle = line.middle(a, b);
     Some([a, middle, b].map(|(x, y)| (x as f32, y as f32)))
 }
 
@@ -768,6 +768,7 @@ pub enum NewShape {
     QuoteBubble,
     Callout,
     Line,
+    Connection(ConnectionKind),
     TextBox,
 }
 
@@ -792,7 +793,7 @@ impl NewShape {
             Self::Polygon => Shape::regular_polygon(),
             Self::QuoteBubble => Shape::balloon(true),
             Self::Callout => Shape::balloon(false),
-            Self::Line | Self::TextBox => return None,
+            Self::Line | Self::Connection(_) | Self::TextBox => return None,
         })
     }
 }
@@ -907,6 +908,12 @@ pub struct Measures {
     /// Whether Constrain Proportions can change: not that of a table or of
     /// equations alone.
     pub chooses_proportions: bool,
+    /// The way that the connection lines among them go, whichever way a
+    /// corner turns.
+    pub connection: Option<ConnectionKind>,
+    /// How far from the objects they join the connection lines keep their
+    /// starts and their ends.
+    pub offsets: [Option<f64>; 2],
 }
 
 impl Measures {
@@ -923,6 +930,12 @@ impl Measures {
         let length = |of: fn(&Bounds) -> f64| {
             same(objects.iter().map(|(_, b)| of(b)), |a, b| {
                 (a - b).abs() < 0.001
+            })
+        };
+        let lines = || {
+            objects.iter().filter_map(|(o, _)| match &o.kind {
+                ObjectKind::Shape(Shape::Connection(line)) => Some(line),
+                _ => None,
             })
         };
         let is = |f: fn(&ObjectKind) -> bool| move |(o, _): &(&Object, Bounds)| f(&o.kind);
@@ -942,6 +955,11 @@ impl Measures {
                 && !objects
                     .iter()
                     .all(is(|k| matches!(k, ObjectKind::Equation(_)))),
+            connection: same(lines().map(|line| line.kind.any_way()), |a, b| a == b),
+            offsets: [
+                same(lines().map(|line| line.start_offset.to_pt()), |a, b| a == b),
+                same(lines().map(|line| line.end_offset.to_pt()), |a, b| a == b),
+            ],
         }
     }
 }
@@ -1037,6 +1055,7 @@ impl TextEditor {
             into.inline += count(!o.locked && o.anchor == Anchor::InText);
             into.text_box |= selected.len() == 1 && matches!(o.kind, ObjectKind::TextBox(_));
             match &o.kind {
+                ObjectKind::Shape(Shape::Connection(_)) => into.connections += count(!o.locked),
                 ObjectKind::Shape(shape) if !shape.is_line() => {
                     into.shapes += 1;
                     into.compound += count(matches!(shape, Shape::Compound(p) if p.len() > 1));
@@ -1908,7 +1927,11 @@ impl TextEditor {
                     let mut frame = object.frame;
                     frame.x = Length::from_pt(frame.x.to_pt() - shift_x);
                     frame.y = Length::from_pt(frame.y.to_pt() - shift_y);
-                    let reframed = desk_model::reframed(before, frame);
+                    let changed = Object {
+                        frame: before.frame,
+                        ..object.clone()
+                    };
+                    let reframed = desk_model::reframed(&changed, frame);
                     object.frame = reframed.frame;
                     object.kind = reframed.kind;
                 }
@@ -2103,7 +2126,7 @@ impl TextEditor {
         let page = self.view.current_page().unwrap_or(0);
         let (w, h) = match (shape, &outline) {
             (_, Some((_, size, _))) => *size,
-            (NewShape::Line, None) => (100.0, 0.0),
+            (NewShape::Line | NewShape::Connection(ConnectionKind::Straight), None) => (100.0, 0.0),
             (NewShape::TextBox, None) => (144.0, 72.0),
             _ => (100.0, 100.0),
         };
@@ -2129,8 +2152,21 @@ impl TextEditor {
                 )
             }
         };
+        // A connection line goes from the corner at the left of its box to
+        // the one across from it.
+        let (frame, joining) = match shape {
+            NewShape::Connection(kind) => {
+                let from = (frame.x.to_pt(), frame.y.to_pt());
+                let to = (from.0 + frame.width.to_pt(), from.1 + frame.height.to_pt());
+                let line = Connection::default().of_kind(kind, from, to);
+                let (frame, line) = line.between(from, to);
+                (frame, Some(line))
+            }
+            _ => (frame, None),
+        };
         let name = match shape {
             NewShape::TextBox => "Insert Text Box",
+            NewShape::Connection(_) => "Insert Connection Line",
             _ => "Insert Shape",
         };
         self.leave_story(None);
@@ -2164,6 +2200,7 @@ impl TextEditor {
                 other => outline
                     .clone()
                     .map(|(outline, _, _)| outline)
+                    .or(joining.map(Shape::Connection))
                     .or_else(|| other.shape())
                     .unwrap_or(Shape::Rectangle)
                     .into(),

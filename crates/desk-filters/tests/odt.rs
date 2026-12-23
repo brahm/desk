@@ -2961,9 +2961,18 @@ fn obj_09_paths_of_other_programs_are_read() {
     );
 }
 
+/// AC-6 of docs/specs/B-124-shapes-and-lines.md.
 #[test]
 fn obj_31_connection_lines_keep_the_shapes_they_join_in_odt() {
-    use desk_model::{Anchor, Frame, Length, Object, ObjectKind, Shape};
+    use desk_model::{
+        Anchor, Connection, ConnectionKind, Frame, Length, Object, ObjectKind, Shape,
+    };
+    let kinds = [
+        ConnectionKind::Straight,
+        ConnectionKind::Curved,
+        ConnectionKind::Corner { down: false },
+        ConnectionKind::Corner { down: true },
+    ];
     let mut editor = desk_model::Editor::new(Document::new_word_processing());
     editor
         .edit("Connect", |edit| {
@@ -2978,41 +2987,98 @@ fn obj_31_connection_lines_keep_the_shapes_they_join_in_odt() {
                 ends.push(object.clone());
                 edit.add_object(object)?;
             }
-            let (frame, mut line) = desk_model::connect(&ends[0], &ends[1]).unwrap();
-            line.bend = Length::from_points(-20);
-            let mut object = Object::new(edit.new_id(), Shape::Connection(line).into(), frame);
-            object.anchor = Anchor::Page(0);
-            object.style.fill = None;
-            edit.add_object(object)
+            for kind in kinds {
+                let (_, line) = desk_model::connect(&ends[0], &ends[1], kind).unwrap();
+                let mut line = Connection {
+                    start_offset: Length::from_points(6),
+                    end_offset: Length::from_points(12),
+                    ..line
+                };
+                let joined = line.kind == kind;
+                if !joined {
+                    // This one goes down the page, so it joins nothing.
+                    line = Connection {
+                        kind,
+                        ..Connection::default()
+                    };
+                }
+                if kind != ConnectionKind::Straight {
+                    line.bend = Length::from_points(-20);
+                }
+                let (frame, line) = line.between((150.0, 90.0), (280.0, 300.0));
+                let mut object = Object::new(edit.new_id(), Shape::Connection(line).into(), frame);
+                object.anchor = Anchor::Page(0);
+                object.style.fill = None;
+                edit.add_object(object)?;
+            }
+            Ok(())
         })
         .unwrap();
     let document = editor.document().clone();
     let bytes = write_odt(&document).unwrap();
     keep("obj-connection.odt", &bytes);
     let read = read_odt(&bytes).unwrap();
-    let objects: Vec<&Object> = read.objects().iter().collect();
-    let ObjectKind::Shape(Shape::Connection(line)) = &objects[2].kind else {
-        panic!("{:?}", objects[2].kind);
+    // Each line, with the objects it joins by their order and its ends.
+    let lines = |document: &Document| -> Vec<_> {
+        let order = |id: Option<_>| document.objects().iter().position(|o| Some(o.id) == id);
+        document
+            .objects()
+            .iter()
+            .filter_map(|o| match &o.kind {
+                ObjectKind::Shape(Shape::Connection(c)) => {
+                    let ((ax, ay), (bx, by)) = c.ends_on(&o.frame);
+                    Some((
+                        (c.kind, c.bend, c.start_offset, c.end_offset),
+                        (order(c.start), order(c.end)),
+                        [ax, ay, bx, by].map(|v| v.round() as i64),
+                    ))
+                }
+                _ => None,
+            })
+            .collect()
     };
-    assert_eq!(
-        (line.start, line.end, line.bend),
-        (
-            Some(objects[0].id),
-            Some(objects[1].id),
-            Length::from_points(-20)
-        )
-    );
-    let ends = |o: &Object| {
-        let ObjectKind::Shape(Shape::Connection(c)) = &o.kind else {
-            panic!();
+    let (kept, back) = (lines(&document), lines(&read));
+    assert_eq!(back.iter().map(|l| l.0.0).collect::<Vec<_>>(), kinds);
+    assert_eq!(back[0].1, (Some(0), Some(1)));
+    assert_eq!(back, kept);
+}
+
+/// Connectors as LibreOffice writes them, with no type and with a path of
+/// steps from each point to the next (AC-6).
+#[test]
+fn obj_31_connectors_with_corners_turn_where_their_path_does() {
+    use desk_model::{ConnectionKind, ObjectKind, Shape};
+    let read = |path: &str| {
+        let content = format!(
+            r##"<?xml version="1.0" encoding="UTF-8"?>
+<office:document-content xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0"
+  xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0"
+  xmlns:draw="urn:oasis:names:tc:opendocument:xmlns:drawing:1.0"
+  xmlns:svg="urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0" office:version="1.3">
+<office:body><office:text>
+<draw:connector text:anchor-type="page" text:anchor-page-number="1" svg:x1="100pt" svg:y1="100pt" svg:x2="200pt" svg:y2="300pt" {path}/>
+<text:p/>
+</office:text></office:body></office:document-content>"##
+        );
+        let document = import(&desk_odf::read_streams(&content, None, None).unwrap()).unwrap();
+        let object = document.objects().iter().next().unwrap();
+        let ObjectKind::Shape(Shape::Connection(line)) = &object.kind else {
+            panic!("{:?}", object.kind);
         };
-        let ((ax, ay), (bx, by)) = c.ends_on(&o.frame);
-        [ax, ay, bx, by].map(|v| v.round() as i64)
+        (line.kind, line.bend.to_pt().round())
     };
+    let down = |down| ConnectionKind::Corner { down };
     assert_eq!(
-        ends(objects[2]),
-        ends(&document.objects().iter().nth(2).unwrap().clone())
+        read(r#"svg:d="M1000 1000h250v2000h750""#),
+        (down(false), -25.0)
     );
+    assert_eq!(
+        read(r#"svg:d="M1000 1000v1500h1000v500""#),
+        (down(true), 50.0)
+    );
+    // A path that is none of theirs, or none at all, leaves it to the ends.
+    assert_eq!(read(r#"svg:d="M0 0c1 1 2 2 3 3""#), (down(true), 0.0));
+    assert_eq!(read(""), (down(true), 0.0));
 }
 
 #[test]
@@ -5396,7 +5462,7 @@ fn w095_the_connectors_of_a_template_stay_joined_in_odt() {
             end: Some(b),
             from: (5_000, 10_000),
             to: (5_000, 0),
-            bend: desk_model::Length::ZERO,
+            ..Connection::default()
         })),
         Frame::from_pt(72.0, 122.0, 50.0, 150.0),
     );

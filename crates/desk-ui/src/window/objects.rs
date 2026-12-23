@@ -9,7 +9,7 @@ use crate::commands;
 use std::rc::Rc;
 
 use adw::prelude::*;
-use desk_model::{Distribution, Layer, ObjectAlignment, PlaceholderKind};
+use desk_model::{ConnectionKind, Distribution, Layer, ObjectAlignment, PlaceholderKind};
 use gtk::{gio, glib};
 
 use super::DocumentWindow;
@@ -18,7 +18,7 @@ use crate::i18n::{tr, trc};
 use crate::shape_library;
 
 /// The actions of these menus, which need a document.
-pub(super) const OBJECT_ACTIONS: [&str; 51] = [
+pub(super) const OBJECT_ACTIONS: [&str; 54] = [
     "insert-equation",
     "insert-model",
     "reset-model-rotation",
@@ -47,6 +47,9 @@ pub(super) const OBJECT_ACTIONS: [&str; 51] = [
     "background-selectable",
     "masters-selectable",
     "insert-connection",
+    "insert-curved-connection",
+    "insert-corner-connection",
+    "change-line-type",
     "draw-with-pen",
     "make-editable",
     "smooth-path",
@@ -79,7 +82,7 @@ type ChoiceAction = fn(&TextEditor, &str);
 
 impl DocumentWindow {
     pub(super) fn add_object_actions(self: &Rc<Self>) {
-        let simple: [(&str, EditorAction); 36] = [
+        let simple: [(&str, EditorAction); 39] = [
             // Insert > Drawing of Pages 15.4, and Edit Drawing, Done and
             // Play of the Drawing tab (W117).
             ("insert-drawing", TextEditor::start_drawing),
@@ -112,7 +115,16 @@ impl DocumentWindow {
             ("move-to-master", TextEditor::move_objects_to_master),
             ("move-to-page", TextEditor::move_objects_to_page),
             ("insert-text-box", |e| e.insert_shape(NewShape::TextBox)),
-            ("insert-connection", TextEditor::insert_connection),
+            ("insert-connection", |e| {
+                e.insert_connection(ConnectionKind::Straight);
+            }),
+            ("insert-curved-connection", |e| {
+                e.insert_connection(ConnectionKind::Curved);
+            }),
+            ("insert-corner-connection", |e| {
+                e.insert_connection(ConnectionKind::Corner { down: false });
+            }),
+            ("change-line-type", TextEditor::change_line_type),
             ("draw-with-pen", TextEditor::start_pen),
             ("make-editable", |e| {
                 e.make_editable();

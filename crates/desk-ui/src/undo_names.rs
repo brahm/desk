@@ -96,6 +96,8 @@ const NAMES: &[&str] = &[
     n_("Insert Break"),
     n_("Insert Chart"),
     n_("Insert Connection Line"),
+    n_("Change Line Type"),
+    n_("Offset"),
     n_("Insert Field"),
     n_("Insert Image"),
     // The drawings of Pages 15.4 (W117).

@@ -631,6 +631,9 @@ pub enum DrawKind {
         /// `desk:bend`: how far its middle is pulled aside, to the left of
         /// the way from start to end, as Desk bends it.
         bend: Option<Length>,
+        /// `desk:start-offset` and `desk:end-offset`: how far from the
+        /// shapes it joins it starts and ends.
+        offsets: [Option<Length>; 2],
         /// `svg:viewBox`: the units of its path, as left, top, width and
         /// height.
         view_box: Option<(f64, f64, f64, f64)>,
@@ -1021,6 +1024,8 @@ fn draw_object_at(
                 end_shape: text(DRAW, "end-shape"),
                 line_type: text(DRAW, "type"),
                 bend: e.attr(DESK, "bend").and_then(Length::parse),
+                offsets: ["start-offset", "end-offset"]
+                    .map(|name| e.attr(DESK, name).and_then(Length::parse)),
                 view_box: match numbers(e.attr(SVG, "viewBox").unwrap_or_default())[..] {
                     [x, y, w, h] => Some((x, y, w, h)),
                     _ => None,
@@ -1474,6 +1479,7 @@ fn write_shape(w: &mut Writer, object: &DrawObject, paragraph: &dyn Fn(&mut Writ
             end_shape,
             line_type,
             bend,
+            offsets,
             view_box,
             path,
         } => {
@@ -1491,6 +1497,11 @@ fn write_shape(w: &mut Writer, object: &DrawObject, paragraph: &dyn Fn(&mut Writ
             w.attr_opt("draw:end-shape", end_shape.as_deref());
             if let Some(bend) = bend {
                 w.attr("desk:bend", &bend.to_string());
+            }
+            for (name, offset) in ["desk:start-offset", "desk:end-offset"].iter().zip(offsets) {
+                if let Some(offset) = offset {
+                    w.attr(name, &offset.to_string());
+                }
             }
         }
         DrawKind::Polygon { points, view_box } => {

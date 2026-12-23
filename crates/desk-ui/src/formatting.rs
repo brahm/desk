@@ -426,6 +426,7 @@ impl Inspector {
         // iWork gives a group no tabs: what is in it has a style of its own.
         contexts.insert(Context::Group, vec![arrange()]);
         contexts.insert(Context::Line, vec![style(), arrange()]);
+        contexts.insert(Context::Connection, vec![style(), arrange()]);
         // Without the styles of one kind, for objects of different kinds.
         contexts.insert(
             Context::Pictured,
@@ -1185,6 +1186,7 @@ mod tests {
                     Context::Image,
                     Context::Shape,
                     Context::Line,
+                    Context::Connection,
                     Context::TextBox,
                     Context::Movie,
                     Context::Sound,

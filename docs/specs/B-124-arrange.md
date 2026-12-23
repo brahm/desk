@@ -160,7 +160,8 @@ added here before each is built.
 ## Out of this item
 
 - The Connection group of a connection line, and the sides, the points and
-  the styles of the shapes, are part 5 of C2.
+  the styles of the shapes, are part 5 of C2
+  ([B-124-shapes-and-lines.md](B-124-shapes-and-lines.md)).
 - Original Size of a movie is part 7, with the other rows of a movie.
 - The Rotate field has no dial. iWork draws one, and the approved mockups
   have the row of Libadwaita, which has the same values.
