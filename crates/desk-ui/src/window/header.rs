@@ -614,7 +614,7 @@ pub(super) fn view_menu(navigation: &gio::Menu) -> gio::Menu {
 /// The Guides menu of View (OBJ-28): what shows, the guides of a slide
 /// for another in a presentation, as in Keynote 16.0 (KXVI-11), and Clear
 /// All Guides.
-pub(super) fn guides_menu(container: ContainerKind) -> gio::Menu {
+pub fn guides_menu(container: ContainerKind) -> gio::Menu {
     let shown = gio::Menu::new();
     shown.append_item(&commands::item("win.show-guides"));
     if container == ContainerKind::Pages {

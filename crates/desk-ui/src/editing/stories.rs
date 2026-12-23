@@ -14,11 +14,12 @@
 
 use desk_layout::DocumentLayout;
 use desk_model::{
-    Alignment, Document, Editor, Field, MarginField, MarginKind, NodeId, Object, ObjectKind,
-    ParaAttrs, Paragraph, Story, StyleFamily,
+    Alignment, Document, Editor, Field, Length, MarginField, MarginKind, NodeId, Object,
+    ObjectKind, ParaAttrs, Paragraph, Story, StyleFamily,
 };
 
 use super::{Selection, Spot, State, TextEditor};
+use crate::ruler::RulerText;
 
 /// A header, footer or note being edited on the page.
 pub(super) struct StoryMode {
@@ -479,6 +480,46 @@ impl TextEditor {
     /// The header, footer or note being edited, if any.
     pub fn story(&self) -> Option<Story> {
         self.state.borrow().story.as_ref().map(|m| m.story)
+    }
+
+    /// What the rulers measure: the pages, or a sheet, which has no
+    /// margins, and the text whose indents they mark. The text of a box
+    /// has its own place on the page; a turned one has none along a ruler.
+    pub fn ruler(&self) -> (desk_model::PageSetup, RulerText) {
+        let state = self.state.borrow();
+        let document = Self::main_document(&state);
+        let mut setup = *document.page_setup();
+        if document.is_spreadsheet() {
+            (setup.margin_left, setup.margin_right) = (Length::ZERO, Length::ZERO);
+            (setup.margin_top, setup.margin_bottom) = (Length::ZERO, Length::ZERO);
+        }
+        let placed = |id| {
+            let pages = &Self::main_layout(&state).pages;
+            pages
+                .iter()
+                .flat_map(|p| &p.objects)
+                .find(|o| o.object.id == id)
+        };
+        let text = match state.story.as_ref().map(|mode| mode.story) {
+            None if setup.is_page_layout() => RulerText::None,
+            None | Some(Story::Note(_) | Story::Margin { .. }) => RulerText::Body,
+            Some(Story::Caption { object, .. }) => placed(object).map_or(RulerText::None, |o| {
+                let left = o.center().0 - o.width / 2.0;
+                RulerText::Box(left.into(), o.width.into())
+            }),
+            Some(Story::TextBox(id)) => placed(id)
+                .filter(|o| o.object.rotation == 0)
+                .and_then(|o| {
+                    let caret = self.view.caret().map_or(0.0, |c| c.x as f32);
+                    let columns = desk_layout::text_columns(o);
+                    let of_caret = columns.iter().rfind(|(left, _)| caret + 0.5 >= *left);
+                    of_caret.or(columns.first()).copied()
+                })
+                .map_or(RulerText::None, |(left, width)| {
+                    RulerText::Box(left.into(), width.into())
+                }),
+        };
+        (setup, text)
     }
 
     /// The document laid out, as the pages show it.

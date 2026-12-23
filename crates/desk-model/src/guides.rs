@@ -15,6 +15,12 @@ impl Document {
         guides.filter(move |g| g.is_on(page as usize)).copied()
     }
 
+    /// The guides of one page, without those that every page shows: what a
+    /// copy of the page takes with it.
+    pub(crate) fn guides_of(&self, page: u32) -> impl Iterator<Item = FixedGuide> {
+        self.guides_on(page).filter(|g| g.page.is_some())
+    }
+
     /// The guides that the template of each page shows on it, by page.
     pub fn template_guides(&self) -> Vec<FixedGuide> {
         (0..)
@@ -86,6 +92,13 @@ impl Edit {
 mod tests {
     use crate::{Document, Editor, FixedGuide, Length};
 
+    /// A guide on every page, as an older file has.
+    const EVERYWHERE: FixedGuide = FixedGuide {
+        page: None,
+        vertical: true,
+        at: Length::from_points(5),
+    };
+
     fn guide(page: u32, at: f64) -> FixedGuide {
         FixedGuide {
             page: Some(page),
@@ -135,6 +148,56 @@ mod tests {
         assert_eq!(guides(&editor), [guide(0, 30.0), guide(1, 10.0)]);
         editor.undo().unwrap();
         assert_eq!(guides(&editor).len(), 3);
+        // One that every page shows is on the copy already.
+        editor
+            .edit("Guide", |e| e.set_guides(vec![EVERYWHERE]))
+            .unwrap();
+        let clip = editor.document().copy_layout_pages(&[0]);
+        editor
+            .edit("Paste", |e| e.paste_layout_pages(1, &clip).map(|_| ()))
+            .unwrap();
+        assert_eq!(guides(&editor), [EVERYWHERE]);
+    }
+
+    /// T171: a guide of a sheet follows it when sheets are added, moved,
+    /// duplicated and deleted.
+    #[test]
+    fn t171_guides_follow_their_sheets() {
+        let mut editor = Editor::new(Document::new_spreadsheet("Sheet", "Table"));
+        let sheet = |editor: &Editor, i: usize| editor.document().sheets().unwrap()[i].id;
+        let first = sheet(&editor, 0);
+        editor
+            .edit("Add", |e| {
+                e.add_sheet(None, "Sheet", "Table")?;
+                e.set_guides(vec![guide(0, 10.0), guide(1, 20.0)])
+            })
+            .unwrap();
+        editor
+            .edit("Add", |e| e.add_sheet(Some(first), "Sheet", "Table"))
+            .unwrap();
+        assert_eq!(guides(&editor), [guide(0, 10.0), guide(2, 20.0)]);
+        editor.edit("Move", |e| e.move_sheet(first, 2)).unwrap();
+        assert_eq!(guides(&editor), [guide(1, 20.0), guide(2, 10.0)]);
+        editor.edit("Move", |e| e.move_sheet(first, 0)).unwrap();
+        assert_eq!(guides(&editor), [guide(0, 10.0), guide(2, 20.0)]);
+        editor
+            .edit("Duplicate", |e| e.duplicate_sheet(first, "copy"))
+            .unwrap();
+        assert_eq!(
+            guides(&editor),
+            [guide(0, 10.0), guide(1, 10.0), guide(3, 20.0)]
+        );
+        editor.edit("Delete", |e| e.delete_sheet(first)).unwrap();
+        assert_eq!(guides(&editor), [guide(0, 10.0), guide(2, 20.0)]);
+        editor.undo().unwrap();
+        assert_eq!(guides(&editor).len(), 3);
+        editor
+            .edit("Guide", |e| e.set_guides(vec![EVERYWHERE]))
+            .unwrap();
+        editor
+            .edit("Duplicate", |e| e.duplicate_sheet(first, "copy"))
+            .unwrap();
+        assert_eq!(guides(&editor), [EVERYWHERE]);
     }
 
     /// W124: Clear All Guides takes those of one page, and Paste Guides

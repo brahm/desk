@@ -16,6 +16,7 @@
 //! the caller passes in its language, such as "Planilha" or "Tabela", so
 //! that the model knows nothing of translations.
 
+use std::cmp::Ordering;
 use std::sync::Arc;
 
 use crate::document::{Container, Document};
@@ -323,6 +324,7 @@ impl Edit {
         };
         let id = new.id;
         self.apply(Op::InsertSheet { index, sheet: new })?;
+        self.guides_make_room(index)?;
         let table = blank_table(self.new_id(), id, &format!("{table} 1"));
         self.add_object(table)?;
         Ok(id)
@@ -350,6 +352,9 @@ impl Edit {
             index: index + 1,
             sheet: new,
         })?;
+        self.guides_make_room(index + 1)?;
+        let guides: Vec<_> = self.document().guides_of(index as u32).collect();
+        self.paste_guides(index as u32 + 1, &guides)?;
         let mut objects: Vec<Object> = self
             .document()
             .sheet_objects(id)
@@ -374,7 +379,7 @@ impl Edit {
             .sheets()
             .ok_or(ModelError::NotASpreadsheet)?
             .len();
-        self.document().sheet_index(id)?;
+        let index = self.document().sheet_index(id)? as u32;
         if count == 1 {
             return Err(ModelError::LastSheet);
         }
@@ -393,7 +398,17 @@ impl Edit {
         }
         // And those in their texts and cells, which nothing holds now.
         self.remove_unmarked_objects(&inner)?;
-        self.apply(Op::RemoveSheet { sheet: id })
+        self.apply(Op::RemoveSheet { sheet: id })?;
+        self.renumber_guides(|p| match p.cmp(&index) {
+            Ordering::Less => Some(p),
+            Ordering::Equal => None,
+            Ordering::Greater => Some(p - 1),
+        })
+    }
+
+    /// Takes the guides along after a sheet comes in at `index`.
+    fn guides_make_room(&mut self, index: usize) -> Result<(), ModelError> {
+        self.renumber_guides(|p| Some(p + u32::from(p as usize >= index)))
     }
 
     /// Renames a sheet (NTAB-04). Names are unique in the document,
@@ -418,7 +433,16 @@ impl Edit {
         if from == to {
             return Ok(());
         }
-        self.apply(Op::MoveSheet { sheet: id, to })
+        self.apply(Op::MoveSheet { sheet: id, to })?;
+        let (from, to) = (from as u32, to as u32);
+        self.renumber_guides(|p| {
+            Some(match p {
+                p if p == from => to,
+                p if from < p && p <= to => p - 1,
+                p if to <= p && p < from => p + 1,
+                p => p,
+            })
+        })
     }
 }
 

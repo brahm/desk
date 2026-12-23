@@ -1206,6 +1206,13 @@ impl DocumentView {
         place(&self.sizes(), &state, room)
     }
 
+    /// The size of a page or of a sheet, in points.
+    pub fn page_size(&self, page: usize) -> Option<(f64, f64)> {
+        let rect = self.page_rect(page)?;
+        let scale = self.scale();
+        Some((rect.width / scale, rect.height / scale))
+    }
+
     /// Where a page is in the area, if it shows.
     fn page_rect(&self, page: usize) -> Option<PageRect> {
         let (rects, _, _) = self.layout();

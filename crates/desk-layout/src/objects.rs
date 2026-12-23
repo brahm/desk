@@ -1379,6 +1379,18 @@ struct BoxRoom {
     vertical: VerticalAlignment,
 }
 
+/// Where each column of the text of an object starts across the page, and
+/// how wide it is, in points, as the object is without its rotation.
+pub fn text_columns(placed: &PlacedObject) -> Vec<(f32, f32)> {
+    match ShapeSpace::of(placed) {
+        Some(space) => vec![(placed.x + space.inset, space.width)],
+        None => {
+            let room = box_room(placed);
+            room.columns.iter().map(|&(x, _, w)| (x, w)).collect()
+        }
+    }
+}
+
 fn box_room(placed: &PlacedObject) -> BoxRoom {
     let (inset, vertical, columns, gap) = match placed.object.text_box() {
         Some(text) => (

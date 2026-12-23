@@ -492,6 +492,44 @@ mod tests {
         });
     }
 
+    /// AC-31 and AC-32 of docs/specs/B-124-arrange.md.
+    #[test]
+    fn t171_s045_the_rulers_measure_the_sheet_and_the_text_of_a_box() {
+        use crate::ruler::RulerText;
+        crate::with_gtk(|| {
+            let (view, editor, _) = three_sheets();
+            let (setup, text) = editor.ruler();
+            assert_eq!(text, RulerText::None);
+            assert_eq!(setup.margin_left, desk_model::Length::ZERO);
+            assert_eq!(setup.margin_top, desk_model::Length::ZERO);
+            for (document, marked) in [
+                (Document::new_presentation(), RulerText::None),
+                (Document::new_page_layout(), RulerText::None),
+                (Document::new_word_processing(), RulerText::Body),
+            ] {
+                let editor = TextEditor::new(&DocumentView::new(), document);
+                assert_eq!(editor.ruler().1, marked);
+            }
+            // A sheet is as wide as what is on it, and the ruler with it.
+            let width = |page| view.page_size(page).unwrap().0;
+            let before = width(0);
+            editor.insert_shape(NewShape::Rectangle);
+            let id = editor.selected_objects()[0];
+            editor.change_objects("Move", &[id], |object, _| {
+                object.frame = desk_model::Frame::from_pt(1500.0, 200.0, 300.0, 100.0);
+            });
+            let after = width(0);
+            assert!(before < 1500.0 && after >= 1799.0, "{before} {after}");
+            // The indents are those of the text in the box, where it is.
+            editor.enter_story(desk_model::Story::TextBox(id), 0, None);
+            let RulerText::Box(start, width) = editor.ruler().1 else {
+                panic!("the text of a shape is edited");
+            };
+            assert!((1501.0..1510.0).contains(&start), "{start}");
+            assert!((start - 1500.0 - (1800.0 - start - width)).abs() < 0.01);
+        });
+    }
+
     /// AC-15 of docs/specs/B-170-one-surface.md.
     #[test]
     fn t172_undo_shows_the_sheet_it_changed() {

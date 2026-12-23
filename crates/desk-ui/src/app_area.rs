@@ -54,6 +54,10 @@ pub trait AppArea {
     /// The view in it, which shows the document of the window.
     fn view(&self) -> DocumentView;
 
+    /// Puts the view, with the rulers of the window around it, in its
+    /// place in the content.
+    fn place_view(&self, view: &gtk::Widget);
+
     /// The pages of the navigation sidebar, in their order.
     fn sidebar_pages(&self) -> Vec<SidebarPage>;
 

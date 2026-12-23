@@ -248,7 +248,7 @@ KS-0211	View	Inspector > Show Next Inspector Tab, Show Previous Inspector Tab	Ct
 KS-0212	View	Inspector > Hide Inspector	Option-Cmd-I	In	KINT-14 S004	mapped	B1	The Inspector button (Ctrl+Alt+I)	same	screen	-	-
 KS-0213	View	Show Presenter Notes / Hide Presenter Notes	Shift-Cmd-P	In	KSLD-15 KGNM-14 S042	mapped	done	Ctrl+Shift+P; View > Presenter Notes	same	test	-	-
 KS-0214	View	Show Object List / Hide Object List	Shift-Cmd-L	In	KXVI-09 S040	added	S1	-	planned	rule	-	-
-KS-0215	View	Show Rulers	Cmd-R	In	KOBJ-04 S045	mapped	C2	View > Ruler (Ctrl+R)	planned	rule	-	-
+KS-0215	View	Show Rulers	Cmd-R	In	KOBJ-04 S045	mapped	C2	View > Ruler (Ctrl+R)	same	test	-	B-124 AC-32
 KS-0216	View	Guides > Show Guides / Hide Guides	-	In	KOBJ-04 S046	mapped	C2	View > Guides > Show Guides, with a check mark while they show	same	test	-	B-124 AC-21
 KS-0217	View	Guides > Show Slide Layout Guides	-	In	KMES-13 S046	mapped	C2	-	planned	rule	B-279	With the slide layouts, in S1
 KS-0218	View	Guides > Clear All Guides on Slide	-	In	KOBJ-04 S046	mapped	C2	View > Guides > Clear All Guides	same	test	-	B-124 AC-23
@@ -696,7 +696,7 @@ KS-0659	Views	Object List: a column with the objects of the slide, front to back
 KS-0660	Views	Object List: the pointer over a row shows a lock; the rows have no context menu	-	In	KXVI-09 S040	added	S1	-	planned	rule	-	-
 KS-0661	Views	Presenter Notes: a field under the slide	Shift-Cmd-P	In	KSLD-15 S042	mapped	done	View > Presenter Notes: a field under the slide	same	test	-	-
 KS-0662	Views	Presenter Notes: the button Generate Presenter Notes	-	Out	S043	-	-	-	out	rule	-	-
-KS-0663	Views	Rulers: horizontal and vertical, in points	Cmd-R	In	KOBJ-04 S045	mapped	C2	View > Ruler (Ctrl+R); Preferences > Rulers > Show Vertical Ruler	planned	rule	-	-
+KS-0663	Views	Rulers: horizontal and vertical, in points	Cmd-R	In	KOBJ-04 S045	mapped	C2	View > Ruler (Ctrl+R)	same	test	-	B-124 AC-32; both rulers show together, in the unit of the preferences
 KS-0664	Views	The work area around the slide: Zoom to Fit Content shows the objects that lie off the slide, and Auto-Center keeps the slide in the middle	-	In	KXVI-10 S041	added	S1	-	planned	rule	-	-
 KS-0665	Views	Dark mode follows the system	-	In	KGNM-01 S014	mapped	B1	The style of the system, as every Libadwaita app	same	screen	-	Run on 22 December 2026: the running app turns dark and light with the style of the system
 KS-0666	Views	Several presentations open as windows or as tabs of one window	-	In	KINT-05 KGNM-01 S013	mapped	B1	Tabs in one window, with Open Documents, and New Window	same	screen	-	-
@@ -736,10 +736,10 @@ KS-0699	Settings: Slideshow	Interacting: Show the slide navigator when scrolling
 KS-0700	Settings: Slideshow	Interacting: Allow switching between apps during a slideshow	-	In	KAPR-13 S147	mapped	S4	-	planned	rule	-	-
 KS-0701	Settings: Slideshow	Exiting: Exit the slideshow after the last slide	-	In	KXVI-65 S147	added	S4	-	planned	rule	-	-
 KS-0702	Settings: Slideshow	Exiting: Require password to exit slideshows, with Set Password	-	In	KDOC-15 S146	mapped	S4	-	planned	rule	-	-
-KS-0703	Settings: Rulers	Ruler Units: Points, Inches or Centimeters	-	In	KOBJ-04 S045	mapped	C2	Preferences > Rulers > Ruler Units	planned	rule	-	-
-KS-0704	Settings: Rulers	Show size and position when moving objects	-	In	KOBJ-04 S046	mapped	C2	Preferences > Objects > Show Size and Position When Moving Objects	planned	rule	-	-
-KS-0705	Settings: Rulers	Place origin at center of ruler	-	In	KOBJ-04 S045	mapped	C2	Preferences > Rulers > Place Origin at Center	planned	rule	-	-
-KS-0706	Settings: Rulers	Display ruler units as percentage	-	In	KOBJ-04 S045	mapped	C2	Preferences > Rulers > Show Units as Percentage	planned	rule	-	-
+KS-0703	Settings: Rulers	Ruler Units: Points, Inches or Centimeters	-	In	KOBJ-04 S045	mapped	C2	Preferences > Rulers > Ruler Units	same	test	-	The preferences are those of the three apps
+KS-0704	Settings: Rulers	Show size and position when moving objects	-	In	KOBJ-04 S046	mapped	C2	Preferences > General > Show Size and Position When Moving Objects	same	test	-	The preferences are those of the three apps
+KS-0705	Settings: Rulers	Place origin at center of ruler	-	In	KOBJ-04 S045	mapped	C2	Preferences > Rulers > Place Origin at Center of Ruler	same	test	-	The preferences are those of the three apps
+KS-0706	Settings: Rulers	Display ruler units as percentage	-	In	KOBJ-04 S045	mapped	C2	Preferences > Rulers > Show Units as Percentage	same	test	-	The preferences are those of the three apps
 KS-0707	Settings: Rulers	Alignment Guides: the colour	-	In	KOBJ-04 S046	mapped	C2	Preferences > Rulers > Alignment Guides Color	same	test	-	The preferences are those of the three apps
 KS-0708	Settings: Rulers	Alignment Guides: Show guides at object center, Show guides at object edges	-	In	KOBJ-04 S046	mapped	C2	Preferences > Rulers > Show Guides at Object Center, Show Guides at Object Edges	same	test	-	B-124 AC-27
 KS-0709	Settings: Rulers	Alignment Guides: Show guides for relative sizing, Show guides for relative spacing	-	In	KOBJ-04 S046	mapped	C2	Preferences > Rulers > Show Guides for Relative Sizing, Show Guides for Relative Spacing	same	test	B-280	B-124 AC-28 and AC-29; how Keynote draws the lines is to be read (D-118)
@@ -1068,7 +1068,7 @@ KS-1031	Keys: General	Zoom to selection	Shift-Cmd-0	In	KINT-06 S044	mapped	done	
 KS-1032	Keys: General	Zoom to fit content (including objects on the extended canvas) in the window	Option-Shift-Cmd-0	In	KXVI-10 S041	added	S1	View > Zoom > Zoom to Fit Content	planned	rule	-	-
 KS-1033	Keys: General	Fit slide in the window	Option-Cmd-0	In	KVMI-04 KINT-06 S044	mapped	done	Ctrl+Alt+0; View > Zoom > Fit Slide	same	test	-	-
 KS-1034	Keys: General	Return to actual size	Cmd-0	In	KINT-06 S044	mapped	done	Ctrl+0	same	screen	-	-
-KS-1035	Keys: General	Show the presentation rulers	Cmd-R	In	KOBJ-04 S045	mapped	C2	Ctrl+R	planned	rule	-	-
+KS-1035	Keys: General	Show the presentation rulers	Cmd-R	In	KOBJ-04 S045	mapped	C2	Ctrl+R	same	test	-	B-124 AC-32
 KS-1036	Keys: General	Choose a file to insert	Shift-Cmd-V	In	KOBJ-01 S095	mapped	C2	Ctrl+Alt+P	planned	rule	-	-
 KS-1037	Keys: General	Show the Colors window	Shift-Cmd-C	In	KINT-15 S007	mapped	B1	Shift+Ctrl+C	same	test	-	-
 KS-1038	Keys: General	Hide or show the toolbar	Option-Cmd-T	In	KINT-12 S002	mapped	B1	-	by decision	rule	-	The header bar of GNOME is not customized or hidden (KINT-12, D-022)
