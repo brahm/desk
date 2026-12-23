@@ -4350,6 +4350,51 @@ paragraph, and objects on a second page.
 
 ### 2026-12-23
 
+#### Give the guides their menu, and one to page templates (#537)
+
+The guides fixed on the pages get the Guides menu of View, as iWork 16.0 has it and the approved mockup draws it, in Desk Writer and Desk Slides.
+
+- Show Guides hides the guides and shows them again. An object does not snap to a hidden guide.
+- Clear All Guides takes the guides off the page in sight, and is off on a page with none.
+- A guide put on a page template shows on every page that has the template. Show Page Template Guides hides these alone, and the preferences have their color.
+- Desk Slides has Copy Guides and Paste Guides, from one slide to another.
+- Undo names each change: Add Guide, Move Guide, Remove Guide, Clear All Guides and Paste Guides.
+- Fixed: a guide stayed on the number of its page when pages were added, moved or deleted before it. It now follows its page, goes with a deleted one and is on a copy.
+- Fixed: the guides of a page were always blue. They now take the color of Alignment Guides, as in Pages.
+
+This is the fourth pull request of part 4 of C2.
+
+##### Inventory rows and decisions
+
+- B-124 loses ten rows of the survey of Pages. Four rows of Keynote have their verdict, and two move to S1 with B-279.
+- The specification `docs/specs/B-124-arrange.md` gains AC-21 to AC-26, and `docs/odf-extensions.md` gains `desk:guides`.
+
+##### Decisions assumed
+
+- D-117: the Guides menu has more than the mockup draws, each item where iWork 16.0 has it. The guides of the templates are blue until changed. Hidden guides hold nothing, and Paste Guides keeps the guides the slide has.
+
+##### How it was tested
+
+- Tests of the model cover the guides as pages are added, moved, copied and deleted, and a template edited with a guide. One of the files covers a template saved and read with its guides.
+- Tests of the window cover the names in Undo, the hidden guides, the guides of a template on its pages, and the copy from slide to slide.
+- `tests/ui/writer.py` drags a guide out of the ruler, hides it, clears it and reads the saved file.
+- The menu was captured in Desk Writer and Desk Slides and compared with mockup writer/57.
+- The unit tests of the apps, the interface tests, clippy, the documentation and the checks of the kit pass.
+
+##### Risk of merging
+
+Low. The commands that depend on the page now turn on and off as the pages scroll, once for each page that comes in sight.
+
+##### Left undone
+
+- The guides of a slide layout, with their command and their color, move to phase S1, as a presentation has no slide layouts yet (B-279).
+- The guides while an object is resized, the ones of relative sizes and spaces, and the rulers and guides of Desk Tables are the next pull requests of part 4.
+- In 22 languages Guides has no access key of its own in the View menu, as every letter of its name is taken there. The arrows reach it.
+
+##### Records updated
+
+`docs/decisions.md`, the specification, the extensions, the backlog, the surveys of Pages and Keynote, and the records of the pull request before.
+
 #### Select and change an object inside a group (#536)
 
 An object inside a group can be selected and changed without breaking the group, in the three apps.
