@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Objects take the keys and the drags of iWork (#535)
 * The Arrange tab is that of the mockups in the three apps (#534)
 * Text, placeholders and media work on a sheet (#533)
 * Desk Tables has every object, with its menus and panes (#532)
