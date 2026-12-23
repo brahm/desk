@@ -719,7 +719,7 @@ impl DisplayList {
                             .map(|d| d as f32)
                             .collect(),
                         brush: cap.shape.border_style.brush(),
-                        round: false,
+                        round: cap.shape.border_style.is_round(),
                     }),
                 });
             }
@@ -1215,7 +1215,7 @@ fn object_body_item(placed: &PlacedObject, around: Option<Around>, path: Option<
                     .map(|d| d as f32)
                     .collect(),
                 brush: stroke.style.brush(),
-                round: false,
+                round: stroke.style.is_round(),
             }
         });
     let mut flips = true;
@@ -1970,8 +1970,8 @@ fn frame_items(frame: PictureFrame, rect: (f32, f32, f32, f32)) -> Vec<Item> {
 }
 
 /// The items that draw a line along an open path with its ends (OBJ-10):
-/// the line stops short of a filled arrowhead, which ends where
-/// the line would.
+/// the line stops short of a filled arrowhead, which ends where the line
+/// would, and at the outline of an open one.
 fn line_items(
     mut path: Vec<PathOp>,
     stroke: PathStroke,
@@ -2019,6 +2019,28 @@ fn line_items(
             fill: Some(Paint::Color(stroke.color)),
             stroke: None,
         };
+        // An outline that the line stops at, so that nothing shows in it.
+        let outlined = |path, stroke| Item::Path {
+            path,
+            fill: None,
+            stroke: Some(stroke),
+        };
+        // Points along the way out of the end and aside from it, in halves
+        // of its size.
+        let polygon = |points: &[(f32, f32)]| {
+            let half = size / 2.0;
+            let corner = |&(along, aside): &(f32, f32)| {
+                (
+                    at.0 + (dir.0 * along + px * aside) * half,
+                    at.1 + (dir.1 * along + py * aside) * half,
+                )
+            };
+            let corners = points.iter().map(corner).enumerate();
+            corners
+                .map(|(i, (x, y))| if i == 0 { Move(x, y) } else { Line(x, y) })
+                .chain([Close])
+                .collect::<Vec<_>>()
+        };
         let plain = PathStroke {
             dashes: Vec::new(),
             brush: None,
@@ -2028,14 +2050,31 @@ fn line_items(
         match kind {
             LineEnd::None => at,
             LineEnd::Arrow => {
-                let base = back(size * 1.5);
-                items.push(filled(vec![
-                    Move(at.0, at.1),
-                    Line(base.0 + px * size / 2.0, base.1 + py * size / 2.0),
-                    Line(base.0 - px * size / 2.0, base.1 - py * size / 2.0),
-                    Close,
-                ]));
+                items.push(filled(polygon(&[(0.0, 0.0), (-3.0, 1.0), (-3.0, -1.0)])));
                 back(size * 1.5 - stroke.width / 2.0)
+            }
+            LineEnd::NotchedArrow => {
+                items.push(filled(polygon(&[
+                    (0.0, 0.0),
+                    (-3.0, 1.0),
+                    (-2.1, 0.0),
+                    (-3.0, -1.0),
+                ])));
+                back(size - stroke.width / 2.0)
+            }
+            LineEnd::ReversedArrow => {
+                items.push(filled(polygon(&[(-3.0, 0.0), (0.0, 1.0), (0.0, -1.0)])));
+                // Where the arrow is as wide as the line.
+                back(size)
+            }
+            LineEnd::Diamond => {
+                items.push(filled(polygon(&[
+                    (1.0, 0.0),
+                    (0.0, 1.0),
+                    (-1.0, 0.0),
+                    (0.0, -1.0),
+                ])));
+                at
             }
             LineEnd::OpenArrow => {
                 let base = back(size * 1.5);
@@ -2050,42 +2089,35 @@ fn line_items(
                 });
                 at
             }
-            LineEnd::Circle => {
+            LineEnd::Circle | LineEnd::OpenCircle => {
                 let r = size / 2.0;
                 let k = r * KAPPA;
                 let (cx, cy) = at;
-                items.push(filled(vec![
+                let circle = vec![
                     Move(cx + r, cy),
                     Curve(cx + r, cy + k, cx + k, cy + r, cx, cy + r),
                     Curve(cx - k, cy + r, cx - r, cy + k, cx - r, cy),
                     Curve(cx - r, cy - k, cx - k, cy - r, cx, cy - r),
                     Curve(cx + k, cy - r, cx + r, cy - k, cx + r, cy),
                     Close,
-                ]));
-                at
-            }
-            LineEnd::Square => {
-                let r = size / 2.0;
-                let corner = |a: f32, b: f32| {
-                    (
-                        at.0 + dir.0 * r * a + px * r * b,
-                        at.1 + dir.1 * r * a + py * r * b,
-                    )
-                };
-                let points = [
-                    corner(1.0, 1.0),
-                    corner(-1.0, 1.0),
-                    corner(-1.0, -1.0),
-                    corner(1.0, -1.0),
                 ];
-                items.push(filled(vec![
-                    Move(points[0].0, points[0].1),
-                    Line(points[1].0, points[1].1),
-                    Line(points[2].0, points[2].1),
-                    Line(points[3].0, points[3].1),
-                    Close,
-                ]));
-                at
+                if kind == LineEnd::Circle {
+                    items.push(filled(circle));
+                    at
+                } else {
+                    items.push(outlined(circle, plain));
+                    back(r)
+                }
+            }
+            LineEnd::Square | LineEnd::OpenSquare => {
+                let square = polygon(&[(1.0, 1.0), (-1.0, 1.0), (-1.0, -1.0), (1.0, -1.0)]);
+                if kind == LineEnd::Square {
+                    items.push(filled(square));
+                    at
+                } else {
+                    items.push(outlined(square, plain));
+                    back(size / 2.0)
+                }
             }
             LineEnd::Bar => {
                 items.push(Item::Path {

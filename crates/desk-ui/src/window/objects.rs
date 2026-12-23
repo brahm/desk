@@ -572,6 +572,8 @@ fn named_shape(value: &str) -> NewShape {
         "quote-bubble" => NewShape::QuoteBubble,
         "callout" => NewShape::Callout,
         "line" => NewShape::Line,
+        "arrow-line" => NewShape::ArrowLine { both: false },
+        "double-arrow-line" => NewShape::ArrowLine { both: true },
         _ => NewShape::Rectangle,
     }
 }

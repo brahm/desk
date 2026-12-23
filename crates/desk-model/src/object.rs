@@ -1457,14 +1457,41 @@ pub enum LineEnd {
     None,
     /// A filled arrowhead.
     Arrow,
-    /// An arrowhead of two strokes.
-    OpenArrow,
     /// A filled circle.
     Circle,
+    /// A filled square that stands on a corner.
+    Diamond,
+    /// An arrowhead of two strokes.
+    OpenArrow,
+    /// A filled arrowhead cut in at its back.
+    NotchedArrow,
     /// A filled square.
     Square,
+    /// The outline of a square.
+    OpenSquare,
+    /// The outline of a circle.
+    OpenCircle,
+    /// A filled arrowhead that points back along the line.
+    ReversedArrow,
     /// A short bar across the line.
     Bar,
+}
+
+impl LineEnd {
+    /// Every end, in the order of their menus.
+    pub const ALL: [Self; 11] = [
+        Self::None,
+        Self::Arrow,
+        Self::Circle,
+        Self::Diamond,
+        Self::OpenArrow,
+        Self::NotchedArrow,
+        Self::Square,
+        Self::OpenSquare,
+        Self::OpenCircle,
+        Self::ReversedArrow,
+        Self::Bar,
+    ];
 }
 
 /// The shadow an object casts, as the Graphic inspector of Pages sets it

@@ -428,6 +428,85 @@ fn obj_35_obj_37_obj_41_gradients_line_ends_and_shadows_are_painted() {
     assert_eq!(pixel(100, 148), (255, 255, 255));
 }
 
+/// AC-7 of docs/specs/B-124-shapes-and-lines.md: what is at the very end
+/// of a line, and beside it there and behind it.
+#[test]
+fn obj_35_s103_t162_each_end_of_a_line_has_its_shape() {
+    use desk_model::{Document, Editor, Frame, LineEnd, Object, ObjectKind, Shape, Stroke, Wrap};
+    let mut editor = Editor::new(Document::new_word_processing());
+    let at = |i: usize| 20.5 + 30.0 * i as f64;
+    editor
+        .edit("Objects", |edit| {
+            for (i, end) in LineEnd::ALL.into_iter().enumerate() {
+                let mut line = Object::new(
+                    edit.new_id(),
+                    ObjectKind::Shape(Shape::Line { rising: false }),
+                    Frame::from_pt(20.0, at(i), 100.0, 0.0),
+                );
+                line.style.stroke = Some(Stroke {
+                    end,
+                    ..Stroke::new(Rgba::BLACK, Length::from_points(4))
+                });
+                line.wrap = Wrap::Through;
+                edit.add_object(line)?;
+            }
+            Ok(())
+        })
+        .unwrap();
+    let layout = desk_layout::paginate(editor.document(), &mut TextSystem::new());
+    let list = &DisplayList::pages(&layout)[0];
+    let mut surface = cairo::ImageSurface::create(cairo::Format::ARgb32, 200, 360).unwrap();
+    {
+        let cr = cairo::Context::new(&surface).unwrap();
+        cr.set_source_rgb(1.0, 1.0, 1.0);
+        cr.paint().unwrap();
+        Painter::new().unwrap().paint(&cr, list).unwrap();
+    }
+    surface.flush();
+    let stride = surface.stride() as usize;
+    let data = surface.data().unwrap();
+    // Whether the end of a line is black at some points along it and
+    // below it. The end is 12 points wide, and an arrow 18 long.
+    let black = |i: usize, along: i32, aside: i32| {
+        let (x, y) = (120 + along, at(i) as i32 + aside);
+        data[y as usize * stride + x as usize * 4] < 40
+    };
+    let spots = [
+        (0, 0),
+        (4, 0),
+        (3, 3),
+        (5, 5),
+        (-1, 5),
+        (-12, 3),
+        (-17, 3),
+        (-16, 0),
+    ];
+    let drawn = LineEnd::ALL.iter().enumerate().map(|(i, end)| {
+        let shown: String = spots
+            .iter()
+            .map(|&(along, aside)| if black(i, along, aside) { '#' } else { '.' })
+            .collect();
+        (*end, shown)
+    });
+    let expected = [
+        (LineEnd::None, ".......#"),
+        (LineEnd::Arrow, ".....###"),
+        (LineEnd::Circle, "###.#..#"),
+        (LineEnd::Diamond, "##..#..#"),
+        (LineEnd::OpenArrow, "##...#.#"),
+        (LineEnd::NotchedArrow, ".....#.#"),
+        (LineEnd::Square, "#####..#"),
+        (LineEnd::OpenSquare, ".#.##..#"),
+        (LineEnd::OpenCircle, ".####..#"),
+        (LineEnd::ReversedArrow, "....#..#"),
+        (LineEnd::Bar, "#...#..#"),
+    ];
+    assert_eq!(
+        drawn.collect::<Vec<_>>(),
+        expected.map(|(end, shown)| (end, shown.to_owned()))
+    );
+}
+
 #[test]
 fn obj_38_objects_are_reflected_below_fading_away() {
     use desk_model::{Document, Editor, Fill, Frame, Object, ObjectKind, Shape, Wrap};

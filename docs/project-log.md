@@ -4350,6 +4350,52 @@ paragraph, and objects on a second page.
 
 ### 2026-12-23
 
+#### Join objects with straight, curved and corner lines (#541)
+
+##### What this changes
+
+Lines that join two objects come in the three kinds of iWork 16.0, in Desk Writer, Desk Tables and Desk Slides.
+
+- Insert > Line and Insert > Shape have the Straight, the Curved and the Corner Connection Line. With two objects selected, the line joins them. With nothing to join, it goes on the page by itself, and its ends can be dragged to objects later.
+- The Arrange tab of a connection line has the group Connection, as in the approved mockup: the three kinds, and how far the line keeps from the object at its start and at its end.
+- Change Line Type goes between a curve and corners. It is in Search Commands.
+- The handle in the middle bends a curve, or moves the middle piece of a line with corners.
+- ODF files keep all of this. A connector with corners that LibreOffice wrote opens with its corners, where it used to open as a straight line.
+- Fixed: the end of a line typed above its start left the line going down.
+
+This is the second pull request of part 5 of C2.
+
+##### Inventory rows and decisions
+
+- 26 rows of the surveys of the three apps have their verdict, about OBJ-31, S103 and T162. S103 and T162 stay open until the line ends and the patterns come.
+- `docs/specs/B-124-shapes-and-lines.md` is new, with AC-1 to AC-6. `docs/odf-extensions.md` has the two new attributes, and what `desk:bend` means for a line with corners.
+
+##### Decisions assumed
+
+- D-120: how far a new curve bends, which way a line with corners leaves, how far an offset goes, and what a typed end does to the object it was joined to. B-281 has the reading on the Mac, in C2.
+
+##### How it was tested
+
+- Tests of the model check the way of each kind, the turn of the corners when an object moves, and the offsets.
+- A test of the files saves and reads each kind, and reads connectors with the paths of LibreOffice.
+- A test of the window inserts the three kinds on a page, on a slide and on a sheet, joins two objects, and changes the kind and the offsets.
+- `tests/ui/writer.py` inserts a line with corners, saves it, makes a curve of it and saves it again.
+- The lines were captured in the three apps beside the mockup.
+- The unit tests of the apps, the interface tests of the window, clippy, the documentation and the checks of the kit pass here. The CI runs the others.
+
+##### Risk of merging
+
+Low to medium. The Connection Line button of the shapes makes a curve now. A line of an older file keeps its look.
+
+##### Left undone
+
+- What iWork does where D-120 chose is read when the Mac is on (B-281, phase C2).
+- The line ends, the patterns, the ready styles, the library of shapes and the points of a path are the next pull requests of part 5.
+
+##### Records updated
+
+`docs/decisions.md`, the specifications, the backlog, the inventory of Desk Slides, the surveys of the three apps, and the records of the pull request before.
+
 #### Keep saved fills and My Shapes in one store with a lock (#540)
 
 ##### What this changes

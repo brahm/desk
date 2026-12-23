@@ -39,11 +39,23 @@ The connection lines:
 - AC-6. An ODF file keeps the kind, the middle and the offsets. A connector
   with corners that LibreOffice wrote turns where LibreOffice drew it.
 
+The ends and the patterns of a line:
+
+- AC-7. A line ends in nothing or in one of ten shapes, in the order of the
+  mockup: Arrow, Circle, Diamond, Open Arrow, Notched Arrow, Square, Open
+  Square, Open Circle, Reversed Arrow and Bar. Each has the color of the
+  line and grows with its width (D-121).
+- AC-8. Insert > Line has Line, Line with Arrowhead and Line with Two
+  Arrowheads. The arrowhead of the second is at the end of the line.
+- AC-9. The border of an object, a line and the shape of a drop cap have ten
+  patterns: Solid, Square Dots, Dashes, Long Dashes, Round Dots and the five
+  brushes. An ODF file keeps the ends and the patterns. The dashes and the
+  ends of LibreOffice open as the nearest of these.
+
 ## Out of this item
 
-- The rest of part 5 comes in the next pull requests: the line ends and
-  the patterns, the ready styles beside each control, the library of
-  shapes, and the points of a path.
+- The rest of part 5 comes in the next pull requests: the ready styles
+  beside each control, the library of shapes, and the points of a path.
 - A line with corners has three pieces. It does not go around the objects
   that it joins, or around others in its way. Whether iWork does is read
   with B-281.

@@ -14,10 +14,10 @@ use std::collections::HashMap;
 use std::sync::Arc;
 
 use desk_model::{
-    Anchor, ConnectionKind, Document, FIELD_CHARACTER, Field, Fill, Frame, ImageFill, Length,
-    MAX_TEXT_BOX_COLUMNS, Media, Model3d, NodeId, Object, ObjectKind, Op, POLYGON_SCALE, PageSetup,
-    PageTemplate, PageTemplates, ParaAttrs, Paragraph, PathSegment, Placeholder, PlaceholderKind,
-    Repeat, Shape, Stroke, TextBox, VerticalAlignment, Wrap,
+    Anchor, BorderStyle, ConnectionKind, Document, FIELD_CHARACTER, Field, Fill, Frame, ImageFill,
+    Length, MAX_TEXT_BOX_COLUMNS, Media, Model3d, NodeId, Object, ObjectKind, Op, POLYGON_SCALE,
+    PageSetup, PageTemplate, PageTemplates, ParaAttrs, Paragraph, PathSegment, Placeholder,
+    PlaceholderKind, Repeat, Shape, Stroke, TextBox, VerticalAlignment, Wrap,
 };
 use desk_odf as odf;
 
@@ -59,6 +59,7 @@ fn graphic(source: &Source<'_>, name: Option<&str>) -> odf::GraphicProperties {
             stroke,
             stroke_color,
             stroke_width,
+            stroke_dash,
             stroke_style,
             fill_gradient_name,
             fill_image_name,
@@ -233,13 +234,27 @@ fn line_end(marker: Option<&str>) -> desk_model::LineEnd {
     else {
         return LineEnd::None;
     };
-    if name.contains("open") || name.contains("line arrow") {
-        LineEnd::OpenArrow
-    } else if name.contains("circle") {
-        LineEnd::Circle
-    } else if name.contains("square") || name.contains("diamond") {
+    let has = |parts: &[&str]| parts.iter().any(|part| name.contains(part));
+    let open = has(&["open", "unfilled"]);
+    if has(&["circle"]) {
+        if open {
+            LineEnd::OpenCircle
+        } else {
+            LineEnd::Circle
+        }
+    } else if open && has(&["square", "diamond"]) {
+        LineEnd::OpenSquare
+    } else if has(&["diamond", "square 45"]) {
+        LineEnd::Diamond
+    } else if has(&["square"]) {
         LineEnd::Square
-    } else if name.contains("bar") || name.contains("dimension") || name.contains("short") {
+    } else if has(&["reversed"]) {
+        LineEnd::ReversedArrow
+    } else if has(&["notched", "concave"]) {
+        LineEnd::NotchedArrow
+    } else if open || has(&["line arrow"]) {
+        LineEnd::OpenArrow
+    } else if has(&["bar", "dimension", "short"]) && !has(&["arrow"]) {
         LineEnd::Bar
     } else {
         LineEnd::Arrow
@@ -252,17 +267,30 @@ fn marker(end: desk_model::LineEnd) -> Option<odf::Marker> {
     let (name, view_box, d) = match end {
         LineEnd::None => return None,
         LineEnd::Arrow => ("Arrow", "0 0 20 30", "M10 0l-10 30h20z"),
-        LineEnd::OpenArrow => (
-            "Open_20_Arrow",
-            "0 0 20 20",
-            "M10 0l10 18-3 2-7-13-7 13-3-2z",
-        ),
         LineEnd::Circle => (
             "Circle",
             "0 0 20 20",
             "M0 10a10 10 0 1 0 20 0a10 10 0 1 0-20 0z",
         ),
+        LineEnd::Diamond => ("Diamond", "0 0 20 20", "M10 0l10 10-10 10-10-10z"),
+        LineEnd::OpenArrow => (
+            "Open_20_Arrow",
+            "0 0 20 20",
+            "M10 0l10 18-3 2-7-13-7 13-3-2z",
+        ),
+        LineEnd::NotchedArrow => ("Notched_20_Arrow", "0 0 20 30", "M10 0l-10 30 10-9 10 9z"),
         LineEnd::Square => ("Square", "0 0 20 20", "M0 0h20v20h-20z"),
+        LineEnd::OpenSquare => (
+            "Open_20_Square",
+            "0 0 20 20",
+            "M0 0h20v20h-20zM4 4v12h12v-12z",
+        ),
+        LineEnd::OpenCircle => (
+            "Open_20_Circle",
+            "0 0 20 20",
+            "M0 10a10 10 0 1 0 20 0a10 10 0 1 0-20 0zM4 10a6 6 0 1 1 12 0a6 6 0 1 1-12 0z",
+        ),
+        LineEnd::ReversedArrow => ("Reversed_20_Arrow", "0 0 20 30", "M0 0h20l-10 30z"),
         LineEnd::Bar => ("Bar", "0 0 20 4", "M0 0h20v4h-20z"),
     };
     Some(odf::Marker {
@@ -270,6 +298,39 @@ fn marker(end: desk_model::LineEnd) -> Option<odf::Marker> {
         view_box: view_box.into(),
         d: d.into(),
     })
+}
+
+/// The dash that Desk writes for the pattern of a line; none for a solid
+/// line and for that of a brush.
+fn stroke_dash(style: BorderStyle) -> Option<odf::StrokeDash> {
+    let name = match style {
+        BorderStyle::Solid | BorderStyle::Artistic(_) => return None,
+        BorderStyle::Dotted => "Square_20_Dots",
+        BorderStyle::Dashed => "Dashes",
+        BorderStyle::LongDashed => "Long_20_Dashes",
+        BorderStyle::RoundDots => "Round_20_Dots",
+    };
+    let dashes = style.dashes(1.0);
+    let (&dash, &gap) = (dashes.first()?, dashes.get(1)?);
+    Some(odf::StrokeDash {
+        name: name.into(),
+        round: style.is_round(),
+        // One with no length given is a dot, as wide as the line. Round
+        // ends make a dot of next to nothing, as LibreOffice writes it.
+        length: (dash != 1.0).then_some(odf::DashLength::Widths(dash.max(0.01))),
+        distance: Some(odf::DashLength::Widths(gap)),
+    })
+}
+
+/// The pattern of a line `width` wide from its dash, as near as Desk has
+/// one (OBJ-35).
+fn dash_style(dash: &odf::StrokeDash, width: Length) -> BorderStyle {
+    let widths = match dash.length {
+        None => 1.0,
+        Some(odf::DashLength::Widths(widths)) => widths,
+        Some(odf::DashLength::Length(long)) => length(long).to_pt() / width.to_pt().max(0.1),
+    };
+    BorderStyle::like_dashes(&[widths], dash.round)
 }
 
 /// The shadow of an object from the properties of its graphic style
@@ -1514,26 +1575,26 @@ fn model_look(source: &Source<'_>, g: &odf::GraphicProperties) -> desk_model::Gr
         None => g.stroke_color.is_some() || g.stroke_width.is_some(),
     };
     if stroked {
+        // A width of zero is the thinnest line, a hair.
+        let width = g
+            .stroke_width
+            .map_or(Length::from_pt(1.0), length)
+            .max(Length::from_pt(0.5));
+        let named = g.stroke_style.as_deref().and_then(BorderStyle::from_name);
         style.stroke = Some(Stroke {
             color: g.stroke_color.map_or(desk_model::Rgba::BLACK, rgba),
-            // A width of zero is the thinnest line, a hair.
-            width: g
-                .stroke_width
-                .map_or(Length::from_pt(1.0), length)
-                .max(Length::from_pt(0.5)),
-            style: match (
-                g.stroke.as_deref(),
-                g.stroke_style
-                    .as_deref()
-                    .and_then(desk_model::BorderStyle::from_name),
-            ) {
-                // A dotted line is so whatever the dash (OBJ-35).
-                (_, Some(desk_model::BorderStyle::Dotted)) => desk_model::BorderStyle::Dotted,
-                (Some("dash"), _) => desk_model::BorderStyle::Dashed,
+            width,
+            style: match (g.stroke.as_deref(), named) {
                 // An artistic line is solid to other programs: one that
                 // made it dashed or took the line away wins (B-044).
-                (Some("solid") | None, Some(style @ desk_model::BorderStyle::Artistic(_))) => style,
-                _ => desk_model::BorderStyle::Solid,
+                (Some("dash"), None | Some(BorderStyle::Solid | BorderStyle::Artistic(_))) => g
+                    .stroke_dash
+                    .as_deref()
+                    .and_then(|name| source.stroke_dash(name))
+                    .map_or(BorderStyle::Dashed, |dash| dash_style(dash, width)),
+                (Some("solid"), Some(style @ BorderStyle::Artistic(_))) => style,
+                (Some("solid"), _) => BorderStyle::Solid,
+                (_, named) => named.unwrap_or_default(),
             },
             start: line_end(g.marker_start.as_deref()),
             end: line_end(g.marker_end.as_deref()),
@@ -2491,6 +2552,8 @@ pub(super) struct Exporter<'a> {
     pub gradients: Vec<odf::Gradient>,
     /// The markers at the ends of their lines.
     pub markers: Vec<odf::Marker>,
+    /// The patterns of their dashed lines.
+    pub stroke_dashes: Vec<odf::StrokeDash>,
     /// The pictures that the objects fill with.
     pub fill_images: Vec<odf::FillImage>,
     /// The charts, by the folder of each in the package.
@@ -2609,6 +2672,14 @@ impl Exporter<'_> {
             self.markers.push(marker.clone());
         }
         marker.name
+    }
+
+    /// The name of a dash, added when it is not there yet.
+    fn stroke_dash(&mut self, dash: odf::StrokeDash) -> String {
+        if !self.stroke_dashes.iter().any(|d| d.name == dash.name) {
+            self.stroke_dashes.push(dash.clone());
+        }
+        dash.name
     }
 
     /// A paragraph of a text box, with automatic styles for what is set
@@ -2787,21 +2858,13 @@ impl Exporter<'_> {
         match style.stroke {
             Some(stroke) => {
                 // Other programs draw an artistic line solid (B-044).
-                g.stroke = Some(
-                    if matches!(
-                        stroke.style,
-                        desk_model::BorderStyle::Solid | desk_model::BorderStyle::Artistic(_)
-                    ) {
-                        "solid"
-                    } else {
-                        "dash"
-                    }
-                    .into(),
-                );
+                let dash = stroke_dash(stroke.style);
+                g.stroke = Some(if dash.is_some() { "dash" } else { "solid" }.into());
+                g.stroke_dash = dash.map(|dash| self.stroke_dash(dash));
                 g.stroke_color = Some(odf_color(stroke.color));
                 g.stroke_width = Some(odf_length(stroke.width));
-                g.stroke_style = (stroke.style != desk_model::BorderStyle::Solid)
-                    .then(|| stroke.style.name().to_owned());
+                g.stroke_style =
+                    (stroke.style != BorderStyle::Solid).then(|| stroke.style.name().to_owned());
                 // As wide as the ends that Desk draws.
                 let size = odf_length(Length::from_pt((stroke.width.to_pt() * 3.0).max(6.0)));
                 if let Some(m) = marker(stroke.start) {
@@ -3948,6 +4011,7 @@ pub(super) fn export_objects(exporter: &mut Exporter<'_>, out: &mut odf::TextDoc
     export_page_templates(exporter, out);
     out.gradients = std::mem::take(&mut exporter.gradients);
     out.markers = std::mem::take(&mut exporter.markers);
+    out.stroke_dashes = std::mem::take(&mut exporter.stroke_dashes);
     out.fill_images = std::mem::take(&mut exporter.fill_images);
     out.charts.append(&mut exporter.charts);
     out.formulas.append(&mut exporter.formulas);
@@ -4038,6 +4102,7 @@ pub(super) fn export_master_objects(
         pictures,
         gradients: std::mem::take(&mut out.gradients),
         markers: std::mem::take(&mut out.markers),
+        stroke_dashes: std::mem::take(&mut out.stroke_dashes),
         fill_images: std::mem::take(&mut out.fill_images),
         charts: Vec::new(),
         formulas: Vec::new(),
@@ -4105,6 +4170,7 @@ pub(super) fn export_master_objects(
     }
     out.gradients = std::mem::take(&mut exporter.gradients);
     out.markers = std::mem::take(&mut exporter.markers);
+    out.stroke_dashes = std::mem::take(&mut exporter.stroke_dashes);
     out.fill_images = std::mem::take(&mut exporter.fill_images);
     out.charts.append(&mut exporter.charts);
     out.formulas.append(&mut exporter.formulas);
@@ -4143,6 +4209,7 @@ pub(super) fn import_master_objects(
             page_objects,
             gradients: source.gradients.clone(),
             markers: source.markers.clone(),
+            stroke_dashes: source.stroke_dashes.clone(),
             fill_images: source.fill_images.clone(),
             // The charts and equations that the objects show.
             charts: source.charts.clone(),

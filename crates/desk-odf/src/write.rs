@@ -135,6 +135,9 @@ fn finish_streams(document: &TextDocument, fonts: &BTreeSet<&str>, content: Stri
     for marker in &document.markers {
         crate::draw::write_marker(&mut w, marker);
     }
+    for dash in &document.stroke_dashes {
+        crate::draw::write_stroke_dash(&mut w, dash);
+    }
     for image in &document.fill_images {
         crate::draw::write_fill_image(&mut w, image);
     }

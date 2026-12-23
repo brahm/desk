@@ -1075,8 +1075,8 @@ fn border_style(style: odf::BorderLine) -> BorderStyle {
 fn odf_border_style(style: BorderStyle) -> odf::BorderLine {
     match style {
         BorderStyle::Solid | BorderStyle::Artistic(_) => odf::BorderLine::Solid,
-        BorderStyle::Dashed => odf::BorderLine::Dashed,
-        BorderStyle::Dotted => odf::BorderLine::Dotted,
+        BorderStyle::Dashed | BorderStyle::LongDashed => odf::BorderLine::Dashed,
+        BorderStyle::Dotted | BorderStyle::RoundDots => odf::BorderLine::Dotted,
     }
 }
 
@@ -1280,6 +1280,7 @@ struct Source<'a> {
     sections: HashMap<&'a str, &'a odf::SectionStyle>,
     master_pages: HashMap<&'a str, &'a odf::MasterPage>,
     gradients_by_name: HashMap<&'a str, &'a odf::Gradient>,
+    dashes_by_name: HashMap<&'a str, &'a odf::StrokeDash>,
     fill_images_by_name: HashMap<&'a str, &'a odf::FillImage>,
     files: HashMap<&'a str, (&'a str, &'a [u8])>,
     charts_by_name: HashMap<&'a str, &'a odf::ChartDocument>,
@@ -1320,6 +1321,7 @@ impl<'a> Source<'a> {
             sections: named(document.section_styles.iter().map(|s| (s.name.as_str(), s))),
             master_pages: named(document.masters.iter().map(|(name, m)| (name.as_str(), m))),
             gradients_by_name: named(document.gradients.iter().map(|g| (g.name.as_str(), g))),
+            dashes_by_name: named(document.stroke_dashes.iter().map(|d| (d.name.as_str(), d))),
             fill_images_by_name: named(document.fill_images.iter().map(|i| (i.name.as_str(), i))),
             files: named(
                 document
@@ -1356,6 +1358,10 @@ impl<'a> Source<'a> {
 
     fn gradient(&self, name: &str) -> Option<&'a odf::Gradient> {
         self.gradients_by_name.get(name).copied()
+    }
+
+    fn stroke_dash(&self, name: &str) -> Option<&'a odf::StrokeDash> {
+        self.dashes_by_name.get(name).copied()
     }
 
     fn fill_image(&self, name: &str) -> Option<&'a odf::FillImage> {
@@ -2444,6 +2450,7 @@ fn import_text(source: &odf::TextDocument) -> Result<Document, FilterError> {
         },
         gradients: source.gradients.clone(),
         markers: source.markers.clone(),
+        stroke_dashes: source.stroke_dashes.clone(),
         fill_images: source.fill_images.clone(),
         // The charts and equations in their lines.
         charts: if drawn {
@@ -5307,6 +5314,7 @@ pub fn export(document: &Document) -> odf::TextDocument {
             pictures: &mut pictures,
             gradients: Vec::new(),
             markers: Vec::new(),
+            stroke_dashes: Vec::new(),
             fill_images: Vec::new(),
             charts: Vec::new(),
             formulas: Vec::new(),

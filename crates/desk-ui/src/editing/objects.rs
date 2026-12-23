@@ -23,8 +23,8 @@ use std::sync::Arc;
 use desk_layout::{DocumentLayout, PlacedObject, object_at};
 use desk_model::{
     Anchor, Connection, ConnectionKind, Distribution, Document, Edit, Fill, Frame, GraphicStyle,
-    Layer, Length, ModelError, NodeId, Object, ObjectAlignment, ObjectKind, ObjectStyleKind,
-    Paragraph, Rgba, Run, Shape, Story, Stroke, TextBox, Wrap,
+    Layer, Length, LineEnd, ModelError, NodeId, Object, ObjectAlignment, ObjectKind,
+    ObjectStyleKind, Paragraph, Rgba, Run, Shape, Story, Stroke, TextBox, Wrap,
 };
 use gtk::gdk;
 
@@ -768,6 +768,10 @@ pub enum NewShape {
     QuoteBubble,
     Callout,
     Line,
+    /// A line with an arrowhead at its end, or at both ends.
+    ArrowLine {
+        both: bool,
+    },
     Connection(ConnectionKind),
     TextBox,
 }
@@ -793,7 +797,9 @@ impl NewShape {
             Self::Polygon => Shape::regular_polygon(),
             Self::QuoteBubble => Shape::balloon(true),
             Self::Callout => Shape::balloon(false),
-            Self::Line | Self::Connection(_) | Self::TextBox => return None,
+            Self::Line | Self::ArrowLine { .. } | Self::Connection(_) | Self::TextBox => {
+                return None;
+            }
         })
     }
 }
@@ -2126,7 +2132,12 @@ impl TextEditor {
         let page = self.view.current_page().unwrap_or(0);
         let (w, h) = match (shape, &outline) {
             (_, Some((_, size, _))) => *size,
-            (NewShape::Line | NewShape::Connection(ConnectionKind::Straight), None) => (100.0, 0.0),
+            (
+                NewShape::Line
+                | NewShape::ArrowLine { .. }
+                | NewShape::Connection(ConnectionKind::Straight),
+                None,
+            ) => (100.0, 0.0),
             (NewShape::TextBox, None) => (144.0, 72.0),
             _ => (100.0, 100.0),
         };
@@ -2174,7 +2185,7 @@ impl TextEditor {
         let result = self.state.borrow_mut().editor.edit(name, |edit| {
             let id = edit.new_id();
             let kind = match shape {
-                NewShape::Line => Shape::Line { rising: false }.into(),
+                NewShape::Line | NewShape::ArrowLine { .. } => Shape::Line { rising: false }.into(),
                 NewShape::TextBox => {
                     // As the document says new text boxes look (PXV-10).
                     let document = edit.document();
@@ -2210,6 +2221,12 @@ impl TextEditor {
             // The default style of its kind (MOD-04).
             if !edit.document().give_default_style(&mut object) {
                 object.style = default_style(&object.kind);
+            }
+            if let NewShape::ArrowLine { both } = shape {
+                let line = Stroke::new(Rgba::BLACK, Length::from_points(1));
+                let stroke = object.style.stroke.get_or_insert(line);
+                stroke.start = if both { LineEnd::Arrow } else { LineEnd::None };
+                stroke.end = LineEnd::Arrow;
             }
             if shape == NewShape::TextBox {
                 object.wrap = edit.document().object_styles().text_box_default().wrap;
@@ -3290,6 +3307,33 @@ mod tests {
         assert!((hx - 150.0).abs() < 0.01 && (hy - 75.0).abs() < 0.01);
         let (x, y, w, h, _) = resize(&standing, Handle::Right, (150.0, 55.0), false, false);
         assert!(near((x, y, w, h), (90.0, 90.0, 120.0, 50.0)));
+    }
+
+    /// AC-8 of docs/specs/B-124-shapes-and-lines.md.
+    #[test]
+    fn obj_08_a_new_line_has_the_arrowheads_its_command_names() {
+        crate::with_gtk(|| {
+            let document = desk_model::Document::new_word_processing();
+            let editor = TextEditor::new(&crate::view::DocumentView::new(), document);
+            let ends = |shape| {
+                editor.insert_shape(shape);
+                let object = editor.selected_objects()[0];
+                let document = editor.document();
+                let stroke = document
+                    .objects()
+                    .get(object)
+                    .unwrap()
+                    .style
+                    .stroke
+                    .unwrap();
+                (stroke.start, stroke.end)
+            };
+            assert_eq!(ends(NewShape::Line), (LineEnd::None, LineEnd::None));
+            let both = ends(NewShape::ArrowLine { both: true });
+            assert_eq!(both, (LineEnd::Arrow, LineEnd::Arrow));
+            let one = ends(NewShape::ArrowLine { both: false });
+            assert_eq!(one, (LineEnd::None, LineEnd::Arrow));
+        });
     }
 
     #[test]

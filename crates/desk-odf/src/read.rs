@@ -74,6 +74,8 @@ pub fn read_streams(
                     document.gradients.push(gradient);
                 } else if let Some(marker) = crate::draw::marker(element) {
                     document.markers.push(marker);
+                } else if let Some(dash) = crate::draw::stroke_dash(element) {
+                    document.stroke_dashes.push(dash);
                 } else if let Some(image) = crate::draw::fill_image(element) {
                     document.fill_images.push(image);
                 } else if let Some(template) = crate::table::table_template(element) {

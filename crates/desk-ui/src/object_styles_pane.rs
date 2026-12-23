@@ -109,13 +109,7 @@ fn draw_preview(
         if let Some((width, stroke)) = line {
             rgba(stroke.color, opacity);
             cr.set_line_width(width);
-            match stroke.style {
-                desk_model::BorderStyle::Dashed => cr.set_dash(&[width * 3.0, width * 2.0], 0.0),
-                desk_model::BorderStyle::Dotted => cr.set_dash(&[width, width * 1.5], 0.0),
-                desk_model::BorderStyle::Solid | desk_model::BorderStyle::Artistic(_) => {
-                    cr.set_dash(&[], 0.0)
-                }
-            }
+            crate::effects::set_pattern(cr, stroke.style, width);
             cr.move_to(x, y + h);
             cr.line_to(x + w, y);
             let _ = cr.stroke();
@@ -187,13 +181,7 @@ fn draw_preview(
     } else if let Some((width, stroke)) = line {
         rgba(stroke.color, opacity);
         cr.set_line_width(width);
-        match stroke.style {
-            desk_model::BorderStyle::Dashed => cr.set_dash(&[width * 3.0, width * 2.0], 0.0),
-            desk_model::BorderStyle::Dotted => cr.set_dash(&[width, width * 1.5], 0.0),
-            desk_model::BorderStyle::Solid | desk_model::BorderStyle::Artistic(_) => {
-                cr.set_dash(&[], 0.0)
-            }
-        }
+        crate::effects::set_pattern(cr, stroke.style, width);
         rect(0.0, 0.0);
         let _ = cr.stroke();
     } else if fill.is_none() {

@@ -121,21 +121,43 @@ fn plain_shape(points: &[PathPoint], closed: bool) -> Option<Shape> {
     Some(Shape::Polygon(corners.into()))
 }
 
+/// The pattern of a line of Pages, as near as Desk has one. Its files say
+/// no round ends that Desk reads.
+pub(super) fn pattern(pattern: &StrokePattern) -> BorderStyle {
+    match pattern {
+        StrokePattern::Dashes(dashes) => BorderStyle::like_dashes(dashes, false),
+        StrokePattern::Solid | StrokePattern::Empty => BorderStyle::Solid,
+    }
+}
+
 /// What an end of a line ends in, by the name Pages gives it.
 fn line_end(value: Option<&Value>) -> LineEnd {
     let Some(Value::LineEnd(name)) = value else {
         return LineEnd::None;
     };
     let name = name.to_lowercase();
-    if name.contains("circle") {
-        LineEnd::Circle
-    } else if name.contains("square") || name.contains("diamond") {
-        LineEnd::Square
-    } else if name.contains("arrow") && !name.contains("filled") {
+    let has = |part| name.contains(part);
+    if has("circle") {
+        if has("open") {
+            LineEnd::OpenCircle
+        } else {
+            LineEnd::Circle
+        }
+    } else if has("diamond") {
+        LineEnd::Diamond
+    } else if has("square") {
+        if has("open") {
+            LineEnd::OpenSquare
+        } else {
+            LineEnd::Square
+        }
+    } else if has("inverted") || has("reversed") {
+        LineEnd::ReversedArrow
+    } else if has("arrow") && !has("filled") {
         LineEnd::OpenArrow
-    } else if name.contains("arrow") {
+    } else if has("arrow") {
         LineEnd::Arrow
-    } else if name.contains("bar") || name.contains("line") {
+    } else if has("bar") || has("line") {
         LineEnd::Bar
     } else {
         LineEnd::None
@@ -228,10 +250,7 @@ fn graphic_style(
             if stroke.width > 0.0 && stroke.pattern != StrokePattern::Empty =>
         {
             Some(Stroke {
-                style: match stroke.pattern {
-                    StrokePattern::Dashes(_) => BorderStyle::Dashed,
-                    _ => BorderStyle::Solid,
-                },
+                style: pattern(&stroke.pattern),
                 start: line_end(properties.get("tailLineEnd")),
                 end: line_end(properties.get("headLineEnd")),
                 ..Stroke::new(rgba(stroke.color), Length::from_pt(stroke.width))
@@ -1411,6 +1430,31 @@ fn model_turn((yaw, pitch, roll): (f64, f64, f64)) -> (i32, i32, i32) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn obj_35_the_ends_and_the_patterns_of_a_line_are_the_nearest() {
+        let end = |name: &str| line_end(Some(&Value::LineEnd(name.into())));
+        for (name, expected) in [
+            ("filled arrow", LineEnd::Arrow),
+            ("Open Arrow", LineEnd::OpenArrow),
+            ("filled circle", LineEnd::Circle),
+            ("open circle", LineEnd::OpenCircle),
+            ("filled diamond", LineEnd::Diamond),
+            ("filled square", LineEnd::Square),
+            ("open square", LineEnd::OpenSquare),
+            ("inverted arrow", LineEnd::ReversedArrow),
+            ("line", LineEnd::Bar),
+            ("none", LineEnd::None),
+        ] {
+            assert_eq!(end(name), expected, "{name}");
+        }
+        let dashes = |dashes: &[f64]| pattern(&StrokePattern::Dashes(dashes.to_vec()));
+        assert_eq!(dashes(&[1.0, 1.0]), BorderStyle::Dotted);
+        assert_eq!(dashes(&[2.0, 2.0]), BorderStyle::Dashed);
+        assert_eq!(dashes(&[4.0, 2.0]), BorderStyle::LongDashed);
+        assert_eq!(dashes(&[0.001, 2.0]), BorderStyle::RoundDots);
+        assert_eq!(pattern(&StrokePattern::Solid), BorderStyle::Solid);
+    }
 
     #[test]
     fn b093_a_pitch_past_a_quarter_turn_turns_the_model_over() {

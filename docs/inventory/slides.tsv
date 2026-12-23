@@ -104,7 +104,7 @@ S099	3.8 Objects: images and shapes	AI for images 🤖🌐💲	Only 15	15.4	D-00
 S100	3.8 Objects: images and shapes	Image Playground 🤖	Only 15	15.4	D-001	Out: AI, online or paid (D-004)	Out of scope	-	-	Image Playground
 S101	3.8 Objects: images and shapes	Shapes 🤖💲 (in 15)	Different	15.4	D-001	In	Started	-	C2	Shapes of Writer; library and combining are missing
 S102	3.8 Objects: images and shapes	Edit points and curves	Equal	Equal in both	-	In	Started	-	C2	Edit points of Writer
-S103	3.8 Objects: images and shapes	Lines and connections	Different	15.4	D-001	In	Started	-	C2	Connections of Writer; the line ends and patterns are missing
+S103	3.8 Objects: images and shapes	Lines and connections	Different	15.4	D-001	In	Done	-	C2	Connections of Writer, with the ten line ends and the ten patterns of iWork 16.0
 S104	3.8 Objects: images and shapes	3D objects (USDZ)	Only 15	15.4	D-001	In	Done	-	C2	A 3D object on a slide, turned by its handle and played, as in Desk Writer
 S105	3.8 Objects: images and shapes	Drawings (Apple Pencil)	Only 15	15.4	D-001	In	Started	-	C2	Freehand drawing on a slide with the tools of Desk Writer; its context menu waits for a reading on the Mac (B-158), and its build comes with the builds
 S106	3.8 Objects: images and shapes	Borders, picture frames, shadow, reflection, opacity	Different	15.4	D-001	In	Started	-	C2	Object effects of Writer

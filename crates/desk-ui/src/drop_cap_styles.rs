@@ -10,7 +10,7 @@
 use std::rc::Rc;
 
 use adw::prelude::*;
-use desk_model::{BorderStyle, DropCapStyle, Rgba};
+use desk_model::{DropCapStyle, Rgba};
 use gtk::{cairo, gio, glib};
 
 use crate::formatting::{EditorOf, labelled};
@@ -85,13 +85,9 @@ fn draw_preview(cr: &cairo::Context, width: f64, height: f64, style: &DropCapSty
         let border = shape.border_width.to_pt();
         if border > 0.0 {
             rgba(shape.border_color);
-            cr.set_line_width(border.clamp(0.75, 2.0));
-            match shape.border_style {
-                BorderStyle::Dashed => cr.set_dash(&[3.0, 2.0], 0.0),
-                BorderStyle::Dotted => cr.set_dash(&[1.0, 1.5], 0.0),
-                // An artistic line is drawn solid at the size of a preview.
-                BorderStyle::Solid | BorderStyle::Artistic(_) => cr.set_dash(&[], 0.0),
-            }
+            let width = border.clamp(0.75, 2.0);
+            cr.set_line_width(width);
+            crate::effects::set_pattern(cr, shape.border_style, width);
             let _ = cr.stroke();
         } else {
             cr.new_path();
