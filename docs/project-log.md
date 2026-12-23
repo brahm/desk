@@ -4350,6 +4350,53 @@ paragraph, and objects on a second page.
 
 ### 2026-12-23
 
+#### Change the mask of an image on the page (#553)
+
+The part of an image that shows is now chosen on the page, in Desk Writer, Desk Tables and Desk Slides.
+
+- Edit Mask (Shift+Ctrl+M), or a double click on the image, shows the whole image, faint outside its mask, with a dashed outline and eight black handles, as in mockup 244.
+- A bar below the image has Move the Mask, Move the Image, the size of the image, Reset and Done. The arrow keys move the mask or the image, and Return, Escape or a click outside end the mode.
+- Mask with Shape opens the same mode and shows the green points of the shape, which stay after Done.
+- Mask with Selection makes a selected shape the mask of a selected image. One Undo brings both back.
+- Reset Mask, called Unmask before, shows the whole image where it was. Before, the image shrank to the size of the mask.
+- Instant Alpha has a bar with a line of help, Reset and Done, as in mockup 245, and Restore Colors is in the context menu.
+- The Image tab has the groups of mockup 17. The fields for the size and the place of the image under the mask are gone, as the page does it.
+- The context menu of an object in the text has no order, alignment, Duplicate, Lock or Add Link (PS-3282).
+
+It also fixes two bugs. The bar under an object did not follow the page when it scrolled. A width typed for a masked image changed its frame and left its mask as it was.
+
+This is the first pull request of part 6 of C2.
+
+##### Inventory rows and decisions
+
+- W108, T155 and S095 have new tests. In the surveys, 17 rows of Pages, 10 of Keynote and 11 of Numbers are now the same as the original.
+- Auto-Crop leaves the scope, because it asks for a subscription (PS-1582, D-004).
+- `docs/specs/B-124-images.md` is new, with AC-1 to AC-15.
+
+##### Decisions assumed
+
+- D-132: how far the slider goes, what the handles do with Move the Image, how the mode ends, and that a mask may go past its image. The Mac was off, so B-285 reads what iWork 16.0 does.
+
+##### How it was tested
+
+- Six unit tests, `b124_images_…`, cover the drags, the keys, the steps to undo, rotated and flipped images, the shapes and Mask with Selection.
+- The new scenario `mask_on_the_page` runs in Desk Writer: it scrolls, drags the mask and the image, moves the slider, and presses Reset and Escape.
+- The mode was captured and compared with mockups 244 and 245.
+- The unit tests of the interface, the 56 scenarios of Desk Writer, the 13 interface tests, clippy, the documentation and the checks of the kit pass here. The CI runs the others.
+
+##### Risk of merging
+
+Medium. Every press, drag and key over the page passes through the new mode, which takes nothing while it is off. The scenarios of Desk Writer cover the way through it.
+
+##### Left undone
+
+- The reading of the mask in iWork 16.0 is B-285, in C2.
+- The name of the file, the window Adjust Image and the image gallery come in the next pull requests of part 6, in C2 (B-124).
+
+##### Records updated
+
+`docs/decisions.md`, the specification, the backlog, the three surveys, the shared functions, the page of the shortcuts, the manual in both languages, 15 strings in 39 languages, and the records of the pull request before.
+
 #### Say which values the selected objects do not share (#552)
 
 With several objects selected, the Style tab says which values they do not share, in Desk Writer, Desk Tables and Desk Slides.
