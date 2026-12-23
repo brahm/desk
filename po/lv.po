@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Desk\n"
 "Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
-"POT-Creation-Date: 2026-12-23 06:03+0000\n"
+"POT-Creation-Date: 2026-12-23 06:24+0000\n"
 "PO-Revision-Date: 2026-12-01 06:00+0000\n"
 "Last-Translator: Claude (machine translation, to be reviewed)\n"
 "Language-Team: Latvian\n"
@@ -814,6 +814,7 @@ msgstr "Pagriezt"
 #: crates/desk-ui/src/arrange_pane.rs:318 crates/desk-ui/src/chart_pane.rs:473
 #: crates/desk-ui/src/chart_pane.rs:504 crates/desk-ui/src/effects.rs:419
 #: crates/desk-ui/src/fill_rows.rs:165 crates/desk-ui/src/graphic_pane.rs:158
+#: crates/desk-ui/src/shape_pane.rs:172
 msgid "Degrees, counterclockwise"
 msgstr "Grādi, pretēji pulksteņrādītāja virzienam"
 
@@ -1470,7 +1471,7 @@ msgstr "Procenti"
 msgid "Values as Percentages"
 msgstr "Vērtības procentos"
 
-#: crates/desk-ui/src/chart_pane.rs:335 crates/desk-ui/src/shape_pane.rs:128
+#: crates/desk-ui/src/chart_pane.rs:335 crates/desk-ui/src/shape_pane.rs:140
 msgid "Inner Radius"
 msgstr "Iekšējais rādiuss"
 
@@ -1596,7 +1597,8 @@ msgstr "Izmērs"
 #: crates/desk-ui/src/graphic_pane.rs:160
 #: crates/desk-ui/src/graphic_pane.rs:162
 #: crates/desk-ui/src/object_text_pane.rs:119
-#: crates/desk-ui/src/preferences.rs:69 crates/desk-ui/src/shape_pane.rs:118
+#: crates/desk-ui/src/preferences.rs:69 crates/desk-ui/src/shape_pane.rs:130
+#: crates/desk-ui/src/shape_pane.rs:182 crates/desk-ui/src/shape_pane.rs:192
 #: crates/desk-ui/src/table_pane.rs:258 crates/desk-ui/src/table_pane.rs:329
 msgid "Points"
 msgstr "Punkti"
@@ -4160,7 +4162,7 @@ msgstr "Burtu izmērs"
 msgid "Percent of the shape"
 msgstr "Figūras procenti"
 
-#: crates/desk-ui/src/drop_cap_pane.rs:83 crates/desk-ui/src/shape_pane.rs:117
+#: crates/desk-ui/src/drop_cap_pane.rs:83 crates/desk-ui/src/shape_pane.rs:129
 msgid "Corner Radius"
 msgstr "Stūra rādiuss"
 
@@ -4235,7 +4237,7 @@ msgstr "Atvērt _uzreiz"
 #: crates/desk-ui/src/editing/comments.rs:1628
 #: crates/desk-ui/src/inspector.rs:113 crates/desk-ui/src/shape_library.rs:1246
 #: crates/desk-ui/src/shape_library.rs:1568
-#: crates/desk-ui/src/shape_pane.rs:177 crates/desk-ui/src/undo_names.rs:161
+#: crates/desk-ui/src/shape_pane.rs:199 crates/desk-ui/src/undo_names.rs:161
 #: crates/desk-ui/src/window/header.rs:101
 #: crates/desk-ui/src/window/objects.rs:397
 msgid "Shape"
@@ -9112,41 +9114,45 @@ msgstr "Vēju roze"
 msgid "Sunburst"
 msgstr "Saules stari"
 
-#: crates/desk-ui/src/shape_pane.rs:124
+#: crates/desk-ui/src/shape_pane.rs:136
 msgid "Star Points"
 msgstr "Zvaigznes stari"
 
-#: crates/desk-ui/src/shape_pane.rs:129
+#: crates/desk-ui/src/shape_pane.rs:141
 msgid "Percent of the outer radius"
 msgstr "Ārējā rādiusa procenti"
 
-#: crates/desk-ui/src/shape_pane.rs:135
+#: crates/desk-ui/src/shape_pane.rs:147
 msgid "Sides"
 msgstr "Malu skaits"
 
-#: crates/desk-ui/src/shape_pane.rs:139
+#: crates/desk-ui/src/shape_pane.rs:151
 msgid "Arrow Head"
 msgstr "Bultas gals"
 
-#: crates/desk-ui/src/shape_pane.rs:140 crates/desk-ui/src/shape_pane.rs:160
+#: crates/desk-ui/src/shape_pane.rs:152
 msgid "Percent of the width"
 msgstr "Platuma procenti"
 
-#: crates/desk-ui/src/shape_pane.rs:149
+#: crates/desk-ui/src/shape_pane.rs:161
 msgid "Arrow Tail"
 msgstr "Bultas kāts"
 
-#: crates/desk-ui/src/shape_pane.rs:150 crates/desk-ui/src/shape_pane.rs:170
+#: crates/desk-ui/src/shape_pane.rs:162
 msgid "Percent of the height"
 msgstr "Augstuma procenti"
 
-#: crates/desk-ui/src/shape_pane.rs:159
-msgid "Tail Position"
-msgstr "Astes novietojums"
+#: crates/desk-ui/src/shape_pane.rs:171
+msgid "Tail Angle"
+msgstr "Astes leņķis"
 
-#: crates/desk-ui/src/shape_pane.rs:169
+#: crates/desk-ui/src/shape_pane.rs:181
 msgid "Tail Length"
 msgstr "Astes garums"
+
+#: crates/desk-ui/src/shape_pane.rs:191
+msgid "Tail Width"
+msgstr "Astes platums"
 
 #: crates/desk-ui/src/shape_popover.rs:102
 #: crates/desk-ui/src/shape_popover.rs:104
@@ -11189,6 +11195,9 @@ msgid ""
 msgstr ""
 "Desk Writer atver OpenDocument tekstus (.odt), Pages dokumentus (.pages) un "
 "Word dokumentus (.docx)."
+
+#~ msgid "Tail Position"
+#~ msgstr "Astes novietojums"
 
 #, fuzzy
 #~ msgid "stroke right"

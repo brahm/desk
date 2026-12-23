@@ -410,11 +410,22 @@ pub(crate) fn shape_in(parts: &[Part], (x0, y0, w, h): (f64, f64, f64, f64)) -> 
 /// The object with new points: its frame grows or shrinks to hold them,
 /// staying where it was on the page, turned as it was.
 pub(super) fn with_parts(object: &Object, parts: &[Part]) -> Object {
+    let (frame, shape) = framed(parts);
+    with_shape(object, frame, shape)
+}
+
+/// The object with a new shape, whose frame is given by its left, top,
+/// width and height in the frame of the object: what does not change stays
+/// where it was on the page, turned as it was.
+pub(super) fn with_shape(
+    object: &Object,
+    (bx, by, bw, bh): (f64, f64, f64, f64),
+    shape: Shape,
+) -> Object {
     let mut changed = object.clone();
     let f = object.frame;
     let (w, h) = (f.width.to_pt(), f.height.to_pt());
-    let ((bx, by, bw, bh), shape) = framed(parts);
-    // The middle moves by the middle of the points, turned and flipped
+    // The middle moves by the middle of the new frame, turned and flipped
     // as the object is.
     let (mut dx, mut dy) = (bx + bw / 2.0 - w / 2.0, by + bh / 2.0 - h / 2.0);
     if object.flip_horizontal {

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Desk\n"
 "Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
-"POT-Creation-Date: 2026-12-23 06:03+0000\n"
+"POT-Creation-Date: 2026-12-23 06:24+0000\n"
 "PO-Revision-Date: 2026-12-01 06:00+0000\n"
 "Last-Translator: Claude (machine translation, to be reviewed)\n"
 "Language-Team: Korean\n"
@@ -811,6 +811,7 @@ msgstr "회전"
 #: crates/desk-ui/src/arrange_pane.rs:318 crates/desk-ui/src/chart_pane.rs:473
 #: crates/desk-ui/src/chart_pane.rs:504 crates/desk-ui/src/effects.rs:419
 #: crates/desk-ui/src/fill_rows.rs:165 crates/desk-ui/src/graphic_pane.rs:158
+#: crates/desk-ui/src/shape_pane.rs:172
 msgid "Degrees, counterclockwise"
 msgstr "도, 시계 반대 방향"
 
@@ -1463,7 +1464,7 @@ msgstr "퍼센트"
 msgid "Values as Percentages"
 msgstr "값을 백분율로"
 
-#: crates/desk-ui/src/chart_pane.rs:335 crates/desk-ui/src/shape_pane.rs:128
+#: crates/desk-ui/src/chart_pane.rs:335 crates/desk-ui/src/shape_pane.rs:140
 msgid "Inner Radius"
 msgstr "안쪽 반지름"
 
@@ -1589,7 +1590,8 @@ msgstr "크기"
 #: crates/desk-ui/src/graphic_pane.rs:160
 #: crates/desk-ui/src/graphic_pane.rs:162
 #: crates/desk-ui/src/object_text_pane.rs:119
-#: crates/desk-ui/src/preferences.rs:69 crates/desk-ui/src/shape_pane.rs:118
+#: crates/desk-ui/src/preferences.rs:69 crates/desk-ui/src/shape_pane.rs:130
+#: crates/desk-ui/src/shape_pane.rs:182 crates/desk-ui/src/shape_pane.rs:192
 #: crates/desk-ui/src/table_pane.rs:258 crates/desk-ui/src/table_pane.rs:329
 msgid "Points"
 msgstr "포인트"
@@ -4143,7 +4145,7 @@ msgstr "글자 크기"
 msgid "Percent of the shape"
 msgstr "도형에 대한 백분율"
 
-#: crates/desk-ui/src/drop_cap_pane.rs:83 crates/desk-ui/src/shape_pane.rs:117
+#: crates/desk-ui/src/drop_cap_pane.rs:83 crates/desk-ui/src/shape_pane.rs:129
 msgid "Corner Radius"
 msgstr "모서리 반지름"
 
@@ -4218,7 +4220,7 @@ msgstr "바로 열기(_O)"
 #: crates/desk-ui/src/editing/comments.rs:1628
 #: crates/desk-ui/src/inspector.rs:113 crates/desk-ui/src/shape_library.rs:1246
 #: crates/desk-ui/src/shape_library.rs:1568
-#: crates/desk-ui/src/shape_pane.rs:177 crates/desk-ui/src/undo_names.rs:161
+#: crates/desk-ui/src/shape_pane.rs:199 crates/desk-ui/src/undo_names.rs:161
 #: crates/desk-ui/src/window/header.rs:101
 #: crates/desk-ui/src/window/objects.rs:397
 msgid "Shape"
@@ -9072,41 +9074,45 @@ msgstr "나침반 장미"
 msgid "Sunburst"
 msgstr "햇살"
 
-#: crates/desk-ui/src/shape_pane.rs:124
+#: crates/desk-ui/src/shape_pane.rs:136
 msgid "Star Points"
 msgstr "별 꼭짓점"
 
-#: crates/desk-ui/src/shape_pane.rs:129
+#: crates/desk-ui/src/shape_pane.rs:141
 msgid "Percent of the outer radius"
 msgstr "바깥 반지름에 대한 백분율"
 
-#: crates/desk-ui/src/shape_pane.rs:135
+#: crates/desk-ui/src/shape_pane.rs:147
 msgid "Sides"
 msgstr "변"
 
-#: crates/desk-ui/src/shape_pane.rs:139
+#: crates/desk-ui/src/shape_pane.rs:151
 msgid "Arrow Head"
 msgstr "화살촉"
 
-#: crates/desk-ui/src/shape_pane.rs:140 crates/desk-ui/src/shape_pane.rs:160
+#: crates/desk-ui/src/shape_pane.rs:152
 msgid "Percent of the width"
 msgstr "너비에 대한 백분율"
 
-#: crates/desk-ui/src/shape_pane.rs:149
+#: crates/desk-ui/src/shape_pane.rs:161
 msgid "Arrow Tail"
 msgstr "화살 꼬리"
 
-#: crates/desk-ui/src/shape_pane.rs:150 crates/desk-ui/src/shape_pane.rs:170
+#: crates/desk-ui/src/shape_pane.rs:162
 msgid "Percent of the height"
 msgstr "높이에 대한 백분율"
 
-#: crates/desk-ui/src/shape_pane.rs:159
-msgid "Tail Position"
-msgstr "꼬리 위치"
+#: crates/desk-ui/src/shape_pane.rs:171
+msgid "Tail Angle"
+msgstr "꼬리 각도"
 
-#: crates/desk-ui/src/shape_pane.rs:169
+#: crates/desk-ui/src/shape_pane.rs:181
 msgid "Tail Length"
 msgstr "꼬리 길이"
+
+#: crates/desk-ui/src/shape_pane.rs:191
+msgid "Tail Width"
+msgstr "꼬리 너비"
 
 #: crates/desk-ui/src/shape_popover.rs:102
 #: crates/desk-ui/src/shape_popover.rs:104
@@ -11136,6 +11142,9 @@ msgid ""
 msgstr ""
 "Desk Writer는 OpenDocument 텍스트(.odt), Pages 문서(.pages), Word 문서(.docx)"
 "를 엽니다."
+
+#~ msgid "Tail Position"
+#~ msgstr "꼬리 위치"
 
 #, fuzzy
 #~ msgid "stroke right"

@@ -347,8 +347,12 @@ which other programs draw solid.
   - `polygon SIDES`;
   - `arrow HEAD TAIL` and `double-arrow HEAD TAIL`: the length of the
     head and the thickness of the tail, in ten-thousandths;
-  - `balloon RADIUS BODY TIP`: the corner radius in points, and the height
-    of the body and the place of the tip in ten-thousandths;
+  - `balloon RADIUS LEFT TOP RIGHT BOTTOM X Y BASE`: the corner radius in
+    points, the edges of the body and the point of the tail in
+    ten-thousandths of the frame, and how wide the tail is where it leaves
+    the body, in ten-thousandths of the width of the body. Desk wrote
+    `balloon RADIUS BOTTOM X` before, with the tail below and a sixth of
+    the width wide, and still reads it;
   - `path closed` or `path open`: a shape drawn with the pen, whose
     points are those of the enhanced path;
   - `path compound`: a shape of several parts, as combining shapes

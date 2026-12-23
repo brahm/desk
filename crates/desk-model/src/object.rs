@@ -907,18 +907,22 @@ pub enum Shape {
         /// height of the frame.
         tail: u16,
     },
-    /// A speech balloon: a rectangle, with round corners for a quote
-    /// bubble or square ones for a callout, and a tail to the bottom of
-    /// the frame.
+    /// A speech balloon: a body, with round corners for a quote bubble or
+    /// square ones for a callout, and a tail to a point around it
+    /// ([`crate::Balloon`]).
     Balloon {
         /// The radius of the corners.
         radius: Length,
-        /// How tall the body is, in parts of [`POLYGON_SCALE`] of the
-        /// height of the frame; the tail takes the rest.
-        body: u16,
+        /// The left, the top, the right and the bottom of the body, in
+        /// parts of [`POLYGON_SCALE`] of the frame.
+        body: (u16, u16, u16, u16),
         /// Where the point of the tail is, in parts of [`POLYGON_SCALE`]
-        /// of the width of the frame.
-        tip: u16,
+        /// of the width and of the height of the frame. In the body, there
+        /// is no tail.
+        tip: (u16, u16),
+        /// How wide the tail is where it leaves the body, in parts of
+        /// [`POLYGON_SCALE`] of the width of the body.
+        base: u16,
     },
     /// A shape drawn with the pen, by its points, open or closed
     /// (OBJ-09, OBJ-10).
@@ -1015,8 +1019,9 @@ impl Shape {
     pub fn balloon(rounded: bool) -> Self {
         Self::Balloon {
             radius: Length::from_points(if rounded { 12 } else { 0 }),
-            body: 7_500,
-            tip: 2_000,
+            body: (0, 0, 10_000, 7_500),
+            tip: (2_000, 10_000),
+            base: 1_667,
         }
     }
 

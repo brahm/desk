@@ -343,7 +343,7 @@ Os objetos ou ficam soltos na página, onde você os arrasta e o texto corre em 
 
 Com a caneta, cada clique adiciona um canto, e arrastar faz uma curva. Um clique no primeiro ponto fecha a forma, <kbd>Esc</kbd> a deixa aberta e <kbd>Delete</kbd> desfaz o último ponto. Para continuar uma forma aberta, selecione-a, escolha *Caneta* e clique numa das pontas. *Curvas Bézier por padrão*, em *Preferências*, dá às curvas alças para arrastar.
 
-Clique duas vezes numa forma para digitar texto nela. Clique duas vezes na borda, ou escolha *Tornar editável*, para editar os pontos: arraste um ponto para movê-lo, clique duas vezes nele para trocar entre canto e curva, e arraste o ponto pequeno do meio de uma linha para adicionar outro. O menu de contexto de um ponto divide, junta e fecha o caminho. Várias formas podem ser combinadas com *Unir*, *Interseção*, *Subtrair* e *Excluir*. A aba *Estilo* define o preenchimento (cor, degradê ou imagem), o traço, com as linhas artísticas do Pages, a sombra, o reflexo e a opacidade.
+Clique duas vezes numa forma para digitar texto nela. Clique duas vezes na borda, ou escolha *Tornar editável*, para editar os pontos: arraste um ponto para movê-lo, clique duas vezes nele para trocar entre canto e curva, e arraste o ponto pequeno do meio de uma linha para adicionar outro. O menu de contexto de um ponto divide, junta e fecha o caminho. Os pontos verdes de uma forma mudam os cantos, o número de pontas ou de lados e o rabicho de um balão, que você pode arrastar para qualquer lado. Várias formas podem ser combinadas com *Unir*, *Interseção*, *Subtrair* e *Excluir*. A aba *Estilo* define o preenchimento (cor, degradê ou imagem), o traço, com as linhas artísticas do Pages, a sombra, o reflexo e a opacidade.
 
 ### Imagens
 

@@ -4,13 +4,13 @@
 //! The settings of a selected shape that Pages changes with its controls:
 //! the corners of a rounded rectangle, the points of a star, the sides of
 //! a polygon, the head and tail of an arrow and the tail of a balloon
-//! (OBJ-11).
+//! (OBJ-11, B-114).
 
 use crate::compact;
 use std::cell::Cell;
 use std::rc::Rc;
 
-use desk_model::{Length, MAX_SHAPE_SIDES, ObjectKind, POLYGON_SCALE, Shape};
+use desk_model::{Balloon, Length, MAX_SHAPE_SIDES, ObjectKind, POLYGON_SCALE, Shape};
 
 use crate::editing::ObjectInfo;
 use crate::formatting::EditorOf;
@@ -25,8 +25,9 @@ enum Setting {
     Sides,
     Head,
     Tail,
-    TailPosition,
+    TailAngle,
     TailLength,
+    TailWidth,
 }
 
 /// The Shape group of the Inspector.
@@ -46,8 +47,17 @@ fn part(percent: f64) -> u16 {
     (percent.clamp(0.0, 100.0) * f64::from(POLYGON_SCALE) / 100.0).round() as u16
 }
 
-/// The settings that a shape has, with their values in the rows' units.
-fn settings(shape: &Shape) -> Vec<(Setting, f64)> {
+/// The settings that a shape has in a frame of `w` by `h` points, with
+/// their values in the rows' units.
+fn settings(shape: &Shape, w: f64, h: f64) -> Vec<(Setting, f64)> {
+    if let Some(balloon) = Balloon::of(shape, w, h) {
+        return vec![
+            (Setting::Radius, balloon.radius),
+            (Setting::TailAngle, balloon.angle()),
+            (Setting::TailLength, balloon.length()),
+            (Setting::TailWidth, balloon.base),
+        ];
+    }
     match *shape {
         Shape::RoundedRectangle { radius } => vec![(Setting::Radius, radius.to_pt())],
         Shape::Star { points, inner } => {
@@ -63,12 +73,18 @@ fn settings(shape: &Shape) -> Vec<(Setting, f64)> {
                 (Setting::Tail, percent(tail)),
             ]
         }
-        Shape::Balloon { radius, body, tip } => vec![
-            (Setting::Radius, radius.to_pt()),
-            (Setting::TailPosition, percent(tip)),
-            (Setting::TailLength, 100.0 - percent(body)),
-        ],
         _ => Vec::new(),
+    }
+}
+
+/// Changes a setting of a balloon.
+fn change_balloon(balloon: &mut Balloon, setting: Setting, value: f64) {
+    match setting {
+        Setting::Radius => balloon.radius = value,
+        Setting::TailAngle => balloon.point_at(value, balloon.length()),
+        Setting::TailLength => balloon.point_at(balloon.angle(), value),
+        Setting::TailWidth => balloon.base = value,
+        _ => {}
     }
 }
 
@@ -77,7 +93,7 @@ fn changed(shape: &Shape, setting: Setting, value: f64) -> Shape {
     let mut shape = shape.clone();
     let count = |v: f64| v.round().clamp(3.0, f64::from(MAX_SHAPE_SIDES)) as u8;
     match (&mut shape, setting) {
-        (Shape::RoundedRectangle { radius } | Shape::Balloon { radius, .. }, Setting::Radius) => {
+        (Shape::RoundedRectangle { radius }, Setting::Radius) => {
             *radius = Length::from_pt(value.max(0.0))
         }
         (Shape::Star { points, .. }, Setting::Points) => *points = count(value),
@@ -85,10 +101,6 @@ fn changed(shape: &Shape, setting: Setting, value: f64) -> Shape {
         (Shape::RegularPolygon { sides }, Setting::Sides) => *sides = count(value),
         (Shape::Arrow { head, .. }, Setting::Head) => *head = part(value),
         (Shape::Arrow { tail, .. }, Setting::Tail) => *tail = part(value),
-        (Shape::Balloon { tip, .. }, Setting::TailPosition) => *tip = part(value),
-        (Shape::Balloon { body, .. }, Setting::TailLength) => {
-            *body = part(100.0 - value.clamp(0.0, 90.0));
-        }
         _ => {}
     }
     shape
@@ -154,12 +166,12 @@ impl ShapeGroup {
                 ),
             ),
             (
-                Setting::TailPosition,
+                Setting::TailAngle,
                 row(
-                    tr("Tail Position"),
-                    Some((compact::Unit::Percent, tr("Percent of the width"))),
+                    tr("Tail Angle"),
+                    Some((compact::Unit::Degrees, tr("Degrees, counterclockwise"))),
                     0.0,
-                    100.0,
+                    359.0,
                     0,
                 ),
             ),
@@ -167,9 +179,19 @@ impl ShapeGroup {
                 Setting::TailLength,
                 row(
                     tr("Tail Length"),
-                    Some((compact::Unit::Percent, tr("Percent of the height"))),
+                    Some((compact::Unit::Points, tr("Points"))),
                     0.0,
-                    90.0,
+                    1000.0,
+                    0,
+                ),
+            ),
+            (
+                Setting::TailWidth,
+                row(
+                    tr("Tail Width"),
+                    Some((compact::Unit::Points, tr("Points"))),
+                    1.0,
+                    1000.0,
                     0,
                 ),
             ),
@@ -195,6 +217,11 @@ impl ShapeGroup {
                 }
                 let value = row.value();
                 if let Some(editor) = editor() {
+                    let shape = editor.object_info().map(|info| info.object.kind);
+                    if let Some(ObjectKind::Shape(Shape::Balloon { .. })) = shape {
+                        editor.change_balloon(|b| change_balloon(b, setting, value));
+                        return;
+                    }
                     editor.set_object("Shape", |object| {
                         if let ObjectKind::Shape(shape) = &object.kind {
                             object.kind = ObjectKind::Shape(changed(shape, setting, value));
@@ -214,8 +241,10 @@ impl ShapeGroup {
     /// Shows the settings of the selected shape, or hides the group when
     /// it has none.
     pub fn show(&self, info: Option<&ObjectInfo>) {
-        let shown = match info.map(|i| &i.object.kind) {
-            Some(ObjectKind::Shape(shape)) => settings(shape),
+        let shown = match info.map(|i| (&i.object.kind, i.object.frame)) {
+            Some((ObjectKind::Shape(shape), frame)) => {
+                settings(shape, frame.width.to_pt(), frame.height.to_pt())
+            }
             _ => Vec::new(),
         };
         self.group.set_visible(!shown.is_empty());
@@ -259,16 +288,23 @@ mod tests {
         );
         // Settings of other shapes leave it alone.
         assert_eq!(changed(&star, Setting::Sides, 9.0), star);
-        let balloon = Shape::balloon(true);
-        let longer = changed(&balloon, Setting::TailLength, 40.0);
-        assert!(matches!(longer, Shape::Balloon { body: 6_000, .. }));
-        assert_eq!(
-            settings(&longer)
-                .iter()
-                .find(|(s, _)| *s == Setting::TailLength)
-                .map(|(_, v)| v.round()),
-            Some(40.0)
-        );
-        assert!(settings(&Shape::Ellipse).is_empty());
+        assert!(settings(&Shape::Ellipse, 100.0, 100.0).is_empty());
+    }
+
+    #[test]
+    fn b_114_the_rows_point_and_widen_the_tail_of_a_balloon() {
+        let mut balloon = Balloon::of(&Shape::balloon(true), 120.0, 100.0).unwrap();
+        for (setting, value) in [
+            (Setting::Radius, 8.0),
+            (Setting::TailAngle, 90.0),
+            (Setting::TailLength, 30.0),
+            (Setting::TailWidth, 25.0),
+        ] {
+            change_balloon(&mut balloon, setting, value);
+        }
+        let ((.., w, h), shape) = balloon.framed();
+        let shown: Vec<_> = settings(&shape, w, h).iter().map(|s| s.1.round()).collect();
+        assert_eq!(shown, [8.0, 90.0, 30.0, 25.0]);
+        assert_eq!((w.round(), h.round()), (120.0, 105.0));
     }
 }
