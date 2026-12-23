@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Desk\n"
 "Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
-"POT-Creation-Date: 2026-12-23 05:35+0000\n"
+"POT-Creation-Date: 2026-12-23 06:03+0000\n"
 "PO-Revision-Date: 2026-12-01 06:00+0000\n"
 "Last-Translator: Claude (machine translation, to be reviewed)\n"
 "Language-Team: Korean\n"
@@ -453,7 +453,7 @@ msgstr "시트(_S)"
 msgid "_Duplicate Sheet"
 msgstr "시트 복제(_D)"
 
-#: crates/desk-tables/src/main.rs:122 crates/desk-ui/src/commands.rs:1226
+#: crates/desk-tables/src/main.rs:122 crates/desk-ui/src/commands.rs:1236
 msgid "Re_name…"
 msgstr "이름 바꾸기(_N)…"
 
@@ -466,7 +466,7 @@ msgid "Move _Right"
 msgstr "오른쪽으로 이동(_R)"
 
 #: crates/desk-tables/src/main.rs:125 crates/desk-tables/src/main.rs:133
-#: crates/desk-ui/src/commands.rs:978 crates/desk-ui/src/commands.rs:1530
+#: crates/desk-ui/src/commands.rs:978 crates/desk-ui/src/commands.rs:1539
 #: crates/desk-ui/src/custom_format.rs:305
 #: crates/desk-ui/src/shape_popover.rs:734 crates/desk-ui/src/templates.rs:562
 #: crates/desk-ui/src/thumbnails.rs:717 crates/desk-ui/src/window.rs:3182
@@ -510,7 +510,7 @@ msgstr "서식 파일 선택"
 msgid "Start a new spreadsheet, or open an OpenDocument spreadsheet."
 msgstr "새 스프레드시트를 시작하거나 OpenDocument 스프레드시트를 여십시오."
 
-#: crates/desk-tables/src/main.rs:161 crates/desk-ui/src/preferences.rs:1372
+#: crates/desk-tables/src/main.rs:161 crates/desk-ui/src/preferences.rs:1387
 #: crates/desk-ui/src/templates.rs:231 crates/desk-ui/src/window/slides.rs:417
 msgid "Blank"
 msgstr "빈 문서"
@@ -832,7 +832,7 @@ msgid "Moves with the text, as a character"
 msgstr "글자처럼 텍스트와 함께 움직입니다"
 
 #: crates/desk-ui/src/arrange_pane.rs:345 crates/desk-ui/src/format_pane.rs:48
-#: crates/desk-ui/src/preferences.rs:1026 crates/desk-ui/src/table_pane.rs:27
+#: crates/desk-ui/src/preferences.rs:1041 crates/desk-ui/src/table_pane.rs:27
 #: crates/desk-ui/src/table_pane.rs:374
 msgid "Automatic"
 msgstr "자동"
@@ -966,7 +966,7 @@ msgstr "머리글"
 msgid "_Position"
 msgstr "위치(_P)"
 
-#: crates/desk-ui/src/auto_numbers.rs:55 crates/desk-ui/src/commands.rs:1557
+#: crates/desk-ui/src/auto_numbers.rs:55 crates/desk-ui/src/commands.rs:1566
 msgid "_Alignment"
 msgstr "정렬(_A)"
 
@@ -1102,7 +1102,7 @@ msgstr "캡처함"
 msgid "Insert"
 msgstr "삽입"
 
-#: crates/desk-ui/src/captured_pages.rs:51 crates/desk-ui/src/commands.rs:1348
+#: crates/desk-ui/src/captured_pages.rs:51 crates/desk-ui/src/commands.rs:1357
 #: crates/desk-ui/src/custom_format.rs:262
 #: crates/desk-ui/src/page_templates.rs:69
 #: crates/desk-ui/src/page_templates.rs:73
@@ -1569,7 +1569,7 @@ msgstr "기울임꼴"
 
 #: crates/desk-ui/src/chart_pane.rs:411
 #: crates/desk-ui/src/object_text_pane.rs:96
-#: crates/desk-ui/src/preferences.rs:1473 crates/desk-ui/src/table_pane.rs:364
+#: crates/desk-ui/src/preferences.rs:1488 crates/desk-ui/src/table_pane.rs:364
 msgid "Font"
 msgstr "글꼴"
 
@@ -2029,7 +2029,7 @@ msgstr "다음 또는 이전 문서"
 msgid "First to ninth document"
 msgstr "첫째부터 아홉째 문서"
 
-#: crates/desk-ui/src/commands.rs:591 crates/desk-ui/src/preferences.rs:890
+#: crates/desk-ui/src/commands.rs:591 crates/desk-ui/src/preferences.rs:901
 msgid "Preferences"
 msgstr "기본 설정"
 
@@ -2222,7 +2222,7 @@ msgstr "다시 실행"
 msgid "Cut"
 msgstr "잘라내기"
 
-#: crates/desk-ui/src/commands.rs:793 crates/desk-ui/src/commands.rs:1526
+#: crates/desk-ui/src/commands.rs:793 crates/desk-ui/src/commands.rs:1535
 msgid "Cu_t"
 msgstr "잘라내기(_T)"
 
@@ -2230,7 +2230,7 @@ msgstr "잘라내기(_T)"
 msgid "Copy"
 msgstr "복사"
 
-#: crates/desk-ui/src/commands.rs:796 crates/desk-ui/src/commands.rs:1527
+#: crates/desk-ui/src/commands.rs:796 crates/desk-ui/src/commands.rs:1536
 #: crates/desk-ui/src/warnings.rs:82
 msgid "_Copy"
 msgstr "복사(_C)"
@@ -2239,7 +2239,7 @@ msgstr "복사(_C)"
 msgid "Paste"
 msgstr "붙여넣기"
 
-#: crates/desk-ui/src/commands.rs:799 crates/desk-ui/src/commands.rs:1528
+#: crates/desk-ui/src/commands.rs:799 crates/desk-ui/src/commands.rs:1537
 msgid "_Paste"
 msgstr "붙여넣기(_P)"
 
@@ -2255,7 +2255,7 @@ msgstr "붙여넣고 스타일 맞추기(_M)"
 msgid "Select all"
 msgstr "모두 선택"
 
-#: crates/desk-ui/src/commands.rs:818 crates/desk-ui/src/commands.rs:1531
+#: crates/desk-ui/src/commands.rs:818 crates/desk-ui/src/commands.rs:1540
 msgid "Select _All"
 msgstr "모두 선택(_A)"
 
@@ -2407,1103 +2407,1107 @@ msgid "_Equation…"
 msgstr "수식(_E)…"
 
 #: crates/desk-ui/src/commands.rs:1007
+msgid "Draw with the pen"
+msgstr "펜으로 그리기"
+
+#: crates/desk-ui/src/commands.rs:1012 crates/desk-ui/src/shape_popover.rs:147
+msgid "Pe_n"
+msgstr "펜(_N)"
+
+#: crates/desk-ui/src/commands.rs:1013
+msgid "Draw with Pen"
+msgstr "펜으로 그리기"
+
+#: crates/desk-ui/src/commands.rs:1017
 msgid "Mask the picture"
 msgstr "그림 마스크"
 
-#: crates/desk-ui/src/commands.rs:1015
+#: crates/desk-ui/src/commands.rs:1025
 msgid "Bring to front"
 msgstr "맨 앞으로 가져오기"
 
-#: crates/desk-ui/src/commands.rs:1020
+#: crates/desk-ui/src/commands.rs:1030
 msgid "Bring to _Front"
 msgstr "맨 앞으로 가져오기(_F)"
 
-#: crates/desk-ui/src/commands.rs:1024
+#: crates/desk-ui/src/commands.rs:1034
 msgid "Bring forward"
 msgstr "앞으로 가져오기"
 
-#: crates/desk-ui/src/commands.rs:1029
+#: crates/desk-ui/src/commands.rs:1039
 msgid "Bring _Forward"
 msgstr "앞으로 가져오기(_F)"
 
-#: crates/desk-ui/src/commands.rs:1033
+#: crates/desk-ui/src/commands.rs:1043
 msgid "Send backward"
 msgstr "뒤로 보내기"
 
-#: crates/desk-ui/src/commands.rs:1038
+#: crates/desk-ui/src/commands.rs:1048
 msgid "Send _Backward"
 msgstr "뒤로 보내기(_B)"
 
-#: crates/desk-ui/src/commands.rs:1042
+#: crates/desk-ui/src/commands.rs:1052
 msgid "Send to back"
 msgstr "맨 뒤로 보내기"
 
-#: crates/desk-ui/src/commands.rs:1047
+#: crates/desk-ui/src/commands.rs:1057
 msgid "Send to Bac_k"
 msgstr "맨 뒤로 보내기(_K)"
 
-#: crates/desk-ui/src/commands.rs:1051 crates/desk-ui/src/undo_names.rs:274
+#: crates/desk-ui/src/commands.rs:1061 crates/desk-ui/src/undo_names.rs:274
 msgid "Group"
 msgstr "그룹"
 
-#: crates/desk-ui/src/commands.rs:1056
+#: crates/desk-ui/src/commands.rs:1066
 msgid "_Group"
 msgstr "그룹(_G)"
 
-#: crates/desk-ui/src/commands.rs:1060 crates/desk-ui/src/undo_names.rs:293
+#: crates/desk-ui/src/commands.rs:1070 crates/desk-ui/src/undo_names.rs:293
 msgid "Ungroup"
 msgstr "그룹 해제"
 
-#: crates/desk-ui/src/commands.rs:1065
+#: crates/desk-ui/src/commands.rs:1075
 msgid "_Ungroup"
 msgstr "그룹 해제(_U)"
 
-#: crates/desk-ui/src/commands.rs:1067
+#: crates/desk-ui/src/commands.rs:1077
 msgid "Lock"
 msgstr "잠금"
 
-#: crates/desk-ui/src/commands.rs:1068
+#: crates/desk-ui/src/commands.rs:1078
 msgid "_Lock"
 msgstr "잠금(_L)"
 
-#: crates/desk-ui/src/commands.rs:1072
+#: crates/desk-ui/src/commands.rs:1082
 msgid "Unlock"
 msgstr "잠금 해제"
 
-#: crates/desk-ui/src/commands.rs:1077
+#: crates/desk-ui/src/commands.rs:1087
 msgid "U_nlock"
 msgstr "잠금 해제(_N)"
 
-#: crates/desk-ui/src/commands.rs:1083
+#: crates/desk-ui/src/commands.rs:1093
 msgid "Define as text placeholder"
 msgstr "텍스트 개체 틀로 정의"
 
-#: crates/desk-ui/src/commands.rs:1091
+#: crates/desk-ui/src/commands.rs:1101
 msgid "Define as media placeholder"
 msgstr "미디어 개체 틀로 정의"
 
-#: crates/desk-ui/src/commands.rs:1098
+#: crates/desk-ui/src/commands.rs:1108
 msgid "Nudge the selected objects"
 msgstr "선택한 개체 조금씩 옮기기"
 
-#: crates/desk-ui/src/commands.rs:1103
+#: crates/desk-ui/src/commands.rs:1113
 msgid "Deselect the objects"
 msgstr "개체 선택 해제"
 
-#: crates/desk-ui/src/commands.rs:1107
+#: crates/desk-ui/src/commands.rs:1117
 msgid "Show ruler"
 msgstr "눈금자 표시"
 
-#: crates/desk-ui/src/commands.rs:1112
+#: crates/desk-ui/src/commands.rs:1122
 msgid "_Ruler"
 msgstr "눈금자(_R)"
 
-#: crates/desk-ui/src/commands.rs:1113
+#: crates/desk-ui/src/commands.rs:1123
 msgid "Show Rulers"
 msgstr "눈금자 표시"
 
-#: crates/desk-ui/src/commands.rs:1116
+#: crates/desk-ui/src/commands.rs:1126
 msgid "Show invisibles (breaks and spaces)"
 msgstr "숨은 문자 표시(나누기 및 공백)"
 
-#: crates/desk-ui/src/commands.rs:1121
+#: crates/desk-ui/src/commands.rs:1131
 msgid "_Invisibles"
 msgstr "숨은 문자(_I)"
 
-#: crates/desk-ui/src/commands.rs:1124
+#: crates/desk-ui/src/commands.rs:1134
 msgid "Show layout"
 msgstr "레이아웃 표시"
 
-#: crates/desk-ui/src/commands.rs:1129
+#: crates/desk-ui/src/commands.rs:1139
 msgid "_Layout"
 msgstr "레이아웃(_L)"
 
-#: crates/desk-ui/src/commands.rs:1132
+#: crates/desk-ui/src/commands.rs:1142
 msgid "Screen View"
 msgstr "화면 보기"
 
-#: crates/desk-ui/src/commands.rs:1137
+#: crates/desk-ui/src/commands.rs:1147
 msgid "Scr_een View"
 msgstr "화면 보기(_E)"
 
-#: crates/desk-ui/src/commands.rs:1138
+#: crates/desk-ui/src/commands.rs:1148
 msgid "Enter Screen View"
 msgstr "화면 보기"
 
-#: crates/desk-ui/src/commands.rs:1142
+#: crates/desk-ui/src/commands.rs:1152
 msgid "Comment on the selection or the word"
 msgstr "선택 영역이나 단어에 메모 달기"
 
-#: crates/desk-ui/src/commands.rs:1147 crates/desk-ui/src/review_bar.rs:76
+#: crates/desk-ui/src/commands.rs:1157 crates/desk-ui/src/review_bar.rs:76
 msgid "Co_mment"
 msgstr "메모(_M)"
 
-#: crates/desk-ui/src/commands.rs:1151
+#: crates/desk-ui/src/commands.rs:1161
 msgid "Next comment"
 msgstr "다음 메모"
 
-#: crates/desk-ui/src/commands.rs:1156 crates/desk-ui/src/comments_page.rs:209
+#: crates/desk-ui/src/commands.rs:1166 crates/desk-ui/src/comments_page.rs:209
 msgid "Next Comment"
 msgstr "다음 메모"
 
-#: crates/desk-ui/src/commands.rs:1157
+#: crates/desk-ui/src/commands.rs:1167
 msgid "Show Next Comment or Change"
 msgstr "다음 메모 또는 변경"
 
-#: crates/desk-ui/src/commands.rs:1161
+#: crates/desk-ui/src/commands.rs:1171
 msgid "Previous comment"
 msgstr "이전 메모"
 
-#: crates/desk-ui/src/commands.rs:1166 crates/desk-ui/src/comments_page.rs:207
+#: crates/desk-ui/src/commands.rs:1176 crates/desk-ui/src/comments_page.rs:207
 msgid "Previous Comment"
 msgstr "이전 메모"
 
-#: crates/desk-ui/src/commands.rs:1167
+#: crates/desk-ui/src/commands.rs:1177
 msgid "Show Previous Comment or Change"
 msgstr "이전 메모 또는 변경"
 
-#: crates/desk-ui/src/commands.rs:1173
+#: crates/desk-ui/src/commands.rs:1183
 msgid "New slide"
 msgstr "새 슬라이드"
 
-#: crates/desk-ui/src/commands.rs:1178
+#: crates/desk-ui/src/commands.rs:1188
 msgid "_New Slide"
 msgstr "새 슬라이드(_N)"
 
-#: crates/desk-ui/src/commands.rs:1181
+#: crates/desk-ui/src/commands.rs:1191
 msgid "Skip slide"
 msgstr "슬라이드 건너뛰기"
 
-#: crates/desk-ui/src/commands.rs:1186
+#: crates/desk-ui/src/commands.rs:1196
 msgid "_Skip Slide"
 msgstr "슬라이드 건너뛰기(_S)"
 
-#: crates/desk-ui/src/commands.rs:1189 crates/desk-ui/src/window/slides.rs:137
+#: crates/desk-ui/src/commands.rs:1199 crates/desk-ui/src/window/slides.rs:137
 #: crates/desk-ui/src/window/slides.rs:146
 msgid "Presenter Notes"
 msgstr "발표자 노트"
 
-#: crates/desk-ui/src/commands.rs:1194
+#: crates/desk-ui/src/commands.rs:1204
 msgid "Presenter _Notes"
 msgstr "발표자 노트(_N)"
 
-#: crates/desk-ui/src/commands.rs:1195
+#: crates/desk-ui/src/commands.rs:1205
 msgid "Show Presenter Notes"
 msgstr "발표자 노트 표시"
 
-#: crates/desk-ui/src/commands.rs:1197
+#: crates/desk-ui/src/commands.rs:1207
 msgid "Previous or next slide"
 msgstr "이전 또는 다음 슬라이드"
 
-#: crates/desk-ui/src/commands.rs:1203
+#: crates/desk-ui/src/commands.rs:1213
 msgid "First or last slide"
 msgstr "첫 번째 또는 마지막 슬라이드"
 
-#: crates/desk-ui/src/commands.rs:1210
+#: crates/desk-ui/src/commands.rs:1220
 msgid "Play the presentation"
 msgstr "프레젠테이션 재생"
 
-#: crates/desk-ui/src/commands.rs:1215
+#: crates/desk-ui/src/commands.rs:1225
 msgid "Play from _Start"
 msgstr "처음부터 재생(_S)"
 
-#: crates/desk-ui/src/commands.rs:1217
+#: crates/desk-ui/src/commands.rs:1227
 msgid "Browse All Versions…"
 msgstr "모든 버전 탐색…"
 
-#: crates/desk-ui/src/commands.rs:1217
+#: crates/desk-ui/src/commands.rs:1227
 msgid "_Browse Versions…"
 msgstr "버전 탐색(_B)…"
 
-#: crates/desk-ui/src/commands.rs:1218
+#: crates/desk-ui/src/commands.rs:1228
 msgid "_PDF…"
 msgstr "PDF(_P)…"
 
-#: crates/desk-ui/src/commands.rs:1219
+#: crates/desk-ui/src/commands.rs:1229
 msgid "_Word…"
 msgstr "Word(_W)…"
 
-#: crates/desk-ui/src/commands.rs:1220
+#: crates/desk-ui/src/commands.rs:1230
 msgid "_EPUB…"
 msgstr "EPUB(_E)…"
 
-#: crates/desk-ui/src/commands.rs:1221
+#: crates/desk-ui/src/commands.rs:1231
 msgid "_Lock Document"
 msgstr "문서 잠금(_L)"
 
-#: crates/desk-ui/src/commands.rs:1222
+#: crates/desk-ui/src/commands.rs:1232
 msgid "_Language and Region…"
 msgstr "언어 및 지역(_L)…"
 
-#: crates/desk-ui/src/commands.rs:1223
+#: crates/desk-ui/src/commands.rs:1233
 msgid "Language & Region…"
 msgstr "언어 및 지역…"
 
-#: crates/desk-ui/src/commands.rs:1224
+#: crates/desk-ui/src/commands.rs:1234
 msgid "Reduce File _Size…"
 msgstr "파일 크기 줄이기(_S)…"
 
-#: crates/desk-ui/src/commands.rs:1225
+#: crates/desk-ui/src/commands.rs:1235
 msgid "Save a _Copy…"
 msgstr "사본 저장(_C)…"
 
-#: crates/desk-ui/src/commands.rs:1227
+#: crates/desk-ui/src/commands.rs:1237
 msgid "_Move To…"
 msgstr "다음으로 이동(_M)…"
 
-#: crates/desk-ui/src/commands.rs:1228
+#: crates/desk-ui/src/commands.rs:1238
 msgid "Revert to _Last Opened"
 msgstr "마지막으로 연 상태로 되돌리기(_L)"
 
-#: crates/desk-ui/src/commands.rs:1229
+#: crates/desk-ui/src/commands.rs:1239
 msgid "_Import Styles…"
 msgstr "스타일 가져오기(_I)…"
 
-#: crates/desk-ui/src/commands.rs:1230
+#: crates/desk-ui/src/commands.rs:1240
 msgid "Page _Thumbnails"
 msgstr "페이지 축소판(_T)"
 
-#: crates/desk-ui/src/commands.rs:1231
+#: crates/desk-ui/src/commands.rs:1241
 msgid "Table of C_ontents"
 msgstr "목차(_O)"
 
-#: crates/desk-ui/src/commands.rs:1232
+#: crates/desk-ui/src/commands.rs:1242
 msgid "Show Comments Pane"
 msgstr "메모 창 표시"
 
-#: crates/desk-ui/src/commands.rs:1232
+#: crates/desk-ui/src/commands.rs:1242
 msgid "_Comments"
 msgstr "메모(_C)"
 
-#: crates/desk-ui/src/commands.rs:1233
+#: crates/desk-ui/src/commands.rs:1243
 msgid "Edit Page _Templates"
 msgstr "페이지 서식 편집(_T)"
 
-#: crates/desk-ui/src/commands.rs:1235
+#: crates/desk-ui/src/commands.rs:1245
 msgid "Show _Guides"
 msgstr "안내선 표시(_G)"
 
-#: crates/desk-ui/src/commands.rs:1236
+#: crates/desk-ui/src/commands.rs:1246
 msgid "Show Page _Template Guides"
 msgstr "페이지 서식 안내선 표시(_T)"
 
-#: crates/desk-ui/src/commands.rs:1237
+#: crates/desk-ui/src/commands.rs:1247
 msgid "_Clear All Guides"
 msgstr "모든 안내선 지우기(_C)"
 
-#: crates/desk-ui/src/commands.rs:1238
+#: crates/desk-ui/src/commands.rs:1248
 msgid "C_opy Guides"
 msgstr "안내선 복사(_O)"
 
-#: crates/desk-ui/src/commands.rs:1241
+#: crates/desk-ui/src/commands.rs:1251
 msgid "_Paste Guides"
 msgstr "안내선 붙여넣기(_P)"
 
-#: crates/desk-ui/src/commands.rs:1244
+#: crates/desk-ui/src/commands.rs:1254
 msgid "Document _Warnings"
 msgstr "문서 경고(_W)"
 
-#: crates/desk-ui/src/commands.rs:1244
+#: crates/desk-ui/src/commands.rs:1254
 msgid "Show Warnings"
 msgstr "문서 경고 표시"
 
-#: crates/desk-ui/src/commands.rs:1245
+#: crates/desk-ui/src/commands.rs:1255
 msgid "As _Outline"
 msgstr "개요로(_O)"
 
-#: crates/desk-ui/src/commands.rs:1246
+#: crates/desk-ui/src/commands.rs:1256
 msgid "_Auto"
 msgstr "자동(_A)"
 
-#: crates/desk-ui/src/commands.rs:1247
+#: crates/desk-ui/src/commands.rs:1257
 msgid "_Bigger"
 msgstr "크게(_B)"
 
-#: crates/desk-ui/src/commands.rs:1248
+#: crates/desk-ui/src/commands.rs:1258
 msgid "_Smaller"
 msgstr "작게(_S)"
 
-#: crates/desk-ui/src/commands.rs:1249
+#: crates/desk-ui/src/commands.rs:1259
 msgid "_Table"
 msgstr "표(_T)"
 
-#: crates/desk-ui/src/commands.rs:1250 crates/desk-ui/src/shape_library.rs:298
+#: crates/desk-ui/src/commands.rs:1260 crates/desk-ui/src/shape_library.rs:298
 msgid "Te_xt Box"
 msgstr "텍스트 상자(_X)"
 
-#: crates/desk-ui/src/commands.rs:1251
+#: crates/desk-ui/src/commands.rs:1261
 msgid "3D _Object…"
 msgstr "3D 개체(_O)…"
 
-#: crates/desk-ui/src/commands.rs:1252
+#: crates/desk-ui/src/commands.rs:1262
 msgid "Record _Audio…"
 msgstr "오디오 녹음(_A)…"
 
-#: crates/desk-ui/src/commands.rs:1253
+#: crates/desk-ui/src/commands.rs:1263
 msgid "Image _Gallery"
 msgstr "이미지 갤러리(_G)"
 
-#: crates/desk-ui/src/commands.rs:1254 crates/desk-ui/src/shape_popover.rs:148
+#: crates/desk-ui/src/commands.rs:1264 crates/desk-ui/src/shape_popover.rs:148
 msgid "Dra_wing"
 msgstr "그림(_W)"
 
-#: crates/desk-ui/src/commands.rs:1257
+#: crates/desk-ui/src/commands.rs:1267
 msgid "_Blank Page"
 msgstr "빈 페이지(_B)"
 
-#: crates/desk-ui/src/commands.rs:1258 crates/desk-ui/src/page_templates.rs:57
+#: crates/desk-ui/src/commands.rs:1268 crates/desk-ui/src/page_templates.rs:57
 #: crates/desk-ui/src/undo_names.rs:72 crates/desk-ui/src/window/header.rs:262
 #: crates/desk-ui/src/window/header.rs:667
 msgid "Add Page"
 msgstr "페이지 추가"
 
-#: crates/desk-ui/src/commands.rs:1260
+#: crates/desk-ui/src/commands.rs:1270
 msgid "_Page Break"
 msgstr "페이지 나누기(_P)"
 
-#: crates/desk-ui/src/commands.rs:1261
+#: crates/desk-ui/src/commands.rs:1271
 msgid "Insert page break"
 msgstr "페이지 나누기 삽입"
 
-#: crates/desk-ui/src/commands.rs:1264
+#: crates/desk-ui/src/commands.rs:1274
 msgid "_Column Break"
 msgstr "단 나누기(_C)"
 
-#: crates/desk-ui/src/commands.rs:1265
+#: crates/desk-ui/src/commands.rs:1275
 msgid "Insert column break"
 msgstr "단 나누기 삽입"
 
-#: crates/desk-ui/src/commands.rs:1268
+#: crates/desk-ui/src/commands.rs:1278
 msgid "_Layout Break"
 msgstr "레이아웃 나누기(_L)"
 
-#: crates/desk-ui/src/commands.rs:1269
+#: crates/desk-ui/src/commands.rs:1279
 msgid "Insert layout break"
 msgstr "레이아웃 나누기 삽입"
 
-#: crates/desk-ui/src/commands.rs:1271
+#: crates/desk-ui/src/commands.rs:1281
 msgid "_Section Break"
 msgstr "구역 나누기(_S)"
 
-#: crates/desk-ui/src/commands.rs:1272
+#: crates/desk-ui/src/commands.rs:1282
 msgid "Insert section break"
 msgstr "구역 나누기 삽입"
 
-#: crates/desk-ui/src/commands.rs:1275
+#: crates/desk-ui/src/commands.rs:1285
 msgid "_Captured Pages…"
 msgstr "캡처한 페이지(_C)…"
 
-#: crates/desk-ui/src/commands.rs:1276
+#: crates/desk-ui/src/commands.rs:1286
 msgid "_Auto Page Numbers…"
 msgstr "자동 쪽 번호(_A)…"
 
-#: crates/desk-ui/src/commands.rs:1277
+#: crates/desk-ui/src/commands.rs:1287
 msgid "Page _Number"
 msgstr "쪽 번호(_N)"
 
-#: crates/desk-ui/src/commands.rs:1280
+#: crates/desk-ui/src/commands.rs:1290
 msgid "Page Co_unt"
 msgstr "쪽 수(_U)"
 
-#: crates/desk-ui/src/commands.rs:1283
+#: crates/desk-ui/src/commands.rs:1293
 msgid "_Date"
 msgstr "날짜(_D)"
 
-#: crates/desk-ui/src/commands.rs:1284
+#: crates/desk-ui/src/commands.rs:1294
 msgid "Date & Time"
 msgstr "날짜 및 시간"
 
-#: crates/desk-ui/src/commands.rs:1286
+#: crates/desk-ui/src/commands.rs:1296
 msgid "_File Name"
 msgstr "파일 이름(_F)"
 
-#: crates/desk-ui/src/commands.rs:1287
+#: crates/desk-ui/src/commands.rs:1297
 msgid "Foot_note"
 msgstr "각주(_N)"
 
-#: crates/desk-ui/src/commands.rs:1290
+#: crates/desk-ui/src/commands.rs:1300
 msgid "Ne_xt Note"
 msgstr "다음 주석(_X)"
 
-#: crates/desk-ui/src/commands.rs:1291
+#: crates/desk-ui/src/commands.rs:1301
 msgid "Pre_vious Note"
 msgstr "이전 주석(_V)"
 
-#: crates/desk-ui/src/commands.rs:1292
+#: crates/desk-ui/src/commands.rs:1302
 msgid "Update Table of C_ontents"
 msgstr "목차 업데이트(_O)"
 
-#: crates/desk-ui/src/commands.rs:1293
+#: crates/desk-ui/src/commands.rs:1303
 msgid "_Bookmark"
 msgstr "책갈피(_B)"
 
-#: crates/desk-ui/src/commands.rs:1298
+#: crates/desk-ui/src/commands.rs:1308
 msgid "Manage Bookmark _Suggestions"
 msgstr "책갈피 제안 관리(_S)"
 
-#: crates/desk-ui/src/commands.rs:1300
+#: crates/desk-ui/src/commands.rs:1310
 msgid "_Hyperlink"
 msgstr "하이퍼링크(_H)"
 
-#: crates/desk-ui/src/commands.rs:1301
+#: crates/desk-ui/src/commands.rs:1311
 msgid "Add Link…"
 msgstr "링크 삽입…"
 
-#: crates/desk-ui/src/commands.rs:1303
+#: crates/desk-ui/src/commands.rs:1313
 msgid "Add _Linked Text Box"
 msgstr "연결된 텍스트 상자 추가(_L)"
 
-#: crates/desk-ui/src/commands.rs:1304
-msgid "Draw with Pen"
-msgstr "펜으로 그리기"
-
-#: crates/desk-ui/src/commands.rs:1304 crates/desk-ui/src/shape_popover.rs:147
-msgid "Pe_n"
-msgstr "펜(_N)"
-
-#: crates/desk-ui/src/commands.rs:1305
+#: crates/desk-ui/src/commands.rs:1314
 msgid "S_traight Connection Line"
 msgstr "직선 연결선(_T)"
 
-#: crates/desk-ui/src/commands.rs:1308 crates/desk-ui/src/shape_library.rs:311
+#: crates/desk-ui/src/commands.rs:1317 crates/desk-ui/src/shape_library.rs:311
 msgid "C_urved Connection Line"
 msgstr "곡선 연결선(_U)"
 
-#: crates/desk-ui/src/commands.rs:1312
+#: crates/desk-ui/src/commands.rs:1321
 msgid "Corn_er Connection Line"
 msgstr "꺾인 연결선(_E)"
 
-#: crates/desk-ui/src/commands.rs:1314
+#: crates/desk-ui/src/commands.rs:1323
 msgid "Right Angle Connection Line"
 msgstr "직각 연결선"
 
-#: crates/desk-ui/src/commands.rs:1315 crates/desk-ui/src/undo_names.rs:99
+#: crates/desk-ui/src/commands.rs:1324 crates/desk-ui/src/undo_names.rs:99
 msgid "Change Line Type"
 msgstr "선 종류 바꾸기"
 
-#: crates/desk-ui/src/commands.rs:1316
+#: crates/desk-ui/src/commands.rs:1325
 msgid "Save as _Template…"
 msgstr "서식 파일로 저장(_T)…"
 
-#: crates/desk-ui/src/commands.rs:1317
+#: crates/desk-ui/src/commands.rs:1326
 msgid "Convert to Page _Layout…"
 msgstr "페이지 레이아웃으로 변환(_L)…"
 
-#: crates/desk-ui/src/commands.rs:1320
+#: crates/desk-ui/src/commands.rs:1329
 msgid "Convert to _Word Processing"
 msgstr "워드 프로세싱으로 변환(_W)"
 
-#: crates/desk-ui/src/commands.rs:1323
+#: crates/desk-ui/src/commands.rs:1332
 msgid "_Find…"
 msgstr "찾기(_F)…"
 
-#: crates/desk-ui/src/commands.rs:1324
+#: crates/desk-ui/src/commands.rs:1333
 msgid "Play from _This Slide"
 msgstr "이 슬라이드부터 재생(_T)"
 
-#: crates/desk-ui/src/commands.rs:1325
+#: crates/desk-ui/src/commands.rs:1334
 msgid "_Rehearse Slideshow"
 msgstr "슬라이드 쇼 리허설(_R)"
 
-#: crates/desk-ui/src/commands.rs:1326
+#: crates/desk-ui/src/commands.rs:1335
 msgid "Re_cord Slideshow…"
 msgstr "슬라이드 쇼 녹화(_C)…"
 
-#: crates/desk-ui/src/commands.rs:1327
+#: crates/desk-ui/src/commands.rs:1336
 msgid "_Presenter Display"
 msgstr "발표자 화면(_P)"
 
-#: crates/desk-ui/src/commands.rs:1328
+#: crates/desk-ui/src/commands.rs:1337
 msgid "Play in a _Window"
 msgstr "창에서 재생(_W)"
 
-#: crates/desk-ui/src/commands.rs:1329
+#: crates/desk-ui/src/commands.rs:1338
 msgid "_Outline"
 msgstr "개요(_O)"
 
-#: crates/desk-ui/src/commands.rs:1330
+#: crates/desk-ui/src/commands.rs:1339
 msgid "_Master Slides"
 msgstr "마스터 슬라이드(_M)"
 
-#: crates/desk-ui/src/commands.rs:1331
+#: crates/desk-ui/src/commands.rs:1340
 msgid "Light _Table"
 msgstr "라이트 테이블(_T)"
 
-#: crates/desk-ui/src/commands.rs:1332 crates/desk-ui/src/commands.rs:1562
+#: crates/desk-ui/src/commands.rs:1341 crates/desk-ui/src/commands.rs:1571
 msgid "C_hart"
 msgstr "차트(_H)"
 
-#: crates/desk-ui/src/commands.rs:1333
+#: crates/desk-ui/src/commands.rs:1342
 msgid "_Duplicate Slide"
 msgstr "슬라이드 복제(_D)"
 
-#: crates/desk-ui/src/commands.rs:1334
+#: crates/desk-ui/src/commands.rs:1343
 msgid "_Delete Slide"
 msgstr "슬라이드 삭제(_D)"
 
-#: crates/desk-ui/src/commands.rs:1337
+#: crates/desk-ui/src/commands.rs:1346
 msgid "_Horizontally"
 msgstr "가로로(_H)"
 
-#: crates/desk-ui/src/commands.rs:1340
+#: crates/desk-ui/src/commands.rs:1349
 msgid "_Vertically"
 msgstr "세로로(_V)"
 
-#: crates/desk-ui/src/commands.rs:1341
+#: crates/desk-ui/src/commands.rs:1350
 msgid "_Evenly"
 msgstr "균등하게(_E)"
 
-#: crates/desk-ui/src/commands.rs:1342
+#: crates/desk-ui/src/commands.rs:1351
 msgid "Flip _Horizontally"
 msgstr "가로로 뒤집기(_H)"
 
-#: crates/desk-ui/src/commands.rs:1343
+#: crates/desk-ui/src/commands.rs:1352
 msgid "Flip _Vertically"
 msgstr "세로로 뒤집기(_V)"
 
-#: crates/desk-ui/src/commands.rs:1344
+#: crates/desk-ui/src/commands.rs:1353
 msgid "Make _Editable"
 msgstr "편집 가능하게(_E)"
 
-#: crates/desk-ui/src/commands.rs:1345 crates/desk-ui/src/undo_names.rs:225
+#: crates/desk-ui/src/commands.rs:1354 crates/desk-ui/src/undo_names.rs:225
 msgid "Make Sharp Point"
 msgstr "뾰족한 점으로 만들기"
 
-#: crates/desk-ui/src/commands.rs:1346 crates/desk-ui/src/undo_names.rs:226
+#: crates/desk-ui/src/commands.rs:1355 crates/desk-ui/src/undo_names.rs:226
 msgid "Make Smooth Point"
 msgstr "부드러운 점으로 만들기"
 
-#: crates/desk-ui/src/commands.rs:1347 crates/desk-ui/src/undo_names.rs:227
+#: crates/desk-ui/src/commands.rs:1356 crates/desk-ui/src/undo_names.rs:227
 msgid "Make Bézier Point"
 msgstr "베지에 점으로 만들기"
 
-#: crates/desk-ui/src/commands.rs:1349 crates/desk-ui/src/undo_names.rs:228
+#: crates/desk-ui/src/commands.rs:1358 crates/desk-ui/src/undo_names.rs:228
 msgid "Join"
 msgstr "연결"
 
-#: crates/desk-ui/src/commands.rs:1350 crates/desk-ui/src/undo_names.rs:229
+#: crates/desk-ui/src/commands.rs:1359 crates/desk-ui/src/undo_names.rs:229
 msgid "Split Path"
 msgstr "경로 분할"
 
-#: crates/desk-ui/src/commands.rs:1351 crates/desk-ui/src/undo_names.rs:230
+#: crates/desk-ui/src/commands.rs:1360 crates/desk-ui/src/undo_names.rs:230
 msgid "Close Path"
 msgstr "경로 닫기"
 
-#: crates/desk-ui/src/commands.rs:1352
+#: crates/desk-ui/src/commands.rs:1361
 msgid "Smoo_th Path"
 msgstr "경로 부드럽게(_T)"
 
-#: crates/desk-ui/src/commands.rs:1353
+#: crates/desk-ui/src/commands.rs:1362
 msgid "Sha_rpen Path"
 msgstr "경로 날카롭게(_R)"
 
-#: crates/desk-ui/src/commands.rs:1356
+#: crates/desk-ui/src/commands.rs:1365
 msgid "_Reset Text and Object Handles"
 msgstr "텍스트 및 개체 손잡이 재설정(_R)"
 
-#: crates/desk-ui/src/commands.rs:1359
+#: crates/desk-ui/src/commands.rs:1368
 msgid "Un_mask"
 msgstr "마스크 해제(_M)"
 
-#: crates/desk-ui/src/commands.rs:1366
+#: crates/desk-ui/src/commands.rs:1375
 msgid "Add row above"
 msgstr "위에 행 추가"
 
-#: crates/desk-ui/src/commands.rs:1371
+#: crates/desk-ui/src/commands.rs:1380
 msgid "Add Row _Above"
 msgstr "위에 행 추가(_A)"
 
-#: crates/desk-ui/src/commands.rs:1375
+#: crates/desk-ui/src/commands.rs:1384
 msgid "Add row below"
 msgstr "아래에 행 추가"
 
-#: crates/desk-ui/src/commands.rs:1380
+#: crates/desk-ui/src/commands.rs:1389
 msgid "Add Row _Below"
 msgstr "아래에 행 추가(_B)"
 
-#: crates/desk-ui/src/commands.rs:1382
+#: crates/desk-ui/src/commands.rs:1391
 msgid "_Delete Row"
 msgstr "행 삭제(_D)"
 
-#: crates/desk-ui/src/commands.rs:1385
+#: crates/desk-ui/src/commands.rs:1394
 msgid "Add column before"
 msgstr "앞에 열 추가"
 
-#: crates/desk-ui/src/commands.rs:1390
+#: crates/desk-ui/src/commands.rs:1399
 msgid "Add Column B_efore"
 msgstr "앞에 열 추가(_E)"
 
-#: crates/desk-ui/src/commands.rs:1394
+#: crates/desk-ui/src/commands.rs:1403
 msgid "Add column after"
 msgstr "뒤에 열 추가"
 
-#: crates/desk-ui/src/commands.rs:1399
+#: crates/desk-ui/src/commands.rs:1408
 msgid "Add Column A_fter"
 msgstr "뒤에 열 추가(_F)"
 
-#: crates/desk-ui/src/commands.rs:1401
+#: crates/desk-ui/src/commands.rs:1410
 msgid "Delete Co_lumn"
 msgstr "열 삭제(_L)"
 
-#: crates/desk-ui/src/commands.rs:1402
+#: crates/desk-ui/src/commands.rs:1411
 msgid "C_lear"
 msgstr "비우기(_L)"
 
-#: crates/desk-ui/src/commands.rs:1403
+#: crates/desk-ui/src/commands.rs:1412
 msgid "Clear All"
 msgstr "모두 지우기"
 
-#: crates/desk-ui/src/commands.rs:1405
+#: crates/desk-ui/src/commands.rs:1414
 msgid "Sort _Ascending"
 msgstr "오름차순 정렬(_A)"
 
-#: crates/desk-ui/src/commands.rs:1406
+#: crates/desk-ui/src/commands.rs:1415
 msgid "Sort _Descending"
 msgstr "내림차순 정렬(_D)"
 
-#: crates/desk-ui/src/commands.rs:1407
+#: crates/desk-ui/src/commands.rs:1416
 msgid "_Merge Cells"
 msgstr "셀 병합(_M)"
 
-#: crates/desk-ui/src/commands.rs:1408
+#: crates/desk-ui/src/commands.rs:1417
 msgid "Autofill _Down"
 msgstr "아래로 자동 채우기(_D)"
 
-#: crates/desk-ui/src/commands.rs:1409
+#: crates/desk-ui/src/commands.rs:1418
 msgid "Autofill _Right"
 msgstr "오른쪽으로 자동 채우기(_R)"
 
-#: crates/desk-ui/src/commands.rs:1410 crates/desk-ui/src/undo_names.rs:123
+#: crates/desk-ui/src/commands.rs:1419 crates/desk-ui/src/undo_names.rs:123
 msgid "Break Apart"
 msgstr "분리"
 
-#: crates/desk-ui/src/commands.rs:1411
+#: crates/desk-ui/src/commands.rs:1420
 msgid "Save to My Shapes…"
 msgstr "내 도형에 저장…"
 
-#: crates/desk-ui/src/commands.rs:1412
+#: crates/desk-ui/src/commands.rs:1421
 msgid "Move to Section _Master"
 msgstr "구역 마스터로 옮기기(_M)"
 
-#: crates/desk-ui/src/commands.rs:1414
+#: crates/desk-ui/src/commands.rs:1423
 msgid "Move Object to Section Layout"
 msgstr "개체를 구역 레이아웃으로 이동"
 
-#: crates/desk-ui/src/commands.rs:1416
+#: crates/desk-ui/src/commands.rs:1425
 msgid "Move to _Page"
 msgstr "페이지로 옮기기(_P)"
 
-#: crates/desk-ui/src/commands.rs:1419
+#: crates/desk-ui/src/commands.rs:1428
 msgid "Make Background Objects _Selectable"
 msgstr "배경 개체 선택 가능하게(_S)"
 
-#: crates/desk-ui/src/commands.rs:1424
+#: crates/desk-ui/src/commands.rs:1433
 msgid "Make Master _Objects Selectable"
 msgstr "마스터 개체 선택 가능하게(_O)"
 
-#: crates/desk-ui/src/commands.rs:1427
+#: crates/desk-ui/src/commands.rs:1436
 msgid "Make Layout Objects Selectable"
 msgstr "레이아웃 개체를 선택 가능하게 만들기"
 
-#: crates/desk-ui/src/commands.rs:1429 crates/desk-ui/src/review_bar.rs:81
+#: crates/desk-ui/src/commands.rs:1438 crates/desk-ui/src/review_bar.rs:81
 msgid "_Highlight"
 msgstr "강조(_H)"
 
-#: crates/desk-ui/src/commands.rs:1432
+#: crates/desk-ui/src/commands.rs:1441
 msgid "_Remove Highlights and Comments"
 msgstr "강조 및 메모 제거(_R)"
 
-#: crates/desk-ui/src/commands.rs:1435
+#: crates/desk-ui/src/commands.rs:1444
 msgid "Delete _Page…"
 msgstr "페이지 삭제(_P)…"
 
-#: crates/desk-ui/src/commands.rs:1436
+#: crates/desk-ui/src/commands.rs:1445
 msgid "No Guesses Found"
 msgstr "추측한 단어 없음"
 
-#: crates/desk-ui/src/commands.rs:1437
+#: crates/desk-ui/src/commands.rs:1446
 msgid "_Automatically Update on Open"
 msgstr "열 때 자동 업데이트(_A)"
 
-#: crates/desk-ui/src/commands.rs:1438
+#: crates/desk-ui/src/commands.rs:1447
 msgid "Show _Directory Path"
 msgstr "디렉터리 경로 표시(_D)"
 
-#: crates/desk-ui/src/commands.rs:1441
+#: crates/desk-ui/src/commands.rs:1450
 msgid "Always Show File_name Extension"
 msgstr "파일 이름 확장자 항상 표시(_N)"
 
-#: crates/desk-ui/src/commands.rs:1443
+#: crates/desk-ui/src/commands.rs:1452
 msgid "Use as _Sender Field"
 msgstr "보내는 사람 필드로 사용(_S)"
 
-#: crates/desk-ui/src/commands.rs:1444
+#: crates/desk-ui/src/commands.rs:1453
 msgid "Fill With _My Card"
 msgstr "내 카드로 채우기(_M)"
 
-#: crates/desk-ui/src/commands.rs:1445
+#: crates/desk-ui/src/commands.rs:1454
 msgid "Single _Line Address"
 msgstr "한 줄 주소(_L)"
 
-#: crates/desk-ui/src/commands.rs:1446
+#: crates/desk-ui/src/commands.rs:1455
 msgid "_Fonts…"
 msgstr "글꼴(_F)…"
 
-#: crates/desk-ui/src/commands.rs:1447
+#: crates/desk-ui/src/commands.rs:1456
 msgid "P_honetic Guide Text…"
 msgstr "발음 표시 텍스트(_H)…"
 
-#: crates/desk-ui/src/commands.rs:1450
+#: crates/desk-ui/src/commands.rs:1459
 msgid "_Remove Phonetic Guide Text"
 msgstr "발음 표시 텍스트 제거(_R)"
 
-#: crates/desk-ui/src/commands.rs:1453 crates/desk-ui/src/review_bar.rs:88
+#: crates/desk-ui/src/commands.rs:1462 crates/desk-ui/src/review_bar.rs:88
 msgid "_Track Changes"
 msgstr "변경 내용 추적(_T)"
 
-#: crates/desk-ui/src/commands.rs:1454
+#: crates/desk-ui/src/commands.rs:1463
 msgid "Acc_ept Change"
 msgstr "변경 수락(_E)"
 
-#: crates/desk-ui/src/commands.rs:1457
+#: crates/desk-ui/src/commands.rs:1466
 msgid "Re_ject Change"
 msgstr "변경 거부(_J)"
 
-#: crates/desk-ui/src/commands.rs:1460 crates/desk-ui/src/window.rs:5177
+#: crates/desk-ui/src/commands.rs:1469 crates/desk-ui/src/window.rs:5177
 msgid "_Accept All Changes"
 msgstr "모든 변경 수락(_A)"
 
-#: crates/desk-ui/src/commands.rs:1461 crates/desk-ui/src/window.rs:5176
+#: crates/desk-ui/src/commands.rs:1470 crates/desk-ui/src/window.rs:5176
 msgid "_Reject All Changes"
 msgstr "모든 변경 거부(_R)"
 
-#: crates/desk-ui/src/commands.rs:1462
+#: crates/desk-ui/src/commands.rs:1471
 msgid "_Save a Copy as Final…"
 msgstr "최종본으로 사본 저장(_S)…"
 
-#: crates/desk-ui/src/commands.rs:1463
+#: crates/desk-ui/src/commands.rs:1472
 msgid "Convert _Quotes"
 msgstr "따옴표 변환(_Q)"
 
-#: crates/desk-ui/src/commands.rs:1464
+#: crates/desk-ui/src/commands.rs:1473
 msgid "Make _Upper Case"
 msgstr "대문자로 바꾸기(_U)"
 
-#: crates/desk-ui/src/commands.rs:1465
+#: crates/desk-ui/src/commands.rs:1474
 msgid "Make _Lower Case"
 msgstr "소문자로 바꾸기(_L)"
 
-#: crates/desk-ui/src/commands.rs:1466
+#: crates/desk-ui/src/commands.rs:1475
 msgid "_Capitalize"
 msgstr "첫 글자 대문자로(_C)"
 
-#: crates/desk-ui/src/commands.rs:1469
+#: crates/desk-ui/src/commands.rs:1478
 msgid "Check Spelling While _Typing"
 msgstr "입력하면서 맞춤법 검사(_T)"
 
-#: crates/desk-ui/src/commands.rs:1473
+#: crates/desk-ui/src/commands.rs:1482
 msgid "Check _Grammar While Typing"
 msgstr "입력하면서 문법 검사(_G)"
 
-#: crates/desk-ui/src/commands.rs:1477
+#: crates/desk-ui/src/commands.rs:1486
 msgid "Look Up in _Dictionary and Thesaurus"
 msgstr "사전 및 유의어 사전에서 찾기(_D)"
 
-#: crates/desk-ui/src/commands.rs:1479
+#: crates/desk-ui/src/commands.rs:1488
 msgid "Search the _Web"
 msgstr "웹 검색(_W)"
 
-#: crates/desk-ui/src/commands.rs:1480
+#: crates/desk-ui/src/commands.rs:1489
 msgid "Search in Wi_kipedia"
 msgstr "위키백과에서 검색(_K)"
 
-#: crates/desk-ui/src/commands.rs:1481
+#: crates/desk-ui/src/commands.rs:1490
 msgid "Show _Statistics"
 msgstr "통계 표시(_S)"
 
-#: crates/desk-ui/src/commands.rs:1482
+#: crates/desk-ui/src/commands.rs:1491
 msgid "_Strikethrough"
 msgstr "취소선(_S)"
 
-#: crates/desk-ui/src/commands.rs:1483
+#: crates/desk-ui/src/commands.rs:1492
 msgid "_Right to Left"
 msgstr "오른쪽에서 왼쪽으로(_R)"
 
-#: crates/desk-ui/src/commands.rs:1484
+#: crates/desk-ui/src/commands.rs:1493
 msgid "_Instant Alpha"
 msgstr "즉석 알파(_I)"
 
-#: crates/desk-ui/src/commands.rs:1485
+#: crates/desk-ui/src/commands.rs:1494
 msgid "Reapply _Defaults to Selection"
 msgstr "선택 영역에 기본값 다시 적용(_D)"
 
-#: crates/desk-ui/src/commands.rs:1488
+#: crates/desk-ui/src/commands.rs:1497
 msgid "Set as Default _Text Box Appearance"
 msgstr "기본 텍스트 상자 모양으로 설정(_T)"
 
-#: crates/desk-ui/src/commands.rs:1491
+#: crates/desk-ui/src/commands.rs:1500
 msgid "Show Co_nnection Lines"
 msgstr "연결선 표시(_N)"
 
-#: crates/desk-ui/src/commands.rs:1492
+#: crates/desk-ui/src/commands.rs:1501
 msgid "_First Slide"
 msgstr "첫 슬라이드(_F)"
 
-#: crates/desk-ui/src/commands.rs:1493
+#: crates/desk-ui/src/commands.rs:1502
 msgid "_Last Slide"
 msgstr "마지막 슬라이드(_L)"
 
-#: crates/desk-ui/src/commands.rs:1494
+#: crates/desk-ui/src/commands.rs:1503
 msgid "_First Page"
 msgstr "첫 페이지(_F)"
 
-#: crates/desk-ui/src/commands.rs:1497
+#: crates/desk-ui/src/commands.rs:1506
 msgid "_Last Page"
 msgstr "마지막 페이지(_L)"
 
-#: crates/desk-ui/src/commands.rs:1500
+#: crates/desk-ui/src/commands.rs:1509
 msgid "Zoom to Fit _Content"
 msgstr "내용에 맞게 확대(_C)"
 
-#: crates/desk-ui/src/commands.rs:1501
+#: crates/desk-ui/src/commands.rs:1510
 msgid "_Auto-Center"
 msgstr "자동 가운데 맞춤(_A)"
 
-#: crates/desk-ui/src/commands.rs:1504
+#: crates/desk-ui/src/commands.rs:1513
 msgid "_Update Style from Selection"
 msgstr "선택 영역으로 스타일 업데이트(_U)"
 
-#: crates/desk-ui/src/commands.rs:1506 crates/desk-ui/src/commands.rs:1551
+#: crates/desk-ui/src/commands.rs:1515 crates/desk-ui/src/commands.rs:1560
 msgid "_New Style from Selection"
 msgstr "선택 영역으로 새 스타일(_N)"
 
-#: crates/desk-ui/src/commands.rs:1507
+#: crates/desk-ui/src/commands.rs:1516
 msgid "Define as _Default Style"
 msgstr "기본 스타일로 정의(_D)"
 
-#: crates/desk-ui/src/commands.rs:1508 crates/desk-ui/src/commands.rs:1524
+#: crates/desk-ui/src/commands.rs:1517 crates/desk-ui/src/commands.rs:1533
 msgid "_Rename Style…"
 msgstr "스타일 이름 바꾸기(_R)…"
 
-#: crates/desk-ui/src/commands.rs:1509
+#: crates/desk-ui/src/commands.rs:1518
 msgid "De_lete Style"
 msgstr "스타일 삭제(_L)"
 
-#: crates/desk-ui/src/commands.rs:1512
+#: crates/desk-ui/src/commands.rs:1521
 msgid "New _Paragraph Style from Selection…"
 msgstr "선택 영역으로 새 문단 스타일(_P)…"
 
-#: crates/desk-ui/src/commands.rs:1516
+#: crates/desk-ui/src/commands.rs:1525
 msgid "New _Character Style from Selection…"
 msgstr "선택 영역으로 새 문자 스타일(_C)…"
 
-#: crates/desk-ui/src/commands.rs:1518
+#: crates/desk-ui/src/commands.rs:1527
 msgid "New _List Style from Selection…"
 msgstr "선택 영역으로 새 목록 스타일(_L)…"
 
-#: crates/desk-ui/src/commands.rs:1519
+#: crates/desk-ui/src/commands.rs:1528
 msgid "Re_define Style from Selection"
 msgstr "선택 영역으로 스타일 다시 정의(_D)"
 
-#: crates/desk-ui/src/commands.rs:1520
+#: crates/desk-ui/src/commands.rs:1529
 msgid "Re_vert to Defined Style"
 msgstr "정의된 스타일로 되돌리기(_V)"
 
-#: crates/desk-ui/src/commands.rs:1521
+#: crates/desk-ui/src/commands.rs:1530
 msgid "_Select All Uses"
 msgstr "사용된 곳 모두 선택(_S)"
 
-#: crates/desk-ui/src/commands.rs:1522
+#: crates/desk-ui/src/commands.rs:1531
 msgid "Re_place All Uses…"
 msgstr "사용된 곳 모두 바꾸기(_P)…"
 
-#: crates/desk-ui/src/commands.rs:1523
+#: crates/desk-ui/src/commands.rs:1532
 msgid "_Following Paragraph Style…"
 msgstr "다음 문단 스타일(_F)…"
 
-#: crates/desk-ui/src/commands.rs:1525
+#: crates/desk-ui/src/commands.rs:1534
 msgid "_Delete Style…"
 msgstr "스타일 삭제(_D)…"
 
-#: crates/desk-ui/src/commands.rs:1529
+#: crates/desk-ui/src/commands.rs:1538
 msgid "D_uplicate"
 msgstr "복제(_U)"
 
-#: crates/desk-ui/src/commands.rs:1532
+#: crates/desk-ui/src/commands.rs:1541
 msgid "_One Page"
 msgstr "한 페이지(_O)"
 
-#: crates/desk-ui/src/commands.rs:1533
+#: crates/desk-ui/src/commands.rs:1542
 msgid "_Two Pages"
 msgstr "두 페이지(_T)"
 
-#: crates/desk-ui/src/commands.rs:1534
+#: crates/desk-ui/src/commands.rs:1543
 msgid "Unite Shapes"
 msgstr "도형 합치기"
 
-#: crates/desk-ui/src/commands.rs:1535
+#: crates/desk-ui/src/commands.rs:1544
 msgid "Intersect Shapes"
 msgstr "도형 교차"
 
-#: crates/desk-ui/src/commands.rs:1536
+#: crates/desk-ui/src/commands.rs:1545
 msgid "Subtract Shapes"
 msgstr "도형 빼기"
 
-#: crates/desk-ui/src/commands.rs:1537
+#: crates/desk-ui/src/commands.rs:1546
 msgid "Exclude Shapes"
 msgstr "도형 제외"
 
-#: crates/desk-ui/src/commands.rs:1538
+#: crates/desk-ui/src/commands.rs:1547
 msgid "_Ignore Spelling"
 msgstr "맞춤법 무시(_I)"
 
-#: crates/desk-ui/src/commands.rs:1539
+#: crates/desk-ui/src/commands.rs:1548
 msgid "_Learn Spelling"
 msgstr "맞춤법 배우기(_L)"
 
-#: crates/desk-ui/src/commands.rs:1540
+#: crates/desk-ui/src/commands.rs:1549
 msgid "Never _Hyphenate"
 msgstr "하이픈 넣지 않기(_H)"
 
-#: crates/desk-ui/src/commands.rs:1541
+#: crates/desk-ui/src/commands.rs:1550
 msgid "Allow _Hyphenation"
 msgstr "하이픈 허용(_H)"
 
-#: crates/desk-ui/src/commands.rs:1542
+#: crates/desk-ui/src/commands.rs:1551
 msgid "Set Pass_word…"
 msgstr "암호 설정(_W)…"
 
-#: crates/desk-ui/src/commands.rs:1543
+#: crates/desk-ui/src/commands.rs:1552
 msgid "Change Pass_word…"
 msgstr "암호 변경(_W)…"
 
-#: crates/desk-ui/src/commands.rs:1544
+#: crates/desk-ui/src/commands.rs:1553
 msgid "Page _Templates…"
 msgstr "페이지 서식(_T)…"
 
-#: crates/desk-ui/src/commands.rs:1545
+#: crates/desk-ui/src/commands.rs:1554
 msgid "_Reapply Page Template"
 msgstr "페이지 서식 다시 적용(_R)"
 
-#: crates/desk-ui/src/commands.rs:1548
+#: crates/desk-ui/src/commands.rs:1557
 msgid "_Mail Merge…"
 msgstr "편지 병합(_M)…"
 
-#: crates/desk-ui/src/commands.rs:1553
+#: crates/desk-ui/src/commands.rs:1562
 msgid "_About {app}"
 msgstr "{app} 정보(_A)"
 
-#: crates/desk-ui/src/commands.rs:1556
+#: crates/desk-ui/src/commands.rs:1565
 msgid "_Zoom"
 msgstr "확대/축소(_Z)"
 
-#: crates/desk-ui/src/commands.rs:1558
+#: crates/desk-ui/src/commands.rs:1567
 msgid "_Align Objects"
 msgstr "개체 정렬(_A)"
 
-#: crates/desk-ui/src/commands.rs:1559
+#: crates/desk-ui/src/commands.rs:1568
 msgid "Mask with S_hape"
 msgstr "도형으로 마스크(_H)"
 
-#: crates/desk-ui/src/commands.rs:1560
+#: crates/desk-ui/src/commands.rs:1569
 msgid "_Author Color"
 msgstr "작성자 색상(_A)"
 
-#: crates/desk-ui/src/commands.rs:1561
+#: crates/desk-ui/src/commands.rs:1570
 msgid "Change _Markup"
 msgstr "변경 표시(_M)"
 
-#: crates/desk-ui/src/commands.rs:1563
+#: crates/desk-ui/src/commands.rs:1572
 msgid "S_hape"
 msgstr "도형(_H)"
 
-#: crates/desk-ui/src/commands.rs:1564
+#: crates/desk-ui/src/commands.rs:1573
 msgid "_Table of Contents"
 msgstr "목차(_T)"
 
-#: crates/desk-ui/src/commands.rs:1567
+#: crates/desk-ui/src/commands.rs:1576
 msgid "Previous or Next Place"
 msgstr "이전 또는 다음 위치"
 
-#: crates/desk-ui/src/commands.rs:1570
+#: crates/desk-ui/src/commands.rs:1579
 msgid "Navigate _By"
 msgstr "탐색 기준(_B)"
 
-#: crates/desk-ui/src/commands.rs:1571
+#: crates/desk-ui/src/commands.rs:1580
 #: crates/desk-ui/src/document_controls.rs:427
 msgid "Word Count"
 msgstr "단어 수"
 
-#: crates/desk-ui/src/commands.rs:1572
+#: crates/desk-ui/src/commands.rs:1581
 msgid "_Wrap"
 msgstr "감싸기(_W)"
 
-#: crates/desk-ui/src/commands.rs:1573
+#: crates/desk-ui/src/commands.rs:1582
 #: crates/desk-ui/src/document_controls.rs:157
 #: crates/desk-ui/src/format_pane.rs:117 crates/desk-ui/src/format_pane.rs:127
 #: crates/desk-ui/src/styles_drawer.rs:585 crates/desk-ui/src/undo_names.rs:148
 msgid "Paragraph Style"
 msgstr "문단 스타일"
 
-#: crates/desk-ui/src/commands.rs:1574
+#: crates/desk-ui/src/commands.rs:1583
 msgid "C_haracter Style"
 msgstr "문자 스타일(_H)"
 
-#: crates/desk-ui/src/commands.rs:1575
+#: crates/desk-ui/src/commands.rs:1584
 msgid "L_ist"
 msgstr "목록(_I)"
 
-#: crates/desk-ui/src/commands.rs:1576
+#: crates/desk-ui/src/commands.rs:1585
 msgid "_Line Spacing"
 msgstr "줄 간격(_L)"
 
-#: crates/desk-ui/src/commands.rs:1577
+#: crates/desk-ui/src/commands.rs:1586
 msgid "Col_umns"
 msgstr "단(_U)"
 
-#: crates/desk-ui/src/commands.rs:1578 crates/desk-ui/src/spelling_window.rs:55
+#: crates/desk-ui/src/commands.rs:1587 crates/desk-ui/src/spelling_window.rs:55
 msgid "Guesses"
 msgstr "추측"
 
-#: crates/desk-ui/src/commands.rs:1579
+#: crates/desk-ui/src/commands.rs:1588
 msgid "Number _Format"
 msgstr "숫자 형식(_F)"
 
-#: crates/desk-ui/src/commands.rs:1580
+#: crates/desk-ui/src/commands.rs:1589
 msgid "Date and Time _Format"
 msgstr "날짜 및 시간 형식(_F)"
 
-#: crates/desk-ui/src/commands.rs:1581
+#: crates/desk-ui/src/commands.rs:1590
 msgid "Change _Field"
 msgstr "필드 변경(_F)"
 
-#: crates/desk-ui/src/commands.rs:1582
+#: crates/desk-ui/src/commands.rs:1591
 msgid "_Sender Field"
 msgstr "보내는 사람 필드(_S)"
 
-#: crates/desk-ui/src/commands.rs:1583
+#: crates/desk-ui/src/commands.rs:1592
 msgid "_Mail Merge Field"
 msgstr "편지 병합 필드(_M)"
 
-#: crates/desk-ui/src/commands.rs:1584 crates/desk-ui/src/mail_merge.rs:255
+#: crates/desk-ui/src/commands.rs:1593 crates/desk-ui/src/mail_merge.rs:255
 #: crates/desk-ui/src/undo_names.rs:151
 msgid "Populate With"
 msgstr "채울 원본"
 
-#: crates/desk-ui/src/commands.rs:1585
+#: crates/desk-ui/src/commands.rs:1594
 msgid "_Shortcut"
 msgstr "바로 가기(_S)"
 
-#: crates/desk-ui/src/commands.rs:1733 crates/desk-ui/src/window.rs:5833
+#: crates/desk-ui/src/commands.rs:1742 crates/desk-ui/src/window.rs:5833
 #: crates/desk-ui/src/writing_tools.rs:85
 msgid "Pages"
 msgstr "페이지"
 
-#: crates/desk-ui/src/commands.rs:1734
+#: crates/desk-ui/src/commands.rs:1743
 msgid "Sheets and Tables"
 msgstr "시트 및 표"
 
-#: crates/desk-ui/src/commands.rs:1735
+#: crates/desk-ui/src/commands.rs:1744
 msgid "Slides"
 msgstr "슬라이드"
 
@@ -3589,7 +3593,7 @@ msgid "Highlight"
 msgstr "강조"
 
 #: crates/desk-ui/src/compact.rs:55 crates/desk-ui/src/preferences.rs:79
-#: crates/desk-ui/src/preferences.rs:1049
+#: crates/desk-ui/src/preferences.rs:1064
 msgid "pt"
 msgstr "pt"
 
@@ -3826,7 +3830,7 @@ msgid ","
 msgstr ","
 
 #: crates/desk-ui/src/document_controls.rs:136
-#: crates/desk-ui/src/preferences.rs:1606
+#: crates/desk-ui/src/preferences.rs:1621
 msgid "{n} word"
 msgid_plural "{n} words"
 msgstr[0] "{n}단어"
@@ -4006,7 +4010,7 @@ msgstr "그리기 도구"
 
 #: crates/desk-ui/src/drawing_bar.rs:97 crates/desk-ui/src/drawing_bar.rs:99
 #: crates/desk-ui/src/effects.rs:231 crates/desk-ui/src/effects.rs:241
-#: crates/desk-ui/src/fill_rows.rs:593 crates/desk-ui/src/preferences.rs:1169
+#: crates/desk-ui/src/fill_rows.rs:593 crates/desk-ui/src/preferences.rs:1184
 msgid "Color"
 msgstr "색상"
 
@@ -5313,7 +5317,7 @@ msgstr "모음"
 msgid "Typeface"
 msgstr "서체"
 
-#: crates/desk-ui/src/fonts.rs:446 crates/desk-ui/src/preferences.rs:1477
+#: crates/desk-ui/src/fonts.rs:446 crates/desk-ui/src/preferences.rs:1492
 #: crates/desk-ui/src/undo_names.rs:214
 msgid "Font Size"
 msgstr "글꼴 크기"
@@ -5472,8 +5476,8 @@ msgid "A web page, an email or a bookmark"
 msgstr "웹 페이지, 이메일 또는 책갈피"
 
 #: crates/desk-ui/src/format_pane.rs:326 crates/desk-ui/src/format_pane.rs:329
-#: crates/desk-ui/src/object_styles_pane.rs:155
-#: crates/desk-ui/src/object_styles_pane.rs:158
+#: crates/desk-ui/src/object_styles_pane.rs:173
+#: crates/desk-ui/src/object_styles_pane.rs:176
 msgid "New Style from Selection"
 msgstr "선택 항목으로 새 스타일 만들기"
 
@@ -5705,10 +5709,10 @@ msgid "Show"
 msgstr "표시"
 
 #: crates/desk-ui/src/gallery_pane.rs:268
-#: crates/desk-ui/src/preferences.rs:1656
-#: crates/desk-ui/src/preferences.rs:1660
-#: crates/desk-ui/src/preferences.rs:1720
-#: crates/desk-ui/src/preferences.rs:1724
+#: crates/desk-ui/src/preferences.rs:1671
+#: crates/desk-ui/src/preferences.rs:1675
+#: crates/desk-ui/src/preferences.rs:1735
+#: crates/desk-ui/src/preferences.rs:1739
 msgid "Remove"
 msgstr "제거"
 
@@ -7265,20 +7269,20 @@ msgstr "얇은 테두리"
 msgid "Photo"
 msgstr "사진"
 
-#: crates/desk-ui/src/object_styles_pane.rs:243
-#: crates/desk-ui/src/object_styles_pane.rs:247
+#: crates/desk-ui/src/object_styles_pane.rs:250
+#: crates/desk-ui/src/object_styles_pane.rs:254
 msgid "Style Commands"
 msgstr "스타일 명령"
 
-#: crates/desk-ui/src/object_styles_pane.rs:250
+#: crates/desk-ui/src/object_styles_pane.rs:257
 msgid "Object Styles"
 msgstr "개체 스타일"
 
-#: crates/desk-ui/src/object_styles_pane.rs:277
+#: crates/desk-ui/src/object_styles_pane.rs:284
 msgid "default"
 msgstr "기본값"
 
-#: crates/desk-ui/src/object_styles_pane.rs:280
+#: crates/desk-ui/src/object_styles_pane.rs:287
 msgid "No style"
 msgstr "스타일 없음"
 
@@ -7676,349 +7680,349 @@ msgstr "바로 열기"
 msgid "Never Open"
 msgstr "열지 않음"
 
-#: crates/desk-ui/src/preferences.rs:911
+#: crates/desk-ui/src/preferences.rs:922
 msgid "General"
 msgstr "일반"
 
-#: crates/desk-ui/src/preferences.rs:916
+#: crates/desk-ui/src/preferences.rs:927
 msgid "For New Documents"
 msgstr "새 문서"
 
-#: crates/desk-ui/src/preferences.rs:917
+#: crates/desk-ui/src/preferences.rs:928
 msgid "For New Spreadsheets"
 msgstr "새 스프레드시트"
 
-#: crates/desk-ui/src/preferences.rs:918
+#: crates/desk-ui/src/preferences.rs:929
 msgid "For New Presentations"
 msgstr "새 프레젠테이션"
 
-#: crates/desk-ui/src/preferences.rs:930
+#: crates/desk-ui/src/preferences.rs:941
 msgid "Editing"
 msgstr "편집"
 
-#: crates/desk-ui/src/preferences.rs:932
+#: crates/desk-ui/src/preferences.rs:943
 msgid "Show Size and Position When Moving Objects"
 msgstr "개체를 옮길 때 크기와 위치 표시"
 
-#: crates/desk-ui/src/preferences.rs:938
+#: crates/desk-ui/src/preferences.rs:949
 msgid "Curves Default to Bézier"
 msgstr "곡선을 기본적으로 베지에로"
 
-#: crates/desk-ui/src/preferences.rs:941
+#: crates/desk-ui/src/preferences.rs:956
 msgid "Show Word Count"
 msgstr "단어 수 표시"
 
-#: crates/desk-ui/src/preferences.rs:949
+#: crates/desk-ui/src/preferences.rs:964
 msgid "Use Header Names as Labels"
 msgstr "머리글 이름을 레이블로 사용"
 
-#: crates/desk-ui/src/preferences.rs:953
+#: crates/desk-ui/src/preferences.rs:968
 msgid "Show Suggestions When Editing Cells"
 msgstr "셀 편집 시 제안 표시"
 
-#: crates/desk-ui/src/preferences.rs:957
+#: crates/desk-ui/src/preferences.rs:972
 msgid "Show Slide Layouts When Adding a Slide"
 msgstr "슬라이드 추가 시 레이아웃 표시"
 
-#: crates/desk-ui/src/preferences.rs:961
+#: crates/desk-ui/src/preferences.rs:976
 msgid "Move Objects Aside as Tables Grow"
 msgstr "표가 커지면 개체 밀어내기"
 
-#: crates/desk-ui/src/preferences.rs:962
+#: crates/desk-ui/src/preferences.rs:977
 msgid "Rows and columns added to a table push the objects beside and under it"
 msgstr "표에 추가한 행과 열이 옆과 아래의 개체를 밀어냅니다"
 
-#: crates/desk-ui/src/preferences.rs:968
+#: crates/desk-ui/src/preferences.rs:983
 msgid "Optimize Movies and Sounds"
 msgstr "동영상 및 소리 최적화"
 
-#: crates/desk-ui/src/preferences.rs:969
+#: crates/desk-ui/src/preferences.rs:984
 msgid ""
 "Makes them smaller as they are inserted, as phones and tablets play them"
 msgstr "삽입할 때 휴대폰과 태블릿이 재생하는 형식으로 더 작게 만듭니다"
 
-#: crates/desk-ui/src/preferences.rs:977 crates/desk-ui/src/window.rs:4466
+#: crates/desk-ui/src/preferences.rs:992 crates/desk-ui/src/window.rs:4466
 msgid "View"
 msgstr "보기"
 
-#: crates/desk-ui/src/preferences.rs:981
+#: crates/desk-ui/src/preferences.rs:996
 msgid "Invisibles"
 msgstr "숨은 문자"
 
-#: crates/desk-ui/src/preferences.rs:989
+#: crates/desk-ui/src/preferences.rs:1004
 msgid "Open New Documents in Screen View"
 msgstr "새 문서를 화면 보기로 열기"
 
-#: crates/desk-ui/src/preferences.rs:990
+#: crates/desk-ui/src/preferences.rs:1005
 msgid "The text flows to the width of the window, without pages"
 msgstr "텍스트가 페이지 없이 창 너비에 맞게 흐릅니다"
 
-#: crates/desk-ui/src/preferences.rs:996
+#: crates/desk-ui/src/preferences.rs:1011
 msgid "Show Document Warnings"
 msgstr "문서 경고 표시"
 
-#: crates/desk-ui/src/preferences.rs:997
+#: crates/desk-ui/src/preferences.rs:1012
 msgid "When a document opens with problems"
 msgstr "문서를 열 때 문제가 있으면"
 
-#: crates/desk-ui/src/preferences.rs:1003
+#: crates/desk-ui/src/preferences.rs:1018
 msgid "Include Preview in Document"
 msgstr "문서에 미리 보기 포함"
 
-#: crates/desk-ui/src/preferences.rs:1004
+#: crates/desk-ui/src/preferences.rs:1019
 msgid "A picture of the first page, which file managers show"
 msgstr "파일 관리자가 보여 주는 첫 페이지 그림"
 
-#: crates/desk-ui/src/preferences.rs:1032
+#: crates/desk-ui/src/preferences.rs:1047
 msgid "Default Zoom"
 msgstr "기본 확대 비율"
 
-#: crates/desk-ui/src/preferences.rs:1051
+#: crates/desk-ui/src/preferences.rs:1066
 msgid "Text Size"
 msgstr "텍스트 크기"
 
-#: crates/desk-ui/src/preferences.rs:1081
+#: crates/desk-ui/src/preferences.rs:1096
 msgid "Slideshow"
 msgstr "슬라이드 쇼"
 
-#: crates/desk-ui/src/preferences.rs:1085
+#: crates/desk-ui/src/preferences.rs:1100
 msgid "Playing"
 msgstr "재생"
 
-#: crates/desk-ui/src/preferences.rs:1086
+#: crates/desk-ui/src/preferences.rs:1101
 msgid "Scale Slideshow to Fit the Display"
 msgstr "슬라이드 쇼를 화면에 맞춤"
 
-#: crates/desk-ui/src/preferences.rs:1087
+#: crates/desk-ui/src/preferences.rs:1102
 msgid "Play Movies and Sounds Across Slides"
 msgstr "여러 슬라이드에 걸쳐 동영상 및 소리 재생"
 
-#: crates/desk-ui/src/preferences.rs:1089
+#: crates/desk-ui/src/preferences.rs:1104
 msgid "Show the Pointer Only on a Link or a Movie"
 msgstr "링크나 동영상 위에서만 포인터 표시"
 
-#: crates/desk-ui/src/preferences.rs:1093
+#: crates/desk-ui/src/preferences.rs:1108
 msgid "Pointer"
 msgstr "포인터"
 
-#: crates/desk-ui/src/preferences.rs:1094
+#: crates/desk-ui/src/preferences.rs:1109
 msgid "Always Show"
 msgstr "항상 표시"
 
-#: crates/desk-ui/src/preferences.rs:1094
+#: crates/desk-ui/src/preferences.rs:1109
 msgid "Hide When Idle"
 msgstr "동작이 없으면 숨기기"
 
-#: crates/desk-ui/src/preferences.rs:1098
+#: crates/desk-ui/src/preferences.rs:1113
 msgid "Exiting"
 msgstr "종료"
 
-#: crates/desk-ui/src/preferences.rs:1099
+#: crates/desk-ui/src/preferences.rs:1114
 msgid "Require a Password to Exit"
 msgstr "종료할 때 암호 요구"
 
-#: crates/desk-ui/src/preferences.rs:1100
+#: crates/desk-ui/src/preferences.rs:1115
 msgid "Exit After the Last Slide"
 msgstr "마지막 슬라이드 다음에 종료"
 
-#: crates/desk-ui/src/preferences.rs:1102
+#: crates/desk-ui/src/preferences.rs:1117
 msgid "Presenter Display"
 msgstr "발표자 화면"
 
-#: crates/desk-ui/src/preferences.rs:1104
+#: crates/desk-ui/src/preferences.rs:1119
 msgid "Show On"
 msgstr "표시할 화면"
 
-#: crates/desk-ui/src/preferences.rs:1105
+#: crates/desk-ui/src/preferences.rs:1120
 msgid "Second Display"
 msgstr "두 번째 화면"
 
-#: crates/desk-ui/src/preferences.rs:1105
+#: crates/desk-ui/src/preferences.rs:1120
 msgid "This Display"
 msgstr "이 화면"
 
-#: crates/desk-ui/src/preferences.rs:1108
+#: crates/desk-ui/src/preferences.rs:1123
 msgid "Show the Presenter Notes"
 msgstr "발표자 노트 표시"
 
-#: crates/desk-ui/src/preferences.rs:1117
+#: crates/desk-ui/src/preferences.rs:1132
 msgid "Rulers"
 msgstr "눈금자"
 
-#: crates/desk-ui/src/preferences.rs:1122
+#: crates/desk-ui/src/preferences.rs:1137
 msgid "Ruler Units"
 msgstr "눈금자 단위"
 
-#: crates/desk-ui/src/preferences.rs:1144
+#: crates/desk-ui/src/preferences.rs:1159
 msgid "Units"
 msgstr "단위"
 
-#: crates/desk-ui/src/preferences.rs:1147
+#: crates/desk-ui/src/preferences.rs:1162
 msgid "Show Units as Percentage"
 msgstr "단위를 백분율로 표시"
 
-#: crates/desk-ui/src/preferences.rs:1153
+#: crates/desk-ui/src/preferences.rs:1168
 msgid "Place Origin at Center of Ruler"
 msgstr "눈금자 가운데에 원점 놓기"
 
-#: crates/desk-ui/src/preferences.rs:1160
+#: crates/desk-ui/src/preferences.rs:1175
 msgid "Show Vertical Ruler"
 msgstr "세로 눈금자 표시"
 
-#: crates/desk-ui/src/preferences.rs:1167
+#: crates/desk-ui/src/preferences.rs:1182
 msgid "Alignment Guides"
 msgstr "맞춤 안내선"
 
-#: crates/desk-ui/src/preferences.rs:1176
+#: crates/desk-ui/src/preferences.rs:1191
 msgid "Page Template Guides"
 msgstr "페이지 서식 안내선"
 
-#: crates/desk-ui/src/preferences.rs:1183
+#: crates/desk-ui/src/preferences.rs:1198
 msgid "Show Guides at Object Center"
 msgstr "개체 중심에 안내선 표시"
 
-#: crates/desk-ui/src/preferences.rs:1189
+#: crates/desk-ui/src/preferences.rs:1204
 msgid "Show Guides at Object Edges"
 msgstr "개체 가장자리에 안내선 표시"
 
-#: crates/desk-ui/src/preferences.rs:1195
+#: crates/desk-ui/src/preferences.rs:1210
 msgid "Show Guides for Relative Sizing"
 msgstr "상대 크기 안내선 표시"
 
-#: crates/desk-ui/src/preferences.rs:1201
+#: crates/desk-ui/src/preferences.rs:1216
 msgid "Show Guides for Relative Spacing"
 msgstr "상대 간격 안내선 표시"
 
-#: crates/desk-ui/src/preferences.rs:1217
+#: crates/desk-ui/src/preferences.rs:1232
 msgid "Auto-Correction"
 msgstr "자동 고침"
 
-#: crates/desk-ui/src/preferences.rs:1221
+#: crates/desk-ui/src/preferences.rs:1236
 msgid "Spelling"
 msgstr "맞춤법"
 
-#: crates/desk-ui/src/preferences.rs:1223
+#: crates/desk-ui/src/preferences.rs:1238
 msgid "Correct Spelling Automatically"
 msgstr "맞춤법 자동 수정"
 
-#: crates/desk-ui/src/preferences.rs:1229
+#: crates/desk-ui/src/preferences.rs:1244
 msgid "Capitalize Words Automatically"
 msgstr "자동으로 대문자 사용"
 
-#: crates/desk-ui/src/preferences.rs:1236
+#: crates/desk-ui/src/preferences.rs:1251
 msgid "Formatting"
 msgstr "서식 지정"
 
-#: crates/desk-ui/src/preferences.rs:1238
+#: crates/desk-ui/src/preferences.rs:1253
 msgid "Use Smart Quotes and Dashes"
 msgstr "스마트 따옴표 및 대시 사용"
 
-#: crates/desk-ui/src/preferences.rs:1244
+#: crates/desk-ui/src/preferences.rs:1259
 msgid "Double Quotes"
 msgstr "큰따옴표"
 
-#: crates/desk-ui/src/preferences.rs:1250
+#: crates/desk-ui/src/preferences.rs:1265
 msgid "Single Quotes"
 msgstr "작은따옴표"
 
-#: crates/desk-ui/src/preferences.rs:1256
+#: crates/desk-ui/src/preferences.rs:1271
 msgid "Automatically Detect Lists"
 msgstr "목록 자동 인식"
 
-#: crates/desk-ui/src/preferences.rs:1262
+#: crates/desk-ui/src/preferences.rs:1277
 msgid "Make Links of Web Pages and Emails"
 msgstr "웹 페이지와 이메일을 링크로 만들기"
 
-#: crates/desk-ui/src/preferences.rs:1268
+#: crates/desk-ui/src/preferences.rs:1283
 msgid "Make Links of Phone Numbers"
 msgstr "전화번호를 링크로 만들기"
 
-#: crates/desk-ui/src/preferences.rs:1269
+#: crates/desk-ui/src/preferences.rs:1284
 msgid "Apply Link Style"
 msgstr "링크 스타일 적용"
 
-#: crates/desk-ui/src/preferences.rs:1271
+#: crates/desk-ui/src/preferences.rs:1286
 msgid "Superscript Numerical Suffixes"
 msgstr "서수 접미사를 위 첨자로"
 
-#: crates/desk-ui/src/preferences.rs:1277
+#: crates/desk-ui/src/preferences.rs:1292
 msgid "Format Fractions Automatically"
 msgstr "분수 자동 서식"
 
-#: crates/desk-ui/src/preferences.rs:1278
+#: crates/desk-ui/src/preferences.rs:1293
 msgid "1/2 becomes ½, where there is such a character"
 msgstr "해당 문자가 있으면 1/2이 ½이 됩니다"
 
-#: crates/desk-ui/src/preferences.rs:1283
+#: crates/desk-ui/src/preferences.rs:1298
 msgid "Replacement"
 msgstr "바꿀 내용"
 
-#: crates/desk-ui/src/preferences.rs:1285
+#: crates/desk-ui/src/preferences.rs:1300
 msgid "Symbol and Text Substitution"
 msgstr "기호 및 텍스트 대치"
 
-#: crates/desk-ui/src/preferences.rs:1310 crates/desk-ui/src/properties.rs:101
+#: crates/desk-ui/src/preferences.rs:1325 crates/desk-ui/src/properties.rs:101
 msgid "Author"
 msgstr "작성자"
 
-#: crates/desk-ui/src/preferences.rs:1332
+#: crates/desk-ui/src/preferences.rs:1347
 msgid "Comments and Changes"
 msgstr "메모 및 변경 내용"
 
-#: crates/desk-ui/src/preferences.rs:1349
+#: crates/desk-ui/src/preferences.rs:1364
 msgid "When Creating One"
 msgstr "새로 만들 때"
 
-#: crates/desk-ui/src/preferences.rs:1351 crates/desk-ui/src/templates.rs:189
+#: crates/desk-ui/src/preferences.rs:1366 crates/desk-ui/src/templates.rs:189
 msgid "Show the Template Chooser"
 msgstr "서식 파일 선택기 표시"
 
-#: crates/desk-ui/src/preferences.rs:1352
+#: crates/desk-ui/src/preferences.rs:1367
 msgid "Use a Template"
 msgstr "서식 파일 선택"
 
-#: crates/desk-ui/src/preferences.rs:1357
-#: crates/desk-ui/src/preferences.rs:1396
+#: crates/desk-ui/src/preferences.rs:1372
+#: crates/desk-ui/src/preferences.rs:1411
 msgid "Template"
 msgstr "서식 파일"
 
-#: crates/desk-ui/src/preferences.rs:1450
+#: crates/desk-ui/src/preferences.rs:1465
 msgid "Default Font"
 msgstr "기본 글꼴"
 
-#: crates/desk-ui/src/preferences.rs:1451
+#: crates/desk-ui/src/preferences.rs:1466
 msgid "Of new documents from the Blank templates"
 msgstr "빈 서식 파일로 만든 새 문서의 경우"
 
-#: crates/desk-ui/src/preferences.rs:1496
+#: crates/desk-ui/src/preferences.rs:1511
 msgid "Choose at the First Link"
 msgstr "처음 링크를 열 때 선택"
 
-#: crates/desk-ui/src/preferences.rs:1499
+#: crates/desk-ui/src/preferences.rs:1514
 msgid "Links to the Web"
 msgstr "웹 링크"
 
-#: crates/desk-ui/src/preferences.rs:1501
+#: crates/desk-ui/src/preferences.rs:1516
 msgid ""
 "What a click on a link of a document does. Links to other documents always "
 "open"
 msgstr "문서의 링크를 눌렀을 때 하는 일. 다른 문서로 가는 링크는 항상 열립니다"
 
-#: crates/desk-ui/src/preferences.rs:1555
-#: crates/desk-ui/src/preferences.rs:1580
+#: crates/desk-ui/src/preferences.rs:1570
+#: crates/desk-ui/src/preferences.rs:1595
 msgid "Replacements"
 msgstr "바꿀 내용 목록"
 
-#: crates/desk-ui/src/preferences.rs:1598
-#: crates/desk-ui/src/preferences.rs:1618
+#: crates/desk-ui/src/preferences.rs:1613
+#: crates/desk-ui/src/preferences.rs:1633
 msgid "Ignored Words"
 msgstr "무시한 단어"
 
-#: crates/desk-ui/src/preferences.rs:1671
+#: crates/desk-ui/src/preferences.rs:1686
 msgid "Add a Word"
 msgstr "단어 추가"
 
-#: crates/desk-ui/src/preferences.rs:1739
+#: crates/desk-ui/src/preferences.rs:1754
 msgid "Add: text, a space and its replacement"
 msgstr "추가: 텍스트, 공백, 바꿀 내용"
 

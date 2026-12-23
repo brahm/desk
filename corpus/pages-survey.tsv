@@ -179,7 +179,7 @@ PS-0150	Insert	Line > Line with Two Arrowheads	-	In	OBJ-08 W115	Insert > Line > 
 PS-0151	Insert	Line > Straight Connection Line	-	In	OBJ-31 W115	Insert > Line and Insert > Shape > Straight Connection Line	same	test	-	B-124-shapes-and-lines AC-1
 PS-0152	Insert	Line > Curved Connection Line	-	In	OBJ-31 W115	Insert > Line and Insert > Shape > Curved Connection Line	same	test	-	B-124-shapes-and-lines AC-1
 PS-0153	Insert	Line > Right Angle Connection Line	-	In	OBJ-31 W115	Insert > Line and Insert > Shape > Corner Connection Line	same	test	-	B-124-shapes-and-lines AC-1; named as the button Corner of the Arrange tab
-PS-0154	Insert	Line > Draw with Pen	Option-Shift-Cmd-P	In	OBJ-09 W113	Insert > Shape > Pen	differs	screen	B-124	No key in Desk
+PS-0154	Insert	Line > Draw with Pen	Option-Shift-Cmd-P	In	OBJ-09 W113	Insert > Line > Pen, Ctrl+Shift+Alt+P	same	test	-	B-124-shapes-and-lines AC-37
 PS-0155	Insert	Highlight	Shift-Cmd-H	In	PXV-19 W059	Insert > Highlight (Shift+Ctrl+H)	same	test	-	-
 PS-0156	Insert	Comment	Shift-Cmd-K	In	REV-08 W149	Insert > Comment (Shift+Ctrl+K); Comment button	same	test	-	-
 PS-0157	Insert	Bookmark	Option-Cmd-B	In	EST-26 W101	Insert > Bookmark	differs	screen	B-127	No key in Desk
@@ -622,7 +622,7 @@ PS-0593	Settings > General	Use My Card from Contacts to fill in sender informati
 PS-0594	Settings > General	Default Zoom menu	-	In	INT-07	Rulers > Default Zoom: 25% to 400% in nine steps	same	screen	-	Seen on screen (z3-prefs): the nine levels are those of Pages, read on the Mac on 16 December; Automatic has its own row
 PS-0595	Settings > General	Default Font: set the font and size for new Basic documents	-	In	PXV-03	Editing > Default Font	same	test	-	-
 PS-0596	Settings > General	Screen View: always create Basic documents in Screen View	-	In	PXV-01	Window > Open New Documents in Screen View	same	test	-	-
-PS-0597	Settings > General	Editing: curves default to Bézier	-	In	OBJ-09 OBJ-10	-	absent	screen	B-124	-
+PS-0597	Settings > General	Editing: curves default to Bézier	-	In	OBJ-09 OBJ-10	Preferences > General > Curves Default to Bézier	same	test	-	B-124-shapes-and-lines AC-37, AC-40
 PS-0598	Settings > General	Editing: show suggestions when editing table cells	-	In	TAB-16	Table tab > Suggest Values of the Column, for each table	moved	presence	B-133	-
 PS-0599	Settings > General	Invisibles: color	-	In	INT-10	Window > Invisibles Color	same	test	-	The note of W044 still says this color does not exist
 PS-0600	Settings > General	Adding Media: paste YouTube and Vimeo links as web videos	-	Out	-	-	out	rule	-	Web video is an online service (D-004)
@@ -951,7 +951,7 @@ PS-0922	Keys: Objects	Choose an object to insert	Shift-Cmd-V	In	OBJ-02	Ctrl+Alt+
 PS-0923	Keys: Objects	Define the text as a placeholder	Ctrl-Option-Cmd-T	In	INT-04	Arrange tab > Placeholder	differs	code	B-124	No key; the command is a menu of the Arrange tab
 PS-0924	Keys: Objects	Define the image or the movie as a media placeholder	Ctrl-Option-Cmd-I	In	OBJ-03	Arrange tab > Placeholder > Media	differs	code	B-124	No key
 PS-0925	Keys: Editable shapes	Make the shape editable	double click the border of the shape	In	OBJ-10	double click the border of the shape	same	test	-	B-124-shapes-and-lines AC-30
-PS-0926	Keys: Editable shapes	Draw with the Pen	Option-Shift-Cmd-P	In	OBJ-09	Insert > Shape > Pen	differs	code	B-124	No key
+PS-0926	Keys: Editable shapes	Draw with the Pen	Option-Shift-Cmd-P	In	OBJ-09	Insert > Line > Pen, Ctrl+Shift+Alt+P	same	test	-	B-124-shapes-and-lines AC-37
 PS-0927	Keys: Editable shapes	Move a point	drag the point	In	OBJ-10	drag the point	same	test	-	Read in the code (editing/points.rs)
 PS-0928	Keys: Editable shapes	Delete a point	click the point and Delete	In	OBJ-10	click the point and Delete	same	test	-	Read in the code
 PS-0929	Keys: Editable shapes	Add a corner point	Cmd-drag the midpoint of a segment	In	OBJ-10	Ctrl-drag the small point in the middle of a line	same	test	-	B-124-shapes-and-lines AC-32

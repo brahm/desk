@@ -28,7 +28,7 @@ TIMEOUT = 20
 
 # The rows every app has, by page; those that show off come after a "-".
 GENERAL = [
-    "Show Size and Position When Moving Objects", "-Curves Default to Bézier",
+    "Show Size and Position When Moving Objects", "Curves Default to Bézier",
     "Optimize Movies and Sounds", "Author", "Text Size", "Default Zoom",
     "Show Document Warnings", "Links to the Web", "Include Preview in Document",
 ]

@@ -159,10 +159,25 @@ The points of a shape:
   move the selected points by one point, or by ten with Shift, and Delete
   removes them. After Undo, no point is selected when the shape has others.
 
+The pen:
+
+- AC-37. Pen, or Ctrl+Shift+Alt+P, draws point by point. A click adds a sharp
+  point, and a drag a curve: a smooth point, or with Curves Default to
+  Bézier a Bézier point whose handle follows the pointer (D-129). Delete
+  takes the last point back.
+- AC-38. A click on the first point closes the shape, which gets the blue
+  fill. A double click, Return and Esc leave it open, with its line alone.
+  One point makes no shape.
+- AC-39. With an open shape selected, the pen shows its ends. A click on one
+  goes on from there, in the same shape. A click on the other end closes it,
+  and Delete stops at the points it had.
+- AC-40. Curves Default to Bézier also decides what the small point in the
+  middle of a line adds, and what a double click makes of a sharp point.
+
 ## Out of this item
 
-- The rest of part 5 comes in the next pull requests: the pen and the
-  balloon.
+- The rest of part 5 comes in the next pull requests: the balloon, the
+  curved shadow and the menu of a drawing.
 - What Pages does with a point where D-128 chose is read with B-283.
 - A line with corners has three pieces. It does not go around the objects
   that it joins, or around others in its way. Whether iWork does is read

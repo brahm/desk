@@ -46,11 +46,11 @@ enum Hold {
 
 /// A shape whose points show.
 #[derive(Clone, Debug)]
-struct Edited {
-    page: usize,
+pub(super) struct Edited {
+    pub(super) page: usize,
     /// The shape as it is placed, whose frame its points are measured in.
     placed: PlacedObject,
-    parts: Vec<Part>,
+    pub(super) parts: Vec<Part>,
 }
 
 /// A drag of points.
@@ -298,22 +298,33 @@ impl Edited {
 impl TextEditor {
     /// The shapes whose points are edited, with their points.
     fn edited_shapes(&self) -> Vec<Edited> {
+        let ids = {
+            let state = self.state.borrow();
+            let edit = state.points_edit.as_ref();
+            edit.map(|e| e.ids.clone()).unwrap_or_default()
+        };
+        self.drawn_shapes(&ids)
+    }
+
+    /// Those of some objects that are drawn through points, as they are
+    /// placed, with their points.
+    pub(super) fn drawn_shapes(&self, ids: &[NodeId]) -> Vec<Edited> {
         let state = self.state.borrow();
-        let ids = state.points_edit.iter().flat_map(|e| &e.ids);
-        ids.filter_map(|&id| {
-            let (page, placed) = find(&state.layout, id)?;
-            let ObjectKind::Shape(shape) = &placed.object.kind else {
-                return None;
-            };
-            let (w, h) = (f64::from(placed.width), f64::from(placed.height));
-            let parts = paths::parts_of(shape, w, h)?;
-            Some(Edited {
-                page,
-                placed: placed.into_owned(),
-                parts,
+        ids.iter()
+            .filter_map(|&id| {
+                let (page, placed) = find(&state.layout, id)?;
+                let ObjectKind::Shape(shape) = &placed.object.kind else {
+                    return None;
+                };
+                let (w, h) = (f64::from(placed.width), f64::from(placed.height));
+                let parts = paths::parts_of(shape, w, h)?;
+                Some(Edited {
+                    page,
+                    placed: placed.into_owned(),
+                    parts,
+                })
             })
-        })
-        .collect()
+            .collect()
     }
 
     fn selected_points(&self) -> Vec<Spot> {
@@ -490,7 +501,7 @@ impl TextEditor {
 
     /// Puts shapes in the place of what they were, as a step of the
     /// history, or as part of the last when `continuing`.
-    fn replace_shapes(&self, name: &str, shapes: Vec<Object>, continuing: bool) {
+    pub(super) fn replace_shapes(&self, name: &str, shapes: Vec<Object>, continuing: bool) {
         let selection = self.selection();
         let depth = self.state.borrow().editor.recorded();
         let edits = |edit: &mut desk_model::Edit| {
@@ -612,7 +623,7 @@ impl TextEditor {
                     } else if modifiers.contains(gdk::ModifierType::ALT_MASK) {
                         Kind::Bezier
                     } else {
-                        Kind::Smooth
+                        Kind::curve()
                     };
                     return Some(Held::Hold(Hold::New(spot(shape, place), kind)));
                 }
@@ -676,10 +687,10 @@ impl TextEditor {
                     let point = self.edited_shapes().iter().find_map(point).flatten();
                     let sharp = point.is_some_and(|p| p.kind() == Kind::Sharp);
                     self.select_points(vec![spot]);
-                    self.change_points(if sharp {
-                        PointChange::Smooth
-                    } else {
-                        PointChange::Sharp
+                    self.change_points(match (sharp, Kind::curve()) {
+                        (false, _) => PointChange::Sharp,
+                        (true, Kind::Bezier) => PointChange::Bezier,
+                        (true, _) => PointChange::Smooth,
                     });
                     return true;
                 }
@@ -923,12 +934,37 @@ enum Held {
 }
 
 impl Edited {
-    fn id(&self) -> NodeId {
+    pub(super) fn id(&self) -> NodeId {
         self.placed.object.id
     }
 
+    /// Whether it can change.
+    pub(super) fn locked(&self) -> bool {
+        self.placed.object.locked
+    }
+
+    /// The points of a part, on the page.
+    pub(super) fn part_on_page(&self, part: usize) -> Option<Part> {
+        let part = self.parts.get(part)?;
+        let on_page = |p: &Point| p.moved(|at| to_page(&self.placed, at));
+        Some(Part {
+            points: part.points.iter().map(on_page).collect(),
+            closed: part.closed,
+        })
+    }
+
+    /// Puts a part measured on the page in the place of one of its own.
+    pub(super) fn set_part_from_page(&mut self, part: usize, on_page: &Part) {
+        let in_frame = |p: &Point| p.moved(|at| to_frame(&self.placed, at));
+        let points = on_page.points.iter().map(in_frame).collect();
+        self.parts[part] = Part {
+            points,
+            closed: on_page.closed,
+        };
+    }
+
     /// The object with the points as they are here.
-    fn object(&self, object: &Object) -> Object {
+    pub(super) fn object(&self, object: &Object) -> Object {
         let mut changed = paths::with_parts(object, &self.parts);
         super::objects::refresh_contour(&mut changed, object);
         changed
@@ -1072,6 +1108,19 @@ mod tests {
                 editor.undo();
                 assert_eq!(editor.document().objects(), was.objects());
             }
+            // The preferences can make its curves Bézier points (B-238).
+            let bezier = |p: &mut crate::preferences::Preferences| {
+                p.curves_default_to_bezier = true;
+            };
+            crate::preferences::with_changed(bezier, || {
+                drag((0.5, 0.0), (0.5, -0.4), none);
+                assert_eq!(kinds()[1], Kind::Bezier);
+                editor.undo();
+                let (x, y) = area(0.0, 0.0);
+                assert!(editor.press_points(2, x, y, none));
+                assert_eq!(kinds()[0], Kind::Bezier);
+                editor.undo();
+            });
             // A double click turns a corner into a curve, and back.
             let (x, y) = area(0.0, 0.0);
             assert_eq!(editor.points_pointer(x, y), Some("move"));

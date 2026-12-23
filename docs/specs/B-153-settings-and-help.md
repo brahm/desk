@@ -72,8 +72,6 @@ The Preferences dialog:
     Automatically after Superscript Numerical Suffixes.
 - AC-7. A row of the mockup whose function Desk does not have yet shows
   off, and cites its backlog row in the code. Each such row has a phase:
-  - Curves Default to Bézier and the two guides of relative size and
-    spacing: C2.
   - Make Links of Phone Numbers and Apply Link Style: C3.
   - Use Header Names as Labels and Show Suggestions When Editing Cells:
     C4.

@@ -1001,6 +1001,16 @@ pub const SHARED: &[Command] = &[
     )
     .label(n_("_Equation…"))
     .when(When::Equation),
+    // Insert > Line > Draw with Pen of iWork 16.0, Option-Shift-Command-P.
+    Command::run(
+        "win.draw-with-pen",
+        n_("Draw with the pen"),
+        &["<Control><Shift><Alt>p"],
+        Objects,
+        Nothing,
+    )
+    .label(n_("Pe_n"))
+    .iwork(n_("Draw with Pen")),
     // Mask of Pages masks with a rectangle (OBJ-04).
     Command::run(
         "win.mask-with-shape('rectangle')",
@@ -1301,7 +1311,6 @@ pub const SHARED: &[Command] = &[
         .iwork(n_("Add Link…"))
         .when(When::Text),
     Command::menu("win.add-linked-text-box", n_("Add _Linked Text Box")).needs(Words),
-    Command::menu("win.draw-with-pen", n_("Pe_n")).iwork(n_("Draw with Pen")),
     Command::menu("win.insert-connection", n_("S_traight Connection Line")),
     Command::menu(
         "win.insert-curved-connection",

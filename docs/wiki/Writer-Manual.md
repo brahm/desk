@@ -336,10 +336,12 @@ Objects either float on the page, where you drag them and the text wraps around 
 
 ### Shapes
 
-*Shape* in the header bar opens the library of shapes, with more than a thousand drawings in sixteen categories and a search that finds them by name. The shapes you used last come first, in *Suggestions*. Shapes you save go to *My Shapes*, at the end. From the same place, *Pen* draws your own shape point by point, *Drawing* draws freehand, and *Connection Line* joins two objects with a line that follows them.
+*Shape* in the header bar opens the library of shapes, with more than a thousand drawings in sixteen categories and a search that finds them by name. The shapes you used last come first, in *Suggestions*. Shapes you save go to *My Shapes*, at the end. From the same place, *Pen* (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>P</kbd>) draws your own shape point by point, *Drawing* draws freehand, and *Connection Line* joins two objects with a line that follows them.
 
 [<img src="clips/en/writer/shape.webp" width="640" alt="A star from the library, dragged into the text, which wraps around it, and given another style." />](clips/en/writer/shape.mp4)  
 *A star from the library, dragged into the text, which wraps around it, and given another style.*
+
+With the pen, each click adds a corner, and a drag makes a curve. A click on the first point closes the shape, <kbd>Esc</kbd> leaves it open, and <kbd>Delete</kbd> takes the last point back. To go on with an open shape, select it, choose *Pen* and click one of its ends. *Curves Default to Bézier*, in *Preferences*, gives the curves handles that you drag.
 
 Double-click a shape to type text in it. Double-click its border, or choose *Make Editable*, to edit its points: drag a point to move it, double-click it to change between a corner and a curve, and drag the small point in the middle of a line to add one. The context menu of a point splits, joins and closes the path. Several shapes can be combined with *Unite*, *Intersect*, *Subtract* and *Exclude*. The *Style* tab sets the fill (colour, gradient or picture), the stroke, including the artistic lines of Pages, the shadow, the reflection and the opacity.
 
@@ -512,6 +514,7 @@ The keys of the most common tasks. Desk Writer follows the shortcuts of GNOME wh
 | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd>                                        | Add a comment                              |
 | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>H</kbd>                                        | Highlight                                  |
 | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>P</kbd>                                          | Choose an image, movie or sound            |
+| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>P</kbd>                         | Draw with the pen                          |
 | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>E</kbd>                                          | Insert an equation                         |
 | <kbd>Ctrl</kbd>+<kbd>.</kbd>                                                             | Emoji and special characters               |
 | <kbd>Shift</kbd>+<kbd>Enter</kbd>                                                        | Line break                                 |

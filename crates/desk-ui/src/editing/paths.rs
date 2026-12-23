@@ -32,6 +32,18 @@ pub(super) enum Kind {
     Bezier,
 }
 
+impl Kind {
+    /// The kind of a curve that is drawn, by Curves Default to Bézier of
+    /// the preferences (B-238).
+    pub(super) fn curve() -> Self {
+        if crate::preferences::get().curves_default_to_bezier {
+            Self::Bezier
+        } else {
+            Self::Smooth
+        }
+    }
+}
+
 /// A point, with the handles of its curves.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub(crate) struct Point {
@@ -42,12 +54,22 @@ pub(crate) struct Point {
 }
 
 impl Point {
-    fn sharp(at: Xy) -> Self {
+    pub(super) fn sharp(at: Xy) -> Self {
         Self {
             at,
             before: None,
             after: None,
             smooth: false,
+        }
+    }
+
+    /// A Bézier point whose handle out of it is `after`, and the one into
+    /// it is on the opposite side.
+    pub(super) fn bezier(at: Xy, after: Xy) -> Self {
+        Self {
+            before: Some(minus(at, minus(after, at))),
+            after: Some(after),
+            ..Self::sharp(at)
         }
     }
 
@@ -82,7 +104,7 @@ impl Point {
 }
 
 /// The points of a part of a shape.
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, Default, PartialEq)]
 pub(crate) struct Part {
     pub points: Vec<Point>,
     pub closed: bool,
@@ -223,7 +245,7 @@ impl Part {
     }
 
     /// Puts the handles of the smooth points where the others say.
-    fn settle(&mut self) {
+    pub(super) fn settle(&mut self) {
         for i in 0..self.points.len() {
             if self.points[i].smooth {
                 let (before, after) = self.smooth_handles(i);
@@ -250,7 +272,8 @@ impl Part {
         }
     }
 
-    fn reverse(&mut self) {
+    /// Turns the part around, to be drawn from its last point.
+    pub(super) fn reverse(&mut self) {
         self.points.reverse();
         for p in &mut self.points {
             *p = p.reversed();
