@@ -2710,13 +2710,15 @@ def artistic_line(work):
         check("a shape drawn with a line of chalk is saved (B-044)", True)
         choose_ready(app, "Ready Strokes", "Round Dots")
         choose_ready(app, "Ready Shadows", "Contact Shadow")
+        choose_ready(app, "Ready Fills", "Linen")
         press("ctrl+s")
         wait_for(
-            "the saved dots and shadow",
+            "the saved dots, shadow and texture",
             lambda: saved_content(letter, r'desk:stroke-style="round-dots"')
-            and saved_content(letter, r'desk:shadow-kind="contact"'),
+            and saved_content(letter, r'desk:shadow-kind="contact"')
+            and saved_content(letter, r'draw:fill="bitmap"[^>]*style:repeat="repeat"'),
         )
-        check("a ready line and a ready shadow are saved (OBJ-35, OBJ-37)", True)
+        check("a ready line, shadow and fill are saved (OBJ-35, OBJ-37, OBJ-42)", True)
     finally:
         writer.terminate()
         writer.wait(timeout=10)

@@ -63,12 +63,21 @@ The ready choices, in a button beside the row that they set:
   undo, keeps the color, and takes a picture frame off (D-122).
 - AC-12. Beside the Shadow of every object, Ready Shadows has six shadows
   and No Shadow (D-122).
+- AC-13. Beside Fill, Ready Fills shows the fill in use, and offers three
+  shades of each hue of the palette, six gradients, six textures and the
+  saved fills. Under them is No Fill. It offers only the kinds of fill that
+  the list has: no colors for letters, whose last button is Color Fill.
+- AC-14. A ready fill takes one step to undo, and the rows under Fill show
+  it, to be changed. A gradient goes from the top down. A texture is a tile
+  (D-123).
+- AC-15. The button with a plus keeps the fill in use for any document, and
+  is off for a picture. A right click on a saved fill, or the Delete key,
+  offers to delete it.
 
 ## Out of this item
 
-- The rest of part 5 comes in the next pull requests: the ready fills, the
-  picture frames, the pages of styles, the library of shapes, and the points
-  of a path.
+- The rest of part 5 comes in the next pull requests: the picture frames,
+  the pages of styles, the library of shapes, and the points of a path.
 - A line with corners has three pieces. It does not go around the objects
   that it joins, or around others in its way. Whether iWork does is read
   with B-281.

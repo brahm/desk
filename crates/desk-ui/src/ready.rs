@@ -70,19 +70,21 @@ fn pattern_picture(style: BorderStyle) -> gtk::DrawingArea {
     })
 }
 
-/// The button and its popover, titled `title`, with nothing in it.
-fn popover_button(title: &str) -> (gtk::MenuButton, gtk::Box) {
+/// The title of a popover, or of its first line.
+pub(crate) fn heading(title: &str) -> gtk::Label {
+    gtk::Label::builder()
+        .label(title)
+        .xalign(0.0)
+        .css_classes(["heading"])
+        .build()
+}
+
+/// The button named `title`, and the empty box of its popover.
+pub(crate) fn popover_button(title: &str) -> (gtk::MenuButton, gtk::Box) {
     let content = gtk::Box::builder()
         .orientation(gtk::Orientation::Vertical)
         .spacing(6)
         .build();
-    content.append(
-        &gtk::Label::builder()
-            .label(title)
-            .xalign(0.0)
-            .css_classes(["heading"])
-            .build(),
-    );
     let button = gtk::MenuButton::builder()
         .icon_name("view-grid-symbolic")
         .popover(&gtk::Popover::builder().child(&content).build())
@@ -132,6 +134,7 @@ impl<T: Copy + PartialEq + 'static> Ready<T> {
     /// use has a check mark.
     pub fn list(title: &str, items: Vec<(T, String, gtk::DrawingArea)>) -> Rc<Self> {
         let (button, content) = popover_button(title);
+        content.append(&heading(title));
         let rows = gtk::Box::new(gtk::Orientation::Vertical, 0);
         let choices = items
             .into_iter()
@@ -168,6 +171,7 @@ impl<T: Copy + PartialEq + 'static> Ready<T> {
         none: (T, String),
     ) -> Rc<Self> {
         let (button, content) = popover_button(title);
+        content.append(&heading(title));
         let grid = gtk::Grid::builder()
             .row_spacing(6)
             .column_spacing(6)
@@ -349,6 +353,30 @@ fn picture(look: impl Fn(Rgba) -> GraphicStyle + 'static) -> gtk::DrawingArea {
         let frame = Frame::from_pt(10.0, 8.0, f64::from(width) - 20.0, f64::from(height) - 18.0);
         let color = crate::formatting::from_gdk(&area.color());
         draw(cr, Shape::Rectangle, frame, look(color));
+    });
+    area
+}
+
+/// The picture of a fill, with a thin outline so that white, or none,
+/// shows.
+pub(crate) fn sample(fill: Option<Fill>, width: i32, height: i32) -> gtk::DrawingArea {
+    let area = gtk::DrawingArea::builder()
+        .content_width(width)
+        .content_height(height)
+        .build();
+    area.set_draw_func(move |area, cr, width, height| {
+        let outline = Rgba {
+            a: 64,
+            ..crate::formatting::from_gdk(&area.color())
+        };
+        let style = GraphicStyle {
+            fill: fill.clone(),
+            stroke: Some(Stroke::new(outline, Length::from_pt(1.0))),
+            ..GraphicStyle::default()
+        };
+        let frame = Frame::from_pt(0.5, 0.5, f64::from(width) - 1.0, f64::from(height) - 1.0);
+        let radius = Length::from_pt(3.0);
+        draw(cr, Shape::RoundedRectangle { radius }, frame, style);
     });
     area
 }

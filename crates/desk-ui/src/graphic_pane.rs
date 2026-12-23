@@ -130,7 +130,7 @@ impl GraphicGroup {
                 // (OBJ-41).
                 Kind::Advanced,
             ],
-            &tr("None"),
+            &tr("No Fill"),
         );
         let strokes: Vec<String> = std::iter::once(tr("None"))
             .chain(STROKES.map(crate::effects::style_name))

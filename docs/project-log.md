@@ -4350,6 +4350,48 @@ paragraph, and objects on a second page.
 
 ### 2026-12-23
 
+#### Offer ready lines, line ends and shadows beside their rows (#543)
+
+##### What this changes
+
+The Style tab of an object has ready choices beside its rows, in Desk Writer, Desk Tables and Desk Slides, as the approved mockups draw them.
+
+- Beside Stroke, Ready Strokes has six borders and No Stroke. One click sets the pattern and the width, and one undo takes both back.
+- Beside the Stroke of a line, Line Styles has the ten patterns.
+- Beside Shadow, Ready Shadows has six shadows and No Shadow.
+- Start and End of the Line show the name of the end. Their button opens the eleven ends, each drawn at the end of a line.
+- Every list of patterns draws each one beside its name, also for the border of a drop cap and of a paragraph.
+
+This is the fourth pull request of part 5 of C2.
+
+##### Inventory rows and decisions
+
+- Nine rows of the surveys of the three apps have a new verdict, about OBJ-35, OBJ-37, S103, S106, T162 and T166.
+- `docs/specs/B-124-shapes-and-lines.md` gains AC-10 to AC-12.
+
+##### Decisions assumed
+
+- D-122: the widths of the ready strokes and the measures of the ready shadows. The mockup draws them and gives no number.
+
+##### How it was tested
+
+- A test of the pane clicks ready strokes, shadows, patterns and ends, and reads what the object has. It checks that one undo takes a ready stroke back, and that a ready stroke takes a picture frame off.
+- `tests/ui/writer.py` clicks a ready stroke and a ready shadow and finds them in the saved file.
+- The four popovers and the list of patterns were captured and compared with the mockups 261, 262, 264 and 265.
+- The unit tests of the apps, the interface tests of the Inspector, clippy, the documentation and the checks of the kit pass here. The CI runs the others.
+
+##### Risk of merging
+
+Low. The rows of the ends of a line are no longer drop-down lists.
+
+##### Left undone
+
+- The ready fills, the other nine picture frames and the second page of styles are the next pull requests of part 5, in C2.
+
+##### Records updated
+
+`docs/decisions.md`, the specification, the backlog, the surveys of the three apps, and the records of the pull request before.
+
 #### Give lines the ten ends and the ten patterns of iWork (#542)
 
 ##### What this changes
