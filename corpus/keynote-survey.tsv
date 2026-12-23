@@ -740,9 +740,9 @@ KS-0703	Settings: Rulers	Ruler Units: Points, Inches or Centimeters	-	In	KOBJ-04
 KS-0704	Settings: Rulers	Show size and position when moving objects	-	In	KOBJ-04 S046	mapped	C2	Preferences > Objects > Show Size and Position When Moving Objects	planned	rule	-	-
 KS-0705	Settings: Rulers	Place origin at center of ruler	-	In	KOBJ-04 S045	mapped	C2	Preferences > Rulers > Place Origin at Center	planned	rule	-	-
 KS-0706	Settings: Rulers	Display ruler units as percentage	-	In	KOBJ-04 S045	mapped	C2	Preferences > Rulers > Show Units as Percentage	planned	rule	-	-
-KS-0707	Settings: Rulers	Alignment Guides: the colour	-	In	KOBJ-04 S046	mapped	C2	Preferences > Objects > Alignment Guides Color	planned	rule	-	-
-KS-0708	Settings: Rulers	Alignment Guides: Show guides at object center, Show guides at object edges	-	In	KOBJ-04 S046	mapped	C2	Preferences > Objects > Show Guides at Object Center, Show Guides at Object Edges	planned	rule	-	-
-KS-0709	Settings: Rulers	Alignment Guides: Show guides for relative sizing, Show guides for relative spacing	-	In	KOBJ-04 S046	mapped	C2	-	planned	rule	-	-
+KS-0707	Settings: Rulers	Alignment Guides: the colour	-	In	KOBJ-04 S046	mapped	C2	Preferences > Rulers > Alignment Guides Color	same	test	-	The preferences are those of the three apps
+KS-0708	Settings: Rulers	Alignment Guides: Show guides at object center, Show guides at object edges	-	In	KOBJ-04 S046	mapped	C2	Preferences > Rulers > Show Guides at Object Center, Show Guides at Object Edges	same	test	-	B-124 AC-27
+KS-0709	Settings: Rulers	Alignment Guides: Show guides for relative sizing, Show guides for relative spacing	-	In	KOBJ-04 S046	mapped	C2	Preferences > Rulers > Show Guides for Relative Sizing, Show Guides for Relative Spacing	same	test	B-280	B-124 AC-28 and AC-29; how Keynote draws the lines is to be read (D-118)
 KS-0710	Settings: Rulers	Alignment Guides: Use haptic feedback when snapping to guides	-	NA	S046	-	-	-	n/a	rule	-	The trackpad of Apple (D-005)
 KS-0711	Settings: Rulers	Slide Layout Guides: the colour	-	In	KMES-13 S046	mapped	C2	-	planned	rule	B-279	With the slide layouts, in S1
 KS-0712	Settings: Remote	Keynote Remote: Enable, and the list of the paired devices (iPhone, iPad, Apple Watch)	-	In	KAPR-12 S153	mapped	S4	-	planned	rule	-	The app of the remote is of Apple; S153 keeps a remote over the local network
@@ -948,7 +948,7 @@ KS-0911	Guide: images, shapes and media	Add live video	-	In	KXVI-48 S120	added	S
 KS-0912	Guide: images, shapes and media	Set movie and image formats	-	In	KXVI-49 S121	added	C2	-	planned	rule	-	-
 KS-0913	Guide: position and style of objects	Use rulers	-	In	KOBJ-04 S045	mapped	C2	-	planned	rule	-	-
 KS-0914	Guide: position and style of objects	Position and align objects	-	In	KOBJ-04 S110	mapped	C2	-	planned	rule	-	-
-KS-0915	Guide: position and style of objects	Use alignment guides	-	In	KOBJ-04 KMES-13 S046	mapped	C2	-	planned	rule	-	-
+KS-0915	Guide: position and style of objects	Use alignment guides	-	In	KOBJ-04 KMES-13 S046	mapped	C2	Guides show while an object is moved or resized	same	test	-	B-124 AC-27 to AC-29
 KS-0916	Guide: position and style of objects	Place objects inside a text box or shape	-	In	KXVI-44 S109	added	C2	-	planned	rule	-	-
 KS-0917	Guide: position and style of objects	Layer, group, and lock objects	-	In	KOBJ-01 S111	mapped	C2	-	planned	rule	-	-
 KS-0918	Guide: position and style of objects	Change object transparency	-	In	KOBJ-01 S106	mapped	C2	-	planned	rule	-	-
@@ -1215,7 +1215,7 @@ KS-1178	Keys: Objects	Unlock selected objects	Option-Cmd-L	In	KOBJ-04 S111	mappe
 KS-1179	Keys: Objects	Duplicate the object	Cmd-D or Option-drag	In	KOBJ-04 S110	mapped	C2	Ctrl+D or Alt+drag	same	test	-	B-124, tested on a sheet and on a slide
 KS-1180	Keys: Objects	Constrain the movement of the object to 45°	Shift-drag	In	KOBJ-04 S110	mapped	C2	Shift+drag	same	test	-	B-124, tested on a sheet and on a slide
 KS-1181	Keys: Objects	Resize the object	Drag a selection handle	In	KOBJ-04 S110	mapped	C2	Drag a handle	same	test	-	B-124, tested on a sheet and on a slide
-KS-1182	Keys: Objects	Disable alignment guides while resizing	Cmd-drag	In	KOBJ-04 S110	mapped	C2	-	planned	rule	-	-
+KS-1182	Keys: Objects	Disable alignment guides while resizing	Cmd-drag	In	KOBJ-04 S110	mapped	C2	Ctrl+drag, with Ctrl pressed after the drag starts	same	test	-	B-124 AC-27; Ctrl held when the drag starts turns the object
 KS-1183	Keys: Objects	Resize the object from the center	Option-drag a selection handle	In	KOBJ-04 S110	mapped	C2	Alt and drag a handle	same	test	-	B-124, tested on a sheet and on a slide
 KS-1184	Keys: Objects	Constrain the aspect ratio when resizing the object	Shift-drag a selection handle	In	KOBJ-04 S110	mapped	C2	Shift and drag a handle	same	test	-	B-124, tested on a sheet and on a slide
 KS-1185	Keys: Objects	Constrain the aspect ratio when resizing the object from the center	Option-Shift-drag a selection handle	In	KOBJ-04 S110	mapped	C2	Shift+Alt and drag a handle	same	test	-	B-124, tested on a sheet and on a slide

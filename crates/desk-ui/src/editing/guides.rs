@@ -444,8 +444,8 @@ mod tests {
             vertical: true,
             at: Length::from_pt(201.0),
         };
-        let snaps = super::super::objects::Snaps::new(&layout, 0, &[]).with_fixed(&[guide]);
-        let ((dx, _), _, _) = snaps.snap((199.0, 300.0, 230.0, 320.0), 5.0);
+        let snaps = super::super::snaps::Snaps::new(&layout, 0, &[]).with_fixed(&[guide]);
+        let ((dx, _), _) = snaps.moved((199.0, 300.0, 230.0, 320.0), 5.0, (true, true));
         assert!((dx - 2.0).abs() < 0.01);
         // A guide belongs to its page, as in Pages: the objects of another
         // page do not snap to it.
@@ -453,8 +453,8 @@ mod tests {
             page: Some(1),
             ..guide
         };
-        let snaps = super::super::objects::Snaps::new(&layout, 0, &[]).with_fixed(&[other]);
-        let ((dx, _), _, _) = snaps.snap((199.0, 300.0, 230.0, 320.0), 5.0);
+        let snaps = super::super::snaps::Snaps::new(&layout, 0, &[]).with_fixed(&[other]);
+        let ((dx, _), _) = snaps.moved((199.0, 300.0, 230.0, 320.0), 5.0, (true, true));
         assert_eq!(dx, 0.0);
     }
 

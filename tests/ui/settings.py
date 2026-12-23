@@ -35,7 +35,7 @@ GENERAL = [
 RULERS = [
     "Ruler Units", "Show Units as Percentage", "Place Origin at Center of Ruler",
     "Color", "Show Guides at Object Center", "Show Guides at Object Edges",
-    "-Show Guides for Relative Sizing", "-Show Guides for Relative Spacing",
+    "Show Guides for Relative Sizing", "Show Guides for Relative Spacing",
 ]
 AUTO = [
     "Correct Spelling Automatically", "Capitalize Words Automatically", "Ignored Words",

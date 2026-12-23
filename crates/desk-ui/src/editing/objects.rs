@@ -29,8 +29,9 @@ use desk_model::{
 use gtk::gdk;
 
 use super::TextEditor;
+use super::snaps::Snaps;
 use crate::preferences::Units;
-use crate::view::{DragLabel, Guide, ObjectMark};
+use crate::view::{DragLabel, ObjectMark};
 
 /// How near the pointer has to be to a handle or a line, in pixels.
 pub(super) const REACH: f64 = 5.0;
@@ -38,7 +39,7 @@ pub(super) const REACH: f64 = 5.0;
 /// pixels.
 const SNAP: f64 = 6.0;
 /// The smallest side an object is resized to, in points.
-const SMALLEST: f32 = 1.0;
+pub(super) const SMALLEST: f32 = 1.0;
 
 /// A handle of a selected object.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -57,6 +58,24 @@ pub(super) enum Handle {
     End,
     /// The middle of a connection line, which bends it.
     Bend,
+}
+
+impl Handle {
+    /// The sides of a box that the handle drags, across and down: whether
+    /// each is the right or the bottom one, or none.
+    pub(super) fn sides(self) -> (Option<bool>, Option<bool>) {
+        let across = match self {
+            Self::TopLeft | Self::Left | Self::BottomLeft => Some(false),
+            Self::TopRight | Self::Right | Self::BottomRight => Some(true),
+            _ => None,
+        };
+        let down = match self {
+            Self::TopLeft | Self::Top | Self::TopRight => Some(false),
+            Self::BottomLeft | Self::Bottom | Self::BottomRight => Some(true),
+            _ => None,
+        };
+        (across, down)
+    }
 }
 
 const BOX_HANDLES: [Handle; 8] = [
@@ -81,6 +100,10 @@ fn line(object: &Object) -> Option<bool> {
 /// How a line is drawn in its frame: whether it rises, and whether it
 /// is flipped across and down, which keeps its start and end apart.
 type LineShape = (bool, bool, bool);
+
+/// An object resized: its left and top, its width and height, and the
+/// shape of a line.
+pub(super) type Resized = (f32, f32, f32, f32, Option<LineShape>);
 
 /// The shape of a line, or `None` when the object is no line.
 fn line_shape(object: &Object) -> Option<LineShape> {
@@ -303,7 +326,7 @@ pub(super) fn resize(
     point: (f32, f32),
     keep: bool,
     from_center: bool,
-) -> (f32, f32, f32, f32, Option<LineShape>) {
+) -> Resized {
     let (fx, fy) = placed.to_frame(point.0, point.1);
     let (w, h) = (placed.width, placed.height);
     let (mut l, mut t, mut r, mut b) = (0.0, 0.0, w, h);
@@ -326,16 +349,9 @@ pub(super) fn resize(
             shape = line_shape(&moved);
         }
         _ => {
-            let moves_left = matches!(handle, Handle::TopLeft | Handle::Left | Handle::BottomLeft);
-            let moves_right = matches!(
-                handle,
-                Handle::TopRight | Handle::Right | Handle::BottomRight
-            );
-            let moves_top = matches!(handle, Handle::TopLeft | Handle::Top | Handle::TopRight);
-            let moves_bottom = matches!(
-                handle,
-                Handle::BottomLeft | Handle::Bottom | Handle::BottomRight
-            );
+            let (across, down) = handle.sides();
+            let (moves_left, moves_right) = (across == Some(false), across == Some(true));
+            let (moves_top, moves_bottom) = (down == Some(false), down == Some(true));
             if moves_left {
                 l = fx.min(r - SMALLEST);
             }
@@ -365,7 +381,7 @@ pub(super) fn resize(
                     (t, b) = mirrored(b, h);
                 }
             }
-            let (across, down) = (moves_left || moves_right, moves_top || moves_bottom);
+            let (across, down) = (across.is_some(), down.is_some());
             if keep && w > 0.0 && h > 0.0 {
                 let scale = match (across, down) {
                     (true, false) => (r - l) / w,
@@ -480,140 +496,6 @@ fn rotate(
         rotation = (rotation as f32 / 4500.0).round() as i32 * 4500;
     }
     rotation.rem_euclid(36_000)
-}
-
-/// What a drag snaps to: a middle, an edge, or a guide fixed on the
-/// pages, which the middle and the edges of what is dragged snap to.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-enum Target {
-    Middle,
-    Edge,
-    Fixed,
-}
-
-/// The edges and middles that a drag snaps to, across and down, on a
-/// page: those of the paper and of its margins, and those of the objects
-/// that are not dragged.
-pub(super) struct Snaps {
-    across: Vec<(f32, Target)>,
-    down: Vec<(f32, Target)>,
-    width: f32,
-    height: f32,
-    /// The page, from 0, whose fixed guides count.
-    page: usize,
-}
-
-impl Snaps {
-    pub fn new(layout: &DocumentLayout, page: usize, moving: &[NodeId]) -> Self {
-        use Target::{Edge, Middle};
-        let mut across = Vec::new();
-        let mut down = Vec::new();
-        let (mut width, mut height) = (0.0, 0.0);
-        if let Some(page) = layout.pages.get(page) {
-            (width, height) = layout.size_of(page);
-            // A sheet has no edges of its own: only what is on it counts.
-            if page.size.is_none() {
-                across.extend([(0.0, Edge), (width / 2.0, Middle), (width, Edge)]);
-                down.extend([(0.0, Edge), (height / 2.0, Middle), (height, Edge)]);
-                across.extend([(page.margins.0, Edge), (width - page.margins.1, Edge)]);
-                down.extend([(page.body.0, Edge), (page.body.1, Edge)]);
-            }
-            for other in page
-                .objects
-                .iter()
-                .filter(|o| !moving.contains(&o.object.id))
-            {
-                let (x0, y0, x1, y1) = other.bounds();
-                across.extend([(x0, Edge), ((x0 + x1) / 2.0, Middle), (x1, Edge)]);
-                down.extend([(y0, Edge), ((y0 + y1) / 2.0, Middle), (y1, Edge)]);
-            }
-        }
-        Self {
-            across,
-            down,
-            width,
-            height,
-            page,
-        }
-    }
-
-    /// The same, and the guides fixed on its page too (OBJ-28).
-    pub fn with_fixed(mut self, guides: &[desk_model::FixedGuide]) -> Self {
-        for guide in guides.iter().filter(|g| g.is_on(self.page)) {
-            let at = guide.at.to_pt() as f32;
-            if guide.vertical {
-                self.across.push((at, Target::Fixed));
-            } else {
-                self.down.push((at, Target::Fixed));
-            }
-        }
-        self
-    }
-
-    /// Only the middles, the edges, both or neither, as the preferences
-    /// show guides at them (OBJ-27); the fixed guides stay.
-    pub fn at(mut self, middles: bool, edges: bool) -> Self {
-        let keep = |(_, target): &(f32, Target)| match target {
-            Target::Middle => middles,
-            Target::Edge => edges,
-            Target::Fixed => true,
-        };
-        self.across.retain(keep);
-        self.down.retain(keep);
-        self
-    }
-
-    /// How far to move a box, left, top, right and bottom, across and
-    /// down for its edges or middles to meet the nearest within `reach`,
-    /// and the guides that show where they meet.
-    pub fn snap(
-        &self,
-        bounds: (f32, f32, f32, f32),
-        reach: f32,
-    ) -> ((f32, f32), Vec<Guide>, usize) {
-        let (x0, y0, x1, y1) = bounds;
-        // Middles meet middles and edges meet edges, as in Pages; a fixed
-        // guide takes either.
-        let nearest = |own: [f32; 3], targets: &[(f32, Target)]| {
-            let mut best: Option<(f32, f32)> = None;
-            for (i, point) in own.into_iter().enumerate() {
-                let kind = if i == 1 { Target::Middle } else { Target::Edge };
-                for &(target, of) in targets {
-                    if of != kind && of != Target::Fixed {
-                        continue;
-                    }
-                    let shift = target - point;
-                    if shift.abs() <= reach && best.is_none_or(|(s, _)| shift.abs() < s.abs()) {
-                        best = Some((shift, target));
-                    }
-                }
-            }
-            best
-        };
-        let across = nearest([x0, (x0 + x1) / 2.0, x1], &self.across);
-        let down = nearest([y0, (y0 + y1) / 2.0, y1], &self.down);
-        let mut guides = Vec::new();
-        if let Some((_, x)) = across {
-            guides.push(Guide {
-                page: 0,
-                from: (f64::from(x), 0.0),
-                to: (f64::from(x), f64::from(self.height)),
-            });
-        }
-        if let Some((_, y)) = down {
-            guides.push(Guide {
-                page: 0,
-                from: (0.0, f64::from(y)),
-                to: (f64::from(self.width), f64::from(y)),
-            });
-        }
-        let count = guides.len();
-        (
-            (across.map_or(0.0, |a| a.0), down.map_or(0.0, |d| d.0)),
-            guides,
-            count,
-        )
-    }
 }
 
 /// What a drag of objects does.
@@ -2961,22 +2843,14 @@ impl TextEditor {
                     .reduce(|a, b| (a.0.min(b.0), a.1.min(b.1), a.2.max(b.2), a.3.max(b.3)))
                     .filter(|_| !unguided)
                 {
-                    let (own, template) = Self::guides_in_sight(&state);
-                    let preferences = crate::preferences::get();
-                    let snaps = Snaps::new(&state.layout, page, &ids)
-                        .with_fixed(&own)
-                        .with_fixed(&template)
-                        .at(preferences.guides_at_center, preferences.guides_at_edges);
+                    let snaps = Self::snaps(&state, page, &ids);
                     let moved = (bounds.0 + dx, bounds.1 + dy, bounds.2 + dx, bounds.3 + dy);
-                    let ((ax, ay), found, _) = snaps.snap(moved, (SNAP / scale) as f32);
                     // Kept to a direction, the move snaps only along it.
-                    if !shift || dy == 0.0 {
-                        dx += ax;
-                    }
-                    if !shift || dx == 0.0 {
-                        dy += ay;
-                    }
-                    guides = found.into_iter().map(|g| Guide { page, ..g }).collect();
+                    let along = (!shift || dy == 0.0, !shift || dx == 0.0);
+                    let ((ax, ay), found) = snaps.moved(moved, (SNAP / scale) as f32, along);
+                    dx += ax;
+                    dy += ay;
+                    guides = found;
                 }
                 drag.objects
                     .iter()
@@ -2995,8 +2869,20 @@ impl TextEditor {
                 .objects
                 .iter()
                 .map(|(p, o)| {
-                    let keep = shift || o.object.keeps_proportions();
-                    let (x, y, width, height, shape) = resize(o, handle, point, keep, alt);
+                    let how = (shift || o.object.keeps_proportions(), alt);
+                    let (resized, found) = if unguided {
+                        (resize(o, handle, point, how.0, how.1), Vec::new())
+                    } else {
+                        Self::snaps(&self.state.borrow(), *p, &[o.object.id]).resized(
+                            o,
+                            handle,
+                            point,
+                            how,
+                            (SNAP / scale) as f32,
+                        )
+                    };
+                    guides.extend(found);
+                    let (x, y, width, height, shape) = resized;
                     Placement {
                         x,
                         y,
@@ -3048,6 +2934,20 @@ impl TextEditor {
             state.guides = guides;
         }
         self.show_objects();
+    }
+
+    /// What the objects dragged on a page snap to, by the preferences.
+    fn snaps(state: &super::State, page: usize, moving: &[NodeId]) -> Snaps {
+        let (own, template) = Self::guides_in_sight(state);
+        let preferences = crate::preferences::get();
+        Snaps::new(&state.layout, page, moving)
+            .with_fixed(&own)
+            .with_fixed(&template)
+            .at(preferences.guides_at_center, preferences.guides_at_edges)
+            .relative(
+                preferences.guides_relative_sizing,
+                preferences.guides_relative_spacing,
+            )
     }
 
     /// Ends a drag of objects, as one action of the history.
@@ -3452,6 +3352,69 @@ mod tests {
                 editor.align_objects(ObjectAlignment::Top);
                 assert_eq!(places()[2], (10.0, 200.0));
             }
+        });
+    }
+
+    /// AC-27 to AC-30 of docs/specs/B-124-arrange.md, and KS-1182.
+    #[test]
+    fn obj_27_a_handle_dragged_snaps_and_shows_why() {
+        use gdk::ModifierType as M;
+        crate::with_gtk(|| {
+            let document = desk_model::Document::new_page_layout();
+            let editor = TextEditor::new(&crate::view::DocumentView::new(), document);
+            let ids: Vec<NodeId> = [
+                (100.0, 100.0, 60.0),
+                (100.0, 200.0, 90.0),
+                (400.0, 300.0, 90.0),
+            ]
+            .into_iter()
+            .map(|(x, y, width)| {
+                editor.insert_shape(NewShape::Rectangle);
+                let frame = Frame::from_pt(x, y, width, 40.0);
+                editor.set_object("Place", |o| o.frame = frame);
+                editor.selected_objects()[0]
+            })
+            .collect();
+            let shown = |id| {
+                let state = editor.state.borrow();
+                let (_, placed) = find(&state.layout, id).unwrap();
+                (placed.x.round(), placed.width.round())
+            };
+            // Drags the right handle of the first across the page, to a
+            // place, and gives how many lines show.
+            let drag = |x: f64, modifiers| {
+                editor.select_objects(vec![ids[0]]);
+                let area = |x, y| editor.view.to_area(0, x, y).unwrap();
+                let (_, width) = shown(ids[0]);
+                let (hx, hy) = area(100.0 + f64::from(width), 120.0);
+                assert!(editor.press_object(1, hx, hy, M::empty()));
+                let (tx, ty) = area(x, 120.0);
+                crate::preferences::with_changed(
+                    |p| (p.guides_at_center, p.guides_at_edges) = (false, false),
+                    || editor.drag_objects(tx, ty, modifiers),
+                );
+                let lines = editor
+                    .state
+                    .borrow()
+                    .guides
+                    .iter()
+                    .filter(|g| g.measure)
+                    .count();
+                editor.end_object_drag();
+                (shown(ids[0]).1, lines)
+            };
+            // Three have the size now, and each has its line.
+            assert_eq!(drag(188.0, M::empty()), (90.0, 3));
+            editor.undo();
+            // Ctrl turns the guides off while it is held.
+            assert_eq!(drag(188.0, M::CONTROL_MASK), (88.0, 0));
+            editor.undo();
+            // Inside a group, the others of the group count, and it does not.
+            editor.select_objects(vec![ids[0], ids[1]]);
+            editor.group_objects();
+            editor.select_objects(vec![ids[2]]);
+            editor.delete_objects();
+            assert_eq!(drag(188.0, M::empty()), (90.0, 2));
         });
     }
 
@@ -4006,44 +3969,6 @@ mod tests {
             rotate(&square, (cx, cy), (cx + 50.0, cy), (cx, cy + 50.0), false),
             27_000
         );
-    }
-
-    #[test]
-    fn obj_27_drags_snap_to_the_page_and_other_objects() {
-        let mut editor = desk_model::Editor::new(desk_model::Document::new_word_processing());
-        let other = editor
-            .edit("Add", |e| {
-                let id = e.new_id();
-                e.add_object(Object::new(
-                    id,
-                    Shape::Rectangle.into(),
-                    Frame::from_pt(300.0, 400.0, 100.0, 50.0),
-                ))?;
-                Ok(id)
-            })
-            .unwrap();
-        let layout = crate::lay_out(editor.document());
-        let snaps = Snaps::new(&layout, 0, &[]);
-        let width = layout.setup.width.to_pt() as f32;
-        // The middle of a box near the middle of the page snaps to it.
-        let ((dx, dy), guides, _) =
-            snaps.snap((width / 2.0 - 52.0, 10.0, width / 2.0 + 48.0, 20.0), 5.0);
-        assert!((dx - 2.0).abs() < 0.01 && dy == 0.0);
-        assert_eq!(guides.len(), 1);
-        // Its top snaps to the bottom of the other object, unless that is
-        // the one moved.
-        let ((_, dy), _, _) = snaps.snap((10.0, 448.0, 20.0, 460.0), 5.0);
-        assert!((dy - 2.0).abs() < 0.01);
-        let alone = Snaps::new(&layout, 0, &[other]);
-        let ((_, dy), _, _) = alone.snap((10.0, 448.0, 20.0, 460.0), 5.0);
-        assert_eq!(dy, 0.0);
-        // As Pages comes, only middles snap: the edges do not meet, and
-        // the middle of a box meets the middle of the other object.
-        let middles = Snaps::new(&layout, 0, &[]).at(true, false);
-        let ((_, dy), _, _) = middles.snap((10.0, 448.0, 20.0, 460.0), 5.0);
-        assert_eq!(dy, 0.0);
-        let ((_, dy), _, _) = middles.snap((10.0, 419.0, 20.0, 429.0), 5.0);
-        assert!((dy - 1.0).abs() < 0.01);
     }
 
     #[test]

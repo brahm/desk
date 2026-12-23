@@ -707,7 +707,7 @@ NS-0651	Settings: Rulers	Ruler Units: Points, Inches, Centimeters	-	In	NXVI-79 T
 NS-0652	Settings: Rulers	Show size and position when moving objects	-	In	NOBJ-12 T171	mapped	C2	Preferences > Objects > Show Size and Position When Moving Objects	same	test	-	-
 NS-0653	Settings: Rulers	Alignment Guides: the colour	-	In	NOBJ-12 T171	mapped	C2	Preferences > Objects > Alignment Guides Color	same	test	-	-
 NS-0654	Settings: Rulers	Show guides at object center; Show guides at object edges	-	In	NOBJ-12 T171	mapped	C2	Preferences > Objects > Show Guides at Object Center, Show Guides at Object Edges	same	test	-	-
-NS-0655	Settings: Rulers	Show guides for relative sizing; Show guides for relative spacing	-	In	NOBJ-12 T171	mapped	C2	-	absent	screen	B-139	No such switches in the Preferences
+NS-0655	Settings: Rulers	Show guides for relative sizing; Show guides for relative spacing	-	In	NOBJ-12 T171	mapped	C2	Preferences > Rulers > Show Guides for Relative Sizing, Show Guides for Relative Spacing	same	test	B-280	B-124 AC-28 and AC-29; how Numbers draws the lines is to be read (D-118)
 NS-0656	Settings: Rulers	Use haptic feedback when snapping to guides	-	NA	-	-	-	-	n/a	rule	-	The trackpad of Apple (D-005)
 NS-0657	Settings: Rulers	Preferences of Desk with no match in Numbers: Show Units as Percentage, Place Origin at Center, Show Vertical Ruler	-	In	NGNM-10 T018	mapped	B1	Preferences > Rulers	differs	screen	B-136	They are of the text ruler of Desk Writer and do nothing in Desk Tables: the dialog is shared
 NS-0658	Settings: Auto-Correction	Spelling: Correct spelling automatically	-	In	NOBJ-07 T177	mapped	C3	Preferences > Auto-Correction > Use Spelling Suggestion	same	presence	B-144	-
@@ -1622,7 +1622,7 @@ NS-1548	Keys: Objects	Unlock selected objects	Option-Cmd-L	In	NOBJ-12 T070 T172	
 NS-1549	Keys: Objects	Duplicate the object	Cmd-D or Option-drag	In	NOBJ-12 NGNM-11 T172	mapped	C2	Ctrl+D or Alt+drag	same	test	-	B-124, tested on a sheet and on a slide
 NS-1550	Keys: Objects	Constrain the movement of the object to 45°	Shift-drag	In	NOBJ-12 NGNM-11 T172	mapped	C2	Shift+drag	same	test	-	B-124, tested on a sheet and on a slide
 NS-1551	Keys: Objects	Resize the object	Drag a selection handle	In	NOBJ-12 NGNM-11 T172	mapped	C2	Drag a handle	same	test	-	B-124, tested on a sheet and on a slide
-NS-1552	Keys: Objects	Disable alignment guides while resizing	Cmd-drag	In	NOBJ-12 NGNM-11 T172	mapped	C2	-	planned	rule	-	-
+NS-1552	Keys: Objects	Disable alignment guides while resizing	Cmd-drag	In	NOBJ-12 NGNM-11 T172	mapped	C2	Ctrl+drag, with Ctrl pressed after the drag starts	same	test	-	B-124 AC-27; Ctrl held when the drag starts turns the object
 NS-1553	Keys: Objects	Resize the object from the center	Option-drag a selection handle	In	NOBJ-12 NGNM-11 T172	mapped	C2	Alt and drag a handle	same	test	-	B-124, tested on a sheet and on a slide
 NS-1554	Keys: Objects	Constrain the aspect ratio when resizing the object	Shift-drag a selection handle	In	NOBJ-12 NGNM-11 T172	mapped	C2	Shift and drag a handle	same	test	-	B-124, tested on a sheet and on a slide
 NS-1555	Keys: Objects	Constrain the aspect ratio when resizing the object from the center	Option-Shift-drag a selection handle	In	NOBJ-12 NGNM-11 T172	mapped	C2	Shift+Alt and drag a handle	same	test	-	B-124, tested on a sheet and on a slide
