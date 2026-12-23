@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Offer the fourteen picture frames of the mockup (#545)
 * Offer ready fills beside the Fill row (#544)
 * Offer ready lines, line ends and shadows beside their rows (#543)
 * Give lines the ten ends and the ten patterns of iWork (#542)
