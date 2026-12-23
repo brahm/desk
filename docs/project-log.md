@@ -4350,6 +4350,54 @@ paragraph, and objects on a second page.
 
 ### 2026-12-23
 
+#### Give lines the ten ends and the ten patterns of iWork (#542)
+
+##### What this changes
+
+Lines and borders look as those of iWork 16.0 do, in Desk Writer, Desk Tables and Desk Slides.
+
+- A line ends in one of ten shapes, in the order of the approved mockup. Diamond, Notched Arrow, Open Square, Open Circle and Reversed Arrow are new.
+- The border of an object, a line and the shape of a drop cap have ten patterns. Long Dashes and Round Dots are new, and Dotted and Dashed have the names of iWork, Square Dots and Dashes.
+- Insert > Line has Line with Arrowhead and Line with Two Arrowheads.
+- An ODF file says how each pattern is dashed, so other programs draw it as Desk does. Desk also reads the dashes and the ends that LibreOffice writes. It used to read every dash as Dashed.
+- A Pages file with dots, long dashes, a diamond or an open circle opens with them. It used to open with the nearest of what Desk had.
+
+This is the third pull request of part 5 of C2.
+
+##### Inventory rows and decisions
+
+- S103 and T162, the lines and the connections of Desk Slides and Desk Tables, are done.
+- 12 rows of the surveys of the three apps have a new verdict, about OBJ-08, OBJ-35 and PXV-06.
+- B-105 is closed. It was to wait for phase X1.
+- `docs/specs/B-124-shapes-and-lines.md` gains AC-7 to AC-9. `docs/odf-extensions.md` has the new values of `desk:stroke-style`.
+
+##### Decisions assumed
+
+- D-121: the length of the dashes and the size of the ends, in widths of the line, as Pages names them and gives no measure. A paragraph keeps Solid, Square Dots and Dashes, the lines that ODF has for its borders.
+
+##### How it was tested
+
+- A test draws each end and reads the pixels at its tip, beside it and behind it.
+- A test of the files saves and reads every end and every pattern, and reads them again without what only Desk writes. Its file is valid ODF 1.3.
+- A test reads the dashes and the ends that LibreOffice names.
+- A test of the window inserts a line of each of the three commands.
+- The test of a file saved by Pages '09 now expects the dots, the long dashes and the open circle that the file has. It expected the nearest ones before.
+- The lines were captured in Desk Writer.
+- The unit tests of the apps, the interface tests of the window, clippy, the documentation and the checks of the kit pass here. The CI runs the others.
+
+##### Risk of merging
+
+Low. A dashed line of a file from LibreOffice can look different now, nearer to what LibreOffice draws.
+
+##### Left undone
+
+- The lists name each end and each pattern. The approved mockup draws them in a popover beside the list, which comes with the ready styles in the next pull request of part 5.
+- A file of the current Pages with a notched arrow opens with an open arrow, as the name that Pages saves for it was not seen yet. It is read with B-281, when the Mac is on, in C2.
+
+##### Records updated
+
+`docs/decisions.md`, the specification, the ODF extensions, the backlog, the inventories of Desk Tables and Desk Slides, the surveys of the three apps, and the records of the pull request before.
+
 #### Join objects with straight, curved and corner lines (#541)
 
 ##### What this changes

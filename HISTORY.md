@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Give lines the ten ends and the ten patterns of iWork (#542)
 * Join objects with straight, curved and corner lines (#541)
 * Keep saved fills and My Shapes in one store with a lock (#540)
 * Show rulers and guides on a sheet (#539)
