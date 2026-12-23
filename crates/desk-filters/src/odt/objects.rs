@@ -1552,15 +1552,7 @@ fn import_one(
     }
     // A group is as large as what it holds.
     if let ObjectKind::Group(children) = &kind {
-        let (mut x0, mut y0, mut x1, mut y1) = (f64::MAX, f64::MAX, f64::MIN, f64::MIN);
-        for child in children.iter() {
-            let f = child.frame;
-            x0 = x0.min(f.x.to_pt());
-            y0 = y0.min(f.y.to_pt());
-            x1 = x1.max((f.x + f.width).to_pt());
-            y1 = y1.max((f.y + f.height).to_pt());
-        }
-        frame = Frame::from_pt(x0, y0, x1 - x0, y1 - y0);
+        frame = desk_model::frame_of_group(children).unwrap_or(frame);
     }
     let mut drawing_rotation = 0;
     // A drawing of Pages 15.4, which other programs see as a group of
@@ -2786,8 +2778,12 @@ impl Exporter<'_> {
         if let ObjectKind::Image(picture) = &object.kind {
             odf_picture_settings(&mut g, object, picture);
         }
-        // A line is flipped in the order of its points.
-        let flips = !matches!(object.kind, ObjectKind::Shape(Shape::Line { .. }));
+        // A line is flipped in the order of its points, and a group in its
+        // objects.
+        let flips = !matches!(
+            object.kind,
+            ObjectKind::Shape(Shape::Line { .. }) | ObjectKind::Group(_)
+        );
         let mirror: Vec<&str> = [
             (flips && object.flip_horizontal, "horizontal"),
             (flips && object.flip_vertical, "vertical"),
@@ -3037,14 +3033,14 @@ impl Exporter<'_> {
                     latex: equation.latex.as_deref().map(str::to_owned),
                 }
             }
-            // A draw:g is not turned: its objects are, about its center.
+            // A draw:g is not turned or flipped: its objects are, about its
+            // center.
             // Each with its title and caption (B-081).
-            ObjectKind::Group(objects) => {
-                let mut members = Vec::with_capacity(objects.len());
-                for o in objects.iter() {
-                    let turned = turned_with_group(o, object);
-                    let drawn = self.object(&turned, anchor, None, dx);
-                    members.push(self.captioned(&turned, drawn));
+            ObjectKind::Group(_) => {
+                let mut members = Vec::new();
+                for o in object.loosened() {
+                    let drawn = self.object(&o, anchor, None, dx);
+                    members.push(self.captioned(&o, drawn));
                 }
                 odf::DrawKind::Group(members)
             }
@@ -3325,29 +3321,6 @@ impl Exporter<'_> {
             paragraphs.push(self.paragraph(p, track));
         }
     }
-}
-
-/// An object of a group as it shows when the group is turned: turned as
-/// much more, with its center turned about the center of the group.
-fn turned_with_group(child: &Object, group: &Object) -> Object {
-    let mut out = child.clone();
-    if group.rotation == 0 {
-        return out;
-    }
-    let g = group.frame;
-    let (gx, gy) = (
-        g.x.to_pt() + g.width.to_pt() / 2.0,
-        g.y.to_pt() + g.height.to_pt() / 2.0,
-    );
-    let f = child.frame;
-    let (w, h) = (f.width.to_pt(), f.height.to_pt());
-    let (dx, dy) = (f.x.to_pt() + w / 2.0 - gx, f.y.to_pt() + h / 2.0 - gy);
-    let (sin, cos) = (f64::from(group.rotation) / 100.0).to_radians().sin_cos();
-    // As the page shows a turned object: counterclockwise, y down.
-    let (cx, cy) = (gx + dx * cos + dy * sin, gy - dx * sin + dy * cos);
-    out.frame = Frame::from_pt(cx - w / 2.0, cy - h / 2.0, w, h);
-    out.rotation = (child.rotation + group.rotation).rem_euclid(36_000);
-    out
 }
 
 /// A drawing as a group of paths on the page, as other programs show it

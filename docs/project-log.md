@@ -4348,6 +4348,53 @@ paragraph, and objects on a second page.
 <!-- records: begin, after fb77166 -->
 <!-- Built by scripts/records.py from the commits of main: edit the pull request, not these lines. -->
 
+### 2026-12-23
+
+#### Objects take the keys and the drags of iWork (#535)
+
+The objects of the three apps take the keys and the drags of iWork that were missing.
+
+- Tab selects the next object of the page, the sheet or the slide, and Shift+Tab the one before. The view goes to it.
+- A drag of a handle with Ctrl and Alt turns the object about the handle across from it, and with Shift too by steps of 45 degrees.
+- With Alt, a drag from a blank place selects outward from where it started.
+- Ctrl+Return leaves the text of a box or a shape and selects it, as Escape does.
+- While Ctrl is held, the pointer over a handle is the one that turns. GTK has none, so Desk draws it.
+- Ctrl no longer turns a table, a chart, an image gallery or a sound by a handle: they are resized.
+
+This is the second pull request of part 4 of C2.
+
+##### Inventory rows and decisions
+
+- Closed: B-112. B-124 loses five rows of the survey of Pages.
+- 30 rows of Keynote and 29 of Numbers have their verdict, each with a test.
+- The specification `docs/specs/B-124-arrange.md` gains AC-13 to AC-17.
+
+##### Decisions assumed
+
+- D-115: Tab goes from the object at the back to the one in front, and around at the ends. Ctrl+Return leaves the text of a box, beside Escape. The pointer that turns is drawn by Desk.
+
+##### How it was tested
+
+- One test runs the keys and the drags of the objects on a page, on a sheet and on a slide: Tab, the arrows, the clicks and the drags with Shift, Ctrl and Alt, the order, the lock and Duplicate.
+- `tests/ui/tables.py` leaves the text of a box with Ctrl+Return.
+- The pointer has a test of its picture at two scales, and it was looked at.
+- The CI failed once in `tests/ui/exports.py`, which clicked on a thumbnail while the sidebar slid in. The click now waits for the row to come to rest, and the three tests that use it pass.
+- The unit tests of the apps, clippy, the documentation and the checks of the kit pass.
+
+##### Risk of merging
+
+Low. Tab did nothing with an object selected, and Ctrl+Return in a box made a new paragraph, as Return does.
+
+##### Left undone
+
+- Selecting an object inside a group, with its keys, is the next pull request of part 4 (B-124).
+- The arrows that move by a pixel of the screen, and the guides while an object is resized, stay planned in part 4 of C2 (KS-1166, KS-1167, KS-1182 and their rows in Numbers).
+- The order that Tab follows in iWork is to be read on the Mac.
+
+##### Records updated
+
+`docs/decisions.md`, the specification, the backlog, the three surveys, and the records of the pull request before.
+
 ### 2026-12-22
 
 #### The Arrange tab is that of the mockups in the three apps (#534)

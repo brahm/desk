@@ -103,6 +103,21 @@ pub struct Object {
     pub captions: Option<Arc<crate::Captions>>,
 }
 
+/// The center of a frame, in points.
+fn center(frame: Frame) -> (f64, f64) {
+    (
+        frame.x.to_pt() + frame.width.to_pt() / 2.0,
+        frame.y.to_pt() + frame.height.to_pt() / 2.0,
+    )
+}
+
+/// An object moved, with the objects of a group, so that its center is at
+/// a point.
+fn moved_center(object: &Object, (x, y): (f64, f64)) -> Object {
+    let (cx, cy) = center(object.frame);
+    crate::translated(object, Length::from_pt(x - cx), Length::from_pt(y - cy))
+}
+
 impl Object {
     /// Takes the object out of its tracked changes, its place and its
     /// cells, which it leaves as they are: a copy, or an object grouped
@@ -553,6 +568,137 @@ impl Object {
             ObjectKind::Table(_) => false,
             _ => self.keep_proportions,
         }
+    }
+
+    /// The objects of a group, from back to front; none for another kind.
+    pub fn members(&self) -> &[Object] {
+        match &self.kind {
+            ObjectKind::Group(members) => members,
+            _ => &[],
+        }
+    }
+
+    /// An object inside this group, at any depth.
+    pub fn member(&self, id: NodeId) -> Option<&Object> {
+        self.members()
+            .iter()
+            .find_map(|m| (m.id == id).then_some(m).or_else(|| m.member(id)))
+    }
+
+    /// The objects of a group as they show: each where the group puts it,
+    /// turned and flipped with it, and anchored as it is.
+    pub fn loosened(&self) -> Vec<Self> {
+        self.members().iter().map(|m| self.show(m)).collect()
+    }
+
+    /// An object that this group holds, as it shows.
+    pub fn show(&self, member: &Self) -> Self {
+        let mut shown = member.clone();
+        shown.anchor = self.anchor;
+        if !self.is_turned() {
+            return shown;
+        }
+        shown = moved_center(&shown, self.shown_point(center(member.frame)));
+        shown.rotation = (self.rotation + self.sense() * member.rotation).rem_euclid(36_000);
+        shown.flip_horizontal ^= self.flip_horizontal;
+        shown.flip_vertical ^= self.flip_vertical;
+        shown
+    }
+
+    /// An object given as it shows, as this group holds it: the opposite
+    /// of [`Self::show`].
+    fn hold(&self, shown: &Self) -> Self {
+        if !self.is_turned() {
+            return shown.clone();
+        }
+        let (cx, cy) = center(self.frame);
+        let (x, y) = center(shown.frame);
+        let (dx, dy) = (x - cx, y - cy);
+        let (sin, cos) = (f64::from(self.rotation) / 100.0).to_radians().sin_cos();
+        let (sx, sy) = self.signs();
+        let at = (
+            cx + sx * (dx * cos - dy * sin),
+            cy + sy * (dx * sin + dy * cos),
+        );
+        let mut held = moved_center(shown, at);
+        held.rotation = (self.sense() * (shown.rotation - self.rotation)).rem_euclid(36_000);
+        held.flip_horizontal ^= self.flip_horizontal;
+        held.flip_vertical ^= self.flip_vertical;
+        held
+    }
+
+    /// Whether a group shows its objects elsewhere than they are in it.
+    fn is_turned(&self) -> bool {
+        self.rotation != 0 || self.flip_horizontal || self.flip_vertical
+    }
+
+    /// By what the flips multiply a distance from the center, across and
+    /// down.
+    fn signs(&self) -> (f64, f64) {
+        let sign = |flipped: bool| if flipped { -1.0 } else { 1.0 };
+        (sign(self.flip_horizontal), sign(self.flip_vertical))
+    }
+
+    /// Which way the turn of an object goes in this group: flipped once,
+    /// it is the other way.
+    fn sense(&self) -> i32 {
+        if self.flip_horizontal == self.flip_vertical {
+            1
+        } else {
+            -1
+        }
+    }
+
+    /// Where a point inside this group shows, in points.
+    fn shown_point(&self, (x, y): (f64, f64)) -> (f64, f64) {
+        let (cx, cy) = center(self.frame);
+        let (sx, sy) = self.signs();
+        let (dx, dy) = ((x - cx) * sx, (y - cy) * sy);
+        // Counterclockwise, on a page whose heights go down.
+        let (sin, cos) = (f64::from(self.rotation) / 100.0).to_radians().sin_cos();
+        (cx + dx * cos + dy * sin, cy - dx * sin + dy * cos)
+    }
+
+    /// This group with the object `id` inside it, at any depth, replaced
+    /// by `changed`, or taken out when there is none. The other objects
+    /// stay where they show; the frame holds them all, and a group left
+    /// with one object is that object, but for a group in the text, which
+    /// a mark of the text names. `None` when the group does not hold the
+    /// object.
+    pub(crate) fn with_member(&self, id: NodeId, changed: Option<Self>) -> Option<Self> {
+        let mut members = self.members().to_vec();
+        let at = members
+            .iter()
+            .position(|m| m.id == id || m.member(id).is_some())?;
+        let before = members.remove(at);
+        let changed = if before.id == id {
+            changed
+        } else {
+            Some(before.with_member(id, changed)?)
+        };
+        let box_of = |o: &Self| (o.frame, o.rotation);
+        let same_box = changed.as_ref().map(box_of) == Some(box_of(&before));
+        if let Some(changed) = changed {
+            members.insert(at, changed);
+        }
+        if let [last] = &members[..]
+            && self.anchor != Anchor::InText
+        {
+            return Some(self.show(last));
+        }
+        let mut group = self.clone();
+        if !same_box && let Some(frame) = crate::frame_of_group(&members) {
+            // The group turns about its center, which moved: with this
+            // shift nothing moves on the page.
+            let (from, to) = (center(frame), self.shown_point(center(frame)));
+            let (dx, dy) = (to.0 - from.0, to.1 - from.1);
+            let (dx, dy) = (Length::from_pt(dx), Length::from_pt(dy));
+            group.frame = frame;
+            group.kind = ObjectKind::Group(members.into());
+            return Some(crate::translated(&group, dx, dy));
+        }
+        group.kind = ObjectKind::Group(members.into());
+        Some(group)
     }
 
     /// Whether text can be typed in it: a text box, or a shape but a
@@ -1427,9 +1573,56 @@ impl Objects {
         self.0.iter()
     }
 
-    /// An object by identifier.
+    /// An object by identifier, inside a group too. One in a group that is
+    /// turned or flipped is as the group holds it: see [`Self::shown`].
     pub fn get(&self, id: NodeId) -> Option<&Object> {
-        self.0.iter().find(|o| o.id == id)
+        let own = self.0.iter().find(|o| o.id == id);
+        own.or_else(|| self.0.iter().find_map(|o| o.member(id)))
+    }
+
+    /// The object of the page that holds the object `id` in a group, at
+    /// any depth, or `None` for an object of the page itself.
+    pub fn group_of(&self, id: NodeId) -> Option<&Object> {
+        self.0.iter().find(|o| o.member(id).is_some())
+    }
+
+    /// The group that holds the object `id` directly, or `None` for an
+    /// object of the page itself.
+    pub fn holder_of(&self, id: NodeId) -> Option<&Object> {
+        let mut holder = self.group_of(id)?;
+        while let Some(inner) = holder.members().iter().find(|m| m.member(id).is_some()) {
+            holder = inner;
+        }
+        Some(holder)
+    }
+
+    /// An object by identifier, one inside a group being as it shows on
+    /// the page, with what turns and flips the group (B-124 AC-18).
+    pub fn shown(&self, id: NodeId) -> Option<Object> {
+        let Some(mut group) = self.group_of(id).cloned() else {
+            return self.get(id).cloned();
+        };
+        loop {
+            let members = group.loosened();
+            group = members
+                .into_iter()
+                .find(|m| m.id == id || m.member(id).is_some())?;
+            if group.id == id {
+                return Some(group);
+            }
+        }
+    }
+
+    /// An object given as it shows on the page, as the document holds it:
+    /// the opposite of [`Self::shown`].
+    pub(crate) fn held(&self, shown: Object) -> Object {
+        let mut held = shown;
+        let mut holder = self.group_of(held.id);
+        while let Some(group) = holder {
+            held = group.hold(&held);
+            holder = group.members().iter().find(|m| m.member(held.id).is_some());
+        }
+        held
     }
 
     /// The place of an object from the back, by identifier.

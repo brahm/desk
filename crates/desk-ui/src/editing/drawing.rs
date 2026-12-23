@@ -213,7 +213,7 @@ impl TextEditor {
         let state = self.state.borrow();
         let id = state.drawn.as_ref()?.target?;
         let (on, placed) = find(&state.layout, id)?;
-        (on == page).then(|| (id, super::points::to_frame(placed, (px, py))))
+        (on == page).then(|| (id, super::points::to_frame(&placed, (px, py))))
     }
 
     /// A press while drawing: the start of a line or of the way of the
@@ -321,7 +321,7 @@ impl TextEditor {
                         return;
                     };
                     line.iter()
-                        .map(|&p| super::points::to_frame(placed, p))
+                        .map(|&p| super::points::to_frame(&placed, p))
                         .collect()
                 };
                 let stroke = NewStroke {
@@ -379,7 +379,7 @@ impl TextEditor {
             let reach = ERASER_REACH / self.view.scale();
             let way: Vec<(f64, f64)> = way
                 .iter()
-                .map(|&p| super::points::to_frame(placed, p))
+                .map(|&p| super::points::to_frame(&placed, p))
                 .collect();
             let lines: Vec<usize> = drawing
                 .strokes
@@ -549,7 +549,7 @@ impl TextEditor {
                 return false;
             };
             let mut shown = shown.clone();
-            let Some(placed) = shown.objects.iter_mut().find(|o| o.object.id == id) else {
+            let Some(placed) = shown.objects.iter_mut().find_map(|o| o.inner_mut(id)) else {
                 return false;
             };
             let Some(drawing) = placed.object.drawing() else {

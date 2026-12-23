@@ -3344,6 +3344,55 @@ fn obj_30_obj_34_a_turned_group_is_saved_with_its_objects_turned() {
 }
 
 #[test]
+fn b124_ac18_a_flipped_group_is_saved_with_its_objects_where_they_show() {
+    use desk_model::{Anchor, Editor, Frame, Object, ObjectKind, Shape};
+    let mut editor = Editor::new(Document::new_word_processing());
+    editor
+        .edit("Group", |edit| {
+            let mut a = Object::new(
+                edit.new_id(),
+                Shape::triangle().into(),
+                Frame::from_pt(100.0, 100.0, 50.0, 50.0),
+            );
+            a.rotation = 3_000;
+            let b = Object::new(
+                edit.new_id(),
+                Shape::Ellipse.into(),
+                Frame::from_pt(250.0, 150.0, 50.0, 50.0),
+            );
+            let mut group = Object::new(
+                edit.new_id(),
+                ObjectKind::Group(vec![a, b].into()),
+                Frame::from_pt(100.0, 100.0, 200.0, 100.0),
+            );
+            group.anchor = Anchor::Page(0);
+            group.flip_horizontal = true;
+            edit.add_object(group)
+        })
+        .unwrap();
+    let bytes = write_odt(editor.document()).unwrap();
+    keep("obj-flipped-group.odt", &bytes);
+    let read = read_odt(&bytes).unwrap();
+    let group = read.objects().iter().next().unwrap();
+    let shown: Vec<(i64, i64, i32, bool)> = group
+        .loosened()
+        .iter()
+        .map(|o| {
+            let f = o.frame;
+            (
+                (f.x.to_pt() + f.width.to_pt() / 2.0).round() as i64,
+                (f.y.to_pt() + f.height.to_pt() / 2.0).round() as i64,
+                o.rotation,
+                o.flip_horizontal,
+            )
+        })
+        .collect();
+    // Across the middle of the group, at 200: the left one is on the
+    // right, mirrored and turned the other way.
+    assert_eq!(shown, [(275, 125, 33_000, true), (125, 175, 0, true)]);
+}
+
+#[test]
 fn int_05_objects_in_the_headers_of_other_programs_go_on_the_master() {
     let content = r##"<?xml version="1.0" encoding="UTF-8"?>
 <office:document-content xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0"

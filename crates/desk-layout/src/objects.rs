@@ -22,7 +22,7 @@
 use std::collections::HashMap;
 use std::sync::Arc;
 
-use desk_model::{Anchor, Document, Object, ObjectKind, Shape, VerticalAlignment, Wrap};
+use desk_model::{Anchor, Document, Length, Object, ObjectKind, Shape, VerticalAlignment, Wrap};
 use desk_text::{Column, LineSpace, ParagraphText, TextSystem};
 
 use crate::pages::{DocumentLayout, PlacedLine};
@@ -255,6 +255,43 @@ impl PlacedObject {
         }
     }
 
+    /// The objects of a group as they show on the page, turned and flipped
+    /// with it, from back to front (B-124 AC-18).
+    pub fn members(&self) -> Vec<Self> {
+        let show = |child: &Self| {
+            let object = self.object.show(&child.object);
+            let (from, to) = (child.object.frame, object.frame);
+            let mut shown = child.clone();
+            shown.move_by(to.x - from.x, to.y - from.y);
+            shown.object = object;
+            shown
+        };
+        self.children.iter().map(show).collect()
+    }
+
+    /// This object, or the one inside it, in a group at any depth, with an
+    /// identifier.
+    pub fn inner_mut(&mut self, id: desk_model::NodeId) -> Option<&mut Self> {
+        if self.object.id == id {
+            return Some(self);
+        }
+        self.children.iter_mut().find_map(|c| c.inner_mut(id))
+    }
+
+    /// Moves what is placed, with its text and its objects.
+    fn move_by(&mut self, across: Length, down: Length) {
+        let (dx, dy) = (across.to_pt() as f32, down.to_pt() as f32);
+        self.object = desk_model::translated(&self.object, across, down);
+        self.x += dx;
+        self.y += dy;
+        for lines in [&mut self.lines, &mut self.title, &mut self.caption] {
+            crate::tables::shift(lines, dx, dy);
+        }
+        for inner in self.children.iter_mut().chain(&mut self.inline) {
+            inner.move_by(across, down);
+        }
+    }
+
     /// The box that the object takes with its title and caption, as it
     /// is rotated: left, top, right and bottom (W122).
     pub fn bounds_with_captions(&self) -> (f32, f32, f32, f32) {
@@ -316,9 +353,18 @@ impl PlacedObject {
     /// Whether a point of the page is on the object, or within
     /// `tolerance` of a line (OBJ-21). A shape is hit anywhere in its
     /// frame, but one without a fill or text only on its outline, as
-    /// Pages selects it.
+    /// Pages selects it, and a group only on one of its objects
+    /// (B-124 AC-18).
     pub fn contains(&self, x: f32, y: f32, tolerance: f32) -> bool {
         let (fx, fy) = self.to_frame(x, y);
+        if !self.children.is_empty() {
+            // Where the point is in the group, as if it were neither
+            // turned nor flipped, as its objects are placed.
+            let unflipped = |at: f32, side: f32, flip: bool| if flip { side - at } else { at };
+            let x = self.x + unflipped(fx, self.width, self.object.flip_horizontal);
+            let y = self.y + unflipped(fy, self.height, self.object.flip_vertical);
+            return self.children.iter().any(|c| c.contains(x, y, tolerance));
+        }
         let (w, h) = (f64::from(self.width), f64::from(self.height));
         if let Some((a, b)) = self.object.line_ends_in(w, h) {
             let to = |(x, y): (f64, f64)| (x as f32, y as f32);
@@ -2026,6 +2072,51 @@ mod tests {
         object.contour = None;
         let e = PlacedObject::new(&object, None, 0.0).exclusion().unwrap();
         assert_eq!(e.span(100.0, 102.0), Some((200.0, 300.0)));
+    }
+
+    #[test]
+    fn b124_ac18_a_point_is_on_a_group_over_one_of_its_objects() {
+        use desk_model::{Frame, NodeId, Object, ObjectKind, Shape, Stroke};
+        let id = |n| NodeId::new(n).unwrap();
+        let filled = |n, frame| {
+            let mut shape = Object::new(id(n), Shape::Rectangle.into(), frame);
+            shape.style.fill = Some(desk_model::Fill::Color(desk_model::Rgba::BLACK));
+            shape.style.stroke = None::<Stroke>;
+            shape
+        };
+        let members = vec![
+            filled(2, Frame::from_pt(100.0, 100.0, 40.0, 20.0)),
+            filled(3, Frame::from_pt(260.0, 180.0, 40.0, 20.0)),
+        ];
+        let mut group = Object::new(
+            id(1),
+            ObjectKind::Group(members.into()),
+            Frame::from_pt(100.0, 100.0, 200.0, 100.0),
+        );
+        let placed = PlacedObject::new(&group, None, 50.0);
+        assert!(placed.contains(120.0, 160.0, 0.0));
+        assert!(placed.contains(280.0, 240.0, 0.0));
+        // Between them there is nothing of the group.
+        assert!(!placed.contains(200.0, 200.0, 0.0));
+        assert_eq!(placed.members()[1].x, 260.0);
+        assert_eq!(placed.members()[1].y, 230.0);
+
+        // Turned a quarter counterclockwise about (200, 200), the first is
+        // below on the left and stands up.
+        group.rotation = 9_000;
+        let placed = PlacedObject::new(&group, None, 50.0);
+        assert!(!placed.contains(120.0, 160.0, 0.0));
+        assert!(placed.contains(160.0, 280.0, 0.0));
+        let first = &placed.members()[0];
+        assert_eq!(first.center(), (160.0, 280.0));
+        assert_eq!(first.object.rotation, 9_000);
+
+        // And flipped across, it is above on the left.
+        group.flip_horizontal = true;
+        let placed = PlacedObject::new(&group, None, 50.0);
+        let first = placed.members()[0].center();
+        assert!(placed.contains(first.0, first.1, 0.0));
+        assert_eq!(first, (160.0, 120.0));
     }
 
     #[test]

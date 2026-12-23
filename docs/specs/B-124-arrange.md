@@ -74,8 +74,29 @@ The keys and the drags:
 - AC-17. While Ctrl is held, the pointer over a handle is the one that
   turns, as soon as the key goes down (B-112).
 
-What the object moves with, the pin of its anchor, the objects inside a
-group and the guides have their criteria added here before each is built.
+The objects inside a group:
+
+- AC-18. A double click on a group selects the object under the pointer.
+  It has its handles, the group has a thin gray outline with none, and the
+  pane shows the tabs of the object. The object is dragged, resized,
+  turned, styled and deleted where it shows, also in a group that is
+  turned or flipped, and the other objects stay where they are. The frame
+  of the group follows its objects, and a group left with one object is
+  that object. A click where the group has no object goes to what is
+  behind it. A double click on a locked group goes into nothing.
+- AC-19. With an object of a group selected, a click selects another of
+  the group, and Shift or Ctrl and a click adds one. With one outside the
+  group added, the group is selected in place of its object. Tab and
+  Shift+Tab go over the objects of the group. Ctrl+Return and Escape
+  select the group. A double click on a group inside the group goes into
+  it.
+- AC-20. The order, Group, Ungroup, Locked, Break Apart, the commands
+  that combine shapes and the group Wrap are those of the whole group, and
+  are off with an object inside it selected. The text and the cells of
+  such an object are not edited in place yet (B-277).
+
+What the object moves with, the pin of its anchor and the guides have
+their criteria added here before each is built.
 
 ## Out of this item
 

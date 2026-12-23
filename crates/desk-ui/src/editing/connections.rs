@@ -118,10 +118,10 @@ impl TextEditor {
         let Some((_, placed)) = find(&state.layout, id) else {
             return false;
         };
-        if connection(placed).is_none() {
+        if connection(&placed).is_none() {
             return false;
         }
-        let placed = placed.clone();
+        let placed = placed.into_owned();
         state.connection_drag = Some(ConnectionDrag {
             handle,
             page,
@@ -229,7 +229,7 @@ impl TextEditor {
             "Move Connection Line"
         };
         self.arrange_objects(name, |edit, _| {
-            edit.replace_object(changed)?;
+            edit.replace_shown(changed)?;
             Ok(None)
         });
         self.show_objects();
@@ -250,7 +250,7 @@ mod tests {
         let mut editor = desk_model::Editor::new(desk_model::Document::new_word_processing());
         editor.edit("Add", |e| e.add_object(object)).unwrap();
         let layout = crate::lay_out(editor.document());
-        let placed = find(&layout, id).unwrap().1.clone();
+        let placed = find(&layout, id).unwrap().1.into_owned();
         let mut drag = ConnectionDrag {
             handle: Handle::Bend,
             page: 0,

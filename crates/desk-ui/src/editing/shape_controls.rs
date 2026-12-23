@@ -282,7 +282,7 @@ impl TextEditor {
         {
             return None;
         }
-        shape_controls(placed, scale)
+        shape_controls(&placed, scale)
             .into_iter()
             .find(|(_, _, (cx, cy))| (cx - x).hypot(cy - y) <= reach)
             .map(|(control, at, _)| (id, control, at))
@@ -306,13 +306,13 @@ impl TextEditor {
         let ObjectKind::Shape(shape) = placed.object.kind.clone() else {
             return false;
         };
-        let pressed = flipped(placed, placed.to_frame(x, y));
+        let pressed = flipped(&placed, placed.to_frame(x, y));
         state.control_drag = Some(ControlDrag {
             id,
             page,
             control,
             grab: (at.0 - pressed.0, at.1 - pressed.1),
-            placed: placed.clone(),
+            placed: placed.into_owned(),
             shape,
         });
         true
@@ -343,7 +343,7 @@ impl TextEditor {
         {
             let mut state = self.state.borrow_mut();
             for page in &mut state.layout.pages {
-                for placed in page.objects.iter_mut().filter(|o| o.object.id == drag.id) {
+                for placed in page.objects.iter_mut().filter_map(|o| o.inner_mut(drag.id)) {
                     placed.object.kind = ObjectKind::Shape(shape.clone());
                 }
             }
@@ -539,7 +539,7 @@ mod tests {
             let (page, placed) = {
                 let state = editor.state.borrow();
                 let (page, placed) = find(&state.layout, id).unwrap();
-                (page, placed.clone())
+                (page, placed.into_owned())
             };
             let (_, _, (cx, cy)) = shape_controls(&placed, editor.view.scale())
                 .into_iter()

@@ -72,7 +72,7 @@ impl TextEditor {
             );
             ids.iter()
                 .filter_map(|&id| super::objects::find(&state.layout, id))
-                .map(|(_, placed)| desk_render::DisplayList::of_object(placed))
+                .map(|(_, placed)| desk_render::DisplayList::of_object(&placed))
                 .collect()
         };
         (0..count)

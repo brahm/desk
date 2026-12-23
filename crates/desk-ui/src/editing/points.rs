@@ -329,7 +329,7 @@ impl TextEditor {
             return None;
         };
         let (points, closed) = points_of(shape, f64::from(placed.width), f64::from(placed.height))?;
-        Some((page, placed.clone(), points, closed))
+        Some((page, placed.into_owned(), points, closed))
     }
 
     /// Shows the points of the shape being edited.

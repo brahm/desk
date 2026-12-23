@@ -54,14 +54,14 @@ impl TextEditor {
             return false;
         };
         // Along the page the chart is on, wherever the pointer is.
-        let Some((px, _)) = self.view.from_area(page, x, y) else {
+        let Some((px, py)) = self.view.from_area(page, x, y) else {
             return true;
         };
         let shown = {
             let state = self.state.borrow();
             find(&state.layout, id).and_then(|(_, placed)| {
                 let controls = placed.chart.as_ref()?.drawing.controls?;
-                controls.slide(px as f32 - placed.x)
+                controls.slide(placed.to_frame(px as f32, py as f32).0)
             })
         };
         if let Some(shown) = shown {
@@ -134,7 +134,7 @@ impl TextEditor {
         let locale = desk_layout::document_locale(document);
         let chart = Arc::new(chart.clone());
         for page in &mut state.layout.pages {
-            for placed in page.objects.iter_mut().filter(|o| o.object.id == id) {
+            for placed in page.objects.iter_mut().filter_map(|o| o.inner_mut(id)) {
                 let laid = crate::with_text_system(|system| {
                     desk_layout::lay_out_chart(
                         document,
