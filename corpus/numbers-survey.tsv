@@ -609,8 +609,8 @@ NS-0557	Format: Text (shape or text box)	Layout: Paragraph Borders (line, colour
 NS-1749	Format: Text (shape or text box)	Vertical Text checkbox	-	In	NXVI-63 T148	added	C3	-	planned	rule	-	Read on 17 December with Hebrew and Japanese added to the languages of the system: it shows in the Text tab of a text box at once, with Numbers open. Checked, the box stands upright, its text runs from top to bottom with the Latin letters on their side, and the buttons of the alignments change to those of a vertical line
 NS-0558	Format: line	The tabs are Style and Arrange	-	In	NOBJ-12 T162	mapped	C2	-	planned	rule	-	-
 NS-0559	Format: line	Style: Line Styles, 6 a page, 2 pages	-	In	NXVI-77 T169	added	C2	-	planned	rule	-	-
-NS-0560	Format: line	Style: Stroke (No Stroke or Line; the line style; colour; width; Endpoints, one menu for each end)	-	In	NOBJ-13 T162 T166	mapped	C2	-	planned	rule	-	-
-NS-0561	Format: line	Style: Shadow, Reflection, Opacity	-	In	NOBJ-13 T166	mapped	C2	-	planned	rule	-	-
+NS-0560	Format: line	Style: Stroke (No Stroke or Line; the line style; colour; width; Endpoints, one menu for each end)	-	In	NOBJ-13 T162 T166	mapped	C2	Stroke, Stroke Color, Stroke Width; Start and End of the Line	same	test	-	B-124-shapes-and-lines AC-7 to AC-10
+NS-0561	Format: line	Style: Shadow, Reflection, Opacity	-	In	NOBJ-13 T166	mapped	C2	Shadow, Reflection, Opacity	same	test	-	The Style tab is the same in the three apps
 NS-0562	Format: line	Arrange: Start X and Y, End X and Y in place of Size and Position	-	In	NOBJ-12 T171	mapped	C2	Position: Start X, Start Y, End X, End Y	same	test	-	B-124 AC-3
 NS-0563	Format: line	Arrange: Rotate has the two Flip buttons, and Angle is inactive	-	In	NOBJ-12 T162	mapped	C2	Rotate and the two Flip buttons	by decision	test	-	Rotate turns a line in the three apps, as Keynote does (KS-0336, D-114)
 NS-0564	Format: line	Arrange: Connection with three buttons (Straight, Curved, Angled) and Offset of the Start and of the End	-	In	NOBJ-12 T162	mapped	C2	Arrange tab > Connection: Straight, Curved, Corner, Start Offset, End Offset	same	test	-	B-124-shapes-and-lines AC-3 and AC-5

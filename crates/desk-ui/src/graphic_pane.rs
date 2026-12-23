@@ -20,6 +20,7 @@ use crate::editing::ObjectInfo;
 use crate::fill_rows::{FillRows, Kind, color_row, combo, spin};
 use crate::formatting::{EditorOf, from_gdk, to_gdk};
 use crate::i18n::tr;
+use crate::ready::{EndRow, Ready};
 
 /// The styles of a line, after "None" in its list: the plain ones and
 /// the artistic ones (B-044).
@@ -27,6 +28,11 @@ const STROKES: [BorderStyle; 10] = BorderStyle::ALL;
 
 /// Where Picture Frame is in the list of the line, after its styles.
 const PICTURE_FRAME: u32 = STROKES.len() as u32 + 1;
+
+/// Where a style is in the list of the line.
+fn stroke_index(style: BorderStyle) -> u32 {
+    STROKES.iter().position(|s| *s == style).unwrap_or(0) as u32 + 1
+}
 
 /// The name of a picture frame of the library (OBJ-36).
 fn frame_style_name(style: FrameStyle) -> String {
@@ -54,8 +60,13 @@ pub struct GraphicGroup {
     /// (OBJ-36).
     frame_style: compact::ComboRow,
     frame_scale: compact::SpinRow,
-    start: compact::ComboRow,
-    end: compact::ComboRow,
+    start: Rc<EndRow>,
+    end: Rc<EndRow>,
+    /// The ready ones beside the rows: the patterns for a line, and the
+    /// borders for another object.
+    line_styles: Rc<Ready<BorderStyle>>,
+    ready_strokes: Rc<Ready<Option<(BorderStyle, Length)>>>,
+    ready_shadows: Rc<Ready<Option<ObjectShadow>>>,
     shadow: compact::SwitchRow,
     /// Drop, contact or curved, as in Pages 15.4 (B-098), with the angle
     /// a contact shadow is seen from and how far a curved one bends.
@@ -78,26 +89,31 @@ pub struct GraphicGroup {
     updating: Cell<bool>,
 }
 
-/// The name of an end of a line, as its list shows it.
-fn line_end_name(end: LineEnd) -> String {
-    match end {
-        LineEnd::None => tr("None"),
-        LineEnd::Arrow => tr("Arrow"),
-        LineEnd::Circle => tr("Circle"),
-        LineEnd::Diamond => tr("Diamond"),
-        LineEnd::OpenArrow => tr("Open Arrow"),
-        LineEnd::NotchedArrow => tr("Notched Arrow"),
-        LineEnd::Square => tr("Square"),
-        LineEnd::OpenSquare => tr("Open Square"),
-        LineEnd::OpenCircle => tr("Open Circle"),
-        LineEnd::ReversedArrow => tr("Reversed Arrow"),
-        LineEnd::Bar => tr("Bar"),
-    }
-}
-
 /// Whether an object is a line, which has ends and no fill.
 fn is_line(kind: &ObjectKind) -> bool {
     matches!(kind, ObjectKind::Shape(shape) if shape.is_line())
+}
+
+/// Shows a color in a button, when it shows another.
+fn set_color(button: &gtk::ColorDialogButton, color: Rgba) {
+    let color = to_gdk(color);
+    if button.rgba() != color {
+        button.set_rgba(&color);
+    }
+}
+
+/// Shows a value in a row, when it shows another.
+fn set_spin(row: &compact::SpinRow, value: f64) {
+    if (row.value() - value).abs() > 0.001 {
+        row.set_value(value);
+    }
+}
+
+/// Chooses an item of a list, when it has another.
+fn select(row: &compact::ComboRow, index: u32) {
+    if row.selected() != index {
+        row.set_selected(index);
+    }
 }
 
 impl GraphicGroup {
@@ -121,6 +137,9 @@ impl GraphicGroup {
             .chain(std::iter::once(tr("Picture Frame")))
             .collect();
         let stroke = combo(&tr("Stroke"), &strokes);
+        crate::ready::draw_patterns(&stroke, |i| {
+            STROKES.get((i as usize).checked_sub(1)?).copied()
+        });
         let frames: Vec<String> = FrameStyle::ALL
             .iter()
             .map(|f| frame_style_name(*f))
@@ -132,10 +151,15 @@ impl GraphicGroup {
         let stroke_width = spin(&tr("Stroke Width"), 0.5, 100.0, 0.5);
         stroke_width.set_digits(1);
         stroke_width.set_unit(compact::Unit::Points, &tr("Points"));
-        let ends: Vec<String> = LineEnd::ALL.iter().map(|e| line_end_name(*e)).collect();
-        let start = combo(&tr("Start of the Line"), &ends);
-        let end = combo(&tr("End of the Line"), &ends);
+        let line_styles = crate::ready::line_styles();
+        let ready_strokes = crate::ready::strokes();
+        stroke.add_suffix(line_styles.button());
+        stroke.add_suffix(ready_strokes.button());
+        let start = EndRow::new(&tr("Start of the Line"));
+        let end = EndRow::new(&tr("End of the Line"));
         let shadow = compact::SwitchRow::builder().title(tr("Shadow")).build();
+        let ready_shadows = crate::ready::shadows();
+        shadow.add_suffix(ready_shadows.button());
         let shadow_kind = combo(
             &tr("Shadow Kind"),
             &[tr("Drop Shadow"), tr("Contact Shadow"), tr("Curved Shadow")],
@@ -175,8 +199,8 @@ impl GraphicGroup {
             stroke_width.upcast_ref(),
             frame_style.upcast_ref(),
             frame_scale.upcast_ref(),
-            start.upcast_ref(),
-            end.upcast_ref(),
+            start.row().upcast_ref(),
+            end.row().upcast_ref(),
             shadow.upcast_ref(),
             shadow_kind.upcast_ref(),
             shadow_perspective.upcast_ref(),
@@ -206,6 +230,9 @@ impl GraphicGroup {
             frame_scale,
             start,
             end,
+            line_styles,
+            ready_strokes,
+            ready_shadows,
             shadow,
             shadow_kind,
             shadow_perspective,
@@ -321,10 +348,42 @@ impl GraphicGroup {
         let on = changed.clone();
         this.frame_scale
             .connect_value_notify(move |_| on("Stroke", Part::Stroke));
-        for row in [&this.stroke, &this.start, &this.end, &this.frame_style] {
+        for row in [&this.stroke, &this.frame_style] {
             let on = changed.clone();
             row.connect_selected_notify(move |_| on("Stroke", Part::Stroke));
         }
+        for row in [&this.start, &this.end] {
+            let on = changed.clone();
+            row.connect_changed(move || on("Stroke", Part::Stroke));
+        }
+        let weak = Rc::downgrade(&this);
+        this.line_styles.connect_chosen(move |style| {
+            if let Some(this) = weak.upgrade() {
+                this.stroke.set_selected(stroke_index(style));
+            }
+        });
+        let (weak, on) = (Rc::downgrade(&this), changed.clone());
+        this.ready_strokes.connect_chosen(move |chosen| {
+            let Some(this) = weak.upgrade() else { return };
+            this.updating.set(true);
+            match chosen {
+                Some((style, width)) => {
+                    this.stroke.set_selected(stroke_index(style));
+                    this.stroke_width.set_value(width.to_pt());
+                }
+                None => this.stroke.set_selected(0),
+            }
+            this.updating.set(false);
+            on("Stroke", Part::Stroke);
+        });
+        let (weak, on) = (Rc::downgrade(&this), changed.clone());
+        this.ready_shadows.connect_chosen(move |chosen| {
+            let Some(this) = weak.upgrade() else { return };
+            this.updating.set(true);
+            this.show_shadow(chosen);
+            this.updating.set(false);
+            on("Shadow", Part::Shadow);
+        });
         let on = changed.clone();
         this.stroke_color
             .connect_rgba_notify(move |_| on("Stroke", Part::Stroke));
@@ -372,16 +431,10 @@ impl GraphicGroup {
     fn stroke_value(&self) -> Option<Stroke> {
         let selected = self.stroke.selected() as usize;
         let style = *STROKES.get(selected.checked_sub(1)?)?;
-        let end = |row: &compact::ComboRow| {
-            LineEnd::ALL
-                .get(row.selected() as usize)
-                .copied()
-                .unwrap_or_default()
-        };
         Some(Stroke {
             style,
-            start: end(&self.start),
-            end: end(&self.end),
+            start: self.start.value(),
+            end: self.end.value(),
             ..Stroke::new(
                 from_gdk(&self.stroke_color.rgba()),
                 Length::from_pt(self.stroke_width.value()),
@@ -431,8 +484,10 @@ impl GraphicGroup {
         self.frame_style.set_visible(framed);
         self.frame_scale.set_visible(framed);
         let line = !self.fill.is_shown();
-        self.start.set_visible(stroked && line);
-        self.end.set_visible(stroked && line);
+        self.start.row().set_visible(stroked && line);
+        self.end.row().set_visible(stroked && line);
+        self.line_styles.button().set_visible(line);
+        self.ready_strokes.button().set_visible(!line);
         let shadow = self.shadow.is_active();
         for row in [
             self.shadow_angle.upcast_ref(),
@@ -452,6 +507,27 @@ impl GraphicGroup {
         self.title_position.set_visible(self.title.is_active());
     }
 
+    /// Shows a shadow, or none, in the rows.
+    fn show_shadow(&self, chosen: Option<ObjectShadow>) {
+        let shadow = chosen.unwrap_or_default();
+        if self.shadow.is_active() != chosen.is_some() {
+            self.shadow.set_active(chosen.is_some());
+        }
+        set_color(&self.shadow_color, shadow.color);
+        set_spin(&self.shadow_angle, f64::from(shadow.angle) / 100.0);
+        set_spin(&self.shadow_offset, shadow.offset.to_pt());
+        set_spin(&self.shadow_blur, shadow.blur.to_pt());
+        set_spin(&self.shadow_opacity, f64::from(shadow.opacity));
+        let (kind, perspective, curvature) = match shadow.kind {
+            ShadowKind::Drop => (0, 1000, -12),
+            ShadowKind::Contact { perspective } => (1, perspective, -12),
+            ShadowKind::Curved { curvature } => (2, 1000, curvature),
+        };
+        select(&self.shadow_kind, kind);
+        set_spin(&self.shadow_perspective, f64::from(perspective) / 100.0);
+        set_spin(&self.shadow_curvature, f64::from(curvature));
+    }
+
     /// Shows the style of the selected objects, or hides the group when
     /// none is.
     pub fn show(&self, info: Option<&ObjectInfo>) {
@@ -465,22 +541,6 @@ impl GraphicGroup {
         let style: &GraphicStyle = &info.object.style;
         let line = is_line(&info.object.kind);
         self.fill.set_shown(!line);
-        let set_color = |button: &gtk::ColorDialogButton, color: Rgba| {
-            let color = to_gdk(color);
-            if button.rgba() != color {
-                button.set_rgba(&color);
-            }
-        };
-        let set = |row: &compact::SpinRow, value: f64| {
-            if (row.value() - value).abs() > 0.001 {
-                row.set_value(value);
-            }
-        };
-        let select = |row: &compact::ComboRow, index: u32| {
-            if row.selected() != index {
-                row.set_selected(index);
-            }
-        };
         self.fill.show(style.fill.as_ref(), BLUE);
         let frame = style.frame.unwrap_or(PictureFrame::new(FrameStyle::Photo));
         let index = FrameStyle::ALL
@@ -488,52 +548,34 @@ impl GraphicGroup {
             .position(|f| *f == frame.style)
             .unwrap_or(0);
         select(&self.frame_style, index as u32);
-        set(&self.frame_scale, f64::from(frame.scale));
+        set_spin(&self.frame_scale, f64::from(frame.scale));
         match style.stroke {
             _ if style.frame.is_some() && !line => select(&self.stroke, PICTURE_FRAME),
             Some(stroke) => {
-                let index = STROKES.iter().position(|s| *s == stroke.style).unwrap_or(0);
-                select(&self.stroke, index as u32 + 1);
+                select(&self.stroke, stroke_index(stroke.style));
+                self.line_styles.mark(stroke.style);
                 set_color(&self.stroke_color, stroke.color);
-                set(&self.stroke_width, stroke.width.to_pt());
-                let end =
-                    |e: LineEnd| LineEnd::ALL.iter().position(|x| *x == e).unwrap_or(0) as u32;
-                select(&self.start, end(stroke.start));
-                select(&self.end, end(stroke.end));
+                set_spin(&self.stroke_width, stroke.width.to_pt());
+                self.start.set_value(stroke.start);
+                self.end.set_value(stroke.end);
             }
             None => {
                 select(&self.stroke, 0);
                 set_color(&self.stroke_color, Rgba::BLACK);
-                set(&self.stroke_width, 1.0);
-                select(&self.start, 0);
-                select(&self.end, 0);
+                set_spin(&self.stroke_width, 1.0);
+                self.start.set_value(LineEnd::None);
+                self.end.set_value(LineEnd::None);
             }
         }
-        let shadow = style.shadow.unwrap_or_default();
-        if self.shadow.is_active() != style.shadow.is_some() {
-            self.shadow.set_active(style.shadow.is_some());
-        }
-        set_color(&self.shadow_color, shadow.color);
-        set(&self.shadow_angle, f64::from(shadow.angle) / 100.0);
-        set(&self.shadow_offset, shadow.offset.to_pt());
-        set(&self.shadow_blur, shadow.blur.to_pt());
-        set(&self.shadow_opacity, f64::from(shadow.opacity));
-        let (kind, perspective, curvature) = match shadow.kind {
-            ShadowKind::Drop => (0, 1000, -12),
-            ShadowKind::Contact { perspective } => (1, perspective, -12),
-            ShadowKind::Curved { curvature } => (2, 1000, curvature),
-        };
-        select(&self.shadow_kind, kind);
-        set(&self.shadow_perspective, f64::from(perspective) / 100.0);
-        set(&self.shadow_curvature, f64::from(curvature));
+        self.show_shadow(style.shadow);
         if self.reflection.is_active() != style.reflection.is_some() {
             self.reflection.set_active(style.reflection.is_some());
         }
-        set(
+        set_spin(
             &self.reflection_opacity,
             f64::from(style.reflection.unwrap_or(GraphicStyle::REFLECTION)),
         );
-        set(&self.opacity, f64::from(style.opacity));
+        set_spin(&self.opacity, f64::from(style.opacity));
         let shown = |title| info.object.shown_caption(title).is_some();
         if self.title.is_active() != shown(true) {
             self.title.set_active(shown(true));
@@ -564,4 +606,71 @@ enum Part {
     Shadow,
     Reflection,
     Opacity,
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::editing::{NewShape, TextEditor};
+
+    /// AC-10 to AC-12 of docs/specs/B-124-shapes-and-lines.md.
+    #[test]
+    fn obj_35_obj_37_the_ready_choices_set_the_line_its_ends_and_the_shadow() {
+        crate::with_gtk(|| {
+            let document = desk_model::Document::new_word_processing();
+            let editor = TextEditor::new(&crate::view::DocumentView::new(), document);
+            let held = editor.clone();
+            let pane = GraphicGroup::new(Rc::new(move || Some(held.clone())));
+            let look = || editor.object_info().unwrap().object.style;
+            let show = || pane.show(editor.object_info().as_ref());
+
+            editor.insert_shape(NewShape::Rectangle);
+            show();
+            assert!(pane.ready_strokes.button().get_visible());
+            assert!(!pane.line_styles.button().get_visible());
+            let before = look();
+            pane.ready_strokes.choose("Round Dots");
+            let stroke = look().stroke.unwrap();
+            assert_eq!(stroke.style, BorderStyle::RoundDots);
+            assert_eq!(stroke.width, Length::from_points(4));
+            assert_eq!(stroke.color, before.stroke.unwrap().color);
+            // The pattern and the width are one step to undo.
+            editor.undo();
+            assert_eq!(look(), before);
+            show();
+            // A picture frame goes when a line is chosen.
+            pane.stroke.set_selected(PICTURE_FRAME);
+            assert!(look().frame.is_some());
+            pane.ready_strokes.choose("Thick Line");
+            assert_eq!(look().frame, None);
+            assert_eq!(look().stroke.unwrap().width, Length::from_points(5));
+            pane.ready_strokes.choose("No Stroke");
+            assert_eq!(look().stroke, None);
+
+            pane.ready_shadows.choose("Contact Shadow");
+            assert!(matches!(
+                look().shadow.unwrap().kind,
+                ShadowKind::Contact { .. }
+            ));
+            pane.ready_shadows.choose("Shadow Below");
+            let shadow = look().shadow.unwrap();
+            assert_eq!((shadow.kind, shadow.angle), (ShadowKind::Drop, 27_000));
+            assert!(pane.shadow.is_active());
+            pane.ready_shadows.choose("No Shadow");
+            assert_eq!(look().shadow, None);
+
+            editor.insert_shape(NewShape::Line);
+            show();
+            assert!(!pane.ready_strokes.button().get_visible());
+            pane.line_styles.choose("Long Dashes");
+            pane.end.choose("Open Circle");
+            pane.start.choose("Bar");
+            let stroke = look().stroke.unwrap();
+            assert_eq!(stroke.style, BorderStyle::LongDashed);
+            assert_eq!(
+                (stroke.start, stroke.end),
+                (LineEnd::Bar, LineEnd::OpenCircle)
+            );
+        });
+    }
 }

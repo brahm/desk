@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Desk\n"
 "Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
-"POT-Creation-Date: 2026-12-23 02:31+0000\n"
+"POT-Creation-Date: 2026-12-23 03:02+0000\n"
 "PO-Revision-Date: 2026-12-01 06:00+0000\n"
 "Last-Translator: Claude (machine translation, to be reviewed)\n"
 "Language-Team: Basque\n"
@@ -809,8 +809,8 @@ msgid "Rotate"
 msgstr "Errotazioa"
 
 #: crates/desk-ui/src/arrange_pane.rs:318 crates/desk-ui/src/chart_pane.rs:473
-#: crates/desk-ui/src/chart_pane.rs:504 crates/desk-ui/src/effects.rs:418
-#: crates/desk-ui/src/fill_rows.rs:173 crates/desk-ui/src/graphic_pane.rs:149
+#: crates/desk-ui/src/chart_pane.rs:504 crates/desk-ui/src/effects.rs:419
+#: crates/desk-ui/src/fill_rows.rs:173 crates/desk-ui/src/graphic_pane.rs:173
 msgid "Degrees, counterclockwise"
 msgstr "Graduak, erlojuaren orratzen aurkako noranzkoan"
 
@@ -907,30 +907,30 @@ msgstr "Titulua eta epigrafea"
 
 #: crates/desk-ui/src/arrange_pane.rs:389 crates/desk-ui/src/chart_pane.rs:49
 #: crates/desk-ui/src/chart_pane.rs:327 crates/desk-ui/src/chart_pane.rs:1187
-#: crates/desk-ui/src/graphic_pane.rs:165 crates/desk-ui/src/properties.rs:100
+#: crates/desk-ui/src/graphic_pane.rs:189 crates/desk-ui/src/properties.rs:100
 #: crates/desk-ui/src/table_pane.rs:250
 msgid "Title"
 msgstr "Izenburua"
 
 #: crates/desk-ui/src/arrange_pane.rs:390
-#: crates/desk-ui/src/graphic_pane.rs:166 crates/desk-ui/src/objects_pane.rs:52
+#: crates/desk-ui/src/graphic_pane.rs:190 crates/desk-ui/src/objects_pane.rs:52
 #: crates/desk-ui/src/table_pane.rs:383
 msgid "Bottom"
 msgstr "Behean"
 
 #: crates/desk-ui/src/arrange_pane.rs:390
-#: crates/desk-ui/src/graphic_pane.rs:166 crates/desk-ui/src/undo_names.rs:286
+#: crates/desk-ui/src/graphic_pane.rs:190 crates/desk-ui/src/undo_names.rs:286
 msgid "Title Position"
 msgstr "Izenburuaren kokapena"
 
 #: crates/desk-ui/src/arrange_pane.rs:390
-#: crates/desk-ui/src/graphic_pane.rs:166 crates/desk-ui/src/objects_pane.rs:52
+#: crates/desk-ui/src/graphic_pane.rs:190 crates/desk-ui/src/objects_pane.rs:52
 #: crates/desk-ui/src/table_pane.rs:383
 msgid "Top"
 msgstr "Goian"
 
 #: crates/desk-ui/src/arrange_pane.rs:391
-#: crates/desk-ui/src/graphic_pane.rs:167
+#: crates/desk-ui/src/graphic_pane.rs:191
 msgid "Caption"
 msgstr "Oin-idazkia"
 
@@ -1054,7 +1054,7 @@ msgid "Blue Square"
 msgstr "Lauki urdina"
 
 #: crates/desk-ui/src/bullet_pictures.rs:44
-#: crates/desk-ui/src/graphic_pane.rs:85 crates/desk-ui/src/picture_pane.rs:101
+#: crates/desk-ui/src/picture_pane.rs:101 crates/desk-ui/src/ready.rs:432
 msgid "Arrow"
 msgstr "Gezia"
 
@@ -1113,7 +1113,7 @@ msgid "Delete"
 msgstr "Ezabatu"
 
 #: crates/desk-ui/src/captured_pages.rs:78 crates/desk-ui/src/export.rs:200
-#: crates/desk-ui/src/lib.rs:210 crates/desk-ui/src/page_templates.rs:106
+#: crates/desk-ui/src/lib.rs:211 crates/desk-ui/src/page_templates.rs:106
 #: crates/desk-ui/src/replace_file.rs:97
 #: crates/desk-ui/src/styles_drawer.rs:560 crates/desk-ui/src/window.rs:2582
 #: crates/desk-ui/src/window.rs:3810 crates/desk-ui/src/window.rs:5775
@@ -1237,7 +1237,7 @@ msgstr "Diagramaren datuak"
 msgid "Stacked Column"
 msgstr "Zutabe pilatua"
 
-#: crates/desk-ui/src/chart_pane.rs:31 crates/desk-ui/src/graphic_pane.rs:94
+#: crates/desk-ui/src/chart_pane.rs:31 crates/desk-ui/src/ready.rs:441
 #: crates/desk-ui/src/window/tables.rs:150
 #: crates/desk-ui/src/window/tables.rs:178
 msgid "Bar"
@@ -1334,13 +1334,13 @@ msgstr "Testurak"
 #: crates/desk-ui/src/format_pane.rs:40 crates/desk-ui/src/format_pane.rs:101
 #: crates/desk-ui/src/format_pane.rs:137 crates/desk-ui/src/format_pane.rs:249
 #: crates/desk-ui/src/format_pane.rs:284 crates/desk-ui/src/format_pane.rs:291
-#: crates/desk-ui/src/graphic_pane.rs:84 crates/desk-ui/src/graphic_pane.rs:117
-#: crates/desk-ui/src/graphic_pane.rs:119 crates/desk-ui/src/links_pane.rs:375
+#: crates/desk-ui/src/graphic_pane.rs:133
+#: crates/desk-ui/src/graphic_pane.rs:135 crates/desk-ui/src/links_pane.rs:375
 #: crates/desk-ui/src/lists_pane.rs:59 crates/desk-ui/src/mail_merge.rs:153
 #: crates/desk-ui/src/media_pane.rs:97
 #: crates/desk-ui/src/page_templates_pane.rs:29
 #: crates/desk-ui/src/page_templates_pane.rs:126
-#: crates/desk-ui/src/styles_drawer.rs:868
+#: crates/desk-ui/src/ready.rs:431 crates/desk-ui/src/styles_drawer.rs:868
 #: crates/desk-ui/src/styles_drawer.rs:1026
 #: crates/desk-ui/src/styles_drawer.rs:1031
 #: crates/desk-ui/src/styles_drawer.rs:1100 crates/desk-ui/src/tab_stops.rs:50
@@ -1450,14 +1450,14 @@ msgstr "Barren arteko tartea"
 #: crates/desk-ui/src/chart_pane.rs:332 crates/desk-ui/src/chart_pane.rs:336
 #: crates/desk-ui/src/chart_pane.rs:338 crates/desk-ui/src/chart_pane.rs:343
 #: crates/desk-ui/src/chart_pane.rs:375 crates/desk-ui/src/custom_format.rs:59
-#: crates/desk-ui/src/drop_cap_pane.rs:83 crates/desk-ui/src/effects.rs:338
-#: crates/desk-ui/src/effects.rs:436 crates/desk-ui/src/fill_rows.rs:238
+#: crates/desk-ui/src/drop_cap_pane.rs:84 crates/desk-ui/src/effects.rs:338
+#: crates/desk-ui/src/effects.rs:437 crates/desk-ui/src/fill_rows.rs:238
 #: crates/desk-ui/src/fill_rows.rs:245 crates/desk-ui/src/fill_rows.rs:247
-#: crates/desk-ui/src/fonts.rs:555 crates/desk-ui/src/graphic_pane.rs:130
-#: crates/desk-ui/src/graphic_pane.rs:146
-#: crates/desk-ui/src/graphic_pane.rs:155
-#: crates/desk-ui/src/graphic_pane.rs:161
-#: crates/desk-ui/src/graphic_pane.rs:163 crates/desk-ui/src/lists_pane.rs:261
+#: crates/desk-ui/src/fonts.rs:555 crates/desk-ui/src/graphic_pane.rs:149
+#: crates/desk-ui/src/graphic_pane.rs:170
+#: crates/desk-ui/src/graphic_pane.rs:179
+#: crates/desk-ui/src/graphic_pane.rs:185
+#: crates/desk-ui/src/graphic_pane.rs:187 crates/desk-ui/src/lists_pane.rs:261
 #: crates/desk-ui/src/media_pane.rs:105
 msgid "Percent"
 msgstr "Ehunekoa"
@@ -1585,12 +1585,12 @@ msgstr "Tamaina"
 
 #: crates/desk-ui/src/chart_pane.rs:417 crates/desk-ui/src/drop_cap_pane.rs:70
 #: crates/desk-ui/src/drop_cap_pane.rs:75 crates/desk-ui/src/effects.rs:349
-#: crates/desk-ui/src/effects.rs:388 crates/desk-ui/src/effects.rs:424
-#: crates/desk-ui/src/effects.rs:430 crates/desk-ui/src/fonts.rs:563
+#: crates/desk-ui/src/effects.rs:389 crates/desk-ui/src/effects.rs:425
+#: crates/desk-ui/src/effects.rs:431 crates/desk-ui/src/fonts.rs:563
 #: crates/desk-ui/src/fonts.rs:571 crates/desk-ui/src/formatting.rs:246
-#: crates/desk-ui/src/graphic_pane.rs:134
-#: crates/desk-ui/src/graphic_pane.rs:151
 #: crates/desk-ui/src/graphic_pane.rs:153
+#: crates/desk-ui/src/graphic_pane.rs:175
+#: crates/desk-ui/src/graphic_pane.rs:177
 #: crates/desk-ui/src/object_text_pane.rs:119
 #: crates/desk-ui/src/preferences.rs:69 crates/desk-ui/src/shape_pane.rs:118
 #: crates/desk-ui/src/table_pane.rs:258 crates/desk-ui/src/table_pane.rs:329
@@ -1777,7 +1777,7 @@ msgid "Data Symbol"
 msgstr "Datu-ikurra"
 
 #: crates/desk-ui/src/chart_pane.rs:573 crates/desk-ui/src/effects.rs:90
-#: crates/desk-ui/src/graphic_pane.rs:86
+#: crates/desk-ui/src/ready.rs:433
 msgid "Circle"
 msgstr "Zirkulua"
 
@@ -1785,12 +1785,12 @@ msgstr "Zirkulua"
 msgid "Triangle"
 msgstr "Triangelua"
 
-#: crates/desk-ui/src/chart_pane.rs:575 crates/desk-ui/src/graphic_pane.rs:90
+#: crates/desk-ui/src/chart_pane.rs:575 crates/desk-ui/src/ready.rs:437
 msgid "Square"
 msgstr "Karratua"
 
-#: crates/desk-ui/src/chart_pane.rs:576 crates/desk-ui/src/graphic_pane.rs:87
-#: crates/desk-ui/src/picture_pane.rs:100
+#: crates/desk-ui/src/chart_pane.rs:576 crates/desk-ui/src/picture_pane.rs:100
+#: crates/desk-ui/src/ready.rs:434
 msgid "Diamond"
 msgstr "Erronboa"
 
@@ -4053,7 +4053,7 @@ msgid "_Stop"
 msgstr "_Gelditu"
 
 #: crates/desk-ui/src/drop_cap_pane.rs:47
-#: crates/desk-ui/src/drop_cap_pane.rs:87 crates/desk-ui/src/undo_names.rs:66
+#: crates/desk-ui/src/drop_cap_pane.rs:88 crates/desk-ui/src/undo_names.rs:66
 msgid "Drop Cap"
 msgstr "Letra kapitala"
 
@@ -4115,15 +4115,15 @@ msgstr "Ertzaren zabalera"
 msgid "Border Style"
 msgstr "Ertzaren estiloa"
 
-#: crates/desk-ui/src/drop_cap_pane.rs:80
+#: crates/desk-ui/src/drop_cap_pane.rs:81
 msgid "Letter Size"
 msgstr "Letraren tamaina"
 
-#: crates/desk-ui/src/drop_cap_pane.rs:81
+#: crates/desk-ui/src/drop_cap_pane.rs:82
 msgid "Percent of the shape"
 msgstr "Formaren ehunekoa"
 
-#: crates/desk-ui/src/drop_cap_pane.rs:82 crates/desk-ui/src/shape_pane.rs:117
+#: crates/desk-ui/src/drop_cap_pane.rs:83 crates/desk-ui/src/shape_pane.rs:117
 msgid "Corner Radius"
 msgstr "Izkinen erradioa"
 
@@ -4449,11 +4449,11 @@ msgstr "Puntu karratuak"
 msgid "Dashes"
 msgstr "Marrak"
 
-#: crates/desk-ui/src/effects.rs:201
+#: crates/desk-ui/src/effects.rs:201 crates/desk-ui/src/ready.rs:279
 msgid "Long Dashes"
 msgstr "Marratxo luzeak"
 
-#: crates/desk-ui/src/effects.rs:202
+#: crates/desk-ui/src/effects.rs:202 crates/desk-ui/src/ready.rs:280
 msgid "Round Dots"
 msgstr "Puntu biribilak"
 
@@ -4469,7 +4469,7 @@ msgstr "Pintzel lodia"
 msgid "Chisel Pen"
 msgstr "Zizel-luma"
 
-#: crates/desk-ui/src/effects.rs:206
+#: crates/desk-ui/src/effects.rs:206 crates/desk-ui/src/ready.rs:284
 msgid "Dry Brush"
 msgstr "Pintzel lehorra"
 
@@ -4529,48 +4529,48 @@ msgstr "Ertzak eta marrak"
 msgid "Line Style"
 msgstr "Lerro-estiloa"
 
-#: crates/desk-ui/src/effects.rs:387
+#: crates/desk-ui/src/effects.rs:388
 msgid "Line Width"
 msgstr "Lerro-zabalera"
 
-#: crates/desk-ui/src/effects.rs:390
+#: crates/desk-ui/src/effects.rs:391
 msgid "Line Color"
 msgstr "Lerro-kolorea"
 
-#: crates/desk-ui/src/effects.rs:394 crates/desk-ui/src/undo_names.rs:100
+#: crates/desk-ui/src/effects.rs:395 crates/desk-ui/src/undo_names.rs:100
 msgid "Offset"
 msgstr "Desplazamendua"
 
-#: crates/desk-ui/src/effects.rs:395
+#: crates/desk-ui/src/effects.rs:396
 msgid "Points from the text"
 msgstr "Puntuak testutik"
 
-#: crates/desk-ui/src/effects.rs:398
+#: crates/desk-ui/src/effects.rs:399
 msgid "Background and Borders"
 msgstr "Atzeko planoa eta ertzak"
 
-#: crates/desk-ui/src/effects.rs:407 crates/desk-ui/src/effects.rs:438
+#: crates/desk-ui/src/effects.rs:408 crates/desk-ui/src/effects.rs:439
 #: crates/desk-ui/src/undo_names.rs:246
 msgid "Text Shadow"
 msgstr "Testuaren itzala"
 
-#: crates/desk-ui/src/effects.rs:415 crates/desk-ui/src/fonts.rs:577
-#: crates/desk-ui/src/graphic_pane.rs:148
+#: crates/desk-ui/src/effects.rs:416 crates/desk-ui/src/fonts.rs:577
+#: crates/desk-ui/src/graphic_pane.rs:172
 msgid "Shadow Angle"
 msgstr "Itzalaren angelua"
 
-#: crates/desk-ui/src/effects.rs:421 crates/desk-ui/src/fonts.rs:569
-#: crates/desk-ui/src/graphic_pane.rs:150
+#: crates/desk-ui/src/effects.rs:422 crates/desk-ui/src/fonts.rs:569
+#: crates/desk-ui/src/graphic_pane.rs:174
 msgid "Shadow Offset"
 msgstr "Itzalaren desplazamendua"
 
-#: crates/desk-ui/src/effects.rs:427 crates/desk-ui/src/fonts.rs:561
-#: crates/desk-ui/src/graphic_pane.rs:152
+#: crates/desk-ui/src/effects.rs:428 crates/desk-ui/src/fonts.rs:561
+#: crates/desk-ui/src/graphic_pane.rs:176
 msgid "Shadow Blur"
 msgstr "Itzalaren lausotzea"
 
-#: crates/desk-ui/src/effects.rs:433 crates/desk-ui/src/fonts.rs:553
-#: crates/desk-ui/src/graphic_pane.rs:154
+#: crates/desk-ui/src/effects.rs:434 crates/desk-ui/src/fonts.rs:553
+#: crates/desk-ui/src/graphic_pane.rs:178
 msgid "Shadow Opacity"
 msgstr "Itzalaren opakutasuna"
 
@@ -5382,13 +5382,13 @@ msgstr "Bestela, testuaren kolorea"
 msgid "Strikethrough Color"
 msgstr "Marratuaren kolorea"
 
-#: crates/desk-ui/src/fonts.rs:544 crates/desk-ui/src/graphic_pane.rs:138
+#: crates/desk-ui/src/fonts.rs:544 crates/desk-ui/src/graphic_pane.rs:160
 #: crates/desk-ui/src/object_styles_pane.rs:50
 #: crates/desk-ui/src/undo_names.rs:243
 msgid "Shadow"
 msgstr "Itzala"
 
-#: crates/desk-ui/src/fonts.rs:579 crates/desk-ui/src/graphic_pane.rs:144
+#: crates/desk-ui/src/fonts.rs:579 crates/desk-ui/src/graphic_pane.rs:168
 msgid "Degrees"
 msgstr "Graduak"
 
@@ -5601,7 +5601,7 @@ msgstr "Gehiago"
 msgid "Media"
 msgstr "Multimedia"
 
-#: crates/desk-ui/src/formatting.rs:402 crates/desk-ui/src/graphic_pane.rs:35
+#: crates/desk-ui/src/formatting.rs:402 crates/desk-ui/src/graphic_pane.rs:41
 #: crates/desk-ui/src/object_styles_pane.rs:53
 msgid "Gallery"
 msgstr "Galeria"
@@ -5735,120 +5735,99 @@ msgstr "Erakutsi"
 msgid "Remove"
 msgstr "Kendu"
 
-#: crates/desk-ui/src/graphic_pane.rs:34
+#: crates/desk-ui/src/graphic_pane.rs:40
 #: crates/desk-ui/src/object_styles_pane.rs:52
 msgid "Photo"
 msgstr "Argazkia"
 
-#: crates/desk-ui/src/graphic_pane.rs:36
+#: crates/desk-ui/src/graphic_pane.rs:42
 msgid "Classic"
 msgstr "Klasikoa"
 
-#: crates/desk-ui/src/graphic_pane.rs:37
+#: crates/desk-ui/src/graphic_pane.rs:43
 msgid "Metal"
 msgstr "Metala"
 
-#: crates/desk-ui/src/graphic_pane.rs:38
+#: crates/desk-ui/src/graphic_pane.rs:44
 msgid "Tape"
 msgstr "Zinta"
 
-#: crates/desk-ui/src/graphic_pane.rs:88
-msgid "Open Arrow"
-msgstr "Gezi irekia"
-
-#: crates/desk-ui/src/graphic_pane.rs:89
-#: crates/desk-ui/src/shape_library.rs:383
-msgid "Notched Arrow"
-msgstr "Gezi koskaduna"
-
-#: crates/desk-ui/src/graphic_pane.rs:91
-msgid "Open Square"
-msgstr "Karratu hutsa"
-
-#: crates/desk-ui/src/graphic_pane.rs:92
-msgid "Open Circle"
-msgstr "Zirkulu hutsa"
-
-#: crates/desk-ui/src/graphic_pane.rs:93
-msgid "Reversed Arrow"
-msgstr "Alderantzizko gezia"
-
-#: crates/desk-ui/src/graphic_pane.rs:121
+#: crates/desk-ui/src/graphic_pane.rs:137
 msgid "Picture Frame"
 msgstr "Irudi-markoa"
 
-#: crates/desk-ui/src/graphic_pane.rs:123
+#: crates/desk-ui/src/graphic_pane.rs:139
 msgid "Stroke"
 msgstr "Trazua"
 
-#: crates/desk-ui/src/graphic_pane.rs:128
+#: crates/desk-ui/src/graphic_pane.rs:147
 #: crates/desk-ui/src/shape_library.rs:338
 msgid "Frame"
 msgstr "Markoa"
 
-#: crates/desk-ui/src/graphic_pane.rs:129
+#: crates/desk-ui/src/graphic_pane.rs:148
 msgid "Frame Thickness"
 msgstr "Markoaren lodiera"
 
-#: crates/desk-ui/src/graphic_pane.rs:131
+#: crates/desk-ui/src/graphic_pane.rs:150
 msgid "Stroke Color"
 msgstr "Trazuaren kolorea"
 
-#: crates/desk-ui/src/graphic_pane.rs:132
+#: crates/desk-ui/src/graphic_pane.rs:151
 msgid "Stroke Width"
 msgstr "Trazuaren zabalera"
 
-#: crates/desk-ui/src/graphic_pane.rs:136
+#: crates/desk-ui/src/graphic_pane.rs:158
 msgid "Start of the Line"
 msgstr "Lerroaren hasiera"
 
-#: crates/desk-ui/src/graphic_pane.rs:137
+#: crates/desk-ui/src/graphic_pane.rs:159
 msgid "End of the Line"
 msgstr "Lerroaren amaiera"
 
-#: crates/desk-ui/src/graphic_pane.rs:140
+#: crates/desk-ui/src/graphic_pane.rs:164
 msgid "Shadow Kind"
 msgstr "Itzal mota"
 
-#: crates/desk-ui/src/graphic_pane.rs:141
+#: crates/desk-ui/src/graphic_pane.rs:165 crates/desk-ui/src/ready.rs:323
 msgid "Contact Shadow"
 msgstr "Kontaktu-itzala"
 
-#: crates/desk-ui/src/graphic_pane.rs:141
+#: crates/desk-ui/src/graphic_pane.rs:165
 msgid "Curved Shadow"
 msgstr "Itzal kurbatua"
 
-#: crates/desk-ui/src/graphic_pane.rs:141
+#: crates/desk-ui/src/graphic_pane.rs:165
 msgid "Drop Shadow"
 msgstr "Itzal proiektatua"
 
-#: crates/desk-ui/src/graphic_pane.rs:143
+#: crates/desk-ui/src/graphic_pane.rs:167
 msgid "Shadow Perspective"
 msgstr "Itzalaren perspektiba"
 
-#: crates/desk-ui/src/graphic_pane.rs:145
+#: crates/desk-ui/src/graphic_pane.rs:169
 msgid "Shadow Curvature"
 msgstr "Itzalaren kurbadura"
 
-#: crates/desk-ui/src/graphic_pane.rs:147
+#: crates/desk-ui/src/graphic_pane.rs:171
 msgid "Shadow Color"
 msgstr "Itzalaren kolorea"
 
-#: crates/desk-ui/src/graphic_pane.rs:158
+#: crates/desk-ui/src/graphic_pane.rs:182
 #: crates/desk-ui/src/object_styles_pane.rs:51
 #: crates/desk-ui/src/undo_names.rs:239
 msgid "Reflection"
 msgstr "Islapena"
 
-#: crates/desk-ui/src/graphic_pane.rs:160
+#: crates/desk-ui/src/graphic_pane.rs:184
 msgid "Reflection Opacity"
 msgstr "Islapenaren opakutasuna"
 
-#: crates/desk-ui/src/graphic_pane.rs:162
+#: crates/desk-ui/src/graphic_pane.rs:186
 msgid "Opacity"
 msgstr "Opakutasuna"
 
-#: crates/desk-ui/src/graphic_pane.rs:168
+#: crates/desk-ui/src/graphic_pane.rs:192
 msgid "Graphic"
 msgstr "Grafikoa"
 
@@ -6589,15 +6568,15 @@ msgstr "Barneko marjina"
 msgid "Outside Margin"
 msgstr "Kanpoko marjina"
 
-#: crates/desk-ui/src/lib.rs:205
+#: crates/desk-ui/src/lib.rs:206
 msgid "Cannot Open Help"
 msgstr "Ezin da laguntza ireki"
 
-#: crates/desk-ui/src/lib.rs:207
+#: crates/desk-ui/src/lib.rs:208
 msgid "The help browser of the desktop, Yelp, is needed to read the guide."
 msgstr "Mahaigaineko laguntza-arakatzailea, Yelp, behar da gida irakurtzeko."
 
-#: crates/desk-ui/src/lib.rs:660
+#: crates/desk-ui/src/lib.rs:661
 msgid ""
 "The font {requested} is not installed, so {used} is used, which has the same "
 "metrics."
@@ -6605,7 +6584,7 @@ msgstr ""
 "{requested} letra-tipoa ez dago instalatuta; beraz, {used} erabiltzen da, "
 "neurri berak dituena."
 
-#: crates/desk-ui/src/lib.rs:663
+#: crates/desk-ui/src/lib.rs:664
 msgid ""
 "The font {requested} is not installed, so {used} is used, which looks alike; "
 "lines may break elsewhere."
@@ -6613,7 +6592,7 @@ msgstr ""
 "{requested} letra-tipoa ez dago instalatuta; beraz, {used} erabiltzen da, "
 "itxura antzekoa duena; lerroak beste leku batean zatitu daitezke."
 
-#: crates/desk-ui/src/lib.rs:666
+#: crates/desk-ui/src/lib.rs:667
 msgid ""
 "The font {requested} is not installed, so {used} is used; lines may break "
 "elsewhere."
@@ -6621,41 +6600,41 @@ msgstr ""
 "{requested} letra-tipoa ez dago instalatuta; beraz, {used} erabiltzen da; "
 "lerroak beste leku batean zatitu daitezke."
 
-#: crates/desk-ui/src/lib.rs:1006 crates/desk-ui/src/window.rs:1611
+#: crates/desk-ui/src/lib.rs:1007 crates/desk-ui/src/window.rs:1611
 #: crates/desk-ui/src/window.rs:3399
 msgid "Untitled"
 msgstr "Izengabea"
 
-#: crates/desk-ui/src/lib.rs:1009
+#: crates/desk-ui/src/lib.rs:1010
 msgid "Recover Unsaved Changes?"
 msgstr "Berreskuratu gorde gabeko aldaketak?"
 
-#: crates/desk-ui/src/lib.rs:1015
+#: crates/desk-ui/src/lib.rs:1016
 msgid ""
 "{app} closed unexpectedly. The changes to this document were kept: {names}."
 msgstr ""
 "{app} ustekabean itxi da. Dokumentu honen aldaketak gorde dira: {names}."
 
-#: crates/desk-ui/src/lib.rs:1017
+#: crates/desk-ui/src/lib.rs:1018
 msgid ""
 "{app} closed unexpectedly. The changes to these documents were kept: {names}."
 msgstr ""
 "{app} ustekabean itxi da. Dokumentu hauen aldaketak gorde dira: {names}."
 
-#: crates/desk-ui/src/lib.rs:1023 crates/desk-ui/src/window.rs:4162
+#: crates/desk-ui/src/lib.rs:1024 crates/desk-ui/src/window.rs:4162
 #: crates/desk-ui/src/window.rs:4216
 msgid "_Discard"
 msgstr "_Alde batera utzi"
 
-#: crates/desk-ui/src/lib.rs:1024
+#: crates/desk-ui/src/lib.rs:1025
 msgid "_Recover"
 msgstr "_Berreskuratu"
 
-#: crates/desk-ui/src/lib.rs:1059
+#: crates/desk-ui/src/lib.rs:1060
 msgid "Open a Document"
 msgstr "Ireki dokumentu bat"
 
-#: crates/desk-ui/src/lib.rs:1081
+#: crates/desk-ui/src/lib.rs:1082
 msgid "All Documents"
 msgstr "Dokumentu guztiak"
 
@@ -8133,6 +8112,78 @@ msgstr "Gako-hitzak, komaz bereizita"
 #: crates/desk-ui/src/properties.rs:129
 msgid "Document Info"
 msgstr "Dokumentuaren informazioa"
+
+#: crates/desk-ui/src/ready.rs:240
+msgid "Line Styles"
+msgstr "Marra-estiloak"
+
+#: crates/desk-ui/src/ready.rs:276
+msgid "Thin Line"
+msgstr "Marra mehea"
+
+#: crates/desk-ui/src/ready.rs:277
+msgid "Medium Line"
+msgstr "Marra ertaina"
+
+#: crates/desk-ui/src/ready.rs:278
+msgid "Thick Line"
+msgstr "Marra lodia"
+
+#: crates/desk-ui/src/ready.rs:299
+msgid "Ready Strokes"
+msgstr "Prest dauden trazuak"
+
+#: crates/desk-ui/src/ready.rs:301
+msgid "No Stroke"
+msgstr "Trazurik ez"
+
+#: crates/desk-ui/src/ready.rs:314
+msgid "Shadow at the Bottom Right"
+msgstr "Itzala behean eskuinean"
+
+#: crates/desk-ui/src/ready.rs:315
+msgid "Shadow Below"
+msgstr "Itzala azpian"
+
+#: crates/desk-ui/src/ready.rs:316
+msgid "Shadow at the Bottom Left"
+msgstr "Itzala behean ezkerrean"
+
+#: crates/desk-ui/src/ready.rs:317
+msgid "Shadow All Around"
+msgstr "Itzala inguru osoan"
+
+#: crates/desk-ui/src/ready.rs:325
+msgid "Sharp Shadow"
+msgstr "Itzal zorrotza"
+
+#: crates/desk-ui/src/ready.rs:336
+msgid "Ready Shadows"
+msgstr "Prest dauden itzalak"
+
+#: crates/desk-ui/src/ready.rs:338
+msgid "No Shadow"
+msgstr "Itzalik ez"
+
+#: crates/desk-ui/src/ready.rs:435
+msgid "Open Arrow"
+msgstr "Gezi irekia"
+
+#: crates/desk-ui/src/ready.rs:436 crates/desk-ui/src/shape_library.rs:383
+msgid "Notched Arrow"
+msgstr "Gezi koskaduna"
+
+#: crates/desk-ui/src/ready.rs:438
+msgid "Open Square"
+msgstr "Karratu hutsa"
+
+#: crates/desk-ui/src/ready.rs:439
+msgid "Open Circle"
+msgstr "Zirkulu hutsa"
+
+#: crates/desk-ui/src/ready.rs:440
+msgid "Reversed Arrow"
+msgstr "Alderantzizko gezia"
 
 #: crates/desk-ui/src/record_dialog.rs:47
 msgid "Stop Recording"

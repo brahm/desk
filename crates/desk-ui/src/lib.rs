@@ -87,6 +87,7 @@ mod picture_pane;
 mod preferences;
 mod profile;
 mod properties;
+mod ready;
 mod record_dialog;
 mod recorder;
 mod recovery;

@@ -224,6 +224,12 @@ fn lay_out_captions(document: &Document, placed: &mut PlacedObject, system: &mut
 }
 
 impl PlacedObject {
+    /// An object placed by itself, with none of what a layout puts in it,
+    /// for a picture of its look.
+    pub fn alone(object: &Object) -> Self {
+        Self::new(object, None, 0.0)
+    }
+
     /// An object placed with its frame moved down by `dy`, as its anchor
     /// says, with the objects of a group moved with it.
     pub(crate) fn new(object: &Object, paragraph: Option<usize>, dy: f32) -> Self {

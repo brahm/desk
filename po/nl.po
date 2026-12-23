@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Desk\n"
 "Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
-"POT-Creation-Date: 2026-12-23 02:31+0000\n"
+"POT-Creation-Date: 2026-12-23 03:02+0000\n"
 "PO-Revision-Date: 2026-12-01 06:00+0000\n"
 "Last-Translator: Claude (machine translation, to be reviewed)\n"
 "Language-Team: Dutch\n"
@@ -809,8 +809,8 @@ msgid "Rotate"
 msgstr "Draaien"
 
 #: crates/desk-ui/src/arrange_pane.rs:318 crates/desk-ui/src/chart_pane.rs:473
-#: crates/desk-ui/src/chart_pane.rs:504 crates/desk-ui/src/effects.rs:418
-#: crates/desk-ui/src/fill_rows.rs:173 crates/desk-ui/src/graphic_pane.rs:149
+#: crates/desk-ui/src/chart_pane.rs:504 crates/desk-ui/src/effects.rs:419
+#: crates/desk-ui/src/fill_rows.rs:173 crates/desk-ui/src/graphic_pane.rs:173
 msgid "Degrees, counterclockwise"
 msgstr "Graden, tegen de klok in"
 
@@ -909,30 +909,30 @@ msgstr "Titel en bijschrift"
 
 #: crates/desk-ui/src/arrange_pane.rs:389 crates/desk-ui/src/chart_pane.rs:49
 #: crates/desk-ui/src/chart_pane.rs:327 crates/desk-ui/src/chart_pane.rs:1187
-#: crates/desk-ui/src/graphic_pane.rs:165 crates/desk-ui/src/properties.rs:100
+#: crates/desk-ui/src/graphic_pane.rs:189 crates/desk-ui/src/properties.rs:100
 #: crates/desk-ui/src/table_pane.rs:250
 msgid "Title"
 msgstr "Titel"
 
 #: crates/desk-ui/src/arrange_pane.rs:390
-#: crates/desk-ui/src/graphic_pane.rs:166 crates/desk-ui/src/objects_pane.rs:52
+#: crates/desk-ui/src/graphic_pane.rs:190 crates/desk-ui/src/objects_pane.rs:52
 #: crates/desk-ui/src/table_pane.rs:383
 msgid "Bottom"
 msgstr "Onder"
 
 #: crates/desk-ui/src/arrange_pane.rs:390
-#: crates/desk-ui/src/graphic_pane.rs:166 crates/desk-ui/src/undo_names.rs:286
+#: crates/desk-ui/src/graphic_pane.rs:190 crates/desk-ui/src/undo_names.rs:286
 msgid "Title Position"
 msgstr "Titelpositie"
 
 #: crates/desk-ui/src/arrange_pane.rs:390
-#: crates/desk-ui/src/graphic_pane.rs:166 crates/desk-ui/src/objects_pane.rs:52
+#: crates/desk-ui/src/graphic_pane.rs:190 crates/desk-ui/src/objects_pane.rs:52
 #: crates/desk-ui/src/table_pane.rs:383
 msgid "Top"
 msgstr "Boven"
 
 #: crates/desk-ui/src/arrange_pane.rs:391
-#: crates/desk-ui/src/graphic_pane.rs:167
+#: crates/desk-ui/src/graphic_pane.rs:191
 msgid "Caption"
 msgstr "Bijschrift"
 
@@ -1056,7 +1056,7 @@ msgid "Blue Square"
 msgstr "Blauw vierkant"
 
 #: crates/desk-ui/src/bullet_pictures.rs:44
-#: crates/desk-ui/src/graphic_pane.rs:85 crates/desk-ui/src/picture_pane.rs:101
+#: crates/desk-ui/src/picture_pane.rs:101 crates/desk-ui/src/ready.rs:432
 msgid "Arrow"
 msgstr "Pijl"
 
@@ -1115,7 +1115,7 @@ msgid "Delete"
 msgstr "Verwijderen"
 
 #: crates/desk-ui/src/captured_pages.rs:78 crates/desk-ui/src/export.rs:200
-#: crates/desk-ui/src/lib.rs:210 crates/desk-ui/src/page_templates.rs:106
+#: crates/desk-ui/src/lib.rs:211 crates/desk-ui/src/page_templates.rs:106
 #: crates/desk-ui/src/replace_file.rs:97
 #: crates/desk-ui/src/styles_drawer.rs:560 crates/desk-ui/src/window.rs:2582
 #: crates/desk-ui/src/window.rs:3810 crates/desk-ui/src/window.rs:5775
@@ -1239,7 +1239,7 @@ msgstr "Diagramgegevens"
 msgid "Stacked Column"
 msgstr "Gestapelde kolom"
 
-#: crates/desk-ui/src/chart_pane.rs:31 crates/desk-ui/src/graphic_pane.rs:94
+#: crates/desk-ui/src/chart_pane.rs:31 crates/desk-ui/src/ready.rs:441
 #: crates/desk-ui/src/window/tables.rs:150
 #: crates/desk-ui/src/window/tables.rs:178
 msgid "Bar"
@@ -1336,13 +1336,13 @@ msgstr "Texturen"
 #: crates/desk-ui/src/format_pane.rs:40 crates/desk-ui/src/format_pane.rs:101
 #: crates/desk-ui/src/format_pane.rs:137 crates/desk-ui/src/format_pane.rs:249
 #: crates/desk-ui/src/format_pane.rs:284 crates/desk-ui/src/format_pane.rs:291
-#: crates/desk-ui/src/graphic_pane.rs:84 crates/desk-ui/src/graphic_pane.rs:117
-#: crates/desk-ui/src/graphic_pane.rs:119 crates/desk-ui/src/links_pane.rs:375
+#: crates/desk-ui/src/graphic_pane.rs:133
+#: crates/desk-ui/src/graphic_pane.rs:135 crates/desk-ui/src/links_pane.rs:375
 #: crates/desk-ui/src/lists_pane.rs:59 crates/desk-ui/src/mail_merge.rs:153
 #: crates/desk-ui/src/media_pane.rs:97
 #: crates/desk-ui/src/page_templates_pane.rs:29
 #: crates/desk-ui/src/page_templates_pane.rs:126
-#: crates/desk-ui/src/styles_drawer.rs:868
+#: crates/desk-ui/src/ready.rs:431 crates/desk-ui/src/styles_drawer.rs:868
 #: crates/desk-ui/src/styles_drawer.rs:1026
 #: crates/desk-ui/src/styles_drawer.rs:1031
 #: crates/desk-ui/src/styles_drawer.rs:1100 crates/desk-ui/src/tab_stops.rs:50
@@ -1452,14 +1452,14 @@ msgstr "Ruimte tussen staven"
 #: crates/desk-ui/src/chart_pane.rs:332 crates/desk-ui/src/chart_pane.rs:336
 #: crates/desk-ui/src/chart_pane.rs:338 crates/desk-ui/src/chart_pane.rs:343
 #: crates/desk-ui/src/chart_pane.rs:375 crates/desk-ui/src/custom_format.rs:59
-#: crates/desk-ui/src/drop_cap_pane.rs:83 crates/desk-ui/src/effects.rs:338
-#: crates/desk-ui/src/effects.rs:436 crates/desk-ui/src/fill_rows.rs:238
+#: crates/desk-ui/src/drop_cap_pane.rs:84 crates/desk-ui/src/effects.rs:338
+#: crates/desk-ui/src/effects.rs:437 crates/desk-ui/src/fill_rows.rs:238
 #: crates/desk-ui/src/fill_rows.rs:245 crates/desk-ui/src/fill_rows.rs:247
-#: crates/desk-ui/src/fonts.rs:555 crates/desk-ui/src/graphic_pane.rs:130
-#: crates/desk-ui/src/graphic_pane.rs:146
-#: crates/desk-ui/src/graphic_pane.rs:155
-#: crates/desk-ui/src/graphic_pane.rs:161
-#: crates/desk-ui/src/graphic_pane.rs:163 crates/desk-ui/src/lists_pane.rs:261
+#: crates/desk-ui/src/fonts.rs:555 crates/desk-ui/src/graphic_pane.rs:149
+#: crates/desk-ui/src/graphic_pane.rs:170
+#: crates/desk-ui/src/graphic_pane.rs:179
+#: crates/desk-ui/src/graphic_pane.rs:185
+#: crates/desk-ui/src/graphic_pane.rs:187 crates/desk-ui/src/lists_pane.rs:261
 #: crates/desk-ui/src/media_pane.rs:105
 msgid "Percent"
 msgstr "Procent"
@@ -1587,12 +1587,12 @@ msgstr "Grootte"
 
 #: crates/desk-ui/src/chart_pane.rs:417 crates/desk-ui/src/drop_cap_pane.rs:70
 #: crates/desk-ui/src/drop_cap_pane.rs:75 crates/desk-ui/src/effects.rs:349
-#: crates/desk-ui/src/effects.rs:388 crates/desk-ui/src/effects.rs:424
-#: crates/desk-ui/src/effects.rs:430 crates/desk-ui/src/fonts.rs:563
+#: crates/desk-ui/src/effects.rs:389 crates/desk-ui/src/effects.rs:425
+#: crates/desk-ui/src/effects.rs:431 crates/desk-ui/src/fonts.rs:563
 #: crates/desk-ui/src/fonts.rs:571 crates/desk-ui/src/formatting.rs:246
-#: crates/desk-ui/src/graphic_pane.rs:134
-#: crates/desk-ui/src/graphic_pane.rs:151
 #: crates/desk-ui/src/graphic_pane.rs:153
+#: crates/desk-ui/src/graphic_pane.rs:175
+#: crates/desk-ui/src/graphic_pane.rs:177
 #: crates/desk-ui/src/object_text_pane.rs:119
 #: crates/desk-ui/src/preferences.rs:69 crates/desk-ui/src/shape_pane.rs:118
 #: crates/desk-ui/src/table_pane.rs:258 crates/desk-ui/src/table_pane.rs:329
@@ -1779,7 +1779,7 @@ msgid "Data Symbol"
 msgstr "Gegevenssymbool"
 
 #: crates/desk-ui/src/chart_pane.rs:573 crates/desk-ui/src/effects.rs:90
-#: crates/desk-ui/src/graphic_pane.rs:86
+#: crates/desk-ui/src/ready.rs:433
 msgid "Circle"
 msgstr "Cirkel"
 
@@ -1787,12 +1787,12 @@ msgstr "Cirkel"
 msgid "Triangle"
 msgstr "Driehoek"
 
-#: crates/desk-ui/src/chart_pane.rs:575 crates/desk-ui/src/graphic_pane.rs:90
+#: crates/desk-ui/src/chart_pane.rs:575 crates/desk-ui/src/ready.rs:437
 msgid "Square"
 msgstr "Vierkant"
 
-#: crates/desk-ui/src/chart_pane.rs:576 crates/desk-ui/src/graphic_pane.rs:87
-#: crates/desk-ui/src/picture_pane.rs:100
+#: crates/desk-ui/src/chart_pane.rs:576 crates/desk-ui/src/picture_pane.rs:100
+#: crates/desk-ui/src/ready.rs:434
 msgid "Diamond"
 msgstr "Ruit"
 
@@ -4056,7 +4056,7 @@ msgid "_Stop"
 msgstr "_Stoppen"
 
 #: crates/desk-ui/src/drop_cap_pane.rs:47
-#: crates/desk-ui/src/drop_cap_pane.rs:87 crates/desk-ui/src/undo_names.rs:66
+#: crates/desk-ui/src/drop_cap_pane.rs:88 crates/desk-ui/src/undo_names.rs:66
 msgid "Drop Cap"
 msgstr "Initiaal"
 
@@ -4118,15 +4118,15 @@ msgstr "Randbreedte"
 msgid "Border Style"
 msgstr "Randstijl"
 
-#: crates/desk-ui/src/drop_cap_pane.rs:80
+#: crates/desk-ui/src/drop_cap_pane.rs:81
 msgid "Letter Size"
 msgstr "Lettergrootte"
 
-#: crates/desk-ui/src/drop_cap_pane.rs:81
+#: crates/desk-ui/src/drop_cap_pane.rs:82
 msgid "Percent of the shape"
 msgstr "Procent van de vorm"
 
-#: crates/desk-ui/src/drop_cap_pane.rs:82 crates/desk-ui/src/shape_pane.rs:117
+#: crates/desk-ui/src/drop_cap_pane.rs:83 crates/desk-ui/src/shape_pane.rs:117
 msgid "Corner Radius"
 msgstr "Hoekstraal"
 
@@ -4452,11 +4452,11 @@ msgstr "Vierkante stippen"
 msgid "Dashes"
 msgstr "Streepjes"
 
-#: crates/desk-ui/src/effects.rs:201
+#: crates/desk-ui/src/effects.rs:201 crates/desk-ui/src/ready.rs:279
 msgid "Long Dashes"
 msgstr "Lange streepjes"
 
-#: crates/desk-ui/src/effects.rs:202
+#: crates/desk-ui/src/effects.rs:202 crates/desk-ui/src/ready.rs:280
 msgid "Round Dots"
 msgstr "Ronde stippen"
 
@@ -4472,7 +4472,7 @@ msgstr "Dikke kwast"
 msgid "Chisel Pen"
 msgstr "Beitelpen"
 
-#: crates/desk-ui/src/effects.rs:206
+#: crates/desk-ui/src/effects.rs:206 crates/desk-ui/src/ready.rs:284
 msgid "Dry Brush"
 msgstr "Droge kwast"
 
@@ -4532,48 +4532,48 @@ msgstr "Randen en lijnen"
 msgid "Line Style"
 msgstr "Lijnstijl"
 
-#: crates/desk-ui/src/effects.rs:387
+#: crates/desk-ui/src/effects.rs:388
 msgid "Line Width"
 msgstr "Lijndikte"
 
-#: crates/desk-ui/src/effects.rs:390
+#: crates/desk-ui/src/effects.rs:391
 msgid "Line Color"
 msgstr "Lijnkleur"
 
-#: crates/desk-ui/src/effects.rs:394 crates/desk-ui/src/undo_names.rs:100
+#: crates/desk-ui/src/effects.rs:395 crates/desk-ui/src/undo_names.rs:100
 msgid "Offset"
 msgstr "Verschuiving"
 
-#: crates/desk-ui/src/effects.rs:395
+#: crates/desk-ui/src/effects.rs:396
 msgid "Points from the text"
 msgstr "Punten van de tekst"
 
-#: crates/desk-ui/src/effects.rs:398
+#: crates/desk-ui/src/effects.rs:399
 msgid "Background and Borders"
 msgstr "Achtergrond en randen"
 
-#: crates/desk-ui/src/effects.rs:407 crates/desk-ui/src/effects.rs:438
+#: crates/desk-ui/src/effects.rs:408 crates/desk-ui/src/effects.rs:439
 #: crates/desk-ui/src/undo_names.rs:246
 msgid "Text Shadow"
 msgstr "Tekstschaduw"
 
-#: crates/desk-ui/src/effects.rs:415 crates/desk-ui/src/fonts.rs:577
-#: crates/desk-ui/src/graphic_pane.rs:148
+#: crates/desk-ui/src/effects.rs:416 crates/desk-ui/src/fonts.rs:577
+#: crates/desk-ui/src/graphic_pane.rs:172
 msgid "Shadow Angle"
 msgstr "Schaduwhoek"
 
-#: crates/desk-ui/src/effects.rs:421 crates/desk-ui/src/fonts.rs:569
-#: crates/desk-ui/src/graphic_pane.rs:150
+#: crates/desk-ui/src/effects.rs:422 crates/desk-ui/src/fonts.rs:569
+#: crates/desk-ui/src/graphic_pane.rs:174
 msgid "Shadow Offset"
 msgstr "Schaduwverschuiving"
 
-#: crates/desk-ui/src/effects.rs:427 crates/desk-ui/src/fonts.rs:561
-#: crates/desk-ui/src/graphic_pane.rs:152
+#: crates/desk-ui/src/effects.rs:428 crates/desk-ui/src/fonts.rs:561
+#: crates/desk-ui/src/graphic_pane.rs:176
 msgid "Shadow Blur"
 msgstr "Schaduwvervaging"
 
-#: crates/desk-ui/src/effects.rs:433 crates/desk-ui/src/fonts.rs:553
-#: crates/desk-ui/src/graphic_pane.rs:154
+#: crates/desk-ui/src/effects.rs:434 crates/desk-ui/src/fonts.rs:553
+#: crates/desk-ui/src/graphic_pane.rs:178
 msgid "Shadow Opacity"
 msgstr "Schaduwdekking"
 
@@ -5385,13 +5385,13 @@ msgstr "Anders de kleur van de tekst"
 msgid "Strikethrough Color"
 msgstr "Kleur van doorhaling"
 
-#: crates/desk-ui/src/fonts.rs:544 crates/desk-ui/src/graphic_pane.rs:138
+#: crates/desk-ui/src/fonts.rs:544 crates/desk-ui/src/graphic_pane.rs:160
 #: crates/desk-ui/src/object_styles_pane.rs:50
 #: crates/desk-ui/src/undo_names.rs:243
 msgid "Shadow"
 msgstr "Schaduw"
 
-#: crates/desk-ui/src/fonts.rs:579 crates/desk-ui/src/graphic_pane.rs:144
+#: crates/desk-ui/src/fonts.rs:579 crates/desk-ui/src/graphic_pane.rs:168
 msgid "Degrees"
 msgstr "Graden"
 
@@ -5601,7 +5601,7 @@ msgstr "Meer"
 msgid "Media"
 msgstr "Media"
 
-#: crates/desk-ui/src/formatting.rs:402 crates/desk-ui/src/graphic_pane.rs:35
+#: crates/desk-ui/src/formatting.rs:402 crates/desk-ui/src/graphic_pane.rs:41
 #: crates/desk-ui/src/object_styles_pane.rs:53
 msgid "Gallery"
 msgstr "Galerij"
@@ -5736,120 +5736,99 @@ msgstr "Tonen"
 msgid "Remove"
 msgstr "Verwijderen"
 
-#: crates/desk-ui/src/graphic_pane.rs:34
+#: crates/desk-ui/src/graphic_pane.rs:40
 #: crates/desk-ui/src/object_styles_pane.rs:52
 msgid "Photo"
 msgstr "Foto"
 
-#: crates/desk-ui/src/graphic_pane.rs:36
+#: crates/desk-ui/src/graphic_pane.rs:42
 msgid "Classic"
 msgstr "Klassiek"
 
-#: crates/desk-ui/src/graphic_pane.rs:37
+#: crates/desk-ui/src/graphic_pane.rs:43
 msgid "Metal"
 msgstr "Metaal"
 
-#: crates/desk-ui/src/graphic_pane.rs:38
+#: crates/desk-ui/src/graphic_pane.rs:44
 msgid "Tape"
 msgstr "Plakband"
 
-#: crates/desk-ui/src/graphic_pane.rs:88
-msgid "Open Arrow"
-msgstr "Open pijl"
-
-#: crates/desk-ui/src/graphic_pane.rs:89
-#: crates/desk-ui/src/shape_library.rs:383
-msgid "Notched Arrow"
-msgstr "Ingekeepte pijl"
-
-#: crates/desk-ui/src/graphic_pane.rs:91
-msgid "Open Square"
-msgstr "Open vierkant"
-
-#: crates/desk-ui/src/graphic_pane.rs:92
-msgid "Open Circle"
-msgstr "Open cirkel"
-
-#: crates/desk-ui/src/graphic_pane.rs:93
-msgid "Reversed Arrow"
-msgstr "Omgekeerde pijl"
-
-#: crates/desk-ui/src/graphic_pane.rs:121
+#: crates/desk-ui/src/graphic_pane.rs:137
 msgid "Picture Frame"
 msgstr "Fotolijst"
 
-#: crates/desk-ui/src/graphic_pane.rs:123
+#: crates/desk-ui/src/graphic_pane.rs:139
 msgid "Stroke"
 msgstr "Streek"
 
-#: crates/desk-ui/src/graphic_pane.rs:128
+#: crates/desk-ui/src/graphic_pane.rs:147
 #: crates/desk-ui/src/shape_library.rs:338
 msgid "Frame"
 msgstr "Lijst"
 
-#: crates/desk-ui/src/graphic_pane.rs:129
+#: crates/desk-ui/src/graphic_pane.rs:148
 msgid "Frame Thickness"
 msgstr "Lijstdikte"
 
-#: crates/desk-ui/src/graphic_pane.rs:131
+#: crates/desk-ui/src/graphic_pane.rs:150
 msgid "Stroke Color"
 msgstr "Streekkleur"
 
-#: crates/desk-ui/src/graphic_pane.rs:132
+#: crates/desk-ui/src/graphic_pane.rs:151
 msgid "Stroke Width"
 msgstr "Streekbreedte"
 
-#: crates/desk-ui/src/graphic_pane.rs:136
+#: crates/desk-ui/src/graphic_pane.rs:158
 msgid "Start of the Line"
 msgstr "Begin van de lijn"
 
-#: crates/desk-ui/src/graphic_pane.rs:137
+#: crates/desk-ui/src/graphic_pane.rs:159
 msgid "End of the Line"
 msgstr "Einde van de lijn"
 
-#: crates/desk-ui/src/graphic_pane.rs:140
+#: crates/desk-ui/src/graphic_pane.rs:164
 msgid "Shadow Kind"
 msgstr "Soort schaduw"
 
-#: crates/desk-ui/src/graphic_pane.rs:141
+#: crates/desk-ui/src/graphic_pane.rs:165 crates/desk-ui/src/ready.rs:323
 msgid "Contact Shadow"
 msgstr "Contactschaduw"
 
-#: crates/desk-ui/src/graphic_pane.rs:141
+#: crates/desk-ui/src/graphic_pane.rs:165
 msgid "Curved Shadow"
 msgstr "Gebogen schaduw"
 
-#: crates/desk-ui/src/graphic_pane.rs:141
+#: crates/desk-ui/src/graphic_pane.rs:165
 msgid "Drop Shadow"
 msgstr "Slagschaduw"
 
-#: crates/desk-ui/src/graphic_pane.rs:143
+#: crates/desk-ui/src/graphic_pane.rs:167
 msgid "Shadow Perspective"
 msgstr "Schaduwperspectief"
 
-#: crates/desk-ui/src/graphic_pane.rs:145
+#: crates/desk-ui/src/graphic_pane.rs:169
 msgid "Shadow Curvature"
 msgstr "Schaduwkromming"
 
-#: crates/desk-ui/src/graphic_pane.rs:147
+#: crates/desk-ui/src/graphic_pane.rs:171
 msgid "Shadow Color"
 msgstr "Schaduwkleur"
 
-#: crates/desk-ui/src/graphic_pane.rs:158
+#: crates/desk-ui/src/graphic_pane.rs:182
 #: crates/desk-ui/src/object_styles_pane.rs:51
 #: crates/desk-ui/src/undo_names.rs:239
 msgid "Reflection"
 msgstr "Weerspiegeling"
 
-#: crates/desk-ui/src/graphic_pane.rs:160
+#: crates/desk-ui/src/graphic_pane.rs:184
 msgid "Reflection Opacity"
 msgstr "Dekking van weerspiegeling"
 
-#: crates/desk-ui/src/graphic_pane.rs:162
+#: crates/desk-ui/src/graphic_pane.rs:186
 msgid "Opacity"
 msgstr "Dekking"
 
-#: crates/desk-ui/src/graphic_pane.rs:168
+#: crates/desk-ui/src/graphic_pane.rs:192
 msgid "Graphic"
 msgstr "Afbeelding"
 
@@ -6592,16 +6571,16 @@ msgstr "Binnenmarge"
 msgid "Outside Margin"
 msgstr "Buitenmarge"
 
-#: crates/desk-ui/src/lib.rs:205
+#: crates/desk-ui/src/lib.rs:206
 msgid "Cannot Open Help"
 msgstr "Kan hulp niet openen"
 
-#: crates/desk-ui/src/lib.rs:207
+#: crates/desk-ui/src/lib.rs:208
 msgid "The help browser of the desktop, Yelp, is needed to read the guide."
 msgstr ""
 "De hulpbrowser van het bureaublad, Yelp, is nodig om de handleiding te lezen."
 
-#: crates/desk-ui/src/lib.rs:660
+#: crates/desk-ui/src/lib.rs:661
 msgid ""
 "The font {requested} is not installed, so {used} is used, which has the same "
 "metrics."
@@ -6609,7 +6588,7 @@ msgstr ""
 "Het lettertype {requested} is niet geïnstalleerd, dus wordt {used} gebruikt, "
 "dat dezelfde maten heeft."
 
-#: crates/desk-ui/src/lib.rs:663
+#: crates/desk-ui/src/lib.rs:664
 msgid ""
 "The font {requested} is not installed, so {used} is used, which looks alike; "
 "lines may break elsewhere."
@@ -6617,7 +6596,7 @@ msgstr ""
 "Het lettertype {requested} is niet geïnstalleerd, dus wordt {used} gebruikt, "
 "dat erop lijkt; regels kunnen elders afbreken."
 
-#: crates/desk-ui/src/lib.rs:666
+#: crates/desk-ui/src/lib.rs:667
 msgid ""
 "The font {requested} is not installed, so {used} is used; lines may break "
 "elsewhere."
@@ -6625,43 +6604,43 @@ msgstr ""
 "Het lettertype {requested} is niet geïnstalleerd, dus wordt {used} gebruikt; "
 "regels kunnen elders afbreken."
 
-#: crates/desk-ui/src/lib.rs:1006 crates/desk-ui/src/window.rs:1611
+#: crates/desk-ui/src/lib.rs:1007 crates/desk-ui/src/window.rs:1611
 #: crates/desk-ui/src/window.rs:3399
 msgid "Untitled"
 msgstr "Naamloos"
 
-#: crates/desk-ui/src/lib.rs:1009
+#: crates/desk-ui/src/lib.rs:1010
 msgid "Recover Unsaved Changes?"
 msgstr "Niet-opgeslagen wijzigingen herstellen?"
 
-#: crates/desk-ui/src/lib.rs:1015
+#: crates/desk-ui/src/lib.rs:1016
 msgid ""
 "{app} closed unexpectedly. The changes to this document were kept: {names}."
 msgstr ""
 "{app} is onverwacht gesloten. De wijzigingen in dit document zijn bewaard: "
 "{names}."
 
-#: crates/desk-ui/src/lib.rs:1017
+#: crates/desk-ui/src/lib.rs:1018
 msgid ""
 "{app} closed unexpectedly. The changes to these documents were kept: {names}."
 msgstr ""
 "{app} is onverwacht gesloten. De wijzigingen in deze documenten zijn "
 "bewaard: {names}."
 
-#: crates/desk-ui/src/lib.rs:1023 crates/desk-ui/src/window.rs:4162
+#: crates/desk-ui/src/lib.rs:1024 crates/desk-ui/src/window.rs:4162
 #: crates/desk-ui/src/window.rs:4216
 msgid "_Discard"
 msgstr "_Verwerpen"
 
-#: crates/desk-ui/src/lib.rs:1024
+#: crates/desk-ui/src/lib.rs:1025
 msgid "_Recover"
 msgstr "He_rstellen"
 
-#: crates/desk-ui/src/lib.rs:1059
+#: crates/desk-ui/src/lib.rs:1060
 msgid "Open a Document"
 msgstr "Een document openen"
 
-#: crates/desk-ui/src/lib.rs:1081
+#: crates/desk-ui/src/lib.rs:1082
 msgid "All Documents"
 msgstr "Alle documenten"
 
@@ -8138,6 +8117,78 @@ msgstr "Trefwoorden, gescheiden door komma’s"
 #: crates/desk-ui/src/properties.rs:129
 msgid "Document Info"
 msgstr "Documentinformatie"
+
+#: crates/desk-ui/src/ready.rs:240
+msgid "Line Styles"
+msgstr "Lijnstijlen"
+
+#: crates/desk-ui/src/ready.rs:276
+msgid "Thin Line"
+msgstr "Dunne lijn"
+
+#: crates/desk-ui/src/ready.rs:277
+msgid "Medium Line"
+msgstr "Middeldikke lijn"
+
+#: crates/desk-ui/src/ready.rs:278
+msgid "Thick Line"
+msgstr "Dikke lijn"
+
+#: crates/desk-ui/src/ready.rs:299
+msgid "Ready Strokes"
+msgstr "Kant-en-klare streken"
+
+#: crates/desk-ui/src/ready.rs:301
+msgid "No Stroke"
+msgstr "Geen streek"
+
+#: crates/desk-ui/src/ready.rs:314
+msgid "Shadow at the Bottom Right"
+msgstr "Schaduw rechtsonder"
+
+#: crates/desk-ui/src/ready.rs:315
+msgid "Shadow Below"
+msgstr "Schaduw onder"
+
+#: crates/desk-ui/src/ready.rs:316
+msgid "Shadow at the Bottom Left"
+msgstr "Schaduw linksonder"
+
+#: crates/desk-ui/src/ready.rs:317
+msgid "Shadow All Around"
+msgstr "Schaduw rondom"
+
+#: crates/desk-ui/src/ready.rs:325
+msgid "Sharp Shadow"
+msgstr "Scherpe schaduw"
+
+#: crates/desk-ui/src/ready.rs:336
+msgid "Ready Shadows"
+msgstr "Kant-en-klare schaduwen"
+
+#: crates/desk-ui/src/ready.rs:338
+msgid "No Shadow"
+msgstr "Geen schaduw"
+
+#: crates/desk-ui/src/ready.rs:435
+msgid "Open Arrow"
+msgstr "Open pijl"
+
+#: crates/desk-ui/src/ready.rs:436 crates/desk-ui/src/shape_library.rs:383
+msgid "Notched Arrow"
+msgstr "Ingekeepte pijl"
+
+#: crates/desk-ui/src/ready.rs:438
+msgid "Open Square"
+msgstr "Open vierkant"
+
+#: crates/desk-ui/src/ready.rs:439
+msgid "Open Circle"
+msgstr "Open cirkel"
+
+#: crates/desk-ui/src/ready.rs:440
+msgid "Reversed Arrow"
+msgstr "Omgekeerde pijl"
 
 #: crates/desk-ui/src/record_dialog.rs:47
 msgid "Stop Recording"
