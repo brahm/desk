@@ -215,6 +215,10 @@ pub struct PathMark {
     pub ink: Option<(desk_model::Rgba, f64)>,
 }
 
+/// How far the stroke at the end of the line of a size goes to each side,
+/// in pixels.
+const MEASURE_END: f64 = 3.5;
+
 /// An alignment guide, from one point of a page to another.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Guide {
@@ -224,6 +228,9 @@ pub struct Guide {
     pub from: (f64, f64),
     /// Where it ends.
     pub to: (f64, f64),
+    /// Whether it shows a size or a space, with a stroke at each end
+    /// (B-238), instead of an alignment.
+    pub measure: bool,
 }
 
 /// A line under text that the spelling checker or the proofreader marks.
@@ -1626,6 +1633,17 @@ fn draw_objects(cr: &gtk::cairo::Context, state: &State, page: usize, rect: &Pag
         let (x1, y1) = at(guide.to);
         cr.move_to(x0.round() + 0.5, y0.round() + 0.5);
         cr.line_to(x1.round() + 0.5, y1.round() + 0.5);
+        if guide.measure {
+            let (across, down) = if guide.from.1 == guide.to.1 {
+                (0.0, MEASURE_END)
+            } else {
+                (MEASURE_END, 0.0)
+            };
+            for (x, y) in [(x0, y0), (x1, y1)] {
+                cr.move_to(x.round() + 0.5 - across, y.round() + 0.5 - down);
+                cr.line_to(x.round() + 0.5 + across, y.round() + 0.5 + down);
+            }
+        }
     }
     cr.stroke().ok();
     // The outlines of the layout view, in grey (INT-09).

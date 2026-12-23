@@ -248,6 +248,11 @@ pub struct Preferences {
     /// Whether a drag of objects snaps their edges to the edges of the
     /// page, its margins and other objects, with a guide (OBJ-27).
     pub guides_at_edges: bool,
+    /// Whether an object resized snaps to the sizes of the others, with a
+    /// line that shows them (B-238).
+    pub guides_relative_sizing: bool,
+    /// Whether an object moved snaps to the spaces between the others.
+    pub guides_relative_spacing: bool,
     /// Whether a drag of objects shows where they go, how big they get or
     /// how far they turn, next to the pointer (OBJ-23).
     pub show_size_and_position: bool,
@@ -347,6 +352,8 @@ impl Default for Preferences {
             // As in Pages: at the middles, and not at the edges.
             guides_at_center: true,
             guides_at_edges: false,
+            guides_relative_sizing: true,
+            guides_relative_spacing: true,
             show_size_and_position: true,
             move_objects_aside: true,
             open_links: None,
@@ -531,6 +538,9 @@ impl Preferences {
         out.show_size_and_position = editing("show-size-and-position", out.show_size_and_position);
         out.guides_at_center = editing("guides-at-center", out.guides_at_center);
         out.guides_at_edges = editing("guides-at-edges", out.guides_at_edges);
+        out.guides_relative_sizing = editing("guides-relative-sizing", out.guides_relative_sizing);
+        out.guides_relative_spacing =
+            editing("guides-relative-spacing", out.guides_relative_spacing);
         out.move_objects_aside = editing("move-objects-aside", out.move_objects_aside);
         let correct = &mut out.autocorrect;
         correct.capitalization = editing("fix-capitalization", correct.capitalization);
@@ -624,6 +634,16 @@ impl Preferences {
         );
         file.set_boolean(EDITING, "guides-at-center", self.guides_at_center);
         file.set_boolean(EDITING, "guides-at-edges", self.guides_at_edges);
+        file.set_boolean(
+            EDITING,
+            "guides-relative-sizing",
+            self.guides_relative_sizing,
+        );
+        file.set_boolean(
+            EDITING,
+            "guides-relative-spacing",
+            self.guides_relative_spacing,
+        );
         file.set_boolean(EDITING, "move-objects-aside", self.move_objects_aside);
         file.set_boolean(
             EDITING,
@@ -1171,9 +1191,18 @@ fn rulers_page(has: &dyn Fn(Setting) -> bool, current: &Preferences) -> adw::Pre
         current.guides_at_edges,
         |p, on| p.guides_at_edges = on,
     ));
-    // TODO(B-238): the guides snap to centers and edges alone.
-    guides.add(&later(&tr("Show Guides for Relative Sizing"), true));
-    guides.add(&later(&tr("Show Guides for Relative Spacing"), true));
+    guides.add(&switch(
+        &tr("Show Guides for Relative Sizing"),
+        "",
+        current.guides_relative_sizing,
+        |p, on| p.guides_relative_sizing = on,
+    ));
+    guides.add(&switch(
+        &tr("Show Guides for Relative Spacing"),
+        "",
+        current.guides_relative_spacing,
+        |p, on| p.guides_relative_spacing = on,
+    ));
     page.add(&guides);
     page
 }
@@ -1850,6 +1879,8 @@ mod tests {
             template_guide_color: Rgba::rgb(200, 10, 30),
             guides_at_center: false,
             guides_at_edges: true,
+            guides_relative_sizing: false,
+            guides_relative_spacing: false,
             show_size_and_position: false,
             move_objects_aside: false,
             open_links: Some(OpenLinks::Never),
@@ -1883,6 +1914,8 @@ mod tests {
         assert_eq!(Preferences::read(&empty).guide_color, GUIDE_COLOR);
         assert!(Preferences::read(&empty).guides_at_center);
         assert!(!Preferences::read(&empty).guides_at_edges);
+        assert!(Preferences::read(&empty).guides_relative_sizing);
+        assert!(Preferences::read(&empty).guides_relative_spacing);
         assert!(Preferences::read(&empty).show_size_and_position);
         assert!(Preferences::read(&empty).move_objects_aside);
         assert_eq!(Preferences::read(&empty).open_links, None);

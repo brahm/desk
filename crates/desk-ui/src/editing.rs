@@ -63,6 +63,7 @@ mod shape_controls;
 mod sheets;
 mod slider_drag;
 mod slides;
+mod snaps;
 mod speech;
 mod stories;
 mod table_looks;

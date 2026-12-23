@@ -116,9 +116,30 @@ The guides fixed on the pages (OBJ-28), under View > Guides:
   before it, goes with a page that is deleted, and is on the copy of a
   page that is copied.
 
-What the object moves with, the pin of its anchor, the guides while an
-object is resized and those of relative sizes and spaces have their
-criteria added here before each is built.
+The guides that show while an object is dragged (OBJ-27, B-238), each with
+its switch in the preferences:
+
+- AC-27. While a handle resizes an upright object, the side dragged snaps
+  to the edges it may meet, its middle to the middles, and both to the
+  fixed guides, by the same switches as a move. An end of a line snaps in
+  the same way. A turned object is resized without guides, as its sides do
+  not run along the page. Ctrl pressed after the drag started turns the
+  guides off.
+- AC-28. With Show Guides for Relative Sizing, an object snaps to the
+  width or the height of another on the page. A line with a stroke at
+  each end shows the size under or beside each of the objects that have
+  it.
+- AC-29. With Show Guides for Relative Spacing, an object moved between
+  two others snaps to where the two spaces are the same, and beside
+  others to a space that two of them have between them. A line with a
+  stroke at each end shows each of the equal spaces. The objects that
+  count are those the object would meet if it went straight across or
+  down. Lines count for neither the sizes nor the spaces.
+- AC-30. An object inside a group snaps to the others of the group, not to
+  the group.
+
+What the object moves with and the pin of its anchor have their criteria
+added here before each is built.
 
 ## Out of this item
 
