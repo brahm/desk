@@ -49,6 +49,7 @@ mod aside;
 mod author;
 mod auto_numbers;
 mod autocorrect;
+mod balloon;
 mod captions;
 pub use captions::{CAPTION_STYLE, Caption, Captions};
 pub use combine::{Combine, MAX_SHAPE_PARTS};
@@ -120,6 +121,7 @@ pub use autocorrect::{
     AutoCorrect, Correction, QuoteStyle, Quotes, Replacement, ends_word, is_quote, smart_dash,
     smart_quote,
 };
+pub use balloon::Balloon;
 pub use bookmarks::DEFAULT_BOOKMARK_SUGGESTIONS;
 pub use case_change::CaseChange;
 pub use change::{Change, ChangeKind, ChangeSpan, Changes, Formatting, ParaFormatting};

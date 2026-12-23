@@ -690,8 +690,14 @@ fn parametric_shape(shape: &Shape, w: f64, h: f64) -> odf::DrawKind {
                 if double { "double-arrow" } else { "arrow" }
             )
         }
-        Shape::Balloon { radius, body, tip } => {
-            format!("balloon {} {body} {tip}", radius.to_pt())
+        Shape::Balloon {
+            radius,
+            body: (left, top, right, bottom),
+            tip: (x, y),
+            base,
+        } => {
+            let radius = radius.to_pt();
+            format!("balloon {radius} {left} {top} {right} {bottom} {x} {y} {base}")
         }
         Shape::Path { closed, .. } => {
             format!("path {}", if closed { "closed" } else { "open" })
@@ -903,6 +909,13 @@ fn desk_shape_of(settings: &str) -> Option<Shape> {
     let numbers: Vec<f64> = words.map(str::parse).collect::<Result<_, _>>().ok()?;
     let count = |v: f64| v.clamp(3.0, f64::from(desk_model::MAX_SHAPE_SIDES)) as u8;
     let part = |v: f64| v.clamp(0.0, f64::from(POLYGON_SCALE)) as u16;
+    let balloon =
+        |radius: f64, [left, top, right, bottom]: [f64; 4], tip: (f64, f64), base| Shape::Balloon {
+            radius: Length::from_pt(radius.clamp(0.0, 10_000.0)),
+            body: (part(left), part(top), part(right), part(bottom)),
+            tip: (part(tip.0), part(tip.1)),
+            base: part(base),
+        };
     Some(match (kind, &numbers[..]) {
         ("star", &[points, inner]) => Shape::Star {
             points: count(points),
@@ -916,11 +929,17 @@ fn desk_shape_of(settings: &str) -> Option<Shape> {
             head: part(head),
             tail: part(tail),
         },
-        ("balloon", &[radius, body, tip]) => Shape::Balloon {
-            radius: Length::from_pt(radius.clamp(0.0, 10_000.0)),
-            body: part(body),
-            tip: part(tip),
-        },
+        // As Desk wrote it before B-114: the tail below, a sixth of the
+        // width wide.
+        ("balloon", &[radius, bottom, x]) => balloon(
+            radius,
+            [0.0, 0.0, f64::from(POLYGON_SCALE), bottom],
+            (x, f64::from(POLYGON_SCALE)),
+            1_667.0,
+        ),
+        ("balloon", &[radius, left, top, right, bottom, x, y, base]) => {
+            balloon(radius, [left, top, right, bottom], (x, y), base)
+        }
         _ => return None,
     })
 }
@@ -4295,6 +4314,28 @@ fn alpha_kept(value: &str) -> Option<desk_model::AlphaOutline> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn b_114_a_balloon_of_an_older_file_keeps_its_tail_below() {
+        let balloon = |body, tip, base| Shape::Balloon {
+            radius: Length::from_points(8),
+            body,
+            tip,
+            base,
+        };
+        assert_eq!(
+            desk_shape_of("balloon 8 7000 2500"),
+            Some(balloon((0, 0, 10_000, 7_000), (2_500, 10_000), 1_667))
+        );
+        assert_eq!(
+            desk_shape_of("balloon 8 0 2000 6000 99999 10000 -5 500"),
+            Some(balloon((0, 2_000, 6_000, 10_000), (10_000, 0), 500))
+        );
+        assert_eq!(desk_shape_of("balloon 8 7000"), None);
+        // A body turned inside out still draws.
+        let odd = desk_shape_of("balloon 8 9000 9000 10 10 0 0 500").unwrap();
+        assert!(!odd.outline(100.0, 100.0).is_empty());
+    }
 
     #[test]
     fn b_085_automatic_is_the_dynamic_wrap_of_odf() {

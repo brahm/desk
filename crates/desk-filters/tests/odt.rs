@@ -2921,8 +2921,9 @@ fn obj_08_obj_11_parametric_shapes_keep_their_settings_in_odt() {
         Shape::arrow(true),
         Shape::Balloon {
             radius: Length::from_points(8),
-            body: 7_000,
-            tip: 8_000,
+            body: (0, 2_000, 8_000, 10_000),
+            tip: (10_000, 0),
+            base: 3_000,
         },
         Shape::balloon(false),
     ];

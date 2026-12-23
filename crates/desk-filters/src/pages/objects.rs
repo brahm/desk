@@ -83,11 +83,15 @@ fn shape(path: &ShapePath, natural: (f64, f64)) -> (Shape, bool) {
                 tail: part(point.1),
             }
         }
+        // TODO(B-284): where the tail of the balloon points.
         ShapePath::Callout { radius } => match Shape::balloon(true) {
-            Shape::Balloon { body, tip, .. } => Shape::Balloon {
+            Shape::Balloon {
+                body, tip, base, ..
+            } => Shape::Balloon {
                 radius: Length::from_pt(radius.clamp(0.0, w.min(h) / 2.0)),
                 body,
                 tip,
+                base,
             },
             other => other,
         },

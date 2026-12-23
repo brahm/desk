@@ -4,16 +4,18 @@
 //! The green controls of a selected shape (OBJ-11), as Pages 15.4 shows
 //! them: the corners of a rounded rectangle and a balloon, the head and
 //! tail of an arrow, the inner corners and the number of points of a star,
-//! the number of sides of a polygon, and the tail of a balloon. While a
-//! control is dragged the shape changes on the page; the change is one
-//! action, made when the drag ends, as the handle of a 3D object turns it.
+//! the number of sides of a polygon, and the point and the width of the
+//! tail of a balloon. While a control is dragged the shape changes on the
+//! page; the change is one action, made when the drag ends, as the handle
+//! of a 3D object turns it.
 
 use desk_layout::PlacedObject;
-use desk_model::{Length, NodeId, ObjectKind, POLYGON_SCALE, Shape};
+use desk_model::{Balloon, Frame, Length, NodeId, Object, ObjectKind, POLYGON_SCALE, Shape};
 use std::f32::consts::{FRAC_PI_2, PI, TAU};
 
 use super::TextEditor;
 use super::objects::find;
+use super::paths;
 
 /// The radius of a control, in pixels.
 pub(crate) const CONTROL_RADIUS: f64 = 4.0;
@@ -42,8 +44,10 @@ pub(super) enum Control {
     Points,
     /// How many sides a polygon has, by its angle around the middle.
     Sides,
-    /// Where the point of the tail of a balloon is, along the bottom.
+    /// Where the point of the tail of a balloon is.
     Tip,
+    /// How wide the tail of a balloon is where it leaves the body.
+    Base,
 }
 
 /// A fraction as parts of [`POLYGON_SCALE`].
@@ -115,16 +119,15 @@ pub(super) fn controls(shape: &Shape, w: f32, h: f32) -> Vec<(Control, (f32, f32
                 around(count_angle(sides.min(MOST_SIDES), TAU / 9.0), w, h),
             )]
         }
-        Shape::Balloon {
-            radius: r,
-            body,
-            tip,
-        } => {
-            let body = h * fraction(body).clamp(0.1, 1.0);
-            let mut list = vec![(Control::Radius, (radius(r, body), 0.0))];
-            if body < h {
-                list.push((Control::Tip, (w * fraction(tip).min(1.0), h)));
-            }
+        Shape::Balloon { .. } => {
+            let Some(balloon) = Balloon::of(shape, w.into(), h.into()) else {
+                return Vec::new();
+            };
+            let place = |(x, y): (f64, f64)| (x as f32, y as f32);
+            let corner = (balloon.body.0 + balloon.corner(), balloon.body.1);
+            let mut list = vec![(Control::Radius, place(corner))];
+            list.extend(balloon.base_end().map(|end| (Control::Base, place(end))));
+            list.push((Control::Tip, place(balloon.tip)));
             list
         }
         _ => Vec::new(),
@@ -170,17 +173,44 @@ pub(super) fn adjusted(shape: &Shape, control: Control, at: (f32, f32), w: f32, 
         (Shape::RegularPolygon { .. }, Control::Sides) => Shape::RegularPolygon {
             sides: count_at(at, w, h, TAU / 9.0, MOST_SIDES),
         },
-        (Shape::Balloon { body, tip, .. }, Control::Radius) => Shape::Balloon {
-            radius: radius(h * fraction(body).clamp(0.1, 1.0)),
-            body,
-            tip,
-        },
-        (Shape::Balloon { radius, body, .. }, Control::Tip) => Shape::Balloon {
-            radius,
-            body,
-            tip: parts(x / w),
-        },
         (shape, _) => shape,
+    }
+}
+
+/// A shape, and its frame by the left, the top, the width and the height
+/// in the frame that it had, when that changes.
+type Dragged = (Shape, Option<(f64, f64, f64, f64)>);
+
+/// What a control dragged to a point of the frame of a shape makes of it:
+/// see `adjusted`. The frame of a balloon follows its tail, and its body
+/// stays.
+fn dragged(shape: &Shape, control: Control, at: (f32, f32), w: f32, h: f32) -> Dragged {
+    let Some(mut balloon) = Balloon::of(shape, w.into(), h.into()) else {
+        return (adjusted(shape, control, at, w, h), None);
+    };
+    let (x, y) = (f64::from(at.0), f64::from(at.1));
+    match control {
+        Control::Radius => {
+            balloon.radius = x - balloon.body.0;
+            balloon.radius = balloon.corner();
+        }
+        Control::Tip => balloon.tip = (x, y),
+        Control::Base => balloon.move_base_end((x, y)),
+        _ => {}
+    }
+    let (frame, shape) = balloon.framed();
+    (shape, Some(frame))
+}
+
+/// An object with the shape that a control gives it. It is framed on its
+/// page.
+fn with_dragged(object: &Object, (shape, frame): &Dragged) -> Object {
+    match frame {
+        Some(frame) => paths::with_shape(object, *frame, shape.clone()),
+        None => Object {
+            kind: ObjectKind::Shape(shape.clone()),
+            ..object.clone()
+        },
     }
 }
 
@@ -259,7 +289,7 @@ pub(super) struct ControlDrag {
     /// The shape as it was placed when the drag started.
     placed: PlacedObject,
     /// The shape as the drag leaves it.
-    shape: Shape,
+    shape: Dragged,
 }
 
 impl TextEditor {
@@ -313,7 +343,7 @@ impl TextEditor {
             control,
             grab: (at.0 - pressed.0, at.1 - pressed.1),
             placed: placed.into_owned(),
-            shape,
+            shape: (shape, None),
         });
         true
     }
@@ -336,15 +366,23 @@ impl TextEditor {
         let ObjectKind::Shape(shape) = &placed.object.kind else {
             return true;
         };
-        let shape = adjusted(shape, drag.control, at, placed.width, placed.height);
+        let shape = dragged(shape, drag.control, at, placed.width, placed.height);
         if shape == drag.shape {
             return true;
         }
+        let object = with_dragged(&placed.object, &shape);
+        let (was, is) = (placed.object.frame, object.frame);
+        let by = |from: Length, to: Length| (to - from).to_pt() as f32;
         {
             let mut state = self.state.borrow_mut();
             for page in &mut state.layout.pages {
-                for placed in page.objects.iter_mut().filter_map(|o| o.inner_mut(drag.id)) {
-                    placed.object.kind = ObjectKind::Shape(shape.clone());
+                for shown in page.objects.iter_mut().filter_map(|o| o.inner_mut(drag.id)) {
+                    shown.object.kind = object.kind.clone();
+                    shown.object.frame = is;
+                    shown.x = placed.x + by(was.x, is.x);
+                    shown.y = placed.y + by(was.y, is.y);
+                    shown.width = placed.width + by(was.width, is.width);
+                    shown.height = placed.height + by(was.height, is.height);
                 }
             }
             if let Some(d) = &mut state.control_drag {
@@ -362,11 +400,52 @@ impl TextEditor {
         let Some(drag) = self.state.borrow_mut().control_drag.take() else {
             return;
         };
-        if ObjectKind::Shape(drag.shape.clone()) != drag.placed.object.kind {
-            self.change_objects("Adjust Shape", &[drag.id], |object, _| {
-                object.kind = ObjectKind::Shape(drag.shape.clone());
-            });
+        // The change starts from where the shape was.
+        for page in &mut self.state.borrow_mut().layout.pages {
+            for shown in page.objects.iter_mut().filter_map(|o| o.inner_mut(drag.id)) {
+                *shown = drag.placed.clone();
+            }
         }
+        if ObjectKind::Shape(drag.shape.0.clone()) != drag.placed.object.kind {
+            self.change_shape("Adjust Shape", drag.id, |_, _, _| Some(drag.shape));
+        }
+    }
+
+    /// Changes a shape and the frame that it is drawn in: `change` gets it
+    /// with the width and the height of its frame, in points.
+    fn change_shape(
+        &self,
+        name: &str,
+        id: NodeId,
+        change: impl FnOnce(&Shape, f64, f64) -> Option<Dragged>,
+    ) {
+        let mut change = Some(change);
+        self.change_objects(name, &[id], |object, (x, y, w, h)| {
+            let ObjectKind::Shape(shape) = &object.kind else {
+                return;
+            };
+            let Some(changed) = change.take().and_then(|change| change(shape, w, h)) else {
+                return;
+            };
+            // Where it shows on the page, as its new frame is given.
+            if changed.1.is_some() {
+                object.frame = Frame::from_pt(x, y, w, h);
+            }
+            *object = with_dragged(object, &changed);
+        });
+    }
+
+    /// Changes the balloon that is selected, whose frame follows its tail.
+    pub fn change_balloon(&self, change: impl FnOnce(&mut Balloon)) {
+        let Some(info) = self.object_info() else {
+            return;
+        };
+        self.change_shape("Shape", info.object.id, |shape, w, h| {
+            let mut balloon = Balloon::of(shape, w, h)?;
+            change(&mut balloon);
+            let (frame, shape) = balloon.framed();
+            Some((shape, Some(frame)))
+        });
     }
 }
 
@@ -492,36 +571,102 @@ mod tests {
     }
 
     #[test]
-    fn obj_11_a_balloon_has_its_corners_and_the_point_of_its_tail() {
+    fn obj_11_a_balloon_has_its_corners_and_the_point_and_width_of_its_tail() {
         let balloon = Shape::Balloon {
             radius: Length::from_points(10),
-            body: 8_000,
-            tip: 2_500,
+            body: (0, 0, 10_000, 8_000),
+            tip: (5_000, 10_000),
+            base: 2_000,
         };
         assert_eq!(spot(&balloon, Control::Radius), (10, 0));
-        assert_eq!(spot(&balloon, Control::Tip), (25, 100));
+        assert_eq!(spot(&balloon, Control::Tip), (50, 100));
+        assert_eq!(spot(&balloon, Control::Base), (40, 80));
+        // The point goes anywhere, and the frame around it and the body.
+        let (shape, frame) = dragged(&balloon, Control::Tip, (150.0, -20.0), 100.0, 100.0);
+        assert_eq!(frame, Some((0.0, -20.0, 150.0, 100.0)));
         assert_eq!(
-            adjusted(&balloon, Control::Tip, (70.0, 60.0), 100.0, 100.0),
+            shape,
             Shape::Balloon {
                 radius: Length::from_points(10),
-                body: 8_000,
-                tip: 7_000,
+                body: (0, 2_000, 6_667, 10_000),
+                tip: (10_000, 0),
+                base: 2_000,
             }
         );
         // The corners of the body, which is 80 points tall, round up to 40.
-        let Shape::Balloon { radius, .. } =
-            adjusted(&balloon, Control::Radius, (60.0, 0.0), 100.0, 100.0)
-        else {
-            unreachable!()
-        };
-        assert_eq!(radius, Length::from_points(40));
-        // Without a tail, no control for it.
-        let bubble = Shape::Balloon {
-            radius: Length::from_points(10),
-            body: 10_000,
-            tip: 2_500,
-        };
-        assert_eq!(controls(&bubble, 100.0, 100.0).len(), 1);
+        let (shape, frame) = dragged(&balloon, Control::Radius, (60.0, 0.0), 100.0, 100.0);
+        assert_eq!(frame, Some((0.0, 0.0, 100.0, 100.0)));
+        assert!(matches!(shape, Shape::Balloon { radius, .. } if radius.to_pt() == 40.0));
+        let (shape, _) = dragged(&balloon, Control::Base, (30.0, 90.0), 100.0, 100.0);
+        assert!(
+            matches!(
+                shape,
+                Shape::Balloon {
+                    base: 4_400..4_500,
+                    ..
+                }
+            ),
+            "{shape:?}"
+        );
+        // With its point in the body there is no tail to widen, and the
+        // point can be dragged out again.
+        let (bubble, _) = dragged(&balloon, Control::Tip, (50.0, 40.0), 100.0, 100.0);
+        let kinds: Vec<_> = controls(&bubble, 100.0, 80.0).iter().map(|c| c.0).collect();
+        assert_eq!(kinds, [Control::Radius, Control::Tip]);
+    }
+
+    #[test]
+    fn b_114_the_body_of_a_balloon_stays_while_its_tail_moves() {
+        crate::with_gtk(|| {
+            let editor = TextEditor::new(
+                &crate::view::DocumentView::new(),
+                desk_model::Document::new_word_processing(),
+            );
+            editor.insert_shape(crate::editing::NewShape::Callout);
+            let id = editor.selected_objects()[0];
+            let placed = |editor: &TextEditor| {
+                let state = editor.state.borrow();
+                let (page, placed) = find(&state.layout, id).unwrap();
+                (page, placed.into_owned())
+            };
+            // Where a point of the body is on the page.
+            let corner = |editor: &TextEditor| {
+                let (_, p) = placed(editor);
+                let ObjectKind::Shape(shape) = &p.object.kind else {
+                    unreachable!()
+                };
+                let balloon = Balloon::of(shape, p.width.into(), p.height.into()).unwrap();
+                let (x, y) = p.to_page(balloon.body.0 as f32, balloon.body.1 as f32);
+                (x.round(), y.round())
+            };
+            for rotation in [0, 3_000] {
+                editor.set_object("Rotate", |o| o.rotation = rotation);
+                let before = (editor.document(), corner(&editor));
+                let (page, p) = placed(&editor);
+                let tip = shape_controls(&p, editor.view.scale())
+                    .into_iter()
+                    .find(|c| c.0 == Control::Tip)
+                    .unwrap();
+                let (x, y) = tip.2;
+                assert!(editor.press_shape_control(page, x, y));
+                let to = (f64::from(x) + 60.0, f64::from(y) - 150.0);
+                let (ax, ay) = editor.view.to_area(page, to.0, to.1).unwrap();
+                assert!(editor.drag_shape_control(ax, ay));
+                assert_eq!(corner(&editor), before.1, "while it is dragged");
+                editor.end_control_drag();
+                assert_eq!(corner(&editor), before.1);
+                assert_ne!(editor.document().objects(), before.0.objects());
+                editor.undo();
+                assert_eq!(editor.document().objects(), before.0.objects());
+            }
+            // The rows of the Inspector change it too.
+            let before = corner(&editor);
+            editor.change_balloon(|b| b.point_at(90.0, 40.0));
+            assert_eq!(corner(&editor), before);
+            let (_, p) = placed(&editor);
+            let tip = shape_controls(&p, editor.view.scale());
+            assert_eq!(tip.last().unwrap().1.1, 0.0);
+        });
     }
 
     #[test]

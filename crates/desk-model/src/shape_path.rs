@@ -7,7 +7,7 @@
 
 use std::f64::consts::PI;
 
-use crate::{POLYGON_SCALE, Shape};
+use crate::{Balloon, POLYGON_SCALE, Shape};
 
 /// A step of an outline.
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -45,7 +45,7 @@ impl PathSegment {
 
 /// How far the control points of a Bézier curve that draws a quarter of a
 /// circle are from its ends, for a radius of one.
-const KAPPA: f64 = 0.552_284_749_8;
+pub(crate) const KAPPA: f64 = 0.552_284_749_8;
 
 fn part(value: impl Into<f64>) -> f64 {
     value.into() / f64::from(POLYGON_SCALE)
@@ -178,45 +178,17 @@ fn around(count: usize, w: f64, h: f64, radius: impl Fn(usize) -> f64) -> Vec<Pa
     }))
 }
 
-/// A rectangle with round corners of radius `r`, from `(x, y)`, without
-/// closing it, so that a tail can join its bottom edge at `tail`.
-fn rounded(
-    x: f64,
-    y: f64,
-    w: f64,
-    h: f64,
-    r: f64,
-    tail: Option<[(f64, f64); 3]>,
-) -> Vec<PathSegment> {
-    use PathSegment::{Close, Curve, Line, Move};
-    let r = r.clamp(0.0, w.min(h) / 2.0);
-    let k = r * (1.0 - KAPPA);
-    let (x1, y1) = (x + w, y + h);
-    let mut path = vec![
-        Move(x + r, y),
-        Line(x1 - r, y),
-        Curve(x1 - k, y, x1, y + k, x1, y + r),
-        Line(x1, y1 - r),
-        Curve(x1, y1 - k, x1 - k, y1, x1 - r, y1),
-    ];
-    if let Some(points) = tail {
-        path.extend(points.map(|(px, py)| Line(px, py)));
-    }
-    path.extend([
-        Line(x + r, y1),
-        Curve(x + k, y1, x, y1 - k, x, y1 - r),
-        Line(x, y + r),
-        Curve(x, y + k, x + k, y, x + r, y),
-        Close,
-    ]);
-    path
-}
-
 pub(crate) fn outline(shape: &Shape, w: f64, h: f64) -> Vec<PathSegment> {
     use PathSegment::{Close, Curve, Line, Move};
     match shape {
         Shape::Rectangle => closed([(0.0, 0.0), (w, 0.0), (w, h), (0.0, h)]),
-        Shape::RoundedRectangle { radius } => rounded(0.0, 0.0, w, h, radius.to_pt(), None),
+        Shape::RoundedRectangle { radius } => Balloon {
+            radius: radius.to_pt(),
+            body: (0.0, 0.0, w, h),
+            tip: (w / 2.0, h / 2.0),
+            base: 0.0,
+        }
+        .outline(),
         Shape::Ellipse => {
             let (rx, ry) = (w / 2.0, h / 2.0);
             let (kx, ky) = (rx * KAPPA, ry * KAPPA);
@@ -287,20 +259,8 @@ pub(crate) fn outline(shape: &Shape, w: f64, h: f64) -> Vec<PathSegment> {
             .flat_map(|part| path_outline(&part.points, part.closed, w, h))
             .collect(),
         Shape::Connection(connection) => crate::connection::outline(connection, w, h),
-        Shape::Balloon { radius, body, tip } => {
-            let body_h = h * part(*body).clamp(0.1, 1.0);
-            let r = radius.to_pt().clamp(0.0, w.min(body_h) / 2.0);
-            // The tail starts on the bottom edge, between the corners, a
-            // sixth of the width wide, toward its point.
-            let tip_x = w * part(*tip).clamp(0.0, 1.0);
-            let base = (w / 6.0).min(w - 2.0 * r);
-            let left = (tip_x - base / 2.0).clamp(r, (w - r - base).max(r));
-            let tail = (body_h < h && base > 0.0).then_some([
-                (left + base, body_h),
-                (tip_x, h),
-                (left, body_h),
-            ]);
-            rounded(0.0, 0.0, w, body_h, r, tail)
+        Shape::Balloon { .. } => {
+            Balloon::of(shape, w, h).map_or_else(Vec::new, |balloon| balloon.outline())
         }
     }
 }
@@ -435,24 +395,13 @@ mod tests {
     }
 
     #[test]
-    fn obj_11_the_tail_of_a_balloon_points_where_it_is_set() {
-        let callout = Shape::Balloon {
-            radius: crate::Length::ZERO,
-            body: 8_000,
-            tip: 2_500,
-        }
-        .outline(120.0, 100.0);
+    fn obj_11_a_new_balloon_has_its_tail_below() {
+        let callout = Shape::balloon(false).outline(120.0, 100.0);
         let points = corners(&callout);
-        assert!(points.contains(&(30, 100)), "{points:?}");
-        assert!(points.iter().all(|&(_, y)| y <= 80 || y == 100));
-        // A body as tall as the frame has no tail.
-        let bubble = Shape::Balloon {
-            radius: crate::Length::from_points(10),
-            body: 10_000,
-            tip: 2_500,
-        }
-        .outline(120.0, 100.0);
-        assert!(corners(&bubble).iter().all(|&(_, y)| y <= 100));
+        assert!(points.contains(&(24, 100)), "{points:?}");
+        assert!(points.contains(&(34, 75)) && points.contains(&(14, 75)));
+        assert!(points.iter().all(|&(_, y)| y <= 75 || y == 100));
+        let bubble = Shape::balloon(true).outline(120.0, 100.0);
         assert!(bubble.iter().any(|s| matches!(s, PathSegment::Curve(..))));
     }
 }

@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Draw curves with the pen and go on from an open shape (#550)
 * Edit the points of several shapes and parts (#549)
 * Fill the sixteen categories of the shape library (#548)
 * Show the shapes in one list with a title for each category (#547)

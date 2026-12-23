@@ -174,10 +174,26 @@ The pen:
 - AC-40. Curves Default to Bézier also decides what the small point in the
   middle of a line adds, and what a double click makes of a sharp point.
 
+The balloons, a quote bubble and a callout (D-130):
+
+- AC-41. Three green controls show on a balloon: the corners, the point of
+  the tail and the width of its base. The point goes anywhere around the
+  body, and the tail comes out of the edge nearest to it.
+- AC-42. The body stays where it is on the page while the tail moves, also
+  when the shape is rotated. The frame goes around both. A drag is one step
+  to undo.
+- AC-43. With its point in the body, a balloon has no tail, and its point can
+  be dragged out again.
+- AC-44. The Shape group of the Inspector has Corner Radius, Tail Angle, Tail
+  Length and Tail Width. An ODF file keeps them, and a balloon of an older
+  file looks as it did.
+
 ## Out of this item
 
-- The rest of part 5 comes in the next pull requests: the balloon, the
-  curved shadow and the menu of a drawing.
+- The rest of part 5 comes in the next pull requests: the curved shadow and
+  the menu of a drawing.
+- The tail of a balloon in the files of iWork and of Word comes in C6
+  (B-284).
 - What Pages does with a point where D-128 chose is read with B-283.
 - A line with corners has three pieces. It does not go around the objects
   that it joins, or around others in its way. Whether iWork does is read

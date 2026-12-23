@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Desk\n"
 "Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
-"POT-Creation-Date: 2026-12-23 06:03+0000\n"
+"POT-Creation-Date: 2026-12-23 06:24+0000\n"
 "PO-Revision-Date: 2026-12-01 06:00+0000\n"
 "Last-Translator: Claude (machine translation, to be reviewed)\n"
 "Language-Team: Serbian\n"
@@ -815,6 +815,7 @@ msgstr "Ротирај"
 #: crates/desk-ui/src/arrange_pane.rs:318 crates/desk-ui/src/chart_pane.rs:473
 #: crates/desk-ui/src/chart_pane.rs:504 crates/desk-ui/src/effects.rs:419
 #: crates/desk-ui/src/fill_rows.rs:165 crates/desk-ui/src/graphic_pane.rs:158
+#: crates/desk-ui/src/shape_pane.rs:172
 msgid "Degrees, counterclockwise"
 msgstr "Степени, супротно од казаљке на сату"
 
@@ -1473,7 +1474,7 @@ msgstr "Проценат"
 msgid "Values as Percentages"
 msgstr "Вредности као проценти"
 
-#: crates/desk-ui/src/chart_pane.rs:335 crates/desk-ui/src/shape_pane.rs:128
+#: crates/desk-ui/src/chart_pane.rs:335 crates/desk-ui/src/shape_pane.rs:140
 msgid "Inner Radius"
 msgstr "Унутрашњи полупречник"
 
@@ -1599,7 +1600,8 @@ msgstr "Величина"
 #: crates/desk-ui/src/graphic_pane.rs:160
 #: crates/desk-ui/src/graphic_pane.rs:162
 #: crates/desk-ui/src/object_text_pane.rs:119
-#: crates/desk-ui/src/preferences.rs:69 crates/desk-ui/src/shape_pane.rs:118
+#: crates/desk-ui/src/preferences.rs:69 crates/desk-ui/src/shape_pane.rs:130
+#: crates/desk-ui/src/shape_pane.rs:182 crates/desk-ui/src/shape_pane.rs:192
 #: crates/desk-ui/src/table_pane.rs:258 crates/desk-ui/src/table_pane.rs:329
 msgid "Points"
 msgstr "Тачке"
@@ -4168,7 +4170,7 @@ msgstr "Величина слова"
 msgid "Percent of the shape"
 msgstr "Проценат облика"
 
-#: crates/desk-ui/src/drop_cap_pane.rs:83 crates/desk-ui/src/shape_pane.rs:117
+#: crates/desk-ui/src/drop_cap_pane.rs:83 crates/desk-ui/src/shape_pane.rs:129
 msgid "Corner Radius"
 msgstr "Полупречник угла"
 
@@ -4243,7 +4245,7 @@ msgstr "О_твори одмах"
 #: crates/desk-ui/src/editing/comments.rs:1628
 #: crates/desk-ui/src/inspector.rs:113 crates/desk-ui/src/shape_library.rs:1246
 #: crates/desk-ui/src/shape_library.rs:1568
-#: crates/desk-ui/src/shape_pane.rs:177 crates/desk-ui/src/undo_names.rs:161
+#: crates/desk-ui/src/shape_pane.rs:199 crates/desk-ui/src/undo_names.rs:161
 #: crates/desk-ui/src/window/header.rs:101
 #: crates/desk-ui/src/window/objects.rs:397
 msgid "Shape"
@@ -9117,41 +9119,45 @@ msgstr "Ружа ветрова"
 msgid "Sunburst"
 msgstr "Сунчеви зраци"
 
-#: crates/desk-ui/src/shape_pane.rs:124
+#: crates/desk-ui/src/shape_pane.rs:136
 msgid "Star Points"
 msgstr "Кракови звезде"
 
-#: crates/desk-ui/src/shape_pane.rs:129
+#: crates/desk-ui/src/shape_pane.rs:141
 msgid "Percent of the outer radius"
 msgstr "Проценат спољног полупречника"
 
-#: crates/desk-ui/src/shape_pane.rs:135
+#: crates/desk-ui/src/shape_pane.rs:147
 msgid "Sides"
 msgstr "Странице"
 
-#: crates/desk-ui/src/shape_pane.rs:139
+#: crates/desk-ui/src/shape_pane.rs:151
 msgid "Arrow Head"
 msgstr "Врх стрелице"
 
-#: crates/desk-ui/src/shape_pane.rs:140 crates/desk-ui/src/shape_pane.rs:160
+#: crates/desk-ui/src/shape_pane.rs:152
 msgid "Percent of the width"
 msgstr "Проценат ширине"
 
-#: crates/desk-ui/src/shape_pane.rs:149
+#: crates/desk-ui/src/shape_pane.rs:161
 msgid "Arrow Tail"
 msgstr "Реп стрелице"
 
-#: crates/desk-ui/src/shape_pane.rs:150 crates/desk-ui/src/shape_pane.rs:170
+#: crates/desk-ui/src/shape_pane.rs:162
 msgid "Percent of the height"
 msgstr "Проценат висине"
 
-#: crates/desk-ui/src/shape_pane.rs:159
-msgid "Tail Position"
-msgstr "Положај репа"
+#: crates/desk-ui/src/shape_pane.rs:171
+msgid "Tail Angle"
+msgstr "Угао репа"
 
-#: crates/desk-ui/src/shape_pane.rs:169
+#: crates/desk-ui/src/shape_pane.rs:181
 msgid "Tail Length"
 msgstr "Дужина репа"
+
+#: crates/desk-ui/src/shape_pane.rs:191
+msgid "Tail Width"
+msgstr "Ширина репа"
 
 #: crates/desk-ui/src/shape_popover.rs:102
 #: crates/desk-ui/src/shape_popover.rs:104
@@ -11195,6 +11201,9 @@ msgid ""
 msgstr ""
 "Desk Writer отвара OpenDocument текстове (.odt), Pages документе (.pages) и "
 "Word документе (.docx)."
+
+#~ msgid "Tail Position"
+#~ msgstr "Положај репа"
 
 #, fuzzy
 #~ msgid "stroke right"
