@@ -1591,51 +1591,51 @@ NS-1517	Keys: Find, comments, spelling	Open a new comment for the selected text,
 NS-1518	Keys: Find, comments, spelling	Save a comment	Cmd-Return	In	NCEL-11 T174	mapped	C3	-	planned	rule	-	-
 NS-1519	Keys: Find, comments, spelling	Show the next comment	Option-Cmd-K	In	NCEL-11 T174	mapped	C3	-	planned	rule	-	-
 NS-1520	Keys: Find, comments, spelling	Show the previous comment	Option-Shift-Cmd-K	In	NCEL-11 T174	mapped	C3	-	planned	rule	-	-
-NS-1521	Keys: Objects	Select all objects	Select one object, then press Cmd-A	In	NOBJ-12 NGNM-11 T172	mapped	C2	-	planned	rule	-	-
+NS-1521	Keys: Objects	Select all objects	Select one object, then press Cmd-A	In	NOBJ-12 NGNM-11 T172	mapped	C2	Ctrl+A	same	test	-	B-124, tested on a sheet and on a slide
 NS-1522	Keys: Objects	Deselect all objects	Select one object, then press Shift-Cmd-A	In	NVMI-01 T019	mapped	B1	Shift+Ctrl+A	same	test	-	-
-NS-1523	Keys: Objects	Select objects by dragging	Drag from a blank part of the sheet around objects. Option-drag to select objects outward from the starting point	In	NOBJ-12 NGNM-11 T172	mapped	C2	-	planned	rule	-	-
+NS-1523	Keys: Objects	Select objects by dragging	Drag from a blank part of the sheet around objects. Option-drag to select objects outward from the starting point	In	NOBJ-12 NGNM-11 T172	mapped	C2	Drag from a blank place; with Alt, outward	same	test	-	B-124, tested on a sheet and on a slide
 NS-1524	Keys: Objects	Scroll zoom	Option-Cmd-scroll	In	NINT-04 T014	mapped	B1	Ctrl and the scroll wheel over the sheet	same	code	-	With a Magic Mouse or a trackpad in Numbers; Ctrl+scroll is the zoom of GNOME (D-022), of the view the three apps share
-NS-1525	Keys: Objects	Add or remove objects from the selection	Cmd-drag	In	NOBJ-12 NGNM-11 T172	mapped	C2	-	planned	rule	-	-
-NS-1526	Keys: Objects	Select the next object on the sheet	Tab	In	NOBJ-12 NGNM-11 T172	mapped	C2	-	planned	rule	-	-
-NS-1527	Keys: Objects	Select the previous object on the sheet	Shift-Tab	In	NOBJ-12 NGNM-11 T172	mapped	C2	-	planned	rule	-	-
-NS-1528	Keys: Objects	Select or deselect additional objects	Cmd-click or Shift-click	In	NOBJ-12 NGNM-11 T172	mapped	C2	-	planned	rule	-	-
-NS-1529	Keys: Objects	Move selected objects	Drag	In	NOBJ-12 NGNM-11 T172	mapped	C2	-	planned	rule	-	-
-NS-1530	Keys: Objects	Move the selected object one point	Press an arrow key	In	NOBJ-12 NGNM-11 T172	mapped	C2	-	planned	rule	-	-
-NS-1531	Keys: Objects	Move the selected object ten points	Press Shift and an arrow key	In	NOBJ-12 NGNM-11 T172	mapped	C2	-	planned	rule	-	-
+NS-1525	Keys: Objects	Add or remove objects from the selection	Cmd-drag	In	NOBJ-12 NGNM-11 T172	mapped	C2	Shift or Ctrl and drag	same	test	-	B-124, tested on a sheet and on a slide
+NS-1526	Keys: Objects	Select the next object on the sheet	Tab	In	NOBJ-12 NGNM-11 T172	mapped	C2	Tab	same	test	-	B-124, tested on a sheet and on a slide
+NS-1527	Keys: Objects	Select the previous object on the sheet	Shift-Tab	In	NOBJ-12 NGNM-11 T172	mapped	C2	Shift+Tab	same	test	-	B-124, tested on a sheet and on a slide
+NS-1528	Keys: Objects	Select or deselect additional objects	Cmd-click or Shift-click	In	NOBJ-12 NGNM-11 T172	mapped	C2	Shift+click or Ctrl+click	same	test	-	B-124, tested on a sheet and on a slide
+NS-1529	Keys: Objects	Move selected objects	Drag	In	NOBJ-12 NGNM-11 T172	mapped	C2	Drag	same	test	-	B-124, tested on a sheet and on a slide
+NS-1530	Keys: Objects	Move the selected object one point	Press an arrow key	In	NOBJ-12 NGNM-11 T172	mapped	C2	An arrow key	same	test	-	B-124, tested on a sheet and on a slide
+NS-1531	Keys: Objects	Move the selected object ten points	Press Shift and an arrow key	In	NOBJ-12 NGNM-11 T172	mapped	C2	Shift and an arrow key	same	test	-	B-124, tested on a sheet and on a slide
 NS-1532	Keys: Objects	Move the selected object one screen pixel	Press an arrow key	In	NOBJ-12 NGNM-11 T172	mapped	C2	-	planned	rule	-	The guide lists the move by a point and by a screen pixel with the same key
 NS-1533	Keys: Objects	Move the selected object ten screen pixels	Press Shift and an arrow key	In	NOBJ-12 NGNM-11 T172	mapped	C2	-	planned	rule	-	-
 NS-1534	Keys: Objects	Copy the graphic style	Option-Cmd-C	In	NEST-04 T069	mapped	C4	-	planned	rule	-	-
 NS-1535	Keys: Objects	Paste the graphic style	Option-Cmd-V	In	NEST-04 T069	mapped	C4	-	planned	rule	-	-
 NS-1536	Keys: Objects	Apply the shape style, but not the text style	Press Option and click a shape or text box style in the sidebar	In	NXVI-77 T169	added	C2	-	planned	rule	-	-
-NS-1537	Keys: Objects	Send the selected object to the back	Shift-Cmd-B	In	NOBJ-12 NGNM-11 T172	mapped	C2	-	planned	rule	-	-
-NS-1538	Keys: Objects	Send the selected object one layer back	Option-Shift-Cmd-B	In	NOBJ-12 NGNM-11 T172	mapped	C2	-	planned	rule	-	-
-NS-1539	Keys: Objects	Bring the selected object to the front	Shift-Cmd-F	In	NOBJ-12 NGNM-11 T172	mapped	C2	-	planned	rule	-	-
-NS-1540	Keys: Objects	Bring the selected object one layer forward	Option-Shift-Cmd-F	In	NOBJ-12 NGNM-11 T172	mapped	C2	-	planned	rule	-	-
-NS-1541	Keys: Objects	Group selected objects	Option-Cmd-G	In	NOBJ-12 NGNM-11 T172	mapped	C2	-	planned	rule	-	-
-NS-1542	Keys: Objects	Ungroup selected objects	Option-Shift-Cmd-G	In	NOBJ-12 NGNM-11 T172	mapped	C2	-	planned	rule	-	-
+NS-1537	Keys: Objects	Send the selected object to the back	Shift-Cmd-B	In	NOBJ-12 NGNM-11 T172	mapped	C2	Shift+Ctrl+[	same	test	-	B-124, tested on a sheet and on a slide
+NS-1538	Keys: Objects	Send the selected object one layer back	Option-Shift-Cmd-B	In	NOBJ-12 NGNM-11 T172	mapped	C2	Ctrl+[	same	test	-	B-124, tested on a sheet and on a slide
+NS-1539	Keys: Objects	Bring the selected object to the front	Shift-Cmd-F	In	NOBJ-12 NGNM-11 T172	mapped	C2	Shift+Ctrl+]	same	test	-	B-124, tested on a sheet and on a slide
+NS-1540	Keys: Objects	Bring the selected object one layer forward	Option-Shift-Cmd-F	In	NOBJ-12 NGNM-11 T172	mapped	C2	Ctrl+]	same	test	-	B-124, tested on a sheet and on a slide
+NS-1541	Keys: Objects	Group selected objects	Option-Cmd-G	In	NOBJ-12 NGNM-11 T172	mapped	C2	Ctrl+Alt+G	same	test	-	B-124, tested on a sheet and on a slide
+NS-1542	Keys: Objects	Ungroup selected objects	Option-Shift-Cmd-G	In	NOBJ-12 NGNM-11 T172	mapped	C2	Shift+Ctrl+Alt+G	same	test	-	B-124, tested on a sheet and on a slide
 NS-1543	Keys: Objects	Select an object in a group	Double-click the object	In	NOBJ-12 NGNM-11 T172	mapped	C2	-	planned	rule	-	-
 NS-1544	Keys: Objects	Select the next object in a group	Tab	In	NOBJ-12 NGNM-11 T172	mapped	C2	-	planned	rule	-	-
 NS-1545	Keys: Objects	Select the previous object in a group	Shift-Tab	In	NOBJ-12 NGNM-11 T172	mapped	C2	-	planned	rule	-	-
 NS-1546	Keys: Objects	End editing an object and select the group	With an object in a group selected, press Cmd-Return	In	NOBJ-12 NGNM-11 T172	mapped	C2	-	planned	rule	-	-
-NS-1547	Keys: Objects	Lock selected objects	Cmd-L	In	NOBJ-12 T070 T172	mapped	C4 C2	-	planned	rule	-	-
-NS-1548	Keys: Objects	Unlock selected objects	Option-Cmd-L	In	NOBJ-12 T070 T172	mapped	C4 C2	-	planned	rule	-	-
-NS-1549	Keys: Objects	Duplicate the object	Cmd-D or Option-drag	In	NOBJ-12 NGNM-11 T172	mapped	C2	-	planned	rule	-	-
-NS-1550	Keys: Objects	Constrain the movement of the object to 45°	Shift-drag	In	NOBJ-12 NGNM-11 T172	mapped	C2	-	planned	rule	-	-
-NS-1551	Keys: Objects	Resize the object	Drag a selection handle	In	NOBJ-12 NGNM-11 T172	mapped	C2	-	planned	rule	-	-
+NS-1547	Keys: Objects	Lock selected objects	Cmd-L	In	NOBJ-12 T070 T172	mapped	C4 C2	Ctrl+L	same	test	-	B-124, tested on a sheet and on a slide
+NS-1548	Keys: Objects	Unlock selected objects	Option-Cmd-L	In	NOBJ-12 T070 T172	mapped	C4 C2	Shift+Ctrl+Alt+L	same	test	-	B-124, tested on a sheet and on a slide
+NS-1549	Keys: Objects	Duplicate the object	Cmd-D or Option-drag	In	NOBJ-12 NGNM-11 T172	mapped	C2	Ctrl+D or Alt+drag	same	test	-	B-124, tested on a sheet and on a slide
+NS-1550	Keys: Objects	Constrain the movement of the object to 45°	Shift-drag	In	NOBJ-12 NGNM-11 T172	mapped	C2	Shift+drag	same	test	-	B-124, tested on a sheet and on a slide
+NS-1551	Keys: Objects	Resize the object	Drag a selection handle	In	NOBJ-12 NGNM-11 T172	mapped	C2	Drag a handle	same	test	-	B-124, tested on a sheet and on a slide
 NS-1552	Keys: Objects	Disable alignment guides while resizing	Cmd-drag	In	NOBJ-12 NGNM-11 T172	mapped	C2	-	planned	rule	-	-
-NS-1553	Keys: Objects	Resize the object from the center	Option-drag a selection handle	In	NOBJ-12 NGNM-11 T172	mapped	C2	-	planned	rule	-	-
-NS-1554	Keys: Objects	Constrain the aspect ratio when resizing the object	Shift-drag a selection handle	In	NOBJ-12 NGNM-11 T172	mapped	C2	-	planned	rule	-	-
-NS-1555	Keys: Objects	Constrain the aspect ratio when resizing the object from the center	Option-Shift-drag a selection handle	In	NOBJ-12 NGNM-11 T172	mapped	C2	-	planned	rule	-	-
-NS-1556	Keys: Objects	Rotate the object	Cmd-drag a selection handle	In	NOBJ-12 NGNM-11 T172	mapped	C2	-	planned	rule	-	-
-NS-1557	Keys: Objects	Rotate the object 45°	Press Shift while rotating	In	NOBJ-12 NGNM-11 T172	mapped	C2	-	planned	rule	-	-
-NS-1558	Keys: Objects	Rotate the object around the opposite handle (instead of the center)	Option-Cmd-drag a selection handle	In	NOBJ-12 NGNM-11 T172	mapped	C2	-	planned	rule	-	-
-NS-1559	Keys: Objects	Rotate the object 45° around the opposite handle (instead of the center)	Option-Shift-Cmd-drag a selection handle	In	NOBJ-12 NGNM-11 T172	mapped	C2	-	planned	rule	-	-
-NS-1560	Keys: Objects	Turn off alignment guides while moving an object	Cmd-drag	In	NOBJ-12 NGNM-11 T172	mapped	C2	-	planned	rule	-	-
+NS-1553	Keys: Objects	Resize the object from the center	Option-drag a selection handle	In	NOBJ-12 NGNM-11 T172	mapped	C2	Alt and drag a handle	same	test	-	B-124, tested on a sheet and on a slide
+NS-1554	Keys: Objects	Constrain the aspect ratio when resizing the object	Shift-drag a selection handle	In	NOBJ-12 NGNM-11 T172	mapped	C2	Shift and drag a handle	same	test	-	B-124, tested on a sheet and on a slide
+NS-1555	Keys: Objects	Constrain the aspect ratio when resizing the object from the center	Option-Shift-drag a selection handle	In	NOBJ-12 NGNM-11 T172	mapped	C2	Shift+Alt and drag a handle	same	test	-	B-124, tested on a sheet and on a slide
+NS-1556	Keys: Objects	Rotate the object	Cmd-drag a selection handle	In	NOBJ-12 NGNM-11 T172	mapped	C2	Ctrl and drag a handle	same	test	-	B-124, tested on a sheet and on a slide
+NS-1557	Keys: Objects	Rotate the object 45°	Press Shift while rotating	In	NOBJ-12 NGNM-11 T172	mapped	C2	Shift while turning	same	test	-	B-124, tested on a sheet and on a slide
+NS-1558	Keys: Objects	Rotate the object around the opposite handle (instead of the center)	Option-Cmd-drag a selection handle	In	NOBJ-12 NGNM-11 T172	mapped	C2	Ctrl+Alt and drag a handle	same	test	-	B-124, tested on a sheet and on a slide
+NS-1559	Keys: Objects	Rotate the object 45° around the opposite handle (instead of the center)	Option-Shift-Cmd-drag a selection handle	In	NOBJ-12 NGNM-11 T172	mapped	C2	Ctrl+Shift+Alt and drag a handle	same	test	-	B-124, tested on a sheet and on a slide
+NS-1560	Keys: Objects	Turn off alignment guides while moving an object	Cmd-drag	In	NOBJ-12 NGNM-11 T172	mapped	C2	Ctrl+drag	same	test	-	B-124, tested on a sheet and on a slide
 NS-1561	Keys: Objects	Mask or unmask the object	Shift-Cmd-M	In	NOBJ-09 T155	mapped	C2	-	planned	rule	-	-
 NS-1562	Keys: Objects	Hide mask controls	Return, Enter, or double-click	In	NOBJ-09 T155	mapped	C2	-	planned	rule	-	-
 NS-1563	Keys: Objects	Show mask controls	Double-click the masked image	In	NOBJ-09 T155	mapped	C2	-	planned	rule	-	-
 NS-1564	Keys: Objects	Open the shortcut menu for the selected item	Ctrl-click the item	In	NINT-16 T001	mapped	C1	The right button, the Menu key or Shift+F10	same	screen	-	-
-NS-1565	Keys: Objects	Exit text editing and select the object	Cmd-Return	In	NOBJ-01 T132	mapped	C3	-	planned	rule	-	-
+NS-1565	Keys: Objects	Exit text editing and select the object	Cmd-Return	In	NOBJ-01 T132	mapped	C3	Ctrl+Return, or Esc	same	test	-	B-124, tested on a sheet and on a slide
 NS-1566	Keys: Objects	Define the object as a media placeholder	Ctrl-Option-Cmd-I	In	NMOD-06 T026	mapped	C2	Ctrl+Shift+Alt+I	same	test	-	-
 NS-1567	Keys: Editable shapes	Make a custom shape editable	Double-click the edge of the shape	In	NOBJ-10 T161	mapped	C2	-	planned	rule	-	-
 NS-1568	Keys: Editable shapes	Draw a custom shape with the Pen tool	Option-Shift-Cmd-P	In	NOBJ-10 T161	mapped	C2	-	planned	rule	-	-

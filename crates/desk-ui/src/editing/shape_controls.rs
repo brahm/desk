@@ -553,7 +553,10 @@ mod tests {
             };
             // The open hand over the control, the closed one as it drags.
             let (ax, ay) = area(cx, cy);
-            assert_eq!(editor.pointer_at(ax, ay), "grab");
+            assert_eq!(
+                editor.pointer_at(ax, ay, gtk::gdk::ModifierType::empty()),
+                "grab"
+            );
             assert!(editor.press_object(1, ax, ay, gtk::gdk::ModifierType::empty()));
             editor.show_grabbing();
             let cursor = editor.view.area().cursor().and_then(|c| c.name());

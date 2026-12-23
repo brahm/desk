@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* The Arrange tab is that of the mockups in the three apps (#534)
 * Text, placeholders and media work on a sheet (#533)
 * Desk Tables has every object, with its menus and panes (#532)
 * The window has the document of Desk Tables too (#531)

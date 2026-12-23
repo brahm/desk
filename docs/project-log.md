@@ -4350,6 +4350,53 @@ paragraph, and objects on a second page.
 
 ### 2026-12-22
 
+#### The Arrange tab is that of the mockups in the three apps (#534)
+
+The Arrange tab of the Inspector is that of the approved mockups, built once for the three apps with rows of Libadwaita.
+
+- The order has its four buttons, and Group and Ungroup have theirs.
+- With several objects selected, a field shows "…" while their values differ, and a number typed there goes to each of them. Constrain Proportions shows Different Values, with On and Off.
+- A sound shows no size, rotation, flip or group. A line shows its start and its end in place of its box. A group has no tabs, with its title and caption at the end of the pane. A locked object leaves the Arrange tab alone, with Locked on.
+- A table, a chart, an image gallery and a sound are not turned or flipped, alone or with other objects.
+- Each object keeps its own Constrain Proportions, and the file keeps it. It is on at first for an image, a movie, a drawing and a 3D object, so a drag of a handle no longer stretches them.
+- The four commands of the order act among the objects of the page, the sheet or the slide, and are off when they would pass nothing there.
+- Distribute Objects has Evenly, across and down.
+
+This is the first pull request of part 4 of C2.
+
+##### Inventory rows and decisions
+
+- B-124 loses 16 rows of the survey of Pages, and others say what is left of them. 21 rows of Keynote and 28 of Numbers have their verdict, each with a test.
+- T171, T172, S110, S111 and S112 stay started until the rest of part 4.
+- The specification is new: `docs/specs/B-124-arrange.md`, with AC-1 to AC-12.
+
+##### Decisions assumed
+
+- D-114: how arranging works in the three apps. The order is that of the page, differing values show "…", each object has its own Constrain Proportions, and with it on a side handle grows both sides. Rotate turns a line in the three apps, and on a page layout page the group Wrap stays.
+
+##### How it was tested
+
+- Eight new tests, in the model, the editor, the pane and the rows, cite the criteria. The order, the alignment, the groups, the flips and the lock are tested on a page, on a sheet and on a slide.
+- Every kind of object comes back from an ODT, an ODS and an ODP file with its setting of the proportions.
+- The 55 scenarios of `tests/ui/writer.py` pass here, run apart, and so do twelve other interface tests. The CI runs them together.
+- The panes of Desk Writer and Desk Tables were captured and compared with their mockups.
+- The unit tests of the seven crates changed, clippy, the documentation and the checks of the kit pass.
+
+##### Risk of merging
+
+Medium. The tab replaces the old one in the three apps, and dragging a side handle of an image now changes both of its sizes, which was asked for only with Shift until now. Undo and the switch bring the old way back for an object.
+
+##### Left undone
+
+- The choice between Stay on Page and Move with Text, the pin of the anchor, the keys that arrange and the guides are the rest of part 4 of C2 (B-124, B-112, B-238). They wait for a reading of Pages on the Mac.
+- Constrain Proportions in DOCX, PPTX and XLSX: phase W7 (B-276).
+- The Connection group of a connection line is part 5 of C2, and Original Size of a movie and of a drawing is part 7 (B-124).
+- The Rotate field has no dial, as the approved mockups draw it.
+
+##### Records updated
+
+`docs/decisions.md`, `docs/odf-extensions.md`, the backlog, the three surveys, the 39 translations of the three new texts, and the records of the pull request before.
+
 #### Text, placeholders and media work on a sheet (#533)
 
 The text of a text box or a shape on a sheet of Desk Tables is typed and formatted as on a page, with the settings of Auto-Correction. Until now nothing typed there was kept, and formatting such text from the Text tab lost it.

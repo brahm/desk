@@ -908,10 +908,10 @@ PS-0879	Keys: Review	Show or hide the word count	Shift-Cmd-W	In	DOC-20	Preferenc
 PS-0880	Keys: Review	Enter or leave Edit Page Templates	Shift-Cmd-E	In	PXV-20	View > Edit Page Templates	differs	code	B-127	No key: the list of accelerators in the code has none
 PS-0881	Keys: Objects	Select all the objects	Cmd-A	In	OBJ-21	Ctrl+A	same	code	-	Code: select_all calls select_all_objects while an object is selected (editing.rs)
 PS-0882	Keys: Objects	Deselect all the objects	Shift-Cmd-A	In	VMI-01	Ctrl+Shift+A; Esc	same	test	-	-
-PS-0883	Keys: Objects	Select by lasso (page layout); from the centre with Option	drag from an empty area	In	OBJ-21	drag from an empty place	differs	code	B-124	Code: start_marquee (editing/copies.rs) selects by a drag, in both kinds of document; nothing starts it from the centre with Alt
+PS-0883	Keys: Objects	Select by lasso (page layout); from the centre with Option	drag from an empty area	In	OBJ-21	drag from an empty place; with Alt, from the center	same	test	-	B-124 AC-15
 PS-0884	Keys: Objects	Zoom with the scroll	Option-Cmd-scroll	In	INT-07	Ctrl+scroll	same	test	-	View.rs, Control and the scroll wheel zoom (GNOME form, D-022)
 PS-0885	Keys: Objects	Add or remove objects of the selection by lasso	Cmd-drag	In	OBJ-21	Shift or Ctrl and drag	same	code	-	Code: the marquee keeps the objects selected before it with Shift or Ctrl (editing/objects.rs)
-PS-0886	Keys: Objects	Select the next or the previous object of the page	Tab, Shift-Tab	In	OBJ-21	-	absent	code	B-124	The key handler of a selected object (editing/objects.rs, object_key) has no Tab
+PS-0886	Keys: Objects	Select the next or the previous object of the page	Tab, Shift-Tab	In	OBJ-21	Tab, Shift+Tab	same	test	-	B-124 AC-13
 PS-0887	Keys: Objects	Select or deselect more objects	Cmd-click or Shift-click	In	OBJ-21	Shift+click or Ctrl+click	same	test	-	Read in the code; ui test of OBJ-21
 PS-0888	Keys: Objects	Move the selected objects	drag	In	OBJ-23	drag	same	test	-	-
 PS-0889	Keys: Objects	Move one point	arrow key	In	OBJ-23	arrow key	same	test	-	Read in the code (object_key)
@@ -940,13 +940,13 @@ PS-0911	Keys: Objects	Keep the proportions while resizing	Shift-drag a handle	In
 PS-0912	Keys: Objects	Keep the proportions from the centre	Option-Shift-drag a handle	In	OBJ-33	Alt+Shift+drag a handle	same	test	-	Read in the code (resize) and its unit test
 PS-0913	Keys: Objects	Rotate	Cmd-drag a handle	In	OBJ-34	Ctrl+drag a handle	same	test	-	Read in the code (rotate)
 PS-0914	Keys: Objects	Rotate by steps of 45 degrees	Shift while rotating	In	OBJ-34	Shift while rotating	same	test	-	Read in the code (rotate)
-PS-0915	Keys: Objects	Rotate around the opposite handle	Option-Cmd-drag a handle	In	OBJ-34	-	absent	code	B-124	Desk rotates around the centre only
-PS-0916	Keys: Objects	Rotate by steps of 45 degrees around the opposite handle	Option-Shift-Cmd-drag a handle	In	OBJ-34	-	absent	code	B-124	Desk rotates around the centre only
+PS-0915	Keys: Objects	Rotate around the opposite handle	Option-Cmd-drag a handle	In	OBJ-34	Ctrl+Alt and drag a handle	same	test	-	B-124 AC-16
+PS-0916	Keys: Objects	Rotate by steps of 45 degrees around the opposite handle	Option-Shift-Cmd-drag a handle	In	OBJ-34	Ctrl+Shift+Alt and drag a handle	same	test	-	B-124 AC-16
 PS-0917	Keys: Objects	Mask or unmask the image	Shift-Cmd-M	In	OBJ-04	Ctrl+Shift+M	same	test	-	-
 PS-0918	Keys: Objects	Hide the mask controls	Return, Enter or double click	In	OBJ-04	Image tab > Mask switch	differs	code	B-124	Code: there are no mask controls on the page
 PS-0919	Keys: Objects	Show the mask controls	double click the masked image	In	OBJ-04	Image tab > Mask switch	differs	code	B-124	Code: a double click on an image does nothing; the mask is set in the pane or by Mask with Shape
 PS-0920	Keys: Objects	Open the context menu	Ctrl-click	In	INT-21	right click, Menu key or Shift+F10	same	test	-	-
-PS-0921	Keys: Objects	Leave the text and select the object	Cmd-Return	In	OBJ-12	Esc	differs	code	B-124	Code: no key with Ctrl; Esc leaves the text of a box and selects it
+PS-0921	Keys: Objects	Leave the text and select the object	Cmd-Return	In	OBJ-12	Ctrl+Return, or Esc	same	test	-	B-124 AC-14
 PS-0922	Keys: Objects	Choose an object to insert	Shift-Cmd-V	In	OBJ-02	Ctrl+Alt+P	same	test	-	GNOME key (D-022)
 PS-0923	Keys: Objects	Define the text as a placeholder	Ctrl-Option-Cmd-T	In	INT-04	Arrange tab > Placeholder	differs	code	B-124	No key; the command is a menu of the Arrange tab
 PS-0924	Keys: Objects	Define the image or the movie as a media placeholder	Ctrl-Option-Cmd-I	In	OBJ-03	Arrange tab > Placeholder > Media	differs	code	B-124	No key
