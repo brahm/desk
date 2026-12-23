@@ -4350,6 +4350,49 @@ paragraph, and objects on a second page.
 
 ### 2026-12-23
 
+#### Offer ready fills beside the Fill row (#544)
+
+##### What this changes
+
+Ready Fills is a button beside the Fill of an object, in Desk Writer, Desk Tables and Desk Slides, as the approved mockup draws it. The background of a section and the fill of letters have it too.
+
+- It shows the fill in use.
+- It offers 27 colors of the GNOME palette, six gradients, six textures and the saved fills. One click fills, and the rows under Fill show the result, to be changed.
+- The button with a plus saves the fill in use. The row Saved Fills is gone, as its fills are here now.
+- Under them all is No Fill, or Color Fill for letters. The Fill list of an object also says No Fill where it said None.
+- The Delete key offers to delete a saved fill. Only a right click did so before.
+
+This is the fifth pull request of part 5 of C2.
+
+##### Inventory rows and decisions
+
+- Seven rows of the surveys of Pages and Keynote have a new text or verdict, about OBJ-40 to OBJ-42, S107 and W121.
+- `docs/specs/B-124-shapes-and-lines.md` gains AC-13 to AC-15.
+
+##### Decisions assumed
+
+- D-123: which colors, gradients and textures are offered, their names, and that a texture is a tile of 60 points. Desk draws the textures, and none comes from iWork (D-011).
+
+##### How it was tested
+
+- A test clicks a color, a gradient, a texture and No Fill, and reads the fill after each. Another checks that letters are offered no colors, and a third that the edges of each texture meet.
+- `tests/ui/writer.py` clicks a texture and finds it, tiled, in the saved file.
+- The popover was captured in Desk Writer and compared with mockup 260. A saved fill was deleted there with the keyboard alone.
+- The unit tests of the apps, the interface tests except the long one of Desk Writer, clippy, the documentation and the checks of the kit pass here. The CI runs the others.
+
+##### Risk of merging
+
+Low. The file of the saved fills does not change.
+
+##### Left undone
+
+- The other nine picture frames and the pages of styles are the next pull requests of part 5, in C2.
+- The scale of a tiled picture stays in B-124, for C2.
+
+##### Records updated
+
+`docs/decisions.md`, the specification, the backlog, the inventory of Desk Writer, the surveys of Pages and Keynote, and the records of the pull request before.
+
 #### Offer ready lines, line ends and shadows beside their rows (#543)
 
 ##### What this changes

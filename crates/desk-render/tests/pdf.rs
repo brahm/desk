@@ -996,6 +996,96 @@ fn obj_41_advanced_gradients_of_several_colors_and_radial_ones_are_painted() {
     assert!((60..200).contains(&edge), "between at the edge: {edge}");
 }
 
+/// The colors of a page of a shape in each frame, side by side, read by
+/// the column of the frame and a place from the corner of the shape.
+fn frames_painted() -> impl Fn(desk_model::FrameStyle, i32, i32) -> [u8; 3] {
+    use desk_model::{Document, Editor, Fill, Frame, FrameStyle, Object, PictureFrame, Rgba};
+    use desk_model::{ObjectKind, Shape, Wrap};
+    const STEP: i32 = 100;
+    let width = STEP * FrameStyle::ALL.len() as i32;
+    let mut editor = Editor::new(Document::new_word_processing());
+    editor
+        .edit("Objects", |edit| {
+            edit.set_page_setup(PageSetup {
+                width: Length::from_points(width),
+                height: Length::from_points(STEP),
+                ..PageSetup::default()
+            })?;
+            for (i, style) in (0..).zip(FrameStyle::ALL) {
+                let left = f64::from(i * STEP + 25);
+                let mut object = Object::new(
+                    edit.new_id(),
+                    ObjectKind::Shape(Shape::Rectangle),
+                    Frame::from_pt(left, 25.0, 50.0, 50.0),
+                );
+                object.style.fill = Some(Fill::Color(Rgba::rgb(255, 0, 0)));
+                object.style.frame = Some(PictureFrame::new(style));
+                object.wrap = Wrap::Through;
+                edit.add_object(object)?;
+            }
+            Ok(())
+        })
+        .unwrap();
+    let layout = desk_layout::paginate(editor.document(), &mut TextSystem::new());
+    let list = &DisplayList::pages(&layout)[0];
+    let mut surface = cairo::ImageSurface::create(cairo::Format::Rgb24, width, STEP).unwrap();
+    {
+        let cr = cairo::Context::new(&surface).unwrap();
+        cr.set_source_rgb(0.0, 0.0, 1.0);
+        cr.paint().unwrap();
+        Painter::new().unwrap().paint(&cr, list).unwrap();
+    }
+    surface.flush();
+    let stride = surface.stride() as usize;
+    let data = surface.data().unwrap().to_vec();
+    move |style, x, y| {
+        let column = FrameStyle::ALL.iter().position(|s| *s == style).unwrap() as i32;
+        let at = (y + 25) as usize * stride + (column * STEP + x + 25) as usize * 4;
+        [data[at + 2], data[at + 1], data[at]]
+    }
+}
+
+#[test]
+fn obj_36_each_frame_is_around_the_object_and_as_thick_as_it_says() {
+    use desk_model::FrameStyle;
+    let pixel = frames_painted();
+    for style in FrameStyle::ALL {
+        let width = style.width().to_pt() as i32;
+        assert_eq!(pixel(style, 25, 25), [255, 0, 0], "the shape in {style:?}");
+        assert_ne!(
+            pixel(style, 25, -width),
+            [0, 0, 255],
+            "the edge of {style:?}"
+        );
+        assert_eq!(
+            pixel(style, 25, -width - 3),
+            [0, 0, 255],
+            "beyond {style:?}"
+        );
+    }
+    let dark = [0x4d, 0x4d, 0x52];
+    let white = [255, 255, 255];
+    // Two lines with white between them.
+    assert_eq!(pixel(FrameStyle::Double, 25, -6), dark);
+    assert_eq!(pixel(FrameStyle::Double, 25, -3), white);
+    assert_eq!(pixel(FrameStyle::Double, 25, -1), dark);
+    // The mat inside the wood.
+    assert_eq!(pixel(FrameStyle::Walnut, 25, -3), white);
+    assert!(pixel(FrameStyle::Walnut, 25, -12)[0] < 0x70);
+    // The page shows at the corner of a round frame, and not at that of a
+    // square one.
+    assert_eq!(pixel(FrameStyle::Rounded, -8, -8), [0, 0, 255]);
+    assert_ne!(pixel(FrameStyle::Oak, -12, -12), [0, 0, 255]);
+    // Holes above and below, and none at the sides.
+    for (style, y) in [(FrameStyle::Film, -6), (FrameStyle::Stamp, 55)] {
+        let row: Vec<_> = (0..50).map(|x| pixel(style, x, y)).collect();
+        let changes = row.windows(2).filter(|p| p[0] != p[1]).count();
+        assert!(changes >= 6, "{changes} changes along {style:?}");
+        let side: Vec<_> = (0..50).map(|y| pixel(style, -5, y)).collect();
+        assert!(side.windows(2).all(|p| p[0] == p[1]), "{style:?}");
+    }
+}
+
 #[test]
 fn obj_04_obj_36_pictures_masked_with_a_shape_and_framed_are_painted() {
     use desk_model::{

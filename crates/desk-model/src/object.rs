@@ -1244,16 +1244,44 @@ pub enum FrameStyle {
     Metal,
     /// A white border with tape across its top corners.
     Tape,
+    /// A thin dark line.
+    Thin,
+    /// Two thin dark lines with white between them.
+    Double,
+    /// A plain frame of light wood.
+    Oak,
+    /// A frame of dark wood around a white mat.
+    Walnut,
+    /// Pale cloth with a white edge around the object.
+    Linen,
+    /// The white border of a postage stamp, with a row of holes above and
+    /// below.
+    Stamp,
+    /// A pale border with a dark round corner over each of its corners.
+    Corners,
+    /// Dark film with a row of holes above and below.
+    Film,
+    /// A blue border with round corners.
+    Rounded,
 }
 
 impl FrameStyle {
     /// Every style, in the order of the library.
-    pub const ALL: [Self; 5] = [
+    pub const ALL: [Self; 14] = [
         Self::Photo,
         Self::Gallery,
         Self::Classic,
         Self::Metal,
         Self::Tape,
+        Self::Thin,
+        Self::Double,
+        Self::Oak,
+        Self::Walnut,
+        Self::Linen,
+        Self::Stamp,
+        Self::Corners,
+        Self::Film,
+        Self::Rounded,
     ];
 
     /// Its name in files.
@@ -1264,6 +1292,15 @@ impl FrameStyle {
             Self::Classic => "classic",
             Self::Metal => "metal",
             Self::Tape => "tape",
+            Self::Thin => "thin",
+            Self::Double => "double",
+            Self::Oak => "oak",
+            Self::Walnut => "walnut",
+            Self::Linen => "linen",
+            Self::Stamp => "stamp",
+            Self::Corners => "corners",
+            Self::Film => "film",
+            Self::Rounded => "rounded",
         }
     }
 
@@ -1275,10 +1312,15 @@ impl FrameStyle {
     /// How far it reaches out of the object at its own thickness.
     pub fn width(self) -> Length {
         Length::from_points(match self {
-            Self::Photo | Self::Tape => 8,
-            Self::Gallery => 20,
-            Self::Classic => 14,
+            Self::Thin => 4,
+            Self::Double => 6,
+            Self::Photo | Self::Tape | Self::Rounded => 8,
             Self::Metal => 9,
+            Self::Stamp | Self::Corners => 10,
+            Self::Oak | Self::Film => 12,
+            Self::Classic | Self::Linen => 14,
+            Self::Walnut => 18,
+            Self::Gallery => 20,
         })
     }
 }

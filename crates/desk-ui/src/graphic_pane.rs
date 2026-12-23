@@ -20,7 +20,7 @@ use crate::editing::ObjectInfo;
 use crate::fill_rows::{FillRows, Kind, color_row, combo, spin};
 use crate::formatting::{EditorOf, from_gdk, to_gdk};
 use crate::i18n::tr;
-use crate::ready::{EndRow, Ready};
+use crate::ready::{ChoiceRow, Ready, end_row, frame_row};
 
 /// The styles of a line, after "None" in its list: the plain ones and
 /// the artistic ones (B-044).
@@ -32,17 +32,6 @@ const PICTURE_FRAME: u32 = STROKES.len() as u32 + 1;
 /// Where a style is in the list of the line.
 fn stroke_index(style: BorderStyle) -> u32 {
     STROKES.iter().position(|s| *s == style).unwrap_or(0) as u32 + 1
-}
-
-/// The name of a picture frame of the library (OBJ-36).
-fn frame_style_name(style: FrameStyle) -> String {
-    match style {
-        FrameStyle::Photo => tr("Photo"),
-        FrameStyle::Gallery => tr("Gallery"),
-        FrameStyle::Classic => tr("Classic"),
-        FrameStyle::Metal => tr("Metal"),
-        FrameStyle::Tape => tr("Tape"),
-    }
 }
 
 /// The color a fill or a line starts with when it is turned on.
@@ -58,10 +47,10 @@ pub struct GraphicGroup {
     stroke_width: compact::SpinRow,
     /// The picture frame, which the Stroke list offers after the lines
     /// (OBJ-36).
-    frame_style: compact::ComboRow,
+    frame_style: Rc<ChoiceRow<FrameStyle>>,
     frame_scale: compact::SpinRow,
-    start: Rc<EndRow>,
-    end: Rc<EndRow>,
+    start: Rc<ChoiceRow<LineEnd>>,
+    end: Rc<ChoiceRow<LineEnd>>,
     /// The ready ones beside the rows: the patterns for a line, and the
     /// borders for another object.
     line_styles: Rc<Ready<BorderStyle>>,
@@ -140,11 +129,7 @@ impl GraphicGroup {
         crate::ready::draw_patterns(&stroke, |i| {
             STROKES.get((i as usize).checked_sub(1)?).copied()
         });
-        let frames: Vec<String> = FrameStyle::ALL
-            .iter()
-            .map(|f| frame_style_name(*f))
-            .collect();
-        let frame_style = combo(&tr("Frame"), &frames);
+        let frame_style = frame_row();
         let frame_scale = spin(&tr("Frame Thickness"), 10.0, 400.0, 5.0);
         frame_scale.set_unit(compact::Unit::Percent, &tr("Percent"));
         let (stroke_color_row, stroke_color, stroke_colors) = color_row(&tr("Stroke Color"));
@@ -155,8 +140,8 @@ impl GraphicGroup {
         let ready_strokes = crate::ready::strokes();
         stroke.add_suffix(line_styles.button());
         stroke.add_suffix(ready_strokes.button());
-        let start = EndRow::new(&tr("Start of the Line"));
-        let end = EndRow::new(&tr("End of the Line"));
+        let start = end_row(&tr("Start of the Line"));
+        let end = end_row(&tr("End of the Line"));
         let shadow = compact::SwitchRow::builder().title(tr("Shadow")).build();
         let ready_shadows = crate::ready::shadows();
         shadow.add_suffix(ready_shadows.button());
@@ -197,7 +182,7 @@ impl GraphicGroup {
             stroke.upcast_ref(),
             stroke_color_row.upcast_ref(),
             stroke_width.upcast_ref(),
-            frame_style.upcast_ref(),
+            frame_style.row().upcast_ref(),
             frame_scale.upcast_ref(),
             start.row().upcast_ref(),
             end.row().upcast_ref(),
@@ -348,10 +333,12 @@ impl GraphicGroup {
         let on = changed.clone();
         this.frame_scale
             .connect_value_notify(move |_| on("Stroke", Part::Stroke));
-        for row in [&this.stroke, &this.frame_style] {
-            let on = changed.clone();
-            row.connect_selected_notify(move |_| on("Stroke", Part::Stroke));
-        }
+        let on = changed.clone();
+        this.stroke
+            .connect_selected_notify(move |_| on("Stroke", Part::Stroke));
+        let on = changed.clone();
+        this.frame_style
+            .connect_changed(move || on("Stroke", Part::Stroke));
         for row in [&this.start, &this.end] {
             let on = changed.clone();
             row.connect_changed(move || on("Stroke", Part::Stroke));
@@ -445,10 +432,7 @@ impl GraphicGroup {
     /// The picture frame that the rows ask for.
     fn frame_value(&self) -> Option<PictureFrame> {
         (self.stroke.selected() == PICTURE_FRAME).then(|| PictureFrame {
-            style: FrameStyle::ALL
-                .get(self.frame_style.selected() as usize)
-                .copied()
-                .unwrap_or_default(),
+            style: self.frame_style.value(),
             scale: self.frame_scale.value().round().clamp(10.0, 400.0) as u16,
         })
     }
@@ -481,7 +465,7 @@ impl GraphicGroup {
         let stroked = self.stroke.selected() > 0 && !framed;
         self.stroke_color_row.set_visible(stroked);
         self.stroke_width.set_visible(stroked);
-        self.frame_style.set_visible(framed);
+        self.frame_style.row().set_visible(framed);
         self.frame_scale.set_visible(framed);
         let line = !self.fill.is_shown();
         self.start.row().set_visible(stroked && line);
@@ -543,11 +527,7 @@ impl GraphicGroup {
         self.fill.set_shown(!line);
         self.fill.show(style.fill.as_ref(), BLUE);
         let frame = style.frame.unwrap_or(PictureFrame::new(FrameStyle::Photo));
-        let index = FrameStyle::ALL
-            .iter()
-            .position(|f| *f == frame.style)
-            .unwrap_or(0);
-        select(&self.frame_style, index as u32);
+        self.frame_style.set_value(frame.style);
         set_spin(&self.frame_scale, f64::from(frame.scale));
         match style.stroke {
             _ if style.frame.is_some() && !line => select(&self.stroke, PICTURE_FRAME),
@@ -613,9 +593,9 @@ mod tests {
     use super::*;
     use crate::editing::{NewShape, TextEditor};
 
-    /// AC-10 to AC-12 of docs/specs/B-124-shapes-and-lines.md.
+    /// AC-10 to AC-12 and AC-16 of docs/specs/B-124-shapes-and-lines.md.
     #[test]
-    fn obj_35_obj_37_the_ready_choices_set_the_line_its_ends_and_the_shadow() {
+    fn obj_35_obj_36_obj_37_the_ready_choices_set_the_line_the_frame_and_the_shadow() {
         crate::with_gtk(|| {
             let document = desk_model::Document::new_word_processing();
             let editor = TextEditor::new(&crate::view::DocumentView::new(), document);
@@ -638,9 +618,14 @@ mod tests {
             editor.undo();
             assert_eq!(look(), before);
             show();
-            // A picture frame goes when a line is chosen.
+            // The frame chosen is around the object, as thick as it was.
             pane.stroke.set_selected(PICTURE_FRAME);
-            assert!(look().frame.is_some());
+            pane.frame_scale.set_value(150.0);
+            for (name, style) in [("Oak", FrameStyle::Oak), ("Film", FrameStyle::Film)] {
+                pane.frame_style.choose(name);
+                assert_eq!(look().frame, Some(PictureFrame { style, scale: 150 }));
+            }
+            // It goes when a line is chosen.
             pane.ready_strokes.choose("Thick Line");
             assert_eq!(look().frame, None);
             assert_eq!(look().stroke.unwrap().width, Length::from_points(5));

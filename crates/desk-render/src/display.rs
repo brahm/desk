@@ -1840,6 +1840,29 @@ fn band(frame: (f32, f32, f32, f32), out: f32, inside: f32) -> Vec<PathOp> {
     ]
 }
 
+/// The color of the frames that are only lines.
+const DARK_FRAME: Rgba = Rgba::rgb(0x4d, 0x4d, 0x52);
+
+/// The holes of a stamp or a film above and below a frame, in a border as
+/// thick as `d`: as many as fit, spread from side to side.
+fn holes(frame: (f32, f32, f32, f32), d: f32) -> Vec<PathOp> {
+    /// As the frame of a very long object still has only so many.
+    const MOST: f32 = 500.0;
+    let (x, y, w, h) = frame;
+    let count = (w / d.max(0.1)).floor().clamp(1.0, MOST);
+    let step = (w + d) / count;
+    let (width, height) = (step * 0.45, d * 0.35);
+    let mut path = Vec::new();
+    for i in 0..count as u16 {
+        let left = x - d / 2.0 + step * f32::from(i) + (step - width) / 2.0;
+        for top in [y - d / 2.0, y + h + d / 2.0] {
+            let top = top - height / 2.0;
+            path.extend(shape_path(&Shape::Rectangle, left, top, width, height));
+        }
+    }
+    path
+}
+
 /// The items that draw a picture frame of the library around a frame
 /// (OBJ-36), out from its edges.
 fn frame_items(frame: PictureFrame, rect: (f32, f32, f32, f32)) -> Vec<Item> {
@@ -1964,6 +1987,82 @@ fn frame_items(frame: PictureFrame, rect: (f32, f32, f32, f32)) -> Vec<Item> {
             ));
             items.push(line(d, 0.75, Rgba::rgb(0x60, 0x60, 0x60)));
             items.push(line(0.0, 0.75, Rgba::rgb(0x50, 0x50, 0x50)));
+        }
+        FrameStyle::Thin => items.push(fill(band(rect, d, 0.0), Paint::Color(DARK_FRAME))),
+        FrameStyle::Double => {
+            items.push(fill(band(rect, d, 0.0), Paint::Color(Rgba::WHITE)));
+            items.push(fill(band(rect, d, -d * 0.65), Paint::Color(DARK_FRAME)));
+            items.push(fill(band(rect, d * 0.25, 0.0), Paint::Color(DARK_FRAME)));
+        }
+        FrameStyle::Oak => {
+            items.push(fill(
+                band(rect, d, 0.0),
+                across(&[
+                    (0.0, Rgba::rgb(0xcb, 0xa0, 0x6c)),
+                    (0.5, Rgba::rgb(0xb8, 0x8c, 0x5c)),
+                    (1.0, Rgba::rgb(0x98, 0x6f, 0x43)),
+                ]),
+            ));
+            items.push(line(d, 0.75, Rgba::rgb(0x80, 0x5b, 0x34)));
+            items.push(line(0.0, 0.75, Rgba::rgb(0x80, 0x5b, 0x34)));
+        }
+        FrameStyle::Walnut => {
+            let mat = d * 0.35;
+            items.push(fill(
+                band(rect, d, -mat),
+                across(&[
+                    (0.0, Rgba::rgb(0x66, 0x45, 0x32)),
+                    (0.5, Rgba::rgb(0x54, 0x38, 0x29)),
+                    (1.0, Rgba::rgb(0x3c, 0x26, 0x1b)),
+                ]),
+            ));
+            items.push(fill(band(rect, mat, 0.0), Paint::Color(Rgba::WHITE)));
+            items.push(line(0.0, 0.5, Rgba::rgb(0xc8, 0xc8, 0xc8)));
+        }
+        FrameStyle::Linen => {
+            let edge = d * 0.15;
+            items.push(fill(
+                band(rect, d, -edge),
+                Paint::Color(Rgba::rgb(0xeb, 0xe3, 0xd4)),
+            ));
+            items.push(fill(band(rect, edge, 0.0), Paint::Color(Rgba::WHITE)));
+            items.push(line(d, 0.5, Rgba::rgb(0xcf, 0xc5, 0xb2)));
+        }
+        FrameStyle::Stamp => {
+            items.push(fill(band(rect, d, 0.0), Paint::Color(Rgba::WHITE)));
+            items.push(line(d, 0.5, Rgba::rgb(0xd0, 0xd0, 0xd0)));
+            let holes = holes(rect, d);
+            items.push(fill(holes, Paint::Color(Rgba::rgb(0xbf, 0xc4, 0xcc))));
+        }
+        FrameStyle::Film => {
+            let film = Paint::Color(Rgba::rgb(0x21, 0x21, 0x24));
+            items.push(fill(band(rect, d, 0.0), film));
+            let holes = holes(rect, d);
+            items.push(fill(holes, Paint::Color(Rgba::rgb(0xed, 0xed, 0xf0))));
+        }
+        FrameStyle::Corners => {
+            items.push(fill(
+                band(rect, d, 0.0),
+                Paint::Color(Rgba::rgb(0xdb, 0xde, 0xe3)),
+            ));
+            let size = d * 1.6;
+            for left in [x - d, x + w + d - size] {
+                for top in [y - d, y + h + d - size] {
+                    items.push(fill(
+                        shape_path(&Shape::Ellipse, left, top, size, size),
+                        Paint::Color(Rgba::rgb(0x40, 0x40, 0x47)),
+                    ));
+                }
+            }
+        }
+        FrameStyle::Rounded => {
+            // Round outside and square around the object.
+            let radius = desk_model::Length::from_pt(f64::from(d) * 1.75);
+            let (width, height) = (w + 2.0 * d, h + 2.0 * d);
+            let round = Shape::RoundedRectangle { radius };
+            let mut path = shape_path(&round, x - d, y - d, width, height);
+            path.extend(band(rect, d, 0.0).drain(5..));
+            items.push(fill(path, Paint::Color(Rgba::rgb(0x35, 0x84, 0xe4))));
         }
     }
     items

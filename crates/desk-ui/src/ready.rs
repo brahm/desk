@@ -11,8 +11,8 @@ use std::rc::Rc;
 
 use adw::prelude::*;
 use desk_model::{
-    BorderStyle, Fill, Frame, GraphicStyle, Length, LineEnd, NodeId, Object, ObjectKind,
-    ObjectShadow, Rgba, ShadowKind, Shape, Stroke,
+    BorderStyle, Fill, Frame, FrameStyle, GraphicStyle, Length, LineEnd, NodeId, Object,
+    ObjectKind, ObjectShadow, PictureFrame, Rgba, ShadowKind, Shape, Stroke,
 };
 use gtk::cairo;
 
@@ -194,6 +194,33 @@ impl<T: Copy + PartialEq + 'static> Ready<T> {
             .build();
         content.append(&choice);
         choices.push((none.0, choice, None));
+        Self::with_choices(button, choices)
+    }
+
+    /// Pictures in rows of five, each over its name.
+    fn named_grid(title: &str, items: Vec<(T, String, gtk::DrawingArea)>) -> Rc<Self> {
+        let (button, content) = popover_button(title);
+        content.append(&heading(title));
+        let grid = gtk::Grid::builder().row_spacing(4).build();
+        let mut choices = Vec::new();
+        for (i, (value, name, picture)) in (0..).zip(items) {
+            let both = gtk::Box::new(gtk::Orientation::Vertical, 2);
+            both.append(&picture);
+            both.append(
+                &gtk::Label::builder()
+                    .label(&name)
+                    .css_classes(["caption"])
+                    .build(),
+            );
+            let choice = gtk::Button::builder()
+                .child(&both)
+                .css_classes(["flat"])
+                .build();
+            labelled(&choice, &name);
+            grid.attach(&choice, i % 5, i / 5, 1, 1);
+            choices.push((value, choice, None));
+        }
+        content.append(&grid);
         Self::with_choices(button, choices)
     }
 
@@ -381,39 +408,92 @@ pub(crate) fn sample(fill: Option<Fill>, width: i32, height: i32) -> gtk::Drawin
     area
 }
 
-/// The row of an end of a line: its name, and the button of the others
-/// (PS-1420).
-pub struct EndRow {
-    row: compact::ActionRow,
-    name: gtk::Label,
-    ends: Rc<Ready<LineEnd>>,
-    value: Cell<LineEnd>,
+/// The picture of a frame of the library around a small landscape, at half
+/// its size.
+fn frame_picture(style: FrameStyle) -> gtk::DrawingArea {
+    let area = gtk::DrawingArea::builder()
+        .content_width(62)
+        .content_height(48)
+        .build();
+    area.set_draw_func(move |_, cr, width, height| {
+        cr.scale(0.5, 0.5);
+        let picture_frame = PictureFrame::new(style);
+        let around = 2.0 * (4.0 + picture_frame.width().to_pt() / 2.0);
+        let (w, h) = (
+            2.0 * f64::from(width) - 2.0 * around,
+            2.0 * f64::from(height) - 2.0 * around,
+        );
+        let _ = cr.save();
+        cr.translate(around, around);
+        landscape(cr, w, h);
+        let _ = cr.restore();
+        let look = GraphicStyle {
+            frame: Some(picture_frame),
+            ..GraphicStyle::default()
+        };
+        draw(
+            cr,
+            Shape::Rectangle,
+            Frame::from_pt(around, around, w, h),
+            look,
+        );
+    });
+    area
 }
 
-impl EndRow {
-    /// The row titled `title`, whose pictures have the end that the row
-    /// sets at the right of a line, as the start of one is told apart by
-    /// the title alone.
-    pub fn new(title: &str) -> Rc<Self> {
-        let item = |end| {
-            let area = line_picture(76, move |color| Stroke {
-                end,
-                ..Stroke::new(color, Length::from_pt(2.0))
-            });
-            (end, line_end_name(end), area)
-        };
-        let ends = Ready::list(title, LineEnd::ALL.into_iter().map(item).collect());
-        let name = gtk::Label::builder().css_classes(["dim-label"]).build();
+/// A sky with its sun over two hills, as wide as `w` and as high as `h`.
+fn landscape(cr: &cairo::Context, w: f64, h: f64) {
+    cr.rectangle(0.0, 0.0, w, h);
+    cr.clip();
+    cr.set_source_rgb(0.72, 0.84, 0.95);
+    let _ = cr.paint();
+    cr.arc(w * 0.74, h * 0.3, h * 0.13, 0.0, std::f64::consts::TAU);
+    cr.set_source_rgb(0.98, 0.87, 0.5);
+    let _ = cr.fill();
+    for (top, bend, (r, g, b)) in [
+        (0.72, -0.35, (0.47, 0.65, 0.49)),
+        (0.88, -0.2, (0.33, 0.54, 0.41)),
+    ] {
+        cr.move_to(0.0, h * top);
+        cr.curve_to(
+            w * 0.35,
+            h * (top + bend),
+            w * 0.6,
+            h * (top - bend / 2.0),
+            w,
+            h * (top + bend / 2.0),
+        );
+        cr.line_to(w, h);
+        cr.line_to(0.0, h);
+        cr.set_source_rgb(r, g, b);
+        let _ = cr.fill();
+    }
+}
+
+/// A row that shows the name of what is chosen, and the button of the
+/// others (PS-1409, PS-1420).
+pub struct ChoiceRow<T> {
+    row: compact::ActionRow,
+    label: gtk::Label,
+    ready: Rc<Ready<T>>,
+    name: fn(T) -> String,
+    value: Cell<T>,
+}
+
+impl<T: Copy + PartialEq + 'static> ChoiceRow<T> {
+    fn with_ready(title: &str, ready: Rc<Ready<T>>, name: fn(T) -> String, value: T) -> Rc<Self> {
+        let label = gtk::Label::builder().css_classes(["dim-label"]).build();
         let row = compact::ActionRow::builder().title(title).build();
-        row.add_suffix(&name);
-        row.add_suffix(ends.button());
+        row.add_suffix(&label);
+        row.add_suffix(ready.button());
         let this = Rc::new(Self {
             row,
+            label,
+            ready,
             name,
-            ends,
-            value: Cell::default(),
+            value: Cell::new(value),
         });
-        this.set_value(LineEnd::None);
+        this.set_value(value);
         this
     }
 
@@ -422,34 +502,79 @@ impl EndRow {
         &self.row
     }
 
-    /// The end chosen.
-    pub fn value(&self) -> LineEnd {
+    /// What is chosen.
+    pub fn value(&self) -> T {
         self.value.get()
     }
 
-    /// Clicks the end of a name.
+    /// Clicks the choice of a name.
     #[cfg(test)]
     pub fn choose(&self, name: &str) {
-        self.ends.choose(name);
+        self.ready.choose(name);
     }
 
-    /// Shows an end.
-    pub fn set_value(&self, end: LineEnd) {
-        self.value.set(end);
-        self.name.set_label(&line_end_name(end));
-        self.ends.mark(end);
+    /// Shows a choice.
+    pub fn set_value(&self, value: T) {
+        self.value.set(value);
+        self.label.set_label(&(self.name)(value));
+        self.ready.mark(value);
     }
 
-    /// Calls `f` when another end is chosen.
+    /// Calls `f` when another is chosen.
     pub fn connect_changed(self: &Rc<Self>, f: impl Fn() + 'static) {
         let weak = Rc::downgrade(self);
-        self.ends.connect_chosen(move |end| {
+        self.ready.connect_chosen(move |value| {
             let Some(this) = weak.upgrade() else { return };
-            if this.value() != end {
-                this.set_value(end);
+            if this.value() != value {
+                this.set_value(value);
                 f();
             }
         });
+    }
+}
+
+/// The row of an end of a line, titled `title`. Its pictures have the end
+/// that the row sets at the right of a line, as the start of one is told
+/// apart by the title alone.
+pub fn end_row(title: &str) -> Rc<ChoiceRow<LineEnd>> {
+    let item = |end| {
+        let area = line_picture(76, move |color| Stroke {
+            end,
+            ..Stroke::new(color, Length::from_pt(2.0))
+        });
+        (end, line_end_name(end), area)
+    };
+    let ends = Ready::list(title, LineEnd::ALL.into_iter().map(item).collect());
+    ChoiceRow::with_ready(title, ends, line_end_name, LineEnd::None)
+}
+
+/// The row of the picture frame of an object (OBJ-36).
+pub fn frame_row() -> Rc<ChoiceRow<FrameStyle>> {
+    let item = |style| (style, frame_style_name(style), frame_picture(style));
+    let frames = Ready::named_grid(
+        &tr("Frames"),
+        FrameStyle::ALL.into_iter().map(item).collect(),
+    );
+    ChoiceRow::with_ready(&tr("Frame"), frames, frame_style_name, FrameStyle::Photo)
+}
+
+/// The name of a picture frame of the library.
+fn frame_style_name(style: FrameStyle) -> String {
+    match style {
+        FrameStyle::Photo => tr("Photo"),
+        FrameStyle::Gallery => tr("Gallery"),
+        FrameStyle::Classic => tr("Classic"),
+        FrameStyle::Metal => tr("Metal"),
+        FrameStyle::Tape => tr("Tape"),
+        FrameStyle::Thin => tr("Thin"),
+        FrameStyle::Double => tr("Double"),
+        FrameStyle::Oak => tr("Oak"),
+        FrameStyle::Walnut => tr("Walnut"),
+        FrameStyle::Linen => tr("Linen"),
+        FrameStyle::Stamp => tr("Stamp"),
+        FrameStyle::Corners => tr("Corners"),
+        FrameStyle::Film => tr("Film"),
+        FrameStyle::Rounded => tr("Rounded"),
     }
 }
 

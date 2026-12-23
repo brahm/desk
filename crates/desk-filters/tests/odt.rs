@@ -3847,7 +3847,7 @@ fn obj_04_obj_36_masks_of_a_shape_and_picture_frames_round_trip() {
     let mut editor = Editor::new(Document::new_word_processing());
     editor
         .edit("Objects", |edit| {
-            for (i, shape) in shapes.iter().enumerate() {
+            for (i, style) in FrameStyle::ALL.into_iter().enumerate() {
                 let mut picture = Object::new(
                     edit.new_id(),
                     ObjectKind::Image(Picture::from_png(pixel_png()).unwrap()),
@@ -3855,12 +3855,12 @@ fn obj_04_obj_36_masks_of_a_shape_and_picture_frames_round_trip() {
                 );
                 picture.picture = PictureSettings {
                     mask: Some(desk_model::Frame::from_pt(-5.0, 0.0, 70.0, 40.0)),
-                    mask_shape: Some(shape.clone()),
+                    mask_shape: Some(shapes[i % shapes.len()].clone()),
                     ..PictureSettings::default()
                 };
                 picture.style.frame = Some(PictureFrame {
-                    style: FrameStyle::ALL[i],
-                    scale: 50 + 50 * i as u16,
+                    style,
+                    scale: 50 + 25 * i as u16,
                 });
                 picture.wrap = Wrap::Through;
                 edit.add_object(picture)?;
