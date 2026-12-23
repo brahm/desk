@@ -12,7 +12,7 @@ use std::rc::Rc;
 use adw::prelude::*;
 use desk_model::{
     BorderStyle, Fill, Frame, FrameStyle, GraphicStyle, Length, LineEnd, NodeId, Object,
-    ObjectKind, ObjectShadow, PictureFrame, Rgba, ShadowKind, Shape, Stroke,
+    ObjectKind, ObjectShadow, ObjectStyleKind, PictureFrame, Rgba, ShadowKind, Shape, Stroke,
 };
 use gtk::cairo;
 
@@ -441,11 +441,70 @@ fn frame_picture(style: FrameStyle) -> gtk::DrawingArea {
     area
 }
 
+/// The picture of an object style on a small object of its kind: a line, a
+/// landscape for a picture, or a rectangle.
+pub(crate) fn style_picture(kind: ObjectStyleKind, look: GraphicStyle) -> gtk::DrawingArea {
+    let area = gtk::DrawingArea::builder()
+        .content_width(42)
+        .content_height(34)
+        .overflow(gtk::Overflow::Hidden)
+        .build();
+    area.set_draw_func(move |area, cr, width, height| {
+        // A frame and a shadow are too big for so small an object.
+        let (scale, room) = match (look.frame, look.shadow) {
+            (Some(frame), _) => (0.4, frame.width().to_pt()),
+            (None, Some(_)) => (0.5, 3.0),
+            _ => (1.0, 0.0),
+        };
+        cr.scale(scale, scale);
+        let edge = room + 4.0 / scale;
+        let frame = Frame::from_pt(
+            edge,
+            edge,
+            f64::from(width) / scale - 2.0 * edge,
+            f64::from(height) / scale - 2.0 * edge - look.reflection.map_or(0.0, |_| 6.0),
+        );
+        let radius = Length::from_pt(4.0);
+        let (shape, mut look) = match kind {
+            ObjectStyleKind::Line => (Shape::Line { rising: true }, look.clone()),
+            ObjectStyleKind::Shape => (Shape::RoundedRectangle { radius }, look.clone()),
+            _ => (Shape::Rectangle, look.clone()),
+        };
+        if kind == ObjectStyleKind::Image {
+            look.fill = Some(Fill::Color(SKY));
+        } else if look.fill.is_none() && look.stroke.is_none() && look.frame.is_none() {
+            // As a plain text box: a faint outline shows where it is.
+            look.stroke = Some(Stroke {
+                style: BorderStyle::Dashed,
+                ..Stroke::new(
+                    Rgba {
+                        a: 110,
+                        ..crate::formatting::from_gdk(&area.color())
+                    },
+                    Length::from_pt(1.0),
+                )
+            });
+        }
+        let _ = cr.save();
+        draw(cr, shape, frame, look);
+        let _ = cr.restore();
+        if kind == ObjectStyleKind::Image {
+            cr.translate(edge + 0.5, edge + 0.5);
+            landscape(cr, frame.width.to_pt() - 1.0, frame.height.to_pt() - 1.0);
+        }
+    });
+    area
+}
+
+/// The color of the sky of [`landscape`].
+const SKY: Rgba = Rgba::rgb(0xb8, 0xd6, 0xf2);
+
 /// A sky with its sun over two hills, as wide as `w` and as high as `h`.
 fn landscape(cr: &cairo::Context, w: f64, h: f64) {
     cr.rectangle(0.0, 0.0, w, h);
     cr.clip();
-    cr.set_source_rgb(0.72, 0.84, 0.95);
+    let part = |c: u8| f64::from(c) / 255.0;
+    cr.set_source_rgb(part(SKY.r), part(SKY.g), part(SKY.b));
     let _ = cr.paint();
     cr.arc(w * 0.74, h * 0.3, h * 0.13, 0.0, std::f64::consts::TAU);
     cr.set_source_rgb(0.98, 0.87, 0.5);

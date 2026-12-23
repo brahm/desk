@@ -84,10 +84,20 @@ The picture frames:
 - AC-17. A frame is drawn out from the edges of the object, as thick as the
   model says (D-124). An ODF file keeps the frame and its thickness.
 
+The styles of an object:
+
+- AC-18. Object Styles has a row with the name of the style of the object
+  and its commands. An asterisk after the name says that the object was
+  changed since it took the style.
+- AC-19. Under the row are the styles of the kind, six a page and drawn in
+  their look, on two pages at least. The place after the last one makes a
+  style of the look of the object. The dots, a drag to the side, or the Tab
+  key turn the page (D-125).
+
 ## Out of this item
 
-- The rest of part 5 comes in the next pull requests: the pages of
-  styles, the library of shapes, and the points of a path.
+- The rest of part 5 comes in the next pull requests: the library
+  of shapes, and the points of a path.
 - A line with corners has three pieces. It does not go around the objects
   that it joins, or around others in its way. Whether iWork does is read
   with B-281.

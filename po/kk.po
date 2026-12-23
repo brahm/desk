@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Desk\n"
 "Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
-"POT-Creation-Date: 2026-12-23 03:32+0000\n"
+"POT-Creation-Date: 2026-12-23 03:49+0000\n"
 "PO-Revision-Date: 2026-12-01 06:00+0000\n"
 "Last-Translator: Claude (machine translation, to be reviewed)\n"
 "Language-Team: Kazakh\n"
@@ -36,7 +36,7 @@ msgstr "Жаңа презентацияны бастаңыз немесе OpenDo
 
 #: crates/desk-slides/src/main.rs:46 crates/desk-tables/src/area.rs:63
 #: crates/desk-tables/src/main.rs:158
-#: crates/desk-ui/src/object_styles_pane.rs:34
+#: crates/desk-ui/src/object_styles_pane.rs:31
 #: crates/desk-ui/src/shape_library.rs:49 crates/desk-ui/src/table_styles.rs:20
 #: crates/desk-ui/src/templates.rs:227
 msgid "Basic"
@@ -115,7 +115,7 @@ msgid "Basic (No Grid)"
 msgstr "Негізгі (торсыз)"
 
 #: crates/desk-tables/src/area.rs:65 crates/desk-ui/src/chart_pane.rs:58
-#: crates/desk-ui/src/object_styles_pane.rs:39
+#: crates/desk-ui/src/object_styles_pane.rs:36
 msgid "Gray"
 msgstr "Сұр"
 
@@ -136,7 +136,7 @@ msgid "Ledger"
 msgstr "Бухгалтерлік кітап"
 
 #: crates/desk-tables/src/area.rs:70 crates/desk-ui/src/color_popover.rs:43
-#: crates/desk-ui/src/object_styles_pane.rs:35
+#: crates/desk-ui/src/object_styles_pane.rs:32
 #: crates/desk-ui/src/table_styles.rs:22
 #: crates/desk-ui/src/window/header.rs:643
 msgid "Blue"
@@ -1055,7 +1055,7 @@ msgid "Blue Square"
 msgstr "Көк шаршы"
 
 #: crates/desk-ui/src/bullet_pictures.rs:44
-#: crates/desk-ui/src/picture_pane.rs:101 crates/desk-ui/src/ready.rs:585
+#: crates/desk-ui/src/picture_pane.rs:101 crates/desk-ui/src/ready.rs:644
 msgid "Arrow"
 msgstr "Нұсқар"
 
@@ -1237,7 +1237,7 @@ msgstr "Диаграмма деректері"
 msgid "Stacked Column"
 msgstr "Жинақталған баған"
 
-#: crates/desk-ui/src/chart_pane.rs:31 crates/desk-ui/src/ready.rs:594
+#: crates/desk-ui/src/chart_pane.rs:31 crates/desk-ui/src/ready.rs:653
 #: crates/desk-ui/src/window/tables.rs:150
 #: crates/desk-ui/src/window/tables.rs:178
 msgid "Bar"
@@ -1339,7 +1339,7 @@ msgstr "Текстуралар"
 #: crates/desk-ui/src/media_pane.rs:97
 #: crates/desk-ui/src/page_templates_pane.rs:29
 #: crates/desk-ui/src/page_templates_pane.rs:126
-#: crates/desk-ui/src/ready.rs:584 crates/desk-ui/src/styles_drawer.rs:868
+#: crates/desk-ui/src/ready.rs:643 crates/desk-ui/src/styles_drawer.rs:868
 #: crates/desk-ui/src/styles_drawer.rs:1026
 #: crates/desk-ui/src/styles_drawer.rs:1031
 #: crates/desk-ui/src/styles_drawer.rs:1100 crates/desk-ui/src/tab_stops.rs:50
@@ -1776,7 +1776,7 @@ msgid "Data Symbol"
 msgstr "Деректер таңбасы"
 
 #: crates/desk-ui/src/chart_pane.rs:573 crates/desk-ui/src/effects.rs:90
-#: crates/desk-ui/src/ready.rs:586
+#: crates/desk-ui/src/ready.rs:645
 msgid "Circle"
 msgstr "Шеңбер"
 
@@ -1784,12 +1784,12 @@ msgstr "Шеңбер"
 msgid "Triangle"
 msgstr "Үшбұрыш"
 
-#: crates/desk-ui/src/chart_pane.rs:575 crates/desk-ui/src/ready.rs:590
+#: crates/desk-ui/src/chart_pane.rs:575 crates/desk-ui/src/ready.rs:649
 msgid "Square"
 msgstr "Шаршы"
 
 #: crates/desk-ui/src/chart_pane.rs:576 crates/desk-ui/src/picture_pane.rs:100
-#: crates/desk-ui/src/ready.rs:587
+#: crates/desk-ui/src/ready.rs:646
 msgid "Diamond"
 msgstr "Ромб"
 
@@ -1855,27 +1855,27 @@ msgid "Chart Style {number}"
 msgstr "{number}-диаграмма стилі"
 
 #: crates/desk-ui/src/color_popover.rs:47
-#: crates/desk-ui/src/object_styles_pane.rs:36
+#: crates/desk-ui/src/object_styles_pane.rs:33
 #: crates/desk-ui/src/table_styles.rs:23
 #: crates/desk-ui/src/window/header.rs:642
 msgid "Green"
 msgstr "Жасыл"
 
 #: crates/desk-ui/src/color_popover.rs:51
-#: crates/desk-ui/src/object_styles_pane.rs:46
+#: crates/desk-ui/src/object_styles_pane.rs:43
 #: crates/desk-ui/src/window/header.rs:641
 msgid "Yellow"
 msgstr "Сары"
 
 #: crates/desk-ui/src/color_popover.rs:55
-#: crates/desk-ui/src/object_styles_pane.rs:37
+#: crates/desk-ui/src/object_styles_pane.rs:34
 #: crates/desk-ui/src/table_styles.rs:24
 #: crates/desk-ui/src/window/header.rs:647
 msgid "Orange"
 msgstr "Қызғылт сары"
 
 #: crates/desk-ui/src/color_popover.rs:59
-#: crates/desk-ui/src/object_styles_pane.rs:43
+#: crates/desk-ui/src/object_styles_pane.rs:40
 #: crates/desk-ui/src/window/header.rs:648
 msgid "Red"
 msgstr "Қызыл"
@@ -4492,7 +4492,7 @@ msgid "Capitalization"
 msgstr "Бас әріптер"
 
 #: crates/desk-ui/src/effects.rs:355
-#: crates/desk-ui/src/object_styles_pane.rs:45
+#: crates/desk-ui/src/object_styles_pane.rs:42
 #: crates/desk-ui/src/undo_names.rs:233
 msgid "Outline"
 msgstr "Контур"
@@ -5201,7 +5201,7 @@ msgstr "Тұрақты ені"
 msgid "Recently Used"
 msgstr "Соңғы қолданылған"
 
-#: crates/desk-ui/src/fonts.rs:168 crates/desk-ui/src/ready.rs:569
+#: crates/desk-ui/src/fonts.rs:168 crates/desk-ui/src/ready.rs:628
 msgid "Thin"
 msgstr "Жіңішке"
 
@@ -5270,7 +5270,7 @@ msgid "Single"
 msgstr "Бір сызық"
 
 #: crates/desk-ui/src/fonts.rs:193 crates/desk-ui/src/format_pane.rs:35
-#: crates/desk-ui/src/ready.rs:570
+#: crates/desk-ui/src/ready.rs:629
 msgid "Double"
 msgstr "Қос сызық"
 
@@ -5338,7 +5338,7 @@ msgid "Strikethrough Color"
 msgstr "Сызу түсі"
 
 #: crates/desk-ui/src/fonts.rs:544 crates/desk-ui/src/graphic_pane.rs:145
-#: crates/desk-ui/src/object_styles_pane.rs:50
+#: crates/desk-ui/src/object_styles_pane.rs:47
 #: crates/desk-ui/src/undo_names.rs:243
 msgid "Shadow"
 msgstr "Көлеңке"
@@ -5448,6 +5448,8 @@ msgid "A web page, an email or a bookmark"
 msgstr "Веб-бет, эл. пошта не бетбелгі"
 
 #: crates/desk-ui/src/format_pane.rs:326 crates/desk-ui/src/format_pane.rs:329
+#: crates/desk-ui/src/object_styles_pane.rs:155
+#: crates/desk-ui/src/object_styles_pane.rs:158
 msgid "New Style from Selection"
 msgstr "Таңдаудан жаңа стиль"
 
@@ -5553,7 +5555,7 @@ msgid "Media"
 msgstr "Медиа"
 
 #: crates/desk-ui/src/formatting.rs:402
-#: crates/desk-ui/src/object_styles_pane.rs:53 crates/desk-ui/src/ready.rs:565
+#: crates/desk-ui/src/object_styles_pane.rs:50 crates/desk-ui/src/ready.rs:624
 msgid "Gallery"
 msgstr "Галерея"
 
@@ -5747,7 +5749,7 @@ msgid "Shadow Color"
 msgstr "Көлеңке түсі"
 
 #: crates/desk-ui/src/graphic_pane.rs:167
-#: crates/desk-ui/src/object_styles_pane.rs:51
+#: crates/desk-ui/src/object_styles_pane.rs:48
 #: crates/desk-ui/src/undo_names.rs:239
 msgid "Reflection"
 msgstr "Шағылысу"
@@ -7204,62 +7206,57 @@ msgstr ""
 "Кірістіру ▸ Ескертпе курсор орнына ескертпе қосады. Оның мәтіні осында "
 "түзетіледі."
 
-#: crates/desk-ui/src/object_styles_pane.rs:38
+#: crates/desk-ui/src/object_styles_pane.rs:35
 msgid "Red Outline"
 msgstr "Қызыл контур"
 
-#: crates/desk-ui/src/object_styles_pane.rs:40
+#: crates/desk-ui/src/object_styles_pane.rs:37
 msgid "Thick"
 msgstr "Қалың"
 
-#: crates/desk-ui/src/object_styles_pane.rs:41
+#: crates/desk-ui/src/object_styles_pane.rs:38
 msgid "Dashed"
 msgstr "Үзік"
 
-#: crates/desk-ui/src/object_styles_pane.rs:42
+#: crates/desk-ui/src/object_styles_pane.rs:39
 msgid "Dotted"
 msgstr "Нүктелі"
 
-#: crates/desk-ui/src/object_styles_pane.rs:44
+#: crates/desk-ui/src/object_styles_pane.rs:41
 #: crates/desk-ui/src/table_styles.rs:21
 msgid "Plain"
 msgstr "Қарапайым"
 
-#: crates/desk-ui/src/object_styles_pane.rs:47
+#: crates/desk-ui/src/object_styles_pane.rs:44
 msgid "Light Blue"
 msgstr "Ашық көк"
 
-#: crates/desk-ui/src/object_styles_pane.rs:48
+#: crates/desk-ui/src/object_styles_pane.rs:45
 msgid "Card"
 msgstr "Карточка"
 
-#: crates/desk-ui/src/object_styles_pane.rs:49
+#: crates/desk-ui/src/object_styles_pane.rs:46
 msgid "Thin Border"
 msgstr "Жіңішке шекара"
 
-#: crates/desk-ui/src/object_styles_pane.rs:52 crates/desk-ui/src/ready.rs:564
+#: crates/desk-ui/src/object_styles_pane.rs:49 crates/desk-ui/src/ready.rs:623
 msgid "Photo"
 msgstr "Фото"
 
-#: crates/desk-ui/src/object_styles_pane.rs:216
-#: crates/desk-ui/src/object_styles_pane.rs:277
-msgid "Object Styles"
-msgstr "Нысан стильдері"
-
-#: crates/desk-ui/src/object_styles_pane.rs:271
-#: crates/desk-ui/src/object_styles_pane.rs:275
+#: crates/desk-ui/src/object_styles_pane.rs:243
+#: crates/desk-ui/src/object_styles_pane.rs:247
 msgid "Style Commands"
 msgstr "Стиль командалары"
 
-#: crates/desk-ui/src/object_styles_pane.rs:300
-msgid "changed"
-msgstr "өзгертілген"
+#: crates/desk-ui/src/object_styles_pane.rs:250
+msgid "Object Styles"
+msgstr "Нысан стильдері"
 
-#: crates/desk-ui/src/object_styles_pane.rs:303
+#: crates/desk-ui/src/object_styles_pane.rs:277
 msgid "default"
 msgstr "әдепкі"
 
-#: crates/desk-ui/src/object_styles_pane.rs:306
+#: crates/desk-ui/src/object_styles_pane.rs:280
 msgid "No style"
 msgstr "Стиль жоқ"
 
@@ -8086,71 +8083,71 @@ msgstr "Дайын көлеңкелер"
 msgid "No Shadow"
 msgstr "Көлеңкесіз"
 
-#: crates/desk-ui/src/ready.rs:555
+#: crates/desk-ui/src/ready.rs:614
 msgid "Frames"
 msgstr "Жақтаулар"
 
-#: crates/desk-ui/src/ready.rs:558 crates/desk-ui/src/shape_library.rs:338
+#: crates/desk-ui/src/ready.rs:617 crates/desk-ui/src/shape_library.rs:338
 msgid "Frame"
 msgstr "Жақтау"
 
-#: crates/desk-ui/src/ready.rs:566
+#: crates/desk-ui/src/ready.rs:625
 msgid "Classic"
 msgstr "Классикалық"
 
-#: crates/desk-ui/src/ready.rs:567
+#: crates/desk-ui/src/ready.rs:626
 msgid "Metal"
 msgstr "Металл"
 
-#: crates/desk-ui/src/ready.rs:568
+#: crates/desk-ui/src/ready.rs:627
 msgid "Tape"
 msgstr "Жабысқақ таспа"
 
-#: crates/desk-ui/src/ready.rs:571
+#: crates/desk-ui/src/ready.rs:630
 msgid "Oak"
 msgstr "Емен"
 
-#: crates/desk-ui/src/ready.rs:572
+#: crates/desk-ui/src/ready.rs:631
 msgid "Walnut"
 msgstr "Жаңғақ"
 
-#: crates/desk-ui/src/ready.rs:573 crates/desk-ui/src/ready_fills.rs:46
+#: crates/desk-ui/src/ready.rs:632 crates/desk-ui/src/ready_fills.rs:46
 msgid "Linen"
 msgstr "Зығыр мата"
 
-#: crates/desk-ui/src/ready.rs:574
+#: crates/desk-ui/src/ready.rs:633
 msgid "Stamp"
 msgstr "Пошта маркасы"
 
-#: crates/desk-ui/src/ready.rs:575
+#: crates/desk-ui/src/ready.rs:634
 msgid "Corners"
 msgstr "Бұрыштар"
 
-#: crates/desk-ui/src/ready.rs:576
+#: crates/desk-ui/src/ready.rs:635
 msgid "Film"
 msgstr "Таспа"
 
-#: crates/desk-ui/src/ready.rs:577
+#: crates/desk-ui/src/ready.rs:636
 msgid "Rounded"
 msgstr "Дөңгеленген"
 
-#: crates/desk-ui/src/ready.rs:588
+#: crates/desk-ui/src/ready.rs:647
 msgid "Open Arrow"
 msgstr "Ашық нұсқар"
 
-#: crates/desk-ui/src/ready.rs:589 crates/desk-ui/src/shape_library.rs:383
+#: crates/desk-ui/src/ready.rs:648 crates/desk-ui/src/shape_library.rs:383
 msgid "Notched Arrow"
 msgstr "Ойығы бар нұсқар"
 
-#: crates/desk-ui/src/ready.rs:591
+#: crates/desk-ui/src/ready.rs:650
 msgid "Open Square"
 msgstr "Бос шаршы"
 
-#: crates/desk-ui/src/ready.rs:592
+#: crates/desk-ui/src/ready.rs:651
 msgid "Open Circle"
 msgstr "Бос шеңбер"
 
-#: crates/desk-ui/src/ready.rs:593
+#: crates/desk-ui/src/ready.rs:652
 msgid "Reversed Arrow"
 msgstr "Кері көрсеткі"
 
@@ -10964,6 +10961,9 @@ msgid ""
 msgstr ""
 "Desk Writer OpenDocument мәтіндерін (.odt), Pages құжаттарын (.pages) және "
 "Word құжаттарын (.docx) ашады."
+
+#~ msgid "changed"
+#~ msgstr "өзгертілген"
 
 #~ msgid "Keeps this fill here, to use again in any document"
 #~ msgstr "Бұл құюды кез келген құжатта қайта қолдану үшін осында сақтайды"

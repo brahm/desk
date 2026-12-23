@@ -16,16 +16,13 @@ use std::cell::RefCell;
 use std::rc::Rc;
 
 use adw::prelude::*;
-use desk_model::{Fill, GraphicStyle, ObjectStyle, ObjectStyleKind, Rgba};
-use gtk::{cairo, gio};
+use desk_model::ObjectStyle;
+use gtk::gio;
 
 use crate::compact;
 use crate::editing::ObjectStylesInfo;
 use crate::formatting::labelled;
 use crate::i18n::{n_, tr};
-
-/// The width and the height of a preview, in pixels.
-const PREVIEW: (i32, i32) = (56, 40);
 
 /// The names of the styles of the library, translated where Desk made
 /// them; a name the user gave stays as it is.
@@ -85,180 +82,162 @@ pub fn commands_menu() -> gio::Menu {
     menu
 }
 
-/// Draws a style on a preview: a rounded square for a shape, a text box
-/// or a picture, a slanted line for a line.
-fn draw_preview(
-    cr: &cairo::Context,
-    width: f64,
-    height: f64,
-    kind: ObjectStyleKind,
-    look: &GraphicStyle,
-) {
-    let rgba = |c: Rgba, opacity: f64| {
-        cr.set_source_rgba(
-            f64::from(c.r) / 255.0,
-            f64::from(c.g) / 255.0,
-            f64::from(c.b) / 255.0,
-            f64::from(c.a) / 255.0 * opacity,
-        );
-    };
-    let opacity = f64::from(look.opacity) / 100.0;
-    let (x, y, w, h) = (8.0, 6.0, width - 16.0, height - 16.0);
-    let line = look.stroke.map(|s| (s.width.to_pt().clamp(0.75, 4.0), s));
-    if kind == ObjectStyleKind::Line {
-        if let Some((width, stroke)) = line {
-            rgba(stroke.color, opacity);
-            cr.set_line_width(width);
-            crate::effects::set_pattern(cr, stroke.style, width);
-            cr.move_to(x, y + h);
-            cr.line_to(x + w, y);
-            let _ = cr.stroke();
-        }
-        return;
-    }
-    let rect = |dx: f64, dy: f64| {
-        let r = 4.0;
-        cr.new_sub_path();
-        cr.arc(x + dx + w - r, y + dy + r, r, -90f64.to_radians(), 0.0);
-        cr.arc(x + dx + w - r, y + dy + h - r, r, 0.0, 90f64.to_radians());
-        cr.arc(
-            x + dx + r,
-            y + dy + h - r,
-            r,
-            90f64.to_radians(),
-            180f64.to_radians(),
-        );
-        cr.arc(
-            x + dx + r,
-            y + dy + r,
-            r,
-            180f64.to_radians(),
-            270f64.to_radians(),
-        );
-        cr.close_path();
-    };
-    if let Some(shadow) = look.shadow {
-        rgba(
-            shadow.color,
-            opacity * f64::from(shadow.opacity) / 100.0 * 0.6,
-        );
-        rect(3.0, 3.0);
-        let _ = cr.fill();
-    }
-    if let Some(reflection) = look.reflection {
-        rgba(
-            Rgba::rgb(0x9a, 0x99, 0x96),
-            opacity * f64::from(reflection) / 100.0,
-        );
-        cr.rectangle(x + 2.0, y + h + 2.0, w - 4.0, 3.0);
-        let _ = cr.fill();
-    }
-    let fill = match &look.fill {
-        Some(Fill::Color(color)) => Some(*color),
-        Some(Fill::Gradient { from, .. }) => Some(*from),
-        Some(Fill::Advanced(gradient)) => gradient.stops.first().map(|s| s.color),
-        // A picture, or a picture filling a shape, shows as a pale gray.
-        Some(_) => Some(Rgba::rgb(0xde, 0xdd, 0xda)),
-        None if kind == ObjectStyleKind::Image => Some(Rgba::rgb(0xde, 0xdd, 0xda)),
-        None => None,
-    };
-    if let Some(color) = fill {
-        rgba(color, opacity);
-        rect(0.0, 0.0);
-        let _ = cr.fill();
-    }
-    if let Some(frame) = look.frame {
-        // A picture frame, as a wide pale border with a darker edge.
-        let wide = f64::from(frame.scale) / 100.0 * 3.0;
-        rgba(Rgba::WHITE, opacity);
-        cr.set_line_width(wide);
-        rect(0.0, 0.0);
-        let _ = cr.stroke();
-        rgba(Rgba::rgb(0x77, 0x76, 0x7b), opacity);
-        cr.set_line_width(0.75);
-        cr.rectangle(x - wide / 2.0, y - wide / 2.0, w + wide, h + wide);
-        let _ = cr.stroke();
-    } else if let Some((width, stroke)) = line {
-        rgba(stroke.color, opacity);
-        cr.set_line_width(width);
-        crate::effects::set_pattern(cr, stroke.style, width);
-        rect(0.0, 0.0);
-        let _ = cr.stroke();
-    } else if fill.is_none() {
-        // No fill and no line, as a plain text box: a faint outline, so
-        // that the preview shows where the object is.
-        cr.set_source_rgba(0.5, 0.5, 0.5, 0.5);
-        cr.set_line_width(1.0);
-        cr.set_dash(&[2.0, 2.0], 0.0);
-        rect(0.0, 0.0);
-        let _ = cr.stroke();
-    }
-}
+/// How many styles a page shows, in one line.
+const PAGE: usize = 6;
 
-/// The previews of the styles of the selected object's kind.
+/// The previews of the styles of the selected object's kind, six a page,
+/// and after them the button that makes a style. There are two pages at
+/// least, as in iWork.
 pub struct StylePicker {
-    root: gtk::FlowBox,
-    /// The styles shown, to make the previews again only when they change.
-    shown: RefCell<Vec<ObjectStyle>>,
+    root: gtk::Box,
+    pages: adw::Carousel,
+    /// The styles shown, to make the previews again only when they change,
+    /// and that of the object, whose page shows.
+    shown: RefCell<(Vec<ObjectStyle>, Option<desk_model::StyleId>)>,
 }
 
 impl StylePicker {
     pub fn new() -> Rc<Self> {
-        let root = gtk::FlowBox::builder()
-            .selection_mode(gtk::SelectionMode::None)
-            .min_children_per_line(3)
-            .max_children_per_line(3)
-            .homogeneous(true)
-            .column_spacing(6)
-            .row_spacing(6)
+        let pages = adw::Carousel::builder()
+            // The wheel scrolls the pane that the pages are in.
+            .allow_scroll_wheel(false)
+            .build();
+        let dots = adw::CarouselIndicatorDots::builder()
+            .carousel(&pages)
             .halign(gtk::Align::Center)
             .build();
-        labelled(&root, &tr("Object Styles"));
+        let click = gtk::GestureClick::new();
+        let shown = pages.clone();
+        click.connect_released(move |click, _, x, _| {
+            let width = click.widget().map_or(1, |w| w.width()).max(1);
+            let part = (x / f64::from(width)).clamp(0.0, 0.999);
+            let part = if shown.direction() == gtk::TextDirection::Rtl {
+                0.999 - part
+            } else {
+                part
+            };
+            let page = (part * f64::from(shown.n_pages())) as u32;
+            if page < shown.n_pages() {
+                shown.scroll_to(&shown.nth_page(page), true);
+            }
+        });
+        dots.add_controller(click);
+        let root = gtk::Box::builder()
+            .orientation(gtk::Orientation::Vertical)
+            .spacing(6)
+            .margin_top(6)
+            .build();
+        root.append(&pages);
+        root.append(&dots);
         Rc::new(Self {
             root,
-            shown: RefCell::new(Vec::new()),
+            pages,
+            shown: RefCell::default(),
         })
     }
 
-    pub fn widget(&self) -> &gtk::FlowBox {
+    pub fn widget(&self) -> &gtk::Box {
         &self.root
     }
 
-    /// Shows the styles of the kind of the selected object.
+    /// Shows the styles of the kind of the selected object, at the page of
+    /// its own style when that or the styles are others.
     pub fn show(&self, info: &ObjectStylesInfo) {
-        if *self.shown.borrow() == info.styles {
+        let now = (info.styles.clone(), info.current);
+        let old = self.shown.replace(now);
+        if old.0 != info.styles {
+            self.make_pages(info);
+        } else if old.1 == info.current {
             return;
         }
-        *self.shown.borrow_mut() = info.styles.clone();
-        self.root.remove_all();
-        for style in &info.styles {
-            let area = gtk::DrawingArea::builder()
-                .content_width(PREVIEW.0)
-                .content_height(PREVIEW.1)
-                .build();
-            let kind = style.kind;
-            let look = style.graphic.clone();
-            area.set_draw_func(move |_, cr, width, height| {
-                draw_preview(cr, f64::from(width), f64::from(height), kind, &look);
-            });
-            let name = style_name(&style.name);
-            let button = gtk::ToggleButton::builder()
-                .child(&area)
-                .tooltip_text(&name)
-                .css_classes(["flat"])
-                .build();
-            labelled(&button, &name);
-            button.set_action_name(Some("win.object-style"));
-            button.set_action_target_value(Some(&style_target(style.id).to_variant()));
-            self.root.append(&button);
+        let own = info.styles.iter().position(|s| Some(s.id) == info.current);
+        let page = self.pages.nth_page((own.unwrap_or(0) / PAGE) as u32);
+        // Once the pages have their sizes.
+        let pages = self.pages.downgrade();
+        gtk::glib::idle_add_local_once(move || {
+            if let Some(pages) = pages.upgrade()
+                && page.parent().is_some()
+            {
+                pages.scroll_to(&page, false);
+            }
+        });
+    }
+
+    fn make_pages(&self, info: &ObjectStylesInfo) {
+        while self.pages.n_pages() > 0 {
+            self.pages.remove(&self.pages.nth_page(0));
         }
+        let add = gtk::Button::builder()
+            .icon_name("list-add-symbolic")
+            .action_name("win.new-object-style")
+            .tooltip_text(tr("New Style from Selection"))
+            .css_classes(["flat", "desk-fill"])
+            .build();
+        labelled(&add, &tr("New Style from Selection"));
+        let places: Vec<gtk::Widget> = info
+            .styles
+            .iter()
+            .map(|style| preview(style).upcast())
+            .chain(std::iter::once(add.upcast()))
+            .collect();
+        for places in places.chunks(PAGE) {
+            self.add_page(places);
+        }
+        if self.pages.n_pages() < 2 {
+            self.add_page(&[]);
+        }
+    }
+
+    fn add_page(&self, places: &[gtk::Widget]) {
+        let page = gtk::Grid::builder()
+            .column_homogeneous(true)
+            .column_spacing(2)
+            .halign(gtk::Align::Center)
+            .hexpand(true)
+            .build();
+        for column in 0..PAGE {
+            match places.get(column) {
+                Some(place) => page.attach(place, column as i32, 0, 1, 1),
+                // Keeps the places of the others.
+                None => page.attach(&gtk::Label::new(None), column as i32, 0, 1, 1),
+            }
+        }
+        // The keyboard brings the page of what it reaches.
+        let focus = gtk::EventControllerFocus::new();
+        let pages = self.pages.downgrade();
+        focus.connect_enter(move |focus| {
+            if let (Some(pages), Some(page)) = (pages.upgrade(), focus.widget()) {
+                pages.scroll_to(&page, true);
+            }
+        });
+        page.add_controller(focus);
+        self.pages.append(&page);
     }
 }
 
+/// The button of a style, drawn in its look.
+fn preview(style: &ObjectStyle) -> gtk::ToggleButton {
+    let name = style_name(&style.name);
+    let button = gtk::ToggleButton::builder()
+        .child(&crate::ready::style_picture(
+            style.kind,
+            style.graphic.clone(),
+        ))
+        .tooltip_text(&name)
+        .css_classes(["flat", "desk-fill"])
+        .build();
+    labelled(&button, &name);
+    button.set_action_name(Some("win.object-style"));
+    button.set_action_target_value(Some(&style_target(style.id).to_variant()));
+    button
+}
+
 /// The group of object styles at the top of the Style tab of the
-/// Inspector.
+/// Inspector: the name of the style with its commands, and under it the
+/// styles.
 pub struct StylesGroup {
     group: compact::Group,
+    name: compact::ActionRow,
     picker: Rc<StylePicker>,
 }
 
@@ -273,20 +252,24 @@ impl StylesGroup {
             .valign(gtk::Align::Center)
             .build();
         labelled(&more, &tr("Style Commands"));
-        let group = compact::Group::builder()
-            .title(tr("Object Styles"))
-            .header_suffix(&more)
-            .build();
-        group.add_widget(picker.widget());
-        Rc::new(Self { group, picker })
+        let name = compact::ActionRow::new();
+        name.add_suffix(&more);
+        let group = compact::Group::builder().title(tr("Object Styles")).build();
+        group.add(&name);
+        group.widget().append(picker.widget());
+        Rc::new(Self {
+            group,
+            name,
+            picker,
+        })
     }
 
     pub fn group(&self) -> &compact::Group {
         &self.group
     }
 
-    /// Shows the styles of the selected object, with the name of its own
-    /// and whether it was changed since it took it.
+    /// Shows the styles of the selected object, with the name of its own.
+    /// An asterisk says that the object was changed since it took it.
     pub fn show(&self, info: Option<&crate::editing::ObjectInfo>) {
         let styles = info.map(|i| &i.styles).filter(|s| !s.styles.is_empty());
         self.group.set_visible(styles.is_some());
@@ -295,18 +278,103 @@ impl StylesGroup {
         let current = styles
             .current
             .and_then(|id| styles.styles.iter().find(|s| s.id == id));
-        let description = match current {
-            Some(style) if styles.modified => {
-                format!("{} ({})", style_name(&style.name), tr("changed"))
-            }
+        let name = match current {
+            Some(style) if styles.modified => format!("{}*", style_name(&style.name)),
             Some(style) if Some(style.id) == styles.default => {
                 format!("{} ({})", style_name(&style.name), tr("default"))
             }
             Some(style) => style_name(&style.name),
             None => tr("No style"),
         };
-        self.group.set_description(Some(&description));
+        self.name.set_title(&gtk::glib::markup_escape_text(&name));
         self.group
             .set_sensitive(info.is_some_and(|i| !i.object.locked));
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use desk_model::{ObjectStyleKind, ObjectStyles};
+
+    /// The buttons of a page, by their names.
+    fn names(picker: &StylePicker, page: u32) -> Vec<String> {
+        let mut names = Vec::new();
+        let mut child = picker.pages.nth_page(page).first_child();
+        while let Some(place) = child {
+            names.extend(place.tooltip_text().map(String::from));
+            child = place.next_sibling();
+        }
+        names
+    }
+
+    #[test]
+    fn sty_02_s086_t169_the_page_is_that_of_the_style_of_the_object() {
+        crate::with_gtk(|| {
+            let mut id = 0;
+            let all = ObjectStyles::library(|| {
+                id += 1;
+                desk_model::NodeId::new(id).unwrap()
+            });
+            // Eight styles, as those of the library and two more.
+            let styles: Vec<ObjectStyle> = all.iter().take(8).cloned().collect();
+            let picker = StylePicker::new();
+            let window = gtk::Window::builder().child(picker.widget()).build();
+            window.present();
+            let context = gtk::glib::MainContext::default();
+            let shown = |at: usize| {
+                picker.show(&ObjectStylesInfo {
+                    current: Some(styles[at].id),
+                    styles: styles.clone(),
+                    ..ObjectStylesInfo::default()
+                });
+                let end = std::time::Instant::now() + std::time::Duration::from_secs(2);
+                let page = (at / PAGE) as f64;
+                while picker.pages.position() != page && std::time::Instant::now() < end {
+                    context.iteration(false);
+                }
+                picker.pages.position()
+            };
+            assert_eq!(shown(7), 1.0);
+            // Another object of the same kind has another of the styles.
+            assert_eq!(shown(1), 0.0);
+            assert_eq!(shown(6), 1.0);
+            window.destroy();
+        });
+    }
+
+    #[test]
+    fn sty_02_s086_t169_styles_come_six_a_page_on_two_pages_at_least() {
+        crate::with_gtk(|| {
+            let mut id = 0;
+            let all = ObjectStyles::library(|| {
+                id += 1;
+                desk_model::NodeId::new(id).unwrap()
+            });
+            let line: Vec<ObjectStyle> = all.of_kind(ObjectStyleKind::Line).cloned().collect();
+            let mut info = ObjectStylesInfo {
+                styles: line.clone(),
+                ..ObjectStylesInfo::default()
+            };
+            let picker = StylePicker::new();
+            picker.show(&info);
+            assert_eq!(picker.pages.n_pages(), 2);
+            let first = names(&picker, 0);
+            assert_eq!(first, ["Basic", "Thick", "Dashed", "Dotted", "Blue", "Red"]);
+            assert_eq!(names(&picker, 1), ["New Style from Selection"]);
+            // A style more takes the place of the button, which moves on.
+            info.styles.push(line[1].clone());
+            picker.show(&info);
+            assert_eq!(names(&picker, 1), ["Thick", "New Style from Selection"]);
+            // Few styles still have the second page.
+            info.styles.truncate(2);
+            picker.show(&info);
+            assert_eq!(names(&picker, 0).len(), 3);
+            assert_eq!(picker.pages.n_pages(), 2);
+            // The button of a full second page is on a third.
+            info.styles = [line.clone(), line].concat();
+            picker.show(&info);
+            assert_eq!(names(&picker, 2), ["New Style from Selection"]);
+        });
     }
 }

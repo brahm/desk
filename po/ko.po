@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Desk\n"
 "Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
-"POT-Creation-Date: 2026-12-23 03:32+0000\n"
+"POT-Creation-Date: 2026-12-23 03:49+0000\n"
 "PO-Revision-Date: 2026-12-01 06:00+0000\n"
 "Last-Translator: Claude (machine translation, to be reviewed)\n"
 "Language-Team: Korean\n"
@@ -36,7 +36,7 @@ msgstr "새 프레젠테이션을 시작하거나 OpenDocument 프레젠테이�
 
 #: crates/desk-slides/src/main.rs:46 crates/desk-tables/src/area.rs:63
 #: crates/desk-tables/src/main.rs:158
-#: crates/desk-ui/src/object_styles_pane.rs:34
+#: crates/desk-ui/src/object_styles_pane.rs:31
 #: crates/desk-ui/src/shape_library.rs:49 crates/desk-ui/src/table_styles.rs:20
 #: crates/desk-ui/src/templates.rs:227
 msgid "Basic"
@@ -115,7 +115,7 @@ msgid "Basic (No Grid)"
 msgstr "기본 (격자 없음)"
 
 #: crates/desk-tables/src/area.rs:65 crates/desk-ui/src/chart_pane.rs:58
-#: crates/desk-ui/src/object_styles_pane.rs:39
+#: crates/desk-ui/src/object_styles_pane.rs:36
 msgid "Gray"
 msgstr "회색"
 
@@ -136,7 +136,7 @@ msgid "Ledger"
 msgstr "장부"
 
 #: crates/desk-tables/src/area.rs:70 crates/desk-ui/src/color_popover.rs:43
-#: crates/desk-ui/src/object_styles_pane.rs:35
+#: crates/desk-ui/src/object_styles_pane.rs:32
 #: crates/desk-ui/src/table_styles.rs:22
 #: crates/desk-ui/src/window/header.rs:643
 msgid "Blue"
@@ -1052,7 +1052,7 @@ msgid "Blue Square"
 msgstr "파란 사각형"
 
 #: crates/desk-ui/src/bullet_pictures.rs:44
-#: crates/desk-ui/src/picture_pane.rs:101 crates/desk-ui/src/ready.rs:585
+#: crates/desk-ui/src/picture_pane.rs:101 crates/desk-ui/src/ready.rs:644
 msgid "Arrow"
 msgstr "화살표"
 
@@ -1233,7 +1233,7 @@ msgstr "차트 데이터"
 msgid "Stacked Column"
 msgstr "누적 세로 막대"
 
-#: crates/desk-ui/src/chart_pane.rs:31 crates/desk-ui/src/ready.rs:594
+#: crates/desk-ui/src/chart_pane.rs:31 crates/desk-ui/src/ready.rs:653
 #: crates/desk-ui/src/window/tables.rs:150
 #: crates/desk-ui/src/window/tables.rs:178
 msgid "Bar"
@@ -1335,7 +1335,7 @@ msgstr "질감"
 #: crates/desk-ui/src/media_pane.rs:97
 #: crates/desk-ui/src/page_templates_pane.rs:29
 #: crates/desk-ui/src/page_templates_pane.rs:126
-#: crates/desk-ui/src/ready.rs:584 crates/desk-ui/src/styles_drawer.rs:868
+#: crates/desk-ui/src/ready.rs:643 crates/desk-ui/src/styles_drawer.rs:868
 #: crates/desk-ui/src/styles_drawer.rs:1026
 #: crates/desk-ui/src/styles_drawer.rs:1031
 #: crates/desk-ui/src/styles_drawer.rs:1100 crates/desk-ui/src/tab_stops.rs:50
@@ -1772,7 +1772,7 @@ msgid "Data Symbol"
 msgstr "데이터 기호"
 
 #: crates/desk-ui/src/chart_pane.rs:573 crates/desk-ui/src/effects.rs:90
-#: crates/desk-ui/src/ready.rs:586
+#: crates/desk-ui/src/ready.rs:645
 msgid "Circle"
 msgstr "원"
 
@@ -1780,12 +1780,12 @@ msgstr "원"
 msgid "Triangle"
 msgstr "삼각형"
 
-#: crates/desk-ui/src/chart_pane.rs:575 crates/desk-ui/src/ready.rs:590
+#: crates/desk-ui/src/chart_pane.rs:575 crates/desk-ui/src/ready.rs:649
 msgid "Square"
 msgstr "정사각형"
 
 #: crates/desk-ui/src/chart_pane.rs:576 crates/desk-ui/src/picture_pane.rs:100
-#: crates/desk-ui/src/ready.rs:587
+#: crates/desk-ui/src/ready.rs:646
 msgid "Diamond"
 msgstr "마름모"
 
@@ -1851,27 +1851,27 @@ msgid "Chart Style {number}"
 msgstr "차트 스타일 {number}"
 
 #: crates/desk-ui/src/color_popover.rs:47
-#: crates/desk-ui/src/object_styles_pane.rs:36
+#: crates/desk-ui/src/object_styles_pane.rs:33
 #: crates/desk-ui/src/table_styles.rs:23
 #: crates/desk-ui/src/window/header.rs:642
 msgid "Green"
 msgstr "초록"
 
 #: crates/desk-ui/src/color_popover.rs:51
-#: crates/desk-ui/src/object_styles_pane.rs:46
+#: crates/desk-ui/src/object_styles_pane.rs:43
 #: crates/desk-ui/src/window/header.rs:641
 msgid "Yellow"
 msgstr "노랑"
 
 #: crates/desk-ui/src/color_popover.rs:55
-#: crates/desk-ui/src/object_styles_pane.rs:37
+#: crates/desk-ui/src/object_styles_pane.rs:34
 #: crates/desk-ui/src/table_styles.rs:24
 #: crates/desk-ui/src/window/header.rs:647
 msgid "Orange"
 msgstr "주황"
 
 #: crates/desk-ui/src/color_popover.rs:59
-#: crates/desk-ui/src/object_styles_pane.rs:43
+#: crates/desk-ui/src/object_styles_pane.rs:40
 #: crates/desk-ui/src/window/header.rs:648
 msgid "Red"
 msgstr "빨강"
@@ -4488,7 +4488,7 @@ msgid "Capitalization"
 msgstr "대소문자"
 
 #: crates/desk-ui/src/effects.rs:355
-#: crates/desk-ui/src/object_styles_pane.rs:45
+#: crates/desk-ui/src/object_styles_pane.rs:42
 #: crates/desk-ui/src/undo_names.rs:233
 msgid "Outline"
 msgstr "윤곽선"
@@ -5194,7 +5194,7 @@ msgstr "고정폭"
 msgid "Recently Used"
 msgstr "최근 사용"
 
-#: crates/desk-ui/src/fonts.rs:168 crates/desk-ui/src/ready.rs:569
+#: crates/desk-ui/src/fonts.rs:168 crates/desk-ui/src/ready.rs:628
 msgid "Thin"
 msgstr "가늘게"
 
@@ -5263,7 +5263,7 @@ msgid "Single"
 msgstr "한 줄"
 
 #: crates/desk-ui/src/fonts.rs:193 crates/desk-ui/src/format_pane.rs:35
-#: crates/desk-ui/src/ready.rs:570
+#: crates/desk-ui/src/ready.rs:629
 msgid "Double"
 msgstr "두 줄"
 
@@ -5331,7 +5331,7 @@ msgid "Strikethrough Color"
 msgstr "취소선 색상"
 
 #: crates/desk-ui/src/fonts.rs:544 crates/desk-ui/src/graphic_pane.rs:145
-#: crates/desk-ui/src/object_styles_pane.rs:50
+#: crates/desk-ui/src/object_styles_pane.rs:47
 #: crates/desk-ui/src/undo_names.rs:243
 msgid "Shadow"
 msgstr "그림자"
@@ -5441,6 +5441,8 @@ msgid "A web page, an email or a bookmark"
 msgstr "웹 페이지, 이메일 또는 책갈피"
 
 #: crates/desk-ui/src/format_pane.rs:326 crates/desk-ui/src/format_pane.rs:329
+#: crates/desk-ui/src/object_styles_pane.rs:155
+#: crates/desk-ui/src/object_styles_pane.rs:158
 msgid "New Style from Selection"
 msgstr "선택 항목으로 새 스타일 만들기"
 
@@ -5546,7 +5548,7 @@ msgid "Media"
 msgstr "미디어"
 
 #: crates/desk-ui/src/formatting.rs:402
-#: crates/desk-ui/src/object_styles_pane.rs:53 crates/desk-ui/src/ready.rs:565
+#: crates/desk-ui/src/object_styles_pane.rs:50 crates/desk-ui/src/ready.rs:624
 msgid "Gallery"
 msgstr "갤러리"
 
@@ -5740,7 +5742,7 @@ msgid "Shadow Color"
 msgstr "그림자 색상"
 
 #: crates/desk-ui/src/graphic_pane.rs:167
-#: crates/desk-ui/src/object_styles_pane.rs:51
+#: crates/desk-ui/src/object_styles_pane.rs:48
 #: crates/desk-ui/src/undo_names.rs:239
 msgid "Reflection"
 msgstr "반사"
@@ -7195,62 +7197,57 @@ msgstr ""
 "삽입 ▸ 각주는 커서 위치에 주석을 추가합니다. 주석의 텍스트는 여기서 편집합니"
 "다."
 
-#: crates/desk-ui/src/object_styles_pane.rs:38
+#: crates/desk-ui/src/object_styles_pane.rs:35
 msgid "Red Outline"
 msgstr "빨간 윤곽선"
 
-#: crates/desk-ui/src/object_styles_pane.rs:40
+#: crates/desk-ui/src/object_styles_pane.rs:37
 msgid "Thick"
 msgstr "두껍게"
 
-#: crates/desk-ui/src/object_styles_pane.rs:41
+#: crates/desk-ui/src/object_styles_pane.rs:38
 msgid "Dashed"
 msgstr "파선"
 
-#: crates/desk-ui/src/object_styles_pane.rs:42
+#: crates/desk-ui/src/object_styles_pane.rs:39
 msgid "Dotted"
 msgstr "점선"
 
-#: crates/desk-ui/src/object_styles_pane.rs:44
+#: crates/desk-ui/src/object_styles_pane.rs:41
 #: crates/desk-ui/src/table_styles.rs:21
 msgid "Plain"
 msgstr "평범"
 
-#: crates/desk-ui/src/object_styles_pane.rs:47
+#: crates/desk-ui/src/object_styles_pane.rs:44
 msgid "Light Blue"
 msgstr "하늘색"
 
-#: crates/desk-ui/src/object_styles_pane.rs:48
+#: crates/desk-ui/src/object_styles_pane.rs:45
 msgid "Card"
 msgstr "카드"
 
-#: crates/desk-ui/src/object_styles_pane.rs:49
+#: crates/desk-ui/src/object_styles_pane.rs:46
 msgid "Thin Border"
 msgstr "얇은 테두리"
 
-#: crates/desk-ui/src/object_styles_pane.rs:52 crates/desk-ui/src/ready.rs:564
+#: crates/desk-ui/src/object_styles_pane.rs:49 crates/desk-ui/src/ready.rs:623
 msgid "Photo"
 msgstr "사진"
 
-#: crates/desk-ui/src/object_styles_pane.rs:216
-#: crates/desk-ui/src/object_styles_pane.rs:277
-msgid "Object Styles"
-msgstr "개체 스타일"
-
-#: crates/desk-ui/src/object_styles_pane.rs:271
-#: crates/desk-ui/src/object_styles_pane.rs:275
+#: crates/desk-ui/src/object_styles_pane.rs:243
+#: crates/desk-ui/src/object_styles_pane.rs:247
 msgid "Style Commands"
 msgstr "스타일 명령"
 
-#: crates/desk-ui/src/object_styles_pane.rs:300
-msgid "changed"
-msgstr "변경됨"
+#: crates/desk-ui/src/object_styles_pane.rs:250
+msgid "Object Styles"
+msgstr "개체 스타일"
 
-#: crates/desk-ui/src/object_styles_pane.rs:303
+#: crates/desk-ui/src/object_styles_pane.rs:277
 msgid "default"
 msgstr "기본값"
 
-#: crates/desk-ui/src/object_styles_pane.rs:306
+#: crates/desk-ui/src/object_styles_pane.rs:280
 msgid "No style"
 msgstr "스타일 없음"
 
@@ -8071,71 +8068,71 @@ msgstr "준비된 그림자"
 msgid "No Shadow"
 msgstr "그림자 없음"
 
-#: crates/desk-ui/src/ready.rs:555
+#: crates/desk-ui/src/ready.rs:614
 msgid "Frames"
 msgstr "테두리"
 
-#: crates/desk-ui/src/ready.rs:558 crates/desk-ui/src/shape_library.rs:338
+#: crates/desk-ui/src/ready.rs:617 crates/desk-ui/src/shape_library.rs:338
 msgid "Frame"
 msgstr "테두리"
 
-#: crates/desk-ui/src/ready.rs:566
+#: crates/desk-ui/src/ready.rs:625
 msgid "Classic"
 msgstr "클래식"
 
-#: crates/desk-ui/src/ready.rs:567
+#: crates/desk-ui/src/ready.rs:626
 msgid "Metal"
 msgstr "금속"
 
-#: crates/desk-ui/src/ready.rs:568
+#: crates/desk-ui/src/ready.rs:627
 msgid "Tape"
 msgstr "테이프"
 
-#: crates/desk-ui/src/ready.rs:571
+#: crates/desk-ui/src/ready.rs:630
 msgid "Oak"
 msgstr "참나무"
 
-#: crates/desk-ui/src/ready.rs:572
+#: crates/desk-ui/src/ready.rs:631
 msgid "Walnut"
 msgstr "호두나무"
 
-#: crates/desk-ui/src/ready.rs:573 crates/desk-ui/src/ready_fills.rs:46
+#: crates/desk-ui/src/ready.rs:632 crates/desk-ui/src/ready_fills.rs:46
 msgid "Linen"
 msgstr "리넨"
 
-#: crates/desk-ui/src/ready.rs:574
+#: crates/desk-ui/src/ready.rs:633
 msgid "Stamp"
 msgstr "우표"
 
-#: crates/desk-ui/src/ready.rs:575
+#: crates/desk-ui/src/ready.rs:634
 msgid "Corners"
 msgstr "모서리"
 
-#: crates/desk-ui/src/ready.rs:576
+#: crates/desk-ui/src/ready.rs:635
 msgid "Film"
 msgstr "필름"
 
-#: crates/desk-ui/src/ready.rs:577
+#: crates/desk-ui/src/ready.rs:636
 msgid "Rounded"
 msgstr "둥근"
 
-#: crates/desk-ui/src/ready.rs:588
+#: crates/desk-ui/src/ready.rs:647
 msgid "Open Arrow"
 msgstr "열린 화살표"
 
-#: crates/desk-ui/src/ready.rs:589 crates/desk-ui/src/shape_library.rs:383
+#: crates/desk-ui/src/ready.rs:648 crates/desk-ui/src/shape_library.rs:383
 msgid "Notched Arrow"
 msgstr "홈 화살표"
 
-#: crates/desk-ui/src/ready.rs:591
+#: crates/desk-ui/src/ready.rs:650
 msgid "Open Square"
 msgstr "빈 사각형"
 
-#: crates/desk-ui/src/ready.rs:592
+#: crates/desk-ui/src/ready.rs:651
 msgid "Open Circle"
 msgstr "빈 원"
 
-#: crates/desk-ui/src/ready.rs:593
+#: crates/desk-ui/src/ready.rs:652
 msgid "Reversed Arrow"
 msgstr "뒤집힌 화살표"
 
@@ -10938,6 +10935,9 @@ msgid ""
 msgstr ""
 "Desk Writer는 OpenDocument 텍스트(.odt), Pages 문서(.pages), Word 문서(.docx)"
 "를 엽니다."
+
+#~ msgid "changed"
+#~ msgstr "변경됨"
 
 #~ msgid "Keeps this fill here, to use again in any document"
 #~ msgstr "이 채우기를 여기 보관하여 어느 문서에서나 다시 씁니다"
