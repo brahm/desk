@@ -4732,17 +4732,7 @@ pub fn export(document: &Document) -> odf::TextDocument {
                     .collect()
             }),
             tracking_paused: settings.tracking == desk_model::Tracking::Paused,
-            guides: settings
-                .guides
-                .iter()
-                .map(|g| {
-                    let kind = if g.vertical { "v" } else { "h" };
-                    match g.page {
-                        Some(page) => format!("{kind} {} {}", odf_length(g.at), page + 1),
-                        None => format!("{kind} {}", odf_length(g.at)),
-                    }
-                })
-                .collect(),
+            guides: settings.guides.iter().map(fixed_guide).collect(),
             // Only when they are not those of a new document.
             drop_cap_styles: (settings.drop_cap_styles != DropCapStyle::library()).then(|| {
                 settings
@@ -5512,6 +5502,17 @@ fn odf_drop_cap_style(style: &DropCapStyle) -> String {
         ));
     }
     line
+}
+
+/// A guide as the settings and the page templates keep it: how it runs,
+/// where, and its page from 1.
+fn fixed_guide(guide: &desk_model::FixedGuide) -> String {
+    let kind = if guide.vertical { "v" } else { "h" };
+    let at = odf_length(guide.at);
+    match guide.page {
+        Some(page) => format!("{kind} {at} {}", page + 1),
+        None => format!("{kind} {at}"),
+    }
 }
 
 fn fixed_guides(guides: &[String]) -> Vec<desk_model::FixedGuide> {

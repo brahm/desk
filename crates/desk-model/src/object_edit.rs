@@ -1053,7 +1053,7 @@ impl Edit {
         setup.layout_pages = Some(pages.saturating_add(1));
         self.insert_slide(after as usize + 1)?;
         // Links to the pages after it follow them (B-079).
-        self.renumber_page_links(|p| Some(if p > after { p + 1 } else { p }))?;
+        self.follow_pages(|p| Some(if p > after { p + 1 } else { p }))?;
         self.set_page_setup(setup)
     }
 
@@ -1100,7 +1100,7 @@ impl Edit {
         self.remove_slide(page as usize)?;
         // Links to the page go with it, and those to the pages after it
         // follow them (B-079).
-        self.renumber_page_links(|p| match p.cmp(&page) {
+        self.follow_pages(|p| match p.cmp(&page) {
             std::cmp::Ordering::Less => Some(p),
             std::cmp::Ordering::Equal => None,
             std::cmp::Ordering::Greater => Some(p - 1),
@@ -1166,7 +1166,7 @@ impl Edit {
             }
         })?;
         // Links to the pages follow them (B-079).
-        self.renumber_page_links(|p| Some(to.get(p as usize).copied().unwrap_or(p)))?;
+        self.follow_pages(|p| Some(to.get(p as usize).copied().unwrap_or(p)))?;
         Ok(at as u32)
     }
 
@@ -1217,7 +1217,10 @@ impl Edit {
                 p
             })
         };
-        self.renumber_page_links(shifted)?;
+        self.follow_pages(shifted)?;
+        for (page, guides) in (before..).zip(&clip.guides) {
+            self.paste_guides(page, guides)?;
+        }
         for i in 0..clip.pages.len() {
             match clip.slides.get(i) {
                 Some(slide) => self.insert_slide_copy(before as usize + i, slide)?,
@@ -1353,6 +1356,8 @@ pub struct LayoutPagesClip {
     slides: Vec<crate::Slide>,
     /// The page template of each page (W095).
     templates: Vec<Option<Arc<str>>>,
+    /// The guides fixed on each page (OBJ-28).
+    guides: Vec<Vec<crate::FixedGuide>>,
 }
 
 impl crate::Document {
@@ -1379,10 +1384,15 @@ impl crate::Document {
             .filter(|p| pages.contains(p))
             .map(|p| self.page_templates().of_page(p).cloned())
             .collect();
+        let guides = (0..count)
+            .filter(|p| pages.contains(p))
+            .map(|p| self.guides_on(p).collect())
+            .collect();
         LayoutPagesClip {
             pages: copied,
             slides,
             templates,
+            guides,
         }
     }
 }

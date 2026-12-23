@@ -135,16 +135,17 @@ fn renumbered_object(
 }
 
 impl Edit {
-    /// Numbers the links to pages again after the pages changed: `to`
-    /// gives the new number of each page, counted from 0, or `None` for a
-    /// page taken out. The text of the document, its headers, footers and
+    /// Numbers the links to pages, and the guides, again after the pages
+    /// changed: `to` gives the new number of each page, counted from 0, or
+    /// `None` for a page taken out. The text of the document, its headers, footers and
     /// notes, the objects with their text and the objects of groups, and
     /// the objects of the page templates have them.
-    pub(crate) fn renumber_page_links(
+    pub(crate) fn follow_pages(
         &mut self,
         to: impl Fn(u32) -> Option<u32>,
     ) -> Result<(), ModelError> {
         let to: &dyn Fn(u32) -> Option<u32> = &to;
+        self.renumber_guides(to)?;
         let mut objects = Vec::new();
         for object in self.document().objects().iter() {
             if let Some(object) = renumbered_object(object, to)? {

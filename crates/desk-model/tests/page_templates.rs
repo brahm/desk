@@ -142,7 +142,7 @@ fn w095_pages_come_from_templates_whose_placeholders_keep_their_content() {
             edit.put_page_template(desk_model::PageTemplate {
                 name: "Simple".into(),
                 objects: vec![other],
-                background: None,
+                ..Default::default()
             })?;
             edit.apply_page_template(1, "Simple")
         })
@@ -278,7 +278,7 @@ fn w095_templates_keep_their_connectors_and_leave_what_the_user_copied() {
             edit.put_page_template(desk_model::PageTemplate {
                 name: "Empty".into(),
                 objects: Vec::new(),
-                background: None,
+                ..Default::default()
             })?;
             edit.apply_page_template(1, "Empty")
         })
@@ -362,10 +362,17 @@ fn b078_page_templates_are_edited_as_pages_and_applied_again() {
     let mut moved = pages.document().objects().iter().nth(1).unwrap().clone();
     moved.frame.y = Length::from_points(300);
     let mut added = text_box(&mut pages.document().clone(), 0, "Added");
+    let guide = desk_model::FixedGuide {
+        page: Some(0),
+        vertical: true,
+        at: Length::from_points(90),
+    };
     pages
         .edit("Edit", |edit| {
             edit.replace_object(moved)?;
             added.frame.y = Length::from_points(400);
+            // And a guide on its page (OBJ-28).
+            edit.set_guides(vec![guide])?;
             edit.add_copies(&[added]).map(|_| ())
         })
         .unwrap();
@@ -377,6 +384,16 @@ fn b078_page_templates_are_edited_as_pages_and_applied_again() {
     let template = &document.page_templates().templates[0];
     assert_eq!(template.objects.len(), 3);
     assert_eq!(template.objects[1].frame.y, Length::from_points(300));
+    // The guide shows on every page of the template, and is on none.
+    assert!(document.text_settings().guides.is_empty());
+    let on = [1, 2].map(|page| desk_model::FixedGuide {
+        page: Some(page),
+        ..guide
+    });
+    assert_eq!(document.template_guides(), on);
+    // Edited again, the page of the template has it.
+    let again = document.page_templates_as_pages().unwrap();
+    assert_eq!(again.text_settings().guides, [guide]);
     // Every page of the template takes it again, and keeps the text of
     // its placeholder.
     assert_eq!(texts(document, 1), ["Title", "", "Added"]);

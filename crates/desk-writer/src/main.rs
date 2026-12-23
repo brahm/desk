@@ -59,6 +59,7 @@ static PROFILE: Profile = Profile {
         Setting::WordCount,
         Setting::MoveObjectsAside,
         Setting::VerticalRuler,
+        Setting::TemplateGuides,
         Setting::InvisiblesColor,
         Setting::ScreenView,
     ],

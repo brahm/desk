@@ -5317,6 +5317,17 @@ fn w095_page_templates_and_their_placeholders_are_kept_in_odt() {
             edit.set_page_template_background("Chapter", Some(gradient.clone()))
         })
         .unwrap();
+    // And guides, which its pages show (OBJ-28).
+    let guides = [true, false].map(|vertical| desk_model::FixedGuide {
+        page: None,
+        vertical,
+        at: desk_model::Length::from_points(90),
+    });
+    let mut guided = editor.document().page_templates().templates[0].clone();
+    guided.guides = guides.to_vec();
+    editor
+        .edit("Guides", |edit| edit.put_page_template(guided))
+        .unwrap();
     let bytes = write_odt(editor.document()).unwrap();
     keep("filters-page-templates.odt", &bytes);
     let read = read_odt(&bytes).unwrap();
@@ -5325,6 +5336,7 @@ fn w095_page_templates_and_their_placeholders_are_kept_in_odt() {
     let template = &templates.templates[0];
     assert_eq!(&*template.name, "Chapter");
     assert_eq!(template.background, Some(gradient));
+    assert_eq!(template.guides, [guides[1], guides[0]]);
     assert_eq!(template.objects.len(), 2);
     assert!(template.objects.iter().all(|o| o.anchor == Anchor::Page(0)));
     assert_eq!(

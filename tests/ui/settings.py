@@ -54,12 +54,13 @@ APPS = [
         "General": ["When Creating One", "Template", "Default Font", "Show Word Count",
                     "Move Objects Aside as Tables Grow", "Invisibles",
                     "Open New Documents in Screen View"],
-        "Rulers": ["Show Vertical Ruler"],
+        "Rulers": ["Show Vertical Ruler", "Page Template Guides"],
     }, ["Use Header Names as Labels", "Show Slide Layouts When Adding a Slide"]),
     ("desk-tables", ["General", "Rulers", "Auto-Correction"], {
         "General": ["When Creating One", "Template", "-Use Header Names as Labels",
                     "-Show Suggestions When Editing Cells"],
-    }, ["Show Word Count", "Show Vertical Ruler", "Invisibles", "Default Font"]),
+    }, ["Show Word Count", "Show Vertical Ruler", "Invisibles", "Default Font",
+        "Page Template Guides"]),
     ("desk-slides", ["General", "Slideshow", "Rulers", "Auto-Correction"], {
         "General": ["When Creating One", "Template", "-Show Slide Layouts When Adding a Slide"],
         "Slideshow": ["-Scale Slideshow to Fit the Display", "-Play Movies and Sounds Across Slides",
@@ -67,7 +68,8 @@ APPS = [
                       "-Require a Password to Exit", "-Exit After the Last Slide", "-Show On",
                       "-Show the Presenter Notes"],
         "Rulers": ["Show Vertical Ruler"],
-    }, ["Show Word Count", "Invisibles", "Default Font", "Use Header Names as Labels"]),
+    }, ["Show Word Count", "Invisibles", "Default Font", "Use Header Names as Labels",
+        "Page Template Guides"]),
 ]
 
 

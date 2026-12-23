@@ -84,7 +84,12 @@ const NAMES: &[&str] = &[
     n_("Edit Text Box"),
     n_("Field"),
     n_("Fill"),
-    n_("Guides"),
+    // The guides fixed on the pages (OBJ-28).
+    n_("Add Guide"),
+    n_("Move Guide"),
+    n_("Remove Guide"),
+    n_("Clear All Guides"),
+    n_("Paste Guides"),
     n_("Header"),
     n_("Hyphenation"),
     n_("Import Styles"),

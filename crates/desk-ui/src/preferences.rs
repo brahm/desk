@@ -240,6 +240,8 @@ pub struct Preferences {
     pub default_font_size: desk_model::Length,
     /// The color of the guides that a drag of objects snaps to (OBJ-27).
     pub guide_color: Rgba,
+    /// The color of the guides of the page templates.
+    pub template_guide_color: Rgba,
     /// Whether a drag of objects snaps their middles to the middles of the
     /// page and of other objects, with a guide (OBJ-27).
     pub guides_at_center: bool,
@@ -290,6 +292,10 @@ pub const INVISIBLES_COLOR: Rgba = Rgba::rgb(46, 136, 235);
 /// owner's Mac on 28 November 2026 (W124); Pages '09 drew them blue.
 pub const GUIDE_COLOR: Rgba = Rgba::rgb(232, 203, 72);
 
+/// The color of the guides of the page templates until it is changed, the
+/// blue of GNOME, so that they are told from the guides of a page (D-117).
+pub const TEMPLATE_GUIDE_COLOR: Rgba = Rgba::rgb(53, 132, 228);
+
 /// The region of the first language that names one, as BR in pt_BR or
 /// US in en_US; empty when none does, as in C.UTF-8.
 pub(crate) fn region() -> String {
@@ -337,6 +343,7 @@ impl Default for Preferences {
             default_font: "Helvetica Neue".into(),
             default_font_size: desk_model::Length::from_pt(11.0),
             guide_color: GUIDE_COLOR,
+            template_guide_color: TEMPLATE_GUIDE_COLOR,
             // As in Pages: at the middles, and not at the edges.
             guides_at_center: true,
             guides_at_edges: false,
@@ -514,6 +521,13 @@ impl Preferences {
         {
             out.guide_color = color;
         }
+        if let Some(color) = file
+            .string(EDITING, "template-guide-color")
+            .ok()
+            .and_then(|c| color_from_key(&c))
+        {
+            out.template_guide_color = color;
+        }
         out.show_size_and_position = editing("show-size-and-position", out.show_size_and_position);
         out.guides_at_center = editing("guides-at-center", out.guides_at_center);
         out.guides_at_edges = editing("guides-at-edges", out.guides_at_edges);
@@ -603,6 +617,11 @@ impl Preferences {
         file.set_string(EDITING, "default-font", &self.default_font);
         file.set_double(EDITING, "default-font-size", self.default_font_size.to_pt());
         file.set_string(EDITING, "guide-color", &color_key(self.guide_color));
+        file.set_string(
+            EDITING,
+            "template-guide-color",
+            &color_key(self.template_guide_color),
+        );
         file.set_boolean(EDITING, "guides-at-center", self.guides_at_center);
         file.set_boolean(EDITING, "guides-at-edges", self.guides_at_edges);
         file.set_boolean(EDITING, "move-objects-aside", self.move_objects_aside);
@@ -781,6 +800,8 @@ pub enum Setting {
     SlideLayouts,
     /// The vertical ruler beside the horizontal one.
     VerticalRuler,
+    /// The color of the guides of the page templates.
+    TemplateGuides,
     /// The color of the invisible characters.
     InvisiblesColor,
     /// Screen View for new documents.
@@ -1130,6 +1151,14 @@ fn rulers_page(has: &dyn Fn(Setting) -> bool, current: &Preferences) -> adw::Pre
         current.guide_color,
         |p, color| p.guide_color = color,
     ));
+    if has(Setting::TemplateGuides) {
+        guides.add(&color_row(
+            &tr("Page Template Guides"),
+            "",
+            current.template_guide_color,
+            |p, color| p.template_guide_color = color,
+        ));
+    }
     guides.add(&switch(
         &tr("Show Guides at Object Center"),
         "",
@@ -1818,6 +1847,7 @@ mod tests {
             default_font: "Georgia".into(),
             default_font_size: desk_model::Length::from_pt(13.5),
             guide_color: Rgba::rgb(10, 200, 30),
+            template_guide_color: Rgba::rgb(200, 10, 30),
             guides_at_center: false,
             guides_at_edges: true,
             show_size_and_position: false,

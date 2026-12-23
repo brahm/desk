@@ -329,6 +329,10 @@ pub(super) fn view_menu(navigation: &gio::Menu) -> gio::Menu {
     slides.append_item(&commands::item("win.presenter-notes"));
     let document = gio::Menu::new();
     document.append_item(&commands::item("win.ruler"));
+    document.append_submenu(
+        Some(&tr("Gui_des")),
+        &super::header::guides_menu(crate::ContainerKind::Slides),
+    );
     // Show Warnings, as the View menu of Keynote 15.4 has it (S010).
     document.append_item(&commands::item("win.warnings"));
     let window = gio::Menu::new();

@@ -221,11 +221,20 @@ fn read_page_templates(e: &Element) -> Vec<crate::PageTemplate> {
         let background = template
             .child(STYLE, "drawing-page-properties")
             .and_then(page_fill);
+        // Its guides, each as in the settings of the document (OBJ-28).
+        let words: Vec<&str> = template
+            .attr(DESK, "guides")
+            .unwrap_or_default()
+            .split_whitespace()
+            .take(400)
+            .collect();
+        let guides = words.chunks(2).map(|g| g.join(" ")).collect();
         out.push(crate::PageTemplate {
             name,
             pages,
             objects,
             background,
+            guides,
         });
     }
     out

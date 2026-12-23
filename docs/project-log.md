@@ -4350,6 +4350,49 @@ paragraph, and objects on a second page.
 
 ### 2026-12-23
 
+#### Select and change an object inside a group (#536)
+
+An object inside a group can be selected and changed without breaking the group, in the three apps.
+
+- A double click on a group selects the object under the pointer. It has its handles, the group keeps a thin gray outline, and the Inspector shows the tabs of the object, as mockup writer/241 draws them.
+- Then a click selects another object of the group, and Shift or Ctrl and a click adds one. Tab and Shift+Tab go over the group. Ctrl+Return and Escape select the group.
+- The drags, the handles, the arrows, Delete and the Inspector act on the object where it shows, also in a group that is turned or flipped. The other objects stay where they are, and the frame of the group follows.
+- A click where a group has no object goes to what is behind it.
+- Fixed: Ungroup put the objects of a turned or flipped group where they stood before the turn. They now stay where they show.
+
+This is the third pull request of part 4 of C2.
+
+##### Inventory rows and decisions
+
+- B-124 loses five rows of the survey of Pages, and B-133 one. One row of Keynote and four of Numbers have their verdict, each with a test.
+- The specification `docs/specs/B-124-arrange.md` gains AC-18 to AC-20.
+- New rows of the backlog: B-277 and B-278.
+
+##### Decisions assumed
+
+- D-116: an object inside a group keeps its place there, so the order, the lock, Group, Ungroup and the wrap are those of the group and are off for it. Escape goes from the object to the group. Selected with an object outside, the group goes in its place. A copy of the object goes on the page, out of the group.
+
+##### How it was tested
+
+- One test runs the clicks, the keys, a drag and Delete inside a group on a page, on a sheet and on a slide, also with the group turned.
+- Tests of the model cover a group turned and flipped, a group inside a group, and a group in the text. A test of the layout covers a point between the objects of a group, and one of the files a flipped group saved and read.
+- `tests/ui/tables.py` selects an object inside a group with the mouse and leaves it with Ctrl+Return.
+- The selection was captured in Desk Writer and compared with mockup writer/241.
+- The unit tests of the apps, the interface tests, clippy, the documentation and the checks of the kit pass.
+
+##### Risk of merging
+
+Medium to low. A search for an object by its identifier now finds the ones inside groups too, in the model and on the page. A file with a flipped group is written with its objects flipped, in place of the group: it looks the same.
+
+##### Left undone
+
+- The text of a box or a shape inside a group, and the cells of a table inside one, are not edited in place. They move to phase C3 (B-277).
+- What iWork does with the order, the lock, Escape, Tab and the copies inside a group is to be read on the Mac, still in C2 (B-278).
+
+##### Records updated
+
+`docs/decisions.md`, the specification, the backlog, the three surveys, and the records of the pull request before.
+
 #### Objects take the keys and the drags of iWork (#535)
 
 The objects of the three apps take the keys and the drags of iWork that were missing.

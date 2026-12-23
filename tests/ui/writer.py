@@ -2475,6 +2475,17 @@ def guide_from_the_ruler(work):
             lambda: saved_part(letter, "settings.xml", r'config:name="Guides"[^>]*>h [0-9.]+(pt|in|cm|mm) 1<'),
         )
         check("a drag from the ruler leaves a guide on its page, saved with it (OBJ-28)", True)
+        activate("show-guides")
+        wait_for("the guides to hide", lambda: action_state("show-guides") == "false")
+        wait_for("Clear All Guides on", lambda: action_enabled("clear-guides"))
+        activate("clear-guides")
+        wait_for("Clear All Guides off", lambda: not action_enabled("clear-guides"))
+        press("ctrl+s")
+        wait_for(
+            "the page saved with no guide",
+            lambda: not saved_part(letter, "settings.xml", r'config:name="Guides"[^>]*>h '),
+        )
+        check("Clear All Guides takes it away, and is off on a page with none (W124, AC-23)", True)
     finally:
         writer.terminate()
         writer.wait(timeout=10)
@@ -3002,10 +3013,10 @@ ARRANGE_PANE = ("Bring to Front", "Bring Forward", "Send Backward", "Send to Bac
                 "Align, Distribute and Flip", "Group", "Ungroup")
 
 
-def action_state(name):
-    """The state of an action of the first window of Desk Writer, as GTK
-    describes it on the session bus, as text: "true", "'styles'"…"""
-    out = subprocess.run(
+def described(name):
+    """An action of the first window of Desk Writer as GTK describes it on
+    the session bus: whether it is on, its parameter and its state."""
+    return subprocess.run(
         [
             "gdbus", "call", "--session", "--dest", "br.com.brahm.Desk.Writer",
             "--object-path", "/br/com/brahm/Desk/Writer/window/1",
@@ -3015,6 +3026,17 @@ def action_state(name):
         capture_output=True,
         text=True,
     ).stdout
+
+
+def action_enabled(name):
+    """Whether an action of that window can run."""
+    return described(name).startswith("((true")
+
+
+def action_state(name):
+    """The state of an action of that window, as text: "true",
+    "'styles'"…"""
+    out = described(name)
     # (true, '', [<true>],)
     inside = out[out.rfind("[") + 1 : out.rfind("]")]
     return inside.strip().removeprefix("<").removesuffix(">")

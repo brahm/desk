@@ -77,6 +77,7 @@ pub mod files;
 mod find;
 mod format;
 mod gallery;
+mod guides;
 mod header;
 mod id;
 pub mod import_log;

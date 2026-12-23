@@ -241,6 +241,8 @@ pub struct DocumentWindow {
     /// What is selected and what the document has, which the rules of the
     /// commands read; none without a document of pages.
     command_state: Cell<Option<commands::State>>,
+    /// The page in sight when the commands were last turned on and off.
+    page_seen: Cell<Option<usize>>,
     /// The context menu of the document area, whose menu follows what
     /// is selected when it opens (B-168 AC-12).
     context_popover: RefCell<Option<gtk::PopoverMenu>>,
@@ -350,7 +352,7 @@ thread_local! {
 }
 
 /// The actions that need a document.
-const DOCUMENT_ACTIONS: [&str; 114] = [
+const DOCUMENT_ACTIONS: [&str; 119] = [
     "outline",
     "screen-view",
     "text-size",
@@ -389,6 +391,11 @@ const DOCUMENT_ACTIONS: [&str; 114] = [
     "rename",
     "move-to",
     "connection-lines",
+    "show-guides",
+    "show-template-guides",
+    "clear-guides",
+    "copy-guides",
+    "paste-guides",
     "cut",
     "copy",
     "paste",
@@ -630,6 +637,11 @@ impl DocumentWindow {
                 this.show_position();
                 this.place_bubble();
                 this.change_bubble.place(&this.view);
+                // Some commands are for the page in sight.
+                let page = this.view.current_page();
+                if this.page_seen.replace(page) != page {
+                    this.apply_rules();
+                }
             }
         });
         // The bubble of a comment goes when it has nothing to show, and
@@ -1030,6 +1042,7 @@ impl DocumentWindow {
             area_actions: RefCell::default(),
             wanted: RefCell::default(),
             command_state: Cell::new(None),
+            page_seen: Cell::new(None),
             context_popover: RefCell::new(None),
             rules: profile.rules(),
             area,
@@ -1727,6 +1740,8 @@ impl DocumentWindow {
         editor.set_show_invisibles(self.action_state("invisibles"));
         editor.set_show_connection_lines(self.action_state("connection-lines"));
         editor.set_show_layout(self.action_state("show-layout"));
+        editor.set_show_guides(self.action_state("show-guides"));
+        editor.set_show_template_guides(self.action_state("show-template-guides"));
         let screen = self.action_state("screen-view");
         *self.editor.borrow_mut() = Some(editor.clone());
         let first = self.stack.visible_child_name().as_deref() == Some("empty");
@@ -1847,6 +1862,8 @@ impl DocumentWindow {
         self.show_count();
         self.view.set_invisibles_color(preferences.invisibles_color);
         self.view.set_guide_color(preferences.guide_color);
+        self.view
+            .set_template_guide_color(preferences.template_guide_color);
     }
 
     /// Shows the rulers that Show Ruler and the preferences ask for.
@@ -2102,6 +2119,10 @@ impl DocumentWindow {
             has_document && layout && has_templates && !visiting,
         );
         self.enable("finish-page-templates", has_document && visiting);
+        self.enable(
+            "show-template-guides",
+            has_document && layout && has_templates,
+        );
         // Convert to Page Layout, for a word processing document (W017).
         self.enable(
             "convert-to-page-layout",
@@ -2151,6 +2172,10 @@ impl DocumentWindow {
             "thumbnails",
             "show-layout",
             "ruler",
+            "show-guides",
+            "clear-guides",
+            "copy-guides",
+            "paste-guides",
             "page-layout",
             "go-to-page-end",
         ] {
@@ -2224,6 +2249,8 @@ impl DocumentWindow {
             mixed: editor.different_kinds().is_some(),
             by_page: self.navigates_by() == crate::editing::Navigate::Page,
             left_template: editor.page_left_its_template(),
+            guides: !editor.guides_on_page().is_empty(),
+            copied_guides: TextEditor::has_copied_guides(),
             ..state
         })
     }

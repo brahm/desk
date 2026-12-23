@@ -1382,4 +1382,7 @@ pub struct PageTemplate {
     /// What fills its pages (B-091): a `style:drawing-page-properties`
     /// in it, as a drawing page style has them.
     pub background: Option<PageFill>,
+    /// `desk:guides`: the guides its pages show, each as one of the
+    /// settings of the document, with no page (OBJ-28).
+    pub guides: Vec<String>,
 }

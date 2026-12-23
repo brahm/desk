@@ -148,8 +148,8 @@ KS-0111	Slide	Expand All	-	In	KSLD-04 S048	mapped	S1	-	planned	rule	-	-
 KS-0112	Slide	Collapse	-	In	KSLD-04 S048	mapped	S1	-	planned	rule	-	-
 KS-0113	Slide	Collapse All	-	In	KSLD-04 S048	mapped	S1	-	planned	rule	-	-
 KS-0114	Slide	Show Slide Numbers on All Slides / Hide Slide Numbers on All Slides	-	In	KSLD-08 S050	mapped	S1	-	planned	rule	-	-
-KS-0115	Slide	Copy Guides	-	In	KXVI-11 S046	added	C2	-	planned	rule	-	-
-KS-0116	Slide	Paste Guides	-	In	KXVI-11 S046	added	C2	-	planned	rule	-	-
+KS-0115	Slide	Copy Guides	-	In	KXVI-11 S046	added	C2	View > Guides > Copy Guides	moved	test	-	B-124 AC-25
+KS-0116	Slide	Paste Guides	-	In	KXVI-11 S046	added	C2	View > Guides > Paste Guides	moved	test	-	B-124 AC-25
 KS-0117	Slide	Slide Clean Up	Ctrl-Shift-F	Out	S062	-	-	-	out	rule	-	-
 KS-0118	Slide	Generate Slides from Text…	-	Out	S019	-	-	-	out	rule	-	-
 KS-0119	Slide	Generate Presenter Notes	-	Out	S043	-	-	-	out	rule	-	-
@@ -249,9 +249,9 @@ KS-0212	View	Inspector > Hide Inspector	Option-Cmd-I	In	KINT-14 S004	mapped	B1	T
 KS-0213	View	Show Presenter Notes / Hide Presenter Notes	Shift-Cmd-P	In	KSLD-15 KGNM-14 S042	mapped	done	Ctrl+Shift+P; View > Presenter Notes	same	test	-	-
 KS-0214	View	Show Object List / Hide Object List	Shift-Cmd-L	In	KXVI-09 S040	added	S1	-	planned	rule	-	-
 KS-0215	View	Show Rulers	Cmd-R	In	KOBJ-04 S045	mapped	C2	View > Ruler (Ctrl+R)	planned	rule	-	-
-KS-0216	View	Guides > Show Guides / Hide Guides	-	In	KOBJ-04 S046	mapped	C2	-	planned	rule	-	-
-KS-0217	View	Guides > Show Slide Layout Guides	-	In	KMES-13 S046	mapped	C2	-	planned	rule	-	-
-KS-0218	View	Guides > Clear All Guides on Slide	-	In	KOBJ-04 S046	mapped	C2	-	planned	rule	-	-
+KS-0216	View	Guides > Show Guides / Hide Guides	-	In	KOBJ-04 S046	mapped	C2	View > Guides > Show Guides, with a check mark while they show	same	test	-	B-124 AC-21
+KS-0217	View	Guides > Show Slide Layout Guides	-	In	KMES-13 S046	mapped	C2	-	planned	rule	B-279	With the slide layouts, in S1
+KS-0218	View	Guides > Clear All Guides on Slide	-	In	KOBJ-04 S046	mapped	C2	View > Guides > Clear All Guides	same	test	-	B-124 AC-23
 KS-0219	View	Comments > Show Comments / Hide Comments	-	In	KSLD-14 S158	mapped	C3	The switcher of the sidebar > Comments	planned	rule	-	-
 KS-0220	View	Comments > Show Next Comment, Show Previous Comment	Option-Cmd-K, Option-Shift-Cmd-K	In	KSLD-14 KXVI-12 S158	added	C3	Ctrl+Alt+K and Shift+Ctrl+Alt+K, listed in Keyboard Shortcuts	planned	rule	-	-
 KS-0221	View	Comments > Author Color (submenu)	-	In	KXVI-13 S159	added	C3	-	planned	rule	-	-
@@ -744,7 +744,7 @@ KS-0707	Settings: Rulers	Alignment Guides: the colour	-	In	KOBJ-04 S046	mapped	C
 KS-0708	Settings: Rulers	Alignment Guides: Show guides at object center, Show guides at object edges	-	In	KOBJ-04 S046	mapped	C2	Preferences > Objects > Show Guides at Object Center, Show Guides at Object Edges	planned	rule	-	-
 KS-0709	Settings: Rulers	Alignment Guides: Show guides for relative sizing, Show guides for relative spacing	-	In	KOBJ-04 S046	mapped	C2	-	planned	rule	-	-
 KS-0710	Settings: Rulers	Alignment Guides: Use haptic feedback when snapping to guides	-	NA	S046	-	-	-	n/a	rule	-	The trackpad of Apple (D-005)
-KS-0711	Settings: Rulers	Slide Layout Guides: the colour	-	In	KMES-13 S046	mapped	C2	-	planned	rule	-	-
+KS-0711	Settings: Rulers	Slide Layout Guides: the colour	-	In	KMES-13 S046	mapped	C2	-	planned	rule	B-279	With the slide layouts, in S1
 KS-0712	Settings: Remote	Keynote Remote: Enable, and the list of the paired devices (iPhone, iPad, Apple Watch)	-	In	KAPR-12 S153	mapped	S4	-	planned	rule	-	The app of the remote is of Apple; S153 keeps a remote over the local network
 KS-0713	Settings: Auto-Correction	Spelling: Correct spelling automatically	-	In	KTXT-10 S162	mapped	C3	Preferences > Auto-Correction > Use Spelling Suggestion	planned	rule	-	-
 KS-0714	Settings: Auto-Correction	Spelling: Capitalize words automatically	-	In	KTXT-10 S162	mapped	C3	Preferences > Auto-Correction > Fix Capitalization	planned	rule	-	-

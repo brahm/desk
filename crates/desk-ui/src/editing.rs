@@ -549,6 +549,8 @@ struct State {
     show_layout: bool,
     /// A drag of a fixed guide (OBJ-28).
     guide_drag: Option<guides::GuideDrag>,
+    /// Which guides show, of the pages and of their templates.
+    shown_guides: guides::ShownGuides,
     /// Which objects behind the text a press selects (OBJ-25, EST-21).
     selectable: objects::Selectable,
     /// The guides it snaps to.
@@ -881,6 +883,7 @@ impl TextEditor {
                 model_playing: None,
                 marquee: None,
                 show_layout: false,
+                shown_guides: guides::ShownGuides::default(),
                 guide_drag: None,
                 selectable: objects::Selectable::default(),
                 guides: Vec::new(),

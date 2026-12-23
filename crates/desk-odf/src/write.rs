@@ -1541,6 +1541,9 @@ fn write_page_templates(w: &mut Writer, templates: &[crate::PageTemplate]) {
             let pages: Vec<String> = template.pages.iter().map(u32::to_string).collect();
             w.attr("desk:pages", &pages.join(" "));
         }
+        if !template.guides.is_empty() {
+            w.attr("desk:guides", &template.guides.join(" "));
+        }
         if let Some(fill) = &template.background {
             write_drawing_page_properties(w, fill);
         }
