@@ -355,7 +355,7 @@ KS-0318	Format: text box	Arrange tab: Align and Distribute	-	In	KOBJ-04 S110	map
 KS-0319	Format: text box	Arrange tab: Size (Width, Height, Constrain proportions) and Position (X, Y)	-	In	KOBJ-04 S110 S112	mapped	C2	X, Y, Width, Height and Constrain Proportions	same	test	-	B-124 AC-9
 KS-0320	Format: text box	Arrange tab: Rotate, with the wheel, Angle and the two Flip buttons	-	In	KOBJ-04 S112	mapped	C2	Rotate (°) and the row Flip with two buttons	by decision	test	-	The approved mockups have no dial (D-065, B-124)
 KS-0321	Format: text box	Arrange tab: Lock, Unlock, Group, Ungroup	-	In	KOBJ-04 S111	mapped	C2	The row Group, with Group and Ungroup, and the switch Locked	same	test	-	B-124 AC-1
-KS-0322	Format: shape	Style: Shape Styles, six a page on two pages	-	In	KXVI-30 S086	added	C2	-	planned	rule	-	-
+KS-0322	Format: shape	Style: Shape Styles, six a page on two pages	-	In	KXVI-30 S086	added	C2	Object Styles: Basic, Blue, Green, Orange, Red Outline, Gray; six a page on two pages, with dots	same	test	-	B-124-shapes-and-lines AC-18 and AC-19
 KS-0323	Format: shape	Style: Fill, with No Fill, Color Fill, Gradient Fill, Advanced Gradient Fill, Image Fill, Advanced Image Fill	-	In	KOBJ-01 KXVI-16 S107	added	C2	Fill: No Fill, Color Fill, Gradient Fill, Image Fill, Tinted Image Fill, Advanced Gradient Fill; Ready Fills	same	test	-	B-124-shapes-and-lines AC-13 to AC-15; an image tinted is what iWork calls advanced
 KS-0324	Format: shape	Style: Advanced Gradient Fill has a bar of colour stops, linear or radial, a button that reverses it and Angle	-	In	KXVI-16 S107	added	C2	Gradient Type; Gradient Colors, a bar with Add Color, Remove Color and Reverse Colors; Color Position; Blend Point; Gradient Angle	same	test	-	The Style tab is the same in the three apps
 KS-0325	Format: shape	Style: Border, with No Border, Line and Picture Frame; a line has a stroke style, a colour and a width	-	In	KOBJ-01 KOBJ-10 S106	mapped	C2	Stroke: None, Solid, Square Dots, Dashes, Long Dashes, Round Dots, Chalk, Thick Brush, Chisel Pen, Dry Brush, Uneven Ink, Picture Frame; Stroke Color; Stroke Width	same	test	-	B-124-shapes-and-lines AC-9 to AC-11
@@ -365,7 +365,7 @@ KS-0328	Format: shape	Style: Title, with its place (Top), and Caption	-	In	KXVI-
 KS-0329	Format: shape	Text: the same as the text box	-	In	KTXT-06 S088	mapped	C3	-	planned	rule	-	-
 KS-0330	Format: shape	Arrange: the same as the text box, and the controls of the shape (a star has Points, 5, and Radius, 38%)	-	In	KOBJ-04 KOBJ-01 S110 S101	mapped	C2	-	planned	rule	-	-
 KS-0331	Format: connection line	The tabs Style and Arrange	-	In	KXVI-39 S103	added	C2	The tabs Style and Arrange	same	test	-	B-124-shapes-and-lines AC-3
-KS-0332	Format: connection line	Style: Line Styles, six a page on two pages	-	In	KXVI-30 S086	added	C2	-	planned	rule	-	-
+KS-0332	Format: connection line	Style: Line Styles, six a page on two pages	-	In	KXVI-30 S086	added	C2	Object Styles: Basic, Thick, Dashed, Dotted, Blue, Red; six a page on two pages, with dots	same	test	-	B-124-shapes-and-lines AC-18 and AC-19
 KS-0333	Format: connection line	Style: Stroke, with No Stroke and Line, a stroke style, a colour, a width (2 pt) and Endpoints at the start and at the end	-	In	KOBJ-01 S103	mapped	C2	Stroke, Stroke Color, Stroke Width; Start and End of the Line	same	test	-	B-124-shapes-and-lines AC-7 to AC-10
 KS-0334	Format: connection line	Style: Shadow, Reflection, Opacity	-	In	KOBJ-01 S106	mapped	C2	Shadow, Reflection, Opacity	same	test	-	The Style tab is the same in the three apps
 KS-0335	Format: connection line	Arrange: Start (X, Y) and End (X, Y)	-	In	KOBJ-04 S110	mapped	C2	Position: Start X, Start Y, End X, End Y	same	test	-	B-124 AC-3
@@ -379,7 +379,7 @@ KS-0342	Format: equation	Style: Border, Shadow, Reflection, Opacity	-	In	KOBJ-01
 KS-0343	Format: equation	Style: Title and Caption	-	In	KXVI-45 KXVI-43 S108 S113	added	C2	-	planned	rule	-	-
 KS-0344	Format: equation	Arrange: the same as the shape	-	In	KOBJ-04 KXVI-45 S110 S113	added	C2	-	planned	rule	-	Not opened for the equation
 KS-0345	Format: image	The tabs Style, Image and Arrange	-	In	KOBJ-01 S095	mapped	C2	-	planned	rule	-	-
-KS-0346	Format: image	Style: Image Styles, six a page on two pages	-	In	KXVI-30 S086	added	C2	-	planned	rule	-	-
+KS-0346	Format: image	Style: Image Styles, six a page on two pages	-	In	KXVI-30 S086	added	C2	Object Styles: Plain, Thin Border, Shadow, Reflection, Photo, Gallery; six a page on two pages, with dots	same	test	-	B-124-shapes-and-lines AC-18 and AC-19
 KS-0347	Format: image	Style: Border, Shadow, Reflection, Opacity	-	In	KOBJ-01 KOBJ-10 S106	mapped	C2	-	planned	rule	-	-
 KS-0348	Format: image	Style: Title, with its place, and Caption	-	In	KXVI-43 S108	added	C2	-	planned	rule	-	-
 KS-0349	Format: image	Image: File Info with the name of the file and Replace	-	In	KOBJ-01 S095	mapped	C2	-	planned	rule	-	-

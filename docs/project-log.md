@@ -4350,6 +4350,47 @@ paragraph, and objects on a second page.
 
 ### 2026-12-23
 
+#### Offer the fourteen picture frames of the mockup (#545)
+
+##### What this changes
+
+An object can have one of fourteen picture frames, as many as in iWork 16.0, in Desk Writer, Desk Tables and Desk Slides. There were five.
+
+- The new ones are Thin, Double, Oak, Walnut, Linen, Stamp, Corners, Film and Rounded. All are drawn by Desk.
+- With Picture Frame in Stroke, the row Frame shows the name of the frame. Its button opens the fourteen, each drawn around a small picture over its name, as in the approved mockup.
+- ODF files keep the new names in `desk:picture-frame`. An older Desk ignores a name that it does not know.
+
+This is the sixth pull request of part 5 of C2.
+
+##### Inventory rows and decisions
+
+- Two rows of the survey of Pages have a new text or verdict, about OBJ-36.
+- `docs/specs/B-124-shapes-and-lines.md` gains AC-16 and AC-17, and `docs/odf-extensions.md` the new names.
+
+##### Decisions assumed
+
+- D-124: how thick each new frame is, and that the five of before stay as they were. They were compared with the frames of Pages, so Photo has no wider foot and Tape has two strips, where the small drawing of the mockup has a foot and four strips.
+
+##### How it was tested
+
+- A test paints a shape in each of the fourteen frames. It checks that each is as thick as it says and leaves the shape free, and it looks at the lines, the mat, the round corners and the holes.
+- The test of the files saves and reads all fourteen.
+- The test of the pane chooses two frames and checks that the thickness stays.
+- The popover was captured in Desk Writer and compared with mockup 263.
+- The unit tests of the apps and of the changed crates, the interface tests except the long one of Desk Writer, clippy, the documentation and the checks of the kit pass here. The CI runs the others.
+
+##### Risk of merging
+
+Low. The row Frame is no longer a drop-down list.
+
+##### Left undone
+
+- The pages of styles are the next pull request of part 5, in C2.
+
+##### Records updated
+
+`docs/decisions.md`, the specification, the extensions of ODF, the backlog, the survey of Pages, and the records of the pull request before.
+
 #### Offer ready fills beside the Fill row (#544)
 
 ##### What this changes

@@ -3626,6 +3626,21 @@ def object_styles(work):
             lambda: saved_content(letter, r'style:parent-style-name="[^"]*Blue"'),
         )
         check("a chosen style is the parent of the look of the shape (MOD-04)", True)
+        # The place after the last style makes one of the look there is.
+        add = wait_for(
+            "the button of a new style",
+            lambda: inspector_node(
+                app, "New Style from Selection", lambda n: n.get_role() == Atspi.Role.BUTTON
+            ),
+        )
+        Atspi.Action.do_action(add, 0)
+        wait_for(
+            "the preview of the new style",
+            lambda: inspector_node(
+                app, "Style", lambda n: n.get_role() == Atspi.Role.TOGGLE_BUTTON and n.name == "Style"
+            ),
+        )
+        check("the place after the styles makes a style (STY-02)", True)
     finally:
         writer.terminate()
         writer.wait(timeout=10)

@@ -547,7 +547,7 @@ NS-0510	Format: other charts	Donut: Inner Radius, a slider and a field in percen
 NS-0511	Format: other charts	The mode Edit Data References: the bar at the foot with Plot Rows as Series or Plot Columns as Series, the hint and Done	-	In	NGRF-04 NGRF-05 T117	differs	C5	-	planned	rule	B-141	NGRF-04 has a dark frame over the cells with a button that swaps rows and columns; 16.0 has a mode with a bar at the foot of the window
 NS-0512	Format: other charts	The mode Edit Data References: the column tabs take the colour of the series and an arrow with the menu of the series	-	In	NGRF-04 T117	mapped	C5	-	planned	rule	-	-
 NS-0513	Format: shape	Eight handles to resize; a new shape is 100 by 100 points	-	In	NOBJ-10 NOBJ-12 T160	mapped	C2	-	planned	rule	-	-
-NS-0514	Format: shape	Style: Shape Styles, 6 a page, 2 pages	-	In	NXVI-77 T169	added	C2	-	planned	rule	-	-
+NS-0514	Format: shape	Style: Shape Styles, 6 a page, 2 pages	-	In	NXVI-77 T169	added	C2	Object Styles: Basic, Blue, Green, Orange, Red Outline, Gray; six a page on two pages, with dots	same	test	-	B-124-shapes-and-lines AC-18 and AC-19
 NS-0515	Format: shape	Style: Fill, Border, Shadow, Reflection, Opacity	-	In	NOBJ-13 T166 T167	mapped	C2	-	planned	rule	-	-
 NS-0516	Format: shape	Style: Title (with the menu Top) and Caption	-	In	NXVI-76 T168	added	C2	-	planned	rule	-	-
 NS-0517	Format: shape	Text: the menu of the paragraph style; Style and Layout	-	In	NXVI-58 T139	added	C3	-	planned	rule	-	-
@@ -561,7 +561,7 @@ NS-0524	Format: text box	Text > Layout: Text Inset, Indents, Tabs	-	In	NOBJ-03 T
 NS-0525	Format: text box	Text > Layout: Paragraph Borders, Border Offset, Rounded Corners, Paragraph Background	-	In	NXVI-60 T140	added	C3	-	planned	rule	-	-
 NS-0526	Format: text box	Paragraph Styles popover with +: Title, Subtitle, Heading, Heading Red, Body, Caption and more	-	In	NXVI-58 T139	added	C3	-	planned	rule	-	The list goes on past what the screen showed
 NS-0527	Format: image	Eight handles	-	In	NOBJ-09 T155	mapped	C2	-	planned	rule	-	-
-NS-0528	Format: image	Style: Image Styles, 6 a page, 2 pages	-	In	NXVI-77 T169	added	C2	-	planned	rule	-	-
+NS-0528	Format: image	Style: Image Styles, 6 a page, 2 pages	-	In	NXVI-77 T169	added	C2	Object Styles: Plain, Thin Border, Shadow, Reflection, Photo, Gallery; six a page on two pages, with dots	same	test	-	B-124-shapes-and-lines AC-18 and AC-19
 NS-0529	Format: image	Style: Border, Shadow, Reflection, Opacity	-	In	NOBJ-13 T166	mapped	C2	-	planned	rule	-	-
 NS-0530	Format: image	Style: Title, Caption	-	In	NXVI-76 T168	added	C2	-	planned	rule	-	-
 NS-0531	Format: image	Image: File Info with the name and Replace	-	In	NOBJ-09 T155	mapped	C2	-	planned	rule	-	-
@@ -608,7 +608,7 @@ NS-0556	Format: Text (shape or text box)	Layout: Tabs (Decimal Character; Defaul
 NS-0557	Format: Text (shape or text box)	Layout: Paragraph Borders (line, colour, width; four positions and the box), Border Offset, Rounded Corners, Paragraph Background	-	In	NXVI-60 T140	added	C3	-	planned	rule	-	-
 NS-1749	Format: Text (shape or text box)	Vertical Text checkbox	-	In	NXVI-63 T148	added	C3	-	planned	rule	-	Read on 17 December with Hebrew and Japanese added to the languages of the system: it shows in the Text tab of a text box at once, with Numbers open. Checked, the box stands upright, its text runs from top to bottom with the Latin letters on their side, and the buttons of the alignments change to those of a vertical line
 NS-0558	Format: line	The tabs are Style and Arrange	-	In	NOBJ-12 T162	mapped	C2	-	planned	rule	-	-
-NS-0559	Format: line	Style: Line Styles, 6 a page, 2 pages	-	In	NXVI-77 T169	added	C2	-	planned	rule	-	-
+NS-0559	Format: line	Style: Line Styles, 6 a page, 2 pages	-	In	NXVI-77 T169	added	C2	Object Styles: Basic, Thick, Dashed, Dotted, Blue, Red; six a page on two pages, with dots	same	test	-	B-124-shapes-and-lines AC-18 and AC-19
 NS-0560	Format: line	Style: Stroke (No Stroke or Line; the line style; colour; width; Endpoints, one menu for each end)	-	In	NOBJ-13 T162 T166	mapped	C2	Stroke, Stroke Color, Stroke Width; Start and End of the Line	same	test	-	B-124-shapes-and-lines AC-7 to AC-10
 NS-0561	Format: line	Style: Shadow, Reflection, Opacity	-	In	NOBJ-13 T166	mapped	C2	Shadow, Reflection, Opacity	same	test	-	The Style tab is the same in the three apps
 NS-0562	Format: line	Arrange: Start X and Y, End X and Y in place of Size and Position	-	In	NOBJ-12 T171	mapped	C2	Position: Start X, Start Y, End X, End Y	same	test	-	B-124 AC-3
