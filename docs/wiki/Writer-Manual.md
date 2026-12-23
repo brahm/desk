@@ -336,7 +336,7 @@ Objects either float on the page, where you drag them and the text wraps around 
 
 ### Shapes
 
-*Shape* in the header bar opens the library of shapes, with more than a thousand drawings in sixteen categories and a search that finds them by name. The shapes you used last come first, in *Suggestions*. Shapes you save go to *My Shapes*, at the end. From the same place, *Pen* (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>P</kbd>) draws your own shape point by point, *Drawing* draws freehand, and *Connection Line* joins two objects with a line that follows them.
+*Shape* in the header bar opens the library of shapes, with more than a thousand drawings in sixteen categories and a search that finds them by name. The shapes you used last come first, in *Suggestions*. Shapes you save with *Save to My Shapes*, one or several at a time, go to *My Shapes*, at the end. From the same place, *Pen* (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>P</kbd>) draws your own shape point by point, *Drawing* draws freehand, and *Connection Line* joins two objects with a line that follows them.
 
 [<img src="clips/en/writer/shape.webp" width="640" alt="A star from the library, dragged into the text, which wraps around it, and given another style." />](clips/en/writer/shape.mp4)  
 *A star from the library, dragged into the text, which wraps around it, and given another style.*
@@ -368,6 +368,7 @@ In the *Arrange* tab, *Text Wrap* chooses how text flows around a floating objec
 - Drag an object to move it, and its handles to resize it; hold <kbd>Shift</kbd> to keep its proportions. The arrow keys nudge it.
 - Guides show while you drag, to line objects up with the page and with each other. Drag from the ruler to add a guide of your own.
 - The *Arrange* tab sets the exact size and position, the rotation, and flips; it aligns and distributes several objects.
+- With several objects selected, a control whose value they do not share says *Different Values* or shows “…”. What you choose or type there goes to all of them, and each keeps the rest of its look.
 - Bring an object forward or send it back with <kbd>Ctrl</kbd>+<kbd>\]</kbd> and <kbd>Ctrl</kbd>+<kbd>\[</kbd>; group objects with <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>G</kbd>, and lock one with <kbd>Ctrl</kbd>+<kbd>L</kbd> so that it is not moved by mistake.
 - Any object can have a title and a caption, set in its Style tab and edited on the page.
 

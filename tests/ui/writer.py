@@ -708,6 +708,7 @@ def main():
     artistic_line(work)
     shape_library(work)
     mask_from_the_menu(work)
+    different_objects(work)
     gnome_window(work)
     two_level_inspector(work)
     sidebar_pages(work)
@@ -2828,6 +2829,13 @@ def shape_library(work):
         wait_for("the deleted shape", lambda: "Seal" not in saved.read_text())
         wait_for("the library again", lambda: showing_named(app, "Suggestions"))
         check("My Shapes leaves the library with its last shape (W113)", not category("My Shapes"))
+        press("Escape")
+        wait_for("the closed library", lambda: not category("Animals"))
+        press("ctrl+a")
+        activate("save-to-my-shapes")
+        wait_for("My Shapes with the shapes", lambda: marked("My Shapes") and shape("Shape"))
+        kept = [line.split("\t")[1] for line in saved.read_text().splitlines() if "\t" in line]
+        check("three shapes selected are saved as three (W113)", kept == ["Shape"] * 3)
     finally:
         writer.terminate()
         writer.wait(timeout=10)
@@ -2869,6 +2877,40 @@ def mask_from_the_menu(work):
         writer.terminate()
         writer.wait(timeout=10)
 
+
+
+def different_objects(work):
+    """A picture and a shape selected together share the Style tab, with
+    neither styles nor a Fill, and the values that they do not share say so
+    (OBJ-35, W125). Two shapes go to My Shapes at once (W113)."""
+    picture = (
+        b'<draw:frame text:anchor-type="page" text:anchor-page-number="1" '
+        b'svg:x="96pt" svg:y="200pt" svg:width="300pt" svg:height="200pt">'
+        b'<draw:image xlink:href="Pictures/gray.png" xlink:type="simple"/></draw:frame>'
+    )
+    writer, app, letter = open_with_a_shape(
+        work,
+        "Different.odt",
+        picture,
+        {"Pictures/gray.png": png(16, 16, (128, 128, 128))},
+    )
+    try:
+        wait_for("the title of the picture", lambda: context_title(app, "Image"))
+        activate("insert-shape", "ellipse")
+        wait_for("the title of a shape", lambda: context_title(app, "Shape"))
+        press("ctrl+a")
+        wait_for("the title of both", lambda: context_title(app, "Objects"))
+        activate("inspector-tab", "style")
+        wait_for("the line for the styles", lambda: showing_named(app, "Multiple Object Types"))
+        check("objects of two kinds have no styles (W125)", showing_named(app, "No styles"))
+        check("and no fill, as in Pages (OBJ-40)", not showing_named(app, "Fill"))
+        check(
+            "a value that they do not share says so (OBJ-35)",
+            showing_named(app, "Different Values"),
+        )
+    finally:
+        writer.terminate()
+        writer.wait(timeout=10)
 
 
 def extents(node):

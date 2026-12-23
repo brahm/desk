@@ -74,7 +74,7 @@ mod threads;
 pub use merge::MergePreview;
 pub use navigate::Navigate;
 pub(crate) use objects::refresh_contour;
-pub use objects::{NewShape, ObjectInfo, ObjectStylesInfo};
+pub use objects::{NewShape, ObjectInfo, ObjectStylesInfo, ShapeToSave};
 pub use outline::OutlineRow;
 pub use points::PointChange;
 pub use sections::has_sections_clip;

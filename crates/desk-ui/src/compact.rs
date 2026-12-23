@@ -20,10 +20,14 @@
     reason = "the rows offer the API of the Libadwaita rows they replace, of which each pane uses a part"
 )]
 
+use std::cell::OnceCell;
 use std::ops::Deref;
+use std::rc::Rc;
 
 use adw::prelude::*;
 use gtk::{gio, glib};
+
+use crate::i18n::tr;
 
 /// Anything a group holds as a row.
 pub trait Row {
@@ -238,6 +242,52 @@ macro_rules! row_suffixes {
     };
 }
 
+/// The list in place of a control whose value the selected objects do not
+/// share: Different Values, and the values of the control. `chosen` gets
+/// the place of the value chosen among those of the control.
+fn different_list(
+    line: &Line,
+    names: &impl IsA<gio::ListModel>,
+    chosen: impl Fn(u32) + 'static,
+) -> gtk::DropDown {
+    let models = gio::ListStore::new::<gio::ListModel>();
+    models.append(&gtk::StringList::new(&[&tr("Different Values")]));
+    models.append(names.as_ref());
+    let list = gtk::DropDown::builder()
+        .model(&gtk::FlattenListModel::new(Some(models)))
+        .valign(gtk::Align::Center)
+        .hexpand(true)
+        .build();
+    list.set_factory(Some(&crate::formatting::label_factory(Some(16))));
+    list.set_list_factory(Some(&crate::formatting::label_factory(None)));
+    let title = gtk::accessible::Property::Label(&line.title.text());
+    list.update_property(&[title]);
+    list.connect_selected_notify(move |list| {
+        if let Some(value) = list.selected().checked_sub(1) {
+            // Ready for other objects, once these share the value.
+            list.set_selected(0);
+            chosen(value);
+        }
+    });
+    list
+}
+
+/// Puts `different` in the place of the control of a row, or the control
+/// back in its own.
+fn show_instead(
+    line: &Line,
+    control: &impl IsA<gtk::Widget>,
+    different: &impl IsA<gtk::Widget>,
+    differs: bool,
+) {
+    let different = different.as_ref();
+    if different.parent().is_none() {
+        line.root.insert_child_after(different, Some(control));
+    }
+    different.set_visible(differs);
+    control.as_ref().set_visible(!differs);
+}
+
 /// A titled group of rows, in a card.
 #[derive(Clone)]
 pub struct Group {
@@ -433,6 +483,7 @@ impl GroupBuilder {
 pub struct SpinRow {
     line: Line,
     spin: gtk::SpinButton,
+    different: Rc<OnceCell<gtk::Entry>>,
 }
 
 row_methods!(SpinRow);
@@ -452,7 +503,11 @@ impl SpinRow {
             .upcast_ref()])]);
         line.subtitle.set_valign(gtk::Align::Center);
         line.root.append(&line.subtitle);
-        Self { line, spin }
+        Self {
+            line,
+            spin,
+            different: Rc::default(),
+        }
     }
 
     /// Sets what the value measures, shown after it, and its description
@@ -478,6 +533,51 @@ impl SpinRow {
             .update_property(&[gtk::accessible::Property::Description(hint)]);
     }
 
+    /// Shows a field with "…" in place of the number, while the selected
+    /// objects do not share it, or the number again. A number typed there
+    /// is a new value of the row, also when it is the one it had.
+    pub fn set_different(&self, differs: bool) {
+        if !differs && self.different.get().is_none() {
+            return;
+        }
+        let entry = self.different.get_or_init(|| {
+            let entry = gtk::Entry::builder()
+                .placeholder_text("…")
+                .tooltip_text(tr("Different Values"))
+                .width_chars(6)
+                .max_width_chars(6)
+                .xalign(1.0)
+                .input_purpose(gtk::InputPurpose::Number)
+                .valign(gtk::Align::Center)
+                .build();
+            let title = gtk::accessible::Property::Label(&self.line.title.text());
+            entry.update_property(&[title]);
+            let spin = self.spin.downgrade();
+            crate::rows::connect_number(&entry, move |value| {
+                let Some(spin) = spin.upgrade() else { return };
+                let (min, max) = spin.range();
+                let value = value.clamp(min, max);
+                if (spin.value() - value).abs() < 1e-6 {
+                    spin.notify("value");
+                } else {
+                    spin.set_value(value);
+                }
+            });
+            entry
+        });
+        // What was typed for the objects selected before is not for these.
+        entry.set_text("");
+        show_instead(&self.line, &self.spin, entry, differs);
+    }
+
+    /// Types in the field of different values.
+    #[cfg(test)]
+    pub fn type_different(&self, text: &str) {
+        let entry = self.different.get().filter(|e| e.get_visible()).unwrap();
+        entry.set_text(text);
+        entry.emit_activate();
+    }
+
     /// The spin button.
     pub fn spin(&self) -> &gtk::SpinButton {
         &self.spin
@@ -497,6 +597,7 @@ impl Deref for SpinRow {
 pub struct SwitchRow {
     line: Line,
     switch: gtk::Switch,
+    different: Rc<OnceCell<gtk::DropDown>>,
 }
 
 row_methods!(SwitchRow);
@@ -516,7 +617,11 @@ impl SwitchRow {
         switch.update_relation(&[gtk::accessible::Relation::LabelledBy(&[line
             .title
             .upcast_ref()])]);
-        Self { line, switch }
+        Self {
+            line,
+            switch,
+            different: Rc::default(),
+        }
     }
 
     /// A builder of a row.
@@ -530,6 +635,37 @@ impl SwitchRow {
         self.line
             .root
             .set_tooltip_markup((!subtitle.is_empty()).then_some(subtitle));
+    }
+
+    /// Shows Different Values, On and Off in place of the switch, while the
+    /// selected objects do not share it, or the switch again.
+    pub fn set_different(&self, differs: bool) {
+        if !differs && self.different.get().is_none() {
+            return;
+        }
+        let list = self.different.get_or_init(|| {
+            let switch = self.switch.downgrade();
+            let names = gtk::StringList::new(&[&tr("On"), &tr("Off")]);
+            different_list(&self.line, &names, move |value| {
+                let Some(switch) = switch.upgrade() else {
+                    return;
+                };
+                let on = value == 0;
+                if switch.is_active() == on {
+                    switch.notify("active");
+                } else {
+                    switch.set_active(on);
+                }
+            })
+        });
+        show_instead(&self.line, &self.switch, list, differs);
+    }
+
+    /// Chooses in the list of different values, by its place.
+    #[cfg(test)]
+    pub fn choose_different(&self, place: u32) {
+        let list = self.different.get().filter(|l| l.get_visible()).unwrap();
+        list.set_selected(place);
     }
 }
 
@@ -605,6 +741,7 @@ impl SwitchRowBuilder {
 pub struct ComboRow {
     line: Line,
     dropdown: gtk::DropDown,
+    different: Rc<OnceCell<gtk::DropDown>>,
 }
 
 row_methods!(ComboRow);
@@ -627,7 +764,11 @@ impl ComboRow {
         dropdown.update_relation(&[gtk::accessible::Relation::LabelledBy(&[line
             .title
             .upcast_ref()])]);
-        Self { line, dropdown }
+        Self {
+            line,
+            dropdown,
+            different: Rc::default(),
+        }
     }
 
     /// A builder of a row.
@@ -641,6 +782,38 @@ impl ComboRow {
         self.line
             .root
             .set_tooltip_markup((!subtitle.is_empty()).then_some(subtitle));
+    }
+
+    /// Shows Different Values before the choices of the list, while the
+    /// selected objects do not share the choice, or the list again.
+    pub fn set_different(&self, differs: bool) {
+        if !differs && self.different.get().is_none() {
+            return;
+        }
+        let Some(names) = self.dropdown.model() else {
+            return;
+        };
+        let list = self.different.get_or_init(|| {
+            let dropdown = self.dropdown.downgrade();
+            different_list(&self.line, &names, move |value| {
+                let Some(dropdown) = dropdown.upgrade() else {
+                    return;
+                };
+                if dropdown.selected() == value {
+                    dropdown.notify("selected");
+                } else {
+                    dropdown.set_selected(value);
+                }
+            })
+        });
+        show_instead(&self.line, &self.dropdown, list, differs);
+    }
+
+    /// Chooses in the list of different values, by its place.
+    #[cfg(test)]
+    pub fn choose_different(&self, place: u32) {
+        let list = self.different.get().filter(|l| l.get_visible()).unwrap();
+        list.set_selected(place);
     }
 }
 

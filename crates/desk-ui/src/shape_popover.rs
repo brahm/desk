@@ -102,6 +102,7 @@ impl ShapePopover {
             .placeholder_text(tr("Search Shapes"))
             .build();
         crate::formatting::labelled(&search, &tr("Search Shapes"));
+        crate::formatting::escape_closes(&search);
         let buttons = gtk::Box::builder().spacing(3).build();
         let categories: Vec<_> = Category::ALL
             .into_iter()

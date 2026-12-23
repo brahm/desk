@@ -159,24 +159,35 @@ impl NumberRow {
             }
         });
         let weak = Rc::downgrade(self);
-        let typed = move || {
+        connect_number(&self.entry, move |value| {
             let Some(this) = weak.upgrade() else { return };
-            let Some(value) = number(&this.entry.text()) else {
-                this.entry.set_text("");
-                return;
-            };
             let range = this.spin.adjustment();
-            // Taken once: Return and leaving the field both end the typing.
-            this.entry.set_text("");
             f(value.clamp(range.lower(), range.upper()));
-        };
-        let typed = Rc::new(typed);
-        let done = typed.clone();
-        self.entry.connect_activate(move |_| done());
-        let focus = gtk::EventControllerFocus::new();
-        focus.connect_leave(move |_| typed());
-        self.entry.add_controller(focus);
+        });
     }
+}
+
+/// Calls `f` with each number typed in a field that stands for different
+/// values, and empties the field.
+pub fn connect_number(entry: &gtk::Entry, f: impl Fn(f64) + 'static) {
+    let typed = Rc::new(move |entry: &gtk::Entry| {
+        let value = number(&entry.text());
+        // Taken once: Return and leaving the field both end the typing.
+        entry.set_text("");
+        if let Some(value) = value {
+            f(value);
+        }
+    });
+    let done = typed.clone();
+    entry.connect_activate(move |entry| done(entry));
+    let focus = gtk::EventControllerFocus::new();
+    let field = entry.downgrade();
+    focus.connect_leave(move |_| {
+        if let Some(entry) = field.upgrade() {
+            typed(&entry);
+        }
+    });
+    entry.add_controller(focus);
 }
 
 /// The number that a field holds, with a comma or a point for its decimals.

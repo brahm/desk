@@ -427,10 +427,12 @@ impl Inspector {
         contexts.insert(Context::Group, vec![arrange()]);
         contexts.insert(Context::Line, vec![style(), arrange()]);
         contexts.insert(Context::Connection, vec![style(), arrange()]);
-        // Without the styles of one kind, for objects of different kinds.
         contexts.insert(
             Context::Pictured,
-            vec![Tab::new("style", n_("Style"), &[graphic]), arrange()],
+            vec![
+                Tab::new("style", n_("Style"), &[styles, graphic]),
+                arrange(),
+            ],
         );
         contexts.insert(Context::Mixed, vec![arrange()]);
         contexts.insert(Context::Sheet, vec![Tab::new("sheet", n_("Sheet"), &[])]);
@@ -1068,6 +1070,22 @@ fn link_popover(groups: &[&compact::Group]) -> gtk::Popover {
 /// Names a button that shows only an icon, for screen readers.
 pub fn labelled(widget: &impl IsA<gtk::Accessible>, label: &str) {
     widget.update_property(&[gtk::accessible::Property::Label(label)]);
+}
+
+/// Closes the popover or the dialog that a search field is in on Escape,
+/// which the field takes for itself.
+pub fn escape_closes(search: &gtk::SearchEntry) {
+    search.connect_stop_search(|search| {
+        let ancestor = |kind| search.ancestor(kind);
+        if let Some(popover) = ancestor(gtk::Popover::static_type()).and_downcast::<gtk::Popover>()
+        {
+            popover.popdown();
+        } else if let Some(dialog) =
+            ancestor(adw::Dialog::static_type()).and_downcast::<adw::Dialog>()
+        {
+            dialog.close();
+        }
+    });
 }
 
 /// The item that a drag of this app names as `prefix` and its number,

@@ -19,10 +19,11 @@ use adw::prelude::*;
 use desk_model::ObjectStyle;
 use gtk::gio;
 
-use crate::compact;
+use crate::compact::{self, Row};
 use crate::editing::ObjectStylesInfo;
 use crate::formatting::labelled;
 use crate::i18n::{n_, tr};
+use crate::inspector::Context;
 
 /// The names of the styles of the library, translated where Desk made
 /// them; a name the user gave stays as it is.
@@ -238,6 +239,9 @@ fn preview(style: &ObjectStyle) -> gtk::ToggleButton {
 pub struct StylesGroup {
     group: compact::Group,
     name: compact::ActionRow,
+    more: gtk::MenuButton,
+    /// In place of the styles while the objects are of several kinds.
+    none: gtk::Label,
     picker: Rc<StylePicker>,
 }
 
@@ -253,6 +257,15 @@ impl StylesGroup {
             .build();
         labelled(&more, &tr("Style Commands"));
         let name = compact::ActionRow::new();
+        // The longest names keep to one line.
+        if let Some(label) = name.title_label() {
+            label.set_max_width_chars(24);
+        }
+        let none = gtk::Label::builder()
+            .label(tr("No styles"))
+            .css_classes(["dimmed"])
+            .build();
+        name.add_suffix(&none);
         name.add_suffix(&more);
         let group = compact::Group::builder().title(tr("Object Styles")).build();
         group.add(&name);
@@ -260,6 +273,8 @@ impl StylesGroup {
         Rc::new(Self {
             group,
             name,
+            more,
+            none,
             picker,
         })
     }
@@ -273,7 +288,19 @@ impl StylesGroup {
     pub fn show(&self, info: Option<&crate::editing::ObjectInfo>) {
         let styles = info.map(|i| &i.styles).filter(|s| !s.styles.is_empty());
         self.group.set_visible(styles.is_some());
-        let Some(styles) = styles else { return };
+        let (Some(info), Some(styles)) = (info, styles) else {
+            return;
+        };
+        self.group.set_sensitive(!info.all_locked);
+        // Styles are of one kind of object (PS-3192).
+        let alike = Context::of_different(info.objects.iter()).is_none();
+        self.picker.widget().set_visible(alike);
+        self.more.set_visible(alike);
+        self.none.set_visible(!alike);
+        if !alike {
+            self.name.set_title(&tr("Multiple Object Types"));
+            return;
+        }
         self.picker.show(styles);
         let current = styles
             .current
@@ -284,11 +311,10 @@ impl StylesGroup {
                 format!("{} ({})", style_name(&style.name), tr("default"))
             }
             Some(style) => style_name(&style.name),
+            None if styles.different => tr("Different Values"),
             None => tr("No style"),
         };
         self.name.set_title(&gtk::glib::markup_escape_text(&name));
-        self.group
-            .set_sensitive(info.is_some_and(|i| !i.object.locked));
     }
 }
 
