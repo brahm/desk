@@ -4350,6 +4350,50 @@ paragraph, and objects on a second page.
 
 ### 2026-12-23
 
+#### Draw curves with the pen and go on from an open shape (#550)
+
+##### What this changes
+
+The pen draws curves as iWork 16.0 does, in Desk Writer, Desk Tables and Desk Slides.
+
+- A drag of the pen makes a smooth point, whose curve follows the points beside it.
+- Curves Default to Bézier, which the Preferences showed off, now works. With it on, a drag makes a Bézier point whose handle follows the pointer. It decides as well what the small point in the middle of a line adds and what a double click makes of a corner.
+- With an open shape selected, the pen shows its ends and goes on from the one clicked, in the same shape.
+- Draw with Pen has Ctrl+Shift+Alt+P. The key pressed again keeps what is drawn and starts another shape.
+- The frame of a drawn shape goes around its line and not around the handles.
+
+This is the eleventh pull request of part 5 of C2.
+
+##### Inventory rows and decisions
+
+- W113, T161 and S102 have new tests. Nine rows of the surveys of Pages, Numbers and Keynote have a new verdict.
+- `docs/specs/B-124-shapes-and-lines.md` gains AC-37 to AC-40.
+- B-238 is done.
+
+##### Decisions assumed
+
+- D-129: what a drag of the pen makes with the setting off and on, how the pen goes on from an open shape, and the key. The Mac was off, so B-283 reads what Pages 16.0 does in each.
+
+##### How it was tested
+
+- Tests draw with the pen over a document: a smooth point, a Bézier point, Delete, closing, going on from each end, and undo.
+- `tests/ui/settings.py` finds the setting on, and `tests/ui/writer.py` starts the pen with its key and reads the saved file.
+- The pen was used with the mouse in Desk Writer, and each step was captured.
+- The unit tests of the shared interface, clippy, the documentation and the checks of the kit pass here. The CI runs the others.
+
+##### Risk of merging
+
+Low. A drag of the pen made a point with handles before, and makes a smooth point now unless the setting is on.
+
+##### Left undone
+
+- The controls of the balloon (B-114) are the next pull request of part 5, in C2.
+- What Pages does with the pen, where D-129 chose, is in B-283, in C2. It needs the Mac.
+
+##### Records updated
+
+`docs/decisions.md`, the two specifications, the backlog, the table of keys, the manual, the three surveys, and the records of the pull request before.
+
 #### Edit the points of several shapes and parts (#549)
 
 ##### What this changes
