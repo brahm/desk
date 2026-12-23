@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Say the name of the file of an image, a movie, a sound and a 3D object (#555)
 * Adjust an image in the window that the mockup draws (#554)
 * Change the mask of an image on the page (#553)
 * Say which values the selected objects do not share (#552)
