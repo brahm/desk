@@ -5527,7 +5527,9 @@ fn fixed_guides(guides: &[String]) -> Vec<desk_model::FixedGuide> {
             };
             let at = length(odf::Length::parse(words.next()?)?);
             let page = match words.next() {
-                Some(page) => Some(page.parse::<u32>().ok()?.checked_sub(1)?),
+                // A number no document reaches is left out: guides are
+                // counted on when a page or a sheet comes in before them.
+                Some(page) => Some(u32::from(page.parse::<u16>().ok()?.checked_sub(1)?)),
                 None => None,
             };
             Some(desk_model::FixedGuide { page, vertical, at })

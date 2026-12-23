@@ -44,7 +44,7 @@ mod access_keys;
 pub(crate) mod command_search;
 mod format_actions;
 mod header;
-pub use header::line_menu;
+pub use header::{guides_menu, line_menu};
 mod insert_actions;
 pub(crate) use header::{author_color_name, clear_recent_action, markup_menu, tab_menu};
 mod objects;
@@ -792,14 +792,13 @@ impl DocumentWindow {
         pages.attach(&ruler_corner, 0, 0, 1, 1);
         pages.attach(ruler.widget(), 1, 0, 1, 1);
         pages.attach(vertical_ruler.widget(), 0, 1, 1, 1);
-        if area.is_none() {
-            pages.attach(view.widget(), 1, 1, 1, 1);
-        }
+        pages.attach(view.widget(), 1, 1, 1, 1);
         // Desk Slides has the light table in the place of the slide
         // (KINT-09).
         let slides = presents.then(|| slides::Slides::new(editor_of()));
         let toasts = adw::ToastOverlay::new();
         if let Some(area) = &area {
+            area.place_view(pages.upcast_ref());
             toasts.set_child(Some(&area.widget()));
         } else if let Some(slides) = &slides {
             toasts.set_child(Some(&pages));
@@ -1771,6 +1770,10 @@ impl DocumentWindow {
         // A page layout document opens with its thumbnails and both
         // rulers, as in Pages (INT-03).
         let presentation = self.editor().is_some_and(|e| e.is_presentation());
+        if self.editor().is_some_and(|e| e.is_spreadsheet()) {
+            self.actions
+                .change_action_state("ruler", &false.to_variant());
+        }
         if presentation {
             // A slide fills the window, as in Keynote, without rulers.
             self.view.set_fit(Some(geometry::Fit::Page));
@@ -1823,10 +1826,10 @@ impl DocumentWindow {
         if let Some(fonts) = self.fonts.visible() {
             fonts.show(&format.character, &format.paragraph);
         }
-        let setup = editor.page_setup();
-        self.ruler.show(setup, format.layout, &format.paragraph);
-        self.vertical_ruler
-            .show(setup, format.layout, &format.paragraph);
+        let (setup, text) = editor.ruler();
+        for ruler in [&self.ruler, &self.vertical_ruler] {
+            ruler.show(setup, format.layout, &format.paragraph, text);
+        }
         let character = &format.character;
         for (name, on) in [
             ("bold", character.weight.is_bold()),

@@ -4350,6 +4350,50 @@ paragraph, and objects on a second page.
 
 ### 2026-12-23
 
+#### Snap what is resized, to sizes and spaces too (#538)
+
+An object snaps while a handle resizes it, not only while it moves, and to two more things, in Desk Writer, Desk Tables and Desk Slides.
+
+- The side dragged snaps to the edges and the fixed guides, its middle to the middles, and the end of a line to both. The switches of the preferences for a move decide here too.
+- An object resized snaps to the width or the height of another. A line with a stroke at each end shows the size at each object that has it.
+- An object moved snaps to where the spaces beside it are equal, or the same as one between two others. The same line shows each equal space.
+- Show Guides for Relative Sizing and Show Guides for Relative Spacing work in the preferences, and start on.
+- Ctrl pressed after the drag starts turns all of these off, as for a move.
+- An object inside a group snaps to the others of the group.
+- Fixed: a move that Shift keeps to one direction showed guides across it that it did not meet.
+
+This is the fifth pull request of part 4 of C2.
+
+##### Inventory rows and decisions
+
+- B-238 keeps only Curves Default to Bézier, and B-139 loses a row. Two rows of the survey of Numbers and five of Keynote have their verdict.
+- The specification `docs/specs/B-124-arrange.md` gains AC-27 to AC-30.
+
+##### Decisions assumed
+
+- D-118: which objects count for the sizes and the spaces, how their lines look, and that an alignment wins a tie. iWork was not seen drawing these guides yet, so B-280 has the reading, in C2.
+
+##### How it was tested
+
+- Tests of the snapping cover each side, a corner with its proportions kept, a resize about the middle, a turned object, the end of a line, the sizes, the spaces and the switches.
+- A test of the window drags a handle, reads the lines, holds Ctrl, and does it again inside a group.
+- `tests/ui/settings.py` finds the two switches working.
+- The lines were captured on a slide while an object was moved and resized.
+- The unit tests of the apps, the interface tests but those of `writer.py`, clippy, the documentation and the checks of the kit pass here. The CI runs all of them.
+
+##### Risk of merging
+
+Low. A drag has more places to snap to, and each kind can be turned off in the preferences.
+
+##### Left undone
+
+- How iWork 16.0 draws these guides is read when the Mac is on (B-280, phase C2).
+- The rulers and guides of Desk Tables are the next pull request of part 4.
+
+##### Records updated
+
+`docs/decisions.md`, the specification, the backlog, the surveys of the three apps, the phase plan, and the records of the pull request before.
+
 #### Give the guides their menu, and one to page templates (#537)
 
 The guides fixed on the pages get the Guides menu of View, as iWork 16.0 has it and the approved mockup draws it, in Desk Writer and Desk Slides.

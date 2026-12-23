@@ -13,6 +13,7 @@ and types with xdotool.
 """
 
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -667,6 +668,52 @@ FOREIGN_ODS = {
 }
 
 
+def rulers_and_guides(app, budget):
+    """The rulers of a sheet show with Ctrl+R, a drag from one leaves a
+    guide on the sheet, and View > Guides takes it off (T171)."""
+    check("a spreadsheet opens without rulers", showing_named(app, "Ruler") is None)
+    check("Clear All Guides is off on a sheet with no guide", not enabled("clear-guides"))
+    press("ctrl+r")
+    ruler = wait_for("the ruler", lambda: showing_named(app, "Ruler"))
+    check("Ctrl+R shows both rulers", showing_named(app, "Vertical Ruler"))
+    geometry = subprocess.run(
+        ["xdotool", "search", "--name", "Budget", "getwindowgeometry", "--shell"],
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout
+    window = dict(line.split("=", 1) for line in geometry.split() if "=" in line)
+    box = Atspi.Component.get_extents(ruler, Atspi.CoordType.WINDOW)
+    x = int(window["X"]) + box.x + box.width // 3
+    y = int(window["Y"]) + box.y + box.height // 2
+    subprocess.run(["xdotool", "mousemove", "--sync", str(x), str(y), "mousedown", "1"], check=True)
+    for step in range(1, 11):
+        subprocess.run(["xdotool", "mousemove", "--sync", str(x), str(y + step * 12)], check=True)
+        time.sleep(0.05)
+    subprocess.run(["xdotool", "mouseup", "1"], check=True)
+
+    def saved_guides():
+        try:
+            with zipfile.ZipFile(budget) as package:
+                settings = package.read("settings.xml").decode()
+        except (zipfile.BadZipFile, KeyError, OSError):
+            return None
+        found = re.search(r'config:name="Guides"[^>]*>([^<]*)<', settings)
+        return found.group(1) if found else ""
+
+    wait_for("Clear All Guides on", lambda: enabled("clear-guides"))
+    press("ctrl+s")
+    wait_for("the guide in the file", lambda: (saved_guides() or "").startswith("h "))
+    check("a drag from the ruler leaves a guide on the sheet, saved with it (T171, AC-31)", True)
+    activate("clear-guides")
+    wait_for("Clear All Guides off", lambda: not enabled("clear-guides"))
+    press("ctrl+s")
+    wait_for("the file with no guide", lambda: saved_guides() == "")
+    press("ctrl+r")
+    wait_for("the rulers to hide", lambda: showing_named(app, "Ruler") is None)
+    check("Clear All Guides takes it away, and Ctrl+R hides the rulers (T171)", True)
+
+
 def opens_and_saves():
     """Opens a spreadsheet of another program, changes it, and saves it as
     a spreadsheet of Desk (SF-13 AC-9)."""
@@ -714,6 +761,7 @@ def opens_and_saves():
             activate("next-sheet")
             time.sleep(0.4)
         check("a change saves itself while the sheets are looked at (DOC-11, SF-13 AC-9)", saved(3))
+        rulers_and_guides(app, budget)
         activate("set-password")
         wait_for("the question of the password", lambda: showing_named(app, "Cancel"))
         type_text("azul")

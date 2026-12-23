@@ -171,7 +171,7 @@ T167	3.10 Objects: images, shapes, media	Fill	Different	15.4	D-001	In	Started	th
 T168	3.10 Objects: images, shapes, media	Object caption and title	Only 15	15.4	D-001	In	Missing	the window changes (D-008)	C2	Object caption and title
 T169	3.10 Objects: images, shapes, media	Object styles	Only 15	15.4	D-001	In	Started	the window changes (D-008)	C2	Object styles of Writer
 T170	3.10 Objects: images, shapes, media	Objects inside boxes and shapes	Only 15	15.4	D-001	In	Missing	the window changes (D-008)	C2	Objects inside boxes
-T171	3.10 Objects: images, shapes, media	Exact position, align, distribute, guides	Equal	Equal in both	-	In	Started	the window changes (D-008)	C2	Align and guides of Writer
+T171	3.10 Objects: images, shapes, media	Exact position, align, distribute, guides	Equal	Equal in both	-	In	Started	the window changes (D-008)	C2	Align, rulers and guides of Writer; a guide belongs to its sheet
 T172	3.10 Objects: images, shapes, media	Layers, group, lock, rotate, flip	Equal	Equal in both	-	In	Started	the window changes (D-008)	C2	Layers and groups of Writer
 T173	3.11 Review and search	Find and replace	Different	15.4, plus what the '09 did	D-001, D-003	In	Started	the target changed; the window changes (D-008)	C3	Search bar of Writer; searching in formulas is missing
 T174	3.11 Review and search	Comments	Different	15.4	D-001	In	Missing	the window changes (D-008)	C3	Comments (phase 8)

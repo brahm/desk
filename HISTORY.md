@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Snap what is resized, to sizes and spaces too (#538)
 * Give the guides their menu, and one to page templates (#537)
 * Select and change an object inside a group (#536)
 * Objects take the keys and the drags of iWork (#535)

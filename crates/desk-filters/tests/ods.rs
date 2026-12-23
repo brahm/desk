@@ -137,6 +137,31 @@ fn sf13_ac1_a_spreadsheet_comes_back_as_it_was_saved() {
     );
 }
 
+/// The guides of the sheets are saved with them (T171).
+#[test]
+fn t171_the_guides_of_a_sheet_come_back() {
+    let mut editor = Editor::new(spreadsheet());
+    let guide = |page, vertical, at| desk_model::FixedGuide {
+        page: Some(page),
+        vertical,
+        at: desk_model::Length::from_pt(at),
+    };
+    let guides = vec![guide(0, true, 90.0), guide(1, false, 45.0)];
+    // One on a sheet that no document has is left out.
+    let mut written = guides.clone();
+    written.push(guide(u32::MAX - 1, true, 10.0));
+    editor
+        .edit("Guides", |edit| edit.set_guides(written))
+        .unwrap();
+    let bytes = write_ods_with_thumbnail(editor.document(), None).unwrap();
+    let read = read_ods(&bytes, "Sheet", "Table").unwrap();
+    let mut back = read.text_settings().guides.clone();
+    back.sort();
+    let mut sorted = guides;
+    sorted.sort();
+    assert_eq!(back, sorted);
+}
+
 /// A spreadsheet whose first table, which it names, has all that an
 /// object has: a title and a caption, a lock, a link, a shape in a cell
 /// and a line that joins it to a shape.

@@ -1386,7 +1386,7 @@ impl crate::Document {
             .collect();
         let guides = (0..count)
             .filter(|p| pages.contains(p))
-            .map(|p| self.guides_on(p).collect())
+            .map(|p| self.guides_of(p).collect())
             .collect();
         LayoutPagesClip {
             pages: copied,

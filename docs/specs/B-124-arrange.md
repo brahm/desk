@@ -138,6 +138,22 @@ its switch in the preferences:
 - AC-30. An object inside a group snaps to the others of the group, not to
   the group.
 
+The rulers of a sheet, of a slide and of a page layout document (INT-17,
+T171, S045):
+
+- AC-31. In Desk Tables, View > Ruler and Ctrl+R show the rulers over and
+  beside the sheet, which opens without them. They count from the top left
+  corner of the sheet and go as far as what is on it. A drag out of a
+  ruler leaves a guide on the sheet, saved with the document, and View >
+  Guides hides the guides and clears those of the sheet. The guides of a
+  sheet go with it when it is moved, are on its copy when it is
+  duplicated, and go when it is deleted.
+- AC-32. The horizontal ruler marks the indents and the stops of the text
+  being edited where that text is: the text of a box or a shape starts at
+  its own left edge on the ruler. With no text being edited on a sheet, a
+  slide or a page of a page layout document, and in a box that is turned,
+  it marks none, and a click on it makes no stop.
+
 What the object moves with and the pin of its anchor have their criteria
 added here before each is built.
 

@@ -92,6 +92,8 @@ pub(crate) struct SheetsArea {
     pages: Vec<(&'static str, &'static str, String, f64, gtk::Widget)>,
     /// The sheets, of which it shows one.
     view: DocumentView,
+    /// The view of the sheet, under the zoom that floats over it.
+    sheet_overlay: gtk::Overlay,
     /// The document, its selection and its history, once the window has
     /// one (B-167, B-170).
     editor: RefCell<Option<TextEditor>>,
@@ -184,10 +186,7 @@ impl SheetsArea {
             })
         };
         // The zoom floats over the sheet (NINT-04).
-        let sheet_overlay = gtk::Overlay::builder()
-            .child(view.widget())
-            .vexpand(true)
-            .build();
+        let sheet_overlay = gtk::Overlay::builder().vexpand(true).build();
         sheet_overlay.add_overlay(&bottom.zoom_pill);
         let root = gtk::Box::builder()
             .orientation(gtk::Orientation::Vertical)
@@ -202,6 +201,7 @@ impl SheetsArea {
             pages,
             editor: RefCell::new(None),
             view,
+            sheet_overlay,
             sidebar,
             items_section,
             menu_target: Cell::new(None),
@@ -765,6 +765,10 @@ impl AppArea for SheetsArea {
 
     fn view(&self) -> DocumentView {
         self.view.clone()
+    }
+
+    fn place_view(&self, view: &gtk::Widget) {
+        self.sheet_overlay.set_child(Some(view));
     }
 
     fn sidebar_pages(&self) -> Vec<SidebarPage> {

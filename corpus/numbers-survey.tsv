@@ -274,9 +274,9 @@ NS-0240	View	Inspector > Format	-	In	NINT-09 T005	mapped	B1	Inspector > Format	s
 NS-0241	View	Inspector > Organize	-	In	NINT-09 T005 T009	mapped	B1 T3	Inspector > Data	moved	screen	B-138	Sort, Filter and Categories are tabs of Data, inactive until phase T3
 NS-0242	View	Inspector > Show Next Inspector Tab, Show Previous Inspector Tab	Ctrl-`, Ctrl-Shift-`	In	NINT-09 NGNM-11 T005	mapped	B1	Ctrl+` or Ctrl+Alt+Page Down, and with Shift or Page Up the one before	same	test	-	-
 NS-0243	View	Inspector > Hide Inspector	Option-Cmd-I	In	NINT-09 T005	mapped	B1	The Inspector button (Ctrl+Alt+I)	same	test	-	-
-NS-0244	View	Show Rulers	Cmd-R	In	NXVI-79 T171	added	C2	-	planned	rule	-	-
-NS-0245	View	Guides > Show Guides / Hide Guides	-	In	NOBJ-12 T171	mapped	C2	-	planned	rule	-	-
-NS-0246	View	Guides > Clear All Guides on Sheet	-	In	NOBJ-12 T171	mapped	C2	-	planned	rule	-	-
+NS-0244	View	Show Rulers	Cmd-R	In	NXVI-79 T171	added	C2	View > Ruler (Ctrl+R)	same	test	-	B-124 AC-31
+NS-0245	View	Guides > Show Guides / Hide Guides	-	In	NOBJ-12 T171	mapped	C2	View > Guides > Show Guides, with a check mark while they show	same	test	-	B-124 AC-31
+NS-0246	View	Guides > Clear All Guides on Sheet	-	In	NOBJ-12 T171	mapped	C2	View > Guides > Clear All Guides	same	test	-	B-124 AC-31
 NS-0247	View	Comments > Show Comments / Hide Comments	-	In	NCEL-11 T174	mapped	C3	-	planned	rule	-	-
 NS-0248	View	Comments > Show Next Comment, Show Previous Comment	Option-Cmd-K, Option-Shift-Cmd-K	In	NCEL-11 T174	mapped	C3	-	planned	rule	-	-
 NS-0249	View	Comments > Author Color > ten colours	-	In	NXVI-29 T175	added	C3	-	planned	rule	-	-
@@ -703,13 +703,13 @@ NS-0647	Settings: General	Touch ID: Use Touch ID to open spreadsheets with a pas
 NS-0648	Settings: General	Author: the name used in comments	-	In	NXVI-29 T175	added	C3	Preferences > Comments and Changes > Author	same	presence	B-144	-
 NS-0649	Settings: General	Text Size of comments: 12, 13, 14, 15, 16, 18, 22, 24, 28 points	-	In	NCEL-11 T174	mapped	C3	Preferences > General > Comments and Changes > Text Size	same	test	-	The shared Preferences, as in Desk Writer (D-083)
 NS-0650	Settings: General	External agents (MCP): Allow external assistants to connect, Copy URL, Show Connections	-	In	NXVI-81 T197	added	X1	-	planned	rule	-	The section shows to subscribers of the Apple Creator Studio alone: this Mac does not show it, and the rows of the guide describe it
-NS-0651	Settings: Rulers	Ruler Units: Points, Inches, Centimeters	-	In	NXVI-79 T171	added	C2	Preferences > Rulers > Ruler Units	same	test	-	The units show in the words of a drag. Desk Tables draws no ruler yet
+NS-0651	Settings: Rulers	Ruler Units: Points, Inches, Centimeters	-	In	NXVI-79 T171	added	C2	Preferences > Rulers > Ruler Units	same	test	-	The units show in the rulers and in the words of a drag
 NS-0652	Settings: Rulers	Show size and position when moving objects	-	In	NOBJ-12 T171	mapped	C2	Preferences > Objects > Show Size and Position When Moving Objects	same	test	-	-
 NS-0653	Settings: Rulers	Alignment Guides: the colour	-	In	NOBJ-12 T171	mapped	C2	Preferences > Objects > Alignment Guides Color	same	test	-	-
 NS-0654	Settings: Rulers	Show guides at object center; Show guides at object edges	-	In	NOBJ-12 T171	mapped	C2	Preferences > Objects > Show Guides at Object Center, Show Guides at Object Edges	same	test	-	-
 NS-0655	Settings: Rulers	Show guides for relative sizing; Show guides for relative spacing	-	In	NOBJ-12 T171	mapped	C2	Preferences > Rulers > Show Guides for Relative Sizing, Show Guides for Relative Spacing	same	test	B-280	B-124 AC-28 and AC-29; how Numbers draws the lines is to be read (D-118)
 NS-0656	Settings: Rulers	Use haptic feedback when snapping to guides	-	NA	-	-	-	-	n/a	rule	-	The trackpad of Apple (D-005)
-NS-0657	Settings: Rulers	Preferences of Desk with no match in Numbers: Show Units as Percentage, Place Origin at Center, Show Vertical Ruler	-	In	NGNM-10 T018	mapped	B1	Preferences > Rulers	differs	screen	B-136	They are of the text ruler of Desk Writer and do nothing in Desk Tables: the dialog is shared
+NS-0657	Settings: Rulers	Preferences of Desk with no match in Numbers: Show Units as Percentage, Place Origin at Center, Show Vertical Ruler	-	In	NGNM-10 T018	mapped	B1	Preferences > Rulers	same	test	-	Show Units as Percentage and Place Origin at Center of Ruler work on the rulers of a sheet (D-119), as in Keynote. Show Vertical Ruler is in Desk Writer alone
 NS-0658	Settings: Auto-Correction	Spelling: Correct spelling automatically	-	In	NOBJ-07 T177	mapped	C3	Preferences > Auto-Correction > Use Spelling Suggestion	same	presence	B-144	-
 NS-0659	Settings: Auto-Correction	Spelling: Capitalize words automatically	-	In	NOBJ-07 T177	mapped	C3	Preferences > Auto-Correction > Fix Capitalization	same	presence	B-144	-
 NS-0660	Settings: Auto-Correction	Spelling: Ignored Words…, a sheet with the list of words, + and −	-	In	NOBJ-07 T177	mapped	C3	Preferences > Auto-Correction > Ignored Words, on a subpage with Add a Word and Remove	same	test	-	The shared Preferences, as in Desk Writer
@@ -1421,7 +1421,7 @@ NS-1347	Guide: objects	Animate, share, or save drawings	-	NA	T164	-	-	-	n/a	rule
 NS-1348	Guide: objects	Add video and audio; Edit video and audio	-	In	NOBJ-11 T165	mapped	C2	-	planned	rule	-	-
 NS-1349	Guide: objects	Record audio	-	In	NXVI-71 T165	added	C2	-	planned	rule	-	-
 NS-1350	Guide: objects	Set movie and image formats	-	In	NOBJ-11 T165	mapped	C2	-	planned	rule	-	-
-NS-1351	Guide: objects	Use rulers	-	In	NXVI-79 T171	added	C2	-	planned	rule	-	-
+NS-1351	Guide: objects	Use rulers	-	In	NXVI-79 T171	added	C2	The rulers over and beside the sheet	same	test	-	B-124 AC-31 and AC-32
 NS-1352	Guide: objects	Position and align objects; Use alignment guides; Resize, rotate, and flip objects	-	In	NOBJ-12 T171 T172	mapped	C2	-	planned	rule	-	-
 NS-1353	Guide: objects	Place objects inside a text box or shape	-	In	NXVI-78 T170	added	C2	-	planned	rule	-	-
 NS-1354	Guide: objects	Layer, group, and lock objects	-	In	NOBJ-12 T172	mapped	C2	-	planned	rule	-	-
@@ -1480,7 +1480,7 @@ NS-1406	Keys: General	Zoom out	Shift-Cmd-<	In	NINT-04 T014	mapped	B1	Ctrl+−	sa
 NS-1407	Keys: General	Show the Settings window	Cmd-,	In	NGNM-10 NGNM-11 T018	mapped	B1	Main Menu > Preferences	differs	screen	B-136	No key in Desk Tables: Ctrl+, opens the Preferences in GNOME and in Desk Writer
 NS-1408	Keys: General	Zoom to selection	Shift-Cmd-0	In	NINT-04 T014	mapped	B1	Ctrl+Shift+0; View > Zoom > Zoom to Selection	same	test	-	-
 NS-1409	Keys: General	Return to actual size	Cmd-0	In	NINT-04 T014	mapped	B1	Ctrl+0	same	test	-	-
-NS-1410	Keys: General	Show the spreadsheet rulers	Cmd-R	In	NXVI-79 T171	added	C2	-	planned	rule	-	-
+NS-1410	Keys: General	Show the spreadsheet rulers	Cmd-R	In	NXVI-79 T171	added	C2	Ctrl+R	same	test	-	B-124 AC-31
 NS-1411	Keys: General	Show the Colors window	Shift-Cmd-C	In	NINT-14 T012	mapped	C3	-	planned	rule	-	-
 NS-1412	Keys: General	Hide or show the toolbar	Option-Cmd-T	In	NINT-07 T002	mapped	B1	-	by decision	rule	-	The header bar always shows (NINT-07)
 NS-1413	Keys: General	Rearrange an item in the toolbar	Cmd-drag	In	NINT-07 T002	mapped	B1	-	by decision	rule	-	The header bar of GNOME is not customized (NINT-07)

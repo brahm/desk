@@ -712,7 +712,7 @@ pub const SHARED: &[Command] = &[
         Panes,
         Nothing,
     )
-    .label(n_("Search _Results")),
+    .label(n_("Searc_h Results")),
     Command::run(
         "win.spelling",
         n_("Spelling and Grammar"),
@@ -1082,7 +1082,7 @@ pub const SHARED: &[Command] = &[
         n_("Show ruler"),
         &["<Control>r"],
         Container,
-        Pages,
+        Nothing,
     )
     .label(n_("_Ruler"))
     .iwork(n_("Show Rulers")),
@@ -1207,11 +1207,9 @@ pub const SHARED: &[Command] = &[
     Command::menu("win.comments", n_("_Comments")).iwork(n_("Show Comments Pane")),
     Command::menu("win.edit-page-templates", n_("Edit Page _Templates")).needs(Pages),
     // View ▸ Guides, as in iWork 16.0 (OBJ-28).
-    Command::menu("win.show-guides", n_("Show _Guides")).needs(Pages),
+    Command::menu("win.show-guides", n_("Show _Guides")),
     Command::menu("win.show-template-guides", n_("Show Page _Template Guides")).needs(Words),
-    Command::menu("win.clear-guides", n_("_Clear All Guides"))
-        .when(When::Guides)
-        .needs(Pages),
+    Command::menu("win.clear-guides", n_("_Clear All Guides")).when(When::Guides),
     Command::menu("win.copy-guides", n_("C_opy Guides"))
         .when(When::Guides)
         .needs(Slides),

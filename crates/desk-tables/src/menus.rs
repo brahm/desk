@@ -22,8 +22,8 @@ pub(crate) fn go_to_sheet() -> gio::Menu {
 }
 
 /// What the View menu adds (NGNM-10): the pages of the sidebar of Desk
-/// Tables, the formula bar and the warnings. The window adds Fullscreen
-/// and the zoom.
+/// Tables, the formula bar, the rulers, the guides and the warnings. The
+/// window adds Fullscreen and the zoom.
 pub(crate) fn view_section() -> gio::Menu {
     let panes = gio::Menu::new();
     panes.append_item(&PROFILE.item("win.sheets"));
@@ -33,6 +33,12 @@ pub(crate) fn view_section() -> gio::Menu {
     panes.append_item(&PROFILE.item("win.formula-list"));
     let bars = gio::Menu::new();
     bars.append_item(&PROFILE.item("win.formula-bar"));
+    // The rulers and the guides of a sheet, as in Numbers 16.0 (T171).
+    bars.append_item(&PROFILE.item("win.ruler"));
+    bars.append_submenu(
+        Some(&tr("Gui_des")),
+        &desk_ui::guides_menu(desk_ui::ContainerKind::Sheets),
+    );
     // Show Warnings, as the View menu of Numbers 16.0 has it (T013).
     bars.append_item(&PROFILE.item("win.warnings"));
     let menu = gio::Menu::new();
@@ -189,7 +195,9 @@ mod tests {
         let actions: Vec<String> = (0..bars.n_items())
             .filter_map(|i| bars.item_attribute_value(i, "action", None)?.get())
             .collect();
-        assert_eq!(actions, ["win.formula-bar", "win.warnings"]);
+        assert_eq!(actions, ["win.formula-bar", "win.ruler", "win.warnings"]);
+        // Guides is a submenu between them, as in Numbers (T171).
+        assert!(bars.item_link(2, "submenu").is_some());
     }
 
     #[test]

@@ -79,8 +79,23 @@ struct State {
     /// The layout at the cursor, whose columns the ruler shows.
     layout: desk_model::Layout,
     format: Option<ParaFormat>,
+    /// Where the text of a box being edited starts on the page, and how
+    /// wide it is, in points; none for the text between the margins.
+    text: Option<(f64, f64)>,
     preferences: Preferences,
     drag: Option<Drag>,
+}
+
+/// The text whose indents and stops the ruler marks.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum RulerText {
+    /// None: no text is edited in a document without a body.
+    None,
+    /// The body, between the margins.
+    Body,
+    /// The text of a box: where it starts on the page and how wide it is,
+    /// in points.
+    Box(f64, f64),
 }
 
 /// A ruler of a window.
@@ -122,6 +137,7 @@ impl Ruler {
                 setup: PageSetup::default(),
                 layout: desk_model::Layout::default(),
                 format: None,
+                text: None,
                 preferences: preferences::get(),
                 drag: None,
             })),
@@ -155,8 +171,14 @@ impl Ruler {
     }
 
     /// Shows the page setup, the columns of the layout and the format of
-    /// the paragraph at the cursor.
-    pub fn show(&self, setup: PageSetup, layout: desk_model::Layout, format: &ParaFormat) {
+    /// the paragraph at the cursor, in the text that the editor measures.
+    pub fn show(
+        &self,
+        setup: PageSetup,
+        layout: desk_model::Layout,
+        format: &ParaFormat,
+        text: RulerText,
+    ) {
         {
             let mut state = self.state.borrow_mut();
             state.setup = setup;
@@ -164,14 +186,45 @@ impl Ruler {
             // The indents and tabs of vertical text run down the page,
             // which the horizontal ruler does not measure: it shows the
             // paper and its margins (W071).
-            state.format = (!setup.turns_text()).then(|| format.clone());
+            state.format = (!setup.turns_text() && text != RulerText::None).then(|| format.clone());
+            state.text = match text {
+                RulerText::Box(start, width) => Some((start, width)),
+                RulerText::None | RulerText::Body => None,
+            };
         }
         self.area.queue_draw();
     }
 
-    /// The page the ruler measures: the page of the cursor.
+    /// The page the ruler measures: the page of the cursor, or the one in
+    /// sight.
     fn page(&self) -> usize {
-        self.view.caret().map_or(0, |c| c.page)
+        let caret = self.view.caret().map(|c| c.page);
+        let shown = self.view.current_page();
+        if self.view.shows_alone() {
+            shown.or(caret)
+        } else {
+            caret.or(shown)
+        }
+        .unwrap_or(0)
+    }
+
+    /// How long the page is along the ruler, in points: a sheet is as large
+    /// as what is on it.
+    fn page_length(&self) -> f64 {
+        let size = self.view.page_size(self.page());
+        let setup = self.state.borrow().setup;
+        let (width, height) = size.unwrap_or((setup.width.to_pt(), setup.height.to_pt()));
+        if self.vertical { height } else { width }
+    }
+
+    /// Where the text that the ruler marks starts, and how wide it is, in
+    /// points from the left edge of the page.
+    fn text(&self) -> (f64, f64) {
+        let state = self.state.borrow();
+        let setup = state.setup;
+        state
+            .text
+            .unwrap_or((setup.margin_left.to_pt(), setup.body_width().to_pt()))
     }
 
     /// Where a distance from the left edge of the page is on the ruler.
@@ -208,12 +261,12 @@ impl Ruler {
                     cr.rectangle(a, 0.0, b - a, across);
                 }
             };
-            let (page_size, start_margin, end_margin) = if ruler.vertical {
-                (setup.height, setup.margin_top, setup.margin_bottom)
+            let (start_margin, end_margin) = if ruler.vertical {
+                (setup.margin_top, setup.margin_bottom)
             } else {
-                (setup.width, setup.margin_left, setup.margin_right)
+                (setup.margin_left, setup.margin_right)
             };
-            let page_size = page_size.to_pt();
+            let page_size = ruler.page_length();
             let (Some(page_start), Some(page_end)) =
                 (ruler.to_pixels(0.0), ruler.to_pixels(page_size))
             else {
@@ -319,7 +372,8 @@ impl Ruler {
             let Some(format) = &state.format else { return };
             let drag = state.drag;
             let accent = (0.21, 0.52, 0.89);
-            let markers = markers(format, text_end - text_start);
+            let (text_start, width) = ruler.text();
+            let markers = markers(format, width);
             for (marker, position) in markers {
                 let (position, faded) = match drag {
                     Some(Drag {
@@ -549,8 +603,7 @@ impl Ruler {
                     // From right to left, the first line starts on the
                     // right, from the right indent (W071).
                     let first = if format.direction.is_rtl() {
-                        let width = ruler.state.borrow().setup.body_width();
-                        width - format.right_indent - position
+                        Length::from_pt(ruler.text().1) - format.right_indent - position
                     } else {
                         position - format.left_indent
                     };
@@ -618,8 +671,7 @@ impl Ruler {
                     return;
                 }
                 (Some(Marker::Right), true) => {
-                    let setup = ruler.state.borrow().setup;
-                    let width = setup.body_width();
+                    let width = Length::from_pt(ruler.text().1);
                     (
                         tr("Indent"),
                         ParaAttrs {
@@ -669,8 +721,7 @@ impl Ruler {
     fn marker_at(&self, x: f64, y: f64, margins_first: bool) -> Option<Marker> {
         let state = self.state.borrow();
         let format = state.format.as_ref()?;
-        let text_start = state.setup.margin_left.to_pt();
-        let width = state.setup.body_width().to_pt();
+        let (text_start, width) = self.text();
         let thickness = f64::from(THICKNESS);
         let band = |marker: Marker| match marker {
             Marker::FirstLine => y < thickness / 3.0,
@@ -686,9 +737,15 @@ impl Ruler {
             let distance = (at - x).abs();
             (distance <= GRAB).then_some(distance)
         };
-        let margin = [(Marker::LeftMargin, 0.0), (Marker::RightMargin, width)]
+        // A box has no margins to drag.
+        let body = state.text.is_none().then(|| {
+            [(Marker::LeftMargin, 0.0), (Marker::RightMargin, width)]
+                .into_iter()
+                .chain(column_edges(&state.setup, &state.layout))
+        });
+        let margin = body
             .into_iter()
-            .chain(column_edges(&state.setup, &state.layout))
+            .flatten()
             .filter_map(|(marker, position)| Some((marker, near(position)?)))
             .min_by(|a, b| a.1.total_cmp(&b.1))
             .map(|(marker, _)| marker);
@@ -711,7 +768,7 @@ impl Ruler {
     /// The distance from the left edge of the text of a point of the
     /// ruler, in points.
     fn position_at(&self, x: f64) -> Option<f64> {
-        let text_start = self.state.borrow().setup.margin_left.to_pt();
+        let (text_start, _) = self.text();
         let zero = self.to_pixels(0.0)?;
         Some((x - zero) / self.view.scale() - text_start)
     }
@@ -721,11 +778,14 @@ impl Ruler {
         let state = self.state.borrow();
         let preferences = state.preferences.clone();
         let setup = state.setup;
-        let width = setup.body_width().to_pt();
+        let body = setup.margin_left.to_pt();
+        let width = self.page_length() - body - setup.margin_right.to_pt();
+        // The ticks count from the margin, wherever the text starts.
+        let zero = body - self.text().0;
         let origin = if preferences.center_origin {
-            width / 2.0
+            zero + width / 2.0
         } else {
-            0.0
+            zero
         };
         let minor = if preferences.percent {
             width / 20.0
