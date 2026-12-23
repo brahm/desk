@@ -136,7 +136,7 @@ impl PointChange {
 }
 
 /// A point of the frame on the page of a placed object.
-fn to_page(placed: &PlacedObject, (lx, ly): (f64, f64)) -> (f64, f64) {
+pub(super) fn to_page(placed: &PlacedObject, (lx, ly): (f64, f64)) -> (f64, f64) {
     let object = &placed.object;
     let (w, h) = (f64::from(placed.width), f64::from(placed.height));
     let (mut dx, mut dy) = (lx - w / 2.0, ly - h / 2.0);
@@ -174,7 +174,7 @@ pub(super) fn to_frame(placed: &PlacedObject, (px, py): (f64, f64)) -> (f64, f64
 /// A shape that is rotated or flipped, with its outline turned and
 /// flipped as it shows and no rotation or flip; none for any other object
 /// and for a line, whose ends turn with it (VMI-04).
-fn unturned(object: &Object) -> Option<Object> {
+pub(super) fn unturned(object: &Object) -> Option<Object> {
     let ObjectKind::Shape(shape) = &object.kind else {
         return None;
     };
@@ -221,7 +221,7 @@ fn parts_of(shape: &Shape, w: f64, h: f64) -> Vec<Part> {
 
 /// A shape that points draw: not a line or a connection line, and not
 /// locked.
-fn editable(object: &Object) -> Option<&Shape> {
+pub(super) fn editable(object: &Object) -> Option<&Shape> {
     match &object.kind {
         ObjectKind::Shape(shape)
             if !object.locked && !shape.is_line() && !matches!(shape, Shape::Connection(_)) =>
@@ -483,10 +483,12 @@ impl TextEditor {
         self.state.borrow().points_edit.is_some()
     }
 
-    /// Done of the bar of the points: hides them, and the keyboard goes
-    /// back to the document.
-    pub fn finish_points(&self) {
+    /// Done of the bar under an object: ends the points, the mask or
+    /// Instant Alpha, and the keyboard goes back to the document.
+    pub fn finish_mode(&self) {
         self.stop_editing_points();
+        self.stop_editing_mask();
+        self.stop_instant_alpha();
         self.view.area().grab_focus();
     }
 
@@ -499,14 +501,30 @@ impl TextEditor {
         }
     }
 
-    /// Puts shapes in the place of what they were, as a step of the
-    /// history, or as part of the last when `continuing`.
+    /// Puts shapes in the place of what they were: see `put_objects`.
     pub(super) fn replace_shapes(&self, name: &str, shapes: Vec<Object>, continuing: bool) {
+        self.put_objects(name, shapes, continuing, |edit, o| edit.replace_object(o));
+    }
+
+    /// Puts objects, as they show on their page, in the place of what they
+    /// were: see `put_objects`.
+    pub(super) fn edit_objects(&self, name: &str, objects: Vec<Object>, continuing: bool) {
+        self.put_objects(name, objects, continuing, |edit, o| edit.replace_shown(o));
+    }
+
+    /// Puts each object in the place of what it was, as a step of the
+    /// history, or as part of the last when `continuing`.
+    fn put_objects(
+        &self,
+        name: &str,
+        objects: Vec<Object>,
+        continuing: bool,
+        put: impl Fn(&mut desk_model::Edit, Object) -> Result<(), desk_model::ModelError>,
+    ) {
         let selection = self.selection();
         let depth = self.state.borrow().editor.recorded();
-        let edits = |edit: &mut desk_model::Edit| {
-            shapes.into_iter().try_for_each(|o| edit.replace_object(o))
-        };
+        let edits =
+            |edit: &mut desk_model::Edit| objects.into_iter().try_for_each(|o| put(edit, o));
         let result = {
             let mut state = self.state.borrow_mut();
             if continuing {
@@ -516,7 +534,7 @@ impl TextEditor {
             }
         };
         if let Err(error) = result {
-            gtk::glib::g_warning!("desk", "cannot edit the points: {error}");
+            gtk::glib::g_warning!("desk", "cannot change the objects: {error}");
             return;
         }
         if self.state.borrow().editor.recorded() > depth {

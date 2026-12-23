@@ -136,10 +136,9 @@ impl ObjectGroups {
     }
 
     /// The groups, to put at the top of the Inspector.
-    pub fn groups(&self) -> [&compact::Group; 8] {
+    pub fn groups(&self) -> [&compact::Group; 7] {
         [
             self.shape.group(),
-            self.picture.group(),
             self.media.group(),
             self.gallery.group(),
             self.drawing.group(),
@@ -147,6 +146,11 @@ impl ObjectGroups {
             self.graphic.group(),
             &self.text_group,
         ]
+    }
+
+    /// The groups of the Image tab.
+    pub fn picture_groups(&self) -> [&compact::Group; 5] {
+        self.picture.groups()
     }
 
     /// Measures the rows in other units.

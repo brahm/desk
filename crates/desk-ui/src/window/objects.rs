@@ -18,7 +18,7 @@ use crate::i18n::{tr, trc};
 use crate::shape_library;
 
 /// The actions of these menus, which need a document.
-pub(super) const OBJECT_ACTIONS: [&str; 62] = [
+pub(super) const OBJECT_ACTIONS: [&str; 64] = [
     "insert-equation",
     "insert-model",
     "reset-model-rotation",
@@ -37,7 +37,9 @@ pub(super) const OBJECT_ACTIONS: [&str; 62] = [
     "insert-image-gallery",
     "edit-equation",
     "mask-with-shape",
+    "edit-mask",
     "unmask",
+    "restore-colors",
     "duplicate-objects",
     "delete-objects",
     "replace-image",
@@ -59,7 +61,7 @@ pub(super) const OBJECT_ACTIONS: [&str; 62] = [
     "join-points",
     "split-path",
     "close-path",
-    "finish-points",
+    "finish-mode",
     "smooth-path",
     "sharpen-path",
     "insert-shape",
@@ -90,7 +92,7 @@ type ChoiceAction = fn(&TextEditor, &str);
 
 impl DocumentWindow {
     pub(super) fn add_object_actions(self: &Rc<Self>) {
-        let simple: [(&str, EditorAction); 47] = [
+        let simple: [(&str, EditorAction); 49] = [
             // Insert > Drawing of Pages 15.4, and Edit Drawing, Done and
             // Play of the Drawing tab (W117).
             ("insert-drawing", TextEditor::start_drawing),
@@ -116,7 +118,11 @@ impl DocumentWindow {
             ("insert-image-gallery", TextEditor::insert_gallery),
             // Format > Shapes and Lines > Break Apart of Pages 15.4 (W113).
             ("break-apart", TextEditor::break_apart_shapes),
+            ("edit-mask", |e| {
+                e.edit_mask();
+            }),
             ("unmask", TextEditor::unmask_picture),
+            ("restore-colors", TextEditor::restore_colors),
             ("duplicate-objects", TextEditor::duplicate_objects),
             // Delete of the context menu of objects, as the Delete key.
             ("delete-objects", TextEditor::delete_objects),
@@ -149,7 +155,7 @@ impl DocumentWindow {
             ("join-points", |e| e.change_points(PointChange::Join)),
             ("split-path", |e| e.change_points(PointChange::Split)),
             ("close-path", |e| e.change_points(PointChange::Close)),
-            ("finish-points", TextEditor::finish_points),
+            ("finish-mode", TextEditor::finish_mode),
             ("smooth-path", |e| e.reshape_path(false)),
             ("sharpen-path", |e| e.reshape_path(true)),
             ("add-linked-text-box", TextEditor::add_linked_text_box),
@@ -679,8 +685,9 @@ pub(crate) fn arrange_menu() -> gio::Menu {
     shape.append_item(&commands::item("win.smooth-path"));
     shape.append_item(&commands::item("win.sharpen-path"));
     shape.append_item(&commands::item("win.reset-text-handles"));
-    // Mask with Shape and Unmask for the selected picture (OBJ-04).
+    // The mask of the selected picture (OBJ-04).
     shape.append_submenu(Some(&commands::label("win.mask-with-shape")), &mask_menu());
+    shape.append_item(&commands::item("win.edit-mask"));
     shape.append_item(&commands::item("win.unmask"));
     // Format > Shapes and Lines of Pages 15.4 (W113).
     let combine = gio::Menu::new();

@@ -1092,6 +1092,8 @@ impl TextEditor {
                     into.images += 1;
                     into.masked +=
                         count(o.picture.mask.is_some() || o.picture.mask_shape.is_some());
+                    into.cleared +=
+                        count(!o.picture.alpha.is_empty() || o.picture.alpha_kept.is_some());
                 }
                 ObjectKind::Media(media) => {
                     into.media += 1;
@@ -1188,13 +1190,14 @@ impl TextEditor {
     pub(super) fn show_objects(&self) {
         let scale = self.view.scale();
         let cells = self.sheet_cells().is_some();
-        let (marks, guides) = {
+        let (marks, mask, guides) = {
             let mut state = self.state.borrow_mut();
             let document = state.editor.document().clone();
             state
                 .objects
                 .retain(|id| document.objects().get(*id).is_some());
             let mut marks = Vec::new();
+            let mut mask = None;
             let edited = state
                 .points_edit
                 .as_ref()
@@ -1229,6 +1232,12 @@ impl TextEditor {
                                 marks.push(marked);
                                 continue;
                             }
+                            // Its mask has the handles.
+                            if let Some(edit) = state.mask_edit.as_ref().filter(|e| e.id == id) {
+                                marked.points = true;
+                                marked.handles.clear();
+                                mask = Some(edit.mark(page, &placed));
+                            }
                             // The arrows of a gallery selected alone, which
                             // step through it (W111).
                             if state.objects.len() == 1 && !placed.object.locked {
@@ -1256,13 +1265,14 @@ impl TextEditor {
                     }
                 }
             }
-            (marks, state.guides.clone())
+            (marks, mask, state.guides.clone())
         };
         // What is selected on another slide shows its slide (S001).
         if let Some(mark) = marks.first() {
             self.view.turn_to(mark.page);
         }
         self.view.set_object_marks(marks, guides);
+        self.view.set_mask_mark(mask);
         self.show_reference_tabs();
         self.show_threads();
     }
@@ -1635,6 +1645,7 @@ impl TextEditor {
         {
             return false;
         }
+        self.stop_editing_mask();
         self.state.borrow_mut().alpha_pick = Some((info.object.id, false));
         gtk::prelude::WidgetExt::set_cursor_from_name(self.view.area(), Some("crosshair"));
         self.changed();
@@ -1647,6 +1658,15 @@ impl TextEditor {
             gtk::prelude::WidgetExt::set_cursor_from_name(self.view.area(), None);
             self.changed();
         }
+    }
+
+    /// Restore Colors: puts back what Instant Alpha took out of the
+    /// selected picture.
+    pub fn restore_colors(&self) {
+        self.set_object("Restore Colors", |object| {
+            object.picture.alpha = std::sync::Arc::from([]);
+            object.picture.alpha_kept = None;
+        });
     }
 
     /// Whether Instant Alpha is on.
@@ -1861,7 +1881,7 @@ impl TextEditor {
 
     /// Masks the selected picture with a shape, as Mask with Shape of the
     /// Arrange menu does (OBJ-04): a picture not masked yet shows whole in
-    /// the shape at first.
+    /// the shape at first. Its mask then shows on the page.
     pub fn mask_picture(&self, shape: NewShape) {
         if !self.picture_selected() {
             return;
@@ -1873,17 +1893,9 @@ impl TextEditor {
             }
             object.picture.mask_shape = shape;
         });
-    }
-
-    /// Takes the mask off the selected picture (OBJ-04).
-    pub fn unmask_picture(&self) {
-        if !self.picture_selected() {
-            return;
+        if !self.editing_mask() {
+            self.edit_mask();
         }
-        self.set_object("Unmask", |object| {
-            object.picture.mask = None;
-            object.picture.mask_shape = None;
-        });
     }
 
     /// Whether one picture is selected.
@@ -1979,6 +1991,10 @@ impl TextEditor {
                     let reframed = desk_model::reframed(&changed, frame);
                     object.frame = reframed.frame;
                     object.kind = reframed.kind;
+                    // A mask grows with the image, unless it changed too.
+                    if object.picture.mask == before.picture.mask {
+                        object.picture.mask = reframed.picture.mask;
+                    }
                 }
                 refresh_contour(&mut object, before);
                 if object != *before {
@@ -2766,6 +2782,14 @@ impl TextEditor {
                 }
                 // A locked one is only selected.
                 self.edit_drawing();
+                return true;
+            }
+            // One on an image shows its mask (B-124-images AC-1).
+            if matches!(self.object_by_id(id).kind, ObjectKind::Image(_)) {
+                if self.selected_objects() != [id] {
+                    self.select_objects(vec![id]);
+                }
+                self.edit_mask();
                 return true;
             }
             // One on the border of a shape edits its points (W114).

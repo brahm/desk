@@ -878,7 +878,7 @@ impl DocumentWindow {
         // The zoom and the count float over the document (GNM-13).
         let document_overlay = gtk::Overlay::builder().child(&stack).build();
         controls.attach(&document_overlay);
-        let object_bar = crate::object_bar::ObjectBar::new(&document_overlay, &view);
+        let object_bar = crate::object_bar::ObjectBar::new(&document_overlay, &view, editor_of());
         // Desk Slides has the presenter notes under the slide and its zoom
         // (KINT-05).
         let content = gtk::Box::builder()
@@ -5024,10 +5024,8 @@ impl DocumentWindow {
         }
         // And the bar of drawing, while a drawing is drawn (W117).
         self.drawing_bar.show(self.editor().as_ref());
-        let points = self.editor().is_some_and(|e| e.editing_points());
-        let hint = tr("Double-click a point to change its line. Drag a small point to add one.");
         self.object_bar
-            .show(points.then_some((hint.as_str(), "win.finish-points")));
+            .show(self.editor().and_then(|e| crate::object_bar::Mode::of(&e)));
         // The bubble of a change stays while its change is selected.
         if let Some(id) = self.change_bubble.shown() {
             match self.current_change_bubble() {
@@ -6160,11 +6158,16 @@ pub fn cells_menu(profile: &Profile) -> gio::Menu {
 /// lines and text boxes, and images (PS-1016 to PS-1037, PS-1588 to
 /// PS-1650, PS-2067 to PS-2077, PS-2580).
 fn objects_menu(state: &commands::State) -> gio::Menu {
+    // An object in the text goes with it: it has no order, no place and no
+    // link of its own (PS-3282).
+    let in_text = state.inline > 0 && state.inline == state.objects;
     let edit = gio::Menu::new();
     edit.append_item(&commands::item("win.cut"));
     edit.append_item(&commands::item("win.copy"));
     edit.append_item(&commands::item("win.paste"));
-    edit.append_item(&commands::item("win.duplicate-objects"));
+    if !in_text {
+        edit.append_item(&commands::item("win.duplicate-objects"));
+    }
     edit.append_item(&commands::item("win.delete-objects"));
     let grouping = gio::Menu::new();
     // Lock or Unlock, whichever applies, as Pages shows one of them.
@@ -6184,8 +6187,11 @@ fn objects_menu(state: &commands::State) -> gio::Menu {
     let link = gio::Menu::new();
     link.append_item(&commands::item_as("win.insert-link", &tr("Add _Link…")));
     let menu = gio::Menu::new();
-    for section in [&edit, &grouping, &layers, &placing, &link] {
-        menu.append_section(None, section);
+    menu.append_section(None, &edit);
+    if !in_text {
+        for section in [&grouping, &layers, &placing, &link] {
+            menu.append_section(None, section);
+        }
     }
     if state.shapes + state.lines > 0 || state.text_box {
         let shape = gio::Menu::new();
@@ -6200,8 +6206,15 @@ fn objects_menu(state: &commands::State) -> gio::Menu {
             Some(&commands::label("win.mask-with-shape")),
             &objects::mask_menu(),
         );
+        // Mask with Selection takes the place of Edit Mask (PS-3133).
+        image.append_item(&if state.with_a_shape() {
+            commands::item_as("win.edit-mask", &tr("Mask with Selection"))
+        } else {
+            commands::item("win.edit-mask")
+        });
         image.append_item(&commands::item("win.unmask"));
         image.append_item(&commands::item("win.instant-alpha"));
+        image.append_item(&commands::item("win.restore-colors"));
         image.append_item(&commands::item("win.replace-image"));
         menu.append_section(None, &image);
     }
@@ -6977,6 +6990,25 @@ mod tests {
         let objects = objects_menu(&shapes);
         assert!(has(&objects, "win.duplicate-objects") && has(&objects, "win.bring-to-front"));
         assert!(has(&objects, "win.make-editable") && !has(&objects, "win.unmask"));
+        // An image in the text has no order, no link and no copy beside it
+        // (PS-3282), and one selected with a shape can take it for a mask.
+        let image = commands::State {
+            objects: 1,
+            images: 1,
+            inline: 1,
+            ..Default::default()
+        };
+        let menu = objects_menu(&image);
+        assert!(has(&menu, "win.edit-mask") && has(&menu, "win.replace-image"));
+        for action in [
+            "duplicate-objects",
+            "bring-to-front",
+            "align-objects",
+            "lock",
+            "insert-link",
+        ] {
+            assert!(!has(&menu, &format!("win.{action}")), "{action}");
+        }
         // A line has the items of a shape, which its rules turn off
         // (PS-1425, PS-2580).
         let line = commands::State {

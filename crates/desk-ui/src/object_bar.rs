@@ -2,12 +2,19 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 //! The bar under an object while something in it is edited over the page:
-//! what the pointer does there, and Done, as the mockups draw it (W114).
-//! It follows the object as the document scrolls and stays in sight.
+//! what the pointer does there, or the modes of the mask of an image and
+//! the size of the image, Reset and Done, as the mockups draw it (W114,
+//! B-124-images). It follows the object as the document scrolls and stays
+//! in sight.
+
+use std::cell::Cell;
+use std::rc::Rc;
 
 use adw::prelude::*;
 use gtk::gdk;
 
+use crate::editing::{PICTURE_SIZES, TextEditor};
+use crate::formatting::EditorOf;
 use crate::i18n::tr;
 use crate::view::DocumentView;
 
@@ -17,15 +24,50 @@ const UNDER: i32 = 14;
 const SIDE: i32 = 12;
 const FOOT: i32 = 60;
 
+/// What is being edited over the page.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum Mode {
+    /// The points of shapes.
+    Points,
+    /// The colors that Instant Alpha takes out.
+    Alpha,
+    /// The mask of an image: whether the drags move the image, and its
+    /// size in percent of the width of the mask.
+    Mask(bool, f64),
+}
+
+impl Mode {
+    /// What an editor is editing; none when it is in no mode of the bar.
+    pub fn of(editor: &TextEditor) -> Option<Self> {
+        if editor.editing_points() {
+            return Some(Self::Points);
+        }
+        if editor.instant_alpha_on() {
+            return Some(Self::Alpha);
+        }
+        let (picture, size) = editor.mask_state()?;
+        Some(Self::Mask(picture, size))
+    }
+}
+
 pub struct ObjectBar {
     bar: gtk::Box,
     hint: gtk::Label,
-    done: gtk::Button,
+    /// Move the Mask and Move the Image.
+    held: adw::ToggleGroup,
+    /// The size of the image, from the smallest to the largest by the same
+    /// part at each step.
+    size: gtk::Scale,
+    /// Reset of the mask, and of Instant Alpha.
+    unmask: gtk::Button,
+    restore: gtk::Button,
+    /// Whether the bar is being set from the editor.
+    updating: Rc<Cell<bool>>,
 }
 
 impl ObjectBar {
     /// The bar, over the document of `view` in `overlay`.
-    pub fn new(overlay: &gtk::Overlay, view: &DocumentView) -> Self {
+    pub fn new(overlay: &gtk::Overlay, view: &DocumentView, editor: EditorOf) -> Self {
         let bar = gtk::Box::builder()
             .spacing(8)
             .css_classes(["osd", "toolbar", "desk-object-bar"])
@@ -41,9 +83,61 @@ impl ObjectBar {
             .label(tr("_Done"))
             .use_underline(true)
             .valign(gtk::Align::Center)
+            .action_name("win.finish-mode")
             .css_classes(["suggested-action"])
             .build();
+        let updating = Rc::new(Cell::new(false));
+        let held = adw::ToggleGroup::builder()
+            .valign(gtk::Align::Center)
+            .build();
+        for (name, icon, label) in [
+            ("mask", "desk-crop-symbolic", tr("Move the Mask")),
+            ("image", "image-x-generic-symbolic", tr("Move the Image")),
+        ] {
+            held.add(
+                adw::Toggle::builder()
+                    .name(name)
+                    .icon_name(icon)
+                    .tooltip(label)
+                    .build(),
+            );
+        }
+        let (setting, of) = (updating.clone(), editor.clone());
+        held.connect_active_name_notify(move |held| {
+            if let Some(editor) = of().filter(|_| !setting.get()) {
+                editor.hold_masked_picture(held.active_name().as_deref() == Some("image"));
+            }
+        });
+        let (least, most) = PICTURE_SIZES;
+        let size = gtk::Scale::with_range(
+            gtk::Orientation::Horizontal,
+            least.log10(),
+            most.log10(),
+            0.02,
+        );
+        size.set_width_request(110);
+        size.set_tooltip_text(Some(&tr("Size of the Image")));
+        size.update_property(&[gtk::accessible::Property::Label(&tr("Size of the Image"))]);
+        let setting = updating.clone();
+        size.connect_value_changed(move |size| {
+            if let Some(editor) = editor().filter(|_| !setting.get()) {
+                editor.scale_masked_picture(10_f64.powf(size.value()));
+            }
+        });
+        let reset = |action: &str| {
+            gtk::Button::builder()
+                .label(tr("_Reset"))
+                .use_underline(true)
+                .valign(gtk::Align::Center)
+                .action_name(action)
+                .build()
+        };
+        let (unmask, restore) = (reset("win.unmask"), reset("win.restore-colors"));
         bar.append(&hint);
+        bar.append(&held);
+        bar.append(&size);
+        bar.append(&unmask);
+        bar.append(&restore);
         bar.append(&done);
         overlay.add_overlay(&bar);
         let (placed, document) = (bar.clone(), view.clone());
@@ -53,25 +147,61 @@ impl ObjectBar {
                 .flatten()
         });
         for side in [view.widget().hadjustment(), view.widget().vadjustment()] {
-            let moved = bar.downgrade();
+            // The overlay places the bar: asking the bar alone would give it
+            // the place it has.
+            let overlay = overlay.downgrade();
             side.connect_value_changed(move |_| {
-                if let Some(bar) = moved.upgrade() {
-                    bar.queue_allocate();
+                if let Some(overlay) = overlay.upgrade() {
+                    overlay.queue_allocate();
                 }
             });
         }
-        Self { bar, hint, done }
+        Self {
+            bar,
+            hint,
+            held,
+            size,
+            unmask,
+            restore,
+            updating,
+        }
     }
 
-    /// Shows the bar with a hint, and the action of its Done, or hides it.
-    pub fn show(&self, content: Option<(&str, &str)>) {
-        if let Some((hint, done)) = content {
-            self.hint.set_label(hint);
-            self.done.set_action_name(Some(done));
-            // The object may have moved or changed its size.
-            self.bar.queue_allocate();
+    /// Shows the bar of a mode, or hides it.
+    pub fn show(&self, mode: Option<Mode>) {
+        self.bar.set_visible(mode.is_some());
+        let Some(mode) = mode else { return };
+        let hint = match mode {
+            Mode::Points => {
+                tr("Double-click a point to change its line. Drag a small point to add one.")
+            }
+            Mode::Alpha => tr("Click a color, and drag to take out more or less"),
+            Mode::Mask(..) => String::new(),
+        };
+        self.hint.set_label(&hint);
+        self.hint.set_visible(!hint.is_empty());
+        self.restore.set_visible(mode == Mode::Alpha);
+        let masking = matches!(mode, Mode::Mask(..));
+        self.held.set_visible(masking);
+        self.size.set_visible(masking);
+        self.unmask.set_visible(masking);
+        if let Mode::Mask(picture, size) = mode {
+            self.updating.set(true);
+            let held = if picture { "image" } else { "mask" };
+            self.held.set_active_name(Some(held));
+            let at = size.max(1.0).log10();
+            if (self.size.value() - at).abs() > 0.001 {
+                self.size.set_value(at);
+            }
+            let percent = format!("{size:.0}\u{a0}%");
+            self.size
+                .update_property(&[gtk::accessible::Property::ValueText(&percent)]);
+            self.updating.set(false);
         }
-        self.bar.set_visible(content.is_some());
+        // The object may have moved or changed its size.
+        if let Some(overlay) = self.bar.parent() {
+            overlay.queue_allocate();
+        }
     }
 }
 

@@ -350,8 +350,9 @@ Clique duas vezes numa forma para digitar texto nela. Clique duas vezes na borda
 *Mídia*, na barra de cabeçalho, ou <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>P</kbd>, adiciona uma imagem, um filme ou um som. Você também pode soltar um arquivo na página. O Desk Writer aceita PNG, JPEG, GIF, TIFF, HEIC, SVG (mantido como vetor) e PDF.
 
 - Ajustar. A aba *Imagem* tem *Exposição*, *Saturação* e *Realçar*; *Ajustar imagem* acrescenta os níveis com o histograma, o contraste, a temperatura e a nitidez.
-- Máscara. *Máscara* (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd>) recorta uma imagem, num retângulo ou em qualquer forma.
-- Alfa instantâneo. Arraste sobre uma cor da imagem para deixá-la transparente, como o céu atrás de um prédio.
+- Máscara. *Editar máscara* (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd>), ou um clique duplo na imagem, mostra na página qual parte dela aparece. Arraste as alças para mudar a máscara, ou aperte *Mover a imagem* na barra abaixo para mover a imagem sob ela, e ajuste o tamanho com o controle deslizante. *Concluir* termina, e *Redefinir máscara* mostra de novo a imagem inteira.
+- Máscara com uma forma. *Máscara com forma* recorta a imagem numa estrela, num oval ou em outra forma, e os pontos verdes dela continuam funcionando. Com uma imagem e uma forma selecionadas, *Máscara com a seleção* usa essa forma.
+- Alfa instantâneo. Arraste sobre uma cor da imagem para deixá-la transparente, como o céu atrás de um prédio. *Redefinir*, na barra abaixo da imagem, traz as cores de volta.
 - Descrição. Digite o que a imagem mostra, para quem usa um leitor de tela. Ela é mantida quando você salva e exporta.
 - Galeria de imagens. *Inserir › Galeria de imagens* reúne várias imagens num lugar só, com setas para passar por elas e uma legenda para cada uma.
 

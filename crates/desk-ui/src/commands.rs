@@ -114,6 +114,8 @@ pub struct State {
     pub images: usize,
     /// The masked images among them.
     pub masked: usize,
+    /// The images among them with colors taken out.
+    pub cleared: usize,
     /// The movies and the sounds among them.
     pub media: usize,
     /// The sounds among them.
@@ -225,8 +227,14 @@ pub enum When {
     Connection,
     /// One image and nothing else is selected: Mask with Shape.
     Image,
-    /// A masked image is selected: Unmask.
+    /// One image, or an image and a shape that can become its mask, are
+    /// selected: Edit Mask.
+    Mask,
+    /// A masked image is selected: Reset Mask.
     Masked,
+    /// An image that Instant Alpha took colors out of is selected: Restore
+    /// Colors.
+    Cleared,
     /// Cells less than a whole row or column, more than one, or one
     /// merged cell are selected: Merge Cells, which unmerges that cell.
     Merge,
@@ -291,6 +299,14 @@ pub enum When {
     Letters,
 }
 
+impl State {
+    /// Whether an image and a shape that can be its mask are what is
+    /// selected: Mask with Selection.
+    pub fn with_a_shape(&self) -> bool {
+        self.objects == 2 && self.images == 1 && self.shapes == 1 && !self.inside
+    }
+}
+
 impl When {
     /// Whether it holds in `state`.
     pub fn holds(self, state: &State) -> bool {
@@ -320,7 +336,13 @@ impl When {
             When::Compound => !state.inside && state.compound > 0,
             When::Connection => state.connections > 0,
             When::Image => state.objects == 1 && state.images == 1,
+            When::Mask => {
+                state.images == 1
+                    && state.locked == 0
+                    && (state.objects == 1 || state.with_a_shape())
+            }
             When::Masked => state.masked > 0,
+            When::Cleared => state.cleared > 0,
             When::Merge => state.merged || ((state.rows > 1 || state.columns > 1) && !state.whole),
             When::FillDown => state.rows > 1 && state.fill_down,
             When::FillRight => state.columns > 1 && state.fill_right,
@@ -1013,15 +1035,18 @@ pub const SHARED: &[Command] = &[
     )
     .label(n_("Pe_n"))
     .iwork(n_("Draw with Pen")),
-    // Mask of Pages masks with a rectangle (OBJ-04).
+    // The mask of an image on the page; a shape selected with it becomes
+    // the mask (OBJ-04, W108).
     Command::run(
-        "win.mask-with-shape('rectangle')",
-        n_("Mask the picture"),
+        "win.edit-mask",
+        n_("Change the mask of the image"),
         &["<Control><Shift>m"],
         Objects,
         Nothing,
     )
-    .when(When::Image),
+    .label(n_("_Edit Mask"))
+    .iwork(n_("Mask with Selection"))
+    .when(When::Mask),
     Command::run(
         "win.bring-to-front",
         n_("Bring to front"),
@@ -1367,7 +1392,7 @@ pub const SHARED: &[Command] = &[
         n_("_Reset Text and Object Handles"),
     )
     .when(When::OnlyShapes),
-    Command::menu("win.unmask", n_("Un_mask")).when(When::Masked),
+    Command::menu("win.unmask", n_("Reset _Mask")).when(When::Masked),
     // Format > Table of Pages 16.0, which the Table pane runs today.
     // Option and an arrow add a row or a column in Pages, Numbers and
     // Keynote 16.0 (NS-0112 to NS-0115). A table is an object in the
@@ -1492,7 +1517,8 @@ pub const SHARED: &[Command] = &[
     Command::menu("win.statistics", n_("Show _Statistics")).needs(Words),
     Command::menu("win.strikethrough", n_("_Strikethrough")),
     Command::menu("win.text-direction", n_("_Right to Left")),
-    Command::menu("win.instant-alpha", n_("_Instant Alpha")),
+    Command::menu("win.instant-alpha", n_("_Instant Alpha")).when(When::Image),
+    Command::menu("win.restore-colors", n_("Restore _Colors")).when(When::Cleared),
     Command::menu("win.reapply-defaults", n_("Reapply _Defaults to Selection")),
     Command::menu(
         "win.default-text-box",
@@ -2267,7 +2293,7 @@ mod tests {
             "Make Sharp Point" => "make-sharp-point",
             "Make Smooth Point" => "make-smooth-point",
             "Make Bézier Point" => "make-bezier-point",
-            "Edit Mask" => "mask-with-shape",
+            "Edit Mask" => "edit-mask",
             "Reset Mask" => "unmask",
             "Phonetic Guide Text…" => "phonetic-guide",
             "Remove Phonetic Guide Text" => "remove-phonetic-guide",

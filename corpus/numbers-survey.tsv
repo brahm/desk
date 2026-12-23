@@ -239,10 +239,10 @@ NS-0205	Format	Shapes and Lines > Unite, Intersect, Subtract, Exclude Shapes	-	I
 NS-0206	Format	Shapes and Lines > Make Sharp Point, Make Smooth Point, Make Bézier Point	-	In	NOBJ-10 T161	mapped	C2	Search Commands, and the context menu of the point > the same	same	test	-	B-124-shapes-and-lines AC-33
 NS-0207	Format	Shapes and Lines > Change Line Type	-	In	NOBJ-12 T162	mapped	C2	Change Line Type, in Search Commands	same	test	-	B-124-shapes-and-lines AC-3. In Numbers it is active with a connection line selected, has no submenu, and each use turns the line from curved to angled and back
 NS-0208	Format	Image > Edit in Pixelmator Pro	-	Out	T159	-	-	-	out	rule	-	New in 16.0
-NS-0209	Format	Image > Edit Mask, Reset Mask, Mask with Shape	-	In	NOBJ-09 T155	mapped	C2	-	planned	rule	-	-
+NS-0209	Format	Image > Edit Mask, Reset Mask, Mask with Shape	-	In	NOBJ-09 T155	mapped	C2	Arrange > Edit Mask, Reset Mask and Mask with Shape	same	test	-	B-124-images AC-1, AC-9 and AC-11
 NS-0210	Format	Image > Generate from Image	-	Out	T159	-	-	-	out	rule	-	New in 16.0
 NS-0211	Format	Image > Super Resolution	-	Out	T159	-	-	-	out	rule	-	New in 16.0
-NS-0212	Format	Image > Remove Background, Reset Background	-	In	NOBJ-09 T156	mapped	C2	-	planned	rule	-	Desk keeps the Instant Alpha (D-003)
+NS-0212	Format	Image > Remove Background, Reset Background	-	In	NOBJ-09 T156	mapped	C2	Image tab > Instant Alpha; Restore Colors in the context menu	same	test	-	B-124-images AC-13. Instant Alpha in the place of the AI of 16.0 (D-003)
 NS-0213	Format	Movie > Optimize for iPhone and iPad	-	In	NOBJ-11 T165	mapped	C2	Preferences > Objects > Optimize Movies and Sounds	planned	rule	-	-
 NS-0214	Format	Remove Watermarks	-	Out	T199	-	-	-	out	rule	-	New in 16.0: the watermark of premium content
 NS-0215	Format	Copy Style	Option-Cmd-C	In	NTAB-10 NEST-04 T069	mapped	C4	Format pane > Cell > More Cell Options > Copy Style, inactive	planned	rule	-	-
@@ -352,8 +352,8 @@ NS-0318	Menus: text being edited in a shape	Insert: Line Break, Column Break, Pa
 NS-0319	Menus: text being edited in a shape	Format: Add Link (Webpage with Cmd-K, Email, Phone Number, Sheet) and Phonetic Guide Text… are active	-	In	NOBJ-06 NXVI-65 NXVI-64 T148 T154	added	C3	-	planned	rule	-	-
 NS-0320	Menus: text being edited in a shape	Format > Advanced: Define as Text Placeholder and Set as Default Text Box Appearance become active	-	In	NMOD-04 NXVI-80 T026	added	C2	-	planned	rule	-	The text placeholder is on. The appearance of a text box waits for the styles of objects (T169)
 NS-0321	Menus: an image	Arrange: as a shape, with the two Flip items	-	In	NOBJ-12 T172	mapped	C2	The same rules of the commands	same	test	-	B-168 AC-9
-NS-0322	Menus: an image	Format > Image: Edit Mask (Shift-Cmd-M), Mask with Shape and Remove Background are active; Reset Mask and Reset Background wait for a mask or a removed background	-	In	NOBJ-09 T155 T156	mapped	C2	-	planned	rule	-	-
-NS-0323	Menus: an image	Format > Image > Mask with Shape: Rectangle, Rounded Rectangle, Oval, Triangle, Right Triangle, Arrow, Double Arrow, Diamond, Quote Bubble, Callout, Star, Polygon	-	In	NXVI-70 T155	added	C2	-	planned	rule	-	-
+NS-0322	Menus: an image	Format > Image: Edit Mask (Shift-Cmd-M), Mask with Shape and Remove Background are active; Reset Mask and Reset Background wait for a mask or a removed background	-	In	NOBJ-09 T155 T156	mapped	C2	The same rules of the commands; Reset Mask waits for a mask, and Restore Colors for a color taken out	same	test	-	B-124-images AC-9 and AC-13
+NS-0323	Menus: an image	Format > Image > Mask with Shape: Rectangle, Rounded Rectangle, Oval, Triangle, Right Triangle, Arrow, Double Arrow, Diamond, Quote Bubble, Callout, Star, Polygon	-	In	NXVI-70 T155	added	C2	Arrange > Mask with Shape, with the same twelve shapes	same	test	-	B-124-images AC-11
 NS-0324	Menus: an image	Format > Movie: Optimize for iPhone and iPad is inactive with an image	-	In	NOBJ-11 T165	mapped	C2	-	planned	rule	-	-
 NS-0325	Menus: an image	Format > Advanced: Create Image Style; Define as Media Placeholder (active)	-	In	NMOD-06 NXVI-77 T026 T169	added	C2	-	planned	rule	-	The media placeholder is on. The style of an image waits for the styles of objects (T169)
 NS-0326	Menus: a connection line	Format > Shapes and Lines: Change Line Type alone is active	-	In	NOBJ-12 T162	mapped	C2	Change Line Type, in Search Commands	same	test	-	B-124-shapes-and-lines AC-3
@@ -566,8 +566,8 @@ NS-0529	Format: image	Style: Border, Shadow, Reflection, Opacity	-	In	NOBJ-13 T1
 NS-0530	Format: image	Style: Title, Caption	-	In	NXVI-76 T168	added	C2	-	planned	rule	-	-
 NS-0531	Format: image	Image: File Info with the name and Replace	-	In	NOBJ-09 T155	mapped	C2	-	planned	rule	-	-
 NS-0532	Format: image	Image: Edit in Pixelmator Pro, Generate from Image, Super Resolution	-	Out	T159	-	-	-	out	rule	-	New in 16.0; inactive with no subscription
-NS-0533	Format: image	Image: Edit Mask	-	In	NOBJ-09 T155	mapped	C2	-	planned	rule	-	-
-NS-0534	Format: image	Image: Remove Background	-	In	NOBJ-09 T156	mapped	C2	-	planned	rule	-	Desk keeps the Instant Alpha (D-003)
+NS-0533	Format: image	Image: Edit Mask	-	In	NOBJ-09 T155	mapped	C2	Image tab > Edit Mask	same	test	-	B-124-images AC-14
+NS-0534	Format: image	Image: Remove Background	-	In	NOBJ-09 T156	mapped	C2	Image tab > Instant Alpha	same	test	-	B-124-images AC-13. Instant Alpha in the place of the AI of 16.0 (D-003)
 NS-0535	Format: image	Image: Adjustments (Exposure, Saturation, Enhance, the advanced button, Reset)	-	In	NOBJ-09 T157	mapped	C2	-	planned	rule	-	-
 NS-0536	Format: image	Image: Description	-	In	NXVI-69 T155	added	C2	-	planned	rule	-	-
 NS-0537	Format: equation	Edit Equation: the field for LaTeX or MathML, the live preview, help, Cancel, Insert	-	In	NOBJ-14 NXVI-67 T153	added	C2	-	planned	rule	-	-
@@ -1227,8 +1227,8 @@ NS-1171	Context menu: shape, text, image	Text selected: Cut, Copy, Paste; Add Li
 NS-1172	Context menu: shape, text, image	Text selected: Speech; AutoFill; Services	-	NA	-	-	-	-	n/a	rule	-	Of macOS
 NS-1173	Context menu: shape, text, image	Text selected: Show Writing Tools, Proofread, Rewrite; Add to Playground…	-	Out	T159 T179	-	-	-	out	rule	-	-
 NS-1174	Context menu: shape, text, image	Image: the items of a shape, and Add Link	-	In	NOBJ-12 NOBJ-06 T154 T172	mapped	C3 C2	-	planned	rule	-	-
-NS-1175	Context menu: shape, text, image	Image: Edit Mask, Reset Mask; Replace	-	In	NOBJ-09 T155	mapped	C2	-	planned	rule	-	-
-NS-1176	Context menu: shape, text, image	Image: Remove Background, Reset Background	-	In	NOBJ-09 T156	mapped	C2	-	planned	rule	-	-
+NS-1175	Context menu: shape, text, image	Image: Edit Mask, Reset Mask; Replace	-	In	NOBJ-09 T155	mapped	C2	Context menu of objects: Edit Mask, Reset Mask and Replace Image…	same	test	-	B-124-images AC-1 and AC-9
+NS-1176	Context menu: shape, text, image	Image: Remove Background, Reset Background	-	In	NOBJ-09 T156	mapped	C2	Context menu of objects: Instant Alpha and Restore Colors	same	test	-	B-124-images AC-13. Instant Alpha in the place of the AI of 16.0 (D-003)
 NS-1177	Context menu: shape, text, image	Image: Remove Watermarks; Edit in Pixelmator Pro; Generate from Image; Super Resolution	-	Out	T159 T199	-	-	-	out	rule	-	-
 NS-1178	Context menu: shape, text, image	Equation: the items of an image, with Edit Equation… and no Edit Mask	-	In	NOBJ-14 NXVI-67 T153	added	C2	-	planned	rule	-	-
 NS-1179	Context menu: shape, text, image	Image gallery: Bring to Front, Send to Back; Align; Distribute; Cut, Copy, Paste, Duplicate, Lock	-	In	NXVI-68 T158	added	C2	-	planned	rule	-	-
@@ -1631,9 +1631,9 @@ NS-1557	Keys: Objects	Rotate the object 45°	Press Shift while rotating	In	NOBJ-
 NS-1558	Keys: Objects	Rotate the object around the opposite handle (instead of the center)	Option-Cmd-drag a selection handle	In	NOBJ-12 NGNM-11 T172	mapped	C2	Ctrl+Alt and drag a handle	same	test	-	B-124, tested on a sheet and on a slide
 NS-1559	Keys: Objects	Rotate the object 45° around the opposite handle (instead of the center)	Option-Shift-Cmd-drag a selection handle	In	NOBJ-12 NGNM-11 T172	mapped	C2	Ctrl+Shift+Alt and drag a handle	same	test	-	B-124, tested on a sheet and on a slide
 NS-1560	Keys: Objects	Turn off alignment guides while moving an object	Cmd-drag	In	NOBJ-12 NGNM-11 T172	mapped	C2	Ctrl+drag	same	test	-	B-124, tested on a sheet and on a slide
-NS-1561	Keys: Objects	Mask or unmask the object	Shift-Cmd-M	In	NOBJ-09 T155	mapped	C2	-	planned	rule	-	-
-NS-1562	Keys: Objects	Hide mask controls	Return, Enter, or double-click	In	NOBJ-09 T155	mapped	C2	-	planned	rule	-	-
-NS-1563	Keys: Objects	Show mask controls	Double-click the masked image	In	NOBJ-09 T155	mapped	C2	-	planned	rule	-	-
+NS-1561	Keys: Objects	Mask or unmask the object	Shift-Cmd-M	In	NOBJ-09 T155	mapped	C2	Shift+Ctrl+M	same	test	-	B-124-images AC-1
+NS-1562	Keys: Objects	Hide mask controls	Return, Enter, or double-click	In	NOBJ-09 T155	mapped	C2	Return, Escape, a double click or Done	same	test	-	B-124-images AC-7
+NS-1563	Keys: Objects	Show mask controls	Double-click the masked image	In	NOBJ-09 T155	mapped	C2	A double click on any image, masked or not	same	test	-	B-124-images AC-1
 NS-1564	Keys: Objects	Open the shortcut menu for the selected item	Ctrl-click the item	In	NINT-16 T001	mapped	C1	The right button, the Menu key or Shift+F10	same	screen	-	-
 NS-1565	Keys: Objects	Exit text editing and select the object	Cmd-Return	In	NOBJ-01 T132	mapped	C3	Ctrl+Return, or Esc	same	test	-	B-124, tested on a sheet and on a slide
 NS-1566	Keys: Objects	Define the object as a media placeholder	Ctrl-Option-Cmd-I	In	NMOD-06 T026	mapped	C2	Ctrl+Shift+Alt+I	same	test	-	-

@@ -46,6 +46,7 @@ mod drawing;
 mod equations;
 mod gallery;
 mod guides;
+mod mask;
 mod media;
 mod merge;
 mod model3d;
@@ -71,6 +72,7 @@ mod table_looks;
 mod tables;
 mod threads;
 
+pub use mask::PICTURE_SIZES;
 pub use merge::MergePreview;
 pub use navigate::Navigate;
 pub(crate) use objects::refresh_contour;
@@ -504,6 +506,8 @@ struct State {
     connection_drag: Option<connections::ConnectionDrag>,
     /// The shape whose points show to be edited (OBJ-10).
     points_edit: Option<points::PointsEdit>,
+    /// The image whose mask shows on the page (OBJ-04).
+    mask_edit: Option<mask::MaskEdit>,
     /// Whether the last action was typing at the cursor, which the next
     /// letter typed continues as one step of the history.
     typing: bool,
@@ -863,6 +867,7 @@ impl TextEditor {
                 spoken: speech::Spoken::default(),
                 connection_drag: None,
                 points_edit: None,
+                mask_edit: None,
                 typing: false,
                 pending: None,
                 on_select: Vec::new(),
@@ -3461,6 +3466,7 @@ impl TextEditor {
 
     fn changed(&self) {
         self.follow_points();
+        self.follow_mask();
         let callbacks = self.state.borrow().on_change.clone();
         for callback in callbacks {
             callback();
@@ -3557,6 +3563,7 @@ impl TextEditor {
 
     fn selection_changed(&self) {
         self.follow_points();
+        self.follow_mask();
         // An animation plays while its drawing alone is selected (W117).
         let playing = self.state.borrow().playing.as_ref().map(|p| p.id());
         if let Some(id) = playing
@@ -4686,10 +4693,18 @@ impl TextEditor {
             }
             // Esc takes the cursor from a header, footer or note back to
             // the body.
-            if this.drawing_key(key) || this.pen_key(key) || this.points_key(key, modifiers) {
+            if this.drawing_key(key)
+                || this.pen_key(key)
+                || this.points_key(key, modifiers)
+                || this.mask_key(key, modifiers)
+            {
                 return glib::Propagation::Stop;
             }
-            if key == gdk::Key::Escape && this.instant_alpha_on() {
+            if matches!(
+                key,
+                gdk::Key::Escape | gdk::Key::Return | gdk::Key::KP_Enter
+            ) && this.instant_alpha_on()
+            {
                 this.stop_instant_alpha();
                 return glib::Propagation::Stop;
             }
@@ -4897,6 +4912,7 @@ impl TextEditor {
             if this.press_alpha(x, y)
                 || this.press_drawing(x, y)
                 || this.press_pen(presses, x, y)
+                || this.press_mask(presses, x, y)
                 || (this.editing_points()
                     && this.press_points(presses, x, y, gesture.current_event_state()))
             {
@@ -5046,6 +5062,7 @@ impl TextEditor {
                 || this.drag_drawing(dx, dy)
                 || this.drag_pen(dx, dy)
                 || this.drag_points(x + dx, y + dy)
+                || this.drag_mask(x + dx, y + dy, gesture.current_event_state())
                 || this.drag_connection(x + dx, y + dy)
             {
                 return;
@@ -5095,6 +5112,7 @@ impl TextEditor {
             this.end_pen_drag();
             this.end_drawing_drag();
             this.end_points_drag();
+            this.end_mask_drag();
             this.end_connection_drag();
             this.end_item_drag();
             {
@@ -5186,7 +5204,10 @@ impl TextEditor {
     /// `follow_pointer`.
     fn pointer_at(&self, x: f64, y: f64, state: gdk::ModifierType) -> &'static str {
         let turning = state.contains(gdk::ModifierType::CONTROL_MASK);
-        if let Some(name) = self.points_pointer(x, y) {
+        if let Some(name) = self
+            .points_pointer(x, y)
+            .or_else(|| self.mask_pointer(x, y))
+        {
             return name;
         }
         if let Some(name) = self.object_pointer(x, y, turning) {
