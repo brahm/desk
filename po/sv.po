@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Desk\n"
 "Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
-"POT-Creation-Date: 2026-12-23 04:54+0000\n"
+"POT-Creation-Date: 2026-12-23 05:35+0000\n"
 "PO-Revision-Date: 2026-12-01 06:00+0000\n"
 "Last-Translator: Claude (machine translation, to be reviewed)\n"
 "Language-Team: Swedish\n"
@@ -37,7 +37,7 @@ msgstr "Börja en ny presentation eller öppna en OpenDocument-presentation."
 #: crates/desk-slides/src/main.rs:46 crates/desk-tables/src/area.rs:63
 #: crates/desk-tables/src/main.rs:158
 #: crates/desk-ui/src/object_styles_pane.rs:31
-#: crates/desk-ui/src/shape_library.rs:74 crates/desk-ui/src/table_styles.rs:20
+#: crates/desk-ui/src/shape_library.rs:75 crates/desk-ui/src/table_styles.rs:20
 #: crates/desk-ui/src/templates.rs:227
 msgid "Basic"
 msgstr "Grundläggande"
@@ -96,13 +96,13 @@ msgid "Table Styles"
 msgstr "Tabellstilar"
 
 #: crates/desk-tables/src/area.rs:53 crates/desk-ui/src/comments_page.rs:184
-#: crates/desk-ui/src/properties.rs:106 crates/desk-ui/src/window.rs:5843
+#: crates/desk-ui/src/properties.rs:106 crates/desk-ui/src/window.rs:5854
 #: crates/desk-ui/src/window/slides.rs:120
 msgid "Comments"
 msgstr "Kommentarer"
 
 #: crates/desk-tables/src/area.rs:56 crates/desk-ui/src/find.rs:630
-#: crates/desk-ui/src/window.rs:5857
+#: crates/desk-ui/src/window.rs:5868
 msgid "Search Results"
 msgstr "Sökresultat"
 
@@ -188,7 +188,7 @@ msgstr "Byt namn på blad"
 #: crates/desk-ui/src/properties.rs:63 crates/desk-ui/src/styles_drawer.rs:603
 #: crates/desk-ui/src/styles_drawer.rs:681 crates/desk-ui/src/table_pane.rs:247
 #: crates/desk-ui/src/window/format_actions.rs:424
-#: crates/desk-ui/src/window/objects.rs:473
+#: crates/desk-ui/src/window/objects.rs:492
 #: crates/desk-ui/src/window/rename.rs:41
 msgid "Name"
 msgstr "Namn"
@@ -196,7 +196,7 @@ msgstr "Namn"
 #: crates/desk-tables/src/area.rs:520 crates/desk-ui/src/auto_numbers.rs:91
 #: crates/desk-ui/src/comments_page.rs:606
 #: crates/desk-ui/src/custom_format.rs:270
-#: crates/desk-ui/src/custom_format.rs:304 crates/desk-ui/src/editing.rs:5296
+#: crates/desk-ui/src/custom_format.rs:304 crates/desk-ui/src/editing.rs:5303
 #: crates/desk-ui/src/equation_editor.rs:122 crates/desk-ui/src/export.rs:547
 #: crates/desk-ui/src/export_dialog.rs:454
 #: crates/desk-ui/src/language_region.rs:329 crates/desk-ui/src/password.rs:72
@@ -205,24 +205,24 @@ msgstr "Namn"
 #: crates/desk-ui/src/styles_drawer.rs:684
 #: crates/desk-ui/src/styles_drawer.rs:821
 #: crates/desk-ui/src/styles_drawer.rs:894 crates/desk-ui/src/thumbnails.rs:716
-#: crates/desk-ui/src/window.rs:2425 crates/desk-ui/src/window.rs:2562
-#: crates/desk-ui/src/window.rs:2752 crates/desk-ui/src/window.rs:2904
-#: crates/desk-ui/src/window.rs:2943 crates/desk-ui/src/window.rs:2995
-#: crates/desk-ui/src/window.rs:3114 crates/desk-ui/src/window.rs:3176
-#: crates/desk-ui/src/window.rs:3514 crates/desk-ui/src/window.rs:3656
-#: crates/desk-ui/src/window.rs:3915 crates/desk-ui/src/window.rs:4161
-#: crates/desk-ui/src/window.rs:4215 crates/desk-ui/src/window.rs:5166
+#: crates/desk-ui/src/window.rs:2430 crates/desk-ui/src/window.rs:2567
+#: crates/desk-ui/src/window.rs:2757 crates/desk-ui/src/window.rs:2909
+#: crates/desk-ui/src/window.rs:2948 crates/desk-ui/src/window.rs:3000
+#: crates/desk-ui/src/window.rs:3119 crates/desk-ui/src/window.rs:3181
+#: crates/desk-ui/src/window.rs:3519 crates/desk-ui/src/window.rs:3661
+#: crates/desk-ui/src/window.rs:3920 crates/desk-ui/src/window.rs:4166
+#: crates/desk-ui/src/window.rs:4220 crates/desk-ui/src/window.rs:5175
 #: crates/desk-ui/src/window/format_actions.rs:430
 #: crates/desk-ui/src/window/format_actions.rs:567
-#: crates/desk-ui/src/window/objects.rs:444
-#: crates/desk-ui/src/window/objects.rs:475
+#: crates/desk-ui/src/window/objects.rs:463
+#: crates/desk-ui/src/window/objects.rs:494
 msgid "_Cancel"
 msgstr "_Avbryt"
 
 #: crates/desk-tables/src/area.rs:521 crates/desk-ui/src/styles_drawer.rs:685
-#: crates/desk-ui/src/window.rs:3115
+#: crates/desk-ui/src/window.rs:3120
 #: crates/desk-ui/src/window/format_actions.rs:431
-#: crates/desk-ui/src/window/objects.rs:476
+#: crates/desk-ui/src/window/objects.rs:495
 #: crates/desk-ui/src/window/rename.rs:43
 msgid "_Rename"
 msgstr "_Byt namn"
@@ -361,7 +361,7 @@ msgstr "Diagram"
 #: crates/desk-ui/src/export.rs:624 crates/desk-ui/src/export.rs:636
 #: crates/desk-ui/src/formatting.rs:314 crates/desk-ui/src/formatting.rs:517
 #: crates/desk-ui/src/inspector.rs:171 crates/desk-ui/src/links_pane.rs:85
-#: crates/desk-ui/src/links_pane.rs:611 crates/desk-ui/src/shape_library.rs:701
+#: crates/desk-ui/src/links_pane.rs:611 crates/desk-ui/src/shape_library.rs:702
 #: crates/desk-ui/src/writing_tools.rs:116
 msgid "Document"
 msgstr "Dokument"
@@ -454,7 +454,7 @@ msgstr "_Blad"
 msgid "_Duplicate Sheet"
 msgstr "_Duplicera blad"
 
-#: crates/desk-tables/src/main.rs:122 crates/desk-ui/src/commands.rs:1206
+#: crates/desk-tables/src/main.rs:122 crates/desk-ui/src/commands.rs:1226
 msgid "Re_name…"
 msgstr "_Byt namn…"
 
@@ -467,11 +467,11 @@ msgid "Move _Right"
 msgstr "Flytta _höger"
 
 #: crates/desk-tables/src/main.rs:125 crates/desk-tables/src/main.rs:133
-#: crates/desk-ui/src/commands.rs:958 crates/desk-ui/src/commands.rs:1503
+#: crates/desk-ui/src/commands.rs:978 crates/desk-ui/src/commands.rs:1530
 #: crates/desk-ui/src/custom_format.rs:305
 #: crates/desk-ui/src/shape_popover.rs:734 crates/desk-ui/src/templates.rs:562
-#: crates/desk-ui/src/thumbnails.rs:717 crates/desk-ui/src/window.rs:3177
-#: crates/desk-ui/src/window.rs:3916 crates/desk-ui/src/window/objects.rs:445
+#: crates/desk-ui/src/thumbnails.rs:717 crates/desk-ui/src/window.rs:3182
+#: crates/desk-ui/src/window.rs:3921 crates/desk-ui/src/window/objects.rs:464
 msgid "_Delete"
 msgstr "_Radera"
 
@@ -602,7 +602,7 @@ msgstr "_Välj…"
 msgid "_Blank Sheet"
 msgstr "_Tomt blad"
 
-#: crates/desk-tables/src/menus.rs:134 crates/desk-ui/src/commands.rs:514
+#: crates/desk-tables/src/menus.rs:134 crates/desk-ui/src/commands.rs:534
 msgid "_Duplicate"
 msgstr "_Duplicera"
 
@@ -681,7 +681,7 @@ msgid "Sharpness"
 msgstr "Skärpa"
 
 #: crates/desk-ui/src/adjust_dialog.rs:183
-#: crates/desk-ui/src/picture_pane.rs:154 crates/desk-ui/src/undo_names.rs:240
+#: crates/desk-ui/src/picture_pane.rs:154 crates/desk-ui/src/undo_names.rs:246
 msgid "Reset Image"
 msgstr "Återställ bild"
 
@@ -702,7 +702,7 @@ msgid "Corner"
 msgstr "Vinklad"
 
 #: crates/desk-ui/src/arrange_pane.rs:232 crates/desk-ui/src/formatting.rs:340
-#: crates/desk-ui/src/inspector.rs:128 crates/desk-ui/src/window.rs:4481
+#: crates/desk-ui/src/inspector.rs:128 crates/desk-ui/src/window.rs:4486
 msgid "Arrange"
 msgstr "Ordna"
 
@@ -797,7 +797,7 @@ msgid "On"
 msgstr "På"
 
 #: crates/desk-ui/src/arrange_pane.rs:306 crates/desk-ui/src/fill_rows.rs:38
-#: crates/desk-ui/src/undo_names.rs:279
+#: crates/desk-ui/src/undo_names.rs:285
 msgid "Original Size"
 msgstr "Originalstorlek"
 
@@ -805,7 +805,7 @@ msgstr "Originalstorlek"
 msgid "The size the picture was made at"
 msgstr "Storleken som bilden gjordes i"
 
-#: crates/desk-ui/src/arrange_pane.rs:317 crates/desk-ui/src/undo_names.rs:284
+#: crates/desk-ui/src/arrange_pane.rs:317 crates/desk-ui/src/undo_names.rs:290
 msgid "Rotate"
 msgstr "Rotera"
 
@@ -920,7 +920,7 @@ msgid "Bottom"
 msgstr "Nederkant"
 
 #: crates/desk-ui/src/arrange_pane.rs:390
-#: crates/desk-ui/src/graphic_pane.rs:175 crates/desk-ui/src/undo_names.rs:286
+#: crates/desk-ui/src/graphic_pane.rs:175 crates/desk-ui/src/undo_names.rs:292
 msgid "Title Position"
 msgstr "Rubrikposition"
 
@@ -968,7 +968,7 @@ msgstr "Sidhuvud"
 msgid "_Position"
 msgstr "_Position"
 
-#: crates/desk-ui/src/auto_numbers.rs:55 crates/desk-ui/src/commands.rs:1530
+#: crates/desk-ui/src/auto_numbers.rs:55 crates/desk-ui/src/commands.rs:1557
 msgid "_Alignment"
 msgstr "_Justering"
 
@@ -977,7 +977,7 @@ msgstr "_Justering"
 msgid "Left"
 msgstr "Vänster"
 
-#: crates/desk-ui/src/auto_numbers.rs:58 crates/desk-ui/src/commands.rs:878
+#: crates/desk-ui/src/auto_numbers.rs:58 crates/desk-ui/src/commands.rs:898
 #: crates/desk-ui/src/format_pane.rs:61
 #: crates/desk-ui/src/object_text_pane.rs:61 crates/desk-ui/src/tab_stops.rs:42
 #: crates/desk-ui/src/table_pane.rs:376
@@ -1047,7 +1047,7 @@ msgid "Gray Ball"
 msgstr "Grå kula"
 
 #: crates/desk-ui/src/bullet_pictures.rs:42
-#: crates/desk-ui/src/shape_library.rs:590
+#: crates/desk-ui/src/shape_library.rs:591
 msgid "Check Mark"
 msgstr "Bock"
 
@@ -1090,8 +1090,8 @@ msgstr ""
 "dokumentet."
 
 #: crates/desk-ui/src/captured_pages.rs:30
-#: crates/desk-ui/src/page_templates.rs:32 crates/desk-ui/src/window.rs:2936
-#: crates/desk-ui/src/window.rs:3107
+#: crates/desk-ui/src/page_templates.rs:32 crates/desk-ui/src/window.rs:2941
+#: crates/desk-ui/src/window.rs:3112
 msgid "_Name"
 msgstr "_Namn"
 
@@ -1100,26 +1100,26 @@ msgid "Captured"
 msgstr "Fångad"
 
 #: crates/desk-ui/src/captured_pages.rs:45
-#: crates/desk-ui/src/function_browser.rs:139 crates/desk-ui/src/window.rs:4456
+#: crates/desk-ui/src/function_browser.rs:139 crates/desk-ui/src/window.rs:4461
 #: crates/desk-ui/src/window/header.rs:92
 #: crates/desk-ui/src/window/header.rs:95
 msgid "Insert"
 msgstr "Infoga"
 
-#: crates/desk-ui/src/captured_pages.rs:51
+#: crates/desk-ui/src/captured_pages.rs:51 crates/desk-ui/src/commands.rs:1348
 #: crates/desk-ui/src/custom_format.rs:262
 #: crates/desk-ui/src/page_templates.rs:69
 #: crates/desk-ui/src/page_templates.rs:73
 #: crates/desk-ui/src/ready_fills.rs:279 crates/desk-ui/src/undo_names.rs:45
-#: crates/desk-ui/src/window.rs:6229
+#: crates/desk-ui/src/window.rs:6261
 msgid "Delete"
 msgstr "Radera"
 
 #: crates/desk-ui/src/captured_pages.rs:78 crates/desk-ui/src/export.rs:200
-#: crates/desk-ui/src/lib.rs:212 crates/desk-ui/src/page_templates.rs:106
+#: crates/desk-ui/src/lib.rs:213 crates/desk-ui/src/page_templates.rs:106
 #: crates/desk-ui/src/replace_file.rs:97
-#: crates/desk-ui/src/styles_drawer.rs:560 crates/desk-ui/src/window.rs:2582
-#: crates/desk-ui/src/window.rs:3810 crates/desk-ui/src/window.rs:5775
+#: crates/desk-ui/src/styles_drawer.rs:560 crates/desk-ui/src/window.rs:2587
+#: crates/desk-ui/src/window.rs:3815 crates/desk-ui/src/window.rs:5786
 #: crates/desk-ui/src/window/format_actions.rs:452
 #: crates/desk-ui/src/window/insert_actions.rs:157
 msgid "_Close"
@@ -1310,8 +1310,8 @@ msgid "Category Axis"
 msgstr "Kategoriaxel"
 
 #: crates/desk-ui/src/chart_pane.rs:56
-#: crates/desk-ui/src/editing/objects.rs:2026
-#: crates/desk-ui/src/editing/objects.rs:2054 crates/desk-ui/src/effects.rs:100
+#: crates/desk-ui/src/editing/objects.rs:2040
+#: crates/desk-ui/src/editing/objects.rs:2068 crates/desk-ui/src/effects.rs:100
 #: crates/desk-ui/src/export.rs:81
 msgid "Default"
 msgstr "Standard"
@@ -1432,7 +1432,7 @@ msgstr "Värde (Y2)"
 msgid "Chart Type"
 msgstr "Diagramtyp"
 
-#: crates/desk-ui/src/chart_pane.rs:326 crates/desk-ui/src/undo_names.rs:256
+#: crates/desk-ui/src/chart_pane.rs:326 crates/desk-ui/src/undo_names.rs:262
 #: crates/desk-ui/src/window/tables.rs:189
 msgid "3D"
 msgstr "3D"
@@ -1528,7 +1528,7 @@ msgstr "Fasade kanter"
 msgid "Bar Shape"
 msgstr "Stapelform"
 
-#: crates/desk-ui/src/chart_pane.rs:378 crates/desk-ui/src/shape_library.rs:476
+#: crates/desk-ui/src/chart_pane.rs:378 crates/desk-ui/src/shape_library.rs:477
 msgid "Cylinder"
 msgstr "Cylinder"
 
@@ -1560,13 +1560,13 @@ msgstr "3D-scen"
 msgid "Text Of"
 msgstr "Text för"
 
-#: crates/desk-ui/src/chart_pane.rs:405 crates/desk-ui/src/commands.rs:859
+#: crates/desk-ui/src/chart_pane.rs:405 crates/desk-ui/src/commands.rs:879
 #: crates/desk-ui/src/fonts.rs:180 crates/desk-ui/src/object_text_pane.rs:44
 #: crates/desk-ui/src/table_pane.rs:359
 msgid "Bold"
 msgstr "Fet"
 
-#: crates/desk-ui/src/chart_pane.rs:406 crates/desk-ui/src/commands.rs:860
+#: crates/desk-ui/src/chart_pane.rs:406 crates/desk-ui/src/commands.rs:880
 #: crates/desk-ui/src/fonts.rs:175 crates/desk-ui/src/object_text_pane.rs:45
 #: crates/desk-ui/src/table_pane.rs:360
 msgid "Italic"
@@ -1757,7 +1757,7 @@ msgstr "Referenslinjer"
 msgid "Series"
 msgstr "Serie"
 
-#: crates/desk-ui/src/chart_pane.rs:561 crates/desk-ui/src/undo_names.rs:273
+#: crates/desk-ui/src/chart_pane.rs:561 crates/desk-ui/src/undo_names.rs:279
 msgid "Label Position"
 msgstr "Etikettposition"
 
@@ -1917,1574 +1917,1598 @@ msgstr "Dokumentfärg"
 msgid "Custom…"
 msgstr "Anpassad…"
 
-#: crates/desk-ui/src/commands.rs:461 crates/desk-ui/src/commands.rs:472
+#: crates/desk-ui/src/commands.rs:481 crates/desk-ui/src/commands.rs:492
 msgid "New document"
 msgstr "Nytt dokument"
 
-#: crates/desk-ui/src/commands.rs:466
+#: crates/desk-ui/src/commands.rs:486
 msgid "_New Document"
 msgstr "_Nytt dokument"
 
-#: crates/desk-ui/src/commands.rs:467 crates/desk-ui/src/commands.rs:485
+#: crates/desk-ui/src/commands.rs:487 crates/desk-ui/src/commands.rs:505
 msgid "New…"
 msgstr "Ny…"
 
-#: crates/desk-ui/src/commands.rs:479
+#: crates/desk-ui/src/commands.rs:499
 msgid "New window"
 msgstr "Nytt fönster"
 
-#: crates/desk-ui/src/commands.rs:484
+#: crates/desk-ui/src/commands.rs:504
 msgid "_New Window"
 msgstr "_Nytt fönster"
 
-#: crates/desk-ui/src/commands.rs:488
+#: crates/desk-ui/src/commands.rs:508
 msgid "Open a document"
 msgstr "Öppna ett dokument"
 
-#: crates/desk-ui/src/commands.rs:493
+#: crates/desk-ui/src/commands.rs:513
 msgid "_Open…"
 msgstr "Ö_ppna…"
 
-#: crates/desk-ui/src/commands.rs:494
+#: crates/desk-ui/src/commands.rs:514
 msgid "_Clear List"
 msgstr "_Rensa listan"
 
-#: crates/desk-ui/src/commands.rs:495
+#: crates/desk-ui/src/commands.rs:515
 msgid "Clear the list of recent documents"
 msgstr "Rensa listan över senaste dokument"
 
-#: crates/desk-ui/src/commands.rs:497 crates/desk-ui/src/window.rs:2866
+#: crates/desk-ui/src/commands.rs:517 crates/desk-ui/src/window.rs:2871
 msgid "Save"
 msgstr "Spara"
 
-#: crates/desk-ui/src/commands.rs:497 crates/desk-ui/src/window.rs:4163
+#: crates/desk-ui/src/commands.rs:517 crates/desk-ui/src/window.rs:4168
 msgid "_Save"
 msgstr "_Spara"
 
-#: crates/desk-ui/src/commands.rs:500
+#: crates/desk-ui/src/commands.rs:520
 msgid "Save As"
 msgstr "Spara som"
 
-#: crates/desk-ui/src/commands.rs:505
+#: crates/desk-ui/src/commands.rs:525
 msgid "Save _As…"
 msgstr "Spara s_om…"
 
-#: crates/desk-ui/src/commands.rs:506
+#: crates/desk-ui/src/commands.rs:526
 msgid "Print"
 msgstr "Skriv ut"
 
-#: crates/desk-ui/src/commands.rs:506
+#: crates/desk-ui/src/commands.rs:526
 msgid "_Print…"
 msgstr "Skriv _ut…"
 
-#: crates/desk-ui/src/commands.rs:509 crates/desk-ui/src/commands.rs:948
+#: crates/desk-ui/src/commands.rs:529 crates/desk-ui/src/commands.rs:968
 #: crates/desk-ui/src/undo_names.rs:68
 msgid "Duplicate"
 msgstr "Duplicera"
 
-#: crates/desk-ui/src/commands.rs:517
+#: crates/desk-ui/src/commands.rs:537
 msgid "Document info"
 msgstr "Dokumentinfo"
 
-#: crates/desk-ui/src/commands.rs:522
+#: crates/desk-ui/src/commands.rs:542
 msgid "Document _Info"
 msgstr "Dokument_info"
 
-#: crates/desk-ui/src/commands.rs:526
+#: crates/desk-ui/src/commands.rs:546
 msgid "Close the document"
 msgstr "Stäng dokumentet"
 
-#: crates/desk-ui/src/commands.rs:531
+#: crates/desk-ui/src/commands.rs:551
 msgid "C_lose"
 msgstr "_Stäng"
 
-#: crates/desk-ui/src/commands.rs:534
+#: crates/desk-ui/src/commands.rs:554
 msgid "Close the window"
 msgstr "Stäng fönstret"
 
-#: crates/desk-ui/src/commands.rs:539
+#: crates/desk-ui/src/commands.rs:559
 msgid "Close _Window"
 msgstr "Stäng _fönster"
 
-#: crates/desk-ui/src/commands.rs:542
+#: crates/desk-ui/src/commands.rs:562
 msgid "Close all windows"
 msgstr "Stäng alla fönster"
 
-#: crates/desk-ui/src/commands.rs:547
+#: crates/desk-ui/src/commands.rs:567
 msgid "Close _All Windows"
 msgstr "Stäng _alla fönster"
 
-#: crates/desk-ui/src/commands.rs:548
+#: crates/desk-ui/src/commands.rs:568
 msgid "Move Tab to _New Window"
 msgstr "Flytta fliken till _nytt fönster"
 
-#: crates/desk-ui/src/commands.rs:549
+#: crates/desk-ui/src/commands.rs:569
 msgid "_Merge All Windows"
 msgstr "_Slå samman alla fönster"
 
-#: crates/desk-ui/src/commands.rs:552
+#: crates/desk-ui/src/commands.rs:572
 msgid "Previous or next document"
 msgstr "Föregående eller nästa dokument"
 
-#: crates/desk-ui/src/commands.rs:558
+#: crates/desk-ui/src/commands.rs:578
 msgid "Next or previous document"
 msgstr "Nästa eller föregående dokument"
 
-#: crates/desk-ui/src/commands.rs:564
+#: crates/desk-ui/src/commands.rs:584
 msgid "First to ninth document"
 msgstr "Första till nionde dokumentet"
 
-#: crates/desk-ui/src/commands.rs:571 crates/desk-ui/src/preferences.rs:890
+#: crates/desk-ui/src/commands.rs:591 crates/desk-ui/src/preferences.rs:890
 msgid "Preferences"
 msgstr "Inställningar"
 
-#: crates/desk-ui/src/commands.rs:576
+#: crates/desk-ui/src/commands.rs:596
 msgid "_Preferences"
 msgstr "_Inställningar"
 
-#: crates/desk-ui/src/commands.rs:577
+#: crates/desk-ui/src/commands.rs:597
 msgid "Settings…"
 msgstr "Inställningar…"
 
-#: crates/desk-ui/src/commands.rs:580
+#: crates/desk-ui/src/commands.rs:600
 msgid "Keyboard shortcuts"
 msgstr "Kortkommandon"
 
-#: crates/desk-ui/src/commands.rs:585
+#: crates/desk-ui/src/commands.rs:605
 msgid "_Keyboard Shortcuts"
 msgstr "_Kortkommandon"
 
-#: crates/desk-ui/src/commands.rs:588
+#: crates/desk-ui/src/commands.rs:608
 msgid "Search commands"
 msgstr "Sök kommandon"
 
-#: crates/desk-ui/src/commands.rs:593
+#: crates/desk-ui/src/commands.rs:613
 msgid "Search _Commands…"
 msgstr "_Sök kommandon…"
 
-#: crates/desk-ui/src/commands.rs:594
+#: crates/desk-ui/src/commands.rs:614
 msgid "Help"
 msgstr "Hjälp"
 
-#: crates/desk-ui/src/commands.rs:594
+#: crates/desk-ui/src/commands.rs:614
 msgid "_Help"
 msgstr "_Hjälp"
 
-#: crates/desk-ui/src/commands.rs:595
+#: crates/desk-ui/src/commands.rs:615
 msgid "Main menu"
 msgstr "Huvudmeny"
 
-#: crates/desk-ui/src/commands.rs:597
+#: crates/desk-ui/src/commands.rs:617
 msgid "Context menu"
 msgstr "Snabbmeny"
 
-#: crates/desk-ui/src/commands.rs:602
+#: crates/desk-ui/src/commands.rs:622
 msgid "Quit"
 msgstr "Avsluta"
 
-#: crates/desk-ui/src/commands.rs:606
+#: crates/desk-ui/src/commands.rs:626
 msgid "Show the sidebar"
 msgstr "Visa sidofältet"
 
-#: crates/desk-ui/src/commands.rs:613 crates/desk-ui/src/window/header.rs:146
+#: crates/desk-ui/src/commands.rs:633 crates/desk-ui/src/window/header.rs:146
 #: crates/desk-ui/src/window/header.rs:148
 msgid "Inspector"
 msgstr "Inspektör"
 
-#: crates/desk-ui/src/commands.rs:623
+#: crates/desk-ui/src/commands.rs:643
 msgid "Next tab of the Inspector"
 msgstr "Visa nästa flik i inspektören"
 
-#: crates/desk-ui/src/commands.rs:628
+#: crates/desk-ui/src/commands.rs:648
 msgid "Show Next Inspector Tab"
 msgstr "Visa nästa flik i inspektören"
 
-#: crates/desk-ui/src/commands.rs:631
+#: crates/desk-ui/src/commands.rs:651
 msgid "Previous tab of the Inspector"
 msgstr "Visa föregående flik i inspektören"
 
-#: crates/desk-ui/src/commands.rs:636
+#: crates/desk-ui/src/commands.rs:656
 msgid "Show Previous Inspector Tab"
 msgstr "Visa föregående flik i inspektören"
 
-#: crates/desk-ui/src/commands.rs:639
+#: crates/desk-ui/src/commands.rs:659
 msgid "Show the styles in the sidebar"
 msgstr "Visa stilarna i sidofältet"
 
-#: crates/desk-ui/src/commands.rs:644
+#: crates/desk-ui/src/commands.rs:664
 msgid "_Styles"
 msgstr "St_ilar"
 
-#: crates/desk-ui/src/commands.rs:647
+#: crates/desk-ui/src/commands.rs:667
 msgid "Show colors"
 msgstr "Visa färger"
 
-#: crates/desk-ui/src/commands.rs:652
+#: crates/desk-ui/src/commands.rs:672
 msgid "_Colors…"
 msgstr "_Färger…"
 
-#: crates/desk-ui/src/commands.rs:656
+#: crates/desk-ui/src/commands.rs:676
 msgid "Show the functions"
 msgstr "Visa funktionerna"
 
-#: crates/desk-ui/src/commands.rs:663 crates/desk-ui/src/find.rs:309
+#: crates/desk-ui/src/commands.rs:683 crates/desk-ui/src/find.rs:309
 msgid "Find & Replace"
 msgstr "Sök och ersätt"
 
-#: crates/desk-ui/src/commands.rs:670 crates/desk-ui/src/find.rs:212
+#: crates/desk-ui/src/commands.rs:690 crates/desk-ui/src/find.rs:212
 #: crates/desk-ui/src/find.rs:216 crates/desk-ui/src/find.rs:271
 #: crates/desk-ui/src/undo_names.rs:154
 msgid "Replace"
 msgstr "Ersätt"
 
-#: crates/desk-ui/src/commands.rs:677
+#: crates/desk-ui/src/commands.rs:697
 msgid "Find next"
 msgstr "Sök nästa"
 
-#: crates/desk-ui/src/commands.rs:684
+#: crates/desk-ui/src/commands.rs:704
 msgid "Find previous"
 msgstr "Sök föregående"
 
-#: crates/desk-ui/src/commands.rs:691
+#: crates/desk-ui/src/commands.rs:711
 msgid "Use selection for Find"
 msgstr "Använd markering för sökning"
 
-#: crates/desk-ui/src/commands.rs:699
+#: crates/desk-ui/src/commands.rs:719
 msgid "Jump to the selection"
 msgstr "Hoppa till markeringen"
 
-#: crates/desk-ui/src/commands.rs:706
+#: crates/desk-ui/src/commands.rs:726
 #: crates/desk-ui/src/document_controls.rs:441
 msgid "Go to Page"
 msgstr "Gå till sida"
 
-#: crates/desk-ui/src/commands.rs:711
+#: crates/desk-ui/src/commands.rs:731
 msgid "Page…"
 msgstr "Sida…"
 
-#: crates/desk-ui/src/commands.rs:715
+#: crates/desk-ui/src/commands.rs:735
 msgid "Show the search results in the sidebar"
 msgstr "Visa sökresultaten i sidofältet"
 
-#: crates/desk-ui/src/commands.rs:720
+#: crates/desk-ui/src/commands.rs:740
 msgid "Searc_h Results"
 msgstr "Sökres_ultat"
 
-#: crates/desk-ui/src/commands.rs:723 crates/desk-ui/src/spelling_window.rs:103
+#: crates/desk-ui/src/commands.rs:743 crates/desk-ui/src/spelling_window.rs:103
 #: crates/desk-ui/src/spelling_window.rs:109
 msgid "Spelling and Grammar"
 msgstr "Stavning och grammatik"
 
-#: crates/desk-ui/src/commands.rs:728 crates/desk-ui/src/window.rs:6029
+#: crates/desk-ui/src/commands.rs:748 crates/desk-ui/src/window.rs:6044
 msgid "Spe_lling and Grammar"
 msgstr "Stavning o_ch grammatik"
 
-#: crates/desk-ui/src/commands.rs:729
+#: crates/desk-ui/src/commands.rs:749
 msgid "Show Spelling and Grammar"
 msgstr "Visa stavning och grammatik"
 
-#: crates/desk-ui/src/commands.rs:732
+#: crates/desk-ui/src/commands.rs:752
 msgid "Zoom in"
 msgstr "Zooma in"
 
-#: crates/desk-ui/src/commands.rs:739
+#: crates/desk-ui/src/commands.rs:759
 msgid "Zoom out"
 msgstr "Zooma ut"
 
-#: crates/desk-ui/src/commands.rs:746
+#: crates/desk-ui/src/commands.rs:766
 msgid "Actual size"
 msgstr "Verklig storlek"
 
-#: crates/desk-ui/src/commands.rs:753
+#: crates/desk-ui/src/commands.rs:773
 msgid "Zoom to the selection"
 msgstr "Zooma till markering"
 
-#: crates/desk-ui/src/commands.rs:758
+#: crates/desk-ui/src/commands.rs:778
 msgid "Zoom to _Selection"
 msgstr "Zooma till _markering"
 
-#: crates/desk-ui/src/commands.rs:760
+#: crates/desk-ui/src/commands.rs:780
 msgid "Fullscreen"
 msgstr "Helskärm"
 
-#: crates/desk-ui/src/commands.rs:761
+#: crates/desk-ui/src/commands.rs:781
 msgid "_Fullscreen"
 msgstr "Hel_skärm"
 
-#: crates/desk-ui/src/commands.rs:762
+#: crates/desk-ui/src/commands.rs:782
 msgid "Enter Full Screen"
 msgstr "Helskärm"
 
-#: crates/desk-ui/src/commands.rs:764
+#: crates/desk-ui/src/commands.rs:784
 msgid "Undo"
 msgstr "Ångra"
 
-#: crates/desk-ui/src/commands.rs:767
+#: crates/desk-ui/src/commands.rs:787
 msgid "Redo"
 msgstr "Gör om"
 
-#: crates/desk-ui/src/commands.rs:772 crates/desk-ui/src/undo_names.rs:207
+#: crates/desk-ui/src/commands.rs:792 crates/desk-ui/src/undo_names.rs:207
 msgid "Cut"
 msgstr "Klipp ut"
 
-#: crates/desk-ui/src/commands.rs:773 crates/desk-ui/src/commands.rs:1499
+#: crates/desk-ui/src/commands.rs:793 crates/desk-ui/src/commands.rs:1526
 msgid "Cu_t"
 msgstr "Kli_pp ut"
 
-#: crates/desk-ui/src/commands.rs:775
+#: crates/desk-ui/src/commands.rs:795
 msgid "Copy"
 msgstr "Kopiera"
 
-#: crates/desk-ui/src/commands.rs:776 crates/desk-ui/src/commands.rs:1500
+#: crates/desk-ui/src/commands.rs:796 crates/desk-ui/src/commands.rs:1527
 #: crates/desk-ui/src/warnings.rs:82
 msgid "_Copy"
 msgstr "_Kopiera"
 
-#: crates/desk-ui/src/commands.rs:778 crates/desk-ui/src/undo_names.rs:149
+#: crates/desk-ui/src/commands.rs:798 crates/desk-ui/src/undo_names.rs:149
 msgid "Paste"
 msgstr "Klistra in"
 
-#: crates/desk-ui/src/commands.rs:779 crates/desk-ui/src/commands.rs:1501
+#: crates/desk-ui/src/commands.rs:799 crates/desk-ui/src/commands.rs:1528
 msgid "_Paste"
 msgstr "Kli_stra in"
 
-#: crates/desk-ui/src/commands.rs:784
+#: crates/desk-ui/src/commands.rs:804
 msgid "Paste and match style"
 msgstr "Klistra in och matcha stil"
 
-#: crates/desk-ui/src/commands.rs:789
+#: crates/desk-ui/src/commands.rs:809
 msgid "Paste and _Match Style"
 msgstr "Klistra in och _matcha stil"
 
-#: crates/desk-ui/src/commands.rs:793
+#: crates/desk-ui/src/commands.rs:813
 msgid "Select all"
 msgstr "Markera allt"
 
-#: crates/desk-ui/src/commands.rs:798 crates/desk-ui/src/commands.rs:1504
+#: crates/desk-ui/src/commands.rs:818 crates/desk-ui/src/commands.rs:1531
 msgid "Select _All"
 msgstr "Markera _allt"
 
-#: crates/desk-ui/src/commands.rs:801
+#: crates/desk-ui/src/commands.rs:821
 msgid "Deselect all"
 msgstr "Avmarkera allt"
 
-#: crates/desk-ui/src/commands.rs:806 crates/desk-ui/src/window.rs:3621
+#: crates/desk-ui/src/commands.rs:826 crates/desk-ui/src/window.rs:3626
 msgid "_Deselect All"
 msgstr "Avmar_kera allt"
 
-#: crates/desk-ui/src/commands.rs:809
+#: crates/desk-ui/src/commands.rs:829
 msgid "Special characters"
 msgstr "Specialtecken"
 
-#: crates/desk-ui/src/commands.rs:814
+#: crates/desk-ui/src/commands.rs:834
 msgid "Special _Characters…"
 msgstr "S_pecialtecken…"
 
-#: crates/desk-ui/src/commands.rs:815
+#: crates/desk-ui/src/commands.rs:835
 msgid "Emoji & Symbols"
 msgstr "Emojier och symboler"
 
-#: crates/desk-ui/src/commands.rs:816
+#: crates/desk-ui/src/commands.rs:836
 msgid "Line break"
 msgstr "Radbrytning"
 
-#: crates/desk-ui/src/commands.rs:818
+#: crates/desk-ui/src/commands.rs:838
 msgid "Delete the word before"
 msgstr "Radera ordet före"
 
-#: crates/desk-ui/src/commands.rs:824
+#: crates/desk-ui/src/commands.rs:844
 msgid "Move by word"
 msgstr "Flytta ett ord i taget"
 
-#: crates/desk-ui/src/commands.rs:830
+#: crates/desk-ui/src/commands.rs:850
 msgid "Move by paragraph"
 msgstr "Flytta ett stycke i taget"
 
-#: crates/desk-ui/src/commands.rs:836
+#: crates/desk-ui/src/commands.rs:856
 msgid "Start or end of the line"
 msgstr "Radens början eller slut"
 
-#: crates/desk-ui/src/commands.rs:842
+#: crates/desk-ui/src/commands.rs:862
 msgid "Start or end of the document"
 msgstr "Dokumentets början eller slut"
 
-#: crates/desk-ui/src/commands.rs:848
+#: crates/desk-ui/src/commands.rs:868
 msgid "Select while moving"
 msgstr "Markera under förflyttning"
 
-#: crates/desk-ui/src/commands.rs:854
+#: crates/desk-ui/src/commands.rs:874
 msgid "Change the level of a list item alone"
 msgstr "Ändra nivå för endast ett listobjekt"
 
-#: crates/desk-ui/src/commands.rs:859
+#: crates/desk-ui/src/commands.rs:879
 msgid "_Bold"
 msgstr "Fe_t"
 
-#: crates/desk-ui/src/commands.rs:860
+#: crates/desk-ui/src/commands.rs:880
 msgid "_Italic"
 msgstr "K_ursiv"
 
-#: crates/desk-ui/src/commands.rs:863 crates/desk-ui/src/fonts.rs:506
+#: crates/desk-ui/src/commands.rs:883 crates/desk-ui/src/fonts.rs:506
 #: crates/desk-ui/src/fonts.rs:507 crates/desk-ui/src/fonts.rs:521
 #: crates/desk-ui/src/object_text_pane.rs:49
 #: crates/desk-ui/src/table_pane.rs:361
 msgid "Underline"
 msgstr "Understrykning"
 
-#: crates/desk-ui/src/commands.rs:868
+#: crates/desk-ui/src/commands.rs:888
 msgid "_Underline"
 msgstr "U_nderstruken"
 
-#: crates/desk-ui/src/commands.rs:871
+#: crates/desk-ui/src/commands.rs:891
 msgid "Align left"
 msgstr "Vänsterjustera"
 
-#: crates/desk-ui/src/commands.rs:885
+#: crates/desk-ui/src/commands.rs:905
 msgid "Align right"
 msgstr "Högerjustera"
 
-#: crates/desk-ui/src/commands.rs:892
+#: crates/desk-ui/src/commands.rs:912
 msgid "Copy paragraph style"
 msgstr "Kopiera styckestil"
 
-#: crates/desk-ui/src/commands.rs:897
+#: crates/desk-ui/src/commands.rs:917
 msgid "Copy _Paragraph Style"
 msgstr "Kopiera _styckestil"
 
-#: crates/desk-ui/src/commands.rs:901
+#: crates/desk-ui/src/commands.rs:921
 msgid "Copy character style"
 msgstr "Kopiera teckenstil"
 
-#: crates/desk-ui/src/commands.rs:906
+#: crates/desk-ui/src/commands.rs:926
 msgid "Copy C_haracter Style"
 msgstr "Kopi_era teckenstil"
 
-#: crates/desk-ui/src/commands.rs:910
+#: crates/desk-ui/src/commands.rs:930
 msgid "Paste style"
 msgstr "Klistra in stil"
 
-#: crates/desk-ui/src/commands.rs:915
+#: crates/desk-ui/src/commands.rs:935
 msgid "Paste Sty_le"
 msgstr "Klist_ra in stil"
 
-#: crates/desk-ui/src/commands.rs:917
+#: crates/desk-ui/src/commands.rs:937
 msgid "Apply the style of the key"
 msgstr "Använd tangentens stil"
 
-#: crates/desk-ui/src/commands.rs:932
+#: crates/desk-ui/src/commands.rs:952
 msgid "Apply a style and drop the formatting over it"
 msgstr "Använd en stil och släpp formateringen ovanpå den"
 
-#: crates/desk-ui/src/commands.rs:939
+#: crates/desk-ui/src/commands.rs:959
 msgid "Find the next misspelled word"
 msgstr "Sök nästa felstavade ord"
 
-#: crates/desk-ui/src/commands.rs:944
+#: crates/desk-ui/src/commands.rs:964
 msgid "_Check Document Now"
 msgstr "_Kontrollera dokumentet nu"
 
-#: crates/desk-ui/src/commands.rs:953
+#: crates/desk-ui/src/commands.rs:973
 msgid "Dupl_icate"
 msgstr "Dupli_cera"
 
-#: crates/desk-ui/src/commands.rs:961
+#: crates/desk-ui/src/commands.rs:981
 msgid "Replace _Image…"
 msgstr "Ersätt bilde_n…"
 
-#: crates/desk-ui/src/commands.rs:967
+#: crates/desk-ui/src/commands.rs:987
 msgid "Choose an image, movie or sound"
 msgstr "Välj en bild, film eller ett ljud"
 
-#: crates/desk-ui/src/commands.rs:972
+#: crates/desk-ui/src/commands.rs:992
 msgid "_Image, Movie or Sound…"
 msgstr "Bild, film eller l_jud…"
 
-#: crates/desk-ui/src/commands.rs:973 crates/desk-ui/src/fill_rows.rs:155
+#: crates/desk-ui/src/commands.rs:993 crates/desk-ui/src/fill_rows.rs:155
 msgid "Choose…"
 msgstr "Välj…"
 
-#: crates/desk-ui/src/commands.rs:977
+#: crates/desk-ui/src/commands.rs:997
 msgid "Insert an equation"
 msgstr "Infoga ekvation"
 
-#: crates/desk-ui/src/commands.rs:982
+#: crates/desk-ui/src/commands.rs:1002
 msgid "_Equation…"
 msgstr "E_kvation…"
 
-#: crates/desk-ui/src/commands.rs:987
+#: crates/desk-ui/src/commands.rs:1007
 msgid "Mask the picture"
 msgstr "Maskera bilden"
 
-#: crates/desk-ui/src/commands.rs:995
+#: crates/desk-ui/src/commands.rs:1015
 msgid "Bring to front"
 msgstr "Lägg längst fram"
 
-#: crates/desk-ui/src/commands.rs:1000
+#: crates/desk-ui/src/commands.rs:1020
 msgid "Bring to _Front"
 msgstr "L_ägg längst fram"
 
-#: crates/desk-ui/src/commands.rs:1004
+#: crates/desk-ui/src/commands.rs:1024
 msgid "Bring forward"
 msgstr "Flytta framåt"
 
-#: crates/desk-ui/src/commands.rs:1009
+#: crates/desk-ui/src/commands.rs:1029
 msgid "Bring _Forward"
 msgstr "Fl_ytta framåt"
 
-#: crates/desk-ui/src/commands.rs:1013
+#: crates/desk-ui/src/commands.rs:1033
 msgid "Send backward"
 msgstr "Flytta bakåt"
 
-#: crates/desk-ui/src/commands.rs:1018
+#: crates/desk-ui/src/commands.rs:1038
 msgid "Send _Backward"
 msgstr "Fly_tta bakåt"
 
-#: crates/desk-ui/src/commands.rs:1022
+#: crates/desk-ui/src/commands.rs:1042
 msgid "Send to back"
 msgstr "Lägg längst bak"
 
-#: crates/desk-ui/src/commands.rs:1027
+#: crates/desk-ui/src/commands.rs:1047
 msgid "Send to Bac_k"
 msgstr "Lägg längst _bak"
 
-#: crates/desk-ui/src/commands.rs:1031 crates/desk-ui/src/undo_names.rs:268
+#: crates/desk-ui/src/commands.rs:1051 crates/desk-ui/src/undo_names.rs:274
 msgid "Group"
 msgstr "Gruppera"
 
-#: crates/desk-ui/src/commands.rs:1036
+#: crates/desk-ui/src/commands.rs:1056
 msgid "_Group"
 msgstr "Gr_uppera"
 
-#: crates/desk-ui/src/commands.rs:1040 crates/desk-ui/src/undo_names.rs:287
+#: crates/desk-ui/src/commands.rs:1060 crates/desk-ui/src/undo_names.rs:293
 msgid "Ungroup"
 msgstr "Dela upp grupp"
 
-#: crates/desk-ui/src/commands.rs:1045
+#: crates/desk-ui/src/commands.rs:1065
 msgid "_Ungroup"
 msgstr "_Dela upp grupp"
 
-#: crates/desk-ui/src/commands.rs:1047
+#: crates/desk-ui/src/commands.rs:1067
 msgid "Lock"
 msgstr "Lås"
 
-#: crates/desk-ui/src/commands.rs:1048
+#: crates/desk-ui/src/commands.rs:1068
 msgid "_Lock"
 msgstr "_Lås"
 
-#: crates/desk-ui/src/commands.rs:1052
+#: crates/desk-ui/src/commands.rs:1072
 msgid "Unlock"
 msgstr "Lås upp"
 
-#: crates/desk-ui/src/commands.rs:1057
+#: crates/desk-ui/src/commands.rs:1077
 msgid "U_nlock"
 msgstr "L_ås upp"
 
-#: crates/desk-ui/src/commands.rs:1063
+#: crates/desk-ui/src/commands.rs:1083
 msgid "Define as text placeholder"
 msgstr "Definiera som textplatshållare"
 
-#: crates/desk-ui/src/commands.rs:1071
+#: crates/desk-ui/src/commands.rs:1091
 msgid "Define as media placeholder"
 msgstr "Definiera som mediaplatshållare"
 
-#: crates/desk-ui/src/commands.rs:1078
+#: crates/desk-ui/src/commands.rs:1098
 msgid "Nudge the selected objects"
 msgstr "Knuffa de markerade objekten"
 
-#: crates/desk-ui/src/commands.rs:1083
+#: crates/desk-ui/src/commands.rs:1103
 msgid "Deselect the objects"
 msgstr "Avmarkera objekten"
 
-#: crates/desk-ui/src/commands.rs:1087
+#: crates/desk-ui/src/commands.rs:1107
 msgid "Show ruler"
 msgstr "Visa linjal"
 
-#: crates/desk-ui/src/commands.rs:1092
+#: crates/desk-ui/src/commands.rs:1112
 msgid "_Ruler"
 msgstr "Lin_jal"
 
-#: crates/desk-ui/src/commands.rs:1093
+#: crates/desk-ui/src/commands.rs:1113
 msgid "Show Rulers"
 msgstr "Visa linjaler"
 
-#: crates/desk-ui/src/commands.rs:1096
+#: crates/desk-ui/src/commands.rs:1116
 msgid "Show invisibles (breaks and spaces)"
 msgstr "Visa osynliga tecken (brytningar och blanksteg)"
 
-#: crates/desk-ui/src/commands.rs:1101
+#: crates/desk-ui/src/commands.rs:1121
 msgid "_Invisibles"
 msgstr "Os_ynliga tecken"
 
-#: crates/desk-ui/src/commands.rs:1104
+#: crates/desk-ui/src/commands.rs:1124
 msgid "Show layout"
 msgstr "Visa layout"
 
-#: crates/desk-ui/src/commands.rs:1109
+#: crates/desk-ui/src/commands.rs:1129
 msgid "_Layout"
 msgstr "_Layout"
 
-#: crates/desk-ui/src/commands.rs:1112
+#: crates/desk-ui/src/commands.rs:1132
 msgid "Screen View"
 msgstr "Skärmvy"
 
-#: crates/desk-ui/src/commands.rs:1117
+#: crates/desk-ui/src/commands.rs:1137
 msgid "Scr_een View"
 msgstr "S_kärmvy"
 
-#: crates/desk-ui/src/commands.rs:1118
+#: crates/desk-ui/src/commands.rs:1138
 msgid "Enter Screen View"
 msgstr "Skärmvy"
 
-#: crates/desk-ui/src/commands.rs:1122
+#: crates/desk-ui/src/commands.rs:1142
 msgid "Comment on the selection or the word"
 msgstr "Kommentera markeringen eller ordet"
 
-#: crates/desk-ui/src/commands.rs:1127 crates/desk-ui/src/review_bar.rs:76
+#: crates/desk-ui/src/commands.rs:1147 crates/desk-ui/src/review_bar.rs:76
 msgid "Co_mment"
 msgstr "Ko_mmentar"
 
-#: crates/desk-ui/src/commands.rs:1131
+#: crates/desk-ui/src/commands.rs:1151
 msgid "Next comment"
 msgstr "Nästa kommentar"
 
-#: crates/desk-ui/src/commands.rs:1136 crates/desk-ui/src/comments_page.rs:209
+#: crates/desk-ui/src/commands.rs:1156 crates/desk-ui/src/comments_page.rs:209
 msgid "Next Comment"
 msgstr "Nästa kommentar"
 
-#: crates/desk-ui/src/commands.rs:1137
+#: crates/desk-ui/src/commands.rs:1157
 msgid "Show Next Comment or Change"
 msgstr "Nästa kommentar eller ändring"
 
-#: crates/desk-ui/src/commands.rs:1141
+#: crates/desk-ui/src/commands.rs:1161
 msgid "Previous comment"
 msgstr "Föregående kommentar"
 
-#: crates/desk-ui/src/commands.rs:1146 crates/desk-ui/src/comments_page.rs:207
+#: crates/desk-ui/src/commands.rs:1166 crates/desk-ui/src/comments_page.rs:207
 msgid "Previous Comment"
 msgstr "Föregående kommentar"
 
-#: crates/desk-ui/src/commands.rs:1147
+#: crates/desk-ui/src/commands.rs:1167
 msgid "Show Previous Comment or Change"
 msgstr "Föregående kommentar eller ändring"
 
-#: crates/desk-ui/src/commands.rs:1153
+#: crates/desk-ui/src/commands.rs:1173
 msgid "New slide"
 msgstr "Ny diabild"
 
-#: crates/desk-ui/src/commands.rs:1158
+#: crates/desk-ui/src/commands.rs:1178
 msgid "_New Slide"
 msgstr "_Ny diabild"
 
-#: crates/desk-ui/src/commands.rs:1161
+#: crates/desk-ui/src/commands.rs:1181
 msgid "Skip slide"
 msgstr "Överhoppning av diabild"
 
-#: crates/desk-ui/src/commands.rs:1166
+#: crates/desk-ui/src/commands.rs:1186
 msgid "_Skip Slide"
 msgstr "_Hoppa över diabild"
 
-#: crates/desk-ui/src/commands.rs:1169 crates/desk-ui/src/window/slides.rs:137
+#: crates/desk-ui/src/commands.rs:1189 crates/desk-ui/src/window/slides.rs:137
 #: crates/desk-ui/src/window/slides.rs:146
 msgid "Presenter Notes"
 msgstr "Presentatörsanteckningar"
 
-#: crates/desk-ui/src/commands.rs:1174
+#: crates/desk-ui/src/commands.rs:1194
 msgid "Presenter _Notes"
 msgstr "Presentatörs_anteckningar"
 
-#: crates/desk-ui/src/commands.rs:1175
+#: crates/desk-ui/src/commands.rs:1195
 msgid "Show Presenter Notes"
 msgstr "Visa presentatörsanteckningar"
 
-#: crates/desk-ui/src/commands.rs:1177
+#: crates/desk-ui/src/commands.rs:1197
 msgid "Previous or next slide"
 msgstr "Föregående eller nästa diabild"
 
-#: crates/desk-ui/src/commands.rs:1183
+#: crates/desk-ui/src/commands.rs:1203
 msgid "First or last slide"
 msgstr "Första eller sista diabilden"
 
-#: crates/desk-ui/src/commands.rs:1190
+#: crates/desk-ui/src/commands.rs:1210
 msgid "Play the presentation"
 msgstr "Spela upp presentationen"
 
-#: crates/desk-ui/src/commands.rs:1195
+#: crates/desk-ui/src/commands.rs:1215
 msgid "Play from _Start"
 msgstr "Spela upp från _början"
 
-#: crates/desk-ui/src/commands.rs:1197
+#: crates/desk-ui/src/commands.rs:1217
 msgid "Browse All Versions…"
 msgstr "Bläddra bland alla versioner…"
 
-#: crates/desk-ui/src/commands.rs:1197
+#: crates/desk-ui/src/commands.rs:1217
 msgid "_Browse Versions…"
 msgstr "_Bläddra bland versioner…"
 
-#: crates/desk-ui/src/commands.rs:1198
+#: crates/desk-ui/src/commands.rs:1218
 msgid "_PDF…"
 msgstr "_PDF…"
 
-#: crates/desk-ui/src/commands.rs:1199
+#: crates/desk-ui/src/commands.rs:1219
 msgid "_Word…"
 msgstr "_Word…"
 
-#: crates/desk-ui/src/commands.rs:1200
+#: crates/desk-ui/src/commands.rs:1220
 msgid "_EPUB…"
 msgstr "_EPUB…"
 
-#: crates/desk-ui/src/commands.rs:1201
+#: crates/desk-ui/src/commands.rs:1221
 msgid "_Lock Document"
 msgstr "Lås dokumen_t"
 
-#: crates/desk-ui/src/commands.rs:1202
+#: crates/desk-ui/src/commands.rs:1222
 msgid "_Language and Region…"
 msgstr "Språk och _region…"
 
-#: crates/desk-ui/src/commands.rs:1203
+#: crates/desk-ui/src/commands.rs:1223
 msgid "Language & Region…"
 msgstr "Språk och region…"
 
-#: crates/desk-ui/src/commands.rs:1204
+#: crates/desk-ui/src/commands.rs:1224
 msgid "Reduce File _Size…"
 msgstr "Minska _filstorlek…"
 
-#: crates/desk-ui/src/commands.rs:1205
+#: crates/desk-ui/src/commands.rs:1225
 msgid "Save a _Copy…"
 msgstr "Spara en _kopia…"
 
-#: crates/desk-ui/src/commands.rs:1207
+#: crates/desk-ui/src/commands.rs:1227
 msgid "_Move To…"
 msgstr "_Flytta till…"
 
-#: crates/desk-ui/src/commands.rs:1208
+#: crates/desk-ui/src/commands.rs:1228
 msgid "Revert to _Last Opened"
 msgstr "Återgå till _senast öppnade"
 
-#: crates/desk-ui/src/commands.rs:1209
+#: crates/desk-ui/src/commands.rs:1229
 msgid "_Import Styles…"
 msgstr "_Importera stilar…"
 
-#: crates/desk-ui/src/commands.rs:1210
+#: crates/desk-ui/src/commands.rs:1230
 msgid "Page _Thumbnails"
 msgstr "Sid_miniatyrer"
 
-#: crates/desk-ui/src/commands.rs:1211
+#: crates/desk-ui/src/commands.rs:1231
 msgid "Table of C_ontents"
 msgstr "Inne_hållsförteckning"
 
-#: crates/desk-ui/src/commands.rs:1212
+#: crates/desk-ui/src/commands.rs:1232
 msgid "Show Comments Pane"
 msgstr "Visa kommentarspanelen"
 
-#: crates/desk-ui/src/commands.rs:1212
+#: crates/desk-ui/src/commands.rs:1232
 msgid "_Comments"
 msgstr "K_ommentarer"
 
-#: crates/desk-ui/src/commands.rs:1213
+#: crates/desk-ui/src/commands.rs:1233
 msgid "Edit Page _Templates"
 msgstr "Redigera sid_mallar"
 
-#: crates/desk-ui/src/commands.rs:1215
+#: crates/desk-ui/src/commands.rs:1235
 msgid "Show _Guides"
 msgstr "_Visa guider"
 
-#: crates/desk-ui/src/commands.rs:1216
+#: crates/desk-ui/src/commands.rs:1236
 msgid "Show Page _Template Guides"
 msgstr "Visa sidm_allens guider"
 
-#: crates/desk-ui/src/commands.rs:1217
+#: crates/desk-ui/src/commands.rs:1237
 msgid "_Clear All Guides"
 msgstr "_Rensa alla guider"
 
-#: crates/desk-ui/src/commands.rs:1218
+#: crates/desk-ui/src/commands.rs:1238
 msgid "C_opy Guides"
 msgstr "_Kopiera guider"
 
-#: crates/desk-ui/src/commands.rs:1221
+#: crates/desk-ui/src/commands.rs:1241
 msgid "_Paste Guides"
 msgstr "K_listra in guider"
 
-#: crates/desk-ui/src/commands.rs:1224
+#: crates/desk-ui/src/commands.rs:1244
 msgid "Document _Warnings"
 msgstr "Dokument_varningar"
 
-#: crates/desk-ui/src/commands.rs:1224
+#: crates/desk-ui/src/commands.rs:1244
 msgid "Show Warnings"
 msgstr "Visa dokumentvarningar"
 
-#: crates/desk-ui/src/commands.rs:1225
+#: crates/desk-ui/src/commands.rs:1245
 msgid "As _Outline"
 msgstr "Som dis_position"
 
-#: crates/desk-ui/src/commands.rs:1226
+#: crates/desk-ui/src/commands.rs:1246
 msgid "_Auto"
 msgstr "_Auto"
 
-#: crates/desk-ui/src/commands.rs:1227
+#: crates/desk-ui/src/commands.rs:1247
 msgid "_Bigger"
 msgstr "_Större"
 
-#: crates/desk-ui/src/commands.rs:1228
+#: crates/desk-ui/src/commands.rs:1248
 msgid "_Smaller"
 msgstr "_Mindre"
 
-#: crates/desk-ui/src/commands.rs:1229
+#: crates/desk-ui/src/commands.rs:1249
 msgid "_Table"
 msgstr "T_abell"
 
-#: crates/desk-ui/src/commands.rs:1230 crates/desk-ui/src/shape_library.rs:297
+#: crates/desk-ui/src/commands.rs:1250 crates/desk-ui/src/shape_library.rs:298
 msgid "Te_xt Box"
 msgstr "_Textruta"
 
-#: crates/desk-ui/src/commands.rs:1231
+#: crates/desk-ui/src/commands.rs:1251
 msgid "3D _Object…"
 msgstr "_3D-objekt…"
 
-#: crates/desk-ui/src/commands.rs:1232
+#: crates/desk-ui/src/commands.rs:1252
 msgid "Record _Audio…"
 msgstr "_Spela in ljud…"
 
-#: crates/desk-ui/src/commands.rs:1233
+#: crates/desk-ui/src/commands.rs:1253
 msgid "Image _Gallery"
 msgstr "Bild_galleri"
 
-#: crates/desk-ui/src/commands.rs:1234 crates/desk-ui/src/shape_popover.rs:148
+#: crates/desk-ui/src/commands.rs:1254 crates/desk-ui/src/shape_popover.rs:148
 msgid "Dra_wing"
 msgstr "Te_ckning"
 
-#: crates/desk-ui/src/commands.rs:1237
+#: crates/desk-ui/src/commands.rs:1257
 msgid "_Blank Page"
 msgstr "_Tom sida"
 
-#: crates/desk-ui/src/commands.rs:1238 crates/desk-ui/src/page_templates.rs:57
+#: crates/desk-ui/src/commands.rs:1258 crates/desk-ui/src/page_templates.rs:57
 #: crates/desk-ui/src/undo_names.rs:72 crates/desk-ui/src/window/header.rs:262
 #: crates/desk-ui/src/window/header.rs:667
 msgid "Add Page"
 msgstr "Lägg till sida"
 
-#: crates/desk-ui/src/commands.rs:1240
+#: crates/desk-ui/src/commands.rs:1260
 msgid "_Page Break"
 msgstr "_Sidbrytning"
 
-#: crates/desk-ui/src/commands.rs:1241
+#: crates/desk-ui/src/commands.rs:1261
 msgid "Insert page break"
 msgstr "Infoga sidbrytning"
 
-#: crates/desk-ui/src/commands.rs:1244
+#: crates/desk-ui/src/commands.rs:1264
 msgid "_Column Break"
 msgstr "_Kolumnbrytning"
 
-#: crates/desk-ui/src/commands.rs:1245
+#: crates/desk-ui/src/commands.rs:1265
 msgid "Insert column break"
 msgstr "Infoga kolumnbrytning"
 
-#: crates/desk-ui/src/commands.rs:1248
+#: crates/desk-ui/src/commands.rs:1268
 msgid "_Layout Break"
 msgstr "_Layoutbrytning"
 
-#: crates/desk-ui/src/commands.rs:1249
+#: crates/desk-ui/src/commands.rs:1269
 msgid "Insert layout break"
 msgstr "Infoga layoutbrytning"
 
-#: crates/desk-ui/src/commands.rs:1251
+#: crates/desk-ui/src/commands.rs:1271
 msgid "_Section Break"
 msgstr "_Avsnittsbrytning"
 
-#: crates/desk-ui/src/commands.rs:1252
+#: crates/desk-ui/src/commands.rs:1272
 msgid "Insert section break"
 msgstr "Infoga avsnittsbrytning"
 
-#: crates/desk-ui/src/commands.rs:1255
+#: crates/desk-ui/src/commands.rs:1275
 msgid "_Captured Pages…"
 msgstr "_Fångade sidor…"
 
-#: crates/desk-ui/src/commands.rs:1256
+#: crates/desk-ui/src/commands.rs:1276
 msgid "_Auto Page Numbers…"
 msgstr "_Automatiska sidnummer…"
 
-#: crates/desk-ui/src/commands.rs:1257
+#: crates/desk-ui/src/commands.rs:1277
 msgid "Page _Number"
 msgstr "Sid_nummer"
 
-#: crates/desk-ui/src/commands.rs:1260
+#: crates/desk-ui/src/commands.rs:1280
 msgid "Page Co_unt"
 msgstr "Antal _sidor"
 
-#: crates/desk-ui/src/commands.rs:1263
+#: crates/desk-ui/src/commands.rs:1283
 msgid "_Date"
 msgstr "_Datum"
 
-#: crates/desk-ui/src/commands.rs:1264
+#: crates/desk-ui/src/commands.rs:1284
 msgid "Date & Time"
 msgstr "Datum och tid"
 
-#: crates/desk-ui/src/commands.rs:1266
+#: crates/desk-ui/src/commands.rs:1286
 msgid "_File Name"
 msgstr "_Filnamn"
 
-#: crates/desk-ui/src/commands.rs:1267
+#: crates/desk-ui/src/commands.rs:1287
 msgid "Foot_note"
 msgstr "F_otnot"
 
-#: crates/desk-ui/src/commands.rs:1270
+#: crates/desk-ui/src/commands.rs:1290
 msgid "Ne_xt Note"
 msgstr "Näs_ta not"
 
-#: crates/desk-ui/src/commands.rs:1271
+#: crates/desk-ui/src/commands.rs:1291
 msgid "Pre_vious Note"
 msgstr "Föregående _not"
 
-#: crates/desk-ui/src/commands.rs:1272
+#: crates/desk-ui/src/commands.rs:1292
 msgid "Update Table of C_ontents"
 msgstr "_Uppdatera innehållsförteckning"
 
-#: crates/desk-ui/src/commands.rs:1273
+#: crates/desk-ui/src/commands.rs:1293
 msgid "_Bookmark"
 msgstr "_Bokmärke"
 
-#: crates/desk-ui/src/commands.rs:1278
+#: crates/desk-ui/src/commands.rs:1298
 msgid "Manage Bookmark _Suggestions"
 msgstr "Hantera bokmärkes_förslag"
 
-#: crates/desk-ui/src/commands.rs:1280
+#: crates/desk-ui/src/commands.rs:1300
 msgid "_Hyperlink"
 msgstr "_Hyperlänk"
 
-#: crates/desk-ui/src/commands.rs:1281
+#: crates/desk-ui/src/commands.rs:1301
 msgid "Add Link…"
 msgstr "Infogning av länk…"
 
-#: crates/desk-ui/src/commands.rs:1283
+#: crates/desk-ui/src/commands.rs:1303
 msgid "Add _Linked Text Box"
 msgstr "Lägg till länkad te_xtruta"
 
-#: crates/desk-ui/src/commands.rs:1284
+#: crates/desk-ui/src/commands.rs:1304
 msgid "Draw with Pen"
 msgstr "Rita med penna"
 
-#: crates/desk-ui/src/commands.rs:1284 crates/desk-ui/src/shape_popover.rs:147
+#: crates/desk-ui/src/commands.rs:1304 crates/desk-ui/src/shape_popover.rs:147
 msgid "Pe_n"
 msgstr "P_enna"
 
-#: crates/desk-ui/src/commands.rs:1285
+#: crates/desk-ui/src/commands.rs:1305
 msgid "S_traight Connection Line"
 msgstr "Ra_k anslutningslinje"
 
-#: crates/desk-ui/src/commands.rs:1288 crates/desk-ui/src/shape_library.rs:310
+#: crates/desk-ui/src/commands.rs:1308 crates/desk-ui/src/shape_library.rs:311
 msgid "C_urved Connection Line"
 msgstr "B_öjd anslutningslinje"
 
-#: crates/desk-ui/src/commands.rs:1292
+#: crates/desk-ui/src/commands.rs:1312
 msgid "Corn_er Connection Line"
 msgstr "Vi_nklad anslutningslinje"
 
-#: crates/desk-ui/src/commands.rs:1294
+#: crates/desk-ui/src/commands.rs:1314
 msgid "Right Angle Connection Line"
 msgstr "Rätvinklig anslutningslinje"
 
-#: crates/desk-ui/src/commands.rs:1295 crates/desk-ui/src/undo_names.rs:99
+#: crates/desk-ui/src/commands.rs:1315 crates/desk-ui/src/undo_names.rs:99
 msgid "Change Line Type"
 msgstr "Ändra linjetyp"
 
-#: crates/desk-ui/src/commands.rs:1296
+#: crates/desk-ui/src/commands.rs:1316
 msgid "Save as _Template…"
 msgstr "Spara som _mall…"
 
-#: crates/desk-ui/src/commands.rs:1297
+#: crates/desk-ui/src/commands.rs:1317
 msgid "Convert to Page _Layout…"
 msgstr "Konvertera _till sidlayout…"
 
-#: crates/desk-ui/src/commands.rs:1300
+#: crates/desk-ui/src/commands.rs:1320
 msgid "Convert to _Word Processing"
 msgstr "Konvertera ti_ll ordbehandling"
 
-#: crates/desk-ui/src/commands.rs:1303
+#: crates/desk-ui/src/commands.rs:1323
 msgid "_Find…"
 msgstr "S_ök…"
 
-#: crates/desk-ui/src/commands.rs:1304
+#: crates/desk-ui/src/commands.rs:1324
 msgid "Play from _This Slide"
 msgstr "Spela upp från _den här diabilden"
 
-#: crates/desk-ui/src/commands.rs:1305
+#: crates/desk-ui/src/commands.rs:1325
 msgid "_Rehearse Slideshow"
 msgstr "_Repetera bildspelet"
 
-#: crates/desk-ui/src/commands.rs:1306
+#: crates/desk-ui/src/commands.rs:1326
 msgid "Re_cord Slideshow…"
 msgstr "Spela _in bildspel…"
 
-#: crates/desk-ui/src/commands.rs:1307
+#: crates/desk-ui/src/commands.rs:1327
 msgid "_Presenter Display"
 msgstr "_Presentatörsskärm"
 
-#: crates/desk-ui/src/commands.rs:1308
+#: crates/desk-ui/src/commands.rs:1328
 msgid "Play in a _Window"
 msgstr "Spela upp i ett _fönster"
 
-#: crates/desk-ui/src/commands.rs:1309
+#: crates/desk-ui/src/commands.rs:1329
 msgid "_Outline"
 msgstr "D_isposition"
 
-#: crates/desk-ui/src/commands.rs:1310
+#: crates/desk-ui/src/commands.rs:1330
 msgid "_Master Slides"
 msgstr "_Diabildsmallar"
 
-#: crates/desk-ui/src/commands.rs:1311
+#: crates/desk-ui/src/commands.rs:1331
 msgid "Light _Table"
 msgstr "_Ljusbord"
 
-#: crates/desk-ui/src/commands.rs:1312 crates/desk-ui/src/commands.rs:1535
+#: crates/desk-ui/src/commands.rs:1332 crates/desk-ui/src/commands.rs:1562
 msgid "C_hart"
 msgstr "_Diagram"
 
-#: crates/desk-ui/src/commands.rs:1313
+#: crates/desk-ui/src/commands.rs:1333
 msgid "_Duplicate Slide"
 msgstr "_Duplicera diabild"
 
-#: crates/desk-ui/src/commands.rs:1314
+#: crates/desk-ui/src/commands.rs:1334
 msgid "_Delete Slide"
 msgstr "_Radera diabild"
 
-#: crates/desk-ui/src/commands.rs:1317
+#: crates/desk-ui/src/commands.rs:1337
 msgid "_Horizontally"
 msgstr "_Horisontellt"
 
-#: crates/desk-ui/src/commands.rs:1320
+#: crates/desk-ui/src/commands.rs:1340
 msgid "_Vertically"
 msgstr "_Vertikalt"
 
-#: crates/desk-ui/src/commands.rs:1321
+#: crates/desk-ui/src/commands.rs:1341
 msgid "_Evenly"
 msgstr "_Jämnt"
 
-#: crates/desk-ui/src/commands.rs:1322
+#: crates/desk-ui/src/commands.rs:1342
 msgid "Flip _Horizontally"
 msgstr "Vänd _horisontellt"
 
-#: crates/desk-ui/src/commands.rs:1323
+#: crates/desk-ui/src/commands.rs:1343
 msgid "Flip _Vertically"
 msgstr "Vänd _vertikalt"
 
-#: crates/desk-ui/src/commands.rs:1324
+#: crates/desk-ui/src/commands.rs:1344
 msgid "Make _Editable"
 msgstr "G_ör redigerbar"
 
-#: crates/desk-ui/src/commands.rs:1325
+#: crates/desk-ui/src/commands.rs:1345 crates/desk-ui/src/undo_names.rs:225
+msgid "Make Sharp Point"
+msgstr "Gör till skarp punkt"
+
+#: crates/desk-ui/src/commands.rs:1346 crates/desk-ui/src/undo_names.rs:226
+msgid "Make Smooth Point"
+msgstr "Gör till mjuk punkt"
+
+#: crates/desk-ui/src/commands.rs:1347 crates/desk-ui/src/undo_names.rs:227
+msgid "Make Bézier Point"
+msgstr "Gör till Bézierpunkt"
+
+#: crates/desk-ui/src/commands.rs:1349 crates/desk-ui/src/undo_names.rs:228
+msgid "Join"
+msgstr "Sammanfoga"
+
+#: crates/desk-ui/src/commands.rs:1350 crates/desk-ui/src/undo_names.rs:229
+msgid "Split Path"
+msgstr "Dela banan"
+
+#: crates/desk-ui/src/commands.rs:1351 crates/desk-ui/src/undo_names.rs:230
+msgid "Close Path"
+msgstr "Slut banan"
+
+#: crates/desk-ui/src/commands.rs:1352
 msgid "Smoo_th Path"
 msgstr "_Jämna ut bana"
 
-#: crates/desk-ui/src/commands.rs:1326
+#: crates/desk-ui/src/commands.rs:1353
 msgid "Sha_rpen Path"
 msgstr "S_kärp bana"
 
-#: crates/desk-ui/src/commands.rs:1329
+#: crates/desk-ui/src/commands.rs:1356
 msgid "_Reset Text and Object Handles"
 msgstr "Återställ te_xt- och objekthandtag"
 
-#: crates/desk-ui/src/commands.rs:1332
+#: crates/desk-ui/src/commands.rs:1359
 msgid "Un_mask"
 msgstr "T_a bort mask"
 
-#: crates/desk-ui/src/commands.rs:1339
+#: crates/desk-ui/src/commands.rs:1366
 msgid "Add row above"
 msgstr "Lägg till rad ovanför"
 
-#: crates/desk-ui/src/commands.rs:1344
+#: crates/desk-ui/src/commands.rs:1371
 msgid "Add Row _Above"
 msgstr "Lägg till rad _ovanför"
 
-#: crates/desk-ui/src/commands.rs:1348
+#: crates/desk-ui/src/commands.rs:1375
 msgid "Add row below"
 msgstr "Lägg till rad nedanför"
 
-#: crates/desk-ui/src/commands.rs:1353
+#: crates/desk-ui/src/commands.rs:1380
 msgid "Add Row _Below"
 msgstr "_Lägg till rad nedanför"
 
-#: crates/desk-ui/src/commands.rs:1355
+#: crates/desk-ui/src/commands.rs:1382
 msgid "_Delete Row"
 msgstr "_Radera rad"
 
-#: crates/desk-ui/src/commands.rs:1358
+#: crates/desk-ui/src/commands.rs:1385
 msgid "Add column before"
 msgstr "Lägg till kolumn före"
 
-#: crates/desk-ui/src/commands.rs:1363
+#: crates/desk-ui/src/commands.rs:1390
 msgid "Add Column B_efore"
 msgstr "Lägg till kolumn _före"
 
-#: crates/desk-ui/src/commands.rs:1367
+#: crates/desk-ui/src/commands.rs:1394
 msgid "Add column after"
 msgstr "Lägg till kolumn efter"
 
-#: crates/desk-ui/src/commands.rs:1372
+#: crates/desk-ui/src/commands.rs:1399
 msgid "Add Column A_fter"
 msgstr "Lägg _till kolumn efter"
 
-#: crates/desk-ui/src/commands.rs:1374
+#: crates/desk-ui/src/commands.rs:1401
 msgid "Delete Co_lumn"
 msgstr "R_adera kolumn"
 
-#: crates/desk-ui/src/commands.rs:1375
+#: crates/desk-ui/src/commands.rs:1402
 msgid "C_lear"
 msgstr "Re_nsning"
 
-#: crates/desk-ui/src/commands.rs:1376
+#: crates/desk-ui/src/commands.rs:1403
 msgid "Clear All"
 msgstr "Rensa alla"
 
-#: crates/desk-ui/src/commands.rs:1378
+#: crates/desk-ui/src/commands.rs:1405
 msgid "Sort _Ascending"
 msgstr "S_ortera stigande"
 
-#: crates/desk-ui/src/commands.rs:1379
+#: crates/desk-ui/src/commands.rs:1406
 msgid "Sort _Descending"
 msgstr "So_rtera fallande"
 
-#: crates/desk-ui/src/commands.rs:1380
+#: crates/desk-ui/src/commands.rs:1407
 msgid "_Merge Cells"
 msgstr "Sl_å ihop celler"
 
-#: crates/desk-ui/src/commands.rs:1381
+#: crates/desk-ui/src/commands.rs:1408
 msgid "Autofill _Down"
 msgstr "Fyll _nedåt"
 
-#: crates/desk-ui/src/commands.rs:1382
+#: crates/desk-ui/src/commands.rs:1409
 msgid "Autofill _Right"
 msgstr "Fyll åt _höger"
 
-#: crates/desk-ui/src/commands.rs:1383 crates/desk-ui/src/undo_names.rs:123
+#: crates/desk-ui/src/commands.rs:1410 crates/desk-ui/src/undo_names.rs:123
 msgid "Break Apart"
 msgstr "Dela isär"
 
-#: crates/desk-ui/src/commands.rs:1384
+#: crates/desk-ui/src/commands.rs:1411
 msgid "Save to My Shapes…"
 msgstr "Spara i Mina former…"
 
-#: crates/desk-ui/src/commands.rs:1385
+#: crates/desk-ui/src/commands.rs:1412
 msgid "Move to Section _Master"
 msgstr "Flytta till _avsnittets mall"
 
-#: crates/desk-ui/src/commands.rs:1387
+#: crates/desk-ui/src/commands.rs:1414
 msgid "Move Object to Section Layout"
 msgstr "Flytta objektet till avsnittets layout"
 
-#: crates/desk-ui/src/commands.rs:1389
+#: crates/desk-ui/src/commands.rs:1416
 msgid "Move to _Page"
 msgstr "Flytta t_ill sida"
 
-#: crates/desk-ui/src/commands.rs:1392
+#: crates/desk-ui/src/commands.rs:1419
 msgid "Make Background Objects _Selectable"
 msgstr "Gör bakgrundsobjekt _markerbara"
 
-#: crates/desk-ui/src/commands.rs:1397
+#: crates/desk-ui/src/commands.rs:1424
 msgid "Make Master _Objects Selectable"
 msgstr "_Gör mallobjekt markerbara"
 
-#: crates/desk-ui/src/commands.rs:1400
+#: crates/desk-ui/src/commands.rs:1427
 msgid "Make Layout Objects Selectable"
 msgstr "Gör layoutens objekt markeringsbara"
 
-#: crates/desk-ui/src/commands.rs:1402 crates/desk-ui/src/review_bar.rs:81
+#: crates/desk-ui/src/commands.rs:1429 crates/desk-ui/src/review_bar.rs:81
 msgid "_Highlight"
 msgstr "Mark_ering"
 
-#: crates/desk-ui/src/commands.rs:1405
+#: crates/desk-ui/src/commands.rs:1432
 msgid "_Remove Highlights and Comments"
 msgstr "Ta _bort markeringar och kommentarer"
 
-#: crates/desk-ui/src/commands.rs:1408
+#: crates/desk-ui/src/commands.rs:1435
 msgid "Delete _Page…"
 msgstr "Radera _sida…"
 
-#: crates/desk-ui/src/commands.rs:1409
+#: crates/desk-ui/src/commands.rs:1436
 msgid "No Guesses Found"
 msgstr "Inga gissningar hittades"
 
-#: crates/desk-ui/src/commands.rs:1410
+#: crates/desk-ui/src/commands.rs:1437
 msgid "_Automatically Update on Open"
 msgstr "Upp_datera automatiskt vid öppning"
 
-#: crates/desk-ui/src/commands.rs:1411
+#: crates/desk-ui/src/commands.rs:1438
 msgid "Show _Directory Path"
 msgstr "Visa katalogsökv_äg"
 
-#: crates/desk-ui/src/commands.rs:1414
+#: crates/desk-ui/src/commands.rs:1441
 msgid "Always Show File_name Extension"
 msgstr "Visa alltid _filnamnstillägg"
 
-#: crates/desk-ui/src/commands.rs:1416
+#: crates/desk-ui/src/commands.rs:1443
 msgid "Use as _Sender Field"
 msgstr "Använ_d som avsändarfält"
 
-#: crates/desk-ui/src/commands.rs:1417
+#: crates/desk-ui/src/commands.rs:1444
 msgid "Fill With _My Card"
 msgstr "Fyll med _mitt kort"
 
-#: crates/desk-ui/src/commands.rs:1418
+#: crates/desk-ui/src/commands.rs:1445
 msgid "Single _Line Address"
 msgstr "Adress på en _rad"
 
-#: crates/desk-ui/src/commands.rs:1419
+#: crates/desk-ui/src/commands.rs:1446
 msgid "_Fonts…"
 msgstr "T_ypsnitt…"
 
-#: crates/desk-ui/src/commands.rs:1420
+#: crates/desk-ui/src/commands.rs:1447
 msgid "P_honetic Guide Text…"
 msgstr "_Uttalsguide…"
 
-#: crates/desk-ui/src/commands.rs:1423
+#: crates/desk-ui/src/commands.rs:1450
 msgid "_Remove Phonetic Guide Text"
 msgstr "Ta _bort uttalsguide"
 
-#: crates/desk-ui/src/commands.rs:1426 crates/desk-ui/src/review_bar.rs:88
+#: crates/desk-ui/src/commands.rs:1453 crates/desk-ui/src/review_bar.rs:88
 msgid "_Track Changes"
 msgstr "_Spåra ändringar"
 
-#: crates/desk-ui/src/commands.rs:1427
+#: crates/desk-ui/src/commands.rs:1454
 msgid "Acc_ept Change"
 msgstr "G_odkänn ändring"
 
-#: crates/desk-ui/src/commands.rs:1430
+#: crates/desk-ui/src/commands.rs:1457
 msgid "Re_ject Change"
 msgstr "A_vvisa ändring"
 
-#: crates/desk-ui/src/commands.rs:1433 crates/desk-ui/src/window.rs:5168
+#: crates/desk-ui/src/commands.rs:1460 crates/desk-ui/src/window.rs:5177
 msgid "_Accept All Changes"
 msgstr "_Godkänn alla ändringar"
 
-#: crates/desk-ui/src/commands.rs:1434 crates/desk-ui/src/window.rs:5167
+#: crates/desk-ui/src/commands.rs:1461 crates/desk-ui/src/window.rs:5176
 msgid "_Reject All Changes"
 msgstr "Avv_isa alla ändringar"
 
-#: crates/desk-ui/src/commands.rs:1435
+#: crates/desk-ui/src/commands.rs:1462
 msgid "_Save a Copy as Final…"
 msgstr "_Spara en kopia som slutlig…"
 
-#: crates/desk-ui/src/commands.rs:1436
+#: crates/desk-ui/src/commands.rs:1463
 msgid "Convert _Quotes"
 msgstr "Konvertera _citattecken"
 
-#: crates/desk-ui/src/commands.rs:1437
+#: crates/desk-ui/src/commands.rs:1464
 msgid "Make _Upper Case"
 msgstr "Gör till _versaler"
 
-#: crates/desk-ui/src/commands.rs:1438
+#: crates/desk-ui/src/commands.rs:1465
 msgid "Make _Lower Case"
 msgstr "Gör till _gemener"
 
-#: crates/desk-ui/src/commands.rs:1439
+#: crates/desk-ui/src/commands.rs:1466
 msgid "_Capitalize"
 msgstr "_Inledande versal"
 
-#: crates/desk-ui/src/commands.rs:1442
+#: crates/desk-ui/src/commands.rs:1469
 msgid "Check Spelling While _Typing"
 msgstr "Kontrollera stavning medan du _skriver"
 
-#: crates/desk-ui/src/commands.rs:1446
+#: crates/desk-ui/src/commands.rs:1473
 msgid "Check _Grammar While Typing"
 msgstr "Kontrollera _grammatik medan du skriver"
 
-#: crates/desk-ui/src/commands.rs:1450
+#: crates/desk-ui/src/commands.rs:1477
 msgid "Look Up in _Dictionary and Thesaurus"
 msgstr "Slå upp i _ordbok och synonymordbok"
 
-#: crates/desk-ui/src/commands.rs:1452
+#: crates/desk-ui/src/commands.rs:1479
 msgid "Search the _Web"
 msgstr "Sök på _webben"
 
-#: crates/desk-ui/src/commands.rs:1453
+#: crates/desk-ui/src/commands.rs:1480
 msgid "Search in Wi_kipedia"
 msgstr "Sök _på Wikipedia"
 
-#: crates/desk-ui/src/commands.rs:1454
+#: crates/desk-ui/src/commands.rs:1481
 msgid "Show _Statistics"
 msgstr "_Visa statistik"
 
-#: crates/desk-ui/src/commands.rs:1455
+#: crates/desk-ui/src/commands.rs:1482
 msgid "_Strikethrough"
 msgstr "_Genomstrykning"
 
-#: crates/desk-ui/src/commands.rs:1456
+#: crates/desk-ui/src/commands.rs:1483
 msgid "_Right to Left"
 msgstr "_Höger till vänster"
 
-#: crates/desk-ui/src/commands.rs:1457
+#: crates/desk-ui/src/commands.rs:1484
 msgid "_Instant Alpha"
 msgstr "D_irektalfa"
 
-#: crates/desk-ui/src/commands.rs:1458
+#: crates/desk-ui/src/commands.rs:1485
 msgid "Reapply _Defaults to Selection"
 msgstr "Återställ standard _för markeringen"
 
-#: crates/desk-ui/src/commands.rs:1461
+#: crates/desk-ui/src/commands.rs:1488
 msgid "Set as Default _Text Box Appearance"
 msgstr "An_ge som standardutseende för textruta"
 
-#: crates/desk-ui/src/commands.rs:1464
+#: crates/desk-ui/src/commands.rs:1491
 msgid "Show Co_nnection Lines"
 msgstr "_Visa anslutningslinjer"
 
-#: crates/desk-ui/src/commands.rs:1465
+#: crates/desk-ui/src/commands.rs:1492
 msgid "_First Slide"
 msgstr "_Första diabilden"
 
-#: crates/desk-ui/src/commands.rs:1466
+#: crates/desk-ui/src/commands.rs:1493
 msgid "_Last Slide"
 msgstr "Sis_ta diabilden"
 
-#: crates/desk-ui/src/commands.rs:1467
+#: crates/desk-ui/src/commands.rs:1494
 msgid "_First Page"
 msgstr "Första _sidan"
 
-#: crates/desk-ui/src/commands.rs:1470
+#: crates/desk-ui/src/commands.rs:1497
 msgid "_Last Page"
 msgstr "Sista si_dan"
 
-#: crates/desk-ui/src/commands.rs:1473
+#: crates/desk-ui/src/commands.rs:1500
 msgid "Zoom to Fit _Content"
 msgstr "Zooma till _innehåll"
 
-#: crates/desk-ui/src/commands.rs:1474
+#: crates/desk-ui/src/commands.rs:1501
 msgid "_Auto-Center"
 msgstr "_Centrera automatiskt"
 
-#: crates/desk-ui/src/commands.rs:1477
+#: crates/desk-ui/src/commands.rs:1504
 msgid "_Update Style from Selection"
 msgstr "_Uppdatera stil från markering"
 
-#: crates/desk-ui/src/commands.rs:1479 crates/desk-ui/src/commands.rs:1524
+#: crates/desk-ui/src/commands.rs:1506 crates/desk-ui/src/commands.rs:1551
 msgid "_New Style from Selection"
 msgstr "_Ny stil från markering"
 
-#: crates/desk-ui/src/commands.rs:1480
+#: crates/desk-ui/src/commands.rs:1507
 msgid "Define as _Default Style"
 msgstr "Ange som _standardstil"
 
-#: crates/desk-ui/src/commands.rs:1481 crates/desk-ui/src/commands.rs:1497
+#: crates/desk-ui/src/commands.rs:1508 crates/desk-ui/src/commands.rs:1524
 msgid "_Rename Style…"
 msgstr "_Byt namn på stil…"
 
-#: crates/desk-ui/src/commands.rs:1482
+#: crates/desk-ui/src/commands.rs:1509
 msgid "De_lete Style"
 msgstr "_Radera stil"
 
-#: crates/desk-ui/src/commands.rs:1485
+#: crates/desk-ui/src/commands.rs:1512
 msgid "New _Paragraph Style from Selection…"
 msgstr "Ny _styckestil från markering…"
 
-#: crates/desk-ui/src/commands.rs:1489
+#: crates/desk-ui/src/commands.rs:1516
 msgid "New _Character Style from Selection…"
 msgstr "Ny _teckenstil från markering…"
 
-#: crates/desk-ui/src/commands.rs:1491
+#: crates/desk-ui/src/commands.rs:1518
 msgid "New _List Style from Selection…"
 msgstr "Ny _liststil från markering…"
 
-#: crates/desk-ui/src/commands.rs:1492
+#: crates/desk-ui/src/commands.rs:1519
 msgid "Re_define Style from Selection"
 msgstr "_Definiera om stil från markering"
 
-#: crates/desk-ui/src/commands.rs:1493
+#: crates/desk-ui/src/commands.rs:1520
 msgid "Re_vert to Defined Style"
 msgstr "Återgå _till definierad stil"
 
-#: crates/desk-ui/src/commands.rs:1494
+#: crates/desk-ui/src/commands.rs:1521
 msgid "_Select All Uses"
 msgstr "_Markera alla användningar"
 
-#: crates/desk-ui/src/commands.rs:1495
+#: crates/desk-ui/src/commands.rs:1522
 msgid "Re_place All Uses…"
 msgstr "_Ersätt alla användningar…"
 
-#: crates/desk-ui/src/commands.rs:1496
+#: crates/desk-ui/src/commands.rs:1523
 msgid "_Following Paragraph Style…"
 msgstr "_Följande styckestil…"
 
-#: crates/desk-ui/src/commands.rs:1498
+#: crates/desk-ui/src/commands.rs:1525
 msgid "_Delete Style…"
 msgstr "_Radera stil…"
 
-#: crates/desk-ui/src/commands.rs:1502
+#: crates/desk-ui/src/commands.rs:1529
 msgid "D_uplicate"
 msgstr "_Duplicera"
 
-#: crates/desk-ui/src/commands.rs:1505
+#: crates/desk-ui/src/commands.rs:1532
 msgid "_One Page"
 msgstr "_En sida"
 
-#: crates/desk-ui/src/commands.rs:1506
+#: crates/desk-ui/src/commands.rs:1533
 msgid "_Two Pages"
 msgstr "_Två sidor"
 
-#: crates/desk-ui/src/commands.rs:1507
+#: crates/desk-ui/src/commands.rs:1534
 msgid "Unite Shapes"
 msgstr "Förena former"
 
-#: crates/desk-ui/src/commands.rs:1508
+#: crates/desk-ui/src/commands.rs:1535
 msgid "Intersect Shapes"
 msgstr "Skär former"
 
-#: crates/desk-ui/src/commands.rs:1509
+#: crates/desk-ui/src/commands.rs:1536
 msgid "Subtract Shapes"
 msgstr "Subtrahera former"
 
-#: crates/desk-ui/src/commands.rs:1510
+#: crates/desk-ui/src/commands.rs:1537
 msgid "Exclude Shapes"
 msgstr "Uteslut former"
 
-#: crates/desk-ui/src/commands.rs:1511
+#: crates/desk-ui/src/commands.rs:1538
 msgid "_Ignore Spelling"
 msgstr "_Ignorera stavning"
 
-#: crates/desk-ui/src/commands.rs:1512
+#: crates/desk-ui/src/commands.rs:1539
 msgid "_Learn Spelling"
 msgstr "Lä_r in stavning"
 
-#: crates/desk-ui/src/commands.rs:1513
+#: crates/desk-ui/src/commands.rs:1540
 msgid "Never _Hyphenate"
 msgstr "_Avstava aldrig"
 
-#: crates/desk-ui/src/commands.rs:1514
+#: crates/desk-ui/src/commands.rs:1541
 msgid "Allow _Hyphenation"
 msgstr "Till_åt avstavning"
 
-#: crates/desk-ui/src/commands.rs:1515
+#: crates/desk-ui/src/commands.rs:1542
 msgid "Set Pass_word…"
 msgstr "Ange _lösenord…"
 
-#: crates/desk-ui/src/commands.rs:1516
+#: crates/desk-ui/src/commands.rs:1543
 msgid "Change Pass_word…"
 msgstr "Än_dra lösenord…"
 
-#: crates/desk-ui/src/commands.rs:1517
+#: crates/desk-ui/src/commands.rs:1544
 msgid "Page _Templates…"
 msgstr "Sid_mallar…"
 
-#: crates/desk-ui/src/commands.rs:1518
+#: crates/desk-ui/src/commands.rs:1545
 msgid "_Reapply Page Template"
 msgstr "Använd sidmall _igen"
 
-#: crates/desk-ui/src/commands.rs:1521
+#: crates/desk-ui/src/commands.rs:1548
 msgid "_Mail Merge…"
 msgstr "_Dokumentkoppling…"
 
-#: crates/desk-ui/src/commands.rs:1526
+#: crates/desk-ui/src/commands.rs:1553
 msgid "_About {app}"
 msgstr "_Om {app}"
 
-#: crates/desk-ui/src/commands.rs:1529
+#: crates/desk-ui/src/commands.rs:1556
 msgid "_Zoom"
 msgstr "_Zoom"
 
-#: crates/desk-ui/src/commands.rs:1531
+#: crates/desk-ui/src/commands.rs:1558
 msgid "_Align Objects"
 msgstr "Justera _objekt"
 
-#: crates/desk-ui/src/commands.rs:1532
+#: crates/desk-ui/src/commands.rs:1559
 msgid "Mask with S_hape"
 msgstr "Mask_era med form"
 
-#: crates/desk-ui/src/commands.rs:1533
+#: crates/desk-ui/src/commands.rs:1560
 msgid "_Author Color"
 msgstr "Förf_attarfärg"
 
-#: crates/desk-ui/src/commands.rs:1534
+#: crates/desk-ui/src/commands.rs:1561
 msgid "Change _Markup"
 msgstr "Änd_ra märkning"
 
-#: crates/desk-ui/src/commands.rs:1536
+#: crates/desk-ui/src/commands.rs:1563
 msgid "S_hape"
 msgstr "Fo_rm"
 
-#: crates/desk-ui/src/commands.rs:1537
+#: crates/desk-ui/src/commands.rs:1564
 msgid "_Table of Contents"
 msgstr "_Innehållsförteckning"
 
-#: crates/desk-ui/src/commands.rs:1540
+#: crates/desk-ui/src/commands.rs:1567
 msgid "Previous or Next Place"
 msgstr "Föregående eller nästa plats"
 
-#: crates/desk-ui/src/commands.rs:1543
+#: crates/desk-ui/src/commands.rs:1570
 msgid "Navigate _By"
 msgstr "Navigera _efter"
 
-#: crates/desk-ui/src/commands.rs:1544
+#: crates/desk-ui/src/commands.rs:1571
 #: crates/desk-ui/src/document_controls.rs:427
 msgid "Word Count"
 msgstr "Ordräkning"
 
-#: crates/desk-ui/src/commands.rs:1545
+#: crates/desk-ui/src/commands.rs:1572
 msgid "_Wrap"
 msgstr "_Textombrytning"
 
-#: crates/desk-ui/src/commands.rs:1546
+#: crates/desk-ui/src/commands.rs:1573
 #: crates/desk-ui/src/document_controls.rs:157
 #: crates/desk-ui/src/format_pane.rs:117 crates/desk-ui/src/format_pane.rs:127
 #: crates/desk-ui/src/styles_drawer.rs:585 crates/desk-ui/src/undo_names.rs:148
 msgid "Paragraph Style"
 msgstr "Styckestil"
 
-#: crates/desk-ui/src/commands.rs:1547
+#: crates/desk-ui/src/commands.rs:1574
 msgid "C_haracter Style"
 msgstr "_Teckenstil"
 
-#: crates/desk-ui/src/commands.rs:1548
+#: crates/desk-ui/src/commands.rs:1575
 msgid "L_ist"
 msgstr "_Lista"
 
-#: crates/desk-ui/src/commands.rs:1549
+#: crates/desk-ui/src/commands.rs:1576
 msgid "_Line Spacing"
 msgstr "_Radavstånd"
 
-#: crates/desk-ui/src/commands.rs:1550
+#: crates/desk-ui/src/commands.rs:1577
 msgid "Col_umns"
 msgstr "_Kolumner"
 
-#: crates/desk-ui/src/commands.rs:1551 crates/desk-ui/src/spelling_window.rs:55
+#: crates/desk-ui/src/commands.rs:1578 crates/desk-ui/src/spelling_window.rs:55
 msgid "Guesses"
 msgstr "Gissningar"
 
-#: crates/desk-ui/src/commands.rs:1552
+#: crates/desk-ui/src/commands.rs:1579
 msgid "Number _Format"
 msgstr "Nummer_format"
 
-#: crates/desk-ui/src/commands.rs:1553
+#: crates/desk-ui/src/commands.rs:1580
 msgid "Date and Time _Format"
 msgstr "Datum- och tids_format"
 
-#: crates/desk-ui/src/commands.rs:1554
+#: crates/desk-ui/src/commands.rs:1581
 msgid "Change _Field"
 msgstr "Ändra _fält"
 
-#: crates/desk-ui/src/commands.rs:1555
+#: crates/desk-ui/src/commands.rs:1582
 msgid "_Sender Field"
 msgstr "_Avsändarfält"
 
-#: crates/desk-ui/src/commands.rs:1556
+#: crates/desk-ui/src/commands.rs:1583
 msgid "_Mail Merge Field"
 msgstr "_Kopplingsfält"
 
-#: crates/desk-ui/src/commands.rs:1557 crates/desk-ui/src/mail_merge.rs:255
+#: crates/desk-ui/src/commands.rs:1584 crates/desk-ui/src/mail_merge.rs:255
 #: crates/desk-ui/src/undo_names.rs:151
 msgid "Populate With"
 msgstr "Fyll med"
 
-#: crates/desk-ui/src/commands.rs:1558
+#: crates/desk-ui/src/commands.rs:1585
 msgid "_Shortcut"
 msgstr "_Kortkommando"
 
-#: crates/desk-ui/src/commands.rs:1706 crates/desk-ui/src/window.rs:5822
+#: crates/desk-ui/src/commands.rs:1733 crates/desk-ui/src/window.rs:5833
 #: crates/desk-ui/src/writing_tools.rs:85
 msgid "Pages"
 msgstr "Sidor"
 
-#: crates/desk-ui/src/commands.rs:1707
+#: crates/desk-ui/src/commands.rs:1734
 msgid "Sheets and Tables"
 msgstr "Blad och tabeller"
 
-#: crates/desk-ui/src/commands.rs:1708
+#: crates/desk-ui/src/commands.rs:1735
 msgid "Slides"
 msgstr "Diabilder"
 
@@ -3509,8 +3533,8 @@ msgstr "Kommentar"
 msgid "Select text and choose Comment to add one."
 msgstr "Markera text och välj Kommentar för att lägga till en."
 
-#: crates/desk-ui/src/comments_page.rs:223 crates/desk-ui/src/window.rs:6042
-#: crates/desk-ui/src/window.rs:6137
+#: crates/desk-ui/src/comments_page.rs:223 crates/desk-ui/src/window.rs:6057
+#: crates/desk-ui/src/window.rs:6152
 msgid "_Add Comment"
 msgstr "Lägg till komm_entar"
 
@@ -3556,7 +3580,8 @@ msgid "Comment by {author}"
 msgstr "Kommentar av {author}"
 
 #: crates/desk-ui/src/comments_page.rs:608
-#: crates/desk-ui/src/drawing_bar.rs:121 crates/desk-ui/src/window.rs:5787
+#: crates/desk-ui/src/drawing_bar.rs:121 crates/desk-ui/src/object_bar.rs:41
+#: crates/desk-ui/src/window.rs:5798
 msgid "_Done"
 msgstr "_Klar"
 
@@ -3578,7 +3603,7 @@ msgid "s"
 msgstr "s"
 
 #: crates/desk-ui/src/contents_page.rs:100 crates/desk-ui/src/links_pane.rs:654
-#: crates/desk-ui/src/undo_names.rs:244 crates/desk-ui/src/window.rs:5829
+#: crates/desk-ui/src/undo_names.rs:250 crates/desk-ui/src/window.rs:5840
 msgid "Table of Contents"
 msgstr "Innehållsförteckning"
 
@@ -3617,7 +3642,7 @@ msgstr "Tal"
 #: crates/desk-ui/src/custom_format.rs:20
 #: crates/desk-ui/src/custom_format.rs:46
 #: crates/desk-ui/src/custom_format.rs:95
-#: crates/desk-ui/src/editing/objects.rs:2205 crates/desk-ui/src/fonts.rs:523
+#: crates/desk-ui/src/editing/objects.rs:2219 crates/desk-ui/src/fonts.rs:523
 #: crates/desk-ui/src/formatting.rs:382 crates/desk-ui/src/formatting.rs:464
 #: crates/desk-ui/src/function_browser.rs:23
 #: crates/desk-ui/src/inspector.rs:111 crates/desk-ui/src/outline_view.rs:483
@@ -3733,7 +3758,7 @@ msgstr "Skapa anpassat format"
 
 #: crates/desk-ui/src/custom_format.rs:117
 #: crates/desk-ui/src/format_pane.rs:206 crates/desk-ui/src/inspector.rs:167
-#: crates/desk-ui/src/notes_pane.rs:142 crates/desk-ui/src/window.rs:4480
+#: crates/desk-ui/src/notes_pane.rs:142 crates/desk-ui/src/window.rs:4485
 msgid "Format"
 msgstr "Format"
 
@@ -3845,7 +3870,7 @@ msgstr "Sida"
 
 #: crates/desk-ui/src/document_controls.rs:152
 #: crates/desk-ui/src/formatting.rs:527 crates/desk-ui/src/layout_pane.rs:600
-#: crates/desk-ui/src/links_pane.rs:612 crates/desk-ui/src/undo_names.rs:242
+#: crates/desk-ui/src/links_pane.rs:612 crates/desk-ui/src/undo_names.rs:248
 msgid "Section"
 msgstr "Avsnitt"
 
@@ -3855,9 +3880,9 @@ msgid "Note"
 msgstr "Not"
 
 #: crates/desk-ui/src/document_controls.rs:156
-#: crates/desk-ui/src/editing.rs:2405 crates/desk-ui/src/links_pane.rs:86
+#: crates/desk-ui/src/editing.rs:2407 crates/desk-ui/src/links_pane.rs:86
 #: crates/desk-ui/src/links_pane.rs:487 crates/desk-ui/src/links_pane.rs:574
-#: crates/desk-ui/src/shape_library.rs:736
+#: crates/desk-ui/src/shape_library.rs:737
 msgid "Bookmark"
 msgstr "Bokmärke"
 
@@ -3956,7 +3981,7 @@ msgstr "Zoom"
 msgid "_Go to Slide"
 msgstr "_Gå till diabild"
 
-#: crates/desk-ui/src/document_controls.rs:441 crates/desk-ui/src/window.rs:273
+#: crates/desk-ui/src/document_controls.rs:441 crates/desk-ui/src/window.rs:275
 #: crates/desk-ui/src/window/access_keys.rs:64
 msgid "_Go to Page"
 msgstr "_Gå till sida"
@@ -4158,15 +4183,15 @@ msgstr "Definiera om stil från markering"
 msgid "Delete Style"
 msgstr "Radera stil"
 
-#: crates/desk-ui/src/editing.rs:5293
+#: crates/desk-ui/src/editing.rs:5300
 msgid "Open This Link?"
 msgstr "Öppna länken?"
 
-#: crates/desk-ui/src/editing.rs:5297 crates/desk-ui/src/password.rs:73
+#: crates/desk-ui/src/editing.rs:5304 crates/desk-ui/src/password.rs:73
 msgid "_Open"
 msgstr "Ö_ppna"
 
-#: crates/desk-ui/src/editing.rs:5302
+#: crates/desk-ui/src/editing.rs:5309
 msgid ""
 "{link}\n"
 "\n"
@@ -4180,32 +4205,32 @@ msgstr ""
 "eller aldrig öppna dem. Länkar till andra dokument öppnas alltid. Du kan "
 "ändra detta i Inställningar."
 
-#: crates/desk-ui/src/editing.rs:5304
+#: crates/desk-ui/src/editing.rs:5311
 msgid "Open Links to the Web?"
 msgstr "Öppna länkar till webben?"
 
-#: crates/desk-ui/src/editing.rs:5305
+#: crates/desk-ui/src/editing.rs:5312
 msgid "_Never Open"
 msgstr "Öppna a_ldrig"
 
-#: crates/desk-ui/src/editing.rs:5306
+#: crates/desk-ui/src/editing.rs:5313
 msgid "_Ask First"
 msgstr "_Fråga först"
 
-#: crates/desk-ui/src/editing.rs:5307
+#: crates/desk-ui/src/editing.rs:5314
 msgid "Open at _Once"
 msgstr "Öppna _direkt"
 
 #: crates/desk-ui/src/editing/comments.rs:1628
-#: crates/desk-ui/src/inspector.rs:113 crates/desk-ui/src/shape_library.rs:1396
-#: crates/desk-ui/src/shape_library.rs:1711
+#: crates/desk-ui/src/inspector.rs:113 crates/desk-ui/src/shape_library.rs:1246
+#: crates/desk-ui/src/shape_library.rs:1568
 #: crates/desk-ui/src/shape_pane.rs:177 crates/desk-ui/src/undo_names.rs:161
 #: crates/desk-ui/src/window/header.rs:101
-#: crates/desk-ui/src/window/objects.rs:378
+#: crates/desk-ui/src/window/objects.rs:397
 msgid "Shape"
 msgstr "Form"
 
-#: crates/desk-ui/src/editing/objects.rs:2011
+#: crates/desk-ui/src/editing/objects.rs:2025
 #: crates/desk-ui/src/formatting.rs:343 crates/desk-ui/src/formatting.rs:350
 #: crates/desk-ui/src/formatting.rs:372 crates/desk-ui/src/formatting.rs:391
 #: crates/desk-ui/src/formatting.rs:401 crates/desk-ui/src/formatting.rs:411
@@ -4504,7 +4529,7 @@ msgstr "Skiftläge"
 
 #: crates/desk-ui/src/effects.rs:355
 #: crates/desk-ui/src/object_styles_pane.rs:42
-#: crates/desk-ui/src/undo_names.rs:233
+#: crates/desk-ui/src/undo_names.rs:239
 msgid "Outline"
 msgstr "Kontur"
 
@@ -4521,7 +4546,7 @@ msgid "Emphasis Marks"
 msgstr "Betoningstecken"
 
 #: crates/desk-ui/src/effects.rs:377 crates/desk-ui/src/fonts.rs:543
-#: crates/desk-ui/src/undo_names.rs:235
+#: crates/desk-ui/src/undo_names.rs:241
 msgid "Paragraph Background"
 msgstr "Styckebakgrund"
 
@@ -4554,7 +4579,7 @@ msgid "Background and Borders"
 msgstr "Bakgrund och kantlinjer"
 
 #: crates/desk-ui/src/effects.rs:408 crates/desk-ui/src/effects.rs:439
-#: crates/desk-ui/src/undo_names.rs:246
+#: crates/desk-ui/src/undo_names.rs:252
 msgid "Text Shadow"
 msgstr "Textskugga"
 
@@ -4612,7 +4637,7 @@ msgid "Insert Equation"
 msgstr "Infoga ekvation"
 
 #: crates/desk-ui/src/equation_editor.rs:67
-#: crates/desk-ui/src/formatting.rs:495 crates/desk-ui/src/undo_names.rs:266
+#: crates/desk-ui/src/formatting.rs:495 crates/desk-ui/src/undo_names.rs:272
 msgid "Edit Equation"
 msgstr "Redigera ekvation"
 
@@ -4670,7 +4695,7 @@ msgstr "EPUB-bok"
 msgid "Word document"
 msgstr "Word-dokument"
 
-#: crates/desk-ui/src/export.rs:257 crates/desk-ui/src/window.rs:2899
+#: crates/desk-ui/src/export.rs:257 crates/desk-ui/src/window.rs:2904
 msgid "Save as Template"
 msgstr "Spara som mall"
 
@@ -4686,11 +4711,11 @@ msgstr "Exportera till EPUB"
 msgid "Export to Word"
 msgstr "Exportera till Word"
 
-#: crates/desk-ui/src/export.rs:542 crates/desk-ui/src/window.rs:3509
+#: crates/desk-ui/src/export.rs:542 crates/desk-ui/src/window.rs:3514
 msgid "Replace {name}?"
 msgstr "Ersätt {name}?"
 
-#: crates/desk-ui/src/export.rs:544 crates/desk-ui/src/window.rs:3511
+#: crates/desk-ui/src/export.rs:544 crates/desk-ui/src/window.rs:3516
 msgid ""
 "A file with this name already exists. Replacing it overwrites its contents."
 msgstr ""
@@ -4698,7 +4723,7 @@ msgstr ""
 "innehåll över."
 
 #: crates/desk-ui/src/export.rs:548 crates/desk-ui/src/find.rs:254
-#: crates/desk-ui/src/window.rs:2996 crates/desk-ui/src/window.rs:3515
+#: crates/desk-ui/src/window.rs:3001 crates/desk-ui/src/window.rs:3520
 msgid "_Replace"
 msgstr "_Ersätt"
 
@@ -4755,7 +4780,7 @@ msgid "Economics"
 msgstr "Ekonomi"
 
 #: crates/desk-ui/src/export_dialog.rs:72
-#: crates/desk-ui/src/shape_library.rs:81
+#: crates/desk-ui/src/shape_library.rs:82
 msgid "Education"
 msgstr "Utbildning"
 
@@ -4801,7 +4826,7 @@ msgid "Music"
 msgstr "Musik"
 
 #: crates/desk-ui/src/export_dialog.rs:83
-#: crates/desk-ui/src/shape_library.rs:78
+#: crates/desk-ui/src/shape_library.rs:79
 msgid "Nature"
 msgstr "Natur"
 
@@ -4826,7 +4851,7 @@ msgid "Religion"
 msgstr "Religion"
 
 #: crates/desk-ui/src/export_dialog.rs:89
-#: crates/desk-ui/src/shape_library.rs:83
+#: crates/desk-ui/src/shape_library.rs:84
 msgid "Science"
 msgstr "Vetenskap"
 
@@ -4942,7 +4967,7 @@ msgstr "Bokens innehåll listar innehållsförteckningens stilar"
 msgid "_Embed Fonts"
 msgstr "_Bädda in typsnitt"
 
-#: crates/desk-ui/src/export_dialog.rs:456 crates/desk-ui/src/window.rs:2905
+#: crates/desk-ui/src/export_dialog.rs:456 crates/desk-ui/src/window.rs:2910
 msgid "_Save…"
 msgstr "_Spara…"
 
@@ -5300,7 +5325,7 @@ msgstr "Samling"
 
 #: crates/desk-ui/src/fonts.rs:435 crates/desk-ui/src/fonts.rs:498
 #: crates/desk-ui/src/object_text_pane.rs:112
-#: crates/desk-ui/src/undo_names.rs:248
+#: crates/desk-ui/src/undo_names.rs:254
 msgid "Typeface"
 msgstr "Typsnittsvariant"
 
@@ -5336,7 +5361,7 @@ msgstr "Genomstrykning"
 #: crates/desk-ui/src/object_text_pane.rs:148
 #: crates/desk-ui/src/object_text_pane.rs:150
 #: crates/desk-ui/src/object_text_pane.rs:153
-#: crates/desk-ui/src/undo_names.rs:245
+#: crates/desk-ui/src/undo_names.rs:251
 msgid "Text Color"
 msgstr "Textfärg"
 
@@ -5354,7 +5379,7 @@ msgstr "Genomstrykningsfärg"
 
 #: crates/desk-ui/src/fonts.rs:544 crates/desk-ui/src/graphic_pane.rs:145
 #: crates/desk-ui/src/object_styles_pane.rs:47
-#: crates/desk-ui/src/undo_names.rs:243
+#: crates/desk-ui/src/undo_names.rs:249
 msgid "Shadow"
 msgstr "Skugga"
 
@@ -5366,7 +5391,7 @@ msgstr "Grader"
 msgid "Effects"
 msgstr "Effekter"
 
-#: crates/desk-ui/src/fonts.rs:600 crates/desk-ui/src/undo_names.rs:249
+#: crates/desk-ui/src/fonts.rs:600 crates/desk-ui/src/undo_names.rs:255
 msgid "Typography"
 msgstr "Typografi"
 
@@ -5435,7 +5460,7 @@ msgstr "Marginaljustera"
 
 #: crates/desk-ui/src/format_pane.rs:114
 #: crates/desk-ui/src/styles_drawer.rs:186
-#: crates/desk-ui/src/styles_drawer.rs:197 crates/desk-ui/src/window.rs:3578
+#: crates/desk-ui/src/styles_drawer.rs:197 crates/desk-ui/src/window.rs:3583
 msgid "Paragraph Styles"
 msgstr "Styckestilar"
 
@@ -5449,7 +5474,7 @@ msgstr "Omdefiniera stilen från markeringen"
 
 #: crates/desk-ui/src/format_pane.rs:143
 #: crates/desk-ui/src/styles_drawer.rs:199
-#: crates/desk-ui/src/styles_drawer.rs:210 crates/desk-ui/src/window.rs:3579
+#: crates/desk-ui/src/styles_drawer.rs:210 crates/desk-ui/src/window.rs:3584
 msgid "Character Styles"
 msgstr "Teckenstilar"
 
@@ -5485,7 +5510,7 @@ msgid "4 Columns"
 msgstr "4 kolumner"
 
 #: crates/desk-ui/src/format_pane.rs:447
-#: crates/desk-ui/src/window/objects.rs:676
+#: crates/desk-ui/src/window/objects.rs:699
 msgctxt "Arrange"
 msgid "Dupl_icate"
 msgstr "Du_plicera"
@@ -5546,7 +5571,7 @@ msgstr "Uppslag"
 msgid "Left and right pages swap their margins, as in a book"
 msgstr "Vänster- och högersidor byter marginaler, som i en bok"
 
-#: crates/desk-ui/src/formatting.rs:309 crates/desk-ui/src/undo_names.rs:265
+#: crates/desk-ui/src/formatting.rs:309 crates/desk-ui/src/undo_names.rs:271
 msgid "Document Body"
 msgstr "Dokumentbrödtext"
 
@@ -5565,7 +5590,7 @@ msgstr "Mer"
 
 #: crates/desk-ui/src/formatting.rs:392
 #: crates/desk-ui/src/page_templates_pane.rs:31
-#: crates/desk-ui/src/undo_names.rs:227 crates/desk-ui/src/window/header.rs:97
+#: crates/desk-ui/src/undo_names.rs:233 crates/desk-ui/src/window/header.rs:97
 msgid "Media"
 msgstr "Media"
 
@@ -5765,7 +5790,7 @@ msgstr "Skuggfärg"
 
 #: crates/desk-ui/src/graphic_pane.rs:167
 #: crates/desk-ui/src/object_styles_pane.rs:48
-#: crates/desk-ui/src/undo_names.rs:239
+#: crates/desk-ui/src/undo_names.rs:245
 msgid "Reflection"
 msgstr "Reflektion"
 
@@ -5976,13 +6001,13 @@ msgid "3D Object"
 msgstr "3D-objekt"
 
 #: crates/desk-ui/src/inspector.rs:127 crates/desk-ui/src/outline_view.rs:733
-#: crates/desk-ui/src/shape_library.rs:76 crates/desk-ui/src/shortcuts.rs:18
-#: crates/desk-ui/src/window.rs:4487
+#: crates/desk-ui/src/shape_library.rs:77 crates/desk-ui/src/shortcuts.rs:18
+#: crates/desk-ui/src/window.rs:4492
 msgid "Objects"
 msgstr "Objekt"
 
-#: crates/desk-ui/src/inspector.rs:129 crates/desk-ui/src/window.rs:852
-#: crates/desk-ui/src/window.rs:4458 crates/desk-ui/src/window/slides.rs:415
+#: crates/desk-ui/src/inspector.rs:129 crates/desk-ui/src/window.rs:854
+#: crates/desk-ui/src/window.rs:4463 crates/desk-ui/src/window/slides.rs:415
 msgid "Slide"
 msgstr "Diabild"
 
@@ -6513,15 +6538,15 @@ msgstr "Inre marginal"
 msgid "Outside Margin"
 msgstr "Yttre marginal"
 
-#: crates/desk-ui/src/lib.rs:207
+#: crates/desk-ui/src/lib.rs:208
 msgid "Cannot Open Help"
 msgstr "Kan inte öppna hjälpen"
 
-#: crates/desk-ui/src/lib.rs:209
+#: crates/desk-ui/src/lib.rs:210
 msgid "The help browser of the desktop, Yelp, is needed to read the guide."
 msgstr "Skrivbordets hjälpläsare, Yelp, behövs för att läsa guiden."
 
-#: crates/desk-ui/src/lib.rs:662
+#: crates/desk-ui/src/lib.rs:663
 msgid ""
 "The font {requested} is not installed, so {used} is used, which has the same "
 "metrics."
@@ -6529,7 +6554,7 @@ msgstr ""
 "Typsnittet {requested} är inte installerat, så {used} används, som har samma "
 "mått."
 
-#: crates/desk-ui/src/lib.rs:665
+#: crates/desk-ui/src/lib.rs:666
 msgid ""
 "The font {requested} is not installed, so {used} is used, which looks alike; "
 "lines may break elsewhere."
@@ -6537,7 +6562,7 @@ msgstr ""
 "Typsnittet {requested} är inte installerat, så {used} används, som liknar "
 "det; rader kan brytas på andra ställen."
 
-#: crates/desk-ui/src/lib.rs:668
+#: crates/desk-ui/src/lib.rs:669
 msgid ""
 "The font {requested} is not installed, so {used} is used; lines may break "
 "elsewhere."
@@ -6545,41 +6570,41 @@ msgstr ""
 "Typsnittet {requested} är inte installerat, så {used} används; rader kan "
 "brytas på andra ställen."
 
-#: crates/desk-ui/src/lib.rs:1011 crates/desk-ui/src/window.rs:1611
-#: crates/desk-ui/src/window.rs:3399
+#: crates/desk-ui/src/lib.rs:1013 crates/desk-ui/src/window.rs:1615
+#: crates/desk-ui/src/window.rs:3404
 msgid "Untitled"
 msgstr "Namnlös"
 
-#: crates/desk-ui/src/lib.rs:1014
+#: crates/desk-ui/src/lib.rs:1016
 msgid "Recover Unsaved Changes?"
 msgstr "Återskapa osparade ändringar?"
 
-#: crates/desk-ui/src/lib.rs:1020
+#: crates/desk-ui/src/lib.rs:1022
 msgid ""
 "{app} closed unexpectedly. The changes to this document were kept: {names}."
 msgstr ""
 "{app} avslutades oväntat. Ändringarna i det här dokumentet behölls: {names}."
 
-#: crates/desk-ui/src/lib.rs:1022
+#: crates/desk-ui/src/lib.rs:1024
 msgid ""
 "{app} closed unexpectedly. The changes to these documents were kept: {names}."
 msgstr ""
 "{app} avslutades oväntat. Ändringarna i de här dokumenten behölls: {names}."
 
-#: crates/desk-ui/src/lib.rs:1028 crates/desk-ui/src/window.rs:4162
-#: crates/desk-ui/src/window.rs:4216
+#: crates/desk-ui/src/lib.rs:1030 crates/desk-ui/src/window.rs:4167
+#: crates/desk-ui/src/window.rs:4221
 msgid "_Discard"
 msgstr "_Kasta"
 
-#: crates/desk-ui/src/lib.rs:1029
+#: crates/desk-ui/src/lib.rs:1031
 msgid "_Recover"
 msgstr "Å_terskapa"
 
-#: crates/desk-ui/src/lib.rs:1064
+#: crates/desk-ui/src/lib.rs:1066
 msgid "Open a Document"
 msgstr "Öppna ett dokument"
 
-#: crates/desk-ui/src/lib.rs:1086
+#: crates/desk-ui/src/lib.rs:1088
 msgid "All Documents"
 msgstr "Alla dokument"
 
@@ -6805,7 +6830,7 @@ msgstr "Lista"
 msgid "Indent Level"
 msgstr "Indragsnivå"
 
-#: crates/desk-ui/src/lists_pane.rs:234 crates/desk-ui/src/undo_names.rs:258
+#: crates/desk-ui/src/lists_pane.rs:234 crates/desk-ui/src/undo_names.rs:264
 msgid "Bullet"
 msgstr "Punkt"
 
@@ -6813,7 +6838,7 @@ msgstr "Punkt"
 msgid "Choose the Picture of the Bullets"
 msgstr "Välj bilden för punkterna"
 
-#: crates/desk-ui/src/lists_pane.rs:247 crates/desk-ui/src/undo_names.rs:277
+#: crates/desk-ui/src/lists_pane.rs:247 crates/desk-ui/src/undo_names.rs:283
 msgid "Number Format"
 msgstr "Nummerformat"
 
@@ -6837,7 +6862,7 @@ msgstr "Textindrag"
 msgid "Scale with Text"
 msgstr "Skala med texten"
 
-#: crates/desk-ui/src/lists_pane.rs:266 crates/desk-ui/src/undo_names.rs:257
+#: crates/desk-ui/src/lists_pane.rs:266 crates/desk-ui/src/undo_names.rs:263
 msgid "Align"
 msgstr "Justera"
 
@@ -6845,7 +6870,7 @@ msgstr "Justera"
 msgid "Points above the baseline"
 msgstr "Punkter ovanför baslinjen"
 
-#: crates/desk-ui/src/lists_pane.rs:269 crates/desk-ui/src/undo_names.rs:272
+#: crates/desk-ui/src/lists_pane.rs:269 crates/desk-ui/src/undo_names.rs:278
 msgid "Label Color"
 msgstr "Etikettfärg"
 
@@ -7035,7 +7060,7 @@ msgstr "Start"
 msgid "Stop"
 msgstr "Slut"
 
-#: crates/desk-ui/src/media_pane.rs:96 crates/desk-ui/src/undo_names.rs:236
+#: crates/desk-ui/src/media_pane.rs:96 crates/desk-ui/src/undo_names.rs:242
 msgid "Poster Frame"
 msgstr "Affischbild"
 
@@ -7052,7 +7077,7 @@ msgid "Volume"
 msgstr "Volym"
 
 #: crates/desk-ui/src/media_pane.rs:108 crates/desk-ui/src/media_pane.rs:112
-#: crates/desk-ui/src/window.rs:4459 crates/desk-ui/src/window/slides.rs:309
+#: crates/desk-ui/src/window.rs:4464 crates/desk-ui/src/window/slides.rs:309
 #: crates/desk-ui/src/window/slides.rs:312
 msgid "Play"
 msgstr "Spela"
@@ -7075,7 +7100,7 @@ msgstr ""
 msgid "Reduce"
 msgstr "Minska"
 
-#: crates/desk-ui/src/media_pane.rs:147 crates/desk-ui/src/undo_names.rs:238
+#: crates/desk-ui/src/media_pane.rs:147 crates/desk-ui/src/undo_names.rs:244
 msgid "Reduce Media"
 msgstr "Minska media"
 
@@ -7311,7 +7336,7 @@ msgid "Inset"
 msgstr "Indrag"
 
 #: crates/desk-ui/src/objects_pane.rs:55 crates/desk-ui/src/table_pane.rs:382
-#: crates/desk-ui/src/undo_names.rs:253
+#: crates/desk-ui/src/undo_names.rs:259
 msgid "Vertical Alignment"
 msgstr "Vertikal justering"
 
@@ -7434,7 +7459,7 @@ msgstr ""
 "sida behåller innehållet när dess mall används igen"
 
 #: crates/desk-ui/src/page_templates_pane.rs:165
-#: crates/desk-ui/src/shape_library.rs:712
+#: crates/desk-ui/src/shape_library.rs:713
 msgid "Tag"
 msgstr "Tagg"
 
@@ -7517,7 +7542,7 @@ msgstr "Kräv _lösenord för att öppna"
 msgid "The file opens only with this password, which cannot be recovered"
 msgstr "Filen kan bara öppnas med det här lösenordet, som inte kan återställas"
 
-#: crates/desk-ui/src/picture_pane.rs:91 crates/desk-ui/src/undo_names.rs:225
+#: crates/desk-ui/src/picture_pane.rs:91 crates/desk-ui/src/undo_names.rs:231
 msgid "Mask"
 msgstr "Mask"
 
@@ -7595,7 +7620,7 @@ msgstr "Ta bort en färg"
 msgid "Click a color in the picture, and drag to take out more or less"
 msgstr "Klicka på en färg i bilden och dra för att ta bort mer eller mindre"
 
-#: crates/desk-ui/src/picture_pane.rs:129 crates/desk-ui/src/undo_names.rs:241
+#: crates/desk-ui/src/picture_pane.rs:129 crates/desk-ui/src/undo_names.rs:247
 msgid "Restore Colors"
 msgstr "Återställ färger"
 
@@ -7620,7 +7645,7 @@ msgid "The levels, the sharpness and all the adjustments"
 msgstr "Nivåerna, skärpan och alla justeringar"
 
 #: crates/desk-ui/src/picture_pane.rs:158 crates/desk-ui/src/reduce.rs:500
-#: crates/desk-ui/src/undo_names.rs:237 crates/desk-ui/src/window.rs:2497
+#: crates/desk-ui/src/undo_names.rs:243 crates/desk-ui/src/window.rs:2502
 msgid "Reduce File Size"
 msgstr "Minska filstorlek"
 
@@ -7732,7 +7757,7 @@ msgid ""
 msgstr ""
 "Gör dem mindre när de infogas, så som telefoner och surfplattor spelar dem"
 
-#: crates/desk-ui/src/preferences.rs:977 crates/desk-ui/src/window.rs:4461
+#: crates/desk-ui/src/preferences.rs:977 crates/desk-ui/src/window.rs:4466
 msgid "View"
 msgstr "Visa"
 
@@ -8100,7 +8125,7 @@ msgstr "Ingen skugga"
 msgid "Frames"
 msgstr "Ramar"
 
-#: crates/desk-ui/src/ready.rs:617 crates/desk-ui/src/shape_library.rs:455
+#: crates/desk-ui/src/ready.rs:617 crates/desk-ui/src/shape_library.rs:456
 msgid "Frame"
 msgstr "Ram"
 
@@ -8148,7 +8173,7 @@ msgstr "Rundad"
 msgid "Open Arrow"
 msgstr "Öppen pil"
 
-#: crates/desk-ui/src/ready.rs:648 crates/desk-ui/src/shape_library.rs:558
+#: crates/desk-ui/src/ready.rs:648 crates/desk-ui/src/shape_library.rs:559
 msgid "Notched Arrow"
 msgstr "Pil med skåra"
 
@@ -8359,9 +8384,9 @@ msgstr "Ersätt filmen eller ljudet"
 msgid "Replace the 3D Object"
 msgstr "Ersätt 3D-objektet"
 
-#: crates/desk-ui/src/replace_file.rs:90 crates/desk-ui/src/window.rs:1603
-#: crates/desk-ui/src/window/objects.rs:287
-#: crates/desk-ui/src/window/objects.rs:320
+#: crates/desk-ui/src/replace_file.rs:90 crates/desk-ui/src/window.rs:1607
+#: crates/desk-ui/src/window/objects.rs:308
+#: crates/desk-ui/src/window/objects.rs:341
 msgid "Cannot open {name}"
 msgstr "Kan inte öppna {name}"
 
@@ -8374,7 +8399,7 @@ msgid "The file is not a movie or sound that Desk can read."
 msgstr "Filen är inte en film eller ett ljud som Desk kan läsa."
 
 #: crates/desk-ui/src/replace_file.rs:94
-#: crates/desk-ui/src/window/objects.rs:293
+#: crates/desk-ui/src/window/objects.rs:314
 msgid "The file is not a 3D object that Desk can read."
 msgstr "Filen är inte ett 3D-objekt som Desk kan läsa."
 
@@ -8444,7 +8469,7 @@ msgid "Tab Stops"
 msgstr "Tabbstopp"
 
 #: crates/desk-ui/src/ruler.rs:596 crates/desk-ui/src/ruler.rs:611
-#: crates/desk-ui/src/ruler.rs:676 crates/desk-ui/src/undo_names.rs:270
+#: crates/desk-ui/src/ruler.rs:676 crates/desk-ui/src/undo_names.rs:276
 msgid "Indent"
 msgstr "Indrag"
 
@@ -8452,619 +8477,619 @@ msgstr "Indrag"
 msgid "Margins"
 msgstr "Marginaler"
 
-#: crates/desk-ui/src/shape_library.rs:75
+#: crates/desk-ui/src/shape_library.rs:76
 msgid "Geometry"
 msgstr "Geometri"
 
-#: crates/desk-ui/src/shape_library.rs:77
+#: crates/desk-ui/src/shape_library.rs:78
 msgid "Animals"
 msgstr "Djur"
 
-#: crates/desk-ui/src/shape_library.rs:79
+#: crates/desk-ui/src/shape_library.rs:80
 msgid "Food"
 msgstr "Mat"
 
-#: crates/desk-ui/src/shape_library.rs:80
+#: crates/desk-ui/src/shape_library.rs:81
 msgid "Symbols"
 msgstr "Symboler"
 
-#: crates/desk-ui/src/shape_library.rs:82
+#: crates/desk-ui/src/shape_library.rs:83
 msgid "Arts"
 msgstr "Konst"
 
-#: crates/desk-ui/src/shape_library.rs:84
+#: crates/desk-ui/src/shape_library.rs:85
 msgid "People"
 msgstr "Människor"
 
-#: crates/desk-ui/src/shape_library.rs:85
+#: crates/desk-ui/src/shape_library.rs:86
 msgid "Places"
 msgstr "Platser"
 
-#: crates/desk-ui/src/shape_library.rs:86
+#: crates/desk-ui/src/shape_library.rs:87
 msgid "Activities"
 msgstr "Aktiviteter"
 
-#: crates/desk-ui/src/shape_library.rs:87
+#: crates/desk-ui/src/shape_library.rs:88
 msgid "Transportation"
 msgstr "Transport"
 
-#: crates/desk-ui/src/shape_library.rs:88
+#: crates/desk-ui/src/shape_library.rs:89
 msgid "Work"
 msgstr "Arbete"
 
-#: crates/desk-ui/src/shape_library.rs:89
+#: crates/desk-ui/src/shape_library.rs:90
 msgid "Ornaments"
 msgstr "Ornament"
 
-#: crates/desk-ui/src/shape_library.rs:90
+#: crates/desk-ui/src/shape_library.rs:91
 msgid "My Shapes"
 msgstr "Mina former"
 
-#: crates/desk-ui/src/shape_library.rs:298
+#: crates/desk-ui/src/shape_library.rs:299
 msgid "words write"
 msgstr "ord skriva"
 
-#: crates/desk-ui/src/shape_library.rs:301
+#: crates/desk-ui/src/shape_library.rs:302
 #: crates/desk-ui/src/window/header.rs:760
 #: crates/desk-ui/src/window/header.rs:791
 msgid "_Line"
 msgstr "_Linje"
 
-#: crates/desk-ui/src/shape_library.rs:301
-#: crates/desk-ui/src/shape_library.rs:305
+#: crates/desk-ui/src/shape_library.rs:302
+#: crates/desk-ui/src/shape_library.rs:306
 msgid "stroke rule"
 msgstr "streck linjal"
 
-#: crates/desk-ui/src/shape_library.rs:304
+#: crates/desk-ui/src/shape_library.rs:305
 #: crates/desk-ui/src/window/header.rs:792
 msgid "Line with _Arrowhead"
 msgstr "Linje med _pilspets"
 
-#: crates/desk-ui/src/shape_library.rs:311
+#: crates/desk-ui/src/shape_library.rs:312
 msgid "join connector link"
 msgstr "förena koppling länk"
 
-#: crates/desk-ui/src/shape_library.rs:316
-#: crates/desk-ui/src/window/objects.rs:572
+#: crates/desk-ui/src/shape_library.rs:317
+#: crates/desk-ui/src/window/objects.rs:591
 msgid "_Rectangle"
 msgstr "_Rektangel"
 
-#: crates/desk-ui/src/shape_library.rs:317
+#: crates/desk-ui/src/shape_library.rs:318
 msgid "square box"
 msgstr "fyrkant ruta"
 
-#: crates/desk-ui/src/shape_library.rs:322
-#: crates/desk-ui/src/window/objects.rs:573
+#: crates/desk-ui/src/shape_library.rs:323
+#: crates/desk-ui/src/window/objects.rs:592
 msgid "Rounded Re_ctangle"
 msgstr "R_undad rektangel"
 
-#: crates/desk-ui/src/shape_library.rs:323
+#: crates/desk-ui/src/shape_library.rs:324
 msgid "square box button"
 msgstr "fyrkant ruta knapp"
 
-#: crates/desk-ui/src/shape_library.rs:328
-#: crates/desk-ui/src/window/objects.rs:574
+#: crates/desk-ui/src/shape_library.rs:329
+#: crates/desk-ui/src/window/objects.rs:593
 msgid "_Oval"
 msgstr "_Oval"
 
-#: crates/desk-ui/src/shape_library.rs:329
+#: crates/desk-ui/src/shape_library.rs:330
 msgid "circle ellipse round"
 msgstr "cirkel ellips rund"
 
-#: crates/desk-ui/src/shape_library.rs:334
-#: crates/desk-ui/src/window/objects.rs:575
+#: crates/desk-ui/src/shape_library.rs:335
+#: crates/desk-ui/src/window/objects.rs:594
 msgid "Tr_iangle"
 msgstr "_Triangel"
 
-#: crates/desk-ui/src/shape_library.rs:335
+#: crates/desk-ui/src/shape_library.rs:336
 msgid "pyramid"
 msgstr "pyramid"
 
-#: crates/desk-ui/src/shape_library.rs:340
-#: crates/desk-ui/src/window/objects.rs:576
+#: crates/desk-ui/src/shape_library.rs:341
+#: crates/desk-ui/src/window/objects.rs:595
 msgid "Ri_ght Triangle"
 msgstr "Rät_vinklig triangel"
 
-#: crates/desk-ui/src/shape_library.rs:341
+#: crates/desk-ui/src/shape_library.rs:342
 msgid "triangle"
 msgstr "triangel"
 
-#: crates/desk-ui/src/shape_library.rs:344
-#: crates/desk-ui/src/window/objects.rs:578
+#: crates/desk-ui/src/shape_library.rs:345
+#: crates/desk-ui/src/window/objects.rs:597
 msgid "_Arrow"
 msgstr "P_il"
 
-#: crates/desk-ui/src/shape_library.rs:344
+#: crates/desk-ui/src/shape_library.rs:345
 msgid "right"
 msgstr "höger"
 
-#: crates/desk-ui/src/shape_library.rs:347
-#: crates/desk-ui/src/window/objects.rs:579
+#: crates/desk-ui/src/shape_library.rs:348
+#: crates/desk-ui/src/window/objects.rs:598
 msgid "Dou_ble Arrow"
 msgstr "_Dubbelpil"
 
-#: crates/desk-ui/src/shape_library.rs:348
+#: crates/desk-ui/src/shape_library.rs:349
 msgid "left right"
 msgstr "vänster höger"
 
-#: crates/desk-ui/src/shape_library.rs:353
-#: crates/desk-ui/src/window/objects.rs:577
+#: crates/desk-ui/src/shape_library.rs:354
+#: crates/desk-ui/src/window/objects.rs:596
 msgid "_Diamond"
 msgstr "Ro_mb"
 
-#: crates/desk-ui/src/shape_library.rs:354
+#: crates/desk-ui/src/shape_library.rs:355
 msgid "rhombus lozenge"
 msgstr "romb ruter"
 
-#: crates/desk-ui/src/shape_library.rs:360
-#: crates/desk-ui/src/window/objects.rs:582
+#: crates/desk-ui/src/shape_library.rs:361
+#: crates/desk-ui/src/window/objects.rs:601
 msgid "_Quote Bubble"
 msgstr "Pr_atbubbla"
 
-#: crates/desk-ui/src/shape_library.rs:361
+#: crates/desk-ui/src/shape_library.rs:362
 msgid "speech talk comic balloon"
 msgstr "tal prat serie ballong"
 
-#: crates/desk-ui/src/shape_library.rs:366
-#: crates/desk-ui/src/window/objects.rs:583
+#: crates/desk-ui/src/shape_library.rs:367
+#: crates/desk-ui/src/window/objects.rs:602
 msgid "Call_out"
 msgstr "_Bildtextruta"
 
-#: crates/desk-ui/src/shape_library.rs:367
+#: crates/desk-ui/src/shape_library.rs:368
 msgid "speech talk balloon"
 msgstr "tal prat ballong"
 
-#: crates/desk-ui/src/shape_library.rs:370
-#: crates/desk-ui/src/window/objects.rs:581
+#: crates/desk-ui/src/shape_library.rs:371
+#: crates/desk-ui/src/window/objects.rs:600
 msgid "_Polygon"
 msgstr "_Polygon"
 
-#: crates/desk-ui/src/shape_library.rs:370
+#: crates/desk-ui/src/shape_library.rs:371
 msgid "pentagon"
 msgstr "femhörning"
 
-#: crates/desk-ui/src/shape_library.rs:371
-#: crates/desk-ui/src/window/objects.rs:580
+#: crates/desk-ui/src/shape_library.rs:372
+#: crates/desk-ui/src/window/objects.rs:599
 msgid "_Star"
 msgstr "_Stjärna"
 
-#: crates/desk-ui/src/shape_library.rs:371
+#: crates/desk-ui/src/shape_library.rs:372
 msgid "favorite"
 msgstr "favorit"
 
-#: crates/desk-ui/src/shape_library.rs:373
+#: crates/desk-ui/src/shape_library.rs:374
 msgid "Hexagon"
 msgstr "Sexhörning"
 
-#: crates/desk-ui/src/shape_library.rs:373
+#: crates/desk-ui/src/shape_library.rs:374
 msgid "polygon six"
 msgstr "polygon sex"
 
-#: crates/desk-ui/src/shape_library.rs:376
+#: crates/desk-ui/src/shape_library.rs:377
 msgid "Octagon"
 msgstr "Åttahörning"
 
-#: crates/desk-ui/src/shape_library.rs:376
+#: crates/desk-ui/src/shape_library.rs:377
 msgid "polygon eight stop"
 msgstr "polygon åtta stopp"
 
-#: crates/desk-ui/src/shape_library.rs:381
+#: crates/desk-ui/src/shape_library.rs:382
 msgid "Four-Pointed Star"
 msgstr "Fyruddig stjärna"
 
-#: crates/desk-ui/src/shape_library.rs:382
+#: crates/desk-ui/src/shape_library.rs:383
 msgid "sparkle twinkle"
 msgstr "gnistra glittra"
 
-#: crates/desk-ui/src/shape_library.rs:388
+#: crates/desk-ui/src/shape_library.rs:389
 msgid "Six-Pointed Star"
 msgstr "Sexuddig stjärna"
 
-#: crates/desk-ui/src/shape_library.rs:388
+#: crates/desk-ui/src/shape_library.rs:389
 msgid "hexagram"
 msgstr "hexagram"
 
-#: crates/desk-ui/src/shape_library.rs:396
+#: crates/desk-ui/src/shape_library.rs:397
 msgid "Burst"
 msgstr "Explosion"
 
-#: crates/desk-ui/src/shape_library.rs:397
+#: crates/desk-ui/src/shape_library.rs:398
 msgid "starburst seal badge explosion"
 msgstr "stjärnexplosion sigill märke smäll"
 
-#: crates/desk-ui/src/shape_library.rs:406
+#: crates/desk-ui/src/shape_library.rs:407
 msgid "Trapezoid"
 msgstr "Parallelltrapets"
 
-#: crates/desk-ui/src/shape_library.rs:407
+#: crates/desk-ui/src/shape_library.rs:408
 msgid "quadrilateral"
 msgstr "fyrhörning"
 
-#: crates/desk-ui/src/shape_library.rs:413
+#: crates/desk-ui/src/shape_library.rs:414
 msgid "Parallelogram"
 msgstr "Parallellogram"
 
-#: crates/desk-ui/src/shape_library.rs:414
+#: crates/desk-ui/src/shape_library.rs:415
 msgid "quadrilateral slanted"
 msgstr "fyrhörning lutande"
 
-#: crates/desk-ui/src/shape_library.rs:420
+#: crates/desk-ui/src/shape_library.rs:421
 msgid "Cross"
 msgstr "Kors"
 
-#: crates/desk-ui/src/shape_library.rs:421
+#: crates/desk-ui/src/shape_library.rs:422
 msgid "plus add"
 msgstr "plus lägg till"
 
-#: crates/desk-ui/src/shape_library.rs:428
+#: crates/desk-ui/src/shape_library.rs:429
 msgid "Semicircle"
 msgstr "Halvcirkel"
 
-#: crates/desk-ui/src/shape_library.rs:429
+#: crates/desk-ui/src/shape_library.rs:430
 msgid "half circle arch dome"
 msgstr "halv cirkel båge kupol"
 
-#: crates/desk-ui/src/shape_library.rs:435
+#: crates/desk-ui/src/shape_library.rs:436
 msgid "Quarter Circle"
 msgstr "Kvartscirkel"
 
-#: crates/desk-ui/src/shape_library.rs:436
+#: crates/desk-ui/src/shape_library.rs:437
 msgid "pie wedge sector"
 msgstr "tårtbit kil sektor"
 
-#: crates/desk-ui/src/shape_library.rs:442
+#: crates/desk-ui/src/shape_library.rs:443
 msgid "Ring"
 msgstr "Ring"
 
-#: crates/desk-ui/src/shape_library.rs:443
+#: crates/desk-ui/src/shape_library.rs:444
 msgid "donut circle hole"
 msgstr "munk cirkel hål"
 
-#: crates/desk-ui/src/shape_library.rs:456
+#: crates/desk-ui/src/shape_library.rs:457
 msgid "border square hole"
 msgstr "kantlinje fyrkant hål"
 
-#: crates/desk-ui/src/shape_library.rs:462
+#: crates/desk-ui/src/shape_library.rs:463
 msgid "Chevron"
 msgstr "Vinkel"
 
-#: crates/desk-ui/src/shape_library.rs:463
+#: crates/desk-ui/src/shape_library.rs:464
 msgid "arrow next step"
 msgstr "pil nästa steg"
 
-#: crates/desk-ui/src/shape_library.rs:470
+#: crates/desk-ui/src/shape_library.rs:471
 msgid "Brace"
 msgstr "Klammerparentes"
 
-#: crates/desk-ui/src/shape_library.rs:477
+#: crates/desk-ui/src/shape_library.rs:478
 msgid "Cube"
 msgstr "Kub"
 
-#: crates/desk-ui/src/shape_library.rs:478
+#: crates/desk-ui/src/shape_library.rs:479
 msgid "Cuboid"
 msgstr "Rätblock"
 
-#: crates/desk-ui/src/shape_library.rs:479
+#: crates/desk-ui/src/shape_library.rs:480
 msgid "Prism"
 msgstr "Prisma"
 
-#: crates/desk-ui/src/shape_library.rs:480
+#: crates/desk-ui/src/shape_library.rs:481
 msgid "Pyramid"
 msgstr "Pyramid"
 
-#: crates/desk-ui/src/shape_library.rs:481
+#: crates/desk-ui/src/shape_library.rs:482
 msgid "Cone"
 msgstr "Kon"
 
-#: crates/desk-ui/src/shape_library.rs:485
+#: crates/desk-ui/src/shape_library.rs:486
 msgid "Truncated Cone"
 msgstr "Stympad kon"
 
-#: crates/desk-ui/src/shape_library.rs:492
+#: crates/desk-ui/src/shape_library.rs:493
 msgid "Tetrahedron"
 msgstr "Tetraeder"
 
-#: crates/desk-ui/src/shape_library.rs:499
+#: crates/desk-ui/src/shape_library.rs:500
 msgid "Octahedron"
 msgstr "Oktaeder"
 
-#: crates/desk-ui/src/shape_library.rs:506
+#: crates/desk-ui/src/shape_library.rs:507
 msgid "Decahedron"
 msgstr "Dekaeder"
 
-#: crates/desk-ui/src/shape_library.rs:513
+#: crates/desk-ui/src/shape_library.rs:514
 msgid "Dodecahedron"
 msgstr "Dodekaeder"
 
-#: crates/desk-ui/src/shape_library.rs:520
+#: crates/desk-ui/src/shape_library.rs:521
 msgid "Icosahedron"
 msgstr "Ikosaeder"
 
-#: crates/desk-ui/src/shape_library.rs:528
+#: crates/desk-ui/src/shape_library.rs:529
 msgid "Up Arrow"
 msgstr "Uppåtpil"
 
-#: crates/desk-ui/src/shape_library.rs:529
+#: crates/desk-ui/src/shape_library.rs:530
 msgid "north top"
 msgstr "norr topp"
 
-#: crates/desk-ui/src/shape_library.rs:535
+#: crates/desk-ui/src/shape_library.rs:536
 msgid "Down Arrow"
 msgstr "Nedåtpil"
 
-#: crates/desk-ui/src/shape_library.rs:536
+#: crates/desk-ui/src/shape_library.rs:537
 msgid "south bottom"
 msgstr "söder botten"
 
-#: crates/desk-ui/src/shape_library.rs:542
+#: crates/desk-ui/src/shape_library.rs:543
 msgid "Left Arrow"
 msgstr "Vänsterpil"
 
-#: crates/desk-ui/src/shape_library.rs:543
+#: crates/desk-ui/src/shape_library.rs:544
 msgid "west back previous"
 msgstr "väster bakåt föregående"
 
-#: crates/desk-ui/src/shape_library.rs:549
+#: crates/desk-ui/src/shape_library.rs:550
 msgid "Four-Way Arrow"
 msgstr "Fyrvägspil"
 
-#: crates/desk-ui/src/shape_library.rs:550
+#: crates/desk-ui/src/shape_library.rs:551
 msgid "move cross directions"
 msgstr "flytta kors riktningar"
 
-#: crates/desk-ui/src/shape_library.rs:559
+#: crates/desk-ui/src/shape_library.rs:560
 msgid "right forward"
 msgstr "höger framåt"
 
-#: crates/desk-ui/src/shape_library.rs:565
+#: crates/desk-ui/src/shape_library.rs:566
 msgid "Pointed Box"
 msgstr "Spetsig ruta"
 
-#: crates/desk-ui/src/shape_library.rs:566
+#: crates/desk-ui/src/shape_library.rs:567
 msgid "pentagon arrow label step"
 msgstr "femhörning pil etikett steg"
 
-#: crates/desk-ui/src/shape_library.rs:572
+#: crates/desk-ui/src/shape_library.rs:573
 msgid "U-Turn Arrow"
 msgstr "U-svängpil"
 
-#: crates/desk-ui/src/shape_library.rs:573
+#: crates/desk-ui/src/shape_library.rs:574
 msgid "back return curved"
 msgstr "tillbaka retur böjd"
 
-#: crates/desk-ui/src/shape_library.rs:582
+#: crates/desk-ui/src/shape_library.rs:583
 msgid "Heart"
 msgstr "Hjärta"
 
-#: crates/desk-ui/src/shape_library.rs:583
+#: crates/desk-ui/src/shape_library.rs:584
 msgid "love like valentine"
 msgstr "kärlek gilla alla hjärtans dag"
 
-#: crates/desk-ui/src/shape_library.rs:591
+#: crates/desk-ui/src/shape_library.rs:592
 msgid "tick yes done right correct"
 msgstr "bock ja klar rätt korrekt"
 
-#: crates/desk-ui/src/shape_library.rs:597
+#: crates/desk-ui/src/shape_library.rs:598
 msgid "X Mark"
 msgstr "Kryss"
 
-#: crates/desk-ui/src/shape_library.rs:598
+#: crates/desk-ui/src/shape_library.rs:599
 msgid "cross no wrong close cancel"
 msgstr "kryss nej fel stäng avbryt"
 
-#: crates/desk-ui/src/shape_library.rs:605
+#: crates/desk-ui/src/shape_library.rs:606
 msgid "Lightning Bolt"
 msgstr "Blixt"
 
-#: crates/desk-ui/src/shape_library.rs:606
+#: crates/desk-ui/src/shape_library.rs:607
 msgid "flash thunder power energy"
 msgstr "åska kraft energi"
 
-#: crates/desk-ui/src/shape_library.rs:612
+#: crates/desk-ui/src/shape_library.rs:613
 msgid "Warning"
 msgstr "Varning"
 
-#: crates/desk-ui/src/shape_library.rs:613
+#: crates/desk-ui/src/shape_library.rs:614
 msgid "caution alert exclamation triangle"
 msgstr "försiktighet larm utropstecken triangel"
 
-#: crates/desk-ui/src/shape_library.rs:620
+#: crates/desk-ui/src/shape_library.rs:621
 msgid "Music Notes"
 msgstr "Musiknoter"
 
-#: crates/desk-ui/src/shape_library.rs:621
+#: crates/desk-ui/src/shape_library.rs:622
 msgid "song sound melody"
 msgstr "sång ljud melodi"
 
-#: crates/desk-ui/src/shape_library.rs:630
+#: crates/desk-ui/src/shape_library.rs:631
 msgid "Speech Bubble"
 msgstr "Talbubbla"
 
-#: crates/desk-ui/src/shape_library.rs:631
+#: crates/desk-ui/src/shape_library.rs:632
 msgid "talk chat comment balloon"
 msgstr "prat chatt kommentar ballong"
 
-#: crates/desk-ui/src/shape_library.rs:636
+#: crates/desk-ui/src/shape_library.rs:637
 msgid "Sun"
 msgstr "Sol"
 
-#: crates/desk-ui/src/shape_library.rs:636
+#: crates/desk-ui/src/shape_library.rs:637
 msgid "sunny weather day light"
 msgstr "soligt väder dag ljus"
 
-#: crates/desk-ui/src/shape_library.rs:640
+#: crates/desk-ui/src/shape_library.rs:641
 msgid "Moon"
 msgstr "Måne"
 
-#: crates/desk-ui/src/shape_library.rs:641
+#: crates/desk-ui/src/shape_library.rs:642
 msgid "crescent night"
 msgstr "halvmåne natt"
 
-#: crates/desk-ui/src/shape_library.rs:648
+#: crates/desk-ui/src/shape_library.rs:649
 msgid "Cloud"
 msgstr "Moln"
 
-#: crates/desk-ui/src/shape_library.rs:649
+#: crates/desk-ui/src/shape_library.rs:650
 msgid "weather sky"
 msgstr "väder himmel"
 
-#: crates/desk-ui/src/shape_library.rs:656
+#: crates/desk-ui/src/shape_library.rs:657
 msgid "Drop"
 msgstr "Droppe"
 
-#: crates/desk-ui/src/shape_library.rs:657
+#: crates/desk-ui/src/shape_library.rs:658
 msgid "water rain teardrop liquid"
 msgstr "vatten regn tår vätska"
 
-#: crates/desk-ui/src/shape_library.rs:664
+#: crates/desk-ui/src/shape_library.rs:665
 msgid "Leaf"
 msgstr "Löv"
 
-#: crates/desk-ui/src/shape_library.rs:665
+#: crates/desk-ui/src/shape_library.rs:666
 msgid "plant green"
 msgstr "växt grön"
 
-#: crates/desk-ui/src/shape_library.rs:671
+#: crates/desk-ui/src/shape_library.rs:672
 msgid "Tree"
 msgstr "Träd"
 
-#: crates/desk-ui/src/shape_library.rs:672
+#: crates/desk-ui/src/shape_library.rs:673
 msgid "pine fir forest christmas"
 msgstr "tall gran skog jul"
 
-#: crates/desk-ui/src/shape_library.rs:679
+#: crates/desk-ui/src/shape_library.rs:680
 msgid "Flower"
 msgstr "Blomma"
 
-#: crates/desk-ui/src/shape_library.rs:680
+#: crates/desk-ui/src/shape_library.rs:681
 msgid "blossom petals plant"
 msgstr "blom kronblad växt"
 
-#: crates/desk-ui/src/shape_library.rs:686
+#: crates/desk-ui/src/shape_library.rs:687
 msgid "Mountains"
 msgstr "Berg"
 
-#: crates/desk-ui/src/shape_library.rs:687
+#: crates/desk-ui/src/shape_library.rs:688
 msgid "hills peak landscape"
 msgstr "kullar topp landskap"
 
-#: crates/desk-ui/src/shape_library.rs:694
+#: crates/desk-ui/src/shape_library.rs:695
 msgid "House"
 msgstr "Hus"
 
-#: crates/desk-ui/src/shape_library.rs:695
+#: crates/desk-ui/src/shape_library.rs:696
 msgid "home building"
 msgstr "hem byggnad"
 
-#: crates/desk-ui/src/shape_library.rs:702
+#: crates/desk-ui/src/shape_library.rs:703
 msgid "page paper file sheet"
 msgstr "sida papper fil ark"
 
-#: crates/desk-ui/src/shape_library.rs:708
+#: crates/desk-ui/src/shape_library.rs:709
 msgid "Folder"
 msgstr "Mapp"
 
-#: crates/desk-ui/src/shape_library.rs:709
+#: crates/desk-ui/src/shape_library.rs:710
 msgid "directory files"
 msgstr "katalog filer"
 
-#: crates/desk-ui/src/shape_library.rs:712
+#: crates/desk-ui/src/shape_library.rs:713
 msgid "label price"
 msgstr "etikett pris"
 
-#: crates/desk-ui/src/shape_library.rs:721
+#: crates/desk-ui/src/shape_library.rs:722
 msgid "Light Bulb"
 msgstr "Glödlampa"
 
-#: crates/desk-ui/src/shape_library.rs:722
+#: crates/desk-ui/src/shape_library.rs:723
 msgid "idea lamp"
 msgstr "idé lampa"
 
-#: crates/desk-ui/src/shape_library.rs:729
+#: crates/desk-ui/src/shape_library.rs:730
 msgid "Shield"
 msgstr "Sköld"
 
-#: crates/desk-ui/src/shape_library.rs:730
+#: crates/desk-ui/src/shape_library.rs:731
 msgid "security protection badge"
 msgstr "säkerhet skydd märke"
 
-#: crates/desk-ui/src/shape_library.rs:737
+#: crates/desk-ui/src/shape_library.rs:738
 msgid "ribbon save"
 msgstr "band spara"
 
-#: crates/desk-ui/src/shape_library.rs:740
+#: crates/desk-ui/src/shape_library.rs:741
 msgid "Gear"
 msgstr "Kugghjul"
 
-#: crates/desk-ui/src/shape_library.rs:740
+#: crates/desk-ui/src/shape_library.rs:741
 msgid "settings cog wheel"
 msgstr "inställningar kugge hjul"
 
-#: crates/desk-ui/src/shape_library.rs:744
+#: crates/desk-ui/src/shape_library.rs:745
 msgid "Padlock"
 msgstr "Hänglås"
 
-#: crates/desk-ui/src/shape_library.rs:745
+#: crates/desk-ui/src/shape_library.rs:746
 msgid "lock security closed"
 msgstr "lås säkerhet stängt"
 
-#: crates/desk-ui/src/shape_library.rs:754
+#: crates/desk-ui/src/shape_library.rs:755
 msgid "Quatrefoil"
 msgstr "Fyrpass"
 
-#: crates/desk-ui/src/shape_library.rs:758
+#: crates/desk-ui/src/shape_library.rs:759
 msgid "Trefoil"
 msgstr "Trepass"
 
-#: crates/desk-ui/src/shape_library.rs:762
+#: crates/desk-ui/src/shape_library.rs:763
 msgid "Scalloped Circle"
 msgstr "Vågig cirkel"
 
-#: crates/desk-ui/src/shape_library.rs:769
+#: crates/desk-ui/src/shape_library.rs:770
 msgid "Beaded Ring"
 msgstr "Pärlring"
 
-#: crates/desk-ui/src/shape_library.rs:773
+#: crates/desk-ui/src/shape_library.rs:774
 msgid "Petals"
 msgstr "Kronblad"
 
-#: crates/desk-ui/src/shape_library.rs:777
+#: crates/desk-ui/src/shape_library.rs:778
 msgid "Laurel Branch"
 msgstr "Lagerkvist"
 
-#: crates/desk-ui/src/shape_library.rs:784
+#: crates/desk-ui/src/shape_library.rs:785
 msgid "Laurel Wreath"
 msgstr "Lagerkrans"
 
-#: crates/desk-ui/src/shape_library.rs:788
+#: crates/desk-ui/src/shape_library.rs:789
 msgid "Banner"
 msgstr "Banderoll"
 
-#: crates/desk-ui/src/shape_library.rs:789
+#: crates/desk-ui/src/shape_library.rs:790
 msgid "Plaque"
 msgstr "Plakett"
 
-#: crates/desk-ui/src/shape_library.rs:793
+#: crates/desk-ui/src/shape_library.rs:794
 msgid "Divider with Diamonds"
 msgstr "Avdelare med romber"
 
-#: crates/desk-ui/src/shape_library.rs:800
+#: crates/desk-ui/src/shape_library.rs:801
 msgid "Divider with Dots"
 msgstr "Avdelare med prickar"
 
-#: crates/desk-ui/src/shape_library.rs:807
+#: crates/desk-ui/src/shape_library.rs:808
 msgid "Corner Ornament"
 msgstr "Hörnornament"
 
-#: crates/desk-ui/src/shape_library.rs:814
+#: crates/desk-ui/src/shape_library.rs:815
 msgid "Interlaced Rings"
 msgstr "Sammanflätade ringar"
 
-#: crates/desk-ui/src/shape_library.rs:821
+#: crates/desk-ui/src/shape_library.rs:822
 msgid "Compass Rose"
 msgstr "Kompassros"
 
-#: crates/desk-ui/src/shape_library.rs:825
+#: crates/desk-ui/src/shape_library.rs:826
 msgid "Sunburst"
 msgstr "Solstrålar"
 
@@ -9223,12 +9248,12 @@ msgid "(Delete)"
 msgstr "(Radera)"
 
 #: crates/desk-ui/src/styles_drawer.rs:184 crates/desk-ui/src/undo_names.rs:165
-#: crates/desk-ui/src/window.rs:5836
+#: crates/desk-ui/src/window.rs:5847
 msgid "Styles"
 msgstr "Stilar"
 
 #: crates/desk-ui/src/styles_drawer.rs:217
-#: crates/desk-ui/src/styles_drawer.rs:228 crates/desk-ui/src/window.rs:3580
+#: crates/desk-ui/src/styles_drawer.rs:228 crates/desk-ui/src/window.rs:3585
 msgid "List Styles"
 msgstr "Liststilar"
 
@@ -9331,8 +9356,8 @@ msgstr "Kan inte byta namn på stilen"
 msgid "Cannot Delete the Style"
 msgstr "Kan inte radera stilen"
 
-#: crates/desk-ui/src/styles_drawer.rs:733 crates/desk-ui/src/window.rs:3173
-#: crates/desk-ui/src/window/objects.rs:439
+#: crates/desk-ui/src/styles_drawer.rs:733 crates/desk-ui/src/window.rs:3178
+#: crates/desk-ui/src/window/objects.rs:458
 msgid "Delete “{name}”?"
 msgstr "Radera ”{name}”?"
 
@@ -9343,7 +9368,7 @@ msgid ""
 msgstr ""
 "Stilen du vill radera används i dokumentet. Välj en stil som ersätter den."
 
-#: crates/desk-ui/src/styles_drawer.rs:771 crates/desk-ui/src/window.rs:2990
+#: crates/desk-ui/src/styles_drawer.rs:771 crates/desk-ui/src/window.rs:2995
 msgid "Replace “{name}”?"
 msgstr "Ersätt ”{name}”?"
 
@@ -9578,7 +9603,7 @@ msgstr "Kantlinjer"
 msgid "Highlight When"
 msgstr "Markera när"
 
-#: crates/desk-ui/src/table_pane.rs:354 crates/desk-ui/src/undo_names.rs:259
+#: crates/desk-ui/src/table_pane.rs:354 crates/desk-ui/src/undo_names.rs:265
 msgid "Conditional Highlighting"
 msgstr "Villkorsstyrd markering"
 
@@ -9675,11 +9700,11 @@ msgstr "Diabild {n}"
 msgid "{slide}, skipped"
 msgstr "{slide}, överhoppad"
 
-#: crates/desk-ui/src/thumbnails.rs:685 crates/desk-ui/src/window.rs:3902
+#: crates/desk-ui/src/thumbnails.rs:685 crates/desk-ui/src/window.rs:3907
 msgid "Delete Page?"
 msgstr "Radera sidan?"
 
-#: crates/desk-ui/src/thumbnails.rs:687 crates/desk-ui/src/window.rs:3908
+#: crates/desk-ui/src/thumbnails.rs:687 crates/desk-ui/src/window.rs:3913
 msgid "Delete Pages?"
 msgstr "Radera sidorna?"
 
@@ -9711,8 +9736,8 @@ msgstr "Lägg till länkad textruta"
 msgid "Add to Thread"
 msgstr "Lägg till i tråd"
 
-#: crates/desk-ui/src/undo_names.rs:24 crates/desk-ui/src/window.rs:724
-#: crates/desk-ui/src/window.rs:726 crates/desk-ui/src/window.rs:730
+#: crates/desk-ui/src/undo_names.rs:24 crates/desk-ui/src/window.rs:726
+#: crates/desk-ui/src/window.rs:728 crates/desk-ui/src/window.rs:732
 msgid "Background"
 msgstr "Bakgrund"
 
@@ -9864,8 +9889,8 @@ msgstr "Rensa alla guider"
 msgid "Paste Guides"
 msgstr "Klistra in guider"
 
-#: crates/desk-ui/src/undo_names.rs:95 crates/desk-ui/src/window.rs:3538
-#: crates/desk-ui/src/window.rs:3567 crates/desk-ui/src/window.rs:3686
+#: crates/desk-ui/src/undo_names.rs:95 crates/desk-ui/src/window.rs:3543
+#: crates/desk-ui/src/window.rs:3572 crates/desk-ui/src/window.rs:3691
 msgid "Import Styles"
 msgstr "Import av stilar"
 
@@ -10133,143 +10158,143 @@ msgstr "Källa för dokumentkoppling"
 msgid "Make Editable"
 msgstr "Redigerbarhet"
 
-#: crates/desk-ui/src/undo_names.rs:226
+#: crates/desk-ui/src/undo_names.rs:232
 msgid "Mask with Shape"
 msgstr "Maskering med form"
 
-#: crates/desk-ui/src/undo_names.rs:228
+#: crates/desk-ui/src/undo_names.rs:234
 msgid "Merge Contact"
 msgstr "Koppling av kontakt"
 
-#: crates/desk-ui/src/undo_names.rs:229
+#: crates/desk-ui/src/undo_names.rs:235
 msgid "Move to Page"
 msgstr "Flyttning till sida"
 
-#: crates/desk-ui/src/undo_names.rs:230
+#: crates/desk-ui/src/undo_names.rs:236
 msgid "Move to Section Master"
 msgstr "Flyttning till avsnittets mall"
 
-#: crates/desk-ui/src/undo_names.rs:231
+#: crates/desk-ui/src/undo_names.rs:237
 msgid "Note Mark"
 msgstr "Nottecken"
 
-#: crates/desk-ui/src/undo_names.rs:232
+#: crates/desk-ui/src/undo_names.rs:238
 msgid "Note Text"
 msgstr "Nottext"
 
-#: crates/desk-ui/src/undo_names.rs:234
+#: crates/desk-ui/src/undo_names.rs:240
 msgid "Page Setup"
 msgstr "Utskriftsformat"
 
-#: crates/desk-ui/src/undo_names.rs:247
+#: crates/desk-ui/src/undo_names.rs:253
 msgid "Text Wrap"
 msgstr "Textombrytning"
 
-#: crates/desk-ui/src/undo_names.rs:250
+#: crates/desk-ui/src/undo_names.rs:256
 msgid "Unmask"
 msgstr "Borttagning av mask"
 
-#: crates/desk-ui/src/undo_names.rs:251
+#: crates/desk-ui/src/undo_names.rs:257
 msgid "Update Fields"
 msgstr "Uppdatering av fält"
 
-#: crates/desk-ui/src/undo_names.rs:252
+#: crates/desk-ui/src/undo_names.rs:258
 msgid "Update Table of Contents"
 msgstr "Uppdatering av innehållsförteckning"
 
-#: crates/desk-ui/src/undo_names.rs:254
+#: crates/desk-ui/src/undo_names.rs:260
 msgid "Wrap Text"
 msgstr "Textombrytning"
 
-#: crates/desk-ui/src/undo_names.rs:260
+#: crates/desk-ui/src/undo_names.rs:266
 msgid "Convert to Page Layout"
 msgstr "Konvertering till sidlayout"
 
-#: crates/desk-ui/src/undo_names.rs:261
+#: crates/desk-ui/src/undo_names.rs:267
 msgid "Copy Pages"
 msgstr "Kopiering av sidor"
 
-#: crates/desk-ui/src/undo_names.rs:262
+#: crates/desk-ui/src/undo_names.rs:268
 msgid "Copy Sections"
 msgstr "Kopiering av avsnitt"
 
-#: crates/desk-ui/src/undo_names.rs:263
+#: crates/desk-ui/src/undo_names.rs:269
 msgid "Define Default Style"
 msgstr "Definiering av standardstil"
 
-#: crates/desk-ui/src/undo_names.rs:264
+#: crates/desk-ui/src/undo_names.rs:270
 msgid "Delete Page"
 msgstr "Radering av sida"
 
-#: crates/desk-ui/src/undo_names.rs:267
+#: crates/desk-ui/src/undo_names.rs:273
 msgid "Edit Points"
 msgstr "Redigering av punkter"
 
-#: crates/desk-ui/src/undo_names.rs:269
+#: crates/desk-ui/src/undo_names.rs:275
 msgid "Image Bullet"
 msgstr "Bildpunkt"
 
-#: crates/desk-ui/src/undo_names.rs:271
+#: crates/desk-ui/src/undo_names.rs:277
 msgid "Insert Page"
 msgstr "Infogning av sida"
 
-#: crates/desk-ui/src/undo_names.rs:274
+#: crates/desk-ui/src/undo_names.rs:280
 msgid "Label Size"
 msgstr "Etikettstorlek"
 
-#: crates/desk-ui/src/undo_names.rs:275
+#: crates/desk-ui/src/undo_names.rs:281
 msgid "Move Pages"
 msgstr "Flyttning av sidor"
 
-#: crates/desk-ui/src/undo_names.rs:276
+#: crates/desk-ui/src/undo_names.rs:282
 msgid "Move Sections"
 msgstr "Flyttning av avsnitt"
 
-#: crates/desk-ui/src/undo_names.rs:278
+#: crates/desk-ui/src/undo_names.rs:284
 msgid "Object Style"
 msgstr "Objektstil"
 
-#: crates/desk-ui/src/undo_names.rs:280
+#: crates/desk-ui/src/undo_names.rs:286
 msgid "Paste Pages"
 msgstr "Inklistring av sidor"
 
-#: crates/desk-ui/src/undo_names.rs:281
+#: crates/desk-ui/src/undo_names.rs:287
 msgid "Paste Sections"
 msgstr "Inklistring av avsnitt"
 
-#: crates/desk-ui/src/undo_names.rs:282
+#: crates/desk-ui/src/undo_names.rs:288
 msgid "Reapply Defaults"
 msgstr "Återställning av standard"
 
-#: crates/desk-ui/src/undo_names.rs:283
+#: crates/desk-ui/src/undo_names.rs:289
 msgid "Reset Text and Object Handles"
 msgstr "Återställning av text- och objekthandtag"
 
-#: crates/desk-ui/src/undo_names.rs:285
+#: crates/desk-ui/src/undo_names.rs:291
 msgid "Text Direction"
 msgstr "Textriktning"
 
-#: crates/desk-ui/src/undo_names.rs:288
+#: crates/desk-ui/src/undo_names.rs:294
 msgid "Update Style"
 msgstr "Uppdatering av stil"
 
 #. Translators: {action} is the name of the change, with its first
 #. letter made small; write {Action} instead to keep its capital,
 #. as German nouns do.
-#: crates/desk-ui/src/undo_names.rs:342
+#: crates/desk-ui/src/undo_names.rs:348
 msgid "_Undo {action}"
 msgstr "Å_ngra {action}"
 
-#: crates/desk-ui/src/undo_names.rs:343
+#: crates/desk-ui/src/undo_names.rs:349
 msgid "_Undo"
 msgstr "Å_ngra"
 
 #. Translators: as for "_Undo {action}".
-#: crates/desk-ui/src/undo_names.rs:351
+#: crates/desk-ui/src/undo_names.rs:357
 msgid "_Redo {action}"
 msgstr "_Gör om {action}"
 
-#: crates/desk-ui/src/undo_names.rs:352
+#: crates/desk-ui/src/undo_names.rs:358
 msgid "_Redo"
 msgstr "_Gör om"
 
@@ -10306,21 +10331,21 @@ msgstr ""
 msgid "Document Warnings"
 msgstr "Dokumentvarningar"
 
-#: crates/desk-ui/src/window.rs:716 crates/desk-ui/src/window.rs:720
+#: crates/desk-ui/src/window.rs:718 crates/desk-ui/src/window.rs:722
 msgid "Leave Fullscreen"
 msgstr "Lämna helskärm"
 
-#: crates/desk-ui/src/window.rs:751
+#: crates/desk-ui/src/window.rs:753
 msgid ""
 "This app is at an early stage of development and cannot open documents yet."
 msgstr ""
 "Appen är i ett tidigt utvecklingsskede och kan inte öppna dokument ännu."
 
-#: crates/desk-ui/src/window.rs:1267
+#: crates/desk-ui/src/window.rs:1271
 msgid "“{name}” Was Changed by Another Program"
 msgstr "”{name}” ändrades av ett annat program"
 
-#: crates/desk-ui/src/window.rs:1268
+#: crates/desk-ui/src/window.rs:1272
 msgid ""
 "Desk stopped saving your changes in the file, so that it does not replace "
 "the other ones. Choose Save to save over the file or in a new file."
@@ -10328,11 +10353,11 @@ msgstr ""
 "Desk slutade spara dina ändringar i filen, för att inte ersätta de andra. "
 "Välj Spara för att spara över filen eller i en ny fil."
 
-#: crates/desk-ui/src/window.rs:1321
+#: crates/desk-ui/src/window.rs:1325
 msgid "Cannot Keep the Original of {name}"
 msgstr "Kan inte behålla originalet av {name}"
 
-#: crates/desk-ui/src/window.rs:1323
+#: crates/desk-ui/src/window.rs:1327
 msgid ""
 "Desk could not keep a copy of the file as it was opened, so it will not save "
 "over the file on its own. Choose Save to save the changes in a file."
@@ -10341,34 +10366,34 @@ msgstr ""
 "den sparar inte över filen på egen hand. Välj Spara för att spara "
 "ändringarna i en fil."
 
-#: crates/desk-ui/src/window.rs:1387
+#: crates/desk-ui/src/window.rs:1391
 msgid "The save stopped before it ended."
 msgstr "Sparandet stoppades innan det var klart."
 
-#: crates/desk-ui/src/window.rs:1425 crates/desk-ui/src/window.rs:2544
-#: crates/desk-ui/src/window.rs:2643 crates/desk-ui/src/window.rs:2666
-#: crates/desk-ui/src/window.rs:3024 crates/desk-ui/src/window.rs:3057
-#: crates/desk-ui/src/window.rs:3218
+#: crates/desk-ui/src/window.rs:1429 crates/desk-ui/src/window.rs:2549
+#: crates/desk-ui/src/window.rs:2648 crates/desk-ui/src/window.rs:2671
+#: crates/desk-ui/src/window.rs:3029 crates/desk-ui/src/window.rs:3062
+#: crates/desk-ui/src/window.rs:3223
 msgid "Cannot save {name}"
 msgstr "Kan inte spara {name}"
 
-#: crates/desk-ui/src/window.rs:1609
+#: crates/desk-ui/src/window.rs:1613
 msgid "Untitled Presentation"
 msgstr "Namnlös presentation"
 
-#: crates/desk-ui/src/window.rs:2152
+#: crates/desk-ui/src/window.rs:2156
 msgid "Edit Page Template: {name}"
 msgstr "Redigera sidmall: {name}"
 
-#: crates/desk-ui/src/window.rs:2304 crates/desk-ui/src/window/header.rs:378
+#: crates/desk-ui/src/window.rs:2309 crates/desk-ui/src/window/header.rs:378
 msgid "_View"
 msgstr "_Visa"
 
-#: crates/desk-ui/src/window.rs:2420
+#: crates/desk-ui/src/window.rs:2425
 msgid "Convert to Page Layout?"
 msgstr "Konvertera till sidlayout?"
 
-#: crates/desk-ui/src/window.rs:2422
+#: crates/desk-ui/src/window.rs:2427
 msgid ""
 "The text of the body and the objects in its lines are removed. Objects that "
 "move with the text stay where they are, fixed on their pages."
@@ -10376,27 +10401,27 @@ msgstr ""
 "Brödtexten och objekten på dess rader tas bort. Objekt som flyttas med "
 "texten stannar där de är, fasta på sina sidor."
 
-#: crates/desk-ui/src/window.rs:2426
+#: crates/desk-ui/src/window.rs:2431
 msgid "_Convert"
 msgstr "_Konvertera"
 
-#: crates/desk-ui/src/window.rs:2481 crates/desk-ui/src/window.rs:2541
+#: crates/desk-ui/src/window.rs:2486 crates/desk-ui/src/window.rs:2546
 msgid "File size reduced"
 msgstr "Filstorleken minskades"
 
-#: crates/desk-ui/src/window.rs:2488
+#: crates/desk-ui/src/window.rs:2493
 msgid "Nothing could be made smaller"
 msgstr "Inget kunde göras mindre"
 
-#: crates/desk-ui/src/window.rs:2496 crates/desk-ui/src/window.rs:6418
+#: crates/desk-ui/src/window.rs:2501 crates/desk-ui/src/window.rs:6450
 msgid "{name} copy"
 msgstr "{name} kopia"
 
-#: crates/desk-ui/src/window.rs:2557
+#: crates/desk-ui/src/window.rs:2562
 msgid "Edit Page Templates?"
 msgstr "Redigera sidmallar?"
 
-#: crates/desk-ui/src/window.rs:2559
+#: crates/desk-ui/src/window.rs:2564
 msgid ""
 "A change to a page template changes every page that uses it; the pages keep "
 "what their placeholders hold. Click Done when you finish."
@@ -10404,15 +10429,15 @@ msgstr ""
 "En ändring i en sidmall ändrar varje sida som använder den; sidorna behåller "
 "det deras platshållare innehåller. Klicka på Klar när du är färdig."
 
-#: crates/desk-ui/src/window.rs:2563
+#: crates/desk-ui/src/window.rs:2568
 msgid "_Edit Templates"
 msgstr "_Redigera mallar"
 
-#: crates/desk-ui/src/window.rs:2723
+#: crates/desk-ui/src/window.rs:2728
 msgid "Cannot Keep the Version"
 msgstr "Kan inte behålla versionen"
 
-#: crates/desk-ui/src/window.rs:2741
+#: crates/desk-ui/src/window.rs:2746
 msgid ""
 "Another program changed the file after Desk opened it. Saving over it leaves "
 "out those changes. The file as it is now stays among its versions."
@@ -10421,7 +10446,7 @@ msgstr ""
 "över den utelämnas de ändringarna. Filen som den är nu finns kvar bland dess "
 "versioner."
 
-#: crates/desk-ui/src/window.rs:2745
+#: crates/desk-ui/src/window.rs:2750
 msgid ""
 "Desk did not read everything in this file, as Document Warnings lists. "
 "Saving over it leaves out what Desk did not read. The file as it was opened "
@@ -10431,97 +10456,97 @@ msgstr ""
 "sparar över den utelämnas det som Desk inte läste. Filen som den var när den "
 "öppnades finns kvar bland dess versioner."
 
-#: crates/desk-ui/src/window.rs:2749
+#: crates/desk-ui/src/window.rs:2754
 msgid "Save Over “{name}”?"
 msgstr "Spara över ”{name}”?"
 
-#: crates/desk-ui/src/window.rs:2753 crates/desk-ui/src/window.rs:4218
+#: crates/desk-ui/src/window.rs:2758 crates/desk-ui/src/window.rs:4223
 msgid "Save as _New File"
 msgstr "Spara som _ny fil"
 
-#: crates/desk-ui/src/window.rs:2754 crates/desk-ui/src/window.rs:4217
+#: crates/desk-ui/src/window.rs:2759 crates/desk-ui/src/window.rs:4222
 msgid "Save _Over"
 msgstr "_Spara över"
 
-#: crates/desk-ui/src/window.rs:2826
+#: crates/desk-ui/src/window.rs:2831
 msgid "Cannot Keep the Changes"
 msgstr "Kan inte behålla ändringarna"
 
-#: crates/desk-ui/src/window.rs:2882
+#: crates/desk-ui/src/window.rs:2887
 msgid "Save a Copy"
 msgstr "Spara en kopia"
 
-#: crates/desk-ui/src/window.rs:2901
+#: crates/desk-ui/src/window.rs:2906
 msgid "Add the template to the template chooser, or save it as a file."
 msgstr "Lägg till mallen i mallväljaren eller spara den som en fil."
 
-#: crates/desk-ui/src/window.rs:2906
+#: crates/desk-ui/src/window.rs:2911
 msgid "_Add to Template Chooser"
 msgstr "_Lägg till i mallväljaren"
 
-#: crates/desk-ui/src/window.rs:2926
+#: crates/desk-ui/src/window.rs:2931
 msgid "Add to Template Chooser"
 msgstr "Lägg till i mallväljaren"
 
-#: crates/desk-ui/src/window.rs:2928
+#: crates/desk-ui/src/window.rs:2933
 msgid "The template shows in My Templates of the template chooser."
 msgstr "Mallen visas i Mina mallar i mallväljaren."
 
-#: crates/desk-ui/src/window.rs:2944
+#: crates/desk-ui/src/window.rs:2949
 msgid "_Add"
 msgstr "_Lägg till"
 
-#: crates/desk-ui/src/window.rs:2992
+#: crates/desk-ui/src/window.rs:2997
 msgid "My Templates has a template of this name. Replacing it writes over it."
 msgstr ""
 "Mina mallar har en mall med det här namnet. Om du ersätter den skrivs den "
 "över."
 
-#: crates/desk-ui/src/window.rs:3022
+#: crates/desk-ui/src/window.rs:3027
 msgid "Added “{name}” to My Templates"
 msgstr "Lade till ”{name}” i Mina mallar"
 
-#: crates/desk-ui/src/window.rs:3054
+#: crates/desk-ui/src/window.rs:3059
 msgid "Saved {name}"
 msgstr "Sparade {name}"
 
-#: crates/desk-ui/src/window.rs:3074
+#: crates/desk-ui/src/window.rs:3079
 msgid "There is no document."
 msgstr "Det finns inget dokument."
 
-#: crates/desk-ui/src/window.rs:3099
+#: crates/desk-ui/src/window.rs:3104
 msgid "Rename Template"
 msgstr "Byt namn på mall"
 
-#: crates/desk-ui/src/window.rs:3100
+#: crates/desk-ui/src/window.rs:3105
 msgid "Rename “{name}” in My Templates."
 msgstr "Byt namn på ”{name}” i Mina mallar."
 
-#: crates/desk-ui/src/window.rs:3149 crates/desk-ui/src/window.rs:3153
+#: crates/desk-ui/src/window.rs:3154 crates/desk-ui/src/window.rs:3158
 msgid "Cannot rename {name}"
 msgstr "Kan inte byta namn på {name}"
 
-#: crates/desk-ui/src/window.rs:3150
+#: crates/desk-ui/src/window.rs:3155
 msgid "My Templates has a template of this name."
 msgstr "Mina mallar har en mall med det här namnet."
 
-#: crates/desk-ui/src/window.rs:3174
+#: crates/desk-ui/src/window.rs:3179
 msgid "The template goes to the trash."
 msgstr "Mallen flyttas till papperskorgen."
 
-#: crates/desk-ui/src/window.rs:3194
+#: crates/desk-ui/src/window.rs:3199
 msgid "Cannot delete {name}"
 msgstr "Kan inte radera {name}"
 
-#: crates/desk-ui/src/window.rs:3209
+#: crates/desk-ui/src/window.rs:3214
 msgid "{name} (Final)"
 msgstr "{name} (slutlig)"
 
-#: crates/desk-ui/src/window.rs:3210
+#: crates/desk-ui/src/window.rs:3215
 msgid "Save a Copy as Final"
 msgstr "Spara en kopia som slutlig"
 
-#: crates/desk-ui/src/window.rs:3219
+#: crates/desk-ui/src/window.rs:3224
 msgid ""
 "A copy as final cannot replace the document it is made from. Choose another "
 "name or folder."
@@ -10529,99 +10554,99 @@ msgstr ""
 "En kopia som slutlig kan inte ersätta dokumentet den görs från. Välj ett "
 "annat namn eller en annan mapp."
 
-#: crates/desk-ui/src/window.rs:3267
+#: crates/desk-ui/src/window.rs:3272
 msgid "Exported {name}"
 msgstr "Exporterade {name}"
 
-#: crates/desk-ui/src/window.rs:3270
+#: crates/desk-ui/src/window.rs:3275
 msgid "Cannot export {name}"
 msgstr "Kan inte exportera {name}"
 
-#: crates/desk-ui/src/window.rs:3323
+#: crates/desk-ui/src/window.rs:3328
 msgid "Cannot print the document"
 msgstr "Kan inte skriva ut dokumentet"
 
-#: crates/desk-ui/src/window.rs:3403
+#: crates/desk-ui/src/window.rs:3408
 msgid "{name} (recovered)"
 msgstr "{name} (återskapad)"
 
-#: crates/desk-ui/src/window.rs:3568
+#: crates/desk-ui/src/window.rs:3573
 msgid "Choose the styles of “{name}” to import."
 msgstr "Välj stilarna i ”{name}” att importera."
 
-#: crates/desk-ui/src/window.rs:3617
+#: crates/desk-ui/src/window.rs:3622
 msgid "_Select All"
 msgstr "_Markera alla"
 
-#: crates/desk-ui/src/window.rs:3640
+#: crates/desk-ui/src/window.rs:3645
 msgid "Replace Duplicates"
 msgstr "Ersätt dubbletter"
 
-#: crates/desk-ui/src/window.rs:3641
+#: crates/desk-ui/src/window.rs:3646
 msgid "Styles with the same names take the imported ones"
 msgstr "Stilar med samma namn tar de importerade"
 
-#: crates/desk-ui/src/window.rs:3657
+#: crates/desk-ui/src/window.rs:3662
 msgid "_Import"
 msgstr "_Importera"
 
-#: crates/desk-ui/src/window.rs:3689
+#: crates/desk-ui/src/window.rs:3694
 msgid "Cannot Import the Styles"
 msgstr "Kan inte importera stilarna"
 
-#: crates/desk-ui/src/window.rs:3718
+#: crates/desk-ui/src/window.rs:3723
 msgid "Cannot Follow Link"
 msgstr "Kan inte följa länken"
 
-#: crates/desk-ui/src/window.rs:3719
+#: crates/desk-ui/src/window.rs:3724
 msgid "Save this document first: the link names a file from its folder."
 msgstr "Spara dokumentet först: länken namnger en fil i dess mapp."
 
-#: crates/desk-ui/src/window.rs:3801
+#: crates/desk-ui/src/window.rs:3806
 msgid "Merged Document"
 msgstr "Kopplat dokument"
 
-#: crates/desk-ui/src/window.rs:3807
+#: crates/desk-ui/src/window.rs:3812
 msgid "Cannot Merge"
 msgstr "Kan inte koppla"
 
-#: crates/desk-ui/src/window.rs:3862
+#: crates/desk-ui/src/window.rs:3867
 msgid "Some content is hidden in Screen View"
 msgstr "En del innehåll är dolt i skärmvy"
 
-#: crates/desk-ui/src/window.rs:3864
+#: crates/desk-ui/src/window.rs:3869
 msgid "Screen View is on"
 msgstr "Skärmvy är på"
 
-#: crates/desk-ui/src/window.rs:3870
+#: crates/desk-ui/src/window.rs:3875
 msgid "Screen View is off"
 msgstr "Skärmvy är av"
 
-#: crates/desk-ui/src/window.rs:3903
+#: crates/desk-ui/src/window.rs:3908
 msgid "Everything on page {n} will be deleted."
 msgstr "Allt på sidan {n} raderas."
 
-#: crates/desk-ui/src/window.rs:3909
+#: crates/desk-ui/src/window.rs:3914
 msgid "Pages {first} to {last}, the section of this page, will be deleted."
 msgstr "Sidorna {first} till {last}, den här sidans avsnitt, raderas."
 
-#: crates/desk-ui/src/window.rs:3973
+#: crates/desk-ui/src/window.rs:3978
 msgid "Cannot Revert"
 msgstr "Kan inte återgå"
 
-#: crates/desk-ui/src/window.rs:3974
+#: crates/desk-ui/src/window.rs:3979
 msgid "The version of the document as it was opened is no longer kept."
 msgstr "Dokumentets version som den var när det öppnades behålls inte längre."
 
-#: crates/desk-ui/src/window.rs:4061 crates/desk-ui/src/window.rs:4092
+#: crates/desk-ui/src/window.rs:4066 crates/desk-ui/src/window.rs:4097
 msgid "Cannot Restore the Version"
 msgstr "Kan inte återställa versionen"
 
-#: crates/desk-ui/src/window.rs:4155 crates/desk-ui/src/window.rs:4212
+#: crates/desk-ui/src/window.rs:4160 crates/desk-ui/src/window.rs:4217
 msgid "Save Changes?"
 msgstr "Spara ändringarna?"
 
-#: crates/desk-ui/src/window.rs:4157
+#: crates/desk-ui/src/window.rs:4162
 msgid ""
 "“{name}” contains unsaved changes. Changes which are not saved will be "
 "permanently lost."
@@ -10629,7 +10654,7 @@ msgstr ""
 "”{name}” innehåller osparade ändringar. Ändringar som inte sparas går "
 "förlorade för alltid."
 
-#: crates/desk-ui/src/window.rs:4204
+#: crates/desk-ui/src/window.rs:4209
 msgid ""
 "“{name}” contains unsaved changes, and another program changed the file "
 "after Desk opened it. Saving over it leaves out those changes, and saving as "
@@ -10639,7 +10664,7 @@ msgstr ""
 "efter att Desk öppnade den. Om du sparar över den utelämnas de ändringarna, "
 "och om du sparar som en ny fil behålls filen som den är."
 
-#: crates/desk-ui/src/window.rs:4208
+#: crates/desk-ui/src/window.rs:4213
 msgid ""
 "“{name}” contains unsaved changes. Desk did not read everything in this "
 "file, as Document Warnings lists: saving over it leaves out what Desk did "
@@ -10649,77 +10674,81 @@ msgstr ""
 "filen, som Dokumentvarningar listar: om du sparar över den utelämnas det som "
 "Desk inte läste, och om du sparar som en ny fil behålls filen som den är."
 
-#: crates/desk-ui/src/window.rs:4476 crates/desk-ui/src/window.rs:4477
+#: crates/desk-ui/src/window.rs:4481 crates/desk-ui/src/window.rs:4482
 #: crates/desk-ui/src/window/header.rs:130
 #: crates/desk-ui/src/window/header.rs:141
 msgid "Main Menu"
 msgstr "Huvudmeny"
 
-#: crates/desk-ui/src/window.rs:4478 crates/desk-ui/src/window.rs:4479
+#: crates/desk-ui/src/window.rs:4483 crates/desk-ui/src/window.rs:4484
 msgid "Edit"
 msgstr "Redigera"
 
-#: crates/desk-ui/src/window.rs:5161
+#: crates/desk-ui/src/window.rs:5028
+msgid "Double-click a point to change its line. Drag a small point to add one."
+msgstr "Dubbelklicka på en punkt för att ändra dess linje. Dra en liten punkt för att lägga till en ny."
+
+#: crates/desk-ui/src/window.rs:5170
 msgid "Turn Off Change Tracking"
 msgstr "Stäng av ändringsspårning"
 
-#: crates/desk-ui/src/window.rs:5163
+#: crates/desk-ui/src/window.rs:5172
 msgid "To turn off change tracking, you must accept or reject all changes."
 msgstr ""
 "För att stänga av ändringsspårning måste du godkänna eller avvisa alla "
 "ändringar."
 
-#: crates/desk-ui/src/window.rs:5773
+#: crates/desk-ui/src/window.rs:5784
 msgid ""
 "The screen is smaller than 1280 × 720, so parts of the window might not fit"
 msgstr ""
 "Skärmen är mindre än 1280 × 720, så delar av fönstret kanske inte får plats"
 
-#: crates/desk-ui/src/window.rs:5779
+#: crates/desk-ui/src/window.rs:5790
 msgid "Some of the document might not show as it was made"
 msgstr "En del av dokumentet kanske inte visas som det gjordes"
 
-#: crates/desk-ui/src/window.rs:5780
+#: crates/desk-ui/src/window.rs:5791
 msgid "_See Warnings"
 msgstr "_Visa varningar"
 
-#: crates/desk-ui/src/window.rs:5786
+#: crates/desk-ui/src/window.rs:5797
 msgid "Edit Page Template"
 msgstr "Redigera sidmall"
 
-#: crates/desk-ui/src/window.rs:5792
+#: crates/desk-ui/src/window.rs:5803
 msgid "This document is locked"
 msgstr "Dokumentet är låst"
 
-#: crates/desk-ui/src/window.rs:5793
+#: crates/desk-ui/src/window.rs:5804
 msgid "_Unlock"
 msgstr "_Lås upp"
 
-#: crates/desk-ui/src/window.rs:6027
+#: crates/desk-ui/src/window.rs:6042
 msgid "_Look Up"
 msgstr "Slå _upp"
 
-#: crates/desk-ui/src/window.rs:6030
+#: crates/desk-ui/src/window.rs:6045
 msgid "Su_bstitutions"
 msgstr "Ersä_ttningar"
 
-#: crates/desk-ui/src/window.rs:6034 crates/desk-ui/src/window.rs:6170
+#: crates/desk-ui/src/window.rs:6049 crates/desk-ui/src/window.rs:6185
 msgid "Add _Link…"
 msgstr "Infogning av _länk…"
 
-#: crates/desk-ui/src/window.rs:6038
+#: crates/desk-ui/src/window.rs:6053
 msgid "Add _Bookmark"
 msgstr "Lägg _till bokmärke"
 
-#: crates/desk-ui/src/window.rs:6052
+#: crates/desk-ui/src/window.rs:6067
 msgid "_Font"
 msgstr "T_ypsnitt"
 
-#: crates/desk-ui/src/window.rs:6126
+#: crates/desk-ui/src/window.rs:6141
 msgid "Auto_fill Cells"
 msgstr "Autofyll _celler"
 
-#: crates/desk-ui/src/window.rs:6511
+#: crates/desk-ui/src/window.rs:6543
 msgid "Show _Spelling and Grammar"
 msgstr "Visa stavning _och grammatik"
 
@@ -10834,73 +10863,73 @@ msgstr "Inget eget kort"
 msgid "Contacts has no card with your name."
 msgstr "Kontakter har inget kort med ditt namn."
 
-#: crates/desk-ui/src/window/objects.rs:271
+#: crates/desk-ui/src/window/objects.rs:292
 msgid "Choose a 3D Object"
 msgstr "Välj ett 3D-objekt"
 
-#: crates/desk-ui/src/window/objects.rs:305
+#: crates/desk-ui/src/window/objects.rs:326
 msgid "Choose an Image, Movie, Sound or 3D Object"
 msgstr "Välj en bild, film, ett ljud eller ett 3D-objekt"
 
-#: crates/desk-ui/src/window/objects.rs:326
+#: crates/desk-ui/src/window/objects.rs:347
 msgid "The file is not an image, movie, sound or 3D object that Desk can read."
 msgstr ""
 "Filen är inte en bild, film, ett ljud eller ett 3D-objekt som Desk kan läsa."
 
-#: crates/desk-ui/src/window/objects.rs:370
-#: crates/desk-ui/src/window/objects.rs:399
+#: crates/desk-ui/src/window/objects.rs:389
+#: crates/desk-ui/src/window/objects.rs:418
 msgid "Cannot Save the Shape"
 msgstr "Kan inte spara formen"
 
-#: crates/desk-ui/src/window/objects.rs:371
+#: crates/desk-ui/src/window/objects.rs:390
 msgid "Select one shape to save it to My Shapes. Lines are not saved."
 msgstr "Markera en form för att spara den i Mina former. Linjer sparas inte."
 
-#: crates/desk-ui/src/window/objects.rs:389
+#: crates/desk-ui/src/window/objects.rs:408
 msgid "This shape cannot be saved to My Shapes."
 msgstr "Den här formen kan inte sparas i Mina former."
 
-#: crates/desk-ui/src/window/objects.rs:392
+#: crates/desk-ui/src/window/objects.rs:411
 msgid "My Shapes is full. Delete a shape of it to save another."
 msgstr "Mina former är full. Radera en av dess former för att spara en annan."
 
-#: crates/desk-ui/src/window/objects.rs:396
+#: crates/desk-ui/src/window/objects.rs:415
 msgid "The file of My Shapes cannot be read or written."
 msgstr "Filen med Mina former kan inte läsas eller skrivas."
 
-#: crates/desk-ui/src/window/objects.rs:441
+#: crates/desk-ui/src/window/objects.rs:460
 msgid "The shape is deleted from My Shapes. This cannot be undone."
 msgstr "Formen tas bort från Mina former. Detta kan inte ångras."
 
-#: crates/desk-ui/src/window/objects.rs:468
+#: crates/desk-ui/src/window/objects.rs:487
 msgid "Rename Shape"
 msgstr "Byt namn på form"
 
-#: crates/desk-ui/src/window/objects.rs:613
+#: crates/desk-ui/src/window/objects.rs:632
 msgid "_Left"
 msgstr "_Vänster"
 
-#: crates/desk-ui/src/window/objects.rs:614
+#: crates/desk-ui/src/window/objects.rs:633
 msgid "_Center"
 msgstr "_Centrerad"
 
-#: crates/desk-ui/src/window/objects.rs:615
+#: crates/desk-ui/src/window/objects.rs:634
 msgid "_Right"
 msgstr "_Höger"
 
-#: crates/desk-ui/src/window/objects.rs:616
+#: crates/desk-ui/src/window/objects.rs:635
 msgid "_Top"
 msgstr "Öve_rkant"
 
-#: crates/desk-ui/src/window/objects.rs:617
+#: crates/desk-ui/src/window/objects.rs:636
 msgid "_Middle"
 msgstr "_Mitten"
 
-#: crates/desk-ui/src/window/objects.rs:618
+#: crates/desk-ui/src/window/objects.rs:637
 msgid "_Bottom"
 msgstr "_Nederkant"
 
-#: crates/desk-ui/src/window/objects.rs:628
+#: crates/desk-ui/src/window/objects.rs:647
 msgid "_Distribute Objects"
 msgstr "_Fördela objekt"
 

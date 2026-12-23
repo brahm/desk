@@ -129,7 +129,7 @@ impl TextEditor {
                 ..Drawn::default()
             });
         }
-        self.view.set_path_mark(None);
+        self.view.set_path_marks(Vec::new());
         self.view.area().set_cursor_from_name(Some("crosshair"));
         self.show_objects();
         self.selection_changed();
@@ -165,7 +165,7 @@ impl TextEditor {
         let Some(drawn) = self.state.borrow_mut().drawn.take() else {
             return;
         };
-        self.view.set_path_mark(None);
+        self.view.set_path_marks(Vec::new());
         self.view.area().set_cursor_from_name(None);
         let target = drawn.target.filter(|&id| self.drawing_object(id).is_some());
         self.state.borrow_mut().objects = target.into_iter().collect();
@@ -305,7 +305,7 @@ impl TextEditor {
                 drawn.target,
             )
         };
-        self.view.set_path_mark(None);
+        self.view.set_path_marks(Vec::new());
         let (Some(page), false) = (page, line.is_empty()) else {
             return;
         };
@@ -433,10 +433,11 @@ impl TextEditor {
                 outline,
                 points: Vec::new(),
                 handles: Vec::new(),
+                middles: Vec::new(),
                 ink: Some(ink),
             })
         });
-        self.view.set_path_mark(mark);
+        self.view.set_path_marks(mark.into_iter().collect());
     }
 
     /// The keys while drawing: Esc and Return turn it off. Returns whether

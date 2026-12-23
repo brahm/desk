@@ -931,10 +931,29 @@ pub enum Shape {
     /// A connection line, which joins two objects and follows them
     /// (OBJ-31).
     Connection(crate::Connection),
-    /// A shape of several closed parts, as combining shapes leaves it,
-    /// filled by the nonzero rule: a hole goes the other way around than
-    /// the part it is in (W113, PXV-27).
-    Compound(Arc<[Arc<[PathPoint]>]>),
+    /// A shape of several parts, as combining shapes leaves it, or a path
+    /// split at a point. It is filled by the nonzero rule: a hole goes the
+    /// other way around than the part it is in (W113, PXV-27, OBJ-10).
+    Compound(Arc<[PathPart]>),
+}
+
+/// A part of a shape of several, by its points.
+#[derive(Clone, Debug, PartialEq, Eq, Hash)]
+pub struct PathPart {
+    /// The points, in order.
+    pub points: Arc<[PathPoint]>,
+    /// Whether the last point joins the first.
+    pub closed: bool,
+}
+
+impl PathPart {
+    /// A part whose last point joins the first.
+    pub fn closed(points: impl Into<Arc<[PathPoint]>>) -> Self {
+        Self {
+            points: points.into(),
+            closed: true,
+        }
+    }
 }
 
 /// A point of a shape drawn with the pen, in parts of [`POLYGON_SCALE`]

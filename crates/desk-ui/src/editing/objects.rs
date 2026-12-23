@@ -256,6 +256,7 @@ pub(super) fn mark(page: usize, placed: &PlacedObject) -> ObjectMark {
             .collect(),
         locked: placed.object.locked,
         holder: false,
+        points: false,
         master: placed.object.anchor.is_master(),
         arrows: Vec::new(),
         turn: None,
@@ -864,6 +865,7 @@ fn connection_marks(
                 handles: Vec::new(),
                 locked: false,
                 holder: false,
+                points: false,
                 master: false,
                 arrows: Vec::new(),
                 turn: None,
@@ -1173,6 +1175,11 @@ impl TextEditor {
                 .objects
                 .retain(|id| document.objects().get(*id).is_some());
             let mut marks = Vec::new();
+            let edited = state
+                .points_edit
+                .as_ref()
+                .map(super::points::PointsEdit::shapes);
+            let edited = edited.unwrap_or_default().to_vec();
             // The group that the selected objects are inside of.
             let holder = state.objects.first();
             let holder = holder.and_then(|id| document.objects().holder_of(*id));
@@ -1195,6 +1202,13 @@ impl TextEditor {
                     for &id in &state.objects {
                         if let Some((page, placed)) = find(&state.layout, id) {
                             let mut marked = mark(page, &placed);
+                            // Its points show in place of its frame.
+                            if edited.contains(&id) {
+                                marked.points = true;
+                                marked.handles.clear();
+                                marks.push(marked);
+                                continue;
+                            }
                             // The arrows of a gallery selected alone, which
                             // step through it (W111).
                             if state.objects.len() == 1 && !placed.object.locked {
@@ -2727,6 +2741,10 @@ impl TextEditor {
                 }
                 // A locked one is only selected.
                 self.edit_drawing();
+                return true;
+            }
+            // One on the border of a shape edits its points (W114).
+            if self.press_border(id, (f64::from(px), f64::from(py))) {
                 return true;
             }
             // A double click on a text box or a shape edits its text

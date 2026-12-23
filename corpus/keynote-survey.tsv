@@ -190,13 +190,13 @@ KS-0153	Format	Chart > Show Title, Show Legend, Show Border	-	In	KGRF-03 KXVI-57
 KS-0154	Format	Chart > Show Y Axis Name, Show Y Axis Labels, Show Y2 Axis Name, Show Y2 Axis Labels	-	In	KGRF-03 S132	mapped	C5	-	planned	rule	-	-
 KS-0155	Format	Chart > Show X Axis Name, Show X Axis Labels	-	In	KGRF-03 S132	mapped	C5	-	planned	rule	-	-
 KS-0156	Format	Chart > Show Series Names, Show Series Value Labels	-	In	KGRF-03 S132	mapped	C5	-	planned	rule	-	-
-KS-0157	Format	Shapes and Lines > Make Editable	-	In	KOBJ-01 S102	mapped	C2	Arrange > Make Editable, in the context menu and in Search Commands	planned	rule	-	-
+KS-0157	Format	Shapes and Lines > Make Editable	-	In	KOBJ-01 S102	mapped	C2	Arrange > Make Editable, in the context menu and in Search Commands	same	test	-	B-124-shapes-and-lines AC-30
 KS-0158	Format	Shapes and Lines > Make Motion Path from Shape	-	In	KXVI-63 S139	added	S3	-	planned	rule	-	Read in Portuguese on the screen (Criar Trajetória de Animação da Forma); the English name is that of the guide
 KS-0159	Format	Shapes and Lines > Reset Text and Object Handles	-	In	KTXT-06 S101	mapped	C2	Arrange > Reset Text and Object Handles	planned	rule	-	-
 KS-0160	Format	Shapes and Lines > Break Apart	-	In	KXVI-35 S101	added	C2	Arrange > Break Apart	planned	rule	-	-
 KS-0161	Format	Shapes and Lines > Save to My Shapes	-	In	KXVI-36 S101	added	C2	Search Commands > Save to My Shapes…	same	test	-	B-124-shapes-and-lines AC-23
 KS-0162	Format	Shapes and Lines > Unite, Intersect, Subtract, Exclude Shapes	-	In	KXVI-35 S101	added	C2	Unite Shapes, Intersect Shapes, Subtract Shapes, Exclude Shapes, in Search Commands	planned	rule	-	-
-KS-0163	Format	Shapes and Lines > Make Sharp Point, Make Smooth Point, Make Bézier Point	-	In	KOBJ-01 S102	mapped	C2	Arrange > Sharpen Path, Smooth Path	planned	rule	-	-
+KS-0163	Format	Shapes and Lines > Make Sharp Point, Make Smooth Point, Make Bézier Point	-	In	KOBJ-01 S102	mapped	C2	Search Commands, and the context menu of the point > the same	same	test	-	B-124-shapes-and-lines AC-33
 KS-0164	Format	Shapes and Lines > Change Line Type	-	In	KXVI-39 S103	added	C2	Change Line Type, in Search Commands	same	test	-	B-124-shapes-and-lines AC-3
 KS-0165	Format	Image > Edit in Pixelmator Pro	-	Out	S099	-	-	-	out	rule	-	Another app of Apple Creator Studio
 KS-0166	Format	Image > Edit Mask, Reset Mask	Shift-Cmd-M	In	KOBJ-01 S095	mapped	C2	Arrange > Mask with Shape (Shift+Ctrl+M) and Unmask	planned	rule	-	-
@@ -1231,16 +1231,16 @@ KS-1194	Keys: Objects	Open the shortcut menu for the selected item	Ctrl-click th
 KS-1195	Keys: Objects	Exit text editing and select the object	Cmd-Return	In	KOBJ-04 S110	mapped	C2	Ctrl+Return, or Esc	same	test	-	B-124, tested on a sheet and on a slide
 KS-1196	Keys: Objects	Define the object as a media placeholder	Ctrl-Option-Cmd-I	In	KMES-08 S057	mapped	S1	-	planned	rule	-	-
 KS-1197	Keys: Objects	Define the selected text as a text placeholder	Ctrl-Option-Cmd-T	In	KMES-07 S057	mapped	S1	-	planned	rule	-	-
-KS-1198	Keys: Editable shapes	Make a custom shape editable	Double-click the edge of the shape	In	KOBJ-01 S102	mapped	C2	-	planned	rule	-	-
+KS-1198	Keys: Editable shapes	Make a custom shape editable	Double-click the edge of the shape	In	KOBJ-01 S102	mapped	C2	double click the border of the shape	same	test	-	B-124-shapes-and-lines AC-30
 KS-1199	Keys: Editable shapes	Draw a custom shape with the Pen tool	Option-Shift-Cmd-P	In	KOBJ-01 S102	mapped	C2	-	planned	rule	-	-
-KS-1200	Keys: Editable shapes	Move a point of an editable shape	Drag the point to another location	In	KOBJ-01 S102	mapped	C2	-	planned	rule	-	-
-KS-1201	Keys: Editable shapes	Delete a point of an editable shape	Click the point, then press Delete on your keyboard	In	KOBJ-01 S102	mapped	C2	-	planned	rule	-	-
-KS-1202	Keys: Editable shapes	Add a sharp point to an editable shape	Cmd-drag the midpoint of a line	In	KOBJ-01 S102	mapped	C2	-	planned	rule	-	-
-KS-1203	Keys: Editable shapes	Add a smooth point to an editable shape	Drag the midpoint of a line	In	KOBJ-01 S102	mapped	C2	-	planned	rule	-	-
-KS-1204	Keys: Editable shapes	Add a Bézier point to an editable shape	Option-drag the midpoint of a line	In	KOBJ-01 S102	mapped	C2	-	planned	rule	-	-
-KS-1205	Keys: Editable shapes	Change a curve point of an editable shape into a corner point	Double-click the curved point	In	KOBJ-01 S102	mapped	C2	-	planned	rule	-	-
-KS-1206	Keys: Editable shapes	Reshape the curve of a smooth point	Drag the line adjacent to the smooth point	In	KOBJ-01 S102	mapped	C2	-	planned	rule	-	-
-KS-1207	Keys: Editable shapes	Reshape the curve of a Bézier point	Click a Bézier point and drag the control	In	KOBJ-01 S102	mapped	C2	-	planned	rule	-	-
+KS-1200	Keys: Editable shapes	Move a point of an editable shape	Drag the point to another location	In	KOBJ-01 S102	mapped	C2	drag the point	same	test	-	B-124-shapes-and-lines AC-32
+KS-1201	Keys: Editable shapes	Delete a point of an editable shape	Click the point, then press Delete on your keyboard	In	KOBJ-01 S102	mapped	C2	click the point and Delete	same	test	-	B-124-shapes-and-lines AC-36
+KS-1202	Keys: Editable shapes	Add a sharp point to an editable shape	Cmd-drag the midpoint of a line	In	KOBJ-01 S102	mapped	C2	Ctrl-drag the small point in the middle of a line	same	test	-	B-124-shapes-and-lines AC-32
+KS-1203	Keys: Editable shapes	Add a smooth point to an editable shape	Drag the midpoint of a line	In	KOBJ-01 S102	mapped	C2	drag the small point in the middle of a line	same	test	-	B-124-shapes-and-lines AC-32
+KS-1204	Keys: Editable shapes	Add a Bézier point to an editable shape	Option-drag the midpoint of a line	In	KOBJ-01 S102	mapped	C2	Alt-drag the small point in the middle of a line	same	test	-	B-124-shapes-and-lines AC-32
+KS-1205	Keys: Editable shapes	Change a curve point of an editable shape into a corner point	Double-click the curved point	In	KOBJ-01 S102	mapped	C2	double click the point	same	test	-	B-124-shapes-and-lines AC-31
+KS-1206	Keys: Editable shapes	Reshape the curve of a smooth point	Drag the line adjacent to the smooth point	In	KOBJ-01 S102	mapped	C2	drag the line beside it	same	test	B-283	B-124-shapes-and-lines AC-32. Whether the point stays smooth is to be read
+KS-1207	Keys: Editable shapes	Reshape the curve of a Bézier point	Click a Bézier point and drag the control	In	KOBJ-01 S102	mapped	C2	drag the handle; Ctrl moves one handle alone	same	test	-	B-124-shapes-and-lines AC-32
 KS-1208	Keys: Tables	Insert an equation	Option-Cmd-E	In	KXVI-45 S113	added	C2	-	planned	rule	-	-
 KS-1209	Keys: Tables	Add a row above the selected cells	Option-Up Arrow	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
 KS-1210	Keys: Tables	Add a row below the selected cells	Option-Down Arrow	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-

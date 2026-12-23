@@ -144,6 +144,8 @@ pub struct DocumentWindow {
     review_bar: crate::review_bar::ReviewBar,
     /// The bar of the tools of a drawing, while one is drawn (W117).
     drawing_bar: Rc<crate::drawing_bar::DrawingBar>,
+    /// The bar under the shapes whose points are edited (W114).
+    object_bar: crate::object_bar::ObjectBar,
     /// The bubble of the tracked change selected (REV-04).
     change_bubble: crate::change_bubble::ChangeBubbleView,
     bubble_at: Cell<Option<(Option<desk_model::NodeId>, crate::text_nav::SpanRect)>>,
@@ -876,6 +878,7 @@ impl DocumentWindow {
         // The zoom and the count float over the document (GNM-13).
         let document_overlay = gtk::Overlay::builder().child(&stack).build();
         controls.attach(&document_overlay);
+        let object_bar = crate::object_bar::ObjectBar::new(&document_overlay, &view);
         // Desk Slides has the presenter notes under the slide and its zoom
         // (KINT-05).
         let content = gtk::Box::builder()
@@ -1002,6 +1005,7 @@ impl DocumentWindow {
             bubble_popover,
             review_bar,
             drawing_bar,
+            object_bar,
             change_bubble,
             bubble_at: Cell::new(None),
             outline,
@@ -2230,6 +2234,7 @@ impl DocumentWindow {
         let cells = editor.selected_cells().is_some();
         let mut state = commands::State::default();
         editor.selected_object_state(&mut state);
+        editor.points_state(&mut state);
         editor.selected_cell_state(&mut state);
         let text = cells || (state.objects == 0 && !editor.selection().is_empty());
         let formats = self.window().clipboard().formats();
@@ -5019,6 +5024,10 @@ impl DocumentWindow {
         }
         // And the bar of drawing, while a drawing is drawn (W117).
         self.drawing_bar.show(self.editor().as_ref());
+        let points = self.editor().is_some_and(|e| e.editing_points());
+        let hint = tr("Double-click a point to change its line. Drag a small point to add one.");
+        self.object_bar
+            .show(points.then_some((hint.as_str(), "win.finish-points")));
         // The bubble of a change stays while its change is selected.
         if let Some(id) = self.change_bubble.shown() {
             match self.current_change_bubble() {
@@ -5601,6 +5610,7 @@ impl DocumentWindow {
             let editor = this.editor();
             // What the click lands on is selected first, as in Pages.
             if let Some(editor) = &editor
+                && !editor.select_point_at(x, y)
                 && !editor.select_object_at(x, y)
             {
                 editor.select_field_at(x, y);
@@ -5706,6 +5716,7 @@ impl DocumentWindow {
                 menu.menu
             }
             ContextKind::Cells => cells_menu(self.profile),
+            ContextKind::Points => points_menu(),
             ContextKind::Objects => objects_menu(&state),
             ContextKind::Page => {
                 let own = self.area.as_ref();
@@ -5972,6 +5983,8 @@ enum ContextKind {
     Text,
     /// Cells of a table.
     Cells,
+    /// Points of a shape, while they are edited.
+    Points,
     /// One object or more.
     Objects,
     /// A page or a slide with nothing on it selected.
@@ -5984,6 +5997,8 @@ impl ContextKind {
         // The table of the cells selected is selected with them.
         if cells {
             ContextKind::Cells
+        } else if state.points > 0 {
+            ContextKind::Points
         } else if state.objects > 0 {
             ContextKind::Objects
         } else if state.in_text {
@@ -6189,6 +6204,23 @@ fn objects_menu(state: &commands::State) -> gio::Menu {
         image.append_item(&commands::item("win.instant-alpha"));
         image.append_item(&commands::item("win.replace-image"));
         menu.append_section(None, &image);
+    }
+    menu
+}
+
+/// The context menu of the points of a shape, as Pages has it (W114).
+fn points_menu() -> gio::Menu {
+    let menu = gio::Menu::new();
+    for actions in [
+        &["make-sharp-point", "make-smooth-point", "make-bezier-point"][..],
+        &["delete-points"],
+        &["join-points", "split-path", "close-path"],
+    ] {
+        let section = gio::Menu::new();
+        for action in actions {
+            section.append_item(&commands::item(&format!("win.{action}")));
+        }
+        menu.append_section(None, &section);
     }
     menu
 }

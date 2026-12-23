@@ -1,234 +1,138 @@
 // SPDX-FileCopyrightText: 2026 Desk contributors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Editing the points of a shape, as Make Editable does in Pages
-//! (OBJ-10): its points show in red, and they and the handles of their
-//! curves move by dragging. Shift selects several; Alt and a click on the
-//! outline adds a point; a double click turns a corner into a curve and
-//! back; Delete removes the selected points. Smooth Path and Sharpen Path
-//! turn all the points of a shape into curves or into corners.
+//! Editing the points of shapes, as Make Editable does in Pages (OBJ-10,
+//! W114): the points show, and they and the handles of their curves move
+//! by dragging. A drag of the small point in the middle of a line adds a
+//! point, and one of the line beside a curve bends it. Shift selects
+//! several points, a double click turns a corner into a curve and back,
+//! and Delete removes them. A point is sharp, smooth or a Bézier point,
+//! and a path can be split, joined and closed at its points.
 
 use desk_layout::PlacedObject;
-use desk_model::{Frame, NodeId, Object, ObjectKind, POLYGON_SCALE, PathPoint, PathSegment, Shape};
+use desk_model::{NodeId, Object, ObjectKind, Shape};
 use gtk::gdk;
+use gtk::prelude::WidgetExt;
 
 use super::TextEditor;
 use super::objects::find;
-use crate::view::PathMark;
+use super::paths::{self, Kind, Part, Place, Point};
+use crate::view::{PathMark, PointMark};
 
 /// How near a point a click takes it, in pixels.
 const REACH: f64 = 5.0;
 
-/// A point of a shape in points from the top left corner of its frame,
-/// unturned, with the handles of its curves.
-#[derive(Clone, Copy, Debug, PartialEq)]
-pub(super) struct Point {
-    at: (f64, f64),
-    before: Option<(f64, f64)>,
-    after: Option<(f64, f64)>,
+/// A point of the shapes being edited: its shape, and its place there.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+struct Spot {
+    shape: NodeId,
+    at: Place,
 }
 
-/// What a drag of the points moves.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-enum Part {
+/// What a drag moves.
+#[derive(Clone, Copy, Debug, PartialEq)]
+enum Hold {
     /// The selected points, with their handles.
     Points,
     /// The handle into a point.
-    Before(usize),
+    Before(Spot),
     /// The handle out of a point.
-    After(usize),
+    After(Spot),
+    /// A new point of a kind, in the middle of the line after a point.
+    New(Spot, Kind),
+    /// The line after a point, taken at a part of its length.
+    Line(Spot, f64),
 }
 
-/// A drag of the points of a shape.
+/// A shape whose points show.
+#[derive(Clone, Debug)]
+struct Edited {
+    page: usize,
+    /// The shape as it is placed, whose frame its points are measured in.
+    placed: PlacedObject,
+    parts: Vec<Part>,
+}
+
+/// A drag of points.
 #[derive(Clone, Debug)]
 struct PointDrag {
-    part: Part,
-    /// Where it started, in the frame.
+    hold: Hold,
+    /// The page it started on, and where.
+    page: usize,
     from: (f64, f64),
-    /// The points as they were.
-    points: Vec<Point>,
-    /// The shape as it was placed, whose frame the drag is measured in.
-    placed: PlacedObject,
-    /// The shape as the document had it.
-    start: Object,
+    /// The shapes as they were, placed and in the document.
+    shapes: Vec<(Edited, Object)>,
     /// Whether only one handle of a curve moves (Ctrl), not both.
     one_handle: bool,
-    /// Whether it has changed the shape yet, as one step of the history.
+    /// Whether it has changed a shape yet, as one step of the history.
     moved: bool,
 }
 
-/// The shape whose points are being edited.
+/// The shapes whose points are being edited.
 #[derive(Clone, Debug)]
 pub(super) struct PointsEdit {
-    id: NodeId,
-    /// The points selected, by index.
-    selected: Vec<usize>,
+    ids: Vec<NodeId>,
+    selected: Vec<Spot>,
+    /// How many points each part has, to tell when others are in the
+    /// places of the selected ones, as after Undo.
+    counts: Vec<usize>,
     drag: Option<PointDrag>,
 }
 
-/// The points of a shape drawn through points, in its frame of `w` by
-/// `h` points, and whether it is closed.
-fn points_of(shape: &Shape, w: f64, h: f64) -> Option<(Vec<Point>, bool)> {
-    let Shape::Path { points, closed } = shape else {
-        return None;
-    };
-    let scale = f64::from(POLYGON_SCALE);
-    let at = |(x, y): (i32, i32)| (f64::from(x) / scale * w, f64::from(y) / scale * h);
-    Some((
-        points
-            .iter()
-            .map(|p| Point {
-                at: at(p.at),
-                before: p.before.map(at),
-                after: p.after.map(at),
-            })
-            .collect(),
-        *closed,
-    ))
+impl PointsEdit {
+    pub(super) fn shapes(&self) -> &[NodeId] {
+        &self.ids
+    }
 }
 
-/// The points of an outline, as Make Editable turns a shape into them.
-pub(super) fn points_of_outline(outline: &[PathSegment]) -> (Vec<Point>, bool) {
-    let mut points: Vec<Point> = Vec::new();
-    let mut closed = false;
-    let point = |at: (f64, f64)| Point {
-        at,
-        before: None,
-        after: None,
-    };
-    for segment in outline {
-        match *segment {
-            PathSegment::Move(x, y) if points.is_empty() => points.push(point((x, y))),
-            PathSegment::Line(x, y) => points.push(point((x, y))),
-            PathSegment::Curve(ax, ay, bx, by, x, y) => {
-                if let Some(last) = points.last_mut() {
-                    last.after = Some((ax, ay));
-                }
-                points.push(Point {
-                    at: (x, y),
-                    before: Some((bx, by)),
-                    after: None,
-                });
+/// What a command of the points does to the selected ones.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum PointChange {
+    Sharp,
+    Smooth,
+    Bezier,
+    Delete,
+    Join,
+    Split,
+    Close,
+}
+
+impl PointChange {
+    /// The name of the step of the history.
+    fn name(self) -> &'static str {
+        match self {
+            Self::Sharp => "Make Sharp Point",
+            Self::Smooth => "Make Smooth Point",
+            Self::Bezier => "Make Bézier Point",
+            Self::Delete => "Delete",
+            Self::Join => "Join",
+            Self::Split => "Split Path",
+            Self::Close => "Close Path",
+        }
+    }
+
+    /// Makes the change at some points of a shape, and returns the points
+    /// to select after it; none when it does not apply to them.
+    fn make(self, parts: &mut Vec<Part>, at: &[Place]) -> Option<Vec<Place>> {
+        if at.is_empty() {
+            return None;
+        }
+        let kind = |parts: &mut Vec<Part>, kind| {
+            for &(part, point) in at {
+                paths::set_kind(parts, (part, point), kind);
             }
-            PathSegment::Close => {
-                closed = true;
-                break;
-            }
-            // Only the first part of an outline of several.
-            PathSegment::Move(..) => break,
+            Some(at.to_vec())
+        };
+        match self {
+            Self::Sharp => kind(parts, Kind::Sharp),
+            Self::Smooth => kind(parts, Kind::Smooth),
+            Self::Bezier => kind(parts, Kind::Bezier),
+            Self::Delete => paths::delete(parts, at).then(Vec::new),
+            Self::Join => paths::join(parts, at),
+            Self::Split => paths::split(parts, at),
+            Self::Close => paths::close(parts, at).then(|| at.to_vec()),
         }
     }
-    // An outline that comes back to its start ends on its first point.
-    let near = |a: (f64, f64), b: (f64, f64)| (a.0 - b.0).hypot(a.1 - b.1) < 1e-6;
-    if closed && points.len() > 1 && near(points[0].at, points[points.len() - 1].at) {
-        let last = points.pop().unwrap_or_else(|| point((0.0, 0.0)));
-        points[0].before = last.before;
-    }
-    (points, closed)
-}
-
-/// The frame that holds the points, as left, top, width and height in
-/// the old frame, and the shape with the points in parts of it.
-fn framed(points: &[Point], closed: bool) -> ((f64, f64, f64, f64), Shape) {
-    let (mut x0, mut y0, mut x1, mut y1) = (f64::MAX, f64::MAX, f64::MIN, f64::MIN);
-    for (x, y) in points
-        .iter()
-        .flat_map(|p| [Some(p.at), p.before, p.after])
-        .flatten()
-    {
-        (x0, y0, x1, y1) = (x0.min(x), y0.min(y), x1.max(x), y1.max(y));
-    }
-    let (w, h) = ((x1 - x0).max(1.0), (y1 - y0).max(1.0));
-    let scale = f64::from(POLYGON_SCALE);
-    let part = |(x, y): (f64, f64)| {
-        (
-            ((x - x0) / w * scale).round() as i32,
-            ((y - y0) / h * scale).round() as i32,
-        )
-    };
-    let shape = Shape::Path {
-        points: points
-            .iter()
-            .map(|p| PathPoint {
-                at: part(p.at),
-                before: p.before.map(part),
-                after: p.after.map(part),
-            })
-            .collect(),
-        closed,
-    };
-    ((x0, y0, w, h), shape)
-}
-
-/// The object with new points: its frame grows or shrinks to hold them,
-/// staying where it was on the page, turned as it was.
-fn with_points(object: &Object, points: &[Point], closed: bool) -> Object {
-    let mut changed = object.clone();
-    let f = object.frame;
-    let (w, h) = (f.width.to_pt(), f.height.to_pt());
-    let ((bx, by, bw, bh), shape) = framed(points, closed);
-    // The middle moves by the middle of the points, turned and flipped
-    // as the object is.
-    let (mut dx, mut dy) = (bx + bw / 2.0 - w / 2.0, by + bh / 2.0 - h / 2.0);
-    if object.flip_horizontal {
-        dx = -dx;
-    }
-    if object.flip_vertical {
-        dy = -dy;
-    }
-    let a = (f64::from(object.rotation) / 100.0).to_radians();
-    let (dx, dy) = (dx * a.cos() + dy * a.sin(), -dx * a.sin() + dy * a.cos());
-    let (cx, cy) = (f.x.to_pt() + w / 2.0 + dx, f.y.to_pt() + h / 2.0 + dy);
-    changed.frame = Frame::from_pt(cx - bw / 2.0, cy - bh / 2.0, bw, bh);
-    changed.kind = ObjectKind::Shape(shape);
-    changed
-}
-
-/// A shape that is rotated or flipped, with its outline turned and
-/// flipped as it shows and no rotation or flip; none for any other object
-/// and for a line, whose ends turn with it (VMI-04).
-fn unturned(object: &Object) -> Option<Object> {
-    let ObjectKind::Shape(shape) = &object.kind else {
-        return None;
-    };
-    if object.locked
-        || shape.is_line()
-        || matches!(shape, Shape::Connection(_) | Shape::Compound(_))
-        || (object.rotation == 0 && !object.flip_horizontal && !object.flip_vertical)
-    {
-        return None;
-    }
-    let (w, h) = (object.frame.width.to_pt(), object.frame.height.to_pt());
-    let a = (f64::from(object.rotation) / 100.0).to_radians();
-    let turn = |(x, y): (f64, f64)| {
-        let (mut dx, mut dy) = (x - w / 2.0, y - h / 2.0);
-        if object.flip_horizontal {
-            dx = -dx;
-        }
-        if object.flip_vertical {
-            dy = -dy;
-        }
-        (
-            w / 2.0 + dx * a.cos() + dy * a.sin(),
-            h / 2.0 - dx * a.sin() + dy * a.cos(),
-        )
-    };
-    let (points, closed) = points_of_outline(&shape.outline(w, h));
-    let points: Vec<Point> = points
-        .into_iter()
-        .map(|p| Point {
-            at: turn(p.at),
-            before: p.before.map(turn),
-            after: p.after.map(turn),
-        })
-        .collect();
-    let mut square = object.clone();
-    square.rotation = 0;
-    square.flip_horizontal = false;
-    square.flip_vertical = false;
-    let mut changed = with_points(&square, &points, closed);
-    super::objects::refresh_contour(&mut changed, object);
-    Some(changed)
 }
 
 /// A point of the frame on the page of a placed object.
@@ -267,165 +171,273 @@ pub(super) fn to_frame(placed: &PlacedObject, (px, py): (f64, f64)) -> (f64, f64
     (lx + w / 2.0, ly + h / 2.0)
 }
 
-/// The distance from a point to a segment.
-fn distance_to_segment(p: (f64, f64), a: (f64, f64), b: (f64, f64)) -> f64 {
-    let (vx, vy) = (b.0 - a.0, b.1 - a.1);
-    let length = vx * vx + vy * vy;
-    let t = if length > 0.0 {
-        (((p.0 - a.0) * vx + (p.1 - a.1) * vy) / length).clamp(0.0, 1.0)
-    } else {
-        0.0
+/// A shape that is rotated or flipped, with its outline turned and
+/// flipped as it shows and no rotation or flip; none for any other object
+/// and for a line, whose ends turn with it (VMI-04).
+fn unturned(object: &Object) -> Option<Object> {
+    let ObjectKind::Shape(shape) = &object.kind else {
+        return None;
     };
-    (p.0 - a.0 - t * vx).hypot(p.1 - a.1 - t * vy)
+    if object.locked
+        || shape.is_line()
+        || matches!(shape, Shape::Connection(_))
+        || (object.rotation == 0 && !object.flip_horizontal && !object.flip_vertical)
+    {
+        return None;
+    }
+    let (w, h) = (object.frame.width.to_pt(), object.frame.height.to_pt());
+    let a = (f64::from(object.rotation) / 100.0).to_radians();
+    let turn = |(x, y): (f64, f64)| {
+        let (mut dx, mut dy) = (x - w / 2.0, y - h / 2.0);
+        if object.flip_horizontal {
+            dx = -dx;
+        }
+        if object.flip_vertical {
+            dy = -dy;
+        }
+        (
+            w / 2.0 + dx * a.cos() + dy * a.sin(),
+            h / 2.0 - dx * a.sin() + dy * a.cos(),
+        )
+    };
+    let mut parts = paths::parts_of_outline(&shape.outline(w, h));
+    for p in parts.iter_mut().flat_map(|part| &mut part.points) {
+        *p = p.moved(turn);
+    }
+    let mut square = object.clone();
+    square.rotation = 0;
+    square.flip_horizontal = false;
+    square.flip_vertical = false;
+    let mut changed = paths::with_parts(&square, &parts);
+    super::objects::refresh_contour(&mut changed, object);
+    Some(changed)
 }
 
-/// The points with every one a curve, its handles along the line between
-/// its neighbors, as Smooth Path makes them.
-pub(super) fn smoothed(points: &[Point], closed: bool) -> Vec<Point> {
-    let n = points.len();
-    (0..n)
-        .map(|i| {
-            let p = points[i];
-            let prev = if i > 0 {
-                Some(points[i - 1].at)
-            } else {
-                closed.then(|| points[n - 1].at)
-            };
-            let next = if i + 1 < n {
-                Some(points[i + 1].at)
-            } else {
-                closed.then(|| points[0].at)
-            };
-            let (from, to) = (prev.unwrap_or(p.at), next.unwrap_or(p.at));
-            let (tx, ty) = ((to.0 - from.0) / 6.0, (to.1 - from.1) / 6.0);
-            Point {
-                at: p.at,
-                before: prev.map(|_| (p.at.0 - tx, p.at.1 - ty)),
-                after: next.map(|_| (p.at.0 + tx, p.at.1 + ty)),
-            }
-        })
-        .collect()
+/// The parts of a shape, in its frame of `w` by `h` points: those that a
+/// shape drawn through points has, or those of its outline.
+fn parts_of(shape: &Shape, w: f64, h: f64) -> Vec<Part> {
+    paths::parts_of(shape, w, h).unwrap_or_else(|| paths::parts_of_outline(&shape.outline(w, h)))
 }
 
-/// The points with every one a corner, as Sharpen Path makes them.
-fn sharpened(points: &[Point]) -> Vec<Point> {
-    points
-        .iter()
-        .map(|p| Point {
-            at: p.at,
-            before: None,
-            after: None,
-        })
-        .collect()
+/// A shape that points draw: not a line or a connection line, and not
+/// locked.
+fn editable(object: &Object) -> Option<&Shape> {
+    match &object.kind {
+        ObjectKind::Shape(shape)
+            if !object.locked && !shape.is_line() && !matches!(shape, Shape::Connection(_)) =>
+        {
+            Some(shape)
+        }
+        _ => None,
+    }
+}
+
+impl Edited {
+    /// How far a point of a page is from one of the frame, on the page.
+    fn distance(&self, local: (f64, f64), (px, py): (f64, f64)) -> f64 {
+        let (x, y) = to_page(&self.placed, local);
+        (x - px).hypot(y - py)
+    }
+
+    fn point(&self, (part, point): Place) -> Option<&Point> {
+        self.parts.get(part)?.points.get(point)
+    }
+
+    /// Each line between two points, by the first of them.
+    fn lines(&self) -> impl Iterator<Item = (Place, paths::Line)> {
+        self.parts
+            .iter()
+            .enumerate()
+            .flat_map(|(part, p)| (0..p.lines()).filter_map(move |i| Some(((part, i), p.line(i)?))))
+    }
+
+    /// What shows over the page while its points are edited.
+    fn mark(&self, selected: &[Spot]) -> PathMark {
+        let on_page = |p| to_page(&self.placed, p);
+        let is_selected = |at| {
+            let shape = self.placed.object.id;
+            selected.contains(&Spot { shape, at })
+        };
+        let outline = self.parts.iter().flat_map(Part::outline);
+        let outline = outline.map(|s| s.moved(|x, y| on_page((x, y))));
+        let places = self.parts.iter().enumerate().flat_map(|(part, p)| {
+            p.points
+                .iter()
+                .enumerate()
+                .map(move |(i, p)| ((part, i), p))
+        });
+        PathMark {
+            page: self.page,
+            outline: outline.collect(),
+            points: places
+                .clone()
+                .map(|(at, p)| PointMark {
+                    at: on_page(p.at),
+                    selected: is_selected(at),
+                    curve: p.kind() != Kind::Sharp,
+                })
+                .collect(),
+            // The handles of the selected points, as in Pages. A smooth
+            // point sets its own.
+            handles: places
+                .filter(|(at, p)| is_selected(*at) && p.kind() == Kind::Bezier)
+                .flat_map(|(_, p)| {
+                    [p.before, p.after].map(|h| h.map(|h| (on_page(p.at), on_page(h))))
+                })
+                .flatten()
+                .collect(),
+            middles: self
+                .lines()
+                .map(|(_, line)| on_page(line.point(0.5)))
+                .collect(),
+            ink: None,
+        }
+    }
 }
 
 impl TextEditor {
-    /// The shape whose points are edited, as placed, with its points.
-    fn edited_points(&self) -> Option<(usize, PlacedObject, Vec<Point>, bool)> {
+    /// The shapes whose points are edited, with their points.
+    fn edited_shapes(&self) -> Vec<Edited> {
         let state = self.state.borrow();
-        let id = state.points_edit.as_ref()?.id;
-        let (page, placed) = find(&state.layout, id)?;
-        let ObjectKind::Shape(shape) = &placed.object.kind else {
-            return None;
-        };
-        let (points, closed) = points_of(shape, f64::from(placed.width), f64::from(placed.height))?;
-        Some((page, placed.into_owned(), points, closed))
-    }
-
-    /// Shows the points of the shape being edited.
-    pub(super) fn show_points(&self) {
-        let Some((page, placed, points, closed)) = self.edited_points() else {
-            self.view.set_path_mark(None);
-            return;
-        };
-        let selected = self
-            .state
-            .borrow()
-            .points_edit
-            .as_ref()
-            .map(|e| e.selected.clone())
-            .unwrap_or_default();
-        let page_of = |p| to_page(&placed, p);
-        let outline = {
+        let ids = state.points_edit.iter().flat_map(|e| &e.ids);
+        ids.filter_map(|&id| {
+            let (page, placed) = find(&state.layout, id)?;
             let ObjectKind::Shape(shape) = &placed.object.kind else {
-                return;
+                return None;
             };
-            shape
-                .outline(f64::from(placed.width), f64::from(placed.height))
-                .into_iter()
-                .map(|s| match s {
-                    PathSegment::Move(x, y) => {
-                        let (x, y) = page_of((x, y));
-                        PathSegment::Move(x, y)
-                    }
-                    PathSegment::Line(x, y) => {
-                        let (x, y) = page_of((x, y));
-                        PathSegment::Line(x, y)
-                    }
-                    PathSegment::Curve(ax, ay, bx, by, x, y) => {
-                        let (ax, ay) = page_of((ax, ay));
-                        let (bx, by) = page_of((bx, by));
-                        let (x, y) = page_of((x, y));
-                        PathSegment::Curve(ax, ay, bx, by, x, y)
-                    }
-                    PathSegment::Close => PathSegment::Close,
-                })
-                .collect()
-        };
-        let _ = closed;
-        self.view.set_path_mark(Some(PathMark {
-            page,
-            outline,
-            points: points
-                .iter()
-                .enumerate()
-                .map(|(i, p)| (page_of(p.at), selected.contains(&i)))
-                .collect(),
-            // The handles of the selected points, as in Pages.
-            handles: selected
-                .iter()
-                .filter_map(|&i| points.get(i))
-                .flat_map(|p| [p.before, p.after].map(|h| h.map(|h| (page_of(p.at), page_of(h)))))
-                .flatten()
-                .collect(),
-            ink: None,
-        }));
+            let (w, h) = (f64::from(placed.width), f64::from(placed.height));
+            let parts = paths::parts_of(shape, w, h)?;
+            Some(Edited {
+                page,
+                placed: placed.into_owned(),
+                parts,
+            })
+        })
+        .collect()
     }
 
-    /// Shows the points of the selected shape to edit them, turning a
-    /// shape of another kind into one drawn through points (OBJ-10).
-    /// Returns whether its points show.
-    pub fn make_editable(&self) -> bool {
-        let Some(info) = self.object_info() else {
-            return false;
+    fn selected_points(&self) -> Vec<Spot> {
+        let state = self.state.borrow();
+        let edit = state.points_edit.as_ref();
+        edit.map(|e| e.selected.clone()).unwrap_or_default()
+    }
+
+    fn select_points(&self, selected: Vec<Spot>) {
+        if let Some(edit) = self.state.borrow_mut().points_edit.as_mut() {
+            edit.selected = selected;
+        }
+        self.changed();
+    }
+
+    /// Edits the points of a shape on a double click on its border, as
+    /// Pages does. Returns whether the click is there.
+    pub(super) fn press_border(&self, id: NodeId, at: (f64, f64)) -> bool {
+        let reach = REACH / self.view.scale();
+        let on_border = {
+            let state = self.state.borrow();
+            find(&state.layout, id).is_some_and(|(_, placed)| {
+                let (w, h) = (f64::from(placed.width), f64::from(placed.height));
+                let local = to_frame(&placed, at);
+                let near = |part: &Part| {
+                    let mut lines = (0..part.lines()).filter_map(|i| part.line(i));
+                    lines.any(|line| line.nearest(local).1 <= reach)
+                };
+                editable(&placed.object).is_some_and(|s| parts_of(s, w, h).iter().any(near))
+            })
         };
-        let object = &info.object;
-        let ObjectKind::Shape(shape) = &object.kind else {
-            return false;
-        };
-        // A shape of several parts keeps them: Break Apart makes each
-        // editable (W113).
-        if info.count != 1
-            || object.locked
-            || shape.is_line()
-            || matches!(shape, Shape::Compound(_))
-        {
+        if !on_border {
             return false;
         }
-        if !matches!(shape, Shape::Path { .. }) {
-            let (w, h) = (object.frame.width.to_pt(), object.frame.height.to_pt());
-            let (points, closed) = points_of_outline(&shape.outline(w, h));
-            let mut changed = object.clone();
-            changed.kind = ObjectKind::Shape(framed(&points, closed).1);
-            self.set_object("Make Editable", |o| *o = changed);
+        if self.selected_objects() != [id] {
+            self.select_objects(vec![id]);
+        }
+        self.make_editable()
+    }
+
+    /// Shows the points of the shapes being edited.
+    fn show_points(&self) {
+        let selected = self.selected_points();
+        let shapes = self.edited_shapes();
+        self.view
+            .set_path_marks(shapes.iter().map(|s| s.mark(&selected)).collect());
+    }
+
+    /// Keeps the points of the shapes that are still selected and drawn
+    /// through points, as after Undo, and hides the others.
+    pub(super) fn follow_points(&self) {
+        if !self.editing_points() {
+            return;
+        }
+        let selected = self.selected_objects();
+        let shapes = self.edited_shapes();
+        let parts = shapes.iter().flat_map(|s| &s.parts);
+        let counts: Vec<usize> = parts.map(|part| part.points.len()).collect();
+        {
+            let mut state = self.state.borrow_mut();
+            let Some(edit) = state.points_edit.as_mut() else {
+                return;
+            };
+            edit.ids
+                .retain(|id| selected.contains(id) && shapes.iter().any(|s| s.id() == *id));
+            if edit.counts != counts {
+                edit.counts = counts;
+                edit.selected.clear();
+            }
+        }
+        let none = |e: &PointsEdit| e.ids.is_empty();
+        if self.state.borrow().points_edit.as_ref().is_some_and(none) {
+            self.state.borrow_mut().points_edit = None;
+            self.view.set_path_marks(Vec::new());
+            self.show_objects();
+        } else {
+            self.show_points();
+        }
+    }
+
+    /// Shows the points of the selected shapes to edit them, turning a
+    /// shape of another kind into one drawn through points (OBJ-10).
+    /// Returns whether they show.
+    pub fn make_editable(&self) -> bool {
+        let shapes: Vec<Object> = {
+            let state = self.state.borrow();
+            let objects = state.editor.document().objects();
+            let selected = state.objects.iter().filter_map(|&id| objects.get(id));
+            selected
+                .filter(|o| editable(o).is_some())
+                .cloned()
+                .collect()
+        };
+        if shapes.is_empty() {
+            return false;
+        }
+        let changed: Vec<Object> = shapes
+            .iter()
+            .filter(|o| {
+                !matches!(
+                    o.kind,
+                    ObjectKind::Shape(Shape::Path { .. } | Shape::Compound(_))
+                )
+            })
+            .filter_map(|object| {
+                let shape = editable(object)?;
+                let (w, h) = (object.frame.width.to_pt(), object.frame.height.to_pt());
+                let mut changed = object.clone();
+                changed.kind = ObjectKind::Shape(paths::framed(&parts_of(shape, w, h)).1);
+                Some(changed)
+            })
+            .collect();
+        if !changed.is_empty() {
+            self.replace_shapes("Make Editable", changed, false);
         }
         self.stop_instant_alpha();
         self.state.borrow_mut().points_edit = Some(PointsEdit {
-            id: object.id,
+            ids: shapes.iter().map(|o| o.id).collect(),
             selected: Vec::new(),
+            counts: Vec::new(),
             drag: None,
         });
-        self.show_points();
+        self.show_objects();
+        self.changed();
         true
     }
 
@@ -460,47 +472,30 @@ impl TextEditor {
         self.state.borrow().points_edit.is_some()
     }
 
+    /// Done of the bar of the points: hides them, and the keyboard goes
+    /// back to the document.
+    pub fn finish_points(&self) {
+        self.stop_editing_points();
+        self.view.area().grab_focus();
+    }
+
     /// Hides the points.
-    pub(super) fn stop_editing_points(&self) {
+    pub fn stop_editing_points(&self) {
         if self.state.borrow_mut().points_edit.take().is_some() {
-            self.view.set_path_mark(None);
+            self.view.set_path_marks(Vec::new());
+            self.show_objects();
+            self.changed();
         }
     }
 
-    /// Gives the shape being edited new points, as a step of the history,
-    /// or as part of the last when `continuing`.
-    fn set_points(&self, points: &[Point], closed: bool, continuing: bool) {
-        let Some(id) = self.state.borrow().points_edit.as_ref().map(|e| e.id) else {
-            return;
-        };
-        let Some(object) = self
-            .state
-            .borrow()
-            .editor
-            .document()
-            .objects()
-            .get(id)
-            .cloned()
-        else {
-            return;
-        };
-        self.set_points_of("Edit Points", &object, points, closed, continuing);
-    }
-
-    /// Gives a shape new points, measured in its frame as `object` has it.
-    fn set_points_of(
-        &self,
-        name: &str,
-        object: &Object,
-        points: &[Point],
-        closed: bool,
-        continuing: bool,
-    ) {
+    /// Puts shapes in the place of what they were, as a step of the
+    /// history, or as part of the last when `continuing`.
+    fn replace_shapes(&self, name: &str, shapes: Vec<Object>, continuing: bool) {
         let selection = self.selection();
         let depth = self.state.borrow().editor.recorded();
-        let mut changed = with_points(object, points, closed);
-        super::objects::refresh_contour(&mut changed, object);
-        let edits = |edit: &mut desk_model::Edit| edit.replace_object(changed);
+        let edits = |edit: &mut desk_model::Edit| {
+            shapes.into_iter().try_for_each(|o| edit.replace_object(o))
+        };
         let result = {
             let mut state = self.state.borrow_mut();
             if continuing {
@@ -517,13 +512,146 @@ impl TextEditor {
             self.state.borrow_mut().record(selection, selection);
         }
         self.after_change(selection);
-        self.show_points();
     }
 
-    /// A press while the points of a shape show: on a point or a handle,
-    /// it takes it to drag; with Alt on the outline, it adds a point; a
-    /// double click on a point turns it into a curve or a corner. A press
-    /// anywhere else hides the points. Returns whether the press is used.
+    /// Changes the selected points by a command.
+    pub fn change_points(&self, change: PointChange) {
+        let selected = self.selected_points();
+        let (mut changed, mut after) = (Vec::new(), Vec::new());
+        for (mut shape, object) in self.shapes_to_drag() {
+            let at = places_of(&selected, shape.id());
+            match change.make(&mut shape.parts, &at) {
+                Some(places) => {
+                    after.extend(places.into_iter().map(|at| Spot {
+                        shape: shape.id(),
+                        at,
+                    }));
+                    changed.push(shape.object(&object));
+                }
+                None => after.extend(at.into_iter().map(|at| Spot {
+                    shape: shape.id(),
+                    at,
+                })),
+            }
+        }
+        if !changed.is_empty() {
+            self.replace_shapes(change.name(), changed, false);
+            self.select_points(after);
+        }
+    }
+
+    /// What the commands of the points can do now.
+    pub fn points_state(&self, into: &mut crate::commands::State) {
+        let selected = self.selected_points();
+        into.points = selected.len();
+        if selected.is_empty() {
+            return;
+        }
+        for shape in self.edited_shapes() {
+            let at = places_of(&selected, shape.id());
+            let can = |change: PointChange| change.make(&mut shape.parts.clone(), &at).is_some();
+            into.joins |= selected.len() == at.len() && can(PointChange::Join);
+            into.splits |= can(PointChange::Split);
+            into.closes |= can(PointChange::Close);
+        }
+    }
+
+    /// The shapes being edited, as they are placed and in the document.
+    fn shapes_to_drag(&self) -> Vec<(Edited, Object)> {
+        let shapes = self.edited_shapes();
+        let state = self.state.borrow();
+        let objects = state.editor.document().objects();
+        let object = |s: &Edited| objects.get(s.id()).cloned();
+        shapes
+            .into_iter()
+            .filter_map(|s| object(&s).map(|o| (s, o)))
+            .collect()
+    }
+
+    /// The point, the handle or the line at a point of a page.
+    fn hold_at(&self, page: usize, at: (f64, f64), modifiers: gdk::ModifierType) -> Option<Held> {
+        let reach = REACH / self.view.scale();
+        let selected = self.selected_points();
+        let shapes = self.edited_shapes();
+        let shapes = || shapes.iter().filter(|s| s.page == page);
+        for spot in &selected {
+            for shape in shapes().filter(|s| s.id() == spot.shape) {
+                let Some(p) = shape.point(spot.at).filter(|p| p.kind() == Kind::Bezier) else {
+                    continue;
+                };
+                let near = |h: Option<_>| h.is_some_and(|h| shape.distance(h, at) <= reach);
+                if near(p.before) {
+                    return Some(Held::Hold(Hold::Before(*spot)));
+                }
+                if near(p.after) {
+                    return Some(Held::Hold(Hold::After(*spot)));
+                }
+            }
+        }
+        for shape in shapes() {
+            for (part, p) in shape.parts.iter().enumerate() {
+                let near = |p: &Point| shape.distance(p.at, at) <= reach;
+                if let Some(point) = p.points.iter().position(near) {
+                    return Some(Held::Point(Spot {
+                        shape: shape.id(),
+                        at: (part, point),
+                    }));
+                }
+            }
+        }
+        let spot = |shape: &Edited, at| Spot {
+            shape: shape.id(),
+            at,
+        };
+        for shape in shapes() {
+            for (place, line) in shape.lines() {
+                if shape.distance(line.point(0.5), at) <= reach {
+                    // The points of Command and Option in Pages.
+                    let kind = if modifiers.contains(gdk::ModifierType::CONTROL_MASK) {
+                        Kind::Sharp
+                    } else if modifiers.contains(gdk::ModifierType::ALT_MASK) {
+                        Kind::Bezier
+                    } else {
+                        Kind::Smooth
+                    };
+                    return Some(Held::Hold(Hold::New(spot(shape, place), kind)));
+                }
+            }
+        }
+        for shape in shapes() {
+            let local = to_frame(&shape.placed, at);
+            for (place, line) in shape.lines() {
+                let (t, distance) = line.nearest(local);
+                if distance <= reach {
+                    return Some(Held::Hold(Hold::Line(spot(shape, place), t)));
+                }
+            }
+        }
+        None
+    }
+
+    /// The pointer over the points, or none when they do not show.
+    pub(super) fn points_pointer(&self, x: f64, y: f64) -> Option<&'static str> {
+        if !self.editing_points() {
+            return None;
+        }
+        let (page, px, py) = self.view.page_at(x, y)?;
+        let held = self.hold_at(page, (px, py), gdk::ModifierType::empty());
+        let moves = match held {
+            // A line between two corners does not bend.
+            Some(Held::Hold(Hold::Line(spot, t))) => self
+                .edited_shapes()
+                .iter_mut()
+                .any(|s| s.id() == spot.shape && paths::bend(&mut s.parts, spot.at, t, (0.0, 0.0))),
+            held => held.is_some(),
+        };
+        Some(if moves { "move" } else { "default" })
+    }
+
+    /// A press while points show: on a point, a handle or a line, it takes
+    /// it to drag; a double click on a point turns it into a curve or a
+    /// corner. A press anywhere else hides the points. Returns whether the
+    /// press is used.
     pub(super) fn press_points(
         &self,
         presses: i32,
@@ -531,201 +659,150 @@ impl TextEditor {
         y: f64,
         modifiers: gdk::ModifierType,
     ) -> bool {
-        let Some((page, placed, mut points, closed)) = self.edited_points() else {
+        let Some((page, px, py)) = self.view.page_at(x, y) else {
+            return false;
+        };
+        let Some(held) = self.hold_at(page, (px, py), modifiers) else {
             self.stop_editing_points();
             return false;
         };
-        let Some((on, px, py)) = self.view.page_at(x, y) else {
-            return false;
-        };
-        let reach = REACH / self.view.scale();
-        let local = to_frame(&placed, (px, py));
-        let near = |p: (f64, f64)| {
-            let (qx, qy) = to_page(&placed, p);
-            on == page && (qx - px).hypot(qy - py) <= reach
-        };
-        let selected = self
-            .state
-            .borrow()
-            .points_edit
-            .as_ref()
-            .map(|e| e.selected.clone())
-            .unwrap_or_default();
-        let handle = selected.iter().find_map(|&i| {
-            let p = points.get(i)?;
-            if p.before.is_some_and(near) {
-                Some(Part::Before(i))
-            } else if p.after.is_some_and(near) {
-                Some(Part::After(i))
-            } else {
-                None
-            }
-        });
-        let point = points.iter().position(|p| near(p.at));
-        let shift = modifiers.contains(gdk::ModifierType::SHIFT_MASK);
-        let one_handle = modifiers.contains(gdk::ModifierType::CONTROL_MASK);
-        if let Some(part) = handle {
-            self.start_point_drag(part, local, &placed, &points, one_handle, selected);
-            return true;
-        }
-        if let Some(i) = point {
-            if presses >= 2 {
-                // A corner becomes a curve along its neighbors, and a
-                // curve a corner.
-                let p = points[i];
-                points[i] = if p.before.is_some() || p.after.is_some() {
-                    sharpened(&[p])[0]
-                } else {
-                    smoothed(&points, closed)[i]
-                };
-                self.set_points(&points, closed, false);
-                return true;
-            }
-            let mut selected = selected;
-            if shift {
-                if let Some(at) = selected.iter().position(|&s| s == i) {
-                    selected.remove(at);
-                } else {
-                    selected.push(i);
-                }
-            } else if !selected.contains(&i) {
-                selected = vec![i];
-            }
-            self.start_point_drag(Part::Points, local, &placed, &points, false, selected);
-            self.show_points();
-            return true;
-        }
-        // Alt and a click near the outline adds a corner there.
-        let segments = points.len() - usize::from(!closed);
-        let nearest = (0..segments)
-            .map(|i| {
-                let (a, b) = (points[i].at, points[(i + 1) % points.len()].at);
-                let (a, b) = (to_page(&placed, a), to_page(&placed, b));
-                (i, distance_to_segment((px, py), a, b))
-            })
-            .min_by(|a, b| a.1.total_cmp(&b.1));
-        if modifiers.contains(gdk::ModifierType::ALT_MASK)
-            && let Some((i, distance)) = nearest
-            && on == page
-            && distance <= reach * 2.0
-        {
-            points.insert(
-                i + 1,
-                Point {
-                    at: local,
-                    before: None,
-                    after: None,
-                },
-            );
-            if let Some(edit) = self.state.borrow_mut().points_edit.as_mut() {
-                edit.selected = vec![i + 1];
-            }
-            self.set_points(&points, closed, false);
-            return true;
-        }
-        self.stop_editing_points();
-        false
-    }
-
-    fn start_point_drag(
-        &self,
-        part: Part,
-        from: (f64, f64),
-        placed: &PlacedObject,
-        points: &[Point],
-        one_handle: bool,
-        selected: Vec<usize>,
-    ) {
-        let start = self
-            .state
-            .borrow()
-            .editor
-            .document()
-            .objects()
-            .get(placed.object.id)
-            .cloned()
-            .unwrap_or_else(|| placed.object.clone());
-        if let Some(edit) = self.state.borrow_mut().points_edit.as_mut() {
-            edit.selected = selected;
-            edit.drag = Some(PointDrag {
-                part,
-                from,
-                points: points.to_vec(),
-                placed: placed.clone(),
-                start,
-                one_handle,
-                moved: false,
-            });
-        }
-    }
-
-    /// A drag of points or of a handle. Returns whether the drag is used.
-    pub(super) fn drag_points(&self, x: f64, y: f64) -> bool {
-        let (drag, selected, closed) = {
-            let state = self.state.borrow();
-            let Some(edit) = state.points_edit.as_ref() else {
-                return false;
-            };
-            let Some(drag) = edit.drag.clone() else {
-                return false;
-            };
-            let closed = matches!(
-                drag.placed.object.kind,
-                ObjectKind::Shape(Shape::Path { closed: true, .. })
-            );
-            (drag, edit.selected.clone(), closed)
-        };
-        let Some((_, px, py)) = self.view.page_at(x, y) else {
-            return true;
-        };
-        // Measured in the frame as it was at the press, since the frame
-        // grows and moves with the points.
-        let at = to_frame(&drag.placed, (px, py));
-        let mut points = drag.points.clone();
-        let (dx, dy) = (at.0 - drag.from.0, at.1 - drag.from.1);
-        let shift = |p: (f64, f64)| (p.0 + dx, p.1 + dy);
-        match drag.part {
-            Part::Points => {
-                for &i in &selected {
-                    if let Some(p) = points.get_mut(i) {
-                        p.at = shift(p.at);
-                        p.before = p.before.map(shift);
-                        p.after = p.after.map(shift);
-                    }
-                }
-            }
-            Part::Before(i) | Part::After(i) => {
-                let Some(p) = points.get_mut(i) else {
+        let hold = match held {
+            Held::Hold(hold) => hold,
+            Held::Point(spot) => {
+                let mut selected = self.selected_points();
+                if presses > 1 {
+                    let point =
+                        |s: &Edited| (s.id() == spot.shape).then(|| s.point(spot.at).copied());
+                    let point = self.edited_shapes().iter().find_map(point).flatten();
+                    let sharp = point.is_some_and(|p| p.kind() == Kind::Sharp);
+                    self.select_points(vec![spot]);
+                    self.change_points(if sharp {
+                        PointChange::Smooth
+                    } else {
+                        PointChange::Sharp
+                    });
                     return true;
-                };
-                let before = matches!(drag.part, Part::Before(_));
-                let moved = shift(if before { p.before } else { p.after }.unwrap_or(p.at));
-                let mirror = (2.0 * p.at.0 - moved.0, 2.0 * p.at.1 - moved.1);
-                let (this, other) = if before {
-                    (&mut p.before, &mut p.after)
-                } else {
-                    (&mut p.after, &mut p.before)
-                };
-                *this = Some(moved);
-                if !drag.one_handle && other.is_some() {
-                    *other = Some(mirror);
                 }
+                if modifiers.contains(gdk::ModifierType::SHIFT_MASK) {
+                    match selected.iter().position(|s| *s == spot) {
+                        Some(at) => {
+                            selected.remove(at);
+                        }
+                        None => selected.push(spot),
+                    }
+                    self.select_points(selected);
+                } else if !selected.contains(&spot) {
+                    self.select_points(vec![spot]);
+                }
+                Hold::Points
             }
-        }
-        if points == drag.points {
-            return true;
-        }
-        self.set_points_of("Edit Points", &drag.start, &points, closed, drag.moved);
-        if let Some(d) = self
-            .state
-            .borrow_mut()
-            .points_edit
-            .as_mut()
-            .and_then(|e| e.drag.as_mut())
-        {
-            d.moved = true;
+        };
+        let drag = PointDrag {
+            hold,
+            page,
+            from: (px, py),
+            shapes: self.shapes_to_drag(),
+            one_handle: modifiers.contains(gdk::ModifierType::CONTROL_MASK),
+            moved: false,
+        };
+        if let Some(edit) = self.state.borrow_mut().points_edit.as_mut() {
+            edit.drag = Some(drag);
         }
         true
+    }
+
+    /// Selects the point under a secondary click, for the menu of the
+    /// points. Returns whether there is one.
+    pub fn select_point_at(&self, x: f64, y: f64) -> bool {
+        if !self.editing_points() {
+            return false;
+        }
+        let held = self
+            .view
+            .page_at(x, y)
+            .and_then(|(page, px, py)| self.hold_at(page, (px, py), gdk::ModifierType::empty()));
+        let selected = self.selected_points();
+        let Some(Held::Point(spot)) = held else {
+            // The menu is then that of the shape.
+            if !selected.is_empty() {
+                self.select_points(Vec::new());
+            }
+            return false;
+        };
+        if !selected.contains(&spot) {
+            self.select_points(vec![spot]);
+        }
+        true
+    }
+
+    /// A drag of points, of a handle or of a line. Returns whether the
+    /// drag is used.
+    pub(super) fn drag_points(&self, x: f64, y: f64) -> bool {
+        let Some((drag, selected)) = self.state.borrow().points_edit.as_ref().and_then(|e| {
+            let drag = e.drag.clone()?;
+            Some((drag, e.selected.clone()))
+        }) else {
+            return false;
+        };
+        // Another page measures from a corner of its own.
+        let at = self.view.page_at(x, y);
+        let Some((_, px, py)) = at.filter(|(page, ..)| *page == drag.page) else {
+            return true;
+        };
+        self.move_points(&drag, &selected, (px, py));
+        true
+    }
+
+    /// Moves what a drag holds to a point of the page. It is measured in
+    /// the frames as they were at the press, since a frame grows and moves
+    /// with its points.
+    fn move_points(&self, drag: &PointDrag, selected: &[Spot], to: (f64, f64)) {
+        let mut added = None;
+        let mut changed = Vec::new();
+        for (shape, object) in &drag.shapes {
+            let (from, to) = (
+                to_frame(&shape.placed, drag.from),
+                to_frame(&shape.placed, to),
+            );
+            let by = (to.0 - from.0, to.1 - from.1);
+            let mut parts = shape.parts.clone();
+            let id = shape.id();
+            let moved = match drag.hold {
+                Hold::Points => paths::shift(&mut parts, &places_of(selected, id), by),
+                Hold::Before(spot) if spot.shape == id => {
+                    paths::move_handle(&mut parts, spot.at, true, by, drag.one_handle)
+                }
+                Hold::After(spot) if spot.shape == id => {
+                    paths::move_handle(&mut parts, spot.at, false, by, drag.one_handle)
+                }
+                Hold::New(spot, kind) if spot.shape == id => {
+                    let at = paths::insert(&mut parts, spot.at, kind, by);
+                    added = at.map(|at| Spot { shape: id, at });
+                    at.is_some()
+                }
+                Hold::Line(spot, t) if spot.shape == id => paths::bend(&mut parts, spot.at, t, by),
+                _ => false,
+            };
+            if moved {
+                let mut shape = shape.clone();
+                shape.parts = parts;
+                changed.push(shape.object(object));
+            }
+        }
+        if by_nothing(drag, to) || changed.is_empty() {
+            return;
+        }
+        if let Some(edit) = self.state.borrow_mut().points_edit.as_mut()
+            && let Some(drag) = edit.drag.as_mut()
+        {
+            drag.moved = true;
+        }
+        self.replace_shapes("Edit Points", changed, drag.moved);
+        if let Some(spot) = added
+            && self.selected_points() != [spot]
+        {
+            self.select_points(vec![spot]);
+        }
     }
 
     /// The end of a drag of points.
@@ -735,140 +812,332 @@ impl TextEditor {
         }
     }
 
-    /// The keys while the points of a shape show: Delete removes the
-    /// selected points, and Esc and Return hide them. Returns whether the
-    /// key is used.
-    pub(super) fn points_key(&self, key: gdk::Key) -> bool {
-        if !self.editing_points() {
+    /// The keys while points show: Tab goes from point to point, the arrow
+    /// keys move the selected ones by a point, or by ten with Shift,
+    /// Delete removes them, and Esc and Return hide them. Returns whether
+    /// the key is used.
+    pub(super) fn points_key(&self, key: gdk::Key, modifiers: gdk::ModifierType) -> bool {
+        if !self.editing_points()
+            || modifiers.intersects(gdk::ModifierType::CONTROL_MASK | gdk::ModifierType::ALT_MASK)
+        {
             return false;
         }
-        match key {
+        let shift = modifiers.contains(gdk::ModifierType::SHIFT_MASK);
+        let step = if shift { 10.0 } else { 1.0 };
+        let (dx, dy) = match key {
             gdk::Key::BackSpace | gdk::Key::Delete | gdk::Key::KP_Delete => {
-                let Some((_, _, points, closed)) = self.edited_points() else {
-                    return false;
-                };
-                let selected = self
-                    .state
-                    .borrow()
-                    .points_edit
-                    .as_ref()
-                    .map(|e| e.selected.clone())
-                    .unwrap_or_default();
-                let left: Vec<Point> = points
-                    .iter()
-                    .enumerate()
-                    .filter(|(i, _)| !selected.contains(i))
-                    .map(|(_, p)| *p)
-                    .collect();
-                // A shape keeps two points at least.
-                if !selected.is_empty() && left.len() >= 2 {
-                    if let Some(edit) = self.state.borrow_mut().points_edit.as_mut() {
-                        edit.selected.clear();
-                    }
-                    self.set_points(&left, closed && left.len() > 2, false);
-                }
-                true
+                self.change_points(PointChange::Delete);
+                return true;
             }
             gdk::Key::Escape | gdk::Key::Return | gdk::Key::KP_Enter => {
                 self.stop_editing_points();
-                true
+                return true;
             }
-            _ => false,
+            gdk::Key::Tab | gdk::Key::KP_Tab | gdk::Key::ISO_Left_Tab => {
+                self.select_next_point(shift || key == gdk::Key::ISO_Left_Tab);
+                return true;
+            }
+            gdk::Key::Left | gdk::Key::KP_Left => (-step, 0.0),
+            gdk::Key::Right | gdk::Key::KP_Right => (step, 0.0),
+            gdk::Key::Up | gdk::Key::KP_Up => (0.0, -step),
+            gdk::Key::Down | gdk::Key::KP_Down => (0.0, step),
+            _ => return false,
+        };
+        let selected = self.selected_points();
+        if selected.is_empty() {
+            return false;
+        }
+        let drag = PointDrag {
+            hold: Hold::Points,
+            page: 0,
+            from: (0.0, 0.0),
+            shapes: self.shapes_to_drag(),
+            one_handle: false,
+            moved: false,
+        };
+        self.move_points(&drag, &selected, (dx, dy));
+        true
+    }
+
+    /// Selects the point after the selected one, or before it.
+    fn select_next_point(&self, back: bool) {
+        let shapes = self.edited_shapes();
+        let spots: Vec<Spot> = shapes
+            .iter()
+            .flat_map(|shape| {
+                let id = shape.id();
+                shape.parts.iter().enumerate().flat_map(move |(part, p)| {
+                    (0..p.points.len()).map(move |point| Spot {
+                        shape: id,
+                        at: (part, point),
+                    })
+                })
+            })
+            .collect();
+        let last = self.selected_points().last().copied();
+        let at = last.and_then(|last| spots.iter().position(|s| *s == last));
+        let next = match (at, back) {
+            (None, false) => 0,
+            (None, true) => spots.len().saturating_sub(1),
+            (Some(at), false) => (at + 1) % spots.len(),
+            (Some(at), true) => (at + spots.len() - 1) % spots.len(),
+        };
+        if let Some(spot) = spots.get(next) {
+            self.select_points(vec![*spot]);
         }
     }
 
     /// Turns every point of the selected shape into a curve, or with
-    /// `sharp` into a corner, as Smooth Path and Sharpen Path do.
+    /// `sharp` into a corner, as Smooth Path and Sharpen Path of Pages '09
+    /// do.
     pub fn reshape_path(&self, sharp: bool) {
         let Some(info) = self.object_info() else {
             return;
         };
-        let object = info.object.clone();
-        let ObjectKind::Shape(shape) = &object.kind else {
+        let object = &info.object;
+        let Some(shape) = editable(object) else {
             return;
         };
-        if object.locked || shape.is_line() {
-            return;
-        }
         let (w, h) = (object.frame.width.to_pt(), object.frame.height.to_pt());
-        let (points, closed) =
-            points_of(shape, w, h).unwrap_or_else(|| points_of_outline(&shape.outline(w, h)));
-        let points = if sharp {
-            sharpened(&points)
+        let mut parts = parts_of(shape, w, h);
+        let (name, kind) = if sharp {
+            ("Sharpen Path", Kind::Sharp)
         } else {
-            smoothed(&points, closed)
+            ("Smooth Path", Kind::Smooth)
         };
-        let name = if sharp { "Sharpen Path" } else { "Smooth Path" };
-        self.set_points_of(name, &object, &points, closed, false);
+        for part in 0..parts.len() {
+            for i in 0..parts[part].points.len() {
+                paths::set_kind(&mut parts, (part, i), kind);
+            }
+        }
+        let mut changed = paths::with_parts(object, &parts);
+        super::objects::refresh_contour(&mut changed, object);
+        self.replace_shapes(name, vec![changed], false);
     }
+}
+
+/// What is at a point of the page while points show.
+enum Held {
+    Point(Spot),
+    Hold(Hold),
+}
+
+impl Edited {
+    fn id(&self) -> NodeId {
+        self.placed.object.id
+    }
+
+    /// The object with the points as they are here.
+    fn object(&self, object: &Object) -> Object {
+        let mut changed = paths::with_parts(object, &self.parts);
+        super::objects::refresh_contour(&mut changed, object);
+        changed
+    }
+}
+
+/// The places of the spots that are of a shape.
+fn places_of(spots: &[Spot], shape: NodeId) -> Vec<Place> {
+    let of = spots.iter().filter(|s| s.shape == shape);
+    of.map(|s| s.at).collect()
+}
+
+/// Whether a drag is still where it started.
+fn by_nothing(drag: &PointDrag, to: (f64, f64)) -> bool {
+    !drag.moved && drag.from == to
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::commands::{State, When};
+    use crate::editing::NewShape;
+    use desk_model::Frame;
 
-    fn corner(x: f64, y: f64) -> Point {
-        Point {
-            at: (x, y),
-            before: None,
-            after: None,
+    /// An editor with two rectangles, selected.
+    fn two_shapes() -> (TextEditor, [NodeId; 2]) {
+        let document = desk_model::Document::new_word_processing();
+        let editor = TextEditor::new(&crate::view::DocumentView::new(), document);
+        let ids = [(); 2].map(|()| {
+            editor.insert_shape(NewShape::Rectangle);
+            editor.selected_objects()[0]
+        });
+        editor.select_objects(ids.to_vec());
+        (editor, ids)
+    }
+
+    fn points_of(editor: &TextEditor, id: NodeId) -> Vec<(usize, bool)> {
+        let document = editor.document();
+        match &document.objects().get(id).unwrap().kind {
+            ObjectKind::Shape(Shape::Path { points, closed }) => vec![(points.len(), *closed)],
+            ObjectKind::Shape(Shape::Compound(parts)) => {
+                parts.iter().map(|p| (p.points.len(), p.closed)).collect()
+            }
+            _ => Vec::new(),
         }
     }
 
-    #[test]
-    fn obj_10_make_editable_takes_the_points_of_the_outline() {
-        let (points, closed) = points_of_outline(&Shape::Rectangle.outline(100.0, 50.0));
-        assert!(closed);
-        assert_eq!(
-            points,
-            [
-                corner(0.0, 0.0),
-                corner(100.0, 0.0),
-                corner(100.0, 50.0),
-                corner(0.0, 50.0)
-            ]
-        );
-        // An oval's points are curves, and the last one is its first.
-        let (points, closed) = points_of_outline(&Shape::Ellipse.outline(100.0, 50.0));
-        assert!(closed);
-        assert_eq!(points.len(), 4);
-        assert!(
-            points
-                .iter()
-                .all(|p| p.before.is_some() && p.after.is_some())
-        );
+    fn holds(editor: &TextEditor) -> [bool; 4] {
+        let mut state = State::default();
+        editor.points_state(&mut state);
+        [When::Points, When::Join, When::Split, When::Close].map(|w| w.holds(&state))
     }
 
     #[test]
-    fn obj_10_points_moved_out_of_the_frame_grow_it() {
-        let object = Object::new(
-            NodeId::new(1).unwrap(),
-            Shape::Rectangle.into(),
-            Frame::from_pt(100.0, 100.0, 100.0, 50.0),
-        );
-        let points = [corner(0.0, 0.0), corner(150.0, 0.0), corner(0.0, 50.0)];
-        let moved = with_points(&object, &points, true);
-        assert_eq!(moved.frame, Frame::from_pt(100.0, 100.0, 150.0, 50.0));
-        // Turned upside down, it grows the other way on the page.
-        let mut turned = object.clone();
-        turned.rotation = 18_000;
-        let moved = with_points(&turned, &points, true);
-        let x = moved.frame.x.to_pt();
-        assert!((x - 50.0).abs() < 0.01, "{x}");
-        assert_eq!(moved.frame.width, desk_model::Length::from_pt(150.0));
+    fn w114_t161_s102_the_points_of_several_shapes_edit_together() {
+        crate::with_gtk(|| {
+            let (editor, ids) = two_shapes();
+            assert!(editor.make_editable());
+            for id in ids {
+                assert_eq!(points_of(&editor, id), [(4, true)]);
+            }
+            // No point is selected yet, so the commands are off.
+            assert_eq!(holds(&editor), [false; 4]);
+            let none = gdk::ModifierType::empty();
+            // Tab goes through the points of one shape and then of the
+            // other.
+            for _ in 0..5 {
+                assert!(editor.points_key(gdk::Key::Tab, none));
+            }
+            let spot = |shape| Spot { shape, at: (0, 0) };
+            assert_eq!(editor.selected_points(), [spot(ids[1])]);
+            // The command acts on a point of each at once.
+            editor.select_points(ids.map(spot).to_vec());
+            let before = editor.document();
+            editor.change_points(PointChange::Smooth);
+            for id in ids {
+                assert_eq!(points_of(&editor, id), [(4, true)]);
+            }
+            assert!(
+                editor
+                    .edited_shapes()
+                    .iter()
+                    .all(|s| { s.point((0, 0)).unwrap().kind() == Kind::Smooth })
+            );
+            editor.undo();
+            assert_eq!(editor.document().objects(), before.objects());
+            // Two ends of different shapes do not join.
+            assert_eq!(holds(&editor), [true, false, true, false]);
+            // A shape not selected any more is no longer edited.
+            editor.select_objects(vec![ids[0]]);
+            assert_eq!(editor.edited_shapes().len(), 1);
+            editor.select_objects(Vec::new());
+            assert!(!editor.editing_points());
+        });
     }
 
     #[test]
-    fn obj_10_smooth_and_sharpen_change_every_point() {
-        let points = [corner(0.0, 0.0), corner(60.0, 0.0), corner(60.0, 60.0)];
-        let smooth = smoothed(&points, false);
-        // The ends of an open shape have one handle each.
-        assert_eq!(smooth[0].before, None);
-        assert_eq!(smooth[0].after, Some((10.0, 0.0)));
-        assert_eq!(smooth[1].before, Some((50.0, -10.0)));
-        assert_eq!(smooth[1].after, Some((70.0, 10.0)));
-        assert_eq!(sharpened(&smooth), points);
-        assert!(distance_to_segment((5.0, 5.0), (0.0, 0.0), (10.0, 0.0)) == 5.0);
+    fn w114_t161_s102_the_mouse_adds_moves_and_bends() {
+        crate::with_gtk(|| {
+            let (editor, [_, id]) = two_shapes();
+            editor.select_objects(vec![id]);
+            let (page, placed) = {
+                let state = editor.state.borrow();
+                let (page, placed) = find(&state.layout, id).unwrap();
+                (page, placed.into_owned())
+            };
+            let (w, h) = (f64::from(placed.width), f64::from(placed.height));
+            let area = |x: f64, y: f64| {
+                let (x, y) = to_page(&placed, (x * w, y * h));
+                editor.view.to_area(page, x, y).unwrap()
+            };
+            let none = gdk::ModifierType::empty();
+            // A double click on the border shows the points, and one inside
+            // the shape edits its text.
+            let (x, y) = area(0.3, 0.0);
+            assert!(editor.press_object(2, x, y, none) && editor.editing_points());
+            let drag = |from: (f64, f64), to: (f64, f64), modifiers| {
+                let ((x, y), (tx, ty)) = (area(from.0, from.1), area(to.0, to.1));
+                assert!(editor.press_points(1, x, y, modifiers));
+                // It moves twice, as one step of the history.
+                editor.drag_points(f64::midpoint(x, tx), f64::midpoint(y, ty));
+                assert!(editor.drag_points(tx, ty));
+                editor.end_points_drag();
+            };
+            let kinds = || {
+                let parts = &editor.edited_shapes()[0].parts;
+                parts[0].points.iter().map(Point::kind).collect::<Vec<_>>()
+            };
+            let was = editor.document();
+            let (ctrl, alt) = (gdk::ModifierType::CONTROL_MASK, gdk::ModifierType::ALT_MASK);
+            for (modifiers, kind) in [
+                (none, Kind::Smooth),
+                (ctrl, Kind::Sharp),
+                (alt, Kind::Bezier),
+            ] {
+                drag((0.5, 0.0), (0.5, -0.4), modifiers);
+                let mut want = vec![Kind::Sharp; 5];
+                want[1] = kind;
+                assert_eq!(kinds(), want);
+                assert_eq!(editor.selected_points().len(), 1);
+                editor.undo();
+                assert_eq!(editor.document().objects(), was.objects());
+            }
+            // A double click turns a corner into a curve, and back.
+            let (x, y) = area(0.0, 0.0);
+            assert_eq!(editor.points_pointer(x, y), Some("move"));
+            assert!(editor.press_points(2, x, y, none));
+            assert_eq!(kinds()[0], Kind::Smooth);
+            // A secondary click on it takes it, for its menu, and one
+            // elsewhere on the shape leaves the menu to the shape.
+            assert!(editor.select_point_at(x, y));
+            let (x, y) = area(0.5, 0.5);
+            assert!(!editor.select_point_at(x, y));
+            assert!(editor.editing_points() && editor.selected_points().is_empty());
+            // Its line bends now, and a line between corners does not.
+            let (x, y) = area(1.0, 0.3);
+            assert_eq!(editor.points_pointer(x, y), Some("default"));
+            let bent = editor.edited_shapes()[0].parts[0].line(0).unwrap();
+            let on = editor.edited_shapes()[0].placed.clone();
+            let (x, y) = to_page(&on, bent.point(0.3));
+            let (x, y) = editor.view.to_area(page, x, y).unwrap();
+            assert_eq!(editor.points_pointer(x, y), Some("move"));
+            assert!(editor.press_points(1, x, y, none));
+            assert!(editor.drag_points(x, y - 20.0));
+            editor.end_points_drag();
+            assert_eq!(kinds()[0], Kind::Bezier);
+            // The points show in place of the frame until a press away.
+            let (x, y) = area(0.5, 0.5);
+            assert!(!editor.press_points(1, x, y, none));
+            assert!(!editor.editing_points());
+        });
+    }
+
+    #[test]
+    fn w114_t161_s102_the_menu_of_a_point_splits_and_closes_its_path() {
+        crate::with_gtk(|| {
+            let (editor, [id, _]) = two_shapes();
+            editor.select_objects(vec![id]);
+            assert!(editor.make_editable());
+            let at = |point| {
+                vec![Spot {
+                    shape: id,
+                    at: (0, point),
+                }]
+            };
+            editor.select_points(at(1));
+            editor.change_points(PointChange::Split);
+            assert_eq!(points_of(&editor, id), [(5, false)]);
+            assert_eq!(editor.selected_points(), at(4));
+            assert_eq!(holds(&editor), [true, false, false, true]);
+            // The arrow keys move the end, which Close Path joins with a
+            // line.
+            editor.points_key(gdk::Key::Down, gdk::ModifierType::SHIFT_MASK);
+            editor.change_points(PointChange::Close);
+            assert_eq!(points_of(&editor, id), [(5, true)]);
+            // Undo gives other points, so none of them is selected.
+            for _ in 0..3 {
+                editor.undo();
+            }
+            assert_eq!(points_of(&editor, id), [(4, true)]);
+            assert!(editor.editing_points() && editor.selected_points().is_empty());
+            editor.select_points(at(1));
+            editor.points_key(gdk::Key::Delete, gdk::ModifierType::empty());
+            assert_eq!(points_of(&editor, id), [(3, true)]);
+            // Esc ends it and keeps the shape selected.
+            editor.points_key(gdk::Key::Escape, gdk::ModifierType::empty());
+            assert!(!editor.editing_points());
+            assert_eq!(editor.selected_objects(), [id]);
+        });
     }
 
     #[test]

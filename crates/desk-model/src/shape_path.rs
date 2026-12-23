@@ -22,6 +22,27 @@ pub enum PathSegment {
     Close,
 }
 
+impl PathSegment {
+    /// The step with each of its points moved by `place`.
+    pub fn moved(self, place: impl Fn(f64, f64) -> (f64, f64)) -> Self {
+        match self {
+            Self::Move(x, y) => {
+                let (x, y) = place(x, y);
+                Self::Move(x, y)
+            }
+            Self::Line(x, y) => {
+                let (x, y) = place(x, y);
+                Self::Line(x, y)
+            }
+            Self::Curve(ax, ay, bx, by, x, y) => {
+                let ((ax, ay), (bx, by), (x, y)) = (place(ax, ay), place(bx, by), place(x, y));
+                Self::Curve(ax, ay, bx, by, x, y)
+            }
+            Self::Close => Self::Close,
+        }
+    }
+}
+
 /// How far the control points of a Bézier curve that draws a quarter of a
 /// circle are from its ends, for a radius of one.
 const KAPPA: f64 = 0.552_284_749_8;
@@ -31,7 +52,12 @@ fn part(value: impl Into<f64>) -> f64 {
 }
 
 /// The outline of points drawn with the pen, in a frame of `w` by `h`.
-fn path_outline(points: &[crate::PathPoint], closed: bool, w: f64, h: f64) -> Vec<PathSegment> {
+pub(crate) fn path_outline(
+    points: &[crate::PathPoint],
+    closed: bool,
+    w: f64,
+    h: f64,
+) -> Vec<PathSegment> {
     use PathSegment::{Close, Curve, Line, Move};
     let at = |(x, y): (i32, i32)| (w * part(x), h * part(y));
     let mut path = Vec::new();
@@ -41,7 +67,10 @@ fn path_outline(points: &[crate::PathPoint], closed: bool, w: f64, h: f64) -> Ve
     let (x, y) = at(first.at);
     path.push(Move(x, y));
     let pairs = points.windows(2).map(|p| (p[0], p[1]));
-    let back = (closed && points.len() > 2).then(|| (points[points.len() - 1], *first));
+    // Between two points it goes back only by a curve.
+    let last = points[points.len() - 1];
+    let curved = points.len() == 2 && (last.after.is_some() || first.before.is_some());
+    let back = (closed && (points.len() > 2 || curved)).then_some((last, *first));
     for (from, to) in pairs.chain(back) {
         let (x, y) = at(to.at);
         if from.after.is_some() || to.before.is_some() {
@@ -56,6 +85,68 @@ fn path_outline(points: &[crate::PathPoint], closed: bool, w: f64, h: f64) -> Ve
         path.push(Close);
     }
     path
+}
+
+/// Where a cubic Bézier curve turns back along an axis, from its ends
+/// and control points along it: the values of `t` between 0 and 1 where
+/// its derivative is nothing.
+fn turns(p0: f64, p1: f64, p2: f64, p3: f64) -> Vec<f64> {
+    let a = -p0 + 3.0 * p1 - 3.0 * p2 + p3;
+    let b = 2.0 * (p0 - 2.0 * p1 + p2);
+    let c = p1 - p0;
+    let roots = if a.abs() < 1e-12 {
+        if b.abs() < 1e-12 {
+            Vec::new()
+        } else {
+            vec![-c / b]
+        }
+    } else {
+        let d = b * b - 4.0 * a * c;
+        if d < 0.0 {
+            Vec::new()
+        } else {
+            let d = d.sqrt();
+            vec![(-b + d) / (2.0 * a), (-b - d) / (2.0 * a)]
+        }
+    };
+    roots.into_iter().filter(|t| *t > 0.0 && *t < 1.0).collect()
+}
+
+/// The point of a cubic Bézier curve at `t`.
+fn bezier(p0: f64, p1: f64, p2: f64, p3: f64, t: f64) -> f64 {
+    let u = 1.0 - t;
+    u * u * u * p0 + 3.0 * u * u * t * p1 + 3.0 * u * t * t * p2 + t * t * t * p3
+}
+
+/// The box of what an outline draws, as left, top, right and bottom: its
+/// points and the furthest its curves go, not their control points, which
+/// may be beyond. None for an outline of nothing.
+pub fn drawn_box(outline: &[PathSegment]) -> Option<(f64, f64, f64, f64)> {
+    let mut around: Option<(f64, f64, f64, f64)> = None;
+    let mut take = |x: f64, y: f64| {
+        let (x0, y0, x1, y1) = around.unwrap_or((x, y, x, y));
+        around = Some((x0.min(x), y0.min(y), x1.max(x), y1.max(y)));
+    };
+    let mut from = (0.0, 0.0);
+    for segment in outline {
+        match *segment {
+            PathSegment::Move(x, y) | PathSegment::Line(x, y) => {
+                take(x, y);
+                from = (x, y);
+            }
+            PathSegment::Curve(ax, ay, bx, by, x, y) => {
+                take(x, y);
+                let (fx, fy) = from;
+                let along = turns(fx, ax, bx, x).into_iter();
+                for t in along.chain(turns(fy, ay, by, y)) {
+                    take(bezier(fx, ax, bx, x, t), bezier(fy, ay, by, y, t));
+                }
+                from = (x, y);
+            }
+            PathSegment::Close => {}
+        }
+    }
+    around
 }
 
 /// A closed outline through points.
@@ -193,7 +284,7 @@ pub(crate) fn outline(shape: &Shape, w: f64, h: f64) -> Vec<PathSegment> {
         Shape::Path { points, closed } => path_outline(points, *closed, w, h),
         Shape::Compound(parts) => parts
             .iter()
-            .flat_map(|points| path_outline(points, true, w, h))
+            .flat_map(|part| path_outline(&part.points, part.closed, w, h))
             .collect(),
         Shape::Connection(connection) => crate::connection::outline(connection, w, h),
         Shape::Balloon { radius, body, tip } => {
@@ -321,6 +412,26 @@ mod tests {
             &closed[3..],
             [PathSegment::Line(0.0, 0.0), PathSegment::Close]
         );
+    }
+
+    #[test]
+    fn w114_two_points_close_with_a_curve_back() {
+        let curved = |x, y| crate::PathPoint {
+            at: (x, y),
+            before: Some((x, 10_000 - y)),
+            after: Some((x, 10_000 - y)),
+        };
+        let lens = Shape::Path {
+            points: [curved(0, 0), curved(10_000, 0)].as_slice().into(),
+            closed: true,
+        }
+        .outline(100.0, 100.0);
+        assert_eq!(lens.len(), 4);
+        assert!(matches!(lens[2], PathSegment::Curve(.., 0.0, 0.0)));
+        // Its box ends where the curves do, three quarters of the way to
+        // their control points.
+        assert_eq!(drawn_box(&lens), Some((0.0, 0.0, 100.0, 75.0)));
+        assert_eq!(drawn_box(&[]), None);
     }
 
     #[test]

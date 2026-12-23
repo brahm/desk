@@ -98,6 +98,14 @@ pub struct State {
     pub shapes: usize,
     /// The shapes of several parts among them.
     pub compound: usize,
+    /// The points of shapes selected, while they are edited.
+    pub points: usize,
+    /// They are two ends that Join joins.
+    pub joins: bool,
+    /// Split Path can cut the path at one of them.
+    pub splits: bool,
+    /// Close Path can close the path of one of them.
+    pub closes: bool,
     /// The connection lines among the objects selected.
     pub connections: usize,
     /// The images among them, and the masked images.
@@ -194,13 +202,21 @@ pub enum When {
     Backward,
     /// An object that can be flipped is selected.
     Flip,
-    /// One shape and nothing else is selected: Make Editable.
+    /// One shape and nothing else is selected: Smooth Path.
     Shape,
     /// Two shapes or more and nothing else are selected: Unite Shapes.
     Shapes,
-    /// Shapes and nothing else are selected: Reset Text and Object
-    /// Handles.
+    /// Shapes and nothing else are selected: Make Editable, Reset Text
+    /// and Object Handles.
     OnlyShapes,
+    /// Points of a shape are selected: Make Sharp Point.
+    Points,
+    /// Two ends of open paths of a shape are selected: Join.
+    Join,
+    /// A point that a path can be cut at is selected: Split Path.
+    Split,
+    /// A point of an open path is selected: Close Path.
+    Close,
     /// A shape of several parts is selected: Break Apart.
     Compound,
     /// A connection line is selected: Change Line Type.
@@ -295,6 +311,10 @@ impl When {
             When::Shape => state.objects == 1 && state.shapes == 1,
             When::Shapes => !state.inside && state.shapes > 1 && state.shapes == state.objects,
             When::OnlyShapes => state.shapes > 0 && state.shapes == state.objects,
+            When::Points => state.points > 0,
+            When::Join => state.joins,
+            When::Split => state.splits,
+            When::Close => state.closes,
             When::Compound => !state.inside && state.compound > 0,
             When::Connection => state.connections > 0,
             When::Image => state.objects == 1 && state.images == 1,
@@ -1321,7 +1341,14 @@ pub const SHARED: &[Command] = &[
     Command::menu("win.distribute-objects('evenly')", n_("_Evenly")).when(When::Spread),
     Command::menu("win.flip-horizontal", n_("Flip _Horizontally")).when(When::Flip),
     Command::menu("win.flip-vertical", n_("Flip _Vertically")).when(When::Flip),
-    Command::menu("win.make-editable", n_("Make _Editable")).when(When::Shape),
+    Command::menu("win.make-editable", n_("Make _Editable")).when(When::OnlyShapes),
+    Command::menu("win.make-sharp-point", n_("Make Sharp Point")).when(When::Points),
+    Command::menu("win.make-smooth-point", n_("Make Smooth Point")).when(When::Points),
+    Command::menu("win.make-bezier-point", n_("Make Bézier Point")).when(When::Points),
+    Command::menu("win.delete-points", n_("Delete")).when(When::Points),
+    Command::menu("win.join-points", n_("Join")).when(When::Join),
+    Command::menu("win.split-path", n_("Split Path")).when(When::Split),
+    Command::menu("win.close-path", n_("Close Path")).when(When::Close),
     Command::menu("win.smooth-path", n_("Smoo_th Path")).when(When::Shape),
     Command::menu("win.sharpen-path", n_("Sha_rpen Path")).when(When::Shape),
     Command::menu(
@@ -2226,8 +2253,9 @@ mod tests {
             "Unite Shapes" | "Intersect Shapes" | "Subtract Shapes" | "Exclude Shapes" => {
                 "combine-shapes"
             }
-            "Make Sharp Point" => "sharpen-path",
-            "Make Smooth Point" => "smooth-path",
+            "Make Sharp Point" => "make-sharp-point",
+            "Make Smooth Point" => "make-smooth-point",
+            "Make Bézier Point" => "make-bezier-point",
             "Edit Mask" => "mask-with-shape",
             "Reset Mask" => "unmask",
             "Phonetic Guide Text…" => "phonetic-guide",

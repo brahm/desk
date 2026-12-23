@@ -231,12 +231,12 @@ NS-0197	Format	Chart > Show Title, Show Legend, Show Border	-	In	NGRF-11 T121 T1
 NS-0198	Format	Chart > Show Y Axis Name, Show Y Axis Labels, Show Y2 Axis Name, Show Y2 Axis Labels	-	In	NGRF-13 NGRF-18 T121	mapped	C5	-	planned	rule	-	-
 NS-0199	Format	Chart > Show X Axis Name, Show X Axis Labels	-	In	NGRF-13 T121	mapped	C5	-	planned	rule	-	-
 NS-0200	Format	Chart > Show Series Names, Show Series Value Labels	-	In	NGRF-14 NGRF-17 T122	mapped	C5	-	planned	rule	-	-
-NS-0201	Format	Shapes and Lines > Make Editable	-	In	NOBJ-10 T161	mapped	C2	-	planned	rule	-	-
+NS-0201	Format	Shapes and Lines > Make Editable	-	In	NOBJ-10 T161	mapped	C2	Arrange > Make Editable, in the context menu and in Search Commands	same	test	-	B-124-shapes-and-lines AC-30
 NS-0202	Format	Shapes and Lines > Reset Text and Object Handles	-	In	NOBJ-10 T160	mapped	C2	-	planned	rule	-	Active with a shape selected
 NS-0203	Format	Shapes and Lines > Break Apart	-	In	NXVI-72 T160	added	C2	-	planned	rule	-	-
 NS-0204	Format	Shapes and Lines > Save to My Shapes	-	In	NXVI-73 T160	added	C2	Search Commands > Save to My Shapes…	same	test	-	B-124-shapes-and-lines AC-23
 NS-0205	Format	Shapes and Lines > Unite, Intersect, Subtract, Exclude Shapes	-	In	NXVI-72 T160	added	C2	-	planned	rule	-	-
-NS-0206	Format	Shapes and Lines > Make Sharp Point, Make Smooth Point, Make Bézier Point	-	In	NOBJ-10 T161	mapped	C2	-	planned	rule	-	-
+NS-0206	Format	Shapes and Lines > Make Sharp Point, Make Smooth Point, Make Bézier Point	-	In	NOBJ-10 T161	mapped	C2	Search Commands, and the context menu of the point > the same	same	test	-	B-124-shapes-and-lines AC-33
 NS-0207	Format	Shapes and Lines > Change Line Type	-	In	NOBJ-12 T162	mapped	C2	Change Line Type, in Search Commands	same	test	-	B-124-shapes-and-lines AC-3. In Numbers it is active with a connection line selected, has no submenu, and each use turns the line from curved to angled and back
 NS-0208	Format	Image > Edit in Pixelmator Pro	-	Out	T159	-	-	-	out	rule	-	New in 16.0
 NS-0209	Format	Image > Edit Mask, Reset Mask, Mask with Shape	-	In	NOBJ-09 T155	mapped	C2	-	planned	rule	-	-
@@ -615,10 +615,10 @@ NS-0562	Format: line	Arrange: Start X and Y, End X and Y in place of Size and Po
 NS-0563	Format: line	Arrange: Rotate has the two Flip buttons, and Angle is inactive	-	In	NOBJ-12 T162	mapped	C2	Rotate and the two Flip buttons	by decision	test	-	Rotate turns a line in the three apps, as Keynote does (KS-0336, D-114)
 NS-0564	Format: line	Arrange: Connection with three buttons (Straight, Curved, Angled) and Offset of the Start and of the End	-	In	NOBJ-12 T162	mapped	C2	Arrange tab > Connection: Straight, Curved, Corner, Start Offset, End Offset	same	test	-	B-124-shapes-and-lines AC-3 and AC-5
 NS-0565	Format: line	Arrange: Back, Front, Backward, Forward; Align; Distribute; Lock, Unlock; Group, Ungroup	-	In	NOBJ-12 T172	mapped	C2	The same tab	same	test	-	B-124 AC-1
-NS-0566	Format: a shape in point editing	Format > Shapes and Lines > Make Editable shows the points of the shape and a hint at the foot of the window (double-click a point to change between straight and curved lines; drag a midpoint to split a line and add a point)	-	In	NOBJ-10 T161	mapped	C2	-	planned	rule	-	-
-NS-0567	Format: a shape in point editing	The points are squares for a corner and circles for a curve; the one selected is red	-	In	NOBJ-10 T161	mapped	C2	-	planned	rule	-	-
-NS-0568	Format: a shape in point editing	Make Smooth Point, Make Sharp Point and Make Bézier Point act on the point selected	-	In	NOBJ-10 T161	mapped	C2	-	planned	rule	-	-
-NS-0569	Format: a shape in point editing	In point editing the sidebar shows Style and Text, with no Arrange tab	-	In	NOBJ-10 T161	mapped	C2	-	planned	rule	-	-
+NS-0566	Format: a shape in point editing	Format > Shapes and Lines > Make Editable shows the points of the shape and a hint at the foot of the window (double-click a point to change between straight and curved lines; drag a midpoint to split a line and add a point)	-	In	NOBJ-10 T161	mapped	C2	Make Editable shows the points, and a bar under the shape with the same help and Done	by decision	test	-	The approved mockup 246 has the bar (D-064, B-124-shapes-and-lines AC-35)
+NS-0567	Format: a shape in point editing	The points are squares for a corner and circles for a curve; the one selected is red	-	In	NOBJ-10 T161	mapped	C2	The same	same	test	-	B-124-shapes-and-lines AC-31
+NS-0568	Format: a shape in point editing	Make Smooth Point, Make Sharp Point and Make Bézier Point act on the point selected	-	In	NOBJ-10 T161	mapped	C2	Search Commands, and the context menu of the point > the same	same	test	-	B-124-shapes-and-lines AC-33
+NS-0569	Format: a shape in point editing	In point editing the sidebar shows Style and Text, with no Arrange tab	-	In	NOBJ-10 T161	mapped	C2	Style, Text and Arrange stay	by decision	screen	-	The approved mockup 246 keeps the three tabs (D-064)
 NS-0570	Adjust Image window	The histogram with Levels, from 0% to 100%, and three handles	-	In	NOBJ-09 T157	mapped	C2	-	planned	rule	-	-
 NS-0571	Adjust Image window	Exposure, Contrast, Saturation	-	In	NOBJ-09 T157	mapped	C2	-	planned	rule	-	-
 NS-0572	Adjust Image window	Highlights, Shadows, Sharpness, De-noise	-	In	NOBJ-09 T157	mapped	C2	-	planned	rule	-	-
@@ -1637,16 +1637,16 @@ NS-1563	Keys: Objects	Show mask controls	Double-click the masked image	In	NOBJ-0
 NS-1564	Keys: Objects	Open the shortcut menu for the selected item	Ctrl-click the item	In	NINT-16 T001	mapped	C1	The right button, the Menu key or Shift+F10	same	screen	-	-
 NS-1565	Keys: Objects	Exit text editing and select the object	Cmd-Return	In	NOBJ-01 T132	mapped	C3	Ctrl+Return, or Esc	same	test	-	B-124, tested on a sheet and on a slide
 NS-1566	Keys: Objects	Define the object as a media placeholder	Ctrl-Option-Cmd-I	In	NMOD-06 T026	mapped	C2	Ctrl+Shift+Alt+I	same	test	-	-
-NS-1567	Keys: Editable shapes	Make a custom shape editable	Double-click the edge of the shape	In	NOBJ-10 T161	mapped	C2	-	planned	rule	-	-
+NS-1567	Keys: Editable shapes	Make a custom shape editable	Double-click the edge of the shape	In	NOBJ-10 T161	mapped	C2	double click the border of the shape	same	test	-	B-124-shapes-and-lines AC-30
 NS-1568	Keys: Editable shapes	Draw a custom shape with the Pen tool	Option-Shift-Cmd-P	In	NOBJ-10 T161	mapped	C2	-	planned	rule	-	-
-NS-1569	Keys: Editable shapes	Move a point of an editable shape	Drag the point to another location	In	NOBJ-10 T161	mapped	C2	-	planned	rule	-	-
-NS-1570	Keys: Editable shapes	Delete a point of an editable shape	Click the point, then press Delete on your keyboard	In	NOBJ-10 T161	mapped	C2	-	planned	rule	-	-
-NS-1571	Keys: Editable shapes	Add a sharp point to an editable shape	Cmd-drag the midpoint of a line	In	NOBJ-10 T161	mapped	C2	-	planned	rule	-	-
-NS-1572	Keys: Editable shapes	Add a smooth point to an editable shape	Drag the midpoint of a line	In	NOBJ-10 T161	mapped	C2	-	planned	rule	-	-
-NS-1573	Keys: Editable shapes	Add a Bézier point to an editable shape	Option-drag the midpoint of a line	In	NOBJ-10 T161	mapped	C2	-	planned	rule	-	-
-NS-1574	Keys: Editable shapes	Change a curve point of an editable shape into a corner point	Double-click the curved point	In	NOBJ-10 T161	mapped	C2	-	planned	rule	-	-
-NS-1575	Keys: Editable shapes	Reshape the curve of a smooth point	Drag the line adjacent to the smooth point	In	NOBJ-10 T161	mapped	C2	-	planned	rule	-	-
-NS-1576	Keys: Editable shapes	Reshape the curve of a Bézier point	Click a Bézier point, then drag the control	In	NOBJ-10 T161	mapped	C2	-	planned	rule	-	-
+NS-1569	Keys: Editable shapes	Move a point of an editable shape	Drag the point to another location	In	NOBJ-10 T161	mapped	C2	drag the point	same	test	-	B-124-shapes-and-lines AC-32
+NS-1570	Keys: Editable shapes	Delete a point of an editable shape	Click the point, then press Delete on your keyboard	In	NOBJ-10 T161	mapped	C2	click the point and Delete	same	test	-	B-124-shapes-and-lines AC-36
+NS-1571	Keys: Editable shapes	Add a sharp point to an editable shape	Cmd-drag the midpoint of a line	In	NOBJ-10 T161	mapped	C2	Ctrl-drag the small point in the middle of a line	same	test	-	B-124-shapes-and-lines AC-32
+NS-1572	Keys: Editable shapes	Add a smooth point to an editable shape	Drag the midpoint of a line	In	NOBJ-10 T161	mapped	C2	drag the small point in the middle of a line	same	test	-	B-124-shapes-and-lines AC-32
+NS-1573	Keys: Editable shapes	Add a Bézier point to an editable shape	Option-drag the midpoint of a line	In	NOBJ-10 T161	mapped	C2	Alt-drag the small point in the middle of a line	same	test	-	B-124-shapes-and-lines AC-32
+NS-1574	Keys: Editable shapes	Change a curve point of an editable shape into a corner point	Double-click the curved point	In	NOBJ-10 T161	mapped	C2	double click the point	same	test	-	B-124-shapes-and-lines AC-31
+NS-1575	Keys: Editable shapes	Reshape the curve of a smooth point	Drag the line adjacent to the smooth point	In	NOBJ-10 T161	mapped	C2	drag the line beside it	same	test	B-283	B-124-shapes-and-lines AC-32. Whether the point stays smooth is to be read
+NS-1576	Keys: Editable shapes	Reshape the curve of a Bézier point	Click a Bézier point, then drag the control	In	NOBJ-10 T161	mapped	C2	drag the handle; Ctrl moves one handle alone	same	test	-	B-124-shapes-and-lines AC-32
 NS-1577	Keys: Tables	Insert an equation	Option-Cmd-E	In	NOBJ-14 NXVI-67 T153	added	C2	-	planned	rule	-	-
 NS-1578	Keys: Tables	Add a row above the selected cells	Option-Up Arrow	In	NTAB-16 T057	mapped	C4	Alt+Up	same	test	-	-
 NS-1579	Keys: Tables	Add a row below the selected cells	Option-Down Arrow	In	NTAB-16 T057	mapped	C4	Alt+Down	same	test	-	-

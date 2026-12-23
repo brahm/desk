@@ -1988,6 +1988,28 @@ def editable_shape(work):
             lambda: saved_content(letter, r'draw:enhanced-path="M [-\d]+ [-\d]+ C '),
         )
         check("Smooth Path turns its corners into curves (OBJ-10)", True)
+        activate("sharpen-path")
+        # Tab goes to the first point, which Split Path cuts the path at.
+        press("Tab")
+        wait_for("a selected point", lambda: action_enabled("split-path"))
+        activate("split-path")
+        press("ctrl+s")
+        wait_for(
+            "the saved open path",
+            lambda: saved_content(letter, r'desk:shape="path open"'),
+        )
+        check("Split Path opens the path at the selected point (W114)", True)
+        activate("close-path")
+        press("ctrl+s")
+        wait_for(
+            "the saved closed path",
+            lambda: saved_content(letter, r'desk:shape="path closed"'),
+        )
+        check("Close Path closes it (W114)", True)
+        done = wait_for("the bar of the points", lambda: showing_named(app, "Done"))
+        done.get_action_iface().do_action(0)
+        wait_for("the bar to close", lambda: not showing_named(app, "Done"))
+        check("Done ends the editing of the points (W114)", True)
     finally:
         writer.terminate()
         writer.wait(timeout=10)

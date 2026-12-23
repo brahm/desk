@@ -14,7 +14,7 @@ use desk_model::{
 use gtk::gdk;
 
 use super::TextEditor;
-use crate::view::PathMark;
+use crate::view::{PathMark, PointMark};
 
 /// A point of a shape being drawn, in points on its page.
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -132,17 +132,18 @@ impl TextEditor {
             Some(PathMark {
                 page: pen.page?,
                 outline: outline(&pen.points, false),
-                points: pen.points.iter().map(|p| (p.at, false)).collect(),
+                points: pen.points.iter().map(|p| PointMark::corner(p.at)).collect(),
                 handles: pen
                     .points
                     .iter()
                     .flat_map(|p| [p.handle, mirror(p)].map(|h| h.map(|h| (p.at, h))))
                     .flatten()
                     .collect(),
+                middles: Vec::new(),
                 ink: None,
             })
         });
-        self.view.set_path_mark(mark);
+        self.view.set_path_marks(mark.into_iter().collect());
     }
 
     /// Ends the pen: the shape drawn, if it has two points, goes on the
@@ -152,7 +153,7 @@ impl TextEditor {
             return;
         };
         gtk::prelude::WidgetExt::set_cursor_from_name(self.view.area(), None);
-        self.view.set_path_mark(None);
+        self.view.set_path_marks(Vec::new());
         let (Some(page), Some((frame, shape))) = (
             pen.page,
             drawn_shape(&pen.points, closed && pen.points.len() > 2),

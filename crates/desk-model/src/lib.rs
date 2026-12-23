@@ -157,7 +157,7 @@ pub use object::{
     Adjustments, AlphaOutline, AlphaSeed, Anchor, ContourParts, Fill, Frame, FrameStyle, Gradient,
     GradientStop, GraphicStyle, Histogram, ImageFill, LineEnd, MAX_SHAPE_SIDES,
     MAX_TEXT_BOX_COLUMNS, Moved, Object, ObjectKind, ObjectShadow, Objects, POLYGON_SCALE,
-    PathPoint, PictureFrame, PictureSettings, ShadowKind, Shape, Stroke, TextBox,
+    PathPart, PathPoint, PictureFrame, PictureSettings, ShadowKind, Shape, Stroke, TextBox,
     VerticalAlignment, Wrap,
 };
 pub use object_edit::{
@@ -174,7 +174,7 @@ pub use picture::{Picture, PictureFormat, is_heif, is_svg};
 pub use pixel_outline::{pixel_outline, pixel_outlines};
 pub use presentation::{Presentation, SLIDE_SIZE, Slide, Topics};
 pub use section::{Columns, Layout, MAX_COLUMNS, PARTS, Section, SectionStart, Start};
-pub use shape_path::PathSegment;
+pub use shape_path::{PathSegment, drawn_box};
 pub use sheets::{FIRST_TABLE_ORIGIN, Outline, Sheet, Sheets, Surface, SurfaceKind};
 pub use story::Story;
 pub use style::{
